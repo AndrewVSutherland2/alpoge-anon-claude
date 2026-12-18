@@ -14,9 +14,9 @@ theorem lamTopIdentity : ArithmeticConditionCondition_57 := by
     have hn := (mem_filter.1 hβ).1
     have h := (hPar_8 D.primInProof β hn).2 hβ
     ⟨(hfarImpl β hn h.1).2.2.1, h.2⟩
-  have hAlgebraMapNeZero : ∀ β, 0 ≤ normLeN S e lam β := fun β => by unfold normLeN; positivity
+  have argumentInProof_405 : ∀ β, 0 ≤ normLeN S e lam β := fun β => by unfold normLeN; positivity
   have hLamIdentity_48 := fun p => hW L S (normLeN S e lam) p D.primInProof fun β hβ =>
-    ⟨hAlgebraMapNeZero β, by unfold normLeN; rw [(hf β hβ).1, add_comm]⟩
+    ⟨argumentInProof_405 β, by unfold normLeN; rw [(hf β hβ).1, add_comm]⟩
   have hA0Impl : 0 ≤ G.A e ζ := by
     unfold IsUnitCondition.A rangeFinInf
     positivity
@@ -48,7 +48,7 @@ theorem lamTopIdentity : ArithmeticConditionCondition_57 := by
       have hunImpl : ∀ β ∈ S.topIdentity \ G.existsMatrixFull, 1 / 10 ^ 11 ≤ normLeN S e lam β := fun β hβ =>
         (sh β (mem_sdiff.1 hβ).1).2.2 (mem_sdiff.1 hβ).2 (small _) (small _)
       have hsum := (card_nsmul_le_sum _ _ _ hunImpl).trans
-        (sum_le_sum_of_subset_of_nonneg sdiff_subset fun β _ _ => hAlgebraMapNeZero β)
+        (sum_le_sum_of_subset_of_nonneg sdiff_subset fun β _ _ => argumentInProof_405 β)
       rw [nsmul_eq_mul] at hsum
       push Not at hA
       obtain ⟨β, hβ⟩ : (S.topIdentity \ G.existsMatrixFull).Nonempty := by

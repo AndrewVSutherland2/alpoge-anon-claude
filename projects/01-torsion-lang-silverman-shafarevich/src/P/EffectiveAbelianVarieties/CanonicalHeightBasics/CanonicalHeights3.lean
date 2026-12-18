@@ -89,7 +89,7 @@ theorem detLog {p l n r r' a M N D : ℕ} {Δ : ℝ} (pp : p.Prime) (pl : l.Prim
       v ϖ * (dNotMemAdjoin v (μ * γ j i) * dNotMemAdjoin v (s ∘ (μ * γ j i)))) → (∀ i ∈ I, μ * α j i ≠ 0 ∧ s ∘ (μ * β j i) ≠ 0 ∧ ¬ CoreCondition v (μ * α j i) (s ∘ (μ * β j i))) →
       a * ((I.card : ℝ) + r' - r) * -Real.log (v ϖ) ≤ Δ) :
     r * M * Real.log p ≤ 2 * D * ∑ i, |Real.log (v (c i))| ∨ a * r * Real.log p ≤ 4 * N * D * Δ := by
-  obtain ⟨π, hMapNatCastIff, hAlgebraMapNeZero_2, isUnitInProof_122, hπ⟩ := hPowIdentity_18
+  obtain ⟨π, hMapNatCastIff, argumentInProof_406, isUnitInProof_122, hπ⟩ := hPowIdentity_18
   obtain ⟨ϖ, hInlInr_11, valuedInProof, hPowDistinctFinrankBound, hϖ⟩ := inlInr_6
   have logLeNatAbs : ∀ z ∈ F, z ≠ 0 → v z < 1 → Real.log p ≤ D * -Real.log (v z) ∧ 0 ≤ -Real.log (v z) := fun z m z0 z1Impl => by
     have := Real.log_le_log (pow_pos (v.pos z0) D) (d z m z1Impl)
@@ -97,7 +97,7 @@ theorem detLog {p l n r r' a M N D : ℕ} {Δ : ℝ} (pp : p.Prime) (pl : l.Prim
     exact ⟨by linarith, neg_nonneg.2 (Real.log_nonpos (v.nonneg z) z1Impl.le)⟩
   choose m hm using fun i => hπ _ (hc i).1 (hc i).2.1
   refine (logPos_2 tendstoGtAtTop hN j m).imp (fun h => ?_) fun ⟨j₀, m₀, I, hI, h⟩ => ?_
-  · obtain ⟨l1, analyticAtInProof⟩ := logLeNatAbs π (hF π hMapNatCastIff).1 hAlgebraMapNeZero_2 isUnitInProof_122
+  · obtain ⟨l1, analyticAtInProof⟩ := logLeNatAbs π (hF π hMapNatCastIff).1 argumentInProof_406 isUnitInProof_122
     have h1 := (Finset.card_nsmul_le_sum (Finset.univ.filter fun i => (M : ℤ) < |m i|) (fun i => |Real.log (v (c i))|) (M * -Real.log (v π)) fun i hi => by
       rw [hm, Real.log_zpow, abs_mul, abs_of_nonpos (neg_nonneg.1 analyticAtInProof)]
       exact mul_le_mul_of_nonneg_right (by exact_mod_cast (Finset.mem_filter.1 hi).2.le) analyticAtInProof).trans (Finset.sum_le_univ_sum_of_nonneg fun i => abs_nonneg _)
@@ -121,7 +121,7 @@ theorem detLog {p l n r r' a M N D : ℕ} {Δ : ℝ} (pp : p.Prime) (pl : l.Prim
       have p2 := forallFinTwoSignIdentityMap (π ^ (-m i)) (hc i).2.2.2.2
       rw [mul_assoc] at p2
       have u := mvPolynomialIdentity sumLeMul pp pl ne (vp.trans_lt (inv_lt_one_of_one_lt₀ (by exact_mod_cast pp.one_lt))) (hc i).2.2.1
-      exact signIdentity sumLeMul hs (forallFinTwoSignIdentityMap _ (hc i).2.2.2.1) p2 (existsTotalDegree (primeMemOrMem hSubalgebraEqForallFinTwo (oβ _ i)) p2) (by rw [map_mul, map_zpow₀, hm, ← zpow_add₀ (v.pos hAlgebraMapNeZero_2).ne', add_neg_cancel, zpow_zero]) u.1 u.2
+      exact signIdentity sumLeMul hs (forallFinTwoSignIdentityMap _ (hc i).2.2.2.1) p2 (existsTotalDegree (primeMemOrMem hSubalgebraEqForallFinTwo (oβ _ i)) p2) (by rw [map_mul, map_zpow₀, hm, ← zpow_add₀ (v.pos argumentInProof_406).ne', add_neg_cancel, zpow_zero]) u.1 u.2
     have h2 : r + 4 * N * r ≤ 4 * N * (I.card + r') := by
       rcases le_total r r' with q | q
       · nlinarith [Nat.mul_le_mul_left (4 * N) q]
@@ -287,7 +287,7 @@ theorem CanonicalHeights.P.canonicalHeights_27 (canonicalHeights_6 : CanonicalHe
     (by exact_mod_cast (Nat.pow_le_pow_right x0 h).trans (h2.trans (Nat.pow_le_pow_right (by omega) SubPairwiseCondition))) (by linarith)) factorialBound
   have uniformPoints_5 : ∀ m ≤ 198 + 398 * (g * g), (X : ℝ) ^ m ≤ U := fun m h => (le_mul_of_one_le_right (by positivity) (by linarith)).trans (finrankEqSubmodule m h)
   obtain ⟨W, eW⟩ : ∃ W, W = (X ^ 199) ^ (g * g) := ⟨_, rfl⟩
-  obtain ⟨F, submoduleZMod_2, matrixZModEqEval_2, hF⟩ := detIdentity_2 k' s
+  obtain ⟨F, argumentInProof_439, matrixZModEqEval_2, hF⟩ := detIdentity_2 k' s
   replace matrixZModEqEval_2 := matrixZModEqEval_2.trans (Nat.pow_le_pow_left (show _ ≤ X by omega) 2)
   have hFinrankEqBy_21 : Module.finrank ℚ k' ≤ X ^ 2 := le_trans (by omega) (Nat.le_self_pow two_ne_zero X)
   have hAddSubgroupEqBy : ∀ a ∈ submoduleInProof_6 S W, a ∈ AddSubgroup.closure S := by
@@ -357,7 +357,7 @@ theorem CanonicalHeights.P.canonicalHeights_27 (canonicalHeights_6 : CanonicalHe
     have a1 := fun i => yb m d e _ (hz i) _ le_rfl
     have a2 := fun i => yb m d e _ (hz i) 1 (pow_pos x0 _)
     simp only [one_nsmul] at a2
-    refine ((logHeightBound_8 F r (X ^ 2) _ submoduleZMod_2 matrixZModEqEval_2 dt fun i => mulGt_115 (c0 _) j (mulMemMulNeZeroMap (prodMemPowNeZeroMap _ (a1 i).2) (prodMemPowNeZeroMap _ (a2 i).2))).1 P' v fun p m => v1 p (constantCoeffEqAdd m)).trans ?_
+    refine ((logHeightBound_8 F r (X ^ 2) _ argumentInProof_439 matrixZModEqEval_2 dt fun i => mulGt_115 (c0 _) j (mulMemMulNeZeroMap (prodMemPowNeZeroMap _ (a1 i).2) (prodMemPowNeZeroMap _ (a2 i).2))).1 P' v fun p m => v1 p (constantCoeffEqAdd m)).trans ?_
     have a3 := Finset.sum_le_card_nsmul Finset.univ _ _ fun i _ => (mulLeAdd hk (isUnitComap.ne _) (isUnitComap.ne _) (c0 (z i)) j (a1 i).1 (a2 i).1).trans
       (mul_le_mul_of_nonneg_right (Nat.cast_le.2 k3) (by linarith))
     rw [Finset.card_fin, nsmul_eq_mul, Nat.cast_pow] at a3
@@ -375,7 +375,7 @@ theorem CanonicalHeights.P.canonicalHeights_27 (canonicalHeights_6 : CanonicalHe
   have matrixInProof_23 : ∀ i, cc i ∈ k' := fun i => existsTotalDegree (hSubGt_3 _ _ (ha i) 0 _ (by simp)) (c3Impl i)
   refine sMemEval (e := fun p => ∑ i, |Real.log (v p (cc i))|) (Δ := fun p => logDet (v p) (of fun i l => c (a i, a i + b) * row (matrixLog x s) (X ^ 33) a₁ b₁ (a i, a i + b) (j l)) +
     logDet (v p) (of fun i l => c (a' i, a' i) * row (matrixLog x s) (X ^ 33) a₁ b₁ (a' i, a' i) (j l))) tendstoGtAtTop (by omega) (show l ≤ X by omega) (by omega) ZX (uniformPoints_5 3 (by omega)) hP (fun p m ne => detLog (s := s) (k := k') (c := cc) (j := jjImpl) (ζ := lexInProof_3) (v1 p m).1 pl ne (v1 p m).2.1 (v1 p m).2.2
-    (fun z h h' => by rw [← v3 p m z h]; exact v2 p m z h') hF ((val F _ submoduleZMod_2 matrixZModEqEval_2).1 p _ (v1 p m)).1 ((val k' _ fd hFinrankEqBy_21).1 p _ (v1 p m)).2 ((val F _ submoduleZMod_2 matrixZModEqEval_2).1 p _ (v1 p m)).2
+    (fun z h h' => by rw [← v3 p m z h]; exact v2 p m z h') hF ((val F _ argumentInProof_439 matrixZModEqEval_2).1 p _ (v1 p m)).1 ((val k' _ fd hFinrankEqBy_21).1 p _ (v1 p m)).2 ((val F _ argumentInProof_439 matrixZModEqEval_2).1 p _ (v1 p m)).2
     (fun j i => Pm j *ᵥ optionEquivLeftEqZero _ (x (a i))) (fun j i => Pm j *ᵥ optionEquivLeftEqZero _ (x (a i + b))) (fun j i => Pm j *ᵥ optionEquivLeftEqZero _ (x (a' i))) (fun j i => hSubGt_3 j _ (ha i) 1 _ (by simp))
     (fun j i => hSubGt_3 j _ (ha' i) 0 _ (by simp)) (fun i => ⟨matrixInProof_23 i, c1 i, c2 i, c3Impl i, ofNatCond i⟩) tendstoGtAtTop ((Nat.mul_le_mul_right _ (hn.trans (Nat.pow_le_pow_left naturalInProof_3 3))).trans lieInProof_5)
     (hr.trans (Nat.mul_le_mul_left _ (submoduleSpanOfFiniteLe (Set.subset_union_right (s := ringHomEqSupport (submoduleInProof_6 S W) b))))) fun j₀ μ ϖ I =>

@@ -15,7 +15,7 @@ theorem rangePolynomialIdentityLe {a κ : ℝ} (hκ : 0 < κ) (hLtInProof_12 : �
   have ha : 0 < a := by linarith
   have hl : (z.2 : ℝ) ^ (2 / 3 : ℝ) ≤ z.2 := by
     simpa using Real.rpow_le_rpow_of_exponent_le hvImpl (show (2 / 3 : ℝ) ≤ 1 by norm_num)
-  have hAlgebraMapNeZero : 0 ≤ (z.2 : ℝ) ^ (2 / 3 : ℝ) := by positivity
+  have argumentInProof_405 : 0 ≤ (z.2 : ℝ) ^ (2 / 3 : ℝ) := by positivity
   have h1 := abs_sub_abs_le_abs_sub (z.1 : ℝ) (a * (z.2 : ℝ) ^ (2 / 3 : ℝ))
   rw [abs_of_nonneg (by positivity : 0 ≤ a * (z.2 : ℝ) ^ (2 / 3 : ℝ))] at h1
   unfold logHeightLeFinrank_2; rw [abs_of_pos (by linarith : (0 : ℝ) < z.2)]; nlinarith

@@ -56,7 +56,7 @@ import P.DiophantineApplications.DirectionalValuations.EpsDetFinThree
 import P.DiophantineApplications.DirectionalValuations.MaxDepthApplyRules
 import P.DiophantineApplications.DirectionalValuations.EtaleCoordinates
 import P.DiophantineApplications.DirectionalValuations.ZetaDifNeg
-import P.DiophantineApplications.DirectionalValuations.FiniteTypeSubalgebra
+import P.DiophantineApplications.DirectionalValuations.EqOfAddToLex
 import P.DiophantineApplications.DirectionalValuations.Submodule
 import P.DiophantineApplications.DirectionalValuations.WithZeroMap2
 import P.DiophantineApplications.DirectionalValuations.MulLtMulIffOfPosLeftDir
@@ -95,7 +95,7 @@ import P.DiophantineApplications.FourTermFunctionFields.ZeroLeFrob
 import P.DiophantineApplications.WronskianRatioBounds.Term2
 import P.DiophantineApplications.FourTermFunctionFields.Valuation
 
-namespace Arithmetic.SubIffFamCondition
+namespace Arithmetic.FourTermHeightBounds
 
 section CurvesImpl
 open Polynomial Corollaries Arithmetic.PadicValuationGraphs
@@ -145,7 +145,7 @@ theorem genSubmoduleSubmodule : PermCondition ∧ SubWordMatrixWordData :=
   have c := choiceCondition r
   have t := arithmeticCarrier_2 r c
   have e := neZeroIffExists t (submoduleInProof_397 r c t) (submoduleInProof_372 r c t) subalgebraElim_2 primrecSucc_2 resolveLeft_2
-  ⟨inlPrimrecSucc c t subalgebraElim_2 primrecSucc_2 resolveLeft_2 e (finiteTypeSubalgebra r c t) (submoduleInProof_516 r c t)
+  ⟨inlPrimrecSucc c t subalgebraElim_2 primrecSucc_2 resolveLeft_2 e (noBoundedPairingInAllDirections r c t) (submoduleInProof_516 r c t)
       (submoduleInProof_378 r c t) (haveIComapIdentity r c t),
     choiceCondition_2 c subalgebraElim_2 primrecSucc_2 resolveLeft_2 e (mvPolynomialNeAeval_4 r c t) charZeroCharZeroOfInjectiveAlgebra_28 (submoduleInProof_434 r c t)⟩
 end FourTermEighthPowers
@@ -170,4 +170,4 @@ theorem curvesLevelSeven : GenusTranscendentalCondition :=
       (matrixBound_214 arithmeticInProof_248 dirPointSubmodule neZeroIffExists_2 bneInProof))
     LevelSeven.ExplicitInequalitiesImpl.irreducibleXPowSubCIrreducibleOf genusRangeIcc
 
-end Arithmetic.SubIffFamCondition
+end Arithmetic.FourTermHeightBounds

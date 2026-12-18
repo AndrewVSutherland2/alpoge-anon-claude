@@ -22,11 +22,11 @@ theorem small {P : memPts D.n} (p : subringMvPolynomial R P) {J : Set (Fin D.n)}
   have d : elimCard (A 40 R) (diagonalFMembership (idealIdentity ℝ P⁻¹) J) := by
     unfold diagonalFMembership AbsLeAbsOfNonnegCondition
     exact mvPolynomialValuationSubring (sAImpl s.1) 40
-  have h := ((ncardBound (ValInvImpTheory.factorialBound s.1) (subgroupEquivEval (sAImpl s.1) _ 40) d (x := matrixInProof_4 π) ⟨w, ⟨(q w).1 o.1, fun z m v u => N.A.jMemSubmoduleMatrix.1
+  have h := ((ncardBound (ValInvImpTheory.factorialBound s.1) (le_seq_of_le (sAImpl s.1) _ 40) d (x := matrixInProof_4 π) ⟨w, ⟨(q w).1 o.1, fun z m v u => N.A.jMemSubmoduleMatrix.1
     (o.2.1 z ((q z).2 m) v (N.A.jMemSubmoduleMatrix.2 u)), by rintro v _ _ _ _ rfl rfl rfl rfl; exact o.2.2 v⟩, (transpose_map ..).symm.trans (congrArg matrixInProof_4 a),
     fun x => N.A.jMemSubmoduleMatrix.1 (b' x), fun x m => c' x (N.A.jMemSubmoduleMatrix.2 m)⟩).2 (diagonalFMembershipCountable _ _)).1
   replace h := fun i j => (ForAllDataInProof.denIsIntegral _ _ (K.P.algebraMapIff_2 (Rat.castHom ℂ) (totalDegreeEqAeval (h (i, j, ()))))).2.2.2.2.2.2 _ rfl
-  have k : (A 45 R).factorial * A 45 R ≤ A 47 R := subgroupEquivEval (sAImpl s.1) (((sAImpl s.1).mvPolynomialInProof_3 45).factorial * (sAImpl s.1).mvPolynomialInProof_3 45) 47
+  have k : (A 45 R).factorial * A 45 R ≤ A 47 R := le_seq_of_le (sAImpl s.1) (((sAImpl s.1).mvPolynomialInProof_3 45).factorial * (sAImpl s.1).mvPolynomialInProof_3 45) 47
   rw [ValInvImpTheory.addIdentity_4] at h
   generalize A 45 R = r at h k
   choose f hf using fun i j => Nat.dvd_factorial (π i j).den_pos (h i j).1

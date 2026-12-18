@@ -20,9 +20,9 @@ private theorem aEqB_23 {Y : Type} {σ σ' : ℂ → Y} {φ : Y → ℝ} {a b : 
     · filter_upwards [self_mem_nhdsWithin] with s hs
       exact pow_ne_zero 2 (norm_ne_zero_iff.2 hs)
   have hpos : 0 < |a - b| := abs_pos.2 (sub_ne_zero.2 hab)
-  have differentiableOnEqExp := (Real.tendsto_log_nhdsNE_zero.comp hsq).eventually
+  have argumentInProof_397 := (Real.tendsto_log_nhdsNE_zero.comp hsq).eventually
     (eventually_le_atBot (-(|c| + |c'| + 1) / |a - b|))
-  obtain ⟨s, hs1, hs2Impl, hEquivIdentity, hSBound_4⟩ := (hc.and (hc'.and (he.and differentiableOnEqExp))).exists
+  obtain ⟨s, hs1, hs2Impl, hEquivIdentity, hSBound_4⟩ := (hc.and (hc'.and (he.and argumentInProof_397))).exists
   set L := Real.log (‖s‖ ^ 2)
   have hL : L ≤ -(|c| + |c'| + 1) / |a - b| := hSBound_4
   have hab' : |(a - b) * L| ≤ |c| + |c'| := by

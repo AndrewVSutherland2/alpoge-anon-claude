@@ -31,7 +31,7 @@ open CoversAndRothBounds
 
 namespace torsionPointsSums
 
-theorem expBound_4 {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (g : ℕ) :
+theorem expBound_4 {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (g : ℕ) :
     Real.exp (G g) ≤ (G^[99] g : ℕ) := by
   have hidImpl : id ≤ G := fun b => by
     have h : b + 2 < (b + 2) ^ (b + 2) := Nat.lt_pow_self (by omega)

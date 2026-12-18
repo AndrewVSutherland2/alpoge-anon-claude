@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ResidueGeometry.TranscendentalAevalCondition (exis
 open Arithmetic.ScaleRegime (subringInProof)
 
 theorem haveILeRfl : SubringSupportMonomialCondition := by
-  intro _ A d C s _ _ k z R Q hf hz hA hok hQ hk hR differentiableOnEqExp hD
+  intro _ A d C s _ _ k z R Q hf hz hA hok hQ hk hR argumentInProof_397 hD
   haveI : ScaleRegime.Bd (2 : ℝ) := ⟨(by norm_num : (2 : ℝ) ≤ ((10 : ℕ) : ℝ)).trans
       (ScaleRegime.Bd.le (x := ((10 : ℕ) : ℝ)))⟩
   have h₀ : (10 : ℕ) ≤ 10 := le_rfl
@@ -27,7 +27,7 @@ theorem haveILeRfl : SubringSupportMonomialCondition := by
       (ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega))) s hok
     (dataExtIff z R hf hz) (dEqAdd.trans (by rw [← pow_succ']; gcongr <;> linarith))
     ((Real.log_le_self (by positivity)).trans ?_) hD
-  · refine (hSLeUniv.depGt (hdvd k Q hQ hk differentiableOnEqExp)).mono
+  · refine (hSLeUniv.depGt (hdvd k Q hQ hk argumentInProof_397)).mono
         (by linarith [anti (show 1 ≤ 5 by norm_num)]) fun p hp x => ?_
     have hkp : k ≤ p.1 := by
       have : s.J ≤ s.J ^ 10 := le_self_pow₀ (by linarith) (by omega)

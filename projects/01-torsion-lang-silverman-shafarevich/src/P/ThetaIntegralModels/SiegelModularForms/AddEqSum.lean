@@ -59,16 +59,16 @@ theorem addEqSum_11 (hM : 0 < M) {F G : subalgebraOpens g} {d d' : ℕ} (hF : Le
         expInProof_22 M (i.1.1.1 + i.1.2.1) (i.1.1.2 + i.1.2.2) x.1‖ := by
     intro x
     obtain ⟨hstalk, hFn⟩ := hF.normGt_2 hM x
-    obtain ⟨hEvalNeZero, hPolynomialDvdG⟩ := hG.normGt_2 hM x
-    let submoduleZMod_2 : ℕ × (arithmeticAbelianHeights g → ℤ) → ℂ := fun q => toFunCard M q.1 q.2 F * expInProof_22 M q.1 q.2 x.1
+    obtain ⟨argumentInProof_412, hPolynomialDvdG⟩ := hG.normGt_2 hM x
+    let argumentInProof_439 : ℕ × (arithmeticAbelianHeights g → ℤ) → ℂ := fun q => toFunCard M q.1 q.2 F * expInProof_22 M q.1 q.2 x.1
     let subgroupNormSq : ℕ × (arithmeticAbelianHeights g → ℤ) → ℂ := fun q => toFunCard M q.1 q.2 G * expInProof_22 M q.1 q.2 x.1
-    have hmul : HasSum (fun p : (ℕ × (arithmeticAbelianHeights g → ℤ)) × (ℕ × (arithmeticAbelianHeights g → ℤ)) => submoduleZMod_2 p.1 * subgroupNormSq p.2)
+    have hmul : HasSum (fun p : (ℕ × (arithmeticAbelianHeights g → ℤ)) × (ℕ × (arithmeticAbelianHeights g → ℤ)) => argumentInProof_439 p.1 * subgroupNormSq p.2)
         (F.1 x * G.1 x) :=
-      HasSum.mul (f := submoduleZMod_2) (g := subgroupNormSq) hstalk hEvalNeZero (summable_mul_of_summable_norm (f := submoduleZMod_2) (g := subgroupNormSq) hFn hPolynomialDvdG)
-    have hnorm : Summable fun p : (ℕ × (arithmeticAbelianHeights g → ℤ)) × (ℕ × (arithmeticAbelianHeights g → ℤ)) => ‖submoduleZMod_2 p.1 * subgroupNormSq p.2‖ :=
-      Summable.mul_norm (f := submoduleZMod_2) (g := subgroupNormSq) hFn hPolynomialDvdG
+      HasSum.mul (f := argumentInProof_439) (g := subgroupNormSq) hstalk argumentInProof_412 (summable_mul_of_summable_norm (f := argumentInProof_439) (g := subgroupNormSq) hFn hPolynomialDvdG)
+    have hnorm : Summable fun p : (ℕ × (arithmeticAbelianHeights g → ℤ)) × (ℕ × (arithmeticAbelianHeights g → ℤ)) => ‖argumentInProof_439 p.1 * subgroupNormSq p.2‖ :=
+      Summable.mul_norm (f := argumentInProof_439) (g := subgroupNormSq) hFn hPolynomialDvdG
     have hsupp : Function.support
-        (fun p : (ℕ × (arithmeticAbelianHeights g → ℤ)) × (ℕ × (arithmeticAbelianHeights g → ℤ)) => submoduleZMod_2 p.1 * subgroupNormSq p.2) ⊆ T := by
+        (fun p : (ℕ × (arithmeticAbelianHeights g → ℤ)) × (ℕ × (arithmeticAbelianHeights g → ℤ)) => argumentInProof_439 p.1 * subgroupNormSq p.2) ⊆ T := by
       intro p hp
       refine ⟨?_, ?_⟩
       · by_contra h
@@ -77,12 +77,12 @@ theorem addEqSum_11 (hM : 0 < M) {F G : subalgebraOpens g} {d d' : ℕ} (hF : Le
         rw [hF.valueEqZero_202 hM _ h, zero_mul, zero_mul]
       · by_contra h
         refine hp ?_
-        change submoduleZMod_2 p.1 * (toFunCard M p.2.1 p.2.2 G * expInProof_22 M p.2.1 p.2.2 x.1) = 0
+        change argumentInProof_439 p.1 * (toFunCard M p.2.1 p.2.2 G * expInProof_22 M p.2.1 p.2.2 x.1) = 0
         rw [hG.valueEqZero_202 hM _ h, zero_mul, mul_zero]
     have htermImpl : ∀ i : T, toFunCard M i.1.1.1 i.1.1.2 F * toFunCard M i.1.2.1 i.1.2.2 G *
-        expInProof_22 M (i.1.1.1 + i.1.2.1) (i.1.1.2 + i.1.2.2) x.1 = submoduleZMod_2 i.1.1 * subgroupNormSq i.1.2 := by
+        expInProof_22 M (i.1.1.1 + i.1.2.1) (i.1.1.2 + i.1.2.2) x.1 = argumentInProof_439 i.1.1 * subgroupNormSq i.1.2 := by
       intro i
-      simp only [submoduleZMod_2, subgroupNormSq]
+      simp only [argumentInProof_439, subgroupNormSq]
       rw [expIdentity_54]
       ring
     have hvImpl : (F * G).1 x = F.1 x * G.1 x := rfl

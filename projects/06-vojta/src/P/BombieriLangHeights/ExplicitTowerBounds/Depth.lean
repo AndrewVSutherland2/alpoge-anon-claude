@@ -6,7 +6,7 @@ noncomputable section
 namespace Arithmetic.TowerFactorials
 open AbcStatement NumberField MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SharpForm Arithmetic.ExplicitHeights Arithmetic.DivisorialModels Real
 
-def rankLePow (a b : ℕ) : ℕ := (b + 2) ^ 2 ^ (10 ^ 5 * (a + 1))
+def explicitGrowth (a b : ℕ) : ℕ := (b + 2) ^ 2 ^ (10 ^ 5 * (a + 1))
 def depth (g : ℕ) : ℕ := tower 2 (10 ^ 24 * (g + 2) ^ 2)
 def sizeDepth_2 (g : ℕ) : ℕ := size (depth g + dimInProof (g + 1) 2)
 def countImpl (g : ℕ) : ℕ := 2 ^ (sizeDepth_2 g + 1)
@@ -15,9 +15,9 @@ def towerFactorial (g : ℕ) : ℕ := tower 3 (10 ^ 15 * (factorialInProof_31 (G
 
 def CharZeroIsTranscendenceBasis_7 : Prop := SizeCalculus.AlgOfSizeNatAbsCondition fun g => (g + 2) ^ 200
 def CharZeroIsTranscendenceBasis_6 : Prop := ∀ (a : ℕ) (K : Type) [Field K] [CharZero K] (n : ℕ) (z : Fin n → K),
-  IsTranscendenceBasis ℚ z → n ≤ a → MatrixUpdateCondition a (rankLePow a) z
-def LamSizeCondition : Prop := ∀ a i, 0 < i → lamInProof a (rankLePow a)^[i]
-def SizeDepthCondition_3 : Prop := ∀ g, let G := (rankLePow (g + 1))^[99 ^ 9 * (2 * (g + 1) + 1)]
+  IsTranscendenceBasis ℚ z → n ≤ a → MatrixUpdateCondition a (explicitGrowth a) z
+def LamSizeCondition : Prop := ∀ a i, 0 < i → lamInProof a (explicitGrowth a)^[i]
+def SizeDepthCondition_3 : Prop := ∀ g, let G := (explicitGrowth (g + 1))^[99 ^ 9 * (2 * (g + 1) + 1)]
   G^[(2 * G (G g) + 1) * G g] g ≤ size (depth g)
 def CharZeroGenCondition : Prop := ∀ (K F ι : Type) [Field K] [CharZero K] [Field F] [CharZero F] (x : ι → K) (y : ι → F),
   gen x = ⊤ → Specialises x y → ∃ z : PointImpl K F, (∀ b, x b ∈ z.A) ∧ z.val ∘ x = y ∧ EffectiveLogDerivatives.SubmonoidEtaleCoordinatesIsOpenData z ∧

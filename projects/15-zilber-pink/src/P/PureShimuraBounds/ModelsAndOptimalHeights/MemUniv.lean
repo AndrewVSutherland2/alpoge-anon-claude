@@ -1,4 +1,4 @@
-import P.PureShimuraBounds.ModelsAndOptimalHeights.ElimCondition
+import P.PureShimuraBounds.ModelsAndOptimalHeights.CompatibleSeparatingForms
 import P.PureShimuraBounds.ModelsAndOptimalHeights.ForAllDataFrameCondition
 import P.PureShimuraBounds.ModelsAndOptimalHeights.UpForallMemRange2
 import P.PureShimuraBounds.AlgebraicPointConditions.AckAckMonoLeft
@@ -7,7 +7,7 @@ set_option autoImplicit false
 namespace PureShimuraBounds.SubgroupEqDivIffTheory.EvalSubmoduleCondition
 open PureShimura
 
-theorem memUniv (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition) (n1 : SiegelModularVarieties.F.submoduleMatrix) (a : RelativeFormImpl) (b : CoeffCondition) : ForAllDataFrameCondition_4 :=
+theorem memUniv (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition) (n1 : SiegelModularVarieties.F.submoduleMatrix) (a : RelativeFormImpl) (b : OptimalBoundsAndSpecialEquations) : ForAllDataFrameCondition_4 :=
     fun n L J M s m smImpl M0 M3Impl l r θ ζ finsuppAntidiagIffDegree => by
   have modelInProof_6 := F.T2Impl.modelInProof_11 finsuppAntidiagIffDegree (sBound_7 s)
   have e : SubmoduleSpanCondition_10 L J θ M fun ω => ackermannBound (ω + s) := fun Γ u v S => by

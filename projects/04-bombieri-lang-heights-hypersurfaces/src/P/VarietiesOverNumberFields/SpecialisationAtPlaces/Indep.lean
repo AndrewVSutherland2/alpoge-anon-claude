@@ -15,7 +15,7 @@ theorem exceptionalInProof {e e' : ℕ} {σ R : Type} [CommRing R] {t : σ → R
   obtain ⟨H, hH, ⟨hd, hc⟩, hz⟩ := ht
   exact ⟨H, hH, ⟨hd.trans h, hc.trans (Nat.pow_le_pow_right (by norm_num) h)⟩, hz⟩
 
-theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b))
 
 theorem eqOrNeInvZeroEq {K F : Type} [Field K] [Field F] (z : PointImpl K F) {y : K} (hy : y ∈ z.A)

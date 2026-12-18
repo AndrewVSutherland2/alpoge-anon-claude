@@ -5,7 +5,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGeometry.ResidueGaussianGeometry p} {n : ℕ}
 
@@ -57,6 +57,6 @@ def MatrixAlgCondition (ξ : SubmoduleZModCarrier W n) {B : Type} [Fintype B] [D
     (L : ∀ i, Matrix (τ i) B (WittVectorSubfieldCarrier p)) (a : ∀ i, τ i × Fin n → ℝ≥0), IsUniformLocal (fun ω α => Z α ω) → (∀ i, OrthonormalCondition (L i)) →
     ∃ E : B → MixedSampleSpace → ZMod (p ^ n), IsUniformLocal (fun ω α => E α ω) ∧ ∀ ε > 0,
       ∃ (Φ Ψ : W.M.toSubmoduleSystem.Hom W.M.toSubmoduleSystem) (hΦ : FiniteMassSubmoduleSystem.SubAppCondition Φ) (hΨ : FiniteMassSubmoduleSystem.SubAppCondition Ψ),
-        (∀ y, isHomogeneousInProof hΦ (isHomogeneousInProof hΨ y) = y) ∧ ∀ i, CondSuccCondition (isHomogeneousInProof hΦ (ξ E (L i) (a i))) (ξ Z (L i * g) (a i)) ε
+        (∀ y, isHomogeneousInProof hΦ (isHomogeneousInProof hΨ y) = y) ∧ ∀ i, ShiftClose (isHomogeneousInProof hΦ (ξ E (L i) (a i))) (ξ Z (L i * g) (a i)) ε
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl

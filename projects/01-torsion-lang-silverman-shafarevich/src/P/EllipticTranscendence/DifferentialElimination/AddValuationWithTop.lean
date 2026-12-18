@@ -47,9 +47,9 @@ theorem finiteDimensionalInProof_35 {argumentInProof_168 K : Type} [Field argume
   exact Module.Finite.trans E K
 
 theorem pEqZero_3 {argumentInProof_168 K : Type*} [Field argumentInProof_168] [Field K] [Algebra argumentInProof_168 K] {l : K}
-    (hl : Transcendental argumentInProof_168 l) (hAlgebraMapNeZero : l ≠ 0) {n : ℕ} (hn : 0 < n) (p q : argumentInProof_168[X])
+    (hl : Transcendental argumentInProof_168 l) (argumentInProof_405 : l ≠ 0) {n : ℕ} (hn : 0 < n) (p q : argumentInProof_168[X])
     (h : l ^ n * aeval l p = aeval l⁻¹ q) : p = 0 := by
-  letI : Invertible l⁻¹ := invertibleOfNonzero (inv_ne_zero hAlgebraMapNeZero)
+  letI : Invertible l⁻¹ := invertibleOfNonzero (inv_ne_zero argumentInProof_405)
   set d := q.natDegree
   have hr := eval₂_reflect_mul_pow (algebraMap argumentInProof_168 K) l⁻¹ d q le_rfl
   rw [invOf_eq_inv, inv_inv] at hr
@@ -185,12 +185,12 @@ theorem gamNonpos {K : Type*} [Field K] (v : AddValuation K (WithTop ℤ)) (x : 
 
 theorem hfinFiniteDimensional (hG : IsogenyEstimates.G.CharZeroTranscendentalCondition_12) : IsogenyEstimates.M.AlgebraicNumbersIsCMCondition := by
   intro argumentInProof_168 K _ _ _ _ s ddImpl l l' hsetImpl hValueNeZero_41 hOneDistinct_3 Ψ hΨ
-  obtain ⟨hs, hfin, hdl, hAlgebraMapNeZero, hl1Impl⟩ := hsetImpl
+  obtain ⟨hs, hfin, hdl, argumentInProof_405, hl1Impl⟩ := hsetImpl
   have hfin' : FiniteDimensional argumentInProof_168⟮s⟯ K := hfin
   have htlImpl : Transcendental argumentInProof_168 l := transcendentalInProof_22 ddImpl hdl
   have hLinearIndependentGtAeval : ddImpl l⁻¹ ≠ 0 := by
     rw [Derivation.leibniz_inv, smul_eq_mul]
-    exact mul_ne_zero (neg_ne_zero.2 (pow_ne_zero _ (inv_ne_zero hAlgebraMapNeZero))) hdl
+    exact mul_ne_zero (neg_ne_zero.2 (pow_ne_zero _ (inv_ne_zero argumentInProof_405))) hdl
   have hLinearIndependentEqSubtype := transcendentalInProof_22 ddImpl hLinearIndependentGtAeval
   have depInProof_134 : FiniteDimensional argumentInProof_168⟮l⟯ K := finiteDimensionalInProof_35 hs hfin' htlImpl
   have hFiniteDimensionalIdentity_8 : FiniteDimensional argumentInProof_168⟮l⁻¹⟯ K := finiteDimensionalInProof_35 hs hfin' hLinearIndependentEqSubtype
@@ -202,7 +202,7 @@ theorem hfinFiniteDimensional (hG : IsogenyEstimates.G.CharZeroTranscendentalCon
       (fun c => by simp [Derivation.coe_restrictScalars])
       (fun h => hdl (by simpa [Derivation.coe_restrictScalars] using DFunLike.congr_fun h l))
     simp only [Derivation.coe_restrictScalars] at h1 h2
-    refine gamNonneg ((π / ddImpl π) • ddImpl) (v := v) (π := π) ?_ hvImpl.2.2 ?_ ?_ hAlgebraMapNeZero hl1Impl hValueNeZero_41 hOneDistinct_3
+    refine gamNonneg ((π / ddImpl π) • ddImpl) (v := v) (π := π) ?_ hvImpl.2.2 ?_ ?_ argumentInProof_405 hl1Impl hValueNeZero_41 hOneDistinct_3
       Ψ ?_
     · simpa using h1
     · intro g hg; simpa using h2 g hg
@@ -249,7 +249,7 @@ theorem hfinFiniteDimensional (hG : IsogenyEstimates.G.CharZeroTranscendentalCon
       Algebra.norm_algebraMap, IntermediateField.coe_mul, IntermediateField.coe_pow,
       AdjoinSimple.coe_gen, hp]
   rw [hmul] at hq
-  have hp0 := pEqZero_3 htlImpl hAlgebraMapNeZero Module.finrank_pos p q hq
+  have hp0 := pEqZero_3 htlImpl argumentInProof_405 Module.finrank_pos p q hq
   rw [hp0, map_zero] at hp
   have hn0Impl : Algebra.norm argumentInProof_168⟮l⟯ (Ψ 0 2) = 0 := by exact_mod_cast hp
   exact Algebra.norm_eq_zero_iff.1 hn0Impl

@@ -225,16 +225,16 @@ theorem famInProof_5 {E : FieldCharZeroCharZeroQuotData} {ι : Type} [Fintype ι
 theorem hcardValuationCondition_2 (cone : ArithmeticAbelianHeightsCondition_55) (model : ValuationConditionArithmetic) (shape : ValuationConditionCharZeroCondition)
     (cert : CardConditionCondition) : LiftCondition_3 := by
   intro hx'UInProof_2 G G' hJImpl hT E s ρ ι α β γ _ _ _ _ w θ u v T finInfLeD hcard hy ha hu hvImpl
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   obtain ⟨L, _, _, _, X, n, hX, ⟨C⟩⟩ := cone G hG hT E s ρ ι α β w θ u T finInfLeD hcard hy ha hu
-  have hs₀ : s ≤ G^[99 ^ 2] s := hG.bLePow _ _
+  have hs₀ : s ≤ G^[99 ^ 2] s := hG.le_iterate _ _
   obtain ⟨M⟩ := model G hG hT E (G^[99 ^ 2] s) ρ n ι α β γ L w θ u v X (famInProof_5 finInfLeD hs₀)
     (hcard.trans hs₀) hu hvImpl hX C
   obtain ⟨M', hshapeImpl⟩ := shape G hG _ ρ n ι α β γ E.K L w θ u v X M
   obtain ⟨c⟩ := cert hx'UInProof_2 G hG hT _ ρ n ι α β γ E.K L w θ u v X M' hshapeImpl
   have hb : ∀ m ≤ 4 * 99 ^ 2, G^[m] s ≤ G' s := fun m hm =>
-    (hG.powLeSize hm le_rfl).trans ((hG.powLeJump_2 (le_trans (by norm_num)
-      ((hG.powBoundInProof_54 s).trans (hG.powLeSize (by norm_num) le_rfl)))).trans (by simpa using hJImpl.2 s))
+    (hG.iterate_mono hm le_rfl).trans ((hG.powLeJump_2 (le_trans (by norm_num)
+      ((hG.powBoundInProof_54 s).trans (hG.iterate_mono (by norm_num) le_rfl)))).trans (by simpa using hJImpl.2 s))
   have h4 : G^[99 ^ 2] (G^[99 ^ 2] (G^[99 ^ 2] (G^[99 ^ 2] s))) = G^[4 * 99 ^ 2] s := by
     rw [← Function.iterate_add_apply, ← Function.iterate_add_apply, ← Function.iterate_add_apply]
     ring_nf

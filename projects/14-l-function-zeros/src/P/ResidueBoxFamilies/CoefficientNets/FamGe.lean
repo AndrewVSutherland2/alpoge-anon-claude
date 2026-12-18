@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxFamilies.CoefficientNets.IcoRowLeIcoIndicator
-public import P.ResidueBoxFamilies.CoefficientNets.NumberFieldFinrankCondition
+public import P.ResidueBoxFamilies.CoefficientNets.WindowProfilesHaveCells
 public import P.ResidueBoxFamilies.CoefficientNets.LogLeCard
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound2
 public import P.ResidueBoxFamilies.FamilyOperations.LamFix
@@ -21,15 +21,15 @@ namespace ArtinLSeries.CoefficientNets.NeZeroMeasureTheoryTheory_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
-theorem famGe {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {κ m k d Q q' i₀ kl hMap : ℕ} [NeZero Q]
-    [NeZero q'] (factorialInProof_2 : k + (d + 1) = m) (hmn : m ≤ sc.n) (hK : i₀ + hMap ≤ g.K) (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc)
+theorem famGe {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {κ m k d Q q' i₀ kl argumentInProof_413 : ℕ} [NeZero Q]
+    [NeZero q'] (factorialInProof_2 : k + (d + 1) = m) (hmn : m ≤ sc.n) (hK : i₀ + argumentInProof_413 ≤ g.K) (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     (hAddLeFoldl : sc.T ^ (1 / 2000 : ℝ) + 21 * Real.log sc.T ≤ sc.T ^ (1 / 1000 : ℝ))
     (hcard : ((κ * (m + 1) : ℕ) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
-    (hSMemQ : NumberFieldFinrankCondition_9 w sc g i₀ kl hMap m Q) (hsq : NumberFieldFinrankCondition_9 w sc g i₀ kl hMap m q')
+    (hSMemQ : WindowProfilesHaveCells w sc g i₀ kl argumentInProof_413 m Q) (hsq : WindowProfilesHaveCells w sc g i₀ kl argumentInProof_413 m q')
     (hq : (q' : ℝ) * sc.T ^ 10 ≤ Q) (hQ : Real.log Q ≤ sc.T ^ (1 / 2000 : ℝ))
-    (ζ₁ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoRow g i₀ kl hMap m d α.2))
-    (ζ₂ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl hMap β))
-    (ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoRow g i₀ kl hMap m (d + 1) α.2))
+    (ζ₁ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoRow g i₀ kl argumentInProof_413 m d α.2))
+    (ζ₂ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl argumentInProof_413 β))
+    (ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoRow g i₀ kl argumentInProof_413 m (d + 1) α.2))
     (h₁ : ∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α)) (h₂ : ∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₂ β)) (h : ∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) :
     FamilyOperations.CondSuccCondition (famMatrix_3 (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ₁ α).toFamImpl))
         (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.pi fun β => (ζ₂ β).toFamImpl))))
@@ -52,26 +52,26 @@ theorem famGe {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTends
     ring
   · intro β Z X' setoidInProof_19
     have mulLeAdd : ((RowMeasureTheoryTheory.up injRingHom β).2 : ℕ) ≤ k := Nat.le_of_lt_succ β.2.isLt
-    obtain ⟨hs1, hs2Impl, hle, hbase, honeImpl⟩ := rowIdentity_8 (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap) factorialInProof_2 mulLeAdd
-    obtain ⟨hHbase, hMeasurableConditionIdentity_2, htBImpl, hOMembership_3⟩ := RowMeasureTheoryTheory.measurableConditionRow (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap)
+    obtain ⟨hs1, hs2Impl, hle, hbase, honeImpl⟩ := rowIdentity_8 (g := g) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413) factorialInProof_2 mulLeAdd
+    obtain ⟨hHbase, hMeasurableConditionIdentity_2, htBImpl, hOMembership_3⟩ := RowMeasureTheoryTheory.measurableConditionRow (g := g) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413)
       (n := sc.n) hK hmn factorialInProof_2 mulLeAdd
-    obtain ⟨hHbase_3, htS, hHbase_6⟩ := measurableConditionEqIcoRow (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap) hK (n := sc.n) (k := k)
+    obtain ⟨hHbase_3, htS, hHbase_6⟩ := measurableConditionEqIcoRow (g := g) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413) hK (n := sc.n) (k := k)
       (row := (RowMeasureTheoryTheory.up injRingHom β).2) (by omega)
-    obtain ⟨hOfApplyEqMin, htMImpl, hHbase_5⟩ := measurableConditionEqIcoRow (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap) hK (n := sc.n) (k := m)
+    obtain ⟨hOfApplyEqMin, htMImpl, hHbase_5⟩ := measurableConditionEqIcoRow (g := g) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413) hK (n := sc.n) (k := m)
       (row := (RowMeasureTheoryTheory.up injRingHom β).2) hmn
-    obtain ⟨-, -, factorialInProof_189⟩ := measurableConditionLeIcoRow (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap) hK hmn d (RowMeasureTheoryTheory.up injRingHom β).2
-    have htop : ∀ j μ, rowInProof_4 m k (icoRow g i₀ kl hMap m d) (RowMeasureTheoryTheory.up injRingHom β).2 j μ +
-        (1 - degreeGapRatio m k) * oneGt_2 (icoRow g i₀ kl hMap m d) (RowMeasureTheoryTheory.up injRingHom β).2 j μ ≤
-        icoRow_2 g i₀ kl hMap m (RowMeasureTheoryTheory.up injRingHom β).2 j μ := fun j μ => by
+    obtain ⟨-, -, factorialInProof_189⟩ := measurableConditionLeIcoRow (g := g) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413) hK hmn d (RowMeasureTheoryTheory.up injRingHom β).2
+    have htop : ∀ j μ, rowInProof_4 m k (icoRow g i₀ kl argumentInProof_413 m d) (RowMeasureTheoryTheory.up injRingHom β).2 j μ +
+        (1 - degreeGapRatio m k) * oneGt_2 (icoRow g i₀ kl argumentInProof_413 m d) (RowMeasureTheoryTheory.up injRingHom β).2 j μ ≤
+        icoRow_2 g i₀ kl argumentInProof_413 m (RowMeasureTheoryTheory.up injRingHom β).2 j μ := fun j μ => by
       have h := factorialInProof_189 j μ
       rw [hs1] at h
       simpa [Pi.add_apply, Pi.smul_apply, smul_eq_mul] using h
-    have hOneGtIdentity : ∀ j μ, oneGt_2 (icoRow g i₀ kl hMap m d) (RowMeasureTheoryTheory.up injRingHom β).2 j μ = 0 ∨
-        oneGt_2 (icoRow g i₀ kl hMap m d) (RowMeasureTheoryTheory.up injRingHom β).2 j μ = 1 := fun j μ => by
+    have hOneGtIdentity : ∀ j μ, oneGt_2 (icoRow g i₀ kl argumentInProof_413 m d) (RowMeasureTheoryTheory.up injRingHom β).2 j μ = 0 ∨
+        oneGt_2 (icoRow g i₀ kl argumentInProof_413 m d) (RowMeasureTheoryTheory.up injRingHom β).2 j μ = 1 := fun j μ => by
       unfold oneGt_2
       split_ifs <;> simp
-    have gen : ∀ (a₁ a₀ : ℕ → ℝ → ℝ≥0), a₁ = icoRow g i₀ kl hMap m d (RowMeasureTheoryTheory.up injRingHom β).2 →
-        a₀ = icoRow g i₀ kl hMap m (d + 1) (RowMeasureTheoryTheory.up injRingHom β).2 →
+    have gen : ∀ (a₁ a₀ : ℕ → ℝ → ℝ≥0), a₁ = icoRow g i₀ kl argumentInProof_413 m d (RowMeasureTheoryTheory.up injRingHom β).2 →
+        a₀ = icoRow g i₀ kl argumentInProof_413 m (d + 1) (RowMeasureTheoryTheory.up injRingHom β).2 →
         ∀ (z₁ : NeZeroFamZModCellData w sc Q a₁) (z : NeZeroFamZModCellData w sc Q a₀), ResidueFamilyEstimates.NeZeroSubmoduleZModData z₁ → ResidueFamilyEstimates.NeZeroSubmoduleZModData z →
         dist (projFixedByStabilizer Z ((z₁.Y (fun o => Z o - ((X' o).val : ZMod Q)) ⊞₂ (1 - degreeGapRatio m k) • (ζ₂ β).Y X') ⊞₂
           degreeGapRatio m k • entropyFiltration w.A.toGaussianGeometry X')) (z.Y Z) ≤ ResidueFamilyEstimates.oneInProof sc 5 := by
@@ -84,6 +84,6 @@ theorem famGe {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTends
     exact le_trans (gen _ _ rfl rfl (ζ₁ _) (ζ _) (h₁ _) (h _)) hLeTransIdentity_69
   · intro α hα X hX
     exact le_trans (RowMeasureTheoryTheory.leTransLeSelfPow_3 hT hAddLeFoldl hmn hK hSMemQ hQ d α.2 rfl
-      (icoRowIdentity_2 (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap) factorialInProof_2 hα) (ζ₁ α) (ζ α) X hX) hEBound
+      (icoRowIdentity_2 (g := g) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413) factorialInProof_2 hα) (ζ₁ α) (ζ α) X hX) hEBound
 
 end ArtinLSeries.CoefficientNets.NeZeroMeasureTheoryTheory_2

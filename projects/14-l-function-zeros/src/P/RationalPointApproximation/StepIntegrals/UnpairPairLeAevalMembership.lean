@@ -235,7 +235,7 @@ private theorem aevalMembershipBound_2 {C₀ ϖ ν aevalMembership δ : ℝ} (h�
 theorem unpairPairLeAevalMembership : ∃ C : ℝ, 1 ≤ C ∧ ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) {Γ : Type} [Fintype Γ] {S S₁ δ : ℝ}, ElimBoundHRData S S₁ δ →
     ∀ (ϖ : ℝ≥0), 1 ≤ ϖ → ∀ (unpairPair : ℕ) (z : SpecAlgebraicClosureCarrier → FamImpl w Γ) (SizedSubringUnivDescPochhammerClass : SpecAlgebraicClosureCarrier → ℝ) {subringInProof_27 aevalMembership ν : ℝ},
     0 ≤ subringInProof_27 → 0 ≤ aevalMembership → 0 ≤ ν → (∀ i, 0 ≤ SizedSubringUnivDescPochhammerClass (threePoints i)) →
-    (∀ i, RationalPointInProof (z (threePoints i)) subringInProof_27 (SizedSubringUnivDescPochhammerClass (threePoints i)) aevalMembership) → (∀ i, submoduleInProof_46 (z (threePoints i)) ≤ ν) →
+    (∀ i, RationalPointInProof (z (threePoints i)) subringInProof_27 (SizedSubringUnivDescPochhammerClass (threePoints i)) aevalMembership) → (∀ i, uniformRadius (z (threePoints i)) ≤ ν) →
     (ϖ : ℝ) * (4 * subringInProof_27 + 4 * aevalMembership + 2) + 4 ≤ unpairPair → (unpairPair : ℝ) / ϖ + 4 * subringInProof_27 + 4 * aevalMembership + 10 ≤ S₁ →
     C * (∑ i, (padicIntDistinct (threePoints i) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints i) + ϖ * (ν + aevalMembership + 1) ^ 2 + unpairPair * Real.log (6 * unpairPair) / ϖ +
       S₁ ^ 6 * Real.log S) ≤ S / 10 ^ 9 →
@@ -243,7 +243,7 @@ theorem unpairPairLeAevalMembership : ∃ C : ℝ, 1 ≤ C ∧ ∀ (w : ZeroFree
             (∑ i, (padicIntDistinct (threePoints i) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints i) +
               C * (ϖ * (ν + aevalMembership + 1) ^ 2 + unpairPair * Real.log (6 * unpairPair) / ϖ + S₁ ^ 6 * Real.log S))
             (C * (aevalMembership + δ + 1 / ϖ)) ∧
-      submoduleInProof_46 (famInProof_3 ϖ unpairPair z) ≤ C * (ν + aevalMembership + 1) := by
+      uniformRadius (famInProof_3 ϖ unpairPair z) ≤ C * (ν + aevalMembership + 1) := by
   obtain ⟨C₀, hC₀⟩ := oneLeUnpairPair
   refine ⟨700 * |C₀| + 100, by linarith [abs_nonneg C₀], ?_⟩
   intro w Γ _ S S₁ δ hr ϖ hϖ unpairPair z SizedSubringUnivDescPochhammerClass subringInProof_27 aevalMembership ν toExtInProof_20 hAevalMembershipLeOne hν hDz hzr hznImpl houseCoeff hS₁ hS
@@ -297,7 +297,7 @@ theorem unpairPairLeAevalMembership : ∃ C : ℝ, 1 ≤ C ∧ ∀ (w : ZeroFree
   rcases em (∃ X₀ : MixedSampleSpace → Γ, IsUniformLocal X₀) with ⟨X₀, hValuationIdentity_3⟩ | hno
   swap
   · refine ⟨fun X hX => absurd ⟨X, hX⟩ hno, ?_⟩
-    have h0 : submoduleInProof_46 (famInProof_3 ϖ unpairPair z) = 0 := by simp [FamilyOperations.submoduleInProof_46, hno]
+    have h0 : uniformRadius (famInProof_3 ϖ unpairPair z) = 0 := by simp [FamilyOperations.uniformRadius, hno]
     rw [h0]
     positivity
   obtain ⟨mvPolynomialInProof_7, hz, hfin, hMvPolynomialHdist, hdist, hPolynomialMembership⟩ := IsCoprimeIffGcdEqOneSqrtOneTheory.supportMonomialLeDist_5 (k := 3) (by norm_num) injectiveInProof_2 hϖ

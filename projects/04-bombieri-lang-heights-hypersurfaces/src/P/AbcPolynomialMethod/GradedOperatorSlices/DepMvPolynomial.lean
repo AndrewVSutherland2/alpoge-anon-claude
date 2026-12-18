@@ -87,10 +87,10 @@ private theorem mulZeroZeroMul (R : (elimInr dep → ℕ) → (elimInr dep → �
 private theorem toFunMapAdd_12 {R : (elimInr dep → ℕ) → (elimInr dep → ℕ) → Prop} {f g : Z.N.toSubmoduleSystem.subalgebraEnd}
     (hf : Z.MatrixAlgCondition R f) (hg : Z.MatrixAlgCondition R g) : Z.MatrixAlgCondition R (f + g) := fun t u h => by
   rw [mul_add, add_mul] at h
-  by_cases rEqZero : Z.G.π u * f * Z.G.π t = 0
-  · rw [rEqZero, zero_add] at h
+  by_cases argumentInProof_438 : Z.G.π u * f * Z.G.π t = 0
+  · rw [argumentInProof_438, zero_add] at h
     exact hg t u h
-  · exact hf t u rEqZero
+  · exact hf t u argumentInProof_438
 
 private theorem sumMembership_99 {R : (elimInr dep → ℕ) → (elimInr dep → ℕ) → Prop} {κ : Type} (s : Finset κ)
     (f : κ → Z.N.toSubmoduleSystem.subalgebraEnd) (h : ∀ k ∈ s, Z.MatrixAlgCondition R (f k)) : Z.MatrixAlgCondition R (∑ k ∈ s, f k) :=

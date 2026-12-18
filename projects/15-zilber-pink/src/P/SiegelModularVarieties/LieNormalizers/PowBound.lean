@@ -76,8 +76,8 @@ theorem aMemSubmodule_17 {A : matrixSymplecticGroup (g + r) ℚ} (h : LowLieCond
     ext x y
     simp [derivationInProof, single_apply, apply_ite (Int.cast : ℤ → ℚ)]
 open OptimalSubvarieties.ThetaGaloisOrbits.G in
-theorem mulEqDiagonal_3 (l : submoduleFrame) (g r : ℕ) : ∃ 𝔥 : Lie ((g + g) + (r + r)), TotalDegreeCondition 𝔥 2 ∧ (∀ T ∈ detEqUniv g r, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership T T)) ∧
-    ∀ S ∈ detEqUniv g r, ∀ S' ∈ detEqUniv g r, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership S S') → S' ∈ OptimalSubvarieties.submoduleSubmodule ⊥ S := by
+theorem mulEqDiagonal_3 (l : submoduleFrame) (g r : ℕ) : ∃ 𝔥 : Lie ((g + g) + (r + r)), TotalDegreeCondition 𝔥 2 ∧ (∀ T ∈ upperLeftSiegelDomain g r, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership T T)) ∧
+    ∀ S ∈ upperLeftSiegelDomain g r, ∀ S' ∈ upperLeftSiegelDomain g r, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership S S') → S' ∈ OptimalSubvarieties.submoduleSubmodule ⊥ S := by
   obtain ⟨𝔭, p1, p2⟩ := (l.extInProof_3 g r).2.1
   let d : matrixSymplecticGroup (g + r) ℚ →ₗ[ℚ] matrixSymplecticGroup ((g + g) + (r + r)) ℚ :=
     ⟨⟨fun a => mvPolynomialIdentity_20 fun _ => a, fun a b => yEqZ fun s t => by simp only [addIdentity_256, mulIdentitySubmatrixApplyEq]; split_ifs <;> simp⟩,
@@ -85,8 +85,8 @@ theorem mulEqDiagonal_3 (l : submoduleFrame) (g r : ℕ) : ∃ 𝔥 : Lie ((g + 
   have argumentInProof_167 : ∀ a b, d (a * b) = d a * d b := fun a b => yEqZ fun s t => by
     change constantCoeffEqAdd s t (mvPolynomialIdentity_20 fun _ => a * b) = constantCoeffEqAdd s t ((mvPolynomialIdentity_20 fun _ => a) * mvPolynomialIdentity_20 fun _ => b)
     rw [mulIdentity_202, mulIdentitySubmatrixApplyEq, mulIdentitySubmatrixApplyEq]; split_ifs <;> simp
-  have gb : ∀ {S S' : Pt (g + r)}, S ∈ detEqUniv g r → S' ∈ detEqUniv g r →
-      boundedDegreeMembership S S' ∈ detEqUniv _ _ ∧ grImpl (boundedDegreeMembership S S') = mvPolynomialIdentity_20 fun j => cond j (grImpl S') (grImpl S) := fun x y =>
+  have gb : ∀ {S S' : Pt (g + r)}, S ∈ upperLeftSiegelDomain g r → S' ∈ upperLeftSiegelDomain g r →
+      boundedDegreeMembership S S' ∈ upperLeftSiegelDomain _ _ ∧ grImpl (boundedDegreeMembership S S') = mvPolynomialIdentity_20 fun j => cond j (grImpl S') (grImpl S) := fun x y =>
     ⟨((l.lieCondition _ r _ r).1 _ _).1.2 ⟨x, y⟩, ((l.lieCondition _ r _ r).1 _ _).2.2 (((l.lieCondition _ r _ r).1 _ _).1.2 ⟨x, y⟩)⟩
   refine ⟨lieInProof_8 (fun A => ∃ a ∈ 𝔭, A = d a) ⟨0, zero_mem _, (map_zero d).symm⟩
     (by rintro _ _ ⟨a, h, rfl⟩ ⟨b, k, rfl⟩; exact ⟨_, add_mem h k, (map_add d a b).symm⟩)
@@ -121,7 +121,7 @@ theorem mulEqDiagonal_3 (l : submoduleFrame) (g r : ℕ) : ∃ 𝔥 : Lie ((g + 
     rw [Matrix.map_sub _ (map_sub f), show (grImpl S').map f = a from k true, show (grImpl S).map f = a from k false, sub_self]
     exact zero_mem _
 theorem existsSubBaseVar (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (g r : ℕ) : ∃ N : ℕ, N = 2 ∧ ∀ (𝔲 : Sub r) (γ : submoduleAddSubmonoid (g + r)) (X : ℝ), baseVarInProof γ →
-    N ≤ X → ∀ T ∈ detEqUniv g r, LieTCondition 𝔲 X T (arithmeticActionImpl γ.1 T) := by
+    N ≤ X → ∀ T ∈ upperLeftSiegelDomain g r, LieTCondition 𝔲 X T (arithmeticActionImpl γ.1 T) := by
   obtain ⟨𝔥, hN, a0, hh⟩ := mulEqDiagonal_3 l g r
   refine ⟨2, rfl, fun 𝔲 γ X hγ hX T hT => ?_⟩
   obtain ⟨δ, d1, -, d2⟩ := (l.lieCondition g r g r).2.1 1 γ (fun j => one_mulVec _) hγ

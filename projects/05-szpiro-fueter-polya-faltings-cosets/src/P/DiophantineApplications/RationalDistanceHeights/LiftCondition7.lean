@@ -80,14 +80,14 @@ private lemma logHeightBound_101 (hT : UnivGcdCondition_4) (A B : F[X]) {n g : �
 private lemma logBound_679 {G G' : ℕ → ℕ} (hL : Lift G G') {g n : ℕ} (hn : n ≤ g) :
     ((n : ℝ) + 1) ^ 2 + Real.log (2 * (n + 1)) + 4 * (n + 1) * g ≤ G' g := by
   have hG := hL.1
-  have h1 : g + 1 ≤ G^[2] g := hG.up (i := 1) (hG.valuationStrictBound_2 g) (by norm_num)
+  have h1 : g + 1 ≤ G^[2] g := hG.up (i := 1) (hG.lt_apply g) (by norm_num)
   have h2 : 2 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
   have h7 : 7 ≤ G^[3] g := hG.up (le_trans (by norm_num) (hG.powBoundInProof_7 g)) (by norm_num)
-  have hnatImpl : 7 * (g + 1) ^ 2 ≤ G' g := hL.le (hG.mulLeMax h7 (hG.derivIdealSheafIterate_pow_le h1 h2)) (by norm_num)
+  have hnatImpl : 7 * (g + 1) ^ 2 ≤ G' g := hL.le (hG.mul_le_iterate_succ h7 (hG.pow_le_iterate_succ h1 h2)) (by norm_num)
   have hRealEqTrue : (7 * ((g : ℝ) + 1) ^ 2) ≤ G' g := by exact_mod_cast hnatImpl
   have hng : (n : ℝ) ≤ g := by exact_mod_cast hn
   have hg : (0 : ℝ) ≤ g := Nat.cast_nonneg g
-  have differentiableOnEqExp : Real.log (2 * (n + 1)) ≤ 2 * (n + 1) :=
+  have argumentInProof_397 : Real.log (2 * (n + 1)) ≤ 2 * (n + 1) :=
     (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
   nlinarith [mul_le_mul_of_nonneg_right hng hg]
 

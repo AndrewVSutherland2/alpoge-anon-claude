@@ -68,8 +68,8 @@ private theorem matrixCore_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {m n : 
 
 private theorem matrixMulVec_3 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hr : 1 ≤ r) (i : ℕ) :
     ShiftedCoefficientFamilies.mulVecInProof (2 * r : ℝ≥0) (fun b : Unit × Fin (stepCount β r + 1) => dotProductInProof h η β r k₀ i (b.2 : ℕ)) () =
-      GaloisConjugateShifts.affineProfile (stepCount β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
-        ((countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η) := by
+      GaloisConjugateShifts.affineProfile (stepCount β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η)
+        ((countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η) := by
   funext l j μ
   have hr0 : (0 : ℝ≥0) < r := by exact_mod_cast hr
   have hpos : (((stepCount β r - (l : ℕ) : ℕ) : ℝ≥0) + 2 * r) ≠ 0 := (add_pos_of_nonneg_of_pos (by positivity) (by positivity)).ne'

@@ -53,7 +53,7 @@ theorem univInProof_31 (f : subgroupRingAut) {𝒯} (hl : MatrixZModCondition g 
   · obtain ⟨⟨n, a, b⟩, d⟩ := a1 P h
     refine ⟨⟨n, a.trans (Le.mul (j := 11) (Le.lamInProof_2 ((Finset.card_le_univ _).trans
       (Nat.card_eq_fintype_card.symm.trans_le (indexBound f.submoduleMatrix_17 f.coeffX hl))) ?_) (fun _ => le_rfl) hR), b⟩, d⟩
-    exact Le.pow (j := 9) (Le.mul (j := 8) (.subInProof_2 hM) (Le.mul (j := 7) .ackBound (Le.pow (j := 5) (.subInProof_2 hM') .ackBound)))
+    exact Le.pow (j := 9) (Le.mul (j := 8) (.subInProof_2 hM) (Le.mul (j := 7) .of_le_65536 (Le.pow (j := 5) (.subInProof_2 hM') .of_le_65536)))
       (.subInProof_2 hM)
   · simp only [Set.mem_iUnion, Finset.mem_filter, Finset.mem_univ, true_and]
     constructor

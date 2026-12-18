@@ -41,32 +41,32 @@ private theorem mulLeMulOfNonnegRightAddNonneg {G G' : ℕ → ℕ} (h : ∀ g, 
   refine (hG g F ι w x hx).trans (mul_le_mul_of_nonneg_right (by exact_mod_cast h g) ?_)
   exact add_nonneg zero_le_one (Finset.sum_nonneg fun l _ => valueNonneg_2 (w l))
 
-private theorem monotoneInProof_57 (a : ℕ) : Monotone (rankLePow a) := fun b b' h => by
-  unfold rankLePow
+private theorem monotoneInProof_57 (a : ℕ) : Monotone (explicitGrowth a) := fun b b' h => by
+  unfold explicitGrowth
   exact Nat.pow_le_pow_left (by omega) _
 
-private theorem powBoundInProof_1499 (a b : ℕ) {k : ℕ} (hk : k ≤ 2 ^ (10 ^ 5 * (a + 1))) : (b + 2) ^ k ≤ rankLePow a b := by
-  unfold rankLePow
+private theorem powBoundInProof_1499 (a b : ℕ) {k : ℕ} (hk : k ≤ 2 ^ (10 ^ 5 * (a + 1))) : (b + 2) ^ k ≤ explicitGrowth a b := by
+  unfold explicitGrowth
   exact Nat.pow_le_pow_right (by omega) hk
 
 private theorem powLeExp (a : ℕ) {m : ℕ} (hm : m ≤ 100 * (a + 1)) : 2 ^ m ≤ 2 ^ (10 ^ 5 * (a + 1)) :=
   Nat.pow_le_pow_right (by norm_num) (hm.trans (Nat.mul_le_mul_right _ (by norm_num)))
 
-private theorem bBound_36 (a b : ℕ) : b ≤ rankLePow a b :=
+private theorem bBound_36 (a b : ℕ) : b ≤ explicitGrowth a b :=
   (Nat.le_add_right b 2).trans (by simpa using powBoundInProof_1499 a b (k := 1) Nat.one_le_two_pow)
 
-/-- `powBoundInProof_955` for an arbitrary inflationary `f`. Stated directly for `f = rankLePow a`, the proof makes nanoda overflow its
-stack: comparing terms that agree only up to `id`, it unfolds `rankLePow a b = (b + 2) ^ 2 ^ (10 ^ 5 * (a + 1))` and
+/-- `explicitGrowth_le_iterate` for an arbitrary inflationary `f`. Stated directly for `f = explicitGrowth a`, the proof makes nanoda overflow its
+stack: comparing terms that agree only up to `id`, it unfolds `explicitGrowth a b = (b + 2) ^ 2 ^ (10 ^ 5 * (a + 1))` and
 recurses through the exponent. -/
-private theorem powBoundInProof_955_gen (f : ℕ → ℕ) (hf : ∀ x, x ≤ f x) {i : ℕ} (hi : 0 < i) (b : ℕ) : f b ≤ f^[i] b := by
+private theorem explicitGrowth_le_iterate_gen (f : ℕ → ℕ) (hf : ∀ x, x ≤ f x) {i : ℕ} (hi : 0 < i) (b : ℕ) : f b ≤ f^[i] b := by
   obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
   rw [Function.iterate_succ_apply]
   exact Function.id_le_iterate_of_id_le hf j (f b)
 
-private theorem powBoundInProof_955 (a : ℕ) {i : ℕ} (hi : 0 < i) (b : ℕ) : rankLePow a b ≤ (rankLePow a)^[i] b :=
-  powBoundInProof_955_gen (rankLePow a) (bBound_36 a) hi b
+private theorem explicitGrowth_le_iterate (a : ℕ) {i : ℕ} (hi : 0 < i) (b : ℕ) : explicitGrowth a b ≤ (explicitGrowth a)^[i] b :=
+  explicitGrowth_le_iterate_gen (explicitGrowth a) (bBound_36 a) hi b
 
-private theorem powBoundInProof_1592 (a b : ℕ) : (a + b + 2) ^ 4 ≤ rankLePow a b := by
+private theorem powBoundInProof_1592 (a b : ℕ) : (a + b + 2) ^ 4 ≤ explicitGrowth a b := by
   have e0 : a + b + 2 ≤ (a + 1) * (b + 2) := by nlinarith
   have e1 : (a + 1) * (b + 2) ≤ 2 ^ a * (b + 2) := Nat.mul_le_mul_right _ Nat.lt_two_pow_self
   have e2 : 2 ^ a * (b + 2) ≤ (b + 2) ^ (a + 1) := by
@@ -78,12 +78,12 @@ private theorem powBoundInProof_1592 (a b : ℕ) : (a + b + 2) ^ 4 ≤ rankLePow
     exact f1.trans (f2.le.trans (powLeExp a (by omega)))
   calc (a + b + 2) ^ 4 ≤ ((b + 2) ^ (a + 1)) ^ 4 := Nat.pow_le_pow_left (e0.trans (e1.trans e2)) 4
     _ = (b + 2) ^ ((a + 1) * 4) := by rw [← pow_mul]
-    _ ≤ rankLePow a b := powBoundInProof_1499 a b e3Impl
+    _ ≤ explicitGrowth a b := powBoundInProof_1499 a b e3Impl
 
-private theorem powBoundInProof_1538 (a b : ℕ) : (b + 2) ^ 200 ≤ rankLePow a b :=
+private theorem powBoundInProof_1538 (a b : ℕ) : (b + 2) ^ 200 ≤ explicitGrowth a b :=
   powBoundInProof_1499 a b ((by norm_num : 200 ≤ 2 ^ 8).trans (powLeExp a (by omega)))
 
-private theorem powBoundInProof_1325 (hF : GrowthSteps.MonotoneConditionCondition) (a b : ℕ) : (GrowthSteps.arithmeticInProof 0)^[9] b ≤ rankLePow a b := by
+private theorem powBoundInProof_1325 (hF : GrowthSteps.MonotoneConditionCondition) (a b : ℕ) : (GrowthSteps.arithmeticInProof 0)^[9] b ≤ explicitGrowth a b := by
   have h := (hF 0).2.1 9 b
   rw [Nat.zero_add, Nat.zero_add] at h
   refine h.trans (powBoundInProof_1499 a b ?_)
@@ -93,7 +93,7 @@ private theorem powBoundInProof_1325 (hF : GrowthSteps.MonotoneConditionConditio
 
 theorem powBoundMonotone : TowerFactorials.IterateSizeRulesOfComponents := by
   intro hF phiInProof_4 logMax_19 hR hQ a i hi
-  have hle := powBoundInProof_955 a hi
+  have hle := explicitGrowth_le_iterate a hi
   refine ⟨(monotoneInProof_57 a).iterate i, fun b => (powBoundInProof_1592 a b).trans (hle b),
     arithmeticInProof_362 (fun g => (powBoundInProof_1538 a g).trans (hle g)) phiInProof_4, ?_,
     rootHeightBound_mono (fun g => (powBoundInProof_1325 hF a g).trans (hle g)) hR,

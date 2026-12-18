@@ -64,11 +64,11 @@ theorem subgroupMembership_5 (G : DomIntegralIdentityFinFaceData) (l : submodule
   have m := arithmeticActionMembership G l (baseVarInProof_5 l hγ d1) a
   have valuationIdentity_8 : ∀ k : elimAddCases g r M, co M (arithmeticActionImpl (γ * δ).1 T) (k.1, π k.1 k.2) ^ e = (s * u) ^ e * co M T k ^ e := fun k => by
     rw [mulLePow, Pi.smul_apply, smul_eq_mul, mul_pow, mul_pow, h1, mul_one, mul_pow, mul_pow, mul_assoc]
-  have valueEqZero_18 : (s * u) ^ e ≠ 0 := fun z => ((submoduleInProof_8.off _ m).2 none).elim fun k hk => pow_ne_zero e hk (by
+  have argumentInProof_441 : (s * u) ^ e ≠ 0 := fun z => ((submoduleInProof_8.off _ m).2 none).elim fun k hk => pow_ne_zero e hk (by
     simpa [z] using valuationIdentity_8 (none, (π none).symm k))
   have hPrimrecGtZip := fun β => (t β).2.2 _ _ _ valuationIdentity_8
-  exact ⟨⟨m, fun i => ⟨(hPrimrecGtZip _).trans_ne (mul_ne_zero (pow_ne_zero _ valueEqZero_18) (pow_ne_zero _ (b i).1)), (hPrimrecGtZip _).trans_ne
-    (mul_ne_zero (pow_ne_zero _ valueEqZero_18) (pow_ne_zero _ (b i).2))⟩⟩, m, funext fun i => (hPrimrecGtZip _).trans
+  exact ⟨⟨m, fun i => ⟨(hPrimrecGtZip _).trans_ne (mul_ne_zero (pow_ne_zero _ argumentInProof_441) (pow_ne_zero _ (b i).1)), (hPrimrecGtZip _).trans_ne
+    (mul_ne_zero (pow_ne_zero _ argumentInProof_441) (pow_ne_zero _ (b i).2))⟩⟩, m, funext fun i => (hPrimrecGtZip _).trans
       ((congrArg₂ (_ ^ · * · ^ e) (Z.deg i) (congrFun c.2 i)).trans (hPrimrecGtZip _).symm)⟩
 
 end N

@@ -20,7 +20,7 @@ theorem computableCondition_4 {IsUnitSubmonoidCondition : ℕ → ℕ → ℕ �
 
 theorem computableConditionGtMax_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} {B : ℕ → ℕ} (h : ComputableCondition_11 A B)
     (hF : NumberFieldAffineHeightCondition_2) : ComputableCondition_12 fun n R d t => max (A n R d t) (B n) := by
-  intro n R d t hn K _ _ hd L x hx hy hA T infinitePlaceInProof_42 submoduleZMod_2 hLinearIndependentGt
+  intro n R d t hn K _ _ hd L x hx hy hA T infinitePlaceInProof_42 argumentInProof_439 hLinearIndependentGt
   beta_reduce at hy hA
   have hD0 : 0 ≤ Real.log |(NumberField.discr K : ℝ)| := (hF.2.2.2.2.2.2.1 K n R L ∅).1
   have hL0Impl : 0 ≤ listHeight L := (hF.2.2.2.2.2.2.1 K n R L ∅).2.2.1
@@ -31,7 +31,7 @@ theorem computableConditionGtMax_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} {B 
   have hB0 : (0 : ℝ) ≤ (B n : ℝ) := Nat.cast_nonneg _
   have hh : 1 + listHeight L ≤ listHeightLog L := by unfold listHeightLog; linarith
   have hh1Impl : 0 ≤ listHeightLog L := by linarith
-  refine h n R d t hn K hd L x hx (fun y hy0 hyBImpl => hy y hy0 ?_) ?_ T infinitePlaceInProof_42 submoduleZMod_2 hLinearIndependentGt
+  refine h n R d t hn K hd L x hx (fun y hy0 hyBImpl => hy y hy0 ?_) ?_ T infinitePlaceInProof_42 argumentInProof_439 hLinearIndependentGt
   · calc affineHeight y ≤ (B n : ℝ) * (1 + listHeight L) := hyBImpl
       _ ≤ ((max (A n R d t) (B n) : ℕ) : ℝ) * listHeightLog L :=
         mul_le_mul hmBImpl hh (by linarith) (hB0.trans hmBImpl)

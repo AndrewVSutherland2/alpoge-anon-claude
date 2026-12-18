@@ -60,7 +60,7 @@ theorem distBound_16 (u u' : W.M.F) : radius (polynomialIff u) ≤ radius (polyn
   linarith [dist_triangle (polynomialIff u) (polynomialIff u') 0]
 theorem distBound_17 (x x' y : W.M.F) : dist (x ⊞₂ y) (x' ⊞₂ y) ≤ dist x x' := by simpa using distBound x y x' y
 theorem distBound_18 (x y y' : W.M.F) : dist (x ⊞₂ y) (x ⊞₂ y') ≤ dist y y' := by simpa using distBound x y x y'
-theorem spanLeCard (x y : W.M.F) : radius (x ⊞₂ y) ≤ radius x + radius y := by simpa [radius] using distBound x y 0 0
+theorem radius_box_le_add (x y : W.M.F) : radius (x ⊞₂ y) ≤ radius x + radius y := by simpa [radius] using distBound x y 0 0
 theorem distBound_57 {g : mixedRenamingGroup} {Z : MixedSampleSpace → Γ} (h : IsDeterminedBy (moveVar g Z) Z) (h' : IsDeterminedBy Z (moveVar g Z)) (u : W.M.F) :
     dist (g • projFixedByStabilizer Z u) (projFixedByStabilizer Z u) ≤ dist (g • u) u := by
   rw [locIdentity_3, projMonoEq h h']

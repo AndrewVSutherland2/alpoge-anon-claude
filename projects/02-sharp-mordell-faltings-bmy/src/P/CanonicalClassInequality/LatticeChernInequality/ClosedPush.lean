@@ -29,7 +29,7 @@ theorem closedPush : ContainsSpecialLinearCondition_12 := by
   have i1Impl : 0 ≤ (2 * |b| + |cc|) / a := div_nonneg (by positivity) hn.le
   have i2Impl : 0 ≤ |β| / B (ringHomBound K t) P := div_nonneg (abs_nonneg _) hfP.le
   have hm1 : (1 : ℝ) ≤ m := by linarith
-  have charZeroSubEqZero : 2 * |b| + |cc| < m * a := by
+  have argumentInProof_395 : 2 * |b| + |cc| < m * a := by
     have : (2 * |b| + |cc|) / a < m := by linarith
     rwa [div_lt_iff₀ hn] at this
   have hmf : |β| < m * B (ringHomBound K t) P := by
@@ -84,9 +84,9 @@ theorem closedPush : ContainsSpecialLinearCondition_12 := by
   have hu0 := uNeZero hu
   obtain ⟨g, hg0, hg⟩ := uNeValuation M V
   obtain ⟨τ, inlInProof_57, hτ⟩ := uNeValuation (ringHomBound K t) V
-  obtain ⟨ξ, hValueNeZero_17, hξ⟩ := uNeValuation H0 V
+  obtain ⟨ξ, argumentInProof_430, hξ⟩ := uNeValuation H0 V
   have hAddSubCancelRightIdentity : V.valuation τ ≠ 0 := by simpa using inlInProof_57
-  have hValuationIdentity_32 : V.valuation ξ ≠ 0 := by simpa using hValueNeZero_17
+  have hValuationIdentity_32 : V.valuation ξ ≠ 0 := by simpa using argumentInProof_430
   have hValuationIdentity_4 : V.valuation g ≠ 0 := by simpa using hg0
   have hvu : V.valuation u ≠ 0 := by simpa using hu0
   have hk : V.valuation (s * (u / g) ^ m) * (V.valuation τ * V.valuation ξ) ≤ 1 := by
@@ -108,7 +108,7 @@ theorem closedPush : ContainsSpecialLinearCondition_12 := by
           mul_inv_cancel₀ (mul_ne_zero hAddSubCancelRightIdentity hValuationIdentity_32), one_mul, one_mul]
   have hτ1 : 1 ≤ V.valuation τ := by rw [hτ, maxDistinct_2]; exact le_max_left _ _
   have hValuationEqLeMaxRight : V.valuation (algebraMap Ω K t) ≤ V.valuation τ := by rw [hτ, maxDistinct_2]; exact le_max_right _ _
-  have hValueEqZero_25 : 1 ≤ V.valuation ξ := by rw [hξ, hH0, maxIdentity_8]; exact le_max_left _ _
+  have argumentInProof_424 : 1 ≤ V.valuation ξ := by rw [hξ, hH0, maxIdentity_8]; exact le_max_left _ _
   have hCharPIdentity : V.valuation x ≤ V.valuation ξ := by
     rw [hξ, hH0, maxIdentity_8]
     simpa using le_max_right (1 : V.ValueGroup) (V.valuation x)
@@ -120,10 +120,10 @@ theorem closedPush : ContainsSpecialLinearCondition_12 := by
     simpa [hz] using hz'
   · rw [← V.valuation_le_one_iff]
     refine le_trans ?_ hk
-    exact le_mul_of_one_le_right' (one_le_mul hτ1 hValueEqZero_25)
+    exact le_mul_of_one_le_right' (one_le_mul hτ1 argumentInProof_424)
   · rw [← V.valuation_le_one_iff, map_mul]
     refine le_trans ?_ hk
-    exact mul_le_mul_right (hValuationEqLeMaxRight.trans (le_mul_of_one_le_right' hValueEqZero_25)) _
+    exact mul_le_mul_right (hValuationEqLeMaxRight.trans (le_mul_of_one_le_right' argumentInProof_424)) _
   · rw [← V.valuation_le_one_iff, map_mul]
     refine le_trans ?_ hk
     exact mul_le_mul_right (hCharPIdentity.trans (le_mul_of_one_le_left' hτ1)) _

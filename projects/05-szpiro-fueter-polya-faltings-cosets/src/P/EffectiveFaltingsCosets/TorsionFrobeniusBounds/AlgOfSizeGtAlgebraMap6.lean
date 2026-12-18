@@ -37,7 +37,7 @@ private theorem addIdentity_102 (D : Derivation S.E Ω Ω) (A B : S.G.Point Ω) 
 end Conj
 
 open GCondition_5 in
-theorem algOfSizeGtAlgebraMap_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) {S : UltrafilterTendstoTendstoCharZero} {g : ℕ} {θ : S.k}
+theorem algOfSizeGtAlgebraMap_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) {S : UltrafilterTendstoTendstoCharZero} {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) {Ω : Type} [Field Ω] [CharZero Ω] [IsAlgClosed Ω] [Algebra S.k Ω] [Algebra S.E Ω] [IsScalarTower S.k S.E Ω] {P : S.G.Point Ω} {o : Fin (S.r + 1)} {ξ : Fin (S.r + 1) → Ω}
     {T : Finset (Fin (S.r + 1))} (hP : S.AlgebraicIndependentAlgOfSize_2 g P o ξ T) (hbasis : IsTranscendenceBasis S.E fun t : T => ξ t)
     {C : IntermediateField S.E Ω} (Γ : S.CharZeroPointLamGData (G g) θ P o ξ C) :
@@ -59,8 +59,8 @@ theorem algOfSizeGtAlgebraMap_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (h
     rw [Fintype.card_coe]
     simpa using T.card_le_univ
   have hupImpl : ∀ {x : ℕ} (k : ℕ), 1 ≤ k → x ≤ g + 1 → x ≤ G^[k] g := fun k hk hx =>
-    hx.trans ((hG.addLeMax 1 g).trans (hG.powLeSize hk le_rfl))
-  have hgk : ∀ k : ℕ, g ≤ G^[k] g := fun k => hG.bLePow k g
+    hx.trans ((hG.add_le_iterate 1 g).trans (hG.iterate_mono hk le_rfl))
+  have hgk : ∀ k : ℕ, g ≤ G^[k] g := fun k => hG.le_iterate k g
   let W : Option (Fin (S.r + 1)) → Ω := fun j => j.elim (algebraMap S.k Ω θ) ξ
   let K0 : IntermediateField ℚ Ω := gen W
   have hAlgebraMapEqIntermediateField_3 : algebraMap S.k Ω θ ∈ K0 := IntermediateField.subset_adjoin _ _ ⟨none, rfl⟩
@@ -70,7 +70,7 @@ theorem algOfSizeGtAlgebraMap_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (h
   have hd : ∀ t l, b t (ξ l) ∈ K0 ∧ AlgOfSize (G (G g)) (fun t : T => ξ t) (b t (ξ l)) := by
     intro t l
     refine algOfSizeMembership_2 hL hy₁ (g := G g) (hupImpl 1 le_rfl (by omega)) K0 (fun s => hIntermediateFieldIdentity_15 s)
-      ((b t).restrictScalars ℚ) (fun s => ?_) (hIntermediateFieldIdentity_15 l) ((heightLeFinrank l).mono (hG.valuationStrictBound_2 g).le)
+      ((b t).restrictScalars ℚ) (fun s => ?_) (hIntermediateFieldIdentity_15 l) ((heightLeFinrank l).mono (hG.lt_apply g).le)
     show b t (ξ s) ∈ K0 ∧ AlgOfSize (G g) (fun t : T => ξ t) (b t (ξ s))
     rw [hb t s]
     split_ifs
@@ -160,9 +160,9 @@ theorem algOfSizeGtAlgebraMap_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (h
   have hsize : ∀ s a' m, g ≤ m → AlgOfSize (G^[8] m) (fun t : T => ξ t) (e s a') := by
     intro s a' m hgm
     have h7 : G^[3] (G^[2] (G (G g))) = G^[7] g := rfl
-    exact ((hY s a').2).mono (by rw [h7]; exact hG.powLeSize (by norm_num) hgm)
+    exact ((hY s a').2).mono (by rw [h7]; exact hG.iterate_mono (by norm_num) hgm)
   refine ⟨a, w, hLinearIndependentEqBy_2, fun τ s₀ hτ i => hinv τ s₀ hτ _ _, fun m x hgm hx => ?_⟩
-  have hMaxEqPowLePowLeft := hG.addLeMax 8 m
+  have hMaxEqPowLePowLeft := hG.add_le_iterate 8 m
   have hD := (hL.2.2.1 : SizeCalculus.InrInlCarrier G) { K := Ω, τ := T, y := fun t : T => ξ t, indep := hy₁ } (G^[8] m)
     (Option (Fin a)) (fun o => o.elim (algebraMap C Ω x) w) ⟨by
       show Fintype.card T ≤ G^[8] m
@@ -170,12 +170,12 @@ theorem algOfSizeGtAlgebraMap_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (h
       rw [Fintype.card_option, Fintype.card_fin]
       omega, by
       rintro (_ | i)
-      · exact hx.mono (hG.bLePow 8 m)
+      · exact hx.mono (hG.le_iterate 8 m)
       · exact hsize _ _ m hgm⟩
     fun h => ((hLinearIndependentEqBy_2.option_iff_transcendental _).1 h) (hIsAlgebraicEqBy_8 x)
   have hPowEqBy_307 : G (G^[8] m) ≤ G^[40] m := by
     rw [← Function.iterate_succ_apply' G 8 m]
-    exact hG.powLeSize (by norm_num) le_rfl
+    exact hG.iterate_mono (by norm_num) le_rfl
   exact AlgOfSize.mono hPowEqBy_307 hD
 
 end Corollaries.LogCotangent.PointConditionCondition_3

@@ -39,7 +39,7 @@ theorem vanishingIdealEqIdeal_2 (b : IsLarge R) (c : Fintype.card κ ≤ R) (g :
   have := (logDet.subringLinearMap (s := sAImpl b) g).comp₂ (S := fun _ => C)
   have h := colLeSpan ((κ → Fin (d + 1)) → (κ → Fin (d + 1)) → ℂ) κ _ (fun p => C p.2 p.2 ∧ ∀ t : Fin (i + 1) → κ → ℂ, t 0 = p.2 →
     (∀ j : Fin i, C (t j.castSucc) (t j.succ)) → C (t (Fin.last i)) (t (Fin.last i)) ∧
-      ∀ l, ∑ μ, p.1 l μ * ∏ x, t (Fin.last i) x ^ (μ x : ℕ) = 0) a ((sAImpl b).factorialBoundIdentity 30) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) (aMembership_2 (sAImpl b) 30)
+      ∀ l, ∑ μ, p.1 l μ * ∏ x, t (Fin.last i) x ^ (μ x : ℕ) = 0) a ((sAImpl b).factorialBoundIdentity 30) (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) (aMembership_2 (sAImpl b) 30)
   rw [← addIdentity_45 4 30, Set.ext fun w => (existsValuationSubringSubring subalgebraInProof_129.1 r i w).trans (show _ ↔ w ∈ {w | _} from and_congr_right' (forall₃_congr fun t _ _ => e _))]
   exact ⟨h.1, fun q u => (h.2 q (mem_insert_of_mem _ u)).1⟩
 variable [Countable k] {B : ℕ → Set (κ → ℂ)} {O : Set (κ → ℂ)}
@@ -67,7 +67,7 @@ theorem oInclusion (m : ℕ) : ∀ R ρ, IsLarge R → Fintype.card κ ≤ R →
     rw [addIdentity_45] at t
     obtain ⟨Y, y1Impl, y2, x, x1, x2Impl⟩ | o := drop r (subalgebraSubring_3 r subalgebraInProof_129 i) (fun w u => h w (subringSubsetV i u)) st
       (ball _ i ρ (constantCoeffEqAdd (Nat.add_le_add_left (li.trans ((sAImpl b).up (i := 34) (j := 70))) ρ))) (fun x u => (s ρ x u).2.1) t.1 t.2
-      (subgroupEquivEval (sAImpl b) ((sAImpl b).mvPolynomialInProof_3 68 * (sAImpl b).mvPolynomialInProof_3 68) 70)
+      (le_seq_of_le (sAImpl b) ((sAImpl b).mvPolynomialInProof_3 68 * (sAImpl b).mvPolynomialInProof_3 68) 70)
     · exact (cn Y y2 ρ x x1 x2Impl).trans (y1Impl.trans (subringSubsetV i))
     exact fun w u => (ih (A 70 R) ρ (b.trans (rBound_4 70 R)) (c.trans (rBound_4 70 R)) (P.eqvAddSubmonoid g (rBound_4 70 R)) (by omega) o u).imp_right
       fun a P l z => a P (l.trans (rBound_4 70 R)) fun x e => z x (finsuppAntidiagIffDegree (Nat.le_add_right _ _) e)

@@ -133,13 +133,13 @@ theorem charZeroCharZeroOfInjectiveAlgebra_23 : SmoothHypersurfacesProjectiveDat
     let ζ : Fin r → Derivation k (AlgebraicClosure E) (AlgebraicClosure E) := fun i => ∑ m, κ' p (.inr i) m • X.ξ p m
     have z1Impl : ∀ i y, ζ i y = ∑ m, κ' p (.inr i) m * X.ξ p m y := fun i y => pderivIdentity_18 _ _ y
     let w : Fin n → AlgebraicClosure E := fun m => ζ i (κ' p (.inr j) m) - ζ j (κ' p (.inr i) m)
-    have finsuppStrictBound : ∀ i j m, X.A.v p (ζ i (κ' p (.inr j) m)) ≤ 1 := fun i j m => by
+    have argumentInProof_399 : ∀ i j m, X.A.v p (ζ i (κ' p (.inr j) m)) ≤ 1 := fun i j m => by
       rw [z1Impl]
       exact sumLeExp_4 _ (X.A.sumLeMul p) _ _ _ (fun m' => ((H p).2.2.2 m' _).2.1) fun m' =>
         ((X.germ p).keep m' _ ((H p).2.2.2 m _).2.2.2).2 ((H p).2.2.2 m _).2.1
     have w1Impl : ∀ m, X.A.v p (w m) ≤ 1 := fun m => by
       simp only [w, sub_eq_add_neg]
-      exact (X.A.sumLeMul p _ _).trans (max_le (finsuppStrictBound _ _ _) (((X.A.v p).map_neg _).trans_le (finsuppStrictBound _ _ _)))
+      exact (X.A.sumLeMul p _ _).trans (max_le (argumentInProof_399 _ _ _) (((X.A.v p).map_neg _).trans_le (argumentInProof_399 _ _ _)))
     have q1Impl : ∀ x, ∑ i', ∑ j', c p i i' * c p j j' * φ (⁅η (.inr i'), η (.inr j')⁆ x) + ∑ l, (ζ i (c p j l) - ζ j (c p i l)) * φ (η (.inr l) x) =
         ∑ m, w m * X.ξ p m (φ x) := fun x => by
       have e1 := mLeLog (ζ i) (ζ j) φ (fun l => η (.inr l)) (c p i) (c p j) (fun x => (z1Impl i _).trans (weierstrassPIdentity p i x)) (fun x => (z1Impl j _).trans (weierstrassPIdentity p j x)) x

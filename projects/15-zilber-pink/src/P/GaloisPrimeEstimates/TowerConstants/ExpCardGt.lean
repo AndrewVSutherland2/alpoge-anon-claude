@@ -206,8 +206,8 @@ theorem iccMembership_9 (g : TendstoFinsetSumCondition) (L m : ℕ) {ℓ : ℝ} 
       push_cast at h2'
       linarith
     have hμβ : μ = β' * Real.exp (x * h₀) := by
-      have differentiableOnEqExp : x * h₀ = Real.log (μ / β') := by rw [hx]; field_simp
-      rw [differentiableOnEqExp, Real.exp_log (div_pos hpos hβ)]
+      have argumentInProof_397 : x * h₀ = Real.log (μ / β') := by rw [hx]; field_simp
+      rw [argumentInProof_397, Real.exp_log (div_pos hpos hβ)]
       field_simp
     rw [hμβ]
     exact ⟨mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hx1 hh.le)) hβ.le,

@@ -1,5 +1,5 @@
 module
-public import P.SmallPlaneModels.ChartEquations.DerivIdealSheafIteratePowLe
+public import P.SmallPlaneModels.ChartEquations.RingAndMatrixSizeBounds
 
 @[expose] public section
 
@@ -236,7 +236,7 @@ theorem sizeBound_18 (μ : ProjectiveVarietiesCondition_2 S) (f : R →+* S) (hf
   exact ν.starRingEndEqPadicAlgCl.sizeBound_22 μ.starRingEndEqPadicAlgCl (mapRingHom f) (fun r => ν.sizeBound_22 μ f hf r) p
 
 section Level
-variable {G : ℕ → ℕ} (hG : ValuationCondition G) {i b n : ℕ} {x : R} {p q : R[X]} {u : R[X][Y]}
+variable {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b n : ℕ} {x : R} {p q : R[X]} {u : R[X][Y]}
 include hG
 
 theorem minpolyBound (hp : ν.starRingEndEqPadicAlgCl.size p ≤ G^[i] b) : p.natDegree ≤ G^[i] b := by
@@ -255,22 +255,22 @@ theorem aevalIdentityLeMax (hp : ν.starRingEndEqPadicAlgCl.size p ≤ G^[i] b) 
 
 theorem sizeLePow_11 (hp : p.natDegree ≤ G^[i] b) (hc : ∀ k, ν.size (p.coeff k) ≤ G^[i] b) :
     ν.starRingEndEqPadicAlgCl.size p ≤ G^[i + 1] b := by
-  exact (ν.sizeLeAdd hp hc).trans (hG.add_memInProof le_rfl le_rfl)
+  exact (ν.sizeLeAdd hp hc).trans (hG.add_le_iterate_succ le_rfl le_rfl)
 
 theorem sizeLePow_35 (hu : u.natDegree ≤ G^[i] b) (hu' : ∀ l, (u.coeff l).natDegree ≤ G^[i] b)
     (hc : ∀ k l, ν.size ((u.coeff l).coeff k) ≤ G^[i] b) : ν.finsuppEqAdd.size u ≤ G^[i + 2] b := by
   have hc' : ∀ l, ν.starRingEndEqPadicAlgCl.size (u.coeff l) ≤ G^[i + 1] b := fun l =>
     ν.sizeLePow_11 hG (hu' l) fun k => hc k l
-  exact (ν.starRingEndEqPadicAlgCl.sizeLeAdd (hG.up hu (Nat.le_succ i)) hc').trans (hG.add_memInProof le_rfl le_rfl)
+  exact (ν.starRingEndEqPadicAlgCl.sizeLeAdd (hG.up hu (Nat.le_succ i)) hc').trans (hG.add_le_iterate_succ le_rfl le_rfl)
 
 theorem sizeLePow_6 (hn : n ≤ G^[i] b) (hx : ν.size x ≤ G^[i] b) : ν.starRingEndEqPadicAlgCl.size (monomial n x) ≤ G^[i + 1] b := by
-  exact (ν.sizeBound_31 n x).trans (hG.add_memInProof hx hn)
+  exact (ν.sizeBound_31 n x).trans (hG.add_le_iterate_succ hx hn)
 
 theorem sizeLePow_2 (hx : ν.size x ≤ G^[i] b) : ν.starRingEndEqPadicAlgCl.size (C x) ≤ G^[i] b := by
   exact hG.up ((ν.sizeBound_12 x).trans hx) le_rfl
 
 theorem sizeLePow_4 : ν.starRingEndEqPadicAlgCl.size (X : R[X]) ≤ G^[i + 1] b := by
-  have := hG.addLeMax (i + 1) b
+  have := hG.add_le_iterate (i + 1) b
   exact ν.sizeLeOne.trans (by omega)
 
 theorem sizeLePow_3 (hp : ν.starRingEndEqPadicAlgCl.size p ≤ G^[i] b) : ν.starRingEndEqPadicAlgCl.size (derivative p) ≤ G^[i + 4] b := by
@@ -284,7 +284,7 @@ theorem sizeLePow_3 (hp : ν.starRingEndEqPadicAlgCl.size p ≤ G^[i] b) : ν.st
         have := ν.sizeLeN_2 (k + 1)
         push_cast at this
         exact this.trans (hG.up (i := i) (by omega) (Nat.le_succ i))
-      exact (ν.sizeIdentity _ _).trans (hG.add_memInProof h₁ h₂)
+      exact (ν.sizeIdentity _ _).trans (hG.add_le_iterate_succ h₁ h₂)
     · rw [coeff_eq_zero_of_natDegree_lt (by omega), zero_mul, ν.size_zero]
       exact Nat.zero_le _
   have hd' : (derivative p).natDegree ≤ G^[i + 2] b :=
@@ -308,13 +308,13 @@ private theorem sizeLePow_52 (μ : ProjectiveVarietiesCondition_2 S) (f : R →+
   rw [List.length_map]
   have hL : l.length ≤ G^[i + 3] b := hG.up (hl.trans (hG.powLeExp le_rfl)) (by omega)
   have hA : G^[i] b + G^[i] b * G^[i] b ≤ G^[i + 2] b :=
-    hG.add_memInProof (hG.up (i := i) le_rfl (Nat.le_succ i)) (hG.mulLeMax le_rfl le_rfl)
-  have hB := hG.addLeMax 1 (G^[i + 2] b)
+    hG.add_le_iterate_succ (hG.up (i := i) le_rfl (Nat.le_succ i)) (hG.mul_le_iterate_succ le_rfl le_rfl)
+  have hB := hG.add_le_iterate 1 (G^[i + 2] b)
   rw [← Function.iterate_add_apply] at hB
   have hC : G^[i] b + G^[i] b * G^[i] b + 1 ≤ G^[i + 3] b := by
     have : G^[1 + (i + 2)] b = G^[i + 3] b := by rw [show 1 + (i + 2) = i + 3 by omega]
     omega
-  exact hG.mulLeMax hL hC
+  exact hG.mul_le_iterate_succ hL hC
 
 theorem evalLeRange_2 (hp : ν.starRingEndEqPadicAlgCl.size p ≤ G^[i] b) (hx : ν.size x ≤ G^[i] b) : ν.size (p.eval x) ≤ G^[i + 4] b := by
   exact ν.sizeLePow_52 hG ν (RingHom.id R) (fun _ => le_rfl) hp hx

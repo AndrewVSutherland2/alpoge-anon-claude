@@ -42,19 +42,19 @@ theorem cMFieldProperties_9 (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) :
   exact ⟨⟨r ⟨0, hn⟩⟩, ⟨i ⟨0, hn⟩⟩, ⟨ω ⟨0, hn⟩⟩⟩
 
 theorem logBound_179 (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) :
-    logInProof_26 (moveCarrier s I E j n τ) (.inl false) ≤ n * submoduleRatFunc I j + n * Real.log (Fintype.card κ) := by
+    logInProof_26 (moveCarrier s I E j n τ) (.inl false) ≤ n * logSampleCard I j + n * Real.log (Fintype.card κ) := by
   obtain ⟨-, hκ, hW⟩ := cMFieldProperties_9 hn h
   refine logLeC_3 h (univ : Finset ((Fin n → UniformDyadicSample I j) × (Fin n → κ)))
     (fun p k => (.inl (p.2 k), (p.1 k).lab ⊥)) (fun x hx => ?_) (le_of_eq ?_)
   · obtain ⟨r, i, ω, -, rfl⟩ := evalIdentityIdentity_5 hx
     exact ⟨(ω, i), mem_univ _, rfl⟩
-  · rw [submoduleRatFunc, card_univ, Fintype.card_prod, Nat.cast_mul, expIdentity_110, expIdentity_110,
+  · rw [logSampleCard, card_univ, Fintype.card_prod, Nat.cast_mul, expIdentity_110, expIdentity_110,
       Real.exp_add]
 
 private theorem logLeAdd_17 (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0)
     (W : Finset (Fin n → ρ)) (hW : ∀ r, logLeFinrank (fun a => a) r = inlInr_15 τ → r ∈ W) {c : ℝ}
     (hc : #W ≤ Real.exp c) :
-    logInProof_26 (moveCarrier s I E j n τ) (.inl true) ≤ n * submoduleRatFunc I j + c := by
+    logInProof_26 (moveCarrier s I E j n τ) (.inl true) ≤ n * logSampleCard I j + c := by
   obtain ⟨-, -, hω⟩ := cMFieldProperties_9 hn h
   refine logLeC_3 h ((univ : Finset (Fin n → UniformDyadicSample I j)) ×ˢ W)
     (fun p k => (.inr (p.2 k), (p.1 k).lab ⊥)) (fun x hx => ?_) ?_
@@ -65,19 +65,19 @@ private theorem logLeAdd_17 (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0)
 
 theorem logLeNegMulLog (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) :
     logInProof_26 (moveCarrier s I E j n τ) (.inl true) ≤
-      n * submoduleRatFunc I j + n * ∑ r, Real.negMulLog (inlInr_15 τ r / n) :=
+      n * logSampleCard I j + n * ∑ r, Real.negMulLog (inlInr_15 τ r / n) :=
   logLeAdd_17 hn h {u | logLeFinrank (fun a => a) u = inlInr_15 τ}
     (fun r hr => mem_filter.2 ⟨mem_univ r, hr⟩)
     (expBound_59 hn _ _ fun u hu => (mem_filter.1 hu).2)
 
 theorem logBound_189 (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) :
-    logInProof_26 (moveCarrier s I E j n τ) (.inl true) ≤ n * submoduleRatFunc I j + n * Real.log (Fintype.card ρ) := by
+    logInProof_26 (moveCarrier s I E j n τ) (.inl true) ≤ n * logSampleCard I j + n * Real.log (Fintype.card ρ) := by
   obtain ⟨hρ, -, -⟩ := cMFieldProperties_9 hn h
   exact logLeAdd_17 hn h univ (fun r _ => mem_univ r)
     (le_of_eq (by rw [card_univ, expIdentity_110]))
 
 theorem mulLeLog_5 (h : moveCarrier s I E j n τ ≠ 0) :
-    n * submoduleRatFunc I j ≤ logInProof_26 (moveCarrier s I E j n τ) (.inl true) := by
+    n * logSampleCard I j ≤ logInProof_26 (moveCarrier s I E j n τ) (.inl true) := by
   classical
   obtain ⟨r, i, -, hr⟩ := existsCMFieldProperties h
   rw [logInProof_26, filter_congr_decidable]
@@ -85,7 +85,7 @@ theorem mulLeLog_5 (h : moveCarrier s I E j n τ ≠ 0) :
     (fun ω => evalIdentity_2 s E r i ω (.inl true))
     (fun ω _ => mem_coe.2 (mem_filter.2 ⟨mem_univ _, _, hr.evalIdentityNeZero_6 ω, rfl⟩))
     fun ω _ ω' _ e => (rIdentity e).2))
-  rw [card_univ, Fintype.card_fun, Fintype.card_fin, Nat.cast_pow, Real.log_pow, submoduleRatFunc]
+  rw [card_univ, Fintype.card_fun, Fintype.card_fin, Nat.cast_pow, Real.log_pow, logSampleCard]
 
 theorem logBound_136 (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) (e : E) :
     logInProof_26 (moveCarrier s I E j n τ) (.inr e) ≤
@@ -109,22 +109,22 @@ theorem logBound_136 (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) (e : E) :
   exact mul_le_mul_of_nonneg_right
     ((Nat.cast_le.2 (card_le_univ _)).trans (expIdentity_110 κ n).le) (Real.exp_pos _).le
 
-theorem powIdentity_43 (j : ℕ) : derivMemW j ^ 2 = 2 / 2 ^ j :=
+theorem powIdentity_43 (j : ℕ) : dyadicScale j ^ 2 = 2 / 2 ^ j :=
   Real.sq_sqrt (by positivity)
 
-theorem powBoundInProof_307 (j : ℕ) : derivMemW j ^ 2 ≤ 2 :=
+theorem powBoundInProof_307 (j : ℕ) : dyadicScale j ^ 2 ≤ 2 :=
   (powIdentity_43 j).trans_le (div_le_self (by norm_num) (one_le_pow₀ (by norm_num)))
 
-theorem expBound_2 (j : ℕ) : derivMemW j ≤ 2 := by
+theorem expBound_2 (j : ℕ) : dyadicScale j ≤ 2 := by
   nlinarith [powBoundInProof_307 j, valuePos_10 j]
 
 theorem powLeLog_6 (I : Finset BinaryIndex) (j : ℕ) :
-    submoduleRatFunc I j * derivMemW j ^ 2 ≤ 2 * Real.log (Fintype.card (MatrixAckData I)) := by
+    logSampleCard I j * dyadicScale j ^ 2 ≤ 2 * Real.log (Fintype.card (SymbolAssignment I)) := by
   have := logBound_125 (Fintype.card_le_of_injective
-    (Subtype.val : UniformDyadicSample I j → Fin (2 ^ j) → MatrixAckData I) Subtype.val_injective)
+    (Subtype.val : UniformDyadicSample I j → Fin (2 ^ j) → SymbolAssignment I) Subtype.val_injective)
   rw [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow, Real.log_pow] at this
   push_cast at this
-  rw [powIdentity_43, mul_div_left_comm, submoduleRatFunc]
+  rw [powIdentity_43, mul_div_left_comm, logSampleCard]
   gcongr
   rw [div_le_iff₀ (by positivity)]
   exact this.trans_eq (mul_comm _ _)

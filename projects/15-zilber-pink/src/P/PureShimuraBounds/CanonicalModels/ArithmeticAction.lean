@@ -10,7 +10,7 @@ namespace PureShimuraBounds.K
 open PureShimura Matrix Complex
 variable {s : Sc} {i j k l n m : ℕ} {K α E : Type} [Field K] [LstSubgroupCondition K E] {T : intermediateFieldInProof K} {L : LieLattice n} {D : Dt}
 
-class submoduleInProof_25 (s : Sc) {n : ℕ} (L : LieLattice n) (j : outParam ℕ) : Prop where h : MatrixDerivationCondition L (s.mvPolynomialInProof_3 j)
+class submoduleInProof_25 (s : Sc) {n : ℕ} (L : LieLattice n) (j : outParam ℕ) : Prop where h : Small L (s.mvPolynomialInProof_3 j)
 class Dd (s : Sc) (D : Dt) (j : outParam ℕ) : Prop where h : mvPowerSeries_3 D (s.mvPolynomialInProof_3 j)
 theorem submoduleInProof_25.dim (h : submoduleInProof_25 s L j) : mulIdentity s n j := ⟨h.h.1⟩
 theorem mulIdentity.mulIdentityNatAbs {c : ℤ} (h : |c| ≤ s.mvPolynomialInProof_3 j) : mulIdentity s c.natAbs j := ⟨Int.ofNat_le.1 ((Int.natCast_natAbs c).trans_le h)⟩
@@ -40,10 +40,10 @@ variable [CommRing E] [subringPadicAlgCl K E] [u : submoduleInProof_25 s L j]
 instance valuationSubringInProof.ad [LstSubgroupCondition K α] {f : α → Fin n → E} [h : MvPolynomialCarrier_3 K s f i] : valuationSubringInProof K s (fun a => ad L E (f a)) (max i j + 3) :=
   have := h.p; have : mulIdentity s (contDiffAtEqFderiv K α) i := ⟨h.p.c⟩; have := u.dim
   (inferInstance : valuationSubringInProof K s (fun a => ∑ x, f a x • (L.c x).map (Int.cast : ℤ → E)) _).up
-instance CsImpl.isKillingDistinct : CsImpl K s (isKillingDistinct L E) (j + 4) :=
+instance CsImpl.isKillingDistinct : CsImpl K s (killingMatrix L E) (j + 4) :=
   have := u.dim
-  ⟨(show Matrix.of (fun x y => ((L.c x).map (Int.cast : ℤ → E) * (L.c y).map (Int.cast : ℤ → E)).trace) = PureShimura.isKillingDistinct L E from
-    Matrix.ext fun x y => by simp [PureShimura.isKillingDistinct, trace, mul_apply]) ▸ integralBound s _⟩
+  ⟨(show Matrix.of (fun x y => ((L.c x).map (Int.cast : ℤ → E) * (L.c y).map (Int.cast : ℤ → E)).trace) = PureShimura.killingMatrix L E from
+    Matrix.ext fun x y => by simp [PureShimura.killingMatrix, trace, mul_apply]) ▸ integralBound s _⟩
 end
 variable [u : submoduleInProof_25 s D.L j]
 instance valuationSubringInProof.e2 [LstSubgroupCondition K α] [LstSubgroupCondition K ℂ] [subringPadicAlgCl K ℂ] {f : α → MatrixMvPolynomialCondition D.n ℂ} [h : MvPolynomialCarrier_3 K s f i] : valuationSubringInProof K s (fun a => D.e2 (f a)) (max i j + 7) :=
@@ -55,7 +55,7 @@ instance valuationSubringInProof.polynomialMvPolynomial : valuationSubringInProo
   (inferInstance : valuationSubringInProof ℝ s (fun a => 1 + (2 : ℝ) • PureShimura.ad D.L ℝ (f a) ^ 2) _).up
 instance valuationSubringInProof.summableGtExp : valuationSubringInProof ℝ s (fun a => D.summableGtExp (f a)) (max i j + 10) :=
   have : mulIdentity s (contDiffAtEqFderiv ℝ α) i := ⟨h.p.c⟩
-  (inferInstance : valuationSubringInProof ℝ s (fun a => -(isKillingDistinct D.L ℝ * N.polynomialMvPolynomial D (f a))) _).up
+  (inferInstance : valuationSubringInProof ℝ s (fun a => -(killingMatrix D.L ℝ * N.polynomialMvPolynomial D (f a))) _).up
 instance valuationSubringInProof.instValuationSubringMax [MvPolynomialCarrier_3 ℝ s g k] : valuationSubringInProof ℝ s (fun a => InvariantKernel.instValuationSubringMax D (f a) (g a)) (max i (max j k) + 14) :=
   (inferInstance : valuationSubringInProof ℝ s (fun a => g a ⬝ᵥ D.summableGtExp (f a) *ᵥ g a) _).up
 instance valuationSubringInProof.ofRealIdentity_2 : valuationSubringInProof ℝ s (fun a => D.ofRealIdentity_2 (f a)) (max i j + 3) := valuationSubringInProof.ad (f := fun a => PureShimura.comapIdentity (f a))

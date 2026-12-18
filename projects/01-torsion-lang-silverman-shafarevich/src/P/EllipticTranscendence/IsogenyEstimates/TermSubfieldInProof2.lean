@@ -59,12 +59,12 @@ theorem lamEqL_3 (W : WeierstrassCurve K) [W.IsElliptic] (l : subfieldInProof) (
     (map_ne_zero (algebraMap K subfieldInProof)).mpr W.isUnit_Δ.ne_zero
   have hDne : 16 * l ^ 2 * (l - 1) ^ 2 ≠ 0 := by
     rw [← hD]; exact mul_ne_zero (pow_ne_zero _ (inv_ne_zero hu)) hValueNonneg_71
-  have hAlgebraMapNeZero : l ≠ 0 := fun h => hDne (by rw [h]; ring)
+  have argumentInProof_405 : l ≠ 0 := fun h => hDne (by rw [h]; ring)
   have hl1Impl : l - 1 ≠ 0 := fun h => hDne (by rw [h]; ring)
   have hu2 : (submonoidEnd_2.u : subfieldInProof) ^ 2 ≠ 0 := pow_ne_zero _ hu
   have h01Impl : submonoidEnd_2.r ≠ submonoidEnd_2.r + (submonoidEnd_2.u : subfieldInProof) ^ 2 := fun h => hu2 (by linear_combination -h)
   have hAddSubgroupBound : submonoidEnd_2.r ≠ submonoidEnd_2.r + (submonoidEnd_2.u : subfieldInProof) ^ 2 * l :=
-    fun h => mul_ne_zero hu2 hAlgebraMapNeZero (by linear_combination -h)
+    fun h => mul_ne_zero hu2 argumentInProof_405 (by linear_combination -h)
   have h12 : submonoidEnd_2.r + (submonoidEnd_2.u : subfieldInProof) ^ 2 ≠ submonoidEnd_2.r + (submonoidEnd_2.u : subfieldInProof) ^ 2 * l :=
     fun h => mul_ne_zero hu2 hl1Impl (by linear_combination -h)
   refine ⟨⟨![submonoidEnd_2.r, submonoidEnd_2.r + (submonoidEnd_2.u : subfieldInProof) ^ 2, submonoidEnd_2.r + (submonoidEnd_2.u : subfieldInProof) ^ 2 * l], (submonoidEnd_2.u : subfieldInProof), ?_, ?_, ?_⟩, ?_⟩
@@ -75,7 +75,7 @@ theorem lamEqL_3 (W : WeierstrassCurve K) [W.IsElliptic] (l : subfieldInProof) (
     · linear_combination hVAddEqB + 2 * ((submonoidEnd_2.u : subfieldInProof) ^ 2 * l) * realInProof_35 + ((submonoidEnd_2.u : subfieldInProof) ^ 2 * l) ^ 2 * hb2
   · intro i j h
     fin_cases i <;> fin_cases j <;> simp at h ⊢ <;>
-      first | exact hAlgebraMapNeZero h | exact hAlgebraMapNeZero h.symm | exact hl1Impl (sub_eq_zero.mpr h)
+      first | exact argumentInProof_405 h | exact argumentInProof_405 h.symm | exact hl1Impl (sub_eq_zero.mpr h)
   · simp
   · simp [Frame.lam]
 
@@ -234,9 +234,9 @@ theorem injectiveAddMonoidHom : IsogenyEstimates.TranscendenceMethod.AbsLogHeigh
   have hAddOrderOfIdentity_7 : addOrderOf (m (fr.mvPolynomialEqAeval T)) = N := by
     rw [addOrderOf_injective m hInjectiveEqPolynomial, hAddOrderOfIdentity]
   have hlam := IsogenyEstimates.C.toAffineInProof K W fr
-  have hAlgebraMapNeZero : ι fr.lam ≠ 0 := (map_ne_zero ι).mpr hlam.1
+  have argumentInProof_405 : ι fr.lam ≠ 0 := (map_ne_zero ι).mpr hlam.1
   have hl1Impl : ι fr.lam ≠ 1 := fun h => hlam.2 (ι.injective (h.trans (map_one ι).symm))
-  obtain ⟨Λ, hMulEqMulNonneg_10, hLam_57⟩ := addSubgroupIdentity_3 (ι fr.lam) hAlgebraMapNeZero hl1Impl (m (fr.mvPolynomialEqAeval T)) N hN hAddOrderOfIdentity_7
+  obtain ⟨Λ, hMulEqMulNonneg_10, hLam_57⟩ := addSubgroupIdentity_3 (ι fr.lam) argumentInProof_405 hl1Impl (m (fr.mvPolynomialEqAeval T)) N hN hAddOrderOfIdentity_7
   refine ⟨ι, Λ, hMulEqMulNonneg_10, K1, inferInstance, hNF, ι.comp (algebraMap K1 (AlgebraicClosure K)),
     ⟨fr.lam, hLamEqIntermediateField⟩, ![⟨a, ha⟩, ⟨b, hb⟩, ⟨c, hc⟩], rfl, ?_, hdegImpl⟩
   rw [hLam_57, ← hmapImpl, hIdealIdentity_27, ← hPdef, hP]

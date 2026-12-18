@@ -30,7 +30,7 @@ theorem distLeAdd_66 {m₁ m₂ : ℕ} [NeZero m₁] [NeZero m₂] (J : w.AtTopM
   have hτ : 0 < sc.τ := sc.valuePos_2
   have hLeTransIdentity_56 : 0 ≤ τ₀ := le_trans (AbsSubLeExpectEqSumDivCardTheory.valueNonneg_6 _) hpr
   have hq0Impl : (0 : ℝ) < m₁ := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne m₁)
-  have hConstantCoeffEqZero_2 : (0 : ℝ) < m₂ := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne m₂)
+  have argumentInProof_408 : (0 : ℝ) < m₂ := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne m₂)
   have hDepGtIdentity : sc.ω.EvalGtNcardCondition (1 / 2) fun P =>
       dist (w.A.reduceFiltration P (J.Y X) ⊞₂ w.A.reduceFiltration P (entropyFiltration w.A.toGaussianGeometry c))
         (w.A.reduceFiltration P (J'.Y X') ⊞₂ w.A.reduceFiltration P (entropyFiltration w.A.toGaussianGeometry c)) ≤
@@ -52,7 +52,7 @@ theorem distLeAdd_66 {m₁ m₂ : ℕ} [NeZero m₁] [NeZero m₂] (J : w.AtTopM
       rw [div_le_iff₀ hq0Impl]
       linarith only [hSumMemRange, J.hat]
     have hPowEqBy_2 : (((P : ℕ) ^ sc.n : ℕ) : ℝ) / m₂ ≤ sc.τ / 10 := by
-      rw [div_le_iff₀ hConstantCoeffEqZero_2]
+      rw [div_le_iff₀ argumentInProof_408]
       linarith only [hSumMemRange, J'.hat]
     obtain ⟨E', hInfinitePlaceIdentity, hAlgebraMapToAlgebra, hEImpl, -⟩ := zModLeDist hX' indepInProof_47 (fun _ => (0 : ℤ)) (b := 0)
       (fun _ => by simp) ((P : ℕ) ^ sc.n)

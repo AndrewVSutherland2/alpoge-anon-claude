@@ -64,7 +64,7 @@ theorem starIdentity_4 (h : y ∈ D.X) {a : MatrixMvPolynomialCondition D.n ℝ}
   have c := mulIdentity_3 (L := D.L) y a
   rw [H, valueEqZero] at c
   simp only [matrixInProof_17, matrixInProof_21, two_smul]
-  linear_combination (norm := noncomm_ring) 2 * (isKillingDistinct D.L ℝ * (c * ad D.L ℝ y + ad D.L ℝ y * c)) -
+  linear_combination (norm := noncomm_ring) 2 * (killingMatrix D.L ℝ * (c * ad D.L ℝ y + ad D.L ℝ y * c)) -
     mulIdentity_13 (L := D.L) a * (1 + 2 * ad D.L ℝ y ^ 2)
 
 def submoduleAddSubmonoid (A : FlipCondition n ℂ) : Set ℂ := {μ | μ = 0 ∨ ∃ v ≠ 0, A *ᵥ v = μ • v ∨ -A *ᵥ v = μ • v}
@@ -213,8 +213,8 @@ theorem existsLeNatAbs (a2 : SiegelModularVarieties.F.SubfieldCountableCondition
     · rw [← aevalIdentity_25, ← q1Impl]
       exact ⟨(I u w n).2.1, aeval_mem_adjoin_singleton ℚ _, (I u w n).2.2.2⟩
   obtain ⟨P, q, m, z₀, u⟩ := E (D.n * (B + 1)) fun μ v e z => (normLeAdd_3 (t := B) (matrixPosDef (yMemPts hx)) (starIdentity_4 hx H) (by
-    rw [← traceIdentity, show isAdicCompleteIdeal (zeroLocusGt a) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt a) = (a ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ a : ℤ) by
-      simp [isAdicCompleteIdeal, zeroLocusGt, isKillingDistinct, mulVec, dotProduct]]
+    rw [← traceIdentity, show isAdicCompleteIdeal (zeroLocusGt a) ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt a) = (a ⬝ᵥ killingMatrix D.L ℤ *ᵥ a : ℤ) by
+      simp [isAdicCompleteIdeal, zeroLocusGt, killingMatrix, mulVec, dotProduct]]
     exact_mod_cast k) (by
       rw [matrixIdentity_12, ← e, ← hA]
       exact congrArg (· *ᵥ v) (Matrix.ext fun _ _ => Complex.ofReal_ratCast _)) z).trans_eq (by push_cast; rfl)

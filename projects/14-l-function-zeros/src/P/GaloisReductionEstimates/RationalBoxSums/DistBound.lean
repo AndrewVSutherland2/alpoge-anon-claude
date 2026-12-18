@@ -101,7 +101,7 @@ theorem distBound_90 {p p' u : L2Filtration 𝔏} (hp : p.firstMoment = 0) (hp' 
       rw [xIdentity_3 prodMulDistribHprod, xIdentity_3 hc] at this
       refine this.trans ((distBound _ _ _ _).trans ?_)
       rw [dist_self, add_zero]
-      have hr := RadialMetricAction.dist_smul_smul_eq_abs_sub (1 : ℝ≥0) (1 - T⁻¹).toNNReal x
+      have hr := RadialMetricAction.dist_smul_smul_eq_abs_sub_mul (1 : ℝ≥0) (1 - T⁻¹).toNNReal x
       rw [one_smul, NNReal.coe_one, Real.coe_toNNReal _ (sub_nonneg.mpr hs.2),
         show (1 : ℝ) - (1 - T⁻¹) = T⁻¹ by ring, abs_of_nonneg hs.1] at hr
       rw [hr]

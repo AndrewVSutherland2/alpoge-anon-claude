@@ -5,7 +5,7 @@ public import P.WittLinearExtension.WittFrames.CombAddIdentityMatrixCombData
 public import P.Framework.PointHyperplaneModels.ModelAxioms.MatrixBound
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.PrimePowerFiltrationSystem
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.WeightedProjectiveModel
-public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
+public import P.CellFunctionalCalculus.CellStabilisers.SystemEndAlgebra
 public import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 public import P.Framework.SubmoduleSystems.L2Filtrations.TopComapBoundConstData
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
@@ -17,19 +17,19 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace ArtinLSeries.WittLinearExtension.ModuleRealization.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction ArtinLSeries.WittLinearExtension
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 private theorem xEqY_2 (lim : PrimeSubfieldCondition_2) {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} {x y : M.F}
-    (C : ℝ) (h : ∀ ε > 0, CondSuccCondition x y (C * ε)) : x = y := by
+    (C : ℝ) (h : ∀ ε > 0, ShiftClose x y (C * ε)) : x = y := by
   have hp : (0 : ℝ) < (p : ℝ) := by exact_mod_cast (Fact.out : p.Prime).pos
-  refine (lim p M fun _ => x).2.1 x y ⟨0, .of_forall fun D => CondSuccCondition.reflImpl x (by simp)⟩ ⟨C, .of_forall fun D => ?_⟩
+  refine (lim p M fun _ => x).2.1 x y ⟨0, .of_forall fun D => ShiftClose.reflImpl x (by simp)⟩ ⟨C, .of_forall fun D => ?_⟩
   have e := h (1 / (p : ℝ) ^ D) (by positivity)
   rwa [mul_one_div] at e
 
-private theorem subfieldGe {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} {x y : M.F} {c : ℝ} (t : ℝ≥0) (h : CondSuccCondition x y c) : CondSuccCondition (t • x) (t • y) (t * c) := by
+private theorem subfieldGe {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} {x y : M.F} {c : ℝ} (t : ℝ≥0) (h : ShiftClose x y c) : ShiftClose (t • x) (t • y) (t * c) := by
   rcases eq_or_ne t 0 with rfl | ht
   · rw [RadialMetricAction.valueEqZero_3, RadialMetricAction.valueEqZero_3]
-    exact CondSuccCondition.reflImpl _ (by simp)
+    exact ShiftClose.reflImpl _ (by simp)
   have tpos : (0 : ℝ) < t := by positivity
   refine ⟨fun a => ?_, fun a => ?_⟩ <;> rw [L2Filtration.stepBoundInProof ht, L2Filtration.stepBoundInProof ht]
   · convert h.1 (a / t) using 2

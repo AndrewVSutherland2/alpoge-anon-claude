@@ -142,7 +142,7 @@ theorem algebraicNumbers_8 {Q : σ → ℕ} {a : ℕ} (ha : e.SignIdentityWittVe
   exact ⟨ha.1, fun _ => ha.2 π⟩
 
 theorem mulMembershipIdentity_6 (Q : σ → ℕ) (v : ℤ) (X : Box Q) (π : Pl) :
-    mulMembership e Q (e.mvPolynomialDvdAeval v X) (.inl π) = e₂.mvPolynomialDvdAeval v (mulMembership e Q X (.inl π) : Box (blockModuli e Q π)) := by
+    mulMembership e Q (e.boxShearEquiv v X) (.inl π) = e₂.boxShearEquiv v (mulMembership e Q X (.inl π) : Box (blockModuli e Q π)) := by
   funext α
   rcases α with ⟨⟨⟩, i⟩ | x
   · show e.boxInProof_10 v X (e (Sum.inl (π, i))) = e₂.boxInProof_10 v (mulMembership e Q X (Sum.inl π)) (Sum.inl ((), i))
@@ -151,7 +151,7 @@ theorem mulMembershipIdentity_6 (Q : σ → ℕ) (v : ℤ) (X : Box Q) (π : Pl)
   · exact x.elim
 
 theorem mulMembershipIdentity_3 (Q : σ → ℕ) (v : ℤ) (X : Box Q) (i : rInProof_4) :
-    mulMembership e Q (e.mvPolynomialDvdAeval v X) (.inr i) = mulMembership e Q X (.inr i) := by
+    mulMembership e Q (e.boxShearEquiv v X) (.inr i) = mulMembership e Q X (.inr i) := by
   show e.boxInProof_10 v X (e (Sum.inr i)) = X (e (Sum.inr i))
   simp only [InjectiveElimCondition.boxInProof_10, Equiv.symm_apply_apply]
 

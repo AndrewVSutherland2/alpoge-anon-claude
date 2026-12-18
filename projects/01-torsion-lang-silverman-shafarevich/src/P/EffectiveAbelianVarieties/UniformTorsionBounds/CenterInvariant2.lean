@@ -43,7 +43,7 @@ theorem unfoldMaxLe {a b c R X Y : ℕ} (hR : IsLarge R) (hac : a < c) (hbc : b 
   have h2 : (Y + 2) ^ M + 2 ≤ (Y + 2) ^ (M + 1) := by
     rw [pow_succ]; nlinarith [Nat.mul_le_mul_left ((Y + 2) ^ M) hZImpl]
   have h3 : (M + 1) * M ≤ iteratedTower M M := by
-    have : Le 2 M ((M + 1) * M) := Le.mul (Le.add (Le.subInProof_2 le_rfl) Le.ackBound) (Le.subInProof_2 le_rfl)
+    have : Le 2 M ((M + 1) * M) := Le.mul (Le.add (Le.subInProof_2 le_rfl) Le.of_le_65536) (Le.subInProof_2 le_rfl)
     exact (this hM).trans (monotoneNatOfLeSuccAddBoundLe (le_trans (by norm_num) hM) M)
   calc (X + 2) ^ E a R ≤ ((Y + 2) ^ (M + 1)) ^ E a R := Nat.pow_le_pow_left (h1.trans h2) _
     _ ≤ ((Y + 2) ^ (M + 1)) ^ M := Nat.pow_le_pow_right (by positivity) hA
@@ -63,7 +63,7 @@ theorem lieSubalgebraLeCard (a R X : ℕ) (hR : IsLarge R) : X ≤ finrankEqSubm
   · unfold finrankEqSubmodule
     have h4 : 4 ≤ (X + 2) ^ 2 := by nlinarith
     have hl : 2 * (n * n) + 1 ≤ E 1 R := integralBoundEqMin hR (by
-      repeat' first | exact Le.subInProof_2 hn | (apply Le.mvPolynomialOfNat; decide) | apply Le.add | apply Le.mul)
+      repeat' first | exact Le.subInProof_2 hn | (apply Le.of_le_65536'; decide) | apply Le.add | apply Le.mul)
     calc 4 ^ (n * n) * X ≤ (X + 2) ^ (2 * (n * n)) * (X + 2) ^ 1 := by
           rw [pow_mul (X + 2) 2 (n * n), pow_one]
           exact Nat.mul_le_mul (Nat.pow_le_pow_left h4 _) (Nat.le_add_right X 2)
@@ -78,7 +78,7 @@ theorem lieSubalgebraLeCard (a R X : ℕ) (hR : IsLarge R) : X ≤ finrankEqSubm
       exact Nat.mul_le_mul (Nat.lt_two_pow_self.le.trans (Nat.pow_le_pow_left (by omega) _))
         (Nat.le_add_right X 2)
     have hl : (E 1 R + 1 + (E 1 R + 1)) * 2 ≤ E 2 R := polynomialIdentity_2 (k := 1) hR (by
-      repeat' first | exact Le.subInProof_2 le_rfl | (apply Le.mvPolynomialOfNat; decide) | apply Le.add | apply Le.mul)
+      repeat' first | exact Le.subInProof_2 le_rfl | (apply Le.of_le_65536'; decide) | apply Le.add | apply Le.mul)
     calc (E 1 R * X * (E 1 R * X)) ^ 2 ≤ ((X + 2) ^ (E 1 R + 1) * (X + 2) ^ (E 1 R + 1)) ^ 2 :=
           Nat.pow_le_pow_left (Nat.mul_le_mul hF hF) 2
       _ = (X + 2) ^ ((E 1 R + 1 + (E 1 R + 1)) * 2) := by rw [← pow_add, ← pow_mul]
@@ -95,8 +95,8 @@ theorem ackFactorial (H : ℕ) : Sc H (ack 5 ((ack 5 (H + 99)).factorial + 999))
   · have h1 := hh h' hh'
     refine finitePlaceEqFinrank hz ?_
     unfold SiegelModularVarieties.N.polynomialIdentity
-    repeat' first | exact Le.subInProof_2 h1 | (apply Le.mvPolynomialOfNat; decide) | apply Le.add | apply Le.mul | apply Le.pow
-  · exact finitePlaceEqFinrank hz (Le.mul Le.ackBound (Le.subInProof_2 (hh h' hh')))
+    repeat' first | exact Le.subInProof_2 h1 | (apply Le.of_le_65536'; decide) | apply Le.add | apply Le.mul | apply Le.pow
+  · exact finitePlaceEqFinrank hz (Le.mul Le.of_le_65536 (Le.subInProof_2 (hh h' hh')))
 
 theorem ackBound_44 (g : ℕ) :
     E 99 (ack 5 ((ack 5 (32 * (g + 1) ^ 2 + 99)).factorial + 999)) ≤ ack 6 (g + 9) := by
@@ -105,13 +105,13 @@ theorem ackBound_44 (g : ℕ) :
   have s1 : 32 * (g + 1) ^ 2 + 99 ≤ ack 6 (g + 1 + 1) := by
     rw [← ackIdentity_8, ← ackIdentity_8]
     refine centerInvariant hG ?_
-    repeat' first | exact Le.subInProof_2 hg | (apply Le.mvPolynomialOfNat; decide) | apply Le.add | apply Le.mul | apply Le.pow
+    repeat' first | exact Le.subInProof_2 hg | (apply Le.of_le_65536'; decide) | apply Le.add | apply Le.mul | apply Le.pow
   have s2 : ack 5 (32 * (g + 1) ^ 2 + 99) ≤ ack 6 (g + 1 + 1 + 1) :=
     (ack_mono_right 5 s1).trans (ackIdentity_8 _).le
   have hz : IsLarge (ack 5 (32 * (g + 1) ^ 2 + 99)) := containsSpecialLinearAck_2.mono (ack_mono_right 5 (by omega))
   have s3Impl : (ack 5 (32 * (g + 1) ^ 2 + 99)).factorial + 1197 ≤ ack 6 (g + 1 + 1 + 1 + 1 + 1) := by
     rw [← ackIdentity_8, ← ackIdentity_8]
-    exact centerInvariant (hz.mono s2) (Le.add (Le.primrecGtFactorial (Le.subInProof_2 s2)) Le.ackBound)
+    exact centerInvariant (hz.mono s2) (Le.add (Le.factorial (Le.subInProof_2 s2)) Le.of_le_65536)
   calc E 99 _ ≤ ack 5 ((ack 5 (32 * (g + 1) ^ 2 + 99)).factorial + 999 + 2 * 99) := ackBound_12 le_rfl 99
     _ ≤ ack 5 (ack 6 (g + 1 + 1 + 1 + 1 + 1)) := ack_mono_right 5 (by omega)
     _ = ack 6 (g + 1 + 1 + 1 + 1 + 1 + 1) := ackIdentity_8 _

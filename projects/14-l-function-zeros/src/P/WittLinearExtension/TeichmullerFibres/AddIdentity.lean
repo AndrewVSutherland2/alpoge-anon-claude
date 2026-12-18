@@ -246,8 +246,8 @@ theorem matrixNonneg_15 {a : FinSignTypeAttributeData r} (ha : MeasurableConditi
   | none => exact matrixNonneg_31 S (A := a ∘ Fin.rev) (fun i => ha _) hZImpl hu
   | some v => exact matrixNonneg_31 S ha (aevalIdentityGt hZImpl _) hu
 
-theorem coneLeMatrix_4 {a : FinSignTypeAttributeData r} (ha : MeasurableConditionCondition n a) (hZImpl : IsUniformLocal Z) (v : SpecAlgebraicClosureCarrier) (B : FamElimInrDepNilData) :
-    -coneInProof_9 p n a ≤ conePairing (coneRev S n a Z v) (B.existsCharZeroIsAlgClosed W) := by
+theorem coneLeMatrix_4 {a : FinSignTypeAttributeData r} (ha : MeasurableConditionCondition n a) (hZImpl : IsUniformLocal Z) (v : SpecAlgebraicClosureCarrier) (B : RenamedBlock) :
+    -coneInProof_9 p n a ≤ conePairing (coneRev S n a Z v) (B.smulNegCoordinateFiltration W) := by
   cases v with
   | none =>
     have h := ZeroFreeHalfPlane.Cone.sumLeMatrix S (A := a ∘ Fin.rev) (fun i => ha _) hZImpl B

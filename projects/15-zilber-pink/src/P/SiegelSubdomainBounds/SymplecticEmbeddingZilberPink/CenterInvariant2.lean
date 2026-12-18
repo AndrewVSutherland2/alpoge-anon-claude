@@ -5,9 +5,9 @@ noncomputable section
 namespace SymplecticEmbeddingZilberPink.MapLieAddMemIffLeftTheory
 open Matrix Complex SubdomainZilberPink Finset SymplecticEmbeddingZilberPink.B SymplecticEmbeddingZilberPink.VecDotProductVecVecEqZeroIffTheory
 open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData ComplexStructureFacts TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition LieSubmoduleSubmoduleCondition LieSubmoduleSubmoduleCondition_3 BallEncardCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
-open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension FrameMatrix IsFrame ArithmeticActionCondition_2 DimCondition)
+open PureShimura (LieLattice ad killingMatrix periodPoints hermitianDomain complexDimension FrameMatrix IsFrame IsAut Arithmetic)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
-variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ} (c : UniformlyEncardCondition L J₀ g m) (h₀ : J₀ ∈ pts L)
+variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ} (c : UniformlyEncardCondition L J₀ g m) (h₀ : J₀ ∈ periodPoints L)
 
 theorem arithmeticMem (l1 : ComplexStructureFacts) {𝔨 : Lie g} {τ : Pt g} (h : τ ∈ pNeEval g) : τ ∈ existsSurjectiveMapRingHom 𝔨 ↔ ofRealIdentity τ ∈ submoduleInProof_2 𝔨 :=
   ⟨fun ⟨_, _, a, b⟩ => (((l1 g).1 τ h).2.2.2.2 _).1 b ▸ a, fun a => ⟨h, _, a, (((l1 g).1 τ h).2.2.2.2 _).2 rfl⟩⟩
@@ -40,7 +40,7 @@ theorem centerInvariant {𝔨 : Lie g} {U : Submodule ℚ (Fin n → ℚ)} (h1 :
 
 theorem iffAevalIdentitySmulMemIff (l1 : ComplexStructureFacts) (p : FamIsAlgClosedCondition) {𝔨 : Lie g} {U : Submodule ℚ (Fin n → ℚ)}
     (k : ∀ x, x ∈ aevalIdentity_2 U ↔ ∃ w, continuousLinearMapProj_2 ℝ c x + lowOnePoint ℝ c w ∈ submoduleInProof_2 𝔨) {τ : Pt g} {x : Fin n → ℝ} (o : c.subringMvPolynomial_3 τ x)
-    (b : ∀ w, continuousLinearMapProj_2 ℝ c x + lowOnePoint ℝ c w ∈ submoduleInProof_2 𝔨 → τ ∈ existsSurjectiveMapRingHom 𝔨) : τ ∈ existsSurjectiveMapRingHom 𝔨 ↔ x ∈ PureShimura.existsSurjectiveMapRingHom L J₀ U := by
+    (b : ∀ w, continuousLinearMapProj_2 ℝ c x + lowOnePoint ℝ c w ∈ submoduleInProof_2 𝔨 → τ ∈ existsSurjectiveMapRingHom 𝔨) : τ ∈ existsSurjectiveMapRingHom 𝔨 ↔ x ∈ PureShimura.domain L J₀ U := by
   refine ⟨fun h => ⟨xMembership_13 p h₀ o, ((aevalIdentity_2 U).smul_mem_iff (two_ne_zero (α := ℝ))).1 ((k _).2 ⟨c.t, ?_⟩)⟩,
     fun h => ((k x).1 h.2).elim b⟩
   rw [map_smul, ← cardEqAdd, ← o.2]
@@ -54,7 +54,7 @@ theorem addIdentity_741 {R : Type} [Field R] [CharZero R] (M : Matrix (Fin n) (F
     sub_mulVec, one_mulVec, map_sub]
   abel
 
-theorem subgroupEquiv_2 (γ : GL (Fin n) ℤ) (h : ArithmeticActionCondition_2 L J₀ γ) : ∃ (φ : c.prodMemF ≃ₗ⁅ℚ⁆ c.prodMemF) (ψ : matrixSymplecticGroup g ℝ →ₗ[ℝ] matrixSymplecticGroup g ℝ),
+theorem subgroupEquiv_2 (γ : GL (Fin n) ℤ) (h : IsAut L J₀ γ) : ∃ (φ : c.prodMemF ≃ₗ⁅ℚ⁆ c.prodMemF) (ψ : matrixSymplecticGroup g ℝ →ₗ[ℝ] matrixSymplecticGroup g ℝ),
     (∀ A : c.prodMemF, ψ (toR A.1) = toR (φ A).1) ∧ ∀ x, c.matrixInProof_73 (PureShimura.arithmeticAction γ x) = ψ (c.matrixInProof_73 x) := by
   choose Φ hΦ using addIdentity_741 (R := ℚ) c h₀
   obtain ⟨ψ, hψ⟩ := addIdentity_741 c h₀ (idealIdentity ℝ γ)

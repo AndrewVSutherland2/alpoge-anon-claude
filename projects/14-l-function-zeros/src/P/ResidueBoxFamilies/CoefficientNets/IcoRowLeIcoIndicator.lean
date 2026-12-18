@@ -13,7 +13,7 @@ namespace ArtinLSeries.CoefficientNets.NeZeroMeasureTheoryTheory_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
-variable {g : TendstoFinsetSumCondition} {i₀ kl hMap m : ℕ}
+variable {g : TendstoFinsetSumCondition} {i₀ kl argumentInProof_413 m : ℕ}
 
 private theorem iEqJ_2 {g : TendstoFinsetSumCondition} {i i' : ℕ} {μ : ℝ} (h : μ ∈ g.tendstoGtElimDistinct i) (h' : μ ∈ g.tendstoGtElimDistinct i') :
     i = i' := by
@@ -36,12 +36,12 @@ private theorem sumIdentity_640 {s : Finset ℕ} {h : ℕ → ℝ≥0} {μ : ℝ
   · exact Finset.sum_eq_zero fun i hi => hz i fun hm => hs ((iEqJ_2 hm hμ) ▸ hi)
 
 private theorem icoRowEqIco {k row j : ℕ} {μ : ℝ} {i' : ℕ} (hμ : μ ∈ g.tendstoGtElimDistinct i') :
-    icoRow_2 g i₀ kl hMap k row j μ =
-      if i' ∈ Finset.Ico (i₀ - kl) (i₀ + hMap) ∧ ((i₀ ≤ i' ∧ row + j < k) ∨ (i' < i₀ ∧ j < k)) then 1
+    icoRow_2 g i₀ kl argumentInProof_413 k row j μ =
+      if i' ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413) ∧ ((i₀ ≤ i' ∧ row + j < k) ∨ (i' < i₀ ∧ j < k)) then 1
       else 0 := by
   unfold icoRow_2
   rw [sumIdentity_640 hμ (fun i hi => by split_ifs <;> simp [hi])]
-  by_cases h1 : i' ∈ Finset.Ico (i₀ - kl) (i₀ + hMap)
+  by_cases h1 : i' ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413)
   · by_cases h2 : (i₀ ≤ i' ∧ row + j < k) ∨ (i' < i₀ ∧ j < k)
     · rw [if_pos h1, if_pos h2, if_pos ⟨h1, h2⟩, Set.indicator_of_mem hμ]
       rfl
@@ -49,12 +49,12 @@ private theorem icoRowEqIco {k row j : ℕ} {μ : ℝ} {i' : ℕ} (hμ : μ ∈ 
   · rw [if_neg h1, if_neg (fun h => h1 h.1)]
 
 private theorem icoRowEqZero {k row j : ℕ} {μ : ℝ} (hμ : ∀ i, μ ∉ g.tendstoGtElimDistinct i) :
-    icoRow_2 g i₀ kl hMap k row j μ = 0 := by
+    icoRow_2 g i₀ kl argumentInProof_413 k row j μ = 0 := by
   unfold icoRow_2
   exact Finset.sum_eq_zero fun i _ => by split_ifs <;> simp [hμ i]
 
 private theorem icoRowIdentity_3 (k row j : ℕ) (μ : ℝ) :
-    icoRow_2 g i₀ kl hMap k row j μ = 0 ∨ icoRow_2 g i₀ kl hMap k row j μ = 1 := by
+    icoRow_2 g i₀ kl argumentInProof_413 k row j μ = 0 ∨ icoRow_2 g i₀ kl argumentInProof_413 k row j μ = 1 := by
   by_cases hμ : ∃ i', μ ∈ g.tendstoGtElimDistinct i'
   · obtain ⟨i', hi'⟩ := hμ
     rw [icoRowEqIco hi']
@@ -63,12 +63,12 @@ private theorem icoRowIdentity_3 (k row j : ℕ) (μ : ℝ) :
   · push_neg at hμ
     exact Or.inl (icoRowEqZero hμ)
 
-private theorem icoRowLeOne (k row j : ℕ) (μ : ℝ) : icoRow_2 g i₀ kl hMap k row j μ ≤ 1 := by
-  rcases icoRowIdentity_3 (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap) k row j μ with h | h <;> rw [h]
+private theorem icoRowLeOne (k row j : ℕ) (μ : ℝ) : icoRow_2 g i₀ kl argumentInProof_413 k row j μ ≤ 1 := by
+  rcases icoRowIdentity_3 (g := g) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413) k row j μ with h | h <;> rw [h]
   exact zero_le_one
 
 private theorem icoRowBound_2 {k k' row j j' : ℕ} (hk : k ≤ k') (hj : j' ≤ j) (μ : ℝ) :
-    icoRow_2 g i₀ kl hMap k row j μ ≤ icoRow_2 g i₀ kl hMap k' row j' μ := by
+    icoRow_2 g i₀ kl argumentInProof_413 k row j μ ≤ icoRow_2 g i₀ kl argumentInProof_413 k' row j' μ := by
   by_cases hμ : ∃ i', μ ∈ g.tendstoGtElimDistinct i'
   · obtain ⟨i', hi'⟩ := hμ
     rw [icoRowEqIco hi', icoRowEqIco hi']
@@ -79,10 +79,10 @@ private theorem icoRowBound_2 {k k' row j j' : ℕ} (hk : k ≤ k') (hj : j' ≤
     exact zero_le
 
 private theorem icoRowIdentity_4 {k row j i : ℕ} {μ μ' : ℝ} (hμ : μ ∈ g.tendstoGtElimDistinct i) (hμ' : μ' ∈ g.tendstoGtElimDistinct i) :
-    icoRow_2 g i₀ kl hMap k row j μ = icoRow_2 g i₀ kl hMap k row j μ' := by
+    icoRow_2 g i₀ kl argumentInProof_413 k row j μ = icoRow_2 g i₀ kl argumentInProof_413 k row j μ' := by
   rw [icoRowEqIco hμ, icoRowEqIco hμ']
 
-private theorem measurableIcoRow_2 (k row j : ℕ) : Measurable (icoRow_2 g i₀ kl hMap k row j) := by
+private theorem measurableIcoRow_2 (k row j : ℕ) : Measurable (icoRow_2 g i₀ kl argumentInProof_413 k row j) := by
   unfold icoRow_2
   refine Finset.measurable_sum _ fun i _ => ?_
   by_cases hc : (i₀ ≤ i ∧ row + j < k) ∨ (i < i₀ ∧ j < k)
@@ -107,13 +107,13 @@ private theorem unfoldGcongrLe_6 {m k k' : ℕ} (hk : k ≤ k') : degreeGapRatio
   unfold degreeGapRatio
   gcongr
 
-private theorem icoRowEqRow (d row j : ℕ) (μ : ℝ) : icoRow g i₀ kl hMap m (d + 1) row j μ =
-    if row ≤ m - (d + 1) ∧ icoRow g i₀ kl hMap m d row j μ = 1 then
-      degreeGapRatio m (m - (d + 1)) + (1 - degreeGapRatio m (m - (d + 1))) * icoRow_2 g i₀ kl hMap (m - (d + 1)) row j μ
-    else icoRow g i₀ kl hMap m d row j μ := rfl
+private theorem icoRowEqRow (d row j : ℕ) (μ : ℝ) : icoRow g i₀ kl argumentInProof_413 m (d + 1) row j μ =
+    if row ≤ m - (d + 1) ∧ icoRow g i₀ kl argumentInProof_413 m d row j μ = 1 then
+      degreeGapRatio m (m - (d + 1)) + (1 - degreeGapRatio m (m - (d + 1))) * icoRow_2 g i₀ kl argumentInProof_413 (m - (d + 1)) row j μ
+    else icoRow g i₀ kl argumentInProof_413 m d row j μ := rfl
 
 private theorem icoRowBound_3 (d row j : ℕ) (μ : ℝ) :
-    icoRow g i₀ kl hMap m d row j μ ≤ icoRow_2 g i₀ kl hMap m row j μ := by
+    icoRow g i₀ kl argumentInProof_413 m d row j μ ≤ icoRow_2 g i₀ kl argumentInProof_413 m row j μ := by
   induction d with
   | zero => exact le_rfl
   | succ d ih =>
@@ -122,25 +122,25 @@ private theorem icoRowBound_3 (d row j : ℕ) (μ : ℝ) :
     · calc _ ≤ degreeGapRatio m (m - (d + 1)) + (1 - degreeGapRatio m (m - (d + 1))) * 1 := by
             gcongr; exact icoRowLeOne _ _ _ _
         _ = 1 := by rw [mul_one]; exact addEqOne_28 _ _
-        _ = icoRow g i₀ kl hMap m d row j μ := h.2.symm
+        _ = icoRow g i₀ kl argumentInProof_413 m d row j μ := h.2.symm
         _ ≤ _ := ih
     · exact ih
 
-private theorem icoRowLeOne_2 (d row j : ℕ) (μ : ℝ) : icoRow g i₀ kl hMap m d row j μ ≤ 1 :=
+private theorem icoRowLeOne_2 (d row j : ℕ) (μ : ℝ) : icoRow g i₀ kl argumentInProof_413 m d row j μ ≤ 1 :=
   (icoRowBound_3 d row j μ).trans (icoRowLeOne _ _ _ _)
 
 private theorem icoRowIdentity_5 (d row j : ℕ) (μ : ℝ) :
-    icoRow g i₀ kl hMap m d row j μ = 1 ∨ icoRow g i₀ kl hMap m d row j μ ≤ degreeGapRatio m (m - d) := by
+    icoRow g i₀ kl argumentInProof_413 m d row j μ = 1 ∨ icoRow g i₀ kl argumentInProof_413 m d row j μ ≤ degreeGapRatio m (m - d) := by
   induction d with
   | zero =>
-    show icoRow_2 g i₀ kl hMap m row j μ = 1 ∨ icoRow_2 g i₀ kl hMap m row j μ ≤ degreeGapRatio m (m - 0)
-    rcases icoRowIdentity_3 (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap) m row j μ with h | h
+    show icoRow_2 g i₀ kl argumentInProof_413 m row j μ = 1 ∨ icoRow_2 g i₀ kl argumentInProof_413 m row j μ ≤ degreeGapRatio m (m - 0)
+    rcases icoRowIdentity_3 (g := g) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413) m row j μ with h | h
     · right; rw [h]; exact zero_le
     · left; exact h
   | succ d ih =>
     rw [icoRowEqRow]
     split_ifs with h
-    · rcases icoRowIdentity_3 (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap) (m - (d + 1)) row j μ with hs | hs
+    · rcases icoRowIdentity_3 (g := g) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413) (m - (d + 1)) row j μ with hs | hs
       · right; rw [hs, mul_zero, add_zero]
       · left; rw [hs, mul_one]; exact addEqOne_28 _ _
     · rcases ih with h' | h'
@@ -148,29 +148,29 @@ private theorem icoRowIdentity_5 (d row j : ℕ) (μ : ℝ) :
       · exact Or.inr (h'.trans (unfoldGcongrLe_6 (by omega)))
 
 private theorem icoRowEqOne (d row j : ℕ) (μ : ℝ) {k' : ℕ} (hk' : k' ≤ m - d)
-    (h : icoRow_2 g i₀ kl hMap k' row j μ = 1) : icoRow g i₀ kl hMap m d row j μ = 1 := by
+    (h : icoRow_2 g i₀ kl argumentInProof_413 k' row j μ = 1) : icoRow g i₀ kl argumentInProof_413 m d row j μ = 1 := by
   induction d with
   | zero =>
-    show icoRow_2 g i₀ kl hMap m row j μ = 1
+    show icoRow_2 g i₀ kl argumentInProof_413 m row j μ = 1
     exact le_antisymm (icoRowLeOne _ _ _ _) (h ▸ icoRowBound_2 (by omega) le_rfl μ)
   | succ d ih =>
     have ht := ih (by omega)
     rw [icoRowEqRow]
     split_ifs with hc
-    · have hs : icoRow_2 g i₀ kl hMap (m - (d + 1)) row j μ = 1 :=
+    · have hs : icoRow_2 g i₀ kl argumentInProof_413 (m - (d + 1)) row j μ = 1 :=
         le_antisymm (icoRowLeOne _ _ _ _) (h ▸ icoRowBound_2 hk' le_rfl μ)
       rw [hs, mul_one]; exact addEqOne_28 _ _
     · exact ht
 
 private theorem icoRowBound (d row j : ℕ) (μ : ℝ) :
-    icoRow g i₀ kl hMap m d row (j + 1) μ ≤ icoRow g i₀ kl hMap m d row j μ := by
+    icoRow g i₀ kl argumentInProof_413 m d row (j + 1) μ ≤ icoRow g i₀ kl argumentInProof_413 m d row j μ := by
   induction d with
   | zero => exact icoRowBound_2 le_rfl (Nat.le_succ j) μ
   | succ d ih =>
     rw [icoRowEqRow, icoRowEqRow]
     by_cases hr : row ≤ m - (d + 1)
-    · by_cases h1 : icoRow g i₀ kl hMap m d row j μ = 1
-      · by_cases h2 : icoRow g i₀ kl hMap m d row (j + 1) μ = 1
+    · by_cases h1 : icoRow g i₀ kl argumentInProof_413 m d row j μ = 1
+      · by_cases h2 : icoRow g i₀ kl argumentInProof_413 m d row (j + 1) μ = 1
         · rw [if_pos ⟨hr, h2⟩, if_pos ⟨hr, h1⟩]
           gcongr
           exact icoRowBound_2 le_rfl (Nat.le_succ j) μ
@@ -178,7 +178,7 @@ private theorem icoRowBound (d row j : ℕ) (μ : ℝ) :
           rcases icoRowIdentity_5 d row (j + 1) μ with h | h
           · exact (h2 h).elim
           · exact h.trans ((unfoldGcongrLe_6 (by omega)).trans le_self_add)
-      · have h2 : ¬ icoRow g i₀ kl hMap m d row (j + 1) μ = 1 := fun h2 =>
+      · have h2 : ¬ icoRow g i₀ kl argumentInProof_413 m d row (j + 1) μ = 1 := fun h2 =>
           h1 (le_antisymm (icoRowLeOne_2 _ _ _ _) (calc (1 : ℝ≥0) = _ := h2.symm
             _ ≤ _ := ih))
         rw [if_neg (fun h => h2 h.2), if_neg (fun h => h1 h.2)]
@@ -186,45 +186,45 @@ private theorem icoRowBound (d row j : ℕ) (μ : ℝ) :
     · rw [if_neg (fun h => hr h.1), if_neg (fun h => hr h.1)]
       exact ih
 
-private theorem measurableIcoRow (d row j : ℕ) : Measurable (icoRow g i₀ kl hMap m d row j) := by
+private theorem measurableIcoRow (d row j : ℕ) : Measurable (icoRow g i₀ kl argumentInProof_413 m d row j) := by
   induction d with
   | zero => exact measurableIcoRow_2 _ _ _
   | succ d ih =>
-    have hs : MeasurableSet {μ | row ≤ m - (d + 1) ∧ icoRow g i₀ kl hMap m d row j μ = 1} := by
+    have hs : MeasurableSet {μ | row ≤ m - (d + 1) ∧ icoRow g i₀ kl argumentInProof_413 m d row j μ = 1} := by
       by_cases hr : row ≤ m - (d + 1)
       · simp only [hr, true_and]
         exact ih (measurableSet_singleton 1)
       · simp only [hr, false_and, Set.ofPred_false]
         exact MeasurableSet.empty
-    have he : icoRow g i₀ kl hMap m (d + 1) row j = fun μ =>
-        if row ≤ m - (d + 1) ∧ icoRow g i₀ kl hMap m d row j μ = 1 then
-          degreeGapRatio m (m - (d + 1)) + (1 - degreeGapRatio m (m - (d + 1))) * icoRow_2 g i₀ kl hMap (m - (d + 1)) row j μ
-        else icoRow g i₀ kl hMap m d row j μ := funext fun μ => icoRowEqRow d row j μ
+    have he : icoRow g i₀ kl argumentInProof_413 m (d + 1) row j = fun μ =>
+        if row ≤ m - (d + 1) ∧ icoRow g i₀ kl argumentInProof_413 m d row j μ = 1 then
+          degreeGapRatio m (m - (d + 1)) + (1 - degreeGapRatio m (m - (d + 1))) * icoRow_2 g i₀ kl argumentInProof_413 (m - (d + 1)) row j μ
+        else icoRow g i₀ kl argumentInProof_413 m d row j μ := funext fun μ => icoRowEqRow d row j μ
     rw [he]
     exact Measurable.ite hs (measurable_const.add (measurable_const.mul (measurableIcoRow_2 _ _ _))) ih
 
 private theorem icoRowIdentity_6 (d row j : ℕ) {i : ℕ} {μ μ' : ℝ} (hμ : μ ∈ g.tendstoGtElimDistinct i)
-    (hμ' : μ' ∈ g.tendstoGtElimDistinct i) : icoRow g i₀ kl hMap m d row j μ = icoRow g i₀ kl hMap m d row j μ' := by
+    (hμ' : μ' ∈ g.tendstoGtElimDistinct i) : icoRow g i₀ kl argumentInProof_413 m d row j μ = icoRow g i₀ kl argumentInProof_413 m d row j μ' := by
   induction d with
   | zero => exact icoRowIdentity_4 hμ hμ'
   | succ d ih => rw [icoRowEqRow, icoRowEqRow, ih, icoRowIdentity_4 hμ hμ']
 
 private theorem icoRowEqRow_2 {k row j i' : ℕ} {μ : ℝ} (hμ : μ ∈ g.tendstoGtElimDistinct i')
-    (hb : i' ∈ Finset.Ico (i₀ - kl) (i₀ + hMap)) (hh : i₀ ≤ i') :
-    icoRow_2 g i₀ kl hMap k row j μ = if row + j < k then 1 else 0 := by
+    (hb : i' ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413)) (hh : i₀ ≤ i') :
+    icoRow_2 g i₀ kl argumentInProof_413 k row j μ = if row + j < k then 1 else 0 := by
   rw [icoRowEqIco hμ]
   by_cases h : row + j < k
   · rw [if_pos ⟨hb, Or.inl ⟨hh, h⟩⟩, if_pos h]
   · rw [if_neg h, if_neg]
     rintro ⟨-, ⟨-, h'⟩ | ⟨h', -⟩⟩ <;> omega
 
-private theorem icoRowEqRow_3 {i' : ℕ} {μ : ℝ} (hμ : μ ∈ g.tendstoGtElimDistinct i') (hb : i' ∈ Finset.Ico (i₀ - kl) (i₀ + hMap))
+private theorem icoRowEqRow_3 {i' : ℕ} {μ : ℝ} (hμ : μ ∈ g.tendstoGtElimDistinct i') (hb : i' ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413))
     (hh : i₀ ≤ i') (d row j : ℕ) :
-    icoRow g i₀ kl hMap m d row j μ =
+    icoRow g i₀ kl argumentInProof_413 m d row j μ =
       if m ≤ row + j then 0 else if m - d ≤ row + j then degreeGapRatio m (row + j) else 1 := by
   induction d with
   | zero =>
-    show icoRow_2 g i₀ kl hMap m row j μ = _
+    show icoRow_2 g i₀ kl argumentInProof_413 m row j μ = _
     rw [icoRowEqRow_2 hμ hb hh]
     split_ifs <;> first | rfl | omega
   | succ d ih =>
@@ -244,9 +244,9 @@ private theorem icoRowEqRow_3 {i' : ℕ} {μ : ℝ} (hμ : μ ∈ g.tendstoGtEli
         · have he : m - (d + 1) = row + j := by omega
           rw [if_neg h2, mul_zero, add_zero, if_pos (by omega), he]
 
-theorem measurableConditionEqIcoRow (hK : i₀ + hMap ≤ g.K) {n k row : ℕ} (hk : k ≤ n) :
-    ZeroFreeHalfPlane.MeasurableCondition n (icoRow_2 g i₀ kl hMap k row) ∧ g.LamCondition (icoRow_2 g i₀ kl hMap k row) ∧
-      ∀ j μ, icoRow_2 g i₀ kl hMap k row j μ = 0 ∨ icoRow_2 g i₀ kl hMap k row j μ = 1 := by
+theorem measurableConditionEqIcoRow (hK : i₀ + argumentInProof_413 ≤ g.K) {n k row : ℕ} (hk : k ≤ n) :
+    ZeroFreeHalfPlane.MeasurableCondition n (icoRow_2 g i₀ kl argumentInProof_413 k row) ∧ g.LamCondition (icoRow_2 g i₀ kl argumentInProof_413 k row) ∧
+      ∀ j μ, icoRow_2 g i₀ kl argumentInProof_413 k row j μ = 0 ∨ icoRow_2 g i₀ kl argumentInProof_413 k row j μ = 1 := by
   refine ⟨⟨fun j => measurableIcoRow_2 k row j, ⟨1, fun j μ => icoRowLeOne k row j μ⟩,
     fun j μ => icoRowBound_2 le_rfl (Nat.le_succ j) μ, fun j hj => funext fun μ => ?_⟩,
     ⟨fun j i _ μ hμ μ' hμ' => icoRowIdentity_4 hμ hμ', fun j μ hμ => ?_⟩, fun j μ => icoRowIdentity_3 k row j μ⟩
@@ -264,9 +264,9 @@ theorem measurableConditionEqIcoRow (hK : i₀ + hMap ≤ g.K) {n k row : ℕ} (
       omega
     split_ifs <;> simp [hμ i hILeK]
 
-theorem measurableConditionLeIcoRow (hK : i₀ + hMap ≤ g.K) {n : ℕ} (hmn : m ≤ n) (d row : ℕ) :
-    ZeroFreeHalfPlane.MeasurableCondition n (icoRow g i₀ kl hMap m d row) ∧ g.LamCondition (icoRow g i₀ kl hMap m d row) ∧
-      ∀ j μ, icoRow g i₀ kl hMap m d row j μ ≤ icoRow_2 g i₀ kl hMap m row j μ := by
+theorem measurableConditionLeIcoRow (hK : i₀ + argumentInProof_413 ≤ g.K) {n : ℕ} (hmn : m ≤ n) (d row : ℕ) :
+    ZeroFreeHalfPlane.MeasurableCondition n (icoRow g i₀ kl argumentInProof_413 m d row) ∧ g.LamCondition (icoRow g i₀ kl argumentInProof_413 m d row) ∧
+      ∀ j μ, icoRow g i₀ kl argumentInProof_413 m d row j μ ≤ icoRow_2 g i₀ kl argumentInProof_413 m row j μ := by
   have hs := measurableConditionEqIcoRow (kl := kl) (row := row) hK hmn
   refine ⟨⟨fun j => measurableIcoRow d row j, ⟨1, fun j μ => icoRowLeOne_2 d row j μ⟩,
     fun j μ => icoRowBound d row j μ, fun j hj => funext fun μ => ?_⟩,
@@ -277,33 +277,33 @@ theorem measurableConditionLeIcoRow (hK : i₀ + hMap ≤ g.K) {n : ℕ} (hmn : 
   · exact le_antisymm ((icoRowBound_3 d row j μ).trans (le_of_eq (hs.2.1.2 j μ hμ))) (zero_le)
 
 theorem rowIdentity_8 {k d row : ℕ} (factorialInProof_2 : k + (d + 1) = m) (mulLeAdd : row ≤ k) :
-    icoRow g i₀ kl hMap m d row = rowInProof_4 m k (icoRow g i₀ kl hMap m d) row + (1 - degreeGapRatio m k) • oneGt_2 (icoRow g i₀ kl hMap m d) row ∧
-    icoRow g i₀ kl hMap m (d + 1) row =
-      rowInProof_4 m k (icoRow g i₀ kl hMap m d) row + (1 - degreeGapRatio m k) • icoRow_2 g i₀ kl hMap k row ∧
-    (∀ j μ, icoRow_2 g i₀ kl hMap k row j μ ≤ oneGt_2 (icoRow g i₀ kl hMap m d) row j μ) ∧
-    (∀ j μ, rowInProof_4 m k (icoRow g i₀ kl hMap m d) row j μ ≤ degreeGapRatio m k) ∧
-    (∀ j μ, oneGt_2 (icoRow g i₀ kl hMap m d) row j μ ≠ 0 → rowInProof_4 m k (icoRow g i₀ kl hMap m d) row j μ = degreeGapRatio m k) := by
+    icoRow g i₀ kl argumentInProof_413 m d row = rowInProof_4 m k (icoRow g i₀ kl argumentInProof_413 m d) row + (1 - degreeGapRatio m k) • oneGt_2 (icoRow g i₀ kl argumentInProof_413 m d) row ∧
+    icoRow g i₀ kl argumentInProof_413 m (d + 1) row =
+      rowInProof_4 m k (icoRow g i₀ kl argumentInProof_413 m d) row + (1 - degreeGapRatio m k) • icoRow_2 g i₀ kl argumentInProof_413 k row ∧
+    (∀ j μ, icoRow_2 g i₀ kl argumentInProof_413 k row j μ ≤ oneGt_2 (icoRow g i₀ kl argumentInProof_413 m d) row j μ) ∧
+    (∀ j μ, rowInProof_4 m k (icoRow g i₀ kl argumentInProof_413 m d) row j μ ≤ degreeGapRatio m k) ∧
+    (∀ j μ, oneGt_2 (icoRow g i₀ kl argumentInProof_413 m d) row j μ ≠ 0 → rowInProof_4 m k (icoRow g i₀ kl argumentInProof_413 m d) row j μ = degreeGapRatio m k) := by
   have hk : m - (d + 1) = k := by omega
-  have hS : ∀ j μ, icoRow_2 g i₀ kl hMap k row j μ = 1 → icoRow g i₀ kl hMap m d row j μ = 1 :=
+  have hS : ∀ j μ, icoRow_2 g i₀ kl argumentInProof_413 k row j μ = 1 → icoRow g i₀ kl argumentInProof_413 m d row j μ = 1 :=
     fun j μ h => icoRowEqOne d row j μ (by omega) h
-  have hJImpl : ∀ j μ, icoRow g i₀ kl hMap m d row j μ ≠ 1 → icoRow g i₀ kl hMap m d row j μ ≤ degreeGapRatio m k :=
+  have hJImpl : ∀ j μ, icoRow g i₀ kl argumentInProof_413 m d row j μ ≠ 1 → icoRow g i₀ kl argumentInProof_413 m d row j μ ≤ degreeGapRatio m k :=
     fun j μ h => ((icoRowIdentity_5 d row j μ).resolve_left h).trans (unfoldGcongrLe_6 (by omega))
   refine ⟨funext fun j => funext fun μ => ?_, funext fun j => funext fun μ => ?_, fun j μ => ?_,
     fun j μ => ?_, fun j μ h => ?_⟩
   · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, rowInProof_4, oneGt_2]
-    by_cases ht : icoRow g i₀ kl hMap m d row j μ = 1
+    by_cases ht : icoRow g i₀ kl argumentInProof_413 m d row j μ = 1
     · rw [if_pos ht, if_pos ht, mul_one, addEqOne_28]
       exact ht
     · rw [if_neg ht, if_neg ht, mul_zero, add_zero]
   · rw [icoRowEqRow, hk]
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, rowInProof_4]
-    by_cases ht : icoRow g i₀ kl hMap m d row j μ = 1
+    by_cases ht : icoRow g i₀ kl argumentInProof_413 m d row j μ = 1
     · rw [if_pos ⟨mulLeAdd, ht⟩, if_pos ht]
     · rw [if_neg (fun h => ht h.2), if_neg ht]
-      rcases icoRowIdentity_3 (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap) k row j μ with hs | hs
+      rcases icoRowIdentity_3 (g := g) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413) k row j μ with hs | hs
       exacts [by rw [hs, mul_zero, add_zero], (ht (hS j μ hs)).elim]
   · unfold oneGt_2
-    rcases icoRowIdentity_3 (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap) k row j μ with hs | hs
+    rcases icoRowIdentity_3 (g := g) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413) k row j μ with hs | hs
     · rw [hs]; exact zero_le
     · rw [hs, if_pos (hS j μ hs)]
   · unfold rowInProof_4
@@ -316,17 +316,17 @@ theorem rowIdentity_8 {k d row : ℕ} (factorialInProof_2 : k + (d + 1) = m) (mu
     · exact absurd rfl h
 
 theorem icoRowIdentity_2 {k d row : ℕ} (factorialInProof_2 : k + (d + 1) = m) (mulLeAdd : k < row) :
-    icoRow g i₀ kl hMap m (d + 1) row = icoRow g i₀ kl hMap m d row := by
+    icoRow g i₀ kl argumentInProof_413 m (d + 1) row = icoRow g i₀ kl argumentInProof_413 m d row := by
   funext j μ
   rw [icoRowEqRow, if_neg (fun h => absurd h.1 (by omega))]
 
 theorem icoRowLeIcoIndicator {κ : ℕ} (α : matrixInProof_2 κ m) (j : ℕ) (μ : ℝ) :
-    icoRow g i₀ kl hMap m m α.2 j μ ≤ icoIndicator_3 g i₀ kl hMap α j μ := by
+    icoRow g i₀ kl argumentInProof_413 m m α.2 j μ ≤ icoIndicator_3 g i₀ kl argumentInProof_413 α j μ := by
   by_cases hμ : ∃ i', μ ∈ g.tendstoGtElimDistinct i'
   · obtain ⟨i', hi'⟩ := hμ
     unfold icoIndicator_3
     rw [sumIdentity_640 hi' (fun i hi => by simp [hi])]
-    by_cases hb : i' ∈ Finset.Ico (i₀ - kl) (i₀ + hMap)
+    by_cases hb : i' ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413)
     · rw [if_pos hb, Set.indicator_of_mem hi', Pi.one_apply, mul_one]
       by_cases hh : i₀ ≤ i'
       · rw [if_pos hh, icoRowEqRow_3 hi' hb hh]

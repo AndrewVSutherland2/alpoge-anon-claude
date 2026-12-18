@@ -13,7 +13,7 @@ structure MvPolynomialSubgroupConnToCData (h : MvPolynomial d ℂ) (S : Set (inr
   evalEqFderiv : MvPolynomialSubgroupMemZeroLocusData h S Γ
   conn : IsConnected S
   baseVarInProof_4 : ∀ γ ∈ Γ, baseVarInProof γ
-  mem : ∀ p ∈ S, sym p.2.1 ∈ detEqUniv g r
+  mem : ∀ p ∈ S, sym p.2.1 ∈ upperLeftSiegelDomain g r
   matrixEqFinitePlace : ∀ β, Lift h S β → ∃ C : ℝ, ∀ u ∈ HsInProof, ∀ i j, |(ssImpl (sym (β u).2.1) i j).im| ≤ C * (1 + u.im)
 def SymMorGtCondition {h : MvPolynomial d ℂ} {S : Set (inrIdentitySubmodule (g + r) d e)} {Γ : Subgroup (submoduleAddSubmonoid (g + r))} (X : MvPolynomialSubgroupSubmoduleStab h S Γ g r) : Prop :=
   (∀ x, X.pr x = isTranscendenceBasisEqTrdeg (rankLeMinpoly (sym x)) ∧ X.v x = morGt (sym x) ∧ X.s₁ x = (ssImpl (sym x)).map re ∧ X.s₂ x = (ssImpl (sym x)).map im) ∧
@@ -43,7 +43,7 @@ def mvPolynomialInProof_6 (𝔫 : Lie g) (A : matrixSymplecticGroup (g + r) ℂ)
   (∀ z : matrixSymplecticGroup g ℚ, (∀ b ∈ 𝔫, z * b = b * z) → a * OptimalSubvarieties.toC z = OptimalSubvarieties.toC z * a) ∧ ∀ b ∈ OptimalSubvarieties.integralBound 𝔫, a * b - b * a ∈ OptimalSubvarieties.integralBound 𝔫
 end
 
-def SubmoduleSymCondition_2 : Prop := ∀ (g r : ℕ) (x : submoduleInProof_9 (g + r)), sym x ∈ detEqUniv g r → AnalyticAt ℂ (fun y => isTranscendenceBasisEqTrdeg (rankLeMinpoly (sym y))) x ∧
+def SubmoduleSymCondition_2 : Prop := ∀ (g r : ℕ) (x : submoduleInProof_9 (g + r)), sym x ∈ upperLeftSiegelDomain g r → AnalyticAt ℂ (fun y => isTranscendenceBasisEqTrdeg (rankLeMinpoly (sym y))) x ∧
   AnalyticOnNhdMatrixCondition ℝ (fun y => morGt (sym y)) {x} ∧ AnalyticOnNhdMatrixCondition ℝ (fun y => (ssImpl (sym y)).map re) {x} ∧ AnalyticOnNhdMatrixCondition ℝ (fun y => (ssImpl (sym y)).map im) {x} ∧
   ∀ z, matrixInProof_35 ℝ (fun y => morGt (sym y)) x (I • z) = -(ofRealIdentity (rankLeMinpoly (sym x)) * matrixInProof_35 ℝ (fun y => morGt (sym y)) x z) ∧
     matrixInProof_35 ℝ (fun y => (ssImpl (sym y)).map im) x (I • z) = matrixInProof_35 ℝ (fun y => (ssImpl (sym y)).map re) x z -
@@ -62,9 +62,9 @@ def SubmoduleSubmoduleLieCondition : Prop := ∀ (g r : ℕ) (B : Set (Pt (g + r
 def LieMvPolynomialCondition_6 : Prop := TendstoFilterCondition → SubmoduleFinrankCondition → SymplecticGroupSubDepCondition → SubringSubalgebraCondition → CharZeroSymplecticGroupCondition → DetMatrixCondition → SubDerivationCondition → IsSymmSubDepCondition → SubmoduleSubmoduleLieCondition
 def LieMvPolynomialCondition_2 : Prop := ∀ (g r : ℕ) (𝔩 : Lie (g + r)) (T : Pt (g + r)),
   (∀ (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ) (S : Set (inrIdentitySubmodule (g + r) d e)) Γ, MvPolynomialSubgroupConnToCData h S Γ →
-    (∃ finsuppStrictBound σ, ContinuousAt σ finsuppStrictBound ∧ ∀ᶠ w in 𝓝 finsuppStrictBound, (w, σ w) ∈ S ∧ sym (σ w).1 ∈ OptimalSubvarieties.submoduleSubmodule 𝔩 T) →
+    (∃ argumentInProof_399 σ, ContinuousAt σ argumentInProof_399 ∧ ∀ᶠ w in 𝓝 argumentInProof_399, (w, σ w) ∈ S ∧ sym (σ w).1 ∈ OptimalSubvarieties.submoduleSubmodule 𝔩 T) →
       ∀ q ∈ S, sym q.2.1 ∈ OptimalSubvarieties.submoduleSubmodule 𝔩 T) ∧
-  ∀ (α : ℂ → submoduleInProof_9 (g + r)) (Δ : Set ℂ), IsPreconnected Δ → AnalyticOnNhd ℂ α Δ → (∀ u ∈ Δ, sym (α u) ∈ detEqUniv g r) →
+  ∀ (α : ℂ → submoduleInProof_9 (g + r)) (Δ : Set ℂ), IsPreconnected Δ → AnalyticOnNhd ℂ α Δ → (∀ u ∈ Δ, sym (α u) ∈ upperLeftSiegelDomain g r) →
     ∀ u ∈ Δ, (∀ᶠ t in 𝓝 u, sym (α t) ∈ OptimalSubvarieties.submoduleSubmodule 𝔩 T) → ∀ t ∈ Δ, sym (α t) ∈ OptimalSubvarieties.submoduleSubmodule 𝔩 T
 def IdealConditionLieCondition : Prop := IdealCondition → AddSubgroupCardCondition → DetMatrixCondition → SubmoduleSymCondition_2 → LieMvPolynomialCondition_2
 def UltrafilterDerivationCondition : Prop := ∀ (g r : ℕ) (𝔩 : Lie (g + r)) (α : ℂ → submoduleInProof_9 (g + r)), AnalyticAt ℂ α 0 →

@@ -7,9 +7,9 @@ namespace PureShimura.L
 open Matrix Module
 
 theorem xMemPts_2 {n : ℕ} {L L' : LieLattice n} {g g' : FlipCondition n ℝ} (e : g * g' = 1) (h : ∀ x, g * ad L ℝ x = ad L' ℝ (g *ᵥ x) * g)
-    {x : MatrixMvPolynomialCondition n ℝ} (a : g *ᵥ x ∈ pts L') : x ∈ pts L := by
+    {x : MatrixMvPolynomialCondition n ℝ} (a : g *ᵥ x ∈ periodPoints L') : x ∈ periodPoints L := by
   have e' := mul_eq_one_comm.1 e
-  have k : gᵀ * isKillingDistinct L' ℝ * g = isKillingDistinct L ℝ := mvPolynomialIdentity_4 fun u v => by
+  have k : gᵀ * killingMatrix L' ℝ * g = killingMatrix L ℝ := mvPolynomialIdentity_4 fun u v => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose, traceIdentity, traceIdentity, ← mul_one (_ * _), ← e,
       ← mul_assoc, trace_mul_comm, mul_assoc, ← h, ← mul_assoc _ g, ← h, mul_assoc g, ← mul_assoc g', e', one_mul]
   have p := fun m => (SemiconjBy.pow_right (h x) m).eq
@@ -40,7 +40,7 @@ theorem bijectiveSubsetMatrix (h : D.subsemiringDep D' α) : Function.Bijective 
   have e : ∀ x, u.1 *ᵥ u⁻¹.1 *ᵥ x = x := fun x => by rw [mulVec_mulVec, u.mul_inv, one_mulVec]
   exact ⟨⟨mulVec_injective_iff_isUnit.2 u.isUnit, mulVec_surjective_iff_isUnit.2 u.isUnit⟩, fun x a =>
     ⟨_, (isPreconnected_connectedComponentIn.image (u⁻¹.1 *ᵥ ·) (continuous_const.matrix_mulVec
-      continuous_id).continuousOn).subset_connectedComponentIn (F := pts L) ⟨_, h2, (mulVec_mulVec _ _ _).trans (by
+      continuous_id).continuousOn).subset_connectedComponentIn (F := periodPoints L) ⟨_, h2, (mulVec_mulVec _ _ _).trans (by
         rw [u.inv_mul, one_mulVec])⟩ (Set.image_subset_iff.2 fun z b => xMemPts_2 u.mul_inv k
           ((e z).symm ▸ connectedComponentIn_subset _ _ b :)) ⟨x, a, rfl⟩, e x⟩⟩
 

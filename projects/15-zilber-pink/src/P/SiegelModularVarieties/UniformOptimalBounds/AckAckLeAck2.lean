@@ -46,20 +46,20 @@ theorem ackInProof_3 (key : hImageDisjoint) (lv : SubringSubCondition) (par : Su
   have rangeMeasure : ∀ {k}, A 0 (e + M) k e := A.subInProof_2 (Nat.le_add_right _ _)
   have xM : ∀ {k}, A 0 (e + M) k M := A.subInProof_2 (Nat.le_add_left _ _)
   have mulIdentity_50 : ∀ {k}, A 0 (e + M) k g := A.subInProof_2 (intermediateFieldInProof_7.trans (Nat.le_add_left _ _))
-  have hAddEqAckBound : A 0 (e + M) 2 (evalGtIdentity g M e) := A.analyticAtIdentity powBoundCastInjective (Le.mul (Le.pow (Le.subInProof_2 xM) (Le.mul Le.ackBound (Le.subInProof_2 mulIdentity_50)))
-    (Le.pow (Le.add (Le.subInProof_2 rangeMeasure) Le.ackBound) (Le.add (Le.pow (Le.subInProof_2 xM) (Le.mul Le.ackBound (Le.subInProof_2 mulIdentity_50))) Le.ackBound)))
+  have hAddEqAckBound : A 0 (e + M) 2 (evalGtIdentity g M e) := A.analyticAtIdentity powBoundCastInjective (Le.mul (Le.pow (Le.subInProof_2 xM) (Le.mul Le.of_le_65536 (Le.subInProof_2 mulIdentity_50)))
+    (Le.pow (Le.add (Le.subInProof_2 rangeMeasure) Le.of_le_65536) (Le.add (Le.pow (Le.subInProof_2 xM) (Le.mul Le.of_le_65536 (Le.subInProof_2 mulIdentity_50))) Le.of_le_65536)))
   generalize hμ : evalGtIdentity g M e = μ at hAddEqAckBound
   obtain ⟨j, hj⟩ : ∃ j, j = μ + 4 * g ^ 2 + 1 := ⟨_, rfl⟩
-  have xj : A 0 (e + M) 4 j := hj ▸ A.analyticAtIdentity powBoundCastInjective (Le.add (Le.add (Le.subInProof_2 hAddEqAckBound) (Le.mul Le.ackBound (Le.pow (Le.subInProof_2 mulIdentity_50) Le.ackBound))) Le.ackBound)
+  have xj : A 0 (e + M) 4 j := hj ▸ A.analyticAtIdentity powBoundCastInjective (Le.add (Le.add (Le.subInProof_2 hAddEqAckBound) (Le.mul Le.of_le_65536 (Le.pow (Le.subInProof_2 mulIdentity_50) Le.of_le_65536))) Le.of_le_65536)
   have aevalInProof_93 : A 0 (e + M) 6 (j * g) := A.analyticAtIdentity powBoundCastInjective (Le.mul (Le.subInProof_2 xj) (Le.subInProof_2 mulIdentity_50))
-  have x1 : A 0 (e + M) 9 (ack 5 (j * g + 99)) := (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 aevalInProof_93) Le.ackBound)).polynomialIdentityAckLeAck
-  have hExpEqBy_5 : A 0 (e + M) 11 (M * subMembership (j * g)) := A.analyticAtIdentity powBoundCastInjective (Le.mul (Le.subInProof_2 xM) (Le.primrecGtFactorial (Le.subInProof_2 x1)))
+  have x1 : A 0 (e + M) 9 (ack 5 (j * g + 99)) := (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 aevalInProof_93) Le.of_le_65536)).polynomialIdentityAckLeAck
+  have hExpEqBy_5 : A 0 (e + M) 11 (M * subMembership (j * g)) := A.analyticAtIdentity powBoundCastInjective (Le.mul (Le.subInProof_2 xM) (Le.factorial (Le.subInProof_2 x1)))
   have hN : 0 < M * subMembership (j * g) := Nat.mul_pos hM (Nat.factorial_pos _)
   have d1 : M ∣ M * subMembership (j * g) := dvd_mul_right _ _
   have d2 : subMembership (j * g) ∣ M * subMembership (j * g) := dvd_mul_left _ _
   generalize M * subMembership (j * g) = N at hExpEqBy_5 hN d1 d2
-  have x2Impl : A 0 (e + M) 13 (N ^ (2 * g)) := A.analyticAtIdentity powBoundCastInjective (Le.pow (Le.subInProof_2 hExpEqBy_5) (Le.mul Le.ackBound (Le.subInProof_2 mulIdentity_50)))
-  have powBoundInProof_2 : A 0 (e + M) 13 (N ^ (2 * (j * g))) := A.analyticAtIdentity powBoundCastInjective (Le.pow (Le.subInProof_2 hExpEqBy_5) (Le.mul Le.ackBound (Le.subInProof_2 aevalInProof_93.mono)))
+  have x2Impl : A 0 (e + M) 13 (N ^ (2 * g)) := A.analyticAtIdentity powBoundCastInjective (Le.pow (Le.subInProof_2 hExpEqBy_5) (Le.mul Le.of_le_65536 (Le.subInProof_2 mulIdentity_50)))
+  have powBoundInProof_2 : A 0 (e + M) 13 (N ^ (2 * (j * g))) := A.analyticAtIdentity powBoundCastInjective (Le.pow (Le.subInProof_2 hExpEqBy_5) (Le.mul Le.of_le_65536 (Le.subInProof_2 aevalInProof_93.mono)))
   have analyticAtInProof := (completeSpaceCoeMemConnected.1 g M 0 hM hd).1
   have l1 := (completeSpaceCoeMemConnected.1 g N 0 hN (hd.trans d1)).1
   obtain ⟨V', s1, s2, s3Impl, s4Impl⟩ := lv g M N V analyticAtInProof l1 d1 hV
@@ -67,10 +67,10 @@ theorem ackInProof_3 (key : hImageDisjoint) (lv : SubringSubCondition) (par : Su
   have p := par g j M N e _ V V' analyticAtInProof l1 l2Impl d1 (A.factorialBound powBoundCastInjective) (xj.mono (k' := 13)) hExpEqBy_5.mono x2Impl (hμ ▸ hAddEqAckBound.mono) hV s1 s2 he
   have hAckEqExpIdentity : A 0 (e + M) 15 (E 1 (ack (0 + 6) (e + M + 13))) := A.expIdentity_5 powBoundCastInjective le_rfl
   generalize E 1 (ack (0 + 6) (e + M + 13)) = δ at mvPolynomialLeFinrank p hAckEqExpIdentity
-  have hAddEqLeAddLeft_2 : A 0 (e + M) 14 (ackermannBound N) := (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 hExpEqBy_5) Le.ackBound)).polynomialIdentityAckLeAck
+  have hAddEqLeAddLeft_2 : A 0 (e + M) 14 (ackermannBound N) := (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 hExpEqBy_5) Le.of_le_65536)).polynomialIdentityAckLeAck
   have hPowIdentity_322 : A 0 (e + M) 19 (submoduleInProof (j * g) N δ 1) :=
-    A.mapDomainEqDegree powBoundCastInjective (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.mul Le.ackBound (Le.pow (Le.subInProof_2 aevalInProof_93.mono) Le.ackBound)) Le.ackBound))
-      (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.add (Le.subInProof_2 hAckEqExpIdentity) Le.ackBound) (Le.subInProof_2 hAddEqLeAddLeft_2.mono)))
+    A.mapDomainEqDegree powBoundCastInjective (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.mul Le.of_le_65536 (Le.pow (Le.subInProof_2 aevalInProof_93.mono) Le.of_le_65536)) Le.of_le_65536))
+      (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.add (Le.subInProof_2 hAckEqExpIdentity) Le.of_le_65536) (Le.subInProof_2 hAddEqLeAddLeft_2.mono)))
   rw [hμ, ← s3Impl] at p
   have k := key g j N μ δ _ _ V' l1 l2Impl (A.factorialBound powBoundCastInjective) (powBoundInProof_2.mono (k' := 19)) hPowIdentity_322 (by omega) s1 mvPolynomialLeFinrank p
   have commuteIdentity : A 0 (e + M) 23 (E 2 (ack (0 + 6) (e + M + 19))) := by
@@ -84,7 +84,7 @@ theorem top : HImageDisjointAckConditionCondition := by
   obtain ⟨analyticAtInProof, eq, -⟩ := completeSpaceCoeMemConnected.1 g M 0 hM hd
   have b1Impl : E 1 M ≤ ackermannBound M := (ackBound_10 1 M).trans (ack_le_ack le_rfl (by omega))
   have t := traceIdentity_3 g M _ (fun e => ack 6 (e + M + 40)) analyticAtInProof eq ((bM.E 1).mono b1Impl)
-    ((integralBoundEqMin bM (Le.pow (Le.subInProof_2 le_rfl) (Le.mul Le.ackBound (Le.subInProof_2 intermediateFieldInProof_7)))).trans b1Impl)
+    ((integralBoundEqMin bM (Le.pow (Le.subInProof_2 le_rfl) (Le.mul Le.of_le_65536 (Le.subInProof_2 intermediateFieldInProof_7)))).trans b1Impl)
     (fun a b h => ack_le_ack le_rfl (by omega)) (fun x => le_trans (by omega) (lt_ack_right 6 _).le)
     (ackInProof_3 key lv par down completeSpaceCoeMemConnected hM hd)
   intro Γ hΓ V hV δ hc
@@ -96,15 +96,15 @@ theorem top : HImageDisjointAckConditionCondition := by
       | zero => exact A.subInProof_2 le_rfl
       | succ n ih =>
         rw [Function.iterate_succ_apply']
-        exact A.E1Impl hEdivLtOfLtMulIdentity (A.analyticAtIdentity hEdivLtOfLtMulIdentity (Le.add (Le.add (Le.subInProof_2 ih) (Le.subInProof_2 (A.subInProof_2 my))) Le.ackBound)).polynomialIdentityAckLeAck
+        exact A.E1Impl hEdivLtOfLtMulIdentity (A.analyticAtIdentity hEdivLtOfLtMulIdentity (Le.add (Le.add (Le.subInProof_2 ih) (Le.subInProof_2 (A.subInProof_2 my))) Le.of_le_65536)).polynomialIdentityAckLeAck
     have my : M ≤ δ + ackermannBound M + 1 := mk.trans ((Nat.le_add_left _ δ).trans (Nat.le_succ _))
-    have h1 := A.analyticAtIdentity (bM.mono my) (Le.pow (Le.subInProof_2 (it _ (bM.mono my) my (ackermannBound M + 2))) (Le.ackBound (a := 2)))
+    have h1 := A.analyticAtIdentity (bM.mono my) (Le.pow (Le.subInProof_2 (it _ (bM.mono my) my (ackermannBound M + 2))) (Le.of_le_65536 (a := 2)))
     refine h1.trans ?_
     have powBoundCastInjective : IsLarge (δ + M) := bM.mono (Nat.le_add_left _ _)
-    have hAddEqLeAddLeft_2 : A 0 (δ + M) 3 (ackermannBound M) := (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 (A.subInProof_2 (Nat.le_add_left M δ))) Le.ackBound)).polynomialIdentityAckLeAck
+    have hAddEqLeAddLeft_2 : A 0 (δ + M) 3 (ackermannBound M) := (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 (A.subInProof_2 (Nat.le_add_left M δ))) Le.of_le_65536)).polynomialIdentityAckLeAck
     have h2 : A 0 (δ + M) 5 (δ + ackermannBound M + 1 + (5 * (ackermannBound M + 2) + 2)) :=
-      A.analyticAtIdentity powBoundCastInjective (Le.add (Le.add (Le.add (Le.subInProof_2 (A.subInProof_2 (Nat.le_add_right δ M))) (Le.subInProof_2 hAddEqLeAddLeft_2)) Le.ackBound)
-        (Le.add (Le.mul Le.ackBound (Le.add (Le.subInProof_2 hAddEqLeAddLeft_2) Le.ackBound)) Le.ackBound))
+      A.analyticAtIdentity powBoundCastInjective (Le.add (Le.add (Le.add (Le.subInProof_2 (A.subInProof_2 (Nat.le_add_right δ M))) (Le.subInProof_2 hAddEqLeAddLeft_2)) Le.of_le_65536)
+        (Le.add (Le.mul Le.of_le_65536 (Le.add (Le.subInProof_2 hAddEqLeAddLeft_2) Le.of_le_65536)) Le.of_le_65536))
     generalize δ + ackermannBound M + 1 + (5 * (ackermannBound M + 2) + 2) = z at h2 ⊢
     obtain ⟨w, hw⟩ : ∃ w, δ + M = w + 1 + 1 := ⟨δ + M - 2, by have : 65536 ≤ δ + M := powBoundCastInjective; omega⟩
     rw [hw] at h2 ⊢

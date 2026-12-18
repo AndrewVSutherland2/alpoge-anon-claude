@@ -443,9 +443,9 @@ theorem GenRootAlgebraMapWeightedData.heightBound_13 (hB : SubringCarrier.IsDoma
       2 ≤ Q.height := by
   obtain ⟨g', rfl⟩ : ∃ g', g = g' + 1 := ⟨g - 1, by omega⟩
   intro P Q hQ hMap_298
-  obtain ⟨f, rEqZero⟩ := subalgebraOpensNeZero_3 hL
+  obtain ⟨f, argumentInProof_438⟩ := subalgebraOpensNeZero_3 hL
   exact heightBound_30 hB (by omega) (addGtExp (by omega) hL hF)
-    (hF (g' + 1) le_rfl).2.1 (hF g' (by omega)).2.1 f rEqZero P Q hQ hMap_298
+    (hF (g' + 1) le_rfl).2.1 (hF g' (by omega)).2.1 f argumentInProof_438 P Q hQ hMap_298
 
 theorem GenRootAlgebraMapWeightedData.heightBound_18 (hB : SubringCarrier.IsDomainFiniteTypeCondition_4) (hr : ArithmeticAbelianHeightsCondition_7) (hf : ArithmeticAbelianHeightsCondition_20)
     {g : ℕ} (hg : 2 ≤ g) : ∃ M₀ : ℕ, ∀ M : ℕ, 0 < M → M₀ ≤ M → 4 ∣ M → ∀ (P : GenRootAlgebraMapWeightedData g M)

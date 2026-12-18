@@ -51,7 +51,7 @@ lemma submoduleGtArg (h : IsShiftedBaseInstanceSubmodule 𝓜 vanishingIdealMvPo
     {f' : (Pl × zMod T' → submoduleInProof_6 l) → submoduleInProof_3} (hf' : ∀ x, f' x = f fun g q => x (q, (ε.symm g).1) (ε.symm g).2) :
     mvPolynomialInProof_2 (existsSubalgebraSingle h D₀ finsuppAntidiagIffDegree z P p km σ₁ valInProof_36 f') 0 (card (argInProof_2 C (@NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial) Pl U × zMod T') * (vanishingIdealMvPolynomial.a + 6)) TwoFamGenSymData (fun _ => f')
       fun _ (a : argInProof_2 C (@NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial) Pl U × zMod T' → Option (@NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial) → submoduleInProof_6 l) =>
-        adjoinEqTop ((∀ p g, a (p, g) none = a (σ p, g + (argInProof_2.existsMvPolynomialAeval ε arg p - argInProof_2.existsMvPolynomialAeval ε arg (σ p))) none) ∧
+        adjoinEqTop ((∀ p g, a (p, g) none = a (σ p, g + (argInProof_2.shift ε arg p - argInProof_2.shift ε arg (σ p))) none) ∧
           ∀ p g r, a (p, g) (some r) = a (argInProof_2.aevalIdentity_12 ρ p, g) (some r)) := by
   have z2Impl := hz.out
   refine ⟨Bool, inferInstance, fun v i _ => argInProof_2.mulEqDiagonal v i, fun v b _ => argInProof_2.optionEquivLeftEqAeval_3 ε arg (fun c => @MatrixOverCondition.ev vanishingIdealMvPolynomial (rel c))
@@ -110,11 +110,11 @@ theorem elimInr_14 (h : IsShiftedBaseInstanceSubmodule 𝓜 vanishingIdealMvPoly
   have frameInProof_8 : 4 * (toExtInProof * α) ≤ B := (Nat.mul_le_mul_right _ hD).trans hB'
   have hl : ∀ k, cond (β k) α 1 ≤ α := fun k => by cases β k; exacts [by simp; omega, le_rfl]
   let π : Bool → Equiv.Perm (argInProof_2 C (@NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial) Pl U × zMod T') := fun b => Equiv.prodShear (cond b (argInProof_2.aevalIdentity_12 ρ) σ) fun p =>
-    Equiv.addRight (cond b 0 (argInProof_2.existsMvPolynomialAeval ε arg p - argInProof_2.existsMvPolynomialAeval ε arg (σ p)))
+    Equiv.addRight (cond b 0 (argInProof_2.shift ε arg p - argInProof_2.shift ε arg (σ p)))
   let cell : Bool → Fin z → Option (@NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial) := fun b j =>
     cond b (if e : j.1 < α then some (en ⟨j, e⟩) else none) none
   refine ⟨_, _, ⟨(.inr none, 0)⟩, fun k => π (β k), card D * (toExtInProof * α ^ 2), ?_, ⟨_, _, .refl _, hY, fun k =>
-    addIdentity_146.2 ⟨_, fun p => cond (β k) 0 (argInProof_2.existsMvPolynomialAeval ε arg p - argInProof_2.existsMvPolynomialAeval ε arg (σ p)), fun _ _ => rfl⟩⟩,
+    addIdentity_146.2 ⟨_, fun p => cond (β k) 0 (argInProof_2.shift ε arg p - argInProof_2.shift ε arg (σ p)), fun _ _ => rfl⟩⟩,
     ⟨Empty, Option (@NumberFieldFinrankCondition_4 vanishingIdealMvPolynomial), inferInstance, inferInstance, fun k _ => cell (β k), fun k _ _ => cond (β k) α 1, nofun,
       _, by simp, DepSubmoduleSubgroupEquivDepData.reflImpl _, (hS.mono le_rfl ?_).congr fun ω a => propextExactsEq ?_, fun _ _ => MonoCondition.const _,
       fun k _ _ => ?_, fun ω _ => ?_⟩, ?_⟩

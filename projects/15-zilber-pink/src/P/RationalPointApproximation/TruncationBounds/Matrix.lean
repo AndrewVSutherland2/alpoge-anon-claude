@@ -92,11 +92,11 @@ theorem matrixIdentity_299 (P : Nat.Primes) (u : ℤ) (q e : ℕ) :
     rw [ZMod.natCast_val, ZMod.cast_intCast (dvd_refl _)]
   rw [matrixEqTrunc_2, ← hk, onePoint_9, toZeroMatrix, OnePoint.elim_some, matrixEqTrunc]
 
-theorem matrixIdentity_399 (P : Nat.Primes) (v : ZMod P) : onePointMatrix (toZeroMatrix (onePoint_9 P v)) = (submatrixEqMul P v, 1) := by
-  simp [onePointMatrix, onePoint_9, toZeroMatrix]
+theorem matrixIdentity_399 (P : Nat.Primes) (v : ZMod P) : firstRowKernelVector (toZeroMatrix (onePoint_9 P v)) = (submatrixEqMul P v, 1) := by
+  simp [firstRowKernelVector, onePoint_9, toZeroMatrix]
 
 theorem matrixBound_43 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} (𝔟 : SaturatedFamily M) {g : Matrix (Fin 2) (Fin 2) K}
-    (hg : g.det ≠ 0) (q e : ℕ) : (𝔟.b e).map (matrixInProof_66 g q e) ≤ 𝔟.supportMemIdeal g q := by
+    (hg : g.det ≠ 0) (q e : ℕ) : (𝔟.b e).map (matrixInProof_66 g q e) ≤ 𝔟.truncComap g q := by
   have hF : IsUnit (symPowMatrix g e).det := isUnit_iff_ne_zero.2 (matrixNeZero_2 hg e)
   have h1 : (symPowMatrix g e)⁻¹ * symPowMatrix g e = 1 := Matrix.nonsing_inv_mul _ hF
   have h2 : symPowMatrix g e * (symPowMatrix g e)⁻¹ = 1 := Matrix.mul_nonsing_inv _ hF

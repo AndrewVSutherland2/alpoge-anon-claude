@@ -1,5 +1,5 @@
 import P.DiophantineApplications.PlaneOcticHeights.ExpInjWithZero
-import P.DiophantineApplications.PlaneOcticHeights.ArithmeticCondition
+import P.DiophantineApplications.PlaneOcticHeights.NondegeneratePowerSumHeightBound
 
 noncomputable section
 
@@ -57,15 +57,15 @@ theorem sumIff (a : Fin 4 → L) (σ : Equiv.Perm (Fin 4)) (x : Fin 4 → k) :
   unfold homogeneousZeroLocus
   simp only [Set.mem_ofPred_eq]
   constructor
-  · intro hx n G hG hPolynomialEqZero_2
+  · intro hx n G hG argumentInProof_417
     have h1 := hx n (MvPolynomial.rename σ G) hG.rename_isHomogeneous
-      (by rw [MvPolynomial.aeval_rename]; exact hPolynomialEqZero_2)
+      (by rw [MvPolynomial.aeval_rename]; exact argumentInProof_417)
     rwa [MvPolynomial.eval_rename] at h1
-  · intro hx n G hG hPolynomialEqZero_2
+  · intro hx n G hG argumentInProof_417
     have singleIdentity : (a ∘ σ) ∘ σ.symm = a := by funext i; simp
     have ex : (x ∘ σ) ∘ σ.symm = x := by funext i; simp
     have h1 := hx n (MvPolynomial.rename σ.symm G) hG.rename_isHomogeneous (by
-      rw [MvPolynomial.aeval_rename, singleIdentity]; exact hPolynomialEqZero_2)
+      rw [MvPolynomial.aeval_rename, singleIdentity]; exact argumentInProof_417)
     rwa [MvPolynomial.eval_rename, ex] at h1
 
 theorem mapSubMapMulGt {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (u : Fin 4 → R) :

@@ -139,7 +139,7 @@ theorem coreLeLog_5 {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ) (c : �
   have v1 := arithmeticFunctionVonMangoldtLe (1 / 2 + 3 / 2) (by norm_num)
   have v2 := arithmeticFunctionVonMangoldtLe (1 / 2 + 2 * T) (by linarith)
   have hπ : 0 < Real.pi := Real.pi_pos
-  have differentiableOnEqExp : Real.log ((3 / 2 + 3 / 2) / (2 * Real.pi)) ≤ 0 :=
+  have argumentInProof_397 : Real.log ((3 / 2 + 3 / 2) / (2 * Real.pi)) ≤ 0 :=
     Real.log_nonpos (by positivity) (by rw [div_le_one (by positivity)]; linarith [Real.pi_gt_three])
   have hA : (0 : ℝ) ≤ ∑ j ∈ S, ((a j + b j : ℕ) : ℝ) := Finset.sum_nonneg (fun _ _ => Nat.cast_nonneg _)
   have hM : (0 : ℝ) ≤ ∑ j ∈ S, (m j : ℝ) := Finset.sum_nonneg (fun _ _ => Nat.cast_nonneg _)

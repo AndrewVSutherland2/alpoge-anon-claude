@@ -8,7 +8,7 @@ namespace PureShimura.GaloisRepresentations
 open Matrix NumberField Module
 open L (MvPolynomialIsHomogeneousCondition)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof MatrixTranslateIsSymmPhaseCases)
-open E (snocLast PushLamCondition canonicalHeights_3 CoreConditionGeneralPosition EqvSymCondition)
+open E (snocLast PushLamCondition canonicalHeights_3 CoreConditionGeneralPosition ChebotarevBound)
 open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subringInProof_5 matrixInProof_9 MemLineSpanInclData)
 open InvariantKernel (matrixInProof_8 PlaceValuationIdentityCondition)
@@ -73,7 +73,7 @@ def MatrixIsIntegralCondition : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ x ∈ D.X, 
 def CenLieCondition : Prop := ∀ D : Dt, (∀ 𝔱 δ, D.cenImpl 𝔱 = 𝔱 → Lie.IsUnitCondition D.L δ → (∀ a ∈ 𝔱, δ *ᵥ a = a) → ∀ ω ∈ W.TrdegOverCondition_2 D, δ * ω = ω * δ) ∧
   ∃ s : Finset (FlipCondition D.n ℂ), (∀ ε, ε ∈ s ↔ SubgroupCondition D ε) ∧ ∑ ε ∈ s, ε = 1 ∧ Submodule.span ℂ s = Submodule.span ℂ (matrixInProof_8 '' W.TrdegOverCondition_2 D) ∧
     ∀ ε ∈ s, (∀ i j, IsAlgebraic ℚ (ε i j)) ∧ ∀ ε' ∈ s, ε ≠ ε' → ε * ε' = 0
-def CharZeroIsAlgClosedCondition_35 : Prop := ∀ n (L : LieLattice n) (K : Type) [Field K] [CharZero K] [IsAlgClosed K] (T : adjoinFiniteDimensional n K), (pts L).Nonempty →
+def CharZeroIsAlgClosedCondition_35 : Prop := ∀ n (L : LieLattice n) (K : Type) [Field K] [CharZero K] [IsAlgClosed K] (T : adjoinFiniteDimensional n K), (periodPoints L).Nonempty →
   (∀ s ∈ T, ∀ s' ∈ T, ad L K s *ᵥ s' = 0) → inlEqMvPolynomial L T ≤ T → Nonempty (MemLineSpanInclData L T)
 def ValuationPrimesAevalIdentity_2 : Prop := ∀ (D : Dt) U y a, D.valuationPrimes (aevalIdentity_2 D U) y → a ∈ inlEqMvPolynomial D.L (integralBound (aevalIdentity_2 D U)) → (minpoly ℂ (ad D.L ℂ a)).Separable →
   (∀ ε, SubgroupCondition D ε → ∀ b ∈ integralBound (aevalIdentity_2 D U), mvPolynomialXCharpoly (ε * ad D.L ℂ (a + b)) ≤ mvPolynomialXCharpoly (ε * ad D.L ℂ a)) → subringPadicAlgCl D (aevalIdentity_2 D U) a
@@ -107,7 +107,7 @@ def SubsemiringDepSubmoduleCondition : Prop := ∀ D U₀, SubmoduleForAllDataCo
     ∀ k' (R : PrimeMatrixLimTopData (S.C D) k' y) p (v : MatrixSubmoduleArithmeticAction p) (σ : matrixInProof_61 k') d, k₁ ≤ k' → ToMonoidHomUnderTheory.affineHeightIdeal v → v.σ = σ → ¬ p ∣ r → R.addSubgroupLam N₀ σ 1 → R.SmoothSmoothBijContDiffOnData σ p d →
       ∃ E x w 𝔱 δ₀, SubAevalIdentityCondition (S.C D) y U t v E x w 𝔱 δ₀ ∧ (E : ℝ) ≤ (X + p) ^ c
 def ValuationSubringIsHomogeneous : Prop := ∀ n n' (L : LieLattice n) (L' : LieLattice n') T (_ : MemLineSpanInclData L T) (e : FlipCondition n ℂ) e' ψ δ (𝒜 : Subalgebra ℂ (FlipCondition n' ℂ)),
-  (isKillingDistinct L ℂ).det ≠ 0 → matrixInProof_9 L L' e e' ψ → (∀ s ∈ T, ad L ℂ s * e = e * ad L ℂ s ∧ δ *ᵥ s = s ∧ ad L' ℂ (ψ *ᵥ s) ∈ 𝒜) → MvPolynomialIsHomogeneousCondition L δ →
+  (killingMatrix L ℂ).det ≠ 0 → matrixInProof_9 L L' e e' ψ → (∀ s ∈ T, ad L ℂ s * e = e * ad L ℂ s ∧ δ *ᵥ s = s ∧ ad L' ℂ (ψ *ᵥ s) ∈ 𝒜) → MvPolynomialIsHomogeneousCondition L δ →
   ∀ π ∈ Algebra.adjoin ℂ {δ}, π * π = π → ∃ π' ∈ 𝒜, π' * π' = π' ∧ ψ * π = π' * ψ
 
 section
@@ -121,7 +121,7 @@ def rangeFilter : Set (FlipCondition n ℂ) := {g ∈ submonoidInProof_4 L e | �
 def MulVecLinMatrixCondition (τ : valuationSubringArithmeticAction) (ω g : FlipCondition n ℂ) : Prop := 𝔰.map g.mulVecLin = topInProof_69 ∧ ∀ ν ∈ sNeMass L e 𝔰, τ ∘ (g *ᵥ ν) = g *ᵥ ω *ᵥ ν
 def BaseBaseInjAckData (K : snocLast) : Prop := ∀ ω ∈ rangeFilter L e 𝔰, ∃ τ ∈ matrixInProof_61 K, MulVecLinMatrixCondition L e 𝔰 𝔰 τ ω 1
 end
-def HomogeneousIntermediateField (P : ℕ → ∀ {n : ℕ}, LieLattice n → FlipCondition n ℂ → adjoinFiniteDimensional n ℂ → Prop) : Prop := ∀ n, ∃ c, ∀ (L : LieLattice n) e 𝔰, (isKillingDistinct L ℂ).det ≠ 0 → subringInProof_5 L e →
+def HomogeneousIntermediateField (P : ℕ → ∀ {n : ℕ}, LieLattice n → FlipCondition n ℂ → adjoinFiniteDimensional n ℂ → Prop) : Prop := ∀ n, ∃ c, ∀ (L : LieLattice n) e 𝔰, (killingMatrix L ℂ).det ≠ 0 → subringInProof_5 L e →
   TwoNegPosLieSubalgebraData L e 𝔰 → P c L e 𝔰
 def ArithmeticBoundConditionCondition : Prop := HomogeneousIntermediateField fun c _ L e 𝔰 => (∃ s : Finset _, s.card ≤ c ∧ ↑s ⊆ rangeFilter L e 𝔰 ∧ ∀ ω ∈ rangeFilter L e 𝔰, ∃ ω' ∈ s, ∀ b ∈ 𝔰, ω *ᵥ b = ω' *ᵥ b) ∧
   (∀ ν ∈ 𝔰, ν ≠ 0 → 𝔰 ≤ Submodule.span ℂ ((· *ᵥ ν) '' rangeFilter L e 𝔰)) ∧ 𝔰 ≤ Submodule.span ℂ (sNeMass L e 𝔰)
@@ -141,13 +141,13 @@ def ValuationSubringRelativeInequality (V : adjoinFiniteDimensional n ℚ_[l]) (
   v - 1 ∈ NonUnitalAlgebra.adjoin ℚ_[l] (ad L ℚ_[l] '' V)
 def ComapIdentitySubmoduleCondition_2 (a : MatrixMvPolynomialCondition n ℚ_[l]) : Prop := ‖a‖ ≤ 1 ∧ (∀ b ∈ kroneckerMapEqTrace L a, ad L ℚ_[l] b ∈ Algebra.adjoin ℚ_[l] {ad L ℚ_[l] a}) ∧ ∃ f : Polynomial ℤ,
   f.Monic ∧ Polynomial.aeval (ad L ℚ_[l] a) f = 0 ∧ (f.map (Int.castRingHom (ZMod l))).Separable
-def diagonalFMembership (π : FlipCondition n ℚ_[l]) (V : adjoinFiniteDimensional n ℚ_[l]) : Prop := MvPolynomialCardCondition_2 1 π ∧ π * π = π ∧ πᵀ * isKillingDistinct L ℚ_[l] = isKillingDistinct L ℚ_[l] * π ∧
+def diagonalFMembership (π : FlipCondition n ℚ_[l]) (V : adjoinFiniteDimensional n ℚ_[l]) : Prop := MvPolynomialCardCondition_2 1 π ∧ π * π = π ∧ πᵀ * killingMatrix L ℚ_[l] = killingMatrix L ℚ_[l] * π ∧
   LinearMap.range π.mulVecLin = V ∧ Lie.Sub L V
 def subalgebraInProof_9 (c : ℕ) (V T : adjoinFiniteDimensional n ℚ_[l]) (g : FlipCondition n ℚ_[l]) : Prop := ∀ x ∈ V, ∃ x₀ ∈ V ⊓ T, ‖x - x₀‖ ≤ (l : ℝ) ^ c * ‖g *ᵥ x - x‖
 def flipCondition (l : ℕ) [Fact l.Prime] (U : CoeffConstantZeroCondition n) : adjoinFiniteDimensional n ℚ_[l] := Submodule.span ℚ_[l] (submoduleMatrixProjectiveVarieties '' (U : Set (MatrixMvPolynomialCondition n ℚ)))
 end
 def CharPPerfectFieldCondition (P : ∀ {n : ℕ} (_ : LieLattice n) (l : ℕ) [Fact l.Prime], Prop) : Prop := ∀ n (L : LieLattice n) (l : ℕ) [Fact l.Prime],
-  (pts L).Nonempty → P L l
+  (periodPoints L).Nonempty → P L l
 def LieSubCondition_2 : Prop := CharPPerfectFieldCondition fun L l _ => ∀ (V : adjoinFiniteDimensional _ ℚ_[l]) (b : ℝ), ∀ a ∈ V, ∀ a' ∈ V, Lie.Sub L V → 1 ≤ b → ‖a‖ ≤ 1 →
   (∀ x ∈ V ⊓ kroneckerMapEqTrace L a, V ⊓ kroneckerMapEqTrace L a ≤ kroneckerMapEqTrace L x) →
   (∀ x ∈ V, ∃ z ∈ V, ‖z‖ ≤ b * ‖x‖ ∧ x - ad L ℚ_[l] a *ᵥ z ∈ kroneckerMapEqTrace L a) → b ^ 4 * ‖a' - a‖ ≤ ‖(l : ℚ_[l])‖ ^ 3 →
@@ -158,9 +158,9 @@ def SubmoduleCardCondition_2 : Prop := CharPPerfectFieldCondition fun L l _ => �
 def DiagonalFMembershipSubalgebra : Prop := CharPPerfectFieldCondition fun L l _ => ∀ (a : MatrixMvPolynomialCondition _ ℚ_[l]) π V T' g g' (c : ℕ), ComapIdentitySubmoduleCondition_2 L a → diagonalFMembership L π V → a ∈ inlEqMvPolynomial L V → subalgebraInProof_9 c V (kroneckerMapEqTrace L a) g →
   MvPolynomialCardCondition_2 (‖(l : ℚ_[l])‖ ^ (c + 3)) (g - g') → T' ≤ V → (∀ x ∈ T', g' *ᵥ x = x ∧ T' ≤ kroneckerMapEqTrace L x) →
   finrank ℚ_[l] ↥(V ⊓ kroneckerMapEqTrace L a) ≤ finrank ℚ_[l] T' → ∃ v, ValuationSubringRelativeInequality L V v ∧ (V ⊓ kroneckerMapEqTrace L a).map v.mulVecLin = T'
-def DetDiagonalFMembershipCondition_2 : Prop := CharPPerfectFieldCondition fun {n} L l _ => n < l → ‖(isKillingDistinct L ℚ_[l]).det‖ = 1 → ∀ π (V : adjoinFiniteDimensional _ ℚ_[l]), diagonalFMembership L π V → (∃ x ∈ V, ¬ V ≤ kroneckerMapEqTrace L x) →
+def DetDiagonalFMembershipCondition_2 : Prop := CharPPerfectFieldCondition fun {n} L l _ => n < l → ‖(killingMatrix L ℚ_[l]).det‖ = 1 → ∀ π (V : adjoinFiniteDimensional _ ℚ_[l]), diagonalFMembership L π V → (∃ x ∈ V, ¬ V ≤ kroneckerMapEqTrace L x) →
   ∃ x ∈ V, ∃ z ∈ V, ad L ℚ_[l] x *ᵥ z ≠ 0 ∧ IsNilpotent (ad L ℚ_[l] (ad L ℚ_[l] x *ᵥ z))
-def DetDiagonalFMembershipCondition : Prop := CharPPerfectFieldCondition fun {n} L l _ => 2 * n < l → ‖(isKillingDistinct L ℚ_[l]).det‖ = 1 → ∀ (a : MatrixMvPolynomialCondition _ ℚ_[l]) π V g s, ComapIdentitySubmoduleCondition_2 L a → diagonalFMembership L π V →
+def DetDiagonalFMembershipCondition : Prop := CharPPerfectFieldCondition fun {n} L l _ => 2 * n < l → ‖(killingMatrix L ℚ_[l]).det‖ = 1 → ∀ (a : MatrixMvPolynomialCondition _ ℚ_[l]) π V g s, ComapIdentitySubmoduleCondition_2 L a → diagonalFMembership L π V →
   a ∈ inlEqMvPolynomial L V → adjugateMatrix L g → adjugateMatrix L s → (∀ x ∈ kroneckerMapEqTrace L a, g *ᵥ x = x ∧ s *ᵥ x = x) → subalgebraInProof_9 0 ⊤ (kroneckerMapEqTrace L a) s → ¬ subalgebraInProof_9 (2 * n) V (kroneckerMapEqTrace L a) g →
   ∃ Z ∈ V, IsNilpotent (ad L ℚ_[l] Z) ∧ let u := IsNilpotent.exp (ad L ℚ_[l] Z)
     MvPolynomialCardCondition_2 (l ^ n) u ∧ MvPolynomialCardCondition_2 (l ^ n) u⁻¹ ∧ MvPolynomialCardCondition_2 1 (u⁻¹ * g * u) ∧ ¬ MvPolynomialCardCondition_2 1 (u⁻¹ * s * u)
@@ -201,8 +201,8 @@ def SmallFrobeniusPrimeStep : Prop := Ext S → MatrixSubalgebraCondition S
 def FrobeniusIntegralityStep : Prop := Ext S → SubalgebraPrimeCondition_2 S → IsAlgebraicSubmoduleCondition S
 def CasesZeroCondition : Prop := Ext S → AevalIdentitySubmoduleSubmodule → SubsemiringDepSubmoduleCondition S
 def IsProbabilityMeasureCondition : Prop := PrimeValuationPrimesCondition → AevalIdentitySubmoduleSubmodule → NumberFieldSubmoduleCondition S
-def FrobeniusCongruenceStep : Prop := EqvSymCondition → SubalgebraPrimeCondition_2 S → AevalIdentitySubmoduleSubmodule → ExistsFrobeniusCongruenceClass S
-def FrobeniusLevelBoundStep : Prop := EqvSymCondition → AevalIdentitySubmoduleSubmodule → NumberFieldSubmoduleCondition S → IntermediateFieldIsAlgClosed S
+def FrobeniusCongruenceStep : Prop := ChebotarevBound → SubalgebraPrimeCondition_2 S → AevalIdentitySubmoduleSubmodule → ExistsFrobeniusCongruenceClass S
+def FrobeniusLevelBoundStep : Prop := ChebotarevBound → AevalIdentitySubmoduleSubmodule → NumberFieldSubmoduleCondition S → IntermediateFieldIsAlgClosed S
 def FrobeniusDataTransferStep : Prop := MulFinTwoEtaFinTwoTheory.TopPrimeCondition_2 S → AevalIdentitySubmoduleSubmodule → ForAllDataOverCondition S
 def CoefficientNormFamCondition_2 : Prop := AevalIdentitySubmoduleSubmodule → MatrixSubalgebraCondition S → IsAlgebraicSubmoduleCondition S → R1Impl S
 def ExtSubalgebraCondition_3 : Prop := MatrixSubalgebraCondition S → IsAlgebraicSubmoduleCondition S → SubsemiringDepSubmoduleCondition S → ExistsFrobeniusCongruenceClass S → IntermediateFieldIsAlgClosed S → ForAllDataOverCondition S → MatrixSubmoduleCondition_7 S

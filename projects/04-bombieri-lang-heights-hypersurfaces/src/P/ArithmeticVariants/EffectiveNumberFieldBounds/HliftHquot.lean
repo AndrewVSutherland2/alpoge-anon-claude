@@ -82,7 +82,7 @@ theorem hliftHquot : RootHeightLeParamHeight := by
           gcongr
   have oneLeExpExp := Arithmetic.V.BoundedDegreeImpl.leadingCoeffPolynomial F p x hp hpx
   have hCoeffsIdentity := logHeightLeNatDegree p hp
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by
     have := Real.log_two_lt_d9
     linarith
   have hc : ((g : ℝ) + 1) * G g + 1 ≤ G' g := by exact_mod_cast addBound_743 hlift g

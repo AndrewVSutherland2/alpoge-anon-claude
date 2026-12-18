@@ -61,7 +61,7 @@ theorem powLeQ (isLtInProof_6 : MGeLogTopLeData κ ω g L m h k Y ℓ S G wd) {n
     have h1 : (1 : ℝ) ≤ 200 * ℓ := by linarith [isLtInProof_6.hLe_8]
     have : 200 * ℓ ≤ (200 * ℓ) ^ κ := le_self_pow₀ h1 (by linarith [isLtInProof_6.hLe_18] : κ ≠ 0)
     linarith [isLtInProof_6.hPowLeM, isLtInProof_6.hLe_8]
-  have differentiableOnEqExp : Real.log q ≤ S := by
+  have argumentInProof_397 : Real.log q ≤ S := by
     have h3 : (m : ℝ) * ℓ ^ 2 ≤ (m : ℝ) ^ 3 := by
       have : ℓ ^ 2 ≤ (m : ℝ) ^ 2 := pow_le_pow_left₀ (by linarith [isLtInProof_6.hLe_8]) hℓ 2
       nlinarith
@@ -72,7 +72,7 @@ theorem powLeQ (isLtInProof_6 : MGeLogTopLeData κ ω g L m h k Y ℓ S G wd) {n
     have := hq.1 P hP
     have hSumMemRange : (0 : ℝ) ≤ (P : ℝ) ^ n := by positivity
     nlinarith
-  refine ⟨fun _ => ⟨differentiableOnEqExp, fun P hP' => ?_⟩, hP⟩
+  refine ⟨fun _ => ⟨argumentInProof_397, fun P hP' => ?_⟩, hP⟩
   have h8Impl := hP P hP'
   have hSumMemRange : (0 : ℝ) ≤ (P : ℝ) ^ n := by positivity
   have hPowEqPowLePowRight_114 : S ^ 20 ≤ S ^ 40 := pow_le_pow_right₀ (by linarith) (by norm_num)

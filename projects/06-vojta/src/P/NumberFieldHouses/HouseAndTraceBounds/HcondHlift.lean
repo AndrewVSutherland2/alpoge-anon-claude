@@ -301,7 +301,7 @@ theorem hcondHlift : ArithmeticAllDegreesFormCondition_39 := by
       mul_le_mul_of_nonneg_left (by linarith) (by positivity)
     have intermediateFieldIndepConditionMap : (m : ℝ) * 2 ≤ m * (Λ + indicatorIdentity_2 F) :=
       mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-    have subNeZero : Λ * m ≤ m * (Λ + indicatorIdentity_2 F) := by
+    have argumentInProof_440 : Λ * m ≤ m * (Λ + indicatorIdentity_2 F) := by
       have : 0 ≤ (m : ℝ) * indicatorIdentity_2 F := by positivity
       linarith
     have e11 : 0 ≤ 30 * (m : ℝ) ^ 3 * (r + indicatorIdentity_2 F) := by positivity

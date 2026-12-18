@@ -169,8 +169,8 @@ theorem singleIdentityContainsSpecial : PureShimuraBounds.IdealMvPolynomialCondi
   beta_reduce at hd
   rw [← Nat.cast_pow]
   generalize P ^ (d + c) = B at hd ⊢
-  refine (PostCarrier.instLogDetMax_2 (W := submoduleResidueField C ζ m₀ m c B η y v) (· ∣ a) a.cast_nonneg (mul_nonneg (Nat.cast_nonneg _) le_rfl)
-    (fun s h => logLeC a0 s fun p b => ⟨(hQ p (h p b).1).1, (h p b).2⟩) fun s _ h => PostCarrier.cardInProof_36
+  refine (CoveredUpToLogMass.instLogDetMax_2 (W := submoduleResidueField C ζ m₀ m c B η y v) (· ∣ a) a.cast_nonneg (mul_nonneg (Nat.cast_nonneg _) le_rfl)
+    (fun s h => logLeC a0 s fun p b => ⟨(hQ p (h p b).1).1, (h p b).2⟩) fun s _ h => CoveredUpToLogMass.cardInProof_36
       (ι := Fin (C.r 3) × Finset (Fin (C.r 3)) × (k₁ →+* ℂ) × Fin (C.r 3)) (fun i p => C.θ 3 y i.1 ≠ 0 ∧ i.2.1 ∈ C.𝒯 3 ∧
         IsNoetherianRingIsAlgebraicCondition ζ (totalDegreeEqAeval (C.θ 3) i.1 y) i.2.1 i.2.2.1 i.2.2.2 p) le_rfl (fun p b => ?_) fun i t ⟨p, b⟩ g => .ackMembership
       (cl y k k₁ η U N v _ _ _ _ t B hinImpl hs le aevalIdentity_14 sumBound hpr (g p b).1 (g p b).2.1 ((Nat.mul_le_mul_left _

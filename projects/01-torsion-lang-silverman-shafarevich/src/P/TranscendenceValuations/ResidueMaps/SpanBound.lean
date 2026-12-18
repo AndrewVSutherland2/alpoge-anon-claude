@@ -19,14 +19,14 @@ theorem regMemBot {K : Type} [Field K] [Algebra AlgebraicClosureCarrier K] (h : 
     fg := h
     reg := fun a p => IntermediateField.mem_bot.2 (minpoly.degree_eq_one_iff.1 (IsAlgClosed.degree_eq_one_of_irreducible _ (minpoly.irreducible p.isIntegral))) }
 theorem spanBound_4 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (pderivGt : UniformBounds.MvPolynomialCardCondition) (lim : UniformBounds.SubringCharZeroCondition_2) : UniformBounds.SubmoduleCondition_13 := by
-  intro Ω R τ κ _ _ _ _ _ _ _ _ _ _ t y D permInProof_13 tb xEqZero _ _ W hW m m1 N ρ V K fVImpl hV hK
+  intro Ω R τ κ _ _ _ _ _ _ _ _ _ _ t y D permInProof_13 tb argumentInProof_444 _ _ W hW m m1 N ρ V K fVImpl hV hK
   have evalEqPow : UniformBoundedness.RelativeReductionModP.ProConditionCharPCondition AlgebraicClosureCarrier := UniformBoundedness.RelativeReductionModP.evalEqPow
-  have submoduleZMod_10 : IntermediateFieldCharZeroCondition AlgebraicClosureCarrier R := permInProof_13.trans xEqZero.fg
+  have submoduleZMod_10 : IntermediateFieldCharZeroCondition AlgebraicClosureCarrier R := permInProof_13.trans argumentInProof_444.fg
   have _b := regMemBot permInProof_13
   have _c := regMemBot submoduleZMod_10
-  obtain ⟨D', subringInProof_8, -⟩ := (vEqZero AlgebraicClosureCarrier R submoduleZMod_10 (τ ⊕ κ) _ (isTranscendenceBasisElim tb xEqZero.tb)).1
+  obtain ⟨D', subringInProof_8, -⟩ := (vEqZero AlgebraicClosureCarrier R submoduleZMod_10 (τ ⊕ κ) _ (isTranscendenceBasisElim tb argumentInProof_444.tb)).1
   obtain ⟨D₀, f₀, -⟩ := (vEqZero AlgebraicClosureCarrier Ω permInProof_13 τ t tb).1
-  have rel := (pderivGt AlgebraicClosureCarrier Ω R (τ ⊕ κ) κ _ D' D Function.Embedding.inr subringInProof_8 xEqZero (Sum.forall.2 ⟨fun i _ => ⟨t i, rfl⟩, fun i h => absurd ⟨i, rfl⟩ h⟩)).2
+  have rel := (pderivGt AlgebraicClosureCarrier Ω R (τ ⊕ κ) κ _ D' D Function.Embedding.inr subringInProof_8 argumentInProof_444 (Sum.forall.2 ⟨fun i _ => ⟨t i, rfl⟩, fun i h => absurd ⟨i, rfl⟩ h⟩)).2
   obtain ⟨a, rfl⟩ : ∃ a, m = a + 1 := ⟨m - 1, by omega⟩
   obtain ⟨v, stepSub, rfl⟩ := Submodule.fg_def.1 fVImpl
   have submoduleInProof_51 := (finite_range (algebraMap Ω R ∘ t)).insert 1
@@ -49,9 +49,9 @@ theorem spanBound_4 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (pder
         rintro _ (rfl | ⟨l, rfl⟩)
         exacts [mvPolynomialEqZero_2.2 (map_one _).le, mvPolynomialEqZero_2.2 ((O.valuation_le_one_iff _).2 (o.2 _))])
       have v0 : span AlgebraicClosureCarrier v ≤ submoduleInProof_104 D' (a + 1) 1 AlgebraicClosureCarrier o'.2 := span_le.2 fun x hx => (rel O o _ _ _).2 ((hV x).1 (subset_span hx) O o)
-      have finsuppStrictBound : span AlgebraicClosureCarrier w ≤ submoduleInProof_104 D' ((a + 1) * (N + i)) 1 AlgebraicClosureCarrier o'.2 := span_le.2 fun x hx => (rel O o _ _ _).2 ((hK i hi).2 x (hw.le (subset_span hx)) O o)
+      have argumentInProof_399 : span AlgebraicClosureCarrier w ≤ submoduleInProof_104 D' ((a + 1) * (N + i)) 1 AlgebraicClosureCarrier o'.2 := span_le.2 fun x hx => (rel O o _ _ _).2 ((hK i hi).2 x (hw.le (subset_span hx)) O o)
       have g1 := mulLeSubmodule_2 (powLeSubmodule t0 (Fintype.card τ * (a + 1))) (powLeSubmodule v0 a)
-      have g2 := mulLeSubmodule_2 (powLeSubmodule t0 (Fintype.card τ * r)) (mulLeSubmodule_2 (powLeSubmodule v0 e) finsuppStrictBound)
+      have g2 := mulLeSubmodule_2 (powLeSubmodule t0 (Fintype.card τ * r)) (mulLeSubmodule_2 (powLeSubmodule v0 e) argumentInProof_399)
       simp only [mul_zero, zero_add, one_pow, mul_one] at g1 g2
       rw [mul_comm a] at g1
       rw [show e * (a + 1) + (a + 1) * (N + i) = r * a + 1 by rw [mul_comm e, ← mul_add, he, hr]; ring] at g2

@@ -43,7 +43,7 @@ theorem hSpecInr : CorollariesCondition_392 := by
     · exact Or.inr h
     · exact Or.inl h
   choose! f hf using hCompInProof_12 j₀ p T x₁ hj hp hPBound hT hx₁
-  obtain ⟨F, S, hF, matrixInProof_959, hPolynomialEqZero_2, hGLeJ, hDetIdentityDistinct, hS⟩ := hSpec j₀ p T f hj hp hPBound hT hf
+  obtain ⟨F, S, hF, matrixInProof_959, argumentInProof_417, hGLeJ, hDetIdentityDistinct, hS⟩ := hSpec j₀ p T f hj hp hPBound hT hf
   obtain ⟨hSelfOfNhds_4, -, hSelfOfNhds_3⟩ := hS.self_of_nhds
   have hlpImpl : 0 < l % p := Nat.pos_of_ne_zero fun h ↦
     lDivisibility_4 hp lmulCharpoly_4 (Nat.dvd_of_mod_eq_zero h)
@@ -86,7 +86,7 @@ theorem hSpecInr : CorollariesCondition_392 := by
       rw [show C (j₀ : ℂ) = ((j₀ : ℤ) : ℂ⟦X⟧) from map_intCast C j₀, map_intCast]
     simp only [map_sub, map_mul, map_pow, hahnSeriesEqPolynomial, matrixInProof_959, hGLeJ, hc]
     exact hg
-  have hCompDerIdentity := linkInProof_4 (j₀ : ℂ) F (fun t : ℂ ↦ jInv (weierstrassCurve_2 j₀ t)) ψ φ hF hPolynomialEqZero_2 hAnalyticAtEqContDiffAtImplicit hG0Impl
+  have hCompDerIdentity := linkInProof_4 (j₀ : ℂ) F (fun t : ℂ ↦ jInv (weierstrassCurve_2 j₀ t)) ψ φ hF argumentInProof_417 hAnalyticAtEqContDiffAtImplicit hG0Impl
     hDetIdentityDistinct hByIdentity_200 htrunc
   rw [hCompDerIdentity, hDerivIdentity_3.2.1]
   exact hDerivIdentity_3

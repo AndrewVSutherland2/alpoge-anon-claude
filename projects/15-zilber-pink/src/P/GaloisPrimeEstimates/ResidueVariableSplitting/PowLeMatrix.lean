@@ -110,8 +110,8 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.mulLeMatrix {q : ℕ} [NeZero 
 
 set_option maxHeartbeats 800000 in
 theorem PairMemDomUpperData.AtTopMeasureCondition.powLeMatrix_3 {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0} (J : w.AtTopMeasureCondition sc q a) {X : MixedSampleSpace → ZMod q}
-    (hX : IsUniformLocal X) (B : FamElimInrDepNilData) (hB : radius (B.top w.A.toGaussianGeometry) ^ 2 ≤ sc.T ^ 2) :
-    -rangeIoi_2 sc.n a - 100 * sc.e * sc.T ^ 2 ≤ conePairing (J.Y X) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+    (hX : IsUniformLocal X) (B : RenamedBlock) (hB : radius (B.top w.A.toGaussianGeometry) ^ 2 ≤ sc.T ^ 2) :
+    -rangeIoi_2 sc.n a - 100 * sc.e * sc.T ^ 2 ≤ conePairing (J.Y X) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
   have hT := sc.tEqLeSelfPowLe
   have hIndepGt := sc.maxBound
   have he := sc.valuePos
@@ -121,13 +121,13 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.powLeMatrix_3 {q : ℕ} [NeZer
   have hEBound : sc.e * sc.T ≤ 1 := by rwa [le_div_iff₀ hT0Impl] at he1
   have hLeTransIdentity_11 : sc.e ≤ 1 / 100 := le_trans he1 (by rw [div_le_div_iff₀ hT0Impl (by norm_num)]; linarith)
   have hE1Bound : sc.e ≤ 1 := by linarith
-  have hnn : radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) = radius (B.top w.A.toGaussianGeometry) :=
-    (matrixIdentity_21 (FamElimInrDepNilData.topInProof (W := w.A.toGaussianGeometry) B)).1
-  have hN : radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ≤ sc.T := by
+  have hnn : radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) = radius (B.top w.A.toGaussianGeometry) :=
+    (matrixIdentity_21 (RenamedBlock.topInProof (W := w.A.toGaussianGeometry) B)).1
+  have hN : radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) ≤ sc.T := by
     rw [hnn]
     have h0 := valueNonneg (B.top w.A.toGaussianGeometry)
     nlinarith
-  have inlInr : 0 ≤ radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := valueNonneg _
+  have inlInr : 0 ≤ radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) := valueNonneg _
   have hFa := algebraMapInProof_14 w B coefficientNormInProof he hE1Bound hN
   have hInrEqEval := J.approx X hX
   have hM := J.distGt_3 w hX B
@@ -180,9 +180,9 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.powLeMatrix_3 {q : ℕ} [NeZer
     have hmarkedImpl : 100 * sc.e * sc.T ≤ 100 := by linarith
     have := (abs_le.mp habs).1
     linarith
-  set s := √((radius (J.Y X) + sc.e) ^ 2 + radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a) with hs_defImpl
+  set s := √((radius (J.Y X) + sc.e) ^ 2 + radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a) with hs_defImpl
   have hs0 : 0 ≤ s := Real.sqrt_nonneg _
-  have hs2Impl : s ^ 2 = (radius (J.Y X) + sc.e) ^ 2 + radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a :=
+  have hs2Impl : s ^ 2 = (radius (J.Y X) + sc.e) ^ 2 + radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a :=
     Real.sq_sqrt (add_nonneg (add_nonneg (sq_nonneg _) (sq_nonneg _)) (by linarith [hM0Impl]))
   have hEquivIdentity : s ≤ 2 * sc.T := by
     have hPowEqPowLePowLeft : (radius (J.Y X) + sc.e) ^ 2 ≤ (2 * √sc.T + 1) ^ 2 :=
@@ -190,8 +190,8 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.powLeMatrix_3 {q : ℕ} [NeZer
     have hWithZeroIdentity_2 : (2 * √sc.T + 1) ^ 2 = 4 * sc.T + 4 * √sc.T + 1 := by
       have : (2 * √sc.T + 1) ^ 2 = 4 * √sc.T ^ 2 + 4 * √sc.T + 1 := by ring
       rw [this, hsq]
-    have hN2 : radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ^ 2 ≤ sc.T ^ 2 := pow_le_pow_left₀ inlInr hN 2
-    have h9Impl : (radius (J.Y X) + sc.e) ^ 2 + radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a ≤
+    have hN2 : radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) ^ 2 ≤ sc.T ^ 2 := pow_le_pow_left₀ inlInr hN 2
+    have h9Impl : (radius (J.Y X) + sc.e) ^ 2 + radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a ≤
         (2 * sc.T) ^ 2 := by
       have hTT : 100 * sc.T ≤ sc.T ^ 2 := by nlinarith
       nlinarith [hPowEqPowLePowLeft, hWithZeroIdentity_2, hN2, hMle, hHcone]
@@ -200,7 +200,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.powLeMatrix_3 {q : ℕ} [NeZer
   have hexpImpl : (sc.e + s + 2 * (sc.e + sc.e + 4 * sc.e) + sc.e) ^ 2 = s ^ 2 + 28 * (s * sc.e) + 196 * (sc.e * sc.e) := by
     ring
   have hs2' : s ^ 2 = radius (J.Y X) ^ 2 + 2 * (radius (J.Y X) * sc.e) + sc.e * sc.e +
-      radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a := by rw [hs2Impl]; ring
+      radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a := by rw [hs2Impl]; ring
   have h1 : radius (J.Y X) * sc.e ≤ 2 * √sc.T * sc.e := mul_le_mul_of_nonneg_right hA he.le
   have h2 : s * sc.e ≤ 2 * sc.T * sc.e := mul_le_mul_of_nonneg_right hEquivIdentity he.le
   have h3 : sc.e * sc.e ≤ 1 / 100 * sc.e := mul_le_mul_of_nonneg_right hLeTransIdentity_11 he.le

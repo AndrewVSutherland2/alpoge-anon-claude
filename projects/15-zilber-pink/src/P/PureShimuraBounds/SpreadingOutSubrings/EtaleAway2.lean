@@ -108,7 +108,7 @@ theorem mvPolynomialInProof_633 (e : σ' → σ) (h : IdealIsMaximalCondition_3 
   ⟨U, i1Impl, i2Impl, ι, g, n, υ, q, h1, h2, h3, h4, h5, h6Impl, fun i => h7 (e i), h8Impl⟩
 variable (l : R ≤ R')
 include l
-theorem detBoundNatCastNatAbs {Q : MvPolynomial σ ℤ} (h : TotalDegreeCondition R Q) : TotalDegreeCondition R' Q := ⟨h.1.trans l, fun m => (h.2 m).trans (Int.ofNat_le.2 l)⟩
+theorem detBoundNatCastNatAbs {Q : MvPolynomial σ ℤ} (h : SizeAtMost R Q) : SizeAtMost R' Q := ⟨h.1.trans l, fun m => (h.2 m).trans (Int.ofNat_le.2 l)⟩
 theorem impOfNatLe_4 {a : B} (h : AnalyticOnNhdBallMapsToKroneckerData R ρ a) : AnalyticOnNhdBallMapsToKroneckerData R' ρ a := h.imp fun _ h => ⟨detBoundNatCastNatAbs l h.1, h.2⟩
 theorem matrixInProof_591 [Fintype σ] (h : MatrixRootCondition R ρ) : MatrixRootCondition R' ρ := ⟨h.1.trans l, h.2.1, fun w a w' a' e => h.2.2 w a w' a' fun P Q p q =>
   e P Q (AckLeAckLtAckRightTheory.matrixInProof_46 p l) (AckLeAckLtAckRightTheory.matrixInProof_46 q l)⟩

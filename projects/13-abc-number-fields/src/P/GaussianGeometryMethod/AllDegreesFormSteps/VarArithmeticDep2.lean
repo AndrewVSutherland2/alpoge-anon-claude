@@ -82,7 +82,7 @@ theorem depLeTrans : DepConditionCondition_8 := by
     refine ((A.natDegreeNeEval_2 q).distBound_26 _ _).trans ?_
     rw [GaussianGeometry.subgroupEquivNatAbsEq, ← GaussianGeometry.arithmeticActionLeftMulMatrix, RadialMetricAction.distIdentity, NNReal.coe_natCast]
     exact mul_le_mul_of_nonneg_left hDistBound_9 (Nat.cast_nonneg m)
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
   have hLogLeL : m * Real.log (q : ℕ) ≤ K.L := hg.hi.trans (by linarith [hK.logDetEqMax.1])
   have hfin : K.L * (7 * K.erImpl 60) ≤ K.erImpl 10 * K.J := by
     have e₁ := hK.mulBoundInProof_6 (i := 10) (j := 73) (by norm_num)
@@ -93,7 +93,7 @@ theorem depLeTrans : DepConditionCondition_8 := by
       _ ≤ 100 * K.erImpl 73 * K.J := by nlinarith
       _ ≤ K.erImpl 10 * K.J := mul_le_mul_of_nonneg_right e₁ hJImpl.le
   calc Real.log (q : ℕ) * dist (g • R.subInProof_19 q m ω) (R.subInProof_19 q m ω)
-      ≤ Real.log (q : ℕ) * (m * (7 * K.erImpl 60)) := mul_le_mul_of_nonneg_left hν differentiableOnEqExp
+      ≤ Real.log (q : ℕ) * (m * (7 * K.erImpl 60)) := mul_le_mul_of_nonneg_left hν argumentInProof_397
     _ = (m * Real.log (q : ℕ)) * (7 * K.erImpl 60) := by ring
     _ ≤ K.L * (7 * K.erImpl 60) := mul_le_mul_of_nonneg_right hLogLeL (by linarith)
     _ ≤ K.erImpl 10 * K.J := hfin
@@ -214,7 +214,7 @@ private theorem submoduleDep_14 (hN : K.LamLowDepData) (Z : toLexInProof K dep �
   rw [e1, e2]
   simp [subalgebraMvPolynomial, ArithmeticProofFramework.ResidueGeometry.eventProbability, hN.arithmeticOrder.1.le]
 
-private theorem submoduleMatrixDep_2 (depInProof_133 : DepFinrankIdentityInlDepData K dep τ) {R : DepSubmoduleSubgroupEquivDepData K dep τ} {g : subgroupEquiv}
+private theorem submoduleMatrixDep_2 (depInProof_133 : DepFinrankIdentityInlDepData K dep τ) {R : DepSubmoduleSubgroupEquivDepData K dep τ} {g : mixedRenamingGroup}
     {z : ι → K.C → ℤ} {p : ℝ} (h : subalgebraMvPolynomial (submoduleInProof_21 g R.Z) (eNNRealIdentity (depInProof_11 K dep τ z) R.Z) p) :
     subalgebraMvPolynomial (submoduleInProof_21 g R.F) (eNNRealIdentity (matrixDep_3 K dep z) R.F) p := by
   have hmapImpl := Arithmetic.E.arithmeticElimInr.2.2.2.2.1 _ _ _ h
@@ -231,7 +231,7 @@ theorem varArithmeticDep : DepConditionCondition_3 := by
   have hR := injectiveAlgebraMap_26 K dep τ hN hS
   have depInProof_133 := modMonomialInProof K dep τ hN hS
   refine ⟨fun l => mulLeRangeInclusion hN hS hR hg l, ?_⟩
-  have hex : ∀ z : ι → K.C → ℤ, ∃ g : subgroupEquiv, ExpLogCondition K q (fun l => m * rangeInclusion K τ l) 2 z →
+  have hex : ∀ z : ι → K.C → ℤ, ∃ g : mixedRenamingGroup, ExpLogCondition K q (fun l => m * rangeInclusion K τ l) 2 z →
       subalgebraMvPolynomial (submoduleInProof_21 g R.Z) (eNNRealIdentity (depInProof_11 K dep τ z) R.Z) K.π := by
     intro z
     by_cases hz : ExpLogCondition K q (fun l => m * rangeInclusion K τ l) 2 z
@@ -311,7 +311,7 @@ theorem depMvPolynomial : DepConditionCondition_13 := by
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
   have hJImpl := hK.valuePos_3
   have hlam := hK.lamBound_3
-  have subNeZero := hK.valuePos_4 10
+  have argumentInProof_440 := hK.valuePos_4 10
   have hSubmoduleZModIdentity_2 := hK.valuePos_4 40
   have hZeroLeIdentity_3 := hK.valuePos_4 50
   have he0 : 0 ≤ (N : ℝ) * K.erImpl 50 := mul_nonneg (Nat.cast_nonneg N) hZeroLeIdentity_3.le
@@ -346,11 +346,11 @@ theorem depMvPolynomial : DepConditionCondition_13 := by
       _ = (N : ℝ) * K.J * K.lam := by ring
   have a1 : K.erImpl 10 * K.J * radius y.shiftByNegFirstMoment ≤
       K.erImpl 10 * K.J * (N * (9 / 10 * K.Q * K.lam) + N * K.erImpl 50) :=
-    mul_le_mul_of_nonneg_left hX (mul_nonneg subNeZero.le hJImpl.le)
+    mul_le_mul_of_nonneg_left hX (mul_nonneg argumentInProof_440.le hJImpl.le)
   have a2 : K.erImpl 10 * K.J * (N * K.erImpl 50) ≤ K.erImpl 10 * ((N : ℝ) * K.J * K.lam) :=
     calc K.erImpl 10 * K.J * (N * K.erImpl 50) = (K.erImpl 10 * K.J * N) * K.erImpl 50 := by ring
       _ ≤ (K.erImpl 10 * K.J * N) * K.lam :=
-        mul_le_mul_of_nonneg_left hLamEqZeroLe (mul_nonneg (mul_nonneg subNeZero.le hJImpl.le) (Nat.cast_nonneg N))
+        mul_le_mul_of_nonneg_left hLamEqZeroLe (mul_nonneg (mul_nonneg argumentInProof_440.le hJImpl.le) (Nat.cast_nonneg N))
       _ = K.erImpl 10 * ((N : ℝ) * K.J * K.lam) := by ring
   have a3 : K.erImpl 10 * K.J * (N * (9 / 10 * K.Q * K.lam)) =
       9 / 10 * K.erImpl 9 * ((N : ℝ) * K.J * K.lam) := by

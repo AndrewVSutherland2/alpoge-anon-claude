@@ -37,7 +37,7 @@ theorem LamLogCardBoundAdmissibleData.mulLtSize [Finite ψ] [Finite φ] (overInP
   have hAckBoundEqMulLeOfLeOneLeft : ρ₀ / M * V.J o ≤ ρ₀ * V.J o := by
     gcongr
     exact div_le_self hOneBound_25.le hM1
-  have differentiableOnEqExp : Real.log s.rangeLagrangeLog ≤ ρ₀ * V.J o := by
+  have argumentInProof_397 : Real.log s.rangeLagrangeLog ≤ ρ₀ * V.J o := by
     have h1 : 1 ≤ ρ₀ / M * V.J o := hsize.trans hlt
     have h2 : ρ₀ * V.J o = M * (ρ₀ / M * V.J o) := by field_simp
     rw [h2]
@@ -52,7 +52,7 @@ theorem LamLogCardBoundAdmissibleData.mulLtSize [Finite ψ] [Finite φ] (overInP
       have := hm.finitePlaceLeOne_2 (F o) hc hf w.maximalIdeal z hz
       rwa [FinitePlace.mk_maximalIdeal] at this)
     (fun v z hz => (hm.inrInProof_17 (F o) hc hf v z hz).trans
-      ((Real.le_exp_log _).trans (Real.exp_le_exp.mpr differentiableOnEqExp)))
+      ((Real.le_exp_log _).trans (Real.exp_le_exp.mpr argumentInProof_397)))
   rw [hm.finInfEqLog (F o)] at hordBound
   have hSphereMembership := (F o).mvPolynomialInProof_4
   have hd : (1 : ℝ) ≤ d := by

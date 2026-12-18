@@ -207,11 +207,11 @@ theorem gCondition_11 : GCondition_14 := by
       have h := congrFun h0 a
       rw [hNormLeD D ((hMeasurableConditionIdentity D).1 hDIdentity_5) a, Pi.zero_apply] at h
       exact (smul_eq_zero.1 h).resolve_left hn.ne'
-    have hValueNeZero_17 := S.spanning K o ξ hξ (D.restrictScalars S.k) hw0
+    have argumentInProof_430 := S.spanning K o ξ hξ (D.restrictScalars S.k) hw0
     refine Derivation.ext fun f => ?_
     have hf : f ∈ IntermediateField.adjoin S.E (Set.range ξ) := hK ▸ IntermediateField.mem_top
     exact FiniteOfAlgebraicIndependentOreTheory.valueEqZero_34 D (S := Set.range ξ)
-      (by rintro _ ⟨l, rfl⟩; exact hValueNeZero_17 l)
+      (by rintro _ ⟨l, rfl⟩; exact argumentInProof_430 l)
       (isAlgebraic_algebraMap (⟨f, hf⟩ : IntermediateField.adjoin S.E (Set.range ξ)))
   have hinf := supportMatrixInfinite S δ D hNeInProof
   obtain ⟨c₀, hc₀⟩ := hinf.nonempty

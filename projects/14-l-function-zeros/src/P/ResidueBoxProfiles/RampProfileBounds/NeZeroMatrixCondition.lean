@@ -277,7 +277,7 @@ theorem envSubfieldIdentity_3 : NeZeroMatrixCondition_2 := by
   have hLogLeU_2 : Real.log Q₂ ≤ US := by
     have := max_le hPowEqRpowNonneg_4 hR.hPowBound_36
     linarith
-  have hcell : ∀ α : Φ × Fin (r + 1), ∃ ζ : NeZeroFamZModCellData w sc q₁ ((RampProfiles.logbPrimeSmul r η k₀ α.2).of_applyInProof h η),
+  have hcell : ∀ α : Φ × Fin (r + 1), ∃ ζ : NeZeroFamZModCellData w sc q₁ ((RampProfiles.rampMatrix r η k₀ α.2).of_applyInProof h η),
       ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := fun α => (hR.logInProof_10 _ (ToNNRealOneToNNRealLeToNNRealTheory.castPosUnfold hN α.2)).2 q₁ hLogEqLogLeLog_24 hLogIdentity_408
   choose finiteIndexInProof_22 rpowLeRpowOfExponentLe using hcell
   have h₁ := zModValuationSubring (β := β) (mul_nonneg hR.hValueNonneg_10 (Real.sqrt_nonneg _)) (s.upper finiteIndexInProof_22 rpowLeRpowOfExponentLe)

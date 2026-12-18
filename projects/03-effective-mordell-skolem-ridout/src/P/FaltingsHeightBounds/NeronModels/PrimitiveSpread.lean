@@ -144,7 +144,7 @@ theorem valuationEqOne_57 (hO : MvPolynomialAevalCondition_9 w u O)
     (hP : P ∈ subringMvPolynomial_9 w g) (hP1 : ∃ d, w.valuation L (P.coeff d) = 1)
     (hQ : Q ∈ subringMvPolynomial_9 w g) (hQ1Impl : ∃ d, w.valuation L (Q.coeff d) = 1) :
     ∃ d, w.valuation L ((P * Q).coeff d) = 1 := by
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl; rw [map_zero] at hπ; exact WithZero.exp_ne_zero hπ.symm
   have hDvdNegIdentity : w.valuation L π < 1 := by
     rw [hπ, ← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
@@ -152,8 +152,8 @@ theorem valuationEqOne_57 (hO : MvPolynomialAevalCondition_9 w u O)
   · rw [map_mul]
     exact mul_ne_zero (mvPolynomialNeZero_37 w u hu hP1) (mvPolynomialNeZero_37 w u hu hQ1Impl)
   · rw [map_mul, mul_inv]
-    exact mul_mem (mvPolynomialMemO u w π O hO hValueNeZero hDvdNegIdentity hrank P hP hP1)
-      (mvPolynomialMemO u w π O hO hValueNeZero hDvdNegIdentity hrank Q hQ hQ1Impl)
+    exact mul_mem (mvPolynomialMemO u w π O hO argumentInProof_428 hDvdNegIdentity hrank P hP hP1)
+      (mvPolynomialMemO u w π O hO argumentInProof_428 hDvdNegIdentity hrank Q hQ hQ1Impl)
 
 theorem valuationEqOne_108 (hO : MvPolynomialAevalCondition_9 w u O)
     (hOL : ∀ c : L, algebraMap L K c ∈ O ↔ w.valuation L c ≤ 1) {π : L}

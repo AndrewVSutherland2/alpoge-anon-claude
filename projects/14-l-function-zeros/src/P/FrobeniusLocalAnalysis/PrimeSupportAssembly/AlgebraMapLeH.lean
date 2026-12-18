@@ -25,13 +25,13 @@ theorem logLeSqrt_8 {h : ℝ} (hh : 1 ≤ h) : Real.log h ^ 2 ≤ 16 * Real.sqrt
   have hr2Impl : r ^ 2 = Real.sqrt h := Real.sq_sqrt (Real.sqrt_nonneg h)
   have hr4 : r ^ 4 = h := by
     rw [show r ^ 4 = (r ^ 2) ^ 2 by ring, hr2Impl, Real.sq_sqrt h0]
-  have differentiableOnEqExp : Real.log h = 4 * Real.log r := by
+  have argumentInProof_397 : Real.log h = 4 * Real.log r := by
     rw [← hr4, Real.log_pow]; norm_num
   have hlr : Real.log r ≤ r := by
     have := Real.log_le_sub_one_of_pos hr0; linarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log h := Real.log_nonneg hh
+  have argumentInProof_405 : 0 ≤ Real.log h := Real.log_nonneg hh
   have hLogEqLogNonneg_89 : 0 ≤ Real.log r := by linarith
-  calc Real.log h ^ 2 = 16 * Real.log r ^ 2 := by rw [differentiableOnEqExp]; ring
+  calc Real.log h ^ 2 = 16 * Real.log r ^ 2 := by rw [argumentInProof_397]; ring
     _ ≤ 16 * r ^ 2 := by gcongr
     _ = 16 * Real.sqrt h := by rw [hr2Impl]
 
@@ -47,7 +47,7 @@ theorem algebraMapLeH (C Z h θ x s algebraMapInProof : ℝ) (m : ℕ) (hZImpl :
   have hw0 : 0 ≤ h * x * x ^ 5 * s := by positivity
   have hy : Z ^ 20 * (1 + θ + h * x * x ^ 5 * s) / (x * (1 + θ))⁻¹ =
       Z ^ 20 * (1 + θ + h * x * x ^ 5 * s) * (x * (1 + θ)) := by rw [div_inv_eq_mul]
-  have differentiableOnEqExp : Real.log (Z ^ 20 * (1 + θ + h * x * x ^ 5 * s) / (x * (1 + θ))⁻¹) =
+  have argumentInProof_397 : Real.log (Z ^ 20 * (1 + θ + h * x * x ^ 5 * s) / (x * (1 + θ))⁻¹) =
       20 * Real.log Z + Real.log (1 + θ + h * x * x ^ 5 * s) + (Real.log x + Real.log (1 + θ)) := by
     rw [hy, Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
       Real.log_mul (by positivity) (by positivity), Real.log_pow]
@@ -83,9 +83,9 @@ theorem algebraMapLeH (C Z h θ x s algebraMapInProof : ℝ) (m : ℕ) (hZImpl :
       _ ≤ Z ^ (m + 1) := pow_le_pow_right₀ hZ1 (by omega)
   have hPowEqPowLePowRight_213 : Z ^ m ≤ M := pow_le_pow_right₀ hZ1 (by omega)
   have hM1 : 1 ≤ M := le_trans hZ1 hZM
-  generalize hΛ : Real.log (Z ^ 20 * (1 + θ + h * x * x ^ 5 * s) / (x * (1 + θ))⁻¹) = Λ at differentiableOnEqExp ⊢
-  have hValueNonneg_23 : 0 ≤ Λ := by rw [differentiableOnEqExp]; positivity
-  have hMulBound_48 : Λ ≤ Real.log h + 26 * M := by rw [differentiableOnEqExp]; linarith
+  generalize hΛ : Real.log (Z ^ 20 * (1 + θ + h * x * x ^ 5 * s) / (x * (1 + θ))⁻¹) = Λ at argumentInProof_397 ⊢
+  have hValueNonneg_23 : 0 ≤ Λ := by rw [argumentInProof_397]; positivity
+  have hMulBound_48 : Λ ≤ Real.log h + 26 * M := by rw [argumentInProof_397]; linarith
   have hSqrtEqBy_25 : Λ ^ 2 ≤ 32 * Real.sqrt h + 1352 * M ^ 2 := by
     have h1 : Λ ^ 2 ≤ (Real.log h + 26 * M) ^ 2 := pow_le_pow_left₀ hValueNonneg_23 hMulBound_48 2
     have h2 := logLeSqrt_8 hh1Impl

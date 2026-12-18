@@ -23,7 +23,7 @@ theorem presImpl [IsTotallyReal F] (s : IsStarProjectionCondition D₀) {ε : Fl
   obtain ⟨ω, hω⟩ := h.subringIdentity
   obtain ⟨ι, hι⟩ := h.mvPolynomialEqElimSubmodule (k := D₀.n) 1
   rw [Matrix.map_one _ (map_zero _) (map_one _), mul_one] at hι
-  have pt := fun y (p : y ∈ pts D₀.L) => h.mvPolynomialEqAeval l hι p
+  have pt := fun y (p : y ∈ periodPoints D₀.L) => h.mvPolynomialEqAeval l hι p
   have gen : ∀ f x, P *ᵥ subIffIdeal F (ω f *ᵥ TraceCompCommExtIffMulVecTheory.isAlgebraicIff ι *ᵥ x) = ε *ᵥ (f • subIffIdeal F x) := fun f x => by
     rw [← mvPolynomialIdentity_22, ← mvPolynomialIdentity_22, mulVec_mulVec, hω, mulVec_mulVec, Matrix.smul_mul, hι, smul_mulVec, mulVec_smul]
   have supportEqUpdate : ∀ x w, P *ᵥ subIffIdeal F x = ε *ᵥ w → x = ∑ i, ω (w i) *ᵥ TraceCompCommExtIffMulVecTheory.isAlgebraicIff ι *ᵥ Pi.single i 1 := fun x w q => h.xEqY_12 (by
@@ -53,7 +53,7 @@ theorem presImpl [IsTotallyReal F] (s : IsStarProjectionCondition D₀) {ε : Fl
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [mulVec_mulVec, mulVec_mulVec _ ψ, mulIdentity_40 (pt _ D₀.mem) (optionEquivLeftEqPolynomial t) (optionEquivLeftEqPolynomial _), mulIdentity_40 (pt _ D₀.mem) a (optionEquivLeftEqPolynomial _), ← mulVec_mulVec,
       ← mulVec_mulVec, mulVec_mulVec _ ψ, h.injectiveMatrixZMod q, ← mulVec_mulVec]
-  refine ⟨⟨m, L', _, pt _ D₀.mem⟩, TraceCompCommExtIffMulVecTheory.isAlgebraicIff ι, ω, P, memConnectedComponentInMem_2 (fun z => s.1 ?_) fun a u z => ?_, ⟨(isKillingDistinct L' ℤ).det.natAbs,
+  refine ⟨⟨m, L', _, pt _ D₀.mem⟩, TraceCompCommExtIffMulVecTheory.isAlgebraicIff ι, ω, P, memConnectedComponentInMem_2 (fun z => s.1 ?_) fun a u z => ?_, ⟨(killingMatrix L' ℤ).det.natAbs,
     ⟨1, one_pos, le_rfl, fun i k => (Rat.den_intCast _).dvd⟩, ?_, varLocalHeight, fun y a => hyConnectedComponentInMem pt a, (Int.abs_eq_natAbs _).le,
       fun x _ => ?_⟩, Set.ext fun ψ => ⟨?_, fun a => cenImpl ψ (mvPolynomialIff_2.2 a)⟩, fun x => ?_, h, l, hω, hι⟩
   · have : D₀.y₀ ∈ submoduleInProof_2 ((⊥ : CoeffConstantZeroCondition m).comap (TraceCompCommExtIffMulVecTheory.isAlgebraicIff ι).mulVecLin) := submoduleIffMatrix.2 ((show matrixInProof_4 (TraceCompCommExtIffMulVecTheory.isAlgebraicIff ι) *ᵥ D₀.y₀ = 0 from z) ▸ zero_mem _)

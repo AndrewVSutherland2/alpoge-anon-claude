@@ -20,13 +20,13 @@ theorem MatrixDecData.coeffIdentity_3 (o : MatrixDecData L y e) {i j : ι} (d : 
 theorem MatrixDecData.hasDerivAtGtMul (o : MatrixDecData L y e) (τ : ι → ℝ) (j : ι) : ad L ℝ (HsImpl L y e τ) *ᵥ e j = τ j • e j := by
   rw [HsImpl, sumIdentity_2, sum_mulVec, sum_eq_single j (fun i _ d => by rw [matrixMapSmulEq, smul_mulVec, o.coeffIdentity_3 d, smul_zero]) (by simp), matrixMapSmulEq,
     smul_mulVec, o.coeffEqConstantCoeff]
-variable (h : y ∈ pts L)
+variable (h : y ∈ periodPoints L)
 include h
 theorem mulVecSumSumNegDistrib (τ : ι → ℝ) : PpImpl L y (HsImpl L y e τ) := by
   rw [PpImpl, HsImpl, mulVec_sum, ← sum_neg_distrib]
   exact sum_congr rfl fun i _ => by rw [mulVec_smul, mulVecSmulColIdentity h, smul_neg]
 theorem matrixIdentity_1218 : matrixInProof_21 L y *ᵥ y0Impl L y e = y0Impl L y e := by
-  simp only [y0Impl, mulVec_sub, matrixEqY, mulVec_sum, mulVec_add, sumIffAeval h, add_comm]
+  simp only [y0Impl, mulVec_sub, matrixEqY, mulVec_sum, mulVec_add, mulVec_mulVec_eq_self h, add_comm]
 namespace MatrixDecData
 variable (o : MatrixDecData L y e) (τ : ι → ℝ)
 include o
@@ -52,7 +52,7 @@ theorem le (z : 0 ≤ μ) (t : ∀ i, |τ i| ≤ μ) (k : ad L ℝ (HsImpl L y e
       (Submodule.subset_span ⟨_, (abs_le.1 (t i)).1, o.hasDerivAtGtMul τ i⟩)
       (Submodule.subset_span ⟨_, neg_le_neg (abs_le.1 (t i)).2, o.relIndexIdentity h τ i⟩)))) k d
 theorem oneLeFinrank (z : 0 ≤ μ) (t : ∀ i, |τ i| ≤ μ) (k : ad L ℝ (HsImpl L y e τ) *ᵥ v = m • v) (d : v ≠ 0) : -m ≤ μ :=
-  o.le h τ z t ((mulVecSumSumNegDistrib h τ).mulEqDiagonal_2 h k) fun q => d (by rw [← sumIffAeval h v, q, mulVec_zero])
+  o.le h τ z t ((mulVecSumSumNegDistrib h τ).mulEqDiagonal_2 h k) fun q => d (by rw [← mulVec_mulVec_eq_self h v, q, mulVec_zero])
 theorem nil' (t : ∀ i, |τ i| ≤ 1) (k : ad L ℝ (HsImpl L y e τ) *ᵥ v = (1 : ℝ) • v) : ad L ℝ v ^ 3 = 0 := by
   obtain ⟨c⟩ := mulEqOneCommMatrix (matrixPosDef h) ((mulVecSumSumNegDistrib (e := e) h τ).sym h)
   refine c.ext' fun a _ u q => by_contra fun d => ?_
@@ -101,8 +101,8 @@ theorem PpImpl.ex (p : PpImpl L y Y) : MvPolynomialIsHomogeneousCondition L (exp
   change _ * ad L ℝ u = ad L ℝ (_ *ᵥ u) * _
   rw [c.mapDomainEqDegree c (φ := (a + ·)) fun _ _ _ k' => addIdentity_325 k k', c.eNNRealIdentity k, matrixMapSmulEq, smul_mul_assoc, ← mul_smul_comm, ← map_smul]
   exact congrArg _ (c.ext _ _ fun x _ => Real.exp_add a x)
-theorem PpImpl.expMemPts (p : PpImpl L y Y) : exp (ad L ℝ Y) *ᵥ y ∈ pts L := (p.ex h).1.pts (expEqOne_4 _) h
-theorem aevalIff_3 (h' : y' ∈ pts L) : ∃ Y, PpImpl L y Y ∧ ∃ z ∈ pts L, matrixInProof_21 L z = matrixInProof_21 L y ∧ y' = exp (ad L ℝ Y) *ᵥ z := by
+theorem PpImpl.expMemPts (p : PpImpl L y Y) : exp (ad L ℝ Y) *ᵥ y ∈ periodPoints L := (p.ex h).1.mulVec_mem_periodPoints (expEqOne_4 _) h
+theorem aevalIff_3 (h' : y' ∈ periodPoints L) : ∃ Y, PpImpl L y Y ∧ ∃ z ∈ periodPoints L, matrixInProof_21 L z = matrixInProof_21 L y ∧ y' = exp (ad L ℝ Y) *ᵥ z := by
   have q : (matrixInProof_17 L y * (matrixInProof_21 L y' * matrixInProof_21 L y)).PosDef := by
     have := (matrixPosDef h').conjTranspose_mul_mul_same (B := matrixInProof_21 L y) (mulVec_injective_iff_isUnit.2 (IsUnit.of_mul_eq_one _ (matrixEqOne_6 h.1)))
     change ((matrixInProof_21 L y)ᵀ * _ * _).PosDef at this
@@ -123,7 +123,7 @@ theorem aevalIff_3 (h' : y' ∈ pts L) : ∃ Y, PpImpl L y Y ∧ ∃ z ∈ pts L
           simp [f, Real.log_mul (psImpl a m).ne' (psImpl x w).ne', add_div], map_smul, map_one, mul_smul_comm, mul_one])
   have p : PpImpl L y Y := injectiveLieAlgebra h (by
     have := c.mapDomainEqDegree c (M := matrixInProof_21 L y) (φ := Inv.inv) (fun a m u k => by
-      rw [← mulVec_mulVec, sumIffAeval h, eq_inv_smul_iff₀ (psImpl a m).ne', ← mulVec_smul, ← k, ← mulVec_mulVec, sumIffAeval h']) f
+      rw [← mulVec_mulVec, mulVec_mulVec_eq_self h, eq_inv_smul_iff₀ (psImpl a m).ne', ← mulVec_smul, ← k, ← mulVec_mulVec, mulVec_mulVec_eq_self h']) f
     rw [c.ext (f ∘ Inv.inv) (-f) fun x _ => by simp [f, neg_div], map_neg, hY] at this
     rw [(matrixInProof_71 h.1).singleIdentity_3 (matrixEqOne_6 h.1), matrixMapNegEq, mul_assoc, this, ← mul_assoc, matrixEqOne_6 h.1, one_mul])
   have g : exp (ad L ℝ Y) * exp (ad L ℝ Y) = matrixInProof_21 L y' * matrixInProof_21 L y := by
@@ -131,7 +131,7 @@ theorem aevalIff_3 (h' : y' ∈ pts L) : ∃ Y, PpImpl L y Y ∧ ∃ z ∈ pts L
     exact (c.ext _ id fun x w => (Real.exp_add _ _).symm.trans (by rw [add_halves]; exact Real.exp_log (psImpl x w))).trans c.id
   have i := expEqOne_4 (ad L ℝ Y)
   have i' := mul_eq_one_comm.1 i
-  refine ⟨Y, p, _, ((p.ex h).1.fderivIdentity i).pts i' h', ?_, by rw [mulVec_mulVec, i, one_mulVec]⟩
+  refine ⟨Y, p, _, ((p.ex h).1.fderivIdentity i).mulVec_mem_periodPoints i' h', ?_, by rw [mulVec_mulVec, i, one_mulVec]⟩
   rw [((p.ex h).1.fderivIdentity i).matrixInProof_21 i']
   linear_combination (norm := noncomm_ring) i' * exp (ad L ℝ Y) * matrixInProof_21 L y * exp (ad L ℝ Y) + (p.ex h).2.1 * exp (ad L ℝ Y) +
     matrixInProof_21 L y * i' - exp (-ad L ℝ Y) * g * matrixInProof_21 L y * exp (ad L ℝ Y) - exp (-ad L ℝ Y) * matrixInProof_21 L y' * matrixEqOne_6 h.1 * exp (ad L ℝ Y)

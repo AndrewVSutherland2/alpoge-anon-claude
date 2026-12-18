@@ -36,10 +36,10 @@ private theorem matrixIdentity_556 {Γ Δ Θ : Type} {A : MixedSampleSpace → �
   · rw [(entropyFiltration_pair_and_orthogonal_of_indep hind).1, boxMidIdentityEq, ← (entropyFiltration_pair_and_orthogonal_of_indep hind.symm).1, (matrixIdentity_19 hind.symm hy).1,
       (matrixIdentity_19 hind.symm hy).2, zero_add]
 
-theorem existsSpanUnivMatrixCondition_2 {n : ℕ} {E : σ → MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal fun ω α => E α ω) {B : FamElimInrDepNilData}
+theorem existsSpanUnivMatrixCondition_2 {n : ℕ} {E : σ → MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal fun ω α => E α ω) {B : RenamedBlock}
     (hB : B.Is fun ω α => E α ω) : ∃ hyInProof_2, L2Filtration.IsOpposite (spanUniv_4 W n E) hyInProof_2 ∧
         (IsPolarToInvariants (spanUniv_4 W n E) ∧ B.subringInProof_3 (spanUniv_4 W n E)) ∧
-      (IsPolarToInvariants hyInProof_2 ∧ B.subringInProof_3 hyInProof_2) ∧ (∀ y, B.subalgebraMvPolynomial W y → L2Filtration.PairingsCancelOnSteps (spanUniv_4 W n E) hyInProof_2 y) ∧
+      (IsPolarToInvariants hyInProof_2 ∧ B.subringInProof_3 hyInProof_2) ∧ (∀ y, B.InvSmulStepsMemDisjointStepClosure W y → L2Filtration.PairingsCancelOnSteps (spanUniv_4 W n E) hyInProof_2 y) ∧
       ∀ i < n, ∀ y, IsFixedByStabilizer (fun ω α => digitAt p i (E α ω)) y → L2Filtration.PairingsCancelOnSteps (spanUniv_4 W n E) hyInProof_2 y := by
   obtain ⟨D⟩ := nonempty_primeDigitModel (W := W)
   obtain ⟨𝒦, hK'⟩ := existsFlatIndicatorIdentity D hE
@@ -58,9 +58,9 @@ theorem existsSpanUnivMatrixCondition_2 {n : ℕ} {E : σ → MixedSampleSpace �
   have hx : spanUniv_4 W n E ∈ 𝒦 := hxiV ▸ hK.spanMembership hlo
   have hxc : (boxSum (Finset.range n) fun k => entropyFiltration W (submoduleZMod_39 k E)) ∈ 𝒦 := hK.spanMembership hhi
   have hon : ∀ z ∈ 𝒦, B.subringInProof_3 z := fun z hz => IsFixedByStabilizer.on (hKN z hz).2 (le_of_eq hB.symm)
-  have htop : FamElimInrDepNilData.top W B = entropyFiltration W fun ω α => E α ω := FamElimInrDepNilData.Is.top hB
+  have htop : RenamedBlock.top W B = entropyFiltration W fun ω α => E α ω := RenamedBlock.Is.top hB
   have hsum : spanUniv_4 W n E ⊞₂ (boxSum (Finset.range n) fun k => entropyFiltration W (submoduleZMod_39 k E)) = (n : NNReal) •
-      FamElimInrDepNilData.top W B := by
+      RenamedBlock.top W B := by
     rw [htop]
     refine hK.ext (hK.box _ hx _ hxc) (hK.smul _ _ hJImpl) fun z hz => ?_
     rw [hK.add _ hx _ hxc _ hz, hxiV, hK.matrixBound_2 hz hlo, hK.matrixBound_2 hz hhi,
@@ -73,9 +73,9 @@ theorem existsSpanUnivMatrixCondition_2 {n : ℕ} {E : σ → MixedSampleSpace �
     fun y hy => (matrixIdentity_58 ihInProof_2 ⟨(hKN _ hx).1, hon _ hx⟩ ⟨hN', hBoxConditionGtAlgebraMap⟩ hy).1, fun i hi y hy => ?_⟩
   have comapInProof_11 : IsDeterminedBy (fun ω α => digitAt p i (E α ω)) fun ω α => E α ω := fun ω ω' e => by
     funext α; exact congrArg (digitAt p i) (congrFun e α)
-  have subringInProof_508 : B.subringInProof_3 y := IsFixedByStabilizer.on hy (by unfold FamElimInrDepNilData.SetoidKerCondition; rw [← hB]; exact setoidBound_2 comapInProof_11)
+  have subringInProof_508 : B.subringInProof_3 y := IsFixedByStabilizer.on hy (by unfold RenamedBlock.SetoidKerCondition; rw [← hB]; exact setoidBound_2 comapInProof_11)
   refine edgeInProof_6 y subringInProof_508 ?_
-  have heq : ∀ k ∈ Finset.range n, conePairing y (FamElimInrDepNilData.top W B) = conePairing y (entropyFiltration W (zModQ k E)) + conePairing y
+  have heq : ∀ k ∈ Finset.range n, conePairing y (RenamedBlock.top W B) = conePairing y (entropyFiltration W (zModQ k E)) + conePairing y
       (entropyFiltration W (submoduleZMod_39 k E)) :=
     fun k hk => by
       have hknImpl := (Finset.mem_range.1 hk).le
@@ -89,7 +89,7 @@ theorem existsSpanUnivMatrixCondition_2 {n : ℕ} {E : σ → MixedSampleSpace �
   have h1 := matrixBound_2 y (Finset.range n) fun k => entropyFiltration W (zModQ k E)
   have h2 := matrixBound_2 y (Finset.range n) fun k => entropyFiltration W (submoduleZMod_39 k E)
   rw [hxiV]
-  calc ((n : NNReal) : ℝ) * conePairing y (FamElimInrDepNilData.top W B)
+  calc ((n : NNReal) : ℝ) * conePairing y (RenamedBlock.top W B)
       = ∑ k ∈ Finset.range n, (conePairing y (entropyFiltration W (zModQ k E)) + conePairing y (entropyFiltration W (submoduleZMod_39 k E))) := by
         rw [← Finset.sum_congr rfl heq]; simp
     _ ≤ _ := by rw [Finset.sum_add_distrib]; exact add_le_add h1 h2

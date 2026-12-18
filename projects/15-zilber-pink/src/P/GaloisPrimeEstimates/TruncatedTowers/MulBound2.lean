@@ -15,7 +15,7 @@ theorem logLeMul_5 {x : ℝ} (h0 : 0 ≤ x) : x * Real.log x⁻¹ ≤ 2 * √x :
   · simp
   · have hs : 0 < √x := Real.sqrt_pos.2 hx
     have hxs : x = √x ^ 2 := (Real.sq_sqrt h0).symm
-    have differentiableOnEqExp : Real.log x⁻¹ = 2 * Real.log (√x)⁻¹ := by
+    have argumentInProof_397 : Real.log x⁻¹ = 2 * Real.log (√x)⁻¹ := by
       conv_lhs => rw [hxs]
       rw [← inv_pow, Real.log_pow]
       push_cast
@@ -25,7 +25,7 @@ theorem logLeMul_5 {x : ℝ} (h0 : 0 ≤ x) : x * Real.log x⁻¹ ≤ 2 * √x :
     have hss' : x * (√x)⁻¹ = √x := by
       calc x * (√x)⁻¹ = √x ^ 2 * (√x)⁻¹ := by rw [← hxs]
         _ = √x := hss
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     nlinarith [mul_le_mul_of_nonneg_left h1 h0]
 
 theorem logLeX {x : ℝ} (h1 : x < 1) : (1 - x) * Real.log (1 - x)⁻¹ ≤ x := by

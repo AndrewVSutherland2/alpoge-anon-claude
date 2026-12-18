@@ -88,7 +88,7 @@ theorem submoduleEqM {M : Matrix τ (Fin n) ℂ} (i : Function.Injective M.mulVe
   let ⟨_, p, q, _⟩ := ((l R _ τ M _ ⊤ b (prodGt c) h s).1 fun _ => ⟨trivial, fun _ => trivial⟩).2 x rfl
   i p ▸ q
 omit b c
-theorem submoduleInProof_287 {L : LieLattice n} (s : submoduleInProof_25 R L) {J} (p : J ∈ pts L) {w} (h : subringInProof_5 R (ad L ℂ w)) : submoduleInProof_32 (F R) w := by
+theorem submoduleInProof_287 {L : LieLattice n} (s : submoduleInProof_25 R L) {J} (p : J ∈ periodPoints L) {w} (h : subringInProof_5 R (ad L ℂ w)) : submoduleInProof_32 (F R) w := by
   have e : ∀ w (t : Fin n × Fin n), ((of fun (t : Fin n × Fin n) i => (L.c i t.1 t.2 : ℂ)) *ᵥ w) t = ad L ℂ w t.1 t.2 := fun w t => by
     simp [mulVec, dotProduct, ad, Matrix.sum_apply, mul_comm]
   exact submoduleEqM l s.1 s.2.1 (fun x y q => injectiveLieAlgebra p (Matrix.ext fun i j => (e x (i, j)).symm.trans ((congrFun q _).trans (e y (i, j)))))

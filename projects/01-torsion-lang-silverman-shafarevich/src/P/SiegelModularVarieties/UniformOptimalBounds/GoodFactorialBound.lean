@@ -248,7 +248,7 @@ theorem schemeSettingTop (x : subgroupRingAut) (zp : SubgroupFormsCondition) (go
   rootInProof_14 x zp (good g M hM hd).maxIdentity (good g M hM hd).overSpec (e g M hM hd)
 
 theorem goodFactorialBound (x : subgroupRingAut) (hq : ∀ g M, 0 < M → ∀ T, T ∈ univFilter_2 g M ↔ GaloisOrbitLemmas.CardSubalgebraCondition T) (good : SubMembershipValuationCondition) (powBoundInProof_36 : ContainsSpecialLinearCondition_5) (evalMemMul : ValuationConditionSubringCondition_2)
-    (eqn : ValuationConditionSubringCondition) (ht : SubringValuationConditionCondition) (ofRealIdentity : ContainsSpecialLinearCondition_3) : GroundNumberFieldCondition := by
+    (eqn : ValuationConditionSubringCondition) (ht : SubringValuationConditionCondition) (ofRealIdentity : ContainsSpecialLinearCondition_3) : LeastSpecialLieHullBound := by
   intro g M hM hd Γ hΓ d τ hτ hdegImpl
   have valuationLtOne := good g M hM hd
   generalize hb : E 20 M = b at valuationLtOne
@@ -263,7 +263,7 @@ theorem goodFactorialBound (x : subgroupRingAut) (hq : ∀ g M, 0 < M → ∀ T,
   have leCiSupBddAboveRangeLe : FlipConditionCondition g (1 / N.polynomialIdentity g) (E (3 + (40 + 30)) b) := (powBoundInProof_36 g _ b factorialBoundIdentity valuationLtOne.subalgebraBound_2 (one_div_pos.2 residueEqZero)
     (by rw [one_div, inv_inv]; exact_mod_cast valuationLtOne.red.2.2)).mono (castLeRBound le_rfl)
   have k : 2 * E (3 + (40 + 30)) b + 3 ≤ ackermannBound M := by
-    refine le_trans (polynomialIdentity_2 factorialBoundIdentity (Le.add (Le.mul Le.ackBound (Le.subInProof_2 le_rfl)) Le.ackBound)) ?_
+    refine le_trans (polynomialIdentity_2 factorialBoundIdentity (Le.add (Le.mul Le.of_le_65536 (Le.subInProof_2 le_rfl)) Le.of_le_65536)) ?_
     rw [← hb, addIdentity_3]
     exact (ackBound_12 (lt_ack_right 5 M).le _).trans (ack_le_ack le_rfl (by norm_num))
   clear h e1 e2 hb

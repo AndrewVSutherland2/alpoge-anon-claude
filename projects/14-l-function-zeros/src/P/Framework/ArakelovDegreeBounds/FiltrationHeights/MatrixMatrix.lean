@@ -31,7 +31,7 @@ theorem submoduleSystemEqSub_3 {ι κ J : Type} [Fintype ι] [Fintype κ] [Finty
       (matrixInProof_76 K fun i : ι => (i, j)).transpose = t j :=
     fun j => Matrix.ext fun r i => by simp [Matrix.mul_apply, matrixInProof_76]
   refine le_antisymm (SubmoduleSystem.Sub.comapIff.2 ?_) (iSup_le fun j => ?_)
-  · rw [productSubmodulesEqUniv]
+  · rw [pi_eq_inf_comap_columns]
     refine univLeB _ _ (matrixEqOne_32 K ι J) fun j => SubmoduleSystem.Sub.comapIff.1 ?_
     rw [SubmoduleSystem.Sub.hIdentity, h]
     exact le_iSup_of_le j le_rfl

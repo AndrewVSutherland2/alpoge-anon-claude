@@ -13,14 +13,14 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem topInProof_15 {K : Type} [Field K] (W : GaussianGeometry K) (B : FamElimInrDepNilData) : L2Filtration.IsOpposite (B.top W) (B.existsCharZeroIsAlgClosed W) := by
-  show B.top W ⊞₂ B.existsCharZeroIsAlgClosed W = 0
+theorem topInProof_15 {K : Type} [Field K] (W : GaussianGeometry K) (B : RenamedBlock) : L2Filtration.IsOpposite (B.top W) (B.smulNegCoordinateFiltration W) := by
+  show B.top W ⊞₂ B.smulNegCoordinateFiltration W = 0
   rw [boxMidIdentityEq]
   exact LevelLift.topEqZero B
 
-theorem topInProof_24 {K : Type} [Field K] (W : GaussianGeometry K) (B : FamElimInrDepNilData) {y y' : W.M.F}
-    (hy : L2Filtration.PairingsCancelOnSteps (B.top W) (B.existsCharZeroIsAlgClosed W) y) (hy' : L2Filtration.PairingsCancelOnSteps (B.top W) (B.existsCharZeroIsAlgClosed W) y') :
-    L2Filtration.PairingsCancelOnSteps (B.top W) (B.existsCharZeroIsAlgClosed W) (y ⊞₂ y') :=
+theorem topInProof_24 {K : Type} [Field K] (W : GaussianGeometry K) (B : RenamedBlock) {y y' : W.M.F}
+    (hy : L2Filtration.PairingsCancelOnSteps (B.top W) (B.smulNegCoordinateFiltration W) y) (hy' : L2Filtration.PairingsCancelOnSteps (B.top W) (B.smulNegCoordinateFiltration W) y') :
+    L2Filtration.PairingsCancelOnSteps (B.top W) (B.smulNegCoordinateFiltration W) (y ⊞₂ y') :=
   (topInProof_15 W B).stepInProof hy hy'
 
 end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition

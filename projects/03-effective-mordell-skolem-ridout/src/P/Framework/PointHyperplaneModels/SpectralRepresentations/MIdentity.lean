@@ -93,15 +93,15 @@ theorem mIdentity_3 {m m' : Measure ℝ} [IsFiniteMeasure m] [IsFiniteMeasure m'
       ∫ μ, 2 * ((p + 1) * l / 2 - μ * (p : ℝ) ^ ⌈Real.logb p (l / μ)⌉) ^ 2 ∂m') : m = m' := by
   have hp : (1 : ℝ) < p := Nat.one_lt_cast.2 (Fact.out : p.Prime).one_lt
   have hp₀ : (0 : ℝ) < p := zero_lt_one.trans hp
-  have differentiableOnEqExp : Measurable (Real.logb p) := Real.measurable_log.div_const _
-  have key := integralIdentity_45 (continuousInProof_78 (p := p)) periodicInProof_4 differentiableOnEqExp m m' hm fun u => by
+  have argumentInProof_397 : Measurable (Real.logb p) := Real.measurable_log.div_const _
+  have key := integralIdentity_45 (continuousInProof_78 (p := p)) periodicInProof_4 argumentInProof_397 m m' hm fun u => by
     have pos : 0 < (p : ℝ) ^ u := Real.rpow_pos_of_pos hp₀ u
     have := le (NNReal.mk _ pos.le) pos
     rw [NNReal.coe_mk, logbIdentity_3 h pos, logbIdentity_3 h' pos, Real.logb_rpow hp₀ hp.ne'] at this
     exact le_of_mul_le_mul_left this (by positivity)
   refine constCountableGe h h' fun l hl => ?_
   have hl' : (0 : ℝ) < l := hl
-  simp only [BoundedWeight.measureLogbPrime, BoundedWeight.const, BoundedWeight.logbPrime_2, hl'.ne', ite_false]
+  simp only [BoundedWeight.roundingDeviationSq, BoundedWeight.const, BoundedWeight.roundUpToScaledPow, hl'.ne', ite_false]
   rw [logbIdentity_3 h hl', logbIdentity_3 h' hl', key]
 
 end ArithmeticProofFramework.ResidueGeometry

@@ -110,10 +110,10 @@ private lemma valuationLeOne_82 {P G : ℚ[X]} {e M e' H' N : ℕ} (hP0 : P ≠ 
         (n : 𝓞 F) ∉ v.asIdeal → v.valuation F x ≤ 1 → v.valuation F (aeval x Q) ≤ 1 := by
   obtain ⟨f, hf, hfM⟩ := castRingHomEqNatDegree hP
   obtain ⟨g, hg, -⟩ := castRingHomEqNatDegree (hG.pow N)
-  have rEqZero : f ≠ 0 := by rintro rfl; exact hP0 (by rw [← hf, Polynomial.map_zero])
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; exact hP0 (by rw [← hf, Polynomial.map_zero])
   have hcnImpl : ((f.content.natAbs : ℕ) : ℤ) = f.content :=
     Int.natAbs_of_nonneg (Int.nonneg_of_normalize_eq_self normalize_content)
-  have hn0Impl : 0 < f.content.natAbs := Int.natAbs_pos.2 (mt content_eq_zero_iff.1 rEqZero)
+  have hn0Impl : 0 < f.content.natAbs := Int.natAbs_pos.2 (mt content_eq_zero_iff.1 argumentInProof_438)
   have hfnImpl : P = C ((f.content.natAbs : ℕ) : ℚ) * f.primPart.map (Int.castRingHom ℚ) := by
     rw [← hf]
     conv_lhs => rw [eq_C_content_mul_primPart f]
@@ -124,7 +124,7 @@ private lemma valuationLeOne_82 {P G : ℚ[X]} {e M e' H' N : ℕ} (hP0 : P ≠ 
     exact (Dvd.intro_left _ hfnImpl.symm).trans hPG
   obtain ⟨Q₁, hQ₁⟩ := (IsPrimitive.Int.dvd_iff_map_cast_dvd_map_cast _ _ f.isPrimitive_primPart).2 hdvd
   refine ⟨f.content.natAbs, C ((f.content.natAbs : ℚ)⁻¹) * Q₁.map (Int.castRingHom ℚ), hn0Impl, ?_, ?_, ?_⟩
-  · have hlc : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 rEqZero
+  · have hlc : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 argumentInProof_438
     have h1 : f.content.natAbs ∣ f.leadingCoeff.natAbs := Int.natAbs_dvd_natAbs.2 (content_dvd_coeff _)
     have h2 := Nat.le_of_dvd (Int.natAbs_pos.2 hlc) h1
     have h3 : (f.leadingCoeff.natAbs : ℤ) ≤ M := by
@@ -175,7 +175,7 @@ theorem expSym_23 {p g G : ℚ[X]} {e H : ℕ} (hp1 : 1 ≤ p.natDegree)
   have he0 : (0 : ℝ) ≤ e := Nat.cast_nonneg _
   have hR0Impl : 0 ≤ e * (corollariesInProof_54 e H : ℝ) ∧ 0 ≤ e * (corollariesInProof_54 e (e * H) : ℝ) :=
     ⟨mul_nonneg he0 hCastNonnegIdentity_12, mul_nonneg he0 (Nat.cast_nonneg _)⟩
-  have differentiableOnEqExp : log 2 < 1 ∧ log (n : ℝ) ≤ M := ⟨by linarith [Real.log_two_lt_d9], by
+  have argumentInProof_397 : log 2 < 1 ∧ log (n : ℝ) ≤ M := ⟨by linarith [Real.log_two_lt_d9], by
     linarith [Real.log_le_sub_one_of_pos (x := (n : ℝ)) (by exact_mod_cast hn0Impl),
       (by exact_mod_cast hNLeAdd : (n : ℝ) ≤ M)]⟩
   have hnp : ∀ (F : Type) [Field F] [NumberField F] (x : F) (v : HeightOneSpectrum (𝓞 F)),
@@ -196,7 +196,7 @@ theorem expSym_23 {p g G : ℚ[X]} {e H : ℕ} (hp1 : 1 ≤ p.natDegree)
     push_cast at h
     rw [mvPowerSeriesSlice]; field_simp; linarith
   have mulBoundInProof_34 : a ≤ e := by linarith [div_pos hε0 hm0]
-  intro x hEvalNeZero
+  intro x argumentInProof_412
   have htx := valueNonneg_2 x
   have htc := valueNonneg_40 G x
   rw [hK]
@@ -207,13 +207,13 @@ theorem expSym_23 {p g G : ℚ[X]} {e H : ℕ} (hp1 : 1 ≤ p.natDegree)
     linarith
   rw [hdegImpl]
   by_cases ha : 0 ≤ a
-  · have hgx : aeval (aeval x p) g ≠ 0 := by rw [← aeval_comp, hDerivativeIdentity_2, map_mul]; exact mul_ne_zero hx hEvalNeZero
+  · have hgx : aeval (aeval x p) g ≠ 0 := by rw [← aeval_comp, hDerivativeIdentity_2, map_mul]; exact mul_ne_zero hx argumentInProof_412
     have h1 : a * ht (aeval x p) ≤ heightOneSpectrumValuation    g (aeval x p) + (B + expSym) := hLogBound_36 (aeval x p) hgx
     have h2 := hc x
     simp only [map_one, div_one, natDegree_one, Nat.max_zero] at h2
     have h3 : (p.natDegree : ℝ) * ht x - corollariesInProof_54 e H ≤ ht (aeval x p) := by
       linarith [(abs_le.mp h2).1]
-    have h4 := aevalLeLog hn0Impl.ne' hQ hnp     hNLeQ x hEvalNeZero
+    have h4 := aevalLeLog hn0Impl.ne' hQ hnp     hNLeQ x argumentInProof_412
     have h5 : a * (p.natDegree * ht x - corollariesInProof_54 e H) ≤ a * ht (aeval x p) :=
       mul_le_mul_of_nonneg_left h3 ha
     have h6Impl : a * (corollariesInProof_54 e H : ℝ)      ≤ e * corollariesInProof_54 e H :=

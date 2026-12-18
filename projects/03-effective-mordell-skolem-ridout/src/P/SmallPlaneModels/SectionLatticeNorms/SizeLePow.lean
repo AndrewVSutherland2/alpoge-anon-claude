@@ -40,18 +40,18 @@ private theorem logGt_16 {m n : ℕ} {F K : Type} [Field F] [NumberField F] [Fie
       Finset.sum_smul]
     exact Finset.sum_comm
 
-private theorem logLePow_108 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b m n : ℕ} (hm : m ≤ G^[i] b) (hn : n ≤ G^[i] b) :
+private theorem logLePow_108 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b m n : ℕ} (hm : m ≤ G^[i] b) (hn : n ≤ G^[i] b) :
     Real.log ((n : ℝ) ^ m) + (n : ℝ) ^ m * (m + 1) ≤ (G^[i + 5] b : ℕ) := by
-  have h1 : n ^ m ≤ G^[i + 2] b := hG.up (hG.derivIdealSheafIterate_pow_le hn hm) (by omega)
+  have h1 : n ^ m ≤ G^[i + 2] b := hG.up (hG.pow_le_iterate_succ hn hm) (by omega)
   have h2 : m + 2 ≤ G^[i + 2] b := hG.succLeCastSucc (hG.succLeCastSucc hm)
-  have h3 : n ^ m * (m + 2) ≤ G^[i + 5] b := hG.up (hG.mulLeMax h1 h2) (by omega)
+  have h3 : n ^ m * (m + 2) ≤ G^[i + 5] b := hG.up (hG.mul_le_iterate_succ h1 h2) (by omega)
   have h4 : ((n ^ m * (m + 2) : ℕ) : ℝ) ≤ (G^[i + 5] b : ℕ) := by exact_mod_cast h3
   have hpos : (0 : ℝ) ≤ (n : ℝ) ^ m := by positivity
-  have differentiableOnEqExp : Real.log ((n : ℝ) ^ m) ≤ (n : ℝ) ^ m := Real.log_le_self hpos
+  have argumentInProof_397 : Real.log ((n : ℝ) ^ m) ≤ (n : ℝ) ^ m := Real.log_le_self hpos
   push_cast at h4
   nlinarith
 
-theorem AbelianVarietyCondition.sizeLePow_5 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b m n : ℕ} {F K : Type} [Field F] [NumberField F] [Field K]
+theorem AbelianVarietyCondition.sizeLePow_5 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b m n : ℕ} {F K : Type} [Field F] [NumberField F] [Field K]
     [Algebra F K] {α : Type} {f : Fin n → K} {P : α → Fin n → F} {B : ℝ} (h : AbelianVarietyCondition F m f B) (hm : m ≤ G^[i] b)
     (hn : n ≤ G^[i] b) (hB : 0 ≤ B) (hP : ∀ j a, ht (P j a) ≤ B) :
     AbelianVarietyCondition F m (fun j => ∑ a, P j a • f a) ((G^[i + 5] b : ℕ) * (B + 1)) :=

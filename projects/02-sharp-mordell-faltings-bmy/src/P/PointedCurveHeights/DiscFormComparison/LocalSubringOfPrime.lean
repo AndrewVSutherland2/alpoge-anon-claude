@@ -347,11 +347,11 @@ theorem localSubringOfPrime : NumberFieldFinitePlaceCondition_26 := by
     · intro hfVImpl n
       by_contra hn'
       have hn : 1 < w (f.coeff n) := lt_of_not_ge hn'
-      have rEqZero : f ≠ 0 := by
+      have argumentInProof_438 : f ≠ 0 := by
         rintro rfl
         simp at hn
         linarith
-      obtain ⟨c, hc0, hh, hh1Impl, hc⟩ := hnorm f hfB rEqZero
+      obtain ⟨c, hc0, hh, hh1Impl, hc⟩ := hnorm f hfB argumentInProof_438
       have hwc := hc ⟨n, hn⟩
       have hC : LowStepFtopData {a | w a ≤ 1} (HahnSeries.C c : E⸨X⸩) := fun k ↦ by
         show w ((HahnSeries.C c : E⸨X⸩).coeff k) ≤ 1
@@ -374,9 +374,9 @@ theorem localSubringOfPrime : NumberFieldFinitePlaceCondition_26 := by
       apply hloc.map_nonunit
       refine ⟨⟨⟨f⁻¹, hle hxA⟩, ⟨f, hfVImpl⟩, ?_, ?_⟩, rfl⟩
       · ext
-        simp [inv_mul_cancel₀ rEqZero]
+        simp [inv_mul_cancel₀ argumentInProof_438]
       · ext
-        simp [mul_inv_cancel₀ rEqZero]
+        simp [mul_inv_cancel₀ argumentInProof_438]
     · intro hf
       exact hle (hball f hf)
   · rintro f hi ⟨c, hc, hc0, hcf⟩
@@ -384,7 +384,7 @@ theorem localSubringOfPrime : NumberFieldFinitePlaceCondition_26 := by
   · rintro f ⟨c, hc⟩
     exact ⟨c, fun n ↦ (laurentSeriesLeCoeff w f n).trans (hc (n + 1))⟩
   · intro u hu
-    have differentiableOnEqExp : ∀ a ∈ subalgebraInProof_192 w, a ≠ 0 →
+    have argumentInProof_397 : ∀ a ∈ subalgebraInProof_192 w, a ≠ 0 →
         LaurentSeries.derivative E a / a ∈ A.toSubring := by
       intro a ha ha0
       obtain ⟨c, hc0, hh, hh1Impl, -⟩ := hnorm a ha ha0
@@ -416,6 +416,6 @@ theorem localSubringOfPrime : NumberFieldFinitePlaceCondition_26 := by
       field_simp
       ring
     rw [key]
-    exact hle (A.toSubring.sub_mem (differentiableOnEqExp a ha ha0) (differentiableOnEqExp b hb hb0Impl))
+    exact hle (A.toSubring.sub_mem (argumentInProof_397 a ha ha0) (argumentInProof_397 b hb hb0Impl))
 
 end Arithmetic.MilnorWood.DiscFormComparison

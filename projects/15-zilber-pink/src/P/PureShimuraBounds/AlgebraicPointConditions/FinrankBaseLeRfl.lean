@@ -9,7 +9,7 @@ open PureShimura PureShimura.L PureShimura.Dt Matrix Module IntermediateField
 open SiegelModularVarieties (IdealIndRenameBindData)
 open AdelicGaloisAction.CountGeneralPositionCondition (mulDivMulLeftMulNeZeroIffLeftEq)
 
-theorem polynomialIdentityEqRes {D : Dt} {P s : memPts D.n} {c : ℝ} {y} (a : ArithmeticActionCondition_2 D.L D.y₀ s) (h : D.KillingFormToSubmoduleCondition P c y) : D.KillingFormToSubmoduleCondition (s * P) c (arithmeticAction s y) := by
+theorem polynomialIdentityEqRes {D : Dt} {P s : memPts D.n} {c : ℝ} {y} (a : IsAut D.L D.y₀ s) (h : D.KillingFormToSubmoduleCondition P c y) : D.KillingFormToSubmoduleCondition (s * P) c (arithmeticAction s y) := by
   have e : (idealIdentity ℝ s)ᵀ * D.summableGtExp (arithmeticAction s y) * idealIdentity ℝ s = D.summableGtExp y := by
     have : ad D.L ℝ (arithmeticAction s y) * idealIdentity ℝ s = idealIdentity ℝ s * ad D.L ℝ y := (idealIdentityIdentity_3 a y).symm
     rw [summableGtExp, summableGtExp, mul_neg, neg_mul, ← mul_assoc, mul_assoc _ _ (idealIdentity ℝ s), add_mul, smul_mul_assoc, sq, mul_assoc (ad _ _ _), this,

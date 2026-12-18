@@ -21,12 +21,12 @@ lemma integralBoundEqMatrix_2 (r : Real D U ρ y τ) : ∀ a ∈ integralBound U
       change matrixInProof_30 ρ ℂ (ad D.L ℂ _ *ᵥ _) = matrixInProof_30 ρ ℂ _ * matrixInProof_30 ρ ℂ _ - matrixInProof_30 ρ ℂ _ * matrixInProof_30 ρ ℂ _
       rw [comapIdentityIdentity_33, comapIdentityEqCastHom, comapIdentityEqCastHom, comapIdentityEqCastHom, matrixEqCast, matrixEqCast, matrixEqCast, (r.2.2.2.1 u p).2 v q]
       exact (map_sub (Rat.castHom ℂ).mapMatrix _ _).trans (by rw [map_mul, map_mul]; rfl))) a p b q)
-lemma mulLeCast (R : Type) [CommRing R] : isKillingDistinct D.L R = (Int.castRingHom R).mapMatrix (isKillingDistinct D.L ℤ) := Matrix.ext fun _ _ => rfl
-lemma supportIdentity {u : MatrixMvPolynomialCondition D.n ℚ} (h : ∀ x ∈ V, u ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0) : ∀ z ∈ integralBound V, comapIdentity (isAdicCompleteIdeal u) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ z = 0 := fun _ m =>
-  (toBilin'_apply' _ _ _).symm.trans (integralBoundLeLinearMap (W := LinearMap.ker (toBilin' (isKillingDistinct D.L ℂ) (comapIdentity (isAdicCompleteIdeal u)))) (fun x p =>
+lemma mulLeCast (R : Type) [CommRing R] : killingMatrix D.L R = (Int.castRingHom R).mapMatrix (killingMatrix D.L ℤ) := Matrix.ext fun _ _ => rfl
+lemma supportIdentity {u : MatrixMvPolynomialCondition D.n ℚ} (h : ∀ x ∈ V, u ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0) : ∀ z ∈ integralBound V, comapIdentity (isAdicCompleteIdeal u) ⬝ᵥ killingMatrix D.L ℂ *ᵥ z = 0 := fun _ m =>
+  (toBilin'_apply' _ _ _).symm.trans (integralBoundLeLinearMap (W := LinearMap.ker (toBilin' (killingMatrix D.L ℂ) (comapIdentity (isAdicCompleteIdeal u)))) (fun x p =>
     (toBilin'_apply' _ _ _).trans (by
       simpa [mulLeCast ℚ, mulLeCast ℂ, mulVec, dotProduct, comapIdentity, isAdicCompleteIdeal] using congrArg (Rat.cast : ℚ → ℂ) (h x p))) m)
-lemma detIdentity_3 (x : MatrixMvPolynomialCondition D.n ℂ) : ((isKillingDistinct D.L ℤ).det : ℂ) • x = (Int.castRingHom ℂ).mapMatrix (isKillingDistinct D.L ℤ).adjugate *ᵥ isKillingDistinct D.L ℂ *ᵥ x := by
+lemma detIdentity_3 (x : MatrixMvPolynomialCondition D.n ℂ) : ((killingMatrix D.L ℤ).det : ℂ) • x = (Int.castRingHom ℂ).mapMatrix (killingMatrix D.L ℤ).adjugate *ᵥ killingMatrix D.L ℂ *ᵥ x := by
   rw [mulVec_mulVec, mulLeCast ℂ, ← map_mul, adjugate_mul, map_zsmul, map_one, smul_mulVec, one_mulVec, Int.cast_smul_eq_zsmul]
 lemma qEqZ (q : ℚ) (h : ∀ (l : ℕ) (_ : Fact l.Prime), ‖(q : ℚ_[l])‖ ≤ 1) : ∃ z : ℤ, q = z :=
   ⟨q.num, (Rat.coe_int_num_of_den_eq_one (Nat.eq_one_iff_not_exists_prime_dvd.2 fun l p c => by
@@ -37,18 +37,18 @@ lemma natDegreeBound {t β : ℕ} {z : ℂ} (h : t ∣ β) (m : t * z ∈ O) : �
   obtain ⟨c, rfl⟩ := h
   rw [Nat.cast_mul, mul_right_comm]
   exact mul_mem m (natCast_mem O c)
-lemma submonoidDet {N : ℕ} (h : D.MatrixSubmoduleCondition V N) : submonoidInProof_5 D.L O ((isKillingDistinct D.L ℤ).det.natAbs * N : ℕ) (integralBound V) := fun x m o i => by
-  have k : ∀ j, N * (isKillingDistinct D.L ℂ *ᵥ x) j ∈ O := fun j => by
+lemma submonoidDet {N : ℕ} (h : D.MatrixSubmoduleCondition V N) : submonoidInProof_5 D.L O ((killingMatrix D.L ℤ).det.natAbs * N : ℕ) (integralBound V) := fun x m o i => by
+  have k : ∀ j, N * (killingMatrix D.L ℂ *ᵥ x) j ∈ O := fun j => by
     obtain ⟨b, b1Impl, b2Impl⟩ := h.2 (Pi.single j 1)
     have := supportIdentity b2Impl x m
     rw [show comapIdentity (isAdicCompleteIdeal ((N : ℚ) • zeroLocusGt (Pi.single j 1) - zeroLocusGt b)) = Pi.single j (N : ℂ) - isIntegrallyClosedMvPolynomial ℂ b from funext fun i => by
       by_cases e : i = j <;> simp [comapIdentity, isAdicCompleteIdeal, zeroLocusGt, isIntegrallyClosedMvPolynomial, e], sub_dotProduct, single_dotProduct, sub_eq_zero, traceIdentityTraceMulCommEq] at this
     exact this ▸ o _ (wMembership_6.1 le_rfl b b1Impl) fun i => intCast_mem O _
-  have e : N * ((isKillingDistinct D.L ℤ).det * x i) ∈ O := by
-    rw [show (isKillingDistinct D.L ℤ).det * x i = _ from congrFun (detIdentity_3 x) i, mulVec, dotProduct, Finset.mul_sum]
+  have e : N * ((killingMatrix D.L ℤ).det * x i) ∈ O := by
+    rw [show (killingMatrix D.L ℤ).det * x i = _ from congrFun (detIdentity_3 x) i, mulVec, dotProduct, Finset.mul_sum]
     exact sum_mem fun j _ => by rw [mul_left_comm]; exact mul_mem (intCast_mem O _) (k j)
   rw [Pi.smul_apply, smul_eq_mul, Nat.cast_mul, mul_assoc, mul_left_comm, Nat.cast_natAbs]
-  rcases abs_choice (isKillingDistinct D.L ℤ).det with c | c <;> rw [c]
+  rcases abs_choice (killingMatrix D.L ℤ).det with c | c <;> rw [c]
   exacts [e, by rw [Int.cast_neg, neg_mul, mul_neg]; exact neg_mem e]
 lemma evalIdentity_3 {t : ℕ} (h : SiegelModularVarieties.MatrixSubmoduleCondition (ρ '' U) t) {x} (m : x ∈ integralBound U) (o : ∀ a ∈ integralBound U, DiagonalMvPolynomialCondition O (matrixInProof_30 ρ ℂ a) → (matrixInProof_30 ρ ℂ x * matrixInProof_30 ρ ℂ a).trace ∈ O)
     (i j : idealMvPowerSeries_2 g) : t * matrixInProof_30 ρ ℂ x i j ∈ O := by
@@ -72,7 +72,7 @@ lemma detLog (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : Siege
     (lc : ∀ β U (d : Loc D.L (idealMvPowerSeries_2 g) c₀ P.O β U), d.SubmoduleSpanCondition → submonoidInProof_5 D.L P.O ((c.factorial * β) ^ c) U)
     (supportEqUpdate : SubringIntSubmoduleIsKillingData D.L c₀ (integralBound (zzImpl y)) (integralBound V) (integralBound U) (ssImpl C k y P)) {e} (tor : DimFinrankCondition D.L P.O t (integralBound (zzImpl y)) (ssImpl C k y P) e) (totalDegreeIffEval : D.MatrixSubmoduleCondition V N)
     (B : ℕ) : ∃ (H : Subgroup (matrixInProof_61 k')) (k₁ : snocLast), H.index ≠ 0 ∧ H.index ≤ g + g + 1 ∧ FixingSubgroupLe H k₁ ∧ ∀ k₂ b (β : ℕ), k' ≤ k₂ → FixingSubgroupLe H k₂ →
-      b ≤ B → submoduleAddSubmonoid U ρ τ k₂ b → t ∣ β → b ∣ β → m ∣ β → (isKillingDistinct D.L ℤ).det.natAbs * N ∣ β → submonoidInProof_5 D.L P.O ((c.factorial * β) ^ c) (integralBound U) := by
+      b ≤ B → submoduleAddSubmonoid U ρ τ k₂ b → t ∣ β → b ∣ β → m ∣ β → (killingMatrix D.L ℤ).det.natAbs * N ∣ β → submonoidInProof_5 D.L P.O ((c.factorial * β) ^ c) (integralBound U) := by
   classical
   obtain ⟨a, b, h⟩ := hom (l := l) l1 l2Impl i le fun σ s => (avImpl σ s).elim fun _ h => h.imp fun _ h => ⟨h.2.1, h.2.2.1⟩
   obtain ⟨Φ, p1, p2⟩ : ∃ Φ : matrixInProof_61 k' →* GL (Fin D.n) ℂ × GL (idealMvPowerSeries_2 g) ℂ, (∀ σ, (Φ σ).1.1 = (a σ).map (padicAlgCl_2 P)) ∧ ∀ σ, (Φ σ).2.1 = (b σ).map (padicAlgCl_2 P) :=
@@ -118,7 +118,7 @@ lemma addGtCard {N M : ℕ} (h : D.MatrixSubmoduleCondition U N) (M0 : 0 < M) (u
   obtain ⟨b, b1Impl, b2Impl⟩ := h.2 a
   have inlInr_2 : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.2 h.1.ne'
   have m := U.smul_mem (N : ℚ)⁻¹ b1Impl
-  have o : ∀ x ∈ U, (zeroLocusGt a - (N : ℚ)⁻¹ • zeroLocusGt b) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0 := fun x p => by
+  have o : ∀ x ∈ U, (zeroLocusGt a - (N : ℚ)⁻¹ • zeroLocusGt b) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0 := fun x p => by
     rw [← inv_smul_smul₀ inlInr_2 (zeroLocusGt a), ← smul_sub, smul_dotProduct, b2Impl x p, smul_zero]
   choose z hz using fun i => qEqZ (((M : ℚ) • (N : ℚ)⁻¹ • zeroLocusGt b) i) fun l hl => by
     by_cases c : l ∣ N
@@ -181,7 +181,7 @@ theorem evalIdentityGen (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2I
   choose cS sp using sp
   choose algebraMapInProof lc using fun g => lc D.n D.L (idealMvPowerSeries_2 g) c₀ ⟨_, D.mem⟩
   obtain ⟨E, hE⟩ := Finite.exists_le fun p : Σ g : Fin (matrixInProof_11 + 1), Fin (isAdicCompleteIdeal_2 g + 1) => ((algebraMapInProof p.2).factorial + (gam_2 + gam_2 + (1 + isAdicCompleteIdeal_2 p.1 +
-    (cF + 2) * isAdicCompleteIdeal_2 p.1 + (p.2 + p.2 + 1) + 2) * cS p.2 + (isAdicCompleteIdeal_2 p.1).factorial + ((isKillingDistinct D.L ℤ).det.natAbs + subalgebraMatrixOfReal))) * algebraMapInProof p.2
+    (cF + 2) * isAdicCompleteIdeal_2 p.1 + (p.2 + p.2 + 1) + 2) * cS p.2 + (isAdicCompleteIdeal_2 p.1).factorial + ((killingMatrix D.L ℤ).det.natAbs + subalgebraMatrixOfReal))) * algebraMapInProof p.2
   refine ⟨E * 2 + (4 ^ E + 1) ^ (4 ^ E + 1), fun y hy k η i h U V d => ?_⟩
   have ex := (addBound_3 D U y d.2.1.1).1
   have totalDegreeIffEval := Nat.find_spec ex
@@ -205,7 +205,7 @@ theorem evalIdentityGen (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2I
   have lm : V ⊔ U ≤ D.subDep y := d.2.2.1.trans_le (le_sup_right.trans s1.ge)
   have key : ∀ l : N.primeFactors, ∃ (H : Subgroup (matrixInProof_61 k')) (k₁ : snocLast), H.index ≠ 0 ∧ H.index ≤ g + g + 1 ∧ FixingSubgroupLe H k₁ ∧
       ∃ (_ : Fact l.1.Prime) (P : valuationSubringInProof l), ∀ k₂ b, k' ≤ k₂ → FixingSubgroupLe H k₂ → b ≤ (Module.finrank ℚ k' * (g + g + 1) ^ N.primeFactors.card + 2) ^ cS g →
-        submoduleAddSubmonoid U ρ τ k₂ b → submonoidInProof_5 D.L P.O (((algebraMapInProof g).factorial * (t * t' * b * (isAdicCompleteIdeal_2 g₀).factorial * ((isKillingDistinct D.L ℤ).det.natAbs * N') : ℕ)) ^ algebraMapInProof g)
+        submoduleAddSubmonoid U ρ τ k₂ b → submonoidInProof_5 D.L P.O (((algebraMapInProof g).factorial * (t * t' * b * (isAdicCompleteIdeal_2 g₀).factorial * ((killingMatrix D.L ℤ).det.natAbs * N') : ℕ)) ^ algebraMapInProof g)
           (integralBound U) := fun l => by
     have := Fact.mk (Nat.prime_of_mem_primeFactors l.2)
     obtain ⟨P⟩ := (pl l).1
@@ -229,7 +229,7 @@ theorem evalIdentityGen (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2I
   obtain ⟨b, b1Impl, b2Impl⟩ := sp g k₂ τ _ (pMemIdeal _ le' addBound_2.1) (valuationPrimes_2 l1 u.re) (singleLeSumMemUniv addBound_3 u ((dimInProof_2 D U y).2 d.2.1).2.1 (le_sup_right.trans lm))
   replace b1Impl := b1Impl.trans (Nat.pow_le_pow_left (Nat.add_le_add_right kLeFinrank 2) _)
   have b0Impl := b2Impl.1.1
-  have d0 := (Int.natAbs_pos (a := (isKillingDistinct D.L ℤ).det)).2 fun z => detNeZero (R := ℚ) D.mem (by rw [mulLeCast ℚ, ← RingHom.map_det, z, map_zero])
+  have d0 := (Int.natAbs_pos (a := (killingMatrix D.L ℤ).det)).2 fun z => detNeZero (R := ℚ) D.mem (by rw [mulLeCast ℚ, ← RingHom.map_det, z, map_zero])
   have n0 := n1.1
   have o : (1 : ℝ) ≤ 2 ^ N.primeFactors.card := one_le_pow₀ one_le_two
   have idealQuotient := le_mul_of_one_le_right (zero_le_two.trans logLeSubmodule) o

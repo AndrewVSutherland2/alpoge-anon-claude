@@ -65,11 +65,11 @@ theorem addLtLog {d : ℕ} (hd : 1 ≤ d) {D κ c : ℝ} (hD : 1 ≤ D) (hκ₁ 
       rw [circleMapInProof_6, ← rpow_natCast, ← rpow_mul (by positivity)]; norm_num
     have toIntegerInProof : ((p : ℝ) ^ (1 / 24 : ℝ)) ^ 3 = q := by
       rw [circleMapInProof_6, ← rpow_natCast, ← rpow_mul (by positivity)]; norm_num
-    have differentiableOnEqExp : log p ≤ (p : ℝ) ^ (1 / 24 : ℝ) / (1 / 24) :=
+    have argumentInProof_397 : log p ≤ (p : ℝ) ^ (1 / 24 : ℝ) / (1 / 24) :=
       log_le_rpow_div (by positivity) (by norm_num)
     have hLogIdentity_5 : log p ^ 3 ≤ 24 ^ 3 * q := by
       calc log p ^ 3 ≤ ((p : ℝ) ^ (1 / 24 : ℝ) / (1 / 24)) ^ 3 :=
-            pow_le_pow_left₀ (log_nonneg hp1) differentiableOnEqExp 3
+            pow_le_pow_left₀ (log_nonneg hp1) argumentInProof_397 3
         _ = 24 ^ 3 * q := by rw [div_pow, toIntegerInProof]; ring
     have hMulEqLtOfLtOfLe_2 : 10 ^ 50 ≤ η * q := by
       calc (10 : ℝ) ^ 50 ≤ 10 ^ 50 * (1 / η) := by linarith

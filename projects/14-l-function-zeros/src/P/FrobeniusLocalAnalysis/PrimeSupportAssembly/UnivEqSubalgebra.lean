@@ -21,7 +21,7 @@ theorem univEqSubalgebra (R : SubalgebraGamPrimitiveElementData subalgebraInProo
   have hx0 : 0 < subalgebraInProof.x := by linarith
   have hη : 0 < subalgebraInProof.η := lt_of_lt_of_le (Real.rpow_pos_of_pos hx0 _) subalgebraInProof.hPowBound_8
   have hLogHeightEqBy : subalgebraInProof.x ^ (-6 : ℝ) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hx (by norm_num)
-  have rEqZero : 0 < R.valuationBound_2 := by
+  have argumentInProof_438 : 0 < R.valuationBound_2 := by
     unfold SubalgebraGamPrimitiveElementData.valuationBound_2
     exact div_pos hη (by exact_mod_cast R.hValuePos_9)
   have hf1 : R.valuationBound_2 ≤ 1 / 10 := by
@@ -46,6 +46,6 @@ theorem univEqSubalgebra (R : SubalgebraGamPrimitiveElementData subalgebraInProo
       (by simp)]
     simp only [SubalgebraGamPrimitiveElementData.subalgebraInProof_18, SubalgebraGamPrimitiveElementData.S, ↓reduceIte]
     rw [Fin.sum_univ_eq_sum_range (fun i => logInProof_36 R.valuationBound_2 R.shiftLastCoord subalgebraInProof.sc.n (subalgebraInProof.repEqZero b) i τ u) R.evalIdentity_12]
-    exact rangeIdentity_88 rEqZero hf1 hL τ u
+    exact rangeIdentity_88 argumentInProof_438 hf1 hL τ u
 
 end ArtinLSeries.RpowPosOfPosNEqTheory

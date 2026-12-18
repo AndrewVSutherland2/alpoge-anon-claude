@@ -138,8 +138,8 @@ theorem lift (valuationLtOne : ContainsSpecialLinearCardCondition_3) (hR : IsLar
         refine (submoduleExpSym t1).2 P ⟨⟨p1.mono (SiegelOptimalBounds.polynomialIdentity_2 hR (quotientCarrier.add quotientCarrier).mono) ?_, _, p2⟩, ?_⟩
         · refine (Nat.cast_le.2 (le_trans (SiegelOptimalBounds.polynomialIdentity_2 (k := 2) hR (Le.mono (j := 5) ?_))
             Nat.lt_two_pow_self.le)).trans_eq (by push_cast; rfl)
-          exact Le.mul (Le.add (Le.subInProof_2 le_rfl) Le.ackBound) (Le.mul (Le.pow (quotientCarrier.add Le.ackBound) (Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 2 c1)))
-            (Le.pow Le.ackBound (Le.subInProof_2 le_rfl)))
+          exact Le.mul (Le.add (Le.subInProof_2 le_rfl) Le.of_le_65536) (Le.mul (Le.pow (quotientCarrier.add Le.of_le_65536) (Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 2 c1)))
+            (Le.pow Le.of_le_65536 (Le.subInProof_2 le_rfl)))
         · rw [← aevalIff_31 _ p2 (invNeZeroDivEqInvMul s.ne.2), p3Impl _ _ (div_self s.ne.2)]
           exact b⟩
   obtain ⟨ξ, T, T', z, genIdentity, a1, a4Impl, ackBound_2, -, ackBound_5, -⟩ := s.gen hI (fun i => .inl (.inl i)) .inr (fun i => .inl (.inr i))
@@ -203,7 +203,7 @@ theorem mvPolynomialEqAeval (G₀ : DomIntegralIdentityFinFaceData) (k₀ : Conj
     obtain ⟨i, hi⟩ := Function.ne_iff.1 (S.model.ne _ hp.1)
     obtain ⟨i', hi'⟩ := Function.ne_iff.1 ((S' j).model.ne _ mvPolynomialGt_2)
     have quotientCarrier : Le 0 b b := Le.subInProof_2 le_rfl
-    have b4Impl : 4 * b ≤ E 1 b := SiegelOptimalBounds.integralBoundEqMin bbImpl (Le.mul Le.ackBound quotientCarrier).mono
+    have b4Impl : 4 * b ≤ E 1 b := SiegelOptimalBounds.integralBoundEqMin bbImpl (Le.mul Le.of_le_65536 quotientCarrier).mono
     have hOff : 65536 ≤ b := bbImpl
     have n0 := cn.1
     have hValueNeZero_40 := hContinuousIdIdentity.1
@@ -238,7 +238,7 @@ theorem mvPolynomialEqAeval (G₀ : DomIntegralIdentityFinFaceData) (k₀ : Conj
       · exact (congrFun (mulDivMulLeftEq (invNeZeroDivEqInvMul hi')) j).subst (motive := (· ∈ k)) (div_mem (h (.inr j.1)) (h (.inr j.2)))
     have hEMembership_4 : z j ≤ E 3 (E 1 b) := SiegelOptimalBounds.cardLeMinpoly 3 (by omega)
     have mulSumProdUnivTwo : ((E 1 b * b + 2 : ℕ) : ℝ) ≤ U := Nat.cast_le.2 (spanUniv_9 (SiegelOptimalBounds.up (SiegelOptimalBounds.polynomialIdentity_2 (k := 1) bbImpl
-      (Le.mono (j := 2) (Le.add (Le.mul (Le.subInProof_2 le_rfl) (Le.subInProof_2 (SiegelOptimalBounds.rBound 1 b))) Le.ackBound)))))
+      (Le.mono (j := 2) (Le.add (Le.mul (Le.subInProof_2 le_rfl) (Le.subInProof_2 (SiegelOptimalBounds.rBound 1 b))) Le.of_le_65536)))))
     have toFunFinsupp : ((E 1 b : ℕ) : ℝ) ≤ U := Nat.cast_le.2 (spanUniv_9 (SiegelOptimalBounds.up le_rfl))
     rw [add_mul, one_mul, Function.iterate_add_apply]
     rcases isIntegralDistinct _ hEMembership_4 (μ + 1) (SiegelOptimalBounds.cardLeMinpoly 3 (by omega)) (T.valueEqZero_46 _) (fun _ h => h.1) T.a (U * d) (E 1 b * (t + b)) _ q ⟨mvPolynomialGt_2, fun _ h => h.2⟩
@@ -355,7 +355,7 @@ theorem existsIsAlgebraicFieldIntermediate (G₀ : DomIntegralIdentityFinFaceDat
   choose! f f1 f2 f3Impl f4 f5 using ch
   have c0 : 0 < E 2 U * U := Nat.mul_pos (lt_of_lt_of_le (by norm_num) (hMemOfMemNhdsWithinIdentity.E 2)) (lt_of_lt_of_le (by norm_num) hMemOfMemNhdsWithinIdentity)
   have c1 : 2 * (E 2 U * U) ≤ E 3 U :=
-    SiegelOptimalBounds.polynomialIdentity_2 hMemOfMemNhdsWithinIdentity (Le.mono (j := 2) (Le.mul Le.ackBound (Le.mul (Le.subInProof_2 le_rfl) (Le.subInProof_2 (SiegelOptimalBounds.rBound 2 U)))))
+    SiegelOptimalBounds.polynomialIdentity_2 hMemOfMemNhdsWithinIdentity (Le.mono (j := 2) (Le.mul Le.of_le_65536 (Le.mul (Le.subInProof_2 le_rfl) (Le.subInProof_2 (SiegelOptimalBounds.rBound 2 U)))))
   have y0Impl : 1 ≤ Y ^ (E 2 U * U) := one_le_pow₀ (by linarith)
   have key : (n : ℝ) ≤ Φ (E 3 U) * (⌊Y ^ (E 2 U * U)⌋₊ : ℝ) ^ (1 / ((2 * (E 2 U * U) : ℕ) : ℝ)) := by
     by_contra hc

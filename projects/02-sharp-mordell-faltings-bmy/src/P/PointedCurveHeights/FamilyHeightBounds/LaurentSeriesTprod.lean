@@ -307,7 +307,7 @@ theorem existsIsRelPrimePderiv (j : K →ₐ[F] F⸨X⸩) (t : K) (m : ℕ) (R :
   constructor
   · rintro ⟨hcoefImpl, N, hN⟩
     let pairIdentity : R := ∏ i, (⟨y, hyR⟩ - algebraMap F R (κ i ⟨y, hyR⟩))
-    have rEqZero : ∀ i, χ i (ι pairIdentity) = 0 := fun i => by
+    have argumentInProof_438 : ∀ i, χ i (ι pairIdentity) = 0 := fun i => by
       show κ i pairIdentity = 0
       simp only [pairIdentity, map_prod, map_sub, AlgHom.commutes]
       exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [Algebra.algebraMap_self])
@@ -317,7 +317,7 @@ theorem existsIsRelPrimePderiv (j : K →ₐ[F] F⸨X⸩) (t : K) (m : ℕ) (R :
       exact Finset.prod_ne_zero_iff.2 fun i _ => by simpa using hyc (κ i ⟨y, hyR⟩)
     obtain ⟨g, hg, -⟩ :=
       laurentSeriesIdentity_12 j t m R hsurj hsep hch hpowImpl ⊤ (fun _ _ => ValuationSubring.mem_top _)
-      _ (hN (ι pairIdentity) rEqZero)
+      _ (hN (ι pairIdentity) argumentInProof_438)
     rw [hι] at hg
     have hHahnSeriesDistinct_2 : j (pairIdentity : K) ≠ 0 := (map_ne_zero_iff _ hInjectiveEqToRingHom).2 hPairIdentityDistinct_2
     have hη : η = j (g / (pairIdentity : K) ^ N) * dt ^ m := by
@@ -347,9 +347,9 @@ theorem existsIsRelPrimePderiv (j : K →ₐ[F] F⸨X⸩) (t : K) (m : ℕ) (R :
       rw [hι, hη, ← mul_assoc, ← map_pow, ← map_mul] at hg'
       have hAlgebraicIndependentEqBy : g' = (f : K) ^ N * s :=
         hInjectiveEqToRingHom (mul_right_cancel₀ (pow_ne_zero _ hdt) hg'.symm)
-      have hValueEqZero_26 : (f : K) ≠ 0 := by intro h; rw [h] at hf1; simp at hf1
+      have argumentInProof_425 : (f : K) ≠ 0 := by intro h; rw [h] at hf1; simp at hf1
       have hs : s • power F m (D F K t) = ((f : K) ^ N)⁻¹ • (g' • power F m (D F K t)) := by
-        rw [hAlgebraicIndependentEqBy, smul_smul, inv_mul_cancel_left₀ (pow_ne_zero _ hValueEqZero_26)]
+        rw [hAlgebraicIndependentEqBy, smul_smul, inv_mul_cancel_left₀ (pow_ne_zero _ argumentInProof_425)]
       rw [hs]
       refine cardEqPow W (wMembership_20 W ?_) hMkQIdentity
       rw [map_pow, hf1, one_pow]

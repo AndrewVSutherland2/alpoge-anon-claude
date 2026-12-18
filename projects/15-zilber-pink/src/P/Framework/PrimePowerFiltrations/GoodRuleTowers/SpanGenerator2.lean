@@ -228,7 +228,7 @@ private theorem exists_span_eq_maximalIdeal_card_eq_ringKrullDim (hE : IsUniform
     | supportMemIdeal hγ hj => exact S.matrixGt_6 hγ hj hE
     | _ => exact leAntisymmTransEq_2 (t := 0) rfl
 
-theorem coneMatrixCondition (hE : IsUniformLocal E) : SmulBoxMatrixInfixlData {x | Cone (S.rangeEqTop n E) x} ∧
+theorem coneMatrixCondition (hE : IsUniformLocal E) : IsPairingAdditiveCone {x | Cone (S.rangeEqTop n E) x} ∧
     ∀ x, Cone (S.rangeEqTop n E) x → IsPolarToInvariants x ∧ IsFixedByStabilizer E x := by
   obtain ⟨hyInProof_2, G⟩ := S.exists_span_eq_maximalIdeal_card_eq_ringKrullDim hE
   refine ⟨?_, fun x hx => ?_⟩
@@ -327,7 +327,7 @@ theorem matrixEqLam (hγ : IsWindowRangeWeight p γ) (le : ∀ μ, γ μ ≤ lam
 
 theorem matrixEqZero_5 {σ : Type} [Fintype σ] [DecidableEq σ] {E : σ → MixedSampleSpace → ZMod (p ^ n)}
     (hE : IsUniformLocal fun ω α => E α ω) :
-    ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧ (∀ α x, Cone (S.rangeEqTop n (E α)) x → x ∈ ℒ) ∧
+    ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧ (∀ α x, Cone (S.rangeEqTop n (E α)) x → x ∈ ℒ) ∧
       (∀ x ∈ ℒ, IsPolarToInvariants x ∧ IsFixedByStabilizer (fun ω α => E α ω) x) ∧
       ∀ α α' x x', α ≠ α' → Cone (S.rangeEqTop n (E α)) x → Cone (S.rangeEqTop n (E α')) x' →
         conePairing x x' = 0 := by

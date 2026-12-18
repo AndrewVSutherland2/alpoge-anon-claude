@@ -368,7 +368,7 @@ theorem nLeConstantSizeC (k s : ℕ) (hk : 1 ≤ k) (hs : s ≤ k) : ∀ d n : �
   refine ⟨h1, ?_, h3⟩
   have hValueEqZero_15 : (1 : ℝ) ≤ k := by exact_mod_cast hk
   have hx : (0 : ℝ) < ((gBImpl d n k s : ℝ) + 2) * (k + 1) := by positivity
-  have differentiableOnEqExp := Real.log_le_sub_one_of_pos hx
+  have argumentInProof_397 := Real.log_le_sub_one_of_pos hx
   have heq : eCImpl k / k * (constantSizeC k : ℝ) = (constantSizeC k : ℝ) / (12 * (k : ℝ) ^ 3) := by
     unfold eCImpl; field_simp
   rw [heq, le_div_iff₀ (by positivity)]

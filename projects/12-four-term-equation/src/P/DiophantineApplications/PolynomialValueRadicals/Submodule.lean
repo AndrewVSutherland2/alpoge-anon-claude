@@ -65,43 +65,43 @@ def MvPolynomialAevalCondition_39 (n : ℕ) {L : Type} [Field L] [Algebra ℂ L]
     U.totalDegree ≤ 2 * n * (A.totalDegree + n) ∧ r.natDegree ≤ n * (A.totalDegree + n)
 
 def subgroupInProof_10 (f : Polynomial ℤ) {L : Type} [Field L] [Algebra ℂ L] (x : L) (T : Finset (Valuation L Γ)) : Prop :=
-  ∀ v, v ∈ T ↔ PlaceImpl ℂ v ∧ (∃ t, primrecSucc (v t) = 1) ∧ v (Polynomial.aeval x f) < 1
+  ∀ v, v ∈ T ↔ PlaceImpl ℂ v ∧ (∃ t, ord (v t) = 1) ∧ v (Polynomial.aeval x f) < 1
 
 def InjOnRangeBoundCondition (c : Fin 4 → Fin 3 → ℤ) {L : Type} [Field L] [Algebra ℂ L] (x y : L) (T : Finset (Valuation L Γ))
     (cl : Valuation L Γ → Fin 4 × Fin 7) : Prop :=
-  ∀ v ∈ T, ((cl v).2 = 0 ∨ primrecSucc (v (natDegreeNeEval c 1 x y (cl v).1)) = (cl v).2) ∧ ∀ g : Fin 2 → L,
+  ∀ v ∈ T, ((cl v).2 = 0 ∨ ord (v (natDegreeNeEval c 1 x y (cl v).1)) = (cl v).2) ∧ ∀ g : Fin 2 → L,
     (∀ j, v (g j) ≤ 1) → ∃ q : Fin 2 → ℂ, q ≠ 0 ∧ v (∑ j, q j • g j) < 1
 
 def PrimrecSuccPolynomialCondition_2 (f : Polynomial ℤ) {L : Type} [Field L] [Algebra ℂ L] (x : L) (T : Finset (Valuation L Γ)) :
     Prop :=
-  ∀ u w : L, IsIntegralPolynomialCondition x u → IsIntegralPolynomialCondition x w → ∀ m : ℕ, (∀ v ∈ T, u = 0 ∨ (w ≠ 0 ∧ primrecSucc (v w) ≤ primrecSucc (v u)) ∨
-    (m : ℤ) * primrecSucc (v (Polynomial.aeval x f)) ≤ primrecSucc (v u)) →
+  ∀ u w : L, IsIntegralPolynomialCondition x u → IsIntegralPolynomialCondition x w → ∀ m : ℕ, (∀ v ∈ T, u = 0 ∨ (w ≠ 0 ∧ ord (v w) ≤ ord (v u)) ∨
+    (m : ℤ) * ord (v (Polynomial.aeval x f)) ≤ ord (v u)) →
     ∃ b c, IsIntegralPolynomialCondition x b ∧ IsIntegralPolynomialCondition x c ∧ u = w * b + Polynomial.aeval x f ^ m * c
 
 def PrimrecSuccPolynomialCondition (Φ : MvPolynomial (Fin 2) ℂ) (f : Polynomial ℤ) {L : Type} [Field L] [Algebra ℂ L] (x : L)
     (T : Finset (Valuation L Γ)) : Prop :=
-  (∀ v ∈ T, ∀ e, IsIntegralPolynomialCondition x e → v e ≤ 1) ∧ (∀ v ∈ T, primrecSucc (v (Polynomial.aeval x f)) ≤ Φ.totalDegree) ∧
+  (∀ v ∈ T, ∀ e, IsIntegralPolynomialCondition x e → v e ≤ 1) ∧ (∀ v ∈ T, ord (v (Polynomial.aeval x f)) ≤ Φ.totalDegree) ∧
   ∀ (τ : Valuation L Γ → L) (m : ℕ), (∀ v ∈ T, v (τ v) ≤ 1) →
-    ∃ e, IsIntegralPolynomialCondition x e ∧ ∀ v ∈ T, e = τ v ∨ (m : ℤ) ≤ primrecSucc (v (e - τ v))
+    ∃ e, IsIntegralPolynomialCondition x e ∧ ∀ v ∈ T, e = τ v ∨ (m : ℤ) ≤ ord (v (e - τ v))
 
 def IdealCardCondition (n : ℕ) (f : Polynomial ℤ) {L : Type} [Field L] [Algebra ℂ L] (x y : L) (T : Finset (Valuation L Γ))
     (cl : Valuation L Γ → Fin 4 × Fin 7) : Prop :=
   ∃ A : MvPolynomial (Fin 2) ℂ, A.totalDegree + 2 * boundRangeBound_2 n < boundRangeBound_2 n * f.natDegree ∧ aeval ![x, y] A ≠ 0 ∧
-    ∀ v ∈ T, ((boundRangeBound_2 n / finInf (cl v).2 : ℕ) : ℤ) ≤ primrecSucc (v (aeval ![x, y] A))
+    ∀ v ∈ T, ((boundRangeBound_2 n / finInf (cl v).2 : ℕ) : ℤ) ≤ ord (v (aeval ![x, y] A))
 
 def WMembershipPrimrecSuccCondition (n : ℕ) (f : Polynomial ℤ) {L : Type} [Field L] [Algebra ℂ L] (x y : L) (T : Finset (Valuation L Γ)) :
     Prop :=
   ∀ u w : L, IsIntegralPolynomialCondition x u → IsIntegralPolynomialCondition x w → ∀ m IntermediateFieldUnfoldInlCondition wMembership_2 : ℕ, MvPolynomialTotalDegreeCondition_54 n f x y IntermediateFieldUnfoldInlCondition u → MvPolynomialTotalDegreeCondition_54 n f x y wMembership_2 w → m ≤ boundRangeBound_2 n →
-    IntermediateFieldUnfoldInlCondition + wMembership_2 ≤ 10 ^ 5 * n ^ 6 → (∀ v ∈ T, u = 0 ∨ (w ≠ 0 ∧ primrecSucc (v w) ≤ primrecSucc (v u)) ∨
-      (m : ℤ) * primrecSucc (v (Polynomial.aeval x f)) ≤ primrecSucc (v u)) →
+    IntermediateFieldUnfoldInlCondition + wMembership_2 ≤ 10 ^ 5 * n ^ 6 → (∀ v ∈ T, u = 0 ∨ (w ≠ 0 ∧ ord (v w) ≤ ord (v u)) ∨
+      (m : ℤ) * ord (v (Polynomial.aeval x f)) ≤ ord (v u)) →
     ∃ b c, BoundRangePolynomialCondition n f x y b ∧ BoundRangePolynomialCondition n f x y c ∧ u = w * b + Polynomial.aeval x f ^ m * c
 
 def PrimrecSuccCondition_5 (n : ℕ) (f : Polynomial ℤ) {L : Type} [Field L] [Algebra ℂ L] (x y : L)
     (T : Finset (Valuation L Γ)) (cl : Valuation L Γ → Fin 4 × Fin 7) (ϖ : L) (ε : Fin 4 → Fin 7 → L) : Prop :=
   IsIntegralPolynomialCondition x ϖ ∧ MvPolynomialTotalDegreeCondition_54 n f x y (30 * n ^ 4) ϖ ∧ BoundRangePolynomialCondition n f x y ϖ ∧
   (∀ i a, IsIntegralPolynomialCondition x (ε i a) ∧ MvPolynomialTotalDegreeCondition_54 n f x y (1600 * n ^ 4) (ε i a) ∧ BoundRangePolynomialCondition n f x y (ε i a)) ∧
-  ∀ v ∈ T, primrecSucc (v ϖ) = 1 ∧ ∀ i a, (cl v = (i, a) → ε i a = 1 ∨ (boundRangeBound_2 n : ℤ) ≤ primrecSucc (v (ε i a - 1))) ∧
-    (cl v ≠ (i, a) → ε i a = 0 ∨ (boundRangeBound_2 n : ℤ) ≤ primrecSucc (v (ε i a)))
+  ∀ v ∈ T, ord (v ϖ) = 1 ∧ ∀ i a, (cl v = (i, a) → ε i a = 1 ∨ (boundRangeBound_2 n : ℤ) ≤ ord (v (ε i a - 1))) ∧
+    (cl v ≠ (i, a) → ε i a = 0 ∨ (boundRangeBound_2 n : ℤ) ≤ ord (v (ε i a)))
 
 theorem sumEqAdd_21 (m : Fin 2 →₀ ℕ) : (m.sum fun _ e => e) = m 0 + m 1 := by
   rw [Finsupp.sum_fintype _ _ (fun _ => rfl), Fin.sum_univ_two]
@@ -172,13 +172,13 @@ theorem withZeroEqMultiplicative_2 (k : ℤ) :
       ((Multiplicative.ofAdd (toLex ((0 : ℝ), k)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) :=
   rfl
 
-theorem primrecSuccEqWithZero (k : ℤ) : primrecSucc (withZeroMultiplicative_6 (WithZero.exp k)) = -k ∧
-    logLeNatAbs (withZeroMultiplicative_6 (WithZero.exp k)) = 0 := by
+theorem primrecSuccEqWithZero (k : ℤ) : ord (withZeroMultiplicative_6 (WithZero.exp k)) = -k ∧
+    logSize (withZeroMultiplicative_6 (WithZero.exp k)) = 0 := by
   rw [withZeroEqMultiplicative_2]
   constructor
-  · simp only [primrecSucc, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe]
+  · simp only [ord, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe]
     rfl
-  · simp only [logLeNatAbs, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe]
+  · simp only [logSize, WithZero.coe_ne_zero, ↓reduceDIte, WithZero.unzero_coe]
     rfl
 
 theorem monotoneInProof_59 : Monotone withZeroMultiplicative_6 := by
@@ -211,16 +211,16 @@ def valuationInProof_53 {R : Type} (L : Type) [CommRing R] [IsDedekindDomain R] 
 
 theorem valuationStrictBound_30 {R L : Type} [CommRing R] [IsDedekindDomain R] [Field L] [Algebra R L]
     [IsFractionRing R L] (P : IsDedekindDomain.HeightOneSpectrum R) :
-    (∀ g, logLeNatAbs (valuationInProof_53 L P g) = 0) ∧ (∃ t, primrecSucc (valuationInProof_53 L P t) = 1) ∧
+    (∀ g, logSize (valuationInProof_53 L P g) = 0) ∧ (∃ t, ord (valuationInProof_53 L P t) = 1) ∧
     (∀ r : R, r ≠ 0 →
-      primrecSucc (valuationInProof_53 L P (algebraMap R L r)) = multiplicity P.asIdeal (Ideal.span {r})) ∧
+      ord (valuationInProof_53 L P (algebraMap R L r)) = multiplicity P.asIdeal (Ideal.span {r})) ∧
     (∀ r : R, r ∈ P.asIdeal → valuationInProof_53 L P (algebraMap R L r) < 1) ∧
     (∀ r : R, valuationInProof_53 L P (algebraMap R L r) ≤ 1) := by
   refine ⟨fun g => ?_, ?_, fun r hr => ?_, fun r hr => ?_, fun r => ?_⟩
   · rw [valuationInProof_53, Valuation.map_apply]
     rcases eq_or_ne (P.valuation L g) 0 with h | h
     · rw [h, map_zero]
-      simp [logLeNatAbs]
+      simp [logSize]
     · rw [← WithZero.exp_log h]
       exact (primrecSuccEqWithZero _).2
   · obtain ⟨π, hπ⟩ := P.valuation_exists_uniformizer L
@@ -235,8 +235,8 @@ theorem valuationStrictBound_30 {R L : Type} [CommRing R] [IsDedekindDomain R] [
     exact monotoneInProof_59 (P.valuation_le_one (K := L) r)
 
 theorem primrecSuccIdentity_128 (r : ℝ) (k : ℤ) :
-    primrecSucc ((Multiplicative.ofAdd (toLex (r, k)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = -k := by
-  unfold primrecSucc
+    ord ((Multiplicative.ofAdd (toLex (r, k)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) = -k := by
+  unfold ord
   rw [dite_cond_eq_false (eq_false WithZero.coe_ne_zero), WithZero.unzero_coe]
   simp
 
@@ -264,26 +264,26 @@ theorem multiplicativeIdentity_5 :
   rw [← WithZero.coe_one]
   rfl
 
-theorem multiplicativeIdentity_34 (γ : Γ) (h0 : γ ≠ 0) (hl : logLeNatAbs γ = 0) :
-    γ = ((Multiplicative.ofAdd (toLex ((0 : ℝ), -primrecSucc γ)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
+theorem multiplicativeIdentity_34 (γ : Γ) (h0 : γ ≠ 0) (hl : logSize γ = 0) :
+    γ = ((Multiplicative.ofAdd (toLex ((0 : ℝ), -ord γ)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
   obtain ⟨u, rfl⟩ := WithZero.ne_zero_iff_exists.mp h0
   obtain ⟨⟨r, k⟩, rfl⟩ : ∃ q : ℝ × ℤ, u = Multiplicative.ofAdd (toLex q) :=
     ⟨ofLex (Multiplicative.toAdd u), by simp⟩
   have hr : r = 0 := by
-    unfold logLeNatAbs at hl
+    unfold logSize at hl
     rw [dite_cond_eq_false (eq_false WithZero.coe_ne_zero), WithZero.unzero_coe] at hl
     simpa using hl
   subst hr
   rw [primrecSuccIdentity_128]
   simp
 
-theorem multiplicativeIdentity_17 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0) (g : L)
+theorem multiplicativeIdentity_17 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0) (g : L)
     (hg : g ≠ 0) : ∃ k : ℤ, v g =
-      ((Multiplicative.ofAdd (toLex ((0 : ℝ), -k)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) ∧ primrecSucc (v g) = k :=
-  ⟨primrecSucc (v g), multiplicativeIdentity_34 (v g) ((Valuation.ne_zero_iff v).mpr hg) (hvImpl g), rfl⟩
+      ((Multiplicative.ofAdd (toLex ((0 : ℝ), -k)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) ∧ ord (v g) = k :=
+  ⟨ord (v g), multiplicativeIdentity_34 (v g) ((Valuation.ne_zero_iff v).mpr hg) (hvImpl g), rfl⟩
 
-theorem primrecSuccIffMultiplicative {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0) (g : L)
-    (M : ℤ) : (g = 0 ∨ M ≤ primrecSucc (v g)) ↔
+theorem primrecSuccIffMultiplicative {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0) (g : L)
+    (M : ℤ) : (g = 0 ∨ M ≤ ord (v g)) ↔
       v g ≤ ((Multiplicative.ofAdd (toLex ((0 : ℝ), -M)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := by
   by_cases hg : g = 0
   · subst hg
@@ -293,19 +293,19 @@ theorem primrecSuccIffMultiplicative {L : Type} [Field L] {v : Valuation L Γ} (
     simp only [hg, false_or]
     omega
 
-theorem primrecSuccIdentity_19 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0) :
+theorem primrecSuccIdentity_19 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0) :
     (∀ g : L, g ≠ 0 →
-      v g = ((Multiplicative.ofAdd (toLex ((0 : ℝ), -primrecSucc (v g))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ)) ∧
-    (∀ g h : L, g ≠ 0 → h ≠ 0 → primrecSucc (v (g * h)) = primrecSucc (v g) + primrecSucc (v h)) ∧
-    (∀ g : L, g ≠ 0 → primrecSucc (v g⁻¹) = -primrecSucc (v g)) ∧
-    (∀ g : L, g ≠ 0 → (v g ≤ 1 ↔ 0 ≤ primrecSucc (v g))) ∧
-    (∀ g : L, g ≠ 0 → (v g < 1 ↔ 0 < primrecSucc (v g))) ∧
-    (∀ g : L, g ≠ 0 → (v g = 1 ↔ primrecSucc (v g) = 0)) ∧
-    (∀ g h : L, g ≠ 0 → h ≠ 0 → (v g ≤ v h ↔ primrecSucc (v h) ≤ primrecSucc (v g))) ∧
-    (∀ (M : ℤ) (g h : L), (g = 0 ∨ M ≤ primrecSucc (v g)) → (h = 0 ∨ M ≤ primrecSucc (v h)) →
-      g + h = 0 ∨ M ≤ primrecSucc (v (g + h))) ∧
-    ∀ {ι : Type} (S : Finset ι) (g : ι → L) (M : ℤ), (∀ i ∈ S, g i = 0 ∨ M ≤ primrecSucc (v (g i))) →
-      ∑ i ∈ S, g i = 0 ∨ M ≤ primrecSucc (v (∑ i ∈ S, g i)) := by
+      v g = ((Multiplicative.ofAdd (toLex ((0 : ℝ), -ord (v g))) : Multiplicative (ℝ ×ₗ ℤ)) : Γ)) ∧
+    (∀ g h : L, g ≠ 0 → h ≠ 0 → ord (v (g * h)) = ord (v g) + ord (v h)) ∧
+    (∀ g : L, g ≠ 0 → ord (v g⁻¹) = -ord (v g)) ∧
+    (∀ g : L, g ≠ 0 → (v g ≤ 1 ↔ 0 ≤ ord (v g))) ∧
+    (∀ g : L, g ≠ 0 → (v g < 1 ↔ 0 < ord (v g))) ∧
+    (∀ g : L, g ≠ 0 → (v g = 1 ↔ ord (v g) = 0)) ∧
+    (∀ g h : L, g ≠ 0 → h ≠ 0 → (v g ≤ v h ↔ ord (v h) ≤ ord (v g))) ∧
+    (∀ (M : ℤ) (g h : L), (g = 0 ∨ M ≤ ord (v g)) → (h = 0 ∨ M ≤ ord (v h)) →
+      g + h = 0 ∨ M ≤ ord (v (g + h))) ∧
+    ∀ {ι : Type} (S : Finset ι) (g : ι → L) (M : ℤ), (∀ i ∈ S, g i = 0 ∨ M ≤ ord (v (g i))) →
+      ∑ i ∈ S, g i = 0 ∨ M ≤ ord (v (∑ i ∈ S, g i)) := by
   refine ⟨fun g hg => multiplicativeIdentity_34 (v g) ((Valuation.ne_zero_iff v).mpr hg) (hvImpl g), ?_, ?_, ?_, ?_,
     ?_, ?_, ?_, ?_⟩
   · intro g h hg hh
@@ -363,11 +363,11 @@ theorem evalEqNatDegree_4 {L : Type} [Field L] (v : Valuation L Γ) (g : Polynom
   calc v (g.coeff i) * v z ^ i ≤ v z ^ i := mul_le_of_le_one_left' (hc i)
     _ < v z ^ g.natDegree := pow_lt_pow_right₀ hz hi
 
-theorem primrecSuccEqZero_108 : primrecSucc (0 : Γ) = 0 := by
-  simp [primrecSucc]
+theorem primrecSuccEqZero_108 : ord (0 : Γ) = 0 := by
+  simp [ord]
 
-theorem primrecSuccIdentity_68 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0)
-    {t : L} (ht0Impl : t ≠ 0) (j : ℕ) : primrecSucc (v (t ^ j)) = (j : ℤ) * primrecSucc (v t) := by
+theorem primrecSuccIdentity_68 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0)
+    {t : L} (ht0Impl : t ≠ 0) (j : ℕ) : ord (v (t ^ j)) = (j : ℤ) * ord (v t) := by
   obtain ⟨-, hA2, -⟩ := primrecSuccIdentity_19 hvImpl
   induction j with
   | zero =>
@@ -420,8 +420,8 @@ theorem polynomialEqAeval_23 {K E : Type} [Field K] [Field E] [Algebra K E] (x' 
   refine congrArg (fun g : Fin 2 → E => aeval g P) (funext fun i => ?_)
   fin_cases i <;> simp
 
-theorem primrecSuccIdentity_139 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0)
-    (g : L) (hg : g ≠ 0) (n : ℕ) : primrecSucc (v (g ^ n)) = n * primrecSucc (v g) := by
+theorem primrecSuccIdentity_139 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0)
+    (g : L) (hg : g ≠ 0) (n : ℕ) : ord (v (g ^ n)) = n * ord (v g) := by
   induction n with
   | zero =>
     simp only [pow_zero, Nat.cast_zero, zero_mul]
@@ -431,9 +431,9 @@ theorem primrecSuccIdentity_139 {L : Type} [Field L] {v : Valuation L Γ} (hvImp
     push_cast
     ring
 
-theorem primrecSuccBound_20 {L : Type} [Field L] {v v' : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0)
-    (hv' : ∀ g, logLeNatAbs (v' g) = 0) (h : ∀ g, v g ≤ 1 → v' g ≤ 1) (g k : L) (hg : g ≠ 0) (hk : k ≠ 0)
-    (hle : primrecSucc (v k) ≤ primrecSucc (v g)) : primrecSucc (v' k) ≤ primrecSucc (v' g) := by
+theorem primrecSuccBound_20 {L : Type} [Field L] {v v' : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0)
+    (hv' : ∀ g, logSize (v' g) = 0) (h : ∀ g, v g ≤ 1 → v' g ≤ 1) (g k : L) (hg : g ≠ 0) (hk : k ≠ 0)
+    (hle : ord (v k) ≤ ord (v g)) : ord (v' k) ≤ ord (v' g) := by
   obtain ⟨-, m1, i1Impl, l1, -⟩ := primrecSuccIdentity_19 hvImpl
   obtain ⟨-, prodEqMul, i2Impl, l2Impl, -⟩ := primrecSuccIdentity_19 hv'
   have hk' : k⁻¹ ≠ 0 := inv_ne_zero hk
@@ -445,8 +445,8 @@ theorem primrecSuccBound_20 {L : Type} [Field L] {v v' : Valuation L Γ} (hvImpl
   rw [prodEqMul _ _ hg hk', i2Impl _ hk] at h2
   omega
 
-theorem existsPushNot_2 {L : Type} [Field L] {v v' : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0)
-    (hv' : ∀ g, logLeNatAbs (v' g) = 0) (ht : ∃ t, primrecSucc (v t) = 1) (ht' : ∃ t, primrecSucc (v' t) = 1) (hNeInProof : v ≠ v') :
+theorem existsPushNot_2 {L : Type} [Field L] {v v' : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0)
+    (hv' : ∀ g, logSize (v' g) = 0) (ht : ∃ t, ord (v t) = 1) (ht' : ∃ t, ord (v' t) = 1) (hNeInProof : v ≠ v') :
     ∃ g, v g ≤ 1 ∧ 1 < v' g := by
   by_contra hcon
   push Not at hcon
@@ -454,31 +454,31 @@ theorem existsPushNot_2 {L : Type} [Field L] {v v' : Valuation L Γ} (hvImpl : �
   obtain ⟨t', ht'⟩ := ht'
   have ht0Impl : t ≠ 0 := by
     rintro rfl
-    simp [primrecSucc] at ht
+    simp [ord] at ht
   have hSubtypeDistinct_3 : t' ≠ 0 := by
     rintro rfl
-    simp [primrecSucc] at ht'
+    simp [ord] at ht'
   obtain ⟨e1, -, i1Impl, l1, -⟩ := primrecSuccIdentity_19 hvImpl
   obtain ⟨e2, -, i2Impl, l2Impl, -⟩ := primrecSuccIdentity_19 hv'
-  have hk : 0 ≤ primrecSucc (v' t) := (l2Impl t ht0Impl).1 (hcon t ((l1 t ht0Impl).2 (by omega)))
-  have pos : ∀ g : L, g ≠ 0 → ∀ n : ℕ, primrecSucc (v g) = n → primrecSucc (v' g) = n * primrecSucc (v' t) := by
+  have hk : 0 ≤ ord (v' t) := (l2Impl t ht0Impl).1 (hcon t ((l1 t ht0Impl).2 (by omega)))
+  have pos : ∀ g : L, g ≠ 0 → ∀ n : ℕ, ord (v g) = n → ord (v' g) = n * ord (v' t) := by
     intro g hg n hn
     have hp := pow_ne_zero n ht0Impl
-    have q : primrecSucc (v (t ^ n)) = n := by rw [primrecSuccIdentity_139 hvImpl t ht0Impl, ht, mul_one]
+    have q : ord (v (t ^ n)) = n := by rw [primrecSuccIdentity_139 hvImpl t ht0Impl, ht, mul_one]
     have a1 := primrecSuccBound_20 hvImpl hv' hcon g (t ^ n) hg hp (le_of_eq (q.trans hn.symm))
     have a2 := primrecSuccBound_20 hvImpl hv' hcon (t ^ n) g hp hg (le_of_eq (hn.trans q.symm))
     rw [primrecSuccIdentity_139 hv' t ht0Impl] at a1 a2
     exact le_antisymm a2 a1
-  have key : ∀ g : L, g ≠ 0 → primrecSucc (v' g) = primrecSucc (v' t) * primrecSucc (v g) := by
+  have key : ∀ g : L, g ≠ 0 → ord (v' g) = ord (v' t) * ord (v g) := by
     intro g hg
-    obtain ⟨n, hn | hn⟩ := Int.eq_nat_or_neg (primrecSucc (v g))
+    obtain ⟨n, hn | hn⟩ := Int.eq_nat_or_neg (ord (v g))
     · rw [pos g hg n hn, hn]
       ring
     · have hi := pos g⁻¹ (inv_ne_zero hg) n (by rw [i1Impl g hg, hn, neg_neg])
       rw [i2Impl g hg] at hi
       rw [hn]
       linear_combination (-1 : ℤ) * hi
-  have hk1Impl : primrecSucc (v' t) = 1 := by
+  have hk1Impl : ord (v' t) = 1 := by
     have := key t' hSubtypeDistinct_3
     rw [ht'] at this
     exact Int.eq_one_of_mul_eq_one_right hk this.symm
@@ -487,11 +487,11 @@ theorem existsPushNot_2 {L : Type} [Field L] {v v' : Valuation L Γ} (hvImpl : �
   intro g
   by_cases hg : g = 0
   · simp [hg]
-  · have e : primrecSucc (v' g) = primrecSucc (v g) := by rw [key g hg, hk1Impl, one_mul]
+  · have e : ord (v' g) = ord (v g) := by rw [key g hg, hk1Impl, one_mul]
     rw [e1 g hg, e2 g hg, e]
 
-theorem primrecSuccIdentity_172 {L : Type} [Field L] {u : Valuation L Γ} (hu : ∀ g, logLeNatAbs (u g) = 0)
-    {z : L} (hz : z ≠ 0) (m : ℕ) : primrecSucc (u (z ^ m)) = m * primrecSucc (u z) := by
+theorem primrecSuccIdentity_172 {L : Type} [Field L] {u : Valuation L Γ} (hu : ∀ g, logSize (u g) = 0)
+    {z : L} (hz : z ≠ 0) (m : ℕ) : ord (u (z ^ m)) = m * ord (u z) := by
   induction m with
   | zero =>
     simpa using ((primrecSuccIdentity_19 hu).2.2.2.2.2.1 1 one_ne_zero).1 (map_one u)
@@ -499,8 +499,8 @@ theorem primrecSuccIdentity_172 {L : Type} [Field L] {u : Valuation L Γ} (hu : 
     rw [pow_succ, (primrecSuccIdentity_19 hu).2.1 _ _ (pow_ne_zero _ hz) hz, ih]
     push_cast; ring
 
-theorem primrecSuccIdentity_196 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0)
-    {g : L} (hg : g ≠ 0) (k : ℕ) : primrecSucc (v (g ^ k)) = k * primrecSucc (v g) := by
+theorem primrecSuccIdentity_196 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0)
+    {g : L} (hg : g ≠ 0) (k : ℕ) : ord (v (g ^ k)) = k * ord (v g) := by
   have subgroupZMod := primrecSuccIdentity_19 hvImpl
   induction k with
   | zero =>
@@ -511,8 +511,8 @@ theorem primrecSuccIdentity_196 {L : Type} [Field L] {v : Valuation L Γ} (hvImp
     push_cast
     ring
 
-theorem primrecSuccIdentity_50 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0)
-    {g : L} (hg : g ≠ 0) (k : ℕ) : primrecSucc (v (g ^ k)) = k * primrecSucc (v g) := by
+theorem primrecSuccIdentity_50 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0)
+    {g : L} (hg : g ≠ 0) (k : ℕ) : ord (v (g ^ k)) = k * ord (v g) := by
   obtain ⟨-, hmul, -⟩ := primrecSuccIdentity_19 hvImpl
   induction k with
   | zero =>
@@ -525,8 +525,8 @@ theorem primrecSuccIdentity_50 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl
     push_cast
     ring
 
-theorem primrecSuccIdentity_99 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0)
-    {g h : L} (hg : g ≠ 0) (hh : h ≠ 0) : primrecSucc (v (g / h)) = primrecSucc (v g) - primrecSucc (v h) := by
+theorem primrecSuccIdentity_99 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0)
+    {g h : L} (hg : g ≠ 0) (hh : h ≠ 0) : ord (v (g / h)) = ord (v g) - ord (v h) := by
   obtain ⟨-, hmul, hinv, -⟩ := primrecSuccIdentity_19 hvImpl
   rw [div_eq_mul_inv, hmul _ _ hg (inv_ne_zero hh), hinv _ hh]
   ring
@@ -546,9 +546,9 @@ theorem mulEqAdd_155 (a b : ℤ) : multiplicativeOfAdd_2 a * multiplicativeOfAdd
 
 theorem oneIdentity_213 : multiplicativeOfAdd_2 0 = 1 := rfl
 
-theorem primrecSuccIdentity_179 {γ : Γ} (h0 : γ ≠ 0) (hl : logLeNatAbs γ = 0) : γ = multiplicativeOfAdd_2 (-primrecSucc γ) := by
+theorem primrecSuccIdentity_179 {γ : Γ} (h0 : γ ≠ 0) (hl : logSize γ = 0) : γ = multiplicativeOfAdd_2 (-ord γ) := by
   obtain ⟨u, rfl⟩ := WithZero.ne_zero_iff_exists.mp h0
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, not_false_eq_true, dite_eq_right,
+  simp only [logSize, ord, WithZero.coe_ne_zero, not_false_eq_true, dite_eq_right,
     WithZero.unzero_coe] at hl ⊢
   simp only [neg_neg, multiplicativeOfAdd_2]
   congr 1
@@ -558,9 +558,9 @@ theorem primrecSuccIdentity_179 {γ : Γ} (h0 : γ ≠ 0) (hl : logLeNatAbs γ =
   rw [hl]
 
 theorem tNeZero_6 {L : Type} [Field L] {v : Valuation L Γ}
-    {t : L} (ht : primrecSucc (v t) = 1) : t ≠ 0 := by
+    {t : L} (ht : ord (v t) = 1) : t ≠ 0 := by
   rintro rfl
-  simp [primrecSucc] at ht
+  simp [ord] at ht
 
 theorem sumEqPow_21 {L : Type} [Field L] {v : Valuation L Γ} {z : L} (hz : 1 < v z) {ι : Type}
     (s : Finset ι) (b : ι → L) (k : ι → ℕ) (i0 : ι) (hi0Impl : i0 ∈ s) (hb0Impl : v (b i0) = 1)
@@ -635,17 +635,17 @@ theorem wMembershipLeBoundRange {n d m IntermediateFieldUnfoldInlCondition wMemb
       ≤ n * (101600 * n ^ 6) := Nat.mul_le_mul_left _ hinImpl
     _ ≤ (9 * n) ^ 7 := by ring_nf; nlinarith [Nat.zero_le (n ^ 7)]
 
-theorem primrecSuccIdentity_129 (a b : Γ) (ha : a ≠ 0) (hb : b ≠ 0) : primrecSucc (a * b) = primrecSucc a + primrecSucc b := by
+theorem primrecSuccIdentity_129 (a b : Γ) (ha : a ≠ 0) (hb : b ≠ 0) : ord (a * b) = ord a + ord b := by
   obtain ⟨a', rfl⟩ := WithZero.ne_zero_iff_exists.mp ha
   obtain ⟨b', rfl⟩ := WithZero.ne_zero_iff_exists.mp hb
-  simp only [primrecSucc, ← WithZero.coe_mul, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe,
+  simp only [ord, ← WithZero.coe_mul, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe,
     toAdd_mul, ofLex_add, Prod.snd_add, neg_add]
 
-theorem primrecSuccIff_71 (a b : Γ) (ha : a ≠ 0) (hb : b ≠ 0) (hl : logLeNatAbs a = logLeNatAbs b) :
-    a ≤ b ↔ primrecSucc b ≤ primrecSucc a := by
+theorem primrecSuccIff_71 (a b : Γ) (ha : a ≠ 0) (hb : b ≠ 0) (hl : logSize a = logSize b) :
+    a ≤ b ↔ ord b ≤ ord a := by
   obtain ⟨a', rfl⟩ := WithZero.ne_zero_iff_exists.mp ha
   obtain ⟨b', rfl⟩ := WithZero.ne_zero_iff_exists.mp hb
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at hl ⊢
+  simp only [logSize, ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at hl ⊢
   rw [WithZero.coe_le_coe, ← Multiplicative.toAdd_le, Prod.Lex.le_iff, hl]
   constructor
   · rintro (h | ⟨-, h⟩)
@@ -654,14 +654,14 @@ theorem primrecSuccIff_71 (a b : Γ) (ha : a ≠ 0) (hb : b ≠ 0) (hl : logLeNa
   · intro h
     exact Or.inr ⟨rfl, by omega⟩
 
-theorem primrecSuccIff_50 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0) {g h : L}
-    (hg : g ≠ 0) (hh : h ≠ 0) : v g ≤ v h ↔ primrecSucc (v h) ≤ primrecSucc (v g) :=
+theorem primrecSuccIff_50 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0) {g h : L}
+    (hg : g ≠ 0) (hh : h ≠ 0) : v g ≤ v h ↔ ord (v h) ≤ ord (v g) :=
   primrecSuccIff_71 _ _ ((Valuation.ne_zero_iff v).2 hg) ((Valuation.ne_zero_iff v).2 hh)
     ((hvImpl g).trans (hvImpl h).symm)
 
-theorem addEqPrimrecSucc {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0) {g h : L}
-    {k : ℤ} (hg : g = 0 ∨ k ≤ primrecSucc (v g)) (hh : h = 0 ∨ k ≤ primrecSucc (v h)) :
-    g + h = 0 ∨ k ≤ primrecSucc (v (g + h)) := by
+theorem addEqPrimrecSucc {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0) {g h : L}
+    {k : ℤ} (hg : g = 0 ∨ k ≤ ord (v g)) (hh : h = 0 ∨ k ≤ ord (v h)) :
+    g + h = 0 ∨ k ≤ ord (v (g + h)) := by
   by_cases hg0 : g = 0
   · subst hg0
     simpa using hh
@@ -677,11 +677,11 @@ theorem addEqPrimrecSucc {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀
   · exact hg'.trans ((primrecSuccIff_50 hvImpl hs hg0).1 hm)
   · exact hh'.trans ((primrecSuccIff_50 hvImpl hs listHeightLog).1 hm)
 
-theorem primrecSuccIdentity_110 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0)
-    (h1 : primrecSucc (v 1) = 0) {F e e' w τ : L} {k : ℕ} (hF : v F < 1) (hw : v w ≤ 1)
-    (he : e = e' + F ^ k * w) (ha : e = τ ∨ (k : ℤ) ≤ primrecSucc (v (e - τ))) :
-    e' = τ ∨ (k : ℤ) ≤ primrecSucc (v (e' - τ)) := by
-  have hk : F ^ k * w = 0 ∨ (k : ℤ) ≤ primrecSucc (v (F ^ k * w)) := by
+theorem primrecSuccIdentity_110 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0)
+    (h1 : ord (v 1) = 0) {F e e' w τ : L} {k : ℕ} (hF : v F < 1) (hw : v w ≤ 1)
+    (he : e = e' + F ^ k * w) (ha : e = τ ∨ (k : ℤ) ≤ ord (v (e - τ))) :
+    e' = τ ∨ (k : ℤ) ≤ ord (v (e' - τ)) := by
+  have hk : F ^ k * w = 0 ∨ (k : ℤ) ≤ ord (v (F ^ k * w)) := by
     by_cases h0 : F ^ k * w = 0
     · exact Or.inl h0
     right
@@ -689,10 +689,10 @@ theorem primrecSuccIdentity_110 {L : Type} [Field L] {v : Valuation L Γ} (hvImp
     have hw0 : w ≠ 0 := right_ne_zero_of_mul h0
     rw [map_mul,
       primrecSuccIdentity_129 _ _ ((Valuation.ne_zero_iff v).2 iteratedDerivInProof_2) ((Valuation.ne_zero_iff v).2 hw0)]
-    have hw' : 0 ≤ primrecSucc (v w) := by
+    have hw' : 0 ≤ ord (v w) := by
       have := (primrecSuccIff_50 hvImpl hw0 one_ne_zero).1 (hw.trans_eq (map_one v).symm)
       rwa [h1] at this
-    have hpowImpl : ∀ j : ℕ, F ^ j ≠ 0 → (j : ℤ) ≤ primrecSucc (v (F ^ j)) := by
+    have hpowImpl : ∀ j : ℕ, F ^ j ≠ 0 → (j : ℤ) ≤ ord (v (F ^ j)) := by
       intro j
       induction j with
       | zero => intro _; rw [pow_zero, h1]; simp
@@ -702,7 +702,7 @@ theorem primrecSuccIdentity_110 {L : Type} [Field L] {v : Valuation L Γ} (hvImp
         have hj' : F ^ j ≠ 0 := pow_ne_zero _ hF0
         rw [pow_succ, map_mul,
           primrecSuccIdentity_129 _ _ ((Valuation.ne_zero_iff v).2 hj') ((Valuation.ne_zero_iff v).2 hF0)]
-        have hF1Impl : 1 ≤ primrecSucc (v F) := by
+        have hF1Impl : 1 ≤ ord (v F) := by
           by_contra hc
           have : v 1 ≤ v F := (primrecSuccIff_50 hvImpl one_ne_zero hF0).2 (by rw [h1]; omega)
           rw [map_one] at this
@@ -711,11 +711,11 @@ theorem primrecSuccIdentity_110 {L : Type} [Field L] {v : Valuation L Γ} (hvImp
         linarith [ih hj']
     linarith [hpowImpl k iteratedDerivInProof_2]
   have hsub : e' - τ = (e - τ) + -(F ^ k * w) := by rw [he]; ring
-  have hg : e - τ = 0 ∨ (k : ℤ) ≤ primrecSucc (v (e - τ)) := by
+  have hg : e - τ = 0 ∨ (k : ℤ) ≤ ord (v (e - τ)) := by
     rcases ha with h | h
     · left; rw [h, sub_self]
     · right; exact h
-  have hh : -(F ^ k * w) = 0 ∨ (k : ℤ) ≤ primrecSucc (v (-(F ^ k * w))) := by
+  have hh : -(F ^ k * w) = 0 ∨ (k : ℤ) ≤ ord (v (-(F ^ k * w))) := by
     rcases hk with h | h
     · left; rw [h, neg_zero]
     · right; rwa [Valuation.map_neg]
@@ -761,15 +761,15 @@ theorem powLeBoundRange {n C : ℕ} (hC : C ≤ 1600) : n * (C * n ^ 4 + n) ≤ 
   nlinarith
 
 theorem primrecSuccEqOfLex_10 (a : Multiplicative (ℝ ×ₗ ℤ)) :
-    primrecSucc (a : Γ) = -(ofLex (Multiplicative.toAdd a)).2 := by
-  simp [primrecSucc]
+    ord (a : Γ) = -(ofLex (Multiplicative.toAdd a)).2 := by
+  simp [ord]
 
 theorem ofLexIdentity (a : Multiplicative (ℝ ×ₗ ℤ)) :
-    logLeNatAbs (a : Γ) = (ofLex (Multiplicative.toAdd a)).1 := by
-  simp [logLeNatAbs]
+    logSize (a : Γ) = (ofLex (Multiplicative.toAdd a)).1 := by
+  simp [logSize]
 
-theorem primrecSuccIff_37 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) (hValueNonneg_24 : logLeNatAbs γ = 0) (hValueNonneg : logLeNatAbs δ = 0) :
-    γ ≤ δ ↔ primrecSucc δ ≤ primrecSucc γ := by
+theorem primrecSuccIff_37 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) (hValueNonneg_24 : logSize γ = 0) (hValueNonneg : logSize δ = 0) :
+    γ ≤ δ ↔ ord δ ≤ ord γ := by
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.1 hγ
   obtain ⟨b, rfl⟩ := WithZero.ne_zero_iff_exists.1 hδ
   rw [ofLexIdentity] at hValueNonneg_24 hValueNonneg
@@ -782,29 +782,29 @@ theorem primrecSuccIff_37 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) (hValue
   · intro h
     exact Or.inr ⟨rfl, by omega⟩
 
-theorem primrecSuccIdentity_51 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) : primrecSucc (γ * δ) = primrecSucc γ + primrecSucc δ := by
+theorem primrecSuccIdentity_51 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) : ord (γ * δ) = ord γ + ord δ := by
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.1 hγ
   obtain ⟨b, rfl⟩ := WithZero.ne_zero_iff_exists.1 hδ
   rw [← WithZero.coe_mul, primrecSuccEqOfLex_10, primrecSuccEqOfLex_10, primrecSuccEqOfLex_10, toAdd_mul]
   simp only [ofLex_add, Prod.snd_add]
   ring
 
-theorem primrecSuccEqZero_120 : primrecSucc (1 : Γ) = 0 := by
+theorem primrecSuccEqZero_120 : ord (1 : Γ) = 0 := by
   rw [← WithZero.coe_one, primrecSuccEqOfLex_10, toAdd_one, ofLex_zero]
   rfl
 
 def PrimrecSuccCondition_3 {L : Type} [Field L] (v : Valuation L Γ) (N : ℤ) (g : L) : Prop :=
-  g = 0 ∨ N ≤ primrecSucc (v g)
+  g = 0 ∨ N ≤ ord (v g)
 
 theorem impLeTrans {L : Type} [Field L] {v : Valuation L Γ} {M N : ℤ} {g : L} (h : M ≤ N)
     (hg : PrimrecSuccCondition_3 v N g) : PrimrecSuccCondition_3 v M g :=
   hg.imp id fun h' => le_trans h h'
 
-theorem primrecSuccBound_10 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0) {g h : L}
-    (hg : g ≠ 0) (hh : h ≠ 0) (hle : v g ≤ v h) : primrecSucc (v h) ≤ primrecSucc (v g) :=
+theorem primrecSuccBound_10 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0) {g h : L}
+    (hg : g ≠ 0) (hh : h ≠ 0) (hle : v g ≤ v h) : ord (v h) ≤ ord (v g) :=
   (primrecSuccIff_37 ((v.ne_zero_iff).2 hg) ((v.ne_zero_iff).2 hh) (hvImpl g) (hvImpl h)).1 hle
 
-theorem inlZeroAdd {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0) {N : ℤ}
+theorem inlZeroAdd {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0) {N : ℤ}
     {g h : L} (hg : PrimrecSuccCondition_3 v N g) (hh : PrimrecSuccCondition_3 v N h) : PrimrecSuccCondition_3 v N (g + h) := by
   by_cases hs : g + h = 0
   · exact Or.inl hs
@@ -812,8 +812,8 @@ theorem inlZeroAdd {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, lo
   · rw [hg0, zero_add]; exact hh
   by_cases listHeightLog : h = 0
   · rw [listHeightLog, add_zero]; exact hg
-  have hg' : N ≤ primrecSucc (v g) := hg.resolve_left hg0
-  have hh' : N ≤ primrecSucc (v h) := hh.resolve_left listHeightLog
+  have hg' : N ≤ ord (v g) := hg.resolve_left hg0
+  have hh' : N ≤ ord (v h) := hh.resolve_left listHeightLog
   have hm := v.map_add g h
   rcases le_total (v g) (v h) with hle | hle
   · rw [max_eq_right hle] at hm
@@ -827,11 +827,11 @@ theorem inlNegZero {L : Type} [Field L] {v : Valuation L Γ} {N : ℤ} {g : L}
   · exact Or.inl (by rw [hg, neg_zero])
   · exact Or.inr (by rw [Valuation.map_neg]; exact hg)
 
-theorem subEqAddNeg_10 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0) {N : ℤ}
+theorem subEqAddNeg_10 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0) {N : ℤ}
     {g h : L} (hg : PrimrecSuccCondition_3 v N g) (hh : PrimrecSuccCondition_3 v N h) : PrimrecSuccCondition_3 v N (g - h) := by
   rw [sub_eq_add_neg]; exact inlZeroAdd hvImpl hg (inlNegZero hh)
 
-theorem sumMembership_72 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0) {N : ℤ}
+theorem sumMembership_72 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0) {N : ℤ}
     {ι : Type} (s : Finset ι) (g : ι → L) (hg : ∀ i ∈ s, PrimrecSuccCondition_3 v N (g i)) :
     PrimrecSuccCondition_3 v N (∑ i ∈ s, g i) :=
   Finset.sum_induction g (PrimrecSuccCondition_3 v N) (fun _ _ => inlZeroAdd hvImpl) (Or.inl rfl) hg
@@ -855,7 +855,7 @@ theorem inrPowZero_2 {L : Type} [Field L] {v : Valuation L Γ} {N : ℤ} {g : L}
     have := inlZeroMul_2 ih hg
     rwa [show (k : ℤ) * N + N = ((k + 1 : ℕ) : ℤ) * N by push_cast; ring] at this
 
-theorem inlInr_126 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logLeNatAbs (v g) = 0) {g : L}
+theorem inlInr_126 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, logSize (v g) = 0) {g : L}
     (hg : v g ≤ 1) : PrimrecSuccCondition_3 v 0 g := by
   by_cases hg0 : g = 0
   · exact Or.inl hg0
@@ -863,35 +863,35 @@ theorem inlInr_126 {L : Type} [Field L] {v : Valuation L Γ} (hvImpl : ∀ g, lo
   have := primrecSuccBound_10 hvImpl hg0 one_ne_zero (by rwa [v.map_one])
   rwa [v.map_one, primrecSuccEqZero_120] at this
 
-theorem gNeZero_3 {L : Type} [Field L] {v : Valuation L Γ} {g : L} (h : primrecSucc (v g) ≠ 0) :
+theorem gNeZero_3 {L : Type} [Field L] {v : Valuation L Γ} {g : L} (h : ord (v g) ≠ 0) :
     g ≠ 0 := by
   rintro rfl
   rw [map_zero] at h
-  exact h (by simp [primrecSucc])
+  exact h (by simp [ord])
 
 theorem uEqPrimrecSucc {L : Type} [Field L] {v : Valuation L Γ} {N : ℤ} {u w F : L} {m : ℕ}
-    (hu : PrimrecSuccCondition_3 v N u) (hm : (m : ℤ) * primrecSucc (v F) ≤ N) :
-    u = 0 ∨ (w ≠ 0 ∧ primrecSucc (v w) ≤ primrecSucc (v u)) ∨ (m : ℤ) * primrecSucc (v F) ≤ primrecSucc (v u) :=
+    (hu : PrimrecSuccCondition_3 v N u) (hm : (m : ℤ) * ord (v F) ≤ N) :
+    u = 0 ∨ (w ≠ 0 ∧ ord (v w) ≤ ord (v u)) ∨ (m : ℤ) * ord (v F) ≤ ord (v u) :=
   hu.elim Or.inl fun h => Or.inr (Or.inr (hm.trans h))
 
 theorem uEqPrimrecSucc_2 {L : Type} [Field L] {v : Valuation L Γ} {u w F : L} {m : ℕ}
-    (hu : PrimrecSuccCondition_3 v (primrecSucc (v w)) u) (hw : w ≠ 0) :
-    u = 0 ∨ (w ≠ 0 ∧ primrecSucc (v w) ≤ primrecSucc (v u)) ∨ (m : ℤ) * primrecSucc (v F) ≤ primrecSucc (v u) :=
+    (hu : PrimrecSuccCondition_3 v (ord (v w)) u) (hw : w ≠ 0) :
+    u = 0 ∨ (w ≠ 0 ∧ ord (v w) ≤ ord (v u)) ∨ (m : ℤ) * ord (v F) ≤ ord (v u) :=
   hu.elim Or.inl fun h => Or.inr (Or.inl ⟨hw, h⟩)
 
-theorem primrecSuccIdentity_111 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) : primrecSucc (γ * δ) = primrecSucc γ + primrecSucc δ := by
+theorem primrecSuccIdentity_111 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) : ord (γ * δ) = ord γ + ord δ := by
   obtain ⟨g, rfl⟩ := WithZero.ne_zero_iff_exists.1 hγ
   obtain ⟨h, rfl⟩ := WithZero.ne_zero_iff_exists.1 hδ
   rw [← WithZero.coe_mul]
-  simp only [primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, toAdd_mul, ofLex_add,
+  simp only [ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, toAdd_mul, ofLex_add,
     Prod.snd_add]
   ring
 
-theorem primrecSuccIdentity_89 {γ : Γ} (hγ : γ ≠ 0) (k : ℕ) : primrecSucc (γ ^ k) = k * primrecSucc γ := by
+theorem primrecSuccIdentity_89 {γ : Γ} (hγ : γ ≠ 0) (k : ℕ) : ord (γ ^ k) = k * ord γ := by
   induction k with
   | zero =>
     have h1 : (1 : Γ) = ((1 : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := rfl
-    simp only [pow_zero, h1, primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, toAdd_one,
+    simp only [pow_zero, h1, ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, toAdd_one,
       ofLex_zero, Prod.snd_zero]
     simp
   | succ k ih =>
@@ -1355,7 +1355,7 @@ theorem polynomialEqZero_35 {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial ℤ} {
   exact hC θ r e1' (Or.inl e2')
 
 theorem polynomialDistinct_15 {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial ℤ}
-    {Φ : MvPolynomial (Fin 2) ℂ} (hC : ElimCondition_2 c f Φ) (rEqZero : f.map (Int.castRingHom ℂ) ≠ 0)
+    {Φ : MvPolynomial (Fin 2) ℂ} (hC : ElimCondition_2 c f Φ) (argumentInProof_438 : f.map (Int.castRingHom ℂ) ≠ 0)
     (hc : Φ.coeff (Finsupp.single 1 Φ.totalDegree) ≠ 0)
     (hdn : (Φ.totalDegree + (Φ.totalDegree - 1)) * Φ.totalDegree ≤ 2 * n ^ 2) :
     (polynomialInProof_116 Φ).resultant (Polynomial.derivative (polynomialInProof_116 Φ)) Φ.totalDegree
@@ -1370,7 +1370,7 @@ theorem polynomialDistinct_15 {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polyn
     have h' : Polynomial.aeval θ R = 0 := by
       rw [Polynomial.coe_aeval_eq_eval]; exact h
     have := polynomialEqZero_35 hC hc θ h'
-    rw [Polynomial.mem_roots rEqZero, Polynomial.IsRoot, hfc, ← algebraMap_int_eq,
+    rw [Polynomial.mem_roots argumentInProof_438, Polynomial.IsRoot, hfc, ← algebraMap_int_eq,
       Polynomial.eval_map_algebraMap]
     exact this
   have hR0Impl : R ≠ 0 := by
@@ -1512,7 +1512,7 @@ theorem fieldInf {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial ℤ} {�
     calc (Φ.totalDegree + (Φ.totalDegree - 1)) * Φ.totalDegree ≤ (2 * n) * n :=
           Nat.mul_le_mul h1 hTotalDegreeIdentity_7
       _ = 2 * n ^ 2 := by ring
-  have rEqZero : f.map (Int.castRingHom ℂ) ≠ 0 := by
+  have argumentInProof_438 : f.map (Int.castRingHom ℂ) ≠ 0 := by
     intro h
     have hf : f = 0 := (Polynomial.map_eq_zero_iff (Int.castRingHom ℂ).injective_int).mp h
     exact hP.cover.1.1.ne_zero (by rw [hf, Polynomial.map_zero])
@@ -1525,7 +1525,7 @@ theorem fieldInf {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial ℤ} {�
     rw [hφ, hG, polynomialEqMvPolynomial_10]; exact hΦ
   have hPolynomialIdentity_50 : Polynomial.eval₂ φ y subalgebraInProof_8 = 0 := by rw [monicInProof_33, Polynomial.eval₂_mul, polynomialEval_19, mul_zero]
   obtain ⟨colIdentityMemValuationSubring, hP1⟩ := polynomialIdentity_221 hx hgen subalgebraInProof_8 hSubalgebraEqPolynomialCoeff hPolynomialIdentity_50 G polynomialEval_19 e he
-  obtain ⟨hR0Impl, W, hW⟩ := polynomialDistinct_15 (n := n) hP.cover.2 rEqZero hc hdn
+  obtain ⟨hR0Impl, W, hW⟩ := polynomialDistinct_15 (n := n) hP.cover.2 argumentInProof_438 hc hdn
   have hRenameIdentity : G.natDegree = Φ.totalDegree := polynomialEqTotalDegree_3 hc
   obtain ⟨p, q, -, -, hpq⟩ := Polynomial.exists_mul_add_mul_eq_C_resultant G
     (Polynomial.derivative G) (m := Φ.totalDegree) (n := Φ.totalDegree - 1) hRenameIdentity.le
@@ -1772,7 +1772,7 @@ theorem coeffFinsupp_3 {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial �
   have polynomialAeval_27 : aeval ![x, y] Φ = 0 := hP.field.2.2.2.1
   have hDn : Φ.totalDegree ≤ n := hP.vanishingIdealEqIdeal.2
   have hy : IsIntegralPolynomialCondition x y := aevalPolynomial_7 Φ _ hNatDegreeLeN hc0 polynomialAeval_27
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     intro h; apply hP.cover.1.1.ne_zero; rw [h, Polynomial.map_zero]
   refine ⟨?_, ?_⟩
   · intro e he m
@@ -1780,7 +1780,7 @@ theorem coeffFinsupp_3 {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial �
     set algebraMapIdentity_5 := f.map (Int.castRingHom ℂ) with hfq
     have hfx : Polynomial.aeval x algebraMapIdentity_5 = Polynomial.aeval x f := by
       rw [hfq, ← algebraMap_int_eq, Polynomial.aeval_map_algebraMap]
-    have hPolynomialDistinct_13 : algebraMapIdentity_5 ≠ 0 := (Polynomial.map_ne_zero_iff (RingHom.injective_int _)).2 rEqZero
+    have hPolynomialDistinct_13 : algebraMapIdentity_5 ≠ 0 := (Polynomial.map_ne_zero_iff (RingHom.injective_int _)).2 argumentInProof_438
     set g := algebraMapIdentity_5 ^ (m + 2 * n ^ 2) with hg
     have hg0 : g ≠ 0 := pow_ne_zero _ hPolynomialDistinct_13
     have hgd : g.natDegree = (m + 2 * n ^ 2) * f.natDegree := by
@@ -2294,7 +2294,7 @@ theorem boundRangeLeTrans {n : ℕ} {f : Polynomial ℤ} {L : Type} [Field L] [A
   obtain ⟨M, hM1, hM2⟩ := natDegreeEqPolynomial_9 x y m S cf hS hy P
   set t := P.totalDegree + m with ht
   set φ : Polynomial ℂ := (f.map (Int.castRingHom ℂ)) ^ (2 * n ^ 2) with hφ
-  have hConstantCoeffEqZero : φ ≠ 0 := pow_ne_zero _ hf
+  have argumentInProof_407 : φ ≠ 0 := pow_ne_zero _ hf
   have sumSubtypeAddSumSubtype_2 : Polynomial.aeval x φ = Polynomial.aeval x f ^ (2 * n ^ 2) := by
     rw [hφ, map_pow, ← algebraMap_int_eq, Polynomial.aeval_map_algebraMap]
   have hmonImpl : M.charpoly.Monic := Matrix.charpoly_monic M
@@ -2322,7 +2322,7 @@ theorem boundRangeLeTrans {n : ℕ} {f : Polynomial ℤ} {L : Type} [Field L] [A
   have hg0 : g ≠ 0 := by
     intro h0
     rw [h0, Polynomial.coeff_zero] at hgm
-    exact pow_ne_zero _ hConstantCoeffEqZero hgm.symm
+    exact pow_ne_zero _ argumentInProof_407 hgm.symm
   have hNatDegreeMapOfLeadingCoeffNeZero : g.natDegree = m := by
     apply le_antisymm
     · rw [Polynomial.natDegree_le_iff_coeff_eq_zero]
@@ -2331,7 +2331,7 @@ theorem boundRangeLeTrans {n : ℕ} {f : Polynomial ℤ} {L : Type} [Field L] [A
         Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), zero_mul]
     · apply Polynomial.le_natDegree_of_ne_zero
       rw [hgm]
-      exact pow_ne_zero _ hConstantCoeffEqZero
+      exact pow_ne_zero _ argumentInProof_407
   have hminImpl : minpoly (Polynomial ℂ) e ∣ g := minpoly.isIntegrallyClosed_dvd he hgeImpl
   have hme : (minpoly (Polynomial ℂ) e).Monic := minpoly.monic he
   set μ := minpoly (Polynomial ℂ) e with hμ
@@ -2393,9 +2393,9 @@ theorem boundRangeLeTrans {n : ℕ} {f : Polynomial ℤ} {L : Type} [Field L] [A
 theorem coverNeZero {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial ℤ} {Φ : MvPolynomial (Fin 2) ℂ} {L : Type} [Field L]
     [Algebra ℂ L] {x y : L} (hP : CardSubmoduleCondition_3 n c f Φ L x y) : MatrixConditionQuantitativeCondition n f x y ∧ MvPolynomialAevalCondition_39 n x y := by
   obtain ⟨hde, hdn, S, cf, hS, hy⟩ := totalDegreeEqAlgebraMap_2 hP
-  have rEqZero : f ≠ 0 := fun h => hP.cover.1.1.ne_zero (by rw [h, Polynomial.map_zero])
+  have argumentInProof_438 : f ≠ 0 := fun h => hP.cover.1.1.ne_zero (by rw [h, Polynomial.map_zero])
   have hf : f.map (Int.castRingHom ℂ) ≠ 0 :=
-    (Polynomial.map_ne_zero_iff (Int.cast_injective (α := ℂ))).mpr rEqZero
+    (Polynomial.map_ne_zero_iff (Int.cast_injective (α := ℂ))).mpr argumentInProof_438
   exact ⟨boundRangeLeTrans x y _ hde hdn hP.field.2.1 hf S cf hS hy,
     totalDegreeAeval_4 x y _ hde hdn S cf hS hy⟩
 
@@ -2513,13 +2513,13 @@ theorem hcondAlg {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial ℤ} {�
   have hG0Impl : G ≠ 0 := by
     intro h
     have h0 : Polynomial.aeval x f = 0 := congrArg Subtype.val h
-    have rEqZero : f ≠ 0 := by
+    have argumentInProof_438 : f ≠ 0 := by
       rintro rfl
       have hs := hP.cover.1.1
       rw [Polynomial.map_zero] at hs
       exact Polynomial.not_separable_zero hs
     have hm0 : f.map (algebraMap ℤ ℂ) ≠ 0 :=
-      (Polynomial.map_ne_zero_iff (algebraMap ℤ ℂ).injective_int).mpr rEqZero
+      (Polynomial.map_ne_zero_iff (algebraMap ℤ ℂ).injective_int).mpr argumentInProof_438
     exact hx ⟨_, hm0, (Polynomial.aeval_map_algebraMap ℂ x f).trans h0⟩
   obtain ⟨b, c, hbc⟩ := uEqAdd hU0Impl (pow_ne_zero m hG0Impl) (w := W) (fun P errInProof_16 => by
     have hAsIdealEqIsPrime : G ∈ P.asIdeal := P.isPrime.mem_of_pow_mem m errInProof_16
@@ -2528,7 +2528,7 @@ theorem hcondAlg {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial ℤ} {�
       refine (hT _).mpr ⟨⟨hlg, fun q => ?_⟩, ⟨t, ht⟩, hlt G hAsIdealEqIsPrime⟩
       rcases eq_or_ne q 0 with rfl | hq
       · rw [map_zero, map_zero]
-        simp [primrecSucc]
+        simp [ord]
       have hAlgebraMapEqBy_40 : IsIntegralPolynomialCondition x (algebraMap ℂ L q) := by
         rw [← Polynomial.aeval_C x q]
         exact isIntegral_algebraMap
@@ -2545,7 +2545,7 @@ theorem hcondAlg {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial ℤ} {�
         rw [h, zero_mul] at hAddBound_19
         exact zero_ne_one hAddBound_19
       have h1 := subgroupZMod_3 Q hAevalGtElim
-      change primrecSucc (valuationInProof_53 L P (algebraMap ℂ L q)) = _ at h1
+      change ord (valuationInProof_53 L P (algebraMap ℂ L q)) = _ at h1
       rw [h1, Nat.cast_eq_zero]
       refine multiplicity_eq_zero_of_not_dvd ?_
       rw [Ideal.dvd_span_singleton]
@@ -2557,15 +2557,15 @@ theorem hcondAlg {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial ℤ} {�
       refine Or.inl ⟨hPolynomialGtAlgebraMap, ?_⟩
       have e1 := subgroupZMod_3 W hPolynomialGtAlgebraMap
       have e2 := subgroupZMod_3 U hU0Impl
-      change primrecSucc (valuationInProof_53 L P w) = _ at e1
-      change primrecSucc (valuationInProof_53 L P u) = _ at e2
+      change ord (valuationInProof_53 L P w) = _ at e1
+      change ord (valuationInProof_53 L P u) = _ at e2
       rw [e1, e2] at hwu
       exact_mod_cast hwu
     · refine Or.inr ?_
       have e1 := subgroupZMod_3 G hG0Impl
       have e2 := subgroupZMod_3 U hU0Impl
-      change primrecSucc (valuationInProof_53 L P (Polynomial.aeval x f)) = _ at e1
-      change primrecSucc (valuationInProof_53 L P u) = _ at e2
+      change ord (valuationInProof_53 L P (Polynomial.aeval x f)) = _ at e1
+      change ord (valuationInProof_53 L P u) = _ at e2
       rw [e1, e2] at hfu
       rw [← Ideal.span_singleton_pow, FiniteMultiplicity.multiplicity_pow P.prime
         (FiniteMultiplicity.of_prime_left P.prime (by simpa using hG0Impl))]
@@ -2642,13 +2642,13 @@ theorem polynomialNeZero_23 {L : Type} [Field L] [Algebra ℂ L] {x : L} (hx : T
 
 theorem primrecSuccIdentity_138 {L : Type} [Field L] [Algebra ℂ L] {x : L} {v : Valuation L Γ}
     (hx : Transcendental ℂ x) (hvImpl : PlaceImpl ℂ v) {a b : Polynomial ℂ} (ha : a ≠ 0) (hb : b ≠ 0) :
-    primrecSucc (v (Polynomial.aeval x (a * b))) =
-      primrecSucc (v (Polynomial.aeval x a)) + primrecSucc (v (Polynomial.aeval x b)) := by
+    ord (v (Polynomial.aeval x (a * b))) =
+      ord (v (Polynomial.aeval x a)) + ord (v (Polynomial.aeval x b)) := by
   rw [map_mul]
   exact (primrecSuccIdentity_19 hvImpl.1).2.1 _ _ (polynomialNeZero_23 hx ha) (polynomialNeZero_23 hx hb)
 
 theorem primrecSuccEqZero_118 {L : Type} [Field L] [Algebra ℂ L] {x : L} {v : Valuation L Γ}
-    (hvImpl : PlaceImpl ℂ v) {c : Polynomial ℂ} (hc : IsUnit c) : primrecSucc (v (Polynomial.aeval x c)) = 0 := by
+    (hvImpl : PlaceImpl ℂ v) {c : Polynomial ℂ} (hc : IsUnit c) : ord (v (Polynomial.aeval x c)) = 0 := by
   obtain ⟨r, -, rfl⟩ := Polynomial.isUnit_iff.mp hc
   rw [Polynomial.aeval_C]
   exact hvImpl.2 r
@@ -2662,17 +2662,17 @@ theorem polynomialLeOne_6 {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ
 theorem primrecSuccNonpos_6 {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L] {x : L}
     {v : Valuation L Γ} (hf : (f.map (Int.castRingHom ℂ)).Separable) (hvImpl : PlaceImpl ℂ v)
     (hfx : v (Polynomial.aeval x f) < 1) {a b : Polynomial ℂ} (hab : IsCoprime a b)
-    (ha : 0 < primrecSucc (v (Polynomial.aeval x a))) : primrecSucc (v (Polynomial.aeval x b)) ≤ 0 := by
+    (ha : 0 < ord (v (Polynomial.aeval x a))) : ord (v (Polynomial.aeval x b)) ≤ 0 := by
   by_contra hb
   push Not at hb
   obtain ⟨u, w, h⟩ := hab
   have hA := primrecSuccIdentity_19 hvImpl.1
-  have hNeInProof : ∀ q : Polynomial ℂ, 0 < primrecSucc (v (Polynomial.aeval x q)) →
+  have hNeInProof : ∀ q : Polynomial ℂ, 0 < ord (v (Polynomial.aeval x q)) →
       Polynomial.aeval x q ≠ 0 := by
     intro q hq h0
     rw [h0, map_zero, primrecSuccEqZero_108] at hq
     exact lt_irrefl 0 hq
-  have key : ∀ q r : Polynomial ℂ, 0 < primrecSucc (v (Polynomial.aeval x q)) →
+  have key : ∀ q r : Polynomial ℂ, 0 < ord (v (Polynomial.aeval x q)) →
       v (Polynomial.aeval x (r * q)) < 1 := by
     intro q r hq
     rw [map_mul, map_mul]
@@ -2687,19 +2687,19 @@ theorem primrecSuccNonpos_6 {f : Polynomial ℤ} {L : Type} [Field L] [Algebra �
 theorem primrecSuccDivisibility_2 {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L] {x : L}
     {v : Valuation L Γ} (hf : (f.map (Int.castRingHom ℂ)).Separable) (hx : Transcendental ℂ x)
     (hvImpl : PlaceImpl ℂ v) (hfx : v (Polynomial.aeval x f) < 1) (c : Polynomial ℂ) :
-    primrecSucc (v (Polynomial.aeval x f)) ∣ primrecSucc (v (Polynomial.aeval x c)) := by
+    ord (v (Polynomial.aeval x f)) ∣ ord (v (Polynomial.aeval x c)) := by
   have hA := primrecSuccIdentity_19 hvImpl.1
   have hstalk := polynomialIdentity_105 f x
   have hF0 : f.map (Int.castRingHom ℂ) ≠ 0 := hf.ne_zero
-  have hpos : 0 < primrecSucc (v (Polynomial.aeval x (f.map (Int.castRingHom ℂ)))) := by
+  have hpos : 0 < ord (v (Polynomial.aeval x (f.map (Int.castRingHom ℂ)))) := by
     rw [hstalk]
     exact (hA.2.2.2.2.1 _ (by rw [← hstalk]; exact polynomialNeZero_23 hx hF0)).mp hfx
-  have hex : ∀ g : Polynomial ℂ, 0 < primrecSucc (v (Polynomial.aeval x g)) →
-      ∃ p, Prime p ∧ p ∣ g ∧ 0 < primrecSucc (v (Polynomial.aeval x p)) := by
+  have hex : ∀ g : Polynomial ℂ, 0 < ord (v (Polynomial.aeval x g)) →
+      ∃ p, Prime p ∧ p ∣ g ∧ 0 < ord (v (Polynomial.aeval x p)) := by
     intro g
     refine UniqueFactorizationMonoid.induction_on_prime (P := fun g : Polynomial ℂ =>
-      0 < primrecSucc (v (Polynomial.aeval x g)) → ∃ p, Prime p ∧ p ∣ g ∧
-        0 < primrecSucc (v (Polynomial.aeval x p))) g ?_ ?_ ?_
+      0 < ord (v (Polynomial.aeval x g)) → ∃ p, Prime p ∧ p ∣ g ∧
+        0 < ord (v (Polynomial.aeval x p))) g ?_ ?_ ?_
     · intro h
       rw [map_zero, map_zero, primrecSuccEqZero_108] at h
       exact absurd h (lt_irrefl 0)
@@ -2708,7 +2708,7 @@ theorem primrecSuccDivisibility_2 {f : Polynomial ℤ} {L : Type} [Field L] [Alg
       exact absurd h (lt_irrefl 0)
     · intro a q ha hq ih h
       rw [primrecSuccIdentity_138 hx hvImpl hq.ne_zero ha] at h
-      by_cases hq' : 0 < primrecSucc (v (Polynomial.aeval x q))
+      by_cases hq' : 0 < ord (v (Polynomial.aeval x q))
       · exact ⟨q, hq, dvd_mul_right q a, hq'⟩
       · obtain ⟨p, hp, hpa, hp'⟩ := ih (by omega)
         exact ⟨p, hp, dvd_mul_of_dvd_right hpa q, hp'⟩
@@ -2724,18 +2724,18 @@ theorem primrecSuccDivisibility_2 {f : Polynomial ℤ} {L : Type} [Field L] [Alg
     ((Irreducible.coprime_iff_not_dvd hp.irreducible).mpr hpg) hpp
   have hg2 := (hA.2.2.2.1 _ (polynomialNeZero_23 hx hg0)).mp (polynomialLeOne_6 hf hvImpl hfx g)
   rw [← hstalk, hg, primrecSuccIdentity_138 hx hvImpl hp.ne_zero hg0,
-    show primrecSucc (v (Polynomial.aeval x g)) = 0 by omega, add_zero]
+    show ord (v (Polynomial.aeval x g)) = 0 by omega, add_zero]
   refine UniqueFactorizationMonoid.induction_on_prime (P := fun c : Polynomial ℂ =>
-    primrecSucc (v (Polynomial.aeval x p)) ∣ primrecSucc (v (Polynomial.aeval x c))) c ?_ ?_ ?_
-  · show primrecSucc (v (Polynomial.aeval x p)) ∣ primrecSucc (v (Polynomial.aeval x 0))
+    ord (v (Polynomial.aeval x p)) ∣ ord (v (Polynomial.aeval x c))) c ?_ ?_ ?_
+  · show ord (v (Polynomial.aeval x p)) ∣ ord (v (Polynomial.aeval x 0))
     rw [map_zero, map_zero, primrecSuccEqZero_108]
     exact dvd_zero _
   · intro u hu
-    show primrecSucc (v (Polynomial.aeval x p)) ∣ primrecSucc (v (Polynomial.aeval x u))
+    show ord (v (Polynomial.aeval x p)) ∣ ord (v (Polynomial.aeval x u))
     rw [primrecSuccEqZero_118 hvImpl hu]
     exact dvd_zero _
   · intro a q ha hq ih
-    show primrecSucc (v (Polynomial.aeval x p)) ∣ primrecSucc (v (Polynomial.aeval x (q * a)))
+    show ord (v (Polynomial.aeval x p)) ∣ ord (v (Polynomial.aeval x (q * a)))
     rw [primrecSuccIdentity_138 hx hvImpl hq.ne_zero ha]
     refine dvd_add ?_ ih
     by_cases hpq : p ∣ q
@@ -2745,13 +2745,13 @@ theorem primrecSuccDivisibility_2 {f : Polynomial ℤ} {L : Type} [Field L] [Alg
     · have h1 := primrecSuccNonpos_6 hf hvImpl hfx
         ((Irreducible.coprime_iff_not_dvd hp.irreducible).mpr hpq) hpp
       have h2 := (hA.2.2.2.1 _ (polynomialNeZero_23 hx hq.ne_zero)).mp (polynomialLeOne_6 hf hvImpl hfx q)
-      rw [show primrecSucc (v (Polynomial.aeval x q)) = 0 by omega]
+      rw [show ord (v (Polynomial.aeval x q)) = 0 by omega]
       exact dvd_zero _
 
 theorem primrecSuccDivisibility_4 {L : Type} [Field L] [Algebra ℂ L] {x : L} {v : Valuation L Γ}
-    (hvImpl : ∀ g, logLeNatAbs (v g) = 0) (k : ℕ)
-    (hk : ∀ c : Polynomial ℂ, (k : ℤ) ∣ primrecSucc (v (Polynomial.aeval x c))) (q : ℂ⟮x⟯) (hq : q ≠ 0) :
-    (k : ℤ) ∣ primrecSucc (v (q : L)) := by
+    (hvImpl : ∀ g, logSize (v g) = 0) (k : ℕ)
+    (hk : ∀ c : Polynomial ℂ, (k : ℤ) ∣ ord (v (Polynomial.aeval x c))) (q : ℂ⟮x⟯) (hq : q ≠ 0) :
+    (k : ℤ) ∣ ord (v (q : L)) := by
   obtain ⟨-, hA2, hA3, -⟩ := primrecSuccIdentity_19 hvImpl
   obtain ⟨r, s, hrs⟩ := (mem_adjoin_simple_iff (F := ℂ) (α := x) (q : L)).1 q.2
   have hq' : (q : L) ≠ 0 := by simpa using hq
@@ -2767,8 +2767,8 @@ theorem primrecSuccDivisibility_4 {L : Type} [Field L] [Algebra ℂ L] {x : L} {
   exact dvd_add (hk r) (dvd_neg.2 (hk s))
 
 theorem kLeFinrank_3 {L : Type} [Field L] [Algebra ℂ L] {x : L} {v : Valuation L Γ}
-    (hvImpl : ∀ g, logLeNatAbs (v g) = 0) (hfin : FiniteDimensional ℂ⟮x⟯ L) (k : ℕ)
-    (hk : ∀ c : Polynomial ℂ, (k : ℤ) ∣ primrecSucc (v (Polynomial.aeval x c))) (t : L) (ht : primrecSucc (v t) = 1) :
+    (hvImpl : ∀ g, logSize (v g) = 0) (hfin : FiniteDimensional ℂ⟮x⟯ L) (k : ℕ)
+    (hk : ∀ c : Polynomial ℂ, (k : ℤ) ∣ ord (v (Polynomial.aeval x c))) (t : L) (ht : ord (v t) = 1) :
     k ≤ finrank ℂ⟮x⟯ L := by
   rcases Nat.eq_zero_or_pos k with rfl | _
   · exact Nat.zero_le _
@@ -2776,14 +2776,14 @@ theorem kLeFinrank_3 {L : Type} [Field L] [Algebra ℂ L] {x : L} {v : Valuation
   have ht0Impl : t ≠ 0 := by
     rintro rfl
     rw [Valuation.map_zero] at ht
-    simp [primrecSucc] at ht
+    simp [ord] at ht
   have hli : LinearIndependent ℂ⟮x⟯ (fun j : Fin k => t ^ (j : ℕ)) := by
     rw [Fintype.linearIndependent_iff]
     intro g hg
     by_contra hNeInProof
     push Not at hNeInProof
     simp only [IntermediateField.smul_def, smul_eq_mul] at hg
-    let o : Fin k → ℤ := fun j => primrecSucc (v ((g j : L) * t ^ (j : ℕ)))
+    let o : Fin k → ℤ := fun j => ord (v ((g j : L) * t ^ (j : ℕ)))
     have hSneImpl : (Finset.univ.filter (fun j => g j ≠ 0)).Nonempty := by
       obtain ⟨i, hi⟩ := hNeInProof
       exact ⟨i, by simp [hi]⟩
@@ -2837,7 +2837,7 @@ theorem kLeFinrank_3 {L : Type} [Field L] [Algebra ℂ L] {x : L} {v : Valuation
     · rw [h, add_zero] at hg
       exact mul_ne_zero hMapZeroDistinct_6 (pow_ne_zero _ ht0Impl) hg
     · have heq := eq_neg_of_add_eq_zero_left hg
-      have ho : o i0 = primrecSucc (v (∑ j ∈ Finset.univ.erase i0, (g j : L) * t ^ (j : ℕ))) := by
+      have ho : o i0 = ord (v (∑ j ∈ Finset.univ.erase i0, (g j : L) * t ^ (j : ℕ))) := by
         simp only [o]
         rw [heq, Valuation.map_neg]
       linarith
@@ -3001,7 +3001,7 @@ theorem existsPolynomialAeval_3 {L : Type} [Field L] [Algebra ℂ L] {x : L} (hx
 theorem primrecSuccDistinct_6 {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial ℤ} {Φ : MvPolynomial (Fin 2) ℂ} {L : Type} [Field L]
     [Algebra ℂ L] {x y : L} {T : Finset (Valuation L Γ)} (hP : CardSubmoduleCondition_3 n c f Φ L x y) (hT : subgroupInProof_10 f x T) :
     Polynomial.aeval x f ≠ 0 ∧ (∀ v ∈ T, ∀ e, IsIntegralPolynomialCondition x e → v e ≤ 1) ∧
-      (∀ v ∈ T, primrecSucc (v (Polynomial.aeval x f)) ≤ Φ.totalDegree) ∧
+      (∀ v ∈ T, ord (v (Polynomial.aeval x f)) ≤ Φ.totalDegree) ∧
       ∀ g : L, ∃ a s : L, IsIntegralPolynomialCondition x a ∧ IsIntegralPolynomialCondition x s ∧ s ≠ 0 ∧ g = a / s := by
   have hx : Transcendental ℂ x := hP.field.2.1
   have hsep := castRingHomSeparable_7 hP.cover.1.1
@@ -3017,8 +3017,8 @@ theorem primrecSuccDistinct_6 {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polyn
   intro v hvImpl
   obtain ⟨hplImpl, ⟨t, ht⟩, hlt⟩ := (hT v).1 hvImpl
   have hA := primrecSuccIdentity_19 hplImpl.1
-  have hpos : 0 < primrecSucc (v (Polynomial.aeval x f)) := (hA.2.2.2.2.1 _ hfx).1 hlt
-  have hk := kLeFinrank_3 hplImpl.1 hfin (primrecSucc (v (Polynomial.aeval x f))).toNat
+  have hpos : 0 < ord (v (Polynomial.aeval x f)) := (hA.2.2.2.2.1 _ hfx).1 hlt
+  have hk := kLeFinrank_3 hplImpl.1 hfin (ord (v (Polynomial.aeval x f))).toNat
     (fun c => by
       rw [Int.toNat_of_nonneg hpos.le]
       exact primrecSuccDivisibility_2 hsep hx hplImpl hlt c) t ht
@@ -3097,7 +3097,7 @@ theorem existsHfvHv {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L] {x
   have hwz : w = s * z := by rw [hw, hz]; field_simp
   have hw0 : w ≠ 0 := by rw [hwz]; exact mul_ne_zero hs0 hz0Impl
   have hwI : IsIntegralPolynomialCondition x w := polynomialAeval_20 ha hs q
-  set m : ℕ := 1 + (primrecSucc (v s)).toNat + (primrecSucc (v' s)).toNat with hm
+  set m : ℕ := 1 + (ord (v s)).toNat + (ord (v' s)).toNat with hm
   obtain ⟨b, c, hb, hc, hsbImpl⟩ := hM s w hs hwI m (by
     intro u hu
     right; left
@@ -3105,15 +3105,15 @@ theorem existsHfvHv {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L] {x
     obtain ⟨⟨hlu, -⟩, -, -⟩ := (hT u).1 hu
     have subgroupZMod := primrecSuccIdentity_19 hlu
     rw [hwz, subgroupZMod.2.1 _ _ hs0 hz0Impl]
-    have : ¬ 0 < primrecSucc (u z) := fun h => hq1Impl u hu ((subgroupZMod.2.2.2.2.1 _ hz0Impl).2 h)
+    have : ¬ 0 < ord (u z) := fun h => hq1Impl u hu ((subgroupZMod.2.2.2.2.1 _ hz0Impl).2 h)
     omega)
-  have hfm : ∀ u ∈ T, primrecSucc (u s) < m → u (Polynomial.aeval x f ^ m * c) < u s := by
+  have hfm : ∀ u ∈ T, ord (u s) < m → u (Polynomial.aeval x f ^ m * c) < u s := by
     intro u hu hlt
     obtain ⟨⟨hlu, -⟩, -, hfu⟩ := (hT u).1 hu
     have subgroupZMod := primrecSuccIdentity_19 hlu
-    have hf1 : 0 < primrecSucc (u (Polynomial.aeval x f)) := (subgroupZMod.2.2.2.2.1 _ hfx).1 hfu
+    have hf1 : 0 < ord (u (Polynomial.aeval x f)) := (subgroupZMod.2.2.2.2.1 _ hfx).1 hfu
     have hpowImpl := primrecSuccIdentity_172 hlu hfx m
-    have hmle : (m : ℤ) ≤ m * primrecSucc (u (Polynomial.aeval x f)) :=
+    have hmle : (m : ℤ) ≤ m * ord (u (Polynomial.aeval x f)) :=
       le_mul_of_one_le_right (Nat.cast_nonneg m) hf1
     have hlt' : u (Polynomial.aeval x f ^ m) < u s := by
       refine lt_of_not_ge fun h => ?_
@@ -3140,8 +3140,8 @@ theorem existsHfvHv {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L] {x
       exact (Valuation.map_sub v' _ _).trans (max_le le_rfl (hfm v' hv' (by omega)).le)
     have h2 := (subgroupZMod.2.2.2.2.2.2.1 _ _ (mul_ne_zero hw0 hb0Impl) hs0).1 h1
     rw [subgroupZMod.2.1 _ _ hw0 hb0Impl, hwz, subgroupZMod.2.1 _ _ hs0 hz0Impl] at h2
-    have h3 : primrecSucc (v' z) < 0 := by
-      have : ¬ 0 ≤ primrecSucc (v' z) := fun h => absurd ((subgroupZMod.2.2.2.1 _ hz0Impl).2 h) (not_le.2 hByIdentity_706)
+    have h3 : ord (v' z) < 0 := by
+      have : ¬ 0 ≤ ord (v' z) := fun h => absurd ((subgroupZMod.2.2.2.1 _ hz0Impl).2 h) (not_le.2 hByIdentity_706)
       omega
     exact (subgroupZMod.2.2.2.2.1 _ hb0Impl).2 (by omega)
 
@@ -3166,15 +3166,15 @@ theorem prodMembership_19 {L : Type} [Field L] [Algebra ℂ L] {x : L} {ι : Typ
 theorem primrecSuccIdentity_91 {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L] {x : L}
     {T : Finset (Valuation L Γ)} {D : ℕ} (hT : subgroupInProof_10 f x T) (hfx : Polynomial.aeval x f ≠ 0)
     (hM : PrimrecSuccPolynomialCondition_2 f x T) (hI : ∀ v ∈ T, ∀ e, IsIntegralPolynomialCondition x e → v e ≤ 1)
-    (hD : ∀ v ∈ T, primrecSucc (v (Polynomial.aeval x f)) ≤ D)
+    (hD : ∀ v ∈ T, ord (v (Polynomial.aeval x f)) ≤ D)
     (hβ : ∀ v ∈ T, ∀ v' ∈ T, v ≠ v' → ∃ β, IsIntegralPolynomialCondition x β ∧ v β = 1 ∧ v' β < 1)
     {v : Valuation L Γ} (hvImpl : v ∈ T) (M : ℕ) :
-    ∃ ε, IsIntegralPolynomialCondition x ε ∧ (ε = 1 ∨ (M : ℤ) ≤ primrecSucc (v (ε - 1))) ∧
-      ∀ v' ∈ T, v' ≠ v → ε = 0 ∨ (M : ℤ) ≤ primrecSucc (v' ε) := by
+    ∃ ε, IsIntegralPolynomialCondition x ε ∧ (ε = 1 ∨ (M : ℤ) ≤ ord (v (ε - 1))) ∧
+      ∀ v' ∈ T, v' ≠ v → ε = 0 ∨ (M : ℤ) ≤ ord (v' ε) := by
   classical
   obtain ⟨mvPolynomialInProof_37, -, hvf⟩ := (hT v).1 hvImpl
-  have hvl : ∀ g, logLeNatAbs (v g) = 0 := mvPolynomialInProof_37.1
-  have hlg : ∀ v' ∈ T, ∀ g, logLeNatAbs (v' g) = 0 := fun v' hv' => ((hT v').1 hv').1.1
+  have hvl : ∀ g, logSize (v g) = 0 := mvPolynomialInProof_37.1
+  have hlg : ∀ v' ∈ T, ∀ g, logSize (v' g) = 0 := fun v' hv' => ((hT v').1 hv').1.1
   have hβ' : ∀ v' : Valuation L Γ, ∃ β : L,
       v' ∈ T → v' ≠ v → IsIntegralPolynomialCondition x β ∧ v β = 1 ∧ v' β < 1 := by
     intro v'
@@ -3200,7 +3200,7 @@ theorem primrecSuccIdentity_91 {f : Polynomial ℤ} {L : Type} [Field L] [Algebr
     intro h
     rw [h, map_zero] at hMultiplicative_4
     exact zero_ne_one hMultiplicative_4
-  have hXDistinct : ∀ v' ∈ T, v' ≠ v → 1 ≤ primrecSucc (v' P) := by
+  have hXDistinct : ∀ v' ∈ T, v' ≠ v → 1 ≤ ord (v' P) := by
     intro v' logInProof_174 hNeInProof
     have hmem : v' ∈ T.erase v := Finset.mem_erase.2 ⟨hNeInProof, logInProof_174⟩
     have hR0Impl : ∏ v'' ∈ (T.erase v).erase v', B v'' ≠ 0 :=
@@ -3219,8 +3219,8 @@ theorem primrecSuccIdentity_91 {f : Polynomial ℤ} {L : Type} [Field L] [Algebr
   have hw0 : w ≠ 0 := hw ▸ pow_ne_zero _ hP0
   have hvw : v w = 1 := by rw [hw, map_pow, hMultiplicative_4, one_pow]
   have hMultiplicative_2 := primrecSuccIdentity_19 hvl
-  have hPrimrecSuccIdentity_7 : primrecSucc (v w) = 0 := (hMultiplicative_2.2.2.2.2.2.1 _ hw0).1 hvw
-  have hwo : ∀ v' ∈ T, v' ≠ v → (K : ℤ) ≤ primrecSucc (v' w) := by
+  have hPrimrecSuccIdentity_7 : ord (v w) = 0 := (hMultiplicative_2.2.2.2.2.2.1 _ hw0).1 hvw
+  have hwo : ∀ v' ∈ T, v' ≠ v → (K : ℤ) ≤ ord (v' w) := by
     intro v' logInProof_174 hNeInProof
     rw [hw, primrecSuccIdentity_196 (hlg v' logInProof_174) hP0]
     exact le_mul_of_one_le_right (Nat.cast_nonneg K) (hXDistinct v' logInProof_174 hNeInProof)
@@ -3237,7 +3237,7 @@ theorem primrecSuccIdentity_91 {f : Polynomial ℤ} {L : Type} [Field L] [Algebr
     · right; right
       have h1 := hwo v' logInProof_174 hNeInProof
       have hd := hD v' logInProof_174
-      have h2 : (M : ℤ) * primrecSucc (v' (Polynomial.aeval x f)) ≤ M * D :=
+      have h2 : (M : ℤ) * ord (v' (Polynomial.aeval x f)) ≤ M * D :=
         mul_le_mul_of_nonneg_left hd (Int.natCast_nonneg M)
       have h3 : (M : ℤ) * D ≤ K := by rw [hK]; push_cast; omega
       omega)
@@ -3254,15 +3254,15 @@ theorem primrecSuccIdentity_91 {f : Polynomial ℤ} {L : Type} [Field L] [Algebr
         intro h
         rw [h, zero_mul] at key
         exact hc0 (neg_eq_zero.1 key.symm)
-      have rEqZero : Polynomial.aeval x f ^ M ≠ 0 := left_ne_zero_of_mul hc0
+      have argumentInProof_438 : Polynomial.aeval x f ^ M ≠ 0 := left_ne_zero_of_mul hc0
       have hCoeffEqPosOfNeZero : c ≠ 0 := right_ne_zero_of_mul hc0
-      have hk := congrArg (fun g => primrecSucc (v g)) key
+      have hk := congrArg (fun g => ord (v g)) key
       simp only [Valuation.map_neg] at hk
-      rw [hMultiplicative_2.2.1 _ _ hε0 hw0, hMultiplicative_2.2.1 _ _ rEqZero hCoeffEqPosOfNeZero, hPrimrecSuccIdentity_7,
+      rw [hMultiplicative_2.2.1 _ _ hε0 hw0, hMultiplicative_2.2.1 _ _ argumentInProof_438 hCoeffEqPosOfNeZero, hPrimrecSuccIdentity_7,
         primrecSuccIdentity_196 hvl hfx M] at hk
-      have hfacInProof : 0 < primrecSucc (v (Polynomial.aeval x f)) := (hMultiplicative_2.2.2.2.2.1 _ hfx).1 hvf
-      have hSumEqFinsumNonneg : 0 ≤ primrecSucc (v c) := (hMultiplicative_2.2.2.2.1 _ hCoeffEqPosOfNeZero).1 (hI v hvImpl c hc)
-      have : (M : ℤ) ≤ M * primrecSucc (v (Polynomial.aeval x f)) :=
+      have hfacInProof : 0 < ord (v (Polynomial.aeval x f)) := (hMultiplicative_2.2.2.2.2.1 _ hfx).1 hvf
+      have hSumEqFinsumNonneg : 0 ≤ ord (v c) := (hMultiplicative_2.2.2.2.1 _ hCoeffEqPosOfNeZero).1 (hI v hvImpl c hc)
+      have : (M : ℤ) ≤ M * ord (v (Polynomial.aeval x f)) :=
         le_mul_of_one_le_right (Int.natCast_nonneg M) hfacInProof
       omega
   · intro v' logInProof_174 hNeInProof
@@ -3279,13 +3279,13 @@ theorem primrecSuccIdentity_91 {f : Polynomial ℤ} {L : Type} [Field L] [Algebr
 theorem bEqPrimrecSucc {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L] {x : L}
     {T : Finset (Valuation L Γ)} {D : ℕ} (hT : subgroupInProof_10 f x T) (hfx : Polynomial.aeval x f ≠ 0)
     (hM : PrimrecSuccPolynomialCondition_2 f x T) (hI : ∀ v ∈ T, ∀ e, IsIntegralPolynomialCondition x e → v e ≤ 1)
-    (hD : ∀ v ∈ T, primrecSucc (v (Polynomial.aeval x f)) ≤ D)
+    (hD : ∀ v ∈ T, ord (v (Polynomial.aeval x f)) ≤ D)
     (hValuationIdentity : ∀ g : L, ∃ a s : L, IsIntegralPolynomialCondition x a ∧ IsIntegralPolynomialCondition x s ∧ s ≠ 0 ∧ g = a / s)
-    (hε : ∀ v ∈ T, ∀ M : ℕ, ∃ ε, IsIntegralPolynomialCondition x ε ∧ (ε = 1 ∨ (M : ℤ) ≤ primrecSucc (v (ε - 1))) ∧
-      ∀ v' ∈ T, v' ≠ v → ε = 0 ∨ (M : ℤ) ≤ primrecSucc (v' ε))
+    (hε : ∀ v ∈ T, ∀ M : ℕ, ∃ ε, IsIntegralPolynomialCondition x ε ∧ (ε = 1 ∨ (M : ℤ) ≤ ord (v (ε - 1))) ∧
+      ∀ v' ∈ T, v' ≠ v → ε = 0 ∨ (M : ℤ) ≤ ord (v' ε))
     {v : Valuation L Γ} (hvImpl : v ∈ T) (τ : L) (hτ : v τ ≤ 1) (M : ℕ) :
-    ∃ b, IsIntegralPolynomialCondition x b ∧ (b = τ ∨ (M : ℤ) ≤ primrecSucc (v (b - τ))) ∧
-      ∀ v' ∈ T, v' ≠ v → b = 0 ∨ (M : ℤ) ≤ primrecSucc (v' b) := by
+    ∃ b, IsIntegralPolynomialCondition x b ∧ (b = τ ∨ (M : ℤ) ≤ ord (v (b - τ))) ∧
+      ∀ v' ∈ T, v' ≠ v → b = 0 ∨ (M : ℤ) ≤ ord (v' b) := by
   classical
   obtain ⟨a, s, ha, hs, hs0, tendstoAtTop_25⟩ := hValuationIdentity τ
   by_cases ha0 : a = 0
@@ -3294,26 +3294,26 @@ theorem bEqPrimrecSucc {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L]
       exact isIntegral_zero),
     Or.inl ?_, fun _ _ _ => Or.inl rfl⟩
     rw [tendstoAtTop_25, ha0, zero_div]
-  have hplImpl : ∀ w ∈ T, ∀ g, logLeNatAbs (w g) = 0 := fun w hw => ((hT w).1 hw).1.1
-  have hint : ∀ w ∈ T, ∀ e, IsIntegralPolynomialCondition x e → e ≠ 0 → 0 ≤ primrecSucc (w e) := fun w hw e he he0 =>
+  have hplImpl : ∀ w ∈ T, ∀ g, logSize (w g) = 0 := fun w hw => ((hT w).1 hw).1.1
+  have hint : ∀ w ∈ T, ∀ e, IsIntegralPolynomialCondition x e → e ≠ 0 → 0 ≤ ord (w e) := fun w hw e he he0 =>
     ((primrecSuccIdentity_19 (hplImpl w hw)).2.2.2.1 e he0).1 (hI w hw e he)
-  have hf1 : ∀ w ∈ T, 1 ≤ primrecSucc (w (Polynomial.aeval x f)) := by
+  have hf1 : ∀ w ∈ T, 1 ≤ ord (w (Polynomial.aeval x f)) := by
     intro w hw
     have := ((primrecSuccIdentity_19 (hplImpl w hw)).2.2.2.2.1 _ hfx).1 ((hT w).1 hw).2.2
     omega
-  obtain ⟨S0, hS0⟩ : ∃ S0 : ℕ, S0 = ∑ w ∈ T, (primrecSucc (w s)).toNat := ⟨_, rfl⟩
-  have hsS : ∀ w ∈ T, primrecSucc (w s) ≤ S0 := by
+  obtain ⟨S0, hS0⟩ : ∃ S0 : ℕ, S0 = ∑ w ∈ T, (ord (w s)).toNat := ⟨_, rfl⟩
+  have hsS : ∀ w ∈ T, ord (w s) ≤ S0 := by
     intro w hw
-    have h1 : (primrecSucc (w s)).toNat ≤ S0 := hS0 ▸
-      Finset.single_le_sum (f := fun w => (primrecSucc (w s)).toNat) (fun _ _ => Nat.zero_le _) hw
-    have h2 := Int.self_le_toNat (primrecSucc (w s))
+    have h1 : (ord (w s)).toNat ≤ S0 := hS0 ▸
+      Finset.single_le_sum (f := fun w => (ord (w s)).toNat) (fun _ _ => Nat.zero_le _) hw
+    have h2 := Int.self_le_toNat (ord (w s))
     omega
   obtain ⟨m, hm⟩ : ∃ m : ℕ, m = M + S0 + 1 := ⟨_, rfl⟩
   obtain ⟨ε, hIccEqNNReal, hSubMemPow, hε0⟩ := hε v hvImpl (m * D + M + S0 + 1)
   obtain ⟨-, hIdxIdentity, -, hMultiplicative_18, hMultiplicative_15, -, -, htailInProof_4, -⟩ := primrecSuccIdentity_19 (hplImpl v hvImpl)
   have inlInProof_57 : τ ≠ 0 := by rw [tendstoAtTop_25]; exact div_ne_zero ha0 hs0
-  have hPrimrecSuccIdentity_17 : 0 ≤ primrecSucc (v τ) := (hMultiplicative_18 τ inlInProof_57).1 hτ
-  have hasImpl : primrecSucc (v s) ≤ primrecSucc (v a) := by
+  have hPrimrecSuccIdentity_17 : 0 ≤ ord (v τ) := (hMultiplicative_18 τ inlInProof_57).1 hτ
+  have hasImpl : ord (v s) ≤ ord (v a) := by
     have := primrecSuccIdentity_99 (hplImpl v hvImpl) ha0 hs0
     rw [← tendstoAtTop_25] at this
     omega
@@ -3326,8 +3326,8 @@ theorem bEqPrimrecSucc {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L]
           (lt_of_lt_of_le (Nat.cast_pos.mpr (Nat.succ_pos _)) h)
         have := Valuation.map_one_add_of_lt v hlt
         rwa [add_sub_cancel] at this
-  have hcondImpl : ∀ w ∈ T, a * ε = 0 ∨ (s ≠ 0 ∧ primrecSucc (w s) ≤ primrecSucc (w (a * ε))) ∨
-      (m : ℤ) * primrecSucc (w (Polynomial.aeval x f)) ≤ primrecSucc (w (a * ε)) := by
+  have hcondImpl : ∀ w ∈ T, a * ε = 0 ∨ (s ≠ 0 ∧ ord (w s) ≤ ord (w (a * ε))) ∨
+      (m : ℤ) * ord (w (Polynomial.aeval x f)) ≤ ord (w (a * ε)) := by
     intro w hw
     by_cases hwv : w = v
     · rw [hwv]
@@ -3354,7 +3354,7 @@ theorem bEqPrimrecSucc {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L]
     rw [eq_div_iff hs0, hbc]
     ring
   have htail : ∀ w ∈ T, -(Polynomial.aeval x f ^ m * c / s) = 0 ∨
-      (M : ℤ) ≤ primrecSucc (w (-(Polynomial.aeval x f ^ m * c / s))) := by
+      (M : ℤ) ≤ ord (w (-(Polynomial.aeval x f ^ m * c / s))) := by
     intro w hw
     by_cases hc0 : c = 0
     · left
@@ -3373,7 +3373,7 @@ theorem bEqPrimrecSucc {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L]
     have hsplit : b - τ = τ * (ε - 1) + -(Polynomial.aeval x f ^ m * c / s) := by
       rw [hbe, tendstoAtTop_25]
       ring
-    have hOneBound_24 : τ * (ε - 1) = 0 ∨ (M : ℤ) ≤ primrecSucc (v (τ * (ε - 1))) := by
+    have hOneBound_24 : τ * (ε - 1) = 0 ∨ (M : ℤ) ≤ ord (v (τ * (ε - 1))) := by
       by_cases h0 : ε - 1 = 0
       · left
         rw [h0, mul_zero]
@@ -3397,7 +3397,7 @@ theorem bEqPrimrecSucc {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L]
     have hsplit : b = a * ε / s + -(Polynomial.aeval x f ^ m * c / s) := by
       rw [hbe]
       ring
-    have hOneBound_24 : a * ε / s = 0 ∨ (M : ℤ) ≤ primrecSucc (w (a * ε / s)) := by
+    have hOneBound_24 : a * ε / s = 0 ∨ (M : ℤ) ≤ ord (w (a * ε / s)) := by
       rcases hε0 w hw hwv with h | h
       · left
         rw [h, mul_zero, zero_div]
@@ -3417,26 +3417,26 @@ theorem bEqPrimrecSucc {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L]
 
 theorem primrecSuccIdentity_96 {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L] {x : L}
     {T : Finset (Valuation L Γ)} (hT : subgroupInProof_10 f x T)
-    (hb : ∀ v ∈ T, ∀ τ : L, v τ ≤ 1 → ∀ M : ℕ, ∃ b, IsIntegralPolynomialCondition x b ∧ (b = τ ∨ (M : ℤ) ≤ primrecSucc (v (b - τ))) ∧
-      ∀ v' ∈ T, v' ≠ v → b = 0 ∨ (M : ℤ) ≤ primrecSucc (v' b)) :
+    (hb : ∀ v ∈ T, ∀ τ : L, v τ ≤ 1 → ∀ M : ℕ, ∃ b, IsIntegralPolynomialCondition x b ∧ (b = τ ∨ (M : ℤ) ≤ ord (v (b - τ))) ∧
+      ∀ v' ∈ T, v' ≠ v → b = 0 ∨ (M : ℤ) ≤ ord (v' b)) :
     ∀ (τ : Valuation L Γ → L) (m : ℕ), (∀ v ∈ T, v (τ v) ≤ 1) →
-      ∃ e, IsIntegralPolynomialCondition x e ∧ ∀ v ∈ T, e = τ v ∨ (m : ℤ) ≤ primrecSucc (v (e - τ v)) := by
+      ∃ e, IsIntegralPolynomialCondition x e ∧ ∀ v ∈ T, e = τ v ∨ (m : ℤ) ≤ ord (v (e - τ v)) := by
   intro τ m hτ
-  have hb' : ∀ v ∈ T, ∃ b, IsIntegralPolynomialCondition x b ∧ (b = τ v ∨ (m : ℤ) ≤ primrecSucc (v (b - τ v))) ∧
-      ∀ v' ∈ T, v' ≠ v → b = 0 ∨ (m : ℤ) ≤ primrecSucc (v' b) := fun v hvImpl => hb v hvImpl (τ v) (hτ v hvImpl) m
+  have hb' : ∀ v ∈ T, ∃ b, IsIntegralPolynomialCondition x b ∧ (b = τ v ∨ (m : ℤ) ≤ ord (v (b - τ v))) ∧
+      ∀ v' ∈ T, v' ≠ v → b = 0 ∨ (m : ℤ) ≤ ord (v' b) := fun v hvImpl => hb v hvImpl (τ v) (hτ v hvImpl) m
   choose! coeffEqSign hbIImpl hSubmoduleDepIdentity_2 hbo using hb'
   refine ⟨∑ v ∈ T, coeffEqSign v, ?_, ?_⟩
   · letI : Algebra (Polynomial ℂ) L := (Polynomial.aeval (R := ℂ) x).toRingHom.toAlgebra
     exact IsIntegral.sum (R := Polynomial ℂ) _ fun v hvImpl => hbIImpl v hvImpl
   · intro v hvImpl
-    have hlg : ∀ g, logLeNatAbs (v g) = 0 := ((hT v).mp hvImpl).1.1
+    have hlg : ∀ g, logSize (v g) = 0 := ((hT v).mp hvImpl).1.1
     have hA := primrecSuccIdentity_19 hlg
     have hsplit : ∑ v' ∈ T, coeffEqSign v' - τ v = (coeffEqSign v - τ v) + ∑ v' ∈ T.erase v, coeffEqSign v' := by
       rw [← Finset.add_sum_erase T coeffEqSign hvImpl]; ring
-    have hrestImpl : ∑ v' ∈ T.erase v, coeffEqSign v' = 0 ∨ (m : ℤ) ≤ primrecSucc (v (∑ v' ∈ T.erase v, coeffEqSign v')) :=
+    have hrestImpl : ∑ v' ∈ T.erase v, coeffEqSign v' = 0 ∨ (m : ℤ) ≤ ord (v (∑ v' ∈ T.erase v, coeffEqSign v')) :=
       hA.2.2.2.2.2.2.2.2 _ _ _ fun v' hv' =>
         hbo v' (Finset.mem_of_mem_erase hv') v hvImpl (Finset.ne_of_mem_erase hv').symm
-    have hOneBound_24 : coeffEqSign v - τ v = 0 ∨ (m : ℤ) ≤ primrecSucc (v (coeffEqSign v - τ v)) := by
+    have hOneBound_24 : coeffEqSign v - τ v = 0 ∨ (m : ℤ) ≤ ord (v (coeffEqSign v - τ v)) := by
       rcases hSubmoduleDepIdentity_2 v hvImpl with h | h
       · exact Or.inl (sub_eq_zero.mpr h)
       · exact Or.inr h
@@ -3446,16 +3446,16 @@ theorem primrecSuccIdentity_96 {f : Polynomial ℤ} {L : Type} [Field L] [Algebr
 
 theorem primrecSuccIdentity_121 {f : Polynomial ℤ} {L : Type} [Field L] [Algebra ℂ L] {x : L} {T : Finset (Valuation L Γ)}
     {D : ℕ} (hT : subgroupInProof_10 f x T) (hfx : Polynomial.aeval x f ≠ 0) (hM : PrimrecSuccPolynomialCondition_2 f x T)
-    (hI : ∀ v ∈ T, ∀ e, IsIntegralPolynomialCondition x e → v e ≤ 1) (hD : ∀ v ∈ T, primrecSucc (v (Polynomial.aeval x f)) ≤ D)
+    (hI : ∀ v ∈ T, ∀ e, IsIntegralPolynomialCondition x e → v e ≤ 1) (hD : ∀ v ∈ T, ord (v (Polynomial.aeval x f)) ≤ D)
     (hValuationIdentity : ∀ g : L, ∃ a s : L, IsIntegralPolynomialCondition x a ∧ IsIntegralPolynomialCondition x s ∧ s ≠ 0 ∧ g = a / s) :
     ∀ (τ : Valuation L Γ → L) (m : ℕ), (∀ v ∈ T, v (τ v) ≤ 1) →
-      ∃ e, IsIntegralPolynomialCondition x e ∧ ∀ v ∈ T, e = τ v ∨ (m : ℤ) ≤ primrecSucc (v (e - τ v)) := by
+      ∃ e, IsIntegralPolynomialCondition x e ∧ ∀ v ∈ T, e = τ v ∨ (m : ℤ) ≤ ord (v (e - τ v)) := by
   have hβ : ∀ v ∈ T, ∀ v' ∈ T, v ≠ v' → ∃ β, IsIntegralPolynomialCondition x β ∧ v β = 1 ∧ v' β < 1 :=
     fun v hvImpl v' hv' hNeInProof => existsHfvHv hT hfx hM hI hValuationIdentity hvImpl hv' hNeInProof
   have hε := fun v (hvImpl : v ∈ T) (M : ℕ) => primrecSuccIdentity_91 hT hfx hM hI hD hβ hvImpl M
   exact primrecSuccIdentity_96 hT fun v hvImpl τ hτ M => bEqPrimrecSucc hT hfx hM hI hD hValuationIdentity hε hvImpl τ hτ M
 
-theorem oneStrictBound_97 {γ : Γ} (hl : logLeNatAbs γ = 0) (ho : 1 ≤ primrecSucc γ) : γ < 1 := by
+theorem oneStrictBound_97 {γ : Γ} (hl : logSize γ = 0) (ho : 1 ≤ ord γ) : γ < 1 := by
   by_cases h0 : γ = 0
   · rw [h0]; exact zero_lt_one
   · rw [primrecSuccIdentity_179 h0 hl, ← oneIdentity_213, iffLexToLexLtToLex]; omega
@@ -3625,7 +3625,7 @@ theorem sumDistinct_14 {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial �
         exact lt_of_le_of_lt (mul_le_of_le_one_left' (algebraMapLeOne_20 hplImpl c0)) hc1
 
 theorem primrecSuccIdentity_104 {L : Type} [Field L] [Algebra ℂ L] {v : Valuation L Γ}
-    (hvImpl : PlaceImpl ℂ v) {g : L} (hg : g ≠ 0) : v g = multiplicativeOfAdd_2 (-primrecSucc (v g)) :=
+    (hvImpl : PlaceImpl ℂ v) {g : L} (hg : g ≠ 0) : v g = multiplicativeOfAdd_2 (-ord (v g)) :=
   primrecSuccIdentity_179 ((Valuation.ne_zero_iff v).mpr hg) (hvImpl.1 g)
 
 theorem algebraMapEqOne_64 {L : Type} [Field L] [Algebra ℂ L] {v : Valuation L Γ}
@@ -3639,7 +3639,7 @@ theorem algebraMapLeOne_35 {L : Type} [Field L] [Algebra ℂ L] {v : Valuation L
   · exact (algebraMapEqOne_64 hvImpl hq).le
 
 theorem powIdentity_748 {L : Type} [Field L] [Algebra ℂ L] {v : Valuation L Γ}
-    (hvImpl : PlaceImpl ℂ v) {t : L} (ht : primrecSucc (v t) = 1) (k : ℕ) :
+    (hvImpl : PlaceImpl ℂ v) {t : L} (ht : ord (v t) = 1) (k : ℕ) :
     v t ^ k = multiplicativeOfAdd_2 (-k) := by
   induction k with
   | zero => simp [oneIdentity_213]
@@ -3650,7 +3650,7 @@ theorem powIdentity_748 {L : Type} [Field L] [Algebra ℂ L] {v : Valuation L Γ
     ring
 
 theorem powIdentityPowOneLe {L : Type} [Field L] [Algebra ℂ L] {v : Valuation L Γ}
-    (hvImpl : PlaceImpl ℂ v) {t : L} (ht : primrecSucc (v t) = 1) {z : L} (hz : v z < 1) :
+    (hvImpl : PlaceImpl ℂ v) {t : L} (ht : ord (v t) = 1) {z : L} (hz : v z < 1) :
     v z ≤ v t := by
   by_cases z0 : z = 0
   · simp [z0]
@@ -3662,8 +3662,8 @@ theorem powIdentityPowOneLe {L : Type} [Field L] [Algebra ℂ L] {v : Valuation 
   omega
 
 theorem primrecSuccBound_11 {L : Type} [Field L] [Algebra ℂ L] {v : Valuation L Γ}
-    (hvImpl : PlaceImpl ℂ v) {t : L} (ht : primrecSucc (v t) = 1) {z : L} (z0 : z ≠ 0) {k : ℕ}
-    (h : v z ≤ v t ^ k) : (k : ℤ) ≤ primrecSucc (v z) := by
+    (hvImpl : PlaceImpl ℂ v) {t : L} (ht : ord (v t) = 1) {z : L} (z0 : z ≠ 0) {k : ℕ}
+    (h : v z ≤ v t ^ k) : (k : ℤ) ≤ ord (v z) := by
   rw [powIdentity_748 hvImpl ht, primrecSuccIdentity_104 hvImpl z0, iffLexToLexLeToLex_2] at h
   omega
 
@@ -3679,7 +3679,7 @@ def submoduleInProof_617 {L : Type} [Field L] [Algebra ℂ L] (v : Valuation L �
 
 theorem finrankBound_114 {L : Type} [Field L] [Algebra ℂ L] {v : Valuation L Γ} {D : Type}
     [AddCommGroup D] [Module ℂ D] [FiniteDimensional ℂ D] (hvImpl : PlaceImpl ℂ v) {t : L}
-    (ht : primrecSucc (v t) = 1) (hm : ∀ g : Fin 2 → L, (∀ j, v (g j) ≤ 1) →
+    (ht : ord (v t) = 1) (hm : ∀ g : Fin 2 → L, (∀ j, v (g j) ≤ 1) →
       ∃ q : Fin 2 → ℂ, q ≠ 0 ∧ v (∑ j, q j • g j) < 1) (e : D →ₗ[ℂ] L) (m : ℕ) :
     finrank ℂ ((submoduleInProof_617 v hvImpl t m).comap e) ≤
       finrank ℂ ((submoduleInProof_617 v hvImpl t (m + 1)).comap e) + 1 := by
@@ -3723,7 +3723,7 @@ theorem finrankBound_114 {L : Type} [Field L] [Algebra ℂ L] {v : Valuation L �
 
 theorem finrankBound_115 {L : Type} [Field L] [Algebra ℂ L] {v : Valuation L Γ} {D : Type}
     [AddCommGroup D] [Module ℂ D] [FiniteDimensional ℂ D] (hvImpl : PlaceImpl ℂ v) {t : L}
-    (ht : primrecSucc (v t) = 1) (hm : ∀ g : Fin 2 → L, (∀ j, v (g j) ≤ 1) →
+    (ht : ord (v t) = 1) (hm : ∀ g : Fin 2 → L, (∀ j, v (g j) ≤ 1) →
       ∃ q : Fin 2 → ℂ, q ≠ 0 ∧ v (∑ j, q j • g j) < 1) (e : D →ₗ[ℂ] L)
     (hint : ∀ d, v (e d) ≤ 1) (k : ℕ) :
     finrank ℂ D ≤ finrank ℂ ((submoduleInProof_617 v hvImpl t k).comap e) + k := by
@@ -3762,7 +3762,7 @@ theorem oneBound_463 {L : Type} [Field L] [Algebra ℂ L] {v : Valuation L Γ} (
     v x ≤ 1 := by
   by_contra hx
   push Not at hx
-  have rEqZero : f ≠ 0 := Polynomial.ne_zero_of_natDegree_gt hf
+  have argumentInProof_438 : f ≠ 0 := Polynomial.ne_zero_of_natDegree_gt hf
   have hd := sumEqPow_21 hx (Finset.range (f.natDegree + 1)) (fun i => (f.coeff i : L)) id
     f.natDegree (by simp) ?_ ?_
   · rw [Polynomial.aeval_eq_sum_range] at h
@@ -3772,7 +3772,7 @@ theorem oneBound_463 {L : Type} [Field L] [Algebra ℂ L] {v : Valuation L Γ} (
   · show v ((f.coeff f.natDegree : ℤ) : L) = 1
     rw [← map_intCast (algebraMap ℂ L)]
     refine algebraMapEqOne_64 hvImpl ?_
-    exact_mod_cast Polynomial.leadingCoeff_ne_zero.mpr rEqZero
+    exact_mod_cast Polynomial.leadingCoeff_ne_zero.mpr argumentInProof_438
   · intro i hi _
     simp only [Finset.mem_range] at hi
     refine ⟨by simp only [id]; omega, ?_⟩
@@ -3942,10 +3942,10 @@ theorem totalDegreeHarith {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomia
   have hinj : ∀ g, e g = 0 → g = 0 := fun g hg =>
     gEqZero_21 hZImpl hMulNonneg_5 hsupp I
       (fun p hp => Finset.mem_range.mp (Finset.mem_product.mp hp).2) g hg
-  have hplImpl : ∀ v ∈ T, PlaceImpl ℂ v ∧ (∃ t, primrecSucc (v t) = 1) ∧ v (Polynomial.aeval x f) < 1 :=
+  have hplImpl : ∀ v ∈ T, PlaceImpl ℂ v ∧ (∃ t, ord (v t) = 1) ∧ v (Polynomial.aeval x f) < 1 :=
     fun v hvImpl => (hT v).mp hvImpl
-  let tt : Valuation L Γ → L := fun v => if h : ∃ t, primrecSucc (v t) = 1 then h.choose else 0
-  have httImpl : ∀ v ∈ T, primrecSucc (v (tt v)) = 1 := fun v hvImpl => by
+  let tt : Valuation L Γ → L := fun v => if h : ∃ t, ord (v t) = 1 then h.choose else 0
+  have httImpl : ∀ v ∈ T, ord (v (tt v)) = 1 := fun v hvImpl => by
     simp only [tt, dif_pos (hplImpl v hvImpl).2.1]
     exact (hplImpl v hvImpl).2.1.choose_spec
   have hint : ∀ v ∈ T, ∀ g, v (e g) ≤ 1 := by
@@ -4019,7 +4019,7 @@ theorem natDegreeWMembership {n : ℕ} {f : Polynomial ℤ} {L : Type} [Field L]
     (heq : u = w * b + Polynomial.aeval x f ^ m * e) :
     MvPolynomialTotalDegreeCondition_54 n f x y (2 * n ^ 2 * f.natDegree + IntermediateFieldUnfoldInlCondition + wMembership_2 + BbImpl) e := by
   obtain ⟨ComapIdentityIsGaloisCondition, hAsIdealIff, hu⟩ := hu
-  obtain ⟨submoduleInProof_12, hMvPolynomialEqZero_2, hw⟩ := hw
+  obtain ⟨submoduleInProof_12, argumentInProof_415, hw⟩ := hw
   obtain ⟨PbImpl, hPb, hb⟩ := hb
   have hupImpl : aeval ![x, y] (Polynomial.aeval (X 0 : MvPolynomial (Fin 2) ℂ) f) =
       Polynomial.aeval x f := by
@@ -4034,7 +4034,7 @@ theorem natDegreeWMembership {n : ℕ} {f : Polynomial ℤ} {L : Type} [Field L]
       have h1 := (totalDegree_pow (Polynomial.aeval (X 0 : MvPolynomial (Fin 2) ℂ) f)
         (2 * n ^ 2)).trans (Nat.mul_le_mul_left (2 * n ^ 2) (polynomialLeNatDegree_7 f))
       linarith
-    · refine (totalDegree_mul _ _).trans ((Nat.add_le_add hMvPolynomialEqZero_2 hPb).trans ?_)
+    · refine (totalDegree_mul _ _).trans ((Nat.add_le_add argumentInProof_415 hPb).trans ?_)
       generalize 2 * n ^ 2 * f.natDegree = K
       omega
   · rw [map_sub, map_mul, map_mul, map_pow, hupImpl, hu, hw, hb, map_pow, ← algebraMap_int_eq,
@@ -4074,15 +4074,15 @@ theorem coverNatDegreeMap {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomia
   have hdegImpl : f.natDegree ≤ 6 * n ^ 2 := hP.cover.1.2.1
   have hf : f.map (Int.castRingHom ℂ) ≠ 0 := by
     have hq : f.map (Int.castRingHom ℚ) ≠ 0 := hsep.ne_zero
-    have rEqZero : f ≠ 0 := fun h => hq (by rw [h, Polynomial.map_zero])
-    exact (Polynomial.map_ne_zero_iff (RingHom.injective_int (Int.castRingHom ℂ))).2 rEqZero
+    have argumentInProof_438 : f ≠ 0 := fun h => hq (by rw [h, Polynomial.map_zero])
+    exact (Polynomial.map_ne_zero_iff (RingHom.injective_int (Int.castRingHom ℂ))).2 argumentInProof_438
   refine ⟨wMembershipHw hf hdegImpl hM hR hN hW, ?_⟩
-  have hplImpl : ∀ v ∈ T, (∀ g, logLeNatAbs (v g) = 0) ∧ primrecSucc (v 1) = 0 := fun v hvImpl => by
+  have hplImpl : ∀ v ∈ T, (∀ g, logSize (v g) = 0) ∧ ord (v 1) = 0 := fun v hvImpl => by
     obtain ⟨hp, -, -⟩ := (hT v).1 hvImpl
     exact ⟨hp.1, by simpa using hp.2 1⟩
   have hfv : ∀ v ∈ T, v (Polynomial.aeval x f) < 1 := fun v hvImpl => ((hT v).1 hvImpl).2.2
-  let τ : Valuation L Γ → L := fun v => if h : ∃ t, primrecSucc (v t) = 1 then h.choose else 0
-  have hτ : ∀ v ∈ T, primrecSucc (v (τ v)) = 1 := fun v hvImpl => by
+  let τ : Valuation L Γ → L := fun v => if h : ∃ t, ord (v t) = 1 then h.choose else 0
+  have hτ : ∀ v ∈ T, ord (v (τ v)) = 1 := fun v hvImpl => by
     have h := ((hT v).1 hvImpl).2.1
     simp only [τ]
     split_ifs with h'
@@ -4091,13 +4091,13 @@ theorem coverNatDegreeMap {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomia
   have inlInProof_57 : ∀ v ∈ T, τ v ≠ 0 := fun v hvImpl h => by
     have := hτ v hvImpl
     rw [h, map_zero] at this
-    simp [primrecSucc] at this
+    simp [ord] at this
   have hτ1 : ∀ v ∈ T, v (τ v) ≤ 1 := fun v hvImpl =>
     ((primrecSuccIff_50 (hplImpl v hvImpl).1 (inlInProof_57 v hvImpl) one_ne_zero).2
       (by rw [(hplImpl v hvImpl).2, hτ v hvImpl]; norm_num)).trans_eq (map_one v)
   obtain ⟨e, he, hSingleIdentityDivisibility⟩ := hI.2.2 τ 2 hτ1
   obtain ⟨ϖ, w, hϖ, hw, hee, hnum⟩ := hR e he 2
-  have hValuationEqWithZero_2 : ∀ v ∈ T, primrecSucc (v ϖ) = 1 := by
+  have hValuationEqWithZero_2 : ∀ v ∈ T, ord (v ϖ) = 1 := by
     intro v hvImpl
     rcases primrecSuccIdentity_110 (hplImpl v hvImpl).1 (hplImpl v hvImpl).2 (hfv v hvImpl) (hI.1 v hvImpl w hw) hee (hSingleIdentityDivisibility v hvImpl)
       with h | h
@@ -4106,7 +4106,7 @@ theorem coverNatDegreeMap {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomia
     · have hNeInProof : ϖ - τ v ≠ 0 := by
         intro h0
         rw [h0, map_zero] at h
-        simp [primrecSucc] at h
+        simp [ord] at h
       have hlt : v (ϖ - τ v) < v (τ v) := by
         rw [← not_le, primrecSuccIff_50 (hplImpl v hvImpl).1 (inlInProof_57 v hvImpl) hNeInProof, hτ v hvImpl]
         push_cast at h
@@ -4121,7 +4121,7 @@ theorem coverNatDegreeMap {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomia
     simp only [σ]
     split_ifs <;> simp
   have hE : ∀ i a, ∃ e', IsIntegralPolynomialCondition x e' ∧ MvPolynomialTotalDegreeCondition_54 n f x y ((boundRangeBound_2 n + 2 * n ^ 2) * f.natDegree + n) e' ∧
-      ∀ v ∈ T, e' = σ i a v ∨ (boundRangeBound_2 n : ℤ) ≤ primrecSucc (v (e' - σ i a v)) := by
+      ∀ v ∈ T, e' = σ i a v ∨ (boundRangeBound_2 n : ℤ) ≤ ord (v (e' - σ i a v)) := by
     intro i a
     obtain ⟨e, he, hSingleIdentityDivisibility⟩ := hI.2.2 (σ i a) (boundRangeBound_2 n) (hσ1 i a)
     obtain ⟨e', w, heImpl, hw, hee, hnum⟩ := hR e he (boundRangeBound_2 n)
@@ -4378,8 +4378,8 @@ theorem natDegreeMulLeMulLeft {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polyn
     have := Nat.mul_le_mul_left (2 * n ^ 2) hP.cover.1.2.1
     nlinarith
   have hf : f.map (Int.castRingHom ℂ) ≠ 0 := by
-    have rEqZero : f ≠ 0 := fun h => hP.cover.1.1.ne_zero (by rw [h, Polynomial.map_zero])
-    exact (Polynomial.map_ne_zero_iff (Int.castRingHom ℂ).injective_int).2 rEqZero
+    have argumentInProof_438 : f ≠ 0 := fun h => hP.cover.1.1.ne_zero (by rw [h, Polynomial.map_zero])
+    exact (Polynomial.map_ne_zero_iff (Int.castRingHom ℂ).injective_int).2 argumentInProof_438
   have hLeTransIdentity : 1 ≤ n ^ 4 := Nat.one_le_pow _ _ hn
   have hPowEqPowLePowRight_223 : n ^ 4 ≤ n ^ 6 := Nat.pow_le_pow_right hn (by norm_num)
   have hPowEqPowLePowRight_203 : n ^ 5 ≤ n ^ 6 := Nat.pow_le_pow_right hn (by norm_num)
@@ -4398,8 +4398,8 @@ theorem natDegreeMulLeMulLeft {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polyn
     have := totalDegreeNatDegree_2 (n := n) f x y 1
     rw [map_one, totalDegree_one, zero_add] at this
     exact multiplicativeInProof_6 (by omega) this
-  have hplImpl : ∀ v ∈ T, ∀ g, logLeNatAbs (v g) = 0 := fun v hvImpl => ((hT v).1 hvImpl).1.1
-  have hfo : ∀ v ∈ T, primrecSucc (v (Polynomial.aeval x f)) ≤ n := fun v hvImpl =>
+  have hplImpl : ∀ v ∈ T, ∀ g, logSize (v g) = 0 := fun v hvImpl => ((hT v).1 hvImpl).1.1
+  have hfo : ∀ v ∈ T, ord (v (Polynomial.aeval x f)) ≤ n := fun v hvImpl =>
     (hI.2.1 v hvImpl).trans (by exact_mod_cast hP.vanishingIdealEqIdeal.2)
   have hOneStrictBound_5 : ∀ v ∈ T, PrimrecSuccCondition_3 v 1 ϖ := fun v hvImpl => Or.inr (hTvImpl v hvImpl).1.ge
   have hz : ∀ v ∈ T, ∀ e, IsIntegralPolynomialCondition x e → PrimrecSuccCondition_3 v 0 e := fun v hvImpl e he =>
@@ -4451,7 +4451,7 @@ theorem natDegreeMulLeMulLeft {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polyn
     have hpowN : MvPolynomialTotalDegreeCondition_54 n f x y (180 * n ^ 4) (ϖ ^ (a : ℕ)) := by
       rw [hk]
       exact multiplicativeInProof_6 (by nlinarith) (succPowSucc_34 hf hN hByIdentity_150 hNormEqNormPow k)
-    have hclImpl : ∀ v ∈ T, cl v = (i, a) → primrecSucc (v (natDegreeNeEval c 1 x y i)) = ((a : ℕ) : ℤ) := by
+    have hclImpl : ∀ v ∈ T, cl v = (i, a) → ord (v (natDegreeNeEval c 1 x y i)) = ((a : ℕ) : ℤ) := by
       intro v hvImpl h
       have hl := (hm v hvImpl).1
       rw [h] at hl
@@ -4500,16 +4500,16 @@ theorem natDegreeMulLeMulLeft {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polyn
   · linear_combination lamInProof_91
 
 theorem primrecSuccNonneg_51 {L : Type} [Field L] [Algebra ℂ L] {v : Valuation L Γ}
-    (hvImpl : PlaceImpl ℂ v) {g : L} (hg : v g ≤ 1) : 0 ≤ primrecSucc (v g) := by
+    (hvImpl : PlaceImpl ℂ v) {g : L} (hg : v g ≤ 1) : 0 ≤ ord (v g) := by
   by_cases h0 : v g = 0
-  · simp [primrecSucc, h0]
+  · simp [ord, h0]
   obtain ⟨t, ht⟩ := WithZero.ne_zero_iff_exists.1 h0
   have hl := hvImpl.1 g
   rw [← ht] at hg hl ⊢
   have h1 : (1 : Γ) = ((1 : Multiplicative (ℝ ×ₗ ℤ)) : Γ) := rfl
   rw [h1, WithZero.coe_le_coe, ← Multiplicative.toAdd_le, toAdd_one, Prod.Lex.le_iff,
     ofLex_zero] at hg
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at hl ⊢
+  simp only [logSize, ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at hl ⊢
   rcases hg with hg | ⟨-, hg⟩
   · rw [hl] at hg
     exact absurd hg (lt_irrefl _)
@@ -4658,10 +4658,10 @@ theorem coverAeval {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial ℤ} 
   obtain ⟨hByIdentity_150, ⟨hMultiplicative_23, hMultiplicative_16, hMultiplicative_12⟩, -, hε, hvImpl⟩ := hp
   obtain ⟨hn, hDA, hCover_15, hCover_24, hCover_16, hNBound_4⟩ := oneLeBoundRange hAevalEqMulLeMulRight hP.cover.1.2.1
   have hAI : IsIntegralPolynomialCondition x (aeval ![x, y] A) := aevalInProof_39 (polynomialAeval_16 hP) A
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hAevalEqMulLeMulRight
-  have hfm : f.map (Int.castRingHom ℂ) ≠ 0 := (Polynomial.map_ne_zero_iff Int.cast_injective).2 rEqZero
+  have hfm : f.map (Int.castRingHom ℂ) ≠ 0 := (Polynomial.map_ne_zero_iff Int.cast_injective).2 argumentInProof_438
   have hPolynomialIdentity_26 : Polynomial.aeval x (f.map (Int.castRingHom ℂ)) = Polynomial.aeval x f := by
     rw [← algebraMap_int_eq]
     exact Polynomial.aeval_map_algebraMap ℂ x f
@@ -4695,8 +4695,8 @@ theorem coverAeval {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial ℤ} 
           _ = 7560 * n ^ 6 := by ring
       omega
     have hvalImpl : ∀ v ∈ T, ε i a * aeval ![x, y] A = 0 ∨
-        (ϖ ^ k ≠ 0 ∧ primrecSucc (v (ϖ ^ k)) ≤ primrecSucc (v (ε i a * aeval ![x, y] A))) ∨
-        ((boundRangeBound_2 n : ℕ) : ℤ) * primrecSucc (v (Polynomial.aeval x f)) ≤ primrecSucc (v (ε i a * aeval ![x, y] A)) := by
+        (ϖ ^ k ≠ 0 ∧ ord (v (ϖ ^ k)) ≤ ord (v (ε i a * aeval ![x, y] A))) ∨
+        ((boundRangeBound_2 n : ℕ) : ℤ) * ord (v (Polynomial.aeval x f)) ≤ ord (v (ε i a * aeval ![x, y] A)) := by
       intro v hvT
       by_cases hu : ε i a * aeval ![x, y] A = 0
       · exact Or.inl hu
@@ -4706,13 +4706,13 @@ theorem coverAeval {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial ℤ} 
       have hElimEqWithZero_2 : v ϖ ≠ 0 := by
         intro h
         rw [h] at hOneStrictBound_5
-        simp [primrecSucc] at hOneStrictBound_5
+        simp [ord] at hOneStrictBound_5
       have hValuationDistinct_25 : ϖ ≠ 0 := (Valuation.ne_zero_iff v).1 hElimEqWithZero_2
       refine ⟨pow_ne_zero _ hValuationDistinct_25, ?_⟩
       have hOverBound : PlaceImpl ℂ v := ((hT v).1 hvT).1
       rw [map_pow, primrecSuccIdentity_89 hElimEqWithZero_2, hOneStrictBound_5, map_mul,
         primrecSuccIdentity_111 ((Valuation.ne_zero_iff v).2 hLeftNeZeroOfMulDistinct) ((Valuation.ne_zero_iff v).2 hA0Impl)]
-      have hε0 : 0 ≤ primrecSucc (v (ε i a)) := primrecSuccNonneg_51 hOverBound (hI.1 v hvT _ hIccEqNNReal)
+      have hε0 : 0 ≤ ord (v (ε i a)) := primrecSuccNonneg_51 hOverBound (hI.1 v hvT _ hIccEqNNReal)
       have hCoefEqSumNonneg := hAv v hvT
       by_cases hc : cl v = (i, a)
       · rw [hc] at hCoefEqSumNonneg

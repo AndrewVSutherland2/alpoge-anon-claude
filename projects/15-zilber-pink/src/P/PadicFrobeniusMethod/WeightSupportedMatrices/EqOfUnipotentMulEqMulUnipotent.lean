@@ -81,7 +81,7 @@ theorem StdIsUnitSepKaData.eq_of_unipotent_mul_eq_mul_unipotent (γ : StdIsUnitS
   rw [← mul_assoc, s2, one_mul] at h2
   ext a b
   simpa [diagonalFMembership] using existsNeZeroInjective (submoduleEqM (h2.aevalIff_3 (H.wt b)) (h.inlGtInr _) (diagonalFMembershipIdentity_3 γ.toTwoFamGenSymData hu _) (diagonalFMembershipIdentity_3 γ.toTwoFamGenSymData hu' _) e) a b
-theorem diagonalFMembershipIdentity_2 : PureShimura.isKillingDistinct H.L R * diagonalFMembership H R 0 = diagonalFMembership H R 0 * PureShimura.isKillingDistinct H.L R := Matrix.ext fun a b => by
+theorem diagonalFMembershipIdentity_2 : PureShimura.killingMatrix H.L R * diagonalFMembership H R 0 = diagonalFMembership H R 0 * PureShimura.killingMatrix H.L R := Matrix.ext fun a b => by
   rw [diagonalFMembership, mul_diagonal, diagonal_mul]
   by_cases f : H.wt a + H.wt b = 0
   · simp [eq_neg_of_add_eq_zero_right f]
@@ -90,7 +90,7 @@ theorem diagonalFMembershipIdentity_2 : PureShimura.isKillingDistinct H.L R * di
       have h1 := H.grImpl _ _ _ (left_ne_zero_of_mul z)
       rw [H.grImpl _ _ _ (right_ne_zero_of_mul z), ← add_assoc] at h1
       simpa using h1)
-    simp [PureShimura.isKillingDistinct, this]
+    simp [PureShimura.killingMatrix, this]
 theorem singleEqDiagonal_5 (hi : H.wt i = 0) : ad H.L R (Pi.single i 1) = diagonal fun a => (H.L.c i a a : R) := by
   rw [derivativeEqCoeff]; ext a b
   by_cases f : a = b
@@ -112,7 +112,7 @@ theorem diagonalFMembershipIdentity_4 [IsDomain R] (γ : TwoFamGenSymData H R) (
   have h1 : gᵀ * diagonalFMembership H R 0 = diagonalFMembership H R 0 * gᵀ * diagonalFMembership H R 0 := Matrix.ext fun a b => by
     rw [diagonalFMembership, mul_diagonal, mul_diagonal, diagonal_mul, transpose_apply]
     by_cases p : H.wt a = 0 <;> by_cases q : H.wt b = 0 <;> simp [p, q, h0]
-  have h2 : PureShimura.isKillingDistinct H.L R * g' = gᵀ * PureShimura.isKillingDistinct H.L R := by
+  have h2 : PureShimura.killingMatrix H.L R * g' = gᵀ * PureShimura.killingMatrix H.L R := by
     conv_lhs => rw [← hm.isKillingDistinct e]
     rw [mul_assoc, e, mul_one]
   refine ((isUnit_iff_isUnit_det _).2 γ.isKillingDistinct).mul_left_cancel ?_
@@ -172,7 +172,7 @@ theorem StdIsUnitSepKaData.submoduleZModEqAlg [Nontrivial R] (γ : StdIsUnitSepK
   choose r r1 r2 using this
   refine ⟨r, r1, fun g ⟨a, w, b⟩ => ?_⟩
   choose f hf using b.1.ex γ.toTwoFamGenSymData a
-  obtain ⟨q1Impl, finsuppStrictBound, q2Impl, q3Impl⟩ := r2 f ⟨g, a, w, b, fun j => (hf j).1⟩
+  obtain ⟨q1Impl, argumentInProof_399, q2Impl, q3Impl⟩ := r2 f ⟨g, a, w, b, fun j => (hf j).1⟩
   exact ⟨f, γ.adjoinRootMaximalIdeal h2 a q1Impl (fun s t z => b.1 s t (by rwa [← (hf t).1, q3Impl])) q2Impl.1⟩
 
 theorem unitRangeFilter : ForAllDataSubringCondition := fun n l H σ => by

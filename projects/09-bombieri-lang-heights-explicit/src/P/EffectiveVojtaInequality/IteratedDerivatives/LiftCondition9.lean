@@ -194,7 +194,7 @@ private theorem algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g
   obtain ⟨H, hH, ⟨hd, hn⟩, hz⟩ := hx
   exact ⟨H, hH, ⟨hd.trans h, hn.trans (Nat.pow_le_pow_right (by norm_num) h)⟩, hz⟩
 
-private theorem mvPolynomialMemIdealIdentity (G : ℕ → ℕ) (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G)
+private theorem mvPolynomialMemIdealIdentity (G : ℕ → ℕ) (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G)
     (hD : EtaleCoordinatesDerivationCondition G) (HasDerivAtCondition : EtaleCoordinates) (r g : ℕ) (v : Fin r → Derivation ℚ HasDerivAtCondition.K HasDerivAtCondition.K)
     (hX : HasDerivAtCondition.CardNatAbsCondition g) (hvImpl : HasDerivAtCondition.LinearIndependentCondition g v) :
     ∃ (σ : Type) (_ : Fintype σ) (u : σ → HasDerivAtCondition.K) (j : Fin HasDerivAtCondition.s → σ)
@@ -225,8 +225,8 @@ private theorem mvPolynomialMemIdealIdentity (G : ℕ → ℕ) (hG : ValuationCo
   let E : FieldCharZeroCharZeroQuotData := { K := HasDerivAtCondition.K, τ := Fin HasDerivAtCondition.m ⊕ Fin HasDerivAtCondition.s, y := HasDerivAtCondition.y, indep := hind }
   obtain ⟨hr, hvf, -, -⟩ := hD HasDerivAtCondition g (Fin r) v hX hvImpl
   rw [Fintype.card_fin] at hr
-  have hDerivativeIdentity_2 : g ≤ G g := (hG.valuationStrictBound_2 g).le
-  have hgd : g ≤ G (G g) := hDerivativeIdentity_2.trans (hG.valuationStrictBound_2 _).le
+  have hDerivativeIdentity_2 : g ≤ G g := (hG.lt_apply g).le
+  have hgd : g ≤ G (G g) := hDerivativeIdentity_2.trans (hG.lt_apply _).le
   have hfam : E.FamImpl (G g) x := by
     refine ⟨?_, hCardEqBy_63.trans hDerivativeIdentity_2, fun l => algOfSize hDerivativeIdentity_2 (hx l)⟩
     show card (Fin HasDerivAtCondition.m ⊕ Fin HasDerivAtCondition.s) ≤ G g
@@ -295,7 +295,7 @@ private theorem mvPolynomialMemIdealIdentity (G : ℕ → ℕ) (hG : ValuationCo
     exact Nat.add_le_add hCardEqBy_63 (Nat.mul_le_mul (hr.trans
       (by simp only [Fintype.card_sum, Fintype.card_fin] at hcard; omega)) hCardEqBy_63)
   · rintro (l | p)
-    · rw [hul]; exact algOfSize (hgd.trans (hG.valuationStrictBound_2 _).le) (hx l)
+    · rw [hul]; exact algOfSize (hgd.trans (hG.lt_apply _).le) (hx l)
     · rw [valueNeZero_14]
       have hxd : ∀ l, AlgOfSize d E.y (x l) := fun l => algOfSize hgd (hx l)
       have := (hS.2.1 E d ξ).1 x _ hxd ⟨1, B p.1 p.2,
@@ -318,25 +318,25 @@ private theorem mvPolynomialMemIdealIdentity (G : ℕ → ℕ) (hG : ValuationCo
       calc g * (d * 4 ^ d) ≤ (g + 1) * ((d + 1) * 4 ^ d) := by gcongr <;> omega
         _ = _ := by ring
 
-private theorem addBound_251 {G : ℕ → ℕ} (hG : ValuationCondition G) {g b : ℕ} (hgb : g ≤ b) :
+private theorem addBound_251 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g b : ℕ} (hgb : g ≤ b) :
     2 * G (G g) + 3 ≤ G^[4] b ∧ (g + 1) * (G (G g) + 1) * 4 ^ G (G g) ≤ G^[5] b ∧
       g + g * g ≤ G^[2] b := by
-  have hd : G (G g) ≤ G^[2] b := hG.powLeSize (i := 2) le_rfl hgb
+  have hd : G (G g) ≤ G^[2] b := hG.iterate_mono (i := 2) le_rfl hgb
   have hPowEqLeTrans_2 : 1000 ≤ G^[2] b := hG.powBoundInProof_7 b
   have hg0 : g ≤ G^[0] b := hgb
   have hg2 : g ≤ G^[2] b := hG.up hg0 (by norm_num)
   have h2 : 2 ≤ G^[2] b := le_trans (by norm_num) hPowEqLeTrans_2
   have h1 : 1 ≤ G^[2] b := le_trans (by norm_num) hPowEqLeTrans_2
   have h4 : 4 ≤ G^[2] b := le_trans (by norm_num) hPowEqLeTrans_2
-  refine ⟨hG.add_memInProof (hG.mulLeMax h2 hd) (hG.up (le_trans (by norm_num) hPowEqLeTrans_2) (by norm_num)), ?_,
-    hG.add_memInProof (hG.up hg0 (by norm_num)) (hG.mulLeMax hg0 hg0)⟩
-  exact hG.mulLeMax (hG.mulLeMax (hG.add_memInProof hg2 h1) (hG.add_memInProof hd h1))
-    (hG.up (hG.derivIdealSheafIterate_pow_le h4 hd) (by norm_num))
+  refine ⟨hG.add_le_iterate_succ (hG.mul_le_iterate_succ h2 hd) (hG.up (le_trans (by norm_num) hPowEqLeTrans_2) (by norm_num)), ?_,
+    hG.add_le_iterate_succ (hG.up hg0 (by norm_num)) (hG.mul_le_iterate_succ hg0 hg0)⟩
+  exact hG.mul_le_iterate_succ (hG.mul_le_iterate_succ (hG.add_le_iterate_succ hg2 h1) (hG.add_le_iterate_succ hd h1))
+    (hG.up (hG.pow_le_iterate_succ h4 hd) (by norm_num))
 
 theorem liftCondition_87 : LiftCondition_99 := by
   intro G G' hL hS hD HasDerivAtCondition r g v hX hvImpl
   classical
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   obtain ⟨σ, _, u, j, Q, hN, hsize, hj, hQ, hq, hR⟩ := mvPolynomialMemIdealIdentity G hG hS hD HasDerivAtCondition r g v hX hvImpl
   obtain ⟨hEvalIdeal, -, hUnivGtGood_2⟩ := addBound_251 hG (le_refl g)
   let e := Fintype.equivFin σ
@@ -361,12 +361,12 @@ theorem liftCondition_87 : LiftCondition_99 := by
   have hn : n ≤ G^[0] bbImpl := show n ≤ bbImpl by omega
   have hk : k ≤ G^[0] bbImpl := show k ≤ bbImpl by omega
   have hm : m ≤ G^[0] bbImpl := show m ≤ bbImpl by omega
-  have hnk : n * k ≤ G^[1] bbImpl := hG.mulLeMax hn hk
-  have hmqImpl : m * q ≤ G^[5] bbImpl := hG.mulLeMax (hG.up hm (by norm_num)) hqb
-  have hPowLeMul_5 : n * k + m * q ≤ G^[6] bbImpl := hG.add_memInProof (hG.up hnk (by norm_num)) hmqImpl
+  have hnk : n * k ≤ G^[1] bbImpl := hG.mul_le_iterate_succ hn hk
+  have hmqImpl : m * q ≤ G^[5] bbImpl := hG.mul_le_iterate_succ (hG.up hm (by norm_num)) hqb
+  have hPowLeMul_5 : n * k + m * q ≤ G^[6] bbImpl := hG.add_le_iterate_succ (hG.up hnk (by norm_num)) hmqImpl
   have hW : card σ * (n * k + m * q) * R ≤ G^[8] bbImpl :=
-    hG.mulLeMax (hG.mulLeMax (hG.up (hN.trans hMulIdentityEqSqrt) (by norm_num)) hPowLeMul_5) (hG.up hRb (by norm_num))
-  have maximalIdealValuation_2 : (card σ * (n * k + m * q) * R) ^ m ≤ G^[9] bbImpl := hG.derivIdealSheafIterate_pow_le hW (hG.up hm (by norm_num))
+    hG.mul_le_iterate_succ (hG.mul_le_iterate_succ (hG.up (hN.trans hMulIdentityEqSqrt) (by norm_num)) hPowLeMul_5) (hG.up hRb (by norm_num))
+  have maximalIdealValuation_2 : (card σ * (n * k + m * q) * R) ^ m ≤ G^[9] bbImpl := hG.pow_le_iterate_succ hW (hG.up hm (by norm_num))
   refine ⟨rename e P', ?_, ⟨?_, ?_⟩, ?_⟩
   · refine (totalDegree_rename_le _ _).trans (hdegImpl.trans ?_)
     have := hL.le hEvalIdeal (by norm_num)

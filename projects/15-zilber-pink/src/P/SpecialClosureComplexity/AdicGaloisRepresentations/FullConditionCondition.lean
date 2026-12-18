@@ -11,14 +11,14 @@ section
 variable {n : ℕ}
 
 theorem castHomIdentity_7 {L : LieLattice n} (K : Type) [Field K] [CharZero K] :
-    isKillingDistinct L K = (isKillingDistinct L ℚ).map (Rat.castHom K) := by
+    killingMatrix L K = (killingMatrix L ℚ).map (Rat.castHom K) := by
   ext i j
-  simp [isKillingDistinct]
+  simp [killingMatrix]
 
-theorem detNeZero_48 (D : Dt) (K : Type) [Field K] [CharZero K] : (isKillingDistinct D.L K).det ≠ 0 := by
-  have hR : (isKillingDistinct D.L ℚ).det ≠ 0 := by
+theorem detNeZero_48 (D : Dt) (K : Type) [Field K] [CharZero K] : (killingMatrix D.L K).det ≠ 0 := by
+  have hR : (killingMatrix D.L ℚ).det ≠ 0 := by
     intro h0
-    have h1 : (isKillingDistinct D.L ℝ).det = 0 := by
+    have h1 : (killingMatrix D.L ℝ).det = 0 := by
       rw [castHomIdentity_7 (L := D.L) ℝ, ← RingHom.mapMatrix_apply, ← RingHom.map_det, h0, map_zero]
     have := D.mem.2.det_pos
     rw [det_neg, det_mul, h1] at this
@@ -28,7 +28,7 @@ theorem detNeZero_48 (D : Dt) (K : Type) [Field K] [CharZero K] : (isKillingDist
 
 theorem uEqZero_10 (D : Dt) {K : Type} [Field K] [CharZero K] (u : MatrixMvPolynomialCondition D.n K)
     (h : ∀ y, (ad D.L K u * ad D.L K y).trace = 0) : u = 0 := by
-  have hvImpl : u ᵥ* isKillingDistinct D.L K = 0 := by
+  have hvImpl : u ᵥ* killingMatrix D.L K = 0 := by
     ext j
     have := h (Pi.single j 1)
     rw [← traceIdentity, dotProduct_mulVec, dotProduct_single, mul_one] at this
@@ -94,12 +94,12 @@ theorem mulIdentity_1047 (D : Dt) (𝔱 : CoeffConstantZeroCondition D.n) (δ : 
         _ = μ * (μ * B) * B := by rw [← c2]
         _ = 0 := by rw [← mul_assoc, mm, zero_mul, zero_mul]
     exact (Matrix.isNilpotent_trace_of_isNilpotent hn).eq_zero
-  have valueNeZero_2 : μ = 0 := by
+  have argumentInProof_443 : μ = 0 := by
     apply Matrix.toLin'.injective
     apply LinearMap.ext
     intro y
     simpa using zero y
-  have h3 : δ * ω * δ' = ω := sub_eq_zero.1 (hμ ▸ valueNeZero_2)
+  have h3 : δ * ω * δ' = ω := sub_eq_zero.1 (hμ ▸ argumentInProof_443)
   calc δ * ω = δ * ω * δ' * δ := by rw [mul_assoc (δ * ω), e', mul_one]
     _ = ω * δ := by rw [h3]
 

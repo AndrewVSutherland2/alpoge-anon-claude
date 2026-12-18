@@ -40,7 +40,7 @@ structure SubmoduleFinAttributeCandData (g : ℕ) where
 namespace SubmoduleFinAttributeCandData
 variable {g r M : ℕ} {𝔲 : OptimalSubvarieties.Sub r} (B : SubmoduleFinAttributeCandData g)
 abbrev P (r : ℕ) := Pt (g + r) × MatrixMvPolynomialCondition B.D.n ℝ
-def X (r : ℕ) : Set (B.P r) := OptimalSubvarieties.detEqUniv g r ×ˢ B.D.X
+def X (r : ℕ) : Set (B.P r) := OptimalSubvarieties.upperLeftSiegelDomain g r ×ˢ B.D.X
 def filterInProof_4 (x : B.P r) : MatrixMvPolynomialCondition B.E.n ℝ := AdelicGaloisAction.degreeOfEqMinpoly B.e (B.π (OptimalSubvarieties.rankLeMinpoly x.1)) x.2
 abbrev L (r : ℕ) := SiegelModularVarieties.Lie (g + r) × CoeffConstantZeroCondition B.E.n
 variable {B}
@@ -90,7 +90,7 @@ def SubfieldFiniteDimensionalCondition (S : EvenAevalIdentityValuationData) : Pr
   SiegelModularVarieties.F.ClosedImpl (B.X r) (SiegelModularVarieties.F.mvPolynomialIsHomogeneous_3 θ K) V → ∃ c k : ℕ, ∀ d, ∀ p ∈ V, SiegelModularVarieties.F.IntermediateFieldFiniteDimensional K d (θ p) →
     ¬ SiegelModularVarieties.F.ClosedConditionDimCondition (B.X r) θ (aevalIdentity_2 M 𝔲) V p → EncArrTopEncData M (aevalIdentity_2 M 𝔲 p) (c * d ^ k) ∨ ∃ (σ : ℂ ≃+* ℂ) (p' : B.P r), (∀ a ∈ K, σ a = a) ∧
       SiegelModularVarieties.F.ClosedConditionDimCondition_2 (B.X r) θ σ p p' ∧ (SubValuationSubringCondition 𝔲 c p'.1 ∨ H.MatrixDerivationCondition B.D p'.2 c)
-def BallCondition (S : EvenAevalIdentityValuationData) : Prop := SubringModelCondition S fun _ r M 𝔲 B _ _ θ => SiegelModularVarieties.F.ClosedConditionCondition_2 (B.X r) (SiegelModularVarieties.F.isHomogeneousIdentity θ) (subMembershipSubalgebra M 𝔲)
+def BallCondition (S : EvenAevalIdentityValuationData) : Prop := SubringModelCondition S fun _ r M 𝔲 B _ _ θ => SiegelModularVarieties.F.OptFinite (B.X r) (SiegelModularVarieties.F.isHomogeneousIdentity θ) (subMembershipSubalgebra M 𝔲)
 def BallConditionCondition_2 : Prop := ModelSubmoduleSubmoduleCondition → MatrixOptCondition → ClosedConditionSubmoduleCondition_3 → AevalIdentityIsAlgebraicCondition → ∀ S, IsAlgebraicSpecCondition S → SubfieldFiniteDimensionalCondition S → BallCondition S
 def BallConditionCondition : Prop := ModelSubmoduleSubmoduleCondition → MatrixOptCondition → (∃ S, BallCondition S) → ZilberPink
 def BallCondition_2 : Prop := (∃ S, ContainsSpecialLinearCondition S) → ZilberPink

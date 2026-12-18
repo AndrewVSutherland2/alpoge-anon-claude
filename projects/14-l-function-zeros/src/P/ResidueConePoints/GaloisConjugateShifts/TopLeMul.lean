@@ -19,7 +19,7 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem topLeMul_2 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) {r : ℕ} {ν : Type} [Fintype ν] [DecidableEq ν] {q₁ m : ℕ}
     [NeZero q₁] [NeZero m] (X : Fin (r + 1) × ν → MixedSampleSpace → expIdentity w.D q₁) (T : MixedSampleSpace → Fin (r + 1) × ν → expIdentity w.D m)
-    (hU : IsUniformLocal (pairVariables (fun o x => X x o) T)) {S : ℝ} (hH : H (pairVariables (fun o x => X x o) T) ≤ S ^ 2) (B : FamElimInrDepNilData)
+    (hU : IsUniformLocal (pairVariables (fun o x => X x o) T)) {S : ℝ} (hH : H (pairVariables (fun o x => X x o) T) ≤ S ^ 2) (B : RenamedBlock)
     (j : Fin (r + 1)) (hB : B.Is (pairVariables T fun o (x : {x : Fin (r + 1) × ν // x.1 < j}) => X x o)) :
     radius (B.top w.W) ^ 2 ≤ S ^ 2 := by
   rw [hB.top, radius_sq_entropyFiltration_eq_entropy hB.detLog]

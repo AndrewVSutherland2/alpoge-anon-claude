@@ -30,7 +30,7 @@ def univErase_5 (b i : ℕ) (m : Fin k) : ℤ[X] :=
 def polynomialNode (i : ℕ) (v : Fin k) : ℤ[X] := ((F.univErase v).comp (Polynomial.X + Polynomial.C (F.node v))) ^ i
 
 def subInProof_130 (ℓ : Nat.Primes) (𝔟 : SaturatedFamily A.M) (b : ℕ) (v : Fin k) : (A.pl ℓ).T.Sub (Fin b) :=
-  A.realize ℓ (𝔟.supportMemIdeal (F.E.g v) b)
+  A.realize ℓ (𝔟.truncComap (F.E.g v) b)
 
 def subInProof_15 (ℓ : Nat.Primes) (𝔟 : SaturatedFamily A.M) (b i : ℕ) : (A.pl ℓ).T.Sub (Fin b × Fin k) :=
   SubmoduleSystem.Sub.pi fun v => (subInProof_130 F ℓ 𝔟 b v).map (polyMulMatrix (polynomialNode F i v) b b)

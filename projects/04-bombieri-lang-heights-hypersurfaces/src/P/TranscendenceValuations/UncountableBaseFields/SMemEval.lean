@@ -70,7 +70,7 @@ theorem cardBound_37 (fixedFieldMemIcc : UniformPoints.W.NumberFieldSubmoduleCon
     have X : ht x O = O.valuation (x b) := le_antisymm (heightLogHeight (by simpa only [e1, map_one] using hx a₀) hx) (heightBound x O b)
     have hu := (a' _ _ _).1 (existsAnalyticAtMulPos.2.2.1 O comapInProof)
     beta_reduce at hu
-    have finsuppStrictBound : evalInProof D v ≠ 0 := fun q => by
+    have argumentInProof_399 : evalInProof D v ≠ 0 := fun q => by
       rw [q, map_zero, zero_pow existsAnalyticAtMulPos.1.ne', mul_zero] at hu
       exact existsAnalyticAtMulPos.2.1 ((Valuation.zero_iff _).1 (le_zero_iff.1 hu))
     obtain ⟨ρ, lo, hi⟩ := starIdentity (c := s + 4 * card σ * e) (m := i + 1 + 2 * e) (m' := j + 1 + 2 * e) (p := ψ i) (p' := ψ j) (U := Fin.append (fun a => ψ i * U i a) (0 : Fin s → K))
@@ -99,7 +99,7 @@ theorem cardBound_37 (fixedFieldMemIcc : UniformPoints.W.NumberFieldSubmoduleCon
     rw [X] at h hu
     rw [hδ] at lo
     rw [← mul_div_mul_right (ψ j) (ψ i) (pow_ne_zero ρ un.1)]
-    exact finiteDimensionalNeIsIntegral b0Impl finsuppStrictBound (mul_ne_zero (castAddEqEval i) (pow_ne_zero ρ un.1)) (by rw [← e1]; exact boundedDegreeRename_2 a₀) (boundedDegreeRename_2 a) h lo hi hu
+    exact finiteDimensionalNeIsIntegral b0Impl argumentInProof_399 (mul_ne_zero (castAddEqEval i) (pow_ne_zero ρ un.1)) (by rw [← e1]; exact boundedDegreeRename_2 a₀) (boundedDegreeRename_2 a) h lo hi hu
   have h0 := mul_ne_zero (mul_ne_zero toOverBaseChange (pow_ne_zero (l * (g + 1)) (div_ne_zero (castAddEqEval j) (castAddEqEval i)))) (pow_ne_zero ((δ + 1) * (g + 1)) existsAnalyticAtMulPos.2.1)
   exact isHomogeneousIdentity.tb.1.transcendental ne.some (vanishingIdealIff top x1 h0 al _)
 

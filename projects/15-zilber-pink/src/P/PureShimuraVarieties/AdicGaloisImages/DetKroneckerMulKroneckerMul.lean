@@ -24,22 +24,22 @@ theorem matrixIff_42 : IsAlgebraicAffineHeightCondition L L' g ↔ g * matrixInP
   exact Finset.sum_congr rfl fun i _ => congrArg _ (by ext k j; rw [e1, h, singleEqMatrix_7])
 theorem IsAlgebraicAffineHeightCondition.singleIdentity_3 (h : IsAlgebraicAffineHeightCondition L L' g) (e : g * g' = 1) (x : MatrixMvPolynomialCondition n R) : ad L' R (g *ᵥ x) = g * ad L R x * g' := by
   rw [h, mul_assoc, e, mul_one]
-theorem IsAlgebraicAffineHeightCondition.isKillingDistinct (h : IsAlgebraicAffineHeightCondition L L' g) (e : g * g' = 1) : gᵀ * isKillingDistinct L' R * g = isKillingDistinct L R := mvPolynomialIdentity_4 fun u v => by
+theorem IsAlgebraicAffineHeightCondition.isKillingDistinct (h : IsAlgebraicAffineHeightCondition L L' g) (e : g * g' = 1) : gᵀ * killingMatrix L' R * g = killingMatrix L R := mvPolynomialIdentity_4 fun u v => by
   rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose, traceIdentity, traceIdentity, h.singleIdentity_3 e v, ← mul_assoc,
     ← mul_assoc, ← h, trace_mul_comm, ← mul_assoc, ← mul_assoc, mul_eq_one_comm.1 e, one_mul]
 theorem detMemS_6 {S : Subring R} (h : subalgebraInProof S g) : g.det ∈ S := by
   rw [det_apply']
   exact S.sum_mem fun σ _ => S.mul_mem (intCast_mem S _) (S.prod_mem fun i _ => h _ _)
 end
-theorem IsAlgebraicAffineHeightCondition.pts {g g' : FlipCondition n ℝ} (a : IsAlgebraicAffineHeightCondition L L' g) (e : g * g' = 1) {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ pts L) : g *ᵥ y ∈ pts L' := by
+theorem IsAlgebraicAffineHeightCondition.mulVec_mem_periodPoints {g g' : FlipCondition n ℝ} (a : IsAlgebraicAffineHeightCondition L L' g) (e : g * g' = 1) {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ periodPoints L) : g *ᵥ y ∈ periodPoints L' := by
   have e' := mul_eq_one_comm.1 e
   refine ⟨?_, ?_⟩
   · rw [a.singleIdentity_3 e]
     linear_combination (norm := noncomm_ring) g * h.1 * g' + g * ad L ℝ y * e' * ad L ℝ y * g' * g * ad L ℝ y * g' +
       g * ad L ℝ y * ad L ℝ y * e' * ad L ℝ y * g'
   · have := h.2.conjTranspose_mul_mul_same (B := g') (mulVec_injective_iff_isUnit.2 (IsUnit.of_mul_eq_one _ e'))
-    change (g'ᵀ * -(PureShimura.isKillingDistinct L ℝ * matrixInProof_21 L y) * g').PosDef at this
-    change (-(PureShimura.isKillingDistinct L' ℝ * matrixInProof_21 L' (g *ᵥ y))).PosDef
+    change (g'ᵀ * -(PureShimura.killingMatrix L ℝ * matrixInProof_21 L y) * g').PosDef at this
+    change (-(PureShimura.killingMatrix L' ℝ * matrixInProof_21 L' (g *ᵥ y))).PosDef
     have t : matrixInProof_21 L' (g *ᵥ y) = g * matrixInProof_21 L y * g' := by
       simp only [matrixInProof_21, a.singleIdentity_3 e, two_smul]
       linear_combination (norm := noncomm_ring) 2 * (g * ad L ℝ y * e' * ad L ℝ y * g') - e
@@ -50,12 +50,12 @@ theorem IsAlgebraicAffineHeightCondition.pts {g g' : FlipCondition n ℝ} (a : I
 theorem IsAlgebraicAffineHeightCondition.existsEncArr {α α' : FlipCondition n ℚ} (a : IsAlgebraicAffineHeightCondition L L' α) (e : α * α' = 1) : IsAlgebraicAffineHeightCondition L L' (matrixInProof_4 α) ∧ matrixInProof_4 α * matrixInProof_4 α' = 1 :=
   ⟨matrixIff_42.2 (by ext k p; simpa [mul_apply, matrixInProof_20, matrixInProof_4] using congrArg (Rat.cast : ℚ → ℝ) (congrFun₂ (matrixIff_42.1 a) k p)),
     (map_mul (idealEqFinrank ℝ) α α').symm.trans (by rw [e, map_one])⟩
-theorem IsAlgebraicAffineHeightCondition.topEqAlg {α α' : FlipCondition n ℚ} (a : IsAlgebraicAffineHeightCondition L L' α) (e : α * α' = 1) {J J'} (h : J ∈ PureShimura.pts L) (h' : J' ∈ PureShimura.pts L') (p : matrixInProof_4 α *ᵥ J ∈ hermitianDomain L' J') :
+theorem IsAlgebraicAffineHeightCondition.topEqAlg {α α' : FlipCondition n ℚ} (a : IsAlgebraicAffineHeightCondition L L' α) (e : α * α' = 1) {J J'} (h : J ∈ PureShimura.periodPoints L) (h' : J' ∈ PureShimura.periodPoints L') (p : matrixInProof_4 α *ᵥ J ∈ hermitianDomain L' J') :
     Dt.subsemiringDep ⟨n, L, J, h⟩ ⟨n, L', J', h'⟩ α := by
   refine ⟨(rank_of_isUnit α (IsUnit.of_mul_eq_one _ e)).trans (Fintype.card_fin n), rfl, a, fun x hx => ?_⟩
   change matrixInProof_4 α *ᵥ x ∈ hermitianDomain L' J'
   rw [hermitianDomain, connectedComponentIn_eq p]
-  have s : (matrixInProof_4 α).mulVec '' PureShimura.pts L ⊆ PureShimura.pts L' := by rintro _ ⟨v, m, rfl⟩; exact (a.existsEncArr e).1.pts (a.existsEncArr e).2 m
+  have s : (matrixInProof_4 α).mulVec '' PureShimura.periodPoints L ⊆ PureShimura.periodPoints L' := by rintro _ ⟨v, m, rfl⟩; exact (a.existsEncArr e).1.mulVec_mem_periodPoints (a.existsEncArr e).2 m
   exact connectedComponentIn_mono _ s (ContinuousOn.image_connectedComponentIn_subset (f := (matrixInProof_4 α).mulVec)
     (matrixInProof_4 α).mulVecLin.continuous_of_finiteDimensional.continuousOn h ⟨x, hx, rfl⟩)
 
@@ -86,23 +86,23 @@ theorem lieInProof_8 {e e' : FlipCondition n ℚ} (i : e * e' = 1) {β : Matrix 
   · refine Eq.trans ?_ (congrArg (· * e') (smImpl _)).symm
     rw [mulVec_mulVec, i, one_mulVec, mul_assoc, mul_assoc, i, mul_one]
 
-theorem fromBlocksEqPow (h : (isKillingDistinct L ℝ).det ≠ 0) {K : Matrix (Fin n × Fin n) (Fin n × Fin n) ℝ} {d : ℝ} (hK : (isKillingDistinct L ℝ ⊗ₖ isKillingDistinct L ℝ) * K = d • 1) :
-    (fromBlocks 0 (-(K * (matrixInProof_20 L ℝ)ᵀ * isKillingDistinct L ℝ)) (d • matrixInProof_20 L ℝ) 0 * fromBlocks 0 (-(K * (matrixInProof_20 L ℝ)ᵀ * isKillingDistinct L ℝ)) (d • matrixInProof_20 L ℝ) 0).trace =
+theorem fromBlocksEqPow (h : (killingMatrix L ℝ).det ≠ 0) {K : Matrix (Fin n × Fin n) (Fin n × Fin n) ℝ} {d : ℝ} (hK : (killingMatrix L ℝ ⊗ₖ killingMatrix L ℝ) * K = d • 1) :
+    (fromBlocks 0 (-(K * (matrixInProof_20 L ℝ)ᵀ * killingMatrix L ℝ)) (d • matrixInProof_20 L ℝ) 0 * fromBlocks 0 (-(K * (matrixInProof_20 L ℝ)ᵀ * killingMatrix L ℝ)) (d • matrixInProof_20 L ℝ) 0).trace =
       2 * d ^ 2 * n := by
-  obtain ⟨M, m⟩ : ∃ M, M * isKillingDistinct L ℝ = 1 := ⟨_, nonsing_inv_mul _ h.isUnit⟩
+  obtain ⟨M, m⟩ : ∃ M, M * killingMatrix L ℝ = 1 := ⟨_, nonsing_inv_mul _ h.isUnit⟩
   obtain rfl : K = d • (M ⊗ₖ M) := by
     rw [← Matrix.one_mul K, ← one_kronecker_one, ← m, mul_kronecker_mul, Matrix.mul_assoc, hK, Matrix.mul_smul, Matrix.mul_one]
-  have g : ∀ i j i' j', ((matrixInProof_20 L ℝ)ᵀ * isKillingDistinct L ℝ * matrixInProof_20 L ℝ) (i, j) (i', j') =
-      -(isKillingDistinct L ℝ * (ad L ℝ (Pi.single i 1) * ad L ℝ (Pi.single i' 1))) j j' := fun i j i' j' => by
+  have g : ∀ i j i' j', ((matrixInProof_20 L ℝ)ᵀ * killingMatrix L ℝ * matrixInProof_20 L ℝ) (i, j) (i', j') =
+      -(killingMatrix L ℝ * (ad L ℝ (Pi.single i 1) * ad L ℝ (Pi.single i' 1))) j j' := fun i j i' j' => by
     rw [← mul_assoc, ← Matrix.neg_apply, ← neg_mul, ← eq_neg_of_add_eq_zero_left (addEqZero _)]
     simp [ad, matrixInProof_20, mul_apply, Pi.single_apply]
-  have g2 : ∀ i i', ∑ j', ∑ j, M j' j * ((matrixInProof_20 L ℝ)ᵀ * isKillingDistinct L ℝ * matrixInProof_20 L ℝ) (i, j) (i', j') = -isKillingDistinct L ℝ i i' := fun i i' => by
+  have g2 : ∀ i i', ∑ j', ∑ j, M j' j * ((matrixInProof_20 L ℝ)ᵀ * killingMatrix L ℝ * matrixInProof_20 L ℝ) (i, j) (i', j') = -killingMatrix L ℝ i i' := fun i i' => by
     have := traceIdentity (L := L) (R := ℝ) (Pi.single i 1) (Pi.single i' 1)
     rw [single_dotProduct, one_mul, mulVec_single_one, ← Matrix.one_mul (_ * _), ← m, Matrix.mul_assoc] at this
     simp only [g, mul_neg, Finset.sum_neg_distrib]
     exact congrArg Neg.neg this.symm
-  have t : ((M ⊗ₖ M) * ((matrixInProof_20 L ℝ)ᵀ * isKillingDistinct L ℝ * matrixInProof_20 L ℝ)).trace = -n := by
-    generalize (matrixInProof_20 L ℝ)ᵀ * isKillingDistinct L ℝ * matrixInProof_20 L ℝ = G at g2
+  have t : ((M ⊗ₖ M) * ((matrixInProof_20 L ℝ)ᵀ * killingMatrix L ℝ * matrixInProof_20 L ℝ)).trace = -n := by
+    generalize (matrixInProof_20 L ℝ)ᵀ * killingMatrix L ℝ * matrixInProof_20 L ℝ = G at g2
     have := congrArg trace m
     rw [trace_one, Fintype.card_fin] at this
     rw [← this]
@@ -116,34 +116,34 @@ theorem fromBlocksEqPow (h : (isKillingDistinct L ℝ).det ≠ 0) {K : Matrix (F
   simp only [Matrix.neg_mul, Matrix.smul_mul, Matrix.mul_smul, trace_neg, trace_smul, Matrix.mul_assoc, smul_eq_mul] at t ⊢
   rw [t]; ring
 
-theorem matrixLeN_3 (s3Impl : SiegelModularVarieties.NumberFieldIndepConditionCondition) (cardGt : SiegelModularVarieties.NumberFieldFinrankCondition_7) (n : ℕ) (Δ : ℤ) {c : ℝ} (hc : 0 < c) : ∃ N : ℕ, ∀ D : Dt, D.n = n → (isKillingDistinct D.L ℤ).det = Δ →
+theorem matrixLeN_3 (s3Impl : SiegelModularVarieties.NumberFieldIndepConditionCondition) (cardGt : SiegelModularVarieties.NumberFieldFinrankCondition_7) (n : ℕ) (Δ : ℤ) {c : ℝ} (hc : 0 < c) : ∃ N : ℕ, ∀ D : Dt, D.n = n → (killingMatrix D.L ℤ).det = Δ →
     ∀ P y, D.KillingFormToSubmoduleCondition P c y → ∀ i j, |(P⁻¹.1 * matrixInProof_20 D.L ℤ * (P.1 ⊗ₖ P.1)) i j| ≤ N := by
   have m0 : 0 < min c (c ^ 2) := by positivity
   obtain ⟨C, H⟩ := mulBoundInProof cardGt ((Fin n × Fin n) ⊕ Fin n) m0
   obtain ⟨N, hN⟩ := exists_nat_ge (C * (|2 * ((Δ ^ n * Δ ^ n : ℤ) : ℝ) ^ 2 * n| + 1))
   refine ⟨N, ?_⟩
   rintro D rfl rfl P y ⟨hy, χ, w⟩ i j
-  have kroneckerMapEqTrace : matrixInProof_33 (isKillingDistinct D.L ℤ) = isKillingDistinct D.L ℝ := by ext; simp [matrixInProof_33, isKillingDistinct]
+  have kroneckerMapEqTrace : matrixInProof_33 (killingMatrix D.L ℤ) = killingMatrix D.L ℝ := by ext; simp [matrixInProof_33, killingMatrix]
   have kkImpl : ∀ A : FlipCondition D.n ℤ, matrixInProof_33 (A ⊗ₖ A) = matrixInProof_33 A ⊗ₖ matrixInProof_33 A := fun A => by ext; simp [matrixInProof_33]
-  obtain ⟨d, K', d1, d0, hK⟩ : ∃ (d : ℤ) (K' : Matrix _ _ ℤ), d = (isKillingDistinct D.L ℤ).det ^ D.n * (isKillingDistinct D.L ℤ).det ^ D.n ∧ d ≠ 0 ∧
-      (isKillingDistinct D.L ℝ ⊗ₖ isKillingDistinct D.L ℝ) * matrixInProof_33 K' = (d : ℝ) • 1 :=
-    ⟨(isKillingDistinct D.L ℤ ⊗ₖ isKillingDistinct D.L ℤ).det, adjugate (isKillingDistinct D.L ℤ ⊗ₖ isKillingDistinct D.L ℤ), by rw [det_kronecker, Fintype.card_fin], by
-      have : (isKillingDistinct D.L ℤ).det ≠ 0 := fun e => detNeZero (R := ℝ) D.mem (by rw [← kroneckerMapEqTrace, matrixInProof_33, ← Int.cast_det, e, Int.cast_zero])
+  obtain ⟨d, K', d1, d0, hK⟩ : ∃ (d : ℤ) (K' : Matrix _ _ ℤ), d = (killingMatrix D.L ℤ).det ^ D.n * (killingMatrix D.L ℤ).det ^ D.n ∧ d ≠ 0 ∧
+      (killingMatrix D.L ℝ ⊗ₖ killingMatrix D.L ℝ) * matrixInProof_33 K' = (d : ℝ) • 1 :=
+    ⟨(killingMatrix D.L ℤ ⊗ₖ killingMatrix D.L ℤ).det, adjugate (killingMatrix D.L ℤ ⊗ₖ killingMatrix D.L ℤ), by rw [det_kronecker, Fintype.card_fin], by
+      have : (killingMatrix D.L ℤ).det ≠ 0 := fun e => detNeZero (R := ℝ) D.mem (by rw [← kroneckerMapEqTrace, matrixInProof_33, ← Int.cast_det, e, Int.cast_zero])
       rw [det_kronecker]; positivity, by
       rw [← kroneckerMapEqTrace, ← kkImpl, ← matrixIdentity_141, mul_adjugate]
-      generalize (isKillingDistinct D.L ℤ ⊗ₖ isKillingDistinct D.L ℤ).det = e
+      generalize (killingMatrix D.L ℤ ⊗ₖ killingMatrix D.L ℤ).det = e
       ext a b; simp only [matrixInProof_33, map_apply, Matrix.smul_apply, one_apply, smul_eq_mul]; split_ifs <;> simp⟩
-  obtain ⟨A, hA⟩ : ∃ A, A = fromBlocks 0 (-(K' * (matrixInProof_20 D.L ℤ)ᵀ * isKillingDistinct D.L ℤ)) (d • matrixInProof_20 D.L ℤ) 0 := ⟨_, rfl⟩
-  have eA : matrixInProof_33 A = fromBlocks 0 (-(matrixInProof_33 K' * (matrixInProof_20 D.L ℝ)ᵀ * isKillingDistinct D.L ℝ)) ((d : ℝ) • matrixInProof_20 D.L ℝ) 0 := by
+  obtain ⟨A, hA⟩ : ∃ A, A = fromBlocks 0 (-(K' * (matrixInProof_20 D.L ℤ)ᵀ * killingMatrix D.L ℤ)) (d • matrixInProof_20 D.L ℤ) 0 := ⟨_, rfl⟩
+  have eA : matrixInProof_33 A = fromBlocks 0 (-(matrixInProof_33 K' * (matrixInProof_20 D.L ℝ)ᵀ * killingMatrix D.L ℝ)) ((d : ℝ) • matrixInProof_20 D.L ℝ) 0 := by
     rw [hA, ← kroneckerMapEqTrace]; ext (a | a) (b | b) <;> simp [matrixInProof_33, matrixInProof_20, mul_apply, -zsmul_eq_mul]
   rw [← d1, ← fromBlocksEqPow (detNeZero D.mem) hK, ← eA] at hN
   have p := TorCondition.xMemPts hy
   have w2Impl := ((s3Impl _ _ c _ χ hc w).2 _ χ w).1
   have submoduleExpSym := ((s3Impl _ _ _ _ _ m0 ((s3Impl _ Unit _ _ _ (pow_pos hc 2) w2Impl).1 _ m0 (min_le_right _ _))).2 _ χ
     ((s3Impl _ Unit _ _ _ hc w).1 _ m0 (min_le_left _ _))).2
-  have q : D.summableGtExp y = -((matrixInProof_21 D.L y)ᵀ * isKillingDistinct D.L ℝ) := by rw [idealInProof_2 p]; rfl
+  have q : D.summableGtExp y = -((matrixInProof_21 D.L y)ᵀ * killingMatrix D.L ℝ) := by rw [idealInProof_2 p]; rfl
   have subIsSymm : (D.summableGtExp y)ᵀ = D.summableGtExp y := (TorCondition.posDefInProof hy).1
-  have a1 : ((d : ℝ) • matrixInProof_20 D.L ℝ)ᵀ * D.summableGtExp y = (D.summableGtExp y ⊗ₖ D.summableGtExp y) * -(matrixInProof_33 K' * (matrixInProof_20 D.L ℝ)ᵀ * isKillingDistinct D.L ℝ) := by
+  have a1 : ((d : ℝ) • matrixInProof_20 D.L ℝ)ᵀ * D.summableGtExp y = (D.summableGtExp y ⊗ₖ D.summableGtExp y) * -(matrixInProof_33 K' * (matrixInProof_20 D.L ℝ)ᵀ * killingMatrix D.L ℝ) := by
     rw [q, show ∀ X : FlipCondition D.n ℝ, (-X) ⊗ₖ (-X) = X ⊗ₖ X from fun X => by ext; simp, mul_kronecker_mul, kroneckerMap_transpose,
       Matrix.mul_neg, Matrix.mul_neg, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Matrix.mul_assoc, Matrix.mul_assoc _ _ (matrixInProof_33 K'),
       hK, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, ← transpose_mul (matrixInProof_20 D.L ℝ), ← mapMatrixIff.1 (matrixInProof_71 p.1),
@@ -170,12 +170,12 @@ theorem matrixLeN_3 (s3Impl : SiegelModularVarieties.NumberFieldIndepConditionCo
 
 
 theorem ptsIdentity (fractionRingAlgebraMap : SiegelModularVarieties.SubmoduleIsHomogeneousCondition) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (s3Impl : SiegelModularVarieties.NumberFieldIndepConditionCondition) (cardGt : SiegelModularVarieties.NumberFieldFinrankCondition_7) (n : ℕ) (Δ : ℤ) : ∃ 𝒟 : Set (LieLattice n × MatrixMvPolynomialCondition n ℝ), 𝒟.Finite ∧
-    ∀ (L : LieLattice n) J (h : J ∈ pts L), (isKillingDistinct L ℤ).det = Δ →
-      ∃ p ∈ 𝒟, ∃ (h' : p.2 ∈ pts p.1) (κ : memPts n), Dt.subsemiringDep ⟨n, L, J, h⟩ ⟨n, p.1, p.2, h'⟩ (algebraMapIffMul κ) := by
+    ∀ (L : LieLattice n) J (h : J ∈ periodPoints L), (killingMatrix L ℤ).det = Δ →
+      ∃ p ∈ 𝒟, ∃ (h' : p.2 ∈ periodPoints p.1) (κ : memPts n), Dt.subsemiringDep ⟨n, L, J, h⟩ ⟨n, p.1, p.2, h'⟩ (algebraMapIffMul κ) := by
   obtain ⟨c, hc, H⟩ := castRingHomIdentity fractionRingAlgebraMap l2Impl n
   obtain ⟨N, hN⟩ := matrixLeN_3 s3Impl cardGt n Δ hc
-  choose! y hy using fun (L : LieLattice n) (h : (pts L).Nonempty) => h
-  have f : {L : LieLattice n | (pts L).Nonempty ∧ ∀ i j, |matrixInProof_20 L ℤ i j| ≤ N}.Finite := Set.Finite.of_finite_image (f := fun L => matrixInProof_20 L ℤ)
+  choose! y hy using fun (L : LieLattice n) (h : (periodPoints L).Nonempty) => h
+  have f : {L : LieLattice n | (periodPoints L).Nonempty ∧ ∀ i j, |matrixInProof_20 L ℤ i j| ≤ N}.Finite := Set.Finite.of_finite_image (f := fun L => matrixInProof_20 L ℤ)
     ((Set.Finite.pi' fun _ => Set.Finite.pi' fun _ => Set.finite_Icc (-N : ℤ) N).subset
       (Set.image_subset_iff.2 fun L u i j => abs_le.1 (u.2 i j))) (by
       rintro ⟨c, _, _⟩ - ⟨c', _, _⟩ - e
@@ -187,13 +187,13 @@ theorem ptsIdentity (fractionRingAlgebraMap : SiegelModularVarieties.SubmoduleIs
   obtain ⟨L', e, a⟩ := lieInProof_8 (L := L) (idealIdentityIdentity (R := ℚ) P).1 (β := P⁻¹.1 * matrixInProof_20 L ℤ * (P.1 ⊗ₖ P.1)) fun k p => by
     simp only [mul_apply, matrixInProof_20, of_apply, map_apply, kroneckerMap_apply, Int.cast_sum, Int.cast_mul, Int.cast_id]
   have i := (idealIdentityIdentity (R := ℚ) P).2
-  have p := (a.existsEncArr i).1.pts (a.existsEncArr i).2 h
+  have p := (a.existsEncArr i).1.mulVec_mem_periodPoints (a.existsEncArr i).2 h
   obtain ⟨Y, -, z, z1Impl, z2Impl, powMemAddSubmonoid⟩ := aevalIff_3 (hy L' ⟨_, p⟩) p
   exact ⟨(L', z), Set.mem_biUnion (x := L') ⟨⟨_, p⟩, e ▸ hN ⟨n, L, J, h⟩ rfl d P J ⟨m, χ, w⟩⟩ ⟨z, ⟨z1Impl, z2Impl⟩, rfl⟩, z1Impl, P⁻¹,
     a.topEqAlg i h z1Impl (powMemAddSubmonoid ▸ expMembership Y (mem_connectedComponentIn z1Impl))⟩
 
-theorem totalDegreeLeCard_3 (ℓ : ℕ) [Fact ℓ.Prime] {J₀} (h₀ : J₀ ∈ pts L) (g : FlipCondition n ℚ_[ℓ]) (u : IsUnit g) (a : MvPolynomialIsHomogeneousCondition L g) : ∃ (L' : LieLattice n) (J : MatrixMvPolynomialCondition n ℝ)
-    (h : J ∈ pts L') (e : ℕ) (A A' : FlipCondition n ℤ) (α : FlipCondition n ℚ), Dt.subsemiringDep ⟨n, L, J₀, h₀⟩ ⟨n, L', J, h⟩ α ∧ (isKillingDistinct L' ℤ).det = (isKillingDistinct L ℤ).det ∧
+theorem totalDegreeLeCard_3 (ℓ : ℕ) [Fact ℓ.Prime] {J₀} (h₀ : J₀ ∈ periodPoints L) (g : FlipCondition n ℚ_[ℓ]) (u : IsUnit g) (a : MvPolynomialIsHomogeneousCondition L g) : ∃ (L' : LieLattice n) (J : MatrixMvPolynomialCondition n ℝ)
+    (h : J ∈ periodPoints L') (e : ℕ) (A A' : FlipCondition n ℤ) (α : FlipCondition n ℚ), Dt.subsemiringDep ⟨n, L, J₀, h₀⟩ ⟨n, L', J, h⟩ α ∧ (killingMatrix L' ℤ).det = (killingMatrix L ℤ).det ∧
       A.map (Int.cast : ℤ → ℚ) = (ℓ ^ e : ℚ) • α ∧ A'.map (Int.cast : ℤ → ℚ) = (ℓ ^ e : ℚ) • α⁻¹ ∧
       (∀ i k, ‖(α.map Rat.cast * g⁻¹ : FlipCondition n ℚ_[ℓ]) i k‖ ≤ 1) ∧ ∀ i k, ‖(g * α⁻¹.map Rat.cast : FlipCondition n ℚ_[ℓ]) i k‖ ≤ 1 := by
   have i := mul_nonsing_inv g ((isUnit_iff_isUnit_det g).1 u)
@@ -205,7 +205,7 @@ theorem totalDegreeLeCard_3 (ℓ : ℕ) [Fact ℓ.Prime] {J₀} (h₀ : J₀ ∈
     have := sMembership_19 (L := L) (T := 0) b b' (.inl (k, p))
     rwa [mulIdentity_435 a (mul_eq_one_comm.1 i) (by ext; simp [mulVec, dotProduct]), ← mapMatrixIdentity_19] at this)
   obtain ⟨L', -, a'⟩ := lieInProof_8 (L := L) j (β := of β) fun k p => (hβ k p).symm
-  have p := (a'.existsEncArr j').1.pts (a'.existsEncArr j').2 h₀
+  have p := (a'.existsEncArr j').1.mulVec_mem_periodPoints (a'.existsEncArr j').2 h₀
   have dg : ‖g.det‖ = 1 := by
     have := congrArg det (a.isKillingDistinct i)
     rw [det_mul, det_mul, det_transpose, mul_right_comm, mul_eq_right₀ (detNeZero h₀)] at this
@@ -225,7 +225,7 @@ theorem totalDegreeLeCard_3 (ℓ : ℕ) [Fact ℓ.Prime] {J₀} (h₀ : J₀ ∈
     rfl
   obtain ⟨m, ⟨A, hA⟩, A', hA'⟩ := ((ex e' s').and (ex e s)).exists
   refine ⟨L', _, p, m, A, A', e', a'.topEqAlg j' h₀ p (mem_connectedComponentIn p), ?_, hA, ?_⟩
-  · have k : ∀ L : LieLattice n, (isKillingDistinct L ℚ).det = (isKillingDistinct L ℤ).det := fun L => by rw [Int.cast_det]; rfl
+  · have k : ∀ L : LieLattice n, (killingMatrix L ℚ).det = (killingMatrix L ℤ).det := fun L => by rw [Int.cast_det]; rfl
     have t := congrArg det (a'.isKillingDistinct j')
     have t' := congrArg det j
     rw [det_mul, hz, hz', det_one] at t'

@@ -1,6 +1,6 @@
 import P.NumberFieldHouses.BinaryFormHouses.HySumAddDistrib
 import P.NumberFieldHouses.BinaryFormHouses.UnfoldInfinitePlace
-import P.NumberFieldHouses.BinaryFormHouses.AbcStatementInfinitePlace
+import P.NumberFieldHouses.BinaryFormHouses.InfinitePlaceLowerBound
 import P.NumberFieldHouses.BinaryFormHouses.Polynomial
 import P.NumberFieldHouses.BinaryFormHouses.Arithmetic2
 import P.NumberFieldHouses.BinaryFormHouses.HbackMulIdentity
@@ -20,7 +20,7 @@ import P.NumberFieldHouses.BinaryFormHouses.FinCasesExacts
 import P.NumberFieldHouses.BinaryFormHouses.PowIdentityFinrank
 import P.NumberFieldHouses.BinaryFormHouses.FinrankFinrankPos2
 import P.NumberFieldHouses.BinaryFormHouses.FinrankFinrankPos3
-import P.NumberFieldHouses.BinaryFormHouses.FinrankAbcStatement
+import P.NumberFieldHouses.BinaryFormHouses.EncodedEntriesHouseBound
 import P.NumberFieldHouses.IdealNormBounds.Hunit2
 import P.NumberFieldHouses.IdealNormBounds.FinrankCastPos
 

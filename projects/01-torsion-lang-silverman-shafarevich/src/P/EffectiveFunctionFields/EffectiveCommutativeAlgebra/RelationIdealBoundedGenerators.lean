@@ -85,17 +85,17 @@ private theorem existsCardEquivFin {R α : Type} [Zero R] [Fintype α] (h : α �
     simp
 
 section CoeffCondition
-variable {G : ℕ → ℕ} (h : ValuationCondition G) {i j b x y : ℕ}
+variable {G : ℕ → ℕ} (h : IsGrowthFunction G) {i j b x y : ℕ}
 include h
 
 private theorem addLeMax_8 (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) : x + y ≤ G^[max i j + 1] b :=
-  h.add_memInProof (h.up hx (le_max_left _ _)) (h.up hy (le_max_right _ _))
+  h.add_le_iterate_succ (h.up hx (le_max_left _ _)) (h.up hy (le_max_right _ _))
 
 private theorem mulLeMax_6 (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) : x * y ≤ G^[max i j + 1] b :=
-  h.mulLeMax (h.up hx (le_max_left _ _)) (h.up hy (le_max_right _ _))
+  h.mul_le_iterate_succ (h.up hx (le_max_left _ _)) (h.up hy (le_max_right _ _))
 
 private theorem powLeMax_14 (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) : x ^ y ≤ G^[max i j + 1] b :=
-  h.derivIdealSheafIterate_pow_le (h.up hx (le_max_left _ _)) (h.up hy (le_max_right _ _))
+  h.pow_le_iterate_succ (h.up hx (le_max_left _ _)) (h.up hy (le_max_right _ _))
 
 end CoeffCondition
 
@@ -106,7 +106,7 @@ theorem relationIdeal_bounded_generators : LiftEtaleCoordinatesCondition_5 := by
   have hG := hL.1
   obtain ⟨M⟩ := coeApply E g ι w hw
   have argumentInProof_155 : G g ≤ G^[1] g := le_rfl
-  have castInProof_2 : card ι ≤ G^[1] g := hw.2.1.trans (hG.valuationStrictBound_2 g).le
+  have castInProof_2 : card ι ≤ G^[1] g := hw.2.1.trans (hG.lt_apply g).le
   have A1 : 1 ≤ G^[1] g := by have := hG.addBound_4 g; simp only [Function.iterate_one]; omega
   have A2 : 2 ≤ G^[1] g := by have := hG.addBound_4 g; simp only [Function.iterate_one]; omega
   have hupImpl : ∀ {x : ℕ}, x ≤ G^[99] g → x ≤ G' g := fun hx => hx.trans (hL.2 g)
@@ -133,12 +133,12 @@ theorem relationIdeal_bounded_generators : LiftEtaleCoordinatesCondition_5 := by
   have hcountImpl : card (ι ⊕ Fin m) ≤ G' g := by
     rw [Fintype.card_sum, Fintype.card_fin]
     exact hupImpl (hG.up (addLeMax_8 hG castInProof_2 (hB1.trans' hm)) (by norm_num))
-  obtain ⟨f, rEqZero, hf1⟩ := existsCardEquivFin rangeEqTop hcountImpl
+  obtain ⟨f, argumentInProof_438, hf1⟩ := existsCardEquivFin rangeEqTop hcountImpl
   have submoduleSpanInProof_54 : ∀ a, rangeEqTop a ∈ Ideal.span (Set.range f) := fun a => by
     obtain ⟨k, hk⟩ := hf1 a
     exact Ideal.subset_span ⟨k, hk⟩
   refine ⟨f, fun k => ?_, fun F hF => ?_⟩
-  · rcases rEqZero k with h | ⟨a, h⟩
+  · rcases argumentInProof_438 k with h | ⟨a, h⟩
     · rw [h]
       exact ⟨zero_mem _, boundedDegreeMvPolynomial_34⟩
     · rw [h]

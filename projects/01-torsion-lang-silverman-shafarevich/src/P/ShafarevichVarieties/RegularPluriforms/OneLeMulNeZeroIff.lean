@@ -38,10 +38,10 @@ theorem aevalIdentityOneLeMap : RingsProductRootAdaptData → ProjectiveVarietie
     obtain ⟨fa, R, _, _, x, g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := pxImpl
     obtain ⟨pt, -, -, up⟩ := existsCastSubmatrix N d K R (Fin q) _ x fa.1 g1
     obtain ⟨⟨R', _, _, j, valuationEqMatrix⟩, up⟩ := up (AlgebraicClosure K) (algebraMap K _)
-    obtain ⟨p, m, τ, π, ind, hAlgebraMapNeZero_2, differentiableOnGtEval, fr⟩ := fb N n d K R R' (Fin q) ι y _ x j top fa pt g2 continuousLinearMapInProof subgroupInProof_2 valuationEqMatrix
+    obtain ⟨p, m, τ, π, ind, argumentInProof_406, differentiableOnGtEval, fr⟩ := fb N n d K R R' (Fin q) ι y _ x j top fa pt g2 continuousLinearMapInProof subgroupInProof_2 valuationEqMatrix
     obtain ⟨u₀, w, u0, hw⟩ := MvPolynomialContainsSpecialLinear.den top τ
     replace hw : ∀ a, aeval y (w a) = aeval y u₀ * τ a := fun a => (hw a).symm.trans (mul_comm _ _)
-    obtain ⟨u', a', primrecGtUnpair, h1⟩ := polynomialMvPolynomial K ι e.t p m y (fun l => mvPolynomialInProof_133 G (e.φ l)) τ π top ind hAlgebraMapNeZero_2 (fun O v => by
+    obtain ⟨u', a', primrecGtUnpair, h1⟩ := polynomialMvPolynomial K ι e.t p m y (fun l => mvPolynomialInProof_133 G (e.φ l)) τ π top ind argumentInProof_406 (fun O v => by
       have t : ((∀ i, y i ∈ O) ∧ SubtypeCondition (N - (n + 1)) O (ringHomBound G y)) ↔
           (∀ i, y i ∈ O) ∧ ∃ l, O.valuation (aeval y (mvPolynomialInProof_133 G (e.φ l))) = 1 :=
         and_congr_right fun h => (valuationLtOne K O y).trans (and_iff_right fun _ _ => zModIff v h _)

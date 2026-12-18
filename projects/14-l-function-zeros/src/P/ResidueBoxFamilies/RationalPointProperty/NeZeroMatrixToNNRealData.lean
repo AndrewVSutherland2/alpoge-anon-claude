@@ -16,7 +16,7 @@ open Classical
 
 def subringIdentity (r i : ℕ) : MatrixInProof := fun j _ => Real.toNNReal (1 - ((i : ℝ) + j) / r)
 
-def logbPrimeSmul (r : ℕ) (η : ℝ) (k₀ : ℤ) (i : ℕ) : MatrixInProof := fun j k =>
+def rampMatrix (r : ℕ) (η : ℝ) (k₀ : ℤ) (i : ℕ) : MatrixInProof := fun j k =>
   if 0 ≤ k ∧ k < ⌈Real.log 2 / η⌉ then subringIdentity r i j k
   else if k₀ ≤ k ∧ k < 0 then (if j < r then 1 else 0) else 0
 
@@ -50,14 +50,14 @@ structure NeZeroMatrixToNNRealData (sc : UltrafilterTendstoAtTopRepData) (h η �
     (q q₁ : ℕ) [NeZero q] [NeZero q₁] (finiteIndexInProof_18 : Φ × Fin (r + 1) → MatrixInProof) (k₀ : ℤ)
     (D R o ν lo U δ δ₁ S Λ e : ℝ) where
   hAddBound_3 : ∀ α j k, (finiteIndexInProof_18 α j k : ℝ) ≤ r * ((finiteIndexInProof_18 α j k : ℝ) - finiteIndexInProof_18 α (j + 1) k)
-  hLe_24 : ∀ α j k, finiteIndexInProof_18 α j k ≤ logbPrimeSmul r η k₀ α.2 j k
+  hLe_24 : ∀ α j k, finiteIndexInProof_18 α j k ≤ rampMatrix r η k₀ α.2 j k
   hValueEqZero_3 : ∀ α j k, ¬ ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0
   hSubringIdentityIdentity : ∀ α j k, ExpCondition_12 η β k → finiteIndexInProof_18 α j k = subringIdentity r α.2 j k
   y : FamImpl w (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q)
   rat : RationalPointInProof y R D o
-  filterLeB : submoduleInProof_46 y ≤ ν
+  filterLeB : uniformRadius y ≤ ν
   abv : ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun α => (finiteIndexInProof_18 α).of_applyInProof h η) y lo U δ
-  upper : ∀ ζ₁ : ∀ α : Φ × Fin (r + 1), NeZeroFamZModCellData w sc q₁ ((logbPrimeSmul r η k₀ α.2).of_applyInProof h η),
+  upper : ∀ ζ₁ : ∀ α : Φ × Fin (r + 1), NeZeroFamZModCellData w sc q₁ ((rampMatrix r η k₀ α.2).of_applyInProof h η),
     (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α)) →
       Le zMod_2 y (FamImpl.pi fun α => (ζ₁ α).toFamImpl)
         (δ₁ * Real.sqrt (Fintype.card (Φ × Fin (r + 1))))

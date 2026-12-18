@@ -49,7 +49,7 @@ theorem existsValuationIdentitySupport (hC : CardInjectiveSupportMonomialPrimes)
   have hlt : pImpl k (E - B) < pImpl k (E - B + Finsupp.single P 1) :=
     lt_of_le_of_ne hle fun h => by rw [h] at hnb; omega
   obtain ⟨f, hf, hf'⟩ := SetLike.exists_of_lt hlt
-  have rEqZero : f ≠ 0 := fun h => hf' (h ▸ Submodule.zero_mem _)
+  have argumentInProof_438 : f ≠ 0 := fun h => hf' (h ▸ Submodule.zero_mem _)
   have castInProof_95 := hB P hP
   have hB0 : ∀ Q, 0 ≤ B Q := fun Q => by
     by_cases hQ : Q ∈ B.support
@@ -62,10 +62,10 @@ theorem existsValuationIdentitySupport (hC : CardInjectiveSupportMonomialPrimes)
     by_contra hNeInProof
     exact hAevalGtElim (by simpa [Finsupp.single_apply, Ne.symm hNeInProof] using hf LatticeSubmoduleCondition)
   subst hHf
-  have a := (LatticeSubmoduleCondition.valuationIdentityIff rEqZero).mp (hf LatticeSubmoduleCondition)
-  have b : ¬ (-(E LatticeSubmoduleCondition - B LatticeSubmoduleCondition) ≤ LatticeSubmoduleCondition.valuationIdentity f) := fun h => hAevalGtElim ((LatticeSubmoduleCondition.valuationIdentityIff rEqZero).mpr (by simpa using h))
+  have a := (LatticeSubmoduleCondition.valuationIdentityIff argumentInProof_438).mp (hf LatticeSubmoduleCondition)
+  have b : ¬ (-(E LatticeSubmoduleCondition - B LatticeSubmoduleCondition) ≤ LatticeSubmoduleCondition.valuationIdentity f) := fun h => hAevalGtElim ((LatticeSubmoduleCondition.valuationIdentityIff argumentInProof_438).mpr (by simpa using h))
   simp only [Finsupp.coe_add, Finsupp.coe_sub, Pi.add_apply, Pi.sub_apply, Finsupp.single_eq_same, castInProof_95] at a b
-  refine ⟨f, ?_, rEqZero, by omega, fun Q hQ hQP => ?_⟩
+  refine ⟨f, ?_, argumentInProof_438, by omega, fun Q hQ hQP => ?_⟩
   · rw [hC.placeCondition]
     intro Q
     refine Q.leTransInProof ?_ (hf Q)

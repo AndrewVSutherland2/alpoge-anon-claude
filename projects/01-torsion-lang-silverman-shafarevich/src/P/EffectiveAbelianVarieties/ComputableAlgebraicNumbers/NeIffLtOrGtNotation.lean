@@ -176,7 +176,7 @@ theorem appIdentity_4 {y : K} (hy : ∃ n, n ≠ 0 ∧ ∃ c, v (y ^ n) = v (ι 
   have h0 := (v).ne_zero_iff.2 (pow_ne_zero n y0Impl)
   obtain ⟨a, w, hw, e⟩ := powIdentity_344 h hn (a := y ^ n / ι c) (by rw [map_div₀, ← hc, div_self h0])
   rw [div_eq_iff ((v).ne_zero_iff.1 (hc ▸ h0))] at e
-  have finsuppStrictBound : w ≠ 0 := by rintro rfl; simp at hw
+  have argumentInProof_399 : w ≠ 0 := by rintro rfl; simp at hw
   obtain ⟨z, d, hz, hd⟩ : ∃ z d, v z = v y ∧ z ^ n = ι d :=
     ⟨y / w, a * c, by simp [hw], by rw [div_pow, e, map_mul, map_natCast]; field_simp⟩
   have z0 : z ≠ 0 := by rintro rfl; exact y0Impl (by simpa using hz.symm)

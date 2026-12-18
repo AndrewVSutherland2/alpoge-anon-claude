@@ -23,8 +23,8 @@ structure UniformlyEncardCondition (g m : ℕ) where
   ofRealIdentity : OfRealFromRowsCondition τ₀ ((2 : ℝ) • ∑ i, J₀ i • (ρ i).map (Rat.cast : ℚ → ℝ) + ∑ k, t k • (z k).map (Rat.cast : ℚ → ℝ))
 
 def SubgroupFormsCondition : Prop :=
-  ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ)), J₀ ∈ pts L →
-    (∃ g m, Nonempty (UniformlyEncardCondition L J₀ g m)) → DimCondition L J₀ Γ → WellDefined L J₀ Γ ∧
+  ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ)), J₀ ∈ periodPoints L →
+    (∃ g m, Nonempty (UniformlyEncardCondition L J₀ g m)) → Arithmetic L J₀ Γ → WellDefined L J₀ Γ ∧
       (∀ V, Subvariety L J₀ Γ V → {W | Optimal L J₀ Γ V W}.Finite) ∧ AtypFinite L J₀ Γ
 
 end SymplecticEmbeddingZilberPink

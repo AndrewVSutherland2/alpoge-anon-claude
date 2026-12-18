@@ -83,12 +83,12 @@ private theorem quotOfSize_23 (bGt : SizeCalculus.ModelCondition G) {g : ℕ} (h
     (hxu : x ∈ gen u) : QuotOfSize (G g) u x :=
   bGt.2.2.2.2.1 (Arithmetic.Variants.LogDerivativeLemmas.WronskianSimpleTheory.EtaleCoordinates.indepInProof_24 X hS) g ι u x ⟨cardLeG_5 hS, hc, hu⟩ hx hxu
 
-private theorem aevalNeZero_52 (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) {g e : ℕ} (hS : X.CardNatAbsCondition g)
+private theorem aevalNeZero_52 (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) {g e : ℕ} (hS : X.CardNatAbsCondition g)
     (hE : ¬ Exceptional e (X.z.val ∘ X.y)) (he : G (G g) ≤ e) {b : MvPolynomial ((X.γ ⊕ X.ι) ⊕ Fin X.s) ℤ}
     (hb : Bounded (G g) b) (hb0Impl : aeval X.rangeEqTop b ≠ 0) : X.z.val (aeval X.rangeEqTop b) ≠ 0 := by
   intro hvImpl
   obtain ⟨H, hH0, boundedDegree_138, hH⟩ := bGt.2.2.2.2.2.2.2.2.1 (Arithmetic.Variants.LogDerivativeLemmas.WronskianSimpleTheory.EtaleCoordinates.indepInProof_24 X hS) (G g)
-    _ X.rangeEqTop _ b elimIdentity_86 (fun l => algOfSize (algOfSize_54 hS l) (hG.valuationStrictBound_2 g).le) hb hb0Impl
+    _ X.rangeEqTop _ b elimIdentity_86 (fun l => algOfSize (algOfSize_54 hS l) (hG.lt_apply g).le) hb hb0Impl
   have h0 := hH ℚ (X.z.val ∘ X.rangeEqTop) (specialisesInProof_7 X.z X.rangeEqTop exactsMemMem)
     (by rw [← (mvPolynomialIdentity_16 X.z X.rangeEqTop exactsMemMem b).2]; exact hvImpl)
   refine hE ⟨H, hH0, boundedDegree boundedDegree_138 he, ?_⟩
@@ -106,26 +106,26 @@ private theorem valueNeZero_440 (bGt : SizeCalculus.ModelCondition G) {g e k : �
   rw [mul_inv_cancel₀ hx0, valuationEqOne, h0, zero_mul] at h
   exact one_ne_zero h
 
-private theorem aevalNeZero_46 (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) {g e : ℕ} (hS : X.CardNatAbsCondition g)
+private theorem aevalNeZero_46 (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) {g e : ℕ} (hS : X.CardNatAbsCondition g)
     (hR : AlgOfSizeCondition e X.y X.z) (he : G (G (G g)) ≤ e) {ι : Type} [Fintype ι] {u : ι → X.K}
     (hu : ∀ l, AlgOfSize g X.y (u l)) {b : MvPolynomial ι ℤ} (hb : Bounded (G g) b) (hb0Impl : aeval u b ≠ 0) :
     X.z.val (aeval u b) ≠ 0 := by
   have hs : AlgOfSize (G (G g)) X.y (aeval u b) :=
     (bGt.2.1 (Arithmetic.Variants.LogDerivativeLemmas.WronskianSimpleTheory.EtaleCoordinates.indepInProof_24 X hS) (G g) ι).1 u _
-      (fun l => algOfSize (hu l) (hG.valuationStrictBound_2 g).le) ⟨b, 1, hb, boundedDegreeMvPolynomial_2 _, by simp, by rw [map_one]; exact one_mul _⟩
-  exact valueNeZero_440 bGt hS hR hs ((hG.valuationStrictBound_2 _).le.trans he) he hb0Impl
+      (fun l => algOfSize (hu l) (hG.lt_apply g).le) ⟨b, 1, hb, boundedDegreeMvPolynomial_2 _, by simp, by rw [map_one]; exact one_mul _⟩
+  exact valueNeZero_440 bGt hS hR hs ((hG.lt_apply _).le.trans he) he hb0Impl
 
 private theorem hgCastLe {G' : ℕ → ℕ} (hL : Lift G G') (bGt : SizeCalculus.ModelCondition G) {g : ℕ} {J : ℝ}
     (h : X.DisjointSubgroupEquivCondition G' g J) : X.IntermediateFieldValMaskMaskData g g J := by
   obtain ⟨hS, hT, g', hg', toNatInProof_17, hswapInProof⟩ := h
   have hG := hL.1
-  have hAlgebraicIndependentEqBy : g ≤ G' g' := hg'.trans ((hG.bLePow 99 g').trans (hL.2 g'))
+  have hAlgebraicIndependentEqBy : g ≤ G' g' := hg'.trans ((hG.le_iterate 99 g').trans (hL.2 g'))
   refine ⟨hS, hT, ⟨(Nat.cast_le.2 hAlgebraicIndependentEqBy).trans toNatInProof_17.1, fun k => ?_⟩, fun f hf => ?_⟩
   · exact (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hAlgebraicIndependentEqBy) (valueNonneg_2 _)).trans (toNatInProof_17.2 k)
   obtain ⟨a, b, ha, hb, hb0Impl, hx⟩ :=
     quotOfSize_23 bGt hS X.rangeEqTop (cardLeG_4 hS) (algOfSize_54 hS) hf ((genEqTop_6 hS).symm ▸ IntermediateField.mem_top)
   have hvImpl := aevalNeZero_52 hG bGt hS (fun h => hswapInProof (Or.inl h))
-    ((hG.powLeSize (i := 2) (by norm_num) le_rfl).trans (hL.2 g)) hb hb0Impl
+    ((hG.iterate_mono (i := 2) (by norm_num) le_rfl).trans (hL.2 g)) hb hb0Impl
   exact (xMemQuotOfSize X.z X.isLocal exactsMemMem ha hb hb0Impl hx hvImpl).1
 
 private theorem sumBound_186 {G' : ℕ → ℕ} (hL : Lift G G') (bGt : SizeCalculus.ModelCondition G) (hQ : NumberFieldQuotOfSizeCondition G) {g : ℕ}
@@ -134,11 +134,11 @@ private theorem sumBound_186 {G' : ℕ → ℕ} (hL : Lift G G') (bGt : SizeCalc
       (f ∈ X.κ → ht (X.z.val f) ≤ G' g * (1 + ∑ k, ht (X.z.val (X.c k)))) := by
   obtain ⟨hS, hT, toNatInProof_17, hR⟩ := h
   have hG := hL.1
-  have hitImpl : ∀ i ≤ 99, G^[i] g ≤ G' g := fun i hi => (hG.powLeSize hi le_rfl).trans (hL.2 g)
+  have hitImpl : ∀ i ≤ 99, G^[i] g ≤ G' g := fun i hi => (hG.iterate_mono hi le_rfl).trans (hL.2 g)
   have h3 : G (G (G g)) ≤ G' g := hitImpl 3 (by norm_num)
   have h2 : G (G g) ≤ G' g := hitImpl 2 (by norm_num)
   have h1 : (1 : ℝ) ≤ G' g := by
-    have : 1 ≤ G' g := le_trans (by omega) ((hG.addLeMax 99 g).trans (hL.2 g))
+    have : 1 ≤ G' g := le_trans (by omega) ((hG.add_le_iterate 99 g).trans (hL.2 g))
     exact_mod_cast this
   have hJ1 : (1 : ℝ) ≤ J := h1.trans toNatInProof_17.1
   have hJ0Impl : (0 : ℝ) ≤ J := by linarith
@@ -164,8 +164,8 @@ private theorem sumBound_186 {G' : ℕ → ℕ} (hL : Lift G G') (bGt : SizeCalc
     have hn : G (G g) * (g + 1) ^ 2 ≤ G' g := by
       have hy : (g + 1) ^ 2 ≤ G^[2] g :=
         ((Nat.pow_le_pow_left (by omega) 2).trans (Nat.pow_le_pow_right (by omega) (by omega))).trans
-          ((hG.2 g).trans (hG.powLeSize (i := 1) (by norm_num) le_rfl))
-      exact (hG.mulLeMax (i := 2) (b := g) (x := G (G g)) le_rfl hy).trans (hitImpl 3 (by norm_num))
+          ((hG.2 g).trans (hG.iterate_mono (i := 1) (by norm_num) le_rfl))
+      exact (hG.mul_le_iterate_succ (i := 2) (b := g) (x := G (G g)) le_rfl hy).trans (hitImpl 3 (by norm_num))
     calc ht (X.z.val f) ≤ G (G g) * (1 + ∑ l, ht ((X.z.val ∘ X.rangeEqTop) l)) := hq
       _ ≤ G (G g) * ((g + 1) ^ 2 * J) := by
         refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)

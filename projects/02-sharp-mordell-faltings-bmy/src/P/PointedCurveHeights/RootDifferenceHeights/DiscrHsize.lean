@@ -40,7 +40,7 @@ theorem discrHsize : UniformConditionCondition_2 := by
   obtain ⟨AnalyticOnNhdMetricCondition, hBD⟩ := generatorInProof_3 d ε hε
   refine ⟨cc * cs ^ (d - 2) * AnalyticOnNhdMetricCondition, ?_⟩
   intro f hf hD x y V hxy hV hV0
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hf
     omega
@@ -53,7 +53,7 @@ theorem discrHsize : UniformConditionCondition_2 := by
       rw [hMvPolynomial_6, Finset.prod_eq_zero (Finset.mem_univ i) h, mul_zero]
     exact_mod_cast this
   obtain ⟨a, b, hab⟩ := hcc α x y hNeInProof
-  obtain ⟨-, hdisc⟩ := discr ℤ ℂ f d α rEqZero hα
+  obtain ⟨-, hdisc⟩ := discr ℤ ℂ f d α argumentInProof_438 hα
   set P := ∏ i, ∏ j ∈ Finset.Ioi i, ‖α i - α j‖ with hPdef
   have hsq : √|(f.discr : ℝ)| = |(f.leadingCoeff : ℝ)| ^ (d - 1) * P := by
     have h1 : |(f.discr : ℝ)| = (|(f.leadingCoeff : ℝ)| ^ (d - 1) * P) ^ 2 := by
@@ -63,7 +63,7 @@ theorem discrHsize : UniformConditionCondition_2 := by
       rw [this, mul_pow, ← pow_mul, show 2 * d - 2 = (d - 1) * 2 by omega, hPdef]
       simp_rw [Finset.prod_pow]
     rw [h1, Real.sqrt_sq (by positivity)]
-  obtain ⟨hs1, -, -, -, hM, -⟩ := hcs f rEqZero hf
+  obtain ⟨hs1, -, -, -, hM, -⟩ := hcs f argumentInProof_438 hf
   have hM' := hM α hα
   have hDiscrDistinct_2 : g.discr ≠ 0 := hDiscrEqOne ▸ hD
   have hdiam := (hBD g hg hDiscrDistinct_2 (β a) (hβ a) (β b) (hβ b)).2

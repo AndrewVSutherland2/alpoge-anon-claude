@@ -122,7 +122,7 @@ lemma cardBound_192 (k : subgroupZModInl H) :
     simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_bool, Fintype.card_fin]
     nlinarith
 
-def aevalEqZero (V : Val) {J : Type} [Fintype J] (A : J → IsCompactIsOpenCondition (submoduleInProof_6 l)) (B : J → H → LogHeightCondition (submoduleInProof_6 l) H G β ld) :
+def baseWithGadgets (V : Val) {J : Type} [Fintype J] (A : J → IsCompactIsOpenCondition (submoduleInProof_6 l)) (B : J → H → LogHeightCondition (submoduleInProof_6 l) H G β ld) :
     IntermediateFieldBaseSubmoduleSum l where
   intermediateFieldInProof_6 := @MatrixOverCondition V ⊕ J × subgroupZModInl H
   NumberFieldFinrankCondition_4 := Sum.elim (fun _ => @NumberFieldFinrankCondition_4 V) fun k => subgroupZMod H G β ld k.2
@@ -146,7 +146,7 @@ theorem existsCardIntermediateField {H G : Type} [Fintype H] [Fintype G] [AddCom
   choose hX hR using fun j : Fin m => hg (i₀ + j) (by omega) (by omega)
   choose A hA1 hA2 using hX
   choose B hB1 hB2 using hR
-  let 𝓜 := aevalEqZero vanishingIdealMvPolynomial A B
+  let 𝓜 := baseWithGadgets vanishingIdealMvPolynomial A B
   have h : IsShiftedBaseInstanceSubmodule 𝓜 vanishingIdealMvPolynomial := fun φ => isShiftedBaseInstanceBase 𝓜 (.inl φ)
   have key : ∀ D' ≥ D, ∀ (j : Fin m) (k : subgroupZModInl H),
       (∀ a, CoeffSupportCondition (i₀ + j) (i₀ + j + 1) (subgroupZModSubmodule_3 (A j) (B j) k a) ∧

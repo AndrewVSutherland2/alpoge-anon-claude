@@ -77,7 +77,7 @@ lemma monoConditionGtSum_2 : MonoCondition Γ (2 * c + 2 * (card H + 4 + (ld + 1
   exacts [elimCardLeAdd .., Nat.zero_le _]
 
 lemma monoConditionGt_2 (i : OneHotIndex z H) : MonoCondition Γ (2 * c + 2 * (card H + 4 + (ld + 1 + 2 * β * card H)) + 410)
-    fun ω => existsMvPolynomialAeval (cardInl β ld (r ω) fun i => ω (prodEvalIdentity i)) i := by
+    fun ω => offset (cardInl β ld (r ω) fun i => ω (prodEvalIdentity i)) i := by
   refine monoConditionGtSum hr prodEvalIdentity (fun j n t => if Fintype.equivFin _ j < Fintype.equivFin _ i then
     if j.1.1 < n ∧ t = 1 then elimCard_5 (card H) β ld (elimEncodeBound j.2) else 0 else 0) subringCard_4 fun j n t => ?_
   split_ifs
@@ -115,7 +115,7 @@ variable {R U X' H : Type} [Fintype R] [Fintype U] [Fintype X'] [Fintype H] {lab
 abbrev elimLab (lab : R → Option (ℕ × Bool)) (U : Type) (i : ℕ) : R ⊕ U × (Bool ⊕ Unit) → Option (ℕ × Bool) :=
   Sum.elim lab fun r => r.2.elim (fun c => some (i, c)) fun _ => none
 
-lemma inrBound_5 {ω} (h : ValuationCondition σ (elimLab lab U i) ω) (c : Bool) : subgroupEquivEval (fun u : U => ω (.inr (u, .inl c)) = 1) ≤ σ := by
+lemma inrBound_5 {ω} (h : ValuationCondition σ (elimLab lab U i) ω) (c : Bool) : countSatisfying (fun u : U => ω (.inr (u, .inl c)) = 1) ≤ σ := by
   refine le_trans ?_ (h (i, c))
   refine Finset.card_le_card_of_injOn (fun u => .inr (u, .inl c)) (fun u hu => ?_) fun u _ v _ e => ?_
   · simp only [Finset.coe_filter, Set.mem_ofPred_eq, Finset.mem_univ, true_and] at hu ⊢

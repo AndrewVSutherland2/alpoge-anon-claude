@@ -13,7 +13,7 @@ namespace MixedShimuraBounds.commuteInProof.FunLeftInjectiveOfSurjectiveExistsTh
 open Matrix PureShimura MixedShimura MixedShimura.SubmoduleFinAttributeCandData MvPolynomial Filter Topology Set OptimalSubvarieties.JacobiForms
 open SiegelModularVarieties (Pt IdealIndRenameBindData)
 open SiegelModularVarieties.F (isHomogeneousIdentity)
-open OptimalSubvarieties (co detEqUniv elimAddCases)
+open OptimalSubvarieties (co upperLeftSiegelDomain elimAddCases)
 open SiegelOptimalBounds (SubfieldWittVectorCondition E MvPolynomialEvalCondition_5 Le)
 open PureShimuraBounds.B (ZModTailDistSigData)
 open MixedSiegelBounds.A (kkImpl)
@@ -121,7 +121,7 @@ theorem polynomialIdentity_26 (boundedDegreePolynomial : SubringBaseCondition) (
   obtain ⟨⟨-, -, ⟨_, _, valuationLtOne⟩, -⟩, ⟨_, finsuppAntidiagIffDegree⟩, -, al⟩ := aevalIdentityElim g M lv r B _ θ _ bs
   have y0Impl : B.D.y₀ ∈ B.D.X := mem_connectedComponentIn B.D.mem
   obtain ⟨j, j0Impl⟩ := Function.ne_iff.1 (bs.model.ne _ y0Impl)
-  have xMembership_2 : ∀ z : B.P r, z.1 ∈ detEqUniv g r → B.filterInProof_4 z ∈ B.E.X := fun z h => ((l1 g r B).1 ⊥ (fun S h => (Submodule.mem_bot ℚ).1 h ▸ isSymm_zero)
+  have xMembership_2 : ∀ z : B.P r, z.1 ∈ upperLeftSiegelDomain g r → B.filterInProof_4 z ∈ B.E.X := fun z h => ((l1 g r B).1 ⊥ (fun S h => (Submodule.mem_bot ℚ).1 h ▸ isSymm_zero)
     z ⟨h, Subsingleton.elim B.D.y₀ z.2 ▸ y0Impl⟩).1.2.1
   have finrankEqProd := (((l1 g r B).2 (𝔥, ⊤) (T, B.D.y₀)).1 ⟨ad, xMembership_2 _ ad.1, fun _ _ _ _ => trivial, L.yMemSubmodule⟩).1
   have w : ∀ z ∈ OptimalSubvarieties.submoduleSubmodule 𝔥 T, (z, B.D.y₀) ∈ submoduleSubmodule (B := B) (𝔥, ⊤) (T, B.D.y₀) := fun z h => ⟨h, xMembership_2 _ h.1, L.yMemSubmodule⟩
@@ -137,7 +137,7 @@ theorem polynomialIdentity_26 (boundedDegreePolynomial : SubringBaseCondition) (
   exact ⟨Q, q, (d _).trans_ne (e (p, _) ▸ b), fun z h v => (d _).trans (e (z, _) ▸ c _ (w z h) v)⟩
 
 theorem ackBoundAmbient {j Z n : ℕ} (h : n ≤ Z) : Le (j + 5) Z (kkImpl n) :=
-  (Le.pow .ackBound ((Le.add (.subInProof_2 h) .ackBound).mul (Le.add (.subInProof_2 h) .ackBound))).mul (Le.pow (Le.add (.subInProof_2 h) .ackBound) .ackBound)
+  (Le.pow .of_le_65536 ((Le.add (.subInProof_2 h) .of_le_65536).mul (Le.add (.subInProof_2 h) .of_le_65536))).mul (Le.pow (Le.add (.subInProof_2 h) .of_le_65536) .of_le_65536)
 theorem secSep (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (fx : SiegelOptimalBounds.subgroupRingAut) (ambientImpl_2 : IsAlgClosedSubmoduleCondition) (l1 : LieMinpolyIdentityCondition) (aevalIdentityElim : SubringBaseCondition_2)
     (lm : ∀ g M, MixedSiegelBounds.subringInProof 7 g M → OptimalSubvarieties.matrixInProof_45.matrixInProof_25 g M ∧ OptimalSubvarieties.matrixInProof_45.TwoNegCondition g M) (dg : MixedSiegelBounds.SubringConditionNcardCondition) (vEqZero : SymplecticEmbeddingZilberPink.MatrixIsHomogeneousCondition) : DynamicalSettingSubmoduleCondition_2 := by
   intro fst sec sr totalDegreeIffEval sep hh F grImpl n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R starIdentity_2 cs natDegreeEqQ q0 matrixInProof_82 bal lv Γ lb mp δ V ⟨𝒱, v1, v2⟩
@@ -159,9 +159,9 @@ theorem secSep (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeigh
   rw [SiegelOptimalBounds.addIdentity_3] at a1 fs matrixInProof_23
   have b1Impl : E 1 (R + M) ≤ E (1 + 95) N := SiegelOptimalBounds.up (SiegelOptimalBounds.stepIffWIdentityLe 1 (by omega))
   have b3Impl : E 3 R ≤ E (1 + 95) N := SiegelOptimalBounds.up (SiegelOptimalBounds.stepIffWIdentityLe 3 (by omega))
-  have w1Impl : Fintype.card (elimAddCases (g + g') (r + 0) M) + 2 ≤ E (126 + 1) N := SiegelOptimalBounds.polynomialIdentity_2 bN (Le.add (.subInProof_2 (SiegelOptimalBounds.up matrixInProof_23)) .ackBound)
+  have w1Impl : Fintype.card (elimAddCases (g + g') (r + 0) M) + 2 ≤ E (126 + 1) N := SiegelOptimalBounds.polynomialIdentity_2 bN (Le.add (.subInProof_2 (SiegelOptimalBounds.up matrixInProof_23)) .of_le_65536)
   replace zMod_16 := MixedSiegelBounds.A.MvPolynomialUnivCondition.mono (OptimalSubvarieties.matrixInProof_45.evalRoot ε d zMod_16) (SiegelOptimalBounds.polynomialIdentity_2 (k := 126) bN (Le.pow (Le.add (.subInProof_2
-    (SiegelOptimalBounds.up (SiegelOptimalBounds.stepIffWIdentityLe 2 (show R ≤ N by omega)))) .ackBound) (.subInProof_2 (SiegelOptimalBounds.up le_rfl))))
+    (SiegelOptimalBounds.up (SiegelOptimalBounds.stepIffWIdentityLe 2 (show R ≤ N by omega)))) .of_le_65536) (.subInProof_2 (SiegelOptimalBounds.up le_rfl))))
   obtain ⟨⟨_, finsuppAntidiagIffDegree⟩, -⟩ := a.b.conjInProof_5 _ (r + 0) M _ _ lm.good
   have submoduleInProof_8 := a.b.extInProof_2 _ (r + 0) M _ _ lm.good
   have modularFormEta := (lm.mvPolynomialEqAeval_2 _ _ _ ad).1
@@ -231,6 +231,6 @@ theorem secSep (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeigh
     (existsLeftInverseOfInjectiveLinearGt i tr hb) h ((valuationIdentity_15 _ u₁).trans_ne u0)
   have k2Impl : k ≤ E 127 N := k1Impl.trans (SiegelOptimalBounds.up ((SiegelOptimalBounds.stepIffWIdentityLe 1 (SiegelOptimalBounds.polynomialIdentity_2 (k := 1 + 95) bN (Le.add (.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly _ (by omega)))
     (.subInProof_2 le_rfl)))).trans_eq (SiegelOptimalBounds.addIdentity_3 _ _ _)))
-  exact ⟨P, arrGt colIdentityMemValuationSubring ((Le.pow (Le.add (lieInProof_7 _) .ackBound) (realInProof_67 _)).mul (.subInProof_2 k2Impl)), mt (primrecGtEncode colIdentityMemValuationSubring t).1 argumentInProof_136, fun _ ⟨_, μ, s, t⟩ =>
+  exact ⟨P, arrGt colIdentityMemValuationSubring ((Le.pow (Le.add (lieInProof_7 _) .of_le_65536) (realInProof_67 _)).mul (.subInProof_2 k2Impl)), mt (primrecGtEncode colIdentityMemValuationSubring t).1 argumentInProof_136, fun _ ⟨_, μ, s, t⟩ =>
     (primrecGtEncode colIdentityMemValuationSubring t).2 (subIff _ (toSubringMembership μ s) ((valuationIdentity_15 μ (v2.le s).1).trans (valuationEqOne_12 μ (v2.le s).1 ((v2.le s).2 f f1))))⟩
 end MixedShimuraBounds.commuteInProof.FunLeftInjectiveOfSurjectiveExistsTheory

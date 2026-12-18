@@ -85,7 +85,7 @@ theorem uniformPointsAevalIff (SubringSubtypeCondition : DomIntegralIdentityFinF
   obtain ⟨P, hP⟩ : ∃ P, 2 * a * (n * (m * (q + 6))) + 2 = P := ⟨_, rfl⟩
   simp only [hP] at top
   push_cast at top
-  have finsuppStrictBound : (0 : ℝ) ≤ (P : ℝ) ^ c := by positivity
+  have argumentInProof_399 : (0 : ℝ) ≤ (P : ℝ) ^ c := by positivity
   have w1Impl : (0 : ℝ) ≤ n * (P : ℝ) ^ c := by positivity
   have w2Impl : (0 : ℝ) ≤ M := Nat.cast_nonneg _
   have submoduleExpSym : (0 : ℝ) ≤ N₀ := Nat.cast_nonneg _
@@ -101,7 +101,7 @@ theorem uniformPointsAevalIff (SubringSubtypeCondition : DomIntegralIdentityFinF
   · obtain ⟨x, hx⟩ := (submoduleInProof_8.off T hy.1).2 none
     obtain ⟨γ, g1, g2⟩ := submoduleInProof_8.sep T hy.1 T' hy'.1 (simpAllOneNeZero (fun z => hx (congrFun z _)) eq)
     exact ⟨.inr (g2 ▸ diag 𝔲 γ _ (baseVarInProof_2 l g1) (by linarith) T hy.1), .inl (emp ⟨γ, g1, T, yMemSubmoduleSubmodule _ hy.1, g2⟩)⟩
-  by_cases out : ∃ t, PostCarrier (M := M) 𝔲 (P ^ c) B T T' (.inl t)
+  by_cases out : ∃ t, ThetaCaseWitness (M := M) 𝔲 (P ^ c) B T T' (.inl t)
   · obtain ⟨t, o⟩ := out
     obtain ⟨nb, 𝔫, n1, -, n2Impl, toNNRealSubmodule, γ, g1, T₁, g2, continuousLinearMapInProof⟩ := postCarrier o (by linarith : (P : ℝ) ^ c ≤ A ^ (2 * e))
     refine ⟨.inr nb, or_iff_not_imp_left.2 fun h => ⟨𝔫, n1, toNNRealSubmodule, fun s => h (emp ?_), n2Impl⟩⟩

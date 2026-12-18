@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.WittGroupRepresentations.AffineHeight
+public import P.AbcPolynomialMethod.WittGroupRepresentations.WittMonomialWeightsAndLifts
 public import P.AbcPolynomialMethod.ArtinHasseExponentials.Comap
 
 @[expose] public section

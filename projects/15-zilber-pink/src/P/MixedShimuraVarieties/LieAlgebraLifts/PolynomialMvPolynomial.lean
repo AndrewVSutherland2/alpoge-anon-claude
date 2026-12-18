@@ -57,7 +57,7 @@ theorem finValuationLeC (g r : ℕ) (B : ℝ) : ∃ C : ℝ, ∀ (X Z : Matrix (
     |polynomialMvPolynomial_6 (finValuation X Z) v q.1 q.2|) (fun _ _ => abs_nonneg _) (Finset.mem_univ (a, b))).trans
       (hC ⟨(X, Z, v), ⟨h1, h2, h3⟩, rfl⟩)⟩
 
-theorem morGtEqFinValuation {T : Pt (g + r)} (h : T ∈ detEqUniv g r) :
+theorem morGtEqFinValuation {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) :
     analyticAtIdentity 0 (ofRealIdentity (rankLeMinpoly T)) (-(ofRealIdentity (rankLeMinpoly T) * morGt T)) (-(ssImpl T).map im - (2 : ℝ)⁻¹ • bkImpl (morGt T) (ofRealIdentity (rankLeMinpoly T) * morGt T)) +
       aevalEqZero_2 (T.map im) = polynomialMvPolynomial_6 (finValuation ((rankLeMinpoly T).map re) ((rankLeMinpoly T).map im)⁻¹) (morGt T) := by
   have e1 : finValuation ((rankLeMinpoly T).map re) ((rankLeMinpoly T).map im)⁻¹ = ofRealIdentity (rankLeMinpoly T) + aevalEqZero_2 ((rankLeMinpoly T).map im) := by

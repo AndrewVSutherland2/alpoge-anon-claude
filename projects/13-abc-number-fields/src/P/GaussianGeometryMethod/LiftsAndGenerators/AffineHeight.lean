@@ -31,9 +31,9 @@ structure RealDepData (A : SubmoduleMaskElimMaskData) (n : ℕ) where
 
 class IntMetricSpaceMulActionDepClass (σ : Type) where
   int : σ → Bool
-def SubgroupEquivSubmoduleCondition {X : Type} [MetricSpace X] [MulAction subgroupEquiv X] {σ : Type} [Fintype σ] (Z : σ → submoduleInProof_16) (pt : X)
+def SubgroupEquivSubmoduleCondition {X : Type} [MetricSpace X] [MulAction mixedRenamingGroup X] {σ : Type} [Fintype σ] (Z : σ → submoduleInProof_16) (pt : X)
     (φ : (σ → ℤ) → σ → ℤ)
-    (p δ : ℝ) : Prop := ∃ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity φ Z) p ∧ dist (g • pt) pt ≤ δ
+    (p δ : ℝ) : Prop := ∃ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity φ Z) p ∧ dist (g • pt) pt ≤ δ
 def powNeZero {σ τ C : Type} (φ : (σ → ℤ) → τ → ℤ) (v : σ × C → ℤ) : τ × C → ℤ :=
   fun l => φ (fun α => v (α, l.2)) l.1
 def updateTop {σ : Type} [DecidableEq σ] (α γ : σ) (u : ℤ) (v : σ → ℤ) : σ → ℤ :=
@@ -170,7 +170,7 @@ structure DepSubmoduleSubgroupEquivDepData where
   yp : A.M.F
   Θ : (ι → ℝ≥0) → A.M.F
   U : ℕ → A.M.F
-  h : ℕ → subgroupEquiv
+  h : ℕ → mixedRenamingGroup
   disjointSpan : Disjoint I I'
   dependsOnInl : ∀ x c, DependsOn (Z (.inl x, c)) (I : Set MixedAlphabetIndex)
   dependsOnInr : ∀ x c, DependsOn (Z (.inr x, c)) (I' : Set MixedAlphabetIndex)
@@ -224,7 +224,7 @@ def DepMatrixCondition_5 (wittVector_4 : matrixInProof_2 dep → ℝ) : Prop := 
   K.subsemiringMvPolynomial F (K.mvPolynomialIffEval (matrixInProof_2 dep)) ((N : ℝ≥0) • G.wt dep s t) y (N * K.erImpl 50) 10 (K.Q ^ 10) →
   N * (K.depthWeightedSum wittVector_4 (G.wt dep s t) - K.erImpl 9 * K.lam * K.J) ≤ Real.log (q : ℕ) * (A.natDegreeNeEval_2 q).b y Λ
 def SubgroupEquivLogCondition : Prop := ∀ z, ExpLogCondition_2 K q PrimrecConstCondition z →
-  ∃ h : subgroupEquiv, Real.log (q : ℕ) * dist (h • Λ) Λ ≤ K.erImpl 10 * K.J ∧
+  ∃ h : mixedRenamingGroup, Real.log (q : ℕ) * dist (h • Λ) Λ ≤ K.erImpl 10 * K.J ∧
       subalgebraMvPolynomial (submoduleInProof_21 h F) (eNNRealIdentity (matrixDep_3 K dep z) F) K.π
 def MatrixDepCondition (ω : ι → ℝ≥0) (p : A.X q) : Prop := ∀ x : A.M.F,
   K.subsemiringMvPolynomial F (K.mvPolynomialIffEval (matrixInProof_2 dep)) (G.wt dep 0 fun β => ω (G.FamElimInrDepNilData.submatrixIdentity β)) x (K.erImpl 50) 10 (K.Q ^ 10) →
@@ -239,7 +239,7 @@ structure DepPrimesMatrixDepData (K : RealDepData A n) (dep : ι → ℕ) (τ : 
   F : matrixInProof_2 dep × K.C → submoduleInProof_16
   wittVector_4 : matrixInProof_2 dep → ℝ
   PrimrecConstCondition : ι → ℕ
-  mv : (ι → K.C → ℤ) → subgroupEquiv
+  mv : (ι → K.C → ℤ) → mixedRenamingGroup
   le : ((q : ℕ) : ℝ) ≤ 2 * K.J ^ 10
   integralIdentity : (A.natDegreeNeEval_2 q).integralIdentity Λ = 0
   hElimGt : LocMeasureCondition F (K.filterInProof_4 wittVector_4) 0
@@ -258,7 +258,7 @@ def specialisesElim (K : RealDepData A n) {dep : ι → ℕ} (z : ι → K.C →
   fun P E => (K.S.mvPolynomialEqAeval (matrixDep_4 K dep z) (G.wt dep s t) P E).step b
 def SubgroupEquivLocCondition {K : RealDepData A n} {dep : ι → ℕ} (U : matrixDep_5 K dep) : Prop :=
   ∀ P ∈ K.S.W, ∀ E, IsUniformLocal (fun ω α => E α ω) →
-  ∀ h : subgroupEquiv, (∀ α, moveVar h (E α) = E α) → ((A.finrankBound P).act.hom h).app Unit (U P E) = U P E
+  ∀ h : mixedRenamingGroup, (∀ α, moveVar h (E α) = E α) → ((A.finrankBound P).act.hom h).app Unit (U P E) = U P E
 
 namespace DepPrimesMatrixDepData
 variable {K : RealDepData A n} {dep : ι → ℕ} {τ : ι → ℝ≥0} (a : DepPrimesMatrixDepData K dep τ)

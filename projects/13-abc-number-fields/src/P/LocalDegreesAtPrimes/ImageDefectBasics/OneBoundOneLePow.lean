@@ -48,7 +48,7 @@ theorem oneBoundOneLePow (comap : MatrixSubCondition_3) (lam : DegLamCondition) 
     (lamInProof_20 E) hN (univSupLePow_2 E e)
   rw [lam A E, ← RedDisjointEmptyLeftTheory.lamIdentity_7 E.toData E.cast E.one e, Fintype.card_fin, RedDisjointEmptyLeftTheory.cardEqSum_2,
     ← BinaryForms.Data.sumR] at law
-  have evalDistinct := A.dg.nonpos _ (SubmoduleSystem.GeneratedBy.map (intMatrixCast A.F (RedDisjointEmptyLeftTheory.evalDistinctElim (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e)))
+  have evalDistinct := A.dg.nonpos _ (SubmoduleSystem.GeneratedBy.map (intMatrixCast A.F (RedDisjointEmptyLeftTheory.graphMatrix (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e)))
     (SubmoduleSystem.GeneratedBy.directSumSubmodules (SubmoduleSystem.GeneratedBy.top _) (lamInProof_20 E)))
   have hsRange := RedDisjointEmptyLeftTheory.logBound_9 (e := e) (R := E.sumR) (H := E.H) (m := E.sumR) (by omega) le_rfl hR hH
   rw [RedDisjointEmptyLeftTheory.powLeAdd, Real.log_pow] at hsRange

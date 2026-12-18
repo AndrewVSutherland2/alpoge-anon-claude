@@ -29,10 +29,10 @@ theorem localResolutionDataSubmodule_8 : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E :
           (E.S.polynomialIdentity (E.ℛ.fractionRingAlgebraMap s₁ _ (E.coeffIdentity X Y) ⊞₂ E.ℛ.fractionRingAlgebraMap s₀ _ (E.coeffIdentity (E.submoduleExpIdentity_3 r (fun ω j => -X ω j) H' (E.P ^ e * E.Υ ^ 4)) (E.coeffIdentity X Y)) ⊞₂ E.spanUniv b (fun _ => E.P ^ e) T)) ≤ (E.Z ^ k)⁻¹ := by
   intro κ k
   obtain ⟨k', c, hM⟩ := finrankBoundBound (L := L) (κ + 2) k
-  refine ⟨k', c, fun E hE ι _ _ m r e s₀ s₁ b X Y H H' T hι hr hreImpl hs rEqZero hValueEqZero_26 hf1 hHf1Identity hfb hR0Impl hR1 hRb hS0 mvPolynomialInProof_11 hU => ?_⟩
+  refine ⟨k', c, fun E hE ι _ _ m r e s₀ s₁ b X Y H H' T hι hr hreImpl hs argumentInProof_438 argumentInProof_425 hf1 hHf1Identity hfb hR0Impl hR1 hRb hS0 mvPolynomialInProof_11 hU => ?_⟩
   have : NeZero E.P := ⟨E.p.1.P.prop.ne_zero⟩
   have hS2 : E.NumberFieldCloseLogHeightSetupData m r (E.P ^ e * E.Υ ^ 2) := NatCastZmodValPropTheory.oneLeIffNeZeroNeZero_2 hS0 mvPolynomialInProof_11
-  have hPowIdentity_386 : E.MatrixPosCardBitsData m s₀ (E.P ^ e * E.Υ ^ 4) := NatCastZmodValPropTheory.matrixPosCardBitsData_of_modulus rEqZero hHf1Identity
+  have hPowIdentity_386 : E.MatrixPosCardBitsData m s₀ (E.P ^ e * E.Υ ^ 4) := NatCastZmodValPropTheory.matrixPosCardBitsData_of_modulus argumentInProof_438 hHf1Identity
   have hres : E.finrankBound r (E.coeffIdentity (E.submoduleExpIdentity_3 r (fun ω j => -X ω j) H' (E.P ^ e * E.Υ ^ 4)) (E.coeffIdentity X Y)) =
       E.finrankBound r Y := NatCastZmodValPropTheory.finrankBoundIdentity_44 E hreImpl (Dvd.intro _ rfl) (Dvd.intro _ rfl) X Y H'
   have hD : E.w.W.IsDense := E.w.toSubmoduleMaskElimMaskData.isDense
@@ -49,7 +49,7 @@ theorem localResolutionDataSubmodule_8 : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E :
     NatCastZmodValPropTheory.submoduleIndepExpIdentityGt_2 _ _ _ (NatCastZmodValPropTheory.coeffIdentityGt_2 E r e hreImpl X Y H H' T hU)
   have elimSym_2 : ∀ i, E.MatrixPosCardBitsData m (a i) (q i) := by
     intro i; rcases i with _ | _ | z
-    exacts [hf1, rEqZero, hfb z]
+    exacts [hf1, argumentInProof_438, hfb z]
   have hScEqHn : ∀ i, E.MatrixPosCardBitsData m (a i) (q' i) := by
     intro i; rcases i with _ | _ | z
     exacts [hf1, hPowIdentity_386, hfb z]

@@ -159,8 +159,8 @@ theorem iEqJ_14 (dotProductComm : PrimeMatrixCondition_21) (hp2 : p ≠ 2)
     (by rw [sub_dotProduct, smul_dotProduct, smul_dotProduct, smul_eq_mul, smul_eq_mul,
         dotProduct_comm v, dotProduct_comm v', hbw, sub_self])
   have hvv : (g 1 0)⁻¹ • v = (g' 1 0)⁻¹ • v' := by
-    by_cases hAlgebraMapNeZero : l = 0
-    · rw [hAlgebraMapNeZero, zero_smul, sub_eq_zero] at hl
+    by_cases argumentInProof_405 : l = 0
+    · rw [argumentInProof_405, zero_smul, sub_eq_zero] at hl
       exact hl
     · exfalso
       refine hspanImpl v hi.2 v' hj.2 (l⁻¹ * (g 1 0)⁻¹) (-(l⁻¹ * (g' 1 0)⁻¹)) ?_

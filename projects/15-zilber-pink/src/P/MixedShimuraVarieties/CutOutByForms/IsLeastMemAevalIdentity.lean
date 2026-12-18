@@ -48,7 +48,7 @@ theorem arithmeticActionIdentity_134 (lv : F.MemCongruenceSubgroupIff) (D : Dt) 
 variable (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (t : BaseVarSubMembershipCondition) (l1 : LieMinpolyIdentityCondition)
 include a
 theorem arithmeticActionEqMatrix_4 : ∀ j (γ : Fin j → SiegelModularVarieties.submoduleAddSubmonoid (g + r)), (∀ i, OptimalSubvarieties.baseVarInProof (γ i)) → ∃ η : SiegelModularVarieties.submoduleAddSubmonoid (g * j + r * j), OptimalSubvarieties.baseVarInProof η ∧
-    ∀ p, (∀ i, p i ∈ OptimalSubvarieties.detEqUniv g r) → SiegelModularVarieties.arithmeticActionImpl η.1 (OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j p) = OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j fun i => SiegelModularVarieties.arithmeticActionImpl (γ i).1 (p i)
+    ∀ p, (∀ i, p i ∈ OptimalSubvarieties.upperLeftSiegelDomain g r) → SiegelModularVarieties.arithmeticActionImpl η.1 (OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j p) = OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j fun i => SiegelModularVarieties.arithmeticActionImpl (γ i).1 (p i)
   | 0, _, _ => ⟨1, OptimalSubvarieties.baseVarInProof_2 (M := 1) a.l (one_mem _), fun _ _ => Matrix.ext fun i => i.elim0⟩
   | j + 1, γ, m => by
     obtain ⟨η, u, v⟩ := arithmeticActionEqMatrix_4 j (Fin.init γ) fun _ => m _

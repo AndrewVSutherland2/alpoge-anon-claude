@@ -67,7 +67,7 @@ theorem rangeLeLog_12 {u0 Δ T : ℝ} (hu0 : 0 < u0) (hΔ : 0 < Δ) (hT : 0 ≤ 
     (hRT : ((R : ℝ) - 1) * Δ ≤ T) :
     ∑ r ∈ Finset.range R, Δ * (u0 / (u0 + r * Δ)) ^ 2 * (u0 + r * Δ) ≤
       u0 * Δ + u0 ^ 2 * Real.log (1 + T / u0) := by
-  have differentiableOnEqExp : 0 ≤ Real.log (1 + T / u0) := Real.log_nonneg (by
+  have argumentInProof_397 : 0 ≤ Real.log (1 + T / u0) := Real.log_nonneg (by
     have : 0 ≤ T / u0 := by positivity
     linarith)
   cases R with
@@ -107,7 +107,7 @@ theorem subBound_12 {u0 Δ T : ℝ} (hu0 : 0 < u0) (hΔ : 0 < Δ) (hT : 0 ≤ T)
     (hRT : ((R : ℝ) - 1) * Δ ≤ T) :
     ∑ r ∈ Finset.range R, Δ * (u0 / (u0 + r * Δ)) ≤ Δ + logInProof_27 u0 T := by
   unfold logInProof_27
-  have differentiableOnEqExp : 0 ≤ Real.log (1 + T / u0) := Real.log_nonneg (by
+  have argumentInProof_397 : 0 ≤ Real.log (1 + T / u0) := Real.log_nonneg (by
     have : 0 ≤ T / u0 := by positivity
     linarith)
   cases R with

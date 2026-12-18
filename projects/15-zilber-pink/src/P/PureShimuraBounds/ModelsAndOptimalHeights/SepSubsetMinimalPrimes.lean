@@ -52,7 +52,7 @@ theorem cardIdentity_17 (σ : Type) [Fintype σ] : contDiffAtEqFderiv ℂ (σ �
 theorem rangeEqTop (b : IsLarge N) (c : r ≤ N) (d : ElimCardValuationSubringCondition N (· ∈ addSubgroupLam φ W)) (h : p ∈ insert (vanishingIdealMvPolynomial φ W) (vanishingIdealMvPolynomial φ W).minimalPrimes) :
     p = Ideal.span {f ∈ p | matrixInProof_9 (A 11 N) f} := by
   have : mulIdentity (sAImpl b) (contDiffAtEqFderiv ℂ (Fin r → ℂ)) 0 := ⟨((cardIdentity_17 _).trans (Fintype.card_fin r)).trans_le c⟩
-  have := ((ForAllDataInProof.colLeSpan Unit (Fin r) (A 2 N) (fun a => a.2 ∈ addSubgroupLam φ W) () (ValInvImpTheory.factorialBound b) (subgroupEquivEval (sAImpl b) _ 2) ((Fintype.card_fin r).le.trans (ValInvImpTheory.powIdentity_2 c))
+  have := ((ForAllDataInProof.colLeSpan Unit (Fin r) (A 2 N) (fun a => a.2 ∈ addSubgroupLam φ W) () (ValInvImpTheory.factorialBound b) (le_seq_of_le (sAImpl b) _ 2) ((Fintype.card_fin r).le.trans (ValInvImpTheory.powIdentity_2 c))
     (logDet.up (j := 2) ((logDet.subringLinearMap (s := sAImpl b) d).comp (Unit × (Fin r → ℂ)) Prod.snd _)).h).2 p h).2 (·.elim)
   rwa [ValInvImpTheory.addIdentity_4] at this
 variable {C : Set B → Prop} (cl : ∀ 𝒢, C (ZsImpl X φ 𝒢)) (zeroLocusGt : ∀ V, C V → ∃ 𝒢, V = ZsImpl X φ 𝒢)

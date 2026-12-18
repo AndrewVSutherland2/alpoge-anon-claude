@@ -22,7 +22,7 @@ theorem logLePow_35 {S G L l B Q Λ k R : ℝ} (hS : 100 ≤ S) (hSLeSubmoduleCo
   have hLeSelfPowIdentity_13 : l ≤ G := (le_self_pow₀ hl1Impl (by norm_num)).trans hPowLeG_3
   have hk0Impl : 0 ≤ k := by linarith
   have hR0Impl : 0 ≤ R := by linarith
-  have hAlgebraMapNeZero : 0 ≤ l := by linarith
+  have argumentInProof_405 : 0 ≤ l := by linarith
   have hG2Impl : G ^ 2 = G * G := by ring
   have hKMembership_2 : k ≤ G ^ 2 := hKStrictBound.trans (pow_le_pow_left₀ (by linarith) monicInProof_37 2)
   have hAlgebraMapEqLL : l * L ^ 2 ≤ G ^ 3 := by
@@ -53,7 +53,7 @@ theorem logLePow_35 {S G L l B Q Λ k R : ℝ} (hS : 100 ≤ S) (hSLeSubmoduleCo
     have h := mul_le_mul_of_nonneg_right (by linarith : (2 : ℝ) ≤ G) (by positivity : (0 : ℝ) ≤ G ^ 2)
     rw [h3]; linarith
   have hlB : l * B ≤ G ^ 2 := by
-    calc l * B ≤ l * (l * S) := mul_le_mul_of_nonneg_left hB hAlgebraMapNeZero
+    calc l * B ≤ l * (l * S) := mul_le_mul_of_nonneg_left hB argumentInProof_405
       _ = l ^ 2 * S := by ring
       _ ≤ G * G := mul_le_mul hPowLeG_3 hZeroLocusDistinct (by linarith) hG0Impl
       _ = G ^ 2 := by ring

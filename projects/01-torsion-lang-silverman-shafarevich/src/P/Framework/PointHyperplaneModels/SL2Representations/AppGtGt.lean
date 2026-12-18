@@ -89,7 +89,7 @@ theorem distCardGt (hx : ∀ v ∈ N, FilterDistCondition 𝒰 (x v)) (y : OnePo
       (nsmul_eq_mul _ _)
   linarith [dist_triangle_right H (frobeniusLimit p N y s) (frobeniusLimit p N (fun v => Q • W v) s)]
 omit hC [Infinite K] in
-theorem _root_.ArithmeticProofFramework.BinaryForms.stepIciData_iff_eq_ultralimit {x : ∀ i, (M i).F} (hx : L2Filtration.FilterDistCondition 𝒰 x) (y : M'.F) : StepIciData U x y ↔ y = U.mvPolynomialIffHyperfilter x := by
+theorem _root_.ArithmeticProofFramework.BinaryForms.stepIciData_iff_eq_ultralimit {x : ∀ i, (M i).F} (hx : L2Filtration.FilterDistCondition 𝒰 x) (y : M'.F) : StepIciData U x y ↔ y = U.ultralimitFiltration x := by
   have key : ∀ A : ℝ → (SubmoduleSystem.productSubmodules fun i => (M i).toSubmoduleSystem).Sub Unit,
       (∀ b w, w ∈ (A b).1 ↔ ∀ i, (fun k => w k i) ∈ ((x i).step b).1) →
       ∀ b, U.hom.app Unit (A b) = U.idealInclusion fun i => (x i).step b := fun A hA b => by
@@ -103,7 +103,7 @@ theorem _root_.ArithmeticProofFramework.BinaryForms.stepIciData_iff_eq_ultralimi
     rw [(U.subInProof_35 Unit).stepEqIio hx]
     simp only [key A hA, FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct.clsEqIdealInclusion]
 theorem ultraUltrafilterGt (hx : ∀ v ∈ N, L2Filtration.FilterDistCondition 𝒰 (x v)) :
-    frobeniusLimit p N (fun v => U.mvPolynomialIffHyperfilter (x v)) s = U.mvPolynomialIffHyperfilter fun i => frobeniusLimit p N (fun v => x v i) s :=
+    frobeniusLimit p N (fun v => U.ultralimitFiltration (x v)) s = U.ultralimitFiltration fun i => frobeniusLimit p N (fun v => x v i) s :=
   (stepIciData_iff_eq_ultralimit U (filterBoundCardGt p N s hC x hx) _).1
     (distCardGt p N s U hC x hx _ fun v hvImpl => (stepIciData_iff_eq_ultralimit U (hx v hvImpl) _).2 rfl)
 end Ultra

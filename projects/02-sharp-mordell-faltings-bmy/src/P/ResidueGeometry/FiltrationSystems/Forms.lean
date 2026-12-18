@@ -50,7 +50,7 @@ theorem wittVectorMembership_5 {j : Fin d → ℕ} (hj : ∀ l, j l ≤ m + 1) :
   rw [S.wittVectorIdentity_6 ok.pf hj]
   exact (Cone.coneGen _).spanInProof fun l _ => .gen ⟨l, j l, hj l, rfl⟩
 
-theorem flatMem_2 : SmulBoxMatrixInfixlData (S.matrixNeZero γ ι g d) := by
+theorem flatMem_2 : IsPairingAdditiveCone (S.matrixNeZero γ ι g d) := by
   obtain ⟨ℒ, flat, mem, -⟩ := S.matrixEqZero_5 (matrixZModZModGt (ι := ι) g d)
   refine flat.elimCone (Cone.coneGen _) fun x hx => Cone.zModIff flat.coneGen ?_ hx
   rintro _ ⟨l, j, hj, rfl⟩
@@ -69,7 +69,7 @@ theorem lowLam (mulEqCard : SignIdentityWittVectorCondition g d) {z : W.M.F} (hz
   rw [← S.wittVectorEqAdd ok.pf (finrankIdentity_4 g l) hj]
   exact S.wittVectorLow_3 ok (mulEqCard.finrankLeMinpoly_2 l hj)
 
-theorem formsLam (mulEqCard : SignIdentityWittVectorCondition g d) : SmulBoxMatrixInfixlData (S.formsImpl γ lam ι g d) :=
+theorem formsLam (mulEqCard : SignIdentityWittVectorCondition g d) : IsPairingAdditiveCone (S.formsImpl γ lam ι g d) :=
   have o := (S.wittVectorLow_2 (ι := ι) ok m d).1.symm
   (S.flatMem_2 ok).shift o fun _ hz => o.iffStepAddComm.1 (S.lowLam ok mulEqCard hz).symm
 

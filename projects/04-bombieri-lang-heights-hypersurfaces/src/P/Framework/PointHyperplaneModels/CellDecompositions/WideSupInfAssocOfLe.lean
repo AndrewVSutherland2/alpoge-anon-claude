@@ -31,12 +31,12 @@ theorem smul {n : ℕ} (hn : n ≠ 0) : InsertUnionCondition A (c.smul n) (c'.sm
 variable {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {𝔟 : SaturatedFamily M} (hConstBound : 𝔟 ≤ SaturatedFamily.const A)
 include hg hConstBound
 private theorem transEqConstIdentityEq (R j : ℕ) : 𝔟.oneLeValuation g c.z R j ⊓ A = 𝔟.oneLeValuation g c'.z R j ⊓ A := by
-  have supportMemIdeal : 𝔟.supportMemIdeal g (2 * R + 1) ≤ piSubspace fun _ => A := (SaturatedFamily.supportMemIdeal_mono hConstBound g _).trans_eq (SaturatedFamily.constIdentity A hg _)
-  have weierstrassPIdentity : ∀ (z : M.F) (a : Fin (2 * R + 1) → ℝ), 𝔟.supportMemIdeal g (2 * R + 1) ⊓ piSubspace (fun i => z.step (a i)) =
-      𝔟.supportMemIdeal g (2 * R + 1) ⊓ piSubspace fun i => z.step (a i) ⊓ A := fun z a => by
+  have supportMemIdeal : 𝔟.truncComap g (2 * R + 1) ≤ piSubspace fun _ => A := (SaturatedFamily.truncComap_mono hConstBound g _).trans_eq (SaturatedFamily.constIdentity A hg _)
+  have weierstrassPIdentity : ∀ (z : M.F) (a : Fin (2 * R + 1) → ℝ), 𝔟.truncComap g (2 * R + 1) ⊓ piSubspace (fun i => z.step (a i)) =
+      𝔟.truncComap g (2 * R + 1) ⊓ piSubspace fun i => z.step (a i) ⊓ A := fun z a => by
     rw [← submoduleSystemSubGt, ← inf_assoc, eq_comm, inf_eq_left]
     exact inf_le_left.trans supportMemIdeal
-  have lead : ∀ X : M.Sub (Fin (2 * R + 1)), (𝔟.supportMemIdeal g (2 * R + 1) ⊓ X).map (coordImpl K _ j) ≤ A := fun X => by
+  have lead : ∀ X : M.Sub (Fin (2 * R + 1)), (𝔟.truncComap g (2 * R + 1) ⊓ X).map (coordImpl K _ j) ≤ A := fun X => by
     rintro _ ⟨x, hx, rfl⟩
     have : arithmeticAction M.W (coordImpl K _ j) x = ∑ i, coordImpl K _ j () i • fun _ : Unit => x i := by
       funext u

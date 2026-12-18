@@ -95,9 +95,9 @@ theorem hsizeSize : DimConditionCondition_3 := by
       unfold size
       refine Nat.pow_le_pow_right two_pos (le_trans (le_of_eq ?_) hexpImpl)
       ring
-    have differentiableOnEqExp : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ X))
+    have argumentInProof_397 : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ X))
     calc _ ≤ ((m + 2) ^ size (A ^ (2 * n + 2) * L) : ℕ) * Real.log X :=
-          mul_le_mul_of_nonneg_right (by exact_mod_cast hN) differentiableOnEqExp
+          mul_le_mul_of_nonneg_right (by exact_mod_cast hN) argumentInProof_397
       _ ≤ J := hJImpl
   · intro hinImpl
     have hk : n - i = n - (i + 1) + 1 := by omega

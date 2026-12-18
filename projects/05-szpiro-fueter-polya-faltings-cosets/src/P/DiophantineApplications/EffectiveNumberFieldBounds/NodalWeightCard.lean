@@ -114,13 +114,13 @@ private lemma nodalWeightLeAdd [NumberField L] {g N : ℕ} {A : Finset (Fin N)} 
 private lemma logLePow_2 {G G' : ℕ → ℕ} (hG : Lift G G') (g : ℕ) :
     g + g * g * (g * g + g + g * g + g * g) ≤ G' g := by
   have h := hG.1
-  have s₀ : g ≤ G^[0] g := h.bLePow 0 g
-  have s₁ : g * g ≤ G^[1] g := h.mulLeMax s₀ s₀
-  have s₂ : g * g + g ≤ G^[2] g := h.add_memInProof s₁ (h.up s₀ (by norm_num))
-  have s₃ : g * g + g + g * g ≤ G^[3] g := h.add_memInProof s₂ (h.up s₁ (by norm_num))
-  have s₄ : g * g + g + g * g + g * g ≤ G^[4] g := h.add_memInProof s₃ (h.up s₁ (by norm_num))
-  have s₅ : g * g * (g * g + g + g * g + g * g) ≤ G^[5] g := h.mulLeMax (h.up s₁ (by norm_num)) s₄
-  exact hG.le (h.add_memInProof (h.up s₀ (by norm_num)) s₅) (by norm_num)
+  have s₀ : g ≤ G^[0] g := h.le_iterate 0 g
+  have s₁ : g * g ≤ G^[1] g := h.mul_le_iterate_succ s₀ s₀
+  have s₂ : g * g + g ≤ G^[2] g := h.add_le_iterate_succ s₁ (h.up s₀ (by norm_num))
+  have s₃ : g * g + g + g * g ≤ G^[3] g := h.add_le_iterate_succ s₂ (h.up s₁ (by norm_num))
+  have s₄ : g * g + g + g * g + g * g ≤ G^[4] g := h.add_le_iterate_succ s₃ (h.up s₁ (by norm_num))
+  have s₅ : g * g * (g * g + g + g * g + g * g) ≤ G^[5] g := h.mul_le_iterate_succ (h.up s₁ (by norm_num)) s₄
+  exact hG.le (h.add_le_iterate_succ (h.up s₀ (by norm_num)) s₅) (by norm_num)
 
 theorem nodalWeightCard : LiftCondition_208 := by
   intro G G' hG hT g L _ _ N e A hN he hinj x hx
@@ -144,7 +144,7 @@ theorem nodalWeightCard : LiftCondition_208 := by
     have hN' : (N : ℝ) ≤ g := by exact_mod_cast hN
     calc (A.card : ℝ) * N * (c * d) ≤ g * g * (c * d) := by gcongr
       _ = g * g * c * d := by ring
-  have differentiableOnEqExp : log N ≤ g := (Real.log_le_self (Nat.cast_nonneg N)).trans (by exact_mod_cast hN)
+  have argumentInProof_397 : log N ≤ g := (Real.log_le_self (Nat.cast_nonneg N)).trans (by exact_mod_cast hN)
   have hK : (g : ℝ) + g * g * c ≤ G' g := by
     have h₁ : ((g + g * g * (g * g + g + g * g + g * g) : ℕ) : ℝ) ≤ G' g :=
       by exact_mod_cast logLePow_2 hG g

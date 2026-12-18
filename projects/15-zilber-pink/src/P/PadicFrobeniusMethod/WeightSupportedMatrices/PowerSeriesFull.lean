@@ -36,8 +36,8 @@ theorem metricIdentity_4 (memConnectedComponentInMem : MatrixLieCondition_2) {E 
     ∀ z ∈ Metric.ball (0 : ℂ) ε, w z ∈ D.X ∧ AnalyticAt ℂ (fun z => D.co D.y₀ (w z)) z :=
   ⟨(memConnectedComponentInMem D s E y h).1 _ (zero_smul ℂ Z ▸ l.2.self_of_nhds :), Metric.eventually_nhds_iff_ball.1
     ((l.2.mono fun _ => And.left).and (((memConnectedComponentInMem D s E y h).2.2.2.2 Z l.1).2 w l).1.eventually_analyticAt)⟩
-theorem aevalIdentity_55 {m : ℕ} {R : Type} [CommRing R] {t : Fin m → R} {B} {ψ : R →+* PowerSeries ℂ} {Z} (h : SubMatrixRelEqCases s t B ψ Z)
-    (σ : ℂ →+* ℂ) : SubMatrixRelEqCases s t B ((PowerSeries.map σ).comp ψ) (σ ∘ Z) := by
+theorem aevalIdentity_55 {m : ℕ} {R : Type} [CommRing R] {t : Fin m → R} {B} {ψ : R →+* PowerSeries ℂ} {Z} (h : HasFundamentalSolution s t B ψ Z)
+    (σ : ℂ →+* ℂ) : HasFundamentalSolution s t B ((PowerSeries.map σ).comp ψ) (σ ∘ Z) := by
   obtain ⟨Y, y, a, e⟩ := h
   have d : ∀ F, PowerSeries.derivative (PowerSeries.map σ F) = PowerSeries.map σ (PowerSeries.derivative F) := fun F =>
     PowerSeries.ext fun n => by simp [PowerSeries.coeff_derivative]
@@ -75,7 +75,7 @@ theorem selInProof_4 (memConnectedComponentInMem : MatrixLieCondition_2) (baseMv
   obtain ⟨ψ', b1Impl, b2Impl, b3Impl, t'⟩ := matrixZeroSmul memConnectedComponentInMem D addSubgroupLam s K N g x y E _ w' h l'
   obtain rfl := toPIdentityMapMul D addSubgroupLam s K N g _ ψ' _ (fun r => (congrArg σ (a1 r)).trans ((mvPolynomialBound_2 r).trans (b1Impl r).symm))
     (fun c => by simp [a2, b2Impl, mvPolynomialBound_2]) (aevalIdentity_55 a3 σ) b3Impl
-  obtain ⟨finsuppStrictBound, ε, e0, b⟩ := metricIdentity_4 memConnectedComponentInMem (matrixInProof_248 h) l
+  obtain ⟨argumentInProof_399, ε, e0, b⟩ := metricIdentity_4 memConnectedComponentInMem (matrixInProof_248 h) l
   obtain ⟨hNormIdentity_3, ε', e0Impl, b'⟩ := metricIdentity_4 memConnectedComponentInMem (matrixInProof_248 h) l'
   have z0 := Metric.mem_ball_self (x := (0 : ℂ)) e0
   have hValueNeZero_52 := Metric.mem_ball_self (x := (0 : ℂ)) e0Impl
@@ -97,7 +97,7 @@ theorem selInProof_4 (memConnectedComponentInMem : MatrixLieCondition_2) (baseMv
     ((iff M M0 x x').2 k : addSubgroupLam.CoreConditionGeneralPosition σ u M x x')
   have n := (baseThreePosNe h).1
   have v : ∀ᶠ z in 𝓝 0, w z ∈ D.X ∧ addSubgroupLam.θ 3 (w z) g.i ≠ 0 := (l.2.mono fun _ => And.left).and
-    ((analyticOnNhdGtMetric b θ.1 0 z0).continuousAt.eventually_ne (finsuppStrictBound ▸ n :))
+    ((analyticOnNhdGtMetric b θ.1 0 z0).continuousAt.eventually_ne (argumentInProof_399 ▸ n :))
   have v' : ∀ᶠ z in 𝓝 0, addSubgroupLam.CoreConditionGeneralPosition σ u M (β (w' z)) (w' z) ∧ addSubgroupLam.θ 3 (β (w' z)) g.i ≠ 0 := (l'.2.and
     ((analyticOnNhdGtMetric b' θ.1 0 hValueNeZero_52).continuousAt.eventually_ne (hNormIdentity_3 ▸ n :))).mono fun z k => ⟨hβ _ k.1.1, (mapDomainEqDegree _ _ (hβ _ k.1.1)).2.2.1 k.2⟩
   have matrixInProof_43 : addSubgroupLam.CoreConditionGeneralPosition σ u M y (w' 0) := ⟨u, hNormIdentity_3.symm ▸ mk, fun i j => by simp⟩
@@ -121,13 +121,13 @@ theorem selInProof_4 (memConnectedComponentInMem : MatrixLieCondition_2) (baseMv
       rw [d _ _ q1Impl, d _ _ q3Impl, ← q2Impl x q, ← q4Impl x q, mul_div_mul_left _ _ (pow_ne_zero _ c0), ← map_div₀,
         mul_div_mul_right _ _ (pow_ne_zero _ n)]
       exact ⟨by simp [c0, n], rfl⟩
-    have ha := (analyticOnNhdGtMetric b (g2 i).1.1 0 z0).fun_div ((analyticOnNhdGtMetric b θ.1 0 z0).fun_pow m') (pow_ne_zero _ (finsuppStrictBound ▸ n :))
+    have ha := (analyticOnNhdGtMetric b (g2 i).1.1 0 z0).fun_div ((analyticOnNhdGtMetric b θ.1 0 z0).fun_pow m') (pow_ne_zero _ (argumentInProof_399 ▸ n :))
     have ha' := (analyticAtGtPolynomial (MvPolynomial.map (σ : ℂ →+* ℂ) Q) 0 hValueNeZero_52).fun_div
       (analyticAtGtPolynomial (MvPolynomial.map (σ : ℂ →+* ℂ) Q₀) 0 hValueNeZero_52) (val _ _ matrixInProof_43 n).1
     refine ⟨⟨_, ha⟩, ⟨_, ha'⟩, fun _ => rfl, ?_, pNeNatDegree (P := R) (r := fun j => ⟨_, (t j).1⟩) (r' := fun j => ⟨_, (t' j).1⟩)
       (fun j => (sIdentity_42 (t' j)).trans (congrArg (PowerSeries.map (σ : ℂ →+* ℂ)) (sIdentity_42 (t j)).symm)) ?_ ?_ ?_ ?_⟩
     exacts [v'.mono fun z k => (val _ _ k.1 k.2).2, v.mono fun z k => r1 _ k.1 k.2, v'.mono fun z k =>
-      ⟨_, _, (mapDomainEqDegree _ _ k.1).2.2.2, (val _ _ k.1 k.2).2, r1 _ (mapDomainEqDegree _ _ k.1).1 k.2⟩, by subst finsuppStrictBound; exact (val _ _ matrixInProof_43 n).2, by subst finsuppStrictBound; exact r2]
+      ⟨_, _, (mapDomainEqDegree _ _ k.1).2.2.2, (val _ _ k.1 k.2).2, r1 _ (mapDomainEqDegree _ _ k.1).1 k.2⟩, by subst argumentInProof_399; exact (val _ _ matrixInProof_43 n).2, by subst argumentInProof_399; exact r2]
   choose a a' k1Impl k2Impl k3 using key
   have := redDataEq.1 ((k3 true).symm.trans ((congrArg _ (redDataEq.2 (hS.mono fun z c => by
     rw [k1Impl, k1Impl, sub_eq_zero.1 ((g1 _ c.1).symm.trans (by rw [c.2 _ o, zero_pow wt.1.ne', zero_mul]))]))).trans (k3 false)))

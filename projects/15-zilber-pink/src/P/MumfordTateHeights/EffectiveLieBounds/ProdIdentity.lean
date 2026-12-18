@@ -12,7 +12,7 @@ variable {g₀ g₁ : ℕ}
 theorem prodIdentity_33 : ExtSubmoduleConditionCondition := by
   rintro ⟨fr, -, -, ⟨m1, prodEqMul, maxLeMaxRightMap, modelInProof, -⟩, -, ⟨-, b1Impl, -⟩, -⟩ hCardBound_3 prodIdentity_2 - g₀ g₁ r
   have subIsSymm := fun {g} {T : Pt (g + r)} h => ((maxLeMaxRightMap g r).1 T h).2.1
-  have sg : ∀ T₀ ∈ detEqUniv g₀ r, ∀ T₁ ∈ detEqUniv g₁ r, bbImpl (rankLeMinpoly T₀) (rankLeMinpoly T₁) ∈ pNeEval (g₀ + g₁) := fun T₀ h₀ T₁ h₁ =>
+  have sg : ∀ T₀ ∈ upperLeftSiegelDomain g₀ r, ∀ T₁ ∈ upperLeftSiegelDomain g₁ r, bbImpl (rankLeMinpoly T₀) (rankLeMinpoly T₁) ∈ pNeEval (g₀ + g₁) := fun T₀ h₀ T₁ h₁ =>
     submatrixIdentityEq T₀ T₁ ▸ (((hCardBound_3 g₀ r g₁ r).1 T₀ T₁).1.2 ⟨h₀, h₁⟩).2
   refine ⟨fun T₀ h₀ T₁ h₁ => ?_, fun T hT h => ?_⟩
   · obtain ⟨a1, a2, a3, a4Impl, ackBound_2⟩ := (maxLeMaxRightMap _ r).2.1 _ (sg T₀ h₀ T₁ h₁)

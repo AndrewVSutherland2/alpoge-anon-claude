@@ -93,7 +93,7 @@ theorem liftCondition_17 : LiftCondition_48 := by
     rw [Nat.card_eq_fintype_card]
     exact_mod_cast (by omega : card κ ≤ g)
   have hN : ((g * 2 ^ G g : ℕ) : ℝ) ≤ G' g := by exact_mod_cast sizeBound_16 hL g
-  have differentiableOnEqExp : Real.log ((Nat.card κ : ℝ) ^ totalWeight F * max (mulHeightBound q) 1) ≤
+  have argumentInProof_397 : Real.log ((Nat.card κ : ℝ) ^ totalWeight F * max (mulHeightBound q) 1) ≤
       G' g * finrank ℚ F := by
     have hX : (Nat.card κ : ℝ) ^ totalWeight F * max (mulHeightBound q) 1 ≤
         ((g * 2 ^ G g : ℕ) : ℝ) ^ totalWeight F := by

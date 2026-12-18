@@ -1,5 +1,5 @@
 module
-public import P.Framework.DyadicCycleBound.SumProductFormulas.SplitRankLe
+public import P.Framework.DyadicCycleBound.SumProductFormulas.SplitRankLeTwoPow
 
 @[expose] public section
 

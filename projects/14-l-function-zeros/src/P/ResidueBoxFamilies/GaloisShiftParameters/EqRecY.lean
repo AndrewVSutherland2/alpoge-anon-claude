@@ -52,11 +52,11 @@ theorem existsScIndepCondition : ∃ c₄ : ℕ, ∀ (A a₄ : ℝ) (ce cS count
   refine ⟨c₀, fun A a₄ ce cS countableAlgebraicNumbers hce hBoundedDegreeIdentity_3 B => ?_⟩
   obtain ⟨x₀, hx₀⟩ := hS c₀ le_rfl A a₄ ce cS countableAlgebraicNumbers hce hBoundedDegreeIdentity_3 B
   refine ⟨x₀, fun x hx η hη existsCongr n hn hnx w sc sc' h k₀ hSet hk₀ hSideHM hn' hT' hY' heImpl hByIdentity hSE hSup hJImpl q _ hq1Impl hq2Impl
-    r N M' g e₀ EsImpl cF E ρ o ε D R hr1 hr hN hM' he₀ hNM sizesInProof_7 hg differentiableOnEqExp hScInProof_30 hScInProof_32 hE0 hE1 kInProof algebraMapInProof_148 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow hD hR st J
+    r N M' g e₀ EsImpl cF E ρ o ε D R hr1 hr hN hM' he₀ hNM sizesInProof_7 hg argumentInProof_397 hScInProof_30 hScInProof_32 hE0 hE1 kInProof algebraMapInProof_148 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow hD hR st J
     X hX => ?_⟩
   obtain ⟨hlq, hIsSaturatedIdentity, hsup, D₁, R₁, o₁, ε₁, hPowBound_73, hR₁, hErrBound, ⟨s⟩⟩ :=
     hx₀ x hx η hη existsCongr n hn hnx w sc sc' h k₀ hSet hk₀ hSideHM hn' hT' hY' heImpl hByIdentity hSE hSup q hq1Impl hq2Impl
-      r N M' g e₀ EsImpl cF E ρ o ε D R hr1 hr hN hM' he₀ hNM sizesInProof_7 hg differentiableOnEqExp hScInProof_30 hScInProof_32 hE0 hE1 kInProof algebraMapInProof_148 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow hD hR st
+      r N M' g e₀ EsImpl cF E ρ o ε D R hr1 hr hN hM' he₀ hNM sizesInProof_7 hg argumentInProof_397 hScInProof_30 hScInProof_32 hE0 hE1 kInProof algebraMapInProof_148 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow hD hR st
   have hh : 0 < h := lt_of_lt_of_le (pow_pos (by linarith [sc.tEqLeSelfPowLe]) _) hSet.hPowLeH
   have hT := fun α : Fin N × Fin n × Fin M' => hJImpl q _ (hIsSaturatedIdentity α) (J α)
   choose J' hJ' using hT

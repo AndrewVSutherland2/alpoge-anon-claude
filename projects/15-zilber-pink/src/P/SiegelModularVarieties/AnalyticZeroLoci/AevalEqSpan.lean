@@ -20,7 +20,7 @@ theorem submoduleInProof_220 (h : submoduleInProof_10 f D B) (d : D ≤ D') (b :
 theorem matrixRename (h : submoduleInProof_10 f D B) (e : σ → τ) : submoduleInProof_10 (rename e f) D B := fun t ρ r u => by
   rw [aeval_rename]; exact h _ ρ r fun i => u _
 theorem derivIdealSheafIteratePowLeAddAddLe (n : ℕ) : SiegelOptimalBounds.iteratedTower 3 n ≤ A 1 n := by
-  have p : ∀ a b, a ≤ b → 2 ^ a ≤ finrankEqSubmodule b := fun a b h => derivIdealSheafIterate_pow_le (by omega) (by omega)
+  have p : ∀ a b, a ≤ b → 2 ^ a ≤ finrankEqSubmodule b := fun a b h => pow_le_of_le_add_two (by omega) (by omega)
   have := add_add_one_le_ack (4 + 1) n
   exact (p _ _ (p _ _ (p n n le_rfl))).trans ((powLeAck_4 3 n).trans (((ack_mono_right 4 (by omega)).trans (ack_succ_succ 4 n).ge).trans
     (ack_succ_right_le_ack_succ_left 5 n)))
@@ -72,8 +72,8 @@ theorem aevalEqSpan (p1 : SiegelModularVarieties.IntegralClosureBounds.colIdenti
         ((totalDegree_coeff_optionEquivLeft_le _ _ Q _).trans a1) fun μ => (optionEquivLeft_coeff_coeff ℤ Q _ μ).symm.subst (motive := fun a : ℤ => |(a : ℝ)| ≤ _) (a2 _))
         (powBoundUnfold (k := 0) g) ?_ (by positivity)) ((RingHom.congr_fun (ringHom_ext (f := (aeval (R := ℤ) (x ∘ I)).toRingHom)
           (g := (aeval (R := AlgebraicNumbersImpl) x).toRingHom.comp ψ) (by simp) (by simp [ψ])) _).trans z))), map_zero, map_zero]
-      exact_mod_cast ((mulLeMax (derivIdealSheafIterate_pow_le (a := R + 1) (b := Fintype.card (Fin s)) (x := R) (by omega) (by omega))
-        (derivIdealSheafIterate_pow_le (a := 2) (b := R) (by omega) (by omega))).trans (powBoundUnfold (k := 2) g)).trans Nat.lt_two_pow_self.le
+      exact_mod_cast ((mulLeMax (pow_le_of_le_add_two (a := R + 1) (b := Fintype.card (Fin s)) (x := R) (by omega) (by omega))
+        (pow_le_of_le_add_two (a := 2) (b := R) (by omega) (by omega))).trans (powBoundUnfold (k := 2) g)).trans Nat.lt_two_pow_self.le
     obtain ⟨P, m, e⟩ := ((aeval (R := AlgebraicNumbersImpl) (η ∘ π)).toRingHom.comp ψ).isIntegralElem_leadingCoeff_mul (optionEquivLeft ℤ _ Q) (η j)
       ((opt _ _ Q).1.trans (by simpa [ψ, Function.comp_def] using b))
     exact ⟨P.map ψ, m.map ψ, (Polynomial.eval₂_map _ _ _).trans e⟩

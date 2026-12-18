@@ -155,8 +155,8 @@ theorem cardLeSqrt (hR : LamNeZeroCondition) : ∃ c : ℕ, ∀ (w : PairMemDomU
       (fun (_ : Nat.Primes) (_ : Unit) => wt B • pairIdentity_3 (minLam k (lam B)) (1 / (2 * D B)) (N B))
       (fun _ => q) (wt B * (N B * lam B * z * L ^ c)) (wt B * (10 * N B / S) + 1 / S) := by
     intro B hBs
-    obtain ⟨hD, hDn, hN, existsDenCast, hLLeY, hPowLeG_3, hwS, hwe, hMulBound_25⟩ := hB B hBs
-    have h1 := hc w ω S G L z (lam B) Y n (D B) (N B) k q hreg consValFinOne hL hBallMembership monicInProof_37 hLogBound_48 hD hDn hn hN hk existsDenCast
+    obtain ⟨hD, hDn, hN, argumentInProof_398, hLLeY, hPowLeG_3, hwS, hwe, hMulBound_25⟩ := hB B hBs
+    have h1 := hc w ω S G L z (lam B) Y n (D B) (N B) k q hreg consValFinOne hL hBallMembership monicInProof_37 hLogBound_48 hD hDn hn hN hk argumentInProof_398
       hLLeY hPowLeG_3 hq hz hZcLeLog_2 hCoeffMemS
     have hr := hst B hBs
     have ha : MeasurableConditionCardCondition ω S n

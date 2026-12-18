@@ -42,7 +42,7 @@ theorem natIdealIdentity_10 (lx : MatrixLieCondition_2) (matrixMulVec : MvPolyno
   · obtain ⟨Z, rfl, t⟩ := evalEqZero_16 s
     rw [pow_one] at psImpl m
     have t := contDiffAtGtFderiv t p
-    obtain ⟨evalEqZero_5, Y, -, y, -, f'⟩ := subgroupEquivEval K o E.idealSpan ev (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft E.valuationLtOne (powEqZero_4 t) (submoduleInProof_32.existsCharZeroIsAlgClosed fun i z => m i fun q => z (Subtype.ext q))) isUnitOneDiagonal)
+    obtain ⟨evalEqZero_5, Y, -, y, -, f'⟩ := exists_congr_lift_factor K o E.idealSpan ev (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft E.valuationLtOne (powEqZero_4 t) (submoduleInProof_32.existsCharZeroIsAlgClosed fun i z => m i fun q => z (Subtype.ext q))) isUnitOneDiagonal)
       (mulDivisibility_2 oneApplyNeAckMembership)
     exact ⟨evalEqZero_5, _, (E.on N r1 v y t f').2 Q psImpl⟩
   obtain ⟨B, rfl⟩ := Nat.exists_eq_add_one.2 argumentInProof_141
@@ -69,7 +69,7 @@ theorem natIdealIdentity_8 (lx : MatrixLieCondition_2) : MvPolynomialTopConditio
     obtain rfl : r = e.s.low k := by_contra fun q => v (Pi.single_eq_of_ne q _)
     have := e.hH.2.2 (e.s.low k); rw [(e.s.low k).2] at this; omega, trivial⟩
   have t := (pow_three _).trans (G.triImpl z z z)
-  obtain ⟨ψ, Y, -, y, ay, fl⟩ := subgroupEquivEval K (subalgebraSubring u.1) (factorialMemIdeal mvPolynomialIsHomogeneous E.submoduleSubgroup pa) (MvPowerSeries.C.comp x)
+  obtain ⟨ψ, Y, -, y, ay, fl⟩ := exists_congr_lift_factor K (subalgebraSubring u.1) (factorialMemIdeal mvPolynomialIsHomogeneous E.submoduleSubgroup pa) (MvPowerSeries.C.comp x)
     (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft G (powEqZero_4 (contDiffAtGtFderiv t p)) fun _ _ => trivial) (aevalIdentity_7 a MvPowerSeries.C)) (mulDivisibility_2 (kerRange f _))
   have key : ∀ {A : Type} [CommRing A] (τ : _ →+* A) (ι : e.w.V →+* A), τ.comp MvPowerSeries.C = ι →
       PrimrecPrimrecRelCondition e.H (subMemSubmodule c) (Ideal.span {(p : A)}) (ι.comp x) (τ.comp ψ) (Y.map τ) ∧

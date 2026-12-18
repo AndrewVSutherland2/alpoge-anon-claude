@@ -19,7 +19,7 @@ theorem valuationBound_77 (hFE : NumberFieldCharZeroCondition) (hMulDistinct_2 :
   have hValueNonneg_22 : κ ≠ 0 := by
     intro h0
     exact (hκ x hx).1 (by simp [h0])
-  have hConstantCoeffEqZero : φ ≠ 0 := by
+  have argumentInProof_407 : φ ≠ 0 := by
     intro h0
     exact hK.1 (by simp [h0])
   obtain ⟨I, c, hOneBound_27, hc⟩ := hCF k V (𝒜.U i) s (𝒜.t i) K (φ • dimInProof_4 𝒜.τ) κ O ⟨x, hx⟩
@@ -39,7 +39,7 @@ theorem valuationBound_77 (hFE : NumberFieldCharZeroCondition) (hMulDistinct_2 :
     simpa [smul_eq_mul, mul_assoc] using this
   have hc0 : c ≠ 0 := by
     rintro rfl
-    simp [hValueNonneg_22, hConstantCoeffEqZero] at key
+    simp [hValueNonneg_22, argumentInProof_407] at key
   refine ⟨I, ?_⟩
   have hvalImpl : κ / φ * arithmeticEqMvPolynomial (⇑aevalEqPolynomial) (𝒜.t i ∘ I) = c⁻¹ := by
     have hj : arithmeticEqMvPolynomial (⇑aevalEqPolynomial) (𝒜.t i ∘ I) = κ⁻¹ * φ / c := by

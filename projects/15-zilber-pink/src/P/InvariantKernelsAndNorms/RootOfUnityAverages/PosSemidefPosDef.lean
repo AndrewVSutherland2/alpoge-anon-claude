@@ -15,7 +15,7 @@ def ArithmeticSubmoduleMatrixCarrier (c : ℕ) (D : Dt) : Prop := ∀ x ∈ D.X,
   1 ≤ matrixZMod D x y * (1 + derivLogDeriv D y x) ^ c ∧ (∀ v, instValuationSubringMax D x v ≤ (1 + √(derivLogDeriv D y x)) ^ c * instValuationSubringMax D y v) ∧
   (∀ T : ℝ, (∀ v, instValuationSubringMax D x v ≤ T * instValuationSubringMax D y v) → 0 ≤ T → derivLogDeriv D y x ≤ c * (1 + T)) ∧
   ‖star (D.co y x) ⬝ᵥ (D.summableGtExp y).map ofReal *ᵥ D.co y x‖ ≤ c * min 1 (derivLogDeriv D y x) ∧ instValuationSubringMax D y y ≤ c ∧
-  ∀ v w, instValuationSubringMax D y (ad D.L ℝ v *ᵥ w) ≤ instValuationSubringMax D y v * instValuationSubringMax D y w ∧ (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ w) ^ 2 ≤ instValuationSubringMax D y v * instValuationSubringMax D y w
+  ∀ v w, instValuationSubringMax D y (ad D.L ℝ v *ᵥ w) ≤ instValuationSubringMax D y v * instValuationSubringMax D y w ∧ (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ w) ^ 2 ≤ instValuationSubringMax D y v * instValuationSubringMax D y w
 def MatrixConditionCondition (c : ℕ) (D : Dt) : Prop := ∀ t y, IsAlgebraicInlIdentityCondition D t y → ∃ d ≤ existsFderivContDiff D, (t = 1 → d = existsFderivContDiff D) ∧ ∃ β χ, HasDerivAtCondition c D t y (d := d) β χ
 theorem ackBoundEqSum : PrimrecPrimrecRelCondition_2 = MatrixCondition_15 ArithmeticSubmoduleMatrixCarrier := rfl
 theorem matrixConditionIdentity_2 : ValuationSubringOverCondition_3 = MatrixCondition_15 MatrixConditionCondition := rfl
@@ -42,13 +42,13 @@ def IsAlgClosedSubmoduleCondition : Prop := ∀ D₀ D ι N Y R (s : FlipConditi
 
 section
 variable (b : ℝ) (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) (t P : FlipCondition D.n ℝ)
-def idealAddSubmonoid : Prop := ∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), W ≠ ⊥ → (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0) →
+def idealAddSubmonoid : Prop := ∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), W ≠ ⊥ → (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0) →
   ∃ v ∈ D.pp y, t *ᵥ v = v ∧ instValuationSubringMax D y v ≤ 1 ∧ ∃ x ∈ W, instValuationSubringMax D y x ≤ 1 ∧ ∀ z ∈ W, 1 ≤ b * instValuationSubringMax D y (ad D.L ℝ v *ᵥ x - z)
 def idealMvPolynomial_6 : Prop := P ≠ 0 ∧ P * P = P ∧ ∀ x, P * ad D.L ℝ x = ad D.L ℝ x * P
 end
 def submoduleInProof_25 (R : ℕ) (D : Dt) : Prop := D.n ≤ R ∧ ∀ i j k, |ad D.L ℤ (Pi.single i 1) j k| ≤ R
 def SubmonoidClosureCondition (F : ℕ → ℕ) : Prop := ∀ (D : Dt) y t P R, IsLarge R → submoduleInProof_25 R D → MvPolynomialMatrixCondition ℝ R y → MvPolynomialMatrixCondition ℝ R t → y ∈ D.X → idealMvPolynomial_6 D P →
-  (∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 ∧ ∀ v ∈ D.pp y, t *ᵥ v = v → ad D.L ℝ v *ᵥ x ∈ W) →
+  (∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0 ∧ ∀ v ∈ D.pp y, t *ᵥ v = v → ad D.L ℝ v *ᵥ x ∈ W) →
     W = ⊥) → ∃ P', idealMvPolynomial_6 D P' ∧ idealAddSubmonoid (F R) D y t P'
 def IsAlgClosedMvPolynomialCondition_3 : Prop := ∀ D₀ D ι N Y b y (s : FlipCondition _ ℚ) (t : FlipCondition _ ℚ) P, IsStarProjectionCondition D₀ → IsStarProjectionCondition D → PrimeMatrixCondition D₀ D ι N Y → y ∈ D₀.X → t * ι = ι * s →
   (∀ ω ∈ TrdegOverCondition_2 D₀, ω * s = s * ω) → (∀ ω ∈ TrdegOverCondition_2 D, ω * t = t * ω) → idealMvPolynomial_6 D₀ P → idealAddSubmonoid b D₀ y (matrixInProof_6 s) P →
@@ -58,7 +58,7 @@ def MatrixPosDefCondition_12 : Prop := ∀ n j (Q S : FlipCondition n ℝ) (B : 
   (∀ z, T ^ 2 * δ ≤ (S *ᵥ B *ᵥ u - B *ᵥ z) ⬝ᵥ Q *ᵥ (S *ᵥ B *ᵥ u - B *ᵥ z)) → (1 + δ) * valuationLtOne Q B ^ 2 ≤ valuationLtOne (Q * S) B * valuationLtOne (Q * S⁻¹) B
 def MapsToBallCondition : Prop := ∀ (D : Dt) (t P : FlipCondition D.n ℝ) (R c : ℕ) d β χ, SubfieldExplicitInequalities R D.n → IsAlgebraicInlIdentityCondition D t D.y₀ → idealMvPolynomial_6 D P → idealAddSubmonoid R D D.y₀ t P → c ≤ R → d ≤ R →
   HasDerivAtCondition c D t D.y₀ (d := d) β χ → ∃ r s η : ℝ, 0 < r ∧ r < 1 ∧ 1 ≤ X 2 R * s ∧ s ≤ 1 ∧ 1 ≤ X 2 R * η ∧ η ≤ 1 ∧ ∀ ζ : ℂ, ‖ζ‖ = r →
-    ∀ j (B : Matrix (Fin D.n) (Fin j) ℝ), B.rank = j → Bᵀ * isKillingDistinct D.L ℝ * B = 0 → (∃ A : FlipCondition j ℝ, P * B = B * A) → P * B ≠ 0 →
+    ∀ j (B : Matrix (Fin D.n) (Fin j) ℝ), B.rank = j → Bᵀ * killingMatrix D.L ℝ * B = 0 → (∃ A : FlipCondition j ℝ, P * B = B * A) → P * B ≠ 0 →
       0 < d ∧ ∑ p : Fin d × Fin 4, valuationLtOne (D.summableGtExp (χ (Pi.single p.1 (I ^ p.2.1 * ζ)))) B ^ (-s : ℝ) ≤
         (1 - η) * (4 * d) * valuationLtOne (D.summableGtExp D.y₀) B ^ (-s : ℝ)
 def IsFieldAdjoinCondition_2 : Prop := BallSubmoduleSubmoduleCondition → MatrixPosDefCondition_12 → MapsToBallCondition
@@ -73,7 +73,7 @@ def ElimZeroCondition (c : ℕ) (D : Dt) (Y : ℕ) : Prop := IsField (Algebra.ad
 theorem detEq_2 : IdealInrInlCondition = ∀ n, ∃ c, AbsNatAbsMaxNoIndexClass c n := rfl
 theorem detEq : IsFieldAdjoinCondition = ValuationSubringIsTranscendenc ElimZeroCondition := rfl
 def PolynomialEvalCondition : Prop := ∀ (D : Dt) y (l P : FlipCondition D.n ℝ) (R c c' Y Z k : ℕ) (m : ℝ) f, SubfieldExplicitInequalities R D.n → m ≤ R → AbsNatAbsMaxNoIndexClass m D.n → c' ≤ R → ElimZeroCondition c' D Y →
-  IsStarProjectionCondition D → |(isKillingDistinct D.L ℤ).det| ≤ Y → IsAlgebraicInlIdentityCondition D l y → idealMvPolynomial_6 D P → idealAddSubmonoid R D y l P → X 4 R ≤ c → 0 < k → D.OpensDifferentiableAtToMulData f →
+  IsStarProjectionCondition D → |(killingMatrix D.L ℤ).det| ≤ Y → IsAlgebraicInlIdentityCondition D l y → idealMvPolynomial_6 D P → idealAddSubmonoid R D y l P → X 4 R ≤ c → 0 < k → D.OpensDifferentiableAtToMulData f →
   (∀ x ∈ subgroupRingAut D l, idealEqLog D k f x ≤ 1) → ∀ x ∈ subgroupRingAut D l, SecNilIsNilpotentSecData D Z x →
     ∃ x' ∈ subgroupRingAut D l, SecNilIsNilpotentSecData D ((Y + 2) ^ c) x' ∧ idealEqLog D k f x ≤ (Y + Z + 2) ^ (c * k) * idealEqLog D k f x'
 def NhdsCondition : Prop := FlipClosedCondition → ModelClosedConditionCondition → IsHomogeneousAevalCondition → IdealInrInlCondition → MapsToBallCondition → PolynomialEvalCondition

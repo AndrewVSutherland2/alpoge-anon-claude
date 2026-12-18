@@ -20,11 +20,11 @@ theorem addEqPow_32 (γ : ℕ → ℕ → ℝ) (r u v : ℝ) :
 theorem addEqCoeff {γ : ℕ → ℕ → ℝ} (hγ : ArithmeticDeductionCondition γ 48) (u v b : ℝ) :
     rangeInProof_32 γ u (v + b) =
       rangeInProof_32 γ u v + coeffImpl γ 0 1 u v * b + coeffImpl γ 0 2 u v * b ^ 2 := by
-  have hAddNeZero_2 : coeffImpl γ 0 3 u v = 0 := coeffEqZero_57 hγ (by norm_num) u v
+  have argumentInProof_400 : coeffImpl γ 0 3 u v = 0 := coeffEqZero_57 hγ (by norm_num) u v
   have h := rangeIdentity_99 γ u v 0 b
   rw [add_zero] at h
   rw [h]
-  simp [Finset.sum_range_succ, hAddNeZero_2, coeffEqRange_6]
+  simp [Finset.sum_range_succ, argumentInProof_400, coeffEqRange_6]
 
 theorem rangeLePow_19 {γ : ℕ → ℕ → ℝ} (hγ : ArithmeticDeductionCondition γ 48) {r e : ℝ} (hr : 0 < r) (he : 0 < e) :
     ∃ K₂ s₁ : ℝ, 1 ≤ K₂ ∧ 1 ≤ s₁ ∧ ∀ s u₀ v₀ u₁ v₁ : ℝ, s₁ ≤ s → ArithmeticDeductionCondition_3 e s u₀ v₀ →

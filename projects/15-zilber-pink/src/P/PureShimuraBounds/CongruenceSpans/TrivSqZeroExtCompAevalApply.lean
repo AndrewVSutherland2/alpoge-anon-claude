@@ -25,7 +25,7 @@ include g
 theorem val (id : ContainsSpecialLinearCardCondition) : FiniteDimensionalFinrankCondition_2 (casesZero F) := fun T m R h ξ x f d gen fx n r => by
   let s := monoMvPolynomial g h.1
   have : mulIdentity s (Fintype.card m.κ) 1 := ⟨h.2.1.trans (s.up (i := 0))⟩
-  have lc := detLog (s := s) (τ := Unit) (c := fun _ => T.ev ξ f / T.ev ξ d) g id (subgroupEquivEval s _ _) (subgroupEquivEval s _ _) (eqvAddSubmonoid h.2.2.2.2.2 (s.up (i := 0))) ⟨ξ, rfl⟩ (spec gen)
+  have lc := detLog (s := s) (τ := Unit) (c := fun _ => T.ev ξ f / T.ev ξ d) g id (le_seq_of_le s _ _) (le_seq_of_le s _ _) (eqvAddSubmonoid h.2.2.2.2.2 (s.up (i := 0))) ⟨ξ, rfl⟩ (spec gen)
     fun _ => (r ()).imp fun _ q => ⟨matrixInProof_46 q.1 (s.up (i := 0)), q.2⟩
   have n' : T.ev ξ d ≠ 0 := fun z => n (by rw [(map_eq_zero_iff _ gen).1 z, map_zero])
   have := fun Q : {Q // matrixInProof_9 (s.mvPolynomialInProof_3 12) Q ∧ eval (Sum.elim (inlEqPow m ξ) fun _ : Unit => T.ev ξ f / T.ev ξ d) Q = 0} => (valuationSubringInProof.subringLinearMap (s := s) (evalGt_25 Q.2.1)).comp
@@ -72,14 +72,14 @@ theorem aevalIdentity_6 (mvPolynomialMemP : CardAlgebraicIndependentCondition F)
   have : mulIdentity s T.n 0 := ⟨h.2.2.2.1⟩
   have := coeffEqSign (s := s) g
   obtain ⟨ξ, gen⟩ := (mvPolynomialMemP T m R h).2.1
-  have := (logDet.subringLinearMap (s := s) (R := s.mvPolynomialInProof_3 1) (existsAddSubgroup T m R h Unit (fun _ => f) (subgroupEquivEval s _ 0) fun _ => sf)).comp
+  have := (logDet.subringLinearMap (s := s) (R := s.mvPolynomialInProof_3 1) (existsAddSubgroup T m R h Unit (fun _ => f) (le_seq_of_le s _ 0) fun _ => sf)).comp
   obtain ⟨P, p1, p2, y, p3Impl⟩ := elimBound (s := s) g (fun w : (Fin (T.n + 1) → ℂ) × ℂ => ∃ v : m.κ → ℂ,
     (v, fun _ : Unit => w.2) ∈ Set.range (fun x => (inlEqPow m x, fun _ : Unit => T.ev x f)) ∧ v ∘ I = w.1) 20 ⟨_, ⟨ξ, rfl⟩, rfl⟩
     ((ringHomBound (isAlgebraicAdjoin_26 n t f) gen).countable.mono (by
       rintro y ⟨v, ⟨x, e⟩, u⟩
       obtain rfl : inlEqPow m x = v := congrArg Prod.fst e
       exact ⟨T.ev x, fun a v => AlgHom.eqOn_adjoin_iff.2 (by rintro _ ⟨i, rfl⟩; exact congrFun u i) v, congrFun (congrArg Prod.snd e) ()⟩)) (by decide) ()
-  refine supportMemIdeal (s := s) g (subgroupEquivEval s _ _) (y := inlEqPow m x ∘ I) (fun i => subringMono (xs (I i.1, ())) (s.up (i := 0))) (t.1 f ▸ matrixIdentity_394 (s := s) (j := 1) g
+  refine supportMemIdeal (s := s) g (le_seq_of_le s _ _) (y := inlEqPow m x ∘ I) (fun i => subringMono (xs (I i.1, ())) (s.up (i := 0))) (t.1 f ▸ matrixIdentity_394 (s := s) (j := 1) g
     (fun i => subringMono (xs i) (s.up (i := 0))) (((existsNeZeroInjective T m R h f).2 sf).1 x)) p1 p3Impl ?_ (b, ())
   obtain ⟨P, rfl⟩ := lift p1
   have : aeval (Sum.elim (fun i => m.z (I i.1)) fun _ => f) P = 0 := (map_eq_zero_iff _ gen).1 ((comp_aeval_apply _ _ _).trans
@@ -105,7 +105,7 @@ theorem aevalEqPolynomial (id : ContainsSpecialLinearCardCondition) (rtImpl : Su
   have polynomialEqMvPolynomial : ∀ P : MvPolynomial _ AlgebraicNumbersImpl, eval (Sum.elim (inlEqPow m ξ) fun l => e (c (.inr l))) (map (algebraMap AlgebraicNumbersImpl ℂ) P) = E (aeval c P) := fun P =>
     (eval_map _ _ _).trans ((congrArg (aeval · P) (funext (Sum.rec (fun i => (he _).symm) fun _ => rfl))).trans
       (comp_aeval_apply _ E P).symm)
-  have lc := detLog (s := s) g id (subgroupEquivEval s _ _) (subgroupEquivEval s _ _) (eqvAddSubmonoid h.2.2.2.2.2 (s.up (i := 0))) ⟨ξ, rfl⟩ (spec gen) (r' 1)
+  have lc := detLog (s := s) g id (le_seq_of_le s _ _) (le_seq_of_le s _ _) (eqvAddSubmonoid h.2.2.2.2.2 (s.up (i := 0))) ⟨ξ, rfl⟩ (spec gen) (r' 1)
   generalize hN : (of fun a b => T.d a (t b)) = N at d0
   have ex : ∀ a, ∃ D, PolynomialIdentityCondition (RingHom.id _) D ∧ ∀ y, D (T.φ y) = T.φ (N⁻¹ a ⬝ᵥ fun l => T.d l y) := fun a => by
     obtain ⟨ψ, p⟩ := PolynomialIdentityCondition.hom (i := T.φ) (δ := fun y => T.φ (N⁻¹ a ⬝ᵥ fun l => T.d l y))
@@ -125,7 +125,7 @@ theorem aevalEqPolynomial (id : ContainsSpecialLinearCardCondition) (rtImpl : Su
     have := congrFun₂ (nonsing_inv_mul N (Ne.isUnit d0)) a b
     rw [show c (.inr (.inl b)) = T.φ (t b) from rfl, d2, show (N⁻¹ a ⬝ᵥ fun l => T.d l (t b)) = (N⁻¹ * N) a b by rw [← hN]; rfl, this]
     simp [one_apply, apply_ite]
-  refine rtImpl _ _ (s.mvPolynomialInProof_3 98) (s.factorialBoundIdentity _) (subgroupEquivEval s _ _) (subgroupEquivEval s _ _) _ _ _ (r' 98) (elimBound (s := s) g
+  refine rtImpl _ _ (s.mvPolynomialInProof_3 98) (s.factorialBoundIdentity _) (le_seq_of_le s _ _) (le_seq_of_le s _ _) _ _ _ (r' 98) (elimBound (s := s) g
     (fun w : ((m.κ → ℂ) × (Fin T.n ⊕ Fin T.n → ℂ)) × ℂ => ∃ V : Fin T.n → m.κ ⊕ Fin T.n ⊕ Fin T.n → ℂ,
       (∀ a (Q : {Q // matrixInProof_9 (s.mvPolynomialInProof_3 12) Q ∧ eval (Sum.elim (inlEqPow m ξ) fun l => e (c (.inr l))) Q = 0}),
         ∑ l, V a l * eval (Sum.elim w.1.1 w.1.2) (pderiv l Q.1) = 0) ∧ (∀ a b, V a (.inr (.inl b)) = (1 : Matrix _ _ ℂ) a b) ∧

@@ -29,11 +29,11 @@ theorem logBound_118 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
 
 theorem matrixMulVec_3 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (hr : 1 ≤ r) (i : ℕ) :
     ShiftedCoefficientFamilies.mulVecInProof (Φ := Unit) (r := stepCount β r) (2 * r : ℝ≥0) (fun b => dotProductInProof h η β r k₀ i (b.2 : ℕ)) () =
-        GaloisConjugateShifts.affineProfile (stepCount β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
-          ((countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η) ∧
-      GaloisConjugateShifts.affineProfile (stepCount β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
-          ((countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η) =
-        fun l : Fin (stepCount β r + 1) => (interpDenominator β r : ℝ≥0) • (matrixInProof_102 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) (l : ℕ)).of_applyInProof h η := by
+        GaloisConjugateShifts.affineProfile (stepCount β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η)
+          ((countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η) ∧
+      GaloisConjugateShifts.affineProfile (stepCount β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η)
+          ((countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η) =
+        fun l : Fin (stepCount β r + 1) => (interpDenominator β r : ℝ≥0) • (matrixInProof_102 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) (l : ℕ)).of_applyInProof h η := by
   have hr' : (1 : ℝ≥0) ≤ r := by exact_mod_cast hr
   have hAddNeZero : (0 : ℝ≥0) < 2 * r := mul_pos two_pos (lt_of_lt_of_le one_pos hr')
   refine ⟨?_, ?_⟩

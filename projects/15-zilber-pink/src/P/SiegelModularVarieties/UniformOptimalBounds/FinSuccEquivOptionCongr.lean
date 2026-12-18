@@ -30,7 +30,7 @@ theorem univInProof_25 (k1Impl : F.submoduleMatrix_9) (k2Impl : F.ModelClosedCon
   · refine ⟨sub h, ?_⟩
     rintro P ⟨⟨⟨n, -, p1⟩, -⟩, p2⟩
     exact (hz.ge h).2 P p2 n p1
-  refine hz.le ⟨h.1, fun f pairIdentity d hf => by_contra fun xEqZero => ?_⟩
+  refine hz.le ⟨h.1, fun f pairIdentity d hf => by_contra fun argumentInProof_444 => ?_⟩
   let e : Fin (w + 2) ≃ Option (Option (Fin w)) := (finSuccEquiv _).trans (finSuccEquiv w).optionCongr
   obtain ⟨n, n1, f', b1Impl, b2Impl, b3Impl⟩ := X.mvPolynomialEqAeval_15 (k := ℂ) (fun c => Ideal.Quotient.mkₐ ℂ 𝔭 (X c)) (fun o => o.elim c₀ j)
     (Ideal.Quotient.eq.2 (mem _ fun τ _ a => by simp [F.totalDegreeEqAeval, a]))
@@ -44,13 +44,13 @@ theorem univInProof_25 (k1Impl : F.submoduleMatrix_9) (k2Impl : F.ModelClosedCon
         rw [show aeval (spanBound M τ ∘ _) P = 0 from primrecGtPair τ a1, mul_zero] at this
         rw [aeval_rename, ← this]; congr 2; ext i; exact div_eq_inv_mul _ _)
       rw [aeval_rename] at this ⊢
-      exact this) (finsuppAntidiagIffDegree.ne τ h.1) hf ((ev f).2 pairIdentity) xEqZero
+      exact this) (finsuppAntidiagIffDegree.ne τ h.1) hf ((ev f).2 pairIdentity) argumentInProof_444
   refine b3Impl (h.2 f' ⟨⟨⟨n, n1.trans ((?_ : Le 11 R _) hR), b1Impl⟩, fun _ => trivial⟩, (ev f').1 b2Impl⟩)
   have analyticAtInProof : ∀ i, Le i R R := fun _ => .subInProof_2 le_rfl
   have lamIdentity : ∀ i, Le i R (Fintype.card (toLexInProof g M)) := fun _ => .subInProof_2 N
-  have l1 : ∀ i, Le (i + 1) R (w + 1) := fun _ => .add (.subInProof_2 (a2.trans N)) .ackBound
-  have l2Impl : ∀ i, Le (i + 2) R (w + 1 + 1) := fun i => .add (l1 i) .ackBound
-  exact ((l2Impl 8).mul (((analyticAtInProof 7).pow (lamIdentity 7)).mul ((Le.add (((l2Impl 2).mul ((l2Impl 1).mul .ackBound)).mul ((lamIdentity 4).mul (analyticAtInProof 4))) .ackBound).pow
+  have l1 : ∀ i, Le (i + 1) R (w + 1) := fun _ => .add (.subInProof_2 (a2.trans N)) .of_le_65536
+  have l2Impl : ∀ i, Le (i + 2) R (w + 1 + 1) := fun i => .add (l1 i) .of_le_65536
+  exact ((l2Impl 8).mul (((analyticAtInProof 7).pow (lamIdentity 7)).mul ((Le.add (((l2Impl 2).mul ((l2Impl 1).mul .of_le_65536)).mul ((lamIdentity 4).mul (analyticAtInProof 4))) .of_le_65536).pow
     (l1 6))))
 
 theorem univInProof_3 (k1Impl : F.submoduleMatrix_9) (k2Impl : F.ModelClosedConditionCondition_2) (kroneckerMapEqTrace : F.ModelClosedConditionCondition) (minpolyIdentity : CharZeroCardCondition) : SubringContainsSpecialLinear := fun _ _ _ _ _ lv hR hM hω hW hd => by

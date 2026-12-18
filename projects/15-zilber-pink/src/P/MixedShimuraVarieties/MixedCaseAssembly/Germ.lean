@@ -29,7 +29,7 @@ structure Germ {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) (𝔮 : Lie (g + r)) (p
     ((submoduleMatrixProjectiveVarieties (S i) k - submoduleMatrixProjectiveVarieties (S i) 𝒥.c₀ : ℚ) : ℂ) * x (inl (inl (inr (inl k))))
   inv : ∀ j j', ∑ k, x (inr (inr (inr (j, k)))) * x (inr (inl (j', inr (inl k)))) = if j = j' then 1 else 0
   min : ∀ 𝒳 : Set (Set (Pt (g + r))), 𝒳.Countable → (∀ X ∈ 𝒳, ∃ 𝔩 T, SubSubmoduleCondition 𝔩 T ∧ X = submoduleSubmodule 𝔩 T) →
-    (∀ T' ∈ detEqUniv g r, co M T' 𝒥.c₀ ≠ 0 →
+    (∀ T' ∈ upperLeftSiegelDomain g r, co M T' 𝒥.c₀ ≠ 0 →
       (∀ f, submoduleSubmodule_2 K f → f (F.totalDegreeEqAeval (co M) 𝒥.c₀ T) = 0 → f (F.totalDegreeEqAeval (co M) 𝒥.c₀ T') = 0) → T' ∈ ⋃₀ 𝒳) →
     ∃ X ∈ 𝒳, T ∈ X ∧ ∀ 𝔩, SubSubmoduleCondition 𝔩 T → X ⊆ submoduleSubmodule 𝔩 T → ω ≤ minpolyIdentity (𝔩 ⊓ lieInProof_2 𝔲 T) T
 
@@ -40,14 +40,14 @@ theorem analyticAtGtMatrix_2 (b1Impl : B1Impl) (𝒥 : MatrixCoeffCarrier g r M)
   obtain ⟨m1, prodEqMul, -, ψ, a1, a2⟩ := 𝒥.op _ h.self_of_nhds
   have hm := h.mono fun s hs => (𝒥.op _ hs).1
   obtain ⟨Ψ, p1, p2⟩ : ∃ Ψ : normedAddCommGroupNormedSpace_2 (g + r) → ℂ, AnalyticAt ℂ Ψ (B w) ∧
-      ∀ᶠ T' : Pt (g + r) in 𝓝[detEqUniv g r] (Matrix.of (B w)), 𝒥.η T' k = Ψ T' := by
+      ∀ᶠ T' : Pt (g + r) in 𝓝[upperLeftSiegelDomain g r] (Matrix.of (B w)), 𝒥.η T' k = Ψ T' := by
     rcases k with k | k | k
     · exact ⟨fun T' => T' k.1 k.2, analyticAt_pi_iff.1 (analyticAt_pi_iff.1
         (analyticAt_id : AnalyticAt ℂ (fun (T' : normedAddCommGroupNormedSpace_2 (g + r)) i j => T' i j) (B w)) k.1) k.2,
         Eventually.of_forall fun _ => rfl⟩
     · exact ⟨_, analyticAtGtMatrix_3 b1Impl m1 prodEqMul k, Eventually.of_forall fun _ => rfl⟩
     · exact ⟨fun T' => ψ T' k, analyticAt_pi_iff.1 a1 k, a2.mono fun T' e => congrFun e k⟩
-  have t : Tendsto (fun s => Matrix.of (B s)) (𝓝 w) (𝓝[detEqUniv g r] (Matrix.of (B w))) :=
+  have t : Tendsto (fun s => Matrix.of (B s)) (𝓝 w) (𝓝[upperLeftSiegelDomain g r] (Matrix.of (B w))) :=
     tendsto_nhdsWithin_iff.2 ⟨hB.continuousAt, hm⟩
   have e : (fun s => 𝒥.η (Matrix.of (B s)) k) =ᶠ[𝓝 w] Ψ ∘ B := t.eventually p2
   have analyticAtGtPolynomial := (p1.comp hB).congr e.symm
@@ -60,7 +60,7 @@ theorem analyticAtGtMatrix_2 (b1Impl : B1Impl) (𝒥 : MatrixCoeffCarrier g r M)
   rwa [e.fderiv_eq, fderiv_comp w p1.differentiableAt hB.differentiableAt] at this
 
 theorem arithmeticActionSubsetSubmodule (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {𝔲 : Sub r} (hu : ∀ S ∈ 𝔲, S.IsSymm) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ)
-    {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) : (∃ 𝔩 T', SubSubmoduleCondition 𝔩 T' ∧ arithmeticActionImpl γ.1 '' submoduleSubmodule (lieInProof_2 𝔲 T) T = submoduleSubmodule 𝔩 T') ∧
+    {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) : (∃ 𝔩 T', SubSubmoduleCondition 𝔩 T' ∧ arithmeticActionImpl γ.1 '' submoduleSubmodule (lieInProof_2 𝔲 T) T = submoduleSubmodule 𝔩 T') ∧
     (T ∈ arithmeticActionImpl γ.1 '' submoduleSubmodule (lieInProof_2 𝔲 T) T → arithmeticActionImpl γ.1 '' submoduleSubmodule (lieInProof_2 𝔲 T) T ⊆ submoduleSubmodule (lieInProof_2 𝔲 T) T) := by
   have A := (((l.extInProof_3 g r).2.2 T hT).2.2.2.2.2 𝔲 hu).1
   obtain ⟨t1, t2, t3Impl, univPiFinset⟩ := (traceDivisibility G l hγ (derivationLie G l hγ 𝔲 hT)).2.2 T hT
@@ -74,7 +74,7 @@ theorem arithmeticActionSubsetSubmodule (G : DomIntegralIdentityFinFaceData) (l 
 
 def LieMvPolynomialCondition_2 : Prop := ∀ {g r M : ℕ} {c : ℝ} {𝒯 : Finset (Finset (toLexInProof g M))}, ValuationCondition g M c 𝒯 →
   ∀ {𝔲 : Sub r} {D : distLeAdd g r M 𝔲}, D.Spec → ∀ {𝔮 : Lie (g + r)}, detNeAlgebraMap g 𝔲 ≤ 𝔮 → ∀ {𝒮 : Set (MatrixCoeffCarrier g r M)},
-    (∀ T ∈ detEqUniv g r, ∃ 𝒥 ∈ 𝒮, T ∈ 𝒥.Ω) → ∀ {u : ℕ} {S : Fin u → subalgebraInProof_3 r ℚ}, (∀ i, S i ∈ 𝔲) →
+    (∀ T ∈ upperLeftSiegelDomain g r, ∃ 𝒥 ∈ 𝒮, T ∈ 𝒥.Ω) → ∀ {u : ℕ} {S : Fin u → subalgebraInProof_3 r ℚ}, (∀ i, S i ∈ 𝔲) →
     (∀ a : Fin u → ℂ, ∑ i, a i • matrixInProof_12 (matrixInProof_4 (S i)) = 0 → ∀ i, a i = 0) → ∀ {p : Pt (g + r)}, IntegralIdentityLogCondition 𝔮 p →
       ∃ 𝒥 ∈ 𝒮, ∃ ω ∈ Set.Iic (minpolyIdentity 𝔮 p), ∃ T x, Germ D 𝔮 p 𝒥.k₀ 𝒥 (D.aevalLeMul p) ω S T x
 end OptimalSubvarieties

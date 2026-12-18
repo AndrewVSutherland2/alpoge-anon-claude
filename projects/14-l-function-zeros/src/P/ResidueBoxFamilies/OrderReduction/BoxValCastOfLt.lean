@@ -168,7 +168,7 @@ def boxInProof_4 {q' : σ → ℕ} (X : Box q') : Box q' := fun α => if e.BoxCo
 def mvPowerSeries_5 {q' : σ → ℕ} (X : Box q') : Box q' := fun α => if e.BoxCondition_3 α then X α else 0
 
 def famBox_2 [∀ α, NeZero (q α)] (v : ℤ) (y : FamImpl w (Box q)) : FamImpl w (Box q) :=
-  distDistBound 1 (e.boxInProof_7 v) (comap (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) y)
+  distDistBound 1 (e.boxInProof_7 v) (comap (e.boxShearEquiv v) (e.submoduleCondition_3 v) y)
 
 def famBox_7 [∀ α, NeZero (q α)] {k : ℕ} {ν : Fin k → ℤ} (hν : Function.Injective ν) (wi : ℤ) (t : ℝ≥0)
     (R : ℕ) {a : ℕ} (ha : e.SignIdentityWittVectorCondition a q) [∀ α, NeZero (e.matrixInProof_10 a q α)] (y : FamImpl w (Box q)) :

@@ -149,7 +149,7 @@ theorem elimNeInl : ∃ ρ : J × Bool × Bool → F, ∀ z y, E.IsOpenIsConnect
   exact (equivReflEqInr E y r.1 r.2.1 r.2.2 _).trans (hρ _ _ H' ..)
 
 theorem cutOutInWeightGtInl_2 (hValuePos_30 : 0 ≤ γ) (α : J × ((Bool × Bool) ⊕ S) → F) :
-    SplitRankLe (fun r : J × L => decide (c (r.1, .inl false) = 1))
+    SplitRankLeTwoPow (fun r : J × L => decide (c (r.1, .inl false) = 1))
       (wt (comapIdentity g M E.e₄ E.e₅ c (finrankIdentity_2 g M c n) · none) * (card L + 3 * w) - wt α * w / 4 +
         γ * wt fun r : J × Bool × Bool => α (r.1, .inl r.2))
       fun z => ∑ y, adjoinEqTop (∀ j, y (j, .inl (.inl true)) = α j) * (E.IsOpenIsConnectedCondition g M A (Sum.elim (Sum.elim c z) y) * PrImpl y) := by

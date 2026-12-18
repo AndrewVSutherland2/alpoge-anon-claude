@@ -34,13 +34,13 @@ theorem subIdentity_108 (h : submoduleInProof_3 y (-I) ξ) (hvImpl : submoduleIn
 theorem inj (hy : y ∈ D.X) (h : D.pm y *ᵥ ξ = ξ) (z : ∀ v, submoduleInProof_3 y I v → ad D.L ℂ ξ *ᵥ v = 0) : ξ = 0 := by
   have w := submoduleInProof_294 hy h
   refine eq_zero_of_mulVec_eq_zero (L.detNeZero (R := ℂ) D.mem) (dotProduct_eq_zero _ fun u => ?_)
-  have k : ∀ u, (D.ofRealIdentity_2 y *ᵥ u) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ ξ = I * (u ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ ξ) := fun u => by
+  have k : ∀ u, (D.ofRealIdentity_2 y *ᵥ u) ⬝ᵥ killingMatrix D.L ℂ *ᵥ ξ = I * (u ⬝ᵥ killingMatrix D.L ℂ *ᵥ ξ) := fun u => by
     rw [Dt.ofRealIdentity_2, L.vecMulTransposeDotProductMulVecEq, show ad D.L ℂ (comapIdentity y) *ᵥ ξ = -I • ξ from w, mulVec_smul, dotProduct_smul]; simp
-  have a1 : (D.natDegreeNeEval_2 y *ᵥ u) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ ξ = u ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ ξ := by
+  have a1 : (D.natDegreeNeEval_2 y *ᵥ u) ⬝ᵥ killingMatrix D.L ℂ *ᵥ ξ = u ⬝ᵥ killingMatrix D.L ℂ *ᵥ ξ := by
     rw [Dt.natDegreeNeEval_2, neg_mulVec, smul_mulVec, add_mulVec, smul_mulVec, sq, ← mulVec_mulVec, neg_dotProduct, smul_dotProduct,
       add_dotProduct, smul_dotProduct, k (D.ofRealIdentity_2 y *ᵥ u), k u]
     simp only [smul_eq_mul]
-    linear_combination (-(u ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ ξ)) * I_mul_I
+    linear_combination (-(u ⬝ᵥ killingMatrix D.L ℂ *ᵥ ξ)) * I_mul_I
   have a2 := k (D.natDegreeNeEval_2 y *ᵥ u)
   rw [a1, Dt.ofRealIdentity_2, L.mulVecDotProductEq, neg_dotProduct, L.vecMulTransposeDotProductMulVecEq, neg_neg, L.mulVecDotProductEq, z _ (submoduleInProof_178 hy u), neg_zero, mulVec_zero,
     dotProduct_zero] at a2

@@ -53,7 +53,7 @@ theorem mulLeCexp_2 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {k : ℤ} 
   have hD : 0 < 3 * centerScale h * (interpDenominator β r : ℝ) := mul_pos (mul_pos (by norm_num) ha) hρ
   have hR0Impl : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg _
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg _
+  have argumentInProof_405 : (0 : ℝ) ≤ l := Nat.cast_nonneg _
   have sqrtCard_3 : 60 * (r : ℝ) ≤ β * stepCount β r := by
     have := Nat.le_ceil (60 * (r : ℝ) / β)
     rw [div_le_iff₀ hβ] at this
@@ -118,14 +118,14 @@ theorem mulLeCexp (hN : PowBoundAddBoundLamSqLeData h η β r k₀) :
   unfold cexpInProof_2
   exact div_le_div_of_nonneg_right (by linarith) (by positivity)
 
-theorem castPosUnfold (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) : (RampProfiles.logbPrimeSmul r η k₀ i).SubringLamCondition r k₀ (logInProof_13 η) := by
+theorem castPosUnfold (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) : (RampProfiles.rampMatrix r η k₀ i).SubringLamCondition r k₀ (logInProof_13 η) := by
   have hr0 : (0 : ℝ) < r := Nat.cast_pos.2 (by have := hN.hOneLeR; omega)
   have hE : (0 : ℤ) ≤ logInProof_13 η := by
     unfold logInProof_13
     exact Int.ceil_nonneg (div_nonneg (Real.log_nonneg (by norm_num)) hN.hValuePos_2.le)
   refine ⟨fun k j₁ j₂ hj => ?_, fun j k => ?_, fun j k hj => ?_, fun j k hNeInProof => ?_⟩
   · have hj' : (j₁ : ℝ) ≤ j₂ := by exact_mod_cast hj
-    simp only [RampProfiles.logbPrimeSmul, RampProfiles.subringIdentity]
+    simp only [RampProfiles.rampMatrix, RampProfiles.subringIdentity]
     split_ifs <;> first
       | exact le_rfl
       | exact zero_le _
@@ -133,7 +133,7 @@ theorem castPosUnfold (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ
       | (exfalso; omega)
       | (apply Real.toNNReal_le_toNNReal; gcongr)
       | norm_num
-  · simp only [RampProfiles.logbPrimeSmul, RampProfiles.subringIdentity]
+  · simp only [RampProfiles.rampMatrix, RampProfiles.subringIdentity]
     split_ifs <;> first
       | exact zero_le_one
       | exact le_rfl
@@ -143,12 +143,12 @@ theorem castPosUnfold (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ
             _ = 1 := Real.toNNReal_one)
   · have hJNeR : (r : ℝ) ≤ j := by exact_mod_cast hj
     have hi0Impl : (0 : ℝ) ≤ i := Nat.cast_nonneg i
-    simp only [RampProfiles.logbPrimeSmul, RampProfiles.subringIdentity]
+    simp only [RampProfiles.rampMatrix, RampProfiles.subringIdentity]
     split_ifs <;> first
       | (rw [Real.toNNReal_eq_zero,   sub_nonpos, one_le_div hr0]; linarith)
       | (exfalso; omega)
       | rfl
-  · simp only [RampProfiles.logbPrimeSmul] at hNeInProof
+  · simp only [RampProfiles.rampMatrix] at hNeInProof
     split_ifs at hNeInProof with h1 h2 h3
     all_goals first
       | exact absurd rfl hNeInProof

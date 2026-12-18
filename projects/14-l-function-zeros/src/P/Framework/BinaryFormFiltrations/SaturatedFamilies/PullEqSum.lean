@@ -138,7 +138,7 @@ theorem SaturatedFamily.pullEqSum (𝔟 : SaturatedFamily M) (Λ : Frobenius K) 
     (𝔟.pull Λ).truncInProof (toZeroMatrix s) (Λ.q * m) X =
       ∑ r : Fin Λ.q, 𝔟.truncInProof (toZeroMatrix (Λ.up 1 s)) m fun j => X (Λ.q * j + r) := by
   set q := Λ.q
-  set J := 𝔟.supportMemIdeal (toZeroMatrix (Λ.up 1 s))
+  set J := 𝔟.truncComap (toZeroMatrix (Λ.up 1 s))
   let e : Fin m × Fin q ≃ Fin (q * m) := finProdFinEquiv.trans (finCongr (Nat.mul_comm m q))
   have he : ∀ y : Fin m × Fin q, ((e y : Fin (q * m)) : ℕ) = q * y.1 + y.2 := fun y => by
     simp [e, finProdFinEquiv_apply_val, add_comm]

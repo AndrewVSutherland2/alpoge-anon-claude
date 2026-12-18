@@ -10,7 +10,7 @@ open Fintype (card)
 
 namespace MonotoneIterateOfIdLeCardLeTheory
 
-theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
+theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   have hidImpl : id ≤ G := fun b =>
     calc b ≤ b + 2 := Nat.le_add_right b 2

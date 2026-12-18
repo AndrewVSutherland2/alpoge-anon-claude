@@ -124,25 +124,25 @@ def arithmeticEffectiveForm_48 (B blockSizeImpl : ℕ → ℕ) : ℕ → ℕ := 
 
 def BlockSizeArithmeticCondition : Prop :=
   ∀ B blockSizeImpl : ℕ → ℕ, Arithmetic.CardCondition_5 B → Arithmetic.BlockSizeCardCondition blockSizeImpl →
-    Arithmetic.V.EffectiveForm.ValuationCondition (rangeBlockSize B blockSizeImpl) ∧ CardArithmeticCondition_2 (rangeBlockSize B blockSizeImpl)
+    Arithmetic.V.EffectiveForm.IsGrowthFunction (rangeBlockSize B blockSizeImpl) ∧ CardArithmeticCondition_2 (rangeBlockSize B blockSizeImpl)
 
 def ArithmeticEffectiveFormCondition_50 : Prop := ∀ G G', Arithmetic.V.EffectiveForm.Lift G G' → Arithmetic.V.EffectiveForm.NumberFieldCardCondition_2 G'
 
-def ArithmeticEffectiveFormCondition_43 : Prop := ∀ G G', Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 3 G G' → Arithmetic.V.EffectiveForm.SizeCalculus.ModelCondition G'
+def ArithmeticEffectiveFormCondition_43 : Prop := ∀ G G', Arithmetic.V.EffectiveForm.JumpLift 3 G G' → Arithmetic.V.EffectiveForm.SizeCalculus.ModelCondition G'
 
-def ArithmeticEffectiveFormCondition_38 : Prop := ∀ G G', Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 3 G G' → CardArithmeticCondition_2 G →
+def ArithmeticEffectiveFormCondition_38 : Prop := ∀ G G', Arithmetic.V.EffectiveForm.JumpLift 3 G G' → CardArithmeticCondition_2 G →
     Arithmetic.V.EffectiveForm.ModelIdealCondition_2 G'
 
 def ArithmeticEffectiveFormCondition_48 : Prop :=
-  ∀ G G', Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 1 G G' → Arithmetic.V.EffectiveForm.ChainLiftValidData G Arithmetic.V.EffectiveForm.SizeCalculus.ModelCondition →
-    Arithmetic.V.EffectiveForm.ChainLiftValidData G Arithmetic.V.EffectiveForm.ModelIdealCondition_2 → PrimeSubmoduleCondition_4 G'
+  ∀ G G', Arithmetic.V.EffectiveForm.JumpLift 1 G G' → Arithmetic.V.EffectiveForm.HoldsAbove G Arithmetic.V.EffectiveForm.SizeCalculus.ModelCondition →
+    Arithmetic.V.EffectiveForm.HoldsAbove G Arithmetic.V.EffectiveForm.ModelIdealCondition_2 → PrimeSubmoduleCondition_4 G'
 
 def ArithmeticEffectiveFormCondition_20 : Prop :=
-  ∀ G G', Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 2 G G' → Arithmetic.V.EffectiveForm.NumberFieldCardCondition_2 G → PrimeSubmoduleCondition_4 G → MvPolynomialCardCondition_49 G'
+  ∀ G G', Arithmetic.V.EffectiveForm.JumpLift 2 G G' → Arithmetic.V.EffectiveForm.NumberFieldCardCondition_2 G → PrimeSubmoduleCondition_4 G → MvPolynomialCardCondition_49 G'
 
 def ArithmeticEffectiveFormCondition_33 : Prop :=
-  ∀ G G', Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 1 G G' → Arithmetic.V.EffectiveForm.ChainLiftValidData G Arithmetic.V.EffectiveForm.SizeCalculus.ModelCondition →
-    Arithmetic.V.EffectiveForm.ChainLiftValidData G MvPolynomialCardCondition_49 → Arithmetic.V.EffectiveForm.ArithmeticAllDegreesFormCondition_8 G'
+  ∀ G G', Arithmetic.V.EffectiveForm.JumpLift 1 G G' → Arithmetic.V.EffectiveForm.HoldsAbove G Arithmetic.V.EffectiveForm.SizeCalculus.ModelCondition →
+    Arithmetic.V.EffectiveForm.HoldsAbove G MvPolynomialCardCondition_49 → Arithmetic.V.EffectiveForm.ArithmeticAllDegreesFormCondition_8 G'
 
 def ArithmeticEffectiveFormCondition_25 : Prop :=
   Arithmetic.V.EffectiveForm.ComputableJumpCondition → ∀ B blockSizeImpl : ℕ → ℕ, Computable B → Computable blockSizeImpl →
@@ -153,21 +153,21 @@ section CoeffCondition
 
 variable {G : ℕ → ℕ} {P : (ℕ → ℕ) → Prop}
 
-theorem MonotoneCondition_2.at {i : ℕ} (h : Arithmetic.V.EffectiveForm.ChainLiftValidData G^[99 ^ i] P) (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (j : ℕ)
+theorem MonotoneCondition_2.at {i : ℕ} (h : Arithmetic.V.EffectiveForm.HoldsAbove G^[99 ^ i] P) (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (j : ℕ)
     (hij : i ≤ j := by norm_num) : P G^[99 ^ j] :=
   h _ (hG.factorialBound_2 hij)
 
-theorem MonotoneCondition_2.next {i : ℕ} (h : Arithmetic.V.EffectiveForm.ChainLiftValidData G^[99 ^ i] P) (hG : Arithmetic.V.EffectiveForm.ValuationCondition G)
-    (hi : i ≤ 99 := by norm_num) : Arithmetic.V.EffectiveForm.ChainLiftValidData (Arithmetic.V.EffectiveForm.jump G)^[99 ^ 0] P :=
+theorem MonotoneCondition_2.next {i : ℕ} (h : Arithmetic.V.EffectiveForm.HoldsAbove G^[99 ^ i] P) (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G)
+    (hi : i ≤ 99 := by norm_num) : Arithmetic.V.EffectiveForm.HoldsAbove (Arithmetic.V.EffectiveForm.jump G)^[99 ^ 0] P :=
   fun _ h' => h _ fun b => (hG.powLeJump hi b).trans (h' b)
 
-theorem liftArithmetic_3.liftInProof_3 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (i : ℕ)
-    (h : ∀ G', Arithmetic.V.EffectiveForm.Lift G^[99 ^ i] G' → P G') : Arithmetic.V.EffectiveForm.ChainLiftValidData G^[99 ^ (i + 1)] P :=
+theorem liftArithmetic_3.liftInProof_3 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (i : ℕ)
+    (h : ∀ G', Arithmetic.V.EffectiveForm.Lift G^[99 ^ i] G' → P G') : Arithmetic.V.EffectiveForm.HoldsAbove G^[99 ^ (i + 1)] P :=
   fun _ h' => h _ (hG.liftInProof_6 i h')
 
-theorem liftArithmetic_3.effectiveFormJump (hG : Arithmetic.V.EffectiveForm.ValuationCondition G)
-    (h : ∀ G', Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 1 G^[99 ^ 0] G' → P G') :
-    Arithmetic.V.EffectiveForm.ChainLiftValidData (Arithmetic.V.EffectiveForm.jump G)^[99 ^ 0] P :=
+theorem liftArithmetic_3.effectiveFormJump (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G)
+    (h : ∀ G', Arithmetic.V.EffectiveForm.JumpLift 1 G^[99 ^ 0] G' → P G') :
+    Arithmetic.V.EffectiveForm.HoldsAbove (Arithmetic.V.EffectiveForm.jump G)^[99 ^ 0] P :=
   fun _ h' => h _ ⟨hG, h'⟩
 
 end CoeffCondition

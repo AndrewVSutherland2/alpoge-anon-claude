@@ -75,9 +75,9 @@ private lemma fderivEqMatrix_4 {p r : Type} [Fintype p] [DecidableEq p] [Fintype
   have hDPos := (posDefInProof_31 B hpos hB).det_pos
   have hdiff : DifferentiableAt ℝ (fun y => (Bᵀ * H y * B).det) z :=
     ((h3 r _ aG).1 z (Set.mem_singleton z)).differentiableAt
-  have differentiableOnEqExp := (hdiff.hasFDerivAt.log hDPos.ne').fderiv
+  have argumentInProof_397 := (hdiff.hasFDerivAt.log hDPos.ne').fderiv
   simp only [logDet_2]
-  rw [differentiableOnEqExp, FunLike.coe_smul, Pi.smul_apply, (argumentInProof_197 ℝ ℂ r _ z w aG hDPos.ne').2, instLogDetMax, hHK, smul_eq_mul,
+  rw [argumentInProof_397, FunLike.coe_smul, Pi.smul_apply, (argumentInProof_197 ℝ ℂ r _ z w aG hDPos.ne').2, instLogDetMax, hHK, smul_eq_mul,
     ← mul_assoc, inv_mul_cancel₀ hDPos.ne', one_mul]
   set A := matrixInProof_35 ℝ K z (I * w)
   rw [show (Bᵀ * H z * B)⁻¹ * (Bᵀ * (H z * A) * B) = ((Bᵀ * H z * B)⁻¹ * Bᵀ * H z * A) * B by

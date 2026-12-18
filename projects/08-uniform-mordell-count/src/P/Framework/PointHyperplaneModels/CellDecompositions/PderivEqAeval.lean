@@ -48,7 +48,7 @@ theorem icoEqTop {ε : ℝ} (hε : 0 < ε) : ∃ j₀ realInProof_75, ∀ j ≥ 
             finsuppEqAdd := h.finsuppEqAdd.trans (add_le_add le_rfl hMulLeMulOfNonnegRightIdentity_3) }, rfl, fun Z hZImpl => ?_, fun Y hY => ?_,
     fun N φ hφ n n' hn hk => ?_⟩
   · simpa using h.aIdentity hZImpl
-  · refine (h.existsArithmeticAbelianHeights hY).trans (add_le_add le_rfl (hMulLeMulOfNonnegRightIdentity_4.trans ?_))
+  · refine (h.radius_sq_le_of_isBalancedAt hY).trans (add_le_add le_rfl (hMulLeMulOfNonnegRightIdentity_4.trans ?_))
     exact le_mul_of_one_le_right hε.le (one_le_pow₀ (le_add_of_nonneg_right (valueNonneg _)))
   · simpa using appCone_5 X j θ ϱ φ (hφ Unit) hn hk
 theorem topEqSetoid (j θ ϱ) : X.topInProof_22 j θ ϱ (e p 0) ⊞₂ (((p : ℝ≥0) + 1) / 2) • X.V' =

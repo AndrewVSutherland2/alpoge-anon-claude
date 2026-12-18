@@ -107,7 +107,7 @@ theorem existsPolyLie_2 (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroS
   rw [e]
   exact this
 
-theorem tIdentity_7 (l2Impl : TendstoFilterCondition) (modelInProof : DetMatrixCondition) (modelInProof_3 : SubDerivationCondition) {α : matrixSymplecticGroup (g + r) ℚ} (h : mapMatrixIdentity_2 α) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+theorem tIdentity_7 (l2Impl : TendstoFilterCondition) (modelInProof : DetMatrixCondition) (modelInProof_3 : SubDerivationCondition) {α : matrixSymplecticGroup (g + r) ℚ} (h : mapMatrixIdentity_2 α) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
     castToBlocks α (castToBlocks α⁻¹ T) = T := by
   rw [← ((modelInProof g r T hT).2.2.2 _ (modelInProof_3 g r α h).1).2.2 α h, mul_nonsing_inv _ (isUnitDet_6 h), ((l2Impl _).2.2.1 T).1]
 theorem normalizerMembership (m1 : SubringSubalgebraCondition) {𝔥 : Lie g} {B : Submodule ℚ (subringInProof_9 g r ℚ)} {L : Sub r} (t : ConstVarSaturationData 𝔥 B L) (ε : Bool) :
@@ -174,8 +174,8 @@ theorem lieToSubmodule_2 (G X : ℕ) : {𝔨 : Lie G | SubmoduleSpanCondition �
   exact LieSubalgebra.toSubmodule_injective (le_antisymm (le_trans h (Submodule.span_le.2 fun A hA => (e.le hA).1))
     (le_trans h' (Submodule.span_le.2 fun A hA => (e.ge hA).1)))
 
-theorem isOpenMemTarget (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (γ : submoduleAddSubmonoid g) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
-    ∃ δ : submoduleAddSubmonoid (g + r), baseVarInProof δ ∧ ∀ᶠ T' in 𝓝[detEqUniv g r] T, ∀ c, MatrixIsSymmHermiteHermiteData c (arithmeticActionImpl γ.1 (rankLeMinpoly T')) → MorGtSubmoduleCondition c (arithmeticActionImpl δ.1 T') := by
+theorem isOpenMemTarget (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (γ : submoduleAddSubmonoid g) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
+    ∃ δ : submoduleAddSubmonoid (g + r), baseVarInProof δ ∧ ∀ᶠ T' in 𝓝[upperLeftSiegelDomain g r] T, ∀ c, MatrixIsSymmHermiteHermiteData c (arithmeticActionImpl γ.1 (rankLeMinpoly T')) → MorGtSubmoduleCondition c (arithmeticActionImpl δ.1 T') := by
   obtain ⟨a1, a2, -, comapIffValuation, cs, -⟩ := maxLeMaxRightMap g r
   obtain ⟨b, hb⟩ : ∃ b : subringInProof_9 g r ℤ, ∀ i j, |(toR (derivationInProof γ.1) * morGt T + matrixInProof_4 (aevalIdentity_14 ℚ b)) i j| ≤ 1 / 2 :=
     ⟨of fun i j => -_root_.round ((toR (derivationInProof γ.1) * morGt T) i j), fun i j => by
@@ -192,7 +192,7 @@ theorem isOpenMemTarget (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebr
       ((congrFun (congrFun (congrArg (placeValuationIdentity ℚ) e') i) j).trans (fromBlocksIdentity_4 ..))
     exact sub_left_injective h2 ▸ h1
   have ev : ∀ {m n : Type} [Finite m] [Finite n] (F : subringInProof_9 g r ℝ × Pt r → Matrix m n ℝ), Continuous F →
-      (∀ i j, |F (morGt T, ssImpl T) i j| ≤ 1 / 2) → ∀ᶠ T' in 𝓝[detEqUniv g r] T, ∀ i j, |F (morGt T', ssImpl T') i j| ≤ 1 :=
+      (∀ i j, |F (morGt T, ssImpl T) i j| ≤ 1 / 2) → ∀ᶠ T' in 𝓝[upperLeftSiegelDomain g r] T, ∀ i j, |F (morGt T', ssImpl T') i j| ≤ 1 :=
     fun F hF h => eventually_all.2 fun i => eventually_all.2 fun j =>
       (((hF.matrix_elem i j).abs.tendsto _).comp ((comapIffValuation T hT).prodMk (cs T hT))).eventually_le_const
         ((h i j).trans_lt (by norm_num))
@@ -229,7 +229,7 @@ theorem memSupportIffCoeffSum (l2Impl : TendstoFilterCondition) (valuationSubrin
   obtain ⟨c, G, c0, hG⟩ := (valuationSubringMembership g).2.2.2.1 K mulBoundInProof_4 oneBound
   obtain ⟨f, -, hf⟩ := existsPolyLie l2Impl m1 prodEqMul modelInProof modelInProof_3 lieInProof_5 ms g r c0
   choose δ hδ hLe_2 using fun γ => isOpenMemTarget l2Impl m1 prodEqMul maxLeMaxRightMap γ hT'
-  have tr : ∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → ∀ 𝔩, ∃ 𝔪, numberFieldHeight (derivationInProof γ.1) 𝔩 𝔪 ∧ (TotalDegreeCondition 𝔩 N → TotalDegreeCondition 𝔪 N) ∧ ∀ T ∈ detEqUniv g r,
+  have tr : ∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → ∀ 𝔩, ∃ 𝔪, numberFieldHeight (derivationInProof γ.1) 𝔩 𝔪 ∧ (TotalDegreeCondition 𝔩 N → TotalDegreeCondition 𝔪 N) ∧ ∀ T ∈ upperLeftSiegelDomain g r,
       (IntegralIdentityLogCondition 𝔩 T → IntegralIdentityLogCondition 𝔪 (arithmeticActionImpl γ.1 T)) ∧ arithmeticActionImpl γ.1 '' submoduleSubmodule 𝔩 T = submoduleSubmodule 𝔪 (arithmeticActionImpl γ.1 T) := fun γ h 𝔩 => by
     have natDegreeEqEval := ((prodEqMul g r).2.2.1 γ h).1
     obtain ⟨𝔪, c⟩ := existsExistsDerivationIsUnitNonsing (isUnitDet_6 natDegreeEqEval) 𝔩

@@ -106,7 +106,7 @@ theorem derivBound_2 (F : ℂ → ℂ) (hF : Differentiable ℂ F) (hG : ExpCond
   obtain ⟨B, hB⟩ : ∃ B : ℝ, B = D + K := ⟨_, rfl⟩
   have hK0 : 0 ≤ K := by rw [hK]; exact mul_nonneg hCPos.le (Real.rpow_nonneg (by linarith) _)
   have hB0 : 0 < B := by rw [hB]; linarith
-  have differentiableOnEqExp : ∀ z ∈ ball s (4 * (R / 4)), Real.log ‖g z‖ - Real.log ‖g s‖ ≤ B := by
+  have argumentInProof_397 : ∀ z ∈ ball s (4 * (R / 4)), Real.log ‖g z‖ - Real.log ‖g s‖ ≤ B := by
     intro z hz
     rw [show 4 * (R / 4) = R by ring] at hz
     have hgzImpl : 0 < ‖g z‖ := norm_pos_iff.mpr (hgne z hz)
@@ -124,7 +124,7 @@ theorem derivBound_2 (F : ℂ → ℂ) (hF : Differentiable ℂ F) (hG : ExpCond
     rw [hB, hD]
     linarith
   have hfin := derivLePow_2 g s (R / 4) B (by positivity) hB0 hg.differentiableOn
-    (by rw [show 4 * (R / 4) = R by ring]; exact hgne) differentiableOnEqExp
+    (by rw [show 4 * (R / 4) = R by ring]; exact hgne) argumentInProof_397
   refine le_trans hfin ?_
   have subgroupInProof_124 : (3 * R) ^ (3 / 2 : ℝ) ≤ 6 * u ^ 3 := by
     have e1 : (3 * R) ^ (3 / 2 : ℝ) = (3 * R) * Real.sqrt (3 * R) := by

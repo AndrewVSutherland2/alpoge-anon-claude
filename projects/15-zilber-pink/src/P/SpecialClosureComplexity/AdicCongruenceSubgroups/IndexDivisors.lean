@@ -36,11 +36,11 @@ def SubalgebraLogCondition : Prop := IsAlgClosedIsTranscendenceBasis fun {_ D₁
 
 def mvPowerSeriesDvdDiagonal (D : Dt) (x : MatrixMvPolynomialCondition D.n ℝ) (g : subalgebraInProof_2 D.n) : ℝ := (matrixInProof_21 D.L x * matrixInProof_6 g⁻¹.1 * matrixInProof_21 D.L x * matrixInProof_6 g.1).trace
 def UltrafilterDerivationCondition_2 : Prop := ∀ (D : Dt) (g : subalgebraInProof_2 D.n) (π π₀ θ : FlipCondition D.n ℂ), ∀ x ∈ D.X, MvPolynomialIsHomogeneousCondition D.L g.1 → θ = (matrixInProof_21 D.L x).map (↑) →
-  (∀ a ∈ [π, π₀], a * a = a ∧ aᴴ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * a ∧ (θ * a = a ∨ θ * a = -a)) →
+  (∀ a ∈ [π, π₀], a * a = a ∧ aᴴ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * a ∧ (θ * a = a ∨ θ * a = -a)) →
   let ξ := (π * matrixInProof_8 g.1 * π₀ * matrixInProof_8 g⁻¹.1).trace; ‖ξ‖ ≤ mvPowerSeriesDvdDiagonal D x g ∧ (ξ = 0 → π * matrixInProof_8 g.1 * π₀ = 0)
 def AnalyticOnNhdMetricCondition_2 : Prop := ∀ n, ∃ c : ℕ, ∀ D : Dt, D.n ≤ n → ∀ y ∈ D.X, ∀ g : subalgebraInProof_2 D.n, D.Hom D g.1 →
   (instValuationSubringMax D y (aevalIff_2 g.1 y - y) ≤ 1 → ∀ j ≤ n, mvPowerSeriesDvdDiagonal D y (g ^ j) ≤ c) ∧ ∀ Z : ℕ, g ∈ (D.subMembership 3).map existsIsUnitFactorial →
-    (Z + (isKillingDistinct D.L ℤ).det.natAbs + 2) ^ c * instValuationSubringMax D y (aevalIff_2 g.1 y - y) < 1 → ∃ a, IsNilpotent (ad D.L ℚ (zeroLocusGt a)) ∧
+    (Z + (killingMatrix D.L ℤ).det.natAbs + 2) ^ c * instValuationSubringMax D y (aevalIff_2 g.1 y - y) < 1 → ∃ a, IsNilpotent (ad D.L ℚ (zeroLocusGt a)) ∧
       ad D.L ℚ (zeroLocusGt a) ∈ Submodule.span ℚ {A | ∃ j ≤ n, A = (g ^ j).1} ∧ Z * instValuationSubringMax D y (isAdicCompleteIdeal (zeroLocusGt a)) < 1 ∧ (a = 0 → g = 1)
 section
 variable {D D' : Dt} {i : subalgebraInProof D D'} {c q c₁ C C' q₁ : ℕ} {s : EmbeddingDimAddSubgroupToOverData i c q} {τ : periodPair_4 s} (κ : SubalgebraSubgroupFactorizationData τ c₁ C C' q₁)

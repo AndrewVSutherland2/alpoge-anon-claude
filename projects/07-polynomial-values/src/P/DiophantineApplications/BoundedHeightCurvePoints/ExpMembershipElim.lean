@@ -135,7 +135,7 @@ private theorem expBound_79 {n : ℕ} {J : ℝ} (hJImpl : 1 ≤ J) : ((n : ℝ) 
   calc ((n : ℝ) + 1) * exp J ≤ exp (((n : ℝ) + 1) * J) * exp J := mul_le_mul_of_nonneg_right h₁ (exp_pos _).le
     _ = exp (((n : ℝ) + 2) * J) := by rw [← exp_add]; ring_nf
 
-private theorem expMembership_10 {G : ℕ → ℕ} (hG : ValuationCondition G) (elim : CharZeroMvPolynomialCondition_15 G) (finsuppEqAdd : MonicDegreeLeCondition_3 G) (k : ℕ) :
+private theorem expMembership_10 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (elim : CharZeroMvPolynomialCondition_15 G) (finsuppEqAdd : MonicDegreeLeCondition_3 G) (k : ℕ) :
     ∀ (n : ℕ) (J h : ℝ) (I : Set (MvPolynomial (Fin (k + 1)) ℤ)) (T : Finset (Fin (k + 1) → ℤ)), k ≤ n → 1 ≤ J →
       0 ≤ h → (∀ f ∈ I, SizedImpl n h f) → ValFrameCondition I → (∀ x ∈ T, (∀ i, |(x i : ℝ)| ≤ exp J) ∧ AevalCondition_5 I x) →
         CardExpCondition_2 G^[6 * k + 1] n J T := by
@@ -182,22 +182,22 @@ private theorem expMembership_10 {G : ℕ → ℕ} (hG : ValuationCondition G) (
       cardLeImage_4 c F a ha hlc coreInProof_96 T fun x hx => (hzeroImpl x hx).2
     have hJ' : 1 ≤ ((n : ℝ) + 2) * J := by nlinarith [(n.cast_nonneg : (0 : ℝ) ≤ n)]
     have IH := ih (G n) (((n : ℝ) + 2) * J) (G n * (1 + h)) I' (T.image (mvPolynomialDvdAeval c))
-      (by have := hG.valuationStrictBound_2 n; omega) hJ' (by positivity) hElimAevalIdentity hPowEqMono hT₁
+      (by have := hG.lt_apply n; omega) hJ' (by positivity) hElimAevalIdentity hPowEqMono hT₁
     set v := G^[6 * k + 1] (G n)
     set N := (n + 2) ^ 2 * v with hN
     have b₀ : n + 2 ≤ G^[6 * k + 2] n := hG.up (i := 1) (hG.addBound_4 n) (by omega)
     have b₁ : v ≤ G^[6 * k + 2] n := le_rfl
-    have normIff : n ≤ G^[6 * k + 2] n := hG.bLePow _ _
-    have b₂ : (n + 2) ^ 2 ≤ G^[6 * k + 3] n := by rw [sq]; exact hG.mulLeMax b₀ b₀
-    have b₃ : N ≤ G^[6 * k + 4] n := hG.mulLeMax b₂ (hG.up b₁ (by omega))
+    have normIff : n ≤ G^[6 * k + 2] n := hG.le_iterate _ _
+    have b₂ : (n + 2) ^ 2 ≤ G^[6 * k + 3] n := by rw [sq]; exact hG.mul_le_iterate_succ b₀ b₀
+    have b₃ : N ≤ G^[6 * k + 4] n := hG.mul_le_iterate_succ b₂ (hG.up b₁ (by omega))
     have b₄ : G N ≤ G^[6 * k + 5] n := hG.powBoundInProof_4 b₃
-    have hLe_60 : v * G N ≤ G^[6 * k + 6] n := hG.mulLeMax (hG.up b₁ (by omega)) b₄
+    have hLe_60 : v * G N ≤ G^[6 * k + 6] n := hG.mul_le_iterate_succ (hG.up b₁ (by omega)) b₄
     have b₆ : n * v * G N ≤ G^[6 * k + 7] n := by
-      rw [mul_assoc]; exact hG.mulLeMax (hG.up normIff (by omega)) hLe_60
+      rw [mul_assoc]; exact hG.mul_le_iterate_succ (hG.up normIff (by omega)) hLe_60
     have hPowEqPowLeOne : G N * v * (n + 2) ≤ G^[6 * k + 7] n := by
-      rw [mul_comm (G N) v]; exact hG.mulLeMax hLe_60 (hG.up b₀ (by omega))
-    have b₈ : v * G N + G N ≤ G^[6 * k + 7] n := hG.add_memInProof hLe_60 (hG.up b₄ (by omega))
-    have hPowEqNormIff : n * v ≤ G^[6 * k + 7] n := hG.up (hG.mulLeMax normIff b₁) (by omega)
+      rw [mul_comm (G N) v]; exact hG.mul_le_iterate_succ hLe_60 (hG.up b₀ (by omega))
+    have b₈ : v * G N + G N ≤ G^[6 * k + 7] n := hG.add_le_iterate_succ hLe_60 (hG.up b₄ (by omega))
+    have hPowEqNormIff : n * v ≤ G^[6 * k + 7] n := hG.up (hG.mul_le_iterate_succ normIff b₁) (by omega)
     have hv₁ : 1 ≤ v := le_trans (by omega) b₀
     have hnN : n * v ≤ N := Nat.mul_le_mul_right _ (by nlinarith)
     rcases IH with valuationCondition_94 | ⟨p', T₁', hsub, hcardImpl, coeffInProof_54, hTopEqBox⟩
@@ -315,7 +315,7 @@ private theorem expMembership_10 {G : ℕ → ℕ} (hG : ValuationCondition G) (
             simp only [p, Fin.cons_succ, eval_add, eval_comp, eval_mul, eval_C, h₀, h₁, (hsfImpl _ hxs).2 j]
             simp [mvPolynomialDvdAeval]
 
-theorem expMembershipElim (G G' : ℕ → ℕ) (hG : Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 1 G G') (elim : CharZeroMvPolynomialCondition_15 G) (finsuppEqAdd : MonicDegreeLeCondition_3 G) :
+theorem expMembershipElim (G G' : ℕ → ℕ) (hG : Arithmetic.V.EffectiveForm.JumpLift 1 G G') (elim : CharZeroMvPolynomialCondition_15 G) (finsuppEqAdd : MonicDegreeLeCondition_3 G) :
     MvPolynomialSizedCondition G' := by
   intro n m J h I T hm hJImpl hh heightLeFinrank consValFinOne hT
   refine hKHT (by linarith) ?_ (expMembership_10 hG.1 elim finsuppEqAdd m n J h I T hm hJImpl hh heightLeFinrank consValFinOne hT)
@@ -325,6 +325,6 @@ theorem expMembershipElim (G G' : ℕ → ℕ) (hG : Arithmetic.V.EffectiveForm.
     have h₄ : G n ≤ G^[99] n := hG.1.up (i := 1) le_rfl (by omega)
     have h₅ : 6 * m + 1 ≤ (n + 2) ^ 2 := by nlinarith [two_mul_le_add_sq n 1]
     omega
-  exact (hG.1.powLeSize h₁ le_rfl).trans (hG.2 n)
+  exact (hG.1.iterate_mono h₁ le_rfl).trans (hG.2 n)
 
 end Corollaries.IntegralPointsOnCurves

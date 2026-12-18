@@ -25,8 +25,8 @@ theorem fullHuniq : CorollariesCondition_21 := by
     rw [sub_eq_zero.1 h] at this
     simp at this
   obtain ⟨T, mem⟩ : ∃ T : Finset S.endInProof, ∀ γ, γ ∈ T ↔ V.ArithmeticOrderCarrier Ω f β γ := ⟨_, fun γ => (HasDerivAtCondition.fin β).mem_toFinset⟩
-  have hnb : V.subgroupEquivEval Ω f β = T.card := by
-    rw [ValuationRedRedData.subgroupEquivEval, ← Set.ncard_coe_finset]
+  have hnb : V.agreeingCount Ω f β = T.card := by
+    rw [ValuationRedRedData.agreeingCount, ← Set.ncard_coe_finset]
     congr 1
     exact Set.ext fun γ => (mem γ).symm
   have slope : ∀ g, g ≠ 0 → ∑ᶠ (x) (_ : V.submoduleResidueField b f β x), x.valuationIdentity g = ∑ γ ∈ T, V.idealInProof Ω γ g := fun g hg => by

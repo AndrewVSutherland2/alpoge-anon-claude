@@ -213,13 +213,13 @@ theorem huFactorialBound (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCon
     (E 10 R₀) (SiegelOptimalBounds.addIdentity_3 9 1 R₀).le
   have hd : subalgebraInProof_5 g r (E 10 R₀) := subalgebraInProof_51 hB hg hr (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by decide) _)
   have d0 : Fintype.card (Fin r) ≤ E 10 R₀ := (Fintype.card_fin r).trans_le (SiegelOptimalBounds.cardLeMinpoly 10 hr)
-  have mvPolynomialBound_3 : Le 57 (E 10 R₀) ((R₀ + 2) ^ e) := ((Le.subInProof_2 (SiegelOptimalBounds.rBound 10 R₀)).add Le.ackBound).pow heImpl
+  have mvPolynomialBound_3 : Le 57 (E 10 R₀) ((R₀ + 2) ^ e) := ((Le.subInProof_2 (SiegelOptimalBounds.rBound 10 R₀)).add Le.of_le_65536).pow heImpl
   have fin : ∀ {a}, Le 99 (E 10 R₀) a → a ≤ E 11 R₀ := SiegelOptimalBounds.polynomialIdentity_2 hB
   generalize E 10 R₀ = R at hd d0 mvPolynomialBound_3 fin
-  obtain ⟨d1, d2, d3, mulLePow, valuationIdentity_8, valueEqZero_18⟩ := id hd
+  obtain ⟨d1, d2, d3, mulLePow, valuationIdentity_8, argumentInProof_441⟩ := id hd
   obtain ⟨𝔭, hp1, -⟩ := (sizeInProof g r).2.1
   obtain ⟨f, pf, hf⟩ := existsValuationSubringLie m1 prodEqMul g r R d1
-  obtain ⟨fn, existsIsUnitFactorial_2, hn⟩ := existsValuationSubringLieSubalgebra (idealMvPowerSeries_2 (g + r)) R valuationIdentity_8 valueEqZero_18
+  obtain ⟨fn, existsIsUnitFactorial_2, hn⟩ := existsValuationSubringLieSubalgebra (idealMvPowerSeries_2 (g + r)) R valuationIdentity_8 argumentInProof_441
   obtain ⟨singleMembership, pi, hi⟩ := existsValuationSubring_2 m1 R hd (𝔭 := 𝔭.toSubmodule) hp1
   obtain ⟨subringInProof_8, primrecGtEncode, hz⟩ := existsValuationSubringLie_3 addBound_3 t1 g R d1 d2
   have n := valuationSubringInProof.const R (Fintype.card (idealMvPowerSeries_2 g))

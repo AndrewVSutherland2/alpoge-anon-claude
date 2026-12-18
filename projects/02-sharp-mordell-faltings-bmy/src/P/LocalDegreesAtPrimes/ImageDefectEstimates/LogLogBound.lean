@@ -51,8 +51,8 @@ theorem logBound_357 (s : 𝓞 F) (e : ℕ) (k i : Fin e) :
     rw [hNormLeX]
     refine (houseBound_32 s _ _ _).trans ?_
     exact mul_le_mul hch hpowImpl (pow_nonneg (house_nonneg _) _) (by positivity)
-  have differentiableOnEqExp := Real.log_le_log (by positivity) hle
-  rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (by positivity) hle
+  rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at argumentInProof_397
   unfold varLocalHeight
   rw [← hm]
   linarith

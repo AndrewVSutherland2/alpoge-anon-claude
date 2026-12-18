@@ -17,7 +17,7 @@ theorem hcardCharZero : PointConditionCondition_2 := by
   have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap E Ω).injective
   have logHeightInProof_12 : SizeCalculus.ModelCondition G := hT.1
   obtain ⟨-, toSInProof, -, -, -, spanInProof_20, -, -, -, -, hInt, -⟩ := hT.1
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   obtain ⟨b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow, phiInProof, phiInProof_2, aclInProof, reindexFromBlocks, hMulEqMulLeMul_2, argumentInProof_173, valueEqZero_94, matrixInProof_154⟩ := normLeEval hJImpl g
   have monicInProof_33 : ∀ {a b : ℕ}, a ≤ b → G a ≤ G b := fun h => hG.1 h
   have mono : ∀ {a b : ℕ} {x : Ω}, a ≤ b → AlgOfSize a v x → AlgOfSize b v x :=

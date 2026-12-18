@@ -63,11 +63,11 @@ private theorem singleInProof_36 {n : ℕ} {v : (Fin 3 → ℝ) → ℝ} {x e y 
     (hδ1 : δ ≤ 1) (hl1Impl : 1 ≤ l) (hrlImpl : 2 ≤ r * l) (he : ‖e‖ ≤ 1) (hyeImpl : y = l • x + e)
     (hDepEqAlgebraMap : 2 * ‖D‖ + 2 < l * v x) :
     0 < v (y - Pi.single 0 l⁻¹) := by
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have hz : ‖e - Pi.single 0 l⁻¹‖ ≤ 2 := by
     calc _ ≤ ‖e‖ + ‖(Pi.single 0 l⁻¹ : Fin 3 → ℝ)‖ := norm_sub_le _ _
       _ ≤ 1 + 1 := by
-        rw [Pi.norm_single, Real.norm_eq_abs, abs_of_pos (inv_pos.2 hAlgebraMapNeZero)]
+        rw [Pi.norm_single, Real.norm_eq_abs, abs_of_pos (inv_pos.2 argumentInProof_405)]
         have : l⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hl1Impl
         linarith
       _ = 2 := by norm_num
@@ -77,7 +77,7 @@ private theorem singleInProof_36 {n : ℕ} {v : (Fin 3 → ℝ) → ℝ} {x e y 
     have h := D.le_opNorm (e - Pi.single 0 l⁻¹)
     rwa [Real.norm_eq_abs] at h
   have h3 : 0 ≤ ‖e - Pi.single 0 l⁻¹‖ := norm_nonneg _
-  have hL : 0 < l ^ n := pow_pos hAlgebraMapNeZero n
+  have hL : 0 < l ^ n := pow_pos argumentInProof_405 n
   have hG : 0 ≤ ‖D‖ := norm_nonneg D
   have p1 : 0 ≤ l ^ n * (D (e - Pi.single 0 l⁻¹) + ‖D‖ * ‖e - Pi.single 0 l⁻¹‖) :=
     mul_nonneg hL.le (by linarith [neg_abs_le (D (e - Pi.single 0 l⁻¹))])
@@ -218,7 +218,7 @@ private theorem factorialLeFderiv (hdiff : FwdDiffTendstoCondition) {n c : ℕ} 
   have hLeMaxLeftIdentity_22 := le_max_left (2 * (1 + c + Q) / r) ((2 * G + 2) / v x)
   have hLeMaxRightIdentity_27 := le_max_right (2 * (1 + c + Q) / r) ((2 * G + 2) / v x)
   have hl1Impl : 1 ≤ l := by rw [hl]; linarith only [hMaxEqLeTrans_2, memAppendLeft_2]
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have hOneLeMin : 1 ≤ min r 1 / 2 * l * δ := by
     rw [← hτ]
     have h1 : 1 / (τ * δ) < l := by rw [hl]; linarith only [hMaxEqLeTrans_2, hLeMaxRightIdentity_47]
@@ -244,10 +244,10 @@ private theorem factorialLeFderiv (hdiff : FwdDiffTendstoCondition) {n c : ℕ} 
   have hyeImpl : (fun i => (w i : ℝ)) = l • x + e := by rw [he]; abel
   rw [← he] at hy
   have hMulEqCastNonneg_2 : 2 ≤ r * l := by linarith only [hrlImpl, hAevalGtElim, (Nat.cast_nonneg c : (0 : ℝ) ≤ c)]
-  have hpos := singleInProof_36 (hE l hAlgebraMapNeZero) hδ1 hl1Impl hMulEqCastNonneg_2 hy hyeImpl hDepEqAlgebraMap
-  obtain ⟨h, h', b', b, hb1, hb2, coeffInProof_53, realInProof_35, h5⟩ := H w l⁻¹ (inv_pos.2 hAlgebraMapNeZero) hpos
+  have hpos := singleInProof_36 (hE l argumentInProof_405) hδ1 hl1Impl hMulEqCastNonneg_2 hy hyeImpl hDepEqAlgebraMap
+  obtain ⟨h, h', b', b, hb1, hb2, coeffInProof_53, realInProof_35, h5⟩ := H w l⁻¹ (inv_pos.2 argumentInProof_405) hpos
   obtain ⟨hlo, -, hbiImpl⟩ := singleInProof_22 (n := n) hδ hδ1 hr hl1Impl hOneLeMin (by linarith only [hrlImpl, hAevalGtElim])
-    (hE l hAlgebraMapNeZero) (by rw [← he]; exact hy) hb1 hb2 coeffInProof_53 realInProof_35
+    (hE l argumentInProof_405) (by rw [← he]; exact hy) hb1 hb2 coeffInProof_53 realInProof_35
   rw [← he, pow_succ', ← hG, ← hcomapImpl] at hlo
   rw [← hG, ← hcomapImpl, ← submoduleMatrix_8] at hbiImpl
   obtain ⟨R, hRLeA, hRb, houseCoeff⟩ := h5 (M + 1) δ hδ
@@ -271,7 +271,7 @@ private theorem factorialLeFderiv (hdiff : FwdDiffTendstoCondition) {n c : ℕ} 
   obtain ⟨A', hA'⟩ : ∃ A' : ℝ, A' = l ^ n * K' / (n + 1).factorial := ⟨_, rfl⟩
   have hinit : ∀ m ∈ Set.Icc 1 n, |R m - (m : ℝ) ^ (n + 1) * h / (n + 1).factorial| ≤ A' := by
     rintro m ⟨hm1, hmn⟩
-    have hupImpl := (houseCoeff m (by omega)).trans (add_le_add (singleInProof_35 (D := D) hE hδ hAlgebraMapNeZero hy hleInProof hAddEqCastNonneg_2 hyeImpl hm1) le_rfl)
+    have hupImpl := (houseCoeff m (by omega)).trans (add_le_add (singleInProof_35 (D := D) hE hδ argumentInProof_405 hy hleInProof hAddEqCastNonneg_2 hyeImpl hm1) le_rfl)
     have hb := hmnCastNonneg hm1 hmn hδ1 hL1Impl hG0Impl hAevalGtElim hAddNonneg_4 hValueNonneg_96 hupImpl (hRb m hm1) hlo (hbiImpl 0) hg0 hAddLeB
     rw [← hK'] at hb
     rw [hA', show R m - (m : ℝ) ^ (n + 1) * h / (n + 1).factorial =
@@ -280,7 +280,7 @@ private theorem factorialLeFderiv (hdiff : FwdDiffTendstoCondition) {n c : ℕ} 
     exact div_le_div_of_nonneg_right hb hFactorialEqFactorialPos.le
   have dvdTrans_3 := (hdiff n R).2 h (k ⬝ᵥ b / (n + 1) - δ) A' M hRLeA hinit
   have hR1 := (houseCoeff (M + 1) le_rfl).trans
-    (add_le_add (singleInProof_35 (D := D) hE hδ hAlgebraMapNeZero hy hleInProof hAddEqCastNonneg_2 hyeImpl (Nat.le_add_left 1 M)) le_rfl)
+    (add_le_add (singleInProof_35 (D := D) hE hδ argumentInProof_405 hy hleInProof hAddEqCastNonneg_2 hyeImpl (Nat.le_add_left 1 M)) le_rfl)
   push_cast at hR1 dvdTrans_3
   rw [pow_succ] at dvdTrans_3
   have hkbImpl : l ^ n * D k - l ^ n * (3 * Q * C2Impl * δ) ≤ k ⬝ᵥ b := by

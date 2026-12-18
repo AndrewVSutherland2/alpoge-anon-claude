@@ -146,13 +146,13 @@ theorem valuationSubringSup : BoundedDegreeCondition_13 := by
       exact hlg
     · obtain ⟨as, -, hs0, hs1⟩ := supEqComap V j.σ.toRingHom d fun i => i.s
       obtain ⟨elimMono, -, hg0, hg1⟩ := supEqComap V j.σ.toRingHom d fun i => i.g.2
-      obtain ⟨al, -, hAlgebraMapNeZero, hl1Impl⟩ := supEqComap V j.σ.toRingHom E.l id
+      obtain ⟨al, -, argumentInProof_405, hl1Impl⟩ := supEqComap V j.σ.toRingHom E.l id
       obtain ⟨w, hw0, hw1⟩ := maxEqComap V j.σ.toRingHom (algebraMap Ω F t)
       have ht : algebraMap Ω F t = j.σ (algebraMap Ω F t) := by rw [j.comm, hj.base]
       have key : (V.comap j.σ.toRingHom).valuation ((algebraMap Ω F c * as) ^ 3 * al) ≤
           (V.comap j.σ.toRingHom).valuation (elimMono ^ 3 * w ^ E.k) := by
         simp only [map_mul, map_pow]
-        rw [← hs0, ← hg0, ← hw0, ← hAlgebraMapNeZero]
+        rw [← hs0, ← hg0, ← hw0, ← argumentInProof_405]
         exact hle
       have keyImpl := (comapIffValuation_18 V j.σ.toRingHom _ _).1 key
       simp only [map_mul, map_pow] at keyImpl

@@ -79,7 +79,7 @@ theorem powLeSqrt_5 {Θ T : ℝ} {cS : ℕ} (hΘ : 100 ≤ Θ) (hc : 3000000 ≤
     have ltTransPolynomialIdentityLt : T ^ (-(3 / 4 : ℝ)) = T ^ (1 / 20 : ℝ) * T ^ (-(4 / 5 : ℝ)) := by
       rw [← Real.rpow_add hT0Impl]
       norm_num
-    have memComplSingletonIff : 4 * Θ ^ 700 ≤ T ^ (1 / 20 : ℝ) :=
+    have argumentInProof_436 : 4 * Θ ^ 700 ≤ T ^ (1 / 20 : ℝ) :=
       (powLeF hOneStrictBound_2 (by linarith) (by norm_num : 700 < 150000)).trans
         (powBoundInProof_378 hOneStrictBound_2 hc hT (by norm_num) 150000 (by norm_num))
     have hTBound_3 : 0 ≤ Θ ^ 200 := pow_nonneg hFrameIdentity_4 _
@@ -88,7 +88,7 @@ theorem powLeSqrt_5 {Θ T : ℝ} {cS : ℕ} (hΘ : 100 ≤ Θ) (hc : 3000000 ≤
           mul_le_mul (mul_le_mul_of_nonneg_right hs hTBound_3) (by linarith) (add_nonneg hPowEqPowLePowRight_2 hPowEqRpowNonneg_2)
             (mul_nonneg (mul_nonneg (by norm_num) (pow_nonneg hFrameIdentity_4 _)) hTBound_3)
       _ = (4 * Θ ^ 700) * T ^ (-(4 / 5 : ℝ)) := by ring
-      _ ≤ T ^ (1 / 20 : ℝ) * T ^ (-(4 / 5 : ℝ)) := mul_le_mul_of_nonneg_right memComplSingletonIff hPowEqPowLePowRight_2
+      _ ≤ T ^ (1 / 20 : ℝ) * T ^ (-(4 / 5 : ℝ)) := mul_le_mul_of_nonneg_right argumentInProof_436 hPowEqPowLePowRight_2
       _ = T ^ (-(3 / 4 : ℝ)) := ltTransPolynomialIdentityLt.symm
   · have h1 : 15 * Θ ^ 500 ≤ T ^ (1 / 1000 : ℝ) :=
       (powLeF hOneStrictBound_2 (by linarith) (by norm_num : 500 < 3000)).trans
@@ -107,7 +107,7 @@ theorem eNNRealLeCons {x subringInProof_43 h T : ℝ} {n P h₀ : ℕ} (hx : 3 �
     rwa [Real.log_exp] at this
   have hln : Real.log n ≤ Real.log x := Real.log_le_log hn0Impl hn
   have hP0 : (0 : ℝ) ≤ P := Nat.cast_nonneg P
-  have differentiableOnEqExp : (h₀ : ℝ) * Real.log 2 ≤ Real.log 2 + P * Real.log n := by
+  have argumentInProof_397 : (h₀ : ℝ) * Real.log 2 ≤ Real.log 2 + P * Real.log n := by
     have := Real.log_le_log (by positivity) h2
     rwa [Real.log_pow, Real.log_mul (by norm_num) (pow_pos hn0Impl P).ne', Real.log_pow] at this
   have hA : (h₀ : ℝ) ≤ 1 + 2 * P * Real.log x := by

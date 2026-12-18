@@ -16,10 +16,10 @@ namespace ForAllDataTranscendentalCondition
 open DyadicCycleBound GridTensorNetworks
 
 private theorem logLePolynomial {P : Type} (F : TensorValuation P) {κ : ℕ} {Q : Type} [Fintype Q] [DecidableEq Q]
-    [Nonempty Q] (y : mvPolynomialMatrix κ → P) {l : ℝ} (hy : ∀ i j, F.d (y (i, true, j)) (y (i, false, j)) = l) :
+    [Nonempty Q] (y : BoundaryEdge κ → P) {l : ℝ} (hy : ∀ i j, F.d (y (i, true, j)) (y (i, false, j)) = l) :
     2 * κ * (l * Real.log (Fintype.card Q)) ≤ F.val (labelledTensor (evalIdentity_9 κ Q) y) := by
   have h := F.finrankBound (MaxCondition.sub'
-    (S := logIdentity (fun (e : Fin 2 × Fin κ) (b : Bool) => ((e.1, !b, e.2) : mvPolynomialMatrix κ)) fun _ => Q)
+    (S := logIdentity (fun (e : Fin 2 × Fin κ) (b : Bool) => ((e.1, !b, e.2) : BoundaryEdge κ)) fun _ => Q)
     (T := evalIdentity_9 κ Q) (fun v z => z (v.1, v.2.2))
     fun x => by simp [logIdentity, evalIdentity_9, Prod.forall]).finrankBound y
   rw [F.logIdentity] at h

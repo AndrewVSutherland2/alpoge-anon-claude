@@ -10,20 +10,20 @@ open CategoryTheory AlgebraicGeometry MonObj NumberField Height Module MvPolynom
 
 namespace AbelianSettingCondition
 
-theorem cardLePow {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (g : ℕ) : G (G g) ≤ G' g :=
+theorem cardLePow {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (g : ℕ) : G (G g) ≤ G' g :=
   hJImpl.lift.le (i := 2) le_rfl (by norm_num)
 
-theorem sqrtLeExp {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') {g d e : ℕ} {h Z L : ℝ} (hh : 0 ≤ h) (hL : 1 ≤ L)
+theorem sqrtLeExp {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') {g d e : ℕ} {h Z L : ℝ} (hh : 0 ≤ h) (hL : 1 ≤ L)
     (hz : ((e : ℝ) - 1 / ((G g : ℕ) + 1 : ℝ)) * h ≤ Z + (atSum G (G g) d : ℝ) * L) :
     ((e : ℝ) - 1 / (g + 1 : ℝ)) * h ≤ Z + (G' (g + d) : ℝ) * L := by
   have hG := hJImpl.1
-  have hDerivativeIdentity_2 : (g : ℝ) ≤ (G g : ℕ) := by exact_mod_cast (hG.valuationStrictBound_2 g).le
+  have hDerivativeIdentity_2 : (g : ℝ) ≤ (G g : ℕ) := by exact_mod_cast (hG.lt_apply g).le
   have hε : 1 / ((G g : ℕ) + 1 : ℝ) ≤ 1 / (g + 1 : ℝ) :=
     one_div_le_one_div_of_le (by positivity) (by linarith)
   have hc : atSum G (G g) d ≤ G' (g + d) := by
     have h1 : G g ≤ G^[1] (g + d) := hG.1 (by omega)
-    have h2 : d ≤ G^[1] (g + d) := (hG.bLePow 1 (g + d)).trans' (by omega)
-    have h3 : G (G g + d) ≤ G^[3] (g + d) := hG.powBoundInProof_4 (hG.add_memInProof h1 h2)
+    have h2 : d ≤ G^[1] (g + d) := (hG.le_iterate 1 (g + d)).trans' (by omega)
+    have h3 : G (G g + d) ≤ G^[3] (g + d) := hG.powBoundInProof_4 (hG.add_le_iterate_succ h1 h2)
     exact hJImpl.lift.le h3 (by norm_num)
   have hc' : (atSum G (G g) d : ℝ) ≤ G' (g + d) := by exact_mod_cast hc
   calc ((e : ℝ) - 1 / (g + 1 : ℝ)) * h ≤ ((e : ℝ) - 1 / ((G g : ℕ) + 1 : ℝ)) * h :=
@@ -62,7 +62,7 @@ theorem presentationResize_3 : AbelianSettingCondition := by
     ⟨(), hEvalDistinct_6⟩
   have hSpanIdentity_12 := continuousPlaceEq K r (Fin n) ρ hρ ω G₁ span closed FractionRingMvPolynomialCarrier o ξ hgen hΛ
   obtain ⟨q, m, hqS, hq, hAevalIdentity_21, h⟩ := elimInProof_3 (G g) K θ r (Fin n) ρ hρ ω G₁ span closed hdata FractionRingMvPolynomialCarrier o ξ hgen hSpanIdentity_12 s e hs
-    (sizedInProof (hJImpl.1.valuationStrictBound_2 g).le hsS) hCompInProof_13 hSpanIdentity_7
+    (sizedInProof (hJImpl.1.lt_apply g).le hsS) hCompInProof_13 hSpanIdentity_7
   refine ⟨q, m, sizedInProof (cardLePow hJImpl g) hqS, hq, ?_, fun F _ hKLeF P z hz => ?_⟩
   · by_contra hno
     push_neg at hno

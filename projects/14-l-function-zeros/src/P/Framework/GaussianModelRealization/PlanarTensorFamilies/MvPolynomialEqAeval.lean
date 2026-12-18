@@ -10,18 +10,18 @@ namespace ArithmeticProofFramework.FlatRealization.BlankFlatTheory
 open Flat (Vleft)
 
 theorem iteCongrPropextEq {M : Type} [Fintype M] [DecidableEq M] (y : Fin 2 → EuclideanPlane) (z : Fin 2 → M) :
-    (kroneckerMapTraceEnd.mvPolynomialIdentity M y).T z = if z 0 = z 1 then 1 else 0 := by
-  simp only [kroneckerMapTraceEnd.mvPolynomialIdentity, Fin.forall_fin_two]; by_cases h : z 0 = z 1 <;> simp [h, eq_comm]
+    (WeightedLabelledTensor.mvPolynomialIdentity M y).T z = if z 0 = z 1 then 1 else 0 := by
+  simp only [WeightedLabelledTensor.mvPolynomialIdentity, Fin.forall_fin_two]; by_cases h : z 0 = z 1 <;> simp [h, eq_comm]
 
 theorem valueEqZero_503 {M V : Type} [Fintype M] [Fintype V] [DecidableEq V] (y : V → EuclideanPlane) (z) :
-    (kroneckerMapTraceEnd.mvPolynomialIdentity M y).supportLeUniv z = 0 := by
-  simp [kroneckerMapTraceEnd.supportLeUniv, kroneckerMapTraceEnd.mvPolynomialIdentity]
+    (WeightedLabelledTensor.mvPolynomialIdentity M y).totalWeight z = 0 := by
+  simp [WeightedLabelledTensor.totalWeight, WeightedLabelledTensor.mvPolynomialIdentity]
 
 theorem expIdentity_40 (F : Flat) (G : ℝ) (M : Type) [Fintype M] [Nonempty M] (p q : EuclideanPlane) :
-    (kroneckerMapTraceEnd.mvPolynomialIdentity M ![p, q]).ex F G = Real.exp (dist p q * Real.log (Fintype.card M) / G) := by
+    (WeightedLabelledTensor.mvPolynomialIdentity M ![p, q]).ex F G = Real.exp (dist p q * Real.log (Fintype.card M) / G) := by
   obtain ⟨m⟩ := ‹Nonempty M›
-  have h1 : (kroneckerMapTraceEnd.mvPolynomialIdentity M ![p, q]).T (fun _ => m) = 1 := by simp [kroneckerMapTraceEnd.mvPolynomialIdentity]
-  rw [kroneckerMapTraceEnd.expIdentity_20 F G fun h => by rw [h] at h1; exact zero_ne_one h1, kroneckerMapTraceEnd.zModEqVleft, vleftEqDist]
+  have h1 : (WeightedLabelledTensor.mvPolynomialIdentity M ![p, q]).T (fun _ => m) = 1 := by simp [WeightedLabelledTensor.mvPolynomialIdentity]
+  rw [WeightedLabelledTensor.expIdentity_20 F G fun h => by rw [h] at h1; exact zero_ne_one h1, WeightedLabelledTensor.zModEqVleft, vleftEqDist]
 
 namespace subringInProof_5
 variable {H : PostCarrier_2} {K K' : Type} [Fintype K] [Fintype K'] (F : Flat) {h s G : ℝ}
@@ -61,24 +61,24 @@ theorem elimExacts : (X ⊞ existsMatrixDiagonal J X).MeasureSubgroupEquivCondit
 theorem expIdentity_47 [Nonempty J] (hG : 0 < G) (hh : 0 ≤ h) :
     (existsMatrixDiagonal J X).ex F h s G = Real.exp (h * Real.log (Fintype.card J) / G) * X.ex F h s G := by
   classical
-  let b := (kroneckerMapTraceEnd.mvPolynomialIdentity J ![(0 : EuclideanPlane), !₂[0, h]]).mul (X.recZMod h s)
+  let b := (WeightedLabelledTensor.mvPolynomialIdentity J ![(0 : EuclideanPlane), !₂[0, h]]).mul (X.recZMod h s)
   let r : (∀ v, ((existsMatrixDiagonal J X).recZMod h s).X v) → ∀ v, b.X v := fun x v => match v with
-    | .inl i => ![(x weierstrassCurveSubmodule.o).1, (x weierstrassCurveSubmodule.z).1] i | .inr .o => (x weierstrassCurveSubmodule.o).2 | .inr .z => (x weierstrassCurveSubmodule.z).2
-    | .inr .t => x weierstrassCurveSubmodule.t | .inr (.hidImpl l) => x (weierstrassCurveSubmodule.hidImpl l)
+    | .inl i => ![(x ExtendedLeg.o).1, (x ExtendedLeg.z).1] i | .inr .o => (x ExtendedLeg.o).2 | .inr .z => (x ExtendedLeg.z).2
+    | .inr .t => x ExtendedLeg.t | .inr (.hidImpl l) => x (ExtendedLeg.hidImpl l)
   have key := pushInj (a := (existsMatrixDiagonal J X).recZMod h s) (b := b) r ?_ ?_ ?_ ?_ ?_
   · have hb : b.ex F G = Real.exp (h * Real.log (Fintype.card J) / G) * X.ex F h s G := by
-      rw [kroneckerMapTraceEnd.mulIdentity_46, expIdentity_40, distEqT hh]
+      rw [WeightedLabelledTensor.mulIdentity_46, expIdentity_40, distEqT hh]
     exact hb ▸ le_antisymm (key.1.sumLeCard F hG) (key.2.sumLeCard F hG)
   · rintro (i | (_ | _ | _ | l)) x₁ x₂ hx
-    · fin_cases i <;> [exact congrArg (·.1) (hx weierstrassCurveSubmodule.o rfl); exact congrArg (·.1) (hx weierstrassCurveSubmodule.z rfl)]
-    exacts [congrArg (·.2) (hx weierstrassCurveSubmodule.o rfl), congrArg (·.2) (hx weierstrassCurveSubmodule.z rfl), hx _ rfl, hx _ rfl]
+    · fin_cases i <;> [exact congrArg (·.1) (hx ExtendedLeg.o rfl); exact congrArg (·.1) (hx ExtendedLeg.z rfl)]
+    exacts [congrArg (·.2) (hx ExtendedLeg.o rfl), congrArg (·.2) (hx ExtendedLeg.z rfl), hx _ rfl, hx _ rfl]
   · intro x₁ x₂ hr; funext v; cases v
     exacts [Prod.ext (congrFun hr (.inl (0 : Fin 2))) (congrFun hr (.inr .o)),
       Prod.ext (congrFun hr (.inl (1 : Fin 2))) (congrFun hr (.inr .z)), congrFun hr (.inr .t),
       congrFun hr (.inr (.hidImpl _))]
   · intro x
-    by_cases hx : (x weierstrassCurveSubmodule.o).1 = (x weierstrassCurveSubmodule.z).1 <;>
-      simp [b, r, kroneckerMapTraceEnd.mul, kroneckerMapTraceEnd.mvPolynomialIdentity, Fin.forall_fin_two, hx, eq_comm]
+    by_cases hx : (x ExtendedLeg.o).1 = (x ExtendedLeg.z).1 <;>
+      simp [b, r, WeightedLabelledTensor.mul, WeightedLabelledTensor.mvPolynomialIdentity, Fin.forall_fin_two, hx, eq_comm]
   · intro x' _
     refine ⟨fun v => match v with
       | .o => (x' (.inl (0 : Fin 2)), x' (.inr .o)) | .z => (x' (.inl (1 : Fin 2)), x' (.inr .z))
@@ -86,28 +86,28 @@ theorem expIdentity_47 [Nonempty J] (hG : 0 < G) (hh : 0 ≤ h) :
     rintro (i | (_ | _ | _ | _)) <;> try fin_cases i
     all_goals rfl
   · intro x _
-    simp only [kroneckerMapTraceEnd.supportLeUniv, b, kroneckerMapTraceEnd.mul]; erw [Fintype.sum_sum_type]; simp [kroneckerMapTraceEnd.mvPolynomialIdentity, r, weierstrassCurveSubmodule.sum_eq]
+    simp only [WeightedLabelledTensor.totalWeight, b, WeightedLabelledTensor.mul]; erw [Fintype.sum_sum_type]; simp [WeightedLabelledTensor.mvPolynomialIdentity, r, ExtendedLeg.sum_eq]
 end existsMatrixDiagonal
 
 theorem symDistinctLeExp [Nonempty K] (P : subringInProof_5 H K') (hG : 0 < G) (hs : h ≤ s) :
     (P.symDistinct K).ex F h s G ≤ P.ex F h h G * Real.exp ((s - h) * Real.log (Fintype.card K) / G) := by
   classical
-  let b := (P.recZMod h h).mul (kroneckerMapTraceEnd.mvPolynomialIdentity K ![!₂[0, h], !₂[0, s]])
+  let b := (P.recZMod h h).mul (WeightedLabelledTensor.mvPolynomialIdentity K ![!₂[0, h], !₂[0, s]])
   let r : (∀ v, ((P.symDistinct K).recZMod h s).X v) → ∀ v, b.X v := fun x v => match v with
-    | .inl .o => x weierstrassCurveSubmodule.o | .inl .z => (x weierstrassCurveSubmodule.z).1.1 | .inl .t => (x weierstrassCurveSubmodule.z).1.2
-    | .inl (.hidImpl l) => x (weierstrassCurveSubmodule.hidImpl l) | .inr i => ![(x weierstrassCurveSubmodule.z).2, x weierstrassCurveSubmodule.t] i
+    | .inl .o => x ExtendedLeg.o | .inl .z => (x ExtendedLeg.z).1.1 | .inl .t => (x ExtendedLeg.z).1.2
+    | .inl (.hidImpl l) => x (ExtendedLeg.hidImpl l) | .inr i => ![(x ExtendedLeg.z).2, x ExtendedLeg.t] i
   have hb : b.ex F G = P.ex F h h G * Real.exp ((s - h) * Real.log (Fintype.card K) / G) := by
-    rw [kroneckerMapTraceEnd.mulIdentity_46, expIdentity_40, distEqSub hs]
+    rw [WeightedLabelledTensor.mulIdentity_46, expIdentity_40, distEqSub hs]
   refine hb ▸ (keyProdIteZero (a := (P.symDistinct K).recZMod h s) (b := b) r ?_ (fun x => ?_)
     fun x _ => ?_).sumLeCard F hG
   · rintro ((_ | _ | _ | l) | i) x₁ x₂ hx
     pick_goal 5
-    · fin_cases i <;> [exact congrArg (·.2) (hx weierstrassCurveSubmodule.z rfl); exact hx weierstrassCurveSubmodule.t rfl]
-    exacts [hx weierstrassCurveSubmodule.o rfl, congrArg (·.1.1) (hx weierstrassCurveSubmodule.z rfl), congrArg (·.1.2) (hx weierstrassCurveSubmodule.z rfl),
+    · fin_cases i <;> [exact congrArg (·.2) (hx ExtendedLeg.z rfl); exact hx ExtendedLeg.t rfl]
+    exacts [hx ExtendedLeg.o rfl, congrArg (·.1.1) (hx ExtendedLeg.z rfl), congrArg (·.1.2) (hx ExtendedLeg.z rfl),
       hx _ rfl]
-  · by_cases hx : (x weierstrassCurveSubmodule.z).2 = x weierstrassCurveSubmodule.t <;>
-      simp [b, r, kroneckerMapTraceEnd.mul, kroneckerMapTraceEnd.mvPolynomialIdentity, Fin.forall_fin_two, hx, eq_comm]
-  · simp only [kroneckerMapTraceEnd.supportLeUniv, b, kroneckerMapTraceEnd.mul]; erw [Fintype.sum_sum_type]; simp [kroneckerMapTraceEnd.mvPolynomialIdentity, r, weierstrassCurveSubmodule.sum_eq]
+  · by_cases hx : (x ExtendedLeg.z).2 = x ExtendedLeg.t <;>
+      simp [b, r, WeightedLabelledTensor.mul, WeightedLabelledTensor.mvPolynomialIdentity, Fin.forall_fin_two, hx, eq_comm]
+  · simp only [WeightedLabelledTensor.totalWeight, b, WeightedLabelledTensor.mul]; erw [Fintype.sum_sum_type]; simp [WeightedLabelledTensor.mvPolynomialIdentity, r, ExtendedLeg.sum_eq]
 
 open Classical in
 @[reducible] def submoduleMembership_2 (H : PostCarrier_2) (K : Type) [Fintype K] : subringInProof_5 H K where
@@ -119,11 +119,11 @@ open Classical in
 theorem expLeSubmoduleMembership [Nonempty K] (hG : 0 < G) (hs : 0 ≤ s) :
     Real.exp (s * Real.log (Fintype.card K) / G) ≤ (submoduleMembership_2 H K).ex F h s G := by
   classical
-  have hT : ∀ x : Fin 2 → K, (kroneckerMapTraceEnd.mvPolynomialIdentity K ![(0 : EuclideanPlane), !₂[0, s]]).T x =
+  have hT : ∀ x : Fin 2 → K, (WeightedLabelledTensor.mvPolynomialIdentity K ![(0 : EuclideanPlane), !₂[0, s]]).T x =
       (submoduleMembership_2 H K).T (x 0) () (x 1) H.blank := fun x => by
     rw [iteCongrPropextEq]; by_cases hx : x 0 = x 1 <;> simp [hx]
-  have := (keyProdIteZero (a := kroneckerMapTraceEnd.mvPolynomialIdentity K ![(0 : EuclideanPlane), !₂[0, s]]) (b := (submoduleMembership_2 H K).recZMod h s)
-    (fun (x : Fin 2 → K) => weierstrassCurveSubmodule.recInProof_4 (x 0) () (x 1) H.blank) ?_ hT fun x _ => ?_).sumLeCard F hG
+  have := (keyProdIteZero (a := WeightedLabelledTensor.mvPolynomialIdentity K ![(0 : EuclideanPlane), !₂[0, s]]) (b := (submoduleMembership_2 H K).recZMod h s)
+    (fun (x : Fin 2 → K) => ExtendedLeg.recInProof_4 (x 0) () (x 1) H.blank) ?_ hT fun x _ => ?_).sumLeCard F hG
   · rwa [expIdentity_40, distEqT hs] at this
   · rintro (_ | _ | _ | _) x₁ x₂ hx
     exacts [hx (0 : Fin 2) rfl, rfl, hx (1 : Fin 2) rfl, rfl]
@@ -137,19 +137,19 @@ open Classical in
   w _ := g
 
 theorem evalNeZero_6 (k₀ : K) (g : ℝ) (hG : 0 < G) : (mvPolynomialEqAeval H k₀ g).ex F h s G = Real.exp (g / G) := by
-  let a := (kroneckerMapTraceEnd.mvPolynomialIdentity (V := Empty) Unit Empty.elim).up g
-  have h1 : (kroneckerMapTraceEnd.mvPolynomialIdentity (V := Empty) Unit Empty.elim).T Empty.elim = 1 := by simp [kroneckerMapTraceEnd.mvPolynomialIdentity]
+  let a := (WeightedLabelledTensor.mvPolynomialIdentity (V := Empty) Unit Empty.elim).up g
+  have h1 : (WeightedLabelledTensor.mvPolynomialIdentity (V := Empty) Unit Empty.elim).T Empty.elim = 1 := by simp [WeightedLabelledTensor.mvPolynomialIdentity]
   have ha : a.ex F G = Real.exp (g / G) := by
-    rw [kroneckerMapTraceEnd.expIdentity_8, kroneckerMapTraceEnd.expIdentity_20 F G fun h => by rw [h] at h1; exact zero_ne_one h1, kroneckerMapTraceEnd.zModEqVleft]
+    rw [WeightedLabelledTensor.expIdentity_8, WeightedLabelledTensor.expIdentity_20 F G fun h => by rw [h] at h1; exact zero_ne_one h1, WeightedLabelledTensor.zModEqVleft]
     simp
   have key : a.ZXCondition ((mvPolynomialEqAeval H k₀ g).recZMod h s) ∧ ((mvPolynomialEqAeval H k₀ g).recZMod h s).ZXCondition a := by
-    refine pushInj (fun _ => weierstrassCurveSubmodule.recInProof_4 () () k₀ H.blank) (fun _ _ _ _ => rfl)
-      (fun _ _ _ => funext (·.elim)) (fun x => by simp [a, kroneckerMapTraceEnd.up, kroneckerMapTraceEnd.mvPolynomialIdentity, weierstrassCurveSubmodule.recInProof_4])
+    refine pushInj (fun _ => ExtendedLeg.recInProof_4 () () k₀ H.blank) (fun _ _ _ _ => rfl)
+      (fun _ _ _ => funext (·.elim)) (fun x => by simp [a, WeightedLabelledTensor.up, WeightedLabelledTensor.mvPolynomialIdentity, ExtendedLeg.recInProof_4])
       (fun x hx => ⟨Empty.elim, ?_⟩) fun x _ => ?_
-    · obtain ⟨_, _, k, y, rfl⟩ := weierstrassCurveSubmodule.pointsNeMvPolynomial x
-      have : k = k₀ ∧ y = H.blank := by by_contra hNeInProof; exact hx (by simp [weierstrassCurveSubmodule.recInProof_4, hNeInProof])
+    · obtain ⟨_, _, k, y, rfl⟩ := ExtendedLeg.pointsNeMvPolynomial x
+      have : k = k₀ ∧ y = H.blank := by by_contra hNeInProof; exact hx (by simp [ExtendedLeg.recInProof_4, hNeInProof])
       rw [this.1, this.2]
-    · rw [recZModIdentity]; simp [a, kroneckerMapTraceEnd.supportLeUniv, kroneckerMapTraceEnd.up, kroneckerMapTraceEnd.mvPolynomialIdentity]
+    · rw [recZModIdentity]; simp [a, WeightedLabelledTensor.totalWeight, WeightedLabelledTensor.up, WeightedLabelledTensor.mvPolynomialIdentity]
   exact ha ▸ le_antisymm (key.2.sumLeCard F hG) (key.1.sumLeCard F hG)
 
 theorem recZModLeRflLe (P : subringInProof_5 H K) [Subsingleton P.Z] (h h' s : ℝ) (hG : 0 < G) :

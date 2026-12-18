@@ -270,7 +270,7 @@ theorem hbasisFderivIdentity : ModelConditionCondition_82 := by
   set S := P.slice (Pi.single 0 (C.p x₀ 0)) with hSdef
   let pairIdentity : B × (Fin (l * g) → Y) → ℂ := fun z => ∏ j, h (finProdFinEquiv.symm j).2 (z.2 j)
   let f : B × (Fin (l * g) → Y) → ℂ := fun z => if z ∈ S.Ω then pairIdentity z else 0
-  have rEqZero : P.OpensDifferentiableAtToMulData pairIdentity := by
+  have argumentInProof_438 : P.OpensDifferentiableAtToMulData pairIdentity := by
     intro O σ hσ w hw
     have hO : O ∈ 𝓝 w := hσ.1.mem_nhds hw
     refine DifferentiableAt.differentiableWithinAt ?_
@@ -292,10 +292,10 @@ theorem hbasisFderivIdentity : ModelConditionCondition_82 := by
     · show T.p ((σ v).2 j) 0 = v 0
       rw [(hTsubC _ (h2 j).1).2, (h2 j).2, hPowBound_74]
     · exact h3s
-  have hcont0 : ContinuousOn pairIdentity P.Ω := (hsh _ _ P hP).2.2.2.2.2.1 pairIdentity rEqZero
+  have hcont0 : ContinuousOn pairIdentity P.Ω := (hsh _ _ P hP).2.2.2.2.2.1 pairIdentity argumentInProof_438
   have hfSImpl : S.OpensDifferentiableAtToMulData f := by
     intro O σ hσ
-    refine (((hslImpl _ _ P hP).2 _ logCurveArea).2.2.1 pairIdentity rEqZero O σ hσ).congr fun w hw => ?_
+    refine (((hslImpl _ _ P hP).2 _ logCurveArea).2.2.1 pairIdentity argumentInProof_438 O σ hσ).congr fun w hw => ?_
     have hm : σ w ∈ S.Ω := (hσ.2.2 w hw).1
     simp only [Function.comp_apply, f, if_pos hm]
   have hfm : S.eNNRealLeMetric (fun z => ‖f z‖ₑ ^ 2) < ⊤ := by

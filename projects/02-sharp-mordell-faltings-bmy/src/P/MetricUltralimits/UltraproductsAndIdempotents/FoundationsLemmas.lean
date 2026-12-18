@@ -27,8 +27,8 @@ public import P.Framework.SubmoduleSystems.L2Filtrations.TopComapBoundConstData
 public import P.Framework.SubmoduleSystems.L2Filtrations.IsClosedMembership
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
 public import P.Framework.SubmoduleSystems.L2Filtrations.MixedMoment
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.MvPolynomialIffHyperfilter
-public import P.Framework.SubmoduleSystems.CAT0Geometry.PolynomialMvPolynomial
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.UltralimitL2Filtration
+public import P.Framework.SubmoduleSystems.CAT0Geometry.IsSupportingFiltration
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.Map
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.UnivLeAdd
 public import P.Framework.SubmoduleSystems.CAT0Geometry.L2Point
@@ -48,7 +48,7 @@ public import P.Framework.SubmoduleSystems.FiniteMassSystems.FinrankLeMinpoly
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.FiniteMassSubmoduleSystemLaxHom
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.LipschitzWith
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.SubmoduleSystemSub
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.UltralimitFiltration
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.AppSubMatrixDistribSMulData
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.AppUltrafilter
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ClosedAppSubAppDataTriv

@@ -30,7 +30,7 @@ theorem powIdentity_1174 {K : Type} [Field K] (α A B C E : K) (hα : α ^ 4 = 2
   linear_combination ((A ^ 2 + B ^ 2) * (C ^ 2 + E ^ 2) + α ^ 2 * A * B * C * E)
     * ((C ^ 2 + E ^ 2) * h1 + α * C * E * h2) + (A * B * C * E) ^ 2 * hα
 
-theorem xNeLam (K : Type) [Field K] [CharZero K] (u : Fin 4 → K) (hu : ∀ j, u j ≠ 0) (h : BoxCondition_2 u) :
+theorem xNeLam (K : Type) [Field K] [CharZero K] (u : Fin 4 → K) (hu : ∀ j, u j ≠ 0) (h : IsExceptionalEighthPowers u) :
     ∃ (σ : Equiv.Perm (Fin 4)) (X Y lam : K), X ≠ 0 ∧ Y ≠ 0 ∧ lam ≠ 0 ∧ singleIdentityLeD X Y ∧
       ∀ j, u (σ j) = lam * expInj_2 X Y j := by
   obtain ⟨σ, α, A, B, C, E, hα, tailInProof_5, sumFinsuppEquivProdFinsuppInProof_3, hMaxEqLeMaxRight_3, hPowIdentity_16, h1, h2⟩ := h

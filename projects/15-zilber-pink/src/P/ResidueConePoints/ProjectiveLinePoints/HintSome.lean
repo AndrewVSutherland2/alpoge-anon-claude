@@ -151,9 +151,9 @@ theorem hintInProof_2 (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRep
   have hn : ∀ P ∈ sc.ω.S, sc.n * Real.log P ≤ sc.T := by
     intro P hP
     have naturalInProof_35 : (7 : ℝ) ≤ (P : ℕ) := by exact_mod_cast sc.ω.naturalInProof P hP
-    have differentiableOnEqExp : Real.log P ≤ Real.log sc.Y := Real.log_le_log (by linarith only [naturalInProof_35]) (sc.existsComputableEffectiveCase P hP).2
+    have argumentInProof_397 : Real.log P ≤ Real.log sc.Y := Real.log_le_log (by linarith only [naturalInProof_35]) (sc.existsComputableEffectiveCase P hP).2
     have hn0Impl : (0 : ℝ) ≤ sc.n := Nat.cast_nonneg _
-    exact mulLeT_2 hn0Impl differentiableOnEqExp sc.hLogLeT
+    exact mulLeT_2 hn0Impl argumentInProof_397 sc.hLogLeT
   have hBaseIdentity_4 : 1 < g.β * sc.T := oneLtMul hAddBound_15 hT
   have hK' : g.β * Real.exp (g.K * g.η) < sc.lo := by
     have h1 : g.β * Real.exp (g.K * g.η) ≤ g.β * sc.T := mul_le_mul_of_nonneg_left hexpImpl filterInProof_54.le
@@ -271,7 +271,7 @@ theorem hintInProof_2 (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRep
     (hT := hT) (hn := hn) (hcard := hcard) (hb := hbSImpl) (hMatrixBound_4 := hMatrixBound_4) (hMatrixBound_2 := realInProof_117) (he₁ := he₁)
     (hMatrixLeR := hMatrixLeR) (hsupp := hFinitePlaceIdentity_7) (realInProof_4 := hHint) (hint := hint') (hk := hk3) (hMatrixBound := hMatrixBound_10)
     (hlo := hAddBound_15.trans hLoBound_3) (hlh := hLoLeHi_2) (hhi := hhi) (hV := locInProof_65) (submoduleZMod_7 := submoduleZMod_7) (hτ := inlInProof_57)
-    (hLe_10 := hLe_10) (hCardBound_5 := hCardBound_5) (hc := hc) (differentiableOnEqExp := logInProof_162) (hInjectiveGt := hInjectiveGt) (hg := hCastSuccIdentity) (hR := hR)
+    (hLe_10 := hLe_10) (hCardBound_5 := hCardBound_5) (hc := hc) (argumentInProof_397 := logInProof_162) (hInjectiveGt := hInjectiveGt) (hg := hCastSuccIdentity) (hR := hR)
     (hfin := hfin) (hD := hD) (hlab := hlab) (hε := hε) (hΛ := hENNRealGt.2.1) (X := X) (T₀ := T₀) (T₁ := T₁)
     (hNormLeT := hNormLeT) (hN := hN) (cardInProof_129 := cardInProof_129) (cardInProof_131 := cardInProof_131) (hEqInProof_39 := rfl) (locInl := locInl) (hV₁ := hV₁) (P := q₀)
     (ul := ul) (hul := fun v => (hul v).1) (logInProof_173 := logInProof_172) (hNeInProof_13 := hNeInProof_13) (hv' := hv') (hInrGt_2 := hInrGt_2)

@@ -97,7 +97,7 @@ theorem projectiveVarietiesSmooth_2 : OrderCondition_6 := by
     rw [projectiveVarietiesSmooth_2.differentialEqAevalAeval]
     simp [hMdefImpl, mul_comm]
   have hMatrixGt : adjugateEqPerm D Y = M.det := rfl
-  have hValueNeZero : π ≠ 0 := hπ.1
+  have argumentInProof_428 : π ≠ 0 := hπ.1
   have hOMembership : π ∈ O := (O.valuation_le_one_iff _).1 hπ.valuationLtOne_8.le
   have hDetEqUnivMembership : M.det ∈ O := projectiveVarietiesSmooth_2.univMembership O M hM
   rcases Nat.eq_zero_or_pos e with rfl | hEPos
@@ -107,11 +107,11 @@ theorem projectiveVarietiesSmooth_2 : OrderCondition_6 := by
       fun _ => (O.valuation_le_one_iff _).2 hDetEqUnivMembership⟩
   obtain ⟨k, rfl⟩ : ∃ k, e = k + 1 := ⟨e - 1, by omega⟩
   set ε := (u : K) / π ^ (k + 1) with univErase_21
-  have hValuationLtOne_4 : π ^ (k + 1) ≠ 0 := pow_ne_zero _ hValueNeZero
+  have hValuationLtOne_4 : π ^ (k + 1) ≠ 0 := pow_ne_zero _ argumentInProof_428
   have hMulDivCancelIdentity_2 : (u : K) = π ^ (k + 1) * ε := by rw [univErase_21, mul_div_cancel₀ _ hValuationLtOne_4]
   have hValuationLeOneIffIdentity_2 : ε ∈ O := by
     rw [← O.valuation_le_one_iff, univErase_21, map_div₀, he, map_pow, div_self]
-    exact pow_ne_zero _ ((Valuation.ne_zero_iff _).2 hValueNeZero)
+    exact pow_ne_zero _ ((Valuation.ne_zero_iff _).2 argumentInProof_428)
   have hValuationEqOne : ∀ a, D a ((u : K) * g) = π ^ k * (π * ε * D a g +
       g * (π * D a ε + ε * ((k : K) + 1) * D a π)) := fun a => by
     rw [Derivation.leibniz, hMulDivCancelIdentity_2, Derivation.leibniz, Derivation.leibniz_pow]

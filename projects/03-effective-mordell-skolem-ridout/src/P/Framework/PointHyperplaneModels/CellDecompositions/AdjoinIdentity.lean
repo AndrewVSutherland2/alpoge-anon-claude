@@ -117,31 +117,31 @@ theorem eqOrNeInr (i : ℕ) : X.IsBalancedAt 0 (X.h i) := by
   rcases eq_or_ne i 0 with rfl | hi
   · exact .inr ⟨1, (_root_.one_smul _ _).symm⟩
   · exact .inl (by simp [hi])
-theorem topBox_3 (i : ℕ) : IdealIndRenameBindData (X.f 0) (X.h 0) (X.f i) := (X.antipodal.sEqStep _).1 (eqOrNeInr_2 X i)
-theorem topBox_4 (i : ℕ) : IdealIndRenameBindData (X.f 0) (X.h 0) (X.h i) := (X.antipodal.sEqStep _).1 (eqOrNeInr X i)
-theorem topBox_2 : X.IsBalancedAt 0 X.V := (X.antipodal.sEqStep _).2 (IdealIndRenameBindData.box X.antipodal (topBox_3 X 0) (topBox_3 X 1))
-theorem topBox : X.IsBalancedAt 0 X.V' := (X.antipodal.sEqStep _).2 (IdealIndRenameBindData.box X.antipodal (topBox_4 X 0) (topBox_4 X 1))
+theorem topBox_3 (i : ℕ) : ConePairingsCancelAt (X.f 0) (X.h 0) (X.f i) := (X.antipodal.sEqStep _).1 (eqOrNeInr_2 X i)
+theorem topBox_4 (i : ℕ) : ConePairingsCancelAt (X.f 0) (X.h 0) (X.h i) := (X.antipodal.sEqStep _).1 (eqOrNeInr X i)
+theorem topBox_2 : X.IsBalancedAt 0 X.V := (X.antipodal.sEqStep _).2 (ConePairingsCancelAt.box X.antipodal (topBox_3 X 0) (topBox_3 X 1))
+theorem topBox : X.IsBalancedAt 0 X.V' := (X.antipodal.sEqStep _).2 (ConePairingsCancelAt.box X.antipodal (topBox_4 X 0) (topBox_4 X 1))
 theorem zModOnePoint_3 (s) : L2Filtration.PairingsCancelOnSteps X.V X.V' (X.F (pointVector s)) := (X.topConstSmul.setoidInProof_5 s).2.1
-theorem zModOnePoint_4 : IdealIndRenameBindData X.V X.V' (X.f 0) := by
+theorem zModOnePoint_4 : ConePairingsCancelAt X.V X.V' (X.f 0) := by
   have := zModOnePoint_3 X (0 : ZMod p)
   rw [zModIdentity_16] at this
   exact (X.zeroNeOneSub.sEqStep _).1 this
-theorem onePointInfty_8 : IdealIndRenameBindData X.V X.V' (X.h 0) := (X.zeroNeOneSub.sEqStep _).1 (X.topConstSmul.setoidInProof_5 OnePoint.infty).2.2
+theorem onePointInfty_8 : ConePairingsCancelAt X.V X.V' (X.h 0) := (X.zeroNeOneSub.sEqStep _).1 (X.topConstSmul.setoidInProof_5 OnePoint.infty).2.2
 theorem topTopBoxEq : X.f 1 = X.h 0 ⊞₂ X.V := by
-  rw [boxMidIdentityEq, V, boxMidIdentityEq (X.f 0), IdealIndRenameBindData.equivEqZero X.antipodal (topBox_3 X 1)]
+  rw [boxMidIdentityEq, V, boxMidIdentityEq (X.f 0), ConePairingsCancelAt.equivEqZero X.antipodal (topBox_3 X 1)]
 theorem topTopBoxEq_2 : X.h 1 = X.f 0 ⊞₂ X.V' := by
-  rw [boxMidIdentityEq, V', boxMidIdentityEq (X.h 0), IdealIndRenameBindData.equivEqZero ((boxMidIdentityEq _ _).trans X.antipodal) (topBox_4 X 1).symm]
+  rw [boxMidIdentityEq, V', boxMidIdentityEq (X.h 0), ConePairingsCancelAt.equivEqZero ((boxMidIdentityEq _ _).trans X.antipodal) (topBox_4 X 1).symm]
 theorem matrixEqZero_111 (s) : conePairing X.V (X.pointFiltration s) = 0 := by
-  have par (s) : IdealIndRenameBindData X.V X.V' (X.pointFiltration s) := (X.zeroNeOneSub.sEqStep _).1 (X.topConstSmul.setoidInProof_5 s).1
+  have par (s) : ConePairingsCancelAt X.V X.V' (X.pointFiltration s) := (X.zeroNeOneSub.sEqStep _).1 (X.topConstSmul.setoidInProof_5 s).1
   have pair {s t} (h : s ≠ t) : conePairing X.V (X.pointFiltration s) + conePairing X.V (X.pointFiltration t) = 0 := by
-    rw [← IdealIndRenameBindData.matrixIdentity_15 X.zeroNeOneSub (par s) (par t), show X.pointFiltration s ⊞₂ X.pointFiltration t = 0 from X.setoidInProof_4 h, matrixEqZero]
+    rw [← ConePairingsCancelAt.matrixIdentity_15 X.zeroNeOneSub (par s) (par t), show X.pointFiltration s ⊞₂ X.pointFiltration t = 0 from X.setoidInProof_4 h, matrixEqZero]
   obtain ⟨t, u, h₁, h₂, h₃⟩ := sDistinct_6 s
   linarith [pair h₁, pair h₂, pair h₃]
 theorem matrixEqPow_10 (s) : conePairing (X.F (pointVector s)) X.V = radius (X.f 0) ^ 2 := by
-  have par : IdealIndRenameBindData X.V X.V' (X.pointFiltration s) := (X.zeroNeOneSub.sEqStep _).1 (X.topConstSmul.setoidInProof_5 s).1
+  have par : ConePairingsCancelAt X.V X.V' (X.pointFiltration s) := (X.zeroNeOneSub.sEqStep _).1 (X.topConstSmul.setoidInProof_5 s).1
   have hPowIdentity_455 : radius X.V ^ 2 = 2 * radius (X.f 0) ^ 2 := by
     rw [V, powEqMatrix, X.conePairing_F_F_eq_zero, X.powIdentity_12 (valueNeZero_3 1)]; ring
-  rw [← (X.setoidIdentity_2 s).1, matrixIdentity, IdealIndRenameBindData.matrixIdentity_15 X.zeroNeOneSub par ((matrixIdentitySmul X.zeroNeOneSub).smul _), matrixEqZero_111,
+  rw [← (X.setoidIdentity_2 s).1, matrixIdentity, ConePairingsCancelAt.matrixIdentity_15 X.zeroNeOneSub par ((matrixIdentitySmul X.zeroNeOneSub).smul _), matrixEqZero_111,
     matrixIdentity_2, matrixEqPow, hPowIdentity_455]
   push_cast; ring
 theorem matrixEqZero_61 (s) : conePairing (X.F (pointVector s)) (X.f 2) = 0 := by

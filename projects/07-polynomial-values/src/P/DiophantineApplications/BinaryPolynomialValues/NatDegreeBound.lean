@@ -47,11 +47,11 @@ theorem natDegreeBound_17 {Φ : K[X][X]} {c : K[X]} {i : ℕ}
   have boundedDegree_140 : Polynomial.Bivariate.swap D = -D := by
     rw [hD, map_sub, Polynomial.Bivariate.swap_C, Polynomial.Bivariate.swap_map_C, neg_sub]
   have mvPowerSeriesConstantCoeff_4 : Φ ≠ 0 := by rintro rfl; exact hD0 (by simpa using hχ)
-  have hValueEqZero_20 : χ ≠ 0 := by rintro rfl; exact hD0 (by simpa using hχ)
+  have argumentInProof_422 : χ ≠ 0 := by rintro rfl; exact hD0 (by simpa using hχ)
   have hPolynomialDistinct_18 : Polynomial.Bivariate.swap Φ ≠ 0 := by
     simpa using (Polynomial.Bivariate.swap (R := K)).injective.ne mvPowerSeriesConstantCoeff_4
   have zero_ne_oneInProof : Polynomial.Bivariate.swap χ ≠ 0 := by
-    simpa using (Polynomial.Bivariate.swap (R := K)).injective.ne hValueEqZero_20
+    simpa using (Polynomial.Bivariate.swap (R := K)).injective.ne argumentInProof_422
   have hNatDegreeEqBy_25 : c.natDegree ≤ (Polynomial.Bivariate.swap Φ).natDegree := by
     apply Polynomial.le_natDegree_of_ne_zero
     intro h

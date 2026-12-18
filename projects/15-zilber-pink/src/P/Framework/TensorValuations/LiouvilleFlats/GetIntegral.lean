@@ -16,7 +16,7 @@ def flatInProof_8 : Set Flat := {G | G.MemUnivCondition ∧ G.IsPositivelyHomoge
 theorem integralBound_3 (F : Flat) (hF : F ∈ flatInProof_8) (L : List (LabelledTensor EuclideanPlane)) (δ κ : ℝ)
     (hL : ∀ l ∈ L, ∀ v, ‖l.y v‖ ≤ 1)
     (hδ : 0 < δ) (hκ : 0 < κ) :
-    ∃ (Λ : Type) (_ : Fintype Λ) (_ : DecidableEq Λ) (pos : Λ → EuclideanPlane) (e : weierstrassCurveSubmodule → Λ) (π : EuclideanPlane → Λ)
+    ∃ (Λ : Type) (_ : Fintype Λ) (_ : DecidableEq Λ) (pos : Λ → EuclideanPlane) (e : CellLeg → Λ) (π : EuclideanPlane → Λ)
       (ϱ : ℕ) (B : ℝ),
       (∀ l, pos (e l) = euclideanSpaceSingle l) ∧ (∀ p, ‖p‖ ≤ 1 → dist p (pos (π p)) ≤ κ) ∧
       0 < ϱ ∧

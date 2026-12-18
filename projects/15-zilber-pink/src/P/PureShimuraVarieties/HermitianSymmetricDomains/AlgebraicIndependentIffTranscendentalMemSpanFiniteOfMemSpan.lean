@@ -365,7 +365,7 @@ theorem idealEqLog (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondit
         mvPolynomialEqSum).trans (det_eq_zero_of_column_eq_zero p.succ fun l => by simp)))⟩
     obtain ⟨G, -, e⟩ := finrankIdentity c hc ce mvPolynomialEqSum
     have e1 : D.pm D.y₀ = 0 := e.symm.trans (Matrix.ext fun i j => by simp [mul_apply])
-    have e2 : (D.natDegreeNeEval_2 D.y₀)ᵀ * isKillingDistinct D.L ℂ * 1 = 0 := mvPolynomialIdentity_4 fun u v => by
+    have e2 : (D.natDegreeNeEval_2 D.y₀)ᵀ * killingMatrix D.L ℂ * 1 = 0 := mvPolynomialIdentity_4 fun u v => by
       rw [← MonodromyFramework.ExistsGtDetOneAddMulCommTheory.mulIdentity_136, ← MonodromyFramework.ExistsGtDetOneAddMulCommTheory.mapSmulMapSubEq, e1]; simp
     rw [mul_one, ((isUnit_iff_isUnit_det _).2 (isUnitDet_3 (D := D))).mul_left_eq_zero, transpose_eq_zero] at e2
     simp [Dt.castGt, e2]

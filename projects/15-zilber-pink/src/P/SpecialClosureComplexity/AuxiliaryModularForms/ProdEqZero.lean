@@ -54,8 +54,8 @@ theorem rNeDistBound (on : SymplecticEmbeddingZilberPink.ForAllDataFrameConditio
       rw [(Submodule.mem_bot ℚ).1 (z.le u), map_zero]
       exact zero_mem _
   obtain ⟨ψ, i⟩ := mulEqOne_8 inj ℚ_[l]
-  have e : evalFderiv ι ℚ_[l] *ᵥ ((isKillingDistinct D₂.L ℚ_[l])⁻¹ * ψᵀ * isKillingDistinct D.L ℚ_[l]) *ᵥ a = a := by
-    rw [mulVec_mulVec, evalFderiv, Matrix.mul_assoc _ ψᵀ, Matrix.mul_assoc, ← Matrix.mul_assoc (isKillingDistinct D₂.L _), mul_nonsing_inv _ (detNeZero D₂.mem).isUnit,
+  have e : evalFderiv ι ℚ_[l] *ᵥ ((killingMatrix D₂.L ℚ_[l])⁻¹ * ψᵀ * killingMatrix D.L ℚ_[l]) *ᵥ a = a := by
+    rw [mulVec_mulVec, evalFderiv, Matrix.mul_assoc _ ψᵀ, Matrix.mul_assoc, ← Matrix.mul_assoc (killingMatrix D₂.L _), mul_nonsing_inv _ (detNeZero D₂.mem).isUnit,
       Matrix.one_mul, Matrix.mul_assoc, ← Matrix.mul_assoc _ ψᵀ, ← transpose_mul, i, transpose_one, Matrix.one_mul,
       nonsing_inv_mul _ (detNeZero D.mem).isUnit, one_mulVec]
   rw [← e, ← mulVecLin_apply, ← Submodule.mem_comap]

@@ -133,9 +133,9 @@ theorem isOpenNormPosIff : ArithmeticOrderCondition_9 := by
   have hsq : ∀ t ∈ O, arithmeticOrder_5 f t = ‖Φ t‖ ^ 2 := fun t ht => (hΦ t ht).2.symm
   have coeffInProof_58 : ContDiffOn ℝ 2 Φ O := (hNatDegreeLeG.contDiffOn hO).restrict_scalars ℝ
   have hFc : ContDiffOn ℝ 2 (fun w => ‖Φ w‖ ^ 2) O := (contDiff_norm_sq ℝ).comp_contDiffOn coeffInProof_58
-  have differentiableOnEqExp : ContDiffOn ℝ 2 (fun t => Real.log (arithmeticOrder_5 f t)) O :=
+  have argumentInProof_397 : ContDiffOn ℝ 2 (fun t => Real.log (arithmeticOrder_5 f t)) O :=
     (hFc.log hpos).congr fun t ht => by simp only [hsq t ht]
-  refine ⟨differentiableOnEqExp, arithmeticOrder_11 Φ, ?_, fun t ht => ⟨fun i => ?_, ?_, fun A => ?_⟩⟩
+  refine ⟨argumentInProof_397, arithmeticOrder_11 Φ, ?_, fun t ht => ⟨fun i => ?_, ?_, fun A => ?_⟩⟩
   · exact (hFc.inv hpos).smul ((linearMapMkContinuous_2.contDiff.comp_contDiffOn coeffInProof_58).clm_apply coeffInProof_58)
   · rw [normIdentity_96, arithmeticOrder, hsq t ht, (hΦ t ht).1 i, div_eq_mul_inv]
   · have hs := lp.hasSum_norm (p := 2) (by norm_num) (Φ t)

@@ -295,7 +295,7 @@ private theorem powBoundInProof_761 (A n s₀ K W : ℕ) (hn : n ≤ A) (hA : A 
         _ = X ^ 6 := by ring
     exact le_trans step (le_trans aevalEqEvalEval hfin)
 
-private theorem powBoundInProof_230 {G : ℕ → ℕ} (hG : ValuationCondition G) (i b : ℕ) : G^[i] b ≤ G^[i + 1] b := by
+private theorem powBoundInProof_230 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (i b : ℕ) : G^[i] b ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   refine le_trans ?_ (hG.2 _)
   set Y := G^[i] b
@@ -303,7 +303,7 @@ private theorem powBoundInProof_230 {G : ℕ → ℕ} (hG : ValuationCondition G
     _ = (Y + 2) ^ 1 := (pow_one _).symm
     _ ≤ (Y + 2) ^ (Y + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private theorem powBoundInProof_604 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_604 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   induction j with
   | zero => rw [Nat.le_zero.mp h]
@@ -312,11 +312,11 @@ private theorem powBoundInProof_604 {G : ℕ → ℕ} (hG : ValuationCondition G
     · exact (ih (by omega)).trans (powBoundInProof_230 hG j b)
     · rw [le_antisymm h h']
 
-private theorem xLePow_26 {G : ℕ → ℕ} (hG : ValuationCondition G) {x i j b : ℕ} (hx : x ≤ G^[i] b) (h : i ≤ j) :
+private theorem xLePow_26 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x i j b : ℕ} (hx : x ≤ G^[i] b) (h : i ≤ j) :
     x ≤ G^[j] b :=
   hx.trans (powBoundInProof_604 hG h b)
 
-private theorem powLeMax_16 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y i j b : ℕ} (hx : x ≤ G^[i] b)
+private theorem powLeMax_16 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x y i j b : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[j] b) : x ^ y ≤ G^[max i j + 1] b := by
   rw [Function.iterate_succ_apply']
   refine le_trans ?_ (hG.2 _)
@@ -326,7 +326,7 @@ private theorem powLeMax_16 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y i
   calc x ^ y ≤ (Y + 2) ^ y := Nat.pow_le_pow_left (by omega) _
     _ ≤ (Y + 2) ^ (Y + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private theorem mulLeMax_8 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y i j b : ℕ} (hx : x ≤ G^[i] b)
+private theorem mulLeMax_8 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x y i j b : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[j] b) : x * y ≤ G^[max i j + 1] b := by
   rw [Function.iterate_succ_apply']
   refine le_trans ?_ (hG.2 _)
@@ -337,7 +337,7 @@ private theorem mulLeMax_8 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y i 
     _ = (Y + 2) ^ 2 := by ring
     _ ≤ (Y + 2) ^ (Y + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private theorem addLeMax_17 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y i j b : ℕ} (hx : x ≤ G^[i] b)
+private theorem addLeMax_17 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x y i j b : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[j] b) : x + y ≤ G^[max i j + 1] b := by
   rw [Function.iterate_succ_apply']
   refine le_trans ?_ (hG.2 _)
@@ -348,7 +348,7 @@ private theorem addLeMax_17 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y i
     _ = (Y + 2) ^ 2 := by ring
     _ ≤ (Y + 2) ^ (Y + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private theorem cLePow_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {c : ℕ} (hc : c ≤ 46656) (b : ℕ) :
+private theorem cLePow_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {c : ℕ} (hc : c ≤ 46656) (b : ℕ) :
     c ≤ G^[2] b := by
   have h1 : 4 ≤ G^[1] b := by
     rw [Function.iterate_one]
@@ -367,7 +367,7 @@ end antidiagonalInProof_2
 section PairFilterLogUpdateCommData
 variable {F : Type} [Field F] [NumberField F]
 
-theorem evalLePow_6 {G : ℕ → ℕ} (hG : ValuationCondition G) (m : ℕ)
+theorem evalLePow_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (m : ℕ)
     (T : Fin (m + 1) → Fin (m + 1) → Fin (m + 1) → F[X]) (g : ℕ) (H : ℝ) (c : F)
     (w : Fin (m + 1) → F) (hm : m + 1 ≤ g) (hd : ∀ l l' a, (T l l' a).natDegree ≤ 2 * g)
     (hT : ∀ l l' a j, ht ((T l l' a).coeff j) ≤ H) (hc : ht c ≤ H) (hw : ∀ a, ht (w a) ≤ H)

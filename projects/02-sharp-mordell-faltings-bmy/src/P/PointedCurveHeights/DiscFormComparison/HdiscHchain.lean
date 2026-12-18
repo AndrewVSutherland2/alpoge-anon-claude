@@ -11,7 +11,7 @@ open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 theorem hdiscHchain : ArithmeticCondition_423 := by
   intro hdiscInProof_3 kInProof_3 F E _ _ _ _ g m A v w ι μ η hg hm hOrderDistinct hvImpl hdisc hplImpl hint
   obtain ⟨Ψ, J, y, z, hGenusHcoverAdm, hchain, hvalImpl, pairInProof_27⟩ := hdiscInProof_3 F E g A w.1 ι μ hg hOrderDistinct hdisc
-  obtain ⟨B, O, hB, hBSubsetO, hnorm, hderImpl, differentiableOnEqExp⟩ := kInProof_3 E w
+  obtain ⟨B, O, hB, hBSubsetO, hnorm, hderImpl, argumentInProof_397⟩ := kInProof_3 E w
   obtain ⟨-, -, -, -, hyWImpl, hzWImpl, hint'⟩ := pairInProof_27
   have hyBImpl : y ∈ B := (hB y).2 ⟨1, hyWImpl⟩
   have hBBound_8 : z ∈ B := (hB z).2 ⟨1, hzWImpl⟩
@@ -67,7 +67,7 @@ theorem hdiscHchain : ArithmeticCondition_423 := by
     exact hsub hf
   set q := LaurentSeries.derivative F u / u with hq
   have hPolynomialIdentity_4 : Ψ q * J ∈ O := by
-    have h := differentiableOnEqExp (Ψ u) (hSubfieldEqBy_2 u hu)
+    have h := argumentInProof_397 (Ψ u) (hSubfieldEqBy_2 u hu)
     rw [hchain] at h
     convert h using 1
     rw [hq, map_div₀]

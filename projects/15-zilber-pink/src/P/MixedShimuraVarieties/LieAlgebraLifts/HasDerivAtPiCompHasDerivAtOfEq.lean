@@ -13,7 +13,7 @@ theorem prodLeNorm {D Φ Ξ} (h : LieMinpolyIdentityIsOpenData 𝔩 T D Φ Ξ) :
 include f b in
 theorem imm {D Φ Ξ} (h : LieMinpolyIdentityIsOpenData 𝔩 T D Φ Ξ) : ∀ w ∈ D, ∀ c, co M (Φ w) c ≠ 0 →
     Function.Injective (fderiv ℂ (fun w => totalDegreeEqAeval (co M) c (Φ w)) w) := fun w z c h0 => by
-  have mem : ∀ w ∈ D, Φ w ∈ detEqUniv g r := fun w u => (h.op.2.2.2.2.le ⟨w, u, rfl⟩).1
+  have mem : ∀ w ∈ D, Φ w ∈ upperLeftSiegelDomain g r := fun w u => (h.op.2.2.2.2.le ⟨w, u, rfl⟩).1
   have analyticAtGtPolynomial := prodLeNorm (M := M) f h w z
   refine (injective_iff_map_eq_zero _).2 fun y hy => (injective_iff_map_eq_zero _).1 (h.tan w z).1 y ?_
   have L : HasDerivAt (fun t : ℂ => w + t • y) y 0 := by simpa using ((hasDerivAt_id (0 : ℂ)).smul_const y).const_add w
@@ -41,8 +41,8 @@ theorem imm {D Φ Ξ} (h : LieMinpolyIdentityIsOpenData 𝔩 T D Φ Ξ) : ∀ w 
     simp only [Function.comp, ← e0, totalDegreeEqAeval, Pi.zero_apply]
     ring
 include G l b in
-theorem existsValuationSubringAlgebraMap (n : SubSubmoduleCondition 𝔩 T) (submoduleInProof_37 : ∀ {K}, K ⊆ detEqUniv g r → IsCompact K → {Z | (∃ γ, baseVarInProof γ ∧ Z = arithmeticActionImpl γ.1 '' submoduleSubmodule 𝔩 T) ∧ (Z ∩ K).Nonempty}.Finite)
-    {x c} (m : x ∈ detEqUniv g r) (h0 : co M x c ≠ 0) : ∃ K ⊆ detEqUniv g r ∩ fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔩 T), IsCompact K ∧
+theorem existsValuationSubringAlgebraMap (n : SubSubmoduleCondition 𝔩 T) (submoduleInProof_37 : ∀ {K}, K ⊆ upperLeftSiegelDomain g r → IsCompact K → {Z | (∃ γ, baseVarInProof γ ∧ Z = arithmeticActionImpl γ.1 '' submoduleSubmodule 𝔩 T) ∧ (Z ∩ K).Nonempty}.Finite)
+    {x c} (m : x ∈ upperLeftSiegelDomain g r) (h0 : co M x c ≠ 0) : ∃ K ⊆ upperLeftSiegelDomain g r ∩ fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔩 T), IsCompact K ∧
     ∀ᶠ u in 𝓝 (totalDegreeEqAeval (co M) c x), ∀ z ∈ submoduleSubmodule 𝔩 T, co M z c ≠ 0 → totalDegreeEqAeval (co M) c z = u → ∃ p ∈ K, IdealIndRenameBindData (co M p) (co M z) := by
   obtain ⟨⟨U, hU, xU⟩, sigInProof⟩ := b.off x m
   choose cc hc using sigInProof
@@ -69,7 +69,7 @@ theorem ringHomBound {A κ : Type} (θ : A → κ → ℂ) (x : κ → ℂ) {P :
     funext fun y => RingHom.congr_fun (g := (eval (θ y)).comp (aeval fun k : κ × κ => X k.1 * C (x k.2) : _ →ₐ[ℂ] _).toRingHom)
       (ringHom_ext (by simp) (by simp)) P⟩
 include l f in
-theorem evalEqFderiv (g : ℕ) : PrimesPminLogPminData fun M => ∀ r (𝔩 : Lie (g + r)) T, SubSubmoduleCondition 𝔩 T → ∃ s, ∀ z ∈ detEqUniv g r,
+theorem evalEqFderiv (g : ℕ) : PrimesPminLogPminData fun M => ∀ r (𝔩 : Lie (g + r)) T, SubSubmoduleCondition 𝔩 T → ∃ s, ∀ z ∈ upperLeftSiegelDomain g r,
     (∀ f ∈ isHomogeneousIdentity (co M), (∀ y ∈ submoduleSubmodule 𝔩 T, f y = 0) → f z = 0) → ∃ δ : submoduleAddSubmonoid (g + r), (SubSubmoduleCondition 𝔩 (arithmeticActionImpl δ.1 s) ∧ minpolyIdentity 𝔩 (arithmeticActionImpl δ.1 s) = minpolyIdentity 𝔩 T) ∧
       ∃ γ ∈ subgroupInProof_5 g r M, arithmeticActionImpl γ.1 z ∈ submoduleSubmodule 𝔩 (arithmeticActionImpl δ.1 s) := PrimesPminLogPminData.mono (f.conjInProof_33 g) fun M _ pr r 𝔩 T n => by
   obtain ⟨𝔭, p, q⟩ := (l.extInProof_3 g r).2.1

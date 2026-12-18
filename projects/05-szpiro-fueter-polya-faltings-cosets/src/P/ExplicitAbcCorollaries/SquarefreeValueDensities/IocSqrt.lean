@@ -15,7 +15,7 @@ private theorem powDivisibility_108 {e d k : ℕ} (hk : 2 ≤ k) (he : e ∣ d) 
 private theorem iocMembership_4 (hD : PrimeFactorsCondition) (f : ℤ[X]) {k Y X m d : ℕ} (hk : 2 ≤ k) (hY : 1 ≤ Y)
     (realInProof_58 : m ≤ X) (hf : f.eval ((m : ℕ) : ℤ) ≠ 0) (differentiableOnBall_3 : Y < d) (hd : Squarefree d)
     (hdvd : (d : ℤ) ^ k ∣ f.eval ((m : ℕ) : ℤ)) :
-    EvalPrimeCondition f m ∨ ∃ e ∈ Finset.Ioc Y (Y * Nat.sqrt X), Squarefree e ∧ (e : ℤ) ^ 2 ∣ f.eval ((m : ℕ) : ℤ) := by
+    HasLargePrimeSquareDivisor f m ∨ ∃ e ∈ Finset.Ioc Y (Y * Nat.sqrt X), Squarefree e ∧ (e : ℤ) ^ 2 ∣ f.eval ((m : ℕ) : ℤ) := by
   by_cases hbig : ∃ p ∈ d.primeFactors, Nat.sqrt X < p
   · obtain ⟨p, hp, hpX⟩ := hbig
     refine Or.inl ⟨hf, p, Nat.prime_of_mem_primeFactors hp, ?_, ?_⟩
@@ -34,7 +34,7 @@ theorem iocSqrt (hD : PrimeFactorsCondition) : IccEvalCondition := by
   set T := (Finset.Ioc Y (Y * Nat.sqrt X)).filter Squarefree with hT
   have hsub : {m ∈ Finset.Icc 1 X | f.eval ((m : ℕ) : ℤ) ≠ 0 ∧
         ∃ d : ℕ, Y < d ∧ Squarefree d ∧ (d : ℤ) ^ k ∣ f.eval ((m : ℕ) : ℤ)} ⊆
-      {m ∈ Finset.Icc 1 X | EvalPrimeCondition f m} ∪
+      {m ∈ Finset.Icc 1 X | HasLargePrimeSquareDivisor f m} ∪
         T.biUnion fun e => {m ∈ Finset.Icc 1 X | ((e ^ 2 : ℕ) : ℤ) ∣ f.eval ((m : ℕ) : ℤ)} := by
     intro m hm
     obtain ⟨hmI, hf, d, differentiableOnBall_3, hd, hdvd⟩ := Finset.mem_filter.mp hm

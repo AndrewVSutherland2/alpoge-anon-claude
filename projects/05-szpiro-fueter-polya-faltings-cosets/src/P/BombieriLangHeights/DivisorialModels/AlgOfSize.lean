@@ -80,7 +80,7 @@ theorem algOfSize_17 : LiftLiftConditionCondition_2 := by
   have hn : P.n ≤ g := PlaceLogJacobianBound.gBound_2 hP
   let E : FieldCharZeroCharZeroQuotData := { K := P.K, τ := Fin P.n, y := P.x ∘ T, indep := hP.2.1 }
   set g₂ := G^[6] g
-  have hupImpl : ∀ i, i ≤ 6 → G^[i] g ≤ g₂ := fun i hi => hG.powLeSize hi le_rfl
+  have hupImpl : ∀ i, i ≤ 6 → G^[i] g ≤ g₂ := fun i hi => hG.iterate_mono hi le_rfl
   have heightLeFinrank : ∀ i, i ≤ 6 → ∀ x, AlgOfSize (G^[i] g) (P.x ∘ T) x → AlgOfSize g₂ E.y x :=
     fun i hi x hx => algOfSize (hupImpl i hi) hx
   have hHmonoIdentity_4 : G g₂ ≤ G' g := liftInProof_39.le (i := 7) (Function.iterate_succ_apply' G 6 g).ge (by norm_num)
@@ -92,7 +92,7 @@ theorem algOfSize_17 : LiftLiftConditionCondition_2 := by
     have hw' : ∀ l, AlgOfSize (G^[3] g) E.y (![b, P.matrixDet u] l) := by
       intro l
       fin_cases l
-      · exact algOfSize (hG.bLePow 3 g) hb
+      · exact algOfSize (hG.le_iterate 3 g) hb
       · exact hJImpl
     have hmonImpl : (X 0 * X 1 ^ e : MvPolynomial (Fin 2) ℤ) =
         monomial (Finsupp.single 0 1 + Finsupp.single 1 e) 1 := by
@@ -105,7 +105,7 @@ theorem algOfSize_17 : LiftLiftConditionCondition_2 := by
       boundedDegree_33 0 (by rw [← C_1, C_apply]) (by simp), by simp, hq⟩
     refine (totalDegree_mul _ _).trans ?_
     rw [totalDegree_X, totalDegree_X_pow]
-    have := hG.addLeMax 3 g
+    have := hG.add_le_iterate 3 g
     omega
   obtain ⟨O, hCard_14, hO⟩ := depInProof_133 E g₂ F z w (show Fintype.card (Fin P.n) ≤ g₂ by simpa using hn.trans (hupImpl 0 (by norm_num)))
     (fun f hf => hz f (algOfSize hHmonoIdentity_4 hf)) (boundEqOne_2 _ hHmonoIdentity_4 hw)
@@ -129,15 +129,15 @@ theorem algOfSize_17 : LiftLiftConditionCondition_2 := by
     rwa [algebraMapInProof_2 z hMem_21 (z.A.pow_mem hJA e), valuationEqUnder z hJA, map_mul, map_pow] at h1
   ·
     have hJ' : AlgOfSize (G^[4] g) (P.x ∘ T) (P.matrixDet u') :=
-      (PlaceLogJacobianBound.algOfSizeMatrixDet hG hL (boundedDegree_9 (hG.bLePow 1 g) hP) hT
-        (algOfSize (hG.bLePow 1 g) hb) hu'.1).1
+      (PlaceLogJacobianBound.algOfSizeMatrixDet hG hL (boundedDegree_9 (hG.le_iterate 1 g) hP) hT
+        (algOfSize (hG.le_iterate 1 g) hb) hu'.1).1
     have hTripleAtLengthIdentity : P.matrixDet u' ≠ 0 := hu'.2
     set q := P.matrixDet u / P.matrixDet u' with hq
     have hAlgOfSizeEqBy_18 : AlgOfSize (G^[6] g) (P.x ∘ T) q := by
       have hinv : AlgOfSize (G^[5] g) E.y (P.matrixDet u')⁻¹ := by
         rw [Function.iterate_succ_apply']
         exact (hL.1 E (G^[4] g) _ _ hJ' hJ').2.2.2.1
-      have isCMCondition_4 : AlgOfSize (G^[5] g) E.y (P.matrixDet u) := algOfSize (hG.powLeSize (by norm_num) le_rfl) hJImpl
+      have isCMCondition_4 : AlgOfSize (G^[5] g) E.y (P.matrixDet u) := algOfSize (hG.iterate_mono (by norm_num) le_rfl) hJImpl
       rw [hq, div_eq_mul_inv, Function.iterate_succ_apply']
       exact (hL.1 E (G^[5] g) _ _ isCMCondition_4 hinv).2.1
     have polynomialAeval_26 : O.valuation q < 1 := by

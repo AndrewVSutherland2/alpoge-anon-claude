@@ -278,7 +278,7 @@ private lemma matrixEqMul_92 (h t l : ℕ) (hl : l.Prime) (hlh : ¬ l ∣ h) (g 
   change a * d - b * c = l at hdetImpl
   change (h : ℤ) ^ 3 * t ∣ c at hc
   change l ∣ h ^ 3 * t → ¬ (l : ℤ) ∣ a at hA'
-  have hAlgebraMapNeZero : (l : ℤ) ≠ 0 := by exact_mod_cast hl.ne_zero
+  have argumentInProof_405 : (l : ℤ) ≠ 0 := by exact_mod_cast hl.ne_zero
   by_cases hac : (l : ℤ) ∣ a ∧ (l : ℤ) ∣ c
   · obtain ⟨⟨a₁, rfl⟩, ⟨c₁, rfl⟩⟩ := hac
     have hMDivisibility_2 : ¬ l ∣ h ^ 3 * t := fun hMDivisibility_2 => hA' hMDivisibility_2 (dvd_mul_right _ _)
@@ -289,7 +289,7 @@ private lemma matrixEqMul_92 (h t l : ℕ) (hl : l.Prime) (hlh : ¬ l ∣ h) (g 
         exact Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd hl).2 hMDivisibility_2)
       exact hcop.dvd_of_dvd_mul_left hc
     have schemeAt_5 : a₁ * d - b * c₁ = 1 := by
-      apply mul_left_cancel₀ hAlgebraMapNeZero; linear_combination hdetImpl
+      apply mul_left_cancel₀ argumentInProof_405; linear_combination hdetImpl
     have hg1 : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by rw [← Matrix.det_fin_two]; exact g.det_coe
     refine ⟨none, fun _ => hMDivisibility_2, !![a₁ * g 1 1 - b * g 1 0, -(a₁ * g 0 1) + b * g 0 0;
       c₁ * g 1 1 - d * g 1 0, -(c₁ * g 0 1) + d * g 0 0], ?_, ?_, ?_⟩
@@ -330,7 +330,7 @@ private lemma matrixEqMul_92 (h t l : ℕ) (hl : l.Prime) (hlh : ¬ l ∣ h) (g 
     generalize z.val = x at hxl hb₁ hd₁
     refine ⟨some ⟨x, hxl⟩, by simp, !![a, b₁; c, d₁], ?_, hc, ?_⟩
     · change a * d₁ - b₁ * c = 1
-      apply mul_left_cancel₀ hAlgebraMapNeZero
+      apply mul_left_cancel₀ argumentInProof_405
       linear_combination hdetImpl - a * hd₁ + c * hb₁
     · ext i j
       fin_cases i <;> fin_cases j <;> simp [matrixInProof_841, Matrix.mul_apply, Fin.sum_univ_two]
@@ -353,7 +353,7 @@ private lemma oIdentity_4 (h t l : ℕ) (hl : l.Prime) (hlh : ¬ l ∣ h) (g : S
   clear_value G
   have mulIdentity_22 := congrFun (congrFun he 0) 0
   have hPermIdentity := congrFun (congrFun he 0) 1
-  have subNeZero := congrFun (congrFun he 1) 0
+  have argumentInProof_440 := congrFun (congrFun he 1) 0
   have hl1Impl : ¬ (l : ℤ) ∣ 1 := by exact_mod_cast hl.not_dvd_one
   cases o with
   | none =>
@@ -361,9 +361,9 @@ private lemma oIdentity_4 (h t l : ℕ) (hl : l.Prime) (hlh : ¬ l ∣ h) (g : S
     | none => rfl
     | some y =>
       simp only [matrixInProof_841, Fin.isValue, of_apply, cons_val', cons_val_zero, cons_val_fin_one,
-        Matrix.mul_apply, Fin.sum_univ_two, mul_one, cons_val_one, mul_zero, add_zero] at mulIdentity_22 subNeZero
+        Matrix.mul_apply, Fin.sum_univ_two, mul_one, cons_val_one, mul_zero, add_zero] at mulIdentity_22 argumentInProof_440
       exact absurd ⟨g 0 0 * G 1 1 - G 0 1 * g 1 0,
-        by linear_combination -hG - G 1 1 * mulIdentity_22 + G 0 1 * subNeZero⟩ hl1Impl
+        by linear_combination -hG - G 1 1 * mulIdentity_22 + G 0 1 * argumentInProof_440⟩ hl1Impl
   | some x =>
     cases o' with
     | none =>

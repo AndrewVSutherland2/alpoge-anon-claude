@@ -61,7 +61,7 @@ theorem cardBound_86 (cF : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
         sc.Y ^ sc.n * (g.β * sc.T ^ 30) ^ (cF : ℝ) ≤ elimFind (Ps := Ps) g sc.T sc.n q γ ∧
         (Fintype.card w.D : ℝ) * Real.log (elimFind (Ps := Ps) g sc.T sc.n q γ) ≤ sc.T := by
   refine ⟨30 * cF + 100, ?_⟩
-  intro c hc w sc g σ κ _ _ iA tA S q _ Θ _ _ X V Ps s hH differentiableOnEqExp
+  intro c hc w sc g σ κ _ _ iA tA S q _ Θ _ _ X V Ps s hH argumentInProof_397
   obtain ⟨⟨-, ⟨-, -, hPowBound_72, -⟩⟩, -⟩ := hH.logBound
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -135,6 +135,6 @@ theorem cardBound_86 (cF : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
   · calc (Fintype.card w.D : ℝ) * Real.log (elimFind (Ps := Ps) g sc.T sc.n q γ)
         ≤ (Fintype.card w.D : ℝ) * Real.log (q a) :=
           mul_le_mul_of_nonneg_left (Real.log_le_log hpos (by exact_mod_cast hle)) (by positivity)
-      _ ≤ sc.T := differentiableOnEqExp a
+      _ ≤ sc.T := argumentInProof_397 a
 
 end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.OneLtPowTwoLeTheory

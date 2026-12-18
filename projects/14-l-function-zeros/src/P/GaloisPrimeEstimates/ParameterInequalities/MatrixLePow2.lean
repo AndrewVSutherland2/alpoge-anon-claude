@@ -19,7 +19,7 @@ theorem submoduleLePow_9 {T β submoduleInProof_35 R : ℝ} (hT : 100 ≤ T) (h�
     apply Real.log_nonneg
     have : 1 ≤ T ^ 200 := one_le_pow₀ (by linarith)
     nlinarith
-  have differentiableOnEqExp : Real.log (2 * (submoduleInProof_35 * (R + 2)) / (T ^ 200)⁻¹) ≤ 6 * T ^ 201 * R := by
+  have argumentInProof_397 : Real.log (2 * (submoduleInProof_35 * (R + 2)) / (T ^ 200)⁻¹) ≤ 6 * T ^ 201 * R := by
     rw [div_inv_eq_mul]
     refine (Real.log_le_self (by positivity)).trans ?_
     have h1 : T ^ 201 = T * T ^ 200 := by ring
@@ -31,7 +31,7 @@ theorem submoduleLePow_9 {T β submoduleInProof_35 R : ℝ} (hT : 100 ≤ T) (h�
     have hNoetherian : 2000 * submoduleInProof_35 * (submoduleInProof_35 * (R + 2)) ≤ 2000 * T * (3 * T * R) := by
       have := mul_le_mul cardInProof_125 hA hA0Impl.le (by linarith)
       nlinarith
-    exact mul_le_mul hNoetherian differentiableOnEqExp hLogNonneg (by positivity)
+    exact mul_le_mul hNoetherian argumentInProof_397 hLogNonneg (by positivity)
   have h3 : submoduleInProof_35 * (β * R) ≤ T * (β * R) := mul_le_mul_of_nonneg_right cardInProof_125 (by positivity)
   have h4 : T * (β * R) ≤ β * (T ^ 203 * R ^ 2) := by
     have hTT : T ≤ T ^ 203 := by

@@ -118,7 +118,7 @@ omit h
 theorem powIdentityPullIdentity (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition_2) (addBound_3 : F.LieSubmoduleCondition) (lieClosure : F.LieClosureCondition) (mkHu : F.CardMvPolynomialCondition) (hx : mvPolynomialInProof_2.CastGtContinuousOnCondition) (pullIdentity : CharZeroIsAlgClosedCondition_3) : DimRangeCondition := by
   classical
   rintro T D D' o α C M₀ m M w ⟨d, h⟩ p₀ t₀ is p t wt A l
-  obtain ⟨μ, valueNeZero_2, mu⟩ := powIdentity_938 h pullIdentity m p l
+  obtain ⟨μ, argumentInProof_443, mu⟩ := powIdentity_938 h pullIdentity m p l
   let v : MatrixMvPolynomialCondition D'.n ℝ → (Fin T.k → Fin (C.r M)) → ℂ := fun y I => ∏ i, C.θ M y (I i)
   have isHomogeneousIdentity : ∀ I, D'.subringInProof_4 M (T.k * w) (v · I) := fun I => mul_comm w _ ▸ (wt.2 _ _).2 ⟨_, mvPolynomialIsHomogeneous ℂ I, fun y _ => by simp [v]⟩
   have v0 : ∀ y ∈ D'.X, ∃ J, v y J ≠ 0 ∧ (D'.FiniteDimensionalStarCondition y → ∀ I, v y I / v y J ∈ AlgebraicNumbersImpl) := fun y k =>
@@ -130,7 +130,7 @@ theorem powIdentityPullIdentity (auImpl : SiegelModularVarieties.F.SubfieldCount
     one_ne_zero (valueEqZero_1292 lieClosure hx (one_mem (subalgebraInProof_6 D')) (fun y c => (n ⟨y, c⟩).elim) _ AutomorphicForms.P.mvPolynomialEqSum)
   obtain ⟨x₀, rfl, r₀⟩ := rtImpl y₀ c₀
   obtain ⟨I₀, n₀, -⟩ := v0 _ c₀.1
-  obtain ⟨Λ, n₁⟩ := Module.Projective.exists_dual_ne_zero AlgebraicNumbersImpl (mul_ne_zero (pow_ne_zero w (valueNeZero_2 x₀)) n₀)
+  obtain ⟨Λ, n₁⟩ := Module.Projective.exists_dual_ne_zero AlgebraicNumbersImpl (mul_ne_zero (pow_ne_zero w (argumentInProof_443 x₀)) n₀)
   choose b b1Impl b2Impl b3Impl using fun I => (mu w).2 _ (isHomogeneousIdentity I) Λ
   choose G submonoidInProof G2 using fun I => (mu w).1 _ (b1Impl I) (b2Impl I)
   have par : ∀ I J, ∀ y ∈ D'.X, G I y * v y J - G J y * v y I = 0 := fun I J => valueEqZero_1292 lieClosure hx
@@ -142,7 +142,7 @@ theorem powIdentityPullIdentity (auImpl : SiegelModularVarieties.F.SubfieldCount
         refine (congrArg (fun s => (Λ s).1) ?_).trans (congrArg Subtype.val (Λ.map_smul ⟨_, q c I⟩ _))
         change _ = _ / _ * _
         field_simp
-      refine mul_left_cancel₀ (pow_ne_zero w (valueNeZero_2 x)) ?_
+      refine mul_left_cancel₀ (pow_ne_zero w (argumentInProof_443 x)) ?_
       simp only [Pi.sub_apply, Pi.mul_apply, mul_sub, ← mul_assoc, e]; ring
   choose a ha using fun I => show ∃ a : _ → ℂ, ∀ y ∈ D'.X, a ⬝ᵥ v y = G I y by
     obtain ⟨P, k, e⟩ := (wt.2 _ _).1 (mul_comm w _ ▸ submonoidInProof I)
@@ -160,7 +160,7 @@ theorem powIdentityPullIdentity (auImpl : SiegelModularVarieties.F.SubfieldCount
   have e : ∀ x I, T.ev x (b I) = v (mvPolynomialEqAeval o α x) I * (s * μ x ^ w) := fun x I => by
     rw [G2, sub_eq_zero.1 (hs I _ (elimMemRange h x))]; ring
   have s0 : s ≠ 0 := fun z => n₁ (Subtype.ext ((b3Impl I₀ x₀ r₀).symm.trans (by simp [e, z])))
-  refine ⟨b, fun x => s * μ x ^ w, fun I => ⟨b2Impl I, b1Impl I, fun x => ⟨mul_ne_zero s0 (pow_ne_zero _ (valueNeZero_2 x)), (e x I).trans (mul_comm _ _)⟩⟩,
+  refine ⟨b, fun x => s * μ x ^ w, fun I => ⟨b2Impl I, b1Impl I, fun x => ⟨mul_ne_zero s0 (pow_ne_zero _ (argumentInProof_443 x)), (e x I).trans (mul_comm _ _)⟩⟩,
     fun j f k dg => ?_⟩
   obtain ⟨G, g1, g2⟩ := (mu _).1 f k dg
   obtain ⟨P, k, q⟩ := (wt.2 (j * T.k) G).1 (by rwa [← mul_assoc, mul_comm])

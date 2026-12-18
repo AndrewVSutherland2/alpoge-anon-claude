@@ -7,15 +7,15 @@ noncomputable section
 namespace Corollaries.LogCotangent.ValuationConditionCondition_4
 open MvPolynomial Arithmetic.V.EffectiveForm
 
-theorem bBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem bBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega : b + 2 ≠ 0) (b + 2)).trans (hG.2 b))
 
-theorem bLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (k b : ℕ) : b ≤ G^[k] b := by
+theorem bLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (k b : ℕ) : b ≤ G^[k] b := by
   induction k with
   | zero => exact le_rfl
   | succ k ih => rw [Function.iterate_succ_apply']; exact ih.trans (bBound_2 hG _)
 
-theorem monotoneGtPow_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
+theorem monotoneGtPow_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [Function.iterate_add_apply]
   exact hG.1.iterate i (bLePow_3 hG k b)
@@ -100,7 +100,7 @@ theorem algebraicIndependentGtMul {K ν : Type} [Field K] [CharZero K] {y : ν �
   rw [heval, heval] at hff'
   rw [← hcomp f, ← hcomp f', hy hff']
 
-theorem natAbsBound_13 {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hN : SizeCalculus.FamAlgebraicIndependentCondition G)
+theorem natAbsBound_13 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hN : SizeCalculus.FamAlgebraicIndependentCondition G)
     (E : FieldCharZeroCharZeroQuotData) (g : ℕ) {ι : Type} [Fintype ι] (w : ι → E.K) (hw : E.FamImpl g w) :
     ∃ (r : ℕ) (ℓ : Fin r → ι → ℤ), r ≤ G g ∧ (∀ k i, (ℓ k i).natAbs ≤ 2 ^ (Fintype.card ι * G^[4] g)) ∧
       AlgebraicIndependent ℚ (fun k => ∑ i, (ℓ k i : E.K) * w i) ∧

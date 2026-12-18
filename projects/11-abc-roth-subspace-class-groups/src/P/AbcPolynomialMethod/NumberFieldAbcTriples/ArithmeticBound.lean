@@ -55,8 +55,8 @@ theorem arithmeticNonneg_2 {d : ℕ} (hd : 1 ≤ d) (r s l m κ : ℕ) {τ : Ari
     (hτ : ∀ x, 0 ≤ τ x) (j : ℕ) : 0 ≤ Arithmetic.modularFormCard.gam d r s l m κ τ j := by
   have := hτ Arithmetic.modularFormCard.LtImpl.aevalEqCoeff
   have := hτ Arithmetic.modularFormCard.LtImpl.b0Impl
-  have := hτ Arithmetic.modularFormCard.LtImpl.coeffGt
-  have := hτ Arithmetic.modularFormCard.LtImpl.equivPerm_2
+  have := hτ Arithmetic.modularFormCard.LtImpl.aPowerBase
+  have := hτ Arithmetic.modularFormCard.LtImpl.bPowerBase
   have := hτ Arithmetic.modularFormCard.LtImpl.c
   have := hτ Arithmetic.modularFormCard.LtImpl.m
   have : 0 ≤ max (τ Arithmetic.modularFormCard.LtImpl.a) (max (τ Arithmetic.modularFormCard.LtImpl.b) (τ Arithmetic.modularFormCard.LtImpl.c)) :=
@@ -110,7 +110,7 @@ theorem arithmeticBound_16 {s m κ d t : ℕ} {h o : ℝ}
     have hT : (1 : ℝ) ≤ Arithmetic.modularFormCard.submoduleInProof_26 m :=
       Nat.one_le_cast.2 (Nat.succ_le_of_lt (by unfold Arithmetic.modularFormCard.submoduleInProof_26; positivity))
     have := addBound_678 (S := Arithmetic.modularFormCard.varLocalHeight (z .aevalEqCoeff) + Arithmetic.modularFormCard.varLocalHeight (z .b0Impl))
-      (a := Arithmetic.modularFormCard.varLocalHeight (z .coeffGt) + Arithmetic.modularFormCard.varLocalHeight (z .equivPerm_2))
+      (a := Arithmetic.modularFormCard.varLocalHeight (z .aPowerBase) + Arithmetic.modularFormCard.varLocalHeight (z .bPowerBase))
       (N := Arithmetic.intLogHeight (Algebra.norm ℤ (z .maxLeRange))) hd' hT (Nat.cast_nonneg s) hw1 hy0
       (by linarith) (by linarith)
       ((mul_le_mul_of_nonneg_left (by linarith) (by linarith)).trans h5)

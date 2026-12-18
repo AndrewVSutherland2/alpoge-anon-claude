@@ -181,7 +181,7 @@ def cardInProof (g M A : ℕ) : ℕ := (M ^ (2 * g) * (4 * M ^ 2)) ^ M ^ (2 * g)
 
 theorem cardLeAdd_25 {G G' : ℕ → ℕ} (hG : Lift G G') (g M A : ℕ) : cardInProof g M A ≤ G' (g + M + A) := by
   have h := hG.1
-  have lv : ∀ {x : ℕ}, x ≤ g + M + A → x ≤ G^[2] (g + M + A) := fun hx => hx.trans (h.bLePow _ _)
+  have lv : ∀ {x : ℕ}, x ≤ g + M + A → x ≤ G^[2] (g + M + A) := fun hx => hx.trans (h.le_iterate _ _)
   have n2Impl : ∀ {x : ℕ}, x ≤ 1000 → x ≤ G^[2] (g + M + A) := fun hx => hx.trans (h.powBoundInProof_7 _)
   have g2 := lv (x := g) (by omega)
   have M2 := lv (x := M) (by omega)
@@ -190,37 +190,37 @@ theorem cardLeAdd_25 {G G' : ℕ → ℕ} (hG : Lift G G') (g M A : ℕ) : cardI
   have hPhase_3 := n2Impl (x := 2) (by norm_num)
   have hPhase_2 := n2Impl (x := 4) (by norm_num)
   have hPhase := n2Impl (x := 12) (by norm_num)
-  have tg : 2 * g ≤ G^[3] (g + M + A) := h.mulLeMax hPhase_3 g2
-  have g1 : g + 1 ≤ G^[3] (g + M + A) := h.add_memInProof g2 valuationLtPow
-  have ModelElimCondition : M ^ 2 ≤ G^[3] (g + M + A) := h.derivIdealSheafIterate_pow_le M2 hPhase_3
-  have A1 : A + 1 ≤ G^[3] (g + M + A) := h.add_memInProof A2 valuationLtPow
-  have BallSigCondition : A ^ 4 ≤ G^[3] (g + M + A) := h.derivIdealSheafIterate_pow_le A2 hPhase_2
-  have AbsNatAbsMaxNoIndexClass : M ^ (2 * g) ≤ G^[4] (g + M + A) := h.derivIdealSheafIterate_pow_le (h.up M2 (by norm_num)) tg
-  have ptsImage : 4 * M ^ 2 ≤ G^[4] (g + M + A) := h.mulLeMax (h.up hPhase_2 (by norm_num)) ModelElimCondition
-  have valuationLtIsAlgebraic : (g + 1) ^ 2 ≤ G^[4] (g + M + A) := h.derivIdealSheafIterate_pow_le g1 (h.up hPhase_3 (by norm_num))
-  have hPowEqAddMem_4 : 2 * g + 2 ≤ G^[4] (g + M + A) := h.add_memInProof tg (h.up hPhase_3 (by norm_num))
-  have subInProof_11 : (g + 1).factorial ≤ G^[4] (g + M + A) := h.factorialLeExp g1
-  have submoduleSubfield : (A + 1) ^ A ≤ G^[4] (g + M + A) := h.derivIdealSheafIterate_pow_le A1 (h.up A2 (by norm_num))
-  have MA : (4 * M ^ 2) ^ A ≤ G^[5] (g + M + A) := h.derivIdealSheafIterate_pow_le ptsImage (h.up A2 (by norm_num))
-  have subalgebraInProof_6 : M ^ (2 * g) * (4 * M ^ 2) ≤ G^[5] (g + M + A) := h.mulLeMax AbsNatAbsMaxNoIndexClass ptsImage
-  have MvPolynomialSubmoduleCondition : (M ^ (2 * g) * (4 * M ^ 2)) ^ M ^ (2 * g) ≤ G^[6] (g + M + A) := h.derivIdealSheafIterate_pow_le subalgebraInProof_6 (h.up AbsNatAbsMaxNoIndexClass (by norm_num))
-  have ElimPolynomialCondition : (A + 1) ^ A * (4 * M ^ 2) ^ A ≤ G^[6] (g + M + A) := h.mulLeMax (h.up submoduleSubfield (by norm_num)) MA
-  have T1 := h.mulLeMax MvPolynomialSubmoduleCondition ElimPolynomialCondition
-  have ValuationAlgebraMapCondition : A + (g + 1) ^ 2 ≤ G^[5] (g + M + A) := h.add_memInProof (h.up A2 (by norm_num)) valuationLtIsAlgebraic
-  have ArithmeticActionSpanBoundCondition : 4 * (A + (g + 1) ^ 2) ≤ G^[6] (g + M + A) := h.mulLeMax (h.up hPhase_2 (by norm_num)) ValuationAlgebraMapCondition
-  have FlipCondition : M ^ 2 * (2 * g + 2) ≤ G^[5] (g + M + A) := h.mulLeMax (h.up ModelElimCondition (by norm_num)) hPowEqAddMem_4
-  have rangeIdentity_3 : 4 * (g + 1).factorial ≤ G^[5] (g + M + A) := h.mulLeMax (h.up hPhase_2 (by norm_num)) subInProof_11
-  have PrimesSubCondition : M ^ 2 * (2 * g + 2) * (4 * (g + 1).factorial) ≤ G^[6] (g + M + A) := h.mulLeMax FlipCondition rangeIdentity_3
-  have fg : 4 * (g + 1).factorial * g ≤ G^[6] (g + M + A) := h.mulLeMax rangeIdentity_3 (h.up g2 (by norm_num))
-  have LatticeSubmoduleCondition_2 : 12 ^ (4 * (g + 1).factorial * g) ≤ G^[7] (g + M + A) := h.derivIdealSheafIterate_pow_le (h.up hPhase (by norm_num)) fg
-  have s2 := h.add_memInProof T1 (h.up AbsNatAbsMaxNoIndexClass (by norm_num))
-  have s3Impl := h.add_memInProof s2 (h.up valuationLtIsAlgebraic (by norm_num))
-  have s4Impl := h.add_memInProof s3Impl (h.up ArithmeticActionSpanBoundCondition (by norm_num))
-  have cardGt := h.add_memInProof s4Impl (h.up hPowEqAddMem_4 (by norm_num))
-  have synthInstanceCheckSynthOrder := h.add_memInProof cardGt (h.up PrimesSubCondition (by norm_num))
-  have valuationSubringMembership := h.add_memInProof synthInstanceCheckSynthOrder (h.up LatticeSubmoduleCondition_2 (by norm_num))
-  have hLamIdentity_5 := h.add_memInProof valuationSubringMembership (h.up BallSigCondition (by norm_num))
-  have hMulLeMulOfNonnegRightIdentity := h.add_memInProof hLamIdentity_5 (h.up A2 (by norm_num))
+  have tg : 2 * g ≤ G^[3] (g + M + A) := h.mul_le_iterate_succ hPhase_3 g2
+  have g1 : g + 1 ≤ G^[3] (g + M + A) := h.add_le_iterate_succ g2 valuationLtPow
+  have ModelElimCondition : M ^ 2 ≤ G^[3] (g + M + A) := h.pow_le_iterate_succ M2 hPhase_3
+  have A1 : A + 1 ≤ G^[3] (g + M + A) := h.add_le_iterate_succ A2 valuationLtPow
+  have BallSigCondition : A ^ 4 ≤ G^[3] (g + M + A) := h.pow_le_iterate_succ A2 hPhase_2
+  have AbsNatAbsMaxNoIndexClass : M ^ (2 * g) ≤ G^[4] (g + M + A) := h.pow_le_iterate_succ (h.up M2 (by norm_num)) tg
+  have ptsImage : 4 * M ^ 2 ≤ G^[4] (g + M + A) := h.mul_le_iterate_succ (h.up hPhase_2 (by norm_num)) ModelElimCondition
+  have valuationLtIsAlgebraic : (g + 1) ^ 2 ≤ G^[4] (g + M + A) := h.pow_le_iterate_succ g1 (h.up hPhase_3 (by norm_num))
+  have hPowEqAddMem_4 : 2 * g + 2 ≤ G^[4] (g + M + A) := h.add_le_iterate_succ tg (h.up hPhase_3 (by norm_num))
+  have subInProof_11 : (g + 1).factorial ≤ G^[4] (g + M + A) := h.factorial_le_iterate_succ g1
+  have submoduleSubfield : (A + 1) ^ A ≤ G^[4] (g + M + A) := h.pow_le_iterate_succ A1 (h.up A2 (by norm_num))
+  have MA : (4 * M ^ 2) ^ A ≤ G^[5] (g + M + A) := h.pow_le_iterate_succ ptsImage (h.up A2 (by norm_num))
+  have subalgebraInProof_6 : M ^ (2 * g) * (4 * M ^ 2) ≤ G^[5] (g + M + A) := h.mul_le_iterate_succ AbsNatAbsMaxNoIndexClass ptsImage
+  have MvPolynomialSubmoduleCondition : (M ^ (2 * g) * (4 * M ^ 2)) ^ M ^ (2 * g) ≤ G^[6] (g + M + A) := h.pow_le_iterate_succ subalgebraInProof_6 (h.up AbsNatAbsMaxNoIndexClass (by norm_num))
+  have ElimPolynomialCondition : (A + 1) ^ A * (4 * M ^ 2) ^ A ≤ G^[6] (g + M + A) := h.mul_le_iterate_succ (h.up submoduleSubfield (by norm_num)) MA
+  have T1 := h.mul_le_iterate_succ MvPolynomialSubmoduleCondition ElimPolynomialCondition
+  have ValuationAlgebraMapCondition : A + (g + 1) ^ 2 ≤ G^[5] (g + M + A) := h.add_le_iterate_succ (h.up A2 (by norm_num)) valuationLtIsAlgebraic
+  have ArithmeticActionSpanBoundCondition : 4 * (A + (g + 1) ^ 2) ≤ G^[6] (g + M + A) := h.mul_le_iterate_succ (h.up hPhase_2 (by norm_num)) ValuationAlgebraMapCondition
+  have FlipCondition : M ^ 2 * (2 * g + 2) ≤ G^[5] (g + M + A) := h.mul_le_iterate_succ (h.up ModelElimCondition (by norm_num)) hPowEqAddMem_4
+  have rangeIdentity_3 : 4 * (g + 1).factorial ≤ G^[5] (g + M + A) := h.mul_le_iterate_succ (h.up hPhase_2 (by norm_num)) subInProof_11
+  have PrimesSubCondition : M ^ 2 * (2 * g + 2) * (4 * (g + 1).factorial) ≤ G^[6] (g + M + A) := h.mul_le_iterate_succ FlipCondition rangeIdentity_3
+  have fg : 4 * (g + 1).factorial * g ≤ G^[6] (g + M + A) := h.mul_le_iterate_succ rangeIdentity_3 (h.up g2 (by norm_num))
+  have LatticeSubmoduleCondition_2 : 12 ^ (4 * (g + 1).factorial * g) ≤ G^[7] (g + M + A) := h.pow_le_iterate_succ (h.up hPhase (by norm_num)) fg
+  have s2 := h.add_le_iterate_succ T1 (h.up AbsNatAbsMaxNoIndexClass (by norm_num))
+  have s3Impl := h.add_le_iterate_succ s2 (h.up valuationLtIsAlgebraic (by norm_num))
+  have s4Impl := h.add_le_iterate_succ s3Impl (h.up ArithmeticActionSpanBoundCondition (by norm_num))
+  have cardGt := h.add_le_iterate_succ s4Impl (h.up hPowEqAddMem_4 (by norm_num))
+  have synthInstanceCheckSynthOrder := h.add_le_iterate_succ cardGt (h.up PrimesSubCondition (by norm_num))
+  have valuationSubringMembership := h.add_le_iterate_succ synthInstanceCheckSynthOrder (h.up LatticeSubmoduleCondition_2 (by norm_num))
+  have hLamIdentity_5 := h.add_le_iterate_succ valuationSubringMembership (h.up BallSigCondition (by norm_num))
+  have hMulLeMulOfNonnegRightIdentity := h.add_le_iterate_succ hLamIdentity_5 (h.up A2 (by norm_num))
   exact hG.le hMulLeMulOfNonnegRightIdentity (by norm_num)
 
 end LiftCondition_219

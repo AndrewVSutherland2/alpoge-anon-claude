@@ -172,10 +172,10 @@ theorem existsCardMeasurableCondition (hH : NeZeroMeasurableConditionCondition) 
         have := naturalInProof_35 P hP
         exact_mod_cast (by omega : 1 ≤ (P : ℕ))
       have hLogLeS : Real.log ((P : ℕ) : ℝ) ≤ Real.log sc.Y := Real.log_le_log (by linarith) (hPY P hP)
-      have hAlgebraMapNeZero : 0 ≤ Real.log ((P : ℕ) : ℝ) := Real.log_nonneg hP1
+      have argumentInProof_405 : 0 ≤ Real.log ((P : ℕ) : ℝ) := Real.log_nonneg hP1
       have hnl : (sc.n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ sc.T :=
         le_trans (mul_le_mul_of_nonneg_left hLogLeS (Nat.cast_nonneg _)) sc.hLogLeT
-      have key := mul_le_mul hcard hnl (mul_nonneg (Nat.cast_nonneg _) hAlgebraMapNeZero) hT0Impl.le
+      have key := mul_le_mul hcard hnl (mul_nonneg (Nat.cast_nonneg _) argumentInProof_405) hT0Impl.le
       calc Real.sqrt (Fintype.card (Option (σ₀ ⊕ σ₁)) * sc.n * Real.log ((P : ℕ) : ℝ))
           ≤ Real.sqrt (sc.T * sc.T) := Real.sqrt_le_sqrt (by rw [mul_assoc]; exact key)
         _ = sc.T := Real.sqrt_mul_self hT0Impl.le

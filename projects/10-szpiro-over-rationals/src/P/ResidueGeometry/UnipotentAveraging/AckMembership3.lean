@@ -29,13 +29,13 @@ theorem _root_.Arithmetic.ScaleRegime.famZMod_3 {j a c : ℕ} (h : Arithmetic.Sc
     Arithmetic.ScaleRegime.coordBound n h₀] with s h elimSym_2 𝒮
   obtain ⟨G, hG, lift⟩ := h 𝒮 _ (elimSym_2 (ex n j) 0 (oneBound_19 n j)) (qBound _)
   obtain ⟨I, hI⟩ := existsImpSubsetRfl hG.fin
-  obtain ⟨l, hl⟩ := iNotMem (s.logHeightLeFinrank_2 n C₀ (ex n j + 1)) (insert (coordIndex (s.logHeightLeFinrank_2 n C₀ (ex n j)) 0) I)
+  obtain ⟨l, hl⟩ := iNotMem (s.powAddTwo n C₀ (ex n j + 1)) (insert (coordIndex (s.powAddTwo n C₀ (ex n j)) 0) I)
   rw [Finset.mem_insert, not_or] at hl
   obtain ⟨B, hX, hY⟩ := jStrictBound (s.leAddLeftLamIdentityLe n C₀ _) (s.leAddLeftLamIdentityLe n C₀ _) hl.1
   exact ⟨B, G, hG, by rwa [Box.Y, hY], I, hI, hX ▸ hl.2⟩
 theorem _root_.Arithmetic.ScaleRegime.subIffFam
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (𝒮 : Arithmetic.ScaleRegime.FamImpl A n C₀ s), ∀ j ≤ n, ∀ (k l : ℕ) (ε : ℝ) (G : A.M.F), 1 ≤ k →
-    ε < 1 → Arithmetic.ScaleRegime.RedAlgebraMapMapAlgebraMapOnFunData 𝒮 ε ε G (fun p => (𝒮 p).T.G j) (lieLeNorm (coordVar (s.logHeightLeFinrank_2 n C₀ k) l)) → radius G ≤ 2 := by
+    ε < 1 → Arithmetic.ScaleRegime.RedAlgebraMapMapAlgebraMapOnFunData 𝒮 ε ε G (fun p => (𝒮 p).T.G j) (lieLeNorm (coordVar (s.powAddTwo n C₀ k) l)) → radius G ≤ 2 := by
   filter_upwards [Arithmetic.ScaleRegime.arithmeticSubIff_4 n h₀,
     Arithmetic.ScaleRegime.oneBound_15 n,
     Arithmetic.ScaleRegime.valuePos_13 h₀] with s hat hG hP 𝒮 j hj k l ε G hk hε lift
@@ -52,7 +52,7 @@ theorem _root_.Arithmetic.ScaleRegime.submoduleMatrixLeLam_2 (k c : ℕ) (hk : 2
     ∃ w, IsRat d w (s.lam ^ k) (s.lam ^ C') ∧ dist w (projFixedByStabilizer B.X w) ≤ s.tiImpl 2 ∧
       radius w ≤ 3 * radius z + s.lam * (Arithmetic.ScaleRegime.sumIffAeval s) / 5 + 20 ∧ EvalGtNcardCondition (s.tiImpl 1) fun p =>
         let e := 3 * dist (A.reduceFiltration p.1 z) ((𝒮 p).evalEqZero_2 (valueNonpos p)) + 20
-        let u := countableAlgebraicNumbers (toNNRealSubmodule_3 (Arithmetic.ScaleRegime.subringMembership s) s.lam) B (valueNonpos p)
+        let u := boxTranslateCombination (toNNRealSubmodule_3 (Arithmetic.ScaleRegime.subringMembership s) s.lam) B (valueNonpos p)
         dist (B.g 6 • A.reduceFiltration p.1 w) ((𝒮 p).evalEqZero_2 (projFixedByStabilizer B.submoduleZMod_5 u)) ≤ e ∧ radius (polynomialIff u) ≤ e ∧ radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 u)) ≤ e) := by
   obtain ⟨C₁, hArithmetic_2, hQ⟩ := Arithmetic.ScaleRegime.submoduleMatrixLeLam (n := n) hA h₀ k (Arithmetic.ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega))
   refine ⟨c + C₁ + 1, by omega, ?_⟩
@@ -65,7 +65,7 @@ theorem _root_.Arithmetic.ScaleRegime.submoduleMatrixLeLam_2 (k c : ℕ) (hk : 2
   obtain ⟨w, hw, isOpenMemTarget, sqrtLog_7, red⟩ := hQ 𝒮 B z R _ valueNonpos hq hq' (by linarith [sq_nonneg (Arithmetic.ScaleRegime.sumIffAeval s)]) hz
     (by linarith [hs.oneLeLam k]) (by linarith) fix
   refine ⟨w, hw.mono ?_ ?_, isOpenMemTarget.trans (hs.powLePowOfLeOneInvPosLe_2 hk), sqrtLog_7.trans ?_, red.mono (hs.powLePowOfLeOneInvPosLe_2 (by omega)) fun _ h => h⟩
-  · linarith [hs.lamBound_10, hs.derivIdealSheafIterate_pow_le hk, hs.oneLeLam k]
+  · linarith [hs.lamBound_10, hs.lam_pow_le_lam_pow hk, hs.oneLeLam k]
   · linarith [hs.lamBound_7 (show c < c + C₁ + 1 by omega), hs.lamBound_7 (show C₁ < c + C₁ + 1 by omega),
       hs.oneLeLam (c + C₁ + 1)]
   · have : √(Real.log q + Real.log q') ≤ (Arithmetic.ScaleRegime.sumIffAeval s) / 10 := Real.sqrt_le_iff.2 ⟨by positivity, by nlinarith⟩

@@ -33,7 +33,7 @@ theorem monoSubfield (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (
       rcases inlIdentityIdentity_3 o (Fin.natAdd r j) with h | h
       · simp [h, ex]
       · simp only [h, Rat.cast_one, one_mul, mul_one, hw]; exact add_mem (hE j) (natCast_mem E k)
-  have valuationBound : ∀ T ∈ detEqUniv g r, ∀ w : Fin n → ℂ, supIdentity T w ∈ detEqUniv g (r + n) := fun T hT w =>
+  have valuationBound : ∀ T ∈ upperLeftSiegelDomain g r, ∀ w : Fin n → ℂ, supIdentity T w ∈ upperLeftSiegelDomain g (r + n) := fun T hT w =>
     (distBoundEqMorGt l (pullEqMorGt l (finrankStrictBound r n) hT).1 (isSymm_diagonal _)).1
   refine ⟨fun k => ⟨fun i => (ρ i.1, i.2), _, fun i => tm K k4 k i.1, fun T hT => ⟨valuationBound T hT _, fun i =>
     supIdentityEqInlIdentity l b.hB1 hT (w k) (hρ i.1) i.2⟩⟩, fun T hT => ?_⟩

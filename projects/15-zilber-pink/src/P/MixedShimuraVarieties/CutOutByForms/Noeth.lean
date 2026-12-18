@@ -231,8 +231,8 @@ theorem sMemEval (G : DomIntegralIdentityFinFaceData) (k : ConjData) : SubringPu
       filter_upwards [hl, e1, ju, hx, ev, lim.ev G hp] with m x1 x2Impl powBoundInProof_2 powBoundInProof_8 valuePos_6 powBoundAddBoundLe
       simp only [not_forall] at powBoundInProof_8
       obtain ⟨σ, hσ, y, c1, d, hd, notBallCountable⟩ := powBoundInProof_8
-      obtain ⟨valuationIdentity_8, valueEqZero_18⟩ := ((((subIff _ σ (hσ _ z2Impl)).2 _ _ c1).2 E hσ).2 _ hContinuousAtEqDeriv)
-      obtain ⟨σ', y', hσ', c2, id⟩ := (hA d y (valuationIdentity_8.1 x1) hd fun j => powBoundInProof_2 (valueEqZero_18 j)).resolve_left notBallCountable
+      obtain ⟨valuationIdentity_8, argumentInProof_441⟩ := ((((subIff _ σ (hσ _ z2Impl)).2 _ _ c1).2 E hσ).2 _ hContinuousAtEqDeriv)
+      obtain ⟨σ', y', hσ', c2, id⟩ := (hA d y (valuationIdentity_8.1 x1) hd fun j => powBoundInProof_2 (argumentInProof_441 j)).resolve_left notBallCountable
       obtain ⟨x, c3Impl, -⟩ := (S a).spec.overSpec σ (hσ _ powMemAddSubmonoid) _ (hp m)
       obtain ⟨x', ofNatCond, -⟩ := (S a).spec.overSpec σ' (hσ' _ powMemAddSubmonoid) _ c3Impl.2.1
       obtain ⟨j', m1, prodEqMul, maxLeMaxRightMap⟩ := hF _ _ (g2 σ' (hσ' _ finCasesExacts) _ _ _ _ (g2 σ (hσ _ finCasesExacts) _ _ _ _ x2Impl.1 c3Impl c1) ofNatCond c2) id

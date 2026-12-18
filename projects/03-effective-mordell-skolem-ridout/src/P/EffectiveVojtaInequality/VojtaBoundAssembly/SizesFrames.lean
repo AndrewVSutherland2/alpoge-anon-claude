@@ -179,18 +179,18 @@ private theorem logEqValuationIdentity [NumberField K] (w : FinitePlace K) {y : 
 private theorem infinitePlaceEqZero_8 [NumberField K] {x : K} (hx : x ≠ 0) :
     ∑ v : InfinitePlace K, v.mult * Real.log (v x) + ∑ᶠ w : FinitePlace K, Real.log (w x) = 0 := by
   have h := prod_abs_eq_one hx
-  have differentiableOnEqExp := congrArg Real.log h
+  have argumentInProof_397 := congrArg Real.log h
   rw [Real.log_mul (left_ne_zero_of_mul_eq_one h) (right_ne_zero_of_mul_eq_one h), Real.log_one,
     Real.log_prod fun v _ => pow_ne_zero _ (InfinitePlace.pos_iff.2 hx).ne',
-    Real.log_finprod fun w => FinitePlace.pos_iff.2 hx] at differentiableOnEqExp
-  simpa [Real.log_pow] using differentiableOnEqExp
+    Real.log_finprod fun w => FinitePlace.pos_iff.2 hx] at argumentInProof_397
+  simpa [Real.log_pow] using argumentInProof_397
 
 private theorem oneIdentity_487 [NumberField K] (w : FinitePlace K) {y : K} (hy : y ≠ 0)
     (h : w.maximalIdeal.valuation K y = 1) : w y = 1 := by
-  have differentiableOnEqExp := logEqValuationIdentity w hy
-  rw [(valuationIdentityIff_9 _ hy).2 h] at differentiableOnEqExp
-  simp only [Int.cast_zero, neg_zero, zero_mul] at differentiableOnEqExp
-  exact Real.eq_one_of_pos_of_log_eq_zero (FinitePlace.pos_iff.2 hy) differentiableOnEqExp
+  have argumentInProof_397 := logEqValuationIdentity w hy
+  rw [(valuationIdentityIff_9 _ hy).2 h] at argumentInProof_397
+  simp only [Int.cast_zero, neg_zero, zero_mul] at argumentInProof_397
+  exact Real.eq_one_of_pos_of_log_eq_zero (FinitePlace.pos_iff.2 hy) argumentInProof_397
 
 private theorem logEqStepBound [NumberField K] (f : MvPolynomial (Fin 2) ℤ) {s a : K} {t : Fin k → K}
     (ha : a ≠ 0) (ht : ∀ j, t j ≠ 0 ∧ t j ≠ 1 ∧ a * t j ≠ 1) (Q : Finset (HeightOneSpectrum (𝓞 K)))
@@ -303,13 +303,13 @@ private theorem frameInProof_89 [NumberField K] (Q : Finset (HeightOneSpectrum (
 private theorem inlInProof_49 : OrthonormalCondition (k := k) Sum.inl := ⟨rfl, fun _ => .inl rfl⟩
 
 theorem sizesFrames : SubmoduleConditionConeCondition := by
-  intro sizes G frames g k f hg hf K _ _ hK s a t rEqZero hf1 hs ha ht
+  intro sizes G frames g k f hg hf K _ _ hK s a t argumentInProof_438 hf1 hs ha ht
   classical
   have hcard : Fintype.card (Option (Fin k) ⊕ Option (Fin k ⊕ Fin k)) ≤ g := by
     simp only [Fintype.card_sum, Fintype.card_option, Fintype.card_fin]
     omega
   obtain h | h := frames g (Option (Fin k)) (Option (Fin k ⊕ Fin k)) (mvPolynomialInProof_720 f) hcard
-    (boundedDegreeMvPolynomial_103 sizes hf hg) K hK (inlElim_2 s a t) (inlInr_118 f s a t) (tangentMvPolynomial rEqZero hf1)
+    (boundedDegreeMvPolynomial_103 sizes hf hg) K hK (inlElim_2 s a t) (inlInr_118 f s a t) (tangentMvPolynomial argumentInProof_438 hf1)
   · exact .inl h
   right
   intro Q hQ

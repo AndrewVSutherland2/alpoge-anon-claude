@@ -9,9 +9,9 @@ noncomputable section
 attribute [local irreducible] EffectiveElimination.iteratedTower
 
 theorem finsuppLeN (g : ℕ) : T 170 (T (50 * T 8 g) (T 8 g)) ≤ W g := (addBound_16 le_rfl).trans ((addBound_131 _ _).trans (monotoneNatOfLeSuccAddBoundLe (by
-  have a := idealLeValuationBound (containsSpecialLinear 8 g)
-  have b := Nat.mul_le_mul_right (T 8 g) (show 65536 ≤ T 8 g from containsSpecialLinear 8 g)
-  have c : 65536 ≤ T 8 g := containsSpecialLinear 8 g
+  have a := mul_self_le_two_pow_of_isLarge (isLarge_T 8 g)
+  have b := Nat.mul_le_mul_right (T 8 g) (show 65536 ≤ T 8 g from isLarge_T 8 g)
+  have c : 65536 ≤ T 8 g := isLarge_T 8 g
   exact le_trans (by omega) (a.trans_eq (addEqPow 8 _).symm)) 1))
 theorem vEqZero (al : CharZeroFamCondition) (subringInProof_18 : CharZeroFamCondition_2) (lo : IsCompactSpanBoundCondition) {L κ Λ I : Type} [Field L] [IsAlgClosed L] [CharZero L] [Fintype κ] [Fintype I] {n g : ℕ}
     {D} {w : κ → L} {S : Fin (n + 1) → κ} (lam : Λ → ℚ) (a : I → L) (c : DerivationIsTranscendenceBasisDual ℚ D (w ∘ S)) (h : B.FamImpl g (w ∘ S) w) (k : card I ≤ g + g)
@@ -26,7 +26,7 @@ theorem vEqZero (al : CharZeroFamCondition) (subringInProof_18 : CharZeroFamCond
   have n1 : n + 1 ≤ g := (Fintype.card_fin _).ge.trans (le_of_add_le_left h.2.1)
   have y0Impl : ∀ i, w (S i) ≠ 0 := fun i => h.1.ne_zero i
   have a0 : ∀ j, Le j (T 0 g) g := fun j => Le.subInProof_2 (xBound_2 0 g)
-  have subgroupInProof_2 : g + g + (g + g) ≤ T 8 g := cMFieldProperties 2 0 (((a0 0).add (a0 0)).add ((a0 0).add (a0 0)))
+  have subgroupInProof_2 : g + g + (g + g) ≤ T 8 g := le_T_of_tower_bound 2 0 (((a0 0).add (a0 0)).add ((a0 0).add (a0 0)))
   have ty : ∀ i, MvPolynomialTotalDegreeCondition_5 ℚ (T 8 g) (w ∘ S) (w (S i)) := fun i => by
     simpa only [evalIdentity_93, map_one, div_one] using lamGt_7 al h (by omega) lam (boundedDegree_14 (by omega) (boundedDegreeMvPolynomial_9 (inl (S i)))) (boundedDegree_14 g.zero_le boundedDegreeMvPolynomial_10) (by simp)
   obtain ⟨U, u1, primrecGtUnpair, wittVector⟩ := lo ℚ L n D _ c (T 8 g) (Finset.univ.image (Sum.elim a (w ∘ S))) ⟨h.1, by
@@ -54,12 +54,12 @@ theorem vEqZero (al : CharZeroFamCondition) (subringInProof_18 : CharZeroFamCond
     fun β => β.elim (aevalInProof_3 D (w ∘ S)) fun u => aevalInProof_3 D fun i => aeval (w ∘ S) (u.1 i), ?_, ?_, fun _ => rfl, ?_, fun γ e l s e0 z r => ?_⟩
   · simp only [Fintype.card_option, Fintype.card_prod, Fintype.card_coe, Fintype.card_fin, Fintype.card_pi, Finset.prod_const,
       Finset.card_univ]
-    exact cMFieldProperties 5 0 ((d2 _).add (((d2 _).lamInProof_2 (Nat.le_succ _)).mul ((d1 _).mul ((d0 0).pow (d1 0)))))
+    exact le_T_of_tower_bound 5 0 ((d2 _).add (((d2 _).lamInProof_2 (Nat.le_succ _)).mul ((d1 _).mul ((d0 0).pow (d1 0)))))
   · rintro (_ | u) i <;> simp only [Option.elim, valuationLtIsAlgebraic]
-    · exact boundedDegree_14 (le_trans (by norm_num) (containsSpecialLinear 6 d)) (boundedDegreeMvPolynomial_9 _)
+    · exact boundedDegree_14 (le_trans (by norm_num) (isLarge_T 6 d)) (boundedDegreeMvPolynomial_9 _)
     refine boundedDegree_14 ?_ (boundedDegreeCard_2 fun μ => boundedDegree_19 (boundedDegreeMvPolynomial_9 _) (boundedDegreeCard_2 fun l => boundedDegree_14 ((mul_one _).trans_le (μ l).2.le) (boundedDegree_20 (boundedDegreeMvPolynomial_9 _) _)).2).1
     simp only [Fintype.card_fin, Fintype.card_pi, Finset.prod_const, Finset.card_univ]
-    exact cMFieldProperties 3 0 ((Le.add Le.ackBound ((d1 0).mul (d0 0))).add ((d0 0).pow (d1 0)))
+    exact le_T_of_tower_bound 3 0 ((Le.add Le.of_le_65536 ((d1 0).mul (d0 0))).add ((d0 0).pow (d1 0)))
   · rintro (_ | u) <;> simp only [Option.elim]
     · exact ⟨elimBound_2.trans_ne (inv_ne_zero (Finset.prod_ne_zero_iff.2 fun i _ => y0Impl i)), mulIdentity_28 _ _ _ (evalIdentity_93 _ _)⟩
     exact ⟨(primrecGtUnpair u u.2).1, mulIdentity_28 _ _ _ fun i => (aevalIdentityCharZeroGt _ _ _).trans (by simp only [evalIdentity_93, evalIdentity_42]; exact hm u i)⟩

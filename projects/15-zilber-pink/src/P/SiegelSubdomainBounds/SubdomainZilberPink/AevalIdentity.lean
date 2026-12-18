@@ -10,11 +10,11 @@ open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie 
 open SubdomainZilberPink (matrixInProof_2 matrixInProof_65)
 open SubdomainZilberPink.LieCoreConditionCondition (mulMemAdd_4 eqOrNeRoot coreCondition_12 coreCondition_10)
 open SiegelOptimalBounds (IsLarge E Le polynomialIdentity_2 up cardLeMinpoly)
-open PureShimura (LieLattice pts expSym)
+open PureShimura (LieLattice periodPoints expSym)
 open scoped Nat
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g n m N B M : ℕ}
-theorem existsMatrixExpSym (expLeNorm : SubmoduleFinrankCondition) (lin : CardCondition_2) {L : LieLattice n} {J₀ : Fin n → ℝ} {c : UniformlyEncardCondition L J₀ g m} (h₀ : J₀ ∈ pts L) {R : ℕ} (b : IsLarge R)
+theorem existsMatrixExpSym (expLeNorm : SubmoduleFinrankCondition) (lin : CardCondition_2) {L : LieLattice n} {J₀ : Fin n → ℝ} {c : UniformlyEncardCondition L J₀ g m} (h₀ : J₀ ∈ periodPoints L) {R : ℕ} (b : IsLarge R)
     (s1 : (g + g) * (g + g) ≤ R) (s2 : n + m ≤ R) (h1 : ∀ i a b, matrixInProof_38 R (c.ρ i a b)) (h2 : ∀ i a b, matrixInProof_38 R (c.z i a b)) {a : submoduleAddSubmonoid g}
     (z : a ∈ subgroupInProof_19 c.prodMemF) (h : CoreCondition (M * ((E 1 R)! * R !)) a.1 1) :
     ∃ X : Matrix (Fin n) (Fin n) ℤ, expSym M X 1 ∧ subalgebraInProof_9 c a (X.map (Int.cast : ℤ → ℝ)) := by

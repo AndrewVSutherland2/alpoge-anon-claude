@@ -44,7 +44,7 @@ theorem finrankFactorial [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl
   · exact one (tor _ s.R' τ.hw sl' le' τ.evalEqSuccAbove.w.1 N f)
   obtain ⟨realInProof_38, h'⟩ := ex l rep
   have mapDomainEqDegree := s.hy.2.2.1
-  have d : (isKillingDistinct D.L ℂ).det ≠ 0 := detNeZero D.mem
+  have d : (killingMatrix D.L ℂ).det ≠ 0 := detNeZero D.mem
   have caImpl := fun g => aevalIff_3 h (τ.v l) g (f g).1
   have prodEqZero := fun g => prodEqZero h (τ.v l) g h' (f g).2.2
   have ca' : ∀ g, ∀ a ∈ integralBound i.U', (matrixValuationSubring (τ.v l) (realInProof_38 g)).1 *ᵥ a ∈ integralBound i.U' := fun g =>

@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 public import P.BombieriLangHeights.IdealSheafHeights.IsIntegral
 public import P.EffectiveFunctionFields.DivisorialForms.BoundedDegree
 
@@ -161,7 +161,7 @@ theorem hstepAlgebraicIndependent : ArithmeticCondition_78 := by
     rcases O.mem_or_inv_mem c with h | h
     · exact Or.inl (hR.2.2.1 c hq h)
     · exact Or.inr (hR.2.2.1 c⁻¹ hDegreeOfNeZero h)
-  have differentiableOnEqExp : ∀ D : Derivation ℚ M M, (∀ j, ∃ q : ℚ, D (ξ j) = q • ξ j) → ∀ x : M, AlgOfSize g y x →
+  have argumentInProof_397 : ∀ D : Derivation ℚ M M, (∀ j, ∃ q : ℚ, D (ξ j) = q • ξ j) → ∀ x : M, AlgOfSize g y x →
       IsIntegral R (D x / x) := by
     intro D hD x hx
     by_cases hx0 : x = 0
@@ -255,7 +255,7 @@ theorem hstepAlgebraicIndependent : ArithmeticCondition_78 := by
     rw [Algebra.adjoin_union, Algebra.adjoin_eq]
   refine ⟨R ⊔ Algebra.adjoin ℚ (T : Set M), hR.1.sup (Subalgebra.fg_adjoin_finset T), fun r hr => ?_,
     fun s hs hSMemO => le_sup_right (a := R) (Algebra.subset_adjoin ((argumentInProof_289 s).2 ⟨hs, hSMemO⟩)),
-    fun D hD => ⟨fun r hr => ?_, fun s hs => isIntegralInProof_12 le_sup_left (differentiableOnEqExp D hD s hs)⟩⟩
+    fun D hD => ⟨fun r hr => ?_, fun s hs => isIntegralInProof_12 le_sup_left (argumentInProof_397 D hD s hs)⟩⟩
   · exact (sup_le (fun r hr => hR.2.1 r hr) (Algebra.adjoin_le fun z hz => ((argumentInProof_289 z).1 hz).2) :
       R ⊔ Algebra.adjoin ℚ (T : Set M) ≤ O') hr
   · rw [hsup] at hr
@@ -269,7 +269,7 @@ theorem hstepAlgebraicIndependent : ArithmeticCondition_78 := by
           exact isIntegral_zero
         rw [show D r = r * (D r / r) by field_simp]
         exact (isIntegralInProof_3 (le_sup_right (a := R) (Algebra.subset_adjoin hr))).mul
-          (isIntegralInProof_12 le_sup_left (differentiableOnEqExp D hD r hrs))
+          (isIntegralInProof_12 le_sup_left (argumentInProof_397 D hD r hrs))
     | algebraMap q =>
       rw [Derivation.map_algebraMap]
       exact isIntegral_zero

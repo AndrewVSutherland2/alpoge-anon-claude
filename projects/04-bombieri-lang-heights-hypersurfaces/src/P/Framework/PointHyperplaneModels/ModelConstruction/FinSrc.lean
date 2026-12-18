@@ -40,51 +40,51 @@ theorem valuationConditionLeMatrix (S : MetricSpaceCountablePolynomialDep K (eve
   rwa [sub_zero, ← E.srcEqLim _ hFinrankBoundEvalIdentity, ← hConeEquivFrame, ← show toAffinePoint_50.sig = E.U.lim _ from hSigIdentity_3.trans hMeanEqIdentity] at h
 namespace SubringGenEvalCanData
 variable (σ : SubringGenEvalCanData K p)
-theorem powIdentity_51 {Y γ} (h : σ.SrcCompatAevalIffTgtData Y γ) : Y.S ^ 2 = γ.measureLogbPrime σ.B.m := by
+theorem powIdentity_51 {Y γ} (h : σ.SrcCompatAevalIffTgtData Y γ) : Y.S ^ 2 = γ.roundingDeviationSq σ.B.m := by
   obtain ⟨T, E, Φ, -, good, -⟩ := valuationConditionLeMatrix σ.S h.aevalIff_3 0
     (((σ.B.ofWeight γ).zeroNeOneSub.sEqStep _).2 (by rw [matrixEqZero_2, matrixEqZero_2, add_zero]))
   have h₁ := (σ.push E).tendstoAtTop_4 (h.push E) Φ
     (valueNonpos_11 (sumMatrixInl (h.push E).compat (good.1 (σ.X.f 2)) (good.1 (σ.X.h 2))))
   rwa [starIdentityConeIdentityEq σ.S.src.one, SpectralRepresentation.evalIdentityEq] at h₁
-private theorem subMembershipIdentity_20 {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ.B.m l) (Φ : ZModTailDistSigData (l • σ.X) 0) (Ψ : ZModTailDistSigData (l • σ.evalIdentity_3.X) 0)
-    (h : conePairing (σ.S.d.linearMapIff (σ.S.src.a.smul (subgroupZMod_5 p 0 1) Ψ.sig)) (σ.B.subMembership (BoundedWeight.const l).smulLogbPrime (BoundedWeight.const l).logbPrimeSmul 0) ≤
-      conePairing (σ.S.d.linearMapIff Φ.sig) (σ.B.subMembership (BoundedWeight.const l).smulLogbPrime (BoundedWeight.const l).logbPrimeSmul 0)) :
-    σ.S.d.linearMapIff Φ.fromBlocksIdentity = σ.B.subMembership (BoundedWeight.const l).smulLogbPrime (BoundedWeight.const l).logbPrimeSmul 0 := by
+private theorem subMembershipIdentity_20 {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m l) (Φ : ZModTailDistSigData (l • σ.X) 0) (Ψ : ZModTailDistSigData (l • σ.evalIdentity_3.X) 0)
+    (h : conePairing (σ.S.d.linearMapIff (σ.S.src.a.smul (subgroupZMod_5 p 0 1) Ψ.sig)) (σ.B.pointHyperplaneBoxSum (BoundedWeight.const l).roundingDeficit (BoundedWeight.const l).roundingExcess 0) ≤
+      conePairing (σ.S.d.linearMapIff Φ.sig) (σ.B.pointHyperplaneBoxSum (BoundedWeight.const l).roundingDeficit (BoundedWeight.const l).roundingExcess 0)) :
+    σ.S.d.linearMapIff Φ.fromBlocksIdentity = σ.B.pointHyperplaneBoxSum (BoundedWeight.const l).roundingDeficit (BoundedWeight.const l).roundingExcess 0 := by
   set γ : BoundedWeight (p := p) := .const l
   obtain ⟨n₁, -, -, e₁, k₁⟩ := σ.evalRingHomIdentity hl Φ
   obtain ⟨-, -, -, e₂, k₂⟩ := σ.evalIdentity_3.evalRingHomIdentity (by rwa [SpectralRepresentation.evalIdentityIdentity_19]) Ψ
-  have flip : ∀ δ δ', σ.evalIdentity_3.B.subMembership δ δ' 1 = σ.B.subMembership δ' δ 1 := fun δ δ' => by
-    rw [SpectralRepresentation.subMembership, SpectralRepresentation.evalIdentityIdentity_9, SpectralRepresentation.evalIdentityIdentity_9, evalIdentityIdentity, evalIdentityIdentity_3, boxMidIdentityEq, SpectralRepresentation.subMembership]
-  have h₁ : conePairing (σ.S.d.linearMapIff Ψ.fromBlocksIdentity) (σ.B.subMembership γ.smulLogbPrime γ.logbPrimeSmul 1) = 0 :=
-    flip _ _ ▸ (NegZeroBoxCondition.subMembership (fun δ => k₂ δ 1 le_rfl) γ.logbPrimeSmul γ.smulLogbPrime).2
-  have h₂ : radius (σ.B.subMembership γ.smulLogbPrime γ.logbPrimeSmul 0) ^ 2 ≤
-      conePairing (σ.S.d.linearMapIff (σ.S.src.a.smul (subgroupZMod_5 p 0 1) Ψ.sig)) (σ.B.subMembership γ.smulLogbPrime γ.logbPrimeSmul 0) := by
+  have flip : ∀ δ δ', σ.evalIdentity_3.B.pointHyperplaneBoxSum δ δ' 1 = σ.B.pointHyperplaneBoxSum δ' δ 1 := fun δ δ' => by
+    rw [SpectralRepresentation.pointHyperplaneBoxSum, SpectralRepresentation.evalIdentityIdentity_9, SpectralRepresentation.evalIdentityIdentity_9, evalIdentityIdentity, evalIdentityIdentity_3, boxMidIdentityEq, SpectralRepresentation.pointHyperplaneBoxSum]
+  have h₁ : conePairing (σ.S.d.linearMapIff Ψ.fromBlocksIdentity) (σ.B.pointHyperplaneBoxSum γ.roundingDeficit γ.roundingExcess 1) = 0 :=
+    flip _ _ ▸ (NegZeroBoxCondition.subMembership (fun δ => k₂ δ 1 le_rfl) γ.roundingExcess γ.roundingDeficit).2
+  have h₂ : radius (σ.B.pointHyperplaneBoxSum γ.roundingDeficit γ.roundingExcess 0) ^ 2 ≤
+      conePairing (σ.S.d.linearMapIff (σ.S.src.a.smul (subgroupZMod_5 p 0 1) Ψ.sig)) (σ.B.pointHyperplaneBoxSum γ.roundingDeficit γ.roundingExcess 0) := by
     rw [σ.S.d.zModEq, ← existsReflToRingEquiv, matrixIdentity_104, coneIdentityActIdentityEq_2, show σ.S.d.linearMapIff Ψ.sig = _ from e₂, flip, matrixIdentity, ← matrixEqPow]
     exact (zero_add _).ge.trans ((add_le_add_left ((matrixIdentity _ _).trans h₁).ge _).trans (matrixBound _ _ _))
-  obtain ⟨k₃, h₃⟩ := (subMembership_13 σ.B γ.smulLogbPrime γ.logbPrimeSmul zero_ne_one).subMembership γ.logbPrimeSmul γ.smulLogbPrime
+  obtain ⟨k₃, h₃⟩ := (subMembership_13 σ.B γ.roundingDeficit γ.roundingExcess zero_ne_one).subMembership γ.roundingExcess γ.roundingDeficit
   rw [e₁, matrixIdentity (_ ⊞₂ _), (σ.B.subMembership_7 _ _ 1).matrixBound (NegZeroBoxCondition.subMembership (fun δ => k₁ δ 1 le_rfl) _ _).1 k₃, h₃, add_zero,
     matrixIdentity _ (σ.S.d.linearMapIff Φ.fromBlocksIdentity)] at h
   refine xEqY (le_of_eq ?_) (h₂.trans h)
   rw [ZModSubAppLeComapData.linearMapIff, matrixIdentityLipschitzWithEq, n₁, σ.powIdentity_51 (σ.constInProof_3 l), ← (σ.B.subMembership_7 _ _ 0).addMonoidAlgebraEqSupport,
     σ.B.subMembershipIdentity_10 σ.S.tgt.one]
-theorem valuationConditionEqPush {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ.B.m l) :
+theorem valuationConditionEqPush {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m l) :
     ∃ (T : MetricSpaceCountablePolynomialDep K (eventuallyFixingGL p)) (E : Ext σ.S T) (Φ : ZModTailDistSigData ((l • σ.X).topNullCondition E.i) 0), Φ.ValuationCondition E.i ∧
-      T.d.linearMapIff Φ.fromBlocksIdentity = (σ.push E).B.subMembership (BoundedWeight.const l).smulLogbPrime (BoundedWeight.const l).logbPrimeSmul 0 := by
+      T.d.linearMapIff Φ.fromBlocksIdentity = (σ.push E).B.pointHyperplaneBoxSum (BoundedWeight.const l).roundingDeficit (BoundedWeight.const l).roundingExcess 0 := by
   set γ : BoundedWeight (p := p) := .const l
   have keep := fun δ => (σ.B.topBoxCondition δ γ).setoidInProof_5
-  have hz : L2Filtration.PairingsCancelOnSteps (σ.B.ofWeight γ).V (σ.B.ofWeight γ).V' (σ.B.subMembership γ.smulLogbPrime γ.logbPrimeSmul 0) := (σ.B.ofWeight γ).zeroNeOneSub.stepInProof
-    (by simpa only [PerfectRingOnePointTheory.zModIdentity_16] using (keep γ.smulLogbPrime (0 : ZMod p)).2.1) (keep γ.logbPrimeSmul OnePoint.infty).2.2
+  have hz : L2Filtration.PairingsCancelOnSteps (σ.B.ofWeight γ).V (σ.B.ofWeight γ).V' (σ.B.pointHyperplaneBoxSum γ.roundingDeficit γ.roundingExcess 0) := (σ.B.ofWeight γ).zeroNeOneSub.stepInProof
+    (by simpa only [PerfectRingOnePointTheory.zModIdentity_16] using (keep γ.roundingDeficit (0 : ZMod p)).2.1) (keep γ.roundingExcess OnePoint.infty).2.2
   obtain ⟨T, E, Φ, Ψ, good, le⟩ := valuationConditionLeMatrix σ.S (σ.constInProof_3 l).aevalIff_3 _ hz
   obtain ⟨Φ', hMvPolynomialAeval, hTendstoIffDistTendstoZero⟩ := sigIdentity_3 (evalIdentityFinrankBoundEq_2 E.i l σ.X) Φ
   obtain ⟨toAffinePoint_50, insertSubring, -⟩ := sigIdentity_3 ((congrArg PointHyperplaneModel.evalIdentity_3 (evalIdentityFinrankBoundEq_2 E.i l σ.X)).trans (evalIdentityIdentity_6 l _)) Ψ
-  have subMembership : (σ.push E).B.subMembership γ.smulLogbPrime γ.logbPrimeSmul 0 = E.i'.linearMapIff (σ.B.subMembership γ.smulLogbPrime γ.logbPrimeSmul 0) := by
-    rw [SpectralRepresentation.subMembership, SpectralRepresentation.evalIdentityFinrankBoundEq, SpectralRepresentation.evalIdentityFinrankBoundEq]
+  have subMembership : (σ.push E).B.pointHyperplaneBoxSum γ.roundingDeficit γ.roundingExcess 0 = E.i'.linearMapIff (σ.B.pointHyperplaneBoxSum γ.roundingDeficit γ.roundingExcess 0) := by
+    rw [SpectralRepresentation.pointHyperplaneBoxSum, SpectralRepresentation.evalIdentityFinrankBoundEq, SpectralRepresentation.evalIdentityFinrankBoundEq]
     exact (coneIdentity _ _ _ _).symm
   refine ⟨T, E, Φ, good, hTendstoIffDistTendstoZero ▸ (σ.push E).subMembershipIdentity_20 (by rwa [SpectralRepresentation.evalIdentityEq]) Φ' toAffinePoint_50 ?_⟩
   rwa [subMembership, hMvPolynomialAeval, insertSubring]
 private theorem genEqAeval {l : ℝ≥0} (hl : 0 < l) {G γ} (h : σ.SrcCompatAevalIffTgtData G γ) {C : ℝ≥0} (hG : Le G (C • σ.X)) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ≥0), ∃ Y₁ Y₂, IsBoxSum (l • σ.X) (ε • G) Y₁ ∧ IsBoxSum (ε • G) Y₂ (l • σ.X) ∧
-      σ.SrcCompatAevalIffTgtData Y₁ ((BoundedWeight.const l).add (γ.smul ε)) ∧ σ.SrcCompatAevalIffTgtData Y₂ ((BoundedWeight.const l).logbPrime (γ.smul ε)) := by
+      σ.SrcCompatAevalIffTgtData Y₁ ((BoundedWeight.const l).add (γ.smul ε)) ∧ σ.SrcCompatAevalIffTgtData Y₂ ((BoundedWeight.const l).sub (γ.smul ε)) := by
   obtain ⟨R, hR⟩ := PerfectRingOnePointTheory.ptsLeEval γ
   have small : ∀ c : ℝ≥0, ∀ᶠ ε in 𝓝[>] (0 : ℝ≥0), ε * c ≤ l := fun c =>
     (((continuous_mul_const c).tendsto' 0 0 (zero_mul c)).eventually_le_const hl).filter_mono nhdsWithin_le_nhds
@@ -101,7 +101,7 @@ private theorem genEqAeval {l : ℝ≥0} (hl : 0 < l) {G γ} (h : σ.SrcCompatAe
       (σ.constInProof_3 l).aevalIff_3.mprInProof hNullConditionEqAevalIff (boxConditionBox c) (σ.B.add _ _ _ fun _ => rfl)⟩, (s₂.topBoxCondition_2 cG mvPolynomialBound_4).symm,
     hNullConditionEqAevalIff.differentiableGtEval (σ.constInProof_3 l).aevalIff_3 s₂ (PerfectRingOnePointTheory.icoBoxCondition σ.B fun μ hμ =>
       (add_tsub_cancel_of_le ((mul_le_mul_right (hR μ hμ) ε).trans h₂)).symm)⟩
-theorem finSrc {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ.B.m l) {G γ} (h : σ.SrcCompatAevalIffTgtData G γ) {C : ℝ≥0} (hG : Le G (C • σ.X))
+theorem finSrc {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m l) {G γ} (h : σ.SrcCompatAevalIffTgtData G γ) {C : ℝ≥0} (hG : Le G (C • σ.X))
     {N : FiniteMassSubmoduleSystem.{0} K} {a' : Action (eventuallyFixingGL p) N} (i : SubAppZModLeComapData σ.S.src.a a') (Φ : ZModTailDistSigData ((l • σ.X).topNullCondition i) 0) (hΦ : Φ.ValuationCondition i) :
     Φ.AtTopCondition_3 (G.topNullCondition i) 0 := by
   have := σ.B.fin

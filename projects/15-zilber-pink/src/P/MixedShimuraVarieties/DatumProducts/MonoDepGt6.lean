@@ -9,10 +9,10 @@ open PureShimura PureShimura.L MixedShimura.L SubmoduleFinAttributeCandData Sieg
 open SiegelModularVarieties (IdealIndRenameBindData)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 theorem _root_.ModSpecTheory.monoDepGt {infinitePlaceInProof : ℕ} (lb : ModSpecTheory.FrameCondition infinitePlaceInProof) (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanonicalHeightsAddBoundGraphData) (y₀ : SubgroupZModSpanIdentityDerivation) (sumMemMap : SubMembershipIsFormCondition) (traceMemSpan : BaseVarSubMembershipCondition) (l1 : LieMinpolyIdentityCondition) (aevalEqZero : SubgroupZModSubmoduleCondition) (sg : StarRingEndNcardCondition) (finsuppAntidiagIffDegree : ModSpecTheory.ModelSubmoduleSubmoduleCondition infinitePlaceInProof) (addBoundLieClosure : AlgebraicNumbersCondition_3) (rel : ModSpecTheory.InfinitePlaceSubfieldCondition infinitePlaceInProof)
-    (finsuppStrictBound : ModSpecTheory.InfinitePlaceSubmoduleCondition infinitePlaceInProof) (al : ModSpecTheory.MatrixOptCondition infinitePlaceInProof) : ModSpecTheory.InfinitePlaceSubgroupZModCondition_2 infinitePlaceInProof := by
+    (argumentInProof_399 : ModSpecTheory.InfinitePlaceSubmoduleCondition infinitePlaceInProof) (al : ModSpecTheory.MatrixOptCondition infinitePlaceInProof) : ModSpecTheory.InfinitePlaceSubgroupZModCondition_2 infinitePlaceInProof := by
   intro S g
-  refine MixedSiegelBounds.SubringSubCondition_4.mono (MixedSiegelBounds.SubringSubCondition_4.depGt (MixedSiegelBounds.SubringSubCondition_4.depGt (al g) (finsuppStrictBound g)) (MixedSiegelBounds.SubringSubCondition_4.depGt (finsuppAntidiagIffDegree g) (MixedSiegelBounds.SubringSubCondition_4.depGt (rel g) (lb.valueEqZero_17 g)))) ?_
-  rintro M M0 ⟨⟨al, finsuppStrictBound⟩, finsuppAntidiagIffDegree, rel, mu⟩ h3 f b l x₁ n₁ u
+  refine MixedSiegelBounds.SubringSubCondition_4.mono (MixedSiegelBounds.SubringSubCondition_4.depGt (MixedSiegelBounds.SubringSubCondition_4.depGt (al g) (argumentInProof_399 g)) (MixedSiegelBounds.SubringSubCondition_4.depGt (finsuppAntidiagIffDegree g) (MixedSiegelBounds.SubringSubCondition_4.depGt (rel g) (lb.valueEqZero_17 g)))) ?_
+  rintro M M0 ⟨⟨al, argumentInProof_399⟩, finsuppAntidiagIffDegree, rel, mu⟩ h3 f b l x₁ n₁ u
   have bs := fun D => ((S.C D).base M M0 h3).1
   have L := (l1 g b.r b.B).2
   obtain ⟨𝔭, p1, p2⟩ := (a.l.extInProof_3 g b.r).2.1
@@ -155,7 +155,7 @@ theorem _root_.ModSpecTheory.monoDepGt {infinitePlaceInProof : ℕ} (lb : ModSpe
           (Subfield.subset_closure ⟨k, i.2, rfl⟩)))), rfl⟩ ((ev p).trans (mul_eq_zero_of_right _ z))
       exact (mul_eq_zero.1 ((ev w).symm.trans this)).resolve_left (pow_ne_zero _ (inv_ne_zero hk))
     have hCountableRange := al b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)
-    have evalEqFderiv := (finsuppStrictBound b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)).2
+    have evalEqFderiv := (argumentInProof_399 b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)).2
     have argumentInProof_159 : ∀ x z x', submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) x x' → submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) z x' → z ∈ submoduleSubmodule l x := fun x z x' c d =>
       ⟨⟨d.1.1.1, by simpa using sub_mem c.2.1.2 d.2.1.2⟩, d.1.2.1, by simpa using sub_mem c.2.2.2.1.2 d.2.2.2.1.2⟩
     obtain ⟨_, ⟨x', d, x, w, rfl⟩, hZImpl⟩ := evalEqFderiv _ {Z | ∃ x' ∈ fixedFieldMemIcc (B := b.B.up h) M {p'}, ∃ x, submoduleInProof_25 l lieInProof_139 (v *ᵥ t₀) x x' ∧ Z = fixedFieldMemIcc M (submoduleSubmodule l x)} s0

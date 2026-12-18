@@ -14,7 +14,7 @@ open InvariantKernel (matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCon
 open LT.A (valuationSubringArithmeticAction finsuppIdentity_13 endIdentityTorsionPointsEq)
 variable {n r : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} {E : dualNumber} {A : Matrix (Fin r) (Fin r) ℤ}
 
-theorem pderivGtComapIdentity (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ pts L) (cm : FiniteDimensionalStarCondition E) (σ : valuationSubringArithmeticAction) : TwoNegCondition_2 A (P.μ σ) := by
+theorem pderivGtComapIdentity (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ periodPoints L) (cm : FiniteDimensionalStarCondition E) (σ : valuationSubringArithmeticAction) : TwoNegCondition_2 A (P.μ σ) := by
   rintro _ ⟨i, m, o, rfl⟩
   have pderivGt := (LT.M.PullBindCondition.pderivGt P cm σ).2
   have k : ∀ (w : LT.M.G L) (c : ℂ), ad L ℂ (comapIdentity J) *ᵥ w = (I * c) • w ↔ ⁅show LT.M.G L from (2 : ℂ) • comapIdentity J, w⁆ = (c * (2 * I)) • w :=
@@ -77,8 +77,8 @@ theorem existsMatrixFull (mv : IsAlgClosedCharZeroCondition_3) (tb : MatrixSubmo
     exact ⟨σ, if_pos k⟩
   · split_ifs with k
     exacts [.inl ⟨_, ⟨σ, k, rfl⟩, rfl⟩, .inr ⟨_, valuationSubringInProof_2 σ k, (neg_neg _).symm⟩]
-theorem matrixEqMul_51 {D : Dt} {m : ℕ} {ϱ : Fin D.n → FlipCondition m ℚ} {q : ℚ} (h : ∀ x, (matrixZModIdentity ϱ x * matrixZModIdentity ϱ x).trace = q * (x ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ x))
-    (v : MatrixMvPolynomialCondition D.n ℝ) : ((∑ k, v k • matrixInProof_6 (ϱ k)) ^ 2).trace = q * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) := ofReal_injective (by
+theorem matrixEqMul_51 {D : Dt} {m : ℕ} {ϱ : Fin D.n → FlipCondition m ℚ} {q : ℚ} (h : ∀ x, (matrixZModIdentity ϱ x * matrixZModIdentity ϱ x).trace = q * (x ⬝ᵥ killingMatrix D.L ℂ *ᵥ x))
+    (v : MatrixMvPolynomialCondition D.n ℝ) : ((∑ k, v k • matrixInProof_6 (ϱ k)) ^ 2).trace = q * (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) := ofReal_injective (by
   rw [ofReal_mul, LT.A.comapIdentityIdentity_13, ofReal_ratCast, ← h]
   simp [sq, trace, mul_apply, matrixZModIdentity, matrixInProof_8, matrixInProof_6, comapIdentity, Matrix.sum_apply])
 
@@ -124,7 +124,7 @@ theorem aevalIdentityPsi : LieCanonicalHeightsCondition := by
   have submoduleMatrix : 0 < #{m ∈ s | wt A ϖ m o = 1} := card_pos.2 ((t.ws.expBound_6 o).imp fun _ => mem_filter.2)
   generalize #{m ∈ s | wt A ϖ m o = 1} = N' at p1 submoduleMatrix
   have pr : 0 < q * N₀ / N' ∧ ∀ i, ∀ y ∈ D.X, aevalIff_2 (τ i) y = y → ∀ v ∈ D.pp y, aevalIff_2 (τ i) v = v →
-      ((∑ k, v k • matrixInProof_6 (ϱ k)) ^ 2 * matrixInProof_6 (e i)).trace = (q * N₀ / N' : ℚ) * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) := ⟨by positivity, fun i y u1 primrecGtUnpair v wittVector u4 => by
+      ((∑ k, v k • matrixInProof_6 (ϱ k)) ^ 2 * matrixInProof_6 (e i)).trace = (q * N₀ / N' : ℚ) * (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) := ⟨by positivity, fun i y u1 primrecGtUnpair v wittVector u4 => by
     rw [eq_div_of_mul_eq (by positivity) (((p1 i).2.2 y u1 primrecGtUnpair).2 v wittVector u4), matrixEqMul_51 hq]
     push_cast
     ring⟩

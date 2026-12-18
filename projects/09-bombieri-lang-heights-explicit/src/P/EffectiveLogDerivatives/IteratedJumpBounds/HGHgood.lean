@@ -10,7 +10,7 @@ open Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives
 
 theorem hGHgood : JumpConditionCondition_11 := by
   intro A hA G' hG'
-  have hgood : ValuationCondition A := hA.1
+  have hgood : IsGrowthFunction A := hA.1
   have hlift : Lift A G' := ⟨hgood, fun b => by
     have h := hgood.powLeJump (i := 1) (by norm_num) b
     rw [pow_one] at h

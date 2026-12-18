@@ -61,8 +61,8 @@ def NumberFieldHeightOneSpectrum_38 : Prop :=
 
 def ValuationNumberFieldCondition : Prop :=
   ∀ (E F : Type) [Field E] [Field F] [NumberField E] [NumberField F] (φ : E →+* F)
-    (w : HeightOneSpectrum (𝓞 F)), ∃ (finsuppStrictBound : HeightOneSpectrum (𝓞 E)) (c : ℕ), 0 < c ∧
-      ∀ x : E, Core.numberFieldHeightOneSpectrum w (φ x) = Core.numberFieldHeightOneSpectrum finsuppStrictBound x ^ c
+    (w : HeightOneSpectrum (𝓞 F)), ∃ (argumentInProof_399 : HeightOneSpectrum (𝓞 E)) (c : ℕ), 0 < c ∧
+      ∀ x : E, Core.numberFieldHeightOneSpectrum w (φ x) = Core.numberFieldHeightOneSpectrum argumentInProof_399 x ^ c
 
 def SubalgebraValuationCondition_2 : Prop :=
   ∀ (E F : Type) [Field E] [Field F] [NumberField E] [NumberField F] (φ : E →+* F)
@@ -98,10 +98,10 @@ def NumberFieldFinrankCondition_97 : Prop :=
 
 def NumberFieldHeightOneSpectrum_91 : Prop :=
   ∀ (E F : Type) [Field E] [Field F] [NumberField E] [NumberField F] (φ : E →+* F)
-    (w : HeightOneSpectrum (𝓞 F)) (finsuppStrictBound : HeightOneSpectrum (𝓞 E)) (c : ℕ), 0 < c →
-    (∀ x : E, Core.numberFieldHeightOneSpectrum w (φ x) = Core.numberFieldHeightOneSpectrum finsuppStrictBound x ^ c) →
+    (w : HeightOneSpectrum (𝓞 F)) (argumentInProof_399 : HeightOneSpectrum (𝓞 E)) (c : ℕ), 0 < c →
+    (∀ x : E, Core.numberFieldHeightOneSpectrum w (φ x) = Core.numberFieldHeightOneSpectrum argumentInProof_399 x ^ c) →
     ∀ (y q : Fin 5 → E) (T : ℕ), Core.TaylorExpansionImpl w (fun i => φ (y i)) (fun i => φ (q i)) T →
-      Core.TaylorExpansionImpl finsuppStrictBound y q T
+      Core.TaylorExpansionImpl argumentInProof_399 y q T
 
 def NumberFieldValuationCondition_4 : Prop :=
   ∀ (E F : Type) [Field E] [Field F] [NumberField E] [NumberField F] (φ : E →+* F)

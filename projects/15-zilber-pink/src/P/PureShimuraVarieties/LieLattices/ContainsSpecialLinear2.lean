@@ -42,7 +42,7 @@ def TopPrimeCondition_2 (S : EvenAevalIdentityValuationData) : Prop := ∀ (D : 
 def PrimeTopCondition (S : EvenAevalIdentityValuationData) : Prop := ∀ D, Top.CastAddCondition D → ∀ (r₀ : ℕ) [Fact r₀.Prime], 2 < r₀ → ∃ (c c' : ℕ) (ζ : ℂ), 0 < c ∧ IsAlgebraic ℚ ζ ∧
   ∀ p (v : MatrixSubmoduleArithmeticAction p) y γ, subringInProof_5 D r₀ y → expSym r₀ (γ r₀) 1 → c' < p → v.σ ζ = ζ → ValuationCondition (S.C D) v y → (S.C D).SrcTgtCoreConditionToRData v.σ y y γ →
     ∃ E e x w 𝔱 δ₀ δ, SubmoduleParSubalgebraMatrixBindData (S.C D) v r₀ y γ c E e x w 𝔱 δ₀ δ ∧ e ∣ natDegreeBound c p ∧ TrdegOverCondition_2 p (p ^ c') γ w δ
-def BoxSubmoduleCondition (S : EvenAevalIdentityValuationData) : Prop := NumberFieldDifferentiableOnCondition → ∀ D, Top.CastAddCondition D → ∀ (r₀ : ℕ) [Fact r₀.Prime], 2 < r₀ → ∃ c c' : ℕ, 0 < c ∧
+def BoxSubmoduleCondition (S : EvenAevalIdentityValuationData) : Prop := UniformZeroFreeStrip → ∀ D, Top.CastAddCondition D → ∀ (r₀ : ℕ) [Fact r₀.Prime], 2 < r₀ → ∃ c c' : ℕ, 0 < c ∧
   ∀ y k η U (t : MatrixMvPolynomialCondition D.n ℤ) (B : ℕ), subringInProof_5 D r₀ y → (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η → D.IntegralIdentityLogCondition U y → D.MatrixSubmoduleCondition U B →
   (∀ i, |t i| ≤ B) → zeroLocusGt t ∈ U → (∀ a ∈ U, ad D.L ℚ (zeroLocusGt t) *ᵥ a = 0) →
   (∀ a ∈ U, (∀ a' ∈ U, ad D.L ℚ a *ᵥ a' = 0) → ∀ b, ad D.L ℚ (zeroLocusGt t) *ᵥ b = 0 → ad D.L ℚ a *ᵥ b = 0) →
@@ -72,7 +72,7 @@ def intermediateFieldInProof_12 (A : Subring R) (ϖ : Rˣ) (lam : Fin l → ℤ)
   k ∈ intermediateFieldInProof_13 H Ψ A ∧ H.finrankEqSubmodule (-lam) ϖ * k * H.finrankEqSubmodule lam ϖ ∈ intermediateFieldInProof_13 H Ψ A
 def Loc (Q : ∀ {n l : ℕ} (_ : SingleSubmoduleSpanCoprimeData n l) (_ : Set (Fin l → ℤ)) (_ : ℕ) (F : Type) [Field F], ValuationSubring F → Fˣ → Prop) :
     Prop := ∀ n l (H : SingleSubmoduleSpanCoprimeData n l) (Ψ : AddSubgroup (Fin l → ℤ)),
-  (∀ i, ad H.L ℤ (Pi.single i 1) ^ 3 = 0 ∨ H.wt i = 0) → (isKillingDistinct H.L ℚ).det ≠ 0 →
+  (∀ i, ad H.L ℤ (Pi.single i 1) ^ 3 = 0 ∨ H.wt i = 0) → (killingMatrix H.L ℚ).det ≠ 0 →
   (∀ f : Fin n → ℤ, (∀ i j k, H.L.c i k j ≠ 0 → f k = f i + f j) → ∃ lam, ∀ i, f i = H.wt i ⬝ᵥ lam) →
   ∃ c : ℕ, ∀ (F : Type) [Field F] (O : ValuationSubring F) (ϖ : Fˣ) (hϖ : ϖ.1 ∈ O),
     IsLocalRing.maximalIdeal O = Ideal.span {⟨ϖ.1, hϖ⟩} → IsNoetherianRing O → IsUnit (c.factorial : O) →

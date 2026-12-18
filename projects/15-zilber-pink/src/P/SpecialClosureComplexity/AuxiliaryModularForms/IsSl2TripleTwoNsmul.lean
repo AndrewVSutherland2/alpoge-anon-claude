@@ -97,8 +97,8 @@ theorem subalgebraValuationSubring.isSl2TripleInProof (h : subalgebraValuationSu
     by rw [← hValuationSubringGtPowerSeries, t.2], by rw [← hValuationSubringGtPowerSeries, t.3, two_nsmul, map_add], by rw [← hValuationSubringGtPowerSeries, t.4, two_nsmul, map_neg, map_add]⟩
 theorem fderivIdentity (s : SubringCoeffCondition L S) (s' : SubringCoeffCondition L' S') (h : subalgebraValuationSubring L S P) (h' : subalgebraValuationSubring L' S' e) (a1 : ∀ a b, A *ᵥ colIdentity L a b = colIdentity L' (A *ᵥ a) (A *ᵥ b))
     (a2 : ∀ a ∈ S, A *ᵥ a ∈ S') (a3 : ∀ b, ∃ a ∈ S, (e * A) *ᵥ a = e *ᵥ b) (d : e * A * P ≠ 0) {κ : FlipCondition n ℂ} {κ' : FlipCondition n' ℂ}
-    (k : isKillingDistinct L ℂ * κ = 1) (k' : κ' * isKillingDistinct L' ℂ = 1) : (∀ a ∈ S, (e * A) *ᵥ a = (e * A) *ᵥ P *ᵥ a) ∧ ∃ g : PrimrecConstCondition n n' ℂ, g * e = g ∧
-      P * g = g ∧ g * (e * A * P) = P ∧ ∃ m m' : ℕ, 0 < m ∧ m ≤ n * (2 * n) ^ 2 ∧ (m : ℂ) • P = (m' : ℂ) • (g * κ' * (gᵀ * isKillingDistinct L ℂ)) := by
+    (k : killingMatrix L ℂ * κ = 1) (k' : κ' * killingMatrix L' ℂ = 1) : (∀ a ∈ S, (e * A) *ᵥ a = (e * A) *ᵥ P *ᵥ a) ∧ ∃ g : PrimrecConstCondition n n' ℂ, g * e = g ∧
+      P * g = g ∧ g * (e * A * P) = P ∧ ∃ m m' : ℕ, 0 < m ∧ m ≤ n * (2 * n) ^ 2 ∧ (m : ℂ) • P = (m' : ℂ) • (g * κ' * (gᵀ * killingMatrix L ℂ)) := by
   have f1 : ∀ a ∈ S, ∀ b, (e * A) *ᵥ colIdentity L a b = colIdentity L' ((e * A) *ᵥ a) ((e * A) *ᵥ b) := fun a u b => by
     simp only [← mulVec_mulVec, a1, h'.hom s' (s'.sub _ (a2 a u))]
   have f2 : ∀ a, e *ᵥ (e * A) *ᵥ a = (e * A) *ᵥ a := fun a => by rw [← mulVec_mulVec, h'.eeImpl]
@@ -117,15 +117,15 @@ theorem fderivIdentity (s : SubringCoeffCondition L S) (s' : SubringCoeffConditi
   have subgroupInProof_2 : g * (f * P) = P := ext_iff_mulVec.2 fun w => sub_eq_zero.1 (f3Impl _ (by
     rw [mulVec_sub, h.eeImpl, mulVec_mulVec, ← Matrix.mul_assoc, g2]) (by
     rw [mulVec_sub, mulVec_mulVec, ← Matrix.mul_assoc, continuousLinearMapInProof, ← mulVec_mulVec, ← mulVec_mulVec, f2, sub_self]))
-  have t1 : ∀ a b, lamNeZero_2 L ((P * κ * (fᵀ * isKillingDistinct L' ℂ * f)) *ᵥ b) a = lamNeZero_2 L' (f *ᵥ b) (f *ᵥ P *ᵥ a) := fun a b => by
-    rw [← mulVec_mulVec, ← mulVec_mulVec, h.mulBoundInProof, lamNeZero_2, traceIdentityTraceMulCommEq, mulVec_mulVec _ (isKillingDistinct L ℂ), k, one_mulVec, ← mulVec_mulVec,
+  have t1 : ∀ a b, lamNeZero_2 L ((P * κ * (fᵀ * killingMatrix L' ℂ * f)) *ᵥ b) a = lamNeZero_2 L' (f *ᵥ b) (f *ᵥ P *ᵥ a) := fun a b => by
+    rw [← mulVec_mulVec, ← mulVec_mulVec, h.mulBoundInProof, lamNeZero_2, traceIdentityTraceMulCommEq, mulVec_mulVec _ (killingMatrix L ℂ), k, one_mulVec, ← mulVec_mulVec,
       ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, traceIdentityTraceMulCommEq]
-  obtain ⟨z, t2⟩ := h.detEqMatrix_2 (P * κ * (fᵀ * isKillingDistinct L' ℂ * f)) fun b u => ⟨by
+  obtain ⟨z, t2⟩ := h.detEqMatrix_2 (P * κ * (fᵀ * killingMatrix L' ℂ * f)) fun b u => ⟨by
     rw [mulVec_mulVec, ← mul_assoc, ← mul_assoc, h.id], fun a w => s.ext fun c => by
       rw [t1, f1 a w, lamNeZero_2, lamNeZero_2, vecMulTransposeDotProductMulVecEq, vecMulTransposeDotProductMulVecEq, ← lamNeZero_2, ← lamNeZero_2, t1, ← colIdentity, ← colIdentity, h.specIdentity_2 s (s.sub a w), f1 a w]⟩
   have t3Impl : ∀ a b, lamNeZero_2 L' (f *ᵥ P *ᵥ b) (f *ᵥ P *ᵥ a) = z * lamNeZero_2 L (P *ᵥ b) a := fun a b => by
     rw [← t1, mulVec_mulVec, t2, smul_mulVec, lamNeZero_2, smul_dotProduct, smul_eq_mul]
-  have univPiFinset : isKillingDistinct L' ℂ * (f * P) = z • (gᵀ * isKillingDistinct L ℂ) := Matrix.ext fun i j => by
+  have univPiFinset : killingMatrix L' ℂ * (f * P) = z • (gᵀ * killingMatrix L ℂ) := Matrix.ext fun i j => by
     have := t3Impl (Pi.single j 1) (g *ᵥ Pi.single i 1)
     rw [mulVec_mulVec _ P, g2, mulVec_mulVec _ f, continuousLinearMapInProof, h'.mulBoundInProof, f2, lamNeZero_2, lamNeZero_2, ← vecMul_transpose g, ← dotProduct_mulVec] at this
     simp only [mulVec_mulVec] at this
@@ -144,8 +144,8 @@ theorem fderivIdentity (s : SubringCoeffCondition L S) (s' : SubringCoeffConditi
 
 variable {D : Dt} {U : CoeffConstantZeroCondition D.n} {y : MatrixMvPolynomialCondition D.n ℝ}
 theorem ofRealIdentity_7 {a b c : ℕ} (A : PrimrecConstCondition a b ℚ) (B : PrimrecConstCondition b c ℚ) : matrixInProof_8 (A * B) = matrixInProof_8 A * matrixInProof_8 B := Matrix.map_mul (f := Rat.castHom ℂ)
-theorem matrixEqOne_44 (D : Dt) : isKillingDistinct D.L ℂ * matrixInProof_8 (isKillingDistinct D.L ℚ)⁻¹ = 1 := by
-  rw [show isKillingDistinct D.L ℂ = matrixInProof_8 (isKillingDistinct D.L ℚ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, ← ofRealIdentity_7,
+theorem matrixEqOne_44 (D : Dt) : killingMatrix D.L ℂ * matrixInProof_8 (killingMatrix D.L ℚ)⁻¹ = 1 := by
+  rw [show killingMatrix D.L ℂ = matrixInProof_8 (killingMatrix D.L ℚ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, ← ofRealIdentity_7,
     mul_nonsing_inv _ (detNeZero D.mem).isUnit]
   exact Matrix.map_one _ Rat.cast_zero Rat.cast_one
 theorem integralBound_7 {m : ℕ} {A B : PrimrecConstCondition m D.n ℂ} (h : ∀ a ∈ U, A *ᵥ linearMapCompLeft D.n a = B *ᵥ linearMapCompLeft D.n a) : ∀ a ∈ integralBound U, A *ᵥ a = B *ᵥ a :=
@@ -157,8 +157,8 @@ theorem denDvdQ (o : D.SubSubmoduleCondition U y) (s : SubringCoeffCondition D.L
   refine ⟨N, n2Impl, n1, fun a => ?_⟩
   obtain ⟨v, v1, v2⟩ := subEqZero_6 U (fun _ => TorCondition.wEqZero o) (zeroLocusGt a)
   have e1 : ∀ x ∈ integralBound U, lamNeZero_2 D.L (linearMapCompLeft D.n (zeroLocusGt a - v)) x = 0 := fun x u => (toBilin'_apply' _ _ _).symm.trans
-    ((integralBoundLeLinearMap (S := LinearMap.ker (toBilin' (isKillingDistinct D.L ℂ) _))).2 (fun c w => (toBilin'_apply' _ _ _).trans (by
-      simpa [linearMapCompLeft, isKillingDistinct, mulVec, dotProduct] using congrArg (Rat.cast (K := ℂ)) (v2 c w))) u)
+    ((integralBoundLeLinearMap (S := LinearMap.ker (toBilin' (killingMatrix D.L ℂ) _))).2 (fun c w => (toBilin'_apply' _ _ _).trans (by
+      simpa [linearMapCompLeft, killingMatrix, mulVec, dotProduct] using congrArg (Rat.cast (K := ℂ)) (v2 c w))) u)
   have e2 : (∑ P ∈ T, id P) *ᵥ linearMapCompLeft D.n (zeroLocusGt a) = linearMapCompLeft D.n v := by
     rw [sum_mulVec, ← t2 _ (qParamIff v1)]
     exact Finset.sum_congr rfl fun P u => sub_eq_zero.1 ((mulVec_sub _ _ _).symm.trans (s.mulEqZero fun x => (((t1 P).1 u).mulBoundInProof _ _).trans

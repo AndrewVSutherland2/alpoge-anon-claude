@@ -15,7 +15,7 @@ theorem toAlgebraAlgebraicClosure_2 : CorollariesCondition_298 := by
   let ι : AlgebraicClosure F →ₐ[F] ℂ := IsAlgClosed.lift
   have hT' : addOrderOf (Affine.Point.map (W' := W) ι T) = p := by
     rw [addOrderOf_injective _ (Affine.Point.map_injective (W' := W) (f := ι)), hT]
-  have hValueNeZero_15 : (W.baseChange ℂ).Δ ≠ 0 := by
+  have argumentInProof_429 : (W.baseChange ℂ).Δ ≠ 0 := by
     rw [baseChange, map_Δ]
     exact (map_ne_zero_iff _ σ.injective).2 hΔ
   have infinitePlaceInProof_41 : icoTwoCubic (W.baseChange ℂ) p (Affine.Point.map (W' := W) ι T) = σ ρ := by
@@ -24,7 +24,7 @@ theorem toAlgebraAlgebraicClosure_2 : CorollariesCondition_298 := by
   have hj : (W.baseChange ℂ).c₄ ^ 3 / (W.baseChange ℂ).Δ = σ (jInv W) := by
     rw [baseChange, map_c₄, map_Δ, jInv, map_div₀, map_pow]
     rfl
-  have := hC (W.baseChange ℂ) p _ hValueNeZero_15 hp hp3 hT'
+  have := hC (W.baseChange ℂ) p _ argumentInProof_429 hp hp3 hT'
   rwa [hj, infinitePlaceInProof_41] at this
 
 end Corollaries.WeierstrassCurveBaseChangeTheory

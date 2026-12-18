@@ -64,10 +64,10 @@ theorem zModGtBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
     (J' : ∀ α, w.AtTopMeasureCondition sc (e.matrixInProof_10 a Q α) (st' α)) (famZMod_32 : ∀ π, w.AtTopMeasureCondition sc (Q (e.lo π)) (st' (e.lo π)))
     (Z : FamImpl w (Box q)) {d e₁ : ℝ}
     (hle : Le zMod_2 (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t subringInProof_71 fun v =>
-        comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) Z d)
+        comap (e.boxShearEquiv (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) Z d)
     (valuationAlgebraMap_5 : CondSuccCondition (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd fixInProof_2 wi)
         (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t subringInProof_71 fun v =>
-          comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+          comap (e.boxShearEquiv (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
         (famBox_6 e fixInProof_2 (fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun π => (famZMod_32 π).toNeZeroSubmoduleZModDigitsData.toFamImpl)) e₁) :
     Le zMod_2 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
       (toExtLeMatrix 1 e.boxInProof_4 e.mvPowerSeries_5 (distDistBound 1 (e.boxInProof_6 a wi) (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z)))

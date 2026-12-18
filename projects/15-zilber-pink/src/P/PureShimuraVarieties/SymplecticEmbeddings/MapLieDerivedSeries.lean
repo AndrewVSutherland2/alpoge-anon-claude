@@ -32,7 +32,7 @@ theorem isNilpotentEqZero : IsNilpotent (ρ e) := ⟨Fintype.card ι, by
       ((Submodule.mem_comap (f := ρ.toLinearMap)).1 (valuationBound_13 (fun x y => by
         exact Submodule.subset_span ⟨_, ⟨x, rfl⟩, _, ⟨y, rfl⟩, (ρ.map_lie x y).symm⟩) e)) {t} (fun s a b c _ _ _ => by
           rwa [show b = 0 by simpa using c, add_zero]) rfl v0 hvImpl
-    have := SymplecticEmbeddings.intermediateFieldMemHomogeneous (X := Z) ⊥ fun s w finsuppStrictBound hw => by simpa using ev s w finsuppStrictBound hw
+    have := SymplecticEmbeddings.intermediateFieldMemHomogeneous (X := Z) ⊥ fun s w argumentInProof_399 hw => by simpa using ev s w argumentInProof_399 hw
     simpa [tr, d0.ne'] using this⟩
 open IsNilpotent LinearMap in
 theorem cIdentity_6 : ∃ φ : Matrix ι ι ℂ →ₐ[ℂ] Matrix ι ι ℂ, (∀ x, φ (ρ x) = ρ (x + ⁅e, x⁆ + (2 : ℂ)⁻¹ • ⁅e, ⁅e, x⁆⁆)) ∧
@@ -162,8 +162,8 @@ theorem withLpEqStar {x : 𝔤} (m : x ∈ Z ⊔ (E ⊔ V.toSubmodule)) (h : ∀
 theorem matrixInProof_91 {x : 𝔤} (p : x ∈ V) (q : x ∈ E) : x = 0 :=
   congrArg Subtype.val (xEqZero_12.1 ‹IsKilling ℂ V› ⟨x, p⟩ fun y => Subtype.ext (s.c x q _ (V.lie_mem p y.2)))
 variable (rk : E ≤ Submodule.span ℂ {b | ∃ (ω : End ℂ 𝔤), ∃ a ∈ H, (∀ x w : 𝔤, ⁅x, ω w⁆ = ω ⁅x, w⁆) ∧ b = ω a})
-  (hMap : (∀ z : V, (∀ x ∈ s.prodMemF, ⁅z, x⁆ = 0) → z = 0) ∧ IsKilling ℂ s.prodMemF)
-include rk hMap
+  (argumentInProof_413 : (∀ z : V, (∀ x ∈ s.prodMemF, ⁅z, x⁆ = 0) → z = 0) ∧ IsKilling ℂ s.prodMemF)
+include rk argumentInProof_413
 theorem equivPerm : (∀ x ∈ E ⊔ V.toSubmodule, (∀ w ∈ submoduleInProof_50 Z E H V, ⁅x, w⁆ = 0) → x = 0) ∧
     ∀ x ∈ submoduleInProof_50 Z E H V, (∀ w ∈ submoduleInProof_50 Z E H V, ⁅x, ⁅x, w⁆⁆ = 0) → x = 0 := by
   have k1Impl : ∀ x ∈ E, (∀ w ∈ submoduleInProof_50 Z E H V, ⁅x, ⁅x, w⁆⁆ = 0) → x = 0 := fun x m h => s.e.2 x m fun y p =>
@@ -175,14 +175,14 @@ theorem equivPerm : (∀ x ∈ E ⊔ V.toSubmodule, (∀ w ∈ submoduleInProof_
         h w ⟨q, add_sub_cancel_left z w ▸ Submodule.sub_mem_sup u v⟩, map_zero]) (rk p)
   refine ⟨fun x m h => ?_, fun x m h => ?_⟩
   · obtain ⟨e, p, v, q, rfl⟩ := Submodule.mem_sup.1 m
-    obtain rfl : v = 0 := congrArg Subtype.val (hMap.1 ⟨v, q⟩ fun y t => Subtype.ext (s.matrixInProof_91 (V.lie_mem q y.2) (by
+    obtain rfl : v = 0 := congrArg Subtype.val (argumentInProof_413.1 ⟨v, q⟩ fun y t => Subtype.ext (s.matrixInProof_91 (V.lie_mem q y.2) (by
       obtain ⟨a, u, b, o, r⟩ := Submodule.mem_sup.1 t
       change ⁅v, y.1⁆ ∈ E
       rw [← s.c.eq p y.2, show y.1 = a + b from r.symm, lie_add, h a u, zero_add]
       exact s.toSubmoduleInProof_2 _ (Submodule.mem_sup_right m) b o)))
     exact k1Impl _ (add_mem p E.zero_mem) fun w t => by rw [h w t, lie_zero]
   · obtain ⟨e, p, v, q, rfl⟩ := Submodule.mem_sup.1 m.1
-    obtain rfl : v = 0 := congrArg (·.1.1) (xEqZero_12.1 hMap.2 ⟨⟨v, q⟩, show v ∈ _ ⊔ E from
+    obtain rfl : v = 0 := congrArg (·.1.1) (xEqZero_12.1 argumentInProof_413.2 ⟨⟨v, q⟩, show v ∈ _ ⊔ E from
       add_sub_cancel_left e v ▸ Submodule.sub_mem_sup m p⟩ fun y =>
       Subtype.ext (Subtype.ext (s.matrixInProof_91 (V.lie_mem q (V.lie_mem q y.1.2)) (by
         obtain ⟨a, u, b, o, r⟩ := Submodule.mem_sup.1 y.2
@@ -192,13 +192,13 @@ theorem equivPerm : (∀ x ∈ E ⊔ V.toSubmodule, (∀ w ∈ submoduleInProof_
     exact k1Impl _ (add_mem p E.zero_mem) h
 theorem inlEqMvPolynomial : submoduleInProof_50 Z E H V ≤ H ∧ ∀ x ∈ Z ⊔ (E ⊔ V.toSubmodule), (∀ w ∈ submoduleInProof_50 Z E H V, ⁅x, w⁆ ∈ submoduleInProof_50 Z E H V) → x ∈ H ⊔ Z := by
   let S : LieSubalgebra ℂ 𝔤 := ⟨submoduleInProof_50 Z E H V, fun a b => (s.mvPowerSeriesDvdDiagonal _ a.2 _ b).1⟩
-  have : IsKilling ℂ S := xEqZero_12.2 fun x a => Subtype.ext ((s.equivPerm rk hMap).2 _ x.2 fun y m => congrArg Subtype.val (a ⟨y, m⟩))
+  have : IsKilling ℂ S := xEqZero_12.2 fun x a => Subtype.ext ((s.equivPerm rk argumentInProof_413).2 _ x.2 fun y m => congrArg Subtype.val (a ⟨y, m⟩))
   refine ⟨fun x m => valuationBound_13 (𝔤 := S) (Q := H.comap S.toSubmodule.subtype) (fun a b => (s.mvPowerSeriesDvdDiagonal _ a.2.2 _ b.2).2) ⟨x, m⟩, fun x m h => ?_⟩
   obtain ⟨z, a, b⟩ := subMemQ ((LieAlgebra.ad ℂ 𝔤).comp S.incl) (P := ⨅ w : S, (submoduleInProof_50 Z E H V).comap (LieAlgebra.ad ℂ 𝔤 w))
     (le_iInf fun w y p => S.lie_mem w.2 p) (fun w y p => (Submodule.mem_iInf _).1 p w) (m := x)
     ((Submodule.mem_iInf _).2 fun w => show ⁅w.1, x⁆ ∈ _ from lie_skew w.1 x ▸ neg_mem (h _ w.2))
   obtain ⟨u, p, v, q, rfl⟩ := Submodule.mem_sup.1 (sub_sub_cancel x z ▸ sub_mem m (Submodule.mem_sup_right b.1))
-  obtain rfl := (s.equivPerm rk hMap).1 v q fun w t => by
+  obtain rfl := (s.equivPerm rk argumentInProof_413).1 v q fun w t => by
     rw [← s.z.eq p (Submodule.mem_sup_right t.1), ← lie_skew, show ⁅w, u + v⁆ = 0 from a ⟨w, t⟩,
       neg_zero]
   exact sub_add_cancel x (u + 0) ▸ add_mem b.2 (Submodule.mem_sup_right (add_mem p Z.zero_mem))
@@ -220,11 +220,11 @@ theorem sMemEval (fx : NumberFieldSubringCondition) [FiniteDimensional ℂ 𝔤]
     (∀ x ∈ submoduleInProof_50 Z E H V, (∀ w ∈ submoduleInProof_50 Z E H V, ⁅x, ⁅x, w⁆⁆ = 0) → x = 0) ∧ submoduleInProof_50 Z E H V ≤ H ∧
       (∀ x : 𝔤, (∀ b ∈ Z ⊔ E ⊔ submoduleInProof_50 Z E H V, ⁅x, b⁆ = 0) → ∀ b ∈ V, ⁅x, b⁆ = 0) ∧
       ∀ m (σ : V →ₗ⁅ℂ⁆ FlipCondition m ℂ), InjInjectivePadicValNatData (Set.range a) σ → ∀ x, σ x ∈ Algebra.adjoin ℂ (σ '' s.prodMemF) := by
-  have hMap := zEqIsKilling R i s.prodMemF (Set.forall_mem_range.2 fun t => (c1 t).2) g
+  have argumentInProof_413 := zEqIsKilling R i s.prodMemF (Set.forall_mem_range.2 fun t => (c1 t).2) g
   choose α α' p p' e e' k using ht
   let ν : T → V := fun t => ⟨α t (a t), (p t).mvPolynomialIff _ s.valuationStrictBound _ (a t).2⟩
   have n1 : ∀ t, α t (μ t) - ν t ∈ Z ⊔ E := fun t => map_sub (α t) _ _ ▸ (p t).mvPolynomialIff _ (s.idealMvPolynomial.sup₂ s.toSubmoduleInProof_2) _ (m1 t).1
-  have n2Impl : ∀ t, ν t ∈ s.prodMemF := fun t => s.toh ((s.inlEqMvPolynomial rk hMap).2 _ (sub_add_cancel (α t (μ t)) (ν t) ▸
+  have n2Impl : ∀ t, ν t ∈ s.prodMemF := fun t => s.toh ((s.inlEqMvPolynomial rk argumentInProof_413).2 _ (sub_add_cancel (α t (μ t)) (ν t) ▸
     (sup_assoc Z E _).le (Submodule.add_mem_sup (n1 t) (ν t).2)) (k t)) (ν t).2 (n1 t)
   have toNNRealSubmodule : ∀ t, (a t).1 = α' t (ν t) := fun t => (LinearMap.congr_fun (e' t) _).symm
   have subgroupInProof_2 := fun m σ h x => un m σ h x (Algebra.adjoin_le (by
@@ -235,7 +235,7 @@ theorem sMemEval (fx : NumberFieldSubringCondition) [FiniteDimensional ℂ 𝔤]
     rintro _ (rfl | rfl)
     · exact Algebra.subset_adjoin (Or.inl ⟨_, n2Impl t, (f _ _ rfl).symm⟩)
     · exact Algebra.subset_adjoin (Or.inr (f' _ j1Impl))) (g x))
-  refine ⟨(s.equivPerm rk hMap).2, (s.inlEqMvPolynomial rk hMap).1, fun x h b q => ?_, subgroupInProof_2⟩
+  refine ⟨(s.equivPerm rk argumentInProof_413).2, (s.inlEqMvPolynomial rk argumentInProof_413).1, fun x h b q => ?_, subgroupInProof_2⟩
   have d : SubmoduleCondition_10 s.prodMemF (Set.range ν) := ⟨Set.range_subset_iff.2 n2Impl, eq_top_iff.2 fun y _ => by
     have w : endInProof V.toSubmodule ((LieSubmodule.lieSpan ℂ V (Set.range ν)).toSubmodule.map V.toSubmodule.subtype) _ :=
       fun u r => Set.forall_mem_image.2 fun z o => Submodule.mem_map_of_mem (f := V.toSubmodule.subtype)

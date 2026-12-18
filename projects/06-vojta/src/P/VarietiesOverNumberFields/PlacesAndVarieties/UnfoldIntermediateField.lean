@@ -86,7 +86,7 @@ open ArithmeticCondition_248
 
 theorem unfoldIntermediateField_2 : ArithmeticCondition_248 := by
   unfold ArithmeticCondition_248 NumberFieldAffineOpensCondition_3
-  intro iSupConstZero_2 existsOfLeOne hx'UInProof hx'UInProof_4 hRankEqDim hx'UInProof_3 k _ _ V U s t intermediateFieldInProof_6 D ω κ h O hU ht intermediateFieldInProof_134 hκ hD hh hO
+  intro iSupConstZero_2 existsOfLeOne hx'UInProof hx'UInProof_4 hRankEqDim hx'UInProof_3 k _ _ V U s t argumentInProof_435 D ω κ h O hU ht intermediateFieldInProof_134 hκ hD hh hO
   have hValuationIdentity_9 : ∀ c : k, algebraMap k V.K c ∈ O := algebraMapMemSubring_3 O hO.1
   have hUO : ∀ f, (∀ x ∈ U.1, RegAt x f) → f ∈ O := by
     intro f hf

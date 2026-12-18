@@ -40,7 +40,7 @@ theorem addIdentity_854 (κ : ℝ) (b intermediateFieldFrame : ℕ) (θ x : ℝ)
 
 theorem stepIdentity_89 (c : SaturatedFiltration M) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {κ : ℝ} (hκ : 0 < κ)
     (b intermediateFieldFrame : ℕ) (θ : ℝ) (q : ℕ) (a : ℝ) :
-    (xiImpl c g hg hκ b intermediateFieldFrame θ q).step a = ⨆ t ∈ {t | a ≤ floorToMultiple κ b intermediateFieldFrame θ t}, (c.step t).supportMemIdeal g q := by
+    (xiImpl c g hg hκ b intermediateFieldFrame θ q).step a = ⨆ t ∈ {t | a ≤ floorToMultiple κ b intermediateFieldFrame θ t}, (c.step t).truncComap g q := by
   simp only [xiImpl, L2Filtration.comp_step, SaturatedFiltration.supportMemIdeal, IsL2Filtration.stepEqApp]
 
 theorem stepIdentity_94 (c : SaturatedFiltration M) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {κ : ℝ} (hκ : 0 < κ)
@@ -69,7 +69,7 @@ theorem stepLeAevalIdentity (c : SaturatedFiltration M) {g : Matrix (Fin 2) (Fin
       (aevalIdentity_5 c g hg hκ b intermediateFieldFrame θ q).step (n : ℝ) := by
   have hValueNonneg_22 : κ ≠ 0 := hκ.ne'
   have hNormEqLtOfLeOfLt_2 : (0 : ℝ) < b := by exact_mod_cast Nat.lt_of_lt_of_le Nat.one_pos hb
-  have hxi : ∀ t x : ℝ, x ≤ floorToMultiple κ b intermediateFieldFrame θ t → (c.step t).supportMemIdeal g q ≤ (xiImpl c g hg hκ b intermediateFieldFrame θ q).step x := by
+  have hxi : ∀ t x : ℝ, x ≤ floorToMultiple κ b intermediateFieldFrame θ t → (c.step t).truncComap g q ≤ (xiImpl c g hg hκ b intermediateFieldFrame θ q).step x := by
     intro t x hx
     rw [FloorEqIffFloorNatCastTheory.stepIdentity_89]
     exact le_iSup₂_of_le t hx le_rfl
@@ -110,16 +110,16 @@ theorem stepLeAevalIdentity (c : SaturatedFiltration M) {g : Matrix (Fin 2) (Fin
     rw [L2Filtration.stepEqIcc]
     refine le_iInf₂ fun c' hc' => le_iSup_of_le (n : ℝ) ?_
     rw [hStepEqTop_2 (c' - n) (by simp only [Set.mem_Iio] at hc'; linarith), inf_top_eq]
-  have hV : ∀ i ∈ iccImage intermediateFieldFrame b, ((c.step (κ * ((i : ℝ) - intermediateFieldFrame - θ))).supportMemIdeal g i).map
+  have hV : ∀ i ∈ iccImage intermediateFieldFrame b, ((c.step (κ * ((i : ℝ) - intermediateFieldFrame - θ))).truncComap g i).map
       (polyMulMatrix ((X : K[X]) ^ (n - i)) i q) ≤ (aevalIdentity_5 c g hg hκ b intermediateFieldFrame θ q).step (n : ℝ) := by
     intro i hi
     obtain ⟨hi2Impl, hri⟩ := hlev i hi
     have hinImpl : i ≤ n := hi2Impl.trans hn
     have hJImpl := ValMkNatDegreeXPowTheory.matrixLeStep_2 (c.step (κ * ((i : ℝ) - intermediateFieldFrame - θ))) hg hinImpl hnq
-    have hC := CoeffXPowPushNegTheory.matrixLeStep_3 ((c.step (κ * ((i : ℝ) - intermediateFieldFrame - θ))).supportMemIdeal g i) (n - i) q
+    have hC := CoeffXPowPushNegTheory.matrixLeStep_3 ((c.step (κ * ((i : ℝ) - intermediateFieldFrame - θ))).truncComap g i) (n - i) q
     have boundInProof_9 : (subInProof_25 (0 : M.F) q).step (n : ℝ) ≤ (subInProof_25 (0 : M.F) q).step ((n - i : ℕ) : ℝ) :=
       (subInProof_25 (0 : M.F) q).anti (by push_cast [hinImpl]; linarith [(Nat.cast_nonneg i : (0 : ℝ) ≤ i)])
-    have hJC : (c.step (κ * ((i : ℝ) - intermediateFieldFrame - θ))).supportMemIdeal g q ⊓ (subInProof_25 (0 : M.F) q).step ((n - i : ℕ) : ℝ) ≤
+    have hJC : (c.step (κ * ((i : ℝ) - intermediateFieldFrame - θ))).truncComap g q ⊓ (subInProof_25 (0 : M.F) q).step ((n - i : ℕ) : ℝ) ≤
         (aevalIdentity_5 c g hg hκ b intermediateFieldFrame θ q).step (n : ℝ) := by
       show _ ≤ (subInProof_25 (0 : M.F) q ⊞₂ xiImpl c g hg hκ b intermediateFieldFrame θ q).step (n : ℝ)
       rw [L2Filtration.stepEqIcc]
@@ -130,9 +130,9 @@ theorem stepLeAevalIdentity (c : SaturatedFiltration M) {g : Matrix (Fin 2) (Fin
       simp only [Set.mem_Iio] at hc'
       push_cast [hinImpl]
       linarith
-    calc _ ≤ ((subInProof_25 (0 : M.F) q).step (n : ℝ) ⊔ (c.step (κ * ((i : ℝ) - intermediateFieldFrame - θ))).supportMemIdeal g q) ⊓
+    calc _ ≤ ((subInProof_25 (0 : M.F) q).step (n : ℝ) ⊔ (c.step (κ * ((i : ℝ) - intermediateFieldFrame - θ))).truncComap g q) ⊓
           (subInProof_25 (0 : M.F) q).step ((n - i : ℕ) : ℝ) := le_inf (hJImpl.trans (le_of_eq (sup_comm _ _))) hC
-      _ = (subInProof_25 (0 : M.F) q).step (n : ℝ) ⊔ (c.step (κ * ((i : ℝ) - intermediateFieldFrame - θ))).supportMemIdeal g q ⊓
+      _ = (subInProof_25 (0 : M.F) q).step (n : ℝ) ⊔ (c.step (κ * ((i : ℝ) - intermediateFieldFrame - θ))).truncComap g q ⊓
           (subInProof_25 (0 : M.F) q).step ((n - i : ℕ) : ℝ) := sup_inf_assoc_of_le _ boundInProof_9
       _ ≤ _ := sup_le hU hJC
   unfold subInProof_102

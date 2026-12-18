@@ -45,7 +45,7 @@ private theorem isEmptyOrNonemptyEq {φ : GNonnegMonoGNonnegData (MoveCarrier E)
 
 private theorem cardIdentity_80 [Nonempty ρ] (φ : GNonnegMonoGNonnegData (MoveCarrier E)) (s : FilteredColumnSystem BinaryIndex ρ κ) (j : ℕ) (L : ℝ) :
     sSupInl φ s I j =
-    cardSSup φ s I j L / Fintype.card ρ + L * (Real.log (Fintype.card ρ) + submoduleRatFunc I j) := by
+    cardSSup φ s I j L / Fintype.card ρ + L * (Real.log (Fintype.card ρ) + logSampleCard I j) := by
   rw [cardSSup, mul_div_cancel_left₀ _ (Nat.cast_ne_zero.2 Fintype.card_ne_zero)]
   ring
 

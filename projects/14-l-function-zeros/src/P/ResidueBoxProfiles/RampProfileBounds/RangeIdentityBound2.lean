@@ -38,7 +38,7 @@ theorem rangeIdentityBound : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := hr1.trans realInProof_61
   have hPosOfMulPosRightIdentity : (0 : ℝ) < ((P : ℕ) : ℝ) := by exact_mod_cast P.2.pos
   have hPY : ((P : ℕ) : ℝ) ≤ sc.Y := (sc.existsComputableEffectiveCase P hP).2
-  have differentiableOnEqExp : (sc.n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ Θ := by
+  have argumentInProof_397 : (sc.n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ Θ := by
     have := Real.log_le_log hPosOfMulPosRightIdentity hPY
     have hn0Impl : (0 : ℝ) ≤ sc.n := by positivity
     nlinarith
@@ -52,7 +52,7 @@ theorem rangeIdentityBound : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
       exact mul_le_mul h1 h2 (by positivity) (by linarith)
     calc ((stepCount β r : ℝ) + 1) * (stepCount β r : ℝ) ^ 2 * (sc.n : ℝ) * Real.log ((P : ℕ) : ℝ)
         = ((stepCount β r : ℝ) + 1) * (stepCount β r : ℝ) ^ 2 * ((sc.n : ℝ) * Real.log ((P : ℕ) : ℝ)) := by ring
-      _ ≤ ((stepCount β r : ℝ) + 1) * (stepCount β r : ℝ) ^ 2 * Θ := mul_le_mul_of_nonneg_left differentiableOnEqExp hA
+      _ ≤ ((stepCount β r : ℝ) + 1) * (stepCount β r : ℝ) ^ 2 * Θ := mul_le_mul_of_nonneg_left argumentInProof_397 hA
       _ ≤ (Θ + 1) * Θ ^ 2 * Θ := mul_le_mul_of_nonneg_right hB (by linarith)
       _ ≤ 2 * Θ ^ 4 := by nlinarith [pow_pos (by linarith : (0 : ℝ) < Θ) 3]
   have hNNRealEqBy : Real.sqrt (leTransPushNeg (P : ℕ) (stepCount β r) sc.n) ≤ 2 * Θ ^ 2 := by

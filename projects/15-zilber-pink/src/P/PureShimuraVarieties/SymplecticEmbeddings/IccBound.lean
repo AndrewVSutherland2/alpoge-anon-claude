@@ -18,12 +18,12 @@ theorem matrixPosDef_6 {ι : Type} [Fintype ι] [DecidableEq ι] {H : Matrix ι 
   rw [map_mul, star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial, ← matrixIdentity_264]
   exact PosDef.conjTranspose_mul_self _ (mulVec_injective_of_isUnit
     (((isUnit_iff_isUnit_det B).2 (right_ne_zero_of_mul u).isUnit).map matrixInProof_178))
-theorem bijSubMembershipMem (h : y ∈ D.X) : y ∈ pts D.L := connectedComponentIn_subset _ _ h
+theorem bijSubMembershipMem (h : y ∈ D.X) : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ h
 theorem matrixEqAdd_8 (x : MatrixMvPolynomialCondition D.n ℝ) : matrixInProof_21 D.L y *ᵥ x = x + (2 : ℝ) • ad D.L ℝ y *ᵥ ad D.L ℝ y *ᵥ x := by
   rw [matrixInProof_21, add_mulVec, one_mulVec, smul_mulVec, pow_two, mulVec_mulVec]
 theorem matrixMemSubmodule_2 (h : D.SubSubmoduleCondition U y) : ∀ x ∈ submoduleInProof_2 U, matrixInProof_21 D.L y *ᵥ x ∈ submoduleInProof_2 U := fun x a => by
   rw [matrixEqAdd_8]; exact add_mem a (Submodule.smul_mem _ _ (wMembership h.2.2 _ (wMembership h.2.2 x a)))
-theorem matrixNeg (h : y ∈ D.X) {x : MatrixMvPolynomialCondition D.n ℝ} (n : x ≠ 0) : x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ matrixInProof_21 D.L y *ᵥ x < 0 := by
+theorem matrixNeg (h : y ∈ D.X) {x : MatrixMvPolynomialCondition D.n ℝ} (n : x ≠ 0) : x ⬝ᵥ killingMatrix D.L ℝ *ᵥ matrixInProof_21 D.L y *ᵥ x < 0 := by
   have := (bijSubMembershipMem h).2.dotProduct_mulVec_pos n
   rwa [star_trivial, neg_mulVec, dotProduct_neg, ← mulVec_mulVec, neg_pos] at this
 theorem evalLeAevalIdentity (d : D.aevalEqPolynomial U = U) {K M : Type} [Field K] [Algebra ℝ K] [AddCommGroup M] [Module ℝ M] [Module K M]
@@ -37,9 +37,9 @@ theorem evalLeAevalIdentity (d : D.aevalEqPolynomial U = U) {K M : Type} [Field 
   have := h _ (submoduleMembership a) _ (submoduleMembership b)
   rwa [matrixIdentityMapNegEq_2] at this
 theorem perfectFieldResidueField (h : D.SubSubmoduleCondition U y) (d : D.aevalEqPolynomial U = U) {z : MatrixMvPolynomialCondition D.n ℝ} (a : z ∈ submoduleInProof_2 U)
-    (o : ∀ x ∈ submoduleInProof_2 U, ∀ x' ∈ submoduleInProof_2 U, (ad D.L ℝ x *ᵥ x') ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z = 0) : z = 0 := by_contra fun n => (matrixNeg h.1 n).ne (by
+    (o : ∀ x ∈ submoduleInProof_2 U, ∀ x' ∈ submoduleInProof_2 U, (ad D.L ℝ x *ᵥ x') ⬝ᵥ killingMatrix D.L ℝ *ᵥ z = 0) : z = 0 := by_contra fun n => (matrixNeg h.1 n).ne (by
   rw [traceIdentityTraceMulCommEq]
-  exact evalLeAevalIdentity d ((dotProductBilin ℝ ℝ).flip (isKillingDistinct D.L ℝ *ᵥ z)) (W := (⊥ : Submodule ℝ ℝ)) o _ (matrixMemSubmodule_2 h z a))
+  exact evalLeAevalIdentity d ((dotProductBilin ℝ ℝ).flip (killingMatrix D.L ℝ *ᵥ z)) (W := (⊥ : Submodule ℝ ℝ)) o _ (matrixMemSubmodule_2 h z a))
 theorem matrixIdentity_879 (x : MatrixMvPolynomialCondition D.n ℝ) : matrixInProof_30 ρ ℂ (comapIdentity x) = matrixInProof_178 (matrixInProof_30 ρ ℝ x) := matrixIdentity_176 ρ x
 theorem integralBoundEqMatrix (s : subMembershipSubalgebra y U (matrixInProof_30 ρ ℂ)) {x z : MatrixMvPolynomialCondition D.n ℝ} (a : x ∈ submoduleInProof_2 U) (b : z ∈ submoduleInProof_2 U) :
     matrixInProof_30 ρ ℝ (ad D.L ℝ x *ᵥ z) = matrixInProof_30 ρ ℝ x * matrixInProof_30 ρ ℝ z - matrixInProof_30 ρ ℝ z * matrixInProof_30 ρ ℝ x := injectiveMatrix_17 (by
@@ -66,8 +66,8 @@ theorem natDegreeIdentity (w : LieAlgebraIsKillingCondition) {v₀ : Fin m → �
       fun _ _ _ => Subtype.ext (by simp only [colIdentity, Submodule.coe_smul, mulVec_smul]), fun _ _ => rfl⟩
   obtain ⟨θ, hθ⟩ : ∃ θ : submoduleInProof_2 U →ₗ[ℝ] submoduleInProof_2 U, ∀ x, (θ x).1 = matrixInProof_21 D.L y *ᵥ x :=
     ⟨(matrixInProof_21 D.L y).mulVecLin.restrict (matrixMemSubmodule_2 t), fun _ => rfl⟩
-  obtain ⟨κ, hκ⟩ : ∃ κ : LinearMap.BilinForm ℝ (submoduleInProof_2 U), ∀ x z, κ x z = x.1 ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z :=
-    ⟨(Matrix.toBilin' (isKillingDistinct D.L ℝ)).restrict _, fun x z => Matrix.toBilin'_apply' _ x.1 z.1⟩
+  obtain ⟨κ, hκ⟩ : ∃ κ : LinearMap.BilinForm ℝ (submoduleInProof_2 U), ∀ x z, κ x z = x.1 ⬝ᵥ killingMatrix D.L ℝ *ᵥ z :=
+    ⟨(Matrix.toBilin' (killingMatrix D.L ℝ)).restrict _, fun x z => Matrix.toBilin'_apply' _ x.1 z.1⟩
   obtain ⟨H, p, h⟩ := posDefEqMul w β θ κ (matrixInProof_30 ρ ℝ ∘ₗ (submoduleInProof_2 U).subtype) (v₀ := v₀)
     (fun x z => Subtype.ext (by rw [Submodule.coe_neg, hβ, hβ, mulVecDotProductEq]))
     (fun x => Subtype.ext (by rw [hθ, hθ, mulVec_mulVec, matrixEqOne_6 hRLeY, one_mulVec]))

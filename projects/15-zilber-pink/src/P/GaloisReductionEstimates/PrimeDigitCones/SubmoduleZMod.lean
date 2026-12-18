@@ -189,13 +189,13 @@ theorem existsSubmoduleZMod_6 {ι : Type} [Fintype ι] [DecidableEq ι] (q hLogB
       fun ω α => ((X ω α + ((P * (Y₀ ω α).val : ℕ) : ZMod (q α)), Y₀ ω α), Rx ω α) := by
     funext ω α
     rw [← eq_sub_iff_add_eq.mp (hSubmoduleZModIdentity_17 ω α)]
-  let subNeZero : (∀ α, ZMod (q α)) × ((∀ α, ZMod (hLogBound_2 α)) × ((∀ α, ZMod (D α * h α ^ 2)) × (∀ α, ZMod (h α * D α)))) ≃
+  let argumentInProof_440 : (∀ α, ZMod (q α)) × ((∀ α, ZMod (hLogBound_2 α)) × ((∀ α, ZMod (D α * h α ^ 2)) × (∀ α, ZMod (h α * D α)))) ≃
       (∀ α, ZMod (D α * h α ^ 2)) × ((∀ α, ZMod (q α)) × ((∀ α, ZMod (hLogBound_2 α)) × (∀ α, ZMod (h α * D α)))) :=
     { toFun := fun p => (p.2.2.1, (p.1, (p.2.1, p.2.2.2)))
       invFun := fun p => (p.2.1, (p.2.2.1, (p.1, p.2.2.2)))
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
-  have hZMod_3 : IsUniformLocal (pairVariables Yv (pairVariables Z (pairVariables U W))) := submoduleIndep wittVector subNeZero
+  have hZMod_3 : IsUniformLocal (pairVariables Yv (pairVariables Z (pairVariables U W))) := submoduleIndep wittVector argumentInProof_440
   obtain ⟨hPowBoundIndepIff, -, powBoundInProof_48⟩ := indepIff.mp hZMod_3
   obtain ⟨σ, hσ1, hσ2⟩ := locIdentity_5 hPowBoundIndepIff powBoundInProof_48
     (fun equivAddRight_2 => Equiv.addRight (fun α => (((equivAddRight_2.2.2 α).val : ℕ) : ZMod (D α * h α ^ 2))))

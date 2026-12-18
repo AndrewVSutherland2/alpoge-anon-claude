@@ -29,7 +29,7 @@ private theorem coreEqSpan_3 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Na
   simp only [PairMemDomUpperData.localDigitFiltration, h7, ↓reduceDIte]
   rw [← Core.spanIdentity_10]
   congr 1
-  rw [SmulBoxMatrixInfixlData.spanIdentity_15 hK (w := fun α : matrixInProof_2 κ m => spanRange (w.sys P h7) n a (E α)) hmem]
+  rw [IsPairingAdditiveCone.spanIdentity_15 hK (w := fun α : matrixInProof_2 κ m => spanRange (w.sys P h7) n a (E α)) hmem]
   rfl
 
 private theorem logBound_240 {G e Λ T N : ℝ} (hT : 100 ≤ T) (hIndepGt : T ≤ G) (he : 0 < e) (he1 : e ≤ 1) (hN1 : 1 ≤ N)

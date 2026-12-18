@@ -187,7 +187,7 @@ variable (h : ∀ x, ι * ad D.L ℚ x = ad D₁.L ℚ (ι *ᵥ x) * ι) (inj : 
 include h inj hX hy hinj
 
 theorem aevalIffEqMatrix_5 {y : MatrixMvPolynomialCondition D.n ℝ} (distInProof_15 : y ∈ D.X) : D₁.co D₁.y₀ (aevalIff_2 ι y) = matrixInProof_781 ι *ᵥ D.co D.y₀ y := by
-  have m0 : D₁.y₀ ∈ D₁.X := show D₁.y₀ ∈ connectedComponentIn (pts D₁.L) D₁.y₀ from mem_connectedComponentIn D₁.mem
+  have m0 : D₁.y₀ ∈ D₁.X := show D₁.y₀ ∈ connectedComponentIn (periodPoints D₁.L) D₁.y₀ from mem_connectedComponentIn D₁.mem
   by_cases hM : IsUnit (flipCondition_6 D₁ (aevalIff_2 ι D.y₀) (aevalIff_2 ι y)).det
   · rw [hy]; exact aevalIffEqMatrix_12 h inj _ _ hM
   · have z : D₁.co D₁.y₀ (aevalIff_2 ι y) = D₁.co D₁.y₀ D₁.y₀ := by
@@ -254,7 +254,7 @@ theorem injectiveMatrix_33 {m n : ℕ} (ι : Matrix (Fin m) (Fin n) ℚ) (hr : �
   rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, e]
 
 theorem connectedComponentInPtsMem (D : Dt) : D.y₀ ∈ D.X :=
-  show D.y₀ ∈ connectedComponentIn (pts D.L) D.y₀ from mem_connectedComponentIn D.mem
+  show D.y₀ ∈ connectedComponentIn (periodPoints D.L) D.y₀ from mem_connectedComponentIn D.mem
 
 theorem injOnInProof_3 (hc : Lie.PtsBijOnCondition) (coe : Lie.TailGtPolynomialCondition) (D : Dt) : Set.InjOn (D.co D.y₀) D.X := by
   obtain ⟨-, -, hcoImpl⟩ := coe D D.y₀ (connectedComponentInPtsMem D)
@@ -276,7 +276,7 @@ theorem connectedComponentInEqEq_2 (D : Dt) (y₁ : MatrixMvPolynomialCondition 
 
 theorem subMembershipIdentity_37 (D : Dt) (y₁ : MatrixMvPolynomialCondition D.n ℝ) (m : y₁ ∈ D.X) (M : ℕ) : (connectedComponentInSubset_2 D y₁ m).subMembership M = D.subMembership M := by
   have e : hermitianDomain (connectedComponentInSubset_2 D y₁ m).L (connectedComponentInSubset_2 D y₁ m).y₀ = hermitianDomain D.L D.y₀ := connectedComponentInEqEq_2 D y₁ m
-  simp only [Dt.subMembership, ArithmeticActionCondition_2]
+  simp only [Dt.subMembership, IsAut]
   rw [e]
   rfl
 

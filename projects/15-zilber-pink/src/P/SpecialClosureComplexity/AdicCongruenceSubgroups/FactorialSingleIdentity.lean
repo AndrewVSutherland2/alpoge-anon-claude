@@ -18,7 +18,7 @@ omit h
 theorem factorialSingleIdentity [PureShimuraBounds.T.Sc] (idealSpan_3 : ContinuousFderivCondition) : PureShimura.AdicIndexBounds.T.IsAlgClosedDenCondition := fun n => ⟨n * (2 * (n * n ^ 2).factorial * n), fun c hc L K _ _ T R e μ a d smImpl sl t z o ta a0 singleIdentity matrixInProof_62 => by
   have := (idealSpan_3 n n L L K T R e e e d d ⟨smImpl, smImpl, smImpl.1, rfl, fun a => (smImpl.2.2.1 _ (by rw [mulVec_mulVec, smImpl.1])).symm⟩ sl).2.2
   have h : filterInProof_5 R e := ⟨smImpl, sl, ⟨this.1, fun k => (this.2 k).1⟩, fun k => (this.2 k).2.2⟩
-  have id : e * e = e ∧ eᵀ * isKillingDistinct L K = isKillingDistinct L K * e ∧ ∀ a, e *ᵥ a = a → ad L K a * e = e * ad L K a ∧ (ad L K a * e = 0 → a = 0) :=
+  have id : e * e = e ∧ eᵀ * killingMatrix L K = killingMatrix L K * e ∧ ∀ a, e *ᵥ a = a → ad L K a * e = e * ad L K a ∧ (ad L K a * e = 0 → a = 0) :=
     ⟨smImpl.1, smImpl.2.1, fun a w => ⟨smImpl.2.2.1 a w, isMaximalIffAlgebraMap smImpl w⟩⟩
   choose v _ q using (cardIdentityEqZero R ta).1 matrixInProof_62
   obtain ⟨x, matrixAddBoundGt, u, ex, aLePow, ⟨k, w, hPowIdentity_18⟩, argumentInProof_167⟩ := h.top t z o ta q

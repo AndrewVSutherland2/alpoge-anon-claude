@@ -23,7 +23,7 @@ theorem expLeEval {A : ℕ → ℕ → ℕ → ℕ → ℕ} {C : ℕ → ℕ →
   have hB0 : (0 : ℝ) ≤ B := Nat.cast_nonneg B
   have hB1 : (1 : ℝ) ≤ (B : ℝ) + 1 := by linarith
   have hLogNonneg : 0 ≤ Real.log ((B : ℝ) + 1) := Real.log_nonneg hB1
-  have differentiableOnEqExp : Real.log ((B : ℝ) + 1) ≤ (B : ℝ) + 1 := by
+  have argumentInProof_397 : Real.log ((B : ℝ) + 1) ≤ (B : ℝ) + 1 := by
     have := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < (B : ℝ) + 1)
     linarith
   let g : Fin (n + n * (k + 1)) → K := Fin.append α fun p =>

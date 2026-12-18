@@ -123,10 +123,10 @@ theorem idealMemAdjoin (F : subringInProof_4 z D) (D' : Fin n → Derivation k E
   rw [← mul_pow, mul_comm]
   exact pow_le_one' h2 M
 
-theorem logBound_184 (F : subringInProof_4 z D) (D' : Fin n → Derivation k E E) (O : ValuationSubring E) (u : Fin n → E) (π : E) (hAlgebraMapNeZero_2 : π ≠ 0)
+theorem logBound_184 (F : subringInProof_4 z D) (D' : Fin n → Derivation k E E) (O : ValuationSubring E) (u : Fin n → E) (π : E) (argumentInProof_406 : π ≠ 0)
     (isUnitInProof_122 : O.valuation π ≤ 1) (h : O.valuation (evalInProof D' u) ≤ O.valuation π) {M s : ℕ} (hs : s ≤ M) {g : E}
     (hg : O.valuation (g * π ^ s) ≤ O.valuation (evalInProof D u) ^ M) : g * evalInProof D' z ^ M ∈ O := by
-  have p0 : 0 < O.valuation π ^ M := pow_pos (O.valuation.pos_iff.2 hAlgebraMapNeZero_2) M
+  have p0 : 0 < O.valuation π ^ M := pow_pos (O.valuation.pos_iff.2 argumentInProof_406) M
   rw [chartAtEqFderiv F, map_mul] at h
   rw [map_mul, map_pow] at hg
   rw [← O.valuation_le_one_iff, map_mul, map_pow, ← mul_le_mul_iff_left₀ p0, one_mul]
@@ -137,12 +137,12 @@ theorem logBound_184 (F : subringInProof_4 z D) (D' : Fin n → Derivation k E E
     _ ≤ O.valuation π ^ M := by rw [← mul_pow]; exact pow_le_pow_left' h M
 
 theorem freeAlgebraLePow (valuationIff : BoundedByJacobianPowValuation) (F : subringInProof_4 z D) {A : Subalgebra k E} {𝓛 : Set (ValuationSubring E)} (c : HasDerivAtCondition A 𝓛) (D' : Fin n → Derivation k E E)
-    (hD : ∀ b, ∀ a ∈ A, D' b a ∈ A) (finsuppStrictBound : evalInProof D' z ≠ 0) (q : E)
+    (hD : ∀ b, ∀ a ∈ A, D' b a ∈ A) (argumentInProof_399 : evalInProof D' z ≠ 0) (q : E)
     (hq : ∀ O ∈ 𝓛, ∀ (u : Fin n → E) i, IsTranscendenceBasisValuation k O u i → IooCarrierCondition O (u i) → q ∈ O) (O : ValuationSubring E) (hO : ∀ a ∈ A, a ∈ O) : q ∈ O := by
   refine c.completionEqZero q (fun O' h' => ?_) O hO
   rcases valuationIff k E F.fg (Fin n) z D F O' (c.comapInProof O' h').1 with h | ⟨u, i, h1, h2⟩
   · have := idealMemAdjoin F D' O' (fun b => c.keep _ (hD b) O' h') (h (q / evalInProof D' z))
-    rwa [pow_one, div_mul_cancel₀ _ finsuppStrictBound] at this
+    rwa [pow_one, div_mul_cancel₀ _ argumentInProof_399] at this
   · exact hq O' h' u i h1 h2
 
 omit [CharZero k] in

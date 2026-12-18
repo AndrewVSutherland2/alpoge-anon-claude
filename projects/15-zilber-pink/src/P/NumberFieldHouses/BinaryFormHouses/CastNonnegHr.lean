@@ -25,7 +25,7 @@ private lemma logLePow_68 {q r : ℕ} (hr : 2 ≤ r) {H ℓ L Λ : ℝ} (hH : 0 
       100 * ((q : ℝ) + r) ^ 5 * (H + Λ) := by
   have hq : (0 : ℝ) ≤ q := Nat.cast_nonneg q
   have hr' : (2 : ℝ) ≤ r := by exact_mod_cast hr
-  have differentiableOnEqExp : Real.log (q + 1) ≤ q := by
+  have argumentInProof_397 : Real.log (q + 1) ≤ q := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < q + 1 by linarith)
     linarith
   have h1 : ((q : ℝ) + (r : ℝ) ^ 4 + 2 * r + 6) * ℓ ≤ ((q : ℝ) + (r : ℝ) ^ 4 + 2 * r + 6) * (2 * Λ) :=

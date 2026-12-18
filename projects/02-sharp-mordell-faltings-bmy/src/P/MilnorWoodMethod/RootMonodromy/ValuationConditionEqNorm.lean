@@ -85,7 +85,7 @@ private theorem normLeM_9 (nestedInProof_2 : TopBotFinrankBoundBotData) (hk : 0 
     refine (show Continuous fun y : U => (H.symm (y, i)).1.1.2 by fun_prop).congr ?_
     intro y
     simp [G, y.2]
-  have hEvalNeZero : ∀ i, ((u 0).F T₀).IsRoot (G i (u 0, T₀)) := by
+  have argumentInProof_412 : ∀ i, ((u 0).F T₀).IsRoot (G i (u 0, T₀)) := by
     intro i
     have h1 := (H.symm (⟨(u 0, T₀), hxU⟩, i)).1.2
     have h2 : (H.symm (⟨(u 0, T₀), hxU⟩, i)).1.1.1 = (u 0, T₀) := by
@@ -121,7 +121,7 @@ private theorem normLeM_9 (nestedInProof_2 : TopBotFinrankBoundBotData) (hk : 0 
     have hc : ContinuousAt (fun z : ℂ × ℂ => b (z.1, z.2, G i (u z.1, z.2))) (0, T₀) := by
       have h1 : ContinuousAt (fun z : ℂ × ℂ => (z.1, z.2, G i (u z.1, z.2))) (0, T₀) :=
         continuousAt_fst.prodMk (continuousAt_snd.prodMk (ContinuousAt.comp (g := G i) (f := fun z : ℂ × ℂ => (u z.1, z.2)) (hContinuousOnEqBy_2 i) hTendstoEqProdMkNhds))
-      exact ContinuousAt.comp (g := b) (hb _ (hEvalNeZero i)) h1
+      exact ContinuousAt.comp (g := b) (hb _ (argumentInProof_412 i)) h1
     exact hc.norm.eventually (Iio_mem_nhds (lt_add_one _))
   filter_upwards [hPreimageMemNhdsIdentity, hallImpl] with z hz hz' Y hY
   obtain ⟨i, rfl⟩ := hIsRoot _ hz Y hY
@@ -190,11 +190,11 @@ theorem valuationConditionEqNorm (nestedInProof_2 : TopBotFinrankBoundBotData) (
       (∀ z ∈ (u s).aevalEqAlgebraMap O, ‖e z‖ ≤ 1 ∧ ∀ᶠ z' in 𝓝[(u s).aevalEqAlgebraMap univ] z, e z' = e z) →
       ∀ z ∈ (u s).aevalEqAlgebraMap (ball B ρ), ∀ z' ∈ (u s).aevalEqAlgebraMap (ball B ρ), z'.1 = z.1 →
         ‖e z' - e z‖ ≤ C * ‖b (s, z') - b (s, z)‖ := by
-  obtain ⟨χ, hasCompactSupportInProof_8, hValueEqZero_20, logHeightLeFinrank⟩ := hframe
+  obtain ⟨χ, hasCompactSupportInProof_8, argumentInProof_422, logHeightLeFinrank⟩ := hframe
   set c₀ := ‖χ (0, B)‖ / 2 with hc₀
-  have hLtMinIdentity_4 : 0 < c₀ := by have := norm_pos_iff.mpr hValueEqZero_20; positivity
+  have hLtMinIdentity_4 : 0 < c₀ := by have := norm_pos_iff.mpr argumentInProof_422; positivity
   have hDifferentiableAtIdentity_2 : ∀ᶠ p : ℂ × ℂ in 𝓝 (0, B), c₀ < ‖χ p‖ :=
-    hasCompactSupportInProof_8.norm.eventually (Ioi_mem_nhds (by linarith [norm_pos_iff.mpr hValueEqZero_20]))
+    hasCompactSupportInProof_8.norm.eventually (Ioi_mem_nhds (by linarith [norm_pos_iff.mpr argumentInProof_422]))
   rw [nhds_prod_eq, Filter.eventually_prod_iff] at hDifferentiableAtIdentity_2
   obtain ⟨pa, hpa, pb, hpb, hPowIdentity_146⟩ := hDifferentiableAtIdentity_2
   obtain ⟨ε, hε, hExpEqBy_3⟩ := Metric.mem_nhds_iff.mp hpb

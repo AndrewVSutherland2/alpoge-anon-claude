@@ -30,7 +30,7 @@ theorem elimBound_3 {N u u₀ x'} (p : 0 < N) (h : C.CoreConditionGeneralPositio
   have := expSym_5 (expSym_9 (i N p)) (expSym_3 (A := u₀ N))
   rw [one_mul, mul_assoc] at this
   exact ⟨γ, g, e, expSym_2 (isSymmInProof (expSym_5 c (q N p))) this⟩
-theorem ackBound {ρ m E n w B d s Y : ℝ} {a b : ℕ} (ackBound_4 : 0 < ρ) (subalgebraInProof_4 : 0 < E) (n0 : 0 ≤ n) (finsuppStrictBound : 0 ≤ w) (argumentInProof_141 : 0 ≤ B) (d0 : 0 ≤ d)
+theorem ackBound {ρ m E n w B d s Y : ℝ} {a b : ℕ} (ackBound_4 : 0 < ρ) (subalgebraInProof_4 : 0 < E) (n0 : 0 ≤ n) (argumentInProof_399 : 0 ≤ w) (argumentInProof_141 : 0 ≤ B) (d0 : 0 ≤ d)
     (s0 : 0 ≤ s) (hMap_6 : 2 ≤ Y) (h1 : E ≤ Y) (h2 : d ≤ Y) (h3 : s ≤ Y ^ a)
     (h : ρ * m / E - E * (ρ * (n * w)) ≤ 2 * d * s * (ρ * (n * B) + ρ * (n * w) * Y ^ b)) :
     m ≤ n * (w + B) * Y ^ (a + b + 4) := by

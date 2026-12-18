@@ -115,12 +115,12 @@ private lemma polynomialInProof_75 {P : Ideal (MvPolynomial ι ℂ)} {h : MvPoly
   refine ⟨hm, hirr, mul_ne_zero hD hc, hind, hint, hF, fun x hx hx0 => ?_,
     fun s y hs hy => hSLeUniv s y (evalDistinct_24 𝒢 c s hs).1 hy,
     fun s hs => hsep s (evalDistinct_24 𝒢 c s hs).1⟩
-  obtain ⟨hhx, hEvalNeZero⟩ := hnum x hx (evalDistinct_24 𝒢 c _ hx0).1
+  obtain ⟨hhx, argumentInProof_412⟩ := hnum x hx (evalDistinct_24 𝒢 c _ hx0).1
   refine ⟨hhx, fun i => ?_⟩
   change eval (𝒢.imLmEqReLm x) (𝒢.metricStrictBound * c) * x i =
     mvPolynomialInProof_21 (Polynomial.C c * 𝒢.polynomialMvPolynomial_4 i) (𝒢.imLmEqReLm x) (eval x 𝒢.sep)
   rw [map_mul, mvPolynomialInProof_21, Polynomial.map_mul, Polynomial.eval_mul, Polynomial.map_C,
-    Polynomial.eval_C, ← mvPolynomialInProof_21, ← hEvalNeZero i]
+    Polynomial.eval_C, ← mvPolynomialInProof_21, ← argumentInProof_412 i]
   ring
 
 public theorem polynomialClosureMono : IdealMvPolynomialCondition_34 := by

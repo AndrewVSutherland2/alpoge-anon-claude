@@ -78,7 +78,7 @@ theorem existsNeZeroLeRfl_10 (hH : NeZeroMeasurableConditionCondition L) : ∃ c
   have hPowEqLeTrans_42 : sc.T ^ 39 ≤ g.β := le_trans (pow_le_pow_right₀ (by linarith) hLeMaxLeftIdentity_14) hCStrictBound
   have filterInProof_54 : 0 ≤ g.β := g.hValuePos.le
   have hP0 : (0 : ℝ) < ((p.1.P : ℕ) : ℝ) := by exact_mod_cast (p.1.P).2.pos
-  have differentiableOnEqExp := logBound_402 hT hPowEqLeTrans_42
+  have argumentInProof_397 := logBound_402 hT hPowEqLeTrans_42
   have hn0Impl : (0 : ℝ) ≤ sc.n := by positivity
   have hErrBound := powLeMul_40 hT filterInProof_54 (by positivity) hyp.card hn0Impl sc.logLe_3
   have hD : ∑ α, (sc.n : ℝ) * (16 * Real.log (g.β * sc.T ^ 61) * (5 * expInProof_20 g (iA α) / (quantitativeInProof p : ℝ)) +
@@ -98,7 +98,7 @@ theorem existsNeZeroLeRfl_10 (hH : NeZeroMeasurableConditionCondition L) : ∃ c
     refine add_le_add (Finset.sum_le_sum fun α _ => ?_) hErrBound
     rw [show 200 * (sc.n : ℝ) * Real.log (g.β * sc.T) * g.β * Real.exp (iA α * g.η) / (p.1.P : ℕ) =
       (200 * Real.log (g.β * sc.T)) * (sc.n * g.β * Real.exp (iA α * g.η) / (p.1.P : ℕ)) by ring]
-    exact mul_le_mul_of_nonneg_right differentiableOnEqExp (by positivity)
+    exact mul_le_mul_of_nonneg_right argumentInProof_397 (by positivity)
   have hR : logCard_5 sc g iA Θ s p = ∑ α, s α p * (Real.log (quantitativeInProof p : ℝ) + 3 * g.η) +
       ∑ α, s α p * Real.log (Fintype.card (Θ α)) +
       ∑ α, 200 * sc.n * Real.log (g.β * sc.T) * g.β * Real.exp (iA α * g.η) / (p.1.P : ℕ) + g.β / sc.T := by

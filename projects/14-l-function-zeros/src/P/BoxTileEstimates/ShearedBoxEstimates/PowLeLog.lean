@@ -21,33 +21,33 @@ namespace ArtinLSeries.BoxTileEstimates.DistCommMeasureTheoryTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.BoxShearEstimates ArtinLSeries.BoxTileEstimates
 
-theorem resEqZero_2 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) (B : FamElimInrDepNilData) :
-    w.A.reduceFiltration P (B.top w.A.toGaussianGeometry) ⊞₂ w.A.reduceFiltration P (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) = 0 := by
-  have hZImpl : B.Is (Quotient.mk'' : MixedSampleSpace → Quotient B.existsArithmeticAbelianHeights) := Setoid.ker_mk_eq B.existsArithmeticAbelianHeights
+theorem resEqZero_2 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) (B : RenamedBlock) :
+    w.A.reduceFiltration P (B.top w.A.toGaussianGeometry) ⊞₂ w.A.reduceFiltration P (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) = 0 := by
+  have hZImpl : B.Is (Quotient.mk'' : MixedSampleSpace → Quotient B.movedCoordinatePartition) := Setoid.ker_mk_eq B.movedCoordinatePartition
   have htop : w.A.reduceFiltration P (B.top w.A.toGaussianGeometry) = B.top (w.A.res P) := by
     rw [hZImpl.top, resIdentity_4 P hZImpl.detLog, ← hZImpl.top]
-  have hneg : w.A.reduceFiltration P (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) = B.existsCharZeroIsAlgClosed (w.A.res P) := by
-    unfold FamElimInrDepNilData.existsCharZeroIsAlgClosed negCoordinateFiltration
+  have hneg : w.A.reduceFiltration P (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) = B.smulNegCoordinateFiltration (w.A.res P) := by
+    unfold RenamedBlock.smulNegCoordinateFiltration negCoordinateFiltration
     rw [resIdentity_7, ArithmeticGaussianGeometry.resIdentity_8 _ _ (submoduleCondition _)]
   rw [htop, hneg, boxMidIdentityEq]
   exact LevelLift.topEqZero (W := w.A.res P) B
 
-theorem topIdentity_32 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (B : FamElimInrDepNilData) : radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) = radius (B.top w.A.toGaussianGeometry) := by
-  have hnt : B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry ⊞₂ B.top w.A.toGaussianGeometry = 0 := LevelLift.topEqZero (W := w.A.toGaussianGeometry) B
-  have hsq : radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ^ 2 + radius (B.top w.A.toGaussianGeometry) ^ 2 +
-      2 * conePairing (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (B.top w.A.toGaussianGeometry) = 0 := by
+theorem topIdentity_32 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (B : RenamedBlock) : radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) = radius (B.top w.A.toGaussianGeometry) := by
+  have hnt : B.smulNegCoordinateFiltration w.A.toGaussianGeometry ⊞₂ B.top w.A.toGaussianGeometry = 0 := LevelLift.topEqZero (W := w.A.toGaussianGeometry) B
+  have hsq : radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) ^ 2 + radius (B.top w.A.toGaussianGeometry) ^ 2 +
+      2 * conePairing (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (B.top w.A.toGaussianGeometry) = 0 := by
     rw [← powEqMatrix, hnt, valueEqZero_8]
     ring
-  have hip := matrixLeMul (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (B.top w.A.toGaussianGeometry)
-  have hgeImpl : -(radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) * radius (B.top w.A.toGaussianGeometry)) ≤
-      conePairing (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (B.top w.A.toGaussianGeometry) := by
-    linarith [neg_abs_le (conePairing (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (B.top w.A.toGaussianGeometry))]
-  have h1 : (radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) - radius (B.top w.A.toGaussianGeometry)) ^ 2 ≤ 0 := by nlinarith
-  have h2 : radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) - radius (B.top w.A.toGaussianGeometry) = 0 :=
+  have hip := matrixLeMul (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (B.top w.A.toGaussianGeometry)
+  have hgeImpl : -(radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) * radius (B.top w.A.toGaussianGeometry)) ≤
+      conePairing (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (B.top w.A.toGaussianGeometry) := by
+    linarith [neg_abs_le (conePairing (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (B.top w.A.toGaussianGeometry))]
+  have h1 : (radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) - radius (B.top w.A.toGaussianGeometry)) ^ 2 ≤ 0 := by nlinarith
+  have h2 : radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) - radius (B.top w.A.toGaussianGeometry) = 0 :=
     pow_eq_zero_iff (n := 2) (by norm_num) |>.1 (le_antisymm h1 (sq_nonneg _))
   linarith
 
-theorem powLeLog_24 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {Γ Δ : Type} [Fintype Γ] [Fintype Δ] (B : FamElimInrDepNilData) (Z : MixedSampleSpace → Γ)
+theorem powLeLog_24 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {Γ Δ : Type} [Fintype Γ] [Fintype Δ] (B : RenamedBlock) (Z : MixedSampleSpace → Γ)
     (hB : B.Is Z) (hZImpl : IsUniformLocal Z) (f : Γ → Δ) :
     radius (entropyFiltration w.A.toGaussianGeometry (fun o => f (Z o))) ^ 2 ≤ Real.log (Fintype.card Γ) := by
   have hloc : Loc Z := hB.detLog

@@ -157,7 +157,7 @@ theorem sphereLeAdd (hSubmoduleLeM : SpaceContinuousOnCondition) {N n : ℕ} (C 
   have hNormEqHt : t ∈ ball (0 : ℂ) ρ := by rw [mem_ball_zero_iff]; linarith
   have hz1Impl : z ∈ closedBall (0 : ℂ) 1 := sphere_subset_closedBall hz
   obtain ⟨hAnalyticAtEqAnalyticAtId, W, R, hW, hR⟩ := hY
-  have hValueEqZero_22 : ‖X z‖ ≤ T := hX.2.1.2.1 z hz1Impl
+  have argumentInProof_423 : ‖X z‖ ≤ T := hX.2.1.2.1 z hz1Impl
   have hAevalEqInl : ‖V z‖ ≤ T := hV.2.1 z hz1Impl
   have hCommuteIdentity : ‖W z‖ ≤ T := hW.2.1 z hz1Impl
   have hPtsIdentity_2 : X z ∈ C.pts := (hX.1 z hz1Impl).1.1
@@ -178,7 +178,7 @@ theorem sphereLeAdd (hSubmoduleLeM : SpaceContinuousOnCondition) {N n : ℕ} (C 
         _ = N * (T₁ * ‖X z‖) := by simp
     rw [hMulEqFieldSimp_12, div_le_iff₀ (by positivity)]
     nlinarith [norm_nonneg (X z)]
-  have hEvalEqZero : ∀ w ∈ ball (0 : ℂ) ρ, ‖Y w z - X z - w • V z‖ ≤ ‖w‖ ^ 2 * K0 := by
+  have argumentInProof_411 : ∀ w ∈ ball (0 : ℂ) ρ, ‖Y w z - X z - w • V z‖ ≤ ‖w‖ ^ 2 * K0 := by
     intro w hw
     obtain ⟨hIsWeightedHomogeneousGtOne, hMulEqAevalIdentity, -⟩ := hR w hw
     have toExtInProof_20 : ‖R w z‖ ≤ T := hIsWeightedHomogeneousGtOne.2.1 z hz1Impl
@@ -202,7 +202,7 @@ theorem sphereLeAdd (hSubmoduleLeM : SpaceContinuousOnCondition) {N n : ℕ} (C 
           have h5 : ‖w‖ ^ 2 * T ≤ ‖w‖ ^ 2 * T₁ := mul_le_mul_of_nonneg_left hLeMaxLeftIdentity_3 (by positivity)
           nlinarith [pow_nonneg h0 2]
   have hd1Impl : ‖Y t z - X z‖ ≤ ‖t‖ * K1 := by
-    have h1 := hEvalEqZero t hNormEqHt
+    have h1 := argumentInProof_411 t hNormEqHt
     have h2 : ‖t • V z‖ ≤ ‖t‖ * T₁ := by
       rw [norm_smul]; exact mul_le_mul_of_nonneg_left (hAevalEqInl.trans hLeMaxLeftIdentity_3) (norm_nonneg _)
     have h3 : ‖Y t z - X z‖ ≤ ‖t‖ * T₁ + ‖t‖ ^ 2 * K0 := by
@@ -232,7 +232,7 @@ theorem sphereLeAdd (hSubmoduleLeM : SpaceContinuousOnCondition) {N n : ℕ} (C 
     have hc := Complex.norm_deriv_le_of_forall_mem_sphere_norm_le hLtMinIdentity (hdiff.diffContOnCl_ball hsub)
       (C := (2 * s₀) ^ 2 * K0) (fun w hw => by
         have hwb := hsub (sphere_subset_closedBall hw)
-        refine (hEvalEqZero w hwb).trans (mul_le_mul_of_nonneg_right ?_ hK0.le)
+        refine (argumentInProof_411 w hwb).trans (mul_le_mul_of_nonneg_right ?_ hK0.le)
         rw [mem_sphere, dist_eq_norm] at hw
         have : ‖w‖ ≤ 2 * s₀ := by linarith [norm_le_insert' w t, norm_sub_norm_le w t]
         exact pow_le_pow_left₀ (norm_nonneg _) this 2)

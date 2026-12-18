@@ -31,9 +31,9 @@ theorem sumLeLog_9 : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arak
   have hk1Impl : (1 : ℝ) ≤ k := by exact_mod_cast (by omega : 1 ≤ k)
   have lamInProof_78 : 0 ≤ Real.log a := Real.log_nonneg (by exact_mod_cast ha)
   have hNode : 1 ≤ F.intermediateFieldFrame := F.hOneBound_6
-  obtain ⟨finsuppStrictBound⟩ : Nonempty (Fin k) := ⟨⟨0, by omega⟩⟩
-  have hp0 := nodeInProof_3 F ha hu finsuppStrictBound
-  have hConstantCoeffEqZero_3 : atTopElim (F.mvPolynomialEqAeval a finsuppStrictBound) ≠ 0 := hp0.1
+  obtain ⟨argumentInProof_399⟩ : Nonempty (Fin k) := ⟨⟨0, by omega⟩⟩
+  have hp0 := nodeInProof_3 F ha hu argumentInProof_399
+  have argumentInProof_409 : atTopElim (F.mvPolynomialEqAeval a argumentInProof_399) ≠ 0 := hp0.1
   have hNatDegreeEqNatDegreeComp := F.E.toData.stepIdentityUnusedVariablesEq hp0
   obtain ⟨K0, hK0⟩ : ∃ K0 : ℝ, K0 = (k * (2 * F.intermediateFieldFrame : ℕ) ^ 2 * Real.log 4 +
       RangeStepCondition_2 * (k * (2 * F.intermediateFieldFrame) : ℕ) * Real.log (2 * (k * (2 * F.intermediateFieldFrame) : ℕ))) + ∑ v, d.D (F.E.z v) -
@@ -67,18 +67,18 @@ theorem sumLeLog_9 : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arak
         (Finset.sum_congr rfl fun w _ => (degIdentity_14 F d ha hu w).symm)
     linarith
   rw [sumEqLog_4 F a] at hsum
-  obtain ⟨y, hy⟩ : ∃ y : ℝ, y = radius ((F.E.ringHomBound (atTopElim (F.mvPolynomialEqAeval a finsuppStrictBound))).shift F.E.sumR) := ⟨_, rfl⟩
+  obtain ⟨y, hy⟩ : ∃ y : ℝ, y = radius ((F.E.ringHomBound (atTopElim (F.mvPolynomialEqAeval a argumentInProof_399))).shift F.E.sumR) := ⟨_, rfl⟩
   have hy0 : 0 ≤ y := by rw [hy]; exact dist_nonneg
   have hM0Impl := F.natAbsEqMatrixZMod hp0
   have hM1 := F.matrixZModLeNatAbs hp0
   have hM2 := F.natAbsLeMatrixZMod hp0
   rw [← hy] at hM0Impl hM1 hM2
-  have hbasisInr := F.matrixIdentity_740 hConstantCoeffEqZero_3
+  have hbasisInr := F.matrixIdentity_740 argumentInProof_409
   rw [hNatDegreeEqNatDegreeComp, ← hy] at hbasisInr
   have hip : ∀ v, conePairing (F.logDetEqMax v) ((F.E.saturatedFiltration.fiber ((F.node v : ℚ), 1)).shift F.E.sumR) ≤ radius (F.logDetEqMax v) * y ∧
       conePairing (F.logDetEqMax v) ((F.E.saturatedFiltration.fiber ((F.node v : ℚ), 1)).shift F.E.sumR) ≤
         (2 * F.intermediateFieldFrame : ℕ) * ((k * (2 * F.intermediateFieldFrame)) : ℕ) := fun v => by
-    have h := F.matrixLeNatAbs v hConstantCoeffEqZero_3
+    have h := F.matrixLeNatAbs v argumentInProof_409
     rw [hNatDegreeEqNatDegreeComp, ← hy] at h
     exact h
   have hLogIdentity_399 : Real.log (Real.exp 1 * k) = 1 + Real.log k := by

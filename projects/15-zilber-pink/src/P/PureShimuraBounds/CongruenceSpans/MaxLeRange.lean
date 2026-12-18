@@ -104,7 +104,7 @@ theorem canSupIdentity (ijImpl : ValuationSubringAevalCondition) (cm : Intermedi
     refine algebraMapLeMul (P := of (Fin.cons (fun b => T.ev x (m.z (I b))) fun i b => v i (m.z (I b)))) (l := fun j => Fin.cons 1 (l j))
       (fun z => ?_) y0Impl (fun j => Matrix.ext fun i b => ?_) (fun j i => i.cases (fun _ => map_one _) fun i n =>
         (tg j i).2.trans (if_neg fun q => n (congrArg _ q))) fun j => ((tg j j).2.trans (if_pos rfl)).trans_lt (inrLeValuation G)
-    · obtain ⟨w, finsuppStrictBound, q⟩ := exists_vecMul_eq_zero_iff.2 z
+    · obtain ⟨w, argumentInProof_399, q⟩ := exists_vecMul_eq_zero_iff.2 z
       replace q : ∀ b, w 0 * T.ev x (m.z (I b)) + ∑ i : Fin T.n, w i.succ * v i (m.z (I b)) = 0 := fun b =>
         (Fin.sum_univ_succ _).symm.trans (congrFun q b)
       have := congrFun (v2 (w 0) (fun i => w i.succ) fun j => by
@@ -112,7 +112,7 @@ theorem canSupIdentity (ijImpl : ValuationSubringAevalCondition) (cm : Intermedi
         simp only [Finset.mul_sum, ← mul_assoc]
         rw [sum_comm, ← sum_add_distrib]
         exact sum_eq_zero fun b _ => by rw [← sum_mul, ← add_mul]; exact mul_eq_zero_of_left (q b) _)
-      exact finsuppStrictBound (funext (Fin.cases (by simpa [this, (valuationIffCoeff.1 y0Impl).1] using q 0) this))
+      exact argumentInProof_399 (funext (Fin.cases (by simpa [this, (valuationIffCoeff.1 y0Impl).1] using q 0) this))
     rw [diagonal_mul, mul_apply]
     refine i.cases ((euImpl _ fun t x => ?_).symm.trans (((pf j).pb x _).trans (by rw [(fx j).1]; exact (one_mul _).symm)))
       fun i => (vandermondeEqProd i _).symm.trans ((tg j i).1 _)

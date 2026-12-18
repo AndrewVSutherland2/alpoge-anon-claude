@@ -54,7 +54,7 @@ theorem differentiableOnGtGamma (F : ℂ → ℂ) (hF : Differentiable ℂ F) (e
   exact (((differentiableAt_id.pow e).mul ((hG s hs').pow a)).mul (hG1Impl.pow b)).mul (hF s)
 
 theorem differentiableEqGamma (hH : NumberFieldDifferentiableCondition) (hR : NumberFieldIsGaloisCondition) (H : Subgroup Gal(M/ℚ)) (ψ : H →* ℂˣ) (F : ℂ → ℂ) (hF : Differentiable ℂ F)
-    (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator ψ * Complex.exp (artinLSeries_6 (inducedLinearCharacter H ψ) s))
+    (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator ψ * Complex.exp (logArtinLSeries (inducedLinearCharacter H ψ) s))
     (φ : M →+* ℂ) (τ : Gal(M/ℚ)) (hτ : ComplexEmbedding.IsConj φ τ) :
     ∃ a b : ℕ, (a : ℂ) = (inducedLinearCharacter H ψ 1 + inducedLinearCharacter H ψ τ) / 2 ∧
       (b : ℂ) = (inducedLinearCharacter H ψ 1 - inducedLinearCharacter H ψ τ) / 2 ∧
@@ -82,7 +82,7 @@ theorem differentiableEqGamma (hH : NumberFieldDifferentiableCondition) (hR : Nu
     unfold NumberFieldToFunIdealModulusData.gammaNrRealPlaces
     rw [← Gammaℝ_mul_Gammaℝ_add_one, mul_pow, pow_add, pow_add]
     ring
-  obtain ⟨⟨ξ, differentiableInProof_28, hInlIdentity_6, hValueNeZero_17⟩, -⟩ := hH (fixedField H) c
+  obtain ⟨⟨ξ, differentiableInProof_28, hInlIdentity_6, argumentInProof_430⟩, -⟩ := hH (fixedField H) c
   refine ⟨if ψ = 1 then ξ else dslope (dslope ξ 0) 1, ?_, ?_⟩
   · split_ifs
     · exact differentiableInProof_28
@@ -117,9 +117,9 @@ theorem differentiableEqGamma (hH : NumberFieldDifferentiableCondition) (hR : Nu
         have := DFunLike.congr_fun h' ((LogEulerProduct.PadicAlgClCondition_2.galFixedField_2 H).symm x)
         simpa [LogEulerProduct.PadicAlgClCondition_2.galFixedField] using this
       have hP : ¬ c.CharZeroSchemeCondition := fun   hP => hψ' (oneIdentity_88 _ c hCNotMemAdjoin hP)
-      obtain ⟨hValueEqZero_25, hFixedField_2⟩ := hValueNeZero_17 hP
+      obtain ⟨argumentInProof_424, hFixedField_2⟩ := argumentInProof_430 hP
       rw [if_neg hψ, dslope_of_ne _ hs1, slope_def_field, dslope_of_ne _ hs0, dslope_of_ne _ one_ne_zero,
-        slope_def_field, slope_def_field, hValueEqZero_25, hFixedField_2, hInlIdentity_6 s hs, hSubmoduleLeM s hs, hG s, he]
+        slope_def_field, slope_def_field, argumentInProof_424, hFixedField_2, hInlIdentity_6 s hs, hSubmoduleLeM s hs, hG s, he]
       field_simp
       ring
 

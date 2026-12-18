@@ -44,9 +44,9 @@ theorem mono {L : LiftData A n} (hL : L.FieldIdentitySubmatrixCondition) {𝒜 �
     (h : L.Lift z w a D c) (hD : D + c * L.h ≤ D' + c' * L.h) (hc : c ≤ c') :
     L.Lift z w a D' c' := by
   intro Z hZImpl
-  obtain ⟨y, ⟨xEqZero, isIntegralZMod, valueEqZero_14⟩, hr⟩ := h Z hZImpl
+  obtain ⟨y, ⟨argumentInProof_444, isIntegralZMod, valueEqZero_14⟩, hr⟩ := h Z hZImpl
   have hc' : (c : ℝ) ≤ c' := by exact_mod_cast hc
-  exact ⟨y, ⟨xEqZero, isIntegralZMod, valueEqZero_14.trans hD⟩, unfoldMulLeMulOfNonnegRight _ hr (mul_le_mul_of_nonneg_right hc' (valueNonneg_78 L))
+  exact ⟨y, ⟨argumentInProof_444, isIntegralZMod, valueEqZero_14.trans hD⟩, unfoldMulLeMulOfNonnegRight _ hr (mul_le_mul_of_nonneg_right hc' (valueNonneg_78 L))
     le_rfl (mul_le_mul_of_nonneg_right hc' (valueNonneg_10 hL))⟩
 
 theorem aevalIff (hp : TypCondition_2) (L : LiftData A n) {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜]
@@ -106,7 +106,7 @@ theorem liftGtSingle (hf : SubmoduleSubgroupEquivCondition) (hb : SubmoduleFamCo
     (hz : L.x ≤ z) (hB : L.Base z) (j : Fin n) :
     L.Lift (fun _ : Unit => z) (fun _ _ : Unit => 1) (Pi.single ((), j) 1) 0 1 := by
   intro Z hZImpl
-  obtain ⟨y, R, ⟨xEqZero, -, hy⟩, hr⟩ := hB j Z hZImpl
+  obtain ⟨y, R, ⟨argumentInProof_444, -, hy⟩, hr⟩ := hB j Z hZImpl
   have hπ : 0 < L.π := hL.arithmeticOrder.1
   have hfam : L.S.FamImpl Z L.π := by
     have h2 : (2 : ℝ) ≤ (L.U : ℝ) ^ 20 * L.N := by
@@ -135,7 +135,7 @@ theorem liftGtSingle (hf : SubmoduleSubgroupEquivCondition) (hb : SubmoduleFamCo
     have h1 : ∑ q, (Pi.single ((), j) (1 : ℝ≥0) : Unit × Fin n → ℝ≥0) q = 1 := by simp
     rw [← NNReal.coe_sum, h1, NNReal.coe_one]
     exact_mod_cast (by have := hL.arithmeticAllDegreesFormLe.1; omega : 1 ≤ L.U)
-  obtain ⟨y', hy', hr'⟩ := hf L hL Z Z id _ _ _ y 1 1 _ _ _ one_pos xEqZero hD hrep hfam
+  obtain ⟨y', hy', hr'⟩ := hf L hL Z Z id _ _ _ y 1 1 _ _ _ one_pos argumentInProof_444 hD hrep hfam
     (fun α => hZImpl.1 α) off ⟨⟨fun _ _ => rfl, Function.surjective_id⟩, fun _ _ => rfl⟩
     (by simpa using hL.arithmeticOrder.2.2.2.2.1) hsum
   refine ⟨y', hy', unfoldMulLeMulOfNonnegRight _ hr' ?_ le_rfl ?_⟩

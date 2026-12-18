@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.UltraproductPlaces.HomogeneousComponentLocalSubring
-import P.TranscendenceValuations.UltraproductPlaces.Isomorphic
+import P.TranscendenceValuations.UltraproductPlaces.FiberLinearRelations
 set_option maxSynthPendingDepth 3
 
 set_option autoImplicit false
@@ -942,7 +942,7 @@ theorem valuationEqZero [IsAlgClosed L] (O : ValuationSubring L) {P : MvPolynomi
       funext s
       simp [g]
     have hf1 : f.eval 1 = eval w P := by rw [hf]; simp
-    have rEqZero : f.eval 0 = eval u P := by rw [hf]; simp
+    have argumentInProof_438 : f.eval 0 = eval u P := by rw [hf]; simp
     have hwne : eval w P ≠ 0 := fun h0 => hn (by rw [← hwP, h0, map_zero])
     have hfne : f ≠ 0 := fun h0 => hwne (by rw [← hf1, h0, Polynomial.eval_zero])
     by_contra hno
@@ -974,7 +974,7 @@ theorem valuationEqZero [IsAlgClosed L] (O : ValuationSubring L) {P : MvPolynomi
       refine mul_le_mul' le_rfl (Multiset.prod_map_le_prod_map _ _ fun r hr => ?_)
       rw [zero_sub, Valuation.map_neg]
       exact (Valuation.map_sub _ _ _).trans (max_le (by rw [map_one]; exact oneLeExpExp r hr) le_rfl)
-    rw [hf1, rEqZero, hwP] at hle
+    rw [hf1, argumentInProof_438, hwP] at hle
     exact (not_le.2 hlt) hle
   · rintro ⟨u', hu', hz⟩
     obtain ⟨α₀, hα₀⟩ := exists_coeff_ne_zero hP

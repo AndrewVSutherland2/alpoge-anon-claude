@@ -84,10 +84,10 @@ theorem toSubmoduleInlInr (c2 : GaloisActionOnPoints.AnalyticAtIsLinearMapCondit
   choose G submonoidInProof G2 using fun u a (h : u.length ≤ 3) j => j1Impl T D o C m is R s E₀ K μ ψ a₀ c smImpl coeffEqSign prodEqZero ⟨x, axImpl⟩ hc coeffIffRange u a (w j) (β j) h
     ((hw j).1.trans (by decide))
   have subgroupInProof_6 := j2Impl T D o C m is R s E₀ K μ ψ a₀ c smImpl coeffEqSign prodEqZero ⟨x, axImpl⟩ hc coeffIffRange l H ν 𝒬 sh w β fun i => (hw i).1
-  replace submonoidInProof : ∀ u a h, ψ ∘ G u a h = c.row u a ᵥ* ((isKillingDistinct D.L μ.M)⁻¹ * (of fun i => c.row (w i) (β i))ᵀ) := fun u a h =>
+  replace submonoidInProof : ∀ u a h, ψ ∘ G u a h = c.row u a ᵥ* ((killingMatrix D.L μ.M)⁻¹ * (of fun i => c.row (w i) (β i))ᵀ) := fun u a h =>
     funext fun j => (submonoidInProof u a h j).trans (by rw [cardEqT, dotProduct_mulVec, ← vecMul_vecMul]; rfl)
   generalize (of fun i => c.row (w i) (β i)) = 𝓔 at hMulLeMulOfNonnegRightIdentity_15 hAddEqMulLeMulOfNonnegRight k1Impl submonoidInProof subgroupInProof_6
-  obtain ⟨Z, z1Impl, z2Impl⟩ : ∃ Z : FlipCondition s.N T.F, Z.det ∈ L ∧ 𝓔 * ((isKillingDistinct D.L μ.M)⁻¹ * 𝓔ᵀ * Z.map ψ) = 1 :=
+  obtain ⟨Z, z1Impl, z2Impl⟩ : ∃ Z : FlipCondition s.N T.F, Z.det ∈ L ∧ 𝓔 * ((killingMatrix D.L μ.M)⁻¹ * 𝓔ᵀ * Z.map ψ) = 1 :=
     ⟨_, (congrArg (· ∈ L) (L.subtype.map_det (of fun i j => (P₀.c i * P₀.c j).trace))).mp (Subtype.prop _),
       by simp only [← Matrix.mul_assoc]; exact k1Impl⟩
   have jt : ∀ u a h k, (P₀.supportMemIdeal u a k : T.F) = (G u a h ᵥ* Z) k := fun u a h k => ψ.injective (by

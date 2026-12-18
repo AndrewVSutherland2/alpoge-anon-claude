@@ -209,7 +209,7 @@ theorem adjoinEqTop_3 (o : subgroupRingAut) : HImageDisjointAckConditionConditio
     (fun S' => ⟨fun ⟨𝔨, k1Impl, k2Impl, e⟩ => ⟨_, ⟨𝔨, k1Impl, k2Impl, rfl⟩, e.trans (subsetAntisymmWInclusionEq d G₀ (generalPositionDominates k1Impl)).symm⟩, by
       rintro ⟨_, ⟨𝔨, k1Impl, k2Impl, rfl⟩, rfl⟩
       exact ⟨𝔨, k1Impl, k2Impl, subsetAntisymmWInclusionEq d G₀ (generalPositionDominates k1Impl)⟩⟩) primrecGtPair
-  have hu : ∀ W, isGaloisLeFinrank (fun p q => ∃ γ, q = a γ p) W = inrBound a ⊤ W := fun W => Set.ext fun _ =>
+  have hu : ∀ W, hull (fun p q => ∃ γ, q = a γ p) W = inrBound a ⊤ W := fun W => Set.ext fun _ =>
     ⟨fun ⟨x, u, γ, e⟩ => ⟨γ, trivial, x, u, e⟩, fun ⟨γ, _, x, u, e⟩ => ⟨x, u, γ, e⟩⟩
   have op := q5 (primrecGt (hboundaryEq hO))
   refine ⟨⟨fun x hx => ?_, fun W h => (hu W).trans ((cl ⊤ le_top W).1 h).2, q4Impl.1, ?_, q4Impl.2⟩, op, o.n2Impl _ _ _ _ q1Impl q4Impl op⟩

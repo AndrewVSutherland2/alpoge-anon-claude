@@ -82,7 +82,7 @@ private theorem logPos_50 {T S β : ℝ} {N c₁ c₂ c : ℕ} (hT : 100 ≤ T) 
       field_simp
       ring
     have hSc : S ^ (c₂ + 1) ≤ T ^ (c₂ + 1) := pow_le_pow_left₀ hS0.le hSLeMul _
-    have differentiableOnEqExp : Real.log (2 * (N * (S ^ c₂ + 2)) / ((T ^ 2)⁻¹ / 4)) ≤ 8 * T ^ (c₂ + 4) := by
+    have argumentInProof_397 : Real.log (2 * (N * (S ^ c₂ + 2)) / ((T ^ 2)⁻¹ / 4)) ≤ 8 * T ^ (c₂ + 4) := by
       have h1 := Real.log_le_sub_one_of_pos hA
       rw [hA'] at h1 ⊢
       have h2 : 8 * N * (S ^ c₂ + 2) * T ^ 2 ≤ 8 * T * T ^ (c₂ + 1) * T ^ 2 := by
@@ -105,7 +105,7 @@ private theorem logPos_50 {T S β : ℝ} {N c₁ c₂ c : ℕ} (hT : 100 ≤ T) 
         rw [this]
         nlinarith [pow_pos hT0Impl (c₂ + 4)]
       have h6Impl : 2000 * (N : ℝ) * Real.log (2 * (N * (S ^ c₂ + 2)) / ((T ^ 2)⁻¹ / 4)) ≤
-          2000 * N * (8 * T ^ (c₂ + 4)) := mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+          2000 * N * (8 * T ^ (c₂ + 4)) := mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
       linarith
     have filterInProof_54 : 0 ≤ β := le_trans (by positivity) hβ
     have e1 : N * (β * S ^ c₂) ≤ N * β * S ^ (c₂ + 1) := by

@@ -90,8 +90,8 @@ theorem logHeightBound (a2 : SubfieldCountableCondition_2) (p1 : colIdentityMemV
   rw [map_mul, Fintype.card_fin] at this
   have k := (mul_le_mul_of_nonneg_right (b2Impl j) (norm_nonneg (τ (η j)))).trans this
   have u : ∀ {a}, a ≤ finrankEqSubmodule R → a ≤ finrankEqSubmodule (finrankEqSubmodule R) := fun h => h.trans (bLePow_2 _)
-  have : 2 ^ (R + 1) * (R + 1) ^ s * (2 ^ R * (R * R + 1) ^ R) ≤ A 1 R := (mulLeMax (mulLeMax (u (derivIdealSheafIterate_pow_le (by omega) (by omega)))
-    (u (derivIdealSheafIterate_pow_le (by omega) (by omega)))) (mulLeMax (u (derivIdealSheafIterate_pow_le (by omega) (by omega))) (derivIdealSheafIterate_pow_le (by nlinarith [idealLeValuationBound R])
+  have : 2 ^ (R + 1) * (R + 1) ^ s * (2 ^ R * (R * R + 1) ^ R) ≤ A 1 R := (mulLeMax (mulLeMax (u (pow_le_of_le_add_two (by omega) (by omega)))
+    (u (pow_le_of_le_add_two (by omega) (by omega)))) (mulLeMax (u (pow_le_of_le_add_two (by omega) (by omega))) (pow_le_of_le_add_two (by nlinarith [idealLeValuationBound R])
       ((bLePow_2 R).trans (by omega))))).trans (powBoundUnfold (k := 4) factorialBound)
   refine le_trans ?_ (Nat.cast_le.2 this)
   push_cast at k ⊢
@@ -120,7 +120,7 @@ theorem factorialBoundPre (colLeSpan : PureShimuraBounds.K.ContainsSpecialLinear
       have := h (MvPolynomial.map (algebraMap ℤ ℂ) _) 0 (matrixInProof_46 ⟨(Finset.sup_mono (support_map_subset _ _)).trans (c.1.trans (bLePow_2 _)),
         fun μ => by
           rw [coeff_map, eq_intCast]
-          exact subringMono (subringInProof_14 (R := 2 ^ (R + R)) (by exact_mod_cast c.2 μ) Nat.one_le_two_pow) (derivIdealSheafIterate_pow_le (by omega) (by omega))⟩ w)
+          exact subringMono (subringInProof_14 (R := 2 ^ (R + R)) (by exact_mod_cast c.2 μ) Nat.one_le_two_pow) (pow_le_of_le_add_two (by omega) (by omega))⟩ w)
         ⟨by simp, fun _ => subringCard (by omega)⟩
       simp only [intermediateFieldInProof_2, ev, hat, aeval_rename, map_zero] at this
       rw [cG, hat, hat, aeval_rename, aeval_rename]

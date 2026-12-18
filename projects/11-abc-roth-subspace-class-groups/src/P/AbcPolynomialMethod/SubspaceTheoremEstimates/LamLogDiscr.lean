@@ -8,7 +8,7 @@ open Arithmetic Arithmetic.Roth.Subspace
 open _root_.NumberField Matrix
 set_option maxHeartbeats 1600000 in
 theorem lamLogDiscr : ExplicitBoundsCondition_7 := by
-  intro IsUnitSubmonoidCondition C₃ finitePlace_24 hH hM hE hCB hclosedInProof_2 hDU argumentInProof_12 n R d s u hn K _ _ hd L h₁ hL hh₁ T infinitePlaceInProof_42 submoduleZMod_2 hLinearIndependentGt a b x lam
+  intro IsUnitSubmonoidCondition C₃ finitePlace_24 hH hM hE hCB hclosedInProof_2 hDU argumentInProof_12 n R d s u hn K _ _ hd L h₁ hL hh₁ T infinitePlaceInProof_42 argumentInProof_439 hLinearIndependentGt a b x lam
     hminImpl h S₀ hCardIdentity_4 hb hV k hk hk1Impl hMatrixBound hG
   classical
   set X := logDiscr_5 K h₁ + Real.log (idealAbsNorm T) + S₀ with hX
@@ -112,7 +112,7 @@ theorem lamLogDiscr : ExplicitBoundsCondition_7 := by
   have hn0Impl : 0 < n := by omega
   have hmono : Monotone lam := hminImpl.monotoneLam
   have hx0 := (hminImpl.2 ⟨0, hn0Impl⟩).1
-  have hLamNonneg_2 := expLeInfMatrix hclosedInProof_2 hL hh₁ T infinitePlaceInProof_42 submoduleZMod_2 hLinearIndependentGt.1 b (h + S₀) hb (x ⟨0, hn0Impl⟩) hx0.1
+  have hLamNonneg_2 := expLeInfMatrix hclosedInProof_2 hL hh₁ T infinitePlaceInProof_42 argumentInProof_439 hLinearIndependentGt.1 b (h + S₀) hb (x ⟨0, hn0Impl⟩) hx0.1
     (hminImpl.1.ne_zero _)
   rw [← (hminImpl.2 ⟨0, hn0Impl⟩).2.1, hd] at hLamNonneg_2
   have hExpPos : 0 < Real.exp (-(h + S₀)) *
@@ -131,9 +131,9 @@ theorem lamLogDiscr : ExplicitBoundsCondition_7 := by
   have hLogIdentity_79 : ∀ i, Real.log (lam ⟨0, hn0Impl⟩) ≤ Real.log (lam i) := fun i =>
     Real.log_le_log hLamEqLtOfLtOfLe_2 (hmono (Fin.le_iff_val_le_val.mpr (Nat.zero_le _)))
   set logLam_2 := ∑ i, Real.log (lam i) with hLEqLog
-  have hMk := hM n R d K hd L h₁ hL hh₁ T infinitePlaceInProof_42 submoduleZMod_2 hLinearIndependentGt a b x lam hminImpl
+  have hMk := hM n R d K hd L h₁ hL hh₁ T infinitePlaceInProof_42 argumentInProof_439 hLinearIndependentGt a b x lam hminImpl
   rw [Real.log_prod (s := Finset.univ) (f := lam) (fun i _ => (hLamIdentity_14 i).ne')] at hMk
-  have hVMemL : (d : ℝ) * logLam_2 + infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2) a b ≤ C₃ n R d * logDiscr_5 K h₁ :=
+  have hVMemL : (d : ℝ) * logLam_2 + infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439) a b ≤ C₃ n R d * logDiscr_5 K h₁ :=
     (abs_le.mp hMk).2
   have hLogDiscrEqBy_2 : logLam_2 ≤ R * h + S₀ + C₃ n R d * logDiscr_5 K h₁ := by
     have h2 : (C₃ n R d : ℝ) * logDiscr_5 K h₁ ≤ d * (C₃ n R d * logDiscr_5 K h₁) :=
@@ -144,13 +144,13 @@ theorem lamLogDiscr : ExplicitBoundsCondition_7 := by
   set completionIdentity := Real.log (lam ⟨k, hk⟩ / lam ⟨k - 1, hSubIdentity_9⟩) with completionIdentityLog
   have hMatrixBound_10 : h / ((s : ℝ) + 1) ≤ completionIdentity := hMatrixBound
   have hCompletionIdentityPos : 0 ≤ completionIdentity := le_trans (div_nonneg listHeightLog.le (by positivity)) hMatrixBound_10
-  obtain ⟨g, π, hByIdentity_31, hSubmoduleZModLam, hMatrixPolyBound⟩ := hE n R d K hd L h₁ hL hh₁ T infinitePlaceInProof_42 submoduleZMod_2 hLinearIndependentGt a b x lam hminImpl
+  obtain ⟨g, π, hByIdentity_31, hSubmoduleZModLam, hMatrixPolyBound⟩ := hE n R d K hd L h₁ hL hh₁ T infinitePlaceInProof_42 argumentInProof_439 hLinearIndependentGt a b x lam hminImpl
   have hSumIdentity_12 : ∀ j, ∃ t : Fin n → K, (∀ i, j ≤ i → t i = 0) ∧ g j = x j + ∑ i, t i • x i :=
     fun j => by
       obtain ⟨t, -, ht0Impl, hgjImpl⟩ := hSubmoduleZModLam j
       exact ⟨t, ht0Impl, hgjImpl⟩
   have hDimIdentityIdentity := dimIdentity_7 hSumIdentity_12 k hk.le
-  obtain ⟨ξ, y, hValueNeZero_17, hOrderEmbOfFin_3, hOrderEmbOfFin_4, hGt_13, hyJImpl⟩ :=
+  obtain ⟨ξ, y, argumentInProof_430, hOrderEmbOfFin_3, hOrderEmbOfFin_4, hGt_13, hyJImpl⟩ :=
     argumentInProof_12 K n k hk g (linearIndependentInProof_3 hminImpl.1 hSumIdentity_12)
   have hp1 : 1 ≤ n - k := by omega
   have hkp : k + (n - k) = n := by omega
@@ -163,7 +163,7 @@ theorem lamLogDiscr : ExplicitBoundsCondition_7 := by
     fun c i => ⟨y c i, hIsIntegralIdentity_2 c i⟩
   have hIntervalIntegrableEqBy : ∀ r j, IsIntegral ℤ (L r j) := fun r j => (hL r j).1
   have hOnePointDistinct : ∀ w, (onePointZMod_19 L (infinitePlaceInProof_42 w)).det ≠ 0 := fun w => detNeZero_5 (hLinearIndependentGt.1 w)
-  have hMatrixIdentity_5 : ∀ v ∈ T, (onePointZMod_19 L (submoduleZMod_2 v)).det ≠ 0 := fun v hvImpl => detNeZero_5 (hLinearIndependentGt.2 v hvImpl)
+  have hMatrixIdentity_5 : ∀ v ∈ T, (onePointZMod_19 L (argumentInProof_439 v)).det ≠ 0 := fun v hvImpl => detNeZero_5 (hLinearIndependentGt.2 v hvImpl)
   let expSymElim : Finset (Fin n) :=
     Finset.univ.image fun a : Fin (n - k) => (⟨k + a.val, by have := a.isLt; omega⟩ : Fin n)
   let cond : InfinitePlace K → Fin (n.choose (n - k)) → Prop := fun w I =>
@@ -408,7 +408,7 @@ theorem lamLogDiscr : ExplicitBoundsCondition_7 := by
     have hsum := Finset.sum_le_sum fun w (_ : w ∈ Finset.univ) => hC w
     rw [Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum, hmult] at hsum
     linarith [hsum]
-  have hInfMatrixEqMult : infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2) a b = (∑ w, (w.mult : ℝ) * ∑ r, b w r) -
+  have hInfMatrixEqMult : infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439) a b = (∑ w, (w.mult : ℝ) * ∑ r, b w r) -
       ∑ v ∈ T, ∑ i, (a v i : ℝ) * Real.log (idealAbsNorm_2 v) := rfl
   have hLogFactorial : (n.choose (n - k) : ℝ) * (Real.log ((n - k).factorial) +
       ((n - k : ℕ) : ℝ) * (finitePlace_24 n R d * logDiscr_5 K h₁)) ≤ n.factorial * (1 + finitePlace_24 n R d * logDiscr_5 K h₁) := by
@@ -493,22 +493,22 @@ theorem lamLogDiscr : ExplicitBoundsCondition_7 := by
     rw [hInfMatrixEqMult] at subgroupInProof_2
     linarith [hExpBound_14, g1, g2, continuousLinearMapInProof, subgroupInProof_2]
   have hfin : ∀ v ∈ T, ∀ (I : Fin (n.choose (n - k))) (c' : Fin (n.choose (n - k) - 1)),
-      v (matrixFormValue (matrixInProof_302 L hIntervalIntegrableEqBy (n - k)) (finFunctionFinEquiv (submoduleZMod_2 v)) I
+      v (matrixFormValue (matrixInProof_302 L hIntervalIntegrableEqBy (n - k)) (finFunctionFinEquiv (argumentInProof_439 v)) I
         fun j => ((y' c' j : 𝓞 K) : K)) ≤
       ((Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ^ a' v I)⁻¹ := by
     intro v hvImpl I c'
-    rw [matrixIdentity_186 hCB L hIntervalIntegrableEqBy (n - k) (submoduleZMod_2 v) (hMatrixIdentity_5 v hvImpl)]
+    rw [matrixIdentity_186 hCB L hIntervalIntegrableEqBy (n - k) (argumentInProof_439 v) (hMatrixIdentity_5 v hvImpl)]
     obtain ⟨J, hJImpl, -, hyc⟩ := hyJImpl c'
-    change v ((matrixInProof_120 (n - k) (onePointZMod_19 L (submoduleZMod_2 v)) *ᵥ y c') I) ≤ _
-    rw [hyc, ← (hCB K n (n - k) (onePointZMod_19 L (submoduleZMod_2 v)) (onePointZMod_19 L (submoduleZMod_2 v))).2.2]
+    change v ((matrixInProof_120 (n - k) (onePointZMod_19 L (argumentInProof_439 v)) *ᵥ y c') I) ≤ _
+    rw [hyc, ← (hCB K n (n - k) (onePointZMod_19 L (argumentInProof_439 v)) (onePointZMod_19 L (argumentInProof_439 v))).2.2]
     have hdetImpl := hDU K v.1 (fun p q => FinitePlace.add_le v p q) (n - k)
-      (Matrix.of fun i b' => (onePointZMod_19 L (submoduleZMod_2 v) *ᵥ g (J.orderEmbOfFin hJImpl b')) (cardOrderEmbOfFin n (n - k) I
+      (Matrix.of fun i b' => (onePointZMod_19 L (argumentInProof_439 v) *ᵥ g (J.orderEmbOfFin hJImpl b')) (cardOrderEmbOfFin n (n - k) I
           i))
       (fun i => idealAbsNorm_2 v ^ (-(a v (cardOrderEmbOfFin n (n - k) I i) : ℤ)))
       (fun i b' => (hByIdentity_31 (J.orderEmbOfFin hJImpl b')).2 v hvImpl _)
-    calc v (dimInProof_4 (fun b' => onePointZMod_19 L (submoduleZMod_2 v) *ᵥ g (J.orderEmbOfFin hJImpl b')) I)
+    calc v (dimInProof_4 (fun b' => onePointZMod_19 L (argumentInProof_439 v) *ᵥ g (J.orderEmbOfFin hJImpl b')) I)
         = v.1 (Matrix.of fun i b' =>
-            (onePointZMod_19 L (submoduleZMod_2 v) *ᵥ g (J.orderEmbOfFin hJImpl b')) (cardOrderEmbOfFin n (n - k) I i)).det := rfl
+            (onePointZMod_19 L (argumentInProof_439 v) *ᵥ g (J.orderEmbOfFin hJImpl b')) (cardOrderEmbOfFin n (n - k) I i)).det := rfl
       _ ≤ _ := hdetImpl
       _ = ((Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ^ a' v I)⁻¹ := by
         simp only [idealAbsNorm_2, _root_.zpow_neg, _root_.zpow_natCast, a']
@@ -554,11 +554,11 @@ theorem lamLogDiscr : ExplicitBoundsCondition_7 := by
   have hres := hH (n.choose (n - k)) (R ^ n) d (2 * (n + R + 1) * (s + 1) - 1) u (subBound_16 hk
       hk1Impl)
     K hd (matrixInProof_302 L hIntervalIntegrableEqBy (n - k)) (matrixNeZero_12 L hIntervalIntegrableEqBy (n - k)) T
-    (fun w => finFunctionFinEquiv (infinitePlaceInProof_42 w)) (fun v => finFunctionFinEquiv (submoduleZMod_2 v)) y' hOrderEmbOfFin_4 c a' J hc1
+    (fun w => finFunctionFinEquiv (infinitePlaceInProof_42 w)) (fun v => finFunctionFinEquiv (argumentInProof_439 v)) y' hOrderEmbOfFin_4 c a' J hc1
     (fun w I c' => by
       rw [hexpImpl, matrixIdentity_186 hCB L hIntervalIntegrableEqBy (n - k) (infinitePlaceInProof_42 w) (hOnePointDistinct w)]
       exact hwy w I c')
-    hfin hvol hFieldTermLeMul ξ hValueNeZero_17 hGt_13
+    hfin hvol hFieldTermLeMul ξ argumentInProof_430 hGt_13
   rw [hOrderEmbOfFin_3, hDimIdentityIdentity] at hres
   exact hres
 end ExplicitBounds.SubspaceTheorem

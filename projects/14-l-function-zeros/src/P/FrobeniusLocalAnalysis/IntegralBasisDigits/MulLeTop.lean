@@ -176,7 +176,7 @@ theorem mulLeTop_9 : ∀ κ : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E
       have hOneBound_29 : 0 < E.Υ := Nat.pos_of_ne_zero (NeZero.ne _)
       have hqt : q i ≤ E.top := le_trans (Nat.le_mul_of_pos_right _ hOneBound_29) (hq i)
       have hq0Impl : (0 : ℝ) < q i := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (q i))
-      have differentiableOnEqExp : Real.log (q i) ≤ ⌈E.Z ^ 5⌉₊ * Real.log E.P := by
+      have argumentInProof_397 : Real.log (q i) ≤ ⌈E.Z ^ 5⌉₊ * Real.log E.P := by
         calc Real.log (q i) ≤ Real.log (E.top : ℝ) := Real.log_le_log hq0Impl (by exact_mod_cast hqt)
           _ = ⌈E.Z ^ 5⌉₊ * Real.log E.P := by simp [LocalResolutionData.top, Real.log_pow]
       have hc : (⌈E.Z ^ 5⌉₊ : ℝ) ≤ E.Z ^ 5 + 1 := (Nat.ceil_lt_add_one (by positivity)).le

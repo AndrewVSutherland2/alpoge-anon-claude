@@ -136,8 +136,8 @@ theorem measurableConditionLeOne_7 (g : TendstoFinsetSumCondition) {m : ℕ} (f 
     split_ifs with h0 hj
     · exfalso
       set k : ℤ := ⌈Real.log (μ / g.β) / g.η⌉ - 1 with hk
-      have rEqZero : f k ≠ 0 := by omega
-      obtain ⟨hk0Impl, hKBound⟩ := hf k rEqZero
+      have argumentInProof_438 : f k ≠ 0 := by omega
+      obtain ⟨hk0Impl, hKBound⟩ := hf k argumentInProof_438
       have hknImpl : ((k.toNat : ℕ) : ℤ) = k := Int.toNat_of_nonneg hk0Impl
       refine hμ k.toNat (by omega) ((hThin μ h0 k.toNat).2 ?_)
       rw [hknImpl, hk]

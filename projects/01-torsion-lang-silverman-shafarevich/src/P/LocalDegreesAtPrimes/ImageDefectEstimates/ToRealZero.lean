@@ -74,14 +74,14 @@ theorem stepBoundInProof_39 (primeCharP : PadicValIntENNRealTheory.PrimesRelCond
 
 theorem logBound_9 (k R H : ℕ) :
     400 * ((k * R : ℕ) : ℝ) ^ 2 * Real.log (2 * (H : ℝ) * (k * R : ℕ)) ≤ logInProof_6 2000 k R H := by
-  have differentiableOnEqExp : 0 ≤ Real.log (2 * (H : ℝ) * (k * R : ℕ)) := by
+  have argumentInProof_397 : 0 ≤ Real.log (2 * (H : ℝ) * (k * R : ℕ)) := by
     have h := Real.log_natCast_nonneg (2 * H * (k * R))
     push_cast at h ⊢
     exact h
   have hsq : (0 : ℝ) ≤ ((k * R : ℕ) : ℝ) ^ 2 := by positivity
   unfold logInProof_6
-  push_cast at differentiableOnEqExp hsq ⊢
-  nlinarith [mul_nonneg hsq differentiableOnEqExp]
+  push_cast at argumentInProof_397 hsq ⊢
+  nlinarith [mul_nonneg hsq argumentInProof_397]
 
 end NeTopOfTsumNeTopCardIocTheory
 

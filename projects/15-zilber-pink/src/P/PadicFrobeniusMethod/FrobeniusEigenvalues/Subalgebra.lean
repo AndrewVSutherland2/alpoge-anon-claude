@@ -76,12 +76,12 @@ theorem TwoFamGenSymData.yMemSubmodule_23 [IsReduced R] (γ : TwoFamGenSymData H
 theorem TwoFamGenSymData.yEqZero_13 [IsReduced R] (γ : TwoFamGenSymData H R) (hy : y ∈ submoduleInProof_108 H R {0}) (h : IsNilpotent (ad H.L R y)) : y = 0 :=
   γ.inj ((diagonalIdentity_10 hy).trans (diagonal_eq_zero.2 (funext fun s => IsNilpotent.eq_zero (h.imp fun k hk => by
     simpa [diagonalIdentity_10 hy, diagonal_pow] using congrFun₂ hk s s))))
-theorem TwoFamGenSymData.supportIdentity (γ : TwoFamGenSymData H R) (h : ∀ a, -H.wt a ∉ S → (PureShimura.isKillingDistinct H.L R *ᵥ y) a = 0) : y ∈ submoduleInProof_108 H R S := by
+theorem TwoFamGenSymData.supportIdentity (γ : TwoFamGenSymData H R) (h : ∀ a, -H.wt a ∉ S → (PureShimura.killingMatrix H.L R *ᵥ y) a = 0) : y ∈ submoduleInProof_108 H R S := by
   obtain ⟨v, v1, v2, -⟩ := vMemSubmodule_4 (H := H) S y
   rwa [← sub_eq_zero.1 (mulVec_injective_of_isUnit ((isUnit_iff_isUnit_det _).2 γ.isKillingDistinct) (a₂ := 0) (funext fun a => ?_) : v - y = 0)]
   rw [mulVec_zero, Pi.zero_apply]
   exact (em _).elim (fun f => submatrixEqMul v2 (not_not.2 f)) fun f => by rw [mulVec_sub, Pi.sub_apply, submatrixEqMul v1 f, h a f, sub_zero]
-theorem detIdentity_3 (hm : MvPolynomialIsHomogeneousCondition H.L g) (e : g * g' = 1) (v y : MatrixMvPolynomialCondition n R) : (g *ᵥ v) ⬝ᵥ isKillingDistinct H.L R *ᵥ y = v ⬝ᵥ isKillingDistinct H.L R *ᵥ g' *ᵥ y := by
+theorem detIdentity_3 (hm : MvPolynomialIsHomogeneousCondition H.L g) (e : g * g' = 1) (v y : MatrixMvPolynomialCondition n R) : (g *ᵥ v) ⬝ᵥ killingMatrix H.L R *ᵥ y = v ⬝ᵥ killingMatrix H.L R *ᵥ g' *ᵥ y := by
   conv_rhs => rw [← hm.isKillingDistinct e, mulVec_mulVec, mul_assoc, e, mul_one, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
 theorem isNilpotentInProof_14 (hm : MvPolynomialIsHomogeneousCondition H.L g) (e : g * g' = 1) (h : IsNilpotent (ad H.L R y)) : IsNilpotent (ad H.L R (g *ᵥ y)) :=
   h.imp fun k hk => by rw [← mul_one (_ ^ k), ← e, ← mul_assoc, ← (SemiconjBy.pow_right (hm y) k).eq, hk, mul_zero, zero_mul]
@@ -94,10 +94,10 @@ theorem ringHomEqP : ∃ c : ℕ, ∀ c' : ℕ, c ≤ c' → ∀ (R : Type) [Com
       isUnitIdentity u z ((h (f, a, b, k)).trans e)
 
 variable {k : Type} [Field k] {g g' : FlipCondition n k}
-theorem TwoFamGenSymData.polynomialIdentity_26 (γ : TwoFamGenSymData H k) {W : Submodule k (MatrixMvPolynomialCondition n k)} {y} (h : ∀ v, (∀ w ∈ W, w ⬝ᵥ PureShimura.isKillingDistinct H.L k *ᵥ v = 0) → y ⬝ᵥ PureShimura.isKillingDistinct H.L k *ᵥ v = 0) :
+theorem TwoFamGenSymData.polynomialIdentity_26 (γ : TwoFamGenSymData H k) {W : Submodule k (MatrixMvPolynomialCondition n k)} {y} (h : ∀ v, (∀ w ∈ W, w ⬝ᵥ PureShimura.killingMatrix H.L k *ᵥ v = 0) → y ⬝ᵥ PureShimura.killingMatrix H.L k *ᵥ v = 0) :
     y ∈ W := (Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff W y).1 fun f hf => by
   obtain ⟨v, hvImpl⟩ := mulVec_surjective_iff_isUnit.2 ((isUnit_iff_isUnit_det _).2 γ.isKillingDistinct) fun i => f (Pi.single i 1)
-  have : ∀ w, w ⬝ᵥ PureShimura.isKillingDistinct H.L k *ᵥ v = f w := fun w => by
+  have : ∀ w, w ⬝ᵥ PureShimura.killingMatrix H.L k *ᵥ v = f w := fun w => by
     conv_rhs => rw [pi_eq_sum_univ' w, map_sum]
     simp only [hvImpl, dotProduct, map_smul, smul_eq_mul]
   exact this y ▸ h v fun w a => (this w).trans ((Submodule.mem_dualAnnihilator f).1 hf w a)
@@ -125,8 +125,8 @@ theorem StdIsUnitSepData.optionEquivLeftEqZero (γ : StdIsUnitSepData H k) (μ :
   exact ⟨⟨⟨(· ᵥ* V), (· ᵥ* V'), fun a => by simp [mul_eq_one_comm.1 v], fun a => by simp [v]⟩, fun a b => add_vecMul V a b⟩,
     fun a b f => by_contra fun z => f (h a b z)⟩
 theorem TwoFamGenSymData.subMemSubmodule_9 (γ : TwoFamGenSymData H k) (r : subringPadicAlgCl H ⊤ ρ) {Q P : Submodule k (MatrixMvPolynomialCondition n k)} (nlImpl : ∀ z ∈ Q, IsNilpotent (ad H.L k z))
-    (o' : ∀ v, (∀ w ∈ Q, w ⬝ᵥ PureShimura.isKillingDistinct H.L k *ᵥ v = 0) → v ∈ P) {h} (h0 : h ∈ submoduleInProof_108 H k {0}) : ∃ y, y - h ∈ submoduleInProof_108 H k (Bp ρ) ∧ y ∈ P := by
-  have o : ∀ v, (∀ w ∈ submoduleInProof_108 H k (Bp ρ), w ⬝ᵥ PureShimura.isKillingDistinct H.L k *ᵥ v = 0) → v ∈ submoduleInProof_108 H k (addSubgroupLam ρ) := fun v a => γ.supportIdentity fun b c => by
+    (o' : ∀ v, (∀ w ∈ Q, w ⬝ᵥ PureShimura.killingMatrix H.L k *ᵥ v = 0) → v ∈ P) {h} (h0 : h ∈ submoduleInProof_108 H k {0}) : ∃ y, y - h ∈ submoduleInProof_108 H k (Bp ρ) ∧ y ∈ P := by
+  have o : ∀ v, (∀ w ∈ submoduleInProof_108 H k (Bp ρ), w ⬝ᵥ PureShimura.killingMatrix H.L k *ᵥ v = 0) → v ∈ submoduleInProof_108 H k (addSubgroupLam ρ) := fun v a => γ.supportIdentity fun b c => by
     simpa using a _ (singleMemSubmodule_3 (b := b) (by simpa [addSubgroupLam, Bp] using c))
   obtain ⟨z, a, y, b, c⟩ := Submodule.mem_sup.1 (γ.polynomialIdentity_26 (y := h) (W := submoduleInProof_108 H k (Bp ρ) ⊔ submoduleInProof_108 H k (addSubgroupLam ρ) ⊓ P) fun v hvImpl => by
       obtain ⟨p, p1, q, q1Impl, rfl⟩ := Submodule.mem_sup.1 (γ.polynomialIdentity_26 (y := v) (W := submoduleInProof_108 H k (Bp ρ) ⊔ Q)

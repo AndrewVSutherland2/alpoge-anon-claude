@@ -140,7 +140,7 @@ theorem hcoefNatDegree (hC : CoeffCardCondition) (hL : LogCondition_23) : CastRi
     intro a ha
     simp only [hS, Finset.mem_insert, Finset.mem_singleton] at ha
     rcases ha with rfl | rfl | rfl <;> rw [abs_le] <;> omega
-  set g := subalgebraEnd_4 f S with hg
+  set g := productOfShifts f S with hg
   have hNatDegreeMapOfLeadingCoeffNeZero : g.natDegree = 3 * r := by rw [hg, unfoldSubalgebraEnd, hcard]
   have hB : ∀ i, Real.log (max 1 |(g.coeff i : ℝ)|) ≤ C₁ + 3 * r * Real.log (1 + t) := by
     intro i

@@ -24,10 +24,10 @@ theorem unfoldEqInProof_13 {K L M : Type} [Field K] [NumberField K] [Field L] [N
     [NumberField M] [Algebra K L] [Algebra K M] [Algebra L M] [IsScalarTower K L M]
     [IsGalois K L] [IsGalois K M] [IsGalois ℚ M] {V : Type} [AddCommGroup V] [Module ℂ V]
     (ρ : Representation ℂ Gal(L/K) V) {s : ℂ} (hs : 1 < s.re) :
-    artinLSeries_6 (isCyclotomicExtensionGalEquivZMod ρ) s = artinLSeries_6 (K := ℚ) (galInProof_5 M ρ) s := by
+    logArtinLSeries (isCyclotomicExtensionGalEquivZMod ρ) s = logArtinLSeries (K := ℚ) (galInProof_5 M ρ) s := by
   unfold galInProof_5
   rw [LogEulerProduct.keyHeightOneSpectrum _ hs]
-  unfold artinLSeries_6 idealAbsNorm_4
+  unfold logArtinLSeries idealAbsNorm_4
   congr 1
   funext vj
   rw [LogEulerProduct.algEquivRestrictNormalHom (isCyclotomicExtensionGalEquivZMod ρ) vj.1 (vj.2 + 1) (by omega)]

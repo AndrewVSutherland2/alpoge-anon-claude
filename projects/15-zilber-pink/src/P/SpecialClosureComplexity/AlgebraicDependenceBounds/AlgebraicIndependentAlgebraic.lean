@@ -29,7 +29,7 @@ theorem aevalIffEqY {m n : ℕ} {α : Matrix (Fin m) (Fin n) ℚ} {α' : Matrix 
   rw [aevalIff_2, aevalIff_2, mulVec_mulVec, show α.map Rat.cast * α'.map Rat.cast = (α * α').map Rat.cast from
     (Matrix.map_mul (f := Rat.castHom ℝ)).symm, h, Matrix.map_one _ Rat.cast_zero Rat.cast_one, one_mulVec]
 theorem existsSubringAevalIff (jac : CharZeroMvPolynomialCondition_3) {D D' : Dt} {α N β β'} (h : D'.subsemiringDep D α) (d : ∀ i k, (α i k).den ∣ N) (inlInr_2 : 0 < N) (b : BsImpl D β) (b' : BsImpl D' β') :
-    ∃ J, subringInProof_7 D D' β β' (aevalIff_2 α) J (N ^ 2 * (isKillingDistinct D'.L ℤ).det.natAbs) := by
+    ∃ J, subringInProof_7 D D' β β' (aevalIff_2 α) J (N ^ 2 * (killingMatrix D'.L ℤ).det.natAbs) := by
   obtain ⟨s, e, J, j1Impl, j2Impl, hValuationSubringGtPowerSeries, hPowerSeriesGt⟩ := jac D D' α N β β' h d inlInr_2 b b'
   refine ⟨fun y => (J y).det, ⟨h.2.2.2, s⟩, ⟨j1Impl, j2Impl, fun f u => (hValuationSubringGtPowerSeries f u).1⟩, ⟨e, fun s u y m => ?_⟩, fun M k f u => mul_assoc M _ _ ▸ hPowerSeriesGt M k f u⟩
   refine .trans ?_ (consCast e (s (aevalIff_2 α y)) (fun j i => pderivEqTotalDegree D (β i) (s · j) (aevalIff_2 α y)) (J y))
@@ -44,8 +44,8 @@ theorem valuationEqOne_15 {D D' : Dt} {β β' π π' J J' L L' r M w Δ} {z' : _
     (w2Impl (fun x => z' x ∘ I) (fun j => (e'.isHomogeneousIdentity (I j)).1.1) _ (t.on.1 u)))
   simp only [i] at this
   exact mul_right_cancel₀ n (by rw [one_mul, mul_assoc]; exact this.symm)
-theorem subsemiringDepEqMul {D D' : Dt} {α N} (i : D'.subsemiringDep D α) (d : ∀ i k, (α i k).den ∣ N) (p : 0 < N ^ 2 * (isKillingDistinct D'.L ℤ).det.natAbs) :
-    ∃ α', D.subsemiringDep D' α' ∧ (∀ i k, (α' i k).den ∣ N ^ 2 * (isKillingDistinct D'.L ℤ).det.natAbs) ∧ α * α' = 1 ∧ α' * α = 1 := by
+theorem subsemiringDepEqMul {D D' : Dt} {α N} (i : D'.subsemiringDep D α) (d : ∀ i k, (α i k).den ∣ N) (p : 0 < N ^ 2 * (killingMatrix D'.L ℤ).det.natAbs) :
+    ∃ α', D.subsemiringDep D' α' ∧ (∀ i k, (α' i k).den ∣ N ^ 2 * (killingMatrix D'.L ℤ).det.natAbs) ∧ α * α' = 1 ∧ α' * α = 1 := by
   obtain ⟨α', ⟨-, hm⟩, ⟨i1Impl, i2Impl⟩, x, x', _, A', -, u, v⟩ := SubmoduleMatrixCondition.existsDetNatAbs_3 i d
   refine ⟨α', ⟨le_antisymm (rank_le_width _) (by simpa [i1Impl] using rank_mul_le_right α α'), i.2.1.symm, hm⟩,
     fun i k => lamDvdS (congrFun (congrFun u i) k) p ?_, i1Impl, i2Impl⟩
@@ -85,7 +85,7 @@ theorem algebraicIndependentAlgebraic : LamCondition_17 := by
   · refine ⟨1, one_ne_zero, ⟨isIntegral_one, fun σ => ?_⟩, fun α h => (l' (h.2.1.trans_le l)).elim⟩
     rw [map_one, norm_one, ← Nat.cast_mul]
     exact Real.one_le_exp (by have := Real.log_natCast_nonneg (N * ν); positivity)
-  have mvPolynomialInProof : ∀ D : Dt, 0 < (isKillingDistinct D.L ℤ).det.natAbs := fun D =>
+  have mvPolynomialInProof : ∀ D : Dt, 0 < (killingMatrix D.L ℤ).det.natAbs := fun D =>
     Int.natAbs_pos.2 (Int.cast_ne_zero.1 ((Int.cast_det _).trans_ne (L.detNeZero (R := ℚ) D.mem)))
   have finsuppAntidiagIffDegree : ∀ {D : Dt} {r M w} {z : _ → Fin r → ℂ} {β lam}, submoduleRatFunc D M w z β lam ((Δ + 2) ^ (3 * c + 1)) B →
       submoduleRatFunc D M w z β lam ((Δ + 2) ^ c) B := fun ⟨a, b, S, s, t⟩ =>

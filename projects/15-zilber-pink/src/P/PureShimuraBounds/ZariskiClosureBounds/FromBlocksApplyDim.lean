@@ -17,7 +17,7 @@ open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup)
 open OptimalSubvarieties (analyticAtIdentity SubringSubalgebraCondition)
 variable {s : Sc} {n m g r i j l R : ℕ} {D : Datum n} {K σ τ : Type} [Field K] [CharZero K] [Fintype σ] [Fintype τ]
 
-instance mvPolynomialBound {x : MatrixMvPolynomialCondition n ℚ} [CsImpl ℚ s x j] : CsImpl K s (ofRealIdentity_3 K x) (j + 1) := ⟨fun y => (CsImpl.totalDegreeEqAeval (q := x y.1)).al y.2⟩
+instance mvPolynomialBound {x : MatrixMvPolynomialCondition n ℚ} [CsImpl ℚ s x j] : CsImpl K s (MixedShimura.cast K x) (j + 1) := ⟨fun y => (CsImpl.totalDegreeEqAeval (q := x y.1)).al y.2⟩
 instance countableMvPolynomial {A : Matrix σ τ ℚ} [CsImpl ℚ s A j] : CsImpl K s (mvPolynomialInProof_5 K A) (j + 1) := .instCast
 instance coeffIdentity_3 : CsImpl K s (2 : FlipCondition n K) 2 := ⟨one_add_one_eq_two (R := FlipCondition n K) ▸ integralBound s 2⟩
 instance subringInProof_20 : CsImpl ℚ s (J (Fin g) ℚ) 2 := existsNeZeroInjective (by
@@ -35,14 +35,14 @@ instance instBinaryPolynomial : CsImpl K s (weightTwoProjector D K) 9 := have :=
 instance instMatrix {χ : MatrixMvPolynomialCondition n ℚ} [CsImpl ℚ s χ 0] : CsImpl ℚ s (matrixInProof_9 D ℚ χ) 15 := have := u.dim; ⟨by unfold matrixInProof_9; exact integralBound s _⟩
 instance gam_2 {x : MatrixMvPolynomialCondition n ℚ} [CsImpl ℚ s x j] : CsImpl ℚ s (mapDomainEqDegree D ℚ x) (j + 14) := by
   have := u.dim
-  have : CsImpl ℚ s (D.w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ D.w) 8 := ⟨integralBound s _⟩
-  have : CsImpl ℚ s ((D.w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ D.w)⁻¹ • isKillingDistinct D.L ℚ *ᵥ D.w) 10 := ⟨integralBound s _⟩
+  have : CsImpl ℚ s (D.w ⬝ᵥ killingMatrix D.L ℚ *ᵥ D.w) 8 := ⟨integralBound s _⟩
+  have : CsImpl ℚ s ((D.w ⬝ᵥ killingMatrix D.L ℚ *ᵥ D.w)⁻¹ • killingMatrix D.L ℚ *ᵥ D.w) 10 := ⟨integralBound s _⟩
   exact ⟨by unfold mapDomainEqDegree; exact integralBound s _⟩
 instance instLogDetMax {α : Type} [LstSubgroupCondition ℝ α] {f : α → MatrixMvPolynomialCondition n ℝ} [h : MvPolynomialCarrier_3 ℝ s f i] [mulIdentity s l 0] : logDet intermediateFieldInProof_9 s (fun _ a => f a ∈ grImpl D.L D.w ℝ l) (i + 9) :=
   have := u.dim; have : mulIdentity s (contDiffAtEqFderiv ℝ α) i := ⟨h.p.c⟩
   (logDet.eq (f := fun a => W D ℝ *ᵥ f a) (g := fun a => (l : ℝ) • f a)).up
 
-theorem matrixIdentity_516 [mulIdentity s r 0] {J₀ : MatrixMvPolynomialCondition n ℝ} (h : SubRelCondition D J₀) (χ : Fin r → MatrixMvPolynomialCondition n ℚ) [CsImpl ℚ s χ 0] (p : ∀ j, S.addSubmonoidInProof D J₀ (ofRealIdentity_3 ℝ (χ j))) :
+theorem matrixIdentity_516 [mulIdentity s r 0] {J₀ : MatrixMvPolynomialCondition n ℝ} (h : MixedShimura.Pure D J₀) (χ : Fin r → MatrixMvPolynomialCondition n ℚ) [CsImpl ℚ s χ 0] (p : ∀ j, S.addSubmonoidInProof D J₀ (MixedShimura.cast ℝ (χ j))) :
     ∃ g ≤ r * n, ∃ k : IsSymmSubCondition D g r, k.χ = χ ∧ ∀ j, CsImpl ℚ s (k.F j) (20 * (r * n) + 20) ∧ k.E j = -J (Fin g) ℚ * ((k.F j)ᵀ * matrixInProof_9 D ℚ (χ j)) := by
   have := u.dim
   obtain ⟨B, hB⟩ : ∃ B : (Fin r → MatrixMvPolynomialCondition n ℚ) →ₗ[ℚ] (Fin r → MatrixMvPolynomialCondition n ℚ) →ₗ[ℚ] ℚ, ∀ u v, B u v = ∑ j, u j ⬝ᵥ matrixInProof_9 D ℚ (χ j) *ᵥ v j :=
@@ -69,8 +69,8 @@ theorem matrixIdentity_516 [mulIdentity s r 0] {J₀ : MatrixMvPolynomialConditi
         have := q _ (sg j (matrixInProof_9 D ℚ (χ j) *ᵥ v j))
         rw [hB, Finset.sum_eq_single j (fun i _ e => by simp [e]) (by simp), Pi.single_eq_same, matrixIdentity_442, (subgroupEquivEqBinaryPolynomial (matrixEqOne_4 _)).2.1] at this
         rwa [matrixIdentity_442])
-      have m' : ofRealIdentity_3 ℝ (v j) ∈ G D ℝ 1 := generalLinearGroupMembership (Rat.castHom ℝ) (m j trivial)
-      have := matrixIdentity_442 (D := D) (χ j) (ad D.L ℝ J₀ *ᵥ ofRealIdentity_3 ℝ (v j)) (ofRealIdentity_3 ℝ (v j))
+      have m' : MixedShimura.cast ℝ (v j) ∈ G D ℝ 1 := generalLinearGroupMembership (Rat.castHom ℝ) (m j trivial)
+      have := matrixIdentity_442 (D := D) (χ j) (ad D.L ℝ J₀ *ᵥ MixedShimura.cast ℝ (v j)) (MixedShimura.cast ℝ (v j))
       rw [← mvPolynomialEqMatrix_2, mvPolynomialIdentity_34, e, (subgroupEquivEqBinaryPolynomial m').2.1, (subgroupEquivEqBinaryPolynomial (addMembership_2 (j := 0) h.1 m')).2.1, mulVecDotProductEq (_ *ᵥ _), dotProduct_neg, neg_neg] at this
       exact (p j _ m' fun c => z (funext fun i => Rat.cast_eq_zero.1 (congrFun c i))).ne (.trans (by simp [dotProduct]) this)
   obtain ⟨F, pairIdentity, f1, f2, f3Impl⟩ : ∃ F : Fin r → Matrix (Fin n) (idealMvPowerSeries_2 g) ℚ, (∀ j, CsImpl ℚ s (F j) (20 * (r * n) + 20)) ∧ (∀ j c, F j *ᵥ c ∈ G D ℚ 1) ∧
@@ -104,10 +104,10 @@ theorem subalgebraMvPolynomial_6 [mulIdentity s g 0] [mulIdentity s r 0] (k : Is
     CsImpl ℚ s (k.s ℚ x) 30 ∧ PureShimuraBounds.subalgebraInProof_3 (s.mvPolynomialInProof_3 36) (k.ρ₀ ℚ x) := by
   have := u.dim
   have : ∀ j, CsImpl ℚ s (k.E j) 19 := fun j => ⟨e j ▸ integralBound s _⟩
-  have : CsImpl ℚ s (k.s ℚ x) 30 := ⟨integralBound s _ (b := diagonal fun j => 2 * ofRealIdentity_3 ℚ (k.χ j) ⬝ᵥ weightTwoProjector D ℚ *ᵥ x)⟩
+  have : CsImpl ℚ s (k.s ℚ x) 30 := ⟨integralBound s _ (b := diagonal fun j => 2 * MixedShimura.cast ℚ (k.χ j) ⬝ᵥ weightTwoProjector D ℚ *ᵥ x)⟩
   have : CsImpl ℚ s (k.v ℚ x) 30 := ⟨integralBound s _ (b := of fun i j => (k.E j *ᵥ x) i)⟩
   have : CsImpl ℚ s (k.a ℚ x) 30 := ⟨integralBound s _ (b := ∑ j, k.E j * ad D.L ℚ x * k.F j - mapDomainEqDegree D ℚ x • 1)⟩
   have : CsImpl ℚ s (-mapDomainEqDegree D ℚ x) 30 := ⟨integralBound s _⟩
-  have : mulIdentity s g 30 := ⟨subgroupEquivEval s _ _⟩
+  have : mulIdentity s g 30 := ⟨le_seq_of_le s _ _⟩
   exact ⟨inferInstance, subalgebraMatrixOfReal (i := 30)⟩
 end MixedShimuraBounds.E

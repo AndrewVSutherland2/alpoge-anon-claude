@@ -189,11 +189,11 @@ theorem ssubsetOfNe (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2Imp
       obtain ⟨k, P, -, -, rfl⟩ := t1 f1
       exact Eventually.and (isOpenInProof_38.mem_nhds u) (((analyticOnNhdGtMvPolynomial (γ := fun v => θ (pt v)) (fun i => continuousLinearMapInProof i v u) P).continuousAt.eventually_ne
         f2).mono fun v' y z => y ((t2.subset z).2 _ f1))
-  have valueEqZero_27 : ∃ y ∈ V, θ y c₀ ≠ 0 := hh.exists.elim fun n u => (not_subset.1 u).elim fun y v =>
+  have argumentInProof_442 : ∃ y ∈ V, θ y c₀ ≠ 0 := hh.exists.elim fun n u => (not_subset.1 u).elim fun y v =>
     ⟨y, (op n).2.1 v.1, h0 y (mvPolynomialBound_2 (op n).1.1 v.1) fun x => v.2 ⟨mvPolynomialBound_2 (op n).1.1 v.1, x⟩⟩
   replace k2Impl := (k2Impl _ _ _ _ _ finsuppAntidiagIffDegree).2 c₀
   have rangeIff_2 : ∀ y ∈ 𝒳, θ y c₀ ≠ 0 → totalDegreeEqAeval θ c₀ y ∈ zeroLocus ℂ (existsDifferentiableOnMetric θ c₀ V) → y ∈ V := fun y u v x =>
-    (k2Impl.1 V hV valueEqZero_27).2.1.subset ⟨u, fun Q q k e => (mul_eq_zero.1 ((hom e _ _).symm.trans ((congrArg (eval · Q)
+    (k2Impl.1 V hV argumentInProof_442).2.1.subset ⟨u, fun Q q k e => (mul_eq_zero.1 ((hom e _ _).symm.trans ((congrArg (eval · Q)
       (intermediateFieldIdentity_7 θ c₀ y).symm).trans (x Q q)))).resolve_left (pow_ne_zero _ (inv_ne_zero v))⟩
   have G : ∀ n, SiegelModularVarieties.F.dim 𝒳 (isHomogeneousIdentity θ) (W n) = w + 1 ∧ SiegelModularVarieties.F.dim 𝒳 (isHomogeneousIdentity θ) (S n) = m ∧
       ¬ W n ⊆ {y ∈ 𝒳 | eval (θ y) h = 0} → ∃ (l : Option (Fin m) × Option (Fin m) → Matrix N N ℂ) (j : Fin (w + 1) → κ)

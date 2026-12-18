@@ -74,12 +74,12 @@ theorem distLeStep_4 {j : ℝ} (h₀ : a < j) (h₁ : j ≤ a + k) (t : ℝ≥0)
   rw [midNatAbs, natAbsIdentity_6 hm]
   refine (dist_triangle _ ((k : ℝ≥0) • ofLatticeElement (y.step j)).shiftByNegFirstMoment _).trans
     (add_le_add ((distBound_2 hm _ _).trans isOpenMemTarget) ?_)
-  rw [eqOrNeFieldSimpEq, eqOrNeFieldSimpEq, RadialMetricAction.dist_smul_smul_eq_abs_sub]
+  rw [eqOrNeFieldSimpEq, eqOrNeFieldSimpEq, RadialMetricAction.dist_smul_smul_eq_abs_sub_mul]
   exact mul_le_of_le_one_right (abs_nonneg _) unit
 
 end Shift
 
-section OnePointZModCondition
+section SampleClassTuple
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {y : M.F} {ρ : ℕ} (a : ℤ) (k : ℕ)
 
 theorem supportMonomialMid (h : BinaryForms.IsIntegerStepWithin y ρ) : BinaryForms.IsIntegerStepWithin (mid a k y) k := by
@@ -109,7 +109,7 @@ theorem supportMonomial_24 (hm : ArithmeticProofFramework.totalRank (M.Sub Unit)
   push_cast
   ring
 
-end OnePointZModCondition
+end SampleClassTuple
 
 section HyperbolicUniformPointsCondition
 variable {R : UltrafilterFilterAtTopUniformOnData} {S : IndepCondition R} {y : S.A.M.F} {ρ : ℕ} (a : ℤ) (k : ℕ)

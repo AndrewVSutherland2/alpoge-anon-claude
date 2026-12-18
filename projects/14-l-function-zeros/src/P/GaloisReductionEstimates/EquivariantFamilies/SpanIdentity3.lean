@@ -10,7 +10,7 @@ open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.Residu
 
 variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {K : Set X}
 
-theorem spanIdentity_89 (h : SmulBoxMatrixInfixlData K) {β : Type} [Fintype β] [DecidableEq β] {σ : β → Type}
+theorem spanIdentity_89 (h : IsPairingAdditiveCone K) {β : Type} [Fintype β] [DecidableEq β] {σ : β → Type}
     [∀ b, Fintype (σ b)] [∀ b, DecidableEq (σ b)] (u : (Σ b, σ b) → X) (hu : ∀ k, u k ∈ K) :
     boxSum Finset.univ u = boxSum Finset.univ fun b => boxSum Finset.univ fun α => u ⟨b, α⟩ := by
   have key : ∀ t : Finset β, boxSum (t.sigma fun _ => Finset.univ) u =

@@ -50,9 +50,9 @@ theorem natDegreeIdentity_7 {E : Type} [Field E] (φ ψ : AlgebraicClosureCarrie
       if φ α = ψ α then 1 else 0 := by
   set q := f /ₘ (X - C α) with hq
   have hf : (X - C α) * q = f := mul_divByMonic_eq_iff_isRoot.2 hα
-  have rEqZero : f ≠ 0 := by rintro rfl; simp at hs
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; simp at hs
   have hdegImpl : q.natDegree < f.natDegree := by
-    have := natDegree_pos_iff_degree_pos.2 (degree_pos_of_root rEqZero hα)
+    have := natDegree_pos_iff_degree_pos.2 (degree_pos_of_root argumentInProof_438 hα)
     rw [hq, natDegree_divByMonic f (monic_X_sub_C α), natDegree_X_sub_C]
     omega
   have hsum : ∑ k : Fin f.natDegree, φ (α ^ (k : ℕ)) * ψ (q.coeff k * s) = (q.map ψ).eval (φ α) * ψ s := by

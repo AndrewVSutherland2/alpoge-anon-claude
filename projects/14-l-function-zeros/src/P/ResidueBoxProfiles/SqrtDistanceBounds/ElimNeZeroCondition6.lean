@@ -19,28 +19,28 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 namespace LogNegEqLogCeilZeroTheory
 
 theorem submoduleIdentity_65 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fintype Γ] (c : ℝ≥0) (y : FamImpl w Γ) :
-    submoduleInProof_46 (FamImpl.smul c y) = c * submoduleInProof_46 y := by
-  unfold submoduleInProof_46
+    uniformRadius (FamImpl.smul c y) = c * uniformRadius y := by
+  unfold uniformRadius
   split_ifs with h
   · exact valuationIdentity_3 _ _
   · simp
 
-theorem submoduleNonneg_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fintype Γ] (y : FamImpl w Γ) : 0 ≤ submoduleInProof_46 y := by
-  unfold submoduleInProof_46
+theorem submoduleNonneg_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fintype Γ] (y : FamImpl w Γ) : 0 ≤ uniformRadius y := by
+  unfold uniformRadius
   split_ifs
   · exact valueNonneg _
   · exact le_refl _
 
 theorem submoduleLeRangeIoi {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {q : ℕ}
     [NeZero q] {a : σ → ℕ → ℝ → ℝ≥0} (J : ∀ x, w.AtTopMeasureCondition sc q (a x)) :
-    submoduleInProof_46 (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl) ^ 2 ≤
+    uniformRadius (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl) ^ 2 ≤
       ∑ x, rangeIoi sc.n (a x) (a x) + (Fintype.card σ : ℝ) * (100 * sc.e * sc.T) := by
   have he := sc.valuePos
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hR0Impl : 0 ≤ ∑ x, rangeIoi sc.n (a x) (a x) + (Fintype.card σ : ℝ) * (100 * sc.e * sc.T) :=
     add_nonneg (Finset.sum_nonneg fun x _ => valueNonneg_60 _ _ _)
       (mul_nonneg (Nat.cast_nonneg _) (by positivity))
-  unfold submoduleInProof_46
+  unfold uniformRadius
   split_ifs with h
   · obtain ⟨hU, hI⟩ := (iffCardSubmoduleIndep (E := fun x o => h.choose o x)).mp h.choose_spec
     have hx : ∀ x, ((J x).toNeZeroSubmoduleZModDigitsData.toFamImpl.Y fun o => h.choose o x).firstMoment = 0 ∧
@@ -67,7 +67,7 @@ theorem setoidLeRangeIoi {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
       ∑ x, rangeIoi sc.n (a x) (a x) + (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) * (100 * sc.e * sc.T) := by
   rw [← submoduleIdentity_5 _ X hX]
   set P := FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl with hP
-  have hle : submoduleInProof_46 (setoidInProof (β := β) v Q P) ≤ submoduleInProof_46 P := by
+  have hle : uniformRadius (setoidInProof (β := β) v Q P) ≤ uniformRadius P := by
     unfold setoidInProof
     rw [submoduleIdentity_65]
     have h1 := ShiftedCoefficientFamilies.submoduleBound_13 (q' := fun _ : SubringOrderExponentTestData Φ β r => Q) v (2 * r : ℝ≥0)
@@ -76,11 +76,11 @@ theorem setoidLeRangeIoi {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
     by_cases hρ : (interpDenominator β r : ℝ≥0) = 0
     · rw [hρ, inv_zero, NNReal.coe_zero, zero_mul]
       exact submoduleNonneg_2 _
-    · calc ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * submoduleInProof_46 _ ≤ ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * ((interpDenominator β r : ℝ≥0) * submoduleInProof_46 P) :=
+    · calc ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * uniformRadius _ ≤ ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * ((interpDenominator β r : ℝ≥0) * uniformRadius P) :=
             mul_le_mul_of_nonneg_left h1 (NNReal.coe_nonneg _)
-        _ = submoduleInProof_46 P := by
+        _ = uniformRadius P := by
             rw [← mul_assoc, NNReal.coe_inv, inv_mul_cancel₀ (by exact_mod_cast hρ), one_mul]
-  calc submoduleInProof_46 (setoidInProof v Q P) ^ 2 ≤ submoduleInProof_46 P ^ 2 := pow_le_pow_left₀ (submoduleNonneg_2 _) hle 2
+  calc uniformRadius (setoidInProof v Q P) ^ 2 ≤ uniformRadius P ^ 2 := pow_le_pow_left₀ (submoduleNonneg_2 _) hle 2
     _ ≤ _ := submoduleLeRangeIoi J
 
 theorem mulLePow_131 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc) : 100 * sc.e * sc.T ≤ ResidueFamilyEstimates.oneInProof sc 6 ^ 2 := by

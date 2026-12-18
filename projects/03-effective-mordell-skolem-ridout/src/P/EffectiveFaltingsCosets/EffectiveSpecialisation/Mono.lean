@@ -1,6 +1,6 @@
 module
 public import P.EffectiveFaltingsCosets.EffectiveSpecialisation.Bounded
-public import P.EffectiveFaltingsCosets.EffectiveSpecialisation.DerivIdealSheafIteratePowLe
+public import P.EffectiveFaltingsCosets.EffectiveSpecialisation.PolynomialCoefficientSizeBounds
 
 @[expose] public section
 
@@ -349,7 +349,7 @@ theorem supportCoeffNatAbs_2 (d : ℕ) (c : Fin d → (σ → Fin (D + 1)) → U
   have h3 := h2.starRingEndEqPadicAlgCl
   have hUnderIdentity : ∀ n, supportCoeff_7 (l1InProof_2 (l1InProof_2 Int.natAbs))
       (Polynomial.X ^ n : Polynomial (MvPolynomial σ (MvPolynomial U ℤ))) ≤ 1 := fun n =>
-    (h3.derivIdealSheafIterate_pow_le _ n).trans (pow_le_one₀ (Nat.zero_le _) (supportCoeffLeOne_6 h2.zero h2.one_le))
+    (h3.map_pow_le_pow _ n).trans (pow_le_one₀ (Nat.zero_le _) (supportCoeffLeOne_6 h2.zero h2.one_le))
   have hcoefImpl : ∀ j, l1InProof_2 (l1InProof_2 Int.natAbs) (∑ e : σ → Fin (D + 1),
       MvPolynomial.monomial (mono e) (MvPolynomial.X (c j e) : MvPolynomial U ℤ)) ≤ (D + 1) ^
           Fintype.card σ := by
@@ -374,7 +374,7 @@ theorem supportSupMvPolynomial_2 (d : ℕ) (c : Fin d → (σ → Fin (D + 1)) �
   have d3 := d2.starRingEndEqPadicAlgCl
   have hUnderIdentity : ∀ n, supportSup_9 (supportSup_7 MvPolynomial.totalDegree)
       (Polynomial.X ^ n : Polynomial (MvPolynomial σ (MvPolynomial U ℤ))) ≤ 0 := fun n =>
-    (d3.derivIdealSheafIterate_pow_le _ n).trans (by rw [Nat.le_zero.1 (supportSupNonpos_2 d2.zero d2.one), mul_zero])
+    (d3.map_pow_le_mul _ n).trans (by rw [Nat.le_zero.1 (supportSupNonpos_2 d2.zero d2.one), mul_zero])
   rw [specIdentity]
   refine (d3.add_le _ _).trans (max_le ((hUnderIdentity d).trans (Nat.zero_le _)) (d3.infinitePlaceLeLogHeight _ _ fun j _ =>
       ?_))

@@ -17,10 +17,10 @@ variable {σ κ : Type} [Fintype σ] [Fintype κ] {R j k : ℕ}
 
 theorem pAImpl (b : IsLarge R) (h : k ≤ 16384 := by omega) : AckLeAckLtAckRightTheory.finrankEqSubmodule^[k] (A j R) ≤ A (j + 1) R := (AckLeAckLtAckRightTheory.powBoundUnfold (factorialBound b) h).trans_eq addEqAck.symm
 omit [Fintype σ] in
-theorem matrixIff_20 (b : IsLarge R) {P : MvPolynomial σ ℤ} : TotalDegreeCondition R P ↔ matrixInProof_9 R P := and_congr_right' (forall_congr' fun m =>
+theorem matrixIff_20 (b : IsLarge R) {P : MvPolynomial σ ℤ} : SizeAtMost R P ↔ matrixInProof_9 R P := and_congr_right' (forall_congr' fun m =>
   ⟨fun h => subringInProof_14 (K := ℤ) h (le_trans (by norm_num) b), fun h =>
     ((denIsIntegral R _ (algebraMapIff_2 (Int.castRingHom ℂ) h)).2.2.2.2.2.2 (P.coeff m) (Rat.cast_intCast _).symm).2⟩)
-theorem logLeFinrank (b : IsLarge R) (n : Fintype.card σ ≤ R) {S : Set (MvPolynomial σ ℤ)} (h : ∀ P ∈ S, TotalDegreeCondition R P) : Finite S ∧ Nat.card S ≤ A 3 R := by
+theorem logLeFinrank (b : IsLarge R) (n : Fintype.card σ ≤ R) {S : Set (MvPolynomial σ ℤ)} (h : ∀ P ∈ S, SizeAtMost R P) : Finite S ∧ Nat.card S ≤ A 3 R := by
   have i : Function.Injective fun (P : S) (u : σ → Fin (R + 1)) => (⟨P.1.coeff (Finsupp.equivFunOnFinite.symm fun i => u i),
       Finset.mem_Icc.2 (abs_le.1 ((h P P.2).2 _))⟩ : Finset.Icc (-R : ℤ) R) := fun P Q e => Subtype.ext (MvPolynomial.ext _ _ fun m => by
     by_cases c : ∀ i, m i < R + 1
@@ -47,12 +47,12 @@ theorem natDegreeNeEval (mvPolynomialInProof_15 : ContainsSpecialLinearCardCondi
   obtain c | c := lt_or_gt_of_ne (show y t₀ ≠ 0 by simpa using hRLeY)
   exacts [⟨y, y2, c, (i _).1 y1Impl⟩, ⟨-y, by simpa using y2, neg_neg_of_pos c, by simpa using (i _).1 y1Impl⟩]
 theorem mvPolynomialEqSum_10 (mvPolynomialInProof_15 : ContainsSpecialLinearCardCondition_4) (B : IsLarge R) (n : Fintype.card σ ≤ R) (n' : Fintype.card κ ≤ R) {f : κ → MvPolynomial σ ℤ} {b : MvPolynomial σ ℤ}
-    (h : ∀ i, TotalDegreeCondition R (f i)) (h' : TotalDegreeCondition R b) (v : ∀ x : σ → ℂ, (∀ i, aeval x (f i) = 0) → aeval x b = 0) : ∃ N e : ℕ, 0 < N ∧ N ≤ A 8 R ∧ e ≤ A 8 R ∧
-      ∃ c : κ → MvPolynomial σ ℤ, (∀ i, TotalDegreeCondition (A 8 R) (c i)) ∧ N * b ^ e = ∑ i, c i * f i := by
+    (h : ∀ i, SizeAtMost R (f i)) (h' : SizeAtMost R b) (v : ∀ x : σ → ℂ, (∀ i, aeval x (f i) = 0) → aeval x b = 0) : ∃ N e : ℕ, 0 < N ∧ N ≤ A 8 R ∧ e ≤ A 8 R ∧
+      ∃ c : κ → MvPolynomial σ ℤ, (∀ i, SizeAtMost (A 8 R) (c i)) ∧ N * b ^ e = ∑ i, c i * f i := by
   have o : ∀ {j}, 1 ≤ A j R := coeffEqSupport B (by norm_num)
   let q : MvPolynomial σ ℤ →+* MvPolynomial σ ℚ := map (algebraMap ℤ ℚ)
   have submoduleMatrix_20 : Function.Injective q := map_injective _ Int.cast_injective
-  have qs : ∀ P, TotalDegreeCondition R P → matrixInProof_9 R (q P) := fun P s => ⟨(Finset.sup_mono (support_map_subset _ _)).trans s.1, fun m =>
+  have qs : ∀ P, SizeAtMost R P → matrixInProof_9 R (q P) := fun P s => ⟨(Finset.sup_mono (support_map_subset _ _)).trans s.1, fun m =>
     (congrArg (IsAlgebraicSubringCondition R) (coeff_map (algebraMap ℤ ℚ) P m)).mpr (algebraMapIff_2 (algebraMap ℤ ℚ) (((matrixIff_20 B).1 s).2 m))⟩
   obtain rfl | z := eq_or_ne b 0
   · exact ⟨1, 1, one_pos, o, o, 0, fun _ => ⟨by simp, by simp⟩, by simp⟩
@@ -87,8 +87,8 @@ theorem mvPolynomialEqSum_10 (mvPolynomialInProof_15 : ContainsSpecialLinearCard
   rw [← Int.cast_natCast, Int.ofNat_natAbs_of_nonpos y2.le, map_mul, map_intCast, map_pow, ← zsmul_eq_mul, neg_smul, ← Int.cast_smul_eq_zsmul ℚ,
     neg_eq_of_add_eq_zero_right hRLeY]
   simp only [q, map_sum, map_mul, map_monomial, eq_intCast]
-theorem renameInl_2 (b : IsLarge R) (n : Fintype.card σ ≤ R) {P : MvPolynomial σ ℤ} (h : TotalDegreeCondition R P) :
-    TotalDegreeCondition (A 5 R) (rename (Sum.inl : σ → σ ⊕ σ) P) ∧ TotalDegreeCondition (A 5 R) (mvPolynomialInProof_44 P) := by
+theorem renameInl_2 (b : IsLarge R) (n : Fintype.card σ ≤ R) {P : MvPolynomial σ ℤ} (h : SizeAtMost R P) :
+    SizeAtMost (A 5 R) (rename (Sum.inl : σ → σ ⊕ σ) P) ∧ SizeAtMost (A 5 R) (mvPolynomialInProof_44 P) := by
   have o : ∀ {j}, 2 ≤ A j R := coeffEqSupport b (by norm_num)
   have n' : Fintype.card (σ ⊕ σ) ≤ A 3 R := up (Fintype.card_sum.trans_le (ad b (j := 0) n n))
   have : ∀ i, matrixInProof_9 (A 3 R) (pderiv i P) := fun i => by

@@ -7,7 +7,7 @@ open MvPolynomial IntermediateField Set
 variable {k K τ : Type} [Field k] [Field K] [Algebra k K]
 theorem isDiscreteValuationRingIff (R : Subring K) [IsNoetherianRing R] {π : K} (m : π ∈ R) (n : π⁻¹ ∉ R) (h : ∀ x ∈ R, x⁻¹ ∈ R ∨ x / π ∈ R) (fr : ∀ x, ∃ a ∈ R, ∃ b ∈ R, x = a / b) :
     ∃ O : ValuationSubring K, (∀ x, x ∈ O ↔ x ∈ R) ∧ IsDiscreteValuationRing O := by
-  have hAlgebraMapNeZero_2 : π ≠ 0 := fun z => n (by rw [z, inv_zero]; exact zero_mem _)
+  have argumentInProof_406 : π ≠ 0 := fun z => n (by rw [z, inv_zero]; exact zero_mem _)
   have nu : ¬ IsUnit (⟨π, m⟩ : R) := fun u => by
     obtain ⟨b, e⟩ := u.exists_right_inv
     exact n (by rw [inv_eq_of_mul_eq_one_right (congrArg Subtype.val e)]; exact b.2)
@@ -15,10 +15,10 @@ theorem isDiscreteValuationRingIff (R : Subring K) [IsNoetherianRing R] {π : K}
     by_cases z : a = 0
     · exact ⟨0, 0, zero_mem _, by rw [inv_zero]; exact zero_mem _, by rw [z, mul_zero]⟩
     obtain ⟨l, u, d, e⟩ := WfDvdMonoid.max_power_factor' (a₀ := (⟨a, p⟩ : R)) (fun q => z (congrArg Subtype.val q)) nu
-    refine ⟨l, u, u.2, (h u u.2).resolve_right fun q => d ⟨⟨_, q⟩, Subtype.ext (mul_div_cancel₀ _ hAlgebraMapNeZero_2).symm⟩, congrArg Subtype.val e⟩
+    refine ⟨l, u, u.2, (h u u.2).resolve_right fun q => d ⟨⟨_, q⟩, Subtype.ext (mul_div_cancel₀ _ argumentInProof_406).symm⟩, congrArg Subtype.val e⟩
   have key : ∀ (l l' : ℕ) (u u' : K), u ∈ R → u'⁻¹ ∈ R → l' ≤ l → π ^ l * u / (π ^ l' * u') ∈ R := fun l l' u u' p p' q => by
     obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le q
-    rw [pow_add, mul_assoc, mul_div_mul_left _ _ (pow_ne_zero _ hAlgebraMapNeZero_2), div_eq_mul_inv]
+    rw [pow_add, mul_assoc, mul_div_mul_left _ _ (pow_ne_zero _ argumentInProof_406), div_eq_mul_inv]
     exact mul_mem (mul_mem (pow_mem m c) p) p'
   let O : ValuationSubring K := ⟨R, fun x => by
     obtain ⟨a, p, b, q, rfl⟩ := fr x
@@ -28,7 +28,7 @@ theorem isDiscreteValuationRingIff (R : Subring K) [IsNoetherianRing R] {π : K}
     exact (le_total l' l).imp (key _ _ _ _ p1 q2Impl) (key _ _ _ _ q1Impl p2)⟩
   have : IsNoetherianRing O := ‹IsNoetherianRing R›
   have existsNumberFieldFinrank : ¬ IsField O := fun f => by
-    obtain ⟨b, e⟩ := f.mul_inv_cancel (a := ⟨π, m⟩) fun q => hAlgebraMapNeZero_2 (congrArg Subtype.val q)
+    obtain ⟨b, e⟩ := f.mul_inv_cancel (a := ⟨π, m⟩) fun q => argumentInProof_406 (congrArg Subtype.val q)
     exact n (by rw [inv_eq_of_mul_eq_one_right (congrArg Subtype.val e)]; exact b.2)
   exact ⟨O, fun _ => Iff.rfl, ((IsDiscreteValuationRing.TFAE O existsNumberFieldFinrank).out 1 2).2 (inferInstance : ValuationRing O)⟩
 theorem aevalIdentity_94 [Fintype τ] (δ : Derivation k K K) (η : τ → K) (P : MvPolynomial τ k) : δ (aeval η P) = ∑ o, aeval η (pderiv o P) * δ (η o) := by

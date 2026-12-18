@@ -119,9 +119,9 @@ theorem isAlgebraicInProof_68 {z : ℂ} (hz : 0 < z.im) (h : deriv UnlikelyInter
   have hπ : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp
   rw [Derivative.normalizedDerivOfComplex, inv_mul_eq_iff_eq_mul₀ hπ] at r2 addBound
   have mulLePow := (UpperHalfPlane.mdifferentiableAt_iff.1 (ModularFormClass.holo ModularForm.E₄ ⟨z, hz⟩)).hasDerivAt
-  have valueEqZero_18 := (UpperHalfPlane.mdifferentiableAt_iff.1 (ModularFormClass.holo ModularForm.E₆ ⟨z, hz⟩)).hasDerivAt
+  have argumentInProof_441 := (UpperHalfPlane.mdifferentiableAt_iff.1 (ModularFormClass.holo ModularForm.E₆ ⟨z, hz⟩)).hasDerivAt
   have hNeInProof := UnlikelyIntersections.Z.E2SlashActionHasDerivAtDenomZpowTheory.powNeZero_7 ⟨z, hz⟩
-  have d := ((((mulLePow.fun_pow 3).const_mul 1728).fun_div ((mulLePow.fun_pow 3).fun_sub (valueEqZero_18.fun_pow 2)) (by
+  have d := ((((mulLePow.fun_pow 3).const_mul 1728).fun_div ((mulLePow.fun_pow 3).fun_sub (argumentInProof_441.fun_pow 2)) (by
     simpa [UpperHalfPlane.ofComplex_apply_of_im_pos hz] using hNeInProof)).congr_of_eventuallyEq (f₁ := UnlikelyIntersections.upperHalfPlaneOfComplex) (by
       filter_upwards [UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hz] with w (hw : 0 < w.im)
       simp [UnlikelyIntersections.upperHalfPlaneOfComplex, hw, UnlikelyIntersections.Z.E2SlashActionHasDerivAtDenomZpowTheory.powIdentity_160, UpperHalfPlane.ofComplex_apply_of_im_pos hw])).deriv

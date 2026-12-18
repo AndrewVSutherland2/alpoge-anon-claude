@@ -16,12 +16,12 @@ variable {p : ℕ} [Fact p.Prime]
 section CurvesImpl
 variable {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : Finset (OnePoint (PrimeFieldClosure p))} {z z' : OnePoint (PrimeFieldClosure p) → M.F}
 
-theorem precInProof {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ N, RadialMetricAction.IdealIndRenameBindData n n' (z v)) (s) :
-    RadialMetricAction.IdealIndRenameBindData n n' (frobeniusLimit p N z s) :=
+theorem precInProof {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ N, RadialMetricAction.ConePairingsCancelAt n n' (z v)) (s) :
+    RadialMetricAction.ConePairingsCancelAt n n' (frobeniusLimit p N z s) :=
   (L2Filtration.IsOpposite.sEqStep hn _).1 <|
     onePointLab p N z s hn fun v hvImpl => (L2Filtration.IsOpposite.sEqStep hn _).2 (hk v hvImpl)
 
-theorem toNatIdentity {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ N, RadialMetricAction.IdealIndRenameBindData n n' (z v))
+theorem toNatIdentity {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ N, RadialMetricAction.ConePairingsCancelAt n n' (z v))
     (a : OnePoint (PrimeFieldClosure p) → ℝ≥0) (s) :
     frobeniusLimit p N (fun v => z v ⊞₂ a v • n) s = frobeniusLimit p N z s ⊞₂ (∑ v ∈ N, a v) • n :=
   sumIdentity_6 p N z s hn (fun v hvImpl => (L2Filtration.IsOpposite.sEqStep hn _).2 (hk v hvImpl)) a
@@ -46,7 +46,7 @@ theorem partInductionOnGt {P : Set M.F} (hP : SmulBoxSpanDisjointUnionRightData 
       simp only [Finset.sum_ite_eq', hD (Finset.mem_insert_self a D), ite_true, one_smul] at one
       refine ⟨y' ⊞₂ x a, (hy'.box hP (hx a)).congr fun u _ => by
         rw [Finset.sum_insert ha, add_comm], ?_⟩
-      rw [← RadialMetricAction.IdealIndRenameBindData.elimInProof hn (precInProof hn (fun v hvImpl => par _ (hz v hvImpl)) s) (par y' hy'.mem),
+      rw [← RadialMetricAction.ConePairingsCancelAt.elimInProof hn (precInProof hn (fun v hvImpl => par _ (hz v hvImpl)) s) (par y' hy'.mem),
         ← e, ← one]
       exact rangeConditionOnePointEq p _ _ _ _ fun v _ => by by_cases hvImpl : v = a <;> simp [hvImpl, ha]
   obtain ⟨y', hy', e⟩ := step N subset_rfl

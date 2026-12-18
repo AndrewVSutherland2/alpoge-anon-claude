@@ -204,14 +204,14 @@ theorem algebraMapIdentity_31 (ι : A →ₐ[F] E⸨X⸩) (c : F) : ι (algebraM
 variable (h : ∀ f ∈ A, f.order ≤ 0 ∧ f.order ≠ -1) (hx : TotalDegreeCondition_2 2 x.1) (hy : TotalDegreeCondition_2 3 y.1) {ι : A →ₐ[F] E⸨X⸩} {μ : E}
 include h hx hy
 
-theorem sumEqRange (valueNeZero_2 : μ ≠ 0) (c : A →₀ E) (k : ℕ) : ∃ (N : ℕ) (d : ℕ → E),
+theorem sumEqRange (argumentInProof_443 : μ ≠ 0) (c : A →₀ E) (k : ℕ) : ∃ (N : ℕ) (d : ℕ → E),
     (c.sum fun a e => e • ι a) = ∑ j ∈ range (k + 1 + N), d j • μ ^ j • ι (optionEquivLeftEqZero x y j) ∧
       ∀ i, (c.sum fun a e => e * χ i a) = ∑ j ∈ range (k + 1 + N), d j * μ ^ j * χ i (optionEquivLeftEqZero x y j) := by
   obtain ⟨N, hN⟩ : ∃ N : ℕ, ∀ u ∈ c.support, (-u.1.order).toNat ≤ N := ⟨_, fun u => le_sup (f := fun u : A => (-u.1.order).toNat)⟩
   choose! γ hγ using fun u (m : u ∈ c.support) => genInProof h hx hy (k + 1 + N) u fun j t =>
     coeff_eq_zero_of_lt_order (by have := hN u m; omega)
   refine ⟨N, fun j => (∑ u ∈ c.support, c u * algebraMap F E (γ u j)) / μ ^ j, ?_, fun i => ?_⟩ <;>
-    simp only [smul_smul, div_mul_cancel₀ _ (pow_ne_zero _ valueNeZero_2), sum_smul, sum_mul] <;>
+    simp only [smul_smul, div_mul_cancel₀ _ (pow_ne_zero _ argumentInProof_443), sum_smul, sum_mul] <;>
     refine (sum_congr rfl fun u m => ?_).trans sum_comm
   · simp only [congrArg ι (hγ u m), map_sum, Algebra.smul_def (γ _ _), map_mul, algebraMapIdentity_31, smul_sum, C_mul_eq_smul, smul_smul]
   · simp only [congrArg (χ i) (hγ u m), map_sum, Algebra.smul_def, map_mul, AlgHom.commutes, mul_sum, mul_assoc]
@@ -219,12 +219,12 @@ theorem sumEqRange (valueNeZero_2 : μ ≠ 0) (c : A →₀ E) (k : ℕ) : ∃ (
 theorem rangeIdentity_176 (D : IsDivisorDisc 1 χ v ι μ) (k : ℕ) (m : k ∈ Set.Icc 2 4) : ∃ (d : ℕ → E) (f : E⸨X⸩),
     f = ∑ j ∈ range k, d j • μ ^ j • ι (optionEquivLeftEqZero x y j) + μ ^ k • ι (optionEquivLeftEqZero x y k) ∧ TotalDegreeCondition_2 k f ∧
       (∀ m, v (f.coeff m) ≤ 1) ∧ ∀ i, v (∑ j ∈ range k, d j * μ ^ j * χ i (optionEquivLeftEqZero x y j) + μ ^ k * χ i (optionEquivLeftEqZero x y k)) ≤ 1 := by
-  obtain ⟨valueNeZero_2, o, D⟩ := D
+  obtain ⟨argumentInProof_443, o, D⟩ := D
   have L : ∀ {k : ℕ} {u : A}, TotalDegreeCondition_2 k u.1 → TotalDegreeCondition_2 k (μ ^ k • ι u) := fun {k u} m => reprIdentity_2.2 ⟨by
-    rw [coeff_smul, ← m.1, ← (o u).1, ← leadingCoeff_eq, (o u).2, m.1, m.2]; simp [valueNeZero_2],
+    rw [coeff_smul, ← m.1, ← (o u).1, ← leadingCoeff_eq, (o u).2, m.1, m.2]; simp [argumentInProof_443],
     fun j c => by rw [coeff_smul, coeff_eq_zero_of_lt_order (by rwa [(o u).1, m.1]), smul_zero]⟩
   obtain ⟨c, f, f1, f2, f3Impl, f4, f5⟩ := D k m
-  obtain ⟨N, d, d1, d2⟩ := sumEqRange (ι := ι) (χ := χ) h hx hy valueNeZero_2 c k
+  obtain ⟨N, d, d1, d2⟩ := sumEqRange (ι := ι) (χ := χ) h hx hy argumentInProof_443 c k
   rw [← f1] at d1
   have U : ∀ j, ∀ m < -((j : ℕ) : ℤ), (μ ^ j • ι (optionEquivLeftEqZero x y j)).coeff m = 0 := fun j => by
     by_cases t : j = 1
@@ -259,7 +259,7 @@ theorem subringInProof_240 (e : y ^ 2 = x ^ 3 + algebraMap F A a * x + algebraMa
     ring
 
 omit h hx hy [Algebra F E] in
-theorem exceptionalLeLogHeight [NumberField E] {μ : InfinitePlace E → E} {ν : FinitePlace E → E} (valueNeZero_2 : ∀ v, μ v ≠ 0) (hValuePos_28 : ∀ v, ν v ≠ 0)
+theorem exceptionalLeLogHeight [NumberField E] {μ : InfinitePlace E → E} {ν : FinitePlace E → E} (argumentInProof_443 : ∀ v, μ v ≠ 0) (hValuePos_28 : ∀ v, ν v ≠ 0)
     (fin : {v : FinitePlace E | v (ν v) ≠ 1}.Finite) {z : Fin 2 → E} (z0 : ∀ i, z i ≠ 0)
     (h : ∀ v i, subringInProof_5 v.1 k (μ v ^ 12 * z i)) (h' : ∀ v i, subringInProof_5 v.1 k (ν v ^ 12 * z i)) : logHeight z ≤ finrank ℚ E * k +
       12 * -(∑ v : InfinitePlace E, v.mult * Real.log (v (μ v)) + ∑ᶠ v : FinitePlace E, Real.log (v (ν v))) := by
@@ -280,7 +280,7 @@ theorem exceptionalLeLogHeight [NumberField E] {μ : InfinitePlace E → E} {ν 
     FinitePlace.hasFiniteMulSupport (z0 i)).subset fun v m => by_contra fun u => m ?_) (f.subset (Function.support_mul_subset_right _ _))
     fun v => (q v.1 _ 0 (hValuePos_28 v) fun i => ((h' v i).2 v.add_le).trans_eq Real.exp_zero.symm).trans_eq (zero_add _))
   · rw [Real.log_pow, mul_left_comm, ← mul_add]
-    exact mul_le_mul_of_nonneg_left (q v.1 _ k (valueNeZero_2 v) fun i => (h v i).1.trans ((pow_le_pow_left₀ two_pos.le
+    exact mul_le_mul_of_nonneg_left (q v.1 _ k (argumentInProof_443 v) fun i => (h v i).1.trans ((pow_le_pow_left₀ two_pos.le
       Real.exp_one_gt_two.le k).trans_eq (Real.exp_one_pow k))) (Nat.cast_nonneg _)
   · simp only [Set.mem_iUnion, Function.mem_mulSupport, not_exists, not_not] at u
     simp [u]

@@ -16,12 +16,12 @@ section memToList
 
 variable {p : ℕ} [Fact p.Prime] {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)}
 
-private theorem topInProof_55 (N : MatrixZModCondition Ω) : N.DifferentiableOnIccCondition 0 := (N.topInProof.sEqStep 0).2 (by simp)
+private theorem topInProof_55 (N : OppositeFiltrationPair Ω) : N.PairingsCancelOnSteps 0 := (N.isOpposite.sEqStep 0).2 (by simp)
 
-private theorem eqOrNeTop_3 {N : MatrixZModCondition Ω} {D : ℕ} {c : ℝ} {y : Ω.F} (h : N.TorCondition p D c y) (hc : 0 ≤ c) (a : ℝ≥0) :
+private theorem eqOrNeTop_3 {N : OppositeFiltrationPair Ω} {D : ℕ} {c : ℝ} {y : Ω.F} (h : N.TorCondition p D c y) (hc : 0 ≤ c) (a : ℝ≥0) :
     N.TorCondition p D (a * c) (a • y) := by
   rcases eq_or_ne a 0 with rfl | ha
-  · simpa using MatrixZModCondition.TorCondition.zeroDivStab (N := N) (p := p) (D := D) (topInProof_55 N)
+  · simpa using OppositeFiltrationPair.TorCondition.zeroDivStab (N := N) (p := p) (D := D) (topInProof_55 N)
   · intro f hf hper b
     have h1 := h f hf hper (b / a)
     have ha' : (a : ℝ) ≠ 0 := by exact_mod_cast ha
@@ -30,12 +30,12 @@ private theorem eqOrNeTop_3 {N : MatrixZModCondition Ω} {D : ℕ} {c : ℝ} {y 
     rw [L2Filtration.stepBoundInProof ha, L2Filtration.stepBoundInProof ha, e]
     exact h1
 
-private theorem maxMonoGt_2 {N : MatrixZModCondition Ω} {ι : Type} {y : ℕ → ι → Ω.F} (h : AtTopOfForallCondition N p y) (a : ℝ≥0) :
+private theorem maxMonoGt_2 {N : OppositeFiltrationPair Ω} {ι : Type} {y : ℕ → ι → Ω.F} (h : AtTopOfForallCondition N p y) (a : ℝ≥0) :
     AtTopOfForallCondition N p fun D i => a • y D i := by
   obtain ⟨c, hc⟩ := h
   exact ⟨a * max c 0, hc.mono fun D hD i => eqOrNeTop_3 ((hD i).mono (le_max_left _ _)) (le_max_right _ _) a⟩
 
-private theorem spanGt_11 {N : MatrixZModCondition Ω} {σ : Type} (s : Finset σ) (u : σ → Ω.F)
+private theorem spanGt_11 {N : OppositeFiltrationPair Ω} {σ : Type} (s : Finset σ) (u : σ → Ω.F)
     (hu : ∀ i, AtTopOfForallCondition N p fun _ (_ : Unit) => u i) : AtTopOfForallCondition N p fun _ (_ : Unit) => boxSum s u := by
   unfold boxSum
   generalize s.toList = l
@@ -101,15 +101,15 @@ private theorem gamIdentity_49 {r : ℕ} {U : Set ℝ} (hUI : U ⊆ windowRange 
     simp [ArithmeticProofFramework.PrimePowerModules.gam, hμ]
 
 
-private theorem spanInProof_15 {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} (N : MatrixZModCondition M) {σ : Type} (s : Finset σ) (u : σ → M.F)
-    (hu : ∀ α ∈ s, N.DifferentiableOnIccCondition (u α)) : N.DifferentiableOnIccCondition (boxSum s u) := by
-  have key : ∀ l : List σ, (∀ α ∈ l, N.DifferentiableOnIccCondition (u α)) → N.DifferentiableOnIccCondition ((l.map u).foldr (· ⊞₂ ·) 0) := by
+private theorem spanInProof_15 {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} (N : OppositeFiltrationPair M) {σ : Type} (s : Finset σ) (u : σ → M.F)
+    (hu : ∀ α ∈ s, N.PairingsCancelOnSteps (u α)) : N.PairingsCancelOnSteps (boxSum s u) := by
+  have key : ∀ l : List σ, (∀ α ∈ l, N.PairingsCancelOnSteps (u α)) → N.PairingsCancelOnSteps ((l.map u).foldr (· ⊞₂ ·) 0) := by
     intro l
     induction l with
-    | nil => exact fun _ => by simpa using N.topInProof.smulStep N.topInProof.constSmul 0
+    | nil => exact fun _ => by simpa using N.isOpposite.smulStep N.isOpposite.constSmul 0
     | cons a l ih =>
       intro hl
-      exact N.topInProof.stepInProof (hl a (List.mem_cons_self ..)) (ih fun b hb => hl b (List.mem_cons_of_mem _ hb))
+      exact N.isOpposite.stepInProof (hl a (List.mem_cons_self ..)) (ih fun b hb => hl b (List.mem_cons_of_mem _ hb))
   exact key _ fun α hα => hu α (Finset.mem_toList.1 hα)
 
 private def finsuppSingle_49 (r : ℕ) : ℕ →₀ ℤ := (r : ℤ) • ∑ l : Fin (r + 1), Finsupp.single (l : ℕ) (1 : ℤ)
@@ -143,14 +143,14 @@ variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.
 
 theorem powBoundEqGam (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : SubringLamCondition p (gam U) lam) (hX : ∀ N, ModulesCondition N → FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.ζ N) = S.wittVectorLow (gam U) lam ι N)
     {c : Fin (r + 1) → ℕ → ℝ≥0} (hc : AntitoneCondition (m + 1) c) :
-    ∃ y : Ω.F, (X.powBoundInProof_16 ((r : ℤ) • ∑ l : Fin (r + 1), Finsupp.single (l : ℕ) (1 : ℤ))).DifferentiableOnIccCondition y ∧
+    ∃ y : Ω.F, (X.powBoundInProof_16 ((r : ℤ) • ∑ l : Fin (r + 1), Finsupp.single (l : ℕ) (1 : ℤ))).PairingsCancelOnSteps y ∧
       isHomogeneousInProof hφ y = coneAevalIdentity S (m + 1) (gam_2 c U) (fun ω α => isHomogeneousIdentity ι (basisVec (α : ℕ) : VectorModPow p m) ω) 1 := by
   classical
   have hγ : IsWindowRangeWeight p (gam U) := filterGam hU.measurableSet hUI
   refine ⟨boxSum Finset.univ fun α : Fin (r + 1) => boxSum (Finset.range (m + 1)) fun j =>
       (c α j - c α (j + 1)) • X.ζ (isHomogeneousMemAlgebraMap (submoduleSubfield_47 p r m α) (j + 1)), ?_, ?_⟩
   · exact spanInProof_15 _ _ _ fun α _ => spanInProof_15 _ _ _ fun j _ =>
-      (X.powBoundInProof_16 _).topInProof.smulStep (X.powBoundInProof_24 (.inl (submoduleFgSpanSingleton _ _)) (finsuppSingleSubmoduleSubfield_2 r m α (j + 1))) _
+      (X.powBoundInProof_16 _).isOpposite.smulStep (X.powBoundInProof_24 (.inl (submoduleFgSpanSingleton _ _)) (finsuppSingleSubmoduleSubfield_2 r m α (j + 1))) _
   · show FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) _ = _
     rw [coneEqSpan_2]
     unfold coneAevalIdentity ZeroFreeHalfPlane.Cone.lNeCard

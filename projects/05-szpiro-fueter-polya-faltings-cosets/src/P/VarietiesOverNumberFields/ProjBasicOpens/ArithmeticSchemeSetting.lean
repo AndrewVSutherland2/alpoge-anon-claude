@@ -49,8 +49,8 @@ theorem divPosFieldSimp (hSNC : IsStrictNormalCrossingsDivisor idealSheafData_2)
   set L := IntermediateField.adjoin ℚ {x}
   set ξ : L := ⟨x, IntermediateField.mem_adjoin_simple_self ℚ x⟩ with intermediateFieldMemAdjoinSimple_2
   have hξ : algebraMap L F ξ = x := rfl
-  have hValueNeZero_17 : ξ ≠ 0 := fun h => hx0 (by rw [← hξ, h, map_zero])
-  have hValueEqZero_25 : ξ ≠ 1 := fun h => hx1 (by rw [← hξ, h, map_one])
+  have argumentInProof_430 : ξ ≠ 0 := fun h => hx0 (by rw [← hξ, h, map_zero])
+  have argumentInProof_424 : ξ ≠ 1 := fun h => hx1 (by rw [← hξ, h, map_one])
   have hFinrankIdentity : AbcStatement.ht x = AbcStatement.ht ξ := by rw [← hξ]; exact Corollaries.algebraMapIdentity_10 ξ
   have hnn : 0 ≤ AbcStatement.logarithmicRadical x + Real.log |(discr F : ℝ)| / d :=
     add_nonneg (abcStatementNonneg x) (div_nonneg (logNonneg F) (Nat.cast_nonneg _))
@@ -62,15 +62,15 @@ theorem divPosFieldSimp (hSNC : IsStrictNormalCrossingsDivisor idealSheafData_2)
       have hb := Corollaries.logBound_60 (F := ℚ) hfm hr
       have := le_max_right ((1 + ε) * C) (Corollaries.rangeNatDegree_4 f + Real.log 2)
       nlinarith
-    · have hdInProof := onePointInfty_2 L P s ξ hs hPx hValueNeZero_17 hValueEqZero_25
+    · have hdInProof := onePointInfty_2 L P s ξ hs hPx argumentInProof_430 argumentInProof_424
       obtain ⟨hy, hz⟩ := hRootInProof_7 L P s ξ hs hPx
       have algebraMapInProof_150 : finrank ℚ L ≤ d := by
         rw [← hdegImpl]
         exact LinearMap.finrank_le_finrank_of_injective
           (f := (IsScalarTower.toAlgHom ℚ L F).toLinearMap) (RingHom.injective _)
       have key := hB L algebraMapInProof_150 P hAddLeZ hdInProof ![1, ξ] ![1, ξ] hy hz
-      have hc := boundsInProof L ξ hValueNeZero_17 hValueEqZero_25
-      have ht := comonInProof_2 L F ξ hValueNeZero_17 hValueEqZero_25
+      have hc := boundsInProof L ξ argumentInProof_430 argumentInProof_424
+      have ht := comonInProof_2 L F ξ argumentInProof_430 argumentInProof_424
       rw [hξ, hdegImpl] at ht
       simp only [discr_rat] at key
       have hAbsPosIdentity : (0 : ℝ) < finrank ℚ L := by exact_mod_cast Module.finrank_pos

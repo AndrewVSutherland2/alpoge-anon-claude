@@ -54,7 +54,7 @@ theorem subgroupEval : SubgroupCondition_9 := by
     linarith [(hz l).1]
   have hArithmeticLeAdd : Arithmetic.intLogHeight (eval z V.Δ) ≤ s * J := by
     have h := MemVarsIffMemSupportAbsProdTheory.arithmeticLeTotalDegree V.Δ z (J / 8) (by linarith) hzJ
-    have differentiableOnEqExp := MemVarsIffMemSupportAbsProdTheory.logLeAdd_2 V.Δ s hVs.1 hVs.2.2.1 hVs.2.2.2
+    have argumentInProof_397 := MemVarsIffMemSupportAbsProdTheory.logLeAdd_2 V.Δ s hVs.1 hVs.2.2.1 hVs.2.2.2
     have hdegImpl : (V.Δ.totalDegree : ℝ) ≤ s := by exact_mod_cast hVs.2.2.1
     have e1 : (V.Δ.totalDegree : ℝ) * (J / 8) ≤ s * (J / 8) :=
       mul_le_mul_of_nonneg_right hdegImpl (by linarith)

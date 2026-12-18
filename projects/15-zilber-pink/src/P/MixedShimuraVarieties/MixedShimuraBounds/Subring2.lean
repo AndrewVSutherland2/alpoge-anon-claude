@@ -11,20 +11,20 @@ noncomputable section
 namespace PureShimuraBounds.MatrixNatCastNatAbsTheory.ExistsConsOfLengthEqAddOneLeSuccTheory
 open PureShimura Matrix Filter PureShimuraBounds.K PureShimura.AdelicGaloisAction.hMulEqZero_9
 def subringInProof_13 (D : Dt) (u : ℝ) : Prop := (∀ i, |D.y₀ i| ≤ u) ∧ ∀ x ∈ D.X, ∀ e : MatrixMvPolynomialCondition D.n ℝ, (∀ i, |e i| ≤ 1) →
-  0 ≤ -((u • D.y₀ + e) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x) ∧ ∀ i, |x i| ≤ -((u • D.y₀ + e) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x)
+  0 ≤ -((u • D.y₀ + e) ⬝ᵥ killingMatrix D.L ℝ *ᵥ x) ∧ ∀ i, |x i| ≤ -((u • D.y₀ + e) ⬝ᵥ killingMatrix D.L ℝ *ᵥ x)
 theorem signIdentity (D : Dt) : ∀ᶠ u in atTop, subringInProof_13 D u := by
   obtain ⟨C, C0, h⟩ := normPos_6 D.mem
-  obtain ⟨K, K0, k⟩ := normPos_4 (isKillingDistinct D.L ℝ)
+  obtain ⟨K, K0, k⟩ := normPos_4 (killingMatrix D.L ℝ)
   filter_upwards [eventually_ge_atTop ‖D.y₀‖, eventually_ge_atTop ((D.n * K + 1) * C)] with u a b
   refine ⟨fun i => (norm_le_pi_norm D.y₀ i).trans a, fun x m e l => ?_⟩
-  have c : e ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x ≤ D.n * (K * ‖x‖) :=
-    (Finset.sum_le_card_nsmul Finset.univ (fun i => e i * (isKillingDistinct D.L ℝ *ᵥ x) i) (K * ‖x‖) fun i _ => (le_abs_self _).trans (by
+  have c : e ⬝ᵥ killingMatrix D.L ℝ *ᵥ x ≤ D.n * (K * ‖x‖) :=
+    (Finset.sum_le_card_nsmul Finset.univ (fun i => e i * (killingMatrix D.L ℝ *ᵥ x) i) (K * ‖x‖) fun i _ => (le_abs_self _).trans (by
       rw [abs_mul]
-      exact (mul_le_of_le_one_left (abs_nonneg _) (l i)).trans ((norm_le_pi_norm (isKillingDistinct D.L ℝ *ᵥ x) i).trans (k x)))).trans_eq
+      exact (mul_le_of_le_one_left (abs_nonneg _) (l i)).trans ((norm_le_pi_norm (killingMatrix D.L ℝ *ᵥ x) i).trans (k x)))).trans_eq
       (by rw [Finset.card_fin, nsmul_eq_mul])
   have h1 := mul_le_mul_of_nonneg_left (h x m) (show 0 ≤ D.n * K + 1 by positivity)
   have h2 := mul_le_mul_of_nonneg_right b (nonneg_of_mul_nonneg_right ((norm_nonneg x).trans (h x m)) C0)
-  have : ‖x‖ ≤ -((u • D.y₀ + e) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x) := by
+  have : ‖x‖ ≤ -((u • D.y₀ + e) ⬝ᵥ killingMatrix D.L ℝ *ᵥ x) := by
     rw [add_dotProduct, smul_dotProduct, smul_eq_mul]
     linarith
   exact ⟨(norm_nonneg x).trans this, fun i => (norm_le_pi_norm x i).trans this⟩

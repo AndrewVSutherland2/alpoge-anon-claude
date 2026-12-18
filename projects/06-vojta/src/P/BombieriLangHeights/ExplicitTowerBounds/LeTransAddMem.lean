@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 public import P.BombieriLangHeights.DivisorialModels.IteEqRightOfEqFalseEqFalse
 
 @[expose] public section
@@ -53,7 +53,7 @@ end ErrCoreCondition
 
 open ErrCoreCondition in
 theorem leTransAddMem : ErrCoreCondition := by
-  intro hPL hC a G G' hS errInProof_14 analyticAtInProof_74 g j s N E P T m k r f hT distCone hD hf rEqZero hs F _ _ z hz
+  intro hPL hC a G G' hS errInProof_14 analyticAtInProof_74 g j s N E P T m k r f hT distCone hD hf argumentInProof_438 hs F _ _ z hz
   have hG := hS.1
   obtain ⟨hlev, hHcs_11, hjs, hG1Impl⟩ := powLeLog hS hs
   have hMvPolynomialEqZero : G g ≤ s := le_trans (by have := hG.add_memInProof (G g); omega) hHcs_11
@@ -70,7 +70,7 @@ theorem leTransAddMem : ErrCoreCondition := by
   have hloc : ∀ w : Place F, ∃ u, OrthonormalCondition s P T u ∧ a1 w - k * a2 w ≤
       m * (log (w.norm (z.val (P.matrixDet u))) - normNormFinrank w (z.val ∘ u) + mt w) + (m + 1) * B w +
         c w / ((j₁ : ℝ) + 1) :=
-    fun w => analyticAtInProof_74 g j₁ s N E P T m k r f hT distCone hD hf rEqZero (by rw [hj₁]; exact hlev) F z w hz
+    fun w => analyticAtInProof_74 g j₁ s N E P T m k r f hT distCone hD hf argumentInProof_438 (by rw [hj₁]; exact hlev) F z w hz
   obtain ⟨-, hPowEqBy_16⟩ := errInProof_14 g P T m k r f hT distCone hD
   obtain ⟨hcf, hcs⟩ := hPowEqBy_16 F z (CompleteVarieties.LiftCondition_4.liftCondition_20 hMvPolynomialEqZero hz.specIdentity)
   have hcs' : ∑ᶠ w, c w ≤ G g * (finrank ℚ F + logHeight (z.val ∘ P.x)) := hcs

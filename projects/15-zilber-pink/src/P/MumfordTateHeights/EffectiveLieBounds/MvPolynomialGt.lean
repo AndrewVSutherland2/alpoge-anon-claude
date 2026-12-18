@@ -90,8 +90,8 @@ theorem subalgebraEqMul_3 (f : PrimrecConstCondition r → ℂ) (m : PrimrecCons
 section
 variable (E : Ext)
 include E
-theorem distBoundEqMul (M : ℕ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {S : Pt r} (hS : S.IsSymm) (k : elimAddCases g r M) :
-    co M (T + distBound_6 g S) k = co M T k * ex (mvPolynomialGt S k.1 / 2) := by
+theorem distBoundEqMul (M : ℕ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {S : Pt r} (hS : S.IsSymm) (k : elimAddCases g r M) :
+    co M (T + lowerRightBlock g S) k = co M T k * ex (mvPolynomialGt S k.1 / 2) := by
   obtain ⟨m, e1, e2, e3Impl, -⟩ := shift E hT hS
   rw [(((E.b.2.1 g r).1 _ m).2.2.2 M k).1, (((E.b.2.1 g r).1 _ hT).2.2.2 M k).1, e1, e2, e3Impl, mul_assoc, ← addEqMul,
     ← add_div, add_mulVec, dotProduct_add]
@@ -106,7 +106,7 @@ theorem toSubmoduleInProof_4 {𝔳 : Sub r} (h : IsSymmSubCondition 𝔳) : Cone
     simp [isUnitIff E, lieIff_3 (injectiveInProof_35 i), iffMkIffToC E t, mulIdentity_155, onePointIdentity_2]
   rw [e]
   exact ⟨lieInProof_24 E t i fun _ b => b.elim0, fun N s => lieToSubmodule (injectiveInProof_35 i) (toSubmoduleInProof_5 E ⟨t, bot_le, bot_le, s⟩)⟩
-theorem lieLeL {𝔲 𝔳 : Sub r} (hu : IsSymmSubCondition 𝔲) {T T₁ : Pt (g + r)} (hT : T ∈ detEqUniv g r) (le : detNeAlgebraMap g 𝔳 ≤ lieInProof_2 𝔲 T)
+theorem lieLeL {𝔲 𝔳 : Sub r} (hu : IsSymmSubCondition 𝔲) {T T₁ : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (le : detNeAlgebraMap g 𝔳 ≤ lieInProof_2 𝔲 T)
     (h : T₁ ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔳) T) : lieInProof_2 (𝔲 ⊔ 𝔳) T₁ ≤ lieInProof_2 𝔲 T := by
   refine sup_le (((E.matrixIdentity_5.2.2.2.2.1 g r).2.2 T₁ h.1).2.1 _ ?_) fun x y => ?_
   · simpa using add_mem (integralBoundBound_2 le h.2) (((E.matrixIdentity_5.2.2.2.2.1 g r).2.2 T hT).2.2.2.2.2 𝔲 hu).1.2.2
@@ -114,18 +114,18 @@ theorem lieLeL {𝔲 𝔳 : Sub r} (hu : IsSymmSubCondition 𝔲) {T T₁ : Pt (
     obtain ⟨S, s, S', s', rfl⟩ := Submodule.mem_sup.1 s0
     simpa [lieInProof_2, addIdentity_33 _ _ _ _ _ _ _ _ E.matrixIdentity_5.1] using add_mem ((le_sup_right : detNeAlgebraMap g 𝔲 ≤ lieInProof_2 𝔲 T) ((isUnitIff E).2 ⟨S, s, rfl⟩) :
       _ ∈ lieInProof_2 𝔲 T) (le ((isUnitIff E).2 ⟨S', s', rfl⟩))
-theorem valuationEqOne_67 {𝔳 : Sub r} (h : IsSymmSubCondition 𝔳) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {A : matrixSymplecticGroup (g + r) ℂ}
-    (x : grImpl T - A ∈ OptimalSubvarieties.integralBound (detNeAlgebraMap g 𝔳)) : ∃ X ∈ detEqUniv g r, grImpl X = A := by
+theorem valuationEqOne_67 {𝔳 : Sub r} (h : IsSymmSubCondition 𝔳) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {A : matrixSymplecticGroup (g + r) ℂ}
+    (x : grImpl T - A ∈ OptimalSubvarieties.integralBound (detNeAlgebraMap g 𝔳)) : ∃ X ∈ upperLeftSiegelDomain g r, grImpl X = A := by
   obtain ⟨S, s, e⟩ := (integralBoundIffSubmoduleMatrix E).1 (neg_mem x)
   obtain ⟨X, a, b⟩ := polynomialEqEval E hT (isSymmInProof_3 h s)
   exact ⟨X, a, by rw [b, ← e]; abel⟩
 theorem lieTCondition (hCardBound_3 : LieCondition) {𝔲 𝔳 : Sub r} (hu : IsSymmSubCondition 𝔲) (hvImpl : IsSymmSubCondition 𝔳) {N : ℕ} (s : SubmoduleSpanCondition 𝔳 N) {T T' T₁ T₁' : Pt (g + r)}
-    (hT : T ∈ detEqUniv g r) (hT' : T' ∈ detEqUniv g r) (le : detNeAlgebraMap g 𝔳 ≤ lieInProof_2 𝔲 T') (h : T₁ ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔳) T)
+    (hT : T ∈ upperLeftSiegelDomain g r) (hT' : T' ∈ upperLeftSiegelDomain g r) (le : detNeAlgebraMap g 𝔳 ≤ lieInProof_2 𝔲 T') (h : T₁ ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔳) T)
     (h' : T₁' ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔳) T') {Y : ℝ} (nb : LieTCondition (𝔲 ⊔ 𝔳) Y T₁ T₁') : LieTCondition 𝔲 (N + Y) T T' := by
   obtain ⟨𝔞, N₀, hN, ad, sz, fib⟩ := nb
   obtain ⟨nil, sp⟩ := toSubmoduleInProof_4 E (g := g) hvImpl
-  have gb : ∀ {X X' : Pt (g + r)}, X ∈ detEqUniv g r → X' ∈ detEqUniv g r →
-      boundedDegreeMembership X X' ∈ detEqUniv _ _ ∧ grImpl (boundedDegreeMembership X X') = rootMultiplicityEqD (grImpl X) (grImpl X') := fun x y =>
+  have gb : ∀ {X X' : Pt (g + r)}, X ∈ upperLeftSiegelDomain g r → X' ∈ upperLeftSiegelDomain g r →
+      boundedDegreeMembership X X' ∈ upperLeftSiegelDomain _ _ ∧ grImpl (boundedDegreeMembership X X') = rootMultiplicityEqD (grImpl X) (grImpl X') := fun x y =>
     ⟨((hCardBound_3 _ r _ r).1 _ _).1.2 ⟨x, y⟩, ((hCardBound_3 _ r _ r).1 _ _).2.2 (((hCardBound_3 _ r _ r).1 _ _).1.2 ⟨x, y⟩)⟩
   obtain ⟨𝔮, par, z, isAdicCompleteIdeal⟩ := integralBoundIff_3 Function.injective_id nil nil ad.2.1 (prodLeDegree sz (Nat.le_add_left N₀ N))
     (sp _ (wordInProof s (Nat.le_add_right N N₀))) (sp _ (wordInProof s (Nat.le_add_right N N₀)))
@@ -142,7 +142,7 @@ theorem lieTCondition (hCardBound_3 : LieCondition) {𝔲 𝔳 : Sub r} (hu : Is
   convert add_mem (integralBoundBound_2 (lieLeL E hu hT' le h') this) (integralBoundBound_2 le (add_mem n h'.2)) using 1
   abel
 theorem nilToSubmodule {𝔲 𝔳 : Sub r} (hu : IsSymmSubCondition 𝔲) (le : 𝔳 ≤ 𝔲) {N B : ℕ} (s : SubmoduleSpanCondition 𝔳 N) {T T₁ : Pt (g + r)}
-    (hT : T ∈ detEqUniv g r) (h : T₁ ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔳) T) (i : SubValuationSubringCondition 𝔲 B T₁) : SubValuationSubringCondition 𝔲 (N + B) T := by
+    (hT : T ∈ upperLeftSiegelDomain g r) (h : T₁ ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔳) T) (i : SubValuationSubringCondition 𝔲 B T₁) : SubValuationSubringCondition 𝔲 (N + B) T := by
   obtain ⟨𝔫, inlEqMvPolynomial, sub, evalEqOne, sz⟩ := i
   have hvImpl : IsSymmSubCondition 𝔳 := fun S x => hu S (le x)
   obtain ⟨nil, sp⟩ := toSubmoduleInProof_4 E (g := g) hvImpl
@@ -167,7 +167,7 @@ theorem nilToSubmodule {𝔲 𝔳 : Sub r} (hu : IsSymmSubCondition 𝔲) (le : 
   · have := (x ⟨y.1, (isAdicCompleteIdeal _).2 ⟨_, y.2, by simpa using h.2⟩⟩).2
     simpa using sub_mem this (integralBoundBound_2 (matrixBound_15 E le) h.2)
 theorem submoduleSubmoduleMembership_2 {𝔲 : Sub r} {Γ : Subgroup (submoduleAddSubmonoid (g + r))} (hΓ : ∀ γ ∈ Γ, baseVarInProof γ) {T T' T₁ T₁' : Pt (g + r)}
-    (hT' : T' ∈ detEqUniv g r) (h : T₁ ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T) (h' : T₁' ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T')
+    (hT' : T' ∈ upperLeftSiegelDomain g r) (h : T₁ ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T) (h' : T₁' ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T')
     (o : T₁' ∈ fixedFieldMemIcc Γ (OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T₁)) : T' ∈ fixedFieldMemIcc Γ (OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T) := by
   obtain ⟨γ, hγ, X, x, rfl⟩ := o
   obtain ⟨-, a, -, b⟩ := E.matrixIdentity_5.2.2.2.2.2.1 g r _ ((E.matrixIdentity_5.2.1 g r).2.2.1 γ (hΓ γ hγ)).1

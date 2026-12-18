@@ -50,7 +50,7 @@ section
 variable (E : Ext) {γ : matrixSymplecticGroup g ℚ} (hγ : γ ∈ symplecticGroup (Fin g) ℚ) (b : OptimalSubvarieties.subringInProof_9 g r ℚ) {c : subalgebraInProof_3 r ℚ} (hc : c.IsSymm)
 include E hγ hc
 theorem mulMembership_2 : mapMatrixIdentity_2 (mulMembership γ b c) := (((E.matrixIdentity_5.2.1 g r).1 ℚ).1 _).2 ⟨γ, hγ, b, c, hc, rfl⟩
-theorem mulMembershipEqMorGt {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) : castToBlocks (mulMembership γ b c) T ∈ detEqUniv g r ∧
+theorem mulMembershipEqMorGt {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) : castToBlocks (mulMembership γ b c) T ∈ upperLeftSiegelDomain g r ∧
     rankLeMinpoly (castToBlocks (mulMembership γ b c) T) = castToBlocks γ (rankLeMinpoly T) ∧ morGt (castToBlocks (mulMembership γ b c) T) = toR γ * morGt T + matrixInProof_4 b ∧
     ssImpl (castToBlocks (mulMembership γ b c) T) = ssImpl T + matrixInProof_12 (matrixInProof_4 c + (2 : ℝ)⁻¹ • bkImpl (matrixInProof_4 b) (toR γ * morGt T)) := by
   obtain ⟨m1, -, maxLeMaxRightMap, -⟩ := E.matrixIdentity_5

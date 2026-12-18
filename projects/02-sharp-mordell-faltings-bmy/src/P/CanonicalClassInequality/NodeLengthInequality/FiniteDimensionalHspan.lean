@@ -164,14 +164,14 @@ theorem finiteDimensionalHspan : FactorialConditionMonicCondition := by
       have h3 := (hgeImpl _ hCurIdentity).resolve_left hx0
       have h4 := (hgeImpl _ hu).resolve_left hy0
       omega
-    have hConstantCoeffEqZero : M.red β.1 (φ₂ / G β) ≠ 0 := fun h => by
+    have argumentInProof_407 : M.red β.1 (φ₂ / G β) ≠ 0 := fun h => by
       rw [h, Span.valuationEqWithZero] at hordImpl
       exact absurd hordImpl (by norm_num)
     have hValuationIdentityIdentity_47 : β.2.valuationIdentity (M.red β.1 (φ₂ / e k)) = 1 := by
       have h1 : φ₂ / e k = φ₂ / G β * (G β / e k) := by
         have := hG.ne β
         field_simp
-      rw [h1, hV.polynomialIdentityIdentity _ _ _ (hO _ hφ₂).2.1 hCurIdentity.2.1, hC.unfoldVAdd L (S.K β.1) β.2 _ _ hConstantCoeffEqZero hx0, hordImpl,
+      rw [h1, hV.polynomialIdentityIdentity _ _ _ (hO _ hφ₂).2.1 hCurIdentity.2.1, hC.unfoldVAdd L (S.K β.1) β.2 _ _ argumentInProof_407 hx0, hordImpl,
         hord1, add_zero]
     have hA1 : M.v β.1 (X.D (φ₂ / e k) / X.D (M.z β.1)) ≤ 1 := (hValuationIdentity_4 _).trans hψ.2.1
     have hB1 : M.v β.1 (X.D (M.par β) / X.D (M.z β.1)) ≤ 1 := (hValuationIdentity_4 _).trans hparImpl.1.2.1

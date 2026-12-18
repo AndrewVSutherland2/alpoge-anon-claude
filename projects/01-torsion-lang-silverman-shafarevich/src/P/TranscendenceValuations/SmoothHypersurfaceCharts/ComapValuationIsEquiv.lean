@@ -84,7 +84,7 @@ theorem ackBound (t w : ℕ) : t * w < (t + 1) * (w - w ⌈/⌉ (t + 1) + 1) := 
 theorem transitionMapImpl (f : E →+* K) {O : ValuationSubring K} {u x : E} {π : K} {e w : ℕ} (p : IooCarrierCondition (O.comap f) u) (q : IooCarrierCondition O π) (e0 : 0 < e)
     (r : O.valuation (f u) = O.valuation π ^ e) (h : f x * (f u / π) ^ w ∈ O) : x * u ^ (w - w ⌈/⌉ e) ∈ O.comap f := by
   obtain ⟨t, rfl⟩ : ∃ t, e = t + 1 := ⟨e - 1, by omega⟩
-  have hAlgebraMapNeZero_2 := O.valuation.pos_iff.2 q.1
+  have argumentInProof_406 := O.valuation.pos_iff.2 q.1
   by_contra c
   have x0 : f x ≠ 0 := (map_ne_zero f).2 fun z => c (by rw [z, zero_mul]; exact zero_mem _)
   rw [← ValuationSubring.valuation_le_one_iff, not_le] at c
@@ -92,8 +92,8 @@ theorem transitionMapImpl (f : E →+* K) {O : ValuationSubring K} {u x : E} {π
   have l := p.2.2 (x * u ^ (w - w ⌈/⌉ (t + 1)))⁻¹ (by rw [map_inv₀]; exact inv_lt_one_of_one_lt₀ c)
   rw [map_inv₀, inv_le_iff_one_le_mul₀' c0, ← map_mul, mul_assoc, ← pow_succ, (comap_valuation_isEquiv f O).one_le_iff_one_le, Valuation.comap_apply,
     map_mul, map_mul, map_pow, map_pow, r, ← pow_mul] at l
-  rw [← O.valuation_le_one_iff, map_mul, map_pow, map_div₀, r, pow_succ, mul_div_cancel_right₀ _ hAlgebraMapNeZero_2.ne', ← pow_mul] at h
-  exact (l.trans_lt (mul_lt_mul_of_pos_left (pow_lt_pow_right_of_lt_one₀ hAlgebraMapNeZero_2 q.2.1 (ackBound t w)) (O.valuation.pos_iff.2 x0))).not_ge h
+  rw [← O.valuation_le_one_iff, map_mul, map_pow, map_div₀, r, pow_succ, mul_div_cancel_right₀ _ argumentInProof_406.ne', ← pow_mul] at h
+  exact (l.trans_lt (mul_lt_mul_of_pos_left (pow_lt_pow_right_of_lt_one₀ argumentInProof_406 q.2.1 (ackBound t w)) (O.valuation.pos_iff.2 x0))).not_ge h
 
 end ProjectiveVarieties.K.submonoidInProof_8
 

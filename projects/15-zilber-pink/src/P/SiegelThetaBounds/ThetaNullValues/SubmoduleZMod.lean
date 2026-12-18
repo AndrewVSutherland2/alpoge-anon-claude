@@ -149,12 +149,12 @@ theorem sMemEval (modInProof : IntegralClosureBounds.CharZeroIsAlgClosedConditio
       exact hAlgebraMapIdentity_18 _ (hB σ h1 (modInProof_13 g M m n lv L I c₀ t τ τ' _ X Z T ξ evalEqZero_5 N l G v (v' l) O' (natDegreeNeEval_2 O σ) hd' lp odd ok hto
         hz' hValuationIdentity_68 wyImpl hM' (overInProof_2 pMemIdeal σ) ((comapIffValuation_6 _ O _).2 h1) h2 fun ht => hex ht σ h1)))
   have l2Impl : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
-  have differentiableOnEqExp : Real.log (2 ^ E * 2 ^ (X * D)) ≤ (E + X * D : ℕ) := by
+  have argumentInProof_397 : Real.log (2 ^ E * 2 ^ (X * D)) ≤ (E + X * D : ℕ) := by
     rw [← pow_add, Real.log_pow]
     exact mul_le_of_le_one_right (Nat.cast_nonneg _) l2Impl
   have hb : (Module.finrank ℚ k : ℝ) * Real.log (2 ^ E * 2 ^ (X * D)) ≤ (X * (E + X * D) : ℕ) := by
     rw [Nat.cast_mul X]
-    exact (mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)).trans
+    exact (mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)).trans
       (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hk) (Nat.cast_nonneg _))
   have s1 := sLeAdd (a := (X * D : ℕ)) (X := X) (b := (X * (E + X * D) : ℕ))
     (Nat.one_le_cast.2 (Nat.mul_pos (by omega) D0Impl)) (Nat.one_le_cast.2 (by omega)) (Nat.cast_nonneg _)

@@ -46,7 +46,7 @@ theorem memSubmodule : SubmoduleSubmonoidMatrixCondition_8 := by
   obtain ⟨V, hVsub, hVo, submoduleMatrix_217⟩ := _root_.mem_nhds_iff.1 hleft
   have hΔ₁ : IsOpen (R.Δ ∩ a ⁻¹' ball (a u1) r) :=
     R.constantCoeffEqAlgebraMap.analyticAtGtPolynomial.continuousOn.isOpen_inter_preimage R.constantCoeffEqAlgebraMap.isOpen isOpen_ball
-  have hValueNeZero_15 : IsOpen ((R.Δ ∩ a ⁻¹' ball (a u1) r) ∩ α ⁻¹' V) :=
+  have argumentInProof_429 : IsOpen ((R.Δ ∩ a ⁻¹' ball (a u1) r) ∩ α ⁻¹' V) :=
     ((hP.analyticOnNhdBall.continuousOn.mono R.sub).mono Set.inter_subset_left).isOpen_inter_preimage hΔ₁ hVo
   have hBallIdentity_6 : (R.Δ ∩ a ⁻¹' ball (a u1) r) ∩ α ⁻¹' V ⊆ R.Δ := fun u hu => hu.1.1
   exact ⟨{
@@ -59,7 +59,7 @@ theorem memSubmodule : SubmoduleSubmonoidMatrixCondition_8 := by
     constantCoeffEqAlgebraMap :=
       { isOpenInProof := isOpen_ball
         conv := convex_ball _ _
-        isOpen := hValueNeZero_15
+        isOpen := argumentInProof_429
         ne := ⟨u1, ⟨hu1, mem_ball_self hr⟩, submoduleMatrix_217⟩
         analyticAtGtPolynomial := R.constantCoeffEqAlgebraMap.analyticAtGtPolynomial.mono hBallIdentity_6
         maps := fun u hu => hu.1.2

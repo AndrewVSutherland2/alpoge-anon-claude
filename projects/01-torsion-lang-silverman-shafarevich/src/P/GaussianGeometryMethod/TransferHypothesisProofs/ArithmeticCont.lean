@@ -96,7 +96,7 @@ theorem arithmeticCont : HeightTransferCondition_11 := by
   intro A n S P 𝒜 σ _ _ _ _ Z w a y e p hP hR
   obtain ⟨hF, hR⟩ := hR
   have hc := S.cont P hP
-  have hred : ∀ (g : subgroupEquiv) (x : A.M.F), A.resInProof P (g • x) = g • A.resInProof P x :=
+  have hred : ∀ (g : mixedRenamingGroup) (x : A.M.F), A.resInProof P (g • x) = g • A.resInProof P x :=
     fun g x => SubmoduleMaskElimMaskData.resIdentity_5 P g x
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro y' e' p' he hp'
@@ -189,7 +189,7 @@ theorem arithmeticCont : HeightTransferCondition_11 := by
     have hmodImpl := hc.mod _ _ (Matrix.of fun α l => P.2 (w' α l)) a h3.1 hEImpl.1 hF'
     have hp : 0 ≤ p + p' := le_trans MeasureTheory.measureReal_nonneg h3.2
     have hp'' : 0 ≤ p'' := le_trans MeasureTheory.measureReal_nonneg hEImpl.2
-    have differentiableOnEqExp : Real.log (((P.1 : ℕ) ^ n : ℕ) : ℝ) ≤ n * S.memOfValuationLeOne := by
+    have argumentInProof_397 : Real.log (((P.1 : ℕ) ^ n : ℕ) : ℝ) ≤ n * S.memOfValuationLeOne := by
       rw [Nat.cast_pow, Real.log_pow]
       exact mul_le_mul_of_nonneg_left (S.hP P hP).2 (Nat.cast_nonneg n)
     have hH : ∀ α, √(ResidueGeometry.H fun ω =>
@@ -198,7 +198,7 @@ theorem arithmeticCont : HeightTransferCondition_11 := by
       intro α
       refine Real.sqrt_le_sqrt ?_
       have h5 := hPInProof_6 _ Z' _ E' (p + p') p'' h3 hEImpl hs α
-      have h6Impl := mul_le_mul_of_nonneg_left differentiableOnEqExp (add_nonneg hp hp'')
+      have h6Impl := mul_le_mul_of_nonneg_left argumentInProof_397 (add_nonneg hp hp'')
       linarith
     have hsum := Finset.sum_le_sum fun α (_ : α ∈ Finset.univ) => hH α
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hsum

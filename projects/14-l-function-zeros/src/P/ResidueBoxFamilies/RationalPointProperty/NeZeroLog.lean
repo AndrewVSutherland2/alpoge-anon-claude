@@ -14,8 +14,8 @@ namespace ArtinLSeries.Base.HjjMPosTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.Base
 
-theorem hjjSubringIdentity {η : ℝ} {m i kl hMap : ℕ} (hη : 0 < η) (hm : 1 ≤ m) (hLogIdentity_7 : Real.log 2 / η ≤ hMap) :
-    (matrixInProof_128 η m i).SubringLamCondition m (-(kl : ℤ)) hMap := by
+theorem hjjSubringIdentity {η : ℝ} {m i kl argumentInProof_413 : ℕ} (hη : 0 < η) (hm : 1 ≤ m) (hLogIdentity_7 : Real.log 2 / η ≤ argumentInProof_413) :
+    (matrixInProof_128 η m i).SubringLamCondition m (-(kl : ℤ)) argumentInProof_413 := by
   have hm0 : (0 : ℝ) < m := by exact_mod_cast hm
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro k j j' hjj'
@@ -60,18 +60,18 @@ theorem hjjSubringIdentity {η : ℝ} {m i kl hMap : ℕ} (hη : 0 < η) (hm : 1
       have h6Impl : (k : ℝ) + 1 < Real.log 2 / η := by
         rw [lt_div_iff₀ hη]
         linarith
-      have h7 : (k : ℝ) < ((hMap : ℤ) : ℝ) := by push_cast; linarith
+      have h7 : (k : ℝ) < ((argumentInProof_413 : ℤ) : ℝ) := by push_cast; linarith
       exact_mod_cast h7
 
 theorem neZeroLog (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∀ ce : ℕ, ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
-    ∀ (C : ℕ) (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ),
-    InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R →
+    ∀ (C : ℕ) (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ),
+    InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R →
     ∀ (Q : ℕ) [NeZero Q], (h * sc.T) ^ c ≤ Q → 3 * sc.n * Real.log sc.Y ≤ Real.log Q →
       Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) → ∀ i : ℕ, Nonempty (w.AtTopMeasureCondition sc Q ((matrixInProof_128 η m i).of_applyInProof h η)) := by
   intro ce
   obtain ⟨cF, hF⟩ := BoxShearEstimates.MeasurableCeilLtSelfPowTheory.existsNeZeroMeasurableCondition hH ce
   refine ⟨max (2 * cF) 1, fun c hc => ?_⟩
-  intro C B x w sc h η ε Θ m κ kl hMap N R hS Q _ hQ h3 hLogLePow_12 i
+  intro C B x w sc h η ε Θ m κ kl argumentInProof_413 N R hS Q _ hQ h3 hLogLePow_12 i
   have hMulEqLeTrans_18 : 2 * cF ≤ c := le_trans (le_max_left _ _) hc
   have hcF : cF ≤ c := by omega
   have hSet := hS.scales
@@ -87,25 +87,25 @@ theorem neZeroLog (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : 
     have h1 := (sc.existsComputableEffectiveCase P hP)
     have h2 : 1 ≤ sc.lo := le_trans (one_le_pow₀ hMulEqOneLeMulOfOneLeOfOneLe) hSet.mulBoundInProof_2
     linarith [h1.1, h1.2]
-  have hEvalEqZero : BoxShearEstimates.MeasurableCeilLtSelfPowTheory.expToNat listHeightLog hValueNonneg_21 hLe_62 (-(kl : ℤ)) (hMap : ℤ) = hS.normLePow := by
+  have argumentInProof_411 : BoxShearEstimates.MeasurableCeilLtSelfPowTheory.expToNat listHeightLog hValueNonneg_21 hLe_62 (-(kl : ℤ)) (argumentInProof_413 : ℤ) = hS.normLePow := by
     simp only [InjectiveMulVecCondition.normLePow, expMulPos, BoxShearEstimates.MeasurableCeilLtSelfPowTheory.expToNat]
     congr 1
     · push_cast
       ring_nf
     · first
         | omega
-        | (rw [show ((hMap : ℤ) - -(kl : ℤ)) = ((kl + hMap : ℕ) : ℤ) by push_cast; ring]
+        | (rw [show ((argumentInProof_413 : ℤ) - -(kl : ℤ)) = ((kl + argumentInProof_413 : ℕ) : ℤ) by push_cast; ring]
            exact Int.toNat_natCast _)
   have formHeightInProof_10 : hS.normLePow.β ≤ h := by
     simp only [InjectiveMulVecCondition.normLePow, expMulPos]
-    have existsDenCast : (0 : ℝ) ≤ kl * η := by positivity
+    have argumentInProof_398 : (0 : ℝ) ≤ kl * η := by positivity
     have : Real.exp (-(kl * η)) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
     nlinarith
   have filterInProof_54 : 0 < hS.normLePow.β := hS.normLePow.hValuePos
-  have hLogIdentity_7 : Real.log 2 / η ≤ hMap := by rw [hS.hLogIdentity]; exact Nat.le_ceil _
+  have hLogIdentity_7 : Real.log 2 / η ≤ argumentInProof_413 := by rw [hS.hLogIdentity]; exact Nat.le_ceil _
   obtain ⟨hIs, hle, hdiscInProof_2, -⟩ := BoxShearEstimates.MeasurableCeilLtSelfPowTheory.measurableConditionOfApply_2 (matrixInProof_128 η m i) (hjjSubringIdentity hValueNonneg_21 hS.m_pos hLogIdentity_7)
     listHeightLog hValueNonneg_21 hLe_62
-  rw [hEvalEqZero] at hdiscInProof_2
+  rw [argumentInProof_411] at hdiscInProof_2
   have hAevalIdentity_69 : MeasurableCondition sc.n ((matrixInProof_128 η m i).of_applyInProof h η) :=
     ⟨hIs.1, hIs.2.1, hIs.2.2.1, fun j hj => hIs.2.2.2 j (le_trans hS.natAbsLeSubgroup hj)⟩
   have logInProof_149 : 0 ≤ hS.normLePow.β * sc.T := by positivity

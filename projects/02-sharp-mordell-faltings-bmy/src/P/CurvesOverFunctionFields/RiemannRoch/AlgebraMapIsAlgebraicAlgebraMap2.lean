@@ -73,12 +73,12 @@ private theorem integralClosureNeMul (hI : AlgebraMapIntegralClosureCondition) (
   let B := LocalSubring.ofPrime CsImpl p
   have hIsDiscreteValuationRingIdentity : IsDiscreteValuationRing B.toSubring :=
     IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain CsImpl hpne B.toSubring
-  by_cases rEqZero : f = 0
-  · exact ⟨0, zero_mem _, 1, one_mem _, one_ne_zero, by simp, by simp [rEqZero]⟩
+  by_cases argumentInProof_438 : f = 0
+  · exact ⟨0, zero_mem _, 1, one_mem _, one_ne_zero, by simp, by simp [argumentInProof_438]⟩
   obtain ⟨g0Impl, h0, listHeightLog, hfe⟩ := IsFractionRing.div_surjective (A := CsImpl) f
   have hAlgebraMapDistinct_2 : (h0 : F) ≠ 0 := fun h => nonZeroDivisors.coe_ne_zero ⟨h0, listHeightLog⟩ (Subtype.ext h)
   have hFormallyEtaleEqHfe : f = (g0Impl : F) / (h0 : F) := hfe.symm
-  have hDivNeZeroDistinct : (g0Impl : F) ≠ 0 := fun h => rEqZero (by rw [hFormallyEtaleEqHfe, h, zero_div])
+  have hDivNeZeroDistinct : (g0Impl : F) ≠ 0 := fun h => argumentInProof_438 (by rw [hFormallyEtaleEqHfe, h, zero_div])
   have hle := LocalSubring.le_ofPrime CsImpl p
   obtain ⟨c, hc | hc⟩ := ValuationRing.cond (⟨g0Impl, hle g0Impl.2⟩ : B.toSubring) ⟨h0, hle h0.2⟩
   ·
@@ -87,7 +87,7 @@ private theorem integralClosureNeMul (hI : AlgebraMapIntegralClosureCondition) (
     have hcf : (c : F) = f⁻¹ := by
       rw [hFormallyEtaleEqHfe, inv_div]; field_simp; linear_combination hc'
     have hHgIdentity : (g' : F) ≠ 0 := by
-      intro h; rw [h, zero_mul, hcf] at hcs; exact inv_ne_zero rEqZero hcs
+      intro h; rw [h, zero_mul, hcf] at hcs; exact inv_ne_zero argumentInProof_438 hcs
     have hFinitePlaceIdentity_2 : (s' : F) ≠ 0 := fun h => hs' (by
       have : s' = 0 := Subtype.ext h
       rw [this]; exact p.zero_mem)

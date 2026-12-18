@@ -82,14 +82,14 @@ def NumberFieldFinrankCondition_156 (cN : ℕ → ℕ → ℕ → ℕ → ℕ �
   ∀ (N q d t u : ℕ), 2 ≤ N →
   ∀ (F : Type) [Field F] [NumberField F], Module.finrank ℚ F = d →
   ∀ (B : Fin q → Matrix (Fin N) (Fin N) (𝓞 F)), (∀ f, (B f).det ≠ 0) →
-  ∀ (T : Finset (FinitePlace F)) (submoduleZMod_2 : FinitePlace F → Fin q) (y : Fin (N - 1) → Fin N → 𝓞 F),
+  ∀ (T : Finset (FinitePlace F)) (argumentInProof_439 : FinitePlace F → Fin q) (y : Fin (N - 1) → Fin N → 𝓞 F),
     LinearIndependent F (fun b i => ((y b i : 𝓞 F) : F)) →
   ∀ (a : FinitePlace F → Fin N → ℕ) (J : ℝ),
     (∀ f i, ∃ b, matrixFormValue B f i (fun j => ((y b j : 𝓞 F) : F)) ≠ 0) →
     (∀ v ∈ T, 2 ≤ ∑ i, a v i) →
     (∀ v ∈ T, Real.log (Ideal.absNorm v.maximalIdeal.asIdeal) ≤ ((d : ℝ) + 1) * J) →
     logIdeal_7 T a ≤ 6 * (d : ℝ) * N * J →
-    (∀ v ∈ T, ∀ i b, v (matrixFormValue B (submoduleZMod_2 v) i fun j => ((y b j : 𝓞 F) : F)) ≤
+    (∀ v ∈ T, ∀ i b, v (matrixFormValue B (argumentInProof_439 v) i fun j => ((y b j : 𝓞 F) : F)) ≤
       ((Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ^ a v i)⁻¹) →
     (∀ b i, modularFormCard.varLocalHeight (y b i) ≤ (1 + 1 / (8 * (N : ℝ))) * J) →
     (cN N q d t u : ℝ) * logDiscr_3 B ≤ J →

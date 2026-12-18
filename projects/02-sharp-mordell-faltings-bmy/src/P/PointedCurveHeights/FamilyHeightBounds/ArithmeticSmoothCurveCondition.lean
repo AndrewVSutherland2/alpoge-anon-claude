@@ -1,4 +1,4 @@
-import P.PointedCurveHeights.DiscFormComparison.AvoidsCenters2
+import P.PointedCurveHeights.DiscFormComparison.PolarFormBoundSteps
 import P.PointedCurveHeights.FamilyHeightBounds.RestrictAtlas
 import P.PointedCurveHeights.FamilyHeightBounds.PairDiscLe
 

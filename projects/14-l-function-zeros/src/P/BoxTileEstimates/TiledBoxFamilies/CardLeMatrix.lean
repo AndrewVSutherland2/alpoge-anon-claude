@@ -19,17 +19,17 @@ theorem cardLeMatrix_6 (ST : LabNeZeroOfApplyScData w sc g S hi q J P s cS)
     (hσ : (Fintype.card σ : ℝ) ≤ sc.T) (hs : ∀ α, s α = 0 ∨ g.β / sc.T ≤ s α ∧ s α ≤ g.β * sc.T)
     {s₀ : ℝ≥0} (hs₀ : ∀ α, s α ≤ s₀) {z : ℝ} (hq : ∀ α, Real.log (q α) ≤ z) (hz : z ≤ sc.T)
     (Y' : ∀ α, MixedSampleSpace → ZMod (ST.D α * ST.h ^ 2)) (hY' : ∀ α, IsUniformLocal (Y' α))
-    (W : MixedSampleSpace → ∀ α, ZMod (ST.h * ST.D α)) (B : FamElimInrDepNilData) (hB : B.Is W) :
+    (W : MixedSampleSpace → ∀ α, ZMod (ST.h * ST.D α)) (B : RenamedBlock) (hB : B.Is W) :
     -(∑ α, s α * rangeIoi_2 sc.n (rangeFinDet g (S α) (hi α) (s α) P (s α) 1) +
         Fintype.card σ * s₀ * (400 * ST.scInProof.e * sc.T ^ 2)) ≤
-      conePairing (w.spanUniv_6 ST.MatrixSuccCondition (fun α => (s α).toNNReal) Y') (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+      conePairing (w.spanUniv_6 ST.MatrixSuccCondition (fun α => (s α).toNNReal) Y') (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hs0 : ∀ α, 0 ≤ s α := fun α => (hs α).elim (fun h => h.ge)
     (fun h => le_trans (div_nonneg g.hValuePos.le (by linarith)) h.1)
   have hs' : ∀ α, (s α).toNNReal ≤ s₀ := fun α => Real.toNNReal_le_iff_le_coe.2 (hs₀ α)
-  have hk : Setoid.ker W = B.existsArithmeticAbelianHeights := hB
+  have hk : Setoid.ker W = B.movedCoordinatePartition := hB
   have htop : B.top w.A.toGaussianGeometry = entropyFiltration w.A.toGaussianGeometry W := by
-    rw [FamElimInrDepNilData.top, entropyFiltration, hk]
+    rw [RenamedBlock.top, entropyFiltration, hk]
   have hP1 : (1 : ℝ) ≤ (P : ℝ) := by exact_mod_cast P.2.one_lt.le
   have hPdimT : (1 : ℝ) ≤ (P : ℝ) * sc.T ^ 41 := one_le_mul_of_one_le_of_one_le hP1 (one_le_pow₀ (by linarith))
   have hfac : ∀ α, Real.log ((ST.h : ℝ) * ST.D α) ≤ sc.T := by

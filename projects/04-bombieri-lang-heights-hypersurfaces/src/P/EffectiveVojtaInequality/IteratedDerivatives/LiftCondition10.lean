@@ -62,7 +62,7 @@ private theorem xIdentity_226 {K : Type} [Field K] [CharZero K] (u : Fin 0 → D
     (x : K) : matrixNeNatAbs u x = x := by
   simp [matrixNeNatAbs]
 
-private theorem derivationAlgOfSize {G : ℕ → ℕ} (hG : ValuationCondition G) (hD : SizeCalculus.DerivationFamCondition G) (X : EtaleCoordinates) {g : ℕ}
+private theorem derivationAlgOfSize {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hD : SizeCalculus.DerivationFamCondition G) (X : EtaleCoordinates) {g : ℕ}
     (hX : X.CardNatAbsCondition g) : ∀ (n : ℕ) (u : Fin n → Derivation ℚ X.K X.K) (x : X.K),
       (∀ a, (∀ y ∈ X.κ, u a y = 0) ∧ ∀ i, AlgOfSize g X.y (u a (X.T i))) →
         AlgOfSize g X.y x → AlgOfSize (G^[n] g) X.y (matrixNeNatAbs u x)
@@ -71,14 +71,14 @@ private theorem derivationAlgOfSize {G : ℕ → ℕ} (hG : ValuationCondition G
     exact hx
   | n + 1, u, x, hu, hx => by
     rw [succIdentity_30, Function.iterate_succ_apply']
-    exact algOfSize_13 hD X hX (hG.bLePow n g) (u 0) (hu 0).1 (hu 0).2
+    exact algOfSize_13 hD X hX (hG.le_iterate n g) (u 0) (hu 0).1 (hu 0).2
       (derivationAlgOfSize hG hD X hX n (fun j => u j.succ) x (fun a => hu a.succ) hx)
 
 theorem liftCondition_157 : LiftCondition_112 := by
   intro G G' hJImpl hL X g m u x hX hm hu hx
   have hD : SizeCalculus.DerivationFamCondition G := hL.2.2.2.2.2.2.2.1
   refine algOfSize (derivationAlgOfSize hJImpl.1 hD X hX m u x hu hx) ?_
-  calc G^[m] g ≤ jump G g := hJImpl.1.powLeJump_2 (hm.trans (hJImpl.1.bLePow 99 g))
+  calc G^[m] g ≤ jump G g := hJImpl.1.powLeJump_2 (hm.trans (hJImpl.1.le_iterate 99 g))
     _ ≤ G' g := hJImpl.2 g
 
 end Arithmetic.V.EffectiveLogDerivatives.IteratedDerivatives

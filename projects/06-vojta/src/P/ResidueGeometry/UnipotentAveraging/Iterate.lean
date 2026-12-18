@@ -67,7 +67,7 @@ include h₀
 theorem mapsToIdentity : ∀ᶠ s : Sc in subIff_2, ∀ (𝒮 : FamImpl A n C₀ s) (j : ℕ), j < n → ∀ (B : boxInitCondition s n C₀ j) (G y : A.M.F)
     (R D D' ε ε' ς e : ℝ), InitCondition d 𝒮 B G ε' D' → MvPolynomialSmallAevalIsLeftData d 𝒮 B y R D ε → MatrixAlgCondition B y G ς e →
     EvalGtNcardCondition (ε + ε' + ς) fun p => ∃ yo, submoduleInProof_7 (𝒮 p).T j (ε * s.lam) yo ∧
-      PderivGtCondition (𝒮 p).T s j (e + 2 * ε * s.lam + 4 * ε' * s.lam) (s.logHeightLeFinrank_2 n C₀ (ex n j)) yo ∧
+      PderivGtCondition (𝒮 p).T s j (e + 2 * ε * s.lam + 4 * ε' * s.lam) (s.powAddTwo n C₀ (ex n j)) yo ∧
       dist (A.reduceFiltration p.1 y) ((𝒮 p).evalEqZero_2 (yo B.X)) ≤ ε * s.lam := by
   filter_upwards [subIff_6, arithmeticSubIff_4 n h₀] with s hs hat 𝒮 j hj B G y R D D' ε ε' ς e hG hy move
   refine ((hy.shadow.depGt hG.lift).depGt move).mono le_rfl ?_

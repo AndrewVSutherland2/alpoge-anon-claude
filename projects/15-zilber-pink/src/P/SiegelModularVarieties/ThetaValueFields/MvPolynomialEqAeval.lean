@@ -48,7 +48,7 @@ theorem subgroupInProof_5 (extInProof_30 : SiegelModularVarieties.IdealMvPolynom
       obtain ⟨p, hp⟩ := evalEqFderiv.evalEqFderiv.2.1.nonempty
       exact ⟨(fun i => p.1 (finSuccEquiv n i), f p.2), p.2, by rwa [algebraMapInProof_149], rfl⟩)
     (fun a ⟨q, hq, _⟩ => by rw [logHeightLeFinrank]; exact (evalEqFderiv.evalEqFderiv.1.mem _ hq).1)
-    (fun finsuppStrictBound h0 => by
+    (fun argumentInProof_399 h0 => by
       rw [logHeightLeFinrank] at h0
       obtain ⟨r, hr, 𝓑, b0Impl, b1Impl, b2Impl⟩ := evalEqFderiv.evalEqFderiv.1.loc _ h0
       refine ⟨r, hr, Set.image2 (fun c t w => f (inrIdentity (Function.invFun cls c).1 (t (padicIntDistinct w)))) Set.univ 𝓑,

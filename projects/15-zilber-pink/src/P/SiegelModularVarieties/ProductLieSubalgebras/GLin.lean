@@ -58,11 +58,11 @@ namespace ExpLieCondition
 open SiegelModularVarieties.SequenceOfBlowupsCondition (submoduleInProof_9 sym submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix)
 open SiegelModularVarieties.GaloisOrbitLemmas (Bd AnalyticOnNhdBallMapsToKroneckerData BoundCondition InrInlCondition_2 FamImpl SubGenBotBotMemCases Eqv mulAutConj)
 def SubringLamCondition_3 : Prop := ∀ g r, ∀ R₀ : ℕ, subringInProof_4 (g + r) R₀ → ∃ c : ℕ, c ≤ E 1 R₀ ∧
-  ∀ (lam : ℝ), ∀ w ∈ submoduleInProof_11 (g + r), tLeNatAbs lam w ∈ detEqUniv g r ∧
+  ∀ (lam : ℝ), ∀ w ∈ submoduleInProof_11 (g + r), tLeNatAbs lam w ∈ upperLeftSiegelDomain g r ∧
   (∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → tLeNatAbs lam (submoduleInProof_13 γ w) = arithmeticActionImpl γ.1 (tLeNatAbs lam w)) ∧
   ∀ B : ℝ, 2 ≤ B → |lam| ≤ B → Bd B (castAddNatAdd w) → Bd (B ^ c) (tLeNatAbs lam w) ∧ MatrixDetCondition (B ^ c) (tLeNatAbs lam w)
 def SubringBaseVarCondition : Prop := ∀ g r (c : ℝ), 0 < c → ∀ R₀ : ℕ, subringInProof_4 (g + r) R₀ → c⁻¹ ≤ R₀ → ∃ e : ℕ, e ≤ E 4 R₀ ∧
-  ∀ T ∈ detEqUniv g r, ∀ (γ : submoduleAddSubmonoid (g + r)) (B : ℝ), 2 ≤ B → MatrixDetCondition B T → baseVarInProof γ →
+  ∀ T ∈ upperLeftSiegelDomain g r, ∀ (γ : submoduleAddSubmonoid (g + r)) (B : ℝ), 2 ≤ B → MatrixDetCondition B T → baseVarInProof γ →
   MorGtSubmoduleCondition c (arithmeticActionImpl γ.1 T) → Bd (B ^ e) γ.1 ∧ Bd (B ^ e) γ⁻¹.1
 def SubringLieCondition_6 : Prop := ∀ g r, ∀ R₀ : ℕ, subringInProof_4 (g + r) R₀ → ∃ e : ℕ, e ≤ E 1 R₀ ∧
   (∀ N q v₀ s₀ 𝔥 B L (𝔮 : Lie (g + r)), SubalgebraEndIdemSupportIdentityData N q v₀ s₀ 𝔥 B L 𝔮 →

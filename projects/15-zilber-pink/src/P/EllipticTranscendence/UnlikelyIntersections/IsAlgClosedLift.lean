@@ -107,7 +107,7 @@ theorem isAlgClosedLift_3 : DimFinrankCondition_2.IntermediateFieldFiniteDimensi
       unfold DimFinrankCondition_2.evalIdentity_7
       rw [Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => by rw [IsogenyEstimates.G.coreInProof_45 K, hξ]
-    have differentiableOnEqExp : Real.log (IsogenyEstimates.G.l1InProof_2 G : ℝ) ≤ (IsogenyEstimates.G.l1InProof_2 G : ℝ) :=
+    have argumentInProof_397 : Real.log (IsogenyEstimates.G.l1InProof_2 G : ℝ) ≤ (IsogenyEstimates.G.l1InProof_2 G : ℝ) :=
       Real.log_le_self (Nat.cast_nonneg _)
     have hdegImpl : (0 : ℝ) ≤ (G.totalDegree : ℝ) := Nat.cast_nonneg _
     rw [logHeightLeFinrank]
@@ -118,7 +118,7 @@ theorem isAlgClosedLift_3 : DimFinrankCondition_2.IntermediateFieldFiniteDimensi
         rw [← hsum]; exact mul_le_mul_of_nonneg_left hpj hdegImpl
       have h3 : (Module.finrank ℚ K : ℝ) * Real.log (IsogenyEstimates.G.l1InProof_2 G : ℝ) ≤
           (Module.finrank ℚ K : ℝ) * (IsogenyEstimates.G.l1InProof_2 G : ℝ) :=
-        mul_le_mul_of_nonneg_left differentiableOnEqExp hd.le
+        mul_le_mul_of_nonneg_left argumentInProof_397 hd.le
       nlinarith
     exact le_of_mul_le_mul_left h1 hd
   · intro ι _ y a T ha

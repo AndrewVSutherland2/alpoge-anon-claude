@@ -197,8 +197,8 @@ theorem mulLeMatrix {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc
   linarith only [key, hD, hexpImpl, hDimEqSizeDim, h1, h2, h3, h4, h5, he]
 
 theorem powLeMatrix_3 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 1 ≤ c) (ha : lamInProof w sc c B m a) (hq : IntegralIdentityLogCondition w sc m q)
-    {X : MixedSampleSpace → expIdentity w.D q} (hX : IsUniformLocal X) (evalFinrankIdentity : FamElimInrDepNilData) (hB : radius (evalFinrankIdentity.top w.W) ^ 2 ≤ sc.T ^ 2) :
-    -rangeIoi_6 m a - sc.e * sc.T ^ 2 ≤ conePairing (R.fractionRingAlgebraMap a q X) (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) := by
+    {X : MixedSampleSpace → expIdentity w.D q} (hX : IsUniformLocal X) (evalFinrankIdentity : RenamedBlock) (hB : radius (evalFinrankIdentity.top w.W) ^ 2 ≤ sc.T ^ 2) :
+    -rangeIoi_6 m a - sc.e * sc.T ^ 2 ≤ conePairing (R.fractionRingAlgebraMap a q X) (evalFinrankIdentity.smulNegCoordinateFiltration w.W) := by
   have hT := sc.tEqLeSelfPowLe
   have hIndepGt := sc.maxBound
   have he := sc.valuePos
@@ -209,9 +209,9 @@ theorem powLeMatrix_3 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (
   have hE1Bound : sc.e ≤ 1 := by linarith
   obtain ⟨hcTImpl, hIn, -⟩ := ToListSingletonFoldrNilTheory.algebraMapMapRingHom ha
   have hd : (Fintype.card w.D : ℝ) ≤ sc.T := le_trans w.cardLeAlgebraMap hcTImpl
-  have hnn : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) = radius (evalFinrankIdentity.top w.W) := (matrixIdentity_21 (FamElimInrDepNilData.topInProof (W := w.W) evalFinrankIdentity)).1
-  have inlInr : 0 ≤ radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) := valueNonneg _
-  have hN : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) ≤ sc.T := by
+  have hnn : radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) = radius (evalFinrankIdentity.top w.W) := (matrixIdentity_21 (RenamedBlock.topInProof (W := w.W) evalFinrankIdentity)).1
+  have inlInr : 0 ≤ radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) := valueNonneg _
+  have hN : radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) ≤ sc.T := by
     rw [hnn]
     have h0 := valueNonneg (evalFinrankIdentity.top w.W)
     nlinarith
@@ -246,21 +246,21 @@ theorem powLeMatrix_3 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (
   have hxTImpl : radius (R.fractionRingAlgebraMap a q X) ≤ sc.T := LamMatrixCondition.powBoundInProof_168 R hc ha hq hX
   have hu0 : 0 ≤ sc.e / sc.T ^ 2 := div_nonneg he.le (sq_nonneg _)
   have hu : sc.e / sc.T ^ 2 ≤ sc.e := div_le_self he.le (by nlinarith)
-  set s := √((radius (R.fractionRingAlgebraMap a q X) + sc.e) ^ 2 + radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) ^ 2 + 2 * rangeIoi_6 m a) with hs
+  set s := √((radius (R.fractionRingAlgebraMap a q X) + sc.e) ^ 2 + radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) ^ 2 + 2 * rangeIoi_6 m a) with hs
   have hs0 : 0 ≤ s := Real.sqrt_nonneg _
-  have hs2Impl : s ^ 2 = (radius (R.fractionRingAlgebraMap a q X) + sc.e) ^ 2 + radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) ^ 2 + 2 * rangeIoi_6 m a :=
+  have hs2Impl : s ^ 2 = (radius (R.fractionRingAlgebraMap a q X) + sc.e) ^ 2 + radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) ^ 2 + 2 * rangeIoi_6 m a :=
     Real.sq_sqrt (by positivity)
   have hsTImpl : s ≤ 2 * sc.T := by
     rw [hs, show 2 * sc.T = √((2 * sc.T) ^ 2) from (Real.sqrt_sq (by positivity)).symm]
     apply Real.sqrt_le_sqrt
     have h1 : (radius (R.fractionRingAlgebraMap a q X) + sc.e) ^ 2 ≤ (sc.T + 1) ^ 2 := pow_le_pow_left₀ (by positivity) (by linarith) 2
-    have h2 : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) ^ 2 ≤ sc.T ^ 2 := pow_le_pow_left₀ inlInr hN 2
+    have h2 : radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) ^ 2 ≤ sc.T ^ 2 := pow_le_pow_left₀ inlInr hN 2
     nlinarith
   have hD : (sc.e + s + 2 * (sc.e / sc.T ^ 2 + sc.e + 4 * sc.e) + sc.e) ^ 2 ≤ (s + 14 * sc.e) ^ 2 :=
     pow_le_pow_left₀ (by positivity) (by linarith) 2
   have hexpImpl : (s + 14 * sc.e) ^ 2 = s ^ 2 + 28 * (s * sc.e) + 196 * (sc.e * sc.e) := by ring
   have hs2' : s ^ 2 = radius (R.fractionRingAlgebraMap a q X) ^ 2 + 2 * (radius (R.fractionRingAlgebraMap a q X) * sc.e) + sc.e * sc.e +
-      radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) ^ 2 + 2 * rangeIoi_6 m a := by rw [hs2Impl]; ring
+      radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) ^ 2 + 2 * rangeIoi_6 m a := by rw [hs2Impl]; ring
   have h1 : radius (R.fractionRingAlgebraMap a q X) * sc.e ≤ sc.T * sc.e := mul_le_mul_of_nonneg_right hxTImpl he.le
   have h2 : s * sc.e ≤ 2 * sc.T * sc.e := mul_le_mul_of_nonneg_right hsTImpl he.le
   have h3 : sc.e * sc.e ≤ 1 / 100 * sc.e := mul_le_mul_of_nonneg_right hLeTransIdentity_11 he.le

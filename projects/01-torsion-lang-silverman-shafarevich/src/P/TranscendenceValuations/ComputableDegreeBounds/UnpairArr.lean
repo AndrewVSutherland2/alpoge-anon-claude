@@ -113,13 +113,13 @@ theorem uniformPoints_147 (log : EffectiveDefinability.subalgebraInProof_5.EncAr
     fun a => ⟨fun _ _ l ⟨b, x, y⟩ => ⟨b, x.trans l, y⟩, (co _ _ _ _ _ a.2).imp fun b q => ⟨b, le_rfl, q⟩⟩
   refine ⟨G, c, fun σ m C N s r e ξ η v l => ?_⟩
   have l' : m + C + N + s + r ≤ σ := l
-  obtain ⟨W, finsuppStrictBound, w1Impl, w2Impl, submoduleExpSym⟩ : ∃ W : ℕ → ℕ → ℂ, W 0 = Function.extend subalgebraEnd_2.cd e 0 ∧ W 1 = Function.extend subalgebraEnd_2.cd ξ 0 ∧ W 2 = Function.extend subalgebraEnd_2.cd (Function.uncurry η) 0 ∧
+  obtain ⟨W, argumentInProof_399, w1Impl, w2Impl, submoduleExpSym⟩ : ∃ W : ℕ → ℕ → ℂ, W 0 = Function.extend subalgebraEnd_2.cd e 0 ∧ W 1 = Function.extend subalgebraEnd_2.cd ξ 0 ∧ W 2 = Function.extend subalgebraEnd_2.cd (Function.uncurry η) 0 ∧
       W 3 = Function.extend subalgebraEnd_2.cd (Function.uncurry v) 0 :=
     ⟨fun j => [Function.extend subalgebraEnd_2.cd e 0, Function.extend subalgebraEnd_2.cd ξ 0, Function.extend subalgebraEnd_2.cd (Function.uncurry η) 0, Function.extend subalgebraEnd_2.cd (Function.uncurry v) 0].getD j 0,
       rfl, rfl, rfl, rfl⟩
   obtain ⟨b, lb, q⟩ := h σ (m.pair (C.pair (N.pair (s.pair r))), fun n => W n.unpair.1 n.unpair.2)
     (pm (by omega) (pm (by omega) (pm (by omega) (pm (by omega) (by omega)))))
   have q' : Sc (m.pair (C.pair (N.pair (s.pair r)))) (fun n => W n.unpair.1 n.unpair.2) b := q
-  rw [pairEqSubmoduleSubgroup, submoduleSubgroup_2, unpairEqX W 0 e finsuppStrictBound, unpairEqX W 1 ξ w1Impl, unpairEqX W 2 _ w2Impl, unpairEqX W 3 _ submoduleExpSym, Function.curry_uncurry, Function.curry_uncurry] at q'
+  rw [pairEqSubmoduleSubgroup, submoduleSubgroup_2, unpairEqX W 0 e argumentInProof_399, unpairEqX W 1 ξ w1Impl, unpairEqX W 2 _ w2Impl, unpairEqX W 3 _ submoduleExpSym, Function.curry_uncurry, Function.curry_uncurry] at q'
   exact ⟨b, lb, q'⟩
 end UniformPoints.CoeffSuccCCurryUncurryTheory

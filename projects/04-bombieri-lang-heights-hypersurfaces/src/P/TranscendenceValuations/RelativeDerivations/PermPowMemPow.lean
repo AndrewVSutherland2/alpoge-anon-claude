@@ -151,9 +151,9 @@ theorem rangeEqIdeal (hP : NumberFieldSubfieldCondition) (hD : IntermediateField
     rwa [Equiv.Perm.coe_one, Function.comp_id] at this
   have q := fun l => ackMembership h1 h2 pairIdentity (mNePolynomial h1 h2 dp) toOverBaseChange (α l) (w := algebraMap _ L ∘ fun a => β l (w a)) (vAddRingChar l) (b' := algebraMap Ω L ∘ b) (fun i => cα l (b i)) (bkImpl _ (pMemIdeal l o.2)).1
   choose v v0 v1 v2 using fun l => (q (.inl l)).1
-  choose v' finsuppStrictBound w1Impl w2Impl using fun l => (q (.inr l)).2
+  choose v' argumentInProof_399 w1Impl w2Impl using fun l => (q (.inr l)).2
   simp only [← v2]
-  exact boundedByJacobianPowValuation o.2 α _ (algebraMap _ L ∘ x) (v := Sum.elim v v') (Sum.forall.2 ⟨v0, finsuppStrictBound⟩) (Sum.forall.2 ⟨v1, w1Impl⟩) h3
+  exact boundedByJacobianPowValuation o.2 α _ (algebraMap _ L ∘ x) (v := Sum.elim v v') (Sum.forall.2 ⟨v0, argumentInProof_399⟩) (Sum.forall.2 ⟨v1, w1Impl⟩) h3
     (fun π => by rw [Function.comp_apply, hx]; exact h0 π) (fun π => by rw [prodIdentity_2 α hα π]; exact h0 _) w2Impl
 theorem fin (hF : MatrixIsHomogeneousCondition) (hR : MvPolynomialCardCondition) (hP : NumberFieldSubfieldCondition) (hD : IntermediateFieldIsAlgClosed) (hN : AlgebraicIndependentAdjoinCondition_3) (hC : ColIdentityCardCondition) {k Ω R τ κ : Type} [Field k] [CharZero k] [Field Ω] [Field R] [Algebra k Ω] [Algebra Ω R] [Algebra k R] [IsScalarTower k Ω R]
     [Fintype τ] [DecidableEq τ] [Fintype κ] [DecidableEq κ] {t : τ → Ω} {y : κ → R} (permInProof_13 : IntermediateFieldCharZeroCondition k Ω) (tb : IsTranscendenceBasis k t) (submoduleZMod_10 : IntermediateFieldCharZeroCondition Ω R) (ty : IsTranscendenceBasis Ω y) (ge : NumberFieldHeightOneSpectrum Ω R)

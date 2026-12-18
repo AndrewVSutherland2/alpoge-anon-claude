@@ -102,11 +102,11 @@ theorem hasSumGtQParam_6 {h : ℝ} (hh : 0 < h) {G : ℍ → ℂ} (hG : MDiff G)
     have hz' : ‖z‖ < r := by simpa using hz
     have himImpl : Y' < (invQParam h z).im := by
       rw [im_invQParam, maxInProof_116] at *
-      have differentiableOnEqExp : Real.log ‖z‖ < -2 * Real.pi * Y' / h := by
+      have argumentInProof_397 : Real.log ‖z‖ < -2 * Real.pi * Y' / h := by
         rw [Real.log_lt_iff_lt_exp (norm_pos_iff.mpr h0)]
         exact hz'
       have hpi := Real.pi_pos
-      rw [lt_div_iff₀ hh] at differentiableOnEqExp
+      rw [lt_div_iff₀ hh] at argumentInProof_397
       have : -h / (2 * Real.pi) * Real.log ‖z‖ = -(h * Real.log ‖z‖) / (2 * Real.pi) := by ring
       rw [this, lt_div_iff₀ (by positivity)]
       nlinarith

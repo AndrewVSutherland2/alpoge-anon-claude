@@ -193,7 +193,7 @@ theorem expEqPow_6 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCon
   have hTopEqLeMulOfOneLeRight : S.N 0 ≤ E.top := (le_mul_of_one_le_right (Nat.zero_le _) hOneLeIffNeZeroIdentity).trans hTopEqBy_7
   have hLogBound : E.Υ * ForAllDataFrameCondition ≤ S.N r := by
     rw [hCsubN, Nat.sub_self, zero_mul, add_zero]; exact hPowPos_11
-  have differentiableOnEqExp : ∀ N : ℕ, 1 ≤ N → N ≤ E.top → (Fintype.card E.w.D : ℝ) * Real.log N ≤ E.sc.T := by
+  have argumentInProof_397 : ∀ N : ℕ, 1 ≤ N → N ≤ E.top → (Fintype.card E.w.D : ℝ) * Real.log N ≤ E.sc.T := by
     intro N hN1 hNt
     have hLeTransIdentity_12 : (1 : ℝ) ≤ N := by exact_mod_cast hN1
     have hPowEqBy_771 : (N : ℝ) ≤ (E.P : ℝ) ^ ⌈E.Z ^ 5⌉₊ := by
@@ -240,17 +240,17 @@ theorem expEqPow_6 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCon
     push_cast at this
     linarith
   · exact And.intro (hAdm.1.trans (by exact_mod_cast hQEqMul.trans (hFind_2 0)))
-      (differentiableOnEqExp _ (hq1Impl.trans (hQEqMul.trans (hFind_2 0))) hTopEqLeMulOfOneLeRight)
+      (argumentInProof_397 _ (hq1Impl.trans (hQEqMul.trans (hFind_2 0))) hTopEqLeMulOfOneLeRight)
   · rw [hBaseEqHCsubN]
     exact And.intro (hAdm.1.trans (by exact_mod_cast hQEqMul))
-      (differentiableOnEqExp _ hOneBound_33 ((hFind_2 0).trans hTopEqLeMulOfOneLeRight))
+      (argumentInProof_397 _ hOneBound_33 ((hFind_2 0).trans hTopEqLeMulOfOneLeRight))
   · intro j _
     have hFind_4 : ForAllDataFrameCondition ≤ S.N j :=
       (le_mul_of_one_le_left (Nat.zero_le _) hOneLeIffNeZeroIdentity).trans (hLogBound.trans (hFind_9 j))
     exact And.intro (hPowEqLeMulOfOneLeRight.trans (by exact_mod_cast hFind_4))
-      (differentiableOnEqExp _ (hOneBound_33.trans (hFind_2 j)) ((hFind j).trans hTopEqLeMulOfOneLeRight))
+      (argumentInProof_397 _ (hOneBound_33.trans (hFind_2 j)) ((hFind j).trans hTopEqLeMulOfOneLeRight))
   · rw [hFind_7]
-    exact And.intro hPowEqLeMulOfOneLeRight (differentiableOnEqExp _ hIdealEqBy_6 hTopIdentity_31)
+    exact And.intro hPowEqLeMulOfOneLeRight (argumentInProof_397 _ hIdealEqBy_6 hTopIdentity_31)
   · intro j _
     exact hFind_8 _ (hQEqMul.trans (hFind_2 j)) (hFind j)
   · rw [hBaseEqHCsubN]

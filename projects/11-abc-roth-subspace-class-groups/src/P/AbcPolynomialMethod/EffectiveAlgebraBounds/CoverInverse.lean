@@ -12,7 +12,7 @@ open DegreeDerivativeLtTotalDegreeLeOfTheory in
 theorem coverInverse : MonotoneConditionCondition_2 := by
   intro _ cover a G hG inverse g s F K γ ι Ψ _ _ _ _ _ _ _ c e x θ W B A num den hs hcard _ hW hB hA
       maximalIdealValuation_2 hind hx0
-    hnd hEvalDerivationEqZero hminImpl hHrest hBA
+    hnd argumentInProof_410 hminImpl hHrest hBA
   classical
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap F K).injective
   set c' : γ → K := algebraMap F K ∘ c with hc'
@@ -26,7 +26,7 @@ theorem coverInverse : MonotoneConditionCondition_2 := by
       push_cast at h2
       linear_combination h2 - h
     · exact ⟨1, by norm_num, by simpa using h, by norm_num⟩
-  have hW' := evalDerivationNeZero c' t ϑ maximalIdealValuation_2 hEvalDerivationEqZero hminImpl
+  have hW' := evalDerivationNeZero c' t ϑ maximalIdealValuation_2 argumentInProof_410 hminImpl
   let N₁ := 10 * (g + 1) ^ 2
   let ArithmeticSubmoduleMatrixCondition : K → Prop := fun y => ∃ b₁ b₂ : MvPolynomial (Option (γ ⊕ Fin s)) ℤ, Bounded N₁ b₁ ∧
     Bounded N₁ b₂ ∧ ev b₂ ≠ 0 ∧ ev b₂ * y = ev b₁
@@ -128,7 +128,7 @@ theorem coverInverse : MonotoneConditionCondition_2 := by
     intro y
     obtain ⟨b₁, b₂, h₁, h₂, h0, hy⟩ := (hF₀ y.1 y.2).2.2
     obtain ⟨D, P, hD, hP, hD0, polynomialInProof_117⟩ := DegreeDerivativeLtTotalDegreeLeOfTheory.mvPolynomialDistinct_2 inverse c' t ϑ maximalIdealValuation_2 hWDvdN
-        hEvalDerivationEqZero hminImpl h₁
+        argumentInProof_410 hminImpl h₁
         h₂ h0 hy
     exact ⟨D, P, JacobianCriterionHeights.BallEtaleSizedIteratesData.MvPolynomialBoundedDegreeCondition.boundedDegree (by omega) hD, hP, hD0, polynomialInProof_117⟩
   choose D P hD hP hD0 polynomialInProof_117 using hrep
@@ -223,7 +223,7 @@ theorem coverInverse : MonotoneConditionCondition_2 := by
           Subtype.val) H = 0 →
         aeval (ExplicitBounds.MvPolynomialPolynomialRootClsData.elimInProof_21 c'' T Θ v') H = 0 := by
     intro S _ c'' T Θ v' hc hu hΘ hvImpl H hH
-    exact cover K S γ (Fin s) Φ 𝓜.dl W 𝓜.el c' t ϑ Subtype.val c'' T Θ v' maximalIdealValuation_2 hminImpl hEvalDerivationEqZero hgen
+    exact cover K S γ (Fin s) Φ 𝓜.dl W 𝓜.el c' t ϑ Subtype.val c'' T Θ v' maximalIdealValuation_2 hminImpl argumentInProof_410 hgen
       (fun f hf => derivationEqZero c t hind c'' T hc hf) hu hΘ hvImpl H
           (RingHom.mem_ker.2 hH)
   let ρ : γ ⊕ ι → (γ ⊕ Fin s) ⊕ Option Φ :=
@@ -304,7 +304,7 @@ theorem coverInverse : MonotoneConditionCondition_2 := by
     · simp only [Finset.card_univ, Fintype.card_coe]
       exact Nat.mul_le_mul_right _ (by omega)
   refine ⟨Φ, inferInstance, 𝓜, Subtype.val, co, sym, ⟨argumentInProof_162, complete, bounded⟩, rfl,
-    ⟨isUnit_iff_ne_zero.2 hValueNeZero_26, hEvalDerivationEqZero, hgen⟩, rfl, ?_⟩
+    ⟨isUnit_iff_ne_zero.2 hValueNeZero_26, argumentInProof_410, hgen⟩, rfl, ?_⟩
   intro S _ c'' T Θ v' hc ⟨hu, hΘ, hvImpl⟩
   refine ⟨funext (hcoord S c'' T Θ v' hc hu hΘ hvImpl), fun f => ⟨?_, ?_⟩, fun h hh => ?_⟩
   · have h := spec S c'' T Θ v' hc hu hΘ hvImpl (X (Sum.inr (some (fderivIdentity_6 f))) * rename ρ (den f) - 1) (by

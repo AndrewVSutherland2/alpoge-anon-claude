@@ -31,12 +31,12 @@ theorem aevalIdentity {ι : Type} [Finite ι] {u : ι → (σ → ℂ) → (τ �
   obtain ⟨b, hb⟩ := (Set.finite_range c).bddAbove
   exact ⟨b, fun i => (hc i).le (hb ⟨i, rfl⟩)⟩
 
-theorem idealEqLog {L : Type} [Field L] [NumberField L] {w : L} {B : ℝ} {r : ℕ} (hr : Module.finrank ℚ L ≤ r) (i : IsIntegral ℤ w) (finsuppStrictBound : w ≠ 0) (B1Impl : 1 ≤ B)
+theorem idealEqLog {L : Type} [Field L] [NumberField L] {w : L} {B : ℝ} {r : ℕ} (hr : Module.finrank ℚ L ≤ r) (i : IsIntegral ℤ w) (argumentInProof_399 : w ≠ 0) (B1Impl : 1 ≤ B)
     (h : ∀ ι : L →+* ℂ, ‖ι w‖ ≤ B) : ∃ D : ℕ, 0 < D ∧ (∃ z, IsIntegral ℤ z ∧ (D : L) = w * z) ∧ ∀ ι : L →+* ℂ, D ≤ ‖ι w‖ * B ^ r := by
   obtain ⟨w, rfl⟩ : ∃ v : 𝓞 L, (v : L) = w := ⟨⟨w, i⟩, rfl⟩
   obtain ⟨z, hz⟩ := Ideal.mem_span_singleton.1 (Ideal.absNorm_mem (Ideal.span {w}))
   rw [Ideal.absNorm_span_singleton] at hz
-  refine ⟨(Algebra.norm ℤ w).natAbs, Int.natAbs_pos.2 (Algebra.norm_ne_zero_iff.2 fun e => finsuppStrictBound (by simp [e])),
+  refine ⟨(Algebra.norm ℤ w).natAbs, Int.natAbs_pos.2 (Algebra.norm_ne_zero_iff.2 fun e => argumentInProof_399 (by simp [e])),
     ⟨z, z.2, by simpa using congrArg (algebraMap (𝓞 L) L) hz⟩, fun ι => ?_⟩
   have := norm_norm_le_norm_mul_house_pow (w : L) ι
   rw [← Algebra.coe_norm_int, Int.norm_cast_rat, Int.norm_eq_abs] at this

@@ -63,7 +63,7 @@ def DerivationMatrixConsCondition : Prop := CharZeroNeZeroCondition fun k K _ _ 
   matrixCons_5 Z.f (fun i => sumMonomial_4 (D i) Z.f) ≠ 0
 def FinInfFilterConditionCondition : Prop := CharZeroNeZeroCondition fun _ _ _ _ _ _ _ _ Z => Z.finInf ≠ 1
 def FilterCondition : Prop := CharZeroNeZeroCondition fun _ _ _ _ _ _ _ _ Z => ∃ Z', Over Z Z'
-def GenusSubmoduleCondition : Prop := CharZeroNeZeroCondition fun k K _ _ _ e n _ Z => ∀ S, 2 ≤ e → e + 3 ≤ n → GenusBoxCondition e n S →
+def GenusSubmoduleCondition : Prop := CharZeroNeZeroCondition fun k K _ _ _ e n _ Z => ∀ S, 2 ≤ e → e + 3 ≤ n → IsAdmissibleSubset e n S →
   ∀ O : ValuationSubring K, IsDivisorial k e O → ∃ (z : Fin e → K) (D : Fin e → Derivation k K K),
     (∀ i, z i ∈ O) ∧ DetIdentityCondition z D ∧ subringMembership Z D ^ (expBound e n * (expBound e n + 1)) * Z.existsMatrixTrace S ^ (expBound e n + 1) ∈ O ∧
     ∀ a, subringMembership Z D ^ (expBound e n * (expBound e n + 1)) * Z.existsMatrixTrace S ^ (expBound e n + 1) * Z.x a ∈ O

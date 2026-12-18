@@ -93,8 +93,8 @@ theorem lamNon (h : NeZeroLogCondition) : AlgebraMapLamCondition := by
           have e := Real.log_le_log h2p (by linarith : (2    : ℝ) * Y₀ ≤ 2 * Y)
           rw [Real.log_mul (by norm_num) hPowEqPowPos.ne'] at e
           linarith [Real.log_two_lt_d9]
-        have hAlgebraMapNeZero : 0 ≤ Real.log (2 * Y₀) := Real.log_nonneg (by linarith)
-        calc (n : ℝ) * Real.log (2 * Y₀) ≤ T * (1 + T) :=    mul_le_mul hLogBound_39 hl hAlgebraMapNeZero (by linarith)
+        have argumentInProof_405 : 0 ≤ Real.log (2 * Y₀) := Real.log_nonneg (by linarith)
+        calc (n : ℝ) * Real.log (2 * Y₀) ≤ T * (1 + T) :=    mul_le_mul hLogBound_39 hl argumentInProof_405 (by linarith)
           _ ≤ 100 * T ^ 2 := by nlinarith
       have hValuationIdentity_5 : (hi * S) ^ cW ≤ Y₀ := by linarith [hD.powLeLam_5]
       have hq' : (Y₀ : ℝ) ^ n * (hi * S) ^ cW ≤ q :=

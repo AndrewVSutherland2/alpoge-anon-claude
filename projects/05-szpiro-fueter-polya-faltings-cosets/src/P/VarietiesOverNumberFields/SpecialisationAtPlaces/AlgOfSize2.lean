@@ -8,10 +8,10 @@ noncomputable section
 namespace Arithmetic.CompleteVarieties.LiftCondition_21
 open Arithmetic.CompleteVarieties Arithmetic.V.EffectiveForm
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((le_self_pow (by omega) (by omega)).trans (hG.2 b))
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b :=
   Function.monotone_iterate_of_id_le (mulLePow_3 hG) h b
 
@@ -29,7 +29,7 @@ private theorem rangeIdentity_23 {n : ℕ} {K : Type} [Field K] [CharZero K] {τ
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [Derivation.coeFn_coe, Derivation.smul_apply, smul_eq_mul, mul_comm]
 
-theorem algOfSize_29 {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {K : Type} [Field K]
+theorem algOfSize_29 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {K : Type} [Field K]
     [CharZero K] {n g : ℕ} {τ : Fin n → K} (hτ : AlgebraicIndependent ℚ τ) (hn : n ≤ g)
     {aevalEqPolynomial : Module.Basis (Fin n) K (Derivation ℚ K K)}
     (hderImpl : ∀ a b, aevalEqPolynomial b (τ a) = if a = b then 1 else 0)

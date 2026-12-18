@@ -10,18 +10,18 @@ namespace Arithmetic.V.EffectiveForm.SizeCalculus
 
 variable {G H K : ℕ → ℕ}
 
-private lemma addBound_598 (hG : ValuationCondition G) (b : ℕ) : 2 * (b + 1) ≤ G b := by
+private lemma addBound_598 (hG : IsGrowthFunction G) (b : ℕ) : 2 * (b + 1) ≤ G b := by
   have h1 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h2 := hG.2 b
   nlinarith
 
-private lemma powBoundInProof_6 (hG : ValuationCondition G) {m n : ℕ} (h : m ≤ n) (b : ℕ) : G^[m] b ≤ G^[n] b :=
+private lemma powBoundInProof_6 (hG : IsGrowthFunction G) {m n : ℕ} (h : m ≤ n) (b : ℕ) : G^[m] b ≤ G^[n] b :=
   Function.monotone_iterate_of_id_le (fun x => by have := addBound_598 hG x; simp only [id]; omega) h b
 
-private lemma bLePow (hG : ValuationCondition G) {n : ℕ} (hn : 1 ≤ n) (b : ℕ) : G b ≤ G^[n] b := by
+private lemma bLePow (hG : IsGrowthFunction G) {n : ℕ} (hn : 1 ≤ n) (b : ℕ) : G b ≤ G^[n] b := by
   simpa using powBoundInProof_6 hG hn b
 
-private lemma powBoundInProof_1194 (hG : ValuationCondition G) (k b : ℕ) : 2 ^ k ≤ G^[k] b + 1 := by
+private lemma powBoundInProof_1194 (hG : IsGrowthFunction G) (k b : ℕ) : 2 ^ k ≤ G^[k] b + 1 := by
   induction k with
   | zero => simp
   | succ k ih =>
@@ -29,21 +29,21 @@ private lemma powBoundInProof_1194 (hG : ValuationCondition G) (k b : ℕ) : 2 ^
     have := addBound_598 hG (G^[k] b)
     omega
 
-private lemma powLeMax_4 (hG : ValuationCondition G) {i : ℕ} (hi : i ≤ 9) (b : ℕ) : 99 ^ i ≤ G^[99] b := by
+private lemma powLeMax_4 (hG : IsGrowthFunction G) {i : ℕ} (hi : i ≤ 9) (b : ℕ) : 99 ^ i ≤ G^[99] b := by
   have h1 : 99 ^ i ≤ 99 ^ 9 := Nat.pow_le_pow_right (by norm_num) hi
   have h2 : (99 : ℕ) ^ 9 < 2 ^ 99 := by norm_num
   exact Nat.lt_succ_iff.mp ((h1.trans_lt h2).trans_le (powBoundInProof_1194 hG 99 b))
 
-private lemma valuationCondition_26 (hG : ValuationCondition G) {n : ℕ} (hn : 1 ≤ n) : ValuationCondition G^[n] :=
+private lemma valuationCondition_26 (hG : IsGrowthFunction G) {n : ℕ} (hn : 1 ≤ n) : IsGrowthFunction G^[n] :=
   ⟨hG.1.iterate n, fun b => (hG.2 b).trans (bLePow hG hn b)⟩
 
-private lemma powLeJump_4 (hG : ValuationCondition G) {i : ℕ} (hi : i ≤ 9) (b : ℕ) : G^[99 ^ i] b ≤ jump G b :=
+private lemma powLeJump_4 (hG : IsGrowthFunction G) {i : ℕ} (hi : i ≤ 9) (b : ℕ) : G^[99 ^ i] b ≤ jump G b :=
   powBoundInProof_6 hG (powLeMax_4 hG hi b) b
 
-private lemma xLeJump (hG : ValuationCondition G) (b : ℕ) : G b ≤ jump G b := by
+private lemma xLeJump (hG : IsGrowthFunction G) (b : ℕ) : G b ≤ jump G b := by
   simpa using powLeJump_4 hG (i := 0) (Nat.zero_le 9) b
 
-private lemma valuationConditionJump_2 (hG : ValuationCondition G) : ValuationCondition (jump G) :=
+private lemma valuationConditionJump_2 (hG : IsGrowthFunction G) : IsGrowthFunction (jump G) :=
   ⟨fun a _ hab => (powBoundInProof_6 hG (hG.1.iterate 99 hab) a).trans (hG.1.iterate _ hab),
     fun b => (hG.2 b).trans (xLeJump hG b)⟩
 
@@ -54,10 +54,10 @@ private lemma powBoundInProof_363 (hK : Monotone K) (h : ∀ b, H b ≤ K b) (n 
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
     exact (h _).trans (hK ih)
 
-private lemma jumpBound_7 (hK : ValuationCondition K) (h : ∀ b, H b ≤ K b) (b : ℕ) : jump H b ≤ jump K b :=
+private lemma jumpBound_7 (hK : IsGrowthFunction K) (h : ∀ b, H b ≤ K b) (b : ℕ) : jump H b ≤ jump K b :=
   (powBoundInProof_363 hK.1 h _ b).trans (powBoundInProof_6 hK (powBoundInProof_363 hK.1 h 99 b) b)
 
-private lemma liftInProof_6 (hG : ValuationCondition G) (i : ℕ) : Lift G^[99 ^ i] G^[99 ^ (i + 1)] :=
+private lemma liftInProof_6 (hG : IsGrowthFunction G) (i : ℕ) : Lift G^[99 ^ i] G^[99 ^ (i + 1)] :=
   ⟨valuationCondition_26 hG (Nat.one_le_pow _ _ (by norm_num)), fun b => by rw [← Function.iterate_mul, pow_succ]⟩
 
 theorem countDependent_2 : LiftConditionCondition_5 := by
@@ -68,14 +68,14 @@ theorem countDependent_2 : LiftConditionCondition_5 := by
   have hJ2 := valuationConditionJump_2 hJ1
   have hLiftIdentity_8 := liftInProof_6 hG
   have hLiftIdentity_14 := liftInProof_6 hJ2
-  have hJumpIdentity_22 : ∀ j ≤ 9, ∀ i, ClosedConditionDimCondition 1 G^[99 ^ j] (jump (jump G))^[99 ^ i] := fun j hj i =>
+  have hJumpIdentity_22 : ∀ j ≤ 9, ∀ i, JumpLift 1 G^[99 ^ j] (jump (jump G))^[99 ^ i] := fun j hj i =>
     ⟨valuationCondition_26 hG (Nat.one_le_pow _ _ (by norm_num)), fun b =>
       (jumpBound_7 hJ1 (powLeJump_4 hG hj) b).trans
         (bLePow hJ2 (Nat.one_le_pow _ _ (by norm_num)) b)⟩
   have zMod_118 : ∀ i ≤ 8, Lift (jump (jump G))^[99 ^ i] G' := fun i hi =>
     ⟨(hLiftIdentity_14 i).1, fun b => ((hLiftIdentity_14 i).2 b).trans
       ((powLeJump_4 hJ2 (by omega) b).trans (hTop b))⟩
-  have hPowIdentity_943 : ClosedConditionDimCondition 1 G^[99 ^ 1] G' :=
+  have hPowIdentity_943 : JumpLift 1 G^[99 ^ 1] G' :=
     ⟨valuationCondition_26 hG (by norm_num), fun b => (jumpBound_7 hJ1 (powLeJump_4 hG (by norm_num)) b).trans
       ((xLeJump hJ2 b).trans (hTop b))⟩
   have hDependent_17 := algOfSizeNatAbs _ _ (hLiftIdentity_8 0)

@@ -83,8 +83,8 @@ theorem depOneLt : DepConditionCondition_7 := by
   have ratFuncEqTop := liouvilleInProof K dep τ h hs
   have subInProof_11 := liouvilleInProof_4 K dep τ h hs
   have hq : (1 : ℝ) ≤ ((q : ℕ) : ℝ) := by exact_mod_cast q.2.one_lt.le
-  have differentiableOnEqExp : 0 ≤ Real.log ((q : ℕ) : ℝ) := Real.log_nonneg hq
-  have hValueNonneg_25 : 0 ≤ (m : ℝ) * Real.log ((q : ℕ) : ℝ) := mul_nonneg (Nat.cast_nonneg _) differentiableOnEqExp
+  have argumentInProof_397 : 0 ≤ Real.log ((q : ℕ) : ℝ) := Real.log_nonneg hq
+  have hValueNonneg_25 : 0 ≤ (m : ℝ) * Real.log ((q : ℕ) : ℝ) := mul_nonneg (Nat.cast_nonneg _) argumentInProof_397
   have hLe_97 : (m : ℝ) * Real.log ((q : ℕ) : ℝ) ≤ K.L := hg.hi.trans (by linarith [h.logDetEqMax.1])
   obtain ⟨a, hDst_5, hDst_2, hDst_4, hDst_3⟩ :=
     liouvilleInProof_12 K dep τ h hs N s t ((m : ℝ) * Real.log ((q : ℕ) : ℝ)) hst hg.lo
@@ -101,7 +101,7 @@ theorem depOneLt : DepConditionCondition_7 := by
   have limUnderAtTop := ((A.pl q).matrixEqDist y ((m : ℝ≥0) • R.y₀)).1
   rw [L2Filtration.eqOrNeFieldSimpEq, RadialMetricAction.matrixIdentity_2, NNReal.coe_natCast] at limUnderAtTop
   have hb : Real.log ((q : ℕ) : ℝ) * ((m : ℝ) * conePairing y.shiftByNegFirstMoment R.y₀.shiftByNegFirstMoment) ≤ Real.log ((q : ℕ) : ℝ) * (A.pl q).b y (R.mvPolynomialEqAeval q m) :=
-    mul_le_mul_of_nonneg_left limUnderAtTop differentiableOnEqExp
+    mul_le_mul_of_nonneg_left limUnderAtTop argumentInProof_397
   have hValuationIdentity_3 : 0 ≤ valuationLtOne K.S (aevalEqCoeff K dep τ) 0 := by unfold valuationLtOne; exact Real.sqrt_nonneg _
   have hValueNonneg_97 : 0 ≤ valuationLtOne K.S a 0 := by unfold valuationLtOne; exact Real.sqrt_nonneg _
   have hI : (m : ℝ) * Real.log ((q : ℕ) : ℝ) * (singleIdentityLeD K.S (fun x => (a x : ℝ)) (fun x => (aevalEqCoeff K dep τ x : ℝ)) -

@@ -188,7 +188,7 @@ theorem aevalEqAlgebraMap (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : I
         simp only [Fin.sum_univ_three]; linarith [htermImpl 0, htermImpl 1, htermImpl 2]
       have hMulEqBy_95 : (2 : ℝ) ≤ t * R := by
         have := mul_le_mul ht2Impl hR1 (by norm_num) (by positivity : (0 : ℝ) ≤ t); linarith
-      have differentiableOnEqExp : Real.log (2 * ((t : ℝ) * R + 3)) ≤ 2 * Real.log (2 * t * R) := by
+      have argumentInProof_397 : Real.log (2 * ((t : ℝ) * R + 3)) ≤ 2 * Real.log (2 * t * R) := by
         have h1 := Real.log_pow (2 * (t : ℝ) * R) 2
         push_cast at h1
         rw [← h1]
@@ -197,7 +197,7 @@ theorem aevalEqAlgebraMap (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : I
         linarith
       have hLogNonneg : 0 ≤ Real.log (2 * ((t : ℝ) * R + 3)) := Real.log_nonneg (by linarith)
       have hlinImpl : ((t : ℝ) * R + 3) * Real.log (2 * ((t : ℝ) * R + 3)) ≤ (4 * t * R) * (2 * Real.log (2 * t * R)) :=
-        mul_le_mul (by linarith) differentiableOnEqExp hLogNonneg (by positivity)
+        mul_le_mul (by linarith) argumentInProof_397 hLogNonneg (by positivity)
       have hRangeEqInfinitePlace : ∑ _v : Fin 3, (t : ℝ) * B = 3 * (t * B) := by simp only [Fin.sum_univ_three]; ring
       rw [hRangeEqInfinitePlace]
       have hA := mul_le_mul_of_nonneg_left hsum2 hAddNonneg_3

@@ -10,18 +10,18 @@ namespace ArithmeticProofFramework.FlatRealization.FlatRecTheory
 
 variable {A B ι κ : Type}
 
-structure ImpCongrRightData (e : mvPolynomialMatrix A) (ψ : A → ∀ l, e.X l) : Prop where
+structure ImpCongrRightData (e : PlanarTensorFamily A) (ψ : A → ∀ l, e.X l) : Prop where
   one : ∀ ω, e.T ω (ψ ω) = 1
   zero : ∀ ω x, x ≠ ψ ω → e.T ω x = 0
   wt : ∀ l x, e.wt l x = 0
 
-def push (e : mvPolynomialMatrix B) (φ : B → A) : mvPolynomialMatrix A := { e with T := Function.extend φ e.T 0 }
+def push (e : PlanarTensorFamily B) (φ : B → A) : PlanarTensorFamily A := { e with T := Function.extend φ e.T 0 }
 
-private theorem infinitePlaceIdentity_14 {e : mvPolynomialMatrix A} (h : ∀ l x, e.wt l x = 0) (x : ∀ l, e.X l) : e.supportLeUniv x = e.finsuppStrictBound := by
-  simp [mvPolynomialMatrix.supportLeUniv, h]
+private theorem infinitePlaceIdentity_14 {e : PlanarTensorFamily A} (h : ∀ l x, e.wt l x = 0) (x : ∀ l, e.X l) : e.totalWeight x = e.weightOffset := by
+  simp [PlanarTensorFamily.totalWeight, h]
 
 open Classical in
-private def insertUniv_2 (e : mvPolynomialMatrix B) (e' : mvPolynomialMatrix A) (ψ : B → ∀ l, e.X l) (ψ' : B → ∀ l, e'.X l) :
+private def insertUniv_2 (e : PlanarTensorFamily B) (e' : PlanarTensorFamily A) (ψ : B → ∀ l, e.X l) (ψ' : B → ∀ l, e'.X l) :
     ZModPlaceHpRecData ℚ e.X e'.X e.d e'.d where
   Z := (insert 0 (univ.image e.d ∪ univ.image e'.d) : Finset EuclideanPlane)
   place z := z
@@ -36,12 +36,12 @@ private def insertUniv_2 (e : mvPolynomialMatrix B) (e' : mvPolynomialMatrix A) 
     · rw [h l (Subtype.ext hl)]
     · rw [h' l (Subtype.ext hl)]
 
-theorem pushZXCondition {e : mvPolynomialMatrix B} {e' : mvPolynomialMatrix A} {φ : B → A} (hφ : Function.Injective φ) {ψ : B → ∀ l, e.X l}
+theorem pushZXCondition {e : PlanarTensorFamily B} {e' : PlanarTensorFamily A} {φ : B → A} (hφ : Function.Injective φ) {ψ : B → ∀ l, e.X l}
     (he : ImpCongrRightData e ψ) (ψ' : B → ∀ l, e'.X l) (hwt : ∀ l x, e'.wt l x = 0) (honeImpl : ∀ β, e'.T (φ β) (ψ' β) = 1)
     (hInrIdentity : ∀ α x' β₀, e'.T α x' ≠ 0 → (∀ l, e'.d l = 0 → x' l = ψ' β₀ l) → ∃ β, α = φ β ∧ x' = ψ' β)
     (hd : ∀ l, e.d l = 0 ∨ ∃ l', e'.d l' = e.d l)
     (hlab : ∀ l β β', (∀ l', e'.d l' = e.d l → ψ' β l' = ψ' β' l') → ψ β l = ψ β' l)
-    (hw : e.finsuppStrictBound ≤ e'.finsuppStrictBound) : (push e φ).ZXCondition e' := by
+    (hw : e.weightOffset ≤ e'.weightOffset) : (push e φ).ZXCondition e' := by
   classical
   refine Relation.ReflTransGen.single ⟨hd, insertUniv_2 e e' ψ ψ', fun α x => ?_, fun _ x x' _ _ => ?_⟩
   · have key : ∀ x', (∏ z, (insertUniv_2 e e' ψ ψ').A z x x') * e'.T α x' ≠ 0 → ∃ β, α = φ β ∧ x' = ψ' β := by
@@ -75,32 +75,32 @@ theorem pushZXCondition {e : mvPolynomialMatrix B} {e' : mvPolynomialMatrix A} {
   · rw [infinitePlaceIdentity_14 (e := push e φ) he.wt, infinitePlaceIdentity_14 hwt]
     exact hw
 
-theorem pushEqE (e : mvPolynomialMatrix A) : push e id = e := by
+theorem pushEqE (e : PlanarTensorFamily A) : push e id = e := by
   unfold push
   rw [Function.extend_id]
 
-theorem ImpCongrRightData.xIdentity_57 {e : mvPolynomialMatrix A} {ψ} (h : ImpCongrRightData e ψ) {ω x} (hx : e.T ω x ≠ 0) : x = ψ ω :=
+theorem ImpCongrRightData.xIdentity_57 {e : PlanarTensorFamily A} {ψ} (h : ImpCongrRightData e ψ) {ω x} (hx : e.T ω x ≠ 0) : x = ψ ω :=
   by_contra fun H => hx (h.zero ω x H)
 
-theorem zXCondition_3 {e e' : mvPolynomialMatrix A} {ψ ψ'} (he : ImpCongrRightData e ψ) (heImpl : ImpCongrRightData e' ψ')
+theorem zXCondition_3 {e e' : PlanarTensorFamily A} {ψ ψ'} (he : ImpCongrRightData e ψ) (heImpl : ImpCongrRightData e' ψ')
     (hd : ∀ l, e.d l = 0 ∨ ∃ l', e'.d l' = e.d l)
     (hlab : ∀ l β β', (∀ l', e'.d l' = e.d l → ψ' β l' = ψ' β' l') → ψ β l = ψ β' l)
-    (hw : e.finsuppStrictBound ≤ e'.finsuppStrictBound) : e.ZXCondition e' := by
+    (hw : e.weightOffset ≤ e'.weightOffset) : e.ZXCondition e' := by
   have := pushZXCondition Function.injective_id he ψ' heImpl.wt heImpl.one
     (fun α _ _ h _ => ⟨α, rfl, heImpl.xIdentity_57 h⟩) hd hlab hw
   rwa [pushEqE] at this
 
 namespace ImpCongrRightData
-variable {e : mvPolynomialMatrix A} {ψ : A → ∀ l, e.X l} {e' : mvPolynomialMatrix B} {ψ' : B → ∀ l, e'.X l}
+variable {e : PlanarTensorFamily A} {ψ : A → ∀ l, e.X l} {e' : PlanarTensorFamily B} {ψ' : B → ∀ l, e'.X l}
 
-theorem subInProof_9 (A : Type) [Fintype A] : ImpCongrRightData (mvPolynomialMatrix.subInProof_9 A) fun ω _ => ω where
+theorem subInProof_9 (A : Type) [Fintype A] : ImpCongrRightData (PlanarTensorFamily.subInProof_9 A) fun ω _ => ω where
   one _ := by classical exact ite_eq_left rfl
   zero _ _ h := by classical exact ite_eq_right fun H => h (funext fun _ => H)
   wt _ _ := rfl
 
 theorem up (h : ImpCongrRightData e ψ) (c : ℝ) : ImpCongrRightData (e.up c) ψ := ⟨h.one, h.zero, h.wt⟩
-theorem matrixGeneralLinearGroup (h : ImpCongrRightData e ψ) : ImpCongrRightData e.matrixGeneralLinearGroup ψ := ⟨h.one, h.zero, h.wt⟩
-theorem evalIff (h : ImpCongrRightData e ψ) (t : ℝ) : ImpCongrRightData (e.evalIff t) ψ :=
+theorem matrixGeneralLinearGroup (h : ImpCongrRightData e ψ) : ImpCongrRightData e.reflectLabels ψ := ⟨h.one, h.zero, h.wt⟩
+theorem evalIff (h : ImpCongrRightData e ψ) (t : ℝ) : ImpCongrRightData (e.rescale t) ψ :=
   ⟨h.one, h.zero, fun l x => (congrArg (t * ·) (h.wt l x)).trans (mul_zero t)⟩
 theorem comap (h : ImpCongrRightData e ψ) (f : B → A) : ImpCongrRightData (e.comap f) fun β => ψ (f β) :=
   ⟨fun _ => h.one _, fun _ => h.zero _, h.wt⟩
@@ -118,8 +118,8 @@ theorem mul (h : ImpCongrRightData e ψ) (h' : ImpCongrRightData e' ψ') :
     rintro (l | l) x
     exacts [h.wt l x, h'.wt l x]
 
-theorem pi {P : Type} [Fintype P] {A : P → Type} {e : ∀ p, mvPolynomialMatrix (A p)} {ψ : ∀ p, A p → ∀ l, (e p).X l}
-    (h : ∀ p, ImpCongrRightData (e p) (ψ p)) : ImpCongrRightData (mvPolynomialMatrix.pi e) fun ω l => ψ l.1 (ω l.1) l.2 where
+theorem pi {P : Type} [Fintype P] {A : P → Type} {e : ∀ p, PlanarTensorFamily (A p)} {ψ : ∀ p, A p → ∀ l, (e p).X l}
+    (h : ∀ p, ImpCongrRightData (e p) (ψ p)) : ImpCongrRightData (PlanarTensorFamily.pi e) fun ω l => ψ l.1 (ω l.1) l.2 where
   one ω := prod_eq_one fun p _ => (h p).one _
   zero ω x hx := by
     obtain ⟨l, hl⟩ := Function.ne_iff.1 hx
@@ -128,36 +128,36 @@ theorem pi {P : Type} [Fintype P] {A : P → Type} {e : ∀ p, mvPolynomialMatri
 
 end ImpCongrRightData
 
-private theorem pushIdentity_8 (a : ι → mvPolynomialMatrix B) [Fintype ι] {φ : B → A} (hφ : Function.Injective φ) (i : ι) (β : B) :
-    (mvPolynomialMatrix.detEqFromCols fun i => push (a i) φ).T (i, φ β) = (mvPolynomialMatrix.detEqFromCols a).T (i, β) := by
+private theorem pushIdentity_8 (a : ι → PlanarTensorFamily B) [Fintype ι] {φ : B → A} (hφ : Function.Injective φ) (i : ι) (β : B) :
+    (PlanarTensorFamily.glue fun i => push (a i) φ).T (i, φ β) = (PlanarTensorFamily.glue a).T (i, β) := by
   funext z
-  simp only [mvPolynomialMatrix.detEqFromCols, push, hφ.extend_apply]
+  simp only [PlanarTensorFamily.glue, push, hφ.extend_apply]
 
-private theorem pushEqZero_3 (a : ι → mvPolynomialMatrix B) [Fintype ι] {φ : B → A} (i : ι) {α : A} (hα : α ∉ Set.range φ) :
-    (mvPolynomialMatrix.detEqFromCols fun i => push (a i) φ).T (i, α) = 0 := by
+private theorem pushEqZero_3 (a : ι → PlanarTensorFamily B) [Fintype ι] {φ : B → A} (i : ι) {α : A} (hα : α ∉ Set.range φ) :
+    (PlanarTensorFamily.glue fun i => push (a i) φ).T (i, α) = 0 := by
   funext z
-  simp only [mvPolynomialMatrix.detEqFromCols, push, Function.extend_apply' _ _ _ hα, kroneckerMapTraceEnd.recInProof, Pi.zero_apply, ite_self, sum_const_zero]
+  simp only [PlanarTensorFamily.glue, push, Function.extend_apply' _ _ _ hα, WeightedLabelledTensor.recInProof, Pi.zero_apply, ite_self, sum_const_zero]
 
 theorem adjoinIdentityEqExp_3 [Fintype A] [Fintype B] [Fintype ι] [Fintype κ] (F : Flat) {φ : B → A}
-    (hφ : Function.Injective φ) (s G : ℝ) (b : κ → mvPolynomialMatrix B) (a : ι → mvPolynomialMatrix B) (m : Matrix κ ι ℚ) :
+    (hφ : Function.Injective φ) (s G : ℝ) (b : κ → PlanarTensorFamily B) (a : ι → PlanarTensorFamily B) (m : Matrix κ ι ℚ) :
     (adjoinIdentity s b a m).ex F G = Real.exp (s * (Real.log (Fintype.card A) - Real.log (Fintype.card B)) / G) *
       (adjoinIdentity s (fun k => push (b k) φ) (fun i => push (a i) φ) m).ex F G := by
   classical
   have hT : (adjoinIdentity s (fun k => push (b k) φ) (fun i => push (a i) φ) m).T = (adjoinIdentity s b a m).T := by
     funext z
-    simp only [adjoinIdentity, kroneckerMapTraceEnd.up, integralIdentityIdentity_2, Fintype.sum_prod_type, ite_mul, zero_mul, sum_ite_eq, mem_univ, ite_true]
+    simp only [adjoinIdentity, WeightedLabelledTensor.up, kernelPairing, Fintype.sum_prod_type, ite_mul, zero_mul, sum_ite_eq, mem_univ, ite_true]
     refine sum_congr rfl fun k _ => (Fintype.sum_of_injective φ hφ _ _ (fun α hα => ?_) fun β => ?_).symm
     · refine sum_eq_zero fun i _ => mul_eq_zero_of_left (mul_eq_zero_of_right _ ?_) _
       exact congrFun (pushEqZero_3 b k hα) _
     · simp only [pushIdentity_8 _ hφ]
       rfl
   have h : (adjoinIdentity s (fun k => push (b k) φ) (fun i => push (a i) φ) m) =
-      ((adjoinIdentity s b a m).evalIffShift (adjoinIdentity s (fun k => push (b k) φ) (fun i => push (a i) φ) m).T).up
+      ((adjoinIdentity s b a m).withTensor (adjoinIdentity s (fun k => push (b k) φ) (fun i => push (a i) φ) m).T).up
         (-(s * (Real.log (Fintype.card A) - Real.log (Fintype.card B)))) := by
-    simp only [adjoinIdentity, kroneckerMapTraceEnd.up, kroneckerMapTraceEnd.evalIffShift, integralIdentityIdentity_2, mvPolynomialMatrix.detEqFromCols, push]
+    simp only [adjoinIdentity, WeightedLabelledTensor.up, WeightedLabelledTensor.withTensor, kernelPairing, PlanarTensorFamily.glue, push]
     congr 1
     ring
-  rw [h, hT, kroneckerMapTraceEnd.expIdentity_8, ← mul_assoc, ← Real.exp_add, neg_div, add_neg_cancel, Real.exp_zero, one_mul]
+  rw [h, hT, WeightedLabelledTensor.expIdentity_8, ← mul_assoc, ← Real.exp_add, neg_div, add_neg_cancel, Real.exp_zero, one_mul]
   rfl
 
 end ArithmeticProofFramework.FlatRealization.FlatRecTheory

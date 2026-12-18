@@ -58,7 +58,7 @@ theorem completionIdentity : OrderIntermediateFieldCondition := by
   obtain ⟨e⟩ : Nonempty (κ ≃ Fin (Fintype.card κ)) := ⟨Fintype.equivFin κ⟩
   obtain ⟨r, X, L, _, _, _, T, ξ, ev, N, zMod_10, hCompletionIdentityElim, IsAlgClosedIntegralCondition, M⟩ := subringLeModel _ (k + 7) (s ∘ e.symm) R hR
   have h₀ := hR.mono hCompletionIdentityElim
-  have b : 2 ^ X ≤ E 1 X := integralBoundEqMin h₀ (Le.pow (j := 97) .ackBound (.subInProof_2 le_rfl))
+  have b : 2 ^ X ≤ E 1 X := integralBoundEqMin h₀ (Le.pow (j := 97) .of_le_65536 (.subInProof_2 le_rfl))
   have l := hCompletionIdentityElim.trans (rBound 1 X)
   have SubPairwiseCondition : E 1 (E 1 (E 1 (E 1 (E 1 X)))) = E 4 (E 1 X) := by simp only [addIdentity_3]
   obtain ⟨G, pt, q, g⟩ := existsMatrixMembershipMvPolynomial (s := s) (ξ := fun i => ξ (e i)) (ev := ev) (h₀.E 1) M.basis M.pos (M.le.trans b) (zMod_10.trans (c.trans l))

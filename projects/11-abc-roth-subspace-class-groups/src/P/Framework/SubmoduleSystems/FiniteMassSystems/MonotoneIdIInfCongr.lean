@@ -140,7 +140,7 @@ theorem smul (hx : StepIciData U x z) {t : I → ℝ≥0} {τ : ℝ≥0} (ht : T
   have fixed : StepIciData U (fun i => τ • x i) (τ • z) := by
     simpa only [maxMinEq τ (mulGt_9 τ)] using hx.comp (mulGt_9 τ) (by fun_prop)
   refine fixed.evalBoundInProof_4 ?_
-  simpa only [RadialMetricAction.dist_smul_smul_eq_abs_sub, sub_self, abs_zero, zero_mul, radius] using
+  simpa only [RadialMetricAction.dist_smul_smul_eq_abs_sub_mul, sub_self, abs_zero, zero_mul, radius] using
     ((NNReal.tendsto_coe.2 ht).const_sub (τ : ℝ)).abs.mul hx.tendstoGtLam
 
 theorem natAbsInProof (hx : StepIciData U x z) {c : I → ℝ} {γ : ℝ} (hc : Tendsto c 𝒰 (𝓝 γ)) :

@@ -23,7 +23,7 @@ instance instNumberFieldNormalClosure (K : Subfields) :
     NumberField (normalClosure ℚ K.1 (AlgebraicClosure ℚ)) := {}
 
 theorem indexEqMultisetEquiv (K : Subfields) (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    index K τ = multisetEquiv K.1 (τ.restrictNormal (normalClosure ℚ K.1 (AlgebraicClosure ℚ))) := by
+    index K τ = embeddingPermutationIndex K.1 (τ.restrictNormal (normalClosure ℚ K.1 (AlgebraicClosure ℚ))) := by
   classical
   set L := normalClosure ℚ K.1 (AlgebraicClosure ℚ)
   let e := normalClosure.algHomEquiv ℚ K.1 (AlgebraicClosure ℚ)
@@ -34,7 +34,7 @@ theorem indexEqMultisetEquiv (K : Subfields) (τ : AlgebraicClosure ℚ ≃ₐ[�
     rw [← IntermediateField.algebraMap_apply, AlgEquiv.restrictNormal_commutes,
       IntermediateField.algebraMap_apply]
     rfl
-  unfold index multisetEquiv
+  unfold index embeddingPermutationIndex
   rw [permInProof_11]
   congr 2
   convert permCongrEqCycleType e (AlgEquiv.arrowCongr AlgEquiv.refl (τ.restrictNormal L))

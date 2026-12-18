@@ -214,7 +214,7 @@ theorem mvPowerSeriesEqZero_6 {E : Type} [Field E] {m p q : ℕ}
     fun _ _ => rfl
   have aevalInProof_80 : ∀ n j, φ j - y n j ∈ K (n + 1) := fun n j =>
     subMembership_50 fun d hd => by rw [hcoeff, matrixCondition_91 j d n (by omega)]
-  have hConstantCoeffEqZero : ∀ j, MvPowerSeries.constantCoeff (φ j) = z (.inr j) := fun j => by
+  have argumentInProof_407 : ∀ j, MvPowerSeries.constantCoeff (φ j) = z (.inr j) := fun j => by
     rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, hcoeff]
     simp [hy0, c, MvPowerSeries.algebraMap_apply]
   have mvPolynomialInProof_1026 : ∀ i, F φ i = 0 := fun i => fEqZero_34 fun k => by
@@ -225,9 +225,9 @@ theorem mvPowerSeriesEqZero_6 {E : Type} [Field E] {m p q : ℕ}
       · exact aevalInProof_80 k j)
     have := add_mem this ((hinv k).2 i)
     rwa [sub_add_cancel] at this
-  refine ⟨φ, ⟨hConstantCoeffEqZero, mvPolynomialInProof_1026⟩, fun w ⟨hw0, withZeroInProof⟩ => ?_⟩
+  refine ⟨φ, ⟨argumentInProof_407, mvPolynomialInProof_1026⟩, fun w ⟨hw0, withZeroInProof⟩ => ?_⟩
   have hwc : ∀ j, w j - c (.inr j) ∈ K 1 := fun j => hconst _ _ (hw0 j)
-  have hφc : ∀ j, φ j - c (.inr j) ∈ K 1 := fun j => hconst _ _ (hConstantCoeffEqZero j)
+  have hφc : ∀ j, φ j - c (.inr j) ∈ K 1 := fun j => hconst _ _ (argumentInProof_407 j)
   have horder : ∀ n j, (w - φ) j ∈ K (n + 1) := by
     intro n
     induction n with

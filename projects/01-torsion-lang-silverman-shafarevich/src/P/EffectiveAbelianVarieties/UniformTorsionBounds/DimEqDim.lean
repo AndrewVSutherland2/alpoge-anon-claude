@@ -13,8 +13,8 @@ theorem dimEqDim (torsionPoints_4 : EvalDetLogCondition) : ElimInrFrameCondition
   obtain ⟨_, _, X, π, b⟩ := existsNumberField (g := GaloisIsCommMonObjOfIsProperOfTheory.dim (avImpl A)) (comapIffValuation (avImpl A)) hε rfl
   obtain ⟨W, φ, n, -, -, z, natDegreeEqQ, -⟩ := matrixIdentity_63 (n := Fin (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim (avImpl A))) b (Fintype.equivOfCardEq (by simp))
   obtain ⟨k, f, d, m, fx⟩ := TransposeMulSingleOneDotProductTheory.field (A := comapIffValuation (avImpl A)) (g := GaloisIsCommMonObjOfIsProperOfTheory.dim (avImpl A)) hε rfl
-  refine ⟨k, f, d.trans (Nat.mul_le_mul_right _ (integralBoundEqMin factorialBoundIdentity (Le.mul (Le.primrecGtFactorial (Le.pow Le.ackBound (Le.mul Le.ackBound (Le.subInProof_2 l))))
-    Le.ackBound))), m, fun k' le r hr => ?_⟩
+  refine ⟨k, f, d.trans (Nat.mul_le_mul_right _ (integralBoundEqMin factorialBoundIdentity (Le.mul (Le.factorial (Le.pow Le.of_le_65536 (Le.mul Le.of_le_65536 (Le.subInProof_2 l))))
+    Le.of_le_65536))), m, fun k' le r hr => ?_⟩
   have x := F.parameterExp
   refine TransposeMulSingleOneDotProductTheory.sMemEval (A := comapIffValuation (avImpl A)) (e := e) (P := F.period) (v := F.exp) (t := F.torsion) torsionPoints_4 z (Φ.L.compHom r)
     ⟨by have := F.periodComplex.1; rw [← hj] at this; exact this, F.periodComplex.2.1,

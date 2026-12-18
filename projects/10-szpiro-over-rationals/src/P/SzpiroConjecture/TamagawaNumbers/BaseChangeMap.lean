@@ -58,11 +58,11 @@ private lemma baseChangeIdentity_7 {W : WeierstrassCurve ℤ} (h₁ : (p : ℤ) 
   obtain ⟨c₂, hc₂⟩ := h₂
   obtain ⟨c₃, hc₃⟩ := h₃
   obtain ⟨c₄, hc₄⟩ := h₄
-  obtain ⟨c₆, hValueNeZero_19⟩ := h₆
+  obtain ⟨c₆, argumentInProof_432⟩ := h₆
   have hp : (p : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   refine ⟨⟨c₁, c₂, c₃, c₄, c₆⟩, ⟨Units.mk0 (p : ℚ) hp, 0, 0, 0⟩, ?_, ?_⟩
-  · ext <;> simp [variableChange_def, baseChange, hc₁, hc₂, hc₃, hc₄, hValueNeZero_19] <;> field_simp
-  · simp only [WeierstrassCurve.Δ, b₂, b₄, b₆, b₈, hc₁, hc₂, hc₃, hc₄, hValueNeZero_19]
+  · ext <;> simp [variableChange_def, baseChange, hc₁, hc₂, hc₃, hc₄, argumentInProof_432] <;> field_simp
+  · simp only [WeierstrassCurve.Δ, b₂, b₄, b₆, b₈, hc₁, hc₂, hc₃, hc₄, argumentInProof_432]
     ring
 
 private lemma notIsGloballyMinimal {W : WeierstrassCurve ℤ} (hΔ : W.Δ ≠ 0)

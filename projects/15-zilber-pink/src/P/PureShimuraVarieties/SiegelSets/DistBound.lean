@@ -60,7 +60,7 @@ theorem uniformPoints_8 (cn : AutomorphicForms.BasisAevalIdentityCondition) (mat
     exact ⟨((pi_norm_le_iff_of_nonneg (by positivity)).2 fun j => (Real.norm_of_nonneg (t0 j)).trans_le (v j)).trans (by gcongr),
       (hU _ (one_le_mul_of_one_le_of_one_le Vleft (le_add_of_nonneg_right (norm_nonneg _))) t (fun j => ⟨t0 j, v j⟩) x hx y q).trans
         ((mul_assoc _ _ _).ge.trans (by gcongr))⟩
-  have G := fun γ (g : ArithmeticActionCondition_2 D.L D.y₀ γ) x hx t t0 y q => (H x hx t t0 y q).2.2 _ (idealIdentity_28 g) fun j => powIdentity_103 γ⁻¹ (a.ind.ne_zero j)
+  have G := fun γ (g : IsAut D.L D.y₀ γ) x hx t t0 y q => (H x hx t t0 y q).2.2 _ (idealIdentity_28 g) fun j => powIdentity_103 γ⁻¹ (a.ind.ne_zero j)
   refine ⟨fun x hx z z1Impl => ?_, fun x hx t t0 y q => ⟨(H x hx t t0 y q).1, ?_⟩, fun y _ γ g ⟨t, t0, x, hx, q⟩ => ?_,
     ⟨α, ⟨iso, sq sα.al⟩, fun y ⟨t, t0, x, hx, q⟩ => (H x hx t t0 y q).2.1⟩, fun ν s => ?_⟩
   · have E := asIdealIdentity_2 (ValInvImpTheory.factorialBound B) (S := fun u => ∀ x ∈ a.K, ∀ z : Fin a.m → ℂ, (∀ j, -1 ≤ u * (z j).im) → ∃ y, D.subringInProof_7 (a.subringExt z) x y)

@@ -45,9 +45,9 @@ private lemma sumLeAdd_11 {k L hβ hγ r : ℕ} (β γ : Fin k → K)
     have h := Finset.card_le_univ G
     rw [Fintype.card_fin] at h
     exact_mod_cast h
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
   have hLogCard : (G.card : ℝ) * Real.log 2 ≤ G.card * 1 :=
-    mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)
+    mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)
   have hnn : (0 : ℝ) ≤ hγ + L * hβ + 1 := by positivity
   have hsplit : (G.card : ℝ) * ((hγ : ℝ) + L * hβ + 1) =
       G.card * ((hγ : ℝ) + L * hβ) + G.card * 1 := by ring

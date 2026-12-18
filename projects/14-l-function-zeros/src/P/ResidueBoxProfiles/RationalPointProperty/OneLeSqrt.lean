@@ -55,12 +55,12 @@ theorem logBound_620 {mvPolynomialIdeal_2 S₁ δ : ℝ} (hr : ElimBoundHRData m
   · have hLogLeAdd_3 : Real.log A ≤ A := by
       have := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < A)
       linarith
-    have differentiableOnEqExp : Real.log (A ^ 2) ≤ 2 * A := by
+    have argumentInProof_397 : Real.log (A ^ 2) ≤ 2 * A := by
       rw [Real.log_pow]; push_cast; linarith
     have hLogNonneg : 0 ≤ Real.log (A ^ 2) := Real.log_nonneg (by nlinarith)
     have e1 : P * E ≤ P * max E 0 := mul_le_mul_of_nonneg_left (le_max_left _ _) hP
     have e2 : P * (S₂ ^ 6 * Real.log (A ^ 2)) ≤ (P * S₂ ^ 6) * (2 * A) := by
-      rw [← mul_assoc]; exact mul_le_mul_of_nonneg_left differentiableOnEqExp errInProof_14
+      rw [← mul_assoc]; exact mul_le_mul_of_nonneg_left argumentInProof_397 errInProof_14
     have e3Impl : 10 ^ 10 * (P * max E 0) ≤ A := by rw [hA]; nlinarith
     have e4 : 2 * 10 ^ 10 * (P * S₂ ^ 6) ≤ A := by rw [hA]; nlinarith
     have e5 : 10 ^ 10 * (P * max E 0) ≤ A ^ 2 := by nlinarith
@@ -127,7 +127,7 @@ theorem coeffConditionSetoid {w : ZeroFreeHalfPlane.PairMemDomUpperData} {β : �
     rw [hX] at hm hf ⊢
     exact pEqZero_19 _ hm hf
   intro X hX
-  have hAlgebraMapNeZero : (setoidInProof (β := β) v q' (valuationSubringInProof_9 (β := β) y)).Y X = 0 := by
+  have argumentInProof_405 : (setoidInProof (β := β) v q' (valuationSubringInProof_9 (β := β) y)).Y X = 0 := by
     have hXc : X = fun _ => default := funext fun _ => Subsingleton.elim _ _
     have hm := (setoidInProof (β := β) v q' (valuationSubringInProof_9 (β := β) y)).mean X hX
     have hf := (setoidInProof (β := β) v q' (valuationSubringInProof_9 (β := β) y)).fix X hX
@@ -135,7 +135,7 @@ theorem coeffConditionSetoid {w : ZeroFreeHalfPlane.PairMemDomUpperData} {β : �
     exact pEqZero_19 _ hm hf
   obtain ⟨u, hu, hd⟩ := hy' X₀ hValuationIdentity_3
   refine ⟨u, hu.range, ?_⟩
-  rw [hAlgebraMapNeZero, ← hy0]
+  rw [argumentInProof_405, ← hy0]
   exact hd
 
 theorem coeffConditionSetoid_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ]

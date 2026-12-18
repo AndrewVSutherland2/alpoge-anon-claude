@@ -86,7 +86,7 @@ theorem submoduleInProof_436 (h : submoduleInProof_23 L g a) (p : MvPolynomialIs
   rw [powIdentity_30 i (mul_eq_one_comm.1 i), mul_smul_comm, smul_mul_assoc, mul_sub, sub_mul, mul_one, i]⟩
 theorem subEqCard_2 {k : ℕ} (z : 0 < k) (h : submoduleInProof_23 L (g ^ k) a) : submoduleInProof_23 L g a :=
   h.elim fun m h => ⟨k * m, Nat.mul_pos z h.1, by simpa only [← pow_mul, mul_assoc] using h.2⟩
-theorem finrankBoundIdentity {L₁ : LieLattice m} {J} (p : J ∈ pts L₁) {φ : PrimrecConstCondition n m ℚ_[l]} {ψ : PrimrecConstCondition m n ℚ_[l]} (i : ψ * φ = 1) {g₁ : FlipCondition m ℚ_[l]} (q : MvPolynomialIsHomogeneousCondition L₁ g₁) (e : g * φ = φ * g₁)
+theorem finrankBoundIdentity {L₁ : LieLattice m} {J} (p : J ∈ periodPoints L₁) {φ : PrimrecConstCondition n m ℚ_[l]} {ψ : PrimrecConstCondition m n ℚ_[l]} (i : ψ * φ = 1) {g₁ : FlipCondition m ℚ_[l]} (q : MvPolynomialIsHomogeneousCondition L₁ g₁) (e : g * φ = φ * g₁)
     (h : submoduleInProof_23 L g a) : ∃ a₁, submoduleInProof_23 L₁ g₁ a₁ ∧ ad L ℚ_[l] a * φ = φ * ad L₁ ℚ_[l] a₁ := by
   obtain ⟨k, z, h⟩ := h
   have e1 : ∀ (t : ℚ_[l]) j, t • (g ^ j - 1) * φ = φ * t • (g₁ ^ j - 1) := fun t j => by

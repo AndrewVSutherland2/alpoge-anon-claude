@@ -139,7 +139,7 @@ theorem rationalPointValuationSubring {S S₁ δ : ℝ} (hr : ElimBoundHRData S 
   have hS0 : (0 : ℝ) < S := by linarith
   have hMulNonnegIdentity : (0 : ℝ) < S₁ := by linarith
   have hValueNonneg : 0 ≤ δ := le_trans (by positivity) hr.hLe_9
-  have differentiableOnEqExp : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
   have hR0Impl : 0 ≤ R := (hu 0).range.sizeLePow (subEqOne w.A)
   set n : ℝ := (stepCount β r : ℝ) + 1 with hn
   have hn1 : 1 ≤ n := by rw [hn]; linarith [(Nat.cast_nonneg (stepCount β r) : (0 : ℝ) ≤ stepCount β r)]
@@ -181,7 +181,7 @@ theorem rationalPointValuationSubring {S S₁ δ : ℝ} (hr : ElimBoundHRData S 
   refine ⟨g • v, (IsRat.g w.bGt hvImpl g).mono ?_ ?_, ?_⟩
   · nlinarith
   · rw [hCardEqCardLeUniv_3, Finset.sum_mul]
-    have := mul_le_mul_of_nonneg_left hFinrankIdentity (mul_nonneg (by linarith : (0 : ℝ) ≤ n) differentiableOnEqExp)
+    have := mul_le_mul_of_nonneg_left hFinrankIdentity (mul_nonneg (by linarith : (0 : ℝ) ≤ n) argumentInProof_397)
     nlinarith
   · rw [valuationSubringInProof_87 y hBoxGtQ X hX g hg, distIdentity_184]
     have hN : Real.sqrt ((stepCount β r + 1 : ℕ) : ℝ) = Real.sqrt n := by rw [hn]; push_cast; ring_nf
@@ -193,9 +193,9 @@ theorem rationalPointValuationSubring {S S₁ δ : ℝ} (hr : ElimBoundHRData S 
       _ = Real.sqrt n * o + δ := by ring
 
 theorem submoduleValuationSubring_3 {q : ℕ} [NeZero q] (y : FamImpl w (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q)) :
-    submoduleInProof_46 (valuationSubringInProof_9 (β := β) y) ≤ Real.sqrt ((stepCount β r : ℝ) + 1) * submoduleInProof_46 y := by
-  have hy0 : 0 ≤ submoduleInProof_46 y := by
-    unfold submoduleInProof_46
+    uniformRadius (valuationSubringInProof_9 (β := β) y) ≤ Real.sqrt ((stepCount β r : ℝ) + 1) * uniformRadius y := by
+  have hy0 : 0 ≤ uniformRadius y := by
+    unfold uniformRadius
     split_ifs
     · exact dist_nonneg
     · exact le_rfl
@@ -217,30 +217,30 @@ theorem submoduleValuationSubring_3 {q : ℕ} [NeZero q] (y : FamImpl w (BoxShea
     rw [submoduleIdentity_5 _ hBoxGtQ hInrMvPolynomial]
     change radius (boxSum Finset.univ fun l => interpWeight β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) ≤ _
     have htermImpl : ∀ l : Fin (stepCount β r + 1),
-        dist (interpWeight β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) 0 ^ 2 ≤ submoduleInProof_46 y ^ 2 := by
+        dist (interpWeight β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) 0 ^ 2 ≤ uniformRadius y ^ 2 := by
       intro l
       have e1 : dist (interpWeight β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) 0 =
-          (interpWeight β r l : ℝ) * submoduleInProof_46 y := by
+          (interpWeight β r l : ℝ) * uniformRadius y := by
         rw [submoduleIdentity_5 y _ (hU.1 l), ← RadialMetricAction.valuationIdentity_3]
         rfl
       rw [e1]
       have h1 : (interpWeight β r l : ℝ) ≤ 1 := by exact_mod_cast oneBound_71 l
-      have h2 : (interpWeight β r l : ℝ) * submoduleInProof_46 y ≤ submoduleInProof_46 y := mul_le_of_le_one_left hy0 h1
+      have h2 : (interpWeight β r l : ℝ) * uniformRadius y ≤ uniformRadius y := mul_le_of_le_one_left hy0 h1
       exact pow_le_pow_left₀ (mul_nonneg (interpWeight β r l).2 hy0) h2 2
     have hsum : ∑ l : Fin (stepCount β r + 1),
         dist (interpWeight β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) 0 ^ 2 ≤
-        ((stepCount β r : ℝ) + 1) * submoduleInProof_46 y ^ 2 := by
-      calc _ ≤ ∑ _l : Fin (stepCount β r + 1), submoduleInProof_46 y ^ 2 := Finset.sum_le_sum fun l _ => htermImpl l
-        _ = ((stepCount β r : ℝ) + 1) * submoduleInProof_46 y ^ 2 := by
+        ((stepCount β r : ℝ) + 1) * uniformRadius y ^ 2 := by
+      calc _ ≤ ∑ _l : Fin (stepCount β r + 1), uniformRadius y ^ 2 := Finset.sum_le_sum fun l _ => htermImpl l
+        _ = ((stepCount β r : ℝ) + 1) * uniformRadius y ^ 2 := by
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; push_cast; ring
     have hn0Impl : (0 : ℝ) ≤ (stepCount β r : ℝ) + 1 := by positivity
     calc radius (boxSum Finset.univ fun l => interpWeight β r l • y.Y fun ω => boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l)
         ≤ |dist (boxSum Finset.univ fun l => interpWeight β r l • y.Y fun ω =>
             boxInProof_16 (Φ := Φ) (β := β) (r := r) q (hBoxGtQ ω) l) 0| := le_abs_self _
-      _ ≤ Real.sqrt (((stepCount β r : ℝ) + 1) * submoduleInProof_46 y ^ 2) := Real.abs_le_sqrt (hb.trans_le hsum)
-      _ = Real.sqrt ((stepCount β r : ℝ) + 1) * submoduleInProof_46 y := by rw [Real.sqrt_mul hn0Impl, Real.sqrt_sq hy0]
-  · have h0 : submoduleInProof_46 (valuationSubringInProof_9 (β := β) y) = 0 := by
-      unfold submoduleInProof_46
+      _ ≤ Real.sqrt (((stepCount β r : ℝ) + 1) * uniformRadius y ^ 2) := Real.abs_le_sqrt (hb.trans_le hsum)
+      _ = Real.sqrt ((stepCount β r : ℝ) + 1) * uniformRadius y := by rw [Real.sqrt_mul hn0Impl, Real.sqrt_sq hy0]
+  · have h0 : uniformRadius (valuationSubringInProof_9 (β := β) y) = 0 := by
+      unfold uniformRadius
       simp [hex]
     rw [h0]
     positivity

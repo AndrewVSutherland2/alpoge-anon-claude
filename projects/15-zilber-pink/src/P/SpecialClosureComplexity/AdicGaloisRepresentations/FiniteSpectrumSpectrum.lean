@@ -7,7 +7,7 @@ open Matrix PureShimura.L Module Polynomial
 open PureShimura.SpecialClosureComplexity (adjoinFiniteDimensional wt rangeIdentity_2 inlEqMvPolynomial IsComplToBilinCondition isMaximalIffAlgebraMap PlaceSubmoduleCondition LieSubCondition_3 ColIdentityCharpolyCondition)
 open Algebra (adjoin)
 variable {n : ℕ} {L : LieLattice n} {K : Type} [Field K] [CharZero K] {A M N : FlipCondition n K} {V W I minimalInProof_3 : adjoinFiniteDimensional n K} {a b c s h u v w x y z : MatrixMvPolynomialCondition n K}
-  {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L)
+  {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L)
 variable (L I) in
 def idealMvPolynomial_6 : Prop := ∀ x, ∀ y ∈ I, ad L K x *ᵥ y ∈ I
 omit [CharZero K] in
@@ -170,8 +170,8 @@ theorem sMemEval (m : b ∈ minimalInProof_3) (e : ad L K a *ᵥ b = 0) : ∃ s 
       have : q.2 = r.2 := by_contra fun z => t ⟨q, f, r, g, (div_eq_iff (sub_ne_zero.2 z)).2 (by linear_combination -o)⟩
       exact Prod.ext (by linear_combination o - τ * this) this) (finite_spectrum _)).trans ((valuationBound _ (add_mem measureInProof_2 (minimalInProof_3.smul_mem τ m))).trans
     (Set.ncard_le_ncard (fun μ f => by
-      obtain ⟨w, finsuppStrictBound, f⟩ := specIffRange.1 f
-      obtain ⟨v, g, v0, ν, g'⟩ := vDistinct (st μ) (End.mem_eigenspace_iff.2 f) finsuppStrictBound
+      obtain ⟨w, argumentInProof_399, f⟩ := specIffRange.1 f
+      obtain ⟨v, g, v0, ν, g'⟩ := vDistinct (st μ) (End.mem_eigenspace_iff.2 f) argumentInProof_399
       exact ⟨(μ, ν), ⟨v, v0, End.mem_eigenspace_iff.1 g, g'⟩, rfl⟩) (singleMembership.image _))))) singleMembership
   refine d.zModIff (ψ := fun μ => (Function.invFunOn Prod.fst P μ).2) fun μ v f => ?_
   show ad L K s *ᵥ v = (Function.invFunOn Prod.fst P μ).2 • v

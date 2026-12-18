@@ -60,7 +60,7 @@ end
 
 variable {D : Dt} {U : CoeffConstantZeroCondition D.n} {x y : MatrixMvPolynomialCondition D.n ℝ} {u ξ η : MatrixMvPolynomialCondition D.n ℂ} {a b : ℂ} {N : ℕ} {v : FlipCondition D.n ℤ}
 
-theorem cardEqMinpoly (h : y ∈ D.X) : y ∈ pts D.L := connectedComponentIn_subset _ _ h
+theorem cardEqMinpoly (h : y ∈ D.X) : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ h
 theorem submoduleSubmoduleIdentity (h : D.IntegralIdentityLogCondition U y) : D.SubSubmoduleCondition U y :=
   ⟨h.1, h.2.1, fun _ hx => submoduleMembership_17 D.L (fun a u b w => submoduleMembership (h.2.1 a u b w)) h.2.2 (submoduleMembership hx)⟩
 theorem mulMemSubmodule_2 (h : D.SubSubmoduleCondition U y) (hx : x ∈ submoduleInProof_2 U) : ad D.L ℝ y *ᵥ x ∈ submoduleInProof_2 U :=
@@ -113,16 +113,16 @@ theorem castEqZero (h : D.AddSubmonoidFormIsHomogeneousData U N v) (hy : D.SubSu
     rw [hr, mulVec_eq_sum_smul_column]
     exact sub_mem (Submodule.smul_mem _ _ hx) (sum_mem fun j _ => Submodule.smul_mem _ _
       (Submodule.subset_span ⟨_, (h.2 (Pi.single j 1)).1, funext fun i => by simp [isAdicCompleteIdeal, zeroLocusGt]⟩))
-  have r2 : ∀ z ∈ submoduleInProof_2 U, r ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z = 0 := fun z hz => (Submodule.span_le (p := LinearMap.ker
-    ((dotProductBilin ℝ ℝ r).comp (isKillingDistinct D.L ℝ).mulVecLin))).2 (Set.forall_mem_image.2 fun c w => by
+  have r2 : ∀ z ∈ submoduleInProof_2 U, r ⬝ᵥ killingMatrix D.L ℝ *ᵥ z = 0 := fun z hz => (Submodule.span_le (p := LinearMap.ker
+    ((dotProductBilin ℝ ℝ r).comp (killingMatrix D.L ℝ).mulVecLin))).2 (Set.forall_mem_image.2 fun c w => by
       have e : r = ∑ j, x j • isAdicCompleteIdeal ((N : ℚ) • zeroLocusGt (Pi.single j 1) - zeroLocusGt (v *ᵥ Pi.single j 1)) := by
         rw [hr, mulVec_eq_sum_smul_column]; ext i; simp [isAdicCompleteIdeal, zeroLocusGt, mul_sub, Pi.single_apply, apply_ite (Rat.cast : ℚ → ℝ), mul_comm]
-      change r ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal c = 0
+      change r ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal c = 0
       rw [e, sum_dotProduct]
       refine Finset.sum_eq_zero fun j _ => (smul_dotProduct _ _ _).trans (smul_eq_zero_of_right _ ?_)
       have := (h.2 (Pi.single j 1)).2 c w
       generalize (N : ℚ) • zeroLocusGt (Pi.single j 1) - zeroLocusGt (v *ᵥ Pi.single j 1) = t at this ⊢
-      simp only [dotProduct, mulVec, isAdicCompleteIdeal, isKillingDistinct, of_apply] at this ⊢
+      simp only [dotProduct, mulVec, isAdicCompleteIdeal, killingMatrix, of_apply] at this ⊢
       exact_mod_cast this) hz
   have tendstoGtAtTop : r = 0 := by_contra fun e => ((cardEqMinpoly hy.1).2.dotProduct_mulVec_pos e).ne' (by
     rw [neg_mulVec, ← mulVec_mulVec, dotProduct_neg, star_trivial, r2 _, neg_zero]

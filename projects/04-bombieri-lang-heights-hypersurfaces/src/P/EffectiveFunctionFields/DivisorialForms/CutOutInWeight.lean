@@ -128,9 +128,9 @@ def LiftCutOutInWeightCondition_2 : Prop := DerivationCharZeroTheory.CharZeroInt
 def CutOutInWeightFinrankCondition : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → IntegralCombinationsHyperplane G'
 def LiftFamConditionCondition : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → FamValuationSubringCondition_2 G → ValuationSubringFamCondition G → FamCondition_8 G'
 def LiftLiftConditionCondition_2 : Prop := EtaleCoordinatesAlgOfSizeCondition → CharZeroValuationSubringCondition_32 → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → AppSubMatrixDistribSMulData G → DerivationIntermediateFieldCondition G → EqvMvPolynomialCondition G'
-def LiftConditionLiftCondition_3 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → EqvMvPolynomialCondition G → ValuationSubringFamCondition_2 G'
+def LiftConditionLiftCondition_3 : Prop := ∀ G G', JumpLift 1 G G' → EqvMvPolynomialCondition G → ValuationSubringFamCondition_2 G'
 def LiftCondition : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → IntegralCombinationsHyperplane G → FamCondition_8 G → ValuationSubringFamCondition_2 G → MatrixTranslateIsSymmPhaseCases G'
-def ModelConditionCondition_13 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → MatrixTranslateIsSymmPhaseCases G → ConeConeCondition G'
+def ModelConditionCondition_13 : Prop := ∀ G G', JumpLift 1 G G' → MatrixTranslateIsSymmPhaseCases G → ConeConeCondition G'
 def LiftCondition_151 : Prop := BasisDerivationCondition → PadicAlgClCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → FamIsFormCondition G → ConeConeCondition G → FamAlgOfSizeCondition_3 G'
 
 end Arithmetic.MilnorWood.TupleHeightInequality

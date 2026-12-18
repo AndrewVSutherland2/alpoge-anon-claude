@@ -19,7 +19,7 @@ theorem mapMatrixIdentity (A : Matrix ι ι R) (x : ι → R) : f ∘ (A *ᵥ x)
 theorem colIdentityEqAlgebraMap (x y : MatrixMvPolynomialCondition n R) : f ∘ (ad L R x *ᵥ y) = ad L S (f ∘ x) *ᵥ (f ∘ y) := by rw [mapMatrixIdentity, algebraMapIdentity_2]
 theorem traceIdentity_8 (A B : Matrix ι ι R) : f (A * B).trace = (A.map f * B.map f).trace := by
   rw [← Matrix.map_mul, AddMonoidHom.map_trace f]
-theorem mapMatrixIdentity_6 (x y : MatrixMvPolynomialCondition n R) : f (x ⬝ᵥ isKillingDistinct L R *ᵥ y) = (f ∘ x) ⬝ᵥ isKillingDistinct L S *ᵥ (f ∘ y) := by
+theorem mapMatrixIdentity_6 (x y : MatrixMvPolynomialCondition n R) : f (x ⬝ᵥ killingMatrix L R *ᵥ y) = (f ∘ x) ⬝ᵥ killingMatrix L S *ᵥ (f ∘ y) := by
   rw [traceIdentity, traceIdentity, traceIdentity_8, algebraMapIdentity_2, algebraMapIdentity_2]
 end
 
@@ -125,7 +125,7 @@ omit hs in
 theorem polynomialIdentityEqZero {a b : MatrixMvPolynomialCondition n O} (h : ad L K (O.subtype ∘ a) *ᵥ (O.subtype ∘ b) = 0) : ad L F (φ ∘ a) *ᵥ (φ ∘ b) = 0 := by
   rw [← colIdentityEqAlgebraMap] at h ⊢
   exact funext fun i => (congrArg φ (Subtype.ext (congrFun h i))).trans (map_zero φ)
-theorem submonoidInProof_22 {V : subringInProof_5 n K} (h : ∀ x ∈ polynomialIdentity φ hs V, (∀ a ∈ polynomialIdentity φ hs V, x ⬝ᵥ isKillingDistinct L F *ᵥ a = 0) → x = 0) : submonoidInProof_5 L O 1 V :=
+theorem submonoidInProof_22 {V : subringInProof_5 n K} (h : ∀ x ∈ polynomialIdentity φ hs V, (∀ a ∈ polynomialIdentity φ hs V, x ⬝ᵥ killingMatrix L F *ᵥ a = 0) → x = 0) : submonoidInProof_5 L O 1 V :=
   fun x m a j => by_contra fun d => by
     rw [one_smul] at d
     obtain ⟨i, p, q⟩ := monicEqAlgebraMap (O := O) (x := x) fun z => d (z ▸ zero_mem O)

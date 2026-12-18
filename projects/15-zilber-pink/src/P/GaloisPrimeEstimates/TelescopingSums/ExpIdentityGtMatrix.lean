@@ -117,10 +117,10 @@ theorem expIdentityGtW90 (hH : NeZeroMeasurableConditionCondition L) (hR : Prime
         _ ≤ w.m0 * D.N₀ * D.u α * D.v₁ * D.v' α :=
             Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul hm0 le_rfl) le_rfl) hv₁) hv'
     have hpos : (0 : ℝ) < ((D.N₀ * D.u α : ℕ) : ℝ) := Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne _))
-    have differentiableOnEqExp : Real.log ((D.N₀ * D.u α : ℕ) : ℝ) ≤ Real.log (powIdentityMembership : ℝ) :=
+    have argumentInProof_397 : Real.log ((D.N₀ * D.u α : ℕ) : ℝ) ≤ Real.log (powIdentityMembership : ℝ) :=
       Real.log_le_log hpos (by exact_mod_cast hle)
     calc (Fintype.card w.D : ℝ) * Real.log ((D.N₀ * D.u α : ℕ) : ℝ)
-        ≤ (Fintype.card w.D : ℝ) * Real.log (powIdentityMembership : ℝ) := mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)
+        ≤ (Fintype.card w.D : ℝ) * Real.log (powIdentityMembership : ℝ) := mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)
       _ ≤ D.z := D.hCardLeZ_2
       _ ≤ D.sc.T := D.mulLeDim
       _ ≤ s.T := hTleImpl

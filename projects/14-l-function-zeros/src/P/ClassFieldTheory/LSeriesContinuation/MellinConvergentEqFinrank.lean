@@ -260,7 +260,7 @@ theorem mellinConvergentEqFinrank (S : FractionalIdeal (𝓞 K)⁰ K) (hS : S �
   · rw [hMellinEqIoi, coefficientNormMvPolynomial]
     simp only [← hT2Impl]
     rw [← coefficientNormInProof, hU]
-    have hPolynomialEqZero_2 : ∀ a : {x : K // x ∈ (S : Set K) ∧
+    have argumentInProof_417 : ∀ a : {x : K // x ∈ (S : Set K) ∧
         mixedEmbedding K x ∈ mixedEmbedding.fundamentalCone K},
         ∫ p, G a p ∂((volume.restrict (Set.Ioi 0)).prod volume) =
           ((Module.finrank ℚ K * 2 ^ rank K : ℝ) : ℂ)⁻¹ * gammaNrRealPlaces_2 A s *
@@ -268,7 +268,7 @@ theorem mellinConvergentEqFinrank (S : FractionalIdeal (𝓞 K)⁰ K) (hS : S �
       simp only [hGdef]
       rw [integral_const_mul, (integrableEqFinrank A s hs0 a (xNeZero_8 _ a.2.2)).2]
       ring
-    rw [tsum_congr hPolynomialEqZero_2, tsum_mul_left]
+    rw [tsum_congr argumentInProof_417, tsum_mul_left]
     rfl
 
 

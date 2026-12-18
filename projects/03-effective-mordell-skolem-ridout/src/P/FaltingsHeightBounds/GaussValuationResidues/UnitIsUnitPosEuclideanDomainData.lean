@@ -341,9 +341,9 @@ public theorem hcoefAeval : ArithmeticAbelianHeightsCondition_334 := by
     refine ⟨C (algebraMap AlgebraicClosureCarrier E π ^ (n - m)) * α, β, fun i => ⟨?_, (hαβ i).2⟩, hβ, ?_⟩
     · rw [coeff_C_mul, map_mul, map_mul, map_pow, map_pow]
       exact mul_le_one' (pow_le_one₀ zero_le h1.le) (hαβ i).1
-    · have hValueNeZero : algebraMap E F (algebraMap AlgebraicClosureCarrier E π) ≠ 0 := fun h => by
+    · have argumentInProof_428 : algebraMap E F (algebraMap AlgebraicClosureCarrier E π) ≠ 0 := fun h => by
         rw [h, map_zero] at h0; exact lt_irrefl _ h0
-      apply mul_left_cancel₀ (pow_ne_zero m hValueNeZero)
+      apply mul_left_cancel₀ (pow_ne_zero m argumentInProof_428)
       rw [map_mul, aeval_C, map_pow, ← mul_assoc, e, ← mul_assoc, ← pow_add, Nat.add_sub_cancel' hmn]
 
 end Arithmetic.AbelianHeights.Dual

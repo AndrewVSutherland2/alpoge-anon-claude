@@ -64,20 +64,20 @@ private theorem inlConditionAeval (t y : K) (Δ : F[X]) (hΔ : Δ ≠ 0) (i j : 
       field_simp
       simp [mul_comm]
 
-private theorem addBound_517 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 1 ≤ G b :=
+private theorem addBound_517 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 1 ≤ G b :=
   ((Nat.le_succ _).trans (Nat.le_self_pow (by omega) _)).trans (hG.2 b)
 
-private theorem addBound_492 {G : ℕ → ℕ} (hG : ValuationCondition G) (c : ℕ) : G c * (1 + c) ≤ G (G c) := by
+private theorem addBound_492 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (c : ℕ) : G c * (1 + c) ≤ G (G c) := by
   have h1 := addBound_517 hG c
   have h2 := hG.2 (G c)
   have h3 : (G c + 2) ^ 2 ≤ (G c + 2) ^ (G c + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   nlinarith
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) {s s' : ℕ} (h : s ≤ s') :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) {s s' : ℕ} (h : s ≤ s') :
     G^[s] g ≤ G^[s'] g :=
   Function.monotone_iterate_of_id_le (fun b => (Nat.le_succ b).trans (addBound_517 hG b)) h g
 
-private theorem oneLePow_27 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) {s : ℕ} (hs : 1 ≤ s) :
+private theorem oneLePow_27 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) {s : ℕ} (hs : 1 ≤ s) :
     1 ≤ G^[s] g := by
   obtain ⟨k, rfl⟩ : ∃ k, s = k + 1 := ⟨s - 1, by omega⟩
   rw [Function.iterate_succ_apply']
@@ -85,13 +85,13 @@ private theorem oneLePow_27 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : �
 
 variable {G : ℕ → ℕ} {P : F[X][X]} {t y : K} {D : Derivation F K K} {g : ℕ} {H : ℝ}
 
-private theorem inlCondition_19 (hG : ValuationCondition G) (hH : 0 ≤ H) {s s' : ℕ} (h : s ≤ s') {f : K}
+private theorem inlCondition_19 (hG : IsGrowthFunction G) (hH : 0 ≤ H) {s s' : ℕ} (h : s ≤ s') {f : K}
     (hf : InlCondition F t y (G^[s] g) (G^[s] g * (1 + H)) f) :
     InlCondition F t y (G^[s'] g) (G^[s'] g * (1 + H)) f := by
   have hle := powBoundInProof_6 hG g h
   exact inlCondition hf hle (mul_le_mul_of_nonneg_right (by exact_mod_cast hle) (by linarith))
 
-private theorem addLeN_5 (hG : ValuationCondition G) (hL : SubmonoidConditionRepCondition G) (hP : IsModel P t y) (hD : D t = 1)
+private theorem addLeN_5 (hG : IsGrowthFunction G) (hL : SubmonoidConditionRepCondition G) (hP : IsModel P t y) (hD : D t = 1)
     (hdegImpl : DegreeLe P g) (hH : height P ≤ H) (hH0 : 0 ≤ H) {s : ℕ} (hs : 1 ≤ s) {a b : K}
     (ha : InlCondition F t y (G^[s] g) (G^[s] g * (1 + H)) a)
     (hb : InlCondition F t y (G^[s] g) (G^[s] g * (1 + H)) b) (f : K)
@@ -119,7 +119,7 @@ private theorem addLeN_5 (hG : ValuationCondition G) (hL : SubmonoidConditionRep
     _ = ((G (G^[s] g) : ℝ) * (1 + G^[s] g)) * (1 + H) := by ring
     _ ≤ (G (G (G^[s] g)) : ℝ) * (1 + H) := mul_le_mul_of_nonneg_right hm (by linarith)
 
-private theorem inlCondition_23 (hG : ValuationCondition G) (hL : SubmonoidConditionRepCondition G) (hP : IsModel P t y)
+private theorem inlCondition_23 (hG : IsGrowthFunction G) (hL : SubmonoidConditionRepCondition G) (hP : IsModel P t y)
     (hD : D t = 1) (hdegImpl : DegreeLe P g) (hH : height P ≤ H) (hH0 : 0 ≤ H) {s : ℕ} (hs : 1 ≤ s)
     {x : K} (hx : InlCondition F t y (G^[s] g) (G^[s] g * (1 + H)) x) (k : ℕ) :
     InlCondition F t y (G^[s + 2 * k] g) (G^[s + 2 * k] g * (1 + H)) ((k : K) * x) := by
@@ -136,7 +136,7 @@ private theorem inlCondition_23 (hG : ValuationCondition G) (hL : SubmonoidCondi
     push_cast
     ring
 
-private theorem inlCondition_37 (hG : ValuationCondition G) (hL : SubmonoidConditionRepCondition G) (hP : IsModel P t y)
+private theorem inlCondition_37 (hG : IsGrowthFunction G) (hL : SubmonoidConditionRepCondition G) (hP : IsModel P t y)
     (hD : D t = 1) (hdegImpl : DegreeLe P g) (hH : height P ≤ H) (hH0 : 0 ≤ H) {r : F[X]}
     (hr : InlCondition F t y (G^[4] g) (G^[4] g * (1 + H)) (aeval t r))
     (hr' : InlCondition F t y (G^[4] g) (G^[4] g * (1 + H)) (aeval t (derivative r))) {e i : ℕ}
@@ -158,7 +158,7 @@ private theorem inlCondition_37 (hG : ValuationCondition G) (hL : SubmonoidCondi
   rw [show s + (2 * g + 6) = s + 2 * g + 4 + 2 by ring]
   exact h6Impl
 
-private theorem inlCondition_38 (hG : ValuationCondition G) (hL : SubmonoidConditionRepCondition G) (hP : IsModel P t y)
+private theorem inlCondition_38 (hG : IsGrowthFunction G) (hL : SubmonoidConditionRepCondition G) (hP : IsModel P t y)
     (hD : D t = 1) (hdegImpl : DegreeLe P g) (hH : height P ≤ H) (hH0 : 0 ≤ H) {r : F[X]}
     (hr : InlCondition F t y (G^[4] g) (G^[4] g * (1 + H)) (aeval t r))
     (hr' : InlCondition F t y (G^[4] g) (G^[4] g * (1 + H)) (aeval t (derivative r))) {i : ℕ}
@@ -174,7 +174,7 @@ private theorem inlCondition_38 (hG : ValuationCondition G) (hL : SubmonoidCondi
     rw [show s + (n + 1) * (2 * g + 6) = s + n * (2 * g + 6) + (2 * g + 6) by ring]
     exact h
 
-private theorem inlCondition_25 (hG : ValuationCondition G) (hL : SubmonoidConditionRepCondition G) (hP : IsModel P t y)
+private theorem inlCondition_25 (hG : IsGrowthFunction G) (hL : SubmonoidConditionRepCondition G) (hP : IsModel P t y)
     (hD : D t = 1) (hdegImpl : DegreeLe P g) (hH : height P ≤ H) (hH0 : 0 ≤ H) {r : F[X]}
     (hr : InlCondition F t y (G^[4] g) (G^[4] g * (1 + H)) (aeval t r))
     (hr' : InlCondition F t y (G^[4] g) (G^[4] g * (1 + H)) (aeval t (derivative r))) {n : ℕ}

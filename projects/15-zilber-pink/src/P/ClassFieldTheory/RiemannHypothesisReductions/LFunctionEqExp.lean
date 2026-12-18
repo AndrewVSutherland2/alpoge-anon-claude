@@ -12,11 +12,11 @@ theorem lSeriesSummableArithmeticFunction {N : ℕ} (χ : DirichletCharacter ℂ
     LSeriesSummable
       (fun n ↦ χ n * (ArithmeticFunction.vonMangoldt n : ℂ) / (Real.log n : ℂ)) s := by
   refine LSeriesSummable_of_bounded_of_one_lt_re (m := 1) (fun n _ ↦ ?_) hs
-  have differentiableOnEqExp : 0 ≤ Real.log n := Real.log_natCast_nonneg n
+  have argumentInProof_397 : 0 ≤ Real.log n := Real.log_natCast_nonneg n
   have hΛ : ArithmeticFunction.vonMangoldt n ≤ Real.log n := ArithmeticFunction.vonMangoldt_le_log
   have hValueNonneg_23 : 0 ≤ ArithmeticFunction.vonMangoldt n := ArithmeticFunction.vonMangoldt_nonneg
   rw [norm_div, norm_mul, Complex.norm_real, Complex.norm_real, Real.norm_of_nonneg hValueNonneg_23,
-    Real.norm_of_nonneg differentiableOnEqExp]
+    Real.norm_of_nonneg argumentInProof_397]
   calc ‖χ n‖ * ArithmeticFunction.vonMangoldt n / Real.log n
       ≤ 1 * Real.log n / Real.log n := by
         gcongr

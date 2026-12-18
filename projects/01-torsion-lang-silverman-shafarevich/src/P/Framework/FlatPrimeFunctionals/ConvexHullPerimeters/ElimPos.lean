@@ -95,8 +95,8 @@ theorem logStrictBound_10 (hD : D.ValuationCondition ε γ₀) {κ lam ρ : ℝ}
     ∃ m : ℕ, 0 < m ∧ (∀ j, ρ + lam * (D.lengthInProof j / (4 * ρ) + 1 / 2) ≤ Real.log m) ∧ ∃ d : D.J → ℕ, ∀ j, 0 < d j ∧
       Real.log m + (lam - κ) * D.γ j / D.lengthInProof j - ρ ≤ Real.log (d j) ∧
       Real.log (d j) ≤ Real.log m + (lam - κ) * D.γ j / D.lengthInProof j := by
-  have differentiableOnEqExp := Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
-  have h1 := eventually_all.2 fun j => differentiableOnEqExp.eventually_ge_atTop (ρ + lam * (D.lengthInProof j / (4 * ρ) + 1 / 2))
+  have argumentInProof_397 := Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
+  have h1 := eventually_all.2 fun j => argumentInProof_397.eventually_ge_atTop (ρ + lam * (D.lengthInProof j / (4 * ρ) + 1 / 2))
   obtain ⟨m, hm0, hm1, hm2Impl⟩ := ((eventually_gt_atTop 0).and (h1.and (logPos_13 hρ))).exists
   choose d hd using fun j => hm2Impl ((lam - κ) * D.γ j / D.lengthInProof j)
     (div_nonneg (mul_nonneg (sub_nonneg.2 hκ) (hD.hValueNonneg_12 j)) (hD.valuePos_39 j).le)
@@ -153,9 +153,9 @@ theorem polynomialDistinct_3 {T : FamImpl B Z W V X} {y : V → EuclideanPlane} 
     have := not_nonempty_iff.1 hV
     exact hy.ne' ((vleftIdentity_2 y (fun _ : V => 0) (by simp only [Set.range_eq_empty])).trans (vleftEqZero 0))
   obtain ⟨l₀, hl₀⟩ := addEqSym F hD hc hR hγ hy T (subsetConvexHull y) hκ (by positivity : 0 < ε' / 3) h
-  have differentiableOnEqExp := Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
-  obtain ⟨l, hAlgebraMapNeZero, hl1Impl, hl2Impl⟩ :=
-    ((eventually_gt_atTop 0).and ((differentiableOnEqExp.eventually_ge_atTop κ).and (differentiableOnEqExp.eventually_ge_atTop l₀))).exists
+  have argumentInProof_397 := Real.tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
+  obtain ⟨l, argumentInProof_405, hl1Impl, hl2Impl⟩ :=
+    ((eventually_gt_atTop 0).and ((argumentInProof_397.eventually_ge_atTop κ).and (argumentInProof_397.eventually_ge_atTop l₀))).exists
   replace hl1Impl : κ ≤ Real.log l := hl1Impl
   replace hl2Impl : l₀ ≤ Real.log l := hl2Impl
   have hsum : 0 ≤ ∑ j, (D.lengthInProof j + Real.log l) :=
@@ -165,7 +165,7 @@ theorem polynomialDistinct_3 {T : FamImpl B Z W V X} {y : V → EuclideanPlane} 
     rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
     linarith
   obtain ⟨m, hm0, hm, d, hd⟩ := logStrictBound_10 hD hl1Impl hρ
-  have : NeZero l := ⟨hAlgebraMapNeZero.ne'⟩
+  have : NeZero l := ⟨argumentInProof_405.ne'⟩
   have : NeZero m := ⟨hm0.ne'⟩
   have : ∀ j, NeZero (d j) := fun j => ⟨(hd j).1.ne'⟩
   by_contra hcon

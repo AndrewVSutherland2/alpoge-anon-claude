@@ -77,8 +77,8 @@ theorem coneRevGtEncodeBound_3 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok :
     (hX : ∀ N, ModulesCondition N → FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.ζ N) = S.wittVectorLow (gam U) lam ι N) (hc : AntitoneCondition (m + 1) c)
     (hfc : UnivFilterCondition_2 p (gam_2 c U)) {y : Fin (r + 1) → ℕ → ℝ≥0} (hy : AntitoneCondition (m + 1) y)
     (hfy : UnivFilterCondition_2 p (gam_2 y U)) (hgy : CastSuccSuccCondition_2 p (gam U) (gam_2 y U)) :
-    ∃ w : W.M.F, coneRev_2 S (m + 1) (gam_2 y U) (fun ω α => encodeBound (m := m) ι r α ω) = (powBoundFinsuppSingle hφ (X := X) r).totalDegreeIffEval ⊞₂ w ∧
-      (powBoundFinsuppSingle hφ (X := X) r).DifferentiableOnIccCondition w ∧
+    ∃ w : W.M.F, coneRev_2 S (m + 1) (gam_2 y U) (fun ω α => encodeBound (m := m) ι r α ω) = (powBoundFinsuppSingle hφ (X := X) r).down ⊞₂ w ∧
+      (powBoundFinsuppSingle hφ (X := X) r).PairingsCancelOnSteps w ∧
       coneInProof_3 p (m + 1) (gam_2 y U) (gam_2 c U) + conePairing (powBoundFinsuppSingle hφ (X := X) r).up (gamEncodeBound (U := U) (m := m) S ι c) ≤
         conePairing w (gamEncodeBound (U := U) (m := m) S ι c) := by
   classical

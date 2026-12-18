@@ -74,7 +74,7 @@ private theorem mulLePow_138 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : Re
 
 theorem powGtDist_2 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc) (v : SpecAlgebraicClosureCarrier) (ρ₀ : ℝ≥0)
     (hρ : (r : ℝ) + ρ₀ ≤ sc.T ^ (1 / 1000 : ℝ)) {g : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0}
-    (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (g α)) (differentiableOnEqExp : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
+    (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (g α)) (argumentInProof_397 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
     (X : MixedSampleSpace → ∀ α, ZMod (Q' α)) (A : MixedSampleSpace → ∀ α, ZMod (Q α)) (eqvInProof_52 : IsUniformLocal (pairVariables X A)) :
     sc.ω.EvalGtNcardCondition (sc.T ^ (-(1 / 2 : ℝ))) fun P =>
@@ -103,8 +103,8 @@ theorem powGtDist_2 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFami
   have hExpBound_10 : (10 : ℝ) ^ 10 ≤ sc.T := le_trans (pow_le_pow_right₀ (by norm_num) (by norm_num)) hscImpl.1
   have hEBound : sc.e * sc.T ^ 20 ≤ 1 := by
     have h := hscImpl.2.2
-    have memComplSingletonIff : sc.T ^ (20 : ℝ) = sc.T ^ (20 : ℕ) := by exact_mod_cast Real.rpow_natCast sc.T 20
-    rw [Real.rpow_neg hT0Impl.le, memComplSingletonIff] at h
+    have argumentInProof_436 : sc.T ^ (20 : ℝ) = sc.T ^ (20 : ℕ) := by exact_mod_cast Real.rpow_natCast sc.T 20
+    rw [Real.rpow_neg hT0Impl.le, argumentInProof_436] at h
     calc sc.e * sc.T ^ 20 ≤ (sc.T ^ 20)⁻¹ * sc.T ^ 20 := mul_le_mul_of_nonneg_right h (by positivity)
       _ = 1 := inv_mul_cancel₀ (by positivity)
   have hTe : sc.T * sc.e ≤ 1 := by
@@ -146,7 +146,7 @@ theorem powGtDist_2 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFami
     have hH : H (fun o => A o α) ≤ sc.T ^ 2 := by
       refine (ZeroFreeHalfPlane.logBound_3 (hPowEqDrop α).1).trans ?_
       rw [ZMod.card]
-      nlinarith [differentiableOnEqExp α]
+      nlinarith [argumentInProof_397 α]
     have coefficientNormMvPolynomial : (sc.T ^ 3)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ coefficientNormInProof)
     refine PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono (w := w) (PairMemDomUpperData.IsHomogeneousSubalgebraCondition.smul w (algebraMapInProof_9 w (hPowEqDrop α).1 coefficientNormInProof (by positivity) coefficientNormMvPolynomial hH)
       (wt ρ₀ α)) ?_ ?_ ?_

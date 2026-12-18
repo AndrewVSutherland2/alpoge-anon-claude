@@ -280,27 +280,27 @@ private lemma factorialBound_31 {G G' : ℕ → ℕ} (hL : Lift G G') {g : ℕ} 
       nlinarith [mul_nonneg (show (0 : ℤ) ≤ g by positivity) (sq_nonneg ((g : ℤ) - 2))]
     exact_mod_cast this
   have p1 : ∀ x, x ≤ 10 * g ^ 2 + 4 * g + 2 → x ≤ G^[1] g := fun x hx => hx.trans factorialBound
-  have one : ∀ i, 1 ≤ G^[i] g := fun i => hg.trans (hG.bLePow i g)
+  have one : ∀ i, 1 ≤ G^[i] g := fun i => hg.trans (hG.le_iterate i g)
   have cc : ∀ {i n b : ℕ}, n + 1 ≤ G^[i] g → n * b + n + 1 ≤ G^[i] g →
       ContinuousOnIccCondition.factorialInProof_92 n b ≤ G^[i + 2] g := by
     intro i n b h1 h2
     unfold ContinuousOnIccCondition.factorialInProof_92
-    exact hG.mulLeMax (hG.factorialLeExp h1) (hG.powLeExp h2)
+    exact hG.mul_le_iterate_succ (hG.factorial_le_iterate_succ h1) (hG.powLeExp h2)
   have hc1 : ContinuousOnIccCondition.factorialInProof_92 1 (2 * g * (5 * g + 2)) ≤ G^[3] g :=
     cc (p1 _ (by nlinarith)) (p1 _ (by nlinarith))
   have hK1 : ContinuousOnIccCondition.factorialInProof_92 1 (2 * g * (5 * g + 2)) * (g * (g + 1) + 1) ≤ G^[4] g :=
-    hG.mulLeMax hc1 (lv (p1 _ (by nlinarith)) (by norm_num))
+    hG.mul_le_iterate_succ hc1 (lv (p1 _ (by nlinarith)) (by norm_num))
   have hN1 : 2 * (2 * g ^ 2) + 1 + 1 ≤ G^[1] g := p1 _ (by nlinarith)
   have hNN : (2 * (2 * g ^ 2) + 1) * (2 * (2 * g ^ 2) + 1) + (2 * (2 * g ^ 2) + 1) + 1 ≤
       G^[2] g :=
-    le_trans (by nlinarith) (hG.mulLeMax hN1 hN1)
+    le_trans (by nlinarith) (hG.mul_le_iterate_succ hN1 hN1)
   have submoduleMatrix_8 : ContinuousOnIccCondition.factorialInProof_92 (2 * (2 * g ^ 2) + 1) (2 * (2 * g ^ 2) + 1) ≤ G^[4] g :=
     cc (lv hN1 (by norm_num)) hNN
   have h5 : (2 * g ^ 2 + 1) * (ContinuousOnIccCondition.factorialInProof_92 1 (2 * g * (5 * g + 2)) * (g * (g + 1) + 1)) ≤
       G^[5] g :=
-    hG.mulLeMax (lv (p1 _ (by nlinarith)) (by norm_num)) hK1
-  have h6Impl := hG.add_memInProof h5 (one 5)
-  have h7 := hG.mulLeMax (lv submoduleMatrix_8 (by norm_num)) h6Impl
+    hG.mul_le_iterate_succ (lv (p1 _ (by nlinarith)) (by norm_num)) hK1
+  have h6Impl := hG.add_le_iterate_succ h5 (one 5)
+  have h7 := hG.mul_le_iterate_succ (lv submoduleMatrix_8 (by norm_num)) h6Impl
   exact ⟨(lv hK1 (by norm_num)).trans (hL.2 g), (lv h7 (by norm_num)).trans (hL.2 g)⟩
 
 end Constants

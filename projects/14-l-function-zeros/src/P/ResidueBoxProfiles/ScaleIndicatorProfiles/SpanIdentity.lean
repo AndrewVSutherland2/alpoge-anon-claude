@@ -28,10 +28,10 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D
 
 private theorem measurableCondition_63 {a b : ℕ → ℝ → ℝ≥0} (ha : ZeroFreeHalfPlane.MeasurableCondition n a) (hb : ZeroFreeHalfPlane.MeasurableCondition n b) :
     ZeroFreeHalfPlane.MeasurableCondition n (a + b) := by
-  obtain ⟨ham, ⟨MatrixFrameConeData, hOneLePow⟩, charZeroSubEqZero, hza⟩ := ha
+  obtain ⟨ham, ⟨MatrixFrameConeData, hOneLePow⟩, argumentInProof_395, hza⟩ := ha
   obtain ⟨hbmImpl, ⟨BbImpl, hBBound_6⟩, hmb, hzb⟩ := hb
   refine ⟨fun m => (ham m).add (hbmImpl m), ⟨MatrixFrameConeData + BbImpl, fun m μ => add_le_add (hOneLePow m μ) (hBBound_6 m μ)⟩,
-    fun m μ => add_le_add (charZeroSubEqZero m μ) (hmb m μ), fun m hm => ?_⟩
+    fun m μ => add_le_add (argumentInProof_395 m μ) (hmb m μ), fun m hm => ?_⟩
   rw [Pi.add_apply, hza m hm, hzb m hm, add_zero]
 
 private theorem measurableConstLeRfl_3 : MeasurableConditionCondition n (0 : FinSignTypeAttributeData r) := fun _ =>

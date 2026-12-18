@@ -15,7 +15,7 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 
 theorem expIdentity_72 [IsGalois K L] (ψ : Gal(L/K) →* ℂˣ) (c : NumberFieldToFunIdealModulusData K)
     (hc : IdealIsMaximalCondition_2 ψ c) {s : ℂ} (hs : 1 < s.re) :
-    Complex.exp (artinLSeries_6 (fun g => (ψ g : ℂ)) s) = c.lSeriesCoeff s := by
+    Complex.exp (logArtinLSeries (fun g => (ψ g : ℂ)) s) = c.lSeriesCoeff s := by
   have hS := summableInProof (fun g : Gal(L/K) => (ψ g : ℂ)) hs
   have hinImpl : ∀ v : HeightOneSpectrum (𝓞 K),
       ∑' j : ℕ, idealAbsNorm_4 (fun g : Gal(L/K) => (ψ g : ℂ)) s (v, j) =
@@ -34,7 +34,7 @@ theorem expIdentity_72 [IsGalois K L] (ψ : Gal(L/K) →* ℂˣ) (c : NumberFiel
       invFun := fun P => ⟨P.1, P.2.1, P.2.2⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
-  rw [artinLSeries_6, hS.tsum_prod' (fun v => hS.prod_factor v), tsum_congr hinImpl,
+  rw [logArtinLSeries, hS.tsum_prod' (fun v => hS.prod_factor v), tsum_congr hinImpl,
     ← ExpTsumPrimesLogEqTsumNatCastMulTheory.expIdentity_83 c hs,
     ← e.tsum_eq (fun P => -Complex.log (1 - ExpTsumPrimesLogEqTsumNatCastMulTheory.idealInProof_37 c s P.1))]
   rfl

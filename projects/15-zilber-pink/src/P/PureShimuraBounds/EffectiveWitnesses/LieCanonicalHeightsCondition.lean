@@ -16,7 +16,7 @@ def subgroupInProof_3 : Prop := ∃ (k : ℕ) (B : ElimZeroCondition k) (e : Fin
     (∀ σ, e i * ringHomEqSupport (ν σ) - ringHomEqSupport (ν σ) * e i = μ σ i • e i) ∧ ∀ j, (i ≠ j → B i j ≤ 0 ∧ e i * (e j)ᵀ = (e j)ᵀ * e i) ∧
       (e j * (e j)ᵀ - (e j)ᵀ * e j) * e i - e i * (e j * (e j)ᵀ - (e j)ᵀ * e j) = B i j • e i) ∧
   IsLeast {W : Submodule ℂ (PrimrecConstCondition ι) | (∀ X ∈ W, mvPolynomialInProof_2 X W) ∧ ∀ i, e i ∈ W ∧ (e i)ᵀ ∈ W} submoduleInProof_681
-def SubfieldMatrixCondition_7 (U U' : Finset ι) : Prop := subfieldInProof_2 h ν submoduleInProof_681 submoduleInProof_686 U U' ∧ ∃ Ψ : Matrix ι ι (MvPolynomial (ι × ι) ℤ), (∀ p q, TotalDegreeCondition R (Ψ p q)) ∧
+def SubfieldMatrixCondition_7 (U U' : Finset ι) : Prop := subfieldInProof_2 h ν submoduleInProof_681 submoduleInProof_686 U U' ∧ ∃ Ψ : Matrix ι ι (MvPolynomial (ι × ι) ℤ), (∀ p q, SizeAtMost R (Ψ p q)) ∧
   let G := fun g : PrimrecConstCondition ι => Ψ.map (MvPolynomial.aeval fun i => g i.1 i.2)
   G 1 = 1 ∧ ∀ g : PrimrecConstCondition ι, g * (1 - inlGtInr U') = 1 - inlGtInr U' → (∀ C, subgroupEquiv_3 submoduleInProof_686 C → inlGtInr U' * C * inlGtInr U' * g = g * (inlGtInr U' * C * inlGtInr U')) →
     g.det = 1 → (∀ ζ ∈ Submonoid.closure (spectrum ℂ g), IsOfFinOrder ζ → ζ = 1) → G g * inlGtInr U' = g * inlGtInr U' ∧

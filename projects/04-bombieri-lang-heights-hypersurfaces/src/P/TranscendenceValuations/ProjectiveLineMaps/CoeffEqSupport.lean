@@ -397,13 +397,13 @@ theorem logLeSubmodule {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ]
     by_contra h
     have h' := mul_nonpos_of_nonpos_of_nonneg (le_of_not_gt h) hQ.le
     linarith
-  have differentiableOnEqExp := Real.log_le_log hlhs key2Impl
+  have argumentInProof_397 := Real.log_le_log hlhs key2Impl
   rw [Real.log_mul hExpIdentity_5.ne' hPosIdentity_10.ne', Real.log_mul ha'.ne' hQ.ne', Real.log_mul hQ2Impl.ne' hP'.ne',
     Real.log_mul hQ1Impl.ne' hP.ne', Real.log_mul hK2.ne' (inv_pos.mpr ha).ne', Real.log_pow,
     Real.log_inv, Real.log_prod (fun i _ => (X.valuePos_140 v M hM i).ne'),
-    Real.log_prod (fun i _ => (X.valuePos_140 v M' hM' i).ne')] at differentiableOnEqExp
+    Real.log_prod (fun i _ => (X.valuePos_140 v M' hM' i).ne')] at argumentInProof_397
   unfold X.submoduleInProof_43
-  push_cast at differentiableOnEqExp
+  push_cast at argumentInProof_397
   linarith
 
 end ProjectiveLineDynamics

@@ -32,10 +32,10 @@ theorem bGtRed : HeightTransferCondition_12 := by
   have hg' : PrimePadicValNatCondition g (2 * (k * R) * X) :=
     ⟨hg.1, fun t => (hg.2 t).trans (mul_le_mul_of_nonneg_left hX hValueEqZero_15)⟩
   have m1 := L.hMulGt hfg hg' S.hValuePos_2
-  have differentiableOnEqExp : ∀ v, normFinrank (s - (N v : A.idealMvPowerSeries)) ≤ T := fun v =>
+  have argumentInProof_397 : ∀ v, normFinrank (s - (N v : A.idealMvPowerSeries)) ≤ T := fun v =>
     (hF (s - (N v : A.idealMvPowerSeries)) 0).2.1.trans ((subLeAdd_11 hF s (C.le v)).trans hT)
   have prodEqMul := L.all Finset.univ (2 * T) (fun v P => IsUnit (P.2 (s - (N v : A.idealMvPowerSeries))))
-    fun v _ => L.unit _ T (sub_ne_zero.2 (hs v)) (differentiableOnEqExp v)
+    fun v _ => L.unit _ T (sub_ne_zero.2 (hs v)) (argumentInProof_397 v)
   have maxLeMaxRightMap : S.EvalGtNcardCondition 0 fun P : A.PrImpl => Function.Injective fun v => (N v : ZMod P.1) :=
     L.of_forall fun P hP v w e =>
       C.inj (aEqB_48 (hH.trans_le (S.hP P hP).1) (C.le v) (C.le w) e)

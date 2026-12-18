@@ -18,13 +18,13 @@ theorem rangeIdentity_2 (c : ad D.L ℝ z * matrixInProof_4 φ = 0) (x : MatrixM
     (show _ * _ = _ * _ from Matrix.ext fun i j => (congrFun e i).trans (by simp))
   rw [NormedSpace.exp_zero, Matrix.mul_one] at this
   exact congrFun (congrFun this i) 0
-theorem atTopElim (a : ∀ x, φ * ad H.L ℚ x = ad D.L ℚ (φ *ᵥ x) * φ) (c : ad D.L ℝ z * matrixInProof_4 φ = 0) (k : φᵀ * isKillingDistinct D.L ℚ * φ = q • isKillingDistinct H.L ℚ)
+theorem atTopElim (a : ∀ x, φ * ad H.L ℚ x = ad D.L ℚ (φ *ᵥ x) * φ) (c : ad D.L ℝ z * matrixInProof_4 φ = 0) (k : φᵀ * killingMatrix D.L ℚ * φ = q • killingMatrix H.L ℚ)
     (y u : MatrixMvPolynomialCondition H.n ℝ) : 𝐐[D, matrixInProof_4 φ *ᵥ y + z] (matrixInProof_4 φ *ᵥ u) (matrixInProof_4 φ *ᵥ u) = q * 𝐐[H, y] u u := by
   have t : matrixInProof_21 D.L (matrixInProof_4 φ *ᵥ y + z) * matrixInProof_4 φ = matrixInProof_4 φ * matrixInProof_21 H.L y :=
     addIdentity_74 mulIdentity_156 (mulIdentity_90 _ (powIdentity_80 (by rw [addIdentity_2, Matrix.add_mul, evalIdentity_40 a, c, add_zero])))
-  have k' : (matrixInProof_4 φ)ᵀ * isKillingDistinct D.L ℝ * matrixInProof_4 φ = (q : ℝ) • isKillingDistinct H.L ℝ := by
+  have k' : (matrixInProof_4 φ)ᵀ * killingMatrix D.L ℝ * matrixInProof_4 φ = (q : ℝ) • killingMatrix H.L ℝ := by
     rw [← FixedLocusForms.subInProof_13.matrixIdentity_296, ← FixedLocusForms.subInProof_13.matrixIdentity_296, show (matrixInProof_4 φ)ᵀ = matrixInProof_4 φᵀ from rfl, ← mulIdentity_4, ← mulIdentity_4, k, FixedLocusForms.subInProof_13.matrixIdentity_93]
-  show -((matrixInProof_4 φ *ᵥ u) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ matrixInProof_21 D.L _ *ᵥ matrixInProof_4 φ *ᵥ u) = q * -(u ⬝ᵥ isKillingDistinct H.L ℝ *ᵥ matrixInProof_21 H.L y *ᵥ u)
+  show -((matrixInProof_4 φ *ᵥ u) ⬝ᵥ killingMatrix D.L ℝ *ᵥ matrixInProof_21 D.L _ *ᵥ matrixInProof_4 φ *ᵥ u) = q * -(u ⬝ᵥ killingMatrix H.L ℝ *ᵥ matrixInProof_21 H.L y *ᵥ u)
   rw [mulVecMulVecCharZeroEq t, ← vecMul_transpose _ u, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, k', smul_mulVec, dotProduct_smul,
     smul_eq_mul, mul_neg]
 

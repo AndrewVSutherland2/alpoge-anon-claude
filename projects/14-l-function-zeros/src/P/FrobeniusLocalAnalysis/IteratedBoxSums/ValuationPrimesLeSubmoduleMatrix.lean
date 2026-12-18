@@ -117,14 +117,14 @@ theorem valuationPrimesLeSubmoduleMatrix : ∃ κ c : ℕ, ∀ E : LocalResoluti
     congr 1
     funext j
     rw [smul_smul]
-  have differentiableOnEqExp : ∀ j : Fin F.S.r, Real.log (Fintype.card (expIdentity E.w.D (F.S.N j))) ≤ E.Z ^ 8 := by
+  have argumentInProof_397 : ∀ j : Fin F.S.r, Real.log (Fintype.card (expIdentity E.w.D (F.S.N j))) ≤ E.Z ^ 8 := by
     intro j
     have hN1 : 1 ≤ F.S.N j := Nat.one_le_iff_ne_zero.2 (NeZero.ne _)
     have hj : (j : ℕ) ≤ F.r := by have h1 : (j : ℕ) < F.S.r := j.2; have h2 := F.r_eq; omega
     have hl := REqSubRightTheory.cardLePow_20 E (F.side j hj) hN1
     have hcd : (Fintype.card (expIdentity E.w.D (F.S.N j)) : ℝ) = (F.S.N j : ℝ) ^ Fintype.card E.w.D := by
       simp [expIdentity, Fintype.card_pi, ZMod.card]
-    have hAlgebraMapNeZero : 0 ≤ Real.log (F.S.N j : ℝ) := Real.log_nonneg (by exact_mod_cast hN1)
+    have argumentInProof_405 : 0 ≤ Real.log (F.S.N j : ℝ) := Real.log_nonneg (by exact_mod_cast hN1)
     have hPowEqLeTrans_6 : E.Z ^ 5 + 1 ≤ E.Z ^ 6 := by
       have h5 : 1 ≤ E.Z ^ 5 := one_le_pow₀ hZ1
       have h7 : 100 * E.Z ^ 5 ≤ E.Z * E.Z ^ 5 := mul_le_mul_of_nonneg_right hZImpl (by positivity)
@@ -132,14 +132,14 @@ theorem valuationPrimesLeSubmoduleMatrix : ∃ κ c : ℕ, ∀ E : LocalResoluti
       rw [e]; linarith
     rw [hcd, Real.log_pow]
     calc ((Fintype.card E.w.D : ℕ) : ℝ) * Real.log (F.S.N j) ≤ E.Z * ((E.Z ^ 5 + 1) * E.Z) :=
-          mul_le_mul (REqSubRightTheory.cardBound_19 E) hl hAlgebraMapNeZero (by linarith)
+          mul_le_mul (REqSubRightTheory.cardBound_19 E) hl argumentInProof_405 (by linarith)
       _ ≤ E.Z * (E.Z ^ 6 * E.Z) := by gcongr
       _ = E.Z ^ 8 := by ring
   have hF : ∀ j : Fin F.S.r, radius (entropyFiltration E.w.W (Zd F j)) ≤ E.Z ^ 4 := by
     intro j
     have h2 : radius (entropyFiltration E.w.W (Zd F j)) ^ 2 ≤ (E.Z ^ 4) ^ 2 := by
       rw [powEqLog E _ (hZIdentity j), show (E.Z ^ 4) ^ 2 = E.Z ^ 8 by ring]
-      exact differentiableOnEqExp j
+      exact argumentInProof_397 j
     exact (pow_le_pow_iff_left₀ (valueNonneg _) (by positivity) (by norm_num)).1 h2
   refine ⟨?_, ?_, ?_⟩
   · have hT := hc E hE (ν := Empty) (μ := Fin F.S.r) 0 (fun i => i.elim) (fun _ => 1)
@@ -147,7 +147,7 @@ theorem valuationPrimesLeSubmoduleMatrix : ∃ κ c : ℕ, ∀ E : LocalResoluti
       (fun j => (E.A)⁻¹ * (F.σ j).toNNReal)
       (by rw [Fintype.card_empty, Nat.cast_zero]; positivity)
       (by rw [Fintype.card_fin]; exact realInProof_42.trans (le_self_pow₀ hZ1 (by norm_num)))
-      (fun i => i.elim) (fun i => i.elim) hZIdentity differentiableOnEqExp (fun i => i.elim) ht1Impl
+      (fun i => i.elim) (fun i => i.elim) hZIdentity argumentInProof_397 (fun i => i.elim) ht1Impl
     rw [hw]
     simpa only [Finset.univ_eq_empty, spanEqZero, xIdentity] using hT
   · rw [hw]

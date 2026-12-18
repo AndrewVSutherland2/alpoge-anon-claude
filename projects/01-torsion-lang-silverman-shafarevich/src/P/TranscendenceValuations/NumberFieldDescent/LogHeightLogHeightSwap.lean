@@ -41,14 +41,14 @@ theorem hdivImpl {κ : Type} [Fintype κ] (r : κ → NumberFieldFinrankCarrier)
 
 theorem powBoundInProof_541 (g : ℕ) : (2 + g * g) * 2 ^ g ≤ EffectiveElimination.T 6 g := by
   have a0 : EffectiveElimination.Le 0 (EffectiveElimination.T 0 g) g := EffectiveElimination.Le.subInProof_2 (EffectiveElimination.xBound_2 0 g)
-  have h2 : EffectiveElimination.Le 2 (EffectiveElimination.T 0 g) (2 + g * g) := (EffectiveElimination.Le.ackBound (j := 1) (a := 2)).add (a0.mul a0)
-  have h3 : EffectiveElimination.Le 2 (EffectiveElimination.T 0 g) (2 ^ g) := (EffectiveElimination.Le.ackBound (j := 0) (a := 2)).pow a0
-  exact EffectiveElimination.cMFieldProperties 3 0 (h2.mul h3)
+  have h2 : EffectiveElimination.Le 2 (EffectiveElimination.T 0 g) (2 + g * g) := (EffectiveElimination.Le.of_le_65536 (j := 1) (a := 2)).add (a0.mul a0)
+  have h3 : EffectiveElimination.Le 2 (EffectiveElimination.T 0 g) (2 ^ g) := (EffectiveElimination.Le.of_le_65536 (j := 0) (a := 2)).pow a0
+  exact EffectiveElimination.le_T_of_tower_bound 3 0 (h2.mul h3)
 
 theorem mulBoundInProof_75 (n : ℕ) : 2 * n * n ≤ EffectiveElimination.T 10 n := by
   have a0 : EffectiveElimination.Le 0 (EffectiveElimination.T 0 n) n := EffectiveElimination.Le.subInProof_2 (EffectiveElimination.xBound_2 0 n)
-  have h1 : EffectiveElimination.Le 1 (EffectiveElimination.T 0 n) (2 * n) := (EffectiveElimination.Le.ackBound (j := 0) (a := 2)).mul a0
-  exact EffectiveElimination.cMFieldProperties 2 0 (h1.mul (a0.mono (k := 1)))
+  have h1 : EffectiveElimination.Le 1 (EffectiveElimination.T 0 n) (2 * n) := (EffectiveElimination.Le.of_le_65536 (j := 0) (a := 2)).mul a0
+  exact EffectiveElimination.le_T_of_tower_bound 2 0 (h1.mul (a0.mono (k := 1)))
 
 theorem logHeightBound_13 {κ : Type} [Fintype κ] (x : κ → NumberFieldFinrankCarrier) : logHeight x ≤ ∑ l, logHeight₁ (x l) := by
   classical
@@ -104,12 +104,12 @@ theorem aevalEqOptionEquivLeft (γ : Type) [Fintype γ] (g : ℕ) (R : MvPolynom
   rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum] at hs
   have hS1 : (∑ a ∈ R.support, ((R.coeff a).natAbs : ℝ)) ≤ 2 ^ g := by exact_mod_cast hsum
   have hA : (R.support.card : ℝ) ≤ 2 ^ g := by exact_mod_cast hcard
-  have differentiableOnEqExp : Real.log (R.support.card : ℝ) ≤ R.support.card := Real.log_le_self (Nat.cast_nonneg _)
+  have argumentInProof_397 : Real.log (R.support.card : ℝ) ≤ R.support.card := Real.log_le_self (Nat.cast_nonneg _)
   have hB : (0 : ℝ) ≤ g * g * U := mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) hU0Impl
   have hT : (((2 + g * g) * 2 ^ g : ℕ) : ℝ) ≤ (EffectiveElimination.T 6 g : ℕ) := by exact_mod_cast powBoundInProof_541 g
   push_cast at hT
   have hAB : (R.support.card : ℝ) * (g * g * U) ≤ 2 ^ g * (g * g * U) := mul_le_mul_of_nonneg_right hA hB
-  have h1 := mul_le_mul hd (differentiableOnEqExp.trans hA) (Real.log_natCast_nonneg _) hU0Impl
+  have h1 := mul_le_mul hd (argumentInProof_397.trans hA) (Real.log_natCast_nonneg _) hU0Impl
   have h2 := mul_le_mul_of_nonneg_left hS1 hU0Impl
   have hTU := mul_le_mul_of_nonneg_right hT hU0Impl
   linarith

@@ -111,7 +111,7 @@ def SystemSubmoduleCondition_6 : Prop := ∀ (s n : ℕ) (Q : System) (X : submo
 
 def ValuationConditionJumpCondition_5 : Prop := NumberFieldFinitePlaceCondition → ScaleAlgebraMapCondition → SubringMatrixCondition_2 → NumberFieldFinitePlaceCondition_41 → SystemNumberFieldCondition
 def ValuationConditionJumpCondition_6 : Prop := NumberFieldPlaceCondition → NumberFieldFinitePlaceCondition → ScaleAlgebraMapCondition → SubringMatrixCondition_2 → SystemNumberFieldCondition_3
-def ValuationConditionJumpCondition_4 : Prop := ∀ G, ValuationCondition G → CharZeroIntermediateFieldCondition_8 G (jump G)
+def ValuationConditionJumpCondition_4 : Prop := ∀ G, IsGrowthFunction G → CharZeroIntermediateFieldCondition_8 G (jump G)
 def LiftCondition_192 : Prop := V.DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → V.DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3 → CharZeroIsAlgClosedCondition_7 → ∀ G G', Lift G G' →
   SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → DerivationValuationCondition G → AlgebraicClosureFractionRingCarrier G'
 def LiftCondition_155 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → SystemCharZeroCondition_3 G'
@@ -124,7 +124,7 @@ def LiftCondition_147 : Prop := SubmoduleENNRealCondition → ScaleAlgebraMapCon
 def LiftValuationConditionCondition : Prop := SubmoduleENNRealCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → DerivationValuationCondition G → SystemSubmoduleCondition_3 G → SystemSubmoduleCondition_4 G'
 def LiftValuationConditionCondition_2 : Prop := NumberFieldPlaceCondition → NumberFieldFinitePlaceCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → DerivationValuationCondition G →
   SystemSubmoduleCondition_2 G → SystemSubmoduleCondition_4 G → FactorialSubmoduleCondition G → SystemSubmoduleCondition_6 G'
-def ValuationConditionCondition_27 : Prop := NumberFieldFinitePlaceCondition → SystemNumberFieldCondition → SystemNumberFieldCondition_3 → ∀ G G', ValuationCondition G → CharZeroIntermediateFieldCondition_8 G G' →
+def ValuationConditionCondition_27 : Prop := NumberFieldFinitePlaceCondition → SystemNumberFieldCondition → SystemNumberFieldCondition_3 → ∀ G G', IsGrowthFunction G → CharZeroIntermediateFieldCondition_8 G G' →
   NormedAddCommGroupInnerProduct_3 G → SystemSubmoduleCondition_6 G → SystemCondition G'
 
 end Arithmetic.MilnorWood.Cone

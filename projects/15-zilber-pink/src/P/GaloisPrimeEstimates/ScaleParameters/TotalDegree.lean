@@ -198,7 +198,7 @@ theorem PairMemDomUpperData.mulEqSpan {q : ℕ} [NeZero q] {ι : Type} (s : Fins
   have frameInProof_2 : S ≤ 3 * N * G₀ := by rw [hSdef]; nlinarith
   have hLogNonneg : 0 ≤ Real.log (2 * S / e₀) := Real.log_nonneg ((le_div_iff₀ he₀).2 (by linarith))
   have hLogBound_38 : Real.log N ≤ sc.T := (Real.log_le_iff_le_exp (by linarith)).2 hN'
-  have differentiableOnEqExp : Real.log (2 * S / e₀) ≤ 3 * sc.T := by
+  have argumentInProof_397 : Real.log (2 * S / e₀) ≤ 3 * sc.T := by
     have h6Impl : 2 * S / e₀ ≤ 6 * N * (G₀ / e₀) := by
       rw [div_le_iff₀ he₀, mul_assoc, div_mul_cancel₀ _ he₀.ne']
       linarith
@@ -212,7 +212,7 @@ theorem PairMemDomUpperData.mulEqSpan {q : ℕ} [NeZero q] {ι : Type} (s : Fins
           linarith
       _ ≤ 3 * sc.T := by linarith
   have hmid : 2000 * N * S * Real.log (2 * S / e₀) ≤ 2000 * N * (3 * N * G₀) * (3 * sc.T) :=
-    mul_le_mul (mul_le_mul_of_nonneg_left frameInProof_2 (by positivity)) differentiableOnEqExp hLogNonneg (by nlinarith)
+    mul_le_mul (mul_le_mul_of_nonneg_left frameInProof_2 (by positivity)) argumentInProof_397 hLogNonneg (by nlinarith)
   have hH : (N : ℝ) * G₀ + 2000 * N * S * Real.log (2 * S / e₀) ≤ sc.G := by nlinarith
   have hPowEqLeRfl : 2 * S ≤ sc.G := by nlinarith
   have hΛ : 8 * S * N ^ 3 * (N * G₀ + 2000 * N * S * Real.log (2 * S / e₀)) / (sc.e / 2) ^ 3 ≤ sc.ω.Λ := by

@@ -42,7 +42,7 @@ private theorem cellIndicatorLeS (K ε : ℝ) (hε : 0 < ε) : ∃ q₀ : ℕ, �
   have := hq₀ Q hQ G (hmodImpl _ hF) D Z (fun z => by simpa only [one_div_mul_eq_div] using h1 z) h2
   linarith
 
-private theorem cellIndicatorPos (F : Flat) (pos : Λ → EuclideanPlane) (e : weierstrassCurveSubmodule → Λ) {Q : Type} [Fintype Q] [DecidableEq Q]
+private theorem approx_cellIndicator_of_tensorPower (F : Flat) (pos : Λ → EuclideanPlane) (e : CellLeg → Λ) {Q : Type} [Fintype Q] [DecidableEq Q]
     [Nonempty Q] {x : (∀ v, X v) → ℚ} {b : (∀ v, Y v) → ℚ} (hb : Integral b) {B s H c η acc : ℝ} {l J : ℕ}
     (hX : ∑ v, Real.log (Fintype.card (X v)) ≤ B) (hY : ∑ v, Real.log (Fintype.card (Y v)) ≤ B)
     (hb' : ∀ z, |(b z : ℝ)| ≤ Real.exp B) (hη : 0 ≤ η) (hJImpl : (J : ℝ) ≤ Real.exp (η * l))
@@ -51,7 +51,7 @@ private theorem cellIndicatorPos (F : Flat) (pos : Λ → EuclideanPlane) (e : w
     F.CondSuccCondition (cellIndicator (Fin l → Q)) (pos ∘ e) (1 / 2) (acc + Real.exp ((η + 3 * B - c) * l))
       (Real.exp ((η + 3 * B + H) * l)) ((s + F.val (labelledTensor b pos) + F.g pos * η) * l) := by
   have hcard := IntegralAccTheory.expBound_50 hX hY l
-  have differentiableOnEqExp : Real.log J ≤ η * l := by
+  have argumentInProof_397 : Real.log J ≤ η * l := by
     rcases J.eq_zero_or_pos with rfl | hJ0Impl
     · simpa using mul_nonneg hη l.cast_nonneg
     · exact (Real.log_le_iff_le_exp (Nat.cast_pos.2 hJ0Impl)).2 hJImpl
@@ -67,9 +67,9 @@ private theorem cellIndicatorPos (F : Flat) (pos : Λ → EuclideanPlane) (e : w
     rfl
   refine (h2.fillPush e fun _ _ => Classical.arbitrary Q).mono ?_ (hValueNonneg_35 H) ?_
   · simpa only [sub_eq_add_neg] using add_le_add_right (hValueNonneg_35 (-c)) acc
-  · linarith [mul_le_mul_of_nonneg_left differentiableOnEqExp (F.valueNonneg_17 pos)]
+  · linarith [mul_le_mul_of_nonneg_left argumentInProof_397 (F.valueNonneg_17 pos)]
 
-theorem Flat.subst (F : Flat) (hF : F.MemUnivCondition) (pos : Λ → EuclideanPlane) (e : weierstrassCurveSubmodule → Λ) (he : ∀ l, pos (e l) = euclideanSpaceSingle l)
+theorem Flat.subst (F : Flat) (hF : F.MemUnivCondition) (pos : Λ → EuclideanPlane) (e : CellLeg → Λ) (he : ∀ l, pos (e l) = euclideanSpaceSingle l)
     {Q : Type} [Fintype Q] [DecidableEq Q] [Nontrivial Q] {x : (∀ v, X v) → ℚ} {b : (∀ v, Y v) → ℚ}
     (hb : Integral b) (h : MemExpCondition MemConstMaxMaxData.memUniv (push e (cellIndicator Q)) (tensorKroneckerProduct x b)) {B s H c : ℝ}
     (hX : ∑ v, Real.log (Fintype.card (X v)) ≤ B) (hY : ∑ v, Real.log (Fintype.card (Y v)) ≤ B)
@@ -90,7 +90,7 @@ theorem Flat.subst (F : Flat) (hF : F.MemUnivCondition) (pos : Λ → EuclideanP
     have hcard : (Fintype.card (Fin l → Q) : ℝ) = Real.exp (Real.log (Fintype.card Q) * l) := by
       rw [mul_comm, Real.exp_nat_mul, Real.exp_log (by positivity)]
       simp
-    have valuationAlgebraMap_5 := cellIndicatorPos F pos e hb hX hY hb' hη.le hJImpl hrel hl
+    have valuationAlgebraMap_5 := approx_cellIndicator_of_tensorPower F pos e hb hX hY hb' hη.le hJImpl hrel hl
     rw [show pos ∘ e = euclideanSpaceSingle from funext he] at valuationAlgebraMap_5
     have hmainImpl := hq₀ (Fin l → Q) ?_ F hF _ (valuationAlgebraMap_5.mono ?_ ?_ le_rfl)
     · rw [hcard, Real.log_exp] at hmainImpl

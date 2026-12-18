@@ -8,7 +8,7 @@ namespace Arithmetic.V.BoundedDegreeImpl.ExplicitInequalitiesImpl
 open AbcStatement NumberField Height Module Arithmetic.V.EffectiveForm
 
 def ValuationConditionENNRealCondition : Prop :=
-  ValuationConditionJumpCondition → ∀ G : ℕ → ℕ, ValuationCondition G → ValuationCondition (eNNReal_5 G) ∧ ∀ b, G b ≤ eNNReal_5 G b
+  GrowthIterationLaws → ∀ G : ℕ → ℕ, IsGrowthFunction G → IsGrowthFunction (eNNReal_5 G) ∧ ∀ b, G b ≤ eNNReal_5 G b
 
 def ArithmeticBoundedDegreeCondition : Prop :=
   ∀ G H : ℕ → ℕ, (∀ b, G b ≤ H b) → AbcStatementPairCondition G (atSum G) → AbcStatementPairCondition H (atSum H)

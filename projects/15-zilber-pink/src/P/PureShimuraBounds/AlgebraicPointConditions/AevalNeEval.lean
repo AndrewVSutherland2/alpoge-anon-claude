@@ -117,7 +117,7 @@ theorem evalEqZero_78 (v : MvPolynomialEvalCondition_5 X θ univ R V) {x : κ' �
   have : mulIdentity (sAImpl b) (Fintype.card κ') 0 := ⟨c'⟩
   have := (logDet.subringLinearMap (s := sAImpl b) g).comp
   have i := ((colLeSpan ((κ → Fin (R + 1)) → (κ → Fin (R + 1)) → ℂ) κ' _ (fun p => ∃ z : κ → ℂ, MatrixCardCondition X θ θ' (z, p.2) ∧
-    ∀ l, ∑ m, p.1 l m * ∏ i, z i ^ (m i : ℕ) = 0) a ((sAImpl b).factorialBoundIdentity 23) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) (aMembership_2 (sAImpl b) 23)).2 _ (mem_insert _ _)).1
+    ∀ l, ∑ m, p.1 l m * ∏ i, z i ^ (m i : ℕ) = 0) a ((sAImpl b).factorialBoundIdentity 23) (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) (aMembership_2 (sAImpl b) 23)).2 _ (mem_insert _ _)).1
   have q : ∀ y ∈ X, ∀ s : ℂ, s ≠ 0 → ((∀ l, ∑ m, a l m * ∏ i, (s • θ y) i ^ (m i : ℕ) = 0) ↔ y ∈ V) := fun y u s s0 => by
     rw [r, forall_mem_image, e]
     refine (forall₂_congr fun P p => ?_).trans (and_iff_right u).symm

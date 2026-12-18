@@ -81,12 +81,12 @@ private lemma coeffEqAlgebraMap_3 (hR : IsField R) {δ : ℕ} {G : SubfieldWittV
         ρ.coeff 0 * aeval x (pderiv l G) := by
   let _ : Field R := hR.toField
   have hX : ∀ j, X j ∈ subalgebraInProof_108 R := fun j => subalgebraIffCoeff.2 (h.2.1 j).2
-  obtain ⟨z, hz, hValueEqZero_22⟩ := mulEqOne_51 (hX i)
+  obtain ⟨z, hz, argumentInProof_423⟩ := mulEqOne_51 (hX i)
     (by rw [(h.2.1 i).1]; exact isUnit_iff_ne_zero.2 hi)
   have hc : ∀ a : R, (algebraMap R R⸨X⸩ a).coeff 0 = a := fun a => by
     rw [algebraMapEqHahnSeries]; simp
   have hxz : x i * z.coeff 0 = 1 := by
-    have := congrArg (fun f : R⸨X⸩ => f.coeff 0) hValueEqZero_22
+    have := congrArg (fun f : R⸨X⸩ => f.coeff 0) argumentInProof_423
     simp only [coeffIdentity_92 (hX i) hz, (h.2.1 i).1] at this
     simpa using this
   set u := algebraMap R R⸨X⸩ (x i) * z with starProjectionInProof
@@ -99,11 +99,11 @@ private lemma coeffEqAlgebraMap_3 (hR : IsField R) {δ : ℕ} {G : SubfieldWittV
     refine IsUnit.of_mul_eq_one (X i * algebraMap R R⸨X⸩ (x i)⁻¹) ?_
     calc u * (X i * algebraMap R R⸨X⸩ (x i)⁻¹)
         = algebraMap R R⸨X⸩ (x i * (x i)⁻¹) * (X i * z) := by rw [starProjectionInProof, map_mul]; ring
-      _ = 1 := by rw [mul_inv_cancel₀ hi, map_one, hValueEqZero_22, one_mul]
+      _ = 1 := by rw [mul_inv_cancel₀ hi, map_one, argumentInProof_423, one_mul]
   refine ⟨fun j => u * X j, fun j => ⟨Subalgebra.mul_mem _ hu (hX j), by rw [huX, (h.2.1 j).1]⟩,
     ?_, ?_, SingleZeroMulEqSmulAdjoinEqTheory.mulIdentity_546 X u hunit huX, fun l => ?_⟩
   · simp only [starProjectionInProof]
-    rw [mul_assoc, mul_comm z, hValueEqZero_22, mul_one]
+    rw [mul_assoc, mul_comm z, argumentInProof_423, mul_one]
   · rw [aevalEqAlgebraMap_3 hG, h.1, mul_zero]
   · simp only
     rw [powerSeriesIdentity_3 hu (hX _), powerSeriesIdentity_3 hu (hX _), hu0, (h.2.1 _).1, (h.2.1 _).1,

@@ -17,7 +17,7 @@ theorem logBound_656 {H : ℝ} (hH : 2 ≤ H) : 1 + log H ≤ 3 * log H := by
 theorem logBound_6 {q A n : ℕ} {H : ℝ} (hH : 2 ≤ H) :
     ((q : ℝ) - 1 - 1 / ((n : ℝ) + 1)) * A * (1 + log H) ≤ ((3 * q * A : ℕ) : ℝ) * log H := by
   have hL := logBound_656 hH
-  have differentiableOnEqExp : 0 ≤ log H := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ log H := Real.log_nonneg (by linarith)
   have hpos : 0 ≤ 1 + log H := by linarith
   have hinv : 0 ≤ 1 / ((n : ℝ) + 1) := by positivity
   have hA : (0 : ℝ) ≤ A := Nat.cast_nonneg A

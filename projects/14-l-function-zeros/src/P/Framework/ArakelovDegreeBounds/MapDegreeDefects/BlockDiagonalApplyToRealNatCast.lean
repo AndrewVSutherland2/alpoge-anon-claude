@@ -97,7 +97,7 @@ theorem logUniv_4 {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec) {S :
     (h : A.SubSupportMonomialCondition (existsMatrixDiagonal n (rationalImage g S)) (α - r) s) :
     A.SubSupportMonomialCondition (existsMatrixDiagonal n S) α (s + n * A.globalImageDefect g S - n * logRowSupportCost g) := by
   rw [← evalDistinctIdentity_16] at h
-  have := SubSupportMonomialCondition.evalDistinctElim (α := α) (injectiveMatrix_28 n hg) (by simpa using logLeR n hr) h
+  have := SubSupportMonomialCondition.of_rationalImage (α := α) (injectiveMatrix_28 n hg) (by simpa using logLeR n hr) h
   rwa [primesENNRealIdentity_6, logUnivIdentity_4, ENNReal.toReal_mul, ENNReal.toReal_natCast,
     ← ArithmeticGaussianGeometry.primesENNRealIdentity (ArithmeticGaussianGeometry.summableFinrankNe g hS)] at this
 

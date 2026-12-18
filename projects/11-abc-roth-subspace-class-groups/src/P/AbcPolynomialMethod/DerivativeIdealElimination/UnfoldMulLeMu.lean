@@ -33,9 +33,9 @@ theorem unfoldMulLeMu : ExistsAuxPolynomialOfSteps := by
   obtain ⟨ha0, hsq⟩ := hAdjoinMembership p hDvdMulOfDvdRightIdentity
   obtain ⟨α, β, depInProof_134, hprim, hind⟩ := splittingFieldInProof p n d F (by omega) hF.1 ha0 hsq
   obtain ⟨Q, hAevalGtElim, hQ, hQMemSubfield⟩ := boundsInProof p α β hprim
-  obtain ⟨f, δ, rEqZero, hfh, hδ, argumentInProof_366⟩ := naturalInProof_54 n e p hn (by omega) (ResidueGeometry.PrimeFieldClosure p) Q e hAevalGtElim hQ le_rfl
+  obtain ⟨f, δ, argumentInProof_438, hfh, hδ, argumentInProof_366⟩ := naturalInProof_54 n e p hn (by omega) (ResidueGeometry.PrimeFieldClosure p) Q e hAevalGtElim hQ le_rfl
   refine ⟨grpOver p _ _ (X 0 * X 1) ^ (2 * h), ?_, hNV p n h F x y hn hpxy⟩
-  refine grpOverMemNull hprimInProof_4 hn rEqZero hfh (by omega) hMulEqMulLeMul hQ argumentInProof_366 (fun I hI => ?_) hAddBound_31 hAddBound_30
+  refine grpOverMemNull hprimInProof_4 hn argumentInProof_438 hfh (by omega) hMulEqMulLeMul hQ argumentInProof_366 (fun I hI => ?_) hAddBound_31 hAddBound_30
   refine grpOverMemSubmodule_5 hRootInProof_3 h6Impl ofSymmApply hn (by omega) hF.1 depInProof_134 hprim hind hQ hQMemSubfield hIntermediateFieldNonneg
       (by omega) hκ hlam hs
     inlInProof_57 hAddBound_31 hτ1 hAddBound_30 hτ2 hAddBound_34 I ?_

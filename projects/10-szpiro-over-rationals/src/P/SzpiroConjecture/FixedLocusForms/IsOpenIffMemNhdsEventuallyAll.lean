@@ -63,14 +63,14 @@ private lemma mulBoundInProof_433 (hE : CuspFormAnalyticOnNhdCondition) {M : ℕ
     have hpre : IsPreconnected upperHalfPlaneSet := (convex_halfSpace_im_gt 0).isPreconnected
     have heq := han.eqOn_of_preconnected_of_eventuallyEq analyticOnNhd_const hpre τ.2 hconst
     have hc0 : (c : ℂ) ≠ 0 := by exact_mod_cast (by omega : c ≠ 0)
-    have rEqZero : (f : ℍ → ℂ) = 0 := by
+    have argumentInProof_438 : (f : ℍ → ℂ) = 0 := by
       funext σ
       have h2 : HasDerivAt g 0 σ := (hasDerivAt_const (σ : ℂ) (g τ)).congr_of_eventuallyEq
         (Filter.eventuallyEq_of_mem (hU.mem_nhds σ.2) heq)
       have := (hderImpl σ).unique h2
       simpa [hc0, Real.pi_ne_zero, Complex.I_ne_zero] using this
     have h1 := hf 1
-    rw [rEqZero, qExpansion_zero] at h1
+    rw [argumentInProof_438, qExpansion_zero] at h1
     simp at h1
     exact ha (by exact_mod_cast h1.symm)
   · exact hle

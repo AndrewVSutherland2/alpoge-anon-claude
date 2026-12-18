@@ -88,7 +88,7 @@ theorem iicLeMul (t : ℝ) (ht : 1 ≤ t) :
   have ht0Impl : 0 ≤ t := by linarith
   have hsq : 0 < √t := Real.sqrt_pos.mpr (by linarith)
   have he : 0 < Real.exp 1 := Real.exp_pos 1
-  have differentiableOnEqExp : Real.log t ≤ 2 * √t / Real.exp 1 := by
+  have argumentInProof_397 : Real.log t ≤ 2 * √t / Real.exp 1 := by
     have h1 := Real.log_le_sub_one_of_pos (div_pos hsq he)
     rw [Real.log_div hsq.ne' he.ne', Real.log_exp, Real.log_sqrt ht0Impl] at h1
     rw [mul_div_assoc]

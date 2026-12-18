@@ -13,11 +13,11 @@ open Arithmetic.V.EffectiveForm Arithmetic.CompleteVarieties.LiftCondition_21 Va
 section Bounds
 variable {G : ℕ → ℕ}
 
-private theorem bStrictBound (hG : ValuationCondition G) (b : ℕ) : b < G b := by
+private theorem bStrictBound (hG : IsGrowthFunction G) (b : ℕ) : b < G b := by
   have := (Nat.le_self_pow (by omega : b + 2 ≠ 0) (b + 2)).trans (hG.2 b)
   omega
 
-private theorem addLePow_195 (hG : ValuationCondition G) (i b : ℕ) : b + i ≤ G^[i] b := by
+private theorem addLePow_195 (hG : IsGrowthFunction G) (i b : ℕ) : b + i ≤ G^[i] b := by
   induction i with
   | zero => exact le_rfl
   | succ i ih =>
@@ -25,7 +25,7 @@ private theorem addLePow_195 (hG : ValuationCondition G) (i b : ℕ) : b + i ≤
     have := bStrictBound hG (G^[i] b)
     omega
 
-private theorem powBoundInProof_132 (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
+private theorem powBoundInProof_132 (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
     G^[i] b ≤ G^[j] b' := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [Function.iterate_add_apply]
@@ -40,7 +40,7 @@ private theorem algOfSize_4 {τ R : Type} [CommRing R] {g g' : ℕ} {y : τ → 
 
 theorem liftCondition_112 : LiftCondition_21 := by
   intro hDF hMulDistinct_2 hFE G G' hJImpl hL g k _ _ V q s 𝒜 aevalEqPolynomial K D φ κ h i hsize hderImpl hU hK hκ hD hh O hO
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   obtain ⟨I, d, u, hd, ⟨c, hOneBound_27, hc⟩, hu, hvImpl⟩ :=
     hDF k V (𝒜.U i) s (𝒜.t i) K D (φ • dimInProof_4 𝒜.τ) κ h O hU (𝒜.coordinates i) hK hκ hD hh.1 hO
   let y : Fin V.dim → V.K := 𝒜.t i ∘ I
@@ -51,8 +51,8 @@ theorem liftCondition_112 : LiftCondition_21 := by
   have hValueNonneg_22 : κ ≠ 0 := by
     obtain ⟨x, hx⟩ := hU
     exact (div_ne_zero_iff.1 (hκ x hx).1).1
-  have hConstantCoeffEqZero : φ ≠ 0 := fun h0 => hK.1 (by rw [h0, zero_smul])
-  have hcJ : c * arithmeticEqMvPolynomial (fun j => aevalEqPolynomial j) y ≠ 0 := hform ▸ mul_ne_zero (inv_ne_zero hValueNonneg_22) hConstantCoeffEqZero
+  have argumentInProof_407 : φ ≠ 0 := fun h0 => hK.1 (by rw [h0, zero_smul])
+  have hcJ : c * arithmeticEqMvPolynomial (fun j => aevalEqPolynomial j) y ≠ 0 := hform ▸ mul_ne_zero (inv_ne_zero hValueNonneg_22) argumentInProof_407
   have hc0 : c ≠ 0 := left_ne_zero_of_mul hcJ
   have hJ0Impl : arithmeticEqMvPolynomial (fun j => aevalEqPolynomial j) y ≠ 0 := right_ne_zero_of_mul hcJ
   have hAlgebraMapEqSub : κ / φ * arithmeticEqMvPolynomial (fun j => aevalEqPolynomial j) y = c⁻¹ := by

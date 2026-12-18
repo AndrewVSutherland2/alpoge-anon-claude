@@ -18,9 +18,9 @@ private theorem sqrtBound_3 {m k g R : ℕ} {hp H S FS d E T : ℝ} (hd : 1 ≤ 
     apply mul_le_mul_of_nonneg_right _ hH
     rw [mul_one_div, div_le_div_iff₀ (by positivity) hg, one_mul]
     nlinarith
-  have differentiableOnEqExp : Real.log R ≤ R := (Real.log_le_sub_one_of_pos (by exact_mod_cast hR)).trans (by linarith)
+  have argumentInProof_397 : Real.log R ≤ R := (Real.log_le_sub_one_of_pos (by exact_mod_cast hR)).trans (by linarith)
   have h2 : (m + 2 : ℝ) * d * Real.log R ≤ (m + 2) * d * R :=
-    mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+    mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
   have h3 : ((m : ℝ) * E + (m + 2) * R) * d ≤ T * d := mul_le_mul_of_nonneg_right hT hd0Impl.le
   rw [div_le_iff₀ hd0Impl]
   have e1 : (m * (S / d) + (k + 1 / (g + 1) : ℝ) * (H / d) + T) * d =

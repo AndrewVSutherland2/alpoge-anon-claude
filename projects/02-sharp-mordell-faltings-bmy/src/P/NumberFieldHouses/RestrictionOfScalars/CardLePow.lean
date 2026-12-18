@@ -103,7 +103,7 @@ theorem clogLeLog_3 (d : ℕ) (hd : 1 ≤ d) : (Nat.clog 2 d : ℝ) ≤ 1 + 3 / 
     rw [ht] at hlt
     change 2 ^ t < d at hlt
     have hlt' : (2 : ℝ) ^ t < d := by exact_mod_cast hlt
-    have differentiableOnEqExp : (t : ℝ) * Real.log 2 < Real.log d := by
+    have argumentInProof_397 : (t : ℝ) * Real.log 2 < Real.log d := by
       rw [← Real.log_pow]
       exact Real.log_lt_log (by positivity) hlt'
     have h2 := Real.log_two_gt_d9
@@ -214,14 +214,14 @@ theorem cardLePow {d n : ℕ} (hd : 1 ≤ d) (hn : 0 < n) {l H : ℝ} (hl : 0 �
   have h32 : Real.log 32 = 5 * Real.log 2 := by
     rw [show (32 : ℝ) = 2 ^ 5 by norm_num, Real.log_pow]
     norm_num
-  have differentiableOnEqExp : Real.log (2 * (32 * (d : ℝ) ^ (Nat.clog 2 d + 3) * Real.exp l * H)) =
+  have argumentInProof_397 : Real.log (2 * (32 * (d : ℝ) ^ (Nat.clog 2 d + 3) * Real.exp l * H)) =
       6 * Real.log 2 + ((Nat.clog 2 d : ℝ) + 3) * Real.log d + l + Real.log H := by
     rw [Real.log_mul (by norm_num) (by positivity), Real.log_mul (by positivity) (by positivity),
       Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by positivity),
       Real.log_pow, Real.log_exp, h32]
     push_cast
     ring
-  rw [differentiableOnEqExp]
+  rw [argumentInProof_397]
   have h2 := Real.log_two_lt_d9
   have h2' := Real.log_two_gt_d9
   set N := (n : ℝ) ^ 3

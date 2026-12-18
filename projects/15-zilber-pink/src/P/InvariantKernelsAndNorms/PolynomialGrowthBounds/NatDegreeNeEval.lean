@@ -23,7 +23,7 @@ variable {κ : Type} [Fintype κ] [DecidableEq κ] {M : Matrix κ κ ℚ} (g : I
 include g l h
 theorem subgroupDet : subgroupInProof_24 (j + 5) R M.det := by
   rw [det_apply]
-  refine subgroupInProof_24.mprInProof g (Fintype.card_perm (α := κ) ▸ (Le.subInProof_2 l).primrecGtFactorial) fun σ => ?_
+  refine subgroupInProof_24.mprInProof g (Fintype.card_perm (α := κ) ▸ (Le.subInProof_2 l).factorial) fun σ => ?_
   have : subgroupInProof_24 (j + 2) R (∏ i, M (σ i) i) := ⟨_, heightLeMul _ fun i => (h _ i).matrixAckMembership g, Le.pow (fun _ => le_rfl) (.subInProof_2 l)⟩
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with e | e <;> rw [e]
   · rwa [one_smul]

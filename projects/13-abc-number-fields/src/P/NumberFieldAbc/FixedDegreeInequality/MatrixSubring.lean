@@ -145,7 +145,7 @@ theorem isFractionRingDivSurjective_2 : NumberFieldFinitePlaceCondition_16 := by
   have hm : m ≠ 0 := nonZeroDivisors.ne_zero hm0
   have isHomogeneousGt : algebraMap (𝓞 F) F m ≠ 0 :=
     (map_ne_zero_iff _ (IsFractionRing.injective (𝓞 F) F)).2 hm
-  set submoduleInProof_12 := FinitePlace.maximalIdeal w with hMvPolynomialEqZero_2
+  set submoduleInProof_12 := FinitePlace.maximalIdeal w with argumentInProof_415
   have hmax : submoduleInProof_12.asIdeal.IsMaximal := submoduleInProof_12.isMaximal
   obtain ⟨e, I, hI, hIP⟩ := idealEqAsIdeal submoduleInProof_12.asIdeal hmax.ne_top hm
   have hsup : I ⊔ submoduleInProof_12.asIdeal = ⊤ :=
@@ -176,7 +176,7 @@ theorem isFractionRingDivSurjective_2 : NumberFieldFinitePlaceCondition_16 := by
       have hle' := Ideal.IsPrime.le_of_pow_le hle
       have heq := hmax.eq_of_le (FinitePlace.maximalIdeal v).isPrime.ne_top hle'
       apply hvImpl
-      rw [← FinitePlace.maximalIdeal_inj, ← hMvPolynomialEqZero_2]
+      rw [← FinitePlace.maximalIdeal_inj, ← argumentInProof_415]
       exact (HeightOneSpectrum.ext heq).symm
     obtain ⟨q, hq, hqv⟩ := Set.not_subset.1 hnle
     obtain ⟨t, ht⟩ := hmul q hq c hc

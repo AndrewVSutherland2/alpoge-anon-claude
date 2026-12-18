@@ -91,10 +91,10 @@ theorem logStrictBound_10 (hD : D.ValuationCondition ε γ₀) {κ lam ρ : ℝ}
       ∃ d : D.J → ℕ, ∀ j, 0 < d j ∧
       Real.log m + (lam - κ) * D.γ j / D.lengthInProof j - ρ ≤ Real.log (d j) ∧
       Real.log (d j) ≤ Real.log m + (lam - κ) * D.γ j / D.lengthInProof j := by
-  have differentiableOnEqExp : ∀ c : ℝ, ∀ᶠ m : ℕ in atTop, c ≤ Real.log m := fun c =>
+  have argumentInProof_397 : ∀ c : ℝ, ∀ᶠ m : ℕ in atTop, c ≤ Real.log m := fun c =>
     (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop c
   obtain ⟨m, hm0, hm1, hm2Impl⟩ := ((eventually_gt_atTop 0).and ((eventually_all.2 fun j =>
-    differentiableOnEqExp (ρ + lam * (D.lengthInProof j / (4 * ρ) + 1 / 2))).and (logPos_13 hρ))).exists
+    argumentInProof_397 (ρ + lam * (D.lengthInProof j / (4 * ρ) + 1 / 2))).and (logPos_13 hρ))).exists
   choose d hd using fun j => hm2Impl ((lam - κ) * D.γ j / D.lengthInProof j)
     (div_nonneg (mul_nonneg (sub_nonneg.2 hκ) (hD.hValueNonneg_12 j)) (hD.valuePos_39 j).le)
   exact ⟨m, hm0, hm1, d, hd⟩
@@ -161,13 +161,13 @@ theorem polynomialDistinct_3 {T : FamImpl B Z W V X} {y : V → EuclideanPlane} 
     linarith
   obtain ⟨l₀, hl₀⟩ :=
     addEqSym F hD hc hR hγ hy T (subsetConvexHull y) hκ (by positivity : (0 : ℝ) < ε' / 3) h
-  obtain ⟨l, hAlgebraMapNeZero, hl⟩ := ((eventually_gt_atTop 0).and ((Real.tendsto_log_atTop.comp
+  obtain ⟨l, argumentInProof_405, hl⟩ := ((eventually_gt_atTop 0).and ((Real.tendsto_log_atTop.comp
     tendsto_natCast_atTop_atTop).eventually_ge_atTop (max κ (l₀ : ℝ)))).exists
   obtain ⟨hLamEqMulNonneg_2, hLogMaxLeIff⟩ : κ ≤ Real.log l ∧ (l₀ : ℝ) ≤ Real.log l := max_le_iff.1 hl
   obtain ⟨ρ, hρ, realInProof_79⟩ :=
     exists_pos_mul_lt (by positivity : (0 : ℝ) < ε' / 3) (∑ j, (D.lengthInProof j + Real.log l))
   obtain ⟨m, hm0, hm, d, hd⟩ := logStrictBound_10 hD hLamEqMulNonneg_2 hρ
-  have : Nonempty (Fin l) := ⟨⟨0, hAlgebraMapNeZero⟩⟩
+  have : Nonempty (Fin l) := ⟨⟨0, argumentInProof_405⟩⟩
   have : Nonempty (Fin m) := ⟨⟨0, hm0⟩⟩
   have : ∀ j, Nonempty (Fin (d j)) := fun j => ⟨⟨0, (hd j).1⟩⟩
   by_contra hcon

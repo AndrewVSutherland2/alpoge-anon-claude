@@ -46,7 +46,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.subIff_12 (n : ℕ) {C₀ :
           gcongr <;> nlinarith
       _ = A ^ (n + 3) * s.J ^ 20 := by ring
       _ ≤ b := hbase
-  have heightLeFinrank : ∀ k, (s.logHeightLeFinrank_2 n C₀ k : ℝ) = b ^ k + 2 := fun k => by simp [Sc.logHeightLeFinrank_2, hb]
+  have heightLeFinrank : ∀ k, (s.powAddTwo n C₀ k : ℝ) = b ^ k + 2 := fun k => by simp [Sc.powAddTwo, hb]
   have hbkImpl : ∀ k : ℕ, 1 ≤ b ^ k := fun k => one_le_pow₀ (by linarith)
   refine ⟨hJImpl, ht, hn, htlImpl, by linarith, ?_, fun k hk => ?_, ?_, fun k => ?_, fun k => ?_, hp1⟩
   · have hti : s.tiImpl 3 ≤ 1 := pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ (by linarith))
@@ -54,7 +54,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.subIff_12 (n : ℕ) {C₀ :
       _ = s.lam ^ 3 * entropyDistBound s := by ring
       _ ≤ 1 := hκ.trans hti
   · have hk' : (k : ℝ) + 1 ≤ 2 * n + 52 := by exact_mod_cast (by omega : k + 1 ≤ 2 * n + 52)
-    calc Real.log (s.logHeightLeFinrank_2 n C₀ k) ≤ Real.log (b ^ (k + 1)) :=
+    calc Real.log (s.powAddTwo n C₀ k) ≤ Real.log (b ^ (k + 1)) :=
           Real.log_le_log (by rw [heightLeFinrank]; positivity) (by rw [heightLeFinrank, pow_succ]; nlinarith [hbkImpl k])
       _ = (k + 1) * s.logSubIff n C₀ := by rw [Real.log_pow, Sc.logSubIff]; push_cast; rfl
       _ ≤ (2 * n + 52) * (((n + 4) * C₀ + 21) * s.t) := by

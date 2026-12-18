@@ -108,7 +108,7 @@ def CharZeroIntermediateFieldCondition_2 : Prop := ArithmeticCondition_372 G ∧
 
 def LiftIsFieldCondition_3 : Prop := InfiniteMvPolynomialCondition_5 → MvPolynomialCoeffCondition_5 → MatrixMvPolynomialCondition_26 → ArithmeticCondition_537
 def LiftIsFieldCondition_5 : Prop := ArithmeticCondition_537 → MatrixMvPolynomialCondition_18
-def LiftIsFieldCondition_4 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → DegreeBoundCondition G'
+def LiftIsFieldCondition_4 : Prop := ∀ G G', JumpLift 1 G G' → DegreeBoundCondition G'
 def LiftIsFieldCondition_2 : Prop := MatrixMvPolynomialCondition_18 → ∀ G G', Lift G G' → DegreeBoundCondition G → MatrixMvPolynomialCondition_28 G' fun Λ _ => IsField Λ
 def LiftIsFieldCondition_6 : Prop := ∀ G G', Lift G G' → MatrixMvPolynomialCondition_28 G (fun Λ _ => IsField Λ) → MatrixMvPolynomialCondition_31 G'
 def LiftIsFieldCondition : Prop := ∀ G G', Lift G G' → MatrixMvPolynomialCondition_28 G (fun Λ _ => IsField Λ) → MatrixMvPolynomialCondition_31 G → ArithmeticCondition_372 G'

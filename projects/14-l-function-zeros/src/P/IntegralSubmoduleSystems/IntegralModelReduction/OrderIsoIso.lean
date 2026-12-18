@@ -164,7 +164,7 @@ theorem submoduleMembershipValuation : SubmoduleSystem.SubBotInfAppData (M := (s
     rw [valuationIdentityIdentity_42, inf_comm]
     exact B.matrixInProof_308 t _ (orderIsoMem B) _ hX
 
-theorem strictIsoSub (ι : Type) [Fintype ι] : RealValuedLattice.isAlgClosedIsLocalRing (L := (strictIso_2 B).Sub ι) (idealInclusion B ι) ⊆ idealInclusion B ι := by
+theorem strictIsoSub (ι : Type) [Fintype ι] : RealValuedLattice.rankClosure (L := (strictIso_2 B).Sub ι) (idealInclusion B ι) ⊆ idealInclusion B ι := by
   intro X hX
   have hε : ∀ n : ℕ, ∃ Y ∈ idealInclusion B ι, RealValuedLattice.rankDistance X Y < 1 / ((n : ℝ) + 1) := fun n =>
     hX _ Nat.one_div_pos_of_nat

@@ -134,7 +134,7 @@ theorem oneDivPosHdisc : CorollariesCondition_122 := by
   have hdet0 : 0 ≤ matrixInProof_20.det := by
     have h1 : 0 < (4 / 3 : ℝ) ^ m * matrixInProof_20.det := (pow_pos hμ k).trans_le hdetImpl
     exact (pos_of_mul_pos_right h1 (by positivity)).le
-  have differentiableOnEqExp : 0 ≤ log (maxInProof_4 (W.map (Int.castRingHom ℂ))) :=
+  have argumentInProof_397 : 0 ≤ log (maxInProof_4 (W.map (Int.castRingHom ℂ))) :=
     Real.log_nonneg (oneLeMax_6 W hΔ)
   have hsμ : log (maxInProof_4 (W.map (Int.castRingHom ℂ))) ≤ (d : ℝ) * s * μ := by
     rw [fractionalIdeal_5, ← mul_assoc, mul_assoc (d : ℝ), mul_comm (s : ℝ), ← mul_assoc,
@@ -142,7 +142,7 @@ theorem oneDivPosHdisc : CorollariesCondition_122 := by
     exact hsize
   have hpowImpl : log (maxInProof_4 (W.map (Int.castRingHom ℂ))) ^ k ≤ ((d : ℝ) * s) ^ k * μ ^ k := by
     rw [← mul_pow]
-    exact pow_le_pow_left₀ differentiableOnEqExp hsμ k
+    exact pow_le_pow_left₀ argumentInProof_397 hsμ k
   have idealInProof_69 : (4 / 3 : ℝ) ^ m ≤ 2 ^ m := pow_le_pow_left₀ (by norm_num) (by norm_num) m
   rw [hreg]
   unfold corollariesInProof_130

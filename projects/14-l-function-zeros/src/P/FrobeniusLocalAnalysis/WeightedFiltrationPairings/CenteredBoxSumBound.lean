@@ -58,7 +58,7 @@ theorem expIdentityLeMul (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCon
   haveI := F.hq₁
   have hCoeffMemExpBound : E.SubringLamCondition c₁ := hE.mono (le_max_left _ _)
   obtain ⟨elimSym_2, -⟩ := h₂ E (hE.mono (le_max_right _ _)) F
-  have xEqZero : E.MatrixPosCardBitsData F.m F.y F.q₁ := elimSym_2 F.y (by simp) F.q₁ (by simp)
+  have argumentInProof_444 : E.MatrixPosCardBitsData F.m F.y F.q₁ := elimSym_2 F.y (by simp) F.q₁ (by simp)
   have fs : E.MatrixPosCardBitsData F.m F.s F.q₁ := elimSym_2 F.s (by simp) F.q₁ (by simp)
   have subringInProof_8 : E.MatrixPosCardBitsData F.m F.residueIdentity F.q := elimSym_2 F.residueIdentity (by simp) F.q (by simp)
   let XXImpl : ∀ i, MixedSampleSpace → expIdentity E.w.D (powBoundInProof_1679 F.q F.q₁ i) := submoduleExpIdentity_30 X₀ F.elimInProof_4
@@ -112,7 +112,7 @@ theorem expIdentityLeMul (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCon
   have frameInProof_2 : MatrixDerivationCondition E.w.toExt E.sc.T (E.ℛ.fractionRingAlgebraMap F.residueIdentity F.q X₀ ⊞₂ spanUniv_13 F) := by
     rw [← hsum]
     simpa only [one_smul, h0, boxEqTop] using addBound_7.1
-  refine ⟨indepFunGt F.y xEqZero, indepFunGt F.s fs, ?_⟩
+  refine ⟨indepFunGt F.y argumentInProof_444, indepFunGt F.s fs, ?_⟩
   refine le_trans (le_of_eq (E.S.surjectiveIffValuation.distIdentity_5 _)) ?_
   refine (L2Filtration.rBound_2 E.S.surjectiveIffValuation.totalRank_eq_one _).trans ?_
   rw [valuationIdentity_3]

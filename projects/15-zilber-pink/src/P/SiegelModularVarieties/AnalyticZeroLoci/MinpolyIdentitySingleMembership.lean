@@ -10,7 +10,7 @@ open PureShimura PureShimura.Z Matrix Filter Topology Metric
 open AutomorphicForms (StarCastGtCondition)
 open SiegelModularVarieties.F (totalDegreeEqAeval)
 
-theorem ackBound {a u : ℕ} {E μ b : ℝ} (a1 : 1 ≤ a) (subalgebraInProof_4 : 0 ≤ E) (valueNeZero_2 : 0 ≤ μ) (h : E ≤ a * Real.exp (-(μ / a))) (l : (u * (a * a) : ℕ) ≤ b) :
+theorem ackBound {a u : ℕ} {E μ b : ℝ} (a1 : 1 ≤ a) (subalgebraInProof_4 : 0 ≤ E) (argumentInProof_443 : 0 ≤ μ) (h : E ≤ a * Real.exp (-(μ / a))) (l : (u * (a * a) : ℕ) ≤ b) :
     E / b * (u * (1 + μ)) ≤ 1 := by
   have a2 : (1 : ℝ) ≤ a := Nat.one_le_cast.2 a1
   have k : 1 + μ ≤ a * Real.exp (μ / a) := le_trans (by rw [mul_add, mul_div_cancel₀ _ (by positivity)]; linarith)
@@ -52,8 +52,8 @@ theorem baseThreePos_7 (minpolyIdentity : MonodromyFramework.CharZeroCardConditi
   have subalgebraInProof_4 : 0 ≤ mvPolynomialInProof_20 C (t *ᵥ x) := idealMvPolynomial_2.mvPolynomialNonneg
   have w := ackBound a1 subalgebraInProof_4 (norm_nonneg _) e (Nat.cast_le.2 l)
   have l' := (Nat.le_mul_of_pos_right _ (Nat.mul_pos a1 a1)).trans l
-  have finsuppStrictBound : 0 ≤ mvPolynomialInProof_20 C (t *ᵥ x) / b := by positivity
-  have w1Impl := (le_mul_of_one_le_right finsuppStrictBound (oneLeNorm_16 (a1.trans (Nat.le_add_right _ _)))).trans w
+  have argumentInProof_399 : 0 ≤ mvPolynomialInProof_20 C (t *ᵥ x) / b := by positivity
+  have w1Impl := (le_mul_of_one_le_right argumentInProof_399 (oneLeNorm_16 (a1.trans (Nat.le_add_right _ _)))).trans w
   have p1 : 0 < natDegreeNeEval_2 a x := valuePos_23
   have p2 : 0 < natDegreeNeEval_2 ((u + 2 * a + 1) * (a + 1)) (s *ᵥ x) := valuePos_23
   have r1 : r ≤ ‖C.θ 3 (s *ᵥ x)‖ * (natDegreeNeEval_2 a x)⁻¹ / (4 * natDegreeNeEval_2 ((u + 2 * a + 1) * (a + 1)) (s *ᵥ x)) := by
@@ -62,7 +62,7 @@ theorem baseThreePos_7 (minpolyIdentity : MonodromyFramework.CharZeroCardConditi
     have k2Impl := (mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_left k1Impl p2.le).trans (primrecSuccIdentity_6 le_rfl)) (valuePos_23 (b := a) (y := s *ᵥ x)).le).trans
       (primrecSuccIdentity_6 le_rfl)
     rw [mul_pow] at k
-    have k3 := ((mul_le_mul (erImpl.trans_le (pow_le_pow_of_le_one finsuppStrictBound w1Impl l')) k2Impl (mul_pos valuePos_23 (by positivity)).le (by positivity)).trans k).trans
+    have k3 := ((mul_le_mul (erImpl.trans_le (pow_le_pow_of_le_one argumentInProof_399 w1Impl l')) k2Impl (mul_pos valuePos_23 (by positivity)).le (by positivity)).trans k).trans
       (nu _ y').2
     rw [mul_left_comm] at k3
     rw [← div_eq_mul_inv, div_div, le_div_iff₀ (by positivity)]
@@ -83,18 +83,18 @@ theorem baseThreePos_7 (minpolyIdentity : MonodromyFramework.CharZeroCardConditi
     have o := (c1 v (ball_subset_closedBall (k1Impl v hvImpl).1)).1
     ⟨o, (par _ (c.bij.1 v o).1 i₀).2 (k1Impl v hvImpl).2.1, (congrArg norm (par _ (c.bij.1 v o).1 i₀).1).trans_le (k1Impl v hvImpl).2.2⟩
   have differentiableOnIdentity : a ≤ b := (Nat.le_add_right _ _).trans l'
-  exact ⟨i₀, I, erImpl.trans_le (pow_le_one₀ finsuppStrictBound w1Impl), one, fun v hvImpl => analyticAt_pi_iff.2 fun p =>
-    (analyticAtGtPolynomial t aevalMemSubmodule _ v (k2Impl v hvImpl).1).div (analyticAtGtPolynomial t aevalMemSubmodule _ v (k2Impl v hvImpl).1) (k2Impl v hvImpl).2.1, k2Impl, erImpl.trans_le ((pow_le_pow_of_le_one finsuppStrictBound w1Impl differentiableOnIdentity).trans
-      ((pow_le_pow_left₀ finsuppStrictBound (div_le_div_of_nonneg_left subalgebraInProof_4 (Nat.cast_pos.2 a1) (Nat.cast_le.2 differentiableOnIdentity)) a).trans hI))⟩
+  exact ⟨i₀, I, erImpl.trans_le (pow_le_one₀ argumentInProof_399 w1Impl), one, fun v hvImpl => analyticAt_pi_iff.2 fun p =>
+    (analyticAtGtPolynomial t aevalMemSubmodule _ v (k2Impl v hvImpl).1).div (analyticAtGtPolynomial t aevalMemSubmodule _ v (k2Impl v hvImpl).1) (k2Impl v hvImpl).2.1, k2Impl, erImpl.trans_le ((pow_le_pow_of_le_one argumentInProof_399 w1Impl differentiableOnIdentity).trans
+      ((pow_le_pow_left₀ argumentInProof_399 (div_le_div_of_nonneg_left subalgebraInProof_4 (Nat.cast_pos.2 a1) (Nat.cast_le.2 differentiableOnIdentity)) a).trans hI))⟩
 theorem zMembership_2 {a : ℕ} (h : 3 ≤ a) : ∃ u, a ≤ u ∧ a * (a * (1 + a) * (1 + a)) ≤ u ∧ (a * (1 + a)) ^ a ≤ u ∧
     (a + ((u + 2 * a + 1) * (a + 1) + 4 * u)) * (a * a) ≤ AckLeAckLtAckRightTheory.finrankEqSubmodule^[3] a := by
   have l := AckLeAckLtAckRightTheory.bLePow_2 a
   have l1 := AckLeAckLtAckRightTheory.bLePow_2 (AckLeAckLtAckRightTheory.finrankEqSubmodule a)
   have l2Impl := AckLeAckLtAckRightTheory.idealLeValuationBound a
-  have expLeNorm := AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (x := a) (a := a + 2) (b := 4) le_rfl (by omega)
-  have logLeMul := AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (x := AckLeAckLtAckRightTheory.finrankEqSubmodule a) (a := a * (1 + a)) (b := a) (le_trans (Nat.mul_le_mul (by omega) (by omega))
+  have expLeNorm := AckLeAckLtAckRightTheory.pow_le_of_le_add_two (x := a) (a := a + 2) (b := 4) le_rfl (by omega)
+  have logLeMul := AckLeAckLtAckRightTheory.pow_le_of_le_add_two (x := AckLeAckLtAckRightTheory.finrankEqSubmodule a) (a := a * (1 + a)) (b := a) (le_trans (Nat.mul_le_mul (by omega) (by omega))
     (l2Impl.trans (Nat.le_add_right _ _))) (l.trans (Nat.le_add_right _ _))
-  have addBound_3 : _ ≤ AckLeAckLtAckRightTheory.finrankEqSubmodule^[3] a := AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (x := AckLeAckLtAckRightTheory.finrankEqSubmodule (AckLeAckLtAckRightTheory.finrankEqSubmodule a)) (b := 5) le_rfl (Nat.add_le_add_right (h.trans (l.trans l1)) 2)
+  have addBound_3 : _ ≤ AckLeAckLtAckRightTheory.finrankEqSubmodule^[3] a := AckLeAckLtAckRightTheory.pow_le_of_le_add_two (x := AckLeAckLtAckRightTheory.finrankEqSubmodule (AckLeAckLtAckRightTheory.finrankEqSubmodule a)) (b := 5) le_rfl (Nat.add_le_add_right (h.trans (l.trans l1)) 2)
   refine ⟨_, l.trans l1, le_trans (le_trans ?_ expLeNorm) l1, logLeMul, le_trans ?_ addBound_3⟩
   · rw [show (a + 2) ^ 4 = (a + 2) * ((a + 2) * (a + 2) * (a + 2)) by ring]
     exact Nat.mul_le_mul (by omega) (Nat.mul_le_mul (Nat.mul_le_mul (by omega) (by omega)) (by omega))

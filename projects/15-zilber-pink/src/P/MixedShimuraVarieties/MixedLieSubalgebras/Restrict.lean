@@ -133,11 +133,11 @@ theorem isAlgebraicGt_2 {κ : Type} {x : κ → ℂ} {c₀ : κ} (h0 : x c₀ �
     (RingHom.injective _) rfl)
 
 theorem closedIdentity (G : DomIntegralIdentityFinFaceData) (b : MvPolynomialSubringCondition_2) {M : ℕ} {c : ℝ} {𝒯 : Finset (Finset (toLexInProof g M))} (hg : ValuationCondition g M c 𝒯) {𝔲 : Sub r}
-    (D : distLeAdd g r M 𝔲) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) {W : Set (Pt (g + r))} (hW : F.ClosedImpl (detEqUniv g r) D.isHomogeneousIdentity W) :
-    F.ClosedImpl (detEqUniv g r) D.isHomogeneousIdentity (arithmeticActionImpl γ.1 '' W) ∧ (F.Subvariety (detEqUniv g r) D.isHomogeneousIdentity W →
-      F.Subvariety (detEqUniv g r) D.isHomogeneousIdentity (arithmeticActionImpl γ.1 '' W)) ∧ D.algDim (arithmeticActionImpl γ.1 '' W) = D.algDim W := by
+    (D : distLeAdd g r M 𝔲) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) {W : Set (Pt (g + r))} (hW : F.ClosedImpl (upperLeftSiegelDomain g r) D.isHomogeneousIdentity W) :
+    F.ClosedImpl (upperLeftSiegelDomain g r) D.isHomogeneousIdentity (arithmeticActionImpl γ.1 '' W) ∧ (F.Subvariety (upperLeftSiegelDomain g r) D.isHomogeneousIdentity W →
+      F.Subvariety (upperLeftSiegelDomain g r) D.isHomogeneousIdentity (arithmeticActionImpl γ.1 '' W)) ∧ D.algDim (arithmeticActionImpl γ.1 '' W) = D.algDim W := by
   obtain ⟨a1, -, -, a2, a3⟩ := (G.f.conjInProof_25 _ _ _ _ ((b.conjInProof_4 g r M c 𝒯 hg 𝔲 D).2.2 γ hγ)).2 W hW
-  rw [show F.evalDistinct (fun T T' => T ∈ detEqUniv g r ∧ T' = arithmeticActionImpl γ.1 T) W = arithmeticActionImpl γ.1 '' W from Set.ext fun T' => exists_congr
+  rw [show F.evalDistinct (fun T T' => T ∈ upperLeftSiegelDomain g r ∧ T' = arithmeticActionImpl γ.1 T) W = arithmeticActionImpl γ.1 '' W from Set.ext fun T' => exists_congr
     fun T => and_congr_right fun h => (and_iff_right (wSubsetX_2 hW h)).trans eq_comm] at a1 a2 a3
   exact ⟨a1, a2, congrArg sSup a3⟩
 def arithmeticActionIdentity_3 (K : Type) [Field K] (g r : ℕ) : subalgebraInProof_3 r K →ₗ[K] subalgebraInProof_3 (g + r) K where

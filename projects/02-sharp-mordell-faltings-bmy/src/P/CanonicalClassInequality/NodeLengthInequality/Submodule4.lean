@@ -179,9 +179,9 @@ theorem spanCondition_2 : SpanCondition_7 := by
       · exact ⟨_, m1 j, rfl⟩
   ·
     show d.sup (fun i => V.valuation i.s) = V.valuation (G β)
-    obtain ⟨a, ha, ha0, hPolynomialEqZero_2, -⟩ := realInProof_68 β
+    obtain ⟨a, ha, ha0, argumentInProof_417, -⟩ := realInProof_68 β
     refine le_antisymm (Finset.sup_le fun i hi => ?_)
-      (le_trans ((comapIffValuation_5 V ha0).2 (hV _ hPolynomialEqZero_2)) (Finset.le_sup (f := fun i => V.valuation i.s) (sizeInProof a ha)))
+      (le_trans ((comapIffValuation_5 V ha0).2 (hV _ argumentInProof_417)) (Finset.le_sup (f := fun i => V.valuation i.s) (sizeInProof a ha)))
     rcases hd i hi with ⟨j, rfl⟩ | ⟨φ, rfl⟩ | ⟨a', ha', rfl⟩ | ⟨j, a', -, rfl⟩ | ⟨σ, -, rfl⟩ | ⟨σ, -, rfl⟩
     · simp [submoduleInProof_110]
     · simp [submoduleInProof_110]
@@ -213,12 +213,12 @@ theorem spanCondition_2 : SpanCondition_7 := by
       · exact hLam _ _ _ (hc₂ σ hσ β).1 (hc₂ σ hσ β).2 (hW₂ σ hσ β)
     · have he : ∀ j, G β • ((Pi.single j 1 : Fin ρ → F), (0 : F)) ∈ weierstrassPIdentity (valuationLtIsAlgebraic d) V := by
         intro j
-        obtain ⟨a, ha, ha0, hPolynomialEqZero_2, -⟩ := realInProof_68 β
+        obtain ⟨a, ha, ha0, argumentInProof_417, -⟩ := realInProof_68 β
         have : G β • ((Pi.single j 1 : Fin ρ → F), (0 : F)) =
             (G β / a) • ((Pi.single j a : Fin ρ → F), (0 : F)) := by
           rw [hsingle j a (G β) (hDetIdentityDistinct β), smul_smul, div_mul_div_cancel₀ ha0, div_self (hDetIdentityDistinct β), one_smul]
         rw [this]
-        exact submoduleMembership_6 (hV _ hPolynomialEqZero_2) (hValuationSubring_3 V _ (modelInProof_3 j a ha))
+        exact submoduleMembership_6 (hV _ argumentInProof_417) (hValuationSubring_3 V _ (modelInProof_3 j a ha))
       have step : ∀ (g : submoduleAddSubmonoid F ρ) (o : Fin ρ → F) (u a' : F), g ∈ weierstrassPIdentity (valuationLtIsAlgebraic d) V → (∀ j, o j ∈ M.idealMvPowerSeries β) → u ≠ 0 →
           u⁻¹ ∈ M.idealMvPowerSeries β → g = G β • ((o, 0) + u • inrLeValuation E.X M P lam β + a' • inrLeValuation E.X M P lam (S.topInProof β)) →
           G β • inrLeValuation E.X M P lam β + (a' / u) • (G β • inrLeValuation E.X M P lam (S.topInProof β)) ∈ weierstrassPIdentity (valuationLtIsAlgebraic d) V := by
@@ -281,11 +281,11 @@ theorem spanCondition_2 : SpanCondition_7 := by
       · exact hgvImpl.1
       · exact hgvImpl.2
   ·
-    obtain ⟨a, ha, ha0, hPolynomialEqZero_2, hsmImpl⟩ := realInProof_68 β
+    obtain ⟨a, ha, ha0, argumentInProof_417, hsmImpl⟩ := realInProof_68 β
     obtain ⟨a', ha', h1, h2, h3⟩ := hsmImpl hβ
     refine ⟨_, modelInProof a ha a' ha', ?_, h1, h2, h3⟩
     refine isIntegralIff_3 (hR β) fun V hV => ?_
-    have := mul_mem (hV _ (hs₀ a' ha' β)) (hV _ hPolynomialEqZero_2)
+    have := mul_mem (hV _ (hs₀ a' ha' β)) (hV _ argumentInProof_417)
     have e : a' / G β * (G β / a) = a' / a := by field_simp [hDetIdentityDistinct β]
     simpa [submoduleInProof_110, e] using this
 

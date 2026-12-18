@@ -81,7 +81,7 @@ theorem leftNeZeroOfMulRightNeZeroOfMul_3 : GcdConditionCondition := by
   have hn0Impl : 0 < n := Nat.pos_of_ne_zero (by rintro rfl; simp at hn)
   refine ⟨?_, fun w hw => ?_⟩
   · obtain ⟨hi1, -, -, hif, castGt_2, hDepGt, hCastGt⟩ := hdivImpl
-    have rEqZero : f ≠ 0 := by
+    have argumentInProof_438 : f ≠ 0 := by
       intro h0
       rw [h0, map_zero, HahnSeries.order_zero] at hif
       norm_num at hif
@@ -89,7 +89,7 @@ theorem leftNeZeroOfMulRightNeZeroOfMul_3 : GcdConditionCondition := by
     have listHeightLog : h ≠ 0 := by
       rintro rfl
       rw [zero_pow (by omega)] at heq
-      exact rEqZero (pow_eq_zero_iff (by omega) |>.1 heq.symm)
+      exact argumentInProof_438 (pow_eq_zero_iff (by omega) |>.1 heq.symm)
     have hordImpl : ∀ l : K →ₐ[κ] κ⸨X⸩, (2 * n : ℕ) * (l h).order = (2 * d : ℕ) * (l f).order := by
       intro l
       rw [← nsmul_eq_mul, ← nsmul_eq_mul, ← HahnSeries.order_pow, ← HahnSeries.order_pow, ← map_pow,
@@ -135,12 +135,12 @@ theorem leftNeZeroOfMulRightNeZeroOfMul_3 : GcdConditionCondition := by
       · exact mul_mem (hDepGt P hP hPi hPj) (hPf P hP hPi hPj).2
       · push Not at hPi
         refine hPL P hP hPi _ ?_
-        have := HahnSeries.order_mul ((map_ne_zero i).2 (mul_ne_zero rEqZero (inv_ne_zero listHeightLog)))
+        have := HahnSeries.order_mul ((map_ne_zero i).2 (mul_ne_zero argumentInProof_438 (inv_ne_zero listHeightLog)))
           ((map_ne_zero i).2 listHeightLog)
         rw [← map_mul, inv_mul_cancel_right₀ listHeightLog, hif] at this
         push_cast at this
         omega
-    have := HahnSeries.order_mul ((map_ne_zero j).2 (mul_ne_zero rEqZero (inv_ne_zero listHeightLog)))
+    have := HahnSeries.order_mul ((map_ne_zero j).2 (mul_ne_zero argumentInProof_438 (inv_ne_zero listHeightLog)))
       ((map_ne_zero j).2 listHeightLog)
     rw [← map_mul, inv_mul_cancel_right₀ listHeightLog, castGt_2] at this
     push_cast at this

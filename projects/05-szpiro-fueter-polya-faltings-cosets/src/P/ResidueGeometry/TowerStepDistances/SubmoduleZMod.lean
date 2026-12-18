@@ -79,17 +79,17 @@ theorem submoduleZModSubmodule_3 : DistSubmoduleCondition (ρ * δ) (submoduleZM
   have p₀ := finTwoArrowEquivLinearIndependent eqvInProof_51 subInProof_14 (indepInProof_2 iX (submoduleInjective _ _))
   have p₁ := finTwoArrowEquivLinearIndependent hIndep_11 eInProof (indepInProof_2 hIndepIdentity_153 (submoduleInjective _ _))
   have hLamEqLamSubmodule := (matrixCondition (W := W) eqvInProof_53.1).smul l
-  have submoduleZMod_2 : IsFixedByStabilizer E₀ (l • entropyFiltration W E₀) := submoduleMatrix_7 (submoduleMatrix_3 eqvInProof_53.1) l
+  have argumentInProof_439 : IsFixedByStabilizer E₀ (l • entropyFiltration W E₀) := submoduleMatrix_7 (submoduleMatrix_3 eqvInProof_53.1) l
   have part : IsDeterminedBy (pairVariables E₀ E') (pairVariables E₀ E) ∧ IsDeterminedBy (pairVariables E₀ E) (pairVariables E₀ E') := by
     refine ⟨by rw [hEImpl]; traceDivisibilityY, fun ω ω' e => ?_⟩
     simp only [pairVariables, Prod.mk.injEq, hEImpl] at e ⊢
     exact ⟨e.1, by simpa [e.1] using e.2⟩
-  rw [boxMidIdentityEq _ (l • entropyFiltration W E₀), boxMidIdentityEq _ (l • entropyFiltration W E₀), submoduleZModIdentity_29 l ρ hy p₁ i₁ hLamEqLamSubmodule submoduleZMod_2, submoduleZModIdentity_29 l ρ hy p₀ i₀ hLamEqLamSubmodule submoduleZMod_2,
+  rw [boxMidIdentityEq _ (l • entropyFiltration W E₀), boxMidIdentityEq _ (l • entropyFiltration W E₀), submoduleZModIdentity_29 l ρ hy p₁ i₁ hLamEqLamSubmodule argumentInProof_439, submoduleZModIdentity_29 l ρ hy p₀ i₀ hLamEqLamSubmodule argumentInProof_439,
     projMonoEq part.1 part.2]
   refine (distBound_12 _ _ _).trans ?_
   have merge : ∀ {Y : MixedSampleSpace → ZMod q} {L : MixedSampleSpace → ZMod (p ^ n)}, IsUniformLocal (pairVariables Y L) → Indep E₀ (pairVariables Y L) →
       l • entropyFiltration W E₀ ⊞₂ mvPolynomialEqDet l ρ yo Y L = ρ • yo (mvPolynomialPolynomial_2 Y fun ω => -lieLeNorm L ω) ⊞₂ l • entropyFiltration W (pairVariables E₀ Y) := fun {Y L} hY hi => by
-    rw [mvPolynomialEqDet, indepIndepGtEq hi hLamEqLamSubmodule submoduleZMod_2 (submoduleMatrix_33 hy (posGt_3 hY) (by traceDivisibilityY) ρ)
+    rw [mvPolynomialEqDet, indepIndepGtEq hi hLamEqLamSubmodule argumentInProof_439 (submoduleMatrix_33 hy (posGt_3 hY) (by traceDivisibilityY) ρ)
       (submoduleMatrix_33 eqvSubmodule (indepIff.1 hY).1 (submoduleInjective _ _) l), (entropyFiltration_pair_and_orthogonal_of_indep (indepInProof_2 hi (submoduleInjective _ _))).1,
       boxIdentity]
   have argumentInProof_159 : entropyFiltration W (pairVariables E₀ (mvPolynomialPolynomial_2 X (lieLeNorm E₀))) = entropyFiltration W (pairVariables E₀ X) := by

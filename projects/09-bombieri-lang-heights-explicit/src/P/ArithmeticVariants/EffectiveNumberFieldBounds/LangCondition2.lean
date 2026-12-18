@@ -37,14 +37,14 @@ private theorem powBoundInProof_1733 (x : ℕ) : 4 * x ^ 2 + 4 ≤ (x + 2) ^ (x 
   rw [h2]
   nlinarith
 
-private theorem powBoundInProof_195 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : 4 * x ^ 2 + 4 ≤ G x :=
+private theorem powBoundInProof_195 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : 4 * x ^ 2 + 4 ≤ G x :=
   (powBoundInProof_1733 x).trans (hG.2 x)
 
-private theorem mulBoundInProof_125 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : 3 * x ≤ G x := by
+private theorem mulBoundInProof_125 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : 3 * x ≤ G x := by
   have := powBoundInProof_195 hG x
   nlinarith
 
-private theorem monotoneGtPow {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
+private theorem monotoneGtPow {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   have hb : ∀ k, b ≤ G^[k] b := by
     intro k

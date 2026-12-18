@@ -83,21 +83,21 @@ theorem ackMembership (auImpl : SiegelModularVarieties.F.SubfieldCountableCondit
   replace hd : zeroLocusGt b = (d : ℚ) • (φ ∘ c) := funext fun i => (hd i).trans (zsmul_eq_mul _ _)
   have b1Impl : ∀ x ∈ D.X, ad D.L ℝ x *ᵥ isAdicCompleteIdeal (zeroLocusGt b) = 0 := fun x m => by
     rw [hd, show isAdicCompleteIdeal (_ • _) = ((d : ℚ) : ℝ) • isAdicCompleteIdeal (φ ∘ c) from funext fun i => Rat.cast_mul _ _, mulVec_smul, q1Impl x m, smul_zero]
-  have b2Impl : c ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ toSubmoduleInProof ℂ b = 0 := by
+  have b2Impl : c ⬝ᵥ killingMatrix D.L ℂ *ᵥ toSubmoduleInProof ℂ b = 0 := by
     rw [hc, sub_dotProduct, sub_eq_zero, ← vecMul_transpose, ← dotProduct_mulVec]
     refine (congrArg (fun z => _ ⬝ᵥ wᵀ *ᵥ _ *ᵥ z) (f b b1Impl).symm).trans ?_
     rw [mulVec_mulVec, mulVec_mulVec, a.isKillingDistinct e]
-  have b3Impl : (φ ∘ c) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ zeroLocusGt b = 0 := by
+  have b3Impl : (φ ∘ c) ⬝ᵥ killingMatrix D.L ℚ *ᵥ zeroLocusGt b = 0 := by
     rw [← map_zero φ, ← b2Impl, dotProduct, dotProduct, map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [mul_comm, ← smul_eq_mul, Function.comp_apply, ← map_smul, Rat.smul_def, mul_comm]
-    simp [isKillingDistinct, zeroLocusGt, mulVec, dotProduct]
+    simp [killingMatrix, zeroLocusGt, mulVec, dotProduct]
   rw [hd, mulVec_smul, dotProduct_smul, smul_eq_zero_iff_right (Int.cast_ne_zero.2 (nonZeroDivisors.ne_zero d0))] at b3Impl
   have y0Impl : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
   rw [← c1]
   refine Rat.cast_eq_zero.1 (congrFun (by_contra fun z => (addNegInProof y0Impl (w := isAdicCompleteIdeal (φ ∘ c)) z).ne ?_) i)
   rw [q1Impl _ y0Impl, mulVec_zero, smul_zero, add_zero]
-  simpa [isAdicCompleteIdeal, isKillingDistinct, mulVec, dotProduct] using congrArg (Rat.cast : ℚ → ℝ) b3Impl
+  simpa [isAdicCompleteIdeal, killingMatrix, mulVec, dotProduct] using congrArg (Rat.cast : ℚ → ℝ) b3Impl
 
 section
 variable {n : ℕ}
@@ -124,7 +124,7 @@ theorem valuationLtOne_141 {Ω : Type} (𝓛 : Filter Ω) (O : Ω → ValuationS
   rintro _ ⟨p, rfl⟩ k
   exact Matrix.ext fun i j => (e (p i j)).trans ((congrArg _ (hx _ (k.mono fun ω c => c i j))).trans (map_zero _))
 end
-theorem arithmeticActionMemAlgebraic {y : MatrixMvPolynomialCondition D.n ℝ} (al : ∀ i j, IsAlgebraic ℚ (D.natDegreeNeEval_2 y i j)) {δ : memPts D.n} (g : ArithmeticActionCondition_2 D.L D.y₀ δ) (σ : ℂ ≃+* ℂ) (i j) :
+theorem arithmeticActionMemAlgebraic {y : MatrixMvPolynomialCondition D.n ℝ} (al : ∀ i j, IsAlgebraic ℚ (D.natDegreeNeEval_2 y i j)) {δ : memPts D.n} (g : IsAut D.L D.y₀ δ) (σ : ℂ ≃+* ℂ) (i j) :
     (D.natDegreeNeEval_2 (arithmeticAction δ y)).map σ i j ∈ AlgebraicNumbersImpl := by
   refine IsIntegral.map σ.toRingHom.toRatAlgHom (?_ : D.natDegreeNeEval_2 (arithmeticAction δ y) i j ∈ AlgebraicNumbersImpl)
   rw [comapIdentityIdentity_2, show comapIdentity (arithmeticAction δ y) = idealIdentity ℂ δ *ᵥ comapIdentity y from (comapIdentityEqOfReal _ _).trans (congrArg (· *ᵥ _)

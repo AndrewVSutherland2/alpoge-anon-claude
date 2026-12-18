@@ -92,11 +92,11 @@ theorem posOfNeZeroAbsurd_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedI
   intro y U t E x 𝔱 δ hT
   obtain ⟨⟨hadm, hcen, hIsRealIff⟩, ⟨hhom, ⟨N, intermediateFieldInProof_132, hDn⟩, hsep, hreg⟩, -⟩ := hT
   have hn : 0 < D.n := Nat.pos_of_ne_zero fun h => hS.1 (funext fun i => absurd i.2 (by omega))
-  have hk : (isKillingDistinct D.L ℚ).det ≠ 0 := detNeZero D.mem
-  have hDetNeZero : (isKillingDistinct D.L ℂ).det ≠ 0 := detNeZero D.mem
+  have hk : (killingMatrix D.L ℚ).det ≠ 0 := detNeZero D.mem
+  have hDetNeZero : (killingMatrix D.L ℂ).det ≠ 0 := detNeZero D.mem
   obtain ⟨inlInr, hdetImpl, A, -, hA, -⟩ := hDn
   have hs : CardMonoCondition.mvPolynomialInProof_2 D.L δ 𝔱 := ⟨hk, hhom.1, hdetImpl, hIsRealIff, hcen, hsep, hreg, hn⟩
-  have hxp : x ∈ pts D.L := connectedComponentIn_subset _ _ hadm.1
+  have hxp : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ hadm.1
   have hfix := CardMonoCondition.aevalEqU hIsRealIff hadm.2.2
   have hu : ∀ l ∈ CardMonoCondition.aevalIdentity_2 δ, ‖l‖ = 1 := fun l hl => by
     obtain ⟨v, hv0Impl, hvImpl⟩ := CardMonoCondition.existsAevalCharpoly δ hl

@@ -42,7 +42,7 @@ theorem submoduleSizeEqZero_4 : H (submoduleSize (∅ : Finset MixedAlphabetInde
 theorem submoduleMatrix_171 {Γ : Type} (Z : MixedSampleSpace → Γ) : IsFixedByStabilizer Z (0 : w.A.M.F) := ArithmeticProofFramework.ResidueGeometry.MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 Z
 
 theorem valueEqZero_1093 (θ : ℝ≥0) : radius (aevalEqRange w.A.toGaussianGeometry θ (0 : w.A.M.F)) = 0 := by
-  have hB : (FamElimInrDepNilData.cardLeMul (∅ : Finset MixedAlphabetIndex)).Is (submoduleSize (∅ : Finset MixedAlphabetIndex)) := by
+  have hB : (RenamedBlock.ofFinset (∅ : Finset MixedAlphabetIndex)).Is (submoduleSize (∅ : Finset MixedAlphabetIndex)) := by
     rw [ExportDependsOnTheory.setoidIff]
     ext a b
     unfold ArithmeticProofFramework.coordinatePartition
@@ -52,13 +52,13 @@ theorem valueEqZero_1093 (θ : ℝ≥0) : radius (aevalEqRange w.A.toGaussianGeo
     have h2 := (powEqSubmoduleSize (W := w.A.toGaussianGeometry) (∅ : Finset MixedAlphabetIndex)).2
     rw [submoduleSizeEqZero_4] at h2
     exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h2
-  have hB' : FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry (FamElimInrDepNilData.cardLeMul (∅ : Finset MixedAlphabetIndex)) = negCoordinateFiltration w.A.toGaussianGeometry ∅ := by
-    simp [FamElimInrDepNilData.existsCharZeroIsAlgClosed, FamElimInrDepNilData.cardLeMul]
+  have hB' : RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry (RenamedBlock.ofFinset (∅ : Finset MixedAlphabetIndex)) = negCoordinateFiltration w.A.toGaussianGeometry ∅ := by
+    simp [RenamedBlock.smulNegCoordinateFiltration, RenamedBlock.ofFinset]
   refine le_antisymm ?_ (valueNonneg _)
-  calc radius (projFixedByStabilizer (submoduleSize ∅) (0 ⊞₂ θ • FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry (FamElimInrDepNilData.cardLeMul ∅)))
-      ≤ radius (0 ⊞₂ θ • FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry (FamElimInrDepNilData.cardLeMul (∅ : Finset MixedAlphabetIndex))) := Lift.distLeMulNNRealLe _ _
-    _ ≤ radius (0 : w.A.M.F) + radius (θ • FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry (FamElimInrDepNilData.cardLeMul (∅ : Finset MixedAlphabetIndex))) :=
-        ArithmeticProofFramework.ResidueGeometry.MvPolynomialReflMoveIntegerCases.spanLeCard _ _
+  calc radius (projFixedByStabilizer (submoduleSize ∅) (0 ⊞₂ θ • RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry (RenamedBlock.ofFinset ∅)))
+      ≤ radius (0 ⊞₂ θ • RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry (RenamedBlock.ofFinset (∅ : Finset MixedAlphabetIndex))) := Lift.distLeMulNNRealLe _ _
+    _ ≤ radius (0 : w.A.M.F) + radius (θ • RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry (RenamedBlock.ofFinset (∅ : Finset MixedAlphabetIndex))) :=
+        ArithmeticProofFramework.ResidueGeometry.MvPolynomialReflMoveIntegerCases.radius_box_le_add _ _
     _ = 0 := by rw [valueEqZero_8, valuationIdentity_3, hB', hneg]; simp
 
 theorem distBoundImpMonoLe_2 (θ : ℝ≥0) {Γ : Type} {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) {u : w.A.M.F} (hu : IsFixedByStabilizer Z u) :
@@ -181,35 +181,35 @@ theorem cardLePow_92 {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_2 �
         push_cast; linarith
 
 
-theorem coneLeOne_3 (g : TendstoFinsetSumCondition) (i₀ kl hMap m j : ℕ) (μ : ℝ) :
-    Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1) j μ ≤ 1 := by
+theorem coneLeOne_3 (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 m j : ℕ) (μ : ℝ) :
+    Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1) j μ ≤ 1 := by
   unfold Cone.coneInProof_2
   split_ifs
-  · by_cases h : μ ∈ iocExp g i₀ kl hMap
+  · by_cases h : μ ∈ iocExp g i₀ kl argumentInProof_413
     · simp [Set.indicator_of_mem h]
     · simp [Set.indicator_of_notMem h]
   · simp
 
-theorem measurableSetIocExp (g : TendstoFinsetSumCondition) (i₀ kl hMap : ℕ) : MeasurableSet (iocExp g i₀ kl hMap) :=
+theorem measurableSetIocExp (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 : ℕ) : MeasurableSet (iocExp g i₀ kl argumentInProof_413) :=
   Finset.measurableSet_biUnion _ fun i _ => by unfold TendstoFinsetSumCondition.tendstoGtElimDistinct; exact measurableSet_Ioc
 
-theorem measurableCone (g : TendstoFinsetSumCondition) (i₀ kl hMap m j : ℕ) :
-    Measurable (Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1) j) := by
+theorem measurableCone (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 m j : ℕ) :
+    Measurable (Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1) j) := by
   unfold Cone.coneInProof_2
   split_ifs
-  · exact measurable_const.indicator (measurableSetIocExp g i₀ kl hMap)
+  · exact measurable_const.indicator (measurableSetIocExp g i₀ kl argumentInProof_413)
   · exact measurable_const
 
-theorem iocExpMembership {g : TendstoFinsetSumCondition} {i₀ kl hMap i : ℕ} (hi : i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap)) {μ : ℝ}
-    (hμ : μ ∈ g.tendstoGtElimDistinct i) : μ ∈ iocExp g i₀ kl hMap :=
+theorem iocExpMembership {g : TendstoFinsetSumCondition} {i₀ kl argumentInProof_413 i : ℕ} (hi : i ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413)) {μ : ℝ}
+    (hμ : μ ∈ g.tendstoGtElimDistinct i) : μ ∈ iocExp g i₀ kl argumentInProof_413 :=
   Set.mem_iUnion₂.2 ⟨i, hi, hμ⟩
 
-theorem coneIocExp {g : TendstoFinsetSumCondition} {i₀ kl hMap : ℕ} (existsDenCast : kl ≤ i₀) (m : ℕ) :
-    (RpowLeRpowRLeTheory.expMulPos_2 g i₀ kl hMap).LamCondition (Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1)) := by
+theorem coneIocExp {g : TendstoFinsetSumCondition} {i₀ kl argumentInProof_413 : ℕ} (argumentInProof_398 : kl ≤ i₀) (m : ℕ) :
+    (RpowLeRpowRLeTheory.expMulPos_2 g i₀ kl argumentInProof_413).LamCondition (Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1)) := by
   refine ⟨fun j i hi μ hμ μ' hμ' => ?_, fun j μ hμ => ?_⟩
-  · have hi' : i < kl + hMap := hi
+  · have hi' : i < kl + argumentInProof_413 := hi
     rw [RpowLeRpowRLeTheory.addIdentity_434] at hμ hμ'
-    have hmem : i + (i₀ - kl) ∈ Finset.Ico (i₀ - kl) (i₀ + hMap) := Finset.mem_Ico.2 ⟨by omega, by omega⟩
+    have hmem : i + (i₀ - kl) ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413) := Finset.mem_Ico.2 ⟨by omega, by omega⟩
     have h1 := iocExpMembership hmem hμ
     have h2 := iocExpMembership hmem hμ'
     unfold Cone.coneInProof_2
@@ -217,11 +217,11 @@ theorem coneIocExp {g : TendstoFinsetSumCondition} {i₀ kl hMap : ℕ} (existsD
     · rw [Set.indicator_of_mem h1, Set.indicator_of_mem h2]
       rfl
     · rfl
-  · have hn : μ ∉ iocExp g i₀ kl hMap := by
+  · have hn : μ ∉ iocExp g i₀ kl argumentInProof_413 := by
       intro h
       obtain ⟨i', hi', hμ'⟩ := Set.mem_iUnion₂.1 h
       have hi'' := Finset.mem_Ico.1 hi'
-      have h3 := hμ (i' - (i₀ - kl)) (by show i' - (i₀ - kl) < kl + hMap; omega)
+      have h3 := hμ (i' - (i₀ - kl)) (by show i' - (i₀ - kl) < kl + argumentInProof_413; omega)
       rw [RpowLeRpowRLeTheory.addIdentity_434, Nat.sub_add_cancel hi''.1] at h3
       exact h3 hμ'
     unfold Cone.coneInProof_2
@@ -229,24 +229,24 @@ theorem coneIocExp {g : TendstoFinsetSumCondition} {i₀ kl hMap : ℕ} (existsD
     · exact Set.indicator_of_notMem hn _
     · rfl
 
-theorem coneLeMul {g : TendstoFinsetSumCondition} {m n i₀ kl hMap : ℕ} {ε : ℝ} (hmn : m ≤ n) (existsDenCast : kl ≤ i₀)
-    (hε : 0 < ε) (hSubMemPow : ε ≤ 1 / 10) (hLogIdentity_7 : hMap = ⌈Real.log 2 / g.η⌉₊) (hKlEqLog : kl = ⌈Real.log ε⁻¹ / g.η⌉₊) :
-    rangeIoi n (Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1))
-      (Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1)) ≤ m * ε⁻¹ := by
-  have htrImpl : rangeIoi n (Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1))
-      (Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1)) =
-      rangeIoi m (Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1))
-        (Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1)) := by
+theorem coneLeMul {g : TendstoFinsetSumCondition} {m n i₀ kl argumentInProof_413 : ℕ} {ε : ℝ} (hmn : m ≤ n) (argumentInProof_398 : kl ≤ i₀)
+    (hε : 0 < ε) (hSubMemPow : ε ≤ 1 / 10) (hLogIdentity_7 : argumentInProof_413 = ⌈Real.log 2 / g.η⌉₊) (hKlEqLog : kl = ⌈Real.log ε⁻¹ / g.η⌉₊) :
+    rangeIoi n (Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1))
+      (Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1)) ≤ m * ε⁻¹ := by
+  have htrImpl : rangeIoi n (Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1))
+      (Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1)) =
+      rangeIoi m (Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1))
+        (Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1)) := by
     unfold rangeIoi
     symm
     refine Finset.sum_subset (Finset.range_mono hmn) fun j _ hj => ?_
     have hj' : ¬ j < m := by simpa using hj
     simp [Cone.coneInProof_2, hj']
   rw [htrImpl]
-  refine (rangeIoiLeMul_2 (coneIocExp existsDenCast m) (coneLeOne_3 g i₀ kl hMap m)
-    (measurableCone g i₀ kl hMap m)).trans ?_
+  refine (rangeIoiLeMul_2 (coneIocExp argumentInProof_398 m) (coneLeOne_3 g i₀ kl argumentInProof_413 m)
+    (measurableCone g i₀ kl argumentInProof_413 m)).trans ?_
   have hη := g.hValuePos_2
-  have hAlgebraMapNeZero : 0 ≤ Real.log ε⁻¹ := Real.log_nonneg (by
+  have argumentInProof_405 : 0 ≤ Real.log ε⁻¹ := Real.log_nonneg (by
     rw [le_inv_comm₀ (by norm_num) hε]; linarith)
   have hOneDivIdentity_3 : (10 : ℝ) ≤ ε⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hε]
@@ -256,13 +256,13 @@ theorem coneLeMul {g : TendstoFinsetSumCondition} {m n i₀ kl hMap : ℕ} {ε :
   have hLogEqLogNonneg_6 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hc1 : (kl : ℝ) < Real.log ε⁻¹ / g.η + 1 := by
     rw [hKlEqLog]
-    exact Nat.ceil_lt_add_one (div_nonneg hAlgebraMapNeZero hη.le)
-  have hc2Impl : (hMap : ℝ) < Real.log 2 / g.η + 1 := by
+    exact Nat.ceil_lt_add_one (div_nonneg argumentInProof_405 hη.le)
+  have hc2Impl : (argumentInProof_413 : ℝ) < Real.log 2 / g.η + 1 := by
     rw [hLogIdentity_7]
     exact Nat.ceil_lt_add_one (div_nonneg hLogEqLogNonneg_6 hη.le)
   have hOneBound_22 := g.hLe_3
-  have hK : ((RpowLeRpowRLeTheory.expMulPos_2 g i₀ kl hMap).K : ℝ) * (RpowLeRpowRLeTheory.expMulPos_2 g i₀ kl hMap).η ≤ ε⁻¹ := by
-    show ((kl + hMap : ℕ) : ℝ) * g.η ≤ ε⁻¹
+  have hK : ((RpowLeRpowRLeTheory.expMulPos_2 g i₀ kl argumentInProof_413).K : ℝ) * (RpowLeRpowRLeTheory.expMulPos_2 g i₀ kl argumentInProof_413).η ≤ ε⁻¹ := by
+    show ((kl + argumentInProof_413 : ℕ) : ℝ) * g.η ≤ ε⁻¹
     push_cast
     have e1 : Real.log ε⁻¹ / g.η * g.η = Real.log ε⁻¹ := div_mul_cancel₀ _ hη.ne'
     have e2 : Real.log 2 / g.η * g.η = Real.log 2 := div_mul_cancel₀ _ hη.ne'

@@ -11,7 +11,7 @@ import P.PointedCurveHeights.PointedCurveNormalForms.FramePre
 namespace Arithmetic.MilnorWood
 
 theorem coreFilter : TopologicalSpaceTowerConstants_3 :=
-  Core.filterInProof_2.top bGt cardEqGenus filterTopBGt Core.coreInProof_3 (CoeffCondition.factorialConditionMonicCondition bGt).level (CoeffCondition.factorialConditionMonicCondition bGt).constantCoeffEqAlgebraMap
+  Core.filterInProof_2.top bGt l2RiemannRochFormulas filterTopBGt Core.coreInProof_3 (CoeffCondition.factorialConditionMonicCondition bGt).level (CoeffCondition.factorialConditionMonicCondition bGt).constantCoeffEqAlgebraMap
 
 namespace PointedCurveNormalForms
 

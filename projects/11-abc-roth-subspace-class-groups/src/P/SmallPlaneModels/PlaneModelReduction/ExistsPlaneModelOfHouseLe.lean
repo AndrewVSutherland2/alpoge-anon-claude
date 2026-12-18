@@ -7,7 +7,7 @@ import P.SmallPlaneModels.PlaneModelReduction.PolynomialNeNatDegree
 import P.SmallPlaneModels.PlaneModelReduction.AlgebraMapDivisibility
 import P.SmallPlaneModels.PlaneModelReduction.AlgebraMapEqWithZero
 import P.SmallPlaneModels.PlaneModelReduction.AevalToRingHom
-import P.SmallPlaneModels.PlaneModelReduction.AbcStatementBound
+import P.SmallPlaneModels.PlaneModelReduction.PlaneCurveCoordinateHeightBounds
 
 noncomputable section
 namespace ExplicitBounds.PlaneModelReduction

@@ -37,14 +37,14 @@ variable {Φ : Type} [Fintype Φ] [DecidableEq Φ] {m : ℕ} {Q Q' : ℕ} [NeZer
 theorem sqrtLeMatrix (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc) (v : SpecAlgebraicClosureCarrier) (hvImpl : ∀ u : ℤ, v = some u → |u| ≤ 2) (ρ₀ : ℝ≥0)
     (hρ : (m : ℝ) + ρ₀ ≤ sc.T ^ (1 / 1000 : ℝ)) {g : Φ × Fin (m + 1) → ℕ → ℝ → ℝ≥0}
     (J : ∀ α, w.AtTopMeasureCondition sc Q (g α)) (hQ : 3 ^ m * (m + 1) * (Q' : ℝ) * sc.T ^ 10 ≤ Q)
-    (hQ' : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q') (differentiableOnEqExp : Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ))
+    (hQ' : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q') (argumentInProof_397 : Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ))
     (hnm : (Fintype.card (Φ × Fin (m + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
     (X : MixedSampleSpace → ∀ _ : Φ × Fin (m + 1), ZMod Q') (hX : IsUniformLocal X) :
     Real.sqrt (∑ α, ((((m - (α.2 : ℕ) : ℕ) : ℝ≥0) + ρ₀ : ℝ≥0) : ℝ) ^ 2 * rangeIoi sc.n (g α) (g α)) -
         ResidueFamilyEstimates.oneInProof sc 5 ≤
       radius ((ShiftedCoefficientFamilies.evalIdentity_2 (fun _ => Q') v ρ₀ (ShiftedCoefficientFamilies.famZMod (Q := fun _ => Q) ρ₀ J)).Y X) := by
   have hsh := ShiftedCoefficientFamilies.fullGtCore_2 (Q := fun _ => Q) (Q' := fun _ => Q') hscImpl v hvImpl ρ₀ hρ J
-    (fun α => (J α).of_applyInProof) (fun α => (J α).le_one) (fun _ _ => hQ) (fun _ => hQ') (fun _ => differentiableOnEqExp) hnm
+    (fun α => (J α).of_applyInProof) (fun α => (J α).le_one) (fun _ _ => hQ) (fun _ => hQ') (fun _ => argumentInProof_397) hnm
   obtain ⟨P, errInProof_14, hP⟩ := TotalDegreeRegularCondition.EvalGtNcardCondition.exists sc.ω (hsh X hX) (oneStrictBound_113 hscImpl)
   have h7 : 7 ≤ (P : ℕ) := sc.ω.naturalInProof P errInProof_14
   have : Fact (P : ℕ).Prime := ⟨P.2⟩

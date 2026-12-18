@@ -6,7 +6,7 @@ open Corollaries
 
 def factorialInProof_181 (d n : ℕ) : ℕ := 2 ^ 2 ^ ((d + 3).factorial ^ 160 * (n + 2) ^ 2)
 
-theorem szpiroFieldSharpConstEqFactorial : szpiroFieldSharpConst factorialInProof_181 =
+theorem szpiroFieldSharpConst_closedForm : szpiroFieldSharpConst factorialInProof_181 =
     fun d m => 7 * 2 ^ 2 ^ ((d + 3).factorial ^ 160 * (36 * m + 42) ^ 2) + 72 := by
   funext d m
   rw [szpiroFieldSharpConst, factorialInProof_181, szpiroIndex, add_assoc (36 * m)]
@@ -22,7 +22,7 @@ theorem abcStatementSharpInequalityAt (d t : ℕ) : AbcStatement.SharpInequality
 
 theorem szpiroConjectureSharpOverField : ∀ C, (C = fun d m : ℕ => 7 * 2 ^ 2 ^ ((d + 3).factorial ^ 160 * (36 * m + 42) ^ 2) + 72) →
     SzpiroFieldSharpWith C ∧ JInvariantHeightFieldSharpWith C ∧ GeneralisedSzpiroFieldSharpWith C := fun C hC => by
-  rw [hC, ← szpiroFieldSharpConstEqFactorial]
+  rw [hC, ← szpiroFieldSharpConst_closedForm]
   exact ⟨(corollariesInProof_156 _ abcStatementSharpInequalityAt).1, (corollariesInProof_156 _ abcStatementSharpInequalityAt).2,
     (corollariesInProof_151 _ abcStatementSharpInequalityAt).1⟩
 

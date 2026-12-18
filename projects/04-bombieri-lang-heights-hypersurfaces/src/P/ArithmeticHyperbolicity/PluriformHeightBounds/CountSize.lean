@@ -152,9 +152,9 @@ theorem hdenseHspec_2 : ArithmeticCondition_581 := by
   have hc : V.coordImpl (ι 0) ≠ 0 := (coordIffIdeal V _).not.2 (hι 0)
   have hSLeUniv : (countSize_4 Y).IndependentRatiosValuationSubring m τ f :=
     ⟨hp, hind, fun i O hO => countSize_3 Y O (hreg i O hO)⟩
-  obtain ⟨G, g, hG, hEvalNeZero, polynomialEval_19⟩ := hdenseHspec_3 k V.functionFieldInProof Y (countSize_4 Y) p m τ f hSLeUniv F ∅
+  obtain ⟨G, g, hG, argumentInProof_412, polynomialEval_19⟩ := hdenseHspec_3 k V.functionFieldInProof Y (countSize_4 Y) p m τ f hSLeUniv F ∅
   refine ⟨rename ι G, g, hG.rename_isHomogeneous,
-    fun hmem => hEvalNeZero ((aevalIffRename V Y ι hx hc hG).2 hmem), fun y hy => ?_⟩
+    fun hmem => argumentInProof_412 ((aevalIffRename V Y ι hx hc hG).2 hmem), fun y hy => ?_⟩
   have hptImpl : AdditiveToMulCondition Y (y ∘ ι) := by
     refine ⟨fun h0 => ?_, fun H e hH hAevalIdentity_5 => ?_⟩
     · obtain ⟨i, hi⟩ := Function.ne_iff.1 hy.1

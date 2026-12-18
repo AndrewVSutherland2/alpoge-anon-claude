@@ -14,7 +14,7 @@ theorem polynomialIdentity {R : Type} [CommRing R] {p c : FlipCondition D.n R} (
       rw [← h.l, ← mul_assoc, h.id]⟩)
     (fun _ _ _ _ ⟨u, u1, primrecGtUnpair⟩ ⟨v, v1, v2⟩ => ⟨u * v, Subalgebra.mul_mem _ u1 v1, by
       rw [← primrecGtUnpair, ← v2]; exact h.mul (Algebra.adjoin_mono (by rintro _ ⟨x, rfl⟩; exact ⟨_, rfl⟩) u1) v⟩) hc
-theorem sym {R : Type} [CommRing R] {p : FlipCondition D.n R} (h : subalgebraMatrix p) : pᵀ * isKillingDistinct D.L R = isKillingDistinct D.L R * p := mvPolynomialIdentity_4 fun u v => by
+theorem sym {R : Type} [CommRing R] {p : FlipCondition D.n R} (h : subalgebraMatrix p) : pᵀ * killingMatrix D.L R = killingMatrix D.L R * p := mvPolynomialIdentity_4 fun u v => by
   rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose, traceIdentity, traceIdentity, ← h.r, ← h.l, mul_assoc]
 theorem matrixEqMul_55 (l : ℝ →ₗ[ℚ] ℚ) (a : FlipCondition D.n ℚ) : (e * matrixInProof_4 a).map l = e.map l * a := Matrix.ext fun i j => by
   simp [mul_apply, matrixInProof_4, mul_comm (e _ _), ← Rat.smul_def, mul_comm (l _)]
@@ -42,7 +42,7 @@ theorem diagonalFMembership.aevalEqU (h : diagonalFMembership e π) (a : Subsemi
     zero_mulVec, sub_zero, ← matrixEqOne, ← show matrixInProof_4 (1 - π) = matrixInProof_4 1 - matrixInProof_4 π from map_sub (mvPolynomialInProof_5 ℝ) _ _, matrixIdentity_8] at this)
 theorem diagonalFMembership.mvPolynomialNeAeval (el : IsAlgebraicSubDepCondition) (h : diagonalFMembership e π) (a : SubsemiringDepSubringCondition D g) : g * π = π * g := by
   have b := isUnitNeZero el a
-  have k : (1 - π)ᵀ * isKillingDistinct D.L ℚ = isKillingDistinct D.L ℚ * (1 - π) := by rw [transpose_sub, transpose_one, sub_mul, mul_sub, one_mul, mul_one, sym h.ce]
+  have k : (1 - π)ᵀ * killingMatrix D.L ℚ = killingMatrix D.L ℚ * (1 - π) := by rw [transpose_sub, transpose_one, sub_mul, mul_sub, one_mul, mul_one, sym h.ce]
   have : (1 - π) * g = 1 - π := ((isUnit_iff_isUnit_det _).2 (detNeZero D.mem).isUnit).mul_left_cancel (by
     rw [← mul_assoc, ← k]
     conv_lhs => rw [← h.aevalEqU a, transpose_mul, mul_assoc, mul_assoc, ← mul_assoc gᵀ, MvPolynomialIsHomogeneousCondition.isKillingDistinct b.2 (mul_nonsing_inv _ b.1)])

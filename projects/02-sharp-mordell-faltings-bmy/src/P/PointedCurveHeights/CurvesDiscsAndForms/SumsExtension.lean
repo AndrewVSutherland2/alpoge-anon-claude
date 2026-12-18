@@ -114,12 +114,12 @@ theorem sumsExtension : SubalgebraConditionCondition_6 := by
     set m := (finrank F (A ⧸ I)).factorial
     have hdR : (1 : ℝ) ≤ d := by exact_mod_cast hAbsPosIdentity
     have hdm : (d : ℝ) ≤ m := by exact_mod_cast hdegImpl
-    have differentiableOnEqExp : Real.log d ≤ m := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
+    have argumentInProof_397 : Real.log d ≤ m := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
     have hLogNonneg : 0 ≤ Real.log d := Real.log_nonneg hdR
     have hLogLeJ : (finrank ℚ L : ℝ) ≤ r * d := by
       rw [← htower]; push_cast; exact mul_le_mul_of_nonneg_right (by exact_mod_cast hF) (Nat.cast_nonneg _)
     have h1 : (finrank ℚ L : ℝ) * Real.log d ≤ r * d * m :=
-      (mul_le_mul hLogLeJ differentiableOnEqExp hLogNonneg (by positivity)).trans (by rw [mul_assoc])
+      (mul_le_mul hLogLeJ argumentInProof_397 hLogNonneg (by positivity)).trans (by rw [mul_assoc])
     have h2 := mul_le_mul_of_nonneg_left himageInProof (by linarith : (0 : ℝ) ≤ 1 + ε)
     have h3 : (1 + ε) * ((finrank ℚ L : ℝ) * Real.log d) ≤ 2 * (r * d * m) :=
       mul_le_mul (by linarith) h1 (by positivity) (by norm_num)

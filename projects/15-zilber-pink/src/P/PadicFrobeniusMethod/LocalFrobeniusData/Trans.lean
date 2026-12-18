@@ -18,7 +18,7 @@ open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
 open Lie (IsUnitCondition)
 open matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero idealEqFinrank)
 theorem mvPolynomialTop_34 : SubalgebraPrimeCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 1)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun p _ _ H _ _ _ => ∀ (A : Type) [CommRing A], IsRegularIsAdicCompleteCondition p A → ChevalleyGroups.TwoFamGenSymData H A := fun _ _ H s =>
-  ⟨(isKillingDistinct H.L ℤ).det.natAbs + 3, by omega, fun _ p _ hp c _ A _ P => s.valuationLtOne le_rfl (by
+  ⟨(killingMatrix H.L ℤ).det.natAbs + 3, by omega, fun _ p _ hp c _ A _ P => s.valuationLtOne le_rfl (by
     obtain ⟨u, v, e⟩ : IsCoprime (p : A) _ := Nat.Coprime.cast (hp.coprime_iff_not_dvd.2 fun d => (hp.dvd_factorial.1 d).not_gt c)
     exact isUnit_of_mul_isUnit_right (isUnitInProof_2 P.2 isUnit_one (b := v * _) ⟨-u, by linear_combination e⟩))⟩
 section

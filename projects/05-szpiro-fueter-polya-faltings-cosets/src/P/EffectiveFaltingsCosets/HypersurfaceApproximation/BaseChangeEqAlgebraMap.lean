@@ -10,7 +10,7 @@ noncomputable section
 namespace Corollaries.LogCotangent
 open MvPolynomial Arithmetic.V.EffectiveForm baseChangeEqAlgebraMap
 
-theorem baseChangeEqAlgebraMap {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (hFPImpl : NumberFieldMvPolynomialCondition_54) (S : UltrafilterTendstoTendstoCharZero)
+theorem baseChangeEqAlgebraMap {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (hFPImpl : NumberFieldMvPolynomialCondition_54) (S : UltrafilterTendstoTendstoCharZero)
     (hΛ : ∀ b, S.ω.Λ b = ∅) {g : ℕ} {θ : S.k} (hS : S.GenCardCondition g θ) (K : Type) [Field K] [Algebra S.k K]
     (o₁ : Fin (S.r + 1)) (ζ : Fin (S.r + 1) → K) (hgen : S.ω.IntermediateFieldAdjoinCondition_4 o₁ ζ) {Ω : Type} [Field Ω]
     [CharZero Ω] [IsAlgClosed Ω] [Algebra S.k Ω] [Algebra S.E Ω] [IsScalarTower S.k S.E Ω] {P : S.G.Point Ω}

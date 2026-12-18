@@ -33,7 +33,7 @@ theorem pderivGtMatrix (l1 : SiegelModularVarieties.ComplexStructureFacts) (on :
   obtain ⟨D', φ, a, l, f, P', F, w⟩ := hk (D := ⟨_, _, J, x'⟩) P valuationBound_23 cm le (le_trans (Nat.mul_le_mul_right _ (by omega)) e)
   obtain ⟨σ', u⟩ := (w σ).2 _ mulVecNegAbel
   have i := injectiveCast a.1
-  refine ⟨D', _, (isKillingDistinct D'.L ℤ).det.natAbs, ⟨f, E, submoduleInProof_286 P' cm ⟨F, t.1, t.2, σ', u ▸ z⟩, fun _ σ ν v => (w σ).2 ν (mulVecAddAbel (w σ).1 v),
+  refine ⟨D', _, (killingMatrix D'.L ℤ).det.natAbs, ⟨f, E, submoduleInProof_286 P' cm ⟨F, t.1, t.2, σ', u ▸ z⟩, fun _ σ ν v => (w σ).2 ν (mulVecAddAbel (w σ).1 v),
     p, p1, p2, fun ν n1 n2Impl g g1 g2 => sp ν n1 n2Impl g g1 (g2.trans (le_add_right (le_add_right
       ((LinearMap.finrank_range_le _).trans_eq (finrank_fin_fun ℚ)))))⟩,
     natDegreeEqQ D' ⟨fun h => z (funext fun i => ?_), (posOfNeZeroMem P' D'.mem).2⟩ (mulDistinct_8 P' D'.mem cm F (by nlinarith))

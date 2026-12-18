@@ -51,9 +51,9 @@ theorem aevalIdentity_162 {K : Type} [Field K] [CharZero K] (δ : Derivation ℚ
     rw [addIdentity_105, ht k (by simp at hk; omega), map_zero]
   have := mvPolynomialIdentity_9 δ (logGtRec y t) _ hS E
   rw [h0, map_zero, Finset.sum_range_succ'] at this
-  rw [Finset.sum_eq_single l (fun k hk existsDenCast => by
+  rw [Finset.sum_eq_single l (fun k hk argumentInProof_398 => by
       rw [addIdentity_105, hδ k (by simpa using hk)]
-      simp [Ne.symm existsDenCast])
+      simp [Ne.symm argumentInProof_398])
     (fun h => absurd (Finset.mem_range.mpr hl) h), addIdentity_105, hδ l hl, aIdentity_13] at this
   simp only [↓reduceIte, mul_one] at this
   linear_combination -this

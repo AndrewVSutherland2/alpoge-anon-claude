@@ -96,7 +96,7 @@ theorem appIdentity_46 (B' : BaseChange M' N') (ψ : M.toSubmoduleSystem.Hom M'.
   let P : ∀ (ι : Type) [Fintype ι], N.Sub ι → N'.Sub ι → Prop := fun ι _ T T' =>
     ∃ (κ : Type) (_ : Fintype κ) (A : M.Sub κ) (t : Matrix ι κ K'),
       T = (B.app κ A).map t ∧ T' = (B'.app κ (ψ.app κ A)).map t
-  have dense : ∀ ι [Fintype ι] (S : N.Sub ι), S ∈ RealValuedLattice.isAlgClosedIsLocalRing {T | ∃ T', P ι T T'} := fun ι _ S ε hε =>
+  have dense : ∀ ι [Fintype ι] (S : N.Sub ι), S ∈ RealValuedLattice.rankClosure {T | ∃ T', P ι T T'} := fun ι _ S ε hε =>
     let ⟨κ, _, A, t, h⟩ := B.dense ι S ε hε
     ⟨_, ⟨_, κ, _, A, t, rfl, rfl⟩, h⟩
   have relIdentity_11 : ∀ {ι} [Fintype ι] {T T'}, P ι T T' → rank T' = rank T := by

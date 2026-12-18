@@ -294,19 +294,19 @@ theorem isSaturatedIdentity (e : ℕ) {p : K × K} (hp : p ≠ 0) : (D.saturated
 theorem isSaturatedIdentity_2 (e : ℕ) {p : K × K} (hp : D.subalgebraMvPolynomial p) : (D.saturatedHull e).fiber p = (D.sections e).map (monomialRow p e) :=
   D.isSaturatedIdentity_6 e hp
 
-private theorem comapIdentity_75 {g : Matrix (Fin 2) (Fin 2) K} (hoff : D.subalgebraMvPolynomial (onePointMatrix g)) {e e' : ℕ} (he : e ≤ e')
+private theorem comapIdentity_75 {g : Matrix (Fin 2) (Fin 2) K} (hoff : D.subalgebraMvPolynomial (firstRowKernelVector g)) {e e' : ℕ} (he : e ≤ e')
     (q : ℕ) : (D.generatedSections e (e' + q)).comap (polyMulMatrix (rowPolynomial g 0 ^ q) e' (e' + q)) = D.generatedSections e e' := by
   induction q with
   | zero => exact (congrArg (SubmoduleSystem.Sub.comap · _) (ComapEqTruncTheory.oneIdentity_11 e')).trans (SubmoduleSystem.Sub.comapIffValuation_4 _)
   | succ q ih =>
     have step := D.comapIdentity_52 hoff (he.trans (Nat.le_add_right e' q))
-    rw [onePointMatrix, neg_neg, matrixIdentity_30] at step
+    rw [firstRowKernelVector, neg_neg, matrixIdentity_30] at step
     rw [pow_succ', ← ComapEqTruncTheory.eIdentity_2 _ (e' := e' + q) (by have := ValInjValAddNatTheory.natDegreeLeN g 0 q; omega),
       ← SubmoduleSystem.Sub.comapEqV, ← ih]
     exact congrArg _ step
 
-theorem addEqIsSaturated {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (hoff : D.subalgebraMvPolynomial (onePointMatrix g)) (e q j : ℕ) (hj : q ≤ j) :
-    (D.generatedSections e (e + j)).map (matrixInProof_66 g q _) = (D.saturatedHull e).supportMemIdeal g q := by
+theorem addEqIsSaturated {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (hoff : D.subalgebraMvPolynomial (firstRowKernelVector g)) (e q j : ℕ) (hj : q ≤ j) :
+    (D.generatedSections e (e + j)).map (matrixInProof_66 g q _) = (D.saturatedHull e).truncComap g q := by
   refine ComapEqTruncTheory.aEqB_9 ?_ (le_of_eq ?_)
   · refine (SubmoduleSystem.Sub.monoIdentity _ (D.ltOrGeLeTopLe (Nat.le_add_right e j))).trans ?_
     rw [ComapEqTruncTheory.comapIdentity_19 hg]

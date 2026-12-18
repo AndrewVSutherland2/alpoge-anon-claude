@@ -245,11 +245,11 @@ theorem existsGamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.GaloisPr
     have h1 := aevalIdentityLeCard (fun p => Classical.choose (hSubalgebraMemSupp p)) supp hℓ (M := (q₀ : ℝ) ^ 2)
       (fun p hp => by exact_mod_cast hleq p hp) (fun p hp => ((Classical.choose_spec (hSubalgebraMemSupp p)) hp).1)
     refine le_trans h1 (le_trans ?_ hIocEqBy)
-    have hAlgebraMapNeZero : 0 ≤ Real.log ((q₀ : ℝ) ^ 2) * Real.exp ((sc'.T ^ 5) ^ realInProof_152 * realInProof_152) :=
+    have argumentInProof_405 : 0 ≤ Real.log ((q₀ : ℝ) ^ 2) * Real.exp ((sc'.T ^ 5) ^ realInProof_152 * realInProof_152) :=
       mul_nonneg (Real.log_nonneg (one_le_pow₀ hPowEqOneLePow_2)) hℓ
     calc (supp.card : ℝ) * (Real.log ((q₀ : ℝ) ^ 2) * Real.exp ((sc'.T ^ 5) ^ realInProof_152 * realInProof_152))
         ≤ Z * (Z * Real.exp ((sc'.T ^ 5) ^ realInProof_152 * realInProof_152)) :=
-          mul_le_mul hcard (mul_le_mul_of_nonneg_right hScInProof_48 hℓ) hAlgebraMapNeZero hZ0.le
+          mul_le_mul hcard (mul_le_mul_of_nonneg_right hScInProof_48 hℓ) argumentInProof_405 hZ0.le
       _ = Z ^ 2 * Real.exp (((Z ^ (gamPrimitiveElementConstant_8 + 2)) ^ 5) ^ realInProof_152 * realInProof_152) := by rw [hT']; ring
   refine ⟨{
     I_pos := hI

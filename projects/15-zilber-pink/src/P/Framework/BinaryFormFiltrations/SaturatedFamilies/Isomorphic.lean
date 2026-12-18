@@ -43,7 +43,7 @@ variable {j : ℕ} {s : OnePoint K} {c c' : TopIntSmulSubData M} {F F' : submono
 include hF
 
 theorem comapBound (x : submonoidEnd_2 Λ M) : L2Filtration.PairingsCancelAt c.z c.z' (F x) := by
-  refine c.topInProof.supClosedInclusion.2.2.2.2 (show F x ∈ RealValuedLattice.isAlgClosedIsLocalRing _ from fun ε hε => ?_)
+  refine c.topInProof.supClosedInclusion.2.2.2.2 (show F x ∈ RealValuedLattice.rankClosure _ from fun ε hε => ?_)
   obtain ⟨_, ⟨i, 𝔟, h, rfl⟩, hy⟩ := xMembership_9 j x ε hε
   refine ⟨_, ?_, (hF.rankBound _ _).trans_lt hy⟩
   have hk := SaturatedFamily.submonoidEndComapBound (g := toZeroMatrix (Λ.down (j + i) s)) (matrixNeZero_3 _) 𝔟 (c.smul (Λ.q ^ i))

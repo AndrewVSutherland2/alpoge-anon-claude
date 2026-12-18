@@ -107,18 +107,18 @@ private lemma flatLeCard (W : WeierstrassCurve F) (hΔ : W.Δ ≠ 0) :
     · simpa [WeierstrassCurve.variableChange_a₃, hCuImpl, C] using key 3 W.a₃ (by norm_num) (by omega)
     · simpa [WeierstrassCurve.variableChange_a₄, hCuImpl, C] using key 4 W.a₄ (by norm_num) (by omega)
     · simpa [WeierstrassCurve.variableChange_a₆, hCuImpl, C] using key 6 W.a₆ (by norm_num) (by omega)
-  · have hValueNeZero_15 : (C • W).Δ ≠ 0 := by
+  · have argumentInProof_429 : (C • W).Δ ≠ 0 := by
       rw [WeierstrassCurve.variableChange_Δ]
       exact mul_ne_zero (pow_ne_zero _ (Units.ne_zero _)) hΔ
-    rw [divAtIffVAdd v hValueNeZero_15]
+    rw [divAtIffVAdd v argumentInProof_429]
     omega
 
 private lemma vAddEqMinDiscOrd {W W' : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (hc₄ : W.c₄ ≠ 0)
-    (hValueNeZero_19 : W.c₆ ≠ 0) (hW' : IsModelAt v W W') (hminImpl : ¬ DivAt v W'.Δ (minDiscOrd v W + 1)) :
+    (argumentInProof_432 : W.c₆ ≠ 0) (hW' : IsModelAt v W W') (hminImpl : ¬ DivAt v W'.Δ (minDiscOrd v W + 1)) :
     0 ≤ vAdd_2 v W ∧ 0 ≤ vAdd_3 v W := by
   obtain ⟨⟨C, rfl⟩, hint⟩ := hW'
   have hu : ((C.u⁻¹ : Fˣ) : F) ≠ 0 := Units.ne_zero _
-  have hValueNeZero_15 : (C • W).Δ ≠ 0 := by
+  have argumentInProof_429 : (C • W).Δ ≠ 0 := by
     rw [WeierstrassCurve.variableChange_Δ]
     exact mul_ne_zero (pow_ne_zero _ hu) hΔ
   have hMaxIdentity_2 : (C • W).c₄ ≠ 0 := by
@@ -126,20 +126,20 @@ private lemma vAddEqMinDiscOrd {W W' : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (h
     exact mul_ne_zero (pow_ne_zero _ hu) hc₄
   have hValuationEqBy_8 : (C • W).c₆ ≠ 0 := by
     rw [WeierstrassCurve.variableChange_c₆]
-    exact mul_ne_zero (pow_ne_zero _ hu) hValueNeZero_19
+    exact mul_ne_zero (pow_ne_zero _ hu) argumentInProof_432
   obtain ⟨i₄, i₆, hDivAt⟩ := divAt v hint
   have hVariableChangeA := vAddNonneg_2 v hMaxIdentity_2 i₄
   have hVariableChangeA_3 := vAddNonneg_2 v hValuationEqBy_8 i₆
-  have hVariableChangeA_2 := vAddNonneg_2 v hValueNeZero_15 hDivAt
+  have hVariableChangeA_2 := vAddNonneg_2 v argumentInProof_429 hDivAt
   have hle : vAdd v (C • W).Δ ≤ minDiscOrd v W := by
-    rw [divAtIffVAdd v hValueNeZero_15] at hminImpl
+    rw [divAtIffVAdd v argumentInProof_429] at hminImpl
     push_cast at hminImpl
     omega
   have hgeImpl : (minDiscOrd v W : ℤ) ≤ vAdd v (C • W).Δ := by
     have hmem : (vAdd v (C • W).Δ).toNat ∈
         {n : ℕ | ∃ W', IsModelAt v W W' ∧ ¬ DivAt v W'.Δ (n + 1)} := by
       refine ⟨C • W, ⟨⟨C, rfl⟩, hint⟩, ?_⟩
-      rw [divAtIffVAdd v hValueNeZero_15]
+      rw [divAtIffVAdd v argumentInProof_429]
       omega
     have := Nat.sInf_le hmem
     rw [← minDiscOrd] at this
@@ -149,7 +149,7 @@ private lemma vAddEqMinDiscOrd {W W' : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (h
   have e₆ := congrArg (vAdd v) (WeierstrassCurve.variableChange_c₆ W C)
   rw [vAddIdentity_2 v (pow_ne_zero _ hu) hΔ, vAddIdentity_3] at hEvalEqAeval
   rw [vAddIdentity_2 v (pow_ne_zero _ hu) hc₄, vAddIdentity_3] at e₄
-  rw [vAddIdentity_2 v (pow_ne_zero _ hu) hValueNeZero_19, vAddIdentity_3] at e₆
+  rw [vAddIdentity_2 v (pow_ne_zero _ hu) argumentInProof_432, vAddIdentity_3] at e₆
   push_cast at hEvalEqAeval e₄ e₆
   have hs : vAddMinDiscOrd v W = -vAdd v ((C.u : F))⁻¹ := by
     unfold vAddMinDiscOrd
@@ -158,10 +158,10 @@ private lemma vAddEqMinDiscOrd {W W' : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (h
   exact ⟨by omega, by omega⟩
 
 private lemma valueNonneg_167 {W : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (hc₄ : W.c₄ ≠ 0)
-    (hValueNeZero_19 : W.c₆ ≠ 0) : 0 ≤ minVAdd_2 v W := by
+    (argumentInProof_432 : W.c₆ ≠ 0) : 0 ≤ minVAdd_2 v W := by
   obtain ⟨W₀, monicInProof_36, hminImpl⟩ : ∃ W', IsModelAt v W W' ∧ ¬ DivAt v W'.Δ (minDiscOrd v W + 1) :=
     Nat.sInf_mem (flatLeCard v W hΔ)
-  obtain ⟨ha0, hb0Impl⟩ := vAddEqMinDiscOrd v hΔ hc₄ hValueNeZero_19 monicInProof_36 hminImpl
+  obtain ⟨ha0, hb0Impl⟩ := vAddEqMinDiscOrd v hΔ hc₄ argumentInProof_432 monicInProof_36 hminImpl
   obtain ⟨analyticAtInProof, -⟩ := vAddNonneg_3 v
   unfold minVAdd_2
   omega
@@ -176,17 +176,17 @@ private lemma jInvIdentity_8 {W : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) :
   linear_combination -W.c_relation
 
 private lemma jInvDistinct_2 {W : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (hc₄ : W.c₄ ≠ 0)
-    (hValueNeZero_19 : W.c₆ ≠ 0) : jInv W / 1728 ≠ 0 ∧ jInv W / 1728 - 1 ≠ 0 := by
+    (argumentInProof_432 : W.c₆ ≠ 0) : jInv W / 1728 ≠ 0 ∧ jInv W / 1728 - 1 ≠ 0 := by
   have h1728 : (1728 : F) ≠ 0 := by norm_num
   obtain ⟨hx, hx1⟩ := jInvIdentity_8 hΔ
   refine ⟨?_, ?_⟩
   · rw [hx]
     exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ hc₄) (inv_ne_zero hΔ)) (inv_ne_zero h1728)
   · rw [hx1]
-    exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ hValueNeZero_19) (inv_ne_zero hΔ)) (inv_ne_zero h1728)
+    exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ argumentInProof_432) (inv_ne_zero hΔ)) (inv_ne_zero h1728)
 
 private lemma vAddIdentity_21 {W : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (hc₄ : W.c₄ ≠ 0)
-    (hValueNeZero_19 : W.c₆ ≠ 0) :
+    (argumentInProof_432 : W.c₆ ≠ 0) :
     vAdd v (jInv W / 1728) = 3 * vAdd v W.c₄ - vAdd v W.Δ - vAdd v (1728 : F) ∧
       vAdd v (jInv W / 1728 - 1) = 2 * vAdd v W.c₆ - vAdd v W.Δ - vAdd v (1728 : F) := by
   have h1728 : (1728 : F) ≠ 0 := by norm_num
@@ -196,13 +196,13 @@ private lemma vAddIdentity_21 {W : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (hc₄
       vAddIdentity_2 v (pow_ne_zero _ hc₄) (inv_ne_zero hΔ), vAddIdentity_3, vAddIdentity_4, vAddIdentity_4]
     push_cast
     ring
-  · rw [hx1, vAddIdentity_2 v (mul_ne_zero (pow_ne_zero _ hValueNeZero_19) (inv_ne_zero hΔ)) (inv_ne_zero h1728),
-      vAddIdentity_2 v (pow_ne_zero _ hValueNeZero_19) (inv_ne_zero hΔ), vAddIdentity_3, vAddIdentity_4, vAddIdentity_4]
+  · rw [hx1, vAddIdentity_2 v (mul_ne_zero (pow_ne_zero _ argumentInProof_432) (inv_ne_zero hΔ)) (inv_ne_zero h1728),
+      vAddIdentity_2 v (pow_ne_zero _ argumentInProof_432) (inv_ne_zero hΔ), vAddIdentity_3, vAddIdentity_4, vAddIdentity_4]
     push_cast
     ring
 
 private lemma minDiscOrdEqCondExp_2 {W : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (hc₄ : W.c₄ ≠ 0)
-    (hValueNeZero_19 : W.c₆ ≠ 0)
+    (argumentInProof_432 : W.c₆ ≠ 0)
     (hvImpl : ∀ x ∈ [W.a₁, W.a₂, W.a₃, W.a₄, W.a₆, W.c₄, W.c₆, W.Δ, (6 : F)], x ≠ 0 → vAdd v x = 0) :
     minDiscOrd v W = 0 ∧ condExp v W = 0 ∧ vAdd_2 v W = 0 ∧ vAdd_3 v W = 0 ∧
       minVAdd_2 v W = 0 ∧ vAdd v (6 : F) = 0 ∧ v.valuation F (jInv W / 1728) = 1 ∧
@@ -214,7 +214,7 @@ private lemma minDiscOrdEqCondExp_2 {W : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) 
       hint _ (by simp), hint _ (by simp)⟩
   have hVariableChangeA_2 := hvImpl _ (by simp) hΔ
   have hVariableChangeA := hvImpl _ (by simp) hc₄
-  have hVariableChangeA_3 := hvImpl _ (by simp) hValueNeZero_19
+  have hVariableChangeA_3 := hvImpl _ (by simp) argumentInProof_432
   have powDivisibility_2 := hvImpl _ (by simp) (by norm_num : (6 : F) ≠ 0)
   have hminImpl : minDiscOrd v W = 0 := by
     refine Nat.eq_zero_of_le_zero (Nat.sInf_le ⟨W, hW, ?_⟩)
@@ -222,8 +222,8 @@ private lemma minDiscOrdEqCondExp_2 {W : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) 
     norm_num
   obtain ⟨analyticAtInProof, addLePow_2⟩ := vAddNonneg_3 v
   have hs : vAddMinDiscOrd v W = 0 := by simp [vAddMinDiscOrd, hVariableChangeA_2, hminImpl]
-  obtain ⟨hx0, hPowLeS_5⟩ := jInvDistinct_2 hΔ hc₄ hValueNeZero_19
-  obtain ⟨hSubringIdentity_2, hVAddIdentity_2⟩ := vAddIdentity_21 v hΔ hc₄ hValueNeZero_19
+  obtain ⟨hx0, hPowLeS_5⟩ := jInvDistinct_2 hΔ hc₄ argumentInProof_432
+  obtain ⟨hSubringIdentity_2, hVAddIdentity_2⟩ := vAddIdentity_21 v hΔ hc₄ argumentInProof_432
   refine ⟨hminImpl, by simp [condExp, hminImpl], by simp [vAdd_2, hVariableChangeA, hs],
     by simp [vAdd_3, hVariableChangeA_3, hs], ?_, powDivisibility_2, ?_, ?_⟩
   · simp only [minVAdd_2, vAdd_2, vAdd_3, hVariableChangeA, hVariableChangeA_3, hs, hminImpl]
@@ -375,7 +375,7 @@ private lemma logarithmicRadicalLeLog_2 : logarithmicRadical (-1 : F) ≤ log 2 
   exact le_of_mul_le_mul_right hle hd
 
 private lemma logarithmicRadicalLeHeightOne (locInProof_62 : NumberFieldHeightOneSpectrum_5) (W : WeierstrassCurve F)
-    (hΔ : W.Δ ≠ 0) (hc₄ : W.c₄ ≠ 0) (hValueNeZero_19 : W.c₆ ≠ 0) :
+    (hΔ : W.Δ ≠ 0) (hc₄ : W.c₄ ≠ 0) (argumentInProof_432 : W.c₆ ≠ 0) :
     logarithmicRadical (jInv W / 1728) + (∑ᶠ v : HeightOneSpectrum (𝓞 F),
         (minVAdd_2 v W : ℝ) * log (Ideal.absNorm v.asIdeal : ℝ)) / finrank ℚ F ≤
       (∑ᶠ v : HeightOneSpectrum (𝓞 F), (vAdd_2 v W : ℝ) * log (Ideal.absNorm v.asIdeal : ℝ)) /
@@ -393,7 +393,7 @@ private lemma logarithmicRadicalLeHeightOne (locInProof_62 : NumberFieldHeightOn
     rw [hS, Set.Finite.mem_toFinset] at hvImpl
     by_contra h
     exact hvImpl ⟨x, hx, h0, h⟩
-  have z := fun v hvImpl => minDiscOrdEqCondExp_2 v hΔ hc₄ hValueNeZero_19 (hout v hvImpl)
+  have z := fun v hvImpl => minDiscOrdEqCondExp_2 v hΔ hc₄ argumentInProof_432 (hout v hvImpl)
   have e6 : ((6 : ℕ) : F) = 6 := by norm_num
   have synthInstanceCheckSynthOrder := (supportEqFinrank (F := F) 6 (by norm_num)).2
   rw [e6] at synthInstanceCheckSynthOrder
@@ -414,7 +414,7 @@ private lemma logarithmicRadicalLeHeightOne (locInProof_62 : NumberFieldHeightOn
         4 * ((vAdd v (6 : F) : ℝ) * log (Ideal.absNorm v.asIdeal : ℝ)) := by
     intro v _
     have hL : 0 ≤ log (Ideal.absNorm v.asIdeal : ℝ) := Real.log_natCast_nonneg _
-    have h := locInProof_62 F v W hΔ hc₄ hValueNeZero_19
+    have h := locInProof_62 F v W hΔ hc₄ argumentInProof_432
     split_ifs at h ⊢ with hc
     · have h' : (minVAdd_2 v W : ℝ) + 1 ≤
           vAdd_2 v W + vAdd_3 v W + (condExp v W : ℝ) + 4 * vAdd v (6 : F) := by
@@ -432,10 +432,10 @@ private lemma logarithmicRadicalLeHeightOne (locInProof_62 : NumberFieldHeightOn
   linarith
 
 private lemma heightOneSpectrumNonneg (W : WeierstrassCurve F) (hΔ : W.Δ ≠ 0) (hc₄ : W.c₄ ≠ 0)
-    (hValueNeZero_19 : W.c₆ ≠ 0) :
+    (argumentInProof_432 : W.c₆ ≠ 0) :
     0 ≤ (∑ᶠ v : HeightOneSpectrum (𝓞 F),
         (minVAdd_2 v W : ℝ) * log (Ideal.absNorm v.asIdeal : ℝ)) / finrank ℚ F :=
-  div_nonneg (finsum_nonneg fun v => mul_nonneg (by exact_mod_cast valueNonneg_167 v hΔ hc₄ hValueNeZero_19)
+  div_nonneg (finsum_nonneg fun v => mul_nonneg (by exact_mod_cast valueNonneg_167 v hΔ hc₄ argumentInProof_432)
     (Real.log_natCast_nonneg _)) (Nat.cast_nonneg _)
 
 end Sums
@@ -513,12 +513,12 @@ theorem logTameCondDivNonneg : SharpInequalityAtCondition_2 := by
       max_le hS (by linarith)
     have h1 := mul_le_mul_of_nonneg_left hmax hMulIdentity_229
     nlinarith [mul_nonneg hε.le hT, mul_nonneg hε.le hLogEqLogNonneg_143, mul_nonneg hε.le hl2Impl.le]
-  · obtain ⟨hc₄, hValueNeZero_19⟩ := not_or.mp hspImpl
-    obtain ⟨hx0, hPowLeS_5⟩ := jInvDistinct_2 hΔ hc₄ hValueNeZero_19
+  · obtain ⟨hc₄, argumentInProof_432⟩ := not_or.mp hspImpl
+    obtain ⟨hx0, hPowLeS_5⟩ := jInvDistinct_2 hΔ hc₄ argumentInProof_432
     have hA := isIntegralInProof_181 F hd (jInv W / 1728) hx0 (sub_ne_zero.mp hPowLeS_5)
-    obtain ⟨hZ1, hZ2, hPowEqLeTrans_7⟩ := hZP F W hΔ hc₄ hValueNeZero_19
-    have hS := logarithmicRadicalLeHeightOne locInProof_62 W hΔ hc₄ hValueNeZero_19
-    have hG := heightOneSpectrumNonneg W hΔ hc₄ hValueNeZero_19
+    obtain ⟨hZ1, hZ2, hPowEqLeTrans_7⟩ := hZP F W hΔ hc₄ argumentInProof_432
+    have hS := logarithmicRadicalLeHeightOne locInProof_62 W hΔ hc₄ argumentInProof_432
+    have hG := heightOneSpectrumNonneg W hΔ hc₄ argumentInProof_432
     have hj := jInvBound W
     set G := (∑ᶠ v : HeightOneSpectrum (𝓞 F),
       (minVAdd_2 v W : ℝ) * log (Ideal.absNorm v.asIdeal : ℝ)) / finrank ℚ F

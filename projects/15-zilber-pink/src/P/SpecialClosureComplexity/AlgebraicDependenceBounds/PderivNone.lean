@@ -46,9 +46,9 @@ theorem addEqSum_6 {v : MatrixMvPolynomialCondition D.n ℝ → Option (Fin (exi
     ∃ p : Option (Fin (existsFderivContDiff D + 1)) → MatrixMvPolynomialCondition D.n ℝ → ℂ, (∀ o, SubringMonoCondition M w d S t (p o) (b1Impl (n + 2) V)) ∧ (∃ y ∈ D.X, p none y ≠ 0) ∧
       ∀ y ∈ D.X, p none y • supportMemIdeal (v · none) β y = ∑ i, ((-1) ^ 1 * p (some i) y) • supportMemIdeal (v · (some i)) β y := by
   classical
-  obtain ⟨-, M0, -, finsuppStrictBound, -⟩ := E.pos
+  obtain ⟨-, M0, -, argumentInProof_399, -⟩ := E.pos
   have m0 := AutomorphicForms.P.mvPolynomialEqSum (D := D)
-  have smImpl := c.smImpl E M0 finsuppStrictBound (wt := 1) (u := v) stepSub starIdentity_2 hQ (B := V) (fun y m => ⟨t y, (ht y m).1, fun o => by
+  have smImpl := c.smImpl E M0 argumentInProof_399 (wt := 1) (u := v) stepSub starIdentity_2 hQ (B := V) (fun y m => ⟨t y, (ht y m).1, fun o => by
     rw [Pi.one_apply, pow_one]; exact hvImpl y m o⟩) hΔ
   have e1 : (fun o : Option (Fin (existsFderivContDiff D + 1)) => o.elim 1 fun _ => 1) = (1 : Option (Fin (existsFderivContDiff D + 1)) → ℕ) := _root_.funext fun o => by cases o <;> rfl
   obtain ⟨F₀, a1, a2, -, a3⟩ := W.LtPowSelfAddOneLeExpTheory.exists_weightedHomogeneous_relation smImpl.deg 1 X fun o => by rw [congrFun e1 o]; exact isWeightedHomogeneous_X ℂ 1 o
@@ -103,7 +103,7 @@ theorem evalIffAeval (rZ : r ≤ Z) (eZ : existsFderivContDiff D + 1 ≤ Z) (hw 
       ∀ J J', ∀ y ∈ D.X, G J y * pderivDivisibility D β (fun x => z x ∘ J') y = G J' y * pderivDivisibility D β (fun x => z x ∘ J) y := by
   classical
   choose d derivationInProof_3 p p1 p2 p3Impl using row c E starIdentity_2 ht hΔ hZImpl hQ SubringMatrixCondition_6 en hI (hw I)
-  have valueEqZero_27 : 0 ≤ V := Z.cast_nonneg.trans SubringMatrixCondition_6
+  have argumentInProof_442 : 0 ≤ V := Z.cast_nonneg.trans SubringMatrixCondition_6
   have b0Impl : 0 ≤ b1Impl (n + 2) V := by unfold b1Impl; positivity
   have eVImpl : ((existsFderivContDiff D + 1 : ℕ) : ℝ) ≤ V := (Nat.cast_le.2 eZ).trans SubringMatrixCondition_6
   obtain ⟨A, a1, a2⟩ : ∃ A : Fin r → Fin (existsFderivContDiff D + 1) → MatrixMvPolynomialCondition D.n ℝ → ℂ, (∀ j i, SubringMonoCondition M w (∑ j, d j) S t (A j i) (V * b1Impl (n + 2) V)) ∧

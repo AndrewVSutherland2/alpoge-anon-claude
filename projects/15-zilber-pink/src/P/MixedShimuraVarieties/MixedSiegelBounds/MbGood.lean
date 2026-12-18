@@ -48,7 +48,7 @@ theorem valGt : SubmoduleValuationConditionCondition := by
   have addLePow_2 := lv.mono (show 6 ≤ 7 by norm_num) le_rfl
   have hg := (good g M addLePow_2).good
   have key : ∀ r, ∃ D : distLeAdd g r M ⊥, (∀ K : Subfield ℂ, F.mvPolynomialIsHomogeneous_3 (co M) K = F.mvPolynomialIsHomogeneous_3 D.θ K) ∧
-      ∀ K, ∀ T ∈ detEqUniv g r, finrankLeMinpoly K (D.θ T) = finrankLeMinpoly K (co M T) := fun r => by
+      ∀ K, ∀ T ∈ upperLeftSiegelDomain g r, finrankLeMinpoly K (D.θ T) = finrankLeMinpoly K (co M T) := fun r => by
     obtain ⟨finiteSet, md'⟩ := (b.conjInProof_5 g r M _ _ hg).1
     have submoduleInProof_8 := b.extInProof_2 g r M _ _ hg
     obtain ⟨D, e, -, d⟩ := MixedSiegelBounds.BaseSubalgebraCondition.matrixGt_7 l.extInProof_3 submoduleInProof_8 md'
@@ -144,7 +144,7 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
     obtain ⟨𝒯, finsuppAntidiagIffDegree⟩ := (b.conjInProof_5 g r M _ _ L.good).1
     obtain ⟨finiteSet, modelInProof_6⟩ := (b.conjInProof_5 g r M' _ _ L'.good).1
     obtain ⟨-, -, -, n1, n2Impl⟩ := G.f.submoduleMatrix_13 _ _ _ (G.f.coeffX_2 _ _ _ _ _ finsuppAntidiagIffDegree).1
-    have sV : V ⊆ detEqUniv g r := by
+    have sV : V ⊆ upperLeftSiegelDomain g r := by
       obtain ⟨_, -, rfl⟩ := cVImpl
       exact fun _ h => h.1
     have pxImpl := fun i => sV (hp i).1
@@ -195,9 +195,9 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
         (unfoldAlgebraicIndependentLe k.hRK (finsuppSupportedIUnionNe mb' t) (finsuppSupportedIUnionNe submoduleInProof_8 t) (isAlgebraicAlgebraMapXIdentity fun c₀ c => ⟨_, _, by rw [hι, hι]⟩))
     generalize p (Fin.last j) = T at t tV r1
     let Z := fun 𝔥 : Lie (g * j + g + (r * j + r)) => fixedFieldMemIcc (subgroupInProof_5 g r M) {T' | IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s T')}
-    have : ∀ 𝔥, ∃ u : Finset ℂ, F.ClosedImpl (detEqUniv g r) (F.isHomogeneousIdentity (co M)) (Z 𝔥) →
-        F.ClosedImpl (detEqUniv g r) (F.mvPolynomialIsHomogeneous_3 (co M) (Subfield.closure (u : Set ℂ))) (Z 𝔥) := fun 𝔥 => by
-      by_cases h : F.ClosedImpl (detEqUniv g r) (F.isHomogeneousIdentity (co M)) (Z 𝔥)
+    have : ∀ 𝔥, ∃ u : Finset ℂ, F.ClosedImpl (upperLeftSiegelDomain g r) (F.isHomogeneousIdentity (co M)) (Z 𝔥) →
+        F.ClosedImpl (upperLeftSiegelDomain g r) (F.mvPolynomialIsHomogeneous_3 (co M) (Subfield.closure (u : Set ℂ))) (Z 𝔥) := fun 𝔥 => by
+      by_cases h : F.ClosedImpl (upperLeftSiegelDomain g r) (F.isHomogeneousIdentity (co M)) (Z 𝔥)
       · exact ((G.f.subgroupInProof_21 _ _ _ _).1 _ h).1.imp fun _ x _ => x
       · exact ⟨∅, fun x => absurd x h⟩
     choose u hu using this
@@ -219,7 +219,7 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
       rw [f2]
       exact closedInProof (Subfield.closure_le.2 ((Set.subset_iUnion (fun 𝔥 => (u 𝔥 : Set ℂ)) _).trans k2Impl))
         (hu _ (by have := analyticAtEqDet r 𝔨 T' f1; rwa [f2] at this))) (xMembership _ (yMemSubmoduleSubmodule _ t1.1))))
-    have boundedDegreeRename_2 : ∀ {x : Pt (g + r)}, x ∈ detEqUniv g r → boundedDegreeMembership s x ∈ detEqUniv (g * j + g) (r * j + r) := fun h =>
+    have boundedDegreeRename_2 : ∀ {x : Pt (g + r)}, x ∈ upperLeftSiegelDomain g r → boundedDegreeMembership s x ∈ upperLeftSiegelDomain (g * j + g) (r * j + r) := fun h =>
       ((l.lieCondition _ _ g r).1 _ _).1.2 ⟨hs, h⟩
     have L2 : matrixInProof_25 (g * j + g) M' := naturalInProof_57 (j + 1) le_rfl
     have ad := ((l.extInProof_3 _ _).2.2 _ (boundedDegreeRename_2 t)).1
@@ -228,7 +228,7 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
     obtain ⟨c, hc⟩ := Function.ne_iff.1 (finsuppSupportedIUnionNe (b.extInProof_2 _ _ M' _ _ (naturalInProof_57 j (Nat.le_succ j)).good) hs)
     have submoduleInProof_20 := detLogIdentity submoduleExpSym (xMembership _ (yMemSubmoduleSubmodule _ (boundedDegreeRename_2 t))) (show boundedDegreeMembership s T' ∈ _ from ⟨boundedDegreeRename_2 t1.1, by
       rintro _ ⟨m, P, h1, h2, rfl⟩ z
-      have ev : ∀ x ∈ detEqUniv g r, eval (co M' x) (bind₁ (fun i => C (co M' s (π₁ i) / co M' s c) * X (π₂ i)) P) =
+      have ev : ∀ x ∈ upperLeftSiegelDomain g r, eval (co M' x) (bind₁ (fun i => C (co M' s (π₁ i) / co M' s c) * X (π₂ i)) P) =
           (co M' s c)⁻¹ ^ m * eval (co M' (boundedDegreeMembership s x)) P := fun x h => by
         rw [evalIdentity_8, ← mvPolynomialIdentity_2 h1]
         refine congrArg (eval · P) (funext fun i => ?_)

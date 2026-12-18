@@ -227,9 +227,9 @@ private theorem isAdmissibleEqSubsemiringDep (hB : IsAdmissibleCoeffCondition) (
     intro l hl k hk
     simp only [hf', ite_eq_right hl]
     rw [(Classical.choose_spec (hex (single (-(l : ℤ)) 1))).2 k hk, HahnSeries.coeff_single]
-    by_cases existsDenCast : k = l
-    · subst existsDenCast; simp
-    · rw [ite_eq_right existsDenCast, ite_eq_right (by omega)]
+    by_cases argumentInProof_398 : k = l
+    · subst argumentInProof_398; simp
+    · rw [ite_eq_right argumentInProof_398, ite_eq_right (by omega)]
   have hHfDim : ∀ y ∈ B, ∀ N, CoeffCondition_17 N y →
       y = ∑ k ∈ Finset.range N, y.coeff (-(k : ℤ)) • f' k := by
     intro y hy N hN

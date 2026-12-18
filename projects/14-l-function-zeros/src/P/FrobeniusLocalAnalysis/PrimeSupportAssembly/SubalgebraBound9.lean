@@ -41,7 +41,7 @@ theorem powLeSubalgebra {X : R.cardCharZero → MixedSampleSpace → expIdentity
 theorem submoduleInProof_27 {k : ℝ} (hk : 0 ≤ k) (hx : 1 ≤ subalgebraInProof.x) (hq : (R.q₀ : ℝ) ≤ 2 * subalgebraInProof.x ^ k) :
     (R.evalIdentity_12 : ℝ) ≤ 2 * k * subalgebraInProof.x + 4 := by
   have hη : 0 < subalgebraInProof.η := lt_of_lt_of_le (Real.rpow_pos_of_pos (by linarith) _) subalgebraInProof.hPowBound_8
-  have rEqZero : 0 < R.valuationBound_2 := div_pos hη (by exact_mod_cast R.hValuePos_9)
+  have argumentInProof_438 : 0 < R.valuationBound_2 := div_pos hη (by exact_mod_cast R.hValuePos_9)
   have hf1 : R.valuationBound_2 ≤ 1 / 50 := by
     have h6Impl : subalgebraInProof.x ^ (-6 : ℝ) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hx (by norm_num)
     have := R.hSubalgebraBound_4

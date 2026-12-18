@@ -124,7 +124,7 @@ theorem valuationEqUniformBounds {O : ValuationSubring K} {ε : k} {η : K} {e :
   exacts [one_mem _, zero_mem _, (O.valuation_le_one_iff _).1 v.le, zero_mem _]
 end root
 
-section algebraicIndependentIdentity
+section mem_gaussValuations
 open MvPolynomial
 variable {k Ω σ σ₀ τ κ : Type} [Field k] [Field Ω] [Algebra k Ω] {O : ValuationSubring Ω}
 
@@ -220,7 +220,7 @@ theorem intermediateFieldGt {x : σ → Ω} (h : AlgebraicIndependent k x) : ∃
   have i : Function.Injective (MvPolynomial.aeval (R := k) x).toRingHom := algebraicIndependent_iff_injective_aeval.1 h
   exact ⟨FractionRing (MvPolynomial σ k), inferInstance, _, (IsFractionRing.lift i).toAlgebra, _,
     (IsTranscendenceBasis.mvPolynomial σ k).algebraMap_comp, funext fun j => ((IsFractionRing.lift_algebraMap i _).trans (MvPolynomial.aeval_X x j)).symm⟩
-end algebraicIndependentIdentity
+end mem_gaussValuations
 
 section core
 variable {E Ω κ : Type} [Field E] [Field Ω] [Algebra E Ω] {O : ValuationSubring Ω} {w : κ → Ω}
@@ -402,7 +402,7 @@ theorem dataAt (uniformBounds : UniformBounds.UpdateSubringCondition) (eta : Uni
       UniformBounds.IooCarrierCondition (O.comap (algebraMap L Ω)) ρ ∧ UniformBounds.IsTranscendenceBasisValuation ℚ (O.comap (algebraMap L Ω)) (Function.update (algebraMap K L ∘ x) i ρ) i ∧
         ∀ δ : Derivation ℤ Ω Ω, UniformBounds.DifferentiableOnIccCondition δ O (Set.range (algebraMap K Ω)) → UniformBounds.DifferentiableOnIccCondition δ O (Set.range (algebraMap L Ω)) := by
   have := (uniformBounds ℚ K fg σ _ x i hx).1.1
-  obtain ⟨π, ε, e, e0, hComapAlgebraMap_3, hπ, hAlgebraMapNeZero_2, isUnitInProof_122, hVNotMem⟩ := isDiscreteValuationRingNeTop (O.comap (algebraMap K Ω)) (hx.1.1.ne_zero i) hx.2.1
+  obtain ⟨π, ε, e, e0, hComapAlgebraMap_3, hπ, argumentInProof_406, isUnitInProof_122, hVNotMem⟩ := isDiscreteValuationRingNeTop (O.comap (algebraMap K Ω)) (hx.1.1.ne_zero i) hx.2.1
   obtain ⟨η, hη⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap K Ω ε) (Nat.pos_of_ne_zero e0)
   obtain ⟨hValuationEqMapDiv, etaleLam⟩ := valuationEqUniformBounds (O := O) e0 (by simpa using (comapIffValuation_10 _).1 (hx.2.2 (MvPolynomial.C (e : ℚ)) (MvPolynomial.C_ne_zero.2 (Nat.cast_ne_zero.2 e0)) (by rw [MvPolynomial.vars_C]; simp))) ((comapIffValuation_10 _).1 hComapAlgebraMap_3) hη
   obtain ⟨L, _, _, _, _, _, hL⟩ : ∃ (L : Type) (_ : Field L) (_ : Algebra K L) (_ : Algebra L Ω) (_ : IsScalarTower K L Ω) (_ : FiniteDimensional K L), Set.range (algebraMap L Ω) = adjoin K {η} :=
@@ -413,7 +413,7 @@ theorem dataAt (uniformBounds : UniformBounds.UpdateSubringCondition) (eta : Uni
   obtain ⟨η, rfl⟩ := hL.ge (mem_adjoin_simple_self K η)
   have m : algebraMap L Ω (η * algebraMap K L π) = algebraMap L Ω η * algebraMap K Ω π := by rw [map_mul, ← IsScalarTower.algebraMap_apply]
   have v : O.valuation (algebraMap L Ω (η * algebraMap K L π)) = O.valuation (algebraMap K Ω π) := by rw [m, map_mul, hValuationEqMapDiv, one_mul]
-  have un : UniformBounds.IooCarrierCondition (O.comap (algebraMap L Ω)) (η * algebraMap K L π) := ⟨fun z => hAlgebraMapNeZero_2 (by simpa [z] using v.symm), (comapIffValuation_9 _).2 (v.trans_lt ((comapIffValuation_9 _).1 isUnitInProof_122)), fun a l =>
+  have un : UniformBounds.IooCarrierCondition (O.comap (algebraMap L Ω)) (η * algebraMap K L π) := ⟨fun z => argumentInProof_406 (by simpa [z] using v.symm), (comapIffValuation_9 _).2 (v.trans_lt ((comapIffValuation_9 _).1 isUnitInProof_122)), fun a l =>
     (comapIffValuation_5 _).2 ((valuationIdentity_2 etaleLam ((comapIffValuation_9 _).1 isUnitInProof_122) (fun y h => (comapIffValuation_5 _).1 (hVNotMem y ((comapIffValuation_9 _).2 h))) _ (hL.le ⟨a, rfl⟩) ((comapIffValuation_9 _).1 l)).trans_eq v.symm)⟩
   refine ⟨L, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, _, e, f2, Nat.pos_of_ne_zero e0, by rw [m, mul_pow, hη, hπ, map_mul, map_pow], un,
     (uniformBounds ℚ L f2 σ _ _ i ⟨hx.1.algebraMap_comp, (comapIffValuation_9 _).2 ?_, fun P a b => (comapIffValuation_10 _).2 ?_⟩).2.2.2.1 _ un, fun δ h => hL ▸ eta K Ω O _ _ δ etaleLam h⟩

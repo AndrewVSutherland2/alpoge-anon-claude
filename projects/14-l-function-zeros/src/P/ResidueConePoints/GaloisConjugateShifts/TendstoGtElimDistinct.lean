@@ -71,7 +71,7 @@ theorem matrixEqIco_3 (P : MatrixInProof) {h η β₀ μ : ℝ} (hh : 0 < h) (h�
   obtain ⟨hμ1, coeffFinsupp_4⟩ := hμ
   have hμ0 : 0 < μ := hh.trans hμ1
   have hq : 0 < μ / h := div_pos hμ0 hh
-  have differentiableOnEqExp : 0 < Real.log (μ / h) := Real.log_pos ((one_lt_div hh).mpr hμ1)
+  have argumentInProof_397 : 0 < Real.log (μ / h) := Real.log_pos ((one_lt_div hh).mpr hμ1)
   have hLogBound_53 : Real.log (μ / h) ≤ β₀ := by
     rw [Real.log_le_iff_le_exp hq, div_le_iff₀ hh, mul_comm]; exact coeffFinsupp_4
   set k₀ : ℤ := ⌈Real.log (μ / h) / η⌉ - 1 with hk₀
@@ -79,7 +79,7 @@ theorem matrixEqIco_3 (P : MatrixInProof) {h η β₀ μ : ℝ} (hh : 0 < h) (h�
   have hIcoEqBy_3 : k₀ ∈ Finset.Ico 0 ⌈β₀ / η⌉ := by
     rw [Finset.mem_Ico]
     constructor
-    · have : 0 < ⌈Real.log (μ / h) / η⌉ := Int.ceil_pos.mpr (div_pos differentiableOnEqExp hη)
+    · have : 0 < ⌈Real.log (μ / h) / η⌉ := Int.ceil_pos.mpr (div_pos argumentInProof_397 hη)
       omega
     · have : ⌈Real.log (μ / h) / η⌉ ≤ ⌈β₀ / η⌉ :=
         Int.ceil_le_ceil (div_le_div_of_nonneg_right hLogBound_53 hη.le)

@@ -89,8 +89,8 @@ theorem fieldExchangeField {field exchange coords : ℕ → ℕ} (hF : HermiteCo
 theorem transLeLog : HermiteCondition arithmeticSubmoduleMatrix_4 NumberFieldFinrankCondition_28 := by
   intro G hG X b d F _ _ x₀ hd hX hb S
   refine (abcStatementLtLog X b d F x₀ hd hX hb S).trans_le ?_
-  have differentiableOnEqExp : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast (show 1 ≤ X by omega))
-  exact mul_le_mul_of_nonneg_right (by exact_mod_cast hG b) differentiableOnEqExp
+  have argumentInProof_397 : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast (show 1 ≤ X by omega))
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast hG b) argumentInProof_397
 
 theorem abcStatementGtFinrankBound {argumentInProof_168 algebraicIndependentGtIdeal height data : ℕ → ℕ} {finrankBound_3 : ℕ → ℕ → ℕ} (hV : ModelCardCondition argumentInProof_168 finrankBound_3)
     (hD : HermiteCondition algebraicIndependentGtIdeal ArithmeticSubmoduleMatrixCondition_2) (hH : HermiteCondition height NumberFieldLmulCharpolyCondition_2) (hA : HermiteCondition data NumberFieldLmulCharpolyCondition_3) (hP : NumberFieldIsGaloisCondition_2)

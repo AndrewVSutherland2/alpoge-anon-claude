@@ -192,15 +192,15 @@ theorem fNeSubalgebraOpens {g M : ℕ} {c : ℝ} (hL : FactorialConditionConditi
     rw [Pi.smul_apply, smul_eq_mul, expEqMatrix, expEqMatrix, hMatrixIdentity_238, hMatrixIdentity_237, one_mul]
   have hPderivEqPolynomial : G.1 y' = y'.1 none ^ d * G.1 x₀ := by
     rw [hf y', hf x₀, hMatrixIdentity_238, hMatrixIdentity_237, one_pow, one_mul]
-  have hEvalNeZero : y'.1 none ^ d * G.1 x₀ ≠ 0 := hPderivEqPolynomial ▸ polynomialEval_19 ▸ hy1
+  have argumentInProof_412 : y'.1 none ^ d * G.1 x₀ ≠ 0 := hPderivEqPolynomial ▸ polynomialEval_19 ▸ hy1
   have hκ : 0 < ‖y'.1 none‖ ^ d := by
     rw [← norm_pow]
-    exact norm_pos_iff.2 (left_ne_zero_of_mul hEvalNeZero)
+    exact norm_pos_iff.2 (left_ne_zero_of_mul argumentInProof_412)
   have h1 : S / 2 * ‖fun a => (expInProof_5 M a).1 y'‖ ^ d ≤ ‖G.1 y'‖ := by
     rw [polynomialEval_19, show ‖fun a => (expInProof_5 M a).1 y'‖ = ‖fun a => (expInProof_5 M a).1 y‖ from
       Γ'.expIdentity_61 y]
     exact hy2
-  refine ⟨Γ'.compose Γ₁, G, x₀, S, hMvPolynomialEqZero, errInProof_15, hMatrixIdentity_237, ?_, right_ne_zero_of_mul hEvalNeZero, ?_, fun z => ?_⟩
+  refine ⟨Γ'.compose Γ₁, G, x₀, S, hMvPolynomialEqZero, errInProof_15, hMatrixIdentity_237, ?_, right_ne_zero_of_mul argumentInProof_412, ?_, fun z => ?_⟩
   · rw [hMatrixIdentity_238, hMatrixEqAct_2]
     exact hLe_67
   · refine le_of_mul_le_mul_left ?_ hκ

@@ -27,7 +27,7 @@ theorem existsSubmodule_47 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
     |lamNeZero_2 D (v *ᵥ t) (v *ᵥ t)| ≤ (B * s ^ 2 : ℕ) := by
   obtain ⟨T, hT⟩ := Int.eq_ofNat_of_zero_le (Finset.sum_nonneg (s := .univ) fun i _ => abs_nonneg (t i))
   obtain ⟨K, hK⟩ := Int.eq_ofNat_of_zero_le (Finset.sum_nonneg (s := .univ) fun i _ =>
-    Finset.sum_nonneg (s := .univ) fun j _ => abs_nonneg (isKillingDistinct D.L ℤ i j))
+    Finset.sum_nonneg (s := .univ) fun j _ => abs_nonneg (killingMatrix D.L ℤ i j))
   have := sz.1
   have : submoduleInProof_30 ≤ submoduleInProof_30 := le_rfl
   have : T ≤ PureShimuraBounds.A 1 submoduleInProof_30 := (Int.ofNat_le.1 (hT.symm.trans_le (PureShimuraBounds.NumberFieldFullCondition.infinitePlaceEqFinrank_6 ht))).trans (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity)
@@ -36,7 +36,7 @@ theorem existsSubmodule_47 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   refine ⟨T ^ 2 * K, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun v s h => ?_⟩
   have a : ∀ i, |(v *ᵥ t) i| ≤ s * T := fun i => hT ▸ normBoundInProof_4 (v i) t (h i)
   generalize v *ᵥ t = w at a
-  have b : ∑ i, |(isKillingDistinct D.L ℤ *ᵥ w) i| ≤ s * T * K := by
+  have b : ∑ i, |(killingMatrix D.L ℤ *ᵥ w) i| ≤ s * T * K := by
     rw [← hK, Finset.mul_sum]
     exact Finset.sum_le_sum fun i _ => (congrArg abs (dotProduct_comm _ w)).trans_le (normBoundInProof_4 w _ a)
   refine (normBoundInProof_4 w _ a).trans ((mul_le_mul_of_nonneg_left b (by positivity)).trans_eq ?_)
@@ -199,12 +199,12 @@ open InvariantKernel (matrixInProof_8)
 theorem existsSubmoduleMatrix_4 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {m n : ℕ} {β : AdelicGaloisAction.PrimrecConstCondition m n ℚ} (h : PureShimuraBounds.subalgebraInProof_3 submoduleInProof_30 β) : ∃ B ≤ PureShimuraBounds.A 1 submoduleInProof_30, IsIntegralIsIntegralAlgebraMap B (matrixInProof_8 β) :=
   ⟨_, PureShimuraBounds.ValInvImpTheory.traceEqZero (j := 0) factorialBoundIdentity le_rfl, _, submoduleInProof_30.factorial_pos, le_rfl, fun i j =>
     (PureShimuraBounds.K.ForAllDataInProof.denIsIntegral submoduleInProof_30 _ (PureShimuraBounds.K.OptMemAlgebraicClosureIffTheory.algebraMapIff_2 (Rat.castHom ℂ) (h i j))).2.2.2.2.1⟩
-theorem existsSubmoduleMatrix_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {D : Dt} (h : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) : ∃ B ≤ PureShimuraBounds.A 6 submoduleInProof_30, IsIntegralIsIntegralAlgebraMap B (matrixInProof_8 (isKillingDistinct D.L ℚ)⁻¹) := by
-  refine ⟨_, (one_mul _).trans_le (PureShimuraBounds.ValInvImpTheory.detBound_2 factorialBoundIdentity h), (castInProof_24 ((isKillingDistinct D.L ℤ).det.sign • (isKillingDistinct D.L ℤ).adjugate)).evalLePow (b := 1) (PureShimuraBounds.ValInvImpTheory.detPos_3 D) ?_⟩
-  have e : isKillingDistinct D.L ℂ * ((isKillingDistinct D.L ℤ).det.sign • (isKillingDistinct D.L ℤ).adjugate).map Int.cast = ((isKillingDistinct D.L ℤ).det.natAbs : ℂ) • 1 := by
-    refine (Matrix.map_mul (L := isKillingDistinct D.L ℤ) (f := Int.castRingHom ℂ)).symm.trans ?_
+theorem existsSubmoduleMatrix_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {D : Dt} (h : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) : ∃ B ≤ PureShimuraBounds.A 6 submoduleInProof_30, IsIntegralIsIntegralAlgebraMap B (matrixInProof_8 (killingMatrix D.L ℚ)⁻¹) := by
+  refine ⟨_, (one_mul _).trans_le (PureShimuraBounds.ValInvImpTheory.detBound_2 factorialBoundIdentity h), (castInProof_24 ((killingMatrix D.L ℤ).det.sign • (killingMatrix D.L ℤ).adjugate)).evalLePow (b := 1) (PureShimuraBounds.ValInvImpTheory.detPos_3 D) ?_⟩
+  have e : killingMatrix D.L ℂ * ((killingMatrix D.L ℤ).det.sign • (killingMatrix D.L ℤ).adjugate).map Int.cast = ((killingMatrix D.L ℤ).det.natAbs : ℂ) • 1 := by
+    refine (Matrix.map_mul (L := killingMatrix D.L ℤ) (f := Int.castRingHom ℂ)).symm.trans ?_
     rw [mul_smul_comm, mul_adjugate, smul_smul, Int.sign_mul_self_eq_natAbs]
-    generalize (isKillingDistinct D.L ℤ).det.natAbs = a
+    generalize (killingMatrix D.L ℤ).det.natAbs = a
     ext i j
     rw [Matrix.map_apply, Matrix.smul_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.one_apply]
     split_ifs <;> simp

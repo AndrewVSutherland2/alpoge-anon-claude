@@ -50,7 +50,7 @@ theorem matrixInProof_797 {n l : ℕ} [Fact l.Prime] (m : ℕ) (r : ℝ) (k t : 
 theorem mulMemSubgroup_5 {n : ℕ} (L : LieLattice n) {l : ℕ} [Fact l.Prime] (m : ℕ) (h3 : l = 3 → 0 < m)
     (k t : GL (Fin n) ℚ_[l]) (hk : k ∈ mvPolynomialInProof_23 L (subIffIdeal l) ((l : ℝ) ^ (3 * m))⁻¹) (realInProof_49 : t ∈ G L ℚ_[l])
     (ht : Bd (subIffIdeal l) ((l : ℝ) ^ m) t) : t⁻¹ * k * t ∈ subgroupInProof_7 L l := by
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
   have hl1Impl : (1 : ℝ) ≤ l := by exact_mod_cast (Fact.out : l.Prime).one_lt.le
   have val : (l : ℝ) ^ m * |((l : ℝ) ^ (3 * m))⁻¹| * (l : ℝ) ^ m = ((l : ℝ) ^ m)⁻¹ := by
     rw [abs_of_nonneg (by positivity), show 3 * m = m + m + m by ring, pow_add, pow_add]
@@ -77,7 +77,7 @@ theorem mulMemSubgroup_5 {n : ℕ} (L : LieLattice n) {l : ℕ} [Fact l.Prime] (
 
 theorem outPrime_14 : CharZeroIsAlgClosedCondition_15 := by
   intro n L l _ δ w t e m ht hb h3
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
   have hl1Impl : (1 : ℝ) ≤ l := by exact_mod_cast (Fact.out : l.Prime).one_lt.le
   have realInProof_49 : t ∈ G L ℚ_[l] := (Subgroup.mem_inf.1 ht).1
   have i1Impl : ((l : ℝ) ^ (3 * m))⁻¹ ≤ ((l : ℝ) ^ m)⁻¹ :=

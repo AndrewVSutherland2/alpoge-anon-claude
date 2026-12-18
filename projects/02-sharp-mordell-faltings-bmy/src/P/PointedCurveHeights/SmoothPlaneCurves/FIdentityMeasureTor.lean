@@ -124,7 +124,7 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
   set logDiscr : AbsoluteValue E ℝ → ℝ := fun f => Real.log (f (φ (valueImpl Δ G))) with hOneLeLogDiscr
   set lR : AbsoluteValue E ℝ → ℝ := fun f => Real.log (f (φ ackBound_4)) with logInProof_159
   set b : AbsoluteValue E ℝ → ℝ := fun f => N * logLeNatAbs f - logDiscr f with hb
-  have hAevalEqZero : ∀ f : AbsoluteValue E ℝ, 0 < ⨆ i, f (algebraMapInl_3 i) := fun f => by
+  have argumentInProof_403 : ∀ f : AbsoluteValue E ℝ, 0 < ⨆ i, f (algebraMapInl_3 i) := fun f => by
     obtain ⟨j, hj⟩ := Function.ne_iff.mp hxE
     exact lt_of_lt_of_le (f.pos hj) (le_ciSup (f := fun i => f (algebraMapInl_3 i)) (Set.finite_range _).bddAbove j)
   have hcomapInProof_2 : ((δ - 3 : ℕ) : ℝ) = (δ : ℝ) - 3 := by rw [Nat.cast_sub hδ]; norm_num
@@ -170,7 +170,7 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
     have hlg : logLeNatAbs v.1 = -Real.log (v (etaleCoordinates_4.coeff mv)⁻¹) := by
       rw [map_inv₀, Real.log_inv, neg_neg]
       exact congrArg Real.log hsup
-    have hlb := logIdentity_6 (δ - 3) N (hAevalEqZero v.1) hP hA hV hbdImpl.2
+    have hlb := logIdentity_6 (δ - 3) N (argumentInProof_403 v.1) hP hA hV hbdImpl.2
     have hLogEqBy_78 := Real.log_le_log (by positivity) hbdImpl.1
     rw [Real.log_mul (by positivity) hV.ne', Real.log_pow] at hLogEqBy_78
     rw [hcomapInProof_2] at hlb
@@ -224,14 +224,14 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
       rw [hDv, Real.log_mul (by positivity) hV.ne', Real.log_pow]
     have h1 := hbdImpl.1
     rw [show v (algebraMap F E (valueImpl Δ (C (a w.1) * G))) = v (φ (a w.1)) ^ N * v (φ (valueImpl Δ G)) from hDv] at h1
-    have hlb := logIdentity_6 (C := 1) (δ - 3) N (hAevalEqZero v.1) hP hA hV h1
+    have hlb := logIdentity_6 (C := 1) (δ - 3) N (argumentInProof_403 v.1) hP hA hV h1
     rw [hcomapInProof_2, Real.log_one] at hlb
     have e1 : lx v.1 = Real.log (⨆ i, v.1 (algebraMapInl_3 i)) := rfl
     have e2 : logDiscr v.1 = Real.log (v (φ (valueImpl Δ G))) := rfl
     have e3Impl : bindEqAlgebraMap v = N * logLeNatAbs v.1 - logDiscr v.1 := rfl
     have e4 : q v = ((δ : ℝ) - 3) * lx v.1 + Real.log (v (ν v)) + lR v.1 + logLeNatAbs v.1 := rfl
     refine ⟨by rw [e3Impl, hLogIdentity_288, hlg, e2]; ring, by rw [e4, hLogIdentity_288, e1, hlg]; linarith, fun hs2Impl => ?_⟩
-    have hLogNonposIdentity := logNonpos (δ - 3) (hAevalEqZero v.1) hP hA (hbdImpl.2 hs2Impl)
+    have hLogNonposIdentity := logNonpos (δ - 3) (argumentInProof_403 v.1) hP hA (hbdImpl.2 hs2Impl)
     rw [hcomapInProof_2] at hLogNonposIdentity
     rw [e4, e1, hlg]
     linarith

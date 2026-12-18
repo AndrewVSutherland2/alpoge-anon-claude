@@ -23,20 +23,20 @@ theorem basisFunMatrix (h : MvPolynomialIsHomogeneousCondition L g) : MvPolynomi
   rwa [show φ ∘ Pi.single i 1 = Pi.basisFun S _ i by ext j; simp [Pi.single_apply]] at this)
 end
 variable (D μ₀ γ) in
-abbrev valuationSubringArithmeticAction : Prop := ArithmeticActionCondition_2 D μ₀ (idealIdentity ℝ γ)
+abbrev valuationSubringArithmeticAction : Prop := IsAut D μ₀ (idealIdentity ℝ γ)
 def ac (γ : memPts n) (μ : MatrixMvPolynomialCondition n ℂ) : MatrixMvPolynomialCondition n ℂ := idealIdentity ℂ γ *ᵥ μ
 theorem idealIdentityIdentity_8 (γ : memPts n) : (idealIdentity ℝ γ).map ofReal = idealIdentity ℂ γ := Matrix.ext fun _ _ => ofReal_intCast _
 theorem mulIdentity_233 (γ δ : memPts n) (μ) : ac (γ * δ) μ = ac γ (ac δ μ) := by rw [ac, idealIdentityIdentity_2, ← mulVec_mulVec]; rfl
 theorem continuousIdentity_3 (μ : MatrixMvPolynomialCondition n ℂ) : ac 1 μ = μ := by rw [ac, idealIdentityEqOne, one_mulVec]
 theorem mulIdentityInvMulCancelEq (γ : memPts n) (μ) : ac γ⁻¹ (ac γ μ) = μ := by rw [← mulIdentity_233, inv_mul_cancel, continuousIdentity_3]
-theorem comapIdentityIdentity_18 (x y : MatrixMvPolynomialCondition n ℚ) : ad D.L ℂ (ofRealIdentity_3 ℂ x) *ᵥ ofRealIdentity_3 ℂ y = ofRealIdentity_3 ℂ (ad D.L ℚ x *ᵥ y) :=
+theorem comapIdentityIdentity_18 (x y : MatrixMvPolynomialCondition n ℚ) : ad D.L ℂ (cast ℂ x) *ᵥ cast ℂ y = cast ℂ (ad D.L ℚ x *ᵥ y) :=
   ((ringHomMapMulVecEq (Rat.castHom ℂ) _ y).trans (congrArg (· *ᵥ _) (algebraMapIdentity_2 _ x))).symm
-theorem ofRealEqIdealIdentity (x : MatrixMvPolynomialCondition n ℚ) : idealIdentity ℂ γ *ᵥ ofRealIdentity_3 ℂ x = ofRealIdentity_3 ℂ (idealIdentity ℚ γ *ᵥ x) :=
+theorem ofRealEqIdealIdentity (x : MatrixMvPolynomialCondition n ℚ) : idealIdentity ℂ γ *ᵥ cast ℂ x = cast ℂ (idealIdentity ℚ γ *ᵥ x) :=
   ((ringHomMapMulVecEq (Rat.castHom ℂ) _ x).trans (congrArg (· *ᵥ _) (Matrix.ext fun _ _ => Rat.cast_intCast _))).symm
 theorem sMembership_4 (u : s ∈ OptimalSubvarieties.submoduleInProof_88 ℂ (D.u : Set (MatrixMvPolynomialCondition n ℚ))) : s ∈ grImpl D.L D.w ℂ 2 :=
-  ((Submodule.span_le (p := LinearMap.eqLocus (toLin' (ad D.L ℂ (ofRealIdentity_3 ℂ D.w))) (((2 : ℕ) : ℂ) • LinearMap.id))).2 (by
+  ((Submodule.span_le (p := LinearMap.eqLocus (toLin' (ad D.L ℂ (cast ℂ D.w))) (((2 : ℕ) : ℂ) • LinearMap.id))).2 (by
     rintro _ ⟨x, m, rfl⟩
-    exact (comapIdentityIdentity_18 D.w x).trans ((congrArg (ofRealIdentity_3 ℂ) (D.low m)).trans (funext fun i => by simp [ofRealIdentity_3]))) u :)
+    exact (comapIdentityIdentity_18 D.w x).trans ((congrArg (cast ℂ) (D.low m)).trans (funext fun i => by simp [cast]))) u :)
 namespace valuationSubringArithmeticAction
 variable (h : valuationSubringArithmeticAction D μ₀ γ)
 include h
@@ -50,7 +50,7 @@ theorem aevalEqU (u : s ∈ grImpl D.L D.w ℂ 2) : idealIdentity ℂ γ *ᵥ s 
   have q : ∀ φ : ℂ →ₗ[ℝ] ℝ, φ ∘ (idealIdentity ℂ γ *ᵥ s) = φ ∘ s := fun φ => by
     rw [← idealIdentityIdentity_8, p]
     refine h.2.2.1 _ ((p φ _).symm.trans ?_)
-    rw [← comapIdentityEqOfRealHom, show comapIdentity (ofRealIdentity_3 ℝ D.w) = ofRealIdentity_3 ℂ D.w from funext fun _ => ofReal_ratCast _, show _ *ᵥ s = _ from u]
+    rw [← comapIdentityEqOfRealHom, show comapIdentity (cast ℝ D.w) = cast ℂ D.w from funext fun _ => ofReal_ratCast _, show _ *ᵥ s = _ from u]
     exact funext fun i => by simp [two_mul]
   exact funext fun i => Complex.ext (congrFun (q reLm) i) (congrFun (q imLm) i)
 theorem isUnitIffEval (u : s ∈ grImpl D.L D.w ℂ 2) : idealIdentity ℂ γ * (1 + ad D.L ℂ s) = (1 + ad D.L ℂ s) * idealIdentity ℂ γ := by
@@ -59,7 +59,7 @@ theorem finrankIdentity {B} (f : IsFrame D μ₀ μ B) : IsFrame D μ₀ (ac γ�
   change _ * ((idealIdentity ℂ γ)ᵀ * of B) = -((idealIdentity ℂ γ)ᵀ * of B)
   rw [← Matrix.mul_assoc, ← transpose_mul, h.mvPolynomialIsHomogeneous_2 ℂ, show idealIdentity ℂ γ *ᵥ _ = μ from mulIdentityInvMulCancelEq γ⁻¹ μ, transpose_mul, Matrix.mul_assoc, f.2.1,
     Matrix.mul_neg], (rank_mul_eq_right_of_isUnit_det _ _ (det_transpose (idealIdentity ℂ γ) ▸ isUnit_det_of_right_inverse (idealIdentityIdentity γ).1)).trans f.2.2⟩
-theorem formsImpl (m : ∀ a, ArithmeticActionCondition_2 D μ₀ a → ArithmeticActionCondition_2 D μ₀ (a * idealIdentity ℝ γ)) (nm : ∀ s ∈ Λ, γ⁻¹ * s * γ ∈ Λ) {F} (u : F ∈ forms D μ₀ Λ) :
+theorem formsImpl (m : ∀ a, IsAut D μ₀ a → IsAut D μ₀ (a * idealIdentity ℝ γ)) (nm : ∀ s ∈ Λ, γ⁻¹ * s * γ ∈ Λ) {F} (u : F ∈ forms D μ₀ Λ) :
     F ∘ ac γ⁻¹ ∈ MixedShimura.forms D μ₀ Λ := by
   obtain ⟨k, σ, f, a, b⟩ := u
   have e : ∀ (g : FlipCondition n ℂ) (B : FrameMatrix D μ₀), (idealIdentity ℂ γ)ᵀ * of (gᵀ * of B :) = (g * idealIdentity ℂ γ)ᵀ * of B := fun g B => by
@@ -98,7 +98,7 @@ theorem mulMemForms {F F'} (u : F ∈ forms D μ₀ Γ) (u' : F' ∈ forms D μ�
     have g' := (a' _ (Finset.mem_product.1 t).2).1
     refine ⟨g.holo.mul g'.holo, fun μ B v q d => by rw [← g.wt μ B v q d, ← g'.wt μ B v q d]; ring,
       fun γ c μ B v => congrArg₂ _ (g.inv γ c μ B v) (g'.inv γ c μ B v), fun s u μ B v => ?_, fun μ B v => ?_⟩
-    · rw [g.index s u μ B v, g'.index s u μ B v, show ofRealIdentity_3 ℂ (p.1 + p.2) = ofRealIdentity_3 ℂ p.1 + ofRealIdentity_3 ℂ p.2 from funext fun _ => Rat.cast_add _ _]
+    · rw [g.index s u μ B v, g'.index s u μ B v, show cast ℂ (p.1 + p.2) = cast ℂ p.1 + cast ℂ p.2 from funext fun _ => Rat.cast_add _ _]
       simp only [add_dotProduct, OptimalSubvarieties.eeImpl, mul_add, exp_add]; ring
     · obtain ⟨C, c⟩ := g.bdd μ B v
       obtain ⟨C', c'⟩ := g'.bdd μ B v
@@ -115,9 +115,9 @@ def SubmoduleMemPtsCondition : Prop := ∀ s ∈ OptimalSubvarieties.submoduleIn
 theorem comapAlgebraMap_2 (c : γ ∈ Γ) (μ) : Eqv D Γ μ (ac γ μ) := ⟨γ, c, 0, zero_mem _, by rw [valueEqZero, add_zero, mul_one]; rfl⟩
 theorem eqvInProof_20 (μ) : Eqv D Γ μ μ := by have := comapAlgebraMap_2 (D := D) Γ.one_mem μ; rwa [continuousIdentity_3] at this
 theorem wSubsetInrBound : W ⊆ inrBound ac Γ W := fun x m => ⟨1, one_mem _, x, m, (continuousIdentity_3 x).symm⟩
-theorem eqvEqInrBound (h : SubmoduleMemPtsCondition D W) : OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) W = inrBound ac Γ W := Set.ext fun _ =>
+theorem eqvEqInrBound (h : SubmoduleMemPtsCondition D W) : OptimalSubvarieties.hull (Eqv D Γ) W = inrBound ac Γ W := Set.ext fun _ =>
   ⟨fun ⟨x, m, γ, c, s, u, e⟩ => ⟨γ, c, _, h s u x m, e.trans (mulVec_mulVec _ _ _).symm⟩, fun ⟨_, c, x, m, e⟩ => ⟨x, m, e ▸ comapAlgebraMap_2 c x⟩⟩
-theorem oneMemMatrix (h : OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) W = W) : SubmoduleMemPtsCondition D W := fun s u x m =>
+theorem oneMemMatrix (h : OptimalSubvarieties.hull (Eqv D Γ) W = W) : SubmoduleMemPtsCondition D W := fun s u x m =>
   h.le ⟨x, m, 1, one_mem _, s, u, by rw [show Matrix.map _ _ = _ from idealIdentityEqOne, one_mul]⟩
 theorem topIdentity_2 : inrBound (fun γ : Γ => ac γ.1) ⊤ W = inrBound ac Γ W := Set.ext fun _ =>
   ⟨fun ⟨γ, _, e⟩ => ⟨γ, γ.2, e⟩, fun ⟨γ, c, e⟩ => ⟨⟨γ, c⟩, trivial, e⟩⟩
@@ -126,7 +126,7 @@ theorem subsetAntisymmWInclusionEq (l : Λ ≤ Γ) : inrBound ac Γ (inrBound ac
   exact ⟨γ * δ, mul_mem c (l d), x, m, (mulIdentity_233 _ _ _).symm⟩) fun _ ⟨γ, c, x, m, e⟩ => ⟨γ, c, x, wSubsetInrBound m, e⟩
 variable (D U) in
 def EmbeddingDimAddSubgroupToOverData : Prop := (∀ x ∈ U, ∀ y ∈ U, ad D.L ℚ x *ᵥ y ∈ U) ∧ D.u ≤ U
-theorem subIdentity_15 (h : valuationSubringArithmeticAction D μ₀ γ) (u : EmbeddingDimAddSubgroupToOverData D U) : ∃ U', EmbeddingDimAddSubgroupToOverData D U' ∧ ac γ '' existsSurjectiveMapRingHom D μ₀ U = existsSurjectiveMapRingHom D μ₀ U' := by
+theorem subIdentity_15 (h : valuationSubringArithmeticAction D μ₀ γ) (u : EmbeddingDimAddSubgroupToOverData D U) : ∃ U', EmbeddingDimAddSubgroupToOverData D U' ∧ ac γ '' domain D μ₀ U = domain D μ₀ U' := by
   have e : OptimalSubvarieties.submoduleInProof_88 ℂ (U.map (idealIdentity ℚ γ).mulVecLin : Set (MatrixMvPolynomialCondition n ℚ)) = (OptimalSubvarieties.submoduleInProof_88 ℂ (U : Set (MatrixMvPolynomialCondition n ℚ))).map (idealIdentity ℂ γ).mulVecLin := by
     rw [OptimalSubvarieties.submoduleInProof_88, OptimalSubvarieties.submoduleInProof_88, Submodule.map_span, Submodule.map_coe, image_image, image_image]
     exact congrArg (fun f => Submodule.span ℂ (f '' _)) (funext fun x => (ofRealEqIdealIdentity x).symm)
@@ -140,20 +140,20 @@ theorem subIdentity_15 (h : valuationSubringArithmeticAction D μ₀ γ) (u : Em
     exact ⟨x, ⟨mulIdentityInvMulCancelEq γ x ▸ h.mem' m.1, a⟩, rfl⟩
 theorem logLeFinrank : Countable (CoeffConstantZeroCondition n) := Function.Surjective.countable
   (f := fun s : Finset (MatrixMvPolynomialCondition n ℚ) => Submodule.span ℚ (s : Set (MatrixMvPolynomialCondition n ℚ))) fun U => IsNoetherian.noetherian U
-variable (aut : SubfieldCountableCondition) (psImpl : ClosedFormsCondition) (p : μ₀ ∈ pts D)
+variable (aut : SubfieldCountableCondition) (psImpl : ClosedFormsCondition) (p : μ₀ ∈ periodPoints D)
 include aut p
-theorem autSMembership (u : EmbeddingDimAddSubgroupToOverData D U) : SubmoduleMemPtsCondition D (existsSurjectiveMapRingHom D μ₀ U) := fun s c x m => ⟨((aut _ D μ₀ p).2.1 x m.1).1 s (sMembership_4 c), by
+theorem autSMembership (u : EmbeddingDimAddSubgroupToOverData D U) : SubmoduleMemPtsCondition D (domain D μ₀ U) := fun s c x m => ⟨((aut _ D μ₀ p).2.1 x m.1).1 s (sMembership_4 c), by
   rw [add_mulVec, one_mulVec]
   refine add_mem m.2 ((Submodule.span_le (p := Submodule.comap (toLin' (ad D.L ℂ s)) (OptimalSubvarieties.submoduleInProof_88 ℂ (U : Set (MatrixMvPolynomialCondition n ℚ))))).2 ?_ m.2 :)
   rintro _ ⟨y, b, rfl⟩
-  refine ((Submodule.span_le (p := Submodule.comap ((mulVecBilin ℂ ℂ).flip (ofRealIdentity_3 ℂ y) ∘ₗ matrixInProof_14 D.L ℂ)
+  refine ((Submodule.span_le (p := Submodule.comap ((mulVecBilin ℂ ℂ).flip (cast ℂ y) ∘ₗ matrixInProof_14 D.L ℂ)
     (OptimalSubvarieties.submoduleInProof_88 ℂ (U : Set (MatrixMvPolynomialCondition n ℚ))))).2 ?_ c :)
   rintro _ ⟨z, d, rfl⟩
   exact Submodule.subset_span ⟨_, u.1 z (u.2 d) y b, (comapIdentityIdentity_18 z y).symm⟩⟩
-theorem inrBoundIff_2 {S} : Special D μ₀ Γ S ↔ ∃ U, EmbeddingDimAddSubgroupToOverData D U ∧ (existsSurjectiveMapRingHom D μ₀ U).Nonempty ∧ S = inrBound ac Γ (existsSurjectiveMapRingHom D μ₀ U) :=
+theorem inrBoundIff_2 {S} : Special D μ₀ Γ S ↔ ∃ U, EmbeddingDimAddSubgroupToOverData D U ∧ (domain D μ₀ U).Nonempty ∧ S = inrBound ac Γ (domain D μ₀ U) :=
   exists_congr fun _ => and_assoc.symm.trans (and_congr_right fun u => by rw [eqvEqInrBound (autSMembership aut p u)])
 include psImpl
-theorem valuationIdentity_6 (a : DimCondition D μ₀ Γ) (b : DimCondition D μ₀ Λ) (l : Λ ≤ Γ) (nm : ∀ γ, valuationSubringArithmeticAction D μ₀ γ → ∀ s ∈ Λ, γ * s * γ⁻¹ ∈ Λ) :
+theorem valuationIdentity_6 (a : Arithmetic D μ₀ Γ) (b : Arithmetic D μ₀ Λ) (l : Λ ≤ Γ) (nm : ∀ γ, valuationSubringArithmeticAction D μ₀ γ → ∀ s ∈ Λ, γ * s * γ⁻¹ ∈ Λ) :
     UniformlyEncardCondition (fun γ : Γ => ac γ.1) (Λ.subgroupOf Γ) (hermitianDomain D μ₀) (forms D μ₀ Λ) (forms D μ₀ Γ) := by
   classical
   have cl := (psImpl _ D μ₀ p Λ b).1
@@ -184,16 +184,16 @@ theorem valuationIdentity_6 (a : DimCondition D μ₀ Γ) (b : DimCondition D μ
     have u := oneMemMatrix e
     rw [eqvEqInrBound u] at e ⊢
     exact ⟨Subset.antisymm (wSubsetInrBound.trans ((subsetAntisymmWInclusionEq l).trans e).le) wSubsetInrBound, e⟩
-theorem fin (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : SiegelModularVarieties.F.submoduleMatrix_16) (aLePow : SiegelModularVarieties.F.SubgroupClosedCondition) (sp : ClosedConditionFormsCondition) {Γ₀ N} (a₀ : DimCondition D μ₀ Γ₀) (a : DimCondition D μ₀ Γ)
+theorem fin (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : SiegelModularVarieties.F.submoduleMatrix_16) (aLePow : SiegelModularVarieties.F.SubgroupClosedCondition) (sp : ClosedConditionFormsCondition) {Γ₀ N} (a₀ : Arithmetic D μ₀ Γ₀) (a : Arithmetic D μ₀ Γ)
     (n0 : SiegelModularVarieties.F.EmptyClosedUnionDimData (hermitianDomain D μ₀) (forms D μ₀ Γ₀)) (g0Impl : SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.CountablyIrreducible (hermitianDomain D μ₀) (forms D μ₀ Γ₀))
-    (o : SiegelModularVarieties.F.ClosedConditionCondition_2 (hermitianDomain D μ₀) (forms D μ₀ Γ₀) (Special D μ₀ Γ₀))
+    (o : SiegelModularVarieties.F.OptFinite (hermitianDomain D μ₀) (forms D μ₀ Γ₀) (Special D μ₀ Γ₀))
     (d : IsGreatest (SiegelModularVarieties.F.chains (hermitianDomain D μ₀) (forms D μ₀ Γ₀) (hermitianDomain D μ₀)) N) :
     OptimalSubvarieties.ZilberPinkHolds (hermitianDomain D μ₀) (forms D μ₀ Γ) (Special D μ₀ Γ) (Eqv D Γ) N := by
   obtain ⟨Λ, l, b, nm⟩ := (aut _ D μ₀ p).2.2 Γ Γ₀ a a₀
   have c := valuationIdentity_6 aut psImpl p a₀ b (l.trans inf_le_right) nm
   have c' := valuationIdentity_6 aut psImpl p a b (l.trans inf_le_left) nm
   have no := c.noeth n0.wf n0.bdd
-  have mv : ∀ {G}, DimCondition D μ₀ G → ∀ S, Special D μ₀ Λ S → ∀ γ ∈ (⊤ : Subgroup G), Special D μ₀ Λ (ac γ.1 '' S) := fun g S h γ _ => by
+  have mv : ∀ {G}, Arithmetic D μ₀ G → ∀ S, Special D μ₀ Λ S → ∀ γ ∈ (⊤ : Subgroup G), Special D μ₀ Λ (ac γ.1 '' S) := fun g S h γ _ => by
     obtain ⟨U, u, t, rfl⟩ := (inrBoundIff_2 aut p).1 h
     obtain ⟨U', u', e⟩ := subIdentity_15 (g.1 _ γ.2) u
     refine (inrBoundIff_2 aut p).2 ⟨U', u', e ▸ t.image _, e ▸ Subset.antisymm ?_ ?_⟩
@@ -206,10 +206,10 @@ theorem fin (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : SiegelModu
     exact ⟨fun ⟨U, u, t, e⟩ => ⟨_, ⟨U, u, t, rfl⟩, e.trans (subsetAntisymmWInclusionEq l).symm⟩, fun ⟨_, ⟨U, u, t, e⟩, e'⟩ => ⟨U, u, t, by
       rw [e', e, subsetAntisymmWInclusionEq l]⟩⟩
   have := logLeFinrank (n := n)
-  have s3Impl := SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.natDegreeEqZeroLocus (c.gen n1 no g0Impl) ((countable_range fun U => OptimalSubvarieties.isGaloisLeFinrank (Eqv D Λ) (existsSurjectiveMapRingHom D μ₀ U)).mono
+  have s3Impl := SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.natDegreeEqZeroLocus (c.gen n1 no g0Impl) ((countable_range fun U => OptimalSubvarieties.hull (Eqv D Λ) (domain D μ₀ U)).mono
       fun _ h => h.imp fun _ e => e.2.2.2.symm) (fun S => sp _ D μ₀ p Λ S b) fun x u => by
     let 𝒰 := {U | EmbeddingDimAddSubgroupToOverData D U ∧ x ∈ OptimalSubvarieties.submoduleInProof_88 ℂ (U : Set (MatrixMvPolynomialCondition n ℚ))}
-    have m : x ∈ existsSurjectiveMapRingHom D μ₀ (sInf 𝒰) := ⟨u, submoduleIff_3.2 fun φ => Submodule.mem_sInf.2 fun U h => submoduleIff_3.1 h.2 φ⟩
+    have m : x ∈ domain D μ₀ (sInf 𝒰) := ⟨u, submoduleIff_3.2 fun φ => Submodule.mem_sInf.2 fun U h => submoduleIff_3.1 h.2 φ⟩
     refine ⟨_, ⟨(inrBoundIff_2 aut p).2 ⟨sInf 𝒰, ⟨fun y v z w => Submodule.mem_sInf.2 fun U h => h.1.1 y (sInf_le h v) z (sInf_le h w),
       le_sInf fun U h => h.1.2⟩, ⟨x, m⟩, rfl⟩, wSubsetInrBound m⟩, fun S ⟨h, v⟩ => ?_⟩
     obtain ⟨U, a, -, rfl⟩ := (inrBoundIff_2 aut p).1 h
@@ -222,7 +222,7 @@ theorem fin (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : SiegelModu
     (up (l.trans inf_le_left)) s3Impl
   have op := q5 (c.opt n1 no (mv a₀) (up (l.trans inf_le_right)) s3Impl o)
   have hl := fun W h => (((psImpl _ D μ₀ p Γ a).1 W).1 h).2
-  have k : ∀ {x Y}, SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ) Y → x ∈ Y → OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) {x} ⊆ Y := fun c h q ⟨t, y, e⟩ =>
+  have k : ∀ {x Y}, SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ) Y → x ∈ Y → OptimalSubvarieties.hull (Eqv D Γ) {x} ⊆ Y := fun c h q ⟨t, y, e⟩ =>
     (hl _ c).le ⟨t, y ▸ h, e⟩
   rw [SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.monotoneIdentity c.cl n1 no c.act c.arrGt (SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.inrBoundSubsetX c.act subset_rfl), ← q3Impl] at d
   refine ⟨⟨fun x u => ⟨closedIffMvPolynomial.2 ⟨k ⟨∅, empty_subset _, by simp⟩ u, fun y v z => ?_⟩, ⟨_, x, rfl, comapAlgebraMap_2 (one_mem _) x⟩, fun Y Z y z h =>

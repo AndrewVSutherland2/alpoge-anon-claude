@@ -22,9 +22,9 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtT
 
 private theorem measurableCondition_70 {n : ℕ} {a b : ℕ → ℝ → ℝ≥0} (ha : ZeroFreeHalfPlane.MeasurableCondition n a) (hb : ZeroFreeHalfPlane.MeasurableCondition n b) :
     ZeroFreeHalfPlane.MeasurableCondition n (a + b) := by
-  obtain ⟨charZeroSubEqZero, ⟨A, hA⟩, hTsum_2, hza⟩ := ha
+  obtain ⟨argumentInProof_395, ⟨A, hA⟩, hTsum_2, hza⟩ := ha
   obtain ⟨hmb, ⟨B, hB⟩, hTsum, hzb⟩ := hb
-  refine ⟨fun j => (charZeroSubEqZero j).add (hmb j), ⟨A + B, fun j μ => ?_⟩, fun j μ => ?_, fun j hj => ?_⟩
+  refine ⟨fun j => (argumentInProof_395 j).add (hmb j), ⟨A + B, fun j μ => ?_⟩, fun j μ => ?_, fun j hj => ?_⟩
   · simp only [Pi.add_apply]; exact add_le_add (hA j μ) (hB j μ)
   · simp only [Pi.add_apply]; exact add_le_add (hTsum_2 j μ) (hTsum j μ)
   · funext μ; simp [hza j hj, hzb j hj]

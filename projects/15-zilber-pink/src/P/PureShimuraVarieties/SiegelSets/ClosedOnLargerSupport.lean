@@ -12,7 +12,7 @@ open AutomorphicForms (cardEqT)
 
 section
 variable {κ : Type} {r r' : ℕ}
-theorem totalDegreeLeCoeff (P : MvPolynomial κ ℤ) : ∀ᶠ b : ℕ in atTop, TotalDegreeCondition b P := by
+theorem totalDegreeLeCoeff (P : MvPolynomial κ ℤ) : ∀ᶠ b : ℕ in atTop, SizeAtMost b P := by
   filter_upwards [eventually_ge_atTop P.totalDegree, (eventually_all_finset P.support).2 fun m _ => nz |P.coeff m|] with b l h
   refine ⟨l, fun m => by_cases (h m) fun k => ?_⟩
   rw [notMem_support_iff.1 k, abs_zero]

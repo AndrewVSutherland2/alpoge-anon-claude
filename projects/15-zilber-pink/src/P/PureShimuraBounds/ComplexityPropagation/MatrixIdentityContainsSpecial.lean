@@ -9,7 +9,7 @@ namespace PureShimuraBounds.F.T2Impl
 open PureShimura PureShimura.Dt PureShimuraBounds.U.idealMvPowerSeries
 
 theorem matrixEqExp {n r M R k : ℕ} {L : LieLattice n} {J J' : Fin n → ℝ} (m : J' ∈ hermitianDomain L J) {θ' : Fin r → FrameMatrix L J' → ℂ} {ζ C c} (a : ModelInProof L J' θ' M R ζ)
-    (b : NumberFieldFinrankCondition_5 L J' θ' M ζ C k) (d : SubmoduleSpanCondition_10 L J' θ' M c) : ∃ θ : Fin r → FrameMatrix L J → ℂ, ModelInProof L J θ M R ζ ∧ NumberFieldFinrankCondition_5 L J θ M ζ C k ∧ SubmoduleSpanCondition_10 L J θ M c := by
+    (b : OptimalBoundsOverFGFields L J' θ' M ζ C k) (d : SubmoduleSpanCondition_10 L J' θ' M c) : ∃ θ : Fin r → FrameMatrix L J → ℂ, ModelInProof L J θ M R ζ ∧ OptimalBoundsOverFGFields L J θ M ζ C k ∧ SubmoduleSpanCondition_10 L J θ M c := by
   have h := connectedComponentInEqEq L m
   have h' := isPreconnectedIsPreconnectedEq L m
   obtain ⟨θ, p, q⟩ : ∃ θ, MvPolynomialIsHomogeneousCondition_20 L (hermitianDomain L J) (complexDimension L J) (congruenceSubgroup L J) θ M R ζ ∧
@@ -17,7 +17,7 @@ theorem matrixEqExp {n r M R k : ℕ} {L : LieLattice n} {J J' : Fin n → ℝ} 
     rw [← h, ← h', ← subMembershipIdentity_4 h]
     exact ⟨θ', (modelIffSubMembership_2 L).1 a, rfl⟩
   refine ⟨θ, (modelIffSubMembership_2 L).2 p, ?_⟩
-  unfold NumberFieldFinrankCondition_5 FewOptimal CutOutOverField SubmoduleSpanCondition_10 CutOutOverIntegers at *
+  unfold OptimalBoundsOverFGFields FewOptimal CutOutOverField SubmoduleSpanCondition_10 CutOutOverIntegers at *
   rw [show cone L J θ = cone L J' θ' from q, ← h, ← subMembershipIdentity_4 h, ← closedIdentity_4 h h', ← unfoldEqInProof_4 h h', ← unfoldEqInProof_5 h h',
     ← unfoldUnfoldEqEq h, ← unfoldUnfoldEqEq_2 h]
   exact ⟨b, d⟩
@@ -39,7 +39,7 @@ theorem matrixIdentityContainsSpecial : Q.HImageDisjointAckConditionCondition :=
   have g := ok.grImpl.1.tosubmoduleCompletion
   have b : IsLarge (s + 65536) := le_add_self
   have r := PureShimuraBounds.J.idLeG g
-  have subgroupZMod_6 : ∀ {x}, s ≤ x → MatrixDerivationCondition L x := fun o => ⟨smImpl.1.trans o, fun a j k => (smImpl.2 a j k).trans (Int.ofNat_le.2 o)⟩
+  have subgroupZMod_6 : ∀ {x}, s ≤ x → Small L x := fun o => ⟨smImpl.1.trans o, fun a j k => (smImpl.2 a j k).trans (Int.ofNat_le.2 o)⟩
   obtain ⟨J', j1Impl, j2Impl⟩ := ok.y0Impl n L _ b (subgroupZMod_6 le_self_add) J m
   obtain ⟨D, rfl, e, e'⟩ : ∃ D : Dt, D.n = n ∧ D.L ≍ L ∧ D.y₀ ≍ J' := ⟨⟨n, L, J', connectedComponentIn_subset _ _ j1Impl⟩, rfl, .rfl, .rfl⟩
   subst e e'
@@ -58,7 +58,7 @@ theorem matrixIdentityContainsSpecial : Q.HImageDisjointAckConditionCondition :=
       obtain ⟨η, ⟨P, p⟩, 𝓔, x, y⟩ := zeroLocusGt _ T (b'.trans (g.mono o)) (eq D _ M _ (ComplexityBounds.submoduleMono o sd) (notBallCountable D) ⟨M0, M3Impl, l.2.2.trans o⟩ Γ u v T
         ⟨B, fun a h i => (c a h i).trans (Nat.cast_le.2 o'), d⟩)
       have e := (g.le _).trans (matrixInProof_58 g ok.grImpl.2 (ω + s))
-      have z : ∀ {σ} {P : MvPolynomial σ ℤ}, TotalDegreeCondition _ P → TotalDegreeCondition _ P := fun u => ⟨u.1.trans e, fun m => (u.2 m).trans (Nat.cast_le.2 e)⟩
+      have z : ∀ {σ} {P : MvPolynomial σ ℤ}, SizeAtMost _ P → SizeAtMost _ P := fun u => ⟨u.1.trans e, fun m => (u.2 m).trans (Nat.cast_le.2 e)⟩
       exact ⟨η, ⟨P, p.1, z p.2.1, p.2.2⟩, 𝓔, fun P h => z (x P h), y⟩, cm D M Γ M0 u v T⟩
   exact ⟨q, θ', ζ, u⟩
 

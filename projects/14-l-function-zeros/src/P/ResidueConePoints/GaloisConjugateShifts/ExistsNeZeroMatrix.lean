@@ -160,10 +160,10 @@ theorem existsNeZeroMatrix (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : 
     · obtain ⟨x₀⟩ : Nonempty (Fin (r + 1) × (Fin N × Fin k × Fin M)) := Fintype.card_pos_iff.1 hpos
       have hf : (Fintype.card w.D : ℝ) * Real.log ((q₁ * m : ℕ) : ℝ) ≤ S := (hcardInProof_11 (x₀.2, 0)).1
       rw [Nat.cast_mul] at hf
-      have hAlgebraMapNeZero : 0 ≤ (Fintype.card w.D : ℝ) * Real.log ((q₁ : ℝ) * m) :=
+      have argumentInProof_405 : 0 ≤ (Fintype.card w.D : ℝ) * Real.log ((q₁ : ℝ) * m) :=
         mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg hqm)
       calc (Fintype.card (Fin (r + 1) × (Fin N × Fin k × Fin M)) : ℝ) *
-            ((Fintype.card w.D : ℝ) * Real.log ((q₁ : ℝ) * m)) ≤ S * S := mul_le_mul hCardEqCardLeOfInjective hf hAlgebraMapNeZero hS0.le
+            ((Fintype.card w.D : ℝ) * Real.log ((q₁ : ℝ) * m)) ≤ S * S := mul_le_mul hCardEqCardLeOfInjective hf argumentInProof_405 hS0.le
         _ = S ^ 2 := by ring
   have nhdsInProof : ∀ P : Nat.Primes, ∃ F : (Fin (r + 1) × (Fin N × Fin k × Fin M)) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n),
       P ∈ ω.S →

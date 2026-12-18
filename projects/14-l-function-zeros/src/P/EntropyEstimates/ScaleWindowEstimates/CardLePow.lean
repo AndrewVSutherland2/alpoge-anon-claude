@@ -42,12 +42,12 @@ private theorem iEqJ_2 {g : TendstoFinsetSumCondition} {i i' : ℕ} {μ : ℝ} (
     have := Real.exp_le_exp.2 hle
     nlinarith [h'.2, h.1]
 
-private theorem icoIdentity_4 {g : TendstoFinsetSumCondition} {κ m : ℕ} {i₀ kl hMap : ℕ} (α : matrixInProof_2 κ m) (j : ℕ) {i : ℕ} {μ : ℝ}
+private theorem icoIdentity_4 {g : TendstoFinsetSumCondition} {κ m : ℕ} {i₀ kl argumentInProof_413 : ℕ} (α : matrixInProof_2 κ m) (j : ℕ) {i : ℕ} {μ : ℝ}
     (hμ : μ ∈ g.tendstoGtElimDistinct i) :
-    icoIndicator_2 g i₀ kl hMap α j μ = if i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap) ∧
+    icoIndicator_2 g i₀ kl argumentInProof_413 α j μ = if i ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413) ∧
       ((i₀ ≤ i ∧ (α.2 : ℕ) + j < m) ∨ (i < i₀ ∧ j < m)) then 1 else 0 := by
   unfold icoIndicator_2
-  by_cases hi : i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap)
+  by_cases hi : i ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413)
   · rw [Finset.sum_eq_single_of_mem i hi]
     · by_cases hc : (i₀ ≤ i ∧ (α.2 : ℕ) + j < m) ∨ (i < i₀ ∧ j < m)
       · rw [if_pos hc, if_pos ⟨hi, hc⟩, Set.indicator_of_mem hμ]; rfl
@@ -62,8 +62,8 @@ private theorem icoIdentity_4 {g : TendstoFinsetSumCondition} {κ m : ℕ} {i₀
     · exact Set.indicator_of_notMem (fun h => hi (iEqJ_2 h hμ ▸ hb)) _
     · rfl
 
-private theorem oneBound_103 {g : TendstoFinsetSumCondition} {κ m : ℕ} {i₀ kl hMap : ℕ} (α : matrixInProof_2 κ m) (j : ℕ) (μ : ℝ) :
-    icoIndicator_2 g i₀ kl hMap α j μ ≤ 1 := by
+private theorem oneBound_103 {g : TendstoFinsetSumCondition} {κ m : ℕ} {i₀ kl argumentInProof_413 : ℕ} (α : matrixInProof_2 κ m) (j : ℕ) (μ : ℝ) :
+    icoIndicator_2 g i₀ kl argumentInProof_413 α j μ ≤ 1 := by
   by_cases h : ∃ i, μ ∈ g.tendstoGtElimDistinct i
   · obtain ⟨i, hi⟩ := h
     rw [icoIdentity_4 α j hi]
@@ -73,8 +73,8 @@ private theorem oneBound_103 {g : TendstoFinsetSumCondition} {κ m : ℕ} {i₀ 
     rw [Finset.sum_eq_zero (fun b _ => by split_ifs <;> simp [Set.indicator_of_notMem (h b)])]
     exact zero_le_one
 
-private theorem measurableCondition_64 {g : TendstoFinsetSumCondition} {κ m : ℕ} {i₀ kl hMap : ℕ} (α : matrixInProof_2 κ m) :
-    MeasurableCondition m (icoIndicator_2 g i₀ kl hMap α) := by
+private theorem measurableCondition_64 {g : TendstoFinsetSumCondition} {κ m : ℕ} {i₀ kl argumentInProof_413 : ℕ} (α : matrixInProof_2 κ m) :
+    MeasurableCondition m (icoIndicator_2 g i₀ kl argumentInProof_413 α) := by
   refine ⟨fun j => ?_, ⟨1, fun j μ => oneBound_103 α j μ⟩, fun j μ => ?_, fun j hj => ?_⟩
   · unfold icoIndicator_2
     refine Finset.measurable_sum _ (fun i _ => ?_)
@@ -92,8 +92,8 @@ private theorem measurableCondition_64 {g : TendstoFinsetSumCondition} {κ m : �
     refine Finset.sum_eq_zero (fun i _ => ?_)
     rw [if_neg (by omega)]
 
-private theorem icoIdentityUnfold {g : TendstoFinsetSumCondition} {κ m : ℕ} {i₀ kl hMap : ℕ} (hK : i₀ + hMap ≤ g.K) (α : matrixInProof_2 κ m) :
-    g.LamCondition (icoIndicator_2 g i₀ kl hMap α) := by
+private theorem icoIdentityUnfold {g : TendstoFinsetSumCondition} {κ m : ℕ} {i₀ kl argumentInProof_413 : ℕ} (hK : i₀ + argumentInProof_413 ≤ g.K) (α : matrixInProof_2 κ m) :
+    g.LamCondition (icoIndicator_2 g i₀ kl argumentInProof_413 α) := by
   refine ⟨fun j i _ μ hμ μ' hμ' => by rw [icoIdentity_4 α j hμ, icoIdentity_4 α j hμ'], fun j μ h => ?_⟩
   unfold icoIndicator_2
   refine Finset.sum_eq_zero (fun i hi => ?_)
@@ -104,12 +104,12 @@ private theorem icoIdentityUnfold {g : TendstoFinsetSumCondition} {κ m : ℕ} {
   · exact Set.indicator_of_notMem (h i hILeK) _
   · rfl
 
-private theorem existsIco_5 {g : TendstoFinsetSumCondition} {κ m : ℕ} {i₀ kl hMap : ℕ} (existsDenCast : kl ≤ i₀) (α : matrixInProof_2 κ m) (j : ℕ) (μ : ℝ)
-    (h : icoIndicator_2 g i₀ kl hMap α j μ ≠ 0) :
-    ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ - kl + (kl + hMap)), μ ∈ g.tendstoGtElimDistinct i := by
+private theorem existsIco_5 {g : TendstoFinsetSumCondition} {κ m : ℕ} {i₀ kl argumentInProof_413 : ℕ} (argumentInProof_398 : kl ≤ i₀) (α : matrixInProof_2 κ m) (j : ℕ) (μ : ℝ)
+    (h : icoIndicator_2 g i₀ kl argumentInProof_413 α j μ ≠ 0) :
+    ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ - kl + (kl + argumentInProof_413)), μ ∈ g.tendstoGtElimDistinct i := by
   unfold icoIndicator_2 at h
   obtain ⟨i, hi, hNeInProof⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
-  have heq : i₀ - kl + (kl + hMap) = i₀ + hMap := by omega
+  have heq : i₀ - kl + (kl + argumentInProof_413) = i₀ + argumentInProof_413 := by omega
   refine ⟨i, heq ▸ hi, ?_⟩
   split_ifs at hNeInProof
   · by_contra hμ
@@ -129,9 +129,9 @@ private theorem expBound_160 : Real.exp (1 / 5) ≤ 5 / 4 := by
   linarith
 
 theorem windowConditions_of_prime {C c c₀ : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} (hE : padicAlgCl c sc g) {ε Θ : ℝ} {r κ m N : ℕ} {ϖ : ℝ≥0}
-    {i₀ kl hMap : ℕ} (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap) (hC : 10 ≤ C) (hc : c₀ + 2 ≤ c) {q₀ : ℕ}
+    {i₀ kl argumentInProof_413 : ℕ} (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413) (hC : 10 ≤ C) (hc : c₀ + 2 ≤ c) {q₀ : ℕ}
     (hq₀ : q₀.Prime) (hLe_120 : 4 / ε ≤ q₀) (realInProof_141 : (q₀ : ℝ) ≤ 10 / ε) (α : matrixInProof_2 κ m) :
-    ArtinLSeries.InvAntiPowLeOfLeOneTheory.UltrafilterTendstoTendstoCharZero c₀ sc g q₀ (i₀ - kl) (kl + hMap) m (icoIndicator_2 g i₀ kl hMap α) N := by
+    ArtinLSeries.InvAntiPowLeOfLeOneTheory.UltrafilterTendstoTendstoCharZero c₀ sc g q₀ (i₀ - kl) (kl + argumentInProof_413) m (icoIndicator_2 g i₀ kl argumentInProof_413 α) N := by
   obtain ⟨hR, hbig, -, -⟩ := hE
   have hT : 100 ≤ sc.T := sc.tEqLeSelfPowLe
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
@@ -148,29 +148,29 @@ theorem windowConditions_of_prime {C c c₀ : ℕ} {sc : UltrafilterTendstoAtTop
     have : 10 / ε ≤ 10 * Θ := by
       rw [div_eq_mul_inv]; exact mul_le_mul_of_nonneg_left hS.hLe_36 (by norm_num)
     linarith
-  have existsDenCast := hS.nBound_2
+  have argumentInProof_398 := hS.nBound_2
   have hAddBound_23 := hS.hAddBound_4
   refine ⟨ParWidthFactorialBoundTestData.mono hcc hR, (pow_le_pow_right₀ (one_le_mul_of_one_le_of_one_le hβ coefficientNormInProof) hcc).trans hbig, hq₀,
     hMulLeMulOfNonnegLeftIdentity_3, by omega, ?_, hS.hMLeR.trans hS.r_le_n, measurableCondition_64 α, oneBound_103 α, icoIdentityUnfold hAddBound_23 α,
-    existsIco_5 existsDenCast α, ?_, ?_⟩
+    existsIco_5 argumentInProof_398 α, ?_, ?_⟩
   ·
     have hη := g.hValuePos_2
     have hLe_71 := hS.hLe_3
     have hLogNonneg : 0 ≤ Real.log ε⁻¹ := Real.log_nonneg (by rw [one_le_inv₀ hε]; linarith)
     have hKlEqLog : (kl : ℝ) < Real.log ε⁻¹ / g.η + 1 := by
       rw [hS.finCasesEq]; exact Nat.ceil_lt_add_one (div_nonneg hLogNonneg hη.le)
-    have hLogIdentity_39 : (hMap : ℝ) < Real.log 2 / g.η + 1 := by
+    have hLogIdentity_39 : (argumentInProof_413 : ℝ) < Real.log 2 / g.η + 1 := by
       rw [hS.hLogIdentity]; exact Nat.ceil_lt_add_one (div_nonneg (Real.log_nonneg (by norm_num)) hη.le)
-    have hL : ((kl + hMap : ℕ) : ℝ) * g.η ≤ Real.log ε⁻¹ + Real.log 2 + 1 / 5 := by
+    have hL : ((kl + argumentInProof_413 : ℕ) : ℝ) * g.η ≤ Real.log ε⁻¹ + Real.log 2 + 1 / 5 := by
       push_cast
       have e1 : (kl : ℝ) * g.η ≤ Real.log ε⁻¹ + g.η := by
         have := mul_le_mul_of_nonneg_right hKlEqLog.le hη.le
         rwa [add_mul, div_mul_cancel₀ _ hη.ne', one_mul] at this
-      have e2 : (hMap : ℝ) * g.η ≤ Real.log 2 + g.η := by
+      have e2 : (argumentInProof_413 : ℝ) * g.η ≤ Real.log 2 + g.η := by
         have := mul_le_mul_of_nonneg_right hLogIdentity_39.le hη.le
         rwa [add_mul, div_mul_cancel₀ _ hη.ne', one_mul] at this
       nlinarith
-    calc Real.exp (((kl + hMap : ℕ) : ℝ) * g.η) ≤ Real.exp (Real.log ε⁻¹ + Real.log 2 + 1 / 5) :=
+    calc Real.exp (((kl + argumentInProof_413 : ℕ) : ℝ) * g.η) ≤ Real.exp (Real.log ε⁻¹ + Real.log 2 + 1 / 5) :=
           Real.exp_le_exp.2 hL
       _ = ε⁻¹ * 2 * Real.exp (1 / 5) := by
           rw [Real.exp_add, Real.exp_add, Real.exp_log (by positivity), Real.exp_log (by norm_num)]
@@ -294,7 +294,7 @@ theorem cardLePow_41 {ι : Type} [Fintype ι] {T e' τ H : ℝ} (y : ι → ℝ)
     calc _ ≤ u ^ 18 := hinImpl
       _ = (u ^ 9) ^ 2 := by ring
   have h9Impl : u ^ 9 ≤ u ^ 2 := pow_le_pow_of_le_one hu0.le hPlaceIdentity_3 (by norm_num)
-  have memComplSingletonIff : u ^ 20 ≤ u ^ 2 := pow_le_pow_of_le_one hu0.le hPlaceIdentity_3 (by norm_num)
+  have argumentInProof_436 : u ^ 20 ≤ u ^ 2 := pow_le_pow_of_le_one hu0.le hPlaceIdentity_3 (by norm_num)
   have h2 : u ^ 2 ≤ u * (1 / 1000) := by
     have : u ^ 2 = u * u := by ring
     rw [this]

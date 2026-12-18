@@ -8,7 +8,7 @@ namespace MixedShimura.ComapIdentityIsGaloisCondition
 open Matrix Complex PureShimura
 open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup Pt SubringIsHomogeneousOneData pNeEval ofRealIdentity ComplexStructureFacts matrixInProof_36 matrixInProof_37)
 open SiegelModularVarieties.SequenceOfBlowupsCondition (isTranscendenceBasisEqTrdeg sym)
-open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition matrixInProof_12 rankLeMinpoly morGt ssImpl detEqUniv subringInProof_9 subalgebraInProof_3 e3Impl)
+open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition matrixInProof_12 rankLeMinpoly morGt ssImpl upperLeftSiegelDomain subringInProof_9 subalgebraInProof_3 e3Impl)
 section
 variable {g r : ℕ} {R R' : Type} [Field R] [Field R'] (f : R →+* R')
 theorem matrixMvPolynomial : (J (Fin g) R).map f = J (Fin g) R' := by ext (i | i) (j | j) <;> simp [J, one_apply, apply_ite f]
@@ -78,7 +78,7 @@ theorem ringHomEqSupport [CharZero R] : X * analyticAtIdentity 1 0 0 0 - analyti
     simp [analyticAtIdentity, OptimalSubvarieties.detEqFromCols, constantCoeffEqAdd] <;> norm_num
 end
 section
-variable (l : ComplexStructureFacts) (M : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) (h : T ∈ detEqUniv g r)
+variable (l : ComplexStructureFacts) (M : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) (h : T ∈ upperLeftSiegelDomain g r)
 include NumberFieldValuationCondition h
 theorem mulEqMatrix : OptimalSubvarieties.grImpl T * OptimalSubvarieties.grImpl T = -1 ∧ OptimalSubvarieties.grImpl T * matrixInProof_37 T = I • matrixInProof_37 T ∧ matrixInProof_36 T * OptimalSubvarieties.grImpl T = -I • matrixInProof_36 T := by
   have u := (NumberFieldValuationCondition g r T h).1.isUnit
@@ -109,7 +109,7 @@ theorem mulIdentity_238 : (OptimalSubvarieties.grImpl T).map im * (OptimalSubvar
   · simp
   · simp
   · module
-variable (h' : T' ∈ detEqUniv g r)
+variable (h' : T' ∈ upperLeftSiegelDomain g r)
 include h'
 theorem isUnitInProof_52 : IsUnit (OptimalSubvarieties.grImpl T + OptimalSubvarieties.grImpl T') := by
   rw [(NumberFieldValuationCondition g r T h).2.2.1, (NumberFieldValuationCondition g r T' h').2.2.1, ← one_smul ℂ (analyticAtIdentity I (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T'))) _ _), ((M g r).1 ℂ _ _ _ _ _ _ _ _ _).1,
@@ -135,7 +135,7 @@ theorem morGtIdentity_14 {S : subalgebraInProof_3 r ℂ} (e : OptimalSubvarietie
   rw [a, b, show ∀ w : subringInProof_9 g r ℂ, bkImpl 0 w = 0 from fun w => by simp [bkImpl]] at c
   exact ⟨a, b, smul_right_injective _ (mul_ne_zero two_ne_zero I_ne_zero) (by linear_combination (norm := module) c)⟩
 end
-theorem row (NumberFieldValuationCondition : DetMatrixCondition) (h : T ∈ detEqUniv g r) (h' : T' ∈ detEqUniv g r) {X : matrixSymplecticGroup (g + r) ℂ} (p1 : (OptimalSubvarieties.grImpl T' + I • 1) * X = 0)
+theorem row (NumberFieldValuationCondition : DetMatrixCondition) (h : T ∈ upperLeftSiegelDomain g r) (h' : T' ∈ upperLeftSiegelDomain g r) {X : matrixSymplecticGroup (g + r) ℂ} (p1 : (OptimalSubvarieties.grImpl T' + I • 1) * X = 0)
     (p2 : (OptimalSubvarieties.grImpl T - I • 1) * (OptimalSubvarieties.grImpl T' + I • 1 + X) = 0) (i) : let V := (OptimalSubvarieties.grImpl T' + I • 1 + X) * matrixInProof_37 T'
     V.toRows₂ᵀ.det ≠ 0 ∧ V.toRows₂ᵀ *ᵥ T i = V.toRows₁ i := by
   have q1Impl := congrArg (fun P : matrixSymplecticGroup (g + r) ℂ => matrixInProof_36 T * P * matrixInProof_37 T') p2

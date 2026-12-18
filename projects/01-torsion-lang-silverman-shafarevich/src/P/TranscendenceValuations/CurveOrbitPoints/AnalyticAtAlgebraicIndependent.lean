@@ -208,8 +208,8 @@ theorem analyticAtAlgebraicIndependent : SubmoduleSizeNumberFieldCondition_2 := 
     fun a h => ⟨h.1, mem_algebraicClosure_iff.1 h.2⟩
   have mapDomainEqDegree : Transcendental κ w := fun h => st.matrixInProof_96 (mem_algebraicClosure_iff.1 (adjoin_simple_le_iff.2
     (mem_algebraicClosure_iff.2 h) (hw ⟨hu, (algebraicClosure κ⟮u⟯ Ω).algebraMap_mem ⟨u, mem_adjoin_simple_self κ u⟩⟩)))
-  have finsuppStrictBound : w ≠ 0 := fun e => mapDomainEqDegree (e ▸ isAlgebraic_zero)
-  obtain ⟨A, B, a1, a2, a3, a4Impl, ackBound_2, ackBound_3⟩ := totalDegreeIdentity_18 w1Impl finsuppStrictBound
+  have argumentInProof_399 : w ≠ 0 := fun e => mapDomainEqDegree (e ▸ isAlgebraic_zero)
+  obtain ⟨A, B, a1, a2, a3, a4Impl, ackBound_2, ackBound_3⟩ := totalDegreeIdentity_18 w1Impl argumentInProof_399
   have b2Impl : B.IsHomogeneous A.totalDegree := a3 ▸ a2.2
   have e1 : φ w = aeval x ((f.pow l).pull A) / aeval x ((f.pow l).pull B) := by rw [ackBound_3, map_div₀, hφ, hφ]
   have le : κ⟮u⟯ ≤ ((algebraicClosure κ⟮u⟯ Ω).restrictScalars κ).comap φ :=

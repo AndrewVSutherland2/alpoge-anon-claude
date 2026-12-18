@@ -160,15 +160,15 @@ theorem eNNRealBound_7 (D : ∀ ℓ : Nat.Primes, Z.LocalImpl ℓ) (P : Finset N
   · rintro (j | i)
     · exact (h.inlLeStep (valueNeZero_227 t) hValuePos_4 Z.rep.mass hEDistinct j).trans (h₁ j)
     · exact (h.inrLeAdd (valueNeZero_227 t) hValuePos_4 Z.rep.mass hEDistinct i).trans (le_add_of_nonneg_right hε.le)
-  · have differentiableOnEqExp : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ => Real.log_natCast_nonneg _
+  · have argumentInProof_397 : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ => Real.log_natCast_nonneg _
     have hJImpl : ∀ ℓ : Nat.Primes, 0 ≤ Z.J s - Z.Δ ℓ s := fun ℓ => sub_nonneg.2 (Z.model.primeDefectAxioms.le ℓ ℓ.2 s hs)
     rw [Finset.sum_map] at hle
     calc _ ≤ ∑ ℓ ∈ P, (ENNReal.ofReal (Real.log ℓ * (Z.J s - Z.Δ ℓ s)) +
           ENNReal.ofReal (Real.log ℓ) * relInProof_11 (D ℓ) x b (ϑ * (n + 1)) t) := Finset.sum_le_sum fun ℓ _ => by
-          rw [ENNReal.ofReal_mul (differentiableOnEqExp ℓ), ← mul_add]
+          rw [ENNReal.ofReal_mul (argumentInProof_397 ℓ), ← mul_add]
           exact mul_le_mul_right (eNNRealBound_34 hx h hValuePos_4 ℓ.2 (D ℓ) t) _
       _ ≤ ENNReal.ofReal (logWeightPlusEntropy s.v w + ε / 2) + ENNReal.ofReal (ε / 2) := by
-          rw [Finset.sum_add_distrib, ← ENNReal.ofReal_sum_of_nonneg fun ℓ _ => mul_nonneg (differentiableOnEqExp ℓ) (hJImpl ℓ)]
+          rw [Finset.sum_add_distrib, ← ENNReal.ofReal_sum_of_nonneg fun ℓ _ => mul_nonneg (argumentInProof_397 ℓ) (hJImpl ℓ)]
           exact add_le_add (ENNReal.ofReal_le_ofReal hle) h₂
       _ ≤ _ := by
           refine (add_le_add ENNReal.ofReal_add_le le_rfl).trans_eq ?_

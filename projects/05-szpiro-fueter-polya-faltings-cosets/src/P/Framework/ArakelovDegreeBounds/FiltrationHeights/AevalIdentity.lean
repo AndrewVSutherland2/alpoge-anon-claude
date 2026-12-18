@@ -2,8 +2,8 @@ module
 
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.Disjoint
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LogLeComapSubmodule
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.WeierstrassPIdentity
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.EvalIff
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.ScaledRealization
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BinomialAntidiagonal
 
 @[expose] public section
 

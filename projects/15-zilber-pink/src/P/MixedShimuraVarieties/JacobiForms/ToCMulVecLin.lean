@@ -25,9 +25,9 @@ theorem piEqSumUnivMapSumEq_2 (f : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ]
   rw [pi_eq_sum_univ' (φ ∘ μ), map_sum]
   ext i j
   simp [ofRealIdentity, Fintype.linearCombination_apply, Matrix.sum_apply, toC, OptimalSubvarieties.ModelSequenceOfBlowupsCondition.uniformPoints_19]
-theorem mulCommMapSmulEq (φ : ℂ →ₗ[ℚ] ℚ) (x : MatrixMvPolynomialCondition n ℚ) : φ ∘ ofRealIdentity_3 ℂ x = φ 1 • x := funext fun i => by
-  simpa [ofRealIdentity_3, mul_comm] using φ.map_smul (x i) 1
-theorem mvPolynomialIdentity_144 (f : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup G ℚ) (x : MatrixMvPolynomialCondition n ℚ) : ofRealIdentity f (ofRealIdentity_3 ℂ x) = mvPolynomialInProof_5 ℂ (f x) := mEqN fun φ => by
+theorem mulCommMapSmulEq (φ : ℂ →ₗ[ℚ] ℚ) (x : MatrixMvPolynomialCondition n ℚ) : φ ∘ cast ℂ x = φ 1 • x := funext fun i => by
+  simpa [cast, mul_comm] using φ.map_smul (x i) 1
+theorem mvPolynomialIdentity_144 (f : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup G ℚ) (x : MatrixMvPolynomialCondition n ℚ) : ofRealIdentity f (cast ℂ x) = mvPolynomialInProof_5 ℂ (f x) := mEqN fun φ => by
   rw [piEqSumUnivMapSumEq_2, mulCommMapSmulEq, map_smul, ← mvPolynomialIdentity_39, one_smul]
 theorem mvPolynomialMatrixEq (φ : ℂ →ₗ[ℚ] ℚ) (c : ℂ) (a : matrixSymplecticGroup g ℂ) (v : OptimalSubvarieties.subringInProof_9 g r ℂ) (S : OptimalSubvarieties.subalgebraInProof_3 r ℂ) :
     (analyticAtIdentity c a v S).map φ = analyticAtIdentity (φ c) (a.map φ) (v.map φ) (S.map φ) := by
@@ -38,9 +38,9 @@ theorem mvPolynomialMatrixEq (φ : ℂ →ₗ[ℚ] ℚ) (c : ℂ) (a : matrixSym
   ext i j
   obtain ⟨i | i | i, rfl⟩ := (OptimalSubvarieties.e3Impl g r).surjective i <;> obtain ⟨j | j | j, rfl⟩ := (OptimalSubvarieties.e3Impl g r).surjective j <;>
     simp [OptimalSubvarieties.detEqFromCols, one_apply, apply_ite φ]
-theorem integralBoundLeLinearMap {U : CoeffConstantZeroCondition n} {V : Submodule ℂ (MatrixMvPolynomialCondition n ℂ)} (h : ∀ u ∈ U, ofRealIdentity_3 ℂ u ∈ V) : integralBound U ≤ V :=
+theorem integralBoundLeLinearMap {U : CoeffConstantZeroCondition n} {V : Submodule ℂ (MatrixMvPolynomialCondition n ℂ)} (h : ∀ u ∈ U, cast ℂ u ∈ V) : integralBound U ≤ V :=
   Submodule.span_le.2 (Set.image_subset_iff.2 h)
-theorem supportedMembership {U : CoeffConstantZeroCondition n} {u} (h : u ∈ U) : ofRealIdentity_3 ℂ u ∈ integralBound U := Submodule.subset_span ⟨u, h, rfl⟩
+theorem supportedMembership {U : CoeffConstantZeroCondition n} {u} (h : u ∈ U) : cast ℂ u ∈ integralBound U := Submodule.subset_span ⟨u, h, rfl⟩
 theorem xEqY_94 {x y : MatrixMvPolynomialCondition n ℂ} (h : I • x = I • y) : x = y := smul_right_injective _ I_ne_zero h
 def E (M : FlipCondition n ℂ) : Submodule ℂ (MatrixMvPolynomialCondition n ℂ) := LinearMap.ker (M + 1).mulVecLin
 theorem canonicalHeightsIdentity_2 {M : FlipCondition n ℂ} {x} : x ∈ E M ↔ M *ᵥ x = -x := by simp [E, add_eq_zero_iff_eq_neg]
@@ -49,7 +49,7 @@ def ev (f : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup 
   toFun x := matrixInProof_36 T * ofRealIdentity f x * matrixInProof_37 T
   map_add' x y := by rw [map_add, Matrix.mul_add, Matrix.add_mul]
   map_smul' c x := by rw [map_smul, Matrix.mul_smul, Matrix.smul_mul]; rfl
-theorem algebraMapMemSubring (f : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup G ℚ) (T : Pt G) (x : MatrixMvPolynomialCondition n ℚ) : ev f T (ofRealIdentity_3 ℂ x) = matrixInProof_36 T * toC (f x) * matrixInProof_37 T :=
+theorem algebraMapMemSubring (f : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup G ℚ) (T : Pt G) (x : MatrixMvPolynomialCondition n ℚ) : ev f T (cast ℂ x) = matrixInProof_36 T * toC (f x) * matrixInProof_37 T :=
   congrArg (fun A : matrixSymplecticGroup G ℂ => matrixInProof_36 T * A * matrixInProof_37 T) (mvPolynomialIdentity_144 f x)
 theorem addEqZero_4 {T : Pt (g + r)} (d : (OptimalSubvarieties.vEqZero T).det ≠ 0) : OptimalSubvarieties.grImpl T * OptimalSubvarieties.grImpl T = -1 := by
   have : (fromBlocks (I • 1) 0 0 (-I • 1) : matrixSymplecticGroup (g + r) ℂ) * fromBlocks (I • 1) 0 0 (-I • 1) = -1 := by
@@ -77,14 +77,14 @@ variable {D : Datum n} {μ₀ μ ν : MatrixMvPolynomialCondition n ℂ} {B : Su
 theorem mulVecMulVecColIdentityEq (x y : MatrixMvPolynomialCondition n ℚ) : e.α *ᵥ ad D.L ℚ x *ᵥ y = ad B.D.L ℚ (e.α *ᵥ x) *ᵥ e.α *ᵥ y := by
   rw [mulVec_mulVec, (e.colIdentity x).2.1, mulVec_mulVec]
 theorem valueEqZero_759 {k : ℕ} {x : MatrixMvPolynomialCondition n ℚ} (h : x ∈ S.G D ℚ (k + 1)) : e.α *ᵥ x = 0 := by
-  have o : ∀ j, ∀ u ∈ S.G D ℚ j, (e.α *ᵥ x) ⬝ᵥ isKillingDistinct B.D.L ℚ *ᵥ e.α *ᵥ u = 0 := fun j u t => by
+  have o : ∀ j, ∀ u ∈ S.G D ℚ j, (e.α *ᵥ x) ⬝ᵥ killingMatrix B.D.L ℚ *ᵥ e.α *ᵥ u = 0 := fun j u t => by
     have := vecMulTransposeDotProductMulVecEq (L := B.D.L) (e.α *ᵥ D.w) (e.α *ᵥ x) (e.α *ᵥ u)
     rw [← mulVecMulVecColIdentityEq, ← mulVecMulVecColIdentityEq, show ad D.L ℚ D.w *ᵥ x = _ from h, show ad D.L ℚ D.w *ᵥ u = _ from t, mulVec_smul, mulVec_smul, mulVec_smul,
       smul_dotProduct, dotProduct_smul, ← add_eq_zero_iff_eq_neg, ← add_smul] at this
     exact (smul_eq_zero.1 this).resolve_left (by positivity)
   refine eq_zero_of_vecMul_eq_zero (detNeZero B.D.mem) (funext fun i => ?_)
   obtain ⟨u, t⟩ := (Submodule.eq_top_of_finrank_eq (e.inj.1.trans (finrank_fin_fun ℚ).symm)).ge (Submodule.mem_top (x := Pi.single i 1))
-  have : (e.α *ᵥ x) ⬝ᵥ isKillingDistinct B.D.L ℚ *ᵥ e.α *ᵥ u = 0 := by
+  have : (e.α *ᵥ x) ⬝ᵥ killingMatrix B.D.L ℚ *ᵥ e.α *ᵥ u = 0 := by
     rw [← mulEqSubring (D := D) u]; simp only [mulVec_add, dotProduct_add, o _ _ (matrixEqZero_4 u), o _ _ (matrixEqOne_4 u), o _ _ (prodEqMul u), add_zero]
   rwa [show e.α *ᵥ u = _ from t, dotProduct_mulVec, dotProduct_single, mul_one] at this
 theorem xEqZero_65 {x : MatrixMvPolynomialCondition n ℂ} (h : ofRealIdentity e.ρ x = 0) (k : mvPolynomialInProof_5 ℂ e.α *ᵥ x = 0) : x = 0 := xEqZero_5 fun φ => e.inj.2.1 _
@@ -120,7 +120,7 @@ theorem coeffMembershipIdentity_5 : ∃ P : Matrix (Fin B.DsImpl.n) (Fin n) ℚ,
   rw [pi_eq_sum_univ' x]
   ext i j
   simp [mulVec_sum, mulVec_smul, Matrix.sum_apply, show ∀ k, (of c).row k = c k from fun _ => rfl, h, coeffMembership]
-theorem expGt_5 (m : μ ∈ existsSurjectiveMapRingHom D μ₀ U) : ∃ w ∈ U, e.α *ᵥ w = 0 ∧ ∃ v S, e.ρ w = analyticAtIdentity (-1) 0 v S := by
+theorem expGt_5 (m : μ ∈ domain D μ₀ U) : ∃ w ∈ U, e.α *ᵥ w = 0 ∧ ∃ v S, e.ρ w = analyticAtIdentity (-1) 0 v S := by
   obtain ⟨k, k1Impl, k2Impl⟩ := (e.pt μ _).1 ⟨m.1, rfl⟩
   obtain ⟨ψ, h⟩ := Module.Projective.exists_dual_eq_one ℚ (show (-1 : ℝ) ≠ 0 by simp)
   let φ : ℂ →ₗ[ℚ] ℚ := ψ ∘ₗ imLm.restrictScalars ℚ
@@ -130,7 +130,7 @@ theorem expGt_5 (m : μ ∈ existsSurjectiveMapRingHom D μ₀ U) : ∃ w ∈ U,
   · rw [← piEqSumUnivMapSumEq_2, map_smul, show (2 * I) • ofRealIdentity e.ρ μ = _ from k2Impl.symm, (a.l.extInProof_9 g r _ k.1).2.2.1, mvPolynomialMatrixEq]
     refine ⟨_, _, congrFun₂ (congrArg₂ analyticAtIdentity ?_ (Matrix.ext fun i j => by simp [φ, OptimalSubvarieties.matrixInProof_12])) _ _⟩
     simpa [φ, neg_eq_iff_eq_neg] using h
-theorem split (s : ∀ x ∈ U, ∀ y ∈ U, ad D.L ℚ x *ᵥ y ∈ U) (m : μ ∈ existsSurjectiveMapRingHom D μ₀ U) {d} (h : d ∈ U) (k : coeffMembership (e.ρ d) = 0) :
+theorem split (s : ∀ x ∈ U, ∀ y ∈ U, ad D.L ℚ x *ᵥ y ∈ U) (m : μ ∈ domain D μ₀ U) {d} (h : d ∈ U) (k : coeffMembership (e.ρ d) = 0) :
     ∃ d' ∈ U, e.ρ d' = 0 ∧ e.α *ᵥ d' = e.α *ᵥ d := by
   obtain ⟨w, w1Impl, w2Impl, v₀, S₀, submoduleExpSym⟩ := expGt_5 e a m
   obtain ⟨c, b, v, S, -, -, q⟩ := (aevalIff_7 a).1 (e.colIdentity d).1
@@ -163,7 +163,7 @@ omit a in
 theorem mulVecLinIdentity : (e.lieSubalgebraLieSpan U).2 = U.map (H e P).mulVecLin := le_antisymm (Submodule.span_le.2 fun _ ⟨x, u, _, h, k⟩ =>
   ⟨x, u, (mvPolynomialEqSubgroupZMod e x).trans (by rw [k, B.singleIdentity_6.1 (h.trans (p x).symm)]; rfl)⟩) fun _ ⟨x, u, h⟩ =>
     Submodule.subset_span ⟨x, u, _, p x, h.symm.trans (mvPolynomialEqSubgroupZMod e x)⟩
-theorem subEqUniv {T : Pt (g + r)} (k : T ∈ OptimalSubvarieties.detEqUniv g r) (h : OptimalSubvarieties.grImpl T = (2 * I) • ofRealIdentity e.ρ ν) : comapIdentity (B.π (OptimalSubvarieties.rankLeMinpoly T)) = I • mvPolynomialInProof_5 ℂ P *ᵥ ν := by
+theorem subEqUniv {T : Pt (g + r)} (k : T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r) (h : OptimalSubvarieties.grImpl T = (2 * I) • ofRealIdentity e.ρ ν) : comapIdentity (B.π (OptimalSubvarieties.rankLeMinpoly T)) = I • mvPolynomialInProof_5 ℂ P *ᵥ ν := by
   have := congrArg coeffMembership h
   rw [(a.l.extInProof_9 g r _ k).2.2.1, ((a.l.extInProof_7 g r).1 ℂ _ 0 0 _ 0 _ 0 _ 0).2.2.1, B.singleIdentity_6.2.2.2.2.2 (OptimalSubvarieties.rankLeMinpoly T) k.2, ← map_smul,
     show coeffMembership (ofRealIdentity e.ρ _) = ofRealIdentity B.ρ (mvPolynomialInProof_5 ℂ P *ᵥ ((2 * I) • ν)) from mEqN fun φ => by rw [piEqSumUnivMapSumEq_2, castHomIdentity_2, p, ← piEqSumUnivMapSumEq_2]; rfl,
@@ -183,7 +183,7 @@ theorem subIff_2 {l : B.L r} (m : μ ∈ hermitianDomain D μ₀) : IntegralIden
     simp only [← LT.A.comapIdentityIffSubmodule, k2Impl, Submodule.smul_mem_iff _ I_ne_zero, toCMemIntegralBound, castHomIdentity_2]
   exact ⟨fun h => ⟨h.1.2.1, h.2.2.1, toCMemIntegralBound.2 fun φ => ⟨h1.1 h.1.2.2 φ, h2.1 h.2.2.2 φ⟩⟩, fun h => ⟨⟨k.1, h.1, h1.2 fun φ =>
     (toCMemIntegralBound.1 h.2.2 φ).1⟩, (B.prodIdentity_2.2.1 _ _).2 ⟨B.singleIdentity_6.2.2.2.2.1.mapsTo k.1.2, k.2⟩, h.2.1, h2.2 fun φ => (toCMemIntegralBound.1 h.2.2 φ).2⟩⟩
-theorem subIffColIdentity (s : ∀ x ∈ U, ∀ y ∈ U, ad D.L ℚ x *ᵥ y ∈ U) (m : μ ∈ existsSurjectiveMapRingHom D μ₀ U) : IntegralIdentityLogCondition (e.lieSubalgebraLieSpan U) (e.σ μ) :=
+theorem subIffColIdentity (s : ∀ x ∈ U, ∀ y ∈ U, ad D.L ℚ x *ᵥ y ∈ U) (m : μ ∈ domain D μ₀ U) : IntegralIdentityLogCondition (e.lieSubalgebraLieSpan U) (e.σ μ) :=
   (subIff_2 e a p m.1).2 ⟨fun A h => let ⟨x, _, k⟩ := (iffLieSubalgebraLieSpanLe e s).1 h; k ▸ (e.colIdentity x).1, by
     rw [mulVecLinIdentity e p]
     rintro _ ⟨x, u, rfl⟩ _ ⟨y, v, rfl⟩
@@ -192,8 +192,8 @@ theorem subIffColIdentity (s : ∀ x ∈ U, ∀ y ∈ U, ad D.L ℚ x *ᵥ y ∈
 omit a p in
 theorem integralBoundBound {m : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) : integralBound (U.map A.mulVecLin) ≤ (integralBound U).map (mvPolynomialInProof_5 ℂ A).mulVecLin :=
   integralBoundLeLinearMap (by rintro _ ⟨x, u, rfl⟩; exact ⟨_, supportedMembership u, mvPolynomialIdentity_34 A x⟩)
-theorem lift (s : ∀ x ∈ U, ∀ y ∈ U, ad D.L ℚ x *ᵥ y ∈ U) (m : μ ∈ existsSurjectiveMapRingHom D μ₀ U) {z} (h : IntegralIdentityLogCondition (e.lieSubalgebraLieSpan U) z) :
-    z ∈ e.σ '' existsSurjectiveMapRingHom D μ₀ U := by
+theorem lift (s : ∀ x ∈ U, ∀ y ∈ U, ad D.L ℚ x *ᵥ y ∈ U) (m : μ ∈ domain D μ₀ U) {z} (h : IntegralIdentityLogCondition (e.lieSubalgebraLieSpan U) z) :
+    z ∈ e.σ '' domain D μ₀ U := by
   obtain ⟨x, x1, x2Impl⟩ := (Submodule.span_le (p := (integralBound U).map (ofRealIdentity e.ρ))).2 (by
     rintro _ ⟨A, k, rfl⟩
     obtain ⟨x, u, rfl⟩ := (iffLieSubalgebraLieSpanLe e s).1 k
@@ -263,7 +263,7 @@ theorem e2 : OptimalSubvarieties.minpolyIdentity ((e.lieSubalgebraLieSpan ⊤).1
     obtain ⟨y, -, y1Impl, y2⟩ := split e a s ⟨m, toCMemIntegralBound.2 fun _ => trivial⟩ trivial v
     have t : H e P *ᵥ (x - y) = 0 := (mvPolynomialIff_8 e (R := ℚ)).2 ⟨B.singleIdentity_6.1 (by rw [mvPolynomialEqA, p, map_sub, y1Impl, sub_zero, v, map_zero]), by
       rw [mvPolynomialEqA, mulVec_sub, y2, sub_self]⟩
-    refine ⟨_, ⟨q1Impl e a p m (ofRealIdentity_3 ℂ (x - y)), (q2Impl e a p m _).symm.trans (by rw [mvPolynomialIdentity_34, t]; simp [← Pi.zero_def])⟩, ?_⟩
+    refine ⟨_, ⟨q1Impl e a p m (cast ℂ (x - y)), (q2Impl e a p m _).symm.trans (by rw [mvPolynomialIdentity_34, t]; simp [← Pi.zero_def])⟩, ?_⟩
     rw [Q, map_smul, map_sub, q3Impl e a p m, q3Impl e a p m, algebraMapMemSubring, map_sub, y1Impl, sub_zero]
     beta_reduce
     module

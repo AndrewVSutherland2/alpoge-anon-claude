@@ -207,16 +207,16 @@ private lemma evalIffGt {κ : ℂ} (hκ : ‖κ‖ = 1) {v : ℂ → ComputableI
   have ha : κ ^ k ≠ 0 := pow_ne_zero _ hValueNonneg_22
   have hb' : κ ^ (k + 1) ≠ 0 := pow_ne_zero _ hValueNonneg_22
   have hna : ‖κ ^ k‖ = 1 := by rw [norm_pow, hκ, one_pow]
-  obtain ⟨χ, hasCompactSupportInProof_8, hValueEqZero_20, logHeightLeFinrank⟩ := hb
+  obtain ⟨χ, hasCompactSupportInProof_8, argumentInProof_422, logHeightLeFinrank⟩ := hb
   obtain ⟨ω, hω⟩ := IsAlgClosed.exists_pow_nat_eq ((κ ^ k) ^ d)⁻¹ two_pos
-  have hValueNeZero_18 : ω ≠ 0 := by
+  have argumentInProof_431 : ω ≠ 0 := by
     rintro rfl
     exact inv_ne_zero (pow_ne_zero d ha) (by simpa using hω.symm)
   have hβ : κ ^ k * β / κ ^ k = β := by field_simp
   refine ⟨fun w => ω * χ (w.1, w.2 / κ ^ k), ?_, ?_, ?_⟩
   · have hinImpl : ContinuousAt (fun w : ℂ × ℂ => (w.1, w.2 / κ ^ k)) (0, κ ^ k * β) := by fun_prop
     exact continuousAt_const.mul (hasCompactSupportInProof_8.comp_of_eq hinImpl (by simp only [hβ]))
-  · simpa only [hβ] using mul_ne_zero hValueNeZero_18 hValueEqZero_20
+  · simpa only [hβ] using mul_ne_zero argumentInProof_431 argumentInProof_422
   · filter_upwards [logHeightLeFinrank] with s ⟨han, ⟨M, hM⟩, hdetImpl⟩
     refine ⟨?_, ⟨M, ?_⟩, ?_⟩
     · intro z hz

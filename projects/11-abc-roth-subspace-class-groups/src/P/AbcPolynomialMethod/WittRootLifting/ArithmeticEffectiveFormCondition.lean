@@ -174,11 +174,11 @@ def ModelIdealCondition_13 : Prop :=
         d * J ≤ ExplicitBounds.infinitePlaceMult_2
             (fun κ : icc_4 Φ B s => κ.mvPolynomialInProof_4 𝓜 l D v u) a b → ExplicitBounds.MvPolynomialTotalDegreeCondition_4 e (r * J) t
 
-def ArithmeticEffectiveFormCondition_31 : Prop := ∀ G G', Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 1 G G' → PrimeCharPCondition_120 G'
+def ArithmeticEffectiveFormCondition_31 : Prop := ∀ G G', Arithmetic.V.EffectiveForm.JumpLift 1 G G' → PrimeCharPCondition_120 G'
 
 def ArithmeticEffectiveFormCondition_29 : Prop := ∀ G G', Arithmetic.V.EffectiveForm.Lift G G' → PrimeCharPCondition_120 G → PrimeCharPCondition_122 G'
 
-def ArithmeticEffectiveFormCondition_42 : Prop := ∀ G G', Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 1 G G' → MvPolynomialBoundedDegreeCondition_5 G'
+def ArithmeticEffectiveFormCondition_42 : Prop := ∀ G G', Arithmetic.V.EffectiveForm.JumpLift 1 G G' → MvPolynomialBoundedDegreeCondition_5 G'
 
 def ArithmeticEffectiveFormCondition_53 : Prop := ∀ G G', Arithmetic.V.EffectiveForm.Lift G G' → MvPolynomialNatDegreeCondition G'
 
@@ -197,7 +197,7 @@ def ArithmeticEffectiveFormCondition_40 : Prop :=
   PrimeCharPCondition_52 → ∀ G G', Arithmetic.V.EffectiveForm.Lift G G' → ModelIdealCondition G → ModelIdealCondition_18 G'
 
 def ArithmeticEffectiveFormCondition_35 : Prop :=
-  PrimeCharPCondition_52 → ∀ G G', Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 1 G G' → PrimeCharPCondition_130 G'
+  PrimeCharPCondition_52 → ∀ G G', Arithmetic.V.EffectiveForm.JumpLift 1 G G' → PrimeCharPCondition_130 G'
 
 def ArithmeticEffectiveFormCondition_52 : Prop :=
   ∀ G G', Arithmetic.V.EffectiveForm.Lift G G' → ModelIdealCondition_18 G → PrimeCharPCondition_130 G → ModelIdealCondition_12 G'

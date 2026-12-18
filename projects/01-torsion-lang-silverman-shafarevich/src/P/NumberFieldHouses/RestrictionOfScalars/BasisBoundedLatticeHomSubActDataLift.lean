@@ -155,7 +155,7 @@ private theorem submoduleSystemIdentity_43 {κ : Type} [Fintype κ] (U : κ → 
     SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.submoduleSystemIff, Function.comp_apply]
   exact forall_comm
 
-private theorem cardEqSubmoduleSystem_2 {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Matrix ρ κ 𝔽) (U : κ → M.Sub Unit) :
+private theorem card_mul_rank_iSup_columnImage_eq_rank {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Matrix ρ κ 𝔽) (U : κ → M.Sub Unit) :
     (Fintype.card n : ℝ) * FiniteMassSubmoduleSystem.rank (⨆ i, SubmoduleSystem.Sub.columnImage (fun r => v r i) (st.castSuccEqLast Unit (U i))) =
       FiniteMassSubmoduleSystem.rank (⨆ p : κ × n, SubmoduleSystem.Sub.columnImage (fun r => funcGtCardIdentity b v r p) (U p.1)) := by
   rw [FiniteMassSubmoduleSystem.submoduleSystemIdentity_2, ← st.logLeNatAbs, st.map, st.submoduleSystemIdentity_43]
@@ -171,7 +171,7 @@ private theorem actInProof_4 (A : GaussianGeometry ℚ) (st : BasisBoundedLattic
   pair _ _ _ _ a a' := by
     rw [← injectiveMapInfEq, FiniteMassSubmoduleSystem.subCardEq, FiniteMassSubmoduleSystem.subCardEq, mulLeftCancelSumConstEq]
   power := fun {_} c {_ _} _ _ v x a hx => mul_left_cancel₀ (cardNeZero_8 (n := n)) (by
-    rw [st.cardEqSubmoduleSystem_2, st.cardEqSubmoduleSystem_2]
+    rw [st.card_mul_rank_iSup_columnImage_eq_rank, st.card_mul_rank_iSup_columnImage_eq_rank]
     exact A.power c (funcGtCardIdentity b v) (fun p => x p.1) (fun p => a p.1) fun p j => hx p.1 j)
 
 end BasisBoundedLatticeHomSubActData

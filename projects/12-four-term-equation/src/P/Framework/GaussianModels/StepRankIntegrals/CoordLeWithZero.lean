@@ -130,7 +130,7 @@ private theorem integralIdentityIdentity_31 {x x' : PartitionPath N} (hx : Q x) 
       R.T.toLatticeSystem.logIndex (R.T.scale (-β) (R.U x) ⊔ R.T.scale (-β') (R.U x')) := by
   have hs := FilteredColumnSystem.starIdentityIsAdmissible hx hx' β β'
   have hs' : ((FilteredColumnSystem.starIdentity x β x' β').scaleAndShiftColumn true q t).IsAdmissible Q := ⟨hs.1, fun _ => ⟨false, fun _ => rfl⟩⟩
-  rw [R.integralIdentityEqNatAbs hx hx', ← H _ hs hs', ← R.value _ hs', SubmoduleSystem.Sub.columnImageIdentity_4, SubmoduleSystem.Sub.smulEqMatrix, ← SubmoduleSystem.Sub.columnImageEqMatrix]
+  rw [R.integralIdentityEqNatAbs hx hx', ← H _ hs hs', ← R.value _ hs', SubmoduleSystem.Sub.columnImageIdentity_4, SubmoduleSystem.Sub.smulEqMatrix, ← SubmoduleSystem.Sub.columnImage_const_eq_map_smul_one]
   simp [FilteredColumnSystem.scaleAndShiftColumn, FilteredColumnSystem.starIdentity, SubmoduleSystem.Sub.submoduleSystemEqU]
 include hQ
 private theorem memClosed {x : PartitionPath N} (hx : Q x) : R.T.LocSubmoduleCondition_2 q t (R.U x) := by

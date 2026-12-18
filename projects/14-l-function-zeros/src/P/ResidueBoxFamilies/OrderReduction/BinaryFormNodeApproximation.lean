@@ -147,9 +147,9 @@ theorem powLeLog_29 (hS : NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, 
       le_trans (le_mul_of_one_le_left (by positivity) hHahnSeriesIdentity) hAevalGtElim
     have hl := Real.log_le_log (by positivity) h2
     rw [Real.log_pow] at hl
-    have hAlgebraMapNeZero : 0 ≤ Real.log (g.β * sc.T) := Real.log_nonneg hb1
+    have argumentInProof_405 : 0 ≤ Real.log (g.β * sc.T) := Real.log_nonneg hb1
     have h3 : Real.log (g.β * sc.T) ≤ (c' : ℝ) * Real.log (g.β * sc.T) :=
-      le_mul_of_one_le_left hAlgebraMapNeZero (by exact_mod_cast (by omega : 1 ≤ c'))
+      le_mul_of_one_le_left argumentInProof_405 (by exact_mod_cast (by omega : 1 ≤ c'))
     linarith [hLogIdentity_389 α₀]
   have hWeierstrassP : ∀ u : Fin k', MemIocLeFloorTheory.intAbove Hn u ≠ 0 ∧ MemIocLeFloorTheory.intAbove Hn u ≠ 1 :=
     fun u => by

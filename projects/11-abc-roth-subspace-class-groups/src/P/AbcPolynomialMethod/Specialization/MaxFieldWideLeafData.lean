@@ -57,7 +57,7 @@ theorem bGtLtSuccSelf (s : MaxFieldWideLeafData)
     (clear : WittVectorMonotoneTheory.PrimeCharPCondition_52) (elim : WittCoordinateVanishing.MvPolynomialCertIsHomogeneousData)
     (lifts : EffectiveFormSteps.IdealMvPolynomialCondition_9)
     (a : ℕ) :
-    ChainLiftValidData (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) := by
+    HoldsAbove (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) := by
   have up : ∀ i j, i < j → MatrixTranslateIsSymmPhaseCases a (existsLogCard a i) (existsLogCard a j) := fun _ _ h => bGtPowLePowRight s.bGt h
   have leaf : ∀ {P}, IntermediateFieldSubmoduleMatrixData P → ∀ j, P (existsLogCard a (j + 1)) := fun h j => h a _ _ (up 0 _ j.succ_pos)
   have matrixEqFinitePlace : ∀ b Q, existsLogCard a 2 (b + Q) ≤ (Q + 2) ^ existsLogCard a 2 b := fun b Q => by

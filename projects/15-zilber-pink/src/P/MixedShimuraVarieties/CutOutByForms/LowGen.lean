@@ -134,16 +134,16 @@ theorem lowGen (G : OptimalSubvarieties.DomIntegralIdentityFinFaceData) (fx : su
   have a2 : ∀ {k}, Le k (d + b) (F.dim Y (isHomogeneousIdentity θ) V) := Le.subInProof_2 (((linearIndependentMemSubmodule G finsuppAntidiagIffDegree hV hd).1.trans hn).trans le_add_self)
   have a3 : ∀ {k}, Le k (d + b) d := Le.subInProof_2 le_self_add
   generalize ev : F.dim Y (isHomogeneousIdentity θ) V = v at hd a2
-  have a4Impl : Le 3 (d + b) ((d + 1) ^ (v + 1)) := (a3.add Le.ackBound).pow (a2.add Le.ackBound)
+  have a4Impl : Le 3 (d + b) ((d + 1) ^ (v + 1)) := (a3.add Le.of_le_65536).pow (a2.add Le.of_le_65536)
   obtain ⟨μ, hμ⟩ : ∃ μ, Fintype.card κ * (d + 1) ^ (v + 1) = μ := ⟨_, rfl⟩
   have ackBound_2 : Le 4 (d + b) μ := hμ ▸ a1.mul a4Impl
   obtain ⟨j, hj⟩ : ∃ j, μ + b + 1 = j := ⟨_, rfl⟩
-  have ackBound_3 : Le 6 (d + b) j := hj ▸ (ackBound_2.add (Le.subInProof_2 le_add_self)).add Le.ackBound
-  have a7 : Le 9 (d + b) (μ + j * v + 2) := Le.add (Le.add ackBound_2.mono (ackBound_3.mul a2)) Le.ackBound
+  have ackBound_3 : Le 6 (d + b) j := hj ▸ (ackBound_2.add (Le.subInProof_2 le_add_self)).add Le.of_le_65536
+  have a7 : Le 9 (d + b) (μ + j * v + 2) := Le.add (Le.add ackBound_2.mono (ackBound_3.mul a2)) Le.of_le_65536
   have ackBound_5 : Fintype.card (Fin j → κ) ≤ E 1 (d + b) := integralBoundEqMin B (by simpa using (a1.pow ackBound_3).mono (k := 99))
   choose Φ pairIdentity f1 f2 f3Impl using hNeSubmodule (j := j) (w := μ + j * v) G fx valuationLtOne p1 finsuppAntidiagIffDegree hV ev hd (B.E 1) (hμ ▸ le_rfl)
-    (integralBoundEqMin B (Le.add a7.mono (Le.mul ackBound_3.mono a1))) (integralBoundEqMin B a4Impl.mono) (integralBoundEqMin B (Le.add Le.ackBound (Le.mul (Le.add a2 Le.ackBound) a3)))
-    (integralBoundEqMin B (Le.add Le.ackBound ackBound_3.mono))
+    (integralBoundEqMin B (Le.add a7.mono (Le.mul ackBound_3.mono a1))) (integralBoundEqMin B a4Impl.mono) (integralBoundEqMin B (Le.add Le.of_le_65536 (Le.mul (Le.add a2 Le.of_le_65536) a3)))
+    (integralBoundEqMin B (Le.add Le.of_le_65536 ackBound_3.mono))
   rw [show E 2 (E 1 (d + b)) = E 3 (d + b) from SiegelOptimalBounds.addIdentity_3 2 1 _] at f1
   obtain ⟨setInProof_3, hEqInProof_40, h, ringHomEqMatrix⟩ := H (PureShimuraBounds.A 3 (d + b)) j ((integralBoundEqMin B ackBound_3.mono).trans (ackLtAckRightLe B))
   obtain ⟨finiteSet, modelInProof_6⟩ := xLePow_6 finsuppAntidiagIffDegree j
@@ -154,7 +154,7 @@ theorem lowGen (G : OptimalSubvarieties.DomIntegralIdentityFinFaceData) (fx : su
       refine (p2 _ _ _ (2 ^ E 3 (d + b)) (f1 cc).1 (fun m => by exact_mod_cast (f1 cc).2 m) _ ρ r1 fun i => r2 _).trans
         (mul_le_mul ?_ (pow_le_pow_right₀ r1 (ackLtAckRightLe B)) (by positivity) (by positivity))
       have : (E 3 (d + b) + 1) ^ (μ + j * v + 2) * 2 ^ E 3 (d + b) ≤ 2 ^ PureShimuraBounds.A 3 (d + b) := ((polynomialIdentity_2 (k := 3) B (Le.mul (Le.pow
-        (Le.add (Le.subInProof_2 le_rfl) Le.ackBound) (Le.subInProof_2 (SiegelOptimalBounds.up (integralBoundEqMin B a7.mono)))) (Le.pow Le.ackBound (Le.subInProof_2 le_rfl)))).trans
+        (Le.add (Le.subInProof_2 le_rfl) Le.of_le_65536) (Le.subInProof_2 (SiegelOptimalBounds.up (integralBoundEqMin B a7.mono)))) (Le.pow Le.of_le_65536 (Le.subInProof_2 le_rfl)))).trans
         (ackLtAckRightLe B)).trans Nat.lt_two_pow_self.le
       rw [Fintype.card_fin]
       exact_mod_cast this
@@ -177,7 +177,7 @@ theorem lowGen (G : OptimalSubvarieties.DomIntegralIdentityFinFaceData) (fx : su
         have := (u m).2 _ ⟨cc, rfl⟩
         rw [aeval_rename] at this
         exact this)⟩
-  exact ⟨Q, ⟨⟨k, q0.trans ((polynomialIdentity_2 (k := 1) B' (Le.mul (Le.subInProof_2 a0) (Le.pow (Le.add (Le.subInProof_2 le_rfl) Le.ackBound) (Le.mul (Le.pow Le.ackBound
-    (Le.mul (Le.add (Le.subInProof_2 valuationBoundContainsSpecialLe) Le.ackBound) (Le.add (Le.subInProof_2 valuationBoundContainsSpecialLe) Le.ackBound))) (Le.pow (Le.add (Le.subInProof_2 valuationBoundContainsSpecialLe) Le.ackBound) Le.ackBound))))).trans
+  exact ⟨Q, ⟨⟨k, q0.trans ((polynomialIdentity_2 (k := 1) B' (Le.mul (Le.subInProof_2 a0) (Le.pow (Le.add (Le.subInProof_2 le_rfl) Le.of_le_65536) (Le.mul (Le.pow Le.of_le_65536
+    (Le.mul (Le.add (Le.subInProof_2 valuationBoundContainsSpecialLe) Le.of_le_65536) (Le.add (Le.subInProof_2 valuationBoundContainsSpecialLe) Le.of_le_65536))) (Le.pow (Le.add (Le.subInProof_2 valuationBoundContainsSpecialLe) Le.of_le_65536) Le.of_le_65536))))).trans
     (ackLtAckRightLe (k := 1 + 1) B' (by norm_num))), q1Impl⟩, fun _ => trivial⟩, q2Impl⟩
 end MixedShimuraBounds.MvPolynomialSubgroupCondition_13

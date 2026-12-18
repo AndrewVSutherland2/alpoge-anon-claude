@@ -63,7 +63,7 @@ def MvPolynomialBoundedDegreeCondition_14 : Prop := ∀ (g r : ℕ) (Z σ ν F :
           (I q.1 q.2).elim (fun s => .inl (.inr (q.1, s))) fun n => .inr (.inr (q.1, n))) =
             (∏ j : U, (z j)⁻¹) * ∏ i, matrixDet_3 (x i) (v i) (I i)
 
-def CorollariesCondition_400 : Prop := ValuationConditionJumpCondition → CharZeroMvPolynomialCondition_46 → ExceptionalCardCondition → MvPolynomialBoundedDegreeCondition_14 → ∀ G G' : ℕ → ℕ, ClosedConditionDimCondition 1 G G' →
+def CorollariesCondition_400 : Prop := GrowthIterationLaws → CharZeroMvPolynomialCondition_46 → ExceptionalCardCondition → MvPolynomialBoundedDegreeCondition_14 → ∀ G G' : ℕ → ℕ, JumpLift 1 G G' →
   ((MvPolynomialCardCondition_4 G fun g d => G (g + d)) → CorollariesCondition_4 G') ∧ (MvPolynomialCardCondition_7 G G → CorollariesCondition_5 G')
 
 end Corollaries.ModelValuationSubringFieldAdjoinData

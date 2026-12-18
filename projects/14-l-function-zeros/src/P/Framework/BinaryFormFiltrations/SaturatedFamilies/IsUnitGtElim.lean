@@ -67,7 +67,7 @@ theorem isHomogeneousEqAdd {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {n 
 
 theorem comapEqSub_4 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (q m : ℕ) :
     comap (matrixInProof_66 g q (m + q)) (⊥ : M.Sub _) = (⊤ : M.Sub _).map (polyMulMatrix (rowPolynomial g 0 ^ q) m (m + q)) := by
-  refine comapEqTop_2 ?_ fun x hx => ?_
+  refine comap_bot_eq_map_top_of_exact ?_ fun x hx => ?_
   · ext i j
     exact congrFun (ValInjValAddNatTheory.matrixEqZero_62 hg q (ValInjValAddNatTheory.degreeLtE_3 j)) i
   · obtain ⟨f, hf, rfl⟩ := ValInjValAddNatTheory.degreeEqProdGt x

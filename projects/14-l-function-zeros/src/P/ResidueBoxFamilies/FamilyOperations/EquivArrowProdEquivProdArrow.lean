@@ -69,22 +69,22 @@ theorem fixSubmoduleMatrixEq (y : FamImpl w Γ) (X : MixedSampleSpace → Γ) (h
   have hfy := y.fix X hX
   have hFMemIntermediateField : IsFixedByStabilizer X (entropyFiltration w.A.toGaussianGeometry X) := submoduleMatrix_3 hX.1
   have hu : IsFixedByStabilizer X (y.Y X ⊞₂ entropyFiltration w.A.toGaussianGeometry X) := (submoduleMatrixIsClosed X).1.box _ hfy _ hFMemIntermediateField
-  rw [iocIdentity hB hu 1, ← FamElimInrDepNilData.Is.top (W := w.A.toGaussianGeometry) hB]
-  have hopImpl : B.top w.A.toGaussianGeometry ⊞₂ B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry = 0 := FamElimInrDepNilData.topInProof B
-  have hp : IdealIndRenameBindData (B.top w.A.toGaussianGeometry) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (y.Y X) :=
+  rw [iocIdentity hB hu 1, ← RenamedBlock.Is.top (W := w.A.toGaussianGeometry) hB]
+  have hopImpl : B.top w.A.toGaussianGeometry ⊞₂ B.smulNegCoordinateFiltration w.A.toGaussianGeometry = 0 := RenamedBlock.topInProof B
+  have hp : ConePairingsCancelAt (B.top w.A.toGaussianGeometry) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (y.Y X) :=
     LevelLift.topInProof_4 (LevelLift.subringInProof_29 hB hfy)
-  have h1 := (IdealIndRenameBindData.addIdentity_25 hopImpl hp 0 1).2
+  have h1 := (ConePairingsCancelAt.addIdentity_25 hopImpl hp 0 1).2
   rw [zero_add, one_smul, one_smul, RadialMetricAction.valueEqZero_3, RadialMetricAction.boxEqTop] at h1
   rw [one_smul, h1]
   exact DependsOnIndATheory.projEqU (submoduleMatrixIsClosed X).1 (submoduleMatrixIsClosed X).2 hfy (fun v _ => le_rfl) (matrixEqPow _).ge
 
 theorem distIdentity_93 {X : MixedSampleSpace → Γ} {W : MixedSampleSpace → Δ} (hX : Loc X) (hW : Loc W) (indepInProof_38 : Indep X W)
     {u u' p : w.A.M.F} (hu : IsFixedByStabilizer X u) (hu' : IsFixedByStabilizer X u') (hp : IsFixedByStabilizer W p) (hu0 : u.firstMoment = 0)
-    (hValueEqZero_27 : u'.firstMoment = 0) (hp0 : p.firstMoment = 0) :
+    (argumentInProof_426 : u'.firstMoment = 0) (hp0 : p.firstMoment = 0) :
     dist (u ⊞₂ p) (u' ⊞₂ p) = dist u u' := by
   have hN := matrixCondition_4 w.A.prod hu0
-  have hN' := matrixCondition_4 w.A.prod hValueEqZero_27
-  have hNLeM : IsPolarToInvariants (u ⊞₂ u') := matrixCondition_4 w.A.prod (by rw [L2Filtration.addIdentity, hu0, hValueEqZero_27, add_zero])
+  have hN' := matrixCondition_4 w.A.prod argumentInProof_426
+  have hNLeM : IsPolarToInvariants (u ⊞₂ u') := matrixCondition_4 w.A.prod (by rw [L2Filtration.addIdentity, hu0, argumentInProof_426, add_zero])
   obtain ⟨hd, -, -⟩ := distIdentity_2 indepInProof_38 hN hN' hNLeM hu hu' hp hp
   rw [dist_self] at hd
   have h2 : dist (u ⊞₂ p) (u' ⊞₂ p) ^ 2 = dist u u' ^ 2 := by rw [hd]; ring

@@ -45,11 +45,11 @@ theorem PivotHeightOneSpectrumInfiniteData.sizeLeMul (overInProof_24 : IdealMvPo
   rw [finrankIdentity_18 hU (r := (((h o).U * (h o).q : ℕ) : ℚ)⁻¹) (by positivity)
     (fun w => ((hD o).2.pivotIdentity (hQuotIdentity w.maximalIdeal)).2)
     (fun v => (hc' (hD o).2 (hmemI v)).2)] at hlt
-  have differentiableOnEqExp : Real.log (((((h o).U * (h o).q : ℕ) : ℚ)⁻¹ : ℚ) : ℝ) + Real.log (h o).U = -Real.log (h o).q := by
+  have argumentInProof_397 : Real.log (((((h o).U * (h o).q : ℕ) : ℚ)⁻¹ : ℚ) : ℝ) + Real.log (h o).U = -Real.log (h o).q := by
     push_cast
     rw [Real.log_inv, Real.log_mul (by positivity) (by positivity)]
     ring
-  rw [differentiableOnEqExp] at hlt
+  rw [argumentInProof_397] at hlt
   have hd : (1 : ℝ) ≤ finrank ℚ (V.X o).F := by exact_mod_cast Module.finrank_pos
   have hq' := (h o).hMulLeLog_2
   have hlq : 0 ≤ Real.log (h o).q := le_trans (by positivity) hq'

@@ -153,7 +153,7 @@ theorem notNonemptyIffEqEmptySumEmpty : NeZeroLogCondition_2 := by
     rwa [← inv_pow] at h1
   have num := fun P (hP : P ∈ ω.S) =>
     PowLeNamesEtaSideData.logBound_156 hS ht hk hY (hPowEqMono P hP).1 (hPowEqMono P hP).2 hq' hLogIdentity_15
-  obtain ⟨⟨hnS, -, ht1Impl, hk3, -, -, differentiableOnEqExp⟩, ⟨expInProof_149, -, hRangeBoundLeY, -, -, -⟩, ⟨hOneIdentity_12, hN2, hkH, hSYImpl⟩, -, -, -⟩ := num P₀ hP₀
+  obtain ⟨⟨hnS, -, ht1Impl, hk3, -, -, argumentInProof_397⟩, ⟨expInProof_149, -, hRangeBoundLeY, -, -, -⟩, ⟨hOneIdentity_12, hN2, hkH, hSYImpl⟩, -, -, -⟩ := num P₀ hP₀
   have hζ1 : (S ^ 300)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ hS1)
   refine ⟨?_, locIdentity_29 hOneIdentity_12 hN2 hS1 hSYImpl consValFinOne hζ1 hq⟩
   intro om hom hle hstepImpl _

@@ -226,14 +226,14 @@ theorem Lift.eNNRealLeMetric (hq : O.Lift ϱ γ q) {L} (hL : IsUniformLocal L) :
   have o := O.huMatrixEq_2 h hG subsetAdjoinInlMem addMembership
   rw [spanRangeEqZero] at o
   rw [Eqv.lowIdentity eqvSubmodule hq.isCenteredEquivariant.eqv (submoduleZModSubmoduleSubfield 0) hL, ← top, ← O.matrixIdentity_227 h hG addMembership (hq.zModIff h hG), hq.embed_eq,
-    RadialMetricAction.IdealIndRenameBindData.matrixIdentity_15 ((boxMidIdentityEq _ _).trans (o.symm.trans O.T.embed.valueEqZero_66))
-        (RadialMetricAction.IdealIndRenameBindData.smul ?_ ϱ) ?_, matrixIdentity_2,
+    RadialMetricAction.ConePairingsCancelAt.matrixIdentity_15 ((boxMidIdentityEq _ _).trans (o.symm.trans O.T.embed.valueEqZero_66))
+        (RadialMetricAction.ConePairingsCancelAt.smul ?_ ϱ) ?_, matrixIdentity_2,
     O.matrixIdentity_227 h hG addMembership mG, finsuppAntidiagIffDegree.1, if_pos rfl, top, (hG.matrixGtIndicatorBase h j.le_succ).2.2.2.2.1 _ (submoduleZModSubmoduleSubfield 0),
         O.castGtNeSec h hG]
-  · rw [RadialMetricAction.IdealIndRenameBindData, O.matrixIdentity_227 h hG mG addMembership, O.matrixIdentity_227 h hG mG subsetAdjoinInlMem, add_comm]
+  · rw [RadialMetricAction.ConePairingsCancelAt, O.matrixIdentity_227 h hG mG addMembership, O.matrixIdentity_227 h hG mG subsetAdjoinInlMem, add_comm]
     exact topInProof_9 (((hG.matrixGtIndicatorBase h j.le_succ).1.eqv.aevalEqU (submoduleZModSubmoduleSubfield 0)).on (le_of_eq
         (submoduleZModFinrankIdentity_2 1 0).symm))
-  · rw [RadialMetricAction.IdealIndRenameBindData, matrixIdentity, matrixIdentity _ (O.embed _), finsuppAntidiagIffDegree.1, finsuppAntidiagIffDegree.2, add_neg_cancel]
+  · rw [RadialMetricAction.ConePairingsCancelAt, matrixIdentity, matrixIdentity _ (O.embed _), finsuppAntidiagIffDegree.1, finsuppAntidiagIffDegree.2, add_neg_cancel]
 end LiftingModel
 
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry

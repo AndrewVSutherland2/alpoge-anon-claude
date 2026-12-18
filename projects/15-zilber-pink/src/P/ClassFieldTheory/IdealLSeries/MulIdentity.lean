@@ -16,8 +16,8 @@ theorem mulIdentity_798 (hhk : NumberFieldDifferentiableCondition) (hordImpl : N
     ∃ F : ℂ → ℂ, Differentiable ℂ F ∧
       (∃ C : ℝ, ∀ s : ℂ, ‖F s‖ ≤ C * Real.exp (C * ‖s‖ ^ (3 / 2 : ℝ))) ∧
       ∀ s : ℂ, 1 < s.re → F s = c.gammaNrRealPlaces s * c.lSeriesCoeff s := by
-  obtain ⟨⟨ξ, differentiableInProof_28, hMulIdentity_24, hValueNeZero_17⟩, -⟩ := hhk K c
-  obtain ⟨h1, h0⟩ := hValueNeZero_17 hc
+  obtain ⟨⟨ξ, differentiableInProof_28, hMulIdentity_24, argumentInProof_430⟩, -⟩ := hhk K c
+  obtain ⟨h1, h0⟩ := argumentInProof_430 hc
   obtain ⟨C₀, hC₀⟩ := hordImpl K c ξ differentiableInProof_28 hMulIdentity_24
   set g : ℂ → ℂ := dslope ξ 0 with hg
   have hgd : Differentiable ℂ g := by

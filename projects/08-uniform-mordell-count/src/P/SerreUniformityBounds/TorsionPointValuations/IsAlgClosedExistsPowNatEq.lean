@@ -236,7 +236,7 @@ private theorem cardEqPow_27 (hTB : FInProof_2) {L : Type} [Field L]
         (by rw [degree_quadratic one_ne_zero]; simp)
       simp only [IsRoot, eval_add, eval_mul, eval_pow, eval_X, eval_C, one_mul] at hω
       have hr0 : r ≠ 0 := by rintro rfl; norm_num at hr
-      have hValueNeZero_18 : ω ≠ 0 := by rintro rfl; norm_num at hω
+      have argumentInProof_431 : ω ≠ 0 := by rintro rfl; norm_num at hω
       have hPowEqLinearCombination_3 : ω ^ 3 = 1 := by linear_combination (ω - 1) * hω
       have hOneDistinct_2 : ω ≠ 1 := by rintro rfl; norm_num at hω
       have hPowEqMul_2 : ω ^ 2 ≠ 1 := by
@@ -253,9 +253,9 @@ private theorem cardEqPow_27 (hTB : FInProof_2) {L : Type} [Field L]
       · simp only [List.mem_cons, List.not_mem_nil, or_false, h4, h6Impl, zero_mul, add_zero]
         rintro x (h | h | h) <;> rw [h]
         · exact ⟨by linear_combination hr, by simp [hr0]⟩
-        · exact ⟨by linear_combination ω ^ 3 * hr + 54 * hPowEqLinearCombination_3, by simp [hr0, hValueNeZero_18]⟩
+        · exact ⟨by linear_combination ω ^ 3 * hr + 54 * hPowEqLinearCombination_3, by simp [hr0, argumentInProof_431]⟩
         · exact ⟨by linear_combination ω ^ 6 * hr + 54 * (ω ^ 3 + 1) * hPowEqLinearCombination_3,
-            by simp [hr0, hValueNeZero_18]⟩
+            by simp [hr0, argumentInProof_431]⟩
       · intro h
         exact hOneDistinct_2 (mul_right_cancel₀ hr0 (by rw [one_mul]; exact h)).symm
       · intro h

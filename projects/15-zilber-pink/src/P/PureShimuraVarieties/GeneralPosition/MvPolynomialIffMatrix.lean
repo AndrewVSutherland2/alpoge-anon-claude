@@ -43,7 +43,7 @@ theorem polynomialIdentity_2 (addBound_3 : F.LieSubmoduleCondition) (dimInProof_
   obtain ⟨matrixAddBoundGt, evalIdentity, -⟩ := (dimInProof_2 D b y).2 tb
   replace matrixAddBoundGt := matrixAddBoundGt x w
   have c : U ≤ D.cenImpl b := ((dimInProof_2 D U x).2 nInProof_4).2.1.ge.trans (cenBound addBound_3 matrixAddBoundGt.1 p hUBound)
-  have o : ∀ a ∈ b, ∀ z ∈ U, a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ z = 0 := fun a ha z hz => by
+  have o : ∀ a ∈ b, ∀ z ∈ U, a ⬝ᵥ killingMatrix D.L ℚ *ᵥ z = 0 := fun a ha z hz => by
     have := ((oneLtLog D).2 x w.1).2.2 b evalIdentity _ (submoduleMembership ha) _ (submoduleMembership (c hz))
     rw [lamNeZero_2, TorCondition.mulVecDotProductEq_3] at this
     exact_mod_cast this

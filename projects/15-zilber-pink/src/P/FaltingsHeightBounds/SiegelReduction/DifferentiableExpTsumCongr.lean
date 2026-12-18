@@ -204,7 +204,7 @@ private lemma differentiableExp_4 {a : ℕ} (ha : 0 < a) {τ : Matrix (Fin g) (F
       _ ≤ ‖z₀‖ + ‖x - z₀‖ := norm_le_norm_add_norm_sub' x z₀
       _ ≤ R := by rw [hSubmoduleConditionEqMaxSubmodule]; linarith
   have hz₀ : z₀ ∈ Metric.ball z₀ 1 := Metric.mem_ball_self one_pos
-  have rEqZero : Summable fun n => cexpInProof_15 a τ (arithmeticAbelianHeights_262 a u n) z₀ := by
+  have argumentInProof_438 : Summable fun n => cexpInProof_15 a τ (arithmeticAbelianHeights_262 a u n) z₀ := by
     have hC : 2 * π * a * R ≤ 2 * π * a * R + 1 := by linarith
     have hnorm : Summable fun n => ‖cexpInProof_15 a τ (arithmeticAbelianHeights_262 a u n) z₀‖ :=
       hprodImpl.of_nonneg_of_le (fun n => norm_nonneg _)
@@ -213,7 +213,7 @@ private lemma differentiableExp_4 {a : ℕ} (ha : 0 < a) {τ : Matrix (Fin g) (F
   exact (hasFDerivAt_tsum_of_isPreconnected (hprodImpl.mul_left (2 * π * a)) Metric.isOpen_ball
     (convex_ball z₀ 1).isPreconnected
     (fun n x _ => hasFDerivAtGt_3 a τ _ x)
-    (fun n x hx => cexpLeExp_6 a τ hq _ x (hball x hx)) hz₀ rEqZero
+    (fun n x hx => cexpLeExp_6 a τ hq _ x (hball x hx)) hz₀ argumentInProof_438
     hz₀).differentiableAt
 
 private lemma cexpIdentity_41 {a : ℕ} (ha : 0 < a) (τ : Matrix (Fin g) (Fin g) ℂ)

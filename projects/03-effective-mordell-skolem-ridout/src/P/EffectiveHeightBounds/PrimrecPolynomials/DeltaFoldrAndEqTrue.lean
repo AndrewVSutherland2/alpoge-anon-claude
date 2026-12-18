@@ -111,9 +111,9 @@ private lemma coreInProof_86 {n : ℕ} {s : OthersDegreeLeadingOthersData} {ρ c
     (h : s.check n ρ coreInProof_3 = true) : s.CoreMvPolynomialOthersOthersData n ρ coreInProof_3 := by
   simp only [check, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq, List.all_eq_true] at h
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6Impl⟩, h7⟩, h8Impl⟩, h9Impl⟩, h10Impl⟩, h11Impl⟩, h12⟩,
-    h13⟩, depCondition_6⟩, depInProof_131⟩, expInProof_148⟩, depInProof_132⟩, memComplSingletonIff_4⟩, memComplSingletonIff_6⟩, memComplSingletonIff⟩ := h
+    h13⟩, depCondition_6⟩, depInProof_131⟩, expInProof_148⟩, depInProof_132⟩, memComplSingletonIff_4⟩, memComplSingletonIff_6⟩, argumentInProof_436⟩ := h
   exact ⟨h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, h10Impl, h11Impl, h12, h13, depCondition_6, depInProof_131, expInProof_148, depInProof_132, memComplSingletonIff_4, memComplSingletonIff_6,
-    fun x hx => ⟨(memComplSingletonIff x hx).1.1, (memComplSingletonIff x hx).1.2, (memComplSingletonIff x hx).2⟩⟩
+    fun x hx => ⟨(argumentInProof_436 x hx).1.1, (argumentInProof_436 x hx).1.2, (argumentInProof_436 x hx).2⟩⟩
 
 variable (n : ℕ) (s : OthersDegreeLeadingOthersData)
 

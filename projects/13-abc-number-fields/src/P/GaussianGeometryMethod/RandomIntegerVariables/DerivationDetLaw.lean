@@ -27,7 +27,7 @@ theorem measureLeExp_8 {σ τ : Type} [Fintype σ] [Fintype τ] (IsIntegralSubgr
     (locInProof_68 : Loc IsIntegralSubgroupCondition) (naturalInProof_2 : Loc PosDefCondition) (locFinrankCondition : Loc FinrankCondition) (hN : ∀ β, 0 ≤ N β)
     (hind : productUniformMeasure.map (fun ω => (FinrankCondition ω, (IsIntegralSubgroupCondition ω, PosDefCondition ω))) =
       (Measure.pi fun β => measureInProof_4 (w β)).prod (productUniformMeasure.map fun ω => (IsIntegralSubgroupCondition ω, PosDefCondition ω))) :
-    fderivEqAdd (productUniformMeasure.map fun ω => (FinrankCondition ω + PosDefCondition ω, (IsIntegralSubgroupCondition ω, PosDefCondition ω)))
+    tvDist (productUniformMeasure.map fun ω => (FinrankCondition ω + PosDefCondition ω, (IsIntegralSubgroupCondition ω, PosDefCondition ω)))
              ((Measure.pi fun β => measureInProof_4 (w β)).prod (productUniformMeasure.map fun ω => (IsIntegralSubgroupCondition ω, PosDefCondition ω))) ≤
       (∑ β, 2 * N β / Real.exp (w β)) + productUniformMeasure.real {ω | ∃ β, N β < |(PosDefCondition ω β : ℝ)|} := by
   have submoduleSubfield_3 : Loc fun ω => (IsIntegralSubgroupCondition ω, PosDefCondition ω) := locInProof_68.evalEqZero naturalInProof_2
@@ -61,9 +61,9 @@ theorem elimLeExp_2 {σ τ : Type} [Fintype σ] [Fintype τ] (IsIntegralSubgroup
     (w N : τ → ℝ) (π π' : ℝ) (locInProof_68 : Loc IsIntegralSubgroupCondition) (naturalInProof_2 : Loc PosDefCondition) (locFinrankCondition : Loc FinrankCondition) (hN : ∀ β, 0 ≤ N β)
     (hind : productUniformMeasure.map (fun ω => (FinrankCondition ω, (IsIntegralSubgroupCondition ω, PosDefCondition ω))) =
       (Measure.pi fun β => measureInProof_4 (w β)).prod (productUniformMeasure.map fun ω => (IsIntegralSubgroupCondition ω, PosDefCondition ω)))
-    (hc : fderivEqAdd (productUniformMeasure.map IsIntegralSubgroupCondition) (Measure.pi fun α => measureInProof_4 (z α)) ≤ π)
+    (hc : tvDist (productUniformMeasure.map IsIntegralSubgroupCondition) (Measure.pi fun α => measureInProof_4 (z α)) ≤ π)
     (hUnivGtGood : productUniformMeasure.real {ω | ∃ β, N β < |(PosDefCondition ω β : ℝ)|} ≤ π') :
-    fderivEqAdd (productUniformMeasure.map fun ω i => Sum.elim (IsIntegralSubgroupCondition ω) (FinrankCondition ω + PosDefCondition ω) i)
+    tvDist (productUniformMeasure.map fun ω i => Sum.elim (IsIntegralSubgroupCondition ω) (FinrankCondition ω + PosDefCondition ω) i)
              (Measure.pi fun i => measureInProof_4 (Sum.elim z w i)) ≤
       π + π' + ∑ β, 2 * N β / Real.exp (w β) := by
   have submoduleSubfield_3 : Loc fun ω => (IsIntegralSubgroupCondition ω, PosDefCondition ω) := locInProof_68.evalEqZero naturalInProof_2

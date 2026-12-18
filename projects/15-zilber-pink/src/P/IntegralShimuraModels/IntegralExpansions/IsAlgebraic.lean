@@ -84,7 +84,7 @@ theorem mvPowerSeriesEqAeval_2 {O k : Type} [CommRing O] [CommRing k] (ρ : O �
   | add a b u v => simp only [map_add, u, v]
   | mul_X a o u => cases o <;> simp [u]
 theorem rangeMembership_2 [hp : Fact p.Prime] {O k : Type} [CommRing O] [IsDomain O] [CharZero O] [Field k] [CharP k p] (ρ : O →+* k) {π : O}
-    (hAlgebraMapNeZero_2 : π ≠ 0) (hk : ∀ a, ρ a = 0 ↔ π ∣ a) (S : Subring (MvPowerSeries σ O × MvPowerSeries σ O)) (x : ∀ i, (.X i, .X i) ∈ S)
+    (argumentInProof_406 : π ≠ 0) (hk : ∀ a, ρ a = 0 ↔ π ∣ a) (S : Subring (MvPowerSeries σ O × MvPowerSeries σ O)) (x : ∀ i, (.X i, .X i) ∈ S)
     (natDegreeBound : ∀ a b, (.C π * a, .C π * b) ∈ S → (a, b) ∈ S) (valuationLtOne_6 : ∀ s ∈ S, MvPowerSeries.map ρ s.2 = MvPowerSeries.map ρ s.1)
     (al : ∀ s ∈ S, ∃ f : MvPolynomial (Option σ) ℤ, f ≠ 0 ∧ aeval (·.elim s.1 .X) f = 0) (N : ℕ) :
     ∀ s ∈ S, .C π ^ N ∣ s.2 - s.1 := by
@@ -118,7 +118,7 @@ theorem rangeMembership_2 [hp : Fact p.Prime] {O k : Type} [CommRing O] [IsDomai
     obtain ⟨η', e3Impl⟩ := ih _ (natDegreeBound c c' (by rw [← e1, ← e2]; exact m))
     obtain ⟨t, e4⟩ := aevalIdentity_6 β (β' - β) .X F
     rw [add_sub_cancel] at e4
-    have e5 := congrArg (MvPowerSeries.map ρ) (mul_left_cancel₀ (pow_ne_zero N ((map_ne_zero_iff _ MvPowerSeries.C_injective).2 hAlgebraMapNeZero_2))
+    have e5 := congrArg (MvPowerSeries.map ρ) (mul_left_cancel₀ (pow_ne_zero N ((map_ne_zero_iff _ MvPowerSeries.C_injective).2 argumentInProof_406))
       (show .C π ^ N * (η * (aeval (·.elim β .X) (pderiv none F) + (β' - β) * t)) = .C π ^ N * (.C π * η') by
         simp only at e e2 e3Impl
         linear_combination -(aeval (·.elim β .X) (pderiv none F) + (β' - β) * t) * e - e4 + e2 - e1 + .C π * e3Impl))

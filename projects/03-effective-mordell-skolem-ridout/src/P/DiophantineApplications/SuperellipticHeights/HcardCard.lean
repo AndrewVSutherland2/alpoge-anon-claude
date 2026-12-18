@@ -147,7 +147,7 @@ theorem hcardCard_9 : NumberFieldMatrixCondition_22 := by
       rw [h]
       exact hb i'
     · exact hCLeH_2 i l
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by
     have := Real.log_two_lt_d9
     linarith
   have hnatImpl : ((2 * (n + 1).factorial : ℕ) : ℝ) ≤ ((p + q + 2 : ℕ) : ℝ) ^ (p + q + 2) := by

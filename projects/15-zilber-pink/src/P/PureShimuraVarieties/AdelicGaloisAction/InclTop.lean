@@ -30,7 +30,7 @@ theorem integralBoundEqV (a2 : SiegelModularVarieties.F.SubfieldCountableConditi
       ih _ (Finset.erase_ssubset a) w b fun i t => (eq_or_ne i k).elim (· ▸ d) fun q => c i fun u => t (Finset.mem_erase.2 ⟨q, u⟩)
     obtain rfl | v0 := eq_or_ne v 0
     · exact zero_mem _
-    obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl, submoduleExpSym⟩ : ∃ w, w ≠ 0 ∧ w ∈ V ∧ (∀ i ∉ s, w i = 0) ∧ w ∈ integralBound (aevalIff_2 V) := by
+    obtain ⟨w, argumentInProof_399, w1Impl, w2Impl, submoduleExpSym⟩ : ∃ w, w ≠ 0 ∧ w ∈ V ∧ (∀ i ∉ s, w i = 0) ∧ w ∈ integralBound (aevalIff_2 V) := by
       by_contra! c
       obtain ⟨k, a : v k ≠ 0⟩ := Function.ne_iff.1 v0
       have u1 := V.smul_mem (v k)⁻¹ m
@@ -43,7 +43,7 @@ theorem integralBoundEqV (a2 : SiegelModularVarieties.F.SubfieldCountableConditi
           (show σ (u k) - u k = 0 by simp [wittVector])))) i
       obtain rfl : LT.A.idealEqFinrank q = u := funext hq
       exact c _ (fun d => by simp [d] at wittVector) u1 primrecGtUnpair (integralBoundIff.2 u1)
-    obtain ⟨k, a : w k ≠ 0⟩ := Function.ne_iff.1 finsuppStrictBound
+    obtain ⟨k, a : w k ≠ 0⟩ := Function.ne_iff.1 argumentInProof_399
     simpa using add_mem (e k (by_contra fun t => a (w2Impl k t)) _ (sub_mem m (V.smul_mem (v k / w k) w1Impl))
       (fun i t => by simp [z i t, w2Impl i t]) (by simp [a])) (Submodule.smul_mem _ (v k / w k) submoduleExpSym)
 theorem finrankIdentity_49 : finrank ℂ (integralBound U) = finrank ℚ U := by
@@ -157,7 +157,7 @@ structure MemLineSpanInclData (p : FlipCondition n ℂ) : Prop where
   id : ∀ x ∈ W P, p *ᵥ x = x
   line : ∀ v x y, v ≠ 0 → MemRootSpace P v x → x ≠ 0 → MemRootSpace P v y → ∃ c : ℂ, c • x = y
   span : W P ≤ Submodule.span ℂ (Set.range (differentiableAtGtIntegral P) ∪ {x | x ≠ 0 ∧ ∃ v, v ≠ 0 ∧ SubmonoidMatrixSubmoduleIdealData A v ∧ MemRootSpace P v x})
-variable (hJImpl : J ∈ pts L)
+variable (hJImpl : J ∈ periodPoints L)
 include hJImpl
 theorem cardEqNatDegree (id : ∀ x, ∀ y ∈ W P, B L x y ∈ W P) : ∃ p, MemLineSpanInclData P p := by
   letI := mulMemToSubmodule L ℂ

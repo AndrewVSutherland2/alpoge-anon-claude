@@ -40,7 +40,7 @@ theorem divisorsImageIdentity_8 : rangeIoi_3 sc.n D.divisorsImage.b = D.divisors
   simp only [gMemIdeal, rangeIoiDivisorsImage, divisorsImageInr, Finset.univ_unique, Finset.sum_singleton, PUnit.default_eq_unit]
   ring
 
-theorem topLeMul_2 (B : FamElimInrDepNilData) (hB : B.Is fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o, D.Y o)) :
+theorem topLeMul_2 (B : RenamedBlock) (hB : B.Is fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o, D.Y o)) :
     radius (B.top w.W) ^ 2 ≤ 3 * sc.T := by
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hTop : B.top w.W = entropyFiltration w.W (fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o, D.Y o)) := by
@@ -66,9 +66,9 @@ theorem topLeMul_2 (B : FamElimInrDepNilData) (hB : B.Is fun o => (D.divisorsIma
       exact D.divisorsImage.hCardLeExp
     linarith
 
-theorem powLeMatrix_4 (B : FamElimInrDepNilData) (hB : B.Is fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o, D.Y o)) :
+theorem powLeMatrix_4 (B : RenamedBlock) (hB : B.Is fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o, D.Y o)) :
     -(D.gMemIdeal + D.divisorsImageInr) - D.o / (g.β * sc.T ^ 2) ≤
-      conePairing D.submonoidEndRes (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (w.resInProof p (B.existsCharZeroIsAlgClosed w.W))) := by
+      conePairing D.submonoidEndRes (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (w.resInProof p (B.smulNegCoordinateFiltration w.W))) := by
   have hβ := g.hValuePos
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hA : g.β ≤ D.divisorsImage.matrixInProof_19 := D.divisorsImage.hMatrixBound_3
@@ -79,7 +79,7 @@ theorem powLeMatrix_4 (B : FamElimInrDepNilData) (hB : B.Is fun o => (D.divisors
   have hPowEqTEq : 0 < sc.T ^ 60 := by positivity
   have hk0Impl : 0 < (D.cur.k : ℝ) := lt_of_lt_of_le hPowEqTEq hk
   have hneg := D.cur.neg B (D.topLeMul_2 B hB)
-  have hip := (w.res p).matrixBound_95 D.cur.D D.cur.k D.divisorsImage.matrixInProof_19.toNNReal (B.existsCharZeroIsAlgClosed w.W)
+  have hip := (w.res p).matrixBound_95 D.cur.D D.cur.k D.divisorsImage.matrixInProof_19.toNNReal (B.smulNegCoordinateFiltration w.W)
   rw [Real.coe_toNNReal _ hA0Impl.le] at hip
   refine le_trans ?_ hip
   rw [le_div_iff₀ (mul_pos hk0Impl hA0Impl)]

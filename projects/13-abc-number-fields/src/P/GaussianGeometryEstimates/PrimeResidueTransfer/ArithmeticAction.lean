@@ -32,7 +32,7 @@ abbrev natDegreeNeEval_2 (q : Nat.Primes) : GeometryPlace (A.M.Sub Unit) := A.B.
 abbrev X (q : Nat.Primes) := A.B.X q
 abbrev SubGenBotBotMemCases (S : A.M.Sub Unit) : Prop := A.B.toGaussianGeometry.IsStepGenerated S
 def RangeStepCondition (y : A.M.F) : Prop := (Set.range y.step).Finite ∧ ∀ a, A.SubGenBotBotMemCases (y.step a)
-abbrev cardPos_2 (g : subgroupEquiv) (T : A.M.Sub Unit) : A.M.Sub Unit := (A.act.hom g).app Unit T
+abbrev cardPos_2 (g : mixedRenamingGroup) (T : A.M.Sub Unit) : A.M.Sub Unit := (A.act.hom g).app Unit T
 def asIdealEqP (S : A.M.Sub Unit) : ℝ := A.dg.deg S
 def D (y : A.M.F) : ℝ := -∫ a, A.asIdealEqP (y.step a)
 def polynomialInProof_2 (q : Nat.Primes) (n : A.X q) (T : A.M.Sub Unit) : ℝ := A.asIdealEqP T + Real.log q * A.B.grpOverPrimes q T n
@@ -43,7 +43,7 @@ theorem one_le_dim : 1 ≤ A.dim := Nat.one_le_cast.2 Module.finrank_pos
 theorem finrankBoundPolynomialIdentity (P : A.PrImpl) (S : A.M.Sub Unit) : FiniteMassSubmoduleSystem.rank (M := (A.finrankBound P).M) (A.polynomialIdentity P S) = FiniteMassSubmoduleSystem.rank S :=
   A.B.finrankBoundPolynomialIdentity P S
 theorem redEqTop_2 (P : A.PrImpl) : A.polynomialIdentity P ⊤ = ⊤ := A.B.redEqTop_2 P
-theorem polynomialIdentityEqFinrankBound (P : A.PrImpl) (g : subgroupEquiv) (S : A.M.Sub Unit) : A.polynomialIdentity P (A.cardPos_2 g S) =
+theorem polynomialIdentityEqFinrankBound (P : A.PrImpl) (g : mixedRenamingGroup) (S : A.M.Sub Unit) : A.polynomialIdentity P (A.cardPos_2 g S) =
     ((A.finrankBound P).act.hom g).app Unit (A.polynomialIdentity P S) :=
   A.B.polynomialIdentityEqFinrankBound P g Unit S
 theorem degEqZero_2 : A.asIdealEqP ⊤ = 0 := by
@@ -52,12 +52,12 @@ theorem degEqZero : A.asIdealEqP ⊥ = 0 := by
   rw [asIdealEqP, ← L2Filtration.botIdentity_2 (L' := A.M.Sub Unit) A.B.ext A.B.hEqInProof_11,
       A.dg.hDegIdentity _ ArithmeticGaussianGeometry.subInProof_21, A.d₀.degEqZero]
 theorem submonoidEndNonpos {S : A.M.Sub Unit} (h : A.SubGenBotBotMemCases S) : A.asIdealEqP S ≤ 0 := A.dg.nonpos S h
-theorem cardPosIdentity (g : subgroupEquiv) {S : A.M.Sub Unit} (h : A.SubGenBotBotMemCases S) : A.asIdealEqP (A.cardPos_2 g S) = A.asIdealEqP S :=
+theorem cardPosIdentity (g : mixedRenamingGroup) {S : A.M.Sub Unit} (h : A.SubGenBotBotMemCases S) : A.asIdealEqP (A.cardPos_2 g S) = A.asIdealEqP S :=
   A.dg.act g S h
-theorem integralIdentityIdentity_3 (ℓ) (g : subgroupEquiv) (n : A.X ℓ) :
+theorem integralIdentityIdentity_3 (ℓ) (g : mixedRenamingGroup) (n : A.X ℓ) :
     (A.natDegreeNeEval_2 ℓ).integralIdentity (g • n) = (A.natDegreeNeEval_2 ℓ).integralIdentity n ∧ g • (L2Point.o : A.X ℓ) = L2Point.o :=
   ⟨(A.B.aevalEqValuationSubring ℓ).integralIdentity g n.pt.2, (A.B.aevalEqValuationSubring ℓ).baseIdentityMulActionEq g⟩
-private theorem hyRangeEq (ℓ) (g : subgroupEquiv) {y : A.M.F} (hy : (Set.range y.step).Finite) :
+private theorem hyRangeEq (ℓ) (g : mixedRenamingGroup) {y : A.M.F} (hy : (Set.range y.step).Finite) :
     (A.natDegreeNeEval_2 ℓ).realizeFiltration (A.toMassActSubmoduleSystemChainData.actFiltration g y) = (A.B.aevalEqValuationSubring ℓ).shiftBoundSubtype g ((A.natDegreeNeEval_2 ℓ).realizeFiltration y) := by
   have hy' : (Set.range (A.toMassActSubmoduleSystemChainData.actFiltration g y).step).Finite :=
     (hy.image ((A.act.hom g).app Unit)).subset (Set.range_subset_iff.2 fun a => ⟨_, ⟨a, rfl⟩, rfl⟩)
@@ -68,7 +68,7 @@ private theorem hyRangeEq (ℓ) (g : subgroupEquiv) {y : A.M.F} (hy : (Set.range
         ((A.natDegreeNeEval_2 ℓ).isLUB_realizeFiltration y hy) ?_))
   simp only [(A.B.aevalEqValuationSubring ℓ).scale g _ _ (hC _)]
   simpa only [← A.B.hGrpOverIdentity_2, A.B.hAppEqGrpOver, GaussianGeometry.stepEqAct] using (A.natDegreeNeEval_2 ℓ).isLUB_realizeFiltration _ hy'
-theorem placeEq (ℓ) (g : subgroupEquiv) (y z : A.M.F) (n : A.X ℓ) :
+theorem placeEq (ℓ) (g : mixedRenamingGroup) (y z : A.M.F) (n : A.X ℓ) :
     (A.natDegreeNeEval_2 ℓ).isUnitIffEval (A.toMassActSubmoduleSystemChainData.actFiltration g y) = g • (A.natDegreeNeEval_2 ℓ).isUnitIffEval y ∧
     (A.natDegreeNeEval_2 ℓ).b (A.toMassActSubmoduleSystemChainData.actFiltration g z) (g • n) = (A.natDegreeNeEval_2 ℓ).b z n := by
   have key := (A.natDegreeNeEval_2 ℓ).continuousPlaceEq _ ((A.B.aevalEqValuationSubring ℓ).isometryInProof_3 g) (A.toMassActSubmoduleSystemChainData.actFiltration g)
@@ -84,7 +84,7 @@ theorem submoduleSystemInf {S S' : A.M.Sub Unit} (h : A.SubGenBotBotMemCases S) 
   SubmoduleSystem.GeneratedBy.inf h h'
 theorem submoduleSystemSup {S S' : A.M.Sub Unit} (h : A.SubGenBotBotMemCases S) (h' : A.SubGenBotBotMemCases S') : A.SubGenBotBotMemCases (S ⊔ S') :=
   SubmoduleSystem.GeneratedBy.sup h h'
-theorem actApp (g : subgroupEquiv) {S : A.M.Sub Unit} (h : A.SubGenBotBotMemCases S) : A.SubGenBotBotMemCases (A.cardPos_2 g S) := h.act_app g
+theorem actApp (g : mixedRenamingGroup) {S : A.M.Sub Unit} (h : A.SubGenBotBotMemCases S) : A.SubGenBotBotMemCases (A.cardPos_2 g S) := h.act_app g
 variable {y z : A.M.F} {δ : ℝ}
 theorem RangeStepCondition.totalDegreeEqC {s : Set (A.M.Sub Unit)} (fin : s.Finite) (hs : ∀ S ∈ s, A.SubGenBotBotMemCases S)
     (h : ∀ a, y.step a = ⊤ ∨ y.step a = ⊥ ∨ y.step a ∈ s) : A.RangeStepCondition y := by
@@ -110,7 +110,7 @@ theorem RangeStepCondition.inlConditionLeDist (h : A.RangeStepCondition y) (a : 
   h.subBound_6 fun b => by rw [L2Filtration.stepIdentity]; split_ifs <;> simp
 theorem RangeStepCondition.inlBound (h : A.RangeStepCondition y) {δ : ℝ} (θ : ℝ) (hδ : 0 < δ) : A.RangeStepCondition (y.discretize δ θ hδ) :=
   h.subBound_6 fun _ => .inr (.inr ⟨_, rfl⟩)
-theorem RangeStepCondition.valuationStrictBound (h : A.RangeStepCondition y) (g : subgroupEquiv) : A.RangeStepCondition (A.toMassActSubmoduleSystemChainData.actFiltration g y) :=
+theorem RangeStepCondition.valuationStrictBound (h : A.RangeStepCondition y) (g : mixedRenamingGroup) : A.RangeStepCondition (A.toMassActSubmoduleSystemChainData.actFiltration g y) :=
   ⟨(h.1.image ((A.act.hom g).app Unit)).subset (Set.range_subset_iff.2 fun a => ⟨_, ⟨a, rfl⟩, rfl⟩),
     fun a => actApp g (h.2 a)⟩
 theorem RangeStepCondition.box (h : A.RangeStepCondition y) (h' : A.RangeStepCondition z) : A.RangeStepCondition (y ⊞₂ z) :=
@@ -126,7 +126,7 @@ theorem resIdentity (ξ : ℝ≥0) (y : A.M.F) : A.resInProof P (ξ • y) = ξ 
 theorem resIdentity_9 (y : A.M.F) (c : ℝ) : A.resInProof P (y.shift c) = (A.resInProof P y).shift c := rfl
 theorem resIdentity_10 (y : A.M.F) (a : ℝ≥0) : A.resInProof P (y.truncate a) = (A.resInProof P y).truncate a :=
   L2Filtration.stepIdentityApplyIteEq_2 _ _ _ a y
-theorem resIdentity_5 (g : subgroupEquiv) (y : A.M.F) : A.resInProof P (A.toMassActSubmoduleSystemChainData.actFiltration g y) =
+theorem resIdentity_5 (g : mixedRenamingGroup) (y : A.M.F) : A.resInProof P (A.toMassActSubmoduleSystemChainData.actFiltration g y) =
     (A.finrankBound P).actFiltration g (A.resInProof P y) :=
   L2Filtration.ext (funext fun a => A.polynomialIdentityEqFinrankBound P g (y.step a))
 theorem resEqRed_2 (S : A.M.Sub Unit) : A.resInProof P (L2Filtration.ofLatticeElement S) = L2Filtration.ofLatticeElement (A.polynomialIdentity P S) :=
@@ -164,7 +164,7 @@ theorem degIdentity {S : A.M.Sub Unit} : A.D (L2Filtration.ofLatticeElement S) =
     · rw [L2Filtration.stepEqBot_3 S h₁, A.degEqZero, Set.indicator_of_notMem fun h => h.2.not_gt h₁]
   rw [D, e, integral_indicator_const _ measurableSet_Ioc]
   simp
-theorem actNatAbsEq (g : subgroupEquiv) (h : A.RangeStepCondition y) : A.D (A.toMassActSubmoduleSystemChainData.actFiltration g y) = A.D y := by
+theorem actNatAbsEq (g : mixedRenamingGroup) (h : A.RangeStepCondition y) : A.D (A.toMassActSubmoduleSystemChainData.actFiltration g y) = A.D y := by
   simp only [D, asIdealEqP, GaussianGeometry.stepEqAct, A.dg.act g _ (h.2 _)]
 theorem natAbsEqMul_2 (ξ : ℝ≥0) (c : ℝ) (y : A.M.F) : A.D ((ξ • y).shift c) = ξ * A.D y := by
   have shift : A.D ((ξ • y).shift c) = A.D (ξ • y) :=
@@ -188,12 +188,12 @@ theorem negLeNegIntegralMonoLe (h : A.RangeStepCondition y) (a : ℝ≥0) : A.D 
   · exact (A.dg.nonpos _ (h.2 b)).trans_eq A.degEqZero.symm
 theorem natAbsIdentity_5 (y : A.M.F) (c : ℝ) : A.D (y.shift c) = A.D y :=
   congrArg Neg.neg (integral_sub_right_eq_self (fun a => A.asIdealEqP (y.step a)) c)
-theorem supportMonomialLeDist (xEqZero : A.RangeStepCondition y) {r : ℝ} (hy : y.LowStepFtopData r) (t : ℝ≥0) :
+theorem supportMonomialLeDist (argumentInProof_444 : A.RangeStepCondition y) {r : ℝ} (hy : y.LowStepFtopData r) (t : ℝ≥0) :
     ∃ y', A.RangeStepCondition y' ∧ BinaryForms.IsIntegerStepWithin y' (⌈(t : ℝ) * r⌉₊ + 1) ∧ A.D y' ≤ t * A.D y ∧
         dist y' (t • y) ≤ 2 := by
   have mass : ArithmeticProofFramework.totalRank (A.M.Sub Unit) = 1 := A.eNNRealLeMetric
-  obtain ⟨θ, hθ, hD⟩ := A.mulIdentity_24 (xEqZero.smul t) one_pos
-  refine ⟨((t • y).discretize 1 θ one_pos).shift (-θ), ((xEqZero.smul t).inlBound θ one_pos).natAbsInProof _,
+  obtain ⟨θ, hθ, hD⟩ := A.mulIdentity_24 (argumentInProof_444.smul t) one_pos
+  refine ⟨((t • y).discretize 1 θ one_pos).shift (-θ), ((argumentInProof_444.smul t).inlBound θ one_pos).natAbsInProof _,
     TransIsBigOCeilLtAddOneTheory.inlBoundOnePos (hy.smul t) hθ, ?_, ?_⟩
   · rw [natAbsIdentity_5, ← A.natAbsEqMul_2 t 0 y, L2Filtration.natAbsEqX]
     exact hD

@@ -41,7 +41,7 @@ theorem rLePow_4 (E : LocalResolutionData L) (r : ℕ) (hr : (r : ℝ) ≤ E.Z ^
     have := Real.log_le_log (by norm_num) ncardInProof_6
     linarith
   have hupImpl : ((E.P : ℝ)) ^ E.υ ≤ (E.P : ℝ) * E.sc.lo ^ 2 := E.hPowBound_21
-  have differentiableOnEqExp : (E.υ : ℝ) * Real.log (E.P : ℝ) ≤ Real.log (E.P : ℝ) + 2 * Real.log E.sc.lo := by
+  have argumentInProof_397 : (E.υ : ℝ) * Real.log (E.P : ℝ) ≤ Real.log (E.P : ℝ) + 2 * Real.log E.sc.lo := by
     have := Real.log_le_log (pow_pos hPosOfMulPosRightIdentity _) hupImpl
     rw [Real.log_pow, Real.log_mul hPosOfMulPosRightIdentity.ne' (pow_pos (by linarith) 2).ne', Real.log_pow] at this
     push_cast at this

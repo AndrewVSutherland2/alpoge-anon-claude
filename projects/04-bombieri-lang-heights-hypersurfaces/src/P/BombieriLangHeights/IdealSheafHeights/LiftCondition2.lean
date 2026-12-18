@@ -88,7 +88,7 @@ private theorem isAlgebraicAdjoin_7 {K : Type} [Field K] [CharZero K] {S T : Set
     (hx : IsAlgebraic (Algebra.adjoin ℚ S) x) : IsAlgebraic (Algebra.adjoin ℚ T) x :=
   hx.tower_top_of_subalgebra_le (Algebra.adjoin_mono h)
 
-private theorem mulBoundInProof_35 {G : ℕ → ℕ} (h : ValuationCondition G) (b : ℕ) : 2 * b ≤ G b :=
+private theorem mulBoundInProof_35 {G : ℕ → ℕ} (h : IsGrowthFunction G) (b : ℕ) : 2 * b ≤ G b :=
   calc 2 * b ≤ (b + 2) ^ 2 := by nlinarith
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := h.2 b

@@ -175,7 +175,7 @@ def NumberFieldMonicCondition (D : ∀ {k : Type} [Field k], (k → Prop) → �
 structure BirationalData : Prop where
   thin : MvPolynomialTotalDegreeCondition_41
   arithmeticEffectiveForm_2 : ∀ G G', Lift G G' → CharZeroMvPolynomialCondition_15 G'
-  hcardCard_5 : ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldIntermediateField G → CharZeroMvPolynomialCondition_15 G → MvPolynomialCardCondition_15 G'
+  hcardCard_5 : ∀ G G', JumpLift 1 G G' → NumberFieldIntermediateField G → CharZeroMvPolynomialCondition_15 G → MvPolynomialCardCondition_15 G'
   branch : MonicEvalEvalCondition
   rangeMemNonunits : CharZeroTranscendentalCondition → CharZeroTranscendentalCondition_3 → LaurentSeriesMonicCondition
   orderInl : SquarefreeNatDegreeCondition
@@ -194,17 +194,17 @@ structure BirationalData : Prop where
   finsuppEqAdd : MonicEvalEvalCondition → LaurentSeriesMonicCondition → SquarefreeNatDegreeCondition → MonicDegreeLeCondition → GeneratorsConditionArithmetic → OrderMonicCondition → CharZeroMonicCondition →
     ∀ G G', Lift G G' → NumberFieldGenusCondition G → TendstoIdealMembershipCondition G EvalNatDegreeCondition → TendstoIdealMembershipCondition G InjectiveCardCondition → MonicDegreeLeCondition_2 G →
       NumberFieldMonicCondition G EvalNatDegreeCondition → NumberFieldMonicCondition G InjectiveCardCondition → MonicDegreeLeCondition_3 G'
-  space : ∀ G G', ClosedConditionDimCondition 1 G G' → CharZeroMvPolynomialCondition_15 G → MonicDegreeLeCondition_3 G → MvPolynomialSizedCondition G'
+  space : ∀ G G', JumpLift 1 G G' → CharZeroMvPolynomialCondition_15 G → MonicDegreeLeCondition_3 G → MvPolynomialSizedCondition G'
   top : MvPolynomialTotalDegreeCondition_41 → ∀ G G', Lift G G' → MvPolynomialSizedCondition G → MvPolynomialTotalDegreeCondition_16 G'
 
 theorem BirationalData.rangeInProof_3 (s : BirationalData) (reduced : CharZeroTranscendentalCondition) (degreeLeGenus : CharZeroTranscendentalCondition_3) (valuationDistinct_8 : NumberFieldInfinitePlaceCondition_20)
-    (meet : NumberFieldAevalIdentityCondition) (facts : LiftCondition_37) {G : ℕ → ℕ} (h : ValuationCondition G) (fibre : ChainLiftValidData G CorollariesCondition_5)
-    (high : ChainLiftValidData G NumberFieldGenusCondition) : ChainLiftValidData (jump^[6] G) MvPolynomialTotalDegreeCondition_16 := by
-  have up : ∀ i {G'}, (∀ b, jump^[i + 1] G b ≤ G' b) → ClosedConditionDimCondition 1 (jump^[i] G) G' := fun i _ hG =>
+    (meet : NumberFieldAevalIdentityCondition) (facts : LiftCondition_37) {G : ℕ → ℕ} (h : IsGrowthFunction G) (fibre : HoldsAbove G CorollariesCondition_5)
+    (high : HoldsAbove G NumberFieldGenusCondition) : HoldsAbove (jump^[6] G) MvPolynomialTotalDegreeCondition_16 := by
+  have up : ∀ i {G'}, (∀ b, jump^[i + 1] G b ≤ G' b) → JumpLift 1 (jump^[i] G) G' := fun i _ hG =>
     ⟨h.valuationConditionEffectiveForm i, fun b => by rw [Function.iterate_one, ← Function.iterate_succ_apply' jump]; exact hG b⟩
-  have le : ∀ i j b, jump^[i] G b ≤ jump^[i + j] G b := h.jumpLeRoot
-  have f₁ : ChainLiftValidData (jump^[1] G) NumberFieldIntermediateField := fun _ hG => facts _ _ (up 0 hG).lift
-  have e₁ : ChainLiftValidData (jump^[1] G) CharZeroMvPolynomialCondition_15 := fun _ hG => s.arithmeticEffectiveForm_2 _ _ (up 0 hG).lift
+  have le : ∀ i j b, jump^[i] G b ≤ jump^[i + j] G b := h.jump_iterate_le_add
+  have f₁ : HoldsAbove (jump^[1] G) NumberFieldIntermediateField := fun _ hG => facts _ _ (up 0 hG).lift
+  have e₁ : HoldsAbove (jump^[1] G) CharZeroMvPolynomialCondition_15 := fun _ hG => s.arithmeticEffectiveForm_2 _ _ (up 0 hG).lift
   have z₂ : MvPolynomialCardCondition_15 (jump^[2] G) := s.hcardCard_5 _ _ (up 1 (le 2 0)) (f₁ _ (le 1 0)) (e₁ _ (le 1 0))
   have l₂ : NumberFieldLogHeightCondition_10 (jump^[2] G) := s.lineCount s.cells _ _ (up 1 (le 2 0)).lift (f₁ _ (le 1 0))
     (s.cell valuationDistinct_8 _ (fibre _ (le 0 1)))

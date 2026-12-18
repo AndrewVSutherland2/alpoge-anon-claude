@@ -258,8 +258,8 @@ theorem mvPolynomialIsHomogeneous_7 : ContainsSpecialLinearMatrixCondition_8 := 
       push Not at H
       exact hNeInProof (funext H)
     exact ⟨φ, by_contra fun h' => hφ (hzeroImpl φ h'), pow_ne_zero _ hφ⟩
-  obtain ⟨f, rEqZero, hf⟩ := hRealEqTrue.descendsImpl _ hPowEqBy_141 hAlgebraMapDistinct
-  refine ⟨k₀, f, hk₀, rEqZero, fun O b hO j => ?_⟩
+  obtain ⟨f, argumentInProof_438, hf⟩ := hRealEqTrue.descendsImpl _ hPowEqBy_141 hAlgebraMapDistinct
+  refine ⟨k₀, f, hk₀, argumentInProof_438, fun O b hO j => ?_⟩
   have : Nonempty (Fin A.N) := ⟨⟨0, hN⟩⟩
   have hdom := hf (Fin A.N × Fin (n + 1))
     (fun p => (A.σ p.1 ^ c * A.integralIdentity_3 p.1) ^ m * A.w (A.o p.2) ^ k₀) (y j ^ m * A.σ b ^ (c * m))

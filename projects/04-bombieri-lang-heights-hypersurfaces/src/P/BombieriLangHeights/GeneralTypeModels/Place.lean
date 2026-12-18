@@ -48,7 +48,7 @@ end FinSubfieldOverData
 
 def zMod_104 (e n : ℕ) [NeZero n] : Finset (ZMod n × Finset (ZMod n)) :=
   {p | #p.2 = e + 1 ∧ p.1 ∉ p.2 ∧ p.1 + 1 ∉ p.2}
-def GenusBoxCondition (e n : ℕ) [NeZero n] (S : Finset (ZMod n)) : Prop :=
+def IsAdmissibleSubset (e n : ℕ) [NeZero n] (S : Finset (ZMod n)) : Prop :=
   (0, S) ∈ zMod_104 e n ∧ (Even n → ∃ j ∈ S, j + (n / 2 : ℕ) ∈ S)
 def expBound (e n : ℕ) [NeZero n] : ℕ := #(zMod_104 e n) * (n + 1)
 

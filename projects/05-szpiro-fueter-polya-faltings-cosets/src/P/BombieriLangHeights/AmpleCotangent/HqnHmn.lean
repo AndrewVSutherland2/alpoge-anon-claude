@@ -17,10 +17,10 @@ theorem logInProof_46 : LogCondition_10 := by
   have hqn' : (q : ℝ) ≤ n := by exact_mod_cast hqnImpl
   have hmn' : (1 : ℝ) ≤ m := by exact_mod_cast hm
   have hn : (0 : ℝ) ≤ n := n.cast_nonneg
-  have differentiableOnEqExp : Real.log ((2 * n + 1) ^ (2 * n) * q ^ m : ℝ) =
+  have argumentInProof_397 : Real.log ((2 * n + 1) ^ (2 * n) * q ^ m : ℝ) =
       (2 * n : ℕ) * Real.log (2 * n + 1) + m * Real.log q := by
     rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow]
-  rw [differentiableOnEqExp]
+  rw [argumentInProof_397]
   push_cast
   have h1 : Real.log (2 * n + 1 : ℝ) ≤ 2 * n := by
     have := Real.log_le_sub_one_of_pos (x := 2 * (n : ℝ) + 1) (by positivity)

@@ -35,8 +35,8 @@ def SystemOrderReductionHypotheses_2 : Prop :=
     ∀ (abv : AbsoluteValue F ℝ) (κ : ℝ), (∀ (f : S.σ → F) (m : ℝ), 0 ≤ m → (∀ i, abv (f i) ≤ m) →
       abv (∑ i, f i) ≤ κ * m) → ∀ (I : S.σ → S.σ ⊕ S.ν), (∀ t, S.β (I t) = S.β (.inl t)) →
     ∀ (s : S.σ) (b : S.σ ⊕ S.ν), S.β b = S.β (.inl s) → ∃ t, S.β (.inl t) = S.β (.inl s) ∧
-      abv (x b) * abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v I) ≤
-        κ * abv (x (I t)) * abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v (Function.update I t b))
+      abv (x b) * abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v I) ≤
+        κ * abv (x (I t)) * abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v (Function.update I t b))
 
 def SystemOrderReductionHypotheses_3 : Prop :=
   ∀ (S : System) (Λ : Set (S.σ ⊕ S.ν)) (F : Type) [Field F] (x : S.σ ⊕ S.ν → F) (v : S.σ → S.σ ⊕ S.ν → F),
@@ -47,8 +47,8 @@ def SystemOrderReductionHypotheses_3 : Prop :=
       ∃ I : S.σ → S.σ ⊕ S.ν, (∀ t, S.β (I t) = S.β (.inl t)) ∧
         (∀ s, lead (S.β (.inl s)) = s → I s = b (S.β (.inl s))) ∧
         ∀ J : S.σ → S.σ ⊕ S.ν, (∀ t, S.β (J t) = S.β (.inl t)) →
-          abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v J) * ∏ t, expBound S Λ abv x b (I t) ≤
-            κ ^ Fintype.card S.σ * abv (SumWeightXMulPderivDetPermuteTheory.adjugateEqPerm S v I) * ∏ t, expBound S Λ abv x b (J t)
+          abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v J) * ∏ t, expBound S Λ abv x b (I t) ≤
+            κ ^ Fintype.card S.σ * abv (SumWeightXMulPderivDetPermuteTheory.selectedColumnDet S v I) * ∏ t, expBound S Λ abv x b (J t)
 
 def ArithmeticCondition_341 : Prop := SystemOrderReductionHypotheses_2 → SystemOrderReductionHypotheses_3
 

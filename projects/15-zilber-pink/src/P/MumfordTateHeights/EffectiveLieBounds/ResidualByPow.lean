@@ -84,9 +84,9 @@ theorem residualByPow (h1 : PolynomialMonicCondition) {ι : Type} {x : κ → �
 
 end
 
-theorem shift (maxLeMaxRightMap : MorGtIsSymmCondition) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {S : Pt r} (hS : S.IsSymm) :
-    T + distBound_6 g S ∈ detEqUniv g r ∧ rankLeMinpoly (T + distBound_6 g S) = rankLeMinpoly T ∧ morGt (T + distBound_6 g S) = morGt T ∧
-      ssImpl (T + distBound_6 g S) = ssImpl T + S ∧ ∀ k : elimAddCases g r M, co M (T + distBound_6 g S) k = co M T k * ex (fderivGt S k.1 / 2) := by
+theorem shift (maxLeMaxRightMap : MorGtIsSymmCondition) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {S : Pt r} (hS : S.IsSymm) :
+    T + lowerRightBlock g S ∈ upperLeftSiegelDomain g r ∧ rankLeMinpoly (T + lowerRightBlock g S) = rankLeMinpoly T ∧ morGt (T + lowerRightBlock g S) = morGt T ∧
+      ssImpl (T + lowerRightBlock g S) = ssImpl T + S ∧ ∀ k : elimAddCases g r M, co M (T + lowerRightBlock g S) k = co M T k * ex (fderivGt S k.1 / 2) := by
   obtain ⟨-, a2, -, a4Impl⟩ := (maxLeMaxRightMap g r).1 T hT
   obtain ⟨b1Impl, b2Impl, b3Impl, b4Impl, -⟩ := (maxLeMaxRightMap g r).2.1 (rankLeMinpoly T) hT.2 (morGt T) _ (a2.add hS)
   rw [a4Impl]
@@ -128,10 +128,10 @@ theorem betaDvdMulLeft : ExtSubmoduleFieldCondition_7 := by
   obtain ⟨c₂, hb⟩ := hb M hM ((dvd_mul_left _ _).trans hd) r
   obtain ⟨c₁, ho⟩ := killingFormEqZero r
   have maxLeMaxRightMap := X.matrixIdentity_5.2.2.1
-  have hNeInProof : ∀ {g : ℕ}, ∀ T ∈ detEqUniv g r, ∀ o, ∃ c, co M T (o, c) ≠ 0 := fun {g} T hT o => by
+  have hNeInProof : ∀ {g : ℕ}, ∀ T ∈ upperLeftSiegelDomain g r, ∀ o, ∃ c, co M T (o, c) ≠ 0 := fun {g} T hT o => by
     obtain ⟨i, hi⟩ := Function.ne_iff.1 ((X.b.1 g M hM ((dvd_mul_right _ _).trans hd) (rankLeMinpoly T) hT.2).1 (morGt T *ᵥ finsuppAntidiagIffDegree o))
     exact ⟨i, by rw [B.morGtIdentity hT]; exact mul_ne_zero hi (B.valueNeZero _)⟩
-  have hn0Impl : ∀ {g : ℕ}, ∀ T ∈ detEqUniv g r, co M T ≠ 0 := fun T hT =>
+  have hn0Impl : ∀ {g : ℕ}, ∀ T ∈ upperLeftSiegelDomain g r, co M T ≠ 0 := fun T hT =>
     let ⟨c, h⟩ := hNeInProof T hT none; Function.ne_iff.2 ⟨_, h⟩
   obtain ⟨a, singleIdentity⟩ : ∃ a, a = (c₁ + 2) * c₂ := ⟨_, rfl⟩
   obtain ⟨A, eA⟩ : ∃ A, A = 1 + r * r * (Fintype.card (elimAddCases g₁ r M) * Fintype.card (elimAddCases (g₀ + g₁) r M) + 1) := ⟨_, rfl⟩
@@ -146,7 +146,7 @@ theorem betaDvdMulLeft : ExtSubmoduleFieldCondition_7 := by
   rw [neg_neg] at ez
   have hz := ((hds g₀ g₁ r).1 _ u₀ _ u₁).2.2.2.2.2.2.1 M
   rw [ez] at hz
-  have hη : ∀ o, co M (T₁ + distBound_6 g₁ S₁) (o, c o) = co M T₁ (none, c none) := fun o => by
+  have hη : ∀ o, co M (T₁ + lowerRightBlock g₁ S₁) (o, c o) = co M T₁ (none, c none) := fun o => by
     have e : ∀ w : ℂ, 2 * Real.pi * I * (w / (Real.pi * I) / 2) = w := fun w => by
       have : (Real.pi : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero
       field_simp
@@ -156,12 +156,12 @@ theorem betaDvdMulLeft : ExtSubmoduleFieldCondition_7 := by
   have hValuePos_3 := hc none
   clear primrecGtUnpair wittVector hNLeT_2 q₁ ez hc
   generalize co M T₁ (none, c none) = η at hη hValuePos_3
-  generalize T₁ + distBound_6 g₁ S₁ = T at u₁ u4 hz hη ad hvImpl
-  have hj : ∀ o x y, ∃ j, co M (T₀ + distBound_6 g₀ (-S₁)) (o, x) * co M T (o, y) = co M (morSubalgebraEndGt T₀ T₁) j := fun o x y => by
+  generalize T₁ + lowerRightBlock g₁ S₁ = T at u₁ u4 hz hη ad hvImpl
+  have hj : ∀ o x y, ∃ j, co M (T₀ + lowerRightBlock g₀ (-S₁)) (o, x) * co M T (o, y) = co M (morSubalgebraEndGt T₀ T₁) j := fun o x y => by
     refine ⟨(o, Sum.elim (Fin.append (x ∘ .inl) (y ∘ .inl)) (Fin.append (x ∘ .inr) (y ∘ .inr))), ?_⟩
     rw [hz]
     congr 3 <;> funext i <;> rcases i with i | i <;> simp
-  have hx : ∀ i, ∃ j, η * co M (T₀ + distBound_6 g₀ (-S₁)) i = co M (morSubalgebraEndGt T₀ T₁) j := fun i => by
+  have hx : ∀ i, ∃ j, η * co M (T₀ + lowerRightBlock g₀ (-S₁)) i = co M (morSubalgebraEndGt T₀ T₁) j := fun i => by
     rw [mul_comm, ← hη i.1]; exact hj _ _ _
   have hy : ∀ i, ∃ j, η⁻¹ * co M T i = rtImpl (co M (morSubalgebraEndGt T₀ T₁)) j := fun i => by
     obtain ⟨x, x0⟩ := hNeInProof _ u₀ i.1
@@ -174,7 +174,7 @@ theorem betaDvdMulLeft : ExtSubmoduleFieldCondition_7 := by
   obtain ⟨ar, pr⟩ := OptimalSubvarieties.ThetaValueBounds.I.algLeCard h1 az z0
   obtain ⟨ay, pyImpl⟩ := coordLeWithZero h1 ar (hn0Impl _ u₁) (inv_ne_zero hValuePos_3) hy
   obtain ⟨hAnalyticAtPiIffIdentity, pderivCMul⟩ := OptimalSubvarieties.ThetaValueBounds.I.algLeCard h1 ay (valueNonneg_199 h0 ay)
-  have submatrixInProof : SubmoduleMatrixCondition k (co M (T₀ + distBound_6 g₀ (-S₁))) := fun i i' => by
+  have submatrixInProof : SubmoduleMatrixCondition k (co M (T₀ + lowerRightBlock g₀ (-S₁))) := fun i i' => by
     obtain ⟨j, e⟩ := hx i
     obtain ⟨j', e'⟩ := hx i'
     rw [← mul_div_mul_left _ _ hValuePos_3, e, e']; exact k4 j j'
@@ -252,7 +252,7 @@ theorem betaDvdMulLeft : ExtSubmoduleFieldCondition_7 := by
     · exact ⟨0, by simp [e, b, B.oneIdentity]⟩
     · exact ⟨1, by simp [e, a, b]⟩
   obtain ⟨v₀, -, -, -, argumentInProof_181⟩ := shift (M := M) maxLeMaxRightMap t₀ (hLogInProof_6.neg.add hIsSymmIdentity_2)
-  have vAddRingChar : co M (T₀ + distBound_6 g₀ (-S₁ + S₂)) = fun i => co M (T₀ + distBound_6 g₀ (-S₁)) i * ∏ p, e p i := funext fun i => by
+  have vAddRingChar : co M (T₀ + lowerRightBlock g₀ (-S₁ + S₂)) = fun i => co M (T₀ + lowerRightBlock g₀ (-S₁)) i * ∏ p, e p i := funext fun i => by
     rw [argumentInProof_181, (shift maxLeMaxRightMap t₀ hLogInProof_6.neg).2.2.2.2, B.fderivGtIdentity, add_div, B.addEqMul, mul_assoc]
     congr 2
     simp only [e, ex, ← exp_sum, Fintype.sum_prod_type, fderivGt, dotProduct, mulVec, Finset.mul_sum, Finset.sum_div]

@@ -194,7 +194,7 @@ theorem matrixGt_51 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
         _ ≤ C * Real.sqrt ((m + 1) * Fintype.card (σ × Fin N')) := by
           have h7 := mul_le_mul_of_nonneg_right submoduleMatrix_8 e6
           linarith
-    · unfold submoduleInProof_46
+    · unfold uniformRadius
       rw [dif_neg hx]
       exact mul_nonneg (by linarith) (Real.sqrt_nonneg _)
   · exact ⟨fun k => minInProof_12 k.1, fun k => minInProof_13 k.1, fun X hX => (hFamGt_3 X hX).trans hPowBoundCore⟩

@@ -60,7 +60,7 @@ end Laws
 
 section CoeffCondition
 
-variable {G : ℕ → ℕ} (hG : ValuationCondition G) (s : ℕ)
+variable {G : ℕ → ℕ} (hG : IsGrowthFunction G) (s : ℕ)
 include hG
 
 private theorem powBoundInProof_278 {i x : ℕ} (h : x ≤ (G^[i] s + 2) ^ (G^[i] s + 2)) : x ≤ G^[i + 1] s := by
@@ -192,7 +192,7 @@ end Hull
 theorem ringHomKer_6 {R K Λ ι κ : Type} [CommRing R] [Field K] [CharZero K] [Algebra R K] [Fintype Λ] [Fintype ι] [Fintype κ]
     (hinj : Function.Injective (algebraMap R K)) (w : Λ → R)
     (hw : Function.Surjective (aeval w : MvPolynomial Λ ℤ →ₐ[ℤ] R)) (y : ι → K) (hy : ∀ a, y a ≠ 0)
-    {G : ℕ → ℕ} (hG : ValuationCondition G) (hA : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ}
+    {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hA : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ}
     (heightLeFinrank : AlgebraicIndependentFamCondition s (Sum.elim (fun l => algebraMap R K (w l)) y)) (hκ : Fintype.card κ ≤ s)
     (H : κ → MvPolynomial Λ ℤ) (hH : ∀ i, Bounded s (H i)) (hH0 : ∀ i, aeval w (H i) ≠ 0)
     {N : ℕ} (inlInr : 0 < N) (hN : (G^[10] s)! ∣ N) (D : κ → R) (hD : ∀ i, D i = (N : R) * aeval w (H i))

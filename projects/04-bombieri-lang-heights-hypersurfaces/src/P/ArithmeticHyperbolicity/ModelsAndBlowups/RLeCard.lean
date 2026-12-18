@@ -81,12 +81,12 @@ theorem rLeCard_3 (nextCoeffInProof : AlgebraicIndependentDominates) (hξ : Alge
     simpa [v, C_mul', map_smul] using this
   have hdvd : ∀ e, (X 0 - C a) ^ i ∣ primrecGtEncode e := fun e => mvPolynomialDvdP (traceInProof_11 e) (hlowImpl e)
   choose q hq using hdvd
-  have hAlgebraMapNeZero : algebraMap (MvPolynomial (Fin (m + 1)) k) K (X 0 - C a) ≠ 0 :=
+  have argumentInProof_405 : algebraMap (MvPolynomial (Fin (m + 1)) k) K (X 0 - C a) ≠ 0 :=
     (map_ne_zero_iff _ hinj).2 hlpImpl.ne_zero
   set z := ∑ α, algebraMap k K (c α) * s α with algebraMapInProof_189
   set u := (algebraMap (MvPolynomial (Fin (m + 1)) k) K (X 0 - C a) ^ i)⁻¹ * z with starProjectionInProof
   have hzu : z = algebraMap (MvPolynomial (Fin (m + 1)) k) K (X 0 - C a) ^ i * u := by
-    rw [starProjectionInProof, mul_inv_cancel_left₀ (pow_ne_zero _ hAlgebraMapNeZero)]
+    rw [starProjectionInProof, mul_inv_cancel_left₀ (pow_ne_zero _ argumentInProof_405)]
   have hIsUnitEqWittVector : IsIntegral (MvPolynomial (Fin (m + 1)) k)
       (algebraMap (MvPolynomial (Fin (m + 1)) k) K Δ * u) := by
     apply hSpanGtWithLp

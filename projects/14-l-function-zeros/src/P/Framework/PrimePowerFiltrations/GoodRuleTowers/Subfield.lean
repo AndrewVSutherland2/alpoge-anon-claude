@@ -81,7 +81,7 @@ theorem submoduleZModEqMeasure : radius (submoduleZMod_27 D η l j) ^ 2 =
     matrixEqZero_3 ind (hAuxBnd.isCentered _ u₀) (hAuxBnd.eqv.aevalEqU u₀) (powBoundInProof_14.eqv.aevalEqU u₁)]
   simp only [Pi.zero_apply, NNReal.coe_zero, mul_zero, MeasureTheory.integral_zero]
   ring
-theorem finsuppSingle_9 (g : stableGLModPow p j) (a : ℕ) : AtTopMatrixCondition G g (Finsupp.single a (-1)) ((matrixZModSubgroupZMod evenEmbedding g a).existsCharZeroIsAlgClosed W) := by
+theorem finsuppSingle_9 (g : stableGLModPow p j) (a : ℕ) : AtTopMatrixCondition G g (Finsupp.single a (-1)) ((matrixZModSubgroupZMod evenEmbedding g a).smulNegCoordinateFiltration W) := by
   have e := monoOffPar h hG g (Finsupp.single a (-((1 : ℝ≥0) : ℝ)))
   rw [finsuppIdentity_8, one_smul] at e
   simpa using e
@@ -109,7 +109,7 @@ theorem finitePlaceLeInfinitePlace (hb : PrimeIcoLinearIndependentIndicator p η
     (hu : MvPolynomialPolynomialConstBallData O (aevalIdentity_8 p l) (S.indicator primeInProof_36) (S.indicator primeInProof_37) u) (i : ℕ) :
     radius (zModSubmoduleZMod O (basisVec 0) (basisVec 1)) ^ 2 ≤ conePairing (O.embed (submoduleZModMatrix j (aevalIdentity_4 η l) u i)) (zModSubmoduleZMod O (basisVec 0) (basisVec 1)) := by
   set g := subgroupZMod_7 p j i
-  set n : ℕ → W.M.F := fun k => (matrixZModSubgroupZMod evenEmbedding g k).existsCharZeroIsAlgClosed W
+  set n : ℕ → W.M.F := fun k => (matrixZModSubgroupZMod evenEmbedding g k).smulNegCoordinateFiltration W
   set θ := aevalIdentity_4 η l
   have hψ := unfoldFunProp (p := p) η l
   have ha := hb.hp.indicatorInProof hS
@@ -141,7 +141,7 @@ theorem finitePlaceLeInfinitePlace (hb : PrimeIcoLinearIndependentIndicator p η
         (IsDenseAtTopTheory.topInProof_9 hEqvReflIdentity), matrixIdentity _ (offWindowHighDigits _ _ _ _ _), (hG.matrixIdentity_57 h (submoduleZMod_15 boundedDegreeRename_2)).2.1] at e
       linarith
     refine matrixEqZero_8 ((leSuccSubmoduleZMod h hG).isCentered _ (submoduleZMod_15 boundedDegreeRename_2)) hEqvReflIdentity ?_
-    simp only [FamElimInrDepNilData.subalgebraMvPolynomial, n, matrixZModSubgroupZMod, FamElimInrDepNilData.existsCharZeroIsAlgClosed, inv_smul_smul]
+    simp only [RenamedBlock.InvSmulStepsMemDisjointStepClosure, n, matrixZModSubgroupZMod, RenamedBlock.smulNegCoordinateFiltration, inv_smul_smul]
     refine (moveIdentity_4 (PartitionPath.submoduleCondition_2 le_top) : RenamingDisjointCondition _ (negCoordinateFiltration W _)).existsMvPolynomialAeval
         (Finset.disjoint_singleton.2 fun e => ?_)
     exact injRingHom (evenEmbedding.injective (congrArg Prod.snd e : evenEmbedding m = evenEmbedding k)).symm
@@ -297,9 +297,9 @@ theorem existsLimSig (hb : PrimeIcoLinearIndependentIndicator p η l primeInProo
       fun N => (key 0 N).2 Φ hFlatEqBy_2) (distMeasureNonneg _ _ _), fun hToRingHomIdentity => ?_⟩⟩
   have toXInProof := submoduleMatrixIsClosed (X := W.M.F) (submoduleZMod_9 p j 0 1)
   have argumentInProof_161 : ∀ i, (matrixZModSubgroupZMod_2 (subgroupZMod_7 p j i) 0 1).top W = (matrixZModSubgroupZMod_2 (subgroupZMod_7 p j 0) 0 1).top W := fun i => by
-    simp only [FamElimInrDepNilData.top]; rw [← subgroupZModSubmoduleZMod i, ← subgroupZModSubmoduleZMod 0]
+    simp only [RenamedBlock.top]; rw [← subgroupZModSubmoduleZMod i, ← subgroupZModSubmoduleZMod 0]
   have par : ∀ {y} i, IsFixedByStabilizer (submoduleZMod_9 p j 0 1) y →
-      RadialMetricAction.IdealIndRenameBindData ((matrixZModSubgroupZMod_2 (subgroupZMod_7 p j i) 0 1).top W) ((matrixZModSubgroupZMod_2 (subgroupZMod_7 p j i) 0 1).existsCharZeroIsAlgClosed W) y :=
+      RadialMetricAction.ConePairingsCancelAt ((matrixZModSubgroupZMod_2 (subgroupZMod_7 p j i) 0 1).top W) ((matrixZModSubgroupZMod_2 (subgroupZMod_7 p j i) 0 1).smulNegCoordinateFiltration W) y :=
     fun i hy => topInProof_4 (hy.on (le_of_eq (subgroupZModSubmoduleZMod i).symm))
   have isRegularInProof : ∀ y, IsFixedByStabilizer (submoduleZMod_9 p j 0 1) y → ∀ i, conePairing (v i) y = conePairing (v 0) y := by
     suffices ∀ y, IsFixedByStabilizer (submoduleZMod_9 p j 0 1) y → ∀ i,
@@ -307,13 +307,13 @@ theorem existsLimSig (hb : PrimeIcoLinearIndependentIndicator p η l primeInProo
       from fun y hy i => by rw [this y hy, this y hy]
     intro y hy i
     have pyImpl := par i hy
-    unfold RadialMetricAction.IdealIndRenameBindData at pyImpl
+    unfold RadialMetricAction.ConePairingsCancelAt at pyImpl
     rw [matrixIdentity, ← argumentInProof_161 i, hvImpl, submoduleZModMatrix, ← subgroupZModEqSubmoduleZMod, ((par i hu.fix).symm.stepCondition (aevalIdentity_4 η l)).matrixBound
       (valueEqZero_12 (topEqZero _) _) ((par i hy).symm.stepCondition _), matrixIdentity_2]
     linear_combination (aevalIdentity_4 η l : ℝ) * pyImpl
   have nb : ∀ i, radius (v i) ≤ radius u + aevalIdentity_4 η l * radius ((matrixZModSubgroupZMod_2 (subgroupZMod_7 p j 0) 0 1).top W) := fun i => by
     rw [hvImpl, submoduleZModMatrix, ← subgroupZModEqSubmoduleZMod, ← argumentInProof_161 i, (matrixIdentity_21 (topEqZero _)).1, ← valuationIdentity_3]
-    simpa [radius] using distBound u (aevalIdentity_4 η l • (matrixZModSubgroupZMod_2 (subgroupZMod_7 p j i) 0 1).existsCharZeroIsAlgClosed W) 0 0
+    simpa [radius] using distBound u (aevalIdentity_4 η l • (matrixZModSubgroupZMod_2 (subgroupZMod_7 p j i) 0 1).smulNegCoordinateFiltration W) 0 0
   have pc := projIdentity toXInProof.1 toXInProof.2 (v 0)
   set P := proj {y : W.M.F | IsFixedByStabilizer (submoduleZMod_9 p j 0 1) y} (v 0)
   have hContinuousEqUnfold : ∀ z : W.M.F, Continuous fun y => conePairing y z := fun z => by unfold conePairing radius; fun_prop

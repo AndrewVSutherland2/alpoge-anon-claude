@@ -25,9 +25,9 @@ theorem hNNMemSingletonSelf : PlaceConditionCondition_34 := by
       have hNeInProof : (b.1 a : ℝ) ≠ 0 := by
         rw [NNReal.coe_ne_zero]
         exact (Valuation.ne_zero_iff _).2 ha0
-      have differentiableOnEqExp : Real.log (b.1 a : ℝ) = 0 := by
+      have argumentInProof_397 : Real.log (b.1 a : ℝ) = 0 := by
         simpa [logLeNatAbs] using hlg
-      rcases Real.log_eq_zero.1 differentiableOnEqExp with h | h | h
+      rcases Real.log_eq_zero.1 argumentInProof_397 with h | h | h
       · exact absurd h hNeInProof
       · exact_mod_cast h
       · exact absurd h (by have := (b.1 a).2; linarith)

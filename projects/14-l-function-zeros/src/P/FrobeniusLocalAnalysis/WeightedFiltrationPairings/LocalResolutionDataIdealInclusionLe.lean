@@ -144,10 +144,10 @@ private theorem adm_reduced {E : LocalResolutionData L} (F : E.NeZeroSubmoduleEx
       have e4 : E.sc.Y ^ F.m * ((E.Υ : ℝ) + 1) ≤ E.sc.Y ^ F.m * (E.Υ : ℝ) ^ 3 :=
         mul_le_mul_of_nonneg_left e2 (by positivity)
       nlinarith
-  · have differentiableOnEqExp : Real.log F.q₁ ≤ Real.log F.q :=
+  · have argumentInProof_397 : Real.log F.q₁ ≤ Real.log F.q :=
       Real.log_le_log (by exact_mod_cast hCastPosIdentity_5) (by exact_mod_cast hDivLeSelfIdentity_3)
     calc (Fintype.card E.w.D : ℝ) * Real.log F.q₁ ≤ (Fintype.card E.w.D : ℝ) * Real.log F.q :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+          mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
       _ ≤ E.sc.T := h2
 
 end rLe

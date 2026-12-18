@@ -17,13 +17,13 @@ theorem sumIdentity_680 (s : Finset ι) : ∀ w : ι → L, (∀ a ∈ s, w a �
     ∃ c : ι → L, (∀ a ∈ s, c a ∈ W ∧ ∀ i, δ i (c a) = 0) ∧ ∑ a ∈ s, c a * v a = 0 ∧ ∃ a ∈ s, c a ≠ 0 := by
   classical
   induction s using Finset.strongInduction with | _ s ih => ?_
-  rintro w m z ⟨a₀, s0, finsuppStrictBound⟩
+  rintro w m z ⟨a₀, s0, argumentInProof_399⟩
   have z' : ∑ a ∈ s, w a / w a₀ * v a = 0 := by simp only [div_mul_eq_mul_div, ← Finset.sum_div, z, zero_div]
   by_cases h : ∀ a ∈ s, ∀ i, δ i (w a / w a₀) = 0
-  · exact ⟨_, fun a p => ⟨div_mem (m a p) (m _ s0), h a p⟩, z', a₀, s0, div_ne_zero finsuppStrictBound finsuppStrictBound⟩
+  · exact ⟨_, fun a p => ⟨div_mem (m a p) (m _ s0), h a p⟩, z', a₀, s0, div_ne_zero argumentInProof_399 argumentInProof_399⟩
   push Not at h
   obtain ⟨a₁, s1, i, n⟩ := h
-  have o : δ i (w a₀ / w a₀) = 0 := by rw [div_self finsuppStrictBound, Derivation.map_one_eq_zero]
+  have o : δ i (w a₀ / w a₀) = 0 := by rw [div_self argumentInProof_399, Derivation.map_one_eq_zero]
   obtain ⟨c, p, q, a, r, r'⟩ := ih _ (Finset.erase_ssubset s0) (fun a => δ i (w a / w a₀)) (fun a p => hW i _ (div_mem (m a (Finset.mem_of_mem_erase p)) (m _ s0))) (by
     have := congrArg (δ i) z'
     rw [map_sum, map_zero] at this
@@ -165,17 +165,17 @@ theorem colIdentityEqAlgebraMap {M' : Type} [Field M'] [Algebra F K] [Algebra F 
   rw [colIdentity, colIdentity, map_prod]
   exact Finset.prod_congr rfl fun l _ => (φ.map_det _).trans (congrArg _ (Matrix.ext fun a b => h _ _))
 end
-theorem singleIdentity_5 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (rel : UniformBounds.MvPolynomialCardCondition) (wp : UniformBounds.submoduleInProof_70) [Algebra AlgebraicClosureCarrier F] (submoduleZMod_2 : IntermediateFieldCharZeroCondition AlgebraicClosureCarrier F) : IsAlgClosedIsTranscendenceBasis F fun Ω R _ _ _ _ _ _ _ _ _ _ _ _ t y _ => ∃ m > 0, ∃ (c l r : ℕ) (b : Fin l → Ω) (ψ : Fin r → R),
+theorem singleIdentity_5 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (rel : UniformBounds.MvPolynomialCardCondition) (wp : UniformBounds.submoduleInProof_70) [Algebra AlgebraicClosureCarrier F] (argumentInProof_439 : IntermediateFieldCharZeroCondition AlgebraicClosureCarrier F) : IsAlgClosedIsTranscendenceBasis F fun Ω R _ _ _ _ _ _ _ _ _ _ _ _ t y _ => ∃ m > 0, ∃ (c l r : ℕ) (b : Fin l → Ω) (ψ : Fin r → R),
     IsHomogeneousBindCondition Ω ψ ∧ ∀ (Λ : Type) [Fintype Λ] [DecidableEq Λ], ∃ g ≠ (0 : Ω), CharZeroCondition_3 F Ω R (Λ × Fin r) fun _ _ _ _ _ ι => ValuationCondition F t y ι m c b (g • colIdentity ψ ι) := by
   intro Ω R τ κ _ _ _ _ _ _ _ _ _ _ t y D permInProof_13 tb isHomogeneousIdentity aMemIntermediateField gt
-  obtain ⟨σ, _, s, hs⟩ := UniformBounds.StopLinTheory.existsIsTranscendenceBasis submoduleZMod_2
+  obtain ⟨σ, _, s, hs⟩ := UniformBounds.StopLinTheory.existsIsTranscendenceBasis argumentInProof_439
   letI := Fintype.ofFinite σ
   letI := Classical.decEq σ
   letI : Algebra AlgebraicClosureCarrier Ω := ((algebraMap F Ω).comp (algebraMap AlgebraicClosureCarrier F)).toAlgebra
   letI : Algebra AlgebraicClosureCarrier R := ((algebraMap F R).comp (algebraMap AlgebraicClosureCarrier F)).toAlgebra
   haveI : IsScalarTower AlgebraicClosureCarrier F Ω := .of_algebraMap_eq fun _ => rfl
   haveI : IsScalarTower AlgebraicClosureCarrier Ω R := .of_algebraMap_eq fun c => IsScalarTower.algebraMap_apply F Ω R _
-  obtain ⟨m, m0, c, l, r, b, ψ, h1, h2⟩ := wp Ω R (σ ⊕ τ) κ (Sum.elim (algebraMap F Ω ∘ s) t) y D (IntermediateFieldCharZeroCondition.trans submoduleZMod_2 permInProof_13) (isTranscendenceBasisElim hs tb) isHomogeneousIdentity aMemIntermediateField gt
+  obtain ⟨m, m0, c, l, r, b, ψ, h1, h2⟩ := wp Ω R (σ ⊕ τ) κ (Sum.elim (algebraMap F Ω ∘ s) t) y D (IntermediateFieldCharZeroCondition.trans argumentInProof_439 permInProof_13) (isTranscendenceBasisElim hs tb) isHomogeneousIdentity aMemIntermediateField gt
   refine ⟨m, m0, c, l, r, b, ψ, h1, fun Λ _ _ => (h2 Λ).imp fun a g => ⟨g.1, fun L _ _ _ _ ι finrankEqSubmodule D' f' O o => ?_⟩⟩
   letI : Algebra AlgebraicClosureCarrier L := ((algebraMap F L).comp (algebraMap AlgebraicClosureCarrier F)).toAlgebra
   haveI : IsScalarTower AlgebraicClosureCarrier F L := .of_algebraMap_eq fun _ => rfl
@@ -185,7 +185,7 @@ theorem singleIdentity_5 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
     convert this using 1
     ext ((i | i) | i)
     exacts [(IsScalarTower.algebraMap_apply F Ω L _).symm, rfl, rfl]
-  obtain ⟨D₁, f₁⟩ := finrankIdentity vEqZero (IntermediateFieldCharZeroCondition.trans submoduleZMod_2 f'.fg) tendstoGtAtTop_2
+  obtain ⟨D₁, f₁⟩ := finrankIdentity vEqZero (IntermediateFieldCharZeroCondition.trans argumentInProof_439 f'.fg) tendstoGtAtTop_2
   let e : τ ⊕ (Λ × Fin r) × κ ↪ (σ ⊕ τ) ⊕ (Λ × Fin r) × κ := Function.Embedding.inr.sumMap (Function.Embedding.refl _)
   have ez : Z (Sum.elim (algebraMap F Ω ∘ s) t) y ι ∘ e = Z t y ι := by ext (i | i) <;> rfl
   refine ((rel AlgebraicClosureCarrier F L _ _ _ D₁ D' e f₁ (by rw [ez]; exact f') ?_).2 O o _ _ _).1 (g.2 L ι finrankEqSubmodule D₁ f₁ O o.transitionMapImpl)

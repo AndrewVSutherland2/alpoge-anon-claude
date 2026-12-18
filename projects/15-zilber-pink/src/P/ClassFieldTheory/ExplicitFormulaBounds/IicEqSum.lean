@@ -19,13 +19,13 @@ theorem iicEqSum (F : ℂ → ℂ) (c : ℕ → ℂ) (m a b : ℕ) (Q : ℝ)
     ∑ n ∈ Finset.Iic ⌊x⌋₊, c n * ((x : ℂ) - n) =
       (m : ℂ) * (coreInProof_7 x 1 + coreInProof_7 x 0) - (a : ℂ) * ∑' k : ℕ, coreInProof_7 x (-(2 * (k : ℂ))) -
         (b : ℂ) * ∑' k : ℕ, coreInProof_7 x (-(2 * (k : ℂ) + 1)) - sumLePow F (coreInProof_7 x) := by
-  obtain ⟨hd, hgr, hz, -, hc, differentiableOnEqExp⟩ := hF
+  obtain ⟨hd, hgr, hz, -, hc, argumentInProof_397⟩ := hF
   have hG : ExpCondition_7 F := hgr
   have hreImpl : ∀ t : ℝ, (2 + (t : ℂ) * I).re = 2 := fun t => by simp
   have hLogBound_36 : ∀ t : ℝ, LSeries c (2 + t * I) =
       logLogDeriv m a b Q (2 + t * I) - logDeriv F (2 + t * I) := by
     intro t
-    rw [differentiableOnEqExp _ (by rw [hreImpl t]; norm_num)]
+    rw [argumentInProof_397 _ (by rw [hreImpl t]; norm_num)]
     ring
   let pairIdentity : ℝ → ℂ := fun t => coreInProof_7 x (2 + t * I)
   let g0Impl : ℝ → ℂ := fun t => coreInProof_7 x (2 + t * I) / (2 + t * I - 0)

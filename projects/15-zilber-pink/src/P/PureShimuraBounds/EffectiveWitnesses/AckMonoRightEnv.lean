@@ -65,7 +65,7 @@ theorem ackBound_7 {h : ℕ} (b : IsLarge R) (e : h ≤ 99 := by decide) : letI 
   exact (a _).trans ((J.ackBound_14 6 _ _).trans (ack_mono_right 7 (le_trans (by rw [pow_add]; omega) ((t r).trans (ack_mono_left r (by decide))))))
 theorem exit : SubmoduleSubringCondition_2 := fun w S D R r₀ _ s i r2 l => by
   letI := pxImpl R
-  have o : AllData := ⟨w.valuationSubringValuation, w.ch⟩
+  have o : AllData := ⟨w.zeroFreeStrip, w.ch⟩
   haveI := elimDistinct o i.abs
   have x : ((IsOpenIsConnectedCondition S D).depGt ((subringInProof_5 D).depGt (subringInProof_5 r₀))).p R :=
     ⟨⟨R, le_rfl, i⟩, ⟨⟨R, le_rfl, let ⟨_, _, h, _⟩ := i.env; h.1⟩, R, le_rfl, fun c => (i.valuationInProof_5 c).2.1⟩, l⟩

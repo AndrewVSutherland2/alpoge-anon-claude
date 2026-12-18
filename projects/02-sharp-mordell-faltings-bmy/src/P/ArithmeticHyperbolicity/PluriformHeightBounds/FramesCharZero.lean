@@ -16,20 +16,20 @@ theorem insertDistinct_2 {k K : Type} [Field k] [Field K] [Algebra k K] {Y : Mod
     intro h
     apply h0
     simp [existsSubalgebraAlgebraicIndependent, h]
-  have rEqZero : f 0 ≠ 0 := by
+  have argumentInProof_438 : f 0 ≠ 0 := by
     intro h
     apply h0
     simp [existsSubalgebraAlgebraicIndependent, h]
-  refine ⟨rEqZero, ?_⟩
+  refine ⟨argumentInProof_438, ?_⟩
   convert hg using 1
   funext l
   have h1 := hgf l
   simp only [existsSubalgebraAlgebraicIndependent, smul_smul] at h1
-  rw [div_eq_iff rEqZero]
+  rw [div_eq_iff argumentInProof_438]
   exact smul_left_injective K hT h1
 
 theorem formEqNull {K₀ : Type} [Field K₀] [CharZero K₀] {p M : ℕ} {τ₀ : Fin p → K₀}
-    (hτ : IsTranscendenceBasis ℚ τ₀) (f₀ : Fin (p + 1) → K₀) (rEqZero : f₀ 0 ≠ 0)
+    (hτ : IsTranscendenceBasis ℚ τ₀) (f₀ : Fin (p + 1) → K₀) (argumentInProof_438 : f₀ 0 ≠ 0)
     (hind : AlgebraicIndependent ℚ fun l : Fin p => f₀ l.succ / f₀ 0) (x : Fin (M + 1) → K₀) :
     ∃ (G : Finset K₀) (C₃ C₄ : ℝ), 0 ≤ C₃ ∧ ∀ (F : Type) [Field F] [NumberField F] (z : PointImpl K₀ F),
       (∀ a ∈ G, a ∈ z.A) → (∀ q : ℚ, (q : K₀) ∈ z.A ∧ z.val q = q) →
@@ -53,7 +53,7 @@ theorem formEqNull {K₀ : Type} [Field K₀] [CharZero K₀] {p M : ℕ} {τ₀
     exact z.A.mul_mem (hf _) hLogHeight_10
   set H := logHeight fun i => z.val (f₀ i)
   have hv0Impl : z.val (f₀ 0) * z.val (f₀ 0)⁻¹ = 1 := by
-    rw [← algebraMapInProof_2 z (hf 0) hLogHeight_10, mul_inv_cancel₀ rEqZero, valuationEqOne]
+    rw [← algebraMapInProof_2 z (hf 0) hLogHeight_10, mul_inv_cancel₀ argumentInProof_438, valuationEqOne]
   have hgvImpl : ∀ l, z.val (g l) = z.val (f₀ l.succ) / z.val (f₀ 0) := fun l => by
     rw [hgeImpl, algebraMapInProof_2 z (hf _) hLogHeight_10, eq_div_iff (left_ne_zero_of_mul_eq_one hv0Impl), mul_assoc,
       mul_comm (z.val (f₀ 0)⁻¹), hv0Impl, mul_one]
@@ -103,7 +103,7 @@ theorem framesCharZero : FramesCondition_8 := by
   obtain ⟨r, u, G₁, C₁, hu, logHeightInProof_9⟩ := arithmeticCondition_39 k K Y Δ p m τ f P ι h τ₀ f₀ hΔ hB
   obtain ⟨-, -, hf, hInjectiveEqRingHom, -⟩ := hB
   obtain ⟨hInsertDistinct_2, hAlgebraicIndependentIdentity_11⟩ := insertDistinct_2 Δ hΔ
-  have rEqZero : f₀ 0 ≠ 0 := fun h0 => hInsertDistinct_2 (by rw [← hf 0, h0, map_zero])
+  have argumentInProof_438 : f₀ 0 ≠ 0 := fun h0 => hInsertDistinct_2 (by rw [← hf 0, h0, map_zero])
   have hind : AlgebraicIndependent ℚ fun l : Fin p => f₀ l.succ / f₀ 0 := by
     have h1 : AlgebraicIndependent ℚ fun l : Fin p => f l.succ / f 0 :=
       hAlgebraicIndependentIdentity_11.restrictScalars (algebraMap ℚ k).injective
@@ -112,7 +112,7 @@ theorem framesCharZero : FramesCondition_8 := by
     funext l
     simp [hf, map_div₀]
   subst h
-  obtain ⟨G₀, C₃, C₄, hValuePos_31, hbound⟩ := formEqNull hInjectiveEqRingHom f₀ rEqZero hind P.x
+  obtain ⟨G₀, C₃, C₄, hValuePos_31, hbound⟩ := formEqNull hInjectiveEqRingHom f₀ argumentInProof_438 hind P.x
   set ε' := ε / ((1 + ε) * (m * C₃ + 1)) with logHeightInProof_21
   have hmC : 0 < (m : ℝ) * C₃ + 1 := by
     have := mul_nonneg (Nat.cast_nonneg (α := ℝ) m) hValuePos_31

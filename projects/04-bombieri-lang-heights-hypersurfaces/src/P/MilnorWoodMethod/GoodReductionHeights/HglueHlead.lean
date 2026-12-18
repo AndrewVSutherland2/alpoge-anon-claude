@@ -189,7 +189,7 @@ end Atlas
 
 
 theorem hglueHlead : SubalgebraConditionCondition_2 := by
-  intro G MonoSubringValuationSubringData hPowEqLeMulOfPosLeft k K _ _ _ _ n c P A a l R U elimSym_2 hglue differentiableOnEqExp hlead hElimIdentity_2 hR hRealEqTrue hm
+  intro G MonoSubringValuationSubringData hPowEqLeMulOfPosLeft k K _ _ _ _ n c P A a l R U elimSym_2 hglue argumentInProof_397 hlead hElimIdentity_2 hR hRealEqTrue hm
   have hy : Function.Injective (![0, 1] : Fin (0 + 2) → K) := by
     intro i j h
     fin_cases i <;> fin_cases j <;> simp_all
@@ -235,7 +235,7 @@ theorem hglueHlead : SubalgebraConditionCondition_2 := by
     simp only [Cone.integralIdentity_3, div_eq_mul_inv, mul_inv, inv_inv]
     exact ⟨mul_mem hvImpl hDivNatEqBy, mul_mem hviImpl hwl⟩
   obtain ⟨hHlead_4, hDimIdentityIdentity⟩ := hIdealIdentity_4 ω hlead hMem_38
-  obtain ⟨hHdisc_3, hExpIdentity_64⟩ := hIdealIdentity_4 _ differentiableOnEqExp hConeIdentity_18
+  obtain ⟨hHdisc_3, hExpIdentity_64⟩ := hIdealIdentity_4 _ argumentInProof_397 hConeIdentity_18
   have hdiscInProof_2 : ∀ γ, (T γ).MonoMonotoneFiniteSetoidData U := hcov.1
   have hdiff : ∀ γ, ∀ s ∈ R, DifferentiableOn ℂ (MvPolynomialAevalCondition.val s ∘ (T γ).ι) (T γ).mvPolynomialEqAdjoin :=
     fun γ => (hDistBound_9 (b γ) (T γ) (hdisc γ) (hdiscInProof_2 γ)).1
@@ -361,7 +361,7 @@ theorem hglueHlead : SubalgebraConditionCondition_2 := by
     have hS : 0 < ∑ j, B j := by
       by_contra hS
       nlinarith [not_lt.1 hS]
-    have differentiableOnEqExp : Real.log (detIdentity (φ.inlIdentity (P.w 3))) ≤ Real.log (∑ j, B j) + Real.log (detIdentity (φ.inlIdentity (P.w 2))) := by
+    have argumentInProof_397 : Real.log (detIdentity (φ.inlIdentity (P.w 3))) ≤ Real.log (∑ j, B j) + Real.log (detIdentity (φ.inlIdentity (P.w 2))) := by
       rw [← Real.log_mul hS.ne' h2.ne']
       exact Real.log_le_log h3 hle
     simp only [Pi.zero_apply, FilterCondition_2.θ, Pi.sub_apply, FilterCondition_2.vEqAlgebraicIndependent]

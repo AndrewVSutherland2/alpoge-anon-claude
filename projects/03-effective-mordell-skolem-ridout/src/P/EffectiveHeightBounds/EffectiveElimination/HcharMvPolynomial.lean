@@ -237,7 +237,7 @@ private theorem existsLamEval {L : Type} [Field L]
     (ι : MvPolynomial S ℤ →+* L)
     (hι : ι = ψ.comp (rename fun i : S => (i : Fin n)).toRingHom)
     (hinj : Function.Injective ι) (w : L) (hw : ψ (∑ l, C (lam l) * X l) = w)
-    (g : Polynomial (MvPolynomial S ℤ)) (hg : 0 < g.natDegree) (hEvalEqZero : g.eval₂ ι w = 0)
+    (g : Polynomial (MvPolynomial S ℤ)) (hg : 0 < g.natDegree) (argumentInProof_411 : g.eval₂ ι w = 0)
     (hminImpl : ∀ r : Polynomial (MvPolynomial S ℤ), r.eval₂ ι w = 0 →
       r.natDegree < g.natDegree → r = 0)
     (δ : MvPolynomial S ℤ) (h : Fin n → Polynomial (MvPolynomial S ℤ)) (hδ : δ ≠ 0)
@@ -289,7 +289,7 @@ private theorem existsLamEval {L : Type} [Field L]
   · rw [pderivEqPolynomial_6, ← map_mul, ← map_mul, ← map_add, hPolynomialIdentity_2]
     simp only [polynomialMvPolynomial_79, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C,
       AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
-  · exact (hψ _).mp (by rw [hkeyImpl]; exact hEvalEqZero)
+  · exact (hψ _).mp (by rw [hkeyImpl]; exact argumentInProof_411)
   · intro x _
     apply (hψ _).mp
     rw [map_sub, map_mul, lamIdentity_99, map_sub, map_mul, hkeyImpl,
@@ -351,10 +351,10 @@ private theorem existsAevalToRingHom_2 {L : Type} [Field L] [CharZero L]
     have hle : IntermediateField.adjoin (IntermediateField.adjoin ℚ (x '' ↑S)) {w} ≤ G :=
       IntermediateField.adjoin_simple_le_iff.mpr (Subfield.subset_closure (Or.inr rfl))
     exact hle (hmem i)
-  obtain ⟨g, hg, hEvalEqZero, finitePlace_25, δ, h, hδ, hh, D, U, B, hD, hPolynomialIdentity_2⟩ :=
+  obtain ⟨g, hg, argumentInProof_411, finitePlace_25, δ, h, hδ, hh, D, U, B, hD, hPolynomialIdentity_2⟩ :=
     coeToRingHomInProof_2 (MvPolynomial S ℤ) L hInjectiveEqIsFractionRing w hIsAlgebraicEqBy_30 n x hclos
-  rw [Polynomial.aeval_def] at hEvalEqZero
-  refine existsLamEval P ψ hψ S lam ι rfl hInjectiveEqIsFractionRing w hw g hg hEvalEqZero
+  rw [Polynomial.aeval_def] at argumentInProof_411
+  refine existsLamEval P ψ hψ S lam ι rfl hInjectiveEqIsFractionRing w hw g hg argumentInProof_411
     (fun r hr hd => finitePlace_25 r (by rw [Polynomial.aeval_def]; exact hr) hd) δ h hδ
     (fun i => ?_) D U B hD hPolynomialIdentity_2
   have hhi := hh i

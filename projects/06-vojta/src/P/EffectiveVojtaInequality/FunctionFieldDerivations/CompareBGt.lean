@@ -11,20 +11,20 @@ open Fintype (card)
 section Bounds
 variable {G : ℕ → ℕ}
 
-private lemma addBound_4 (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private lemma addBound_4 (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   calc b + 2 = (b + 2) ^ 1 := (pow_one _).symm
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-private lemma powBoundInProof_230 (hG : ValuationCondition G) (i b : ℕ) : G^[i] b ≤ G^[i + 1] b := by
+private lemma powBoundInProof_230 (hG : IsGrowthFunction G) (i b : ℕ) : G^[i] b ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   have := addBound_4 hG (G^[i] b)
   omega
 
-private lemma powLeSize (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') : G^[i] b ≤ G^[j] b' :=
+private lemma powLeSize (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') : G^[i] b ≤ G^[j] b' :=
   ((hG.1.iterate i) hb).trans (monotone_nat_of_le_succ (fun k => powBoundInProof_230 hG k b') hij)
 
-private lemma addLePow_108 (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+private lemma addLePow_108 (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x + y ≤ G^[i + 1] b ∧ x * y ≤ G^[i + 1] b ∧ x ^ y ≤ G^[i + 1] b ∧ G x ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   set m := G^[i] b
@@ -38,7 +38,7 @@ private lemma addLePow_108 (hG : ValuationCondition G) {i b x y : ℕ} (hx : x �
     _ ≤ G m := hG.2 m
   exact ⟨by nlinarith, (Nat.mul_le_mul hx hy).trans (by nlinarith), hpowImpl, hG.1 hx⟩
 
-private lemma xLePow_3 (hG : ValuationCondition G) {i j b x : ℕ} (hx : x ≤ G^[i] b) (hij : i ≤ j) : x ≤ G^[j] b :=
+private lemma xLePow_3 (hG : IsGrowthFunction G) {i j b x : ℕ} (hx : x ≤ G^[i] b) (hij : i ≤ j) : x ≤ G^[j] b :=
   hx.trans (powLeSize hG hij le_rfl)
 
 end Bounds
@@ -112,7 +112,7 @@ private lemma valueNonneg_2 {F : Type} [Field F] [NumberField F] (x : F) : 0 ≤
 private lemma logNonneg_2 (F : Type) [Field F] [NumberField F] : 0 ≤ Real.log |(discr F : ℝ)| :=
   Real.log_nonneg (by exact_mod_cast Int.one_le_abs (NumberField.discr_ne_zero (K := F)))
 
-private lemma mvPolynomialDistinct_11 {G : ℕ → ℕ} (hG : ValuationCondition G) (gate : SizedCardCondition G) {g : ℕ} {X : FieldCharZeroCharZeroContractionData} {τ γ μ : Type}
+private lemma mvPolynomialDistinct_11 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (gate : SizedCardCondition G) {g : ℕ} {X : FieldCharZeroCharZeroContractionData} {τ γ μ : Type}
     [Fintype τ] [Fintype γ] [Fintype μ] {y : τ → X.K} {c : γ → X.K} {w : μ → X.K} (hS : SizedImpl g X y c w)
     (B : Type) [Fintype B] (ξ : B → Fin X.s → X.K) (hB : card B ≤ g) (hξ : ∀ β i, AlgOfSize g y (ξ β i))
     (hNeInProof : ∀ β, matrixDet_2 X.D (ξ β) ≠ 0) :
@@ -142,7 +142,7 @@ private lemma mvPolynomialDistinct_11 {G : ℕ → ℕ} (hG : ValuationCondition
     linarith
   · exact gate g X τ γ μ y c w hS hs B ξ hB hξ hNeInProof
 
-private lemma subgroupIffMatrix {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) :
+private lemma subgroupIffMatrix {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) :
     (G g + G g * G (G g) * (g + 1)) * (2 * (g + 1)) ≤ G^[6] g ∧
     G g + G (G g) + G (g + g * (g + 1) ^ g) + G (G (g + g * (g + 1) ^ g)) + (2 * (g * g + g) + G g) ≤ G^[8] g ∧
     g + g * (g + 1) ^ g + 2 * (g + 1) + G (G (g + g * (g + 1) ^ g)) * (g + 1) ≤ G^[8] g := by
@@ -247,7 +247,7 @@ theorem compareBGt : LiftEffectiveFormCondition_2 := by
       hz _ (Finset.mem_union_right _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hx)))⟩
   have hgg' : g ≤ g' := by omega
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
-  have differentiableOnEqExp := logNonneg_2 F
+  have argumentInProof_397 := logNonneg_2 F
   have hM2 : 2 ≤ G' g' := by
     have := addBound_4 hG g'
     exact (by omega : 2 ≤ g' + 2).trans (this.trans ((powLeSize hG (by omega : 1 ≤ 99) le_rfl).trans (hL.2 g')))

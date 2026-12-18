@@ -82,7 +82,7 @@ theorem up (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (t : adjoin F (
   sub k F L K j gt (intermediateFieldEqTop_2 t) ⟨fun x => isAlgebraic_algebraMap (⟨x, (all t).ge mem_top⟩ : adjoin F (range j))⟩
 end
 
-theorem subgroupEquivEval [Algebra k L] [IsAlgClosed k] {W : IntermediateField k L} (h : W ≠ ⊥) {y : σ → W} (t : IsTranscendenceBasis k y) :
+theorem nonempty_of_isTranscendenceBasis [Algebra k L] [IsAlgClosed k] {W : IntermediateField k L} (h : W ≠ ⊥) {y : σ → W} (t : IsTranscendenceBasis k y) :
     Nonempty σ := by
   by_contra n
   rw [not_nonempty_iff, t.isEmpty_iff_isAlgebraic] at n

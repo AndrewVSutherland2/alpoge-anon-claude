@@ -207,10 +207,10 @@ theorem existsVAddJInv_3 (withTopInProof_5 : PrimeZModCondition) (extInProof_6 :
   have hp0 : 0 < p := (Fact.out : p.Prime).pos
   have hGermIdentity : modularFormDiscriminant P.τ = ι (algebraMap F L (jInv W)) := by
     obtain ⟨Λ₀, hRestrictScalarsEqBy, hτ, -⟩ := P.lattice
-    have hValueNeZero_15 : (W.map (ι.comp (algebraMap F L))).Δ ≠ 0 := by
+    have argumentInProof_429 : (W.map (ι.comp (algebraMap F L))).Δ ≠ 0 := by
       rw [WeierstrassCurve.map_Δ]
       exact (map_ne_zero _).2 hΔ
-    rw [jInvIdentity hJImpl _ hValueNeZero_15 Λ₀ hRestrictScalarsEqBy P.τ hτ]
+    rw [jInvIdentity hJImpl _ argumentInProof_429 Λ₀ hRestrictScalarsEqBy P.τ hτ]
     simp [jInv, WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ]
   have hj0 : jInv W ≠ 0 := by
     intro h

@@ -98,13 +98,13 @@ theorem evalDerivationNeZero_2 {F : Type} [Field F] [CharZero F] (𝒢 : Germ F)
   have hX : 2 ≤ X := hr.2.2.1
   have hX1 : 1 ≤ X := by omega
   have hALeL : a ≤ L := hr.2.1
-  have differentiableOnEqExp : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast hX1)
+  have argumentInProof_397 : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast hX1)
   have hsj : s = 𝒢.s := by simpa using Fintype.card_congr j
   have hT := ((injectiveAlgebraMap_25 F 𝒢 a X L).2.1 hX).2
   have hP := hRP F γ (Option (Fin s)) 𝒢 a X (L + 3) c (fun o => o.elim ϑ (𝒢.T ∘ j))
     (rename elimInr_69 ((optionEquivLeft ℤ (γ ⊕ Fin s)).symm f)) hr.1 (by omega) hX
     (by rw [Fintype.card_option, Fintype.card_fin]; have := hr.1; omega) hγ
-    (fun k => (hc k).trans (mul_le_mul_of_nonneg_right (by exact_mod_cast sizeBound_2 (by omega)) differentiableOnEqExp))
+    (fun k => (hc k).trans (mul_le_mul_of_nonneg_right (by exact_mod_cast sizeBound_2 (by omega)) argumentInProof_397))
     (fun o => by
       rcases o with _ | i
       · exact 𝒢.sizedInProof_2 hX1 le_rfl (by omega) hValuePos_4

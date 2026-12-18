@@ -157,14 +157,14 @@ theorem cNePolynomial (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondit
       have h1 := powEqLog E (Zd F j) (hZIdentity j)
       have hN1 : 1 ≤ F.S.N j := Nat.one_le_iff_ne_zero.2 (NeZero.ne _)
       have hj : (j : ℕ) ≤ F.r := by have h1 : (j : ℕ) < F.S.r := j.2; have h2 := F.r_eq; omega
-      have differentiableOnEqExp := logLePow_117 E (F.side j hj) hN1
+      have argumentInProof_397 := logLePow_117 E (F.side j hj) hN1
       have hc : (Fintype.card (expIdentity E.w.D (F.S.N j)) : ℝ) = (F.S.N j : ℝ) ^ Fintype.card E.w.D := by
         simp [expIdentity, Fintype.card_pi, ZMod.card]
-      have hAlgebraMapNeZero : 0 ≤ Real.log (F.S.N j : ℝ) := Real.log_nonneg (by exact_mod_cast hN1)
+      have argumentInProof_405 : 0 ≤ Real.log (F.S.N j : ℝ) := Real.log_nonneg (by exact_mod_cast hN1)
       have h2 : radius (entropyFiltration E.w.W (Zd F j)) ^ 2 ≤ (E.Z ^ 4) ^ 2 := by
         rw [h1, hc, Real.log_pow]
         calc ((Fintype.card E.w.D : ℕ) : ℝ) * Real.log (F.S.N j) ≤ E.Z * ((E.Z ^ 5 + 1) * E.Z) :=
-              mul_le_mul hd differentiableOnEqExp hAlgebraMapNeZero (by linarith)
+              mul_le_mul hd argumentInProof_397 argumentInProof_405 (by linarith)
           _ ≤ E.Z * (E.Z ^ 6 * E.Z) := by gcongr
           _ = (E.Z ^ 4) ^ 2 := by ring
       exact (pow_le_pow_iff_left₀ (valueNonneg _) (by positivity) (by norm_num)).1 h2

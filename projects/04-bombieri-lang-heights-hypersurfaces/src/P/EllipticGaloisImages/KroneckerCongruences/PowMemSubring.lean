@@ -23,7 +23,7 @@ private lemma zModIdentity_333 : zModStdAddChar p = (ZMod.stdAddChar (1 : ZMod p
 theorem powMemSubring (hl : l.Prime) (hσ : σ (zModStdAddChar p) = zModStdAddChar p ^ l) {c : ℂ}
     (hc : c ∈ subringInProof_6 p) : σ c - c ^ l ∈ addSubgroupInProof_11 (subringInProof_6 p) l := by
   set R := subringInProof_6 p
-  have hAlgebraMapNeZero : l ≠ 0 := hl.ne_zero
+  have argumentInProof_405 : l ≠ 0 := hl.ne_zero
   suffices h : ∃ r ∈ R, σ c = c ^ l + l * r by
     obtain ⟨r, hr, h⟩ := h
     exact ⟨r, hr, by rw [h]; ring⟩
@@ -32,7 +32,7 @@ theorem powMemSubring (hl : l.Prime) (hσ : σ (zModStdAddChar p) = zModStdAddCh
     rw [Set.mem_singleton_iff] at hx
     subst hx
     exact ⟨0, R.zero_mem, by rw [← zModIdentity_333, hσ]; ring⟩
-  | zero => exact ⟨0, R.zero_mem, by simp [hAlgebraMapNeZero]⟩
+  | zero => exact ⟨0, R.zero_mem, by simp [argumentInProof_405]⟩
   | one => exact ⟨0, R.zero_mem, by simp⟩
   | add x y hx hy ihx ihy =>
     obtain ⟨r, hr, hr'⟩ := ihx
@@ -45,7 +45,7 @@ theorem powMemSubring (hl : l.Prime) (hσ : σ (zModStdAddChar p) = zModStdAddCh
     obtain ⟨r, hr, hr'⟩ := ihx
     obtain ⟨t, ht, ht'⟩ := powIdentity_509 hl hx (R.neg_mem hx)
     refine ⟨t - r, R.sub_mem ht hr, ?_⟩
-    rw [add_neg_cancel, zero_pow hAlgebraMapNeZero] at ht'
+    rw [add_neg_cancel, zero_pow argumentInProof_405] at ht'
     rw [map_neg, hr']
     linear_combination ht'
   | mul x y hx hy ihx ihy =>

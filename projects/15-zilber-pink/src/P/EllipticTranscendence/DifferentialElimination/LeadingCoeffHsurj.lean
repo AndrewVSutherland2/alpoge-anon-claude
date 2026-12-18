@@ -75,12 +75,12 @@ theorem leadingCoeffHsurj {argumentInProof_168 FractionRingMvPolynomialCarrier :
       ⟨Submodule.IsPrincipal.generator 𝔭, Ideal.span_singleton_generator 𝔭⟩
     have hAddValuation_18 : ∀ x : A, x ∈ 𝔭 ↔ π ∣ x := fun x => by
       rw [← hspanImpl, Ideal.mem_span_singleton]
-    have hValueNeZero : π ≠ 0 := by
+    have argumentInProof_428 : π ≠ 0 := by
       rintro h0
       have := (hAddValuation_18 _).1 hLeadingCoeffEqIdeal
       rw [h0, zero_dvd_iff] at this
       exact hMapNeZeroIffDistinct this
-    have hPrimeEqIdeal : Prime π := (Ideal.span_singleton_prime hValueNeZero).1 (hspanImpl ▸ hWeightedHomogeneousComponent.isPrime)
+    have hPrimeEqIdeal : Prime π := (Ideal.span_singleton_prime argumentInProof_428).1 (hspanImpl ▸ hWeightedHomogeneousComponent.isPrime)
     have hDvdRflIdentity_4 : π ∈ 𝔭 := (hAddValuation_18 π).2 dvd_rfl
     have mulRingNorm : (P.map ι).natDegree = P.natDegree := natDegree_map_eq_of_injective hι P
     have hLeadingCoeffIdentity : (P.map ι).leadingCoeff = ι P.leadingCoeff := leadingCoeff_map_of_injective hι P
@@ -194,7 +194,7 @@ theorem leadingCoeffHsurj {argumentInProof_168 FractionRingMvPolynomialCarrier :
     have hAckBoundEqMvPolynomial : ackBound_4 ≠ 0 := by
       rintro rfl
       rw [map_zero] at kInProof
-      exact mul_ne_zero (hAlgebraMapNeRoot mulLePow distInProof_14) hValueNeZero kInProof.symm
+      exact mul_ne_zero (hAlgebraMapNeRoot mulLePow distInProof_14) argumentInProof_428 kInProof.symm
     have hAckBoundEqIdeal : ι ackBound_4 ∈ 𝔭 := by rw [kInProof]; exact Ideal.mul_mem_left _ _ hDvdRflIdentity_4
     have hPrimeEqBy_3 : ∀ x : ValuationSubringOverCondition, x ≠ 0 → ι x ∈ 𝔭 → ∃ ρ : ValuationSubringOverCondition, Prime ρ ∧ ρ ∣ x ∧ ι ρ ∈ 𝔭 := by
       intro x

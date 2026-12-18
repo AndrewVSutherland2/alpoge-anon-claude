@@ -208,11 +208,11 @@ theorem genLow : submoduleMatrixBinaryPolynomial := by
   obtain ⟨H, hH, hb⟩ := hb σ D
   obtain ⟨-, hom, cert⟩ := subgroupInProof_5 σ D.tosubmoduleInProof_22
   obtain ⟨t, G, hG⟩ := cert _ D.differentiableOnGtEval
-  obtain ⟨F, G', d1, d2, d3, mulLePow, valuationIdentity_8, ap, valueEqZero_18, hPrimrecGtZip⟩ := algebraMapIdentity_4 D.E D.differentiableOnGtEval D.prime D.hom hom D.maps G hG (J := D.J) rfl
+  obtain ⟨F, G', d1, d2, d3, mulLePow, valuationIdentity_8, ap, argumentInProof_441, hPrimrecGtZip⟩ := algebraMapIdentity_4 D.E D.differentiableOnGtEval D.prime D.hom hom D.maps G hG (J := D.J) rfl
   have sqrtInProof_3 : ∀ x ∈ D.P, ∀ i, x i = 1 → ∀ j, x j ∈ T := fun x hx i hi j =>
     (hT _).2 ⟨hx.2.2.1 j, ne_top_of_le_ne_top hH ((gamBound_5 hi j).trans (hb x hx))⟩
   obtain ⟨y, y1Impl, y2, ElimInrBindCondition⟩ := rangeEqTop D.y.uncurry T fun p => sqrtInProof_3 _ (D.mem p.1).1 0 (D.mem p.1).2 p.2
-  obtain ⟨s, b, top, mNePolynomial⟩ := valueGroupIdentity_2 (two_pos.trans_le D.two).ne' D.J F G' mulLePow valueEqZero_18 hPrimrecGtZip y y2
+  obtain ⟨s, b, top, mNePolynomial⟩ := valueGroupIdentity_2 (two_pos.trans_le D.two).ne' D.J F G' mulLePow argumentInProof_441 hPrimrecGtZip y y2
   obtain ⟨A, C₀, h0, h⟩ := sMemEval stepSub loc finInProof_2
     { s := s, M := D.M, κ := D.κ, δ := D.δ, b := b, top := top, reg := fun a => idealMemAdjoin a ((hT _).1 (ElimInrBindCondition a)).1, two := D.two
       pos := D.pos, I := D.J, hom := d1, aMemIntermediateField := d2, dim := d3.trans D.dim, F := F, isHomogeneousInProof := mulLePow, maps := valuationIdentity_8

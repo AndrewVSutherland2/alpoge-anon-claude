@@ -79,8 +79,8 @@ private lemma primeFactorsLeLog_2 {M : ℕ} (hM : 1 ≤ M) :
           Finset.pow_card_le_prod _ _ _ fun p hp => (Nat.prime_of_mem_primeFactors hp).two_le
       _ ≤ M := Nat.le_of_dvd (by omega) (Nat.prod_primeFactors_dvd M)
   have hR : (2 : ℝ) ^ M.primeFactors.card ≤ M := by exact_mod_cast hpowImpl
-  have differentiableOnEqExp := Real.log_le_log (by positivity) hR
-  rw [Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (by positivity) hR
+  rw [Real.log_pow] at argumentInProof_397
   have hl2Impl : (1 / 2 : ℝ) < log 2 := by have := Real.log_two_gt_d9; linarith
   have hk0Impl : (0 : ℝ) ≤ M.primeFactors.card := Nat.cast_nonneg _
   nlinarith
@@ -90,7 +90,7 @@ private lemma primeLeLog_2 {M : ℕ} (hM : 1 ≤ M) :
   obtain ⟨l, hl, hMDivisibility_2, hle⟩ := primeLePrimeFactors M (by omega)
   refine ⟨l, hl, hMDivisibility_2, ?_⟩
   have hk := primeFactorsLeLog_2 hM
-  have differentiableOnEqExp : 0 ≤ log (M : ℝ) := Real.log_nonneg (by exact_mod_cast hM)
+  have argumentInProof_397 : 0 ≤ log (M : ℝ) := Real.log_nonneg (by exact_mod_cast hM)
   have hPrimeFactorsIdentity_2 : (l : ℝ) ≤ 32 * ((M.primeFactors.card : ℝ) + 1) ^ 2 := by exact_mod_cast hle
   have hk1Impl : (M.primeFactors.card : ℝ) + 1 ≤ 2 * (1 + log M) := by linarith
   have hk0Impl : (0 : ℝ) ≤ (M.primeFactors.card : ℝ) + 1 := by positivity

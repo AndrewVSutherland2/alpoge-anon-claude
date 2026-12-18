@@ -14,7 +14,7 @@ private theorem valueEqZero_300 {K F' : Type} [Field K] [Field F'] (z : PointImp
   simp only [PointImpl.val, z.A.zero_mem, ↓reduceDIte]
   exact map_zero z.φ
 
-theorem matrixDetDistinct_4 (hG : ValuationCondition G) (hNormLeT_2 : HeightTransferImpl.FamValuationSubringCondition G)
+theorem matrixDetDistinct_4 (hG : IsGrowthFunction G) (hNormLeT_2 : HeightTransferImpl.FamValuationSubringCondition G)
     (hind : AlgebraicIndependent ℚ (P.x ∘ T)) {g₁ m k t N : ℕ} {u : Fin t → P.K} {f : Fin N → P.K}
     (hF : EqnCondition_2 P m k u f) (heightLeFinrank : SizedImpl P T g₁ m k u f) {F : Type} [Field F] [NumberField F]
     (z : PointImpl P.K F) (hz : AlgOfSizeCondition (G g₁) (P.x ∘ T) z) (w : FinitePlace F)
@@ -77,7 +77,7 @@ theorem matrixDetDistinct_4 (hG : ValuationCondition G) (hNormLeT_2 : HeightTran
     have hb₀ : ∀ i, P.x i / P.x b ∈ valuationSubringRatFunc_4 := fun i => (hmem _).2 (ha (Sum.inl i))
     have hMulLeAdd : (aeval (fun i => P.x i / P.x b) (P.g j))⁻¹ ∈ valuationSubringRatFunc_4 :=
       (hmem _).2 (ha (Sum.inr (Sum.inl ())))
-    obtain ⟨l, hLLeU, hAlgebraMapNeZero, hl1Impl, hl2Impl⟩ := existsHIAbsurd hF valuationSubringRatFunc_4 inrInProof_38 b hb₀ j hj0 hMulLeAdd U hU
+    obtain ⟨l, hLLeU, argumentInProof_405, hl1Impl, hl2Impl⟩ := existsHIAbsurd hF valuationSubringRatFunc_4 inrInProof_38 b hb₀ j hj0 hMulLeAdd U hU
     have key : ∀ d : P.K, d ≠ 0 → d ∈ valuationSubringRatFunc_4 → d⁻¹ ∈ valuationSubringRatFunc_4 → 1 ≤ O.valuation (algebraMap P.K _ d) := by
       intro d hd h1 h2
       rw [valuationEqOne_44 O ((map_ne_zero _).2 hd) ((hmem _).1 h1)
@@ -85,8 +85,8 @@ theorem matrixDetDistinct_4 (hG : ValuationCondition G) (hNormLeT_2 : HeightTran
     refine ⟨⟨l, hLLeU⟩, ?_⟩
     change 1 ≤ O.valuation (algebraMap P.K _ (if w (z.val (u l)) < 1 then u l else (u l)⁻¹))
     split_ifs
-    · exact key _ hAlgebraMapNeZero hl1Impl hl2Impl
-    · exact key _ (inv_ne_zero hAlgebraMapNeZero) hl2Impl (by rwa [inv_inv])
+    · exact key _ argumentInProof_405 hl1Impl hl2Impl
+    · exact key _ (inv_ne_zero argumentInProof_405) hl2Impl (by rwa [inv_inv])
   have ha : ∀ i, w.1 (z.val (a i)) ≤ 1 := by
     rintro (i | _ | l | l)
     · change w (z.val (P.x i / P.x b)) ≤ 1
@@ -98,13 +98,13 @@ theorem matrixDetDistinct_4 (hG : ValuationCondition G) (hNormLeT_2 : HeightTran
         exact div_le_one_of_le₀ (hb i) (apply_nonneg w _)
     · exact hj1
     · exact (show w (z.val (u l)) = 1 from l.2).le
-    · have hAlgebraMapNeZero : u l ≠ 0 := by
+    · have argumentInProof_405 : u l ≠ 0 := by
         intro h
         have h1 : w (z.val (u l)) = 1 := l.2
         rw [h, valueEqZero_300, map_zero] at h1
         exact zero_ne_one h1
       change w (z.val (u l)⁻¹) ≤ 1
-      rw [(cMembershipNe z hG hz (heightLeFinrank.unit l).1 (heightLeFinrank.unit l).2 hAlgebraMapNeZero).1, map_inv₀,
+      rw [(cMembershipNe z hG hz (heightLeFinrank.unit l).1 (heightLeFinrank.unit l).2 argumentInProof_405).1, map_inv₀,
         show w (z.val (u l)) = 1 from l.2, inv_one]
   obtain ⟨N₀, hN₀, hProdNeZeroIffDistinct_3, k, hk⟩ := hNormLeT_2 (indepInProof_9 P T hind) g₁ _ _ a c hFa hFc hvalImpl F z w.1 hz ha
   rw [oneIdentity_107, one_mul] at hk

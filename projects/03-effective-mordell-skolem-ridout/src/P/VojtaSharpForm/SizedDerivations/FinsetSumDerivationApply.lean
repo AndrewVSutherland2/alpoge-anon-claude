@@ -123,13 +123,13 @@ theorem notCardDim (germInProof_20 : MatrixDetNumberFieldCondition) (encodeInPro
     have hN : 8 * (𝒢.s + 1) ^ 2 ≤ 2 ^ size (dimInProof a 9 * L) :=
       (Nat.mul_le_mul_left 8 (Nat.pow_le_pow_left (by omega) 2)).trans (powLeSize_8 hL2)
     have realInProof_33 : (8 : ℝ) * ((𝒢.s : ℝ) + 1) ^ 2 ≤ ((2 ^ size (dimInProof a 9 * L) : ℕ) : ℝ) := by exact_mod_cast hN
-    have differentiableOnEqExp : (1 / 2 : ℝ) < Real.log X := by
+    have argumentInProof_397 : (1 / 2 : ℝ) < Real.log X := by
       have h2 : Real.log 2 ≤ Real.log X := Real.log_le_log (by norm_num) (by exact_mod_cast hX)
       have := Real.log_two_gt_d9
       linarith
     have hpos : (0 : ℝ) ≤ ((2 ^ size (dimInProof a 9 * L) : ℕ) : ℝ) := by positivity
     calc (4 : ℝ) * ((𝒢.s : ℝ) + 1) ^ 2 ≤ ((2 ^ size (dimInProof a 9 * L) : ℕ) : ℝ) * (1 / 2) := by linarith
-      _ ≤ ((2 ^ size (dimInProof a 9 * L) : ℕ) : ℝ) * Real.log X := mul_le_mul_of_nonneg_left differentiableOnEqExp.le hpos
+      _ ≤ ((2 ^ size (dimInProof a 9 * L) : ℕ) : ℝ) * Real.log X := mul_le_mul_of_nonneg_left argumentInProof_397.le hpos
       _ ≤ J := hDimIdentity_6.1
   have hJImpl : 0 ≤ J := le_trans (by positivity) hbig
   have hk : L + dimInProof a 2 ≤ dimInProof a 9 * L := dimBound_33 hL0Impl

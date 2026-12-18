@@ -262,17 +262,17 @@ public theorem existsNumberFieldOfModuleFinite {F : Type} [Field F] [NumberField
   have hna : IsNonarchimedean nIdentity_3 := fun a b => by
     simpa [hNMembership] using hvImpl.1 (a : AlgebraicClosure F) b
   obtain ⟨π, hπ⟩ := w.intValuation_exists_uniformizer
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     rw [map_zero] at hπ
     exact WithZero.exp_ne_zero hπ.symm
   let b₀ : 𝓞 N := algebraMap (𝓞 F) (𝓞 N) π
   have hb₀ : b₀ ≠ 0 := by
-    simpa [b₀] using hValueNeZero
+    simpa [b₀] using argumentInProof_428
   have valuationEqOneIffNotMem : nIdentity_3 (b₀ : N) < 1 := by
     have hcoe : ((b₀ : N) : AlgebraicClosure F) = algebraMap F (AlgebraicClosure F) (π : F) :=
       rfl
-    rw [hNMembership, hcoe, hvImpl.2.2.1 _ (by exact_mod_cast hValueNeZero)]
+    rw [hNMembership, hcoe, hvImpl.2.2.1 _ (by exact_mod_cast argumentInProof_428)]
     have hordImpl : vAdd w (π : F) = 1 := by
       simp [vAdd, HeightOneSpectrum.valuation_of_algebraMap, hπ]
     rw [hordImpl, zpow_neg_one]

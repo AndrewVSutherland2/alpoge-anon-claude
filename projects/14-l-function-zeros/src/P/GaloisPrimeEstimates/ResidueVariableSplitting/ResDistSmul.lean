@@ -80,10 +80,10 @@ theorem algebraMapInProof_9 {Γ : Type} {Z : MixedSampleSpace → Γ} (hZImpl : 
     nlinarith
   exact algebraMapInProof_25 w (setoidKer hZImpl) hN he he1 hn
 
-theorem algebraMapInProof_14 (B : FamElimInrDepNilData) {N e : ℝ} (hN : 1 ≤ N) (he : 0 < e) (he1 : e ≤ 1)
-    (hn : radius (B.existsCharZeroIsAlgClosed w.W) ≤ N) :
-    w.IsHomogeneousSubalgebraCondition (B.existsCharZeroIsAlgClosed w.W) (10 * N ^ 2 / e) (w.algebraMapInProof * (N + 1)) e := by
-  have hneg : B.existsCharZeroIsAlgClosed w.W = B.g • w.W.F (PartitionPath.negativeStep ⊤ B.I) := rfl
+theorem algebraMapInProof_14 (B : RenamedBlock) {N e : ℝ} (hN : 1 ≤ N) (he : 0 < e) (he1 : e ≤ 1)
+    (hn : radius (B.smulNegCoordinateFiltration w.W) ≤ N) :
+    w.IsHomogeneousSubalgebraCondition (B.smulNegCoordinateFiltration w.W) (10 * N ^ 2 / e) (w.algebraMapInProof * (N + 1)) e := by
+  have hneg : B.smulNegCoordinateFiltration w.W = B.g • w.W.F (PartitionPath.negativeStep ⊤ B.I) := rfl
   have hg : radius (B.g • w.W.F (PartitionPath.negativeStep ⊤ B.I)) = radius (w.W.F (PartitionPath.negativeStep ⊤ B.I)) := by
     have h := _root_.dist_smul B.g (w.W.F (PartitionPath.negativeStep ⊤ B.I)) (0 : w.W.M.F)
     rw [valueEqZero_4] at h

@@ -1,4 +1,4 @@
-import P.DiophantineApplications.PadicValuationGraphs.Complex
+import P.DiophantineApplications.PadicValuationGraphs.IsApproximateDerivation
 
 noncomputable section
 
@@ -154,10 +154,10 @@ theorem normIdentity_101 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p]
   have hex : ∃ n : ℕ, 0 < n ∧ ∃ x ∈ F, x ≠ 0 ∧ ‖x‖ ^ D = (p : ℝ) ^ (-(n : ℤ)) :=
     ⟨D, hD, _, hpF, hpne, hpD⟩
   set g := Nat.find hex with hgdef
-  obtain ⟨hg0, π, hIdealIdentity_10, hValueNeZero, hKaehlerDifferentialIdentity_3⟩ := Nat.find_spec hex
+  obtain ⟨hg0, π, hIdealIdentity_10, argumentInProof_428, hKaehlerDifferentialIdentity_3⟩ := Nat.find_spec hex
   have hdivImpl : ∀ x ∈ F, x ≠ 0 → ∀ k : ℤ, ‖x‖ ^ D = (p : ℝ) ^ (-k) → ∃ n : ℤ, k = g * n := by
     intro x hx hx0 k hk
-    obtain ⟨hm, hm0, hMLeD⟩ := powNeNorm p F D x π hx hIdealIdentity_10 hx0 hValueNeZero k g (-(k / g)) hk hKaehlerDifferentialIdentity_3
+    obtain ⟨hm, hm0, hMLeD⟩ := powNeNorm p F D x π hx hIdealIdentity_10 hx0 argumentInProof_428 k g (-(k / g)) hk hKaehlerDifferentialIdentity_3
     have hg : (g : ℤ) ≠ 0 := by exact_mod_cast hg0.ne'
     have hr : k + g * -(k / g) = k % g := by rw [Int.emod_def]; ring
     rw [hr] at hMLeD
@@ -176,7 +176,7 @@ theorem normIdentity_101 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p]
   have he0 : 0 < e := by
     have : (0 : ℤ) < g * e := by rw [← he]; exact_mod_cast hD
     exact pos_of_mul_pos_right this (by exact_mod_cast hg0.le)
-  have hRingHomIdentity_6 : 0 < ‖π‖ := norm_pos_iff.mpr hValueNeZero
+  have hRingHomIdentity_6 : 0 < ‖π‖ := norm_pos_iff.mpr argumentInProof_428
   refine ⟨π, hIdealIdentity_10, e.toNat, by omega, ?_, ?_⟩
   · refine (pow_left_inj₀ (by positivity) (norm_nonneg _) hD.ne').mp ?_
     rw [hpD, ← pow_mul, mul_comm, pow_mul, hKaehlerDifferentialIdentity_3, ← zpow_natCast, ← zpow_mul,
@@ -294,15 +294,15 @@ theorem normLeMax_17 {p : ℕ} [Fact p.Prime] (τ : ℝ) (hτ : τ ≤ 1) (a b :
     ‖a ^ (p ^ n) - b ^ (p ^ n)‖ ≤ (max ‖(p : PadicAlgCl p)‖ (τ ^ (p - 1))) ^ n * t := by
   have hp := (Fact.out : p.Prime)
   have inlInProof_57 : 0 ≤ τ := ht0Impl.trans hTBound_7
-  have hAlgebraMapNeZero : 0 ≤ max ‖(p : PadicAlgCl p)‖ (τ ^ (p - 1)) := le_max_of_le_left (norm_nonneg _)
+  have argumentInProof_405 : 0 ≤ max ‖(p : PadicAlgCl p)‖ (τ ^ (p - 1)) := le_max_of_le_left (norm_nonneg _)
   have hl1Impl : max ‖(p : PadicAlgCl p)‖ (τ ^ (p - 1)) ≤ 1 :=
     max_le (padicAlgClLtOne_4 p).le (pow_le_one₀ inlInProof_57 hτ)
   induction n with
   | zero => simpa using hab
   | succ n ih =>
     set l := max ‖(p : PadicAlgCl p)‖ (τ ^ (p - 1))
-    have hs0 : 0 ≤ l ^ n * t := mul_nonneg (pow_nonneg hAlgebraMapNeZero n) ht0Impl
-    have hDivMulCancelIdentity : l ^ n * t ≤ τ := (mul_le_of_le_one_left ht0Impl (pow_le_one₀ hAlgebraMapNeZero hl1Impl)).trans hTBound_7
+    have hs0 : 0 ≤ l ^ n * t := mul_nonneg (pow_nonneg argumentInProof_405 n) ht0Impl
+    have hDivMulCancelIdentity : l ^ n * t ≤ τ := (mul_le_of_le_one_left ht0Impl (pow_le_one₀ argumentInProof_405 hl1Impl)).trans hTBound_7
     have h := normLeMax_20 (a ^ (p ^ n)) (b ^ (p ^ n))
       (by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) hb) (l ^ n * t) ih (hDivMulCancelIdentity.trans hτ)
     rw [pow_succ, pow_mul, pow_mul]
@@ -328,7 +328,7 @@ theorem powEqNorm (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p] (Padic
   rw [← hτ] at hq
   have inlInProof_57 : 0 ≤ τ := hτ ▸ norm_nonneg _
   obtain ⟨l, hl⟩ : ∃ l, l = max ‖(p : PadicAlgCl p)‖ (τ ^ (p - 1)) := ⟨_, rfl⟩
-  have hAlgebraMapNeZero : 0 ≤ l := hl ▸ le_max_of_le_left (norm_nonneg _)
+  have argumentInProof_405 : 0 ≤ l := hl ▸ le_max_of_le_left (norm_nonneg _)
   have hl1Impl : l < 1 := hl ▸ max_lt (padicAlgClLtOne_4 p)
     (pow_lt_one₀ inlInProof_57 hq (by have := hp.two_le; omega))
   let s : ℕ → PadicAlgCl p := fun n => x ^ ((p ^ N) ^ n)
@@ -344,12 +344,12 @@ theorem powEqNorm (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p] (Padic
       have e : s (n + 1 + 1) - s (n + 1) = s (n + 1) ^ (p ^ N) - s n ^ (p ^ N) := by
         rw [hsucc (n + 1), ← hsucc n]
       rw [e]
-      have ht : τ * l ^ n ≤ τ := mul_le_of_le_one_right inlInProof_57 (pow_le_one₀ hAlgebraMapNeZero hl1Impl.le)
+      have ht : τ * l ^ n ≤ τ := mul_le_of_le_one_right inlInProof_57 (pow_le_one₀ argumentInProof_405 hl1Impl.le)
       have h := normLeMax_17 τ hq.le (s (n + 1)) (s n) (hs1 _) (τ * l ^ n)
-        (mul_nonneg inlInProof_57 (pow_nonneg hAlgebraMapNeZero n)) ht ih N
+        (mul_nonneg inlInProof_57 (pow_nonneg argumentInProof_405 n)) ht ih N
       rw [← hl] at h
       refine h.trans ?_
-      have : l ^ N ≤ l := pow_le_of_le_one hAlgebraMapNeZero hl1Impl.le hN.ne'
+      have : l ^ N ≤ l := pow_le_of_le_one argumentInProof_405 hl1Impl.le hN.ne'
       calc l ^ N * (τ * l ^ n) ≤ l * (τ * l ^ n) := by gcongr
         _ = τ * l ^ (n + 1) := by ring
   have auxInProof : CauchySeq s := by
@@ -375,7 +375,7 @@ theorem powEqNorm (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p] (Padic
       | succ n ih =>
         rw [← sub_add_sub_cancel (s (n + 1)) (s n) x]
         refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ih)
-        exact (hstepImpl n).trans (mul_le_of_le_one_right inlInProof_57 (pow_le_one₀ hAlgebraMapNeZero hl1Impl.le))
+        exact (hstepImpl n).trans (mul_le_of_le_one_right inlInProof_57 (pow_le_one₀ argumentInProof_405 hl1Impl.le))
     have ht : Filter.Tendsto (fun n => ‖s n - x‖) Filter.atTop (nhds ‖ω - x‖) :=
       (hlim.sub_const x).norm
     exact (le_of_tendsto' ht hbdImpl).trans_lt hq
@@ -824,11 +824,11 @@ theorem rEqZero_15 (p : ℕ) [Fact p.Prime] (π ζ : PadicAlgCl p) (e : ℕ) (he
   have hp0 : (p : PadicAlgCl p) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
   have hpn := padicAlgClLtOne_6 p
   have hpp : 0 < ‖(p : PadicAlgCl p)‖ := norm_pos_iff.mpr hp0
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     rw [norm_zero, zero_pow he.ne'] at hNormEqPadicAlgCl
     exact hpp.ne hNormEqPadicAlgCl
-  have hValuationEqZeroLtIff_5 : 0 < ‖π‖ := norm_pos_iff.mpr hValueNeZero
+  have hValuationEqZeroLtIff_5 : 0 < ‖π‖ := norm_pos_iff.mpr argumentInProof_428
   have primrecSuccPolynomial : ‖π‖ < 1 := (pow_lt_one_iff_of_nonneg (norm_nonneg _) he.ne').mp (hNormEqPadicAlgCl ▸ hpn)
   have hexpImpl : ∀ k, R.coeff k ≠ 0 → ∃ a : ℕ, ‖R.coeff k * π ^ k‖ = ‖π‖ ^ (e * a + k) := by
     intro k hk
@@ -845,7 +845,7 @@ theorem rEqZero_15 (p : ℕ) [Fact p.Prime] (π ζ : PadicAlgCl p) (e : ℕ) (he
   obtain ⟨mvPolynomialInProof, hMvPolynomialExistsMaxImage, hmax⟩ := Finset.exists_max_image _ (fun k => ‖R.coeff k * π ^ k‖) hS
   obtain ⟨hMemFilter_4, hk0Impl⟩ := Finset.mem_filter.mp hMvPolynomialExistsMaxImage
   have hpos : 0 < ‖R.coeff mvPolynomialInProof * π ^ mvPolynomialInProof‖ :=
-    norm_pos_iff.mpr (mul_ne_zero hk0Impl (pow_ne_zero _ hValueNeZero))
+    norm_pos_iff.mpr (mul_ne_zero hk0Impl (pow_ne_zero _ argumentInProof_428))
   have hlt : ∀ k ∈ (Finset.range e).erase mvPolynomialInProof, ‖R.coeff k * π ^ k‖ < ‖R.coeff mvPolynomialInProof * π ^ mvPolynomialInProof‖ := by
     intro k hk
     obtain ⟨hImPosIdentity, castHomIdentity⟩ := Finset.mem_erase.mp hk
@@ -894,11 +894,11 @@ theorem padicAlgClEqSum (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p] 
   have hp0 : (p : PadicAlgCl p) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
   have hpn := padicAlgClLtOne_6 p
   have hpp : 0 < ‖(p : PadicAlgCl p)‖ := norm_pos_iff.mpr hp0
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     rw [norm_zero, zero_pow he.ne'] at hNormEqPadicAlgCl
     exact hpp.ne hNormEqPadicAlgCl
-  have hValuationEqZeroLtIff_5 : 0 < ‖π‖ := norm_pos_iff.mpr hValueNeZero
+  have hValuationEqZeroLtIff_5 : 0 < ‖π‖ := norm_pos_iff.mpr argumentInProof_428
   have primrecSuccPolynomial : ‖π‖ < 1 := (pow_lt_one_iff_of_nonneg (norm_nonneg _) he.ne').mp (hNormEqPadicAlgCl ▸ hpn)
   have hPadicAlgCl_6 := rMemF p F ζ hζ
   have hlift : ∀ z ∈ F, ‖z‖ ≤ 1 → ∃ r ∈ subringPadicAlgCl p ζ, ∃ w ∈ F, ‖w‖ ≤ 1 ∧ z = r + π * w := by
@@ -915,7 +915,7 @@ theorem padicAlgClEqSum (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p] 
       · refine ⟨r, hr, (z - r) / π, div_mem hHcoordEachIdentity hπ, ?_, ?_⟩
         · rw [norm_div, hn, zpow_natCast, pow_succ, mul_div_assoc, div_self hValuationEqZeroLtIff_5.ne', mul_one]
           exact pow_le_one₀ (norm_nonneg _) primrecSuccPolynomial.le
-        · rw [mul_div_cancel₀ _ hValueNeZero]
+        · rw [mul_div_cancel₀ _ argumentInProof_428]
           ring
     · exfalso
       rw [hn, zpow_neg, zpow_natCast] at hzr
@@ -1243,11 +1243,11 @@ theorem padicAlgClDistinct (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[
   obtain ⟨hp0, hp1⟩ := padicAlgClPos_3 p
   have hn : ‖π‖ ^ e = ‖(p : PadicAlgCl p)‖ := by
     rw [← norm_pow, hNormEqPadicAlgCl, norm_mul, hu1, mul_one]
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     rw [norm_zero, zero_pow he.ne'] at hn
     exact hp0.ne hn
-  refine ⟨hValueNeZero, norm_pos_iff.mpr hValueNeZero, ?_, hn⟩
+  refine ⟨argumentInProof_428, norm_pos_iff.mpr argumentInProof_428, ?_, hn⟩
   by_contra hc
   have := one_le_pow₀ (n := e) (not_lt.mp hc)
   linarith
@@ -1270,7 +1270,7 @@ theorem padicAlgClNeZero_2 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[
     (e m : ℕ) (ζ π : PadicAlgCl p) (u : Polynomial (PadicAlgCl p))
     (hF : Frame p F e m ζ π u) :
     (e : PadicAlgCl p) - π * (Polynomial.derivative u).eval π / u.eval π ≠ 0 := by
-  obtain ⟨hValueNeZero, -, -, -⟩ := padicAlgClDistinct p F e m ζ π u hF
+  obtain ⟨argumentInProof_428, -, -, -⟩ := padicAlgClDistinct p F e m ζ π u hF
   obtain ⟨he, -, -, -, -, -, hu, hdegImpl, hNormEqPadicAlgCl, hu1, -, hmul, -⟩ := hF
   have hu0 : u.eval π ≠ 0 := by
     intro h
@@ -1313,7 +1313,7 @@ theorem padicAlgClNeZero_2 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[
     ring
   have hDe : (Polynomial.derivative E).eval π = 0 := by
     rcases mul_eq_zero.mp hPolynomialIdentity_15 with h | h
-    · exact absurd h hValueNeZero
+    · exact absurd h argumentInProof_428
     · exact h
   obtain ⟨S, -, hS⟩ := hmul _ hDrestrict hDe
   have hD0 : Polynomial.derivative E ≠ 0 := by
@@ -1342,7 +1342,7 @@ theorem coeffEqEval_12 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p] (
     (hF : Frame p F e m ζ π u) (x : PadicAlgCl p) (hx : x ∈ F) (hx0 : x ≠ 0) :
     ∃ q : ℤ × Polynomial (PadicAlgCl p), (∀ k, q.2.coeff k ∈ subringPadicAlgCl p ζ) ∧
       x = π ^ q.1 * q.2.eval π ∧ ‖q.2.eval π‖ = 1 := by
-  obtain ⟨hValueNeZero, hValuationEqZeroLtIff_5, -, -⟩ := padicAlgClDistinct p F e m ζ π u hF
+  obtain ⟨argumentInProof_428, hValuationEqZeroLtIff_5, -, -⟩ := padicAlgClDistinct p F e m ζ π u hF
   obtain ⟨-, -, -, -, -, hIdealIdentity_10, -, -, -, -, hexpImpl, -, hvalImpl⟩ := hF
   obtain ⟨n, hn⟩ := hvalImpl x hx hx0
   have iooCarrier_4 : π ^ n ∈ F := by
@@ -1351,7 +1351,7 @@ theorem coeffEqEval_12 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p] (
       exact pow_mem hIdealIdentity_10 k
     · rw [zpow_negSucc]
       exact inv_mem (pow_mem hIdealIdentity_10 _)
-  have hz0Impl : π ^ n ≠ 0 := zpow_ne_zero n hValueNeZero
+  have hz0Impl : π ^ n ≠ 0 := zpow_ne_zero n argumentInProof_428
   have hy : ‖x / π ^ n‖ = 1 := by
     rw [norm_div, norm_zpow, hn, div_self (zpow_ne_zero n hValuationEqZeroLtIff_5.ne')]
   obtain ⟨U, hU, hUe⟩ := hexpImpl (x / π ^ n) (div_mem hx iooCarrier_4) hy.le
@@ -1372,7 +1372,7 @@ theorem coeffEqPolynomial_5 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_
     ∃ P : Polynomial (PadicAlgCl p), ∃ j : ℕ, (∀ k, P.coeff k ∈ subringPadicAlgCl p ζ) ∧
       Polynomial.X ^ j ∣ P ∧ P.eval π = π ^ N * x ∧ ‖π‖ ^ j = ‖x‖ * ‖π‖ ^ N ∧
       π * (Polynomial.derivative P).eval π = π ^ N * x * ((N : PadicAlgCl p) + γ * l x) := by
-  obtain ⟨hValueNeZero, hValuationEqZeroLtIff_5, primrecSuccPolynomial, -⟩ := padicAlgClDistinct p F e m ζ π u hF
+  obtain ⟨argumentInProof_428, hValuationEqZeroLtIff_5, primrecSuccPolynomial, -⟩ := padicAlgClDistinct p F e m ζ π u hF
   obtain ⟨⟨n, U⟩, hU, hxU, extInProof, hLogLeLx⟩ := hl x hx hx0
   simp only at hU hxU extInProof hLogLeLx
   have hU0Impl : U.eval π ≠ 0 := by
@@ -1388,7 +1388,7 @@ theorem coeffEqPolynomial_5 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_
   set j := (n + N).toNat with hj
   have iooCarrier_5 : (j : ℤ) = n + N := Int.toNat_of_nonneg hnN
   have hpj : π ^ j = π ^ N * π ^ n := by
-    rw [← zpow_natCast, iooCarrier_5, zpow_add₀ hValueNeZero, zpow_natCast, mul_comm]
+    rw [← zpow_natCast, iooCarrier_5, zpow_add₀ argumentInProof_428, zpow_natCast, mul_comm]
   have hNormIdentity_58 : ‖π‖ ^ j = ‖x‖ * ‖π‖ ^ N := by
     rw [← norm_pow, hpj, norm_mul, norm_pow, norm_zpow, hxn, mul_comm]
   have hJLeK : (j : PadicAlgCl p) = (N : PadicAlgCl p) + (n : PadicAlgCl p) := by
@@ -1459,7 +1459,7 @@ theorem normLePadicAlgCl_8 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[
         ‖(p : PadicAlgCl p)‖ * ‖γ‖ * ‖π‖ ^ n)
     (a : PadicAlgCl p) (ha : a ∈ F) (b : PadicAlgCl p) (hb : b ∈ F) (ha0 : a ≠ 0)
     (hb0Impl : b ≠ 0) : ‖l (a * b) - l a - l b‖ ≤ ‖(p : PadicAlgCl p)‖ := by
-  obtain ⟨hValueNeZero, hValuationEqZeroLtIff_5, primrecSuccPolynomial, -⟩ := padicAlgClDistinct p F e m ζ π u hF
+  obtain ⟨argumentInProof_428, hValuationEqZeroLtIff_5, primrecSuccPolynomial, -⟩ := padicAlgClDistinct p F e m ζ π u hF
   obtain ⟨N, hN⟩ := powLeOne_29 hValuationEqZeroLtIff_5 primrecSuccPolynomial (max ‖a‖ ‖b‖)
   have hNa : ‖a‖ * ‖π‖ ^ N ≤ 1 :=
     (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)).trans hN
@@ -1515,7 +1515,7 @@ theorem normLePadicAlgCl_15 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_
         ‖(p : PadicAlgCl p)‖ * ‖γ‖ * ‖π‖ ^ n)
     (a : PadicAlgCl p) (ha : a ∈ F) (b : PadicAlgCl p) (hb : b ∈ F) :
     ‖(a + b) * l (a + b) - a * l a - b * l b‖ ≤ ‖(p : PadicAlgCl p)‖ * max ‖a‖ ‖b‖ := by
-  obtain ⟨hValueNeZero, hValuationEqZeroLtIff_5, primrecSuccPolynomial, -⟩ := padicAlgClDistinct p F e m ζ π u hF
+  obtain ⟨argumentInProof_428, hValuationEqZeroLtIff_5, primrecSuccPolynomial, -⟩ := padicAlgClDistinct p F e m ζ π u hF
   have hp0 := (padicAlgClPos_3 p).1
   by_cases ha0 : a = 0
   · subst ha0
@@ -1577,7 +1577,7 @@ theorem normLePadicAlgCl_14 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_
       ‖π * (Polynomial.derivative G).eval π - π * (Polynomial.derivative H).eval π‖ ≤
         ‖(p : PadicAlgCl p)‖ * ‖γ‖ * ‖π‖ ^ n) :
     ‖l p - 1‖ ≤ ‖(p : PadicAlgCl p)‖ := by
-  obtain ⟨hValueNeZero, hValuationEqZeroLtIff_5, primrecSuccPolynomial, hNormEqPadicAlgCl⟩ := padicAlgClDistinct p F e m ζ π u hF
+  obtain ⟨argumentInProof_428, hValuationEqZeroLtIff_5, primrecSuccPolynomial, hNormEqPadicAlgCl⟩ := padicAlgClDistinct p F e m ζ π u hF
   obtain ⟨hp0, hp1⟩ := padicAlgClPos_3 p
   have hF' := hF
   obtain ⟨he, -, -, -, -, -, hu, -, hHFInProof_13, hu1, -⟩ := hF'
@@ -1923,7 +1923,7 @@ theorem normLeOneInProof_41 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_
 
 theorem normLePadicAlgCl_10 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p] (PadicAlgCl p))
     (l : PadicAlgCl p → PadicAlgCl p) (hl : ValuationCondition p F l) (π : PadicAlgCl p) (hπ : π ∈ F)
-    (hValueNeZero : π ≠ 0) (k : ℕ) : ‖l (π ^ k) - k * l π‖ ≤ ‖(p : PadicAlgCl p)‖ := by
+    (argumentInProof_428 : π ≠ 0) (k : ℕ) : ‖l (π ^ k) - k * l π‖ ≤ ‖(p : PadicAlgCl p)‖ := by
   induction k with
   | zero =>
     have h := hl.1 1 (one_mem F) 1 (one_mem F) one_ne_zero one_ne_zero
@@ -1932,7 +1932,7 @@ theorem normLePadicAlgCl_10 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_
     rw [e1, norm_neg] at h
     exact h
   | succ k ih =>
-    have h := hl.1 (π ^ k) (pow_mem hπ k) π hπ (pow_ne_zero k hValueNeZero) hValueNeZero
+    have h := hl.1 (π ^ k) (pow_mem hπ k) π hπ (pow_ne_zero k argumentInProof_428) argumentInProof_428
     have e1 : l (π ^ (k + 1)) - ((k + 1 : ℕ) : PadicAlgCl p) * l π =
         (l (π ^ k * π) - l (π ^ k) - l π) + (l (π ^ k) - k * l π) := by
       rw [pow_succ]; push_cast; ring
@@ -1941,7 +1941,7 @@ theorem normLePadicAlgCl_10 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_
 
 theorem normLePadicAlgCl_13 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p] (PadicAlgCl p))
     (l : PadicAlgCl p → PadicAlgCl p) (hl : ValuationCondition p F l) (π : PadicAlgCl p) (hπ : π ∈ F)
-    (hValueNeZero : π ≠ 0) (primrecSuccPolynomial : ‖π‖ ≤ 1) (r : PadicAlgCl p) (hGt_12 : r ∈ F) (hr1 : ‖r‖ ≤ 1)
+    (argumentInProof_428 : π ≠ 0) (primrecSuccPolynomial : ‖π‖ ≤ 1) (r : PadicAlgCl p) (hGt_12 : r ∈ F) (hr1 : ‖r‖ ≤ 1)
     (hrlImpl : ‖r * l r‖ ≤ ‖(p : PadicAlgCl p)‖) (k : ℕ) :
     ‖r * π ^ k * l (r * π ^ k) - k * r * π ^ k * l π‖ ≤ ‖(p : PadicAlgCl p)‖ := by
   by_cases hr0 : r = 0
@@ -1949,8 +1949,8 @@ theorem normLePadicAlgCl_13 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_
     have e0 : (0 : PadicAlgCl p) * π ^ k * l (0 * π ^ k) - k * 0 * π ^ k * l π = 0 := by ring
     rw [e0, norm_zero]
     exact norm_nonneg _
-  · have h1 := hl.1 r hGt_12 (π ^ k) (pow_mem hπ k) hr0 (pow_ne_zero k hValueNeZero)
-    have h2 := normLePadicAlgCl_10 p F l hl π hπ hValueNeZero k
+  · have h1 := hl.1 r hGt_12 (π ^ k) (pow_mem hπ k) hr0 (pow_ne_zero k argumentInProof_428)
+    have h2 := normLePadicAlgCl_10 p F l hl π hπ argumentInProof_428 k
     have hpk : ‖π ^ k‖ ≤ 1 := by rw [norm_pow]; exact pow_le_one₀ (norm_nonneg _) primrecSuccPolynomial
     have hNormEqBy_35 : ‖r * π ^ k‖ ≤ 1 := by
       rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) hr1).trans hpk
@@ -1965,7 +1965,7 @@ theorem normLePadicAlgCl_13 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_
 
 theorem sumLePadicAlgCl (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p] (PadicAlgCl p))
     (l : PadicAlgCl p → PadicAlgCl p) (hl : ValuationCondition p F l) (π : PadicAlgCl p) (hπ : π ∈ F)
-    (hValueNeZero : π ≠ 0) (primrecSuccPolynomial : ‖π‖ ≤ 1) (a : ℕ → PadicAlgCl p)
+    (argumentInProof_428 : π ≠ 0) (primrecSuccPolynomial : ‖π‖ ≤ 1) (a : ℕ → PadicAlgCl p)
     (ha : ∀ k, a k ∈ F ∧ ‖a k‖ ≤ 1 ∧ ‖a k * l (a k)‖ ≤ ‖(p : PadicAlgCl p)‖) (s : Finset ℕ) :
     (∑ k ∈ s, a k * π ^ k) ∈ F ∧ ‖∑ k ∈ s, a k * π ^ k‖ ≤ 1 ∧
       ‖(∑ k ∈ s, a k * π ^ k) * l (∑ k ∈ s, a k * π ^ k) -
@@ -1985,7 +1985,7 @@ theorem sumLePadicAlgCl (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p] 
       rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (ha j).2.1).trans hpj
     refine ⟨add_mem htF modMonomialInProof, (normLeMax_12 p _ _).trans (max_le ht1Impl hS1), ?_⟩
     have h2 := hl.2.1 (a j * π ^ j) htF S modMonomialInProof
-    have h3 := normLePadicAlgCl_13 p F l hl π hπ hValueNeZero primrecSuccPolynomial (a j) (ha j).1 (ha j).2.1 (ha j).2.2 j
+    have h3 := normLePadicAlgCl_13 p F l hl π hπ argumentInProof_428 primrecSuccPolynomial (a j) (ha j).1 (ha j).2.1 (ha j).2.2 j
     have e1 : (a j * π ^ j + S) * l (a j * π ^ j + S) -
         ((j : PadicAlgCl p) * a j * π ^ j + T) * l π =
         ((a j * π ^ j + S) * l (a j * π ^ j + S) - a j * π ^ j * l (a j * π ^ j) - S * l S) +
@@ -1997,14 +1997,14 @@ theorem sumLePadicAlgCl (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p] 
 
 theorem padicAlgClBound_4 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[p] (PadicAlgCl p))
     (L : PadicAlgCl p → PadicAlgCl p) (hL : ValuationCondition p F L) (π : PadicAlgCl p) (hπ : π ∈ F)
-    (hValueNeZero : π ≠ 0) (e : ℕ) (v : PadicAlgCl p) (hFInProof_2 : v ∈ F) (hv1 : ‖v‖ = 1)
+    (argumentInProof_428 : π ≠ 0) (e : ℕ) (v : PadicAlgCl p) (hFInProof_2 : v ∈ F) (hv1 : ‖v‖ = 1)
     (hNormEqPadicAlgCl : π ^ e = (p : PadicAlgCl p) * v) (T : PadicAlgCl p)
     (hP : ‖v * L v - T * L π‖ ≤ ‖(p : PadicAlgCl p)‖) :
     ‖((e : PadicAlgCl p) - T / v) * L π - 1‖ ≤ ‖(p : PadicAlgCl p)‖ := by
   have hv0Impl : v ≠ 0 := by
     intro h; rw [h, norm_zero] at hv1; exact zero_ne_one hv1
   have hpne : (p : PadicAlgCl p) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
-  have hA := normLePadicAlgCl_10 p F L hL π hπ hValueNeZero e
+  have hA := normLePadicAlgCl_10 p F L hL π hπ argumentInProof_428 e
   rw [hNormEqPadicAlgCl] at hA
   have hB := hL.1 (p : PadicAlgCl p) (natCast_mem F p) v hFInProof_2 hpne hv0Impl
   have hC := hL.2.2.1
@@ -2051,7 +2051,7 @@ theorem normLePadicAlgCl_5 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[
   have hpne : (p : PadicAlgCl p) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
   have hnπ : ‖π‖ ^ e = ‖(p : PadicAlgCl p)‖ := by
     rw [← norm_pow, hNormEqPadicAlgCl, norm_mul, hu1, mul_one]
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     intro h
     rw [h, norm_zero, zero_pow he.ne'] at hnπ
     exact hpne (norm_eq_zero.mp hnπ.symm)
@@ -2067,18 +2067,18 @@ theorem normLePadicAlgCl_5 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[
         ‖U.eval π * l (U.eval π) - T * l π‖ ≤ ‖(p : PadicAlgCl p)‖ ∧
         ‖U.eval π * l' (U.eval π) - T * l' π‖ ≤ ‖(p : PadicAlgCl p)‖ := by
     intro U hU
-    obtain ⟨h1, h2, h3⟩ := sumLePadicAlgCl p F l hl π hIdealIdentity_10 hValueNeZero primrecSuccPolynomial U.coeff
+    obtain ⟨h1, h2, h3⟩ := sumLePadicAlgCl p F l hl π hIdealIdentity_10 argumentInProof_428 primrecSuccPolynomial U.coeff
       (fun k => ⟨(hRLeG _ (hU k)).1, (hRLeG _ (hU k)).2, hR _ (hU k)⟩)
       (Finset.range (U.natDegree + 1))
-    obtain ⟨-, -, h4⟩ := sumLePadicAlgCl p F l' hl' π hIdealIdentity_10 hValueNeZero primrecSuccPolynomial U.coeff
+    obtain ⟨-, -, h4⟩ := sumLePadicAlgCl p F l' hl' π hIdealIdentity_10 argumentInProof_428 primrecSuccPolynomial U.coeff
       (fun k => ⟨(hRLeG _ (hU k)).1, (hRLeG _ (hU k)).2, hR' _ (hU k)⟩)
       (Finset.range (U.natDegree + 1))
     rw [Polynomial.eval_eq_sum_range]
     exact ⟨_, h1, h2, h3, h4⟩
   obtain ⟨ComapIdentitySubmoduleCondition_2, hFInProof_2, -, hPl, hIsDiscreteValuationRing⟩ := aevalEqEvalEval u hu
   obtain ⟨c, hc1, hcnImpl, hcb⟩ := padicAlgClEqA p _ _ _
-    (padicAlgClBound_4 p F l hl π hIdealIdentity_10 hValueNeZero e _ hFInProof_2 hu1 hNormEqPadicAlgCl ComapIdentitySubmoduleCondition_2 hPl)
-    (padicAlgClBound_4 p F l' hl' π hIdealIdentity_10 hValueNeZero e _ hFInProof_2 hu1 hNormEqPadicAlgCl ComapIdentitySubmoduleCondition_2 hIsDiscreteValuationRing)
+    (padicAlgClBound_4 p F l hl π hIdealIdentity_10 argumentInProof_428 e _ hFInProof_2 hu1 hNormEqPadicAlgCl ComapIdentitySubmoduleCondition_2 hPl)
+    (padicAlgClBound_4 p F l' hl' π hIdealIdentity_10 argumentInProof_428 e _ hFInProof_2 hu1 hNormEqPadicAlgCl ComapIdentitySubmoduleCondition_2 hIsDiscreteValuationRing)
   have hValuationEqOne : ∀ y ∈ F, ‖y‖ = 1 → ‖c * l' y - l y‖ ≤ ‖(p : PadicAlgCl p)‖ := by
     intro y nonnegativeGt hy1
     obtain ⟨U, hU, hyU⟩ := hrep y nonnegativeGt hy1.le
@@ -2095,8 +2095,8 @@ theorem normLePadicAlgCl_5 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[
     have e1 : c * l' (π ^ k) - l (π ^ k) = (c * (l' (π ^ k) - k * l' π) - (l (π ^ k) - k * l π))
         + k * (c * l' π - l π) := by ring
     rw [e1, hcb, sub_self, mul_zero, add_zero]
-    exact normLePadicAlgCl_9 p c _ _ hcnImpl (normLePadicAlgCl_10 p F l' hl' π hIdealIdentity_10 hValueNeZero k)
-      (normLePadicAlgCl_10 p F l hl π hIdealIdentity_10 hValueNeZero k)
+    exact normLePadicAlgCl_9 p c _ _ hcnImpl (normLePadicAlgCl_10 p F l' hl' π hIdealIdentity_10 argumentInProof_428 k)
+      (normLePadicAlgCl_10 p F l hl π hIdealIdentity_10 argumentInProof_428 k)
   have hMulEqRed : ∀ a ∈ F, ∀ b ∈ F, a ≠ 0 → b ≠ 0 →
       ‖(c * l' (a * b) - l (a * b)) - (c * l' a - l a) - (c * l' b - l b)‖ ≤
         ‖(p : PadicAlgCl p)‖ := by
@@ -2107,10 +2107,10 @@ theorem normLePadicAlgCl_5 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[
     exact normLePadicAlgCl_9 p c _ _ hcnImpl (hl'.1 a ha b hb ha0 hb0Impl) (hl.1 a ha b hb ha0 hb0Impl)
   refine ⟨c, hc1, fun x hxF hx0 => ?_⟩
   obtain ⟨n, hn⟩ := hvalImpl x hxF hx0
-  have hPowNePowNeZero_9 : ‖π‖ ≠ 0 := norm_ne_zero_iff.mpr hValueNeZero
+  have hPowNePowNeZero_9 : ‖π‖ ≠ 0 := norm_ne_zero_iff.mpr argumentInProof_428
   obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg n
   · rw [zpow_natCast] at hn
-    have hPowNePowNeZero_4 : π ^ k ≠ 0 := pow_ne_zero k hValueNeZero
+    have hPowNePowNeZero_4 : π ^ k ≠ 0 := pow_ne_zero k argumentInProof_428
     have nonnegativeGt : x / π ^ k ∈ F := div_mem hxF (pow_mem hIdealIdentity_10 k)
     have hy1 : ‖x / π ^ k‖ = 1 := by
       rw [norm_div, norm_pow, hn, div_self (pow_ne_zero k hPowNePowNeZero_9)]
@@ -2123,7 +2123,7 @@ theorem normLePadicAlgCl_5 (p : ℕ) [Fact p.Prime] (F : IntermediateField ℚ_[
     rw [e1]
     exact normLeB_13 p _ _ _ _ h1 (hValuationEqOne _ nonnegativeGt hy1) (hDpow k)
   · rw [zpow_neg, zpow_natCast] at hn
-    have hPowNePowNeZero_4 : π ^ k ≠ 0 := pow_ne_zero k hValueNeZero
+    have hPowNePowNeZero_4 : π ^ k ≠ 0 := pow_ne_zero k argumentInProof_428
     have nonnegativeGt : x * π ^ k ∈ F := mul_mem hxF (pow_mem hIdealIdentity_10 k)
     have hy1 : ‖x * π ^ k‖ = 1 := by
       rw [norm_mul, norm_pow, hn, inv_mul_cancel₀ (pow_ne_zero k hPowNePowNeZero_9)]
@@ -2212,9 +2212,9 @@ theorem normLePadicAlgCl_2 (p : ℕ) [Fact p.Prime] : ∃ l : PadicAlgCl p → P
     intro n l hl
     have := hfin n
     have := hfin (n + 1)
-    obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ := linearIndepOnMemSubmodule p (Fs (n + 1))
-    obtain ⟨c, hc, hclImpl⟩ := normLePadicAlgCl p (Fs n) hl (valuationCondition_6 (hmono (Nat.le_succ n)) hAlgebraMapNeZero)
-    exact ⟨fun x => c * analyticAtInProof x, valuationConditionGtMul hAlgebraMapNeZero hc, hclImpl⟩
+    obtain ⟨analyticAtInProof, argumentInProof_405⟩ := linearIndepOnMemSubmodule p (Fs (n + 1))
+    obtain ⟨c, hc, hclImpl⟩ := normLePadicAlgCl p (Fs n) hl (valuationCondition_6 (hmono (Nat.le_succ n)) argumentInProof_405)
+    exact ⟨fun x => c * analyticAtInProof x, valuationConditionGtMul argumentInProof_405 hc, hclImpl⟩
   choose rangeEqD hSuccAbove using step
   have h0 : ∃ l : PadicAlgCl p → PadicAlgCl p, ValuationCondition p (Fs 0) l := by
     have := hfin 0

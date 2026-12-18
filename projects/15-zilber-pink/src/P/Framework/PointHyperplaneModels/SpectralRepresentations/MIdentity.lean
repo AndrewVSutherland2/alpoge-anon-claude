@@ -91,7 +91,7 @@ theorem mIdentity_3 {m m' : Measure ℝ} [IsFiniteMeasure m] [IsFiniteMeasure m'
       Real.logb_rpow hb0Impl (by exact_mod_cast hp.ne')] at hh
     exact le_of_mul_le_mul_left hh (pow_pos hpos 2)
   refine ArithmeticProofFramework.ResidueGeometry.constCountableGe h h' fun l hl => ?_
-  simp only [ArithmeticProofFramework.ResidueGeometry.BoundedWeight.measureLogbPrime, ArithmeticProofFramework.ResidueGeometry.BoundedWeight.const, ArithmeticProofFramework.ResidueGeometry.BoundedWeight.logbPrime_2,
+  simp only [ArithmeticProofFramework.ResidueGeometry.BoundedWeight.roundingDeviationSq, ArithmeticProofFramework.ResidueGeometry.BoundedWeight.const, ArithmeticProofFramework.ResidueGeometry.BoundedWeight.roundUpToScaledPow,
     NNReal.coe_eq_zero, hl.ne', ite_false]
   rw [logbEqLogbMeasure hp h (NNReal.coe_pos.2 hl), logbEqLogbMeasure hp h' (NNReal.coe_pos.2 hl),
     logbMeasureIdentity hp hm argumentInProof_374]

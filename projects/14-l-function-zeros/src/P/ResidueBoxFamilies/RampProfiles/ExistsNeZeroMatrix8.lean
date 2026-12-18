@@ -100,7 +100,7 @@ theorem existsNeZeroMatrix_4 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
     nlinarith
   have hθ : (((1 / 10 : ℝ≥0)) : ℝ) = 1 / 10 := by norm_num
   have h10Impl : (((10 : ℝ≥0)) : ℝ) = 10 := by norm_num
-  have differentiableOnEqExp : Real.log (2 * Θ / δ') ≤ 3 * Θ := by
+  have argumentInProof_397 : Real.log (2 * Θ / δ') ≤ 3 * Θ := by
     have hpos : 0 < 2 * Θ / δ' := by rw [hLe_2]; positivity
     have hle : 2 * Θ / δ' ≤ sc.T ^ 3 := by
       rw [hLe_2, div_le_iff₀ (by positivity)]

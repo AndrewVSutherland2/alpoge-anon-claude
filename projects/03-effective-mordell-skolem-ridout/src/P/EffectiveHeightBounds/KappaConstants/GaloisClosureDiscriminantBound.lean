@@ -326,7 +326,7 @@ theorem factorialInProof_110 : NumberFieldFinrankCondition_128 factorialInProof_
     have h2 := Real.log_le_self (Nat.cast_nonneg N : (0 : ℝ) ≤ N)
     nlinarith [Nat.cast_nonneg (α := ℝ) N]
   have hH0 : H ≠ 0 := (zero_lt_one.trans_le expInProof_149).ne'
-  have differentiableOnEqExp : Real.log |(discr M : ℝ)| ≤
+  have argumentInProof_397 : Real.log |(discr M : ℝ)| ≤
       2 * Real.log (N.factorial : ℝ) + 2 * ((N : ℝ) * (d * d)) * Real.log H := by
     calc Real.log |(discr M : ℝ)| ≤ Real.log (((N.factorial : ℝ) * (H ^ (d * d)) ^ N) ^ 2) :=
           Real.log_le_log hDiscrEqBy_2 hD

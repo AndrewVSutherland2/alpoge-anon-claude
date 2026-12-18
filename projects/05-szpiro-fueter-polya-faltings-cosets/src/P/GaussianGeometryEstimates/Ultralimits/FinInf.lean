@@ -14,21 +14,21 @@ open RadialMetricAction
 
 theorem ArakelovDegree.logBound_292 {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {ι : Type} [Fintype ι] {s : ι → Finset Nat.Primes}
     (hs : Pairwise fun a a' => Disjoint (s a) (s a')) (n : ι → ∀ ℓ, A.X ℓ) (hn : ∀ a ℓ, (A.pl ℓ).integralIdentity (n a ℓ) = 0)
-    {y z : A.M.F} {ρ : ℕ} (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : BinaryForms.IsIntegerStepWithin y ρ) (hz : BinaryForms.IsIntegerStepWithin z ρ) :
+    {y z : A.M.F} {ρ : ℕ} (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : BinaryForms.IsIntegerStepWithin y ρ) (hz : BinaryForms.IsIntegerStepWithin z ρ) :
     d.primesLog y z ≤ d.D y + d.D z - d.D (y ⊞₂ z) - ∑ a,
       (∑ ℓ ∈ s a, Real.log ℓ * (A.pl ℓ).b y (n a ℓ) + ∑ ℓ ∈ s a, Real.log ℓ * (A.pl ℓ).b z (n a ℓ) -
         ∑ ℓ ∈ s a, Real.log ℓ * (A.pl ℓ).b (y ⊞₂ z) (n a ℓ)) := by
   classical
   have my := supportMonomialIff.2 hy
   have idealMvPolynomial := supportMonomialIff.2 hz
-  have part := (d.summableGtLog_2 one_pos xEqZero subringInProof_8 my idealMvPolynomial).sum_le_tsum (Finset.univ.biUnion s) fun ℓ _ =>
+  have part := (d.summableGtLog_2 one_pos argumentInProof_444 subringInProof_8 my idealMvPolynomial).sum_le_tsum (Finset.univ.biUnion s) fun ℓ _ =>
     mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg ℓ y z)
   rw [Finset.sum_biUnion fun a _ a' _ ne => hs ne] at part
   refine sub_le_sub_left (le_trans (Finset.sum_le_sum fun a _ => ?_) part) _
   rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
   refine Finset.sum_le_sum fun ℓ _ => ?_
   rw [← mul_add, ← mul_sub]
-  exact mul_le_mul_of_nonneg_left (by linarith [d.localBoxSumDefectBound_3 one_pos xEqZero subringInProof_8 my idealMvPolynomial ℓ (n a ℓ) (hn a ℓ)])
+  exact mul_le_mul_of_nonneg_left (by linarith [d.localBoxSumDefectBound_3 one_pos argumentInProof_444 subringInProof_8 my idealMvPolynomial ℓ (n a ℓ) (hn a ℓ)])
     (Real.log_natCast_nonneg _)
 
 namespace Ultralimits
@@ -121,7 +121,7 @@ variable {ι : Type} [Fintype ι] {𝔭 : ι → valuationSubringInProof} (h : �
   (hd : Pairwise fun a a' => (𝔭 a).LinearIndependentCondition_2 R (𝔭 a')) (p : ∀ a, (S.surjectiveIffValuation (𝔭 a)).B)
 include h hd
 
-theorem depthLeAdd_2 {a₀ : ℝ≥0} (hx : x ∈ S.isBoundedAtImInftyGtModularForm a₀) (hz : z ∈ S.isBoundedAtImInftyGtModularForm a₀) :
+theorem depthLeAdd_2 {a₀ : ℝ≥0} (hx : x ∈ S.integerStepWithin a₀) (hz : z ∈ S.integerStepWithin a₀) :
     ∑ a, (𝔭 a).depth R * ((S.surjectiveIffValuation _).limUnderAtTop x (p a) + (S.surjectiveIffValuation _).limUnderAtTop z (p a) - (S.surjectiveIffValuation _).limUnderAtTop (x ⊞ z) (p a)) ≤
       S.D x + S.D z - S.D (x ⊞ z) := by
   have hc : a₀ ≤ (⌈a₀⌉₊ + 1 : ℕ) := (Nat.le_ceil a₀).trans (Nat.cast_le.2 (Nat.le_succ _))

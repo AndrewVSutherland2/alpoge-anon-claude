@@ -66,7 +66,7 @@ theorem top [Fintype κ] {c₀ 𝒯} (hg : OptimalSubvarieties.ValuationConditio
     obtain ⟨b3Impl, -, -, _, -, b4Impl⟩ := s2 W _ b2Impl
     obtain ⟨z, z1Impl, z2Impl⟩ : ∃ z ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲, ⊥) p, z.1 ∈ W.Z := ⟨(_, p.2), ⟨(((a.l.extInProof_3 g r).2.2 _ m.1).2.2.2.2.2 𝔲 D.symm).2.2.2.ge
       ⟨_, (b4Impl.self_of_nhdsWithin m.1).1, rfl⟩, Set.mem_of_eq_of_mem (congrArg (fun τ => AdelicGaloisAction.degreeOfEqMinpoly B.e (B.π τ) p.2)
-        (by ext i j; simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.distBound_6])) (TorCondition.yMemSubmoduleSubmodule (filterMembership m))⟩, (b4Impl.self_of_nhdsWithin m.1).2⟩
+        (by ext i j; simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.lowerRightBlock])) (TorCondition.yMemSubmoduleSubmodule (filterMembership m))⟩, (b4Impl.self_of_nhdsWithin m.1).2⟩
     obtain ⟨powMemAddSubmonoid, -, finCasesExacts⟩ := subfieldInProof_23 a l1 D.symm m z1Impl
     obtain ⟨γ, g1, δ, g2, continuousLinearMapInProof⟩ := red z powMemAddSubmonoid
     obtain ⟨⟨γ', subgroupInProof_2, decayLog, liftExistsNatGe⟩, δ', impLieMem, subDep_3, finrankPosTransLe⟩ := And.intro (hΓ γ g1).2 (t2 δ g2)

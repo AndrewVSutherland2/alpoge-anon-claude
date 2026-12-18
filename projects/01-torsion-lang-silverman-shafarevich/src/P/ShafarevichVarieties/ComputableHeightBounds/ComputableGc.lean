@@ -95,10 +95,10 @@ theorem all (o : CramerGeneratesSolutionsGlobalData) (e : SizedSizedTransferSear
   swap
   · exact ⟨0, fun _ a _ b => (c ⟨a, b⟩).elim⟩
   obtain ⟨K, _, _, _, z, F, eyImpl, top, iooCarrier, aMemIntermediateField, mod⟩ := NormedAddCommGroupNormedSpace_11.transitionMapImpl o gi valuationLtIsAlgebraic D h c.2
-  obtain ⟨p, m', τ, π, g, algebraicIndependentElim, hAlgebraMapNeZero_2, ga, finiteTypeEqSpec⟩ := fib _ _ _ _ _ _ K F {Set.range z} c.1.1 b0Impl aMemIntermediateField (Set.finite_singleton _)
+  obtain ⟨p, m', τ, π, g, algebraicIndependentElim, argumentInProof_406, ga, finiteTypeEqSpec⟩ := fib _ _ _ _ _ _ K F {Set.range z} c.1.1 b0Impl aMemIntermediateField (Set.finite_singleton _)
     fun T q O _ l => mod O (Set.mem_singleton_iff.1 q ▸ l)
   obtain ⟨m, f, pairIdentity, fr⟩ := aevalMemSubmodule_2 K p m' _ τ π (IntermediateField.fg_def.2 ⟨_, Set.finite_range z, top⟩)
-    (Set.finite_singleton _) (fun T q => by rw [q]; exact ⟨Set.finite_range z, top⟩) algebraicIndependentElim hAlgebraMapNeZero_2 finiteTypeEqSpec
+    (Set.finite_singleton _) (fun T q => by rw [q]; exact ⟨Set.finite_range z, top⟩) algebraicIndependentElim argumentInProof_406 finiteTypeEqSpec
   obtain ⟨k, l, u, v⟩ := ((eventually_ge_atTop p).and ((fg.2.2.2 _ K p m z τ f top algebraicIndependentElim pairIdentity fun O q => by
     simpa only [Set.mem_singleton_iff, exists_eq_left, Set.range_subset_iff, SetLike.mem_coe] using fr O q).and
       (NormedAddCommGroupNormedSpace_11.atTopAlgebraMap o e.sized top ga))).exists

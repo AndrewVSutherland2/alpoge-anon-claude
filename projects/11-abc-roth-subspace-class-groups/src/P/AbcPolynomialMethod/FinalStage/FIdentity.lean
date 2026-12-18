@@ -107,7 +107,7 @@ theorem normLeEval (hS : MvPolynomialFactorialCondition) (hA : NumberFieldCharZe
     (lmulCharpoly_4 : PowerSeriesCoeffCondition (SharpInequalityReduction.lmulCharpoly d x₀) u γ) {L : Type} [Field L] [CharZero L] [IsAlgClosed L]
     (ι : F →+* L)
     (w' : AbsoluteValue L ℝ) (fIdentity : ∀ z, w' (ι z) = w z) (hna : IsNonarchimedean w' ∨ w 2 = 2)
-    (differentiableOnEqExp : ∀ f ∈ rangeCoeffSymbols (MvPolynomial.X : Fin d → MvPolynomial (Fin d) ℚ),
+    (argumentInProof_397 : ∀ f ∈ rangeCoeffSymbols (MvPolynomial.X : Fin d → MvPolynomial (Fin d) ℚ),
       w (valuationIdentity_9 (SharpInequalityReduction.lmulCharpoly d x₀) u f : F) ≤ 1) :
     w (FinalStage.valuationIdentity_5 x₀ u) ≤ (4 * d * 4 ^ d * max 1 (w (d.factorial : F))⁻¹) ^ d * min (w x₀) (w (1 -
         x₀)) ∧
@@ -130,7 +130,7 @@ theorem normLeEval (hS : MvPolynomialFactorialCondition) (hA : NumberFieldCharZe
     obtain ⟨f, hf, h0, -, hj⟩ := sEqPowerSeries hS lmulCharpoly_4 hs
     refine ⟨h0, ?_⟩
     rw [hj, ← map_ratCast ι, fIdentity]
-    exact differentiableOnEqExp f hf
+    exact argumentInProof_397 f hf
   obtain ⟨hm₁, hn₁, he₁⟩ := monicEqEval η
   obtain ⟨hm₂, hn₂, he₂⟩ := monicEqEval fun i => 1 - η i
   rw [← hη] at hm₁ hn₁ he₁
@@ -219,8 +219,8 @@ theorem normLeEval (hS : MvPolynomialFactorialCondition) (hA : NumberFieldCharZe
 end ArithmeticVariantsCondition_26
 
 theorem fIdentity_16 : ArithmeticVariantsCondition_26 := by
-  intro hS hA hR hT hE F _ _ w d x₀ u γ hd hx0 hx1 lmulCharpoly_4 hw 𝒮 differentiableOnEqExp
+  intro hS hA hR hT hE F _ _ w d x₀ u γ hd hx0 hx1 lmulCharpoly_4 hw 𝒮 argumentInProof_397
   obtain ⟨L, _, _, _, ι, w', fIdentity, hna⟩ := ArithmeticVariantsCondition_26.algebraMapDistinct hE w hw
-  exact ArithmeticVariantsCondition_26.normLeEval hS hA hR hT w x₀ u γ hd hx0 hx1 lmulCharpoly_4 ι w' fIdentity hna differentiableOnEqExp
+  exact ArithmeticVariantsCondition_26.normLeEval hS hA hR hT w x₀ u γ hd hx0 hx1 lmulCharpoly_4 ι w' fIdentity hna argumentInProof_397
 
 end ExplicitBounds.NumberFieldAbc.SymbolBound

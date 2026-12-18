@@ -236,7 +236,7 @@ def swapElim_3 {sc : UltrafilterTendstoAtTopRepData} {p₁ p₂ : σ → ℕ →
 
 theorem rationalPointFamBox_2 {S S₁ realInProof_39 : ℝ} (hr : ElimBoundHRData S S₁ realInProof_39) {y : FamImpl w ((Box fun _ : σ => q) × (Box fun _ : σ => q₂))}
     {R D o ν : ℝ} {N : ℕ} (hR : R ≤ S₁) (hN₁ : (N : ℝ) ≤ S₁) (hD : N * D ≤ S / 10 ^ 9) (h : RationalPointInProof y R D o)
-    (hν : submoduleInProof_46 y ≤ ν) (hN : R ^ 2 ≤ N) (h1 : 1 ≤ ν + o) :
+    (hν : uniformRadius y ≤ ν) (hN : R ^ 2 ≤ N) (h1 : 1 ≤ ν + o) :
     RationalPointInProof (famBox_9 N y) (10 * Real.sqrt N * (ν + o + 1) * Real.log S₁) (N * D + S₁ ^ 5 * Real.log S)
       (Real.sqrt N * o + 1 / S₁) :=
   rationalPointComap _ (rationalPointGtSqrt hr hR hN₁ hD h hν hN h1)

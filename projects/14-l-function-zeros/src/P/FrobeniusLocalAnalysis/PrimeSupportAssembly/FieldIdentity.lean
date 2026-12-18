@@ -63,11 +63,11 @@ theorem fieldIdentity :
           le_mul_of_one_le_left (Real.rpow_nonneg hxpos.le _) (hPowEqOneLePow_50.trans hMapDivIdentity_2)
       _ ≤ R.Z := R.hCardLeZ
   have hLogNonneg : 0 < Real.log subalgebraInProof.x := Real.log_pos (by linarith)
-  have differentiableOnEqExp : Real.log subalgebraInProof.x ≤ subalgebraInProof.x := (Real.log_le_sub_one_of_pos hxpos).trans (by linarith)
+  have argumentInProof_397 : Real.log subalgebraInProof.x ≤ subalgebraInProof.x := (Real.log_le_sub_one_of_pos hxpos).trans (by linarith)
   have hSubalgebraEqUnfold_2 : 1 ≤ subalgebraInProof.mvPolynomialInProof_5 := Nat.one_le_ceil_iff.2 (by positivity)
   have hSubalgebraEqBy_44 : (subalgebraInProof.mvPolynomialInProof_5 : ℝ) ≤ 2 * subalgebraInProof.x ^ 3 := by
     have hc := Nat.ceil_lt_add_one (show 0 ≤ subalgebraInProof.x * Real.log subalgebraInProof.x ^ 2 by positivity)
-    have hl2Impl : Real.log subalgebraInProof.x ^ 2 ≤ subalgebraInProof.x ^ 2 := pow_le_pow_left₀ hLogNonneg.le differentiableOnEqExp 2
+    have hl2Impl : Real.log subalgebraInProof.x ^ 2 ≤ subalgebraInProof.x ^ 2 := pow_le_pow_left₀ hLogNonneg.le argumentInProof_397 2
     have hm : (subalgebraInProof.mvPolynomialInProof_5 : ℝ) = (⌈subalgebraInProof.x * Real.log subalgebraInProof.x ^ 2⌉₊ : ℝ) := rfl
     have hSubEqMapSubEqOfLtLeft : (1 : ℝ) ≤ subalgebraInProof.x ^ 3 := one_le_pow₀ hx1
     nlinarith

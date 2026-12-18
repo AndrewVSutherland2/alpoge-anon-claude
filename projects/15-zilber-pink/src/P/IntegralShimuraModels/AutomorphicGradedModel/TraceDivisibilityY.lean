@@ -22,7 +22,7 @@ theorem traceDivisibilityY : ModelSubmoduleCondition_5 := by
     rintro _ ⟨x, p, rfl⟩
     rw [mulVecLin_apply, ← idealSpanEqMatrix, mulVec_mulVec, (idealSpanIff isUnitComap w.c).1 li, ← mulVec_mulVec]
     exact idealSpanMembership (fun z q => Submodule.mem_map_of_mem q) ((iffMulLeExacts isUnitComap).1 caImpl _ (matrixIff_10.2 p)))
-  let W := LinearMap.ker (toBilin' (isKillingDistinct D'.L ℝ) y'')
+  let W := LinearMap.ker (toBilin' (killingMatrix D'.L ℝ) y'')
   have c2 := (prodEqZero D' v v' w).2.1 (D'.cenImpl (U.map α.mulVecLin)) ((W.restrictScalars ℚ).comap
       ((Algebra.linearMap ℚ ℝ).compLeft _)) fun x p => by
     have q : HdImpl D' (matrixInProof_4 α *ᵥ y) x := submoduleIff_4.1 (submoduleMembership p) _ (im α y a)

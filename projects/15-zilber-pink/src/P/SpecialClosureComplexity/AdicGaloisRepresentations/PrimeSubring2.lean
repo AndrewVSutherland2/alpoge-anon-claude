@@ -30,11 +30,11 @@ open AdicIndexBounds.Ab (subgroupSubalgebra)
 open A (normIff normBoundInProof_3 addLeMax_4 submatrixIdentity_3 tailGt adjugateMatrixIffNorm)
 open subgroupInProof_6 (instMaxInProof_2 normBoundInProof_9 normBoundInProof_8 lamGt)
 theorem existsSubmodule_8 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (rangeLeStar : DetDiagonalFMembershipCondition) (prodEqZero : MatrixPrimeCondition) (genIdentity : SubfieldSubringCondition) (st : ValuationConditionLieCondition) (S : EvenAevalIdentityValuationData) (mulBoundInProof : SpecialClosureComplexity.PrimeValuationPrimesCondition) (ty : SpecialClosureComplexity.AevalIdentitySubmoduleSubmodule) (D : Dt) (hn : D.n ≤ submoduleInProof_30)
-    (hk : (isKillingDistinct D.L ℤ).det.natAbs ≤ submoduleInProof_30) (ta : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.logBoundFullCondition D c) (logBound_4 : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.logBoundFullCondition_2 D c) : ∃ c ≤ PureShimuraBounds.A 12 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.fullCondition_8 S D c := by
+    (hk : (killingMatrix D.L ℤ).det.natAbs ≤ submoduleInProof_30) (ta : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.logBoundFullCondition D c) (logBound_4 : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.logBoundFullCondition_2 D c) : ∃ c ≤ PureShimuraBounds.A 12 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.fullCondition_8 S D c := by
   classical
   obtain ⟨c₁, _, ta⟩ := ta
   obtain ⟨c₂, _, logBound_4⟩ := logBound_4
-  obtain ⟨c₀, hc⟩ : ∃ c₀, c₀ = (2 * D.n + 3).factorial * (isKillingDistinct D.L ℤ).det.natAbs := ⟨_, rfl⟩
+  obtain ⟨c₀, hc⟩ : ∃ c₀, c₀ = (2 * D.n + 3).factorial * (killingMatrix D.L ℤ).det.natAbs := ⟨_, rfl⟩
   refine ⟨c₁ + (c₁ + 2) * c₂ + 1 + c₀ + 2 * D.n, by subst hc; exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun k y R U t B _ G p v σ E x w 𝔱 δ₀ sumLeIsNonarchimedean h => ?_⟩
   obtain ⟨-, N₀, z, f, d₁, n0, ta⟩ := subgroupInProof_6.subsemiringDepEqCast ta h
   have nm := (subgroupInProof_6.powIdentity_19 st G h).2 _ ((ta.ker _).1.2 (valueEqZero_5 _))
@@ -181,7 +181,7 @@ theorem existsSubmodule_8 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : 
     have := Nat.pow_pos (n := c₁) (show 0 < Y by omega)
     rw [pow_add]; omega
   refine ⟨d₁ * d₂ * N₁ * c₀, fin.toFinset.image (·.1), Nat.mul_pos (Nat.mul_pos (Nat.mul_pos ta.valuationBound_5.1 d2) totalDegreeIffEval.1) (hc ▸ Nat.mul_pos
-    (Nat.factorial_pos _) (Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem ((Int.cast_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [z, Int.cast_zero])))), ?_,
+    (Nat.factorial_pos _) (Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem ((Int.cast_det (killingMatrix D.L ℤ)).symm.trans (by rw [z, Int.cast_zero])))), ?_,
     (Nat.pow_le_pow_right two_pos card_image_le).trans (logLeFinrank _ fin.coe_toFinset.le), fun l _ W a b c x m => ?_⟩
   · rw [← hY, pow_add, pow_add, pow_add, pow_add, pow_mul, pow_one]
     exact (Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (ta.valuationBound_5.2.1.trans y1Impl) (d3.trans (Nat.pow_le_pow_left y2 _))) (by omega))
@@ -192,7 +192,7 @@ end PureShimura.GaloisRepresentations.MonoCondition
 namespace PureShimura.GaloisRepresentations.subgroupInProof_6
 open Matrix PureShimura.L PureShimura.E.IsRegularIsAdicCompleteCondition Module Filter NumberField
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof)
-open E (snocLast canonicalHeights_3 CoreConditionGeneralPosition EqvSymCondition)
+open E (snocLast canonicalHeights_3 CoreConditionGeneralPosition ChebotarevBound)
 open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (valuationSubringInProof subringInProof_5)
 open InvariantKernel (matrixInProof_8)

@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.ProjectiveEndomorphisms.UniformCondition
-import P.TranscendenceValuations.ProjectiveEndomorphisms.Small
+import P.TranscendenceValuations.ProjectiveEndomorphisms.BoundedPolynomialClosure2
 import P.TranscendenceValuations.ProjectiveEndomorphisms.ContainsSpecialLinear3
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

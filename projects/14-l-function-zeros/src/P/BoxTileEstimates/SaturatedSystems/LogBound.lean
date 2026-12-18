@@ -17,8 +17,8 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 namespace OneAddMulLePowLogAbsTheory
 
-theorem unfoldSumCongr_4 (g : TendstoFinsetSumCondition) {m : ℕ} (i₀ kl hMap : ℕ) (hK : i₀ + hMap ≤ g.K) (α : matrixInProof_2 1 m) :
-    g.LamCondition (CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl hMap α) := by
+theorem unfoldSumCongr_4 (g : TendstoFinsetSumCondition) {m : ℕ} (i₀ kl argumentInProof_413 : ℕ) (hK : i₀ + argumentInProof_413 ≤ g.K) (α : matrixInProof_2 1 m) :
+    g.LamCondition (CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl argumentInProof_413 α) := by
   refine ⟨fun j i _ μ hμ μ' hμ' => ?_, fun j μ hμ => ?_⟩
   · unfold CoefficientNets.icoIndicator_3
     refine Finset.sum_congr rfl fun i' _ => ?_
@@ -32,8 +32,8 @@ theorem unfoldSumCongr_4 (g : TendstoFinsetSumCondition) {m : ℕ} (i₀ kl hMap
     refine Finset.sum_eq_zero fun i hi => ?_
     rw [Set.indicator_of_notMem (hμ i (by have := (Finset.mem_Ico.1 hi).2; omega)), mul_zero]
 
-theorem divLeOneOfLeZeroLe (g : TendstoFinsetSumCondition) {m : ℕ} (i₀ kl hMap : ℕ) (α : matrixInProof_2 1 m) (j : ℕ) (μ : ℝ) :
-    CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl hMap α j μ ≤ 1 := by
+theorem divLeOneOfLeZeroLe (g : TendstoFinsetSumCondition) {m : ℕ} (i₀ kl argumentInProof_413 : ℕ) (α : matrixInProof_2 1 m) (j : ℕ) (μ : ℝ) :
+    CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl argumentInProof_413 α j μ ≤ 1 := by
   unfold CoefficientNets.icoIndicator_3
   have hc : ∀ i, (if i₀ ≤ i then ((m - (α.2 : ℕ) - j : ℕ) : ℝ≥0) / (5 * m) else if j < m then 1 else 0) ≤ 1 := by
     intro i
@@ -45,7 +45,7 @@ theorem divLeOneOfLeZeroLe (g : TendstoFinsetSumCondition) {m : ℕ} (i₀ kl hM
         exact h1.trans (le_mul_of_one_le_left (by positivity) (by norm_num))
     · exact le_rfl
     · exact zero_le_one
-  by_cases hex : ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap), μ ∈ g.tendstoGtElimDistinct i
+  by_cases hex : ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413), μ ∈ g.tendstoGtElimDistinct i
   · obtain ⟨i, hi, hμ⟩ := hex
     rw [Finset.sum_eq_single i]
     · rw [Set.indicator_of_mem hμ, Pi.one_apply, mul_one]

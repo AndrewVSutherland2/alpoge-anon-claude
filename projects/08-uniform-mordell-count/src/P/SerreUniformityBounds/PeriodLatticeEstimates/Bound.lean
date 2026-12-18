@@ -2,7 +2,7 @@ import P.SzpiroConjecture.MinimalDiscriminants.OneBound
 import P.SerreUniformityBounds.JInvariantValuations.PowGt
 import P.AbcPolynomialMethod.AbcOverRationals.RationalAbcTheorem
 
-namespace Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7
+namespace Arithmetic.EllipticCurveBounds.GroundNumberFieldCondition_7
 
 open AbcStatement Corollaries Corollaries.WeierstrassCurveBaseChangeTheory Corollaries.EllipticTranscendence
 
@@ -38,4 +38,4 @@ theorem boundInProof_4 (hS : RelativeInequalityAtCondition_4) (hI : NumberFieldW
     (hE : CorollariesCondition_34) : NumberFieldWeierstrassCurveCondition_4 bound ∧ WeierstrassCurvePrimeCondition_3 (bound 1 1) :=
   powGt_38 hS hI hF hE _ relativeInequalityAt_36
 
-end Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7
+end Arithmetic.EllipticCurveBounds.GroundNumberFieldCondition_7

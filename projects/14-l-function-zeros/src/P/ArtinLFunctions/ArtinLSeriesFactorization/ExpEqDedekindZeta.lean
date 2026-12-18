@@ -16,7 +16,7 @@ open scoped Classical in
 theorem expEqDedekindZeta_3 {F M : Type} [Field F] [NumberField F] [Field M]
     [NumberField M] [Algebra F M] [IsGalois F M] (H : Subgroup Gal(M/F)) [H.Normal] {s : ℂ}
     (hs : 1 < s.re) :
-    Complex.exp (artinLSeries_6 (fun g : Gal(M/F) => if g ∈ H then (H.index : ℂ) else 0) s) =
+    Complex.exp (logArtinLSeries (fun g : Gal(M/F) => if g ∈ H then (H.index : ℂ) else 0) s) =
       dedekindZeta (IntermediateField.fixedField H) s := by
   have hmem : ∀ g : Gal(M/F),
       g ∈ H ↔ AlgEquiv.restrictNormalHom (IntermediateField.fixedField H) g = 1 := by
@@ -33,11 +33,11 @@ theorem expEqDedekindZeta_3 {F M : Type} [Field F] [NumberField F] [Field M]
         (AlgEquiv.restrictNormalHom (IntermediateField.fixedField H) g) := by
     funext g
     simp only [hmem g, hidx]
-  have differentiableOnEqExp : artinLSeries_6 (fun g : Gal(M/F) => if g ∈ H then (H.index : ℂ) else 0) s =
-      artinLSeries_6 (L := IntermediateField.fixedField H) (fun x : Gal(IntermediateField.fixedField H/F) =>
+  have argumentInProof_397 : logArtinLSeries (fun g : Gal(M/F) => if g ∈ H then (H.index : ℂ) else 0) s =
+      logArtinLSeries (L := IntermediateField.fixedField H) (fun x : Gal(IntermediateField.fixedField H/F) =>
         if x = 1 then (Module.finrank F (IntermediateField.fixedField H) : ℂ) else 0) s := by
     rw [hfunImpl]
-    unfold artinLSeries_6
+    unfold logArtinLSeries
     congr 1
     funext vj
     unfold idealAbsNorm_4
@@ -45,7 +45,7 @@ theorem expEqDedekindZeta_3 {F M : Type} [Field F] [NumberField F] [Field M]
       (fun x : Gal(IntermediateField.fixedField H/F) =>
         if x = 1 then (Module.finrank F (IntermediateField.fixedField H) : ℂ) else 0)
       vj.1 (vj.2 + 1) (by omega)]
-  rw [differentiableOnEqExp, AbsNormEqPowInertiaDeg'OfLiesOverTheory.galFinrank_2 hs,
+  rw [argumentInProof_397, AbsNormEqPowInertiaDeg'OfLiesOverTheory.galFinrank_2 hs,
     LogEulerProduct.expEqDedekindZeta (K := IntermediateField.fixedField H) (L := IntermediateField.fixedField H) hs]
 
 end ArtinLSeries.FiniteDimensionalSubalgebraCondition.NormalAutEquivQuotientRestrictTheory

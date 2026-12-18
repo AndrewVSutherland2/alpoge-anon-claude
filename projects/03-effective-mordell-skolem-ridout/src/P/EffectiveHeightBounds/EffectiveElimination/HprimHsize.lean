@@ -123,7 +123,7 @@ theorem hprimHsize : ArithmeticAbelianHeightsCondition_170 := by
       · rw [← hGeq] at hvImpl
         exact P.hVarsEqTower v (vars_map _ _ hvImpl)
     · intro S _ _ x hx
-      have hEvalNeZero : aeval x (a * X P.primitive ^ P.degree + R₀) = 0 := by
+      have argumentInProof_412 : aeval x (a * X P.primitive ^ P.degree + R₀) = 0 := by
         rw [← hGeq, aevalIdentity_69]
         exact hx _
       have hsum : aeval x (∑ z ∈ X', e z * (δ * X z - num z)) = 0 := by
@@ -142,7 +142,7 @@ theorem hprimHsize : ArithmeticAbelianHeightsCondition_170 := by
       have hr : r = a ^ (q₁.totalDegree + 1) * q₁ - Q * (a * X P.primitive ^ P.degree + R₀) := by
         rw [negYInProof]
         ring
-      rw [hr, map_sub, map_mul, map_mul, hAevalIdentity_94, hEvalNeZero, mul_zero, mul_zero, sub_zero]
+      rw [hr, map_sub, map_mul, map_mul, hAevalIdentity_94, argumentInProof_412, mul_zero, mul_zero, sub_zero]
   set m := (D * f).totalDegree with hm
   set eeImpl := q₁.totalDegree + 1 with hee
   have hmle : m ≤ s + n := (totalDegree_mul D f).trans (Nat.add_le_add_right hNatDegreeIdentity_6 _)

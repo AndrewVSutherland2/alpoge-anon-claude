@@ -93,9 +93,9 @@ theorem admRound (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 : Su
     rw [← hD] at equivPerm ⊢
     rw [hGLeLamIdentity] at equivPerm
     set X := mvPolynomialInProof_4 a s ^ j * √(sumIffAeval s * inlEqOne n a s)
-    have hAlgebraMapNeZero : 0 ≤ s.lam := by linarith [sq_nonneg (sumIffAeval s)]
+    have argumentInProof_405 : 0 ≤ s.lam := by linarith [sq_nonneg (sumIffAeval s)]
     have hν : X * s.lam + 2 * (mvPolynomialInProof_4 a s ^ j * inlEqOne n a s * s.lam) ≤ 3 * X * s.lam := by
-      linarith [mul_le_mul_of_nonneg_right hMvPolynomialEqBy_3 hAlgebraMapNeZero]
+      linarith [mul_le_mul_of_nonneg_right hMvPolynomialEqBy_3 argumentInProof_405]
     have hX1 : X ≤ 1 := by linarith [pow_le_one₀ (n := 2) hE0.le hE1]
     have h₂ : (X * s.lam + 2 * (mvPolynomialInProof_4 a s ^ j * inlEqOne n a s * s.lam)) *
         (4 * s.lam + (X * s.lam + 2 * (mvPolynomialInProof_4 a s ^ j * inlEqOne n a s * s.lam))) ≤
@@ -110,7 +110,7 @@ theorem admRound (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 : Su
       calc _ ≤ s.lam ^ 2 * (erImpl s a ^ 2 / 4) + s.lam ^ 2 * (21 / 10000 * erImpl s a ^ 2) := by linarith
         _ ≤ (3 / 5 * erImpl s a * s.lam) ^ 2 := by linarith [sq_nonneg (erImpl s a * s.lam)]
     exact (pow_le_pow_iff_left₀ (hD ▸ dist_nonneg) (by positivity) two_ne_zero).1 this
-  have hAlgebraMapNeZero : 0 < s.lam := by linarith [mul_pos (by linarith : (0 : ℝ) < sumIffAeval s) (by linarith : (0 : ℝ) < sumIffAeval s)]
+  have argumentInProof_405 : 0 < s.lam := by linarith [mul_pos (by linarith : (0 : ℝ) < sumIffAeval s) (by linarith : (0 : ℝ) < sumIffAeval s)]
   have hLamIdentityNonneg : s.lamIdentity ≠ 0 := fun e => by rw [e, NNReal.coe_zero] at hGLeLamIdentity; linarith
   have leRfl_3 : Arithmetic.ScaleRegime.RedAlgebraMapMapAlgebraMapOnFunData 𝒮 (9 * mvPolynomialInProof_4 a s ^ j * inlEqOne n a s + 9 * mvPolynomialInProof_4 a s ^ j * inlEqOne n a s)
       (mvPolynomialInProof_4 a s ^ j * inlEqOne n a s + 3 / 5 * erImpl s a) (s.lamIdentity⁻¹ • u) (fun p => (𝒮 p).T.G j) V := by
@@ -123,7 +123,7 @@ theorem admRound (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 : Su
     rw [ArithmeticGaussianGeometry.resIdentity, smul_smul, mul_inv_cancel₀ hLamIdentityNonneg, one_smul, hGLeLamIdentity, ← ArithmeticGaussianGeometry.resIdentity, T.link p j] at h₃
     show dist _ ((𝒮 p).evalEqZero_2 ((𝒮 p).T.G j E)) ≤ _
     rw [T.link p j]
-    exact le_of_mul_le_mul_left (h₃.ge.trans (h₂.trans_eq (by ring))) hAlgebraMapNeZero
+    exact le_of_mul_le_mul_left (h₃.ge.trans (h₂.trans_eq (by ring))) argumentInProof_405
   have hE2Impl : erImpl s a ^ 2 ≤ erImpl s a := pow_le_of_le_one hE0.le hE1 two_ne_zero
   have hMulEqAdm : 100 * erImpl s a ≤ 1 := hs.mulLeOne_2 adm.accuracy
   obtain ⟨G, hG, submoduleExpIdentity_7⟩ := Arithmetic.ScaleRegime.iffSubIffSubring.1 (Arithmetic.ScaleRegime.arithmeticSubIff_3 (n := n) hA (le_refl 10) 1

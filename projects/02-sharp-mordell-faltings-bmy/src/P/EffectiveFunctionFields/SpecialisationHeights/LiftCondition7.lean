@@ -7,11 +7,11 @@ noncomputable section
 namespace Arithmetic.MilnorWood.Cone
 open MvPolynomial NumberField Height Module Real Arithmetic.V.EffectiveForm TupleHeightInequality CoversAndRothBounds
 
-private theorem addLeMul_28 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + b + 2 ≤ G b ∧ b * b ≤ G b := by
+private theorem addLeMul_28 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + b + 2 ≤ G b ∧ b * b ≤ G b := by
   have h1 : (b + 2) ^ 2 ≤ G b := (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
   constructor <;> nlinarith
 
-private theorem factorialBound_49 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b.factorial ≤ G b :=
+private theorem factorialBound_49 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b.factorial ≤ G b :=
   (Nat.factorial_le_pow b).trans ((Nat.pow_le_pow_left (by omega) b).trans
     ((Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)))
 
@@ -177,27 +177,27 @@ theorem liftCondition_173 : LiftCondition_207 := by
   let P : Place E → ℝ := fun w => X.rangeMemNonunits z w m (b w)
   let cc : Place E → ℝ := Sum.elim (fun _ => 0) c
   let ℓ : Place E → ℝ := fun w => (log (w.norm (z.val (b w))) - P w / (s₂ + 1)) / m - cc w
-  have hMvPolynomialEqZero_2 : ∀ w, 0 ≤ P w ∧ P w ≤ (1 + 2 * m * n) * countablePolynomial w := fun w =>
+  have argumentInProof_415 : ∀ w, 0 ≤ P w ∧ P w ≤ (1 + 2 * m * n) * countablePolynomial w := fun w =>
     algebraMapMembership_11 (hcP w).1 ((hcP w).2 _ (algOfSize (by omega) (hbs w)))
       (fun l => (hcP w).2 _ (algOfSize (by omega) (algOfSizeGtAlgebraMap_3 X l)))
   have hmpos : (0 : ℝ) < m := by exact_mod_cast hm0
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm0
-  have differentiableOnEqExp : ∀ w, X.HasIntegralWitnessAt X.ValuationSubringAlgebraMapCondition_2 z.val w s m (b w) → cc w = w.normFinrank →
+  have argumentInProof_397 : ∀ w, X.HasIntegralWitnessAt X.ValuationSubringAlgebraMapCondition_2 z.val w s m (b w) → cc w = w.normFinrank →
       ∃ u, X.OrthonormalCondition s₃ u ∧ ℓ w ≤ X.logNormInProof z w u + log (w.bound (factorial s₃)) := by
     intro w hw algebraMapInProof_149
     obtain ⟨u, hu, hle⟩ := (analyticAtInProof_74 s₂ n m X (b w) E z w hSubmoduleIdentity_33 (by omega) hz₂).1 (integralWitness_size_mono (by omega) hw)
     refine ⟨u, hu, ?_⟩
     have hb0Impl : 0 ≤ log (w.bound (factorial s₃)) := Real.log_nonneg ((hP E).2.1 w _ 1).1
     have hmb : log (w.bound (factorial s₃)) ≤ m * log (w.bound (factorial s₃)) := le_mul_of_one_le_left hb0Impl hm1
-    have hP0 : 0 ≤ P w / (s₂ + 1) := div_nonneg (hMvPolynomialEqZero_2 w).1 (by positivity)
+    have hP0 : 0 ≤ P w / (s₂ + 1) := div_nonneg (argumentInProof_415 w).1 (by positivity)
     show (log (w.norm (z.val (b w))) - P w / (s₂ + 1)) / m - cc w ≤ _
     rw [algebraMapInProof_149, sub_le_iff_le_add, div_le_iff₀ hmpos]
     linarith
   have hfr : ∀ w, ∃ u, X.OrthonormalCondition s₃ u ∧ ℓ w ≤ X.logNormInProof z w u + log (w.bound (factorial s₃)) := by
     rintro (v | v)
-    · exact differentiableOnEqExp _ (hinf v) rfl
+    · exact argumentInProof_397 _ (hinf v) rfl
     · by_cases h : v ∈ aevalEqZero_3 E S ∨ v (N : E) ≠ 1
-      · exact differentiableOnEqExp _ ((hfin v).1 h) ((hc v).1 h)
+      · exact argumentInProof_397 _ ((hfin v).1 h) ((hc v).1 h)
       · push Not at h
         obtain ⟨u, c', hu, hc', hle⟩ := errInProof_16 s₂ n m X (b (.inr v)) F E z v (overMonomial (by omega) hO) (by omega) hz₂
           h.2 (hbFam (by omega) ((hfin v).2 h.1 h.2))
@@ -217,7 +217,7 @@ theorem liftCondition_173 : LiftCondition_207 := by
     · simp [cc] at h
     · exact ⟨v, h, rfl⟩)
   have hFinitePlaceIdentity_5 : P.support.Finite := hCountablePolynomial.subset fun w hw h0 =>
-    hw (le_antisymm (by simpa [h0] using (hMvPolynomialEqZero_2 w).2) (hMvPolynomialEqZero_2 w).1)
+    hw (le_antisymm (by simpa [h0] using (argumentInProof_415 w).2) (argumentInProof_415 w).1)
   have hPlaceIdentity_7 : (fun w : Place E => log (w.norm (z.val (b w)))).support.Finite :=
     hbfin.subset fun w hw h1 => hw (by simp only [h1, Real.log_one])
   have hSupportIdentity_11 : ℓ.support.Finite := by
@@ -244,7 +244,7 @@ theorem liftCondition_173 : LiftCondition_207 := by
   have hh := heightNonneg hP z
   have hAevalIdentity_9 : ∑ᶠ w, P w ≤ (1 + 2 * m * n) * (G s₁ * (finrank ℚ E + X.heightImpl z)) :=
     calc ∑ᶠ w, P w ≤ ∑ᶠ w, (1 + 2 * m * n : ℝ) * countablePolynomial w :=
-          finsum_le_finsum hFinitePlaceIdentity_5 (supportGt_7 _ hCountablePolynomial) fun w => (hMvPolynomialEqZero_2 w).2
+          finsum_le_finsum hFinitePlaceIdentity_5 (supportGt_7 _ hCountablePolynomial) fun w => (argumentInProof_415 w).2
       _ = (1 + 2 * m * n) * ∑ᶠ w, countablePolynomial w := (mul_finsum _ _).symm
       _ ≤ _ := mul_le_mul_of_nonneg_left hCountablePolynomial_4 (by positivity)
   have hdr : (finrank ℚ E : ℝ) ≤ s := by exact_mod_cast hd

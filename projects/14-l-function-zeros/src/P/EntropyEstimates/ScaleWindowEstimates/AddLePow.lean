@@ -15,7 +15,7 @@ theorem mulLePow_114 {v p T : ℝ} (hv0Impl : 0 < v) (hvImpl : v ≤ 1 / 10) (hT
     (hp : p ≤ 101 / 50 * v ^ 20) : binEntropyBound p (4 * T) ≤ 4 * v ^ 9 := by
   have hPowEqPowPos_17 : 0 < v ^ 20 := pow_pos hv0Impl 20
   have hv1 : v ≤ 1 := by linarith
-  have memComplSingletonIff : v ^ 20 ≤ v ^ 18 := pow_le_pow_of_le_one hv0Impl.le hv1 (by norm_num)
+  have argumentInProof_436 : v ^ 20 ≤ v ^ 18 := pow_le_pow_of_le_one hv0Impl.le hv1 (by norm_num)
   have memComplSingletonIff_4 : v ^ 18 ≤ 1 / 100 := by
     have h2 : v ^ 18 ≤ v ^ 2 := pow_le_pow_of_le_one hv0Impl.le hv1 (by norm_num)
     nlinarith
@@ -31,7 +31,7 @@ theorem mulLePow_114 {v p T : ℝ} (hv0Impl : 0 < v) (hvImpl : v ≤ 1 / 10) (hT
     ring
   have hLogEqLogNatCastNonneg : Real.log v⁻¹ ≤ v⁻¹ := by
     have := Real.log_le_sub_one_of_pos (inv_pos.2 hv0Impl); linarith
-  have differentiableOnEqExp : Real.log p₀⁻¹ ≤ 20 * v⁻¹ := by
+  have argumentInProof_397 : Real.log p₀⁻¹ ≤ 20 * v⁻¹ := by
     have h1 : p₀⁻¹ ≤ (v ^ 20)⁻¹ := inv_anti₀ hPowEqPowPos_17 (by rw [hp₀]; linarith)
     calc Real.log p₀⁻¹ ≤ Real.log (v ^ 20)⁻¹ := Real.log_le_log (inv_pos.2 hBinEntropy_2) h1
       _ = 20 * Real.log v⁻¹ := by rw [← inv_pow, Real.log_pow]; norm_num
@@ -41,7 +41,7 @@ theorem mulLePow_114 {v p T : ℝ} (hv0Impl : 0 < v) (hvImpl : v ≤ 1 / 10) (hT
   have memComplSingletonIff_6 : v ^ 19 ≤ v ^ 18 / 10 := by
     rw [show v ^ 19 = v ^ 18 * v by ring]; have := pow_pos hv0Impl 18; nlinarith
   have htermImpl : p₀ * Real.log p₀⁻¹ ≤ 101 / 50 * 20 * (v ^ 18 / 10) := by
-    calc p₀ * Real.log p₀⁻¹ ≤ p₀ * (20 * v⁻¹) := mul_le_mul_of_nonneg_left differentiableOnEqExp hBinEntropy_2.le
+    calc p₀ * Real.log p₀⁻¹ ≤ p₀ * (20 * v⁻¹) := mul_le_mul_of_nonneg_left argumentInProof_397 hBinEntropy_2.le
       _ = 101 / 50 * 20 * (v ^ 20 * v⁻¹) := by rw [hp₀]; ring
       _ ≤ 101 / 50 * 20 * (v ^ 18 / 10) := by rw [hvv]; linarith
   have hT0Impl : 0 < T := by
@@ -91,7 +91,7 @@ theorem addLeMul_23 {T τ₀ τ e' o H : ℝ} (hT : 100 ≤ T) (hValueNonneg_50 
     have : v ^ 24 ≤ v ^ 20 / 10000 := by rw [zModCastHom_3]; have := pow_pos hv0Impl 20; nlinarith
     linarith
   have hf := mulLePow_114 hv0Impl hvImpl hTvImpl (by positivity) hp
-  have rEqZero : 0 ≤ binEntropyBound (2 * τ₀ + 2 * τ) (4 * T) := Real.sqrt_nonneg _
+  have argumentInProof_438 : 0 ≤ binEntropyBound (2 * τ₀ + 2 * τ) (4 * T) := Real.sqrt_nonneg _
   set E := 50 * e' + (20 * e' + 20 * binEntropyBound (2 * τ₀ + 2 * τ) (4 * T)) with hE
   have hLogEqBy_92 : v ^ 10 ≤ v ^ 9 := pow_le_pow_of_le_one hv0Impl.le (by linarith) (by norm_num)
   have hEle : E ≤ 81 * v ^ 9 := by rw [hE]; linarith
@@ -204,7 +204,7 @@ theorem addLePow_63 {T τ₀ τ e' o H : ℝ} (c₁ : ℕ) (hT : 100 ≤ T) (hVa
       linarith
     calc √(Real.binEntropy p + p * (4 * T)) ≤ √((3 * (A ^ 2 * v ^ 5)) ^ 2) := Real.sqrt_le_sqrt hs
       _ = 3 * (A ^ 2 * v ^ 5) := Real.sqrt_sq (by positivity)
-  have rEqZero : 0 ≤ binEntropyBound p (4 * T) := Real.sqrt_nonneg _
+  have argumentInProof_438 : 0 ≤ binEntropyBound p (4 * T) := Real.sqrt_nonneg _
   set E := 50 * e' + (20 * e' + 20 * binEntropyBound p (4 * T)) with hE
   have hPowEqOneLeMulOfOneLeOfOneLe : A ^ 2 * v ^ 6 ≤ A ^ 2 * v ^ 5 / 10 := by
     calc A ^ 2 * v ^ 6 = (A ^ 2 * v ^ 5) * v := by ring

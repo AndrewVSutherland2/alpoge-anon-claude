@@ -18,14 +18,14 @@ def valuationStrictBound_2 : LieLattice (n * d) where
   jac _ _ := mulEqSum_7 L.jac s1 s2 _ _ _ _
 theorem castTraceGt {u : MatrixMvPolynomialCondition d ℤ} (s3Impl : ∑ k, u k • μ k = 1) (x : MatrixMvPolynomialCondition n R) :
     ad (valuationStrictBound_2 L s1 s2) R (isAlgClosedIsLocalRing 1 (fun k => (u k : R)) *ᵥ x) = kroneckerMapEqTrace (ad L R x) 1 := castInProof_31 s3Impl x
-theorem traceIdentity_74 : isKillingDistinct (valuationStrictBound_2 L s1 s2) R = kroneckerMapEqTrace (isKillingDistinct L R) (of fun k l => (((μ k * μ l).trace : ℤ) : R)) := Matrix.ext fun p q => by
+theorem traceIdentity_74 : killingMatrix (valuationStrictBound_2 L s1 s2) R = kroneckerMapEqTrace (killingMatrix L R) (of fun k l => (((μ k * μ l).trace : ℤ) : R)) := Matrix.ext fun p q => by
   show (((kroneckerMapEqTrace (L.c (eq n d p).1) (μ (eq n d p).2) * kroneckerMapEqTrace (L.c (eq n d q).1) (μ (eq n d q).2)).trace : ℤ) : R) = _
   rw [matrixEqMul_37, traceIdentity_44, Int.cast_mul]
   rfl
 end
 theorem cardGtPts : IsAlgClosedCondition_2 := fun D f m _ r => by
   obtain ⟨μ, u, w, s1, s2, s3Impl, s4Impl, cardGt, synthInstanceCheckSynthOrder, valuationSubringMembership⟩ := matrixEqAeval m r
-  have pt : ∀ y ∈ pts D.L, isAlgClosedIsLocalRing 1 (fun k => (u k : ℝ)) *ᵥ y ∈ pts (valuationStrictBound_2 D.L s1 s2) := fun y h => by
+  have pt : ∀ y ∈ periodPoints D.L, isAlgClosedIsLocalRing 1 (fun k => (u k : ℝ)) *ᵥ y ∈ periodPoints (valuationStrictBound_2 D.L s1 s2) := fun y h => by
     refine ⟨?_, ?_⟩ <;> rw [castTraceGt D.L s1 s2 s3Impl]
     · rw [pow_three, matrixEqMul_37, matrixEqMul_37, ← pow_three, h.1, mul_one, mul_one]
       exact map_neg (algebraMapMemV _) _
@@ -39,7 +39,7 @@ theorem cardGtPts : IsAlgClosedCondition_2 := fun D f m _ r => by
       (Matrix.ext fun _ _ => Rat.cast_intCast _).trans (matrixCast_6 u)
     refine (congrArg (fun M => M *ᵥ y ∈ hermitianDomain (valuationStrictBound_2 D.L s1 s2) _) e).mpr ?_
     have k : Continuous fun x : MatrixMvPolynomialCondition D.n ℝ => isAlgClosedIsLocalRing 1 (fun k => (u k : ℝ)) *ᵥ x := continuous_const.matrix_mulVec continuous_id
-    exact (isPreconnected_connectedComponentIn.image _ k.continuousOn).subset_connectedComponentIn (F := pts (valuationStrictBound_2 D.L s1 s2))
+    exact (isPreconnected_connectedComponentIn.image _ k.continuousOn).subset_connectedComponentIn (F := periodPoints (valuationStrictBound_2 D.L s1 s2))
       ⟨_, mem_connectedComponentIn D.mem, rfl⟩ (Set.image_subset_iff.2 fun x q => pt x (connectedComponentIn_subset _ _ q)) ⟨y, h, rfl⟩
 
 section

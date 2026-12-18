@@ -73,13 +73,13 @@ private theorem matrixLeG {g k : ℕ} {A B : F[X]} (hA : OpensCondition g A)
   rcases j with j | j <;> simp only [matrixInProof_713, Sum.elim_inl, Sum.elim_inr] <;>
     split_ifs <;> simp [hA.2, hB.2]
 
-private theorem powBoundInProof_946 {G : ℕ → ℕ} (h : ValuationCondition G) (g : ℕ) :
+private theorem powBoundInProof_946 {G : ℕ → ℕ} (h : IsGrowthFunction G) (g : ℕ) :
     (8 * (2 * g + 3)) ^ (2 * g + 1) * (g + 1) ≤ G^[6] g := by
-  have h₃ : g + 1000 ≤ G^[3] g := h.add_memInProof (h.bLePow 2 g) (h.powBoundInProof_7 g)
-  have h₄ : 8 * (2 * g + 3) ≤ G^[4] g := le_trans (by nlinarith) (h.mulLeMax h₃ h₃)
-  have hPowDvdAdd : 2 * g + 1 ≤ G^[4] g := le_trans (by nlinarith) (h.mulLeMax h₃ h₃)
+  have h₃ : g + 1000 ≤ G^[3] g := h.add_le_iterate_succ (h.le_iterate 2 g) (h.powBoundInProof_7 g)
+  have h₄ : 8 * (2 * g + 3) ≤ G^[4] g := le_trans (by nlinarith) (h.mul_le_iterate_succ h₃ h₃)
+  have hPowDvdAdd : 2 * g + 1 ≤ G^[4] g := le_trans (by nlinarith) (h.mul_le_iterate_succ h₃ h₃)
   have h₅ : g + 1 ≤ G^[5] g := h.up (le_trans (by omega) h₃) (by norm_num)
-  exact h.mulLeMax (h.derivIdealSheafIterate_pow_le h₄ hPowDvdAdd) h₅
+  exact h.mul_le_iterate_succ (h.pow_le_iterate_succ h₄ hPowDvdAdd) h₅
 
 theorem liftCondition_111 : LiftCondition_149 := by
   intro G G' hG hUnivIdentity_2 g k F _ _ A B D hk hA hB hD ⟨u₀, v₀, minimalPeriodInProof, hv₀, h₀⟩
@@ -89,7 +89,7 @@ theorem liftCondition_111 : LiftCondition_149 := by
       rw [matrixEqInl_8, Sum.elim_comp_inl, Sum.elim_comp_inr, coeffEqY minimalPeriodInProof,
         coeffEqY hv₀, h₀]⟩
   have hN := hG.le (powBoundInProof_946 hG.1 g) (by norm_num)
-  have hKMembership_2 : k ≤ G' g := hk.trans (hG.le (hG.1.bLePow 0 g) (by norm_num))
+  have hKMembership_2 : k ≤ G' g := hk.trans (hG.le (hG.1.le_iterate 0 g) (by norm_num))
   have hbound (j) : ht (x j) ≤ G' g := by
     refine (hxb j).trans ?_
     have hValueEqZero_15 : (k : ℝ) ≤ g := by exact_mod_cast hk

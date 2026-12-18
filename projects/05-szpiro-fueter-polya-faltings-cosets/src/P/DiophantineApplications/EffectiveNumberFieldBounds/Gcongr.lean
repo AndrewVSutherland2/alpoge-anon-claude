@@ -18,7 +18,7 @@ private theorem coeffLeH {Q : F[X]} {B : ℝ} (hB : 0 ≤ B) (hQ : ∀ k, ht (Q.
 
 private theorem coeffLeAdd_11 {Q : F[X]} {a : F} {b B : ℝ} (hB : 0 ≤ B) (ha : ht a ≤ b)
     (hQ : ∀ k, ht (Q.coeff k) ≤ B) (k : ℕ) : ht (((X - C a) * Q).coeff k) ≤ 2 * B + b + 1 := by
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by
     linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num)]
   rw [sub_mul, coeff_sub, coeff_C_mul]
   have h₁ := subLeLog ((X * Q).coeff k) (a * Q.coeff k)

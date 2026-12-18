@@ -104,11 +104,11 @@ theorem enter {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S 
         push_cast
         have : (1 : ℝ) ≤ q₂ := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q₂)
         nlinarith
-      have differentiableOnEqExp : Real.log m ≤ S := (Real.log_le_log (by linarith) hmqImpl).trans hq
+      have argumentInProof_397 : Real.log m ≤ S := (Real.log_le_log (by linarith) hmqImpl).trans hq
       calc (Fintype.card ((Fin N × Fin k × Fin M) × Fin (r + 1)) : ℝ) * (Fintype.card w.D * Real.log m)
           = ((Fintype.card ((Fin N × Fin k × Fin M) × Fin (r + 1)) : ℝ) * Fintype.card w.D) * Real.log m := by
             ring
-        _ ≤ S * S := mul_le_mul hd differentiableOnEqExp hLogNonneg hS0
+        _ ≤ S * S := mul_le_mul hd argumentInProof_397 hLogNonneg hS0
         _ = S ^ 2 := by ring
   have pointsInProof_16 : S ^ 3 ≤ S ^ 7 := pow_le_pow_right₀ (by linarith) (by norm_num)
   obtain ⟨y', hy', hc'⟩ := PrimeAlgebraicNumbersPadicAlgClMul.toExtLeMatrix hreg hy pointsInProof_16 hB hc evalFinrankIdentity hBtop realInProof_91

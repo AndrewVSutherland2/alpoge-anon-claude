@@ -126,7 +126,7 @@ theorem algebraMapGe_5 : ∃ c : ℝ, ∀ algebraMapInProof ≥ c, h.EvalValuati
     refine (hc E _ ex fun p hp => ?_).trans ?_
     · have hx := (Finset.mem_filter.1 hp).2
       exact ⟨hx.choose, hx.choose_spec, by simp only [ex, dif_pos hx]; rfl⟩
-    · have differentiableOnEqExp : 0 ≤ Real.log (2 * E.H * E.sumR) := by
+    · have argumentInProof_397 : 0 ≤ Real.log (2 * E.H * E.sumR) := by
         rcases Nat.eq_zero_or_pos E.sumR with h0 | h0
         · simp [h0]
         · apply Real.log_nonneg
@@ -135,7 +135,7 @@ theorem algebraMapGe_5 : ∃ c : ℝ, ∀ algebraMapInProof ≥ c, h.EvalValuati
           nlinarith
       have hcc : c ≤ algebraMapInProof := le_trans (le_max_left _ _) hAlgebraMapLeT
       have key : c * (E.sumR : ℝ) ^ 2 * Real.log (2 * E.H * E.sumR) ≤ algebraMapInProof * (E.sumR : ℝ) ^ 2 * Real.log (2 * E.H * E.sumR) :=
-        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hcc (by positivity)) differentiableOnEqExp
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hcc (by positivity)) argumentInProof_397
       exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
   · rw [hex p E' hE]
     exact h.resEqMass E p E' hE q q' hq hq'

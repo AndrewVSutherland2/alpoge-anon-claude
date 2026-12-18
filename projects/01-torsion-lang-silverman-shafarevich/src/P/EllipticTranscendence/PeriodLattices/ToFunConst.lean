@@ -382,8 +382,8 @@ theorem cIdentity_66 (c : ℂ) : ev (toFunConst c) = c := rfl
 theorem ringHomIdentity_16 : ev.comp toFunConst = RingHom.id ℂ := RingHom.ext fun _ => rfl
 
 theorem isUnitInProof_64 {f : idealMvPowerSeries} (hf : ev f ≠ 0) : IsUnit f := by
-  have rEqZero : f ≠ 0 := fun h => hf (by rw [h, map_zero])
-  obtain ⟨k, u, hu, rfl⟩ := JInvariantUnlikelyIntersections.P.subgroupEquiv_15.2.1 f rEqZero
+  have argumentInProof_438 : f ≠ 0 := fun h => hf (by rw [h, map_zero])
+  obtain ⟨k, u, hu, rfl⟩ := JInvariantUnlikelyIntersections.P.subgroupEquiv_15.2.1 f argumentInProof_438
   rcases Nat.eq_zero_or_pos k with hk | hk
   · rw [hk, pow_zero, one_mul]; exact hu
   · exfalso
@@ -476,7 +476,7 @@ open JInvariantUnlikelyIntersections.P
 noncomputable section
 
 theorem algebraMapIdentity_162 {K1 : Type} [Field K1] [Algebra K1 ℂ] (L : IntermediateField K1 ℂ)
-    [FiniteDimensional K1 L] (toOverBaseChange : K1 →+* idealMvPowerSeries) (hConstantCoeffEqZero : ∀ a, ev (toOverBaseChange a) = algebraMap K1 ℂ a) :
+    [FiniteDimensional K1 L] (toOverBaseChange : K1 →+* idealMvPowerSeries) (argumentInProof_407 : ∀ a, ev (toOverBaseChange a) = algebraMap K1 ℂ a) :
     ∃ η : L →+* idealMvPowerSeries, (∀ z : L, ev (η z) = z) ∧ ∀ a : K1, η (algebraMap K1 L a) = toOverBaseChange a := by
   haveI : CharZero K1 := ⟨fun a b h => by
     have h' := congrArg (algebraMap K1 ℂ) h
@@ -491,7 +491,7 @@ theorem algebraMapIdentity_162 {K1 : Type} [Field K1] [Algebra K1 ℂ] (L : Inte
       (minpoly K1 pb.gen).map (algebraMap K1 ℂ) := by
     rw [Polynomial.map_map]
     congr 1
-    exact RingHom.ext hConstantCoeffEqZero
+    exact RingHom.ext argumentInProof_407
   have oneLeExpExp : ((minpoly K1 pb.gen).map (algebraMap K1 ℂ)).IsRoot (pb.gen : ℂ) := by
     rw [Polynomial.IsRoot, Polynomial.eval_map, ← Polynomial.aeval_def]
     have h1 : (pb.gen : ℂ) = algebraMap L ℂ pb.gen := rfl
@@ -509,7 +509,7 @@ theorem algebraMapIdentity_162 {K1 : Type} [Field K1] [Algebra K1 ℂ] (L : Inte
     rw [Polynomial.IsRoot, Polynomial.eval_map] at hyr
     exact hyr
   let η := pb.lift y hy
-  let mvPowerSeriesCoeff : idealMvPowerSeries →ₐ[K1] ℂ := { ev with commutes' := fun a => hConstantCoeffEqZero a }
+  let mvPowerSeriesCoeff : idealMvPowerSeries →ₐ[K1] ℂ := { ev with commutes' := fun a => argumentInProof_407 a }
   have fIdentity : mvPowerSeriesCoeff.comp η = IsScalarTower.toAlgHom K1 L ℂ := by
     apply pb.algHom_ext
     show ev (η pb.gen) = (pb.gen : ℂ)

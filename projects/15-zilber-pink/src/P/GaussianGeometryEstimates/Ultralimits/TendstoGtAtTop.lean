@@ -52,7 +52,7 @@ theorem InlCondition.tendstoGtDist_5 {x z : S.X} {y y'} (h : S.InlCondition y x.
     Tendsto (fun i => dist (y i) (y' i) / S.lam i) (R.U : Filter ℕ) (𝓝 (dist x z)) :=
   IndepCondition.InlCondition.tendstoGtDist h h'
 
-theorem inlConditionEqSupportMonomial_2 {a : ℝ≥0} {x : S.X} (hx : x ∈ S.isBoundedAtImInftyGtModularForm a) {c : ℕ} (hc : a ≤ c) :
+theorem inlConditionEqSupportMonomial_2 {a : ℝ≥0} {x : S.X} (hx : x ∈ S.integerStepWithin a) {c : ℕ} (hc : a ≤ c) :
     ∃ y, S.InlCondition y x.1 ∧ S.ht y = S.D x ∧ ∀ i, BinaryForms.IsIntegerStepWithin (y i) (c * S.lam i) := by
   obtain ⟨y, hy, hD, hl⟩ := S.inlConditionEqSupportMonomial hx
   refine ⟨y, hy, hD, fun i => ?_⟩
@@ -65,7 +65,7 @@ theorem inlConditionEqSupportMonomial_2 {a : ℝ≥0} {x : S.X} (hx : x ∈ S.is
   · exact neg_le_neg (by exact_mod_cast hle)
   · exact_mod_cast Nat.add_le_add_right hle 1
 
-theorem mulMembership_8 (a : ℝ≥0) (x : S.X) : S.inlConditionLeDist a x ∈ S.isBoundedAtImInftyGtModularForm (2 * a) :=
+theorem mulMembership_8 (a : ℝ≥0) (x : S.X) : S.inlConditionLeDist a x ∈ S.integerStepWithin (2 * a) :=
   S.filterMemLam a x.1 x.2
 
 namespace MetricSpaceBotGtMulActionRepData.ModelCondition

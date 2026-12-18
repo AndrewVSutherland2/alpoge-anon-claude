@@ -66,14 +66,14 @@ end lenAnalyticAt
 theorem lenAnalyticAt : ArithmeticGenusCondition_12 := by
   intro logMax_19 G R X _ ρ σ N len ρ' w hN hA hex
   obtain ⟨-, -, hordImpl, -, -⟩ := logMax_19 G
-  obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ := hex
+  obtain ⟨analyticAtInProof, argumentInProof_405⟩ := hex
   obtain ⟨l1, -, hl1Impl⟩ := Finset.exists_max_image Finset.univ
     (fun l => G.O.valuation (ρ' (w l))) ⟨analyticAtInProof, Finset.mem_univ _⟩
   have ha1Impl : ρ' (w l1) ≠ 0 := by
     intro h
     have := hl1Impl analyticAtInProof (Finset.mem_univ _)
     rw [h, map_zero] at this
-    exact hAlgebraMapNeZero ((Valuation.zero_iff _).1 (le_antisymm this zero_le))
+    exact argumentInProof_405 ((Valuation.zero_iff _).1 (le_antisymm this zero_le))
   obtain ⟨n, hn⟩ := hordImpl _ ha1Impl
   have hle : ∀ l, G.O.valuation (ρ' (w l)) ≤ G.O.valuation ((G.s ^ n : G.Kˣ) : G.K) :=
     fun l => hn ▸ hl1Impl l (Finset.mem_univ _)

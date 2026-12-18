@@ -193,7 +193,7 @@ theorem finrankCastPos_3 : NumberFieldFinrankCondition_65 nonTorsionHeightConst 
       exact FinitePlace.two_le_norm_of_one_lt_norm K _ hvImpl
     have hR : (2 : ℝ) ≤ relativeLogHeight (Fin.cons 1 ![γ] : Fin (1 + 1) → K) :=
       h2.trans ((finiteNormCons_6 v γ).trans (finiteNormCons_8 v γ))
-    have differentiableOnEqExp : Real.log 2 ≤ (Module.finrank ℚ K : ℝ) * formHeight ![γ] := by
+    have argumentInProof_397 : Real.log 2 ≤ (Module.finrank ℚ K : ℝ) * formHeight ![γ] := by
       rw [hE]
       exact Real.log_le_log (by norm_num) hR
     have hFinrankEqMulNonneg_3 : 0 ≤ (Module.finrank ℚ K : ℝ) * formHeight ![γ] := mul_nonneg hDPos.le listHeightLog

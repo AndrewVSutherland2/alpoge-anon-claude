@@ -15,9 +15,9 @@ def subalgebraInProof_5 (L : LieLattice n) (π : FlipCondition n ℂ) : Prop := 
 def IsComplToBilinCondition (L : LieLattice n) (W : Submodule ℂ (MatrixMvPolynomialCondition n ℂ)) : Prop := ∀ x, ∀ y ∈ W, B L x y ∈ W
 theorem subalgebraInProof_5.r (h : subalgebraInProof_5 L π) (x y) : π *ᵥ B L x y = B L x (π *ᵥ y) := by rw [fderivIdentityEvalEq, fderivIdentityEvalEq, mulVec_mulVec, mulVec_mulVec, (h x).eq]
 theorem subalgebraInProof_5.natDegreeEqQ (h : subalgebraInProof_5 L π) (x y) : π *ᵥ B L x y = B L (π *ᵥ x) y := by rw [evalEqCoeff_2 x, mulVec_neg, h.r, ← evalEqCoeff_2]
-variable (k : (isKillingDistinct L ℂ).det ≠ 0)
+variable (k : (killingMatrix L ℂ).det ≠ 0)
 include k
-theorem vEqZero_5 (h : ∀ z, z ⬝ᵥ isKillingDistinct L ℂ *ᵥ x = 0) : x = 0 :=
+theorem vEqZero_5 (h : ∀ z, z ⬝ᵥ killingMatrix L ℂ *ᵥ x = 0) : x = 0 :=
   eq_zero_of_mulVec_eq_zero k (funext fun i => (single_one_dotProduct i _).symm.trans (h _))
 theorem sq0Impl (h : ∀ z y, B L x (B L z (B L x y)) = 0) : x = 0 := vEqZero_5 k fun z => (traceIdentity _ _).trans
   (isNilpotent_trace_of_isNilpotent ⟨2, ext_iff_mulVec.2 fun y => by
@@ -27,17 +27,17 @@ theorem subalgebraInProof_5.aevalIff (h : subalgebraInProof_5 L π) (e : π * π
   rw [← h.natDegreeEqQ x y, ← h.r, ← h.r, ← h.natDegreeEqQ, mulVec_mulVec, e, zero_mulVec]).trans (zero_mulVec x).symm
 theorem continuousLinearMapProj {W : Submodule ℂ (MatrixMvPolynomialCondition n ℂ)} (w : IsComplToBilinCondition L W) : ∃ π, subalgebraInProof_5 L π ∧ (∀ x, π *ᵥ x ∈ W) ∧ (∀ y ∈ W, π *ᵥ y = y) ∧
     ∀ y, (∀ z ∈ W, B L y z = 0) → π *ᵥ y = 0 := by
-  have o : ∀ {y}, y ∈ (toBilin' (isKillingDistinct L ℂ)).orthogonal W ↔ ∀ z ∈ W, z ⬝ᵥ isKillingDistinct L ℂ *ᵥ y = 0 := by
+  have o : ∀ {y}, y ∈ (toBilin' (killingMatrix L ℂ)).orthogonal W ↔ ∀ z ∈ W, z ⬝ᵥ killingMatrix L ℂ *ᵥ y = 0 := by
     simp only [LinearMap.BilinForm.mem_orthogonal_iff, toBilin'_apply', implies_true]
-  have powBoundInProof : IsComplToBilinCondition L ((toBilin' (isKillingDistinct L ℂ)).orthogonal W) := fun x y m => o.2 fun z u => by
+  have powBoundInProof : IsComplToBilinCondition L ((toBilin' (killingMatrix L ℂ)).orthogonal W) := fun x y m => o.2 fun z u => by
     rw [fderivIdentityEvalEq, ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq]; exact o.1 m _ (w x z u)
-  have c := (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint (B := toBilin' (isKillingDistinct L ℂ)) (W := W) fun a b e => by
+  have c := (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint (B := toBilin' (killingMatrix L ℂ)) (W := W) fun a b e => by
     rwa [toBilin'_apply', traceIdentityTraceMulCommEq, ← toBilin'_apply']).2 (Submodule.disjoint_def.2 fun x a b => sq0Impl k fun z y => vEqZero_5 k fun v => by
       rw [evalEqCoeff_2 x, mulVec_neg, dotProduct_neg, fderivIdentityEvalEq, ← vecMulTransposeDotProductMulVecEq, ← fderivIdentityEvalEq, evalEqCoeff_2 _ v]
       exact o.1 b _ (neg_mem (w _ _ (w _ _ (evalEqCoeff_2 x y ▸ neg_mem (w y x a))))))
   have p : ∀ x, LinearMap.toMatrix' (W.projection _ c) *ᵥ x = W.projection _ c x := fun x => LinearMap.toMatrix'_mulVec _ _
   have p1 : ∀ y ∈ W, W.projection _ c y = y := fun y m => Submodule.projection_apply_left c ⟨y, m⟩
-  have p2 : ∀ y ∈ (toBilin' (isKillingDistinct L ℂ)).orthogonal W, W.projection _ c y = 0 := fun y m => Submodule.projection_apply_right c ⟨y, m⟩
+  have p2 : ∀ y ∈ (toBilin' (killingMatrix L ℂ)).orthogonal W, W.projection _ c y = 0 := fun y m => Submodule.projection_apply_right c ⟨y, m⟩
   have d : subalgebraInProof_5 L (LinearMap.toMatrix' (W.projection _ c)) := fun x => ext_iff_mulVec.2 fun y => by
     obtain ⟨u, v, rfl, -⟩ := Submodule.existsUnique_add_of_isCompl c y
     rw [← mulVec_mulVec, ← mulVec_mulVec, p, p, ← fderivIdentityEvalEq, ← fderivIdentityEvalEq, map_add, map_add, map_add, p1 _ u.2, p2 _ v.2, p1 _ (w _ _ u.2),
@@ -66,7 +66,7 @@ section
 variable (σ : Std H)
 include σ
 theorem mvPolynomialInProof_10 : StdIsUnitSepData H ℂ ∧ StdIsUnitSepKaData H ℂ := let ⟨c, _, h⟩ := σ.existsIsUnitFactorial; h c le_rfl ℂ (Nat.cast_ne_zero.2 c.factorial_ne_zero).isUnit
-theorem detBound : (isKillingDistinct H.L ℂ).det ≠ 0 := (mvPolynomialInProof_10 σ).1.isKillingDistinct.ne_zero
+theorem detBound : (killingMatrix H.L ℂ).det ≠ 0 := (mvPolynomialInProof_10 σ).1.isKillingDistinct.ne_zero
 theorem oneLeAbsPolynomial (h : x ∈ MatrixConditionCondition H) : ∃ t : Fin l → ℂ, ∀ i, coeffGt H i x = ∑ k, H.wt i k * t k :=
   (σ.existsBaseDiagonalIdentity h).imp fun t e i => by rw [filterIff_4, e, ringHomEqSupport, diagonal_apply_eq]; rfl
 theorem coeffGtEqZero (h : x ∈ MatrixConditionCondition H) (e : H.wt i = 0) : coeffGt H i x = 0 := by obtain ⟨t, u⟩ := oneLeAbsPolynomial σ h; simp [u, e]

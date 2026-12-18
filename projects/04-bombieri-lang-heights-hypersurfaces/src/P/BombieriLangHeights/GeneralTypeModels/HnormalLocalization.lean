@@ -27,10 +27,10 @@ private theorem maximalIdealIsPrincipal {S : Type*} [CommRing S] [IsDomain S]
     have hu : IsIntegral S u := by
       refine isIntegral_of_smul_mem_submodule N hN hN' u ?_
       rintro _ ⟨w, hw, rfl⟩
-      obtain ⟨g, hg, hEvalEqZero⟩ := h1 w hw
+      obtain ⟨g, hg, argumentInProof_411⟩ := h1 w hw
       refine ⟨g, hg, ?_⟩
       simp only [Algebra.linearMap_apply, smul_eq_mul, u]
-      rw [div_mul_eq_mul_div, ← map_mul, hEvalEqZero, map_mul, mul_div_cancel_left₀ _ hAlgebraMapIdentity_8]
+      rw [div_mul_eq_mul_div, ← map_mul, argumentInProof_411, map_mul, mul_div_cancel_left₀ _ hAlgebraMapIdentity_8]
     obtain ⟨e, he⟩ := IsIntegrallyClosed.isIntegral_iff.1 hu
     apply hC e
     apply IsFractionRing.injective S L

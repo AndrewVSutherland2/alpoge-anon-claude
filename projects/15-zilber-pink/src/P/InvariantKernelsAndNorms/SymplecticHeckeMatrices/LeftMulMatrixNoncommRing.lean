@@ -26,7 +26,7 @@ theorem expEqE (h : j * (j * E) = -E) : exp (-((π / 2) • j)) * (j * E) = E :=
       simp only [mul_add, smul_mul_assoc, mul_smul_comm, h]; module)
   simp only [mul_one, mul_zero, cos_pi_div_two, sin_pi_div_two, cos_zero, sin_zero, zero_smul, one_smul, zero_add, add_zero] at this
   exact this
-theorem expIdentity_201 (h : y ∈ pts L) (e : ∀ x, j * r x - r x * j = (2 : ℝ) • r (ad L ℝ y *ᵥ x)) (x : MatrixMvPolynomialCondition n ℝ) :
+theorem expIdentity_201 (h : y ∈ periodPoints L) (e : ∀ x, j * r x - r x * j = (2 : ℝ) • r (ad L ℝ y *ᵥ x)) (x : MatrixMvPolynomialCondition n ℝ) :
     exp (-((π / 2) • j)) * r (matrixInProof_21 L y *ᵥ x) * exp ((π / 2) • j) = r x := by
   have c : ad L ℝ y *ᵥ ad L ℝ y *ᵥ ad L ℝ y *ᵥ x = -(ad L ℝ y *ᵥ x) := iffMatrixAddMulVec.1 (mulVecMulVecNegMulVec h x)
   have := expIdentity_11 ((π / 2) • j) (φ := fun t => r x + r (ad L ℝ y *ᵥ ad L ℝ y *ᵥ x) - cos (π * t) • r (ad L ℝ y *ᵥ ad L ℝ y *ᵥ x) +
@@ -43,13 +43,13 @@ theorem expIdentity_201 (h : y ∈ pts L) (e : ∀ x, j * r x - r x * j = (2 : �
   exact this
 end
 
-theorem posDefEqMatrix (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) (h : y ∈ pts L) (relIndexNeZero : Function.Injective r) (normLeC : ∀ x z, r (ad L ℝ x *ᵥ z) = r x * r z - r z * r x)
+theorem posDefEqMatrix (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) (h : y ∈ periodPoints L) (relIndexNeZero : Function.Injective r) (normLeC : ∀ x z, r (ad L ℝ x *ᵥ z) = r x * r z - r z * r x)
     {v₀ : MatrixMvPolynomialCondition m ℂ} (injectiveIdentity : ∀ v, ∃ A ∈ Algebra.adjoin ℂ (Set.range fun x => SymplecticEmbeddings.matrixInProof_178 (r x)), A *ᵥ v₀ = v)
     (sp : ∀ A ∈ Algebra.adjoin ℂ (Set.range fun x => SymplecticEmbeddings.matrixInProof_178 (r x)), A *ᵥ v₀ = 0 → A = 0) :
     ∃ H : FlipCondition m ℝ, H.PosDef ∧ ∀ x, (r x)ᵀ * H = -(H * r (matrixInProof_21 L y *ᵥ x)) :=
-  SymplecticEmbeddings.posDefEqMul w (K.evalFinrankIdentity L) (matrixInProof_21 L y).mulVecLin (K.subalgebraInProof_15 L) r mulVecDotProductEq (sumIffAeval h) (matrixInProof_71 h.1).colIdentity traceIdentityTraceMulCommEq (fun x z u =>
+  SymplecticEmbeddings.posDefEqMul w (K.evalFinrankIdentity L) (matrixInProof_21 L y).mulVecLin (K.subalgebraInProof_15 L) r mulVecDotProductEq (mulVec_mulVec_eq_self h) (matrixInProof_71 h.1).colIdentity traceIdentityTraceMulCommEq (fun x z u =>
       (vecMulTransposeDotProductMulVecEq x z u).trans (by rw [mulVecDotProductEq x, mulVec_neg, dotProduct_neg, neg_neg, traceIdentityTraceMulCommEq]; rfl)) (fun x z =>
-    show x ⬝ᵥ isKillingDistinct L ℝ *ᵥ matrixInProof_21 L y *ᵥ z = (matrixInProof_21 L y *ᵥ x) ⬝ᵥ isKillingDistinct L ℝ *ᵥ z by
+    show x ⬝ᵥ killingMatrix L ℝ *ᵥ matrixInProof_21 L y *ᵥ z = (matrixInProof_21 L y *ᵥ x) ⬝ᵥ killingMatrix L ℝ *ᵥ z by
       rw [mulVec_mulVec, ← matrixIdentity_114 h, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]) (fun x d => by
       have := (matrixPosDef h).dotProduct_mulVec_pos d
       rwa [star_trivial, PureShimura.L.matrixInProof_17, neg_mulVec, dotProduct_neg, neg_pos, ← mulVec_mulVec] at this)
@@ -104,7 +104,7 @@ theorem push (ι : 𝒜 →ₐ[ℝ] FlipCondition m ℝ) {H : FlipCondition k �
     rw [conjTranspose_eq_transpose_of_trivial, ← Matrix.mul_assoc, ← Matrix.mul_assoc, pl, Matrix.mul_assoc (p i), this,
       Matrix.mul_assoc _ (p i)ᵀ, ← transpose_mul, pl, transpose_mul, Matrix.mul_neg, Matrix.neg_mul, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
 end
-theorem subIff_2 (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) (h : y ∈ pts L) (relIndexNeZero : Function.Injective r) (normLeC : ∀ x z, r (ad L ℝ x *ᵥ z) = r x * r z - r z * r x) :
+theorem subIff_2 (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) (h : y ∈ periodPoints L) (relIndexNeZero : Function.Injective r) (normLeC : ∀ x z, r (ad L ℝ x *ᵥ z) = r x * r z - r z * r x) :
     ∃ G : FlipCondition m ℝ, G.PosDef ∧ ∀ x, r (matrixInProof_21 L y *ᵥ x) * G = -(G * (r x)ᵀ) := by
   let 𝒜 := Algebra.adjoin ℝ (Set.range r)
   let b := finBasis ℝ 𝒜
@@ -133,7 +133,7 @@ theorem detIdentity_2 (i : Irreducible (minpoly ℚ a)) {c : FlipCondition m ℚ
 theorem mulIdentity_1429 (c : subalgebraValuationSubring Q T) (e : T * P = P * T) (μ : ℝ) : c.E μ * P = P * c.E μ :=
   c.mapDomainEqDegree c (φ := id) (fun t _ v k => by rw [mulVec_mulVec, e, ← mulVec_mulVec, k, mulVec_smul]; rfl) _
 
-theorem vEqZero_45 (h : y ∈ pts L) {A G : FlipCondition m ℝ} (ar : ∀ x, A * r x = r x * A) (k : ∀ P, P * A = A * P → (∀ x, P * r x = r x * P) →
+theorem vEqZero_45 (h : y ∈ periodPoints L) {A G : FlipCondition m ℝ} (ar : ∀ x, A * r x = r x * A) (k : ∀ P, P * A = A * P → (∀ x, P * r x = r x * P) →
     (∀ x, r x * P = 0) → P = 0) (q1Impl : Q.PosDef) (i : G * Q = 1) (q2Impl : ∀ x, (r x)ᵀ * Q = -(Q * r (matrixInProof_21 L y *ᵥ x))) (v : MatrixMvPolynomialCondition m ℝ)
     (e : ∀ x, r x *ᵥ v = 0) : v = 0 := by
   have q3Impl : Qᵀ = Q := q1Impl.1
@@ -159,10 +159,10 @@ theorem vEqZero_45 (h : y ∈ pts L) {A G : FlipCondition m ℝ} (ar : ∀ x, A 
   have t := congrArg transpose (z (matrixInProof_21 L y *ᵥ x))
   have t' := q2Impl (matrixInProof_21 L y *ᵥ x)
   have t'' : (c.E 0)ᵀ * Q = Q * c.E 0 := c.sym _
-  rw [sumIffAeval h] at t'
+  rw [mulVec_mulVec_eq_self h] at t'
   rw [transpose_mul, transpose_zero] at t
   linear_combination (norm := noncomm_ring) G * (c.E 0)ᵀ * t' - G * t * Q - G * t'' * r x - i * c.E 0 * r x - z x
-theorem sMemEval (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) (h : y ∈ pts L) (relIndexNeZero : Function.Injective r) (normLeC : ∀ x z, r (ad L ℝ x *ᵥ z) = r x * r z - r z * r x)
+theorem sMemEval (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) (h : y ∈ periodPoints L) (relIndexNeZero : Function.Injective r) (normLeC : ∀ x z, r (ad L ℝ x *ᵥ z) = r x * r z - r z * r x)
     {A S : FlipCondition m ℝ} {ω : FlipCondition n ℝ} (ar : ∀ x, A * r x = r x * A) (inlEqZero : ∀ x, r (ω *ᵥ x) = A * A * r x) (inrEqOne : ω * matrixInProof_21 L y = matrixInProof_21 L y * ω)
     (ae : A * E = E * A) (eeImpl : E * E = E) (k : ∀ P, P * A = A * P → (∀ x, P * r x = r x * P) → P * E = E * P ∧
       (E * P = 0 → P = 0) ∧ ((∀ x, r x * P = 0) → P = 0)) (a0 : ∀ v, A *ᵥ v = 0 → v = 0) (s1 : Sᵀ = S)
@@ -187,8 +187,8 @@ theorem sMemEval (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) (h : y ∈
   have a2 : A * A * G = G * (Aᵀ * Aᵀ) := sub_eq_zero.1 (ext_iff_mulVec.2 fun v => (inv _ fun x => by
     have t := g2 (ω *ᵥ matrixInProof_21 L y *ᵥ x)
     have t' := g2 (matrixInProof_21 L y *ᵥ x)
-    rw [mulVec_mulVec _ _ ω, ← inrEqOne, ← mulVec_mulVec, sumIffAeval h, inlEqZero, inlEqZero, transpose_mul, transpose_mul] at t
-    rw [sumIffAeval h] at t'
+    rw [mulVec_mulVec _ _ ω, ← inrEqOne, ← mulVec_mulVec, mulVec_mulVec_eq_self h, inlEqZero, inlEqZero, transpose_mul, transpose_mul] at t
+    rw [mulVec_mulVec_eq_self h] at t'
     rw [mulVec_mulVec, show r x * (A * A * G - G * (Aᵀ * Aᵀ)) = 0 by
       linear_combination (norm := noncomm_ring) t - t' * (Aᵀ * Aᵀ) - ar x * A * G - A * ar x * G, zero_mulVec]).trans (zero_mulVec v).symm)
   have a3 : Aᵀ * Aᵀ * Q = Q * (A * A) := by
@@ -212,7 +212,7 @@ theorem sMemEval (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) (h : y ∈
   have primrecGtPair : Rᵀ = R := p1.1
   refine sg R T p1 (by rw [← s1, transpose_mul, primrecGtPair]) (p1.isUnit.mul_left_cancel (by
     linear_combination (norm := noncomm_ring) s3Impl - p3Impl * T)) (fun x => p1.isUnit.mul_left_cancel (by
-    rw [← sumIffAeval h x]; linear_combination (norm := noncomm_ring) s2 (matrixInProof_21 L y *ᵥ x) - p2 (matrixInProof_21 L y *ᵥ x) * T)) fun μ v e d g => ?_
+    rw [← mulVec_mulVec_eq_self h x]; linear_combination (norm := noncomm_ring) s2 (matrixInProof_21 L y *ᵥ x) - p2 (matrixInProof_21 L y *ᵥ x) * T)) fun μ v e d g => ?_
   have := s4Impl v e d
   rw [← mulVec_mulVec, g, mulVec_smul, dotProduct_smul, smul_eq_mul] at this
   exact (mul_pos_iff_of_pos_right (p1.dotProduct_mulVec_pos d)).1 this
@@ -293,7 +293,7 @@ theorem aIdentity (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) : FixedLo
   have valuePos_6 : ∀ x, C * r x = r (matrixInProof_21 D.L y *ᵥ x) * C := fun x => by rw [← j2Impl x, ← mul_assoc, ← mul_assoc, powBoundInProof_8, one_mul]
   have powBoundAddBoundLe : C * F (e 0) = j * F (e 0) := by linear_combination (norm := noncomm_ring) powBoundInProof_8 * j * F (e 0) - C * x1
   obtain ⟨k1Impl, k2Impl, -⟩ := key (C * C + 1) (by linear_combination (norm := noncomm_ring) -(C * powBoundInProof_2) - powBoundInProof_2 * C) fun x => by
-    rw [add_mul, mul_add, mul_assoc, valuePos_6, ← mul_assoc, valuePos_6, sumIffAeval h, mul_assoc, mul_one, one_mul]
+    rw [add_mul, mul_add, mul_assoc, valuePos_6, ← mul_assoc, valuePos_6, mulVec_mulVec_eq_self h, mul_assoc, mul_one, one_mul]
   have mulLePow_7 := k2Impl (k1Impl.symm.trans (by linear_combination (norm := noncomm_ring) C * powBoundAddBoundLe - C * mulIdentity_28 + powBoundAddBoundLe * j + j * mulIdentity_28 + t1))
   refine sMemEval w h relIndexNeZero normLeC (ω := matrixInProof_4 ω) ar (ex (r ∘ₗ (matrixInProof_4 ω).mulVecLin) (LinearMap.mulLeft ℝ _ ∘ₗ r) fun k =>
     show r (matrixInProof_4 ω *ᵥ _) = F a * F a * r _ from ?_) ?_ ae (by rw [← map_mul, i1Impl]) key (fun v g => ?_) ?_ (fun x => ?_) ?_ fun v g d => ?_
@@ -311,7 +311,7 @@ theorem aIdentity (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) : FixedLo
       (Matrix.ext fun _ => congrFun g)
   · rw [transpose_mul, hMapNegIdentity]
     linear_combination (norm := noncomm_ring) x2Impl - F ψ * mulLePow_7 * C' + F ψ * C * powBoundInProof_8
-  · rw [mul_assoc, valuePos_6, sumIffAeval h, ← mul_assoc, subtypeMkInProof_2, neg_mul, mul_assoc]
+  · rw [mul_assoc, valuePos_6, mulVec_mulVec_eq_self h, ← mul_assoc, subtypeMkInProof_2, neg_mul, mul_assoc]
   · rw [← mul_assoc, hMulEqMapMul_2, neg_mul, mul_assoc, powBoundInProof_2, mul_assoc]
   · have := t2 v g d
     rwa [← mulVec_mulVec, ← congrArg (j *ᵥ ·) g, mulVec_mulVec v j, ← powBoundAddBoundLe, ← mulVec_mulVec, g, mulVec_mulVec] at this

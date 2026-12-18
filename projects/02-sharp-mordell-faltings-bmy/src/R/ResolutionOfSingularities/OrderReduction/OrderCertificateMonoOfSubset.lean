@@ -8,7 +8,7 @@ open CategoryTheory AlgebraicGeometry TopologicalSpace
 
 namespace FunctorialResolution
 
-theorem opensMemSupport {k : Type u} [Field k] {W : Scheme.{u}}
+theorem principalizationCertificate_cases {k : Type u} [Field k] {W : Scheme.{u}}
     {p : W ⟶ Spec (CommRingCat.of k)} {I : W.IdealSheafData} {m : ℕ}
     {Mem : Set ↥W} {Z : W.IdealSheafData} (h : PrincipalizationCertificate W p I m Mem Z) :
     ((Z.support : Set ↥W) ⊆ Mem) ∨ 2 ≤ m ∨
@@ -68,7 +68,7 @@ theorem opensMemSupport_2 {k : Type u} [Field k] {W : Scheme.{u}}
           ∀ (z : ↥W) (hz : z ∈ Z.support),
             PrincipalizationCertificate (U z hz).toScheme ((U z hz).ι ≫ p) (I.comap (U z hz).ι) m
               ((U z hz).ι.base ⁻¹' Mem) (Z.comap (U z hz).ι))) :=
-  ⟨opensMemSupport, principalizationCertificateMem_2⟩
+  ⟨principalizationCertificate_cases, principalizationCertificateMem_2⟩
 
 theorem principalizationCertificateMem {k : Type u} [Field k] {W : Scheme.{u}}
     {p : W ⟶ Spec (CommRingCat.of k)} {I : W.IdealSheafData} {m : ℕ}

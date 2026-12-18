@@ -122,6 +122,49 @@ def code_only(text):
         i = m.end()
 
 
+def comment_mask(text):
+    """For each character of a Lean text, 1 if it stands in a comment (`--` to the end of the line, or a block comment
+    or documentation to its matching `-/`), else 0; read by the same token rules as name_spans."""
+    mask = bytearray(len(text)); i = 0; n = len(text)
+    while True:
+        m = TOKEN.search(text, i)
+        if not m: return mask
+        if m.lastgroup == 'block':
+            depth = 1; j = m.end()
+            while depth:
+                k = NEST.search(text, j)
+                if not k: j = n; break                  # an unfinished comment runs to the end
+                depth += 1 if k.group() == '/-' else -1; j = k.end()
+            mask[m.start():j] = b'\x01' * (j - m.start()); i = j; continue
+        if m.lastgroup == 'line': mask[m.start():m.end()] = b'\x01' * (m.end() - m.start())
+        i = m.end()
+
+
+def renamed_in_comment(x, y, mx, my, pairs, recorded=frozenset()):
+    """Is line y the line x with nothing changed but names, where every name that changes inside a comment is a
+    declaration that was renamed, cited by its new name? x, y: the old and the new line; mx, my: their comment masks;
+    pairs: the (old word, new word) of every renamed declaration, field and helper. A comment that the edits wrote
+    cites the theorem it is about (a documentation comment that begins with the theorem's name), and the renaming carries the
+    citation along. Every other character of the comment is the same, and what stands in code on the line is judged
+    as on any other line."""
+    tx = list(NAME_RE.finditer(x)); ty = list(NAME_RE.finditer(y))
+    if len(tx) != len(ty): return False
+    px = py = 0; seen = False
+    for u, v in zip(tx, ty):
+        if x[px:u.start()] != y[py:v.start()]: return False
+        px, py = u.end(), v.end()
+        if u.group() == v.group(): continue
+        cx, cy = all(mx[u.start():u.end()]), all(my[v.start():v.end()])
+        if cx != cy: return False
+        if cx:
+            a, b = u.group().split('.'), v.group().split('.')
+            if len(a) != len(b) or any(p != q and (p, q) not in pairs for p, q in zip(a, b)): return False
+            seen = True
+    if x[px:] != y[py:] or not seen: return False
+    codex = ''.join(ch for k, ch in enumerate(x) if not mx[k]); codey = ''.join(ch for k, ch in enumerate(y) if not my[k])     # the line without its comments
+    return codex == codey or line_problem(codex, codey, recorded) is None
+
+
 def cut_lines(text):
     """For each line of a text: (its names in code, the text around them); the second list has one more entry."""
     spans = name_spans(text); out = []; k = 0; start = 0
@@ -151,6 +194,41 @@ def line_problem(x, y, recorded=frozenset()):
     except Unsupported as e: return str(e)
 
 
+_BLOCK = re.compile(r"(?<![\w'.])(?:by|calc)\s+(?=\S)"); _SEMI = re.compile(r"(?:<;>|;)\s*(?=\S)")
+def reindented(la, lb, i, recorded=frozenset()):
+    """Is line i, whose indentation changed too, moved as the one layout rule of the renaming allows, and not otherwise?
+    The new line has k more leading spaces and beyond them differs from the old one in names only. Above it, with no
+    line in between that is indented as little as that one, stands a line on which a tactic block begins (`by` or `calc`
+    followed by a tactic) after names that grew, together by at least k. And line i continues that block: it began at
+    or right of the column where the block began; or it has a tactic after `;` and is the very next line, or stands
+    inside a bracket that the block left open. (Lean reads a tactic block by its column, so such a line has to move
+    with the block; a line further down in the enclosing block does not, and one moved there would change the proof.)"""
+    x, y = la[i], lb[i]; xo, yo = len(x) - len(x.lstrip(' ')), len(y) - len(y.lstrip(' ')); k = yo - xo
+    if k <= 0 or not x.strip() or line_problem(x.lstrip(' '), y.lstrip(' '), recorded): return False
+    low = xo; j = i - 1; nxt = True; steps = 0
+    while j >= 0 and low > 0 and steps < 400:
+        p = la[j]; steps += 1
+        if not p.strip(): j -= 1; continue
+        pi = len(p) - len(p.lstrip(' '))
+        if pi < low:                                      # every line between this one and line i is indented more than it
+            low = pi
+            if p != lb[j] and not line_problem(p, lb[j], recorded):
+                (nx, bx), (ny, _) = cut(p), cut(lb[j]); pos = len(bx[0]); starts = []
+                for t, u in enumerate(nx): starts.append(pos); pos += len(u) + len(bx[t + 1])
+                for m in _BLOCK.finditer(p):
+                    col = m.end(); grew = sum(len(ny[t]) - len(nx[t]) for t in range(len(nx)) if starts[t] < col)
+                    if grew < k: continue
+                    if xo >= col: return True
+                    depth = 0
+                    for q in [p[col:]] + [l for l in la[j + 1:i]]:
+                        for ch in q:
+                            if ch in '([{⟨': depth += 1
+                            elif ch in ')]}⟩': depth = max(depth - 1, 0)
+                    if any(col <= mm.end() < col + grew for mm in _SEMI.finditer(x)) and (nxt or depth > 0): return True
+        nxt = False; j -= 1
+    return False
+
+
 def notation_renamed(cx, cy, notation):
     """Whether a line pair is the declaration of a local notation that the review renamed, and nothing else: in code,
     `notation` (after `local` or `scoped`, if any) directly followed by the string `"old"` and `=>`, the new line being
@@ -167,6 +245,18 @@ def notation_renamed(cx, cy, notation):
 
 
 def selftest():
+    _x = "/-- `sizeDepth_3` for an arbitrary function `f` in place of `rankLePow (g + 1)`. -/"; _y = "/-- `iterate_le_size_depth` for an arbitrary function `f` in place of `explicitGrowth (g + 1)`. -/"
+    _p = frozenset({('sizeDepth_3', 'iterate_le_size_depth'), ('rankLePow', 'explicitGrowth')}); _m = lambda t: comment_mask(t)
+    assert renamed_in_comment(_x, _y, _m(_x), _m(_y), _p) and not renamed_in_comment(_x, _y, _m(_x), _m(_y), frozenset({('sizeDepth_3', 'iterate_le_size_depth')}))
+    assert not renamed_in_comment(_x, _y.replace('arbitrary', 'any'), _m(_x), _m(_y.replace('arbitrary', 'any')), _p) and not renamed_in_comment(_x, _x, _m(_x), _m(_x), _p)
+    _s = 'example : s = "see rankLePow" := rfl  -- rankLePow'; _t = 'example : s = "see explicitGrowth" := rfl  -- explicitGrowth'
+    assert not renamed_in_comment(_s, _t, _m(_s), _m(_t), _p)                   # a name in a string is not a citation in a comment
+    _c = 'theorem rankLePow_le : True := trivial  -- see `rankLePow`'; _d = 'theorem explicitGrowth_le : True := trivial  -- see `explicitGrowth`'
+    assert renamed_in_comment(_c, _d, _m(_c), _m(_d), _p) and not renamed_in_comment(_c, _d.replace(': True', ' : True'), _m(_c), _m(_d.replace(': True', ' : True')), _p)
+    _a = ['  have hAB : 0 < s := by linarith [mul_pos (by simp : 0 < a)', '                                     (by simp : 0 < b)]', '  exact foo', '', '  · have hb : f a = a := by simp [f, g]', '    have h1 := h hb', '    rcases h1 with rfl | rfl                                           <;> decide']
+    _b = ['  have hABCD : 0 < s := by linarith [mul_pos (by simp : 0 < a)', '                                       (by simp : 0 < b)]', '  exact foo', '', '  · have hb : fLonger a = a := by simp [fLonger, g]', '    have h1 := h hb', '      rcases h1 with rfl | rfl                                           <;> decide']
+    assert reindented(_a, _b, 1) and not reindented(_a, _b, 6) and not reindented(_a, _b, 2) and not reindented(_a, _a, 1)
+    _c = list(_b); _c[1] = '                                         (by simp : 0 < b)]'; assert not reindented(_a, _c, 1)       # moved by more than the name grew
     _t = 'a -- private theorem x\n/- theorem y /- nested -/ still -/ theorem «z» : "theorem w" = \'t\' := r#"theorem v"# -- end'
     _c = code_only(_t)                               # what is left is the code, each piece where it stood
     assert _c.split() == ['a', 'theorem', '«z»', ':', '=', ':='] and [i for i, ch in enumerate(_c) if ch == '\n'] == [i for i, ch in enumerate(_t) if ch == '\n'], repr(_c)
@@ -228,7 +318,9 @@ def main():
     mp = pickle.load(open(mapfile, 'rb')); F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb'))
     NOTATION = mp.get('notation', {})                 # the local notations renamed by the review: old word -> new word
     RECORDED = frozenset((d['cur'], d['new']) for d in mp['dec'].values() if d['new'] != d['cur'])    # declarations and fields
-    tot = collections.Counter(); bad = []
+    # the same, with the names that follow a renamed declaration (the helper lemmas of the edits among them)
+    PAIRS = RECORDED | frozenset((v['current_word'], v['new_name']) for v in mp.get('derived', {}).values())
+    tot = collections.Counter(); bad = []; cfiles = set()
     for pr in PD:
         new = f'{W2}/trees/{TAG}/{pr}'; old = f'{WORK}/trees/final/{pr}'
         # a tree or a project directory that is a symbolic link would be followed: each must be a directory of its own
@@ -259,6 +351,7 @@ def main():
                 if len(la) != len(lb): bad.append((pr, ro, f'line count {len(la)} -> {len(lb)}')); continue
                 try: ca = cut_lines(a); cb = cut_lines(b)
                 except Unsupported as e: bad.append((pr, ro, str(e))); continue
+                ma = mb_ = None; oa = ob = 0                # comment masks, made only for a file with a line in question
                 for i, (x, y) in enumerate(zip(la, lb)):
                     if x == y: continue
                     tot['lines changed'] += 1
@@ -266,6 +359,15 @@ def main():
                     if not why: tot['keywords as names, by a recorded renaming'] += sum(u != v and (u in KEYWORDS or v in KEYWORDS) for u, v in zip(ca[i][0], cb[i][0]))
                     if why and notation_renamed(ca[i], cb[i], NOTATION):
                         tot['declarations of a renamed notation'] += 1; continue      # its name is the string of its declaration
+                    if why and reindented(la, lb, i, RECORDED):
+                        tot['lines moved right with the tactic block they continue'] += 1; continue
+                    if why:
+                        if ma is None:
+                            ma = comment_mask(a); mb_ = comment_mask(b); sa = [0]; sb = [0]
+                            for l_ in la: sa.append(sa[-1] + len(l_) + 1)
+                            for l_ in lb: sb.append(sb[-1] + len(l_) + 1)
+                        if renamed_in_comment(x, y, ma[sa[i]:sa[i] + len(x)], mb_[sb[i]:sb[i] + len(y)], PAIRS, RECORDED):
+                            tot['lines with a renamed declaration cited in a comment'] += 1; cfiles.add((pr, ro)); continue
                     if why: bad.append((pr, ro, i + 1, why, x[:120], y[:120]))
                     else: tot['names changed'] += sum(u != v for u, v in zip(ca[i][0], cb[i][0]))
         if not os.path.isdir(old) or not os.path.isdir(new) or nold == 0: bad.append((pr, 'a tree is missing or has no Lean file'))
@@ -277,6 +379,7 @@ def main():
                 if f.endswith('.lean') and os.path.relpath(os.path.join(root, f), new) not in seen: extra += 1
         if extra: bad.append((pr, 'extra files', extra))
     if tot['files'] == 0: bad.append(('no file was compared',))
+    if cfiles: tot['files with such a comment'] = len(cfiles)
     print(dict(tot)); print('problems:', len(bad))
     for x in bad[:25]: print('  ', x)
     sys.exit(1 if bad else 0)

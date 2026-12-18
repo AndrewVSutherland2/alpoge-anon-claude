@@ -137,7 +137,7 @@ private lemma prodGt_10 {h : ℤ → ℝ} (hs : Summable h) (h0 : ∀ n, 0 ≤ h
       fun n => Finset.prod_nonneg fun j _ => h0 (n j)).congr fun p => ?_
     simp [Fin.prod_univ_succ, Fin.consEquiv]
 
-private theorem siegelGtAdd_2 (M : ℕ)
+private theorem eventually_siegel_differentiableAt_theta (M : ℕ)
     {τ₀ Δ : Matrix (Fin g) (Fin g) ℂ} (hΔ : Δ.IsSymm) (z₀ w : Fin g → ℂ) {μ₀ : ℂ}
     (h₀ : SiegelImpl (τ₀ + μ₀ • Δ)) :
     ∀ᶠ μ in 𝓝 μ₀, SiegelImpl (τ₀ + μ • Δ) ∧ ∀ c : CharZeroDerivationRankGermData g M,
@@ -264,14 +264,14 @@ private theorem differentiableAtGtAeval {σ : Type} {x : ℂ → σ → ℂ} {μ
     simp only [map_mul, aeval_X]
     exact hp.mul (hx i)
 
-private theorem siegelGtAeval (M : ℕ) {τ₀ Δ : Matrix (Fin g) (Fin g) ℂ} (hΔ : Δ.IsSymm)
+private theorem eventually_siegel_differentiableAt_aeval (M : ℕ) {τ₀ Δ : Matrix (Fin g) (Fin g) ℂ} (hΔ : Δ.IsSymm)
     (s₀ s₁ r₀ r₁ : ℂ) (z₀ w : Fin g → ℂ)
     (P : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ) {μ₀ : ℂ}
     (h₀ : SiegelImpl (τ₀ + μ₀ • Δ)) :
     ∀ᶠ μ in 𝓝 μ₀, SiegelImpl (τ₀ + μ • Δ) ∧ DifferentiableAt ℂ (fun ν => aeval
       (elimInProof_13 M (τ₀ + ν • Δ) (z₀ + ν • w) (s₀ + ν * s₁) (r₀ + ν * r₁)) P) μ := by
-  filter_upwards [siegelGtAdd_2 M hΔ z₀ w h₀,
-    siegelGtAdd_2 M hΔ 0 0 h₀] with μ hμ hμ'
+  filter_upwards [eventually_siegel_differentiableAt_theta M hΔ z₀ w h₀,
+    eventually_siegel_differentiableAt_theta M hΔ 0 0 h₀] with μ hμ hμ'
   refine ⟨hμ.1, differentiableAtGtAeval (fun i => ?_) P⟩
   rcases i with c | c
   · have := ((differentiableAt_const s₀).add ((differentiableAt_id).mul_const s₁)).mul (hμ'.2 c)
@@ -328,7 +328,7 @@ theorem isPrime_vanishingIdeal_universalThetaCone : IsPrimeCondition := by
     let D : Set ℂ := {μ | SiegelImpl (τ₁ + μ • (τ - τ₁))}
     have hL : ∀ (R : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ) μ, μ ∈ D →
         ∀ᶠ ν in 𝓝 μ, ν ∈ D ∧ DifferentiableAt ℂ (fun ν => aeval (L ν) R) ν :=
-      fun R μ h => siegelGtAeval M hΔ s₁ (s - s₁) r₁ (r - r₁) z₁ (z - z₁) R h
+      fun R μ h => eventually_siegel_differentiableAt_aeval M hΔ s₁ (s - s₁) r₁ (r - r₁) z₁ (z - z₁) R h
     have hD : IsOpen D := isOpen_iff_mem_nhds.2 fun μ h => (hL Q μ h).mono fun _ h => h.1
     have hQMembership_2 : DifferentiableOn ℂ (fun ν => aeval (L ν) Q) D :=
       fun μ h => (hL Q μ h).self_of_nhds.2.differentiableWithinAt

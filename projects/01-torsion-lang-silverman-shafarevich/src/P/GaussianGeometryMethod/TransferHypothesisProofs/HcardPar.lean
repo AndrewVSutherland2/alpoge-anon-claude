@@ -168,7 +168,7 @@ theorem hcardPar_2 : ArithmeticAllDegreesFormCondition_36 := by
       calc 24 * (Q : ℝ) ^ 20 ≤ Q * (Q : ℝ) ^ 20 := by gcongr; linarith
         _ = (Q : ℝ) ^ 21 := by ring
         _ ≤ J := realInProof_60 21 (by norm_num)
-    have memComplSingletonIff : (Q : ℝ) ^ 20 ≤ v ^ 2 :=
+    have argumentInProof_436 : (Q : ℝ) ^ 20 ≤ v ^ 2 :=
       (hqt 20 (by norm_num)).trans hPowIdentity_313
     refine ⟨hHcard, ?_, ?_⟩
     · calc (Q : ℝ) ^ 20 * S.lamBinEntropy_2 ≤ (Q : ℝ) ^ 20 * (24 * J ^ 5) := by gcongr

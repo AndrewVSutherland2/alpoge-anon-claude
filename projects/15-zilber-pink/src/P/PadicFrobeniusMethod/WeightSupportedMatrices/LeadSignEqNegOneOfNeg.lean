@@ -41,7 +41,7 @@ theorem gMembership_3 (hg : g ∈ submoduleInProof_7 H R (addSubgroupLam ν)) : 
       simp only [Bp, Set.mem_compl_iff, Set.mem_setOf_eq, dotProduct_neg, add_dotProduct] at c ⊢; omega⟩
 theorem TwoFamGenSymData.uMemSubmodule (γ : TwoFamGenSymData H R) {A : Subring R} (hu : u ∈ mvPolynomialInProof_6 H Λ A ν) : u ∈ submoduleInProof_7 H R (addSubgroupLam ν) := (γ.submoduleBound_7 (fun _ _ a => a.2.le) hu).2
 
-theorem submatrixEqMul (hy : y ∈ submoduleInProof_108 H R S) {a} (e : -H.wt a ∉ S) : (isKillingDistinct H.L R *ᵥ y) a = 0 := by
+theorem submatrixEqMul (hy : y ∈ submoduleInProof_108 H R S) {a} (e : -H.wt a ∉ S) : (killingMatrix H.L R *ᵥ y) a = 0 := by
   rw [← single_one_dotProduct a (_ *ᵥ _), traceIdentity]
   exact Finset.sum_eq_zero fun b _ => mulMemSubmodule (S'' := {0}ᶜ) (singleMemSubmodule_2 (S := {H.wt a}) rfl) (submoduleMembership_7 hy)
     (by rintro _ rfl w c f; exact e (eq_neg_of_add_eq_zero_right f ▸ c)) b b (by simp)
@@ -135,11 +135,11 @@ theorem StdIsUnitSepData.polynomialIdentity_2 (γ : StdIsUnitSepData H R) (hm : 
 theorem sumEqElim (f : Fin n → R) (e : ∀ b, H.wt b ∈ Bp (-ν) → f b = 0) : ∑ b, f b = ∑ b : {b // 0 ≤ H.wt b ⬝ᵥ ν}, f b := by
   rw [← Fintype.sum_subtype_add_sum_subtype (fun b => 0 ≤ H.wt b ⬝ᵥ ν) f,
     Finset.sum_eq_zero fun (b : {b // ¬0 ≤ H.wt b ⬝ᵥ ν}) _ => e b (by simpa [Bp] using b.2), add_zero]
-theorem subgroupEquivEval {v : Fin l → ℤ} : v ∉ Bp (-ν) ↔ 0 ≤ v ⬝ᵥ ν := by simp [Bp]
+theorem notMem_Bp_neg_iff {v : Fin l → ℤ} : v ∉ Bp (-ν) ↔ 0 ≤ v ⬝ᵥ ν := by simp [Bp]
 theorem leadIdentity_3 (e : g ∈ intermediateFieldAlgebraicClosure H R (Bp (-ν)) ∨ g' ∈ intermediateFieldAlgebraicClosure H R (Bp (-ν))ᶜ) : lead H ν (g * g') = lead H ν g * lead H ν g' := by
   rw [lead, lead, lead, ← det_mul]
-  exact congrArg _ (Matrix.ext fun a b => sumEqElim _ fun c f => e.elim (fun e => mul_eq_zero_of_left (mulIff_4.1 e _ _ (subgroupEquivEval.2 a.2) f) _)
-    fun e => mul_eq_zero_of_right _ (mulIff_4.1 e _ _ (not_not.2 f) (subgroupEquivEval.2 b.2)))
+  exact congrArg _ (Matrix.ext fun a b => sumEqElim _ fun c f => e.elim (fun e => mul_eq_zero_of_left (mulIff_4.1 e _ _ (notMem_Bp_neg_iff.2 a.2) f) _)
+    fun e => mul_eq_zero_of_right _ (mulIff_4.1 e _ _ (not_not.2 f) (notMem_Bp_neg_iff.2 b.2)))
 theorem subLeMvPolynomial : lead H ν (1 : FlipCondition n R) = 1 := by rw [lead, submatrix_one _ Subtype.val_injective, det_one]
 theorem isUnitLead_2 (e : g * g' = 1) (f : g ∈ intermediateFieldAlgebraicClosure H R (Bp (-ν)) ∨ g ∈ intermediateFieldAlgebraicClosure H R (Bp (-ν))ᶜ) : IsUnit (lead H ν g) :=
   f.elim (fun f => IsUnit.of_mul_eq_one _ (by rw [← leadIdentity_3 (Or.inl f), e, subLeMvPolynomial]))
@@ -154,12 +154,12 @@ theorem StdIsUnitSepData.factorialBound (γ : StdIsUnitSepData H R) (hm : MvPoly
       (fun i : {b // 0 ≤ H.wt b ⬝ᵥ ν} => i.1) *ᵥ fun b => y b) a := fun y p a => sumEqElim _ fun b f => mul_eq_zero_of_right _ (p b (not_not.2 f))
   obtain ⟨u, u1, u', primrecGtUnpair, wittVector, k1Impl, k2Impl⟩ := γ.polynomialIdentity_2 (ν := -ν) hm e hs (fun v => by
       obtain ⟨y, hy⟩ := mulVec_surjective_iff_isUnit.2 l1 fun b => v b
-      have p : (fun b => if f : 0 ≤ H.wt b ⬝ᵥ ν then y ⟨b, f⟩ else 0) ∈ submoduleInProof_108 H R (Bp (-ν))ᶜ := fun b f => dif_neg (mt subgroupEquivEval.2 f)
-      refine ⟨_, p, fun a f => sub_eq_zero.2 ((l2Impl _ p ⟨a, subgroupEquivEval.1 f⟩).trans ?_)⟩
+      have p : (fun b => if f : 0 ≤ H.wt b ⬝ᵥ ν then y ⟨b, f⟩ else 0) ∈ submoduleInProof_108 H R (Bp (-ν))ᶜ := fun b f => dif_neg (mt notMem_Bp_neg_iff.2 f)
+      refine ⟨_, p, fun a f => sub_eq_zero.2 ((l2Impl _ p ⟨a, notMem_Bp_neg_iff.1 f⟩).trans ?_)⟩
       rw [show (fun b : {b // 0 ≤ H.wt b ⬝ᵥ ν} => _) = y from funext fun b => dif_pos b.2]
       exact congrFun hy _)
     fun y p q => valueEqZero_264 (fun a f => congrFun (mulVec_injective_of_isUnit l1 (a₁ := fun b => y b) (a₂ := 0) (funext fun b => by
-      rw [← l2Impl y p, mulVec_zero]; exact q b (subgroupEquivEval.2 b.2))) ⟨a, subgroupEquivEval.1 f⟩) p
+      rw [← l2Impl y p, mulVec_zero]; exact q b (notMem_Bp_neg_iff.2 b.2))) ⟨a, notMem_Bp_neg_iff.1 f⟩) p
   have m1 := (γ.lamIff.1 u1).1.mul hm
   have e1 : u * g * (g' * u') = 1 := by rw [mul_assoc, ← mul_assoc g, e, one_mul, wittVector]
   have e2 := mul_eq_one_comm.1 e1
@@ -192,7 +192,7 @@ theorem TwoFamGenSymData.isUnitLead (γ : TwoFamGenSymData H R) {A : Subring R} 
   have k2Impl := (gMembership_3 (γ.uMemSubmodule hu')).2
   rw [leadIdentity_3 (Or.inr k2Impl), leadIdentity_3 (Or.inl k1Impl)]
   exact ((isUnitLead_2 (γ.invInv hu).choose_spec.2.1 (Or.inl k1Impl)).mul (isUnitLead_2 hm.exists_right_inv.choose_spec (Or.inl
-    (mulIff_4.2 fun a b p q => e a b fun t => (subgroupEquivEval.1 p).not_gt (Int.sign_eq_neg_one_iff_neg.1 (t.trans
+    (mulIff_4.2 fun a b p q => e a b fun t => (notMem_Bp_neg_iff.1 p).not_gt (Int.sign_eq_neg_one_iff_neg.1 (t.trans
       (Int.sign_eq_neg_one_of_neg (by simpa [Bp] using q)))))))).mul (isUnitLead_2 (γ.invInv hu').choose_spec.2.1 (Or.inr k2Impl))
 
 theorem diagonalIdentity_10 (hy : y ∈ submoduleInProof_108 H R {0}) : ad H.L R y = diagonal fun a => ∑ i, y i * H.L.c i a a := by

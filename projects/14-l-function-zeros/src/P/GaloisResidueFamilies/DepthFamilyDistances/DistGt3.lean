@@ -31,9 +31,9 @@ theorem oneStrictBound_22 {m : ℕ} {a : MeasurableBddAboveCarrier L} (hc : 1 �
   exact fun τ => ZeroFreeHalfPlane.InvAntiLeMulOfOneLeRightTheory.oneStrictBound_5 (hdiscInProof_2 τ).2.1 hAddBound_15 hK hlt
 
 theorem distGt_3 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 1 ≤ c) (ha : lamInProof w sc c B m a)
-    (hq : IntegralIdentityLogCondition w sc m q) {X : MixedSampleSpace → expIdentity w.D q} (hX : IsUniformLocal X) (evalFinrankIdentity : FamElimInrDepNilData) :
-    sc.ω.EvalGtNcardCondition (1 / 10) fun P => dist (w.polynomialIdentity P (R.fractionRingAlgebraMap a q X)) (w.polynomialIdentity P (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W)) ≤
-      sc.e + √((radius (R.fractionRingAlgebraMap a q X) + sc.e) ^ 2 + radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) ^ 2 + 2 * rangeIoi_6 m a) := by
+    (hq : IntegralIdentityLogCondition w sc m q) {X : MixedSampleSpace → expIdentity w.D q} (hX : IsUniformLocal X) (evalFinrankIdentity : RenamedBlock) :
+    sc.ω.EvalGtNcardCondition (1 / 10) fun P => dist (w.polynomialIdentity P (R.fractionRingAlgebraMap a q X)) (w.polynomialIdentity P (evalFinrankIdentity.smulNegCoordinateFiltration w.W)) ≤
+      sc.e + √((radius (R.fractionRingAlgebraMap a q X) + sc.e) ^ 2 + radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) ^ 2 + 2 * rangeIoi_6 m a) := by
   classical
   obtain ⟨-, hIn, hn⟩ := ToListSingletonFoldrNilTheory.algebraMapMapRingHom ha
   have hst : ∀ τ, MeasurableCondition m (a τ) := fun τ => by
@@ -56,15 +56,15 @@ theorem distGt_3 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 
   have h1 : dist (w.polynomialIdentity P x) c0 ≤ sc.e := by
     subst hc0
     exact hQ E ⟨hE1, fun α τ' => (hE2Impl α τ').trans (by linarith [sc.valuePos_2] : sc.τ / 4 ≤ sc.τ)⟩
-  have hred : w.polynomialIdentity P (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) = evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P) := by
-    unfold FamElimInrDepNilData.existsCharZeroIsAlgClosed
+  have hred : w.polynomialIdentity P (evalFinrankIdentity.smulNegCoordinateFiltration w.W) = evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P) := by
+    unfold RenamedBlock.smulNegCoordinateFiltration
     rw [w.polynomialIdentityIdentity_6 hSp, w.polynomialIdentityEqRes_3 hSp]
-  have hnB : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) = radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) := by
+  have hnB : radius (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) = radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) := by
     rw [← hred]; exact (w.polynomialIdentityIdentity_4 hSp _).2
   rw [hred]
   have squarefreeInProof_10 : ∀ i, IsUniformLocal (E i) := fun i => ((iffCardSubmoduleIndep (E := fun i o => E i o)).1 (by convert hE1)).1 i
   have htermImpl : ∀ i : Unit × (L ≃ₐ[ℚ] L),
-      -rangeIoi_2 m (a i.2) ≤ conePairing (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) (w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n (a i.2) (E i)) := by
+      -rangeIoi_2 m (a i.2) ≤ conePairing (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) (w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n (a i.2) (E i)) := by
     intro i
     have hMeasurableConditionIdentity_20 : MeasurableCondition (UltrafilterTendstoAtTopRepData.depth sc m).n (a i.2) := by rw [hn]; exact hst i.2
     have h := w.derivationInProof.coneLeMatrix P h7 hMeasurableConditionIdentity_20 (squarefreeInProof_10 i) evalFinrankIdentity
@@ -72,7 +72,7 @@ theorem distGt_3 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 
       (ZeroFreeHalfPlane.coneEqRangeIoi w.window_spec P hMeasurableConditionIdentity_20.1 (hspImpl i.2) le_rfl).trans (by rw [hn])
     rw [hENNRealGt] at h
     exact h.trans_eq (matrixIdentity _ _)
-  have hpos : -rangeIoi_6 m a ≤ conePairing c0 (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) := by
+  have hpos : -rangeIoi_6 m a ≤ conePairing c0 (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) := by
     have hsum : ∑ i : Unit × (L ≃ₐ[ℚ] L), -rangeIoi_2 m (a i.2) = -rangeIoi_6 m a := by
       rw [Finset.sum_neg_distrib, Fintype.sum_prod_type]
       simp [rangeIoi_6]
@@ -86,14 +86,14 @@ theorem distGt_3 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 
     have hr0 : radius (w.polynomialIdentity P x) = dist (w.polynomialIdentity P x) 0 := rfl
     have hr : radius (w.polynomialIdentity P x) = radius x := (w.polynomialIdentityIdentity_4 hSp _).2
     linarith
-  have hdc : dist c0 (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) ≤
-      √((radius x + sc.e) ^ 2 + radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) ^ 2 + 2 * rangeIoi_6 m a) := by
+  have hdc : dist c0 (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) ≤
+      √((radius x + sc.e) ^ 2 + radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) ^ 2 + 2 * rangeIoi_6 m a) := by
     apply Real.le_sqrt_of_sq_le
     rw [integrableOnEqIoi, hnB]
     have h0 := valueNonneg c0
     nlinarith
-  calc dist (w.polynomialIdentity P x) (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P))
-      ≤ dist (w.polynomialIdentity P x) c0 + dist c0 (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) := dist_triangle _ _ _
-    _ ≤ sc.e + √((radius x + sc.e) ^ 2 + radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) ^ 2 + 2 * rangeIoi_6 m a) := add_le_add h1 hdc
+  calc dist (w.polynomialIdentity P x) (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P))
+      ≤ dist (w.polynomialIdentity P x) c0 + dist c0 (evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) := dist_triangle _ _ _
+    _ ≤ sc.e + √((radius x + sc.e) ^ 2 + radius (evalFinrankIdentity.smulNegCoordinateFiltration w.W) ^ 2 + 2 * rangeIoi_6 m a) := add_le_add h1 hdc
 
 end ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.IsGaloisDistTriangleTheory.DepthLeSqrtOfSqLeTheory

@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.AdicCongruenceSubgroups.DerivIdealSheafIteratePowLe
+import P.SpecialClosureComplexity.AdicCongruenceSubgroups.PowLePowMulOfLe
 import P.SpecialClosureComplexity.AdicRootDecompositions.FullCondition
 
 set_option synthInstance.maxSize 9999
@@ -80,7 +80,7 @@ theorem fullCondition_22 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl
   rw [← hW] at hq ⊢
   have IsOpenConvexCondition : 2 ≤ W := by omega
   rcases divisorsInProof _ q s with h | ⟨τ₀, h⟩
-  · exact Or.inl (h.trans ((derivIdealSheafIterate_pow_le hq _).trans (Nat.pow_le_pow_right (by omega) (by omega))))
+  · exact Or.inl (h.trans ((pow_le_pow_mul_of_le hq _).trans (Nat.pow_le_pow_right (by omega) (by omega))))
   obtain ⟨τ, q₁, hq₁, h', ⟨κ⟩⟩ := swapElim _ q s τ₀ k1Impl
   replace h : N ≤ _ := h.trans (Nat.pow_le_pow_left (Nat.mul_le_mul hq h') _)
   have nonUnitalSubalgebra : τ.N ≤ N := Nat.le_of_dvd inlInr_2 (prodMemAsIdeal _ _ fun l m => (τ.pl l m).2.2.1)
@@ -92,12 +92,12 @@ theorem fullCondition_22 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl
   have up : ∀ {a b x}, x ≤ u → a ≤ b → x ^ a ≤ u ^ b := fun h l => (Nat.pow_le_pow_left h _).trans (Nat.pow_le_pow_right u0 l)
   by_cases factorialBound : τ.N ≤ u ^ e₄
   · left
-    have h1 : N ^ 3 ≤ u ^ e₅ := h₅ ▸ derivIdealSheafIterate_pow_le (h.trans (derivIdealSheafIterate_pow_le (by
+    have h1 : N ^ 3 ≤ u ^ e₅ := h₅ ▸ pow_le_pow_mul_of_le (h.trans (pow_le_pow_mul_of_le (by
       rw [pow_add, pow_add]
       exact Nat.mul_le_mul (up (by omega) le_rfl) (Nat.mul_le_mul (up (by omega) le_rfl) factorialBound)) _)) 3
     have h2 := (valuationEqOne_13 (2 ^ Nat.log 2 N) (by positivity)).1
     rw [Nat.divisors_prime_pow Nat.prime_two, card_map, card_range] at h2
-    have h3 := Nat.mul_le_mul (Nat.mul_le_mul (derivIdealSheafIterate_pow_le (addLePow_3 IsOpenConvexCondition (hq₁.trans (derivIdealSheafIterate_pow_le (addLePow_3 IsOpenConvexCondition hq
+    have h3 := Nat.mul_le_mul (Nat.mul_le_mul (pow_le_pow_mul_of_le (addLePow_3 IsOpenConvexCondition (hq₁.trans (pow_le_pow_mul_of_le (addLePow_3 IsOpenConvexCondition hq
       (IsOpenConvexCondition.trans_eq (pow_one W).symm)) _)) (pow_one W).ge) e₅) (valuationEqOne_13 N inlInr_2).1)
       (h2.trans (Nat.mul_le_mul_left _ (Nat.pow_log_le_self 2 inlInr_2.ne')))
     rw [← mul_pow, ← mul_pow, ← hu] at h3
@@ -125,7 +125,7 @@ theorem fullCondition_22 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl
   refine ⟨κ.D₁, κ.g.Γ, κ.M, κ.b.algebraicIndependentEqZero R, 𝒢, u ^ k, (∏ l ∈ κ.g.T, κ.g.I l) * u ^ e₃, _, set _ _ _ _ _ κ.b s.detBound.1.fa.2.2.1 _ _ _ _ _
     (by omega) lv (fun a m => ⟨(r2 m).1, matrixInProof_35 a (r2 m)⟩) (by exact_mod_cast (by omega : 2 ≤ u ^ k)) (Nat.cast_le.2 (by omega))
     (logLeNatAbs _ (M3Impl.trans ((Nat.pow_le_pow_right inlInr_2 (by omega)).trans (Nat.le_mul_of_pos_left _ two_pos))))
-    (logLeNatAbs _ (addBound.trans (Nat.mul_le_mul_left 2 ((derivIdealSheafIterate_pow_le M3Impl _).trans (Nat.pow_le_pow_right inlInr_2 (by omega)))))), g1 R r2 zMod_4,
+    (logLeNatAbs _ (addBound.trans (Nat.mul_le_mul_left 2 ((pow_le_pow_mul_of_le M3Impl _).trans (Nat.pow_le_pow_right inlInr_2 (by omega)))))), g1 R r2 zMod_4,
     κ.num.2.2.2.1, M3Impl.trans (Nat.pow_le_pow_right inlInr_2 (by omega)), by omega, Nat.lt_succ_self _, submoduleSubmodule_6
       (mulIdentityPos_2 _ _ _ _ _ q₁ _ _ _ κ.g n1 emb κ.mulIdentity_9.1 _ (toAffinePoint.2.2.2.1 x s.rtImpl.1.pt.1.1) κ.mulIdentity_9.2.2) ?_ (Nat.mul_le_mul_left _ ?_),
     subtypeEqIdeal _ _ _ _ s τ q₁ κ k2Impl E _ _ R R' r1 hboundaryEq ((up (by omega) (by omega)).trans_lt factorialBound) (up (by omega) (by omega)) ?_,
@@ -135,7 +135,7 @@ theorem fullCondition_22 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl
     exact ⟨a, r2 m', (congrArg (· *ᵥ x) (L.mulIdentity_4 _ _)).trans (mulVec_mulVec _ _ _).symm⟩
   · have hDivisors : 2 ≤ u := by omega
     rw [h₃, add_assoc]
-    exact derivIdealSheafIterate_pow_le (addLePow_3      hDivisors (derivIdealSheafIterate_pow_le (addLePow_3 hDivisors (le_trans (by omega) (pow_one u).ge : q₁ ≤ _) (addBound_15 hDivisors 5)) padicIntDistinct)
+    exact pow_le_pow_mul_of_le (addLePow_3      hDivisors (pow_le_pow_mul_of_le (addLePow_3 hDivisors (le_trans (by omega) (pow_one u).ge : q₁ ≤ _) (addBound_15 hDivisors 5)) padicIntDistinct)
       (le_trans (by omega) (pow_one u).ge)) caImpl
   · rw [hideal]
     refine Nat.le_of_mul_le_mul_left (le_trans ?_ ((Nat.mul_le_mul_left _ factorialBound.le).trans genIdentity)) (pow_pos κ.b.toAffinePoint.2.1 C')

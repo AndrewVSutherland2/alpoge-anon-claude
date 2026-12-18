@@ -5,7 +5,7 @@ public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.RangeEqLog
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.MDvdMul
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.ErrBound
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GeneralTypeAdjoin
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SectionsGraphMatrix
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValueEqZero
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.LimUnderLeMatrix
 public import P.LocalDegreesAtPrimes.FinrankAndSaturationBounds.SumEqPrimes
@@ -112,7 +112,7 @@ theorem logBound_303 (d : ArakelovDegree A) (hg : ∀ v, E.existsIsUnitFactorial
       A.localImageDefect ℓ (monomialRow ((Q : ℤ), (1 : ℤ)) e) (E.sections e) := fun ℓ => by
     rw [ArithmeticGaussianGeometry.toRealIdentity]
     exact (ENNReal.ofReal_le_iff_le_toReal (hfin ℓ)).1 (hτ ℓ)
-  have differentiableOnEqExp : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ =>
+  have argumentInProof_397 : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ =>
     Real.log_nonneg (by exact_mod_cast ℓ.2.one_lt.le)
   have h2 : ∀ v, Real.log Q ≤ ∑ ℓ ∈ s, (padicValInt ℓ (E.u v ((Q : ℤ), (1 : ℤ))) : ℝ) * Real.log ℓ := by
     intro v
@@ -134,15 +134,15 @@ theorem logBound_303 (d : ArakelovDegree A) (hg : ∀ v, E.existsIsUnitFactorial
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun ℓ _ => Finset.sum_congr rfl fun v _ => by ring
     _ ≤ ∑ ℓ ∈ s, Real.log ℓ * A.localImageDefect ℓ (monomialRow ((Q : ℤ), (1 : ℤ)) e) (E.sections e) :=
-        Finset.sum_le_sum fun ℓ _ => mul_le_mul_of_nonneg_left (h1 ℓ) (differentiableOnEqExp ℓ)
+        Finset.sum_le_sum fun ℓ _ => mul_le_mul_of_nonneg_left (h1 ℓ) (argumentInProof_397 ℓ)
 
 theorem monotoneInProof_4 {m m' : ℕ} (hm : 1 ≤ m) (h : m ≤ m') : lamBinEntropy m ≤ lamBinEntropy m' := by
   unfold lamBinEntropy
   have hm0 : (1 : ℝ) ≤ m := by exact_mod_cast hm
   have hmm : (m : ℝ) ≤ m' := by exact_mod_cast h
   have hl : Real.log (2 * m) ≤ Real.log (2 * m') := Real.log_le_log (by positivity) (by linarith)
-  have hAlgebraMapNeZero : 0 ≤ Real.log (2 * m) := Real.log_nonneg (by linarith)
-  exact mul_le_mul hmm hl hAlgebraMapNeZero (by linarith)
+  have argumentInProof_405 : 0 ≤ Real.log (2 * m) := Real.log_nonneg (by linarith)
+  exact mul_le_mul hmm hl argumentInProof_405 (by linarith)
 
 theorem degBoundInProof_14 (hg : ∀ v, E.existsIsUnitFactorial v = !![1, ((v : ℕ) : ℤ); 0, 1]) {Q : ℕ} (hQ : 1 ≤ Q) {j : ℕ}
     (hj : j < 2 * E.sumR) :
@@ -172,7 +172,7 @@ theorem comapDistinctEqAdd_2 {j : ℕ} {a : ℝ} (ha : a ∈ Set.Ioc ((E.sumR : 
 
 theorem rangeBound_6 : ∑ j ∈ Finset.range (2 * E.sumR), (E.toData.saturatedHull (j + 1)).degree ≤ E.saturatedFiltration.ringHomEqSupport := by
   set f : ℝ → ℝ := fun a => (E.saturatedFiltration.step a).degree with hf
-  have rEqZero : ∀ a, 0 ≤ f a := fun a => BinaryForms.SaturatedFamily.valueNonneg_33 _
+  have argumentInProof_438 : ∀ a, 0 ≤ f a := fun a => BinaryForms.SaturatedFamily.valueNonneg_33 _
   have hint : Integrable f := BinaryForms.MonotoneOnToRealTheory.integrableGtStep_6 E.saturatedFiltration
   set s : ℕ → Set ℝ := fun j => Set.Ioc ((E.sumR : ℝ) - j - 1) (E.sumR - j) with hs
   have hdisj : Set.Pairwise (↑(Finset.range (2 * E.sumR)) : Set ℕ) (Function.onFun Disjoint s) := by
@@ -195,7 +195,7 @@ theorem rangeBound_6 : ∑ j ∈ Finset.range (2 * E.sumR), (E.toData.saturatedH
       = ∑ j ∈ Finset.range (2 * E.sumR), ∫ a in s j, f a := Finset.sum_congr rfl fun j _ => (hvalImpl j).symm
     _ = ∫ a in ⋃ j ∈ Finset.range (2 * E.sumR), s j, f a :=
         (integral_biUnion_finset _ (fun _ _ => measurableSet_Ioc) hdisj fun _ _ => hint.integrableOn).symm
-    _ ≤ ∫ a, f a := setIntegral_le_integral hint (Filter.Eventually.of_forall rEqZero)
+    _ ≤ ∫ a, f a := setIntegral_le_integral hint (Filter.Eventually.of_forall argumentInProof_438)
     _ = E.saturatedFiltration.ringHomEqSupport := rfl
 
 end IntegralBiUnionFinsetOfRealLeIffLeTheory

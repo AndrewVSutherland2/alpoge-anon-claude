@@ -29,7 +29,7 @@ theorem lBound_5 (L : ℝ) : ∃ ω : TotalDegreeRegularCondition, L ≤ ω.Λ :
     have h1 : Real.exp Λ ≤ (⌈Real.exp Λ⌉₊ : ℝ) := Nat.le_ceil _
     have h2 : ((⌈Real.exp Λ⌉₊ : ℕ) : ℝ) ≤ p := by exact_mod_cast (by omega : ⌈Real.exp Λ⌉₊ ≤ p)
     linarith
-  have differentiableOnEqExp : Λ ≤ Real.log p := by
+  have argumentInProof_397 : Λ ≤ Real.log p := by
     rw [← Real.log_exp Λ]; exact Real.log_le_log (Real.exp_pos _) hpe
   let P : Nat.Primes := ⟨p, hpp⟩
   refine ⟨TotalDegreeRegularCondition.mk {P} (fun Q => if Q = P then 1 else 0) Λ hValueNonneg_23 ?_ ?_ ?_ ?_ ?_, le_max_left _ _⟩
@@ -48,7 +48,7 @@ theorem lBound_5 (L : ℝ) : ∃ ω : TotalDegreeRegularCondition, L ≤ ω.Λ :
     subst hQ
     simp only [↓reduceIte]
     rw [le_div_iff₀ hValueNonneg_23, one_mul]
-    exact differentiableOnEqExp
+    exact argumentInProof_397
 
 private theorem isRatLeMul_2 (ω : TotalDegreeRegularCondition) {S R₀ B₀ : ℝ} {N : ℕ} (hS : 100 ≤ S) (hΛ : S ^ 10 ≤ ω.Λ)
     (hR₀ : 0 ≤ R₀) (hB₀ : 0 ≤ B₀) (hRS : R₀ ≤ S) (hBS : B₀ ≤ S) (realInProof_33 : (N : ℝ) * (R₀ + 1 / S) ≤ S)
@@ -61,7 +61,7 @@ private theorem isRatLeMul_2 (ω : TotalDegreeRegularCondition) {S R₀ B₀ : �
   have hS0 : 0 < S := by linarith
   have hValueNonneg : 0 ≤ 1 / S := by positivity
   have hδ1 : 1 / S ≤ 1 := by rw [div_le_one hS0]; linarith
-  have differentiableOnEqExp : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
   have hPowEqRpowPosOfPos : 0 ≤ R₀ + 1 / S := by linarith
   have hH0 : 0 ≤ B₀ + 10 ^ 4 * (N * (R₀ + 1 / S) + R₀ + 1) * Real.log S := by positivity
   intro l
@@ -86,7 +86,7 @@ private theorem isRatLeMul_2 (ω : TotalDegreeRegularCondition) {S R₀ B₀ : �
     · push_cast; linarith
     · have key : 10 ^ 4 * (R₀ + l.length * (R₀ + 1 / S) + 1) * Real.log S ≤
           10 ^ 4 * (N * (R₀ + 1 / S) + R₀ + 1) * Real.log S := by
-        apply mul_le_mul_of_nonneg_right _ differentiableOnEqExp; linarith
+        apply mul_le_mul_of_nonneg_right _ argumentInProof_397; linarith
       push_cast; linarith
     · calc dist z' (u a ⊞₂ (l.map u).foldr (· ⊞₂ ·) 0)
           ≤ dist z' (u a ⊞₂ z) + dist (u a ⊞₂ z) (u a ⊞₂ (l.map u).foldr (· ⊞₂ ·) 0) := dist_triangle _ _ _

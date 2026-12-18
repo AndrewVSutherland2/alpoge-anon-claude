@@ -29,9 +29,9 @@ private theorem arithmeticLeLog {x : ℤ} {N : ℕ} (hN : 1 ≤ N) (hx : |x| ≤
     rw [← Int.cast_abs]
     exact_mod_cast hx
   have hmax : max 1 |(x : ℝ)| ≤ 2 * (N : ℝ) := max_le (by linarith) hx'
-  have differentiableOnEqExp : Real.log (max 1 |(x : ℝ)|) ≤ Real.log (2 * N) :=
+  have argumentInProof_397 : Real.log (max 1 |(x : ℝ)|) ≤ Real.log (2 * N) :=
     Real.log_le_log (lt_of_lt_of_le one_pos (le_max_left _ _)) hmax
-  rw [Real.log_mul two_ne_zero (by positivity)] at differentiableOnEqExp
+  rw [Real.log_mul two_ne_zero (by positivity)] at argumentInProof_397
   have h2 : Real.log 2 < 1 := by
     have := Real.log_two_lt_d9
     linarith
@@ -61,7 +61,7 @@ private theorem isCoprimeEqArithmetic (X : ℚ) (S : Finset ℕ) (hX : X ≠ 0) 
     have hdivImpl : b % u + u * (b / u) = b := by rw [Int.emod_def]; ring
     rw [hl, hm]
     linear_combination hab + B * hdivImpl
-  have hAlgebraMapNeZero : 0 ≤ l := Int.emod_nonneg b hValuationEqZeroLtIff_2.ne'
+  have argumentInProof_405 : 0 ≤ l := Int.emod_nonneg b hValuationEqZeroLtIff_2.ne'
   have hlu : l < u := Int.emod_lt_of_pos b hValuationEqZeroLtIff_2
   set N : ℕ := max X.num.natAbs X.den with hN
   have hN1 : 1 ≤ N := le_trans X.den_pos (le_max_right _ _)
@@ -88,7 +88,7 @@ private theorem isCoprimeEqArithmetic (X : ℚ) (S : Finset ℕ) (hX : X ≠ 0) 
     by_contra hc
     push Not at hc
     nlinarith
-  refine ⟨![A, B, u, A₁, l, m], hToRealEqENNReal_2, hcop, ?_, rfl, hA₁, hrootsInProof_8, hAlgebraMapNeZero, hlu, ?_⟩
+  refine ⟨![A, B, u, A₁, l, m], hToRealEqENNReal_2, hcop, ?_, rfl, hA₁, hrootsInProof_8, argumentInProof_405, hlu, ?_⟩
   · simp only [Matrix.cons_val_zero, Matrix.cons_val_one, hA, hB]
     push_cast
     exact Rat.num_div_den X
@@ -98,7 +98,7 @@ private theorem isCoprimeEqArithmetic (X : ℚ) (S : Finset ℕ) (hX : X ≠ 0) 
     have b1Impl : |B| ≤ 2 * (N : ℤ) := by rw [abs_of_pos hToRealEqENNReal_2]; linarith
     have b2Impl : |u| ≤ 2 * (N : ℤ) := by rw [abs_of_pos hValuationEqZeroLtIff_2]; linarith
     have b3Impl : |A₁| ≤ 2 * (N : ℤ) := by linarith
-    have b4Impl : |l| ≤ 2 * (N : ℤ) := by rw [abs_of_nonneg hAlgebraMapNeZero]; linarith
+    have b4Impl : |l| ≤ 2 * (N : ℤ) := by rw [abs_of_nonneg argumentInProof_405]; linarith
     have pointSubmoduleLePow : |m| ≤ 2 * (N : ℤ) := by linarith
     rw [hh]
     intro i

@@ -8,7 +8,7 @@ set_option maxSynthPendingDepth 3
 
 namespace EffectiveElimination.submoduleMatrix_10
 theorem aBound_29 {a x : ℕ} (k : ℕ) (hk : 2 ≤ k) (h : a ≤ 65536 * ((x + 65536) * (x + 65536))) : a ≤ Q.T k x :=
-  h.trans (Q.cMFieldProperties 2 0 (Q.Le.mul .ackBound ((Q.Le.subInProof_2 (Q.xBound 0 _)).mul (.subInProof_2 (Q.xBound 0 _)))))
+  h.trans (Q.le_T_of_Le_T 2 0 (Q.Le.mul .of_le_65536 ((Q.Le.subInProof_2 (Q.xBound 0 _)).mul (.subInProof_2 (Q.xBound 0 _)))))
 end EffectiveElimination.submoduleMatrix_10
 
 namespace ProjectiveDynamics.K.submoduleMatrix_10
@@ -92,7 +92,7 @@ theorem mulGt_44 : CardMvPolynomialCondition_26 (fun x => 2 * x) := fun ι κ _ 
       rw [aeval_rename, ← p1]; congr 2; funext o; cases o <;> rfl)) (fun e => p0 (rename_injective _ singleMembership
         (e.trans (map_zero _).symm))) a).trans_eq (renameEqZero_2 _ _ fun b e => n ⟨b, e⟩)))
   refine ⟨rename (fun o : Option I => o.elim l fun b => Sum.elim (↑) (fun _ => l) b.1) (rename f R'), fun e => r1.ne_zero ?_,
-    (totalDegree_rename_le _ _).trans (r2.trans (derivIdealSheafIterate_pow_le hT _)), ?_⟩
+    (totalDegree_rename_le _ _).trans (r2.trans (succ_mul_pow_le_pow_two_mul hT _)), ?_⟩
   · rw [rename_rename] at e
     rw [rename_injective _ ?_ (e.trans (map_zero _).symm), map_zero]
     rintro (_ | a) (_ | b) h
@@ -115,7 +115,7 @@ theorem addGt_72 : CardMvPolynomialCondition_31 (fun x => 2 * (2 * (x + 1))) := 
       have := s.card_le_univ
       rw [Fintype.card_option] at this
       rw [smul_eq_mul, ← Nat.succ_mul]
-      exact (Nat.mul_le_mul (by omega) (Nat.pow_le_pow_right (by omega) (by omega))).trans (derivIdealSheafIterate_pow_le hT _))
+      exact (Nat.mul_le_mul (by omega) (Nat.pow_le_pow_right (by omega) (by omega))).trans (succ_mul_pow_le_pow_two_mul hT _))
   have h : ∀ o : Option ι, HsImpl AlgebraicClosureCarrier (z ∘ e) _ (aeval (z ∘ e) (∏ o, r o) * o.elim (aeval z q)⁻¹ z) := fun o => by
     rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ o), map_mul, mul_assoc]
     exact ((aevalInProof_13 _ le_rfl).mul (addBound o)).mono (d _)

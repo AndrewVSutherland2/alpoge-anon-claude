@@ -169,7 +169,7 @@ theorem pEqZero {K L : Type} [Field K] [Field L] [Algebra K L] {w : L}
     rw [← IntermediateField.finrank_top', hb, IntermediateField.finrank_bot] at hrank
     omega
 
-section aevalEqAlgebraMap
+section isCurveFunctionField
 variable {K : Type} [Field K] [Algebra κ K] {G : κ[X]} {x y : K}
 
 theorem cEqAeval
@@ -370,7 +370,7 @@ theorem natDegreeBound_33 (par : ClsPrimesCondition) (hhyp : TranscendentalAeval
   rw [e1] at i1Impl
   exact ⟨(ratFuncEqSum hx' _ _).mp i0, (ratFuncEqSum hx' _ _).mp i1Impl⟩
 
-end aevalEqAlgebraMap
+end isCurveFunctionField
 
 section towerImpl
 variable {K L : Type} [Field K] [Field L] [Algebra κ K] [Algebra K L] [Algebra κ L]

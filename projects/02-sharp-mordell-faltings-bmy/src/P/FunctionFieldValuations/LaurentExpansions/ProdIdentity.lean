@@ -60,11 +60,11 @@ theorem orderIdentity_6 (h : ∀ f, x.1 f ≤ 1 ↔ 0 ≤ (J f).order) {τ : L} 
 theorem optionEquivLeftEqAeval (h : ∀ z, (J z).order = x.valuationIdentity z) {z : L} (hz : x.valuationIdentity z = 0) : x.ev z = prodIdentity_3 K (J z) := by
   refine x.optionEquivLeftEqAeval ?_
   set w := z - algebraMap K L (prodIdentity_3 K (J z)) with hw
-  rcases eq_or_ne w 0 with e | finsuppStrictBound
+  rcases eq_or_ne w 0 with e | argumentInProof_399
   · simp [e]
-  rw [← x.valuationIdentityPos finsuppStrictBound, ← h]
+  rw [← x.valuationIdentityPos argumentInProof_399, ← h]
   by_contra! c
-  refine hahnSeries.coeffNeZero_6 ((map_ne_zero J).2 finsuppStrictBound) ?_
+  refine hahnSeries.coeffNeZero_6 ((map_ne_zero J).2 argumentInProof_399) ?_
   generalize (J w).order = n at c
   rw [hw, map_sub, J.commutes, hahnSeries.algebraMapEqHahnSeries_8 K K, HahnSeries.coeff_sub, HahnSeries.C_apply]
   rcases c.eq_or_lt with rfl | c

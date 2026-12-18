@@ -144,7 +144,7 @@ theorem submoduleMembershipValuation : SubBotInfAppData (M := (submoduleMembersh
     yMemS_2 ((valuationIdentityIdentity_42 t X).trans (inf_comm _ _)) (T.inf_comap_mem_C t _ ClosedSubmoduleSystem.hSSIdentityMem _ hX)
 
 theorem submoduleMembershipSub (ι : Type) [Fintype ι] :
-    RealValuedLattice.isAlgClosedIsLocalRing (L := (submoduleMembership_2 T).Sub ι) {X | valuationIdentity_6 X ∈ T.C ι} ⊆ {X | valuationIdentity_6 X ∈ T.C ι} := by
+    RealValuedLattice.rankClosure (L := (submoduleMembership_2 T).Sub ι) {X | valuationIdentity_6 X ∈ T.C ι} ⊆ {X | valuationIdentity_6 X ∈ T.C ι} := by
   intro X hX
   choose Y hY d using fun n : ℕ => hX (1 / (n + 1)) Nat.one_div_pos_of_nat
   refine T.L_le_C ι (T.closed (fun n => valuationIdentity_6 (Y n)) _ (fun n => ?_) ?_)

@@ -24,7 +24,7 @@ theorem countCondition : CountCondition_4 := by
   intro e C G G' A hT hL hZImpl hC hU h1 h2 h3 h4 h5 h6Impl h7 h8Impl h9Impl h10Impl h11Impl h12 F _ _ s p
   refine or_iff_not_imp_left.2 fun no => ?_
   have l : 0 ≤ Real.log |(discr F : ℝ)| := Real.log_nonneg (by exact_mod_cast Int.one_le_abs (discr_ne_zero F))
-  have finsuppStrictBound : 0 ≤ countHeightOneSpectrum s := finsum_nonneg fun _ => finsum_nonneg fun _ => Real.log_natCast_nonneg _
+  have argumentInProof_399 : 0 ≤ countHeightOneSpectrum s := finsum_nonneg fun _ => finsum_nonneg fun _ => Real.log_natCast_nonneg _
   have d0 : (0 : ℝ) < finrank ℚ F := by exact_mod_cast finrank_pos
   have sh := h2 F (e 3)
   have toNNRealSubmodule : 3 ≤ (e 3 + 3) ^ 3 := (Nat.le_add_left 3 _).trans (Nat.le_self_pow (by norm_num) _)
@@ -48,7 +48,7 @@ theorem countCondition : CountCondition_4 := by
   have primrecGtPair : (0 : ℝ) ≤ finrank ℚ F * (boundRangeBound G n + boundRange n) ^ 3 := by positivity
   have primrecGt : (0 : ℝ) ≤ finrank ℚ F * boundRange n := by positivity
   have mulVecAddMulVecSmul : (0 : ℝ) ≤ finrank ℚ F * n := by positivity
-  have baseInProof := mul_le_mul_of_nonneg_right SubmoduleSubmonoidMatrixCondition finsuppStrictBound
+  have baseInProof := mul_le_mul_of_nonneg_right SubmoduleSubmonoidMatrixCondition argumentInProof_399
   obtain ⟨H, H0, hH, hs⟩ | h := h1 e C hT F s p
   swap
   · linarith

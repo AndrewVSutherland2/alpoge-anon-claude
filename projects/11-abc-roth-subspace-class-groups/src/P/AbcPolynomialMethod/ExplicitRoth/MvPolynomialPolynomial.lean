@@ -84,17 +84,17 @@ theorem mvPolynomialIdentity_89 {S : Type} [CommRing S] (φ : R →+* S) (F : Mv
 theorem squarefreeInProof_2 {K : Type} [Field K] {F : MvPolynomial (Fin 2) K} {d : ℕ}
     (hF : F.IsHomogeneous d) (hsq : Squarefree F) : Squarefree (mvPolynomialPolynomial_10 K F) := by
   have hF' := homogenizeEqF hF
-  have rEqZero : mvPolynomialPolynomial_10 K F ≠ 0 := by
+  have argumentInProof_438 : mvPolynomialPolynomial_10 K F ≠ 0 := by
     intro h0
     apply hsq.ne_zero
     rw [← hF', h0, Polynomial.homogenize_zero]
   intro g ⟨h, hgh⟩
   have hg0 : g ≠ 0 := by
     rintro rfl
-    exact rEqZero (by simpa using hgh)
+    exact argumentInProof_438 (by simpa using hgh)
   have listHeightLog : h ≠ 0 := by
     rintro rfl
-    exact rEqZero (by simpa using hgh)
+    exact argumentInProof_438 (by simpa using hgh)
   have hdegImpl : g.natDegree + g.natDegree + h.natDegree ≤ d := by
     have := natDegreeLeD_4 hF
     rwa [hgh, Polynomial.natDegree_mul (mul_ne_zero hg0 hg0) listHeightLog,

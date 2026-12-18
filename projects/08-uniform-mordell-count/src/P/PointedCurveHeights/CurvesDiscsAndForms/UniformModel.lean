@@ -1,4 +1,4 @@
-import P.DiophantineApplications.CurveDerivativeSizes.DegreeBound
+import P.DiophantineApplications.CurveDerivativeSizes.UniformPointAndDistanceBounds
 import P.PointedCurveHeights.CurvesDiscsAndForms.CurveFunctionFieldsAndPlaces
 
 namespace Arithmetic.SmoothCurve

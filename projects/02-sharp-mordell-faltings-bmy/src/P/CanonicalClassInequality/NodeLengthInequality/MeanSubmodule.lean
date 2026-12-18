@@ -216,7 +216,7 @@ theorem meanSubmodule : ArithmeticCondition_226 := by
   intro k prodEqZero aMemB L Ω F _ _ _ _ _ _ t h hg ρ r E η ξ hE n d hd y
   have hC := k.aevalEqAlgebraMap
   have aevalEqZero := k.meanInProof h
-  obtain ⟨⟨hAlgebraMapNeZero, -⟩, submoduleInProof_281⟩ := aMemB L Ω F t h hg ρ r E η ξ hE
+  obtain ⟨⟨argumentInProof_405, -⟩, submoduleInProof_281⟩ := aMemB L Ω F t h hg ρ r E η ξ hE
   obtain ⟨⟨hs0, -⟩, ⟨hg0, -⟩, -⟩ := submoduleInProof_281 n d hd
   obtain ⟨coefficientNormInProof, hT2Impl, -⟩ := prodEqZero.redInProof_3 L Ω t h
   let φs : FieldPointAbsoluteValueStrictData L t → ℝ := fun b => logLeNatAbs (detLog (fun i : d => i.1.s) y b.1)
@@ -251,7 +251,7 @@ theorem meanSubmodule : ArithmeticCondition_226 := by
     obtain ⟨c, hc, hPowIdentity_49, hcle⟩ := hμ y (valuationSubringInProof_38 y b.1) hVc
     obtain ⟨i₀, hi₀⟩ := Function.ne_iff.1 hs0
     obtain ⟨j₀, hMulLeAdd⟩ := Function.ne_iff.1 hg0
-    obtain ⟨q₀, hq₀⟩ := Function.ne_iff.1 hAlgebraMapNeZero
+    obtain ⟨q₀, hq₀⟩ := Function.ne_iff.1 argumentInProof_405
     obtain ⟨i₁, hi₁, h₁, hsuImpl, hd₁⟩ := coeffDistinct (valuationSubringInProof_38 y b.1) d (fun i => i.s) ⟨i₀.1, i₀.2, hi₀⟩
     obtain ⟨i₃, hi₃, h₃, hsg, hd₃⟩ := coeffDistinct (valuationSubringInProof_38 y b.1) d (fun i => i.g.2) ⟨j₀.1, j₀.2, hMulLeAdd⟩
     obtain ⟨a₂, ha₂, h₂, hslImpl, hd₂⟩ := coeffDistinct (valuationSubringInProof_38 y b.1) E.l (fun q => q) ⟨q₀.1, q₀.2, hq₀⟩

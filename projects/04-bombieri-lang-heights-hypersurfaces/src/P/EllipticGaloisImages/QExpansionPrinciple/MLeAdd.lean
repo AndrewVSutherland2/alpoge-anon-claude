@@ -173,11 +173,11 @@ theorem mLeAdd_2 (hXMemO : AnalyticOrderAtOfComplexCondition) (hJImpl : PeriodPa
       rw [analyticOrderAt_of_not_analyticAt hna] at this
       exact hHeIdentity.ne (by exact_mod_cast this)
     exact han.analyticOrderAt_eq_natCast.1 (hordImpl i)
-  choose φ hφ hConstantCoeffEqZero hfg using hfac
+  choose φ hφ argumentInProof_407 hfg using hfac
   have hu : ∀ i, ∃ u : ℂ, u ^ e' * φ i (τ i) = xs i := by
     intro i
     obtain ⟨u, hu⟩ := IsAlgClosed.exists_pow_nat_eq (xs i / φ i (τ i)) hHeIdentity
-    exact ⟨u, by rw [hu, div_mul_cancel₀ _ (hConstantCoeffEqZero i)]⟩
+    exact ⟨u, by rw [hu, div_mul_cancel₀ _ (argumentInProof_407 i)]⟩
   choose u hu using hu
   set w : Fin 2 → ℝ → ℂ := fun i s => (τ i : ℂ) + (s : ℂ) * u i with hw
   set y : ℝ → Fin 2 → ℂ := fun s i => u i ^ e' * φ i (w i s) with hy

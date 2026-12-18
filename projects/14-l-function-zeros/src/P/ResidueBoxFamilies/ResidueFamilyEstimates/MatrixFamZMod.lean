@@ -156,7 +156,7 @@ private theorem famGt_14 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
     have hD : Loc fun o => (fun α => E α o) - fun α => E' α o :=
       (squarefreeInProof_10.1.evalEqZero hInfinitePlaceIdentity.1).comp fun x : (σ → ZMod ((P : ℕ) ^ sc.n)) × (σ → ZMod ((P : ℕ) ^ sc.n)) => x.1 - x.2
     have hNormLeX := binEntropyBound_5 hD hβ f
-    have hValueNeZero := ExportDependsOnTheory.valueNonneg_6 fun o => ((fun α => E α o) - fun α => E' α o) ≠ f (β o)
+    have argumentInProof_428 := ExportDependsOnTheory.valueNonneg_6 fun o => ((fun α => E α o) - fun α => E' α o) ≠ f (β o)
     have hP0 : (0 : ℝ) < P := by exact_mod_cast P.2.pos
     have hnPImpl : sc.n * Real.log P ≤ sc.T :=
       (mul_le_mul_of_nonneg_left (Real.log_le_log hP0 (sc.existsComputableEffectiveCase P hP).2) (Nat.cast_nonneg _)).trans sc.hLogLeT
@@ -181,7 +181,7 @@ private theorem famGt_14 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
         have : 0 ≤ sc.τ * sc.T * (N * N) := by positivity
         rw [e1, e2]; linarith
       linarith
-    have finsuppSingle_53 := HinnerInvEqOneDivTheory.binEntropyLePow_2 (sc := sc) hValueNeZero (hπ.trans hNormEqPadicAlgCl) hSpanEqBy
+    have finsuppSingle_53 := HinnerInvEqOneDivTheory.binEntropyLePow_2 (sc := sc) argumentInProof_428 (hπ.trans hNormEqPadicAlgCl) hSpanEqBy
     have hH0 : 0 ≤ H β := valueNonneg_20 β
     have hsq : √(H fun o => (fun α => E α o) - fun α => E' α o) ≤ 2 * toFunToLex τ S + 2 * sc.e := by
       calc √(H fun o => (fun α => E α o) - fun α => E' α o) ≤ √((√(H β) + 2 * sc.e) ^ 2) := by

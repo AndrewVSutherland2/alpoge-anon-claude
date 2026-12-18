@@ -10,7 +10,7 @@ namespace MixedShimuraBounds.T
 open MvPolynomial Filter Topology Set Function PureShimura PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition MixedShimura MixedShimura.SubmoduleFinAttributeCandData MixedShimura.T MixedShimura.M PureShimuraBounds.U
 open SiegelModularVarieties (IdealIndRenameBindData Pt)
 open SiegelModularVarieties.F (ClosedImpl isHomogeneousIdentity SubInfinitePlaceBasicTagCases totalDegreeEqAeval)
-open OptimalSubvarieties (co detEqUniv baseVarInProof OffMonoBaseVarTData)
+open OptimalSubvarieties (co upperLeftSiegelDomain baseVarInProof OffMonoBaseVarTData)
 open MixedShimura.NumberFieldLogHeightCondition_2 (invNeZeroSmulSmul mulNeZeroSmulSmul invNeZeroDivEqInvMul parNeZero)
 variable {g r j M : ℕ}
 
@@ -48,13 +48,13 @@ theorem continuousMatrix_4 : ∀ j, Continuous (OptimalSubvarieties.matrixInProo
   | 0 => continuous_const
   | j + 1 => (((continuousMatrix_4 j).comp (continuous_pi fun i => continuous_apply i.castSucc)).matrix_fromBlocks continuous_const continuous_const
       (continuous_apply (Fin.last j))).matrix_reindex (OptimalSubvarieties.elimBoxEq _ _ g r) (OptimalSubvarieties.elimBoxEq _ _ g r)
-theorem mulMembership_4 (bbImpl : OptimalSubvarieties.matrixInProof_45.CharZeroGeneralTypeCondition) (j) (T : Fin j → Pt (g + r)) (h : ∀ i, T i ∈ detEqUniv g r) : OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j T ∈ detEqUniv (g * j) (r * j) :=
+theorem mulMembership_4 (bbImpl : OptimalSubvarieties.matrixInProof_45.CharZeroGeneralTypeCondition) (j) (T : Fin j → Pt (g + r)) (h : ∀ i, T i ∈ upperLeftSiegelDomain g r) : OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j T ∈ upperLeftSiegelDomain (g * j) (r * j) :=
   ((bbImpl g r j 0).1.choose_spec T h).1
 variable (a : SubmoduleFrameSubalgebraEmbGraphData) (bbImpl : OptimalSubvarieties.matrixInProof_45.CharZeroGeneralTypeCondition)
 include a
 include bbImpl in
 theorem arithmeticActionEqMatrix_3 : ∀ j (γ : Fin j → SiegelModularVarieties.submoduleAddSubmonoid (g + r)), (∀ i, baseVarInProof (γ i)) → ∃ β : SiegelModularVarieties.submoduleAddSubmonoid (g * j + r * j), baseVarInProof β ∧
-    ∀ T, (∀ i, T i ∈ detEqUniv g r) → SiegelModularVarieties.arithmeticActionImpl β.1 (OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j T) = OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j fun i => SiegelModularVarieties.arithmeticActionImpl (γ i).1 (T i)
+    ∀ T, (∀ i, T i ∈ upperLeftSiegelDomain g r) → SiegelModularVarieties.arithmeticActionImpl β.1 (OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j T) = OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j fun i => SiegelModularVarieties.arithmeticActionImpl (γ i).1 (T i)
   | 0, _, _ => ⟨1, fun _ => Matrix.one_mulVec _, fun _ _ => Matrix.ext fun i => i.elim0⟩
   | j + 1, γ, u => by
     obtain ⟨β, v, q⟩ := arithmeticActionEqMatrix_3 j (Fin.init γ) fun _ => u _
@@ -62,18 +62,18 @@ theorem arithmeticActionEqMatrix_3 : ∀ j (γ : Fin j → SiegelModularVarietie
     exact ⟨δ, w, fun T m => (k _ (mulMembership_4 bbImpl j _ fun _ => m _) _ (m _)).trans (congrArg (OptimalSubvarieties.boundedDegreeMembership · _) (q _ fun _ => m _))⟩
 variable (m0 : 0 < M) (prodEqMul : 2 ∣ M)
 include m0 prodEqMul
-theorem valueNeZero_55 {T : Pt (g + r)} (m : T ∈ detEqUniv g r) : ∃ c, co M T (none, c) ≠ 0 := by
+theorem valueNeZero_55 {T : Pt (g + r)} (m : T ∈ upperLeftSiegelDomain g r) : ∃ c, co M T (none, c) ≠ 0 := by
   obtain ⟨c, u⟩ := ne_iff.1 ((a.b.extInProof_26 g M m0 prodEqMul (OptimalSubvarieties.rankLeMinpoly T) m.2).1 ((OptimalSubvarieties.morGt T).mulVec fun j => OptimalSubvarieties.inlIdentity none j))
   refine ⟨c, ?_⟩
   rw [(((a.b.hB1 g r).1 T m).2.2.2 M (none, c)).1, SiegelModularVarieties.ex]
   exact mul_ne_zero u (Complex.exp_ne_zero _)
 include bbImpl in
-theorem matrixEqMul_59 : ∀ j (T₀ : Fin j → Pt (g + r)), (∀ i, T₀ i ∈ detEqUniv g r) → ∀ i, ∃ μ : (Fin j → Pt (g + r)) → ℂ, μ T₀ ≠ 0 ∧
-    ∀ k, ∃ k', ∀ T, (∀ i, T i ∈ detEqUniv g r) → co M (OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j T) k' = μ T * co M (T i) k
+theorem matrixEqMul_59 : ∀ j (T₀ : Fin j → Pt (g + r)), (∀ i, T₀ i ∈ upperLeftSiegelDomain g r) → ∀ i, ∃ μ : (Fin j → Pt (g + r)) → ℂ, μ T₀ ≠ 0 ∧
+    ∀ k, ∃ k', ∀ T, (∀ i, T i ∈ upperLeftSiegelDomain g r) → co M (OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j T) k' = μ T * co M (T i) k
   | 0, _, _, i => i.elim0
   | j + 1, T₀, u, i => by
     obtain ⟨π₁, π₂, h1, h2⟩ := (a.b.hB1 g r).2 (g * j) (r * j) M
-    have h : ∀ T : Fin (j + 1) → Pt (g + r), (∀ i, T i ∈ detEqUniv g r) → ∀ k, co M (OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity (j + 1) T) k =
+    have h : ∀ T : Fin (j + 1) → Pt (g + r), (∀ i, T i ∈ upperLeftSiegelDomain g r) → ∀ k, co M (OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity (j + 1) T) k =
       co M (OptimalSubvarieties.matrixInProof_45.fromBlocksIdentity j (Fin.init T)) (π₁ k) * co M (T (Fin.last j)) (π₂ k) := fun T m => h1 _ (mulMembership_4 bbImpl j _ fun _ => m _) _ (m _)
     cases i using Fin.lastCases with
     | last =>

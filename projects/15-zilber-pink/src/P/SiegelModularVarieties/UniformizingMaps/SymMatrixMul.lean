@@ -34,7 +34,7 @@ theorem subalgebraGtMatrix_2 (x : submoduleInProof_9 G) : subalgebraInProof_19 (
   · simp only [matrixInProof_37, fromRows_apply_inl, symIdentity_31]
     exact (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : matrixInProof_34 G => ℂ) _).analyticAt x
   · exact analyticAt_const (v := (1 : Pt G) i j)
-theorem subalgebraGtSym (modelInProof : DetMatrixCondition) {x : submoduleInProof_9 (g + r)} (hx : sym x ∈ detEqUniv g r) : subalgebraInProof_19 (fun y => grImpl (sym y)) x := by
+theorem subalgebraGtSym (modelInProof : DetMatrixCondition) {x : submoduleInProof_9 (g + r)} (hx : sym x ∈ upperLeftSiegelDomain g r) : subalgebraInProof_19 (fun y => grImpl (sym y)) x := by
   have h : subalgebraInProof_19 (fun y : submoduleInProof_9 (g + r) => vEqZero (sym y)) x := by
     rintro i (j | j)
     · exact subalgebraGtMatrix_2 x i j
@@ -49,11 +49,11 @@ theorem subalgebraGtSym (modelInProof : DetMatrixCondition) {x : submoduleInProo
 theorem subspaceForallMemDualAnnihilator : IdealConditionLieCondition := by
   intro _ c2 modelInProof _ g r 𝔩 T
   have k := Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff (OptimalSubvarieties.integralBound 𝔩)
-  refine ⟨fun d e _ _ h S Γ H ⟨finsuppStrictBound, σ, h1, h2⟩ q hq => ⟨H.mem q hq, (k _).1 fun φ hφ => ?_⟩,
+  refine ⟨fun d e _ _ h S Γ H ⟨argumentInProof_399, σ, h1, h2⟩ q hq => ⟨H.mem q hq, (k _).1 fun φ hφ => ?_⟩,
     fun α Δ h1 h2 h3 u hu h4 t ht => ⟨h3 t ht, (k _).1 fun φ hφ => ?_⟩⟩
   · exact c2 _ d e h S Γ H.evalEqFderiv H.conn.2 (fun p => φ (grImpl (sym p.2.1) - grImpl T)) (fun p hp =>
       AnalyticAt.comp (f := fun p : inrIdentitySubmodule (g + r) d e => p.2.1) ((subalgebraGtSym modelInProof (H.mem p hp)).natDegreeNeEval φ _)
-        (analyticAt_fst.comp analyticAt_snd)) ⟨finsuppStrictBound, σ, h1, h2.mono fun w hw => ⟨hw.1, (k _).2 hw.2.2 φ hφ⟩⟩ q hq
+        (analyticAt_fst.comp analyticAt_snd)) ⟨argumentInProof_399, σ, h1, h2.mono fun w hw => ⟨hw.1, (k _).2 hw.2.2 φ hφ⟩⟩ q hq
   · exact AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero (𝕜 := ℝ) (f := fun t => φ (grImpl (sym (α t)) - grImpl T))
       (fun s hs => ((subalgebraGtSym modelInProof (h3 s hs)).natDegreeNeEval φ _).comp (h2 s hs).restrictScalars) h1 hu
       (h4.mono fun s hs => (k _).2 hs.2 φ hφ) ht

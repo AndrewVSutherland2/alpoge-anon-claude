@@ -125,10 +125,10 @@ theorem monotoneGtFamRes (𝔟 : SaturatedFamily M) (x : OnePoint (AlgebraicClos
     _ ≤ (Z.famRes 𝔟 (e + 1)).map (matrixInProof_66 (toZeroMatrix x) q (e + 1)) := SubmoduleSystem.Sub.monoIdentity _ hmul
 
 theorem resSubLeRes {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree) (x : OnePoint (AlgebraicClosureZMod P)) (q : ℕ) :
-    Z.resSub_2 𝔟 x q ≤ (Z.resInProof_4 𝔟).supportMemIdeal (toZeroMatrix x) q := by
+    Z.resSub_2 𝔟 x q ≤ (Z.resInProof_4 𝔟).truncComap (toZeroMatrix x) q := by
   refine iSup_le fun e => ?_
   rw [matrixEqComap_3]
-  unfold SaturatedFamily.supportMemIdeal
+  unfold SaturatedFamily.truncComap
   exact le_iSup_of_le e (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.monotoneSetoid _ ((Z.resIdentity_11 h).2.2.2 e)))
 
 theorem filterGt (𝔟 : SaturatedFamily M) (x : OnePoint (AlgebraicClosureZMod P)) (q : ℕ) :

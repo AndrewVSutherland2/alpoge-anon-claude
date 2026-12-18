@@ -92,9 +92,9 @@ theorem neZeroLeRfl_6 :
   have hx : 1 < quantitativeInProof_5 g sc.T := by
     show 1 < (g.β * sc.T) ^ 3
     exact one_lt_pow₀ (by linarith) (by norm_num)
-  obtain ⟨hEvalNeZero, hMvPowerSeriesIdentity, -⟩ := xLeFind hP2 hx
+  obtain ⟨argumentInProof_412, hMvPowerSeriesIdentity, -⟩ := xLeFind hP2 hx
   set G := findInProof (quantitativeInProof p) (quantitativeInProof_5 g sc.T) with hG
-  have hG1Impl : (1 : ℝ) ≤ G := hx.le.trans hEvalNeZero
+  have hG1Impl : (1 : ℝ) ≤ G := hx.le.trans argumentInProof_412
   have hG0Impl : (0 : ℝ) < G := by linarith
   have branchInProof_26 : (G : ℝ) ≤ B ^ 4 := by
     have h3 : ((quantitativeInProof p : ℕ) : ℝ) * quantitativeInProof_5 g sc.T ≤ B * B ^ 3 :=

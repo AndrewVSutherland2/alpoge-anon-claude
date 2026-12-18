@@ -50,9 +50,9 @@ theorem ContainsSpecialLinearCharZero (k R : ℕ) : SiegelOptimalBounds.E k R �
     exact ack_mono_right 4 (le_trans (show _ ≤ ack 2 (SiegelOptimalBounds.E k R) by rw [ack_two]; omega) (ack_mono_left _ (by norm_num : 2 ≤ 5)))
 theorem factorialBound_58 {Q c n m : ℕ} (g : PureShimuraBounds.IsLarge Q) (h : c ≤ SiegelOptimalBounds.E 22 Q) (u : n ≤ Q) (v : m ≤ Q) :
     (c.factorial + Q.factorial + 2 * (m * n) + 2 + 2) * (n + 9) * 2 * c * 13 ≤ PureShimuraBounds.A 23 Q :=
-  (SiegelOptimalBounds.polynomialIdentity_2 g (SiegelOptimalBounds.Le.mono (j := 10) (.mul (.mul (.mul (.mul (.add (.add (.add (.add (.primrecGtFactorial (.subInProof_2 h)) (.primrecGtFactorial (.subInProof_2 (SiegelOptimalBounds.rBound 22 Q))))
-    (.mul .ackBound (.mul (.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 22 v)) (.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 22 u))))) .ackBound) .ackBound) (.add (.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 22 u)) .ackBound)) .ackBound) (.subInProof_2 h))
-    .ackBound))).trans (ContainsSpecialLinearCharZero 23 Q)
+  (SiegelOptimalBounds.polynomialIdentity_2 g (SiegelOptimalBounds.Le.mono (j := 10) (.mul (.mul (.mul (.mul (.add (.add (.add (.add (.factorial (.subInProof_2 h)) (.factorial (.subInProof_2 (SiegelOptimalBounds.rBound 22 Q))))
+    (.mul .of_le_65536 (.mul (.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 22 v)) (.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 22 u))))) .of_le_65536) .of_le_65536) (.add (.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 22 u)) .of_le_65536)) .of_le_65536) (.subInProof_2 h))
+    .of_le_65536))).trans (ContainsSpecialLinearCharZero 23 Q)
 section
 variable {D H H' : Dt} {m Q : ℕ} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a f : FlipCondition m ℚ} {φ : Matrix (Fin D.n) (Fin H.n) ℚ}
   {φ' : Matrix (Fin H.n) (Fin H'.n) ℚ} {Ψ toAffinePoint_50 : FlipCondition m (MvPolynomial (Fin m × Fin m) ℚ)}
@@ -98,7 +98,7 @@ theorem existsReplaceContainsSpecialLinear (lin : MatrixContainsSpecialLinearCon
       SiegelOptimalBounds.cardLeMinpoly 4 (matrixInProof_186 ((insertSubring i j).2 k)).2
   rw [e]
   exact fun x => xMemSubmodule (g.E 4) powBoundInProof_3 lin (SiegelOptimalBounds.up (SiegelOptimalBounds.integralBoundEqMin g (SiegelOptimalBounds.Le.mono (j := 2) (.mul (by
-    rw [Fintype.card_option, Fintype.card_fin]; exact .add (.subInProof_2 hQ') .ackBound) prodEqMul))))
+    rw [Fintype.card_option, Fintype.card_fin]; exact .add (.subInProof_2 hQ') .of_le_65536) prodEqMul))))
     (by exact Option.forall.2 ⟨a4Impl, s (houseBound_3 g ((Fintype.card_fin _).trans_le hQ) (z subalgebraInProof_272) (z subalgebraInProof_276))⟩)
 end
 
@@ -188,7 +188,7 @@ theorem matrixLogMulBound (lin : MatrixContainsSpecialLinearCondition_4) (pos : 
   obtain ⟨baseInProof_2, phiInProof_2, hDistB⟩ := totalDegreeEqElim (denIdentity polynomialDerivative_8 (denIdentity hAlgebraicIndependentEqOfComp.2.2 hToBlocks.1))
   have aevalEqZero : m ≤ m₀ * n := (Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero fun z => d₀.cut.existsMvPolynomialIdeal.1.1 (funext fun i =>
     (Fin.cast z i).elim0))).trans (hm.trans_le (Nat.mul_le_mul_left _ hn))
-  have aclInProof : 0 < (isKillingDistinct D.L ℤ).det.natAbs ∧ (isKillingDistinct D.L ℤ).det.natAbs ≤ X := ⟨Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem (by
+  have aclInProof : 0 < (killingMatrix D.L ℤ).det.natAbs ∧ (killingMatrix D.L ℤ).det.natAbs ≤ X := ⟨Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem (by
     rw [matrixInProof_58, ← Int.cast_det, z, Int.cast_zero]), by have := R.cut.2.2.1; rw [Int.abs_eq_natAbs] at this; exact_mod_cast this⟩
   obtain ⟨q, q0, q1Impl, natDegreeBound⟩ := elimPos_8 hn aevalEqZero c.factorial_pos hValuePos_49 b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow phiInProof phiInProof_2 aclInProof
   have finsuppAntidiagIffDegree : ∀ {x : FlipCondition m ℝ} {r k}, k ≠ 0 → r • x ∈ Λ m → r ^ k • x ∈ Λ m := fun {x r k} mvPolynomialInProof w => by
@@ -220,7 +220,7 @@ theorem matrixLogMulBound (lin : MatrixContainsSpecialLinearCondition_4) (pos : 
   replace morSubalgebraEndGt := fun x w => finsuppAntidiagIffDegree c0.ne' (morSubalgebraEndGt x w)
   replace dq := fun k => finsuppAntidiagIffDegree c0.ne' (finsuppAntidiagIffDegree two_ne_zero (dq k))
   have contDiffAtInProof := finsuppAntidiagIffDegree c0.ne' (finsuppAntidiagIffDegree two_ne_zero (isHomogeneousDvdCastRingHom (powMemAddSubmonoid q (natDegreeBound (.inr 2)))))
-  have derivationMvPolynomial : (isKillingDistinct D.L ℤ).det ∣ ((q ^ 2) ^ c : ℕ) := Int.natAbs_dvd.1 (Int.natCast_dvd_natCast.2 (((natDegreeBound (.inr 6)).pow two_ne_zero).pow c0.ne'))
+  have derivationMvPolynomial : (killingMatrix D.L ℤ).det ∣ ((q ^ 2) ^ c : ℕ) := Int.natAbs_dvd.1 (Int.natCast_dvd_natCast.2 (((natDegreeBound (.inr 6)).pow two_ne_zero).pow c0.ne'))
   generalize (q ^ 2) ^ c = Q at *
   obtain ⟨e1, e2, subalgebraMatrixGt⟩ := f.eeImpl
   obtain ⟨F, hF⟩ : ∃ F, up ℝ F = θ e₁ := (lam hCorePair).2.2.2.elim fun w r => ⟨(Q : ℚ)⁻¹ • w, by

@@ -87,7 +87,7 @@ end
 
 open PureShimura
 open SiegelModularVarieties (adjoinLeSubmodule univSubgroup)
-theorem cardIdentityIdentity_15 {D : Dt} {Λ : Subgroup (memPts D.n)} (auImpl : ∀ γ ∈ Λ, ArithmeticActionCondition_2 D.L D.y₀ γ) {k f} (h : IsForm D.L D.y₀ Λ k f) :
+theorem cardIdentityIdentity_15 {D : Dt} {Λ : Subgroup (memPts D.n)} (auImpl : ∀ γ ∈ Λ, IsAut D.L D.y₀ γ) {k f} (h : IsForm D.L D.y₀ Λ k f) :
     fixedFieldMemIcc Λ (cardIdentity_2 D f) = cardIdentity_2 D f := by
   have o : ∀ y : MatrixMvPolynomialCondition D.n ℝ, arithmeticAction 1 y = y := fun y => by simp [arithmeticAction]
   refine Subset.antisymm ?_ fun y m => ⟨1, one_mem _, y, m, (o y).symm⟩
@@ -107,7 +107,7 @@ theorem pullIdentity (f : SiegelOptimalBounds.subgroupRingAut) (l1 : SiegelModul
   have y0Impl := natDegreeEqQ _ (mem_connectedComponentIn D.mem)
   have on : ∀ σ ∈ SiegelModularVarieties.existsSurjectiveMapRingHom c.prodMemF, ∃ x ∈ D.X, τ x = σ := fun σ h =>
     let ⟨x, u, o⟩ := pts _ _ _ _ _ c D.mem σ h; ⟨x, u, (l1 g).2.1 (natDegreeEqQ x u).1.1 h.1 ((natDegreeEqQ x u).2.trans o.2.symm)⟩
-  have auImpl : ∀ γ ∈ Λ, ArithmeticActionCondition_2 D.L D.y₀ γ := fun γ h => let ⟨_, _, t⟩ := (lam.1 γ).1 h; (((lv D 3).1 γ).1 t.1).1
+  have auImpl : ∀ γ ∈ Λ, IsAut D.L D.y₀ γ := fun γ h => let ⟨_, _, t⟩ := (lam.1 γ).1 h; (((lv D 3).1 γ).1 t.1).1
   have axImpl : ∀ γ ∈ Λ, ∀ x ∈ D.X, arithmeticAction γ x ∈ D.X := fun γ h x u => (auImpl γ h).2.le ⟨x, u, rfl⟩
   have key : ∀ E ⊆ D.X, isPullbackSpec D.X τ (SiegelModularVarieties.fixedFieldMemIcc (adjoinLeSubmodule g M) (τ '' E)) = fixedFieldMemIcc Λ E := fun E h => Set.ext fun x => by
     constructor
@@ -119,7 +119,7 @@ theorem pullIdentity (f : SiegelOptimalBounds.subgroupRingAut) (l1 : SiegelModul
     · rintro ⟨γ, l, y, v, rfl⟩
       obtain ⟨δ, d, t⟩ := (lam.1 γ).1 l
       exact ⟨axImpl γ l y (h v), δ, d, _, ⟨y, v, rfl⟩, t.2 y (h v)⟩
-  have im : ∀ 𝔨 ≤ c.prodMemF, ∀ U, (∀ σ x, c.subringMvPolynomial_3 σ x → (σ ∈ SiegelModularVarieties.existsSurjectiveMapRingHom 𝔨 ↔ x ∈ existsSurjectiveMapRingHom D.L D.y₀ U)) → τ '' existsSurjectiveMapRingHom D.L D.y₀ U = SiegelModularVarieties.existsSurjectiveMapRingHom 𝔨 :=
+  have im : ∀ 𝔨 ≤ c.prodMemF, ∀ U, (∀ σ x, c.subringMvPolynomial_3 σ x → (σ ∈ SiegelModularVarieties.existsSurjectiveMapRingHom 𝔨 ↔ x ∈ domain D.L D.y₀ U)) → τ '' domain D.L D.y₀ U = SiegelModularVarieties.existsSurjectiveMapRingHom 𝔨 :=
     fun 𝔨 l U k => Subset.antisymm (image_subset_iff.2 fun x u => (k _ x (natDegreeEqQ x u.1)).2 u) fun σ u => by
       obtain ⟨x, v, rfl⟩ := on σ (generalPositionDominates l u)
       exact ⟨x, (k _ x (natDegreeEqQ x v)).1 u, rfl⟩

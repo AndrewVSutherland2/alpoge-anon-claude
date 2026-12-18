@@ -64,12 +64,12 @@ theorem bGtAnalyticAt : ModelConditionCondition_85 := by
     refine ⟨C + ∑ i, B i, ?_⟩
     filter_upwards [hAnalyticOrderNatAt_3, hprodImpl, eventually_all.2 hB] with s hs hp hb
     have hθs := (hC _ hs).2
-    have differentiableOnEqExp : Real.log (‖(∏ i, ζ s i ^ a i)⁻¹‖ ^ 2) = -∑ i, (a i : ℝ) * Real.log (‖ζ s i‖ ^ 2) := by
+    have argumentInProof_397 : Real.log (‖(∏ i, ζ s i ^ a i)⁻¹‖ ^ 2) = -∑ i, (a i : ℝ) * Real.log (‖ζ s i‖ ^ 2) := by
       rw [norm_inv, inv_pow, Real.log_inv, norm_prod, ← Finset.prod_pow, Real.log_prod]
       · exact congrArg _ (Finset.sum_congr rfl fun i _ => by
           rw [norm_pow, ← pow_mul, mul_comm, pow_mul, Real.log_pow])
       · exact fun i _ => pow_ne_zero 2 (norm_ne_zero_iff.2 (Finset.prod_ne_zero_iff.1 hp i (Finset.mem_univ i)))
-    simp only [differentiableOnEqExp] at hθs
+    simp only [argumentInProof_397] at hθs
     have key : θ ((T.ι ∘ ζ) s) - (-∑ i, (a i : ℝ) * (analyticOrderNatAt (fun s => ζ s i) 0 : ℝ)) *
         Real.log (‖s‖ ^ 2) = (θ (T.ι (ζ s)) - -∑ i, (a i : ℝ) * Real.log (‖ζ s i‖ ^ 2)) -
           ∑ i, (a i : ℝ) * (Real.log (‖ζ s i‖ ^ 2) -

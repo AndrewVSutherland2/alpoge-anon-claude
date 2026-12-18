@@ -109,8 +109,8 @@ theorem valuationConditionIff (hK : CMFieldPropertiesCentreSmoothCurve) (hc : Ca
       have := (hB y).mvPolynomialEqEval
       refine hd (Derivation.ext fun z => ?_)
       obtain ⟨x, w, hw, rfl⟩ := IsFractionRing.div_surjective (A := B y) z
-      have finsuppStrictBound : algebraMap (B y) C.field w ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hw
-      exact isDiscreteValuationRingHrest.valueEqZero_165 d finsuppStrictBound (div_mul_cancel₀ _ finsuppStrictBound) (h _ x.2) (h _ w.2)
+      have argumentInProof_399 : algebraMap (B y) C.field w ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hw
+      exact isDiscreteValuationRingHrest.valueEqZero_165 d argumentInProof_399 (div_mul_cancel₀ _ argumentInProof_399) (h _ x.2) (h _ w.2)
     have := congrArg (fun x => e (L x)) (b3Impl y _ ((sec y b).1 hb))
     simp only [hL, map_smul, smul_eq_mul, map_mul, RingEquiv.apply_symm_apply] at this
     rw [div_mul_eq_mul_div, eq_div_iff (hB y).ne] at this

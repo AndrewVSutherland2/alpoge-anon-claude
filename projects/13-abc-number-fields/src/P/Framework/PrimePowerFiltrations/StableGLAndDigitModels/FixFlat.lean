@@ -14,7 +14,7 @@ namespace SupportSingleSubsetIsDenseTheory
 section Flat
 variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {σ τ : Type} {s t : Finset σ} {u v : σ → X}
 
-def FixCondition (s : Finset σ) (u : σ → X) : Prop := ∃ 𝒦 : Set X, SmulBoxMatrixInfixlData 𝒦 ∧ ∀ i ∈ s, u i ∈ 𝒦
+def FixCondition (s : Finset σ) (u : σ → X) : Prop := ∃ 𝒦 : Set X, IsPairingAdditiveCone 𝒦 ∧ ∀ i ∈ s, u i ∈ 𝒦
 
 theorem spanEqZero (u : σ → X) : boxSum ∅ u = 0 := by simp [boxSum]
 theorem spanIdentity_8 (a : σ) (u : σ → X) : boxSum {a} u = u a := by simp [boxSum]

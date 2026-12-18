@@ -33,7 +33,7 @@ theorem addBound_167 {m : ℕ} [NeZero m] {D : MixedSampleSpace → ZMod m} (hD 
     · rw [← Real.binEntropy_one_sub (2 * τ₀ + 2 * τ)]
       exact Real.binEntropy_strictMonoOn.monotoneOn ⟨ht0Impl, by norm_num; linarith⟩ ⟨by linarith, by norm_num; linarith⟩
         (by linarith)
-  have differentiableOnEqExp : t * Real.log m ≤ (2 * τ₀ + 2 * τ) * T := by
+  have argumentInProof_397 : t * Real.log m ≤ (2 * τ₀ + 2 * τ) * T := by
     have h1 : t * Real.log m ≤ (2 * τ₀ + 2 * τ) * Real.log m := mul_le_mul_of_nonneg_right (by linarith) hm0
     have h2 : (2 * τ₀ + 2 * τ) * Real.log m ≤ (2 * τ₀ + 2 * τ) * T := mul_le_mul_of_nonneg_left hm (by linarith)
     linarith

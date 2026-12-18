@@ -11,7 +11,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 
 namespace ExplicitInequalitiesCondition
 variable {A : SubmoduleMaskElimMaskData} {q : Nat.Primes}
-theorem mulBoundInProof_265 (midpoint : PlaceMatrixCondition) {c : ℝ} (mapDomainEqDegree : PrimesSubgroupEquivPolynomialData A c) {U T : A.M.F} {h : subgroupEquiv} {R N : ℕ} {μ : ℝ≥0}
+theorem mulBoundInProof_265 (midpoint : PlaceMatrixCondition) {c : ℝ} (mapDomainEqDegree : PrimesSubgroupEquivPolynomialData A c) {U T : A.M.F} {h : mixedRenamingGroup} {R N : ℕ} {μ : ℝ≥0}
     {B θ η ε : ℝ} (fin : A.RangeStepCondition U) (lab : BinaryForms.IsIntegerStepWithin U R) (hθ : 0 < θ) (hθ₁ : θ ≤ 1) (hN : (N : ℝ) * θ ^ 4 = 1)
     (hB : μ * radius U.shiftByNegFirstMoment ≤ B) (hη : μ * η ≤ B ^ 2 * θ ^ 4 / 2) (c₁ : A.B.localBoxSumDefect q ((N : ℝ≥0) • U) (h • U) ≤ η)
     (c₂ : A.B.localBoxSumDefect q ((N : ℝ≥0) • h • U) U ≤ η) (hT : dist T (h • T) ≤ ε) :

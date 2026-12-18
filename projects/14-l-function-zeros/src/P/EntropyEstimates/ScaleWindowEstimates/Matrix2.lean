@@ -39,25 +39,25 @@ private theorem foldrEqMatrix_2 {n n' : w.A.M.F} (h : L2Filtration.IsOpposite n 
     simp only [List.map_cons, List.foldr_cons, List.sum_cons]
     exact ⟨h.stepInProof ha hk, by rw [h.matrixIdentity_15 ha hk, hs]⟩
 
-theorem valueEqZero_523 (B : FamElimInrDepNilData) : (FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry B).firstMoment = 0 := by
-  have hIs : B.Is (Quotient.mk'' : MixedSampleSpace → Quotient B.existsArithmeticAbelianHeights) := Setoid.ker_mk_eq B.existsArithmeticAbelianHeights
-  rw [(FamElimInrDepNilData.topInProof (W := w.A.toGaussianGeometry) B).eNNRealLeBall, hIs.top, neg_eq_zero]
+theorem valueEqZero_523 (B : RenamedBlock) : (RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry B).firstMoment = 0 := by
+  have hIs : B.Is (Quotient.mk'' : MixedSampleSpace → Quotient B.movedCoordinatePartition) := Setoid.ker_mk_eq B.movedCoordinatePartition
+  rw [(RenamedBlock.topInProof (W := w.A.toGaussianGeometry) B).eNNRealLeBall, hIs.top, neg_eq_zero]
   exact (w.A.toGaussianGeometry.normIdentity (setoidKer hIs.detLog)).1
 
 theorem matrixInProof_565 {Γ Φ : Type} [Fintype Γ] {m : ℕ} (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m + 1) → ℤ)
-    (X : MixedSampleSpace → Γ) (hX : IsUniformLocal X) (B : FamElimInrDepNilData) (hB : B.Is X) :
-    conePairing ((famInProof (w := w) m v T).Y X) (FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry B) =
+    (X : MixedSampleSpace → Γ) (hX : IsUniformLocal X) (B : RenamedBlock) (hB : B.Is X) :
+    conePairing ((famInProof (w := w) m v T).Y X) (RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry B) =
       -∑ i ∈ Finset.range m, H (fun o => truncatedShift v i (T (X o))) := by
   have hExpLeMul_4 : Loc X := hX.1
-  have hRev := FamElimInrDepNilData.topInProof (W := w.A.toGaussianGeometry) B
-  have hKeyIdentity : L2Filtration.PairingsCancelOnSteps (FamElimInrDepNilData.top w.A.toGaussianGeometry B) (FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry B)
+  have hRev := RenamedBlock.topInProof (W := w.A.toGaussianGeometry) B
+  have hKeyIdentity : L2Filtration.PairingsCancelOnSteps (RenamedBlock.top w.A.toGaussianGeometry B) (RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry B)
       ((famInProof (w := w) m v T).Y X) :=
-    FamElimInrDepNilData.topInProof_3 (LevelLift.subringInProof_29 hB (submoduleMatrixSpanRange_3 v T X hX))
+    RenamedBlock.topInProof_3 (LevelLift.subringInProof_29 hB (submoduleMatrixSpanRange_3 v T X hX))
   rw [hRev.matrixIdentity_61 hKeyIdentity, matrixIdentity]
   congr 1
-  have hk : ∀ i ∈ (Finset.range m).toList, L2Filtration.PairingsCancelOnSteps (FamElimInrDepNilData.top w.A.toGaussianGeometry B)
-      (FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry B) (entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o))) :=
-    fun i _ => FamElimInrDepNilData.topInProof_3 (LevelLift.subringInProof_29 hB (submoduleMatrix_178 hExpLeMul_4 (fun x => truncatedShift v i (T x))))
+  have hk : ∀ i ∈ (Finset.range m).toList, L2Filtration.PairingsCancelOnSteps (RenamedBlock.top w.A.toGaussianGeometry B)
+      (RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry B) (entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o))) :=
+    fun i _ => RenamedBlock.topInProof_3 (LevelLift.subringInProof_29 hB (submoduleMatrix_178 hExpLeMul_4 (fun x => truncatedShift v i (T x))))
   change conePairing _ (boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o))) = _
   unfold boxSum
   rw [(foldrEqMatrix_2 hRev _ _ hk).2, Finset.sum_map_toList]

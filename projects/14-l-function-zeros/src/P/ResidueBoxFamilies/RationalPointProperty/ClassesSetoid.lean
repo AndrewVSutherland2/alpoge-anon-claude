@@ -148,7 +148,7 @@ theorem logBound_395 : ∃ C : ℝ, 1 ≤ C ∧ ∀ (w : ZeroFreeHalfPlane.PairM
     C * (m + 1) * S₁ ^ 6 * Real.log S ≤ S / 10 ^ 9 →
     RationalPointInProof (famInProof (w := w) m v T) (C * (m + 1) * σ * (1 + Real.log (σ / δ)))
             (C * (m + 1) * S₁ ^ 6 * Real.log S) (C * (m + 1) * δ) ∧
-      submoduleInProof_46 (famInProof (w := w) m v T) ≤ m * σ := by
+      uniformRadius (famInProof (w := w) m v T) ≤ m * σ := by
   refine ⟨21, by norm_num, ?_⟩
   intro w Γ Φ _ m S S₁ δ hr v T σ hσ hPowIdentity_12 hH hR hD
   have hS₁ := hr.hPowBound_6
@@ -160,15 +160,15 @@ theorem logBound_395 : ∃ C : ℝ, 1 ≤ C ∧ ∀ (w : ZeroFreeHalfPlane.PairM
   have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   have hA : 20 * σ * (1 + Real.log (σ / δ)) + 1 ≤ 21 * σ * (1 + Real.log (σ / δ)) := by nlinarith
   have ha0 : 0 ≤ 20 * σ * (1 + Real.log (σ / δ)) + 1 := by positivity
-  have charZeroSubEqZero : (m : ℝ) * (20 * σ * (1 + Real.log (σ / δ)) + 1) ≤ 21 * (m + 1) * σ * (1 + Real.log (σ / δ)) := by
+  have argumentInProof_395 : (m : ℝ) * (20 * σ * (1 + Real.log (σ / δ)) + 1) ≤ 21 * (m + 1) * σ * (1 + Real.log (σ / δ)) := by
     have hA0Impl : 0 ≤ 21 * σ * (1 + Real.log (σ / δ)) := by positivity
     nlinarith
   have hmb : (m : ℝ) * (S₁ ^ 6 * Real.log S) ≤ 21 * (m + 1) * S₁ ^ 6 * Real.log S := by nlinarith
-  have hacc := rationalPointFam_5 (w := w) hr v T hσ hPowIdentity_12 hH rfl rfl ha0 hb0Impl m (charZeroSubEqZero.trans hR) (hmb.trans hD)
+  have hacc := rationalPointFam_5 (w := w) hr v T hσ hPowIdentity_12 hH rfl rfl ha0 hb0Impl m (argumentInProof_395.trans hR) (hmb.trans hD)
   refine ⟨?_, ?_⟩
   · intro X hX
     rw [famInProof_40, ← famInProof_45 (w := w) v T X hX m]
-    refine rationalPoint hacc charZeroSubEqZero hmb ?_ X hX
+    refine rationalPoint hacc argumentInProof_395 hmb ?_ X hX
     nlinarith
   · by_cases hex : ∃ X : MixedSampleSpace → Γ, IsUniformLocal X
     · obtain ⟨X, hX⟩ := hex
@@ -179,7 +179,7 @@ theorem logBound_395 : ∃ C : ℝ, 1 ≤ C ∧ ∀ (w : ZeroFreeHalfPlane.PairM
         _ ≤ ∑ _i ∈ Finset.range m, σ := Finset.sum_le_sum fun i _ =>
             powIdentityDistLe (locGt_18 v T i hX.1) (by linarith) (powBoundInProof_1358 v T i hH X hX)
         _ = m * σ := by simp
-    · unfold submoduleInProof_46
+    · unfold uniformRadius
       rw [dif_neg hex]
       exact mul_nonneg hm0 (by linarith)
 

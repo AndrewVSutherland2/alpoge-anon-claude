@@ -780,7 +780,7 @@ section subEqIffEqAdd_9
 variable {n n' : ℕ} {L : LieLattice n} {L' : LieLattice n'} {K : Type} [Field K] [CharZero K]
 
 def traceMatrixInProof (L' : LieLattice n') (ψ : Matrix (Fin n') (Fin n) K) (a b : MatrixMvPolynomialCondition n K) : K :=
-  (ψ *ᵥ a) ⬝ᵥ isKillingDistinct L' K *ᵥ (ψ *ᵥ b)
+  (ψ *ᵥ a) ⬝ᵥ killingMatrix L' K *ᵥ (ψ *ᵥ b)
 def traceMatrixInProof_2 (L : LieLattice n) (e : FlipCondition n K) (a b : MatrixMvPolynomialCondition n K) : K := (ad L K (e *ᵥ a) * ad L K (e *ᵥ b) * e).trace
 def traceMatrixInProof_3 (L : LieLattice n) (L' : LieLattice n') (e : FlipCondition n K) (ψ : Matrix (Fin n') (Fin n) K) (q q' : ℕ) (a b : MatrixMvPolynomialCondition n K) : K :=
   (q : K) * traceMatrixInProof L' ψ a b - (q' : K) * traceMatrixInProof_2 L e a b
@@ -954,7 +954,7 @@ theorem mulVecMulVec {e : FlipCondition n K} (he : e * e = e) (hcomImpl : ∀ a,
   rw [hA', zero_smul, smul_zero]
 
 theorem powEqTrace {e : FlipCondition n K} {e' : FlipCondition n' K} {ψ : Matrix (Fin n') (Fin n) K} (hp : matrixInProof_9 L L' e e' ψ) (hslImpl : R.submoduleInProof_25 e) :
-    ∃ q q' : ℕ, 0 < q ∧ q ≤ 4 * n ∧ 0 < q' ∧ q' ≤ n' ^ 3 ∧ ∀ a b, (q : K) * (ψ *ᵥ a) ⬝ᵥ isKillingDistinct L' K *ᵥ ψ *ᵥ b =
+    ∃ q q' : ℕ, 0 < q ∧ q ≤ 4 * n ∧ 0 < q' ∧ q' ≤ n' ^ 3 ∧ ∀ a b, (q : K) * (ψ *ᵥ a) ⬝ᵥ killingMatrix L' K *ᵥ ψ *ᵥ b =
       q' * (ad L K (e *ᵥ a) * ad L K (e *ᵥ b) * e).trace := by
   have hinj := aEqZero_18 hp
   obtain ⟨⟨he, -, hcomImpl, hnab, mvPolynomialInProof_1025⟩, -, hpe, -, hpa⟩ := hp

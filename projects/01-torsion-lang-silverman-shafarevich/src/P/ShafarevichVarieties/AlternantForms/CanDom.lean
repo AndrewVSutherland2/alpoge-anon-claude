@@ -87,7 +87,7 @@ end
 theorem rangeEqIdeal (constantCoeffEqAdd : IdealInrBoundCondition) (vb : MatrixValCondition_2) (aevalEqPolynomial : IntermediateFieldAdjoinCondition_3) (dom : PerfectFieldIdealCondition) (tendstoGtCoeff : ValuationSubringIdealCondition_6) {e' : ℕ} {L F : Type} [Field L] [Field F]
     {O : ValuationSubring L} [PerfectField (ResidueField O)] {V : ValuationSubring F} {I I' P : Ideal (AddSubmonoidSubmoduleCarrier N O)} {γ γ' : singleIdentityLeD N n a O}
     {g : Matrix (Fin N) (Fin N) O} {c₀ : O} (can : IsHomogeneousEvalCondition n a b e I γ) (aEqB_15 : IsHomogeneousEvalCondition n a b e' I' γ')
-    (rel : SubringMulVecCondition e e' I I' γ γ' O.subtype (g.map O.subtype) c₀) (π : AddSubmonoidSubmoduleCarrier N O →+* V) (hAlgebraMapNeZero_2 : ∀ q ∈ I, π q = 0) (fl : ∀ u, π (C u) = 0 → u = 0)
+    (rel : SubringMulVecCondition e e' I I' γ γ' O.subtype (g.map O.subtype) c₀) (π : AddSubmonoidSubmoduleCarrier N O →+* V) (argumentInProof_406 : ∀ q ∈ I, π q = 0) (fl : ∀ u, π (C u) = 0 → u = 0)
     (isUnitInProof_122 : ∀ q, IsUnit (π q) ↔ q ∉ P) (endInProof_4 : (maximalIdeal O).map C ≤ P) {i₀ : Fin N} (memOfValuationLeOne : ∑ i, C (g i₀ i) * X i ∉ P)
     (red : ∀ f ∈ P, ∃ h ∉ P, h * f ∈ I ⊔ (maximalIdeal O).map C) : IsUnit c₀ ∧ (0 < a → IdealMvPolynomialCutMoveData n d a b I' → IsUnit g.det) := by
   obtain ⟨f, hf⟩ : ∃ f : O →+* V, f = π.comp C := ⟨_, rfl⟩
@@ -105,7 +105,7 @@ theorem rangeEqIdeal (constantCoeffEqAdd : IdealInrBoundCondition) (vb : MatrixV
     simp only [eval₂_mul, eval₂_C, eval₂_X] at this
     exact this
   have impMulDivCan : ∃ i, IsUnit (x i) := (exists_of_isUnit_sum (s := Finset.univ) (f := fun i => f (g i₀ i) * x i) uy).imp fun i h => isUnit_of_mul_isUnit_right h.2
-  have valuationLtOne_9 : ∀ q ∈ I, eval₂ f x q = 0 := fun q m => (ev q).trans (hAlgebraMapNeZero_2 q m)
+  have valuationLtOne_9 : ∀ q ∈ I, eval₂ f x q = 0 := fun q m => (ev q).trans (argumentInProof_406 q m)
   have hEvalIdentity_62 : ∀ {K : Type} [Field K] (j : V →+* K) {J : Ideal (AddSubmonoidSubmoduleCarrier N O)} {z : Fin N → V}, (∃ i, IsUnit (z i)) → (∀ q ∈ J, eval₂ f z q = 0) →
       subringInProof_3 J (j.comp f) fun i => j (z i) := fun j J z ⟨i, u⟩ h =>
     ⟨fun w => (u.map j).ne_zero (congrFun w i), fun q m => by rw [← hom_eval₂, h q m, map_zero]⟩
@@ -150,9 +150,9 @@ namespace ProjectiveVarieties
 theorem domCanMap : SmoothHypersurfacesSatGenFlowData → MatrixValCondition_2 → IntermediateFieldAdjoinCondition_3 → PerfectFieldIdealCondition → ValuationSubringIdealCondition_6 → ValuationSubringPerfectField_2 := by
   intro K vb aevalEqPolynomial dom tendstoGtCoeff N n d a b e e' L _ O _ I I' γ γ' g c₀ can aEqB_15 algebraMapInProof_7 ⟨i₀, j₀, un⟩ rel
   obtain ⟨Q, P, hPowEqDvdPowSelf, pPImpl, hPowIdentity_317, MvPolynomialIccCondition, fl, endInProof_4, memOfValuationLeOne, red⟩ := algebraMapInProof_7 (g i₀) ⟨j₀, un⟩
-  obtain ⟨V, π, hAlgebraMapNeZero_2, isUnitInProof_122⟩ := SubgroupEquivSubCondition.surjectiveIffValuation MvPolynomialIccCondition
+  obtain ⟨V, π, argumentInProof_406, isUnitInProof_122⟩ := SubgroupEquivSubCondition.surjectiveIffValuation MvPolynomialIccCondition
   have h := fun m : O.valuation c₀ ≤ 1 => SubgroupEquivSubCondition.rangeEqIdeal (d := d) (c₀ := ⟨c₀, (O.valuation_le_one_iff _).1 m⟩) K.sat vb aevalEqPolynomial dom tendstoGtCoeff can aEqB_15 rel π
-    (fun q u => (hAlgebraMapNeZero_2 q).2 (hPowIdentity_317 u)) (fun u z => fl u ((hAlgebraMapNeZero_2 _).1 z)) isUnitInProof_122 endInProof_4 memOfValuationLeOne red
+    (fun q u => (argumentInProof_406 q).2 (hPowIdentity_317 u)) (fun u z => fl u ((argumentInProof_406 _).1 z)) isUnitInProof_122 endInProof_4 memOfValuationLeOne red
   exact ⟨le_of_not_gt fun l => l.ne ((O.valuation_eq_one_iff _).1 (h l.le).1), fun a0 v => (h v.le).2 a0⟩
 
 end ProjectiveVarieties

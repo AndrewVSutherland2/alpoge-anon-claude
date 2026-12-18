@@ -72,7 +72,7 @@ theorem finGt_2 {u : ℕ → ℕ} (h : (valuationSubringInProof.fin u).SubringLa
   refine ⟨.of_forall fun i => (ℓ i).2.two_le, ⟨C, ?_⟩, fun _ e => by cases e⟩
   filter_upwards [hC, hℓ] with i hi mem
   refine le_trans ?_ hi
-  simp only [valuationSubringInProof.u, coeffEqSupport, Int.cast_natCast, Nat.abs_cast, Nat.cast_le]
+  simp only [valuationSubringInProof.u, castNatSeq, Int.cast_natCast, Nat.abs_cast, Nat.cast_le]
   exact Nat.le_of_mem_primeFactors (primeFactorsIff_2.1 mem)
 
 theorem filterLeDist_3 {u : ℕ → ℕ} (h : (valuationSubringInProof.fin u).SubringLamCondition R) (sq : ∀ i, Squarefree (u i)) (x z : S.X) :

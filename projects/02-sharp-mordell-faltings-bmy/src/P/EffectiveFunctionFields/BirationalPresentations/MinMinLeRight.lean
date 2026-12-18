@@ -232,8 +232,8 @@ private theorem cardLePow {G G' : ℕ → ℕ} (hG : Lift G G') {g n c : ℕ} (h
   have hMulLeJ : c * (2 * g * (g + 1)) ≤ G^[5] g := mul (up hc1 (by norm_num)) hE
   have hs : g + c * (2 * g * (g + 1)) ≤ G^[6] g := add (up hg (by norm_num)) hMulLeJ
   have hR : g + c * (2 * g * (g + 1)) + (g + 1) ^ c ≤ G^[7] g := add hs (up hp (by norm_num))
-  have hAddNeZero_3 := mul (up h2 (by norm_num : 2 ≤ 7)) hR
-  have hSumAlgEquiv := add hAddNeZero_3 (up h1 (by norm_num : 1 ≤ 8))
+  have argumentInProof_401 := mul (up h2 (by norm_num : 2 ≤ 7)) hR
+  have hSumAlgEquiv := add argumentInProof_401 (up h1 (by norm_num : 1 ≤ 8))
   have hsum := add hSumAlgEquiv (up hn2 (by norm_num : 2 ≤ 9))
   have hallImpl := mul (up hn2 (by norm_num : 2 ≤ 10)) hsum
   exact (up hallImpl (by norm_num : 10 + 1 ≤ 99)).trans (hG.2 g)

@@ -307,20 +307,20 @@ theorem independentInProof : ArithmeticCondition_531 := by
     have := (hh a i P.pt (hPU i)).mul he
     rwa [div_mul_cancel₀ _ ((D a).eqnNeZero P.pt)] at this
   have hne' : ∀ a, P.value (h a i) ≠ 0 := fun a => P.valueIff.2 (hu a)
-  have rEqZero : P.value f ≠ 0 := P.valueIff.2 hPf
+  have argumentInProof_438 : P.value f ≠ 0 := P.valueIff.2 hPf
   have hvalImpl : P.value (f * ∏ a, h a i ^ n a) = P.value f * ∏ a, P.value (h a i) ^ n a := by
     rw [P.mulDistinct hPf.2.1 (prodMembership_13 _ _ fun a _ => ofNatOfNatEqNatCast (hu a) (n a)).2.1,
       valueIdentity_46 P _ _ fun a _ => ofNatOfNatEqNatCast (hu a) (n a)]
     exact congrArg _ (Finset.prod_congr rfl fun a _ => valueIdentity_70 P (hu a) (n a))
-  have differentiableOnEqExp : Real.log (w.norm (P.value (f * ∏ a, h a i ^ n a))) =
+  have argumentInProof_397 : Real.log (w.norm (P.value (f * ∏ a, h a i ^ n a))) =
       Real.log (w.norm (P.value f)) + ∑ a, (n a : ℝ) * Real.log (w.norm (P.value (h a i))) := by
-    rw [hvalImpl, logIdentity_219 hL w rEqZero (Finset.prod_ne_zero_iff.2 fun a _ => zpow_ne_zero _ (hne' a)),
+    rw [hvalImpl, logIdentity_219 hL w argumentInProof_438 (Finset.prod_ne_zero_iff.2 fun a _ => zpow_ne_zero _ (hne' a)),
       logIdentity_187 hL w _ _ fun a _ => zpow_ne_zero _ (hne' a)]
     exact congrArg _ (Finset.sum_congr rfl fun a _ => logIdentity_200 hL w (hne' a) (n a))
   have hF : Real.log (w.norm (P.value (f * ∏ a, h a i ^ n a))) ≤ Real.log (w.bound (N₁ i)) := by
     refine Real.log_le_log (normPos hL w ?_) h1
     rw [hvalImpl]
-    exact mul_ne_zero rEqZero (Finset.prod_ne_zero_iff.2 fun a _ => zpow_ne_zero _ (hne' a))
+    exact mul_ne_zero argumentInProof_438 (Finset.prod_ne_zero_iff.2 fun a _ => zpow_ne_zero _ (hne' a))
   have htermImpl : ∀ a, -((n a : ℝ) * Real.log (w.norm (P.value (h a i)))) ≤
       (n a : ℝ) * l a F P w + ((n a).natAbs : ℝ) * Real.log (w.bound (N₂ a i)) := by
     intro a

@@ -53,11 +53,11 @@ theorem logBound_274 [PureShimuraBounds.T.Sc] (cls : PureShimura.AdicIndexBounds
       exact ⟨(le_mul_of_one_le_right ((τ.v l).ν.nonneg _) (lp l _)).trans this.2, this.1⟩
     · exact ⟨by simpa using (hClsIntermediateField l σ 0 (Or.inr ⟨rfl, h⟩)).2, (hMulIdentity_63 l σ h).trans
         (mul_le_mul_of_nonneg_left (lp l _) ((τ.v l).ν.nonneg _))⟩
-  have hAlgebraMapNeZero_2 : π ≠ 0 := fun h => (mp ⟨2, Nat.prime_two⟩).not_ge (by simpa [h] using (hAddEqMul_4 ⟨2, Nat.prime_two⟩ (.refl ℂ)).2)
-  have naturalInProof_46 : π / star π ≠ 0 := div_ne_zero hAlgebraMapNeZero_2 (star_ne_zero.2 hAlgebraMapNeZero_2)
+  have argumentInProof_406 : π ≠ 0 := fun h => (mp ⟨2, Nat.prime_two⟩).not_ge (by simpa [h] using (hAddEqMul_4 ⟨2, Nat.prime_two⟩ (.refl ℂ)).2)
+  have naturalInProof_46 : π / star π ≠ 0 := div_ne_zero argumentInProof_406 (star_ne_zero.2 argumentInProof_406)
   obtain ⟨ofRealIdentity, f2, ⟨k₂, g2, e2, e2'⟩, i2Impl, -⟩ := hx _ naturalInProof_46
   obtain ⟨t, unitsEqMul⟩ := ex k₂ g2 (e2 ▸ i2Impl.2 _ s.fl.1 s.fl.2.1 (div_mem endRatFunc (cm.2.2 starRingAut π endRatFunc).1) (by
-    rw [star_div₀, star_star, div_mul_div_cancel₀ (star_ne_zero.2 hAlgebraMapNeZero_2), div_self hAlgebraMapNeZero_2]))
+    rw [star_div₀, star_star, div_mul_div_cancel₀ (star_ne_zero.2 argumentInProof_406), div_self argumentInProof_406]))
   have casesZero : ∀ (l : PrImpl) (σ : ℂ ≃+* ℂ) ζ r, ζ ≠ 0 → 0 ≤ r → (∀ k : ℤ, |k| ≤ (2 : ℕ) → (τ.v l).ν (σ ζ ^ k - 1) ≤ r) →
       matrixInProof_25 (τ.v l).toVal (r * ((τ.v l).ν q₁)⁻¹) ((mvPolynomialInProof_10 ζ - 1).map σ) ∧ matrixInProof_25 (τ.v l).toVal (r * ((τ.v l).ν q₁)⁻¹) ((mvPolynomialInProof_10 ζ⁻¹ - 1).map σ) :=
     fun l σ ζ r z tendstoGtAtTop h => ⟨(hx ζ z).2.2.2.2 _ σ r tendstoGtAtTop h, (hx _ (inv_ne_zero z)).2.2.2.2 _ σ r tendstoGtAtTop fun k a => by
@@ -91,7 +91,7 @@ theorem logBound_274 [PureShimuraBounds.T.Sc] (cls : PureShimura.AdicIndexBounds
         ← Matrix.mul_assoc, ← Matrix.mul_assoc, e2, unfoldEndEq τ.evalEqSuccAbove.ty.cardIdentityEqZero.2.1 ofRealIdentity (mulIdentity_218 g f)])
   have hXIdentityIdentity := xIdentity_30 b rankOfIsUnitIsUnit hAevalIdentity_11 g1 hPoly s.rtImpl.1.pt.1 (e1 ▸ f1)
   have hPowEqMapPow := xIdentity_30 b rankOfIsUnitIsUnit hAevalIdentity_11 w1Impl torZMod s.rtImpl.1.pt.1 fun a m => (w2Impl a m).1
-  refine ⟨δ, w, t, _, m, ?_, torZMod, hPoly, e1 ▸ co, m0, hm.trans ((derivIdealSheafIterate_pow_le (a := 6 + 1 + 1) ?_ _).trans
+  refine ⟨δ, w, t, _, m, ?_, torZMod, hPoly, e1 ▸ co, m0, hm.trans ((pow_le_pow_mul_of_le (a := 6 + 1 + 1) ?_ _).trans
     (Nat.pow_le_pow_right (by omega) (by omega))), ?_, ⟨(xIdentity_30 b rankOfIsUnitIsUnit hAevalIdentity_11 g2 unitsEqMul s.rtImpl.1.pt.1 (e2 ▸ f2)).1, iffSubmoduleMemBot.2 ?_⟩, fun l => ?_⟩
   · rintro rfl
     have k := congrArg (· * b.J) hPoly.2
@@ -110,7 +110,7 @@ theorem logBound_274 [PureShimuraBounds.T.Sc] (cls : PureShimura.AdicIndexBounds
   · rw [add_assoc]
     refine addLePow_3 (by omega) ?_ (by have := Nat.le_of_dvd q0 qq; rw [pow_one]; omega)
     rw [hQ]
-    exact derivIdealSheafIterate_pow_le (a := 2) (sq (q₁ + 2) ▸ Nat.mul_le_mul ((Nat.ordProj_le _ q0.ne').trans (by omega))
+    exact pow_le_pow_mul_of_le (a := 2) (sq (q₁ + 2) ▸ Nat.mul_le_mul ((Nat.ordProj_le _ q0.ne').trans (by omega))
       ((Nat.ordProj_le _ q0.ne').trans (by omega))) 3
   · have ub : ∀ (v : Val ℂ) (σ : ℂ ≃+* ℂ), v.ν (σ s.u) ≤ (v.ν q₁)⁻¹ := fun v σ => mapIsIntegralIntMapMulLe v pl q0 σ (by
       obtain ⟨k, rfl⟩ := qq
@@ -156,7 +156,7 @@ theorem logBound_274 [PureShimuraBounds.T.Sc] (cls : PureShimura.AdicIndexBounds
       have k := (τ.v l).sumLeMul (σ' π) (-(σ' π - 1))
       rw [(τ.v l).ν.map_neg, neg_sub, add_sub_cancel, map_one] at k
       replace k := (le_max_iff.1 k).resolve_right ((b2Impl σ').trans_lt b1Impl).not_ge
-      rw [div_sub_one ((map_ne_zero σ').2 hAlgebraMapNeZero_2), map_div₀, show σ π - σ' π = σ π - 1 + -(σ' π - 1) by ring]
+      rw [div_sub_one ((map_ne_zero σ').2 argumentInProof_406), map_div₀, show σ π - σ' π = σ π - 1 + -(σ' π - 1) by ring]
       exact (div_le_self ((τ.v l).ν.nonneg _) k).trans (((τ.v l).sumLeMul _ _).trans
         (max_le (b2Impl σ) (((τ.v l).ν.map_neg _).trans_le (b2Impl σ'))))
     exact tb _ _ (by positivity) (fun σ k _ => powLeR_3 _ b1Impl.le (by rw [map_div₀]; exact b3Impl σ (starRingAut.trans σ)) (by

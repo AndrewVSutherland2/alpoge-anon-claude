@@ -31,7 +31,7 @@ structure intermediateFieldInProof (p b : ℕ) (𝒥 : MatrixMvPolynomialConditi
   eqv : ∀ γ ∈ D.subMembership 3, ∀ δ : SiegelModularVarieties.submoduleAddSubmonoid g, SiegelModularVarieties.CoreCondition 3 δ.1 1 → isAlgebraicIff γ * l = l * isAlgebraicIff γ → (∀ y ∈ subgroupRingAut D (matrixInProof_6 l), τ (arithmeticAction γ y) = SiegelModularVarieties.arithmeticActionImpl δ.1 (τ y)) →
     ∀ y ∈ subgroupRingAut D (matrixInProof_6 l), 𝒥 (arithmeticAction γ y) * (SiegelModularVarieties.den δ.1 (τ y)).det ^ b = D.castGt (adjoinEqA D γ) y ^ p * 𝒥 y
 def mulIdentity_5 (B₀ : FrameMatrix D.L D.y₀) (y : MatrixMvPolynomialCondition D.n ℝ) (S : Matrix (Fin D.n) (Fin (existsFderivContDiff D)) ℤ) : ℂ :=
-  Matrix.det ((S.map (Int.cast : ℤ → ℂ))ᵀ * isKillingDistinct D.L ℂ * mvPolynomialInProof_2.starIdentity_3 D B₀ y :)
+  Matrix.det ((S.map (Int.cast : ℤ → ℂ))ᵀ * killingMatrix D.L ℂ * mvPolynomialInProof_2.starIdentity_3 D B₀ y :)
 def psImpl (σ : Pt g) (S : Matrix (idealMvPowerSeries_2 g) (Fin g) ℤ) : ℂ := Matrix.det (matrixInProof_36 σ * S.map (Int.cast : ℤ → ℂ) :)
 def BtImpl (B₀ : FrameMatrix D.L D.y₀) (p b : ℕ) (𝒥 : MatrixMvPolynomialCondition D.n ℝ → ℂ) (y : MatrixMvPolynomialCondition D.n ℝ) (T : ℕ) (B : ℝ) : Prop := CardCondition B (Sum.elim
   (fun S : {S : Matrix (Fin D.n) (Fin (existsFderivContDiff D)) ℤ // ∀ j, instValuationSubringMax D y (cardIdentity_2 (Sᵀ j)) ≤ T} => 𝒥 y * mulIdentity_5 D B₀ y S ^ p)
@@ -45,7 +45,7 @@ end
 def ArithmeticActionDenCondition (g M b : ℕ) : Prop := ∀ (δ : SiegelModularVarieties.submoduleAddSubmonoid g) (s : ℂ), ∀ τ ∈ pNeEval g, δ ∈ SiegelModularVarieties.adjoinLeSubmodule g M → spanBound M (SiegelModularVarieties.arithmeticActionImpl δ.1 τ) = s • spanBound M τ →
   s ^ (2 * b) = (SiegelModularVarieties.den δ.1 τ).det ^ b
 def ElimInrCondition_3 (P : ℕ → ℚ → ∀ (D : Dt) {g : ℕ}, FlipCondition D.n ℚ → (Fin D.n → matrixSymplecticGroup g ℚ) → (MatrixMvPolynomialCondition D.n ℝ → Pt g) → ℕ → Prop) : Prop :=
-  ∀ n g q, ∃ c : ℕ, ∀ (D : Dt) l r τ B, D.n ≤ n → IsStarProjectionCondition D → |(isKillingDistinct D.L ℤ).det| ≤ (B : ℕ) → submonoidEnd_2 (g := g) D l r τ B q → P c q D l r τ B
+  ∀ n g q, ∃ c : ℕ, ∀ (D : Dt) l r τ B, D.n ≤ n → IsStarProjectionCondition D → |(killingMatrix D.L ℤ).det| ≤ (B : ℕ) → submonoidEnd_2 (g := g) D l r τ B q → P c q D l r τ B
 
 def SubringSubalgebraCondition_2 : Prop := ∀ g, PrimesPminLogPminData fun M => (∃ b > 0, ArithmeticActionDenCondition g M b) ∧ ∀ δ : SiegelModularVarieties.submoduleAddSubmonoid g, SiegelModularVarieties.CoreCondition (2 * M ^ 2) δ.1 1 → δ ∈ SiegelModularVarieties.adjoinLeSubmodule g M
 def SymplecticGroupDenCondition : Prop := ∀ g, PrimesPminLogPminData fun M => ∃ c : ℕ, ∀ N : ℕ, 0 < N → ∀ α ∈ symplecticGroup (Fin g) ℚ, (∀ i j, (α i j).den ∣ N) →

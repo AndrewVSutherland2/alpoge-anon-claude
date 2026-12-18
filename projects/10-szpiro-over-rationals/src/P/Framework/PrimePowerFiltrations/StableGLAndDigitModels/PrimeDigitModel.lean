@@ -175,7 +175,7 @@ private theorem matrixIdentity_173 (he : IsUniformLocal e) {γ₀ γ γ'} (linkI
   exact flat.add _ (mem _ () hγ).1 _ (mem _ () hγ').1 _ (mem _ () linkInProof_2).1
 
 theorem flat {σ : Type} [Fintype σ] [DecidableEq σ] {E : σ → MixedSampleSpace → ZMod p} (hE : IsUniformLocal fun ω α => E α ω) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ γ α, IsBoundedWeight p γ → D.weightedFiltration γ (E α) ∈ 𝒦) ∧
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ γ α, IsBoundedWeight p γ → D.weightedFiltration γ (E α) ∈ 𝒦) ∧
       (∀ x ∈ 𝒦, IsPolarToInvariants x ∧ IsFixedByStabilizer (fun ω α => E α ω) x) ∧
       ∀ x ∈ 𝒦, ∃ γ : σ → ℝ → ℝ≥0, (∀ α, IsBoundedWeight p (γ α)) ∧ x = boxSum Finset.univ fun α => D.weightedFiltration (γ α) (E α) := by
   obtain ⟨valuationIdentity_2, indep⟩ := iffCardSubmoduleIndep.1 hE
@@ -256,12 +256,12 @@ private theorem zModEqSum_3 {n : ℕ} {E : Fin n → MixedSampleSpace → ZMod p
         simp [inlIdentity, Fintype.linearCombination_apply, fun α : Fin n => (α.2.trans_le h).ne]))
     simpa only [hZImpl, val] using congrFun h ⟨_, hInlIdentityEqMemRange, by simpa only [apply _ hInlIdentityEqMemRange, val] using a.2⟩
 
-theorem subringDistinct {n : ℕ} {B : FamElimInrDepNilData} {E : Fin n → MixedSampleSpace → ZMod p} (hE : IsUniformLocal fun ω α => E α ω)
+theorem subringDistinct {n : ℕ} {B : RenamedBlock} {E : Fin n → MixedSampleSpace → ZMod p} (hE : IsUniformLocal fun ω α => E α ω)
     (hB : B.Is fun ω α => E α ω) : ∃ B' : WeightedProjectiveModel p W.M, B'.m = D.m ∧
       (∀ γ (d : FpSpace p), IsBoundedWeight p γ → d ≠ 0 → IsSupportedBelow p n d → B'.F γ d = D.weightedFiltration γ fun ω => ∑ α : Fin n, d α * E α ω) ∧
       (∀ φ : FpDual p, (∀ l, n ≤ l → φ (Finsupp.single l 1) = 0) → φ ≠ 0 → B'.H 1 φ =
         entropyFiltration W (fun ω (d : {d : Fin n → ZMod p // ∑ α, d α * φ (Finsupp.single α 1) = 0}) => ∑ α, d.1 α * E α ω) ⊞₂
-          B.existsCharZeroIsAlgClosed W) ∧
+          B.smulNegCoordinateFiltration W) ∧
       ∀ γ (φ : FpDual p), IsBoundedWeight p γ → (∀ l, n ≤ l → φ (Finsupp.single l 1) = 0) → φ ≠ 0 →
         IsPolarToInvariants (B'.H γ φ) ∧ B.subringInProof_3 (B'.H γ φ) := by
   obtain ⟨g, hg, neg⟩ := isUnitLeMul (W := W) (.refl ℕ) hE hB
@@ -270,7 +270,7 @@ theorem subringDistinct {n : ℕ} {B : FamElimInrDepNilData} {E : Fin n → Mixe
     rw [D.moveEqIndicatorIdentity _ g hγ hd, hg d hn]
   have hH : ∀ φ : FpDual p, (∀ l, n ≤ l → φ (Finsupp.single l 1) = 0) → φ ≠ 0 → ((D.B (.refl ℕ)).move g).H 1 φ =
       entropyFiltration W (fun ω (d : {d : Fin n → ZMod p // ∑ α, d α * φ (Finsupp.single α 1) = 0}) => ∑ α, d.1 α * E α ω) ⊞₂
-        B.existsCharZeroIsAlgClosed W := fun φ hn h₀ => by
+        B.smulNegCoordinateFiltration W := fun φ hn h₀ => by
     rw [WeightedProjectiveModel.moveIdentity_9, D.rangeIdentity_17 h₀ (finsuppEqZero.2 hn), formsEqLoc, neg]
     exact congrArg (· ⊞₂ _) (zModEqSum_3 φ fun ω d => congrFun (hg d.1 d.2.1) ω)
   refine ⟨(D.B (.refl ℕ)).move g, D.m_B _, hF, hH, fun γ φ hγ hn h₀ => ⟨?_, ?_⟩⟩

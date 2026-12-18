@@ -59,10 +59,10 @@ theorem valuationEqOne_2 [CharZero k] (vEqZero : UniformBounds.MatrixIsHomogeneo
   refine ⟨u, m, ?_⟩
   rw [(ch z D isHomogeneousIdentity).2 E ringHomEqMatrix w, one_mul, pow_one]
   have c := (b E ringHomEqMatrix w).1
-  by_cases finsuppStrictBound : ∏ j, w j = 0
-  · simp [finsuppStrictBound]
+  by_cases argumentInProof_399 : ∏ j, w j = 0
+  · simp [argumentInProof_399]
   rw [← map_prod, map_mul] at c
-  rw [map_mul, map_div₀, map_mul, div_mul_eq_mul_div, div_le_iff₀ (O.valuation.pos_iff.2 finsuppStrictBound), mul_assoc]
+  rw [map_mul, map_div₀, map_mul, div_mul_eq_mul_div, div_le_iff₀ (O.valuation.pos_iff.2 argumentInProof_399), mul_assoc]
   exact mul_le_mul' le_rfl ((mul_le_mul' le_rfl (un.2.2 π p.2.1)).trans c)
 
 theorem starIdentity (p : IooCarrierCondition O π) {β G : L} {H : O.ValueGroup} (hβ : O.valuation β = H) (H1 : 1 ≤ H) {m c : ℕ} {P : Prop} {_ : Decidable P}

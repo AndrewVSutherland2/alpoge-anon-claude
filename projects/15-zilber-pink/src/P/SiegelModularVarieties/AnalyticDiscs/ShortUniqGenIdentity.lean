@@ -85,7 +85,7 @@ theorem shortUniqGenIdentity (l1 : ComplexStructureFacts) (l2Impl : TendstoFilte
   choose α hα realInProof_99 using (comapIffValuation.isIntegralDistinct W (by linarith) _ h₀ r₀).2
   replace realInProof_99 : ∀ j, Bd (Real.exp V₀) (grImpl (arithmeticActionImpl (α j).1 (tj j (σ 0).1))) := fun j =>
     xLePow (realInProof_99 j) (Real.exp_le_exp.2 (by linarith))
-  have m₀ : ∀ j, tj j (σ 0).1 ∈ detEqUniv g r := exactsBaseVarMem comapIffValuation hCardBound_3 h₀
+  have m₀ : ∀ j, tj j (σ 0).1 ∈ upperLeftSiegelDomain g r := exactsBaseVarMem comapIffValuation hCardBound_3 h₀
   have s₀ : ∀ j, up (lam + 1) (tj j (σ 0).1) ∈ pNeEval (g + r) := mF _ h₀ n₀
   have f₀ := fun j => g2 _ (m₀ j) lam _ (α j) (hα j) b2Impl fromBlocksIdentity ((hupImpl _ h₀ n₀).2 j) (realInProof_99 j)
   have hEqvLam : ∀ i j (κ : submoduleAddSubmonoid (g + r)), Eqv (K * K * (K * K)) (up (lam + 1) (tj j (σ 0).1))

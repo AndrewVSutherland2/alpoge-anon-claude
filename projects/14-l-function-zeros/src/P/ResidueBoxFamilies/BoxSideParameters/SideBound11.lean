@@ -36,7 +36,7 @@ theorem sideBound_4 : ∀ (C cp ϑ A₁ a : ℝ), ∃ x₁ : ℝ, ∀ x : ℝ, x
     norm_num at this
     linarith
   have hPowEqPowLePowRight_135 : (K : ℝ) ^ 2 ≤ (K : ℝ) ^ 3 := pow_le_pow_right₀ (by linarith) (by norm_num)
-  have hValueEqZero_18 : 25 * b ≤ b * (K : ℝ) ^ 3 := by nlinarith
+  have argumentInProof_421 : 25 * b ≤ b * (K : ℝ) ^ 3 := by nlinarith
   have hs1 : b * 25 ≤ s := by
     have : b * (K : ℝ) ^ 3 ≤ C * (b * (K : ℝ) ^ 3) := le_mul_of_one_le_left (by positivity) hC
     rw [hs_defImpl]

@@ -40,7 +40,7 @@ theorem expBound_141 {φ : G → ℕ → ℕ → ℕ → ℝ} {η β ε T Δ c1 
   have hT0Impl : 0 < T := by nlinarith
   have hr0 : (0 : ℝ) ≤ r * Δ := by positivity
   have realInProof_70 : (r : ℝ) * Δ ≤ T := by linarith
-  obtain ⟨hn1, hn2, hNeInProof, hLam_8, differentiableOnEqExp, hRangeEqBy_13, hlev, hRangeEqBy_16⟩ :=
+  obtain ⟨hn1, hn2, hNeInProof, hLam_8, argumentInProof_397, hRangeEqBy_13, hlev, hRangeEqBy_16⟩ :=
     expBound_55 (φ := φ) (c1 := c1) hη hLe_63 hLe_128 hε hLtInProof_15 hc1 hΔ hu0 logInProof_164 startInProof measurableInProof_43 realInProof_70 τ
   have finsuppSingle_54 : ∀ k, 0 ≤ expInProof_43 φ ε T Δ τ r k := fun k => (startInProof _ _ _ _).1
   have hDivNeZeroDistinct_2 : ∀ k : ℕ, β < ((k : ℝ) + 1) * η → expInProof_43 φ ε T Δ τ r k = 0 :=
@@ -177,7 +177,7 @@ theorem expBound_141 {φ : G → ℕ → ℕ → ℕ → ℝ} {η β ε T Δ c1 
       intervalIntegral.integral_nonneg hT0Impl.le (fun u _ => hSumEqFinsumNonneg u)
     have hPolyIdentity_2 : 0 ≤ ∫ u in (0 : ℝ)..T, polyInProof η (expInProof_43 φ ε T Δ τ r) s u * Real.exp (-u) :=
       intervalIntegral.integral_nonneg hT0Impl.le (fun u _ => mul_nonneg (hSumEqFinsumNonneg u) (Real.exp_pos _).le)
-    have hAlgebraMapNeZero : 0 ≤ η * subMembership := by positivity
+    have argumentInProof_405 : 0 ≤ η * subMembership := by positivity
     have uniformPoints : 0 < Real.exp (-((s : ℝ) * η)) := Real.exp_pos _
     have hdiag : (∫ u in (0 : ℝ)..T, polyInProof η (expInProof_43 φ ε T Δ τ r) s u * Real.exp (-u)) *
         (∫ u in (0 : ℝ)..T, polyInProof η (expInProof_43 φ ε T Δ τ r) s u) ≤
@@ -195,7 +195,7 @@ theorem expBound_141 {φ : G → ℕ → ℕ → ℕ → ℝ} {η β ε T Δ c1 
       (div_le_self (mul_nonneg hPolyIdentity_2 hValuationDistinct_17) hcard1).trans hdiag
     have hErrBound : C1 * Real.log n ≤ |C1| * ((2 * ε * T + r * Δ) / 2 + Real.log (2 / ε)) :=
       (mul_le_mul_of_nonneg_right (le_abs_self C1) hLogEqLogNonneg_41).trans
-        (mul_le_mul_of_nonneg_left differentiableOnEqExp (abs_nonneg _))
+        (mul_le_mul_of_nonneg_left argumentInProof_397 (abs_nonneg _))
     have hne2 : 0 ≤ n ^ 2 * Real.exp (-((s : ℝ) * η)) := by positivity
     have := mul_le_mul_of_nonneg_left (show C1 * Real.log n + δ * T ≤
       |C1| * ((2 * ε * T + r * Δ) / 2 + Real.log (2 / ε)) + δ * T by linarith) hne2

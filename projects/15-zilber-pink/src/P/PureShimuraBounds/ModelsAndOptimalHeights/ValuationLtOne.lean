@@ -63,11 +63,11 @@ instance valuationSubringInProof.valuationLtOne_3 {f : α → σ → K} {g : α 
     valuationSubringInProof K s (fun a => eval (f a) (valuationLtOne_3 (g a))) (max (max i j) (max k l) + 9) := by
   have := h.p; have := h'.p
   have : mulIdentity s (contDiffAtEqFderiv K α) i := ⟨h.p.c⟩
-  exact valuationSubringInProof.continuousAtGt ⟨subgroupEquivEval s _ _, natDegreeNeEval_2 s _⟩ fun a => evalEqSum_3 _ _
+  exact valuationSubringInProof.continuousAtGt ⟨le_seq_of_le s _ _, natDegreeNeEval_2 s _⟩ fun a => evalEqSum_3 _ _
 theorem valuationSubringInProof.aevalEqEval {P : MvPolynomial σ K} (p : matrixInProof_9 R P) [mulIdentity s R j] [mulIdentity s (Fintype.card σ) k] (α : Type) [LstSubgroupCondition K α] (f : α → σ → K) (i : ℕ)
     [h : MvPolynomialCarrier_3 K s f i] : valuationSubringInProof K s (fun a => eval (f a) P) (max i (max j k) + 9) := by
   have : mulIdentity s (contDiffAtEqFderiv K α) i := ⟨h.p.c⟩
-  have : CsImpl K s (fun m : subringInProof_17 σ R => P.coeff (finsuppAntidiagIffDegree m)) j := ⟨fun m => subringMono (p.2 _) (subgroupEquivEval s _ _)⟩
+  have : CsImpl K s (fun m : subringInProof_17 σ R => P.coeff (finsuppAntidiagIffDegree m)) j := ⟨fun m => subringMono (p.2 _) (le_seq_of_le s _ _)⟩
   have := valuationSubringInProof.valuationLtOne_3 (s := s) (f := f) (g := fun (_ : α) (m : subringInProof_17 σ R) => P.coeff (finsuppAntidiagIffDegree m)) (j := max i j) (h' := ⟨valuationSubringInProof.const⟩)
   exact this.up.continuousAtGt fun a => by rw [subringEqP p.1]
 theorem rangeIffLeTrans (b : IsLarge R) (n : Fintype.card σ ≤ R) {P Q : MvPolynomial σ K} (p : matrixInProof_9 R P) (q : matrixInProof_9 R Q) {x : σ → K} {z : K}

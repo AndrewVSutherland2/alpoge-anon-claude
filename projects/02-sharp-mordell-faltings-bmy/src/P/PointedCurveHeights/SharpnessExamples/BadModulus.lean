@@ -165,11 +165,11 @@ theorem aevalInProof_66 (res : DerivationValuationSubringCondition) {L : Type} [
   obtain ⟨a, ha, b, hb, u, hu, v, hvImpl, huc, hvc, heq⟩ :=
     res ℤ L L D O 2 (finsuppMembership t) p (badModulus t ^ e) x y (fun c => by simp [intCast_mem])
       (finsuppMembershipBound t) hp hk.1 hk.2 hy hxy
-  have differentiableOnEqExp : ValuationSubringAlgebraMapCondition_2 O D x y (algebraMap ℤ L (badModulus t ^ e) * (aeval x p / y * D x)) := by
+  have argumentInProof_397 : ValuationSubringAlgebraMapCondition_2 O D x y (algebraMap ℤ L (badModulus t ^ e) * (aeval x p / y * D x)) := by
     refine leTotalValuation O D ha hb hu hvImpl huc hvc ?_
     rw [← smul_eq_mul a, ← smul_eq_mul b, ← heq, smul_eq_mul]
     ring
-  exact reflectMap O differentiableOnEqExp (valuationIdentity_153 O h6Impl t ht e _).le
+  exact reflectMap O argumentInProof_397 (valuationIdentity_153 O h6Impl t ht e _).le
 
 theorem valuationInProof_75 (measureTor : SpecAlgebraicClosureCarrier) (reflectMap_2 : FinsuppMembershipDerivativeCondition) (spanBoundLeK : IsCompactIndLinearIndependentYData) {L : Type} [Field L]
     (D : Derivation ℤ L L) (O : ValuationSubring L) (t : ℤ) (x y : L) (hy : y ≠ 0)
@@ -240,13 +240,13 @@ theorem valuationInProof_75 (measureTor : SpecAlgebraicClosureCarrier) (reflectM
     have hform : 1 / (y / x ^ 3) * D x⁻¹ = -(x / y * D x) := by
       rw [Derivation.leibniz_inv, smul_eq_mul]
       field_simp
-    have differentiableOnEqExp : ValuationSubringAlgebraMapCondition_2 O D x y (x / y * D x) :=
+    have argumentInProof_397 : ValuationSubringAlgebraMapCondition_2 O D x y (x / y * D x) :=
       ⟨u, hclImpl hu, by rw [← Valuation.map_neg, ← hform]; exact hle⟩
     refine ⟨?_, fun _ => ?_⟩
     · rw [show c * x / y * D x = c * (x / y * D x) by ring]
-      exact mapMulMulLeOfLeOneLeft O hc differentiableOnEqExp
+      exact mapMulMulLeOfLeOneLeft O hc argumentInProof_397
     · rw [show c / y * D x = (c * x⁻¹) * (x / y * D x) by field_simp]
-      exact mapMulMulLeOfLeOneLeft O (mul_mem hc hZImpl) differentiableOnEqExp
+      exact mapMulMulLeOfLeOneLeft O (mul_mem hc hZImpl) argumentInProof_397
 
 end revIdealMembership_2
 

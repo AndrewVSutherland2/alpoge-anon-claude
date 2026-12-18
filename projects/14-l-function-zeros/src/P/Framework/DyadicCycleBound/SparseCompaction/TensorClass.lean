@@ -14,22 +14,22 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-def subgroupEquivEval {α : Type} [Fintype α] (p : α → Prop) : ℕ := #{x | p x}
-lemma depIdentity_3 {α : Type} [Fintype α] (p : α → Prop) [DecidablePred p] : subgroupEquivEval p = #{x | p x} := by
-  unfold subgroupEquivEval; congr
+def countSatisfying {α : Type} [Fintype α] (p : α → Prop) : ℕ := #{x | p x}
+lemma depIdentity_3 {α : Type} [Fintype α] (p : α → Prop) [DecidablePred p] : countSatisfying p = #{x | p x} := by
+  unfold countSatisfying; congr
 lemma sumIdentity_17 {α : Type} [Fintype α] (p : α → Prop) [DecidablePred p] :
-    subgroupEquivEval p = ∑ x, if p x then 1 else 0 := by
+    countSatisfying p = ∑ x, if p x then 1 else 0 := by
   rw [depIdentity_3, card_filter]
 lemma cardIdentity_73 {α : Type} [Fintype α] (p : α → Prop) [Fintype {x // p x}] :
-    subgroupEquivEval p = card {x // p x} := by
-  rw [subgroupEquivEval, Fintype.card_of_subtype] <;> simp
+    countSatisfying p = card {x // p x} := by
+  rw [countSatisfying, Fintype.card_of_subtype] <;> simp
 lemma depLePow {α β : Type} [Fintype α] [Fintype β] {p : α → Prop} {q : β → Prop} (f : β → α)
-    (h : ∀ a, p a → ∃ b, q b ∧ f b = a) : subgroupEquivEval p ≤ subgroupEquivEval q :=
+    (h : ∀ a, p a → ∃ b, q b ∧ f b = a) : countSatisfying p ≤ countSatisfying q :=
   card_le_card_of_surjOn f fun a ha => by simpa using h a (by simpa using ha)
-@[simp] lemma cardIdentity_67 {α : Type} [Fintype α] : subgroupEquivEval (fun _ : α => True) = card α := by
-  simp [subgroupEquivEval]
-@[simp] lemma valueEqZero_410 {α : Type} [Fintype α] : subgroupEquivEval (fun _ : α => False) = 0 := by
-  simp [subgroupEquivEval]
+@[simp] lemma cardIdentity_67 {α : Type} [Fintype α] : countSatisfying (fun _ : α => True) = card α := by
+  simp [countSatisfying]
+@[simp] lemma valueEqZero_410 {α : Type} [Fintype α] : countSatisfying (fun _ : α => False) = 0 := by
+  simp [countSatisfying]
 lemma inlEqInr_4 {α β : Type} (x : α ⊕ β) : (∃ a, x = .inl a) ∨ ∃ b, x = .inr b := by
   cases x <;> simp
 
@@ -51,7 +51,7 @@ def evalEqZero_2 (en : P → Bool → V) (k : P ⊕ V) (v : V) : Prop :=
 def subsemiringMvPolynomial (N : ℕ) (en : P → Bool → V) (n : P → ℕ) (g : (V → Λ → 𝓦.W) → submoduleInProof_3) : Prop :=
   ∃ (Θ C : Type) (_ : Fintype Θ) (_ : Fintype C) (k : Θ → P ⊕ V) (h : C → V)
     (A : C → (Λ ⊕ Θ → 𝓦.W) → submoduleInProof_3),
-    card Θ + card C ≤ N ∧ (∀ p, subgroupEquivEval (k · = .inl p) ≤ n p) ∧ (∀ c, 𝓦.Mem _ (A c)) ∧
+    card Θ + card C ≤ N ∧ (∀ p, countSatisfying (k · = .inl p) ≤ n p) ∧ (∀ c, 𝓦.Mem _ (A c)) ∧
     (∀ c x θ θ', (∀ t, evalEqZero_2 en (k t) (h c) → θ t = θ' t) →
       A c (Sum.elim x θ) = A c (Sum.elim x θ')) ∧
     ∀ x, g x = ∑ θ : Θ → 𝓦.W, ∏ c, A c (Sum.elim (x (h c)) θ)
@@ -82,7 +82,7 @@ lemma subsemiringMvPolynomial.mul (h : subsemiringMvPolynomial N en n g) (h' : s
   cases b; exacts [h', h]
 lemma subsemiringMvPolynomial.detLog (v : V) {f : (Λ → 𝓦.W) → submoduleInProof_3} (h : 𝓦.Mem _ f) : subsemiringMvPolynomial 1 en n fun x => f (x v) := by
   exact ⟨Empty, Unit, inferInstance, inferInstance, nofun, fun _ => v, fun _ a => f (a ∘ .inl),
-    by simp, fun p => by simp [subgroupEquivEval], fun _ => TensorClass.comp h _, fun _ _ _ _ _ => rfl, fun x => by simp⟩
+    by simp, fun p => by simp [countSatisfying], fun _ => TensorClass.comp h _, fun _ _ _ _ _ => rfl, fun x => by simp⟩
 lemma subsemiringMvPolynomial.hideImpl [Fintype Λ'] {g : (V → Λ ⊕ Λ' → 𝓦.W) → submoduleInProof_3} (h : subsemiringMvPolynomial N en n g) (hm : Λ' → V) :
     subsemiringMvPolynomial (card Λ' + N) en n fun x => ∑ y : Λ' → 𝓦.W,
       g fun v => Sum.elim (x v) fun l => if hm l = v then y l else 0 := by
@@ -116,7 +116,7 @@ lemma subsemiringMvPolynomial.split {P' : Type} [Fintype P'] {m : ℕ} {e : Bool
     fun t ht => ?_).trans ?_
   · by_cases h : k t = .inl () <;> simp [h] at ht
     exact ⟨⟨t, h⟩, ht, rfl⟩
-  · unfold subgroupEquivEval
+  · unfold countSatisfying
     refine (card_le_card_of_injOn f (t := univ.map ⟨Sigma.mk p, sigma_mk_injective⟩)
       (fun s hs => ?_) f.injective.injOn).trans (by simp)
     obtain rfl : (f s).1 = p := by simpa using hs
@@ -139,7 +139,7 @@ lemma Wf.trans (h : Wf 𝓦 N en n a b) (h' : Wf 𝓦 N' en n' b c) :
     ⟨fun j => x (a j) (cl j), ⟨fun j => rfl, hp⟩, fun y hy => funext fun j => (hy.1 j).symm⟩).symm
 lemma Wf.cardGt_3 (k : J → Option P)
     (hk : ∀ j, (k j).elim (a j = b j) fun p => ∃ o o', en p o = a j ∧ en p o' = b j) :
-    Wf 𝓦 (3 * card J) en (fun p => subgroupEquivEval (k · = some p)) a b := by
+    Wf 𝓦 (3 * card J) en (fun p => countSatisfying (k · = some p)) a b := by
   intro Λ cl hContinuousEqContinuousOfFinite
   refine ⟨J, J × Bool, inferInstance, inferInstance, fun j => (k j).elim (.inr (a j)) .inl,
     fun c => if c.2 then a c.1 else b c.1,
@@ -163,7 +163,7 @@ lemma Wf.cardGt_3 (k : J → Option P)
 def SumProductWithCopies {U C : Type} [Fintype U] [Fintype C] {z : ℕ} (N : ℕ) (en : P → Bool → V) (n : P → ℕ)
     (g : (V → Λ → 𝓦.W) → submoduleInProof_3) (cl : P × Fin z → U) (lv : V → U → Prop)
     (op : V → C → (Λ ⊕ U → 𝓦.W) → submoduleInProof_3) : Prop :=
-  (∀ v c, 𝓦.Mem _ (op v c)) ∧ ∑ v, (subgroupEquivEval (lv v) + subgroupEquivEval (op v · ≠ 1)) ≤ N ∧
+  (∀ v c, 𝓦.Mem _ (op v c)) ∧ ∑ v, (countSatisfying (lv v) + countSatisfying (op v · ≠ 1)) ≤ N ∧
     ∀ x, g x = ∑ y : V → U → 𝓦.W, (∏ v, adjoinEqTop (∀ u, ¬ lv v u → y v u = 0) *
       ∏ c, op v c (Sum.elim (x v) (y v))) * adjoinEqTop (submoduleCompletion en n fun v s => y v (cl s))
 

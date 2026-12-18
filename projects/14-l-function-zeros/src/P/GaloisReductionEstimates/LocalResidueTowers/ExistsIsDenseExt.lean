@@ -46,7 +46,7 @@ theorem finrankBoundIdentity_22 (F : E.LocalLogConditionRLeTopLeData) (j : ℕ) 
 
 theorem existsIsDenseExt {ν : Type} [Fintype ν] [DecidableEq ν] {Γ : ν → Type} [∀ i, Fintype (Γ i)]
     {X : ∀ i, MixedSampleSpace → Γ i} (hX : IsUniformLocal (fun o i => X i o)) :
-    ∃ 𝒦 : Set E.w.W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ ∀ i, entropyFiltration E.w.W (X i) ∈ 𝒦 := by
+    ∃ 𝒦 : Set E.w.W.M.F, IsPairingAdditiveCone 𝒦 ∧ ∀ i, entropyFiltration E.w.W (X i) ∈ 𝒦 := by
   have : E.w.W.IsDense := Ext.isDense _
   obtain ⟨hU, hI⟩ := iffCardSubmoduleIndep.1 hX
   obtain ⟨𝒦, h, hx, -⟩ := matrixConditionMembership (W := E.w.W) hI (x := fun i => entropyFiltration E.w.W (X i))

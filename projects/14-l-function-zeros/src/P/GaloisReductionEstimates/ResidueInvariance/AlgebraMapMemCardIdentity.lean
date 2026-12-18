@@ -51,19 +51,19 @@ theorem resEqMatrix {u u' y : h.W.M.F} (hu : GaloisPrimeEstimates.QuantitativeCo
       S.polynomialIdentity (y ⊞₂ u) = S.polynomialIdentity y ⊞₂ S.polynomialIdentity u := by
   exact FtopDenseIffTheory.resEqMatrix S hu hu' ihInProof_2 hk
 
-theorem resTop (evalFinrankIdentity : FamElimInrDepNilData) (t : ℝ≥0) : L2Filtration.IsOpposite (S.polynomialIdentity (t • evalFinrankIdentity.top h.W)) (S.polynomialIdentity (t • evalFinrankIdentity.existsCharZeroIsAlgClosed h.W)) := by
+theorem resTop (evalFinrankIdentity : RenamedBlock) (t : ℝ≥0) : L2Filtration.IsOpposite (S.polynomialIdentity (t • evalFinrankIdentity.top h.W)) (S.polynomialIdentity (t • evalFinrankIdentity.smulNegCoordinateFiltration h.W)) := by
   have hg : IsRenaming evalFinrankIdentity.g.1 := evalFinrankIdentity.g.2
   have hT : GaloisPrimeEstimates.QuantitativeCondition h (evalFinrankIdentity.top h.W) := by
-    rw [FamElimInrDepNilData.topEqSubmoduleSize (W := h.W)]
+    rw [RenamedBlock.topEqSubmoduleSize (W := h.W)]
     have hp := setoidKer (ExportDependsOnTheory.locSubmoduleSize evalFinrankIdentity.I)
     exact ⟨(PartitionPath.F (Setoid.ker (submoduleSize evalFinrankIdentity.I))).move evalFinrankIdentity.g.1, hp.move hg, (h.W.moveIdentity evalFinrankIdentity.g hp).symm⟩
   exact FtopDenseIffTheory.polynomialIdentity_12 S (GaloisPrimeEstimates.QuantitativeCondition.smul hT t) (GaloisPrimeEstimates.QuantitativeCondition.smul (GaloisPrimeEstimates.renamingConditionSubmodule evalFinrankIdentity) t)
-    ((FamElimInrDepNilData.topInProof (W := h.W) evalFinrankIdentity).smul t)
+    ((RenamedBlock.topInProof (W := h.W) evalFinrankIdentity).smul t)
 
 theorem resGtTop {κ : Type} (s : Finset κ) (g : renamingGroup MixedAlphabetIndex) (I : κ → Finset MixedAlphabetIndex)
     (hI : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → Disjoint (I i) (I j)) (t : κ → ℝ≥0) :
-    L2Filtration.IsOpposite (S.polynomialIdentity (boxSum s fun i => t i • (FamElimInrDepNilData.mk g (I i)).top h.W))
-      (S.polynomialIdentity (boxSum s fun i => t i • (FamElimInrDepNilData.mk g (I i)).existsCharZeroIsAlgClosed h.W)) := by
+    L2Filtration.IsOpposite (S.polynomialIdentity (boxSum s fun i => t i • (RenamedBlock.mk g (I i)).top h.W))
+      (S.polynomialIdentity (boxSum s fun i => t i • (RenamedBlock.mk g (I i)).smulNegCoordinateFiltration h.W)) := by
   classical
   have hnd : s.toList.Nodup := Finset.nodup_toList s
   have hdis : ∀ i ∈ s.toList, ∀ j ∈ s.toList, i ≠ j → Disjoint (I i) (I j) := fun i hi j hj hij =>
@@ -79,27 +79,27 @@ theorem resGtTop {κ : Type} (s : Finset κ) (g : renamingGroup MixedAlphabetInd
     ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory.ToFinsetConsBiUnionInsertTheory.unfoldAevalIff (t i) (submoduleCondition (I i)) (PartitionPath.submoduleCondition_2 le_top)
   have hTMembership := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory.ToFinsetConsBiUnionInsertTheory.toFinsetIdentity_3 h.W I s.toList _ hnd hdis hT
   have spanToList := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory.ToFinsetConsBiUnionInsertTheory.toFinsetIdentity_3 h.W I s.toList _ hnd hdis hN
-  have eT : (boxSum s fun i => t i • (FamElimInrDepNilData.mk g (I i)).top h.W) =
+  have eT : (boxSum s fun i => t i • (RenamedBlock.mk g (I i)).top h.W) =
       g • h.W.F (PartitionPath.listSum (s.toList.map fun i => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory.ToFinsetConsBiUnionInsertTheory.aevalIffEvalIff_2 (t i) (PartitionPath.F (coordinatePartition (I i))))) := by
     unfold boxSum
-    rw [show (fun i => t i • (FamElimInrDepNilData.mk g (I i)).top h.W) =
+    rw [show (fun i => t i • (RenamedBlock.mk g (I i)).top h.W) =
         fun i => g • h.W.F (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory.ToFinsetConsBiUnionInsertTheory.aevalIffEvalIff_2 (t i) (PartitionPath.F (coordinatePartition (I i)))) from
         funext fun i => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory.ToFinsetConsBiUnionInsertTheory.topEqValuationBound h.W (t i) g (I i), ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory.ToFinsetConsBiUnionInsertTheory.foldrIdentity_4, hTMembership.2.2]
-  have matrixInProof_52 : (boxSum s fun i => t i • (FamElimInrDepNilData.mk g (I i)).existsCharZeroIsAlgClosed h.W) =
+  have matrixInProof_52 : (boxSum s fun i => t i • (RenamedBlock.mk g (I i)).smulNegCoordinateFiltration h.W) =
       g • h.W.F (PartitionPath.listSum (s.toList.map fun i => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory.ToFinsetConsBiUnionInsertTheory.aevalIffEvalIff_2 (t i) (PartitionPath.negativeStep ⊤ (I i)))) := by
     unfold boxSum
-    rw [show (fun i => t i • (FamElimInrDepNilData.mk g (I i)).existsCharZeroIsAlgClosed h.W) =
+    rw [show (fun i => t i • (RenamedBlock.mk g (I i)).smulNegCoordinateFiltration h.W) =
         fun i => g • h.W.F (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory.ToFinsetConsBiUnionInsertTheory.aevalIffEvalIff_2 (t i) (PartitionPath.negativeStep ⊤ (I i))) from
         funext fun i => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory.ToFinsetConsBiUnionInsertTheory.submoduleConditionIdentity h.W (t i) g (I i), ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory.ToFinsetConsBiUnionInsertTheory.foldrIdentity_4, spanToList.2.2]
   have hg : IsRenaming g.1 := g.2
-  have idealMvPolynomial_4 : GaloisPrimeEstimates.QuantitativeCondition h (boxSum s fun i => t i • (FamElimInrDepNilData.mk g (I i)).top h.W) := by
+  have idealMvPolynomial_4 : GaloisPrimeEstimates.QuantitativeCondition h (boxSum s fun i => t i • (RenamedBlock.mk g (I i)).top h.W) := by
     rw [eT]
     exact ⟨_, hTMembership.1.move hg, (h.W.moveIdentity g hTMembership.1).symm⟩
-  have filterIdentity : GaloisPrimeEstimates.QuantitativeCondition h (boxSum s fun i => t i • (FamElimInrDepNilData.mk g (I i)).existsCharZeroIsAlgClosed h.W) := by
+  have filterIdentity : GaloisPrimeEstimates.QuantitativeCondition h (boxSum s fun i => t i • (RenamedBlock.mk g (I i)).smulNegCoordinateFiltration h.W) := by
     rw [matrixInProof_52]
     exact ⟨_, spanToList.1.move hg, (h.W.moveIdentity g spanToList.1).symm⟩
-  have hO : L2Filtration.IsOpposite (boxSum s fun i => t i • (FamElimInrDepNilData.mk g (I i)).top h.W)
-      (boxSum s fun i => t i • (FamElimInrDepNilData.mk g (I i)).existsCharZeroIsAlgClosed h.W) := by
+  have hO : L2Filtration.IsOpposite (boxSum s fun i => t i • (RenamedBlock.mk g (I i)).top h.W)
+      (boxSum s fun i => t i • (RenamedBlock.mk g (I i)).smulNegCoordinateFiltration h.W) := by
     rw [eT, matrixInProof_52]
     unfold L2Filtration.IsOpposite
     simp only [GaussianGeometry.arithmeticActionLeftMulMatrix]

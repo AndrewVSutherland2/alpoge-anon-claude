@@ -66,7 +66,7 @@ theorem aLeIntermediateField (A : IntermediateField L' M) : A ≤ intermediateFi
   exact subset_closure hx
 
 theorem valuedIdentity_3 (A : IntermediateField L' M) {π : M}
-    (hValueNeZero : π ≠ 0) (primrecSuccPolynomial : Valued.v π < 1)
+    (argumentInProof_428 : π ≠ 0) (primrecSuccPolynomial : Valued.v π < 1)
     (hvalImpl : ∀ a ∈ A, a ≠ 0 → ∃ n : ℤ, Valued.v a = Valued.v π ^ n) {x : M}
     (hx : x ∈ intermediateFieldInProof_71 A) (hx0 : x ≠ 0) (hx1 : Valued.v x ≤ 1) :
     ∃ n : ℕ, Valued.v x = Valued.v π ^ n := by
@@ -79,7 +79,7 @@ theorem valuedIdentity_3 (A : IntermediateField L' M) {π : M}
   obtain ⟨n, hn⟩ := hvalImpl a haAImpl ha0
   have hValuationEqZeroLtIff_5 : 0 < Valued.v π := by
     rw [zero_lt_iff]
-    exact (Valuation.ne_zero_iff _).2 hValueNeZero
+    exact (Valuation.ne_zero_iff _).2 argumentInProof_428
   have hn0Impl : 0 ≤ n := by
     by_contra h
     have h1 := one_lt_zpow_of_neg₀ hValuationEqZeroLtIff_5 primrecSuccPolynomial (not_le.1 h)
@@ -89,7 +89,7 @@ theorem valuedIdentity_3 (A : IntermediateField L' M) {π : M}
   rw [← ha, hn, ← zpow_natCast, Int.toNat_of_nonneg hn0Impl]
 
 theorem isDiscreteValuationRingValued (A : IntermediateField L' M) {π : M}
-    (hAMembership_3 : π ∈ A) (hValueNeZero : π ≠ 0) (primrecSuccPolynomial : Valued.v π < 1)
+    (hAMembership_3 : π ∈ A) (argumentInProof_428 : π ≠ 0) (primrecSuccPolynomial : Valued.v π < 1)
     (hvalImpl : ∀ a ∈ A, a ≠ 0 → ∃ n : ℤ, Valued.v a = Valued.v π ^ n) :
     IsDiscreteValuationRing
       ((Valued.v : Valuation M Γ).valuationSubring.comap (algebraMap (intermediateFieldInProof_71 A) M)) := by
@@ -124,11 +124,11 @@ theorem isDiscreteValuationRingValued (A : IntermediateField L' M) {π : M}
     exact lt_irrefl _ h3
   have hValuationEqZeroLtIff_5 : 0 < Valued.v π := by
     rw [zero_lt_iff]
-    exact (Valuation.ne_zero_iff _).2 hValueNeZero
+    exact (Valuation.ne_zero_iff _).2 argumentInProof_428
   have hpowImpl : ∀ r : R, r ≠ 0 →
       ∃ n : ℕ, Valued.v ((r : intermediateFieldInProof_71 A) : M) = Valued.v π ^ n := by
     intro r hr
-    refine valuedIdentity_3 A hValueNeZero primrecSuccPolynomial hvalImpl (r : intermediateFieldInProof_71 A).2 ?_ (hle r)
+    refine valuedIdentity_3 A argumentInProof_428 primrecSuccPolynomial hvalImpl (r : intermediateFieldInProof_71 A).2 ?_ (hle r)
     intro h
     exact hr (Subtype.ext (Subtype.ext h))
   let ϖ : R := ⟨⟨π, aLeIntermediateField A hAMembership_3⟩, le_of_lt primrecSuccPolynomial⟩
@@ -141,11 +141,11 @@ theorem isDiscreteValuationRingValued (A : IntermediateField L' M) {π : M}
       have ha0 : a ≠ 0 := by
         rintro rfl
         rw [zero_mul] at hab
-        exact hValueNeZero (congrArg (fun t : R => ((t : intermediateFieldInProof_71 A) : M)) hab)
+        exact argumentInProof_428 (congrArg (fun t : R => ((t : intermediateFieldInProof_71 A) : M)) hab)
       have hb0Impl : b ≠ 0 := by
         rintro rfl
         rw [mul_zero] at hab
-        exact hValueNeZero (congrArg (fun t : R => ((t : intermediateFieldInProof_71 A) : M)) hab)
+        exact argumentInProof_428 (congrArg (fun t : R => ((t : intermediateFieldInProof_71 A) : M)) hab)
       obtain ⟨i, hi⟩ := hpowImpl a ha0
       obtain ⟨j, hj⟩ := hpowImpl b hb0Impl
       rw [hi, hj, ← pow_add] at hvImpl
@@ -158,12 +158,12 @@ theorem isDiscreteValuationRingValued (A : IntermediateField L' M) {π : M}
   refine IsDiscreteValuationRing.ofHasUnitMulPowIrreducibleFactorization ⟨ϖ, hϖ, ?_⟩
   intro x hx
   obtain ⟨n, hn⟩ := hpowImpl x hx
-  have hPowNePowNeZero_9 : π ^ n ≠ 0 := pow_ne_zero _ hValueNeZero
+  have hPowNePowNeZero_9 : π ^ n ≠ 0 := pow_ne_zero _ argumentInProof_428
   let subInProof_14 : intermediateFieldInProof_71 A := (x : intermediateFieldInProof_71 A) * (⟨π, aLeIntermediateField A hAMembership_3⟩ ^ n)⁻¹
   have algebraMapRatFunc_6 : ((subInProof_14 : intermediateFieldInProof_71 A) : M) = ((x : intermediateFieldInProof_71 A) : M) * (π ^ n)⁻¹ := rfl
   have hvu : Valued.v ((subInProof_14 : intermediateFieldInProof_71 A) : M) = 1 := by
     rw [algebraMapRatFunc_6, map_mul, map_inv₀, map_pow, hn, mul_inv_cancel₀]
-    exact pow_ne_zero _ ((Valuation.ne_zero_iff _).2 hValueNeZero)
+    exact pow_ne_zero _ ((Valuation.ne_zero_iff _).2 argumentInProof_428)
   let u : R := ⟨subInProof_14, le_of_eq hvu⟩
   obtain ⟨U, hU⟩ := hunit u hvu
   refine ⟨n, U, ?_⟩
@@ -175,7 +175,7 @@ theorem isDiscreteValuationRingValued (A : IntermediateField L' M) {π : M}
   rw [mul_comm, mul_assoc, inv_mul_cancel₀ hPowNePowNeZero_9, mul_one]
 
 theorem henselianLocalRingValued [CompleteSpace M] (A : IntermediateField L' M)
-    {π : M} (hAMembership_3 : π ∈ A) (hValueNeZero : π ≠ 0) (primrecSuccPolynomial : Valued.v π < 1)
+    {π : M} (hAMembership_3 : π ∈ A) (argumentInProof_428 : π ≠ 0) (primrecSuccPolynomial : Valued.v π < 1)
     (hvalImpl : ∀ a ∈ A, a ≠ 0 → ∃ n : ℤ, Valued.v a = Valued.v π ^ n)
     (hValuedStrictBound : ∀ z : M, z ≠ 0 → ∃ n : ℕ, Valued.v π ^ n < Valued.v z) :
     HenselianLocalRing
@@ -185,7 +185,7 @@ theorem henselianLocalRingValued [CompleteSpace M] (A : IntermediateField L' M)
   have hFinrankEqMemRange : ∀ e : E, e ∈ R ↔ Valued.v (e : M) ≤ 1 := fun e => Iff.rfl
   have hEMembership_5 : π ∈ E := aLeIntermediateField A hAMembership_3
   have hValuationDistinct_11 : (0 : Γ) < Valued.v π := by
-    rw [zero_lt_iff, ne_eq, Valuation.zero_iff]; exact hValueNeZero
+    rw [zero_lt_iff, ne_eq, Valuation.zero_iff]; exact argumentInProof_428
   have hdisc : ∀ e : E, Valued.v (e : M) < 1 → Valued.v (e : M) ≤ Valued.v π := by
     intro e he
     by_cases h0 : (e : M) = 0
@@ -241,7 +241,7 @@ theorem henselianLocalRingValued [CompleteSpace M] (A : IntermediateField L' M)
       rw [this, map_mul, map_pow]
       exact mul_le_of_le_one_right' hc
     · intro hx
-      have hRingHomIdentity_6 : (π ^ n : M) ≠ 0 := pow_ne_zero _ hValueNeZero
+      have hRingHomIdentity_6 : (π ^ n : M) ≠ 0 := pow_ne_zero _ argumentInProof_428
       have hPowDistinct_6 : ((memAdjoinSimpleSelfValuation ^ n : R) : E) ≠ 0 := by
         intro h; apply hRingHomIdentity_6; exact congrArg (fun e : E => (e : M)) h
       have hc : ((x : E) / ((memAdjoinSimpleSelfValuation ^ n : R) : E)) ∈ R := by

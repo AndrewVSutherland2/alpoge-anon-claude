@@ -159,9 +159,9 @@ theorem distLeMul_50 (H : IndepCondition w sc grImpl q q' p g g' top lam)
   have fb : IsFixedByStabilizer Y (lamInProof_95.Y Y) := lamInProof_95.fix Y hPosIdentity_2
   have baseSuppIdentity : IsFixedByStabilizer X' (lamInProof_89.Y X') := lamInProof_89.fix X' hX'
   have mF : (lam • entropyFiltration W X').firstMoment = 0 := ArtinLSeries.FamImpl.valueEqZero_61 lam X' hX'
-  have submoduleZMod_2 : IsFixedByStabilizer X' (lam • entropyFiltration W X') := ShareDistSmulTheory.submoduleMatrix_7 (submoduleMatrix_3 hX'.1) lam
-  have e1 := (distIdentity_2 (W := W) hYX (matrixCondition_2 measureInProof_2) (matrixCondition_2 submoduleInProof_8) (matrixCondition_2 wLeCen) fa fb submoduleZMod_2 baseSuppIdentity).2.2
-  have e2 := (distIdentity_3 (W := W) hYX (matrixCondition_2 wLeCen) (ShareDistSmulTheory.submoduleMatrixGt fa fb) baseSuppIdentity submoduleZMod_2).2
+  have argumentInProof_439 : IsFixedByStabilizer X' (lam • entropyFiltration W X') := ShareDistSmulTheory.submoduleMatrix_7 (submoduleMatrix_3 hX'.1) lam
+  have e1 := (distIdentity_2 (W := W) hYX (matrixCondition_2 measureInProof_2) (matrixCondition_2 submoduleInProof_8) (matrixCondition_2 wLeCen) fa fb argumentInProof_439 baseSuppIdentity).2.2
+  have e2 := (distIdentity_3 (W := W) hYX (matrixCondition_2 wLeCen) (ShareDistSmulTheory.submoduleMatrixGt fa fb) baseSuppIdentity argumentInProof_439).2
   have key : (finiteIndexInProof_22.Y Y ⊞₂ lam • entropyFiltration W X') ⊞₂ (lamInProof_95.Y Y ⊞₂ lamInProof_89.Y X') =
       ((finiteIndexInProof_22.Y Y ⊞₂ lamInProof_95.Y Y) ⊞₂ lamInProof_89.Y X') ⊞₂ lam • entropyFiltration W X' := by
     rw [e1, boxMidIdentityEq (lam • entropyFiltration W X') (lamInProof_89.Y X'), e2]

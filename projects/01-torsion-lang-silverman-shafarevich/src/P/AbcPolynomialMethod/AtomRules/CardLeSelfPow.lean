@@ -45,9 +45,9 @@ theorem cardLeSelfPow : RuleCriterionBudgetOfDepBound := by
     simpa using h
   have primeCondition_24 := iccMembership_7 hτ hIdealEqBy hV
   have hRelGtIdentity := relGt_4 L hH primeCondition_24 ξ Z w σ _ hY0Impl (hR _ hYDvdQ)
-  obtain ⟨hAlgebraMapNeZero, hDepHalfPos⟩ := hs p W ζ ξ σ l Z w y' symplecticGroupInProof_19 hU hLinearIndependentGt hHatom hCardEqLeAddRight
+  obtain ⟨argumentInProof_405, hDepHalfPos⟩ := hs p W ζ ξ σ l Z w y' symplecticGroupInProof_19 hU hLinearIndependentGt hHatom hCardEqLeAddRight
   have hRelDepIdentity : 0 < relDep_2 ξ Z w σ s :=
-    pos_of_mul_pos_right (zero_lt_one.trans_le hAlgebraMapNeZero) (Nat.cast_nonneg _)
+    pos_of_mul_pos_right (zero_lt_one.trans_le argumentInProof_405) (Nat.cast_nonneg _)
   have hatom : ∀ a : IhCases T.ι T.V, subalgebraMvPolynomial_2 (submoduleInProof_6.atom a) = 1 := fun _ => rfl
   intro r hr
   obtain ⟨hS, hK, hPowEqBy_9, hValueNonneg_24, hKBound_4, hlen, hplImpl⟩ := filterInProof.ruleForAllData T hOverEqArithmetic k' (by omega) r hr
@@ -62,7 +62,7 @@ theorem cardLeSelfPow : RuleCriterionBudgetOfDepBound := by
       ((mul_le_mul hd1Impl hgk hg0 zero_le_one).trans_eq (one_mul _)).trans hk3⟩
   obtain ⟨hC0Impl, hC⟩ := sumCondition r.pl (fun f => normFinrank (y r.z f.ϖ) / J * f.g) T.k (3 * T.k)
     hlen (by positivity) hc
-  have hErrBound := eqZeroOrPos T.k (D k') m _ r.γ _ hk rfl hAlgebraMapNeZero hC0Impl hC hValueNonneg_24 hKBound_4
+  have hErrBound := eqZeroOrPos T.k (D k') m _ r.γ _ hk rfl argumentInProof_405 hC0Impl hC hValueNonneg_24 hKBound_4
   have ht := filterInProof.sumCondition_2 r.pl (fun f => normFinrank (y r.z f.ϖ) / J * f.g)
     (fun f => RealValuedLattice.rel (subInProof_57 ξ Z w σ s _ r.S) (subInProof_57 ξ Z w σ s _ f.P))
     (fun f => RealValuedLattice.rel (subInProof_57 ξ Z w σ s _ r.S)

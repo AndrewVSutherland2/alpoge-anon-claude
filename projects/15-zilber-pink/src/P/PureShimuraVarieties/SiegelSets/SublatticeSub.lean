@@ -18,13 +18,13 @@ theorem singleMulVecSingleOne {D : Dt} {R : ℕ} (hR : IsLarge R) (hn : D.n ≤ 
     ⟨fun i => v *ᵥ Pi.single i 1, by ext k i; simp [mulVec_single_one]⟩
   have hb : ∀ i, (of b)ᵀ *ᵥ Pi.single i 1 = b i := fun i => by ext k; simp [mulVec_single_one]
   have b1Impl : ∀ i, zeroLocusGt (b i) ∈ U := fun i => hb i ▸ (d.2 (Pi.single i 1)).1
-  have b2Impl : ∀ i, ∀ x ∈ U, ((N : ℚ) • zeroLocusGt (Pi.single i 1) - zeroLocusGt (b i)) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0 := fun i =>
+  have b2Impl : ∀ i, ∀ x ∈ U, ((N : ℚ) • zeroLocusGt (Pi.single i 1) - zeroLocusGt (b i)) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0 := fun i =>
     hb i ▸ (d.2 (Pi.single i 1)).2
   set v : FlipCondition D.n ℤ := (of b)ᵀ with hvImpl
   have r1 : ∀ x, matrixInProof_33 v *ᵥ x ∈ submoduleInProof_2 U := fun x => by
     rw [show matrixInProof_33 v *ᵥ x = ∑ i, x i • isAdicCompleteIdeal (zeroLocusGt (b i)) by ext; simp [v, isAdicCompleteIdeal, zeroLocusGt, matrixInProof_33, mulVec, dotProduct, mul_comm]]
     exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (TorCondition.toRMemSubmodule (b1Impl i))
-  have r2 : ∀ x ∈ submoduleInProof_2 U, (((N : ℝ) • 1 - matrixInProof_33 v)ᵀ * isKillingDistinct D.L ℝ) *ᵥ x = 0 := fun x hx =>
+  have r2 : ∀ x ∈ submoduleInProof_2 U, (((N : ℝ) • 1 - matrixInProof_33 v)ᵀ * killingMatrix D.L ℝ) *ᵥ x = 0 := fun x hx =>
     TorCondition.submoduleIdentity_3 (mulVecLin _) ⊥ (fun a ha => funext fun i => by
       have := TorCondition.mulVecDotProductEq_3 ((N : ℚ) • zeroLocusGt (Pi.single i 1) - zeroLocusGt (b i)) a
       rw [b2Impl i a ha, Rat.cast_zero] at this
@@ -34,8 +34,8 @@ theorem singleMulVecSingleOne {D : Dt} {R : ℕ} (hR : IsLarge R) (hn : D.n ≤ 
   have addBound : ((N : ℝ) • 1 - matrixInProof_33 v)ᵀ * D.summableGtExp y * matrixInProof_33 v = 0 := by
     refine Matrix.ext_of_mulVec_single fun i => ?_
     have := r2 _ (TorCondition.matrixMemSubmodule o (r1 (Pi.single i 1)))
-    rw [mulVec_mulVec, mulVec_mulVec, mul_assoc _ (isKillingDistinct D.L ℝ)] at this
-    rw [zero_mulVec, show D.summableGtExp y = -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L y) from rfl, mul_neg, neg_mul, neg_mulVec, this, neg_zero]
+    rw [mulVec_mulVec, mulVec_mulVec, mul_assoc _ (killingMatrix D.L ℝ)] at this
+    rw [zero_mulVec, show D.summableGtExp y = -(killingMatrix D.L ℝ * matrixInProof_21 D.L y) from rfl, mul_neg, neg_mul, neg_mulVec, this, neg_zero]
   have inlInr_2 : (0 : ℝ) < N := Nat.cast_pos.2 d.1
   have subIsSymm : (D.summableGtExp y)ᵀ = D.summableGtExp y := (TorCondition.posDefInProof hy).1
   have u := (TorCondition.posDefInProof hy).det_pos.ne'

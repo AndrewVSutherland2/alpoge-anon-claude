@@ -286,12 +286,12 @@ theorem natDegreeInProof_5 : RootGenCondition 𝓜 c (natDegreeInProof_7 c 𝓜 
     rw [mul_assoc, ← Finset.prod_mul_distrib,
       Finset.prod_eq_one (fun i _ => by rw [mul_comm]; exact hinv _), mul_one]
   · intro S _ τ T Θ v hu hW hvImpl
-    have hValueEqZero_20 : ∀ φ, eval₂Hom τ T (mvPolynomialInProof_607 c φ) = derivationInProof_2 (τ ∘ c) T φ := fun φ => (derivationEqEval_5 c τ T φ).symm
-    have hu0 : IsUnit (eval₂Hom τ T (den c 𝓜)) := by rw [den, hValueEqZero_20]; exact hu
+    have argumentInProof_422 : ∀ φ, eval₂Hom τ T (mvPolynomialInProof_607 c φ) = derivationInProof_2 (τ ∘ c) T φ := fun φ => (derivationEqEval_5 c τ T φ).symm
+    have hu0 : IsUnit (eval₂Hom τ T (den c 𝓜)) := by rw [den, argumentInProof_422]; exact hu
     obtain ⟨hLocDerivation, hL1Impl, hL2⟩ : ∃ hLocDerivation : Loc c 𝓜 →+* S, hLocDerivation.comp (polynomialMvPolynomial_34 c 𝓜) = derivationInProof_2 (τ ∘ c) T ∧
         ∀ a, hLocDerivation (algebraMap (MvPolynomial (Fin s) Λ) (Loc c 𝓜) (C a)) = τ a :=
       ⟨IsLocalization.Away.lift (den c 𝓜) hu0,
-        RingHom.ext fun φ => by rw [RingHom.comp_apply, polynomialMvPolynomial_34, RingHom.comp_apply, IsLocalization.Away.lift_eq, hValueEqZero_20],
+        RingHom.ext fun φ => by rw [RingHom.comp_apply, polynomialMvPolynomial_34, RingHom.comp_apply, IsLocalization.Away.lift_eq, argumentInProof_422],
         fun a => by rw [IsLocalization.Away.lift_eq]; exact eval₂_C _ _ _⟩
     have hW' : (existsMvPolynomialAeval_2 c 𝓜).eval₂ hLocDerivation Θ = 0 := by
       rw [existsMvPolynomialAeval_2, Polynomial.eval₂_map, hL1Impl]

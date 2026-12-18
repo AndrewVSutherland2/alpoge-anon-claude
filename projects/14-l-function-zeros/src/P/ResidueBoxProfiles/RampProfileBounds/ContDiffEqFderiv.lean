@@ -73,7 +73,7 @@ theorem measureLeLog (p : ℕ) [Fact p.Prime] {h η Θ : ℝ} {k₀ : ℤ} (hh :
     measureReal_mono hsub hfin
   by_cases hAB : A ≤ B
   · have hI := ZeroFreeHalfPlane.HcposHceilTheory.measureLeENNReal p hA0Impl hAB
-    have differentiableOnEqExp : Real.log (B / A) = (logInProof_13 η : ℝ) * η - k₀ * η := by
+    have argumentInProof_397 : Real.log (B / A) = (logInProof_13 η : ℝ) * η - k₀ * η := by
       rw [hA, hB, mul_div_mul_left _ _ hh.ne', ← Real.exp_sub, Real.log_exp]
     have hr : (logMeasure p).real (Set.Icc A B) ≤ Real.log (B / A) := by
       have hnn : 0 ≤ Real.log (B / A) := Real.log_nonneg ((one_le_div hA0Impl).2 hAB)
@@ -152,7 +152,7 @@ theorem zModGeRangeIdentity : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDom
     ∀ P ∈ sc.ω.S, ∀ i : ℕ, ∀ E : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
       dist ((((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r)⁻¹ •
           ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n (fun _ : Unit => toNNRealOfApply h η β r k₀ i) E (some 0))
-        (ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n (fun _ : Unit => fun l => (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η) E
+        (ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n (fun _ : Unit => fun l => (PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l).of_applyInProof h η) E
           (some 0)) ≤
         10 * η * Real.sqrt (r * Θ * (stepCount β r + 1)) := by
   classical
@@ -190,7 +190,7 @@ theorem zModGeRangeIdentity : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDom
     unfold ShiftedCoefficientFamilies.coreInProof_5
     simp only [h7, ↓reduceDIte]
     simp [boxSum, boxEqTop, hS, spaceInProof_38]
-  set s : FinSignTypeAttributeData (stepCount β r) := fun l => (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η with hs
+  set s : FinSignTypeAttributeData (stepCount β r) := fun l => (PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l).of_applyInProof h η with hs
   set b : FinSignTypeAttributeData (stepCount β r) := fun _ => contDiffEqFderiv h η r k₀ with hb
   have hsTImpl : MeasurableConditionCondition sc.n s := fun l => measurableCondition_13 (ArtinLSeries.BoxShearEstimates.MeasurableCeilLtSelfPowTheory.measurableConditionOfApply_2 _
     (logInProof_68 hN i (Nat.lt_succ_iff.1 l.isLt)) hh hη hLe_62).1 hrn

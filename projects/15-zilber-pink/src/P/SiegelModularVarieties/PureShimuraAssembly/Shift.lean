@@ -13,8 +13,8 @@ open PureShimura.AutomorphicForms.Y (starRingEndEqPadicAlgCl mono subringExt_2 m
 variable {D : Dt}
 
 def NormedAddCommGroupNormedSpace_2 (g : FlipCondition D.n ℂ) (C : ℝ) (c : ℕ) : Prop := ∀ y ∈ D.X,
-  (∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → 1 ≤ C * (1 + ‖y‖) ^ c * ‖D.castGt (g * adjoinEqA D γ) y‖) ∧ ∀ T : ℝ, 1 ≤ T → ∀ s : Finset (D.X → ℂ),
-    (∀ φ ∈ s, ∃ γ, ArithmeticActionCondition_2 D.L D.y₀ γ ∧ (φ = fun x => D.castGt (g * adjoinEqA D γ) x.1) ∧ ‖D.castGt (g * adjoinEqA D γ) y‖ ≤ T) →
+  (∀ γ, IsAut D.L D.y₀ γ → 1 ≤ C * (1 + ‖y‖) ^ c * ‖D.castGt (g * adjoinEqA D γ) y‖) ∧ ∀ T : ℝ, 1 ≤ T → ∀ s : Finset (D.X → ℂ),
+    (∀ φ ∈ s, ∃ γ, IsAut D.L D.y₀ γ ∧ (φ = fun x => D.castGt (g * adjoinEqA D γ) x.1) ∧ ‖D.castGt (g * adjoinEqA D γ) y‖ ≤ T) →
       (s.card : ℝ) ≤ C * ((1 + ‖y‖) * T) ^ c
 abbrev toLexInProof (M : ℕ) (g : FlipCondition D.n ℂ) : Type := {φ : D.X → ℂ // ∃ γ ∈ D.subMembership M, φ = fun x => D.castGt (g * adjoinEqA D γ) x.1}
 theorem castMatrix_2 (γ δ : memPts D.n) : adjoinEqA D (γ * δ) = adjoinEqA D γ * adjoinEqA D δ := SymplecticEmbeddingZilberPink.B.idealIdentityIdentity_2 γ δ

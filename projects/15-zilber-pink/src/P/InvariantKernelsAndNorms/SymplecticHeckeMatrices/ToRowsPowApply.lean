@@ -112,13 +112,13 @@ theorem arithmeticActionIdentity_73 (bp : SubmoduleSubmoduleSubringCondition) (p
     (normIff : ∀ k f, D.subringInProof_4 3 (p * k) f → ∃ C : ℝ, ∀ y ∈ D.X, ‖f y‖ ≤ C * ‖fderivEqAdd D τ M b 𝒥 y‖ ^ k) (ρ : ℝ) :
     ∃ K ⊆ D.X, IsCompact K ∧ ∀ y ∈ D.X, isUnitIffEval M (τ y) ≤ ρ → ∃ y' ∈ K, ∃ γ ∈ Γ, y = arithmeticAction γ y' := by
   obtain ⟨_, bp⟩ := bp D.n
-  obtain ⟨w, n, finsuppStrictBound, -, ζ, b1Impl, b2Impl⟩ := bp D _ le_rfl s (Int.natCast_natAbs _).ge 3 three_pos dvd_rfl
+  obtain ⟨w, n, argumentInProof_399, -, ζ, b1Impl, b2Impl⟩ := bp D _ le_rfl s (Int.natCast_natAbs _).ge 3 three_pos dvd_rfl
   obtain ⟨ξ, b3Impl, b4Impl⟩ : ∃ ξ : MatrixMvPolynomialCondition D.n ℝ → Fin (n + 1) → ℂ, (∀ i, D.subringInProof_4 3 w (ξ · i)) ∧ ∀ y, ‖ζ y‖ ≤ ‖ξ y‖ := ⟨fun y => Fin.cons 0 (ζ y),
     Fin.forall_fin_succ.2 ⟨AlgebraicCoordinates.K.sumIdentity_26 (ι := Unit) (F := 0) ∅ (by simp), b1Impl⟩, fun y => (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2
       fun i => norm_le_pi_norm (Fin.cons 0 (ζ y) : Fin (n + 1) → ℂ) i.succ⟩
   choose C hC using fun i => normIff w _ (AlgebraicCoordinates.K.subringGtPow (b3Impl i) p)
   obtain ⟨C₀, c0, e⟩ := polynomialMvPolynomial.idealEqLog
-  obtain ⟨K, k1Impl, k2Impl, k3⟩ := (pr D 3 w _ ξ β 0 three_pos dvd_rfl b3Impl c.bs).2.2 (‖C‖ ^ 2 * (C₀ * |ρ| ^ b) ^ w + 1) finsuppStrictBound fun k f a =>
+  obtain ⟨K, k1Impl, k2Impl, k3⟩ := (pr D 3 w _ ξ β 0 three_pos dvd_rfl b3Impl c.bs).2.2 (‖C‖ ^ 2 * (C₀ * |ρ| ^ b) ^ w + 1) argumentInProof_399 fun k f a =>
     (b2Impl k f a).elim fun A hA => ⟨|A|, fun y m => (hA y m).trans (mul_le_mul (le_abs_self A) (pow_le_pow_left₀ (norm_nonneg _) (b4Impl y) k)
       (by positivity) (abs_nonneg A))⟩
   obtain ⟨S, -, hS⟩ := cardBound_12 L
@@ -184,7 +184,7 @@ theorem existsDetMatrixNeIff {κ : Type} {z : MatrixMvPolynomialCondition D.n �
   obtain ⟨c, detMatrix⟩ := detMatrix D s D.n
   obtain ⟨i, hi⟩ := Function.ne_iff.1 nz
   obtain ⟨b, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero b0Impl.ne'
-  refine ⟨((isKillingDistinct D.L ℤ).det.natAbs + 2) ^ c * Y * p ^ existsFderivContDiff D, fun j n P u li => (detMatrix D 1 ((isKillingDistinct D.L ℤ).det.natAbs) Γ Y _ n _ s le_rfl
+  refine ⟨((killingMatrix D.L ℤ).det.natAbs + 2) ^ c * Y * p ^ existsFderivContDiff D, fun j n P u li => (detMatrix D 1 ((killingMatrix D.L ℤ).det.natAbs) Γ Y _ n _ s le_rfl
     ⟨⟨1, one_pos, Int.natAbs_pos.2 ((Int.cast_ne_zero (α := ℝ)).1 (matrixIdentityNeZero_2 (D := D))), fun i j => by rw [one_apply]; split_ifs <;> simp⟩, by simp, by simp,
       fun y m => (powIdentityIdentity y).symm ▸ m, (Int.natCast_natAbs _).ge, fun v _ => Submodule.subset_span ⟨1, v, by simp, by simp⟩⟩ L
     (fun a => starIdentity_2 j (X i ^ (b * j) * P a) (add_one_mul b j ▸ (MvPolynomial.isHomogeneous_X_pow i _).mul (u a)))

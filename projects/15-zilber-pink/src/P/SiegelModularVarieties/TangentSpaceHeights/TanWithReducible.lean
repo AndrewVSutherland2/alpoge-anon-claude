@@ -38,16 +38,16 @@ theorem cardBound_90 {R μ n : ℕ} (hAckBound : IsLarge R) (hg : g ≤ R) (hr :
   have c : E 3 (E 11 R) ≤ E 20 R := by rw [addIdentity_3]; exact up le_rfl
   have d := le_refl (E 20 R)
   generalize E 3 (E 11 R) = x at c
-  refine ⟨polynomialIdentity_2 (k := 10) hAckBound ?_, up (integralBoundEqMin hAckBound a.mono), up (integralBoundEqMin hAckBound (Le.mul Le.ackBound b).mono), up le_rfl,
+  refine ⟨polynomialIdentity_2 (k := 10) hAckBound ?_, up (integralBoundEqMin hAckBound a.mono), up (integralBoundEqMin hAckBound (Le.mul Le.of_le_65536 b).mono), up le_rfl,
     up (polynomialIdentity_2 (k := 20) hAckBound ?_)⟩ <;>
-  repeat' first | (apply Le.succPos; with_reducible assumption) | (apply Le.subInProof_2; with_reducible assumption) | (apply Le.mvPolynomialOfNat; decide) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.cardInProof_13 | apply Le.cardInProof_14 | apply Le.cardInProof_16 | apply Le.cardInProof_17 | apply Le.cardInProof_15 | apply Le.cardInProof_12)
+  repeat' first | (apply Le.succPos; with_reducible assumption) | (apply Le.subInProof_2; with_reducible assumption) | (apply Le.of_le_65536'; decide) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.cardInProof_13 | apply Le.cardInProof_14 | apply Le.cardInProof_16 | apply Le.cardInProof_17 | apply Le.cardInProof_15 | apply Le.cardInProof_12)
 
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower in
 theorem top (h0 : submoduleField) (submoduleInProof_8 : MBImpl) (go : InfinitePlaceValuationCondition 7) (subalgebraInProof_78 : ContainsSpecialLinearAevalIdentity_2) (supportMemIdeal : ContainsSpecialLinearSpanBound) (expEqSum : ContainsSpecialLinearAbsoluteValue) (aevalIdentity_3 : SubContainsSpecialLinearCondition) (par : SubContainsSpecialLinearCondition_2) (polySubmoduleCompletion : SubringNumberFieldCondition_6)
     (inv : IdealValuationSubringCondition) (tan : SubringNumberFieldCondition_7) : HImageDisjointAckConditionCondition := by
   classical
   rintro core g M lv r 𝔲 D R finiteTypeEqSpec μ hμ 𝒢 pr k k₁ _ _ a T IsCMConditionUniformBoundsCondition y t aevalIdentity_14 rk pts ⟨s, c, b1Impl, b2Impl, b3Impl⟩ sumLeMul wt
-  have hT : T ∈ detEqUniv g r := pts.1
+  have hT : T ∈ upperLeftSiegelDomain g r := pts.1
   have CoreConditionGeneralPosition : M ≤ R := (rBound 95 M).trans finiteTypeEqSpec.1.1
   have hAckBound : IsLarge R := lv.arithmeticAllDegreesForm_3.mono CoreConditionGeneralPosition
   have matrixGeneralLinearGroup_2 : g ≤ R := (Nat.le_add_right g r).trans finiteTypeEqSpec.1.2

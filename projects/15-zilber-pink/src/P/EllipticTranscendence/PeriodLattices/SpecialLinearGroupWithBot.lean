@@ -275,10 +275,10 @@ theorem matrixEqArithmeticAction_4 (h3bImpl : UnlikelyIntersections.Z.SubringIoo
     (hA : ¬ {s | MvPolynomial.eval ![JInvariantUnlikelyIntersections.upperHalfPlaneOfComplex (z s), JInvariantUnlikelyIntersections.upperHalfPlaneOfComplex (w s)] f = 0}.Countable) :
     ∃ β : JInvariantUnlikelyIntersections.cardCharZero 2, JInvariantUnlikelyIntersections.Over β C ∧ ∃ γ : Fin 2 → Matrix.SpecialLinearGroup (Fin 2) ℤ,
       ¬ {s | ∃ u ∈ JInvariantUnlikelyIntersections.R, ![z s, w s] = JInvariantUnlikelyIntersections.arithmeticActionImpl γ (β.β u)}.Countable := by
-  obtain ⟨𝓑, hIdealCondition, hIdealCondition_2, valueEqZero_27, hV0, hcov⟩ := JInvariantUnlikelyIntersections.P.idealCondition_5 2 C hS
+  obtain ⟨𝓑, hIdealCondition, hIdealCondition_2, argumentInProof_442, hV0, hcov⟩ := JInvariantUnlikelyIntersections.P.idealCondition_5 2 C hS
   have := JInvariantUnlikelyIntersections.C.ZeroNsmulMaxSynthPendingDepthTheory.countableMatrix
   set A := {s | MvPolynomial.eval ![JInvariantUnlikelyIntersections.upperHalfPlaneOfComplex (z s), JInvariantUnlikelyIntersections.upperHalfPlaneOfComplex (w s)] f = 0} with hAEqAdd
-  set notInPrime := {s : UnlikelyIntersections.Z.IooCarrier | JInvariantUnlikelyIntersections.upperHalfPlaneOfComplex (z s) ∈ (fun p : Fin 2 → ℂ => p 0) '' valueEqZero_27} with notInPrimeIooCarrier
+  set notInPrime := {s : UnlikelyIntersections.Z.IooCarrier | JInvariantUnlikelyIntersections.upperHalfPlaneOfComplex (z s) ∈ (fun p : Fin 2 → ℂ => p 0) '' argumentInProof_442} with notInPrimeIooCarrier
   have hBad : notInPrime.Countable := iooCarrierMemCountable h3bImpl hzAImpl hz iooCarrier_7 ((hV0.image _).countable)
   have hA' : ¬ (A \ notInPrime).Countable := by
     intro h

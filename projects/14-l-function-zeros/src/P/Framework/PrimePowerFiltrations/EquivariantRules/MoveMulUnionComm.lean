@@ -26,13 +26,13 @@ private theorem submoduleSizeEqValuationBound (I : Finset MixedAlphabetIndex) : 
   rw [entropyFiltration, setoidIdentity]
 
 private theorem submoduleSize_24 {I D : Finset MixedAlphabetIndex} {x : PartitionPath MixedAlphabetIndex} (hx : x.IsFiltrationOn I)
-    (h : Disjoint I D) : IdealIndRenameBindData (entropyFiltration W (submoduleSize D)) (negCoordinateFiltration W D) (W.F x) := by
+    (h : Disjoint I D) : ConePairingsCancelAt (entropyFiltration W (submoduleSize D)) (negCoordinateFiltration W D) (W.F x) := by
   rw [submoduleSizeEqValuationBound]
   show conePairing (W.F x) (W.F (PartitionPath.F (coordinatePartition D))) + conePairing (W.F x) (W.F (PartitionPath.negativeStep ⊤ D)) = 0
   rw [W.matrixEqZero_14 hx (PartitionPath.zeroLeOneMove le_rfl) h, W.matrixEqZero_14 hx (PartitionPath.submoduleCondition_2 le_top) h, add_zero]
 
 private theorem topInProof_4 {I D : Finset MixedAlphabetIndex} (h : Disjoint I D) :
-    IdealIndRenameBindData (entropyFiltration W (submoduleSize D)) (negCoordinateFiltration W D) (entropyFiltration W (submoduleSize I)) :=
+    ConePairingsCancelAt (entropyFiltration W (submoduleSize D)) (negCoordinateFiltration W D) (entropyFiltration W (submoduleSize I)) :=
   submoduleSizeEqValuationBound (W := W) I ▸ submoduleSize_24 (PartitionPath.zeroLeOneMove le_rfl) h
 
 theorem submoduleSizeIdentity_2 (hd : Disjoint I J) : entropyFiltration W (submoduleSize (I ∪ J)) = entropyFiltration W (submoduleSize I) ⊞₂ entropyFiltration W (submoduleSize J) := by
@@ -49,11 +49,11 @@ theorem submoduleSize_3 (I : Finset MixedAlphabetIndex) : L2Filtration.IsOpposit
 
 theorem unionIdentity (hd : Disjoint I J) : negCoordinateFiltration W I = entropyFiltration W (submoduleSize J) ⊞₂ negCoordinateFiltration W (I ∪ J) := by
   rw [unionIdentity_2 hd, boxMidIdentityEq]
-  exact (IdealIndRenameBindData.equivEqZero ((boxMidIdentityEq _ _).trans (submoduleSize_3 J))
+  exact (ConePairingsCancelAt.equivEqZero ((boxMidIdentityEq _ _).trans (submoduleSize_3 J))
     (submoduleSize_24 (PartitionPath.submoduleCondition_2 le_top) hd).symm).symm
 
 theorem topEqSubmoduleSize (hd : Disjoint I J) : entropyFiltration W (submoduleSize I) = entropyFiltration W (submoduleSize (I ∪ J)) ⊞₂ negCoordinateFiltration W J := by
-  rw [submoduleSizeIdentity_2 hd]; exact (IdealIndRenameBindData.equivEqZero (submoduleSize_3 J) (topInProof_4 hd)).symm
+  rw [submoduleSizeIdentity_2 hd]; exact (ConePairingsCancelAt.equivEqZero (submoduleSize_3 J) (topInProof_4 hd)).symm
 
 theorem submoduleSize_10 {S : W.M.Sub Unit} (h : S ∈ W.M.genClosure (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration W.F I) Unit) :
     L2Filtration.PairingsCancelAt (entropyFiltration W (submoduleSize I)) (negCoordinateFiltration W I) S := by
@@ -63,7 +63,7 @@ theorem submoduleSize_10 {S : W.M.Sub Unit} (h : S ∈ W.M.genClosure (stepSubsp
   simpa only [PartitionPath.aevalIffEqX] using
     W.valuationBound_40 hx (PartitionPath.aevalIff_6 (I := ∅)) (Finset.disjoint_empty_right I) a
 
-theorem submoduleSize_5 {S : W.M.Sub Unit} (h : StepIntegrableCondition_2 W I S) :
+theorem submoduleSize_5 {S : W.M.Sub Unit} (h : MemDisjointStepClosure W I S) :
     L2Filtration.PairingsCancelAt (entropyFiltration W (submoduleSize I)) (negCoordinateFiltration W I) S := by
   rw [submoduleSizeEqValuationBound]
   refine FiniteMassSubmoduleSystem.subIffClosureSubset (W.valuationBound_30 I) (W.normIdentity ⟨I, PartitionPath.zeroLeOneMove le_rfl⟩).1 ?_ h
@@ -80,9 +80,9 @@ theorem RenamingDisjointCondition.comapBound [W.IsDense] {y : W.M.F} (h : Renami
   have isOpenInProof_36 := submoduleSize_3 (W := W) (J \ I)
   have hStarIdentity_3 : L2Filtration.IsOpposite (negCoordinateFiltration W (J \ I)) (entropyFiltration W (submoduleSize (J \ I))) := (boxMidIdentityEq _ _).trans isOpenInProof_36
   have hSubmoduleSizeIdentity_8 := submoduleSize_3 (W := W) (I ∪ J \ I)
-  have pm := submoduleSizeIdentity_2 (W := W) hID ▸ IdealIndRenameBindData.box isOpenInProof_36 (topInProof_4 hID) (matrixIdentitySmul isOpenInProof_36)
+  have pm := submoduleSizeIdentity_2 (W := W) hID ▸ ConePairingsCancelAt.box isOpenInProof_36 (topInProof_4 hID) (matrixIdentitySmul isOpenInProof_36)
   have pm' := unionIdentity_2 (W := W) hID ▸
-    IdealIndRenameBindData.box isOpenInProof_36 (submoduleSize_24 (PartitionPath.submoduleCondition_2 le_top) hID) (matrixIdentitySmul hStarIdentity_3).symm
+    ConePairingsCancelAt.box isOpenInProof_36 (submoduleSize_24 (PartitionPath.submoduleCondition_2 le_top) hID) (matrixIdentitySmul hStarIdentity_3).symm
   have hProjIdentity_3 := FiniteMassSubmoduleSystem.projInProof_3 α₀ α₁ isOpenInProof_36
     (submoduleSizeEqValuationBound (W := W) _ ▸ (W.normIdentity ⟨_, PartitionPath.zeroLeOneMove le_rfl⟩).1) hSubmoduleSizeIdentity_8
     (isOpenInProof_36.iffStepAddComm.2 pm) (isOpenInProof_36.iffStepAddComm.2 pm') (submoduleSize_5 <| RenamingDisjointCondition.existsMvPolynomialAeval h hID.symm ·)
@@ -97,7 +97,7 @@ theorem RenamingDisjointCondition.comapBound [W.IsDense] {y : W.M.F} (h : Renami
 
 end NameSpanChartKindData
 
-namespace FamElimInrDepNilData
+namespace RenamedBlock
 
 private theorem moveEqBot (g : mixedRenamingGroup) : (⊥ : SamplePartition MixedAlphabetIndex).move g.1 = ⊥ :=
   Setoid.ext fun a b => by rw [SamplePartition.move]; simp
@@ -105,67 +105,67 @@ private theorem moveEqBot (g : mixedRenamingGroup) : (⊥ : SamplePartition Mixe
 private theorem elimInrEqTop_2 (g : mixedRenamingGroup) : (⊤ : SamplePartition MixedAlphabetIndex).move g.1 = ⊤ :=
   Setoid.ext fun a b => by rw [SamplePartition.move]
 
-theorem Is.top {B : FamElimInrDepNilData} {Z : MixedSampleSpace → Γ} (h : B.Is Z) : B.top W = entropyFiltration W Z := by
-  simp only [FamElimInrDepNilData.top, entropyFiltration, show Setoid.ker Z = B.existsArithmeticAbelianHeights from h]
+theorem Is.top {B : RenamedBlock} {Z : MixedSampleSpace → Γ} (h : B.Is Z) : B.top W = entropyFiltration W Z := by
+  simp only [RenamedBlock.top, entropyFiltration, show Setoid.ker Z = B.movedCoordinatePartition from h]
 
-theorem topEqSubmoduleSize (B : FamElimInrDepNilData) : B.top W = B.g • entropyFiltration W (submoduleSize B.I) := by
+theorem topEqSubmoduleSize (B : RenamedBlock) : B.top W = B.g • entropyFiltration W (submoduleSize B.I) := by
   rw [locIdentity B.g (ExportDependsOnTheory.locSubmoduleSize B.I)]
-  simp only [FamElimInrDepNilData.top, entropyFiltration, setoidEqElimInr, setoidIdentity, FamElimInrDepNilData.existsArithmeticAbelianHeights]
+  simp only [RenamedBlock.top, entropyFiltration, setoidEqElimInr, setoidIdentity, RenamedBlock.movedCoordinatePartition]
 
-theorem topInProof (B : FamElimInrDepNilData) : L2Filtration.IsOpposite (B.top W) (B.existsCharZeroIsAlgClosed W) :=
-  (FamElimInrDepNilData.topEqSubmoduleSize (W := W) B) ▸ setoidInProof_13 B.g (submoduleSize_3 B.I)
+theorem topInProof (B : RenamedBlock) : L2Filtration.IsOpposite (B.top W) (B.smulNegCoordinateFiltration W) :=
+  (RenamedBlock.topEqSubmoduleSize (W := W) B) ▸ setoidInProof_13 B.g (submoduleSize_3 B.I)
 
-theorem moveEqTop (g : mixedRenamingGroup) (B : FamElimInrDepNilData) :
-    (B.move g).top W = g • B.top W ∧ (B.move g).existsCharZeroIsAlgClosed W = g • B.existsCharZeroIsAlgClosed W := by
-  simp [FamElimInrDepNilData.topEqSubmoduleSize, FamElimInrDepNilData.existsCharZeroIsAlgClosed, FamElimInrDepNilData.move, mul_smul]
+theorem moveEqTop (g : mixedRenamingGroup) (B : RenamedBlock) :
+    (B.move g).top W = g • B.top W ∧ (B.move g).smulNegCoordinateFiltration W = g • B.smulNegCoordinateFiltration W := by
+  simp [RenamedBlock.topEqSubmoduleSize, RenamedBlock.smulNegCoordinateFiltration, RenamedBlock.move, mul_smul]
 
-theorem subIdentityBackEq {B B' : FamElimInrDepNilData} (h : B.evalEqFderiv = B'.evalEqFderiv) : B.existsCharZeroIsAlgClosed W = B'.existsCharZeroIsAlgClosed W := by
-  simp only [FamElimInrDepNilData.existsCharZeroIsAlgClosed, negCoordinateFiltration]; repeat rw [moveIdentity_2 _ ⟨_, PartitionPath.submoduleCondition_2 le_top⟩]
+theorem subIdentityBackEq {B B' : RenamedBlock} (h : B.movedOutsidePartition = B'.movedOutsidePartition) : B.smulNegCoordinateFiltration W = B'.smulNegCoordinateFiltration W := by
+  simp only [RenamedBlock.smulNegCoordinateFiltration, negCoordinateFiltration]; repeat rw [moveIdentity_2 _ ⟨_, PartitionPath.submoduleCondition_2 le_top⟩]
   congr 1; funext t; simp only [PartitionPath.move, PartitionPath.negativeStep, top_inf_eq]
   split_ifs <;> first | exact h | rw [moveEqBot, moveEqBot] | rw [elimInrEqTop_2, elimInrEqTop_2]
 
-theorem iffSubringTopSubring {B B' : FamElimInrDepNilData} (h : B.existsArithmeticAbelianHeights = B'.existsArithmeticAbelianHeights) (h' : B.evalEqFderiv = B'.evalEqFderiv) (y : W.M.F) :
-    B.subalgebraMvPolynomial W y ↔ B'.subalgebraMvPolynomial W y := by
-  suffices ∀ {B B' : FamElimInrDepNilData}, B.existsArithmeticAbelianHeights = B'.existsArithmeticAbelianHeights → B.evalEqFderiv = B'.evalEqFderiv → FamElimInrDepNilData.subalgebraMvPolynomial W B y → FamElimInrDepNilData.subalgebraMvPolynomial W B' y from
+theorem iffSubringTopSubring {B B' : RenamedBlock} (h : B.movedCoordinatePartition = B'.movedCoordinatePartition) (h' : B.movedOutsidePartition = B'.movedOutsidePartition) (y : W.M.F) :
+    B.InvSmulStepsMemDisjointStepClosure W y ↔ B'.InvSmulStepsMemDisjointStepClosure W y := by
+  suffices ∀ {B B' : RenamedBlock}, B.movedCoordinatePartition = B'.movedCoordinatePartition → B.movedOutsidePartition = B'.movedOutsidePartition → RenamedBlock.InvSmulStepsMemDisjointStepClosure W B y → RenamedBlock.InvSmulStepsMemDisjointStepClosure W B' y from
     ⟨this h h', this h.symm h'.symm⟩
   intro B B' hvImpl hc hy
   have back {V U} (e : SamplePartition.move B.g.1 V = SamplePartition.move B'.g.1 U) : SamplePartition.move (B'.g⁻¹ * B.g).1 V = U :=
     (congrArg (SamplePartition.move (B'.g⁻¹).1) e).trans (congrArg (SamplePartition.move ·.1 U) (inv_mul_cancel B'.g))
-  simpa only [FamElimInrDepNilData.subalgebraMvPolynomial, smul_smul, mul_assoc, mul_inv_cancel, mul_one] using
-    StepIntegrableCondition.move (back hvImpl) (back hc) hy
+  simpa only [RenamedBlock.InvSmulStepsMemDisjointStepClosure, smul_smul, mul_assoc, mul_inv_cancel, mul_one] using
+    StepsMemDisjointStepClosure.move (back hvImpl) (back hc) hy
 
-theorem subringTop (B : FamElimInrDepNilData) : B.subringInProof_3 (B.top W) ∧ B.subringInProof_3 (B.existsCharZeroIsAlgClosed W) := by
-  simp only [FamElimInrDepNilData.subringInProof_3, FamElimInrDepNilData.topEqSubmoduleSize, FamElimInrDepNilData.existsCharZeroIsAlgClosed, inv_smul_smul, entropyFiltration, setoidIdentity, negCoordinateFiltration]
+theorem subringTop (B : RenamedBlock) : B.subringInProof_3 (B.top W) ∧ B.subringInProof_3 (B.smulNegCoordinateFiltration W) := by
+  simp only [RenamedBlock.subringInProof_3, RenamedBlock.topEqSubmoduleSize, RenamedBlock.smulNegCoordinateFiltration, inv_smul_smul, entropyFiltration, setoidIdentity, negCoordinateFiltration]
   exact ⟨moveIdentity_4 (PartitionPath.zeroLeOneMove le_rfl), moveIdentity_4 (PartitionPath.submoduleCondition_2 le_top)⟩
 
-theorem ArithmeticCondition.symm {B B₁ B₂ : FamElimInrDepNilData} (h : B.ArithmeticCondition B₁ B₂) : B.ArithmeticCondition B₂ B₁ := by
+theorem ArithmeticCondition.symm {B B₁ B₂ : RenamedBlock} (h : B.ArithmeticCondition B₁ B₂) : B.ArithmeticCondition B₂ B₁ := by
   obtain ⟨g, I, J, hd, a, b, c, d, e, f⟩ := h
   exact ⟨g, J, I, hd.symm, c, d, a, b, by rwa [Finset.union_comm], by rwa [Finset.union_comm]⟩
 
-theorem ArithmeticCondition.topIdentity {B B₁ B₂ : FamElimInrDepNilData} (h : B.ArithmeticCondition B₁ B₂) : B.top W = B₁.top W ⊞₂ B₂.top W ∧
-    B.existsCharZeroIsAlgClosed W = B₁.existsCharZeroIsAlgClosed W ⊞₂ B₂.existsCharZeroIsAlgClosed W ∧ B₁.existsCharZeroIsAlgClosed W = B₂.top W ⊞₂ B.existsCharZeroIsAlgClosed W := by
+theorem ArithmeticCondition.topIdentity {B B₁ B₂ : RenamedBlock} (h : B.ArithmeticCondition B₁ B₂) : B.top W = B₁.top W ⊞₂ B₂.top W ∧
+    B.smulNegCoordinateFiltration W = B₁.smulNegCoordinateFiltration W ⊞₂ B₂.smulNegCoordinateFiltration W ∧ B₁.smulNegCoordinateFiltration W = B₂.top W ⊞₂ B.smulNegCoordinateFiltration W := by
   obtain ⟨g, I₁, I₂, hd, h₁, h₁', h₂, h₂', h, h'⟩ := h
-  have top {C : FamElimInrDepNilData} {I : Finset MixedAlphabetIndex} (hvImpl : C.existsArithmeticAbelianHeights = ({ g := g, I := I } : FamElimInrDepNilData).existsArithmeticAbelianHeights) :
-      C.top W = g • entropyFiltration W (submoduleSize I) := by simp only [FamElimInrDepNilData.top, hvImpl]; exact FamElimInrDepNilData.topEqSubmoduleSize _
-  have neg {C : FamElimInrDepNilData} {I : Finset MixedAlphabetIndex} (hc : C.evalEqFderiv = ({ g := g, I := I } : FamElimInrDepNilData).evalEqFderiv) :
-      C.existsCharZeroIsAlgClosed W = g • negCoordinateFiltration W I := FamElimInrDepNilData.subIdentityBackEq hc
+  have top {C : RenamedBlock} {I : Finset MixedAlphabetIndex} (hvImpl : C.movedCoordinatePartition = ({ g := g, I := I } : RenamedBlock).movedCoordinatePartition) :
+      C.top W = g • entropyFiltration W (submoduleSize I) := by simp only [RenamedBlock.top, hvImpl]; exact RenamedBlock.topEqSubmoduleSize _
+  have neg {C : RenamedBlock} {I : Finset MixedAlphabetIndex} (hc : C.movedOutsidePartition = ({ g := g, I := I } : RenamedBlock).movedOutsidePartition) :
+      C.smulNegCoordinateFiltration W = g • negCoordinateFiltration W I := RenamedBlock.subIdentityBackEq hc
   refine ⟨?_, ?_, ?_⟩
   · rw [top h, top h₁, top h₂, ResidueGeometry.submoduleSizeIdentity_2 hd, isometrySmulLipschitzWithEq]
   · rw [neg h', neg h₁', neg h₂', ResidueGeometry.unionIdentity_2 hd, isometrySmulLipschitzWithEq]
   · rw [neg h₁', top h₂, neg h', ResidueGeometry.unionIdentity hd, isometrySmulLipschitzWithEq]
 
-theorem ArithmeticCondition.on {B B₁ B₂ : FamElimInrDepNilData} (h : B.ArithmeticCondition B₁ B₂) {y : W.M.F} (hy : B₁.subringInProof_3 y) : B.subringInProof_3 y := by
+theorem ArithmeticCondition.on {B B₁ B₂ : RenamedBlock} (h : B.ArithmeticCondition B₁ B₂) {y : W.M.F} (hy : B₁.subringInProof_3 y) : B.subringInProof_3 y := by
   obtain ⟨g, I₁, I₂, hd, h₁, h₁', h₂, h₂', h, h'⟩ := h
   exact (subringIff_2 h h' y).2 fun k I' hr hdis =>
     (subringIff_2 h₁ h₁' y).1 hy k I' hr (hdis.mono_left Finset.subset_union_left)
 
-theorem ArithmeticCondition.existsMvPolynomialAeval {B B₁ B₂ : FamElimInrDepNilData} (h : B.ArithmeticCondition B₁ B₂) {y : W.M.F} (hy : B.subalgebraMvPolynomial W y) :
-    B₁.subalgebraMvPolynomial W y := by
+theorem ArithmeticCondition.existsMvPolynomialAeval {B B₁ B₂ : RenamedBlock} (h : B.ArithmeticCondition B₁ B₂) {y : W.M.F} (hy : B.InvSmulStepsMemDisjointStepClosure W y) :
+    B₁.InvSmulStepsMemDisjointStepClosure W y := by
   obtain ⟨g, I₁, I₂, hd, h₁, h₁', h₂, h₂', h, h'⟩ := h
-  exact (FamElimInrDepNilData.iffSubringTopSubring h₁ h₁' y).2
-    (StepIntegrableCondition.mono ((FamElimInrDepNilData.iffSubringTopSubring h h' y).1 hy) Finset.subset_union_left)
+  exact (RenamedBlock.iffSubringTopSubring h₁ h₁' y).2
+    (StepsMemDisjointStepClosure.mono ((RenamedBlock.iffSubringTopSubring h h' y).1 hy) Finset.subset_union_left)
 
-theorem isClosedInProof_4 (B : FamElimInrDepNilData) : SmulBoxSpanDisjointUnionRightData {y | B.subalgebraMvPolynomial W y} ∧ IsClosed {y | B.subalgebraMvPolynomial W y} := by
+theorem isClosedInProof_4 (B : RenamedBlock) : SmulBoxSpanDisjointUnionRightData {y | B.InvSmulStepsMemDisjointStepClosure W y} ∧ IsClosed {y | B.InvSmulStepsMemDisjointStepClosure W y} := by
   obtain ⟨cone, closed⟩ := isClosedInProof_5 (W := W) B.I
   refine ⟨⟨?_, fun c x hx => ?_, fun x hx y hy => ?_⟩,
     closed.preimage (isometry_smul W.M.F B.g⁻¹).continuous⟩
@@ -173,24 +173,24 @@ theorem isClosedInProof_4 (B : FamElimInrDepNilData) : SmulBoxSpanDisjointUnionR
   · exact (sMulCommClassGe W B.g⁻¹ c x ▸ cone.smul c _ hx :)
   · exact (isometrySmulLipschitzWithEq B.g⁻¹ x y ▸ cone.box _ hx _ hy :)
 
-private theorem matrixIff_37 {B : FamElimInrDepNilData} {y : W.M.F}
-    (h : L2Filtration.PairingsCancelOnSteps (entropyFiltration W (submoduleSize B.I)) (negCoordinateFiltration W B.I) (B.g⁻¹ • y)) : L2Filtration.PairingsCancelOnSteps (B.top W) (B.existsCharZeroIsAlgClosed W) y := by
+private theorem matrixIff_37 {B : RenamedBlock} {y : W.M.F}
+    (h : L2Filtration.PairingsCancelOnSteps (entropyFiltration W (submoduleSize B.I)) (negCoordinateFiltration W B.I) (B.g⁻¹ • y)) : L2Filtration.PairingsCancelOnSteps (B.top W) (B.smulNegCoordinateFiltration W) y := by
   have existsMatrixFull := indStep B.g h
-  rwa [smul_inv_smul, ← FamElimInrDepNilData.topEqSubmoduleSize] at existsMatrixFull
+  rwa [smul_inv_smul, ← RenamedBlock.topEqSubmoduleSize] at existsMatrixFull
 
-theorem lamInProof_4 {B : FamElimInrDepNilData} {y : W.M.F} (h : B.subalgebraMvPolynomial W y) : L2Filtration.PairingsCancelOnSteps (B.top W) (B.existsCharZeroIsAlgClosed W) y :=
+theorem lamInProof_4 {B : RenamedBlock} {y : W.M.F} (h : B.InvSmulStepsMemDisjointStepClosure W y) : L2Filtration.PairingsCancelOnSteps (B.top W) (B.smulNegCoordinateFiltration W) y :=
   matrixIff_37 fun a => submoduleSize_5 (h a)
 
-end FamElimInrDepNilData
+end RenamedBlock
 
 variable [W.IsDense]
 
-theorem FamElimInrDepNilData.ArithmeticCondition.subringIffSubmoduleMatrix {B B₁ B₂ : FamElimInrDepNilData} (h : B.ArithmeticCondition B₁ B₂) {y : W.M.F} (hy : B₂.subringInProof_3 y) :
-    B₁.subalgebraMvPolynomial W y := by
+theorem RenamedBlock.ArithmeticCondition.subringIffSubmoduleMatrix {B B₁ B₂ : RenamedBlock} (h : B.ArithmeticCondition B₁ B₂) {y : W.M.F} (hy : B₂.subringInProof_3 y) :
+    B₁.InvSmulStepsMemDisjointStepClosure W y := by
   obtain ⟨g, I₁, I₂, hd, h₁, h₁', h₂, h₂', h, h'⟩ := h
-  exact (FamElimInrDepNilData.iffSubringTopSubring h₁ h₁' y).2 (RenamingDisjointCondition.existsMvPolynomialAeval ((FamElimInrDepNilData.subringIff_2 h₂ h₂' y).1 hy) hd)
+  exact (RenamedBlock.iffSubringTopSubring h₁ h₁' y).2 (RenamingDisjointCondition.existsMvPolynomialAeval ((RenamedBlock.subringIff_2 h₂ h₂' y).1 hy) hd)
 
-theorem IsFixedByStabilizer.existsMvPolynomialAeval {Z : MixedSampleSpace → Γ} {y : W.M.F} (h : IsFixedByStabilizer Z y) {B : FamElimInrDepNilData} (hZImpl : B.LocSetoidCondition Z) : B.subalgebraMvPolynomial W y := by
+theorem IsFixedByStabilizer.existsMvPolynomialAeval {Z : MixedSampleSpace → Γ} {y : W.M.F} (h : IsFixedByStabilizer Z y) {B : RenamedBlock} (hZImpl : B.LocSetoidCondition Z) : B.InvSmulStepsMemDisjointStepClosure W y := by
   obtain ⟨⟨J, hJImpl⟩, hle⟩ := ExportDependsOnTheory.moveIdentity_10 B ▸ ExportDependsOnTheory.moveLoc_3 hZImpl B.g⁻¹
   have dep : DependsOn (moveVar B.g⁻¹ Z) ((J \ B.I : Finset MixedAlphabetIndex) : Set MixedAlphabetIndex) :=
     dependsOnIffElimInr.2 (show coordinatePartition (J \ B.I) ≤ _ from
@@ -199,12 +199,12 @@ theorem IsFixedByStabilizer.existsMvPolynomialAeval {Z : MixedSampleSpace → Γ
     IsFixedByStabilizer.smul h B.g⁻¹ k (Renaming.zIdentity_2 hr hdis.symm dep))
     (Finset.disjoint_sdiff : Disjoint B.I (J \ B.I))
 
-theorem FamElimInrDepNilData.topInProof_3 {B : FamElimInrDepNilData} {y : W.M.F} (h : B.subringInProof_3 y) : L2Filtration.PairingsCancelOnSteps (B.top W) (B.existsCharZeroIsAlgClosed W) y :=
-  FamElimInrDepNilData.matrixIff_37 (RenamingDisjointCondition.comapBound h)
+theorem RenamedBlock.topInProof_3 {B : RenamedBlock} {y : W.M.F} (h : B.subringInProof_3 y) : L2Filtration.PairingsCancelOnSteps (B.top W) (B.smulNegCoordinateFiltration W) y :=
+  RenamedBlock.matrixIff_37 (RenamingDisjointCondition.comapBound h)
 
-theorem FamElimInrDepNilData.matrixIdentity_74 {B : FamElimInrDepNilData} {x y : W.M.F} (hx : B.subringInProof_3 x) (hy : B.subringInProof_3 y) :
+theorem RenamedBlock.matrixIdentity_74 {B : RenamedBlock} {x y : W.M.F} (hx : B.subringInProof_3 x) (hy : B.subringInProof_3 y) :
     conePairing (B.top W) (x ⊞₂ y) = conePairing (B.top W) x + conePairing (B.top W) y :=
-  L2Filtration.IsOpposite.matrixIdentity_15 (FamElimInrDepNilData.topInProof B) (FamElimInrDepNilData.topInProof_3 hx) (FamElimInrDepNilData.topInProof_3 hy)
+  L2Filtration.IsOpposite.matrixIdentity_15 (RenamedBlock.topInProof B) (RenamedBlock.topInProof_3 hx) (RenamedBlock.topInProof_3 hy)
 
 theorem matrixIdentity_74 [Fintype Γ] {E : MixedSampleSpace → Γ} (hE : IsUniformLocal E) {x y : W.M.F} (hx : IsFixedByStabilizer E x)
     (hy : IsFixedByStabilizer E y) :
@@ -212,7 +212,7 @@ theorem matrixIdentity_74 [Fintype Γ] {E : MixedSampleSpace → Γ} (hE : IsUni
   obtain ⟨I, hI⟩ := hE.1
   obtain ⟨B, hB, -⟩ := IsUniformLocal.rangeIdentity hE <| indepInProof
     (Z' := fun _ => ()) (I' := ∅) hI (fun _ _ _ => rfl) I.disjoint_empty_right
-  rw [← FamElimInrDepNilData.Is.top hB]
-  exact FamElimInrDepNilData.matrixIdentity_74 (IsFixedByStabilizer.on hx hB.ge) (IsFixedByStabilizer.on hy hB.ge)
+  rw [← RenamedBlock.Is.top hB]
+  exact RenamedBlock.matrixIdentity_74 (IsFixedByStabilizer.on hx hB.ge) (IsFixedByStabilizer.on hy hB.ge)
 
 end ArithmeticProofFramework.ResidueGeometry

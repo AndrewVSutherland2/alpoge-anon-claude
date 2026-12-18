@@ -14,7 +14,7 @@ open ArithmeticProofFramework RadialMetricAction IsCompleteCAT0 ArithmeticProofF
 
 variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {K : Set X}
 
-theorem spanIdentity_165 (h : SmulBoxMatrixInfixlData K) {α : Type} [Fintype α] (u : Option α → X) (hu : ∀ i, u i ∈ K) :
+theorem spanIdentity_165 (h : IsPairingAdditiveCone K) {α : Type} [Fintype α] (u : Option α → X) (hu : ∀ i, u i ∈ K) :
     boxSum Finset.univ u = u none ⊞₂ boxSum Finset.univ fun a => u (some a) := by
   classical
   have hU : (Finset.univ : Finset (Option α)) = insert none (Finset.univ.map Function.Embedding.some) := by
@@ -24,11 +24,11 @@ theorem spanIdentity_165 (h : SmulBoxMatrixInfixlData K) {α : Type} [Fintype α
     IndepIsDenseTheory.spanIdentity_7 h Function.Embedding.some (fun i _ => hu _)]
   rfl
 
-theorem spanIdentity_82 (h : SmulBoxMatrixInfixlData K) {ι : Type} [Fintype ι] (u : Option (Option ι) → X)
+theorem spanIdentity_82 (h : IsPairingAdditiveCone K) {ι : Type} [Fintype ι] (u : Option (Option ι) → X)
     (hu : ∀ i, u i ∈ K) :
     boxSum Finset.univ u = u none ⊞₂ u (some none) ⊞₂ boxSum Finset.univ fun z => u (some (some z)) := by
   rw [spanIdentity_165 h u hu, spanIdentity_165 h (fun a => u (some a)) (fun a => hu _),
-    SmulBoxMatrixInfixlData.elimInProof h (hu _) (hu _) (ZeroFreeHalfPlane.spanMemK h _ fun i _ => hu _)]
+    IsPairingAdditiveCone.elimInProof h (hu _) (hu _) (ZeroFreeHalfPlane.spanMemK h _ fun i _ => hu _)]
 
 end ArtinLSeries.LocalResolutionData.NatCastZmodValPropTheory
 

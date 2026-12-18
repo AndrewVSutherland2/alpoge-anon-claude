@@ -26,7 +26,7 @@ private theorem hunitMulEqZeroOfLeft {m k : ℕ} {P : Pair} {b : Basis (Fin P.n)
   rw [e]
   exact hmem
 
-private theorem exceptionalLeLogHeight {G : ℕ → ℕ} (hG : ValuationCondition G) (logHeightInProof_12 : SizeCalculus.ModelCondition G) (errInProof_14 : PairAlgOfSizeCondition_4 G)
+private theorem exceptionalLeLogHeight {G : ℕ → ℕ} (hG : IsGrowthFunction G) (logHeightInProof_12 : SizeCalculus.ModelCondition G) (errInProof_14 : PairAlgOfSizeCondition_4 G)
     (hGE : PairSpecialisesCondition G) (hHG : ErrPairCondition G) (e : ℕ → ℕ → ℕ) (err : ℕ → ℕ → ℝ → ℝ)
     (flatAlgebraMap : PairNumberFieldCondition_3 e err) (he : ∀ g d, G g ≤ e g d) (hErrBound : ∀ g d L, 0 ≤ L → 0 ≤ err g d L)
     (g : ℕ) (P : Pair) (T : Fin P.n → Fin (P.M + 1)) (m k N : ℕ) (f : Fin N → P.K)
@@ -39,7 +39,7 @@ private theorem exceptionalLeLogHeight {G : ℕ → ℕ} (hG : ValuationConditio
           (m * err (G g) (finrank ℚ F) (Real.log |(discr F : ℝ)|) / finrank ℚ F + G g) := by
   classical
   have logHeightInProof_8 := hB.1
-  have hg : g ≤ G g := (hG.valuationStrictBound_2 g).le
+  have hg : g ≤ G g := (hG.lt_apply g).le
   by_cases hf : f = 0
   · right; right
     have hzeroImpl : (fun i => aeval y (p i)) = 0 := funext fun i =>
@@ -110,15 +110,15 @@ private theorem powBoundInProof_140 {G G' : ℕ → ℕ} (hL : Lift G G') (g d :
   have h0 : g ≤ G^[0] (g + d) := Nat.le_add_right g d
   have hd : d ≤ G^[0] (g + d) := Nat.le_add_left d g
   have h1 : G g ≤ G^[0 + 1] (g + d) := hG.powBoundInProof_4 h0
-  have h2 : G g + d ≤ G^[0 + 1 + 1] (g + d) := hG.add_memInProof h1 (hG.up hd (by norm_num))
+  have h2 : G g + d ≤ G^[0 + 1 + 1] (g + d) := hG.add_le_iterate_succ h1 (hG.up hd (by norm_num))
   have h3 : G (G g + d) ≤ G^[0 + 1 + 1 + 1] (g + d) := hG.powBoundInProof_4 h2
-  have h4 : g * G (G g + d) ≤ G^[0 + 1 + 1 + 1 + 1] (g + d) := hG.mulLeMax (hG.up h0 (by norm_num)) h3
-  have h5 : G (G g + d) + G g ≤ G^[0 + 1 + 1 + 1 + 1] (g + d) := hG.add_memInProof h3 (hG.up h1 (by norm_num))
+  have h4 : g * G (G g + d) ≤ G^[0 + 1 + 1 + 1 + 1] (g + d) := hG.mul_le_iterate_succ (hG.up h0 (by norm_num)) h3
+  have h5 : G (G g + d) + G g ≤ G^[0 + 1 + 1 + 1 + 1] (g + d) := hG.add_le_iterate_succ h3 (hG.up h1 (by norm_num))
   have mvPolynomialInProof : g ≤ G^[0] g := le_rfl
   have k1Impl : G g ≤ G^[0 + 1] g := hG.powBoundInProof_4 mvPolynomialInProof
   have k2Impl : G (G g) ≤ G^[0 + 1 + 1] g := hG.powBoundInProof_4 k1Impl
-  have k3 : G (G g) + G g ≤ G^[0 + 1 + 1 + 1] g := hG.add_memInProof k2Impl (hG.up k1Impl (by norm_num))
-  exact ⟨hL.le (hG.add_memInProof h4 (hG.up h1 (by norm_num))) (by norm_num), hL.le (hG.powBoundInProof_4 h5) (by norm_num),
+  have k3 : G (G g) + G g ≤ G^[0 + 1 + 1 + 1] g := hG.add_le_iterate_succ k2Impl (hG.up k1Impl (by norm_num))
+  exact ⟨hL.le (hG.add_le_iterate_succ h4 (hG.up h1 (by norm_num))) (by norm_num), hL.le (hG.powBoundInProof_4 h5) (by norm_num),
     hL.le h3 (by norm_num), hL.le (hG.powBoundInProof_4 k3) (by norm_num), hL.le k2Impl (by norm_num)⟩
 
 theorem errLogNonneg : Arithmetic.DivisorialModels.LiftFormValueInequality := by

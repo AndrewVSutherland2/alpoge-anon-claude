@@ -50,9 +50,9 @@ theorem logBound_7 {x : ℝ≥0} {A A' : ℝ≥0∞} {r : ℕ} (hx : 0 < x) (hA 
   have hToRealEqENNReal : 0 < A.toReal := ENNReal.toReal_pos hA.ne' hA'.ne
   have hToRealEqENNReal_2 : 0 < A'.toReal := ENNReal.toReal_pos hB.ne' hB'.ne
   have hxpos : (0 : ℝ) < x := hx
-  have differentiableOnEqExp := Real.log_le_log (by positivity) h'
-  rw [Real.log_mul (by positivity) hToRealEqENNReal_2.ne', Real.log_pow, Real.log_pow] at differentiableOnEqExp
-  push_cast at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (by positivity) h'
+  rw [Real.log_mul (by positivity) hToRealEqENNReal_2.ne', Real.log_pow, Real.log_pow] at argumentInProof_397
+  push_cast at argumentInProof_397
   linarith
 
 theorem maxLeRange_4 {x y : ℝ≥0} {N N' : ℝ≥0∞} {r : ℕ} (hx : x ≠ 0) (h1 : 1 ≤ (y : ℝ≥0∞) * N')

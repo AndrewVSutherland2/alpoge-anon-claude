@@ -87,7 +87,7 @@ theorem locLoc_2 : PrimeNeZeroCondition_46 := by
     have h₁ := hqnImpl B hComapEqHB
     have h₂ := sqrtBound_7 (W := W) hN hj submoduleInProof_74
     have hl : (0 : ℝ) ≤ l := l.coe_nonneg
-    refine (spanLeCard _ _).trans ?_
+    refine (radius_box_le_add _ _).trans ?_
     rw [valuationIdentity_3]
     nlinarith [mul_le_mul_of_nonneg_left h₂ hl, mul_le_mul_of_nonneg_right hLamBound_4 (mul_nonneg hl ht)]
   have toSubmoduleInProof_2 : shiftProj W l q A = projFixedByStabilizer A matrixLog := addIdentity_17 hq.eqv l spanUniv_9

@@ -68,7 +68,7 @@ theorem cardLeAdd_23 {m n D : ℕ} {I : Set (MvPolynomial (Fin m) ℚ)} {T : Fin
 
 theorem expBound_4 {X : ℝ} (hX : 1 ≤ X) (n : ℕ) :
     Real.exp (max 1 (Real.log X) / (n + 1)) ≤ 3 * X ^ (1 / (n + 1) : ℝ) := by
-  have differentiableOnEqExp : 0 ≤ Real.log X := Real.log_nonneg hX
+  have argumentInProof_397 : 0 ≤ Real.log X := Real.log_nonneg hX
   have hn : (0 : ℝ) < n + 1 := by positivity
   have hJImpl : max 1 (Real.log X) ≤ 1 + Real.log X := max_le (by linarith) (by linarith)
   have h1 : 1 / ((n : ℝ) + 1) ≤ 1 := by rw [div_le_one hn]; linarith
@@ -83,15 +83,15 @@ theorem expBound_4 {X : ℝ} (hX : 1 ≤ X) (n : ℕ) :
         linarith [Real.exp_one_lt_d9]
 
 theorem addLePow_10 {G G' : ℕ → ℕ} (hG : Lift G G') (n : ℕ) : 3 * G n ≤ G' n :=
-  hG.le (i := 3) (hG.1.mulLeMax (i := 2) ((by norm_num : 3 ≤ 1000).trans (hG.1.powBoundInProof_7 n))
+  hG.le (i := 3) (hG.1.mul_le_iterate_succ (i := 2) ((by norm_num : 3 ≤ 1000).trans (hG.1.powBoundInProof_7 n))
     (hG.1.up (i := 1) (by simp) (by norm_num))) (by norm_num)
 
 theorem addBound_476 {G G' : ℕ → ℕ} (hG : Lift G G') (n : ℕ) : G n * (n * G n + 1) ≤ G' n := by
   have h1 : G n ≤ G^[1] n := by simp
-  have h2 : n * G n ≤ G^[2] n := hG.1.mulLeMax (hG.1.bLePow 1 n) h1
+  have h2 : n * G n ≤ G^[2] n := hG.1.mul_le_iterate_succ (hG.1.le_iterate 1 n) h1
   have h3 : n * G n + 1 ≤ G^[3] n :=
-    hG.1.add_memInProof h2 ((by norm_num : 1 ≤ 1000).trans (hG.1.powBoundInProof_7 n))
-  exact hG.le (hG.1.mulLeMax (hG.1.up h1 (by norm_num)) h3) (by norm_num)
+    hG.1.add_le_iterate_succ h2 ((by norm_num : 1 ≤ 1000).trans (hG.1.powBoundInProof_7 n))
+  exact hG.le (hG.1.mul_le_iterate_succ (hG.1.up h1 (by norm_num)) h3) (by norm_num)
 
 end MvPolynomialTotalDegreeCondition_16
 

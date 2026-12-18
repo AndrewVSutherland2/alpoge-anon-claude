@@ -23,10 +23,10 @@ private theorem logHeightEqFinrank_6 {F : Type} [Field F] [NumberField F] (x : F
   unfold AbcStatement.ht
   field_simp
 
-private theorem addBound_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private theorem addBound_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   (Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b)
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) {m n : ℕ} (h : m ≤ n) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) {m n : ℕ} (h : m ≤ n) :
     G^[m] b ≤ G^[n] b := by
   have hstepImpl : ∀ k, G^[k] b ≤ G^[k + 1] b := by
     intro k
@@ -37,7 +37,7 @@ private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) 
       exact hG.1 ih
   exact monotone_nat_of_le_succ hstepImpl h
 
-private theorem powBoundInProof_1927 {G : ℕ → ℕ} (hG : ValuationCondition G) {d : ℕ} (hd : 1 ≤ d) :
+private theorem powBoundInProof_1927 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {d : ℕ} (hd : 1 ≤ d) :
     7 * d ^ 7 ≤ G (G d) := by
   set y := G d with hy
   have hdy : d + 2 ≤ y := addBound_4 hG d
@@ -52,7 +52,7 @@ private theorem powBoundInProof_1927 {G : ℕ → ℕ} (hG : ValuationCondition 
     _ = (y + 2) ^ 8 := by ring
     _ ≤ G y := h8Impl
 
-private theorem powBoundInProof_84 {G : ℕ → ℕ} (hG : ValuationCondition G) {b : ℕ} (hb : 1 ≤ b) :
+private theorem powBoundInProof_84 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b : ℕ} (hb : 1 ≤ b) :
     3 ^ (10 * b ^ 4) ≤ G^[3] b := by
   have hitImpl : G^[3] b = G (G (G b)) := by
     simp only [Function.iterate_succ_apply', Function.iterate_zero_apply]
@@ -95,7 +95,7 @@ private theorem logLeFinrank_23 (F : Type) [Field F] [NumberField F] (S : Set F)
     (Arithmetic.PreperiodicPoints.ArithmeticCondition_83.intermediateFieldEqTop_16 F _ n hn hSubfieldEqTop)
   have h2 := Arithmetic.PreperiodicPoints.finrankEquivFinOfCardEq F ((n : F) * ∑ t ∈ T, (c t : F) * t)
   have hdisc : 0 < |(discr F : ℝ)| := abs_pos.2 (Int.cast_ne_zero.2 (discr_ne_zero F))
-  have differentiableOnEqExp := (Real.log_le_log hdisc h1).trans h2
+  have argumentInProof_397 := (Real.log_le_log hdisc h1).trans h2
   have hd1Impl : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hJ0Impl : (0 : ℝ) ≤ J := zero_le_one.trans hJImpl
   have hpos := zero_le_logHeight₁ (∑ t ∈ T, (c t : F) * t)
@@ -114,7 +114,7 @@ private theorem logLeFinrank_23 (F : Type) [Field F] [NumberField F] (S : Set F)
 
 private theorem logLePow_55 (d : ℝ) (hd : 1 ≤ d) :
     (2 * (d - 1) * (d + 1) * (d ^ 2 + d ^ 4 + d) + d ^ 2 * Real.log 2) * d ≤ 7 * d ^ 7 := by
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by
     have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
     linarith
   have zModCastHom_3 : d ^ 2 ≤ d ^ 4 := pow_le_pow_right₀ hd (by norm_num)
@@ -129,14 +129,14 @@ private theorem logLePow_55 (d : ℝ) (hd : 1 ≤ d) :
   have hl : d ^ 2 * Real.log 2 * d ≤ d ^ 3 := by
     have : d ^ 2 * Real.log 2 * d = d ^ 3 * Real.log 2 := by ring
     rw [this]
-    exact mul_le_of_le_one_right (by positivity) differentiableOnEqExp
+    exact mul_le_of_le_one_right (by positivity) argumentInProof_397
   calc (2 * (d - 1) * (d + 1) * (d ^ 2 + d ^ 4 + d) + d ^ 2 * Real.log 2) * d
       = 2 * d * ((d - 1) * (d + 1) * (d ^ 2 + d ^ 4 + d)) + d ^ 2 * Real.log 2 * d := by ring
     _ ≤ 2 * d * (d ^ 2 * (3 * d ^ 4)) + d ^ 3 := by gcongr
     _ ≤ 2 * d * (d ^ 2 * (3 * d ^ 4)) + d ^ 7 := by linarith
     _ = 7 * d ^ 7 := by ring
 
-private theorem logLeFinrank_27 {G : ℕ → ℕ} (hG : ValuationCondition G) (F : Type) [Field F] [NumberField F]
+private theorem logLeFinrank_27 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (F : Type) [Field F] [NumberField F]
     (T : Set F) (H : ℝ) (hT : IntermediateField.adjoin ℚ T = ⊤) (hH : 0 ≤ H)
     (hx : ∀ x ∈ T, AbcStatement.ht x ≤ H) :
     Real.log |(discr F : ℝ)| ≤ (G (G (finrank ℚ F)) : ℝ) * (1 + H) := by

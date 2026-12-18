@@ -32,20 +32,20 @@ theorem constantCoeffEqAdd (encardLeEncardEncardImageLe : MatrixSubringCondition
     obtain ⟨x, a⟩ := a k
     obtain ⟨x', a'⟩ := a' k
     simp only [← mulVec_mulVec] at a a' ⊢
-    by_cases finsuppStrictBound : κ.b.J *ᵥ i.e *ᵥ s.R'.z k = 0
+    by_cases argumentInProof_399 : κ.b.J *ᵥ i.e *ᵥ s.R'.z k = 0
     · exact ⟨1, ⟨one_mem _, (isIntegral_natCast _).mul isIntegral_one, fun σ => by rw [map_one, norm_one]⟩, by
-        rw [finsuppStrictBound, mulVec_zero, mulVec_zero, smul_zero]⟩
-    have w := (z.2 k).resolve_right fun w => finsuppStrictBound (by rw [w, mulVec_zero])
-    rw [w] at a a' finsuppStrictBound ⊢
+        rw [argumentInProof_399, mulVec_zero, mulVec_zero, smul_zero]⟩
+    have w := (z.2 k).resolve_right fun w => argumentInProof_399 (by rw [w, mulVec_zero])
+    rw [w] at a a' argumentInProof_399 ⊢
     have n0 : ∀ (d : subalgebraInProof_2 κ.D₁.n) (x : ℂ), matrixInProof_8 d⁻¹.1 *ᵥ κ.b.J *ᵥ s.R'.z k = x • κ.b.J *ᵥ s.R'.z (φ k) → x ≠ 0 := fun d x a x0 =>
-      finsuppStrictBound (by rw [← one_mulVec (κ.b.J *ᵥ _), ← o d, ← mulVec_mulVec, a, x0, zero_smul, mulVec_zero])
+      argumentInProof_399 (by rw [← one_mulVec (κ.b.J *ᵥ _), ← o d, ← mulVec_mulVec, a, x0, zero_smul, mulVec_zero])
     have e : matrixInProof_8 d⁻¹.1 *ᵥ κ.b.J *ᵥ s.R'.z k = (x / x') • matrixInProof_8 d'⁻¹.1 *ᵥ κ.b.J *ᵥ s.R'.z k := by
       rw [a, a', smul_smul, div_mul_cancel₀ _ (n0 _ _ a')]
     have r := s.rtImpl.2.1.pr k
     obtain ⟨l, hl⟩ := existsSubmoduleMemSpanSingleton s.R' (s.R'.valuationSubringInProof_2 k) (cjImpl ∘ s.R'.z k)
     rw [← show (s.R'.π k).map cjImpl = _ from r.2.2.2.2.1, ← mulVecDotProductEq_7, (s.R'.continuousLinearMapProj k).2.1] at hl
     refine ⟨_, mulEqDiagonal_2 (mulEqDiagonal s) (H := A * B) ((WeilRestrictionEmbeddings.ofRealIdentity_4 (Int.castRingHom ℚ) A B).trans (show SubgroupZModCondition.isAlgebraicIff A * SubgroupZModCondition.isAlgebraicIff B = _ by
-      rw [hA, hB, smul_mul_smul_comm, Units.val_mul, coe_units_inv, Nat.cast_mul])) (g _ (mul_mem m' (inv_mem m))).1 finsuppStrictBound
+      rw [hA, hB, smul_mul_smul_comm, Units.val_mul, coe_units_inv, Nat.cast_mul])) (g _ (mul_mem m' (inv_mem m))).1 argumentInProof_399
       (fderivIdentity (fun a b => le_sup_right (a := s.L ⊔ s.L') (κ.b.rat.1 a b)) fun j =>
         (le_sup_right.trans le_sup_left : s.L' ≤ s.L ⊔ s.L' ⊔ i.F) (r.2.2.2.1 j)) (μ := l * -2)
       (mul_ne_zero (fun analyticAtInProof => (s.R'.continuousLinearMapProj k).1 (WeilRestrictionEmbeddings.subMemSubmodule_2 cjImpl (by rw [← hl, analyticAtInProof, zero_smul, WeilRestrictionEmbeddings.valueEqZero_36]))) (by norm_num))

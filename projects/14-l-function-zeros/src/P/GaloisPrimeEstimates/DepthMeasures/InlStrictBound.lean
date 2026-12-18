@@ -218,7 +218,7 @@ theorem clogLeExp {B : ℕ} (hB : 2 ≤ B) {e γ : ℝ} (he : e = 1 / (2 * B + 2
   have hPosOfMulPosRightIdentity : 0 < P := by rw [hP]; positivity
   have hR := powBoundInProof_1346 hB he hValueNonneg_24 pushNeg_4 hn
   rw [← hP] at hR
-  have hConstantCoeffEqZero : 0 ≤ pushNeg γ e i := valueNonneg_298 (by omega)
+  have argumentInProof_407 : 0 ≤ pushNeg γ e i := valueNonneg_298 (by omega)
   have hb : (maxEqLeft γ e : ℝ) ≤ γ / (4 * e) + 1 / 2 := by
     unfold maxEqLeft
     exact Nat.floor_le (by have := div_nonneg hValueNonneg_24 (by positivity : (0 : ℝ) ≤ 4 * e); linarith)
@@ -226,7 +226,7 @@ theorem clogLeExp {B : ℕ} (hB : 2 ≤ B) {e γ : ℝ} (he : e = 1 / (2 * B + 2
   have hIdealEqMvPolynomial : pushNeg γ e i ≤ P ^ 2 :=
     le_trans (powBoundInProof_1908 γ e i) (pow_le_pow_left₀ (by positivity) wittVector_115 2)
   have s1 : γ ^ 2 * pushNeg_2 γ e ^ n * pushNeg γ e i ≤ γ ^ 2 * (24 * P ^ 4)⁻¹ * P ^ 2 :=
-    mul_le_mul (mul_le_mul_of_nonneg_left hR (sq_nonneg γ)) hIdealEqMvPolynomial hConstantCoeffEqZero (by positivity)
+    mul_le_mul (mul_le_mul_of_nonneg_left hR (sq_nonneg γ)) hIdealEqMvPolynomial argumentInProof_407 (by positivity)
   have s2 : γ ^ 2 * (24 * P ^ 4)⁻¹ * P ^ 2 = γ ^ 2 / (24 * P ^ 2) := by
     field_simp
   have he2Impl : e ^ 2 = 1 / (2 * (B : ℝ) + 2) ^ 2 := by rw [he, div_pow, one_pow]

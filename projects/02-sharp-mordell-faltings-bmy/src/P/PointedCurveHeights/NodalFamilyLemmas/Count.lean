@@ -80,7 +80,7 @@ theorem injectiveEqAlgebraMap (hE : CoversAndRothBounds.NumberFieldLogHeightCond
       ∀ i, logHeight₁ (l ^ 2 * χ i x) ≤ finrank F E' * H := by
   obtain ⟨g, x, y, a, b, hx, hy, e⟩ := isHomogeneousIffClosure hA
   obtain ⟨E₁, _, _, _, χ, μ, ν, c1, c2, d1, d2, d3, mulLePow⟩ := D
-  obtain ⟨w, finsuppStrictBound, hw⟩ : ∃ w ≠ 0, ∀ i, logHeight₁ (mvPolynomialEqAeval x χ a b i / w) ≤ finrank F E₁ * H := by
+  obtain ⟨w, argumentInProof_399, hw⟩ : ∃ w ≠ 0, ∀ i, logHeight₁ (mvPolynomialEqAeval x χ a b i / w) ≤ finrank F E₁ * H := by
     have z : ∀ i w, mvPolynomialEqAeval x χ a b i = 0 → logHeight₁ (mvPolynomialEqAeval x χ a b i / w) ≤ finrank F E₁ * H := fun i w z => by
       rw [z, zero_div, logHeight₁_zero]; positivity
     by_cases n : ∃ i, mvPolynomialEqAeval x χ a b i ≠ 0
@@ -107,7 +107,7 @@ theorem injectiveEqAlgebraMap (hE : CoversAndRothBounds.NumberFieldLogHeightCond
       linarith [mul_le_mul_of_nonneg_left (hw i) (Nat.cast_nonneg (finrank E₁ E')), mul_nonneg n.cast_nonneg (zero_le_logHeight₁ t)]
   refine ⟨E', _, ‹_›, _, _, ‹_›, fun i => (IsScalarTower.toAlgHom F E₁ E').comp (χ i), x, y, a, b, l,
     fun i j u => c1 (AlgHom.ext fun f => (algebraMap E₁ E').injective (DFunLike.congr_fun u f)), fun i f u => by simp [c2 i f u],
-    hx, hy, e, ne_zero_pow (n := 12) (by norm_num) (by simp [hl, finsuppStrictBound]), k none _ 2 ?_, k (some none) _ 1 ?_,
+    hx, hy, e, ne_zero_pow (n := 12) (by norm_num) (by simp [hl, argumentInProof_399]), k none _ 2 ?_, k (some none) _ 1 ?_,
     fun i => k (some (some i)) _ 5 ?_⟩ <;> simp [mvPolynomialEqAeval, map_ofNat, ← IsScalarTower.algebraMap_apply] <;> ring
 
 end FilterCondition_3

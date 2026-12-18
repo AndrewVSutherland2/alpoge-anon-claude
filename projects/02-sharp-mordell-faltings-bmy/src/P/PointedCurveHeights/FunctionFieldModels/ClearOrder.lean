@@ -70,7 +70,7 @@ theorem NumberFieldFinrankCondition.clearOrder (D : NumberFieldFinrankCondition 
   · have hlt : P.valuation (D.ρ D.fderivIdentity) < 1 := by
       rw [D.matrixZModMembership, map_inv₀]
       exact inv_lt_one_of_one_lt₀ (not_le.1 (mt (P.valuation_le_one_iff _).1 hφ))
-    have hConstantCoeffEqZero : D.φ.1 ≠ 0 := fun h => by simpa [h] using D.valuationEqOne_55
+    have argumentInProof_407 : D.φ.1 ≠ 0 := fun h => by simpa [h] using D.valuationEqOne_55
     refine clear D.fderivIdentity (1 - D.const ⟨_, hj.2.2⟩ * D.fderivIdentity) (Or.inr rfl)
       (sub_mem (one_mem _) (mul_mem ((D.algebraMapMembership_12 _).2 ⟨_, hj.2.2⟩) (D.algebraMapMembership_12 _).1)) (fun h => ?_)
       ((P.valuation_le_one_iff _).1 hlt.le) (by
@@ -79,6 +79,6 @@ theorem NumberFieldFinrankCondition.clearOrder (D : NumberFieldFinrankCondition 
         exact (mul_le_of_le_one_left' (hconst _)).trans_lt hlt)
     change (j (1 - algebraMap F K ((j D.φ.1).coeff 0) * D.fderivIdentity)).coeff 0 = 0
     rw [map_sub, map_mul, HahnSeries.coeff_sub, coeffIdentity_46 (algebraMapEqZero_4 j _).ge h, (algebraMapEqA_6 j _).2,
-      ← coeffIdentity_46 hj.2.1 h, ← map_mul, show D.φ.1 * D.fderivIdentity = 1 from mul_inv_cancel₀ hConstantCoeffEqZero, sub_self]
+      ← coeffIdentity_46 hj.2.1 h, ← map_mul, show D.φ.1 * D.fderivIdentity = 1 from mul_inv_cancel₀ argumentInProof_407, sub_self]
 
 end Arithmetic.MilnorWood.Field

@@ -53,14 +53,14 @@ theorem measureEqProd_2 (μ : σ → Measure ℤ) [∀ α, IsProbabilityMeasure 
     (measurable_pi_apply γ).aemeasurable] at h
   rw [h, (measurePreserving_eval μ α).map_eq, (measurePreserving_eval μ γ).map_eq]
 
-theorem addGtLog_4 {Z : σ → submoduleProjectiveVarieties} {z : σ → ℕ → ℝ} (h : R.LocMeasureCondition_2 Z z) {α γ : σ} (hNeInProof : α ≠ γ) {a c : ℕ → ℕ}
+theorem addGtLog_4 {Z : σ → IntVariableSeq} {z : σ → ℕ → ℝ} (h : R.LocMeasureCondition_2 Z z) {α γ : σ} (hNeInProof : α ≠ γ) {a c : ℕ → ℕ}
     (hac : ∀ᶠ i in (R.U : Filter ℕ), Nat.Coprime (a i) (c i))
     (hc : ∀ᶠ i in (R.U : Filter ℕ), 1 ≤ c i ∧ R.J i * c i ≤ Real.exp (z γ i) ∧
       R.J i * (a i * Real.exp (z γ i)) ≤ c i * Real.exp (z α i))
     (hs : R.FilterLogCondition fun i => z α i + Real.log (c i)) :
-    R.MeasureUniformOnCondition (coeffEqSupport c • Z α + coeffEqSupport a • Z γ) fun i => z α i + Real.log (c i) := by
+    R.MeasureUniformOnCondition (castNatSeq c • Z α + castNatSeq a • Z γ) fun i => z α i + Real.log (c i) := by
   have hm := h.measureGt_2 fun i v => (c i : ℤ) * v α + a i * v γ
-  have hL : ∀ i, (coeffEqSupport c • Z α + coeffEqSupport a • Z γ) i = fun ω => (c i : ℤ) * Z α i ω + a i * Z γ i ω := fun i => by
+  have hL : ∀ i, (castNatSeq c • Z α + castNatSeq a • Z γ) i = fun ω => (c i : ℤ) * Z α i ω + a i * Z γ i ω := fun i => by
     funext ω
     simp only [Pi.add_apply, mulIdentity_127]
   refine monoValueNonneg_4 (fun i => ?_) hs ?_
@@ -78,30 +78,30 @@ theorem addGtLog_4 {Z : σ → submoduleProjectiveVarieties} {z : σ → ℕ →
   exact measureLeExp_7 _ _ hc.1 hac
 
 theorem measureGt_3 {z : ℕ → ℝ} {t : ℝ} (hz : Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 t)) {Q : ℕ → ℕ}
-    (h1 : ∀ i, 1 ≤ Q i) (hE : R.FilterExpCondition_2 (coeffEqSupport Q)) (hQ : Q = 1 ∨ R.logHeightLeFinrank_2 (fun i => Real.log (Q i)) < t) :
-    R.FilterRealCondition fun i => fderivEqAdd ((measureInProof_4 (z i)).map fun x => x % (Q i : ℤ)) (measureInProof_6 (Q i)) := by
+    (h1 : ∀ i, 1 ≤ Q i) (hE : R.FilterExpCondition_2 (castNatSeq Q)) (hQ : Q = 1 ∨ R.scaledUltralimit (fun i => Real.log (Q i)) < t) :
+    R.FilterRealCondition fun i => tvDist ((measureInProof_4 (z i)).map fun x => x % (Q i : ℤ)) (measureInProof_6 (Q i)) := by
   rcases hQ with rfl | hQ
   · simp only [Pi.one_apply, Nat.cast_one, measureIdentity_14, valueEqZero_39]
     exact zeroGt
-  have differentiableOnEqExp := (tendstoGtLog_8 (R := R)).add hE.filterGtLog.1
-  rw [zero_add] at differentiableOnEqExp
+  have argumentInProof_397 := (tendstoGtLog_8 (R := R)).add hE.filterGtLog.1
+  rw [zero_add] at argumentInProof_397
   refine fIdentity_5 (expGt_6 (z := z) (u := Q) ?_) (fun _ => valueNonneg_27 _ _)
     (Eventually.of_forall fun i => measureLeExp _ (h1 i))
-  filter_upwards [differentiableOnEqExp.eventually_lt hz hQ, valuePos_18] with i hi hJImpl
+  filter_upwards [argumentInProof_397.eventually_lt hz hQ, valuePos_18] with i hi hJImpl
   have hAevalGtElim : (0 : ℝ) < Q i := Nat.cast_pos.2 (h1 i)
   rw [← add_div, div_lt_div_iff_of_pos_right hJImpl] at hi
   calc R.J i * Q i = Real.exp (Real.log (R.J i) + Real.log (Q i)) := by
         rw [Real.exp_add, Real.exp_log hJImpl, Real.exp_log hAevalGtElim]
     _ ≤ Real.exp (z i) := Real.exp_le_exp.2 hi.le
 
-theorem subfieldGtElim_2 {X Y : κ → submoduleProjectiveVarieties} {W : τ → submoduleProjectiveVarieties} {x y : ℕ → ℝ} {w : τ → ℕ → ℝ} {u : ℕ → ℕ}
+theorem subfieldGtElim_2 {X Y : κ → IntVariableSeq} {W : τ → IntVariableSeq} {x y : ℕ → ℝ} {w : τ → ℕ → ℝ} {u : ℕ → ℕ}
     (h : R.LocMeasureCondition_2 (Sum.elim X (Sum.elim Y W)) (Sum.elim (fun _ => x) (Sum.elim (fun _ => y) w)))
     (hu : ∀ᶠ i in (R.U : Filter ℕ), 1 ≤ u i ∧ R.J i * u i ≤ Real.exp (y i) ∧
       R.J i * ((1 : ℕ) * Real.exp (y i)) ≤ u i * Real.exp (x i)) {t t' : ℝ}
     (ht : Tendsto (fun i => (x i + Real.log (u i)) / R.J i) (R.U : Filter ℕ) (𝓝 t))
     (ht' : Tendsto (fun i => (y i - Real.log (u i)) / R.J i) (R.U : Filter ℕ) (𝓝 t')) :
-    R.subfieldInProof_2 (Sum.elim (fun k => coeffEqSupport u • X k + Y k) (Sum.elim X W))
-      (Sum.elim (fun _ => t) (Sum.elim (fun _ => t') fun β => R.logHeightLeFinrank_2 (w β))) := by
+    R.subfieldInProof_2 (Sum.elim (fun k => castNatSeq u • X k + Y k) (Sum.elim X W))
+      (Sum.elim (fun _ => t) (Sum.elim (fun _ => t') fun β => R.scaledUltralimit (w β))) := by
   intro Q h1 hE hQ
   have hk := fun k : κ => (expGt_4 (a := fun _ => 1) (h.2.1 (.inl k)) hu).add
     ((measureGt_3 ht (h1 (.inl k)) (hE _) (hQ _)).add (measureGt_3 ht' (h1 (.inr (.inl k))) (hE _) (hQ _)))
@@ -115,7 +115,7 @@ theorem subfieldGtElim_2 {X Y : κ → submoduleProjectiveVarieties} {W : τ →
   let ψ : τ → ℤ → ℤ := fun β v => v % (Q (.inr (.inr β)) i : ℤ)
   let F : (κ ⊕ κ ⊕ τ → ℤ) → κ ⊕ κ ⊕ τ → ℤ := fun v =>
     linearIndependentIdentity (fun k => φ k (v (.inl k), v (.inr (.inl k))), fun β => ψ β (v (.inr (.inr β))))
-  have hF : (fun ω α => (Sum.elim (fun k => coeffEqSupport u • X k + Y k) (Sum.elim X W)) α i ω % (Q α i : ℤ)) =
+  have hF : (fun ω α => (Sum.elim (fun k => castNatSeq u • X k + Y k) (Sum.elim X W)) α i ω % (Q α i : ℤ)) =
       fun ω => F fun α => Sum.elim X (Sum.elim Y W) α i ω := by
     funext ω α
     rcases α with k | k | β <;> simp [F, φ, ψ, linearIndependentIdentity]

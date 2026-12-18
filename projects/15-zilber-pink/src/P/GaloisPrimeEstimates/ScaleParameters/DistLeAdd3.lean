@@ -58,7 +58,7 @@ theorem PairMemDomUpperData.distLeAdd_14 (P : Nat.Primes) {x f y z : w.A.M.F} {a
     _ = 2 * (a + b) + c := by ring
 
 theorem PairMemDomUpperData.distLeAdd_2 (sc : UltrafilterTendstoAtTopRepData) {x x' f : w.A.M.F} {subalgebraEnd_3 FInProof specCommRingCat_9 : ℝ}
-    (hx : w.IsHomogeneousSubalgebraCondition x sc.G sc.G sc.e) (hx' : w.IsHomogeneousSubalgebraCondition x' sc.G sc.G sc.e) (rEqZero : f.firstMoment = 0)
+    (hx : w.IsHomogeneousSubalgebraCondition x sc.G sc.G sc.e) (hx' : w.IsHomogeneousSubalgebraCondition x' sc.G sc.G sc.e) (argumentInProof_438 : f.firstMoment = 0)
     (hf : w.IsHomogeneousSubalgebraCondition f subalgebraEnd_3 FInProof sc.e) (hOneLeSubalgebraEnd : 1 ≤ subalgebraEnd_3) (hSubalgebraEndMembership : subalgebraEnd_3 ≤ 10 * (sc.G / sc.e)) (hValueNonneg_83 : 0 ≤ FInProof)
     (hBf : FInProof ≤ 3000 * sc.G)
     (h : sc.ω.EvalGtNcardCondition (1 / 2) fun P =>
@@ -135,8 +135,8 @@ theorem PairMemDomUpperData.distLeAdd_2 (sc : UltrafilterTendstoAtTopRepData) {x
   obtain ⟨yx, hYx, hyx⟩ := id hx
   obtain ⟨yx', hYxHyx, hyx'⟩ := id hx'
   have hG1Impl : (1 : ℝ) ≤ sc.G := by linarith
-  obtain ⟨u, hu, hud, -⟩ := isRatLeSuppLog w hYx rEqZero hf hδ hδ1 hG1Impl hOneLeSubalgebraEnd rfl rfl
-  obtain ⟨u', hu', hHuQuantitative, -⟩ := isRatLeSuppLog w hYxHyx rEqZero hf hδ hδ1 hG1Impl hOneLeSubalgebraEnd rfl rfl
+  obtain ⟨u, hu, hud, -⟩ := isRatLeSuppLog w hYx argumentInProof_438 hf hδ hδ1 hG1Impl hOneLeSubalgebraEnd rfl rfl
+  obtain ⟨u', hu', hHuQuantitative, -⟩ := isRatLeSuppLog w hYxHyx argumentInProof_438 hf hδ hδ1 hG1Impl hOneLeSubalgebraEnd rfl rfl
   have hA : w.IsHomogeneousSubalgebraCondition (x ⊞₂ f) (2 * (sc.G + subalgebraEnd_3 + 4))
       (sc.G + FInProof + 2000 * (sc.G + subalgebraEnd_3 + 4) * Real.log (2 * (sc.G + subalgebraEnd_3 + 4) / δ)) (2 * sc.e + 8 * δ) := by
     refine ⟨u, hu, ?_⟩
@@ -156,11 +156,11 @@ theorem PairMemDomUpperData.distLeAdd_2 (sc : UltrafilterTendstoAtTopRepData) {x
     rw [div_le_iff₀ hδ, mvPolynomialEval_50]; linarith only [httImpl, hS₂]
   have hLogNonneg : 0 ≤ Real.log (2 * (sc.G + subalgebraEnd_3 + 4) / δ) :=
     Real.log_nonneg (by rw [le_div_iff₀ hδ, mvPolynomialEval_50]; linarith)
-  have differentiableOnEqExp : Real.log (2 * (sc.G + subalgebraEnd_3 + 4) / δ) ≤ 2400 * t ^ 2 :=
+  have argumentInProof_397 : Real.log (2 * (sc.G + subalgebraEnd_3 + 4) / δ) ≤ 2400 * t ^ 2 :=
     le_trans (Real.log_le_sub_one_of_pos (div_pos (by linarith) hδ)) (by linarith)
   have boundedDegree_138 : sc.G + FInProof + 2000 * (sc.G + subalgebraEnd_3 + 4) * Real.log (2 * (sc.G + subalgebraEnd_3 + 4) / δ) ≤ 10 ^ 8 * t ^ 3 := by
     have h1 : 2000 * (sc.G + subalgebraEnd_3 + 4) * Real.log (2 * (sc.G + subalgebraEnd_3 + 4) / δ) ≤ 2000 * (12 * t) * (2400 * t ^ 2) :=
-      mul_le_mul (mul_le_mul_of_nonneg_left hS₂ (by norm_num)) differentiableOnEqExp hLogNonneg (by linarith)
+      mul_le_mul (mul_le_mul_of_nonneg_left hS₂ (by norm_num)) argumentInProof_397 hLogNonneg (by linarith)
     linarith only [h1, evalRingHomInProof_6, addBound_7, hBf, ht0Impl]
   have hMvPolynomialIdentity_13 : 2 * (sc.G + subalgebraEnd_3 + 4) + 2 * δ ≤ 25 * t := by rw [mvPolynomialEval_50]; linarith
   obtain ⟨K₃, hYx_2⟩ : ∃ K, K = δ ^ 2 / (8 * (25 * t)) := ⟨_, rfl⟩

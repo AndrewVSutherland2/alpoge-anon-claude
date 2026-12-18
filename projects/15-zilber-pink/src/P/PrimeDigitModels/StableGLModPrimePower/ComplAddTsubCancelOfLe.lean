@@ -52,7 +52,7 @@ theorem zModIdentity_106 (hE : IsUniformLocal E) : zMod_59 D (fun _ => 1) E = en
   rw [zMod_59, spanRangeIdentity_2 (D := D) (hE.comp (uniqueApplySymmApply _))]
   unfold entropyFiltration; congr 2; ext a b; exact (zMod_71 p n).symm.injective.eq_iff
 
-theorem zModMembership_5 (hE : IsUniformLocal E) : ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧
+theorem zModMembership_5 (hE : IsUniformLocal E) : ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧
     ∀ γ : ℕ → ℝ → ℝ≥0, (∀ i, IsBoundedWeight p (γ i)) → zMod_59 D γ E ∈ 𝒦 := by
   obtain ⟨𝒦, spanInProof_19, mem, -, -⟩ := D.flat (E := fun (α : Fin n) ω => E ω α) hE
   exact ⟨𝒦, spanInProof_19, fun γ hγ => (smulBox spanInProof_19).spanInProof fun i hi =>

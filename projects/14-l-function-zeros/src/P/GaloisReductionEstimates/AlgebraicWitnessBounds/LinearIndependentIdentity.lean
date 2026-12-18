@@ -78,7 +78,7 @@ theorem linearIndependentIdentity (hH : NeZeroMeasurableConditionCondition L) :
     simp only [GaussianGeometry.arithmeticActionLeftMulMatrix]; exact GaussianGeometry.existsFilter _ k
   have hResIdentity_15 := MaxCandidateOrderCondition.topInProof_15 (w.A.res p.1.P) BallEvalCondition
   have hResIdentity_13 := MaxCandidateOrderCondition.topInProof_15 (w.A.res p.1.P) TrdegSubmoduleCondition
-  have hFV : L2Filtration.PairingsCancelOnSteps (BallEvalCondition.top (w.A.res p.1.P)) (BallEvalCondition.existsCharZeroIsAlgClosed (w.A.res p.1.P)) 0 := by
+  have hFV : L2Filtration.PairingsCancelOnSteps (BallEvalCondition.top (w.A.res p.1.P)) (BallEvalCondition.smulNegCoordinateFiltration (w.A.res p.1.P)) 0 := by
     rw [hResIdentity_15.sEqStep]; simp
   have submoduleInProof_687 : L2Filtration.IsOpposite (0 : (w.A.res p.1.P).M.F) 0 := by unfold L2Filtration.IsOpposite; simp
   have hAbsLeIdentity_3 : conePairing (w.resInProof p (Λ.mvPolynomialEqAeval X)) u ≤ conePairing u (k • w.resInProof p (Λ.mvPolynomialEqAeval X)) + finiteIndexInProof_14 := by rw [uInProof_2]; exact hyuImpl

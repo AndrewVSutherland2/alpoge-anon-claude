@@ -92,7 +92,7 @@ private theorem valuationEqOne {F : Type} [Field F] (z : PointImpl K F) : z.val 
 
 variable {ι : Type} {ρ : ι → MvPolynomial (Fin (r + 1)) k} {ω : LogForms ρ} {o : Fin (r + 1)}
 
-theorem algebraMapEqMatrixDependent {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) {Φ : ω.DerivDerivationVolumeMinorData o ξ}
+theorem algebraMapEqMatrixDependent {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) {Φ : ω.DerivDerivationVolumeMinorData o ξ}
     (hT : Φ.n = T.card) (hind : AlgebraicIndependent ℚ (depInProof_14 c U ξ T)) (y : Y → Fin Φ.n → K)
     (hy0 : ∀ f m, y f m ≠ 0) {m : ℕ}
     (hm : Fintype.card (CardCarrier γ r Y Φ.n) + 2 ≤ m)
@@ -234,7 +234,7 @@ theorem algebraMapEqMatrixDependent {G : ℕ → ℕ} (hL : SizeCalculus.ModelCo
     | inr t => exact .inr ⟨σ₀ t, h⟩
   ·
     intro f
-    have differentiableOnEqExp : algebraMap (gen (finrankEqLogHeight c ξ y)) K ((pairOfGenerators (finrankEqLogHeight c ξ y) aevalEqPolynomial).matrixDet (u f)) =
+    have argumentInProof_397 : algebraMap (gen (finrankEqLogHeight c ξ y)) K ((pairOfGenerators (finrankEqLogHeight c ξ y) aevalEqPolynomial).matrixDet (u f)) =
         (Matrix.of fun a b : U ⊕ T => Dt (e.symm b)
           (Sum.elim (fun j : U => algebraMap k K (c j)) (fun t : T => y f (σ₀ t)) a) /
           Sum.elim (fun j : U => algebraMap k K (c j)) (fun t : T => y f (σ₀ t)) a).det := by
@@ -301,7 +301,7 @@ theorem algebraMapEqMatrixDependent {G : ℕ → ℕ} (hL : SizeCalculus.ModelCo
               (Matrix.of fun t t' : T => Dt (e.symm (.inr t')) (y f (σ₀ t)) / y f (σ₀ t)).det) := by
             rw [hprodImpl]; ring
         _ = _ := by ring
-    rw [← hSumEqZero, ← differentiableOnEqExp] at key
+    rw [← hSumEqZero, ← argumentInProof_397] at key
     exact key
 
 end Corollaries.LogCotangent.GCondition_4.FramesImpl

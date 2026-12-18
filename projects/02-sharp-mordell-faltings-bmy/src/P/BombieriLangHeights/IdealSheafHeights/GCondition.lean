@@ -78,7 +78,7 @@ theorem gCondition : GCondition_8 := by
   have hTowerTopOfSubalgebraLe_2 : H ∈ K₁ := hToSubalgebraEqBy computableInProof_142
   have hSizeLePow : ¬ IsIntegral R₁ (⟨ρ, hTowerTopOfSubalgebraLe_3⟩ : K₁) := fun h =>
     hρ (by simpa using IsIntegral.map_of_comp_eq (φ : R₁ →+* R) (K₁.val : K₁ →+* M) hcomp h)
-  obtain ⟨s, T, v, hT, aevalPderiv_4, shiftInProof_7, differentiableOnEqExp, z, hz, hzPImpl⟩ := valuationEqIdeal pole place R₁ d ⟨H, hTowerTopOfSubalgebraLe_2⟩ ⟨ρ, hTowerTopOfSubalgebraLe_3⟩ hIntermediateFieldEqBy_6
+  obtain ⟨s, T, v, hT, aevalPderiv_4, shiftInProof_7, argumentInProof_397, z, hz, hzPImpl⟩ := valuationEqIdeal pole place R₁ d ⟨H, hTowerTopOfSubalgebraLe_2⟩ ⟨ρ, hTowerTopOfSubalgebraLe_3⟩ hIntermediateFieldEqBy_6
     hIsAlgebraicIdentity_14 hByIdentity_217 (fun j r hr => hint _ (by simpa [d] using hRMembership j _ hr)) computableInProof_142 (fun e => hH0 (congrArg Subtype.val e))
     (fun j => hint _ (by simpa [d] using realInProof_52 j)) (hint _ (by simpa using isIntegralInProof_189)) hSizeLePow
   have : Algebra.IsAlgebraic K M := hKM
@@ -101,6 +101,6 @@ theorem gCondition : GCondition_8 := by
       ((O.valuation_le_one_iff _).mpr ((hmem _).mpr hP1.le)) ((O.valuation_le_one_iff _).mpr ?_)
     rw [← IntermediateField.coe_inv, hmem, map_inv₀, hP1, inv_one]
   refine ⟨O, comap K M (s + 1) O hKM hdivImpl, fun r hr => (hmem ⟨r, hToSubalgebraEqBy hr⟩).mpr (aevalPderiv_4 _ hr), hAbsurdIdentity, fun j x => ?_⟩
-  exact (hmem (d j ⟨_, hAlgebraMapEqBy_36 x⟩ / ⟨_, hAlgebraMapEqBy_36 x⟩)).mpr (differentiableOnEqExp j _)
+  exact (hmem (d j ⟨_, hAlgebraMapEqBy_36 x⟩ / ⟨_, hAlgebraMapEqBy_36 x⟩)).mpr (argumentInProof_397 j _)
 
 end Arithmetic.CompleteVarieties.IdealSheafHeights

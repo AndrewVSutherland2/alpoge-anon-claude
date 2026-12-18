@@ -12,12 +12,12 @@ open Arithmetic.WittVectorMethod.Core (ModelInProof rowInProof)
 
 namespace LiftCondition_93
 
-theorem mulLeR_2 {G : ℕ → ℕ} (hG : EffectiveForm.ValuationCondition G) {g n t N : ℕ} (hN : N ≤ G g) :
+theorem mulLeR_2 {G : ℕ → ℕ} (hG : EffectiveForm.IsGrowthFunction G) {g n t N : ℕ} (hN : N ≤ G g) :
     n * N * t ≤ G^[3] (g + n + t) := by
-  have hn : n ≤ G^[1] (g + n + t) := (hG.bLePow 1 _).trans' (by omega)
+  have hn : n ≤ G^[1] (g + n + t) := (hG.le_iterate 1 _).trans' (by omega)
   have hN' : N ≤ G^[1] (g + n + t) := hN.trans (hG.1 (by omega))
-  have ht : t ≤ G^[2] (g + n + t) := (hG.bLePow 2 _).trans' (by omega)
-  exact hG.mulLeMax (hG.mulLeMax hn hN') ht
+  have ht : t ≤ G^[2] (g + n + t) := (hG.le_iterate 2 _).trans' (by omega)
+  exact hG.mul_le_iterate_succ (hG.mul_le_iterate_succ hn hN') ht
 
 end LiftCondition_93
 

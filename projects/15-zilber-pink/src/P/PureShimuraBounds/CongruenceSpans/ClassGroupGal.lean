@@ -320,7 +320,7 @@ theorem wEqRepr [IsGalois ℚ K] {D : Dt} {c : MatrixMvPolynomialCondition D.n �
     exact (submoduleIff (W := ((integralBound 𝔱).restrictScalars ℝ).comap (ofRealAmToLinearMap _))).2 (fun a r => Submodule.subset_span ⟨a, r, rfl⟩) r) h1
   choose k hk using fun i => show ∃ k : ℤ, ad D.L ℂ h *ᵥ e i = (k : ℂ) • e i from ((he i).1 h h1).elim fun l r =>
     (h2 _ l (e.ne_zero i) r).elim fun k x => ⟨k, x ▸ r⟩
-  have hAlgebraMapNeZero_2 : (π : K) ≠ 0 := RingOfIntegers.coe_ne_zero_iff.2 (left_ne_zero_of_mul (oneMemPow.symm.trans_ne (Nat.cast_ne_zero.2 q.ne_zero)))
+  have argumentInProof_406 : (π : K) ≠ 0 := RingOfIntegers.coe_ne_zero_iff.2 (left_ne_zero_of_mul (oneMemPow.symm.trans_ne (Nat.cast_ne_zero.2 q.ne_zero)))
   have cg : ∀ i : ℤ, ∃ s ∈ submoduleInProof_28 K p, (π : K) ^ i = 1 + m * y * s := by
     let T : Submonoid K := ⟨⟨{x | ∃ s ∈ submoduleInProof_28 K p, x = 1 + m * y * s}, fun ⟨s, a, b⟩ ⟨s', a', b'⟩ => ⟨s + s' + m * y * (s * s'),
       add_mem (add_mem a a') (mul_mem (mul_mem (natCast_mem _ m) (intCast_mem _ y)) (mul_mem a a')), by rw [b, b']; ring⟩⟩,
@@ -334,9 +334,9 @@ theorem wEqRepr [IsGalois ℚ K] {D : Dt} {c : MatrixMvPolynomialCondition D.n �
     · exact (zpow_natCast (π : K) i).symm ▸ T.pow_mem ⟨_, a, b⟩ i
     · rw [zpow_negSucc, ← inv_pow]
       refine T.pow_mem ⟨_, neg_mem (mul_mem a (show (π : K)⁻¹ ∈ submoduleInProof_28 K p from ⟨1, ?_⟩)), ?_⟩ _
-      · rw [pow_one, ← map_natCast j0Impl, oneMemPow, map_mul, mul_right_comm, mul_inv_cancel₀ hAlgebraMapNeZero_2, one_mul]
+      · rw [pow_one, ← map_natCast j0Impl, oneMemPow, map_mul, mul_right_comm, mul_inv_cancel₀ argumentInProof_406, one_mul]
         exact γ.isIntegral_coe
-      · linear_combination (-(π : K)⁻¹) * b + mul_inv_cancel₀ hAlgebraMapNeZero_2
+      · linear_combination (-(π : K)⁻¹) * b + mul_inv_cancel₀ argumentInProof_406
   have sg : ∀ ε : ℤ, Ψ (fun i => (π : K) ^ (ε * k i)) ∈ subringMvPolynomial D.L K 𝔱 p m := fun ε => by
     have a : ∀ (x : MatrixMvPolynomialCondition D.n ℂ) (κ : ℤ), ad D.L ℂ h *ᵥ x = (κ : ℂ) • x → (Ψ fun i => (π : K) ^ (ε * k i)).map j *ᵥ x = j π ^ (ε * κ) • x :=
       fun x κ r => (mulEqDiagonal_2 e (p2 _)).2 fun i o => by rw [map_zpow₀, Int.cast_injective ((mulEqDiagonal_2 e hk).1 r i o)]
@@ -344,7 +344,7 @@ theorem wEqRepr [IsGalois ℚ K] {D : Dt} {c : MatrixMvPolynomialCondition D.n �
     refine ⟨AdelicGaloisAction.ExistsEvalEqIffExistsEqMulSelfTheory.mapMatrixInProof j (dFunLikeCongrFun_2 e fun i i' => ?_), fun x r => j.injective.comp_left ((valuationStrictBound j _ _).symm.trans ?_),
       E * diagonal (fun i => y * s i) * E⁻¹, ?_, fun a b => (mul_apply (M := E * _) (N := E⁻¹)).symm ▸ sum_mem fun i _ => ?_⟩
     · rw [a _ (k i + k i') (by rw [arithmeticEqMvPolynomial, hk, hk, matrixMapSmulEq, smul_mulVec, mulVec_smul, Int.cast_add, add_smul]), a _ _ (hk i), a _ _ (hk i'),
-        matrixMapSmulEq, smul_mulVec, mulVec_smul, smul_smul, mul_add, zpow_add₀ ((map_ne_zero j).2 hAlgebraMapNeZero_2)]
+        matrixMapSmulEq, smul_mulVec, mulVec_smul, smul_smul, mul_add, zpow_add₀ ((map_ne_zero j).2 argumentInProof_406)]
     · change _ = j ∘ Rat.castHom K ∘ x
       rw [show j ∘ Rat.castHom K ∘ x = PureShimura.comapIdentity (isAdicCompleteIdeal x) from _root_.funext fun i =>
         (map_ratCast j (x i)).trans (Complex.ofReal_ratCast _).symm, a _ 0 (by
@@ -363,7 +363,7 @@ theorem wEqRepr [IsGalois ℚ K] {D : Dt} {c : MatrixMvPolynomialCondition D.n �
     simp only [Matrix.map_mul, a2, b2Impl, Matrix.map_one _ (map_zero _) (map_one _), ← map_mul, ← Finset.prod_mul_distrib]
     refine prod_mem (S := MonoidHom.mker Ψ) fun g _ => (map_mul Ψ _ _).trans ?_
     rw [← a1, ← b1Impl, ← Matrix.map_mul, ← map_mul, show (_ * _ : Fin D.n → K) = 1 from funext fun i => by
-      simp [mul_inv_cancel₀ (zpow_ne_zero _ hAlgebraMapNeZero_2)], map_one, Matrix.map_one _ (map_zero g) (map_one g)])
+      simp [mul_inv_cancel₀ (zpow_ne_zero _ argumentInProof_406)], map_one, Matrix.map_one _ (map_zero g) (map_one g)])
   have singleInProof_2 := mul_eq_one_comm.1 lieLeNorm
   have hm : ∀ g g' : FlipCondition D.n ℚ, MvPolynomialIsHomogeneousCondition D.L g → (∀ a ∈ 𝔱, g *ᵥ a = a) → g * g' = 1 → D.Hom D g := fun g g' a b i => ⟨a, fun _ =>
     GaloisActionOnPoints.TraceZeroMulVecInjectiveTheory.mvPolynomialIffMatrix (basisFunMatrix (Rat.castHom ℝ) a) ((mulIdentity_4 g g').symm.trans ((congrArg matrixInProof_4 i).trans matrixEqOne)) factorialBound.1.1 (Set.mem_of_eq_of_mem

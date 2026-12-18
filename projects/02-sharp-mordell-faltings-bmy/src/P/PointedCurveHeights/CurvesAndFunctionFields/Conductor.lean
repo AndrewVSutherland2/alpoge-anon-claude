@@ -131,14 +131,14 @@ theorem rangeEqIdeal (aevalSubalgebraCoe_3 : TranscendentalElimConditionConditio
   have : IsDiscreteValuationRing W := (((hPl k K valuationAlgebraMap_6).2.2.2 W hW).1 hWNeTop).1
   obtain ⟨ϖ, hComapIdentity_5, hValueNeZero_16, hOneStrictBound_5, hϖ⟩ : ∃ ϖ ∈ B, ϖ ≠ 0 ∧ W.valuation ϖ < 1 ∧
       ∀ f : K, W.valuation f < 1 → ∃ w : K, W.valuation w ≤ 1 ∧ f = w * ϖ := by
-    obtain ⟨hAlgebraMapNeZero_2, hValueNeZero⟩ := IsDiscreteValuationRing.exists_irreducible W
-    have hmax := (IsDiscreteValuationRing.irreducible_iff_uniformizer hAlgebraMapNeZero_2).1 hValueNeZero
-    obtain ⟨s, hs, hsvImpl, pullInProof_24⟩ := (hToSubringHaffine_2 W hIicFilter).1 (hAlgebraMapNeZero_2 : K) hAlgebraMapNeZero_2.2
+    obtain ⟨argumentInProof_406, argumentInProof_428⟩ := IsDiscreteValuationRing.exists_irreducible W
+    have hmax := (IsDiscreteValuationRing.irreducible_iff_uniformizer argumentInProof_406).1 argumentInProof_428
+    obtain ⟨s, hs, hsvImpl, pullInProof_24⟩ := (hToSubringHaffine_2 W hIicFilter).1 (argumentInProof_406 : K) argumentInProof_406.2
     have hs0 : s ≠ 0 := fNeZero_3 hsvImpl
-    have hNeZeroDistinct_12 : (hAlgebraMapNeZero_2 : K) ≠ 0 := fun h => hValueNeZero.ne_zero (Subtype.ext h)
-    refine ⟨s * hAlgebraMapNeZero_2, pullInProof_24, mul_ne_zero hs0 hNeZeroDistinct_12, ?_, fun f hf => ?_⟩
+    have hNeZeroDistinct_12 : (argumentInProof_406 : K) ≠ 0 := fun h => argumentInProof_428.ne_zero (Subtype.ext h)
+    refine ⟨s * argumentInProof_406, pullInProof_24, mul_ne_zero hs0 hNeZeroDistinct_12, ?_, fun f hf => ?_⟩
     · rw [map_mul, hsvImpl, one_mul]
-      exact (W.valuation_lt_one_iff hAlgebraMapNeZero_2).1 (by rw [hmax]; exact Ideal.mem_span_singleton_self _)
+      exact (W.valuation_lt_one_iff argumentInProof_406).1 (by rw [hmax]; exact Ideal.mem_span_singleton_self _)
     · have hfW : f ∈ W := (W.valuation_le_one_iff f).1 hf.le
       have hm : (⟨f, hfW⟩ : W) ∈ IsLocalRing.maximalIdeal W := (W.valuation_lt_one_iff _).2 hf
       rw [hmax] at hm
@@ -146,7 +146,7 @@ theorem rangeEqIdeal (aevalSubalgebraCoe_3 : TranscendentalElimConditionConditio
       refine ⟨a * s⁻¹, ?_, ?_⟩
       · rw [map_mul, map_inv₀, hsvImpl, inv_one, mul_one]
         exact (W.valuation_le_one_iff _).2 a.2
-      · have : f = a * hAlgebraMapNeZero_2 := (congrArg Subtype.val ha).symm
+      · have : f = a * argumentInProof_406 := (congrArg Subtype.val ha).symm
         rw [this]
         field_simp
   have hValuationEqBy_25 : ∀ f : K, W.valuation f < 1 → W.valuation f ≤ W.valuation ϖ := by

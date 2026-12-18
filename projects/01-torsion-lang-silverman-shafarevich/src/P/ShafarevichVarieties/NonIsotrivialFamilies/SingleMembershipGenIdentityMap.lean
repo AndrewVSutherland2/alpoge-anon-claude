@@ -8,10 +8,10 @@ theorem singleMembershipGenIdentityMap : BombieriLang.CharZeroModelCondition_3 �
   intro singleMembership coeffIffRange rangeLeStar K ι _ _ _ s p m x ψ τ f genIdentity castAddEqEval ind pairIdentity fr
   rcases p.eq_zero_or_pos with rfl | p0
   · exact ⟨1, fun a => a.elim0, by simp, fun a => a.elim0, fun _ _ _ _ _ => Set.subsingleton_of_subsingleton.finite⟩
-  obtain ⟨Y, Δ, j, π, hAlgebraMapNeZero_2, hπ, finsuppStrictBound, alt, oneLeValuation_3, -⟩ := rangeLeStar K ι s x ψ genIdentity castAddEqEval
+  obtain ⟨Y, Δ, j, π, argumentInProof_406, hπ, argumentInProof_399, alt, oneLeValuation_3, -⟩ := rangeLeStar K ι s x ψ genIdentity castAddEqEval
   obtain ⟨e, q, c, c0, hq⟩ := finitePlaceLeHeight.formsImpl Y.x_zero Y.adjoin_x fun i => f * ackMembership τ i
-  obtain ⟨G, g, -, g0Impl, h⟩ := singleMembership ℚ K Y Δ p m e τ _ q c ⟨∅, eq_top_iff.2 fun a _ => IntermediateField.algebraMap_mem _ a⟩ (finitePlaceLeHeight.ringHomBound coeffIffRange finsuppStrictBound alt p0 ind pairIdentity fr) c0 hq
-  obtain ⟨u, w, u0, hw, t⟩ := finitePlaceLeHeight.pull hAlgebraMapNeZero_2 hπ c0 pairIdentity (fun i => (hq i).2) g0Impl
+  obtain ⟨G, g, -, g0Impl, h⟩ := singleMembership ℚ K Y Δ p m e τ _ q c ⟨∅, eq_top_iff.2 fun a _ => IntermediateField.algebraMap_mem _ a⟩ (finitePlaceLeHeight.ringHomBound coeffIffRange argumentInProof_399 alt p0 ind pairIdentity fr) c0 hq
+  obtain ⟨u, w, u0, hw, t⟩ := finitePlaceLeHeight.pull argumentInProof_406 hπ c0 pairIdentity (fun i => (hq i).2) g0Impl
   refine ⟨u, w, u0, hw, fun F _ _ T fg => (h F T fg).subset ?_⟩
   rintro v ⟨y, on, n, good, hvImpl⟩
   obtain ⟨t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := t F y _ rfl on n

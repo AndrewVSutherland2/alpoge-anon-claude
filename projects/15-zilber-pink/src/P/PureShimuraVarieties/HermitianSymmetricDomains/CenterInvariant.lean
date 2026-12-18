@@ -16,10 +16,10 @@ theorem mulEqComapIdentity {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ 
       smul_zero, add_zero]
 
 variable (y₀ y₁ : MatrixMvPolynomialCondition D.n ℝ)
-def prodMemF (g : FlipCondition D.n ℂ) : FlipCondition D.n ℂ := (isKillingDistinct D.L ℂ)⁻¹ * gᵀ * isKillingDistinct D.L ℂ
+def prodMemF (g : FlipCondition D.n ℂ) : FlipCondition D.n ℂ := (killingMatrix D.L ℂ)⁻¹ * gᵀ * killingMatrix D.L ℂ
 def M (g : FlipCondition D.n ℂ) : FlipCondition D.n ℂ := D.pm y₁ * prodMemF g * D.pm y₀ + (1 - D.pm y₁) * (1 - D.pm y₀)
 def Φ (g : FlipCondition D.n ℂ) : MatrixMvPolynomialCondition D.n ℂ := I • ((M y₀ y₁ g)⁻¹ *ᵥ ((D.pm y₁ * prodMemF g) *ᵥ comapIdentity y₀))
-theorem condInrFilterGt : (isKillingDistinct D.L ℂ)⁻¹ * isKillingDistinct D.L ℂ = 1 := nonsing_inv_mul _ (detNeZero (R := ℂ) D.mem).isUnit
+theorem condInrFilterGt : (killingMatrix D.L ℂ)⁻¹ * killingMatrix D.L ℂ = 1 := nonsing_inv_mul _ (detNeZero (R := ℂ) D.mem).isUnit
 theorem affineHeightEqLogHeight : prodMemF (1 : FlipCondition D.n ℂ) = 1 := by rw [prodMemF, transpose_one, mul_one, condInrFilterGt]
 theorem differentiableAtGtIntegral {g : FlipCondition D.n ℂ} (a : IsUnitCondition D g) : g * prodMemF g = 1 := mul_eq_one_comm.1 (by
   rw [prodMemF, mul_assoc, mul_assoc, ← mul_assoc gᵀ, mulIdentity_149 a, condInrFilterGt])

@@ -27,15 +27,15 @@ theorem iNotMem_3 (ι : ℕ ↪ ℕ) (I : Finset MixedAlphabetIndex) : ∀ᶠ l 
   have inj : Function.Injective fun l => coordIndex p (ι l) := fun _ _ h => ι.injective (congrArg Prod.snd h)
   exact Nat.cofinite_eq_atTop ▸ inj.tendsto_cofinite.eventually I.eventually_cofinite_notMem
 
-theorem isUnitLeMul (ι : ℕ ↪ ℕ) {n : ℕ} {B : FamElimInrDepNilData} {E : Fin n → MixedSampleSpace → ZMod p} (hE : IsUniformLocal fun ω α => E α ω)
+theorem isUnitLeMul (ι : ℕ ↪ ℕ) {n : ℕ} {B : RenamedBlock} {E : Fin n → MixedSampleSpace → ZMod p} (hE : IsUniformLocal fun ω α => E α ω)
     (hB : B.Is fun ω α => E α ω) : ∃ g : mixedRenamingGroup,
       (∀ d, IsSupportedBelow p n d → moveVar g (linearForm p ι d) = fun ω => ∑ α : Fin n, d α * E α ω) ∧
-        g • negCoordinateFiltration W (cardLeMul p ι (Finset.range n)) = B.existsCharZeroIsAlgClosed W := by
-  obtain ⟨g, hg, evalEqFderiv⟩ := FamElimInrDepNilData.mvPolynomialEqAlgOfSize logHeightLeLog hB hE (Fin.valEmbedding.trans ι)
+        g • negCoordinateFiltration W (cardLeMul p ι (Finset.range n)) = B.smulNegCoordinateFiltration W := by
+  obtain ⟨g, hg, evalEqFderiv⟩ := RenamedBlock.mvPolynomialEqAlgOfSize logHeightLeLog hB hE (Fin.valEmbedding.trans ι)
   refine ⟨g, fun d hd => ?_, ?_⟩
   · simp only [rangeIdentity_13 hd, ← hg]
     rfl
-  · rw [← FamElimInrDepNilData.subIdentityBackEq evalEqFderiv, FamElimInrDepNilData.existsCharZeroIsAlgClosed]
+  · rw [← RenamedBlock.subIdentityBackEq evalEqFderiv, RenamedBlock.smulNegCoordinateFiltration]
     congr 2
     ext m
     simp [cardLeMul, Fin.exists_iff]

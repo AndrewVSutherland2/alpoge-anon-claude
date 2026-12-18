@@ -179,7 +179,7 @@ private theorem d1LeFinrank {subringMvPolynomial_2 : ℝ} {w : ZeroFreeHalfPlane
       have b1Impl : 100 * sc.G ^ 8 ≤ sc.G * sc.G ^ 8 := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
       have b2Impl : 100 * sc.G ^ 9 ≤ sc.G * sc.G ^ 9 := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
       have intermediateFieldIndepConditionMap : sc.G ^ 9 = sc.G * sc.G ^ 8 := by ring
-      have subNeZero : sc.G ^ 10 = sc.G * sc.G ^ 9 := by ring
+      have argumentInProof_440 : sc.G ^ 10 = sc.G * sc.G ^ 9 := by ring
       have b3Impl : 0 ≤ sc.G ^ 8 := by positivity
       linarith
     have a4Impl : (ϖ : ℝ) * (12 * sc.G ^ 8 + sc.G ^ 9) ≤ ϖ * sc.G ^ 10 := mul_le_mul_of_nonneg_left a3 hValueNeZero_16.le

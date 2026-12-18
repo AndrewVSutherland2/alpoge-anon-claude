@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.GaussianModelRealization.GaussianModels.GaussianGeometry
-public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
+public import P.Framework.GaussianModelRealization.PartitionPaths.RenamedBlock
 public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 public import P.Framework.GaussianModelRealization.PartitionPaths.Renaming

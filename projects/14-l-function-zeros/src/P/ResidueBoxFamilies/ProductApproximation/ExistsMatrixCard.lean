@@ -39,12 +39,12 @@ theorem powLeLogb {T : ℝ} (hT : 1 ≤ T) :
     T ^ 10 ≤ (2 : ℝ) ^ ⌈10 * Real.logb 2 T⌉₊ ∧ (2 : ℝ) ^ ⌈10 * Real.logb 2 T⌉₊ ≤ 2 * T ^ 10 ∧
       (⌈10 * Real.logb 2 T⌉₊ : ℝ) < 10 * Real.logb 2 T + 1 := by
   have hT0Impl : 0 < T := by linarith
-  have hAlgebraMapNeZero : 0 ≤ 10 * Real.logb 2 T := by
+  have argumentInProof_405 : 0 ≤ 10 * Real.logb 2 T := by
     have := Real.logb_nonneg (b := 2) (by norm_num) hT
     linarith
   set j := ⌈10 * Real.logb 2 T⌉₊ with hj
   have hj1 : 10 * Real.logb 2 T ≤ j := Nat.le_ceil _
-  have hj2 : (j : ℝ) < 10 * Real.logb 2 T + 1 := Nat.ceil_lt_add_one hAlgebraMapNeZero
+  have hj2 : (j : ℝ) < 10 * Real.logb 2 T + 1 := Nat.ceil_lt_add_one argumentInProof_405
   have hpowImpl : (2 : ℝ) ^ (10 * Real.logb 2 T) = T ^ 10 := by
     rw [mul_comm, Real.rpow_mul (by norm_num), Real.rpow_logb (by norm_num) (by norm_num) hT0Impl]
     norm_cast

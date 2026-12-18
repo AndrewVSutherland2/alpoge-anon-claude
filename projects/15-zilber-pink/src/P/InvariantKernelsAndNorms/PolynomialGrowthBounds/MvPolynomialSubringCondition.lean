@@ -112,19 +112,19 @@ theorem matrixGt_90 (cn : BasisAevalIdentityCondition) (mu : MvPolynomialSubring
         (∀ γ ∈ D.subMembership 3, ∀ T y, aevalIff_2 l y = y → SecNilIsNilpotentSecData D T y → ∃ φ, DetToRCondition ((X + B + T + 2) ^ c) (τ i l y)
           (τ i (isAlgebraicIff γ * l * isAlgebraicIff γ⁻¹) (arithmeticAction γ y)) φ) ∧ AevalIffMatrixCondition W i (α i l * ι) l (τ i l) (X + B) c) →
       ∀ β : ℝ, ((X + M + k + B + T + 2 : ℕ) : ℝ) ^ e ≤ β → ∃ F, FamImpl D (aevalIff_2 ι y₀) t η (D.subMembership M) B T (w * k) β F := by
-  choose π _ hAlgebraMapNeZero_2 matrixSubring_38 using fun i => (matrixSubring_38 W mulNonsingInvCancelLeftDetSmul expMemC_2 addBoundMvPolynomial C n i).ex
+  choose π _ argumentInProof_406 matrixSubring_38 using fun i => (matrixSubring_38 W mulNonsingInvCancelLeftDetSmul expMemC_2 addBoundMvPolynomial C n i).ex
   obtain ⟨M₀, m0, h⟩ := PureShimuraBounds.SizeBounds.PrimesPminLogPminData.depGt (PureShimuraBounds.SizeBounds.PrimesPminLogPminData.depGt (mu g) (dvdOfMulRightDvdDvdOfMulLeftDvdMap g)) (PureShimuraBounds.SizeBounds.PrimesPminLogPminData.depGt (minpolyIdentity g) (inr g))
   obtain ⟨⟨⟨⟨b₁, b1Impl, submoduleInProof_8⟩, -⟩, dvdOfMulRightDvdDvdOfMulLeftDvdMap⟩, minpolyIdentity, inr⟩ := h M₀ m0 dvd_rfl
   obtain ⟨p₀, b₀, p0, b0Impl, maxNumInProof⟩ := maxNumInProof n g q
   obtain ⟨N, inlInr_2, onePosOneMul_2⟩ := onePosOneMul_2 n g
   replace onePosOneMul_2 : SubmonoidEndIntermediateField_4 n g N := fun D l r τ B q p b 𝒥 a s h u ⟨v, C, C0, e⟩ => onePosOneMul_2 D l r τ B q p b 𝒥 C a s h v u C0 e
-  have pp := mul_pos b1Impl (Finset.prod_pos fun j (_ : j ∈ Finset.univ) => hAlgebraMapNeZero_2 j)
+  have pp := mul_pos b1Impl (Finset.prod_pos fun j (_ : j ∈ Finset.univ) => argumentInProof_406 j)
   choose a singleIdentity using fun j => (((Finset.dvd_prod_of_mem π (Finset.mem_univ j)).mul_left b₁).mul_left p₀)
   replace submoduleInProof_8 : ArithmeticActionDenCondition g M₀ (N * (b₀ * (b₁ * ∏ j, π j))) := fun δ s τ u v w => by
     rw [show N * (b₀ * (b₁ * ∏ j, π j)) = b₁ * (N * b₀ * ∏ j, π j) by ring, ← mul_assoc, pow_mul, submoduleInProof_8 δ s τ u v w, ← pow_mul]
   generalize hε : b₁ * ∏ j, π j = ε at pp singleIdentity submoduleInProof_8
   have := PureShimuraBounds.SizeBounds.SizeBoundAt.differentiableOnGtEval hε.ge
-  have := fun j => PureShimuraBounds.SizeBounds.SizeBoundAt.differentiableOnGtEval ((Nat.le_mul_of_pos_left _ (hAlgebraMapNeZero_2 j)).trans (singleIdentity j).ge)
+  have := fun j => PureShimuraBounds.SizeBounds.SizeBoundAt.differentiableOnGtEval ((Nat.le_mul_of_pos_left _ (argumentInProof_406 j)).trans (singleIdentity j).ge)
   clear hε
   have p1 := mul_pos p0 pp
   obtain ⟨c₁, inlIdentity_10⟩ := inlIdentity_10 (N * (p₀ * ε)) (N * (b₀ * ε)) n g q
@@ -219,9 +219,9 @@ theorem evalIdentityMatrixGt (cn : BasisAevalIdentityCondition) (mu : MvPolynomi
   obtain ⟨W, evalIdentity_61⟩ := evalIdentity_61 D₀ y₀ t₀ cr
   obtain ⟨c, q, η, hValuePos_3, evalIdentity_61⟩ := evalIdentity_61 n
   obtain ⟨_, _, _, _, _, _, C⟩ := cr
-  choose w _ finsuppStrictBound h using fun g => (matrixGt_90 W mulNonsingInvCancelLeftDetSmul expMemC_2 addBoundMvPolynomial C.cut n cn mu withLpEqStar maxNumInProof onePosOneMul_2 inlIdentity_10 dvdOfMulRightDvdDvdOfMulLeftDvdMap minpolyIdentity inr c g q).ex
+  choose w _ argumentInProof_399 h using fun g => (matrixGt_90 W mulNonsingInvCancelLeftDetSmul expMemC_2 addBoundMvPolynomial C.cut n cn mu withLpEqStar maxNumInProof onePosOneMul_2 inlIdentity_10 dvdOfMulRightDvdDvdOfMulLeftDvdMap minpolyIdentity inr c g q).ex
   choose e _ h using fun g => (h g).ex
-  have p := Finset.prod_pos fun g (_ : g ∈ Finset.range (c + 1)) => finsuppStrictBound g
+  have p := Finset.prod_pos fun g (_ : g ∈ Finset.range (c + 1)) => argumentInProof_399 g
   refine ⟨(∏ g ∈ Finset.range (c + 1), w g + 1 + 2) * ∑ g ∈ Finset.range (c + 1), e g, .intro (∏ g ∈ Finset.range (c + 1), w g, η)
     (b := show PureShimuraBounds.SizeBounds.SizeBoundAt _ ((PureShimuraBounds.SizeBounds.subringInProof_5 (∏ g ∈ Finset.range (c + 1), w g)).depGt (PureShimuraBounds.SizeBounds.idealMvPolynomial_2 η)) _ from inferInstance) ⟨⟨p, hValuePos_3⟩,
     fun D ι X t s totalDegreeIffEval toAffinePoint ex M k B T M0 M3Impl => ?_⟩⟩

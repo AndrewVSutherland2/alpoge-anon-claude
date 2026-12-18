@@ -55,7 +55,7 @@ theorem _root_.Arithmetic.ScaleRegime.stepConditionNeToReal (n : ℕ) {C₀ : �
 private theorem _root_.Arithmetic.ScaleRegime.submoduleMatrixLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a : ℕ)
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] [Arithmetic.ScaleRegime.Bd (C₀ : ℝ)] (hAddLeArithmetic_2 : 2 * a + 3 ≤ Arithmetic.ScaleRegime.subringInProof.al) : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1)
     [W.IsDense] (T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (L : SubBoundedLatticeHomData W.M W.mass) (j : ℕ), j < n →
-    ∀ {q' : ℕ} (X : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) (Y : MixedSampleSpace → ZMod q') (E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n)) yo (δ : ℝ)
+    ∀ {q' : ℕ} (X : MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n j + 1))) (Y : MixedSampleSpace → ZMod q') (E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n)) yo (δ : ℝ)
     (y : W.M.F) (ξ : L2Filtration L.S), submoduleInProof_7 T j δ yo → IsUniformLocal X → IsUniformLocal E → Indep X (pairVariables Y E) → IsFixedByStabilizer E y →
     dist y (hiN (Arithmetic.ScaleRegime.subringMembership s) s.lam • T.G j E) ≤ s.tiImpl 17 →
     (∀ v ≤ s.boxSubmoduleZMod C₀ + 1, eventProbability (fun ω => finrankBound p.1 n (X ω) + ((v : ℤ) : ZMod _) * E ω ≠
@@ -107,8 +107,8 @@ private theorem _root_.Arithmetic.ScaleRegime.submoduleMatrixLeFinrankBound (n :
       nlinarith
 theorem _root_.Arithmetic.ScaleRegime.arithmeticSubIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a : ℕ)
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] [Arithmetic.ScaleRegime.Bd (C₀ : ℝ)] (hAddLeArithmetic_2 : 2 * a + 3 ≤ Arithmetic.ScaleRegime.subringInProof.al) : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (submoduleInProof_29 : ResidueGaussianGeometry p.1)
-    (S : LamDenseIsDenseLamData submoduleInProof_29 n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (j : ℕ), j < n → ∀ (B : Box (s.logHeightLeFinrank_2 n C₀ (ex n j + 1)) (s.logHeightLeFinrank_2 n C₀ (ex n j)))
-    (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → S.W.M.F) (δ R e : ℝ) (r : ℕ) (subringInProof_19 : submoduleInProof_29.M.F),
+    (S : LamDenseIsDenseLamData submoduleInProof_29 n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (j : ℕ), j < n → ∀ (B : Box (s.powAddTwo n C₀ (ex n j + 1)) (s.powAddTwo n C₀ (ex n j)))
+    (yo : (MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n j + 1))) → S.W.M.F) (δ R e : ℝ) (r : ℕ) (subringInProof_19 : submoduleInProof_29.M.F),
     submoduleInProof_7 S.T j δ yo → StepCondition (yo B.X) R → radius (yo B.X) ≤ (Arithmetic.ScaleRegime.sumIffAeval s) ^ 2 * s.lam → R + 3 * s.lam * (Arithmetic.ScaleRegime.sumIffAeval s) ≤ r * s.polynomialMvPolynomial 16 →
     (r : ℝ) * s.polynomialMvPolynomial 16 ≤ s.lam ^ 4 → StepStepConditionCondition subringInProof_19 (s.polynomialMvPolynomial 16) (r * s.polynomialMvPolynomial 16) →
     (∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.Y) → dist subringInProof_19 (S.evalEqZero_2 (yo B.X ⊞₂ hiN (Arithmetic.ScaleRegime.subringMembership s) s.lam • S.T.G j E)) ≤ e) →
@@ -137,7 +137,7 @@ theorem _root_.Arithmetic.ScaleRegime.arithmeticSubIff_12 (n : ℕ) {C₀ : ℕ}
   rw [polynomialMvPolynomial] at hr hr'
   have coe : ((Arithmetic.ScaleRegime.sumIffAeval s).toNNReal : ℝ) = (Arithmetic.ScaleRegime.sumIffAeval s) := Real.coe_toNNReal _ (by linarith)
   set y := hiN (Arithmetic.ScaleRegime.subringMembership s) s.lam • (S.T.G j E).truncate (Arithmetic.ScaleRegime.sumIffAeval s).toNNReal
-  have xEqZero : IsFixedByStabilizer E y := submoduleMatrix_7 (fun g hg => by rw [actStepConditionEq, (S.T.eqvReflSubmoduleMatrix j hj.le).eqv.aevalEqU hE.1 g hg]) _
+  have argumentInProof_444 : IsFixedByStabilizer E y := submoduleMatrix_7 (fun g hg => by rw [actStepConditionEq, (S.T.eqvReflSubmoduleMatrix j hj.le).eqv.aevalEqU hE.1 g hg]) _
   have ry : StepCondition y (2 * s.lam * (Arithmetic.ScaleRegime.sumIffAeval s)) := ((stepCondition_2 _ _).smul _).mono (by rw [coe]; gcongr)
   have hy : dist y (hiN (Arithmetic.ScaleRegime.subringMembership s) s.lam • S.T.G j E) ≤ s.tiImpl 17 := by
     rw [RadialMetricAction.distIdentity, dist_comm]
@@ -152,14 +152,14 @@ theorem _root_.Arithmetic.ScaleRegime.arithmeticSubIff_12 (n : ℕ) {C₀ : ℕ}
     (stepCondition_3 (δ := 0) _).1 subringInProof_507
   have onePointInfinite : (fun i : Fin (s.boxSubmoduleZMod C₀ + 1) => B.g (i + 1) • (yo B.X ⊞₂ y)) =
       fun i : Fin (s.boxSubmoduleZMod C₀ + 1) => yo (mvPolynomialPolynomial_2 B.X fun ω => ((i : ℕ) + 1 : ℕ) * lieLeNorm B.Y ω) ⊞₂ y :=
-    funext fun i => by rw [isometrySmulLipschitzWithEq, h.eqv _ _ hX, B.mvPolynomialInl, xEqZero _ (inlInProof_2 _)]
+    funext fun i => by rw [isometrySmulLipschitzWithEq, h.eqv _ _ hX, B.mvPolynomialInl, argumentInProof_444 _ (inlInProof_2 _)]
   have hJ₀ : 0 ≤ s.J⁻¹ := inv_nonneg.2 (by linarith)
   obtain ⟨ξ, hξ, range⟩ := L.existsMatrixIsUnit (cardBound p) hValuePos_4 (by positivity)
     (le_trans (by gcongr; linarith [show 0 ≤ s.lam ^ 5 by positivity]) hπ) _ algebraMapEqSingle
   obtain ⟨err, e₀, e₁, e₂⟩ := differentialEqAevalAeval S L (ϑ := s.polynomialMvPolynomial 16) (r := r) (by rw [← NNReal.coe_pos, polynomialMvPolynomial]; exact hValuePos_4) (cardBound p) hJ₀
     (cellInProof r hr').1 (by positivity) (by rw [polynomialMvPolynomial]; linarith) (fun i => B.g (i + 1)) subringInProof_507 hz (polynomialMvPolynomial ▸ hξ)
   refine ⟨L.evalIdentity_14 0 ξ, err, e₀, e₁, (L.stepConditionIff 0).2 range, ?_, fun σ hσ => (e₂ σ hσ).trans ?_⟩
-  · refine shadow p S.W S.T L j hj B.X B.Y E yo δ y ξ h hX hE.1 hBoundedDegreeIdentity_2 xEqZero hy wrap (fun i => ?_) (onePointInfinite ▸ hξ)
+  · refine shadow p S.W S.T L j hj B.X B.Y E yo δ y ξ h hX hE.1 hBoundedDegreeIdentity_2 argumentInProof_444 hy wrap (fun i => ?_) (onePointInfinite ▸ hξ)
       (range.mono small)
     rw [← onePointInfinite]
     refine ⟨(algebraMapEqSingle i).mono small, ?_⟩

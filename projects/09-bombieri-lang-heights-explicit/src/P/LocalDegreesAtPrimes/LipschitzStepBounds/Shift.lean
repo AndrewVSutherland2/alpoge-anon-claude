@@ -61,12 +61,12 @@ theorem distLeStep_4 {j : ℝ} (h₀ : a < j) (h₁ : j ≤ a + k) (t : ℝ≥0)
   have one : RadialMetricAction.radius (ofLatticeElement (y.step j)) ≤ 1 :=
     (sq_le_one_iff₀ (valueNonneg _)).1 ((powIdentity_5 _).trans_le ((leTopOrdNonnegLe _).trans_eq hm))
   have mvPolynomialEqLam : dist (k • ofLatticeElement (y.step j)) (t • ofLatticeElement (y.step j)) ≤ |(k : ℝ) - t| :=
-    (dist_smul_smul_eq_abs_sub k t _).trans_le (mul_le_of_le_one_right (abs_nonneg _) one)
+    (dist_smul_smul_eq_abs_sub_mul k t _).trans_le (mul_le_of_le_one_right (abs_nonneg _) one)
   rw [midNatAbs, natAbsIdentity_6 hm]
   exact (distBound_2 hm _ _).trans ((dist_triangle _ _ _).trans (add_le_add logPos mvPolynomialEqLam))
 end Shift
 
-section OnePointZModCondition
+section SampleClassTuple
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {y : M.F} {ρ : ℕ} (a : ℤ) (k : ℕ)
 
 private theorem iffCeilLe_3 (c : ℝ) (n : ℤ) : ((⌈c⌉ : ℤ) : ℝ) ≤ n ↔ c ≤ n := by exact_mod_cast Int.ceil_le
@@ -95,7 +95,7 @@ theorem supportMonomial_26 (hm : ArithmeticProofFramework.totalRank (M.Sub Unit)
 theorem supportMonomial_24 (hm : ArithmeticProofFramework.totalRank (M.Sub Unit) = 1) (h : BinaryForms.IsIntegerStepWithin y ρ) :
     BinaryForms.IsIntegerStepWithin (natAbsShift a k y) (ρ + (2 * k + 1)) :=
   ((supportMonomial_10 a k h).natAbsInProof _).lamInProof_2 (by have := shiftLeAdd_2 a k hm y; omega)
-end OnePointZModCondition
+end SampleClassTuple
 
 section HyperbolicUniformPointsCondition
 variable {R : UltrafilterFilterAtTopUniformOnData} {S : IndepCondition R} {y : S.A.M.F} {ρ : ℕ} (a : ℤ) (k : ℕ)

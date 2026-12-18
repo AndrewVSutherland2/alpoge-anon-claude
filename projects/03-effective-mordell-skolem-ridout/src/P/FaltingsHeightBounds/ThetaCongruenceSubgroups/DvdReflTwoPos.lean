@@ -127,7 +127,7 @@ private lemma expIdentity_242 {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) �
   refine ⟨exp (-(2 * Real.pi * I * (x ⬝ᵥ eqnInProof l))) *
     exp (Real.pi * I * (x ⬝ᵥ y - arithmeticAbelianHeights_198 u ⬝ᵥ arithmeticAbelianHeights_198 v)), by
       exact mul_ne_zero (Complex.exp_ne_zero _) (Complex.exp_ne_zero _), fun τ hτ s hs => ?_⟩
-  obtain ⟨dvdTrans_4, -, hP₁, hP₂, hQ, hN⟩ := siegelEqMatrix castToBlocks_2 hγ hτ
+  obtain ⟨dvdTrans_4, -, hP₁, hP₂, hQ, hN⟩ := siegel_action_and_invTranspose_eq castToBlocks_2 hγ hτ
   have hs' : ∀ w, expInProof_18 (matrixInProof_70 γ τ) 0 0 ((matrixInProof_79 γ τ)⁻¹ᵀ *ᵥ w) *
       exp (-(Real.pi * I * (w ⬝ᵥ (Ccᵀ * (matrixInProof_79 γ τ)⁻¹ᵀ) *ᵥ w))) =
         s * expInProof_18 τ 0 0 w := fun w => hs w

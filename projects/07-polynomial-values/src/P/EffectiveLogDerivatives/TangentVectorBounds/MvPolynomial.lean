@@ -181,16 +181,16 @@ theorem liftCondition_54 : LiftCondition_66 := by
   intro hclosedInProof_2 baseInProof_25 hMin hTB G G₁ H G' hAr bGt hLogLePow_16 zeroRe bGtHcard depthInProof_20 g σ ν _ _ _ _ ρ hcard hρ F _ _ hdegImpl x v a b hT
     hS hjaImpl hjb hContradiction
   obtain ⟨hL1Impl, hGH, hL2⟩ := hAr
-  have hG : ValuationCondition G := hL1Impl.1
-  have hH : ValuationCondition H := hL2.1
+  have hG : IsGrowthFunction G := hL1Impl.1
+  have hH : IsGrowthFunction H := hL2.1
   have hCoeffIdentity_14 : ∀ k c, G^[k] c ≤ H^[k] c := fun k c =>
-    hG.1.iterate_le_of_le (fun c => (hG.powLeSize (i := 1) (j := 99) (by norm_num) le_rfl).trans
+    hG.1.iterate_le_of_le (fun c => (hG.iterate_mono (i := 1) (j := 99) (by norm_num) le_rfl).trans
       ((hL1Impl.2 c).trans (hGH c))) k c
   set g₀ := 2 * (g + 1) * (g + 1) with hzeroInProof
   have hg₀ : g₀ ≤ H^[3] g := by
-    have h1 : g + 1 ≤ H^[1] g := hH.valuationStrictBound_2 g
+    have h1 : g + 1 ≤ H^[1] g := hH.lt_apply g
     have h2 : 2 ≤ H^[1] g := le_trans (by omega) (hH.addBound_4 g)
-    exact hH.mulLeMax (hH.mulLeMax h2 h1) (hH.up h1 (by norm_num))
+    exact hH.mul_le_iterate_succ (hH.mul_le_iterate_succ h2 h1) (hH.up h1 (by norm_num))
   have hPowEqPowBound_17 : H g₀ ≤ H^[4] g := hH.powBoundInProof_4 hg₀
   set S : ℝ := ∑ l, ht (x l) with consInProof_35
   have hdropHyp : (H g₀ : ℝ) ≤ S :=
@@ -226,7 +226,7 @@ theorem liftCondition_54 : LiftCondition_66 := by
   have hbound : ∀ k ≤ 95, G^[k] g₁ ≤ G' g := fun k hk =>
     (hCoeffIdentity_14 k g₁).trans ((hH.1.iterate k hPowIdentity_92).trans (by
       rw [← Function.iterate_add_apply]
-      exact (hH.powLeSize (by omega) le_rfl).trans (hL2.2 g)))
+      exact (hH.iterate_mono (by omega) le_rfl).trans (hL2.2 g)))
   have hXs : X.CardNatAbsCondition g₁ := hX.1
   have hSubfieldIdentity_10 : ∀ l, (minpoly ℚ (x l)).natDegree < g + 1 := fun l =>
     (minpoly.natDegree_le (x l)).trans_lt (by omega)
@@ -241,14 +241,14 @@ theorem liftCondition_54 : LiftCondition_66 := by
         (minpoly.aeval ℚ (x l))⟩) (hcard.trans hLeTransIdentity_15)
   set g₂ := G^[3] g₁
   have algebraMapInProof_156 : ∀ k, k ≤ 96 → X.DisjointSubgroupEquivCondition G (G^[k] g₁) S := fun k hk =>
-    hclosedInProof_2 G G₁ X g₁ (G^[k] g₁) k S hG (hG.bLePow k g₁) le_rfl
-      (fun c _ => (hG.powLeSize (by omega) le_rfl).trans (hL1Impl.2 c)) hX
+    hclosedInProof_2 G G₁ X g₁ (G^[k] g₁) k S hG (hG.le_iterate k g₁) le_rfl
+      (fun c _ => (hG.iterate_mono (by omega) le_rfl).trans (hL1Impl.2 c)) hX
   have hX₂ : X.DisjointSubgroupEquivCondition G g₂ S := algebraMapInProof_156 3 (by norm_num)
   have hNeInProof : ¬ Exceptional (G (G g₂)) (X.z.val ∘ X.y) := by
     obtain ⟨-, -, g', -, -, hswapInProof⟩ := algebraMapInProof_156 4 (by norm_num)
     exact fun h => hswapInProof (Or.inl h)
   have leMaxRight : AlgOfSizeCondition (G g₂) (algebraMap X.K K₁ ∘ X.y) z :=
-    (hgen (G g₂) (hG.bLePow 4 g₁)).resolve_left hNeInProof
+    (hgen (G g₂) (hG.le_iterate 4 g₁)).resolve_left hNeInProof
   have hyind : AlgebraicIndependent ℚ (algebraMap X.K K₁ ∘ X.y) :=
     hXs.indep.map' (f := (algebraMap X.K K₁).toRatAlgHom) (algebraMap X.K K₁).injective
   let E : FieldCharZeroCharZeroQuotData := ⟨K₁, Fin X.m ⊕ Fin X.s, algebraMap X.K K₁ ∘ X.y, hyind⟩
@@ -261,11 +261,11 @@ theorem liftCondition_54 : LiftCondition_66 := by
     rwa [map_one] at this
   have hr : ∀ i, AlgOfSize (G (G g₁)) E.y (aeval x' (ρ i)) := fun i =>
     (bGt.2.1 E (G g₁) (σ ⊕ ν)).1 x' _ hsx
-      ⟨ρ i, 1, boundedDegree_18 (hLeTransIdentity_15.trans (hG.bLePow 1 g₁)) (hρ i), honeImpl, by simp, by simp⟩
+      ⟨ρ i, 1, boundedDegree_18 (hLeTransIdentity_15.trans (hG.le_iterate 1 g₁)) (hρ i), honeImpl, by simp, by simp⟩
   have hri : ∀ i, AlgOfSize (G (G (G g₁))) E.y (aeval x' (ρ i))⁻¹ := fun i =>
     (bGt.1 E _ _ _ (hr i) (hr i)).2.2.2.1
   have hmem : ∀ (k : ℕ) (p : K₁), k ≤ 4 → AlgOfSize (G^[k] g₁) E.y p → p ∈ z.A := fun k p hk hp =>
-    leMaxRight p (algOfSize_6 (hG.powLeSize (i := k) (j := 4) hk le_rfl) hp)
+    leMaxRight p (algOfSize_6 (hG.iterate_mono (i := k) (j := 4) hk le_rfl) hp)
   have hxA : ∀ l, x' l ∈ z.A ∧ z.val (x' l) = x l := fun l => ⟨hmem 1 _ (by norm_num) (hsx l), (hx' l).2⟩
   have hHstop : ∀ l, (x' l)⁻¹ ∈ z.A := fun l => hmem 2 _ (by norm_num) (hAlgOfSizeIdentity_9 l)
   have hzero' : ∀ i, aeval x' (ρ i) = 0 := fun i =>
@@ -277,13 +277,13 @@ theorem liftCondition_54 : LiftCondition_66 := by
   by_cases hind : AlgebraicIndependent ℚ (x' ∘ .inl)
   swap
   · obtain ⟨P, hP0, hPb, hPx⟩ := bGt.2.2.1 E (G g₁) σ (x' ∘ .inl)
-      ⟨hCardEqCardLe.trans (hG.bLePow 1 g₁), finiteIndexInProof_21.trans (hLeTransIdentity_15.trans (hG.bLePow 1 g₁)), fun l => hsx _⟩ hind
+      ⟨hCardEqCardLe.trans (hG.le_iterate 1 g₁), finiteIndexInProof_21.trans (hLeTransIdentity_15.trans (hG.le_iterate 1 g₁)), fun l => hsx _⟩ hind
     refine ⟨P, hP0, boundedDegree_18 (hbound 2 (by norm_num)) hPb, ?_⟩
     have := (CoeEtaCoeSubtypeTheory.mvPolynomialIdentity_16 z (x' ∘ .inl) (x ∘ .inl) (fun l => hxA _) P).2
     rw [hPx, valueEqZero_2] at this
     exact this.symm
   exfalso
-  obtain ⟨v', aevalEqPolynomial, hAevalIdentity_33, differentiableOnEqExp⟩ := algebraMapEqMatrixDet hTB ρ x' hzero' hdet' hind
+  obtain ⟨v', aevalEqPolynomial, hAevalIdentity_33, argumentInProof_397⟩ := algebraMapEqMatrixDet hTB ρ x' hzero' hdet' hind
   obtain ⟨-, polynomialAeval_26, hjqImpl⟩ := hLogLePow_16 g₁ σ ν K₁ ρ x' v' (hcard.trans hLeTransIdentity_15) (fun i => boundedDegree_18 hLeTransIdentity_15 (hρ i)) hAevalIdentity_33
   have hsvImpl : ∀ s l, AlgOfSize (G (G g₁)) E.y (v' s l) := fun s l =>
     (bGt.2.1 E (G g₁) (σ ⊕ ν)).1 x' _ hsx (polynomialAeval_26 s l)
@@ -303,21 +303,21 @@ theorem liftCondition_54 : LiftCondition_66 := by
         _ ≤ G g := hG.2 g
         _ ≤ G g₁ := hG.1 hLeTransIdentity_15
     have h2 : card σ + card (σ ⊕ ν) ≤ G^[1] g₁ :=
-      hG.add_memInProof (i := 0) (finiteIndexInProof_21.trans hLeTransIdentity_15) (hcard.trans hLeTransIdentity_15)
-    exact hG.up (hG.add_memInProof h2 hB) (by norm_num)
+      hG.add_le_iterate_succ (i := 0) (finiteIndexInProof_21.trans hLeTransIdentity_15) (hcard.trans hLeTransIdentity_15)
+    exact hG.up (hG.add_le_iterate_succ h2 hB) (by norm_num)
   have hle : ∀ {k p}, k ≤ 3 → AlgOfSize (G^[k] g₁) E.y p → AlgOfSize g₂ E.y p := fun hk hp =>
-    algOfSize_6 (hG.powLeSize hk le_rfl) hp
+    algOfSize_6 (hG.iterate_mono hk le_rfl) hp
   have hfr := bGtHcard X g₂ S K₁ 𝒯 (gen x') (σ ⊕ ν) (algebraMap (gen x') K₁) (HzeroFieldRangeValTheory.restrictImpl x')
     (card σ) aevalEqPolynomial B u hX₂ hoverImpl hD (HzeroFieldRangeValTheory.genEqTop_2 x') hcardB
     (fun l => hle (k := 1) (by norm_num) (hsx l)) (fun β k => hle (k := 1) (by norm_num) (hsx _))
     (fun β => ⟨fun h0 => β.2 (by
         have h := (hJImpl β.1).2
-        rw [← differentiableOnEqExp β.1] at h
+        rw [← argumentInProof_397 β.1] at h
         change z.val (algebraMap (gen x') K₁ (matrixDet_2 aevalEqPolynomial (u β))) = _ at h
         rw [h0, map_zero, valueEqZero_2] at h
         exact h.symm), by
       change AlgOfSize g₂ E.y (algebraMap (gen x') K₁ (matrixDet_2 aevalEqPolynomial (HzeroFieldRangeValTheory.restrictImpl x' ∘ β.1 ∘ _)))
-      rw [differentiableOnEqExp β.1]
+      rw [argumentInProof_397 β.1]
       exact hle (k := 2) (by norm_num) (hsj _)⟩)
     F z leMaxRight (fun y hy => (hvalImpl y hy).2) (fun w => ⟨a w, hjaImpl w⟩) (fun w => ⟨b w, hjb w⟩)
   have heq : infinitePlaceMult (matrixDet_3 x v) (fun I s => x (I s)) a b =
@@ -325,9 +325,9 @@ theorem liftCondition_54 : LiftCondition_66 := by
         (fun β k => z.val (algebraMap (gen x') K₁ (u β k))) (fun w => ⟨a w, hjaImpl w⟩) (fun w => ⟨b w, hjb w⟩) := by
     refine unfoldSumCongrEq_2 _ _ _ _ _ _ _ _ (fun w => ?_) (fun w => ?_) (fun w => ⟨fun ⟨i, hi⟩ => ?_, fun ⟨k, hk⟩ => ?_⟩)
     · change _ = z.val (algebraMap (gen x') K₁ (matrixDet_2 aevalEqPolynomial (HzeroFieldRangeValTheory.restrictImpl x' ∘ a w ∘ _)))
-      rw [differentiableOnEqExp, (hJImpl _).2]
+      rw [argumentInProof_397, (hJImpl _).2]
     · change _ = z.val (algebraMap (gen x') K₁ (matrixDet_2 aevalEqPolynomial (HzeroFieldRangeValTheory.restrictImpl x' ∘ b w ∘ _)))
-      rw [differentiableOnEqExp, (hJImpl _).2]
+      rw [argumentInProof_397, (hJImpl _).2]
     · refine ⟨Fintype.equivFin σ i, ?_⟩
       change w (z.val (x' (b w ((Fintype.equivFin σ).symm (Fintype.equivFin σ i))))) ≠ 1
       rwa [Equiv.symm_apply_apply, (hx' _).2]
@@ -339,7 +339,7 @@ theorem liftCondition_54 : LiftCondition_66 := by
     rw [consInProof_35, Finset.mul_sum]
     refine Finset.sum_congr rfl fun l _ => ?_
     rw [ht, mul_div_cancel₀ _ hd.ne']
-  have hg₂ : (g : ℝ) ≤ g₂ := by exact_mod_cast hLeTransIdentity_15.trans (hG.bLePow 3 g₁)
+  have hg₂ : (g : ℝ) ≤ g₂ := by exact_mod_cast hLeTransIdentity_15.trans (hG.le_iterate 3 g₁)
   have h1 : (1 : ℝ) / ((g₂ : ℝ) + 1) ≤ 1 / ((g : ℝ) + 1) :=
     one_div_le_one_div_of_le (by positivity) (by linarith)
   have hdSImpl : 0 ≤ (finrank ℚ F : ℝ) * S := by positivity

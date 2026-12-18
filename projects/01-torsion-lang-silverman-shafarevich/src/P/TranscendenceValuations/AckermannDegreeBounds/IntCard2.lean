@@ -44,13 +44,13 @@ theorem sumIdentity_580 [IsAlgClosed Ω] (K : IntermediateField AlgebraicClosure
     exact (trace_eq_sum_embeddings (K := K) (L := L) Ω).trans (Finset.sum_congr rfl fun σ _ => (congrFun (hτ σ) ()).symm)
 theorem comapCommutes {ξ : Fin N → Ω} {D : ℕ} {a : Ω} (h : HsImpl AlgebraicClosureCarrier ξ D a) (τ : Ω ≃ₐ[adjoin AlgebraicClosureCarrier (range ξ)] Ω) : HsImpl AlgebraicClosureCarrier ξ D (τ a) := by
   intro O hO
-  obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := wNePow (O.comap (τ : Ω →+* Ω)) ξ a D (h _ fun c =>
+  obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := wNePow (O.comap (τ : Ω →+* Ω)) ξ a D (h _ fun c =>
     (congrArg (· ∈ O) (τ.commutes (algebraMap AlgebraicClosureCarrier _ c))).mpr (hO c))
   have : τ w = w ∧ O.valuation w ≤ max 1 (valueGroupInProof O ξ) := by
     rcases w1Impl with rfl | ⟨j, rfl⟩
     · simp
     · exact ⟨τ.commutes ⟨_, subset_adjoin _ _ (mem_range_self j)⟩, le_max_of_le_right (valuationBound_24 O ξ j)⟩
-  refine le_trans ((valuationIff_20 O (pow_ne_zero D finsuppStrictBound)).2 ?_) ((map_pow _ _ _).trans_le (pow_le_pow_left' this.2 D))
+  refine le_trans ((valuationIff_20 O (pow_ne_zero D argumentInProof_399)).2 ?_) ((map_pow _ _ _).trans_le (pow_le_pow_left' this.2 D))
   simpa [this.1, div_eq_mul_inv] using w2Impl
 theorem addLeRank [IsAlgClosed Ω] {ξ η : Fin N → Ω} (i : AlgebraicIndependentIntermediate ξ)
     [FiniteDimensional (adjoin AlgebraicClosureCarrier (range ξ)) (adjoin (adjoin AlgebraicClosureCarrier (range ξ)) (range η))] {r : colIdentityMemValuationSubring N} {D : ℕ}

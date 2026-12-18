@@ -36,11 +36,11 @@ theorem supportPrimes : ArithmeticCondition_243 := by
     apply hq
     simp only [Set.mem_iUnion, Set.mem_union, Set.mem_ofPred_eq, not_exists, not_or, not_and, not_not] at hq'
     obtain ⟨h1, h2⟩ := hq' (b (some q))
-    have differentiableOnEqExp : Real.log (elimPadicNorm (some q) (j (b (some q)))) = 0 := by
+    have argumentInProof_397 : Real.log (elimPadicNorm (some q) (j (b (some q)))) = 0 := by
       by_cases h0 : j (b (some q)) = 0
       · simp [h0, elimPadicNorm]
       · rw [h1 h0, Real.log_one]
-    simp [differentiableOnEqExp, h2]
+    simp [argumentInProof_397, h2]
   have key := finsum_option (M := ℝ) (f := fun w : Option Nat.Primes =>
     Real.log (elimPadicNorm w (j (b w))) - w.elim 0 fun q =>
       if ∃ k, elimPadicNorm w (u (b w) k) ≠ 1 then Real.log (q : ℕ) else 0) hfin

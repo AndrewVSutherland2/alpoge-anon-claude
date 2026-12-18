@@ -51,10 +51,10 @@ theorem matrixDetNeValuation (P : Pair) (O : ValuationSubring P.K) (b : Fin (P.M
       ext i j
       rw [Matrix.diagonal_mul, Matrix.of_apply, Matrix.of_apply, hderImpl]
       field_simp [hv0Impl i, hw0 i]
-    have differentiableOnEqExp : P.matrixDet v = (∏ l, w l / v l) * P.matrixDet w := by
+    have argumentInProof_397 : P.matrixDet v = (∏ l, w l / v l) * P.matrixDet w := by
       simp only [Pair.matrixDet]
       rw [hmat, Matrix.det_mul, Matrix.det_diagonal]
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     exact mul_ne_zero (Finset.prod_ne_zero_iff.2 fun l _ => div_ne_zero (hw0 l) (hv0Impl l))
       (matrixDetNeZero_7 P hS)
   · intro l

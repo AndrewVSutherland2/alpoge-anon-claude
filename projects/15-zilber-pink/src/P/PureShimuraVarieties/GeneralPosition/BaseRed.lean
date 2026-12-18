@@ -111,11 +111,11 @@ theorem existsEqOfNatOfZeroLeSumNonneg (D : Dt) (t : MatrixMvPolynomialCondition
     |lamNeZero_2 D (v *ᵥ t) (v *ᵥ t)| ≤ (B * s ^ 2 : ℕ) := by
   obtain ⟨T, hT⟩ := Int.eq_ofNat_of_zero_le (Finset.sum_nonneg (s := .univ) fun i _ => abs_nonneg (t i))
   obtain ⟨K, hK⟩ := Int.eq_ofNat_of_zero_le (Finset.sum_nonneg (s := .univ) fun i _ =>
-    Finset.sum_nonneg (s := .univ) fun j _ => abs_nonneg (isKillingDistinct D.L ℤ i j))
+    Finset.sum_nonneg (s := .univ) fun j _ => abs_nonneg (killingMatrix D.L ℤ i j))
   refine ⟨T ^ 2 * K, fun v s h => ?_⟩
   have a : ∀ i, |(v *ᵥ t) i| ≤ s * T := fun i => hT ▸ normBoundInProof_4 (v i) t (h i)
   generalize v *ᵥ t = w at a
-  have b : ∑ i, |(isKillingDistinct D.L ℤ *ᵥ w) i| ≤ s * T * K := by
+  have b : ∑ i, |(killingMatrix D.L ℤ *ᵥ w) i| ≤ s * T * K := by
     rw [← hK, Finset.mul_sum]
     exact Finset.sum_le_sum fun i _ => (congrArg abs (dotProduct_comm _ w)).trans_le (normBoundInProof_4 w _ a)
   refine (normBoundInProof_4 w _ a).trans ((mul_le_mul_of_nonneg_left b (by positivity)).trans_eq ?_)

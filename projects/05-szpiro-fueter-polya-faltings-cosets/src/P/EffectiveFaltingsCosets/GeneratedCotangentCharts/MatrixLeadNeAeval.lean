@@ -17,7 +17,7 @@ open NumberField Height Module MvPolynomial
 namespace EffectiveFormImpl
 open Arithmetic.V.EffectiveForm MatrixSpanCondition
 
-private theorem powBoundInProof_1577 {G : ℕ → ℕ} (hG : ValuationCondition G) {g r n m : ℕ} (hr : r + 1 ≤ m)
+private theorem powBoundInProof_1577 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g r n m : ℕ} (hr : r + 1 ≤ m)
     (hg : g ≤ m) (hn : n ≤ r) : ((r + 2) * 2 ^ (g + 1)) ^ n ≤ G^[2] m ∧ g * n ≤ G^[2] m := by
   have h1 : (r + 2) * 2 ^ (g + 1) ≤ G^[1] m := by
     calc (r + 2) * 2 ^ (g + 1) ≤ (m + 2) * (m + 2) ^ (m + 1) :=
@@ -25,8 +25,8 @@ private theorem powBoundInProof_1577 {G : ℕ → ℕ} (hG : ValuationCondition 
             ((Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (by omega)))
       _ = (m + 2) ^ (m + 2) := by ring
       _ ≤ G^[1] m := hG.2 m
-  have h2 : n ≤ G^[1] m := (by omega : n ≤ m).trans (hG.bLePow 1 m)
-  exact ⟨hG.derivIdealSheafIterate_pow_le h1 h2, hG.mulLeMax (hg.trans (hG.bLePow 1 m)) h2⟩
+  have h2 : n ≤ G^[1] m := (by omega : n ≤ m).trans (hG.le_iterate 1 m)
+  exact ⟨hG.pow_le_iterate_succ h1 h2, hG.mul_le_iterate_succ (hg.trans (hG.le_iterate 1 m)) h2⟩
 
 section NumberFieldMvPolynomialRelationsData
 variable {r : ℕ} {B : Finset (Fin (r + 1))} {G : ℕ → ℕ} {k : Type} [Field k] [NumberField k]
@@ -35,7 +35,7 @@ variable {r : ℕ} {B : Finset (Fin (r + 1))} {G : ℕ → ℕ} {k : Type} [Fiel
   {z : Fin (r + 1) → F} {o : Fin (r + 1)} {m₀ : ℕ}
 
 open Classical in
-private theorem NumberFieldMvPolynomialRelationsData.powGtUniv (hG : ValuationCondition G) (hframesInProof : SizeCalculus.ModelCondition G)
+private theorem NumberFieldMvPolynomialRelationsData.powGtUniv (hG : IsGrowthFunction G) (hframesInProof : SizeCalculus.ModelCondition G)
     (IsDomainHenselianLocalRingCondition : NumberFieldMvPolynomialRelationsData G θ ρ μ qs e z o B m₀) (hrm : r + 1 ≤ IsDomainHenselianLocalRingCondition.m) :
     Field.FormsNcardCondition (G^[11] IsDomainHenselianLocalRingCondition.m) (fun t : IsDomainHenselianLocalRingCondition.T => IsDomainHenselianLocalRingCondition.w t)
       ((Finset.univ.image fun p : Fin IsDomainHenselianLocalRingCondition.Z.n × EffectiveFormCarrier r B => IsDomainHenselianLocalRingCondition.Z.D p.1 (IsDomainHenselianLocalRingCondition.w p.2)) ∪
@@ -47,12 +47,12 @@ private theorem NumberFieldMvPolynomialRelationsData.powGtUniv (hG : ValuationCo
   have finsuppSingle_53 : ∀ c : ℤ, c.natAbs ≤ 1 → AlgOfSize (G^[2] IsDomainHenselianLocalRingCondition.m) E.y (c : IsDomainHenselianLocalRingCondition.Z.K) :=
     fun c hc => hframesInProof.algOfSizeNatAbs.natAbsMvPolynomial (heightLeFinrank EffectiveFormCarrier.aevalIdentity_4) c (hc.trans Nat.one_le_two_pow)
   have hcard : Fintype.card E.τ ≤ G^[2] IsDomainHenselianLocalRingCondition.m :=
-    (IsDomainHenselianLocalRingCondition.cardLeR_2.trans (by omega)).trans (hG.bLePow 2 IsDomainHenselianLocalRingCondition.m)
+    (IsDomainHenselianLocalRingCondition.cardLeR_2.trans (by omega)).trans (hG.le_iterate 2 IsDomainHenselianLocalRingCondition.m)
   have hD : ∀ j i, AlgOfSize (G^[3] IsDomainHenselianLocalRingCondition.m) E.y (IsDomainHenselianLocalRingCondition.Z.D j (IsDomainHenselianLocalRingCondition.w i)) := by
     intro j i
     refine hframesInProof.tendstoBound E (G^[2] IsDomainHenselianLocalRingCondition.m) (IsDomainHenselianLocalRingCondition.Z.D j) (IsDomainHenselianLocalRingCondition.w i) ⟨hcard, hcard, fun t => ?_⟩
       ((heightLeFinrank i).mono
-        (show G^[1] IsDomainHenselianLocalRingCondition.m ≤ G^[2] IsDomainHenselianLocalRingCondition.m from hG.powLeSize (by norm_num) le_rfl))
+        (show G^[1] IsDomainHenselianLocalRingCondition.m ≤ G^[2] IsDomainHenselianLocalRingCondition.m from hG.iterate_mono (by norm_num) le_rfl))
     have h := IsDomainHenselianLocalRingCondition.dual j (IsDomainHenselianLocalRingCondition.free.symm t)
     rw [Equiv.apply_symm_apply] at h
     change AlgOfSize _ _ (IsDomainHenselianLocalRingCondition.Z.D j (IsDomainHenselianLocalRingCondition.w t.1))
@@ -73,17 +73,17 @@ private theorem NumberFieldMvPolynomialRelationsData.powGtUniv (hG : ValuationCo
           rw [cardIdentity_78]
           gcongr <;> omega
       _ ≤ (IsDomainHenselianLocalRingCondition.m + 1) ^ 4 := by nlinarith [Nat.zero_le IsDomainHenselianLocalRingCondition.m]
-      _ ≤ G^[3] IsDomainHenselianLocalRingCondition.m := hG.derivIdealSheafIterate_pow_le (by have := hG.addLeMax 2 IsDomainHenselianLocalRingCondition.m; omega)
+      _ ≤ G^[3] IsDomainHenselianLocalRingCondition.m := hG.pow_le_iterate_succ (by have := hG.add_le_iterate 2 IsDomainHenselianLocalRingCondition.m; omega)
           ((by norm_num : 4 ≤ 1000).trans (hG.powBoundInProof_7 IsDomainHenselianLocalRingCondition.m))
-      _ ≤ G^[11] IsDomainHenselianLocalRingCondition.m := hG.powLeSize (by norm_num) le_rfl
+      _ ≤ G^[11] IsDomainHenselianLocalRingCondition.m := hG.iterate_mono (by norm_num) le_rfl
   rcases Finset.mem_union.mp hx with hx | hx
   · obtain ⟨⟨j, i⟩, -, rfl⟩ := Finset.mem_image.mp hx
-    exact (hD j i).mono (hG.powLeSize (by norm_num) le_rfl)
+    exact (hD j i).mono (hG.iterate_mono (by norm_num) le_rfl)
   · obtain ⟨b', -, rfl⟩ := Finset.mem_image.mp hx
-    exact (hinv b').mono (hG.powLeSize (by norm_num) le_rfl)
+    exact (hinv b').mono (hG.iterate_mono (by norm_num) le_rfl)
 
 open Classical in
-private theorem NumberFieldMvPolynomialRelationsData.existsMatrixLeadAeval (hG : ValuationCondition G) {g : ℕ} {deg : ι → ℕ}
+private theorem NumberFieldMvPolynomialRelationsData.existsMatrixLeadAeval (hG : IsGrowthFunction G) {g : ℕ} {deg : ι → ℕ}
     (hρ : ∀ i, (ρ i).IsHomogeneous (deg i)) (ω : MvPolynomialHomogeneousIsData_2 ρ)
     (hBoundedDegreeIdentity_3 : ∀ a b l, ∃ Q, Bounded g Q ∧ specialise θ Q = ω.c a b l) (hq : Bounded g qs)
     (hs : (specialise θ qs).IsHomogeneous e) (heightLeFinrank : aeval z (specialise θ qs) ≠ 0)
@@ -391,7 +391,7 @@ end NumberFieldMvPolynomialRelationsData
 variable {r : ℕ} {B : Finset (Fin (r + 1))}
 
 open Classical in
-theorem matrixLeadNeAeval {G : ℕ → ℕ} (hG : ValuationCondition G) (hframesInProof : SizeCalculus.ModelCondition G) {g : ℕ} {k : Type}
+theorem matrixLeadNeAeval {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hframesInProof : SizeCalculus.ModelCondition G) {g : ℕ} {k : Type}
     [Field k] [NumberField k] {θ : k}
     {ι : Type} [Fintype ι] {ρ : ι → MvPolynomial (Fin (r + 1)) k} {deg : ι → ℕ}
     (hρ : ∀ i, (ρ i).IsHomogeneous (deg i)) (ω : MvPolynomialHomogeneousIsData_2 ρ) (hdata : IntermediateFieldAdjoinCondition_2 g θ ρ ω)
@@ -415,7 +415,7 @@ theorem matrixLeadNeAeval {G : ℕ → ℕ} (hG : ValuationCondition G) (hframes
             (IsNonarchimedean v → v (algebraMap k F θ) ≤ 1 → ∀ t, v (φ.val (IsDomainHenselianLocalRingCondition.w (I t))) = 1 ∨
               ∃ b' : B, I t = EffectiveFormCarrier.isClosedImmersionEqRange b' ∧ v (φ.val (IsDomainHenselianLocalRingCondition.w (I t))) ≤ 1) := by
   classical
-  have hgm : g ≤ IsDomainHenselianLocalRingCondition.m := ((hG.valuationStrictBound_2 g).le.trans hm₀).trans IsDomainHenselianLocalRingCondition.powBoundInProof_64
+  have hgm : g ≤ IsDomainHenselianLocalRingCondition.m := ((hG.lt_apply g).le.trans hm₀).trans IsDomainHenselianLocalRingCondition.powBoundInProof_64
   have hrm : r + 1 ≤ IsDomainHenselianLocalRingCondition.m := hdata.addLeG.trans hgm
   have hD : ∀ j i, IsDomainHenselianLocalRingCondition.Z.D j (IsDomainHenselianLocalRingCondition.w i) ∈ (Finset.univ.image fun p : Fin IsDomainHenselianLocalRingCondition.Z.n × EffectiveFormCarrier r B =>
       IsDomainHenselianLocalRingCondition.Z.D p.1 (IsDomainHenselianLocalRingCondition.w p.2)) ∪ Finset.univ.image fun b' : B => (IsDomainHenselianLocalRingCondition.w (EffectiveFormCarrier.isClosedImmersionEqRange b'))⁻¹ :=

@@ -20,46 +20,46 @@ private theorem tendstoInProof_8 {𝒟 : Ultrafilter D} {𝒱 : Ultrafilter S} {
   filter_upwards [h, hg (hU.mem_nhds ha)] with m hm hgm
   exact hm (hU.mem_nhds hgm)
 
-def injectiveEqAlgebraMap {𝒜 : S → Type} (u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)) (c : C) (z : ℕ × S) : mvPolynomialMatrix (𝒜 z.2) :=
-  (u c z.2).evalIff (1 / (z.1 + 1))
+def injectiveEqAlgebraMap {𝒜 : S → Type} (u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)) (c : C) (z : ℕ × S) : PlanarTensorFamily (𝒜 z.2) :=
+  (u c z.2).rescale (1 / (z.1 + 1))
 
-def IdealMembershipCondition (𝒱 : Filter S) {𝒜 : S → Type} (u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)) : Prop :=
-  ∀ c, ∃ B, ∀ᶠ σ in 𝒱, (u c σ).idealMembership ≤ B
+def IdealMembershipCondition (𝒱 : Filter S) {𝒜 : S → Type} (u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)) : Prop :=
+  ∀ c, ∃ B, ∀ᶠ σ in 𝒱, (u c σ).labelRadius ≤ B
 
 def IocEvalIffCondition (F : Flat) (𝒱 : Filter S) {𝒜 : S → Type} [∀ σ, Fintype (𝒜 σ)]
-    (u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)) (t : R → ∀ σ, mvPolynomialMatrix (𝒜 σ)) : Prop :=
+    (u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)) (t : R → ∀ σ, PlanarTensorFamily (𝒜 σ)) : Prop :=
   ∀ c k, ∃ B, ∀ η ∈ Set.Ioc (0 : ℝ) 1, ∀ᶠ σ in 𝒱,
-    (evalEqZero 1 ((t k σ).evalIff η) ((u c σ).evalIff η)).ex F 1 ≤ B
+    (normalizedDiagPairing 1 ((t k σ).rescale η) ((u c σ).rescale η)).ex F 1 ≤ B
 
 variable {F : Flat} (hF : F.IsPositivelyHomogeneous) {𝒱 : Ultrafilter S} {𝒜 : S → Type} [∀ σ, Fintype (𝒜 σ)]
-  {u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)} {t : R → ∀ σ, mvPolynomialMatrix (𝒜 σ)}
+  {u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)} {t : R → ∀ σ, PlanarTensorFamily (𝒜 σ)}
 
 private theorem tendstoGtLam_20 : Tendsto (fun m : ℕ => (1 : ℝ) / (m + 1)) elimDistinct (𝓝 0) :=
   tendsto_one_div_add_atTop_nhds_zero_nat.mono_left
     (Nat.cofinite_eq_atTop ▸ hyperfilter_le_cofinite)
 
 theorem IdealMembershipCondition.arithmeticEffectiveForm_3 (h : IdealMembershipCondition (𝒱 : Filter S) u) :
-    TendstoIdealMembershipCondition (A := fun z : ℕ × S => 𝒜 z.2) (isHomogeneousEqMatrix elimDistinct 𝒱 : Filter (ℕ × S)) (injectiveEqAlgebraMap u) := by
+    LabelRadiusTendstoZero (A := fun z : ℕ × S => 𝒜 z.2) (isHomogeneousEqMatrix elimDistinct 𝒱 : Filter (ℕ × S)) (injectiveEqAlgebraMap u) := by
   intro c
   obtain ⟨B, hB⟩ := h c
   have h0 : Tendsto (fun z : ℕ × S => (1 : ℝ) / (z.1 + 1)) (isHomogeneousEqMatrix elimDistinct 𝒱) (𝓝 0) :=
     tendstoInProof_8 (.of_forall fun _ => tendsto_const_nhds) tendstoGtLam_20
-  refine squeeze_zero' (.of_forall fun z => mvPolynomialMatrix.valueNonneg_30 _) ?_ (by simpa using h0.const_mul B)
+  refine squeeze_zero' (.of_forall fun z => PlanarTensorFamily.valueNonneg_30 _) ?_ (by simpa using h0.const_mul B)
   refine filterIff_3.2 (.of_forall fun m => hB.mono fun σ hσ => ?_)
-  show ((u c σ).evalIff (1 / ((m : ℝ) + 1))).idealMembership ≤ B * ((m : ℝ) + 1)⁻¹
-  rw [mvPolynomialMatrix.evalIffEqMul_3 _ (by positivity), one_div, mul_comm]
+  show ((u c σ).rescale (1 / ((m : ℝ) + 1))).labelRadius ≤ B * ((m : ℝ) + 1)⁻¹
+  rw [PlanarTensorFamily.evalIffEqMul_3 _ (by positivity), one_div, mul_comm]
   exact mul_le_mul_of_nonneg_right hσ (by positivity)
 
 omit [∀ σ, Fintype (𝒜 σ)] in
 private theorem IdealMembershipCondition.iocLeB (h : IdealMembershipCondition (𝒱 : Filter S) u) {ι : Type} [Fintype ι] (c : ι → C) :
-    ∃ B, ∀ᶠ σ in (𝒱 : Filter S), ∀ i, (u (c i) σ).idealMembership ≤ B := by
+    ∃ B, ∀ᶠ σ in (𝒱 : Filter S), ∀ i, (u (c i) σ).labelRadius ≤ B := by
   choose B hB using fun i => h (c i)
   obtain ⟨M, hM⟩ := Finite.exists_le B
   exact ⟨M, eventually_all.2 fun i => (hB i).mono fun σ hσ => hσ.trans (hM i)⟩
 
 private theorem IocEvalIffCondition.iocLeB (h : IocEvalIffCondition F (𝒱 : Filter S) u t) {ι κ : Type} [Fintype ι]
     [Fintype κ] (c : ι → C) (r : κ → R) : ∃ B, ∀ η ∈ Set.Ioc (0 : ℝ) 1, ∀ᶠ σ in (𝒱 : Filter S),
-      ∀ k i, (evalEqZero 1 ((t (r k) σ).evalIff η) ((u (c i) σ).evalIff η)).ex F 1 ≤ B := by
+      ∀ k i, (normalizedDiagPairing 1 ((t (r k) σ).rescale η) ((u (c i) σ).rescale η)).ex F 1 ≤ B := by
   choose B hB using fun p : κ × ι => h (c p.2) (r p.1)
   obtain ⟨M, hM⟩ := Finite.exists_le B
   refine ⟨M, fun η hη => ?_⟩
@@ -93,7 +93,7 @@ private theorem iocMembership (hu : IdealMembershipCondition (𝒱 : Filter S) u
       (∀ η ∈ Set.Ioc (0 : ℝ) 1, Tendsto (val F u t b a m η) 𝒱 (𝓝 (G η))) ∧
         Tendsto G (𝓝[>] 0) (𝓝 L) := by
   obtain ⟨B, hB⟩ := iocLeB_2 b a m hu ht hb
-  have h0 : ∀ η σ, 0 ≤ val F u t b a m η σ := fun _ _ => kroneckerMapTraceEnd.valueNonneg_16 _ _ _
+  have h0 : ∀ η σ, 0 ≤ val F u t b a m η σ := fun _ _ => WeightedLabelledTensor.valueNonneg_16 _ _ _
   have hG : ∀ η ∈ Set.Ioc (0 : ℝ) 1,
       Tendsto (val F u t b a m η) 𝒱 (𝓝 (ultralimit 𝒱 (val F u t b a m η))) := fun η hη =>
     tendstoTendstoGt 𝒱 ((hB η hη).mono fun σ h => abs_le.2 ⟨by linarith [h0 η σ], h⟩)

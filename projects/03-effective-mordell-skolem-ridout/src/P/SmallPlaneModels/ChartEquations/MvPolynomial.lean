@@ -1,5 +1,5 @@
 module
-public import P.SmallPlaneModels.ChartEquations.DerivIdealSheafIteratePowLe
+public import P.SmallPlaneModels.ChartEquations.RingAndMatrixSizeBounds
 
 @[expose] public section
 

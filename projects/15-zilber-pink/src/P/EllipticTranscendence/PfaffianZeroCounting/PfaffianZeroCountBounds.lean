@@ -10,7 +10,7 @@ import P.EllipticTranscendence.PfaffianZeroCounting.AckMembershipElimMap
 import P.EllipticTranscendence.PfaffianZeroCounting.Box
 import P.EllipticTranscendence.PfaffianZeroCounting.Small
 import P.EllipticTranscendence.PfaffianZeroCounting.AlgStepMap
-import P.EllipticTranscendence.PfaffianZeroCounting.DerivIdealSheafIteratePowLe
+import P.EllipticTranscendence.PfaffianZeroCounting.WNilPowLeSpanMonomials
 import P.EllipticTranscendence.PfaffianZeroCounting.TopSubmodule
 
 set_option autoImplicit false

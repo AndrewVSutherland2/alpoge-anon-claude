@@ -380,7 +380,7 @@ theorem castNonnegCoefficientNorm : NumberFieldMvPolynomialCondition_27 := by
   have logMax_18 : house ((((mvPolynomialDvdAeval (j : 𝓞 F) G).coeff i : 𝓞 F)) : F) ≤
       (q + 1) * (Real.exp B * ((j : ℝ) + 1) ^ q) :=
     (houseLeSupportHouse _ _).trans (houseLeSupportHouse_3 j hG hc)
-  have differentiableOnEqExp : varLocalHeight ((mvPolynomialDvdAeval (j : 𝓞 F) G).coeff i) ≤
+  have argumentInProof_397 : varLocalHeight ((mvPolynomialDvdAeval (j : 𝓞 F) G).coeff i) ≤
       Real.log ((q + 1) * (Real.exp B * ((j : ℝ) + 1) ^ q)) := by
     unfold varLocalHeight
     exact Real.log_le_log (by positivity) (max_le coefficientNormInProof logMax_18)

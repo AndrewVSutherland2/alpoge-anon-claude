@@ -41,7 +41,7 @@ theorem existsRangeInclusion (l1 : ComplexStructureFacts) (logLeMul : ModelSeque
     rw [cardEqAdd, castInProof_10, Fin.sum_univ_zero, add_zero, castInProof_3, rangeInclusionCast]; simp only [c, derivationCast]
   have pMemIdeal : ∀ τ ∈ pNeEval g, c.subringMvPolynomial_3 τ (π τ) := fun τ t => matrixMembershipSubIff c l1 t ((hπ τ t).trans (io _).symm)
   have o := pMemIdeal _ t₀
-  have m : π τ₀ ∈ pts L := open SymplecticEmbeddingZilberPink.VecDotProductVecVecEqZeroIffTheory in
+  have m : π τ₀ ∈ periodPoints L := open SymplecticEmbeddingZilberPink.VecDotProductVecVecEqZeroIffTheory in
     ⟨expIdentity c (matrixIdentity_453 l1 o), .of_dotProduct_mulVec_pos (wIdentity_2 matrixCastEq (addEqZero _)) fun y y0Impl => by
       rw [star_trivial, neg_mulVec, dotProduct_neg, ← mulVec_mulVec, traceIdentity, ← trace_neg, ← mul_neg]
       refine tracePos (posDefInProof_10 l1 logLeMul o) ?_ fun e => y0Impl (h.injectiveRangeInclusion ((xEqZero_4 (h.castMatrix y) fun u _ => ?_).trans (map_zero _).symm))

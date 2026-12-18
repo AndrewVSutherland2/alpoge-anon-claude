@@ -63,8 +63,8 @@ structure NeZeroAlgebraicNumbersDivisorsData {w : PairMemDomUpperData L} {sc : U
   curBound : D.saturatedFiltration.ringHomEqSupport ≤ k * divisorsImage.D₁ + err
   cardBound_7 : 3 * radius (D.saturatedFiltration.fiber (0, 1)) ≤ err
   hSqrtLePow : Real.sqrt divisorsImage.rangeIoiDivisorsImage_2 ≤ g.β * sc.T ^ 3
-  neg : ∀ evalFinrankIdentity : FamElimInrDepNilData, radius (evalFinrankIdentity.top w.W) ^ 2 ≤ 3 * sc.T →
-    -(k * rangeIoi_3 sc.n divisorsImage.b) - err / (g.β * sc.T ^ 2) ≤ ∑ v, conePairing (D.z v) (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W)
+  neg : ∀ evalFinrankIdentity : RenamedBlock, radius (evalFinrankIdentity.top w.W) ^ 2 ≤ 3 * sc.T →
+    -(k * rangeIoi_3 sc.n divisorsImage.b) - err / (g.β * sc.T ^ 2) ≤ ∑ v, conePairing (D.z v) (evalFinrankIdentity.smulNegCoordinateFiltration w.W)
   hLogLePow_2 : ∀ u : 𝓞 L, (∀ v, divisorsImage.τ • u ≠ (cN v : 𝓞 L)) → Real.log (1 + NumberField.house (u : L)) ≤ sc.T ^ 2 →
     ∀ t : ℝ, 1 ≤ t → t ≤ g.β * sc.T ^ 2 →
     ∀ (Θ : Type) [Fintype Θ] [DecidableEq Θ], (Fintype.card Θ : ℝ) ≤ Real.exp (2 * sc.T) →

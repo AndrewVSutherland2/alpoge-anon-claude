@@ -97,10 +97,10 @@ theorem mulIdentity_1197 {R : Type} [CommRing R] (p : Fin 3 → R) :
   fin_cases j <;> fin_cases m <;> simp [matrixInProof_491, colIdentity, Pi.single_apply]
 
 theorem subNeZeroHa : UnlikelyIntersections.S.CharZeroDerivationCondition_17 := by
-  intro C K _ _ _ _ t l s r δ δ' hs hAlgebraMapNeZero hl1Impl
+  intro C K _ _ _ _ t l s r δ δ' hs argumentInProof_405 hl1Impl
   have hLogEqLogNonneg_7 : l - 1 ≠ 0 := sub_ne_zero.2 hl1Impl
-  have ha := uniformPointsSucc δ l hAlgebraMapNeZero hl1Impl
-  have ha' := uniformPointsSucc δ' l hAlgebraMapNeZero hl1Impl
+  have ha := uniformPointsSucc δ l argumentInProof_405 hl1Impl
+  have ha' := uniformPointsSucc δ' l argumentInProof_405 hl1Impl
   ext j
   fin_cases j <;> simp [omega, colIdentity, Derivation.commutator_apply] <;>
     simp only [map_add, map_sub, map_neg, Derivation.leibniz, Derivation.leibniz_div,
@@ -109,7 +109,7 @@ theorem subNeZeroHa : UnlikelyIntersections.S.CharZeroDerivationCondition_17 := 
     simp only [IsogenyEstimates.a] <;> field_simp <;> ring
 
 theorem subNeZeroMulIdentity : UnlikelyIntersections.S.CharZeroDerivationCondition_21 := by
-  intro C K _ _ _ _ t l s r δ hs hAlgebraMapNeZero hl1Impl
+  intro C K _ _ _ _ t l s r δ hs argumentInProof_405 hl1Impl
   have hLogEqLogNonneg_7 : l - 1 ≠ 0 := sub_ne_zero.2 hl1Impl
   rw [mulIdentity_1197]
   ext i j
@@ -127,7 +127,7 @@ theorem subNeZero_8 : UnlikelyIntersections.S.CharZeroDerivationCondition_31 := 
   have hERk_6 := mapAddMapSub C F D t P Q R e2 hQR hP hQ hR h2
   have u0 : e1 - e0 ≠ 0 := sub_ne_zero.2 (Ne.symm h01Impl)
   have v0 : e2 - e0 ≠ 0 := sub_ne_zero.2 (Ne.symm hAddSubgroupBound)
-  have finsuppStrictBound : e2 - e1 ≠ 0 := sub_ne_zero.2 (Ne.symm h12)
+  have argumentInProof_399 : e2 - e1 ≠ 0 := sub_ne_zero.2 (Ne.symm h12)
   have hSubNeSubNeZero : e0 ^ 2 + e0 * e1 + e1 ^ 2 = 3 * Q := by
     have h3 : (e0 - e1) * (e0 ^ 2 + e0 * e1 + e1 ^ 2 - 3 * Q) = 0 := by
       linear_combination h0 - h1
@@ -158,7 +158,7 @@ theorem subNeZero_8 : UnlikelyIntersections.S.CharZeroDerivationCondition_31 := 
   · intro h
     have h3 := hl1Impl
     rw [h, sub_self] at h3
-    exact div_ne_zero finsuppStrictBound u0 h3.symm
+    exact div_ne_zero argumentInProof_399 u0 h3.symm
   · rw [ha, hl, hs]
     simp only [map_add, map_sub, map_neg, Derivation.leibniz, Derivation.leibniz_div,
       Derivation.leibniz_inv, Derivation.leibniz_pow, Derivation.map_one_eq_zero, noIndexEqZero, valueEqZero_1293,
@@ -207,7 +207,7 @@ theorem unfoldAlgebraicIndependentLe {C E : Type} [Field C] [Field E] [Algebra C
     _ = (AlgebraicIndependent.matroid C E).eRk B := Matroid.eRk_closure_eq _ _
 
 theorem isAlgebraicInProof_77 {C E : Type} [Field C] [Field E] [CharZero E] [Algebra C E] {l : E}
-    (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) (S : Subalgebra C E) (hx : symInProof l ∈ S) : IsAlgebraic S l := by
+    (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1) (S : Subalgebra C E) (hx : symInProof l ∈ S) : IsAlgebraic S l := by
   have hLogEqLogNonneg_7 : l - 1 ≠ 0 := sub_ne_zero.2 hl1Impl
   let RowSubmoduleCondition : S := ⟨symInProof l, hx⟩
   refine ⟨256 * (Polynomial.X ^ 2 - Polynomial.X + 1) ^ 3 -
@@ -233,11 +233,11 @@ theorem rangeLeCard_7 {ι F : Type} [Fintype ι] (s : ι → F) :
   rw [Set.encard_univ, ENat.card_eq_coe_fintype_card]
 
 theorem rangeIsAlgebraic : UnlikelyIntersections.S.CharZeroSymCondition := by
-  intro C F _ _ _ _ ι _ t l s r x hAlgebraMapNeZero hl1Impl hx
+  intro C F _ _ _ _ ι _ t l s r x argumentInProof_405 hl1Impl hx
   have hLogLeLx : setTrdeg C (Set.range l) ≤ setTrdeg C (Set.range x) := by
     apply unfoldAlgebraicIndependentLe
     rintro _ ⟨i, rfl⟩
-    exact isAlgebraicInProof_77 (hAlgebraMapNeZero i) (hl1Impl i) _ (by rw [← hx i]; exact Algebra.subset_adjoin ⟨i, rfl⟩)
+    exact isAlgebraicInProof_77 (argumentInProof_405 i) (hl1Impl i) _ (by rw [← hx i]; exact Algebra.subset_adjoin ⟨i, rfl⟩)
   have hs : setTrdeg C (Set.range s) ≤ Fintype.card ι :=
     (Matroid.eRk_le_encard _ _).trans (rangeLeCard_7 s)
   have hr : setTrdeg C (Set.range r) ≤ Fintype.card ι :=
@@ -406,11 +406,11 @@ theorem haveICharZero_10 (lamInProof_83 : UnlikelyIntersections.S.IsAlgClosedCha
   let f2 : ι → E := fun i => -pairIdentity i - f1 i
   have hA : ∀ f : F, algebraMap E (AlgebraicClosure F) (algebraMap F E f) =
       algebraMap F (AlgebraicClosure F) f := fun f => (IsScalarTower.algebraMap_apply F E _ f).symm
-  have rEqZero : ∀ i, algebraMap E (AlgebraicClosure F) (pairIdentity i) = e0 i := fun i => rfl
+  have argumentInProof_438 : ∀ i, algebraMap E (AlgebraicClosure F) (pairIdentity i) = e0 i := fun i => rfl
   have hf1 : ∀ i, algebraMap E (AlgebraicClosure F) (f1 i) = e1 i := fun i => rfl
   have hc0 : ∀ i, pairIdentity i ^ 3 - 3 * MvPolynomialIsAlgClosedCondition i * pairIdentity i + 2 * RE i = 0 := fun i => by
     apply (algebraMap E (AlgebraicClosure F)).injective
-    simp only [map_add, map_sub, map_mul, map_pow, map_ofNat, map_zero, MvPolynomialIsAlgClosedCondition, RE, hA, rEqZero]
+    simp only [map_add, map_sub, map_mul, map_pow, map_ofNat, map_zero, MvPolynomialIsAlgClosedCondition, RE, hA, argumentInProof_438]
     exact (he i).1
   have hc1 : ∀ i, f1 i ^ 3 - 3 * MvPolynomialIsAlgClosedCondition i * f1 i + 2 * RE i = 0 := fun i => by
     apply (algebraMap E (AlgebraicClosure F)).injective
@@ -419,18 +419,18 @@ theorem haveICharZero_10 (lamInProof_83 : UnlikelyIntersections.S.IsAlgClosedCha
   have hc2Impl : ∀ i, f2 i ^ 3 - 3 * MvPolynomialIsAlgClosedCondition i * f2 i + 2 * RE i = 0 := fun i => by
     apply (algebraMap E (AlgebraicClosure F)).injective
     simp only [map_add, map_sub, map_mul, map_pow, map_ofNat, map_zero, map_neg, MvPolynomialIsAlgClosedCondition, RE, hA,
-      rEqZero, hf1, f2]
+      argumentInProof_438, hf1, f2]
     exact (he i).2.2.1
   have symbolInProof_5 : ∀ i, pairIdentity i ≠ f1 i := fun i h => (he i).2.2.2.1 (by
     have h2 := congrArg (algebraMap E (AlgebraicClosure F)) h
-    rwa [rEqZero, hf1] at h2)
+    rwa [argumentInProof_438, hf1] at h2)
   have hPairIdentityDistinct : ∀ i, pairIdentity i ≠ f2 i := fun i h => (he i).2.2.2.2.1 (by
     have h2 := congrArg (algebraMap E (AlgebraicClosure F)) h
-    simp only [f2, map_sub, map_neg, rEqZero, hf1] at h2
+    simp only [f2, map_sub, map_neg, argumentInProof_438, hf1] at h2
     exact h2)
   have hPowEqDivLeDivOfNonnegLeft : ∀ i, f1 i ≠ f2 i := fun i h => (he i).2.2.2.2.2 (by
     have h2 := congrArg (algebraMap E (AlgebraicClosure F)) h
-    simp only [f2, map_sub, map_neg, rEqZero, hf1] at h2
+    simp only [f2, map_sub, map_neg, argumentInProof_438, hf1] at h2
     exact h2)
   have hPowDistinct_12 : ∀ i, MvPolynomialIsAlgClosedCondition i ^ 3 ≠ RE i ^ 2 := fun i h =>
     hQR i ((algebraMap F E).injective (by simpa only [map_pow] using h))

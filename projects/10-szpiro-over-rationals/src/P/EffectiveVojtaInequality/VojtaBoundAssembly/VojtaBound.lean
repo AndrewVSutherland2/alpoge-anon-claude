@@ -95,28 +95,28 @@ def baseBound (B blockSizeImpl : ℕ → ℕ) (k : ℕ) : ℕ :=
 def vojtaBound (B blockSizeImpl : ℕ → ℕ) : ℕ → ℕ := jump^[7] (baseBound B blockSizeImpl)
 
 def ValuationConditionBaseBoundCondition : Prop := ∀ B blockSizeImpl : ℕ → ℕ, CardCondition_5 B → BlockSizeCardCondition blockSizeImpl →
-  ValuationCondition (baseBound B blockSizeImpl) ∧ CardCondition_16 (baseBound B blockSizeImpl)
+  IsGrowthFunction (baseBound B blockSizeImpl) ∧ CardCondition_16 (baseBound B blockSizeImpl)
 def LiftCardConditionCondition_2 : Prop := ∀ G G', Lift G G' → NumberFieldQuotOfSizeCondition G'
 def LiftCardConditionCondition_3 : Prop := ∀ G G', Lift G G' → MvPolynomialCardCondition_9 G'
 def LiftCardConditionCondition : Prop := ∀ G G', Lift G G' → NumberFieldCardCondition_2 G'
-def CardConditionCondition_4 : Prop := ∀ G G', ClosedConditionDimCondition 3 G G' → SizeCalculus.ModelCondition G'
-def CardConditionCondition_3 : Prop := ∀ G G', ClosedConditionDimCondition 3 G G' → CardCondition_16 G → ModelIdealCondition_2 G'
-def ModelConditionCondition_6 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → ChainLiftValidData G SizeCalculus.ModelCondition → ChainLiftValidData G ModelIdealCondition_2 → MvPolynomialCardCondition_22 G'
-def ModelConditionCondition_8 : Prop := ∀ G G', ClosedConditionDimCondition 2 G G' → NumberFieldCardCondition_2 G → MvPolynomialCardCondition_22 G → MvPolynomialCardCondition_25 G'
-def ModelConditionCondition_4 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → ChainLiftValidData G SizeCalculus.ModelCondition → ChainLiftValidData G MvPolynomialCardCondition_25 → ArithmeticAllDegreesFormCondition_8 G'
+def CardConditionCondition_4 : Prop := ∀ G G', JumpLift 3 G G' → SizeCalculus.ModelCondition G'
+def CardConditionCondition_3 : Prop := ∀ G G', JumpLift 3 G G' → CardCondition_16 G → ModelIdealCondition_2 G'
+def ModelConditionCondition_6 : Prop := ∀ G G', JumpLift 1 G G' → HoldsAbove G SizeCalculus.ModelCondition → HoldsAbove G ModelIdealCondition_2 → MvPolynomialCardCondition_22 G'
+def ModelConditionCondition_8 : Prop := ∀ G G', JumpLift 2 G G' → NumberFieldCardCondition_2 G → MvPolynomialCardCondition_22 G → MvPolynomialCardCondition_25 G'
+def ModelConditionCondition_4 : Prop := ∀ G G', JumpLift 1 G G' → HoldsAbove G SizeCalculus.ModelCondition → HoldsAbove G MvPolynomialCardCondition_25 → ArithmeticAllDegreesFormCondition_8 G'
 
-theorem vojtaBoundBlockSize (bGt : ValuationConditionJumpCondition) (base : ValuationConditionBaseBoundCondition) (next : LiftCardConditionCondition) (size : CardConditionCondition_4) (gate : CardConditionCondition_3)
+theorem vojtaBoundBlockSize (bGt : GrowthIterationLaws) (base : ValuationConditionBaseBoundCondition) (next : LiftCardConditionCondition) (size : CardConditionCondition_4) (gate : CardConditionCondition_3)
     (step : ModelConditionCondition_6) (algebraicIndependentGtIdeal : ModelConditionCondition_8) (argumentInProof_161 : ModelConditionCondition_4) {B blockSizeImpl : ℕ → ℕ}
     (maxInProof_9 : CardCondition_5 B) (pass : BlockSizeCardCondition blockSizeImpl) : ArithmeticAllDegreesFormCondition_8 (vojtaBound B blockSizeImpl) := by
   obtain ⟨h₀, hc⟩ := base B blockSizeImpl maxInProof_9 pass
   unfold vojtaBound
   generalize baseBound B blockSizeImpl = G at h₀ hc
-  have up : ∀ i j, ClosedConditionDimCondition i G (jump^[i + j] G) := (bGt _ h₀).2.2.2.2.2.2.2.2.2.1
-  have good : ∀ i, ValuationCondition (jump^[i] G) := fun i => by
+  have up : ∀ i j, JumpLift i G (jump^[i + j] G) := (bGt _ h₀).2.2.2.2.2.2.2.2.2.1
+  have good : ∀ i, IsGrowthFunction (jump^[i] G) := fun i => by
     induction i with
     | zero => exact h₀
     | succ i ih => rw [Function.iterate_succ_apply']; exact (bGt _ ih).2.2.1
-  have mid : ∀ i j, ClosedConditionDimCondition j (jump^[i] G) (jump^[j + i] G) := fun i j =>
+  have mid : ∀ i j, JumpLift j (jump^[i] G) (jump^[j + i] G) := fun i j =>
     ⟨good i, fun b => by rw [Function.iterate_add_apply]⟩
   have hs : MvPolynomialCardCondition_22 (jump^[4] G) :=
     step _ _ (mid 3 1) (fun _ h => size _ _ ⟨h₀, h⟩) fun _ h => gate _ _ ⟨h₀, h⟩ hc

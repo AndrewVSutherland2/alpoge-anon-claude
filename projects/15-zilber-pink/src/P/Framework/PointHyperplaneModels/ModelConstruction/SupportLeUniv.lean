@@ -56,7 +56,7 @@ theorem coordInProof_8 {n n' : M.F} (h : L2Filtration.IsOpposite n n') (hk : ∀
   | empty => rw [coordEqBot, botEqZero_5 hQ]; exact (h.sEqStep _).2 (evalIff_2 _ _)
   | insert i s hi ih =>
     rw [coordIdentity_6, epsilonSpecIsomorphicEq hQ (coordIff_2.not.2 hi)]
-    exact (h.sEqStep _).2 (IdealIndRenameBindData.box h ((h.sEqStep _).1 (hk i)) ((h.sEqStep _).1 ih))
+    exact (h.sEqStep _).2 (ConePairingsCancelAt.box h ((h.sEqStep _).1 (hk i)) ((h.sEqStep _).1 ih))
 omit hQ in
 theorem eqOrNeFix {G : PointHyperplaneModel a} (h : Q.AtTopCondition_3 G) (i : ℕ) : G.IsBalancedAt 0 (Q.F (e p i)) := by
   obtain hi | hi := lt_or_ge i 2

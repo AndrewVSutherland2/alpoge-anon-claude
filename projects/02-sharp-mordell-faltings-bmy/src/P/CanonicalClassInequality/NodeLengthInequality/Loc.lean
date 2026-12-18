@@ -26,7 +26,7 @@ structure Loc (V : ValuationSubring F) (N : ℕ) (κ : Fin ρ → Ω) (E G G' : 
   sub : ∀ v ∈ G', v ∈ aevalIdentity_2 V u {p} ⊔ aevalIdentity_2 V (u * ξ) E
   gen : u • p ∈ Submodule.span V G' ⊔ aevalIdentity_2 V (u * ξ) E
 
-section IsGoodRule
+section ValuationCondition
 
 variable (t : Ω) (E : Ext Ω F ρ r) (n N : ℕ) (b : Valuation Ω ℝ≥0) (d d' : Finset (ExplicitConstantsFormCarrier Ω F ρ))
 
@@ -53,7 +53,7 @@ def ValuationCondition (y : ℝ) : Prop :=
 
 def ValuationSubringCondition_14 (i : ExplicitConstantsFormCarrier Ω F ρ) : Prop := ∀ V : ValuationSubring F, ValuationConditionConjCondition b V → i.g ∈ weierstrassPIdentity (valuationLtIsAlgebraic d) V
 
-end IsGoodRule
+end ValuationCondition
 
 section Model
 

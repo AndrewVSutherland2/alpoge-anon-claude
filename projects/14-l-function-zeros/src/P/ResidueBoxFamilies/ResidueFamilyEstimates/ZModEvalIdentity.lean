@@ -29,7 +29,7 @@ theorem zModEvalIdentity {sc : UltrafilterTendstoAtTopRepData} (hscImpl : Residu
     (h : Le zMod_2 ξ Y δ) (hξ : distLeAdd ξ S Λ e) (hS : Real.log (∏ α, (Q α : ℝ)) ≤ S)
     (hQ' : ∀ α, (q' α : ℝ) * sc.T ^ 4 ≤ Q' α)
     (hq : ∀ α β, 3 ^ r * (r + 1) * (q' β : ℝ) * sc.T ^ 4 ≤ q α)
-    (differentiableOnEqExp : Real.log (∏ α, (Q' α : ℝ)) + Real.log (∏ α, (Q α : ℝ)) ≤ sc.T ^ (1 / 100 : ℝ))
+    (argumentInProof_397 : Real.log (∏ α, (Q' α : ℝ)) + Real.log (∏ α, (Q α : ℝ)) ≤ sc.T ^ (1 / 100 : ℝ))
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) :
     Le zMod_2 (evalIdentity_2 Q' v ρ₀ ξ) (evalIdentity_2 q' v ρ₀ Y)
       (δ + e + Λ * toFunToLex (sc.T ^ (-3 : ℝ)) S + ResidueFamilyEstimates.oneInProof sc 5) := by

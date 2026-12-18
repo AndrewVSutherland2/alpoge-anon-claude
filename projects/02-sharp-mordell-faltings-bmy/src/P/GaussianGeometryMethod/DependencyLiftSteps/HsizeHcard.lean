@@ -236,17 +236,17 @@ theorem hsizeHcard_2 : HeightTransferCondition_7 := by
     linarith
   have hByIdentity_2 : N * (K.μ / (K.Q : ℝ) ^ 20) + N * K.S.lamBinEntropy_2 ≤ K.μ := by
     have hμ := hN.valueNonneg_10
-    have hAlgebraMapNeZero := hN.lamBinEntropy_2.1
+    have argumentInProof_405 := hN.lamBinEntropy_2.1
     have h1 : (N : ℝ) * (K.μ / (K.Q : ℝ) ^ 20) ≤ K.μ / (K.Q : ℝ) ^ 4 :=
       (mul_le_mul_of_nonneg_right hPowIdentity_183 (div_nonneg hμ (hN.powStrictBound_2 20).le)).trans_eq
         (hN.powIdentity_15 K.μ (by norm_num : 20 = 4 + 16))
     have h2 : 100 * (K.μ / (K.Q : ℝ) ^ 4) ≤ K.μ / (K.Q : ℝ) ^ 0 := hN.powBoundInProof_20 hμ (by norm_num)
     rw [pow_zero, div_one] at h2
-    have h3 : (N : ℝ) * K.S.lamBinEntropy_2 ≤ (K.Q : ℝ) ^ 16 * K.S.lamBinEntropy_2 := mul_le_mul_of_nonneg_right hPowIdentity_183 hAlgebraMapNeZero
+    have h3 : (N : ℝ) * K.S.lamBinEntropy_2 ≤ (K.Q : ℝ) ^ 16 * K.S.lamBinEntropy_2 := mul_le_mul_of_nonneg_right hPowIdentity_183 argumentInProof_405
     have h4 : 100 * (K.Q : ℝ) ^ 16 ≤ (K.Q : ℝ) ^ 20 := hN.powLeF (by norm_num)
     have h5 := hN.lamBinEntropy_2.2.1
     have h6Impl : 100 * ((K.Q : ℝ) ^ 16 * K.S.lamBinEntropy_2) ≤ (K.Q : ℝ) ^ 20 * K.S.lamBinEntropy_2 := by
-      have := mul_le_mul_of_nonneg_right h4 hAlgebraMapNeZero
+      have := mul_le_mul_of_nonneg_right h4 argumentInProof_405
       linarith
     linarith
   obtain ⟨B, hB, hq⟩ := hSingle_7

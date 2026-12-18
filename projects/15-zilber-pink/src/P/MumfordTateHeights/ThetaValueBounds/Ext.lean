@@ -11,7 +11,7 @@ open SiegelModularVarieties.MumfordTateBounds (subalgebraInProof DerivationMvPol
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 
-def FiniteDimensionalMvPolynomial (M : ℕ) (T : Pt (g + r)) (k : snocLast) (X : ℝ) : Prop := T ∈ detEqUniv g r ∧ FiniteDimensional ℚ k ∧ ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ k ∧
+def FiniteDimensionalMvPolynomial (M : ℕ) (T : Pt (g + r)) (k : snocLast) (X : ℝ) : Prop := T ∈ upperLeftSiegelDomain g r ∧ FiniteDimensional ℚ k ∧ ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ k ∧
   SubmoduleMatrixCondition k (co M T) ∧ Module.finrank ℚ k ≤ X ∧ sInfAlg (rtImpl (co M T)) ≤ X
 def polynomialMvPolynomial_3 (T : Pt (g + r)) (x : idealMvPowerSeries_2 g → ℝ) (m : Fin r → ℤ) : ℂ :=
   valuationStrictBound_2 (rankLeMinpoly T) x (morGt T *ᵥ ThetaFunctions.toSubmoduleInProof m) * ex (((fun j => (m j : ℂ)) ⬝ᵥ ssImpl T *ᵥ fun j => (m j : ℂ)) / 2)
@@ -32,10 +32,10 @@ def SubalgebraFinrankCondition_8 : Prop := ∀ g (c : ℝ), 0 < c → PrimesPmin
 def IsHomogeneousAevalCondition : Prop := ∀ g, PrimesPminLogPminData fun M => ∃ C : ℕ, ∀ (τ : Pt g) k, subalgebraInProof M k τ → ∃ k₁ : snocLast, FiniteDimensional ℚ k₁ ∧ k ≤ k₁ ∧
   Module.finrank ℚ k₁ ≤ C * Module.finrank ℚ k ^ 2 ∧ ∀ r (v : OptimalSubvarieties.subringInProof_9 g r ℝ) k', k₁ ≤ k' →
     (∀ j, SubmoduleMatrixCondition k' (isAlgClosedIsLocalRing (-J (Fin g) ℤ) (MumfordTateBounds.intermediateFieldInProof_9 τ) M (vᵀ j))) → ToSubmoduleMatrixCondition (-J (Fin g) ℤ) (MumfordTateBounds.intermediateFieldInProof_9 τ) k' v
-def SubmoduleSubmonoidMatrixCondition : Prop := ∀ g, ∃ e : ℕ, ∀ r M, 4 ∣ M → 0 < M → ∀ T ∈ detEqUniv g r, ∀ c₀, spanBound M (rankLeMinpoly T) c₀ ≠ 0 →
+def SubmoduleSubmonoidMatrixCondition : Prop := ∀ g, ∃ e : ℕ, ∀ r M, 4 ∣ M → 0 < M → ∀ T ∈ upperLeftSiegelDomain g r, ∀ c₀, spanBound M (rankLeMinpoly T) c₀ ≠ 0 →
   ∀ (N n : ℕ) (x : idealMvPowerSeries_2 g → ℤ) (m : Fin r → ℤ), 0 < N → ∑ j, |m j| ≤ n → Le (e * (n ^ 2 + 1))
     ![polynomialMvPolynomial_3 T (ThetaFunctions.finrankIdentity N x) m / spanBound M (rankLeMinpoly T) c₀] ((fun p : Fin 2 × _ => ![1, 1 / 2] p.1 * rtImpl (co M T) p.2) ^ (e * (n ^ 2 + 1)))
-def MvPolynomialNumberFieldCondition_7 : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ r, 0 < r → ∀ T ∈ detEqUniv g r, ∀ (k : snocLast) σ, ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ k → SubmoduleMatrixCondition k (co M T) → subgroupRingAut k σ →
+def MvPolynomialNumberFieldCondition_7 : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ r, 0 < r → ∀ T ∈ upperLeftSiegelDomain g r, ∀ (k : snocLast) σ, ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ k → SubmoduleMatrixCondition k (co M T) → subgroupRingAut k σ →
   ∃ u, SrcTgtPureClsData σ T T u
 def NumberFieldFiniteDimensional : Prop := ∀ g r M, 0 < M → ∃ c : ℕ, ∀ (T : Pt (g + r)) (k : snocLast) [NumberField k] (N : ℕ) (𝓜 : Finset (Fin r → ℤ)),
   0 < N → (∀ σ, subgroupRingAut k σ → ∃ u, SrcTgtPureClsData σ T T u) → ∃ k' : snocLast, FiniteDimensional ℚ k' ∧ k ≤ k' ∧
@@ -56,7 +56,7 @@ def C2Impl : Prop := ∀ g r, ∃ c : ℕ, ∀ (U : Submodule ℚ (OptimalSubvar
   (∀ l, NegZeroBoxCondition (χ l) U ∧ ∀ i j, |χ l i j| ≤ (X + 2) ^ c) ∧ ∀ (s : Pt r) (Y n : ℕ), 0 < n → n ≤ Y → s.IsSymm → X ≤ Y → (∀ i j, |(s i j).re| ≤ Y) →
     ValuationSubmonoidCondition (replicateRow Unit fun l => (n : ℂ) * ((χ l).map Int.cast * s).trace) Y → ∃ (q : ℕ) (s₀ : subalgebraInProof_3 r ℤ) (L : _), 0 < q ∧
       q ≤ (Y + 2) ^ c ∧ (∀ i j, |s₀ i j| ≤ (Y + 2) ^ c) ∧ SubmoduleSpanCondition L ((Y + 2) ^ c) ∧ IsSymmMatrixCondition_5 s U (algebraMapIdentity_5 q s₀) L
-def MorGtMulMembershipCondition : Prop := ∀ g r, ∀ T ∈ detEqUniv g r, ∀ v₀ U s₀ L, SubDepMatrixCondition (rankLeMinpoly T) (morGt T) v₀ U → IsSymmMatrixCondition_5 (intermediateFieldBound T v₀) U s₀ L →
+def MorGtMulMembershipCondition : Prop := ∀ g r, ∀ T ∈ upperLeftSiegelDomain g r, ∀ v₀ U s₀ L, SubDepMatrixCondition (rankLeMinpoly T) (morGt T) v₀ U → IsSymmMatrixCondition_5 (intermediateFieldBound T v₀) U s₀ L →
   numberFieldHeight (mulMembership 1 v₀ s₀) (OptimalSubvarieties.subDep T) (mk true (SiegelModularVarieties.subDep (rankLeMinpoly T)) U L)
 def SubmoduleSubringCondition_4 : Prop := ∀ g r (τ : Pt g) 𝔩 (U : Submodule ℚ (OptimalSubvarieties.subringInProof_9 g r ℚ)) L, PlaceSubmoduleCondition 𝔩 τ → ConstVarSaturationData (SiegelModularVarieties.subDep τ) U L → ∀ A,
   A ∈ (mk true (SiegelModularVarieties.subDep τ) U L).normalizer ⊓ LieSubalgebra.lieSpan ℚ _ {A | LowLieCondition A} ↔ ∃ c a, ∃ v ∈ U, ∃ S ∈ L,

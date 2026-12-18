@@ -1,5 +1,5 @@
 import Statements.IntegralPointsNumberFields
-import P.DiophantineApplications.CurveAndDistanceBounds.UniformBounds
+import P.DiophantineApplications.CurveAndDistanceBounds.UniformPointAndDistanceBounds
 
 namespace IntegralPointsNumberFieldsProof
 

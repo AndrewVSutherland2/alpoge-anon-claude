@@ -31,11 +31,11 @@ theorem aevalIdentity_3 {w : κ → L} {S : τ → κ} (F : FamImpl g (w ∘ S) 
     ⟨P, 1, boundedDegree_10 b, b1Impl, by simp, by rw [map_one, one_mul]⟩
   obtain ⟨W, p, d, z⟩ := adjoinMembership_2 o e
   have x : ∀ {j}, Le j (T 0 g) g := .subInProof_2 (xBound_2 0 g)
-  have l : 3 * g + 2 ≤ T 2 g := cMFieldProperties 2 0 (.add (.mul .ackBound x) .ackBound)
+  have l : 3 * g + 2 ≤ T 2 g := le_T_of_tower_bound 2 0 (.add (.mul .of_le_65536 x) .of_le_65536)
   replace s : Bounded (T 11 g) H := boundedDegree_10 s (addBound_16 l)
   refine ⟨W, boundedDegree_10 (g := 3 * (T 11 g + 1) ^ Nat.card (Option (τ ⊕ Λ)) + T 11 g) ⟨((totalDegree_le_of_dvd_of_isDomain d o).trans s.1).trans
-    (Nat.le_add_left _ _), (supportLeCard o d s.1).trans (by rw [pow_add 2]; exact Nat.mul_le_mul_left _ s.2)⟩ (cMFieldProperties 5 11 (.add (.mul .ackBound (.pow
-      (.add (.subInProof_2 le_rfl) .ackBound) (.subInProof_2 (boxInProof (le_trans ?_ l))))) (.subInProof_2 le_rfl))), fun Ω _ ψ u => ?_, fun Ω _ _ b t lam j h => ?_⟩
+    (Nat.le_add_left _ _), (supportLeCard o d s.1).trans (by rw [pow_add 2]; exact Nat.mul_le_mul_left _ s.2)⟩ (le_T_of_tower_bound 5 11 (.add (.mul .of_le_65536 (.pow
+      (.add (.subInProof_2 le_rfl) .of_le_65536) (.subInProof_2 (boxInProof (le_trans ?_ l))))) (.subInProof_2 le_rfl))), fun Ω _ ψ u => ?_, fun Ω _ _ b t lam j h => ?_⟩
   · rw [Nat.card_eq_fintype_card, Fintype.card_option, Fintype.card_sum]; omega
   · have : aeval (Sum.elim (C ∘ w) (X : Λ → MvPolynomial Λ L)) (constantCoeffEqAdd S P W) = 0 :=
       i ((hom φ _ (fun _ => rfl) fun _ => rfl).trans (((aevalIdentity_365 (φ ∘ C ∘ w) (φ ∘ X) S P W).trans z).trans (map_zero φ).symm))
@@ -48,9 +48,9 @@ theorem aevalIdentity_3 {w : κ → L} {S : τ → κ} (F : FamImpl g (w ∘ S) 
 omit [Fintype τ] in
 theorem analyticAtIdentity {k : ℕ} (h : 4 ≤ k) : arithmeticInProof_13 (g + 1) (T k g) ≤ T (k + 4) g := by
   have x : ∀ {j}, Le j (T 0 g) g := .subInProof_2 (xBound_2 0 g)
-  have a : 4 * (g + 3) ^ 3 ≤ T 4 g := cMFieldProperties 4 0 (.mul .ackBound (.pow (.add x .ackBound) .ackBound))
-  have b : g + 1 ≤ T 1 g := cMFieldProperties 1 0 (.add x .ackBound)
-  exact cMFieldProperties 4 k (.pow (.add (.add (.subInProof_2 le_rfl) (.subInProof_2 (boxInProof b))) .ackBound) (.subInProof_2 (boxInProof a)))
+  have a : 4 * (g + 3) ^ 3 ≤ T 4 g := le_T_of_tower_bound 4 0 (.mul .of_le_65536 (.pow (.add x .of_le_65536) .of_le_65536))
+  have b : g + 1 ≤ T 1 g := le_T_of_tower_bound 1 0 (.add x .of_le_65536)
+  exact le_T_of_tower_bound 4 k (.pow (.add (.add (.subInProof_2 le_rfl) (.subInProof_2 (boxInProof b))) .of_le_65536) (.subInProof_2 (boxInProof a)))
 theorem aevalIff_12 (lam : Λ → ℚ) (c : card Λ ≤ g) : ∃ (E : Type) (_ : Field E) (_ : NumberField E) (mu : Λ → E), MatrixSymCondition (T 31 g) mu ∧
     ∀ Q, Bounded g Q → (aeval lam Q = 0 ↔ aeval mu Q = 0) := by
   classical
@@ -58,18 +58,18 @@ theorem aevalIff_12 (lam : Λ → ℚ) (c : card Λ ≤ g) : ∃ (E : Type) (_ :
   have f := Set.finite_of_encard_le_coe n
   rw [f.encard_eq_coe_toFinset_card, Nat.cast_le] at n
   have x : ∀ {j k}, Le j (T k g) g := .subInProof_2 (xBound_2 _ g)
-  replace n := n.trans (addBound_16 (cMFieldProperties 1 0 (n := 1) (.add x (x.lamInProof_2 c))))
+  replace n := n.trans (addBound_16 (le_T_of_tower_bound 1 0 (n := 1) (.add x (x.lamInProof_2 c))))
   have m := fun Q => f.mem_toFinset (a := Q)
   generalize f.toFinset = U at n m
   obtain ⟨μ, b, o, c'⟩ : ∃ μ, Bounded (T 11 g) μ ∧ aeval lam μ ≠ 0 ∧ ∀ Q ∈ U.filter (aeval lam · ≠ 0), Q ∣ μ :=
-    ⟨_, boundedDegree_10 ((fromBlocksIdentity Λ _ g 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 (U.filter (aeval lam · ≠ 0)) id fun Q h => (m Q).1 (Finset.mem_filter.1 h).1).2
-      (cMFieldProperties 1 10 (.mul (.subInProof_2 ((U.card_filter_le _).trans n)) x)),
+    ⟨_, boundedDegree_10 ((boundedPolynomialClosure Λ _ g 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 (U.filter (aeval lam · ≠ 0)) id fun Q h => (m Q).1 (Finset.mem_filter.1 h).1).2
+      (le_T_of_tower_bound 1 10 (.mul (.subInProof_2 ((U.card_filter_le _).trans n)) x)),
       by rw [map_prod]; exact Finset.prod_ne_zero_iff.2 fun Q h => (Finset.mem_filter.1 h).2, fun Q => Finset.dvd_prod_of_mem id⟩
   obtain ⟨E, _, _, A, y, d, h, v⟩ := small Empty (Option Λ) (Option (U.filter (aeval lam · = 0))) ℚ (g + 1) (T 13 g) (fun o => o.elim
     (X (.inr none) * rename (.inr ∘ some) μ - 1) fun Q => rename (.inr ∘ some) Q.1) Empty.elim
     (by rwa [Fintype.card_option, Nat.add_le_add_iff_right]) (by
       rintro (_ | Q)
-      · exact boundedDegree_10 (boundedDegree_17 (boundedDegree_11 (mvPolynomialBound_3 _) (boundedDegreeRename_3 b _)) b1Impl) (cMFieldProperties 2 11 (.add (.add .ackBound (.subInProof_2 le_rfl)) .ackBound))
+      · exact boundedDegree_10 (boundedDegree_17 (boundedDegree_11 (mvPolynomialBound_3 _) (boundedDegreeRename_3 b _)) b1Impl) (le_T_of_tower_bound 2 11 (.add (.add .of_le_65536 (.subInProof_2 le_rfl)) .of_le_65536))
       · exact boundedDegree_10 (boundedDegreeRename_3 ((m _).1 (Finset.mem_filter.1 Q.2).1) _) (xBound_2 _ _))
     ⟨algebraMap ℚ _ ∘ fun o => o.elim (aeval lam μ)⁻¹ lam, fun i => by
       rw [← Sum.comp_elim, ← polynomialIdentity_3, map_eq_zero]
@@ -80,18 +80,18 @@ theorem aevalIff_12 (lam : Λ → ℚ) (c : card Λ ≤ g) : ∃ (E : Type) (_ :
   obtain rfl : A = DivisionRing.toRatAlgebra := Subsingleton.elim _ _
   have e : _ ≤ T 17 g := analyticAtIdentity (k := 13) (by omega)
   generalize arithmeticInProof_13 (g + 1) (T 13 g) = r at d h e
-  replace d : finrank ℚ E ≤ T 19 g := d.trans (cMFieldProperties 2 17 (.pow (.subInProof_2 e) (.subInProof_2 (cMFieldProperties 1 0 (.add x .ackBound)))))
+  replace d : finrank ℚ E ≤ T 19 g := d.trans (le_T_of_tower_bound 2 17 (.pow (.subInProof_2 e) (.subInProof_2 (le_T_of_tower_bound 1 0 (.add x .of_le_65536)))))
   obtain ⟨K, _, _, mu, j, hj, k, D, s⟩ := cardDistinct (y ∘ some) (B := T 22 g) fun l => (heightLeExp (r := (r ^ 3 : ℕ)) ((h (some l)).trans_eq (by simp))).trans
-    (xLeAdd 3 19 (.exp (.mul (.ofRealIdentity_3 (.subInProof_2 (cMFieldProperties 2 17 (.pow (.subInProof_2 e) .ackBound)))) (.ofRealIdentity_3 (.subInProof_2 d)))))
-  have N : (T 22 g).factorial ≤ T 24 g := cMFieldProperties 2 22 (.primrecGtFactorial (.subInProof_2 le_rfl))
+    (xLeAdd 3 19 (.exp (.mul (.ofRealIdentity_3 (.subInProof_2 (le_T_of_tower_bound 2 17 (.pow (.subInProof_2 e) .of_le_65536)))) (.ofRealIdentity_3 (.subInProof_2 d)))))
+  have N : (T 22 g).factorial ≤ T 24 g := le_T_of_tower_bound 2 22 (.factorial (.subInProof_2 le_rfl))
   replace k : ∀ j, Le j (T 24 g) (finrank ℚ K) := fun _ => .subInProof_2 (boxInProof (k.trans d))
   have t : ∀ Q : MvPolynomial Λ ℤ, aeval (y ∘ some) Q = 0 ↔ aeval mu Q = 0 := fun Q => by rw [← hj, ← polynomialIdentity_3 j mu, map_eq_zero]
-  refine ⟨K, inferInstance, inferInstance, mu, ⟨cMFieldProperties 0 24 (k 0), (Real.log_le_self (abs_nonneg _)).trans (D.trans (Nat.cast_le.2 ?_)), _,
+  refine ⟨K, inferInstance, inferInstance, mu, ⟨le_T_of_tower_bound 0 24 (k 0), (Real.log_le_self (abs_nonneg _)).trans (D.trans (Nat.cast_le.2 ?_)), _,
     Nat.factorial_pos _, boxInProof N, fun l => ⟨(s l).1, fun v => (v.norm_embedding_eq _).ge.trans ((s l).2 _)⟩⟩, fun Q q => Iff.trans
       ⟨fun z => ?_, fun z => by_contra fun o => ?_⟩ (t Q)⟩
-  · have := (k 3).primrecGtFactorial.mul (((Le.mul (j := 0) (.subInProof_2 N) (.subInProof_2 N)).pow (k 1)).pow (k 3))
+  · have := (k 3).factorial.mul (((Le.mul (j := 0) (.subInProof_2 N) (.subInProof_2 N)).pow (k 1)).pow (k 3))
     rw [sq]
-    exact cMFieldProperties 7 24 (this.mul this)
+    exact le_T_of_tower_bound 7 24 (this.mul this)
   · exact ((aeval_rename _ _ _).symm.trans (v (some ⟨Q, Finset.mem_filter.2 ⟨(m Q).2 q, z⟩⟩)) :)
   · obtain ⟨R, rfl⟩ := c' Q (Finset.mem_filter.2 ⟨(m Q).2 q, o⟩)
     have := v none
@@ -114,11 +114,11 @@ theorem fin [Field E] [NumberField E] {mu : Λ → E} (s : MatrixSymCondition g 
   obtain ⟨μ, p, q, r⟩ := B.rel τ _ _ (g + 1) (T 5 g) Y (by rwa [Fintype.card_option, Nat.add_le_add_iff_right]) (by
     rintro (_ | _ | l)
     · exact boundedDegree_10 (boundedDegreeRename_3 b _) (xBound_2 _ _)
-    · exact boundedDegree_10 (boundedDegree_17 (boundedDegree_11 (mvPolynomialBound_3 _) (boundedDegreeRename_3 (C.SumAlgEquivSumAssocTheory.boundedDegreeSumAlgEquiv_3 b a) _)) b1Impl) (cMFieldProperties 2 0 (.add (.add .ackBound (x le_rfl)) .ackBound))
+    · exact boundedDegree_10 (boundedDegree_17 (boundedDegree_11 (mvPolynomialBound_3 _) (boundedDegreeRename_3 (C.SumAlgEquivSumAssocTheory.boundedDegreeSumAlgEquiv_3 b a) _)) b1Impl) (le_T_of_tower_bound 2 0 (.add (.add .of_le_65536 (x le_rfl)) .of_le_65536))
     show Bounded _ (Polynomial.aeval _ _)
     rw [Polynomial.aeval_eq_sum_range]
-    refine boundedDegree_10 ((fromBlocksIdentity _ _ ((N * N + 1) * finrank ℚ E + g * (N + 1)) 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 _ _ fun i h => ?_).1 (cMFieldProperties 5 0 (.add (.add (.mul (.add
-      (.mul (x n) (x n)) .ackBound) (x d)) (.mul (x le_rfl) (.add (x n) .ackBound))) (Finset.card_range _ ▸ .add (x ((minpolyIdentity l).trans d)) .ackBound)))
+    refine boundedDegree_10 ((boundedPolynomialClosure _ _ ((N * N + 1) * finrank ℚ E + g * (N + 1)) 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 _ _ fun i h => ?_).1 (le_T_of_tower_bound 5 0 (.add (.add (.mul (.add
+      (.mul (x n) (x n)) .of_le_65536) (x d)) (.mul (x le_rfl) (.add (x n) .of_le_65536))) (Finset.card_range _ ▸ .add (x ((minpolyIdentity l).trans d)) .of_le_65536)))
     rw [smul_eq_C_mul]
     exact boundedDegree_11 (boundedDegreeMvPolynomial_6 (matrixInProof_8 l i)) (boundedDegree_10 (C.SumAlgEquivSumAssocTheory.boundedDegree_20 (boundedDegree_11 (boundedDegreeMvPolynomial_6 (g := N) Nat.lt_two_pow_self.le) (mvPolynomialBound_3 _)) i)
       (Nat.mul_le_mul_right _ ((Finset.mem_range_succ_iff.1 h).trans ((minpolyIdentity l).trans d))))) fun Ω _ _ t ⟨u, h⟩ i => by

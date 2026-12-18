@@ -50,7 +50,7 @@ theorem specialisesLeLogHeight {G : ℕ → ℕ} (hS : PairHeightBounds.PairAlge
     _ = (G (2 * g) : ℝ) * (1 + (logHeight fun i => aeval y (p i)) / finrank ℚ F) * finrank ℚ F := by
       field_simp
 
-theorem finrankBound_16 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) :
+theorem finrankBound_16 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) :
     ∃ g', g' + 1 = 2 * G (2 * g) ∧ g ≤ g' ∧ G (2 * g) ≤ g' := by
   have h1 := powBoundInProof_195 hG (2 * g)
   have h2 := mulBoundInProof_125 hG (2 * g)

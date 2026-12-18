@@ -40,24 +40,24 @@ theorem submonoidMembership_8 {x : ι → MatrixMvPolynomialCondition n ℝ} (h 
     simp only [erImpl, matrixMapNegEq]
     exact add_mem (add_mem (one_mem _) (neg_mem h)) ((submonoidInProof_3 ρ).smul_mem (pow_mem (neg_mem h) 2) _)⟩
 
-def prodMemF (D : Datum n) (x : MatrixMvPolynomialCondition n ℝ) : MatrixMvPolynomialCondition n ℝ := subgroupEquiv_4 D ℝ *ᵥ x - mapDomainEqDegree D ℝ x • ofRealIdentity_3 ℝ D.w
-def atTopElim (D : Datum n) (χ : MatrixMvPolynomialCondition n ℚ) (y x : MatrixMvPolynomialCondition n ℝ) : ℝ := -(prodMemF D x ⬝ᵥ (isKillingDistinct D.L ℝ * matrixInProof_21 D.L y) *ᵥ prodMemF D x) + mapDomainEqDegree D ℝ x ^ 2 +
-  ofRealIdentity_3 ℝ χ ⬝ᵥ (ad D.L ℝ (colIdentityMemValuationSubring D ℝ *ᵥ x) * ad D.L ℝ y) *ᵥ colIdentityMemValuationSubring D ℝ *ᵥ x + (weightTwoProjector D ℝ *ᵥ x) ⬝ᵥ weightTwoProjector D ℝ *ᵥ x
-def AddSubgroupEncardCondition (D : Datum n) (χ : MatrixMvPolynomialCondition n ℚ) : FlipCondition n ℝ := isKillingDistinct D.L ℝ + matrixInProof_9 D ℝ χ + (weightTwoProjector D ℝ)ᵀ * weightTwoProjector D ℝ
-theorem binaryPolynomialIdentity_5 (u z : MatrixMvPolynomialCondition n ℝ) : u ⬝ᵥ AddSubgroupEncardCondition D χ *ᵥ z = u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z - ofRealIdentity_3 ℝ χ ⬝ᵥ ad D.L ℝ (colIdentityMemValuationSubring D ℝ *ᵥ u) *ᵥ colIdentityMemValuationSubring D ℝ *ᵥ z +
+def prodMemF (D : Datum n) (x : MatrixMvPolynomialCondition n ℝ) : MatrixMvPolynomialCondition n ℝ := subgroupEquiv_4 D ℝ *ᵥ x - mapDomainEqDegree D ℝ x • cast ℝ D.w
+def atTopElim (D : Datum n) (χ : MatrixMvPolynomialCondition n ℚ) (y x : MatrixMvPolynomialCondition n ℝ) : ℝ := -(prodMemF D x ⬝ᵥ (killingMatrix D.L ℝ * matrixInProof_21 D.L y) *ᵥ prodMemF D x) + mapDomainEqDegree D ℝ x ^ 2 +
+  cast ℝ χ ⬝ᵥ (ad D.L ℝ (colIdentityMemValuationSubring D ℝ *ᵥ x) * ad D.L ℝ y) *ᵥ colIdentityMemValuationSubring D ℝ *ᵥ x + (weightTwoProjector D ℝ *ᵥ x) ⬝ᵥ weightTwoProjector D ℝ *ᵥ x
+def AddSubgroupEncardCondition (D : Datum n) (χ : MatrixMvPolynomialCondition n ℚ) : FlipCondition n ℝ := killingMatrix D.L ℝ + matrixInProof_9 D ℝ χ + (weightTwoProjector D ℝ)ᵀ * weightTwoProjector D ℝ
+theorem binaryPolynomialIdentity_5 (u z : MatrixMvPolynomialCondition n ℝ) : u ⬝ᵥ AddSubgroupEncardCondition D χ *ᵥ z = u ⬝ᵥ killingMatrix D.L ℝ *ᵥ z - cast ℝ χ ⬝ᵥ ad D.L ℝ (colIdentityMemValuationSubring D ℝ *ᵥ u) *ᵥ colIdentityMemValuationSubring D ℝ *ᵥ z +
     (weightTwoProjector D ℝ *ᵥ u) ⬝ᵥ weightTwoProjector D ℝ *ᵥ z := by
   rw [AddSubgroupEncardCondition, add_mulVec, add_mulVec, dotProduct_add, dotProduct_add, matrixIdentity_442, ← mulVec_mulVec z, dotProduct_mulVec u _ᵀ, vecMul_transpose,
     sub_eq_add_neg]
 section
-variable (h : SubRelCondition D y) (p : addSubmonoidInProof D y (ofRealIdentity_3 ℝ χ))
+variable (h : Pure D y) (p : addSubmonoidInProof D y (cast ℝ χ))
 include h p
 theorem valuePos_191 {x : MatrixMvPolynomialCondition n ℝ} (z : x ≠ 0) : 0 < atTopElim D χ y x := by
-  have a : prodMemF D x ≠ 0 → prodMemF D x ⬝ᵥ (isKillingDistinct D.L ℝ * matrixInProof_21 D.L y) *ᵥ prodMemF D x < 0 := fun c =>
+  have a : prodMemF D x ≠ 0 → prodMemF D x ⬝ᵥ (killingMatrix D.L ℝ * matrixInProof_21 D.L y) *ᵥ prodMemF D x < 0 := fun c =>
     (h.2.1 _ (sub_mem (matrixEqZero_4 x) ((G D ℝ 0).smul_mem _ finsuppStrictBound))).2 c (by rw [← existsEndIsPrimitiveRoot]; exact matrixInProof_78 (minAnalyticAt h) _)
   have b := p _ (matrixEqOne_4 x)
   rw [mulVec_mulVec] at b
-  have a' : prodMemF D x ⬝ᵥ (isKillingDistinct D.L ℝ * matrixInProof_21 D.L y) *ᵥ prodMemF D x ≤ 0 := (eq_or_ne (prodMemF D x) 0).elim (fun e => by simp [e]) fun e => (a e).le
-  have b' : 0 ≤ ofRealIdentity_3 ℝ χ ⬝ᵥ (ad D.L ℝ (colIdentityMemValuationSubring D ℝ *ᵥ x) * ad D.L ℝ y) *ᵥ colIdentityMemValuationSubring D ℝ *ᵥ x :=
+  have a' : prodMemF D x ⬝ᵥ (killingMatrix D.L ℝ * matrixInProof_21 D.L y) *ᵥ prodMemF D x ≤ 0 := (eq_or_ne (prodMemF D x) 0).elim (fun e => by simp [e]) fun e => (a e).le
+  have b' : 0 ≤ cast ℝ χ ⬝ᵥ (ad D.L ℝ (colIdentityMemValuationSubring D ℝ *ᵥ x) * ad D.L ℝ y) *ᵥ colIdentityMemValuationSubring D ℝ *ᵥ x :=
     (eq_or_ne (colIdentityMemValuationSubring D ℝ *ᵥ x) 0).elim (fun e => by simp [e, -mulVec_mulVec]) fun e => (b e).le
   have c' : 0 ≤ (weightTwoProjector D ℝ *ᵥ x) ⬝ᵥ weightTwoProjector D ℝ *ᵥ x := Finset.sum_nonneg fun _ _ => mul_self_nonneg _
   have d := sq_nonneg (mapDomainEqDegree D ℝ x)
@@ -84,9 +84,9 @@ theorem addBound_691 : ∃ ε > 0, ∀ x i, |x i| ≤ 1 + ε * atTopElim D χ y 
 theorem isUnitDet_19 : IsUnit (AddSubgroupEncardCondition D χ).det := (isUnit_iff_isUnit_det _).1 (mulVec_injective_iff_isUnit.1
     ((injective_iff_map_eq_zero (AddSubgroupEncardCondition D χ).mulVecLin).2 fun z e => by_contra fun c => (valuePos_191 h p c).ne' (by
   have f : ∀ u, _ = (0 : ℝ) := fun u => (binaryPolynomialIdentity_5 u z).symm.trans (by rw [show AddSubgroupEncardCondition D χ *ᵥ z = 0 from e, dotProduct_zero])
-  have mvPolynomialInProof : ∀ u, isKillingDistinct D.L ℝ *ᵥ subgroupEquiv_4 D ℝ *ᵥ u = isKillingDistinct D.L ℝ *ᵥ u := fun u => by
+  have mvPolynomialInProof : ∀ u, killingMatrix D.L ℝ *ᵥ subgroupEquiv_4 D ℝ *ᵥ u = killingMatrix D.L ℝ *ᵥ u := fun u => by
     conv_rhs => rw [← mulEqSubring (D := D) u, mulVec_add, mulVec_add, valueEqZero_700 (matrixEqOne_4 u), valueEqZero_700 (prodEqMul u), add_zero, add_zero]
-  have k : ∀ u, u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z = 0 := fun u => by
+  have k : ∀ u, u ⬝ᵥ killingMatrix D.L ℝ *ᵥ z = 0 := fun u => by
     rw [traceIdentityTraceMulCommEq, ← mvPolynomialInProof, traceIdentityTraceMulCommEq]; simpa [subgroupEquivEqBinaryPolynomial_2 (matrixEqZero_4 u), valueEqZero, -mulVec_mulVec] using f (subgroupEquiv_4 D ℝ *ᵥ u)
   have t : mapDomainEqDegree D ℝ z = 0 := by rw [tailIdentity, traceIdentityTraceMulCommEq z, k, mul_zero]
   have m := mulVecMulVecMulVecSmulMem h.1 (matrixEqOne_4 z)
@@ -98,12 +98,12 @@ theorem isUnitDet_19 : IsUnit (AddSubgroupEncardCondition D χ).det := (isUnit_i
   simp only [dotProduct_neg, zero_dotProduct, zero_mulVec, dotProduct_zero] at f1 f2
   linarith)))
 end
-theorem completionEqU (h : SubRelCondition D y) (hc : MvPolynomialIsHomogeneousCondition D.L c) (e : c * c' = 1) (w : c *ᵥ ofRealIdentity_3 ℝ D.w = ofRealIdentity_3 ℝ D.w) (f : ∀ s ∈ G D ℝ 2, c *ᵥ s = s) :
+theorem completionEqU (h : Pure D y) (hc : MvPolynomialIsHomogeneousCondition D.L c) (e : c * c' = 1) (w : c *ᵥ cast ℝ D.w = cast ℝ D.w) (f : ∀ s ∈ G D ℝ 2, c *ᵥ s = s) :
     (∀ x, atTopElim D χ (c *ᵥ y) (c *ᵥ x) = atTopElim D χ y x) ∧ cᵀ * AddSubgroupEncardCondition D χ * c = AddSubgroupEncardCondition D χ := by
   have p : ∀ x, subgroupEquiv_4 D ℝ *ᵥ c *ᵥ x = c *ᵥ subgroupEquiv_4 D ℝ *ᵥ x ∧ colIdentityMemValuationSubring D ℝ *ᵥ c *ᵥ x = c *ᵥ colIdentityMemValuationSubring D ℝ *ᵥ x ∧ weightTwoProjector D ℝ *ᵥ c *ᵥ x = weightTwoProjector D ℝ *ᵥ x := fun x => by
     have := toPIdentity (lieInProof_4 hc w (matrixEqZero_4 x)) (lieInProof_4 hc w (matrixEqOne_4 x)) (lieInProof_4 hc w (prodEqMul x))
     rwa [← mulVec_add, ← mulVec_add, mulEqSubring, f _ (prodEqMul x)] at this
-  have k : ∀ u v, (c *ᵥ u) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ c *ᵥ v = u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v := fun u v => by
+  have k : ∀ u v, (c *ᵥ u) ⬝ᵥ killingMatrix D.L ℝ *ᵥ c *ᵥ v = u ⬝ᵥ killingMatrix D.L ℝ *ᵥ v := fun u v => by
     rw [← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, hc.isKillingDistinct e]
   refine ⟨fun x => ?_, mvPolynomialIdentity_4 fun u z => ?_⟩
   · have t : mapDomainEqDegree D ℝ (c *ᵥ x) = mapDomainEqDegree D ℝ x := by rw [tailIdentity, tailIdentity, ← k x, w]
@@ -112,31 +112,31 @@ theorem completionEqU (h : SubRelCondition D y) (hc : MvPolynomialIsHomogeneousC
     rw [mulVec_mulVec _ c', mul_eq_one_comm.1 e,         one_mulVec]
   · rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
     simp only [binaryPolynomialIdentity_5, p, k, ← hc.colIdentity, f _ (mulVecMulVecMulVecSmulMem_2 (matrixEqOne_4 u) (matrixEqOne_4 z))]
-theorem imLmEqReLm (h : SubRelCondition D y) (hvImpl : v ∈ G D ℝ 1) (hs : s ∈ G D ℂ 2) : (-imLm : ℂ →ₗ[ℝ] ℝ) ∘ (subgroupEquiv_4 D ℂ *ᵥ matrixMvPolynomial_3 D y v s) = y ∧
+theorem imLmEqReLm (h : Pure D y) (hvImpl : v ∈ G D ℝ 1) (hs : s ∈ G D ℂ 2) : (-imLm : ℂ →ₗ[ℝ] ℝ) ∘ (subgroupEquiv_4 D ℂ *ᵥ matrixMvPolynomial_3 D y v s) = y ∧
     ((2 : ℝ) • reLm : ℂ →ₗ[ℝ] ℝ) ∘ (colIdentityMemValuationSubring D ℂ *ᵥ matrixMvPolynomial_3 D y v s) = v ∧ reLm ∘ (weightTwoProjector D ℂ *ᵥ matrixMvPolynomial_3 D y v s) = reLm ∘ s := by
   obtain ⟨a, b, c⟩ := subgroupEquivEqComapIdentity h hvImpl hs
   rw [a, b, c, comapIdentityIdentity_24, comapIdentityIdentity_24]
-  refine ⟨?_, ?_, ?_⟩ <;> funext i <;> simp [comapIdentity, ofRealIdentity_3]
-theorem adjoinLeSubmodule {y' : MatrixMvPolynomialCondition n ℝ} {s' : MatrixMvPolynomialCondition n ℂ} (h : SubRelCondition D y) (h' : SubRelCondition D y') (hs : s ∈ G D ℂ 2) (hs' : s' ∈ G D ℂ 2) (b : ArithmeticActionCondition_2 D μ₀ a)
-    (e : matrixInProof_12 a *ᵥ matrixMvPolynomial_3 D y 0 s = matrixMvPolynomial_3 D y' 0 s') : (erImpl D (reLm ∘ s - reLm ∘ s') * a) *ᵥ ofRealIdentity_3 ℝ D.w = ofRealIdentity_3 ℝ D.w ∧
+  refine ⟨?_, ?_, ?_⟩ <;> funext i <;> simp [comapIdentity, cast]
+theorem adjoinLeSubmodule {y' : MatrixMvPolynomialCondition n ℝ} {s' : MatrixMvPolynomialCondition n ℂ} (h : Pure D y) (h' : Pure D y') (hs : s ∈ G D ℂ 2) (hs' : s' ∈ G D ℂ 2) (b : IsAut D μ₀ a)
+    (e : matrixInProof_12 a *ᵥ matrixMvPolynomial_3 D y 0 s = matrixMvPolynomial_3 D y' 0 s') : (erImpl D (reLm ∘ s - reLm ∘ s') * a) *ᵥ cast ℝ D.w = cast ℝ D.w ∧
       (erImpl D (reLm ∘ s - reLm ∘ s') * a) *ᵥ y = y' := by
   rw [addIdentity_282 h hs, addIdentity_282 h' hs', m₀, m₀, mulVec_add, mulVec_sub, mulVec_smul, mulVec_smul, ← comapIdentityIdentity_41, matrixEqComapIdentity, matrixEqComapIdentity, isCartanSubalgebraEqC b.2.2.1 hs] at e
   have m := sub_mem (matrixIdentityMatrixMem reLm hs) (matrixIdentityMatrixMem reLm hs')
   have m' := sub_mem (matrixIdentityMatrixMem imLm hs) (matrixIdentityMatrixMem imLm hs')
-  have e1 : a *ᵥ ofRealIdentity_3 ℝ D.w = ofRealIdentity_3 ℝ D.w + (2 : ℝ) • (reLm ∘ s - reLm ∘ s') := funext fun i => by
+  have e1 : a *ᵥ cast ℝ D.w = cast ℝ D.w + (2 : ℝ) • (reLm ∘ s - reLm ∘ s') := funext fun i => by
     have := congrArg re (congrFun e i); simp [comapIdentity] at this ⊢; linarith
   have e2 : a *ᵥ y = y' + (imLm ∘ s - imLm ∘ s') := funext fun i => by
     have := congrArg im (congrFun e i); simp [comapIdentity] at this ⊢; linarith
   generalize reLm ∘ s - reLm ∘ s' = t, imLm ∘ s - imLm ∘ s' = u at *
-  have e3Impl := MvPolynomialIsHomogeneousCondition.colIdentity b.2.1 y (ofRealIdentity_3 ℝ D.w)
+  have e3Impl := MvPolynomialIsHomogeneousCondition.colIdentity b.2.1 y (cast ℝ D.w)
   rw [e1, e2] at e3Impl
   simp only [toPIdentitySubgroupEquivEq (k := 0) h.1, toPIdentitySubgroupEquivEq (k := 0) h'.1, toPIdentitySubgroupEquivEq m', addIdentity_2, add_mulVec, mulVec_add, mulVec_smul, valueEqZero_90 m' m, h'.2.2.2 t m] at e3Impl
   have e4 : u = 0 := by simpa using e3Impl
   simp only [← mulVec_mulVec, e1, e2, e4, erImpl, add_mulVec, one_mulVec, smul_mulVec, pow_two, mulVec_add, mulVec_smul, mulVec_neg, toPIdentitySubgroupEquivEq m,
     valueEqZero_90 m m, mulVecDotProductEq t y', h'.2.2.2 t m, mulVec_zero]
   constructor <;> module
-theorem size (h₀ : μ₀ ∈ pts D) (q : μ ∈ hermitianDomain D μ₀) :
-    ∃ (C : ℝ) (N : ℕ), ∀ a, ArithmeticActionCondition_2 D μ₀ a → ∀ i j, |a i j| + |a⁻¹ i j| ≤ C * (1 + ‖matrixInProof_12 a *ᵥ μ‖) ^ N := by
+theorem size (h₀ : μ₀ ∈ periodPoints D) (q : μ ∈ hermitianDomain D μ₀) :
+    ∃ (C : ℝ) (N : ℕ), ∀ a, IsAut D μ₀ a → ∀ i j, |a i j| + |a⁻¹ i j| ≤ C * (1 + ‖matrixInProof_12 a *ᵥ μ‖) ^ N := by
   obtain ⟨y₀, v₀, s₀, h, hvImpl, hs, rfl⟩ := h₀
   obtain ⟨y, m, v, b, s, d, rfl⟩ := (normLeExp h hvImpl hs).1 q
   have hy := affineHeightIdeal.appIdentity_4 m
@@ -144,7 +144,7 @@ theorem size (h₀ : μ₀ ∈ pts D) (q : μ ∈ hermitianDomain D μ₀) :
     (addSubmonoidInProof_5 (D := D) (y := y) fun u q => (hy.2.2.1.choose_spec u q).2)
   obtain ⟨ε, -, l⟩ := addBound_691 (χ := χ) hy p
   have u := isUnitDet_19 (χ := χ) hy p
-  let ρ := fun a : {a // ArithmeticActionCondition_2 D (matrixMvPolynomial_3 D y₀ v₀ s₀) a} => matrixInProof_12 a.1 *ᵥ matrixMvPolynomial_3 D y v s
+  let ρ := fun a : {a // IsAut D (matrixMvPolynomial_3 D y₀ v₀ s₀) a} => matrixInProof_12 a.1 *ᵥ matrixMvPolynomial_3 D y v s
   have k : ∀ a, ∃ c c' : FlipCondition n ℝ, (∀ i j, |c' i j| ≤ 1 + ε * atTopElim D χ ((-imLm : ℂ →ₗ[ℝ] ℝ) ∘ (subgroupEquiv_4 D ℂ *ᵥ ρ a)) (Pi.single j 1)) ∧
       c = (AddSubgroupEncardCondition D χ)⁻¹ * (c'ᵀ * AddSubgroupEncardCondition D χ) ∧ ∀ v' t, v' = ((2 : ℝ) • reLm : ℂ →ₗ[ℝ] ℝ) ∘ (colIdentityMemValuationSubring D ℂ *ᵥ ρ a) →
         t = reLm ∘ s - reLm ∘ (weightTwoProjector D ℂ *ᵥ ρ a) → a.1 = erImpl D v' * erImpl D (-t) * c * erImpl D (-v) ∧
@@ -192,11 +192,11 @@ theorem size (h₀ : μ₀ ∈ pts D) (q : μ ∈ hermitianDomain D μ₀) :
     (fun _ _ => by positivity) (Finset.mem_univ (i, j))).trans ((le_abs_self _).trans (z ⟨a, m⟩))⟩
 
 def subringInProof_15 (D : Datum n) (μ₀ : MatrixMvPolynomialCondition n ℂ) : Subgroup (memPts n) where
-  carrier := {γ | ArithmeticActionCondition_2 D μ₀ (idealIdentity ℝ γ)}
-  mul_mem' a b := (congrArg (ArithmeticActionCondition_2 D μ₀) (idealIdentityIdentity_2 _ _)).mpr (mulAssocMulNonsingInvCancelLeft a b)
-  one_mem' := (congrArg (ArithmeticActionCondition_2 D μ₀) idealIdentityEqOne).mpr mulOneOneMulVec
-  inv_mem' a := (congrArg (ArithmeticActionCondition_2 D μ₀) (inv_eq_right_inv (idealIdentityIdentity _).1)).mp (mulEqLie a)
-theorem subringIff_33 {Γ : Subgroup (memPts n)} : DimCondition D μ₀ Γ ↔ Γ ≤ subringInProof_15 D μ₀ ∧ (Γ.subgroupOf (subringInProof_15 D μ₀)).FiniteIndex :=
+  carrier := {γ | IsAut D μ₀ (idealIdentity ℝ γ)}
+  mul_mem' a b := (congrArg (IsAut D μ₀) (idealIdentityIdentity_2 _ _)).mpr (mulAssocMulNonsingInvCancelLeft a b)
+  one_mem' := (congrArg (IsAut D μ₀) idealIdentityEqOne).mpr mulOneOneMulVec
+  inv_mem' a := (congrArg (IsAut D μ₀) (inv_eq_right_inv (idealIdentityIdentity _).1)).mp (mulEqLie a)
+theorem subringIff_33 {Γ : Subgroup (memPts n)} : Arithmetic D μ₀ Γ ↔ Γ ≤ subringInProof_15 D μ₀ ∧ (Γ.subgroupOf (subringInProof_15 D μ₀)).FiniteIndex :=
   and_congr_right fun l => ⟨fun ⟨T, f, h⟩ => by
     have := (f.preimage (subringInProof_15 D μ₀).subtype_injective.injOn).to_subtype
     have : Finite (subringInProof_15 D μ₀ ⧸ Γ.subgroupOf (subringInProof_15 D μ₀)) := .of_surjective

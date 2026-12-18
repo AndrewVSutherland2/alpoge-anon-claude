@@ -115,22 +115,22 @@ theorem logHeightBound (i2Impl : i * i = -1) (c : ∀ x ∈ U, i * ρ x = ρ x *
   obtain ⟨a, a1, a2⟩ := sumEqX_4 U
   have it := fun j => evalEqZero_7 s d b (a1 j)
   generalize (Fintype.card ι).factorial = m at it
-  obtain ⟨w, finsuppStrictBound, w1Impl⟩ : ∃ w : Option (Fin D.n) → Matrix ι ι ℚ, w none = i ∧ ∀ j, w (some j) = (m : ℚ) • ρ (zeroLocusGt (a j)) :=
+  obtain ⟨w, argumentInProof_399, w1Impl⟩ : ∃ w : Option (Fin D.n) → Matrix ι ι ℚ, w none = i ∧ ∀ j, w (some j) = (m : ℚ) • ρ (zeroLocusGt (a j)) :=
     ⟨fun j => j.elim i fun j => (m : ℚ) • ρ (zeroLocusGt (a j)), rfl, fun _ => rfl⟩
   obtain ⟨N, inlInr_2, o⟩ := valuationIdentity (x := w) (by
     rintro (_ | j) (_ | k)
-    iterate 3 simp [finsuppStrictBound, w1Impl, c _ (a1 _)]
+    iterate 3 simp [argumentInProof_399, w1Impl, c _ (a1 _)]
     simp only [w1Impl, smul_mul_smul_comm, ← smul_sub, ← b _ (a1 j) _ (a1 k)]
     rw [← a2 _ (s _ (a1 j) _ (a1 k)), map_sum, Finset.smul_sum]
     refine sum_mem fun r _ => ?_
     convert smul_mem _ (m * (ad D.L ℤ (a j) *ᵥ a k) r) (subset_span (R := ℤ) (Set.mem_range_self (f := w) (some r))) using 1
     rw [w1Impl, ← Int.cast_smul_eq_zsmul ℚ, map_smul, smul_smul, smul_smul, mul_right_comm, subringExtEqCastHom, Int.cast_mul, Int.cast_natCast]
     exact congrArg (fun t => ((m : ℚ) * t * m) • _) ((Int.castRingHom ℚ).map_mulVec _ _ r).symm)
-    (Option.forall.2 ⟨.of_pow two_pos (by rw [pow_two, finsuppStrictBound, i2Impl]; exact isIntegral_one.neg), fun j => w1Impl j ▸ it j⟩)
+    (Option.forall.2 ⟨.of_pow two_pos (by rw [pow_two, argumentInProof_399, i2Impl]; exact isIntegral_one.neg), fun j => w1Impl j ▸ it j⟩)
   refine ⟨N, inlInr_2, fun K _ _ Γ x h => o K Γ x ?_⟩
   have q : ∀ j, idealSpan_2 K (w j) ∈ Algebra.adjoin Γ (Set.range fun j => idealSpan_2 K (w j)) := fun j => Algebra.subset_adjoin ⟨j, rfl⟩
   generalize Algebra.adjoin Γ (Set.range fun j => idealSpan_2 K (w j)) = A at q
-  refine (Submonoid.closure_le (S := A.toSubmonoid)).2 (Set.insert_subset (finsuppStrictBound ▸ q none) ?_) h
+  refine (Submonoid.closure_le (S := A.toSubmonoid)).2 (Set.insert_subset (argumentInProof_399 ▸ q none) ?_) h
   rintro _ ⟨x, ⟨h, h'⟩, rfl⟩
   have : (m : K) • matrixInProof_30 ρ K x = ∑ j, x j • idealSpan_2 K (w (some j)) := (span_le (p := LinearMap.eqLocus ((m : K) • matrixInProof_30 ρ K)
     (Fintype.linearCombination K fun j => idealSpan_2 K (w (some j))))).2 (by

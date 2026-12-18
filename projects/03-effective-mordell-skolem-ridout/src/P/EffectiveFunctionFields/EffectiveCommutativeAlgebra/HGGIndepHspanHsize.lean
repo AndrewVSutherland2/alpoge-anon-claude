@@ -38,7 +38,7 @@ public import P.EffectiveFunctionFields.EffectiveCommutativeAlgebra.SupportCondi
 namespace Arithmetic.EffectiveAlgebra
 open Arithmetic.V.EffectiveForm
 
-theorem hGGIndepHspanHsize (size : ∀ G G', ClosedConditionDimCondition 3 G G' → SizeCalculus.ModelCondition G') (hspanHsize : SizeCalculus.LiftSpanCondition_2)
+theorem hGGIndepHspanHsize (size : ∀ G G', JumpLift 3 G G' → SizeCalculus.ModelCondition G') (hspanHsize : SizeCalculus.LiftSpanCondition_2)
     (computableConst : ComputableJumpCondition) : BallEtaleSizedIteratesData :=
   denNum totalDegreeHomogeneousComponent totalDegreeDegreeMonomial cardSubmatrix hsizeHdiag hstepHcard leTransDegreeBound hcardCard_7 factorialDvdFactorialMulVecSmul
     leRflMono hcardMvPolynomial hcardIdeal hcardAddBound leRflAddMem hcardHunit hcardDegreeBound hGGHcard_3 finiteGenerator

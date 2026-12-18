@@ -23,6 +23,6 @@ def lowAddCarry (b : Box Q) (z : Box N) (π : Pl) : Bool :=
   decide (Q (e.lo π) ≤ (b (e.lo π)).val + (z (e.lo π)).val)
 
 def boxInProof_14 (u : ℤ) (b : Box Q) (z : Box N) : Box Q :=
-  fun α => e.mvPolynomialDvdAeval u (zMod_2 b z) α - (((e.mvPolynomialDvdAeval u z α).val : ℕ) : ZMod (Q α))
+  fun α => e.boxShearEquiv u (zMod_2 b z) α - (((e.boxShearEquiv u z α).val : ℕ) : ZMod (Q α))
 
 end ArtinLSeries.BoxTileEstimates.BoxMeasureTheoryTheory.BoxValLtTheory

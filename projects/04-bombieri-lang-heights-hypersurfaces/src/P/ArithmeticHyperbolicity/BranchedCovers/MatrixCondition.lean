@@ -14,9 +14,9 @@ private theorem valuationEqOne_205 (O : ValuationSubring K) {x : K} (hx : x ∈ 
 private theorem valuationEqOne_211 {d : ℕ} (O : ValuationSubring K) (y : Fin (d + 2) → K)
     (hy0 : y 0 = 0) (hy : ∀ i j, i ≠ j → O.valuation (y i - y j) = 1) {l : Fin (d + 2)} (hl : y l ≠ 0) :
     O.valuation (completionIdentity fun j => y j / y l) = 1 := by
-  have hAlgebraMapNeZero : (0 : Fin (d + 2)) ≠ l := fun h => hl (h ▸ hy0)
+  have argumentInProof_405 : (0 : Fin (d + 2)) ≠ l := fun h => hl (h ▸ hy0)
   have hvl : O.valuation (y l) = 1 := by
-    have := hy 0 l hAlgebraMapNeZero
+    have := hy 0 l argumentInProof_405
     rwa [hy0, zero_sub, Valuation.map_neg] at this
   unfold completionIdentity
   rw [map_prod]
@@ -61,7 +61,7 @@ theorem matrixCondition_40 : MatrixCondition_2 := by
       simp only [u, hi, ↓reduceIte]
       exact valuationEqOne_159 O z a hz hle hi
     · exact hvu i hi
-  · have differentiableOnEqExp : eNNReal_2 D u = (∏ i, (u i)⁻¹) * arithmeticEqMvPolynomial D z := by
+  · have argumentInProof_397 : eNNReal_2 D u = (∏ i, (u i)⁻¹) * arithmeticEqMvPolynomial D z := by
       unfold eNNReal_2 arithmeticEqMvPolynomial
       rw [← Matrix.det_transpose (Matrix.of fun i j => D j (z i)), ← Matrix.det_mul_row]
       congr 1
@@ -74,7 +74,7 @@ theorem matrixCondition_40 : MatrixCondition_2 := by
     have hrestImpl : O.valuation (∏ i ∈ Finset.univ.filter (fun i => ¬ 0 < a i), u i) = 1 := by
       rw [map_prod]
       exact Finset.prod_eq_one fun i hi => hvu i (Finset.mem_filter.1 hi).2
-    rw [differentiableOnEqExp, Finset.prod_inv_distrib, map_mul, map_inv₀, hprodImpl, map_mul, hrestImpl, mul_one, map_div₀,
+    rw [argumentInProof_397, Finset.prod_inv_distrib, map_mul, map_inv₀, hprodImpl, map_mul, hrestImpl, mul_one, map_div₀,
       div_eq_inv_mul]
 
 end Arithmetic.MilnorWood.CoversAndRothBounds

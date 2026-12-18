@@ -40,7 +40,7 @@ theorem matrixEqZero_23 (l1 : ComplexStructureFacts) {τ : Pt g} (h : τ ∈ pNe
     Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul, neg_eq_iff_add_eq_zero, ← add_smul] at e4
   exact (smul_eq_zero.1 e4).resolve_left (by rw [← two_mul]; exact mul_ne_zero two_ne_zero I_ne_zero)
 
-theorem aMemIntermediateField (l1 : ComplexStructureFacts) (maxLeMaxRightMap : MorGtIsSymmCondition) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (P : Fin r → Fin r → matrixSymplecticGroup g ℚ)
+theorem aMemIntermediateField (l1 : ComplexStructureFacts) (maxLeMaxRightMap : MorGtIsSymmCondition) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (P : Fin r → Fin r → matrixSymplecticGroup g ℚ)
     (hP : ∀ j k, ofRealIdentity (rankLeMinpoly T) * matrixInProof_4 (P j k) = matrixInProof_4 (P j k) * ofRealIdentity (rankLeMinpoly T)) (b : OptimalSubvarieties.subringInProof_9 g r ℂ) (c : subalgebraInProof_3 r ℂ) :
     hcoordEach (fun j k => idealEqFinrank (P j k)) b T = matrixInProof_36 (rankLeMinpoly T) * (matrixInProof_12 (morGt T) - b - subringInProof_161 (fun j k => idealEqFinrank (P j k)) (matrixInProof_12 (morGt T) - b)) ∧
     (subringInProof_161 (fun j k => idealEqFinrank (P j k)) (matrixInProof_12 (morGt T) - b) = matrixInProof_12 (morGt T) - b → ∃ f, NumberFieldLamCondition (fun j k => idealEqFinrank (P j k)) b c T =

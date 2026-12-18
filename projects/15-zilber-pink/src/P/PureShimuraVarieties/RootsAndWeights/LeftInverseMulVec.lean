@@ -113,8 +113,8 @@ theorem leftInverse_mulVec (a) : π *ᵥ ι *ᵥ a = a := by rw [mulVec_mulVec, 
 theorem varLocalHeight : SubalgebraMatrixCondition_2 L' L ι := fun a => by rw [h.inc, Matrix.mul_assoc, h.one, Matrix.mul_one]
 theorem algebraicIndependentElim (x) : ad L R x * ι = ι * ad L' R (π *ᵥ x) := ext_of_mulVec_single fun i => by
   rw [← mulVec_mulVec, mulVecDotProductEq, h.inc, ← mulVec_mulVec, ← mulVec_mulVec, mulVecDotProductEq, mulVec_neg, neg_neg, mulVec_mulVec]
-theorem algebraMapMemV : ιᵀ * isKillingDistinct L R = isKillingDistinct L' R * π := by
-  have : ∀ u v, u ⬝ᵥ (ιᵀ * isKillingDistinct L R) *ᵥ v = u ⬝ᵥ (isKillingDistinct L' R * π) *ᵥ v := fun u v => by
+theorem algebraMapMemV : ιᵀ * killingMatrix L R = killingMatrix L' R * π := by
+  have : ∀ u v, u ⬝ᵥ (ιᵀ * killingMatrix L R) *ᵥ v = u ⬝ᵥ (killingMatrix L' R * π) *ᵥ v := fun u v => by
     rw [← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, traceIdentity, ← mulVec_mulVec, traceIdentity, h.inc, Matrix.mul_assoc,
       h.continuousLinearMapProj, ← Matrix.mul_assoc, trace_mul_comm, ← Matrix.mul_assoc, ← Matrix.mul_assoc, h.one, Matrix.one_mul]
   exact Matrix.ext fun i j => by simpa using this (Pi.single i 1) (Pi.single j 1)
@@ -122,31 +122,31 @@ theorem finrankEqSubmodule (x) (s : ℕ) : π * ad L R x ^ s = ad L' R (π *ᵥ 
   induction s with
   | zero => simp
   | succ s a => rw [pow_succ, ← Matrix.mul_assoc, a, Matrix.mul_assoc, h.continuousLinearMapProj, pow_succ, Matrix.mul_assoc]
-theorem matrixInProof_17 (x) : ιᵀ * -(isKillingDistinct L R * matrixInProof_21 L x) = -(isKillingDistinct L' R * matrixInProof_21 L' (π *ᵥ x)) * π := by
+theorem matrixInProof_17 (x) : ιᵀ * -(killingMatrix L R * matrixInProof_21 L x) = -(killingMatrix L' R * matrixInProof_21 L' (π *ᵥ x)) * π := by
   rw [Matrix.mul_neg, Matrix.neg_mul, ← Matrix.mul_assoc, h.algebraMapMemV, Matrix.mul_assoc, Matrix.mul_assoc, matrixInProof_21, matrixInProof_21, Matrix.mul_add π,
     Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul, h.finrankEqSubmodule, Matrix.mul_one, Matrix.one_mul]
 end subringInProof_5
 
-theorem subringInProof_5.mvPolynomialEqAeval {ι : Matrix (Fin n) (Fin m) ℝ} {π} (h : subringInProof_5 L L' ι π) {y : MatrixMvPolynomialCondition n ℝ} (a : y ∈ pts L) : π *ᵥ y ∈ pts L' := by
+theorem subringInProof_5.mvPolynomialEqAeval {ι : Matrix (Fin n) (Fin m) ℝ} {π} (h : subringInProof_5 L L' ι π) {y : MatrixMvPolynomialCondition n ℝ} (a : y ∈ periodPoints L) : π *ᵥ y ∈ periodPoints L' := by
   refine ⟨?_, ?_⟩
   · have := congrArg (· * ι) (h.finrankEqSubmodule y 3)
     simp only [a.1, Matrix.mul_neg, h.continuousLinearMapProj y, Matrix.neg_mul, Matrix.mul_assoc, h.one, Matrix.mul_one] at this
     exact this.symm
   · have := a.2.conjTranspose_mul_mul_same (B := ι) (Function.LeftInverse.injective h.leftInverse_mulVec)
-    change (ιᵀ * -(isKillingDistinct L ℝ * matrixInProof_21 L y) * ι).PosDef at this
+    change (ιᵀ * -(killingMatrix L ℝ * matrixInProof_21 L y) * ι).PosDef at this
     rwa [h.matrixInProof_17, Matrix.mul_assoc, h.one, Matrix.mul_one] at this
 theorem yMemPts_3 {κ : Type} [Fintype κ] {m : κ → ℕ} {L' : ∀ j, LieLattice (m j)} {ι : ∀ j, Matrix (Fin n) (Fin (m j)) ℝ}
     {π : ∀ j, Matrix (Fin (m j)) (Fin n) ℝ} (h : ∀ j, subringInProof_5 L (L' j) (ι j) (π j)) (e : ∑ j, ι j * π j = 1) {y : MatrixMvPolynomialCondition n ℝ}
-    (a : ∀ j, π j *ᵥ y ∈ pts (L' j)) : y ∈ pts L := by
+    (a : ∀ j, π j *ᵥ y ∈ periodPoints (L' j)) : y ∈ periodPoints L := by
   refine ⟨?_, ?_⟩
   · rw [← one_mul (_ ^ 3), ← one_mul (-ad L ℝ y), ← e, Finset.sum_mul, Finset.sum_mul]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [Matrix.mul_assoc, (h j).finrankEqSubmodule, (a j).1, Matrix.mul_assoc, Matrix.mul_neg (π j), (h j).continuousLinearMapProj, Matrix.neg_mul]
-  · have q : -(isKillingDistinct L ℝ * matrixInProof_21 L y) = ∑ j, (π j)ᴴ * -(isKillingDistinct (L' j) ℝ * matrixInProof_21 (L' j) (π j *ᵥ y)) * π j := by
-      rw [← one_mul (-(isKillingDistinct L ℝ * _)), ← transpose_one, ← e, transpose_sum, Finset.sum_mul]
+  · have q : -(killingMatrix L ℝ * matrixInProof_21 L y) = ∑ j, (π j)ᴴ * -(killingMatrix (L' j) ℝ * matrixInProof_21 (L' j) (π j *ᵥ y)) * π j := by
+      rw [← one_mul (-(killingMatrix L ℝ * _)), ← transpose_one, ← e, transpose_sum, Finset.sum_mul]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [transpose_mul, Matrix.mul_assoc, (h j).matrixInProof_17, Matrix.mul_assoc]; rfl
-    change (-(isKillingDistinct L ℝ * matrixInProof_21 L y)).PosDef
+    change (-(killingMatrix L ℝ * matrixInProof_21 L y)).PosDef
     have s := fun j => (a j).2.posSemidef.conjTranspose_mul_mul_same (π j)
     rw [q, posDef_iff_dotProduct_mulVec]
     refine ⟨(posSemidef_sum _ fun j _ => s j).1, fun v v0 => ?_⟩
@@ -158,7 +158,7 @@ theorem yMemPts_3 {κ : Type} [Fintype κ] {m : κ → ℕ} {L' : ∀ j, LieLatt
     have := (a j).2.dotProduct_mulVec_pos hj
     rwa [star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec] at this
 
-theorem hyConnectedComponentInMem {α : Matrix (Fin m) (Fin n) ℝ} (h : ∀ y ∈ pts L, α *ᵥ y ∈ pts L') {J y : MatrixMvPolynomialCondition n ℝ} (b : y ∈ hermitianDomain L J) :
+theorem hyConnectedComponentInMem {α : Matrix (Fin m) (Fin n) ℝ} (h : ∀ y ∈ periodPoints L, α *ᵥ y ∈ periodPoints L') {J y : MatrixMvPolynomialCondition n ℝ} (b : y ∈ hermitianDomain L J) :
     α *ᵥ y ∈ hermitianDomain L' (α *ᵥ J) :=
   (isPreconnected_connectedComponentIn.image α.mulVec (continuous_const.matrix_mulVec continuous_id).continuousOn).subset_connectedComponentIn
     ⟨J, mem_connectedComponentIn (connectedComponentIn_nonempty_iff.1 ⟨y, b⟩), rfl⟩
@@ -175,7 +175,7 @@ theorem expIdentity_16 {φ : Matrix (Fin m) (Fin n) ℝ} {A : FlipCondition n �
   refine a.unique (b.congr_fun ?_)
   intro s
   simp [p]
-theorem SubalgebraMatrixCondition_2.mulVec_mem_hermitianDomain (hc : Lie.PtsBijOnCondition) {α : Matrix (Fin m) (Fin n) ℝ} (h : SubalgebraMatrixCondition_2 L L' α) {J y : MatrixMvPolynomialCondition n ℝ} (a : α *ᵥ J ∈ pts L') (b : y ∈ hermitianDomain L J) :
+theorem SubalgebraMatrixCondition_2.mulVec_mem_hermitianDomain (hc : Lie.PtsBijOnCondition) {α : Matrix (Fin m) (Fin n) ℝ} (h : SubalgebraMatrixCondition_2 L L' α) {J y : MatrixMvPolynomialCondition n ℝ} (a : α *ᵥ J ∈ periodPoints L') (b : y ∈ hermitianDomain L J) :
     α *ᵥ y ∈ hermitianDomain L' (α *ᵥ J) := by
   obtain ⟨Y, -, -, rfl⟩ := (hc n L J (connectedComponentIn_nonempty_iff.1 ⟨y, b⟩)).2.2.2.2.2.1 y b
   rw [mulVec_mulVec, expIdentity_16 (h Y), ← mulVec_mulVec]

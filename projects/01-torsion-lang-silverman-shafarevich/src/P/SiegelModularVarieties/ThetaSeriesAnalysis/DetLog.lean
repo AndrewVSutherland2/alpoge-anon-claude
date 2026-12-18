@@ -149,9 +149,9 @@ theorem detLog {ψ : submoduleInProof_9 g → submoduleInProof_9 g} {δ : matrix
     simp only [map_smul, ← smul_add, hd _ _ (FlipClosedCondition t).1]
     exact pi_eq_sum_univ' _
   · have k := key t ξ
-    have finsuppStrictBound : ∀ Δ, 0 ≤ minAnalyticAt (τ (mvPolynomialPolynomial_3 t)) Δ := fun Δ => sum_nonneg fun _ _ => by positivity
+    have argumentInProof_399 : ∀ Δ, 0 ≤ minAnalyticAt (τ (mvPolynomialPolynomial_3 t)) Δ := fun Δ => sum_nonneg fun _ _ => by positivity
     generalize fderiv ℝ (fun t => τ (mvPolynomialPolynomial_3 t)) t ξ = Δ at k ⊢
-    have k1Impl := nonnegativeLeMul (FlipClosedCondition t).1 (mul_nonneg e0.le (finsuppStrictBound Δ)) (dp _ (FlipClosedCondition t).1 Δ)
+    have k1Impl := nonnegativeLeMul (FlipClosedCondition t).1 (mul_nonneg e0.le (argumentInProof_399 Δ)) (dp _ (FlipClosedCondition t).1 Δ)
     have k2Impl : minAnalyticAt (τ (mvPolynomialPolynomial_3 t)) Δ ≤ minAnalyticAt (τ (mvPolynomialPolynomial_3 t)) (Δ + fderiv ℂ ψ (τ (mvPolynomialPolynomial_3 t)) Δ) + minAnalyticAt (τ (mvPolynomialPolynomial_3 t)) (fderiv ℂ ψ (τ (mvPolynomialPolynomial_3 t)) Δ) := by
       simp only [minAnalyticAt, ← sum_add_distrib, ← add_div]
       exact sum_le_sum fun p _ => div_le_div_of_nonneg_right (norm_le_add_norm_add _ _) (sq_nonneg _)

@@ -38,7 +38,7 @@ theorem detEqFromCols (h : σ → K) : evalInProof E (Option.elim · y (algebraM
   · simpa using F.dual none none
 
 theorem centerInvariant (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : BoundedByJacobianPowValuation) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) {O : ValuationSubring M} (comapInProof : KillKillData k O) (submoduleInProof_2 : (∀ a, algebraMap K M a ∈ O) ∨ IsDiscreteValuationRing (O.comap (algebraMap K M)))
-    {m μ : ℕ} (m0 : 0 < m) (valueNeZero_2 : 0 < μ) {g : K} (hg : KillKillData k (O.comap (algebraMap K M)) → ∀ π, IooCarrierCondition (O.comap (algebraMap K M)) π → BoundedByJacobianPow D (O.comap (algebraMap K M)) m (g * π ^ (m - m ⌈/⌉ μ)) 1) :
+    {m μ : ℕ} (m0 : 0 < m) (argumentInProof_443 : 0 < μ) {g : K} (hg : KillKillData k (O.comap (algebraMap K M)) → ∀ π, IooCarrierCondition (O.comap (algebraMap K M)) π → BoundedByJacobianPow D (O.comap (algebraMap K M)) m (g * π ^ (m - m ⌈/⌉ μ)) 1) :
     (∀ ϖ, IooCarrierCondition O ϖ → BoundedByJacobianPow E O m (algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m * ϖ ^ m) 1 ∧ ((∃ a, algebraMap K M a ∉ O) → BoundedByJacobianPow E O m (algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m * ϖ ^ (m - 1)) 1)) ∧
     ∀ (ι : Type) (b : ι → K), ∀ w > 0, b ≠ 0 → (∀ r > 0, (∀ i π, IooCarrierCondition (O.comap (algebraMap K M)) π → BoundedByJacobianPow D (O.comap (algebraMap K M)) w (b i * π ^ (w - w ⌈/⌉ r)) 1) → μ ≤ r) →
       1 ≤ O.valuation (algebraMap K M g * y ^ m) → (∀ i, algebraMap K M (b i) * y ^ w ∈ O) → BoundedByJacobianPow E O m (algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m) 1 := by
@@ -62,12 +62,12 @@ theorem centerInvariant (vEqZero : MatrixIsHomogeneousCondition) (valuationIff :
   · have l := (L z).trans (mul_le_of_le_one_right' (pr z (fun _ => al _) _))
     have g1 := (O.valuation_le_one_iff _).2 (al g)
     rw [evalEqOne_4 f, map_one, map_one, one_mul] at l
-    refine ⟨fun ϖ q => ⟨A ϖ q m ((mul_le_of_le_one_left' g1).trans (pow_le_pow_left' l m)), fun ⟨a, n⟩ => absurd (al a) n⟩, fun ι b w finsuppStrictBound b0Impl _ o q => ⟨_, ?_, by
+    refine ⟨fun ϖ q => ⟨A ϖ q m ((mul_le_of_le_one_left' g1).trans (pow_le_pow_left' l m)), fun ⟨a, n⟩ => absurd (al a) n⟩, fun ι b w argumentInProof_399 b0Impl _ o q => ⟨_, ?_, by
       rw [evalEqOne_4 F, map_one, one_pow, mul_one, hDLeG, map_div₀]
       exact div_le_one_of_le₀ (g1.trans (o.trans ((map_mul _ _ _).trans_le (mul_le_of_le_one_left' g1)))) zero_le⟩⟩
     obtain ⟨t, b0Impl⟩ := Function.ne_iff.1 b0Impl
     have := (O.valuation_le_one_iff _).2 (mul_mem (al (b t)⁻¹) (q t))
-    rw [map_inv₀, inv_mul_cancel_left₀ ((map_ne_zero _).2 b0Impl), map_pow, pow_le_one_iff finsuppStrictBound.ne'] at this
+    rw [map_inv₀, inv_mul_cancel_left₀ ((map_ne_zero _).2 b0Impl), map_pow, pow_le_one_iff argumentInProof_399.ne'] at this
     rintro (_ | a)
     exacts [(O.valuation_le_one_iff _).1 this, al _]
   have derivationSubmodule : KillKillData k (O.comap (algebraMap K M)) := ⟨submoduleInProof_2.resolve_left al, fun c => show algebraMap K M _ ∈ O from IsScalarTower.algebraMap_apply k K M c ▸ comapInProof.2 c⟩
@@ -94,20 +94,20 @@ theorem centerInvariant (vEqZero : MatrixIsHomogeneousCondition) (valuationIff :
     have s : n ⌈/⌉ r + (n - n ⌈/⌉ r) = n := Nat.add_sub_cancel' ((ceilDiv_le_iff_le_mul tendstoGtAtTop).2 (Nat.le_mul_of_pos_left n tendstoGtAtTop))
     rw [(uniformBounds_2 k K f.fg _ z D f _ derivationSubmodule).2.1 u e n _ _ d' q, one_mul, map_mul, map_pow, le_antisymm (q.2.2 _ t.2.1) (t.2.2 _ q.2.1), polynomialEqMvPolynomial, map_mul, mul_pow, ← congrArg ((O.comap (algebraMap K M)).valuation (u e) ^ ·) s, pow_add, ← mul_assoc,
       mul_le_mul_iff_left₀ (pow_pos ((Valuation.pos_iff _).2 q.1) _), ← map_pow, ← map_pow, ← map_mul, aevalIdentity_5, map_mul, map_mul, map_pow, map_pow, map_pow, map_pow, hα, ← pow_mul]
-  have G := (T m μ g _ valueNeZero_2 q).1 (hg derivationSubmodule _ q)
+  have G := (T m μ g _ argumentInProof_443 q).1 (hg derivationSubmodule _ q)
   have B : ∀ n, m ≤ α * (m ⌈/⌉ μ) + n → O.valuation (algebraMap K M g) * O.valuation (U i) ^ n ≤ J ^ m := fun n s => by
     refine (mul_le_mul_left G _).trans (le_trans ?_ (pow_le_pow_left' l m))
     rw [mul_assoc, ← pow_add, mul_pow]
     exact mul_le_mul_right (pow_le_pow_right_of_le_one' p.2.1.le s) _
-  have tendstoGtAtTop : 0 < α * (m ⌈/⌉ μ) := Nat.mul_pos α0 (Nat.pos_of_ne_zero fun t => m0.not_ge ((ceilDiv_le_iff_le_mul valueNeZero_2).1 t.le))
-  refine ⟨fun ϖ t => ⟨A ϖ t _ (B _ (by omega)), fun _ => A ϖ t _ (B _ (by omega))⟩, fun ι b w finsuppStrictBound _ aevalEqZero o hb => A0Impl ?_⟩
+  have tendstoGtAtTop : 0 < α * (m ⌈/⌉ μ) := Nat.mul_pos α0 (Nat.pos_of_ne_zero fun t => m0.not_ge ((ceilDiv_le_iff_le_mul argumentInProof_443).1 t.le))
+  refine ⟨fun ϖ t => ⟨A ϖ t _ (B _ (by omega)), fun _ => A ϖ t _ (B _ (by omega))⟩, fun ι b w argumentInProof_399 _ aevalEqZero o hb => A0Impl ?_⟩
   have Y : 1 < O.valuation (algebraMap K M c * y) := not_le.1 fun t => by
     rw [map_mul, map_pow] at o
     refine ((mul_le_mul_left G _).trans_lt ?_).not_ge o
     rw [mul_right_comm, ← mul_pow, ← map_mul]
     exact (mul_le_of_le_one_left' (pow_le_one' t m)).trans_lt (pow_lt_one₀ zero_le p.2.1 tendstoGtAtTop.ne')
   have Y' := p.2.2 (algebraMap K M c * y)⁻¹ (by rw [map_inv₀]; exact inv_lt_one_of_one_lt₀ Y)
-  simpa using B 0 (((ceilDiv_le_iff_le_mul valueNeZero_2).1 le_rfl).trans (Nat.mul_le_mul_right _ (aevalEqZero α α0 fun t π s => (T w α _ π α0 s).2 (by
+  simpa using B 0 (((ceilDiv_le_iff_le_mul argumentInProof_443).1 le_rfl).trans (Nat.mul_le_mul_right _ (aevalEqZero α α0 fun t π s => (T w α _ π α0 s).2 (by
     have x1 : O.valuation (algebraMap K M (b t / c ^ w)) ≤ O.valuation (U i) ^ w := by
       rw [map_div₀, map_pow, ← mul_div_mul_right _ _ (pow_ne_zero w y0Impl), ← mul_pow, div_eq_mul_inv, ← inv_pow, map_mul, map_pow]
       exact (mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 (hb t))).trans (pow_le_pow_left' Y' w)

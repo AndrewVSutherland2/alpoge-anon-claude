@@ -1,7 +1,7 @@
 module
 
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.PrimeDiscr
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.DedekindZetaEqIdeal
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.DedekindZetaEqTsumAbsNormCpowNeg
 public import Mathlib.Analysis.Calculus.SmoothSeries
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.Complex.Convex
@@ -84,10 +84,10 @@ theorem logLePow_102 {x τ ε : ℝ} (hx : 2 ≤ x) (hε : 0 < ε) (mvPolynomial
       1 / ε * (x ^ (-(τ - ε)) * ((1 : ℝ) / 2) ^ j) := by
   have hx0 : 0 < x := by linarith
   have hj : (0 : ℝ) ≤ j := j.cast_nonneg
-  have differentiableOnEqExp := Real.log_le_rpow_div hx0.le hε
+  have argumentInProof_397 := Real.log_le_rpow_div hx0.le hε
   have hp0 : 0 ≤ x ^ (-(((j : ℝ) + 1) * τ)) := Real.rpow_nonneg hx0.le _
   calc Real.log x * x ^ (-(((j : ℝ) + 1) * τ))
-      ≤ x ^ ε / ε * x ^ (-(((j : ℝ) + 1) * τ)) := mul_le_mul_of_nonneg_right differentiableOnEqExp hp0
+      ≤ x ^ ε / ε * x ^ (-(((j : ℝ) + 1) * τ)) := mul_le_mul_of_nonneg_right argumentInProof_397 hp0
     _ = 1 / ε * x ^ (ε + -(((j : ℝ) + 1) * τ)) := by rw [Real.rpow_add hx0]; ring
     _ ≤ 1 / ε * x ^ (-(((j : ℝ) + 1) * (τ - ε))) :=
         mul_le_mul_of_nonneg_left
@@ -175,8 +175,8 @@ theorem summableInProof (φ : Gal(L/K) → ℂ) {s : ℂ} (hs : 1 < s.re) :
 
 theorem sumIdentity_65 {ι : Type} (S : Finset ι) (c : ι → ℂ) (φ : ι → Gal(L/K) → ℂ) {s : ℂ}
     (hs : 1 < s.re) :
-    artinLSeries_6 (fun g => ∑ i ∈ S, c i * φ i g) s = ∑ i ∈ S, c i * artinLSeries_6 (φ i) s := by
-  rw [show artinLSeries_6 (fun g => ∑ i ∈ S, c i * φ i g) s =
+    logArtinLSeries (fun g => ∑ i ∈ S, c i * φ i g) s = ∑ i ∈ S, c i * logArtinLSeries (φ i) s := by
+  rw [show logArtinLSeries (fun g => ∑ i ∈ S, c i * φ i g) s =
       ∑' vj, ∑ i ∈ S, c i * idealAbsNorm_4 (φ i) s vj from
     tsum_congr fun vj => sumIdentity_848 S c φ s vj]
   rw [Summable.tsum_finsetSum fun i _ => (summableInProof (φ i) hs).mul_left (c i)]
@@ -184,7 +184,7 @@ theorem sumIdentity_65 {ι : Type} (S : Finset ι) (c : ι → ℂ) (φ : ι →
   exact tsum_mul_left
 
 theorem hasDerivAtHeightOneSpectrum (φ : Gal(L/K) → ℂ) {s : ℂ} (hs : 1 < s.re) :
-    HasDerivAt (artinLSeries_6 φ) (-∑' vj : HeightOneSpectrum (𝓞 K) × ℕ,
+    HasDerivAt (logArtinLSeries φ) (-∑' vj : HeightOneSpectrum (𝓞 K) × ℕ,
       idealGalNcard φ vj.1 (vj.2 + 1) * Complex.log (Ideal.absNorm vj.1.asIdeal : ℂ) *
         (Ideal.absNorm vj.1.asIdeal : ℂ) ^ (-(((vj.2 : ℂ) + 1) * s))) s := by
   obtain ⟨τ, hτ1, tendstoAtTop_25⟩ : ∃ τ : ℝ, 1 < τ ∧ τ < s.re := ⟨(1 + s.re) / 2, by linarith, by linarith⟩
@@ -221,7 +221,7 @@ theorem hasDerivAtHeightOneSpectrum (φ : Gal(L/K) → ℂ) {s : ℂ} (hs : 1 < 
   rw [tsum_neg] at key
   exact key
 
-theorem normLeC_13 (φ : Gal(L/K) → ℂ) : ∃ C : ℝ, ∀ s : ℂ, 2 ≤ s.re → ‖artinLSeries_6 φ s‖ ≤ C := by
+theorem normLeC_13 (φ : Gal(L/K) → ℂ) : ∃ C : ℝ, ∀ s : ℂ, 2 ≤ s.re → ‖logArtinLSeries φ s‖ ≤ C := by
   have hb := (summableGtIdeal_3 (K := K) (σ := 2) (by norm_num)).mul_left (∑ g, ‖φ g‖)
   exact ⟨_, fun s hs => tsum_of_norm_bounded hb.hasSum
     (normLeIdeal φ (by norm_num) hs)⟩

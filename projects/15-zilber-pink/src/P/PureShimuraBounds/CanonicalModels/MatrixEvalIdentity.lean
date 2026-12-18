@@ -26,18 +26,18 @@ theorem subalgebraInProof_174 {σ τ : Type} {P : Matrix σ (Fin n) ℚ} {Q : Ma
     subalgebraInProof_3 (A (j + 2) S) (P * Q) := fun i t => powPos_6 b l fun a => addMemIsUnitNonsingInvIff b (h i a) (k a t)
 theorem analyticAtGt_33 {n' : ℕ} {P : Matrix (Fin n') (Fin n) ℚ} {v : MatrixMvPolynomialCondition n ℝ} (l : n ≤ S) (h : subalgebraInProof_3 S P) (s : ∀ i, IsAlgebraicSubringCondition (A j S) (v i)) (i) :
     IsAlgebraicSubringCondition (A (j + 2) S) ((matrixInProof_4 P *ᵥ v) i) := powPos_6 b l fun a => addMemIsUnitNonsingInvIff b (impOfNatLe (K.OptMemAlgebraicClosureIffTheory.algebraMapIff_2 (Rat.castHom ℝ) (h i a)) (rBound_3 j S)) (s a)
-theorem subalgebraInProof_78 (s : MatrixDerivationCondition D.L S) : subalgebraInProof_3 (A 3 S) (isKillingDistinct D.L ℚ) := fun i k => by
+theorem subalgebraInProof_78 (s : Small D.L S) : subalgebraInProof_3 (A 3 S) (killingMatrix D.L ℚ) := fun i k => by
   have o : 1 ≤ S := le_trans (by norm_num) b
   show IsAlgebraicSubringCondition _ (((D.L.c i * D.L.c k).trace : ℤ) : ℚ)
   simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Int.cast_sum, Int.cast_mul]
   exact powPos_6 b s.1 fun a => powPos_6 b s.1 fun t => addMemIsUnitNonsingInvIff (j := 0) b (AckLeAckLtAckRightTheory.subringInProof_14 (s.2 ..) o) (AckLeAckLtAckRightTheory.subringInProof_14 (s.2 ..) o)
-theorem rNeEval {φ : Matrix (Fin D.n) (Fin H.n) ℚ} {q : ℚ} (onePointValuationBound : MatrixDerivationCondition H.L S) (sD : MatrixDerivationCondition D.L S) (s : IsStarProjectionCondition H) (h : subalgebraInProof_3 (A 3 S) φ)
-    (k : φᵀ * isKillingDistinct D.L ℚ * φ = q • isKillingDistinct H.L ℚ) (q0 : 0 ≤ q) {Z : ℕ} (l : A 8 S ≤ Z) :
+theorem rNeEval {φ : Matrix (Fin D.n) (Fin H.n) ℚ} {q : ℚ} (onePointValuationBound : Small H.L S) (sD : Small D.L S) (s : IsStarProjectionCondition H) (h : subalgebraInProof_3 (A 3 S) φ)
+    (k : φᵀ * killingMatrix D.L ℚ * φ = q • killingMatrix H.L ℚ) (q0 : 0 ≤ q) {Z : ℕ} (l : A 8 S ≤ Z) :
     ∃ a : ℕ, (Z.factorial : ℝ) * q = a ∧ a ≤ Z.factorial * Z := by
-  obtain ⟨i, t, n⟩ : ∃ i t, isKillingDistinct H.L ℚ i t ≠ 0 := by
+  obtain ⟨i, t, n⟩ : ∃ i t, killingMatrix H.L ℚ i t ≠ 0 := by
     by_contra! z
     have : NeZero H.n := ⟨(FixedLocusForms.Bc.valuationIdentity_7 s).ne'⟩
-    exact detNeZero (R := ℚ) H.mem (by rw [show isKillingDistinct H.L ℚ = 0 from Matrix.ext z, det_zero])
+    exact detNeZero (R := ℚ) H.mem (by rw [show killingMatrix H.L ℚ = 0 from Matrix.ext z, det_zero])
   have a := subalgebraInProof_174 b sD.1 (subalgebraInProof_174 b sD.1 (P := φᵀ) (fun i j => h j i) (subalgebraInProof_78 b sD)) (subalgebraInProof_36 h (monotoneIterateOfIdLeLtAckRightLe_2 (by omega) S)) i t
   rw [k, Matrix.smul_apply, smul_eq_mul] at a
   have := addMemIsUnitNonsingInvIff b a (K.OptMemAlgebraicClosureIffTheory.subringFderivIdentity (impOfNatLe (subalgebraInProof_78 b onePointValuationBound i t) (monotoneIterateOfIdLeLtAckRightLe_2 (by omega) S)))
@@ -50,7 +50,7 @@ theorem rNeEval {φ : Matrix (Fin D.n) (Fin H.n) ℚ} {q : ℚ} (onePointValuati
   exact congrArg _ (by exact_mod_cast q.den_mul_eq_num)
 end
 variable {F : ℕ → ℕ} {D : Dt} {R : ℕ}
-theorem mulEqSubring (h : MatrixSubalgebraCondition_2 F) (s : mvPowerSeries_3 D R) : ∃ m E π ι, commuteInProof (m := m) D E π ι ∧ ∀ j, MatrixDerivationCondition (E j).L (F R) ∧ subalgebraInProof_3 (F R) (π j) ∧ subalgebraInProof_3 (F R) (ι j) := by
+theorem mulEqSubring (h : MatrixSubalgebraCondition_2 F) (s : mvPowerSeries_3 D R) : ∃ m E π ι, commuteInProof (m := m) D E π ι ∧ ∀ j, Small (E j).L (F R) ∧ subalgebraInProof_3 (F R) (π j) ∧ subalgebraInProof_3 (F R) (ι j) := by
   obtain ⟨m, E, π, ι, a, p⟩ := h D R s
   have x := fun j => mvPolynomialIsHomogeneous_2 (a j).2.2.2.2.1 mvPolynomialEqSum
   refine ⟨m, fun j => normLeC (x j), π, ι, ⟨fun j => ⟨fun e => (a j).2.1.1 ?_, (a j).2.1.2⟩, fun j => ⟨(a j).2.2.2.2.1.1, fun y t =>
@@ -61,9 +61,9 @@ theorem mulEqSubring (h : MatrixSubalgebraCondition_2 F) (s : mvPowerSeries_3 D 
   rw [← one_mulVec (E j).y₀, ← mul_eq_one_comm.1 u, ← mulVec_mulVec, f.trans e, mulVec_zero]
 theorem existsMvPolynomialAeval {M w r Z : ℕ} {η : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} (h : GaloisActionOnPoints.BsImpl M w η) (l : w ≤ Z) {ι : Type} [Finite ι] (v : ι → MatrixMvPolynomialCondition D.n ℝ)
     (m : ∀ i, v i ∈ D.X) : ∃ g ∈ submoduleInProof_158 D (D.subMembership M) Z.factorial, ∀ i, g (v i) ≠ 0 := by
-  obtain ⟨⟨𝒯, a, -⟩, finsuppStrictBound, f, -⟩ := h
+  obtain ⟨⟨𝒯, a, -⟩, argumentInProof_399, f, -⟩ := h
   obtain ⟨t, ht⟩ := Module.exists_dual_forall_apply_ne_zero (K := ℂ) (fun i => η (v i)) fun i => a.model.ne _ (m i)
-  obtain ⟨e, he⟩ := Nat.dvd_factorial finsuppStrictBound l
+  obtain ⟨e, he⟩ := Nat.dvd_factorial argumentInProof_399 l
   have s : (∑ i, (t fun j => if i = j then 1 else 0) • fun y => η y i) ∈ submoduleInProof_158 D (D.subMembership M) w :=
     sum_mem fun i _ => Submodule.smul_mem _ _ (f i)
   refine ⟨_ ^ e, ⟨pow_mem (S := AutomorphicForms.P.subalgebraInProof_6 D) s.1 e, fun γ c y u => by

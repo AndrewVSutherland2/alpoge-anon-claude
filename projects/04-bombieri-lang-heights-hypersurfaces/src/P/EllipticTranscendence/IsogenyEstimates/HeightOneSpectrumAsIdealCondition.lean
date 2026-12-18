@@ -22,9 +22,9 @@ noncomputable section
 
 def HeightOneSpectrumAsIdealCondition {E L : Type} [Field E] [NumberField E] [Field L] [NumberField L] (ι τ : E →+* L)
     (y0Impl : Fin 5 → E) (intermediateFieldMatrix p : ℕ) : Prop :=
-  τ (y0Impl 0) ≠ ι (y0Impl 0) ∧ ∃ finsuppStrictBound : HeightOneSpectrum (𝓞 (LtImpl ι τ)), (p : 𝓞 (LtImpl ι τ)) ∈ finsuppStrictBound.asIdeal ∧
-    Real.log p ≤ Real.log (Core.numberFieldHeightOneSpectrum finsuppStrictBound (LtImpl.right ι τ (y0Impl 0) - LtImpl.left ι τ (y0Impl 0)))⁻¹ ∧
-    ∀ k ≤ intermediateFieldMatrix, Core.TaylorExpansionImpl finsuppStrictBound (fun i => LtImpl.left ι τ (y0Impl i)) (fun i => LtImpl.right ι τ (y0Impl i)) k
+  τ (y0Impl 0) ≠ ι (y0Impl 0) ∧ ∃ argumentInProof_399 : HeightOneSpectrum (𝓞 (LtImpl ι τ)), (p : 𝓞 (LtImpl ι τ)) ∈ argumentInProof_399.asIdeal ∧
+    Real.log p ≤ Real.log (Core.numberFieldHeightOneSpectrum argumentInProof_399 (LtImpl.right ι τ (y0Impl 0) - LtImpl.left ι τ (y0Impl 0)))⁻¹ ∧
+    ∀ k ≤ intermediateFieldMatrix, Core.TaylorExpansionImpl argumentInProof_399 (fun i => LtImpl.left ι τ (y0Impl i)) (fun i => LtImpl.right ι τ (y0Impl i)) k
 
 theorem elimGtMemS {submoduleInProof : Type} [Field submoduleInProof] [CharZero submoduleInProof] [DecidableEq submoduleInProof] (S : Subfield submoduleInProof) (l : submoduleInProof)
     (C : AddSubgroup (weierstrassCurveSubmodule l).toAffine.Point) (hl : l ∈ S) (hsx : mvPolynomialBound_2 l C ∈ S) (ht1Impl : linearIndependentIff l C ∈ S)
@@ -115,7 +115,7 @@ theorem affineHeightLam (coreInProof_100 : Core.Core) (hL3 : IsogenyEstimates.L.
   let C := AddSubgroup.zmultiples (Point.some x1 y1Impl h)
   have hCardIdentity_11 : Nat.card C = N := by rw [Nat.card_zmultiples, hAddOrderOfIdentity]
   have : Finite C := Nat.finite_of_card_ne_zero (by omega)
-  have hAlgebraMapNeZero : lL ≠ 0 := fun h0 => (IsogenyEstimates.C.toAffineInProof K W fr).1 (congrArg Subtype.val h0)
+  have argumentInProof_405 : lL ≠ 0 := fun h0 => (IsogenyEstimates.C.toAffineInProof K W fr).1 (congrArg Subtype.val h0)
   have hl1Impl : lL ≠ 1 := fun h0 => (IsogenyEstimates.C.toAffineInProof K W fr).2 (congrArg Subtype.val h0)
   have hElimGtIdentity : ∀ i, φ (elimGt lL C i) = elimGt fr.lam (fr.addSubgroupLam N T N) i := by
     intro i
@@ -158,14 +158,14 @@ theorem affineHeightLam (coreInProof_100 : Core.Core) (hL3 : IsogenyEstimates.L.
 
   have hyv : (fun i => ι (y0Impl i)) = elimGt lL C := funext hy0
   have hgood : ValuationCondition y0Impl := (IsogenyEstimates.G.absNormInProof_2 (intermediateFieldAlgebraicClosure W) (KInProof fr T) ι y0Impl 0).1.mp (by
-    rw [hyv]; exact IsogenyEstimates.V.maxSynthPendingDepthInProof_16 _ lL hAlgebraMapNeZero hl1Impl C)
+    rw [hyv]; exact IsogenyEstimates.V.maxSynthPendingDepthInProof_16 _ lL argumentInProof_405 hl1Impl C)
   have affineHeightFinsupp : ¬ absoluteLogHeight (y0Impl 0) ≤ (Core.coreInProof_2 subalgebraInProof_15 : ℝ) := by
     rw [hZeroMulDistinct, CardDvdOfLeAbsNormNeZeroOfNonZeroTheory.affineHeightIdentity_6]; exact h1
   have coreInProof_95 : ¬ Core.IntermediateFieldSubmoduleMatrixData y0Impl (Core.coreInProof_2 subalgebraInProof_15) := by
     intro hL
     have hL' := (IsogenyEstimates.G.absNormInProof_2 (intermediateFieldAlgebraicClosure W) (KInProof fr T) ι y0Impl (Core.coreInProof_2 subalgebraInProof_15)).2.mpr hL
     rw [hyv] at hL'
-    have := hL3 (KInProof fr T) N (Core.coreInProof_2 subalgebraInProof_15) lL x1 y1Impl h hAlgebraMapNeZero hl1Impl extInProof_19 hAddOrderOfIdentity hL'
+    have := hL3 (KInProof fr T) N (Core.coreInProof_2 subalgebraInProof_15) lL x1 y1Impl h argumentInProof_405 hl1Impl extInProof_19 hAddOrderOfIdentity hL'
     exact h2 (by exact_mod_cast this)
   have hLogEqMulNonneg_2 : absoluteLogHeight lL = absoluteLogHeight fr.lam := (IsogenyEstimates.G.coreInProof_30 (KInProof fr T) (AlgebraicClosure K) φ lL).symm
   have hB : Height.logHeight (G.coreInProof_40 y0Impl) / (Module.finrank ℚ (intermediateFieldAlgebraicClosure W) : ℝ) ≤
@@ -173,7 +173,7 @@ theorem affineHeightLam (coreInProof_100 : Core.Core) (hL3 : IsogenyEstimates.L.
     have h3 := IsogenyEstimates.G.heightDistinct_2 (intermediateFieldAlgebraicClosure W) (KInProof fr T) ι (Fin 6) (G.coreInProof_40 y0Impl) (valueNeZero_248 y0Impl)
     rw [finCasesGt, hyv, elimGtEqSubmodule] at h3
     rw [← h3]
-    have h6Impl := IsogenyEstimates.V.maxSynthPendingDepthInProof_10 (KInProof fr T) lL hAlgebraMapNeZero hl1Impl C
+    have h6Impl := IsogenyEstimates.V.maxSynthPendingDepthInProof_10 (KInProof fr T) lL argumentInProof_405 hl1Impl C
     have hordImpl : valuationIdentity lL C = N := hCardIdentity_11
     rw [hordImpl, hLogEqMulNonneg_2] at h6Impl
     exact h6Impl
@@ -184,10 +184,10 @@ theorem affineHeightLam (coreInProof_100 : Core.Core) (hL3 : IsogenyEstimates.L.
     rcases IsogenyEstimates.F.lamHd (intermediateFieldAlgebraicClosure W) fr.lamDivMem (KInProof fr T) ι p hpp hp2 hpd with
       ⟨v, hpvImpl, hUnivGtGood⟩ | ⟨s, hs, w, hAevalEqPow, hcong, hinImpl⟩
     · exfalso
-      obtain ⟨finsuppStrictBound, c, hc, hwc⟩ := hdInProof (intermediateFieldAlgebraicClosure W) (KInProof fr T) ι v
-      have hmem := asIdealMembership_3 ι v finsuppStrictBound c hc hwc p hpvImpl
-      obtain ⟨hu1, hu2⟩ := hunit finsuppStrictBound hmem
-      obtain ⟨hA1, -⟩ := IsogenyEstimates.G.idealBound_9 (intermediateFieldAlgebraicClosure W) finsuppStrictBound
+      obtain ⟨argumentInProof_399, c, hc, hwc⟩ := hdInProof (intermediateFieldAlgebraicClosure W) (KInProof fr T) ι v
+      have hmem := asIdealMembership_3 ι v argumentInProof_399 c hc hwc p hpvImpl
+      obtain ⟨hu1, hu2⟩ := hunit argumentInProof_399 hmem
+      obtain ⟨hA1, -⟩ := IsogenyEstimates.G.idealBound_9 (intermediateFieldAlgebraicClosure W) argumentInProof_399
       have e1 : Core.numberFieldHeightOneSpectrum v (ι fr.lamDivMem) = 1 := by rw [hwc, (hA1 _).mpr hu1, one_pow]
       have e2 : Core.numberFieldHeightOneSpectrum v (1 - ι fr.lamDivMem) = 1 := by
         rw [show (1 : KInProof fr T) - ι fr.lamDivMem = ι (1 - fr.lamDivMem) by rw [map_sub, map_one], hwc,
@@ -196,9 +196,9 @@ theorem affineHeightLam (coreInProof_100 : Core.Core) (hL3 : IsogenyEstimates.L.
       · exact hb e1
       · exact hb e2
     · rw [hSubtypeIdentity_22] at hs hcong
-      obtain ⟨finsuppStrictBound, hNormNonnegIdentity, hMapEqZeroIffIdentity, rangeCondition_9⟩ := asIdealLeLog_2 hdInProof ι y0Impl lL x1 y1Impl h N extInProof_19 hAddOrderOfIdentity hy0 p hpp hMulDivisibility
+      obtain ⟨argumentInProof_399, hNormNonnegIdentity, hMapEqZeroIffIdentity, rangeCondition_9⟩ := asIdealLeLog_2 hdInProof ι y0Impl lL x1 y1Impl h N extInProof_19 hAddOrderOfIdentity hy0 p hpp hMulDivisibility
         (Core.coreInProof_2 subalgebraInProof_15) hMp s hs w hAevalEqPow hcong hinImpl
-      refine ⟨(s : KInProof fr T →+* KInProof fr T).comp ι, ?_, finsuppStrictBound, hNormNonnegIdentity, hMapEqZeroIffIdentity, rangeCondition_9⟩
+      refine ⟨(s : KInProof fr T →+* KInProof fr T).comp ι, ?_, argumentInProof_399, hNormNonnegIdentity, hMapEqZeroIffIdentity, rangeCondition_9⟩
       rw [hZeroMulDistinct]
       show s (ι fr.lamDivMem) ≠ ι fr.lamDivMem
       rw [hSubtypeIdentity_22]

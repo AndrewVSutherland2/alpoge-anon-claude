@@ -1,4 +1,4 @@
-import P.PointedCurveHeights.DiscFormComparison.AvoidsCenters2
+import P.PointedCurveHeights.DiscFormComparison.PolarFormBoundSteps
 
 noncomputable section
 
@@ -18,7 +18,7 @@ theorem hdiscHclear : AvoidsCentersCondition_5 := by
   intro hdiscInProof_3 kInProof_3 hInv relativeFormAvoidsCenters F E _ _ _ _ g n m A χ v w ι μ η hg hm hOrderDistinct hvImpl hdisc hplImpl hint
   obtain ⟨hModularFormIdentity, y, a, N, hHclearHdisc, hyWImpl, haW, hclear⟩ := relativeFormAvoidsCenters F E g n m A χ w.1 ι μ η hdisc hplImpl
   obtain ⟨Ψ, J, y₀, z₀, hGenusHcoverAdm, hchain, hvalImpl, pairInProof_27⟩ := hdiscInProof_3 F E g A w.1 ι μ hg hOrderDistinct hModularFormIdentity
-  obtain ⟨B, O, hB, hBSubsetO, hnorm, hderImpl, differentiableOnEqExp⟩ := kInProof_3 E w
+  obtain ⟨B, O, hB, hBSubsetO, hnorm, hderImpl, argumentInProof_397⟩ := kInProof_3 E w
   obtain ⟨-, -, -, -, hHint_8, hHint_9, hint'⟩ := pairInProof_27
   have hyBImpl : y₀ ∈ B := (hB y₀).2 ⟨1, hHint_8⟩
   have hBBound_8 : z₀ ∈ B := (hB z₀).2 ⟨1, hHint_9⟩
@@ -134,7 +134,7 @@ theorem hdiscHclear : AvoidsCentersCondition_5 := by
     exact hsub hf
   set q := LaurentSeries.derivative F u / u with hq
   have hPolynomialIdentity_4 : Ψ q * J ∈ O := by
-    have h := differentiableOnEqExp (Ψ u) (hSubfieldEqBy_2 u hu)
+    have h := argumentInProof_397 (Ψ u) (hSubfieldEqBy_2 u hu)
     rw [hchain] at h
     convert h using 1
     rw [hq, map_div₀]

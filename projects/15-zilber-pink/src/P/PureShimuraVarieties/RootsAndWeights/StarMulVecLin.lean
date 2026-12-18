@@ -67,7 +67,7 @@ theorem conj (σ σ' : ℂ ≃+* ℂ) (h : ∀ a ∈ E, σ' a = star (σ a)) : P
   have t : I * (P.μ σ' i : ℂ) = I * ((-P.μ σ i : ℤ) : ℂ) := by simpa using this
   exact Int.cast_injective (mul_left_cancel₀ I_ne_zero t)
 end PullBindCondition
-theorem valueNeZero_34 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (a : J ∈ pts L) (b : J ≠ 0) : ∃ σ, P.μ σ ≠ 0 := not_forall.1 fun h => b (by
+theorem valueNeZero_34 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (a : J ∈ periodPoints L) (b : J ≠ 0) : ∃ σ, P.μ σ ≠ 0 := not_forall.1 fun h => b (by
   have : _ ≤ LinearMap.ker (ad L ℂ (comapIdentity J)).mulVecLin := P.gen.2 ⟨fun x u y v => by
     rw [LinearMap.mem_ker, mulVecLin_apply] at u v ⊢
     rw [colIdentity, arithmeticEqMvPolynomial, u, v, valueEqZero, zero_mulVec, mulVec_zero, add_zero], fun σ i => (P.torsionPoints σ i).trans (by simp [h])⟩

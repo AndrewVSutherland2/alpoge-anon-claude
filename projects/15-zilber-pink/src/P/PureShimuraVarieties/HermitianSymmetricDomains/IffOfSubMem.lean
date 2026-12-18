@@ -15,7 +15,7 @@ def MvPolynomialValuationCondition (c : Fin n → ℂ) : Prop := homogeneousComp
 variable (L) in
 def mvPolynomialInProof_6 (c v : Fin n → ℂ) : Prop := noncommRing (homogeneousComponentEqBind L c) *ᵥ v = v
 
-theorem comapIdentity_5 {y : Fin n → ℝ} (h : y ∈ pts L) : MvPolynomialValuationCondition L (comapIdentity y) := by
+theorem comapIdentity_5 {y : Fin n → ℝ} (h : y ∈ periodPoints L) : MvPolynomialValuationCondition L (comapIdentity y) := by
   rw [MvPolynomialValuationCondition, ← pow_three', homogeneousComponentEqBind, smul_pow, comapIdentityIdentity h, I_pow_three, neg_smul_neg]
 theorem mulEqPow_32 (c : Fin n → ℂ) : homogeneousComponentEqBind L c * homogeneousComponentEqBind L c = -ad L ℂ c ^ 2 := by
   rw [homogeneousComponentEqBind, smul_mul_smul_comm, I_mul_I, neg_one_smul, pow_two]

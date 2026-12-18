@@ -20,14 +20,14 @@ section Flat
 
 variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {K : Set X}
 
-theorem foldrMemK_3 (hK : SmulBoxMatrixInfixlData K) {l : List X} (hl : ∀ x ∈ l, x ∈ K) :
+theorem foldrMemK_3 (hK : IsPairingAdditiveCone K) {l : List X} (hl : ∀ x ∈ l, x ∈ K) :
     l.foldr (· ⊞₂ ·) 0 ∈ K := by
   induction l with
   | nil => exact hK.zero
   | cons a l ih =>
     exact hK.box _ (hl a (by simp)) _ (ih fun x hx => hl x (by simp [hx]))
 
-theorem foldrIdentity_17 (hK : SmulBoxMatrixInfixlData K) {l l' : List X} (e : l.Perm l') (hl : ∀ x ∈ l, x ∈ K) :
+theorem foldrIdentity_17 (hK : IsPairingAdditiveCone K) {l l' : List X} (e : l.Perm l') (hl : ∀ x ∈ l, x ∈ K) :
     l.foldr (· ⊞₂ ·) 0 = l'.foldr (· ⊞₂ ·) 0 := by
   induction e with
   | nil => rfl
@@ -42,7 +42,7 @@ theorem foldrIdentity_17 (hK : SmulBoxMatrixInfixlData K) {l l' : List X} (e : l
   | trans e₁ _ ih₁ ih₂ =>
     exact (ih₁ hl).trans (ih₂ fun x hx => hl x (e₁.mem_iff.2 hx))
 
-theorem foldrIdentity_16 (hK : SmulBoxMatrixInfixlData K) {l l' : List X} (hl : ∀ x ∈ l, x ∈ K)
+theorem foldrIdentity_16 (hK : IsPairingAdditiveCone K) {l l' : List X} (hl : ∀ x ∈ l, x ∈ K)
     (hl' : ∀ x ∈ l', x ∈ K) :
     (l ++ l').foldr (· ⊞₂ ·) 0 = l.foldr (· ⊞₂ ·) 0 ⊞₂ l'.foldr (· ⊞₂ ·) 0 := by
   induction l with
@@ -52,7 +52,7 @@ theorem foldrIdentity_16 (hK : SmulBoxMatrixInfixlData K) {l l' : List X} (hl : 
     rw [ih fun x hx => hl x (by simp [hx]), hK.elimInProof (hl a (by simp))
       (foldrMemK_3 hK fun x hx => hl x (by simp [hx])) (foldrMemK_3 hK hl')]
 
-theorem spanIdentity_145 {σ σ' σ'' : Type} [Fintype σ] [Fintype σ'] [Fintype σ''] (hK : SmulBoxMatrixInfixlData K)
+theorem spanIdentity_145 {σ σ' σ'' : Type} [Fintype σ] [Fintype σ'] [Fintype σ''] (hK : IsPairingAdditiveCone K)
     (d : σ' ⊕ σ'' ≃ σ) {u : σ → X} (hu : ∀ α, u α ∈ K) :
     boxSum Finset.univ u =
       boxSum Finset.univ (fun a => u (d (Sum.inl a))) ⊞₂ boxSum Finset.univ (fun b => u (d (Sum.inr b))) := by

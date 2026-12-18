@@ -125,7 +125,7 @@ private theorem renameEqSupport_4 {σ τ : Type} (f : σ → τ) (hf : Function.
     Finset.sum_image fun a _ b _ h => Finsupp.mapDomain_injective hf h]
   simp [coeff_rename_mapDomain f hf]
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   have hupImpl : ∀ m c, c ≤ G^[m] c := by
     intro m

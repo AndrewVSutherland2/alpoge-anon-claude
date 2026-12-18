@@ -126,13 +126,13 @@ theorem spanBound_10 (hI : ValuationSubringDistCondition h) (p : valuationSubrin
     have hr' := matrixBound_13 hI p hZImpl hp hu hP.2 hP.1.eNNRealLeBall hy.eNNRealLeBall
     rwa [hF, matrixIdentity_2] at hr'
 
-theorem distIdentity_81 (hI : ValuationSubringDistCondition h) (p : valuationSubringInProof L) {carrierInProof_28 : Type} {B : FamElimInrDepNilData} {Y : MixedSampleSpace → carrierInProof_28} (hB : B.Is Y) (c t : ℝ≥0) :
-    dist ((h.surjectiveIffValuation p).isUnitIffEval (t • c • B.existsCharZeroIsAlgClosed h.W)) ((h.surjectiveIffValuation p).isUnitIffEval (t • c • B.top h.W)) =
-      t * dist (c • B.existsCharZeroIsAlgClosed h.W) (c • B.top h.W) := by
+theorem distIdentity_81 (hI : ValuationSubringDistCondition h) (p : valuationSubringInProof L) {carrierInProof_28 : Type} {B : RenamedBlock} {Y : MixedSampleSpace → carrierInProof_28} (hB : B.Is Y) (c t : ℝ≥0) :
+    dist ((h.surjectiveIffValuation p).isUnitIffEval (t • c • B.smulNegCoordinateFiltration h.W)) ((h.surjectiveIffValuation p).isUnitIffEval (t • c • B.top h.W)) =
+      t * dist (c • B.smulNegCoordinateFiltration h.W) (c • B.top h.W) := by
   have hL : Loc Y := hB.detLog
   have hn : (PartitionPath.move (↑B.g) (PartitionPath.negativeStep ⊤ B.I)).IsFinitelySupportedFiltration :=
     PartitionPath.IsFinitelySupportedFiltration.move (⟨B.I, PartitionPath.submoduleCondition_2 le_top⟩ : (PartitionPath.negativeStep ⊤ B.I).IsFinitelySupportedFiltration) B.g.2
-  have hMoveIdentity_2 : B.existsCharZeroIsAlgClosed h.W = h.W.F (PartitionPath.move (↑B.g) (PartitionPath.negativeStep ⊤ B.I)) :=
+  have hMoveIdentity_2 : B.smulNegCoordinateFiltration h.W = h.W.F (PartitionPath.move (↑B.g) (PartitionPath.negativeStep ⊤ B.I)) :=
     moveIdentity_2 B.g ⟨B.I, PartitionPath.submoduleCondition_2 le_top⟩
   have etop : B.top h.W = h.W.F (PartitionPath.F (Setoid.ker Y)) := hB.top
   rw [smul_smul, smul_smul, RadialMetricAction.distIdentity]
@@ -165,36 +165,36 @@ theorem spanBound_11 (hI : ValuationSubringDistCondition h) (p : valuationSubrin
   set P := boxSum Finset.univ (Function.update x α v) ⊞₂ r
   obtain ⟨B, hB, hByIdentity_3⟩ := hYLePow.rangeIdentity hY
   have etop : B.top h.W = entropyFiltration h.W Y := hB.top
-  have hsum : c • B.existsCharZeroIsAlgClosed h.W ⊞₂ c • B.top h.W = 0 := valueEqZero_12 (LevelLift.topEqZero B) c
+  have hsum : c • B.smulNegCoordinateFiltration h.W ⊞₂ c • B.top h.W = 0 := valueEqZero_12 (LevelLift.topEqZero B) c
   have hSubmoduleMatrixGt : ∀ z : h.W.M.F, ResidueGeometry.IsFixedByStabilizer (pairVariables V (pairVariables (fun ω (β : {β // β ≠ α}) => T β ω) G)) z →
-      RadialMetricAction.IdealIndRenameBindData (c • B.existsCharZeroIsAlgClosed h.W) (c • B.top h.W) z := fun z hz => by
-    have hq := LevelLift.evalIffSmul_2 B.topInProof (FamElimInrDepNilData.lamInProof_4 (hz.existsMvPolynomialAeval hByIdentity_3))
-    unfold RadialMetricAction.IdealIndRenameBindData at hq ⊢
+      RadialMetricAction.ConePairingsCancelAt (c • B.smulNegCoordinateFiltration h.W) (c • B.top h.W) z := fun z hz => by
+    have hq := LevelLift.evalIffSmul_2 B.topInProof (RenamedBlock.lamInProof_4 (hz.existsMvPolynomialAeval hByIdentity_3))
+    unfold RadialMetricAction.ConePairingsCancelAt at hq ⊢
     rw [matrixIdentity_2, matrixIdentity_2]
     linear_combination (c : ℝ) * hq
   have hScale := hSubmoduleMatrixGt P hP.2
   have hon : B.subringInProof_3 (B.top h.W) := by
     rw [etop]; exact (submoduleMatrix_3 hYLePow.1).on hB.ge
-  have hTopEqBy_4 : RadialMetricAction.IdealIndRenameBindData (c • B.existsCharZeroIsAlgClosed h.W) (c • B.top h.W) (c • B.top h.W) := by
+  have hTopEqBy_4 : RadialMetricAction.ConePairingsCancelAt (c • B.smulNegCoordinateFiltration h.W) (c • B.top h.W) (c • B.top h.W) := by
     have hq := LevelLift.topInProof_4 hon
-    unfold RadialMetricAction.IdealIndRenameBindData at hq ⊢
+    unfold RadialMetricAction.ConePairingsCancelAt at hq ⊢
     rw [matrixIdentity_9, matrixIdentity_9]
     linear_combination (c : ℝ) * c * hq
   have hTendstoIdentity_6 : (B.top h.W).firstMoment = 0 := by rw [etop]; exact (matrixCondition hYLePow.1).eNNRealLeBall
-  have hMeasurableIdentity_3 : (B.existsCharZeroIsAlgClosed h.W).firstMoment = 0 := by
+  have hMeasurableIdentity_3 : (B.smulNegCoordinateFiltration h.W).firstMoment = 0 := by
     have hq := congrArg L2Filtration.firstMoment (LevelLift.topEqZero (W := h.W) B)
     rw [L2Filtration.addIdentity, hTendstoIdentity_6, L2Filtration.valueEqZero_6, add_zero] at hq
     exact hq
   have hTopIdentity_7 : (P ⊞₂ c • B.top h.W).firstMoment = 0 := by
     rw [L2Filtration.addIdentity, L2Filtration.mulIdentity_2, hP.1.eNNRealLeBall, hTendstoIdentity_6, mul_zero, add_zero]
   have kroneckerMapEqTrace := matrixBound_7 (h.surjectiveIffValuation p) hTopIdentity_7 (by rw [L2Filtration.mulIdentity_2, hMeasurableIdentity_3, mul_zero])
-    (by rw [L2Filtration.mulIdentity_2, hTendstoIdentity_6, mul_zero]) hy.eNNRealLeBall hsum (distIdentity_81 hI p hB c) (IdealIndRenameBindData.box hsum hScale hTopEqBy_4)
-  have e : P ⊞₂ c • B.top h.W ⊞₂ c • B.existsCharZeroIsAlgClosed h.W = P := by
-    rw [IdealIndRenameBindData.elimInProof hsum hScale hTopEqBy_4, boxMidIdentityEq (c • B.top h.W), hsum, boxEqTop]
-  have hynImpl : conePairing y (c • B.existsCharZeroIsAlgClosed h.W) = 0 := by
-    have hq := LevelLift.evalIffSmul_2 B.topInProof (FamElimInrDepNilData.lamInProof_4 (hyV.existsMvPolynomialAeval hByIdentity_3))
+    (by rw [L2Filtration.mulIdentity_2, hTendstoIdentity_6, mul_zero]) hy.eNNRealLeBall hsum (distIdentity_81 hI p hB c) (ConePairingsCancelAt.box hsum hScale hTopEqBy_4)
+  have e : P ⊞₂ c • B.top h.W ⊞₂ c • B.smulNegCoordinateFiltration h.W = P := by
+    rw [ConePairingsCancelAt.elimInProof hsum hScale hTopEqBy_4, boxMidIdentityEq (c • B.top h.W), hsum, boxEqTop]
+  have hynImpl : conePairing y (c • B.smulNegCoordinateFiltration h.W) = 0 := by
+    have hq := LevelLift.evalIffSmul_2 B.topInProof (RenamedBlock.lamInProof_4 (hyV.existsMvPolynomialAeval hByIdentity_3))
     have h0 : conePairing y (entropyFiltration h.W Y) = 0 := (matrixIdentity_19 hY.symm hyV).2
-    unfold RadialMetricAction.IdealIndRenameBindData at hq
+    unfold RadialMetricAction.ConePairingsCancelAt at hq
     rw [etop, h0, zero_add] at hq
     rw [matrixIdentity_2, hq, mul_zero]
   rw [e, hynImpl, add_zero, etop] at kroneckerMapEqTrace

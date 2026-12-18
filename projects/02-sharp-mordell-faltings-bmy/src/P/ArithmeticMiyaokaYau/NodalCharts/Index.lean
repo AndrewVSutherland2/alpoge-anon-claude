@@ -114,7 +114,7 @@ theorem rangeEqIdeal (T : BallEtaleSizedIteratesData) (hb : PrimesMatrixConditio
       rwa [sub_add_cancel] at h3
   have p0 : ∏ β ∈ E, b.1 (c β) ≠ 0 := Finset.prod_ne_zero_iff.mpr c0
   have hValuePos_30 : b.1 γ.det ≠ 0 := fun e => p0 (le_zero_iff.mp (e ▸ g2))
-  have valueNeZero_2 : b.1 μ ≠ 0 := b.1.ne_zero_iff.mpr hE.small.1
+  have argumentInProof_443 : b.1 μ ≠ 0 := b.1.ne_zero_iff.mpr hE.small.1
   refine ⟨μ ^ 2 • γ, ?_, ?_, fun i => ?_⟩
   · rw [Matrix.det_smul]
     exact mul_ne_zero (pow_ne_zero _ (pow_ne_zero _ hE.small.1)) (b.1.ne_zero_iff.mp hValuePos_30)
@@ -123,9 +123,9 @@ theorem rangeEqIdeal (T : BallEtaleSizedIteratesData) (hb : PrimesMatrixConditio
       rw [prodEqSum _ _ c0]
       exact Finset.sum_congr rfl fun β _ => by rw [EtaleCoordinates.lengthInProof, hc]
     have h2 := sumLeRangeBound S hE.primInProof M.lengthInProof hlen E hE.mulMemOfReal.1
-    have h3 : 0 < logLeNatAbs (b.1 μ) := (iffUnfoldNegPos valueNeZero_2).mpr hE.small.2
+    have h3 : 0 < logLeNatAbs (b.1 μ) := (iffUnfoldNegPos argumentInProof_443).mpr hE.small.2
     rw [le_div_iff₀ (by positivity)] at hμ
-    rw [Matrix.det_smul, map_mul, map_pow, map_pow, mulBoundInProof_5 (pow_ne_zero _ (pow_ne_zero _ valueNeZero_2)) hValuePos_30, subEqCard_2, subEqCard_2,
+    rw [Matrix.det_smul, map_mul, map_pow, map_pow, mulBoundInProof_5 (pow_ne_zero _ (pow_ne_zero _ argumentInProof_443)) hValuePos_30, subEqCard_2, subEqCard_2,
       (T.evalEqPow.heightInProof_2 L Ω F t hB hg C).2.1 b S M hM hE.primInProof, EtaleCoordinates.disjointUnionImpl, Fintype.card_fin]
     push_cast
     nlinarith

@@ -130,9 +130,9 @@ theorem integrableOnGtIoi_14 {f g : ℝ → ℝ≥0} (hf : Measurable f) (hg : M
     rw [Set.indicator_of_mem (show μ ∈ Set.Ioo 1 L from ⟨h1, h2⟩), Real.norm_eq_abs]
     have hf' : (f μ : ℝ) ≤ 1 := by exact_mod_cast hf1 μ
     have hg' : (g μ : ℝ) ≤ 1 := by exact_mod_cast hg1 μ
-    have rEqZero : (0 : ℝ) ≤ f μ := (f μ).2
+    have argumentInProof_438 : (0 : ℝ) ≤ f μ := (f μ).2
     have hg0 : (0 : ℝ) ≤ g μ := (g μ).2
-    rw [abs_of_nonneg (div_nonneg (mul_nonneg rEqZero hg0) (by linarith)), div_le_one (by linarith)]
+    rw [abs_of_nonneg (div_nonneg (mul_nonneg argumentInProof_438 hg0) (by linarith)), div_le_one (by linarith)]
     nlinarith
 
 theorem addIdentity_348 (n : ℕ) {a b c : ℕ → ℝ → ℝ≥0}

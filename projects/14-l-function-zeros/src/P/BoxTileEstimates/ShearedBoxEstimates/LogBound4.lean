@@ -96,7 +96,7 @@ theorem logBound_283 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
     have h1 : ∑ u : Fin k, radius (D.z u.castSucc) ≤ ∑ _u : Fin k, (e₀ + σ' * (sc.T ^ (c₁ + 1))⁻¹) :=
       Finset.sum_le_sum fun u _ => addBound_216 (hDz u) (hε _ (realInProof_57 u))
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h1
-    have h2 := addBound_216 lastCasesInProof_3 (logHeightInProof_10 (fun z π => e.mvPolynomialDvdAeval v z (e.up π)))
+    have h2 := addBound_216 lastCasesInProof_3 (logHeightInProof_10 (fun z π => e.boxShearEquiv v z (e.up π)))
     rw [Real.coe_toNNReal _ hLoNonneg_2] at h2
     have h3 : lo * sc.T ≤ hi * sc.T := mul_le_mul_of_nonneg_right hlh (by linarith)
     linarith

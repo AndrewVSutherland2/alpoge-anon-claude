@@ -8,13 +8,13 @@ noncomputable section
 namespace MixedShimuraBounds.commuteInProof.ValuationMatrixCondition
 open Matrix Complex PureShimura MixedShimura SymplecticEmbeddingZilberPink.B OptimalSubvarieties.LieSubmoduleSubmoduleCondition_3 OptimalSubvarieties.LT.ReindexApplyFromBlocksTheory
 open SiegelModularVarieties (Pt matrixSymplecticGroup Lie idealMvPowerSeries_2 ofRealIdentity pNeEval)
-open OptimalSubvarieties (detEqUniv rootMultiplicityEqD boundedDegreeMembership matrixInProof_12 toC integralBound)
+open OptimalSubvarieties (upperLeftSiegelDomain rootMultiplicityEqD boundedDegreeMembership matrixInProof_12 toC integralBound)
 open SiegelOptimalBounds (E Le)
 open PureShimuraBounds.B (matrixInProof_264 elimEqAdd_3 logHeightBound_2 KInProof)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {n g r g' m : ℕ}
 
-theorem isDomainIdeal (h4 : OptimalSubvarieties.DetMatrixCondition) {T : Pt (g' + 0)} (h : T ∈ detEqUniv g' 0) : OptimalSubvarieties.grImpl T = matrixInProof_12 (ofRealIdentity T) := by
+theorem isDomainIdeal (h4 : OptimalSubvarieties.DetMatrixCondition) {T : Pt (g' + 0)} (h : T ∈ upperLeftSiegelDomain g' 0) : OptimalSubvarieties.grImpl T = matrixInProof_12 (ofRealIdentity T) := by
   have e : ∀ p : idealMvPowerSeries_2 g', (OptimalSubvarieties.e3Impl g' 0).symm p = .inl p := fun p => (OptimalSubvarieties.e3Impl g' 0).symm_apply_eq.2 (by rcases p with p | p <;> rfl)
   rw [(h4 _ _ T h).2.2.1]
   ext p q
@@ -92,7 +92,7 @@ theorem logHeightLeFinrank_2 (denIsIntegral : PureShimuraBounds.K.IsIntegralFact
       exact logHeightBound_2 (elimEqAdd_3 _ fun k => matrixInProof_264 (castLeSubmodule denIsIntegral (s.2.2.2.1 k i)) (z.2.2.1 k u v))
         (Nat.pow_le_pow_right (by nlinarith) (by simpa using s.2.2.1.1.2.1.1)), h0, h0, h0, logHeightBound_2 (z.2.2.2 k u v) l]
   have A : ∀ {j}, Le j R R := Le.subInProof_2 le_rfl
-  have N := SiegelOptimalBounds.up (k := 2) (SiegelOptimalBounds.integralBoundEqMin b (Le.mul (Le.primrecGtFactorial (Le.pow (Le.add (Le.mul A A) (Le.mul A A)) A))
+  have N := SiegelOptimalBounds.up (k := 2) (SiegelOptimalBounds.integralBoundEqMin b (Le.mul (Le.factorial (Le.pow (Le.add (Le.mul A A) (Le.mul A A)) A))
     (Le.pow (Le.add (Le.mul A A) (Le.mul A A)) A)))
   generalize (R * R + R * R) ^ R = b at h N
   refine ⟨1, fun _ => one_mulVec _, Submodule.span_le.2 ?_⟩
@@ -109,16 +109,16 @@ theorem matrixEqComapIdentity_3 (x : MatrixMvPolynomialCondition B.D.n ℝ) : ma
   simp [cardEqAdd, matrixInProof_12, comapIdentity, castInProof_3, castInProof_10, Matrix.sum_apply, Finset.mul_sum, mul_assoc]
 variable {c} (h4 : OptimalSubvarieties.DetMatrixCondition) {τ : MatrixMvPolynomialCondition B.D.n ℝ → Pt (g' + 0)} (natDegreeEqQ : KInProof c τ)
 include h4 natDegreeEqQ
-theorem evalIdentity_35 {μ : MatrixMvPolynomialCondition n ℂ} (h : μ ∈ MixedShimura.hermitianDomain D μ₀) : boundedDegreeMembership (e.σ μ).1 (τ (e.σ μ).2) ∈ detEqUniv (g + g') (r + 0) ∧
+theorem evalIdentity_35 {μ : MatrixMvPolynomialCondition n ℂ} (h : μ ∈ MixedShimura.hermitianDomain D μ₀) : boundedDegreeMembership (e.σ μ).1 (τ (e.σ μ).2) ∈ upperLeftSiegelDomain (g + g') (r + 0) ∧
     OptimalSubvarieties.grImpl (boundedDegreeMembership (e.σ μ).1 (τ (e.σ μ).2)) = primrecGtUnpair_2 e c ℂ ((2 * I) • μ) fun k => c.t k := by
   obtain ⟨a1, a2, a3⟩ := (e.pt μ _).1 ⟨h, rfl⟩
   obtain ⟨b1Impl, b2Impl⟩ := natDegreeEqQ _ a1.2
-  have t : τ (e.σ μ).2 ∈ detEqUniv g' 0 := ⟨b1Impl.1.1, b1Impl.1⟩
+  have t : τ (e.σ μ).2 ∈ upperLeftSiegelDomain g' 0 := ⟨b1Impl.1.1, b1Impl.1⟩
   have u := (addIff_5 _ _).2 ⟨a1.1, t⟩
   refine ⟨u, ?_⟩
   rw [addIffEq h4 _ _ u, isDomainIdeal h4 t, b2Impl, matrixEqComapIdentity_3, a2, a3, primrecGtUnpair_2, mulVec_smul, smul_smul, Finset.smul_sum]
   exact congrArg (rootMultiplicityEqD · _) (Finset.sum_congr rfl fun i _ => smul_smul _ _ _)
-theorem evalEqZero_21 (l1 : SiegelModularVarieties.ComplexStructureFacts) (pts : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) {Y : Pt ((g + g') + (r + 0))} (h : Y ∈ detEqUniv (g + g') (r + 0)) {μ : MatrixMvPolynomialCondition n ℂ} {w : MatrixMvPolynomialCondition m ℂ}
+theorem evalEqZero_21 (l1 : SiegelModularVarieties.ComplexStructureFacts) (pts : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) {Y : Pt ((g + g') + (r + 0))} (h : Y ∈ upperLeftSiegelDomain (g + g') (r + 0)) {μ : MatrixMvPolynomialCondition n ℂ} {w : MatrixMvPolynomialCondition m ℂ}
     (u : OptimalSubvarieties.grImpl Y = primrecGtUnpair_2 e c ℂ ((2 * I) • μ) w) : μ ∈ MixedShimura.hermitianDomain D μ₀ ∧ boundedDegreeMembership (e.σ μ).1 (τ (e.σ μ).2) = Y := by
   obtain ⟨s, T, rfl⟩ := detEqFromCols h4 h u
   obtain ⟨a1, a2⟩ := (addIff_5 _ _).1 h

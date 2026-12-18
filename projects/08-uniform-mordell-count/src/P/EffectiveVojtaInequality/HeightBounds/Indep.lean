@@ -116,7 +116,7 @@ theorem finsuppLeCard {x d p t g B : ℕ} (hx : x ≤ B * B * B) (hd : d ≤ B) 
   rw [e]
   omega
 
-theorem powBoundInProof_493 {G : ℕ → ℕ} (hG : ValuationCondition G) {B : ℕ} (frameInProof_8 : 4 ≤ B) : B ^ 6 ≤ G B :=
+theorem powBoundInProof_493 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {B : ℕ} (frameInProof_8 : 4 ≤ B) : B ^ 6 ≤ G B :=
   calc B ^ 6 ≤ B ^ (B + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ (B + 2) ^ (B + 2) := Nat.pow_le_pow_left (by omega) _
     _ ≤ G B := hG.2 B

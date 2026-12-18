@@ -2,7 +2,7 @@ module
 
 public import P.Framework.GaussianModelRealization.FlatEvaluations.MatrixGeneralLinearGroup
 public import P.Framework.GaussianModelRealization.FlatEvaluations.TendstoBound
-import P.Framework.GaussianModelRealization.FlatEvaluations.PathEquivComapProduct
+import P.Framework.GaussianModelRealization.FlatEvaluations.DyadicSampleProductCoordinates
 import P.Framework.GaussianModelRealization.FlatEvaluations.HrWithLp
 
 @[expose] public section
@@ -30,7 +30,7 @@ theorem TagMatrixCondition_4.differentialEqAevalAeval (I : Finset BinaryIndex) (
     (fun k => (hon _).aevalIffEvalIff _) fun i => (hon _).aevalIffEvalIff _).congr' ?_
   filter_upwards [Nat.hyperfilter_le_atTop (eventually_ge_atTop #I)] with j hj
   obtain ⟨R⟩ := hR j hj
-  have argumentInProof_159 : ∀ o (y : ℝ≥0), ReadCondition (cMFieldProperties_2 I j (aevalIffEvalIff (x o) y)) ((hend (n j) j ((y : ℝ) • ξ o)).comap R.e) :=
+  have argumentInProof_159 : ∀ o (y : ℝ≥0), ReadCondition (sampleFamily I j (aevalIffEvalIff (x o) y)) ((hend (n j) j ((y : ℝ) • ξ o)).comap R.e) :=
     fun o y => R.path_equiv_comap_product ((hξ o).aevalIffEvalIff y.2) ((hon o).aevalIffEvalIff y).1.1
   exact (adjoinIdentityIdentity_4 F one_pos (fun k => (argumentInProof_159 _ _).up _) (fun i => (argumentInProof_159 _ _).up _) m).trans
     (comapIdentity_15 F R.e 1 1 (fun k => (hend (n j) j _).up _) (fun i => (hend (n j) j _).up _) m)
@@ -72,7 +72,7 @@ theorem TagMatrixCondition_4.add (I I' : Finset BinaryIndex) (x x' : PartitionPa
   filter_upwards [Nat.hyperfilter_le_atTop ((eventually_ge_atTop #I).and (eventually_ge_atTop #I'))] with j hj
   obtain ⟨R⟩ := hR j hj.1
   obtain ⟨R'⟩ := hR' j hj.2
-  have argumentInProof_159 : ∀ o (y : ℝ≥0), ∃ e, ReadCondition ((cMFieldProperties_2 I j (z o y).1).mul (cMFieldProperties_2 I' j (z o y).2)) e ∧
+  have argumentInProof_159 : ∀ o (y : ℝ≥0), ∃ e, ReadCondition ((sampleFamily I j (z o y).1).mul (sampleFamily I' j (z o y).2)) e ∧
       ReadCondition e ((hend (linearIndependentIdentity (n j) (n' j)) j ((y : ℝ) • linearIndependentIdentity (α o • ξ) (α' o • finiteIndexInProof))).comap
         ((R.e.prodCongr R'.e).trans (equivSumPiEquivProdPi (n j) (n' j)))) := fun o y => by
     rw [finSumFinEquivSurjectiveEq, smul_smul, smul_smul]

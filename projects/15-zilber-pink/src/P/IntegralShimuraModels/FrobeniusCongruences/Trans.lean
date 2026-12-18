@@ -88,17 +88,17 @@ theorem trans (ge : SubfieldSubringCondition) (ijImpl : ValuationSubringAevalCon
   have n1 : subringInProof_21 V (τ (Θ (m.z i)))⁻¹ := constantCoeffEqF (a1 i) (t1 _ ▸ u) (n ▸ subringIffSubtype.2 (one_mem _))
   let μ := τ (T.ρ η⁻¹ (m.z i)) ^ p * (τ (Θ (m.z i)))⁻¹
   have μ1 : subringInProof_21 V μ := subringInProof_79 (powMembership_20 (valuationLtOne_28 G) (k.2 x I τ c i)).1 n1
-  have valueNeZero_2 : V.valuation (constantCoeff μ) = 1 := by simp [μ, t1, t2, u, v, -map_inv]
-  obtain ⟨J, σ, c2⟩ := (ijImpl T m V p G _).1 (o.mvPolynomialIdentity (t := .mk0 _ (valuationIffCoeff.1 valueNeZero_2).1) valueNeZero_2)
+  have argumentInProof_443 : V.valuation (constantCoeff μ) = 1 := by simp [μ, t1, t2, u, v, -map_inv]
+  obtain ⟨J, σ, c2⟩ := (ijImpl T m V p G _).1 (o.mvPolynomialIdentity (t := .mk0 _ (valuationIffCoeff.1 argumentInProof_443).1) argumentInProof_443)
   have d : ∀ j, ∀ f ∈ m.A V ⊤, T.matrixInProof_16 j f → τ (Φ f) * μ ^ j ∈ subringMvPowerSeries V _ := fun j f r d => e f ▸ (subgroupBound G θ c.2.2.1 rfl c2 (matrixInProof_130 d)
     (subringInProof_116 (σ.comp (T.ρ η')) (k'.2 _ J σ c2) r)).2 fun l => by
       convert add_mem (fMembership_26 (mulMemNonunits (a2 l i) n1)) (powMembership_20 (valuationLtOne_28 G) (k.2 x I τ c l)) using 1
       linear_combination (τ (T.ρ η⁻¹ (m.z l)) ^ p) * n
-  have z : ∀ i, subringInProof_21 V (τ (Φ (m.z i))) := fun i => constantCoeffEqF μ1 valueNeZero_2 (by simpa [mul_comm] using (d 1 _ (m.lamMembership V i) (m.z1Impl i)).1)
+  have z : ∀ i, subringInProof_21 V (τ (Φ (m.z i))) := fun i => constantCoeffEqF μ1 argumentInProof_443 (by simpa [mul_comm] using (d 1 _ (m.lamMembership V i) (m.z1Impl i)).1)
   have onePointSubfield : ∀ r : m.A V ⊤, subringInProof_21 V (τ (Φ r.1)) := fun r => subringInProof_116 (τ.comp (Φ : T.R →ₐ[AlgebraicNumbersImpl] T.R)) z r.2
   refine ⟨z, ⟨W.1, gb, _, aevalEqZero I, matrixMembership_32, fun j r l y n => (gb _).2.1 (valuationIff_17.2 ((W.2 _ (onePointSubfield _)).2.2 ?_))⟩, F⟩
   have μ2 := subringIffSubtype.2 (pow_mem (subringIffSubtype.1 μ1) j)
-  refine ((subringIff_15 (onePointSubfield _) μ2).1 (subringInProof_239 G c _ (fun n => d j _ (r n).2 (l n)) ?_ n)).resolve_right (iffAevalIffNsmulMem (by simp [valueNeZero_2]))
+  refine ((subringIff_15 (onePointSubfield _) μ2).1 (subringInProof_239 G c _ (fun n => d j _ (r n).2 (l n)) ?_ n)).resolve_right (iffAevalIffNsmulMem (by simp [argumentInProof_443]))
   convert mulMemNonunits ((W.2 _ ?_).2.1 y) μ2 using 1
   · simp only [map_sum, map_mul, Finset.sum_mul]; exact Finset.sum_congr rfl fun _ _ => by ring
   · rw [map_sum]

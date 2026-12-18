@@ -14,7 +14,7 @@ open Filter Topology
 theorem logBound_233 (h₀ ϑ M : ℝ) (hh₀ : 0 < h₀) (hValuePos_4 : 0 < ϑ) : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
     (10 : ℝ) ^ 5000 ≤ x ∧ x ^ (-h₀) ≤ 1 / 50 ∧ M ≤ x ^ ϑ ∧ M ≤ ϑ * Real.log x ∧
       M * Real.log x + 3 ≤ x ∧ (x + 1) * (M * Real.log x) ≤ x ^ 2 := by
-  have differentiableOnEqExp := (isLittleO_log_rpow_atTop (by norm_num : (0 : ℝ) < 1 / 2)).bound
+  have argumentInProof_397 := (isLittleO_log_rpow_atTop (by norm_num : (0 : ℝ) < 1 / 2)).bound
     (show (0 : ℝ) < 1 / (4 * (|M| + 1)) by positivity)
   have h1 : ∀ᶠ x : ℝ in atTop, (10 : ℝ) ^ 5000 ≤ x := eventually_ge_atTop _
   have h2 : ∀ᶠ x : ℝ in atTop, x ^ (-h₀) < 1 / 50 :=
@@ -22,7 +22,7 @@ theorem logBound_233 (h₀ ϑ M : ℝ) (hh₀ : 0 < h₀) (hValuePos_4 : 0 < ϑ)
   have h3 : ∀ᶠ x : ℝ in atTop, M ≤ x ^ ϑ := (tendsto_rpow_atTop hValuePos_4).eventually_ge_atTop M
   have h4 : ∀ᶠ x : ℝ in atTop, M ≤ ϑ * Real.log x :=
     (Real.tendsto_log_atTop.const_mul_atTop hValuePos_4).eventually_ge_atTop M
-  obtain ⟨x₀, hx₀⟩ := eventually_atTop.1 ((((h1.and h2).and h3).and h4).and differentiableOnEqExp)
+  obtain ⟨x₀, hx₀⟩ := eventually_atTop.1 ((((h1.and h2).and h3).and h4).and argumentInProof_397)
   refine ⟨x₀, fun x hx => ?_⟩
   obtain ⟨⟨⟨⟨e1, e2⟩, e3Impl⟩, e4⟩, e5⟩ := hx₀ x hx
   have hSubalgebraEqLeTrans_3 : (16 : ℝ) ≤ x :=

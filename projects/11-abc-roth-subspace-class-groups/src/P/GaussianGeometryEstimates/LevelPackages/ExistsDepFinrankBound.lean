@@ -33,7 +33,7 @@ namespace ValuationCondition_4
 variable {R : DepSubmoduleDisjointSpanDepData K dep τ} {q : Nat.Primes} {m : ℕ}
 
 theorem logLeLogFinrank (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDepData K dep τ)
-    (hg : ValuationCondition_4 R q m) (ω : ι → ℝ≥0) (z : ι → ℤ) (g : subgroupEquiv) (hz : ∀ l, ω l ≠ τ l → z l = 0)
+    (hg : ValuationCondition_4 R q m) (ω : ι → ℝ≥0) (z : ι → ℤ) (g : mixedRenamingGroup) (hz : ∀ l, ω l ≠ τ l → z l = 0)
     (hoff : ExplicitBoundsCondition (submoduleInProof_91 g R.Z) (submoduleInProof_211 (depInProof_52 K dep τ z) R.Z) K.π) :
     Real.log (q : ℕ) * dist (g • R.depInProof_68 q m ω) (R.depInProof_68 q m ω) ≤
       K.logFinrank_3 10 * K.J := by
@@ -41,9 +41,9 @@ theorem logLeLogFinrank (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardD
   have hQ (j : ℕ) : 100 ≤ K.Q ^ (j + 1) := by
     simpa using h.powBoundInProof_56 (i := 0) (j := j + 1) j.succ_pos
   have hw := R.depInProof_9.succBoxMem h (R.depInProof_16 ω) (le_trans (by norm_num) (hQ 59))
-  have hEvalEqZero := (hw.smul h g R.hElimGt.1).valEMembership (i := 99) h hoff
+  have argumentInProof_411 := (hw.smul h g R.hElimGt.1).valEMembership (i := 99) h hoff
   have hDep_4 := (LevelLevelData.levelConditionIff_2 _ _ _ _ _ _ _
-    (depGtInr_3 hs) fun β => ?_).1 hEvalEqZero
+    (depGtInr_3 hs) fun β => ?_).1 argumentInProof_411
   · have hfam := (LevelLevelData.levelInProof_3 h (Z' := R.Z) g R.hElimGt (fun x => (depBound_10 h x).2)
       (cardBound_13 h hs).1).2.1
     have hd := hDep_4.distLevel h hfam hw (by norm_num) (by norm_num)
@@ -58,12 +58,12 @@ theorem logLeLogFinrank (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardD
       refine ((A.pl q).distBound_26 _ _).trans ?_
       rw [GaussianGeometry.subgroupEquivNatAbsEq, ← GaussianGeometry.arithmeticActionLeftMulMatrix, RadialMetricAction.distIdentity, NNReal.coe_natCast]
       exact mul_le_mul_of_nonneg_left hdist m.cast_nonneg
-    have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
+    have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
     have hm : m * Real.log (q : ℕ) ≤ K.levelInProof_2 := hg.hi.trans (sub_le_self _ h.powLeLog.1)
     have hPowEqPowIdentity := h.logFinrankBound (i := 10) (j := 73) (by norm_num)
     calc Real.log (q : ℕ) * dist (g • R.depInProof_68 q m ω) (R.depInProof_68 q m ω)
         ≤ (m * Real.log (q : ℕ)) * (7 * K.logFinrank_3 60) := by
-          nlinarith [mul_le_mul_of_nonneg_left rulesInProof_11 differentiableOnEqExp]
+          nlinarith [mul_le_mul_of_nonneg_left rulesInProof_11 argumentInProof_397]
       _ ≤ K.levelInProof_2 * (7 * K.logFinrank_3 60) := by gcongr
       _ = 7 * (K.logFinrank_3 73 * K.J) := by rw [mul_left_comm, K.logFinrankIdentity_2]
       _ ≤ K.logFinrank_3 10 * K.J := by nlinarith [h.valuePos_3, h.logFinrankPos 73]

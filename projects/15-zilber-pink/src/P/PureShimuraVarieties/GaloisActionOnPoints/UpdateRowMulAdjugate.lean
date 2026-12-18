@@ -135,7 +135,7 @@ theorem EvenAevalIdentityValuationData.smul {m : ℕ} (h : EvenAevalIdentityValu
 
 theorem valuationIdentity_4 (σ : ℂ ≃+* ℂ) (mvPolynomialInProof : 0 < k) (S : EvenAevalIdentityValuationData Q α B k (.id ℂ) t g dt dg ω) (S' : EvenAevalIdentityValuationData Q α B k σ (σ ∘ t) g' hApplyIteIdentity kLeFinrank ω')
     (d : g'.det ≠ 0) {A : Matrix (Fin N) (Fin n) ℂ} {F F' : Matrix (Fin n) (Fin N) ℂ} {h : Matrix (Fin n) (Fin n) ℂ} {μ : ℂ}
-    (valueNeZero_2 : μ ≠ 0) (u : IsUnit h.det) (a0 : A * B = 1) (a1 : ω A = 1) (a2 : A * F' = 1) (a3 : g * B = F * (A * g * B))
+    (argumentInProof_443 : μ ≠ 0) (u : IsUnit h.det) (a0 : A * B = 1) (a1 : ω A = 1) (a2 : A * F' = 1) (a3 : g * B = F * (A * g * B))
     (a4Impl : ∀ L, ω' L = μ * (L.map σ * h⁻¹ * F').det) : ∃ w : Matrix (Fin n) (Fin n) ℂ, w.det = 1 ∧ w * g.map σ = g' ∧
       (∀ x, w * matrixInProof_233 α x = matrixInProof_233 α (w *ᵥ x) * w) ∧ h * w * F.map σ = F' * (A * (h * w * F.map σ)) ∧
       (A * (h * w) * F.map σ).det ^ k = μ ^ k := by
@@ -175,7 +175,7 @@ theorem valuationIdentity_4 (σ : ℂ ≃+* ℂ) (mvPolynomialInProof : 0 < k) (
     obtain ⟨b, rfl⟩ : ∃ b, x = G *ᵥ b := ⟨G⁻¹ *ᵥ x, by rw [mulVec_mulVec, mul_nonsing_inv _ d1, one_mulVec]⟩
     simp only [mulVec_mulVec, l, Finset.mul_sum, Finset.sum_mul, Matrix.mul_smul, Matrix.smul_mul, this]
   generalize h * w * F.map σ = W at *
-  have m1 : (A * W).det ≠ 0 := fun z => pow_ne_zero k valueNeZero_2 (by rw [← k1Impl, z, zero_pow mvPolynomialInProof.ne'])
+  have m1 : (A * W).det ≠ 0 := fun z => pow_ne_zero k argumentInProof_443 (by rw [← k1Impl, z, zero_pow mvPolynomialInProof.ne'])
   rw [← Matrix.mul_assoc, ← sub_eq_zero, ← Matrix.one_mul W, ← Matrix.mul_assoc, Matrix.mul_one, ← Matrix.sub_mul]
   have ackBound_2 : (1 - F' * A) * F' = 0 := by rw [Matrix.sub_mul, Matrix.mul_assoc, a2, Matrix.one_mul, Matrix.mul_one, sub_self]
   generalize 1 - F' * A = Y at ackBound_2

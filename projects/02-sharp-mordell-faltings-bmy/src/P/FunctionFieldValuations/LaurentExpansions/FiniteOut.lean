@@ -40,10 +40,10 @@ end
 variable {K L : Type} [Field K] [IsAlgClosed K] [Field L] [Algebra K L] [submoduleInProof_4 K L]
 
 theorem powDistinct_42 (P : valuationSubringInProof K L) {w : L} (h : P.1 w = 1) (n : ℤ) : P.ev w ≠ 0 ∧ P.ev (w ^ n) = P.ev w ^ n := by
-  have finsuppStrictBound : w ≠ 0 := fun e => by simp [e] at h
+  have argumentInProof_399 : w ≠ 0 := fun e => by simp [e] at h
   have e0 : P.ev w ≠ 0 := fun e => ((P.valuationIff_7 h.le).1 e).ne h
   have s : ∀ n : ℤ, P.ev (w ^ (n + 1)) = P.ev (w ^ n) * P.ev w := fun n => by
-    rw [zpow_add_one₀ finsuppStrictBound, P.searchProcedureMvPolynomial (by simp [h]) h.le]
+    rw [zpow_add_one₀ argumentInProof_399, P.searchProcedureMvPolynomial (by simp [h]) h.le]
   refine ⟨e0, ?_⟩
   induction n using Int.induction_on with
   | zero => exact P.optionEquivLeftEqAeval (by simp)

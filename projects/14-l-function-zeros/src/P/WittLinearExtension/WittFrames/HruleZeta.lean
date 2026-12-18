@@ -17,7 +17,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace ArtinLSeries.WittLinearExtension.ModuleRealization.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction ArtinLSeries.WittLinearExtension
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace ArithmeticAllDegreesFormCondition_10
 
@@ -79,7 +79,7 @@ theorem hruleZeta : ArithmeticAllDegreesFormCondition_10 := by
       (radius (ξ Z w a) + radius (ξ Z w b)) * ε + 1 * ε * ε := by
     intro ε hε _
     obtain ⟨Φ, Ψ, hΦ, hΨ, _, hN⟩ := valuationAlgebraMap_5 ε hε
-    have hIsHomogeneousGe : ∀ c : σ × Fin n → ℝ≥0, CondSuccCondition (isHomogeneousInProof hΦ (ξ E 1 c)) (ξ Z w c) ε →
+    have hIsHomogeneousGe : ∀ c : σ × Fin n → ℝ≥0, ShiftClose (isHomogeneousInProof hΦ (ξ E 1 c)) (ξ Z w c) ε →
         dist (isHomogeneousInProof hΦ (ζ E c)) (ξ Z w c) ≤ ε := fun c h => by
       rw [hrule.base E c hE] at h
       exact (hNlt p W.M fun _ => isHomogeneousInProof hΦ (ζ E c)).2.2 _ _ ε W.mass hε.le h

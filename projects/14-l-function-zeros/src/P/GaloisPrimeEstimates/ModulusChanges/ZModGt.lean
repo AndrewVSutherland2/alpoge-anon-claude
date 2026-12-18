@@ -30,7 +30,7 @@ theorem algebraMapLePow_3 {d algebraMapInProof G e : ℝ} (hd : 1 ≤ d) (hDLeCa
   have hx1 : 1 ≤ 2 * (d * (G + 2)) / e := by
     rw [le_div_iff₀ he]; nlinarith
   have hLogNonneg : 0 ≤ Real.log (2 * (d * (G + 2)) / e) := Real.log_nonneg hx1
-  have differentiableOnEqExp : Real.log (2 * (d * (G + 2)) / e) ≤ 4 * G ^ 2 / e := by
+  have argumentInProof_397 : Real.log (2 * (d * (G + 2)) / e) ≤ 4 * G ^ 2 / e := by
     have h1 := Real.log_le_sub_one_of_pos hx0
     have h2 : 2 * (d * (G + 2)) / e ≤ 4 * G ^ 2 / e := by
       apply div_le_div_of_nonneg_right _ he.le; linarith
@@ -46,7 +46,7 @@ theorem algebraMapLePow_3 {d algebraMapInProof G e : ℝ} (hd : 1 ≤ d) (hDLeCa
   have hI : d * G + algebraMapInProof * d * (d * (G + 2)) * Real.log (2 * (d * (G + 2)) / e) ≤ 9 * G ^ 6 / e := by
     have h1 : algebraMapInProof * d * (d * (G + 2)) * Real.log (2 * (d * (G + 2)) / e) ≤
         G * G * (2 * G ^ 2) * (4 * G ^ 2 / e) := by
-      apply mul_le_mul _ differentiableOnEqExp hLogNonneg (by positivity)
+      apply mul_le_mul _ argumentInProof_397 hLogNonneg (by positivity)
       apply mul_le_mul _ hS hS0.le (by positivity)
       exact mul_le_mul rangeConst hDLeCard hd0Impl.le (by linarith)
     have h2 : G * G * (2 * G ^ 2) * (4 * G ^ 2 / e) = 8 * (G ^ 6 / e) := by ring
@@ -79,11 +79,11 @@ theorem algebraMapLePow_3 {d algebraMapInProof G e : ℝ} (hd : 1 ≤ d) (hDLeCa
 theorem measurableCondition_3 (n : ℕ) : MeasurableCondition n (0 : ℕ → ℝ → ℝ≥0) :=
   ⟨fun _ => measurable_const, ⟨0, fun _ _ => le_rfl⟩, fun _ _ => le_rfl, fun _ _ => rfl⟩
 
-theorem coneEqZero_4 (finsuppStrictBound : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) (n : ℕ) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)}
-    (hE : IsUniformLocal E) : finsuppStrictBound.localDigitFiltration P n 0 E = 0 := by
+theorem coneEqZero_4 (argumentInProof_399 : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) (n : ℕ) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)}
+    (hE : IsUniformLocal E) : argumentInProof_399.localDigitFiltration P n 0 E = 0 := by
   unfold ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration
   split_ifs with h7
-  · have h := ZeroFreeHalfPlane.Cone.matrixMatrixMembershipMem (finsuppStrictBound.sys P h7) (measurableCondition_3 n) 0 hE
+  · have h := ZeroFreeHalfPlane.Cone.matrixMatrixMembershipMem (argumentInProof_399.sys P h7) (measurableCondition_3 n) 0 hE
     rw [zero_smul] at h
     rw [h, Core.isometryDistEqEq]
     exact RadialMetricAction.zero_smul' _

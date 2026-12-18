@@ -111,7 +111,7 @@ theorem rangeIdentity_2 (evalEqZero_22 : SubmoduleFinrankCondition_3) (hW : Kill
   have := Module.Finite.iff_fg.2 fVImpl
   obtain ⟨g, hg⟩ : ∃ g : Fin (Module.finrank Ω V) → R, span Ω (range g) = V := ⟨V.subtype ∘ Module.finBasis Ω V, by
     rw [range_comp, ← Submodule.map_span, Module.Basis.span_eq, Submodule.map_top, Submodule.range_subtype]⟩
-  choose η hOneBound_26 hNormEqBy using fun i : Fin (n + 1) => subgroupEquivEval y r hρ (submoduleZMod_8 i i.is_le).2 (n - i)
+  choose η hOneBound_26 hNormEqBy using fun i : Fin (n + 1) => exists_ne_zero_mem_pow_mul y r hρ (submoduleZMod_8 i i.is_le).2 (n - i)
   have submoduleZMod_11 := (finite_range y).insert 1
   unfold submoduleResidueField submoduleInProof_138 at cl
   unfold submoduleInProof_138

@@ -73,7 +73,7 @@ theorem powBoundInProof_466 {T M : ℝ} (hT : 100 ≤ T) (hM : T ≤ M) :
 private theorem addBound_118 {σ : Type} [Fintype σ] [DecidableEq σ] {Pl rInProof_4 : Type} (e : InjectiveElimCondition Pl rInProof_4 σ) (π : Pl) {Q : σ → ℕ}
     [∀ α, NeZero (Q α)] {u : ℤ} {H K : ℝ} (hK : 0 < K) (hu : (|u| : ℝ) ≤ H)
     (hQ : H * K * Q (e.lo π) ≤ Q (e.up π)) {B : MixedSampleSpace → Box Q} (hB : IsUniformLocal B) :
-    eventProbability (fun o => ((e.mvPolynomialDvdAeval u (B o) (e.up π)).val : ℤ) ≠
+    eventProbability (fun o => ((e.boxShearEquiv u (B o) (e.up π)).val : ℤ) ≠
       ((B o (e.up π)).val : ℤ) + u * ((B o (e.lo π)).val : ℤ)) ≤ K⁻¹ := by
   classical
   have hYLePow : IsUniformLocal fun o => B o (e.up π) := evalAddMonoidHomZModGt_2 hB _
@@ -92,7 +92,7 @@ private theorem addBound_118 {σ : Type} [Fintype σ] [DecidableEq σ] {Pl rInPr
   rcases le_or_gt 0 u with h0 | h0
   · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le h0
     have key : ∀ Z : Box Q, ¬ (Q (e.up π) ≤ (Z (e.up π)).val + m * Q (e.lo π)) →
-        ((e.mvPolynomialDvdAeval (m : ℤ) Z (e.up π)).val : ℤ) = ((Z (e.up π)).val : ℤ) + (m : ℤ) * ((Z (e.lo π)).val : ℤ) := by
+        ((e.boxShearEquiv (m : ℤ) Z (e.up π)).val : ℤ) = ((Z (e.up π)).val : ℤ) + (m : ℤ) * ((Z (e.lo π)).val : ℤ) := by
       intro Z hZImpl
       rw [not_le] at hZImpl
       have hxl : (Z (e.lo π)).val < Q (e.lo π) := ZMod.val_lt _
@@ -117,7 +117,7 @@ private theorem addBound_118 {σ : Type} [Fintype σ] [DecidableEq σ] {Pl rInPr
       _ ≤ K⁻¹ := hfin
   · obtain ⟨m, hm'⟩ : ∃ m : ℕ, u = -(m : ℤ) := ⟨u.natAbs, by omega⟩
     have key : ∀ Z : Box Q, ¬ ((Z (e.up π)).val < m * Q (e.lo π)) →
-        ((e.mvPolynomialDvdAeval u Z (e.up π)).val : ℤ) = ((Z (e.up π)).val : ℤ) + u * ((Z (e.lo π)).val : ℤ) := by
+        ((e.boxShearEquiv u Z (e.up π)).val : ℤ) = ((Z (e.up π)).val : ℤ) + u * ((Z (e.lo π)).val : ℤ) := by
       intro Z hZImpl
       rw [not_lt] at hZImpl
       have hxl : (Z (e.lo π)).val < Q (e.lo π) := ZMod.val_lt _
@@ -156,21 +156,21 @@ theorem isUniformLocal_of_pi {τ : Type} [Fintype τ] [DecidableEq τ] {q : τ �
 variable {Pl rInProof_4 σ : Type}
 
 theorem submoduleConditionGt_5 [Fintype σ] [DecidableEq σ] (e : InjectiveElimCondition Pl rInProof_4 σ) {Q : σ → ℕ} [∀ α, NeZero (Q α)]
-    (u : ℤ) {B : MixedSampleSpace → Box Q} (hB : IsUniformLocal B) (α : σ) : IsUniformLocal fun o => e.mvPolynomialDvdAeval u (B o) α :=
+    (u : ℤ) {B : MixedSampleSpace → Box Q} (hB : IsUniformLocal B) (α : σ) : IsUniformLocal fun o => e.boxShearEquiv u (B o) α :=
   evalAddMonoidHomZModGt_2 (FamilyOperations.comapGt (e.submoduleCondition_3 u) B hB) α
 
-theorem notInjective (e : InjectiveElimCondition Pl rInProof_4 σ) (π : Pl) : ¬ e.LimitsPullbackCondition (e.lo π) := by
+theorem notInjective (e : InjectiveElimCondition Pl rInProof_4 σ) (π : Pl) : ¬ e.IsUpperCoordinate (e.lo π) := by
   rintro ⟨π', h⟩
   have := e.injective h
   simp at this
 
-theorem notInr (e : InjectiveElimCondition Pl rInProof_4 σ) (j : rInProof_4) : ¬ e.LimitsPullbackCondition (e (.inr j)) := by
+theorem notInr (e : InjectiveElimCondition Pl rInProof_4 σ) (j : rInProof_4) : ¬ e.IsUpperCoordinate (e (.inr j)) := by
   rintro ⟨π', h⟩
   have := e.injective h
   simp at this
 
 theorem zMod_185 {m : ℕ} [NeZero m] (e : InjectiveElimCondition Pl rInProof_4 σ) (u : ℤ) (X : σ → ZMod m) (π : Pl) :
-    e.mvPolynomialDvdAeval (q := fun _ => m) u X (e.up π) = X (e.up π) + (u : ZMod m) * X (e.lo π) := by
+    e.boxShearEquiv (q := fun _ => m) u X (e.up π) = X (e.up π) + (u : ZMod m) * X (e.lo π) := by
   rw [e.zModIdentity_23]
   push_cast
   simp
@@ -179,18 +179,18 @@ theorem zModGtElim [Fintype σ] [DecidableEq σ] {m : ℕ} [NeZero m] (e : Injec
     [∀ α, NeZero (Q α)] {u : ℤ} {H K τ : ℝ} (hK : 0 < K) (hτ : 0 ≤ τ) (hu : (|u| : ℝ) ≤ H)
     (hQ : ∀ π, H * K * Q (e.lo π) ≤ Q (e.up π)) {B : MixedSampleSpace → Box Q} (hB : IsUniformLocal B) {E : σ → MixedSampleSpace → ZMod m}
     (hE : SubmoduleCondition_2 τ E (fun α => lieLeNorm fun o => B o α)) :
-    IsUniformLocal (fun o α => e.mvPolynomialDvdAeval (q := fun _ => m) u (fun β => E β o) α) ∧
-      ∀ α, eventProbability (fun o => e.mvPolynomialDvdAeval (q := fun _ => m) u (fun β => E β o) α ≠
-        submoduleInProof_2 m (lieLeNorm fun o => e.mvPolynomialDvdAeval u (B o) α) o) ≤ 2 * τ + K⁻¹ := by
+    IsUniformLocal (fun o α => e.boxShearEquiv (q := fun _ => m) u (fun β => E β o) α) ∧
+      ∀ α, eventProbability (fun o => e.boxShearEquiv (q := fun _ => m) u (fun β => E β o) α ≠
+        submoduleInProof_2 m (lieLeNorm fun o => e.boxShearEquiv u (B o) α) o) ≤ 2 * τ + K⁻¹ := by
   classical
   refine ⟨FamilyOperations.comapGt (e.submoduleCondition_3 (q := fun _ => m) u) (fun o β => E β o) hE.1,
     fun α => ?_⟩
   have hK' : 0 ≤ K⁻¹ := inv_nonneg.2 hK.le
-  by_cases hupImpl : e.LimitsPullbackCondition α
+  by_cases hupImpl : e.IsUpperCoordinate α
   · obtain ⟨π, rfl⟩ := hupImpl
     calc _ ≤ eventProbability (fun o => (E (e.up π) o ≠ submoduleInProof_2 m (lieLeNorm fun o => B o (e.up π)) o ∨
               E (e.lo π) o ≠ submoduleInProof_2 m (lieLeNorm fun o => B o (e.lo π)) o) ∨
-              ((e.mvPolynomialDvdAeval u (B o) (e.up π)).val : ℤ) ≠
+              ((e.boxShearEquiv u (B o) (e.up π)).val : ℤ) ≠
                 ((B o (e.up π)).val : ℤ) + u * ((B o (e.lo π)).val : ℤ)) := by
           refine unfoldMeasureRealMonoLe_7 fun o h => ?_
           by_contra hn
@@ -206,9 +206,9 @@ theorem zModGtElim [Fintype σ] [DecidableEq σ] {m : ℕ} [NeZero m] (e : Injec
           (addBound_71 _ _).trans (add_le_add ((addBound_71 _ _).trans (add_le_add (hE.2 _) (hE.2 _)))
             (addBound_118 e π hK hu (hQ π) hB))
       _ = 2 * τ + K⁻¹ := by ring
-  · have h1 : ∀ o, e.mvPolynomialDvdAeval (q := fun _ => m) u (fun β => E β o) α = E α o := fun o =>
+  · have h1 : ∀ o, e.boxShearEquiv (q := fun _ => m) u (fun β => E β o) α = E α o := fun o =>
       e.boxSurjectiveEq u _ α hupImpl
-    have h2 : (fun o => e.mvPolynomialDvdAeval u (B o) α) = fun o => B o α :=
+    have h2 : (fun o => e.boxShearEquiv u (B o) α) = fun o => B o α :=
       funext fun o => e.boxSurjectiveEq u _ α hupImpl
     simp only [h1, h2]
     linarith [hE.2 α]
@@ -227,7 +227,7 @@ section Flat
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {𝒦 : Set W.M.F}
 
-theorem spanIdentity_158 (h : SmulBoxMatrixInfixlData 𝒦) {A C : Type} [Fintype A] [Fintype C] (g : A ⊕ C → W.M.F)
+theorem spanIdentity_158 (h : IsPairingAdditiveCone 𝒦) {A C : Type} [Fintype A] [Fintype C] (g : A ⊕ C → W.M.F)
     (hg : ∀ x, g x ∈ 𝒦) :
     boxSum Finset.univ g = boxSum Finset.univ (fun a => g (Sum.inl a)) ⊞₂ boxSum Finset.univ (fun c => g (Sum.inr c)) := by
   classical
@@ -248,7 +248,7 @@ theorem spanIdentity_158 (h : SmulBoxMatrixInfixlData 𝒦) {A C : Type} [Fintyp
     IndepIsDenseTheory.spanIdentity_7 h _ (fun x _ => hg _), IndepIsDenseTheory.spanIdentity_7 h _ (fun x _ => hg _)]
   rfl
 
-theorem spanIdentity_159 (h : SmulBoxMatrixInfixlData 𝒦) (u : Fin 2 → W.M.F) (hu : ∀ i, u i ∈ 𝒦) :
+theorem spanIdentity_159 (h : IsPairingAdditiveCone 𝒦) (u : Fin 2 → W.M.F) (hu : ∀ i, u i ∈ 𝒦) :
     boxSum Finset.univ u = u 0 ⊞₂ u 1 := by
   have hU : (Finset.univ : Finset (Fin 2)) = insert 0 {1} := by decide
   rw [hU, ZeroFreeHalfPlane.Cone.FoldrConsFoldrTheory.spanIdentity_61 h (by decide) (fun i _ => hu i)]
@@ -256,7 +256,7 @@ theorem spanIdentity_159 (h : SmulBoxMatrixInfixlData 𝒦) (u : Fin 2 → W.M.F
   unfold boxSum
   simp
 
-theorem spanIdentity_128 (h : SmulBoxMatrixInfixlData 𝒦) {Pl rInProof_4 σ : Type} [Fintype Pl] [Fintype rInProof_4] [Fintype σ]
+theorem spanIdentity_128 (h : IsPairingAdditiveCone 𝒦) {Pl rInProof_4 σ : Type} [Fintype Pl] [Fintype rInProof_4] [Fintype σ]
     (e : InjectiveElimCondition Pl rInProof_4 σ) (f : σ → W.M.F) (hf : ∀ α, f α ∈ 𝒦) :
     boxSum Finset.univ f =
       boxSum Finset.univ (Sum.elim (fun π => f (e.up π) ⊞₂ f (e.lo π)) (fun i => f (e (Sum.inr i)))) := by

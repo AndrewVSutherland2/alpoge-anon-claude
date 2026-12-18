@@ -120,7 +120,7 @@ theorem valueEqEval_4 {K M : Type} [Field K] [Field M] {n : ℕ} (τ : Fin n →
     rw [h, valueEqZero_2]
   have hLeadingCoeffEqAeval : p.leadingCoeff = (aeval τ).toRingHom Hp.leadingCoeff :=
     Polynomial.leadingCoeff_map_of_leadingCoeff_ne_zero _ hc
-  have hConstantCoeffEqZero_3 : p ≠ 0 := by
+  have argumentInProof_409 : p ≠ 0 := by
     intro h
     apply hc
     rw [← hLeadingCoeffEqAeval, h, Polynomial.leadingCoeff_zero]
@@ -128,7 +128,7 @@ theorem valueEqEval_4 {K M : Type} [Field K] [Field M] {n : ℕ} (τ : Fin n →
     let ρ := algebraMap K (AlgebraicClosure K)
     have hallImpl : ∀ y ∈ (p.map ρ).roots, y ∈ ρ.range := by
       intro y hy
-      have hy' : (p.map ρ).eval y = 0 := (Polynomial.mem_roots (Polynomial.map_ne_zero hConstantCoeffEqZero_3)).1 hy
+      have hy' : (p.map ρ).eval y = 0 := (Polynomial.mem_roots (Polynomial.map_ne_zero argumentInProof_409)).1 hy
       rw [hp, Polynomial.map_map, algebraMapBinaryPolynomial, optionEquivLeftEqAeval_6] at hy'
       obtain ⟨a, -, ha⟩ := hlift (AlgebraicClosure K) ρ y ⟨H, hH0, boundedDegree_138, hy'⟩
       exact ⟨a, ha⟩
@@ -136,7 +136,7 @@ theorem valueEqEval_4 {K M : Type} [Field K] [Field M] {n : ℕ} (τ : Fin n →
     rw [Multiset.filter_eq_self.2 hallImpl] at h1
     rw [← IsAlgClosed.card_roots_map_eq_natDegree_of_injective p ρ.injective, h1, Multiset.card_map]
   have hfac := Polynomial.C_leadingCoeff_mul_prod_multiset_X_sub_C hcard
-  have hABound_2 : ∀ a ∈ p.roots, a ∈ z.A := fun a ha => hA a (oneLeExpExp a ((Polynomial.mem_roots hConstantCoeffEqZero_3).1 ha))
+  have hABound_2 : ∀ a ∈ p.roots, a ∈ z.A := fun a ha => hA a (oneLeExpExp a ((Polynomial.mem_roots argumentInProof_409).1 ha))
   have hlAImpl : p.leadingCoeff ∈ z.A := by
     by_contra h
     apply hlead
@@ -181,7 +181,7 @@ theorem valueEqEval_4 {K M : Type} [Field K] [Field M] {n : ℕ} (τ : Fin n →
   obtain ⟨a, ha, hxa⟩ := hxq
   simp only [submoduleValuationSubring, Multiset.mem_map, Multiset.mem_attach, true_and] at ha
   obtain ⟨⟨b, hb⟩, rfl⟩ := ha
-  refine ⟨b, oneLeExpExp b ((Polynomial.mem_roots hConstantCoeffEqZero_3).1 hb), ?_⟩
+  refine ⟨b, oneLeExpExp b ((Polynomial.mem_roots argumentInProof_409).1 hb), ?_⟩
   rw [pointEq z (hABound_2 b hb)]
   exact (sub_eq_zero.1 hxa).symm
 

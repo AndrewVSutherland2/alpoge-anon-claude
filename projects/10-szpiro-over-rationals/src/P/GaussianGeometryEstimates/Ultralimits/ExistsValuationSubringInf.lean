@@ -17,8 +17,8 @@ variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R)
 
 private theorem filterLeLog_2 {u : ℕ → ℕ} (h : (valuationSubringInProof.inf u).SubringLamCondition R) :
     ∃ c : ℝ, ∀ᶠ i in (R.U : Filter ℕ), (S.lam i : ℝ) ^ 2 ≤ c * Real.log (u i) := by
-  have pos : 0 < R.logHeightLeFinrank_2 fun i => Real.log (u i) := h.2.2 u rfl
-  refine ⟨2 / R.logHeightLeFinrank_2 fun i => Real.log (u i), ?_⟩
+  have pos : 0 < R.scaledUltralimit fun i => Real.log (u i) := h.2.2 u rfl
+  refine ⟨2 / R.scaledUltralimit fun i => Real.log (u i), ?_⟩
   filter_upwards [S.lamLePow_3, (UltrafilterFilterAtTopUniformOnData.FilterExpCondition_2.filterGtLog h.2.1).1.eventually_const_lt (half_lt_self pos),
     UltrafilterFilterAtTopUniformOnData.tendstoFilter.eventually_gt_atTop 0] with i hi differentiableOnEqExp hJImpl
   refine (hi.1.trans hi.2).trans ?_

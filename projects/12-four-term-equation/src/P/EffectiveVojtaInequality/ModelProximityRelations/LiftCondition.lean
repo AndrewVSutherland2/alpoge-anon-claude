@@ -11,17 +11,17 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoo
 open Arithmetic.WittVectorMethod.Core (ModelInProof)
 open Fintype (card)
 
-private theorem powBoundInProof_1772 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : (b + 1) ^ 3 ≤ G b := by
+private theorem powBoundInProof_1772 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : (b + 1) ^ 3 ≤ G b := by
   refine le_trans ?_ (hG.2 b)
   rcases Nat.eq_zero_or_pos b with rfl | hb
   · norm_num
   · calc (b + 1) ^ 3 ≤ (b + 2) ^ 3 := Nat.pow_le_pow_left (by omega) 3
       _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private theorem bBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem bBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_succ b).trans ((Nat.le_self_pow (by norm_num) _).trans (powBoundInProof_1772 hG b))
 
-private theorem powLePowLeftPowLePowRightLe_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 4 ≤ G b :=
+private theorem powLePowLeftPowLePowRightLe_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 4 ≤ G b :=
   calc 4 = 2 ^ 2 := by norm_num
     _ ≤ (b + 2) ^ 2 := Nat.pow_le_pow_left (by omega) 2
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
@@ -49,7 +49,7 @@ private theorem boundedDegree_34 {γ ι ζ φ : Type} {𝒜 : UniformlyEncardCon
   ⟨boundedDegree_8 h hA.1, boundedDegree_29 h hA.2.1, fun f i => boundedDegree_29 h (hA.2.2.1 f i),
     fun f => boundedDegree_29 h (hA.2.2.2 f)⟩
 
-private theorem addBound_752 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * (b * b) + 3 * b + 1 ≤ G b := by
+private theorem addBound_752 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * (b * b) + 3 * b + 1 ≤ G b := by
   refine le_trans ?_ (powBoundInProof_1772 hG b)
   have : 0 ≤ b * b * b := Nat.zero_le _
   nlinarith

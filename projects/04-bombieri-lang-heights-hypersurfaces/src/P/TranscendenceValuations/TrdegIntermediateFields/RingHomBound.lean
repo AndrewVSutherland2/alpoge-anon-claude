@@ -23,7 +23,7 @@ theorem ringHomBound (flt : UniformPoints.C.CardConditionCardCondition) (hcnImpl
     rw [UniformBoundedness.ReductionModP.J.evalInProof, NsmulOneIsEquivValuationValuationTheory.C.detEqSubmatrix_3 _ fun b => (algebraMapIdentity_6 none (h b)).trans (map_zero _), UniformBoundedness.ReductionModP.J.evalInProof, RingHom.map_det]
     exact congrArg (_ * Matrix.det ·) (Matrix.ext fun a b => algebraMapIdentity_6 (some a) (h b))
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap k F).injective
-  obtain ⟨submoduleZMod_2, _, mvPolynomialEval_2⟩ := spanInProof_6 (F := F) DynamicalSetting.AlgebraicClosureCarrier algebraMapIdentity_5 submoduleZMod.fg (GT.PolynomialAevalOfTranscendentalTheory.essFiniteTypeIffIntermediateField le_top submoduleZMod.fg)
+  obtain ⟨argumentInProof_439, _, mvPolynomialEval_2⟩ := spanInProof_6 (F := F) DynamicalSetting.AlgebraicClosureCarrier algebraMapIdentity_5 submoduleZMod.fg (GT.PolynomialAevalOfTranscendentalTheory.essFiniteTypeIffIntermediateField le_top submoduleZMod.fg)
   have matrixInProof_60 (o : Option σ) : g * o.elim 1 v ∈ submoduleInProof_30 D μ l := hg _ (by cases o <;> simp)
   have kl (o : Option σ) : SubalgebraDerivationCondition D l (g * o.elim 1 v) := ((uniformPoints_9 k K subringInProof_8.fg σ z D subringInProof_8).1 μ l).2.2.1 p _ (matrixInProof_60 o)
   suffices s : ∃ (f : Fin (d + 1) → M) (m : ℕ), 0 < m ∧ m ≤ (d + 4) * B ∧ IsTranscendenceBasis F f ∧ ValuationMatrixCondition E F (y ^ 2)⁻¹ (fun o : Option σ => algebraMap K M (g * o.elim 1 v) * y ^ l) m f by
@@ -58,14 +58,14 @@ theorem ringHomBound (flt : UniformPoints.C.CardConditionCardCondition) (hcnImpl
   have tt := injectivePolynomial gen tr oneLtValuation
   obtain ⟨e, be⟩ := comapEqValuation (Y := algebraMap K M ∘ v) (isAlgebraicAdjoin_8 (F := F) (isTranscendenceBasisElim_3 tb.1 tt submoduleZMod.tb.cardinalMk_eq_trdeg.ge).isAlgebraic
     (range_subset_iff.2 (Option.forall.2 ⟨IntermediateField.algebraMap_mem _ t, fun i => IntermediateField.subset_adjoin F _ (mem_range_self i)⟩))) aevalLeMul
-  obtain ⟨D', f', -⟩ := (vEqZero F M submoduleZMod_2 _ _ be).1
+  obtain ⟨D', f', -⟩ := (vEqZero F M argumentInProof_439 _ _ be).1
   obtain ⟨c, c0, hc⟩ := (uniformPoints_9 k M submoduleZMod.fg _ _ E submoduleZMod).2.2 F _ _ D' f'
   obtain ⟨l, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero analyticAtInProof.ne'
   obtain ⟨W, ψ, castAddEqEval, hψ⟩ := boundedByJacobianPowMembership subringInProof_8 gen submoduleZMod tr fieldRangeInProof_6 uniformBounds_2 tb tt g0Impl l fun o O d n π u => by
     have := (hcnImpl k K M σ z D y E subringInProof_8 gen submoduleZMod _ analyticAtInProof).1 _ (kl o) O d n π u
     simpa only [contDiffAtEqFderiv analyticAtInProof, Nat.add_sub_cancel] using this
   have EvalEvalCondition : algebraMap K M g ≠ 0 := (map_ne_zero _).2 g0Impl
-  obtain ⟨m, m0, le, f, coeffEqSign, h⟩ := flt d B hp F M submoduleZMod_2 _ _ D' f' ((y ^ 2)⁻¹ * c) (fun o => algebraMap K M (g * (o.map e).elim 1 v) * y ^ (l + 1) * ψ) (W + 1) W.succ_pos mvPolynomialEval_2 (Fintype.card_fin _)
+  obtain ⟨m, m0, le, f, coeffEqSign, h⟩ := flt d B hp F M argumentInProof_439 _ _ D' f' ((y ^ 2)⁻¹ * c) (fun o => algebraMap K M (g * (o.map e).elim 1 v) * y ^ (l + 1) * ψ) (W + 1) W.succ_pos mvPolynomialEval_2 (Fintype.card_fin _)
     (mul_ne_zero (inv_ne_zero (pow_ne_zero _ y0Impl)) c0) (fun o O d π u => by
       simp only [contDiffAtEqFderiv W.succ_pos, Nat.add_sub_cancel]
       rw [mul_pow, ← mul_assoc, mul_right_comm]

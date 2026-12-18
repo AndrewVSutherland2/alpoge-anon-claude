@@ -74,7 +74,7 @@ private theorem distLeLog_16 (z : Fin 3 → W.M.F) :
   exact one.trans ((RadialMetricAction.distIdentity l _ _).trans_le (mul_le_mul_of_nonneg_left carry l.2))
 
 include h hE hi in
-private theorem labIdentity_21 {g : subgroupEquiv} (hg : ∀ α, moveVar g (E α) = shift E q l₁ l₂ α)
+private theorem labIdentity_21 {g : mixedRenamingGroup} (hg : ∀ α, moveVar g (E α) = shift E q l₁ l₂ α)
     (hW : moveVar g (ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂)) = ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂)) (v : Fin 3) :
     g • (isHomogeneousDvdCastRingHom ζ E v ⊞₂ lab W l (submoduleInProof_480 q l₁ l₂ v)) = isHomogeneousDvdCastRingHom ζ E v ⊞₂ lab W l (submoduleInProof_480 q l₁ l₂ v) := by
   obtain ⟨u₀, u₁, -⟩ := ResidueGeometry.indepIff.1 (coordGt_2.1 hE)
@@ -138,7 +138,7 @@ private theorem matrixLeMul_8 {Δ : Type} {A : MixedSampleSpace → ZMod (p ^ n)
   rw [dist_self, add_zero, zetaIdentity_2 h u, boxMidIdentityEq (zeta ζ A), ← topLevelWeightEqZeta h hE, valuationBoundEqTopLevelWeight, addIdentity_278 h hE hi fL] at evalBoundInProof
   have sq := pow_le_pow_left₀ dist_nonneg evalBoundInProof 2
   rw [h.prod E _ _ _ _ _ hE hi specInProof fL, h.add E _ _ hE, boxMidIdentityEq (ζ E _), distIdentity_4, integrableOnEqIoi, integrableOnEqIoi,
-    matrixEqMul_31 h hA hAZ, zetaEqMul h hA, zetaEqMul h (ResidueGeometry.indepIff.1 (addGt_2 u)).1,
+    matrixEqMul_31 h hA hAZ, radius_zeta_sq_eq_mul h hA, radius_zeta_sq_eq_mul h (ResidueGeometry.indepIff.1 (addGt_2 u)).1,
     ← matrixEqPow (_ ⊞₂ _), matrixIdentity_287 h hE hi fL fL, matrixEqPow, matrixEqPow] at sq
   rw [valuationBoundEqTopLevelWeight]
   linarith
@@ -198,7 +198,7 @@ private theorem matrixLeBinEntropy (hl : l₁ ≠ l₂) {ε : ℝ} (hε : (p : �
     push_cast
     ring
   have valuationIdentity_7 : RadialMetricAction.radius (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂) ≤ 3 * (√(n * κ) + l * √(Real.log q)) := by
-    have hOnePointDistinct_2 : 0 ≤ n * κ := zetaEqMul h impMulDivCan ▸ sq_nonneg _
+    have hOnePointDistinct_2 : 0 ≤ n * κ := radius_zeta_sq_eq_mul h impMulDivCan ▸ sq_nonneg _
     have h₁ : RadialMetricAction.radius (valuationBound_7 ζ E) ≤ 3 * √(n * κ) := abs_le_of_sq_le_sq' (by
       rw [valuationBoundEqMul_3 h hE, mul_pow, Real.sq_sqrt hOnePointDistinct_2]; linarith) (by positivity) |>.2
     have h₂ : RadialMetricAction.radius (labSigma W l q l₁ l₂) ≤ 3 * (l * √(Real.log q)) := abs_le_of_sq_le_sq' (by
@@ -214,7 +214,7 @@ private theorem matrixLeBinEntropy (hl : l₁ ≠ l₂) {ε : ℝ} (hε : (p : �
   have dp := distBound (valuationBound_7 ζ E) (labSigma W l q l₁ l₂) (valuationBound_7 ζ E) (lab W (3 / 2 * l) (ResidueGeometry.pairVariables Y (sigmaInProof q l₂)))
   rw [dist_self, zero_add] at dp
   rw [matrixIdentity (_ ⊞₂ _), matrixIdentity (_ ⊞₂ _)] at c₁
-  rw [zetaEqMul_2 h hZModEqIndepIff] at c₂
+  rw [radius_zeta_eq_sqrt h hZModEqIndepIff] at c₂
   replace c₁ := c₁.trans (mul_le_mul valuationIdentity_7 derivationRatFunc_2 dist_nonneg (by positivity))
   replace c₂ := c₂.trans (mul_le_mul_of_nonneg_left (dp.trans differentiableOnGtEval) (Real.sqrt_nonneg _))
   have pos₁ : 0 ≤ l * η * √(n * κ) := by positivity
@@ -234,7 +234,7 @@ theorem mulLeLog_6 (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l) {E : Fin 2 
   obtain ⟨hEImpl, hi'⟩ := shiftGt hE hi
   have evalBoundInProof := matrixLeDist (zeta ζ (shift E q l₁ l₂ 0)) (valuationBound_7 ζ (shift E q l₁ l₂) ⊞₂ labSigma W l q l₁ l₂)
     (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂)
-  rw [matrixEqMul_44 h hEImpl hi', zetaEqMul_2 h (ResidueGeometry.indepIff.1 (coordGt_2.1 hEImpl)).1] at evalBoundInProof
+  rw [matrixEqMul_44 h hEImpl hi', radius_zeta_eq_sqrt h (ResidueGeometry.indepIff.1 (coordGt_2.1 hEImpl)).1] at evalBoundInProof
   linarith [matrixLeBinEntropy h hE hq hi hl hε hε',
     mul_le_mul_of_nonneg_left (distLeLog_9 h hE hq hi hδ) (Real.sqrt_nonneg (n * κ))]
 

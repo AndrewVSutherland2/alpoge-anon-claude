@@ -148,7 +148,7 @@ theorem gamDistinct_2 (submoduleMatrix_28 : IsogenyEstimates.C.matrixLeSubmodule
       Core.numberFieldHeightOneSpectrum v γ ≤ (Ideal.absNorm v.asIdeal : ℝ) ^ (-(Real.sqrt N / 2)) ∧
       absoluteLogHeight γ ≤ 2 * absoluteLogHeight periodPairDerivWeierstrassP_2 + 20 * Real.log (2 * N) := by
   have hInjectiveEqAlgebraMap_3 : Function.Injective (algebraMap F L) := (algebraMap F L).injective
-  have hAlgebraMapNeZero : lL ≠ 0 := by rw [← hAlgebraMapEqLL]; exact (_root_.map_ne_zero _).mpr h0
+  have argumentInProof_405 : lL ≠ 0 := by rw [← hAlgebraMapEqLL]; exact (_root_.map_ne_zero _).mpr h0
   have hl1Impl : lL ≠ 1 := fun h => h1 (hInjectiveEqAlgebraMap_3 (by rw [hAlgebraMapEqLL, h, map_one]))
   set IsDomainHenselianLocalRingCondition := AddSubgroup.zmultiples leRflLtPowSelf with extInProof_5
   have hCardEqCardZmultiples : Nat.card IsDomainHenselianLocalRingCondition = N := by rw [extInProof_5, Nat.card_zmultiples, hAddOrderOfEqN]
@@ -197,7 +197,7 @@ theorem gamDistinct_2 (submoduleMatrix_28 : IsogenyEstimates.C.matrixLeSubmodule
     rintro x ⟨f, rfl⟩ hx
     have hf : f ≠ 0 := fun h => hx (by rw [h, map_zero])
     exact ⟨_, algebraMapEqAsIdeal v w hf⟩
-  obtain ⟨C0, hHineqSubmoduleMatrix, he0, hineq⟩ := submoduleMatrix_28 L (addValuationWithTop_3 w) lL hAlgebraMapNeZero hl1Impl IsDomainHenselianLocalRingCondition K0 e (e * o) coreInProof_93 hwl
+  obtain ⟨C0, hHineqSubmoduleMatrix, he0, hineq⟩ := submoduleMatrix_28 L (addValuationWithTop_3 w) lL argumentInProof_405 hl1Impl IsDomainHenselianLocalRingCondition K0 e (e * o) coreInProof_93 hwl
     (Nat.mul_pos hEPos hFr) ⟨periodPairDerivWeierstrassP_2, hAlgebraMapEqLL⟩ hCoeffEqBy_28 hdivImpl
   have hHTIdentity_2 : C0 ≤ IsDomainHenselianLocalRingCondition := fun T hT => ((hHineqSubmoduleMatrix T).mp hT).1
   have : Finite C0 := Finite.of_injective _ (AddSubgroup.inclusion_injective hHTIdentity_2)
@@ -221,8 +221,8 @@ theorem gamDistinct_2 (submoduleMatrix_28 : IsogenyEstimates.C.matrixLeSubmodule
     obtain ⟨c, hc⟩ := hDn α hAddSubgroupIdentity i
     refine ⟨c, ?_⟩
     rw [hc, ← hAddSubgroupIdentity_8, hFr_3.2.2.1, Polynomial.coeff_map]
-  obtain ⟨γ, hγ⟩ := frInProof_5 L lL hAlgebraMapNeZero hl1Impl C0 he0 K0 ⟨periodPairDerivWeierstrassP_2, hAlgebraMapEqLL⟩ hCoeffEqBy_19
-  have hFr_2 := frInProof_6 L (addValuationWithTop_3 w) lL hAlgebraMapNeZero hl1Impl C0 (by
+  obtain ⟨γ, hγ⟩ := frInProof_5 L lL argumentInProof_405 hl1Impl C0 he0 K0 ⟨periodPairDerivWeierstrassP_2, hAlgebraMapEqLL⟩ hCoeffEqBy_19
+  have hFr_2 := frInProof_6 L (addValuationWithTop_3 w) lL argumentInProof_405 hl1Impl C0 (by
     intro T hT
     rcases ((hHineqSubmoduleMatrix T).mp hT.1).2 with h | h
     · exact absurd h hT.2
@@ -247,10 +247,10 @@ theorem gamDistinct_2 (submoduleMatrix_28 : IsogenyEstimates.C.matrixLeSubmodule
         Ideal.absNorm_ne_zero_of_nonZeroDivisors ⟨v.asIdeal, mem_nonZeroDivisors_of_ne_zero v.ne_bot⟩
       exact_mod_cast Nat.one_le_iff_ne_zero.mpr this
     apply Real.rpow_le_rpow_of_exponent_le aevalInProof_81
-    have differentiableOnEqExp : ((WithZero.log (v.valuation F γ) : ℤ) : ℝ) = -((α * o : ℕ) : ℝ) := by
+    have argumentInProof_397 : ((WithZero.log (v.valuation F γ) : ℤ) : ℝ) = -((α * o : ℕ) : ℝ) := by
       have : WithZero.log (v.valuation F γ) = -((α * o : ℕ) : ℤ) := by omega
       rw [this]; push_cast; ring
-    rw [differentiableOnEqExp, neg_le_neg_iff]
+    rw [argumentInProof_397, neg_le_neg_iff]
     have hsq : Real.sqrt N ≤ 2 * ((α * o : ℕ) : ℝ) := by
       rw [Real.sqrt_le_left (by positivity)]
       have : (N : ℝ) ≤ 4 * o * α ^ 2 := by exact_mod_cast hNle
@@ -258,7 +258,7 @@ theorem gamDistinct_2 (submoduleMatrix_28 : IsogenyEstimates.C.matrixLeSubmodule
       push_cast
       nlinarith
     linarith
-  · have hh := frInProof_8 L lL hAlgebraMapNeZero hl1Impl C0 he0
+  · have hh := frInProof_8 L lL argumentInProof_405 hl1Impl C0 he0
     have hlh : absoluteLogHeight lL = absoluteLogHeight periodPairDerivWeierstrassP_2 := by rw [← hAlgebraMapEqLL]; exact IsogenyEstimates.G.affineHeightIdentity_2 F L _ periodPairDerivWeierstrassP_2
     rw [← hγ, IsogenyEstimates.G.affineHeightIdentity_2 F L (algebraMap F L), hlh] at hh
     refine le_trans hh ?_
@@ -280,8 +280,8 @@ noncomputable section
 
 theorem lamNeZero_5 {K : Type} [Field K] [CharZero K] {W : WeierstrassCurve K} (fr : Frame W) :
     fr.lam ≠ 0 := by
-  have memComplSingletonIff : fr.e 2 - fr.e 0 ≠ 0 := sub_ne_zero.2 (fun h => by have := fr.inj h; simp at this)
-  exact div_ne_zero memComplSingletonIff (subNeZero_3 fr)
+  have argumentInProof_436 : fr.e 2 - fr.e 0 ≠ 0 := sub_ne_zero.2 (fun h => by have := fr.inj h; simp at this)
+  exact div_ne_zero argumentInProof_436 (subNeZero_3 fr)
 
 theorem lamNeOne_3 {K : Type} [Field K] [CharZero K] {W : WeierstrassCurve K} (fr : Frame W) :
     fr.lam ≠ 1 := by

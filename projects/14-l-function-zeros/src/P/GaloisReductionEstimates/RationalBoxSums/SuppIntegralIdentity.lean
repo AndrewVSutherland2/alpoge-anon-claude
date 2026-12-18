@@ -117,11 +117,11 @@ theorem ncardCard (hI : ValuationSubringDistCondition w.toSubmoduleMaskElimMaskD
   have hS : S = N * (w.algebraMapInProof * R + 2) := rfl
   have hRS : R ≤ S := by rw [hS]; nlinarith
   have hLogNonneg : 0 ≤ Real.log (2 * R / δ) := Real.log_nonneg (by rw [le_div_iff₀ hδ]; linarith)
-  have differentiableOnEqExp : Real.log (2 * R / δ) ≤ Real.log (2 * S / δ) :=
+  have argumentInProof_397 : Real.log (2 * R / δ) ≤ Real.log (2 * S / δ) :=
     Real.log_le_log (by positivity) (div_le_div_of_nonneg_right (by linarith) hδ.le)
   have homogeneousComponentMemMove : N * (w.algebraMapInProof * R * Real.log (2 * R / δ)) ≤ N * w.algebraMapInProof * S * Real.log (2 * S / δ) := by
     have h1 : w.algebraMapInProof * R * Real.log (2 * R / δ) ≤ w.algebraMapInProof * S * Real.log (2 * S / δ) :=
-      mul_le_mul (mul_le_mul_of_nonneg_left hRS (by linarith)) differentiableOnEqExp hLogNonneg (by nlinarith)
+      mul_le_mul (mul_le_mul_of_nonneg_left hRS (by linarith)) argumentInProof_397 hLogNonneg (by nlinarith)
     nlinarith
   have hmgImpl : powLeAdd = 2 * (N * w.algebraMapInProof * S * Real.log (2 * S / δ)) := by
     show 2 * N * w.algebraMapInProof * S * Real.log (2 * S / δ) = _; ring

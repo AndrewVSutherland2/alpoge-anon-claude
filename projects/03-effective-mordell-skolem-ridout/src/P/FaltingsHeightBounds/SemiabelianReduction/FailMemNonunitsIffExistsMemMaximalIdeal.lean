@@ -69,11 +69,11 @@ theorem vanishingIdealIff (O : ValuationSubring F) (t : ℕ) (x y : F)
         exact (mul_left_cancel₀ hx0 this).symm
       exact hAsIdealEqIsPrime_2 (by rw [show (1 : O) = p1 from Subtype.ext (by simp [h1])]; exact hp1)
     obtain ⟨p2, hp2, e2⟩ := fail hy0 n2Impl
-    have hValueNeZero_17 : 3 * x ^ 2 + 8 * t * x + t - y ≠ 0 := by
+    have argumentInProof_430 : 3 * x ^ 2 + 8 * t * x + t - y ≠ 0 := by
       intro h0
       exact toNNRealSubmodule ⟨hη, by rw [h0]; simpa using hη, by rw [h0]; simp [hη]⟩
     obtain ⟨p3Impl, hp3, e3Impl⟩ := fail hη toNNRealSubmodule
-    obtain ⟨primrecGtPair, hPowEqZeroLe, e4⟩ := fail hValueNeZero_17 powBoundInProof_3
+    obtain ⟨primrecGtPair, hPowEqZeroLe, e4⟩ := fail argumentInProof_430 powBoundInProof_3
     have hD : (12 * x + 16 * t + 1 : F) = p3Impl - primrecGtPair + p3Impl * primrecGtPair := by
       have h0 : (2 * y + x) * (12 * x + 16 * t + 1 - p3Impl + primrecGtPair - p3Impl * primrecGtPair) = 0 := by
         linear_combination (1 + (primrecGtPair : F)) * e3Impl + 2 * e4

@@ -176,14 +176,14 @@ theorem hliveMean_2 : TopConditionCondition_4 := by
   intro IsDomainHenselianLocalRingCondition SubmoduleCompletionIterateCondition hlive_2 L Ω _ _ _ τ hB r n N x γ hlive hneg
   have ExpSpanBoundCondition := SubmoduleCompletionIterateCondition.mean L Ω τ hB
   haveI := hB.char
-  obtain ⟨f, rEqZero, hf⟩ := hneg
+  obtain ⟨f, argumentInProof_438, hf⟩ := hneg
   have hs : ∃ i : Fin r, x (2 * (i : ℕ)) ≠ 0 := let ⟨i, hi, h⟩ := hlive.1; ⟨⟨i, hi⟩, h⟩
   have ht : ∃ i : Fin r, x (2 * (i : ℕ) + 1) ≠ 0 := let ⟨i, hi, h⟩ := hlive.2; ⟨⟨i, hi⟩, h⟩
   haveI : Nonempty (Fin r) := ⟨hs.choose⟩
   have inlInProof_57 : τ ≠ 0 := fun h => hB.trans (by rw [h]; exact isAlgebraic_zero)
   have hA := logGt_15 ExpSpanBoundCondition (fun i : Fin r => x (2 * (i : ℕ))) hs
   have hC := logGt_15 ExpSpanBoundCondition (fun i : Fin r => x (2 * (i : ℕ) + 1)) ht
-  obtain ⟨hsfImpl, hmf⟩ := ExpSpanBoundCondition.product f rEqZero
+  obtain ⟨hsfImpl, hmf⟩ := ExpSpanBoundCondition.product f argumentInProof_438
   obtain ⟨hDivMulCancelIdentity, -⟩ := ExpSpanBoundCondition.product τ inlInProof_57
   have hBf : SubmoduleColIdentityCondition fun b : FieldPointAbsoluteValueStrictData L τ => (-1 : ℝ) * logLeNatAbs (b.1 f) :=
     ExpSpanBoundCondition.map₂ (fun u _ => (-1) * u) _ _ (by norm_num) hsfImpl hsfImpl
@@ -220,7 +220,7 @@ theorem hliveMean_2 : TopConditionCondition_4 := by
       exact (factorizationStrictBound b.1 hj).trans_le
         (le_ciSup (f := fun i : Fin r => (b.1 (x (2 * (i : ℕ))) : ℝ)) (Set.finite_range _).bddAbove j)
     have htlImpl : x (2 * (l : ℕ) + 1) ≠ 0 := fun h => by rw [h, map_zero] at hLtOfLtOfLeIdentity; simp at hLtOfLtOfLeIdentity
-    have hFactorialEqFactorialPos := factorizationStrictBound b.1 rEqZero
+    have hFactorialEqFactorialPos := factorizationStrictBound b.1 argumentInProof_438
     have hZeroLtIffIdentity := factorizationStrictBound b.1 inlInProof_57
     have key : ∀ e ≤ 1, (b.1 f : ℝ) * (b.1 (x (2 * (i : ℕ))) : ℝ) ^ n * (b.1 τ : ℝ) ^ e ≤
         (b.1 (x (2 * (l : ℕ) + 1)) : ℝ) ^ n := by

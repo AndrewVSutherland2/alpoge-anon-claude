@@ -66,7 +66,7 @@ theorem mvPolynomialIdentity_56 (x y : MatrixMvPolynomialCondition n ℚ) : e.α
 variable {x y : MatrixMvPolynomialCondition n ℚ} {k : ℕ}
 theorem valueEqZero_280 (h : x ∈ G D ℚ (k + 1)) : e.α *ᵥ x = 0 := by
   obtain ⟨s, hs⟩ := freeAlgebraLePow e
-  have z : ∀ j, ∀ y ∈ G D ℚ j, (e.α *ᵥ y) ⬝ᵥ isKillingDistinct B.D.L ℚ *ᵥ e.α *ᵥ x = 0 := fun j y m => by
+  have z : ∀ j, ∀ y ∈ G D ℚ j, (e.α *ᵥ y) ⬝ᵥ killingMatrix B.D.L ℚ *ᵥ e.α *ᵥ x = 0 := fun j y m => by
     have := vecMulTransposeDotProductMulVecEq (L := B.D.L) (e.α *ᵥ D.w) (e.α *ᵥ y) (e.α *ᵥ x)
     rw [← mvPolynomialIdentity_56, ← mvPolynomialIdentity_56, show ad D.L ℚ D.w *ᵥ y = _ from m, show ad D.L ℚ D.w *ᵥ x = _ from h, mulVec_smul, mulVec_smul, mulVec_smul,
       smul_dotProduct, dotProduct_smul, eq_neg_iff_add_eq_zero, ← add_smul] at this
@@ -155,7 +155,7 @@ theorem projectiveVarieties : ∃ F, submonoidInProof_6 e F := by
     exacts [matrixEqOne_4 x, (G D ℚ 1).zero_mem]
   · simp only [mulVec_mulVec, ← sum_mulVec, ← Matrix.mul_assoc, ← Matrix.sum_mul, h1, Matrix.one_mul]
     rw [Finset.sum_eq_single j (fun i _ h => by simp [h]) (by simp), if_pos rfl, mulIdentity_321 e a]
-variable (h₀ : μ₀ ∈ pts D)
+variable (h₀ : μ₀ ∈ periodPoints D)
 include h₀
 omit a in
 theorem idealSpanBinaryPolynomial : rangeFilter D := let ⟨_, _, _, p, _⟩ := h₀; minAnalyticAt p

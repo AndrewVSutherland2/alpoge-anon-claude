@@ -55,12 +55,12 @@ private theorem unfoldLeRflLe_2 {F : Type} [Field F] (w : AbsoluteValue F ℝ) {
   · exact le_rfl
   · exact_mod_cast h
 
-private theorem algOfSize_84 {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) (hJImpl : DerivationCardCondition G^[4]) {E : FieldCharZeroCharZeroQuotData}
+private theorem algOfSize_84 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) (hJImpl : DerivationCardCondition G^[4]) {E : FieldCharZeroCharZeroQuotData}
     {g s : ℕ} {D : Fin s → Derivation ℚ E.K E.K} {τ : Fin s → E.K} (b : Fin s) {f : E.K} (hCardLeG_2 : card E.τ ≤ g)
     (hs : s ≤ g) (hD : ∀ a i, AlgOfSize g E.y (D a (E.y i))) (hτ : ∀ a, AlgOfSize (G g) E.y (τ a))
     (hf : AlgOfSize (G g) E.y f) :
     AlgOfSize (G^[6] g) E.y (matrixDetUpdate D τ b f) ∧ AlgOfSize (G^[7] g) E.y (matrixDetUpdate D τ b f)⁻¹ := by
-  have hg : g ≤ G g := (hG.valuationStrictBound_2 g).le
+  have hg : g ≤ G g := (hG.lt_apply g).le
   have hjacImpl : ∀ u : Fin s → E.K, (∀ a, AlgOfSize (G g) E.y (u a)) →
       AlgOfSize (G^[5] g) E.y (matrixDet_2 D u) ∧ AlgOfSize (G^[5] g) E.y (matrixDet_2 D u)⁻¹ := fun u hu =>
     hJImpl E (G g) s D u (hCardLeG_2.trans hg) (hs.trans hg) (fun a i => algOfSize hg (hD a i)) hu
@@ -78,9 +78,9 @@ private theorem algOfSize_84 {G : ℕ → ℕ} (hG : ValuationCondition G) (hL :
 
 theorem hbestAlgOfSize : ValuationConditionCondition_45 := by
   intro G hG hL hC hNormLeT_2 injectiveAlgebraMap_27 hJImpl E g s γ _ c D τ b hc hs hD hτ hMvPolynomialNeZero_2 F _ _ z w hz hzJ hbest x hIsAlgebraicEqIsIntegral hx
-  have hg : g ≤ G g := (hG.valuationStrictBound_2 g).le
+  have hg : g ≤ G g := (hG.lt_apply g).le
   have hA : ∀ {i : ℕ} {f : E.K}, i ≤ 12 → AlgOfSize (G^[i] g) E.y f → f ∈ z.A := fun hi hf =>
-    hz _ (algOfSize (hG.powLeSize hi le_rfl) hf)
+    hz _ (algOfSize (hG.iterate_mono hi le_rfl) hf)
   have hsize := fun f (hf : AlgOfSize (G g) E.y f) =>
     algOfSize_84 hG hL hJImpl b hc.1 hs hD (fun a => (hτ a).2) hf
   obtain ⟨hρ, integrableInProof_22⟩ := hsize x (algOfSize hg hx)
@@ -94,15 +94,15 @@ theorem hbestAlgOfSize : ValuationConditionCondition_45 := by
   have hRootsIdentity : card S ≤ G^[2] g := by
     rw [Fintype.card_eq_nat_card, Nat.card_coe_set_eq]
     exact (Set.ncard_le_ncard (fun f hf => hf.2) argumentInProof_39.1).trans argumentInProof_39.2
-  have h7 : ∀ {i : ℕ}, i ≤ 7 → G^[i] g ≤ G^[7] g := fun hi => hG.powLeSize hi le_rfl
-  have hCardLeG_2 : card E.τ ≤ G^[7] g := hc.1.trans (hG.bLePow 7 g)
+  have h7 : ∀ {i : ℕ}, i ≤ 7 → G^[i] g ≤ G^[7] g := fun hi => hG.iterate_mono hi le_rfl
+  have hCardLeG_2 : card E.τ ≤ G^[7] g := hc.1.trans (hG.le_iterate 7 g)
   have infinitePlaceInProof_41 : ∀ f : S, AlgOfSize (G^[7] g) E.y (matrixDetUpdate D τ b f) := fun f =>
     algOfSize (h7 (by norm_num)) (hsize f.1 (hS f).2).1
   have e8 : G^[8] g = G (G^[7] g) := Function.iterate_succ_apply' G 7 g
   have hgen : AlgOfSizeCondition (G (G^[7] g)) E.y z := by
-    rw [← e8]; exact algOfSizeCondition_anti (hG.powLeSize (by norm_num) le_rfl) hz
+    rw [← e8]; exact algOfSizeCondition_anti (hG.iterate_mono (by norm_num) le_rfl) hz
   have hNle : ∀ {N : ℕ}, N ≤ G (G^[7] g) → N ≤ G^[12] g := fun h =>
-    h.trans (by rw [← e8]; exact hG.powLeSize (by norm_num) le_rfl)
+    h.trans (by rw [← e8]; exact hG.iterate_mono (by norm_num) le_rfl)
   have hvalImpl : ∀ O : ValuationSubring (AlgebraicClosure E.K), (∀ q : ℚ, (q : AlgebraicClosure E.K) ∈ O) →
       ∀ strict : Prop, (∀ f : S, ValuationStrictCondition_2 O strict (algebraMap E.K _ (matrixDetUpdate D τ b f)) (algebraMap E.K _ f)) →
         ValuationStrictCondition_2 O strict (algebraMap E.K _ (matrixDetUpdate D τ b x)) (algebraMap E.K _ x) :=
@@ -111,14 +111,14 @@ theorem hbestAlgOfSize : ValuationConditionCondition_45 := by
   have subringLeCard : ∃ N : ℕ, 0 < N ∧ N ≤ G^[12] g ∧
       w (N : F) * w (z.val (matrixDetUpdate D τ b x)) ≤ evalNeTop w (G^[12] g) := by
     by_cases h0 : z.val (matrixDetUpdate D τ b x) = 0
-    · refine ⟨1, one_pos, by have := hG.addLeMax 12 g; omega, ?_⟩
+    · refine ⟨1, one_pos, by have := hG.add_le_iterate 12 g; omega, ?_⟩
       rw [h0, map_zero, mul_zero]; exact factorialNonneg w _
     have hNeInProof : matrixDetUpdate D τ b x ≠ 0 := xNeZero_3 z h0
     have hr0 : algebraMap E.K (AlgebraicClosure E.K) (matrixDetUpdate D τ b x) ≠ 0 := (map_ne_zero _).2 hNeInProof
     obtain ⟨N, hN, inlInr, k, hk⟩ := hNormLeT_2 E (G^[7] g) S Unit (fun f => matrixDetUpdate D τ b f)
       (fun _ => (matrixDetUpdate D τ b x)⁻¹)
       ⟨hCardLeG_2, hRootsIdentity.trans (h7 (by norm_num)), infinitePlaceInProof_41⟩
-      ⟨hCardLeG_2, by rw [Fintype.card_unit]; have := hG.addLeMax 7 g; omega, fun _ => integrableInProof_22⟩
+      ⟨hCardLeG_2, by rw [Fintype.card_unit]; have := hG.add_le_iterate 7 g; omega, fun _ => integrableInProof_22⟩
       (fun O hO ha => ⟨(), by
         have hr := (hvalImpl O hO False fun f => ⟨(O.valuation_le_one_iff _).2 (ha f), fun h => h.elim⟩).1
         rw [map_inv₀]
@@ -152,14 +152,14 @@ theorem hbestAlgOfSize : ValuationConditionCondition_45 := by
   have hFa : E.FamImpl (G^[7] g) a := by
     refine ⟨hCardLeG_2, ?_, ?_⟩
     · simp only [Fintype.card_sum, Fintype.card_unit]
-      have h3 := hG.addLeMax 3 g
-      have := hG.add_memInProof (i := 3) (x := card S) (y := 3) (hRootsIdentity.trans (hG.powLeSize (by norm_num) le_rfl))
+      have h3 := hG.add_le_iterate 3 g
+      have := hG.add_le_iterate_succ (i := 3) (x := card S) (y := 3) (hRootsIdentity.trans (hG.iterate_mono (by norm_num) le_rfl))
         (by omega)
       have h4 : G^[3 + 1] g ≤ G^[7] g := h7 (by norm_num)
       omega
     · rintro (f | _ | _ | _)
       · exact infinitePlaceInProof_41 f
-      · exact algOfSize (hG.bLePow 7 g) hx
+      · exact algOfSize (hG.le_iterate 7 g) hx
       · exact algOfSize (h7 (i := 1) (by norm_num)) hxi
       · exact integrableInProof_22
   have modelInProof_49 : E.FamImpl (G^[7] g) small := by

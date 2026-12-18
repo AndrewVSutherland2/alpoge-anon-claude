@@ -291,12 +291,12 @@ theorem haHcomm : SubmoduleConditionCondition_39 := by
     obtain ⟨p, hp, hCoeffInProof_8⟩ := haInProof_3 𝒢 j _ (Fin r) ν (Sum.elim f f') v Ψ
       (12 ^ card (Fin r) / Real.exp (J / k)) analyticAtInProof_74 hFoldrIdentity hElimEqBy_3 (by positivity) hcomm hXIdentity_4 hSB
     have hn0Impl : (card ν : ℝ) ≠ 0 := by exact_mod_cast (show card ν ≠ 0 by omega)
-    have differentiableOnEqExp : Real.log (card ν * (12 ^ card (Fin r) / Real.exp (J / k))) =
+    have argumentInProof_397 : Real.log (card ν * (12 ^ card (Fin r) / Real.exp (J / k))) =
         (Real.log (card ν) + r * Real.log 12) - J / k := by
       rw [Fintype.card_fin, Real.log_mul hn0Impl (by positivity), Real.log_div (by positivity)
         (by positivity), Real.log_pow, Real.log_exp]
       ring
-    rw [differentiableOnEqExp] at hCoeffInProof_8
+    rw [argumentInProof_397] at hCoeffInProof_8
     have hm : Module.finrank ℚ (𝒢.submoduleInProof_206 v Ψ (j + 1)) ≤ card ν :=
       (Submodule.finrank_le _).trans_eq (Module.finrank_fintype_fun_eq_card ℚ)
     have hlh : (Module.finrank ℚ (𝒢.submoduleInProof_206 v Ψ (j + 1)) : ℝ) * logHeight (𝒢.z.val ∘ Ψ) ≤

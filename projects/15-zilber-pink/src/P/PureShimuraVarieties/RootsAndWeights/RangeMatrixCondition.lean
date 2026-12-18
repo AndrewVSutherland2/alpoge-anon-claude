@@ -24,7 +24,7 @@ theorem traceMemSpan {Q A B : FlipCondition n ℝ} (h : Q.PosDef) (e : Aᵀ * Q 
     m0 (trace_mul_conjTranspose_self_eq_zero_iff.1 e)
 theorem cardEqMinpoly (c : ad L ℝ J ^ 3 = -ad L ℝ J) (β : LinearMap.BilinForm ℝ (MatrixMvPolynomialCondition n ℝ)) (s : ∀ u v, β u v = β v u)
     (i : ∀ x u v, β (ad L ℝ x *ᵥ u) v = -β u (ad L ℝ x *ᵥ v)) (p : ∀ u ≠ 0, 0 < -β u (matrixInProof_21 L J *ᵥ u))
-    (z : ∀ x, ad L ℝ x = 0 → x = 0) : J ∈ pts L := by
+    (z : ∀ x, ad L ℝ x = 0 → x = 0) : J ∈ periodPoints L := by
   obtain ⟨B, rfl⟩ := toBilin'.surjective β
   simp only [toBilin'_apply'] at s i p
   have a : ∀ x, (ad L ℝ x)ᵀ * B = -(B * ad L ℝ x) := fun x => mvPolynomialIdentity_4 fun u v => by
@@ -75,7 +75,7 @@ theorem canonicalHeights_2 (p) : R.h p ≠ 0 := fun z => by
   obtain ⟨_, _, _, -, a, -⟩ := R.torsionPoints (RingEquiv.refl ℂ)
   simpa [z] using (a p).2
 include R in
-theorem mvPolynomialEqAeval (cm : FiniteDimensionalStarCondition E) (z : ∀ x, ad L ℝ x = 0 → x = 0) : J ∈ pts L := by
+theorem mvPolynomialEqAeval (cm : FiniteDimensionalStarCondition E) (z : ∀ x, ad L ℝ x = 0 → x = 0) : J ∈ periodPoints L := by
   have := cm.1
   obtain ⟨K⟩ := toSubfieldFinBasis E
   choose a η ε _ b c using fun t => R.torsionPoints (K.s t)

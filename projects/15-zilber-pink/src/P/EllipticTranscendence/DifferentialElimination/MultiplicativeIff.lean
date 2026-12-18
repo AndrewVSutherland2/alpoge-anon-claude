@@ -44,7 +44,7 @@ theorem polynomialEqZero_2 {l : E} (hl : Transcendental F l) (hK : FiniteDimensi
   haveI : IsDedekindDomain (integralClosure A E) := integralClosure.isDedekindDomain A F⟮l⟯ E
   haveI : IsFractionRing (integralClosure A E) E :=
     integralClosure.isFractionRing_of_finite_extension F⟮l⟯ E
-  have hAlgebraMapNeZero : l ≠ 0 := lNeZero hl
+  have argumentInProof_405 : l ≠ 0 := lNeZero hl
   let submoduleSubfield_3 : A := ⟨l, Algebra.self_mem_adjoin_singleton F l⟩
   let linearIndependentInProof_56 : integralClosure A E := ⟨l, isIntegral_algebraMap (R := A) (x := submoduleSubfield_3)⟩
   have hnuImpl : ¬ IsUnit linearIndependentInProof_56 := by
@@ -70,8 +70,8 @@ theorem polynomialEqZero_2 {l : E} (hl : Transcendental F l) (hK : FiniteDimensi
     rw [Algebra.adjoin_singleton_eq_range_aeval] at hamem
     obtain ⟨p, hp⟩ := hamem
     have h1 : l ^ 1 * aeval l p = aeval l⁻¹ (Polynomial.C (1 : F)) := by
-      rw [pow_one, show (aeval l) p = (a : E) from hp, haE, mul_inv_cancel₀ hAlgebraMapNeZero]; simp
-    have hp0 := IsogenyEstimates.M.AddValuationWithTopTheory.pEqZero_3 hl hAlgebraMapNeZero Nat.one_pos p _ h1
+      rw [pow_one, show (aeval l) p = (a : E) from hp, haE, mul_inv_cancel₀ argumentInProof_405]; simp
+    have hp0 := IsogenyEstimates.M.AddValuationWithTopTheory.pEqZero_3 hl argumentInProof_405 Nat.one_pos p _ h1
     rw [hp0, map_zero, mul_zero] at h1
     simp at h1
   obtain ⟨P, hPmax, hValueNonneg_30⟩ := Ideal.exists_le_maximal (Ideal.span {linearIndependentInProof_56})
@@ -79,14 +79,14 @@ theorem polynomialEqZero_2 {l : E} (hl : Transcendental F l) (hK : FiniteDimensi
   have hIdealIdentity_76 : linearIndependentInProof_56 ∈ P := hValueNonneg_30 (Ideal.mem_span_singleton_self linearIndependentInProof_56)
   let v : HeightOneSpectrum (integralClosure A E) := ⟨P, hPmax.isPrime, fun h => by
     rw [h, Ideal.mem_bot] at hIdealIdentity_76
-    exact hAlgebraMapNeZero (congrArg Subtype.val hIdealIdentity_76)⟩
+    exact argumentInProof_405 (congrArg Subtype.val hIdealIdentity_76)⟩
   have hAle : ∀ a : A, v.valuation E (a : E) ≤ 1 := fun a =>
     v.valuation_le_one (K := E) (⟨(a : E), isIntegral_algebraMap (R := A) (x := a)⟩ :
       integralClosure A E)
   obtain ⟨π, hπ⟩ := v.valuation_exists_uniformizer E
   have hvl : v.valuation E l < 1 := (v.valuation_lt_one_iff_mem (K := E) linearIndependentInProof_56).2 hIdealIdentity_76
   have hValuationDistinct_15 : v.valuation E l ≠ 0 := by
-    rw [Ne, map_eq_zero]; exact hAlgebraMapNeZero
+    rw [Ne, map_eq_zero]; exact argumentInProof_405
   refine ⟨IsogenyEstimates.M.AddValuationWithTopTheory.addValuationWithTop_2 (v.valuation E), π, ⟨fun c hc => ?_, ?_, ?_⟩, ?_⟩
   · have h1 := hAle (algebraMap F A c)
     have h2 := hAle (algebraMap F A c⁻¹)
@@ -103,9 +103,9 @@ theorem polynomialEqZero_2 {l : E} (hl : Transcendental F l) (hK : FiniteDimensi
     have : (v.valuation E l).log < 0 := (WithZero.log_lt_iff_lt_exp hValuationDistinct_15).2 (by simpa using hvl)
     exact_mod_cast (by omega : (0 : ℤ) < -(v.valuation E l).log)
 
-variable {l : E} {w : AddValuation E (WithTop ℤ)} {hAlgebraMapNeZero_2 : E}
+variable {l : E} {w : AddValuation E (WithTop ℤ)} {argumentInProof_406 : E}
 
-theorem withTopNatDegree (hw : IsogenyEstimates.G.AlgebraMapCondition_10 (κ := F) l w hAlgebraMapNeZero_2) {wl : ℕ} (hwl : w l = ((wl : ℤ) : WithTop ℤ))
+theorem withTopNatDegree (hw : IsogenyEstimates.G.AlgebraMapCondition_10 (κ := F) l w argumentInProof_406) {wl : ℕ} (hwl : w l = ((wl : ℤ) : WithTop ℤ))
     (hWlPos : 0 < wl) (p : F[X]) (hp : p ≠ 0) :
     ∃ k ≤ p.natDegree, w (aeval l p) = (((k * wl : ℕ) : ℤ) : WithTop ℤ) := by
   obtain ⟨q, hq, hnd⟩ := exists_eq_pow_rootMultiplicity_mul_and_not_dvd p hp 0
@@ -130,7 +130,7 @@ theorem withTopNatDegree (hw : IsogenyEstimates.G.AlgebraMapCondition_10 (κ := 
       hwl, ← WithTop.coe_nsmul]
     norm_cast
 
-theorem withTopMemAdjoinSimpleIff (hw : IsogenyEstimates.G.AlgebraMapCondition_10 (κ := F) l w hAlgebraMapNeZero_2) {wl : ℕ} (hwl : w l = ((wl : ℤ) : WithTop ℤ))
+theorem withTopMemAdjoinSimpleIff (hw : IsogenyEstimates.G.AlgebraMapCondition_10 (κ := F) l w argumentInProof_406) {wl : ℕ} (hwl : w l = ((wl : ℤ) : WithTop ℤ))
     (hWlPos : 0 < wl) (c : E) (hc : c ∈ F⟮l⟯) (hc0 : c ≠ 0) :
     ∃ z : ℤ, w c = ((z * wl : ℤ) : WithTop ℤ) := by
   obtain ⟨r, s, rfl⟩ := (mem_adjoin_simple_iff F c).1 hc
@@ -145,21 +145,21 @@ theorem withTopMemAdjoinSimpleIff (hw : IsogenyEstimates.G.AlgebraMapCondition_1
   congr 1
   push_cast; ring
 
-theorem idealLeI (hw : IsogenyEstimates.G.AlgebraMapCondition_10 (κ := F) l w hAlgebraMapNeZero_2) {wl : ℕ}
+theorem idealLeI (hw : IsogenyEstimates.G.AlgebraMapCondition_10 (κ := F) l w argumentInProof_406) {wl : ℕ}
     (hwl : w l = ((wl : ℤ) : WithTop ℤ)) (hWlPos : 0 < wl) (K0 : IntermediateField F⟮l⟯ E) :
     ∃ e : ℕ, 0 < e ∧ (∀ x ∈ K0, x ≠ 0 → ∃ k : ℤ, w x = (((e : ℤ) * k : ℤ) : WithTop ℤ)) ∧
       ∃ π ∈ K0, π ≠ 0 ∧ w π = ((e : ℤ) : WithTop ℤ) := by
   classical
-  have hAlgebraMapNeZero : l ≠ 0 := fun h => by
+  have argumentInProof_405 : l ≠ 0 := fun h => by
     rw [h, AddValuation.map_zero] at hwl; exact WithTop.top_ne_coe hwl
   have hValueNonneg_38 : l ∈ K0 := by
     have := K0.algebraMap_mem (AdjoinSimple.gen F l)
     simpa [AdjoinSimple.coe_gen] using this
   have hex : ∃ n : ℕ, 0 < n ∧ ∃ x ∈ K0, x ≠ 0 ∧ w x = ((n : ℤ) : WithTop ℤ) :=
-    ⟨wl, hWlPos, l, hValueNonneg_38, hAlgebraMapNeZero, hwl⟩
-  obtain ⟨he0, π, hK0Membership, hValueNeZero, hπ⟩ := Nat.find_spec hex
+    ⟨wl, hWlPos, l, hValueNonneg_38, argumentInProof_405, hwl⟩
+  obtain ⟨he0, π, hK0Membership, argumentInProof_428, hπ⟩ := Nat.find_spec hex
   set e := Nat.find hex with he
-  refine ⟨e, he0, ?_, π, hK0Membership, hValueNeZero, hπ⟩
+  refine ⟨e, he0, ?_, π, hK0Membership, argumentInProof_428, hπ⟩
   intro x hx hx0
   obtain ⟨idealMvPolynomial, hm⟩ := evalIdentity_13 (w := w) hx0
   set q := idealMvPolynomial / (e : ℤ)
@@ -172,7 +172,7 @@ theorem idealLeI (hw : IsogenyEstimates.G.AlgebraMapCondition_10 (κ := F) l w h
   have hab : q = a - b := (Int.toNat_sub_toNat_neg q).symm
   set x' := x * π ^ b * (π ^ a)⁻¹
   have hMulMemIdentity_2 : x' ∈ K0 := K0.mul_mem (K0.mul_mem hx (pow_mem hK0Membership b)) (K0.inv_mem (pow_mem hK0Membership a))
-  have hMulNeZeroDistinct : x' ≠ 0 := mul_ne_zero (mul_ne_zero hx0 (pow_ne_zero _ hValueNeZero)) (inv_ne_zero (pow_ne_zero _ hValueNeZero))
+  have hMulNeZeroDistinct : x' ≠ 0 := mul_ne_zero (mul_ne_zero hx0 (pow_ne_zero _ argumentInProof_428)) (inv_ne_zero (pow_ne_zero _ argumentInProof_428))
   have hwx' : w x' = ((r : ℤ) : WithTop ℤ) := by
     simp only [x', AddValuation.map_mul, AddValuation.map_inv, AddValuation.map_pow, hm, hπ,
       ← WithTop.coe_nsmul, ← WithTop.LinearOrderedAddCommGroup.coe_neg, ← WithTop.coe_add]
@@ -189,21 +189,21 @@ theorem idealLeI (hw : IsogenyEstimates.G.AlgebraMapCondition_10 (κ := F) l w h
     exact this ⟨hrp, x', hMulMemIdentity_2, hMulNeZeroDistinct, by rw [hwx', Int.toNat_of_nonneg hr0]⟩
   rw [hm, hqr, hCompletionIdentityEqUnfold, add_zero]
 
-theorem withTopIntermediateField (hw : IsogenyEstimates.G.AlgebraMapCondition_10 (κ := F) l w hAlgebraMapNeZero_2) {wl : ℕ}
+theorem withTopIntermediateField (hw : IsogenyEstimates.G.AlgebraMapCondition_10 (κ := F) l w argumentInProof_406) {wl : ℕ}
     (hwl : w l = ((wl : ℤ) : WithTop ℤ)) (hWlPos : 0 < wl) (K0 : IntermediateField F⟮l⟯ E)
     [FiniteDimensional F⟮l⟯ K0] (e : ℕ) (he0 : 0 < e)
     (hvalImpl : ∀ x ∈ K0, x ≠ 0 → ∃ k : ℤ, w x = (((e : ℤ) * k : ℤ) : WithTop ℤ))
-    (π : E) (hK0Membership : π ∈ K0) (hValueNeZero : π ≠ 0) (hπ : w π = ((e : ℤ) : WithTop ℤ)) :
+    (π : E) (hK0Membership : π ∈ K0) (argumentInProof_428 : π ≠ 0) (hπ : w π = ((e : ℤ) : WithTop ℤ)) :
     wl ≤ e * Module.finrank F⟮l⟯ K0 := by
   classical
   have hValueNonneg_38 : l ∈ K0 := by
     have := K0.algebraMap_mem (AdjoinSimple.gen F l)
     simpa [AdjoinSimple.coe_gen] using this
-  have hAlgebraMapNeZero : l ≠ 0 := fun h => by
+  have argumentInProof_405 : l ≠ 0 := fun h => by
     rw [h, AddValuation.map_zero] at hwl; exact WithTop.top_ne_coe hwl
-  obtain ⟨kl, existsDenCast⟩ := hvalImpl l hValueNonneg_38 hAlgebraMapNeZero
-  rw [hwl] at existsDenCast
-  have hValuationEqBy_2 : (wl : ℤ) = e * kl := WithTop.coe_inj.1 existsDenCast
+  obtain ⟨kl, argumentInProof_398⟩ := hvalImpl l hValueNonneg_38 argumentInProof_405
+  rw [hwl] at argumentInProof_398
+  have hValuationEqBy_2 : (wl : ℤ) = e * kl := WithTop.coe_inj.1 argumentInProof_398
   set k := wl / e
   have hwk : wl = e * k := by
     have : (e : ℤ) ∣ wl := ⟨kl, hValuationEqBy_2⟩
@@ -278,20 +278,20 @@ theorem isIntegralAdjoin_2 {l x : E}
 
 theorem natDegreeLeN_14 {l : E} (hl : Transcendental F l) (n : ℕ) (p q : F[X])
     (h : l⁻¹ ^ n * aeval l p = aeval l⁻¹ q) : p.natDegree ≤ n := by
-  have hAlgebraMapNeZero := lNeZero hl
+  have argumentInProof_405 := lNeZero hl
   by_cases hp : p = 0
   · simp [hp]
   set d := q.natDegree
-  letI : Invertible l⁻¹ := invertibleOfNonzero (inv_ne_zero hAlgebraMapNeZero)
+  letI : Invertible l⁻¹ := invertibleOfNonzero (inv_ne_zero argumentInProof_405)
   have hr := eval₂_reflect_mul_pow (algebraMap F E) l⁻¹ d q le_rfl
   rw [invOf_eq_inv, inv_inv] at hr
   have hr' : aeval l (q.reflect d) = l ^ d * aeval l⁻¹ q := by
-    rw [aeval_def, aeval_def, ← hr, mul_comm (l ^ d), mul_assoc, ← mul_pow, inv_mul_cancel₀ hAlgebraMapNeZero,
+    rw [aeval_def, aeval_def, ← hr, mul_comm (l ^ d), mul_assoc, ← mul_pow, inv_mul_cancel₀ argumentInProof_405,
       one_pow, mul_one]
   have key : aeval l (X ^ d * p) = aeval l (X ^ n * q.reflect d) := by
     rw [map_mul, map_mul, map_pow, map_pow, aeval_X, hr', ← h,
       show l ^ n * (l ^ d * (l⁻¹ ^ n * aeval l p)) = (l ^ n * l⁻¹ ^ n) * (l ^ d * aeval l p) by ring,
-      ← mul_pow, mul_inv_cancel₀ hAlgebraMapNeZero, one_pow, one_mul]
+      ← mul_pow, mul_inv_cancel₀ argumentInProof_405, one_pow, one_mul]
   have hinj := (transcendental_iff_injective.1 hl) key
   have h1 := congrArg natDegree hinj
   rw [natDegree_X_pow_mul d hp] at h1
@@ -324,14 +324,14 @@ theorem minpolyEqAeval_2 {s : E} (z : E) (hint : IsIntegral (Algebra.adjoin F {s
   exact ⟨p, by rw [show (aeval s) p = (c : E) from hp]; rfl⟩
 
 open scoped IntermediateField.algebraAdjoinAdjoin in
-theorem multiplicativeIff (hl : Transcendental F l) (hw : IsogenyEstimates.G.AlgebraMapCondition_10 (κ := F) l w hAlgebraMapNeZero_2) {wl : ℕ}
+theorem multiplicativeIff (hl : Transcendental F l) (hw : IsogenyEstimates.G.AlgebraMapCondition_10 (κ := F) l w argumentInProof_406) {wl : ℕ}
     (hwl : w l = ((wl : ℤ) : WithTop ℤ)) (hWlPos : 0 < wl) (γ : E) (hValueNonneg_24 : γ ≠ 0)
     (hint : IsIntegral (Algebra.adjoin F {l}) γ)
     (hint' : IsIntegral (Algebra.adjoin F {l⁻¹}) (l⁻¹ ^ 2 * γ))
     (a : ℕ) (hMulIdentity_98 : w γ = (((a * wl : ℕ) : ℤ) : WithTop ℤ)) :
     a ≤ 2 * (minpoly F⟮l⟯ γ).natDegree := by
   classical
-  have hAlgebraMapNeZero := lNeZero hl
+  have argumentInProof_405 := lNeZero hl
   haveI := isPrincipalIdealRingAdjoin_2 (F := F) l
   set μ := minpoly F⟮l⟯ γ
   have hIsIntegralEqTowerTop_3 : IsIntegral F⟮l⟯ γ := hint.tower_top
@@ -356,7 +356,7 @@ theorem multiplicativeIff (hl : Transcendental F l) (hw : IsogenyEstimates.G.Alg
     rw [succ_nsmul]
     exact le_add_of_nonneg_of_le h1 (le_add_of_nonneg_left (nsmul_nonneg hZeroLeIdentity_8 i))
   set g : F⟮l⟯ := (AdjoinSimple.gen F l)⁻¹ ^ 2
-  have hg0 : g ≠ 0 := pow_ne_zero _ (inv_ne_zero (fun h => hAlgebraMapNeZero (by
+  have hg0 : g ≠ 0 := pow_ne_zero _ (inv_ne_zero (fun h => argumentInProof_405 (by
     have := congrArg (fun z : F⟮l⟯ => (z : E)) h; simpa [AdjoinSimple.coe_gen] using this)))
   have hsmImpl : g • γ = l⁻¹ ^ 2 * γ := by
     simp [g, Algebra.smul_def, AdjoinSimple.coe_gen]

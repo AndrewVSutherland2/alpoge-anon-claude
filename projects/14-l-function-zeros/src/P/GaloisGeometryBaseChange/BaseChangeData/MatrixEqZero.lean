@@ -16,7 +16,7 @@ variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {ι κ μ : Typ
 theorem torIdentity_3 {S : A.M.Sub ι} (hS : A.IsStepGenerated S) (t : Matrix κ ι ℚ) (t' : Matrix μ κ ℚ) :
     tor d S (t' * t) + tor d (S ⊓ SubmoduleSystem.Sub.comap (t' * t) ⊥) t =
       tor d S t + tor d (S.map t : A.M.Sub κ) t' := by
-  have hvImpl := d.submoduleSystemEqSub_2 hS t' t
+  have hvImpl := d.rationalMapDegreeDefect_mul hS t' t
   have hc : SubmoduleSystem.Sub.comap (t' * t) (⊥ : A.M.Sub μ) = SubmoduleSystem.Sub.comap t (SubmoduleSystem.Sub.comap t' ⊥) :=
     (SubmoduleSystem.Sub.comapEqV t' t ⊥).symm
   have hle : SubmoduleSystem.Sub.comap t (⊥ : A.M.Sub κ) ≤ SubmoduleSystem.Sub.comap (t' * t) ⊥ := by

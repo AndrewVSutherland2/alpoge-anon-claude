@@ -39,7 +39,7 @@ theorem distLeAdd_31 (x y x' y' : ℝ) : dist (!₂[x, y] : EuclideanPlane) !₂
   nlinarith [mul_nonneg (abs_nonneg (x - x')) (abs_nonneg (y - y')), sq_abs (x - x'),
     sq_abs (y - y')]
 
-private theorem distLeMul_39 {l θ δ : ℝ} (hθ : θ ∈ Set.Ioo 0 Real.pi) (hAlgebraMapNeZero : 0 < l) (hl : |l - 8| ≤ 3 * δ)
+private theorem distLeMul_39 {l θ δ : ℝ} (hθ : θ ∈ Set.Ioo 0 Real.pi) (argumentInProof_405 : 0 < l) (hl : |l - 8| ≤ 3 * δ)
     (hX : |l * Real.cos θ| ≤ 7 * δ) :
     dist (l • !₂[Real.cos θ, Real.sin θ] : EuclideanPlane) !₂[0, 8] ≤ 17 * δ := by
   have hs := Real.sin_pos_of_pos_of_lt_pi hθ.1 hθ.2
@@ -47,18 +47,18 @@ private theorem distLeMul_39 {l θ δ : ℝ} (hθ : θ ∈ Set.Ioo 0 Real.pi) (h
     nlinarith [sq_abs (Real.cos θ), Real.sin_sq_add_cos_sq θ,
       mul_nonneg (abs_nonneg (Real.cos θ)) (sub_nonneg.2 (Real.abs_cos_le_one θ)),
       mul_nonneg hs.le (sub_nonneg.2 (Real.sin_le_one θ))]
-  rw [abs_mul, abs_of_pos hAlgebraMapNeZero] at hX
+  rw [abs_mul, abs_of_pos argumentInProof_405] at hX
   obtain ⟨hl1Impl, hl2Impl⟩ := abs_le.1 hl
   have e : (l • !₂[Real.cos θ, Real.sin θ] : EuclideanPlane) = !₂[l * Real.cos θ, l * Real.sin θ] := by
     ext i; fin_cases i <;> simp
   have h2 : |l * Real.sin θ - 8| ≤ 10 * δ := by
     rw [abs_le]
-    constructor <;> nlinarith [mul_le_mul_of_nonneg_left h1 hAlgebraMapNeZero.le,
-      mul_le_mul_of_nonneg_left (Real.sin_le_one θ) hAlgebraMapNeZero.le,
-      mul_nonneg hAlgebraMapNeZero.le (abs_nonneg (Real.cos θ))]
+    constructor <;> nlinarith [mul_le_mul_of_nonneg_left h1 argumentInProof_405.le,
+      mul_le_mul_of_nonneg_left (Real.sin_le_one θ) argumentInProof_405.le,
+      mul_nonneg argumentInProof_405.le (abs_nonneg (Real.cos θ))]
   rw [e]
   refine (distLeAdd_31 _ _ _ _).trans ?_
-  rw [sub_zero, abs_mul, abs_of_pos hAlgebraMapNeZero]
+  rw [sub_zero, abs_mul, abs_of_pos argumentInProof_405]
   linarith
 
 variable {P : Type} (G : IccMaxData P)

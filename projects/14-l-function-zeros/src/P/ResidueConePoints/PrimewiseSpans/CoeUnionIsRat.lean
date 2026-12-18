@@ -112,7 +112,7 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.exit {w : PairMemDomUpperDa
   have hat := h (fun _ => X₀) hU₀
   have ht : lamInProof ω S n (fun (_ : Nat.Primes) (_ : Unit) => a) fun _ => lieLeNorm X₀ :=
     lamMatrix (by linarith) ha hq (X := fun _ => X₀) hU₀
-  obtain ⟨y, f, hy, hyz, rEqZero, hfsImpl, hfd⟩ := hat.zModBound_6 hreg ht (by linarith) (by linarith)
+  obtain ⟨y, f, hy, hyz, argumentInProof_438, hfsImpl, hfd⟩ := hat.zModBound_6 hreg ht (by linarith) (by linarith)
   set Z₀ : MixedSampleSpace → Unit → ℤ := fun o _ => lieLeNorm X₀ o with dependsOnInProof_13
   set z := projFixedByStabilizer Z₀ y with hz
   have hAlgebraicClosure : IsFixedByStabilizer Z₀ z := by
@@ -135,7 +135,7 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.exit {w : PairMemDomUpperDa
         exact mul_le_mul_of_nonneg_left (le_of_lt (not_le.1 hP')) (ω.nonneg P)
     have h2 : ∑ P ∈ ω.S.filter (fun P => ¬ f P ≤ s), ω.w P * f P ≤ ∑ P ∈ ω.S, ω.w P * f P :=
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun P _ _ =>
-        mul_nonneg (ω.nonneg P) (rEqZero P)
+        mul_nonneg (ω.nonneg P) (argumentInProof_438 P)
     rw [← Finset.sum_mul] at h1
     have h3 : (∑ P ∈ ω.S.filter (fun P => ¬ f P ≤ s), ω.w P) * s ≤ s * s := by linarith
     exact le_of_mul_le_mul_right h3 hs0
@@ -182,7 +182,7 @@ theorem PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.unfoldEqv {w : PairMem
   have d1 := hQ E hE
   have hpr := ZModCondition_2.integralBoundEqZero hE hEImpl
   have hp0 : 0 ≤ τ := (ExportDependsOnTheory.valueNonneg_6 _).trans hE.2
-  have differentiableOnEqExp : 0 ≤ (n : ℝ) * Real.log P := by
+  have argumentInProof_397 : 0 ≤ (n : ℝ) * Real.log P := by
     have : (1 : ℝ) ≤ (P : ℝ) := by exact_mod_cast (P.2.one_lt.le)
     exact mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg this)
   have d2 := PairMemDomUpperData.distLeCard w P (a := fun _ : Unit => a) (fun _ => ha) (ϱ := (ϱ : ℝ))
@@ -191,7 +191,7 @@ theorem PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.unfoldEqv {w : PairMem
   rw [coneIdentity_83, coneIdentity_83] at d2
   simp only [Fintype.card_unit, Nat.cast_one, mul_one] at d2
   have hk : toFunToLex (τ + τ') (n * Real.log P) ≤ toFunToLex (2 * τ') S :=
-    unfoldSqrtLeSqrtLe_4 (by linarith) (by linarith) differentiableOnEqExp (hn P hP)
+    unfoldSqrtLeSqrtLe_4 (by linarith) (by linarith) argumentInProof_397 (hn P hP)
   have hValueNonneg_43 : (0 : ℝ) ≤ ϱ := ϱ.2
   calc dist (w.A.reduceFiltration P (ζ.Y X)) (w.localDigitFiltration P n a E')
       ≤ dist (w.A.reduceFiltration P (ζ.Y X)) (w.localDigitFiltration P n a E) + dist (w.localDigitFiltration P n a E) (w.localDigitFiltration P n a E') :=

@@ -184,7 +184,7 @@ theorem isUnitInProof_51 (I : Ideal B) (hI : I ^ 2 = ⊥) (b : B) (h : IsUnit (I
   exact isUnit_iff_exists_inv.mpr ⟨_, h1⟩
 
 theorem localizationAwayFormallySmooth (hW : IdealQuotientCondition_2) (P : RangeIsAlgClosedCondition A s.N s.m) (hok : P.SubringLamCondition) (w : mvPolynomialInProof_835 A s.N) (h2 : IsUnit (2 : localizationAwayInProof_12 P w))
-    (hk : IsUnit (isKillingDistinct s.L (localizationAwayInProof_12 P w)).det) : (localizationAwayInProof_6 P w).FormallySmooth := by
+    (hk : IsUnit (killingMatrix s.L (localizationAwayInProof_12 P w)).det) : (localizationAwayInProof_6 P w).FormallySmooth := by
   letI := (localizationAwayInProof_6 P w).toAlgebra
   show Algebra.FormallySmooth A (localizationAwayInProof_12 P w)
   refine Algebra.FormallySmooth.of_comp_surjective fun B _ _ I hI f => ?_
@@ -208,10 +208,10 @@ theorem localizationAwayFormallySmooth (hW : IdealQuotientCondition_2) (P : Rang
     · refine isUnitInProof_51 I hI _ ?_
       have := hk.map (f : localizationAwayInProof_12 P w →+* B ⧸ I)
       rw [RingHom.map_det] at this ⊢
-      have e1 : (RingHom.mapMatrix (f : localizationAwayInProof_12 P w →+* B ⧸ I)) (isKillingDistinct s.L (localizationAwayInProof_12 P w)) = isKillingDistinct s.L (B ⧸ I) := by
-        ext i j; simp [isKillingDistinct]
-      have e2 : (RingHom.mapMatrix (Ideal.Quotient.mk I)) (isKillingDistinct s.L B) = isKillingDistinct s.L (B ⧸ I) := by
-        ext i j; simp [isKillingDistinct]
+      have e1 : (RingHom.mapMatrix (f : localizationAwayInProof_12 P w →+* B ⧸ I)) (killingMatrix s.L (localizationAwayInProof_12 P w)) = killingMatrix s.L (B ⧸ I) := by
+        ext i j; simp [killingMatrix]
+      have e2 : (RingHom.mapMatrix (Ideal.Quotient.mk I)) (killingMatrix s.L B) = killingMatrix s.L (B ⧸ I) := by
+        ext i j; simp [killingMatrix]
       rwa [e1, ← e2] at this
   have hIooIdentity : I * I = ⊥ := by rw [← pow_two]; exact hI
   obtain ⟨g', hAlgebraMap_13, hConnectedComponentIn_7⟩ := hW s A B P (algebraMap A B) hok hunImpl I g hIooIdentity (by rw [hIdealIdentity_27]; exact hIdealEqBy_25)
@@ -278,7 +278,7 @@ theorem localizationAwayFinitePresentation (w : mvPolynomialInProof_835 A s.N) :
     (IsLocalization.Away.finitePresentation (Ideal.Quotient.mk (idealMvPolynomial_53 P) ((mvPolynomialInProof_1012 A s.N).det * w)))
 
 theorem localizationAwaySmooth (hW : IdealQuotientCondition_2) (P : RangeIsAlgClosedCondition A s.N s.m) (hok : P.SubringLamCondition) (u : mvPolynomialInProof_835 A s.N) (N₀ : ℕ)
-    (hN : (isKillingDistinct s.L ℤ).det ∣ (N₀ : ℤ)) (h2 : 2 ∣ N₀) : (localizationAwayInProof_6 P (C (N₀ : A) * u)).Smooth := by
+    (hN : (killingMatrix s.L ℤ).det ∣ (N₀ : ℤ)) (h2 : 2 ∣ N₀) : (localizationAwayInProof_6 P (C (N₀ : A) * u)).Smooth := by
   have hu := IsLocalization.Away.algebraMap_isUnit (S := localizationAwayInProof_12 P (C (N₀ : A) * u))
     (Ideal.Quotient.mk (idealMvPolynomial_53 P) ((mvPolynomialInProof_1012 A s.N).det * (C (N₀ : A) * u)))
   have e : algebraMap _ (localizationAwayInProof_12 P (C (N₀ : A) * u)) (Ideal.Quotient.mk (idealMvPolynomial_53 P) ((mvPolynomialInProof_1012 A s.N).det * (C (N₀ : A) * u)))
@@ -292,8 +292,8 @@ theorem localizationAwaySmooth (hW : IdealQuotientCondition_2) (P : RangeIsAlgCl
   · refine isUnit_of_dvd_unit ?_ hN'
     have := Nat.cast_dvd_cast (α := localizationAwayInProof_12 P (C (N₀ : A) * u)) h2
     simpa using this
-  · have algebraMapIdentity_6 : isKillingDistinct s.L (localizationAwayInProof_12 P (C (N₀ : A) * u)) = (Int.castRingHom _).mapMatrix (isKillingDistinct s.L ℤ) := by
-      ext i j; simp [isKillingDistinct]
+  · have algebraMapIdentity_6 : killingMatrix s.L (localizationAwayInProof_12 P (C (N₀ : A) * u)) = (Int.castRingHom _).mapMatrix (killingMatrix s.L ℤ) := by
+      ext i j; simp [killingMatrix]
     rw [algebraMapIdentity_6, ← RingHom.map_det]
     refine isUnit_of_dvd_unit ?_ hN'
     have := map_dvd (Int.castRingHom (localizationAwayInProof_12 P (C (N₀ : A) * u))) hN
@@ -555,29 +555,29 @@ theorem subsemiringDepIdentity_2 (hW : IdealQuotientCondition_2) (hR : BaseCondi
   obtain ⟨hL, hstdImpl, -⟩ := sh.hasFDerivAtIdentity
   have hinv := sh.inv
   obtain ⟨-, ⟨S, hS⟩, -⟩ := sh.inv
-  have hdk : (isKillingDistinct s.L ℤ).det ≠ 0 := by
+  have hdk : (killingMatrix s.L ℤ).det ≠ 0 := by
     have h := hstdImpl.isKillingDistinct
     rw [← hL] at h
     intro h0; apply h
-    have : isKillingDistinct s.L ℚ = (Int.castRingHom ℚ).mapMatrix (isKillingDistinct s.L ℤ) := by ext i j; simp [isKillingDistinct]
+    have : killingMatrix s.L ℚ = (Int.castRingHom ℚ).mapMatrix (killingMatrix s.L ℤ) := by ext i j; simp [killingMatrix]
     rw [this, ← RingHom.map_det, h0, map_zero]
   set W : Finset ℚ := (𝒬 ×ˢ S).biUnion (fun p => (mvPolynomialInProof_482 p.2 p.1).coeffs) with hWdef
-  set N₁ : ℕ := 2 * (isKillingDistinct s.L ℤ).det.natAbs * ∏ v ∈ W, v.num.natAbs with hN₁
+  set N₁ : ℕ := 2 * (killingMatrix s.L ℤ).det.natAbs * ∏ v ∈ W, v.num.natAbs with hN₁
   have hWne : ∀ v ∈ W, v ≠ 0 := fun v hvImpl => by
     obtain ⟨p, -, hp⟩ := Finset.mem_biUnion.mp hvImpl
     obtain ⟨m, hm, rfl⟩ := MvPolynomial.mem_coeffs_iff.mp hp
     exact MvPolynomial.mem_support_iff.mp hm
   have hMulPosIdentity_12 : 0 < N₁ := Nat.mul_pos (Nat.mul_pos two_pos (Int.natAbs_pos.mpr hdk))
     (Finset.prod_pos fun v hvImpl => Int.natAbs_pos.mpr (Rat.num_ne_zero.mpr (hWne v hvImpl)))
-  have hDetEqBy_2 : (isKillingDistinct s.L ℤ).det ∣ (N₁ : ℤ) := by
+  have hDetEqBy_2 : (killingMatrix s.L ℤ).det ∣ (N₁ : ℤ) := by
     rw [hN₁]; push_cast
-    exact Dvd.dvd.mul_right (Dvd.dvd.mul_left (by simp : (isKillingDistinct s.L ℤ).det ∣ |(isKillingDistinct s.L ℤ).det|) _) _
+    exact Dvd.dvd.mul_right (Dvd.dvd.mul_left (by simp : (killingMatrix s.L ℤ).det ∣ |(killingMatrix s.L ℤ).det|) _) _
   have coreInProof_93 : 2 ∣ N₁ := by rw [hN₁, mul_assoc]; exact Dvd.intro _ rfl
   have hAway := localizationAwaySmooth hW P ok 1 N₁ hDetEqBy_2 coreInProof_93
   haveI : IsReduced (localizationAwayInProof_12 P (C (N₁ : A) * 1)) := isReducedInProof_2 hR _ hAway
-  have hValueEqZero_30 := finiteTypeInProof_6 _ (RingHom.smooth_def.mp hAway).2
+  have argumentInProof_427 := finiteTypeInProof_6 _ (RingHom.smooth_def.mp hAway).2
   haveI : Algebra.FiniteType ℤ (localizationAwayInProof_12 P (C (N₁ : A) * 1)) := by
-    convert hValueEqZero_30
+    convert argumentInProof_427
     exact Subsingleton.elim _ _
   have htf := rEqZero_8 _ hAway
   have hg₁ : IsUnit (localizationAwayInProof_4 P (C (N₁ : A) * 1)) := (localizationAwayInProof_3 P _).1

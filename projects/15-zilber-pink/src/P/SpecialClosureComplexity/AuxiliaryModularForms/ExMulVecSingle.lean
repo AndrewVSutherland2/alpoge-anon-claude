@@ -23,11 +23,11 @@ theorem mvPolynomialMembership_21 {g : FlipCondition n ℚ} (h : g ∈ isHomogen
 theorem evalIff_10 {l : ℕ} [Fact l.Prime] {g : FlipCondition D.n ℚ_[l]} : ProjectiveVarietiesCondition_3 D g ↔ g ∈ isHomogeneousMemAlgebraMap D.L ℚ_[l] :=
   ⟨fun h => coefficientNormIffAddSubgroup.2 fun _ => commuteInProof_22 fun ω w => h ω (mvPolynomialIff_2.1 w), fun h _ w => coefficientNormIffAddSubgroup.1 h _ (mvPolynomialMemProdGt (mvPolynomialIff_2.2 w))⟩
 theorem mulIff_10 {g : FlipCondition D.n ℚ} : g ∈ isHomogeneousMemAlgebraMap D.L ℚ ↔ ∀ ω ∈ W.TrdegOverCondition_2 D, g * ω = ω * g := coefficientNormIffAddSubgroup.trans (forall_congr' fun _ => mvPolynomialIff_2.imp .rfl)
-theorem xEqZero_9 {J} (p : J ∈ pts L) {v : MatrixMvPolynomialCondition n K} (h : ∀ i, Pi.single i 1 ⬝ᵥ isKillingDistinct L K *ᵥ v = 0) : v = 0 :=
+theorem xEqZero_9 {J} (p : J ∈ periodPoints L) {v : MatrixMvPolynomialCondition n K} (h : ∀ i, Pi.single i 1 ⬝ᵥ killingMatrix L K *ᵥ v = 0) : v = 0 :=
   eq_zero_of_mulVec_eq_zero (detNeZero p) (funext fun i => by simpa using h i)
 variable (ι K) in
-def evalFderiv : PrimrecConstCondition D₀.n D.n K := (isKillingDistinct D₀.L K)⁻¹ * (mvPolynomialInProof_5 K ι)ᵀ * isKillingDistinct D.L K
-theorem evalFderivEqMvPolynomial (a v) : a ⬝ᵥ isKillingDistinct D₀.L K *ᵥ evalFderiv ι K *ᵥ v = (mvPolynomialInProof_5 K ι *ᵥ a) ⬝ᵥ isKillingDistinct D.L K *ᵥ v := by
+def evalFderiv : PrimrecConstCondition D₀.n D.n K := (killingMatrix D₀.L K)⁻¹ * (mvPolynomialInProof_5 K ι)ᵀ * killingMatrix D.L K
+theorem evalFderivEqMvPolynomial (a v) : a ⬝ᵥ killingMatrix D₀.L K *ᵥ evalFderiv ι K *ᵥ v = (mvPolynomialInProof_5 K ι *ᵥ a) ⬝ᵥ killingMatrix D.L K *ᵥ v := by
   rw [evalFderiv, mulVec_mulVec, Matrix.mul_assoc, ← Matrix.mul_assoc, mul_nonsing_inv _ (detNeZero D₀.mem).isUnit, Matrix.one_mul,
     ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
 theorem evalFderivMemProdGt (h : Top.U.SubalgebraMatrixCondition_2 D₀.L D.L ι) {ω} (c : ω ∈ prodGt D.L K) : evalFderiv ι K * ω * mvPolynomialInProof_5 K ι ∈ prodGt D₀.L K :=
@@ -98,7 +98,7 @@ theorem top {V : adjoinFiniteDimensional D.n K} (h : ∀ ω ∈ prodGt D.L ℚ, 
 include t in
 theorem inj {A B : PrimrecConstCondition D.n r K} (h : ∀ ω ∈ prodGt D.L K, evalFderiv ι K * ω * A = evalFderiv ι K * ω * B) : A = B :=
   ext_iff_mulVec.2 fun v => sub_eq_zero.1 (xEqZero_9 D.mem fun i => t.top (V := LinearMap.ker
-    ((dotProductBilin K K).flip (isKillingDistinct D.L K *ᵥ (A *ᵥ v - B *ᵥ v)))) (fun ω w a => show (mvPolynomialInProof_5 K ω *ᵥ mvPolynomialInProof_5 K ι *ᵥ a) ⬝ᵥ isKillingDistinct D.L K *ᵥ (A *ᵥ v - B *ᵥ v) = 0 by
+    ((dotProductBilin K K).flip (killingMatrix D.L K *ᵥ (A *ᵥ v - B *ᵥ v)))) (fun ω w a => show (mvPolynomialInProof_5 K ω *ᵥ mvPolynomialInProof_5 K ι *ᵥ a) ⬝ᵥ killingMatrix D.L K *ᵥ (A *ᵥ v - B *ᵥ v) = 0 by
       rw [traceIdentityMulAssocEq (mvPolynomialMemProdGt w), ← evalFderivEqMvPolynomial, mulVec_mulVec _ (evalFderiv ι K), mulVec_sub, mulVec_mulVec, h _ (mvPolynomialMemProdGt w), mulVec_mulVec, sub_self,
         mulVec_zero, dotProduct_zero]) _)
 include t in
@@ -155,6 +155,6 @@ theorem cenImpl {ω} (w : ω ∈ W.TrdegOverCondition_2 D₀) : ∃ ω' ∈ W.Tr
 end submoduleZModEqCol
 omit [CharZero K]
 theorem existsIsFractionRingAeval {α α' : FlipCondition D.n ℚ} (a : MvPolynomialIsHomogeneousCondition D.L α) (i : α * α' = 1) {x} (h : x ∈ D.X) (h' : aevalIff_2 α x ∈ D.X) : D.Hom D α :=
-  ⟨a, fun y u => (connectedComponentIn_eq h').ge (hyConnectedComponentInMem (α := matrixInProof_4 α) (fun _ => (mapMatrixInProof_3 (Rat.castHom ℝ) a).pts
+  ⟨a, fun y u => (connectedComponentIn_eq h').ge (hyConnectedComponentInMem (α := matrixInProof_4 α) (fun _ => (mapMatrixInProof_3 (Rat.castHom ℝ) a).mulVec_mem_periodPoints
     ((mulIdentity_4 α α').symm.trans ((congrArg matrixInProof_4 i).trans matrixEqOne))) ((connectedComponentIn_eq h).le u))⟩
 end PureShimura.E7

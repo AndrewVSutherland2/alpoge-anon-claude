@@ -427,7 +427,7 @@ public theorem memIcoSmulSmul : NumberFieldWeierstrassCurveCondition_72 := by
     rw [← pow_le_pow_iff_left₀ (by positivity) (by positivity) (by norm_num : 3 ≠ 0)]
     calc v W.c₄ ^ 3 ≤ M := le_max_left _ _
       _ = (S ^ 2) ^ 3 := by rw [← hPowBound_77]; ring
-  have hValueNeZero_19 : v W.c₆ ≤ S ^ 3 := by
+  have argumentInProof_432 : v W.c₆ ≤ S ^ 3 := by
     rw [← pow_le_pow_iff_left₀ (by positivity) (by positivity) (by norm_num : 2 ≠ 0)]
     calc v W.c₆ ^ 2 ≤ M := le_max_right _ _
       _ = (S ^ 3) ^ 2 := by rw [← hPowBound_77]; ring
@@ -436,7 +436,7 @@ public theorem memIcoSmulSmul : NumberFieldWeierstrassCurveCondition_72 := by
     exact ofNatLeC v 27 hc₄
   have hB : v B ≤ S ^ 3 := by
     rw [hBdefImpl, neg_mul, map_neg_eq_map]
-    exact ofNatLeC v 54 hValueNeZero_19
+    exact ofNatLeC v 54 argumentInProof_432
   have hvp : v (p : L) ≤ 1 := oneBound_171 v p
   have hgoal : v (36 * (p : L) ^ 2) * v ((k • T).xRep 0 + W.b₂ / 12) = v (p : L) ^ 2 * v (X 1) := by
     rw [← map_mul, ← map_pow, ← map_mul]

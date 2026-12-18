@@ -16,11 +16,11 @@ theorem uniformPointsIffValuationSubring.iff {k K : Type} [Field k] [Field K] [A
     fun a b => (congrFun (congrFun du a) b).trans Matrix.one_apply⟩
 
 theorem topElimMap : SmoothHypersurfacesProjectiveData → AlgebraicClosureValuationSubring → CompactnessTopTheory.AlgebraicClosureValuationSubring := by
-  intro o tb k K _ _ _ _ n m q z y μ π fkImpl top elimInProof_5 m1 fin hAlgebraMapNeZero_2 t0 t1
+  intro o tb k K _ _ _ _ n m q z y μ π fkImpl top elimInProof_5 m1 fin argumentInProof_406 t0 t1
   have := zeroLocusGt (AlgebraicClosure ℚ) k
   have fg : IntermediateFieldCharZeroCondition k K := fg_def.2 ⟨_, finite_range y, top⟩
   obtain ⟨D, isHomogeneousIdentity⟩ := finrankIdentity o.vEqZero fg elimInProof_5
-  obtain ⟨M, M0, g, g0Impl, hg⟩ := tb k K n q z D y μ isHomogeneousIdentity ⟨top, m1, fin⟩ n m z π fkImpl elimInProof_5.isAlgebraic_field hAlgebraMapNeZero_2
+  obtain ⟨M, M0, g, g0Impl, hg⟩ := tb k K n q z D y μ isHomogeneousIdentity ⟨top, m1, fin⟩ n m z π fkImpl elimInProof_5.isAlgebraic_field argumentInProof_406
     fun O u i D' natDegreeBound un primeInProof I => by
       obtain ⟨β, hβ, b0Impl, e⟩ := valuationDistinct z O
       have d := (uniformPointsIffValuationSubring.iff fg).2 ⟨natDegreeBound, un, primeInProof⟩

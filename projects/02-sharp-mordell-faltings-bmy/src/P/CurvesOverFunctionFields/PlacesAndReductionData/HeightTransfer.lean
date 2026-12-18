@@ -235,14 +235,14 @@ def FrameIdealCondition_2 : Prop := ValuationCondition_29 fun L Ω F _ _ _ _ _ b
   (∀ y, V.submoduleResidueField b f β y → y.oneLeFinrank 0 X.x → y.val X.x ∈ B → y.val X.x = a) →
     (∀ β', V.ArithmeticOrderCarrier Ω f β β' → S.cardFactorial β' = V.idealInProof Ω β' (X.x - algebraMap Ω F a) - 1) ∧
     V.up b X f β - V.transitionMapImpl Ω f β =
-      V.subgroupEquivEval Ω f β - {y | V.submoduleResidueField b f β y ∧ y.valuationIdentity (X.x - algebraMap Ω F a) ≠ 0}.ncard
+      V.agreeingCount Ω f β - {y | V.submoduleResidueField b f β y ∧ y.valuationIdentity (X.x - algebraMap Ω F a) ≠ 0}.ncard
 
 def ArithmeticCondition_337 : Prop := CardInjectiveSupportMonomialPrimes → ValuationConditionCondition_8 → SubmonoidIsLocalizationCondition → LocLocalTensorTensorData → FramePlaceCondition → FrameIdealCondition_2
 
 def NumberFieldHeightOneSpectrum_5 : Prop := ValuationCondition_29 fun L Ω F _ _ _ _ _ b S V =>
   ∀ (X : Frame Ω F) B f β, V.RootParFinrankBoundJacData b X B f → V.CoeffEvalCondition f β →
-  V.up b X f β - V.transitionMapImpl Ω f β ≤ 2 * ((V.subgroupEquivEval Ω f β : ℤ) - 1) ∧
-    (2 * ((V.subgroupEquivEval Ω f β : ℤ) - 1) ≤ V.up b X f β - V.transitionMapImpl Ω f β → V.lamInProof b X f β)
+  V.up b X f β - V.transitionMapImpl Ω f β ≤ 2 * ((V.agreeingCount Ω f β : ℤ) - 1) ∧
+    (2 * ((V.agreeingCount Ω f β : ℤ) - 1) ≤ V.up b X f β - V.transitionMapImpl Ω f β → V.lamInProof b X f β)
 
 def CorollariesCondition_21 : Prop := CardInjectiveSupportMonomialPrimes → ValuationConditionCondition_8 → SubmonoidIsLocalizationCondition → LocLocalTensorTensorData → FrameIdealCondition → FramePlaceCondition → FrameIdealCondition_2 → NumberFieldHeightOneSpectrum_5
 
@@ -255,14 +255,14 @@ def ArithmeticCondition_306 : Prop := CardInjectiveSupportMonomialPrimes → Sub
 
 def GenusCondition_6 : Prop := ValuationCondition_29 fun L Ω F _ _ _ _ _ b S V =>
   ∀ f (R : Finset S.endInProof), GroundBasisCondition b V.v f → V.OrderDualCondition Ω f R →
-  ∑ i, (genusImpl L (S.K i) : ℤ) + ∑ β ∈ R, ((V.subgroupEquivEval Ω f β : ℤ) - 1) + 1 ≤ genusImpl Ω F + S.n
+  ∑ i, (genusImpl L (S.K i) : ℤ) + ∑ β ∈ R, ((V.agreeingCount Ω f β : ℤ) - 1) + 1 ≤ genusImpl Ω F + S.n
 
 def ModelConditionGenusCondition : Prop := SubmonoidIsLocalizationCondition → ModelCondition_4 → GenusCondition_6
 
 def FrameLamCondition : Prop := ValuationCondition_29 fun L Ω F _ _ _ _ _ b S V =>
   ∀ (X : Frame Ω F) B f, V.RootParFinrankBoundJacData b X B f → (∀ β, V.CoeffEvalCondition f β → V.lamInProof b X f β) ∧
   ∃ R : Finset S.endInProof, V.OrderDualCondition Ω f R ∧
-    (genusImpl Ω F + S.n : ℤ) ≤ ∑ i, (genusImpl L (S.K i) : ℤ) + ∑ β ∈ R, ((V.subgroupEquivEval Ω f β : ℤ) - 1) + 1
+    (genusImpl Ω F + S.n : ℤ) ≤ ∑ i, (genusImpl L (S.K i) : ℤ) + ∑ β ∈ R, ((V.agreeingCount Ω f β : ℤ) - 1) + 1
 
 def GenusConditionCondition_7 : Prop := SubmonoidIsLocalizationCondition → NumberFieldHeightOneSpectrum_5 → FrameGenusCondition_2 → GenusCondition_6 → FrameLamCondition
 

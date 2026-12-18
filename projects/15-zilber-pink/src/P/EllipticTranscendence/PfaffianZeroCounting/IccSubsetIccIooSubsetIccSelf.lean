@@ -263,8 +263,8 @@ theorem finrankPos_3 : CharZeroFamCondition → SubmoduleSubringCondition_2 → 
       obtain ⟨γ, a, b, c1, c2, c3Impl, ofNatCond, ofNatCond_2, dvdRflAlg⟩ := e1 _ (Finset.mem_image_of_mem _ hp)
       obtain ⟨σ, d1, analyticAtInProof, d2, u, t, θ, d3, mulLePow⟩ := valuationIdentity_4 hA hL hs (smImpl _ _ s1).1 (fun l i => (smImpl _ _ (n1 l i)).1) r2 l2Impl
         c1 c2 (hs ▸ ofNatCond) e0 ofNatCond_2
-      obtain ⟨k, valuationIdentity_8, valueEqZero_18⟩ := dvdRflAlg u d3
-      exact ⟨(σ, k, analyticAtInProof), by simpa [d2] using d1, γ u, γ t, θ, valuationIdentity_8, valueEqZero_18, c3Impl ▸ mulLePow⟩) (Finset.nonempty_iff_ne_empty.2
+      obtain ⟨k, valuationIdentity_8, argumentInProof_441⟩ := dvdRflAlg u d3
+      exact ⟨(σ, k, analyticAtInProof), by simpa [d2] using d1, γ u, γ t, θ, valuationIdentity_8, argumentInProof_441, c3Impl ▸ mulLePow⟩) (Finset.nonempty_iff_ne_empty.2
         fun e => by simp [e, ne.ne_empty] at p2)
   choose! x y θ x1 x2Impl powBoundInProof_2 powBoundInProof_8 valuePos_6 powBoundAddBoundLe mulLePow_7 powBoundInProof_43 using q3Impl
   have b2Impl := sub_mem (b1Impl k) (coeffEqSupport hA η)
@@ -275,7 +275,7 @@ theorem finrankPos_3 : CharZeroFamCondition → SubmoduleSubringCondition_2 → 
   have u0 := up _ b2Impl
   have u1 := up _ (mono hA (g2 j) (by omega))
   have w := fun D => (hA.1 (Option (ι ⊕ ι)) (L.map (pull (some ∘ .inl))) 0 D).2.1 (L.map (pull (some ∘ .inr)))
-  have finsuppStrictBound := fun D f hf => (w D).1 ((hA.1 ι L 0 D).2.2.1 _ _ f hf)
+  have argumentInProof_399 := fun D f hf => (w D).1 ((hA.1 ι L 0 D).2.2.1 _ _ f hf)
   have w1Impl := fun D f hf => (w D).2 ((hA.1 ι L 0 D).2.2.1 _ _ f hf)
   have C0 : (0 : ℝ) < 2 ^ (κ + 5) ^ 2 := by positivity
   have C1 : (κ + 1 : ℝ) * (2 * 2 ^ (κ + 5) ^ 2) ≤ iteratedTower 2 S := by exact_mod_cast z2Impl
@@ -296,8 +296,8 @@ theorem finrankPos_3 : CharZeroFamCondition → SubmoduleSubringCondition_2 → 
       Fintype.card_bool, Fintype.card_fin, Nat.cast_mul, mul_div_assoc, Nat.cast_ofNat] at l1 ⊢
     gcongr
   · rintro (_ | i | i)
-    exacts [sub_mem (mono hA (mul (isTranscendenceBasisEqTrdeg hA none) (w1Impl _ _ s1)) (by omega)) (coeffEqSupport hA _), finsuppStrictBound _ _ (u0 i),
-      add_mem (sub_mem (w1Impl _ _ (u1 i)) (finsuppStrictBound _ _ (u1 i))) (coeffEqSupport hA _)]
+    exacts [sub_mem (mono hA (mul (isTranscendenceBasisEqTrdeg hA none) (w1Impl _ _ s1)) (by omega)) (coeffEqSupport hA _), argumentInProof_399 _ _ (u0 i),
+      add_mem (sub_mem (w1Impl _ _ (u1 i)) (argumentInProof_399 _ _ (u1 i))) (coeffEqSupport hA _)]
   · rintro (_ | i | i) hi
     · exact sub_eq_zero.2 (inv_mul_cancel₀ (valuePos_6 p hp))
     · show Function.update H a _ i (x p) = 0

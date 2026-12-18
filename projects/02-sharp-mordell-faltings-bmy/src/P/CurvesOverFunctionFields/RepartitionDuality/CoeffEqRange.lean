@@ -18,13 +18,13 @@ theorem coeffEqRange_8 (φ : F →ₐ[k] LaurentSeries k) {z : F}
   have hLogLeR_2 : z ∈ P.R := (hR z).2 fun i hi => by
     rw [hz]
     exact HahnSeries.coeff_single_of_ne (by omega)
-  obtain ⟨w, hw, hEvalEqZero⟩ := xEqRange P φ hz hR hg (2 * n + 1)
+  obtain ⟨w, hw, argumentInProof_411⟩ := xEqRange P φ hz hR hg (2 * n + 1)
   have hgeImpl : g = ∑ j ∈ Finset.range (2 * n + 1),
       (φ g).coeff ((j : ℤ) - n) • z ^ ((j : ℤ) - n) + z ^ (n + 1) * w := by
     have h1 : g = z ^ (-(n : ℤ)) * (z ^ n * g) := by
       rw [← mul_assoc, ← zpow_natCast, ← zpow_add₀ hz0Impl, neg_add_cancel, zpow_zero, one_mul]
     conv_lhs => rw [h1]
-    rw [hEvalEqZero, mul_add, Finset.mul_sum]
+    rw [argumentInProof_411, mul_add, Finset.mul_sum]
     congr 1
     · refine Finset.sum_congr rfl fun j _ => ?_
       rw [coeffIdentity_57 φ hz, mul_smul_comm, ← zpow_natCast, ← zpow_add₀ hz0Impl,

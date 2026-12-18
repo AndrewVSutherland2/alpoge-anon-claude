@@ -87,17 +87,17 @@ def submoduleMatrix_174 (G : ℕ) : Submodule ℚ (Matrix (Fin G) (Fin G) ℚ) w
   add_mem' a b := a.add b
   smul_mem' c _ a := a.smul c
 def toFunDistBound (g r : ℕ) : Pt r →ₗ[ℂ] Pt (g + r) where
-  toFun := distBound_6 g
+  toFun := lowerRightBlock g
   map_add' A B := by
     ext i j
     obtain ⟨i, rfl⟩ := finSumFinEquiv.surjective i
     obtain ⟨j, rfl⟩ := finSumFinEquiv.surjective j
-    rcases i with i | i <;> rcases j with j | j <;> simp [distBound_6]
+    rcases i with i | i <;> rcases j with j | j <;> simp [lowerRightBlock]
   map_smul' c A := by
     ext i j
     obtain ⟨i, rfl⟩ := finSumFinEquiv.surjective i
     obtain ⟨j, rfl⟩ := finSumFinEquiv.surjective j
-    rcases i with i | i <;> rcases j with j | j <;> simp [distBound_6]
+    rcases i with i | i <;> rcases j with j | j <;> simp [lowerRightBlock]
 
 theorem minpolyIdentityEqAdd {T : Pt (g + r)} (hT : T.IsSymm) : minpolyIdentity (evalIffAeval g r) T = (g + r) * (g + r + 1) / 2 := by
   refine ModelSequenceOfBlowupsCondition.finrankEqAdd_4 _ _ fun x => ⟨fun h => ?_, fun h => ?_⟩
@@ -133,7 +133,7 @@ theorem minpolyIdentityEqFinrank (m1 : SubringSubalgebraCondition) (𝔲 : Sub r
       exact ⟨_, ((m1 g r).2.2.1 𝔲 _).2 ⟨S, hS, rfl⟩, ev S⟩
   have hi : Function.Injective (toFunDistBound g r) := fun S S' h => by
     ext i j
-    simpa [toFunDistBound, distBound_6] using congrFun (congrFun h (Fin.natAdd g i)) (Fin.natAdd g j)
+    simpa [toFunDistBound, lowerRightBlock] using congrFun (congrFun h (Fin.natAdd g i)) (Fin.natAdd g j)
   rw [minpolyIdentity, e, Submodule.span_image, ← (Submodule.equivMapOfInjective _ hi _).finrank_eq]
   exact ModelSequenceOfBlowupsCondition.finrankEqCard 𝔲
 theorem integralBoundIffSubmoduleMatrix (m1 : SubringSubalgebraCondition) (𝔲 : Sub r) (Y : matrixSymplecticGroup (g + r) ℂ) :
@@ -165,8 +165,8 @@ theorem sInfIff {G : ℕ} {𝒮 : Set (Lie G)} {A : matrixSymplecticGroup G ℚ}
 
 theorem spanIdentityMatrix_2 (l1 : ComplexStructureFacts) (m1 : SubringSubalgebraCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) : LieIntegralBoundCondition := by
   intro g r
-  have spanIdentity_13 : ∀ T ∈ detEqUniv g r, SubringIsHomogeneousOneData (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) := fun T hT => mapMatrixIdentity_5 ofRealHom ((l1 g).1 _ hT.2).2.1
-  have gp : ∀ T ∈ detEqUniv g r, grImpl T ∈ OptimalSubvarieties.integralBound (evalIffAeval g r) := fun T hT => by
+  have spanIdentity_13 : ∀ T ∈ upperLeftSiegelDomain g r, SubringIsHomogeneousOneData (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) := fun T hT => mapMatrixIdentity_5 ofRealHom ((l1 g).1 _ hT.2).2.1
+  have gp : ∀ T ∈ upperLeftSiegelDomain g r, grImpl T ∈ OptimalSubvarieties.integralBound (evalIffAeval g r) := fun T hT => by
     obtain ⟨h1, h2⟩ := ((m1 g r).2.1 ℂ (grImpl T) I).2 ⟨_, _, _, spanIdentity_13 T hT,
       ((((maxLeMaxRightMap g r).1 T hT).2.1.smul _).sub ((((m1 g r).1 ℝ 0 0 0 0 0 _ _ 0 0).2.2.2.1.map _).smul _)), (modelInProof g r T hT).2.2.1⟩
     refine algebraMapIff_5.2 fun l => ⟨toCCast l h1, l (-I), fun j => funext fun a => ?_⟩
@@ -176,7 +176,7 @@ theorem spanIdentityMatrix_2 (l1 : ComplexStructureFacts) (m1 : SubringSubalgebr
     by_cases e : a = .inl (Fin.natAdd g j)
     · subst e; simp
     · simp [e]
-  have md' : ∀ 𝔥 : Lie (g + r), ∀ T, T ∈ submoduleSpanInProof_5 𝔥 ↔ T ∈ detEqUniv g r ∧ grImpl T ∈ OptimalSubvarieties.integralBound 𝔥 := fun 𝔥 T =>
+  have md' : ∀ 𝔥 : Lie (g + r), ∀ T, T ∈ submoduleSpanInProof_5 𝔥 ↔ T ∈ upperLeftSiegelDomain g r ∧ grImpl T ∈ OptimalSubvarieties.integralBound 𝔥 := fun 𝔥 T =>
     and_congr_right fun hT => ⟨fun ⟨A, h, h'⟩ => ((modelInProof g r T hT).2.1 A).1 h' ▸ h,
       fun h => ⟨_, h, ((modelInProof g r T hT).2.1 _).2 rfl⟩⟩
   have mono : ∀ {𝔩 𝔨 : Lie (g + r)}, 𝔩 ≤ 𝔨 → ∀ {Y}, Y ∈ OptimalSubvarieties.integralBound 𝔩 → Y ∈ OptimalSubvarieties.integralBound 𝔨 := fun h _ y =>

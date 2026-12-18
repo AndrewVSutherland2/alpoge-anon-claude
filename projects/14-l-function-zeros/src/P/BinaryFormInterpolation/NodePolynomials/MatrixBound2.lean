@@ -57,7 +57,7 @@ theorem matrixBound_252 {b : ℕ} (B : ℕ → SaturatedFamily A.M) {i : ℕ} (h
       (ZeroFreeHalfPlane.matrixBound_43 (B i) hg i e)) ((B i).chartMatrixLe hg (q v) i))) ?_
     unfold NodeInjInjectiveNodeData.subInProof_46 subInProof_93
     exact le_iSup₂_of_le (f := fun i (_ : i ∈ iccImage F.intermediateFieldFrame b) =>
-      ((B i).supportMemIdeal (F.E.g v) i).map (polyMulMatrix ((Polynomial.X : ℚ[X]) ^ (2 * F.intermediateFieldFrame - i)) i (2 * F.intermediateFieldFrame))) i hi le_rfl
+      ((B i).truncComap (F.E.g v) i).map (polyMulMatrix ((Polynomial.X : ℚ[X]) ^ (2 * F.intermediateFieldFrame - i)) i (2 * F.intermediateFieldFrame))) i hi le_rfl
   exact SubmoduleSystem.Sub.iffIffConst.1 hvImpl (SubmoduleSystem.Sub.specIffTop.2 ⟨x, hx, by funext j; rfl⟩)
 
 theorem matrixBound_152 {b : ℕ} (hb : 1 ≤ b) (finiteIndexInProof_16 : b ∣ 2 * F.intermediateFieldFrame) (B : ℕ → SaturatedFamily A.M) {i : ℕ}

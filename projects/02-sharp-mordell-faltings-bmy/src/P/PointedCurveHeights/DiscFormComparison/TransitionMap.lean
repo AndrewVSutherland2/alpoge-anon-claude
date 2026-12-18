@@ -1,4 +1,4 @@
-import P.PointedCurveHeights.DiscFormComparison.AvoidsCenters2
+import P.PointedCurveHeights.DiscFormComparison.PolarFormBoundSteps
 import P.PointedCurveHeights.CurvesDiscsAndForms.DivisorReduction
 import P.PointedCurveHeights.PointedCurveNormalForms.Preimage
 import P.PointedCurveHeights.DiscFormComparison.IncludeRightQuotient
@@ -108,20 +108,20 @@ private theorem existsAlgebraMap_4 {g n n' : ℕ} {A : Subalgebra F F⸨X⸩} (h
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [hχ i a, map_mul]
   refine ⟨ι', (map_ne_zero _).2 hι.1, fun f => ?_, fun k hk => ?_⟩
-  · by_cases rEqZero : f = 0
-    · subst rEqZero
+  · by_cases argumentInProof_438 : f = 0
+    · subst argumentInProof_438
       simp
     obtain ⟨l, hValueNonneg_30, hl⟩ := (Finsupp.mem_span_image_iff_linearCombination E).1 (hspanImpl f.1 f.2)
     have hsupp : ∀ k ∈ l.support, k ∈ P := fun k hk => hValueNonneg_30 hk
-    have hAlgebraMapNeZero : l.support.Nonempty := by
+    have argumentInProof_405 : l.support.Nonempty := by
       rw [Finsupp.support_nonempty_iff]
       rintro rfl
-      apply rEqZero
+      apply argumentInProof_438
       ext1
       rw [← hl]
       simp
-    set k₀ := l.support.max' hAlgebraMapNeZero
-    have hk₀ : k₀ ∈ l.support := l.support.max'_mem hAlgebraMapNeZero
+    set k₀ := l.support.max' argumentInProof_405
+    have hk₀ : k₀ ∈ l.support := l.support.max'_mem argumentInProof_405
     have hmax : ∀ k ∈ l.support, k ≤ k₀ := fun k hk => l.support.le_max' k hk
     let b' : ℕ → L⸨X⸩ := fun k => if h : e k ∈ A then κ ⟨e k, h⟩ else 0
     have hb' : ∀ k ∈ l.support, b' k ≠ 0 ∧ (b' k).order = -(k : ℤ) ∧

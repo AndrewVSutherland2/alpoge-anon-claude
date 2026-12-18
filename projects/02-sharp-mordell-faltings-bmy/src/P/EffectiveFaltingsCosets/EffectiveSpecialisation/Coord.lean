@@ -36,7 +36,7 @@ theorem cardIdentity_78 :
       1 + (r + 1 + ((r + 1) * B.card + ((r + 1) * B.card + B.card))) := by
   simp [EffectiveFormCarrier, Fintype.card_sum, Fintype.card_prod]
 
-theorem cardBound_100 {G : ℕ → ℕ} (hG : ValuationCondition G) {g : ℕ} (hr : r + 1 ≤ g) :
+theorem cardBound_100 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g : ℕ} (hr : r + 1 ≤ g) :
     Fintype.card (EffectiveFormCarrier r B) ≤ G g := by
   have hB : B.card ≤ r + 1 := by simpa using B.card_le_univ
   have h3 : (g + 2) ^ 3 ≤ G g := (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 g)

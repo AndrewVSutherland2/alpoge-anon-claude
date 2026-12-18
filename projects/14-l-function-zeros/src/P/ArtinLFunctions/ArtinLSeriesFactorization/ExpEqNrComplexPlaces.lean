@@ -47,7 +47,7 @@ theorem expEqNrComplexPlaces (hR : NumberFieldIsGaloisCondition) (K' : Subgroup 
     (τ : Gal(M/ℚ)) (hτ : ComplexEmbedding.IsConj φ τ) :
     ∃ (M' : Type) (_ : Field M') (_ : NumberField M'),
       (∀ s : ℂ, 1 < s.re →
-        Complex.exp (artinLSeries_6 (inducedLinearCharacter K' (1 : K' →* ℂˣ)) s) = dedekindZeta M' s) ∧
+        Complex.exp (logArtinLSeries (inducedLinearCharacter K' (1 : K' →* ℂˣ)) s) = dedekindZeta M' s) ∧
       ((nrRealPlaces M' + nrComplexPlaces M' : ℕ) : ℂ) =
         (inducedLinearCharacter K' (1 : K' →* ℂˣ) 1 + inducedLinearCharacter K' (1 : K' →* ℂˣ) τ) / 2 ∧
       ((nrComplexPlaces M' : ℕ) : ℂ) =

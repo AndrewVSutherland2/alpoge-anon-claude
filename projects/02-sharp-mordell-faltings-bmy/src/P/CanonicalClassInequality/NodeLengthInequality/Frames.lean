@@ -153,7 +153,7 @@ structure DistCondition (t : Ω) (j : CommAlgebraMapNeTopData Ω F F) : Prop whe
 
 end Ext
 
-section IsGoodRule
+section ValuationCondition
 
 variable (t : Ω) (E : Ext Ω F ρ r) (n : ℕ) (b : Valuation Ω ℝ≥0) (d : Finset (ExplicitConstantsFormCarrier Ω F ρ))
 
@@ -211,7 +211,7 @@ def SubmoduleMvPolynomialCondition (i : ExplicitConstantsFormCarrier Ω F ρ) : 
   (∀ V, ValuationConditionConjCondition b V → i.g ∈ weierstrassPIdentity (valuationLtIsAlgebraic d) V ∧ V.valuation i.s ≤ injectiveIdentity d V) ∧
     i.e ∈ Submodule.span b.integer (mvPolynomialSubring d : Set (Fin ρ → Ω)) ∧ b i.c ≤ d.sup fun i' => b i'.c
 
-end IsGoodRule
+end ValuationCondition
 
 section Model
 

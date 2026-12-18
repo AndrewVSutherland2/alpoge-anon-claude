@@ -7,7 +7,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl
 open NumberField Height MvPolynomial Module Arithmetic.V
 open AbcStatement (ht)
-open Arithmetic.V.EffectiveForm (ValuationCondition jump Lift ClosedConditionDimCondition ChainLiftValidData Bounded Exceptional AlgOfSize QuotOfSize Specialises TangentImpl matrixDet_3
+open Arithmetic.V.EffectiveForm (IsGrowthFunction jump Lift JumpLift HoldsAbove Bounded Exceptional AlgOfSize QuotOfSize Specialises TangentImpl matrixDet_3
   AlgebraicIndependentAlgOfSize DenBoundedDegreeCondition MvPolynomialSmallAevalIsLeftData NumberFieldCardCondition_2 NumberFieldQuotOfSizeCondition MvPolynomialCardCondition_9)
 open Arithmetic.V.EffectiveForm.Field (SizedImpl FormsNcardCondition)
 open Arithmetic.V.EffectiveForm.HeightBounds (ArithmeticEffectiveFormCondition)
@@ -98,20 +98,20 @@ end Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl
 
 namespace Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl
 open Arithmetic.V
-open Arithmetic.V.EffectiveForm (ValuationCondition jump Lift ClosedConditionDimCondition NumberFieldCardCondition_2 NumberFieldQuotOfSizeCondition MvPolynomialCardCondition_9)
+open Arithmetic.V.EffectiveForm (IsGrowthFunction jump Lift JumpLift NumberFieldCardCondition_2 NumberFieldQuotOfSizeCondition MvPolynomialCardCondition_9)
 
 def baseBoundImpl (B : ℕ → ℕ) (k : ℕ) : ℕ := (k + 2) ^ (k + 2) + ∑ j ∈ Finset.range (k + 1), B j
 def vojtaBoundImpl (B : ℕ → ℕ) : ℕ → ℕ := jump^[7] (baseBoundImpl B)
 
-def ValuationConditionBaseBoundCondition : Prop := NumberFieldLogCondition → ∀ B, HouseConditionCondition B → ValuationCondition (baseBoundImpl B) ∧ HouseConditionCondition (baseBoundImpl B)
+def ValuationConditionBaseBoundCondition : Prop := NumberFieldLogCondition → ∀ B, HouseConditionCondition B → IsGrowthFunction (baseBoundImpl B) ∧ HouseConditionCondition (baseBoundImpl B)
 def LiftEffectiveFormCondition : Prop := NumberFieldLogFinrankCondition → ∀ G G', Lift G G' → EffectiveForm.SizeCalculus.ModelCondition G → EffectiveForm.Field.SizedCardCondition_2 G →
   ModelIdealCondition_2 G → SizedCardCondition G'
 def LiftEffectiveFormCondition_2 : Prop := NumberFieldLogCondition → CharZeroCondition.NumberFieldAbsoluteValueCondition_2 → ∀ G G', Lift G G' → EffectiveForm.SizeCalculus.ModelCondition G →
   EffectiveForm.Field.FamGenCondition_2 G → EffectiveForm.Field.SizedCharZeroCondition G → SizedCardCondition G → SizedCharZeroCondition_2 G'
 def EffectiveFormLiftCondition_4 : Prop := NumberFieldLogCondition → EffectiveForm.Field.ArithmeticRelativeFormCondition_2 → ∀ G G', Lift G G' → EffectiveForm.SizeCalculus.ModelCondition G → MvPolynomialCardCondition_9 G →
   EffectiveForm.Field.CharZeroMvPolynomialCondition_17 G → EffectiveForm.Field.FamGenCondition G → SizedCharZeroCondition_2 G → MvPolynomialCardCondition_22 G'
-def EliminationStepOfTrichotomy : Prop := NumberFieldLogCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldCardCondition_2 G → MvPolynomialCardCondition_22 G → GenElimCondition G'
-def LiftConditionLiftCondition : Prop := NumberFieldLogCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → GenElimCondition G → MvPolynomialCardCondition_25 G'
+def EliminationStepOfTrichotomy : Prop := NumberFieldLogCondition → ∀ G G', JumpLift 1 G G' → NumberFieldCardCondition_2 G → MvPolynomialCardCondition_22 G → GenElimCondition G'
+def LiftConditionLiftCondition : Prop := NumberFieldLogCondition → ∀ G G', JumpLift 1 G G' → GenElimCondition G → MvPolynomialCardCondition_25 G'
 def LiftCondition_13 : Prop := NumberFieldLogCondition → CharZeroCondition.NumberFieldInfinitePlaceCondition_2 → ∀ G G', Lift G G' → NumberFieldQuotOfSizeCondition G → MvPolynomialCardCondition_9 G →
   MvPolynomialCardCondition_25 G → MvPolynomialCardCondition_4 G'
 def LiftCondition_26 : Prop := NumberFieldLogCondition → ∀ G G', Lift G G' → NumberFieldQuotOfSizeCondition G → MvPolynomialCardCondition_4 G → MvPolynomialCardCondition_26 G'

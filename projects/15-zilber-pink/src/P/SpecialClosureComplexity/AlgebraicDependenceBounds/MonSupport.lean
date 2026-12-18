@@ -11,9 +11,9 @@ variable {V : ℝ}
 
 section
 open MvPolynomial
-theorem pNeNatDegree {x : ℂ} {m : ℕ} (m0 : 0 < m) (valueEqZero_27 : 0 ≤ V) (h : PowLePowRightOneLeTwoCondition V (x ^ m)) : PowLePowRightOneLeTwoCondition V x := ⟨IsIntegral.of_pow m0 h.1, fun σ => by
+theorem pNeNatDegree {x : ℂ} {m : ℕ} (m0 : 0 < m) (argumentInProof_442 : 0 ≤ V) (h : PowLePowRightOneLeTwoCondition V (x ^ m)) : PowLePowRightOneLeTwoCondition V x := ⟨IsIntegral.of_pow m0 h.1, fun σ => by
   rcases le_total ‖σ x‖ 1 with l | l
-  · exact l.trans (Real.one_le_exp valueEqZero_27)
+  · exact l.trans (Real.one_le_exp argumentInProof_442)
   · exact (le_self_pow₀ l m0.ne').trans ((norm_pow _ _).symm.trans_le ((congrArg norm (map_pow σ x m)).symm.trans_le (h.2 σ)))⟩
 theorem inlIdentity_2 {r : ℕ} {a u : Fin r → ℂ} {B B' : ℝ} (h : ∀ i, PowLePowRightOneLeTwoCondition B (a i)) (h' : ∀ i, PowLePowRightOneLeTwoCondition B' (u i)) : PowLePowRightOneLeTwoCondition (r + (B + B')) (a ⬝ᵥ u) := by
   have := natDegreeNeEval (B' := r) Finset.univ (fun _ => 1) _ (fun i _ => mul (h i) (h' i)) (by
@@ -23,7 +23,7 @@ def b1Impl (s : ℕ) (V : ℝ) : ℝ := (V + 1) ^ s * V + ((V + 1) ^ s * (V * V 
 theorem gNeIsHomogeneous {A σ : Type} [Fintype σ] [DecidableEq σ] {S : Set A} {x : A → σ → ℂ} (h : ∀ y ∈ S, ∀ o, PowLePowRightOneLeTwoCondition V (x y o)) {F : MvPolynomial σ ℂ}
     {δ s : ℕ} (subfieldInProof_4 : F ≠ 0) (hF : F.IsHomogeneous δ) (z : ∀ y ∈ S, eval (x y) F = 0) (mvPolynomialInProof_44 : δ ≤ V) (cs : Fintype.card σ ≤ s) :
     ∃ G : MvPolynomial σ ℂ, G ≠ 0 ∧ G.IsHomogeneous δ ∧ ∀ y ∈ S, eval (x y) G = 0 ∧ ∀ o, PowLePowRightOneLeTwoCondition (b1Impl s V) (eval (x y) (pderiv o G)) := by
-  have valueEqZero_27 : 0 ≤ V := δ.cast_nonneg.trans mvPolynomialInProof_44
+  have argumentInProof_442 : 0 ≤ V := δ.cast_nonneg.trans mvPolynomialInProof_44
   have dg : ∀ μ : F.support, ∑ o, μ.1 o = δ := fun μ => by
     rw [← hF (mem_support_iff.1 μ.2), Finsupp.weight_apply, Finsupp.sum_fintype _ _ (by simp)]; simp
   have le : ∀ (μ : F.support) o, μ.1 o ≤ δ := fun μ o => dg μ ▸ Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ o)
@@ -31,7 +31,7 @@ theorem gNeIsHomogeneous {A σ : Type} [Fintype σ] [DecidableEq σ] {S : Set A}
     rw [Finsupp.prod_fintype _ _ fun _ => pow_zero _]
     refine mono (inlMemInr _ _ _ fun o _ => pow (h y m o) (ν o)) ?_
     rw [← Finset.sum_mul, ← Nat.cast_sum]
-    exact mul_le_mul_of_nonneg_right ((Nat.cast_le.2 ((Finset.sum_le_sum fun o _ => l o).trans_eq (dg μ))).trans mvPolynomialInProof_44) valueEqZero_27
+    exact mul_le_mul_of_nonneg_right ((Nat.cast_le.2 ((Finset.sum_le_sum fun o _ => l o).trans_eq (dg μ))).trans mvPolynomialInProof_44) argumentInProof_442
   have cd : (Fintype.card F.support : ℝ) ≤ (V + 1) ^ s := by
     have := Fintype.card_le_of_injective (fun (μ : F.support) o => (⟨μ.1 o, Nat.lt_succ_of_le (le μ o)⟩ : Fin (δ + 1)))
       fun μ ν e => Subtype.ext (Finsupp.ext fun o => congrArg Fin.val (congrFun e o))
@@ -56,7 +56,7 @@ theorem gNeIsHomogeneous {A σ : Type} [Fintype σ] [DecidableEq σ] {S : Set A}
     simpa using this
   have := natDegreeNeEval (B' := (V + 1) ^ s * V) Finset.univ (fun μ : F.support => (μ.1 o : ℤ)) _ (fun μ _ => mul (mono (c2 μ)
     (B' := (V + 1) ^ s * (V * V + (V + 1) ^ s)) (by gcongr)) (mon y m μ (μ.1 - Finsupp.single o 1) tsub_le_self)) (by
-      refine (Finset.sum_le_card_nsmul _ _ V fun μ _ => ?_).trans (((nsmul_eq_mul _ _).trans_le (mul_le_mul_of_nonneg_right cd valueEqZero_27)).trans
+      refine (Finset.sum_le_card_nsmul _ _ V fun μ _ => ?_).trans (((nsmul_eq_mul _ _).trans_le (mul_le_mul_of_nonneg_right cd argumentInProof_442)).trans
         ((le_add_of_nonneg_right zero_le_one).trans (Real.add_one_le_exp _)))
       rw [Int.cast_natCast, Nat.abs_cast]
       exact (Nat.cast_le.2 (le μ o)).trans mvPolynomialInProof_44)

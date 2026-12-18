@@ -61,7 +61,7 @@ theorem ProjectiveVarieties.projectiveVarieties_44 : ProjectiveVarieties.AevalCo
   choose q q0 hq using fun T : Finset (elimInr s N →₀ ℕ) => weierstrassPIdentity (Matrix.of fun (α : T) i => ∑ l, (α.1 (l, i) : ℤ))
   refine ⟨∏ T ∈ (elimInr_3 s N d).powerset, q T, Finset.prod_pos fun T _ => q0 T, fun k _ _ F y n m tiImpl z => ?_⟩
   rw [Nat.cast_prod] at n
-  rcases hq F.support with ⟨μ, valueNeZero_2, e⟩ | h
+  rcases hq F.support with ⟨μ, argumentInProof_443, e⟩ | h
   · obtain ⟨K, _, _, O, t, _, pMemIdeal, t0, t1⟩ := detLog k
     have le : ∀ t : K, t ≠ 0 → ∀ i, O.valuation t ^ μ i ≤ 1 := fun t t0 i => by
       have w := tiImpl K O (GeneralLinearGroup.mkOfDetNeZero (diagonal fun i => t ^ μ i) (by
@@ -73,7 +73,7 @@ theorem ProjectiveVarieties.projectiveVarieties_44 : ProjectiveVarieties.AevalCo
           simp only [← Finset.mul_sum, mul_comm]) i i
       rw [← map_zpow₀, O.valuation_le_one_iff]
       exact (congrArg (· ∈ O) (diagonal_apply_eq (fun i => t ^ μ i) i)).mp w
-    refine (valueNeZero_2 (funext fun i => ?_)).elim
+    refine (argumentInProof_443 (funext fun i => ?_)).elim
     have p := O.valuation.pos_iff.2 t0
     have a := le t⁻¹ (inv_ne_zero t0) i
     rw [map_inv₀, _root_.inv_zpow, inv_le_one₀ (zpow_pos p _)] at a

@@ -75,7 +75,7 @@ theorem cardIdentityPowBound (hL : LogCardCondition_2) {T : FinDecDepRulesData} 
           Nat.mul_le_mul (le_trans (by norm_num) (Nat.pow_le_pow_left hQ 3)) (Nat.pow_le_pow_left h₁ 3)
       _ = Q ^ 9 := by ring
       _ ≤ Q ^ 200 := Nat.pow_le_pow_right (by omega) (by norm_num)
-  obtain ⟨t, elimInProof_170, hK, differentiableOnEqExp⟩ := genEqAlgebraMap (Q := ((100 * m ^ 3 : ℕ) : ℝ)) (J := J)
+  obtain ⟨t, elimInProof_170, hK, argumentInProof_397⟩ := genEqAlgebraMap (Q := ((100 * m ^ 3 : ℕ) : ℝ)) (J := J)
     (by exact_mod_cast le_trans (by norm_num) hQ) k1Impl
     ((Nat.cast_le.2 (maxLePow_17 hQ hMulLeQ)).trans_eq (Nat.cast_pow _ _))
     ((Nat.cast_pow _ _).symm.trans_le ((Nat.cast_le.2 low).trans hJImpl))
@@ -85,8 +85,8 @@ theorem cardIdentityPowBound (hL : LogCardCondition_2) {T : FinDecDepRulesData} 
     refine le_trans (le_of_eq ?_) (Nat.cast_le.2 expIdentity)
     push_cast
     norm_num
-  obtain ⟨s₁, s₂⟩ := filterInProof_2.liouvilleInProof_18 varArithmetic T.n _ _ _ _ J t (containsSpecialLinearMax_2 hT hK differentiableOnEqExp) hQ hMulLeQ elimInProof_170
-  obtain ⟨S, num, factorialBound, sizes⟩ := hL d (DoubleFactorialPiLeFourTheory.degLog_2 d) T.n J t _ n0 hT hK differentiableOnEqExp s₁ s₂
+  obtain ⟨s₁, s₂⟩ := filterInProof_2.liouvilleInProof_18 varArithmetic T.n _ _ _ _ J t (containsSpecialLinearMax_2 hT hK argumentInProof_397) hQ hMulLeQ elimInProof_170
+  obtain ⟨S, num, factorialBound, sizes⟩ := hL d (DoubleFactorialPiLeFourTheory.degLog_2 d) T.n J t _ n0 hT hK argumentInProof_397 s₁ s₂
   exact varArithmetic_2 varArithmetic filterInProof_2 ⟨num, factorialBound, hQ, n0, hMulLeQ, elimInProof_170, sizes⟩ hyp
     (Nat.pow_le_pow_right (by omega) (by omega))
 
@@ -156,7 +156,7 @@ theorem cardLeSelfPow : RuleCriterionBudgetOfPrimeFamilies := by
   obtain ⟨hkN, hPowBound_4, hkp, hDifferentiableOnEqPullIff⟩ :=
     eqZeroOrPos_2 T.k (ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) (2 * T.k * ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) p s.N σ hk rfl hSqrtEqSqrtLeSqrt hsN hMinpolyIdentity_5 hCardEqLeAddRight
   refine ⟨p, hp, s.N * σ, hHkillMvPolynomial, hkp, hkN, hPowBound_4, fun y' hy' => ?_⟩
-  obtain ⟨hAlgebraMapNeZero, hDepHalfPos⟩ := hs p W ζ σ E y' hEx hU hDifferentiableOnEqPullIff hCardEqLeAddRight
+  obtain ⟨argumentInProof_405, hDepHalfPos⟩ := hs p W ζ σ E y' hEx hU hDifferentiableOnEqPullIff hCardEqLeAddRight
   have injectiveAlgebraMap_26 := hR y' hy'
   have hdpImpl := tauArithmeticNonneg T _ J q y e hT hIdealEqBy hV
   intro r hr
@@ -170,7 +170,7 @@ theorem cardLeSelfPow : RuleCriterionBudgetOfPrimeFamilies := by
     have : (0 : ℝ) ≤ T.k := Nat.cast_nonneg _
     linarith
   obtain ⟨hC0Impl, hC⟩ := sumCondition r.pl (fun f => Arithmetic.intLogHeight (y r.z f.ϖ) / J * f.g) T.k (3 * T.k) hlen (by positivity) hc
-  have hErrBound := eqZeroOrPos T.k (ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) (2 * T.k * ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) _ r.γ _ hk rfl hAlgebraMapNeZero hC0Impl hC hValueNonneg_24 hKBound_4
+  have hErrBound := eqZeroOrPos T.k (ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) (2 * T.k * ConstantFamily.comparisonConstant (a ^ 2) a (20 * T.k ^ 4)) _ r.γ _ hk rfl argumentInProof_405 hC0Impl hC hValueNonneg_24 hKBound_4
   have hRelDepIdentity : 0 < G.relDep s ζ E σ := by
     by_contra h
     push_neg at h

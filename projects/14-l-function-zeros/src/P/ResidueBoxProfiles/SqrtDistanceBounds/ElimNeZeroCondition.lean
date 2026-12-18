@@ -51,21 +51,21 @@ theorem ofApplyCard {c : ℕ} {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : 
 
 
 theorem submoduleIdentity_233 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fintype Γ] (c : ℝ≥0) (y : FamImpl w Γ) :
-    submoduleInProof_46 (FamImpl.smul c y) = c * submoduleInProof_46 y := by
-  unfold submoduleInProof_46
+    uniformRadius (FamImpl.smul c y) = c * uniformRadius y := by
+  unfold uniformRadius
   split_ifs with h
   · exact valuationIdentity_3 _ _
   · simp
 
-theorem submoduleNonneg_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fintype Γ] (y : FamImpl w Γ) : 0 ≤ submoduleInProof_46 y := by
-  unfold submoduleInProof_46
+theorem submoduleNonneg_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fintype Γ] (y : FamImpl w Γ) : 0 ≤ uniformRadius y := by
+  unfold uniformRadius
   split_ifs
   · exact valueNonneg _
   · exact le_refl _
 
 theorem submoduleSetoid {w : ZeroFreeHalfPlane.PairMemDomUpperData} {β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {q elimInProof_9 : ℕ} [NeZero q]
     [NeZero elimInProof_9] (v : Fin 3) (P : FamImpl w (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q)) :
-    submoduleInProof_46 (setoidInProof (β := β) (some (onePointZMod_3 v)) elimInProof_9 P) ≤ submoduleInProof_46 P := by
+    uniformRadius (setoidInProof (β := β) (some (onePointZMod_3 v)) elimInProof_9 P) ≤ uniformRadius P := by
   unfold setoidInProof
   rw [submoduleIdentity_233]
   have h1 := ShiftedCoefficientFamilies.submoduleBound_13 (q' := fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9) (some (onePointZMod_3 v)) (2 * r : ℝ≥0)
@@ -74,17 +74,17 @@ theorem submoduleSetoid {w : ZeroFreeHalfPlane.PairMemDomUpperData} {β : ℝ} {
   by_cases hρ : (interpDenominator β r : ℝ≥0) = 0
   · rw [hρ, inv_zero, NNReal.coe_zero, zero_mul]
     exact submoduleNonneg_2 _
-  · calc ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * submoduleInProof_46 _ ≤ ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * ((interpDenominator β r : ℝ≥0) * submoduleInProof_46 P) :=
+  · calc ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * uniformRadius _ ≤ ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * ((interpDenominator β r : ℝ≥0) * uniformRadius P) :=
           mul_le_mul_of_nonneg_left h1 (NNReal.coe_nonneg _)
-      _ = submoduleInProof_46 P := by
+      _ = uniformRadius P := by
           rw [← mul_assoc, NNReal.coe_inv, inv_mul_cancel₀ (by exact_mod_cast hρ), one_mul]
 
 theorem submoduleLeSum_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ → ℕ} [∀ x, NeZero (q x)]
     (F : ∀ x, FamImpl w (ZMod (q x))) (b : σ → ℝ) (hb0Impl : ∀ x, 0 ≤ b x)
     (hb : ∀ x (X : MixedSampleSpace → ZMod (q x)), IsUniformLocal X → radius ((F x).Y X) ^ 2 ≤ b x) :
-    submoduleInProof_46 (FamImpl.pi F) ^ 2 ≤ ∑ x, b x := by
+    uniformRadius (FamImpl.pi F) ^ 2 ≤ ∑ x, b x := by
   have hR0Impl : 0 ≤ ∑ x, b x := Finset.sum_nonneg fun x _ => hb0Impl x
-  unfold submoduleInProof_46
+  unfold uniformRadius
   split_ifs with h
   · obtain ⟨hU, hI⟩ := (iffCardSubmoduleIndep (E := fun x o => h.choose o x)).mp h.choose_spec
     have hx : ∀ x, ((F x).Y fun o => h.choose o x).firstMoment = 0 ∧ IsFixedByStabilizer (fun o => h.choose o x) ((F x).Y fun o => h.choose o x) :=

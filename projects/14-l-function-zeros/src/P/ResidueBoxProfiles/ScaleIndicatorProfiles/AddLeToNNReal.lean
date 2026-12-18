@@ -112,8 +112,8 @@ theorem mulLeOne_5 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {l : ℕ} (
     mul_le_mul_of_nonneg_right (by nlinarith) (by positivity)
   nlinarith
 
-theorem oneBound_51 (i j : ℕ) (k : ℤ) : RampProfiles.logbPrimeSmul r η k₀ i j k ≤ 1 := by
-  unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+theorem oneBound_51 (i j : ℕ) (k : ℤ) : RampProfiles.rampMatrix r η k₀ i j k ≤ 1 := by
+  unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
   split_ifs
   · rw [Real.toNNReal_le_one]
     have : (0 : ℝ) ≤ ((i : ℝ) + j) / r := by positivity
@@ -121,8 +121,8 @@ theorem oneBound_51 (i j : ℕ) (k : ℤ) : RampProfiles.logbPrimeSmul r η k₀
   all_goals simp
 
 theorem addBound_370 (i j : ℕ) (k : ℤ) :
-    RampProfiles.logbPrimeSmul r η k₀ i (j + 1) k ≤ RampProfiles.logbPrimeSmul r η k₀ i j k := by
-  unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+    RampProfiles.rampMatrix r η k₀ i (j + 1) k ≤ RampProfiles.rampMatrix r η k₀ i j k := by
+  unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
   split_ifs
   · apply Real.toNNReal_le_toNNReal
     have : ((i : ℝ) + j) / r ≤ ((i : ℝ) + (j + 1 : ℕ)) / r :=
@@ -131,8 +131,8 @@ theorem addBound_370 (i j : ℕ) (k : ℤ) :
   all_goals first | exact le_rfl | exact zero_le | (exfalso; omega)
 
 theorem valueEqZero_371 {i j : ℕ} (hr : 1 ≤ r) (hj : r ≤ j) (k : ℤ) :
-    RampProfiles.logbPrimeSmul r η k₀ i j k = 0 := by
-  unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+    RampProfiles.rampMatrix r η k₀ i j k = 0 := by
+  unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
   split_ifs
   · rw [Real.toNNReal_eq_zero]
     have hr0 : (0 : ℝ) < r := by exact_mod_cast hr
@@ -144,8 +144,8 @@ theorem valueEqZero_371 {i j : ℕ} (hr : 1 ≤ r) (hj : r ≤ j) (k : ℤ) :
   all_goals first | rfl | (exfalso; omega)
 
 theorem addBound_554 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) {l : ℕ} (hl : l ≤ stepCount β r) (j : ℕ)
-    (k : ℤ) : PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l (j + 1) k ≤
-      PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l j k := by
+    (k : ℤ) : PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l (j + 1) k ≤
+      PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l j k := by
   unfold PpImpl
   split_ifs
   · unfold matrixInProof_201
@@ -156,7 +156,7 @@ theorem addBound_554 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ)
 
 theorem toNNRealBound_13 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) {l : ℕ} (hl : l ≤ stepCount β r) (j : ℕ)
     (k : ℤ) :
-    PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l j k ≤
+    PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l j k ≤
       1 + Real.toNNReal ((2 - 4 / 5 * β) * stepCount β r / (3 * interpDenominator β r)) := by
   unfold PpImpl
   split_ifs
@@ -170,7 +170,7 @@ theorem toNNRealBound_13 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : 
   all_goals exact zero_le
 
 theorem valueEqZero_1326 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i l : ℕ) {j : ℕ} (hj : r ≤ j) (k : ℤ) :
-    PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l j k = 0 := by
+    PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l j k = 0 := by
   unfold PpImpl
   split_ifs
   · unfold matrixInProof_201
@@ -210,7 +210,7 @@ theorem ofApplyEqZero_3 {P : MatrixInProof} {j : ℕ} (hP : ∀ k, P j k = 0) : 
   · rfl
 
 theorem toNNRealOfApply_2 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {n : ℕ} (hrn : r ≤ n) (i : ℕ) :
-    ProjectiveLineCones.MeasurableConditionCondition (r := stepCount β r) n fun l j μ => (Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η j μ +
+    ProjectiveLineCones.MeasurableConditionCondition (r := stepCount β r) n fun l j μ => (Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l).of_applyInProof h η j μ +
         (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * centerScale h * interpDenominator β r * η)) μ else 0)) := by
   intro l
   have hl : (l : ℕ) ≤ stepCount β r := Nat.lt_succ_iff.mp l.is_lt
@@ -239,11 +239,11 @@ theorem toNNRealOfApply_2 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {n :
     simp [ofApplyEqZero_3 (fun k => valueEqZero_1326 hN i l hm' k), Nat.not_lt.mpr hm']
 
 theorem toNNRealIdentity_25 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) (l : Fin (stepCount β r + 1)) (j : ℕ) {μ : ℝ}
-    (hμ : μ ∉ tailSet (centerScale h)) : (Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η j μ +
-        (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * centerScale h * interpDenominator β r * η)) μ else 0)) = (Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) (0 : Fin (stepCount β r + 1))).of_applyInProof h η j μ +
+    (hμ : μ ∉ tailSet (centerScale h)) : (Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l).of_applyInProof h η j μ +
+        (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * centerScale h * interpDenominator β r * η)) μ else 0)) = (Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) (0 : Fin (stepCount β r + 1))).of_applyInProof h η j μ +
         (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * centerScale h * interpDenominator β r * η)) μ else 0)) := by
-  have hst : (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η j μ =
-      (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) ((0 : Fin (stepCount β r + 1)) : ℕ)).of_applyInProof h η j μ := by
+  have hst : (PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l).of_applyInProof h η j μ =
+      (PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) ((0 : Fin (stepCount β r + 1)) : ℕ)).of_applyInProof h η j μ := by
     unfold MatrixInProof.of_applyInProof
     split_ifs with h0
     · have hni := notMemOfPredEqNotLe hN (expStrictBound_5 hN.h_pos hN.hValuePos_2 h0).1 hμ
@@ -253,9 +253,9 @@ theorem toNNRealIdentity_25 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i
   rw [hst]
 
 theorem addLeToNNReal (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i j : ℕ) {μ : ℝ} (hμ : μ ∉ tailSet (centerScale h)) (hj : j < r)
-    (hc : (countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η 0 μ ≠ 0) :
+    (hc : (countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η 0 μ ≠ 0) :
     3 * centerScale h * ((2 * r : ℝ) + stepCount β r / 2) + μ * stepCount β r / 2 ≤
-      (((Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) (0 : Fin (stepCount β r + 1))).of_applyInProof h η j μ +
+      (((Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) (0 : Fin (stepCount β r + 1))).of_applyInProof h η j μ +
         (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * centerScale h * interpDenominator β r * η)) μ else 0)) : ℝ≥0) : ℝ) := by
   have hh := hN.h_pos
   have hβ := hN.hLe_12
@@ -284,7 +284,7 @@ theorem addLeToNNReal (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i j : �
       have := Int.add_one_le_iff.mpr hk2Impl
       exact_mod_cast this
   have hst :
-      (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) ((0 : Fin (stepCount β r + 1)) : ℕ)).of_applyInProof h η j μ =
+      (PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) ((0 : Fin (stepCount β r + 1)) : ℕ)).of_applyInProof h η j μ =
       Real.toNNReal ((2 - 4 / 5 * β) * stepCount β r / (3 * interpDenominator β r)) := by
     unfold MatrixInProof.of_applyInProof
     simp only [hμ0, ↓reduceIte]

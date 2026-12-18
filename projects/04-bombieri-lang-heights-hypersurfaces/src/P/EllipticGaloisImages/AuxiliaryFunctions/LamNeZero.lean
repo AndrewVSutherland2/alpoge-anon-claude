@@ -117,12 +117,12 @@ private theorem xIdentity_83 {x x' : ℕ × ℕ × ℕ} (ha : 0 < x.1) (hb : x.2
     simpa [matrixInProof_427, Matrix.mul_apply] using congrFun (congrFun hu 0) 0
   have hPermIdentity : x.2.2 * u.1 0 1 + -(x.2.1 * u.1 1 1) = -x'.2.1 := by
     simpa [matrixInProof_427, Matrix.mul_apply] using congrFun (congrFun hu 0) 1
-  have subNeZero : u.1 1 0 = 0 := by
+  have argumentInProof_440 : u.1 1 0 = 0 := by
     simpa [matrixInProof_427, Matrix.mul_apply, ha.ne'] using congrFun (congrFun hu 1) 0
   have e11 : x.1 * u.1 1 1 = x'.1 := by
     simpa [matrixInProof_427, Matrix.mul_apply] using congrFun (congrFun hu 1) 1
   have hdetImpl := u.2
-  rw [Matrix.det_fin_two, subNeZero, mul_zero, sub_zero] at hdetImpl
+  rw [Matrix.det_fin_two, argumentInProof_440, mul_zero, sub_zero] at hdetImpl
   have ha' : (0 : ℤ) < x.1 := by exact_mod_cast ha
   have hAlgebraMapEqMapPow_4 : u.1 1 1 = 1 := by
     have h0 : (0 : ℤ) ≤ x'.1 := by positivity
@@ -131,7 +131,7 @@ private theorem xIdentity_83 {x x' : ℕ × ℕ × ℕ} (ha : 0 < x.1) (hb : x.2
     · rw [h1.2] at e11
       omega
   rw [hAlgebraMapEqMapPow_4, mul_one] at hdetImpl e11 hPermIdentity
-  rw [hdetImpl, subNeZero] at mulIdentity_22
+  rw [hdetImpl, argumentInProof_440] at mulIdentity_22
   have hLeAntisymmIdentity_2 : u.1 0 1 = 0 := by
     have h1 : (x.2.1 : ℤ) < x.2.2 := by exact_mod_cast hb
     have h2 : (x'.2.1 : ℤ) < x'.2.2 := by exact_mod_cast hb'
@@ -144,7 +144,7 @@ private theorem xIdentity_83 {x x' : ℕ × ℕ × ℕ} (ha : 0 < x.1) (hb : x.2
   rw [hLeAntisymmIdentity_2] at hPermIdentity
   refine ⟨Prod.ext (by omega) (Prod.ext (by omega) (by omega)), ?_⟩
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [hAlgebraMapEqMapPow_4, hLeAntisymmIdentity_2, subNeZero, hdetImpl]
+  fin_cases i <;> fin_cases j <;> simp [hAlgebraMapEqMapPow_4, hLeAntisymmIdentity_2, argumentInProof_440, hdetImpl]
 
 private theorem zModEqMvPolynomial (H : DetModularGroupCondition t N₀ m₀ c F) (hψ : ψ.det = t)
     (X : Matrix (Fin 2) (Fin 2) ℤ) (g : SL(2, ℤ)) :

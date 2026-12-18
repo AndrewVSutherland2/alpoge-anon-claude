@@ -205,7 +205,7 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
   have hLeTransIdentity_80 : (q₃ : ℝ) ≤ q₁' := hle H.hPowBound_39
   have hLeTransIdentity_65 : (q₁' : ℝ) ≤ q₁ := hle H.hPowBound_49
   have hLeTransIdentity_10 : (q₁ : ℝ) ≤ q := hle H.hPowLeQ
-  have differentiableOnEqExp : ∀ (u : ℕ) [NeZero u], (u : ℝ) ≤ q → Real.log u ≤ sc.T ^ (1 / 1000 : ℝ) := fun u _ hu => by
+  have argumentInProof_397 : ∀ (u : ℕ) [NeZero u], (u : ℝ) ≤ q → Real.log u ≤ sc.T ^ (1 / 1000 : ℝ) := fun u _ hu => by
     have hu0 : (0 : ℝ) < u := Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne u))
     exact le_trans (Real.log_le_log hu0 hu) (le_trans H.hCardBound hPowBound_3)
   have idealInProof_4 := hcJ c (le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hc) Θ B x w sc h η σ q q₁ q₁' q₂ q₃
@@ -216,8 +216,8 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
     (idealInProof_4 α q₁' hLeTransIdentity_80 (le_trans hLeTransIdentity_65 hLeTransIdentity_10)).some
   have J₀ : ∀ α, w.AtTopMeasureCondition sc q ((b α).of_applyInProof h η) := fun α =>
     (idealInProof_4 α q (le_trans hLeTransIdentity_80 (le_trans hLeTransIdentity_65 hLeTransIdentity_10)) le_rfl).some
-  choose ζ₁ boxInProof_39 hζ₁ using fun α => ResidueFamilyEstimates.existsOneDivInvAnti hT (differentiableOnEqExp q₁ hLeTransIdentity_10) (J₁ α)
-  choose hGInProof leTransInProof_14 subringInProof_516 using fun α => ResidueFamilyEstimates.existsOneDivInvAnti hT (differentiableOnEqExp q₁' (le_trans hLeTransIdentity_65 hLeTransIdentity_10)) (J₁' α)
+  choose ζ₁ boxInProof_39 hζ₁ using fun α => ResidueFamilyEstimates.existsOneDivInvAnti hT (argumentInProof_397 q₁ hLeTransIdentity_10) (J₁ α)
+  choose hGInProof leTransInProof_14 subringInProof_516 using fun α => ResidueFamilyEstimates.existsOneDivInvAnti hT (argumentInProof_397 q₁' (le_trans hLeTransIdentity_65 hLeTransIdentity_10)) (J₁' α)
   have h1 := ResidueFamilyEstimates.zMod_128 (q := fun _ : σ => q) (q' := fun _ : σ => q₂) (q₁ := fun _ : σ => q₁)
     (q₁' := fun _ : σ => q₁') (1 / 2) Y.y _ (Y.upper ζ₁ hζ₁) Y.mod hT hσ (fun _ => H.hPowLeQ)
     (fun _ => H.hPowBound_40) (fun _ => H.hPowBound_49)
@@ -225,11 +225,11 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
     (pow_le_pow_right₀ coefficientNormInProof (by norm_num)) (Nat.cast_nonneg _)) H.hPowBound_49
   have h2 := FamilyOperations.actInProof_2 h1 (CoeInjLeOneTheory.famZModGtCard (q := fun _ : σ => q₁)
     (q' := fun _ : σ => q₁') (Q := fun _ : σ => q) hT hσ ζ₁ hGInProof hζ₁ subringInProof_516 (fun _ => hq4) (fun _ => H.hPowLeQ)
-    (fun _ => differentiableOnEqExp q le_rfl) J₀ J₁ J₁')
+    (fun _ => argumentInProof_397 q le_rfl) J₀ J₁ J₁')
   have hfc : ∀ α, Le (ResidueFamilyEstimates.zMod_29 q₁' q₃) (hGInProof α).toFamImpl (ζ α).toFamImpl (ResidueFamilyEstimates.oneInProof sc 1) := fun α => by
     rw [leTransInProof_14 α]
-    exact ResidueFamilyEstimates.zMod_52 (fun _ _ => le_rfl) (J₁' α) (J₁' α) H.hPowBound_49 (differentiableOnEqExp q₁ hLeTransIdentity_10) (J₁ α) (hζ α)
-      H.hPowBound_39 (differentiableOnEqExp q₁' (le_trans hLeTransIdentity_65 hLeTransIdentity_10)) hT
+    exact ResidueFamilyEstimates.zMod_52 (fun _ _ => le_rfl) (J₁' α) (J₁' α) H.hPowBound_49 (argumentInProof_397 q₁ hLeTransIdentity_10) (J₁ α) (hζ α)
+      H.hPowBound_39 (argumentInProof_397 q₁' (le_trans hLeTransIdentity_65 hLeTransIdentity_10)) hT
   have hpi : Le zMod_2 (FamImpl.pi fun α => (hGInProof α).toFamImpl) (FamImpl.pi fun α => (ζ α).toFamImpl)
       (Real.sqrt (∑ _α : σ, ResidueFamilyEstimates.oneInProof sc 1 ^ 2)) := FamilyOperations.actGt_2 hfc
   have hcmImpl := ActHcommTheory.actComap (FamilyOperations.actSmul hpi (1 / 2))

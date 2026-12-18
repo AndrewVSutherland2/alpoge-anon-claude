@@ -16,7 +16,7 @@ variable {D : Dt} {U V : CoeffConstantZeroCondition D.n} {x x' y : MatrixMvPolyn
 theorem matrixIdentity_28 (h : x ∈ D.submoduleSubmodule V y) : D.submoduleSubmodule V x = D.submoduleSubmodule V y := by
   exact Set.ext fun z => and_congr_right' ⟨fun a => sub_add_sub_cancel z x y ▸ add_mem a h.2,
     fun a => sub_sub_sub_cancel_right z x y ▸ sub_mem a h.2⟩
-theorem aevalGtEval (h : ArithmeticActionCondition_2 D.L D.y₀ γ) : (D.cenImpl U).map (algebraMapIffMul γ).mulVecLin = D.cenImpl (U.map (algebraMapIffMul γ).mulVecLin) := by
+theorem aevalGtEval (h : IsAut D.L D.y₀ γ) : (D.cenImpl U).map (algebraMapIffMul γ).mulVecLin = D.cenImpl (U.map (algebraMapIffMul γ).mulVecLin) := by
   have i : ∀ a, idealIdentity ℚ γ *ᵥ a = 0 ↔ a = 0 := fun a => ⟨fun e => by
     rw [← one_mulVec a, ← (idealIdentityIdentity γ).2, ← mulVec_mulVec, e, mulVec_zero], fun e => by rw [e, mulVec_zero]⟩
   have k : ∀ z, idealIdentity ℚ γ *ᵥ z ∈ D.cenImpl (U.map (algebraMapIffMul γ).mulVecLin) ↔ z ∈ D.cenImpl U := fun z => by
@@ -33,7 +33,7 @@ theorem ad_mulVec_eq_of_mem_slice (h : x ∈ D.submoduleSubmodule (D.cenImpl U) 
 theorem valuationPrimesMulVecLin (tiImpl : D.valuationPrimes U y) (h : x ∈ D.submoduleSubmodule (D.cenImpl U) y) : D.valuationPrimes U x := by
   exact ⟨⟨h.1, tiImpl.1.2.1, fun a m => ad_mulVec_eq_of_mem_slice h _ (submoduleMembership m) ▸ tiImpl.1.2.2 a m⟩, fun W s l => tiImpl.2 W s fun w m => l ⟨m.1,
     -(ad D.L ℝ y *ᵥ w), by rw [mulVecLin_apply, mulVec_neg, ad_mulVec_eq_of_mem_slice h _ (wMembership tiImpl.1.2.2 w m.1), mulVecLinApplyMulVecMulVecEq tiImpl.1.1 m.2, neg_neg]⟩⟩
-theorem convRhsMulVecMulVecEq (g : ArithmeticActionCondition_2 D.L D.y₀ γ) : lamNeZero_2 D (γ.1 *ᵥ t) (γ.1 *ᵥ t) = lamNeZero_2 D t t := by
+theorem convRhsMulVecMulVecEq (g : IsAut D.L D.y₀ γ) : lamNeZero_2 D (γ.1 *ᵥ t) (γ.1 *ᵥ t) = lamNeZero_2 D t t := by
   conv_rhs => rw [lamNeZero_2, ← idealIdentityIdentity_4 g, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
   rfl
 

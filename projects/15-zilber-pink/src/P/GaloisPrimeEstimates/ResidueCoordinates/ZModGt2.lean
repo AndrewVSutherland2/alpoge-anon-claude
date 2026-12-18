@@ -37,7 +37,7 @@ theorem zModGt_14 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hS : Pr
         Fintype.card σ * g.β / sc.T ^ 3 := by
   obtain ⟨c, hc⟩ := existsLabValuationSubring L hS
   refine ⟨c, ?_⟩
-  intro w sc g lab σ _ _ S hi q _ J p s ST xInProof_13 hf hPdimT hcard hs π hValueNeZero hValuationDistinct_4 hWfDvdMonoidExistsIrreducibleFactor hπi U Yv hU
+  intro w sc g lab σ _ _ S hi q _ J p s ST xInProof_13 hf hPdimT hcard hs π argumentInProof_428 hValuationDistinct_4 hWfDvdMonoidExistsIrreducibleFactor hπi U Yv hU
   obtain ⟨hScIdentity_4, hn', hScIdentity_5, hY', hT'⟩ := ST.hScIdentity_2
   have hAddLeFoldl : w.RpowNonnegCondition c ST.sc' g := ST.scInProof_2
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
@@ -213,7 +213,7 @@ theorem zModGt_14 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hS : Pr
     have hVLeK : V A k = w.submoduleInProof_5 1 (X k) := by rw [hV]; cases k <;> rfl
     rw [hVLeK]
     exact (hE.2 k τ').trans hErrBound
-  have key := hc w ST.sc' g hAddLeFoldl lab p hdimLe π hValueNeZero hValuationDistinct_4 hNumberFieldEqHT_2 hNumberFieldEqHT σ hcardImpl S hi xInProof_13 hf' s hs' ST.hLogBound_2
+  have key := hc w ST.sc' g hAddLeFoldl lab p hdimLe π argumentInProof_428 hValuationDistinct_4 hNumberFieldEqHT_2 hNumberFieldEqHT σ hcardImpl S hi xInProof_13 hf' s hs' ST.hLogBound_2
     (fun α => ST.D α * ST.h ^ 2) ST.hScLePow ST.hScBound hCardAlgebraMap ST.hLogLeSc U Yv hU V
     (fun A α => by
       rw [hV, hSuppLogBound]

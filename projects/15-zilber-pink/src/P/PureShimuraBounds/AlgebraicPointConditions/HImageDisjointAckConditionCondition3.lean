@@ -84,9 +84,9 @@ def BaseConditionIsAlgebraicCondition : Prop := BaseCondition fun D M κ _ θ =>
     NumberFieldFinrankCondition_115 D M θ ζ (fun δ e => (iteratedTower 3 b * (C (δ + 1) (16 * b * e) + 1)) ^ 8) (8 * b)
 def CharZeroIsAlgClosedCondition_3 : Prop := ∀ (D : Dt) M (κ : Type) [Fintype κ] r θ θ' Θ k l a (ζ ζ' : ℂ) b C C' infinitePlaceInProof, MatrixIsOpenConvexIsConnectedData D (κ := κ) (r := r) θ θ' Θ k l a →
   16 ≤ b → Fintype.card κ ≤ b → r ≤ b → k ≤ b → IsAlgebraicSubringCondition b ζ → IsAlgebraic ℚ ζ' → (∀ m i, (a m).coeff i ∈ IntermediateField.adjoin ℚ {ζ}) →
-  NumberFieldFinrankCondition_115 D M θ ζ C infinitePlaceInProof → (∀ δ e, iteratedTower 3 b * (C (k * δ) (b * e) + C (k * δ) 1 + 1) ^ b ≤ C' δ e) → NumberFieldFinrankCondition_5 D.L D.y₀ θ' M ζ' C' infinitePlaceInProof
-def PtsFrameCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ pts L, ∀ J' ∈ hermitianDomain L J, ∀ M R r (θ : Fin r → FrameMatrix L J → ℂ) ζ, ModelInProof L J θ M R ζ →
-  ∃ θ' : Fin r → FrameMatrix L J' → ℂ, ModelInProof L J' θ' M R ζ ∧ ∀ c k, NumberFieldFinrankCondition_5 L J' θ' M ζ c k → NumberFieldFinrankCondition_5 L J θ M ζ c k
+  NumberFieldFinrankCondition_115 D M θ ζ C infinitePlaceInProof → (∀ δ e, iteratedTower 3 b * (C (k * δ) (b * e) + C (k * δ) 1 + 1) ^ b ≤ C' δ e) → OptimalBoundsOverFGFields D.L D.y₀ θ' M ζ' C' infinitePlaceInProof
+def PtsFrameCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ periodPoints L, ∀ J' ∈ hermitianDomain L J, ∀ M R r (θ : Fin r → FrameMatrix L J → ℂ) ζ, ModelInProof L J θ M R ζ →
+  ∃ θ' : Fin r → FrameMatrix L J' → ℂ, ModelInProof L J' θ' M R ζ ∧ ∀ c k, OptimalBoundsOverFGFields L J' θ' M ζ c k → OptimalBoundsOverFGFields L J θ M ζ c k
 def HImageDisjointAckConditionCondition : Prop := F.IntermediateFieldAdjoinCondition_6 → K.ContainsSpecialLinearNcardCondition → K.SubringAddSubmonoidCondition → BaseConditionIsAlgebraicCondition → PtsFrameCondition → IdealValuationSubringCondition → PlaceGenusCondition → CharZeroIsAlgClosedCondition_3 → ∀ F, ContainsSpecialLinearAckMinpolyData F → RelativeFormImpl
 
 end PureShimuraBounds.NeIffEvalMvPolynomialTheory

@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 import P.EffectiveVojtaInequality.SizeArithmetic.PowLePowRightTotalDegreeNeg
 import P.EffectiveVojtaInequality.SizeArithmetic.EraseFinsupp
 
@@ -271,23 +271,23 @@ theorem dualHmonic : ArithmeticCondition_10 := by
   have am := hT.algOfSizeNatAbs ⟨K, Fin n, z, hind⟩
   let F : IntermediateField ℚ K := gen z
   let wittVector_4 : Fin n → F := fun i => ⟨z i, IntermediateField.subset_adjoin ℚ _ ⟨i, rfl⟩⟩
-  let submoduleZMod_2 : MvPolynomial (Fin n) ℤ →+* F := (aeval wittVector_4).toRingHom
+  let argumentInProof_439 : MvPolynomial (Fin n) ℤ →+* F := (aeval wittVector_4).toRingHom
   let f : MvPolynomial (Fin n) ℤ →+* K := (aeval z).toRingHom
-  have hcomp : (algebraMap F K).comp submoduleZMod_2 = f := by
+  have hcomp : (algebraMap F K).comp argumentInProof_439 = f := by
     apply MvPolynomial.ringHom_ext
     · intro r
-      simp [submoduleZMod_2, f]
+      simp [argumentInProof_439, f]
     · intro i
-      simp [submoduleZMod_2, wittVector_4, f]
+      simp [argumentInProof_439, wittVector_4, f]
   have hf : Function.Injective f := (injective_iff_map_eq_zero f).2 fun q hq => by
     by_contra hq0Impl
     exact ArithmeticCondition_10.aevalNeZero_4 hind hq0Impl hq
-  have hFMemIntermediateField : Function.Injective submoduleZMod_2 := by
+  have hFMemIntermediateField : Function.Injective argumentInProof_439 := by
     intro q q' h
     apply hf
     rw [← hcomp, RingHom.comp_apply, RingHom.comp_apply, h]
   have hrel : ∀ l, ∃ P : Polynomial (MvPolynomial (Fin n) ℤ), P ≠ 0 ∧ P.natDegree ≤ g ∧
-      P.eval₂ ((algebraMap F K).comp submoduleZMod_2) (w l) = 0 := by
+      P.eval₂ ((algebraMap F K).comp argumentInProof_439) (w l) = 0 := by
     intro l
     obtain ⟨H, hH0, boundedDegree_138, hAnalyticOnNhdEqIsOpenBall⟩ := hw l
     refine ⟨optionEquivLeft ℤ (Fin n) H, (map_ne_zero_iff _ (optionEquivLeft ℤ (Fin n)).injective).2 hH0, ?_, ?_⟩
@@ -297,7 +297,7 @@ theorem dualHmonic : ArithmeticCondition_10 := by
       exact hAnalyticOnNhdEqIsOpenBall
   choose P hP0 hNatDegreeLeN hPe using hrel
   have hint : ∀ l, IsIntegral F (w l) := fun l =>
-    (show IsAlgebraic F (w l) from ⟨(P l).map submoduleZMod_2, (Polynomial.map_ne_zero_iff hFMemIntermediateField).2 (hP0 l), by
+    (show IsAlgebraic F (w l) from ⟨(P l).map argumentInProof_439, (Polynomial.map_ne_zero_iff hFMemIntermediateField).2 (hP0 l), by
       rw [Polynomial.aeval_def, Polynomial.eval₂_map]
       exact hPe l⟩).isIntegral
   have hIntermediateFieldEqTop_7 : IntermediateField.adjoin F (Set.range w) = ⊤ := by
@@ -312,8 +312,8 @@ theorem dualHmonic : ArithmeticCondition_10 := by
     ((IntermediateField.equivOfEq hIntermediateFieldEqTop_7).trans IntermediateField.topEquiv).toLinearEquiv.finiteDimensional
   have hE : Fintype.card (K →ₐ[F] AlgebraicClosure K) ≤ g ^ s := by
     refine ArithmeticCondition_10.cardBound_118 F (AlgebraicClosure K) hgen g
-      (fun l => (P l).map ((algebraMap F (AlgebraicClosure K)).comp submoduleZMod_2))
-      (fun l => (Polynomial.map_ne_zero_iff (f := (algebraMap F (AlgebraicClosure K)).comp submoduleZMod_2)
+      (fun l => (P l).map ((algebraMap F (AlgebraicClosure K)).comp argumentInProof_439))
+      (fun l => (Polynomial.map_ne_zero_iff (f := (algebraMap F (AlgebraicClosure K)).comp argumentInProof_439)
         (by rw [RingHom.coe_comp]; exact (RingHom.injective _).comp hFMemIntermediateField)).2 (hP0 l))
       (fun l => Polynomial.natDegree_map_le.trans (hNatDegreeLeN l)) fun φ l => ?_
     have h1 := congrArg (φ : K →+* AlgebraicClosure K) (hPe l)
@@ -442,7 +442,7 @@ theorem dualHmonic : ArithmeticCondition_10 := by
     have hSubmoduleLeM : F ≤ L := IntermediateField.adjoin_le_iff.mpr (by rintro _ ⟨i, rfl⟩; exact hIntermediateFieldMembership i)
     have hOutDistinct : f Q.leadingCoeff ∈ F := by
       rw [← hcomp, RingHom.comp_apply]
-      exact (submoduleZMod_2 Q.leadingCoeff).2
+      exact (argumentInProof_439 Q.leadingCoeff).2
     have hIsUnitEqBy_9 : y₀ ∈ L := by
       have h1 : y₀ = (f Q.leadingCoeff * y₀) / f Q.leadingCoeff := by field_simp
       rw [h1]

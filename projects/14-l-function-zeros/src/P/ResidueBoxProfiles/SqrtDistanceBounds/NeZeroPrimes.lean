@@ -26,8 +26,8 @@ theorem finMean_2 {σ : Type} [Fintype σ] [DecidableEq σ] {w : PairMemDomUpper
     [∀ α, NeZero (q α)] {B B' e e' : ℝ} (hB : B ≤ B') (he : e ≤ e') (h : w.SrcCompatAevalIffTgtData ω S n a β q B e) :
     w.SrcCompatAevalIffTgtData ω S n b β q B' e' := by
   intro X hX
-  obtain ⟨y, f, hy, rEqZero, hfe, hf⟩ := h X hX
-  refine ⟨y, f, ⟨hy.fin, hy.mean, hy.range, hy.ht.trans hB⟩, rEqZero, hfe.trans he, fun P hP E hE => ?_⟩
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hf⟩ := h X hX
+  refine ⟨y, f, ⟨hy.fin, hy.mean, hy.range, hy.ht.trans hB⟩, argumentInProof_438, hfe.trans he, fun P hP E hE => ?_⟩
   rw [← hab P hP]
   exact hf P hP E hE
 

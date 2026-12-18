@@ -218,7 +218,7 @@ theorem toSubmoduleIdentity_9 {𝔥 : SiegelModularVarieties.Lie g} {τ : Siegel
     have wp : ∀ y ∈ zzImpl 𝔥 τ, (((n : ℚ) • x - m) * y).trace = 0 := fun y hy => by
       rw [Matrix.sub_mul, Matrix.trace_sub, Matrix.smul_mul, Matrix.trace_smul, hp' y hy,
         d1 m hm y hy, smul_zero, sub_zero]
-    have finsuppStrictBound : (n : ℚ) • x - m = 0 := by
+    have argumentInProof_399 : (n : ℚ) • x - m = 0 := by
       refine wEqZero hHDvdAlgebraMap (toREqZero hw).1 fun a ha => ?_
       obtain ⟨n', hn', m', hm', hw'⟩ := valueEqZero_660 hA ha
       have h1 := wp _ hw'
@@ -227,7 +227,7 @@ theorem toSubmoduleIdentity_9 {𝔥 : SiegelModularVarieties.Lie g} {τ : Siegel
       rw [Matrix.mul_sub, Matrix.trace_sub, h2, sub_zero, Matrix.mul_smul, Matrix.trace_smul,
         smul_eq_zero] at h1
       exact h1.resolve_left (by exact_mod_cast hn'.ne')
-    have h3 : (n : ℚ) • x ∈ SiegelModularVarieties.subDep τ := by rw [sub_eq_zero.1 finsuppStrictBound]; exact hm
+    have h3 : (n : ℚ) • x ∈ SiegelModularVarieties.subDep τ := by rw [sub_eq_zero.1 argumentInProof_399]; exact hm
     have := (SiegelModularVarieties.subDep τ).smul_mem ((n : ℚ)⁻¹) h3
     rwa [smul_smul, inv_mul_cancel₀ (by exact_mod_cast hn.ne'), one_smul] at this
 

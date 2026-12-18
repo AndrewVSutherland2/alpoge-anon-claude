@@ -15,19 +15,19 @@ namespace NumberFieldFinrankCondition_48
 section Bounds
 variable {G G' : ℕ → ℕ}
 
-theorem bStrictBound (hG : ValuationCondition G) (b : ℕ) : b < G b := by
+theorem bStrictBound (hG : IsGrowthFunction G) (b : ℕ) : b < G b := by
   have h1 : b + 2 ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
   have := hG.2 b
   omega
 
-theorem powBoundInProof_6 (hG : ValuationCondition G) (b : ℕ) {i j : ℕ} (hij : i ≤ j) : G^[i] b ≤ G^[j] b := by
+theorem powBoundInProof_6 (hG : IsGrowthFunction G) (b : ℕ) {i j : ℕ} (hij : i ≤ j) : G^[i] b ≤ G^[j] b := by
   induction hij with
   | refl => exact le_rfl
   | step _ ih =>
     rw [Function.iterate_succ_apply']
     exact ih.trans (bStrictBound hG _).le
 
-theorem addLeMax (hG : ValuationCondition G) (b n : ℕ) : b + n ≤ G^[n] b := by
+theorem addLeMax (hG : IsGrowthFunction G) (b n : ℕ) : b + n ≤ G^[n] b := by
   induction n with
   | zero => simp
   | succ n ih =>
@@ -35,18 +35,18 @@ theorem addLeMax (hG : ValuationCondition G) (b n : ℕ) : b + n ≤ G^[n] b := 
     have := bStrictBound hG (G^[n] b)
     omega
 
-theorem powLeExp (hG : ValuationCondition G) (b : ℕ) : 2 ^ b ≤ G b :=
+theorem powLeExp (hG : IsGrowthFunction G) (b : ℕ) : 2 ^ b ≤ G b :=
   calc 2 ^ b ≤ (b + 2) ^ b := Nat.pow_le_pow_left (by omega) _
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-theorem factorialLeExp (hG : ValuationCondition G) (b : ℕ) : b.factorial ≤ G b :=
+theorem factorialLeExp (hG : IsGrowthFunction G) (b : ℕ) : b.factorial ≤ G b :=
   calc b.factorial ≤ b ^ b := Nat.factorial_le_pow b
     _ ≤ (b + 2) ^ b := Nat.pow_le_pow_left (by omega) _
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-theorem powBoundInProof_38 (hJImpl : ClosedConditionDimCondition 1 G G') (g : ℕ) {n : ℕ} (hn : n ≤ 99) : G^[n] g ≤ G' g := by
+theorem powBoundInProof_38 (hJImpl : JumpLift 1 G G') (g : ℕ) {n : ℕ} (hn : n ≤ 99) : G^[n] g ≤ G' g := by
   have h2 : G^[n] g ≤ G^[G^[99] g] g :=
     powBoundInProof_6 hJImpl.1 g (by have := addLeMax hJImpl.1 g 99; omega)
   have h3 : jump G g ≤ G' g := by simpa using hJImpl.2 g
@@ -54,7 +54,7 @@ theorem powBoundInProof_38 (hJImpl : ClosedConditionDimCondition 1 G G') (g : �
 
 def mvPolynomialInProof_80 (G : ℕ → ℕ) (g : ℕ) : ℕ := (2 ^ G^[5] g).factorial
 
-theorem mvPolynomialBound_62 (hJImpl : ClosedConditionDimCondition 1 G G') (g : ℕ) : mvPolynomialInProof_80 G g ≤ G' g := by
+theorem mvPolynomialBound_62 (hJImpl : JumpLift 1 G G') (g : ℕ) : mvPolynomialInProof_80 G g ≤ G' g := by
   have hG := hJImpl.1
   calc mvPolynomialInProof_80 G g ≤ G (2 ^ G^[5] g) := factorialLeExp hG _
     _ ≤ G (G (G^[5] g)) := hG.1 (powLeExp hG _)
@@ -243,11 +243,11 @@ theorem aevalIdentity_384 {ι K : Type} [Field K] [CharZero K] {L : Intermediate
 
 variable {G : ℕ → ℕ}
 
-theorem algOfSize_79 (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) (hG : ValuationCondition G) {E : FieldCharZeroCharZeroQuotData} {g : ℕ} {ξ : OverSpecOpensData r N → E.K}
+theorem algOfSize_79 (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) (hG : IsGrowthFunction G) {E : FieldCharZeroCharZeroQuotData} {g : ℕ} {ξ : OverSpecOpensData r N → E.K}
     (hF : ∀ v, AlgOfSize g E.y (ξ v)) (a b : OverSpecOpensData r N) : AlgOfSize (G (G g)) E.y (ξ a * (ξ b)⁻¹) :=
   (hA E (G g) _ _ ((hF a).mono (bStrictBound hG g).le) (SizeCalculus.AlgOfSizeNatAbsCondition.fderivIdentity hA (hF b))).2.1
 
-theorem algOfSizeAeval_4 (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) (hG : ValuationCondition G) {E : FieldCharZeroCharZeroQuotData} {g : ℕ} {ξ : OverSpecOpensData r N → E.K}
+theorem algOfSizeAeval_4 (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) (hG : IsGrowthFunction G) {E : FieldCharZeroCharZeroQuotData} {g : ℕ} {ξ : OverSpecOpensData r N → E.K}
     (hF : ∀ v, AlgOfSize g E.y (ξ v)) (S : Set (Fin N × Fin (r + 1))) (o : Fin (r + 1))
     (ch : Fin N × Fin (r + 1) → Fin (r + 1)) (i : Fin N × Fin (r + 1)) (b : applyNonneg r N) :
     AlgOfSize (G (G (G g))) E.y (aeval (elimInProof_149 ξ) (fieldEqRange S o ch i b)) := by
@@ -263,7 +263,7 @@ theorem algOfSizeAeval_4 (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) (hG : Va
         h1.mono ((bStrictBound hG _).le.trans (bStrictBound hG _).le)
       simpa [fieldEqRange, hk] using h2
 
-theorem monicEqZero (hframesInProof : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) {E : FieldCharZeroCharZeroQuotData} {g : ℕ}
+theorem monicEqZero (hframesInProof : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) {E : FieldCharZeroCharZeroQuotData} {g : ℕ}
     {ξ : OverSpecOpensData r N → E.K} (hF : E.FamImpl g ξ) (S : Set (Fin N × Fin (r + 1))) (o : Fin (r + 1))
     (ch : Fin N × Fin (r + 1) → Fin (r + 1)) (i : Fin N × Fin (r + 1))
     (hu0 : aeval (elimInProof_149 ξ) (fieldEqRange S o ch i none) ≠ 0)
@@ -321,7 +321,7 @@ theorem monicEqZero (hframesInProof : SizeCalculus.ModelCondition G) (hG : Valua
     refine Finset.sum_congr rfl fun k hk => ?_
     have injRingHom : k ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
     have e : u ^ m = u ^ (m - k) * u ^ k := by rw [← pow_add, Nat.sub_add_cancel injRingHom]
-    have hValueEqZero_27 : u ≠ 0 := hu0
+    have argumentInProof_426 : u ≠ 0 := hu0
     rw [e, inv_pow]
     field_simp
   have hlast : aeval z (W.coeff m) = 1 := by

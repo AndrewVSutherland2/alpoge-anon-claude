@@ -62,11 +62,11 @@ theorem AddSubgroupNegPeriodicPeriodPairData.powEqOne_28 (h : AddSubgroupNegPeri
 theorem AddSubgroupNegPeriodicPeriodPairData.oneIdentity_166 (h : AddSubgroupNegPeriodicPeriodPairData N g₂ g₃ X Y) (v : Valuation K ℝ≥0)
     (h2 : v 2 = 1) (hg₂ : v g₂ ≤ 1) (hg₃ : v g₃ ≤ 1)
     (hΔ : v (g₂ ^ 3 - 27 * g₃ ^ 2) = 1) {m : ℕ} (hm : v (m : K) = 1) {a : A}
-    (ha : a ∉ N) (charZeroSubEqZero : m • a ∈ N) (h2aImpl : a + a ∉ N) : v (Y a) = 1 := by
-  have hx : v (X a) ≤ 1 := h.valuationLeOne_14 v h2 hg₂ hg₃ hm ha charZeroSubEqZero
+    (ha : a ∉ N) (argumentInProof_395 : m • a ∈ N) (h2aImpl : a + a ∉ N) : v (Y a) = 1 := by
+  have hx : v (X a) ≤ 1 := h.valuationLeOne_14 v h2 hg₂ hg₃ hm ha argumentInProof_395
   have hx2 : v (X (a + a)) ≤ 1 :=
-    h.valuationLeOne_14 v h2 hg₂ hg₃ hm h2aImpl (by rw [nsmul_add]; exact N.add_mem charZeroSubEqZero charZeroSubEqZero)
-  have memComplSingletonIff : (2 : K) ≠ 0 := fun h0 => by simp [h0] at h2
+    h.valuationLeOne_14 v h2 hg₂ hg₃ hm h2aImpl (by rw [nsmul_add]; exact N.add_mem argumentInProof_395 argumentInProof_395)
+  have argumentInProof_436 : (2 : K) ≠ 0 := fun h0 => by simp [h0] at h2
   have h4 : (4 : K) ≠ 0 := fun h0 => by
     have : v 4 = 1 := by rw [show (4 : K) = 2 * 2 by norm_num, map_mul, h2, one_mul]
     simp [h0] at this
@@ -109,12 +109,12 @@ theorem AddSubgroupNegPeriodicPeriodPairData.oneIdentity_166 (h : AddSubgroupNeg
 
 private theorem AddSubgroupNegPeriodicPeriodPairData.subBound_60 (h : AddSubgroupNegPeriodicPeriodPairData N g₂ g₃ X Y) (v : Valuation K ℝ≥0)
     (h2 : v 2 = 1) (hg₂ : v g₂ ≤ 1) (hg₃ : v g₃ ≤ 1) {m : ℕ} (hm : v (m : K) = 1) {a b : A}
-    (ha : a ∉ N) (hb : b ∉ N) (charZeroSubEqZero : m • a ∈ N) (hmb : m • b ∈ N) (hab' : a + b ∉ N)
+    (ha : a ∉ N) (hb : b ∉ N) (argumentInProof_395 : m • a ∈ N) (hmb : m • b ∈ N) (hab' : a + b ∉ N)
     (hNeInProof : X a ≠ X b) : v (Y a - Y b) ≤ v (X a - X b) := by
-  have hxa : v (X a) ≤ 1 := h.valuationLeOne_14 v h2 hg₂ hg₃ hm ha charZeroSubEqZero
+  have hxa : v (X a) ≤ 1 := h.valuationLeOne_14 v h2 hg₂ hg₃ hm ha argumentInProof_395
   have hxb : v (X b) ≤ 1 := h.valuationLeOne_14 v h2 hg₂ hg₃ hm hb hmb
   have hxab : v (X (a + b)) ≤ 1 :=
-    h.valuationLeOne_14 v h2 hg₂ hg₃ hm hab' (by rw [nsmul_add]; exact N.add_mem charZeroSubEqZero hmb)
+    h.valuationLeOne_14 v h2 hg₂ hg₃ hm hab' (by rw [nsmul_add]; exact N.add_mem argumentInProof_395 hmb)
   have h4 : (4 : K) ≠ 0 := fun h0 => by
     have : v 4 = 1 := by rw [show (4 : K) = 2 * 2 by norm_num, map_mul, h2, one_mul]
     simp [h0] at this
@@ -134,16 +134,16 @@ private theorem AddSubgroupNegPeriodicPeriodPairData.subBound_60 (h : AddSubgrou
 theorem AddSubgroupNegPeriodicPeriodPairData.valuationEqOne_32 (h : AddSubgroupNegPeriodicPeriodPairData N g₂ g₃ X Y) (v : Valuation K ℝ≥0)
     (h2 : v 2 = 1) (hg₂ : v g₂ ≤ 1) (hg₃ : v g₃ ≤ 1)
     (hΔ : v (g₂ ^ 3 - 27 * g₃ ^ 2) = 1) {m : ℕ} (hm : v (m : K) = 1) {a b : A}
-    (ha : a ∉ N) (hb : b ∉ N) (charZeroSubEqZero : m • a ∈ N) (hmb : m • b ∈ N) (hab : a - b ∉ N)
+    (ha : a ∉ N) (hb : b ∉ N) (argumentInProof_395 : m • a ∈ N) (hmb : m • b ∈ N) (hab : a - b ∉ N)
     (hab' : a + b ∉ N) : v (X a - X b) = 1 := by
-  have hxa : v (X a) ≤ 1 := h.valuationLeOne_14 v h2 hg₂ hg₃ hm ha charZeroSubEqZero
+  have hxa : v (X a) ≤ 1 := h.valuationLeOne_14 v h2 hg₂ hg₃ hm ha argumentInProof_395
   have hxb : v (X b) ≤ 1 := h.valuationLeOne_14 v h2 hg₂ hg₃ hm hb hmb
   have hNeInProof : X a ≠ X b := fun he => (h.fibre a b ha hb he).elim hab hab'
   refine le_antisymm (v.map_sub_le hxa hxb) (not_lt.1 fun hlt => ?_)
   have hnb : -b ∉ N := fun hn => hb (by simpa using N.neg_mem hn)
   obtain ⟨hValuePos_32, hSqrtBound_2⟩ := h.neg b hb
-  have hAbsNegIdentity := h.subBound_60 v h2 hg₂ hg₃ hm ha hb charZeroSubEqZero hmb hab' hNeInProof
-  have hMatrixNonneg_4 := h.subBound_60 v h2 hg₂ hg₃ hm ha hnb charZeroSubEqZero
+  have hAbsNegIdentity := h.subBound_60 v h2 hg₂ hg₃ hm ha hb argumentInProof_395 hmb hab' hNeInProof
+  have hMatrixNonneg_4 := h.subBound_60 v h2 hg₂ hg₃ hm ha hnb argumentInProof_395
     (by rw [smul_neg]; exact N.neg_mem hmb) (by rwa [← sub_eq_add_neg]) (by rwa [hValuePos_32])
   rw [hValuePos_32, hSqrtBound_2, sub_neg_eq_add] at hMatrixNonneg_4
   have hsum : v (Y a - Y b + (Y a + Y b)) < 1 :=
@@ -157,7 +157,7 @@ theorem AddSubgroupNegPeriodicPeriodPairData.valuationEqOne_32 (h : AddSubgroupN
   rw [hRedIdentity_5, map_mul, h2, one_mul] at hdiff
   have h2aImpl : a + a ∈ N := by
     by_contra h2aImpl
-    exact (h.oneIdentity_166 v h2 hg₂ hg₃ hΔ hm ha charZeroSubEqZero h2aImpl).not_lt hsum
+    exact (h.oneIdentity_166 v h2 hg₂ hg₃ hΔ hm ha argumentInProof_395 h2aImpl).not_lt hsum
   have h2b : b + b ∈ N := by
     by_contra h2b
     exact (h.oneIdentity_166 v h2 hg₂ hg₃ hΔ hm hb hmb h2b).not_lt hdiff

@@ -27,7 +27,7 @@ def NumberFieldIntermediateField (G : ℕ → ℕ) : Prop := ∀ (F : Type) [Fie
 
 def LiftCondition_37 : Prop := ∀ G G' : ℕ → ℕ, Lift G G' → NumberFieldIntermediateField G'
 
-def CorollariesIntegralCondition : Prop := ∀ G G' : ℕ → ℕ, ClosedConditionDimCondition 5 G G' →
+def CorollariesIntegralCondition : Prop := ∀ G G' : ℕ → ℕ, JumpLift 5 G G' →
   (CorollariesCondition_4 G → NumberFieldGenusCondition_4 G') ∧ (CorollariesCondition_5 G → NumberFieldGenusCondition_2 G' ∧ NumberFieldGenusCondition G')
 
 end Corollaries.Curves

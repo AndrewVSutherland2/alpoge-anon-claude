@@ -41,15 +41,15 @@ theorem posLogEqLog (hFV : NumberFieldFinitePlaceCondition_10) [NumberField F] (
   rcases le_or_gt (-e) 0 with h | h
   · left
     have hle : w x ≤ 1 := by rw [he]; exact zpow_le_one_of_nonpos₀ (by linarith) h
-    have differentiableOnEqExp : Real.log (w x) ≤ 0 := Real.log_nonpos (apply_nonneg w x) hle
-    exact max_eq_left differentiableOnEqExp
+    have argumentInProof_397 : Real.log (w x) ≤ 0 := Real.log_nonpos (apply_nonneg w x) hle
+    exact max_eq_left argumentInProof_397
   · right
     have h1 : (1 : ℤ) ≤ -e := by omega
     have h1Impl : (1 : ℝ) ≤ ((-e : ℤ) : ℝ) := by exact_mod_cast h1
-    have differentiableOnEqExp : Real.log (w x) = ((-e : ℤ) : ℝ) * Real.log (Ideal.absNorm w.maximalIdeal.asIdeal : ℝ) := by
+    have argumentInProof_397 : Real.log (w x) = ((-e : ℤ) : ℝ) * Real.log (Ideal.absNorm w.maximalIdeal.asIdeal : ℝ) := by
       rw [he, Real.log_zpow]
-    have hnn : 0 ≤ Real.log (w x) := by rw [differentiableOnEqExp]; exact mul_nonneg (by linarith) hLogBound_38
-    rw [show Real.posLog (w x) = Real.log (w x) from max_eq_right hnn, differentiableOnEqExp]
+    have hnn : 0 ≤ Real.log (w x) := by rw [argumentInProof_397]; exact mul_nonneg (by linarith) hLogBound_38
+    rw [show Real.posLog (w x) = Real.log (w x) from max_eq_right hnn, argumentInProof_397]
     nlinarith
 
 theorem rootInfinitePlace_2 : SideCondition_2 := by

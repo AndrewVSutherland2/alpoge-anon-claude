@@ -19,7 +19,7 @@ theorem maxLeOrGt {y t : ℝ} (hy0 : 0 ≤ y) (hytImpl : y ≤ rexp t) (ht : 0 �
     have h21 : y ^ 2 ≤ y := by nlinarith
     constructor <;> nlinarith
   · rw [logIdentity_29 hy1.le]
-    have hAlgebraMapNeZero : 0 ≤ Real.log y := Real.log_nonneg hy1.le
+    have argumentInProof_405 : 0 ≤ Real.log y := Real.log_nonneg hy1.le
     have hlt : Real.log y ≤ t := by
       rw [← Real.log_exp t]
       exact Real.log_le_log (by linarith) hytImpl

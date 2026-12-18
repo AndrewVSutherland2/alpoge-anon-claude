@@ -34,7 +34,7 @@ private theorem matrixBound_177 {T matrixInProof_20 lo : ℝ} (hT : 100 ≤ T) (
   have hσ : (1 : ℝ) ≤ √(2 * T) := by nlinarith
   have hHImpl : ArithmeticProofFramework.ResidueGeometry.H Y ≤ √(2 * T) ^ 2 := by rw [hs2Impl]; exact hH
   have hMain : 0 < √(2 * T) * lo := by positivity
-  have differentiableOnEqExp : Real.log (√(2 * T) * lo) ≤ √(2 * T) * lo - 1 := Real.log_le_sub_one_of_pos hMain
+  have argumentInProof_397 : Real.log (√(2 * T) * lo) ≤ √(2 * T) * lo - 1 := Real.log_le_sub_one_of_pos hMain
   have hceil : matrixInProof_20 ^ 2 * T ^ 2 ≤ (matrixInProof_105 matrixInProof_20 T : ℝ) := Nat.le_ceil _
   have hR₀ : lo * 20 * √(2 * T) * (1 + Real.log (√(2 * T) * lo)) + 3 ≤ (matrixInProof_105 matrixInProof_20 T : ℝ) := by
     have h1 : lo * 20 * √(2 * T) * (1 + Real.log (√(2 * T) * lo)) ≤ lo * 20 * √(2 * T) * (√(2 * T) * lo) := by
@@ -68,7 +68,7 @@ private theorem matrixBound_177 {T matrixInProof_20 lo : ℝ} (hT : 100 ≤ T) (
     linarith
 
 private theorem logIdentity_27 {m : ℕ} (TrdegOverCondition : BinaryForms.Data w.A.M m) (cs : Fin m → ℤ) (hg : ∀ v, TrdegOverCondition.g v = zMod_9 (cs v))
-    (hfin : ∀ v, w.A.IsFiniteStepGenerated (TrdegOverCondition.z v)) {T : ℝ} (differentiableOnEqExp : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) :
+    (hfin : ∀ v, w.A.IsFiniteStepGenerated (TrdegOverCondition.z v)) {T : ℝ} (argumentInProof_397 : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) :
     ∃ E : ArithmeticGaussianGeometry.SupportMonomialDataMatrixDegData w.A m, E.toData = TrdegOverCondition ∧ (∀ v, E.existsIsUnitFactorial v = !![1, -cs v; 0, 1]) ∧ 1 ≤ E.H ∧
       Real.log E.H ≤ T ^ 2 := by
   classical
@@ -101,7 +101,7 @@ private theorem logIdentity_27 {m : ℕ} (TrdegOverCondition : BinaryForms.Data 
         rw [Nat.cast_natAbs, Int.cast_abs]
         ring
       rw [h1]
-      exact differentiableOnEqExp v
+      exact argumentInProof_397 v
 
 private theorem logBound_320 {m k : ℕ} (E : ArithmeticGaussianGeometry.SupportMonomialDataMatrixDegData w.A m) (hm : m ≤ k + 1) {R B T : ℝ} {ω : TotalDegreeRegularCondition}
     (hT : 100 ≤ T) (hR1 : 1 ≤ R) (hValueEqZero_16 : ∀ v, (E.R v : ℝ) ≤ R) (hDv : ∀ v, w.d.D (E.z v) ≤ B + 2000 * R * (2 * T + 1))
@@ -208,7 +208,7 @@ theorem matrixLeMatrixCard (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P
     (hlo : 1 ≤ lo) (hlh : lo ≤ hi) (hhi : hi ≤ matrixInProof_20) (hV : ∀ α, Loc (V α))
     (submoduleZMod_7 : ∀ P ∈ ω.S, ∃ E : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → ZMod ((P : ℕ) ^ n), SubmoduleCondition_2 τ E V)
     (hτ : 0 ≤ τ) (hLe_10 : τ ≤ matrixInProof_981) (hCardBound_5 : 8 * Fintype.card (Option (σ₀ ⊕ σ₁)) * matrixInProof_981 ≤ 1 / 2)
-    (hc : Function.Injective c) (differentiableOnEqExp : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
+    (hc : Function.Injective c) (argumentInProof_397 : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T ^ 2)
     (hInjectiveGt : ω.EvalGtNcardCondition ε fun P => Function.Injective fun v => (c v : ZMod P))
     (hg : ∀ v, D.g v = zMod_9 (c v)) (hR : ∀ v, (D.R v : ℝ) ≤ R) (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v))
     (hD : ∀ v, w.d.D (D.z v) ≤ B)
@@ -292,7 +292,7 @@ theorem matrixLeMatrixCard (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P
   have hFinitePlace_2 : ∀ v, w.A.IsFiniteStepGenerated (Dv.z v) := fun v =>
     Fin.lastCases (by simpa [hzlImpl] using hHcs_7) (fun v => by simpa [hzvImpl] using hfin v) v
   have hLogEqLogNatCastNonneg : ∀ v, Real.log (1 + |(starLeSum v : ℝ)|) ≤ T ^ 2 := fun v =>
-    Fin.lastCases (by simpa [hcs'] using logInProof_174) (fun v => by simpa [hcs'] using differentiableOnEqExp v) v
+    Fin.lastCases (by simpa [hcs'] using logInProof_174) (fun v => by simpa [hcs'] using argumentInProof_397 v) v
   have hB0 : 0 ≤ B := (ArakelovDegree.valueNonneg_4 w.d (hfin ⟨0, by omega⟩)).trans (hD _)
   have hMulLeT_2 : matrixInProof_20 ^ 2 ≤ matrixInProof_20 ^ 2 * T ^ 2 :=
     le_mul_of_one_le_right (by positivity) (by nlinarith)
@@ -319,7 +319,7 @@ theorem matrixLeMatrixCard (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P
       have : 0 ≤ 2000 * R * (2 * T + 1) := by positivity
       linarith [hD v]
   obtain ⟨subringInProof_10, hVolumeBound, hSubringLogIdentity_3, hSubringLogIdentity, hSubringLogIdentity_2⟩ := logIdentity_27 w Dv starLeSum hPowIdentity_65 hFinitePlace_2 hLogEqLogNatCastNonneg
-  obtain ⟨subalgebraInProof_4, hE0, hSubalgebraLogIdentity, -, -⟩ := logIdentity_27 w D c hg hfin differentiableOnEqExp
+  obtain ⟨subalgebraInProof_4, hE0, hSubalgebraLogIdentity, -, -⟩ := logIdentity_27 w D c hg hfin argumentInProof_397
   have hexc := logBound_320 w subringInProof_10 le_rfl hT hR1 (fun v => by rw [← hVolumeBound] at hPowIdentity_62; exact hPowIdentity_62 v)
     (fun v => by rw [← hVolumeBound] at hWittVectorEqUnitSpec; exact hWittVectorEqUnitSpec v) hB0 hSubringLogIdentity hSubringLogIdentity_2 (hBoundedDegreeIdentity ▸ hΛ)
   have hct := primesOnePoint w.bGt ω subringInProof_10

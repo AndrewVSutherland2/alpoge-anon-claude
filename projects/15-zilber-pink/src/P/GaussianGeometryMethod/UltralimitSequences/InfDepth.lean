@@ -20,14 +20,14 @@ def elimInProof_19 {σ : Type} {n : ℕ} (o : σ → Fin n) (t : σ → ℝ≥0)
 namespace UltrafilterFilterAtTopUniformOnData
 variable (R : UltrafilterFilterAtTopUniformOnData)
 
-def MatrixDerivationCondition (Y : submoduleProjectiveVarieties) : Prop := ∀ ε > 0, R.BelowInProof Y fun i => Real.exp (ε * R.J i)
+def MatrixDerivationCondition (Y : IntVariableSeq) : Prop := ∀ ε > 0, R.BelowInProof Y fun i => Real.exp (ε * R.J i)
 
 end UltrafilterFilterAtTopUniformOnData
 
 namespace ConeActMulActionDepthData
 variable {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthData R)
 
-def elimInProof_26 (o : Fin R.n) (t : ℝ≥0) (Z : submoduleProjectiveVarieties) : W.X :=
+def elimInProof_26 (o : Fin R.n) (t : ℝ≥0) (Z : IntVariableSeq) : W.X :=
   W.K (fun _ : Unit => Z) fun p => elimInProof_7 o t p.2
 
 def UltrafilterTendstoAtTopRepData : Prop := ∀ (u u' : ℕ → ℕ) (ξ finiteIndexInProof : ℝ≥0) (x z : W.X), (valuationSubringInProof.inf u).SubringLamCondition R → (valuationSubringInProof.inf u').SubringLamCondition R →

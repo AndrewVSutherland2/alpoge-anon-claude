@@ -236,16 +236,16 @@ theorem logBound_239 : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → ∀ n : ℕ, 
   have hLogEqLogLeSubOneOfPos : (1 : ℝ) ≤ (54 : ℝ) ^ (20 : ℝ) := Real.one_le_rpow (by norm_num) (by norm_num)
   have hx1 : 1 ≤ x := hLogEqLogLeSubOneOfPos.trans hx
   have hx0 : 0 < x := by linarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log x := Real.log_nonneg hx1
+  have argumentInProof_405 : 0 ≤ Real.log x := Real.log_nonneg hx1
   have hl : Real.log x ≤ x ^ (1 / 3 : ℝ) / (1 / 3) := Real.log_le_rpow_div hx0.le (by norm_num)
   have hc : (x ^ (1 / 3 : ℝ)) ^ 3 = x := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hx0.le]
     norm_num
   have realInProof_36 : Real.log x ^ 3 ≤ 27 * x := by
-    calc Real.log x ^ 3 ≤ (x ^ (1 / 3 : ℝ) / (1 / 3)) ^ 3 := pow_le_pow_left₀ hAlgebraMapNeZero hl 3
+    calc Real.log x ^ 3 ≤ (x ^ (1 / 3 : ℝ) / (1 / 3)) ^ 3 := pow_le_pow_left₀ argumentInProof_405 hl 3
       _ = 27 * (x ^ (1 / 3 : ℝ)) ^ 3 := by ring
       _ = 27 * x := by rw [hc]
-  have memComplSingletonIff : (54 : ℝ) ≤ x ^ (0.05 : ℝ) := by
+  have argumentInProof_436 : (54 : ℝ) ≤ x ^ (0.05 : ℝ) := by
     have h5 : ((54 : ℝ) ^ (20 : ℝ)) ^ (0.05 : ℝ) = 54 := by
       rw [← Real.rpow_mul (by norm_num)]
       norm_num
@@ -253,9 +253,9 @@ theorem logBound_239 : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → ∀ n : ℕ, 
     exact Real.rpow_le_rpow (Real.rpow_nonneg (by norm_num) _) hx (by norm_num)
   have hp : 0 ≤ x ^ (0.95 : ℝ) := Real.rpow_nonneg hx0.le _
   calc 2 * (n : ℝ) * Real.log x ^ 3 ≤ 2 * x ^ (0.95 : ℝ) * (27 * x) :=
-        mul_le_mul (by linarith) realInProof_36 (pow_nonneg hAlgebraMapNeZero 3) (by linarith)
+        mul_le_mul (by linarith) realInProof_36 (pow_nonneg argumentInProof_405 3) (by linarith)
     _ = 54 * (x ^ (0.95 : ℝ) * x) := by ring
-    _ ≤ x ^ (0.05 : ℝ) * (x ^ (0.95 : ℝ) * x) := mul_le_mul_of_nonneg_right memComplSingletonIff (mul_nonneg hp hx0.le)
+    _ ≤ x ^ (0.05 : ℝ) * (x ^ (0.95 : ℝ) * x) := mul_le_mul_of_nonneg_right argumentInProof_436 (mul_nonneg hp hx0.le)
     _ = x ^ 2 := by
       rw [← mul_assoc, ← Real.rpow_add hx0, show (0.05 : ℝ) + 0.95 = 1 by norm_num, Real.rpow_one]
       ring

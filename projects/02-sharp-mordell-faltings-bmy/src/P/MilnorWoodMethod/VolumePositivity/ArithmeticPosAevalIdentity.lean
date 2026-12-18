@@ -182,8 +182,8 @@ private theorem logNonneg_89 {U : SpaceMvPolynomialIsCoveringMapOnData X n} {y :
   have htriImpl : ‖y x i - y x j‖ ≤ ‖y x i‖ + ‖y x j‖ := norm_sub_le _ _
   have hle : ‖y x i - y x j‖ ^ 2 ≤ 2 * detIdentity (y x) := by
     nlinarith [norm_nonneg (y x i - y x j), sq_nonneg (‖y x i‖ - ‖y x j‖)]
-  have differentiableOnEqExp := Real.log_le_log ha hle
-  rw [Real.log_mul two_ne_zero hN.ne'] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log ha hle
+  rw [Real.log_mul two_ne_zero hN.ne'] at argumentInProof_397
   simp only [maxLeRange]
   linarith
 

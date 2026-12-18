@@ -146,7 +146,7 @@ lemma existsEquivPerm (τ : Equiv.Perm J) (e : J → ℕ) (he : e.Injective) (h1
     he (le_antisymm (hl2Impl z _ (h.symm.trans (hl1Impl y))) (hl2Impl y _ (h.trans (hl1Impl z))))
   have hll : ∀ y k, l (τ^[k] (l y)) = l y := fun y k =>
     (hl _ _ (hS _ k)).trans (hl _ _ (hl1Impl y))
-  have hAlgebraMapNeZero : ∀ y, l (l y) = l y := fun y => hll y 0
+  have argumentInProof_405 : ∀ y, l (l y) = l y := fun y => hll y 0
   obtain ⟨N, hN⟩ : ∃ N : J → ℕ, ∀ y, N y = Function.minimalPeriod τ (l y) := ⟨_, fun _ => rfl⟩
   have h0 : ∀ y, 0 < N y := fun y => by
     rw [hN]; exact Function.minimalPeriod_pos_of_mem_periodicPts (hP _)
@@ -216,7 +216,7 @@ lemma existsEquivPerm (τ : Equiv.Perm J) (e : J → ℕ) (he : e.Injective) (h1
     have hbase : ∀ y, b (l y) 1 = 0 ∧ b (τ⁻¹ (l y)) 2 = 0 := fun y => by
       have h := (H (τ⁻¹ (l y))).2.2.1
       simp only [hai] at h
-      exact h (by rw [hb0Impl, hAlgebraMapNeZero])
+      exact h (by rw [hb0Impl, argumentInProof_405])
     have hb1 : ∀ y k, k < N y → b (τ^[k] (l y)) 1 = k := fun y k => by
       induction k with
       | zero => intro; exact (hbase y).1

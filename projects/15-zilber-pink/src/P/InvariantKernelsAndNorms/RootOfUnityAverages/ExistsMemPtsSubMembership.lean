@@ -28,10 +28,10 @@ theorem existsMemPtsSubMembership : InvariantKernel.IsFieldAdjoinCondition := fu
     (by rw [finrank_matrix]; simpa using Nat.mul_le_mul hn hn)
   let z : FlipCondition D.n ℤ →+* FlipCondition D.n ℚ := (Int.castRingHom ℚ).mapMatrix
   have existsEqNegOfNatSmul : ∀ A, IsIntegral ℤ (z A) := fun A => (Matrix.isIntegral A).map z.toIntAlgHom
-  have mulLeCast : z (isKillingDistinct D.L ℤ) = isKillingDistinct D.L ℚ := Matrix.ext fun _ _ => rfl
-  have d0 : (isKillingDistinct D.L ℤ).det ≠ 0 := fun q => detNeZero (R := ℚ) D.mem (by rw [← mulLeCast, ← RingHom.map_det, q, map_zero])
-  have k : ∀ ξ : K, (∀ t, IsIntegral ℤ t → ∃ z : ℤ, Algebra.trace ℚ K (ξ * t) = z) → ∃ A, z A = ρ ((isKillingDistinct D.L ℤ).det • ξ) := fun ξ a => by
-    have : ∀ i j, ∃ u : ℤ, (isKillingDistinct D.L ℚ * ρ ξ) i j = u := fun i j => by
+  have mulLeCast : z (killingMatrix D.L ℤ) = killingMatrix D.L ℚ := Matrix.ext fun _ _ => rfl
+  have d0 : (killingMatrix D.L ℤ).det ≠ 0 := fun q => detNeZero (R := ℚ) D.mem (by rw [← mulLeCast, ← RingHom.map_det, q, map_zero])
+  have k : ∀ ξ : K, (∀ t, IsIntegral ℤ t → ∃ z : ℤ, Algebra.trace ℚ K (ξ * t) = z) → ∃ A, z A = ρ ((killingMatrix D.L ℤ).det • ξ) := fun ξ a => by
+    have : ∀ i j, ∃ u : ℤ, (killingMatrix D.L ℚ * ρ ξ) i j = u := fun i j => by
       have c : ∀ i, ad D.L ℚ (Pi.single i 1) = z (D.L.c i) := fun i => by simp [ad, Pi.single_apply, z]
       obtain ⟨t, t1, t2⟩ := isIntegralEqTrace ρ (existsEqNegOfNatSmul (D.L.c i * D.L.c j)) fun x => by
         rw [map_mul, ← c, ← c, ← mul_assoc, mvPolynomialIff_2.1 (m x), mul_assoc, mvPolynomialIff_2.1 (m x), mul_assoc]
@@ -39,8 +39,8 @@ theorem existsMemPtsSubMembership : InvariantKernel.IsFieldAdjoinCondition := fu
       rw [map_mul, ← c, ← c, ← mul_assoc, mvPolynomialIff_2.1 (m ξ), mul_assoc, ← polynomialEqCastHom (m ξ), ← traceIdentity, mulVec_mulVec]
       simp
     choose u hu using this
-    refine ⟨(isKillingDistinct D.L ℤ).adjugate * of u, ?_⟩
-    rw [map_mul, show z (of u) = z (isKillingDistinct D.L ℤ) * ρ ξ from Matrix.ext fun i j => (hu i j).symm, ← mul_assoc, ← map_mul, adjugate_mul,
+    refine ⟨(killingMatrix D.L ℤ).adjugate * of u, ?_⟩
+    rw [map_mul, show z (of u) = z (killingMatrix D.L ℤ) * ρ ξ from Matrix.ext fun i j => (hu i j).symm, ← mul_assoc, ← map_mul, adjugate_mul,
       map_zsmul, map_one, map_zsmul, smul_mul_assoc, one_mul]
   have natDegreeBound := Int.natAbs_le_of_dvd_ne_zero (discrDvdFinrank _ fun ξ a => (k ξ a).elim fun A q =>
     (isIntegral_algHom_iff ρ.toIntAlgHom ρ.injective).1 (q ▸ existsEqNegOfNatSmul A :)) (pow_ne_zero _ d0)
@@ -59,11 +59,11 @@ theorem existsMemPtsSubMembership : InvariantKernel.IsFieldAdjoinCondition := fu
     rw [Int.cast_smul_eq_zsmul, ← map_zsmul, ← hA]
     exact Submodule.subset_span ⟨_, ⟨i, rfl⟩, rfl⟩
   rintro _ ⟨i, rfl⟩ y hy v
-  have r : (A i).map (Int.cast : ℤ → ℝ) = (ρ ((isKillingDistinct D.L ℤ).det • b i)).map (algebraMap ℚ ℝ) := by rw [← hA]; ext; simp [z]
+  have r : (A i).map (Int.cast : ℤ → ℝ) = (ρ ((killingMatrix D.L ℤ).det • b i)).map (algebraMap ℚ ℝ) := by rw [← hA]; ext; simp [z]
   have c : (A i).map (Int.cast : ℤ → ℝ) ∈ prodGt D.L ℝ := r ▸ mvPolynomialMemProdGt (m _)
   obtain ⟨P, P', d, u, q, w⟩ := mulEqDiagonal_3 (Q := D.summableGtExp y) (T := (A i).map Int.cast) (connectedComponentIn_subset _ _ hy).2 (by
     generalize (A i).map (Int.cast : ℤ → ℝ) = T at c
-    have k : Tᵀ * isKillingDistinct D.L ℝ = isKillingDistinct D.L ℝ * T := mvPolynomialIdentity_4 fun u v => by
+    have k : Tᵀ * killingMatrix D.L ℝ = killingMatrix D.L ℝ * T := mvPolynomialIdentity_4 fun u v => by
       rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, traceIdentityMulAssocEq c]
     have c' := (Commute.one_right T).add_right ((Commute.pow_right (mvPolynomialIff_2.1 c y) 2).smul_right (2 : ℝ))
     rw [Dt.summableGtExp, mul_neg, neg_mul, ← mul_assoc, k, mul_assoc, mul_assoc, c'.eq])

@@ -31,10 +31,10 @@ theorem hspanHconst : CorollariesCondition_409 := by
     exact sub_eq_zero.1 this
   have hy : y ≠ 0 := by
     rintro rfl
-    have rEqZero : f ≠ 0 := by
+    have argumentInProof_438 : f ≠ 0 := by
       rintro rfl
       simp at hdegImpl
-    exact hmodImpl.transcendental ⟨f, rEqZero, by rw [← hy2]; ring⟩
+    exact hmodImpl.transcendental ⟨f, argumentInProof_438, by rw [← hy2]; ring⟩
   obtain ⟨hr₁, hr₂⟩ := idealSpan_48 k K f t y hf hdegImpl hy2 hy
   obtain ⟨𝓑, rfl, -⟩ := hred k K hPolynomialMembership t hmodImpl.transcendental
   obtain ⟨-, hsub, -, -, hbij⟩ := hspanImpl k K 𝓑

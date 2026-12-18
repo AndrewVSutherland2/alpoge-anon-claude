@@ -63,11 +63,11 @@ theorem ackBound_2 (vb : spanSubmoduleZMod) (pt : FamIsAlgClosedCondition) : Int
     _ _ _ (hx i) (fun e c => valueEqZero_185 (algebraMap AlgebraicNumbersImpl T.F) ((a i).d e) (j c)) (fun b c => ((a i).ht c).2 b) (kl i)
   choose d₃ d3 e3Impl using fun i => (a i).ok.2.2
   obtain ⟨rationalInProof_4, mulLePow, e4⟩ := existsMvPolynomialTotalDegree K
-  have detBound : ∀ (S : Type) [CommRing S], (isKillingDistinct s.L S).det = ((isKillingDistinct s.L ℤ).det : ℤ) := fun S _ => (Int.cast_det (isKillingDistinct s.L ℤ)).symm
-  obtain ⟨N₀, n0, v0, v1, v2, v3, gLePow, argumentInProof_181⟩ : ∃ N₀, 0 < N₀ ∧ N ∣ N₀ ∧ d₀ ∣ N₀ ∧ 2 ∣ N₀ ∧ (isKillingDistinct s.L ℤ).det.natAbs ∣ N₀ ∧ rationalInProof_4 ∣ N₀ ∧
+  have detBound : ∀ (S : Type) [CommRing S], (killingMatrix s.L S).det = ((killingMatrix s.L ℤ).det : ℤ) := fun S _ => (Int.cast_det (killingMatrix s.L ℤ)).symm
+  obtain ⟨N₀, n0, v0, v1, v2, v3, gLePow, argumentInProof_181⟩ : ∃ N₀, 0 < N₀ ∧ N ∣ N₀ ∧ d₀ ∣ N₀ ∧ 2 ∣ N₀ ∧ (killingMatrix s.L ℤ).det.natAbs ∣ N₀ ∧ rationalInProof_4 ∣ N₀ ∧
       ∀ i, d₁ i ∣ N₀ ∧ d₂ i ∣ N₀ ∧ d₃ i ∣ N₀ := by
     have := Int.natAbs_pos.2 (Int.cast_ne_zero.1 ((detBound ℚ).symm.trans_ne (sh.hasFDerivAtIdentity.1 ▸ sh.hasFDerivAtIdentity.2.1.isKillingDistinct)))
-    refine ⟨_, (N + d₀ + 2 + (isKillingDistinct s.L ℤ).det.natAbs + rationalInProof_4 + ∑ i, (d₁ i + d₂ i + d₃ i)).factorial_pos, Nat.dvd_factorial inlInr_2 (by omega),
+    refine ⟨_, (N + d₀ + 2 + (killingMatrix s.L ℤ).det.natAbs + rationalInProof_4 + ∑ i, (d₁ i + d₂ i + d₃ i)).factorial_pos, Nat.dvd_factorial inlInr_2 (by omega),
       Nat.dvd_factorial d0 (by omega), Nat.dvd_factorial two_pos (by omega), Nat.dvd_factorial this (by omega),
       Nat.dvd_factorial mulLePow (by omega), fun i => ?_⟩
     have : d₁ i + d₂ i + d₃ i ≤ _ := Finset.single_le_sum (f := fun i => d₁ i + d₂ i + d₃ i) (fun _ _ => Nat.zero_le _)
@@ -137,7 +137,7 @@ theorem ackBound_2 (vb : spanSubmoduleZMod) (pt : FamIsAlgClosedCondition) : Int
     ⟨⟨submoduleZMod_8, (hE _ (.inl rfl)).1, n0, fun f q e => congrArg (algebraMap AlgebraicNumbersImpl T.F) (Subtype.ext ((hj _).trans e.symm))⟩,
       fun i => ⟨?_, ?_, q5 i, A i, hA i, dvd_mul_right _ _⟩, fun B p i z => ⟨2, M (B, i), b' (B, i), ?_⟩,
       fun i => ⟨q3Impl i, q1Impl i, q2Impl i, fun _ _ => rfl, fun κ' h => e2 i N₀ n0 (argumentInProof_181 i).2.1 κ' _ h fun e => (hasImpl i e).1⟩,
-      fun i p e hp e0 F _ _ _ x h => ?_, fun i y e h => ?_, fun i y e₀ w h subringInProof_25 finsuppStrictBound => ?_, fun i i' d α h => ?_⟩⟩
+      fun i p e hp e0 F _ _ _ x h => ?_, fun i y e h => ?_, fun i y e₀ w h subringInProof_25 argumentInProof_399 => ?_, fun i i' d α h => ?_⟩⟩
   · rw [isWeightedHomogeneousIffFilter, wf, show W.i i = ε _ from rfl, ε.symm_apply_apply, ← Function.comp_assoc, ε.symm.surjective.range_comp]
     exact (R i).2.2.2.2 _ (u0 i)
   · rw [isWeightedHomogeneousIffFilter]
@@ -168,7 +168,7 @@ theorem ackBound_2 (vb : spanSubmoduleZMod) (pt : FamIsAlgClosedCondition) : Int
     rw [o.eqv, e, t] at this
     exact (congrArg ((a i).E _ * ·) (Matrix.ext fun _ _ => (Rat.cast_intCast _).symm)).trans this
   · obtain ⟨x, rfl⟩ := o.im.1.ge (h 0).1
-    obtain ⟨e₁, h1⟩ := (a i).constantCoeffEqAlgebraMap x w (polynomialInProof i x _ h).1 subringInProof_25 finsuppStrictBound
+    obtain ⟨e₁, h1⟩ := (a i).constantCoeffEqAlgebraMap x w (polynomialInProof i x _ h).1 subringInProof_25 argumentInProof_399
     have : ∀ z, ∃ e : W.S i →+* ℂ, T.ev (o.sec (w z)) (a i).u ≠ 0 → W.Pt (o.pr (o.sec (w z))) e := fun z => by
       by_cases q : T.ev (o.sec (w z)) (a i).u ≠ 0
       exacts [⟨(W.ev _).comp (Subring.inclusion ((sl i _).2 q)), fun _ f => ⟨subalgebraLeftNeZeroOfMulMem o _, _, rfl⟩⟩, ⟨e₀, (absurd · q)⟩]

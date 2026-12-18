@@ -110,7 +110,7 @@ theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
     rw [Fintype.card_prod, Fintype.card_unit, Fintype.card_fin, one_mul]
     push_cast
     linarith
-  have differentiableOnEqExp : ∀ (i : Fin 3) (α : Unit × Fin (r + 1)), Real.log (((fun _ _ => Q) : Fin 3 → Unit × Fin (r + 1) → ℕ) i α) ≤
+  have argumentInProof_397 : ∀ (i : Fin 3) (α : Unit × Fin (r + 1)), Real.log (((fun _ _ => Q) : Fin 3 → Unit × Fin (r + 1) → ℕ) i α) ≤
       sc.T ^ (1 / 1000 : ℝ) := by
     intro i α
     have : 0 ≤ Real.log (q' : ℝ) := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q'))
@@ -133,7 +133,7 @@ theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
     rw [le_div_iff₀ hValueNeZero_16]
     linarith [hR1]
   have S0 := ShiftedCoefficientFamilies.fullGtFam (Φ := Unit) hscImpl injectiveInProof_2 (by norm_num) hkT hptImpl heightLeFinrank ϖ htT realInProof_49 R hR2Impl hΛ threePoints
-    hnd (fun i => padicIntDistinct (threePoints i)) 0 hc hst hg hnm differentiableOnEqExp J hPowBound_80 hQ' ho
+    hnd (fun i => padicIntDistinct (threePoints i)) 0 hc hst hg hnm argumentInProof_397 J hPowBound_80 hQ' ho
   have hOneStrictBound_5 : 1 < 3 * (ϖ : ℝ) := by linarith [sc.tEqLeSelfPowLe]
   have hMemFilterIdentity_7 : ∀ P ∈ sc.ω.S, r < (P : ℕ) ∧ 4 * (ϖ : ℝ) < ((P : ℕ) : ℝ) := by
     obtain ⟨-, hexpImpl, hβ, hlo, -, hHQ_4, consValFinOne, -⟩ := hAddLeFoldl.2

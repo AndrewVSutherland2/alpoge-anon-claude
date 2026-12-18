@@ -45,7 +45,7 @@ theorem matrixInProof_412 {α z β z'} (a : KInProof D G α z) (b : KInProof G H
     exact b.mem _ (a.mem y h)
   · have := b.ker (α *ᵥ x) (by rwa [mulVec_mulVec]) _ (a.mem y h)
     rwa [← matrixIdentity_8, addIdentity_2, add_mulVec, mulVec_mulVec (isAdicCompleteIdeal x) (ad G.L ℝ z), a.cenImpl.1, zero_mulVec, add_zero, ← (matrixInProof_486 a.lie).colIdentity] at this
-theorem matrixZeroMul (hc : Lie.PtsBijOnCondition) {α J} (h : SubalgebraMatrixCondition_2 D.L G.L α) (i : Function.Injective α.mulVec) (a : J ∈ D.X) (b : matrixInProof_4 α *ᵥ J ∈ pts G.L)
+theorem matrixZeroMul (hc : Lie.PtsBijOnCondition) {α J} (h : SubalgebraMatrixCondition_2 D.L G.L α) (i : Function.Injective α.mulVec) (a : J ∈ D.X) (b : matrixInProof_4 α *ᵥ J ∈ periodPoints G.L)
     (c : G.y₀ ∈ hermitianDomain G.L (matrixInProof_4 α *ᵥ J)) : KInProof D G α 0 := by
   refine ⟨h, ⟨by rw [valueEqZero, Matrix.zero_mul], subDepIff_2.2 fun φ ψ => by rw [matrixPolynomial ψ, mulVec_zero]⟩, fun y u => ?_, fun x e y _ => ?_⟩
   · rw [add_zero]
@@ -70,7 +70,7 @@ theorem zModIff : y ∈ D.X ↔ ∀ j, matrixInProof_4 (π j) *ᵥ y ∈ (F j).X
     ⟨_, fun j _ => (d.y0Impl j).symm ▸ mem_connectedComponentIn (F j).mem, supportEqOne d.sSupInsert D.y₀⟩ (by
       rintro _ ⟨u, a, rfl⟩
       exact yMemPts_3 (fun j => (d.smImpl j).ofRealIdentity_3 ℝ) d.sSupInsert fun j =>
-        (congrArg (· ∈ pts (F j).L) (d.degreeOfEqMinpoly u j)).mpr (connectedComponentIn_subset _ _ (a j trivial)))
+        (congrArg (· ∈ periodPoints (F j).L) (d.degreeOfEqMinpoly u j)).mpr (connectedComponentIn_subset _ _ (a j trivial)))
     ⟨_, fun j _ => h j, supportEqOne d.sSupInsert y⟩⟩
 theorem linearIndependentIdentity {B : Fin m → Dt} {ρ : ∀ j, Matrix (Fin (B j).n) (Fin G.n) ℚ} {α : ∀ j, Matrix (Fin (F j).n) (Fin (B j).n) ℚ}
     {z : ∀ j, MatrixMvPolynomialCondition (F j).n ℝ} (h : ∀ j, G.Hom (B j) (ρ j)) (k : ∀ x, (∀ j, ρ j *ᵥ x = 0) → ∀ y ∈ G.X, ad G.L ℝ y *ᵥ isAdicCompleteIdeal x = 0)

@@ -14,7 +14,7 @@ theorem existsSubmodule_29 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
     |lamNeZero_2 D (v *ᵥ t) (v *ᵥ t)| ≤ (B * s ^ 2 : ℕ) := by
   obtain ⟨T, hT⟩ := Int.eq_ofNat_of_zero_le (Finset.sum_nonneg (s := .univ) fun i _ => abs_nonneg (t i))
   obtain ⟨K, hK⟩ := Int.eq_ofNat_of_zero_le (Finset.sum_nonneg (s := .univ) fun i _ =>
-    Finset.sum_nonneg (s := .univ) fun j _ => abs_nonneg (isKillingDistinct D.L ℤ i j))
+    Finset.sum_nonneg (s := .univ) fun j _ => abs_nonneg (killingMatrix D.L ℤ i j))
   have u : ∀ {f : Fin D.n → ℤ} {a : ℕ}, (∀ i, f i ≤ a) → ∑ i, f i ≤ (D.n * a : ℕ) := fun h =>
     (Finset.sum_le_card_nsmul _ _ _ fun i _ => h i).trans_eq (by simp)
   have := z.1
@@ -24,7 +24,7 @@ theorem existsSubmodule_29 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   refine ⟨T ^ 2 * K, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun v s h => ?_⟩
   have a : ∀ i, |(v *ᵥ t) i| ≤ s * T := fun i => hT ▸ normBoundInProof_4 (v i) t (h i)
   generalize v *ᵥ t = w at a
-  have b : ∑ i, |(isKillingDistinct D.L ℤ *ᵥ w) i| ≤ s * T * K := by
+  have b : ∑ i, |(killingMatrix D.L ℤ *ᵥ w) i| ≤ s * T * K := by
     rw [← hK, Finset.mul_sum]
     exact Finset.sum_le_sum fun i _ => (congrArg abs (dotProduct_comm _ w)).trans_le (normBoundInProof_4 w _ a)
   refine (normBoundInProof_4 w _ a).trans ((mul_le_mul_of_nonneg_left b (by positivity)).trans_eq ?_)
@@ -108,7 +108,7 @@ theorem replaceKey (t0 : F.LieArithmeticActionCondition) (ltOfLeOfNeSubAddCancel
       have hb := SiegelModularVarieties.MumfordTateBounds.nLePow_5 a
       refine ⟨(2 + (2 * (a + 1) + 1) * (a + 1)) * 2, SiegelOptimalBounds.aLeAdd_2 factorialBoundIdentity (by
         rw [singleIdentity]; have := SiegelOptimalBounds.xBound (99 * r) c₁
-        repeat' first | exact .subInProof_2 (by with_reducible assumption) | exact .mvPolynomialOfNat (by decide) | with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul),
+        repeat' first | exact .subInProof_2 (by with_reducible assumption) | exact .of_le_65536' (by decide) | with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul),
         fun y k hk hr => ?_⟩
       clear β
       have e := (ltOfLeOfNeSubAddCancel y hk.1).1
@@ -143,7 +143,7 @@ theorem replaceKey (t0 : F.LieArithmeticActionCondition) (ltOfLeOfNeSubAddCancel
           (addLePow_3 p2 (addLePow_3 p2 hX e2) p1) _).trans (pow_le_pow_right₀ (by linarith) (by omega))))
   obtain ⟨b, β, key⟩ := key (finrank ℚ (MatrixMvPolynomialCondition D.n ℚ) + 1)
   replace β := PureShimuraBounds.MatrixNatCastNatAbsTheory.submoduleSubfield_2 factorialBoundIdentity (β.trans (SiegelOptimalBounds.valuationConditionContainsSpecialLe (SiegelOptimalBounds.integralBoundEqMin factorialBoundIdentity (by
-    rw [finrank_fin_fun]; exact .mul .ackBound (.add (.subInProof_2 nb) .ackBound)))))
+    rw [finrank_fin_fun]; exact .mul .of_le_65536 (.add (.subInProof_2 nb) .of_le_65536)))))
   obtain ⟨B, hζ⟩ := C.base 3 three_pos dvd_rfl
   have fl := intermediateFieldPos_3 (κ := Fin (C.r 3)) hζ
   have := PureShimuraBounds.MatrixNatCastNatAbsTheory.finrankLeR az

@@ -33,8 +33,8 @@ theorem derivationGtTrue [CharZero k] {ω : LogForms ρ} (hω : ω.ValuationIden
     exact isAlgebraic_algebraMap (⟨x, hm⟩ : IntermediateField.adjoin E (Set.range ξ))
   have hColEqBy : Submodule.span K (Set.range θ) = ⊤ := by
     by_contra hNeInProof
-    obtain ⟨f, rEqZero, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
-    apply rEqZero
+    obtain ⟨f, argumentInProof_438, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
+    apply argumentInProof_438
     have hD : ∀ l, f (KaehlerDifferential.D E K (ξ l)) = 0 := by
       have := hω K o ξ hξ ((f.compDer (KaehlerDifferential.D E K)).restrictScalars k) fun a => by
         show ω.value a o ξ (f.compDer (KaehlerDifferential.D E K)) = 0

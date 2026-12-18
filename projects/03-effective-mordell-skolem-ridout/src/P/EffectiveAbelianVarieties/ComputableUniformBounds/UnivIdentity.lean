@@ -84,15 +84,15 @@ theorem isAlgebraicIntermediateField_8 (h : subringMvPolynomial Ω) {κ : ℂ} (
     field_simp
 
 omit [Fintype ν] in
-theorem siegelGtMul [Finite ν] {τ : ℂ} (h : 0 < τ.im) : subringMvPolynomial (diagonal fun _ : ν => τ) :=
+theorem siegel_diagonal_of_im_pos [Finite ν] {τ : ℂ} (h : 0 < τ.im) : subringMvPolynomial (diagonal fun _ : ν => τ) :=
   ⟨isSymm_diagonal _, by
     rw [diagonal_map Complex.zero_im]
     exact posDef_diagonal_iff.2 fun _ => h⟩
 
 theorem univIdentity_9 {τ : ℂ} (h : 0 < τ.im) : ∃ c : ℂ, c ≠ 0 ∧ ∀ a : V ν, intermediateFieldInProof (diagonal fun _ => τ) a =
     c * ∏ i, intermediateFieldInProof (diagonal fun _ : Unit => τ) (fun _ => a.1 i, fun _ => a.2 i) := by
-  have h₁ := siegelGtMul (ν := Unit) h
-  have h₂ := siegelGtMul (ν := ν) h
+  have h₁ := siegel_diagonal_of_im_pos (ν := Unit) h
+  have h₂ := siegel_diagonal_of_im_pos (ν := ν) h
   let T : ν → V ν →ₗ[ℝ] V Unit := fun i =>
     { toFun a := (fun _ => a.1 i, fun _ => a.2 i)
       map_add' _ _ := rfl

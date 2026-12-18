@@ -120,8 +120,8 @@ private theorem matrixBound_242 {A B : σ → ℕ → ℝ → ℝ≥0} (hA : ∀
       lNeCard S n B F ⊞₂ (lNeCard S n A C ⊞₂ ρ • entropyFiltration W C) :=
     (ENNRealIsDenseTheory.indepIndepGtEq hIndepIdentity_146 hMatrixConditionEqTop_8 hSubmoduleMatrixIdentity_103 hfC hclosureImpl).symm
   have onePointZMod_41 : entropyFiltration W C = entropyFiltration W (submoduleSize J) :=
-    (FamElimInrDepNilData.Is.top hMulEqMulLeMulOfNonnegRight).symm.trans
-      (FamElimInrDepNilData.Is.top ((ExportDependsOnTheory.setoidIff).2 (setoidIdentity J)))
+    (RenamedBlock.Is.top hMulEqMulLeMulOfNonnegRight).symm.trans
+      (RenamedBlock.Is.top ((ExportDependsOnTheory.setoidIff).2 (setoidIdentity J)))
   have hX : IsPolarToInvariants (lNeCard S n A C ⊞₂ ρ • entropyFiltration W C) := by
     have hk := RenamingDisjointCondition.comapBound (W := W) (hfC.renamingZIdentity hDependsOnEqMemUniv)
     have hSubmoduleSizeIdentity : SubmoduleMatrixSubmoduleSize_2 (entropyFiltration W (submoduleSize J)) :=

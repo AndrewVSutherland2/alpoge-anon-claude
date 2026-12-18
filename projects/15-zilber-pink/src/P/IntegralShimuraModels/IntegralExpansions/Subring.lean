@@ -149,7 +149,7 @@ theorem subringEqToSubring_2 [Finite σ] {i i' : σ} (ne : i ≠ i') (j : ℕ) :
     ring
 
 theorem isIntegralToSubring [Finite σ] [IsAlgClosed k] {L : Type*} [Field L] [Algebra F L] [FiniteDimensional F L] [Algebra.IsSeparable F L]
-    [Algebra k L] [IsScalarTower k F L] {i i' : σ} (ne : i ≠ i') {π : k} (hAlgebraMapNeZero_2 : π ≠ 0) (hVMembership_5 : π ∈ V)
+    [Algebra k L] [IsScalarTower k F L] {i i' : σ} (ne : i ≠ i') {π : k} (argumentInProof_406 : π ≠ 0) (hVMembership_5 : π ∈ V)
     (arch : ∀ ε, ε ≠ 0 → ∃ m : ℕ, V.valuation (π ^ m) < V.valuation ε) {e e' : L} (he : IsIntegral (subringInProof_26 V F i) e)
     (heImpl : IsIntegral (subringInProof_26 V F i') e') (h : IsIntegral (algebraicIndependentIdentity σ V F).toSubring (π⁻¹ • (e ^ 2 - e)))
     (h' : IsIntegral (algebraicIndependentIdentity σ V F).toSubring (π⁻¹ • (e - e'))) :
@@ -158,7 +158,7 @@ theorem isIntegralToSubring [Finite σ] [IsAlgClosed k] {L : Type*} [Field L] [A
   have := isFractionRingSubring (V := V) (F := F) i
   have : IsIntegrallyClosedIn (algebraicIndependentIdentity σ V F).toSubring F :=
     Subring.isIntegrallyClosedIn_iff.mpr fun f hf => fMemO hf _ fun a => a.2
-  refine isIntegralInProof_91 V _ (subringInProof_26 V F i) (subringInProof_26 V F i') (fun _ h => h.1.1) (fun _ h => h.1.1) (fun c hc => ?_) cDistinct_8 valuationBound_70 (fun b hb => ?_) hAlgebraMapNeZero_2 hVMembership_5 arch he heImpl h h'
+  refine isIntegralInProof_91 V _ (subringInProof_26 V F i) (subringInProof_26 V F i') (fun _ h => h.1.1) (fun _ h => h.1.1) (fun c hc => ?_) cDistinct_8 valuationBound_70 (fun b hb => ?_) argumentInProof_406 hVMembership_5 arch he heImpl h h'
   · rw [Algebra.algebraMap_eq_smul_one, ← map_one ι, ← mapSmulToAlgHomEq]; exact iffIsFractionRingInjective.mpr ((subgroupConditionMonomial 0).1.smul hc)
   obtain ⟨j, hj⟩ := existsIsIntegral (R' := subringInProof_26 V F i') (s := ι (X i) / ι (X i'))
     (subringIffMvPolynomial.mpr ⟨1, X i, (subgroupConditionMonomial _).1, (totalDegree_X i).le, by rw [pow_one]⟩) (fun a ha => by

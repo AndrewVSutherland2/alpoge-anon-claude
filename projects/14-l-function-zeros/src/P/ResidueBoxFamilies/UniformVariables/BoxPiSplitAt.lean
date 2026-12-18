@@ -39,12 +39,12 @@ theorem posOfNeZeroNeZeroEq {q : σ → ℕ} [∀ α, NeZero (q α)] {v : ℤ} (
 omit [Fintype Pl] [DecidableEq Pl] in
 theorem zModEqBox {Q₀ q : σ → ℕ} [∀ α, NeZero (Q₀ α)] [∀ α, NeZero (q α)] (v : ℤ)
     (b : Box Q₀) (X : Box q) (hw : ∀ π, (b (e.lo π)).val + (X (e.lo π)).val < Q₀ (e.lo π)) :
-    e.mvPolynomialDvdAeval v (zMod_2 b X) = boxInProof_20 e v (zMod_2 (e.mvPolynomialDvdAeval v b) (e.mvPolynomialDvdAeval v X)) X := by
+    e.boxShearEquiv v (zMod_2 b X) = boxInProof_20 e v (zMod_2 (e.boxShearEquiv v b) (e.boxShearEquiv v X)) X := by
   funext α
   obtain ⟨x, rfl⟩ := e.surjective α
   rcases x with ⟨π, i⟩ | j
   · obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
-    · simp only [InjectiveElimCondition.mvPolynomialDvdAeval, Equiv.coe_fn_mk, InjectiveElimCondition.boxInProof_10, boxInProof_20, inlInr_88, zMod_2,
+    · simp only [InjectiveElimCondition.boxShearEquiv, Equiv.coe_fn_mk, InjectiveElimCondition.boxInProof_10, boxInProof_20, inlInr_88, zMod_2,
         Equiv.symm_apply_apply]
       simp only [ite_true]
       set u := e (Sum.inl (π, 0)) with hu
@@ -66,10 +66,10 @@ theorem zModEqBox {Q₀ q : σ → ℕ} [∀ α, NeZero (Q₀ α)] [∀ α, NeZe
       rw [hl, add_assoc (b u + _), key]
       push_cast
       ring
-    · simp only [InjectiveElimCondition.mvPolynomialDvdAeval, Equiv.coe_fn_mk, InjectiveElimCondition.boxInProof_10, boxInProof_20, inlInr_88, zMod_2,
+    · simp only [InjectiveElimCondition.boxShearEquiv, Equiv.coe_fn_mk, InjectiveElimCondition.boxInProof_10, boxInProof_20, inlInr_88, zMod_2,
         Equiv.symm_apply_apply]
       simp
-  · simp only [InjectiveElimCondition.mvPolynomialDvdAeval, Equiv.coe_fn_mk, InjectiveElimCondition.boxInProof_10, boxInProof_20, inlInr_88, zMod_2,
+  · simp only [InjectiveElimCondition.boxShearEquiv, Equiv.coe_fn_mk, InjectiveElimCondition.boxInProof_10, boxInProof_20, inlInr_88, zMod_2,
       Equiv.symm_apply_apply]
     simp
 

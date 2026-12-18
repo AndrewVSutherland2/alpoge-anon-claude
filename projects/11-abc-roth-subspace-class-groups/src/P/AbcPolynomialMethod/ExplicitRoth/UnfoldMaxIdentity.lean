@@ -63,7 +63,7 @@ theorem logLeH_2 {d C : ℕ} {L L' H : ℝ} (hL : 1 ≤ L) (hL' : 0 < L') (hle :
     2) ^ d * L)
     (hH : ((C : ℝ) + 1) * ((d : ℝ) + 2) ^ 2 * (1 + Real.log L) ≤ H) : (C : ℝ) * (1 + Real.log L') ≤
         H := by
-  have differentiableOnEqExp : Real.log L' ≤ d * Real.log ((d : ℝ) + 2) + Real.log L := by
+  have argumentInProof_397 : Real.log L' ≤ d * Real.log ((d : ℝ) + 2) + Real.log L := by
     have h := Real.log_le_log hL' hle
     rwa [Real.log_mul (by positivity) (by linarith : (0 : ℝ) < L).ne', Real.log_pow] at h
   have hlg : Real.log ((d : ℝ) + 2) ≤ (d : ℝ) + 1 := by

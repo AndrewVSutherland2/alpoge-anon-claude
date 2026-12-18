@@ -91,7 +91,7 @@ theorem hbaseOrder : SubringSubmoduleCondition := by
     rw [hθ, hR, hGLeLamIdentity]
     exact ⟨by nlinarith, by nlinarith, by nlinarith⟩
   · have hp0 : 0 < ((p.1 : ℕ) : ℝ) := by nlinarith [one_le_pow₀ (n := 10) hJ1]
-    have differentiableOnEqExp : Real.log ((p.1 : ℕ) : ℝ) ≤ 1 + 10 * sumIffAeval s :=
+    have argumentInProof_397 : Real.log ((p.1 : ℕ) : ℝ) ≤ 1 + 10 * sumIffAeval s :=
       calc Real.log ((p.1 : ℕ) : ℝ) ≤ Real.log (2 * s.J ^ 10) := Real.log_le_log hp0 hp2
         _ = Real.log 2 + 10 * Real.log s.J := by
           rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow]; push_cast; ring
@@ -100,7 +100,7 @@ theorem hbaseOrder : SubringSubmoduleCondition := by
       _ ≤ sumIffAeval s ^ 2 := by nlinarith
   · nlinarith
   · have hZModIdentity_9 : 1 ≤ 2 * s.J ^ 10 := by nlinarith [one_le_pow₀ (n := 10) hJ1]
-    rw [Sc.logHeightLeFinrank_2, pow_one]
+    rw [Sc.powAddTwo, pow_one]
     push_cast
     calc ((p.1 : ℕ) : ℝ) ^ n ≤ (2 * s.J    ^ 10) ^ n := pow_le_pow_left₀ (by positivity) hp2 n
       _ ≤ (2 * s.J ^ 10) ^ (n + 3) * s.J   ^ 20 :=

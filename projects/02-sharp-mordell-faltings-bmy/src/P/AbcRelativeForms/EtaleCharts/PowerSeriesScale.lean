@@ -70,7 +70,7 @@ theorem powerSeriesEqSum {σ : Type} [Fintype σ] [DecidableEq σ] (z : σ → P
     ring
 
 theorem coeffNePowerSeries (Q : Polynomial (PowerSeries ℚ)) (hQ : Q ≠ 0) (π : PowerSeries ℚ)
-    (hπ : π ≠ 0) (hValueNeZero : PowerSeries.constantCoeff π = 0) (h : Q.eval π = 0) :
+    (hπ : π ≠ 0) (argumentInProof_428 : PowerSeries.constantCoeff π = 0) (h : Q.eval π = 0) :
     ∃ k, Q.coeff k ≠ 0 ∧ PowerSeries.constantCoeff (Q.coeff k) = 0 := by
   obtain ⟨k, hk⟩ : ∃ k, k = Q.natTrailingDegree := ⟨_, rfl⟩
   refine ⟨k, ?_, ?_⟩
@@ -84,7 +84,7 @@ theorem coeffNePowerSeries (Q : Polynomial (PowerSeries ℚ)) (hQ : Q ≠ 0) (π
     rw [hQ', Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X] at h
     exact (mul_eq_zero.mp h).resolve_left (pow_ne_zero _ hπ)
   have hcc : PowerSeries.constantCoeff (Q'.eval π) = 0 := by rw [oneLeExpExp, map_zero]
-  rw [← Polynomial.eval₂_hom, hValueNeZero, Polynomial.eval₂_at_zero] at hcc
+  rw [← Polynomial.eval₂_hom, argumentInProof_428, Polynomial.eval₂_at_zero] at hcc
   rw [hcoeff]
   exact hcc
 
@@ -307,12 +307,12 @@ theorem inlInr_28 : ArithmeticRelativeFormCondition_6 := by
   have hValuationDistinct_4 : aeval z (lift S c (ξ j)) ≠ 0 := by
     rw [hπ]
     exact mul_ne_zero (pow_ne_zero _ hScaleDistinct_2) hNeInProof
-  have hValueNeZero : PowerSeries.constantCoeff (aeval z (lift S c (ξ j))) = 0 := by
+  have argumentInProof_428 : PowerSeries.constantCoeff (aeval z (lift S c (ξ j))) = 0 := by
     have ha : (fun l => PowerSeries.constantCoeff (γ l)) = a :=
       funext fun l => by rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, hValueNonneg_24]
     rw [hπ, map_mul, powerSeriesEqMvPolynomial_2, ha, hj, mul_zero]
   obtain ⟨k, hk, hk0Impl⟩ := coeffNePowerSeries (R.map (aeval (aevalNeIdeal S e)).toRingHom)
-    (isLtInProof_6.map _).ne_zero _ hValuationDistinct_4 hValueNeZero (by
+    (isLtInProof_6.map _).ne_zero _ hValuationDistinct_4 argumentInProof_428 (by
       rw [Polynomial.eval_map]
       convert hR (PowerSeries ℚ) (aevalNeIdeal S e) η (by convert hη; exact Subsingleton.elim _ _) <;>
         exact Subsingleton.elim _ _)

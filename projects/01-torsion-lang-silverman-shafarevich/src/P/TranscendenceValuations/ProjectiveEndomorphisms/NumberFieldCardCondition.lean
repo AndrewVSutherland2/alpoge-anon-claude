@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.ProjectiveEndomorphisms.Small
+import P.TranscendenceValuations.ProjectiveEndomorphisms.BoundedPolynomialClosure2
 import P.TranscendenceValuations.ProjectiveEndomorphisms.ArithmeticAction
 import P.TranscendenceValuations.MordellLangCurves.AffineHeight
 set_option autoImplicit false

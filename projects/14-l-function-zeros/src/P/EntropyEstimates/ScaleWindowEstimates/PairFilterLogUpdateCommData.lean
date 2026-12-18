@@ -134,7 +134,7 @@ def arithmeticSearchHeights {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInPr
   FamImpl.proj (FamilyOperations.distDistBound 1 Prod.fst
     (FamilyOperations.comap (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun (FamImpl.pi J)))
 
-structure PairFilterLogUpdateCommData (C c : ℕ) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (ε Θ : ℝ) (r κ m N : ℕ) (ϖ : ℝ≥0) (i₀ kl hMap : ℕ) :
+structure PairFilterLogUpdateCommData (C c : ℕ) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (ε Θ : ℝ) (r κ m N : ℕ) (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ) :
     Prop where
   ε_pos : 0 < ε
   cardDepLe : ε ≤ 1 / 10
@@ -151,9 +151,9 @@ structure PairFilterLogUpdateCommData (C c : ℕ) (sc : UltrafilterTendstoAtTopR
   sizeLePow_2 : (C : ℝ) ≤ Θ
   hPowBound_7 : Θ ^ c ≤ sc.T
   nBound_2 : kl ≤ i₀
-  hAddBound_4 : i₀ + hMap ≤ g.K
+  hAddBound_4 : i₀ + argumentInProof_413 ≤ g.K
   hExpIdentity : (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η))
-  hLogIdentity : hMap = ⌈Real.log 2 / g.η⌉₊
+  hLogIdentity : argumentInProof_413 = ⌈Real.log 2 / g.η⌉₊
   finCasesEq : kl = ⌈Real.log ε⁻¹ / g.η⌉₊
   posCardLe : ((C : ℝ) / ε) ^ r * sc.T ^ c ≤ N
   hLogBound_19 : Real.log N ≤ Θ

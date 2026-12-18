@@ -103,7 +103,7 @@ theorem logLePow_95 {N Z x algebraMapInProof δ e : ℝ} {k j : ℕ} (inlInr : 0
     have d3 : Z ^ (k + 7) = Z ^ 2 * (Z ^ 5 * Z ^ k) := by ring
     have mulLePow : 48 * (Z + 1) ≤ Z ^ 2 := by nlinarith
     have valuationIdentity_8 : 0 ≤ Z ^ 5 * Z ^ k := by positivity
-    have valueEqZero_18 := mul_le_mul_of_nonneg_right mulLePow valuationIdentity_8
+    have argumentInProof_441 := mul_le_mul_of_nonneg_right mulLePow valuationIdentity_8
     rw [d2] at d1
     rw [d3]
     linarith
@@ -258,7 +258,7 @@ theorem subalgebraBound_18 :
     calc (ρ : ℝ) * dist y₁ (entropyFiltration subalgebraInProof.w.W V) ≤ ρ * δ₁ := mul_le_mul_of_nonneg_left hd₁ ρ.2
       _ = e := by rw [hδ₁]; field_simp
   have hR1 : 1 ≤ (ρ : ℝ) * (20 * R.Z * (1 + L₁)) := by
-    have memComplSingletonIff : 20 * R.Z ≤ 20 * R.Z * (1 + L₁) := le_mul_of_one_le_right (by linarith) (by linarith)
+    have argumentInProof_436 : 20 * R.Z ≤ 20 * R.Z * (1 + L₁) := le_mul_of_one_le_right (by linarith) (by linarith)
     exact one_le_mul_of_one_le_of_one_le hBMembershipIdentity (by linarith)
   have hValuationEqZeroLtIff : 0 < δ := lt_of_lt_of_le (by positivity) expInProof_159
   have hLtMinIdentity_3 : 0 < min δ e := lt_min hValuationEqZeroLtIff hEPos

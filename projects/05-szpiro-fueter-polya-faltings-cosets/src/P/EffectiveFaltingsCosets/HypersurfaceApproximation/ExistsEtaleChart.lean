@@ -53,9 +53,9 @@ theorem Point.Specialises.exists_etaleChart (hρ : Homogeneous ρ) {P : ω.Point
     (h : P.Specialises E p) : ∃ (b : Fin (r + 1)) (ξ : Fin (r + 1) → K) (x : Fin (r + 1) → L), P.SrcCompatAevalIffTgtData ξ ∧ p.SrcCompatAevalIffTgtData x ∧
       ω.AevalCondition b ξ ∧ ω.AevalCondition b x ∧ ∀ q : MvPolynomial (Fin (r + 1)) E, aeval ξ q = 0 → aeval x q = 0 := by
   obtain ⟨b, x, hx, hpx⟩ := Point.existsPointSmul hρ p
-  have hValueNeZero_17 : P.1.rep b ≠ 0 := h.lamNeZero (Point.repInProof P) hpx (by rw [hx.2.1]; exact one_ne_zero)
-  have homogeneousInProof_2 : P.SrcCompatAevalIffTgtData ((P.1.rep b)⁻¹ • P.1.rep) := (Point.repInProof P).smul (inv_ne_zero hValueNeZero_17)
-  have hValueNeZero_22 : ((P.1.rep b)⁻¹ • P.1.rep) b = 1 := by simp [hValueNeZero_17]
+  have argumentInProof_430 : P.1.rep b ≠ 0 := h.lamNeZero (Point.repInProof P) hpx (by rw [hx.2.1]; exact one_ne_zero)
+  have homogeneousInProof_2 : P.SrcCompatAevalIffTgtData ((P.1.rep b)⁻¹ • P.1.rep) := (Point.repInProof P).smul (inv_ne_zero argumentInProof_430)
+  have hValueNeZero_22 : ((P.1.rep b)⁻¹ • P.1.rep) b = 1 := by simp [argumentInProof_430]
   refine ⟨b, _, x, homogeneousInProof_2, hpx, ⟨hx.1, hValueNeZero_22, homogeneousInProof_2.aevalIffEval hρ⟩, hx, ?_⟩
   exact (Point.aevalEqZero_5 homogeneousInProof_2 hpx hValueNeZero_22 hx.2.1).1 h
 

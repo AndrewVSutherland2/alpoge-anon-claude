@@ -66,7 +66,7 @@ theorem belowIffMatrixGtLe (l l' : SubMatrixWordWordData A σ) : l' ≤ xGtFromC
   rw [arithmeticActionEqElim, arithmeticActionIdentity_7, arithmeticActionEqZero]
   exact ⟨SubmoduleSystem.Sub.directSumIffInl.2 ⟨zero_mem _, hx⟩, by simp [arithmeticActionIdentity_6]; exact map_zero _⟩
 theorem lBound_13 (l l' : SubMatrixWordWordData A σ) : cellLeExp l l' ≤ l := by
-  refine belowIff_3.2 ⟨fun _ => -selImpl ℚ Sum.inl, (selGt _).existsCharZeroIsAlgClosed, .of_forall fun J x hx => ?_⟩
+  refine belowIff_3.2 ⟨fun _ => -selImpl ℚ Sum.inl, (selGt _).neg, .of_forall fun J x hx => ?_⟩
   obtain ⟨⟨h₁, -⟩, h₃⟩ := inlIff_5.1 hx
   rw [arithmeticActionIdentity_11, arithmeticActionIdentity_7, arithmeticActionIdentity_6, arithmeticActionEqZero, zero_add, map_neg]
   exact ⟨neg_mem h₁, eq_neg_of_add_eq_zero_right h₃⟩
@@ -88,7 +88,7 @@ theorem WordCondition.cellLeExp {l l' : SubMatrixWordWordData A σ} (h : l.WordC
   obtain ⟨g', hg', evalEqZero_5⟩ :=
     belowIff.1 ((lBoundSubNonnegLe o (neg_le_neg (le_max_right φ φ'))).trans hφ')
   refine ⟨max φ φ', belowIff_2.2
-    ⟨fun J => Matrix.fromRows (-g J) (g' J), hg.existsCharZeroIsAlgClosed.matrixGt_20 hg', ?_⟩⟩
+    ⟨fun J => Matrix.fromRows (-g J) (g' J), hg.neg.matrixGt_20 hg', ?_⟩⟩
   filter_upwards [ev, evalEqZero_5] with J e e' x hx
   obtain ⟨m, v⟩ := e x hx
   obtain ⟨m', v'⟩ := e' x hx
@@ -99,16 +99,16 @@ theorem WordCondition.cellLeExp {l l' : SubMatrixWordWordData A σ} (h : l.WordC
   · rw [arithmeticActionIdentity_6, arithmeticActionEqZero, zero_add]
     exact v'
 
-theorem submoduleSystemEqMatrix_3 (d : ArakelovDegree A) {ι ι' : Type} [Fintype ι] [Fintype ι'] {S : A.M.Sub ι}
+theorem rationalMapDegreeDefect_kernel_eq (d : ArakelovDegree A) {ι ι' : Type} [Fintype ι] [Fintype ι'] {S : A.M.Sub ι}
     {S' : A.M.Sub ι'}
     (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') {t : Matrix Unit ι ℚ} (t' : Matrix Unit ι' ℚ)
     (ht : (S.map t : A.M.Sub Unit) = ⊤) :
     d.rationalMapDegreeDefect (directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (Matrix.fromCols t t') ⊥) (Matrix.fromCols 0 t') =
       d.rationalMapDegreeDefect S t + d.rationalMapDegreeDefect S' t' - d.rationalMapDegreeDefect (directSumSubspace S S') (Matrix.fromCols t t') := by
   classical
-  have p₁ := d.matrixEqSubmoduleSystem hS hS' t t' (ht ▸ le_top)
+  have p₁ := d.rationalMapDegreeDefect_fromCols hS hS' t t' (ht ▸ le_top)
   set K := directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (Matrix.fromCols t t') ⊥
-  have p₂ := d.submoduleSystemEqSub_2 (S := K) (submoduleSystemInf (submoduleSystemDirectSumSubmodules hS hS') (comapSub _ subInProof_21)) t'
+  have p₂ := d.rationalMapDegreeDefect_mul (S := K) (submoduleSystemInf (submoduleSystemDirectSumSubmodules hS hS') (comapSub _ subInProof_21)) t'
     (Matrix.fromCols (0 : Matrix ι' ι ℚ) 1)
   have e₂ : (K.map (Matrix.fromCols (0 : Matrix ι' ι ℚ) 1) : A.M.Sub ι') = S' := by
     refine SubmoduleSystem.Sub.aEqB fun y => ⟨?_, fun hy => ?_⟩
@@ -131,7 +131,7 @@ theorem submoduleSystemEqMatrix_3 (d : ArakelovDegree A) {ι ι' : Type} [Fintyp
     fun _ => SubmoduleSystem.Sub.comapIff_3.2 (by rw [SubmoduleSystem.Sub.comapEqTop]; exact le_top)
   have k₁ := submoduleSystemInf hS (comapSub t subInProof_21)
   have k₂ := submoduleSystemInf hS' (comapSub t' subInProof_21)
-  have p₃ := d.matrixEqSubmoduleSystem k₁ k₂ (0 : Matrix Unit ι ℚ) 0 ((aMemIntermediateField_2 _).trans bot_le)
+  have p₃ := d.rationalMapDegreeDefect_fromCols k₁ k₂ (0 : Matrix Unit ι ℚ) 0 ((aMemIntermediateField_2 _).trans bot_le)
   rw [Matrix.fromCols_zero, d.valueEqZero_62 (submoduleSystemDirectSumSubmodules k₁ k₂) (le_bot_iff.1 (aMemIntermediateField_2 _)),
     d.valueEqZero_62 k₁ (le_bot_iff.1 (aMemIntermediateField_2 _)), SubmoduleSystem.Sub.comapEqTop, inf_top_eq] at p₃
   rw [Matrix.mul_fromCols, Matrix.mul_zero, Matrix.mul_one, e₂, e₃] at p₂
@@ -160,7 +160,7 @@ theorem leInfMonoEq {l l' : SubMatrixWordWordData A σ} (h : l.WordCondition) (h
   have mulBoundInProof_3 := tendsto_nhds_unique (v₃.congr fun J => congrArg (· / σ.u J) (equivFinEquivEq d J))
     (((v₁.add v₂).sub (hExistsCongr.congr fun J => congrArg (· / σ.u J) (equivFinEquivEq d J))).congr' (by
       filter_upwards [h.subEqTop_9] with J hJImpl
-      rw [subInProof_158, submoduleSystemEqMatrix_3 d (l.word J) (l'.word J) (l'.t J) hJImpl]
+      rw [subInProof_158, rationalMapDegreeDefect_kernel_eq d (l.word J) (l'.word J) (l'.t J) hJImpl]
       ring))
   have hI := (R.C.L Unit).inf_mem L₁ L₂
   have m := LatticeSystem.addIdentity_78 (N := R.C.toLatticeSystem) ⟨_, L₁⟩ ⟨_, L₂⟩

@@ -61,7 +61,7 @@ theorem valuePosDivPos [PureShimuraBounds.T.Sc] (oneLtLog : PureShimura.AdicInde
       fderivIdentity (fun a b => le_sup_right (a := s.L ⊔ s.L') (κ.b.rat.2.1 a b)) fun k => SubfieldClass.ratCast_mem _ (y' k)
     let η : ↥(s.L ⊔ s.L' ⊔ i.F) := ⟨q₁ ^ (2 * E + 3) * q₂ ^ 2 * xiImpl D.L (s.R'.π j) (κ.b.J' *ᵥ comapIdentity (isAdicCompleteIdeal y')),
       mul_mem (mul_mem (pow_mem (natCast_mem _ _) _) (pow_mem (natCast_mem _ _) _)) (sum_mem (t := Finset.univ) fun k _ => mul_mem (inlInr_6 k)
-        (fderivIdentity (A := isKillingDistinct D.L ℂ) (fun _ _ => intCast_mem _ _) (fderivIdentity (fun a b => (le_sup_right.trans le_sup_left : s.L' ≤ s.L ⊔ s.L' ⊔ i.F)
+        (fderivIdentity (A := killingMatrix D.L ℂ) (fun _ _ => intCast_mem _ _) (fderivIdentity (fun a b => (le_sup_right.trans le_sup_left : s.L' ≤ s.L ⊔ s.L' ⊔ i.F)
           ((s.rtImpl.2.1.pr j).2.2.1 a b)) inlInr_6) k))⟩
     have f : ∀ φ : ↥(s.L ⊔ s.L' ⊔ i.F) →+* ℂ, ∃ (σ : ℂ ≃+* ℂ) (k : _),
         φ η = q₁ ^ (2 * E + 3) * q₂ ^ 2 * xiImpl D.L (s.R'.π k) (κ.b.J'.map σ *ᵥ comapIdentity (isAdicCompleteIdeal y')) := fun φ => by

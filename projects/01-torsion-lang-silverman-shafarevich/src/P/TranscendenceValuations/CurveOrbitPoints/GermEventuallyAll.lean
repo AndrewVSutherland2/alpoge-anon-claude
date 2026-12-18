@@ -152,7 +152,7 @@ theorem haveIAlgebraMap : SubfieldAddSubmonoidCondition := fun δ S f hf => by
     rw [b2Impl, mulVec_injective_iff_isUnit.2 ((isUnit_iff_isUnit_det _).2 b3Impl.isUnit) k1Impl] at b1Impl
     have d1 : (1 : ℝ) ≤ (S.d n).D := Nat.one_le_cast.2 aclInProof.1
     have d2 : (2 : ℝ) ≤ f.d := by exact_mod_cast hG.two
-    have finsuppStrictBound := zero_le_one.trans aclInProof.2
+    have argumentInProof_399 := zero_le_one.trans aclInProof.2
     have : c * ((S.d n).D : ℝ) ^ c * ((S.d n).τ + (S.d n).U / (δ : ℝ) ^ (S.d n).J) ≤
       n * ((S.d n).D : ℝ) ^ n * ((S.d n).τ + (S.d n).U / (δ : ℝ) ^ (S.d n).J) := by gcongr
     have := mul_le_mul_of_nonneg_right d2 (ValuationHeightToolkit.affineHeightNonneg (z n))

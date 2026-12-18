@@ -39,8 +39,8 @@ theorem spanIdentity_114 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) {Z
   classical
   obtain ⟨hZImpl, dependsOnInProof_15, hind⟩ := indepIff.1 hGt_19
   have hoff : ∀ (l : List κ) (k : κ), k ∉ l → k ∈ s → (∀ j ∈ l, j ∈ s) → ∀ j ∈ l, SupportedIn (I k)ᶜ (t j) := by
-    intro l k existsDenCast mulIdentity_8 hs j hj i a μ hμ
-    have hjk : j ≠ k := fun h => existsDenCast (h ▸ hj)
+    intro l k argumentInProof_398 mulIdentity_8 hs j hj i a μ hμ
+    have hjk : j ≠ k := fun h => argumentInProof_398 (h ▸ hj)
     have hd : Disjoint (I j) (I k) := hdis (Finset.mem_coe.2 (hs j hj)) (Finset.mem_coe.2 mulIdentity_8) hjk
     exact indicatorInProof_20 j i a μ fun hFinsuppIdentity => Set.disjoint_left.1 hd hFinsuppIdentity (by simpa using hμ)
   have hN : ∀ l : List κ, l.Nodup → (∀ k ∈ l, k ∈ s) →

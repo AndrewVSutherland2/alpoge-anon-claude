@@ -138,7 +138,7 @@ private theorem PairMemDomUpperData.addLeMatrix_5 {q hLogBound_2 : ℕ} [NeZero 
     rw [hgoalInProof, show (10 : ℝ) = √(10 ^ 2) by rw [Real.sqrt_sq (by norm_num)]]
     exact Real.sqrt_le_sqrt (by linarith)
   set φ := binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T with spaceInProof_40
-  have hConstantCoeffEqZero : 0 ≤ φ := Real.sqrt_nonneg _
+  have argumentInProof_407 : 0 ≤ φ := Real.sqrt_nonneg _
   have hSubmoduleIdentity_7 : φ ≤ 2 * hTMembership := by
     have hb := Real.binEntropy_le_log_two (p := 2 * τ₀ + 2 * sc.τ)
     have hl := Real.log_two_lt_d9
@@ -248,7 +248,7 @@ private theorem PairMemDomUpperData.addLeMatrix_5 {q hLogBound_2 : ℕ} [NeZero 
     linarith
   have hEBound : sc.e * hTMembership ≤ hTMembership / 100 := by nlinarith only [he1, hsTImpl]
   have he2Impl : sc.e ^ 2 ≤ sc.e * hTMembership := by nlinarith only [he, he1, hsTImpl]
-  have hAevalIffIdentity : sc.e * φ ≤ φ * hTMembership := by nlinarith only [he1, hsTImpl, hConstantCoeffEqZero]
+  have hAevalIffIdentity : sc.e * φ ≤ φ * hTMembership := by nlinarith only [he1, hsTImpl, argumentInProof_407]
   have hasCompactSupportInProof_6 : φ * hTMembership ≤ 2 * hTMembership ^ 2 := by nlinarith only [hSubmoduleIdentity_7, hsTImpl]
   have hSqrtEqOneLeSqrt_2 : hTMembership ≤ hTMembership ^ 2 / 10 := by nlinarith only [hsTImpl]
   have hPowLeX_3 : radius x ^ 2 ≤ 4 * hTMembership ^ 2 := by nlinarith only [hx2, hx0]
@@ -267,7 +267,7 @@ private theorem PairMemDomUpperData.addLeMatrix_5 {q hLogBound_2 : ℕ} [NeZero 
   have hgoal : 1000 * hTMembership * (sc.e + φ) = 1000 * (sc.e * hTMembership) + 1000 * (φ * hTMembership) := by ring
   rw [hgoal]
   have uniformBoundsDistinct : 0 ≤ sc.e * hTMembership := by positivity
-  have hMulEqMulNonneg_17 : 0 ≤ φ * hTMembership := mul_nonneg hConstantCoeffEqZero (by linarith)
+  have hMulEqMulNonneg_17 : 0 ≤ φ * hTMembership := mul_nonneg argumentInProof_407 (by linarith)
   linarith only [hcposInProof_4, hDistLeLam, hexpImpl, hAddEquivIdentity, hρ, he2Impl, hAevalIffIdentity, uniformBoundsDistinct, hMulEqMulNonneg_17]
 
 theorem PairMemDomUpperData.addLeMatrix_2 {q hLogBound_2 : ℕ} [NeZero q] [NeZero hLogBound_2] {b a : ℕ → ℝ → ℝ≥0} (J : w.AtTopMeasureCondition sc β q b)

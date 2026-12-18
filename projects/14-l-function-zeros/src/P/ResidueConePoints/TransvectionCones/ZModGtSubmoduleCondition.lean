@@ -190,7 +190,7 @@ theorem zModGtSubmoduleCondition {w : PairMemDomUpperData L} {ω : TotalDegreeRe
         have h4 : (0 : ℝ) < 4 ^ r := by positivity
         push_cast
         nlinarith
-      have differentiableOnEqExp : (r : ℝ) * Real.log 4 ≤ S := by
+      have argumentInProof_397 : (r : ℝ) * Real.log 4 ≤ S := by
         rw [← Real.log_pow]
         exact le_trans (Real.log_le_log (by positivity) hltInProof_2) hf
       have hltInProof : (1.38 : ℝ) ≤ Real.log 4 := by
@@ -235,10 +235,10 @@ theorem zModGtSubmoduleCondition {w : PairMemDomUpperData L} {ω : TotalDegreeRe
               mul_one]
     have e3Impl : S⁻¹ ^ 79 + 4 * S⁻¹ ^ 28 ≤ S⁻¹ ^ 20 := by
       have hMulLeMulOfNonnegLeftIdentity_5 : S⁻¹ ^ 59 ≤ 1 := pow_le_one₀ ht0Impl.le (by linarith)
-      have memComplSingletonIff : 0 ≤ S⁻¹ ^ 20 := by positivity
+      have argumentInProof_436 : 0 ≤ S⁻¹ ^ 20 := by positivity
       calc S⁻¹ ^ 79 + 4 * S⁻¹ ^ 28 = S⁻¹ ^ 20 * (S⁻¹ ^ 59 + 4 * S⁻¹ ^ 8) := by ring
         _ ≤ S⁻¹ ^ 20 * 1 := by
-            apply mul_le_mul_of_nonneg_left _ memComplSingletonIff
+            apply mul_le_mul_of_nonneg_left _ argumentInProof_436
             have hPowEqPowLeOfLeOne_4 : S⁻¹ ^ 59 ≤ S⁻¹ := pow_le_of_le_one ht0Impl.le (by linarith) (by norm_num)
             have hPowEqOnePow : S⁻¹ ^ 8 ≤ S⁻¹ := pow_le_of_le_one ht0Impl.le (by linarith) (by norm_num)
             linarith

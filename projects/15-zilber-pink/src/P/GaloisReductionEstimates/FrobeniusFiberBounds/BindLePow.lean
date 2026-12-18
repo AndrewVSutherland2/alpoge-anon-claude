@@ -13,7 +13,7 @@ theorem bindLePow {realInProof T β matrixInProof_19 k ε t lo bindInProof ny hL
     (hOr : Or = k * matrixInProof_19 * (β * T ^ 2) * (6 * (4 * T ^ (-9 : ℤ)) * √T + T ^ (-8 : ℤ)))
     (hε : β / (2 * realInProof) ≤ ε) (hLe_100 : ε ≤ β) (ht0Impl : 0 ≤ t) (ht : t ≤ β * realInProof ^ 3) (hLoNonneg_2 : 0 ≤ lo)
     (hlo : lo ≤ β * realInProof ^ 3) (hBindNonneg_2 : 0 ≤ bindInProof) (hBindLeSubmoduleZMod : bindInProof ≤ realInProof ^ (-145 : ℤ)) (hy0 : 0 ≤ ny)
-    (hy : ny ^ 2 ≤ realInProof ^ 6) (hF0 : 0 ≤ hLamEqLamSubmodule) (hF : hLamEqLamSubmodule ^ 2 ≤ realInProof) (hValueNeZero_18 : 0 ≤ hNormIdentity_5) (hω : hNormIdentity_5 ^ 2 ≤ realInProof ^ 6 + 1) :
+    (hy : ny ^ 2 ≤ realInProof ^ 6) (hF0 : 0 ≤ hLamEqLamSubmodule) (hF : hLamEqLamSubmodule ^ 2 ≤ realInProof) (argumentInProof_431 : 0 ≤ hNormIdentity_5) (hω : hNormIdentity_5 ^ 2 ≤ realInProof ^ 6 + 1) :
     t * bindInProof + 20 * β * T ^ (-20 : ℤ) + 4 * T ^ (-9 : ℤ) * (t * hLamEqLamSubmodule + ε * ny) +
       hNormIdentity_5 * √(ε ^ 2 * ((ny + 1) * T ^ (-8 : ℤ)) + 2 * ε * (20 * β * T ^ (-20 : ℤ) + Or / (k * matrixInProof_19) + lo * bindInProof +
         β * (ny + 1) * T ^ (-8 : ℤ) + β * Or / (k * matrixInProof_19 ^ 2) + t * hLamEqLamSubmodule * (4 * T ^ (-9 : ℤ) + √(2 * Or / k) / matrixInProof_19))) ≤
@@ -59,7 +59,7 @@ theorem bindLePow {realInProof T β matrixInProof_19 k ε t lo bindInProof ny hL
   have h1 : 1 ≤ realInProof ^ 3 := one_le_pow₀ (by linarith)
   have hny : ny ≤ realInProof ^ 3 := hSqrtSq _ _ hy0 (by positivity) (by nlinarith)
   have hAddBound_16 : hLamEqLamSubmodule ≤ realInProof := hSqrtSq _ _ hF0 hu.le (by nlinarith)
-  have hSubringBound_4 : hNormIdentity_5 ≤ 2 * realInProof ^ 3 := hSqrtSq _ _ hValueNeZero_18 (by positivity) (by nlinarith)
+  have hSubringBound_4 : hNormIdentity_5 ≤ 2 * realInProof ^ 3 := hSqrtSq _ _ argumentInProof_431 (by positivity) (by nlinarith)
   have hSubringIdentity_16 : ny + 1 ≤ 2 * realInProof ^ 3 := by linarith
   have hSubringBound_5 : β ≤ 2 * ε * realInProof := by
     have := (div_le_iff₀ (by positivity : (0 : ℝ) < 2 * realInProof)).mp hε

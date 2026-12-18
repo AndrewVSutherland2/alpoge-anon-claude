@@ -17,7 +17,7 @@ theorem subringMvPolynomial_19 {r : ℕ} {A : ElimZeroCondition r} {ϖ v : submo
 omit [Fintype ι] in
 theorem intermediateFieldBound : subringInProof_5 (S.mvPolynomialInProof_3 j) (1 : PrimrecConstCondition ι) := fun p q => by rw [one_apply]; split_ifs; exacts [oneMemPow, starIdentitySubEqAddNeg]
 theorem mvPolynomialGt_32 {σ : Type} [Fintype σ] (a : Fintype.card σ ≤ S.mvPolynomialInProof_3 1) (b : Fintype.card ι ≤ S.mvPolynomialInProof_3 1) (f : ι → ι → σ) {R : ℕ} (l : S.mvPolynomialInProof_3 4 ≤ R) :
-    TotalDegreeCondition R (of fun p q => MvPolynomial.X (f p q) : Matrix ι ι (MvPolynomial σ ℤ)).det := by
+    SizeAtMost R (of fun p q => MvPolynomial.X (f p q) : Matrix ι ι (MvPolynomial σ ℤ)).det := by
   have : PureShimuraBounds.matrixInProof_9 R (of fun p q => MvPolynomial.X (f p q) : Matrix ι ι (MvPolynomial σ ℤ)).det := by
     rw [det_apply']
     refine matrixInProof_46 (matrixMonomial (R := S.mvPolynomialInProof_3 3) ?_ fun e _ => matrixInProof_46 (matrixInProof_99 (R := S.mvPolynomialInProof_3 2) (a.trans S.up) ?_ (matrixInProof_46 (submoduleMemCard a b
@@ -43,7 +43,7 @@ theorem colOfRealNeZero (hG : WithTopCondition F G) : SubringContainsSpecialLine
     Fintype.mem_piFinset.2 fun i => mem_Icc.2 (abs_le.1 (w.valuationLePow m a i))) fun m _ m' _ e => sub_eq_zero.1 (by_contra fun d => by
       have := w.pos _ d
       rw [mulVec_sub, ← w.zModMatrix, ← w.zModMatrix, sub_right_injective e, sub_self, dotProduct_zero] at this
-      exact this.false)).trans (le_trans (by simp) ((derivIdealSheafIterate_pow_le (a := 3) ((starIdentity b).trans (Nat.le_add_right _ _))
+      exact this.false)).trans (le_trans (by simp) ((pow_le_of_le_add_two (a := 3) ((starIdentity b).trans (Nat.le_add_right _ _))
         (l.trans (Nat.le_add_right _ _))).trans (((monoMvPolynomial hG.1 b).mulEqDiagonal 0 1).trans (fin hG b 1))))
   refine ⟨c, fun p a i => ?_, fun I I' β t i => ?_⟩
   · obtain ⟨u, v⟩ := w.adjoinEqTop (P := fun m => (∀ i, 0 ≤ m i) ∧ ∑ i, m i ≤ #{m' ∈ s | ∑ i, m' i < ∑ i, m i}) (by simp) (fun m a i _ k =>

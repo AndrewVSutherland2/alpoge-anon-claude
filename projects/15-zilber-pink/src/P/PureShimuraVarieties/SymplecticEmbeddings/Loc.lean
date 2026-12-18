@@ -31,7 +31,7 @@ def Loc.SubmoduleSpanCondition {n : ℕ} {L : LieLattice n} {ι : Type} [Fintype
   ∀ Γ' ≤ d.Γ, Γ'.relIndex d.Γ ≠ 0 → Γ'.relIndex d.Γ ≤ Fintype.card ι →
     (∃ π : K, π ≠ 0 ∧ ∀ γ ∈ d.Γ, DiagonalMvPolynomialCondition O (π⁻¹ • (γ.2.1 - 1)) → γ ∈ Γ') →
     ∀ x ∈ U, DiagonalMvPolynomialCondition O (d.ρ x) → β • d.ρ x ∈ Submodule.span O ((·.2.1) '' (Γ' : Set (GL (Fin n) K × GL ι K)))
-def FrameConditionCondition : Prop := ∀ n (L : LieLattice n) (ι : Type) [Fintype ι] [DecidableEq ι] (c₀ : ℕ), (pts L).Nonempty → ∃ c : ℕ,
+def FrameConditionCondition : Prop := ∀ n (L : LieLattice n) (ι : Type) [Fintype ι] [DecidableEq ι] (c₀ : ℕ), (periodPoints L).Nonempty → ∃ c : ℕ,
   ∀ (O : ValuationSubring ℂ) β U (d : Loc L ι c₀ O β U), d.SubmoduleSpanCondition → submonoidInProof_5 L O ((c.factorial * β) ^ c) U
 
 end PureShimura.MatrixLieAlgebras

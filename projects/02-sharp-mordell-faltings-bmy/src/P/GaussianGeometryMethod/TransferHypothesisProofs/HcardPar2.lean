@@ -15,7 +15,7 @@ private theorem powIdentity_50 {J : ℝ} (hJImpl : 0 ≤ J) (k : ℕ) :
 private theorem powLeExp_18 {u : ℕ} (hu : 5 ≤ u) :
     ((2 ^ (u + 2) : ℕ) : ℝ) ≤ Real.exp u := by
   have hl := Real.log_two_lt_d9
-  have hAlgebraMapNeZero : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have argumentInProof_405 : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hu' : (5 : ℝ) ≤ u := by exact_mod_cast hu
   have hle : ((u + 2 : ℕ) : ℝ) * Real.log 2 ≤ u := by
     push_cast
@@ -46,11 +46,11 @@ private theorem binEntropyLePow_4 {u N x t q : ℝ} (hu : 100 ≤ u) (hN : 1 ≤
     calc q = √q * √q := hss.symm
       _ ≤ √q * 1 := mul_le_mul_of_nonneg_left hs1 hs0
       _ = √q := mul_one _
-  have subNeZero : Real.exp (-5 * t) ^ 2 = Real.exp (-10 * t) := by
+  have argumentInProof_440 : Real.exp (-5 * t) ^ 2 = Real.exp (-10 * t) := by
     rw [← Real.exp_nat_mul]
     ring_nf
   have hsq : √q ≤ 18 * Real.exp (-5 * t) :=
-    Real.sqrt_le_iff.2 ⟨by positivity, by rw [mul_pow, subNeZero]; linarith [Real.exp_pos (-10 * t)]⟩
+    Real.sqrt_le_iff.2 ⟨by positivity, by rw [mul_pow, argumentInProof_440]; linarith [Real.exp_pos (-10 * t)]⟩
   have hY : Real.binEntropy q + q * (x * (11 * t)) ≤ 18 * t ^ 2 * Real.exp (-5 * t) :=
     calc Real.binEntropy q + q * (x * (11 * t)) ≤ 2 * √q + √q * (x * (11 * t)) :=
           add_le_add (ArithmeticProofFramework.ResidueGeometry.AbsSubLeExpectEqSumDivCardTheory.binEntropyLeMul hq0Impl hq1Impl)

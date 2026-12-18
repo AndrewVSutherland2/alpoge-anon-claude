@@ -47,9 +47,9 @@ theorem matrixBound_94 (hConstBound : limInProof_3 ≤ 𝔟) {z z' : M.F} (h : �
     limInProof_3.matrixInProof_209 g z' q - limInProof_3.matrixInProof_209 g z q ≤ 𝔟.matrixInProof_209 g z' q - 𝔟.matrixInProof_209 g z q := by
   rw [matrixEqStep, matrixEqStep]
   refine integral_mono (limInProof_3.integrableGtStep_11 g q z' z) (𝔟.integrableGtStep_11 g q z' z) fun a => ?_
-  have le := RealValuedLattice.relBound_3 (inf_le_inf_left (𝔟.supportMemIdeal g q) ((subTopUniqueLe fun _ => h _ :
-    (subInProof_25 z q).step a ≤ (subInProof_25 z' q).step a))) (limInProof_3.supportMemIdeal g q)
-  simp only [RealValuedLattice.rel, inf_right_comm _ _ (limInProof_3.supportMemIdeal g q), inf_eq_right.2 (supportMemIdeal_mono hConstBound g q)] at le
+  have le := RealValuedLattice.relBound_3 (inf_le_inf_left (𝔟.truncComap g q) ((subTopUniqueLe fun _ => h _ :
+    (subInProof_25 z q).step a ≤ (subInProof_25 z' q).step a))) (limInProof_3.truncComap g q)
+  simp only [RealValuedLattice.rel, inf_right_comm _ _ (limInProof_3.truncComap g q), inf_eq_right.2 (truncComap_mono hConstBound g q)] at le
   exact sub_le_sub_iff.2 ((add_comm _ _).trans_le (sub_le_sub_iff.1 le))
 
 theorem matrixIdentity_298 {g' : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (hg' : g'.det ≠ 0) {a : K}

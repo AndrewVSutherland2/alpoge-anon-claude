@@ -197,9 +197,9 @@ theorem univLeLog (v : Fin k) :
     have h3 : (harmonic k : ℝ) = ∑ j ∈ Finset.range k, (1 : ℝ) / (j + 1) := by
       simp [harmonic]
     linarith
-  have differentiableOnEqExp : Real.log (Real.exp 1 * k) = 1 + Real.log k := by
+  have argumentInProof_397 : Real.log (Real.exp 1 * k) = 1 + Real.log k := by
     rw [Real.log_mul (Real.exp_pos 1).ne' (by positivity), Real.log_exp]
-  rw [← hsplit, hPs, hQs, differentiableOnEqExp]
+  rw [← hsplit, hPs, hQs, argumentInProof_397]
   have := sumLeRange_4 P hP1
   have := sumLeRange_4 Q hQ1Impl
   linarith [hH P.card hPc, hH Q.card hQc]

@@ -18,22 +18,22 @@ structure MetricSpaceCountablePolynomialDep (A : ArithmeticGaussianGeometry) : T
   P : Type
   [endInProof_4 : MetricSpace P]
   [countablePolynomial : IsCompleteCAT0 P]
-  [depInProof_5 : MulAction subgroupEquiv P]
-  [hEvalDistinctEqPull : IsIsometricSMul subgroupEquiv P]
+  [depInProof_5 : MulAction mixedRenamingGroup P]
+  [hEvalDistinctEqPull : IsIsometricSMul mixedRenamingGroup P]
   o : P
-  hOIdentity : ∀ g : subgroupEquiv, g • o = o
+  hOIdentity : ∀ g : mixedRenamingGroup, g • o = o
   ν : A.M.F → P
   b : A.M.F → P → ℝ
 attribute [instance] MetricSpaceCountablePolynomialDep.endInProof_4 MetricSpaceCountablePolynomialDep.countablePolynomial MetricSpaceCountablePolynomialDep.depInProof_5 MetricSpaceCountablePolynomialDep.hEvalDistinctEqPull
 
 structure MetricSpaceCountablePolynomialDep.ModelCondition {A : ArithmeticGaussianGeometry} (T : MetricSpaceCountablePolynomialDep A) : Prop where
-  subgroupEquiv_5 : ∀ (g : subgroupEquiv) y, T.ν (g • y) = g • T.ν y
+  subgroupEquiv_5 : ∀ (g : mixedRenamingGroup) y, T.ν (g • y) = g • T.ν y
   hDistBound : ∀ y y', dist (T.ν y) (T.ν y') ≤ dist y y'
   hDistIdentity_3 : ∀ y, dist (T.ν y) T.o = RadialMetricAction.radius y.shiftByNegFirstMoment
   distSubZero : ∀ y, IsCompleteCAT0.IsGeodesicallyConcave (T.b y)
   valueEqZero_54 : ∀ y, T.b y T.o = 0
   natAbsEqMul : ∀ (t : ℝ≥0) y p, T.b (t • y) p = t * T.b y p
-  subgroupEquiv_6 : ∀ (g : subgroupEquiv) y p, T.b (g • y) (g • p) = T.b y p
+  subgroupEquiv_6 : ∀ (g : mixedRenamingGroup) y p, T.b (g • y) (g • p) = T.b y p
   subLeDist_3 : ∀ y y' p q, (T.b y p - T.b y' p) - (T.b y q - T.b y' q) ≤ dist y y' * dist p q
   matrixBound_9 : ∀ y z, RadialMetricAction.conePairing y.shiftByNegFirstMoment z.shiftByNegFirstMoment ≤ T.b y (T.ν z)
   hDistBound_4 : ∀ y p, dist p (T.ν y) ^ 2 ≤ dist p T.o ^ 2 + RadialMetricAction.radius y ^ 2 - 2 * T.b y p

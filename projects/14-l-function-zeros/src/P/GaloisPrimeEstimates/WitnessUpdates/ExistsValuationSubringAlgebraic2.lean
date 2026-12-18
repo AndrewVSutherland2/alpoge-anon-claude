@@ -64,7 +64,7 @@ theorem existsValuationSubringAlgebraic_2 (hH : NeZeroMeasurableConditionConditi
   have hτ : ∀ α, Fintype.card w.D * (argumentInProof_130 (finiteTypeEqSpec α) : ℝ) / argumentInProof_130 (pos α) ≤ sc.τ / 4 := by
     intro α
     have hq : (0 : ℝ) < argumentInProof_130 (pos α) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne _)
-    have hValueEqZero_30 : (0 : ℝ) ≤ argumentInProof_130 (finiteTypeEqSpec α) := by positivity
+    have argumentInProof_427 : (0 : ℝ) ≤ argumentInProof_130 (finiteTypeEqSpec α) := by positivity
     rw [div_le_iff₀ hq]
     have logInProof_149 : g.β * realInProof ≥ 100 := by nlinarith
     have toIntegerInProof : (g.β * realInProof) ^ 3 ≥ 4 * g.β * realInProof := by
@@ -77,7 +77,7 @@ theorem existsValuationSubringAlgebraic_2 (hH : NeZeroMeasurableConditionConditi
       linarith
     have hkeyImpl := houseInProof_19 α
     have inlInProof_57 : 0 ≤ sc.τ := le_trans (by positivity) hArithmeticActionMemSubmodule
-    nlinarith [mul_le_mul_of_nonneg_left hkeyImpl inlInProof_57, mul_le_mul_of_nonneg_right hd hValueEqZero_30]
+    nlinarith [mul_le_mul_of_nonneg_left hkeyImpl inlInProof_57, mul_le_mul_of_nonneg_right hd argumentInProof_427]
   have hpr' : ∀ α, eventProbability (fun o => w.submoduleInProof_5 1 (IsGaloisNeZeroTheory_4.submoduleExpIdentity_15 w X pos W α) o ≠
       w.submoduleInProof_5 1 (X₀ α) o + (s : 𝓞 L) * w.submoduleInProof_5 1 (Z α) o) ≤ sc.τ / 4 := fun α => (hpr α).trans (hτ α)
   have hchain : dist (w.resInProof p (K.U.rationalPointEqOne (fun α => argumentInProof_130 (pos α)) (K.inlInrLeSelfPow hpos) (IsGaloisNeZeroTheory_4.submoduleExpIdentity_15 w X pos W)))

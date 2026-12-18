@@ -29,7 +29,7 @@ theorem bijectiveAevalIdentity_2 {R : Type*} [CommRing R] [Finite R] (r : ℕ) (
   have hs : Function.Surjective (ProjectiveLineCones.matrixInProof_53 r s).mulVec := Matrix.mulVec_surjective_iff_isUnit.2 hu
   exact ⟨Finite.injective_iff_surjective.2 hs, hs⟩
 
-theorem finRangeReverse_zero {K : Type} [Field K] (W : GaussianGeometry K) (B : Fin (0 + 1) → FamElimInrDepNilData) (ϱ : ℝ≥0)
+theorem finRangeReverse_zero {K : Type} [Field K] (W : GaussianGeometry K) (B : Fin (0 + 1) → RenamedBlock) (ϱ : ℝ≥0)
     (y : W.M.F) : ArtinLSeries.GaloisConjugateShifts.finRangeReverse W B ϱ y = ArtinLSeries.GaloisConjugateShifts.toExtLeMatrix W (B 0) ϱ y := by
   first | rfl | simp [ArtinLSeries.GaloisConjugateShifts.finRangeReverse, List.finRange_succ] | simp [ArtinLSeries.GaloisConjugateShifts.finRangeReverse]
 
@@ -47,7 +47,7 @@ theorem distLePow_55 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularConditi
     (hcard : (Fintype.card (κ × Fin (r + 1) × w.D) : ℝ) ≤ S) (hbig : PrimePowersLe ω S n q₂)
     (finiteIndexInProof_34 : MatrixPosCardBitsData ω S n fun _ : κ × Fin (r + 1) × w.D => q₃) (v : ℤ)
     (Z : κ × Fin (r + 1) → MixedSampleSpace → expIdentity w.D q₂) (U : κ × Fin (r + 1) → MixedSampleSpace → expIdentity w.D m)
-    (hZU : IsUniformLocal (pairVariables (fun o ν => Z ν o) fun o ν => U ν o)) (evalFinrankIdentity : FamElimInrDepNilData) (topInProof_63 : evalFinrankIdentity.Is fun o ν => U ν o)
+    (hZU : IsUniformLocal (pairVariables (fun o ν => Z ν o) fun o ν => U ν o)) (evalFinrankIdentity : RenamedBlock) (topInProof_63 : evalFinrankIdentity.Is fun o ν => U ν o)
     (hoff : evalFinrankIdentity.LocSetoidCondition fun o ν => Z ν o) {P : Nat.Primes} (hP : P ∈ ω.S)
     (F₀ : κ × Fin (r + 1) → MixedSampleSpace → w.D → ZMod ((P : ℕ) ^ n))
     (Q : κ × Fin (r + 1) → MixedSampleSpace → w.D → Fin (q₂ / (P : ℕ) ^ n))
@@ -118,18 +118,18 @@ theorem distLePow_55 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularConditi
       simp only [expIdentity, Fintype.card_prod, Fintype.card_fun, ZMod.card, Fintype.card_fin]
       ring
     rw [cardInProof_126, Nat.cast_pow, Real.log_pow]
-    have hAlgebraMapNeZero : 0 ≤ Real.log (q₃ : ℝ) := Real.log_nonneg (by exact_mod_cast NeZero.one_le)
+    have argumentInProof_405 : 0 ≤ Real.log (q₃ : ℝ) := Real.log_nonneg (by exact_mod_cast NeZero.one_le)
     by_cases hNeInProof : Nonempty (κ × Fin (r + 1) × w.D)
     · have hl : Real.log (q₃ : ℝ) ≤ S := (finiteIndexInProof_34 hNeInProof.some).1
       calc (Fintype.card (κ × Fin (r + 1) × w.D) : ℝ) * Real.log q₃ ≤ S * S :=
-            mul_le_mul hcard hl hAlgebraMapNeZero (by linarith)
+            mul_le_mul hcard hl argumentInProof_405 (by linarith)
         _ = S ^ 2 := by ring
     · rw [Fintype.card_eq_zero_iff.2 (not_nonempty_iff.1 hNeInProof)]
       simp only [Nat.cast_zero, zero_mul]
       positivity
   have hB' : ∀ l : Fin (0 + 1), evalFinrankIdentity.Is (pairVariables T fun o (x : {x : Fin (0 + 1) × κ // x.1 < l}) => X x o) := by
     intro l
-    unfold FamElimInrDepNilData.Is at topInProof_63 ⊢
+    unfold RenamedBlock.Is at topInProof_63 ⊢
     rw [← topInProof_63]
     refine Setoid.ext fun a b => ?_
     rw [Setoid.ker_def, Setoid.ker_def]

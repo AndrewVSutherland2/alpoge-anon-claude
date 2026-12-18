@@ -73,7 +73,7 @@ theorem distBound_17 (x x' y : W.M.F) : dist (x ⊞₂ y) (x' ⊞₂ y) ≤ dist
   simpa using distBound x y x' y
 theorem distBound_18 (x y y' : W.M.F) : dist (x ⊞₂ y) (x ⊞₂ y') ≤ dist y y' := by
   simpa using distBound x y x y'
-theorem spanLeCard (x y : W.M.F) : radius (x ⊞₂ y) ≤ radius x + radius y := by
+theorem radius_box_le_add (x y : W.M.F) : radius (x ⊞₂ y) ≤ radius x + radius y := by
   have := distBound x y 0 0
   rwa [boxEqTop] at this
 theorem distBound_57 {g : mixedRenamingGroup} {Z : MixedSampleSpace → Γ} (h : IsDeterminedBy (moveVar g Z) Z) (h' : IsDeterminedBy Z (moveVar g Z))

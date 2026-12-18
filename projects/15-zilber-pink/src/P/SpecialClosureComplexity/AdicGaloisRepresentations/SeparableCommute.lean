@@ -80,8 +80,8 @@ theorem den (o : D.IntegralIdentityLogCondition 𝔱 x) {δ : FlipCondition D.n 
     rw [mul_assoc, mul_assoc g, map_mul, map_mul _ g, e, zero_mul, zero_mulVec, ← mulVec_mulVec, map_sub, aeval_X, aeval_C, sub_mulVec,
       sub_eq_zero, map_natCast, smul_mulVec, natCast_mulVec] at this
     exact smul_right_injective _ q this
-  · have a1 : ((N : ℚ) • δ)ᵀ * isKillingDistinct D.L ℚ = isKillingDistinct D.L ℚ * (N : ℚ) • δ⁻¹ := by
-      rw [transpose_smul, smul_mul_assoc, mul_smul_comm, ← mul_one (_ * isKillingDistinct D.L ℚ), ← i, ← mul_assoc, MvPolynomialIsHomogeneousCondition.isKillingDistinct h.1 i]
+  · have a1 : ((N : ℚ) • δ)ᵀ * killingMatrix D.L ℚ = killingMatrix D.L ℚ * (N : ℚ) • δ⁻¹ := by
+      rw [transpose_smul, smul_mul_assoc, mul_smul_comm, ← mul_one (_ * killingMatrix D.L ℚ), ← i, ← mul_assoc, MvPolynomialIsHomogeneousCondition.isKillingDistinct h.1 i]
     have a2 : ((N : ℚ) • δ⁻¹) *ᵥ y = (N : ℚ) • y := by
       rw [smul_mulVec]
       congr 1

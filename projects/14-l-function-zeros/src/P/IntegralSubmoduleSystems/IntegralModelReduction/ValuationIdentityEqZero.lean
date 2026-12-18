@@ -68,7 +68,7 @@ theorem monotoneGtValuationIdentity {𝔟 : SaturatedFamily M} (h : 𝔟.HasFini
   refine monotone_nat_of_le_succ fun q => ?_
   have hsplit := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc (AlgebraicClosureZMod P) q (q + 1)) (Z.resSub_2 𝔟 x (q + 1))
   rw [Z.truncIdentity_13] at hsplit
-  have hJImpl := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc (AlgebraicClosureZMod P) q (q + 1)) ((Z.resInProof_4 𝔟).supportMemIdeal (toZeroMatrix x) (q + 1))
+  have hJImpl := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc (AlgebraicClosureZMod P) q (q + 1)) ((Z.resInProof_4 𝔟).truncComap (toZeroMatrix x) (q + 1))
   rw [(Z.resInProof_4 𝔟).truncIdentity hg (Nat.le_succ q), (Z.resInProof_4 𝔟).mulIdentity_17 hg, (Z.resInProof_4 𝔟).mulIdentity_17 hg,
     (Z.resIdentity_11 h).2.1] at hJImpl
   have hk := FiniteMassSubmoduleSystem.strictMono_rank.monotone

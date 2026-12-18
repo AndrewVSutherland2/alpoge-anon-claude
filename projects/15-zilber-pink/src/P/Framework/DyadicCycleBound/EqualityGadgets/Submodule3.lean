@@ -97,9 +97,9 @@ lemma sumIdentity_275 {A B : Type} [Fintype A] [Fintype B] (H : A → A → B �
     (f := fun p q => H p.1 p.2 q.1 q.2)
   simpa only [Fintype.sum_prod_type] using this
 
-lemma cutOutInWeightGtAddSubgroup_3 (P : MatrixSubmoduleGoodFailData x' w) (c : Fin (x' + 1)) : SplitRankLe (fun q : Bool × Bool × addSubgroupInProof x' w => q.2.1)
+lemma cutOutInWeightGtAddSubgroup_3 (P : MatrixSubmoduleGoodFailData x' w) (c : Fin (x' + 1)) : SplitRankLeTwoPow (fun q : Bool × Bool × addSubgroupInProof x' w => q.2.1)
     (w + 2 * ((x' + 1 - c) * w)) fun y => hat P c (addSubgroupInProof_44 y) := by
-  have key : ∀ θ t₀ t₁, SplitRankLe (fun q : Bool × Bool × addSubgroupInProof x' w => q.2.1) (0 + 0) fun y =>
+  have key : ∀ θ t₀ t₁, SplitRankLeTwoPow (fun q : Bool × Bool × addSubgroupInProof x' w => q.2.1) (0 + 0) fun y =>
       (∑ f₀, P c 0 θ (fun q => y (false, false, q)) f₀ t₀ * P c 1 θ (fun q => y (true, false, q)) f₀ t₁) *
         ∑ f₁, P c 2 θ (fun q => y (true, true, q)) f₁ t₁ * P c 3 θ (fun q => y (false, true, q)) f₁ t₀ :=
     fun θ t₀ t₁ => (cutOutInWeightGt_3 (fun q : addSubgroupInProof x' w => ((false, false, q) : Bool × Bool × addSubgroupInProof x' w)) (fun q => (true, false, q))
@@ -118,7 +118,7 @@ lemma cutOutInWeightGtAddSubgroup_3 (P : MatrixSubmoduleGoodFailData x' w) (c : 
   · simp [Fintype.card_prod, addSubgroupInProof]
     ring
 
-lemma cutOutInWeightGtAddSubgroup_2 (G : (Fin 4 → addSubgroupInProof x' w → F) → submoduleInProof_3) : SplitRankLe (fun q : Bool × Bool × addSubgroupInProof x' w => q.2.1) (2 * (x' * w))
+lemma cutOutInWeightGtAddSubgroup_2 (G : (Fin 4 → addSubgroupInProof x' w → F) → submoduleInProof_3) : SplitRankLeTwoPow (fun q : Bool × Bool × addSubgroupInProof x' w => q.2.1) (2 * (x' * w))
     fun y => G (addSubgroupInProof_44 y) := by
   have h := cutOutInWeightGt_2 (sd := fun q : Bool × Bool × addSubgroupInProof x' w => q.2.1)
     (fun a : Bool × addSubgroupInProof x' w => ((a.1, true, a.2) : Bool × Bool × addSubgroupInProof x' w)) true (fun _ => rfl)
@@ -257,7 +257,7 @@ theorem embeddingNonemptyOfCardLe_5 (hx : x' ≤ x) (hs : w ≤ s) : AddSubgroup
         simp only [Fintype.card_prod, Fintype.card_bool, Fintype.card_fin]
         push_cast
         nlinarith
-    · refine SplitRankLe.aevalIff.congr fun y => ?_
+    · refine SplitRankLeTwoPow.aevalIff.congr fun y => ?_
       by_contra hNeInProof
       exact ha (aEqElimInl S e e' hNeInProof)
 

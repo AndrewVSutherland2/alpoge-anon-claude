@@ -52,11 +52,11 @@ private theorem posLogEqLog [NumberField F] (w : FinitePlace F) {x : F}
     exact max_eq_left (Real.log_nonpos (apply_nonneg w x) hle)
   · right
     have h1Impl : (1 : ℝ) ≤ ((-e : ℤ) : ℝ) := by exact_mod_cast (by omega : (1 : ℤ) ≤ -e)
-    have differentiableOnEqExp : Real.log (w x) =
+    have argumentInProof_397 : Real.log (w x) =
         ((-e : ℤ) : ℝ) * Real.log (Ideal.absNorm w.maximalIdeal.asIdeal : ℝ) := by
       rw [he, Real.log_zpow]
-    have hnn : 0 ≤ Real.log (w x) := by rw [differentiableOnEqExp]; exact mul_nonneg (by linarith) hLogBound_38
-    rw [show Real.posLog (w x) = Real.log (w x) from max_eq_right hnn, differentiableOnEqExp]
+    have hnn : 0 ≤ Real.log (w x) := by rw [argumentInProof_397]; exact mul_nonneg (by linarith) hLogBound_38
+    rw [show Real.posLog (w x) = Real.log (w x) from max_eq_right hnn, argumentInProof_397]
     nlinarith
 
 theorem powLePowRightMax : ModelNumberFieldCondition := by

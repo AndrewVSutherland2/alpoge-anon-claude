@@ -52,12 +52,12 @@ theorem intCast_le_uniformizer {w : FinitePlace k} {π : k} (hπ : order w π = 
 theorem maximalIdealPos {P : FinitePlace F} {w : FinitePlace k} {π : k} {e : ℤ}
     (hP : AlgebraMapDefsCondition P w) (hπ : order w π = 1) (he : order P (algebraMap k F π) = e) :
     0 < e ∧ P.maximalIdeal.asIdeal ^ (e.toNat - 1) ∣ differentIdeal ℤ (𝓞 F) := by
-  obtain ⟨m, hm, hMvPolynomialEqZero_2⟩ := hP
+  obtain ⟨m, hm, argumentInProof_415⟩ := hP
   have h0 : π ≠ 0 := by rintro rfl; simp [hahnSeriesEqZero_2] at hπ
   have h0Impl : algebraMap k F π ≠ 0 := (map_ne_zero _).mpr h0
   have mvPolynomialInProof_37 := maximalIdealEqWithZero P h0Impl he
   have hlt : P (algebraMap k F π) < 1 := by
-    rw [hMvPolynomialEqZero_2]; exact pow_lt_one₀ (apply_nonneg w π) (oneStrictBound_25 hπ) hm.ne'
+    rw [argumentInProof_415]; exact pow_lt_one₀ (apply_nonneg w π) (oneStrictBound_25 hπ) hm.ne'
   have hEPos : 0 < e := by
     rw [← map_one P, maximalIdealIff_9, mvPolynomialInProof_37, map_one, ← WithZero.exp_zero,
       WithZero.exp_lt_exp] at hlt
@@ -77,13 +77,13 @@ theorem maximalIdealPos {P : FinitePlace F} {w : FinitePlace k} {π : k} {e : �
       rw [← map_one P, maximalIdealIff_9, map_one]
       simpa using this
     have hInstFintypeNeZero : P (n : F) = w (n : k) ^ m := by
-      rw [← hMvPolynomialEqZero_2, map_intCast (algebraMap k F)]
+      rw [← argumentInProof_415, map_intCast (algebraMap k F)]
     have hwn : w (n : k) < 1 := by
       by_contra hc
       rw [not_lt] at hc
       exact absurd (hInstFintypeNeZero ▸ hAddBound_16) (not_lt.mpr (one_le_pow₀ hc))
     have hle : P (n : F) ≤ P (algebraMap k F π) := by
-      rw [hInstFintypeNeZero, hMvPolynomialEqZero_2]
+      rw [hInstFintypeNeZero, argumentInProof_415]
       exact pow_le_pow_left₀ (apply_nonneg w _) (intCast_le_uniformizer hπ n hwn) m
     rw [maximalIdealIff_7, mvPolynomialInProof_37] at hle
     have hcast : ((n : 𝓞 F) : F) = (n : F) := by simp
@@ -130,8 +130,8 @@ theorem keyMaximalIdeal : NumberFieldFinitePlaceCondition_5 := by
   have key : ∀ P ∈ s,
       0 < e P ∧ P.maximalIdeal.asIdeal ^ ((e P).toNat - 1) ∣ differentIdeal ℤ (𝓞 F) := by
     intro P hP
-    obtain ⟨w, π, hMvPolynomialEqZero_2, hπ, he⟩ := h P hP
-    exact maximalIdealPos hMvPolynomialEqZero_2 hπ he
+    obtain ⟨w, π, argumentInProof_415, hπ, he⟩ := h P hP
+    exact maximalIdealPos argumentInProof_415 hπ he
   have hdvd : (∏ P ∈ s, P.maximalIdeal.asIdeal ^ ((e P).toNat - 1)) ∣ differentIdeal ℤ (𝓞 F) :=
     Finset.prod_dvd_of_coprime (fun P _ Q _ hPQ => isCoprimeMaximalIdeal hPQ _ _) fun P hP => (key P hP).2
   have hsum := logBound_83 s (fun P => (e P).toNat - 1) hdvd

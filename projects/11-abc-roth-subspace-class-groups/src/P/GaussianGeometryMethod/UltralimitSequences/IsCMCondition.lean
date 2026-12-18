@@ -14,17 +14,17 @@ namespace ArithmeticProofFramework.Ultralimits
 namespace UltrafilterFilterAtTopUniformOnData
 open IndexOfDiscreteTheory OfDiscreteFiniteIcoTheory
 variable {R : UltrafilterFilterAtTopUniformOnData} {κ τ : Type} [Fintype κ] [Fintype τ]
-structure IsCMCondition (R : UltrafilterFilterAtTopUniformOnData) (X Y : κ → submoduleProjectiveVarieties) (W : τ → submoduleProjectiveVarieties) (x y : ℕ → ℝ) (w : τ → ℕ → ℝ) (u : ℕ → ℕ) : Prop where
+structure IsCMCondition (R : UltrafilterFilterAtTopUniformOnData) (X Y : κ → IntVariableSeq) (W : τ → IntVariableSeq) (x y : ℕ → ℝ) (w : τ → ℕ → ℝ) (u : ℕ → ℕ) : Prop where
   hElimGt : R.LocMeasureCondition_2 (Sum.elim X (Sum.elim Y W)) (Sum.elim (fun _ => x) (Sum.elim (fun _ => y) w))
   idealQuotient : ∀ᶠ i in (R.U : Filter ℕ), x i = y i + 2 * Real.log (R.J i)
   hLogBound_4 : ∀ᶠ i in (R.U : Filter ℕ), 2 ≤ u i ∧ Real.log (u i) + Real.log (R.J i) ≤ y i
-  depth : 0 < R.logHeightLeFinrank_2 fun i => Real.log (u i)
+  depth : 0 < R.scaledUltralimit fun i => Real.log (u i)
   transLt : R.FilterLogCondition y
   size : R.FilterLogCondition fun i => x i + Real.log (u i)
-variable {X Y : κ → submoduleProjectiveVarieties} {W : τ → submoduleProjectiveVarieties} {x y w u}
+variable {X Y : κ → IntVariableSeq} {W : τ → IntVariableSeq} {x y w u}
 
 private theorem IsCMCondition.tendstoGtLog_27 (h : R.IsCMCondition X Y W x y w u) : Tendsto (fun i => Real.log (u i) / R.J i)
-    (R.U : Filter ℕ) (𝓝 (R.logHeightLeFinrank_2 fun i => Real.log (u i))) := by
+    (R.U : Filter ℕ) (𝓝 (R.scaledUltralimit fun i => Real.log (u i))) := by
   obtain ⟨c, -, hc⟩ := h.transLt.2
   refine (FilterExpCondition_2.filterGtLog ⟨c, ?_⟩).1
   filter_upwards [hc, h.hLogBound_4, oneLeLog_13] with i hc hu hJImpl
@@ -33,7 +33,7 @@ private theorem IsCMCondition.tendstoGtLog_27 (h : R.IsCMCondition X Y W x y w u
   linarith [hu.2]
 
 private theorem IsCMCondition.tendstoGtFilter_5 (h : R.IsCMCondition X Y W x y w u) :
-    Tendsto (fun i => x i / R.J i) (R.U : Filter ℕ) (𝓝 (R.logHeightLeFinrank_2 y)) := by
+    Tendsto (fun i => x i / R.J i) (R.U : Filter ℕ) (𝓝 (R.scaledUltralimit y)) := by
   have := h.transLt.tendstoGtAtTop_5.add (tendstoGtLog_8.const_mul 2)
   rw [mul_zero, add_zero] at this
   refine this.congr' (h.idealQuotient.mono fun i hi => ?_)
@@ -41,12 +41,12 @@ private theorem IsCMCondition.tendstoGtFilter_5 (h : R.IsCMCondition X Y W x y w
 
 private theorem IsCMCondition.tendstoGtLog_20 (h : R.IsCMCondition X Y W x y w u) {z : ℕ → ℝ} {t : ℝ}
     (hz : Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 t)) :
-    Tendsto (fun i => (z i + Real.log (u i)) / R.J i) (R.U : Filter ℕ) (𝓝 (t + R.logHeightLeFinrank_2 fun i => Real.log (u i))) := by
+    Tendsto (fun i => (z i + Real.log (u i)) / R.J i) (R.U : Filter ℕ) (𝓝 (t + R.scaledUltralimit fun i => Real.log (u i))) := by
   simpa only [add_div] using hz.add h.tendstoGtLog_27
 
 private theorem IsCMCondition.tendstoGtLog_21 (h : R.IsCMCondition X Y W x y w u) {z : ℕ → ℝ} {t : ℝ}
     (hz : Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 t)) :
-    Tendsto (fun i => (z i - Real.log (u i)) / R.J i) (R.U : Filter ℕ) (𝓝 (t - R.logHeightLeFinrank_2 fun i => Real.log (u i))) := by
+    Tendsto (fun i => (z i - Real.log (u i)) / R.J i) (R.U : Filter ℕ) (𝓝 (t - R.scaledUltralimit fun i => Real.log (u i))) := by
   simpa only [sub_div] using hz.sub h.tendstoGtLog_27
 
 private theorem IsCMCondition.oneLeExp_8 (h : R.IsCMCondition X Y W x y w u) : ∀ᶠ i in (R.U : Filter ℕ), 1 ≤ u i ∧
@@ -77,31 +77,31 @@ private theorem IsCMCondition.logGt_2 (h : R.IsCMCondition X Y W x y w u) : R.Fi
   · filter_upwards [hx, h.idealQuotient, oneLeLog_13] with i h₁ h₂ h₃
     linarith
 
-private theorem zIdentity_49 (Z : submoduleProjectiveVarieties) : coeffEqSupport (fun _ => 1) • Z = Z := by
+private theorem zIdentity_49 (Z : IntVariableSeq) : castNatSeq (fun _ => 1) • Z = Z := by
   funext i ω
   simp
 
 theorem IsCMCondition.addGtLog_3 (h : R.IsCMCondition X Y W x y w u) (k : κ) :
-    R.MeasureUniformOnCondition (X k + coeffEqSupport u • Y k) fun i => y i + Real.log (u i) := by
+    R.MeasureUniformOnCondition (X k + castNatSeq u • Y k) fun i => y i + Real.log (u i) := by
   have := addGtLog_4 h.hElimGt (α := .inr (.inl k)) (γ := .inl k) (by simp) (a := fun _ => 1)
     (Eventually.of_forall fun i => Nat.coprime_one_left (u i)) h.oneLeExp_4 h.logGt_2
   rwa [zIdentity_49, add_comm] at this
 theorem IsCMCondition.addGtLog_2 (h : R.IsCMCondition X Y W x y w u) (k : κ) :
-    R.MeasureUniformOnCondition (coeffEqSupport u • X k + Y k) fun i => x i + Real.log (u i) := by
+    R.MeasureUniformOnCondition (castNatSeq u • X k + Y k) fun i => x i + Real.log (u i) := by
   have := addGtLog_4 h.hElimGt (α := .inl k) (γ := .inr (.inl k)) (by simp) (a := fun _ => 1)
     (Eventually.of_forall fun i => Nat.coprime_one_left (u i)) h.oneLeExp_8 h.size
   rwa [zIdentity_49] at this
-theorem IsCMCondition.logIdentity_32 (h : R.IsCMCondition X Y W x y w u) : R.logHeightLeFinrank_2 (fun i => Real.log (u i)) ≤ R.logHeightLeFinrank_2 y ∧ R.logHeightLeFinrank_2 x = R.logHeightLeFinrank_2 y ∧
-    R.logHeightLeFinrank_2 (fun i => x i + Real.log (u i)) = R.logHeightLeFinrank_2 y + R.logHeightLeFinrank_2 (fun i => Real.log (u i)) ∧
-    R.logHeightLeFinrank_2 (fun i => y i + Real.log (u i)) = R.logHeightLeFinrank_2 y + R.logHeightLeFinrank_2 fun i => Real.log (u i) := by
+theorem IsCMCondition.logIdentity_32 (h : R.IsCMCondition X Y W x y w u) : R.scaledUltralimit (fun i => Real.log (u i)) ≤ R.scaledUltralimit y ∧ R.scaledUltralimit x = R.scaledUltralimit y ∧
+    R.scaledUltralimit (fun i => x i + Real.log (u i)) = R.scaledUltralimit y + R.scaledUltralimit (fun i => Real.log (u i)) ∧
+    R.scaledUltralimit (fun i => y i + Real.log (u i)) = R.scaledUltralimit y + R.scaledUltralimit fun i => Real.log (u i) := by
   refine ⟨le_of_tendsto_of_tendsto h.tendstoGtLog_27 h.transLt.tendstoGtAtTop_5 ?_, limsupENNRealIdentity h.tendstoGtFilter_5,
     limsupENNRealIdentity (h.tendstoGtLog_20 h.tendstoGtFilter_5), limsupENNRealIdentity (h.tendstoGtLog_20 h.transLt.tendstoGtAtTop_5)⟩
   filter_upwards [h.hLogBound_4, oneLeLog_13, valuePos_18] with i hu hl hJImpl
   exact div_le_div_of_nonneg_right (by linarith [hu.2]) hJImpl.le
 theorem IsCMCondition.subfieldGtElim (h : R.IsCMCondition X Y W x y w u) :
-    R.subfieldInProof_2 (Sum.elim (fun k => X k + coeffEqSupport u • Y k) (Sum.elim Y W))
-      (Sum.elim (fun _ => R.logHeightLeFinrank_2 y + R.logHeightLeFinrank_2 fun i => Real.log (u i))
-        (Sum.elim (fun _ => R.logHeightLeFinrank_2 y - R.logHeightLeFinrank_2 fun i => Real.log (u i)) fun β => R.logHeightLeFinrank_2 (w β))) := by
+    R.subfieldInProof_2 (Sum.elim (fun k => X k + castNatSeq u • Y k) (Sum.elim Y W))
+      (Sum.elim (fun _ => R.scaledUltralimit y + R.scaledUltralimit fun i => Real.log (u i))
+        (Sum.elim (fun _ => R.scaledUltralimit y - R.scaledUltralimit fun i => Real.log (u i)) fun β => R.scaledUltralimit (w β))) := by
   have hswap : R.LocMeasureCondition_2 (Sum.elim Y (Sum.elim X W)) (Sum.elim (fun _ => y) (Sum.elim (fun _ => x) w)) := by
     let e : κ ⊕ κ ⊕ τ → κ ⊕ κ ⊕ τ := Sum.elim (fun k => .inr (.inl k)) (Sum.elim .inl fun β => .inr (.inr β))
     have he : Function.Involutive e := by rintro (k | k | β) <;> rfl
@@ -109,15 +109,15 @@ theorem IsCMCondition.subfieldGtElim (h : R.IsCMCondition X Y W x y w u) :
   simpa only [add_comm (X _)] using
     subfieldGtElim_2 hswap h.oneLeExp_4 (h.tendstoGtLog_20 h.transLt.tendstoGtAtTop_5) (h.tendstoGtLog_21 h.tendstoGtFilter_5)
 theorem IsCMCondition.subfieldGtElim_3 (h : R.IsCMCondition X Y W x y w u) :
-    R.subfieldInProof_2 (Sum.elim (fun k => coeffEqSupport u • X k + Y k) (Sum.elim X W))
-      (Sum.elim (fun _ => R.logHeightLeFinrank_2 y + R.logHeightLeFinrank_2 fun i => Real.log (u i))
-        (Sum.elim (fun _ => R.logHeightLeFinrank_2 y - R.logHeightLeFinrank_2 fun i => Real.log (u i)) fun β => R.logHeightLeFinrank_2 (w β))) :=
+    R.subfieldInProof_2 (Sum.elim (fun k => castNatSeq u • X k + Y k) (Sum.elim X W))
+      (Sum.elim (fun _ => R.scaledUltralimit y + R.scaledUltralimit fun i => Real.log (u i))
+        (Sum.elim (fun _ => R.scaledUltralimit y - R.scaledUltralimit fun i => Real.log (u i)) fun β => R.scaledUltralimit (w β))) :=
   subfieldGtElim_2 h.hElimGt h.oneLeExp_8 (h.tendstoGtLog_20 h.tendstoGtFilter_5) (h.tendstoGtLog_21 h.transLt.tendstoGtAtTop_5)
-theorem existsProjectiveVarietiesReal_2 {σ ι : Type} [Fintype σ] [DecidableEq κ] [DecidableEq ι] {Z : σ → submoduleProjectiveVarieties} (l : ∀ α i, Loc (Z α i))
+theorem existsProjectiveVarietiesReal_2 {σ ι : Type} [Fintype σ] [DecidableEq κ] [DecidableEq ι] {Z : σ → IntVariableSeq} (l : ∀ α i, Loc (Z α i))
     (detEqFromCols : σ → ι) (c : κ → ι) (Q : κ → ℕ → ℕ) (hQ : ∀ᶠ i in (R.U : Filter ℕ), (∀ b, 2 ≤ Q b i) ∧
       Pairwise fun b b' => Nat.Coprime (Q b i) (Q b' i))
     (hu : R.MeasureUniformOnCondition_3 Z fun α i => ∏ b with c b = detEqFromCols α, Q b i) :
-    ∃ H : κ → Set RenamingSeq, ProjectiveVarietiesPairwiseCondition H ∧ ∀ b, ∀ g ∈ H b, ∀ α, detEqFromCols α = c b → R.RealZMODCondition (Q b) (Z α) (g • Z α) := by
+    ∃ H : κ → Set RenamingSeq, IsDisjointBlockStabilizerFamily H ∧ ∀ b, ∀ g ∈ H b, ∀ α, detEqFromCols α = c b → R.RealZMODCondition (Q b) (Z α) (g • Z α) := by
   obtain ⟨idx⟩ := nonempty_embedding_nat (κ × σ)
   let I : κ → ℕ → Finset MixedAlphabetIndex := fun b i => Finset.univ.image fun α => ResidueGeometry.coordIndex (Q b i) (idx (b, α))
   choose! g hg using fun i (hi : (∀ b, 2 ≤ Q b i) ∧ Pairwise fun b b' => Nat.Coprime (Q b i) (Q b' i)) =>

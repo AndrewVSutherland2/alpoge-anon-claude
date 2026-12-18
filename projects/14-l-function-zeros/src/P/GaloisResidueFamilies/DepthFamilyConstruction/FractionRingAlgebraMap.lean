@@ -102,9 +102,9 @@ theorem depthInProof_16 {c₁ : ℕ} (hCLeH : NeZeroExpCondition L c₁ cH) (S :
     show (q : ℝ) ≤ Real.exp sc.T
     have hLogNonneg : 0 ≤ Real.log q := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne q))
     have hd1Impl := (IndepCondition.finrankLeNcard S).1
-    have differentiableOnEqExp : Real.log q ≤ sc.T := le_trans (le_mul_of_one_le_left hLogNonneg hd1Impl) hq.2
+    have argumentInProof_397 : Real.log q ≤ sc.T := le_trans (le_mul_of_one_le_left hLogNonneg hd1Impl) hq.2
     calc (q : ℝ) = Real.exp (Real.log q) := (Real.exp_log hq0Impl).symm
-      _ ≤ Real.exp sc.T := Real.exp_le_exp.2 differentiableOnEqExp
+      _ ≤ Real.exp sc.T := Real.exp_le_exp.2 argumentInProof_397
   have hst : MeasurableCondition (UltrafilterTendstoAtTopRepData.depth sc m).n (a β) := by rw [hn]; exact (hdiscInProof_2 β).1
   obtain ⟨J⟩ := hCLeH w β (UltrafilterTendstoAtTopRepData.depth sc m) g hW (a β) q hst (hdiscInProof_2 β).2.1 (hdiscInProof_2 β).2.2 hCardBound_12 hexpImpl
   obtain ⟨J', -⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.mono w (R' := sc.T ^ cH) (B' := B * sc.T ^ cH)

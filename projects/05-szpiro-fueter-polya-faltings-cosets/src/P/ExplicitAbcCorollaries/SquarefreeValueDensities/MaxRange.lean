@@ -74,8 +74,8 @@ private lemma coeffCondition_49 {f : ℤ[X]} {s : ℤ} {W : ℕ} (hs : |s| ≤ W
     exact add_nonneg (mul_nonneg (abs_nonneg _) (hq k)) (ih.2 k)
 
 private lemma coeffConditionSubalgebraEnd {f : ℤ[X]} {S : Finset ℤ} {W : ℕ} (hS : ∀ s ∈ S, |s| ≤ W) :
-    CoeffCondition_20 (subalgebraEnd_4 f S) (rangeNatDegree_14 f W ^ S.card) := by
-  unfold subalgebraEnd_4
+    CoeffCondition_20 (productOfShifts f S) (rangeNatDegree_14 f W ^ S.card) := by
+  unfold productOfShifts
   induction S using Finset.induction_on with
   | empty =>
     intro k
@@ -105,7 +105,7 @@ private lemma evalLeRange_5 (f : ℤ[X]) (W : ℕ) :
 
 private lemma subalgebraEndCoeff (f : ℤ[X]) {J : ℕ} {S : Finset ℤ} {W : ℕ} (hJImpl : S.card ≤ J)
     (hS : ∀ s ∈ S, |s| ≤ W) (k : ℕ) :
-    |(subalgebraEnd_4 f S).coeff k| ≤
+    |(productOfShifts f S).coeff k| ≤
       (max 1 (∑ i ∈ Finset.range (f.natDegree + 1), |f.coeff i|) * (1 + (W : ℤ)) ^ f.natDegree) ^ J := by
   set H := max 1 (∑ i ∈ Finset.range (f.natDegree + 1), |f.coeff i|)
   have hW : (1 : ℤ) ≤ (1 + (W : ℤ)) ^ f.natDegree := one_le_pow₀ (by omega)
@@ -130,11 +130,11 @@ theorem maxRange_6 : CardLogCondition_2 := by
   have hW : (1 : ℝ) ≤ 1 + W := by simp
   have hB : (1 : ℝ) ≤ ((H : ℝ) * (1 + W) ^ f.natDegree) ^ J :=
     one_le_pow₀ (one_le_mul_of_one_le_of_one_le hH (one_le_pow₀ hW))
-  have hle : max 1 |((subalgebraEnd_4 f S).coeff k : ℝ)| ≤ ((H : ℝ) * (1 + W) ^ f.natDegree) ^ J := by
+  have hle : max 1 |((productOfShifts f S).coeff k : ℝ)| ≤ ((H : ℝ) * (1 + W) ^ f.natDegree) ^ J := by
     refine max_le hB ?_
     rw [← Int.cast_abs]
     exact_mod_cast hk
-  calc Real.log (max 1 |((subalgebraEnd_4 f S).coeff k : ℝ)|)
+  calc Real.log (max 1 |((productOfShifts f S).coeff k : ℝ)|)
       ≤ Real.log (((H : ℝ) * (1 + W) ^ f.natDegree) ^ J) :=
         Real.log_le_log (lt_of_lt_of_le one_pos (le_max_left _ _)) hle
     _ = J * Real.log H + J * f.natDegree * Real.log (1 + W) := by

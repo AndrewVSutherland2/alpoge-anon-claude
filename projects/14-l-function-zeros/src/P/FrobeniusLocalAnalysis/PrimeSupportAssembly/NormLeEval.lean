@@ -124,7 +124,7 @@ theorem normLeEval : ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ x₀ : ℝ, �
     have := le_mul_of_one_le_left hValuePos_37.le (by linarith : (1 : ℝ) ≤ n1)
     linarith
   have hB : (⌈subalgebraInProof.x ^ (a + 3)⌉₊ : ℝ) * ((R.L' p).localResolutionData_2 + 2 * η) * subalgebraInProof.x ^ (27 : ℕ) ≤ 4 := by
-    have hAlgebraMapNeZero : 0 ≤ (R.L' p).localResolutionData_2 + 2 * η := by
+    have argumentInProof_405 : 0 ≤ (R.L' p).localResolutionData_2 + 2 * η := by
       rw [hMulNonnegIdentity_5]
       have := mul_nonneg (by linarith : (0 : ℝ) ≤ n1 - 1) hValuePos_37.le
       linarith

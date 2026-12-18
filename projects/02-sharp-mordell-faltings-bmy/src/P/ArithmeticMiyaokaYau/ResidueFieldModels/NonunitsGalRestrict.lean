@@ -106,7 +106,7 @@ theorem isIntegralEqMul {F E : Type*} [Field F] [Field E] [Algebra F E] (A : Val
       exact ⟨by simpa using h2.1, by rw [← map_inv₀, hO]; exact h2.2⟩
     rw [ValuationSubring.mem_nonunits_iff, not_lt] at this
     exact this
-  obtain ⟨f, rEqZero, hfx⟩ := halg
+  obtain ⟨f, argumentInProof_438, hfx⟩ := halg
   set n := f.natDegree
   have hsum : ∑ i ∈ Finset.range (n + 1), f.coeff i • x ^ i = 0 := by
     rw [Polynomial.aeval_eq_sum_range] at hfx; exact hfx
@@ -116,7 +116,7 @@ theorem isIntegralEqMul {F E : Type*} [Field F] [Field E] [Algebra F E] (A : Val
     intro h
     have := hExistsMaxImage_2 n (by simp)
     simp only [h, map_zero, le_zero_iff, Valuation.zero_iff] at this
-    exact rEqZero (Polynomial.leadingCoeff_eq_zero.mp this)
+    exact argumentInProof_438 (Polynomial.leadingCoeff_eq_zero.mp this)
   set d : ℕ → F := fun i => f.coeff i / f.coeff k with hd
   have hdle : ∀ i ∈ Finset.range (n + 1), A.valuation (d i) ≤ 1 := by
     intro i hi
@@ -362,10 +362,10 @@ theorem tailGtIffFrame (v : AbsoluteValue AlgebraicClosureCarrier ℝ) (hvImpl :
     a ∈ tailGt v hvImpl ↔ v a ≤ 1 := Iff.rfl
 
 theorem algebIdentity (K : Type) [Field K] [CharZero K] [Algebra AlgebraicClosureCarrier K] (K' : Subfield K)
-    [IsGalois K' K] (v : AbsoluteValue AlgebraicClosureCarrier ℝ) (hvImpl : IsNonarchimedean v) (valueEqZero_27 : ValuationSubring K)
-    (hV0 : ∀ a : AlgebraicClosureCarrier, algebraMap AlgebraicClosureCarrier K a ∈ K' → (algebraMap AlgebraicClosureCarrier K a ∈ valueEqZero_27 ↔ v a ≤ 1))
+    [IsGalois K' K] (v : AbsoluteValue AlgebraicClosureCarrier ℝ) (hvImpl : IsNonarchimedean v) (argumentInProof_442 : ValuationSubring K)
+    (hV0 : ∀ a : AlgebraicClosureCarrier, algebraMap AlgebraicClosureCarrier K a ∈ K' → (algebraMap AlgebraicClosureCarrier K a ∈ argumentInProof_442 ↔ v a ≤ 1))
     (Q : IntermediateField ℚ AlgebraicClosureCarrier) (hQ : FiniteDimensionalNormalCondition Q) :
-    ∃ ρ : K ≃ₐ[K'] K, ∀ a ∈ Q, (v a ≤ 1 ↔ ρ (algebraMap AlgebraicClosureCarrier K a) ∈ valueEqZero_27) := by
+    ∃ ρ : K ≃ₐ[K'] K, ∀ a ∈ Q, (v a ≤ 1 ↔ ρ (algebraMap AlgebraicClosureCarrier K a) ∈ argumentInProof_442) := by
   obtain ⟨_, _⟩ := hQ
   let toRingHomToRatAlgHom : AlgebraicClosureCarrier →ₐ[ℚ] K := IsScalarTower.toAlgHom ℚ AlgebraicClosureCarrier K
   let E : IntermediateField ℚ K := Q.map toRingHomToRatAlgHom
@@ -400,11 +400,11 @@ theorem algebIdentity (K : Type) [Field K] [CharZero K] [Algebra AlgebraicClosur
       show ((eqv.symm (eqv z) : Q) : AlgebraicClosureCarrier) = z
       rw [AlgEquiv.symm_apply_apply]
     rw [h1]; rfl
-  let IdealMvPolynomialCondition_5 : ValuationSubring E := valueEqZero_27.comap (algebraMap E K)
+  let IdealMvPolynomialCondition_5 : ValuationSubring E := argumentInProof_442.comap (algebraMap E K)
   let OfFunCondition : ValuationSubring E := (tailGt v hvImpl).comap eQImpl
   have hconj : ∀ c : hcoordEach, algebraMap hcoordEach E c ∈ IdealMvPolynomialCondition_5 ↔ algebraMap hcoordEach E c ∈ OfFunCondition := by
     intro c
-    show ((c : E) : K) ∈ valueEqZero_27 ↔ eQImpl c ∈ tailGt v hvImpl
+    show ((c : E) : K) ∈ argumentInProof_442 ↔ eQImpl c ∈ tailGt v hvImpl
     rw [tailGtIffFrame, ← hV0 _ (by rw [hAddEquivIdentity]; exact hF1Impl c), hAddEquivIdentity]
   obtain ⟨τ, hτ⟩ := conj IdealMvPolynomialCondition_5 OfFunCondition hconj
   let τ' := (IntermediateField.fixingSubgroupEquiv hcoordEach).symm τ
@@ -465,12 +465,12 @@ theorem isClosedIdentity {F K : Type*} [Field F] [Field K] (φ : F →+* K) (W :
     (f : F) : φ f ∈ V ↔ f ∈ W := by
   refine ⟨fun hf => ?_, h1 f⟩
   by_contra hfW
-  have rEqZero : f ≠ 0 := fun h => hfW (h ▸ W.zero_mem)
+  have argumentInProof_438 : f ≠ 0 := fun h => hfW (h ▸ W.zero_mem)
   have : f⁻¹ ∈ W.nonunits := W.inv_mem_nonunits_iff.mpr (Or.inr hfW)
   have h3 := h2 _ this
   rw [map_inv₀, V.inv_mem_nonunits_iff] at h3
   rcases h3 with h3 | h3
-  · exact rEqZero ((map_eq_zero φ).mp h3)
+  · exact argumentInProof_438 ((map_eq_zero φ).mp h3)
   · exact h3 hf
 
 theorem oneStrictBound_103 (v : AbsoluteValue AlgebraicClosureCarrier ℝ) (hvImpl : IsNonarchimedean v) {a : AlgebraicClosureCarrier}
@@ -488,7 +488,7 @@ theorem closedCondition_12 : ClosedCondition_5 := by
   intro K _ _ K' W v hadj hvImpl hW
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap AlgebraicClosureCarrier K).injective
   have : IsGalois K' K := closedCondition_12.isGaloisInProof K K' hadj
-  obtain ⟨valueEqZero_27, hClosedConditionToSubring_2, hClosedConditionToSubring⟩ := closedCondition_12.uLeToSubring (W.toSubring.map K'.subtype)
+  obtain ⟨argumentInProof_442, hClosedConditionToSubring_2, hClosedConditionToSubring⟩ := closedCondition_12.uLeToSubring (W.toSubring.map K'.subtype)
     (K'.subtype '' W.nonunits)
     (by rintro _ ⟨w, hw, rfl⟩; exact ⟨w, closedCondition_12.xMemO_20 W hw, rfl⟩)
     ⟨0, closedCondition_12.nonunitsMembership W, map_zero _⟩
@@ -502,13 +502,13 @@ theorem closedCondition_12 : ClosedCondition_5 := by
       rintro ⟨w, hw, hw1⟩
       have : w = 1 := K'.subtype_injective (by rw [hw1, map_one])
       exact closedCondition_12.nonunitsNotMem_2 W (this ▸ hw))
-  have hNonunits_3 : ∀ f : K', (f : K) ∈ valueEqZero_27 ↔ f ∈ W :=
-    closedCondition_12.isClosedIdentity K'.subtype W valueEqZero_27 (fun w hw => hClosedConditionToSubring_2 ⟨w, hw, rfl⟩)
+  have hNonunits_3 : ∀ f : K', (f : K) ∈ argumentInProof_442 ↔ f ∈ W :=
+    closedCondition_12.isClosedIdentity K'.subtype W argumentInProof_442 (fun w hw => hClosedConditionToSubring_2 ⟨w, hw, rfl⟩)
       (fun w hw => hClosedConditionToSubring _ ⟨w, hw, rfl⟩)
-  have hV0 : ∀ a : AlgebraicClosureCarrier, algebraMap AlgebraicClosureCarrier K a ∈ K' → (algebraMap AlgebraicClosureCarrier K a ∈ valueEqZero_27 ↔ v a ≤ 1) :=
+  have hV0 : ∀ a : AlgebraicClosureCarrier, algebraMap AlgebraicClosureCarrier K a ∈ K' → (algebraMap AlgebraicClosureCarrier K a ∈ argumentInProof_442 ↔ v a ≤ 1) :=
     fun a h => (hNonunits_3 ⟨_, h⟩).trans (hW a h)
   let ValuationCondition : IntermediateField ℚ AlgebraicClosureCarrier → (K ≃ₐ[K'] K) → Prop := fun Q ρ =>
-    ∀ a ∈ Q, (v a ≤ 1 ↔ ρ (algebraMap AlgebraicClosureCarrier K a) ∈ valueEqZero_27)
+    ∀ a ∈ Q, (v a ≤ 1 ↔ ρ (algebraMap AlgebraicClosureCarrier K a) ∈ argumentInProof_442)
   let SubmoduleGenCondition : (K → Prop) → K → Prop := fun P x =>
     ∃ Q, closedCondition_12.FiniteDimensionalNormalCondition Q ∧ ∀ ρ, ValuationCondition Q ρ → P (ρ x)
   have two : ∀ (colIdentityMemValuationSubring argumentInProof_136 subIff : K → Prop) (x y z : K), SubmoduleGenCondition colIdentityMemValuationSubring x → SubmoduleGenCondition argumentInProof_136 y →
@@ -522,29 +522,29 @@ theorem closedCondition_12 : ClosedCondition_5 := by
     obtain ⟨Q, hQ, -⟩ := closedCondition_12.valuationIdentity_6 0
     exact ⟨Q, hQ, fun ρ _ => h ρ⟩
   let U : Subring K :=
-    { carrier := {x | SubmoduleGenCondition (· ∈ valueEqZero_27) x}
+    { carrier := {x | SubmoduleGenCondition (· ∈ argumentInProof_442) x}
       mul_mem' := fun {x y} hx hy => two _ _ _ x y (x * y) hx hy fun ρ h1 h2 => by
-        rw [map_mul]; exact valueEqZero_27.mul_mem _ _ h1 h2
-      one_mem' := one _ _ fun ρ => by rw [map_one]; exact valueEqZero_27.one_mem
+        rw [map_mul]; exact argumentInProof_442.mul_mem _ _ h1 h2
+      one_mem' := one _ _ fun ρ => by rw [map_one]; exact argumentInProof_442.one_mem
       add_mem' := fun {x y} hx hy => two _ _ _ x y (x + y) hx hy fun ρ h1 h2 => by
-        rw [map_add]; exact valueEqZero_27.add_mem _ _ h1 h2
-      zero_mem' := one _ _ fun ρ => by rw [map_zero]; exact valueEqZero_27.zero_mem
+        rw [map_add]; exact argumentInProof_442.add_mem _ _ h1 h2
+      zero_mem' := one _ _ fun ρ => by rw [map_zero]; exact argumentInProof_442.zero_mem
       neg_mem' := fun {x} hx => two _ _ _ x x (-x) hx hx fun ρ h1 _ => by
-        rw [map_neg]; exact valueEqZero_27.neg_mem _ h1 }
-  let N : Set K := {x | SubmoduleGenCondition (· ∈ valueEqZero_27.nonunits) x}
+        rw [map_neg]; exact argumentInProof_442.neg_mem _ h1 }
+  let N : Set K := {x | SubmoduleGenCondition (· ∈ argumentInProof_442.nonunits) x}
   obtain ⟨V, hUV, hNV⟩ := closedCondition_12.uLeToSubring U N
-    (fun x ⟨Q, hQ, h⟩ => ⟨Q, hQ, fun ρ hρ => closedCondition_12.xMemO_20 valueEqZero_27 (h ρ hρ)⟩)
-    (one _ _ fun ρ => by rw [map_zero]; exact closedCondition_12.nonunitsMembership valueEqZero_27)
+    (fun x ⟨Q, hQ, h⟩ => ⟨Q, hQ, fun ρ hρ => closedCondition_12.xMemO_20 argumentInProof_442 (h ρ hρ)⟩)
+    (one _ _ fun ρ => by rw [map_zero]; exact closedCondition_12.nonunitsMembership argumentInProof_442)
     (fun x hx y hy => two _ _ _ x y (x + y) hx hy fun ρ h1 h2 => by
-      rw [map_add]; exact closedCondition_12.addMemNonunits valueEqZero_27 h1 h2)
+      rw [map_add]; exact closedCondition_12.addMemNonunits argumentInProof_442 h1 h2)
     (fun u hu x hx => two _ _ _ u x (u * x) hu hx fun ρ h1 h2 => by
-      rw [map_mul]; exact closedCondition_12.mulMemNonunits_5 valueEqZero_27 h1 h2)
+      rw [map_mul]; exact closedCondition_12.mulMemNonunits_5 argumentInProof_442 h1 h2)
     (by
       rintro ⟨Q, hQ, h⟩
-      obtain ⟨ρ, hρ⟩ := closedCondition_12.algebIdentity K K' v hvImpl valueEqZero_27 hV0 Q hQ
+      obtain ⟨ρ, hρ⟩ := closedCondition_12.algebIdentity K K' v hvImpl argumentInProof_442 hV0 Q hQ
       have := h ρ hρ
       rw [map_one] at this
-      exact closedCondition_12.nonunitsNotMem_2 valueEqZero_27 this)
+      exact closedCondition_12.nonunitsNotMem_2 argumentInProof_442 this)
   have hWU : ∀ w ∈ W, ((w : K') : K) ∈ U := fun w hw => one _ _ fun ρ => by
     have : ρ (w : K) = w := ρ.commutes w
     rw [this]; exact hClosedConditionToSubring_2 ⟨w, hw, rfl⟩
@@ -557,9 +557,9 @@ theorem closedCondition_12 : ClosedCondition_5 := by
   have hAlgebraMapIdentity_294 : ∀ a : AlgebraicClosureCarrier, v a < 1 → algebraMap AlgebraicClosureCarrier K a ∈ N := fun a ha => by
     obtain ⟨Q, hQ, fixInProof_2⟩ := closedCondition_12.valuationIdentity_6 a
     refine ⟨Q, hQ, fun ρ hρ => ?_⟩
-    show ρ (algebraMap AlgebraicClosureCarrier K a) ∈ valueEqZero_27.nonunits
+    show ρ (algebraMap AlgebraicClosureCarrier K a) ∈ argumentInProof_442.nonunits
     by_cases ha0 : a = 0
-    · rw [ha0, map_zero, map_zero]; exact closedCondition_12.nonunitsMembership valueEqZero_27
+    · rw [ha0, map_zero, map_zero]; exact closedCondition_12.nonunitsMembership argumentInProof_442
     rw [closedCondition_12.nonunitsIff_2]
     right
     rw [← map_inv₀, ← map_inv₀]

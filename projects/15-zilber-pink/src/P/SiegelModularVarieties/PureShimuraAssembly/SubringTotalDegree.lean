@@ -32,7 +32,7 @@ theorem maximalIdealIff (lp : l.Prime) (h : O.valuation (l : ℂ) < 1) (a : ℤ)
     obtain ⟨c, rfl | rfl⟩ := a.eq_nat_or_neg <;> simpa using this
   · rw [e, Int.cast_mul, mul_comm, map_mul, Int.cast_natCast]
     exact PureShimura.N.mulStrictBound ((O.valuation_le_one_iff _).2 (intCast_mem O b)) h
-theorem arithmeticActionEqMul_2 (cn : BasisAevalIdentityCondition) {γ : memPts D.n} (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (y : MatrixMvPolynomialCondition D.n ℝ) : D.natDegreeNeEval_2 (arithmeticAction γ y) = adjoinEqA D γ * D.natDegreeNeEval_2 y * adjoinEqA D γ⁻¹ := by
+theorem arithmeticActionEqMul_2 (cn : BasisAevalIdentityCondition) {γ : memPts D.n} (h : IsAut D.L D.y₀ γ) (y : MatrixMvPolynomialCondition D.n ℝ) : D.natDegreeNeEval_2 (arithmeticAction γ y) = adjoinEqA D γ * D.natDegreeNeEval_2 y * adjoinEqA D γ⁻¹ := by
   have e : (γ.1.map (Int.cast : ℤ → ℝ)).map ofReal = adjoinEqA D γ := Matrix.ext fun _ _ => ofReal_intCast _
   have a : adjoinEqA D γ * D.ofRealIdentity_2 y = D.ofRealIdentity_2 (arithmeticAction γ y) * adjoinEqA D γ := by
     have := (AdelicGaloisAction.Ab.ofRealInProof_3 ((cn D).2.2.1 γ h).1).2 (comapIdentity y)

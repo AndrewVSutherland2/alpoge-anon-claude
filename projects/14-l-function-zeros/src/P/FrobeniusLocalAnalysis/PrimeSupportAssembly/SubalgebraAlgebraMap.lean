@@ -123,7 +123,7 @@ theorem subalgebraAlgebraMap {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {K₀ Q cH ga
   have hU := R.valuationSubringEqSupp
   have hD := R.disjointValuationSubring
   have hMulIdentity_61 : aevalIdentity_4 R.valuationSubringSubalgebra (R.natDegreeLtOfLeOfLt ∪ R.valuationSubringInProof_42) = Θ := by rw [hU]
-  have memComplSingletonIff : 20 * δ₀ * (1 + aevalIdentity_4 R.valuationSubringSubalgebra (R.natDegreeLtOfLeOfLt ∪ R.valuationSubringInProof_42)) ≤ 1 := by
+  have argumentInProof_436 : 20 * δ₀ * (1 + aevalIdentity_4 R.valuationSubringSubalgebra (R.natDegreeLtOfLeOfLt ∪ R.valuationSubringInProof_42)) ≤ 1 := by
     have e : δ₀ * (1 + Θ) = subalgebraInProof.x⁻¹ := by
       rw [hAddIdentity_8, mul_inv, mul_assoc, inv_mul_cancel₀ hOneStrictBound_2.ne', mul_one]
     rw [hMulIdentity_61, mul_assoc, e, ← div_eq_mul_inv, div_le_one hx0]
@@ -167,7 +167,7 @@ theorem subalgebraAlgebraMap {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {K₀ Q cH ga
     (R.suppIntegralIdentity_5 v X Xb) (R.suppIntegralIdentity_3 v X Xb) R.natDegreeLtOfLeOfLt R.valuationSubringInProof_42 hD (by rw [hU]; rfl) (by rw [hU]; rfl)
     (fun p hp => R.memFilterIfNegEq v X Xb hp) (fun p hp => R.memFilterIfPosEq v X Xb hp)
     yp submoduleSubfield_4 y2 (R.Z ^ 20) (subalgebraInProof.D + subalgebraInProof.I * subalgebraInProof.h) (subalgebraInProof.h / subalgebraInProof.x) (subalgebraInProof.h / subalgebraInProof.x) δ₀ W
-    (one_le_pow₀ hZ1) hyp hyA hy2 polynomialIff_13 polynomialIffSubmoduleSubfield polynomialIff_12 hValueNonneg memComplSingletonIff hPolynomialGtAlgebraMap hUnivIdentity_5
+    (one_le_pow₀ hZ1) hyp hyA hy2 polynomialIff_13 polynomialIffSubmoduleSubfield polynomialIff_12 hValueNonneg argumentInProof_436 hPolynomialGtAlgebraMap hUnivIdentity_5
   rw [hMulIdentity_61] at hD3EqAdd distInProof_14 ha hc
   set μ := (LamDenseIsDenseLamData.valuePos_84 (L := L)).choose * subalgebraInProof.w.algebraMapInProof * R.Z ^ 20 *
     Real.log (R.Z ^ 20 * (1 + Θ + W) / δ₀) ^ 2 + 10 with fractionalIdeal_5

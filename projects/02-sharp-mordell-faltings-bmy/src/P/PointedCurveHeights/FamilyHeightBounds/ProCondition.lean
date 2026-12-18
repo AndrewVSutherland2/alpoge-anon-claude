@@ -154,10 +154,10 @@ private lemma orderNonpos_5 {F : Type} [Field F] {A : Subalgebra F F⸨X⸩} (hA
     | add x y _ _ hx hy => intro v hvImpl; rw [add_mul]; exact V.add_mem (hx v hvImpl) (hy v hvImpl)
     | mul x y _ _ hx hy => intro v hvImpl; rw [mul_assoc]; exact hx _ (hy v hvImpl)
   have h3 : f ∈ V := by simpa using h2 _ (h1 1 A.one_mem)
-  by_cases rEqZero : f = 0
-  · simp [rEqZero]
+  by_cases argumentInProof_438 : f = 0
+  · simp [argumentInProof_438]
   obtain ⟨l, hl, rfl⟩ := (Finsupp.mem_span_image_iff_linearCombination ℂ).1 h3
-  have hNeInProof : l ≠ 0 := by rintro rfl; exact rEqZero (by simp)
+  have hNeInProof : l ≠ 0 := by rintro rfl; exact argumentInProof_438 (by simp)
   have hs : l.support.Nonempty := Finsupp.support_nonempty_iff.2 hNeInProof
   have hb : ∀ k ∈ l.support, Φ (orderConditionLeadingCoeff A k) ≠ 0 ∧ (Φ (orderConditionLeadingCoeff A k)).order = -k := fun k hk => by
     have hm := yNeOrder (coeffCondition_44 (hl hk))

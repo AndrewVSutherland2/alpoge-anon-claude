@@ -19,19 +19,19 @@ theorem exceptionalInProof {σ F : Type} [CommRing F] {e e' : ℕ} (h : e ≤ e'
   obtain ⟨H, h0, ⟨h1, h2⟩, h3⟩ := hx
   exact ⟨H, h0, ⟨h1.trans h, h2.trans (Nat.pow_le_pow_right (by norm_num) h)⟩, h3⟩
 
-theorem addBound_685 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 4 * b + 3 ≤ G b := by
+theorem addBound_685 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 4 * b + 3 ≤ G b := by
   have h1 := hG.2 b
   have h2 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   nlinarith
 
-theorem bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (n b : ℕ) : b ≤ G^[n] b := by
+theorem bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n b : ℕ) : b ≤ G^[n] b := by
   induction n with
   | zero => exact le_rfl
   | succ n ih =>
     rw [Function.iterate_succ_apply']
     exact ih.trans ((addBound_685 hG _).trans' (by omega))
 
-theorem monotoneGtPow {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+theorem monotoneGtPow {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [Function.iterate_add_apply]

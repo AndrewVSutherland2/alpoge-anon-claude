@@ -154,9 +154,9 @@ theorem degBoundInProof_6 {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A
     unfold ArakelovDegree.integralMapDegreeDefect; rw [hker1, himg1, hDegIdentity_4]
   have e2 : d.integralMapDegreeDefect K pr = d.deg K - d.deg S' + A.globalImageDefect pr K := by
     unfold ArakelovDegree.integralMapDegreeDefect; rw [hBotIdentity_4, hEvalDistinctIdentity_3, MatrixDegreeCalculus.degEqZero d]; ring
-  have differentiableOnEqExp : Real.log |((N : ℚ) : ℝ)| = Real.log N := by
+  have argumentInProof_397 : Real.log |((N : ℚ) : ℝ)| = Real.log N := by
     rw [Rat.cast_natCast, abs_of_nonneg (Nat.cast_nonneg N)]
-  rw [SubmoduleSystem.Sub.matrixEqS, hFromCols_2, differentiableOnEqExp, v1, v2, e1, e2] at key
+  rw [SubmoduleSystem.Sub.matrixEqS, hFromCols_2, argumentInProof_397, v1, v2, e1, e2] at key
   have hcard : Fintype.card (ι ⊕ κ) = Fintype.card ι + Fintype.card κ := Fintype.card_sum
   rw [hcard] at bN
   have hCardIdentity_184 : lamBinEntropy (Fintype.card ι + Fintype.card κ) ≤ lamBinEntropy (Fintype.card ι + 2 * Fintype.card κ) :=

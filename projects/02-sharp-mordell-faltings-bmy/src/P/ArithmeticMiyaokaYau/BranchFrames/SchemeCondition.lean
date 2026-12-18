@@ -31,7 +31,7 @@ theorem factorialEqOne_4 {v : AbsoluteValue AlgebraicClosureCarrier ℝ} (hvImpl
 
 theorem schemeCondition : SchemeCondition := by
   intro truncCarrier reflInProof_15 ofPowerSeriesInProof_2 branchInProof_30 argumentInProof_13 branchInProof_28 E _ _ _ T S K _ _ _ D N f f₁ Z V y l hD hlocNoeth hf hV hZImpl hfE hlocNoeth_2 hP hFs
-  obtain ⟨hna, haddImpl, hscImpl, -, differentiableOnEqExp⟩ := argumentInProof_13 E T
+  obtain ⟨hna, haddImpl, hscImpl, -, argumentInProof_397⟩ := argumentInProof_13 E T
   have hm : 2 ≤ S.m := hD.low.2.2.2
   have hmem : ∀ i, f i ∈ D.X.R S.m 0 := fun i => hf.2 ▸ Submodule.subset_span ⟨i, rfl⟩
   have hmemImpl : ∀ i, D.f i ∈ D.X.R S.m 0 := fun i => hD.basis.1.2 ▸ Submodule.subset_span ⟨i, rfl⟩
@@ -116,8 +116,8 @@ theorem schemeCondition : SchemeCondition := by
     linarith
   have hMulBound_28 : subalgebraInProof E ((valuationBound_9 D.Q' f).submatrix id S.σ').det := subalgebraDet _ fun i j => hfE i (S.σ' j)
   have hd₁ : subalgebraInProof E ((valuationBound_9 D.Q₁ f₁).submatrix id S.σ₁).det := subalgebraDet _ fun i j => hlocNoeth_2 i (S.σ₁ j)
-  have hMDivisibility_2 := differentiableOnEqExp _ hMulBound_28
-  have hl₁ := differentiableOnEqExp _ hd₁
+  have hMDivisibility_2 := argumentInProof_397 _ hMulBound_28
+  have hl₁ := argumentInProof_397 _ hd₁
   have hzInProof := hV.2 E T hZImpl
   have hA1 : submonoidAbsoluteValue T (fun v => -1 * Real.log (v ((valuationBound_9 D.Q' f).submatrix id S.σ').det)) ∧
       T.disjointUnionImpl (fun v => -1 * Real.log (v ((valuationBound_9 D.Q' f).submatrix id S.σ').det)) =

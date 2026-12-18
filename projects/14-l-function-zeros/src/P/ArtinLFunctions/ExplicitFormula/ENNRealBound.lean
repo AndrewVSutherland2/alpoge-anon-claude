@@ -52,7 +52,7 @@ theorem summableGtLog_9 (c : ℝ) :
   have hy2 : 2 ≤ y := by linarith [abs_nonneg c]
   have hyc : 2 * |c| ≤ y := by linarith
   have hy0 : 0 < y := by linarith
-  have differentiableOnEqExp : Real.log (2 + y) ≤ 4 * y ^ (1 / 2 : ℝ) := by
+  have argumentInProof_397 : Real.log (2 + y) ≤ 4 * y ^ (1 / 2 : ℝ) := by
     have h1 := Real.log_le_rpow_div (x := 2 + y) (by linarith) (by norm_num : (0 : ℝ) < 1 / 2)
     have h2 : (2 + y) ^ (1 / 2 : ℝ) ≤ (2 * y) ^ (1 / 2 : ℝ) :=
       Real.rpow_le_rpow (by linarith) (by linarith) (by norm_num)
@@ -83,11 +83,11 @@ theorem summableGtLog_9 (c : ℝ) :
 theorem eNNRealBound_20 (D : MatrixInProof_3 sh) (c : ℝ) : ∃ C : ℝ, ∀ (k : D.idx) (δ : ℝ), 0 < δ → δ ≤ 1 →
     ∫⁻ t : ℝ, ENNReal.ofReal (|D.expBound k δ t| / (1 + (t - c) ^ 2)) ≤ ENNReal.ofReal C := by
   obtain ⟨C0, hC0Impl, -⟩ := D.finitePlaceLeLog
-  have differentiableOnEqExp : ∀ n : ℤ, 0 ≤ Real.log (2 + |(n : ℝ)|) :=
+  have argumentInProof_397 : ∀ n : ℤ, 0 ≤ Real.log (2 + |(n : ℝ)|) :=
     fun n => Real.log_nonneg (by linarith [abs_nonneg (n : ℝ)])
   have ha0 : ∀ n : ℤ,
       0 ≤ 3 * max C0 0 * (Real.log (2 + |(n : ℝ)|) / (1 + ((n : ℝ) - c) ^ 2)) :=
-    fun n => mul_nonneg (by positivity) (div_nonneg (differentiableOnEqExp n) (by positivity))
+    fun n => mul_nonneg (by positivity) (div_nonneg (argumentInProof_397 n) (by positivity))
   have hsum := (summableGtLog_9 c).mul_left (3 * max C0 0)
   refine ⟨∑' n : ℤ, 3 * max C0 0 * (Real.log (2 + |(n : ℝ)|) / (1 + ((n : ℝ) - c) ^ 2)),
     fun k δ hδ hδ1 => ?_⟩
@@ -133,7 +133,7 @@ theorem eNNRealBound_20 (D : MatrixInProof_3 sh) (c : ℝ) : ∃ C : ℝ, ∀ (k
           ENNReal.ofReal (max C0 0 * Real.log (2 + |(n : ℝ)|)) := by
         gcongr
         exact (hC0Impl k δ n hδ hδ1).trans
-          (mul_le_mul_of_nonneg_right (le_max_left _ _) (differentiableOnEqExp n))
+          (mul_le_mul_of_nonneg_right (le_max_left _ _) (argumentInProof_397 n))
     _ = ENNReal.ofReal
           (3 * max C0 0 * (Real.log (2 + |(n : ℝ)|) / (1 + ((n : ℝ) - c) ^ 2))) := by
         rw [← ENNReal.ofReal_mul hq]

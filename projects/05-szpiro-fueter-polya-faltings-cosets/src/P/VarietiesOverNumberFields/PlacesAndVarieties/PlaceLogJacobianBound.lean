@@ -49,14 +49,14 @@ theorem placeLogJacobianBound : PlaceLogJacobianBound := by
     rw [← Set.toFinset_card, ← Set.ncard_eq_toFinset_card']
     exact hSc
   let g₁ := G^[4] g
-  have hLeTransIdentity_15 : g ≤ g₁ := hG.bLePow 4 g
+  have hLeTransIdentity_15 : g ≤ g₁ := hG.le_iterate 4 g
   have hPowEqIterateSuccApply : G g₁ ≤ G' g := liftInProof_39.le (i := 5) (Function.iterate_succ_apply' G 4 g).ge (by norm_num)
   have hsize : ∀ u : Fin P.n → S, AlgOfSize (G^[3] g) (P.x ∘ T) (P.matrixDet fun i => (u i : P.K)) ∧
       AlgOfSize (G^[4] g) (P.x ∘ T) (b * P.matrixDet fun i => (u i : P.K)) :=
     fun u => algOfSizeMatrixDet hG hL hP hT hb fun i => (u i).2
   have hcard : Fintype.card (Fin P.n → S) ≤ g₁ := by
     rw [Fintype.card_fun, Fintype.card_fin]
-    exact hG.up (hG.derivIdealSheafIterate_pow_le (i := 1) (by simpa using hcardS) (hn.trans (hG.bLePow 1 g))) (by norm_num)
+    exact hG.up (hG.pow_le_iterate_succ (i := 1) (by simpa using hcardS) (hn.trans (hG.le_iterate 1 g))) (by norm_num)
   have hFtImpl : E.FamImpl g₁ t :=
     ⟨show Fintype.card (Fin P.n) ≤ g₁ by simpa using hn.trans hLeTransIdentity_15, by simpa using hs.trans hLeTransIdentity_15,
       fun l => algOfSize_4 hLeTransIdentity_15 (ht l)⟩
@@ -91,7 +91,7 @@ theorem placeLogJacobianBound : PlaceLogJacobianBound := by
   refine ⟨u, fun i => (j i).2, fun h0 => ?_, ?_⟩
   · rw [h0, valueEqZero_2, ((hl1Impl 0 1).2.2.2.1).2 rfl] at hJ0Impl
     exact lt_irrefl _ hJ0Impl
-  · have differentiableOnEqExp : 0 ≤ Real.log (w.bound (factorial (G g₁))) + Real.log (w.norm (z.val b)) +
+  · have argumentInProof_397 : 0 ≤ Real.log (w.bound (factorial (G g₁))) + Real.log (w.norm (z.val b)) +
         Real.log (w.norm (z.val (P.matrixDet u))) := by
       rw [← Real.log_mul (by positivity) hb0Impl.ne', ← Real.log_mul (by positivity) hJ0Impl.ne']
       exact Real.log_nonneg (by rw [mul_assoc]; exact hj')

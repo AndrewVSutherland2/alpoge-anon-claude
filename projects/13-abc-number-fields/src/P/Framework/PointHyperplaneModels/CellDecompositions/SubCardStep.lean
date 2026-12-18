@@ -48,7 +48,7 @@ theorem submonoidEndBound_17 {I : Type} [Fintype I] {e c : BinaryForms.TopIntSmu
     rw [← C.addEqSignType hN (pos i) (hτ _) subInProof_11 hδ₀ hk]
     congr 1
     push_cast; ring
-  have comapBoundZeroLeOneLe : C.finrankIdentityLowRange C.m (C.subInProof_91 (fun k => ⌊(p : ℝ) ^ f * C.a k⌋) (ϱ * p ^ f) (X.supportMemIdeal (toZeroMatrix (0 : K)) _)) :=
+  have comapBoundZeroLeOneLe : C.finrankIdentityLowRange C.m (C.subInProof_91 (fun k => ⌊(p : ℝ) ^ f * C.a k⌋) (ϱ * p ^ f) (X.truncComap (toZeroMatrix (0 : K)) _)) :=
     SubalgebraEndIdemSupportIdentityData_3.hsSumIff fun m => submoduleSystemSub_11 X (by rw [C.mulEqInter_2, Set.inter_self])
       (fun q => iffSubEnd.2 (hXe _ (C.comapBound m) q)) _ _
   have core := C.subCardBound_2 (x := fun k => ⌊(p : ℝ) ^ f * C.a k⌋) comapBoundZeroLeOneLe

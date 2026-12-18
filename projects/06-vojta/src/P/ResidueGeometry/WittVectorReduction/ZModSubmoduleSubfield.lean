@@ -82,7 +82,7 @@ theorem wittVectorIdentity (hL : PrimeSubfieldCondition_2) (O : WordSubmoduleSub
     simpa [wittVectorTeichmuller] using mvPolynomialZMod_3 a k
   have lim := O.word [(b, 1)] _ (by simpa using hb) hw
   have const : AtTopCondition_2 p (fun D => X.finrankEqSubmodule D (submoduleSubfieldSubfield D [(b, 1)])) (X.ζ (aevalIdentity_2 (basisVec 0 + b))) :=
-    ⟨0, .of_forall fun D => by dsimp only; rw [subfieldEqTor hb]; exact CondSuccCondition.reflImpl _ (zero_div _).ge⟩
+    ⟨0, .of_forall fun D => by dsimp only; rw [subfieldEqTor hb]; exact ShiftClose.reflImpl _ (zero_div _).ge⟩
   exact (hL p Ω _).2.1 _ _ lim const
 
 end PrimeSubfieldCondition_7

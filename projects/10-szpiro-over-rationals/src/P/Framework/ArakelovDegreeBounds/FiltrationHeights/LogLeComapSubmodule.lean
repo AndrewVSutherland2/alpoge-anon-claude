@@ -22,7 +22,7 @@ omit [Fintype ι] [Fintype κ] [DecidableEq κ] in
 theorem fromColsIdentity_4 : intMatrixCast ℚ (fromCols (1 : Matrix ι ι ℤ) (0 : Matrix ι κ ℤ)) = fromCols 1 0 := by
   ext k (i | i) <;> simp [one_apply]
 
-theorem evalDistinctEqComap (Γ : A.M.Sub ι) (S : A.M.Sub κ) :
+theorem fst_image_eq_inf_comap_and_ker_eq_bot (Γ : A.M.Sub ι) (S : A.M.Sub κ) :
     rationalImage (fromCols (1 : Matrix ι ι ℤ) (0 : Matrix ι κ ℤ)) (restrictedKernel (fromCols r (1 : Matrix κ κ ℤ)) (directSumSubspace Γ S)) =
             Γ ⊓ S.comap (intMatrixCast ℚ r) ∧
       restrictedKernel (fromCols (1 : Matrix ι ι ℤ) (0 : Matrix ι κ ℤ)) (restrictedKernel (fromCols r (1 : Matrix κ κ ℤ)) (directSumSubspace Γ S)) = ⊥ := by
@@ -52,8 +52,8 @@ theorem evalDistinctEqTop_2 (h : FiniteMassSubmoduleSystem.rank Γ + FiniteMassS
   have h₁ := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (intMatrixCast ℚ (fromCols r (1 : Matrix κ κ ℤ))) (directSumSubspace Γ S)
   have h₂ := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (intMatrixCast ℚ (fromCols (1 : Matrix ι ι ℤ) (0 : Matrix ι κ ℤ)))
     (restrictedKernel (fromCols r (1 : Matrix κ κ ℤ)) (directSumSubspace Γ S))
-  have e₁ := congrArg FiniteMassSubmoduleSystem.rank (evalDistinctEqComap r Γ S).1
-  have e₂ := congrArg FiniteMassSubmoduleSystem.rank (evalDistinctEqComap r Γ S).2
+  have e₁ := congrArg FiniteMassSubmoduleSystem.rank (fst_image_eq_inf_comap_and_ker_eq_bot r Γ S).1
+  have e₂ := congrArg FiniteMassSubmoduleSystem.rank (fst_image_eq_inf_comap_and_ker_eq_bot r Γ S).2
   rw [FiniteMassSubmoduleSystem.rank_bot] at e₂
   rw [FiniteMassSubmoduleSystem.rank_directSum] at h₁
   refine FiniteMassSubmoduleSystem.aEqB_4 le_top ?_
@@ -73,7 +73,7 @@ theorem logLeComap_2 (ν : CharZeroInjectiveCondition A) (hΓ : A.IsStepGenerate
   have scale := d.matrixIdentity_171 hΓ hS (intMatrixCast ℚ r) (1 : Matrix κ κ ℚ) hq.ne'
   have cut := d.matrixLeCard (submoduleSystemInf hsum (comapSub (fromCols (intMatrixCast ℚ r) (q • (1 : Matrix κ κ ℚ))) subInProof_21))
   rw [top, d.subEqZero_11, d.addIdentity_140 ν hΓ hS, ← d.integralIdentityIdentity_4 hsum, matrixIdentity_150] at h₁
-  rw [(evalDistinctEqComap r Γ S).1, (evalDistinctEqComap r Γ S).2, d.subEqZero_9, Finset.sum_empty, ← d.integralIdentityIdentity_4 hK, fromColsIdentity_4] at h₂
+  rw [(fst_image_eq_inf_comap_and_ker_eq_bot r Γ S).1, (fst_image_eq_inf_comap_and_ker_eq_bot r Γ S).2, d.subEqZero_9, Finset.sum_empty, ← d.integralIdentityIdentity_4 hK, fromColsIdentity_4] at h₂
   rw [SubmoduleSystem.Sub.matrixEqS, abs_of_pos (Rat.cast_pos.2 hq), ← matrixIdentity_150] at scale
   rw [← matrixIdentity_150] at h₁
   linarith

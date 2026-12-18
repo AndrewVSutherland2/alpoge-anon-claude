@@ -566,17 +566,17 @@ theorem unfoldInProof_24 {p : ℕ} {u : ℕ → Fin p → ℝ} {a b : Fin p →�
   rw [valGtIdentity_4, valGtIdentity_4]; ring
 
 theorem unfoldPush {p : ℕ} {u : ℕ → Fin p → ℝ} {T : ℕ → ℝ} (hT : Tendsto T filterInProof_5 atTop)
-    (differentiableOnEqExp : ∀ᶠ m in filterInProof_5, ∀ j, Real.log (T m) ≤ u m j) {b : Fin p →₀ ℕ} (hb : b ≠ 0) :
+    (argumentInProof_397 : ∀ᶠ m in filterInProof_5, ∀ j, Real.log (T m) ≤ u m j) {b : Fin p →₀ ℕ} (hb : b ≠ 0) :
     TendstoValGtCondition u 0 b := by
   unfold TendstoValGtCondition
   obtain ⟨j0Impl, hj0⟩ : ∃ j, b j ≠ 0 := by
     by_contra h; push Not at h; exact hb (Finsupp.ext h)
   refine tendsto_atTop_mono' filterInProof_5 ?_ (Real.tendsto_log_atTop.comp hT)
-  filter_upwards [differentiableOnEqExp, hT.eventually_ge_atTop 1] with m hm coefficientNormInProof
-  have hAlgebraMapNeZero : 0 ≤ Real.log (T m) := Real.log_nonneg coefficientNormInProof
+  filter_upwards [argumentInProof_397, hT.eventually_ge_atTop 1] with m hm coefficientNormInProof
+  have argumentInProof_405 : 0 ≤ Real.log (T m) := Real.log_nonneg coefficientNormInProof
   rw [valGtEqZero, sub_zero, Function.comp_apply]
   have hnn : ∀ j ∈ Finset.univ, 0 ≤ (b j : ℝ) * u m j := fun j _ =>
-    mul_nonneg (Nat.cast_nonneg _) (hAlgebraMapNeZero.trans (hm j))
+    mul_nonneg (Nat.cast_nonneg _) (argumentInProof_405.trans (hm j))
   have h1 : (b j0Impl : ℝ) * u m j0Impl ≤ valGt_3 u m b :=
     Finset.single_le_sum hnn (Finset.mem_univ j0Impl)
   have h2 : (1 : ℝ) ≤ b j0Impl := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hj0

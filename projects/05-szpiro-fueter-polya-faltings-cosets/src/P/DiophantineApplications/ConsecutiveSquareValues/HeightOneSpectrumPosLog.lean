@@ -22,10 +22,10 @@ private theorem logLePosLog_5 {y : F} (hy₀ : y ≠ 0)
     rw [FinitePlace.mk_apply, FinitePlace.norm_embedding', map_inv₀, map_inv₀, NNReal.coe_inv]
     have := inv_anti₀ (NNReal.coe_pos.mpr hpos) (NNReal.coe_le_coe.mpr hy)
     simpa using this
-  have differentiableOnEqExp := Real.log_le_log
+  have argumentInProof_397 := Real.log_le_log
     (pow_pos (Nat.cast_pos.mpr (zero_lt_one.trans (HeightOneSpectrum.one_lt_absNorm v))) 2) hle
-  rw [Real.log_pow, Nat.cast_ofNat] at differentiableOnEqExp
-  exact differentiableOnEqExp.trans (le_max_right _ _)
+  rw [Real.log_pow, Nat.cast_ofNat] at argumentInProof_397
+  exact argumentInProof_397.trans (le_max_right _ _)
 
 private theorem heightOneSpectrumLeLogHeight_6 (y : F) :
     ∑ᶠ v : HeightOneSpectrum (𝓞 F), Real.posLog (FinitePlace.mk v y⁻¹) ≤ logHeight₁ y := by

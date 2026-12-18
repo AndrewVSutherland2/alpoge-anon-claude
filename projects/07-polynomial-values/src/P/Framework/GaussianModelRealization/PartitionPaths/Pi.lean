@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
+public import P.Framework.GaussianModelRealization.PartitionPaths.RenamedBlock
 import P.Framework.GaussianModelRealization.PartitionPaths.ElimInr
 
 @[expose] public section

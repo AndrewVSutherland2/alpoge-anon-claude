@@ -67,9 +67,9 @@ theorem ptsLeEval (hq : 0 < q) (hχ : χ ≠ 1) : ∃ K : ℝ, 0 ≤ K ∧ ∀ N
     have : (a : ℝ) ≤ b := by exact_mod_cast hab
     change 1 / ((b : ℝ) + 1) ≤ 1 / ((a : ℝ) + 1)
     gcongr
-  have rEqZero : Filter.Tendsto (fun i : ℕ => (1 : ℝ) / (i + 1)) Filter.atTop (nhds 0) :=
+  have argumentInProof_438 : Filter.Tendsto (fun i : ℕ => (1 : ℝ) / (i + 1)) Filter.atTop (nhds 0) :=
     tendsto_one_div_add_atTop_nhds_zero_nat
-  obtain ⟨R, hR, h⟩ := cauchySeq_bdd (hf.cauchySeq_series_mul_of_tendsto_zero_of_bounded rEqZero hz)
+  obtain ⟨R, hR, h⟩ := cauchySeq_bdd (hf.cauchySeq_series_mul_of_tendsto_zero_of_bounded argumentInProof_438 hz)
   refine ⟨R, hR.le, fun N => ?_⟩
   have e : ∑ b ∈ Ioc 0 N, ((χ (b : ZMod q) : ℤ) : ℝ) / b =
       ∑ i ∈ range N, ((1 : ℝ) / (i + 1)) • z i := by
@@ -201,7 +201,7 @@ theorem iocNonneg (hq : 0 < q) (hχ : χ ≠ 1) : ∃ K : ℝ, 0 ≤ K ∧ ∀ N
   obtain ⟨K, hK, h⟩ := iocNonneg_2 χ hq hχ
   refine ⟨K, hK, fun N hN => ?_⟩
   set A := (Ioc 0 N).filter (ValuationCondition χ) with hA
-  have differentiableOnEqExp : Real.log ((N * N : ℕ) : ℝ) = 2 * Real.log N := by
+  have argumentInProof_397 : Real.log ((N * N : ℕ) : ℝ) = 2 * Real.log N := by
     have : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
     push_cast
     rw [Real.log_mul this this]
@@ -262,7 +262,7 @@ theorem iocNonneg (hq : 0 < q) (hχ : χ ≠ 1) : ∃ K : ℝ, 0 ≤ K ∧ ∀ N
               exact Nat.eq_of_mul_eq_mul_left hx1 e
             exact Prod.ext hxy h2
     _ ≤ K * (1 + 2 * Real.log N) := by
-        rw [← differentiableOnEqExp]
+        rw [← argumentInProof_397]
         exact h _
 
 theorem mvPowerSeriesIdentity (m : ℕ) : m ≠ 0 →

@@ -88,16 +88,16 @@ theorem outPrime_22 : PrimeWeierstrassCurveCondition_20 := by
   obtain ⟨ι, hι⟩ : ∃ ι : ℚ_[p], ((C.u⁻¹ : ℚ_[p]ˣ) : ℚ_[p]) = ι := ⟨_, rfl⟩
   rw [hι] at hb₂ hc₄ hΔ hAlgebraMapNeRoot
   have hD' : ((negCubicDiscr A B : ℤ) : ℚ_[p]) ≠ 0 := by exact_mod_cast hD
-  have hValueNeZero_15 : ((W.Δ : ℤ_[p]) : ℚ_[p]) = ι ^ 12 * ((-(16 * negCubicDiscr A B) : ℤ) : ℚ_[p]) := by
+  have argumentInProof_429 : ((W.Δ : ℤ_[p]) : ℚ_[p]) = ι ^ 12 * ((-(16 * negCubicDiscr A B) : ℤ) : ℚ_[p]) := by
     rw [← hΔ]
     push_cast [negCubicDiscr]
     ring
   have hModularFormIdentity_2 : W.Δ ≠ 0 := by
     intro h
-    rw [h, PadicInt.coe_zero] at hValueNeZero_15
-    exact mul_ne_zero (pow_ne_zero _ hAlgebraMapNeRoot) (by push_cast; simpa using hD') hValueNeZero_15.symm
+    rw [h, PadicInt.coe_zero] at argumentInProof_429
+    exact mul_ne_zero (pow_ne_zero _ hAlgebraMapNeRoot) (by push_cast; simpa using hD') argumentInProof_429.symm
   have hvImpl : (W.Δ.valuation : ℤ) = 12 * ι.valuation + padicValInt p (16 * negCubicDiscr A B) := by
-    rw [← PadicInt.valuation_coe, hValueNeZero_15, Padic.valuation_mul (pow_ne_zero _ hAlgebraMapNeRoot)
+    rw [← PadicInt.valuation_coe, argumentInProof_429, Padic.valuation_mul (pow_ne_zero _ hAlgebraMapNeRoot)
       (by push_cast; simpa using hD'), Padic.valuation_pow, Padic.valuation_intCast,
       show padicValInt p (-(16 * negCubicDiscr A B)) = padicValInt p (16 * negCubicDiscr A B) by
         simp [padicValInt]]

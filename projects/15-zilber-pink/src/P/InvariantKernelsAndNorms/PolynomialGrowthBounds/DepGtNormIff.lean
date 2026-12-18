@@ -112,13 +112,13 @@ theorem depGtNormIff (lv : PureShimuraBounds.SizeBounds.EtaleCoordinatesIsOpenCo
       exact eq γ (L.1 a.1) δ (cg _ (2 * (M * (3 * d)) ^ 2) (by ring)) (by simp) d2 y m⟩
   have hz : ∀ T y, submoduleAddSubmonoid D T y → fderivEqAdd D τ M b 𝒥 y ≠ 0 ∧ CardCondition ((((B + T + 2) ^ c₁ + 2 * b + 3 * d + 2) ^ addBound_2 : ℕ)) (SiegelModularVarieties.spanBound (M * (3 * d)) (τ y)) :=
     fun T y x => by
-    obtain ⟨n0, w, finsuppStrictBound, w1Impl⟩ := fr 1 (one_mem _) T y x
+    obtain ⟨n0, w, argumentInProof_399, w1Impl⟩ := fr 1 (one_mem _) T y x
     rw [AutomorphicForms.P.arithmeticActionEqEval] at n0 w1Impl
     have n1 : fderivEqAdd D τ M b 𝒥 y ≠ 0 := fun z => n0 (by rw [z, smul_zero]; exact Sum.elim_zero_zero)
     obtain ⟨v, hvImpl⟩ := IsAlgClosed.exists_pow_nat_eq (w * 𝒥 y) h.n0
     refine ⟨n1, ?_⟩
     have := (polynomialMvPolynomial _ (sg y x.1.1).1 _ (3 * d) (by positivity) d0 ⟨fun z => n1 (funext fun i => by simp [fderivEqAdd, z, b0Impl.ne']), v,
-      fun z => mul_ne_zero finsuppStrictBound (h.j0Impl y x.1.1) (by rw [← hvImpl, z, zero_pow h.n0.ne']), fun i => AevalIdentityDenseConditionCondition.P.placeSucc (B := (B + T + 2) ^ c₁)
+      fun z => mul_ne_zero argumentInProof_399 (h.j0Impl y x.1.1) (by rw [← hvImpl, z, zero_pow h.n0.ne']), fun i => AevalIdentityDenseConditionCondition.P.placeSucc (B := (B + T + 2) ^ c₁)
         h.n0 (by positivity) (by rw [mul_pow, hvImpl, mul_assoc]; exact w1Impl (.inl i))⟩).1
     exact_mod_cast this
   have tendstoGtAtTop_2 : ∀ y i, fderivEqAdd D τ M b 𝒥 y i = 𝒥 y * SiegelModularVarieties.spanBound (M * (3 * d)) (τ y) (j i) ^ (2 * b) := fun y i => by rw [hj, fderivEqAdd]
@@ -168,9 +168,9 @@ theorem depGtNormIff (lv : PureShimuraBounds.SizeBounds.EtaleCoordinatesIsOpenCo
     (hz T y x).1 fun γ a => ⟨(hz T _ (arithmeticActionInProof (L.1 a) x)).1, ?_, fr γ a T y x⟩) (show ((W ^ a₁ : ℕ) + (W ^ a₁ : ℕ) * ((W ^ a₀ : ℕ) +
       (2 * b : ℕ) * (k + δ) * (((B + T + 2) ^ c₁ + 2 * b + 3 * d + 2) ^ addBound_2 : ℕ) + k * (B + T + 2) ^ c₁) : ℝ) ≤ _ from ?_)⟩
   · have x' := arithmeticActionInProof (L.1 a) x
-    obtain ⟨-, w, finsuppStrictBound, w1Impl⟩ := addBound _ x'.1.1 _ (hz T _ x').2
+    obtain ⟨-, w, argumentInProof_399, w1Impl⟩ := addBound _ x'.1.1 _ (hz T _ x').2
     obtain ⟨i, hi⟩ := Function.ne_iff.1 (hz T _ x').1
-    refine ⟨fun e => pow_ne_zero k hi (congrFun e (.inl i)), w, finsuppStrictBound, ?_⟩
+    refine ⟨fun e => pow_ne_zero k hi (congrFun e (.inl i)), w, argumentInProof_399, ?_⟩
     rintro (i | i)
     exacts [by rw [Sum.elim_inl, tendstoGtAtTop_2]; exact w1Impl (.inl (j i)), w1Impl (.inr i)]
   · have Vleft : W ≤ B + T + k + 2 := by omega

@@ -11,15 +11,15 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {𝒦 : Set X}
 
-theorem elimEqInProof (h : SmulBoxMatrixInfixlData 𝒦) {x y z : X} (hx : x ∈ 𝒦) (hy : y ∈ 𝒦) (hz : z ∈ 𝒦) :
+theorem elimEqInProof (h : IsPairingAdditiveCone 𝒦) {x y z : X} (hx : x ∈ 𝒦) (hy : y ∈ 𝒦) (hz : z ∈ 𝒦) :
     x ⊞₂ (y ⊞₂ z) = y ⊞₂ (x ⊞₂ z) := by
   rw [← h.elimInProof hx hy hz, boxMidIdentityEq x y, h.elimInProof hy hx hz]
 
-theorem foldrMemK (h : SmulBoxMatrixInfixlData 𝒦) : ∀ {l : List X}, (∀ x ∈ l, x ∈ 𝒦) → l.foldr (· ⊞₂ ·) 0 ∈ 𝒦
+theorem foldrMemK (h : IsPairingAdditiveCone 𝒦) : ∀ {l : List X}, (∀ x ∈ l, x ∈ 𝒦) → l.foldr (· ⊞₂ ·) 0 ∈ 𝒦
   | [], _ => h.zero
   | x :: _, hl => h.box _ (hl x List.mem_cons_self) _ (foldrMemK h fun y hy => hl y (List.mem_cons_of_mem _ hy))
 
-theorem foldrIdentity (h : SmulBoxMatrixInfixlData 𝒦) {l₁ l₂ : List X} (hp : l₁.Perm l₂) :
+theorem foldrIdentity (h : IsPairingAdditiveCone 𝒦) {l₁ l₂ : List X} (hp : l₁.Perm l₂) :
     (∀ x ∈ l₁, x ∈ 𝒦) → l₁.foldr (· ⊞₂ ·) 0 = l₂.foldr (· ⊞₂ ·) 0 := by
   induction hp with
   | nil => intro _; rfl
@@ -35,14 +35,14 @@ theorem foldrIdentity (h : SmulBoxMatrixInfixlData 𝒦) {l₁ l₂ : List X} (h
     intro hl
     exact (ih₁ hl).trans (ih₂ fun z hz => hl z (p₁.symm.subset hz))
 
-theorem spanMembership {σ : Type} (h : SmulBoxMatrixInfixlData 𝒦) {s : Finset σ} {u : σ → X} (hu : ∀ i ∈ s, u i ∈ 𝒦) :
+theorem spanMembership {σ : Type} (h : IsPairingAdditiveCone 𝒦) {s : Finset σ} {u : σ → X} (hu : ∀ i ∈ s, u i ∈ 𝒦) :
     boxSum s u ∈ 𝒦 := by
   unfold boxSum
   refine foldrMemK h fun x hx => ?_
   obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hx
   exact hu i (Finset.mem_toList.1 hi)
 
-theorem spanIdentity_4 {σ : Type} [DecidableEq σ] (h : SmulBoxMatrixInfixlData 𝒦) {s : Finset σ} {a : σ} (ha : a ∉ s)
+theorem spanIdentity_4 {σ : Type} [DecidableEq σ] (h : IsPairingAdditiveCone 𝒦) {s : Finset σ} {a : σ} (ha : a ∉ s)
     {u : σ → X} (hu : ∀ i ∈ insert a s, u i ∈ 𝒦) : boxSum (insert a s) u = u a ⊞₂ boxSum s u := by
   unfold boxSum
   rw [foldrIdentity h ((Finset.toList_insert ha).map u) fun x hx => ?_]
@@ -54,10 +54,10 @@ def natDegreeNeEval {ι : Type} [Fintype ι] (b : ι → X) (c : ι → ℝ≥0)
 
 variable {ι : Type} [Fintype ι] {b : ι → X}
 
-theorem addMemLifts (h : SmulBoxMatrixInfixlData 𝒦) (hb : ∀ α, b α ∈ 𝒦) (c : ι → ℝ≥0) : natDegreeNeEval b c ∈ 𝒦 :=
+theorem addMemLifts (h : IsPairingAdditiveCone 𝒦) (hb : ∀ α, b α ∈ 𝒦) (c : ι → ℝ≥0) : natDegreeNeEval b c ∈ 𝒦 :=
   spanMembership h fun α _ => h.smul _ _ (hb α)
 
-theorem addEqBox (h : SmulBoxMatrixInfixlData 𝒦) (hb : ∀ α, b α ∈ 𝒦) (c c' : ι → ℝ≥0) :
+theorem addEqBox (h : IsPairingAdditiveCone 𝒦) (hb : ∀ α, b α ∈ 𝒦) (c c' : ι → ℝ≥0) :
     natDegreeNeEval b c ⊞₂ natDegreeNeEval b c' = natDegreeNeEval b (c + c') := by
   unfold natDegreeNeEval
   rw [← IndepIsDenseTheory.spanIdentity_5 h (fun α _ => h.smul _ _ (hb α)) (fun α _ => h.smul _ _ (hb α))]
@@ -68,19 +68,19 @@ theorem unfoldSpanIdentityEq_4 (a : ℝ≥0) (c : ι → ℝ≥0) : a • natDeg
   rw [IndepIsDenseTheory.spanIdentity_3]
   exact IndepIsDenseTheory.spanIdentity fun α _ => by rw [smul_smul]; rfl
 
-theorem lEqZero (h : SmulBoxMatrixInfixlData 𝒦) : natDegreeNeEval b (0 : ι → ℝ≥0) = 0 := by
+theorem lEqZero (h : IsPairingAdditiveCone 𝒦) : natDegreeNeEval b (0 : ι → ℝ≥0) = 0 := by
   unfold natDegreeNeEval
   rw [IndepIsDenseTheory.spanIdentity (v := fun _ => (0 : X)) fun α _ => by simp,
     IndepIsDenseTheory.spanEqCard h h.zero, RadialMetricAction.valueEqZero_10]
 
-theorem spanIdentity_76 {σ : Type} [DecidableEq σ] (h : SmulBoxMatrixInfixlData 𝒦) (hb : ∀ α, b α ∈ 𝒦) (s : Finset σ)
+theorem spanIdentity_76 {σ : Type} [DecidableEq σ] (h : IsPairingAdditiveCone 𝒦) (hb : ∀ α, b α ∈ 𝒦) (s : Finset σ)
     (c : σ → ι → ℝ≥0) : boxSum s (fun j => natDegreeNeEval b (c j)) = natDegreeNeEval b (∑ j ∈ s, c j) := by
   induction s using Finset.induction_on with
   | empty => rw [IndepIsDenseTheory.spanEqZero, Finset.sum_empty, lEqZero h]
   | insert a s ha ih =>
     rw [spanIdentity_4 h ha fun i _ => addMemLifts h hb _, ih, addEqBox h hb, Finset.sum_insert ha]
 
-theorem matrixIdentity_396 [DecidableEq ι] (h : SmulBoxMatrixInfixlData 𝒦) (hb : ∀ α, b α ∈ 𝒦) (α : ι) : natDegreeNeEval b (Pi.single α 1) = b α := by
+theorem matrixIdentity_396 [DecidableEq ι] (h : IsPairingAdditiveCone 𝒦) (hb : ∀ α, b α ∈ 𝒦) (α : ι) : natDegreeNeEval b (Pi.single α 1) = b α := by
   unfold natDegreeNeEval
   rw [← Finset.insert_erase (Finset.mem_univ α),
     spanIdentity_4 h (Finset.notMem_erase α _) fun i _ => h.smul _ _ (hb i),
@@ -97,7 +97,7 @@ theorem rangeIdentity_28 (σ : ℕ → ℝ) (hσ : Antitone σ) {r : ℕ} (h0 : 
   rw [← e]
   rfl
 
-theorem abel (h : SmulBoxMatrixInfixlData 𝒦) {d : ℕ → X} (hd : ∀ i, d i ∈ 𝒦) (a : ℕ → ℝ≥0) (n : ℕ) :
+theorem abel (h : IsPairingAdditiveCone 𝒦) {d : ℕ → X} (hd : ∀ i, d i ∈ 𝒦) (a : ℕ → ℝ≥0) (n : ℕ) :
     boxSum (Finset.range n) (fun j => a j • boxSum (Finset.range (j + 1)) d) =
       boxSum (Finset.range n) (fun i => (∑ j ∈ Finset.Ico i n, a j) • d i) := by
   have hD : ∀ m, boxSum (Finset.range m) d ∈ 𝒦 := fun m => spanMembership h fun i _ => hd i
@@ -118,14 +118,14 @@ theorem abel (h : SmulBoxMatrixInfixlData 𝒦) {d : ℕ → X} (hd : ∀ i, d i
     exact (h.elimInProof (spanMembership h fun i _ => h.smul _ _ (hd i)) (spanMembership h fun i _ => h.smul _ _ (hd i))
       (h.smul _ _ (hd n))).symm
 
-theorem spanEqSum_6 {σ : Type} [DecidableEq σ] (h : SmulBoxMatrixInfixlData 𝒦) {y : X} (hy : y ∈ 𝒦) (a : σ → ℝ≥0)
+theorem spanEqSum_6 {σ : Type} [DecidableEq σ] (h : IsPairingAdditiveCone 𝒦) {y : X} (hy : y ∈ 𝒦) (a : σ → ℝ≥0)
     (s : Finset σ) : boxSum s (fun j => a j • y) = (∑ j ∈ s, a j) • y := by
   induction s using Finset.induction_on with
   | empty => rw [IndepIsDenseTheory.spanEqZero, Finset.sum_empty, RadialMetricAction.valueEqZero_3]
   | insert b s hb ih =>
     rw [spanIdentity_4 h hb fun i _ => h.smul _ _ hy, ih, addIdentity_5, Finset.sum_insert hb]
 
-theorem spanIdentity_103 (h : SmulBoxMatrixInfixlData 𝒦) {d e : ℕ → X} (hd : ∀ i, d i ∈ 𝒦) (he : ∀ i, e i ∈ 𝒦) {c : X} (hc : c ∈ 𝒦)
+theorem spanIdentity_103 (h : IsPairingAdditiveCone 𝒦) {d e : ℕ → X} (hd : ∀ i, d i ∈ 𝒦) (he : ∀ i, e i ∈ 𝒦) {c : X} (hc : c ∈ 𝒦)
     (σ : ℕ → ℝ) (hσ : Antitone σ) {r : ℕ} (h0 : ∀ j, r ≤ j → σ j = 0) :
     (boxSum (Finset.range r) fun j => (σ j).toNNReal • (d j ⊞₂ e j)) ⊞₂
         ((boxSum (Finset.range r) fun j => (σ 0 - σ j).toNNReal • e j) ⊞₂ (σ 0).toNNReal • c) =

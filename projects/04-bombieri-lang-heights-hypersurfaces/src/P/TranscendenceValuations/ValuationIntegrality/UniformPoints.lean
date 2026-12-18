@@ -64,7 +64,7 @@ theorem uniformPoints_154 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition)
     rwa [j, map_one, one_pow] at this ⊢
   refine subringInProof_158 uniformBounds_3 lv (natDegreeBound l analyticAtInProof ?_) pos
   obtain ⟨x, D, c, L, f, top, c0, hc, hx, lL, Ll⟩ := derivationEqTop aevalDistinct_2 q analyticAtInProof lv e
-  obtain ⟨μ, valueNeZero_2, m1, prodEqMul⟩ := low (C := C n m) Ll
+  obtain ⟨μ, argumentInProof_443, m1, prodEqMul⟩ := low (C := C n m) Ll
   have t0 : 0 < 2 * (C n m + 1) * (n + 3) := by positivity
   generalize 2 * (C n m + 1) * (n + 3) = t at existsSubalgebraIsAlgebraic morSubalgebraEndGt m1 t0
   by_cases v : ∀ b > 0, finrank k (ratFuncSubmodule D (L * b)) ≤ (t * b) ^ n
@@ -78,6 +78,6 @@ theorem uniformPoints_154 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition)
       exact (v b b0Impl).trans (Nat.pow_le_pow_left (Nat.mul_le_mul_right b existsSubalgebraIsAlgebraic) n)
   · push Not at v
     obtain ⟨b, b0Impl, v⟩ := v
-    obtain ⟨l', p0, p1, p2⟩ := hC n m m0 ih k K f.fg _ _ D f q g gt (Fintype.card_fin n) μ valueNeZero_2 _ _ (Nat.mul_pos t0 b0Impl) (m1 b) v
+    obtain ⟨l', p0, p1, p2⟩ := hC n m m0 ih k K f.fg _ _ D f q g gt (Fintype.card_fin n) μ argumentInProof_443 _ _ (Nat.mul_pos t0 b0Impl) (m1 b) v
     exact .inl (prodEqMul ((aevalEqZero l' ⟨p0, p2⟩).trans p1))
 end UniformPoints.ComputableAdjoinTheory

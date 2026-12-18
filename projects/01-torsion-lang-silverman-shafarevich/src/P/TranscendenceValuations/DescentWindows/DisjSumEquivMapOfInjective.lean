@@ -72,15 +72,15 @@ theorem traceEndInlInjective (hcAnd : CharZeroExceptionalCondition) : CharZeroCa
   intro F ι π _ _ _ _ c S y k G hk hG a e
   classical
   have traceEqMul_2 := xBound_2 2 k
-  have traceEnd : 65536 ≤ T 2 k := containsSpecialLinear 2 k
-  choose ρ b r d using fun i => hcAnd F S _ (c i) k (fun h => e (evalInProof_2 Sum.inl_injective h (cardLeMinpoly 10))) (a i)
+  have traceEnd : 65536 ≤ T 2 k := isLarge_T 2 k
+  choose ρ b r d using fun i => hcAnd F S _ (c i) k (fun h => e (evalInProof_2 Sum.inl_injective h (le_T_of_le 10))) (a i)
   obtain ⟨K, _, _, x, z, lc, v, s, i⟩ := lift (Sum.elim c y) ρ r d
   have E : ∀ {A : Type} (x : ι ⊕ π → A), Sum.elim (fun t : S => (x ∘ .inl) t) (x ∘ .inr) = x ∘ Sum.map (Subtype.val : S → ι) id :=
     fun x => funext (by rintro (_ | _) <;> rfl)
   have h2 : 2 ^ k ≤ T 1 k := Nat.pow_le_pow_right two_pos (Nat.le_add_right _ _)
   have A : ∀ i, AlgOfSize (T 2 k) (fun t : S => x (.inl t)) (x (.inl i)) := fun i => if m : i ∈ S then
     exceptionalInProof_2 (algOfSize_11 (fun t : S => x (.inl t)) ⟨i, m⟩) (by omega) else ⟨ρ i, fun o => d i (by simp [o]),
-      boundedDegree_10 (b i) (cMFieldProperties 1 1 (Le.mul (j := 0) (.subInProof_2 h2) (.subInProof_2 (xBound_2 1 k)))), s i m⟩
+      boundedDegree_10 (b i) (le_T_of_tower_bound 1 1 (Le.mul (j := 0) (.subInProof_2 h2) (.subInProof_2 (xBound_2 1 k)))), s i m⟩
   obtain ⟨L, _, _, _, φ, -⟩ := exists_algClosed_charZero_embedding K
   obtain ⟨z', hz⟩ := push φ z
   have evalIff_4 := fun i => (hz _ (v i).1).2.trans (v i).2
@@ -94,6 +94,6 @@ theorem traceEndInlInjective (hcAnd : CharZeroExceptionalCondition) : CharZeroCa
     rw [← inv_mul_cancel_left₀ n a, o, ← map_inv₀, ← map_mul]
     rw [map_ne_zero] at n
     exact (hz _ (aMembership_2 lc v (evalEqZero_3 i (by omega) (by omega) fun i => exceptionalInProof_2 (A i) hG)
-      (fun h => e (exceptionalInProof_2 ((E (Sum.elim c y)).symm ▸ h :) (unfoldContainsSpecialLinearLe (by omega) le_rfl))) ⟨p, q, bp, mulSumProdUnivTwo, n, mul_inv_cancel_left₀ n _⟩)).1
+      (fun h => e (exceptionalInProof_2 ((E (Sum.elim c y)).symm ▸ h :) (T_mono (by omega) le_rfl))) ⟨p, q, bp, mulSumProdUnivTwo, n, mul_inv_cancel_left₀ n _⟩)).1
 
 end EffectiveElimination.B

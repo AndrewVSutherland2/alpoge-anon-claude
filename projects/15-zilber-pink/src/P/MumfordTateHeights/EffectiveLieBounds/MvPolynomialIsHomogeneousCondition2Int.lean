@@ -63,15 +63,15 @@ theorem MvPolynomialIsHomogeneousCondition_2.integralIdentityIdentity_2 {D : ℕ
 theorem mulMemMulVecMulVec {α β : matrixSymplecticGroup (g + r) ℚ} (h : mapMatrixIdentity_2 α) (h' : mapMatrixIdentity_2 β) : mapMatrixIdentity_2 (α * β) :=
   ⟨mul_mem h.1 h'.1, fun j => by rw [← mulVec_mulVec, h'.2, h.2]⟩
 theorem oneMemOneMulVec : mapMatrixIdentity_2 (1 : matrixSymplecticGroup (g + r) ℚ) := ⟨one_mem _, fun _ => one_mulVec _⟩
-theorem arithmeticActionIdentity_2 (E : Ext) {α : matrixSymplecticGroup (g + r) ℚ} (h : mapMatrixIdentity_2 α) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) : castToBlocks α⁻¹ (castToBlocks α T) = T := by
+theorem arithmeticActionIdentity_2 (E : Ext) {α : matrixSymplecticGroup (g + r) ℚ} (h : mapMatrixIdentity_2 α) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) : castToBlocks α⁻¹ (castToBlocks α T) = T := by
   rw [← ((E.matrixIdentity_5.2.2.2.1 g r T hT).2.2.2 α h).2.2 _ (E.matrixIdentity_5.2.2.2.2.2.1 g r α h).1,
     nonsing_inv_mul _ (SymplecticGroup.symplectic_det h.1), ((E.fr.hL2 _).2.2.1 T).1]
 theorem offElim {Y Y' : ℕ} {𝔨 : Lie g} {B : Submodule ℚ (OptimalSubvarieties.subringInProof_9 g r ℚ)} {L : Sub r} (t : ToSubmoduleLieCondition Y 𝔨 B L) (h : Y ≤ Y') :
     ToSubmoduleLieCondition Y' 𝔨 B L := ⟨t.1, wordInProof t.2.1 h, wordInProof t.2.2.1 h, wordInProof t.2.2.2 h⟩
-theorem finsuppSupportedIUnionNe {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+theorem finsuppSupportedIUnionNe {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
     co M T ≠ 0 := fun e => ((submoduleInProof_8.off T hT).2 none).elim fun c h => h (congrFun e _)
 theorem existsSepDerivation (E : Ext) {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {σ : ℂ ≃+* ℂ} {T U V : Pt (g + r)}
-    (a : F.ClosedConditionDimCondition_2 (detEqUniv g r) (co M) σ T U) (b : F.ClosedConditionDimCondition_2 (detEqUniv g r) (co M) σ T V) :
+    (a : F.ClosedConditionDimCondition_2 (upperLeftSiegelDomain g r) (co M) σ T U) (b : F.ClosedConditionDimCondition_2 (upperLeftSiegelDomain g r) (co M) σ T V) :
     ∃ γ, mapMatrixIdentity_2 γ ∧ MvPolynomialIsHomogeneousCondition_2 1 γ ∧ V = castToBlocks γ U := by
   obtain ⟨γ, h, e⟩ := submoduleInProof_8.sep U a.2.1 V b.2.1 (simpAllOneNeZero ((mulDivMulLeftEq b.2.2).trans (mulDivMulLeftEq a.2.2).symm))
   exact ⟨derivationInProof γ.1, ((E.matrixIdentity_5.2.1 g r).2.2.1 γ ((submoduleInProof_8.mem γ).1 h).1).1, MvPolynomialIsHomogeneousCondition_2.int _, e.trans ((E.fr.hL2 _).1 _ _)⟩
@@ -114,12 +114,12 @@ theorem goodSupportedBound : ExtTUConditionCondition_2 := by
   have primrecGtUnpair := up X Y (countablePolynomial g₁) le_rfl le_rfl (by omega)
   have hX := (hc X logLeSubmodule).2
   beta_reduce at hX
-  have valueEqZero_27 : 0 ≤ ((X + 2) ^ cN + 2) ^ c1 := by positivity
+  have argumentInProof_442 : 0 ≤ ((X + 2) ^ cN + 2) ^ c1 := by positivity
   have hX1 : c1 * (((X + 2) ^ cN + 2) ^ c1 * (((X + 2) ^ cN + 2) ^ c1 + 1)) + ((X + 2) ^ cN + 2) ^ c1 *
     ((X + 2) ^ cN + 2) ^ c1 ≤ X ^ c := le_trans (le_add_of_nonneg_right (by positivity)) hX
   clear hX
-  generalize ((X + 2) ^ cN + 2) ^ c1 = V at u1 primrecGtUnpair valueEqZero_27 hX1
-  refine ⟨g₀, by omega, T₀ + distBound_6 g₀ S, L, k₂, this, fun i => ⟨_, p₂.2.2.2 i.1 i.2⟩, l₁.trans l₂, ?_,
+  generalize ((X + 2) ^ cN + 2) ^ c1 = V at u1 primrecGtUnpair argumentInProof_442 hX1
+  refine ⟨g₀, by omega, T₀ + lowerRightBlock g₀ S, L, k₂, this, fun i => ⟨_, p₂.2.2.2 i.1 i.2⟩, l₁.trans l₂, ?_,
     ⟨p₂.1, p₂.2.2.1, fun _ => rfl⟩, ?_, t.1.2.1, fun σ T' imageInProof_22 𝔲 Z hu z cjImpl tgtInProof_2 nb => ?_⟩
   · have a₂ : (Module.finrank ℚ k₂ : ℝ) ≤ Module.finrank ℚ k * (D + 2) ^ cH * (Y + 2) ^ countablePolynomial g₁ := by
       exact_mod_cast d₂.trans (Nat.mul_le_mul_right _ d₁)
@@ -130,7 +130,7 @@ theorem goodSupportedBound : ExtTUConditionCondition_2 := by
     have a := ((h0.1 _ _).2.2.2 k y (finsuppSupportedIUnionNe (submoduleInProof_8 _ r M _ _ valuationLtOne) hT.1) hT.2.2).1
     have a₁ : sInfAlg (co M (morSubalgebraEndGt T₀ T₁)) ≤ V * (ht y + 1) := t₁.trans
       ((mul_le_mul_of_nonneg_left (add_le_add_left a 1) (by positivity)).trans (by gcongr))
-    have a₂ : sInfAlg (co M (T₀ + distBound_6 g₀ S)) ≤ V * ((V + 1) * (ht y + 1)) := t₂.trans
+    have a₂ : sInfAlg (co M (T₀ + lowerRightBlock g₀ S)) ≤ V * ((V + 1) * (ht y + 1)) := t₂.trans
       ((mul_le_mul_of_nonneg_left (show _ ≤ (V + 1) * (ht y + 1) by linarith) (by positivity)).trans (by gcongr))
     have a₃ : (Fintype.card (elimAddCases g₀ r M) : ℝ) ^ 2 ≤ c1 := by exact_mod_cast le_trans (Nat.le_add_left _ _) b₀
     refine ((h0.1 _ _).2.2.2 k₂ _ (finsuppSupportedIUnionNe (submoduleInProof_8 _ r M _ _ hTgt_8) p₂.1) fun _ => rfl).2.trans ?_
@@ -141,7 +141,7 @@ theorem goodSupportedBound : ExtTUConditionCondition_2 := by
   have SubalgebraAddBoundMatrixIdentityData := xNonneg nb
   obtain ⟨n₁, s1, s2, s3Impl, -⟩ := shift E m₁ modularFormEta.neg
   have hTgt_2 := ((hD g₀ g₁ r).1 _ m₀ _ m₁).2.2.2.2.2.1 S modularFormEta
-  have hDistBoundEqMatrixIdentity : OptimalSubvarieties.IntegralIdentityLogCondition (mk true 𝔨 B L) (T₁ + distBound_6 g₁ (-S)) := ((E.matrixIdentity_5.2.2.2.2.2.2 g₁ r _ n₁).2.1 𝔨 B L t.1).1.2
+  have hDistBoundEqMatrixIdentity : OptimalSubvarieties.IntegralIdentityLogCondition (mk true 𝔨 B L) (T₁ + lowerRightBlock g₁ (-S)) := ((E.matrixIdentity_5.2.2.2.2.2.2 g₁ r _ n₁).2.1 𝔨 B L t.1).1.2
     ⟨s1.symm ▸ ad, s2.symm ▸ hvImpl, by rwa [s3Impl, ← sub_eq_add_neg]⟩
   obtain ⟨U, u, mk, cUImpl⟩ := gc _ r M M0 valuationLtOne.overSpec σ (mvPolynomialIdentity_72 M0 z) T hT.1
   obtain ⟨U₀, u₀, mk₀, hOverSpec⟩ := gc _ r M M0 hTgt_8.overSpec σ (mvPolynomialIdentity_72 M0 z) _ p₂.1

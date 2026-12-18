@@ -24,10 +24,10 @@ theorem matrixIdentity_191 {z : FlipCondition D.n ℝ} (h : ∀ t, z * ad D.L �
     zᵀ * matrixInProof_17 D.L y = matrixInProof_17 D.L y * z := by
   have e : ∀ t, ad D.L ℝ (z *ᵥ t) = z * ad D.L ℝ t := fun t => ext_iff_mulVec.2 fun w => by
     rw [mulVecDotProductEq, mulVec_mulVec, ← h, ← mulVec_mulVec, ← mulVec_mulVec, mulVecDotProductEq t, mulVec_neg]
-  have k : zᵀ * isKillingDistinct D.L ℝ = isKillingDistinct D.L ℝ * z := mvPolynomialIdentity_4 fun a b => by
+  have k : zᵀ * killingMatrix D.L ℝ = killingMatrix D.L ℝ * z := mvPolynomialIdentity_4 fun a b => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec a, vecMul_transpose, traceIdentity, traceIdentity, e, e, h a, mul_assoc]
   simp only [matrixInProof_17, matrixInProof_21, two_smul]
-  linear_combination (norm := noncomm_ring) -(2 * (isKillingDistinct D.L ℝ * (h y * ad D.L ℝ y + ad D.L ℝ y * h y))) -
+  linear_combination (norm := noncomm_ring) -(2 * (killingMatrix D.L ℝ * (h y * ad D.L ℝ y + ad D.L ℝ y * h y))) -
     k * (1 + 2 * ad D.L ℝ y ^ 2)
 theorem intermediateFieldEqTop_4 {x : MatrixMvPolynomialCondition D.n ℝ} (c : D.FiniteDimensionalStarCondition x) (I : Submodule ℤ (MatrixMvPolynomialCondition D.n ℤ)) (h1 : ∀ a, HdImpl D x (zeroLocusGt a) → a ∈ I)
     (h2 : ∀ g, ∀ a ∈ I, ad D.L ℤ g *ᵥ a ∈ I) (a : MatrixMvPolynomialCondition D.n ℤ) : ∃ t : ℤ, t ≠ 0 ∧ t • a ∈ I := by
@@ -55,7 +55,7 @@ theorem intermediateFieldEqTop_4 {x : MatrixMvPolynomialCondition D.n ℝ} (c : 
     | smul r w _ a => rw [smImpl, mulVec_smul]; exact (submoduleInProof_2 V).smul_mem _ a
   have M := subDep_2 c.1
   have x1 : x ∈ submoduleInProof_2 V := submoduleIff_2.2 (fun w k => hd w (submoduleEqZero_5 c.2 x M.2.2 _ (submoduleMembership k))) M.2.2
-  have z : ∀ w, (∀ v ∈ V, w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ v = 0) → w = 0 := fun w k => funext fun j => Rat.cast_eq_zero.1 (congrFun
+  have z : ∀ w, (∀ v ∈ V, w ⬝ᵥ killingMatrix D.L ℚ *ᵥ v = 0) → w = 0 := fun w k => funext fun j => Rat.cast_eq_zero.1 (congrFun
     (wEqZero_2 ⟨c.1, fun a _ b e => submoduleIff_8.1 (matrixIdentityMapNegEq_2 a b ▸ id _ b e), id x⟩ _ (submoduleMembership (hd w (wEqZero_2 (U := ⊤)
       ⟨c.1, fun _ _ _ _ => trivial, fun _ _ => yMemSubmodule⟩ _ yMemSubmodule fun t _ => by
         rw [vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, mulVec_neg, dotProduct_neg, neg_neg, valueEqZero_60 k _ (wMembership (id t) x x1)]))) (valueEqZero_60 k)) j)

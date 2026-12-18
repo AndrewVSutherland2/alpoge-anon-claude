@@ -13,7 +13,7 @@ This is a second route to `erdos_208.parts.i` (the first, from part 1 of `Explic
   `@[category ...]` attribute are stripped; nothing else is changed (same text as in
   `SquarefreeGapsBridge.lean`).
 * `SquarefreeInShortIntervals`: the standalone statement of
-  `Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.exists_squarefree_shortInterval` (project 05), copied
+  `Arithmetic.AckermannBounds.PolynomialValueApplications.exists_squarefree_shortInterval` (project 05), copied
   from further/statements/SquarefreeInShortIntervals.lean (the copy carries the file's sha256).
 
 The bridge: given `ε > 0` take `a = ⌈1/ε⌉₊`, so `1/(a+1) ≤ ε`. For large `n` put `N = s n` and
@@ -45,7 +45,7 @@ end FC
 
 section StatementCopy
 
--- Copy of further/statements/SquarefreeInShortIntervals.lean of the repository (sha256 607980feb80d0dc7f4389e1d95d0b92a2a82b252e445536528078ef1c9bcd431), without its import line.
+-- Copy of further/statements/SquarefreeInShortIntervals.lean of the repository (sha256 d5ff510b3c1c1365d5d923c7371f408138bd632f85718ff748c534b662a4a8de), without its import line.
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxSynthPendingDepth 3
@@ -53,7 +53,7 @@ set_option maxSynthPendingDepth 3
 /-! Squarefree numbers in short intervals, with an explicit threshold. For all natural numbers `a`, `N`, `L`
 with `N ≥ N₀(a)`, `N ≤ L ^ (a + 1)` and `L ≤ N`, some `m ∈ (N, N + L]` is squarefree; here
 `N₀(a) = squarefreeShortIntervalThreshold arithmeticInProof_131 a 1` is an explicit tower-type bound.
-Proved in the source as `Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.exists_squarefree_shortInterval`
+Proved in the source as `Arithmetic.AckermannBounds.PolynomialValueApplications.exists_squarefree_shortInterval`
 (project 05). -/
 
 noncomputable section

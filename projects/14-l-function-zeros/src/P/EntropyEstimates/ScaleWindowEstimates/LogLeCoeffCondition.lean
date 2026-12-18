@@ -97,17 +97,17 @@ private theorem castLELeMatrix {κ m N : ℕ} [NeZero N] {𝓔 : Finset (matrixI
     exact mul_le_mul_of_nonneg_left hFloorLeIdentity (by positivity)
   have hPowEqBy_260 : (1 : ℝ) ≤ F := by exact_mod_cast hF1Impl
   have hle : 2 * (F : ℝ) + 1 ≤ 3 * ((m + 1) * 4 ^ m * qInProof) := by linarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log (2 * (F : ℝ) + 1) := Real.log_nonneg (by linarith)
-  have differentiableOnEqExp := Real.log_le_log (by linarith) hle
+  have argumentInProof_405 : 0 ≤ Real.log (2 * (F : ℝ) + 1) := Real.log_nonneg (by linarith)
+  have argumentInProof_397 := Real.log_le_log (by linarith) hle
   have hCardEqBy_136 : (Fintype.card (Fin κ × {l : Fin (m + 1) // (l : ℕ) ≤ i}) : ℝ) ≤ κ * (m + 1) := by
     exact_mod_cast hdom
   have hlc : Real.log (Fintype.card (Fin κ × {l : Fin (m + 1) // (l : ℕ) ≤ i} → ↥(Finset.Icc (-F) F)) : ℝ) ≤
       κ * (m + 1) * Real.log (3 * ((m + 1) * 4 ^ m * qInProof)) := by
     rw [hcard, Nat.cast_pow, Real.log_pow, hIccEqAdd]
     calc (Fintype.card (Fin κ × {l : Fin (m + 1) // (l : ℕ) ≤ i}) : ℝ) * Real.log (2 * (F : ℝ) + 1)
-        ≤ (κ * (m + 1)) * Real.log (2 * (F : ℝ) + 1) := mul_le_mul_of_nonneg_right hCardEqBy_136 hAlgebraMapNeZero
+        ≤ (κ * (m + 1)) * Real.log (2 * (F : ℝ) + 1) := mul_le_mul_of_nonneg_right hCardEqBy_136 argumentInProof_405
       _ ≤ κ * (m + 1) * Real.log (3 * ((m + 1) * 4 ^ m * qInProof)) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+          mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
   have hc0 : 0 ≤ Real.log (Fintype.card (Fin κ × {l : Fin (m + 1) // (l : ℕ) ≤ i} → ↥(Finset.Icc (-F) F)) : ℝ) := by
     rw [hcard, Nat.cast_pow, Real.log_pow, hIccEqAdd]
     positivity

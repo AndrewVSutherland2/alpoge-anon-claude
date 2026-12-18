@@ -56,8 +56,8 @@ def AbcStatementTowerCondition_3 : Prop := ∀ A C : ℕ, 0 < A → (∀ j, 2 �
 section
 variable (span : WittCoordinateVanishing.PrimeIsAlgClosedCondition WittCoordinateVanishing.arithmeticExplicitInequalities) (elim : WittCoordinateVanishing.MvPolynomialCertIsHomogeneousData)
   (aux : ChartVanishingPolynomial.PrimeCharPCondition_6) (level : SubIffFamCondition_2.LogCardCondition_2) (cardIdentityDepHne : RuleCriterionBudgetOfPrimeFamilies) (loc : CoprimeCriterionBudgetOfRuleBudget)
-  (evalDistinct_2 : CardConditionCondition_2) (logBound : CardConditionLogCondition_2) (par : DepthSizeDepthCondition) (cert : CardConditionCondition) (aIdentity_10 : PrimePlaceCarrierCondition_2)
-  (elimInl_9 : PrimePlaceCarrierCondition) (maxNatDegree : PrimeSubmoduleDepCondition_4) (mvPolynomialIffValuation : ArithmeticConditionCondition_16) (first : ArithmeticConditionCondition_3)
+  (evalDistinct_2 : CardConditionCondition_2) (logBound : CardConditionLogCondition_2) (par : DepthSizeDepthCondition) (cert : CardConditionCondition) (aIdentity_10 : EncodingInclusionCompatibility)
+  (elimInl_9 : EncodingInclusionFactorization) (maxNatDegree : PrimeSubmoduleDepCondition_4) (mvPolynomialIffValuation : ArithmeticConditionCondition_16) (first : ArithmeticConditionCondition_3)
   (second : ArithmeticConditionCondition_11) (sort : PrimePowerGroupingBound) (castNonnegDivNonneg : ArithmeticCondition_62) (triple : SmallRadicalEncodingOfGrouping) (tripleInProof : ArithmeticConditionCondition_8)
   (idealMembership : CardConditionSizeCondition)
 include span elim aux level cardIdentityDepHne loc evalDistinct_2 logBound par cert aIdentity_10 elimInl_9 maxNatDegree mvPolynomialIffValuation first second sort castNonnegDivNonneg triple tripleInProof idealMembership

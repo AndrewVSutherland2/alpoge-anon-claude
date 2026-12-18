@@ -85,7 +85,7 @@ theorem matrixEqArithmeticAction {n : ℕ} (η : memPts n) : (matrixInProof_4 (a
   congrArg (· *ᵥ y) (Matrix.ext fun _ _ => Rat.cast_intCast _)
 include a
 theorem coeffMembershipEqDerivation {γ : submoduleAddSubmonoid (g + r)} (h : OptimalSubvarieties.baseVarInProof γ) {β : submoduleAddSubmonoid g} {v c} (e : derivationInProof γ.1 = OptimalSubvarieties.mulMembership (derivationInProof β.1) v c) :
-    (∀ T ∈ OptimalSubvarieties.detEqUniv g r, OptimalSubvarieties.rankLeMinpoly (SiegelModularVarieties.arithmeticActionImpl γ.1 T) = SiegelModularVarieties.arithmeticActionImpl β.1 (OptimalSubvarieties.rankLeMinpoly T)) ∧
+    (∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, OptimalSubvarieties.rankLeMinpoly (SiegelModularVarieties.arithmeticActionImpl γ.1 T) = SiegelModularVarieties.arithmeticActionImpl β.1 (OptimalSubvarieties.rankLeMinpoly T)) ∧
       ∀ A, OptimalSubvarieties.LowLieCondition A → OptimalSubvarieties.coeffMembership (derivationInProof γ.1 * A * (derivationInProof γ.1)⁻¹) = derivationInProof β.1 * OptimalSubvarieties.coeffMembership A * (derivationInProof β.1)⁻¹ := by
   obtain ⟨g1, -, g2⟩ := (a.l.extInProof_10 g r).1 ℚ
   obtain ⟨c1, c2, -⟩ := a.l.extInProof_8 g r
@@ -111,7 +111,7 @@ theorem traceMemSpan (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonica
   obtain ⟨l1, l2Impl, -⟩ := y.lp DsImpl D E e p
   have hOutIdentity := a.G.f.coeffX
   have fa : ∀ (γ : submoduleAddSubmonoid (g + r)) (β : submoduleAddSubmonoid g) v c (u : memPts DsImpl.n) δ (η : memPts E.n), OptimalSubvarieties.baseVarInProof γ → derivationInProof γ.1 = OptimalSubvarieties.mulMembership (derivationInProof β.1) v c → subgroupInProof b β.1 u.1 →
-      η.1 = AdelicGaloisAction.fromBlocksIdentity e u.1 δ.1 → ∀ T ∈ OptimalSubvarieties.detEqUniv g r, ∀ z, AdelicGaloisAction.degreeOfEqMinpoly e (π (OptimalSubvarieties.rankLeMinpoly (SiegelModularVarieties.arithmeticActionImpl γ.1 T))) (arithmeticAction δ z) = arithmeticAction η (AdelicGaloisAction.degreeOfEqMinpoly e (π (OptimalSubvarieties.rankLeMinpoly T)) z) :=
+      η.1 = AdelicGaloisAction.fromBlocksIdentity e u.1 δ.1 → ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, ∀ z, AdelicGaloisAction.degreeOfEqMinpoly e (π (OptimalSubvarieties.rankLeMinpoly (SiegelModularVarieties.arithmeticActionImpl γ.1 T))) (arithmeticAction δ z) = arithmeticAction η (AdelicGaloisAction.degreeOfEqMinpoly e (π (OptimalSubvarieties.rankLeMinpoly T)) z) :=
     fun γ β v c u δ η i q t k T m z => by rw [(coeffMembershipEqDerivation a i q).1 T m, h.arithmeticActionImpl hOutIdentity t (τ := OptimalSubvarieties.rankLeMinpoly T) m.2, AdelicGaloisAction.ShimuraDatumOperations.arithmeticActionIdentity_36 k]
   refine ⟨fun γ i δ o => ?_, fun η o => ?_⟩
   swap
@@ -123,7 +123,7 @@ theorem traceMemSpan (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonica
   obtain ⟨u, auImpl, t⟩ := h.existsIsAlgebraic hOutIdentity β
   obtain ⟨η, k⟩ := l2Impl u δ
   have hJTranspose_2 := (((x.lv D 3).1 δ).1 o).1
-  have hJTranspose : PureShimura.ArithmeticActionCondition_2 E.L E.y₀ η := ⟨fun z => by
+  have hJTranspose : PureShimura.IsAut E.L E.y₀ η := ⟨fun z => by
     obtain ⟨z, z', rfl⟩ := uIdentity_2 e z
     rw [k, surjectiveMulVecEq, p.1, p.1, AdelicGaloisAction.ShimuraDatumOperations.eIdentity_5, AdelicGaloisAction.ShimuraDatumOperations.eIdentity_5, auImpl.1, hJTranspose_2.1], Set.ext fun z => by
     constructor

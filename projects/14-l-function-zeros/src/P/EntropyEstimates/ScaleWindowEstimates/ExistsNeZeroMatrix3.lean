@@ -113,8 +113,8 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 set_option maxHeartbeats 800000 in
 theorem existsNeZeroMatrix_16 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ R : ℕ, (ϖ : ℝ) * Θ ^ C ≤ R → (R : ℝ) ≤ ϖ * sc.T →
@@ -131,7 +131,7 @@ theorem existsNeZeroMatrix_16 (hH : NeZeroMeasurableConditionCondition) : ∃ C 
   obtain ⟨cs, hs⟩ := GtIffLtRevTheory.coeffConditionGe
   obtain ⟨_, cn, hn⟩ := iciInclusion hH
   refine ⟨8, ch + cs + cn + 10300, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hLogLeZ 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 R hR1 _ sc' g' hEImpl _ hTT _ hβ' _ _ k hF hDepConditionIdentity
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hLogLeZ 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 R hR1 _ sc' g' hEImpl _ hTT _ hβ' _ _ k hF hDepConditionIdentity
     hValueEqZero_15 _ J
   generalize hc : ch + cs + cn + 10300 = c at *
   have hΘ : (100 : ℝ) ≤ Θ := hLogLeZ.leTransLe
@@ -175,7 +175,7 @@ theorem existsNeZeroMatrix_16 (hH : NeZeroMeasurableConditionCondition) : ∃ C 
     intro i
     have elimNode : threePoints i = some (-1) ∨ threePoints i = some (-2) ∨ threePoints i = none := by
       fin_cases i <;> simp [threePoints]
-    have differentiableOnEqExp : (κ : ℝ) * (m + 1) * (1 + Real.log qInProof) ≤ sc'.T ^ (1 / 2000 : ℝ) := by
+    have argumentInProof_397 : (κ : ℝ) * (m + 1) * (1 + Real.log qInProof) ≤ sc'.T ^ (1 / 2000 : ℝ) := by
       have h5 := powBoundInProof_718 (c := c) hΘ (by omega) hLeSelfPowIdentity_2
       have hk0Impl : (0 : ℝ) ≤ κ * (m + 1) := by positivity
       have hA : (κ : ℝ) * (m + 1) * (1 + Real.log qInProof) ≤ (κ : ℝ) * (m + 1) * (1 + Θ ^ 2) :=
@@ -187,7 +187,7 @@ theorem existsNeZeroMatrix_16 (hH : NeZeroMeasurableConditionCondition) : ∃ C 
     have hb : |((1 : ℤ) : ℝ)| * qInProof * (g'.β * sc'.T) ^ ch ≤ (((2 ^ k (Fin.last m) : ℕ)) : ℝ) := by
       rw [Int.cast_one, abs_one, one_mul]
       exact powLeQ_5 hLeTransIdentity_43 (Nat.cast_nonneg _) (by omega) (hQR _)
-    have h := hh w sc' g' (hEImpl.mono (by omega)) 𝓔 qInProof matrixInProof_955 differentiableOnEqExp (fun i => 2 ^ k i)
+    have h := hh w sc' g' (hEImpl.mono (by omega)) 𝓔 qInProof matrixInProof_955 argumentInProof_397 (fun i => 2 ^ k i)
       (hF.mono (pow_le_pow_right₀ hLeTransIdentity_43 (by omega))) hLogEqMulLeMulOfNonnegLeft 1 hb sc'.n
       (Set.Ioc g'.β (g'.β * Real.exp (g'.K * g'.η))) J (threePoints i) elimNode
     exact FamilyOperations.actInProof (FamilyOperations.actSmul h (padicIntDistinct (threePoints i)))

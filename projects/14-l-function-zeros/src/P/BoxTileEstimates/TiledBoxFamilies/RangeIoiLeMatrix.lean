@@ -56,44 +56,44 @@ theorem addLePow_37 {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : Tendsto
 
 theorem rangeIoiLeMatrix_7 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {Pl rInProof_4 σ : Type} [Fintype σ] [DecidableEq σ]
     (e : InjectiveElimCondition Pl rInProof_4 σ) (st : σ → ℕ → ℝ → ℝ≥0) (N Q : σ → ℕ) [∀ α, NeZero (N α)] [∀ α, NeZero (Q α)]
-    (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) (u : ℤ) (Z : MixedSampleSpace → ArtinLSeries.BoxShearEstimates.Box N) (hZImpl : IsUniformLocal Z) (B : FamElimInrDepNilData) (hBZ : B.Is Z) {o : ℝ}
+    (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) (u : ℤ) (Z : MixedSampleSpace → ArtinLSeries.BoxShearEstimates.Box N) (hZImpl : IsUniformLocal Z) (B : RenamedBlock) (hBZ : B.Is Z) {o : ℝ}
     (argumentInProof_391 : ∀ B' : MixedSampleSpace → ArtinLSeries.BoxShearEstimates.Box Q, IsUniformLocal (pairVariables B' Z) →
       dist ((famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u).Y (fun o => zMod_2 (B' o) (Z o)) ⊞₂
           entropyFiltration w.A.toGaussianGeometry B')
         ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤ o)
     (htop : ∀ B' : MixedSampleSpace → ArtinLSeries.BoxShearEstimates.Box Q, IsUniformLocal B' → H Z + H B' ≤ sc.T ^ 2) :
     -(∑ α, rangeIoi_2 sc.n (st α)) - Fintype.card σ * (100 * sc.e * sc.T ^ 2) - sc.T * o ≤
-      conePairing ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
-  have hSetoidIdentity_2 : Setoid.ker Z = B.existsArithmeticAbelianHeights := hBZ
+      conePairing ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
+  have hSetoidIdentity_2 : Setoid.ker Z = B.movedCoordinatePartition := hBZ
   obtain ⟨E, I', hd, hE, dependsOnInProof_18⟩ := finsuppIdentity (ArtinLSeries.BoxShearEstimates.Box Q) B.I
   have hZModEqBy_2 : IsUniformLocal (moveVar B.g E) := hE.locInProof B.g
-  have hB2 : (⟨B.g, I'⟩ : FamElimInrDepNilData).Is (moveVar B.g E) := by
+  have hB2 : (⟨B.g, I'⟩ : RenamedBlock).Is (moveVar B.g E) := by
     have := moveLoc dependsOnInProof_18 B.g
-    simpa [FamElimInrDepNilData.move, FamElimInrDepNilData.cardLeMul] using this
-  have sumFinsuppEquivProdFinsuppInProof_4 : Setoid.ker (moveVar B.g E) = (⟨B.g, I'⟩ : FamElimInrDepNilData).existsArithmeticAbelianHeights := hB2
-  have isNilpotentInProof_22 : (FamElimInrDepNilData.cardLeMul B.I).Is (moveVar B.g⁻¹ Z) := by
+    simpa [RenamedBlock.move, RenamedBlock.ofFinset] using this
+  have sumFinsuppEquivProdFinsuppInProof_4 : Setoid.ker (moveVar B.g E) = (⟨B.g, I'⟩ : RenamedBlock).movedCoordinatePartition := hB2
+  have isNilpotentInProof_22 : (RenamedBlock.ofFinset B.I).Is (moveVar B.g⁻¹ Z) := by
     have := moveLoc hBZ B.g⁻¹
     rwa [moveIdentity_10] at this
   have hind : Indep (moveVar B.g E) Z := by
     have h1 := (indepInProof (dependsOnInProof_2 dependsOnInProof_18) (dependsOnInProof_2 isNilpotentInProof_22) hd.symm).locInProof B.g
     rwa [zIdentity_4] at h1
   have hP : IsUniformLocal (pairVariables (moveVar B.g E) Z) := indepIff.2 ⟨hZModEqBy_2, hZImpl, hind⟩
-  have hsplit : (FamElimInrDepNilData.mk B.g (B.I ∪ I')).ArithmeticCondition B ⟨B.g, I'⟩ := LevelLift.arithmeticCondition_8 B.g hd
+  have hsplit : (RenamedBlock.mk B.g (B.I ∪ I')).ArithmeticCondition B ⟨B.g, I'⟩ := LevelLift.arithmeticCondition_8 B.g hd
   set B' := moveVar B.g E with hB'
   set W := w.A.toGaussianGeometry with hW
-  set B₀ : FamElimInrDepNilData := FamElimInrDepNilData.mk B.g (B.I ∪ I') with hB₀
-  set B₂ : FamElimInrDepNilData := ⟨B.g, I'⟩ with hB₂
+  set B₀ : RenamedBlock := RenamedBlock.mk B.g (B.I ∪ I') with hB₀
+  set B₂ : RenamedBlock := ⟨B.g, I'⟩ with hB₂
   set F := entropyFiltration W B' with hF
   set x := (subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z with hx
   set y := (famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u).Y (fun o => zMod_2 (B' o) (Z o)) with hy
   have shrinkInProof := hsplit.topIdentity (W := W)
   have hlastBoundary : B.top W = entropyFiltration W Z := by
-    show W.F (PartitionPath.F B.existsArithmeticAbelianHeights) = W.F (PartitionPath.F (Setoid.ker Z))
+    show W.F (PartitionPath.F B.movedCoordinatePartition) = W.F (PartitionPath.F (Setoid.ker Z))
     rw [hSetoidIdentity_2]
   have hIntermediateFieldEqTop_8 : B₂.top W = F := by
-    show W.F (PartitionPath.F B₂.existsArithmeticAbelianHeights) = W.F (PartitionPath.F (Setoid.ker B'))
+    show W.F (PartitionPath.F B₂.movedCoordinatePartition) = W.F (PartitionPath.F (Setoid.ker B'))
     rw [sumFinsuppEquivProdFinsuppInProof_4]
-  have hBox_7 : B.existsCharZeroIsAlgClosed W = F ⊞₂ B₀.existsCharZeroIsAlgClosed W := by rw [shrinkInProof.2.2, hIntermediateFieldEqTop_8]
+  have hBox_7 : B.smulNegCoordinateFiltration W = F ⊞₂ B₀.smulNegCoordinateFiltration W := by rw [shrinkInProof.2.2, hIntermediateFieldEqTop_8]
   have pairInProof_27 : B₀.top W = entropyFiltration W (pairVariables B' Z) := by rw [shrinkInProof.1, hlastBoundary, hIntermediateFieldEqTop_8, boxMidIdentityEq, (entropyFiltration_pair_and_orthogonal_of_indep hind).1]
   have hTopEqBy_17 : radius (B₀.top W) ^ 2 ≤ sc.T ^ 2 := by
     rw [pairInProof_27, radius_sq_entropyFiltration_eq_entropy hP.1]
@@ -104,15 +104,15 @@ theorem rangeIoiLeMatrix_7 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
   have hxB : B.subringInProof_3 x := IsFixedByStabilizer.on hSubmoduleMatrixIdentity_2 (Eq.symm hSetoidIdentity_2).le
   have hx0 : B₀.subringInProof_3 x := hsplit.on hxB
   have hMap_2 : B₂.subringInProof_3 F := by
-    have := (FamElimInrDepNilData.subringTop (W := W) B₂).1
+    have := (RenamedBlock.subringTop (W := W) B₂).1
     rwa [hIntermediateFieldEqTop_8] at this
   have hF0 : B₀.subringInProof_3 F := hsplit.symm.on hMap_2
-  have ihInProof_2 : B₀.existsCharZeroIsAlgClosed W ⊞₂ B₀.top W = 0 := LevelLift.topEqZero B₀
-  have haddImpl : conePairing (B₀.existsCharZeroIsAlgClosed W) (x ⊞₂ F) = conePairing (B₀.existsCharZeroIsAlgClosed W) x + conePairing (B₀.existsCharZeroIsAlgClosed W) F :=
-    IdealIndRenameBindData.matrixIdentity_15 ihInProof_2 (LevelLift.topInProof_4 hx0).symm (LevelLift.topInProof_4 hF0).symm
-  have sqrtLog_7 : radius (B₀.existsCharZeroIsAlgClosed W) ≤ sc.T := by
+  have ihInProof_2 : B₀.smulNegCoordinateFiltration W ⊞₂ B₀.top W = 0 := LevelLift.topEqZero B₀
+  have haddImpl : conePairing (B₀.smulNegCoordinateFiltration W) (x ⊞₂ F) = conePairing (B₀.smulNegCoordinateFiltration W) x + conePairing (B₀.smulNegCoordinateFiltration W) F :=
+    ConePairingsCancelAt.matrixIdentity_15 ihInProof_2 (LevelLift.topInProof_4 hx0).symm (LevelLift.topInProof_4 hF0).symm
+  have sqrtLog_7 : radius (B₀.smulNegCoordinateFiltration W) ≤ sc.T := by
     have h1 := (matrixIdentity_21 ihInProof_2).1
-    have h2 := valueNonneg (B₀.existsCharZeroIsAlgClosed W)
+    have h2 := valueNonneg (B₀.smulNegCoordinateFiltration W)
     have hT : (0 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
     rw [h1] at hTopEqBy_17
     nlinarith
@@ -120,33 +120,33 @@ theorem rangeIoiLeMatrix_7 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
     rw [matrixIdentity]
     have := LevelLift.matrixIdentity_27 hind (matrixCondition hZModEqBy_2.1) (submoduleMatrix_3 hZModEqBy_2.1) (submoduleMatrixIsClosed Z).1.zero hSubmoduleMatrixIdentity_2
     simpa using this
-  have h1 : conePairing x F + conePairing x (B₀.existsCharZeroIsAlgClosed W) ≤ conePairing x (B.existsCharZeroIsAlgClosed W) := by
+  have h1 : conePairing x F + conePairing x (B₀.smulNegCoordinateFiltration W) ≤ conePairing x (B.smulNegCoordinateFiltration W) := by
     rw [hBox_7]
     exact matrixBound x F _
   have hd' := argumentInProof_391 B' hP
-  have hlip := matrixLeDist_2 (B₀.existsCharZeroIsAlgClosed W) (y ⊞₂ F) (x ⊞₂ F)
-  have hnd : radius (B₀.existsCharZeroIsAlgClosed W) * dist (y ⊞₂ F) (x ⊞₂ F) ≤ sc.T * o :=
+  have hlip := matrixLeDist_2 (B₀.smulNegCoordinateFiltration W) (y ⊞₂ F) (x ⊞₂ F)
+  have hnd : radius (B₀.smulNegCoordinateFiltration W) * dist (y ⊞₂ F) (x ⊞₂ F) ≤ sc.T * o :=
     mul_le_mul sqrtLog_7 hd' dist_nonneg (by linarith [sc.tEqLeSelfPowLe])
-  have h2 : conePairing (B₀.existsCharZeroIsAlgClosed W) y + conePairing (B₀.existsCharZeroIsAlgClosed W) F ≤ conePairing (B₀.existsCharZeroIsAlgClosed W) (y ⊞₂ F) := matrixBound _ _ _
+  have h2 : conePairing (B₀.smulNegCoordinateFiltration W) y + conePairing (B₀.smulNegCoordinateFiltration W) F ≤ conePairing (B₀.smulNegCoordinateFiltration W) (y ⊞₂ F) := matrixBound _ _ _
   have hV : IsUniformLocal fun o => zMod_2 (B' o) (Z o) := FamilyOperations.comapGt boxGtZMod _ hP
-  have hS : IsUniformLocal fun o => e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) :=
+  have hS : IsUniformLocal fun o => e.boxShearEquiv u (zMod_2 (B' o) (Z o)) :=
     FamilyOperations.comapGt (e.submoduleCondition_3 u) _ hV
-  have hcoImpl : ∀ α, IsUniformLocal fun o => e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) α :=
-    ((iffCardSubmoduleIndep (E := fun α o => e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) α)).1 hS).1
-  set f : σ → w.A.M.F := fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl.Y fun o => e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) α with hf
+  have hcoImpl : ∀ α, IsUniformLocal fun o => e.boxShearEquiv u (zMod_2 (B' o) (Z o)) α :=
+    ((iffCardSubmoduleIndep (E := fun α o => e.boxShearEquiv u (zMod_2 (B' o) (Z o)) α)).1 hS).1
+  set f : σ → w.A.M.F := fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl.Y fun o => e.boxShearEquiv u (zMod_2 (B' o) (Z o)) α with hf
   have hyf : y = boxSum Finset.univ f := rfl
-  have h4 : ∑ α, conePairing (B₀.existsCharZeroIsAlgClosed W) (f α) ≤ conePairing (B₀.existsCharZeroIsAlgClosed W) y := by
+  have h4 : ∑ α, conePairing (B₀.smulNegCoordinateFiltration W) (f α) ≤ conePairing (B₀.smulNegCoordinateFiltration W) y := by
     rw [hyf]
     exact matrixBound_2 _ Finset.univ f
-  have h5 : ∀ α, -rangeIoi_2 sc.n (st α) - 100 * sc.e * sc.T ^ 2 ≤ conePairing (B₀.existsCharZeroIsAlgClosed W) (f α) := fun α => by
+  have h5 : ∀ α, -rangeIoi_2 sc.n (st α) - 100 * sc.e * sc.T ^ 2 ≤ conePairing (B₀.smulNegCoordinateFiltration W) (f α) := fun α => by
     rw [matrixIdentity]
     exact PairMemDomUpperData.AtTopMeasureCondition.powLeMatrix_3 w (J α) (hcoImpl α) B₀ hTopEqBy_17
-  have h6Impl : ∑ α, (-rangeIoi_2 sc.n (st α) - 100 * sc.e * sc.T ^ 2) ≤ ∑ α, conePairing (B₀.existsCharZeroIsAlgClosed W) (f α) :=
+  have h6Impl : ∑ α, (-rangeIoi_2 sc.n (st α) - 100 * sc.e * sc.T ^ 2) ≤ ∑ α, conePairing (B₀.smulNegCoordinateFiltration W) (f α) :=
     Finset.sum_le_sum fun α _ => h5 α
   have h7 : ∑ α, (-rangeIoi_2 sc.n (st α) - 100 * sc.e * sc.T ^ 2) =
       -(∑ α, rangeIoi_2 sc.n (st α)) - Fintype.card σ * (100 * sc.e * sc.T ^ 2) := by
     simp only [Finset.sum_sub_distrib, Finset.sum_neg_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  have h8Impl : conePairing x (B₀.existsCharZeroIsAlgClosed W) = conePairing (B₀.existsCharZeroIsAlgClosed W) x := matrixIdentity _ _
+  have h8Impl : conePairing x (B₀.smulNegCoordinateFiltration W) = conePairing (B₀.smulNegCoordinateFiltration W) x := matrixIdentity _ _
   have h9Impl := (abs_le.1 hlip).2
   linarith
 

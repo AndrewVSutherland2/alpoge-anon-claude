@@ -67,12 +67,12 @@ theorem ackBound (hF : ∀ R, IsLarge R → F R ≤ ack 23 R) {s g₀ r R M R₂
 end
 open Matrix PureShimura MixedShimura
 variable {n R R' : ℕ} {D : Datum n} {μ₀ : MatrixMvPolynomialCondition n ℂ} {Γ : Subgroup (memPts n)}
-theorem ht {x : Fin n → ℚ} (h : matrixInProof_38 R x) (l : R ≤ R') : matrixInProof_38 R' x := fun i => ⟨(h i).1.trans l, (h i).2.trans l⟩
+theorem ht {x : Fin n → ℚ} (h : HeightAtMost R x) (l : R ≤ R') : HeightAtMost R' x := fun i => ⟨(h i).1.trans l, (h i).2.trans l⟩
 theorem aevalEqRange {V} (h : CutOutInWeight D μ₀ Γ R V) (l : R ≤ R') : CutOutInWeight D μ₀ Γ R' V := h.imp fun _ t => ⟨fun _ m =>
   let ⟨k, a, s, f, b, c⟩ := t.1 m; ⟨k, a.trans l, s, f, fun χ o => ⟨ht (b χ o).1 l, (b χ o).2⟩, c⟩, t.2⟩
 theorem logHeightBound {C C' : ℕ → ℕ} (h : OptimalBound D μ₀ Γ C) (l : ∀ δ, C δ ≤ C' δ) : OptimalBound D μ₀ Γ C' := fun V v => ⟨(h V v).1, fun δ c =>
   let ⟨a, b, d⟩ := (h V v).2 δ c; ⟨a, b.trans (l δ), fun W w => (d W w).imp fun _ z => ⟨aevalEqRange z.1 (l δ), z.2⟩⟩⟩
-theorem cardDistinct (h : MatrixDerivationCondition D R) (l : R ≤ R') : MatrixDerivationCondition D R' := ⟨h.1.trans l, fun i j k => (h.2.1 i j k).trans (Nat.cast_le.2 l), ht h.2.2.1 l,
+theorem cardDistinct (h : Small D R) (l : R ≤ R') : Small D R' := ⟨h.1.trans l, fun i j k => (h.2.1 i j k).trans (Nat.cast_le.2 l), ht h.2.2.1 l,
   h.2.2.2.trans (Submodule.span_mono fun _ m => ⟨m.1, ht m.2 l⟩)⟩
 theorem comapDistinct (h : Index D μ₀ Γ R) (l : R ≤ R') : Index D μ₀ Γ R' := ⟨h.1, h.2.imp fun _ a => ⟨a.1.trans l, a.2⟩⟩
 theorem coeffGt {K : Type} [CommRing K] {z : K} (h : IsAlgebraicSubringCondition R z) (l : R ≤ R') : IsAlgebraicSubringCondition R' z :=

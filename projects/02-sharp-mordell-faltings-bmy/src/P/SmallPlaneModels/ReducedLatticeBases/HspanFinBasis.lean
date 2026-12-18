@@ -69,9 +69,9 @@ theorem hspanFinBasis : NormedAddCommGroupInnerProduct_8 := by
   have hnCImpl : 0 < 1 / ((n : ℝ) * C) := by
     have : (0 : ℝ) < n := by exact_mod_cast hn
     positivity
-  obtain ⟨_, ⟨f, ⟨hfM, rEqZero⟩, rfl⟩, hlt⟩ := exists_lt_of_csInf_lt hS
+  obtain ⟨_, ⟨f, ⟨hfM, argumentInProof_438⟩, rfl⟩, hlt⟩ := exists_lt_of_csInf_lt hS
     (by linarith : sInf S < 2 * sInf S)
-  refine ⟨f, hfM, rEqZero, univSup_25 f, hnCImpl.trans_le (hbdd _ ⟨f, ⟨hfM, rEqZero⟩, rfl⟩),
+  refine ⟨f, hfM, argumentInProof_438, univSup_25 f, hnCImpl.trans_le (hbdd _ ⟨f, ⟨hfM, argumentInProof_438⟩, rfl⟩),
     fun w ↦ Finset.le_sup' (fun w ↦ N.toFun w f) (Finset.mem_univ w), fun s hs hs0 ↦ ?_⟩
   have hle : sInf S ≤ univSup_25 s := csInf_le ⟨_, hbdd⟩ ⟨s, ⟨hs, hs0⟩, rfl⟩
   obtain ⟨w, -, hw⟩ := Finset.exists_mem_eq_sup' Finset.univ_nonempty fun w ↦ N.toFun w s

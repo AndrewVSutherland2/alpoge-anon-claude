@@ -193,7 +193,7 @@ theorem addPos (hC : SubringNumberFieldCondition) (hH : ContainsSpecialLinearCar
   · intro c; linarith [hp c c₁, hp c₁ c, heightBound_4 (u c ^ a c₁) (u c₁ ^ a c)]
   · intro c; rw [Height.logHeight₁_inv]; linarith [hp c c₁, hp c₁ c, heightBound_4 (u c ^ a c₁) (u c₁ ^ a c)]
   intro p hp
-  obtain ⟨-, -, -, pp, pM, w, π, vp, hAlgebraMapNeZero_2, isUnitInProof_122, valuationBound, ord⟩ := hQ p hp
+  obtain ⟨-, -, -, pp, pM, w, π, vp, argumentInProof_406, isUnitInProof_122, valuationBound, ord⟩ := hQ p hp
   have mem : ∀ c, u c ∈ w := fun c => by
     rcases eq_or_ne (u c) 0 with e | e
     · rw [e]; exact zero_mem w
@@ -203,7 +203,7 @@ theorem addPos (hC : SubringNumberFieldCondition) (hH : ContainsSpecialLinearCar
     · left; rw [e, zero_pow a0.ne', zero_div]
     · right
       rw [map_div₀, map_pow, map_pow, ord c e, ord c₁ z0, ← pow_mul, ← pow_mul, mul_comm]
-      exact div_self (pow_ne_zero _ ((map_ne_zero _).2 hAlgebraMapNeZero_2))
+      exact div_self (pow_ne_zero _ ((map_ne_zero _).2 argumentInProof_406))
   refine ⟨pp, pDistinct lv pM, w, vp, hallImpl (· ∈ w) (mem c₁) ((w.valuation_le_one_iff _).1 (valuationEqOne_18 w hMulEqLeTrans hZeroGe_4).le)
     (zero_mem w) (zero_mem w) mem mem (fun c => ?_) fun c => ?_,
     by rw [yz, ord c₁ z0]; exact pow_lt_one' isUnitInProof_122 a0.ne', fun O e l lp Pl LowGenExceptionalUncurryData hl => ?_⟩
@@ -217,7 +217,7 @@ theorem addPos (hC : SubringNumberFieldCondition) (hH : ContainsSpecialLinearCar
   have e1 := ord c₁ z0
   rw [← map_pow] at e1
   refine h2 g M lv c₀ τ k 𝔥 N v l (a c₁) O _ π hinImpl n0 sumBound hpr lp LowGenExceptionalUncurryData
-    (valuationEqOne_101 pp lp pM hl (by simpa using (comapIffValuation_6 _ O _).1 vp)) π.2 (fun e => hAlgebraMapNeZero_2 (Subtype.ext e))
+    (valuationEqOne_101 pp lp pM hl (by simpa using (comapIffValuation_6 _ O _).1 vp)) π.2 (fun e => argumentInProof_406 (Subtype.ext e))
     ((comapIffValuation_6 _ O _).1 isUnitInProof_122) (fun x hx h => (finrankLeDegree _ O ⟨x, hx⟩ π).1 (valuationBound _ ((comapIffValuation_6 _ O _).2 h))) ?_
     fun h => absurd (Nat.le_of_dvd a0 h) (not_le.2 (lt_of_le_of_lt (ha c₁) Pl))
   rw [yz, ← map_pow]

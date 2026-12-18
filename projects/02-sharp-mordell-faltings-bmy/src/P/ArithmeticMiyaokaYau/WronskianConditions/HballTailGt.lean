@@ -135,9 +135,9 @@ theorem hballTailGt : ArithmeticLocCondition_4 := by
     mul_pos (pow_pos hK _) (Finset.prod_pos fun β _ => hC _)
   have hT : ∀ β ∈ (Finset.univ : Finset P), (M.v (S.topInProof β.1).1 (M.par β) : ℝ) ≠ 0 :=
     Finset.prod_ne_zero_iff.1 (hpos.trans_le keyImpl).ne'
-  have differentiableOnEqExp := Real.log_le_log hpos keyImpl
+  have argumentInProof_397 := Real.log_le_log hpos keyImpl
   rw [Real.log_mul (pow_pos hK _).ne' (Finset.prod_pos fun β _ => hC _).ne', Real.log_pow,
-    Real.log_prod fun β _ => (hC _).ne', Real.log_prod hT] at differentiableOnEqExp
+    Real.log_prod fun β _ => (hC _).ne', Real.log_prod hT] at argumentInProof_397
   have hpn : (Fintype.card P : ℝ) ≤ n := by
     exact_mod_cast (Fintype.card_le_of_injective σ hσ).trans (Fintype.card_fin n).le
   have hValueNonneg_38 : 0 ≤ -Real.log (b.1 κ : ℝ) := neg_nonneg.2 (Real.log_nonpos hK.le (by exact_mod_cast hOneStrictBound_3))

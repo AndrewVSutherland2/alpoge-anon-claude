@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 import P.BombieriLangHeights.DivisorialModels.TprodPiTensorProduct
 
 @[expose] public section
@@ -272,8 +272,8 @@ theorem hgoodProper : LiftCondition_36 := by
           linarith
     ·
       apply hfin
-      have differentiableOnEqExp := ((hL F).2.1 (.inr v) N 1).2.2.2 hN
-      have qIdentity := mul_le_mul_of_nonneg_left (hΛ.2.trans differentiableOnEqExp) he0
+      have argumentInProof_397 := ((hL F).2.1 (.inr v) N 1).2.2.2 hN
+      have qIdentity := mul_le_mul_of_nonneg_left (hΛ.2.trans argumentInProof_397) he0
       linarith
 
 end Arithmetic.TowerFactorials

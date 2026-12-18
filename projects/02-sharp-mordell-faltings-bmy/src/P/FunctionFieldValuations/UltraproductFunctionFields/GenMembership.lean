@@ -52,9 +52,9 @@ theorem genMembership_3 (_h : ValuationDataValuationData) : ExistsLocalGenerator
     convert mul (pow v' Φ.k) (hb j) using 1
     ring
   have k₀ := key f₀ _ t _ (s₀.trans (by rw [inv_div, mul_assoc, div_mul_cancel₀ _ (ne y)])) ht (hw y h).2
-  have finsuppStrictBound := (hw y h).1
+  have argumentInProof_399 := (hw y h).1
   have k₁ : ∀ i j, S.A i * b j = (d t / w y) ^ Φ.k * a i * S.B j := fun i j => by
-    rw [div_pow, div_mul_eq_mul_div, div_mul_eq_mul_div, ← k₀, eq_div_iff (pow_ne_zero _ finsuppStrictBound)]
+    rw [div_pow, div_mul_eq_mul_div, div_mul_eq_mul_div, ← k₀, eq_div_iff (pow_ne_zero _ argumentInProof_399)]
     ring
   have g0Impl : d t / w y ≠ 0 := fun z => S.hANeZero (funext fun i => by
     have := k₁ i j₀
@@ -69,7 +69,7 @@ theorem genMembership_3 (_h : ValuationDataValuationData) : ExistsLocalGenerator
     have := ne y
     have := ne z
     have := ne (comapAlgebraMap S.q)
-    convert mul (hw z h').2 (fderivIdentity (hw y h).2 finsuppStrictBound) using 1 <;> field_simp
+    convert mul (hw z h').2 (fderivIdentity (hw y h).2 argumentInProof_399) using 1 <;> field_simp
   · obtain ⟨j, hj⟩ := Function.ne_iff.1 S.hMap_39
     refine mul_right_cancel₀ a0 (mul_right_cancel₀ hj ?_)
     rw [← key f e f' e' s v v', mul_left_comm, k₁, mul_pow]

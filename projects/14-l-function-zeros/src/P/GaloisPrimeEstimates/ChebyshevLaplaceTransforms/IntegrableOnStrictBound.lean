@@ -24,9 +24,9 @@ theorem integrableOnGtIoiRexp
   obtain ⟨L, hL⟩ := existsNNRealLipschitzOnWith
   have hCNotMemAdjoin := hREq hh hR hR' hsum
   have hlim := tendstoAtTop_13 hh hR hR' hsum
-  have hA0Impl : AnalyticAt ℂ (riemannZetaInProof h R) 0 :=
+  have hA0Impl : AnalyticAt ℂ (shiftedNegLogDerivZetaRemainder h R) 0 :=
     analyticAtInProof_25 hh hR hR' (by simp)
-  set A := riemannZetaInProof h R with hA
+  set A := shiftedNegLogDerivZetaRemainder h R with hA
   set c := (A 0).re with hc
   obtain ⟨sublatticeSub_2, hBallMembership⟩ := existsNNRealLipschitzOnWith_2 (a := ![12, -24, 12]) finCasesLt hL
   have hLipschitzOnWithIdentity : LipschitzOnWith sublatticeSub_2 ioiRexp (Ici 0) := hBallMembership

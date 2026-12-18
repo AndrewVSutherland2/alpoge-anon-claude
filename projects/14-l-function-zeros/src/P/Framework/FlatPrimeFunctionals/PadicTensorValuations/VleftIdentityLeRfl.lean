@@ -20,7 +20,7 @@ theorem logLeAdd_22 (C : LiouvilleFlatCertificate) {T : (∀ v, X v) → ℚ} (h
     (hh : ∀ a, open Classical in ∑ x with x t = a, |(T x : ℝ)| ≤ Real.exp h)
     (S : Finset ℕ) (hS : ∀ ℓ ∈ S, ℓ.Prime) (z : ℕ → SInfData V) :
     ∑ ℓ ∈ S, Real.log ℓ *
-      (C.F.val (labelledTensor (tensorKroneckerProduct T (z ℓ).evalEqSum) y) - isAlgClosedIsLocalRing C.F.toTensorValuation ℓ G (tensorKroneckerProduct T (z ℓ).evalEqSum) y) ≤ h + j := by
+      (C.F.val (labelledTensor (tensorKroneckerProduct T (z ℓ).evalEqSum) y) - asymptoticSInfLog C.F.toTensorValuation ℓ G (tensorKroneckerProduct T (z ℓ).evalEqSum) y) ≤ h + j := by
   haveI : Nonempty V := ⟨t⟩
   obtain ⟨w, hw⟩ := SInfData.prodIdentity_13 fun i : S => z i
   obtain ⟨ord, hordImpl, ht⟩ := OrdOrientedTheory.injectiveNeOrd t
@@ -63,17 +63,17 @@ theorem logLeAdd_5 (C : LiouvilleFlatCertificate) {T : (∀ v, X v) → ℚ} (hT
     ∑ ℓ ∈ S, Real.log ℓ * (C.F.val (labelledTensor T y) - sInfPolynomial C.F.toTensorValuation ℓ G T y) ≤ h + j := by
   refine le_of_forall_pos_le_add fun δ hδ => ?_
   obtain ⟨ε, hε, hLogIdentity_49⟩ := exists_pos_mul_lt hδ (∑ ℓ ∈ S, Real.log ℓ)
-  have hz : ∀ ℓ : ℕ, ∃ z : SInfData V, isAlgClosedIsLocalRing C.F.toTensorValuation ℓ G (tensorKroneckerProduct T z.evalEqSum) y - C.F.val (labelledTensor z.evalEqSum y) <
+  have hz : ∀ ℓ : ℕ, ∃ z : SInfData V, asymptoticSInfLog C.F.toTensorValuation ℓ G (tensorKroneckerProduct T z.evalEqSum) y - C.F.val (labelledTensor z.evalEqSum y) <
       sInfPolynomial C.F.toTensorValuation ℓ G T y + ε := fun ℓ => by
     obtain ⟨r, ⟨z, rfl⟩, hr⟩ := Real.lt_sInf_add_pos
-      (s := {r | ∃ z : SInfData V, r = isAlgClosedIsLocalRing C.F.toTensorValuation ℓ G (tensorKroneckerProduct T z.evalEqSum) y - C.F.val (labelledTensor z.evalEqSum y)})
+      (s := {r | ∃ z : SInfData V, r = asymptoticSInfLog C.F.toTensorValuation ℓ G (tensorKroneckerProduct T z.evalEqSum) y - C.F.val (labelledTensor z.evalEqSum y)})
       ⟨_, ⟨0, finZeroElim, finZeroElim⟩, rfl⟩ hε
     exact ⟨z, hr⟩
   choose z hz using hz
   have key := logLeAdd_22 C hT h0 y t A hA hValueNonneg_4 hj hG hG0Impl intermediateFieldAdjoin_53 hh S hS z
   have hsum : ∑ ℓ ∈ S, Real.log ℓ * (C.F.val (labelledTensor T y) - sInfPolynomial C.F.toTensorValuation ℓ G T y) ≤
       ∑ ℓ ∈ S, (Real.log ℓ *
-        (C.F.val (labelledTensor (tensorKroneckerProduct T (z ℓ).evalEqSum) y) - isAlgClosedIsLocalRing C.F.toTensorValuation ℓ G (tensorKroneckerProduct T (z ℓ).evalEqSum) y) +
+        (C.F.val (labelledTensor (tensorKroneckerProduct T (z ℓ).evalEqSum) y) - asymptoticSInfLog C.F.toTensorValuation ℓ G (tensorKroneckerProduct T (z ℓ).evalEqSum) y) +
         Real.log ℓ * ε) := by
     refine sum_le_sum fun ℓ _ => ?_
     rw [C.F.mul _ _ y h0 (z ℓ).valueNeZero_31, ← mul_add]

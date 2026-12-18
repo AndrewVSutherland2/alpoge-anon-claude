@@ -214,7 +214,7 @@ theorem valuationBoundCanonicalHeights : SubmoduleInrSubmoduleCondition_2 := by
       have h3 : 0 < ‖spanBound M (rankLeMinpoly (sym (β u)))‖ := norm_pos_iff.2 fun h0 => hNeInProof _ hvImpl _ hj (by rw [spanBoundIdentity, h0]; rfl)
       have h4 : ‖spanBound M (rankLeMinpoly (sym (β u)))‖ ≤ ‖co M (sym (β u))‖ :=
         (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun j => spanBoundIdentity M _ j ▸ norm_le_pi_norm _ _
-      have h5 := (normLeElimCard (X := detEqUniv g r) (θ := co M) (T := sym (β u)) hc₀ ((hmem _).1 hvImpl)).2 k hk
+      have h5 := (normLeElimCard (X := upperLeftSiegelDomain g r) (θ := co M) (T := sym (β u)) hc₀ ((hmem _).1 hvImpl)).2 k hk
       rw [Complex.norm_real, Complex.norm_real, Real.norm_of_nonneg (by positivity), Real.norm_of_nonneg (by positivity),
         norm_inv, ← div_eq_mul_inv, le_div_iff₀ h3, inv_mul_le_iff₀ (norm_pos_iff.2 (hNeInProof _ hvImpl k hk)), mul_comm, hx]
       exact h4.trans h5

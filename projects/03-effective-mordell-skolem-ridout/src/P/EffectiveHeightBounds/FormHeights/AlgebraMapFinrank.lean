@@ -260,7 +260,7 @@ private theorem logLeFinrank_22 {n e : ℕ} (α : Fin n → K) (P : Fin n → Po
       if v (g q) ≠ 1 then Real.log (Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) else 0
     have hL0Impl : ∀ v : FinitePlace K, 0 ≤ Real.log (Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) :=
       fun v => Real.log_natCast_nonneg _
-    have rEqZero : ∀ q v, 0 ≤ f q v := fun q v => by
+    have argumentInProof_438 : ∀ q v, 0 ≤ f q v := fun q v => by
       by_cases h : v (g q) ≠ 1
       · simp only [f, if_pos h]
         exact hL0Impl v
@@ -299,7 +299,7 @@ private theorem logLeFinrank_22 {n e : ℕ} (α : Fin n → K) (P : Fin n → Po
           calc Real.log (Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) = f q v := by
                 simp only [f, if_pos hq1Impl]
             _ ≤ ∑ q', f q' v :=
-                Finset.single_le_sum (f := fun q' => f q' v) (fun q' _ => rEqZero q' v) (Finset.mem_univ q)
+                Finset.single_le_sum (f := fun q' => f q' v) (fun q' _ => argumentInProof_438 q' v) (Finset.mem_univ q)
       _ = ∑ q, ∑ v ∈ hfin.toFinset, f q v := Finset.sum_comm
       _ = ∑ q, ∑ᶠ v, f q v :=
           Finset.sum_congr rfl fun q _ => (finsum_eq_sum_of_support_subset (f q) (hsupp q)).symm
@@ -342,9 +342,9 @@ private theorem expBound_221 (v : FinitePlace K) {a : K} (ha : a ≠ 0) :
   have h2 : Real.log (v a⁻¹) ≤ Real.posLog (v a⁻¹) := by
     rw [Real.posLog_apply]
     exact le_max_right _ _
-  have differentiableOnEqExp : -((Module.finrank ℚ K : ℝ) * formHeight ![a]) ≤ Real.log (v a) := by linarith
+  have argumentInProof_397 : -((Module.finrank ℚ K : ℝ) * formHeight ![a]) ≤ Real.log (v a) := by linarith
   calc Real.exp (-((Module.finrank ℚ K : ℝ) * formHeight ![a])) ≤ Real.exp (Real.log (v a)) :=
-        Real.exp_le_exp.mpr differentiableOnEqExp
+        Real.exp_le_exp.mpr argumentInProof_397
     _ = v a := Real.exp_log hva
 
 theorem algebraMapFinrank_2 : AlgebraMapNumberFieldCondition := by

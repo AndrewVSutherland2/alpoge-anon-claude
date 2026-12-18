@@ -50,8 +50,8 @@ def ValuationSubringLogBoundTEqTEqData.CardLogCondition (K : ValuationSubringLog
   N ≠ 0 ∧ K.tEq.Y ^ K.tEq.n * (g.β * K.tEq.T) ^ (cF : ℝ) ≤ N ∧ (Fintype.card w.D : ℝ) * Real.log N ≤ realInProof
 
 theorem ValuationSubringLogBoundTEqTEqData.inlInrOneLeIffNeZero (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) {N : ℕ} (h : K.NumberFieldCloseLogHeightSetupData N) : K.CardLogCondition N := by
-  obtain ⟨inlInr, hdvd, hlowImpl, differentiableOnEqExp⟩ := h
-  refine ⟨inlInr, ?_, differentiableOnEqExp⟩
+  obtain ⟨inlInr, hdvd, hlowImpl, argumentInProof_397⟩ := h
+  refine ⟨inlInr, ?_, argumentInProof_397⟩
   have hValueNonneg_44 : K.Γ ≠ 0 := by
     rintro hΓ
     rw [hΓ] at hdvd
@@ -66,7 +66,7 @@ theorem ValuationSubringLogBoundTEqTEqData.inlInrOneLeIffNeZero (K : ValuationSu
 theorem ValuationSubringLogBoundTEqTEqData.inlInrLeSelfPow (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) {N : κ → ℕ} (h : ∀ α, K.CardLogCondition (N α)) :
     K.U.IntegralIdentityLogCondition N := by
   intro α
-  obtain ⟨inlInr, hlowImpl, differentiableOnEqExp⟩ := h α
+  obtain ⟨inlInr, hlowImpl, argumentInProof_397⟩ := h α
   refine ⟨inlInr, hlowImpl, ?_⟩
   have h1 : (1 : ℝ) ≤ realInProof := by linarith [K.hRealBound]
   have hPowBound_74 : realInProof ≤ realInProof ^ 30 := le_self_pow₀ h1 (by norm_num)

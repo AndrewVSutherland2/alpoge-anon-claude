@@ -13,7 +13,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-namespace mvPowerSeries_6
+namespace MaskGadgets
 
 lemma monoEqSubmodule (i : ℕ) (σ : SignType) (h : ℤ) : mono i (σ, h) = (σ : submoduleInProof_3) * mono i (1, h) := by
   cases σ <;> simp [mono, AddMonoidAlgebra.single_mul_single, AddMonoidAlgebra.one_def]
@@ -140,6 +140,6 @@ lemma iffValTransLe [Fintype J] {O : Type} {N : ℕ} (ε : O ≃ Fin N) {a : J �
     lt_of_lt_of_le (cardLtCardEquivFinLt (V₀ := Val.aevalEqZero_2) (S := (a · = 1)) hj) (by unfold wt at hS; convert hS)
   simpa [difPosDifNegEq (V₀ := Val.aevalEqZero_2) (S := (a · = 1)) hj] using H (ε.symm ⟨_, hr⟩)
 
-end mvPowerSeries_6
+end MaskGadgets
 end
 end ArithmeticProofFramework.DyadicCycleBound

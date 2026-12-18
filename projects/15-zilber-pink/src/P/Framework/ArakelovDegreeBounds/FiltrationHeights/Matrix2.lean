@@ -123,7 +123,7 @@ theorem directSumIdentity {ι' : Type} [Fintype ι'] (t : Matrix κ ι R) (t' : 
     exact ⟨_, ⟨_, hl, rfl⟩, _, ⟨_, hr, rfl⟩, rfl⟩
   · rintro ⟨_, ⟨a, ha, rfl⟩, _, ⟨b, hb, rfl⟩, rfl⟩
     exact ⟨Sum.elim a b, ⟨ha, hb⟩, rfl⟩
-theorem productSubmodulesEqUniv {J : Type} [Fintype J] (A : J → M.Sub ι) :
+theorem pi_eq_inf_comap_columns {J : Type} [Fintype J] (A : J → M.Sub ι) :
     pi A = Finset.univ.inf fun j => (A j).comap (matrixInProof_76 R fun i => (i, j)) :=
   subEqUniv A
 theorem univLeB [DecidableEq κ] {J : Type} [Fintype J] (P : J → Matrix ι κ R)

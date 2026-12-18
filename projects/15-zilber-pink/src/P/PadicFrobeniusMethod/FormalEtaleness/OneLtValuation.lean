@@ -79,7 +79,7 @@ theorem StdIsUnitSepData.topPos_2 (hm : MvPolynomialIsHomogeneousCondition H.L g
   obtain ⟨y, y1Impl, -, y2⟩ := γ.mulEqOne (h i)
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_lt lt
   have := mul_mem y1Impl (h (i + r + 1))
-  rw [← (SubMatrixRelEqCases.toPIdentity δ (existsSubmoduleMatrixImp (s i).mon (s i).inv) (s i) (show SubMatrixRelEqCases H (w i) (a (i + r + 1)) (a' (i + r + 1)) by
+  rw [← (NormalizedMonomialMatrix.toPIdentity δ (existsSubmoduleMatrixImp (s i).mon (s i).inv) (s i) (show NormalizedMonomialMatrix H (w i) (a (i + r + 1)) (a' (i + r + 1)) by
     rw [γ.hasFDerivAtIdentity.wIdentity_14 (congrFun f)]; exact s _)).2, add_assoc, pow_add, ← mul_assoc _ (g ^ i), ← mul_assoc, y2,
     one_mul] at this
   exact ⟨_, r.succ_pos, this⟩

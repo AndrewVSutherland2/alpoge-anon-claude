@@ -91,12 +91,12 @@ theorem existsNeZeroLogCondition_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.Pai
     have a3 : (1 : ℝ) ≤ sc.T ^ 10 := one_le_pow₀ coefficientNormInProof
     have hk := one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le a1 a2) a3
     exact le_trans (le_mul_of_one_le_left hQPos.le hk) hS.1
-  have differentiableOnEqExp : ∀ _α : SubringOrderExponentTestData Φ β r, Real.log FixMemMvPolynomialSymplecticGroup + Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) := fun _ => by
+  have argumentInProof_397 : ∀ _α : SubringOrderExponentTestData Φ β r, Real.log FixMemMvPolynomialSymplecticGroup + Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) := fun _ => by
     linarith [hS.2.2.2.1, Real.log_le_log hQPos hleInProof]
   have hnm : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) :=
     le_trans hR.card_le (Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num))
   have hE := ShiftedCoefficientFamilies.coeffConditionFam (Φ := Φ × Fin (r + 1)) (r := stepCount β r) (Q := fun _ => FixMemMvPolynomialSymplecticGroup) (Q' := fun _ => Q) hT
-    (some (onePointZMod_3 i)) hvImpl (2 * r : ℝ≥0) ((interpDenominator β r : ℝ≥0)⁻¹) hρ labOfApply hQ' differentiableOnEqExp hnm
+    (some (onePointZMod_3 i)) hvImpl (2 * r : ℝ≥0) ((interpDenominator β r : ℝ≥0)⁻¹) hρ labOfApply hQ' argumentInProof_397 hnm
   have hn1 := ShiftedCoefficientFamilies.evalIdentity_33 (q' := fun _ : SubringOrderExponentTestData Φ β r => Q) (some (onePointZMod_3 i)) (2 * r : ℝ≥0) valuationAlgebraMap_5
   have hn2 := FamilyOperations.CondSuccCondition.smul ((interpDenominator β r : ℝ≥0)⁻¹) hn1
   have hMBound_13 : Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) ≤ sc.T ^ (1 / 200000 : ℝ) := by

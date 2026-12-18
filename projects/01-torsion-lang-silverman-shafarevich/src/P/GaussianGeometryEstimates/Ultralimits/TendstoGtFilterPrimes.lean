@@ -16,7 +16,7 @@ theorem primeLtOne {q : ℕ × Nat.Primes → Prop} (h : ∀ᶠ p in R.filterPri
   obtain ⟨p, hp, hp'⟩ := (h.and (R.tendstoFilterPrimes.eventually (Ultrafilter.eventually_not.2 none))).exists
   exact hp' ⟨p.2, hp⟩
 
-theorem subsingletonElimInProof_3 {σ : Type} [Fintype σ] (d d' : DecidableEq σ) {Z : σ → submoduleProjectiveVarieties} {E}
+theorem subsingletonElimInProof_3 {σ : Type} [Fintype σ] (d d' : DecidableEq σ) {Z : σ → IntVariableSeq} {E}
     (h : @UltrafilterFilterAtTopUniformOnData.FilterPrimesPrimesCondition R σ _ d Z E) : @UltrafilterFilterAtTopUniformOnData.FilterPrimesPrimesCondition R σ _ d' Z E :=
   Subsingleton.elim d d' ▸ h
 
@@ -42,7 +42,7 @@ theorem tendstoGtAtTop_18 {D : ∀ p : ℕ × Nat.Primes, MixedSampleSpace → Z
   refine squeeze_zero' (.of_forall fun p => ResidueGeometry.valueNonneg_20 _) (l.mono fun p hp => ?_) (by simpa using binary.add count)
   simpa [ZMod.card] using ResidueGeometry.binEntropyBound_2 hp 0
 
-theorem tendstoGtFilterPrimes {Z : Unit → submoduleProjectiveVarieties} {E E'} (h : R.FilterPrimesPrimesCondition Z E) (h' : R.FilterPrimesPrimesCondition Z E') :
+theorem tendstoGtFilterPrimes {Z : Unit → IntVariableSeq} {E E'} (h : R.FilterPrimesPrimesCondition Z E) (h' : R.FilterPrimesPrimesCondition Z E') :
     Tendsto (fun p => ResidueGeometry.H fun ω => E p () ω - E' p () ω) R.filterPrimes (𝓝 0) := by
   refine tendstoGtAtTop_18 ((h.1.and h'.1).mono fun p hp => (hp.1.1.evalEqZero hp.2.1).comp fun c => c.1 () - c.2 ()) ?_
   refine IndexOfDiscreteTheory.fIdentity_5 (h.2.add h'.2) (fun _ => IndexOfDiscreteTheory.valueNonneg_6 _) (.of_forall fun p => ?_)

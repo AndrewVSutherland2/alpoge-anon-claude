@@ -21,7 +21,7 @@ theorem singleIdentity_18 (f : A →+* B) (i : Fin n) : (Pi.single i 1 : MatrixM
   simp [Pi.single_apply]
 def submoduleSubfield_2 (H : SingleSubmoduleSpanCoprimeData n l) (Λ : ChevalleyGroups.LtImpl l) (A : Type) [CommRing A] (g : FlipCondition n A) : Option (Option (Fin n)) → FlipCondition n A
   | none => existsMvPolynomialAeval H Λ g
-  | some none => gᵀ * isKillingDistinct H.L A * g - isKillingDistinct H.L A
+  | some none => gᵀ * killingMatrix H.L A * g - killingMatrix H.L A
   | some (some i) => g * ad H.L A (Pi.single i 1) - ad H.L A (g *ᵥ Pi.single i 1) * g
 theorem submoduleSubfieldIdentity_8 (f : A →+* B) (s) : submoduleSubfield_2 H Λ B (g.map f) s = (submoduleSubfield_2 H Λ A g s).map f := by
   rcases s with _ | _ | i

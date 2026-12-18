@@ -8,7 +8,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd)
 variable {s : Sc} {i j n : ℕ} {D : Dt}
 theorem zzImpl {R : ℕ} (h : SizedSubringUnivDescPochhammerClass D R) : Z (sAImpl (ValInvImpTheory.factorialBound h.factorialBound (j := 6))) D := by
   have : mulIdentity (sAImpl h.factorialBound) D.n 0 := ⟨h.sz.1⟩
-  obtain ⟨a, a1, a2, a3⟩ : ∃ a : ℕ, mulIdentity (sAImpl h.factorialBound) a 3 ∧ 1 ≤ (a : ℤ) ∧ ∀ i j, |isKillingDistinct D.L ℤ i j| ≤ a := ⟨D.n * D.n * (R * R) + 1, ⟨subgroupEquivEval _ _ _⟩,
+  obtain ⟨a, a1, a2, a3⟩ : ∃ a : ℕ, mulIdentity (sAImpl h.factorialBound) a 3 ∧ 1 ≤ (a : ℤ) ∧ ∀ i j, |killingMatrix D.L ℤ i j| ≤ a := ⟨D.n * D.n * (R * R) + 1, ⟨le_seq_of_le _ _ _⟩,
     by push_cast; exact le_add_of_nonneg_left (by positivity), fun i j => by
       have c : ∀ i j k, |D.L.c i j k| ≤ R := fun i j k => (Int.natCast_natAbs _).ge.trans (Int.ofNat_le.2 (h.sz.2 i j k))
       change |∑ k, ∑ l, D.L.c i k l * D.L.c j l k| ≤ _
@@ -17,15 +17,15 @@ theorem zzImpl {R : ℕ} (h : SizedSubringUnivDescPochhammerClass D R) : Z (sAIm
           R.cast_nonneg)))).trans ?_
       simp [mul_assoc]⟩
   have d : ∀ M : FlipCondition D.n ℤ, (∀ i j, |M i j| ≤ a) → |M.det| ≤ A 5 R := fun M m => (Matrix.det_le (abv := AbsoluteValue.abs) m).trans (by
-    rw [Fintype.card_fin, nsmul_eq_mul]; exact_mod_cast subgroupEquivEval (sAImpl h.factorialBound) (D.n.factorial * a ^ D.n) 5)
-  have evalFderiv : ∀ i j, |(isKillingDistinct D.L ℤ).adjugate i j| ≤ A 5 R := fun i j => adjugate_apply (isKillingDistinct D.L ℤ) i j ▸ d _ fun k l => by
+    rw [Fintype.card_fin, nsmul_eq_mul]; exact_mod_cast le_seq_of_le (sAImpl h.factorialBound) (D.n.factorial * a ^ D.n) 5)
+  have evalFderiv : ∀ i j, |(killingMatrix D.L ℤ).adjugate i j| ≤ A 5 R := fun i j => adjugate_apply (killingMatrix D.L ℤ) i j ▸ d _ fun k l => by
     rw [updateRow_apply, Pi.single_apply]
     split_ifs
     exacts [a2, zero_le_one.trans a2, a3 k l]
   have u : (A 5 R : ℤ) ≤ A 6 R := Int.ofNat_le.2 (ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe (by decide))
-  have k : ∀ (K : Type) [NormedField K], (∀ x : ℤ, ‖(x : K)‖ = |(x : ℝ)|) → Bd (A 6 R) (isKillingDistinct D.L K) ∧ Bd (A 6 R) (isKillingDistinct D.L K)⁻¹ :=
-    fun K _ e => ⟨fun i j => (e _).trans_le (by exact_mod_cast (a3 i j).trans (Int.ofNat_le.2 (subgroupEquivEval (sAImpl h.factorialBound) a 6))), fun i j => by
-      rw [show isKillingDistinct D.L K = (Int.castRingHom K).mapMatrix (isKillingDistinct D.L ℤ) from rfl, inv_def, ← RingHom.map_det, ← RingHom.map_adjugate,
+  have k : ∀ (K : Type) [NormedField K], (∀ x : ℤ, ‖(x : K)‖ = |(x : ℝ)|) → Bd (A 6 R) (killingMatrix D.L K) ∧ Bd (A 6 R) (killingMatrix D.L K)⁻¹ :=
+    fun K _ e => ⟨fun i j => (e _).trans_le (by exact_mod_cast (a3 i j).trans (Int.ofNat_le.2 (le_seq_of_le (sAImpl h.factorialBound) a 6))), fun i j => by
+      rw [show killingMatrix D.L K = (Int.castRingHom K).mapMatrix (killingMatrix D.L ℤ) from rfl, inv_def, ← RingHom.map_det, ← RingHom.map_adjugate,
         Ring.inverse_eq_inv, Matrix.smul_apply, smul_eq_mul, norm_mul, norm_inv]
       refine (mul_le_of_le_one_left (norm_nonneg _) ?_).trans ((e _).trans_le (by exact_mod_cast (evalFderiv i j).trans u))
       rw [eq_intCast, e]

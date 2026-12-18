@@ -187,7 +187,7 @@ theorem mvPolynomialDistinct_2 {G : ℕ → ℕ} (inverse : PolynomialMvPolynomi
     (c : γ → K)
     (t : Fin s → K) (ϑ : K) {W : Polynomial (MvPolynomial (γ ⊕ Fin s) ℤ)} (maximalIdealValuation_2 : W.Monic)
     (hW : NatDegreeBoundedDegreeCondition N W)
-    (hEvalDerivationEqZero : evalMvPolynomial c t ϑ W = 0) (hminImpl : ExplicitBounds.MvPolynomialPolynomialRootClsData.DegreeEvalDerivationCondition c t ϑ W) {y : K}
+    (argumentInProof_410 : evalMvPolynomial c t ϑ W = 0) (hminImpl : ExplicitBounds.MvPolynomialPolynomialRootClsData.DegreeEvalDerivationCondition c t ϑ W) {y : K}
     {b₁ b₂ : MvPolynomial (Option (γ ⊕ Fin s)) ℤ}
     (h₁ : Bounded N b₁) (h₂ : Bounded N b₂) (h0 : aeval (fun o => o.elim ϑ (Sum.elim c t)) b₂ ≠ 0)
     (hy : aeval (fun o => o.elim ϑ (Sum.elim c t)) b₂ * y =
@@ -196,7 +196,7 @@ theorem mvPolynomialDistinct_2 {G : ℕ → ℕ} (inverse : PolynomialMvPolynomi
       Bounded (2 * G N + 1 + N) P ∧ mvPolynomialInProof_13 c t D ≠ 0 ∧
       mvPolynomialInProof_13 c t D * y = aeval (fun o => o.elim ϑ (Sum.elim c t)) P := by
   obtain ⟨q, b', hq, hb', hq0Impl, hqe⟩ := inverse N K γ (Fin s) c t ϑ W (optionEquivLeft ℤ _ b₂) maximalIdealValuation_2 hW
-    (JacobianCriterionHeights.BallEtaleSizedIteratesData.MvPolynomialBoundedDegreeCondition.optionEquivLeftInProof h₂) hEvalDerivationEqZero hminImpl
+    (JacobianCriterionHeights.BallEtaleSizedIteratesData.MvPolynomialBoundedDegreeCondition.optionEquivLeftInProof h₂) argumentInProof_410 hminImpl
         (by rwa [evalDerivationEqAeval_2])
   refine ⟨q, (optionEquivLeft ℤ _).symm b' * b₁, hq,
       JacobianCriterionHeights.BallEtaleSizedIteratesData.MvPolynomialBoundedDegreeCondition.boundedDegree_3 (boundedDegreeOptionEquivLeft_3 hb') h₁, hq0Impl, ?_⟩

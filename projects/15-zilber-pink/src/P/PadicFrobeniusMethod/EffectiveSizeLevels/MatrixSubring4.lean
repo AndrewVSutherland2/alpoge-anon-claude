@@ -71,7 +71,7 @@ theorem matrixSubring_2 : PadicFrobenius.ToSubringCondition := fun ext _ finrank
   obtain ⟨F, E, hasImpl⟩ := ext p e ε ε0 (by omega)
   obtain ⟨t, t1, realInProof_38, tendstoGtAtTop, r, sz, nn⟩ := finrankEqProd p e mvPolynomialSubring (by omega) F E hasImpl Λ ϱ B tor valuationLePow
   subst mvPolynomialSubring
-  obtain ⟨finsuppStrictBound, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ := hasImpl.base
+  obtain ⟨argumentInProof_399, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ := hasImpl.base
   have pr := E.isDiscreteValuationRingNeTop.2.2.2.2.1
   have u : ∀ c < p, IsUnit (c.factorial : E.W.toSubring) := fun c f => isRelPrimeBind E (pr.coprime_iff_not_dvd.2 fun z =>
     (pr.dvd_factorial.1 z).not_gt f).symm
@@ -82,7 +82,7 @@ theorem matrixSubring_2 : PadicFrobenius.ToSubringCondition := fun ext _ finrank
   have hEquivFinIdentity_2 := (equivFinInProof E γ).map F.subtype
   have φ := isUnitMemMaximalIdeal E.isDiscreteValuationRingNeTop.2.1
   have auxTerm : ∀ i, |e.H.wt i ⬝ᵥ e.μ| ≤ 1 := fun i => abs_le.2 (by have := e.hH.2.2 i; have := (e.s.w i).2; omega)
-  have cc : ∀ g, e.C g = (g.map E.ι).map F.subtype := fun g => Matrix.ext fun _ _ => (finsuppStrictBound _).symm
+  have cc : ∀ g, e.C g = (g.map E.ι).map F.subtype := fun g => Matrix.ext fun _ _ => (argumentInProof_399 _).symm
   obtain ⟨r1, r2, addBound⟩ := mulIdentity_117 finiteIndexInProof_23 tendstoGtAtTop
   obtain ⟨t', -, t2⟩ := Decompositions.mulEqOne_12 t1
   have totalDegreeIffEval : ∀ j, e.DetTopCondition ϱ j → (realInProof_38⁻¹ * j.map E.ι * realInProof_38).map F.subtype = ϱ⁻¹ * e.C j * ϱ := fun j a => by

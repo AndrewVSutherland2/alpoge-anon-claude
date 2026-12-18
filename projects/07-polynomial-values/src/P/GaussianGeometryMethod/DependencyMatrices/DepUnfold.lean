@@ -106,7 +106,7 @@ theorem depUnfold : DepConditionCondition_4 := by
     (varArithmetic.exact.t1 A d q g (R.mvPolynomialEqAeval q m)).2.2.1 y separableInProof_20.1
   have hT2Impl := (varArithmetic.exact.t2 A d q (g • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) hIntegralIdentityIdentity_2 hvol).2.1 (g • y)
   rw [hZInProof.2.1] at hT2Impl
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
   have hLogLeL : (m : ℝ) * Real.log (q : ℕ) ≤ K.L := hG.hi.trans (by linarith [hN.logDetEqMax.1])
   have hLe : K.L * (2 * (K.Q : ℝ) ^ 2 * K.lam) = 2 * K.erImpl 11 * K.J := by
     have h1 := RealDepData.LamLowDepData.mulEqAdd_2 (K := K) 0
@@ -118,7 +118,7 @@ theorem depUnfold : DepConditionCondition_4 := by
   have homogeneousComponentMemMove : Real.log (q : ℕ) * (radius y.shiftByNegFirstMoment * dist (g • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m)) ≤ 2 * K.erImpl 11 * K.J * radius y.shiftByNegFirstMoment :=
     calc Real.log (q : ℕ) * (radius y.shiftByNegFirstMoment * dist (g • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m))
         ≤ Real.log (q : ℕ) * (radius y.shiftByNegFirstMoment * (m * (2 * (K.Q : ℝ) ^ 2 * K.lam))) :=
-          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hdist hY) differentiableOnEqExp
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hdist hY) argumentInProof_397
       _ = ((m : ℝ) * Real.log (q : ℕ)) * (2 * (K.Q : ℝ) ^ 2 * K.lam) * radius y.shiftByNegFirstMoment := by ring
       _ ≤ K.L * (2 * (K.Q : ℝ) ^ 2 * K.lam) * radius y.shiftByNegFirstMoment :=
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hLogLeL

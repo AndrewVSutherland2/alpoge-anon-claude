@@ -15,10 +15,10 @@ namespace ArithmeticProofFramework.Ultralimits
 namespace UltrafilterFilterAtTopUniformOnData
 variable {R : UltrafilterFilterAtTopUniformOnData} {σ : Type} [Fintype σ] [DecidableEq σ]
 
-theorem existsRealZMODConditionPiecewise {Z Z₂ : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) (h₂ : R.LocMeasureCondition_2 Z₂ z) (Q : σ → ℕ → ℕ)
+theorem existsRealZMODConditionPiecewise {Z Z₂ : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z) (h₂ : R.LocMeasureCondition_2 Z₂ z) (Q : σ → ℕ → ℕ)
     (hQ : ∀ α, ∀ᶠ i in (R.U : Filter ℕ), 1 ≤ Q α i ∧ R.J i * Q α i ≤ Real.exp (z α i))
     (hc : ∀ α, R.RealZMODCondition (Q α) (Z α) (Z₂ α)) :
-    ∃ Z₃ : σ → submoduleProjectiveVarieties, (∀ α, R.RealZMODCondition (Q α) (Z α) (Z₃ α) ∧ R.RealZMODCondition (Q α) (Z₂ α) (Z₃ α)) ∧
+    ∃ Z₃ : σ → IntVariableSeq, (∀ α, R.RealZMODCondition (Q α) (Z α) (Z₃ α) ∧ R.RealZMODCondition (Q α) (Z₂ α) (Z₃ α)) ∧
       ∀ s : Finset σ, R.LocMeasureCondition_2 (s.piecewise Z₃ Z) z ∧ R.LocMeasureCondition_2 (s.piecewise Z₃ Z₂) z := by
   obtain ⟨C, -, hC, h1, h2⟩ := ILeSqrtOfSqLeTheory.locSubsetPiecewise h h₂ Q hQ hc Finset.univ
   exact ⟨C, fun α => ⟨hC α, ILeSqrtOfSqLeTheory.realZMODConditionV (ILeSqrtOfSqLeTheory.realZMODCondition (hc α)) (hC α)⟩,
@@ -31,7 +31,7 @@ variable {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthDat
 
 theorem realZMODConditionLeMul {σ : Type} [Fintype σ] (T : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ r : ℕ in atTop,
-    ∀ (o : σ → Fin R.n) (k : σ → ℕ) {𝔖} {P : ℕ → ℕ} {z : σ → ℕ → ℝ} {Z Z₂ : σ → submoduleProjectiveVarieties},
+    ∀ (o : σ → Fin R.n) (k : σ → ℕ) {𝔖} {P : ℕ → ℕ} {z : σ → ℕ → ℝ} {Z Z₂ : σ → IntVariableSeq},
       (∀ α, (k α : ℝ) ≤ r * T) →
       (∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) → W.ValuationCondition 𝔖 P → (∀ α, StepShiftsMem R 𝔖 (z α)) →
       R.LocMeasureCondition_2 Z z → R.LocMeasureCondition_2 Z₂ z → (∀ α, R.RealZMODCondition (fun i => P i ^ k α) (Z α) (Z₂ α)) →

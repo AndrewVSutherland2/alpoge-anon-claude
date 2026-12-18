@@ -62,9 +62,9 @@ def explicitBoundsCurves_13 {B : Type} [CommRing B] (matrixMulVec : B → B) (g 
       ((2 * j + 1 : ℕ) : B) * (matrixMulVec g * explicitBoundsCurves_13 matrixMulVec g u (j + 1))
 
 def unfoldProjIdentity (p : ℕ) {K B : Type} [Field K] [CommRing B] [Algebra K B] (matrixMulVec : Derivation K B B)
-    (g finsuppStrictBound u : B) : B :=
+    (g argumentInProof_399 u : B) : B :=
   g ^ (2 * p) * u + ∑ j ∈ Finset.Ico 1 p,
-    (-finsuppStrictBound) ^ j * algebraMap K B ((j.factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * j)
+    (-argumentInProof_399) ^ j * algebraMap K B ((j.factorial : K)⁻¹) * g ^ (2 * p + 1 - 2 * j)
       * explicitBoundsCurves_13 matrixMulVec g u j
 
 def derivationMvPolynomial_3 (p : ℕ) (K : Type) [CommRing K] : Derivation K (mvPolynomialInProof_148 K) (mvPolynomialInProof_148 K) :=

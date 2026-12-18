@@ -53,7 +53,7 @@ def expMin (G : ℕ → ℕ) (δ : ℝ) : ℕ :=
   ⌈Real.exp ((4 + 4 * G (minInProof_8 δ + 1)) / min δ (1 / 4))⌉₊ +
     ⌈((6 * G (G (minInProof_8 δ) + minInProof_8 δ) + 6 : ℕ) : ℝ) ^ (2 / δ)⌉₊
 
-def ValuationConditionExpMinCondition : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → CorollariesCondition_4 G → MvPolynomialTotalDegreeCondition_16 G → MvPolynomialCardCondition_19 → EndConditionMvPolynomialCondition_2 →
+def ValuationConditionExpMinCondition : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → CorollariesCondition_4 G → MvPolynomialTotalDegreeCondition_16 G → MvPolynomialCardCondition_19 → EndConditionMvPolynomialCondition_2 →
   EndConditionMvPolynomialCondition → MvPolynomialMvPolynomialCondition_9 → MvPolynomialRingKrullDimCondition → CardCondition_47 (expMin G)
 
 def LiftExpMinCondition : Prop := ∀ G G' : ℕ → ℕ, Lift G G' → ∀ n : ℕ, ⌈factorialInProof_91 (expMin G) (1 / (n + 1))⌉₊ ≤ G' n

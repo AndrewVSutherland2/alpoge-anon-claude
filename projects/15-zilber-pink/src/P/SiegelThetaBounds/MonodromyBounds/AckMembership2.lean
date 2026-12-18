@@ -98,8 +98,8 @@ theorem wEqCast {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimur
   · exact singleEqMul_5 w (x i) a b ▸ d i b a
   · exact o z h ▸ dvd_zero _
 theorem existsFilterFactorialBound (addBound_3 : F.LieSubmoduleCondition) {D : Dt} {R : ℕ} (z : PureShimuraBounds.H.SizedSubringUnivDescPochhammerClass D R) : ∃ c ≤ PureShimuraBounds.A 15 R, MixedShimuraBounds.R.canonicalHeightsCanonicalHeights_19 D c := by
-  obtain ⟨c, q, hc⟩ := PureShimuraBounds.ValInvImpTheory.filterInProof_4 (i := 15) (wEqCast (PureShimuraBounds.ValInvImpTheory.factorialBound z.factorialBound (j := 6)) (isKillingDistinct D.L ℤ).adjugate (isKillingDistinct D.L ℤ) (PureShimuraBounds.ValInvImpTheory.powIdentity_2 z.sz.1) fun p =>
-    max_le (le_trans (show |(((isKillingDistinct D.L ℤ).adjugate p.1 p.2 : ℤ) : ℝ)| ≤ |(((isKillingDistinct D.L ℤ).det * (isKillingDistinct D.L ℤ).adjugate p.1 p.2 : ℤ) : ℝ)| by
+  obtain ⟨c, q, hc⟩ := PureShimuraBounds.ValInvImpTheory.filterInProof_4 (i := 15) (wEqCast (PureShimuraBounds.ValInvImpTheory.factorialBound z.factorialBound (j := 6)) (killingMatrix D.L ℤ).adjugate (killingMatrix D.L ℤ) (PureShimuraBounds.ValInvImpTheory.powIdentity_2 z.sz.1) fun p =>
+    max_le (le_trans (show |(((killingMatrix D.L ℤ).adjugate p.1 p.2 : ℤ) : ℝ)| ≤ |(((killingMatrix D.L ℤ).det * (killingMatrix D.L ℤ).adjugate p.1 p.2 : ℤ) : ℝ)| by
       rw [Int.cast_mul, abs_mul]
       exact le_mul_of_one_le_left (abs_nonneg _) (by
         exact_mod_cast Int.one_le_abs (Int.cast_ne_zero.1 ((Int.cast_det _).trans_ne (detNeZero (R := ℝ) D.mem))))) ((PureShimuraBounds.H.G.zzImpl z).w _ _))
@@ -115,16 +115,16 @@ theorem existsFilterFactorialBound (addBound_3 : F.LieSubmoduleCondition) {D : D
   refine ⟨V, t, fun a m => ⟨h5 a, fun k => h2 ⟨submoduleIff_58.2 k, m⟩⟩, or_iff_not_imp_left.2 fun nz => ?_⟩
   obtain ⟨N', d⟩ := (addBound_3 D V y t.1).1
   obtain ⟨p, hp⟩ := existsSingleMatrixIff d
-  have δ0 : ((isKillingDistinct D.L ℤ).det : ℝ) ≠ 0 := (Int.cast_det _).trans_ne (detNeZero (R := ℝ) D.mem)
-  have eW : ∀ u z : FlipCondition D.n ℝ, (u * (spanInsert (isKillingDistinct D.L ℤ).adjugate * zᵀ * spanInsert (isKillingDistinct D.L ℤ))).trace =
-      (isKillingDistinct D.L ℤ).det * fromBlocksIdentity (isKillingDistinct D.L ℝ)⁻¹ (isKillingDistinct D.L ℝ) u z := fun u z => by
-    rw [← mul_nonsing_inv_cancel_right _ (spanInsert (isKillingDistinct D.L ℤ).adjugate) isUnitDet_3, show spanInsert _ * isKillingDistinct D.L ℝ = _ from (spanInsertIdentity _ (isKillingDistinct D.L ℤ)).symm,
+  have δ0 : ((killingMatrix D.L ℤ).det : ℝ) ≠ 0 := (Int.cast_det _).trans_ne (detNeZero (R := ℝ) D.mem)
+  have eW : ∀ u z : FlipCondition D.n ℝ, (u * (spanInsert (killingMatrix D.L ℤ).adjugate * zᵀ * spanInsert (killingMatrix D.L ℤ))).trace =
+      (killingMatrix D.L ℤ).det * fromBlocksIdentity (killingMatrix D.L ℝ)⁻¹ (killingMatrix D.L ℝ) u z := fun u z => by
+    rw [← mul_nonsing_inv_cancel_right _ (spanInsert (killingMatrix D.L ℤ).adjugate) isUnitDet_3, show spanInsert _ * killingMatrix D.L ℝ = _ from (spanInsertIdentity _ (killingMatrix D.L ℤ)).symm,
       adjugate_mul, show spanInsert (_ • 1) = _ • spanInsert 1 from map_zsmul (Int.castRingHom ℝ).mapMatrix _ _, spanInsertEqOne, SiegelModularVarieties.GaloisOrbitLemmas.G.traceIdentity_14]
     simp only [smul_mul_assoc, mul_smul_comm, trace_smul, one_mul, mul_assoc]
     exact zsmul_eq_mul _ _
-  have eCImpl : matrixInProof_4 (isNilpotentMemSubmodule D (isAlgebraicIff p * (isKillingDistinct D.L ℚ)⁻¹) (isAlgebraicIff v)) = isNilpotentMemSubmodule D (spanInsert p * (isKillingDistinct D.L ℝ)⁻¹) (spanInsert v) := by
-    rw [inv_eq_left_inv (show matrixInProof_4 (isKillingDistinct D.L ℚ)⁻¹ * isKillingDistinct D.L ℝ = 1 by
-      rw [show isKillingDistinct D.L ℝ = matrixInProof_4 (isKillingDistinct D.L ℚ) from (matrixEqCast_2 (isKillingDistinct D.L ℤ)).symm, ← mulIdentity_4, matrixInProof_58, matrixEqOne]), ← matrixEqCast_2, ← matrixEqCast_2, ← mulIdentity_4]
+  have eCImpl : matrixInProof_4 (isNilpotentMemSubmodule D (isAlgebraicIff p * (killingMatrix D.L ℚ)⁻¹) (isAlgebraicIff v)) = isNilpotentMemSubmodule D (spanInsert p * (killingMatrix D.L ℝ)⁻¹) (spanInsert v) := by
+    rw [inv_eq_left_inv (show matrixInProof_4 (killingMatrix D.L ℚ)⁻¹ * killingMatrix D.L ℝ = 1 by
+      rw [show killingMatrix D.L ℝ = matrixInProof_4 (killingMatrix D.L ℚ) from (matrixEqCast_2 (killingMatrix D.L ℤ)).symm, ← mulIdentity_4, matrixInProof_58, matrixEqOne]), ← matrixEqCast_2, ← matrixEqCast_2, ← mulIdentity_4]
     exact singleCastEq (Rat.castHom ℝ) _ _
   obtain ⟨m, m0, m1, prodEqMul⟩ := hc _ x B hB hx fun u a b => by_contra fun z => by
     have k := matrixEqOne_6 (TorCondition.xMemPts o.1).1
@@ -135,7 +135,7 @@ theorem existsFilterFactorialBound (addBound_3 : F.LieSubmoduleCondition) {D : D
         ((Module.forall_dual_apply_eq_zero_iff ℚ _).1 fun ψ => Eq.trans ?_ (b _ (commuteInProof_18 q ψ))))
     rw [← transpose_map, ← mvPolynomialEqMul_3, ← mvPolynomialEqMul_4, ← mvPolynomialEqMul_3, matrixEqCast_2, matrixEqCast_2]
     exact map_sum ψ _ _
-  generalize hC : isNilpotentMemSubmodule D (isAlgebraicIff p * (isKillingDistinct D.L ℚ)⁻¹) (isAlgebraicIff v) = C at eCImpl
+  generalize hC : isNilpotentMemSubmodule D (isAlgebraicIff p * (killingMatrix D.L ℚ)⁻¹) (isAlgebraicIff v) = C at eCImpl
   obtain ⟨r, w, e⟩ := arithmeticActionSubring.monicEqAlgebraMap fun k : _ × _ => C k.1 k.2
   generalize hs : ∑ b : _ × _, C b.1 b.2 * r b = s at e
   have s0 : s ≠ 0 := fun z => nz (aIdentity hp t.1 (eCImpl.symm.trans (Matrix.ext fun i j => Rat.cast_eq_zero.2 (by rw [e (i, j), z, zero_mul]))))

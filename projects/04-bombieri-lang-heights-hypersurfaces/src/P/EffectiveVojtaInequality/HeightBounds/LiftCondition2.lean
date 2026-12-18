@@ -10,7 +10,7 @@ noncomputable section
 namespace Arithmetic.V.EffectiveForm.HeightBounds
 open MvPolynomial NumberField Height AbcStatement
 
-private theorem addBound_28 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private theorem addBound_28 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   (Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b)
 
 private theorem leTransIterateAddApplyLe {G G' : ℕ → ℕ} (hG : Lift G G') (b : ℕ) : G (G (G b)) ≤ G' b :=

@@ -85,7 +85,7 @@ theorem flatIdentity_5 [Nonempty ρ] (C : LiouvilleFlatCertificate) (hs : s.IsAd
   have hD0 : 0 ≤ D := by positivity
   refine ⟨1 + K * (D + 1), fun j L hj hL hlowImpl => ?_⟩
   have hL0Impl : 0 < L := by linarith
-  obtain ⟨n, τ, ht, differentiableOnEqExp⟩ := logBound_82 (polynomialGNonneg C.F.toTensorValuation (inlInr_8 E j L)) hs hj hL0Impl K
+  obtain ⟨n, τ, ht, argumentInProof_397⟩ := logBound_82 (polynomialGNonneg C.F.toTensorValuation (inlInr_8 E j L)) hs hj hL0Impl K
   have hn : (0 : ℝ) < n := by exact_mod_cast ht.pos
   have nonnegativeLeMax := ht.sumBound_96 (by linarith) hlowImpl
   rw [logCard_8, le_sub_iff_add_le, le_div_iff₀' hn, polynomialGNonnegEqPolynomial] at nonnegativeLeMax
@@ -101,7 +101,7 @@ theorem flatIdentity_5 [Nonempty ρ] (C : LiouvilleFlatCertificate) (hs : s.IsAd
     have a2 : _ ≤ cardSSup (ψ ℓ) s I j L := cardBound_85 (ψ ℓ) s L ht.pos ht.ne s.β
     simp only [logCard_8, polynomialGNonnegEqPolynomial, hψ ℓ hℓ, sub_div] at a1 a2 ⊢
     linarith
-  have hsum := (div_le_iff₀' hn).2 ((hdefImpl P hP).trans (le_of_le_of_eq (add_le_add_left (add_le_add_right differentiableOnEqExp _) _)
+  have hsum := (div_le_iff₀' hn).2 ((hdefImpl P hP).trans (le_of_le_of_eq (add_le_add_left (add_le_add_right argumentInProof_397 _) _)
     (c := n * (logWeightPlusEntropy s.v (algebraMapIdentity_17 π n) - negMulLogInProof (algebraMapIdentity_17 π n) + (1 + K * (D + 1)) / L)) (by
       rw [hπ.negMulLogIdentity]
       simp only [logWeightPlusEntropy, algebraMapIdentity_17]

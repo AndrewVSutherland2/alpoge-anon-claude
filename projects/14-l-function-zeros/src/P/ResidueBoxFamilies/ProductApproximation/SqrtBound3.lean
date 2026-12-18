@@ -143,12 +143,12 @@ theorem sqrtBound_14 {A A₁ h₁ CP x η aInProof_5 : ℝ} {n eq eA h₀ : ℕ}
       Q * n * ((eA : ℝ) * Real.log 2) ^ 2 ≤ (n : ℝ) ^ 2 := by
     intro Q hAevalAevalDistinct hQ'
     have hl2Impl : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
-    have hAlgebraMapNeZero : 0 ≤ Real.log 2 := (Real.log_pos (by norm_num)).le
+    have argumentInProof_405 : 0 ≤ Real.log 2 := (Real.log_pos (by norm_num)).le
     have hLogIdentity_392 : (eA : ℝ) * Real.log 2 ≤ eq :=
       (mul_le_of_le_one_right (Nat.cast_nonneg _) hl2Impl).trans (by exact_mod_cast germInProof_15)
     have hLogEqBy_257 : ((eA : ℝ) * Real.log 2) ^ 2 ≤ 4 * (n : ℝ) ^ 2 * Real.log x ^ 6 := by
       calc ((eA : ℝ) * Real.log 2) ^ 2 = ((eA : ℝ) * Real.log 2) * ((eA : ℝ) * Real.log 2) := sq _
-        _ ≤ (eq : ℝ) * eq := mul_self_le_mul_self (mul_nonneg (Nat.cast_nonneg _) hAlgebraMapNeZero) hLogIdentity_392
+        _ ≤ (eq : ℝ) * eq := mul_self_le_mul_self (mul_nonneg (Nat.cast_nonneg _) argumentInProof_405) hLogIdentity_392
         _ = (eq : ℝ) ^ 2 := (sq _).symm
         _ ≤ _ := heq2
     have e2 : x ^ (-A) * x * x = x ^ (-A + 2) := by rw [Real.rpow_add hx0, Real.rpow_two]; ring

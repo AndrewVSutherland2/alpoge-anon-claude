@@ -55,7 +55,7 @@ theorem generatorBGt : IsHomogeneousGenCondition_2 a (existsLogCard a 3) :=
     (s.factor a _ _ (bGtPowLePowRight (i := 1) s.bGt) (bGtSuccPos s a s.root 0) (bGtSuccPos s a s.height 0))
 
 theorem arithmeticInProof_32 (lift : EffectiveLogDerivatives.TopologicalSpaceENNRealCondition.CharZeroPointCondition) (free : MvPolynomialPolynomialRootClsData.CharZeroIntermediateFieldCondition_8)
-    (covers : MvPolynomialPolynomialRootClsData.MvPolynomialPolynomialCondition) : ChainLiftValidData (existsLogCard a 4) (NumberFieldMvPolynomialCondition_7 a) := fun _ h =>
+    (covers : MvPolynomialPolynomialRootClsData.MvPolynomialPolynomialCondition) : HoldsAbove (existsLogCard a 4) (NumberFieldMvPolynomialCondition_7 a) := fun _ h =>
   s.model lift free covers a _ _ (stepEqTop_2 s.bGt h) (bGtSuccPos s a s.height 2) (parametersBGt s a 1)
     (generatorBGt s a) (bGtSuccPos s a s.inverse 2)
 

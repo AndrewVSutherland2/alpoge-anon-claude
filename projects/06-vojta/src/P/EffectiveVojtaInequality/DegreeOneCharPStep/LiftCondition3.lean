@@ -11,12 +11,12 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoo
 namespace LiftCondition_84
 open Arithmetic.V.DegreeOneTransfer.MemMulMemMulInductionOnTheory
 
-theorem addBound_9 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : x ≤ G x := by
+theorem addBound_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : x ≤ G x := by
   have h1 : x + 2 ≤ (x + 2) ^ (x + 2) := Nat.le_self_pow (by omega) _
   have := hG.2 x
   omega
 
-theorem bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (j x : ℕ) : x ≤ G^[j] x := by
+theorem bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (j x : ℕ) : x ≤ G^[j] x := by
   induction j generalizing x with
   | zero => exact le_rfl
   | succ j ih =>

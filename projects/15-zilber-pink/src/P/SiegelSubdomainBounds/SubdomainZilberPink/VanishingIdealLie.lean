@@ -20,9 +20,9 @@ open InvariantKernel (submonoidEnd_2 intermediateFieldInProof ArithmeticActionDe
 
 section
 variable {D : Dt} {g m : ℕ} (c : UniformlyEncardCondition D.L D.y₀ g m) (τ : MatrixMvPolynomialCondition D.n ℝ → Pt g)
-def CondSuccCondition (D : Dt) (R : ℕ) : Prop := IsLarge R ∧ MatrixDerivationCondition D.L R ∧ ∃ y ∈ D.X, ∀ i, |y i| ≤ R
+def CondSuccCondition (D : Dt) (R : ℕ) : Prop := IsLarge R ∧ Small D.L R ∧ ∃ y ∈ D.X, ∀ i, |y i| ≤ R
 def KInProof : Prop := ∀ x ∈ D.X, c.subringMvPolynomial_3 (τ x) x
-def LocPosCondition (q : ℕ) : Prop := ∀ y ∈ D.X, ∀ v ∈ D.pp y, (c.matrixZMod ℝ v ^ 2).trace = q * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v)
+def LocPosCondition (q : ℕ) : Prop := ∀ y ∈ D.X, ∀ v ∈ D.pp y, (c.matrixZMod ℝ v ^ 2).trace = q * (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v)
 def DimFinrankCondition (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) (u : Fin D.n → MatrixMvPolynomialCondition D.n ℚ) : Prop := y ∈ D.X ∧ (∀ k l, ad D.L ℚ (u k) *ᵥ u l = 0) ∧
   y ∈ Submodule.span ℝ (Set.range fun k => isAdicCompleteIdeal (u k))
 def IsNeronIsProperCondition (γ : memPts D.n) (δ : SiegelModularVarieties.submoduleAddSubmonoid g) : Prop := γ ∈ D.subMembership 3 ∧ ∀ x ∈ D.X, τ (arithmeticAction γ x) = SiegelModularVarieties.arithmeticActionImpl δ.1 (τ x)
@@ -54,7 +54,7 @@ def PolynomialNatDegreeCondition : Prop := FinrankConditionDimCondition fun D g 
   ∀ x ∈ D.X, ∀ x' ∈ D.X, τ x' = SiegelModularVarieties.arithmeticActionImpl δ.1 (τ x) → ∃ γ, IsNeronIsProperCondition τ γ δ
 def CardConditionSubmonoidEndCondition_3 : Prop := CardCondition_2 → IsAlgClosedMvPolynomialCondition_2 → SiegelOptimalBounds.ContainsSpecialLinearCondition_5 → PolynomialNatDegreeCondition
 def ContainsSpecialLinearCardCondition : Prop := ∀ D g r τ (B q N R : ℕ) Λ, CondSuccCondition D R → submonoidEnd_2 (g := g) D 1 r τ B q → ArithmeticActionSubmoduleCondition g R → g ≤ R → B ≤ R → q ≤ R → 0 < N → N ≤ R →
-  (∀ γ ∈ Λ, ArithmeticActionCondition_2 D.L D.y₀ γ) → (∀ γ δ, CoreCondition N δ.1 1 → IsNeronIsProperCondition τ γ δ → γ ∈ Λ) → Index D.L D.y₀ Λ (E 12 R)
+  (∀ γ ∈ Λ, IsAut D.L D.y₀ γ) → (∀ γ δ, CoreCondition N δ.1 1 → IsNeronIsProperCondition τ γ δ → γ ∈ Λ) → Index D.L D.y₀ Λ (E 12 R)
 
 def SubmonoidEndIntermediateField_3 : Prop := ∀ D g r τ (B q : ℕ) y u, submonoidEnd_2 (g := g) D 1 r τ B q → DimFinrankCondition D y u → ∃ 𝒥, intermediateFieldInProof D 1 τ (2 * q) 1 𝒥
 def CardFactorialCondition : Prop := ∀ g M 𝒯, MatrixZModCondition g M 𝒯 → ArithmeticActionDenCondition g M (8 * M ^ 2 * (Fintype.card (toLexInProof g M)).factorial) ∧
@@ -98,7 +98,7 @@ def CharZeroIsAlgClosedCondition_3 : Prop := ∀ (D : Dt) g m (c : UniformlyEnca
   (∀ k f, IsForm D.L D.y₀ Λ k f → subalgebraMvPolynomial M (a k) (SiegelModularVarieties.fixedFieldMemIcc (adjoinLeSubmodule g M) (SiegelModularVarieties.existsSurjectiveMapRingHom c.prodMemF)) (SiegelModularVarieties.fixedFieldMemIcc (adjoinLeSubmodule g M) (τ '' cardIdentity_2 D f))) →
   (∀ δ, ∀ V ⊆ SiegelModularVarieties.fixedFieldMemIcc (adjoinLeSubmodule g M) (SiegelModularVarieties.existsSurjectiveMapRingHom c.prodMemF), subalgebraMvPolynomial M (a δ) (SiegelModularVarieties.fixedFieldMemIcc (adjoinLeSubmodule g M) (SiegelModularVarieties.existsSurjectiveMapRingHom c.prodMemF)) V → NcardUnivCondition_2 M (F δ) V) →
     OptimalBound D.L D.y₀ Λ fun δ => w (F δ)
-def GaussianRealDistCondition : Prop := ∀ (D : Dt) Γ, DimCondition D.L D.y₀ Γ → SiegelModularVarieties.F.EmptyClosedUnionDimData D.X (mvPolynomialInProof_2.coeffEqSign D Γ) ∧ WellDefined D.L D.y₀ Γ
+def GaussianRealDistCondition : Prop := ∀ (D : Dt) Γ, Arithmetic D.L D.y₀ Γ → SiegelModularVarieties.F.EmptyClosedUnionDimData D.X (mvPolynomialInProof_2.coeffEqSign D Γ) ∧ WellDefined D.L D.y₀ Γ
 def SubgroupMemPtsCondition : Prop := ∀ (D : Dt) (Γ₀ Λ : Subgroup (memPts D.n)) i δ V, Index D.L D.y₀ Γ₀ i → Γ₀ ≤ Λ → Λ ≤ D.subMembership 1 →
   (∀ γ ∈ Λ, ∀ β ∈ Γ₀, γ * β * γ⁻¹ ∈ Γ₀) → CutOutInWeight D.L D.y₀ Γ₀ δ V →
     (∀ γ ∈ Λ, CutOutInWeight D.L D.y₀ Γ₀ δ (arithmeticAction γ '' V)) ∧ CutOutInWeight D.L D.y₀ Λ (i ^ 2 * δ) (fixedFieldMemIcc Λ V)

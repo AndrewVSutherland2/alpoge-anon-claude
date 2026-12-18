@@ -16,12 +16,12 @@ theorem powIdentity_847 {B : Type} [CommRing B] (x t z z1Impl z2Impl al : B) (eq
 
 theorem boxCondition_11 {F : Type} [Field F] (a : Fin 4 → F) (h3 : a 3 = 1) (z1Impl z2Impl al : F) (h1 : z1Impl ^ 8 = -1)
     (h2 : z2Impl ^ 8 = -1) (ha : al ^ 4 = 2) (q1Impl : a 0 ^ 2 + (z1Impl * a 1) ^ 2 - al * (a 2 * z2Impl) = 0)
-    (q2Impl : a 2 ^ 2 + z2Impl ^ 2 - al * (a 0 * (z1Impl * a 1)) = 0) : BoxCondition_2 (algebraMapIff a) := by
+    (q2Impl : a 2 ^ 2 + z2Impl ^ 2 - al * (a 0 * (z1Impl * a 1)) = 0) : IsExceptionalEighthPowers (signedEighthPowers a) := by
   refine ⟨1, al, a 0, z1Impl * a 1, a 2, z2Impl, ha, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simp [algebraMapIff]
-  · simp [algebraMapIff, mul_pow, h1]
-  · simp [algebraMapIff]
-  · simp [algebraMapIff, h2, h3]
+  · simp [signedEighthPowers]
+  · simp [signedEighthPowers, mul_pow, h1]
+  · simp [signedEighthPowers]
+  · simp [signedEighthPowers, h2, h3]
   · linear_combination q1Impl
   · linear_combination q2Impl
 
@@ -74,7 +74,7 @@ theorem generalType_3 (C : RealDepData K t) {z1Impl z2Impl al IsNoetherianRingIs
     by_cases q1Impl : IsNoetherianRingIsAlgebraicCondition = 0
     · exact (nonnegativePos fun q2Impl => hNeInProof ⟨q1Impl, q2Impl⟩).trans_le (le_max_right _ _)
     · exact (nonnegativePos q1Impl).trans_le (le_max_left _ _)
-  have hAlgebraMapNeZero_2 : π ≠ 0 := nonnegativeNeZero hp
+  have argumentInProof_406 : π ≠ 0 := nonnegativeNeZero hp
   have hm : subringNorm π < subringNorm al / 2 := by rw [hπ, ← coreInProof_15]; exact max_lt b1Impl b2Impl
   obtain ⟨q1Impl, valuationEqOne_5, -, hTwoMulIdentity⟩ := twoInProof_3.mulIdentity_10 ((le_max_left _ _).trans_eq hπ.symm : subringNorm IsNoetherianRingIsAlgebraicCondition ≤ subringNorm π)
   obtain ⟨q2Impl, toFunInvFun_2, -, hGt_30⟩ := twoInProof_3.mulIdentity_10 ((le_max_right _ _).trans_eq hπ.symm : subringNorm valuationSubringInProof_4 ≤ subringNorm π)
@@ -130,8 +130,8 @@ theorem generalType_3 (C : RealDepData K t) {z1Impl z2Impl al IsNoetherianRingIs
     have k2Impl : R.ρ v q2Impl = 0 := (mul_eq_zero.1 mvPolynomialInProof).resolve_left (pow_ne_zero 3 n1)
     rw [k2Impl, mul_zero, sub_zero] at e0
     exact ⟨(mul_eq_zero.1 e0).resolve_left (pow_ne_zero 3 n2Impl), k2Impl⟩
-  have l1 : subringNorm IsNoetherianRingIsAlgebraicCondition < subringNorm π := by rw [valuationEqOne_5]; exact twoInProof_3.valuationStrictBound_2 hAlgebraMapNeZero_2 ((R.ker q1Impl).2 fun v => (isAlgebraicIff v).1)
-  have l2Impl : subringNorm valuationSubringInProof_4 < subringNorm π := by rw [toFunInvFun_2]; exact twoInProof_3.valuationStrictBound_2 hAlgebraMapNeZero_2 ((R.ker q2Impl).2 fun v => (isAlgebraicIff v).2)
+  have l1 : subringNorm IsNoetherianRingIsAlgebraicCondition < subringNorm π := by rw [valuationEqOne_5]; exact twoInProof_3.valuationStrictBound_2 argumentInProof_406 ((R.ker q1Impl).2 fun v => (isAlgebraicIff v).1)
+  have l2Impl : subringNorm valuationSubringInProof_4 < subringNorm π := by rw [toFunInvFun_2]; exact twoInProof_3.valuationStrictBound_2 argumentInProof_406 ((R.ker q2Impl).2 fun v => (isAlgebraicIff v).2)
   have := max_lt l1 l2Impl
   rw [← hπ] at this
   exact lt_irrefl _ this
@@ -293,7 +293,7 @@ theorem htdefLeTrans (C : RealDepData K t) {z1Impl z2Impl al e1 e2 : A} (c1 : ad
     obtain ⟨π, twoInProof_3, hπ⟩ := primrecSuccNonneg_4 IsNoetherianRingIsAlgebraicCondition valuationSubringInProof_4
     have hp : subringNorm (2 * al) < subringNorm π := hπ ▸ hM
     have hp0 : 0 < subringNorm π := (isOfFinOrderLeSpan _).trans_lt hp
-    have hAlgebraMapNeZero_2 : π ≠ 0 := nonnegativeNeZero hp0
+    have argumentInProof_406 : π ≠ 0 := nonnegativeNeZero hp0
     have hm1 : subringNorm π < 1 / (2 * subringNorm al) := by rw [hπ]; exact max_lt hq1Impl hq2Impl
     rw [coreInProof_15] at hp
     have hsmImpl : 2 * subringNorm al * subringNorm π < 1 := by rwa [lt_div_iff₀ (by positivity), mul_comm] at hm1
@@ -362,8 +362,8 @@ theorem htdefLeTrans (C : RealDepData K t) {z1Impl z2Impl al e1 e2 : A} (c1 : ad
     have l2Impl : subringNorm q2Impl < 1 := by
       have := nonnegativeLtR d2 ((nonnegativeBound f2 (C.x * (z1Impl * T))).trans_lt (R.hOneStrictBound f2 hLeMaxRightTransEq v k2Impl))
       rwa [sub_add_cancel] at this
-    have m1 : subringNorm IsNoetherianRingIsAlgebraicCondition < subringNorm π := by rw [valuationEqOne_5]; exact twoInProof_3.valuationStrictBound_2 hAlgebraMapNeZero_2 l1
-    have prodEqMul : subringNorm valuationSubringInProof_4 < subringNorm π := by rw [toFunInvFun_2]; exact twoInProof_3.valuationStrictBound_2 hAlgebraMapNeZero_2 l2Impl
+    have m1 : subringNorm IsNoetherianRingIsAlgebraicCondition < subringNorm π := by rw [valuationEqOne_5]; exact twoInProof_3.valuationStrictBound_2 argumentInProof_406 l1
+    have prodEqMul : subringNorm valuationSubringInProof_4 < subringNorm π := by rw [toFunInvFun_2]; exact twoInProof_3.valuationStrictBound_2 argumentInProof_406 l2Impl
     have := max_lt m1 prodEqMul
     rw [← hπ] at this
     exact lt_irrefl _ this

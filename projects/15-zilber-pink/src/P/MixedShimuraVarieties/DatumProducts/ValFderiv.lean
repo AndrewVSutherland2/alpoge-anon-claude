@@ -9,9 +9,9 @@ namespace MixedShimura.ComapIdentityIsGaloisCondition
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S MixedShimura.ModelSequenceOfBlowupsCondition
 open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup Pt SubringIsHomogeneousOneData pNeEval ofRealIdentity ComplexStructureFacts matrixInProof_36 matrixInProof_37)
 open SiegelModularVarieties.SequenceOfBlowupsCondition (isTranscendenceBasisEqTrdeg sym)
-open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition matrixInProof_12 rankLeMinpoly morGt ssImpl detEqUniv subringInProof_9 subalgebraInProof_3 e3Impl)
+open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition matrixInProof_12 rankLeMinpoly morGt ssImpl upperLeftSiegelDomain subringInProof_9 subalgebraInProof_3 e3Impl)
 variable {n : ℕ} {D : Datum n} {μ₀ : MatrixMvPolynomialCondition n ℂ} {χ χ' : MatrixMvPolynomialCondition n ℚ} {φ φ' : MatrixMvPolynomialCondition n ℂ → ℂ}
-variable (auImpl : SubfieldCountableCondition) (h₀ : μ₀ ∈ pts D)
+variable (auImpl : SubfieldCountableCondition) (h₀ : μ₀ ∈ periodPoints D)
 include auImpl h₀
 variable {g r : ℕ} {B : SubmoduleFinAttributeCandData g} {𝔲 : OptimalSubvarieties.Sub r} (e : RankMatrixCondition D μ₀ r B 𝔲) (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData)
 include a x

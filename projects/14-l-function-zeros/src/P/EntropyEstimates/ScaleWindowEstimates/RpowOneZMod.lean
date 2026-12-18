@@ -24,11 +24,11 @@ def UltrafilterTendstoTendstoCharZero (c : ℕ) (s : UltrafilterTendstoAtTopRepD
 
 theorem UltrafilterTendstoTendstoCharZero.mono {c c' : ℕ} (h : c' ≤ c) {s : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {q₀ l L m : ℕ} {a : ℕ → ℝ → ℝ≥0} {q : ℕ}
     (hs : UltrafilterTendstoTendstoCharZero c s g q₀ l L m a q) : UltrafilterTendstoTendstoCharZero c' s g q₀ l L m a q := by
-  obtain ⟨hR, hG, h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, hq, differentiableOnEqExp⟩ := hs
+  obtain ⟨hR, hG, h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, hq, argumentInProof_397⟩ := hs
   have hT : 1 ≤ s.T := by linarith [s.tEqLeSelfPowLe]
   have hβ : 1 ≤ g.β := (one_le_pow₀ hT).trans hR.2.2.2.1
   refine ⟨ParWidthFactorialBoundTestData.mono h hR, (pow_le_pow_right₀ (one_le_mul_of_one_le_of_one_le hβ hT) h).trans hG, h1, h2, h3,
-    h4, h5, h6Impl, h7, h8Impl, h9Impl, le_trans ?_ hq, differentiableOnEqExp⟩
+    h4, h5, h6Impl, h7, h8Impl, h9Impl, le_trans ?_ hq, argumentInProof_397⟩
   exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hT h) (by positivity)
 
 def laurentPolynomial_2 (sc : UltrafilterTendstoAtTopRepData) (k : ℕ) (hG : 8 * sc.T ≤ sc.G) (he : 4 * sc.e ≤ ((4 * sc.T) ^ (k + 1))⁻¹) :

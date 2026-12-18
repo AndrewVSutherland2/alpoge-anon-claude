@@ -70,8 +70,8 @@ theorem matrixIdentity_591 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInPr
   classical
   set V : MixedSampleSpace → Box Q := fun o => zMod_2 (B' o) (Z o) with hVdef
   have hV : IsUniformLocal V := FamilyOperations.comapGt (boxGtZMod (Q := Q) (N := N)) _ hBZ
-  have hS : IsUniformLocal fun o => e.mvPolynomialDvdAeval u (V o) := FamilyOperations.comapGt (e.submoduleCondition_3 u) _ hV
-  set elimInProof_4 : ∀ α, MixedSampleSpace → ZMod (Q α) := fun α o => e.mvPolynomialDvdAeval u (V o) α with hXs
+  have hS : IsUniformLocal fun o => e.boxShearEquiv u (V o) := FamilyOperations.comapGt (e.submoduleCondition_3 u) _ hV
+  set elimInProof_4 : ∀ α, MixedSampleSpace → ZMod (Q α) := fun α o => e.boxShearEquiv u (V o) α with hXs
   have hValuationIdentityEqInr_3 := iffCardSubmoduleIndep.1 (show IsUniformLocal fun ω α => elimInProof_4 α ω from hS)
   set x : σ → w.A.M.F := fun α => (J α).Y (elimInProof_4 α) with hxdef
   have hxNImpl : ∀ α, IsPolarToInvariants (x α) ∧ IsFixedByStabilizer (elimInProof_4 α) (x α) := fun α =>
@@ -165,15 +165,15 @@ theorem matrixIdentity_591 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInPr
       cases k with
       | inl π => exact funext fun i => congrFun h _
       | inr i => exact congrFun h _
-  have hLogLeT_4 : ∀ π, ¬ e.LimitsPullbackCondition (e.lo π) := by
+  have hLogLeT_4 : ∀ π, ¬ e.IsUpperCoordinate (e.lo π) := by
     rintro π ⟨π', h⟩
     have := e.injective h
     simp at this
-  have hInrEqBy_6 : ∀ i, ¬ e.LimitsPullbackCondition (e (Sum.inr i)) := by
+  have hInrEqBy_6 : ∀ i, ¬ e.IsUpperCoordinate (e (Sum.inr i)) := by
     rintro i ⟨π', h⟩
     have := e.injective h
     simp at this
-  have hHcpos : ¬ BoxDepthTheory.emptyInProof.LimitsPullbackCondition (1 : Fin 2) := by
+  have hHcpos : ¬ BoxDepthTheory.emptyInProof.IsUpperCoordinate (1 : Fin 2) := by
     rintro ⟨π, h⟩
     cases π
     exact absurd h (by decide)

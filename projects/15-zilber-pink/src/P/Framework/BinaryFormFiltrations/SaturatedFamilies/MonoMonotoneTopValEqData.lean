@@ -106,8 +106,8 @@ theorem oneMulGt {p : K × K} (hp : p ≠ 0) : MonoMonotoneTopValEqData (fun �
   val_eq 𝔟 := (𝔟.tendstoNhdsUniqueEq hp).trans (one_mul _).symm
 
 theorem constIdentityMulIdentityGt {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (q : ℕ) :
-    MonoMonotoneTopValEqData (fun 𝔟 : SaturatedFamily M => 𝔟.supportMemIdeal g q) q where
-  mono _ _ h := SaturatedFamily.supportMemIdeal_mono h g q
+    MonoMonotoneTopValEqData (fun 𝔟 : SaturatedFamily M => 𝔟.truncComap g q) q where
+  mono _ _ h := SaturatedFamily.truncComap_mono h g q
   top := by rw [SaturatedFamily.constIdentity ⊤ hg, subEqTop]
   val_eq 𝔟 := 𝔟.mulIdentity_17 hg q
 

@@ -17,7 +17,7 @@ theorem MatrixDecData.injectiveSumComp {κ : Type} [Fintype κ] (o : MatrixDecDa
     rwa [← σ.sum_comp] at this, fun i => o.sl2 _⟩
 theorem singleIdentity_93 [DecidableEq ι] (i : ι) : HsImpl L y e (Pi.single i 1) = fderivEqZero L y (e i) := by
   rw [HsImpl, sum_eq_single i (fun j _ d => by rw [Pi.single_eq_of_ne d, zero_smul]) (by simp), Pi.single_eq_same, one_smul]
-variable (h : y ∈ pts L) (o : MatrixDecData L y e)
+variable (h : y ∈ periodPoints L) (o : MatrixDecData L y e)
 include h o
 theorem MatrixDecData.matrixIdentity_707 (i : ι) : ad L ℝ (fderivEqZero L y (e i)) *ᵥ matrixInProof_21 L y *ᵥ e i = -(matrixInProof_21 L y *ᵥ e i) :=
   ((mulVecSmulColIdentity h _).mulEqDiagonal_2 h ((o.coeffEqConstantCoeff i).trans (one_smul ℝ _).symm)).trans (neg_one_smul _ _)

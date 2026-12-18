@@ -164,7 +164,7 @@ theorem eqOrNeElim_2 (hB : BsImpl ≤ coordSubspace p d₀) (hd : d₀ ≤ d) :
   (supportSubsetRange h hG (SupportSingleSubsetIsDenseTheory.submoduleEqElim d₀)).2.2.2.1 BsImpl d hB hd
 
 theorem onePoint_20 (hB : BsImpl ≤ coordSubspace p d₀) (hd : d₀ ≤ d) :
-    RadialMetricAction.IdealIndRenameBindData (hyperplaneCorrection D η l (1 : stableGLModPow p j) d₀) (Vf G d₀) (subspaceFiltration G BsImpl d) :=
+    RadialMetricAction.ConePairingsCancelAt (hyperplaneCorrection D η l (1 : stableGLModPow p j) d₀) (Vf G d₀) (subspaceFiltration G BsImpl d) :=
   ((supportSubsetRange h hG (SupportSingleSubsetIsDenseTheory.submoduleEqElim d₀)).1.iffStepAddComm.1 (eqOrNeElim_2 h hG hB hd)).symm
 
 theorem onePointIdentity_9 (hB : BsImpl ≤ coordSubspace p d₀) (hB' : finrankZModSubmodule ≤ coordSubspace p d₀) (hd : d₀ ≤ d) :

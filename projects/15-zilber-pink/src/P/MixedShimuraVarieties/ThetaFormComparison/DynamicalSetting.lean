@@ -6,22 +6,22 @@ noncomputable section
 namespace MixedShimuraBounds.commuteInProof
 open Matrix Complex PureShimura MixedShimura MixedShimura.SubmoduleFinAttributeCandData MvPolynomial Filter Topology
 open SiegelModularVarieties (Pt IdealIndRenameBindData)
-open OptimalSubvarieties (co detEqUniv ssImpl elimAddCases)
+open OptimalSubvarieties (co upperLeftSiegelDomain ssImpl elimAddCases)
 open SiegelOptimalBounds (SubfieldWittVectorCondition E IsLarge)
 open PureShimura.AutomorphicForms (cardEqT adjoinEqA)
 
 def detLaw {g r : ℕ} (T : Pt (g + r)) : ℝ := ((OptimalSubvarieties.rankLeMinpoly T).map im).det
 structure LawSubgroupBaseVarCastData (g r M a b : ℕ) : Prop where
-  law : 0 < a ∧ ∀ β ∈ OptimalSubvarieties.subgroupInProof_5 g r M, OptimalSubvarieties.baseVarInProof β ∧ ∀ T ∈ detEqUniv g r, ∃ s : ℂ, co M (SiegelModularVarieties.arithmeticActionImpl β.1 T) = s • co M T ∧
+  law : 0 < a ∧ ∀ β ∈ OptimalSubvarieties.subgroupInProof_5 g r M, OptimalSubvarieties.baseVarInProof β ∧ ∀ T ∈ upperLeftSiegelDomain g r, ∃ s : ℂ, co M (SiegelModularVarieties.arithmeticActionImpl β.1 T) = s • co M T ∧
     s ^ (2 * a) = (SiegelModularVarieties.den β.1 T).det ^ a
-  low : ∃ C : ℝ, ∀ T ∈ detEqUniv g r, 1 ≤ C * (‖co M T‖ ^ 4 * detLaw T)
-  matrixEqFinitePlace : ∀ T₁ ∈ detEqUniv g r, ∃ k ≤ b, ∃ h : MvPolynomial (elimAddCases g r M) ℂ, h.IsHomogeneous k ∧ eval (co M T₁) h ≠ 0 ∧ ∃ C : ℝ,
-    ∀ T ∈ detEqUniv g r, ∀ i j, Real.exp |(ssImpl T i j).im| * ‖eval (co M T) h‖ ≤ C * ‖co M T‖ ^ k
-  differentiableOnIdentity_2 : ∀ T₁ ∈ detEqUniv g r, ∃ U : Finset (SiegelModularVarieties.toLexInProof g M), U.card ≤ b ∧ ∏ c ∈ U, co M T₁ (none, c) ≠ 0 ∧ ∀ (m : ℕ) (A : ℝ), ∃ C : ℝ,
-    ∀ T ∈ detEqUniv g r, (∀ i j, |(ssImpl T i j).im| ≤ A) → (‖∏ c ∈ U, co M T (none, c)‖ * ‖co M T‖ ^ m) ^ 4 * detLaw T ^ (U.card + m) ≤ C
+  low : ∃ C : ℝ, ∀ T ∈ upperLeftSiegelDomain g r, 1 ≤ C * (‖co M T‖ ^ 4 * detLaw T)
+  matrixEqFinitePlace : ∀ T₁ ∈ upperLeftSiegelDomain g r, ∃ k ≤ b, ∃ h : MvPolynomial (elimAddCases g r M) ℂ, h.IsHomogeneous k ∧ eval (co M T₁) h ≠ 0 ∧ ∃ C : ℝ,
+    ∀ T ∈ upperLeftSiegelDomain g r, ∀ i j, Real.exp |(ssImpl T i j).im| * ‖eval (co M T) h‖ ≤ C * ‖co M T‖ ^ k
+  differentiableOnIdentity_2 : ∀ T₁ ∈ upperLeftSiegelDomain g r, ∃ U : Finset (SiegelModularVarieties.toLexInProof g M), U.card ≤ b ∧ ∏ c ∈ U, co M T₁ (none, c) ≠ 0 ∧ ∀ (m : ℕ) (A : ℝ), ∃ C : ℝ,
+    ∀ T ∈ upperLeftSiegelDomain g r, (∀ i j, |(ssImpl T i j).im| ≤ A) → (‖∏ c ∈ U, co M T (none, c)‖ * ‖co M T‖ ^ m) ^ 4 * detLaw T ^ (U.card + m) ≤ C
 structure mvPowerSeries_2 (D : Dt) {κ : Type} [Fintype κ] (t : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) (Λ : Set (memPts D.n)) (a j b : ℕ) (𝒥 : MatrixMvPolynomialCondition D.n ℝ → ℂ) : Prop where
   differentiableAtGtTop : 0 < a ∧ 0 < j ∧ D.OpensDifferentiableAtToMulData 𝒥 ∧ ∀ i, D.OpensDifferentiableAtToMulData (t · i)
-  law : ∀ δ ∈ Λ, PureShimura.ArithmeticActionCondition_2 D.L D.y₀ δ ∧ ∀ y ∈ D.X, ∃ s : ℂ, t (arithmeticAction δ y) = s • t y ∧ s ^ a * 𝒥 (arithmeticAction δ y) = D.castGt (adjoinEqA D δ) y ^ j * 𝒥 y
+  law : ∀ δ ∈ Λ, PureShimura.IsAut D.L D.y₀ δ ∧ ∀ y ∈ D.X, ∃ s : ℂ, t (arithmeticAction δ y) = s • t y ∧ s ^ a * 𝒥 (arithmeticAction δ y) = D.castGt (adjoinEqA D δ) y ^ j * 𝒥 y
   low : ∃ C : ℝ, ∀ y ∈ D.X, 1 ≤ C * (‖t y‖ ^ (2 * a) * (‖𝒥 y‖ ^ 2 * cardEqT D y ^ j))
   differentiableOnIdentity_2 : ∀ y₁ ∈ D.X, ∃ k ≤ b, ∃ h : MvPolynomial κ ℂ, h.IsHomogeneous k ∧ eval (t y₁) h ≠ 0 ∧ ∀ m : ℕ, ∃ C : ℝ, ∀ y ∈ D.X,
     (‖eval (t y) h‖ * ‖t y‖ ^ m) ^ (2 * a) * (‖𝒥 y‖ ^ 2 * cardEqT D y ^ j) ^ (k + m) ≤ C
@@ -31,15 +31,15 @@ structure LamMatrixCondition (q : ℕ) (s : MvPolynomial (Fin n × Fin (complexD
   le : 0 < q ∧ q ≤ r + 1
   wt : ∀ (F : Matrix _ _ ℂ) (u : FlipCondition (complexDimension D μ₀) ℂ), mvPolynomialInProof_9 s (F * u) = u.det ^ q * mvPolynomialInProof_9 s F
   ne : ∀ μ F, IsFrame D μ₀ μ F → mvPolynomialInProof_9 s (of F) ≠ 0
-  law : ∀ μ F, IsFrame D μ₀ μ F → ∀ (γ : memPts n) (β : SiegelModularVarieties.submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), OptimalSubvarieties.baseVarInProof β → PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ →
+  law : ∀ μ F, IsFrame D μ₀ μ F → ∀ (γ : memPts n) (β : SiegelModularVarieties.submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), OptimalSubvarieties.baseVarInProof β → PureShimura.IsAut B.D.L B.D.y₀ δ →
     e.α * γ.1.map Int.cast = δ.1.map Int.cast * e.α → (∀ x, e.ρ (γ.1.map Int.cast *ᵥ x) * SiegelModularVarieties.derivationInProof β.1 = SiegelModularVarieties.derivationInProof β.1 * e.ρ x) →
     ∀ μ' ∈ hermitianDomain D μ₀, μ = γ.1.map Int.cast *ᵥ μ' → e.σ μ = valuationStrictBound β δ (e.σ μ') ∧
       mvPolynomialInProof_9 s ((γ.1.map (Int.cast : ℤ → ℂ))ᵀ * of F) * (SiegelModularVarieties.den β.1 (e.σ μ').1).det * B.D.castGt (adjoinEqA B.D δ) (e.σ μ').2 ^ q = mvPolynomialInProof_9 s (of F)
   idx : ∀ μ F, IsFrame D μ₀ μ F → ∀ t ∈ grImpl D.L D.w ℂ 2, mvPolynomialInProof_9 s ((1 + ad D.L ℂ t)ᵀ * of F) = mvPolynomialInProof_9 s (of F)
-  nm : ∀ μ F, IsFrame D μ₀ μ F → ∀ a, ArithmeticActionCondition_2 D μ₀ a → ∀ μ' ∈ hermitianDomain D μ₀, μ = a.map ofReal *ᵥ μ' →
+  nm : ∀ μ F, IsFrame D μ₀ μ F → ∀ a, IsAut D μ₀ a → ∀ μ' ∈ hermitianDomain D μ₀, μ = a.map ofReal *ᵥ μ' →
     ‖mvPolynomialInProof_9 s ((a.map ofReal)ᵀ * of F)‖ ^ 2 * (detLaw (e.σ μ').1 * cardEqT B.D (e.σ μ').2 ^ q) =
       ‖mvPolynomialInProof_9 s (of F)‖ ^ 2 * (detLaw (e.σ μ).1 * cardEqT B.D (e.σ μ).2 ^ q)
-def Lw (M : ℕ) (Λ : Set (memPts B.D.n)) (Γ : Subgroup (memPts n)) : Prop := ∀ γ ∈ Γ, ArithmeticActionCondition_2 D μ₀ (γ.1.map Int.cast) ∧ ∃ β ∈ OptimalSubvarieties.subgroupInProof_5 g r M, ∃ δ ∈ Λ,
+def Lw (M : ℕ) (Λ : Set (memPts B.D.n)) (Γ : Subgroup (memPts n)) : Prop := ∀ γ ∈ Γ, IsAut D μ₀ (γ.1.map Int.cast) ∧ ∃ β ∈ OptimalSubvarieties.subgroupInProof_5 g r M, ∃ δ ∈ Λ,
   e.α * γ.1.map Int.cast = δ.1.map Int.cast * e.α ∧ ∀ x, e.ρ (γ.1.map Int.cast *ᵥ x) * SiegelModularVarieties.derivationInProof β.1 = SiegelModularVarieties.derivationInProof β.1 * e.ρ x
 def RhoSizeBound (b : ℕ) : Prop := n ≤ b ∧ r ≤ b ∧ (∀ i p p', PureShimuraBounds.matrixInProof_38 b (e.ρ (Pi.single i 1) p p')) ∧ ∀ t ∈ grImpl D.L D.w ℝ 2, ∀ A : ℝ,
   0 ≤ A → (∀ p p', |∑ i, t i * (e.ρ (Pi.single i 1) p p' : ℝ)| ≤ A) → ∀ i, |t i| ≤ b * A

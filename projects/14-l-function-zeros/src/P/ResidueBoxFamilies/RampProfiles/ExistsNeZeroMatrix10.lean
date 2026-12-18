@@ -28,7 +28,7 @@ theorem existsNeZeroMatrix_5 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
       (m r : ℕ) (k₀ : ℤ) (D R o ν e U δ δ₁ subringInProof_5 neZeroSubring em : ℝ),
     OrderReductionHypotheses ce c Θ B x sc h η σ q q₁ q₁' q₂ q₃ a b m r k₀ D R o e U δ δ₁ subringInProof_5 neZeroSubring em →
     ∀ Y : NeZeroMatrixSubringBoxData w sc h η σ q q₁ a b (1 / 2) (1 / 2) D R o ν e (3 * sc.n * Real.log sc.Y) U δ δ₁ subringInProof_5 neZeroSubring em,
-    submoduleInProof_46 (ResidueFamilyEstimates.famZMod_4 (1 / 2) (fun _ : σ => q₂) Y.y) ≤ C * Real.sqrt ((m + 1) * Fintype.card σ) := by
+    uniformRadius (ResidueFamilyEstimates.famZMod_4 (1 / 2) (fun _ : σ => q₂) Y.y) ≤ C * Real.sqrt ((m + 1) * Fintype.card σ) := by
   refine ⟨0, 2, fun ce _ => ⟨0, fun c _ => ?_⟩⟩
   intro Θ B x w sc h η σ _ _ q q₁ q₁' q₂ q₃ _ _ _ _ _ a b m r k₀ D R o ν e U δ δ₁ subringInProof_5 neZeroSubring em H Y
   refine (TsubSelfDifNegTheory.submoduleBound_58 (q' := fun _ : σ => q₂) Y.y).trans ?_
@@ -57,8 +57,8 @@ theorem existsNeZeroMatrix_5 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
             rw [one_mul]
             exact Real.sqrt_le_sqrt hc
     linarith
-  · have h0 : submoduleInProof_46 Y.y = 0 := by
-      unfold submoduleInProof_46
+  · have h0 : uniformRadius Y.y = 0 := by
+      unfold uniformRadius
       rw [dif_neg hex]
     rw [h0]
     positivity

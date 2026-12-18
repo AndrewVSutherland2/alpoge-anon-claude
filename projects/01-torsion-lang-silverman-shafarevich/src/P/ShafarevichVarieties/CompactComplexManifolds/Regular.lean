@@ -314,7 +314,7 @@ structure TruncCarrier : Prop where
 structure CramerGeneratesSolutionsGlobalData : Prop where
   (M0 : BijectiveInlIdentityCondition) (M1Impl : NormedAddCommGroupInnerProduct_7) (NumberFieldValuationCondition : MatrixCommuteCondition) (NumberFieldValuationCondition_2 : MatrixAnalyticAtCondition) (S1 : ContinuousOnMetricCondition)
 
-structure PostCarrier : Prop extends BinaryPolynomialSourceConditionSub where
+structure DerivedHypotheses : Prop extends BinaryPolynomialSourceConditionSub where
   (OfFunCondition : CompletionMatrixCondition) (OfFunCondition_2 : SubmonoidModelCondition_2) (depCondition : SubmonoidModelCondition) (valuationSubringInProof_15 : CompletionMatrixCondition_2) (T2Impl : CompletionSubmoduleCompletion)
   (C1 : GeneralPositionContinuousAtCondition) (C2Impl : AnalyticAtMatrixGramCondition_2) (fEqFinrank : AnalyticAtMatrixGramCondition) (logHeightDistinct : DifferentiableOnBallCondition_6) (M1Impl : NormedAddCommGroupInnerProduct_7)
 
@@ -343,9 +343,9 @@ theorem TruncCarrier.calc (R : TruncCarrier) (o : CramerGeneratesSolutionsGlobal
   have d2 := R.D2 l d1
   have d3 := R.MatrixIntermediateFieldCondition_2 l d1 (R.hMap_46 l d1)
   have valuationIdentity_8 := R.MatrixSubringIdentityCondition l d1
-  have valueEqZero_18 := R.hMap_37 l d1 d2 d3
-  have eventuallyMem := R.hMap_22 l d1 d2 d3 valueEqZero_18
-  ⟨l, d1, d2, d3, R.hMap_46 l d1, valuationIdentity_8, valueEqZero_18, eventuallyMem, R.repCondition l d1 d2 d3 valuationIdentity_8 valueEqZero_18 eventuallyMem, R.colIdentityMemValuationSubring d1, R.J0Impl l d2 valuationIdentity_8 eventuallyMem⟩
+  have argumentInProof_441 := R.hMap_37 l d1 d2 d3
+  have eventuallyMem := R.hMap_22 l d1 d2 d3 argumentInProof_441
+  ⟨l, d1, d2, d3, R.hMap_46 l d1, valuationIdentity_8, argumentInProof_441, eventuallyMem, R.repCondition l d1 d2 d3 valuationIdentity_8 argumentInProof_441 eventuallyMem, R.colIdentityMemValuationSubring d1, R.J0Impl l d2 valuationIdentity_8 eventuallyMem⟩
 
 theorem TruncCarrier.chartAtUniv (R : TruncCarrier) (o : CramerGeneratesSolutionsGlobalData) : SubmonoidModelCondition_4 := by
   have c := R.calc o
@@ -360,7 +360,7 @@ theorem TruncCarrier.chartAtUniv (R : TruncCarrier) (o : CramerGeneratesSolution
     R.SubmoduleIdealConditionCondition c n V G Z K m _ A χ κ J hp hκ hJImpl, R.GcdCondition_2 c n V G Z K m _ A χ κ J hp hκ hJImpl⟩
   exact ⟨hP, (c.MvPowerSeriesMonomialCondition K.S K.P hP).2.1⟩
 
-theorem TruncCarrier.matrixAckMembership (R : TruncCarrier) (o : CramerGeneratesSolutionsGlobalData) : PostCarrier :=
+theorem TruncCarrier.matrixAckMembership (R : TruncCarrier) (o : CramerGeneratesSolutionsGlobalData) : DerivedHypotheses :=
   have c := R.calc o
   have p3Impl := R.subIff c (R.exists_isometric_pullback c)
   have h : BinaryPolynomialSourceConditionSub := ⟨c, R.chartAtUniv o, R.hMap_34 c, R.K1 c, R.exists_isometric_pullback c, p3Impl, R.ModelSpecCondition c p3Impl, R.Vleft c⟩

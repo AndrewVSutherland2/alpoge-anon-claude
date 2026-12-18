@@ -95,8 +95,8 @@ def DualConditionLiftCondition_3 : Prop := CharZeroIntermediateFieldCondition_51
   SizeCalculus.ModelCondition G → EtaleCoordinatesCardCondition_3 G'
 def LiftCondition_82 : Prop := CharZeroMvPolynomialCondition_8 → ∀ G G', Lift G G' → Arithmetic.V.EffectiveForm.NumberFieldQuotOfSizeCondition G →
     EtaleCoordinatesCardCondition_4 G'
-def LiftCondition_58 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → EtaleCoordinatesCardCondition_3 G → EtaleCoordinatesCardCondition_4 G → EtaleCoordinatesCardCondition_5 G G'
-def LiftCondition_9 : Prop := ∀ G H G', ClosedConditionDimCondition 1 H G' → EtaleCoordinatesCardCondition_5 G H → Arithmetic.V.EffectiveLogDerivatives.EtaleCoordinatesCardCondition G G'
+def LiftCondition_58 : Prop := ∀ G G', JumpLift 1 G G' → EtaleCoordinatesCardCondition_3 G → EtaleCoordinatesCardCondition_4 G → EtaleCoordinatesCardCondition_5 G G'
+def LiftCondition_9 : Prop := ∀ G H G', JumpLift 1 H G' → EtaleCoordinatesCardCondition_5 G H → Arithmetic.V.EffectiveLogDerivatives.EtaleCoordinatesCardCondition G G'
 def LiftCondition_12 : Prop := ∀ G G', Lift G G' → Arithmetic.V.EffectiveForm.NumberFieldQuotOfSizeCondition G →
   Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition.NumberFieldMvPolynomialCondition_40 G'
 def LiftCondition_6 : Prop := ∀ G G', Lift G G' → Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition.NumberFieldMvPolynomialCondition_40 G →

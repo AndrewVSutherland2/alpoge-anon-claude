@@ -18,7 +18,7 @@ theorem existsSubsemiringDepUnits {𝒬} (h : subsemiringDep P 𝒬 φ g) (ψ : 
   exact congrArg₂ (eval₂ · · Q) (RingHom.ext_int _ _) (funext fun i => by simp [mulVec, dotProduct])
 theorem subfieldInProof_18 (h : subfieldInProof_2 s A) (φ : A →+* B) : subfieldInProof_2 s B := ⟨map_ofNat φ 2 ▸ h.1.map φ, by
   have := h.2.map φ
-  rwa [RingHom.map_det, show φ.mapMatrix (isKillingDistinct s.L A) = isKillingDistinct s.L B from Matrix.ext fun _ _ => map_intCast φ _] at this⟩
+  rwa [RingHom.map_det, show φ.mapMatrix (killingMatrix s.L A) = killingMatrix s.L B from Matrix.ext fun _ _ => map_intCast φ _] at this⟩
 end
 theorem primeEqA {S k : Type} [CommRing S] [Field k] [Algebra.FiniteType ℤ S] (φ : S →+* k) (h : Function.Surjective φ) :
     ∃ p e : ℕ, p.Prime ∧ 0 < e ∧ CharP k p ∧ ∀ a : k, a ^ p ^ e = a := by

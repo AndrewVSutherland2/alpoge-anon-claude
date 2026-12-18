@@ -153,7 +153,7 @@ theorem powEqIccImage (hM : M.mass = 1) (c : SaturatedFiltration M) {g : Matrix 
   haveI : MeasureTheory.IsFiniteMeasure (L2Filtration.jointRankMeasure x x) := (L2Filtration.exists_jointRankMeasure x x).choose_spec.1
   haveI : MeasureTheory.IsFiniteMeasure x.rankMeasure := by unfold L2Filtration.rankMeasure; infer_instance
   have hb0Impl : (0 : ℝ) < b := by exact_mod_cast hb
-  have hstepImpl : ∀ y, x.step y = (c.step y).supportMemIdeal g q := fun y => IsL2Filtration.stepEqApp _ _
+  have hstepImpl : ∀ y, x.step y = (c.step y).truncComap g q := fun y => IsL2Filtration.stepEqApp _ _
   have hlo : -κ * ((intermediateFieldFrame : ℝ) + θ) ≤ -κ * ((intermediateFieldFrame : ℝ) - b) := by nlinarith [mul_nonneg hκ.le hθ]
   have hhi : κ * ((intermediateFieldFrame : ℝ) + b - θ) > κ * ((intermediateFieldFrame : ℝ) - b) := by
     nlinarith [mul_pos hκ (by linarith : (0 : ℝ) < 2 * b - θ)]

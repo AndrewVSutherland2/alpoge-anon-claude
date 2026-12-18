@@ -197,7 +197,7 @@ theorem factorialBoundPowBound : SubmoduleConditionArithmetic_4 := by
         _ ≤ J * J ^ 3 := by gcongr; linarith
         _ = J ^ 4 := by ring
     · rw [hη, hPowEqFieldSimp_3]
-      have memComplSingletonIff : (Q : ℝ) ^ 20 ≤ J ^ 2 :=
+      have argumentInProof_436 : (Q : ℝ) ^ 20 ≤ J ^ 2 :=
         ((pow_le_pow_right₀ hq1Impl (by norm_num)).trans realInProof_60).trans (le_self_pow₀ hJ1 (by norm_num))
       calc (Q : ℝ) ^ 20 * J ^ 2 ≤ J ^ 2 * J ^ 2 := by gcongr
         _ = J ^ 4 := by ring

@@ -1,7 +1,7 @@
 import P.NumberFieldHouses.SlopeTwoReduction.SlopeTwoWithCondition
 import P.NumberFieldHouses.SlopeTwoReduction.ArithmeticAllDegreesForm2
 import P.AbcRelativeForms.TowerExponentBounds.ValueNonnegUnfold
-import P.AbcPolynomialMethod.TowerConstants.MulLeAbcStatement
+import P.AbcPolynomialMethod.TowerConstants.LogarithmicRadicalLowerBounds
 
 open scoped BigOperators
 noncomputable section

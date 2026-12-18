@@ -79,9 +79,9 @@ theorem valueEqZero_11 (valuationLtOne : ContainsSpecialLinearCardCondition_3) (
     (hM : 0 < M) (submoduleInProof_8 : OffMonoBaseVarTData g r M (univFilter_2 g M)) (eq : InlInrCondition_4 g r M R) (c0 : 8 * M ^ 2 ≤ R) (c1 : Fintype.card (α₀ ⊕ α) ≤ R)
     (c2 : Fintype.card β + j * Fintype.card (elimAddCases g r M) + 1 ≤ R) (K : Subfield ℂ) [Countable K] [IsAlgClosed K]
     (c : elimAddCases g r M) (a₀ : α₀ → ℂ) (a : α → ℂ) (b : β → ℂ) {p : Fin j → Pt (g + r)}
-    (hp : ∀ i, p i ∈ detEqUniv g r ∧ co M (p i) c ≠ 0) : (∃ f : MvPolynomial (α₀ ⊕ α) ℤ, submoduleInProof_10 f (E 2 R) (2 ^ E 2 R) ∧
+    (hp : ∀ i, p i ∈ upperLeftSiegelDomain g r ∧ co M (p i) c ≠ 0) : (∃ f : MvPolynomial (α₀ ⊕ α) ℤ, submoduleInProof_10 f (E 2 R) (2 ^ E 2 R) ∧
       aeval (Sum.elim a₀ a) f = 0 ∧ ∃ y, aeval (Sum.elim a₀ y) f ≠ 0) ∨ ∃ a' b' p', AlgebraicIndependent K a' ∧
-      (∀ i, p' i ∈ detEqUniv g r ∧ co M (p' i) c ≠ 0) ∧ (∀ f, IntPolyFunOfSize R f → f (mulEqDiagonal c a₀ a b p) = 0 → f (mulEqDiagonal c a₀ a' b' p') = 0) ∧
+      (∀ i, p' i ∈ upperLeftSiegelDomain g r ∧ co M (p' i) c ≠ 0) ∧ (∀ f, IntPolyFunOfSize R f → f (mulEqDiagonal c a₀ a b p) = 0 → f (mulEqDiagonal c a₀ a' b' p') = 0) ∧
       ∀ f, submoduleSubmodule_2 K f → f (mulEqDiagonal c a₀ a' b' p') = 0 → f (mulEqDiagonal c a₀ a b p) = 0 := by
   refine (elimEqZero_2 valuationLtOne g0Impl hAckBound c1 (β := Option (β ⊕ Fin j × elimAddCases g r M)) (by simpa using c2) K a₀ a
     fun o => o.elim (ThetaGaloisOrbits.mvPolynomialInProof_7 M) (Sum.elim b fun x => F.totalDegreeEqAeval (co M) c (p x.1) x.2)).imp_right ?_

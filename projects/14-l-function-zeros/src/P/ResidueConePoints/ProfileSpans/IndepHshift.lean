@@ -112,8 +112,8 @@ theorem matrixBound_244 {u : (MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n))
       lNeCard S n (fun _ => η) E ⊞₂ (u C ⊞₂ ρ • entropyFiltration W C) :=
     (ENNRealIsDenseTheory.indepIndepGtEq hIndepIdentity_10 hMatrixConditionEqTop hSubmoduleMatrixEqEqv_2 hfC hclosureImpl).symm
   have onePointZMod_41 : entropyFiltration W C = entropyFiltration W (submoduleSize J) :=
-    (FamElimInrDepNilData.Is.top hMulEqMulLeMulOfNonnegRight).symm.trans
-      (FamElimInrDepNilData.Is.top ((ExportDependsOnTheory.setoidIff).2 (setoidIdentity J)))
+    (RenamedBlock.Is.top hMulEqMulLeMulOfNonnegRight).symm.trans
+      (RenamedBlock.Is.top ((ExportDependsOnTheory.setoidIff).2 (setoidIdentity J)))
   have hX : IsPolarToInvariants (u C ⊞₂ ρ • entropyFiltration W C) := by
     have hk := RenamingDisjointCondition.comapBound (W := W) (hfC.renamingZIdentity hDependsOnEqMemUniv)
     have hSubmoduleSizeIdentity : SubmoduleMatrixSubmoduleSize_2 (entropyFiltration W (submoduleSize J)) :=

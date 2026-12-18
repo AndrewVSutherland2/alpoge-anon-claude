@@ -14,23 +14,23 @@ open Arithmetic.WittVectorMethod.NumberFieldSide (supportCoeff supportCoeffBound
 section CoeffCondition
 variable {G : ℕ → ℕ}
 
-private theorem mulLePow_3 (hG : ValuationCondition G) (b : ℕ) : 4 * b + 4 ≤ G b ∧ 2 ^ b ≤ G b ∧ 3 ≤ G b := by
+private theorem mulLePow_3 (hG : IsGrowthFunction G) (b : ℕ) : 4 * b + 4 ≤ G b ∧ 2 ^ b ≤ G b ∧ 3 ≤ G b := by
   have h2 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h3 : 2 ^ b ≤ (b + 2) ^ (b + 2) :=
     (Nat.pow_le_pow_left (by omega) b).trans (Nat.pow_le_pow_right (by omega) (by omega))
   have h4 : 4 * b + 4 ≤ G b := le_trans (by nlinarith) (h2.trans (hG.2 b))
   exact ⟨h4, h3.trans (hG.2 b), by omega⟩
 
-private theorem idLeG_2 (hG : ValuationCondition G) : id ≤ G := fun b => by
+private theorem idLeG_2 (hG : IsGrowthFunction G) : id ≤ G := fun b => by
   have := (mulLePow_3 hG b).1
   simp only [id]
   omega
 
-private theorem powBoundInProof_6 (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_6 (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b :=
   Function.monotone_iterate_of_id_le (idLeG_2 hG) hij b
 
-private theorem powBoundInProof_120 (hG : ValuationCondition G) {b : ℕ} (hb : 1 ≤ b) : 100 * G b ^ 5 ≤ G (G b) := by
+private theorem powBoundInProof_120 (hG : IsGrowthFunction G) {b : ℕ} (hb : 1 ≤ b) : 100 * G b ^ 5 ≤ G (G b) := by
   set a := G b
   have ha : 27 ≤ a := le_trans (by norm_num)
     ((Nat.pow_le_pow_left (show 3 ≤ b + 2 by omega) 3).trans
@@ -130,7 +130,7 @@ private theorem dimBound {g : ℕ} (hP : AlgebraicIndependentAlgOfSize g P T) : 
   have := hP.1
   omega
 
-private theorem algOfSizeMatrixDet (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {g : ℕ}
+private theorem algOfSizeMatrixDet (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {g : ℕ}
     (hP : AlgebraicIndependentAlgOfSize g P T) (hD : ArithmeticEffectiveFormCondition P T) (v : Fin P.n → P.K)
     (hvImpl : ∀ i, AlgOfSize (G g) (P.x ∘ T) (v i)) :
     AlgOfSize (G^[4] g) (P.x ∘ T) (P.matrixDet v) := by
@@ -150,7 +150,7 @@ private theorem algOfSizeMatrixDet (hG : ValuationCondition G) (hL : SizeCalculu
   exact (hL.2.1 (indepInProof_9 P T hP.2.1) (G (G (G g))) (Fin P.n)).2 _
     (by simpa using hn.trans (powBoundInProof_6 hG (show 1 ≤ 3 by norm_num) g)) hNormLeX
 
-private theorem algOfSize_95 (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {g : ℕ}
+private theorem algOfSize_95 (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {g : ℕ}
     (hP : AlgebraicIndependentAlgOfSize g P T) (hD : ArithmeticEffectiveFormCondition P T) {m k N : ℕ} {f : Fin N → P.K}
     (C : PairForm.UniformlyEncardCondition P m k f) (hC : DenBoundedDegreeCondition g C) (i : Fin N) :
     AlgOfSize (G^[5] g) (P.x ∘ T) (f i) := by

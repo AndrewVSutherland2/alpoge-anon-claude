@@ -51,9 +51,9 @@ theorem existsMvPolynomialAeval {J : Ideal (AddSubmonoidSubmoduleCarrier N O)} (
     (O' : ValuationSubring L') (x : Fin N → L'), O'.comap φ = O ∧ subringInProof_3 J (φ.comp O.subtype) x ∧ (∀ i, x i ∈ O') ∧
       O'.valuation (∑ i, φ (l i) * x i) = 1 := by
   obtain ⟨Q, P, hQ, hP, hjj_2, MvPolynomialIccCondition, LatticeSubmoduleCondition, endInProof_4, memOfValuationLeOne, -⟩ := h l hl
-  obtain ⟨L', _, O', π, hAlgebraMapNeZero_2, adicCompletionInProof_2⟩ : ∃ (L' : Type) (_ : Field L') (O' : ValuationSubring L') (π : AddSubmonoidSubmoduleCarrier N O →+* O'),
+  obtain ⟨L', _, O', π, argumentInProof_406, adicCompletionInProof_2⟩ : ∃ (L' : Type) (_ : Field L') (O' : ValuationSubring L') (π : AddSubmonoidSubmoduleCarrier N O →+* O'),
       (∀ r, π r = 0 ↔ r ∈ Q) ∧ ∀ r, IsUnit (π r) ↔ r ∉ P := ⟨_, inferInstance, SubgroupEquivSubCondition.surjectiveIffValuation MvPolynomialIccCondition⟩
-  obtain ⟨φ, hφ, hO⟩ := ext O O' (π.comp C) (fun u z => LatticeSubmoduleCondition u ((hAlgebraMapNeZero_2 _).1 z)) fun u z => by
+  obtain ⟨φ, hφ, hO⟩ := ext O O' (π.comp C) (fun u z => LatticeSubmoduleCondition u ((argumentInProof_406 _).1 z)) fun u z => by
     by_contra hn
     exact (adicCompletionInProof_2 _).1 z (endInProof_4 (Ideal.mem_map_of_mem _ ((mem_maximalIdeal _).2 hn)))
   have ev : ∀ f : AddSubmonoidSubmoduleCarrier N O, eval₂ (φ.comp O.subtype) (fun i => (π (X i) : L')) f = π f := by
@@ -72,7 +72,7 @@ theorem existsMvPolynomialAeval {J : Ideal (AddSubmonoidSubmoduleCarrier N O)} (
   · have : ∀ i, (π (X i) : L') = 0 := congrFun z
     simp only [this, mul_zero, Finset.sum_const_zero, map_zero] at u1
     exact zero_ne_one u1
-  · rw [ev, (hAlgebraMapNeZero_2 f).2 (hjj_2 hf)]
+  · rw [ev, (argumentInProof_406 f).2 (hjj_2 hf)]
     rfl
 
 theorem isOpenMemTarget (o : CramerGeneratesSolutionsGlobalData) (I : Ideal (AddSubmonoidSubmoduleCarrier N L)) (h : IdealMvPolynomialCutMoveData n d a b (I.comap (map O.subtype))) : CondSuccCondition n a b O 1 I := by

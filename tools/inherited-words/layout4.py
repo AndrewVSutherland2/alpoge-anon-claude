@@ -28,6 +28,18 @@ if badrows or len(allrows) != 244 or len({r['id'] for r in allrows}) != 244 or l
     sys.exit(f'refused: data/file-names.tsv is not the table of the 244 file names read ({len(allrows)} rows; {badrows[:5]})')
 rows = [r for r in allrows if r['decision'] == 'rename']
 want = {r['release_module']: r['new_name'] for r in rows}
+# The file names of the third pass (filemerge5.py), once that pass has been run: the files whose name the outside review
+# objected to and which did not move with a renamed declaration. Each row was read and checked like the 244; a rename
+# there replaces what December decided for the module, a keep leaves it.
+rows5 = table(W2 + '/data/file-names5.tsv', FILE_COLUMNS) if os.path.lexists(W2 + '/data/file-names5.tsv') else []
+bad5 = [(r['id'], bad_row(r)) for r in rows5 if bad_row(r)] + [(r['id'], 'not an id of the third pass') for r in rows5 if not re.fullmatch(r'M-\d{3}', r['id'])]
+if bad5 or len({r['id'] for r in rows5}) != len(rows5) or len({r['release_module'] for r in rows5}) != len(rows5):
+    sys.exit(f'refused: data/file-names5.tsv is not a table of file names read and checked ({len(rows5)} rows; {bad5[:5]})')
+for r in rows5:
+    before = want.get(r['release_module'], path[r['release_module']].rpartition('.')[2])
+    if r['present_name'] != before: sys.exit(f"refused: data/file-names5.tsv row {r['id']} was read under the name {r['present_name']}, but the file is {before}")
+    if r['decision'] == 'rename': want[r['release_module']] = r['new_name']
+print('file names of the third pass:', len(rows5), 'read |', sum(r['decision'] == 'rename' for r in rows5), 'renamed')
 assert all(o in path for o in want)
 bydir = collections.defaultdict(set)
 for o, p in path.items():
@@ -40,7 +52,7 @@ for o in sorted(want, key=lambda o: (-tab[o]['nviews'], -len(tab[o]['paths']), o
     bydir[d].add(nm.lower()); newpath[o] = d + '.' + nm
 changed = sorted(o for o in newpath if newpath[o] != path[o])
 assert len(set(newpath.values())) == len(newpath) and len({p.lower() for p in newpath.values()}) == len(newpath)
-print('files renamed:', len(changed), 'of', len(want), 'decisions | needed a number:', renum, '| distinct paths:', len(set(newpath.values())), 'of', len(newpath))
+print('files renamed:', len(changed), 'of', len(want), 'decisions to rename | needed a number:', renum, '| distinct paths:', len(set(newpath.values())), 'of', len(newpath))
 modmap = {}; diff = 0; t10 = pickle.load(open(W2 + '/data/map-new.pkl.t10', 'rb'))['modmap']
 for pr in PD:
     mm = {}

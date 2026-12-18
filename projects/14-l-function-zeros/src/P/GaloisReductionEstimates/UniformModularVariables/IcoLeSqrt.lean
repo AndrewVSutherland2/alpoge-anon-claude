@@ -47,7 +47,7 @@ theorem icoLeSqrt (E : LocalResolutionData L) {r q : ℕ} [NeZero q] (σ : ℕ �
     | nil => simp [radius]
     | cons i l ih =>
       simp only [List.map_cons, List.foldr_cons, List.sum_cons]
-      exact (ENNRealIsDenseTheory.spanLeCard _ _).trans (add_le_add le_rfl ih)
+      exact (ENNRealIsDenseTheory.radius_box_le_add _ _).trans (add_le_add le_rfl ih)
   have htermImpl : ∀ j : ℕ, radius ((σ j - σ (j + 1)).toNNReal • entropyFiltration E.w.W (E.finrankBound (j + 1) X)) ≤
       s * Real.sqrt (Fintype.card E.w.D * Real.log q) := by
     intro j

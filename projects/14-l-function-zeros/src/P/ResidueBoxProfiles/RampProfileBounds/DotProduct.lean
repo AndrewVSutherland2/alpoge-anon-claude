@@ -19,7 +19,7 @@ variable (h η β : ℝ) (r : ℕ) (k₀ : ℤ)
 def rangeIdentity_4 : ℝ≥0 := Real.toNNReal (centerScale h * interpDenominator β r)
 
 def matrixInProof_329 (i l : ℕ) : MatrixInProof := fun j k =>
-  (((stepCount β r - l : ℕ) : ℝ≥0) * matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k + countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k) /
+  (((stepCount β r - l : ℕ) : ℝ≥0) * matrixInProof_86 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) j k + countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) j k) /
     (((stepCount β r - l : ℕ) : ℝ≥0) + 2 * r)
 
 def dotProductInProof (i l : ℕ) : ℕ → ℝ → ℝ≥0 := (matrixInProof_329 h η β r k₀ i l).of_applyInProof h η

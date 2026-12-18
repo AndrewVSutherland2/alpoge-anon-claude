@@ -33,7 +33,7 @@ theorem rationalPointGtLog {S S₁ δ : ℝ} (hS : 100 ≤ S) (hS₁ : 10 ^ 9 �
   have hMulNonnegIdentity : (0 : ℝ) < S₁ := by linarith
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
   have hValueNonneg : 0 ≤ δ := le_trans (by positivity) hδ
-  have differentiableOnEqExp : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
   intro X hX
   have singleInProof_50 : ∀ i : Fin N, IsUniformLocal fun o => X o i := fun i =>
     ((iffCardSubmoduleIndep (E := fun i o => X o i)).1 hX).1 i
@@ -62,7 +62,7 @@ theorem rationalPointGtLog {S S₁ δ : ℝ} (hS : 100 ≤ S) (hS₁ : 10 ^ 9 �
       _ = S₁ ^ 6 := by ring
   refine ⟨v, hvImpl.mono ?_ ?_, ?_⟩
   · nlinarith
-  · have := mul_le_mul_of_nonneg_left hFinrankIdentity (mul_nonneg (by positivity : (0 : ℝ) ≤ N) differentiableOnEqExp)
+  · have := mul_le_mul_of_nonneg_left hFinrankIdentity (mul_nonneg (by positivity : (0 : ℝ) ≤ N) argumentInProof_397)
     nlinarith
   · have hsum : dist (boxSum Finset.univ u) (boxSum Finset.univ fun i : Fin N => y.Y fun o => X o i) ≤ N * o := by
       refine (distBound_44 _ _ _).trans ?_

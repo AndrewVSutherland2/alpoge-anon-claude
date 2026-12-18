@@ -126,7 +126,7 @@ theorem tNeEquiv (k : SchemeBranchSmoothCurveIntegralData) [IrreducibleSubmodule
   obtain ⟨hD, hK⟩ := X.valuationIdentityDistinct hC.ratFunc hC.frameCondition hC.derivationCondition hC.ratFunc_9 x hz1Impl
   have hToNatIdentity : x.valuationIdentity (M.gen X (M.sp x)) = X.K x := (k.form.formsImpl L Ω F t ht hg X b S M hM).2.1 _ x (Or.inl rfl)
   have hsx : x.oneLeFinrank (-(3 * X.K x)) s := by simpa using (hC.placeCondition Ω F _ s).1 hs x
-  have rEqZero : x.oneLeFinrank 0 (s / X.D x.aevalIff_4 ^ (3 : ℤ)) := by
+  have argumentInProof_438 : x.oneLeFinrank 0 (s / X.D x.aevalIff_4 ^ (3 : ℤ)) := by
     by_cases hs0 : s = 0
     · left; simp [hs0]
     right
@@ -142,7 +142,7 @@ theorem tNeEquiv (k : SchemeBranchSmoothCurveIntegralData) [IrreducibleSubmodule
   have hordImpl : x.valuationIdentity (s / X.D x.aevalIff_4 ^ (3 : ℤ)) = 0 := by
     by_cases hf' : s / X.D x.aevalIff_4 ^ (3 : ℤ) = 0
     · rw [hf', PlaceImpl.valuationEqWithZero]
-    have hle : 0 ≤ x.valuationIdentity (s / X.D x.aevalIff_4 ^ (3 : ℤ)) := rEqZero.resolve_left hf'
+    have hle : 0 ≤ x.valuationIdentity (s / X.D x.aevalIff_4 ^ (3 : ℤ)) := argumentInProof_438.resolve_left hf'
     by_contra hNeInProof
     have hpos : 0 < x.valuationIdentity (s / X.D x.aevalIff_4 ^ (3 : ℤ)) := lt_of_le_of_ne hle (Ne.symm hNeInProof)
     simp only [PlaceImpl.aevalEqZero_4, hpos, ↓reduceIte, map_zero, zero_mul] at h1
@@ -154,8 +154,8 @@ theorem tNeEquiv (k : SchemeBranchSmoothCurveIntegralData) [IrreducibleSubmodule
     field_simp
   have hp := valuationEqUnder hC x listHeightLog 3
   rw [heq]
-  refine ⟨by simpa using x.algebraMapInProof_3 hC.unfoldVAdd rEqZero hp.1, ?_⟩
-  rw [x.algebraMapInProof_2 hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2 rEqZero hp.1, hp.2, map_mul, map_pow]
+  refine ⟨by simpa using x.algebraMapInProof_3 hC.unfoldVAdd argumentInProof_438 hp.1, ?_⟩
+  rw [x.algebraMapInProof_2 hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2 argumentInProof_438 hp.1, hp.2, map_mul, map_pow]
   exact h1
 
 

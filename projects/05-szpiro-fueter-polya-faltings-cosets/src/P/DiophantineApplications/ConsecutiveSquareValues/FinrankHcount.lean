@@ -41,9 +41,9 @@ private theorem addBound_587 {G G' : ℕ → ℕ} (hG : Lift G G') (g : ℕ) :
     G g + g * (g + 1) ≤ G' g := by
   have h₀ : g ≤ G^[0] g := le_rfl
   have h₁ : G g ≤ G^[1] g := hG.1.powBoundInProof_4 h₀
-  have h₂ : g * G g ≤ G^[2] g := hG.1.mulLeMax (hG.1.up h₀ (Nat.zero_le 1)) h₁
-  have h₃ : G g + g * G g ≤ G^[3] g := hG.1.add_memInProof (hG.1.up h₁ (by norm_num)) h₂
-  have h₄ : g * (g + 1) ≤ g * G g := Nat.mul_le_mul_left _ (hG.1.valuationStrictBound_2 g)
+  have h₂ : g * G g ≤ G^[2] g := hG.1.mul_le_iterate_succ (hG.1.up h₀ (Nat.zero_le 1)) h₁
+  have h₃ : G g + g * G g ≤ G^[3] g := hG.1.add_le_iterate_succ (hG.1.up h₁ (by norm_num)) h₂
+  have h₄ : g * (g + 1) ≤ g * G g := Nat.mul_le_mul_left _ (hG.1.lt_apply g)
   exact hG.le (i := 3) (by omega) (by norm_num)
 
 theorem finrankHcount : LiftRangeConditionCondition := by
@@ -59,7 +59,7 @@ theorem finrankHcount : LiftRangeConditionCondition := by
       linarith [finrankModCast F x i, finrankModCast_2 F i]
   rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hsum
   have hC : ((G g : ℕ) : ℝ) + g * (g + 1) ≤ G' g := by exact_mod_cast addBound_587 hG g
-  have differentiableOnEqExp := infinitePlaceLeC (g := g) hJImpl
+  have argumentInProof_397 := infinitePlaceLeC (g := g) hJImpl
   linarith
 
 end Corollaries.EffectiveNumberFieldBounds

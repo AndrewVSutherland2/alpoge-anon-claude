@@ -1,5 +1,5 @@
 import P.DiophantineApplications.PlaneOcticHeights.ExpInjWithZero
-import P.DiophantineApplications.PlaneOcticHeights.ArithmeticCondition
+import P.DiophantineApplications.PlaneOcticHeights.NondegeneratePowerSumHeightBound
 
 noncomputable section
 
@@ -343,14 +343,14 @@ theorem powGt_90 (polynomialEval_20 : CharZeroTrdegCondition) (hAnalyticAtLeMax 
   have hmem : ∀ x ∈ S, x ∈ mvPolynomialInProof := fun x hx => Subfield.subset_closure hx
   choose EvalEvalCondition hG0Impl using fun i =>
     mapRingHomEqG mvPolynomialInProof (G i) fun n m => hmem _ (Set.mem_union_left _ ⟨(i, n, m), rfl⟩)
-  obtain ⟨pairIdentity, rEqZero⟩ := mvPolynomialEqP_10 mvPolynomialInProof f fun n => hmem _ (Set.mem_union_right _ ⟨n, rfl⟩)
+  obtain ⟨pairIdentity, argumentInProof_438⟩ := mvPolynomialEqP_10 mvPolynomialInProof f fun n => hmem _ (Set.mem_union_right _ ⟨n, rfl⟩)
   have hsep : pairIdentity.Separable := (separable_map mvPolynomialInProof.subtype).1
-    (rEqZero ▸ PerfectField.separable_iff_squarefree.2 hsq)
+    (argumentInProof_438 ▸ PerfectField.separable_iff_squarefree.2 hsq)
   have hSquarefreeEqSeparableMap : Squarefree (pairIdentity.map e) := ((separable_map e).2 hsep).squarefree
   have hPairIdentityEqNatDegreeXPowSubC : (pairIdentity.map e).natDegree = 3 := by
-    rw [natDegree_map, ← natDegree_map mvPolynomialInProof.subtype, rEqZero, hdegImpl]
+    rw [natDegree_map, ← natDegree_map mvPolynomialInProof.subtype, argumentInProof_438, hdegImpl]
   obtain ⟨L', _, _, t', y', hC, hg, hD'⟩ := genusLePairIdentity e pairIdentity hSquarefreeEqSeparableMap hPairIdentityEqNatDegreeXPowSubC polynomialEval_20 hAnalyticAtLeMax
-  have hgood := valuationConditionAlgebraMap hD mvPolynomialInProof.subtype pairIdentity rEqZero
+  have hgood := valuationConditionAlgebraMap hD mvPolynomialInProof.subtype pairIdentity argumentInProof_438
   have hINeRange := valuationConditionAlgebraMap hD' e pairIdentity rfl
   have hb : ∀ i, a i = lam * ev ((algebraMap k L).comp mvPolynomialInProof.subtype) t y (EvalEvalCondition i) := fun i => by
     rw [hG i, ← hG0Impl i, aevalIdentity_11]

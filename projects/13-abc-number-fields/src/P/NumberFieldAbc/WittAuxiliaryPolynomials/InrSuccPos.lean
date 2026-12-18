@@ -327,7 +327,7 @@ theorem hspanCharP : ArithmeticCondition_52 := by
   simp only [← WittVector.constantCoeff_apply, map_mul, map_pow, map_prod] at filterInProof_54
   rw [elimInProof_42, algebraMapInr]
   simp only [WittVector.constantCoeff_apply, mul_pow, ← pow_mul] at filterInProof_54
-  have hValueNeZero : ∀ o, π₀ o ≠ 0 := hπ
+  have argumentInProof_428 : ∀ o, π₀ o ≠ 0 := hπ
   have zMod_271 : ∑ a, mapDomainEqDegree p I (.inl a) ≤ θ * p ^ m := by
     refine le_trans ?_ coeffInProof_52
     rw [Fintype.sum_sum_type]
@@ -341,7 +341,7 @@ theorem hspanCharP : ArithmeticCondition_52 := by
       rw [← mul_pow]
       congr 1
       simp only [M, Sum.elim_inr, sectionInProof_4, mul_one]
-      field_simp [hValueNeZero (some j)]
+      field_simp [argumentInProof_428 (some j)]
     simp only [h1, h2, mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
     ring
   refine algebraMapIdentity_37 hR hMp (E := E ^ (∑ i, mapDomainEqDegree p I i)) ?_ (n1 := π₀ none ^ (θ * p ^ m -
@@ -354,7 +354,7 @@ theorem hspanCharP : ArithmeticCondition_52 := by
       (π (some j)).coeff 0 ^ mapDomainEqDegree p I (.inr j)
     rw [← pow_add, Nat.sub_add_cancel (hlowImpl j)]
   · refine mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero _ hu) (pow_ne_zero _ hE))
-      (pow_ne_zero _ (hValueNeZero none))) (pow_ne_zero _ ?_)
-    exact Finset.prod_ne_zero_iff.2 fun j _ => hValueNeZero (some j)
+      (pow_ne_zero _ (argumentInProof_428 none))) (pow_ne_zero _ ?_)
+    exact Finset.prod_ne_zero_iff.2 fun j _ => argumentInProof_428 (some j)
 
 end Arithmetic.V.GrowthSteps

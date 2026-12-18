@@ -516,15 +516,15 @@ theorem derivativeIdentity_33 {R R' : Type} [CommRing R] [CommRing R'] (f : R �
 
 theorem derivativeNeZero [CharZero k] {f : k⸨X⸩} (hf : f.order < 0) :
     LaurentSeries.derivative k f ≠ 0 := by
-  have rEqZero : f ≠ 0 := by intro h; simp [h] at hf
+  have argumentInProof_438 : f ≠ 0 := by intro h; simp [h] at hf
   intro hd
   have h := LaurentSeries.derivative_iterate_coeff (R := k) 1 f (f.order - 1)
   simp only [Function.iterate_one, hd, HahnSeries.coeff_zero] at h
-  have hc : f.coeff f.order ≠ 0 := fun h0 => rEqZero (HahnSeries.coeff_order_eq_zero.1 h0)
+  have hc : f.coeff f.order ≠ 0 := fun h0 => argumentInProof_438 (HahnSeries.coeff_order_eq_zero.1 h0)
   simp [descPochhammer_one] at h
   rcases h with h | h
   · omega
-  · exact rEqZero h
+  · exact argumentInProof_438 h
 
 theorem hasDerivAtGtIdeal {Gc idealInProof_3 argumentInProof_169 Sc : ℂ[X]} {i : Fin 4} {z : ℂ} (hz : z ∈ mvPolynomialEqAdjoin Gc i)
     (hS : Sc.eval z ≠ 0) :

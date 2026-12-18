@@ -140,7 +140,7 @@ theorem oneLeEvalIdentity {h T : ℝ} (h0 : 0 ≤ h) (hT : Real.log (1 + h) ≤ 
     _ = Real.log 2 + Real.log (1 + h) := Real.log_mul two_ne_zero (by linarith)
     _ ≤ T + 1 := by linarith [Real.log_two_lt_d9]
 
-theorem logLeT_3 {k : ℕ} (hk : 0 < k) (c : Fin k → ℤ) {T : ℝ} (differentiableOnEqExp : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T) :
+theorem logLeT_3 {k : ℕ} (hk : 0 < k) (c : Fin k → ℤ) {T : ℝ} (argumentInProof_397 : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T) :
     Real.log ((Finset.univ.sup (fun v => (c v).natAbs) + 1 : ℕ) : ℝ) ≤ T := by
   obtain ⟨v, -, hvImpl⟩ := Finset.exists_mem_eq_sup Finset.univ ⟨⟨0, hk⟩, Finset.mem_univ _⟩ (fun v => (c v).natAbs)
   have e : ((Finset.univ.sup (fun v => (c v).natAbs) + 1 : ℕ) : ℝ) = 1 + |(c v : ℝ)| := by
@@ -149,7 +149,7 @@ theorem logLeT_3 {k : ℕ} (hk : 0 < k) (c : Fin k → ℤ) {T : ℝ} (different
     rw [Nat.cast_natAbs, Int.cast_abs]
     ring
   rw [e]
-  exact differentiableOnEqExp v
+  exact argumentInProof_397 v
 
 theorem cardLeAnalyticAt {c S r X : ℝ} (hc : c ≤ S) (hr0 : 0 ≤ r) (hr : r ≤ S) (hClosedBallMembership : 0 ≤ X) (hX : X ≤ S) :
     c * r ^ 2 * X ≤ S ^ 4 := by

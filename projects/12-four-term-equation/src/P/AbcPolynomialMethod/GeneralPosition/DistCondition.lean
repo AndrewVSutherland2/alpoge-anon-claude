@@ -52,22 +52,22 @@ theorem sumIdentity_561 {α : Type} (F : α → ℝ) : ∀ l : List α, ∑ i : 
 section PairMemDomUpperData
 variable {X : matrixInProof_7} {R : UltrafilterFilterAtTopUniformOnData} {τ : ι → ℝ≥0} (W : MatrixDepTightData dep X R τ) (s : UltrafilterTendstoAtTopRepData)
 
-theorem optionEquivLeftEqAeval {V : Type} (Y : V → ι → uniformOnInProof) (x : submoduleInProof_6 (IhCases ι V)) :
+theorem optionEquivLeftEqAeval {V : Type} (Y : V → ι → IntSeq) (x : submoduleInProof_6 (IhCases ι V)) :
     W.eval s Y x = x.eval fun a => W.eval s Y (.atom a) := submoduleInProof_6.evalIdentity_8 _ _ _
 
-theorem evalEqDep {V : Type} (Y : V → ι → uniformOnInProof) (z : V) (T : Finset ι) (θ : ℝ) :
-    W.eval s Y (.atom (.t z T θ)) = (UltrafilterTendstoAtTopRepData.M dep s (V := ι → uniformOnInProof)).eval W.val ⊓
-      W.val (UltrafilterTendstoAtTopRepData.isOpenMemTarget dep s (Y z) T θ) ⊔ (UltrafilterTendstoAtTopRepData.idealMvPowerSeries dep s (V := ι → uniformOnInProof)).eval W.val := rfl
+theorem evalEqDep {V : Type} (Y : V → ι → IntSeq) (z : V) (T : Finset ι) (θ : ℝ) :
+    W.eval s Y (.atom (.t z T θ)) = (UltrafilterTendstoAtTopRepData.M dep s (V := ι → IntSeq)).eval W.val ⊓
+      W.val (UltrafilterTendstoAtTopRepData.isOpenMemTarget dep s (Y z) T θ) ⊔ (UltrafilterTendstoAtTopRepData.idealMvPowerSeries dep s (V := ι → IntSeq)).eval W.val := rfl
 
-theorem evalLeDep_2 {V : Type} (Y : V → ι → uniformOnInProof) (x : submoduleInProof_6 (IhCases ι V)) :
-    W.eval s Y x ≤ (UltrafilterTendstoAtTopRepData.M dep s (V := ι → uniformOnInProof)).eval W.val := by
+theorem evalLeDep_2 {V : Type} (Y : V → ι → IntSeq) (x : submoduleInProof_6 (IhCases ι V)) :
+    W.eval s Y x ≤ (UltrafilterTendstoAtTopRepData.M dep s (V := ι → IntSeq)).eval W.val := by
   induction x with
   | atom a => cases a <;> exact sup_le inf_le_left inf_le_left
   | sup x y ih ih' => exact sup_le ih ih'
   | inf x y ih _ => exact inf_le_left.trans ih
 
 theorem depInProof_96 (β : FamElimInrDepNilData dep) :
-    (UltrafilterTendstoAtTopRepData.M dep s (V := ι → uniformOnInProof)).eval W.val ≤ W.val ⟨0, 0, Pi.single β 1, 0⟩ := by
+    (UltrafilterTendstoAtTopRepData.M dep s (V := ι → IntSeq)).eval W.val ≤ W.val ⟨0, 0, Pi.single β 1, 0⟩ := by
   have hm := Finset.mem_toList.2 (Finset.mem_univ β)
   unfold Arithmetic.G.UltrafilterTendstoAtTopRepData.M
   split
@@ -82,24 +82,24 @@ theorem depInProof_96 (β : FamElimInrDepNilData dep) :
     · exact key.1.trans inf_le_right
     · exact (key.2 _ (List.mem_map_of_mem hl)).trans inf_le_right
 
-theorem depInProof_85 (t : FamElimInrDepNilData dep → ℝ≥0) : (UltrafilterTendstoAtTopRepData.M dep s (V := ι → uniformOnInProof)).eval W.val ≤ W.val ⟨0, 0, t, 0⟩ :=
+theorem depInProof_85 (t : FamElimInrDepNilData dep → ℝ≥0) : (UltrafilterTendstoAtTopRepData.M dep s (V := ι → IntSeq)).eval W.val ≤ W.val ⟨0, 0, t, 0⟩ :=
   W.corner t _ fun β => depInProof_96 W s β
 
-theorem evalMemTight {z} (hz : NatAbsMinCondition R τ z) {x : submoduleInProof_6 (DepTightData dep (ι → uniformOnInProof))} (hx : x.ForAllDataInProof DistCondition) :
+theorem evalMemTight {z} (hz : NatAbsMinCondition R τ z) {x : submoduleInProof_6 (DepTightData dep (ι → IntSeq))} (hx : x.ForAllDataInProof DistCondition) :
     x.eval W.val ∈ W.Tight z := by
   refine submoduleInProof_6.ForAllDataInProof.evalBoundInProof_2 _ (W.hTightMembership_2 z hz) (W.hTightMembership z hz) (hx.mono ?_)
   rintro ⟨y, σ, t, β⟩ ⟨rfl, hst, hp⟩
   rw [← W.val_inv z σ t β hz hst]
   exact W.valuationPrimesMembership ⟨z, σ, t, β⟩ hz hp
 
-theorem depInProof_125 {z : ι → uniformOnInProof} {T : Finset ι} {l : ι} (hl : l ∈ T) (hd : 0 < dep l) (θ : ℝ) :
+theorem depInProof_125 {z : ι → IntSeq} {T : Finset ι} {l : ι} (hl : l ∈ T) (hd : 0 < dep l) (θ : ℝ) :
     (UltrafilterTendstoAtTopRepData.isOpenMemTarget dep s z T θ).ElimInrCondition_2 :=
   .inl fun e => by
     have h1 : (if l ∈ T then (1 : ℝ≥0) else 0) = 0 := congrFun e ⟨(l, 0), hd⟩
     rw [if_pos hl] at h1
     exact one_ne_zero h1
 
-theorem depMemTight {z : ι → uniformOnInProof} (hz : NatAbsMinCondition R τ z) {T : Finset ι} {l : ι} (hl : l ∈ T) (hd : 0 < dep l) (θ : ℝ) :
+theorem depMemTight {z : ι → IntSeq} (hz : NatAbsMinCondition R τ z) {T : Finset ι} {l : ι} (hl : l ∈ T) (hd : 0 < dep l) (θ : ℝ) :
     W.val (UltrafilterTendstoAtTopRepData.isOpenMemTarget dep s z T θ) ∈ W.Tight z :=
   W.valuationPrimesMembership _ hz (depInProof_125 s hl hd θ)
 
@@ -117,10 +117,10 @@ theorem addBoundValueNonposLe_2 (S : W.𝔏) {S₁ S₂ : W.𝔏} (h : S₁ ≤ 
   linarith [W.addBound_25 u g S S₁ S₂ hu hg, valueNonpos_22 hu hg h]
 end toLexInProof
 
-theorem evalNonpos {V : Type} (Y : V → ι → uniformOnInProof) (z o : V) {ϖ : ι} (hDepPos_3 : dep ϖ = 1) (β₀ : FamElimInrDepNilData dep)
+theorem evalNonpos {V : Type} (Y : V → ι → IntSeq) (z o : V) {ϖ : ι} (hDepPos_3 : dep ϖ = 1) (β₀ : FamElimInrDepNilData dep)
     (h0 : NatAbsMinCondition R τ 0) (ho : Y o = 0) {u : ℕ → ℕ} {g : ℝ} (θ : ℝ) (hu : (valuationSubringInProof.fin u).SubringLamCondition R)
     (hd : 0 < (valuationSubringInProof.fin u).depth R) (h2 : 2 * (valuationSubringInProof.fin u).depth R < τ ϖ) (hg : 0 ≤ g) (hz : NatAbsMinCondition R τ (Y z))
-    (e : Y z ϖ = coeffEqSupport u) :
+    (e : Y z ϖ = castNatSeq u) :
     W.ixImpl u (g * s.N) (W.eval s Y (.atom (.t z {ϖ} θ))) (W.eval s Y (.atom (.t o {ϖ} (g + θ)))) ≤ 0 := by
   have hG : 0 ≤ g * s.N := mul_nonneg hg s.valuePos_7.le
   have hϖ : 0 < dep ϖ := by omega
@@ -128,15 +128,15 @@ theorem evalNonpos {V : Type} (Y : V → ι → uniformOnInProof) (z o : V) {ϖ 
   have steps : W.ixImpl u (g * s.N) (W.val (UltrafilterTendstoAtTopRepData.isOpenMemTarget dep s (Y z) {ϖ} θ))
       (W.val (UltrafilterTendstoAtTopRepData.isOpenMemTarget dep s 0 {ϖ} (g + θ))) ≤ 0 := by
     have := W.con u (g * s.N) (Y z) (fun β => if FamElimInrDepNilData.submatrixIdentity β ∈ ({ϖ} : Finset ι) then 1 else 0)
-      ((subgroupEquivEval dep {ϖ} : ℝ) * s.A - θ * s.N) ϖ hDepPos_3 hu hd h2 hG hz e fun β => by simp only [Finset.mem_singleton]
-    rwa [show (subgroupEquivEval dep {ϖ} : ℝ) * s.A - θ * s.N - g * s.N = subgroupEquivEval dep {ϖ} * s.A - (g + θ) * s.N by ring] at this
+      ((coordIndexCountOver dep {ϖ} : ℝ) * s.A - θ * s.N) ϖ hDepPos_3 hu hd h2 hG hz e fun β => by simp only [Finset.mem_singleton]
+    rwa [show (coordIndexCountOver dep {ϖ} : ℝ) * s.A - θ * s.N - g * s.N = coordIndexCountOver dep {ϖ} * s.A - (g + θ) * s.N by ring] at this
   rw [evalEqDep W s, evalEqDep W s, ho]
-  have lamGt_4 : ∀ {w}, NatAbsMinCondition R τ w → (UltrafilterTendstoAtTopRepData.M dep s (V := ι → uniformOnInProof)).eval W.val ∈ W.Tight w :=
+  have lamGt_4 : ∀ {w}, NatAbsMinCondition R τ w → (UltrafilterTendstoAtTopRepData.M dep s (V := ι → IntSeq)).eval W.val ∈ W.Tight w :=
     fun hw => evalMemTight W hw (depSubmodule_5 s β₀)
-  have evalAtomInProof : ∀ {w}, NatAbsMinCondition R τ w → (UltrafilterTendstoAtTopRepData.idealMvPowerSeries dep s (V := ι → uniformOnInProof)).eval W.val ∈ W.Tight w :=
+  have evalAtomInProof : ∀ {w}, NatAbsMinCondition R τ w → (UltrafilterTendstoAtTopRepData.idealMvPowerSeries dep s (V := ι → IntSeq)).eval W.val ∈ W.Tight w :=
     fun hw => evalMemTight W hw (depSubmodule_4 s β₀)
-  set M := (UltrafilterTendstoAtTopRepData.M dep s (V := ι → uniformOnInProof)).eval W.val
-  set O := (UltrafilterTendstoAtTopRepData.idealMvPowerSeries dep s (V := ι → uniformOnInProof)).eval W.val
+  set M := (UltrafilterTendstoAtTopRepData.M dep s (V := ι → IntSeq)).eval W.val
+  set O := (UltrafilterTendstoAtTopRepData.idealMvPowerSeries dep s (V := ι → IntSeq)).eval W.val
   set depInProof_176 := W.val (UltrafilterTendstoAtTopRepData.isOpenMemTarget dep s (Y z) {ϖ} θ)
   set Y' := W.val (UltrafilterTendstoAtTopRepData.isOpenMemTarget dep s 0 {ϖ} (g + θ))
   have split := W.valuationPrimesLeAdd_2 u _ (Y z) (M ⊓ Y' ⊔ O) hu hG hz (M ⊓ depInProof_176)
@@ -146,10 +146,10 @@ theorem evalNonpos {V : Type} (Y : V → ι → uniformOnInProof) (z o : V) {ϖ 
     addBoundValueNonposLe_2 hu hG (M ⊓ depInProof_176) (le_sup_left : M ⊓ Y' ≤ M ⊓ Y' ⊔ O),
     addBoundValueNonposLe hu hG (inf_le_right : M ⊓ depInProof_176 ≤ depInProof_176) Y']
 
-theorem surjectiveIffValuation {V : Type} (Y : V → ι → uniformOnInProof) (z o : V) {ϖ : ι} (hDepPos_3 : dep ϖ = 1) (β₀ : FamElimInrDepNilData dep)
+theorem surjectiveIffValuation {V : Type} (Y : V → ι → IntSeq) (z o : V) {ϖ : ι} (hDepPos_3 : dep ϖ = 1) (β₀ : FamElimInrDepNilData dep)
     (h0 : NatAbsMinCondition R τ 0) (ho : Y o = 0) {u : ℕ → ℕ} {g : ℝ} (θ : ℝ) (hu : (valuationSubringInProof.fin u).SubringLamCondition R)
     (hd : 0 < (valuationSubringInProof.fin u).depth R) (h2 : 2 * (valuationSubringInProof.fin u).depth R < τ ϖ) (hg : 0 ≤ g) (hz : NatAbsMinCondition R τ (Y z))
-    (e : Y z ϖ = coeffEqSupport u) {S P K : W.𝔏} (evalIff_6 : P ∈ W.Tight 0)
+    (e : Y z ϖ = castNatSeq u) {S P K : W.𝔏} (evalIff_6 : P ∈ W.Tight 0)
     (evalAtomInProof : W.eval s Y (.atom (.t o {ϖ} (g + θ))) ∈ W.Tight 0)
     (ConeCondition : P ⊓ W.eval s Y (.atom (.t o {ϖ} (g + θ))) ≤ K) :
     W.ixImpl u (g * s.N) S K ≤
@@ -177,9 +177,9 @@ theorem depSmall (X : matrixInProof_7) : DepSmallCondition X := by
         (W.valuationPrimesMembership_2 (UltrafilterTendstoAtTopRepData.isOpenMemTarget dep s (Y v) T θ) (finsuppSingle_53 v hinImpl) (FixPairwiseIffGetElemTheory.depInProof_125 s hl (hDependsOnIdentity l) θ))) _
         (FixPairwiseIffGetElemTheory.evalMemTight W h0 (FixPairwiseIffGetElemTheory.depSubmodule_4 s β₀))
     · obtain ⟨-, ⟨l, hl⟩, -, -⟩ := ok
-      have hAlgebraMapNeZero : ω l ≠ 0 := fun e => by rw [e] at hl; norm_num at hl
+      have argumentInProof_405 : ω l ≠ 0 := fun e => by rw [e] at hl; norm_num at hl
       exact FixPairwiseIffGetElemTheory.evalMemTight W h0 (x := UltrafilterTendstoAtTopRepData.S dep s (pointInProof Y (.c ω γ)))
-        ⟨⟨FixPairwiseIffGetElemTheory.depSubmodule_5 s β₀, FixPairwiseIffGetElemTheory.distConditionDep s hAlgebraMapNeZero (hDependsOnIdentity l) γ⟩, FixPairwiseIffGetElemTheory.depSubmodule_4 s β₀⟩
+        ⟨⟨FixPairwiseIffGetElemTheory.depSubmodule_5 s β₀, FixPairwiseIffGetElemTheory.distConditionDep s argumentInProof_405 (hDependsOnIdentity l) γ⟩, FixPairwiseIffGetElemTheory.depSubmodule_4 s β₀⟩
   have rangeIdentity_4 : ∀ x : submoduleInProof_6 (IhCases ι V), x.ForAllDataInProof (fun a => a.SubringLamCondition k ∧ a.subalgebraInProof small) → W.eval s Y x ∈ W.Tight 0 :=
     fun x hx => by
       rw [FixPairwiseIffGetElemTheory.optionEquivLeftEqAeval W s Y x]
@@ -223,7 +223,7 @@ theorem depSmall (X : matrixInProof_7) : DepSmallCondition X := by
     have mem : r.pl[f] ∈ r.pl := List.getElem_mem f.2
     obtain ⟨hd1Impl, hg, hpos, hok, hTendstoIdentity_8, h2⟩ := hplImpl _ mem
     have hMulIdentity_11 := hKLeL _ (List.mem_map_of_mem mem)
-    have e : Y r.z r.pl[f].ϖ = coeffEqSupport (toNatInProof_3 Y r.z r.pl[f].ϖ) :=
+    have e : Y r.z r.pl[f].ϖ = castNatSeq (toNatInProof_3 Y r.z r.pl[f].ϖ) :=
       funext fun i => (Int.toNat_of_nonneg (hpos i).le).symm
     have ConeCondition : W.eval s Y r.pl[f].P ⊓ W.eval s Y (.atom (.t o {r.pl[f].ϖ} (r.pl[f].g + r.θ))) ≤ W.eval s Y (r.K o) := by
       rw [FixPairwiseIffGetElemTheory.optionEquivLeftEqAeval W s Y r.pl[f].P, FixPairwiseIffGetElemTheory.optionEquivLeftEqAeval W s Y (r.K o)]

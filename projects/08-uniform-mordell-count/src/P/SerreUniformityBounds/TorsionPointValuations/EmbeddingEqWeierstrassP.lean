@@ -15,10 +15,10 @@ theorem embeddingEqWeierstrassP {L : Type} [Field L] [NumberField L] (hU : Weier
     ∃ (Lp : PeriodPair) (z : ℂ), CorollariesCondition_2 (W.map v.embedding) Lp ∧ z ∉ Lp.lattice ∧
       (p : ℂ) * z ∈ Lp.lattice ∧ v.embedding (P.xRep 0 + W.b₂ / 12) = Lp.weierstrassP z := by
   let _ : Algebra L ℂ := v.embedding.toAlgebra
-  have hValueNeZero_15 : (W.map v.embedding).Δ ≠ 0 := by
+  have argumentInProof_429 : (W.map v.embedding).Δ ≠ 0 := by
     rw [WeierstrassCurve.map_Δ]
     exact (map_ne_zero _).mpr hΔ
-  obtain ⟨Lp, hLp⟩ := hU _ hValueNeZero_15
+  obtain ⟨Lp, hLp⟩ := hU _ argumentInProof_429
   obtain ⟨φ, hasCompactSupportInProof_6, hCommRingCatIdentity, sumSubtypeAddSumSubtype_2⟩ := hA _ Lp hLp
   let ι : W.toAffine.Point →+ (W.map v.embedding).toAffine.Point :=
     Affine.Point.map (W' := W) (Algebra.ofId L ℂ)

@@ -64,7 +64,7 @@ theorem sumSumTypeSumSubDistrib (s : FilteredColumnSystem BinaryIndex ρ κ) (j 
 def logCard_8 (φ : GNonnegMonoGNonnegData (MoveCarrier E)) (s : FilteredColumnSystem BinaryIndex ρ κ) (I : Finset BinaryIndex) (j : ℕ) (L : ℝ) (n : ℕ)
     (τ : MoveCarrier E → κ ⊕ ρ → ℕ) : ℝ :=
   (φ.val (moveCarrier s I E j n τ) - ∑ i, inlInr_17 τ i * ioiLogUniv (s.x i) I j) / n -
-    L * (Real.log (Fintype.card ρ) + submoduleRatFunc I j)
+    L * (Real.log (Fintype.card ρ) + logSampleCard I j)
 
 theorem cardBound_85 (φ : GNonnegMonoGNonnegData (MoveCarrier E)) (s : FilteredColumnSystem BinaryIndex ρ κ) {j n : ℕ} (L : ℝ)
     {τ : MoveCarrier E → κ ⊕ ρ → ℕ} (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) (β : κ → ℝ) :
@@ -99,7 +99,7 @@ theorem logBound_82 [Nonempty ρ] (φ : GNonnegMonoGNonnegData (MoveCarrier E)) 
     (max C (φ.G * ∑ _v : MoveCarrier E, (Fintype.card (κ ⊕ ρ) : ℝ))) (one_div_pos.2 hL) one_pos 0
   obtain ⟨τ, hNeInProof, ht⟩ := φ.coeffDistinct (fun _ a => a.1) (inlInProof_20 s I E j) (valueNeZero_125 hs hj) n
   rw [sumSumTypeSumSubDistrib] at ht
-  have hAlgebraMapNeZero : 0 ≤ Real.log (n + 1) := Real.log_nonneg (by simp)
+  have argumentInProof_405 : 0 ≤ Real.log (n + 1) := Real.log_nonneg (by simp)
   have hm := hl n le_rfl
   refine ⟨n, τ, ⟨hn, hNeInProof, ?_⟩, ?_⟩
   · unfold cardSSup logCard_8
@@ -108,9 +108,9 @@ theorem logBound_82 [Nonempty ρ] (φ : GNonnegMonoGNonnegData (MoveCarrier E)) 
     simp only [div_mul_eq_mul_div, ← sum_div]
     rw [sub_add_eq_add_sub, sub_add_eq_add_sub, sub_le_sub_iff_right, ← add_div,
       ← sub_le_iff_le_add, le_div_iff₀' (by exact_mod_cast hn)]
-    linarith [(mul_le_mul_of_nonneg_right (le_max_right _ _) hAlgebraMapNeZero).trans hm]
+    linarith [(mul_le_mul_of_nonneg_right (le_max_right _ _) argumentInProof_405).trans hm]
   · rw [div_eq_mul_one_div]
-    linarith [(mul_le_mul_of_nonneg_right (le_max_left _ _) hAlgebraMapNeZero).trans hm]
+    linarith [(mul_le_mul_of_nonneg_right (le_max_left _ _) argumentInProof_405).trans hm]
 
 structure MatrixSuppRowEventuallyCurryIffData (v : Matrix ρ κ ℤ) (τ : MoveCarrier E → κ ⊕ ρ → ℕ) (π : ρ → κ → ℕ) : Prop where
   supp : ∀ r i, v r i = 0 → π r i = 0

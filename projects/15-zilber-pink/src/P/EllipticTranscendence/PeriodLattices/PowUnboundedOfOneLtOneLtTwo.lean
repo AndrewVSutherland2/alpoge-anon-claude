@@ -92,7 +92,7 @@ theorem isAlgebraicLePow : ∃ κ : ℝ, 0 ≤ κ ∧ ∀ (N : ℕ) (Ψ : ℂ[X]
   generalize N ^ 4 = m at *
   obtain ⟨u, hu⟩ : ∃ u : ℝ, u = m + 1 := ⟨_, rfl⟩
   have u1 : 1 ≤ u := hu ▸ le_add_of_nonneg_left (Nat.cast_nonneg _)
-  have differentiableOnEqExp : Real.log ((m : ℝ) + 2) ≤ u := by
+  have argumentInProof_397 : Real.log ((m : ℝ) + 2) ≤ u := by
     linarith [Real.log_le_sub_one_of_pos (x := (m : ℝ) + 2) (by positivity)]
   have hnatImpl : ∀ a : ℕ, a ≤ m → absoluteLogHeight (a : ℂ) ≤ u := fun a ha => (affineHeightLeAdd_3 a).trans (by
     rw [hu]; exact add_le_add (Nat.cast_le.2 ha) le_rfl)

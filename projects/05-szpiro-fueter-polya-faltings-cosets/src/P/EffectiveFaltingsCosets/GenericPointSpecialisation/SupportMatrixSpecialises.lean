@@ -68,8 +68,8 @@ private theorem adjoinInProof_7 {s : Set K} (hs : s.Finite) : (Algebra.adjoin S.
 private theorem haveIIsAlgClosedMap (T : Subalgebra S.E K) (hT : T.FG) : Nonempty (T →ₐ[S.E] S.E) := by
   haveI : IsAlgClosed S.E := IsAlgClosure.isAlgClosed S.k
   haveI : Algebra.FiniteType S.E T := (Subalgebra.fg_iff_finiteType T).1 hT
-  obtain ⟨f, rEqZero, fIdentity⟩ := haveIIsDomain S.E T (algebraMap S.E T).injective
-  obtain ⟨ψ, hψ, -⟩ := fIdentity S.E (RingHom.id S.E) rEqZero
+  obtain ⟨f, argumentInProof_438, fIdentity⟩ := haveIIsDomain S.E T (algebraMap S.E T).injective
+  obtain ⟨ψ, hψ, -⟩ := fIdentity S.E (RingHom.id S.E) argumentInProof_438
   exact ⟨{ ψ with commutes' := fun e => RingHom.congr_fun hψ e }⟩
 
 private theorem specialisesInProof_15 {Z : S.G.Point K} {H₀ : AddSubgroup (S.G.Point S.E)} (hZImpl : S.supportMatrix Z = H₀)
@@ -144,12 +144,12 @@ private theorem isHomogeneousIffClosure {Z : S.G.Point K} {m : ℕ} (h : (m • 
   haveI : Algebra.FiniteType S.E T := (Subalgebra.fg_iff_finiteType T).1
     (adjoinInProof_7 S ((Set.finite_range y).union (Set.finite_range y')))
   haveI : Algebra.FiniteType R T := Algebra.FiniteType.of_restrictScalars_finiteType S.E R T
-  obtain ⟨f, rEqZero, fIdentity⟩ := haveIIsDomain R T (Subalgebra.inclusion_injective hRT)
+  obtain ⟨f, argumentInProof_438, fIdentity⟩ := haveIIsDomain R T (Subalgebra.inclusion_injective hRT)
   obtain ⟨F, hF⟩ := (AlgHom.mem_range _).1 f.2
   obtain ⟨naturalInProof_55, isHomogeneousInProof_97, logHeightLeFinrank⟩ := aevalIdentity_35 F o F.totalDegree le_rfl
   have hG := (isHomogeneous_X S.E o).mul isHomogeneousInProof_97
   refine ⟨X o * naturalInProof_55, 1 + F.totalDegree, hG, ?_, ?_⟩
-  · have hf : (f : K) ≠ 0 := fun h0 => rEqZero (Subtype.ext h0)
+  · have hf : (f : K) ≠ 0 := fun h0 => argumentInProof_438 (Subtype.ext h0)
     rw [Ne, aevalIff_19 S (Point.repInProof _) hy' hG, map_mul, aeval_X, hHomogeneous_4, one_mul, logHeightLeFinrank K y' hHomogeneous_4, hF]
     exact hf
   intro p hp inlInProof_58

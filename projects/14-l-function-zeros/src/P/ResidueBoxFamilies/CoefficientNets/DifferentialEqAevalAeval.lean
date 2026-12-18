@@ -45,7 +45,7 @@ private theorem unfoldSetoidEq {Θ carrierInProof : Type} (Z : MixedSampleSpace 
     (h : ∀ ω ω', Z ω = Z ω' ↔ Z' ω = Z' ω') : entropyFiltration w.A.toGaussianGeometry Z = entropyFiltration w.A.toGaussianGeometry Z' :=
   leAntisymmSetoidBoundEq (fun ω ω' e => (h ω ω').2 e) (fun ω ω' e => (h ω ω').1 e)
 
-private theorem spanIdentity_142 {𝒦 : Set w.A.M.F} (spanInProof_19 : SmulBoxMatrixInfixlData 𝒦) (t : ℕ → FamImpl w Γ) (X : MixedSampleSpace → Γ)
+private theorem spanIdentity_142 {𝒦 : Set w.A.M.F} (spanInProof_19 : IsPairingAdditiveCone 𝒦) (t : ℕ → FamImpl w Γ) (X : MixedSampleSpace → Γ)
     (u : ℕ → w.A.M.F) (n : ℕ) (hu : ∀ i < n, (t i).Y X = u i ∧ u i ∈ 𝒦) :
     (differentialEqAevalAeval t n).Y X = boxSum (Finset.range n) u := by
   induction n with
@@ -188,7 +188,7 @@ theorem subGeFam {k m : ℕ} (injRingHom : k ≤ m) (s : ℤ) (T : Γ → Φ × 
         simp only [Finset.mem_Ico] at hi
         omega
       simp only [hu, hi', ite_false]
-  rw [h1, h2, hsplit, SmulBoxMatrixInfixlData.spanIdentity_29 spanInProof_19 hdisj fun i _ => hIteFalse i, e1, e2, spanEqCard, Nat.card_Ico]
+  rw [h1, h2, hsplit, IsPairingAdditiveCone.spanIdentity_29 spanInProof_19 hdisj fun i _ => hIteFalse i, e1, e2, spanEqCard, Nat.card_Ico]
   exact (dist_self _).le
 
 theorem famInProof_30 {k m : ℕ} (injRingHom : k ≤ m) (T : Γ → Φ × Fin (k + 1) → ℤ) :
@@ -207,7 +207,7 @@ theorem famInProof_30 {k m : ℕ} (injRingHom : k ≤ m) (T : Γ → Φ × Fin (
   have hIteFalse : ∀ i, u i ∈ 𝒦 := fun i => by
     by_cases hi : i + k < m
     · simp only [hu, hi, ite_true]
-      exact SmulBoxMatrixInfixlData.zero spanInProof_19
+      exact IsPairingAdditiveCone.zero spanInProof_19
     · simp only [hu, hi, ite_false]
       exact hF _
   have h1 : (distDistBound 0 id (famInProof (w := w) k none T)).Y X =
@@ -221,7 +221,7 @@ theorem famInProof_30 {k m : ℕ} (injRingHom : k ≤ m) (T : Γ → Φ × Fin (
   rw [h1, h2, RadialMetricAction.valueEqZero_3, boxEqTop]
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le injRingHom
   have h3 : boxSum (Finset.range (k + d)) u = boxSum (Finset.range k) p := by
-    refine SmulBoxMatrixInfixlData.spanIdentity_28 spanInProof_19 (fun i _ => hIteFalse i) (fun i _ => hF i) fun z _ => ?_
+    refine IsPairingAdditiveCone.spanIdentity_28 spanInProof_19 (fun i _ => hIteFalse i) (fun i _ => hF i) fun z _ => ?_
     rw [show k + d = d + k from Nat.add_comm k d, Finset.sum_range_add,
       Finset.sum_eq_zero fun i hi => by
         rw [Finset.mem_range] at hi

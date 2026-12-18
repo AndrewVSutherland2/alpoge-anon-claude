@@ -135,7 +135,7 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ₁ elimZMod_3 carrierIn
 theorem submoduleIdentity_268 {Z₁ : MixedSampleSpace → Γ₁} {subringInProof_16 : MixedSampleSpace → elimZMod_3} {addSubgroupSized : MixedSampleSpace → carrierInProof_27} (hind : Indep Z₁ (pairVariables subringInProof_16 addSubgroupSized))
     (hbx : Indep subringInProof_16 addSubgroupSized) {L submoduleInProof_30 AddSubgroupDiffDifferentiableData y subgroupRingAut : w.A.M.F} (idealInProof_5 : IsPolarToInvariants L) (fL : ResidueGeometry.IsFixedByStabilizer Z₁ L) (matrixConditionSubmodule_2 : IsPolarToInvariants submoduleInProof_30)
     (matrixCondition_102 : IsPolarToInvariants AddSubgroupDiffDifferentiableData) (matrixConditionSubmodule_3 : IsPolarToInvariants (submoduleInProof_30 ⊞₂ AddSubgroupDiffDifferentiableData)) (submoduleMatrixSubring_5 : ResidueGeometry.IsFixedByStabilizer subringInProof_16 submoduleInProof_30) (submoduleMatrixSubring_6 : ResidueGeometry.IsFixedByStabilizer subringInProof_16 AddSubgroupDiffDifferentiableData)
-    (xEqZero : ResidueGeometry.IsFixedByStabilizer addSubgroupSized y) (submoduleMatrix_228 : ResidueGeometry.IsFixedByStabilizer addSubgroupSized subgroupRingAut) :
+    (argumentInProof_444 : ResidueGeometry.IsFixedByStabilizer addSubgroupSized y) (submoduleMatrix_228 : ResidueGeometry.IsFixedByStabilizer addSubgroupSized subgroupRingAut) :
     L ⊞₂ submoduleInProof_30 ⊞₂ AddSubgroupDiffDifferentiableData ⊞₂ (y ⊞₂ subgroupRingAut) = L ⊞₂ (AddSubgroupDiffDifferentiableData ⊞₂ subgroupRingAut) ⊞₂ (submoduleInProof_30 ⊞₂ y) := by
   have fb : ∀ {v : w.A.M.F}, ResidueGeometry.IsFixedByStabilizer subringInProof_16 v → ResidueGeometry.IsFixedByStabilizer (pairVariables subringInProof_16 addSubgroupSized) v := fun h =>
     IsFixedByStabilizer.mono h fun _ _ hh => congrArg Prod.fst hh
@@ -143,9 +143,9 @@ theorem submoduleIdentity_268 {Z₁ : MixedSampleSpace → Γ₁} {subringInProo
     IsFixedByStabilizer.mono h fun _ _ hh => congrArg Prod.snd hh
   have cbImpl := (submoduleMatrixIsClosed (X := w.A.M.F) (pairVariables subringInProof_16 addSubgroupSized)).1
   rw [← (distIdentity_3 hind idealInProof_5 fL (fb submoduleMatrixSubring_5) (fb submoduleMatrixSubring_6)).2,
-    ← (distIdentity_3 hind idealInProof_5 fL (cbImpl.box _ (fb submoduleMatrixSubring_5) _ (fb submoduleMatrixSubring_6)) (cbImpl.box _ (fx xEqZero) _ (fx submoduleMatrix_228))).2,
-    ← (distIdentity_2 hbx matrixConditionSubmodule_2 matrixCondition_102 matrixConditionSubmodule_3 submoduleMatrixSubring_5 submoduleMatrixSubring_6 xEqZero submoduleMatrix_228).2.2, boxMidIdentityEq (submoduleInProof_30 ⊞₂ y),
-    (distIdentity_3 hind idealInProof_5 fL (cbImpl.box _ (fb submoduleMatrixSubring_6) _ (fx submoduleMatrix_228)) (cbImpl.box _ (fb submoduleMatrixSubring_5) _ (fx xEqZero))).2]
+    ← (distIdentity_3 hind idealInProof_5 fL (cbImpl.box _ (fb submoduleMatrixSubring_5) _ (fb submoduleMatrixSubring_6)) (cbImpl.box _ (fx argumentInProof_444) _ (fx submoduleMatrix_228))).2,
+    ← (distIdentity_2 hbx matrixConditionSubmodule_2 matrixCondition_102 matrixConditionSubmodule_3 submoduleMatrixSubring_5 submoduleMatrixSubring_6 argumentInProof_444 submoduleMatrix_228).2.2, boxMidIdentityEq (submoduleInProof_30 ⊞₂ y),
+    (distIdentity_3 hind idealInProof_5 fL (cbImpl.box _ (fb submoduleMatrixSubring_6) _ (fx submoduleMatrix_228)) (cbImpl.box _ (fb submoduleMatrixSubring_5) _ (fx argumentInProof_444))).2]
 
 end RangeCondition_2
 
@@ -237,11 +237,11 @@ theorem distLeAdd_51 {st' : σ → ℕ → ℝ → ℝ≥0} (J' : ∀ α, w.AtTo
     matrixCondition_2 (by rw [L2Filtration.addIdentity, hSubmoduleIdentity_153, matrixCondition_102.eNNRealLeBall, add_zero])
   have submoduleMatrixSubring_6 : ResidueGeometry.IsFixedByStabilizer submoduleZMod_134 (entropyFiltration w.A.toGaussianGeometry fun o => e.boxInProof_4 (B o)) := IsFixedByStabilizer.mono (submoduleMatrix_3 hLocIdentity_43) hUnivIdentity_6
   have submoduleMatrix_228 : ResidueGeometry.IsFixedByStabilizer X (entropyFiltration w.A.toGaussianGeometry fun o => e.boxInProof_4 (X o)) := IsFixedByStabilizer.mono (submoduleMatrix_3 locInProof_12) hBoxIdentity_17
-  have xEqZero : ResidueGeometry.IsFixedByStabilizer X (y₀.Y X) := y₀.fix X hX
+  have argumentInProof_444 : ResidueGeometry.IsFixedByStabilizer X (y₀.Y X) := y₀.fix X hX
   have valuationEqOne_5 := submoduleIdentity_268 (subringInProof_16 := submoduleZMod_134) (addSubgroupSized := X) hind hbx ((J' β).toNeZeroSubmoduleZModDigitsData.topInProof_2 w indepInProof_46)
-    ((J' β).toNeZeroSubmoduleZModDigitsData.fix _ indepInProof_46) (matrixCondition_2 hSubmoduleIdentity_153) matrixCondition_102 matrixConditionSubmodule_3 submoduleMatrixSubring_5 submoduleMatrixSubring_6 xEqZero submoduleMatrix_228
+    ((J' β).toNeZeroSubmoduleZModDigitsData.fix _ indepInProof_46) (matrixCondition_2 hSubmoduleIdentity_153) matrixCondition_102 matrixConditionSubmodule_3 submoduleMatrixSubring_5 submoduleMatrixSubring_6 argumentInProof_444 submoduleMatrix_228
   have toFunInvFun_2 := submoduleIdentity_268 (subringInProof_16 := submoduleZMod_134) (addSubgroupSized := X) linearIndependentInProof_55 hbx ((J' β).toNeZeroSubmoduleZModDigitsData.topInProof_2 w indepInProof_56)
-    ((J' β).toNeZeroSubmoduleZModDigitsData.fix _ indepInProof_56) (matrixCondition_2 hSubmoduleIdentity_153) matrixCondition_102 matrixConditionSubmodule_3 submoduleMatrixSubring_5 submoduleMatrixSubring_6 xEqZero submoduleMatrix_228
+    ((J' β).toNeZeroSubmoduleZModDigitsData.fix _ indepInProof_56) (matrixCondition_2 hSubmoduleIdentity_153) matrixCondition_102 matrixConditionSubmodule_3 submoduleMatrixSubring_5 submoduleMatrixSubring_6 argumentInProof_444 submoduleMatrix_228
   rw [← (entropyFiltration_pair_and_orthogonal_of_indep hIndepIdentity_14).1] at valuationEqOne_5 toFunInvFun_2
   have hshift : (fun o => B' o β) = mvPolynomialPolynomial_2 (fun o => B o β)
       (infinitePlaceInProof ∘ pairVariables (fun o => e.boxInProof_4 (B o)) (fun o => e.boxInProof_4 (X o))) := by

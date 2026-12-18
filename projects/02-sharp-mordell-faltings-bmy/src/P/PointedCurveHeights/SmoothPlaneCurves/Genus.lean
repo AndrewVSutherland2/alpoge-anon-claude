@@ -88,13 +88,13 @@ theorem sumIdentity_278 (pointedInProof_2 : IsHomogeneousEvalCondition_3) (posit
     exact ⟨i, isUnit_iff_ne_zero.2 hi⟩
   have hfactImpl : IsUnit (((δ + 2).factorial : ℕ) : F) :=
     isUnit_iff_ne_zero.2 (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _))
-  obtain ⟨M, c, X₀, hAevalEqZero, hpos⟩ := position δ F G x hG hsmImpl hx hunit hfactImpl
+  obtain ⟨M, c, X₀, argumentInProof_403, hpos⟩ := position δ F G x hG hsmImpl hx hunit hfactImpl
   have hG₀ := hpos.1
   obtain ⟨ρ₀, hb₀⟩ := hpos.2.2.2.2.2
   obtain ⟨-, ρ, hb⟩ := ((pointedInProof_2 δ F _ hG₀).2 _ X₀ ρ₀ hb₀).2.2.2.1 M c G rfl
-  rw [hAevalEqZero] at hb
+  rw [argumentInProof_403] at hb
   refine ⟨_, X₀, _, ρ, fun i => (M⁻¹ : GL (Fin 3) F).1 0 i, hpos, hb, ?_, ?_, ?_⟩
-  · rw [← hAevalEqZero]
+  · rw [← argumentInProof_403]
     change ((M⁻¹ : GL (Fin 3) F).1 *ᵥ (M.1 *ᵥ ![0, 1, 0])) 0 = 0
     rw [mulVec_mulVec, Units.inv_mul, one_mulVec]
     simp

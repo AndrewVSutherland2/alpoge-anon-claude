@@ -40,7 +40,7 @@ theorem powGtDist (sc : UltrafilterTendstoAtTopRepData) (hω : w.subalgebraInPro
   have frameInProof_2 : S ≤ 3 * sc.G := by rw [hSdef]; linarith
   have hq1Impl : 1 ≤ 2 * S / e₀ := by rw [le_div_iff₀ he₀]; nlinarith
   have hLogNonneg : 0 ≤ Real.log (2 * S / e₀) := Real.log_nonneg hq1Impl
-  have differentiableOnEqExp : Real.log (2 * S / e₀) ≤ 5 * sc.G ^ 3 / sc.e := by
+  have argumentInProof_397 : Real.log (2 * S / e₀) ≤ 5 * sc.G ^ 3 / sc.e := by
     have h1 := Real.log_le_sub_one_of_pos (lt_of_lt_of_le one_pos hq1Impl)
     have h2 : 2 * S / e₀ = 2 * S * sc.T ^ 2 / sc.e := by rw [divLeDivOfNonnegRight, div_div_eq_mul_div]
     have hTT : sc.T ^ 2 ≤ sc.G ^ 2 := pow_le_pow_left₀ hLtOfLtOfLeIdentity.le hIndepGt 2
@@ -63,7 +63,7 @@ theorem powGtDist (sc : UltrafilterTendstoAtTopRepData) (hω : w.subalgebraInPro
       calc w.algebraMapInProof * 2 * S = w.algebraMapInProof * (2 * S) := by ring
         _ ≤ sc.G * (5 * sc.G) := mul_le_mul rangeConst       hPowEqLeRfl (by positivity) hG0Impl.le
     have hb : w.algebraMapInProof * 2 * S * Real.log (2 * S / e₀) ≤ sc.G * (5 * sc.G) * (5 * sc.G ^ 3 / sc.e) :=
-      mul_le_mul hm differentiableOnEqExp hLogNonneg (by positivity)
+      mul_le_mul hm argumentInProof_397 hLogNonneg (by positivity)
     have hb' : sc.G * (5 * sc.G) * (5 * sc.G ^ 3 / sc.e) = 25 * (sc.G ^ 5 / sc.e) := by ring
     have : 27 * sc.G ^ 5 / sc.e = 27 * (sc.G ^ 5 / sc.e) := by ring
     rw [hPInProof_3]; linarith
@@ -84,7 +84,7 @@ theorem powGtDist (sc : UltrafilterTendstoAtTopRepData) (hω : w.subalgebraInPro
       rw [div_pow]
       exact div_le_div_of_nonneg_left (by positivity) (by positivity)
         (pow_le_pow_of_le_one he.le he1 (by norm_num))
-    have memComplSingletonIff : 5184 * (sc.G / sc.e) ^ 7 ≤ (sc.G / sc.e) ^ 20 := by
+    have argumentInProof_436 : 5184 * (sc.G / sc.e) ^ 7 ≤ (sc.G / sc.e) ^ 20 := by
       have hy0 : 0 ≤ sc.G / sc.e := by linarith
       have h13 : (5184 : ℝ) ≤ (sc.G / sc.e) ^ 13 := by
         calc (5184 : ℝ) ≤ 100 ^ 13 := by norm_num
@@ -97,7 +97,7 @@ theorem powGtDist (sc : UltrafilterTendstoAtTopRepData) (hω : w.subalgebraInPro
           div_le_div_of_nonneg_right hnum (by positivity)
       _ = 5184 * (sc.G ^ 7 / sc.e ^ 4) := heq
       _ ≤ 5184 * (sc.G / sc.e) ^ 7 := by linarith
-      _ ≤ _ := memComplSingletonIff
+      _ ≤ _ := argumentInProof_436
   have hsum := w.spanGtDist (ι := Fin 2) Finset.univ (N := 2) (by simp) (by norm_num) ![x, y]
     (fun _ => 1) sc.ω hω (R₀ := sc.G) (B₀ := sc.G) (e₀ := e₀) (e₁ := sc.e) (S := S)
     (fun i _ => by fin_cases i <;> simpa) (fun i _ => by fin_cases i <;> simpa)

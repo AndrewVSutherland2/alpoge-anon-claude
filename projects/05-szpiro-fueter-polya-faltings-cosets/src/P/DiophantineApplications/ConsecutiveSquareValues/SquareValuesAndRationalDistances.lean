@@ -3,7 +3,7 @@ import P.DiophantineApplications.EffectiveNumberFieldBounds.ComputableJump
 
 namespace Arithmetic.AckermannBounds.SquareValuesAndRationalDistances
 
-open Corollaries Corollaries.EffectiveNumberFieldBounds NumberField Module OfNatLeAbsPosTheory
+open Corollaries Corollaries.EffectiveNumberFieldBounds NumberField Module PolynomialValueApplications
 
 def arithmeticInProof_91 : ℕ → ℕ → ℕ → ℕ → ℕ := corollariesInProof_48 corollariesInProof_24 corollariesInProof_27 ExplicitConstantsForm.lamIdentity_11
 

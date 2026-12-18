@@ -15,7 +15,7 @@ theorem mulMembershipIdentity_7 (prodEqMul : CharZeroSymplecticGroupCondition) (
     mulMembership 1 b s * submatrixIdentity_2 g r * (mulMembership 1 b s)⁻¹ = analyticAtIdentity 1 0 b ((2 : ℚ) • s) := by
   rw [submatrixIdentity_2, mulMembershipEqAdd_2 prodEqMul (one_mem _) b hs]
   simp only [Matrix.mul_zero, zero_add, one_smul, valueEqZero_73, mul_one]
-theorem injectivePolynomial (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebraCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (b : subringInProof_9 g r ℚ) {s : subalgebraInProof_3 r ℚ}
+theorem injectivePolynomial (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebraCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (b : subringInProof_9 g r ℚ) {s : subalgebraInProof_3 r ℚ}
     (hs : s.IsSymm) : rankLeMinpoly (castToBlocks (mulMembership 1 b s) T) = rankLeMinpoly T ∧ morGt (castToBlocks (mulMembership 1 b s) T) = morGt T + matrixInProof_4 b ∧
       ssImpl (castToBlocks (mulMembership 1 b s) T) = ssImpl T + matrixInProof_12 (matrixInProof_4 s + (2 : ℝ)⁻¹ • bkImpl (matrixInProof_4 b) (morGt T)) := by
   obtain ⟨a1, a2, -⟩ := (maxLeMaxRightMap g r).1 T hT
@@ -27,7 +27,7 @@ theorem injectivePolynomial (l2Impl : TendstoFilterCondition) (m1 : SubringSubal
   rw [a3]
   exact ⟨a4Impl.1, a4Impl.2.1, a4Impl.2.2.1⟩
 theorem mulMembership_29 (prodEqMul : CharZeroSymplecticGroupCondition) (modelInProof_3 : SubDerivationCondition) {𝔨 𝔩 : Lie (g + r)} {b : subringInProof_9 g r ℚ} {s : subalgebraInProof_3 r ℚ} (hs : s.IsSymm)
-    (c : numberFieldHeight (mulMembership 1 b s) 𝔨 𝔩) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+    (c : numberFieldHeight (mulMembership 1 b s) 𝔨 𝔩) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
     (SubSubmoduleCondition 𝔩 T → SubSubmoduleCondition 𝔨 (castToBlocks (mulMembership 1 (-b) (-s)) T)) ∧ (IntegralIdentityLogCondition 𝔩 T → IntegralIdentityLogCondition 𝔨 (castToBlocks (mulMembership 1 (-b) (-s)) T)) :=
   have h := ((modelInProof_3 g r _ (mulMembership_2 prodEqMul (one_mem _) (-b) hs.neg)).2.2.2 𝔩 𝔨
     (mulMembershipIdentity_8 prodEqMul b s ▸ derivationInProof_5 (isUnitDet_6 (mulMembership_2 prodEqMul (one_mem _) b hs)) c)).2.2 T hT

@@ -131,11 +131,11 @@ theorem hdiscHsize : CorollariesCondition_168 := by
     have := Finset.prod_le_prod₀ (s := Finset.univ) (f := fun _ : Fin k => μ)
       (fun _ _ => hμ.le) (fun l _ => hlowImpl _ (mulLeAdd l))
     simpa using this
-  have differentiableOnEqExp : 0 ≤ c₀ * log (maxInProof_4 (W.map (Int.castRingHom ℂ))) :=
+  have argumentInProof_397 : 0 ≤ c₀ * log (maxInProof_4 (W.map (Int.castRingHom ℂ))) :=
     mul_nonneg hc₀.le (Real.log_nonneg (oneLeMax_6 W hΔ))
   have hpowImpl : (c₁ * c₀) ^ k * log (maxInProof_4 (W.map (Int.castRingHom ℂ))) ^ k ≤ μ ^ k := by
     rw [← mul_pow, mul_assoc]
-    exact pow_le_pow_left₀ (mul_nonneg hc₁.le differentiableOnEqExp) (mul_le_mul_of_nonneg_left hsize hc₁.le) k
+    exact pow_le_pow_left₀ (mul_nonneg hc₁.le argumentInProof_397) (mul_le_mul_of_nonneg_left hsize hc₁.le) k
   have hN : ((3 : ℝ) / 4) ^ (k * (k - 1) / 2) * (4 / 3) ^ (k * (k - 1) / 2) = 1 := by
     rw [← mul_pow]; norm_num
   rw [hreg]

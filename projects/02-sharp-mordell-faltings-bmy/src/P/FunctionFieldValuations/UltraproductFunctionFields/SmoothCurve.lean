@@ -45,8 +45,8 @@ theorem smoothCurve_2 (h : DescendProjectiveData) : SmoothCurve.Comparable :=
   have depInProof_132 : ValuationSubringData_2 := ⟨expInProof_148, topLoc expInProof_148⟩
   have memComplSingletonIff_4 : BoundedDegreeValuationData := ⟨depInProof_132, boundedDegree_43 depInProof_132⟩
   have memComplSingletonIff_6 : ValuationData_6 := ⟨memComplSingletonIff_4, isAlgebraicTowerTop memComplSingletonIff_4⟩
-  have memComplSingletonIff : ValuationDataValuationData_2 := ⟨memComplSingletonIff_6, locGen memComplSingletonIff_6⟩
-  have h21 : ValuationSubringData_3 := ⟨memComplSingletonIff, distIdentity_96 memComplSingletonIff⟩
+  have argumentInProof_436 : ValuationDataValuationData_2 := ⟨memComplSingletonIff_6, locGen memComplSingletonIff_6⟩
+  have h21 : ValuationSubringData_3 := ⟨argumentInProof_436, distIdentity_96 argumentInProof_436⟩
   haveIAlgebraMap h21
 
 end Arithmetic.FunctionFieldValuations

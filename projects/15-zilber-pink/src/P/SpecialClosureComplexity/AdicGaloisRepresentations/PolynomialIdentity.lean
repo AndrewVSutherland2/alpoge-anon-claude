@@ -6,7 +6,7 @@ noncomputable section
 namespace PureShimura.GaloisRepresentations.subgroupInProof_6
 open Matrix PureShimura.L PureShimura.E.IsRegularIsAdicCompleteCondition Module Filter NumberField
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof)
-open E (snocLast canonicalHeights_3 CoreConditionGeneralPosition EqvSymCondition)
+open E (snocLast canonicalHeights_3 CoreConditionGeneralPosition ChebotarevBound)
 open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (valuationSubringInProof subringInProof_5)
 open InvariantKernel (matrixInProof_8)

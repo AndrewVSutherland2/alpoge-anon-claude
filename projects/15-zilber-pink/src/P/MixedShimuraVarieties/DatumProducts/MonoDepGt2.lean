@@ -19,7 +19,7 @@ theorem _root_.ModSpecTheory.aevalEqZero_6 {infinitePlaceInProof : ℕ} (lb : Mo
         obtain ⟨v1, v2⟩ := (submoduleSubmoduleEqSubmodule a sumMemMap 𝒟.symm hp).1 v
         obtain ⟨S, s1, s2⟩ := (((a.l.extInProof_3 g r).2.2 _ hp.1).2.2.2.2.2 _ 𝒟.symm).2.2.2.le v1
         have : S = 0 := by simpa [OptimalSubvarieties.submoduleMatrix_6] using s1
-        rwa [show z = p from Prod.ext (by rw [s2, this]; simp [OptimalSubvarieties.distBound_6]) v2]))
+        rwa [show z = p from Prod.ext (by rw [s2, this]; simp [OptimalSubvarieties.lowerRightBlock]) v2]))
     have e1 : Subvariety (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ θ)) = Subvariety (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity (OptimalSubvarieties.co M) θ)) := by unfold SiegelModularVarieties.F.Subvariety; rw [e]
     have e2 : dim (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ θ)) = dim (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity (OptimalSubvarieties.co M) θ)) := by unfold SiegelModularVarieties.F.dim SiegelModularVarieties.F.chains; rw [e1]
     simpa only [e1, e2, finrank_bot, add_zero] using al r _ 𝒟 h3 B κ θ 𝒯 b l x n (botBound a _)

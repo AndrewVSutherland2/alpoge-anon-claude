@@ -28,7 +28,7 @@ theorem aevalIdentity_906 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCan
     (sz : OptimalSubvarieties.TotalDegreeCondition (OptimalSubvarieties.detNeAlgebraMap g 𝔲 ⊔ closedBallMembership ⊥ T) N) (n2Impl : B.E.LieMvPolynomialCondition (B.E.lieMvPolynomial (B.filterInProof_4 p)) N₁) : EncArrTopEncData M (aevalIdentity_2 M 𝔲 p) (N + N₁) := by
   have e1 : B.filterInProof_4 (T, p.2) = B.filterInProof_4 p := by
     obtain ⟨s, -, rfl⟩ := (((a.l.extInProof_3 g r).2.2 _ pm.1).2.2.2.2.2 𝔲 hu).2.2.2.le subgroupInProof
-    exact congrArg (fun τ => AdelicGaloisAction.degreeOfEqMinpoly B.e (B.π τ) p.2) (Matrix.ext fun i j => by simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.distBound_6])
+    exact congrArg (fun τ => AdelicGaloisAction.degreeOfEqMinpoly B.e (B.π τ) p.2) (Matrix.ext fun i j => by simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.lowerRightBlock])
   obtain ⟨U, u1, primrecGtUnpair, wittVector⟩ := (((TorCondition.mulIdentityAndCongrRight b.lv b.addBound_3 b.dimInProof_3 b.mulVecLinArithmeticAction b.alg _ 3 _ _ _ three_pos dvd_rfl (Z.subringInProof.b3Impl (S.C B.E)) rfl).2 _ (filterMembership_2 pm)).2.2 _).1 n2Impl
   obtain ⟨w1Impl, w2Impl⟩ := submoduleSubmoduleInclusion_2 a.l hu pm.1 subgroupInProof (OptimalSubvarieties.ThetaGaloisOrbits.lieBound a.l OptimalSubvarieties.ThetaGaloisOrbits.subInProof_68 subgroupInProof.1).1 le_rfl
   have submoduleExpSym := ((b.dimInProof_3 _ _ _ (SubmoduleCondition_4.submoduleSubmoduleIdentity (b.addBound_3 _ _ _ (SubmoduleCondition_4.submoduleSubmoduleIdentity u1)).2.2.2.2.1)).2.1 U (SubmoduleCondition_4.submoduleSubmoduleIdentity u1)

@@ -127,8 +127,8 @@ theorem scaleDenominator : EffectiveFormLiftCondition := by
       omega
     have hPowEqLeTrans_72 : 8 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
     have hCardIdentity_72 : card γ ≤ G^[0] g := show card γ ≤ g by omega
-    have sq := hG.derivIdealSheafIterate_pow_le l1 hPowEqAddBound
-    have q4Impl := hG.derivIdealSheafIterate_pow_le l1 hPowEqBy_271
+    have sq := hG.pow_le_iterate_succ l1 hPowEqAddBound
+    have q4Impl := hG.pow_le_iterate_succ l1 hPowEqBy_271
     have a1 := (addLeMax_3 hG hPowLeG sq).2
     have a2 := (addLeMax_3 hG analyticAtInProof l1).2
     have a3 := (addLeMax_3 hG zetaInProof_6 a1).1

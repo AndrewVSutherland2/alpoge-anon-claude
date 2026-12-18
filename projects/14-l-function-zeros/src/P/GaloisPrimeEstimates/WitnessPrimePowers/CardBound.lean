@@ -85,8 +85,8 @@ theorem cardLePow_20 {d T : ℝ} {sd q : ℕ} (hd0Impl : 0 ≤ d) (hle : sd ≤ 
   have hTLePow_2 : T ≤ T ^ 30 := le_self_pow₀ hT (by norm_num)
   rcases Nat.eq_zero_or_pos sd with h0 | h0
   · rw [h0]; simp only [Nat.cast_zero, Real.log_zero, mul_zero]; linarith
-  · have differentiableOnEqExp : Real.log (sd : ℝ) ≤ Real.log q := Real.log_le_log (by exact_mod_cast h0) (by exact_mod_cast hle)
-    nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp hd0Impl]
+  · have argumentInProof_397 : Real.log (sd : ℝ) ≤ Real.log q := Real.log_le_log (by exact_mod_cast h0) (by exact_mod_cast hle)
+    nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 hd0Impl]
 
 theorem cardBound_108 (cH c₂ cF : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (σ : L ≃ₐ[ℚ] L) (κ : Type) [Fintype κ] [DecidableEq κ]

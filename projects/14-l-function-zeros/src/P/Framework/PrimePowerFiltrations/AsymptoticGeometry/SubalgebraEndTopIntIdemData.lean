@@ -147,7 +147,7 @@ theorem existsSub_8 (a : M.F) :
   simp only [SubAntiAntitoneCastSuccLeSuccData.valueNonnegPolynomialLe] at *
   linarith
 
-theorem columnImageNeIff {v : ι → K} (hvImpl : v ≠ 0) (U : M.Sub Unit) : rank (M := M) (U.columnImage v) = rank U := by
+theorem rank_columnImage_of_ne_zero {v : ι → K} (hvImpl : v ≠ 0) (U : M.Sub Unit) : rank (M := M) (U.columnImage v) = rank U := by
   refine subInfBotEq (bot_unique fun x hx => ?_) U
   obtain ⟨i, hi⟩ := Function.ne_iff.1 hvImpl
   have h := congrFun (show arithmeticAction M.W _ x = 0 from hx) i
@@ -160,7 +160,7 @@ theorem columnImageIdentity_11 (d : LaxHom M N) (v : ι → K) (U : M.Sub Unit) 
       obtain ⟨w, -, rfl⟩ := columnImageIff.1 hx; show _ = 0; funext i; simp [hvImpl]
     rw [h0, h0, d.subEqBot_9]
   exact (aEqB_4 (d.map_le _ U)
-      ((le_of_eq (by rw [← columnImage, ← columnImage, columnImageNeIff hvImpl, d.rank_app, d.rank_app, columnImageNeIff hvImpl])))).symm
+      ((le_of_eq (by rw [← columnImage, ← columnImage, rank_columnImage_of_ne_zero hvImpl, d.rank_app, d.rank_app, rank_columnImage_of_ne_zero hvImpl])))).symm
 
 section Sum
 

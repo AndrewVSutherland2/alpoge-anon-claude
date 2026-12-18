@@ -68,7 +68,7 @@ public theorem isFractionRingInjective_2 : TagConditionCondition_2 := by
   have hInjectiveEqAlgebraMap_3 : Function.Injective (algebraMap (𝓞 K) A.functionField) := by
     rw [IsScalarTower.algebraMap_eq (𝓞 K) K A.functionField]
     exact (algebraMap K _).injective.comp (IsFractionRing.injective (𝓞 K) K)
-  obtain ⟨P, hP, hMvPolynomialEqZero_2, hIntermediateFieldIdentity⟩ := NumberFieldSubalgebraCondition_2.evalIdentityHaveI NumberFieldSubalgebraCondition_2.haveIEssFiniteType_3 (𝓞 K) A.functionField O
+  obtain ⟨P, hP, argumentInProof_415, hIntermediateFieldIdentity⟩ := NumberFieldSubalgebraCondition_2.evalIdentityHaveI NumberFieldSubalgebraCondition_2.haveIEssFiniteType_3 (𝓞 K) A.functionField O
     w.asIdeal hInjectiveEqAlgebraMap_3 w.isMaximal w.ne_bot (Ideal.finiteQuotientOfFreeOfNeBot w.asIdeal w.ne_bot) hordBound hSubmoduleHAIdentity hNeInProof
   have hSubringGtMvPolynomial : P = maximalIdeal O := by
     refine le_antisymm (le_maximalIdeal hP.ne_top) fun x hx => ?_
@@ -79,7 +79,7 @@ public theorem isFractionRingInjective_2 : TagConditionCondition_2 := by
       rwa [Scheme.range_fromSpecStalk] at this
     have hAevalEqPow : 𝒩.hom (𝒩.left.fromSpecStalk z p) = 𝒩.hom z := by
       apply PrimeSpectrum.ext
-      rw [fromSpecStalkEqAsIdeal, hz, ← hMvPolynomialEqZero_2, Ideal.comap_comap]
+      rw [fromSpecStalkEqAsIdeal, hz, ← argumentInProof_415, Ideal.comap_comap]
       congr 1
       exact RingHom.ext hgcImpl
     have hyz : 𝒩.left.fromSpecStalk z p = 𝒩.left.fromSpecStalk z (closedPoint _) :=

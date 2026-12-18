@@ -13,7 +13,7 @@ import P.PureShimuraBounds.EffectiveWitnesses.DerivationConditionFrame
 import P.PureShimuraBounds.EffectiveWitnesses.YEqZero
 import P.SpecialClosureComplexity.HilbertFunctionBounds.SubmoduleFactorialBound2
 import P.PureShimuraBounds.ComplexityPropagation.PairIdentityContainsSpecialLinear
-import P.PureShimuraBounds.AlgebraicPointConditions.CardEqGenus
+import P.PureShimuraBounds.AlgebraicPointConditions.MaximalSpecialAndExceptionalBounds
 import P.SiegelThetaBounds.WronskianDivisibility.ContDiffAtGtFderiv
 import P.PureShimuraBounds.ComplexityPropagation.EqnCutSubIff
 import P.PureShimuraBounds.EffectiveWitnesses.WEqAdjoin
@@ -25,7 +25,7 @@ import P.PureShimuraBounds.EffectiveWitnesses.SubmoduleCompletionIterateConditio
 import P.PureShimuraBounds.EffectiveWitnesses.MulIdentityNatAbs
 import P.PureShimuraBounds.PolydiscPointCounting.EffectiveCaseTorsionCondition
 import P.PureShimuraBounds.EffectiveWitnesses.AckMonoRightEnv
-import P.PureShimuraBounds.EffectiveWitnesses.PostCarrier
+import P.PureShimuraBounds.EffectiveWitnesses.BoundedWitnessConstantsOfInputs
 import P.PureShimuraBounds.EffectiveWitnesses.PowLeDist
 import P.PureShimuraBounds.CongruenceSpans.SubmoduleMatrix
 import P.IntegralShimuraModels.FrobeniusCongruences.ExistsSubmodule
@@ -150,7 +150,7 @@ import P.PureShimuraBounds.ZariskiClosureBounds.DetLogMono
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.Exit
 import P.PureShimuraBounds.ComplexityPropagation.ExistsSubmoduleDual
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.AddBoundOneIdentity
-import P.PureShimuraBounds.AlgebraicPointConditions.DetIdentityLeM
+import P.PureShimuraBounds.AlgebraicPointConditions.EffectiveAndModelBounds
 import P.FaltingsHeightBounds.SiegelReductionConstants.PolynomialIdentity2
 
 set_option autoImplicit false
@@ -159,7 +159,7 @@ namespace PureShimuraBoundsProof
 open PureShimuraBounds PureShimuraBounds.J
 
 structure AllData : Prop where
-  keepCondition : DedekindZetaIsArithFrobAtTheory.KeepCondition
+  keepCondition : DedekindZetaIsArithFrobAtTheory.AnalyticInputs
 
 theorem hselfUnfoldMvPolynomial_6 (o : AllData) : PureShimuraProof.AllData :=
   PureShimuraBounds.J.toLexIdentity o.keepCondition
@@ -1317,7 +1317,7 @@ theorem frameGt_159 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationDat
   fun F g l => PureShimuraBounds.J.hasDerivAtEqEta (F := (casesZero^[19] F)) (S := S) (submoduleCompletion_4 g 19) ((frameGt_133 o S n).at g l 19)
 theorem exitMatrix (o : AllData) : PureShimuraBounds.EffectiveWitnesses.SubmoduleSubringCondition_2 :=
   PureShimuraBounds.EffectiveWitnesses.exit
-theorem theorTheorTop (o : AllData) : DedekindZetaIsArithFrobAtTheory_2.KeepCondition :=
+theorem theorTheorTop (o : AllData) : DedekindZetaIsArithFrobAtTheory_2.AnalyticInputs :=
   PureShimuraProof.theorTheorTop (hselfUnfoldMvPolynomial_6 o)
 theorem matrixMatrixMembership_3 (o : AllData) : PureShimuraBounds.X.SubringPderivGtCondition :=
   PureShimuraBounds.J.mulIdentityNatAbs o.keepCondition
@@ -1598,7 +1598,7 @@ theorem frameGt_32 (o : AllData) : frameInProof 6 (1 + 784) fun F => PureShimura
 theorem frameGt_66 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) (n : GaussianRealDistCondition S) : frameInProof 13 785 fun F => PureShimuraBounds.X.topPrime F S :=
   fun F g l => PureShimuraBounds.NumberFieldFullCondition.zeroLeCardDistinct (F := (casesZero^[785] F)) (S := S) ((frameGtAlgCondition o S n).at g l 785)
 theorem frameGt_173 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) (n : GaussianRealDistCondition S) : frameInProof 13 (1 + 807) fun F => PureShimuraBounds.X.ForAllDataOverCondition F S :=
-  .mulEqDiagonal 1 (fun G => (casesZero G)) (fun G => by simp only [morMatrixGt, i1Impl, i2Impl, i3Impl, i4Impl, powBoundInProof_12, powDivisibility]) fun F g l => PureShimuraBounds.EffectiveWitnesses.postCarrier_2 (exitMatrix o) (theorTheorTop o) (matrixMatrixMembership_3 o) (F := (casesZero^[807] F)) (S := S) (submoduleCompletion_4 g 807) (PureShimuraBounds.J.frameInProof_7.at g l 807) ((localResolutionDataNeZero n).at g l 807) ((frameGt_35 o S n).at g l 807) ((frameGt_201 o).at g l 807) ((frameGt_203 o S n).at g l 807) ((frameGt_32 o).at g l 807) ((frameGt_66 o S n).at g l 807) ((frameGt_97 o S n).at g l 807)
+  .mulEqDiagonal 1 (fun G => (casesZero G)) (fun G => by simp only [morMatrixGt, i1Impl, i2Impl, i3Impl, i4Impl, powBoundInProof_12, powDivisibility]) fun F g l => PureShimuraBounds.EffectiveWitnesses.boundedWitnessConstants_of_inputs (exitMatrix o) (theorTheorTop o) (matrixMatrixMembership_3 o) (F := (casesZero^[807] F)) (S := S) (submoduleCompletion_4 g 807) (PureShimuraBounds.J.frameInProof_7.at g l 807) ((localResolutionDataNeZero n).at g l 807) ((frameGt_35 o S n).at g l 807) ((frameGt_201 o).at g l 807) ((frameGt_203 o S n).at g l 807) ((frameGt_32 o).at g l 807) ((frameGt_66 o S n).at g l 807) ((frameGt_97 o S n).at g l 807)
 theorem frameGt_208 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) (n : GaussianRealDistCondition S) : frameInProof 13 808 fun F => PureShimuraBounds.X.SubmoduleCompletionExplicitCondition_4 F S :=
   fun F g l => PureShimuraBounds.J.arrGtSubring (F := (casesZero^[808] F)) (S := S) (framePowBound_5 o) (submoduleCompletion_4 g 808) ((localResolutionDataNeZero n).at g l 808) ((frameGt_159 o S n).at g l 808) ((frameGt_173 o S n).at g l 808)
 theorem topLie_5 (o : AllData) : PureShimura.ToMonoidHomUnderTheory.ValuationSubringComapCondition :=
@@ -1911,7 +1911,7 @@ theorem forAllDataAevalIdentity_2 (o : AllData) : PureShimuraBounds.F.Intermedia
   PureShimuraBounds.F.ForAllDataInProof.aevalIdentity_2 (hselfUnfoldMvPolynomial_6 o)
 theorem forAllDataFinrankIdentity (o : AllData) : PureShimuraBounds.F.SequenceOfBlowupsSubmoduleCondition :=
   PureShimuraBounds.F.ForAllDataInProof.finrankIdentity (hselfUnfoldMvPolynomial_6 o)
-theorem useSubfield_3 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) (n : GaussianRealDistCondition S) : PureShimuraBounds.ComputableNumberFieldCondition :=
+theorem useSubfield_3 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) (n : GaussianRealDistCondition S) : PureShimuraBounds.BoundedModelAndOptimalBounds :=
   use 14 fun F e g l => ((forAllDataAevalIdentity o) (forAllDataAevalIdentity_2 o) (forAllDataFinrankIdentity o) (hJUnfoldSubring o) (casesZero^[817] F) ⟨⟨submoduleCompletionSubring.at g l 817, containsSpecialLinearAck e 817⟩, (subfieldInProof_47 o), ((frameGt_9 o).at g l 817), ((frameGt_11 o S n).at g l 817), ((frameGt_4 o S n).at g l 817)⟩ ((frameGt_8 o).at g l 817)).1
 theorem useSubfield (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) (n : GaussianRealDistCondition S) : PureShimuraBounds.ForAllDataFrameCondition_3 :=
   use 14 fun F e g l => ((forAllDataAevalIdentity o) (forAllDataAevalIdentity_2 o) (forAllDataFinrankIdentity o) (hJUnfoldSubring o) (casesZero^[817] F) ⟨⟨submoduleCompletionSubring.at g l 817, containsSpecialLinearAck e 817⟩, (subfieldInProof_47 o), ((frameGt_9 o).at g l 817), ((frameGt_11 o S n).at g l 817), ((frameGt_4 o S n).at g l 817)⟩ ((frameGt_8 o).at g l 817)).2
@@ -1929,14 +1929,14 @@ theorem useInProof (o : AllData) : PureShimuraBounds.G.AddSubgroupMatrixConditio
   PureShimura.ProjectiveEmbedding.MapBindKerTheory.existsAddSubgroup
 theorem useSubfield_2 (o : AllData) : PureShimuraBounds.G.PtsCardCarrierCondition :=
   PureShimuraBounds.G.matrixEqExp
-theorem useUseSubfield (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) (n : GaussianRealDistCondition S) : PureShimuraBounds.GroundNumberFieldCondition :=
+theorem useUseSubfield (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) (n : GaussianRealDistCondition S) : PureShimuraBounds.ModelWithLieHullBounds :=
   use 14 fun F e g l => (topSubmoduleMatrix o) (forAllDataAevalIdentity_2 o) (forAllDataFinrankIdentity o) (spanIdentityUse o) (useInProof o) (useSubfield_2 o) (casesZero^[817] F) ⟨⟨submoduleCompletionSubring.at g l 817, containsSpecialLinearAck e 817⟩, (subfieldInProof_47 o), ((frameGt_9 o).at g l 817), ((frameGt_11 o S n).at g l 817), ((frameGt_4 o S n).at g l 817)⟩ ((frameGt_8 o).at g l 817)
-theorem generatorsCondition_4 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) (n : GaussianRealDistCondition S) : PureShimuraBounds.GeneratorsCondition :=
-  PureShimuraBounds.G.cardEqGenus (forAllDataMvPolynomial_2 o) (ackCondition_12 o S n)
+theorem generatorsCondition_4 (o : AllData) (S : PureShimura.EvenAevalIdentityValuationData) (n : GaussianRealDistCondition S) : PureShimuraBounds.MaximalSpecialAndExceptionalBounds :=
+  PureShimuraBounds.G.maximalSpecialAndExceptionalBounds (forAllDataMvPolynomial_2 o) (ackCondition_12 o S n)
 theorem explicitConstantsForm_12 (o : AllData) : PureShimuraBounds.ExplicitConstantsFormImpl :=
   PureShimuraBounds.PolydiscPointCounting.ForAllDataInProof.explicitConstantsForm_10 (hselfUnfoldMvPolynomial_6 o) (normalizedChartAtlasVarAtlas o)
 theorem subfieldElim_2 (o : AllData) : PureShimuraBounds.J.EffectiveCaseTorsionCondition :=
   (existsExplicitInequalitiesSubfield (subfieldInProof_47 o)).elim fun S n => ⟨(ackCondition_12 o S n), (useSubfield_3 o S n), (useSubfield o S n), (useUseSubfield o S n), (generatorsCondition_4 o S n), (explicitConstantsForm_12 o)⟩
 
-theorem top : DedekindZetaIsArithFrobAtTheory.KeepCondition → PureShimuraBounds.J.EffectiveCaseTorsionCondition := fun h => subfieldElim_2 ⟨h⟩
+theorem top : DedekindZetaIsArithFrobAtTheory.AnalyticInputs → PureShimuraBounds.J.EffectiveCaseTorsionCondition := fun h => subfieldElim_2 ⟨h⟩
 end PureShimuraBoundsProof

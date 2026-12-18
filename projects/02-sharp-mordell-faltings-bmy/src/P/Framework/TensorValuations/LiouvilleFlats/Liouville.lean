@@ -14,10 +14,10 @@ open GridTensorNetworks
 namespace Liouville
 
 section
-variable {Λ : Type} [Fintype Λ] [DecidableEq Λ] {pos : Λ → EuclideanPlane} {e : weierstrassCurveSubmodule → Λ}
+variable {Λ : Type} [Fintype Λ] [DecidableEq Λ] {pos : Λ → EuclideanPlane} {e : CellLeg → Λ}
 
 open Classical in
-noncomputable def liouvilleInProof_71 (e : weierstrassCurveSubmodule → Λ) : Finset (Λ × Λ) := {z | z.1 ≠ z.2 ∧ LiouvilleCondition e z.1 z.2}
+noncomputable def liouvilleInProof_71 (e : CellLeg → Λ) : Finset (Λ × Λ) := {z | z.1 ≠ z.2 ∧ LiouvilleCondition e z.1 z.2}
 
 theorem liouvilleIff {p q : Λ} : (p, q) ∈ liouvilleInProof_71 e ↔ p ≠ q ∧ LiouvilleCondition e p q := by simp [liouvilleInProof_71]
 
@@ -79,7 +79,7 @@ theorem expBound_14 {ι : Type} [Fintype ι] (l : ι → LabelledTensor Euclidea
 theorem integralBound_5 (F : Flat) (hF : F.MemUnivCondition) (hF' : F.IsPositivelyHomogeneous) {ι : Type} [Fintype ι] [DecidableEq ι]
     (l : ι → LabelledTensor EuclideanPlane) (hl : ∀ i v, ‖(l i).y v‖ ≤ 1) {i₀ : ι} (h₀ : (l i₀).T ≠ 0) [Subsingleton (l i₀).V]
     {δ κ : ℝ} (hδ : 0 < δ) (hκ : 0 < κ) :
-    ∃ (Λ : Type) (_ : Fintype Λ) (_ : DecidableEq Λ) (pos : Λ → EuclideanPlane) (e : weierstrassCurveSubmodule → Λ) (π : EuclideanPlane → Λ) (ϱ : ℕ) (B : ℝ),
+    ∃ (Λ : Type) (_ : Fintype Λ) (_ : DecidableEq Λ) (pos : Λ → EuclideanPlane) (e : CellLeg → Λ) (π : EuclideanPlane → Λ) (ϱ : ℕ) (B : ℝ),
       (∀ l, pos (e l) = euclideanSpaceSingle l) ∧ (∀ p, ‖p‖ ≤ 1 → dist p (pos (π p)) ≤ κ) ∧ 0 < ϱ ∧
       (ϱ * Fintype.card Λ : ℝ) ≤ B ∧
       ∀ (x : LabelledTensor EuclideanPlane) (N v : ℝ), Integral x.T → x.T ≠ 0 → (∀ u, ‖x.y u‖ ≤ 1) → 1 ≤ N → x.logCard_3 ≤ N →
@@ -162,14 +162,14 @@ theorem integralBound_5 (F : Flat) (hF : F.MemUnivCondition) (hF' : F.IsPositive
       fun f hf hd hfb => ?_
     have hx' : 0 ≤ f.val (labelledTensor x.T (π ∘ x.y)) := f.valueNonneg_3 _
     have hPolynomialIdentity_61 : 0 ≤ ϱ * f.val (labelledTensor x.T (π ∘ x.y)) := by positivity
-    have differentiableOnEqExp := Real.log_natCast_nonneg w
-    have hMulLeMulOfNonnegRightIdentity_42 := mul_le_mul_of_nonneg_right (sumLeMul_6 (s := 1) he f zero_le_one (by simpa using hd)) differentiableOnEqExp
+    have argumentInProof_397 := Real.log_natCast_nonneg w
+    have hMulLeMulOfNonnegRightIdentity_42 := mul_le_mul_of_nonneg_right (sumLeMul_6 (s := 1) he f zero_le_one (by simpa using hd)) argumentInProof_397
     have hgauge := hfb i₀ hPowIdentity_40
     rw [hPolynomialIdentity_23, hPolynomialIdentity_23] at hgauge
     rw [f.pow, f.push', Fintype.card_fin, Function.id_comp]
     rcases hcases Λ pos e π he hπ x N v hy hxNImpl hvImpl f hf hd with h | ⟨i, h⟩ | h
     ·
-      linarith [mul_le_mul_of_nonneg_right h differentiableOnEqExp]
+      linarith [mul_le_mul_of_nonneg_right h argumentInProof_397]
     ·
       have h' : (F.comap pos).val (labelledTensor (ℓ i) id) + δ / 4 ≤ f.val (labelledTensor (ℓ i) id) := by rwa [hℓ, hℓ]
       have hi : ℓ i ≠ 0 := fun h0 => by

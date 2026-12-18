@@ -385,7 +385,7 @@ theorem ofFiniteHchain [NumberField k] (hρ : Homogeneous ρ) {o : Fin (r + 1)} 
         have h2 := congrArg w hmul
         rw [map_mul] at h2
         nlinarith
-      obtain ⟨β, rankOneInProof, differentiableOnEqExp⟩ : ∃ β : Option {β : Fin 2 × Fin 2 × Fin 2 // Φ.D (idx β) (fn β) ≠ 0}, (∀ i', w (mvPolynomialEqDet β i') = 1) ∧
+      obtain ⟨β, rankOneInProof, argumentInProof_397⟩ : ∃ β : Option {β : Fin 2 × Fin 2 × Fin 2 // Φ.D (idx β) (fn β) ≠ 0}, (∀ i', w (mvPolynomialEqDet β i') = 1) ∧
           Real.log (w (jjImpl β)) = Real.log (max 1 (max (w (z.val (Φ.D i (aeval (fun l => ξ l / ξ b) spanToList / aeval (fun l => ξ l / ξ b) sD))))
             (w (z.val (Φ.D j (aeval (fun l => ξ l / ξ b) spanToList / aeval (fun l => ξ l / ξ b) sD)))))) := by
         by_cases hG : max (w (z.val (Φ.D i (aeval (fun l => ξ l / ξ b) spanToList / aeval (fun l => ξ l / ξ b) sD))))
@@ -431,7 +431,7 @@ theorem ofFiniteHchain [NumberField k] (hρ : Homogeneous ρ) {o : Fin (r + 1)} 
         simp only [Option.elim_some]
         rw [h2, hIdxIdentity_3, hcs]
       have h := logBound_493 realInProof_32 (apply_nonneg w _) hG0Impl hbaseInProof_5 hmle hc
-      rw [Real.log_inv, ← differentiableOnEqExp] at h
+      rw [Real.log_inv, ← argumentInProof_397] at h
       exact ⟨β, rankOneInProof, h⟩
     rcases le_total (w (z.val (aeval (fun l => ξ l / ξ b) s₁))) (w (z.val (aeval (fun l => ξ l / ξ b) s₂))) with aMemB | aMemB
     · exact hMvPolynomial_13 0 s₁ s₂ i j (by simp) hCenterNeTop (Or.inl ⟨rfl, rfl⟩)

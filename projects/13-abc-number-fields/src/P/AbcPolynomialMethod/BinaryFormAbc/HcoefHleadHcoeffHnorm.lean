@@ -228,10 +228,10 @@ theorem hrLog (hB : NumberFieldFractionalIdealCondition) (hC : NumberFieldLogCon
   obtain ⟨β, rfl⟩ := (FractionalIdeal.mem_one_iff _).1 hb1
   change ∀ w : InfinitePlace F, finrankExp F * Real.exp (g w) ≤ w (β : F) ∧
     w (β : F) ≤ 3 * finrankExp F * Real.exp (g w) at hb
-  have finsuppStrictBound : InfinitePlace F := Classical.arbitrary _
+  have argumentInProof_399 : InfinitePlace F := Classical.arbitrary _
   have hValuationIdentity_13 : ∀ w : InfinitePlace F, 0 < w (β : F) := fun w =>
     lt_of_lt_of_le (by positivity) (hb w).1
-  have hβ' : (β : F) ≠ 0 := fun h => by simpa [h] using hValuationIdentity_13 finsuppStrictBound
+  have hβ' : (β : F) ≠ 0 := fun h => by simpa [h] using hValuationIdentity_13 argumentInProof_399
   have hLogBound_62 : ∀ w : InfinitePlace F, Real.log (finrankExp F) + g w ≤ Real.log (w (β : F)) ∧
       Real.log (w (β : F)) ≤ logInProof_25 F + g w := by
     intro w
@@ -268,7 +268,7 @@ by
   rw [hMulIdentity_44] at hs
   have hws : ∀ w : InfinitePlace F, 0 < w ((ζ * β : 𝓞 F) : F) := fun w =>
     lt_of_lt_of_le (by positivity) (hs w).1
-  have hs0 : ζ * β ≠ 0 := fun h => by simpa [h] using hws finsuppStrictBound
+  have hs0 : ζ * β ≠ 0 := fun h => by simpa [h] using hws argumentInProof_399
   have hValueNonneg_2 : ζ ≠ 0 := left_ne_zero_of_mul hs0
   have hζ' : (ζ : F) ≠ 0 := by exact_mod_cast hValueNonneg_2
   have logInProof_155 : ∀ w : InfinitePlace F, Real.log (w ((ζ * β : 𝓞 F) : F)) ≤ 2 * logInProof_25 F := by
@@ -338,7 +338,7 @@ private lemma logLePow_68 {q r : ℕ} (hr : 2 ≤ r) {H ℓ L Λ : ℝ} (hH : 0 
       100 * ((q : ℝ) + r) ^ 5 * (H + Λ) := by
   have hq : (0 : ℝ) ≤ q := Nat.cast_nonneg q
   have hr' : (2 : ℝ) ≤ r := by exact_mod_cast hr
-  have differentiableOnEqExp : Real.log (q + 1) ≤ q := by
+  have argumentInProof_397 : Real.log (q + 1) ≤ q := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < q + 1 by linarith)
     linarith
   have h1 : ((q : ℝ) + (r : ℝ) ^ 4 + 2 * r + 6) * ℓ ≤

@@ -16,34 +16,34 @@ theorem traceIdentity_60 (R : Type) [CommRing R] (i j : Fin n) :
   simp [Matrix.trace, Matrix.mul_apply]
 
 theorem traceCast (R : Type) [CommRing R] (x : MatrixMvPolynomialCondition n R) (k : Fin n) :
-    (isKillingDistinct L R *ᵥ x) k = trace ((L.c k).map (Int.cast : ℤ → R) * ad L R x) := by
+    (killingMatrix L R *ᵥ x) k = trace ((L.c k).map (Int.cast : ℤ → R) * ad L R x) := by
   have : ad L R x = ∑ j, x j • (L.c j).map (Int.cast : ℤ → R) := rfl
   rw [this, Finset.mul_sum, Matrix.trace_sum]
-  simp only [mulVec, dotProduct, isKillingDistinct, Matrix.of_apply, Matrix.mul_smul, Matrix.trace_smul, traceIdentity_60, smul_eq_mul]
+  simp only [mulVec, dotProduct, killingMatrix, Matrix.of_apply, Matrix.mul_smul, Matrix.trace_smul, traceIdentity_60, smul_eq_mul]
   exact Finset.sum_congr rfl fun j _ => mul_comm _ _
 
 theorem traceIdentity_80 (R : Type) [CommRing R] (x y : MatrixMvPolynomialCondition n R) :
-    x ⬝ᵥ isKillingDistinct L R *ᵥ y = trace (ad L R x * ad L R y) := by
+    x ⬝ᵥ killingMatrix L R *ᵥ y = trace (ad L R x * ad L R y) := by
   have : ad L R x = ∑ k, x k • (L.c k).map (Int.cast : ℤ → R) := rfl
   rw [this, Finset.sum_mul, Matrix.trace_sum]
   simp only [dotProduct, traceCast, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
 
-theorem castRingHomIdentity_25 (R : Type) [CommRing R] : isKillingDistinct L R = (isKillingDistinct L ℤ).map (Int.castRingHom R) := by
-  ext i j; simp [isKillingDistinct]
+theorem castRingHomIdentity_25 (R : Type) [CommRing R] : killingMatrix L R = (killingMatrix L ℤ).map (Int.castRingHom R) := by
+  ext i j; simp [killingMatrix]
 
-theorem detNeZero_17 (J : MatrixMvPolynomialCondition n ℝ) (hJImpl : J ∈ pts L) : (isKillingDistinct L ℤ).det ≠ 0 := by
+theorem detNeZero_17 (J : MatrixMvPolynomialCondition n ℝ) (hJImpl : J ∈ periodPoints L) : (killingMatrix L ℤ).det ≠ 0 := by
   intro h0
-  have h1 : (isKillingDistinct L ℝ).det = 0 := by
+  have h1 : (killingMatrix L ℝ).det = 0 := by
     rw [castRingHomIdentity_25, ← RingHom.mapMatrix_apply, ← RingHom.map_det, h0, map_zero]
   have h2 := hJImpl.2.det_pos
   rw [det_neg, det_mul, h1] at h2
   simp at h2
 
-theorem detIdentity_62 (hdk : (isKillingDistinct L ℤ).det ≠ 0) : (isKillingDistinct L ℂ).det = ((isKillingDistinct L ℤ).det : ℂ) := by
+theorem detIdentity_62 (hdk : (killingMatrix L ℤ).det ≠ 0) : (killingMatrix L ℂ).det = ((killingMatrix L ℤ).det : ℂ) := by
   rw [castRingHomIdentity_25, ← RingHom.mapMatrix_apply, ← RingHom.map_det]; simp
 
-theorem xEqZero_53 (hdk : (isKillingDistinct L ℤ).det ≠ 0) (x : MatrixMvPolynomialCondition n ℂ) (hx : ad L ℂ x = 0) : x = 0 := by
-  have hk : (isKillingDistinct L ℂ).det ≠ 0 := by rw [detIdentity_62 L hdk]; exact_mod_cast hdk
+theorem xEqZero_53 (hdk : (killingMatrix L ℤ).det ≠ 0) (x : MatrixMvPolynomialCondition n ℂ) (hx : ad L ℂ x = 0) : x = 0 := by
+  have hk : (killingMatrix L ℂ).det ≠ 0 := by rw [detIdentity_62 L hdk]; exact_mod_cast hdk
   apply Matrix.eq_zero_of_mulVec_eq_zero hk
   funext k; simp [traceCast, hx]
 
@@ -53,8 +53,8 @@ def toFunMapAdd_40 (R : Type) [CommRing R] : MatrixMvPolynomialCondition n R →
   map_smul' s x := by simp [ad, Finset.smul_sum, smul_smul]
 
 theorem detEqAdjugate_4 (x : MatrixMvPolynomialCondition n ℂ) :
-    ((isKillingDistinct L ℤ).det : ℂ) • x = ((isKillingDistinct L ℤ).adjugate.map (Int.castRingHom ℂ)) *ᵥ (isKillingDistinct L ℂ *ᵥ x) := by
-  have h1 : ((isKillingDistinct L ℤ).adjugate.map (Int.castRingHom ℂ)) * isKillingDistinct L ℂ = ((isKillingDistinct L ℤ).det : ℂ) • (1 : FlipCondition n ℂ) := by
+    ((killingMatrix L ℤ).det : ℂ) • x = ((killingMatrix L ℤ).adjugate.map (Int.castRingHom ℂ)) *ᵥ (killingMatrix L ℂ *ᵥ x) := by
+  have h1 : ((killingMatrix L ℤ).adjugate.map (Int.castRingHom ℂ)) * killingMatrix L ℂ = ((killingMatrix L ℤ).det : ℂ) • (1 : FlipCondition n ℂ) := by
     rw [castRingHomIdentity_25 L ℂ, ← RingHom.mapMatrix_apply, ← RingHom.mapMatrix_apply, RingHom.map_adjugate,
       Matrix.adjugate_mul, ← RingHom.map_det]; simp
   rw [Matrix.mulVec_mulVec, h1, Matrix.smul_mulVec, Matrix.one_mulVec]
@@ -125,7 +125,7 @@ variable {n : ℕ} (L : LieLattice n)
 theorem sumIdentity_830 {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] {e : ι → FlipCondition n ℂ}
     (he : CompleteOrthogonalIdempotents e) (r : ι → ℕ) (hr : ∀ χ, trace (e χ) = r χ)
     (w : κ → MatrixMvPolynomialCondition n ℂ) (a : κ → ι → ℤ) (ha : ∀ i, ad L ℂ (w i) = ∑ χ, (a i χ : ℂ) • e χ) (i j : κ) :
-    w i ⬝ᵥ isKillingDistinct L ℂ *ᵥ w j = ((∑ χ, a i χ * a j χ * (r χ : ℤ) : ℤ) : ℂ) := by
+    w i ⬝ᵥ killingMatrix L ℂ *ᵥ w j = ((∑ χ, a i χ * a j χ * (r χ : ℤ) : ℤ) : ℂ) := by
   have hmul : ∀ χ ψ, trace (e χ * e ψ) = if χ = ψ then (r χ : ℂ) else 0 := by
     intro χ ψ; rw [he.toOrthogonalIdempotents.mul_eq]; split_ifs <;> simp [hr]
   rw [traceIdentity_80, ha, ha, Finset.sum_mul, Matrix.trace_sum]
@@ -153,7 +153,7 @@ theorem absSumLeSumAbsSumLeSum_3 {ι κ : Type} [Fintype ι] [DecidableEq ι] {e
     _ = ((c ^ 2 * n : ℕ) : ℤ) := by
         rw [← Finset.mul_sum, ← Nat.cast_sum, sumEqN_3 he r hr]; push_cast; ring
 
-theorem matrixNeZero_68 (hdk : (isKillingDistinct L ℤ).det ≠ 0) {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ]
+theorem matrixNeZero_68 (hdk : (killingMatrix L ℤ).det ≠ 0) {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ]
     [DecidableEq κ] {e : ι → FlipCondition n ℂ} (r : ι → ℕ) (hr0 : ∀ χ, r χ = 0 → e χ = 0)
     (w : κ → MatrixMvPolynomialCondition n ℂ) (hw : LinearIndependent ℂ w) (a : κ → ι → ℤ)
     (ha : ∀ i, ad L ℂ (w i) = ∑ χ, (a i χ : ℂ) • e χ) :
@@ -191,9 +191,9 @@ theorem matrixNeZero_68 (hdk : (isKillingDistinct L ℤ).det ≠ 0) {ι κ : Typ
   have h5 := Fintype.linearIndependent_iff.1 hw (fun i => (v i : ℂ)) (xEqZero_53 L hdk _ sumBound)
   exact hv0Impl (funext fun i => by exact_mod_cast h5 i)
 
-theorem subEqZero_18 (V : CoeffConstantZeroCondition n) (hnd : ∀ v ∈ V, (∀ x ∈ V, v ⬝ᵥ isKillingDistinct L ℚ *ᵥ x = 0) → v = 0) (a : MatrixMvPolynomialCondition n ℚ) :
-    ∃ p ∈ V, ∀ x ∈ V, (a - p) ⬝ᵥ isKillingDistinct L ℚ *ᵥ x = 0 := by
-  let B : V →ₗ[ℚ] Module.Dual ℚ V := LinearMap.mk₂ ℚ (fun v x : V => (v : MatrixMvPolynomialCondition n ℚ) ⬝ᵥ isKillingDistinct L ℚ *ᵥ (x : MatrixMvPolynomialCondition n ℚ))
+theorem subEqZero_18 (V : CoeffConstantZeroCondition n) (hnd : ∀ v ∈ V, (∀ x ∈ V, v ⬝ᵥ killingMatrix L ℚ *ᵥ x = 0) → v = 0) (a : MatrixMvPolynomialCondition n ℚ) :
+    ∃ p ∈ V, ∀ x ∈ V, (a - p) ⬝ᵥ killingMatrix L ℚ *ᵥ x = 0 := by
+  let B : V →ₗ[ℚ] Module.Dual ℚ V := LinearMap.mk₂ ℚ (fun v x : V => (v : MatrixMvPolynomialCondition n ℚ) ⬝ᵥ killingMatrix L ℚ *ᵥ (x : MatrixMvPolynomialCondition n ℚ))
     (fun _ _ _ => by simp [add_dotProduct]) (fun _ _ _ => by simp [smul_dotProduct])
     (fun _ _ _ => by simp [mulVec_add, dotProduct_add]) (fun _ _ _ => by simp [mulVec_smul, dotProduct_smul])
   have hinj : Function.Injective B := by
@@ -203,7 +203,7 @@ theorem subEqZero_18 (V : CoeffConstantZeroCondition n) (hnd : ∀ v ∈ V, (∀
   have hsurj : Function.Surjective B :=
     (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (Subspace.dual_finrank_eq).symm).1 hinj
   let φ : Module.Dual ℚ V :=
-    { toFun := fun x => a ⬝ᵥ isKillingDistinct L ℚ *ᵥ (x : MatrixMvPolynomialCondition n ℚ)
+    { toFun := fun x => a ⬝ᵥ killingMatrix L ℚ *ᵥ (x : MatrixMvPolynomialCondition n ℚ)
       map_add' := fun _ _ => by simp [mulVec_add, dotProduct_add]
       map_smul' := fun _ _ => by simp [mulVec_smul, dotProduct_smul] }
   obtain ⟨p, hp⟩ := hsurj φ
@@ -213,11 +213,11 @@ theorem subEqZero_18 (V : CoeffConstantZeroCondition n) (hnd : ∀ v ∈ V, (∀
   rw [sub_dotProduct, h1, sub_self]
 
 theorem comapIdentityIdentity_52 (u x : MatrixMvPolynomialCondition n ℚ) :
-    comapIdentity (isAdicCompleteIdeal u) ⬝ᵥ isKillingDistinct L ℂ *ᵥ comapIdentity (isAdicCompleteIdeal x) = ((u ⬝ᵥ isKillingDistinct L ℚ *ᵥ x : ℚ) : ℂ) := by
-  simp [dotProduct, mulVec, isKillingDistinct, comapIdentity, isAdicCompleteIdeal]
+    comapIdentity (isAdicCompleteIdeal u) ⬝ᵥ killingMatrix L ℂ *ᵥ comapIdentity (isAdicCompleteIdeal x) = ((u ⬝ᵥ killingMatrix L ℚ *ᵥ x : ℚ) : ℂ) := by
+  simp [dotProduct, mulVec, killingMatrix, comapIdentity, isAdicCompleteIdeal]
 
-theorem comapIdentityEqZero_6 (V : CoeffConstantZeroCondition n) (u : MatrixMvPolynomialCondition n ℚ) (hu : ∀ x ∈ V, u ⬝ᵥ isKillingDistinct L ℚ *ᵥ x = 0) :
-    ∀ z ∈ integralBound V, comapIdentity (isAdicCompleteIdeal u) ⬝ᵥ isKillingDistinct L ℂ *ᵥ z = 0 := by
+theorem comapIdentityEqZero_6 (V : CoeffConstantZeroCondition n) (u : MatrixMvPolynomialCondition n ℚ) (hu : ∀ x ∈ V, u ⬝ᵥ killingMatrix L ℚ *ᵥ x = 0) :
+    ∀ z ∈ integralBound V, comapIdentity (isAdicCompleteIdeal u) ⬝ᵥ killingMatrix L ℂ *ᵥ z = 0 := by
   intro z hz
   unfold integralBound at hz
   induction hz using Submodule.span_induction with
@@ -230,12 +230,12 @@ theorem comapIdentityEqZero_6 (V : CoeffConstantZeroCondition n) (u : MatrixMvPo
 
 theorem matrixIdentity_1082 {κ : Type} [Fintype κ] [DecidableEq κ] (w : κ → MatrixMvPolynomialCondition n ℂ) (u : MatrixMvPolynomialCondition n ℂ)
     (hu : u ∈ Submodule.span ℂ (Set.range w)) :
-    (Matrix.of fun i j => w i ⬝ᵥ isKillingDistinct L ℂ *ᵥ w j).det • u =
-      ∑ j, (((Matrix.of fun i j => w i ⬝ᵥ isKillingDistinct L ℂ *ᵥ w j)ᵀ).adjugate *ᵥ
-        fun i => u ⬝ᵥ isKillingDistinct L ℂ *ᵥ w i) j • w j := by
+    (Matrix.of fun i j => w i ⬝ᵥ killingMatrix L ℂ *ᵥ w j).det • u =
+      ∑ j, (((Matrix.of fun i j => w i ⬝ᵥ killingMatrix L ℂ *ᵥ w j)ᵀ).adjugate *ᵥ
+        fun i => u ⬝ᵥ killingMatrix L ℂ *ᵥ w i) j • w j := by
   obtain ⟨s, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).1 hu
-  set G := Matrix.of fun i j => w i ⬝ᵥ isKillingDistinct L ℂ *ᵥ w j with hG
-  have hg : (fun i => (∑ j, s j • w j) ⬝ᵥ isKillingDistinct L ℂ *ᵥ w i) = Gᵀ *ᵥ s := by
+  set G := Matrix.of fun i j => w i ⬝ᵥ killingMatrix L ℂ *ᵥ w j with hG
+  have hg : (fun i => (∑ j, s j • w j) ⬝ᵥ killingMatrix L ℂ *ᵥ w i) = Gᵀ *ᵥ s := by
     funext i
     rw [sum_dotProduct]
     simp only [smul_dotProduct, smul_eq_mul]
@@ -247,20 +247,20 @@ theorem matrixIdentity_1082 {κ : Type} [Fintype κ] [DecidableEq κ] (w : κ �
 
 end
 
-def factorialDet_3 {n : ℕ} (L : LieLattice n) (c : ℕ) : ℕ := n.factorial * (c ^ 2 * n + 1) ^ n * (isKillingDistinct L ℤ).det.natAbs
+def factorialDet_3 {n : ℕ} (L : LieLattice n) (c : ℕ) : ℕ := n.factorial * (c ^ 2 * n + 1) ^ n * (killingMatrix L ℤ).det.natAbs
 
 section
 variable {n : ℕ} (L : LieLattice n)
 
-theorem detMemO_5 (hdk : (isKillingDistinct L ℤ).det ≠ 0) {κ : Type} [Fintype κ] [DecidableEq κ]
+theorem detMemO_5 (hdk : (killingMatrix L ℤ).det ≠ 0) {κ : Type} [Fintype κ] [DecidableEq κ]
     (w : κ → MatrixMvPolynomialCondition n ℂ) (ContainsSpecialLinearPrimeCondition : Matrix κ κ ℤ)
-    (hG : (Matrix.of fun i j => w i ⬝ᵥ isKillingDistinct L ℂ *ᵥ w j) = ContainsSpecialLinearPrimeCondition.map (Int.castRingHom ℂ))
+    (hG : (Matrix.of fun i j => w i ⬝ᵥ killingMatrix L ℂ *ᵥ w j) = ContainsSpecialLinearPrimeCondition.map (Int.castRingHom ℂ))
     (V : CoeffConstantZeroCondition n) (submoduleSpanInProof_57 : Submodule.span ℂ (Set.range w) = integralBound V) (hwV : ∀ i, w i ∈ integralBound V)
     (c : ℕ) (complexInProof_13 : ∀ i, Zd c (ad L ℂ (w i))) (b : ℕ) (O : ValuationSubring ℂ) (e : Fin n → FlipCondition n ℂ)
     (he : CompleteOrthogonalIdempotents e) (hOMembership_5 : ∀ χ, DiagonalMvPolynomialCondition O ((b : ℂ) • e χ))
     (hspImpl : ∀ s ∈ integralBound V, ad L ℂ s ∈ Submodule.span ℂ (Set.range e))
-    (a0 : MatrixMvPolynomialCondition n ℤ) (p : MatrixMvPolynomialCondition n ℚ) (hpV : p ∈ V) (hp : ∀ x ∈ V, (zeroLocusGt a0 - p) ⬝ᵥ isKillingDistinct L ℚ *ᵥ x = 0) (k : Fin n) :
-    ((((ContainsSpecialLinearPrimeCondition.det * (isKillingDistinct L ℤ).det * (b : ℤ) ^ 2 : ℤ) : ℚ) * p k : ℚ) : ℂ) ∈ O := by
+    (a0 : MatrixMvPolynomialCondition n ℤ) (p : MatrixMvPolynomialCondition n ℚ) (hpV : p ∈ V) (hp : ∀ x ∈ V, (zeroLocusGt a0 - p) ⬝ᵥ killingMatrix L ℚ *ᵥ x = 0) (k : Fin n) :
+    ((((ContainsSpecialLinearPrimeCondition.det * (killingMatrix L ℤ).det * (b : ℤ) ^ 2 : ℤ) : ℚ) * p k : ℚ) : ℂ) ∈ O := by
   choose a ha _ using fun i => sumIdentity_829 he c _ (hspImpl _ (hwV i)) (complexInProof_13 i)
   have hMulEqBy_139 : ∀ i r s, (b : ℂ) * ad L ℂ (w i) r s ∈ O := by
     intro i r s
@@ -271,17 +271,17 @@ theorem detMemO_5 (hdk : (isKillingDistinct L ℤ).det ≠ 0) {κ : Type} [Finty
     simp only [Matrix.smul_apply, smul_eq_mul] at h1
     rw [mul_left_comm]
     exact mul_mem (intCast_mem _ _) h1
-  have hValuationIdentity_9 : ∀ i m, (b : ℂ) * (isKillingDistinct L ℂ *ᵥ w i) m ∈ O := by
+  have hValuationIdentity_9 : ∀ i m, (b : ℂ) * (killingMatrix L ℂ *ᵥ w i) m ∈ O := by
     intro i m
     rw [traceCast]
     simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Finset.mul_sum]
     refine sum_mem fun r _ => sum_mem fun s _ => ?_
     rw [mul_left_comm]
     exact mul_mem (by simp only [Matrix.map_apply]; exact intCast_mem _ _) (hMulEqBy_139 i s r)
-  have hwO : ∀ i m, ((b : ℂ) * (isKillingDistinct L ℤ).det) * w i m ∈ O := by
+  have hwO : ∀ i m, ((b : ℂ) * (killingMatrix L ℤ).det) * w i m ∈ O := by
     intro i m
     have h1 := congr_fun (detEqAdjugate_4 L (w i)) m
-    set kw := isKillingDistinct L ℂ *ᵥ w i with complexInProof_8
+    set kw := killingMatrix L ℂ *ᵥ w i with complexInProof_8
     simp only [Pi.smul_apply, smul_eq_mul, mulVec, dotProduct, Matrix.map_apply, eq_intCast] at h1
     rw [mul_assoc, h1, Finset.mul_sum]
     refine sum_mem fun t _ => ?_
@@ -295,7 +295,7 @@ theorem detMemO_5 (hdk : (isKillingDistinct L ℤ).det ≠ 0) {κ : Type} [Finty
   have hadj : ((ContainsSpecialLinearPrimeCondition.map (Int.castRingHom ℂ))ᵀ).adjugate = (ContainsSpecialLinearPrimeConditionᵀ.adjugate).map (Int.castRingHom ℂ) := by
     rw [← Matrix.transpose_map, ← RingHom.mapMatrix_apply, ← RingHom.mapMatrix_apply, RingHom.map_adjugate]
   rw [hG, hdetImpl, hadj] at h1
-  set g := fun i => comapIdentity (isAdicCompleteIdeal p) ⬝ᵥ isKillingDistinct L ℂ *ᵥ w i with hgdef
+  set g := fun i => comapIdentity (isAdicCompleteIdeal p) ⬝ᵥ killingMatrix L ℂ *ᵥ w i with hgdef
   have hValuationBound_2 : ∀ i, (b : ℂ) * g i ∈ O := by
     intro i
     have h1 := comapIdentityEqZero_6 L V (zeroLocusGt a0 - p) hp (w i) (hwV i)
@@ -312,12 +312,12 @@ theorem detMemO_5 (hdk : (isKillingDistinct L ℤ).det ≠ 0) {κ : Type} [Finty
   simp only [Pi.smul_apply, smul_eq_mul, Finset.sum_apply, mulVec, dotProduct, Matrix.map_apply, eq_intCast] at h2
   have hp' : comapIdentity (isAdicCompleteIdeal p) k = (p k : ℂ) := by simp [comapIdentity, isAdicCompleteIdeal]
   rw [hp'] at h2
-  have h3 : ((((ContainsSpecialLinearPrimeCondition.det * (isKillingDistinct L ℤ).det * (b : ℤ) ^ 2 : ℤ) : ℚ) * p k : ℚ) : ℂ) =
-      ∑ j, ∑ i, ((ContainsSpecialLinearPrimeConditionᵀ.adjugate j i : ℤ) : ℂ) * ((b : ℂ) * g i) * (((b : ℂ) * (isKillingDistinct L ℤ).det) * w j k) := by
-    calc _ = ((isKillingDistinct L ℤ).det : ℂ) * (b : ℂ) ^ 2 * ((ContainsSpecialLinearPrimeCondition.det : ℂ) * (p k : ℂ)) := by
+  have h3 : ((((ContainsSpecialLinearPrimeCondition.det * (killingMatrix L ℤ).det * (b : ℤ) ^ 2 : ℤ) : ℚ) * p k : ℚ) : ℂ) =
+      ∑ j, ∑ i, ((ContainsSpecialLinearPrimeConditionᵀ.adjugate j i : ℤ) : ℂ) * ((b : ℂ) * g i) * (((b : ℂ) * (killingMatrix L ℤ).det) * w j k) := by
+    calc _ = ((killingMatrix L ℤ).det : ℂ) * (b : ℂ) ^ 2 * ((ContainsSpecialLinearPrimeCondition.det : ℂ) * (p k : ℂ)) := by
           clear * -
           generalize ContainsSpecialLinearPrimeCondition.det = x
-          generalize (isKillingDistinct L ℤ).det = y
+          generalize (killingMatrix L ℤ).det = y
           push_cast
           ring
       _ = _ := by
@@ -336,13 +336,13 @@ theorem natAbsEqPow_4 (x : ℤ) (b b' : ℕ) :
     rw [← Int.cast_natCast, h]; push_cast; ring
   push_cast; rw [h2]; ring
 
-theorem factorialDetEqZero (hdk : (isKillingDistinct L ℤ).det ≠ 0) (V : CoeffConstantZeroCondition n) (c : ℕ)
+theorem factorialDetEqZero (hdk : (killingMatrix L ℤ).det ≠ 0) (V : CoeffConstantZeroCondition n) (c : ℕ)
     (hV : integralBound V ≤ Submodule.span ℂ {z | z ∈ integralBound V ∧ Zd c (ad L ℂ z)}) (b₁ b₂ : ℕ) (hb₁ : 0 < b₁) (hb₂ : 0 < b₂)
     (hl : ∀ (l : ℕ) [Fact l.Prime], ∃ b, (b = b₁ ∨ b = b₂) ∧ ∃ O : ValuationSubring ℂ,
       (∀ q : ℚ, (q : ℂ) ∈ O → padicNorm l q ≤ 1) ∧ ∃ e : Fin n → FlipCondition n ℂ, CompleteOrthogonalIdempotents e ∧
         (∀ χ, DiagonalMvPolynomialCondition O ((b : ℂ) • e χ)) ∧ ∀ s ∈ integralBound V, ad L ℂ s ∈ Submodule.span ℂ (Set.range e)) :
     ∃ N : ℕ, 0 < N ∧ N ≤ factorialDet_3 L c ^ 2 * b₁ ^ 2 * b₂ ^ 2 ∧ ∀ a, ∃ b, zeroLocusGt b ∈ V ∧
-      ∀ x ∈ V, ((N : ℚ) • zeroLocusGt a - zeroLocusGt b) ⬝ᵥ isKillingDistinct L ℚ *ᵥ x = 0 := by
+      ∀ x ∈ V, ((N : ℚ) • zeroLocusGt a - zeroLocusGt b) ⬝ᵥ killingMatrix L ℚ *ᵥ x = 0 := by
   classical
   obtain ⟨B, hBt, hExistsLinearIndependentIntegral, hLinearIndependentEqBy⟩ := exists_linearIndependent ℂ {z | z ∈ integralBound V ∧ Zd c (ad L ℂ z)}
   have hbasisInProof : Submodule.span ℂ B = integralBound V := by
@@ -358,7 +358,7 @@ theorem factorialDetEqZero (hdk : (isKillingDistinct L ℤ).det ≠ 0) (V : Coef
   choose a0 ha0 hIsAlgClosedEqAlgebraicClosure using fun i => sumIdentity_829 he0 c _ (hSumNonnegIdentity_8 _ (hwV i)) (complexInProof_13 i)
   choose r hr hr0 using fun χ => eIdentity_28 (he0.idem χ)
   set ContainsSpecialLinearPrimeCondition : Matrix B B ℤ := Matrix.of fun i j => ∑ χ, a0 i χ * a0 j χ * (r χ : ℤ) with mvPolynomialEval_42
-  have hG : (Matrix.of fun i j => w i ⬝ᵥ isKillingDistinct L ℂ *ᵥ w j) = ContainsSpecialLinearPrimeCondition.map (Int.castRingHom ℂ) := by
+  have hG : (Matrix.of fun i j => w i ⬝ᵥ killingMatrix L ℂ *ᵥ w j) = ContainsSpecialLinearPrimeCondition.map (Int.castRingHom ℂ) := by
     ext i j; simp only [Matrix.of_apply, Matrix.map_apply, mvPolynomialEval_42, eq_intCast]; exact sumIdentity_830 L he0 r hr w a0 ha0 i j
   have hDetEqMatrix : ContainsSpecialLinearPrimeCondition.det ≠ 0 := matrixNeZero_68 L hdk r hr0 w hLinearIndependentEqBy a0 ha0
   have hDetEqBy : ContainsSpecialLinearPrimeCondition.det.natAbs ≤ n.factorial * (c ^ 2 * n + 1) ^ n := by
@@ -370,28 +370,28 @@ theorem factorialDetEqZero (hdk : (isKillingDistinct L ℤ).det ≠ 0) (V : Coef
     have h3 : (ContainsSpecialLinearPrimeCondition.det.natAbs : ℤ) ≤ ((Fintype.card B).factorial * (c ^ 2 * n) ^ Fintype.card B : ℕ) := by
       rw [Int.natCast_natAbs]; simpa [nsmul_eq_mul] using h1
     exact Int.ofNat_le.1 (h3.trans (Int.ofNat_le.2 h2))
-  have hDetIdentity_3 : (Matrix.of fun i j => w i ⬝ᵥ isKillingDistinct L ℂ *ᵥ w j).det = (ContainsSpecialLinearPrimeCondition.det : ℂ) := by
+  have hDetIdentity_3 : (Matrix.of fun i j => w i ⬝ᵥ killingMatrix L ℂ *ᵥ w j).det = (ContainsSpecialLinearPrimeCondition.det : ℂ) := by
     rw [hG, ← RingHom.mapMatrix_apply, ← RingHom.map_det]; simp
-  have hnd : ∀ v ∈ V, (∀ x ∈ V, v ⬝ᵥ isKillingDistinct L ℚ *ᵥ x = 0) → v = 0 := by
+  have hnd : ∀ v ∈ V, (∀ x ∈ V, v ⬝ᵥ killingMatrix L ℚ *ᵥ x = 0) → v = 0 := by
     intro v hvImpl hvx
     have hu : comapIdentity (isAdicCompleteIdeal v) ∈ Submodule.span ℂ (Set.range w) := by
       rw [submoduleSpanInProof_57]; exact Submodule.subset_span ⟨v, hvImpl, rfl⟩
     have h1 := matrixIdentity_1082 L w (comapIdentity (isAdicCompleteIdeal v)) hu
-    have hz : (fun i => comapIdentity (isAdicCompleteIdeal v) ⬝ᵥ isKillingDistinct L ℂ *ᵥ w i) = 0 := funext fun i => comapIdentityEqZero_6 L V v hvx _ (hwV i)
+    have hz : (fun i => comapIdentity (isAdicCompleteIdeal v) ⬝ᵥ killingMatrix L ℂ *ᵥ w i) = 0 := funext fun i => comapIdentityEqZero_6 L V v hvx _ (hwV i)
     rw [hz, mulVec_zero, hDetIdentity_3] at h1
     simp only [Pi.zero_apply, zero_smul, Finset.sum_const_zero, smul_eq_zero, Int.cast_eq_zero, hDetEqMatrix, false_or] at h1
     funext m
     have := congr_fun h1 m
     simpa [comapIdentity, isAdicCompleteIdeal] using this
-  have hx0 : ContainsSpecialLinearPrimeCondition.det * (isKillingDistinct L ℤ).det ≠ 0 := mul_ne_zero hDetEqMatrix hdk
-  obtain ⟨N, hN⟩ : ∃ N : ℕ, N = (ContainsSpecialLinearPrimeCondition.det * (isKillingDistinct L ℤ).det * (ContainsSpecialLinearPrimeCondition.det * (isKillingDistinct L ℤ).det)).natAbs * b₁ ^ 2 * b₂ ^ 2 :=
+  have hx0 : ContainsSpecialLinearPrimeCondition.det * (killingMatrix L ℤ).det ≠ 0 := mul_ne_zero hDetEqMatrix hdk
+  obtain ⟨N, hN⟩ : ∃ N : ℕ, N = (ContainsSpecialLinearPrimeCondition.det * (killingMatrix L ℤ).det * (ContainsSpecialLinearPrimeCondition.det * (killingMatrix L ℤ).det)).natAbs * b₁ ^ 2 * b₂ ^ 2 :=
     ⟨_, rfl⟩
   refine ⟨N, ?_, ?_, fun a => ?_⟩
-  · have : 0 < (ContainsSpecialLinearPrimeCondition.det * (isKillingDistinct L ℤ).det * (ContainsSpecialLinearPrimeCondition.det * (isKillingDistinct L ℤ).det)).natAbs := Int.natAbs_pos.2 (mul_ne_zero hx0 hx0)
+  · have : 0 < (ContainsSpecialLinearPrimeCondition.det * (killingMatrix L ℤ).det * (ContainsSpecialLinearPrimeCondition.det * (killingMatrix L ℤ).det)).natAbs := Int.natAbs_pos.2 (mul_ne_zero hx0 hx0)
     rw [hN]; positivity
   · rw [hN]; unfold factorialDet_3
     rw [Int.natAbs_mul, Int.natAbs_mul]
-    calc _ = (ContainsSpecialLinearPrimeCondition.det.natAbs * (isKillingDistinct L ℤ).det.natAbs) ^ 2 * b₁ ^ 2 * b₂ ^ 2 := by ring
+    calc _ = (ContainsSpecialLinearPrimeCondition.det.natAbs * (killingMatrix L ℤ).det.natAbs) ^ 2 * b₁ ^ 2 * b₂ ^ 2 := by ring
       _ ≤ _ := by gcongr
   · obtain ⟨p, hpV, hp⟩ := subEqZero_18 L V hnd (zeroLocusGt a)
     have hLogBound_45 : ∀ k, ∃ z : ℤ, (N : ℚ) * p k = z := by
@@ -400,8 +400,8 @@ theorem factorialDetEqZero (hdk : (isKillingDistinct L ℤ).det ≠ 0) (V : Coef
       intro l _
       obtain ⟨b, hb, O, hO, e, he, hOMembership_5, hspImpl⟩ := hl l
       have h1 := hO _ (detMemO_5 L hdk w ContainsSpecialLinearPrimeCondition hG V submoduleSpanInProof_57 hwV c complexInProof_13 b O e he hOMembership_5 hspImpl a p hpV hp k)
-      have h2 : ∃ b' : ℕ, (N : ℚ) = ((ContainsSpecialLinearPrimeCondition.det * (isKillingDistinct L ℤ).det * (b : ℤ) ^ 2 : ℤ) : ℚ) *
-          ((ContainsSpecialLinearPrimeCondition.det * (isKillingDistinct L ℤ).det * (b' : ℤ) ^ 2 : ℤ) : ℚ) := by
+      have h2 : ∃ b' : ℕ, (N : ℚ) = ((ContainsSpecialLinearPrimeCondition.det * (killingMatrix L ℤ).det * (b : ℤ) ^ 2 : ℤ) : ℚ) *
+          ((ContainsSpecialLinearPrimeCondition.det * (killingMatrix L ℤ).det * (b' : ℤ) ^ 2 : ℤ) : ℚ) := by
         rw [hN]
         rcases hb with rfl | rfl
         · exact ⟨b₂, natAbsEqPow_4 _ _ _⟩

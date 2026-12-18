@@ -15,7 +15,7 @@ noncomputable section
 private lemma coreGtPow (F : ℂ → ℂ) (c : ℕ → ℂ) (m a b : ℕ) (Q A : ℝ)
     (hF : Core.DifferentiableExpCondition_3 F c m a b Q) (hA : 0 < A) (hOneLeMul_3 : 1 ≤ Q * A) :
     Core.DifferentiableExpCondition_3 (fun s => F s * ((A : ℝ) : ℂ) ^ (s / 2)) c m a b (Q * A) := by
-  obtain ⟨hdiff, ⟨C, hC⟩, hzeroImpl, hQ, hcoefImpl, differentiableOnEqExp⟩ := hF
+  obtain ⟨hdiff, ⟨C, hC⟩, hzeroImpl, hQ, hcoefImpl, argumentInProof_397⟩ := hF
   have hE : ∀ s : ℂ, ((A : ℝ) : ℂ) ^ (s / 2) = Complex.exp ((Real.log A : ℂ) * (s / 2)) := by
     intro s
     rw [Complex.cpow_def_of_ne_zero (by exact_mod_cast hA.ne'), Complex.ofReal_log hA.le]
@@ -93,7 +93,7 @@ private lemma coreGtPow (F : ℂ → ℂ) (c : ℕ → ℂ) (m a b : ℕ) (Q A :
     have hExpIdentity_104 : (fun s => F s * Complex.exp ((Real.log A : ℂ) * (s / 2))) =
         F * (fun s : ℂ => Complex.exp ((Real.log A : ℂ) * (s / 2))) := rfl
     rw [hExpIdentity_104, logDeriv_mul (f := F) (g := fun s : ℂ => Complex.exp ((Real.log A : ℂ) * (s / 2))) s hFs
-      (Complex.exp_ne_zero _) (hdiff s) (hDifferentiableIdentity_7 s), differentiableOnEqExp s hs, logDeriv_apply, (detFinThree_13 s).deriv]
+      (Complex.exp_ne_zero _) (hdiff s) (hDifferentiableIdentity_7 s), argumentInProof_397 s hs, logDeriv_apply, (detFinThree_13 s).deriv]
     have hAevalGtElim : Q ≠ 0 := by linarith
     unfold Core.logLogDeriv
     rw [Real.log_mul hAevalGtElim hA.ne']

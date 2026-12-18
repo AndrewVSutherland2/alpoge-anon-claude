@@ -84,7 +84,7 @@ theorem flatIdentity_5 [Nonempty ρ] (C : LiouvilleFlatCertificate) (hs : s.IsAd
   classical
   obtain ⟨K, hK⟩ := inlInrIdentity_2 C hs
   refine ⟨1 + K * (|K₀| + ∑ i, |s.β i| + 2), fun j L hj hL h0 => ?_⟩
-  obtain ⟨n, τ, ht, differentiableOnEqExp⟩ := logBound_82 (L := L) (polynomialGNonneg C.F.toTensorValuation (inlInr_8 E j L)) hs hj
+  obtain ⟨n, τ, ht, argumentInProof_397⟩ := logBound_82 (L := L) (polynomialGNonneg C.F.toTensorValuation (inlInr_8 E j L)) hs hj
     (by linarith) K
   have hn : (0 : ℝ) < n := Nat.cast_pos.2 ht.pos
   have hD := ht.sumBound_96 (by linarith) h0

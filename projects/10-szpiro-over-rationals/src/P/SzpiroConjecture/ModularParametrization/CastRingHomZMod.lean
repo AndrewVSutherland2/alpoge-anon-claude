@@ -190,7 +190,7 @@ private theorem cardLeMax [IsAlgClosed K] (φ : K →ₐ[ZMod p] K) (hφ : ∀ z
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, one_mul] at h1
     simp only [hfdefImpl, eval_sub, eval_mul, eval_C, eval_map_algebraMap]
     rw [← h1, sub_self]
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     intro hf
     have hMatrixBound_9 : N.map (algebraMap (ZMod p) K) = C r * D.map (algebraMap (ZMod p) K) :=
       sub_eq_zero.mp hf
@@ -222,7 +222,7 @@ private theorem cardLeMax [IsAlgClosed K] (φ : K →ₐ[ZMod p] K) (hφ : ∀ z
             _ = 0 := h0)
       rw [spanIdentity_52, ← addIdentity_7, h3, mapNegSmulNegEq_2, addIdentity_7, T.2, T'.2, add_zero, neg_zero]
   have hmem : ∀ T, ξ T ∈ f.roots.toFinset := fun T =>
-    Multiset.mem_toFinset.mpr ((mem_roots rEqZero).mpr (oneLeExpExp T))
+    Multiset.mem_toFinset.mpr ((mem_roots argumentInProof_438).mpr (oneLeExpExp T))
   have hfin : Nat.card {T // baseChangeToAffine_3 E φ s 1 0 T = 0} ≤ f.natDegree :=
     calc Nat.card {T // baseChangeToAffine_3 E φ s 1 0 T = 0} ≤ Nat.card f.roots.toFinset :=
           Nat.card_le_card_of_injective (fun T => ⟨ξ T, hmem T⟩)

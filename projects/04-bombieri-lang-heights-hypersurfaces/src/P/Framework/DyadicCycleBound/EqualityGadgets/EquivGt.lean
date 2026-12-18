@@ -21,9 +21,9 @@ open LamEquivCondition
 private def LocPosCondition_2 {H G : Type} [Fintype H] [Fintype G] [AddCommGroup H] (g : G → H) (m c₀ : ℕ) : Prop :=
   ∀ (E : Type) [Fintype E] (loc : E → H), ∃ (pos : ℕ → E → H) (mv : ℕ → E → Option G),
     pos 0 = loc ∧ (∀ i e, pos (i + 1) e = pos i e + (mv i e).elim 0 g) ∧
-    card G * ∑ u, ∑ o, (∑ i : Fin m, subgroupEquivEval fun e => pos i e = u ∧ mv i e = some o) ^ 2 ≤
-      2 * (1000 * ∑ u, subgroupEquivEval (loc · = u) ^ 2 + c₀) ∧
-    ∀ v, card H * subgroupEquivEval (pos m · = v) ^ 2 ≤ 1000 * ∑ u, subgroupEquivEval (loc · = u) ^ 2 + c₀
+    card G * ∑ u, ∑ o, (∑ i : Fin m, countSatisfying fun e => pos i e = u ∧ mv i e = some o) ^ 2 ≤
+      2 * (1000 * ∑ u, countSatisfying (loc · = u) ^ 2 + c₀) ∧
+    ∀ v, card H * countSatisfying (pos m · = v) ^ 2 ≤ 1000 * ∑ u, countSatisfying (loc · = u) ^ 2 + c₀
 
 private lemma existsZModLoc {k a : ℕ} (hk : k ≤ a * a) :
     ∃ (g : Fin (2 * 4 ^ a) → zMod k) (m c₀ : ℕ), LocPosCondition_2 g m c₀ := by
@@ -45,18 +45,18 @@ private lemma equivGt_4 {H G : Type} [Fintype H] [Fintype G] [AddCommGroup H] {g
   refine ⟨(8 * m + 9) + h * (t + 2) + (2 * c₀ + C ^ 2 * (2 * c₀ + 2 * (h * t ^ 2))), fun J _ a b => ?_⟩
   obtain ⟨pos, mv, start, step, load, top⟩ := hb (J × Bool) fun e => cond e.2 a b e.1
   obtain ⟨c, hc⟩ := cardBound_97 (pos m)
-  obtain ⟨v, -, hvImpl⟩ := exists_max_image univ (fun v => subgroupEquivEval (pos m · = v)) univ_nonempty
-  obtain ⟨r, r₁, r₂⟩ := vLeSum (subgroupEquivEval (pos m · = v) + 2 * (h * h)) h0 hβ
+  obtain ⟨v, -, hvImpl⟩ := exists_max_image univ (fun v => countSatisfying (pos m · = v)) univ_nonempty
+  obtain ⟨r, r₁, r₂⟩ := vLeSum (countSatisfying (pos m · = v) + 2 * (h * h)) h0 hβ
   rw [add_assoc, ← ht] at r₂
   rw [← hh] at hc top
   obtain ⟨s, inj, hs⟩ := cardLeN (p := pos m) (c := fun e => c e.1) (r := r) (β := β) fun u w =>
     Nat.le_of_mul_le_mul_left ((hc u w).trans ((Nat.add_le_add_right (hvImpl u (mem_univ _)) _).trans r₁)) h0
-  have topIdentity : ∀ p : J × Bool → Prop, subgroupEquivEval p ≤ 2 * card J := fun p => (card_le_univ _).trans (by simp [mul_comm])
+  have topIdentity : ∀ p : J × Bool → Prop, countSatisfying p ≤ 2 * card J := fun p => (card_le_univ _).trans (by simp [mul_comm])
   have cells : h * (h * (r * β)) ≤ h * (t + 2) * (card J + 1) := by
     have := topIdentity (pos m · = v)
     rw [mul_assoc h (t + 2)]
     exact Nat.mul_le_mul_left _ (by nlinarith)
-  refine ⟨r, fun p => ∑ i : Fin m, subgroupEquivEval fun e => pos i e = p.1 ∧ mv i e = some p.2, ?_, fun p => ?_, ?_,
+  refine ⟨r, fun p => ∑ i : Fin m, countSatisfying fun e => pos i e = p.1 ∧ mv i e = some p.2, ?_, fun p => ?_, ?_,
     fun 𝓦 Λ cl hContinuousEqContinuousOfFinite => ?_⟩
   ·
     have : r ≤ h * (h * (r * β)) := (Nat.le_mul_of_pos_right r hβ).trans
@@ -64,7 +64,7 @@ private lemma equivGt_4 {H G : Type} [Fintype H] [Fintype G] [AddCommGroup H] {g
     simp only [add_mul _ _ (card J + 1)]
     omega
   ·
-    have : ∑ i : Fin m, subgroupEquivEval (fun e => pos i e = p.1 ∧ mv i e = some p.2) ≤ (8 * m + 9) * (card J + 1) := by
+    have : ∑ i : Fin m, countSatisfying (fun e => pos i e = p.1 ∧ mv i e = some p.2) ≤ (8 * m + 9) * (card J + 1) := by
       refine (sum_le_card_nsmul _ _ _ fun _ _ => topIdentity _).trans ?_
       rw [card_univ, Fintype.card_fin, smul_eq_mul]
       nlinarith
@@ -75,8 +75,8 @@ private lemma equivGt_4 {H G : Type} [Fintype H] [Fintype G] [AddCommGroup H] {g
     have hQ := condLeSum a b
     have hvImpl := top v
     rw [← hh]
-    generalize ∑ u, subgroupEquivEval (a · = u) ^ 2 + ∑ u, subgroupEquivEval (b · = u) ^ 2 = Z at *
-    have := Nat.mul_le_mul_left (C ^ 2) (by omega : 2 * (h * subgroupEquivEval (pos m · = v) ^ 2) + 2 * (h * t ^ 2) ≤
+    generalize ∑ u, countSatisfying (a · = u) ^ 2 + ∑ u, countSatisfying (b · = u) ^ 2 = Z at *
+    have := Nat.mul_le_mul_left (C ^ 2) (by omega : 2 * (h * countSatisfying (pos m · = v) ^ 2) + 2 * (h * t ^ 2) ≤
       4000 * Z + (2 * c₀ + 2 * (h * t ^ 2)))
     rw [mul_add _ (4000 * Z)] at this
     rw [add_mul, mul_assoc (C ^ 2)]

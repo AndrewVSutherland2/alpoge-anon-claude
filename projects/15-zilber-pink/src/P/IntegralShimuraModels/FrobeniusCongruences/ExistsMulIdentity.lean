@@ -1,5 +1,5 @@
 import P.IntegralShimuraModels.FrobeniusCongruences.DetBound
-import P.IntegralShimuraModels.FrobeniusCongruences.SubgroupEquivEval
+import P.IntegralShimuraModels.FrobeniusCongruences.RhoHCosetCoverAndConjMem
 
 set_option autoImplicit false
 noncomputable section
@@ -64,7 +64,7 @@ theorem existsMulIdentity {F : ℕ → ℕ} (grImpl : PureShimuraBounds.submodul
     have i₀ : E₁ * E₀ = 1 := inj (Matrix.map_mul.trans (i.trans (Matrix.map_one _ rfl rfl).symm))
     have e₀ : ρ.ω.map Int.cast = E₀ * diagonal (fun j => a₀ (t j).1) * E₁ := inj (hCastEqDiagonal.trans (by
       simp only [Matrix.map_mul, diagonal_map (map_zero _)]; rfl))
-    have detBound : ∀ (R : Type) [CommRing R], (isKillingDistinct D.L R).det = (isKillingDistinct D.L ℤ).det := fun R _ => (Int.cast_det _).symm
+    have detBound : ∀ (R : Type) [CommRing R], (killingMatrix D.L R).det = (killingMatrix D.L ℤ).det := fun R _ => (Int.cast_det _).symm
     obtain ⟨W, w1Impl, w2Impl, submoduleExpSym⟩ := xMemW_4 ι (ω := ρ.ω.map Int.cast) (E := E₀.map (residue _)) (E' := E₁.map (residue _))
       (a := fun j => residue _ (a₀ (t j).1)) (residue _ (a₀ σ)) (by rw [← Matrix.map_mul, i₀, Matrix.map_one _ (map_zero _) (map_one _)])
       (by rw [← diagonal_map (map_zero _), ← Matrix.map_mul, ← Matrix.map_mul, ← e₀]; ext; simp)
@@ -77,18 +77,18 @@ theorem existsMulIdentity {F : ℕ → ℕ} (grImpl : PureShimuraBounds.submodul
         rw [detBound, e, Int.cast_mul, Int.cast_natCast]; exact smImpl (intCast_mem _ m) l))
     obtain ⟨ln, S, s1, s2⟩ := c3Impl _ p _ W (by omega) matrixCastEq w1Impl w2Impl
     have p0 : (p : ℚ) ≠ 0 := Nat.cast_ne_zero.2 hp.ne_zero
-    have matrixInProof_58 : ∀ {B B' : FlipCondition D.n ℤ} {β β'}, isAlgebraicIff B = (p : ℚ) • β → isAlgebraicIff B' = (p : ℚ) • β' → isAlgebraicIff (Bᵀ * isKillingDistinct D.L ℤ * B') = (p ^ 2 : ℚ) • (βᵀ * isKillingDistinct D.L ℚ * β') :=
+    have matrixInProof_58 : ∀ {B B' : FlipCondition D.n ℤ} {β β'}, isAlgebraicIff B = (p : ℚ) • β → isAlgebraicIff B' = (p : ℚ) • β' → isAlgebraicIff (Bᵀ * killingMatrix D.L ℤ * B') = (p ^ 2 : ℚ) • (βᵀ * killingMatrix D.L ℚ * β') :=
       fun {B B' β β'} e e' => by
         rw [mulIdentity_7, mulIdentity_7, show isAlgebraicIff Bᵀ = (isAlgebraicIff B)ᵀ from rfl, e, e', transpose_smul, smul_mul_assoc, smul_mul_smul_comm, pow_two]; rfl
-    let subalgebraInProof_5 := fun β s => μ β ∈ ρ.H v.V p M σ ∧ ∃ B, isAlgebraicIff B = (p : ℚ) • μ β ∧ expSym (p ^ 2) (Bᵀ * isKillingDistinct D.L ℤ * B) 0 ∧
+    let subalgebraInProof_5 := fun β s => μ β ∈ ρ.H v.V p M σ ∧ ∃ B, isAlgebraicIff B = (p : ℚ) • μ β ∧ expSym (p ^ 2) (Bᵀ * killingMatrix D.L ℤ * B) 0 ∧
       ∃ u : MatrixMvPolynomialCondition D.n (ZMod p), u ≠ 0 ∧ B.map Int.cast = vecMulVec s u
     have A : ∀ β, μ β ∈ ρ.H v.V p M σ → ∃ s ∈ S, subalgebraInProof_5 β s := fun β h => by
       obtain ⟨b, -, -, e, n⟩ := eqvIff.1 h
       obtain ⟨-, b1Impl, b2Impl, -, ⟨B, eB⟩, -⟩ := addIff_2.1 b
-      have o : Bᵀ * isKillingDistinct D.L ℤ * B = (p : ℤ) ^ 2 • isKillingDistinct D.L ℤ := injectiveInProof_5 (by rw [matrixInProof_58 eB eB, L.MvPolynomialIsHomogeneousCondition.isKillingDistinct b2Impl.1 b1Impl, matrixMapInjectiveEq]; push_cast; rfl)
+      have o : Bᵀ * killingMatrix D.L ℤ * B = (p : ℤ) ^ 2 • killingMatrix D.L ℤ := injectiveInProof_5 (by rw [matrixInProof_58 eB eB, L.MvPolynomialIsHomogeneousCondition.isKillingDistinct b2Impl.1 b1Impl, matrixMapInjectiveEq]; push_cast; rfl)
       let x := fun j i => (B i j : ZMod p)
-      have x0 : ∀ j j', x j ⬝ᵥ isKillingDistinct D.L (ZMod p) *ᵥ x j' = 0 := fun j j' => by
-        simpa [mul_apply, mulVec, dotProduct, isKillingDistinct, x, -zsmul_eq_mul] using congrArg (Int.cast : ℤ → ZMod p) (congrFun₂ ((mul_assoc Bᵀ _ B).symm.trans o :) j j')
+      have x0 : ∀ j j', x j ⬝ᵥ killingMatrix D.L (ZMod p) *ᵥ x j' = 0 := fun j j' => by
+        simpa [mul_apply, mulVec, dotProduct, killingMatrix, x, -zsmul_eq_mul] using congrArg (Int.cast : ℤ → ZMod p) (congrFun₂ ((mul_assoc Bᵀ _ B).symm.trans o :) j j')
       have eCImpl : B.map Int.cast = (p : ℂ) • idealEqFinrank (μ β) := (castIdentity B).symm.trans (eB ▸ Matrix.ext fun _ _ => by simp)
       have cardSubmodule : ∀ j, x j ∈ W := fun j => submoduleExpSym _ (funext fun y => by
         have := (isLocalRingIffValuation ((((ρ.ω * B) y j : ℤ) : v.V) - a₀ σ * ((B y j : ℤ) : v.V))).2 (Eq.trans_lt (congrArg _ (by
@@ -104,16 +104,16 @@ theorem existsMulIdentity {F : ℕ → ℕ} (grImpl : PureShimuraBounds.submodul
       obtain ⟨s, m, c, e⟩ := s2 _ (cardSubmodule j) (x0 j j) x1
       choose c' e' using fun j' => ln _ (cardSubmodule j) _ (cardSubmodule j') x1 (x0 j j) (x0 j j') (x0 j' j')
       have z : ∀ j' y, x j' y = s y * (c' j' * c) := fun j' y => by rw [e' j', e]; simp only [Pi.smul_apply, smul_eq_mul]; ring
-      exact ⟨s, m, h, B, eB, fun y y' => ⟨isKillingDistinct D.L ℤ y y', by simp [o, -zsmul_eq_mul]⟩, fun j => c' j * c,
+      exact ⟨s, m, h, B, eB, fun y y' => ⟨killingMatrix D.L ℤ y y', by simp [o, -zsmul_eq_mul]⟩, fun j => c' j * c,
         fun q => x1 (funext fun y => by rw [z, show c' j * c = 0 from congrFun q j, mul_zero]; rfl), Matrix.ext fun y j' => z j' y⟩
     have B : ∀ β β' s, subalgebraInProof_5 β s → subalgebraInProof_5 β' s → ColDetAbsoluteValueColData v.V.toSubring (idealEqFinrank ((μ β)⁻¹ * μ β')) := by
       rintro β β' s ⟨h, B, e, b⟩ ⟨-, B', e', b'⟩
       choose Z z using topEquivFin _ p _ B B' s hp (by omega) matrixCastEq (by rintro _ (rfl | rfl); exacts [b, b'])
-      have o : isAlgebraicIff (of Z) = (μ β)ᵀ * isKillingDistinct D.L ℚ * μ β' := Matrix.ext fun x y => mul_left_cancel₀ (pow_ne_zero 2 p0) (by
+      have o : isAlgebraicIff (of Z) = (μ β)ᵀ * killingMatrix D.L ℚ * μ β' := Matrix.ext fun x y => mul_left_cancel₀ (pow_ne_zero 2 p0) (by
         simpa using (congrArg (Int.cast : ℤ → ℚ) ((z x y).symm.trans (sub_zero _))).trans (congrFun₂ (matrixInProof_58 e e') x y))
       refine toSubringInProof k ?_
       have := castInProof_12 (S := v.V.toSubring) (of Z)
-      rwa [o, castEqMatrix, castEqMatrix, show idealEqFinrank (isKillingDistinct D.L ℚ) = isKillingDistinct D.L ℂ from Matrix.ext fun _ _ => Rat.cast_intCast _,
+      rwa [o, castEqMatrix, castEqMatrix, show idealEqFinrank (killingMatrix D.L ℚ) = killingMatrix D.L ℂ from Matrix.ext fun _ _ => Rat.cast_intCast _,
         show idealEqFinrank (μ β)ᵀ = (idealEqFinrank (μ β))ᵀ from rfl, ← mulIdentity_83 h.1, mul_assoc, ← castEqMatrix] at this
     choose! y hy using fun s (h : ∃ β, subalgebraInProof_5 β s) => h
     refine ⟨S.image y, Finset.card_image_le.trans s1, fun β h => ?_⟩

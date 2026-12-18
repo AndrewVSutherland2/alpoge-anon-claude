@@ -29,7 +29,7 @@ theorem lamInProof_34 (𝒰 : Ultrafilter ℕ) (h𝒰 : (𝒰 : Filter ℕ) ≤ 
     (hlam : Tendsto lam 𝒰 atTop) (hu : ∃ c : ℝ, ∀ᶠ J in (𝒰 : Filter ℕ), (lam J : ℝ) ^ 2 ≤ c * Real.log (u J)) :
     Nonempty (d.UltrafilterLamPlaceClsData 𝒰 u lam) := by
   let σ : UltrafilterFilterAtTopExpNonnegData := ⟨𝒰, h𝒰, fun J => lam J * Real.log (u J), tendstoGtLam_20 hlam hu⟩
-  have hl : SubMatrixWordWordData.SignIdentityWittVectorCondition σ lam := ⟨hlam, hu.imp fun c hc => hc.mono fun J hJImpl =>
+  have hl : SubMatrixWordWordData.ScaleGrowth σ lam := ⟨hlam, hu.imp fun c hc => hc.mono fun J hJImpl =>
     (show (lam J : ℝ) ^ 3 ≤ c * (lam J * Real.log (u J)) by
       nlinarith [mul_le_mul_of_nonneg_left hJImpl (Nat.cast_nonneg (lam J) : (0 : ℝ) ≤ lam J)])⟩
   obtain ⟨subalgebraInProof_9⟩ := (SubMatrixWordWordData.linearIndependentEqInl d σ).localResolutionDataNeZero_2

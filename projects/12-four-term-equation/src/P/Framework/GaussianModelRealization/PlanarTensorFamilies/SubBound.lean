@@ -38,7 +38,7 @@ theorem aevalIffNegZero (h : TagMatrixCondition_4 F r) (hx : TagCondition I x)
     · rw [neg_zero, onePointIdentity_2]
       exact aevalIff_13
     · cases o
-      · change ((cMFieldProperties_2 I j PartitionPath.zero).up 0).MvPolynomialLenData
+      · change ((sampleFamily I j PartitionPath.zero).up 0).MvPolynomialLenData
         rw [onePointIdentity_2]
         exact aevalIff_13
       · exact eqvInProof_2 _
@@ -63,7 +63,7 @@ theorem chainGtPowIdentity (hm : ExpMulCondition F F') (h : TagMatrixCondition_4
     · funext o
       cases o <;> rfl
     · funext _
-      simp [Tag.existsCharZeroIsAlgClosed]
+      simp [Tag.neg]
 
 theorem subBound_20 {σ : ℝ} (hσ : 0 < σ) (b : ℝ) : gaussianRealReal_2 σ b ≤ 1 - gaussianRealReal_2 σ (-b) := by
   have hmeas : MeasurableSet {z : ℝ | -b ≤ σ * z} := measurableSet_le measurable_const (by fun_prop)

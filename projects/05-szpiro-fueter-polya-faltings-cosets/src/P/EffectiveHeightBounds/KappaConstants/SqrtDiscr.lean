@@ -246,7 +246,7 @@ theorem finrankPosHNpos (hC : NumberFieldFinrankCondition_185) : NumberFieldFinr
   set s : ℝ := (kappa8 N q : ℝ) with hs
   set A : ℝ := (kappa11 N q d t : ℝ) with hA
   have hMvPolynomialIdentity_6 : A = 2 * d * N ^ 2 * (l + s) + 1 := by simp [hA, hl, hs, kappa11]
-  have hAlgebraMapNeZero : 0 ≤ l := Nat.cast_nonneg _
+  have argumentInProof_405 : 0 ≤ l := Nat.cast_nonneg _
   have hByIdentity_90 : 4 ≤ s := by
     have : (4 : ℝ) ≤ (kappa8 N q : ℝ) := by
       unfold kappa8; push_cast
@@ -265,25 +265,25 @@ theorem finrankPosHNpos (hC : NumberFieldFinrankCondition_185) : NumberFieldFinr
   have hN2 : (N : ℝ) ≤ 2 * d * N ^ 2 := by linarith
   have hPowIdentity_170 : 0 ≤ (d : ℝ) * N ^ 2 := by positivity
   have hPowEqMulLeMulOfNonnegRight_5 : (N : ℝ) * (l + s) ≤ 2 * d * N ^ 2 * (l + s) := mul_le_mul_of_nonneg_right hN2 (by linarith)
-  have hGLeLamIdentity : l * N ≤ l * (2 * d * N ^ 2) := mul_le_mul_of_nonneg_left hN2 hAlgebraMapNeZero
+  have hGLeLamIdentity : l * N ≤ l * (2 * d * N ^ 2) := mul_le_mul_of_nonneg_left hN2 argumentInProof_405
   have hPowEqBy_119 : 4 * ((d : ℝ) * N ^ 2) ≤ (d : ℝ) * N ^ 2 * s := by
     have := mul_le_mul_of_nonneg_left hByIdentity_90 hPowIdentity_170
     linarith
-  have hPowEqMulNonneg_6 : 0 ≤ (d : ℝ) * N ^ 2 * l := mul_nonneg hPowIdentity_170 hAlgebraMapNeZero
+  have hPowEqMulNonneg_6 : 0 ≤ (d : ℝ) * N ^ 2 * l := mul_nonneg hPowIdentity_170 argumentInProof_405
   have hPowEqMulLeMulOfNonnegLeft_4 : (d : ℝ) * N ≤ d * N ^ 2 := mul_le_mul_of_nonneg_left fN (by linarith)
   have hNsImpl : 0 ≤ (N : ℝ) * s := mul_nonneg hNpos.le (by linarith)
   have hA1 : 1 ≤ A := by rw [hMvPolynomialIdentity_6]; linarith
   have submonoidInProof : ∀ w, 1 ≤ A - infPlaceExponentTerm q t (c w) := fun w => by
-    have := mul_le_mul_of_nonneg_left (hSLeMul w) hAlgebraMapNeZero
+    have := mul_le_mul_of_nonneg_left (hSLeMul w) argumentInProof_405
     rw [hg, hMvPolynomialIdentity_6]
     linarith
   have G2 : ∀ w, 1 ≤ A + infPlaceExponentTerm q t (c w) := fun w => by
-    have := mul_le_mul_of_nonneg_left (hSge w) hAlgebraMapNeZero
+    have := mul_le_mul_of_nonneg_left (hSge w) argumentInProof_405
     rw [hg, hMvPolynomialIdentity_6]
     linarith
   have MvPolynomialIdealCondition : ∀ w v, infPlaceExponentTerm q t (c w) - infPlaceExponentTerm q t (c v) ≤ 2 * A - 1 := fun w v => by
-    have h1 := mul_le_mul_of_nonneg_left (hSLeMul w) hAlgebraMapNeZero
-    have h2 := mul_le_mul_of_nonneg_left (hSge v) hAlgebraMapNeZero
+    have h1 := mul_le_mul_of_nonneg_left (hSLeMul w) argumentInProof_405
+    have h2 := mul_le_mul_of_nonneg_left (hSge v) argumentInProof_405
     rw [hg, hg, hMvPolynomialIdentity_6]
     linarith
   have subgroupInProof_6 : ∀ w i, 2 ≤ 2 * A + c w i := fun w i => by

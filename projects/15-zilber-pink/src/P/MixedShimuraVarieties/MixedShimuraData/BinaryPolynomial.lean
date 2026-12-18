@@ -13,13 +13,13 @@ theorem mvPolynomialIdentity_15 [Fintype b] (A : Matrix a b ℚ) (B : Matrix b c
   Matrix.map_mul (f := Rat.castHom R)
 theorem mvPolynomialEqOne [DecidableEq a] : mvPolynomialInProof_5 R (1 : Matrix a a ℚ) = 1 := Matrix.map_one _ Rat.cast_zero Rat.cast_one
 theorem mvPolynomialEqA (A : Matrix a b ℚ) : mvPolynomialInProof_5 ℚ A = A := rfl
-theorem xIdentity_38 (x : MatrixMvPolynomialCondition n ℚ) : ofRealIdentity_3 ℚ x = x := rfl
+theorem xIdentity_38 (x : MatrixMvPolynomialCondition n ℚ) : cast ℚ x = x := rfl
 theorem mapMatrixEqMvPolynomial (f : R →+* R') (A : Matrix a b ℚ) : (mvPolynomialInProof_5 R A).map f = mvPolynomialInProof_5 R' A := Matrix.ext fun _ _ => map_ratCast f _
-theorem mapRatCastMatrixEq_2 (f : R →+* R') (x : MatrixMvPolynomialCondition n ℚ) : f ∘ ofRealIdentity_3 R x = ofRealIdentity_3 R' x := funext fun _ => map_ratCast f _
-theorem mvPolynomialIdentity_34 (A : Matrix a (Fin n) ℚ) (x : MatrixMvPolynomialCondition n ℚ) : mvPolynomialInProof_5 R A *ᵥ ofRealIdentity_3 R x = fun i => ((A *ᵥ x) i : R) :=
+theorem mapRatCastMatrixEq_2 (f : R →+* R') (x : MatrixMvPolynomialCondition n ℚ) : f ∘ cast R x = cast R' x := funext fun _ => map_ratCast f _
+theorem mvPolynomialIdentity_34 (A : Matrix a (Fin n) ℚ) (x : MatrixMvPolynomialCondition n ℚ) : mvPolynomialInProof_5 R A *ᵥ cast R x = fun i => ((A *ᵥ x) i : R) :=
   funext fun i => ((Rat.castHom R).map_mulVec A x i).symm
 theorem algebraMapIdentity_2 (f : R →+* R') (x : MatrixMvPolynomialCondition n R) : (ad L R x).map f = ad L R' (f ∘ x) := by ext; simp [ad, Matrix.sum_apply]
-theorem mvPolynomialIdentity_79 : mvPolynomialInProof_5 R (isKillingDistinct L ℚ) = isKillingDistinct L R := by ext; simp [mvPolynomialInProof_5, isKillingDistinct]
+theorem mvPolynomialIdentity_79 : mvPolynomialInProof_5 R (killingMatrix L ℚ) = killingMatrix L R := by ext; simp [mvPolynomialInProof_5, killingMatrix]
 theorem mEqN {M N : Matrix a b R} (h : ∀ φ : R →ₗ[ℚ] ℚ, M.map φ = N.map φ) : M = N := Matrix.ext fun i j =>
   sub_eq_zero.1 ((Module.forall_dual_apply_eq_zero_iff ℚ _).1 fun φ => by
     rw [map_sub, sub_eq_zero]; exact congrFun (congrFun (h φ) i) j)
@@ -37,13 +37,13 @@ theorem matrixIdentityMapNegEq (x : MatrixMvPolynomialCondition n R) : (ad L R x
   ext; simp [ad, Matrix.sum_apply, mul_comm (x _), ← zsmul_eq_mul, mul_comm (φ _)]
 theorem mvPolynomialIdentity_39 (t : R) (A : Matrix a b ℚ) : (t • mvPolynomialInProof_5 R A).map φ = φ t • A := by
   ext; simp [mvPolynomialInProof_5, mul_comm t, ← Rat.smul_def, mul_comm (φ _)]
-theorem dotProductMulCommEq (x : MatrixMvPolynomialCondition n R) (u : MatrixMvPolynomialCondition n ℚ) : φ (x ⬝ᵥ ofRealIdentity_3 R u) = (φ ∘ x) ⬝ᵥ u := by
-  simp [dotProduct, ofRealIdentity_3, mul_comm (x _), ← Rat.smul_def, mul_comm (φ _)]
+theorem dotProductMulCommEq (x : MatrixMvPolynomialCondition n R) (u : MatrixMvPolynomialCondition n ℚ) : φ (x ⬝ᵥ cast R u) = (φ ∘ x) ⬝ᵥ u := by
+  simp [dotProduct, cast, mul_comm (x _), ← Rat.smul_def, mul_comm (φ _)]
 end
 
 section
 variable (D R)
-def W : FlipCondition n R := ad D.L R (ofRealIdentity_3 R D.w)
+def W : FlipCondition n R := ad D.L R (cast R D.w)
 def subgroupEquiv_4 : FlipCondition n R := (2 : R)⁻¹ • ((W D R - 1) * (W D R - 2))
 def colIdentityMemValuationSubring : FlipCondition n R := W D R * (2 - W D R)
 def weightTwoProjector : FlipCondition n R := (2 : R)⁻¹ • (W D R * (W D R - 1))
@@ -52,7 +52,7 @@ def G (k : ℕ) : Submodule R (MatrixMvPolynomialCondition n R) where
   add_mem' := fun h h' => (mulVec_add _ _ _).trans ((congrArg₂ (· + ·) h h').trans (smul_add _ _ _).symm)
   zero_mem' := (mulVec_zero _).trans (smul_zero _).symm
   smul_mem' := fun t _ h => (mulVec_smul _ _ _).trans ((congrArg (t • ·) h).trans (smul_comm _ _ _))
-def mapDomainEqDegree (x : MatrixMvPolynomialCondition n R) : R := x ⬝ᵥ ofRealIdentity_3 R ((D.w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ D.w)⁻¹ • isKillingDistinct D.L ℚ *ᵥ D.w)
+def mapDomainEqDegree (x : MatrixMvPolynomialCondition n R) : R := x ⬝ᵥ cast R ((D.w ⬝ᵥ killingMatrix D.L ℚ *ᵥ D.w)⁻¹ • killingMatrix D.L ℚ *ᵥ D.w)
 end
 theorem iffSubmoduleMemIInf {k : ℕ} {x : MatrixMvPolynomialCondition n R} : x ∈ G D R k ↔ W D R *ᵥ x = (k : R) • x := Iff.rfl
 section
@@ -112,8 +112,8 @@ theorem differentiableAtGtIntegral (h : x ∈ G D R (k + 3)) : x = 0 := by
 theorem valueEqZero_94 (h : x ∈ G D R 1) (h' : y ∈ G D R 2) : ad D.L R x *ᵥ y = 0 := have := addMembership_2 h h'; differentiableAtGtIntegral (k := 0) this
 theorem valueEqZero_108 (h : x ∈ G D R 2) (h' : y ∈ G D R 1) : ad D.L R x *ᵥ y = 0 := have := addMembership_2 h h'; differentiableAtGtIntegral (k := 0) this
 theorem valueEqZero_90 (h : x ∈ G D R 2) (h' : y ∈ G D R 2) : ad D.L R x *ᵥ y = 0 := have := addMembership_2 h h'; differentiableAtGtIntegral (k := 1) this
-theorem finsuppStrictBound : ofRealIdentity_3 R D.w ∈ G D R 0 := by rw [iffSubmoduleMemIInf, W, valueEqZero_5]; simp
-theorem toPIdentitySubgroupEquivEq (h : x ∈ G D R k) : ad D.L R x *ᵥ ofRealIdentity_3 R D.w = -((k : R) • x) := by rw [mulVecDotProductEq, ← W, iffSubmoduleMemIInf.1 h]
+theorem finsuppStrictBound : cast R D.w ∈ G D R 0 := by rw [iffSubmoduleMemIInf, W, valueEqZero_5]; simp
+theorem toPIdentitySubgroupEquivEq (h : x ∈ G D R k) : ad D.L R x *ᵥ cast R D.w = -((k : R) • x) := by rw [mulVecDotProductEq, ← W, iffSubmoduleMemIInf.1 h]
 theorem toPIdentity (h0 : x ∈ G D R 0) (h1 : y ∈ G D R 1) (h2 : z ∈ G D R 2) :
     subgroupEquiv_4 D R *ᵥ (x + y + z) = x ∧ colIdentityMemValuationSubring D R *ᵥ (x + y + z) = y ∧ weightTwoProjector D R *ᵥ (x + y + z) = z := by
   simp [mulVec_add, subgroupEquivEqBinaryPolynomial_2 h0, subgroupEquivEqBinaryPolynomial h1, mulEqE h2]
@@ -133,13 +133,13 @@ theorem subgroupEquivIdentity_3 : subgroupEquiv_4 D R * subgroupEquiv_4 D R = su
 theorem subgroupEquivIdentity_7 (x : MatrixMvPolynomialCondition n R) : subgroupEquiv_4 D R * ad D.L R x = ad D.L R (subgroupEquiv_4 D R *ᵥ x) * subgroupEquiv_4 D R :=
   aEqB_2 fun v => by rw [← mulVec_mulVec, (singleIdentity_5 x v).1, mulVec_mulVec]
 theorem subgroupEquivIdentity_6 (x : MatrixMvPolynomialCondition n R) : subgroupEquiv_4 D R * ad D.L R x * subgroupEquiv_4 D R = subgroupEquiv_4 D R * ad D.L R x := by rw [subgroupEquivIdentity_7, mul_assoc, subgroupEquivIdentity_3]
-theorem valueEqZero_52 : isKillingDistinct D.L R * W D R = 0 := by
-  have e : (W D R)ᵀ * isKillingDistinct D.L R = -(isKillingDistinct D.L R * W D R) := mulIdentity_13 _
+theorem valueEqZero_52 : killingMatrix D.L R * W D R = 0 := by
+  have e : (W D R)ᵀ * killingMatrix D.L R = -(killingMatrix D.L R * W D R) := mulIdentity_13 _
   have d := asIdealEqP (D := D) (R := R)
   have d' := congrArg transpose d
   simp only [transpose_mul, transpose_sub, transpose_one, transpose_ofNat, transpose_zero] at d'
   generalize (W D R)ᵀ = V at *
-  generalize W D R = U, isKillingDistinct D.L R = K at *
+  generalize W D R = U, killingMatrix D.L R = K at *
   have h : K * U * (U + 1) * (U + 2) = 0 := by
     linear_combination (norm := noncomm_ring) (V - 2) * (V - 1) * e - (V - 2) * e * U + e * (U + 1) * U - d' * K
   refine smul_right_injective _ (by norm_num : (12 : R) ≠ 0) ?_
@@ -147,34 +147,34 @@ theorem valueEqZero_52 : isKillingDistinct D.L R * W D R = 0 := by
     rw [← Nat.cast_ofNat (R := R), Nat.cast_smul_eq_nsmul, nsmul_eq_mul, Nat.cast_ofNat]
   simp only [q]
   linear_combination (norm := noncomm_ring) (h - K * d) * (3 - U) + 6 * (K * d)
-theorem valueEqZero_566 (x y : MatrixMvPolynomialCondition n R) : (ad D.L R x *ᵥ y) ⬝ᵥ isKillingDistinct D.L R *ᵥ ofRealIdentity_3 R D.w = 0 := by
+theorem valueEqZero_566 (x y : MatrixMvPolynomialCondition n R) : (ad D.L R x *ᵥ y) ⬝ᵥ killingMatrix D.L R *ᵥ cast R D.w = 0 := by
   rw [vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, ← W, mulVec_neg, mulVec_mulVec, valueEqZero_52]; simp
-theorem tailIdentity (x : MatrixMvPolynomialCondition n R) : mapDomainEqDegree D R x = (ofRealIdentity_3 R D.w ⬝ᵥ isKillingDistinct D.L R *ᵥ ofRealIdentity_3 R D.w)⁻¹ * (x ⬝ᵥ isKillingDistinct D.L R *ᵥ ofRealIdentity_3 R D.w) := by
-  rw [← mvPolynomialIdentity_79, mvPolynomialIdentity_34]; simp [mapDomainEqDegree, ofRealIdentity_3, dotProduct, Finset.mul_sum, mul_left_comm]
+theorem tailIdentity (x : MatrixMvPolynomialCondition n R) : mapDomainEqDegree D R x = (cast R D.w ⬝ᵥ killingMatrix D.L R *ᵥ cast R D.w)⁻¹ * (x ⬝ᵥ killingMatrix D.L R *ᵥ cast R D.w) := by
+  rw [← mvPolynomialIdentity_79, mvPolynomialIdentity_34]; simp [mapDomainEqDegree, cast, dotProduct, Finset.mul_sum, mul_left_comm]
 theorem valueEqZero_154 (x y : MatrixMvPolynomialCondition n R) : mapDomainEqDegree D R (ad D.L R x *ᵥ y) = 0 := by rw [tailIdentity, valueEqZero_566, mul_zero]
 theorem valueEqZero_193 (h : x ∈ G D R (k + 1)) : mapDomainEqDegree D R x = 0 := by
-  have := valueEqZero_154 (D := D) (ofRealIdentity_3 R D.w) x
+  have := valueEqZero_154 (D := D) (cast R D.w) x
   rw [← W, iffSubmoduleMemIInf.1 h, mapDomainEqDegree, smul_dotProduct, smul_eq_zero] at this
   exact this.resolve_left (Nat.cast_ne_zero.2 k.succ_ne_zero)
 def rangeFilter (D : Datum n) : Prop := D.w = 0 ∨ mapDomainEqDegree D ℚ D.w = 1
-theorem minAnalyticAt {J : MatrixMvPolynomialCondition n ℝ} (h : SubRelCondition D J) : rangeFilter D := by
+theorem minAnalyticAt {J : MatrixMvPolynomialCondition n ℝ} (h : Pure D J) : rangeFilter D := by
   by_contra! c
   rw [rangeFilter, not_or] at c
-  have e : ofRealIdentity_3 ℝ D.w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ ofRealIdentity_3 ℝ D.w = 0 := by
+  have e : cast ℝ D.w ⬝ᵥ killingMatrix D.L ℝ *ᵥ cast ℝ D.w = 0 := by
     by_contra e
     exact c.2 ((Rat.castHom ℝ).injective (((mapDotProductMvPolynomialEq _ _).trans (tailIdentity _)).trans ((inv_mul_cancel₀ e).trans (map_one _).symm)))
   have := (h.2.1 _ finsuppStrictBound).2 (fun z => c.1 (funext fun i => Rat.cast_eq_zero.1 (congrFun z i))) e
   rw [← mulVec_mulVec, add_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec, toPIdentitySubgroupEquivEq h.1] at this
   simp [e] at this
 theorem mvPolynomialInProof_113 (h : D.w = 0) (x : MatrixMvPolynomialCondition n R) : x ∈ G D R 0 := by
-  rw [iffSubmoduleMemIInf, W, h, show ofRealIdentity_3 R (0 : MatrixMvPolynomialCondition n ℚ) = 0 from funext fun _ => Rat.cast_zero, valueEqZero]; simp
-theorem matrixInProof_78 (h : rangeFilter D) (x : MatrixMvPolynomialCondition n R) : (x - mapDomainEqDegree D R x • ofRealIdentity_3 R D.w) ⬝ᵥ isKillingDistinct D.L R *ᵥ ofRealIdentity_3 R D.w = 0 := by
+  rw [iffSubmoduleMemIInf, W, h, show cast R (0 : MatrixMvPolynomialCondition n ℚ) = 0 from funext fun _ => Rat.cast_zero, valueEqZero]; simp
+theorem matrixInProof_78 (h : rangeFilter D) (x : MatrixMvPolynomialCondition n R) : (x - mapDomainEqDegree D R x • cast R D.w) ⬝ᵥ killingMatrix D.L R *ᵥ cast R D.w = 0 := by
   obtain h | h := h
-  · rw [h, show ofRealIdentity_3 R (0 : MatrixMvPolynomialCondition n ℚ) = 0 from funext fun _ => Rat.cast_zero]; simp
+  · rw [h, show cast R (0 : MatrixMvPolynomialCondition n ℚ) = 0 from funext fun _ => Rat.cast_zero]; simp
   · have e := ((mapDotProductMvPolynomialEq (Rat.castHom R) _).trans (tailIdentity _)).symm.trans ((congrArg _ h).trans (map_one _))
     rw [sub_dotProduct, smul_dotProduct, tailIdentity, smul_eq_mul]
-    change _ * (ofRealIdentity_3 R D.w ⬝ᵥ _) = 1 at e
-    linear_combination -(x ⬝ᵥ isKillingDistinct D.L R *ᵥ ofRealIdentity_3 R D.w) * e
+    change _ * (cast R D.w ⬝ᵥ _) = 1 at e
+    linear_combination -(x ⬝ᵥ killingMatrix D.L R *ᵥ cast R D.w) * e
 theorem binaryPolynomialIdentity_4 (h : rangeFilter D) (x : MatrixMvPolynomialCondition n R) : ad D.L R x * weightTwoProjector D R = (2 * mapDomainEqDegree D R x) • weightTwoProjector D R := mEqN fun φ => by
   rw [← mvPolynomialEqBinaryPolynomial, algebraMapEqMul_3, mvPolynomialIdentity_39, matrixIdentityMapNegEq, two_mul, map_add, mapDomainEqDegree, dotProductMulCommEq, ← two_mul]
   generalize φ ∘ x = u

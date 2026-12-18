@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.H.OfRealHomEqCoeDiagonalMulVecSingleTheory
 open Matrix PureShimura.L PureShimura.AdelicGaloisAction.CastAddHomCompLeftTheory PureShimuraBounds.H.G
-theorem mulIdentityDet (D : Dt) : mulIdentity_331 D (((isKillingDistinct D.L ℤ).det.natAbs + 3) * D.n) := fun U V y N sqrtInProof oLeToSubring le id pf totalDegreeIffEval => by
+theorem mulIdentityDet (D : Dt) : mulIdentity_331 D (((killingMatrix D.L ℤ).det.natAbs + 3) * D.n) := fun U V y N sqrtInProof oLeToSubring le id pf totalDegreeIffEval => by
   obtain ⟨v, idealSpan⟩ := AdelicGaloisAction.existsSingleMatrixIff totalDegreeIffEval
   obtain ⟨M, w, finrankEqSubmodule⟩ := existsCastEqZeroSubmoduleMembership oLeToSubring
   have M0 : (M : ℝ) ≠ 0 := (AdelicGaloisAction.LeAddOneMapMonoTheory.valuationBound_7 finrankEqSubmodule).ne'
@@ -37,12 +37,12 @@ theorem mulIdentityDet (D : Dt) : mulIdentity_331 D (((isKillingDistinct D.L ℤ
     rw [mulVec_single_one, single_one_dotProduct] at k
     exact (SiegelModularVarieties.MapTraceTraceTheory.isIntegralAlgebraMap _ p _ c (rtImpl _)).imp fun _ e => e.trans k.symm
   choose g hg using gi
-  have mulLeCast : cardIdentity_2 (isKillingDistinct D.L ℤ) = isKillingDistinct D.L ℝ := rfl
-  obtain ⟨t1, t2, t3Impl, univPiFinset⟩ := sMemEval sqrtInProof oLeToSubring le id pf (T := cardIdentity_2 ((isKillingDistinct D.L ℤ).adjugate * of g)) (d := (isKillingDistinct D.L ℤ).det)
+  have mulLeCast : cardIdentity_2 (killingMatrix D.L ℤ) = killingMatrix D.L ℝ := rfl
+  obtain ⟨t1, t2, t3Impl, univPiFinset⟩ := sMemEval sqrtInProof oLeToSubring le id pf (T := cardIdentity_2 ((killingMatrix D.L ℤ).adjugate * of g)) (d := (killingMatrix D.L ℤ).det)
     (AdelicGaloisAction.LeAddOneMapMonoTheory.valuationBound_7 idealSpan).ne' (((Int.castRingHom ℝ).map_det _).trans_ne (detNeZero D.mem)) E P fun a b => by
       rw [mulVec_mulVec, ← mulLeCast, ← map_mul, ← mul_assoc, mul_adjugate, smul_mul_assoc, one_mul, map_zsmul,
         show cardIdentity_2 (of g) = G from Matrix.ext hg, smul_mulVec, dotProduct_smul, hG, zsmul_eq_mul]
-  generalize (isKillingDistinct D.L ℤ).adjugate * of g = T, (isKillingDistinct D.L ℤ).det = d at t1 t2 t3Impl univPiFinset ⊢
+  generalize (killingMatrix D.L ℤ).adjugate * of g = T, (killingMatrix D.L ℤ).det = d at t1 t2 t3Impl univPiFinset ⊢
   have b2Impl : (2 : ℝ) ≤ N + 2 := le_add_of_nonneg_left N.cast_nonneg
   obtain ⟨N', k, S, n0, n1, -, n2Impl⟩ := SiegelModularVarieties.MapTraceTraceTheory.cardEqMatrix T ((N + 2) ^ (d.natAbs + 2)) (one_le_pow₀ (one_le_two.trans b2Impl))
     fun z hz => by

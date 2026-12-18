@@ -146,9 +146,9 @@ theorem PairMemDomUpperData.distLeCard_6 {a : σ → ℕ → ℝ → ℝ≥0} (J
 
 theorem PairMemDomUpperData.cardLeMatrix_5 {a : σ → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc β (q α) (a α)) (hc : w.algebraMapInProof ≤ sc.T)
     {s : σ → ℝ≥0} {s₀ : ℝ≥0} (hs : ∀ α, s α ≤ s₀) (X : ∀ α, MixedSampleSpace → expIdentity w.D (q α)) (hX : ∀ α, IsUniformLocal (X α))
-    (B : FamElimInrDepNilData) (hB : radius (B.top w.W) ^ 2 ≤ sc.T ^ 2) :
+    (B : RenamedBlock) (hB : radius (B.top w.W) ^ 2 ≤ sc.T ^ 2) :
     -(∑ α, (s α : ℝ) * rangeIoi_2 sc.n (a α)) - Fintype.card σ * s₀ * (100 * sc.e * sc.T ^ 2) ≤
-      conePairing (w.spanUniv_6 J s X) (B.existsCharZeroIsAlgClosed w.W) := by
+      conePairing (w.spanUniv_6 J s X) (B.smulNegCoordinateFiltration w.W) := by
   unfold PairMemDomUpperData.spanUniv_6
   refine le_trans ?_ (matrixBound_11 _ _ _)
   have hK : 0 ≤ 100 * sc.e * sc.T ^ 2 := by
@@ -160,7 +160,7 @@ theorem PairMemDomUpperData.cardLeMatrix_5 {a : σ → ℕ → ℝ → ℝ≥0} 
         simp only [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_sub_distrib, mul_sub, mul_neg,
           Finset.sum_neg_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         ring
-    _ ≤ ∑ α, conePairing (s α • (J α).Y (X α)) (B.existsCharZeroIsAlgClosed w.W) := by
+    _ ≤ ∑ α, conePairing (s α • (J α).Y (X α)) (B.smulNegCoordinateFiltration w.W) := by
         refine Finset.sum_le_sum fun α _ => ?_
         rw [matrixIdentity_4]
         have h1 := PairMemDomUpperData.AtTopMeasureCondition.powLeMatrix_3 w (J α) hc (hX α) B hB

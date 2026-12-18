@@ -98,14 +98,14 @@ namespace ArtinLSeries.Filter
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones
 
 theorem neZeroLeSc_4 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ R' : ℕ, (ϖ : ℝ) * sc.G ^ 2 ≤ R' → (R' : ℝ) ≤ sc.G ^ 4 →
     ∀ sc' : UltrafilterTendstoAtTopRepData, padicAlgCl c sc' g → sc'.ω = sc.ω → sc'.T = sc.T → sc'.G = sc.G → sc'.n = m →
     ∀ (Q' : Fin (m + 1) → ℕ) [∀ i, NeZero (Q' i)], UnivFilterCondition_2 ((g.β * sc.T) ^ c) Q' →
       (∀ i, Real.log (Q' i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ K : ∀ i, w.AtTopMeasureCondition sc' (Q' i) (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0))),
-    ∀ J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q' α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ K : ∀ i, w.AtTopMeasureCondition sc' (Q' i) (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0))),
+    ∀ J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q' α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
     ∀ B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q', IsUniformLocal B →
       5 * κ * (subringInProof_13 m : ℝ) * (gam - ε / 2) - 1 ≤
         conePairing ((famInProof_10 (κ := κ) ϖ R' K).Y B) ((FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) := by
@@ -113,14 +113,14 @@ theorem neZeroLeSc_4 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, 
   obtain ⟨affineHeightIdeal, cp, hp⟩ := RLeScTheory.neZeroLeSc_6 hH
   obtain ⟨cs, hs⟩ := powBoundInProof_253 (MatrixConditionCondition + 2) 0
   refine ⟨MatrixConditionCondition + affineHeightIdeal, caImpl + cp + cs + 416, ?_⟩
-  intro w sc g hE ε Θ r κ m N inlInr ϖ i₀ kl hMap hS R' hPowEqLeCeil hHRIdentity sc' hEImpl hω hT hG hn Q' hPolynomialIdentity_5 dirInProof_10 inlInrSc K J' B hB
+  intro w sc g hE ε Θ r κ m N inlInr ϖ i₀ kl argumentInProof_413 hS R' hPowEqLeCeil hHRIdentity sc' hEImpl hω hT hG hn Q' hPolynomialIdentity_5 dirInProof_10 inlInrSc K J' B hB
   have logInProof_149 := hE.oneLeMul
   have hfaImpl : UnivFilterCondition_2 ((g.β * sc.T) ^ caImpl) Q' := dirInProof_10.mono (pow_le_pow_right₀ logInProof_149 (by omega))
   have hfp : UnivFilterCondition_2 ((g.β * sc.T) ^ cp) Q' := dirInProof_10.mono (pow_le_pow_right₀ logInProof_149 (by omega))
   obtain ⟨⟨R₁, B₁, e₁, hx, hR₁, hB₁, he₁⟩, ⟨R₂, B₂, e₂, hy, hR₂, hB₂, he₂⟩, hnx, hny⟩ :=
-    ha w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl hMap (hS.mono (by omega) (by omega)) R' hPowEqLeCeil hHRIdentity sc'
+    ha w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl argumentInProof_413 (hS.mono (by omega) (by omega)) R' hPowEqLeCeil hHRIdentity sc'
       (hEImpl.mono (by omega)) hω hT hG hn Q' hfaImpl inlInrSc K J' B hB
-  have hM := hp w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl hMap (hS.mono (by omega) (by omega)) R' hPowEqLeCeil hHRIdentity
+  have hM := hp w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl argumentInProof_413 (hS.mono (by omega) (by omega)) R' hPowEqLeCeil hHRIdentity
     sc' (hEImpl.mono (by omega)) hω hT hG hn Q' hfp inlInrSc K J' B hB
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hScEqLeTrans : (100 : ℝ) ≤ sc.G := hTBound_2.trans sc.maxBound

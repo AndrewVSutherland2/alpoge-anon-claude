@@ -64,20 +64,20 @@ private lemma polynomialCondition_7 {e K : ℕ} (hK : 1 ≤ K) : PolynomialCondi
   · exact ⟨1, by simpa using hK, by simp [hi]⟩
   · exact ⟨0, by simp, by simp [coeff_one, hi]⟩
 
-theorem factorialInProof_138 {f g : ℚ[X]} {e H : ℕ} (rEqZero : f ≠ 0) (hgf : g ∣ f) (hf : PolynomialCondition_2 f e H)
+theorem factorialInProof_138 {f g : ℚ[X]} {e H : ℕ} (argumentInProof_438 : f ≠ 0) (hgf : g ∣ f) (hf : PolynomialCondition_2 f e H)
     (hg : PolynomialCondition_2 g e H) {ε : ℝ} (hε0 : 0 ≤ ε) (hSubMemPow : ε ≤ 1) (F : Type) [Field F] [NumberField F] (B : ℝ)
     (hB : -log 2 ≤ B) (h : AevalNatDegreeCondition F f ε B) : AevalNatDegreeCondition F g ε (B + factorialInProof_8 e H) := by
   obtain ⟨q, rfl⟩ := hgf
-  have hg0 : g ≠ 0 := left_ne_zero_of_mul rEqZero
-  have hq0Impl : q ≠ 0 := right_ne_zero_of_mul rEqZero
+  have hg0 : g ≠ 0 := left_ne_zero_of_mul argumentInProof_438
+  have hq0Impl : q ≠ 0 := right_ne_zero_of_mul argumentInProof_438
   have hq : PolynomialCondition_2 q e (corollariesInProof_96 e H + 1) :=
-    (polynomialCondition_3 rEqZero hg hf rfl).mono le_rfl (Nat.le_succ _)
+    (polynomialCondition_3 argumentInProof_438 hg hf rfl).mono le_rfl (Nat.le_succ _)
   set R := corollariesInProof_54 e (corollariesInProof_96 e H + 1) with hR
   have hC : (factorialInProof_8 e H : ℝ) = R * (e + 2) + 1 := by
     simp [factorialInProof_8, hR]
   have hR0Impl : (0 : ℝ) ≤ R := Nat.cast_nonneg _
   have hdegImpl : (g.natDegree : ℝ) ≤ e := by exact_mod_cast natDegreeLeE_2 hg
-  have differentiableOnEqExp : log 2 ≤ 1 := by
+  have argumentInProof_397 : log 2 ≤ 1 := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num)
     linarith
   intro x hgx

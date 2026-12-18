@@ -34,7 +34,7 @@ theorem equivFinStarIdentity (b1Impl : OptimalSubvarieties.B1Impl) (matrixIdenti
     ((sr n D μ₀ h₀ g r B 𝔲 e R starIdentity_2).mono (SiegelOptimalBounds.up (SiegelOptimalBounds.stepIffWIdentityLe 3 le_self_add))) fs (sc.mono (SiegelOptimalBounds.up le_rfl))
     (fun γ h => ⟨lb.1.1 γ h, let ⟨β, y, δ, δ', z, w, v⟩ := lb.2 γ h; ⟨β, y, δ, ⟨δ', z, w⟩, v⟩⟩) δ
   obtain ⟨π₁, π₂, π, -⟩ := (b1Impl g' 0).2 g r M
-  have valuationBound : ∀ μ ∈ hermitianDomain D μ₀, (show SiegelModularVarieties.Pt (g' + 0) from τ (e.σ μ).2) ∈ OptimalSubvarieties.detEqUniv g' 0 := fun μ m =>
+  have valuationBound : ∀ μ ∈ hermitianDomain D μ₀, (show SiegelModularVarieties.Pt (g' + 0) from τ (e.σ μ).2) ∈ OptimalSubvarieties.upperLeftSiegelDomain g' 0 := fun μ m =>
     ⟨(ms _ (mvPolynomialEqAeval e m).2.1).1, ms _ (mvPolynomialEqAeval e m).2.1⟩
   have ev : ∀ μ ∈ hermitianDomain D μ₀, ∀ P, eval (intermediateFieldIdentity (co M) (fun y => SiegelModularVarieties.spanBound M (τ y)) (e.σ μ)) (rename (fun k => (π₁ k, (π₂ k).2)) P) =
       eval (co M (mvPolynomialPolynomial_3 e τ μ)) P := fun μ m P => by

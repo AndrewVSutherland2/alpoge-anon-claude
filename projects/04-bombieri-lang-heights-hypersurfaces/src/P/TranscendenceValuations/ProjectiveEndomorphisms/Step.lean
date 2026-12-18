@@ -679,16 +679,16 @@ theorem existsIsAlgClosedSubring [IsAlgClosed L] {b₀ K j : ℕ} (Φ : Fin (ν 
     ∃ finiteIndexInProof, ValuationAlgebraMapNatTraceDualData O Φ K (j + ν) (e ^ 2) finiteIndexInProof ((aeval ξ (Φ b')).coeff 0) ∧
       O.valuation (evalEqDerivation ξ).det ^ (j + ν) = O.valuation (evalEqDerivation finiteIndexInProof).det ^ j * e ^ (2 * ν) := by
   classical
-  have hValueEqZero_25 : ∀ a, Bd O K (ξ a) 1 := fun a => (h1 a).1
-  obtain ⟨-, hwO⟩ := valuationLeOne_80 O (evalEqDerivation ξ) (valuationLeOne_112 O K (by omega) ξ hValueEqZero_25)
+  have argumentInProof_424 : ∀ a, Bd O K (ξ a) 1 := fun a => (h1 a).1
+  obtain ⟨-, hwO⟩ := valuationLeOne_80 O (evalEqDerivation ξ) (valuationLeOne_112 O K (by omega) ξ argumentInProof_424)
   have hBS : aeval ξ (Φ b') * ∑ i, aeval ξ (A c i) * φ i = 1 := by
     have := congrArg (aeval ξ) (h c)
     simp only [map_pow, aeval_X, hc, one_pow, map_sum, map_mul] at this
     rw [this, Finset.mul_sum]
     exact Finset.sum_congr rfl fun i _ => by rw [hφ i]; ring
   have hSb : Bd O K (∑ i, aeval ξ (A c i) * φ i) e :=
-    mapSumValuation O K e _ fun i => by simpa using Bd.mul (Bd.aeval hValueEqZero_25 (hA c i)) (h1 i).2
-  have hBBound_6 : Bd O K (aeval ξ (Φ b')) e := Bd.aeval hValueEqZero_25 (hΦ b')
+    mapSumValuation O K e _ fun i => by simpa using Bd.mul (Bd.aeval argumentInProof_424 (hA c i)) (h1 i).2
+  have hBBound_6 : Bd O K (aeval ξ (Φ b')) e := Bd.aeval argumentInProof_424 (hΦ b')
   have h0 : MvPowerSeries.coeff 0 (aeval ξ (Φ b')) * MvPowerSeries.coeff 0 (∑ i, aeval ξ (A c i) * φ i) = 1 := by
     have := congrArg (MvPowerSeries.coeff 0) hBS
     rw [MvPowerSeries.coeff_mul, Finsupp.antidiagonal_zero, Finset.sum_singleton, MvPowerSeries.coeff_one] at this
@@ -756,7 +756,7 @@ theorem existsIsAlgClosedSubring [IsAlgClosed L] {b₀ K j : ℕ} (Φ : Fin (ν 
     (by omega)
   refine ⟨fun a => R (ξ a), ⟨?_, hβ, ?_, ?_, he2Impl, ?_, ?_, ?_⟩, ?_⟩
   · rw [hdet']; exact mul_ne_zero (pow_ne_zero ν hValueNonneg_21) hw
-  · exact fun a α hα => factorialInProof_189 _ _ _ (hValueEqZero_25 a α hα)
+  · exact fun a α hα => factorialInProof_189 _ _ _ (argumentInProof_424 a α hα)
   · intro a α hα
     have hE : aeval (fun a => R (ξ a)) (Φ a) =
         MvPowerSeries.C β * ((MvPowerSeries.C β⁻¹ * R (aeval ξ (Φ b'))) * R (φ a)) := by
@@ -773,7 +773,7 @@ theorem existsIsAlgClosedSubring [IsAlgClosed L] {b₀ K j : ℕ} (Φ : Fin (ν 
     exact mul_le_mul' hSubfieldMembership (hΦ a α)
   · intro P n hP α hα hDegreeEqLeTrans
     rw [hAevalEqSubmodule, hValueEqZero_16]
-    have hb := Bd.aeval hValueEqZero_25 hP α hDegreeEqLeTrans
+    have hb := Bd.aeval argumentInProof_424 hP α hDegreeEqLeTrans
     have hnj : n * j ≤ α.degree := by
       have : n * j ≤ n * (j + ν) := Nat.mul_le_mul_left _ (by omega)
       omega
@@ -784,13 +784,13 @@ theorem existsIsAlgClosedSubring [IsAlgClosed L] {b₀ K j : ℕ} (Φ : Fin (ν 
       _ ≤ 1 := pow_le_one' hwO n
   · intro a α hα hDegreeEqLeTrans
     obtain ⟨hadj, -⟩ := valuationLeOne_80 O (evalEqDerivation fun a => R (ξ a))
-      (valuationLeOne_112 O K (by omega) _ fun a α hα => factorialInProof_189 _ _ _ (hValueEqZero_25 a α hα))
+      (valuationLeOne_112 O K (by omega) _ fun a α hα => factorialInProof_189 _ _ _ (argumentInProof_424 a α hα))
     have hsum : O.valuation (∑ b, (evalEqDerivation fun a => R (ξ a)).adjugate a b * MvPowerSeries.coeff α (R (ξ b))) ≤
         O.valuation η ^ α.degree := by
       refine Valuation.map_sum_le _ fun b _ => ?_
       rw [map_mul, hValueEqZero_16]
       calc O.valuation ((evalEqDerivation fun a => R (ξ a)).adjugate a b) * (O.valuation η ^ α.degree * O.valuation (MvPowerSeries.coeff α (ξ b)))
-          ≤ 1 * (O.valuation η ^ α.degree * 1) := mul_le_mul' (hadj a b) (mul_le_mul' le_rfl (hValueEqZero_25 b α hDegreeEqLeTrans))
+          ≤ 1 * (O.valuation η ^ α.degree * 1) := mul_le_mul' (hadj a b) (mul_le_mul' le_rfl (argumentInProof_424 b α hDegreeEqLeTrans))
         _ = O.valuation η ^ α.degree := by rw [one_mul, mul_one]
     have hx0 : O.valuation (η ^ ν * (evalEqDerivation ξ).det) ≠ 0 := by
       rw [Ne, map_eq_zero]; exact mul_ne_zero (pow_ne_zero ν hValueNonneg_21) hw

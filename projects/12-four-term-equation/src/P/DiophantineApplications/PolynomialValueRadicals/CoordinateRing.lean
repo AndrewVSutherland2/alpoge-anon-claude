@@ -428,10 +428,10 @@ theorem mvPolynomialDivisibility_2 {F : Type} [Field F] [CharZero F] (Ψ : MvPol
     have e : mvPolynomialInProof_127 ℂ a 0 0 = C (a : ℂ) := by simp [mvPolynomialInProof_127]
     rw [e]
     exact (isUnit_iff_ne_zero.2 ha).map C
-  have hAlgebraMapNeZero : mvPolynomialInProof_127 ℂ a b c ≠ 0 := fun h0 => hbc (bIdentity_33 (K := ℂ) a b c 0 (by rw [h0, map_zero]))
+  have argumentInProof_405 : mvPolynomialInProof_127 ℂ a b c ≠ 0 := fun h0 => hbc (bIdentity_33 (K := ℂ) a b c 0 (by rw [h0, map_zero]))
   obtain ⟨G', hG'⟩ := hl
-  have mvPowerSeriesConstantCoeff_4 : Φ ≠ 0 := by rintro rfl; rw [zero_mul] at hG'; exact hAlgebraMapNeZero hG'
-  have hMulZeroDistinct : G' ≠ 0 := by rintro rfl; rw [mul_zero] at hG'; exact hAlgebraMapNeZero hG'
+  have mvPowerSeriesConstantCoeff_4 : Φ ≠ 0 := by rintro rfl; rw [zero_mul] at hG'; exact argumentInProof_405 hG'
+  have hMulZeroDistinct : G' ≠ 0 := by rintro rfl; rw [mul_zero] at hG'; exact argumentInProof_405 hG'
   have hd := totalDegree_mul_of_isDomain mvPowerSeriesConstantCoeff_4 hMulZeroDistinct
   rw [← hG'] at hd
   have hd1Impl := mvPolynomialLeOne_56 (K := ℂ) a b c

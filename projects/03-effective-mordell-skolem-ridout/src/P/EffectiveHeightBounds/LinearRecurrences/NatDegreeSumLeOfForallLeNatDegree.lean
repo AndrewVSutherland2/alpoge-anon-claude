@@ -412,7 +412,7 @@ private theorem coeffLeAdd_4 {K : Type} [Field K] [NumberField K] {m : ℕ} (P :
     have := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => htermImpl i
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at this
     linarith
-  have differentiableOnEqExp := logLeOne
+  have argumentInProof_397 := logLeOne
   have h3 : (m : ℝ) * Real.log 2 ≤ m := mul_le_of_le_one_right (Nat.cast_nonneg m) logLeOne
   have h4 := hP l
   nlinarith

@@ -176,10 +176,10 @@ theorem lamInProof_9 (fx : subgroupRingAut) : SubalgebraSubringCondition_5 := by
     fun h => LatticeSubmoduleCondition (map_injective _ (algebraMap ℚ ℂ).injective (h.trans (map_zero _).symm)),
     ⟨⟨_, le_rfl, MatrixIntermediateFieldCondition_4⟩, fun m => ⟨Q.coeff m, by rw [coeff_map]; rfl⟩⟩, ?_⟩
   · have b0Impl : ∀ l, Le l R R := fun _ => Le.subInProof_2 le_rfl
-    have n1 : ∀ l, Le l R 1 := fun _ => Le.ackBound
-    have n2Impl : ∀ l, Le l R 2 := fun _ => Le.ackBound
-    have toNNRealSubmodule : ∀ l, Le l R 3 := fun _ => Le.ackBound
-    have powBoundInProof_3 : ∀ l, Le l R 4 := fun _ => Le.ackBound
+    have n1 : ∀ l, Le l R 1 := fun _ => Le.of_le_65536
+    have n2Impl : ∀ l, Le l R 2 := fun _ => Le.of_le_65536
+    have toNNRealSubmodule : ∀ l, Le l R 3 := fun _ => Le.of_le_65536
+    have powBoundInProof_3 : ∀ l, Le l R 4 := fun _ => Le.of_le_65536
     have bv : Le 0 R v := Le.subInProof_2 (by omega)
     have colIdentity : Le 5 R (evalGtIdentity g M e + j * v) := ((Le.subInProof_2 hμ).add ((Le.subInProof_2 hj).mul bv)).mono
     have b1Impl : Le 2 R t₁ := (((b0Impl 0).mul (b0Impl 0)).add (n1 _)).lamInProof_2 (a1.trans (Nat.succ_le_succ (Nat.mul_le_mul hj hm)))

@@ -10,7 +10,7 @@ open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6)
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (subalgebraMvPolynomial_2)
 
 def DepMatrixCondition_6 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (S : PrimesPminLogPminData d n) {dep : ι → ℕ}
-  (F : matrixInProof_2 dep → submoduleInProof_16) (z : ι → ℤ) (g : subgroupEquiv) (y : A.M.F) (e p p' m : ℝ), (∀ α, Loc (F α)) → subalgebraMvPolynomial (submoduleInProof_21 g F) (G.finrankIdentity dep z F) p' →
+  (F : matrixInProof_2 dep → submoduleInProof_16) (z : ι → ℤ) (g : mixedRenamingGroup) (y : A.M.F) (e p p' m : ℝ), (∀ α, Loc (F α)) → subalgebraMvPolynomial (submoduleInProof_21 g F) (G.finrankIdentity dep z F) p' →
   UnivFilterCondition.NatDegreeBoundedDegreeCondition_2 S F y e (p + p') m → UnivFilterCondition.NatDegreeBoundedDegreeCondition_2 S F (g⁻¹ • y) e p m
 def DepMatrixCondition_2 : Prop := ∀ {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ} (N q : ℕ) [NeZero N] (PrimrecConstCondition : ι → ℕ) (z : ι → ℤ)
   (E : matrixInProof_2 dep → MixedSampleSpace → ZMod N), IsUnit (q : ZMod N) →
@@ -46,7 +46,7 @@ def DepSubCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : Arakelov
   ∀ (T T' : A.M.Sub Unit) (U : matrixDep_5 A n (matrixInProof_2 dep)) (ϱ realInProof_38 : ℝ) (c c' : ℕ), a.submoduleInProof_47 T U ϱ c → a.submoduleInProof_47 T' U realInProof_38 c' → c + c' ≤ K.Q ^ 9 →
     RealValuedLattice.rankDistance T T' ≤ 2 * (ϱ + realInProof_38 + 1 / (K.Q : ℝ) ^ 60)
 def DepSubgroupEquivCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : RealDepData d n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
-  (a : DepPrimesMatrixDepData K dep τ), K.LamLowDepData → DepTauCardDepData K dep τ → ∀ V : a.DepSubMembershipFinDepData, (∀ (g : subgroupEquiv) z s t (l : ℤ), DepCondition_2 s t → subalgebraMvPolynomial (submoduleInProof_21 g a.F) (G.finrankIdentity dep z a.F) K.π →
+  (a : DepPrimesMatrixDepData K dep τ), K.LamLowDepData → DepTauCardDepData K dep τ → ∀ V : a.DepSubMembershipFinDepData, (∀ (g : mixedRenamingGroup) z s t (l : ℤ), DepCondition_2 s t → subalgebraMvPolynomial (submoduleInProof_21 g a.F) (G.finrankIdentity dep z a.F) K.π →
     a.submoduleInProof_47 (cardPos_2 A g ((V.x s t).step l)) (a.specialisesElim z s t l) (1 / (K.Q : ℝ) ^ 32) 3 ∧
     (s ≤ t → a.submoduleInProof_47 (cardPos_2 A g ((V.x s t).step l)) (a.specialisesElim 0 s t l) (1 / (K.Q : ℝ) ^ 32) 3)) ∧
   ∀ x, a.SubringLamCondition x → a.submoduleInProof_47 (V.val x) (V.valuationBound_2 x) (1 / (K.Q : ℝ) ^ 32) 3 ∧

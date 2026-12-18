@@ -7,7 +7,7 @@ namespace Arithmetic.RegularForms
 open Arithmetic.GeneralTypeModels
 
 theorem baseInProof_8 : ArithmeticCondition_347 := by
-  intro submonoidCondition_2 wedge decompose L K _ _ _ _ p m ω f hX hind differentiableOnEqExp
+  intro submonoidCondition_2 wedge decompose L K _ _ _ _ p m ω f hX hind argumentInProof_397
   have : CharZero L := (algebraMap L ℂ).charZero
   obtain ⟨hNeInProof, g, hg, hgi⟩ := hind
   have hT : (PiTensorProduct.tprod K fun _ : Fin m => ω : V.SchemeSetting.PluriForm L K p m) ≠ 0 ∧
@@ -26,7 +26,7 @@ theorem baseInProof_8 : ArithmeticCondition_347 := by
   obtain ⟨t, c, y, rfl⟩ := (submonoidCondition_2 L K p).1 ω
   have hw : ∀ i, natDegreeIdentity L c (fun a => (Fin.cons (g i) (y a) : Fin (p + 1) → K)) = 0 := fun i =>
     wedge L K p m t c y (f 0) (g i) hX hT.2 fun O hO =>
-      ⟨differentiableOnEqExp 0 O hO, by rw [← hgf]; exact differentiableOnEqExp i.succ O hO⟩
+      ⟨argumentInProof_397 0 O hO, by rw [← hgf]; exact argumentInProof_397 i.succ O hO⟩
   obtain ⟨a, ha⟩ := (decompose L K p t c y hX).1 g hg hw
   exact ⟨a, by rw [hs]; exact ha⟩
 

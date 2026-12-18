@@ -271,7 +271,7 @@ theorem tendstoLeRexp {S : ℝ → ℝ} {L : NNReal} {𝒬 : Set ℕ} {A σ : �
   have existsSmall : ∀ᶠ t : ℝ in atTop, ∃ t' ≥ t + 1, |S t' - S t| ≤ C * rexp (-σ * t) := by
     filter_upwards [hB₀, hC, eventually_ge_atTop (1 / A)] with t ⟨q, hq, h1, h2⟩ hCt ht
     refine ⟨t + Real.log q, ?_, hCt q hq h1 h2⟩
-    have differentiableOnEqExp : A * t ≤ Real.log q := by
+    have argumentInProof_397 : A * t ≤ Real.log q := by
       rw [← Real.log_exp (A * t)]
       exact Real.log_le_log (Real.exp_pos _) h1
     have isIntegralInProof_181 : 1 ≤ A * t := by

@@ -28,38 +28,38 @@ theorem ackGt_45 (G M : ℕ) (M₀ : M ≠ 0) (hM : (ack 9 (G + 5))! ∣ M) : Nu
   push_cast at le
   nlinarith [mul_le_mul_of_nonneg_right le D₀, Height.logHeight_nonneg z.y, mul_nonneg G.cast_nonneg D₀]
 
-private theorem logLePow_2 {H M₀ C : ℕ → ℕ} (h : ValuationCondition H) (hM : ∀ t, M₀ t ≤ H t) (hC : ∀ t, C t ≤ H t) (g d : ℕ) :
+private theorem logLePow_2 {H M₀ C : ℕ → ℕ} (h : IsGrowthFunction H) (hM : ∀ t, M₀ t ≤ H t) (hC : ∀ t, C t ≤ H t) (g d : ℕ) :
     g * ((factorialInProof_155 (fun G => (M₀ G)!) C g d + 7) * factorialInProof_155 (fun G => (M₀ G)!) C g d) ≤ H^[200] (g + d) := by
   have hg : g ≤ H^[0] (g + d) := show g ≤ g + d by omega
   have hd : d ≤ H^[0] (g + d) := show d ≤ g + d by omega
   have hδ : denseInProof (8 * g) 4 ≤ H^[20] (g + d) := by
     unfold denseInProof
     repeat' with_reducible first
-      | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply h.add_memInProof | apply h.mulLeMax
-      | apply h.derivIdealSheafIterate_pow_le
+      | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply h.add_le_iterate_succ | apply h.mul_le_iterate_succ
+      | apply h.pow_le_iterate_succ
   have hc : factorialInProof_155 (fun G => (M₀ G)!) C g d ≤ H^[190] (g + d) := by
     have hL : factorialInProof_118 (fun G => (M₀ G)!) (8 * g) ≤ H^[40] (g + d) := by
       unfold factorialInProof_118
       repeat' with_reducible first
         | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply arithmeticCondition_14 h hM
-        | apply h.mulLeMax | apply h.factorialLeExp
+        | apply h.mul_le_iterate_succ | apply h.factorial_le_iterate_succ
     unfold factorialInProof_155
     generalize factorialInProof_118 _ _ = M at hL
     have hD : d * factorialInProof_15 (8 * g) 1 M ≤ H^[80] (g + d) := by
       unfold factorialInProof_15
       repeat' with_reducible first
-        | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply h.mulLeMax | apply h.derivIdealSheafIterate_pow_le
-        | apply h.factorialLeExp
+        | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply h.mul_le_iterate_succ | apply h.pow_le_iterate_succ
+        | apply h.factorial_le_iterate_succ
     unfold relativeForm BotLtDvdMulTheory.factorialInProof_70
     generalize d * factorialInProof_15 (8 * g) 1 M = D at hD
     generalize denseInProof (8 * g) 4 = δ at hδ
     dsimp only
     repeat' with_reducible first
       | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply arithmeticCondition_14 h hC
-      | apply h.add_memInProof | apply h.mulLeMax | apply h.derivIdealSheafIterate_pow_le | apply h.factorialLeExp
+      | apply h.add_le_iterate_succ | apply h.mul_le_iterate_succ | apply h.pow_le_iterate_succ | apply h.factorial_le_iterate_succ
   generalize factorialInProof_155 _ C g d = c at hc
   repeat' with_reducible first
-    | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply h.add_memInProof | apply h.mulLeMax
+    | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply h.add_le_iterate_succ | apply h.mul_le_iterate_succ
 
 theorem heightBelow {K : Type} [Field K] [NumberField K] {A : AbelianHeights.AbelianVariety K} {m H H'}
     (h : HeightBelowInProof K A m H) (le : H ≤ H') : HeightBelowInProof K A m H' :=

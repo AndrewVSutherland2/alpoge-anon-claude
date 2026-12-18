@@ -132,7 +132,7 @@ theorem aevalIdentityPos_3 (H : subringConditionYPairCondition_2.filterInProof_5
   obtain ⟨C, δ, n, C0, δ0, hs⟩ := subringConditionYPairCondition_2.sqrtBound H S (fderivGt_3 1)
   obtain ⟨K, hK⟩ := subringConditionYPairCondition_2.expLeK δ0 (g * (4 ^ g + k))
   obtain ⟨C', hC'⟩ := h.bdd
-  have finsuppStrictBound := S.existsMvPolynomialIdeal.pos
+  have argumentInProof_399 := S.existsMvPolynomialIdeal.pos
   simp only [norm_one] at hs
   generalize 4 ^ g = N at v hs hK
   refine ⟨4 * (e * w), by positivity, 2 * (e * (N + k)), (v.differentiableAtGtTop.mono fun _ u => u.1).pow _, fun γ u τ t => ?_,

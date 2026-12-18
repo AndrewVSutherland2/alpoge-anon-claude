@@ -119,7 +119,7 @@ theorem evalEqZero_8 (hS : Scheme.CMFieldPropertiesCentreSmoothCurve) (schemeInP
     InfinitePlaceMatrixCondition E (Set.range (algebraMap C.field K)) X m h → EtaleCoordinatesPrimesCondition_2 C m h := by
   intro hF n t s γ γ' htrImpl hs hspanImpl hinf hfin hunit
   have hLevelEqSqrtNonneg := transcendentalAlgebraMap_2 C X ht₀
-  obtain ⟨d, hdt, hDBound, hreg, -, differentiableOnEqExp⟩ := schemeInProof_21 E C t₀ hLevelEqSqrtNonneg
+  obtain ⟨d, hdt, hDBound, hreg, -, argumentInProof_397⟩ := schemeInProof_21 E C t₀ hLevelEqSqrtNonneg
   have logHeightInProof_9 := (hS.functionFieldGenusAndPoints E C).1
   have hXD := algebraMapIdentity_122 C X ht₀ d hDBound
   have hadj : adjoin AlgebraicClosureCarrier (Set.range (algebraMap C.field K)) = ⊤ := hL.2
@@ -171,7 +171,7 @@ theorem evalEqZero_8 (hS : Scheme.CMFieldPropertiesCentreSmoothCurve) (schemeInP
   · intro i v' V hv' hV
     have h1 := (hfin v).2 i
     rw [(hc _).1] at h1
-    obtain ⟨c', hBlowdownMembership, u, hu⟩ := differentiableOnEqExp m _ v.1 h1 (V.comap (algebraMap C.field K)) (fun a => by
+    obtain ⟨c', hBlowdownMembership, u, hu⟩ := argumentInProof_397 m _ v.1 h1 (V.comap (algebraMap C.field K)) (fun a => by
       rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply,
         IsScalarTower.algebraMap_apply E AlgebraicClosureCarrier K, hV, hv']
       rfl)

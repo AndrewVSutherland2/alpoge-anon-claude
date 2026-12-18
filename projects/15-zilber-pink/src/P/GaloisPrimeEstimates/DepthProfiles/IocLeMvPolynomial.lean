@@ -258,7 +258,7 @@ theorem iocLeMvPolynomial {g : TendstoFinsetSumCondition} {L : ℕ} (finiteTypeE
     have hILeK : i < g.K := by omega
     rw [hAlgebraMapEqAeval_2 i hILeK μ hValuePos_29, hFLNePolynomial i hILeK μ hValuePos_29]
     simp [not_lt.mpr hi1, hi1, hi2Impl]
-  have rEqZero : ∀ μ, 0 ≤ (finiteTypeEqSpec.cardBoundLeRfl iA).stepSub_3 μ + (g.leRfl iA tA).stepSub_3 μ := fun μ =>
+  have argumentInProof_438 : ∀ μ, 0 ≤ (finiteTypeEqSpec.cardBoundLeRfl iA).stepSub_3 μ + (g.leRfl iA tA).stepSub_3 μ := fun μ =>
     add_nonneg (DepTauCardDepData.stepSubNonneg _ μ) (DepTauCardDepData.stepSubNonneg _ μ)
   have hfnImpl : ∀ μ, (finiteTypeEqSpec.cardBoundLeRfl iA).stepSub_3 μ + (g.leRfl iA tA).stepSub_3 μ ≤ finiteTypeEqSpec.n := by
     intro μ
@@ -308,7 +308,7 @@ theorem iocLeMvPolynomial {g : TendstoFinsetSumCondition} {L : ℕ} (finiteTypeE
           rw [AntitoneWindowProfile.unfoldTowerConstantsEq finiteTypeEqSpec hj, finiteTypeEqSpec.flat j hjL]
           rfl
       rw [hTμ, hTvImpl, sub_self]
-      exact rEqZero μ
+      exact argumentInProof_438 μ
     · obtain ⟨i, -, hi, hValuePos_29⟩ := existsIco g (a := 0) (b := tA) (by simpa using not_le.mp hμβ)
         (argumentInProof_275.trans_eq hH)
       have hILeK : i < g.K := by omega
@@ -324,7 +324,7 @@ theorem iocLeMvPolynomial {g : TendstoFinsetSumCondition} {L : ℕ} (finiteTypeE
   have logDiscr_6 : g.β * Real.exp (iA * g.η) ≤ r * a := by rw [hH]; exact hexpImpl iA tA hIABound
   have colIdentityMemValuationSubring := iocBound_3 (f := fun μ => (finiteTypeEqSpec.cardBoundLeRfl iA).stepSub_3 μ + (g.leRfl iA tA).stepSub_3 μ)
     (de := depth F finiteTypeEqSpec.rangeIndicator j₀ vr) (n := (finiteTypeEqSpec.n : ℝ)) (β := g.β) (h := g.β * Real.exp (iA * g.η))
-    (H := r * a) (P := (P : ℝ)) (s := s) (ϑ := ϑ) rEqZero hfnImpl hfm hValueEqZero_42 hf1 (monotoneOnDepth hD) hMulNonneg_5 hβ hHBound_2
+    (H := r * a) (P := (P : ℝ)) (s := s) (ϑ := ϑ) argumentInProof_438 hfnImpl hfm hValueEqZero_42 hf1 (monotoneOnDepth hD) hMulNonneg_5 hβ hHBound_2
     (by positivity) logDiscr_6 hP2 algebraMapInProof_158 hValuePos_4 hs
   beta_reduce at colIdentityMemValuationSubring
   have hI1 : (∫ μ in Set.Ioc (4 * (g.β * Real.exp (iA * g.η)) / P) (g.β * Real.exp (iA * g.η)),

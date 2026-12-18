@@ -158,11 +158,11 @@ theorem coreValues : ArithmeticGeneratorsCondition_29 := by
         have := hpvImpl i ⟨j, by omega⟩
         rw [hk', hkkImpl] at this
         simp [CellData.evalIdentity_2, hTotalDegreeLePow, this]
-    · rintro ⟨M, hM, hAevalEqZero⟩ ⟨_ | i, r⟩
-      · exact (distInProof_12 L (x ∘ a)).2 ⟨M.toMvPolynomialPolynomialConstBallData, hM.1, (hcoords L M x hAevalEqZero).symm⟩ r
+    · rintro ⟨M, hM, argumentInProof_403⟩ ⟨_ | i, r⟩
+      · exact (distInProof_12 L (x ∘ a)).2 ⟨M.toMvPolynomialPolynomialConstBallData, hM.1, (hcoords L M x argumentInProof_403).symm⟩ r
       · simp only [Option.elim_some]
-        rw [hcoords L M x hAevalEqZero]
-        exact (hCoeffMemExpBound L M.toMvPolynomialPolynomialConstBallData _ hM.1).2 ⟨M.val i, hM.2.2 i, hValuationSubringIdentity L M x hAevalEqZero hM.2 i⟩ r
+        rw [hcoords L M x argumentInProof_403]
+        exact (hCoeffMemExpBound L M.toMvPolynomialPolynomialConstBallData _ hM.1).2 ⟨M.val i, hM.2.2 i, hValuationSubringIdentity L M x argumentInProof_403 hM.2 i⟩ r
   let e := Fintype.equivFin (Option (Fin n) × Fin (PointedCurveNormalForms.powLeAck_2 g))
   have hcard : Fintype.card (Option (Fin n) × Fin (PointedCurveNormalForms.powLeAck_2 g)) ≤ arithmeticGeneratorsCondition g n := by
     simpa [Fintype.card_prod, Fintype.card_option] using (genusBound_4 g n hg).1

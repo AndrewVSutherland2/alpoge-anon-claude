@@ -2,7 +2,7 @@ module
 
 public import P.Framework.PointHyperplaneModels.SL2Representations.AppGtGt
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.DistLeMass
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.SubmoduleSystemSub
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.UltralimitFiltration
 
 @[expose] public section
 
@@ -18,21 +18,21 @@ variable {I : Type} {𝒰 : Ultrafilter I} {L : I → Type u} [∀ i, CompleteRa
   (U : CompleteRankLattice.Ultraproduct 𝒰 L N) {x y z : ∀ i, L2Filtration (L i)} (hx : L2Filtration.FilterDistCondition 𝒰 x)
 include hx
 
-theorem limIdentityConstIdentity (hy : L2Filtration.FilterDistCondition 𝒰 y) (h : ∀ i, L2Filtration.IsOpposite (x i) (y i)) : L2Filtration.IsOpposite (U.mvPolynomialIffHyperfilter x) (U.mvPolynomialIffHyperfilter y) := by
+theorem limIdentityConstIdentity (hy : L2Filtration.FilterDistCondition 𝒰 y) (h : ∀ i, L2Filtration.IsOpposite (x i) (y i)) : L2Filtration.IsOpposite (U.ultralimitFiltration x) (U.ultralimitFiltration y) := by
   rw [L2Filtration.IsOpposite, ← (U.limIdentity hx hy).2, funext h]
   exact (U.constIdentity_4 0).2
 
 theorem limTendstoNhdsUnique (hy : L2Filtration.FilterDistCondition 𝒰 y) (hz : L2Filtration.FilterDistCondition 𝒰 z) (o : ∀ i, L2Filtration.IsOpposite (x i) (y i))
-    (h : ∀ i, L2Filtration.PairingsCancelOnSteps (x i) (y i) (z i)) : L2Filtration.PairingsCancelOnSteps (U.mvPolynomialIffHyperfilter x) (U.mvPolynomialIffHyperfilter y) (U.mvPolynomialIffHyperfilter z) := by
+    (h : ∀ i, L2Filtration.PairingsCancelOnSteps (x i) (y i) (z i)) : L2Filtration.PairingsCancelOnSteps (U.ultralimitFiltration x) (U.ultralimitFiltration y) (U.ultralimitFiltration z) := by
   have lim := (U.tendstoGtLim hz hx).add (U.tendstoGtLim hz hy)
   simp only [fun i => ((o i).sEqStep (z i)).1 (h i)] at lim
   exact ((limIdentityConstIdentity U hx hy o).sEqStep _).2 (tendsto_nhds_unique lim tendsto_const_nhds)
 
 theorem mBound_14 {g : ℝ} (hg : 0 < g) {m : ℝ≥0∞} (hm : m ≠ ∞) (h : ∀ᶠ i in (𝒰 : Filter I), UnivFilterCondition (x i).rankMeasure g m)
-    (a : ℝ) : (U.mvPolynomialIffHyperfilter x).rankMeasure {a} ≤ m := by
-  have up : (U.mvPolynomialIffHyperfilter x).step a ≤ U.cls fun i => (x i).step (a - g / 2) :=
+    (a : ℝ) : (U.ultralimitFiltration x).rankMeasure {a} ≤ m := by
+  have up : (U.ultralimitFiltration x).step a ≤ U.cls fun i => (x i).step (a - g / 2) :=
     (U.stepEqIio hx a).trans_le (iInf₂_le _ (by simpa using hg))
-  have low : (U.cls fun i => (x i).step (a - g / 2 + g)) ≤ (U.mvPolynomialIffHyperfilter x).step (a - g / 2 + g) := by
+  have low : (U.cls fun i => (x i).step (a - g / 2 + g)) ≤ (U.ultralimitFiltration x).step (a - g / 2 + g) := by
     rw [U.stepEqIio hx]
     exact le_iInf₂ fun b hb => OrderHomClass.mono U.cls fun i => (x i).anti (le_of_lt hb)
   have bound := le_of_tendsto (b := m.toReal) ((U.tendstoGtAtTop_8 fun i => (x i).step (a - g / 2)).sub
@@ -69,9 +69,9 @@ theorem valuedLeMultiplicative (cardBound : ∀ n : ℕ, ∃ g > 0, ∀ᶠ i in 
   have hφ := U.monoIdealInclusion (.of_forall fun i => appISupCongr (S i).φ (S i).hAppIdentity_2) Unit
   have hHyperfilterLowIdentity : ∀ y, L2Filtration.FilterDistCondition 𝒰 fun i => mapFiltration (S i).φ (S i).hAppIdentity_2 y := fun y =>
     .boxLimIdentity (.of_forall fun i => L2Filtration.stepIdentityEq _ _ _ y)
-  have diag : ∀ y, mapFiltration _ hφ y = U.mvPolynomialIffHyperfilter fun i => mapFiltration (S i).φ (S i).hAppIdentity_2 y := fun y =>
+  have diag : ∀ y, mapFiltration _ hφ y = U.ultralimitFiltration fun i => mapFiltration (S i).φ (S i).hAppIdentity_2 y := fun y =>
     (U.subInProof_35 Unit).limFilterGt _ _ _ _ _ _ (fun _ => rfl) y
-  refine ⟨M', _, hφ, fun s => U.mvPolynomialIffHyperfilter fun i => (S i).T s, ⟨fun s s' h => ?_, fun s => ?_⟩,
+  refine ⟨M', _, hφ, fun s => U.ultralimitFiltration fun i => (S i).T s, ⟨fun s s' h => ?_, fun s => ?_⟩,
     fun s a => ?_, fun s => ?_, fun y => impInProof_3 p fun s s' h k => ?_⟩
   · exact limIdentityConstIdentity _ (lamGt _) (lamGt _) fun i => (S i).setoidGt.topInProof s s' h
   · rw [ultraUltrafilterGt p _ _ U hC (fun v i => (S i).T v) fun v _ => lamGt v]

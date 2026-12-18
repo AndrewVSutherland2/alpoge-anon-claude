@@ -8,7 +8,7 @@ noncomputable section
 namespace Corollaries.LogCotangent
 open NumberField IsDedekindDomain GeneratedCotangent
 
-theorem effectiveFormBound {G G' : ℕ → ℕ} (hJImpl : Arithmetic.V.EffectiveForm.ClosedConditionDimCondition 4 G G') (g j : ℕ) (hj : j ≤ g + 1) :
+theorem effectiveFormBound {G G' : ℕ → ℕ} (hJImpl : Arithmetic.V.EffectiveForm.JumpLift 4 G G') (g j : ℕ) (hj : j ≤ g + 1) :
     effectiveForm_11 G ((EffectiveFormImpl.maxInProof_17 (EffectiveFormImpl.maxInProof_38 G))^[j] (EffectiveFormImpl.arithmeticAbelianHeights_6 g)) ≤ G' g := by
   have h := (effectiveFormLeArithmetic hJImpl g 0 j hj).1
   simp only [Arithmetic.V.EffectiveForm.atSum, add_zero] at h

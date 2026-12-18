@@ -105,38 +105,38 @@ theorem submoduleSubfieldIdentity_14 (hs : IndepCondition D a la) : submoduleSub
 theorem submoduleSubfieldEqPow_4 (i : Fin 4) : submoduleSubfield_11 a i = a (mvPolynomialPolynomial_3 i) / a 1 ^ 1 := by rw [pow_one]; rfl
 
 theorem submoduleSubfieldEqPow_2 (hs : IndepCondition D a la) (i j : Fin 4) :
-    natDegreeEqEval D (submoduleSubfield_11 a) (-la) i j = -natDegreeEqEval D a la (mvPolynomialPolynomial_3 i) (mvPolynomialPolynomial_3 j) / a 1 ^ 2 := by
-  simp only [natDegreeEqEval]
-  rw [show submoduleSubfield_11 a = (fun k => a (mvPolynomialPolynomial_3 k) / a 1) from rfl, powIdentity_931 D _ (hs.bindEqAdd.ne 1)]
+    scaledWronskian D (submoduleSubfield_11 a) (-la) i j = -scaledWronskian D a la (mvPolynomialPolynomial_3 i) (mvPolynomialPolynomial_3 j) / a 1 ^ 2 := by
+  simp only [scaledWronskian]
+  rw [show submoduleSubfield_11 a = (fun k => a (mvPolynomialPolynomial_3 k) / a 1) from rfl, powIdentity_931 D _ (hs.eighthPowerSolution.ne 1)]
   show coordinateWronskian D a (mvPolynomialPolynomial_3 j) (mvPolynomialPolynomial_3 i) / a 1 ^ 2 / ι (-la) = -(coordinateWronskian D a (mvPolynomialPolynomial_3 j) (mvPolynomialPolynomial_3 i) / ι la) / a 1 ^ 2
   rw [map_neg, div_neg]
   ring
 
 theorem indepConditionSubmoduleSubfield (hs : IndepCondition D a la) : IndepCondition D (submoduleSubfield_11 a) (-la) := by
-  have a1 := hs.bindEqAdd.ne 1
-  have e8 : a 0 ^ 8 + 1 = a 1 ^ 8 + a 2 ^ 8 := by simpa [hs.one] using hs.bindEqAdd.eq
+  have a1 := hs.eighthPowerSolution.ne 1
+  have e8 : a 0 ^ 8 + 1 = a 1 ^ 8 + a 2 ^ 8 := by simpa [hs.one] using hs.eighthPowerSolution.eq
   have h8Impl : ∀ x : F, (x / a 1) ^ 8 = x ^ 8 * (a 1 ^ 8)⁻¹ := fun x => by rw [div_pow, div_eq_mul_inv]
-  refine ⟨hs.flow, hs.aevalEqAlgebraMap, ⟨?_, ?_, ⟨?_, ?_, ?_⟩, ?_⟩, ?_, ?_, neg_ne_zero.2 hs.ne, ?_, ?_⟩
+  refine ⟨hs.flow, hs.isCurveFunctionField, ⟨?_, ?_, ⟨?_, ?_, ?_⟩, ?_⟩, ?_, ?_, neg_ne_zero.2 hs.ne, ?_, ?_⟩
   · simp only [submoduleSubfield_11, constantCoeffMembership, singleInProof_4, valueEqZero_1288, oneIdentity_361, hs.one, h8Impl]
     linear_combination (-(a 1 ^ 8)⁻¹) * e8
   · intro i
-    exact div_ne_zero (hs.bindEqAdd.ne _) a1
+    exact div_ne_zero (hs.eighthPowerSolution.ne _) a1
   · intro h
     simp only [submoduleSubfield_11, constantCoeffMembership, singleInProof_4, hs.one, h8Impl] at h
     have h' := mul_right_cancel₀ (inv_ne_zero (pow_ne_zero 8 a1)) h
-    exact hs.bindEqAdd.off.1 (by linear_combination e8 + h')
+    exact hs.eighthPowerSolution.off.1 (by linear_combination e8 + h')
   · intro h
     simp only [submoduleSubfield_11, constantCoeffMembership, valueEqZero_1288, h8Impl] at h
-    exact hs.bindEqAdd.off.2.1 (mul_right_cancel₀ (inv_ne_zero (pow_ne_zero 8 a1)) h).symm
+    exact hs.eighthPowerSolution.off.2.1 (mul_right_cancel₀ (inv_ne_zero (pow_ne_zero 8 a1)) h).symm
   · intro h
     simp only [submoduleSubfield_11, constantCoeffMembership, oneIdentity_361, h8Impl, ← add_mul] at h
     have h' := (mul_eq_zero.1 h).resolve_right (inv_ne_zero (pow_ne_zero 8 a1))
-    apply hs.bindEqAdd.off.2.2
+    apply hs.eighthPowerSolution.off.2.2
     rw [hs.one]
     linear_combination e8 + h'
   · intro i j hij
     rw [show submoduleSubfield_11 a = (fun k => a (mvPolynomialPolynomial_3 k) / a 1) from rfl, powIdentity_931 D _ a1]
-    exact div_ne_zero (hs.bindEqAdd.atTopAlgebraMap _ _ (coeffReverseNe i j hij)) (pow_ne_zero 2 a1)
+    exact div_ne_zero (hs.eighthPowerSolution.coordinateWronskian_ne_zero _ _ (coeffReverseNe i j hij)) (pow_ne_zero 2 a1)
   · intro u hu i j hij
     have hm : ∀ k, u (submoduleSubfield_11 a k) = u (a (mvPolynomialPolynomial_3 k)) * (u (a 1))⁻¹ := fun k => by
       rw [show submoduleSubfield_11 a k = a (mvPolynomialPolynomial_3 k) / a 1 from rfl, map_div₀, div_eq_mul_inv]
@@ -157,24 +157,24 @@ theorem indepConditionSubmoduleSubfield (hs : IndepCondition D a la) : IndepCond
     refine ⟨(algebraicIndependentEqZero 1 (submoduleSubfieldEqPow_4 i) 1).2 (hs.le (mvPolynomialPolynomial_3 i) (mvPolynomialPolynomial_3 j)).1, ?_⟩
     rw [algebraicIndependentEqZero 2 (submoduleSubfieldEqPow_2 hs i j) 1, iffUnfoldValuation]
     exact (hs.le _ _).2
-  · rw [submoduleSubfieldIdentity_14 hs, iffExistsCongrAndCongrRight_2 2 (g := natDegreeEqEval D a la 0 2 - a 0 * a 2) ?_ 1]
+  · rw [submoduleSubfieldIdentity_14 hs, iffExistsCongrAndCongrRight_2 2 (g := scaledWronskian D a la 0 2 - a 0 * a 2) ?_ 1]
     · exact hs.speed
     · rw [submoduleSubfieldEqPow_2 hs]
-      simp only [submoduleSubfield_11, constantCoeffMembership, valueEqZero_1288, natDegreeEqEval, coordinateWronskian]
+      simp only [submoduleSubfield_11, constantCoeffMembership, valueEqZero_1288, scaledWronskian, coordinateWronskian]
       ring
 
 theorem transcendentalInProof_15 (hs : IndepCondition D a la) : Transcendental K (a 1) := by
   intro h
-  obtain ⟨c, hc⟩ := hs.aevalEqAlgebraMap.2 _ h
-  apply hs.bindEqAdd.atTopAlgebraMap 1 3 (by decide)
+  obtain ⟨c, hc⟩ := hs.isCurveFunctionField.2 _ h
+  apply hs.eighthPowerSolution.coordinateWronskian_ne_zero 1 3 (by decide)
   simp [coordinateWronskian, hs.one, ← hc]
 
 theorem transcendentalInProof_35 (hSp : ForAllDataTranscendentalCondition) (coeffReverse : ForAllDataIndepConditionCondition) (h2 : ‖(2 : K)‖ = 1 / 2) (hwi : SubringOrderExponentTestData D) (hs : IndepCondition D a la) :
     IntermediateFieldValMaskMaskData D a la :=
-  ⟨hs, hSp K F D a la h2 hs.aevalEqAlgebraMap (transcendentalInProof_15 hs), coeffReverse K F D a la h2 hwi hs⟩
+  ⟨hs, hSp K F D a la h2 hs.isCurveFunctionField (transcendentalInProof_15 hs), coeffReverse K F D a la h2 hwi hs⟩
 
 theorem submoduleSubfieldEqPow (hs : IndepCondition D a la) : siImpl (submoduleSubfield_11 a) = indepConditionFlow a / a 1 ^ 1 := by
-  have a1 := hs.bindEqAdd.ne 1
+  have a1 := hs.eighthPowerSolution.ne 1
   simp only [siImpl, indepConditionFlow, submoduleSubfield_11, valueEqZero_1288]
   field_simp <;> ring
 
@@ -182,18 +182,18 @@ theorem submoduleSubfieldEqPow_3 (hs : IndepCondition D a la) : indepConditionFl
   simp only [siImpl, indepConditionFlow, submoduleSubfield_11, constantCoeffMembership, singleInProof_4, hs.one]
   ring
 
-theorem submoduleSubfieldIff_5 (hs : IndepCondition D a la) : DisjointSubgroupEquivCondition K (submoduleSubfield_11 a) ↔ DisjointSubgroupEquivCondition K a := by
-  unfold DisjointSubgroupEquivCondition
+theorem submoduleSubfieldIff_5 (hs : IndepCondition D a la) : DifferencesLeTwoPowNegQuarter K (submoduleSubfield_11 a) ↔ DifferencesLeTwoPowNegQuarter K a := by
+  unfold DifferencesLeTwoPowNegQuarter
   rw [submoduleSubfieldIdentity_14 hs, algebraicIndependentEqZero 1 (submoduleSubfieldEqPow hs), algebraicIndependentEqZero 1 (submoduleSubfieldEqPow_3 hs)]
   exact and_comm
 
-theorem submoduleSubfieldIff_3 (hs : IndepCondition D a la) : NormedAddCommGroupInnerProduct K (submoduleSubfield_11 a) ↔ NormedAddCommGroupInnerProduct K a := by
-  unfold NormedAddCommGroupInnerProduct
+theorem submoduleSubfieldIff_3 (hs : IndepCondition D a la) : DifferencesLtOne K (submoduleSubfield_11 a) ↔ DifferencesLtOne K a := by
+  unfold DifferencesLtOne
   rw [submoduleSubfieldIdentity_14 hs, iffExistsCongrAndCongrRight_2 1 (submoduleSubfieldEqPow hs), iffExistsCongrAndCongrRight_2 1 (submoduleSubfieldEqPow_3 hs)]
   exact and_comm
 
 theorem submoduleSubfieldIff_4 (hs : IndepCondition D a la) (v : K) : HasCommonLeadingTerm K (submoduleSubfield_11 a) v ↔ HasCommonLeadingTerm K a v := by
-  have a1 := hs.bindEqAdd.ne 1
+  have a1 := hs.eighthPowerSolution.ne 1
   have e1 : siImpl (submoduleSubfield_11 a) - ι v * (1 + (a 1)⁻¹) = (indepConditionFlow a - ι v * (1 + a 1)) / a 1 ^ 1 := by
     simp only [siImpl, indepConditionFlow, submoduleSubfield_11, valueEqZero_1288]
     field_simp <;> ring
@@ -208,9 +208,9 @@ theorem filterConditionIff (hs : IndepCondition D a la) : FilterCondition K (sub
   unfold FilterCondition
   simp only [submoduleSubfieldIff_4 hs]
 
-theorem submoduleSubfieldFieldSimp (hs : IndepCondition D a la) {r : ℝ} (h : arithmeticAbelianHeights_3 K (submoduleSubfield_11 a 1) (submoduleSubfield_11 a 0) (submoduleSubfield_11 a 1) (submoduleSubfield_11 a 2) r) :
-    arithmeticAbelianHeights_3 K (a 1) (a 2) 1 (a 0 * a 1) r := by
-  have a1 := hs.bindEqAdd.ne 1
+theorem submoduleSubfieldFieldSimp (hs : IndepCondition D a la) {r : ℝ} (h : IsApproximateQuadraticRelation K (submoduleSubfield_11 a 1) (submoduleSubfield_11 a 0) (submoduleSubfield_11 a 1) (submoduleSubfield_11 a 2) r) :
+    IsApproximateQuadraticRelation K (a 1) (a 2) 1 (a 0 * a 1) r := by
+  have a1 := hs.eighthPowerSolution.ne 1
   obtain ⟨k, c, hk, hc, h⟩ := h
   refine ⟨k, c, hk, hc, ?_⟩
   rw [submoduleSubfieldIdentity_14 hs] at h
@@ -218,25 +218,25 @@ theorem submoduleSubfieldFieldSimp (hs : IndepCondition D a la) {r : ℝ} (h : a
   simp only [submoduleSubfield_11, constantCoeffMembership, valueEqZero_1288]
   field_simp <;> ring
 
-theorem filterCondition_7 (h2 : ‖(2 : K)‖ = 1 / 2) (hR : IntermediateFieldValMaskMaskData D a la) : FilterCondition K a → ¬ DisjointSubgroupEquivCondition K a := by
+theorem filterCondition_7 (h2 : ‖(2 : K)‖ = 1 / 2) (hR : IntermediateFieldValMaskMaskData D a la) : FilterCondition K a → ¬ DifferencesLeTwoPowNegQuarter K a := by
   rintro ⟨v, hvImpl, -, ⟨r', hr', hle⟩, -⟩ ⟨hd, -⟩
   haveI := hR.comapIdentity_2
   obtain ⟨Φ, -⟩ := hR.fieldIdentity ∅ Set.finite_empty
-  have hw := Φ.algebraicIndependentIdentity Φ.root
-  have hl : mvPolynomialInProof_3 (1 / 4) < 1 := Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (by norm_num)
+  have hw := Φ.mem_gaussValuations Φ.root
+  have hl : twoPowNeg (1 / 4) < 1 := Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (by norm_num)
   obtain ⟨c, hc1, hc2Impl⟩ := unitMapOne h2 (max_lt (hr'.trans_eq hvImpl) hl)
   have e1 := hle _ hw c ((le_max_left _ _).trans hc1)
   have e2 := hd _ hw c ((le_max_right _ _).trans hc1)
-  have h1 : (Φ.S Φ.root).finsuppStrictBound (ι (1 : K)) = 1 := by simp
-  have analyticAtEqDet : (Φ.S Φ.root).finsuppStrictBound (ι c) < 1 := by
+  have h1 : (Φ.S Φ.root).baseValuation (ι (1 : K)) = 1 := by simp
+  have analyticAtEqDet : (Φ.S Φ.root).baseValuation (ι c) < 1 := by
     refine lt_of_not_ge fun h => ?_
     have := (hw.1 1 c).1 (by rw [h1]; exact h)
     rw [norm_one] at this
     linarith
-  have sigmaInProof : (Φ.S Φ.root).finsuppStrictBound (ι v) = 1 := by
+  have sigmaInProof : (Φ.S Φ.root).baseValuation (ι v) = 1 := by
     rw [← h1]
     exact le_antisymm ((hw.1 v 1).2 (by rw [hvImpl, norm_one])) ((hw.1 1 v).2 (by rw [hvImpl, norm_one]))
-  have wl : 1 ≤ (Φ.S Φ.root).finsuppStrictBound (1 + a 1) := by
+  have wl : 1 ≤ (Φ.S Φ.root).baseValuation (1 + a 1) := by
     have := Φ.signIdentity Φ.root (-1)
     rwa [map_neg, map_one, sub_neg_eq_add, add_comm] at this
   have := Valuation.map_sub_le _ e2 e1
@@ -247,24 +247,24 @@ end
 theorem rangeEqIdeal [IsUltrametricDist K] [IsAlgClosed K] [CharZero K] {D : Derivation K F F} {a : Fin 4 → F} {la : K}
     (hSp : ForAllDataTranscendentalCondition) (coeffReverse : ForAllDataIndepConditionCondition) (hOne : One) (factorialInProof_9 : KeepKeepData) (hTypeIDistinct : SubIffFamCondition_2)
     (argumentInProof_16 : SubDegLowFlagData) (hgateInProof : CharZeroIntermediateFieldCondition_2) (hRootInProof_9 : LatticeIndexCardCarrierCoordinate) (h2 : ‖(2 : K)‖ = 1 / 2) (hwi : SubringOrderExponentTestData D)
-    (hs : IndepCondition D a la) (hg : FilterCondition K a ∨ NormedAddCommGroupInnerProduct K a ∧ AtTopHQCondition K a) : BoxCondition_2 (algebraMapIff a) := by
+    (hs : IndepCondition D a la) (hg : FilterCondition K a ∨ DifferencesLtOne K a ∧ AtTopHQCondition K a) : IsExceptionalEighthPowers (signedEighthPowers a) := by
   have hR := transcendentalInProof_35 hSp coeffReverse h2 hwi hs
   have isLtInProof_6 := transcendentalInProof_35 hSp coeffReverse h2 hwi (indepConditionSubmoduleSubfield hs)
-  have hnd : ¬ DisjointSubgroupEquivCondition K a := by
+  have hnd : ¬ DifferencesLeTwoPowNegQuarter K a := by
     rcases hg with g | ⟨-, f⟩
     · exact filterCondition_7 h2 hR g
     · exact hTypeIDistinct K F D a la h2 hR f
-  have hgd : FilterCondition K a ∨ NormedAddCommGroupInnerProduct K a := hg.imp id And.left
+  have hgd : FilterCondition K a ∨ DifferencesLtOne K a := hg.imp id And.left
   have hF := hOne K F D a la h2 hR hgd hnd
   obtain ⟨hC, hQ⟩ := factorialInProof_9 K F D a la h2 hR hF
   have monicInProof_34 := hOne K F D (submoduleSubfield_11 a) (-la) h2 isLtInProof_6 (by rwa [filterConditionIff hs, submoduleSubfieldIff_3 hs]) (by rwa [submoduleSubfieldIff_5 hs])
   obtain ⟨-, isMaximalInProof_12⟩ := factorialInProof_9 K F D (submoduleSubfield_11 a) (-la) h2 isLtInProof_6 monicInProof_34
-  have hN : CondSuccCondition K a (mvPolynomialInProof_3 (1 / 2)) := ⟨hQ, submoduleSubfieldFieldSimp hs isMaximalInProof_12⟩
+  have hN : CondSuccCondition K a (twoPowNeg (1 / 2)) := ⟨hQ, submoduleSubfieldFieldSimp hs isMaximalInProof_12⟩
   obtain ⟨r, hr, hLogBound⟩ := argumentInProof_16 K F D a la h2 hR hC hN
   exact hRootInProof_9 K F D a la h2 hR hC (hgateInProof K F D a la h2 hR hC r hr hLogBound)
 
 theorem boxCondition_12 {R : Type} [Field R] {u v : Fin 4 → R} (τ : Equiv.Perm (Fin 4)) (μ : R) (hμ : μ ≠ 0)
-    (h : ∀ k, u k = μ ^ 8 * v (τ k)) : BoxCondition_2 u → BoxCondition_2 v := by
+    (h : ∀ k, u k = μ ^ 8 * v (τ k)) : IsExceptionalEighthPowers u → IsExceptionalEighthPowers v := by
   rintro ⟨σ, α, A, B, C, E, hα, h0, h1, h2, h3, e1, e2⟩
   have modelInProof_4 : μ ^ 8 ≠ 0 := pow_ne_zero 8 hμ
   refine ⟨σ.trans τ, α, A / μ, B / μ, C / μ, E / μ, hα, ?_, ?_, ?_, ?_, ?_, ?_⟩
@@ -277,8 +277,8 @@ theorem boxCondition_12 {R : Type} [Field R] {u v : Fin 4 → R} (τ : Equiv.Per
   · calc (C / μ) ^ 2 + (E / μ) ^ 2 = (C ^ 2 + E ^ 2) / μ ^ 2 := by ring
       _ = α * (A / μ) * (B / μ) := by rw [e2]; ring
 
-theorem pNeNatDegree_2 {D : Derivation K F F} {ζ : K} (hζ : ζ ^ 8 = -1) {a : Fin 4 → F} (hs : FourTermEighthPowers.SubMatrixRelEqCases D a) (i : Fin 3) :
-    BoxCondition_2 (algebraMapIff fun j => FourTermEighthPowers.evalEqZero_3 (ι ζ) i a j / FourTermEighthPowers.evalEqZero_3 (ι ζ) i a 3) → BoxCondition_2 (algebraMapIff a) := by
+theorem pNeNatDegree_2 {D : Derivation K F F} {ζ : K} (hζ : ζ ^ 8 = -1) {a : Fin 4 → F} (hs : FourTermEighthPowers.EighthPowerSolution D a) (i : Fin 3) :
+    IsExceptionalEighthPowers (signedEighthPowers fun j => FourTermEighthPowers.pairingTuple (ι ζ) i a j / FourTermEighthPowers.pairingTuple (ι ζ) i a 3) → IsExceptionalEighthPowers (signedEighthPowers a) := by
   have hPowIdentity_39 : (ι ζ) ^ 8 = -1 := by rw [← map_pow, hζ, map_neg, map_one]
   have z0 : ι ζ ≠ 0 := by
     intro h
@@ -289,11 +289,11 @@ theorem pNeNatDegree_2 {D : Derivation K F F} {ζ : K} (hζ : ζ ^ 8 = -1) {a : 
   have a3 := hs.ne 3
   fin_cases i
   · refine boxCondition_12 1 (a 3)⁻¹ (inv_ne_zero a3) fun k => ?_
-    fin_cases k <;> simp [algebraMapIff, FourTermEighthPowers.evalEqZero_3, a3] <;> field_simp
+    fin_cases k <;> simp [signedEighthPowers, FourTermEighthPowers.pairingTuple, a3] <;> field_simp
   · refine boxCondition_12 (Equiv.swap 1 2) (a 3)⁻¹ (inv_ne_zero a3) fun k => ?_
-    fin_cases k <;> simp [algebraMapIff, FourTermEighthPowers.evalEqZero_3, a3, Equiv.swap_apply_of_ne_of_ne] <;> field_simp
+    fin_cases k <;> simp [signedEighthPowers, FourTermEighthPowers.pairingTuple, a3, Equiv.swap_apply_of_ne_of_ne] <;> field_simp
   · refine boxCondition_12 (Equiv.swap 1 3) (ι ζ / a 1) (div_ne_zero z0 a1) fun k => ?_
-    fin_cases k <;> simp [algebraMapIff, FourTermEighthPowers.evalEqZero_3, a1, z0, div_pow, mul_pow, hPowIdentity_39, Equiv.swap_apply_of_ne_of_ne] <;>
+    fin_cases k <;> simp [signedEighthPowers, FourTermEighthPowers.pairingTuple, a1, z0, div_pow, mul_pow, hPowIdentity_39, Equiv.swap_apply_of_ne_of_ne] <;>
       field_simp <;> ring
 end RevAtEqSelfOfLtCoeffReverseTheory
 

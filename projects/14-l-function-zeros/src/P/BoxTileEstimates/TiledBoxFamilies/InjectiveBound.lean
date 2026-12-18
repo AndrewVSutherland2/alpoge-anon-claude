@@ -118,10 +118,10 @@ theorem injectiveBound_3 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
       le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ coefficientNormInProof hLeTransIdentity_138) (by positivity)) (hC.posCardLe _)
     have hQ' : (N (e (Sum.inr i)) : ℝ) * sc.T ^ 10 ≤ Q (e (Sum.inr i)) :=
       le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ coefficientNormInProof (by omega)) (by positivity)) (hC.hLe_4 _)
-    have differentiableOnEqExp : Real.log (Q (e (Sum.inr i))) ≤ sc.T / 2 := by linarith [hC.hLogBound_3 (e (Sum.inr i))]
+    have argumentInProof_397 : Real.log (Q (e (Sum.inr i))) ≤ sc.T / 2 := by linarith [hC.hLogBound_3 (e (Sum.inr i))]
     have key := hcf w sc g (ZeroFreeHalfPlane.ParWidthFactorialBoundTestData.mono hLeTransIdentity_138 invLeInv) hPowEqLeTrans_93 q₀ hC.prime hC.oneLtHaveIMem l L hC.logPos hC.expLeMul
       (st (e (Sum.inr i))) m hC.depth (hC.of_applyInProof _) (hC.le_one _) (hC.tiles _) (hC.supp _) (N (e (Sum.inr i))) hN'
-      (Q (e (Sum.inr i))) hQ' differentiableOnEqExp (J (e (Sum.inr i))) _ _ pairInProof_27
+      (Q (e (Sum.inr i))) hQ' argumentInProof_397 (J (e (Sum.inr i))) _ _ pairInProof_27
     have hsh : mvPolynomialPolynomial_2 (fun o => B' o (e (Sum.inr i))) (lieLeNorm fun o => Z o (e (Sum.inr i))) = fun o => elimInProof_4 o (Sum.inr i) := by
       funext o
       simp [mvPolynomialPolynomial_2, lieLeNorm, elimInProof_4, X, split, zMod_2]

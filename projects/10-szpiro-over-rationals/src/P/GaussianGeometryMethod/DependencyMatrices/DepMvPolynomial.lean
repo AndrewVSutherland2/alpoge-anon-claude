@@ -19,7 +19,7 @@ theorem depMvPolynomial : DepConditionCondition_13 := by
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
   have hJImpl := hK.valuePos_3
   have hlam := hK.lamBound_3
-  have subNeZero := hK.valuePos_4 10
+  have argumentInProof_440 := hK.valuePos_4 10
   have hSubmoduleZModIdentity_2 := hK.valuePos_4 40
   have hZeroLeIdentity_3 := hK.valuePos_4 50
   have he0 : 0 ≤ (N : ℝ) * K.erImpl 50 := mul_nonneg (Nat.cast_nonneg N) hZeroLeIdentity_3.le
@@ -52,11 +52,11 @@ theorem depMvPolynomial : DepConditionCondition_13 := by
       _ ≤ K.J * ((N : ℝ) * K.lam) := mul_le_mul_of_nonneg_left h1 hJImpl.le
       _ = (N : ℝ) * K.J * K.lam := by ring
   have a1 : K.erImpl 10 * K.J * radius y.shiftByNegFirstMoment ≤ K.erImpl 10 * K.J * (N * (9 / 10 * K.Q * K.lam) + N * K.erImpl 50) :=
-    mul_le_mul_of_nonneg_left hX (mul_nonneg subNeZero.le hJImpl.le)
+    mul_le_mul_of_nonneg_left hX (mul_nonneg argumentInProof_440.le hJImpl.le)
   have a2 : K.erImpl 10 * K.J * (N * K.erImpl 50) ≤ K.erImpl 10 * ((N : ℝ) * K.J * K.lam) :=
     calc K.erImpl 10 * K.J * (N * K.erImpl 50) = (K.erImpl 10 * K.J * N) * K.erImpl 50 := by ring
       _ ≤ (K.erImpl 10 * K.J * N) * K.lam :=
-        mul_le_mul_of_nonneg_left hLamEqZeroLe (mul_nonneg (mul_nonneg subNeZero.le hJImpl.le) (Nat.cast_nonneg N))
+        mul_le_mul_of_nonneg_left hLamEqZeroLe (mul_nonneg (mul_nonneg argumentInProof_440.le hJImpl.le) (Nat.cast_nonneg N))
       _ = K.erImpl 10 * ((N : ℝ) * K.J * K.lam) := by ring
   have a3 : K.erImpl 10 * K.J * (N * (9 / 10 * K.Q * K.lam)) = 9 / 10 * K.erImpl 9 * ((N : ℝ) * K.J * K.lam) := by
     rw [← hQe]; ring

@@ -49,7 +49,7 @@ theorem clogLeLog_2 (N : ℕ) (hN : 1 ≤ N) : ((Nat.clog 2 N : ℕ) : ℝ) + 1 
     linarith
   · have hc := Nat.pow_pred_clog_lt_self (b := 2) (by norm_num) (x := N) (by omega)
     rw [Nat.pred_eq_sub_one] at hc
-    have differentiableOnEqExp : (((Nat.clog 2 N - 1 : ℕ) : ℝ)) * Real.log 2 < Real.log N := by
+    have argumentInProof_397 : (((Nat.clog 2 N - 1 : ℕ) : ℝ)) * Real.log 2 < Real.log N := by
       have h2 : ((2 : ℝ) ^ (Nat.clog 2 N - 1)) < N := by exact_mod_cast hc
       have h3 := Real.log_lt_log (by positivity) h2
       rwa [Real.log_pow] at h3
@@ -74,24 +74,24 @@ theorem logBound_25 (N : ℕ) (hN : 1 ≤ N) : lamBinEntropy (N + N) ≤ 4 * N *
 variable {A : ArithmeticGaussianGeometry} {k : ℕ} (F : NodeInjInjectiveNodeData A k)
 
 def matrixInProof_702 (a : ℕ) (c : Fin k) : Matrix (Fin (k * (2 * F.intermediateFieldFrame)) × Unit) (Fin (2 * F.intermediateFieldFrame) × Fin k) ℚ :=
-  Matrix.of fun p fIff => F.evalDistinctElim a c p.1 fIff
+  Matrix.of fun p fIff => F.taylorCoeffMatrix a c p.1 fIff
 
 variable {W : Type*} [AddCommGroup W] [Module ℚ W]
 
 theorem arithmeticActionIdentity_143 (a : ℕ) (c : Fin k) (n : ℕ) (x : Fin (2 * F.intermediateFieldFrame) × Fin k → W)
     (m : Fin (k * (2 * F.intermediateFieldFrame))) :
-    arithmeticAction W (F.matrixInProof_456 a c n) x m = if (m : ℕ) < n then arithmeticAction W (F.evalDistinctElim a c) x m else 0 := by
+    arithmeticAction W (F.matrixInProof_456 a c n) x m = if (m : ℕ) < n then arithmeticAction W (F.taylorCoeffMatrix a c) x m else 0 := by
   rw [arithmeticActionEqSum]
   split_ifs with h
   · rw [arithmeticActionEqSum]; simp [matrixInProof_456, h]
   · simp [matrixInProof_456, h]
 
 theorem arithmeticActionIdentity_147 (a : ℕ) (c : Fin k) (x : Fin (2 * F.intermediateFieldFrame) × Fin k → W)
-    (p : Fin (k * (2 * F.intermediateFieldFrame)) × Unit) : arithmeticAction W (matrixInProof_702 F a c) x p = arithmeticAction W (F.evalDistinctElim a c) x p.1 := by
+    (p : Fin (k * (2 * F.intermediateFieldFrame)) × Unit) : arithmeticAction W (matrixInProof_702 F a c) x p = arithmeticAction W (F.taylorCoeffMatrix a c) x p.1 := by
   simp [arithmeticActionEqSum, matrixInProof_702]
 
 theorem arithmeticActionIdentity_165 (a : ℕ) (c : Fin k) (n : Fin (k * (2 * F.intermediateFieldFrame))) (x : Fin (2 * F.intermediateFieldFrame) × Fin k → W)
-    (u : Unit) : arithmeticAction W (F.matrixInProof_372 a c n) x u = arithmeticAction W (F.evalDistinctElim a c) x n := by
+    (u : Unit) : arithmeticAction W (F.matrixInProof_372 a c n) x u = arithmeticAction W (F.taylorCoeffMatrix a c) x n := by
   simp [arithmeticActionEqSum, matrixInProof_372]
 
 theorem arithmeticActionIdentity_139 {m : ℕ} (n : ℕ) (y : Fin m × Unit → W) (p : Fin m × Unit) :
@@ -176,7 +176,7 @@ theorem matrixInProof_839 (a : ℕ) (c : Fin k) (n : Fin (k * (2 * F.intermediat
   ext u fIff
   simp [matrixInProof_488, matrixInProof_702, matrixInProof_372, Matrix.mul_apply]
 
-theorem matrixInProof_778 (a : ℕ) (c : Fin k) (h : StepLogCondition_2 (F.evalDistinctElim a c) (4 ^ (2 * F.intermediateFieldFrame))) :
+theorem matrixInProof_778 (a : ℕ) (c : Fin k) (h : StepLogCondition_2 (F.taylorCoeffMatrix a c) (4 ^ (2 * F.intermediateFieldFrame))) :
     StepLogCondition_2 (matrixInProof_702 F a c) (4 ^ (2 * F.intermediateFieldFrame)) := fun p fIff => by
   simpa [matrixInProof_702] using h p.1 fIff
 
@@ -187,7 +187,7 @@ theorem unfoldSubmoduleSystem_3 : A.IsStepGenerated F.S := by
 end AbsZpowCastZpowTheory
 
 theorem fIffDivLtIffLtMul {A : ArithmeticGaussianGeometry} {k : ℕ} (F : NodeInjInjectiveNodeData A k) {a : ℕ} (ha : 1 ≤ a)
-    (hu : ∀ w v, F.u a w v ≠ 0) (c : Fin k) : StepLogCondition_2 (F.evalDistinctElim a c) (4 ^ (2 * F.intermediateFieldFrame)) := by
+    (hu : ∀ w v, F.u a w v ≠ 0) (c : Fin k) : StepLogCondition_2 (F.taylorCoeffMatrix a c) (4 ^ (2 * F.intermediateFieldFrame)) := by
   intro n fIff
   have hn : (n : ℕ) / k < 2 * F.intermediateFieldFrame :=
     (Nat.div_lt_iff_lt_mul (by have := F.two_le; omega)).2 (lt_of_lt_of_eq n.2 (Nat.mul_comm _ _))
@@ -212,7 +212,7 @@ theorem degLeLog : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arakel
         (d.deg (F.submoduleInProof_106 a c ((n : ℕ) + 1)) - d.deg (F.submoduleInProof_106 a c n)) +
         d.deg ((F.submoduleInProof_106 a c n).map (F.matrixInProof_372 a c n) : A.M.Sub Unit) := by
     intro n
-    have hmul := d.submoduleSystemEqSub_2 (hSn n) (matrixInProof_488 (κ := Unit) n) (AbsZpowCastZpowTheory.matrixInProof_702 F a c)
+    have hmul := d.rationalMapDegreeDefect_mul (hSn n) (matrixInProof_488 (κ := Unit) n) (AbsZpowCastZpowTheory.matrixInProof_702 F a c)
     rw [AbsZpowCastZpowTheory.matrixInProof_839, ← AbsZpowCastZpowTheory.submoduleIdentity_263, AbsZpowCastZpowTheory.submoduleEqMatrix_7] at hmul
     simp only [tor]
     rw [← AbsZpowCastZpowTheory.submoduleIdentity_263]

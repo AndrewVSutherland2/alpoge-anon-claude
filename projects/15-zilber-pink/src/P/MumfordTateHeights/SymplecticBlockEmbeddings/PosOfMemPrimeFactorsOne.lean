@@ -24,7 +24,7 @@ theorem valuationLtOne_6 {O σ} (h : SiegelModularVarieties.GaloisOrbitLemmas.Is
 theorem valuationIdentity_50 (f : Y.Finite) (s : SubalgebraInsertCondition Y) (h : ∀ a ∈ Y, IsAlgebraic ℚ a) : ∃ M, ValuationSubringIdealCondition Y M :=
   (valuationEqA f h).imp fun M e => ⟨e.1, fun l O σ p v i d a m => ((e.2 a m).2 _ (s σ a m) O (by
     simpa using valuationLtOne_6 i (e.2 a m).1)).resolve_left fun t => d (p.dvd_of_dvd_pow (Int.natCast_dvd_natCast.1 (valuationEqOne O p v t)))⟩
-theorem oneLtLog (f1 : ThetaFunctions.hcoordEach) (morSubalgebraEndGt : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (zMod_10 : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) (ch : E.EqvSymCondition) (pl : ToMonoidHomUnderTheory.ValuationSubringComapCondition) (m : ℕ) : ∃ c : ℕ, ∀ Y M, Y.Finite →
+theorem oneLtLog (f1 : ThetaFunctions.hcoordEach) (morSubalgebraEndGt : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (zMod_10 : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) (ch : E.ChebotarevBound) (pl : ToMonoidHomUnderTheory.ValuationSubringComapCondition) (m : ℕ) : ∃ c : ℕ, ∀ Y M, Y.Finite →
     Y.ncard ≤ m → SubalgebraInsertCondition Y → ValuationSubringIdealCondition Y M → FiniteDimensional ℚ (adjoin ℚ Y) ∧ IsGalois ℚ (adjoin ℚ Y) ∧ ∀ r, 0 < r → ∃ p,
       (¬ p ∣ M ∧ ∃ v : MatrixSubmoduleArithmeticAction p, One v (adjoin ℚ Y)) ∧ 0 < p ∧ ¬ p ∣ r ∧ (p : ℝ) ≤ (Real.log M + Real.log r + 2) ^ c := by
   classical
@@ -68,7 +68,7 @@ theorem oneLtLog (f1 : ThetaFunctions.hcoordEach) (morSubalgebraEndGt : SiegelMo
   have : (0 : ℝ) ≤ e := e.cast_nonneg
   have : (0 : ℝ) ≤ e ^ c' := by positivity
   nlinarith
-theorem starIdentity (finrankPosTransLe : SiegelModularVarieties.MumfordTateBounds.AddValuationWithTopCondition) (f1 : ThetaFunctions.hcoordEach) (morSubalgebraEndGt : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (zMod_10 : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) (ch : E.EqvSymCondition) (pl : ToMonoidHomUnderTheory.ValuationSubringComapCondition) (m : ℕ) : ∃ c : ℕ, ∀ Y M,
+theorem starIdentity (finrankPosTransLe : SiegelModularVarieties.MumfordTateBounds.AddValuationWithTopCondition) (f1 : ThetaFunctions.hcoordEach) (morSubalgebraEndGt : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (zMod_10 : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) (ch : E.ChebotarevBound) (pl : ToMonoidHomUnderTheory.ValuationSubringComapCondition) (m : ℕ) : ∃ c : ℕ, ∀ Y M,
     Y.Finite → Y.ncard ≤ m → SubalgebraInsertCondition Y → ValuationSubringIdealCondition Y M → FiniteDimensional ℚ (adjoin ℚ Y) ∧ IsGalois ℚ (adjoin ℚ Y) ∧ ∀ k : dualNumber,
       FiniteDimensional ℚ k → ∃ (p p' : ℕ) (v : MatrixSubmoduleArithmeticAction p) (v' : MatrixSubmoduleArithmeticAction p'), p ≠ p' ∧ (¬ p ∣ M ∧ One v (adjoin ℚ Y)) ∧
         (¬ p' ∣ M ∧ One v' (adjoin ℚ Y)) ∧ (∀ a ∈ k, v.σ a = v'.σ a) ∧ p * p' ≤ (⌈Real.log M⌉₊ + finrank ℚ k + 2) ^ c := by

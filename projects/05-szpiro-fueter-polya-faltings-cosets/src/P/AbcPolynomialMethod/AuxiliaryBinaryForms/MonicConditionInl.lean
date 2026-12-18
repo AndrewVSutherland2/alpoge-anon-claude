@@ -66,9 +66,9 @@ theorem monicConditionInl : FactorialConditionMonicCondition_3 := by
   have hN : 8 * t * (h + 3) + 17 * t = sizeDepth (h + 3) := by
     rw [sizeDepth, hcd, ht]; ring
   rw [hN] at hPN
-  obtain ⟨f, δ, rEqZero, hf, hδ, hI⟩ := elim p K 2 (2 ^ h) (sizeDepth (h + 3)) P _
+  obtain ⟨f, δ, argumentInProof_438, hf, hδ, hI⟩ := elim p K 2 (2 ^ h) (sizeDepth (h + 3)) P _
     (Nat.succ_le_of_lt (by unfold sizeDepth; positivity)) hκ hP0 hPN le_rfl
-  refine ⟨f, δ, rEqZero, hf, hδ, Submodule.span_mono ?_ (rMemSubmodule hPN (grpOverMemSubmoduleDep (fun _ => Nat.succ_pos _) hf) hI)⟩
+  refine ⟨f, δ, argumentInProof_438, hf, hδ, Submodule.span_mono ?_ (rMemSubmodule hPN (grpOverMemSubmoduleDep (fun _ => Nat.succ_pos _) hf) hI)⟩
   rintro _ ⟨I, hIc, A, hA, rfl⟩
   refine ⟨_, pMemSubmodule.2 ⟨fun j => ?_, fun v e he torsionPoints_2 => ?_⟩, A, hA, rfl⟩
   · have h1 := depMembership I (hPdeg j)

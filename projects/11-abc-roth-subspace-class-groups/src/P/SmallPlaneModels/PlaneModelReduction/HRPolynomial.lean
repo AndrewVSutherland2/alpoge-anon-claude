@@ -56,7 +56,7 @@ private lemma sMemEval (hL : AlgebraicNumbersPlaceCondition) (C : MvPolynomialPo
     ∃ err : Ω, v.1 err < v.1 u ∧
       (e : Ω) * (E * ρ * C.d u + I * C.d ρ * u) = ((E * j + e * I : ℤ) : Ω) * r * u + err := by
   have hu0 : v.1 u ≠ 0 := by rw [hu]; exact exp_ne_zero
-  have differentiableOnEqExp := hL Ω C v b e j u hvImpl hu
+  have argumentInProof_397 := hL Ω C v b e j u hvImpl hu
   set τ := C.t - algebraMap AlgebraicNumbers Ω b with hτ
   have hMulBound_37 : C.d τ = 1 := by simp [hτ, C.hOneIdentity_4]
   have hNormBound_5 : C.d ρ = τ * C.d r + r := by
@@ -67,7 +67,7 @@ private lemma sMemEval (hL : AlgebraicNumbersPlaceCondition) (C : MvPolynomialPo
       calc v.1 ((E : ℤ) : Ω) * v.1 ((e : Ω) * τ * C.d u - j * u) ≤
             1 * v.1 ((e : Ω) * τ * C.d u - j * u) := by
             gcongr; exact oneBound_198 v _
-        _ < v.1 u := by rw [one_mul]; exact differentiableOnEqExp
+        _ < v.1 u := by rw [one_mul]; exact argumentInProof_397
     · rw [map_mul, map_mul, map_mul]
       apply mulLtX hvImpl.1 _ hu0
       calc v.1 ((e * I : ℤ) : Ω) * v.1 τ * v.1 (C.d r) ≤ 1 * exp (-e : ℤ) * 1 := by

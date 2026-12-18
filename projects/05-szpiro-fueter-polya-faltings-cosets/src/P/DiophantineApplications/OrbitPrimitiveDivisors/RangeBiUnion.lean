@@ -1,7 +1,7 @@
 module
 public import P.DiophantineApplications.OrbitPrimitiveDivisors.FinrankConditionCondition
 import P.DiophantineApplications.SuperellipticHeights.HeightOneSpectrum
-import P.DiophantineApplications.OrbitPrimitiveDivisors.FinCasesAbcStatement
+import P.DiophantineApplications.OrbitPrimitiveDivisors.ProjectiveHeightOfQuotient
 
 @[expose] public section
 
@@ -43,7 +43,7 @@ private lemma logIdealLeAdd (β : F) (x : Fin 2 → F) :
       fun v hvImpl ↦ aLeWithZero (by simpa using hy) (Finset.mem_filter.mp hvImpl).2
     have hsub := subLeLog (natDegreeLtDerivative x) β
     rw [finCasesAbcStatement F x h1] at hsub
-    have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+    have argumentInProof_397 : Real.log 2 ≤ 1 := by
       have := Real.log_two_lt_d9
       norm_num at this
       linarith

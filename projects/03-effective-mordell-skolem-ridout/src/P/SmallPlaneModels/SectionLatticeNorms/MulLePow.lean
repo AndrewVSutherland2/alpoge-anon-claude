@@ -12,16 +12,16 @@ private theorem cardLeN_8 {γ : Type*} {n : ℕ} (H : Finite γ → Nat.card γ 
 
 end Arithmetic.CurveReduction
 
-namespace Arithmetic.V.EffectiveForm.ValuationCondition
-variable {G f : ℕ → ℕ} (h : ValuationCondition G) {i b x y : ℕ}
+namespace Arithmetic.V.EffectiveForm.IsGrowthFunction
+variable {G f : ℕ → ℕ} (h : IsGrowthFunction G) {i b x y : ℕ}
 include h
 
-theorem lamInProof_2 (i : ℕ) (hx : x ≤ b) : x ≤ G^[i] b := hx.trans (h.bLePow i b)
+theorem lamInProof_2 (i : ℕ) (hx : x ≤ b) : x ≤ G^[i] b := hx.trans (h.le_iterate i b)
 
 theorem xLePow_29 {j : ℕ} (hx : x ≤ G^[j] (G^[i] b)) : x ≤ G^[j + i] b :=
   h.up (by rwa [Function.iterate_add_apply]) le_rfl
 
-theorem logBound_2 : 1 ≤ G^[i + 1] b := by have := h.addLeMax (i + 1) b; omega
+theorem logBound_2 : 1 ≤ G^[i + 1] b := by have := h.add_le_iterate (i + 1) b; omega
 
 theorem subalgebraBound (hx : x ≤ 1000) : x ≤ G^[i + 2] b := h.up (hx.trans (h.powBoundInProof_7 b)) (by omega)
 
@@ -34,7 +34,7 @@ theorem infinitePlaceLeLogHeight {α : Type*} {s : Finset α} {u : α → ℕ} (
     ∑ a ∈ s, u a ≤ G^[i + 1] b := by
   refine (Finset.sum_le_card_nsmul s u _ hu).trans ?_
   rw [smul_eq_mul]
-  exact h.mulLeMax hs le_rfl
+  exact h.mul_le_iterate_succ hs le_rfl
 
 theorem rangeLePow_9 {n : ℕ} (hn : n ≤ G^[i] b) : (Finset.range n).card ≤ G^[i] b := by
   rw [Finset.card_range]; exact h.up hn le_rfl
@@ -60,14 +60,14 @@ theorem cardLePow_16 (hα : Nat.card α ≤ G^[i] b) (hβ : Nat.card β ≤ G^[i
   Arithmetic.CurveReduction.cardLeN_8 fun _ => by
     have : Finite α := Finite.of_injective (Sum.inl : α → α ⊕ β) Sum.inl_injective
     have : Finite β := Finite.of_injective (Sum.inr : β → α ⊕ β) Sum.inr_injective
-    rw [Nat.card_sum]; exact h.add_memInProof hα hβ
+    rw [Nat.card_sum]; exact h.add_le_iterate_succ hα hβ
 
 theorem cardBound_20 (hα : Nat.card α ≤ G^[i] b) (hβ : Nat.card β ≤ G^[i] b) : Nat.card (α × β) ≤ G^[i + 1] b := by
-  rw [Nat.card_prod]; exact h.mulLeMax hα hβ
+  rw [Nat.card_prod]; exact h.mul_le_iterate_succ hα hβ
 
 theorem powBoundInProof_262 [Finite α] (hα : Nat.card α ≤ G^[i] b) (hβ : Nat.card β ≤ G^[i] b) :
     Nat.card (α → β) ≤ G^[i + 1] b := by
-  rw [Nat.card_fun]; exact h.derivIdealSheafIterate_pow_le hβ hα
+  rw [Nat.card_fun]; exact h.pow_le_iterate_succ hβ hα
 
 theorem cardLePow_37 [Finite α] {γ : α → Type*} [∀ a, Finite (γ a)] (hα : Nat.card α ≤ G^[i] b)
     (hγ : ∀ a, Nat.card (γ a) ≤ G^[i] b) : Nat.card (Σ a, γ a) ≤ G^[i + 1] b := by
@@ -103,16 +103,16 @@ theorem lamBound_12 (hr : r ≤ (G^[i] b : ℕ)) : ⌈r⌉₊ ≤ G^[i] b := h.u
 theorem powBoundInProof_249 (hx : x ≤ G^[i] b) : (x : ℝ) ≤ (G^[i] b : ℕ) := Nat.cast_le.mpr (h.up hx le_rfl)
 
 theorem rLePow {j : ℕ} (hr : r ≤ (G^[i] b : ℕ)) (hij : i ≤ j) : r ≤ (G^[j] b : ℕ) :=
-  hr.trans (Nat.cast_le.mpr (h.powLeSize hij le_rfl))
+  hr.trans (Nat.cast_le.mpr (h.iterate_mono hij le_rfl))
 
 theorem addLePow_32 (hr : r ≤ (G^[i] b : ℕ)) (hr' : r' ≤ (G^[i] b : ℕ)) : r + r' ≤ (G^[i + 1] b : ℕ) := by
-  have := Nat.cast_le (α := ℝ) |>.mpr (h.add_memInProof (le_refl (G^[i] b)) (le_refl (G^[i] b)))
+  have := Nat.cast_le (α := ℝ) |>.mpr (h.add_le_iterate_succ (le_refl (G^[i] b)) (le_refl (G^[i] b)))
   push_cast at this
   linarith
 
 theorem mulLePow_59 (hr : r ≤ (G^[i] b : ℕ)) (hr' : r' ≤ (G^[i] b : ℕ)) (h₀ : 0 ≤ r') :
     r * r' ≤ (G^[i + 1] b : ℕ) := by
-  have := Nat.cast_le (α := ℝ) |>.mpr (h.mulLeMax (le_refl (G^[i] b)) (le_refl (G^[i] b)))
+  have := Nat.cast_le (α := ℝ) |>.mpr (h.mul_le_iterate_succ (le_refl (G^[i] b)) (le_refl (G^[i] b)))
   push_cast at this
   calc r * r' ≤ (G^[i] b : ℕ) * r' := mul_le_mul_of_nonneg_right hr h₀
     _ ≤ (G^[i] b : ℕ) * (G^[i] b : ℕ) := mul_le_mul_of_nonneg_left hr' (Nat.cast_nonneg _)
@@ -120,4 +120,4 @@ theorem mulLePow_59 (hr : r ≤ (G^[i] b : ℕ)) (hr' : r' ≤ (G^[i] b : ℕ)) 
 
 end Real
 
-end Arithmetic.V.EffectiveForm.ValuationCondition
+end Arithmetic.V.EffectiveForm.IsGrowthFunction

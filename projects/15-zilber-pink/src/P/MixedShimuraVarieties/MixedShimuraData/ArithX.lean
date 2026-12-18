@@ -26,7 +26,7 @@ def SubMembershipIsFormCondition : Prop := AdelicGaloisAction.DerivationSubringC
   ∀ τ ∈ SiegelModularVarieties.pNeEval g, D.subDep (π τ) = (SiegelModularVarieties.subDep τ).toSubmodule.comap ρ ∧ ∀ 𝔥 : SiegelModularVarieties.Lie g, SiegelModularVarieties.MatrixMatrixCondition 𝔥 →
     (SiegelModularVarieties.SubSubmoduleCondition 𝔥 τ ↔ D.SubSubmoduleCondition (𝔥.toSubmodule.comap ρ) (π τ)) ∧ π '' SiegelModularVarieties.submoduleSubmodule 𝔥 τ = D.submoduleSubmodule (𝔥.toSubmodule.comap ρ) (π τ) ∧
       SiegelModularVarieties.minpolyIdentity 𝔥 τ = D.minpolyIdentity (𝔥.toSubmodule.comap ρ) (π τ)
-def BaseVarSubMembershipCondition : Prop := IsAlgClosedCharZeroCondition_5 fun g r B => (∀ γ, OptimalSubvarieties.baseVarInProof γ → ∀ δ ∈ B.D.subMembership 3, ∃ η, PureShimura.ArithmeticActionCondition_2 B.E.L B.E.y₀ η ∧
+def BaseVarSubMembershipCondition : Prop := IsAlgClosedCharZeroCondition_5 fun g r B => (∀ γ, OptimalSubvarieties.baseVarInProof γ → ∀ δ ∈ B.D.subMembership 3, ∃ η, PureShimura.IsAut B.E.L B.E.y₀ η ∧
     (SiegelModularVarieties.CoreCondition 3 (OptimalSubvarieties.coeffMembership γ.1) 1 ∨ SiegelModularVarieties.CoreCondition 3 (OptimalSubvarieties.coeffMembership γ.1) (-1) → η ∈ B.E.subMembership 3) ∧
     (∀ x ∈ B.X r, valuationStrictBound γ δ x ∈ B.X r ∧ B.filterInProof_4 (valuationStrictBound γ δ x) = arithmeticAction η (B.filterInProof_4 x)) ∧ ∀ l : B.L r, ∃ l' : B.L r, SiegelModularVarieties.numberFieldHeight (SiegelModularVarieties.derivationInProof γ.1) l.1 l'.1 ∧
       l'.2 = l.2.map (algebraMapIffMul η).mulVecLin ∧ (∀ N, TotalDegreeCondition l N → TotalDegreeCondition l' N) ∧ ∀ x, SubSubmoduleCondition l x → SubSubmoduleCondition l' (valuationStrictBound γ δ x) ∧
@@ -97,7 +97,7 @@ def InfinitePlaceModelCondition : Prop := InfinitePlaceBaseCondition fun g r M �
         OptimalSubvarieties.finrankLeMinpoly K (intermediateFieldIdentity (OptimalSubvarieties.co M) θ x) = OptimalSubvarieties.finrankLeMinpoly K (intermediateFieldIdentity 𝒟.θ θ x) + Module.finrank ℚ 𝔲)) ∧
   ∀ γ, OptimalSubvarieties.baseVarInProof γ → ∀ δ ∈ B.D.subMembership 3, SiegelModularVarieties.F.SubInfinitePlaceBasicTagCases (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ θ)) fun x z => x ∈ B.X r ∧ z = valuationStrictBound γ δ x
 def InfinitePlaceLieCondition : Prop := ∀ g, SiegelModularVarieties.PrimesPminLogPminData fun M => ∀ r (𝔩 : SiegelModularVarieties.Lie (g + r)) T, OptimalSubvarieties.SubSubmoduleCondition 𝔩 T →
-  SiegelModularVarieties.F.ClosedImpl (OptimalSubvarieties.detEqUniv g r) (isHomogeneousIdentity (OptimalSubvarieties.co M)) (SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔩 T))
+  SiegelModularVarieties.F.ClosedImpl (OptimalSubvarieties.upperLeftSiegelDomain g r) (isHomogeneousIdentity (OptimalSubvarieties.co M)) (SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔩 T))
 def IsCompactSubgroupCondition : Prop := IsAlgClosedCharZeroCondition_5 fun _ r B => ∀ M (l : B.L r) x, 0 < M → SubSubmoduleCondition l x → ∀ K ⊆ B.X r, IsCompact K →
   {Z | (∃ γ ∈ OptimalSubvarieties.subgroupInProof_5 _ r M, ∃ δ ∈ B.D.subMembership M, Z = valuationStrictBound γ δ '' submoduleSubmodule l x) ∧ (Z ∩ K).Nonempty}.Finite ∧ IsClosed (submoduleSubmodule l x ∩ K)
 def InfinitePlaceSubfieldCondition_2 : Prop := InfinitePlaceBaseCondition fun _ r M _ _ B _ _ θ => ∀ (l : B.L r) x, SubSubmoduleCondition l x → ∃ K : Subfield ℂ, Countable K ∧

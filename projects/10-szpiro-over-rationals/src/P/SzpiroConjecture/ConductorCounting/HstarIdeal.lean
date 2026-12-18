@@ -20,7 +20,7 @@ private lemma powIff_75 {p : ℕ} [Fact p.Prime] {x y : ℤ_[p]} (hx : x ≠ 0)
     PadicInt.mem_span_pow_iff_le_valuation x hx, PadicInt.mem_span_pow_iff_le_valuation y hy, h]
 
 theorem hstarIdeal : PrimeWeierstrassCurveCondition_18 := by
-  intro p _ W W' κ T hT hstar h₁ h₂ h₃ h₄ h₆ hValueNeZero_15 hvImpl hΔ hW
+  intro p _ W W' κ T hT hstar h₁ h₂ h₃ h₄ h₆ argumentInProof_429 hvImpl hΔ hW
   set f := Ideal.Quotient.mk (Ideal.span {(p : ℤ_[p]) ^ T})
   have hHahnSeriesIdentity_3 : f W'.a₄ = f W.a₄ := Ideal.Quotient.eq.mpr (Ideal.mem_span_singleton.mpr h₄)
   have hHahnSeriesIdentity_4 : f W'.a₆ = f W.a₆ := Ideal.Quotient.eq.mpr (Ideal.mem_span_singleton.mpr h₆)
@@ -36,7 +36,7 @@ theorem hstarIdeal : PrimeWeierstrassCurveCondition_18 := by
     simp only [map_sub, map_mul, map_pow, map_ofNat, hHahnSeriesIdentity_3, hHahnSeriesIdentity_4]
   have tr := fun {a b : ℤ_[p]} (h : f a = f b) {q : ℤ_[p]} (hq : q ∣ (p : ℤ_[p]) ^ T) =>
     iffIdealMemSpanSingleton_3 hq h
-  have hMvPolynomialDistinct_5 := powIff_75 hValueNeZero_15 hΔ hvImpl
+  have hMvPolynomialDistinct_5 := powIff_75 argumentInProof_429 hΔ hvImpl
   cases κ
   case typeIStar n =>
     have hn := hstar n rfl

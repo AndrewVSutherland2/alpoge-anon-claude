@@ -8,7 +8,7 @@ public import P.Framework.GaussianModelRealization.PartitionPaths.ResidueGaussia
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.WeightedProjectiveModel
 public import P.Framework.SubmoduleSystems.MeasuredSystems.FiniteMassSubmoduleSystemSub
 public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
-public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
+public import P.CellFunctionalCalculus.CellStabilisers.SystemEndAlgebra
 
 @[expose] public section
 
@@ -16,7 +16,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace ArtinLSeries.WittLinearExtension.ModuleRealization.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction ArtinLSeries.WittLinearExtension
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace MatrixCondition_24
 
@@ -42,10 +42,10 @@ theorem isHomogeneousEqX (x : W.M.F) : isHomogeneousInProof (FiniteMassSubmodule
 theorem isHomogeneousIdentity_2 {φ ψ : W.M.toSubmoduleSystem.Hom W.M.toSubmoduleSystem} (hφ : FiniteMassSubmoduleSystem.SubAppCondition φ) (hψ : FiniteMassSubmoduleSystem.SubAppCondition ψ) (x : W.M.F) :
     isHomogeneousInProof (hφ.comp hψ) x = isHomogeneousInProof hψ (isHomogeneousInProof hφ x) := L2Filtration.ext (funext fun _ => rfl)
 
-theorem antiSubLeSelf (x : W.M.F) {c : ℝ} (hc : 0 ≤ c) : CondSuccCondition x x c :=
+theorem antiSubLeSelf (x : W.M.F) {c : ℝ} (hc : 0 ≤ c) : ShiftClose x x c :=
   ⟨fun _ => x.anti (sub_le_self _ hc), fun _ => x.anti (sub_le_self _ hc)⟩
 
-theorem valuationStrictBound_3 {x y z : W.M.F} {c c' : ℝ} (h : CondSuccCondition x y c) (h' : CondSuccCondition y z c') : CondSuccCondition x z (c + c') :=
+theorem valuationStrictBound_3 {x y z : W.M.F} {c c' : ℝ} (h : ShiftClose x y c) (h' : ShiftClose y z c') : ShiftClose x z (c + c') :=
   ⟨fun a => (h.1 a).trans ((h'.1 (a - c)).trans_eq (congrArg z.step (by ring))),
     fun a => (h'.2 a).trans ((h.2 (a - c')).trans_eq (congrArg x.step (by ring)))⟩
 

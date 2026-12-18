@@ -236,7 +236,7 @@ private theorem existsAlgebraicIndependentIsIntegral {A J : Type*} [CommRing A] 
     by_cases hind : AlgebraicIndependent ℂ (arithmeticInProof_334 y l)
     · exact ⟨n + 1, l, hind, hl⟩
     set w := arithmeticInProof_334 y l with algebraMapInProof_188
-    obtain ⟨P, hMvPolynomialEqZero_2, hP0⟩ : ∃ P, aeval w P = 0 ∧ P ≠ 0 := by
+    obtain ⟨P, argumentInProof_415, hP0⟩ : ∃ P, aeval w P = 0 ∧ P ≠ 0 := by
       obtain ⟨P, hP⟩ := not_forall.1 (mt algebraicIndependent_iff.2 hind)
       exact ⟨P, (not_imp.1 hP).1, (not_imp.1 hP).2⟩
     obtain ⟨D, hD⟩ : ∃ D, homogeneousComponent D P ≠ 0 := by
@@ -245,7 +245,7 @@ private theorem existsAlgebraicIndependentIsIntegral {A J : Type*} [CommRing A] 
       rw [← sum_homogeneousComponent (φ := P)]
       exact Finset.sum_eq_zero fun i _ => h i
     have hHomogeneousComponentIsHomogeneous := homogeneousComponent_isHomogeneous D P
-    have hAevalEqZero_2 : aeval w (homogeneousComponent D P) = 0 := aevalEqZero_173 y hy l P hMvPolynomialEqZero_2 D
+    have hAevalEqZero_2 : aeval w (homogeneousComponent D P) = 0 := aevalEqZero_173 y hy l P argumentInProof_415 D
     have hD0 : D ≠ 0 := by
       rintro rfl
       apply hD

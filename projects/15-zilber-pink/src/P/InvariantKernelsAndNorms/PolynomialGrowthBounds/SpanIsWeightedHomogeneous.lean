@@ -85,7 +85,7 @@ def NumberFieldGeneralPositionCondition : Prop := ∀ η > 0, FinrankConditionDi
     Span D D.X (mvPowerSeries_2 D Γ 1 k) z ∧ w ≤ (X + Y + k + 2) ^ c ∧ rootsInProof D Γ w v ∧ ∀ l y, KInProof D B (t 0) l → aevalIff_2 l y = y → submoduleAddSubmonoid D B y → v y ≠ 0 →
       CardCondition ((B + β + 2) ^ c) fun o : Option (Fin r) => o.elim (F 0 l y) (z y)
 def DetSubmonoidEndCondition : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ n q p b c₁, ∃ c : ℕ, ∀ (D : Dt) l l' r r' τ τ' B B₀ 𝒥 zetaInProof_4 γ φ y, D.n ≤ n → IsStarProjectionCondition D →
-  |(isKillingDistinct D.L ℤ).det| ≤ (B : ℕ) → IsFrame D.L D.y₀ D.y₀ B₀ → submonoidEnd_2 (g := g) D l r τ B q → submonoidEnd_2 D l' r' τ' B q → γ ∈ D.subMembership 3 → aevalIff_2 l y = y →
+  |(killingMatrix D.L ℤ).det| ≤ (B : ℕ) → IsFrame D.L D.y₀ D.y₀ B₀ → submonoidEnd_2 (g := g) D l r τ B q → submonoidEnd_2 D l' r' τ' B q → γ ∈ D.subMembership 3 → aevalIff_2 l y = y →
   aevalIff_2 l' (arithmeticAction γ y) = arithmeticAction γ y → submoduleAddSubmonoid D B y → DetToRCondition B (τ y) (τ' (arithmeticAction γ y)) φ → 𝒥 y ≠ 0 → zetaInProof_4 (arithmeticAction γ y) ≠ 0 → (∀ T ≥ (B + 2) ^ c₁,
     BtImpl D τ B₀ p b 𝒥 y T ((T + 2) ^ c₁) ∧ BtImpl D τ' B₀ p b zetaInProof_4 (arithmeticAction γ y) T ((T + 2) ^ c₁)) →
   CardCondition ((B + 2) ^ c) (Sum.elim (fderivEqAdd D τ' M b zetaInProof_4 (arithmeticAction γ y)) (D.castGt (adjoinEqA D γ) y ^ p • fderivEqAdd D τ M b 𝒥 y))

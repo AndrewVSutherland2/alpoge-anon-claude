@@ -154,12 +154,12 @@ theorem injectivePointHcard : ArithmeticSmoothCurveCondition_15 := by
   · rintro ⟨y, hy, hΔ⟩
     have hinj : Function.Injective fun i => (y i).valuationLtOne_4 :=
       (injectivePointHcard.injectivePoint_2 P.C).comp hy
-    have hValueNeZero_15 : P.Δ = Finset.univ.image (fun i => (y i).valuationLtOne_4) := by
+    have argumentInProof_429 : P.Δ = Finset.univ.image (fun i => (y i).valuationLtOne_4) := by
       apply Finset.coe_injective
       rw [hΔ]
       simp
     have hcard : P.Δ.card = n := by
-      rw [hValueNeZero_15, Finset.card_image_of_injective _ hinj]
+      rw [argumentInProof_429, Finset.card_image_of_injective _ hinj]
       simp
     refine ⟨hcard, ?_⟩
     unfold Pair.degree

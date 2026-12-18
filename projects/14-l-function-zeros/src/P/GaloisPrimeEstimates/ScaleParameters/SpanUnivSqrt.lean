@@ -52,9 +52,9 @@ theorem spanUnivSqrt {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype 
     calc sc.τ ≤ (sc.e / sc.T) ^ 4 := h
       _ ≤ 1 := pow_le_one₀ h0 h1
   have hHyx_2 : ∀ α, IsUniformLocal (X α) := volumeIco hX
-  obtain ⟨y, f, hy, rEqZero, hfm, hfy⟩ := unitInProof_2 X hX
+  obtain ⟨y, f, hy, argumentInProof_438, hfm, hfy⟩ := unitInProof_2 X hX
   have he'0 : 0 ≤ e' :=
-    le_trans (Finset.sum_nonneg fun P _ => mul_nonneg (sc.ω.nonneg P) (rEqZero P)) hfm
+    le_trans (Finset.sum_nonneg fun P _ => mul_nonneg (sc.ω.nonneg P) (argumentInProof_438 P)) hfm
   obtain ⟨hSpanUnivIdentity, hcomm⟩ := w.spanGtDist Finset.univ (N := N) le_rfl hNpos
     (fun α => (J α).Y (X α)) (fun _ => 1) sc.ω (R₀ := sc.G) (B₀ := sc.G) (e₀ := sc.e) (e₁ := sc.e / 4)
     (S := N * (sc.G + 2)) (fun α _ => (J α).mean _ (hHyx_2 α)) (fun α _ => (J α).approx _ (hHyx_2 α))
@@ -69,14 +69,14 @@ theorem spanUnivSqrt {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype 
     exact zero_ne_one this
   have hz1Impl : 1 ≤ z := by
     have h7 : (7 : ℝ) ≤ (P₀ : ℕ) := by exact_mod_cast sc.ω.naturalInProof P₀ hP₀
-    have differentiableOnEqExp : 1 ≤ Real.log (P₀ : ℕ) := by
+    have argumentInProof_397 : 1 ≤ Real.log (P₀ : ℕ) := by
       rw [Real.le_log_iff_exp_le (by linarith)]
       linarith [Real.exp_one_lt_d9]
     have hn : (1 : ℝ) ≤ sc.n := by exact_mod_cast sc.nBound
     nlinarith [hz P₀ hP₀]
   set r₁ := min r (Real.sqrt (N * z)) with hr₁
   set η := (2 * e' + sc.e) + r₁ + N * sc.e + (20 * N * sc.e + sc.e / 4) with hη
-  have hM1 := TotalDegreeRegularCondition.unfoldLeDivIffLe sc.ω rEqZero (K := 2 * e' + sc.e) (by linarith) hfm
+  have hM1 := TotalDegreeRegularCondition.unfoldLeDivIffLe sc.ω argumentInProof_438 (K := 2 * e' + sc.e) (by linarith) hfm
   have hM2 := TotalDegreeRegularCondition.inductionOnEmptyMem sc.ω Finset.univ (fun _ => sc.e) _
     (fun α _ => (J α).names (X α) (hHyx_2 α))
   have parInProof_21 : sc.ω.EvalGtNcardCondition (e' / (2 * e' + sc.e) + ∑ _α : σ, sc.e + sc.e / 4)

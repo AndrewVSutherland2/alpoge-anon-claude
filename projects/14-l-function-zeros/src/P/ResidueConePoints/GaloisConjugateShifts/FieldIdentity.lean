@@ -86,14 +86,14 @@ theorem fieldIdentity (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Inter
       have hq : (q₁ : ℝ) ≤ (q₁ : ℝ) * m * m := by exact_mod_cast le_trans hl1Impl hl2Impl
       have hPowEqPowPos_4 : (0 : ℝ) ≤ ((P : ℕ) : ℝ) ^ n := by positivity
       nlinarith
-    have differentiableOnEqExp : (n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ Real.log ((q₁ : ℝ) * m * m) := by
+    have argumentInProof_397 : (n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ Real.log ((q₁ : ℝ) * m * m) := by
       rw [← Real.log_pow]
       exact Real.log_le_log (by positivity) hSumMemRange
     have hLogNonneg : 0 ≤ Real.log ((q₁ : ℝ) * m * m) := by
       have := Real.log_natCast_nonneg (q₁ * m * m)
       push_cast at this
       exact this
-    exact le_trans differentiableOnEqExp (le_trans (le_mul_of_one_le_left hLogNonneg hD1) elimSym_2)
+    exact le_trans argumentInProof_397 (le_trans (le_mul_of_one_le_left hLogNonneg hD1) elimSym_2)
   have asIdealInProof_4 : ∀ P ∈ ω.S, r < (P : ℕ) := fun P hP' => (hP P hP').2
   have hHconj : (0 : ℝ) < c₀ := by exact_mod_cast hc₀
   have hMaxEqLeMaxLeft_2 : (c₀ : ℝ) ≤ 1 := by exact_mod_cast hOneBound_55

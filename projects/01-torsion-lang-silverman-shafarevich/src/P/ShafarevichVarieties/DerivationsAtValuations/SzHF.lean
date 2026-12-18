@@ -117,8 +117,8 @@ theorem aevalStabLt : CramerGeneratesSolutionsGlobalData → NumberFieldFinrankC
     have e2 : u ≤ Z + 1 := (le_mul_of_one_le_right (by linarith) H1).trans e1
     have := mul_le_mul e2 e1 (by positivity) (by linarith)
     nlinarith
-  obtain ⟨w, finsuppStrictBound, -, hT⟩ := (h6Impl K (aevalInProof g.val F) _ hF'.valueEqZero_17 (le_trans (by exact_mod_cast m.succ_pos) fin)).2 hF.pos fun α => SzWellFoundedTheory.mono (sz α) fin
-  have w1Impl : (w : K) ≠ 0 := Nat.cast_ne_zero.2 finsuppStrictBound.ne'
+  obtain ⟨w, argumentInProof_399, -, hT⟩ := (h6Impl K (aevalInProof g.val F) _ hF'.valueEqZero_17 (le_trans (by exact_mod_cast m.succ_pos) fin)).2 hF.pos fun α => SzWellFoundedTheory.mono (sz α) fin
+  have w1Impl : (w : K) ≠ 0 := Nat.cast_ne_zero.2 argumentInProof_399.ne'
   rw [← ((submoduleInProof_8 s N K _).2.2.2.1 d hF.valueEqZero_17).2.1] at hT
   exact ⟨⟨(w : K) • g.val, (w : K)⁻¹ • (g⁻¹).val, by
     rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, mul_inv_cancel₀ w1Impl, one_smul, Units.mul_inv], by

@@ -23,12 +23,12 @@ theorem iccBound {p : ℝ[X]} {a b L : ℝ} (hL : 0 < L) (hp : ∀ t ∈ Icc a b
   obtain ⟨⟨s, hs, hs'⟩, ⟨t, ht, ht'⟩⟩ := hNeInProof
   have h1 : p.eval s ≤ -L := by rcases le_abs.1 (hp s hs) with h | h <;> linarith
   have h2 : L ≤ p.eval t := by rcases le_abs.1 (hp t ht) with h | h <;> linarith
-  obtain ⟨ξ, hξ, hValueNeZero_17⟩ := intermediate_value_uIcc (f := fun x => p.eval x)
+  obtain ⟨ξ, hξ, argumentInProof_430⟩ := intermediate_value_uIcc (f := fun x => p.eval x)
     p.continuous.continuousOn (mem_uIcc.2 (Or.inl ⟨by linarith, by linarith⟩) :
       (0 : ℝ) ∈ uIcc (p.eval s) (p.eval t))
   have := hp ξ (uIcc_subset_Icc hs ht hξ)
-  simp only at hValueNeZero_17
-  rw [hValueNeZero_17, abs_zero] at this
+  simp only at argumentInProof_430
+  rw [argumentInProof_430, abs_zero] at this
   linarith
 
 theorem cardLeAdd {h : ℝ[X]} {a b L M : ℝ} {T : Finset ℤ} (hL : 0 < L) (hM : 0 ≤ M)

@@ -94,18 +94,18 @@ theorem subComap [Nonempty ι] {J : MatrixMvPolynomialCondition n ℝ} (Q : InlC
     (fun v => subringMono (toRingHomMatrix (K.s v) (k3 k)) (up g R 0 6)) fun v => algebraMapIff_2 Complex.ofRealHom (x := -u v / w v) (div_eq_mul_inv (-u v) (w v) ▸
       subringMonoSubringCard (F := F) g (containsSpecialLinear_2 g b 5) (zeroSubSubringCard (F := F) g (containsSpecialLinear_2 g b 4) (injectiveIdentity v)) (subringFderivIdentity (subringMono (equivPerm v) (up g R 1 5)))))) (up g R 8 9)
 omit b
-theorem existsValuationSubringAlgebraMap (l : submoduleInProof_25 R L) (h : 0 ∈ pts L) : ∃ c : SymplecticEmbeddingZilberPink.UniformlyEncardCondition L 0 n 1,
+theorem existsValuationSubringAlgebraMap (l : submoduleInProof_25 R L) (h : 0 ∈ periodPoints L) : ∃ c : SymplecticEmbeddingZilberPink.UniformlyEncardCondition L 0 n 1,
     (∀ i, subalgebraInProof_3 (F^[7] R) (c.ρ i)) ∧ (∀ i, subalgebraInProof_3 (F^[7] R) (c.z i)) ∧ submoduleInProof_32 (F^[7] R) c.t := by
-  obtain ⟨z, T, e, a, b, c, d⟩ := ofRealEqFromRows_2 (Q := -isKillingDistinct L ℚ) (by
+  obtain ⟨z, T, e, a, b, c, d⟩ := ofRealEqFromRows_2 (Q := -killingMatrix L ℚ) (by
     have := h.2
     rw [valueEqZero, zero_pow two_ne_zero, smul_zero, add_zero, mul_one] at this
     convert this using 1
-    ext; simp [isKillingDistinct])
+    ext; simp [killingMatrix])
   have s : ∀ x : MatrixMvPolynomialCondition n ℚ, ad L ℚ x = ∑ k, x k • ad L ℚ (Pi.single k 1) := fun x => by
     conv_lhs => rw [pi_eq_sum_univ' x]
     simp only [sumIdentity_2, matrixMapSmulEq]
   have o : subringInProof_5 (F^[7] R) (0 : FlipCondition n ℚ) := fun _ _ => subringCard (b2Impl (containsSpecialLinear_2 g l.1 7))
-  have k : subringInProof_5 (F^[4] R) (-isKillingDistinct L ℚ) := fun i j => zeroSubSubringCard (F := F) g (containsSpecialLinear_2 g l.1 3) (subringInProof_94 g l i j)
+  have k : subringInProof_5 (F^[4] R) (-killingMatrix L ℚ) := fun i j => zeroSubSubringCard (F := F) g (containsSpecialLinear_2 g l.1 3) (subringInProof_94 g l i j)
   refine ⟨⟨fun i => fromBlocks (ad L ℚ (Pi.single i 1)) 0 0 (-(ad L ℚ (Pi.single i 1))ᵀ), fun _ => z, fun _ => 1, T,
     Fintype.linearIndependent_iff.2 fun c u => congrFun (xEqZero_2 h ((s c).trans (Matrix.ext fun p q => ?_))),
     fun i j => fromBlocksIdentity_12 (by rw [← mulIdentity_3, s]; simp only [singleIdentity_36]), fun i => fromBlocksEqZero _, fun _ => a, fun _ => ⟨fun i => b _ (by
@@ -124,7 +124,7 @@ theorem evalEqFderiv (h : WithTopCondition F G) (evalEqPow : ProConditionCharPCo
   have b := sd.1
   obtain ⟨l, y⟩ := submoduleIff_6.1 sd
   rcases o with o | o
-  · have m : D.y₀ ∈ pts D.L := D.mem
+  · have m : D.y₀ ∈ periodPoints D.L := D.mem
     generalize D.y₀ = J at o m
     subst o
     obtain ⟨c, p, q, s⟩ := existsValuationSubringAlgebraMap g l m

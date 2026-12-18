@@ -29,17 +29,17 @@ theorem subfieldInProof_2.g0Impl (h : subfieldInProof_2 u w) (hu : ∀ i, u i �
   le_antisymm ((h.subalgebraSubring m).g0Impl hu).1 (le_of_not_gt fun z => (((h.subalgebraSubring m).g0Impl hu).2.1 z).ne (h m))
 theorem dualNumberDirEq_2 (m i j : Fin 4) : psImpl E (algebraMapMemV m u) (algebraMapMemV m θ) i j = psImpl E u θ (algebraMapMemV m id i) (algebraMapMemV m id j) := by
   rw [psImpl, psImpl, subringIdentityColIdentity, subringIdentityColIdentity, finCasesEq u m i, finCasesEq u m j, finCasesEq θ m i, finCasesEq θ m j]
-theorem dualNumberDirEq (S : DualNumberInProof 2 K F D) (d : S.Dir) {i : Fin 4} (h : S.w d (u i) = maxCoordinateValuation (S.w d) u) : S.finsuppStrictBound (u i) = maxCoordinateValuation S.finsuppStrictBound u :=
+theorem dualNumberDirEq (S : DirectionalSystem 2 K F D) (d : S.Dir) {i : Fin 4} (h : S.w d (u i) = maxCoordinateValuation (S.w d) u) : S.baseValuation (u i) = maxCoordinateValuation S.baseValuation u :=
   maxIdentity_3.2 fun j => DualNumberInProof.notLtAbsurdLe S d (maxIdentity_3.1 h j)
-theorem SubringLamCondition.up {S : DualNumberInProof 2 K F D} {d : S.Dir} (h : SubringLamCondition u m (S.w d)) : SubringLamCondition u m S.finsuppStrictBound := fun i hi => dualNumberDirEq S d (h i hi)
-theorem subringInProof_5.totalDegreeIffEval {S : DualNumberInProof 2 K F D} (h : subringInProof_5 u m S.finsuppStrictBound) (d : S.Dir) : subringInProof_5 u m (S.w d) :=
+theorem SubringLamCondition.up {S : DirectionalSystem 2 K F D} {d : S.Dir} (h : SubringLamCondition u m (S.w d)) : SubringLamCondition u m S.baseValuation := fun i hi => dualNumberDirEq S d (h i hi)
+theorem subringInProof_5.totalDegreeIffEval {S : DirectionalSystem 2 K F D} (h : subringInProof_5 u m S.baseValuation) (d : S.Dir) : subringInProof_5 u m (S.w d) :=
   (unfoldLeSupLe _ _ _).lt_of_ne fun z => h.ne (dualNumberDirEq S d z)
-theorem tendstoGtAtTop_10 (S : DualNumberInProof 2 K F D) (d : S.Dir) {g : F} {Y : Γ} (hY : primrecSucc Y = 0) (h : ∀ d, S.w d g < Y) : S.finsuppStrictBound g < Y :=
+theorem tendstoGtAtTop_10 (S : DirectionalSystem 2 K F D) (d : S.Dir) {g : F} {Y : Γ} (hY : ord Y = 0) (h : ∀ d, S.w d g < Y) : S.baseValuation g < Y :=
   (aMemIntermediateField_2 S d hY (h d).le).lt_of_ne fun z => by
     have n : g ≠ 0 := fun c => by simpa [c, ← z] using h d
     refine (h d).ne ((aevalIdentity_5 S d (primrecSuccEqZero_3 S d fun c => ?_)).trans z)
     have := (h c).le
-    rw [← z, multiplicativeIff (by simpa) (by simpa), S.size, S.hPrimrecSuccEqZero] at this
+    rw [← z, multiplicativeIff (by simpa) (by simpa), S.size, S.ord_baseValuation_eq_zero] at this
     exact (this.resolve_left (lt_irrefl _)).2
 theorem valuation_sub_self_lt {f : F} {Y : Γ} (h : Y < w f) : w (f - f) < w f := by rw [sub_self, map_zero]; exact zero_le'.trans_lt h
 theorem mapDivDivLeOneEq (hu : ∀ i, u i ≠ 0) (h : ∀ i j, w (u i / u j) ≤ 1 → v (u i / u j) ≤ 1) {j : Fin 4}
@@ -59,11 +59,11 @@ include h
 theorem differentiableOnGtFderiv (x : C.V) : Nonempty (C.S x).Dir :=
   have ⟨e, _⟩ := h.mv
   C.cardBound (fun x => Nonempty (C.S x).Dir) (fun _ e' _ _ => ⟨e'.2⟩) ⟨e.2⟩ x
-theorem detNeAlgebraMap {x : C.V} (a : MatrixAlgCondition u (C.S x)) : subfieldInProof_2 u (C.S x).finsuppStrictBound := (subfieldSubring _ _).resolve_right fun ⟨m, b⟩ =>
+theorem detNeAlgebraMap {x : C.V} (a : MatrixAlgCondition u (C.S x)) : subfieldInProof_2 u (C.S x).baseValuation := (subfieldSubring _ _).resolve_right fun ⟨m, b⟩ =>
   notPrimrecSuccMultiplicativeIff h.ne _ (fun d => h.notBallCountable ⟨x, d⟩ m (b.totalDegreeIffEval d) _ (mDistinct_3 (i := 1) (by decide))) a
 theorem top {e e' : KillKillData C} (he : C.Edge e e') {i : Fin 4} (a : W C e (u i) = maxCoordinateValuation (W C e) u) :
     W C e' (u i) = maxCoordinateValuation (W C e') u := maxIdentity_3.2 fun j => (iffEdgeMapDiv C he (h.ne i) (h.rtImpl e j i)).1 (maxIdentity_3.1 a j)
-theorem nMembership_6 {x : C.V} (nb : ¬ MatrixAlgCondition u (C.S x)) {d : (C.S x).Dir} (a : subringInProof_5 u m ((C.S x).w d)) : subringInProof_5 u m (C.S x).finsuppStrictBound :=
+theorem nMembership_6 {x : C.V} (nb : ¬ MatrixAlgCondition u (C.S x)) {d : (C.S x).Dir} (a : subringInProof_5 u m ((C.S x).w d)) : subringInProof_5 u m (C.S x).baseValuation :=
   (unfoldLeSupLe _ _ _).lt_of_ne fun z => a.ne (maxIdentityAlgebraMapEq h.ne _ nb z d)
 theorem subringGt_10 (m : Fin 4) : SpaceMvPolynomialIsCoveringMapOnData C (fun x => MatrixAlgCondition u (C.S x)) fun e => subringInProof_5 u m (W C e) :=
   ⟨fun _ _ he a => (unfoldLeSupLe _ _ _).lt_of_ne fun z => a.ne (h.top (C.symm _ _ he) z),
@@ -73,20 +73,20 @@ theorem subfieldGt_2 : SpaceMvPolynomialIsCoveringMapOnData C (fun x => MatrixAl
 theorem submoduleEqM {e : KillKillData C} {m' : Fin 4} (a : subringInProof_5 u m (W C e)) (b : subringInProof_5 u m' (W C e)) : m' = m :=
   by_contra fun z => b.ne (h.notBallCountable e m a m' z)
 omit h in
-theorem subfieldSubring_2 {x : C.V} (a : SubringLamCondition u m (C.S x).finsuppStrictBound) : subfieldInProof_2 u (C.S x).finsuppStrictBound ∨ subringInProof_5 u m (C.S x).finsuppStrictBound :=
+theorem subfieldSubring_2 {x : C.V} (a : SubringLamCondition u m (C.S x).baseValuation) : subfieldInProof_2 u (C.S x).baseValuation ∨ subringInProof_5 u m (C.S x).baseValuation :=
   (subfieldSubring _ _).imp_right fun ⟨k, b⟩ => (by_contra fun z => b.ne (a k z) : k = m) ▸ b
-theorem iteratedPreimage (f : Fin 4 → F) (g : F) {Y : Γ} (ContainsSpecialLinearPtsCondition : Y ≠ 0) (hY : primrecSucc Y = 0) (hT : ∀ e m, f m ∈ matrixInProof_24 C e ∧ g ∈ matrixInProof_24 C e)
-    (hC : ∀ x m, subfieldInProof_2 u (C.S x).finsuppStrictBound → Y < (C.S x).finsuppStrictBound (f m) ∨ Y < (C.S x).finsuppStrictBound g → (C.S x).finsuppStrictBound (f m - g) < (C.S x).finsuppStrictBound g)
-    (hS : ∀ e m, subringInProof_5 u m (W C e) → (∃ e', C.Edge e e') ∨ 0 ≤ primrecSucc (W C e (f m)))
-    (hU : ∀ e, subfieldInProof_2 u (W C e) → (∃ e', C.Edge e e') ∨ 0 ≤ primrecSucc (W C e g)) :
-    ((∀ e m, subringInProof_5 u m (W C e) → W C e (f m) ≤ Y) ∧ ∀ x m, SubringLamCondition u m (C.S x).finsuppStrictBound → (C.S x).finsuppStrictBound (f m) ≤ Y) ∨
-      ∀ e m, subringInProof_5 u m (W C e) → f m ≠ 0 ∧ primrecSucc (W C e (f m)) = 0 := by
+theorem iteratedPreimage (f : Fin 4 → F) (g : F) {Y : Γ} (ContainsSpecialLinearPtsCondition : Y ≠ 0) (hY : ord Y = 0) (hT : ∀ e m, f m ∈ matrixInProof_24 C e ∧ g ∈ matrixInProof_24 C e)
+    (hC : ∀ x m, subfieldInProof_2 u (C.S x).baseValuation → Y < (C.S x).baseValuation (f m) ∨ Y < (C.S x).baseValuation g → (C.S x).baseValuation (f m - g) < (C.S x).baseValuation g)
+    (hS : ∀ e m, subringInProof_5 u m (W C e) → (∃ e', C.Edge e e') ∨ 0 ≤ ord (W C e (f m)))
+    (hU : ∀ e, subfieldInProof_2 u (W C e) → (∃ e', C.Edge e e') ∨ 0 ≤ ord (W C e g)) :
+    ((∀ e m, subringInProof_5 u m (W C e) → W C e (f m) ≤ Y) ∧ ∀ x m, SubringLamCondition u m (C.S x).baseValuation → (C.S x).baseValuation (f m) ≤ Y) ∨
+      ∀ e m, subringInProof_5 u m (W C e) → f m ≠ 0 ∧ ord (W C e (f m)) = 0 := by
   obtain ⟨p, p1, p2⟩ : ∃ p : KillKillData C → F, (∀ e m, subringInProof_5 u m (W C e) → p e = f m) ∧ ∀ e, subfieldInProof_2 u (W C e) → p e = g :=
     ⟨fun e => if a : ∃ m, subringInProof_5 u m (W C e) then f a.choose else g,
       fun e m a => (dif_pos ⟨m, a⟩).trans (congrArg f (h.submoduleEqM a (Exists.choose_spec (⟨m, a⟩ : ∃ m, subringInProof_5 u m (W C e))))),
       fun e a => dif_neg fun ⟨m, b⟩ => b.ne (a m)⟩
-  have key : ∀ e : KillKillData C, subfieldInProof_2 u (C.S e.1).finsuppStrictBound → Y < (C.S e.1).finsuppStrictBound (p e) ∨ Y < (C.S e.1).finsuppStrictBound g →
-      (C.S e.1).finsuppStrictBound (p e - g) < (C.S e.1).finsuppStrictBound g := fun e a b => by
+  have key : ∀ e : KillKillData C, subfieldInProof_2 u (C.S e.1).baseValuation → Y < (C.S e.1).baseValuation (p e) ∨ Y < (C.S e.1).baseValuation g →
+      (C.S e.1).baseValuation (p e - g) < (C.S e.1).baseValuation g := fun e a b => by
     rcases subfieldSubring (W C e) u with c | ⟨m, c⟩
     · rw [p2 e c] at b ⊢; exact valuation_sub_self_lt (b.elim id id)
     · rw [p1 e m c] at b ⊢; exact hC _ m a b
@@ -96,10 +96,10 @@ theorem iteratedPreimage (f : Fin 4 → F) (g : F) {Y : Γ} (ContainsSpecialLine
     exacts [(p2 e c).symm ▸ (hT e 0).2, (p1 e m c).symm ▸ (hT e m).1]
   · rcases subfieldSubring (W C e) u with c | ⟨m, c⟩
     exacts [(p2 e' (h.subfieldGt_2.edge _ _ he c)).trans (p2 e c).symm, (p1 e' m ((h.subringGt_10 m).edge _ _ he c)).trans (p1 e m c).symm]
-  · rcases subfieldSubring (C.S x).finsuppStrictBound u with c | ⟨m, c⟩
+  · rcases subfieldSubring (C.S x).baseValuation u with c | ⟨m, c⟩
     · have k1Impl := key ⟨x, d⟩ c (Or.inl a)
-      have k2Impl := (C.S x).finsuppStrictBound.map_eq_of_sub_lt k1Impl
-      have := (C.S x).finsuppStrictBound.map_sub_lt (key ⟨x, d'⟩ c (Or.inr (a.trans_eq k2Impl))) k1Impl
+      have k2Impl := (C.S x).baseValuation.map_eq_of_sub_lt k1Impl
+      have := (C.S x).baseValuation.map_sub_lt (key ⟨x, d'⟩ c (Or.inr (a.trans_eq k2Impl))) k1Impl
       rwa [sub_sub_sub_cancel_right, ← k2Impl] at this
     · rw [p1 ⟨x, d'⟩ m (c.totalDegreeIffEval d'), ← p1 ⟨x, d⟩ m (c.totalDegreeIffEval d)]; exact valuation_sub_self_lt a
   · rcases subfieldSubring (W C e) u with c | ⟨m, c⟩
@@ -108,8 +108,8 @@ theorem iteratedPreimage (f : Fin 4 → F) (g : F) {Y : Γ} (ContainsSpecialLine
     have mvPolynomialInProof := aMemIntermediateField_2 _ d hY (a ⟨x, d⟩)
     rcases subfieldSubring_2 b with c | c
     · refine le_of_not_gt fun z => ?_
-      have k1Impl := z.trans_eq ((C.S x).finsuppStrictBound.map_eq_of_sub_lt (hC x m c (Or.inl z)))
-      exact mvPolynomialInProof.not_gt (k1Impl.trans_eq ((C.S x).finsuppStrictBound.map_eq_of_sub_lt (key ⟨x, d⟩ c (Or.inr k1Impl))).symm)
+      have k1Impl := z.trans_eq ((C.S x).baseValuation.map_eq_of_sub_lt (hC x m c (Or.inl z)))
+      exact mvPolynomialInProof.not_gt (k1Impl.trans_eq ((C.S x).baseValuation.map_eq_of_sub_lt (key ⟨x, d⟩ c (Or.inr k1Impl))).symm)
     · exact p1 ⟨x, d⟩ m (c.totalDegreeIffEval d) ▸ mvPolynomialInProof
   · rw [← p1 e m b]
     exact ⟨fun z => by simpa [z] using (a e).1, (a e).2⟩

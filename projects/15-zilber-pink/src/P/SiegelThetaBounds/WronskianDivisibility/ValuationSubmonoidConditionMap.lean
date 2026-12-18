@@ -130,14 +130,14 @@ theorem existsPrime (h : MatrixLieCondition_3 D) : ∃ (r : ℕ) (_ : Fact r.Pri
   have isSymmInProof_35 : ∀ i j, A i j = A j i := fun i j => congrFun₂ subIsSymm j i
   obtain ⟨i, j, d, a⟩ : ∃ i j, i ≠ j ∧ A i j = -1 := by
     by_contra! n
-    obtain ⟨w, finsuppStrictBound, p⟩ := P.aevalIff_3.1.pos
+    obtain ⟨w, argumentInProof_399, p⟩ := P.aevalIff_3.1.pos
     refine absurd ((P.aevalIff_3.1.con {⟨0, by omega⟩} ⟨_, rfl⟩ fun i a j b => (by_contra fun d : i ≠ j => ?_ : i = j) ▸ a).ge
       (Set.mem_univ ⟨1, r2⟩)) (by simp)
     have := p.dotProduct_mulVec_pos (x := Pi.single i 1 + Pi.single j 1) fun e => by simpa [d] using congrFun e i
     simp only [star_trivial, mulVec_add, add_dotProduct, single_dotProduct, one_mul, Pi.add_apply, mulVec_single_one, col_apply,
       mul_diagonal, t.two, isSymmInProof_35 j i] at this
     have : A i j ≤ -2 := by have := P.aevalIff_3.1.neg i j d; have := n i j d; omega
-    nlinarith [finsuppStrictBound i, finsuppStrictBound j]
+    nlinarith [argumentInProof_399 i, argumentInProof_399 j]
   obtain ⟨θ, hEMembership_2, -, hStarIdentity, pl, T, T1, T2Impl⟩ := mvPolynomialIffValuation cm
   obtain ⟨Φ, hΦ⟩ : ∃ Φ : MatrixMvPolynomialCondition D.n ℂ →+ MatrixMvPolynomialCondition D.n ℂ, ∀ x, Φ x = ∑ σ ∈ T, S σ x :=
     ⟨.mk' (fun x => ∑ σ ∈ T, S σ x) fun _ _ => by simp only [map_add, Finset.sum_add_distrib], fun _ => rfl⟩

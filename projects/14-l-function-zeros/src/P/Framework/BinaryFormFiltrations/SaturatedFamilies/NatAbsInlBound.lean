@@ -46,7 +46,7 @@ include hg
 
 theorem stepIdentityIntervalIntegralEq {z : M.F} {R : ℕ} (hz : IsIntegerStepWithin z R) : 𝔟.isIntegralToSubring g z = 𝔟.matrixLimUnder g z R := by
   rw [𝔟.stepIdentity_47 hg (lowTopLeIff hz), matrixLimUnder, intervalIntegral.integral_congr_ae
-    (g := fun _ => FiniteMassSubmoduleSystem.rank (M := M) (𝔟.supportMemIdeal g (2 * R) ⊓ mulEqPrime z R) - R * 𝔟.rank) (.of_forall fun a ha => ?_)]
+    (g := fun _ => FiniteMassSubmoduleSystem.rank (M := M) (𝔟.truncComap g (2 * R) ⊓ mulEqPrime z R) - R * 𝔟.rank) (.of_forall fun a ha => ?_)]
   · simp
   rw [Set.uIoc_of_le (by linarith)] at ha
   have key : ∀ i : Fin (2 * R), z.step (a - (i : ℕ)) = z.step (R - (i : ℕ)) := fun i => by
@@ -110,11 +110,11 @@ theorem integralIdentity_12 (z : M.F) : 𝔟.isIntegralToSubring g z = ∫ θ in
     exact this.trans (mul_le_mul_of_nonneg_left (addBound_378 z hθ n) (Real.sqrt_nonneg _))
 
 theorem matrixIdentity_317 {z : M.F} (h₀ : ∀ a ≤ 0, z.step a = ⊤) (h₁ : ∀ a > 1, z.step a = ⊥) :
-    𝔟.isIntegralToSubring g z = conePairing (L2Filtration.ofLatticeElement (𝔟.fiber (onePointMatrix g))) z := by
+    𝔟.isIntegralToSubring g z = conePairing (L2Filtration.ofLatticeElement (𝔟.fiber (firstRowKernelVector g))) z := by
   have hz : z.LowStepFtopData ((1 : ℕ) : ℝ) :=
     ⟨fun a ha => h₀ a (by push_cast at ha; linarith), fun a ha => h₁ a (by exact_mod_cast ha)⟩
-  have supp : Function.support (fun a => val (𝔟.fiber (onePointMatrix g) ⊓ z.step a) -
-      if a ≤ 0 then val (𝔟.fiber (onePointMatrix g)) else 0) ⊆ Set.Ioc 0 1 := Function.support_subset_iff'.2 fun a hn => by
+  have supp : Function.support (fun a => val (𝔟.fiber (firstRowKernelVector g) ⊓ z.step a) -
+      if a ≤ 0 then val (𝔟.fiber (firstRowKernelVector g)) else 0) ⊆ Set.Ioc 0 1 := Function.support_subset_iff'.2 fun a hn => by
     rw [Set.mem_Ioc, not_and_or, not_lt, not_le] at hn
     rcases hn with h | h
     · rw [h₀ a h, inf_top_eq, ite_eq_left h, sub_self]

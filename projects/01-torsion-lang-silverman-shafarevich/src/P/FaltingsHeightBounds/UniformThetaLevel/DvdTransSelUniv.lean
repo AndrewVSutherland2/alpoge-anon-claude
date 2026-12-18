@@ -226,7 +226,7 @@ private lemma matrixLeB {g M : ℕ} (hA : MatrixSymplecticGroupCondition)
     have hq : 0 < η * δ ^ n / C := by positivity
     have hlt : η * δ ^ n / C < Real.exp (-(δ * ∑ i, ((matrixInProof_70 γ τ') i i).im)) := by
       rw [div_lt_iff₀ hCPos]; linarith
-    have differentiableOnEqExp := (Real.log_lt_iff_lt_exp hq).2 hlt
+    have argumentInProof_397 := (Real.log_lt_iff_lt_exp hq).2 hlt
     rw [le_div_iff₀ hδ]
     linarith
 

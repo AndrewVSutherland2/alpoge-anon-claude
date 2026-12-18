@@ -10,7 +10,7 @@ open SmoothHypersurfaces.EffectiveFormImpl.hMap_32 (notBallCountable pm)
 def finiteDimensionalNeIsIntegral (k : ℕ) (t : ℕ → ℂ) (T : Type) [subalgebraEnd_2 T] (i : T) : ℂ := t (k.pair (subalgebraEnd_2.cd i))
 def FilterCondition_12 (R : ℕ → ℕ → ℕ) (m C N s r : ℕ) (t : ℕ → ℂ) (n : ℕ) : Prop :=
   filterInProof_5 m (finiteDimensionalNeIsIntegral 0 t (Fin C)) (finiteDimensionalNeIsIntegral 2 t (Fin N)) (finiteDimensionalNeIsIntegral 3 t (Fin s ⊕ Fin r)) (finiteDimensionalNeIsIntegral 4 t (Option (Fin r))) →
-    PostCarrier R n m (finiteDimensionalNeIsIntegral 0 t (Fin C)) (finiteDimensionalNeIsIntegral 1 t ℕ) (finiteDimensionalNeIsIntegral 2 t (Fin N)) (finiteDimensionalNeIsIntegral 3 t (Fin s ⊕ Fin r)) (finiteDimensionalNeIsIntegral 4 t (Option (Fin r)))
+    SearchSucceedsAt R n m (finiteDimensionalNeIsIntegral 0 t (Fin C)) (finiteDimensionalNeIsIntegral 1 t ℕ) (finiteDimensionalNeIsIntegral 2 t (Fin N)) (finiteDimensionalNeIsIntegral 3 t (Fin s ⊕ Fin r)) (finiteDimensionalNeIsIntegral 4 t (Option (Fin r)))
 def DecodedCondition (R : ℕ → ℕ → ℕ) (c : ℕ) : (ℕ → ℂ) → ℕ → Prop :=
   FilterCondition_12 R c.unpair.1 c.unpair.2.unpair.1 c.unpair.2.unpair.2.unpair.1 c.unpair.2.unpair.2.unpair.2.unpair.1 c.unpair.2.unpair.2.unpair.2.unpair.2
 theorem pairEqFilterCondition (R : ℕ → ℕ → ℕ) (m C N s r : ℕ) : DecodedCondition R (m.pair (C.pair (N.pair (s.pair r)))) = FilterCondition_12 R m C N s r := by
@@ -50,14 +50,14 @@ theorem uniformPoints_107 (log : EffectiveDefinability.subalgebraInProof_5.EncAr
     fun a => ⟨fun _ _ l ⟨b, x, y⟩ => ⟨b, x.trans l, y⟩, (co _ _ _ _ _ a.2).imp fun b q => ⟨b, le_rfl, q⟩⟩
   refine ⟨G, c, fun σ m C N s r κ e ξ η v hy l => ?_⟩
   have l' : m + C + N + s + r ≤ σ := l
-  obtain ⟨W, finsuppStrictBound, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ : ∃ W : ℕ → ℕ → ℂ, W 0 = Function.extend subalgebraEnd_2.cd κ 0 ∧ W 1 = Function.extend subalgebraEnd_2.cd e 0 ∧ W 2 = Function.extend subalgebraEnd_2.cd ξ 0 ∧
+  obtain ⟨W, argumentInProof_399, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ : ∃ W : ℕ → ℕ → ℂ, W 0 = Function.extend subalgebraEnd_2.cd κ 0 ∧ W 1 = Function.extend subalgebraEnd_2.cd e 0 ∧ W 2 = Function.extend subalgebraEnd_2.cd ξ 0 ∧
       W 3 = Function.extend subalgebraEnd_2.cd η 0 ∧ W 4 = Function.extend subalgebraEnd_2.cd v 0 :=
     ⟨fun j => [Function.extend subalgebraEnd_2.cd κ 0, Function.extend subalgebraEnd_2.cd e 0, Function.extend subalgebraEnd_2.cd ξ 0, Function.extend subalgebraEnd_2.cd η 0, Function.extend subalgebraEnd_2.cd v 0].getD j 0,
       rfl, rfl, rfl, rfl, rfl⟩
   obtain ⟨b, lb, q⟩ := h σ (m.pair (C.pair (N.pair (s.pair r))), fun n => W n.unpair.1 n.unpair.2)
     (pm (by omega) (pm (by omega) (pm (by omega) (pm (by omega) (by omega)))))
   have q' : DecodedCondition R (m.pair (C.pair (N.pair (s.pair r)))) (fun n => W n.unpair.1 n.unpair.2) b := q
-  rw [pairEqFilterCondition, FilterCondition_12, unpairEqX W 0 κ finsuppStrictBound, unpairEqX W 1 e w1Impl, unpairEqX W 2 ξ w2Impl, unpairEqX W 3 η submoduleExpSym, unpairEqX W 4 v submoduleInProof_20] at q'
+  rw [pairEqFilterCondition, FilterCondition_12, unpairEqX W 0 κ argumentInProof_399, unpairEqX W 1 e w1Impl, unpairEqX W 2 ξ w2Impl, unpairEqX W 3 η submoduleExpSym, unpairEqX W 4 v submoduleInProof_20] at q'
   exact ⟨b, lb, q' hy⟩
 
 end UniformPoints.NatPairUnusedSectionVarsTheory

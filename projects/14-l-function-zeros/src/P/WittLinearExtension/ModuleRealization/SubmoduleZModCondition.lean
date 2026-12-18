@@ -22,7 +22,7 @@ def PrimeNeZeroCondition_11 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (m
     ∀ k, moveVar (actInProof_4 m Z) (isHomogeneousIdentity (Function.Embedding.refl ℕ) (basisVec (matrixInProof_57 A k) : VectorModPow p m)) = Z k
 
 def LamSubgroupEquivCondition : Prop := PrimeNeZeroCondition_3 fun {p} _ _ {_} _ S U lam m =>
-  ∀ (R : LamSubfieldGamLamData S U lam m) (h h' : subgroupEquiv) (g : stableGLModPow p m) (v : IsUnitRealZMODConditionCarrier p) (j : ℕ), v 0 = 0 → v.IsUnitRealZMODConditionCondition → j ≤ m + 1 →
+  ∀ (R : LamSubfieldGamLamData S U lam m) (h h' : mixedRenamingGroup) (g : stableGLModPow p m) (v : IsUnitRealZMODConditionCarrier p) (j : ℕ), v 0 = 0 → v.IsUnitRealZMODConditionCondition → j ≤ m + 1 →
     g.1 (basisVec 0) = basisVec 0 → valuationStrictBound g (hyp 1 0) = hyp 1 0 →
     (∀ l, v l ≠ 0 → moveVar h' (isHomogeneousIdentity (Function.Embedding.refl ℕ) (basisVec l : VectorModPow p m)) =
       moveVar h (isHomogeneousIdentity (Function.Embedding.refl ℕ) (g.1 (basisVec l)))) →

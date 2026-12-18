@@ -90,7 +90,7 @@ theorem aevalAevalIdentity_31 {P : valuationSubringInProof K L} (e : detLog W f 
   have key (y) (hy : ∀ P : valuationSubringInProof K L, P.1 f ≤ 1 → P.1 y ≤ 1) : aevalAeval f z h * y ∈ gen (⊤ : Subring K) {f, z} := by
     rcases eq_or_ne y 0 with rfl | y0Impl
     · simp
-    obtain ⟨μ, valueNeZero_2, -, m⟩ := evalIff (W := W) ν.tr y0Impl hy
+    obtain ⟨μ, argumentInProof_443, -, m⟩ := evalIff (W := W) ν.tr y0Impl hy
     have := mul_mem (genBound_2 le_top le_rfl (c.denom _ m)) (algebraMapMemGen (Subring.mem_top μ))
     rwa [mul_assoc, div_mul_cancel₀ _ (by simpa)] at this
   refine specIdentity c.eqn ν.tr d P f1 (bijectiveKerMem ν.tr e (l c.mem)).1 fun x hx => ?_

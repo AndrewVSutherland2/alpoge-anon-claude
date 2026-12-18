@@ -47,12 +47,12 @@ theorem countInProof_12 : SmoothHypersurfacesProjectiveData → NumberFieldFinPr
     DerivationIntermediateFieldCondition_2 → AlgebraicClosureValuationSubring := by
   intro o evalIdentity_4 psImpl arrGt mulIdentity_28 co cs re bkImpl detMatrix addBound_2 k E _ _ _ _ n
   induction n using Nat.strong_induction_on generalizing k with | _ n ih => ?_
-  intro q z D y μ isHomogeneousIdentity rangeLeStar _ l m x π fg al hAlgebraMapNeZero_2 tm
+  intro q z D y μ isHomogeneousIdentity rangeLeStar _ l m x π fg al argumentInProof_406 tm
   refine (evalIdentity_4 k E n q z D y μ isHomogeneousIdentity rangeLeStar l x al).elim id fun ⟨X, bu, h1, d0⟩ => False.elim ?_
-  obtain ⟨r, η, c, ε, tendstoGtAtTop, finrankIdentity_2, natDegreeEqQ⟩ := arrGt k E n z D μ X isHomogeneousIdentity bu d0 (psImpl k E n z D μ X isHomogeneousIdentity bu l m x π hAlgebraMapNeZero_2 tm (h1 ▸ one_pos))
+  obtain ⟨r, η, c, ε, tendstoGtAtTop, finrankIdentity_2, natDegreeEqQ⟩ := arrGt k E n z D μ X isHomogeneousIdentity bu d0 (psImpl k E n z D μ X isHomogeneousIdentity bu l m x π argumentInProof_406 tm (h1 ▸ one_pos))
   obtain ⟨Ω, w, D', kl, permInProof_13, ge, submoduleInProof_37⟩ := cs k E n r z D η isHomogeneousIdentity natDegreeEqQ.ind natDegreeEqQ.closed
     (co k E n r z D η isHomogeneousIdentity natDegreeEqQ.ind natDegreeEqQ.closed (mulIdentity_28 k E n z D μ X isHomogeneousIdentity bu r n η c ε z natDegreeEqQ))
-  obtain ⟨m', π', p0, tm'⟩ := re k Ω E n r m z D w D' μ _ π isHomogeneousIdentity submoduleInProof_37 hAlgebraMapNeZero_2 tm
+  obtain ⟨m', π', p0, tm'⟩ := re k Ω E n r m z D w D' μ _ π isHomogeneousIdentity submoduleInProof_37 argumentInProof_406 tm
   have := zeroLocusGt k Ω
   let _ : Algebra AlgebraicClosureCarrier E := ((algebraMap k E).comp (algebraMap AlgebraicClosureCarrier k)).toAlgebra
   have : IsScalarTower AlgebraicClosureCarrier k E := .of_algebraMap_eq' rfl

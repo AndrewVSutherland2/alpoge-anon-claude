@@ -35,11 +35,11 @@ theorem coeffConditionFam_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ul
     have hcard : Fintype.card (CoeffEvalCondition ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18) = submoduleInProof_18 ^ κ := by
       simp [CoeffEvalCondition, matrixInProof_2, Fintype.card_prod, Fintype.card_fun, ZMod.card]
     have hN1 : (1 : ℝ) ≤ submoduleInProof_18 := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne submoduleInProof_18)
-    have hAlgebraMapNeZero : 0 ≤ Real.log submoduleInProof_18 := Real.log_nonneg hN1
+    have argumentInProof_405 : 0 ≤ Real.log submoduleInProof_18 := Real.log_nonneg hN1
     calc ArithmeticProofFramework.ResidueGeometry.H X ≤ Real.log (Fintype.card (CoeffEvalCondition ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18)) :=
           logBound_3 hX.1
       _ = κ * Real.log submoduleInProof_18 := by rw [hcard]; push_cast; rw [Real.log_pow]
-      _ ≤ Θ * Θ := mul_le_mul hκ hLogBound_76 hAlgebraMapNeZero hFrameIdentity_4
+      _ ≤ Θ * Θ := mul_le_mul hκ hLogBound_76 argumentInProof_405 hFrameIdentity_4
       _ = Θ ^ 2 := by ring
   obtain ⟨δ, hAddIdentity_8⟩ : ∃ δ : ℝ, δ = (sc.T)⁻¹ / (4 * m + 4) := ⟨_, rfl⟩
   have hAddEqMulLeMulRight : (0 : ℝ) < 4 * m + 4 := by linarith

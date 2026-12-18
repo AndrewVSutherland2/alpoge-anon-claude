@@ -91,7 +91,7 @@ theorem matrixIdentity_107 (cn : AutomorphicForms.BasisAevalIdentityCondition) (
   have : mulIdentity (cardGt y) n 0 := ⟨show n ≤ Y by omega⟩
   have : CsImpl ℂ (cardGt y) N 0 := ⟨fun x => n1 x.1 x.2.1⟩
   have evalIdentity_4 : addSubmonoidInProof ℂ ((cardGt y).mvPolynomialInProof_3 99) fun p : Unit × ℂ => (p.2 ^ r * N.det) ^ n - 1 := natDegreeNeEval_2 _ 99
-  have : CsImpl ℂ (sAImpl y) τ 2 := ⟨monotoneIterateOfIdLe (ForAllDataInProof.algebraicIndependentAlgebraic_2.1 Unit ℂ _ ((cardGt y).factorialBoundIdentity 99) (Nat.zero_le _) (subgroupEquivEval _ _ 99) () τ (·.elim)
+  have : CsImpl ℂ (sAImpl y) τ 2 := ⟨monotoneIterateOfIdLe (ForAllDataInProof.algebraicIndependentAlgebraic_2.1 Unit ℂ _ ((cardGt y).factorialBoundIdentity 99) (Nat.zero_le _) (le_seq_of_le _ _ 99) () τ (·.elim)
     (polynomialNotForall evalIdentity_4 (sub_eq_zero.2 dt) ⟨0, by simp [i.pos.ne', n0.ne']⟩)) ((monotoneInProof_9 1 (cardGtMvPolynomial y 99)).trans_eq (addIdentity_20 1 1 Y))⟩
   have : CsImpl ℂ (sAImpl y) (N i a) 0 := ⟨fun _ => n1 i a⟩
   have := K.integralBound (K := ℂ) (sAImpl y) 5 (b := τ * N i a)

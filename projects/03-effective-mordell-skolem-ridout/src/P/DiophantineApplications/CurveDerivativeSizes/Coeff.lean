@@ -33,7 +33,7 @@ theorem logLePow_81 {g c : ℕ} (hg : 2 ≤ g) (hc : c ≤ g) {H Hc : ℝ} (hH :
   have hc0 : (0 : ℝ) ≤ c := Nat.cast_nonneg c
   set L := Real.log ((g : ℝ) + 1) with hL
   have hL0Impl : 0 ≤ L := Real.log_nonneg (by linarith)
-  have differentiableOnEqExp : Real.log (((c + 2) * g + 2 : ℕ)) ≤ Real.log 2 + 2 * L := by
+  have argumentInProof_397 : Real.log (((c + 2) * g + 2 : ℕ)) ≤ Real.log 2 + 2 * L := by
     rw [hL, ← Real.log_rpow (by linarith), ← Real.log_mul (by norm_num) (by positivity)]
     apply Real.log_le_log (by positivity)
     push_cast

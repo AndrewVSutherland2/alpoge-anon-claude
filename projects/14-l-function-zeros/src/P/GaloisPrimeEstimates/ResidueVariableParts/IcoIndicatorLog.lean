@@ -196,9 +196,9 @@ theorem expBound_34 (g : TendstoFinsetSumCondition) (iA P : ℕ) (hP : 4 ≤ P) 
   have hP0 : (0 : ℝ) < P := by exact_mod_cast (show 0 < P by omega)
   have modularGroup : (4 : ℝ) ≤ P := by exact_mod_cast hP
   have hAevalGtElim : (0 : ℝ) < (P : ℝ) / 4 := by positivity
-  have differentiableOnEqExp : 0 ≤ Real.log ((P : ℝ) / 4) :=
+  have argumentInProof_397 : 0 ≤ Real.log ((P : ℝ) / 4) :=
     Real.log_nonneg (by rw [le_div_iff₀ (by norm_num)]; linarith)
-  have hy0 : 0 ≤ Real.log ((P : ℝ) / 4) / g.η := div_nonneg differentiableOnEqExp hη.le
+  have hy0 : 0 ≤ Real.log ((P : ℝ) / 4) / g.η := div_nonneg argumentInProof_397 hη.le
   unfold logInProof_30 expInProof_20
   set k := ⌊Real.log ((P : ℝ) / 4) / g.η⌋₊ with hk
   have hk1Impl : (k : ℝ) * g.η ≤ Real.log ((P : ℝ) / 4) := (le_div_iff₀ hη).mp (Nat.floor_le hy0)

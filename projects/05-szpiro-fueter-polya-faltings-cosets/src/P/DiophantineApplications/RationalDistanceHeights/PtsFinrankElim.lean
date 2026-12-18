@@ -80,12 +80,12 @@ private theorem matrixLeMul_22 {g : ℕ} {x y : Fin 20 → F} (hx : ∀ i, ht (x
     · exact (mulLeAdd_2 _ _).trans (by linarith [hx i, hpowImpl i k])
     · exact (hpowImpl i k).trans (by linarith)
 
-private theorem powBoundInProof_946 {G : ℕ → ℕ} (h : ValuationCondition G) (g : ℕ) :
+private theorem powBoundInProof_946 {G : ℕ → ℕ} (h : IsGrowthFunction G) (g : ℕ) :
     184 ^ 21 * (11 * g + 1) ≤ G^[5] g := by
-  have h₃ : g + 1000 ≤ G^[3] g := h.add_memInProof (h.bLePow 2 g) (h.powBoundInProof_7 g)
-  have h₄ : 184 ^ 21 ≤ G^[4] g := h.derivIdealSheafIterate_pow_le (le_trans (by omega) h₃) (le_trans (by omega) h₃)
-  have hPowDvdAdd : 11 * g + 1 ≤ G^[4] g := le_trans (by nlinarith) (h.mulLeMax h₃ h₃)
-  exact h.mulLeMax h₄ hPowDvdAdd
+  have h₃ : g + 1000 ≤ G^[3] g := h.add_le_iterate_succ (h.le_iterate 2 g) (h.powBoundInProof_7 g)
+  have h₄ : 184 ^ 21 ≤ G^[4] g := h.pow_le_iterate_succ (le_trans (by omega) h₃) (le_trans (by omega) h₃)
+  have hPowDvdAdd : 11 * g + 1 ≤ G^[4] g := le_trans (by nlinarith) (h.mul_le_iterate_succ h₃ h₃)
+  exact h.mul_le_iterate_succ h₄ hPowDvdAdd
 
 theorem ptsFinrankElim : LiftCondition_166 := by
   intro G G' hG hUnivIdentity_2 g F _ _ x y hx hy

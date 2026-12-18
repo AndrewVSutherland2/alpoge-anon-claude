@@ -66,7 +66,7 @@ theorem topIff_6 {A : SubmoduleMaskElimMaskData} {𝒜 σ B : Type} [Finite σ] 
   refine ⟨fun h => ?_, topBot_4 P hsep c⟩
   simpa [topEqW hsep c w] using topBot_4 P hsep (-c) h
 
-theorem submoduleToEquiv {𝒜 : Type} {Z : 𝒜 → submoduleInProof_16} {φ ψ : (𝒜 → ℤ) → 𝒜 → ℤ} {g : subgroupEquiv} {π : ℝ}
+theorem submoduleToEquiv {𝒜 : Type} {Z : 𝒜 → submoduleInProof_16} {φ ψ : (𝒜 → ℤ) → 𝒜 → ℤ} {g : mixedRenamingGroup} {π : ℝ}
     (hoff : subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity φ Z) π) (hψ : ∀ v, ψ (φ v) = v) : subalgebraMvPolynomial (submoduleInProof_21 g⁻¹ Z) (eNNRealIdentity ψ Z) π := by
   let e : MixedSampleSpace ≃ᵐ MixedSampleSpace :=
     { toEquiv := g.1, measurable_toFun := measurableSubmodule g, measurable_invFun := measurableSubmodule g⁻¹ }

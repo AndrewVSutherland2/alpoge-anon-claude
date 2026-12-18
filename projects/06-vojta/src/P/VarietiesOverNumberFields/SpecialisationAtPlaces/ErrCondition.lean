@@ -101,13 +101,13 @@ theorem errCondition_2 : ErrCondition_5 := by
   refine ⟨exists_etaleChart hC 𝒜, fun i hU => ⟨fun K φ κ hK hκ => ?_,
     fun A m f σ hf hσ O hO => powMemO_2 𝒜 hf hσ O hO⟩⟩
   have hValueNonneg_22 : κ ≠ 0 := fNeZero hU hκ
-  have hConstantCoeffEqZero : φ ≠ 0 := fun h0 => hK.1 (by rw [h0, zero_smul])
+  have argumentInProof_407 : φ ≠ 0 := fun h0 => hK.1 (by rw [h0, zero_smul])
   refine ⟨fun O hO => ?_, fun D h hD hh => ?_⟩
   · obtain ⟨I, c, hOneBound_27, hc⟩ := hCF k V (𝒜.U i) s (𝒜.t i) K (φ • dimInProof_4 𝒜.τ) κ O hU
       (𝒜.coordinates i) hK hκ hO
     have hform : κ⁻¹ * φ = c * arithmeticEqMvPolynomial (fun j => aevalEqPolynomial j) (𝒜.t i ∘ I) :=
       mulIdentity_316 hFE (hMulDistinct_2 k V) aevalEqPolynomial hderImpl hc
-    obtain ⟨hc0, heq⟩ := cNeMul_4 hValueNonneg_22 hConstantCoeffEqZero hform
+    obtain ⟨hc0, heq⟩ := cNeMul_4 hValueNonneg_22 argumentInProof_407 hform
     refine ⟨I, ?_⟩
     rw [show arithmeticEqMvPolynomial aevalEqPolynomial (𝒜.t i ∘ I) = arithmeticEqMvPolynomial (fun j => aevalEqPolynomial j) (𝒜.t i ∘ I) from rfl, heq]
     exact oneLeValuation_4 O hOneBound_27 hc0
@@ -119,7 +119,7 @@ theorem errCondition_2 : ErrCondition_5 := by
     have hd' : ∀ a l, d' l (y a) = if a = l then 1 else 0 := hd
     have hform : κ⁻¹ * φ = c * arithmeticEqMvPolynomial (fun j => aevalEqPolynomial j) y :=
       mulIdentity_316 hFE (hMulDistinct_2 k V) aevalEqPolynomial hderImpl hc
-    obtain ⟨hc0, hAlgebraMapEqSub⟩ := cNeMul_4 hValueNonneg_22 hConstantCoeffEqZero hform
+    obtain ⟨hc0, hAlgebraMapEqSub⟩ := cNeMul_4 hValueNonneg_22 argumentInProof_407 hform
     have hjd : arithmeticEqMvPolynomial d' u = arithmeticEqMvPolynomial (fun j => aevalEqPolynomial j) u * (Matrix.of fun j l => d' l (𝒜.τ j)).det :=
       matrixIdentity_494 hderImpl d' u
     have hjm : arithmeticEqMvPolynomial (fun j => aevalEqPolynomial j) y * (Matrix.of fun j l => d' l (𝒜.τ j)).det = 1 :=

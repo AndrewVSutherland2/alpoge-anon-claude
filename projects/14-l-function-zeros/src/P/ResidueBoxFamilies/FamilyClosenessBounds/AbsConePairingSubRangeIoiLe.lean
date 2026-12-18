@@ -119,7 +119,7 @@ theorem distBound_171 (hθ : sc.T⁻¹ ≤ θ) (hOneLeExp : θ ≤ 1) (hT : Tend
   have hsh := Indep.mvPolynomialDvdAeval hZImpl hIndepEqIndepIff_5 fun x : ZMod q' => Equiv.addRight ((x.val : ℕ) : ZMod q)
   have hDU : IsUniformLocal D := hsh.1
   have hDX : Indep D X' := hsh.2
-  have submoduleZMod_2 : IsFixedByStabilizer X' (θ • entropyFiltration W X') := ShareDistSmulTheory.submoduleMatrix_7 (submoduleMatrix_3 hX'.1) θ
+  have argumentInProof_439 : IsFixedByStabilizer X' (θ • entropyFiltration W X') := ShareDistSmulTheory.submoduleMatrix_7 (submoduleMatrix_3 hX'.1) θ
   have hSubmoduleMatrixEqFix_13 : IsFixedByStabilizer D (hMinGt.Y D) := hMinGt.fix D hDU
   have hSubmoduleMatrixEqFix_8 : IsFixedByStabilizer D (minInProof_14.Y D) := minInProof_14.fix D hDU
   have hSubmoduleMatrixEqFix_10 : IsFixedByStabilizer Z (hMinGt.Y Z) := hMinGt.fix Z hZImpl
@@ -135,10 +135,10 @@ theorem distBound_171 (hθ : sc.T⁻¹ ≤ θ) (hOneLeExp : θ ≤ 1) (hT : Tend
   have hMatrixConditionEqAddIdentity : IsPolarToInvariants (hMinGt.Y D ⊞₂ minInProof_14.Y D) := nN _ (by rw [L2Filtration.addIdentity, hMeanIdentity_7, hMeanIdentity_6]; ring)
   have hMatrixConditionIdentity_38 : IsPolarToInvariants (hMinGt.Y D ⊞₂ 0) := by rw [boxEqTop]; exact hHX_10
   have hMatrixConditionIdentity_30 : IsPolarToInvariants (hMinGt.Y Z ⊞₂ 0) := by rw [boxEqTop]; exact hHX_9
-  have submoduleMatrix := (distIdentity_2 (W := W) hDX hHX_10 inrGt_8 hMatrixConditionEqAddIdentity hSubmoduleMatrixEqFix_13 hSubmoduleMatrixEqFix_8 submoduleZMod_2 (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 X')).2.1
-  have N2 := (distIdentity_2 (W := W) hDX hHX_10 i0 hMatrixConditionIdentity_38 hSubmoduleMatrixEqFix_13 (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 D) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 X') submoduleZMod_2).2.1
-  have onePoint_2 := (distIdentity_2 (W := W) hIndepEqIndepIff_5 hHX_9 i0 hMatrixConditionIdentity_30 hSubmoduleMatrixEqFix_10 (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 Z) submoduleZMod_2 hSubmoduleMatrixEqFix_6).2.1
-  have AlgebraicNumbersIsCMCondition_2 := (distIdentity_2 (W := W) hIndepEqIndepIff_5 hHX_9 i0 hMatrixConditionIdentity_30 hSubmoduleMatrixEqFix_10 (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 Z) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 X') submoduleZMod_2).2.1
+  have submoduleMatrix := (distIdentity_2 (W := W) hDX hHX_10 inrGt_8 hMatrixConditionEqAddIdentity hSubmoduleMatrixEqFix_13 hSubmoduleMatrixEqFix_8 argumentInProof_439 (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 X')).2.1
+  have N2 := (distIdentity_2 (W := W) hDX hHX_10 i0 hMatrixConditionIdentity_38 hSubmoduleMatrixEqFix_13 (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 D) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 X') argumentInProof_439).2.1
+  have onePoint_2 := (distIdentity_2 (W := W) hIndepEqIndepIff_5 hHX_9 i0 hMatrixConditionIdentity_30 hSubmoduleMatrixEqFix_10 (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 Z) argumentInProof_439 hSubmoduleMatrixEqFix_6).2.1
+  have AlgebraicNumbersIsCMCondition_2 := (distIdentity_2 (W := W) hIndepEqIndepIff_5 hHX_9 i0 hMatrixConditionIdentity_30 hSubmoduleMatrixEqFix_10 (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 Z) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 X') argumentInProof_439).2.1
   simp only [boxEqTop, xIdentity, matrixEqZero_2, matrixEqZero, add_zero, zero_add] at submoduleMatrix N2 onePoint_2 AlgebraicNumbersIsCMCondition_2
   have mulIdentity_288 := hPowEqOne.powEqFinrank D hDU
   have hHX_7 := hPowEqOne.powEqFinrank Z hZImpl

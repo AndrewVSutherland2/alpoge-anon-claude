@@ -59,7 +59,7 @@ theorem frameLeCoreCondition {𝓛 : MatrixSubmoduleSrcData} {P : FrameFrameNorm
       (by omega : 2 * 𝓛.T + 1 + 1 ≤ q)
     nlinarith
   refine ⟨⟨_, fun κ => cardBound_3 (Function.uncurry κ), fun κ hκ => (hok _ hκ).1,
-    (hfnImpl.evalDistinctElim (submoduleInProof_4.algebIdentity e (w := 2 * 𝓛.T + 1) P.σ hR.1 (by rw [spanBoundSubmodule, pow_succ]; omega))).le
+    (hfnImpl.indicator_mul (submoduleInProof_4.algebIdentity e (w := 2 * 𝓛.T + 1) P.σ hR.1 (by rw [spanBoundSubmodule, pow_succ]; omega))).le
       ((LocPosCondition.powBoundInProof_314 (Nat.mul_pos (by omega) (Nat.two_pow_pos _)) (by omega) ha
         (hV.cardLeMul_7 (by omega))).trans ?_) fun _ => rfl⟩, fun L hL hL2 => ?_⟩
   · exact (Nat.mul_right_comm _ _ _).trans_le (Nat.mul_le_mul_right _ h7)

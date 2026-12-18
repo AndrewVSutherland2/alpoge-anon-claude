@@ -16,7 +16,7 @@ theorem aevalEqPolynomial_2 : MonotoneCharZeroCondition := fun G _ l F ι _ _ _ 
   rw [Nat.succ_sub S.card_le_univ, Function.iterate_succ_apply'] at n
   refine ⟨_, S, finsuppAntidiagIffDegree (Nat.zero_le _), finsuppAntidiagIffDegree (Nat.sub_le ..), n, fun i => ?_⟩
   by_cases h : i ∈ S
-  · refine ⟨X none - X (some ⟨i, h⟩), sub_ne_zero.2 (X_injective.ne nofun), (fromBlocksIdentity _ Unit 1 _ _ 0).1 (k1Impl.trans (finsuppAntidiagIffDegree (Nat.zero_le _)))
+  · refine ⟨X none - X (some ⟨i, h⟩), sub_ne_zero.2 (X_injective.ne nofun), (boundedPolynomialClosure _ Unit 1 _ _ 0).1 (k1Impl.trans (finsuppAntidiagIffDegree (Nat.zero_le _)))
       ⟨(totalDegree_sub _ _).trans (by simp), (Finset.sum_le_card_nsmul _ _ 1 fun a _ => ?_).trans ?_⟩, by simp⟩
     · simp only [coeff_sub, X, coeff_monomial]
       split_ifs <;> simp

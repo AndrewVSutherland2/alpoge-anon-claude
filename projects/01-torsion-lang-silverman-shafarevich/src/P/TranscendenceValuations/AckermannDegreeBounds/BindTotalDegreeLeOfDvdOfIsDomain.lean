@@ -66,7 +66,7 @@ theorem subringMvPolynomial_2.valuePos_26 (c : subringMvPolynomial_2 f n J) : 0 
 theorem subringMvPolynomial_2.subMembership (c : subringMvPolynomial_2 f n J) {x : ℕ} (h : f.d ^ x ≤ n) : x ≤ J := (Nat.pow_le_pow_iff_right c.smImpl.1).1
   (h.trans ((Nat.le_mul_of_pos_right _ (Nat.pow_pos c.valuePos_26)).trans c.factorialBound))
 theorem subringMvPolynomial_2.xLeJ (c : subringMvPolynomial_2 f n J) {x k y : ℕ} (h : x ≤ T k y) (d : f.d ≤ T k y) (l : T (k + 2) y ≤ n) : x ≤ J :=
-  c.subMembership ((cMFieldProperties 2 k ((Le.subInProof_2 d).pow (Le.subInProof_2 h))).trans l)
+  c.subMembership ((le_T_of_tower_bound 2 k ((Le.subInProof_2 d).pow (Le.subInProof_2 h))).trans l)
 theorem evalEqZero_97 (f : subringInProof_17 2) {k : ℕ} {y : SubmoduleSubringCarrier 2} (h : eval y (f.pow k).arithmeticEqMvPolynomial = 0) : ∃ s, eval (f.eNNRealIdentity^[s] y) f.arithmeticEqMvPolynomial = 0 := by
   rw [f.rangeIdentity_150, map_prod, Finset.prod_eq_zero_iff] at h
   obtain ⟨s, -, h⟩ := h

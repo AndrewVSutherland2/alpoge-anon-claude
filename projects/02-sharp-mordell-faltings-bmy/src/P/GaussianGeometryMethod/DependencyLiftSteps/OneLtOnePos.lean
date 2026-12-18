@@ -30,7 +30,7 @@ theorem oneLtOnePos : DepConditionLiouvilleCondition_2 := by
   have hN := hK.num
   have hF := hSubMemIdeal A.idealMvPowerSeries T.n
   have hq0Impl : (0 : ℝ) < ((a.q : ℕ) : ℝ) := by exact_mod_cast a.q.2.pos
-  have differentiableOnEqExp : 0 < Real.log ((a.q : ℕ) : ℝ) := Real.log_pos (by exact_mod_cast a.q.2.one_lt)
+  have argumentInProof_397 : 0 < Real.log ((a.q : ℕ) : ℝ) := Real.log_pos (by exact_mod_cast a.q.2.one_lt)
   have hQR : (K.Q : ℝ) ^ 13 ≤ (Q' : ℝ) := by exact_mod_cast hQ
   have hPolynomialIdentity_5 : (0 : ℝ) < (Q' : ℝ) := (hN.powStrictBound_2 13).trans_le hQR
   have hPowIdentity_390 : K.J / (Q' : ℝ) ≤ K.J / (K.Q : ℝ) ^ 13 :=
@@ -54,7 +54,7 @@ theorem oneLtOnePos : DepConditionLiouvilleCondition_2 := by
     have hk : 0 ≤ 1 / (T.k : ℝ) * K.J := mul_nonneg (by positivity) hN.valuePos_3.le
     have h3 : (e v l : ℝ) * Real.log ((a.q : ℕ) : ℝ) ≤ (a.PrimrecConstCondition l : ℝ) * Real.log ((a.q : ℕ) : ℝ) := by
       nlinarith
-    exact_mod_cast le_of_mul_le_mul_right h3 differentiableOnEqExp
+    exact_mod_cast le_of_mul_le_mul_right h3 argumentInProof_397
   have hLogBound_51 : ∀ v l, varLocalHeight (y v l) ≤ e v l * Real.log ((a.q : ℕ) : ℝ) + K.J / Q' := by
     intro v l
     have h := (le_div_iff₀' hPolynomialIdentity_5).2 (hV.adm v l).2
@@ -62,7 +62,7 @@ theorem oneLtOnePos : DepConditionLiouvilleCondition_2 := by
   have hlq : ∀ k : ℕ, varLocalHeight (((a.q : ℕ) : A.idealMvPowerSeries) ^ k) ≤ k * Real.log ((a.q : ℕ) : ℝ) := by
     intro k
     have h := (hH (F := A.F) 0 0).2.2.2.2.2.2.1 (((a.q : ℕ) : ℤ) ^ k) (k * Real.log ((a.q : ℕ) : ℝ))
-      (mul_nonneg (Nat.cast_nonneg _) differentiableOnEqExp.le) (by
+      (mul_nonneg (Nat.cast_nonneg _) argumentInProof_397.le) (by
         rw [Real.exp_nat_mul, Real.exp_log hq0Impl]; push_cast
         exact (abs_of_nonneg (by positivity)).le)
     push_cast at h

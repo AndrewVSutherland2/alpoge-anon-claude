@@ -6,16 +6,16 @@ noncomputable section
 namespace Arithmetic.MilnorWood.Cone
 open MvPolynomial NumberField Module Arithmetic.V.EffectiveForm TupleHeightInequality CoversAndRothBounds
 
-private theorem bStrictBound_3 {G : ℕ → ℕ} (h : Arithmetic.V.EffectiveForm.ValuationCondition G) (b : ℕ) : b < G b :=
+private theorem bStrictBound_3 {G : ℕ → ℕ} (h : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (b : ℕ) : b < G b :=
   lt_of_lt_of_le (lt_of_lt_of_le (by omega : b < b + 2) (Nat.le_self_pow (by omega) (b + 2))) (h.2 b)
 
-private theorem mulBoundInProof_379 {G : ℕ → ℕ} (h : Arithmetic.V.EffectiveForm.ValuationCondition G) {b x y : ℕ} (hx : x ≤ b) (hy : y ≤ b) :
+private theorem mulBoundInProof_379 {G : ℕ → ℕ} (h : Arithmetic.V.EffectiveForm.IsGrowthFunction G) {b x y : ℕ} (hx : x ≤ b) (hy : y ≤ b) :
     x * y ≤ G b :=
   calc x * y ≤ (b + 2) ^ 2 := by nlinarith
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := h.2 b
 
-private theorem powBoundInProof_173 {G : ℕ → ℕ} (h : Arithmetic.V.EffectiveForm.ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_173 {G : ℕ → ℕ} (h : Arithmetic.V.EffectiveForm.IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [Function.iterate_add_apply]

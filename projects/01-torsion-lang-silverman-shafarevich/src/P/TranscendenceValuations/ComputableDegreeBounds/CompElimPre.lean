@@ -22,7 +22,7 @@ theorem snd (uniformPoints_66 : UniformPoints.ComputableIntermediateFieldConditi
   have epImpl : ∀ i, mvPolynomialEqAeval N (ψ ∘ κ) (ψ ∘ ρ ∘ e) i = ψ ∘ mvPolynomialEqAeval N κ (ρ ∘ e) i := fun i => funext fun _ => by simp only [mvPolynomialEqAeval, Function.comp, map_sum, map_mul]
   have cf := (aMemE k K χ _ (Sum.elim κ (pre (ρ ∘ e) n))).2
   have e0 := fun x Q => evalIffAeval_2 (ι := Fin N) ψ (ψ := ψ) (RingHom.comp_id ψ).symm x Q
-  simp only [PostCarrier, eyImpl, epImpl] at o
+  simp only [SearchSucceedsAt, eyImpl, epImpl] at o
   obtain ⟨A, a, b, o⟩ | ⟨u, o⟩ | ⟨P, b, o⟩ | ⟨b, -, a, o⟩ := o
   · obtain ⟨Q, -, rfl⟩ := (cf _).1 n A b
     refine (a ?_).elim

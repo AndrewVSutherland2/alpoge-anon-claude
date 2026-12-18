@@ -5,7 +5,7 @@ noncomputable section
 namespace SymplecticEmbeddingZilberPink.FiniteIndexOfFiniteQuotientZeroTheory
 open Matrix Complex SubdomainZilberPink Finset SymplecticEmbeddingZilberPink.B SymplecticEmbeddingZilberPink.VecDotProductVecVecEqZeroIffTheory SymplecticEmbeddingZilberPink.MapLieAddMemIffLeftTheory
 open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData ComplexStructureFacts TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule CoreCondition)
-open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension FrameMatrix IsFrame ArithmeticActionCondition_2 DimCondition)
+open PureShimura (LieLattice ad killingMatrix periodPoints hermitianDomain complexDimension FrameMatrix IsFrame IsAut Arithmetic)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ}
 
@@ -70,7 +70,7 @@ variable (c : UniformlyEncardCondition L J₀ g m)
 def subalgebraInProof_9 (δ : submoduleAddSubmonoid g) (M : Matrix (Fin n) (Fin n) ℝ) : Prop :=
   ∀ x w, ∃ w', cjImpl ℝ δ (continuousLinearMapProj_2 ℝ c x + lowOnePoint ℝ c w) = continuousLinearMapProj_2 ℝ c (M *ᵥ x) + lowOnePoint ℝ c w'
 
-variable {c} (h₀ : J₀ ∈ pts L) {a b : submoduleAddSubmonoid g} {M M' : Matrix (Fin n) (Fin n) ℝ}
+variable {c} (h₀ : J₀ ∈ periodPoints L) {a b : submoduleAddSubmonoid g} {M M' : Matrix (Fin n) (Fin n) ℝ}
 theorem subalgebraIffAlgebraicIndependent : subalgebraInProof_9 c 1 1 := fun x w => ⟨w, by rw [yIdentity_47, one_mulVec]⟩
 theorem matEqMul_2 (h : subalgebraInProof_9 c a M) (k : subalgebraInProof_9 c b M') : subalgebraInProof_9 c (a * b) (M * M') := fun x w => by
   obtain ⟨w', e⟩ := k x w
@@ -170,7 +170,7 @@ theorem existsSubgroupCoreCondition (expLeNorm : SubmoduleFinrankCondition) : �
   rw [map_smul, hX, map_smul, map_smul, smul_add]
 
 theorem subalgebraElim (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (p : FamIsAlgClosedCondition) (o : ForAllDataFrameCondition_2) (z : a ∈ subgroupInProof_19 c.prodMemF) {γ : GL (Fin n) ℤ} (h : subalgebraInProof_9 c a (idealIdentity ℝ γ)) :
-    ArithmeticActionCondition_2 L J₀ γ := by
+    IsAut L J₀ γ := by
   have k : ∀ {a M}, subalgebraInProof_9 c a M → ∀ x ∈ hermitianDomain L J₀, M *ᵥ x ∈ hermitianDomain L J₀ := fun h x d =>
     (o g n m L J₀ c h₀ x d).elim fun _ v => xMembership_13 p h₀ (arithmeticActionInProof_9 h₀ l1 l2Impl p h v)
   refine ⟨fun x => Matrix.map_injective (Int.cast_injective (α := ℝ)) ?_, Set.Subset.antisymm ?_ fun x d =>

@@ -41,7 +41,7 @@ theorem mvPowerSeries_2.fin {C : RealDepData K t} {μ π a δ s w b c r n Q : su
   have := N.twoInProof_3; have := N.padicIntDistinct; have := N.cc; have := N.cbImpl
   have twoInProof := N.twoInProof
   have twoInProof_2 := N.twoInProof_2
-  have valueNeZero_2 := N.tomatrixInProof_2.valueNeZero_2
+  have argumentInProof_443 := N.tomatrixInProof_2.valueNeZero_2
   have toOverBaseChange := N.tomatrixInProof_2.toOverBaseChange
   have hφ : subringNorm (π ^ 2) < 1 := (congrArg subringNorm (pow_two π)).trans_lt ((nonnegativeBound _ _).trans_lt N.hπ)
   obtain ⟨tendstoGtAtTop, h0⟩ := powIdentity_265 μ _ a N.two
@@ -49,18 +49,18 @@ theorem mvPowerSeries_2.fin {C : RealDepData K t} {μ π a δ s w b c r n Q : su
   obtain ⟨j, cjImpl, hj⟩ : ∃ j, addSubgroupLam j ∧ subringNorm (C.p - j * C.x * C.z) ≤ subringNorm (μ ^ 7) := by
     obtain ⟨b1Impl, b2Impl⟩ := N.both (m := μ * μ ^ 7) addSubgroupLam.aevalIff addSubgroupLam.aevalIff addSubgroupLam.aevalIff (by
       rw [h0, zero_mul, zero_mul, sub_zero, mul_assoc, ← pow_succ']; exact nonnegativeBound _ _)
-    exact sp _ _ _ (by cn) (by cn) (by cn) (pow_ne_zero 7 valueNeZero_2) b1Impl b2Impl
+    exact sp _ _ _ (by cn) (by cn) (by cn) (pow_ne_zero 7 argumentInProof_443) b1Impl b2Impl
   obtain ⟨e, k, l, g, L, ce, matrixInProof_23, cl, hg, hL, b1Impl, b2Impl, b3Impl⟩ :=
     N.rangeEqIdeal cjImpl (hj.trans ((congrArg subringNorm (by ring)).trans_le (nonnegativeBound (μ ^ 2) (μ ^ 5))))
   have ne : subringNorm e ^ 2 = subringNorm μ := by
     rw [← primrecSuccNonneg_2, ← nonnegativeIdentity μ]
     refine nonnegativeIdentity_2 ?_
     rw [sub_neg_eq_add, nonnegativeIdentity]
-    refine (b2Impl.trans hL).trans_lt (max_lt ((congrArg subringNorm (pow_two μ)).trans_lt (twoInProof.valuationStrictBound_2 valueNeZero_2 N.hμ)) ?_)
-    exact (congrArg subringNorm (by ring)).trans_lt (twoInProof.valuationStrictBound_2 valueNeZero_2 ((nonnegativeBound _ (π ^ 2)).trans_lt hφ))
+    refine (b2Impl.trans hL).trans_lt (max_lt ((congrArg subringNorm (pow_two μ)).trans_lt (twoInProof.valuationStrictBound_2 argumentInProof_443 N.hμ)) ?_)
+    exact (congrArg subringNorm (by ring)).trans_lt (twoInProof.valuationStrictBound_2 argumentInProof_443 ((nonnegativeBound _ (π ^ 2)).trans_lt hφ))
   have efImpl : subringNorm e = subringNorm (π ^ 2) := by
     have a1 : subringNorm (μ * π ^ 2) = subringNorm e ^ 2 * subringNorm (π ^ 2) := by rw [twoInProof.primrecSuccNonneg_3, ne]
-    refine eEqF (x := subringNorm (μ * π ^ 2 + e ^ 3)) (nonnegativePos fun z => (nonnegativePos valueNeZero_2).ne' (by rw [← ne, z, evalEqZero_25]; norm_num))
+    refine eEqF (x := subringNorm (μ * π ^ 2 + e ^ 3)) (nonnegativePos fun z => (nonnegativePos argumentInProof_443).ne' (by rw [← ne, z, evalEqZero_25]; norm_num))
       (lt_of_pow_lt_pow_left₀ 2 zero_le_one (by rw [ne, one_pow]; exact N.hμ)) (nonnegativePos toOverBaseChange) hφ ?_ (fun z => ?_) fun z => ?_
     · rw [ne, ← primrecSuccNonneg_2, ← primrecSuccNonneg_2, ← (twoInProof_2.pow 2).primrecSuccNonneg_3]; exact b3Impl.trans hL
     · rw [← a1] at z ⊢

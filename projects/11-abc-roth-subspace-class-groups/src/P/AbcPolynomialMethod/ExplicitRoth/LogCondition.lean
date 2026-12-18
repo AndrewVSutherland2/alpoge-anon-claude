@@ -61,7 +61,7 @@ theorem rothBound_of_reduced_approximations {d t : ℕ} (hd : 2 ≤ d) {C : ℝ}
         (y : ℝ) ^ (-(2 + 11 / (12 * ((t : ℝ) + 1)))) / ((d : ℝ) * coefficientNorm f * (coefficientNorm f + 1) ^ d) < |α - x /
             y|) :
     RothBoundAt d (1 / ((t : ℝ) + 1)) (((d : ℝ) + 4) * (C + 8 * ((d : ℝ) + 2) * ((t : ℝ) + 1))) := by
-  intro f hfd hirr α hα x y hy differentiableOnEqExp
+  intro f hfd hirr α hα x y hy argumentInProof_397
   have hYLeP : (0 : ℝ) < y := by exact_mod_cast hy
   have hy1 : (1 : ℝ) ≤ y := by exact_mod_cast hy
   have hF0 : optionEquivLeftEqAeval_2 (OneLeAbsCastAbsTheory.mvPolynomialInProof_191 d f) x y ≠ 0 :=

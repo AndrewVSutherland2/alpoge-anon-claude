@@ -27,7 +27,7 @@ theorem powEqRange (hc : Lie.PtsBijOnCondition) (coe : Lie.TailGtPolynomialCondi
   obtain ⟨C₂, c₂, hC₂, hZImpl⟩ := ((k zero_le_three).mul completionInProof_5.detNeTrace).pow (Fintype.card (Fin N → Fin D.n) * Fintype.card (Fin d))
   obtain ⟨_, _, -, hZ0⟩ := completionInProof_5
   obtain ⟨C₁, c₁, hC₁, hΛ⟩ := hCastNonnegIdentity_41
-  have main : ∀ y ∈ D.X, ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → ∀ S, 1 + ‖y‖ ≤ S → 1 ≤ ‖D.castGt (g * adjoinEqA D γ) y‖ ^ 2 * Λ S ∧
+  have main : ∀ y ∈ D.X, ∀ γ, IsAut D.L D.y₀ γ → ∀ S, 1 + ‖y‖ ≤ S → 1 ≤ ‖D.castGt (g * adjoinEqA D γ) y‖ ^ 2 * Λ S ∧
       (‖D.castGt (g * adjoinEqA D γ) y‖ ≤ S → MvPolynomialCardCondition_2 ((W * matrixZMod (Fin N) γ.1).map (Int.castRingHom ℝ)) (Z S)) := fun y hy γ hγ S hS => by
     obtain ⟨σ, p, k, q, R, hσ, residueEqZero, rk, aevalIff_2, hk, hq, hR, e1, e2, e3Impl⟩ := h3 y hy γ hγ
     have hS1 : 1 ≤ S := le_trans (le_add_of_nonneg_right (norm_nonneg _)) hS

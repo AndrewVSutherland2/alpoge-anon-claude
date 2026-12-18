@@ -153,10 +153,10 @@ theorem valueNonpos_3 (hI : ValuationSubringDistCondition A) (ℓ : Nat.Primes) 
   rw [ExportDependsOnTheory.moveIdentity_10] at hon hoff
   have hDepPos_3 : DependsOn (moveVar B.g⁻¹ Z) (B.I : Set MixedAlphabetIndex) := by
     rw [dependsOnIffElimInr]
-    simpa [FamElimInrDepNilData.SetoidKerCondition, FamElimInrDepNilData.existsArithmeticAbelianHeights, FamElimInrDepNilData.cardLeMul, SamplePartition.IsSupportedOn, SamplePartition.tagIdentity_3] using hon
+    simpa [RenamedBlock.SetoidKerCondition, RenamedBlock.movedCoordinatePartition, RenamedBlock.ofFinset, SamplePartition.IsSupportedOn, SamplePartition.tagIdentity_3] using hon
   obtain ⟨J, hJImpl⟩ := hoff.1
   have hSetoidEqBy : outsidePartition B.I ≤ Setoid.ker (moveVar B.g⁻¹ Z') := by
-    simpa [FamElimInrDepNilData.LocSetoidCondition, FamElimInrDepNilData.evalEqFderiv, FamElimInrDepNilData.cardLeMul, SamplePartition.tagIdentity_3] using hoff.2
+    simpa [RenamedBlock.LocSetoidCondition, RenamedBlock.movedOutsidePartition, RenamedBlock.ofFinset, SamplePartition.tagIdentity_3] using hoff.2
   have hDependsOnIdentity : DependsOn (moveVar B.g⁻¹ Z') ((J \ B.I : Finset MixedAlphabetIndex) : Set MixedAlphabetIndex) := by
     intro ω ω' hω
     let hSumLeSum : MixedSampleSpace := fun n => if n ∈ B.I then ω' n else ω n

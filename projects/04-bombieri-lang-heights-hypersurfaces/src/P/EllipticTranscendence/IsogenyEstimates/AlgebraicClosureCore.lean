@@ -56,12 +56,12 @@ theorem algebraMapIdentity_208 (fr : Frame W) :
   have r1 := algebraMapEqZero_3 fr 1
   have r2 := algebraMapEqZero_3 fr 2
   have h10Impl : fr.e 1 - fr.e 0 ≠ 0 := sub_ne_zero.2 (fun h => by have := fr.inj h; simp at this)
-  have memComplSingletonIff : fr.e 2 - fr.e 0 ≠ 0 := sub_ne_zero.2 (fun h => by have := fr.inj h; simp at this)
+  have argumentInProof_436 : fr.e 2 - fr.e 0 ≠ 0 := sub_ne_zero.2 (fun h => by have := fr.inj h; simp at this)
   have h21 : fr.e 2 - fr.e 1 ≠ 0 := sub_ne_zero.2 (fun h => by have := fr.inj h; simp at this)
   have hAlgebraMapAlgebraicClosure : 4 * (fr.e 1 ^ 2 + fr.e 1 * fr.e 0 + fr.e 0 ^ 2) + (algebraMap K (AlgebraicClosure K)) W.b₂ * (fr.e 1 + fr.e 0) + 2 * (algebraMap K (AlgebraicClosure K)) W.b₄ = 0 :=
     mul_left_cancel₀ h10Impl (by linear_combination r1 - tendstoGtAtTop)
   have hAlgebraMapAlgebraicClosure_2 : 4 * (fr.e 2 ^ 2 + fr.e 2 * fr.e 0 + fr.e 0 ^ 2) + (algebraMap K (AlgebraicClosure K)) W.b₂ * (fr.e 2 + fr.e 0) + 2 * (algebraMap K (AlgebraicClosure K)) W.b₄ = 0 :=
-    mul_left_cancel₀ memComplSingletonIff (by linear_combination r2 - tendstoGtAtTop)
+    mul_left_cancel₀ argumentInProof_436 (by linear_combination r2 - tendstoGtAtTop)
   have q : 4 * (fr.e 0 + fr.e 1 + fr.e 2) + (algebraMap K (AlgebraicClosure K)) W.b₂ = 0 :=
     mul_left_cancel₀ h21 (by linear_combination hAlgebraMapAlgebraicClosure_2 - hAlgebraMapAlgebraicClosure)
   have v2 : (algebraMap K (AlgebraicClosure K)) W.b₂ = -4 * (fr.e 0 + fr.e 1 + fr.e 2) := by linear_combination q
@@ -75,7 +75,7 @@ theorem algebraMapEqLam [W.IsElliptic] (fr : Frame W) :
     (algebraMap K (AlgebraicClosure K)) W.j = 256 * (fr.lam ^ 2 - fr.lam + 1) ^ 3 / (fr.lam ^ 2 * (fr.lam - 1) ^ 2) := by
   obtain ⟨v2, gLePow, v6⟩ := algebraMapIdentity_208 fr
   have h10Impl : fr.e 1 - fr.e 0 ≠ 0 := sub_ne_zero.2 (fun h => by have := fr.inj h; simp at this)
-  have memComplSingletonIff : fr.e 2 - fr.e 0 ≠ 0 := sub_ne_zero.2 (fun h => by have := fr.inj h; simp at this)
+  have argumentInProof_436 : fr.e 2 - fr.e 0 ≠ 0 := sub_ne_zero.2 (fun h => by have := fr.inj h; simp at this)
   have h21 : fr.e 2 - fr.e 1 ≠ 0 := sub_ne_zero.2 (fun h => by have := fr.inj h; simp at this)
   have hAlgebraMapEqLinearCombination : (algebraMap K (AlgebraicClosure K)) W.b₄ = 2 * (fr.e 0 * fr.e 1 + fr.e 0 * fr.e 2 + fr.e 1 * fr.e 2) := by linear_combination gLePow / 2
   have hAlgebraMapIdentity_21 : 4 * (algebraMap K (AlgebraicClosure K)) W.b₈ = (algebraMap K (AlgebraicClosure K)) W.b₂ * (algebraMap K (AlgebraicClosure K)) W.b₆ - (algebraMap K (AlgebraicClosure K)) W.b₄ ^ 2 := by
@@ -163,7 +163,7 @@ theorem coreLePow (k : ℕ) (hk : 1024 ≤ k) : 16 * (Core.coreInProof_2 k) ^ 9 
 theorem hjLePow (k : ℕ) (hk : 1024 ≤ k) (hj h addLePow_2 : ℝ) (hOneBound_36 : 1 ≤ addLePow_2)
     (h1 : hj ≤ 6 * h + Real.log 6912) (h2 : h + 1 ≤ k * (Core.coreInProof_2 k : ℝ) * addLePow_2) :
     hj ≤ (k : ℝ) ^ k1Impl * addLePow_2 := by
-  have differentiableOnEqExp : Real.log 6912 ≤ 9 := by
+  have argumentInProof_397 : Real.log 6912 ≤ 9 := by
     rw [Real.log_le_iff_le_exp (by norm_num)]
     have e1 : (2.7 : ℝ) ≤ Real.exp 1 := by
       have := Real.exp_one_gt_d9; linarith

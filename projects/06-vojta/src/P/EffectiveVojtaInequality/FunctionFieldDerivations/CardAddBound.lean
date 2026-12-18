@@ -9,9 +9,9 @@ namespace ExplicitInequalitiesCondition_4
 
 private theorem addBound_248 {G G' : ℕ → ℕ} (hL : Arithmetic.V.EffectiveForm.Lift G G') (n : ℕ) : 20 * (n + 1) ≤ G' n := by
   have hG := hL.1
-  have h₁ : n + 1 ≤ G^[2] n := hG.up (hG.addLeMax 1 n) (by norm_num)
+  have h₁ : n + 1 ≤ G^[2] n := hG.up (hG.add_le_iterate 1 n) (by norm_num)
   have h₂ : 20 ≤ G^[2] n := le_trans (by norm_num) (hG.powBoundInProof_7 n)
-  exact hL.le (hG.mulLeMax h₂ h₁) (by norm_num)
+  exact hL.le (hG.mul_le_iterate_succ h₂ h₁) (by norm_num)
 
 end ExplicitInequalitiesCondition_4
 

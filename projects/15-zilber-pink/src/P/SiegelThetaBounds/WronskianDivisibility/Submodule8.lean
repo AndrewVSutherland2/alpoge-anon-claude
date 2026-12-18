@@ -122,7 +122,7 @@ theorem commuteIdentity_4 (auImpl : SiegelModularVarieties.F.SubfieldCountableCo
     rw [eval_intCast_map, z, sub_zero] at e
     exact ⟨ρ * u, ρ.2.mul (isIntegral_intCast u), by
       rw [← Int.cast_natCast, hu, Int.cast_mul, ← mul_assoc, hπ]; exact congrArg (· * _) (congrArg Subtype.val e)⟩
-  have hAlgebraMapNeZero_2 : π ≠ 0 := left_ne_zero_of_mul (primrecGtPair ▸ Nat.cast_ne_zero.2 (Int.natAbs_ne_zero.2 a2))
+  have argumentInProof_406 : π ≠ 0 := left_ne_zero_of_mul (primrecGtPair ▸ Nat.cast_ne_zero.2 (Int.natAbs_ne_zero.2 a2))
   have cjImpl : ∀ (σ' : ℂ ≃+* ℂ) (τ' : K ≃ₐ[ℚ] K), (∀ a : K, σ' a = τ' a) → σ' π = a - (τ' * (τ⁻¹ * τ₀)) θ := fun σ' τ' h => by
     rw [hπ, map_sub, map_intCast, h]; rfl
   have hMulBound_43 : mvPowerSeries_3 K m₀ π ∧ mvPowerSeries_3 K m₀ π⁻¹ := by
@@ -130,14 +130,14 @@ theorem commuteIdentity_4 (auImpl : SiegelModularVarieties.F.SubfieldCountableCo
       rw [cjImpl σ' τ' h]
       exact hs _ (tendstoGtAtTop _).2
     refine ⟨mvPowerSeries_3.up ⟨p1, (isIntegralInProof_16 _).mul p2, fun σ' => (hh σ').2⟩ (hm ▸ dvd_mul_left _ _) m0,
-      mvPowerSeries_3.up (D := (f.eval a).natAbs) ⟨inv_mem p1, by rwa [primrecGtPair, mul_right_comm, mul_inv_cancel₀ hAlgebraMapNeZero_2, one_mul], fun σ' => ?_⟩
+      mvPowerSeries_3.up (D := (f.eval a).natAbs) ⟨inv_mem p1, by rwa [primrecGtPair, mul_right_comm, mul_inv_cancel₀ argumentInProof_406, one_mul], fun σ' => ?_⟩
         (hm ▸ dvd_mul_right _ _) m0⟩
     rw [map_inv₀, norm_inv]
     exact (inv_le_one_of_one_le₀ (hh σ').1).trans (Nat.one_le_cast.2 (Int.natAbs_pos.2 a2))
   have cc' : ∀ a b (σ σ' : ℂ ≃+* ℂ), Commute ((evalGtIdentity D y a).map σ) ((evalGtIdentity D y b).map σ') := fun a b σ σ' =>
     (congrArg (Commute · _) (Matrix.ext fun i j => σ'.apply_symm_apply _)).mp
       ((commuteInProof_21 b (commuteInProof_11 c (σ.trans σ'.symm) a)).map σ'.mapMatrix)
-  have lieLeNorm := mvPolynomialEqRange (cc' π π⁻¹) fun σ => (map_mul σ.mapMatrix _ _).symm.trans (by rw [(powIdentityCharZero c.1 hAlgebraMapNeZero_2).2, map_one])
+  have lieLeNorm := mvPolynomialEqRange (cc' π π⁻¹) fun σ => (map_mul σ.mapMatrix _ _).symm.trans (by rw [(powIdentityCharZero c.1 argumentInProof_406).2, map_one])
   have grpOverEqSpan : ∀ b, b = π ∨ b = π⁻¹ → ∃ g, (SubalgebraEndFilterRelData D ((m₀ * 2 * N₁ * 2 * 2 * (D.n + 1)) ^ s.length) g ∧
       ∀ i j, mvPowerSeries_3 K ((m₀ * 2 * N₁ * 2 * 2 * (D.n + 1)) ^ s.length) (idealEqFinrank g i j)) ∧ valuationStrictBound D g y = y ∧
       idealEqFinrank g = (s.map fun σ : ℂ ≃+* ℂ => (evalGtIdentity D y b).map σ).prod ∧ ∀ H, H = ((s.eraseIdx i₀).map fun σ : ℂ ≃+* ℂ =>
@@ -146,7 +146,7 @@ theorem commuteIdentity_4 (auImpl : SiegelModularVarieties.F.SubfieldCountableCo
       obtain rfl | rfl := hb
       exacts [⟨p, q⟩, ⟨q, (inv_inv π).symm ▸ p⟩]
     have wittVector_5 := subIsSymm (· ∈ K) p1 (inv_mem p1)
-    obtain ⟨g, g1, g2, continuousLinearMapInProof⟩ := k3 b wittVector_5.1 (subIsSymm (· ≠ 0) hAlgebraMapNeZero_2 (inv_ne_zero hAlgebraMapNeZero_2)).1
+    obtain ⟨g, g1, g2, continuousLinearMapInProof⟩ := k3 b wittVector_5.1 (subIsSymm (· ≠ 0) argumentInProof_406 (inv_ne_zero argumentInProof_406)).1
     have matrixOfApply := subIsSymm (mvPowerSeries_3 K m₀) hMulBound_43.1 hMulBound_43.2
     have m1 := prodInProof_4 (s.map fun σ : ℂ ≃+* ℂ => (evalGtIdentity D y b).map σ)
       (List.forall_mem_map.2 fun σ' _ i j => elimIsIntegral σ' (leRflMatrix_3 matrixOfApply.1 matrixOfApply.2 h2 m0 submoduleMatrix i j))
@@ -175,7 +175,7 @@ theorem commuteIdentity_4 (auImpl : SiegelModularVarieties.F.SubfieldCountableCo
     (Rat.castHom ℂ).mapMatrix g g').trans ((congrArg₂ _ continuousLinearMapInProof f3Impl).trans (lieLeNorm s))).trans (map_one (Rat.castHom ℂ).mapMatrix).symm))
   refine ⟨g, ⟨g1.1, f1.1, fun t h => funext fun i => Rat.cast_injective (α := ℂ) (((Rat.castHom ℂ).map_mulVec g t i).trans
     (congrFun (?_ : idealEqFinrank g *ᵥ _ = Rat.castHom ℂ ∘ t) i))⟩, g2, g1.2, fun v u => continuousLinearMapInProof ▸ prodIdentity_95 q0 (hMulBound_43.1.up argumentInProof_167 q0) (hMulBound_43.2.up argumentInProof_167 q0) u s,
-      continuousLinearMapInProof ▸ Commute.list_prod_left _ _ (List.forall_mem_map.2 fun σ' _ => commuteInProof_11 c σ' π), ?_, π, _, (subgroupInProof_2 _ rfl).1, _, (f4 _ rfl).1, hAlgebraMapNeZero_2, by
+      continuousLinearMapInProof ▸ Commute.list_prod_left _ _ (List.forall_mem_map.2 fun σ' _ => commuteInProof_11 c σ' π), ?_, π, _, (subgroupInProof_2 _ rfl).1, _, (f4 _ rfl).1, argumentInProof_406, by
       rwa [cjImpl σ τ hτ, mul_inv_cancel_left], lieLeNorm _, (subgroupInProof_2 _ rfl).2.trans (Commute.list_prod_right _ _
         (List.forall_mem_map.2 fun σ' _ => cc' π π σ σ')).eq, (f4 _ rfl).2, iffSubringMulMem.2 fun i j => (iffSubringMulMem.1 (psImpl σ).1 i j :),
           iffSubringMulMem.2 fun i j => (iffSubringMulMem.1 (psImpl σ).2 i j :)⟩
@@ -210,16 +210,16 @@ theorem submoduleInProof_482 (auImpl : SiegelModularVarieties.F.SubfieldCountabl
     (PureShimuraBounds.K.P.memLiftsLiftsIffCoeffLifts (algebraMap _ ℂ) t0) ((isIntegral_algebraMap_iff (B := ℂ)).1 t1) fun τ τ' e => AlgEquiv.coe_algHom_injective
       (IntermediateField.algHom_ext_of_eq_adjoin ℚ t2.symm fun x m => by obtain rfl := m; exact Subtype.ext e)
   obtain ⟨-, q, O, -, -, -, -, q0, q1Impl, -, -, h'⟩ := h 2 1 le_rfl one_pos (by norm_num)
-  obtain ⟨α, g1, g2, continuousLinearMapInProof, -, decayLog, s, π, H, h1, H', h2, hAlgebraMapNeZero_2, p1 : O.valuation π < 1, i, e : _ = H * evalGtIdentity D y π, -⟩ := h' (.refl ℂ)
+  obtain ⟨α, g1, g2, continuousLinearMapInProof, -, decayLog, s, π, H, h1, H', h2, argumentInProof_406, p1 : O.valuation π < 1, i, e : _ = H * evalGtIdentity D y π, -⟩ := h' (.refl ℂ)
   have q2Impl : q ≤ A 61 R := q1Impl.trans (PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity (coeffEqSupport factorialBoundIdentity (by decide)) c0)
   have dg : ∀ v (μ : ℂ), idealEqFinrank α *ᵥ v = μ • v → ∀ σ : ℂ ≃+* ℂ, ComapIdentityIsGaloisCondition D y (σ ∘ v) := fun v μ b σ =>
-    appIdentity_4 c.1 h1 h2 i e decayLog hAlgebraMapNeZero_2 p1 (μ := σ μ) (funext fun j => by
+    appIdentity_4 c.1 h1 h2 i e decayLog argumentInProof_406 p1 (μ := σ μ) (funext fun j => by
       have := σ.toRingHom.map_mulVec (idealEqFinrank α) v j
       rw [b, show (idealEqFinrank α).map σ.toRingHom = idealEqFinrank α from Matrix.ext fun i j => map_ratCast σ _] at this
       exact this.symm.trans (map_mul σ _ _))
   refine ⟨α, ⟨q, up q2Impl, q0, g1⟩, fun i j => PureShimuraBounds.AckLeAckLtAckRightTheory.subringMono ((denContainsSpecialLinear q0 (continuousLinearMapInProof i j)).2 factorialBoundIdentity q2Impl) (monotoneIterateOfIdLeLtAckRightLe (by decide)),
-    ⟨g1.1.1, g2, s.iSup_eigenspace_eq_top, O, _, (one_lt_inv₀ (O.valuation.pos_iff.2 hAlgebraMapNeZero_2)).2 p1, fun v μ v0 a b =>
-      (polynomialMvPolynomial_3 h1 h2 i v0 (inv_ne_zero hAlgebraMapNeZero_2) (by rw [← congrArg (evalGtIdentity D y π *ᵥ ·) a, mulVec_mulVec, (mulEqAdd_51 c.1 π).2.1, smul_mulVec, a])
+    ⟨g1.1.1, g2, s.iSup_eigenspace_eq_top, O, _, (one_lt_inv₀ (O.valuation.pos_iff.2 argumentInProof_406)).2 p1, fun v μ v0 a b =>
+      (polynomialMvPolynomial_3 h1 h2 i v0 (inv_ne_zero argumentInProof_406) (by rw [← congrArg (evalGtIdentity D y π *ᵥ ·) a, mulVec_mulVec, (mulEqAdd_51 c.1 π).2.1, smul_mulVec, a])
         (e ▸ b)).trans (map_inv₀ _ _)⟩, c₀, up c0, fun Z N z n0 n1 => ?_⟩
   obtain ⟨l, q, O, a1, a2, a3, a4Impl, ackBound_2, ackBound_3, a7, ackBound_5, h⟩ := h Z N z n0 n1
   refine ⟨l, q, O, a1, a2, a3, a4Impl, ackBound_2, ackBound_3, a7, ackBound_5, fun σ => ?_⟩

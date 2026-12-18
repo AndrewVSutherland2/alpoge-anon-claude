@@ -63,15 +63,15 @@ theorem matrixIdentity_1336 {G : ℕ} (γ : submoduleAddSubmonoid G) (A : matrix
 namespace frameInProof
 variable (F : frameInProof) {T : Pt (g + r)} {𝔲 : Sub r}
 include F
-theorem subDep_2 (h : T ∈ detEqUniv g r) : OptimalSubvarieties.IntegralIdentityLogCondition (OptimalSubvarieties.subDep T) T := ((F.sizeInProof g r).2.2 T h).1
-theorem subDepLeU (h : T ∈ detEqUniv g r) {𝔥 : Lie (g + r)} (k : grImpl T ∈ OptimalSubvarieties.integralBound 𝔥) : OptimalSubvarieties.subDep T ≤ 𝔥 := ((F.sizeInProof g r).2.2 T h).2.1 𝔥 k
-theorem lieInProof_15 (h : T ∈ detEqUniv g r) (u : IsSymmSubCondition 𝔲) : OptimalSubvarieties.IntegralIdentityLogCondition (lieInProof_2 𝔲 T) T := (((F.sizeInProof g r).2.2 T h).2.2.2.2.2 𝔲 u).1
+theorem subDep_2 (h : T ∈ upperLeftSiegelDomain g r) : OptimalSubvarieties.IntegralIdentityLogCondition (OptimalSubvarieties.subDep T) T := ((F.sizeInProof g r).2.2 T h).1
+theorem subDepLeU (h : T ∈ upperLeftSiegelDomain g r) {𝔥 : Lie (g + r)} (k : grImpl T ∈ OptimalSubvarieties.integralBound 𝔥) : OptimalSubvarieties.subDep T ≤ 𝔥 := ((F.sizeInProof g r).2.2 T h).2.1 𝔥 k
+theorem lieInProof_15 (h : T ∈ upperLeftSiegelDomain g r) (u : IsSymmSubCondition 𝔲) : OptimalSubvarieties.IntegralIdentityLogCondition (lieInProof_2 𝔲 T) T := (((F.sizeInProof g r).2.2 T h).2.2.2.2.2 𝔲 u).1
 theorem inlEqMvPolynomial {𝔥 : Lie (g + r)} (h : OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T) : OptimalSubvarieties.SubSubmoduleCondition 𝔥 T := (((F.sizeInProof g r).2.2 T h.1).2.2.1 𝔥 h).1
-theorem subDepIff (h : T ∈ detEqUniv g r) {𝔩 : Lie (g + r)} (k : ∀ A ∈ 𝔩, LowLieCondition A) : OptimalSubvarieties.SubSubmoduleCondition 𝔩 T ↔ OptimalSubvarieties.subDep T ≤ 𝔩.normalizer :=
+theorem subDepIff (h : T ∈ upperLeftSiegelDomain g r) {𝔩 : Lie (g + r)} (k : ∀ A ∈ 𝔩, LowLieCondition A) : OptimalSubvarieties.SubSubmoduleCondition 𝔩 T ↔ OptimalSubvarieties.subDep T ≤ 𝔩.normalizer :=
   ((F.sizeInProof g r).2.2 T h).2.2.2.1 𝔩 k
-theorem coneCondition (h : T ∈ detEqUniv g r) : ConeCondition (-I) (grImpl T) :=
+theorem coneCondition (h : T ∈ upperLeftSiegelDomain g r) : ConeCondition (-I) (grImpl T) :=
   ⟨(existsConeCondition (F.subDep_2 h).2.1 (F.subDep_2 h).2.2).choose_spec.1, lowIffInl.1 (((F.modelInProof g r T h).2.1 _).2 rfl).2.2⟩
-theorem addEqZero_4 (h : T ∈ detEqUniv g r) : grImpl T * grImpl T = -1 := by
+theorem addEqZero_4 (h : T ∈ upperLeftSiegelDomain g r) : grImpl T * grImpl T = -1 := by
   have d := (F.modelInProof g r T h).1.isUnit
   have e : (fromBlocks (I • 1) 0 0 (-I • 1) : matrixSymplecticGroup (g + r) ℂ) * fromBlocks (I • 1) 0 0 (-I • 1) = -1 := by
     rw [← fromBlocks_one, fromBlocks_neg, fromBlocks_multiply]; simp [smul_smul]
@@ -81,28 +81,28 @@ theorem addEqZero_4 (h : T ∈ detEqUniv g r) : grImpl T * grImpl T = -1 := by
     - mul_nonsing_inv _ d
 theorem coeffMembershipEqB {R : Type} [Field R] (c : R) (a : matrixSymplecticGroup g R) (v : OptimalSubvarieties.subringInProof_9 g r R) (S : subalgebraInProof_3 r R) : coeffMembership (analyticAtIdentity c a v S) = a :=
   ((F.m1 g r).1 R c c c a a v v S S).2.2.1
-theorem coeffMembershipEqMatrix (h : T ∈ detEqUniv g r) : coeffMembership (grImpl T) = matrixInProof_12 (ofRealIdentity (rankLeMinpoly T)) := by rw [(F.modelInProof g r T h).2.2.1, F.coeffMembershipEqB]
+theorem coeffMembershipEqMatrix (h : T ∈ upperLeftSiegelDomain g r) : coeffMembership (grImpl T) = matrixInProof_12 (ofRealIdentity (rankLeMinpoly T)) := by rw [(F.modelInProof g r T h).2.2.1, F.coeffMembershipEqB]
 theorem natDegreeEqEval {γ : submoduleAddSubmonoid (g + r)} (k : baseVarInProof γ) : mapMatrixIdentity_2 (derivationInProof γ.1) := ((F.prodEqMul g r).2.2.1 γ k).1
 theorem arithmeticActionIdentity_9 {G : ℕ} (γ : matrixSymplecticGroup G ℤ) (τ : Pt G) : arithmeticActionImpl γ τ = castToBlocks (derivationInProof γ) τ := (F.l2Impl G).1 γ τ
-theorem arithmeticActionIdentity_24 (h : T ∈ detEqUniv g r) {γ : submoduleAddSubmonoid (g + r)} (k : baseVarInProof γ) :
-    arithmeticActionImpl γ.1 T ∈ detEqUniv g r ∧ grImpl (arithmeticActionImpl γ.1 T) = castMatrixMatrix ℂ γ (grImpl T) := by
+theorem arithmeticActionIdentity_24 (h : T ∈ upperLeftSiegelDomain g r) {γ : submoduleAddSubmonoid (g + r)} (k : baseVarInProof γ) :
+    arithmeticActionImpl γ.1 T ∈ upperLeftSiegelDomain g r ∧ grImpl (arithmeticActionImpl γ.1 T) = castMatrixMatrix ℂ γ (grImpl T) := by
   obtain ⟨a, b, -⟩ := (F.modelInProof g r T h).2.2.2 _ (F.natDegreeEqEval k)
   rw [F.arithmeticActionIdentity_9, b, show OptimalSubvarieties.toC (derivationInProof γ.1) = castMatrix ℂ γ from matrixEqCastMatrix γ, castMatrixIdentity_2]
   exact ⟨a, rfl⟩
-theorem arithmeticActionIdentity_54 (h : T ∈ detEqUniv g r) {γ δ : submoduleAddSubmonoid (g + r)} (k : baseVarInProof γ) (k' : baseVarInProof δ) :
+theorem arithmeticActionIdentity_54 (h : T ∈ upperLeftSiegelDomain g r) {γ δ : submoduleAddSubmonoid (g + r)} (k : baseVarInProof γ) (k' : baseVarInProof δ) :
     arithmeticActionImpl (γ * δ).1 T = arithmeticActionImpl γ.1 (arithmeticActionImpl δ.1 T) := by
   rw [F.arithmeticActionIdentity_9, F.arithmeticActionIdentity_9, F.arithmeticActionIdentity_9, Submonoid.coe_mul, GaloisOrbitLemmas.G.mulIdentity_12]
   exact ((F.modelInProof g r T h).2.2.2 _ (F.natDegreeEqEval k')).2.2 _ (F.natDegreeEqEval k)
-theorem arithmeticActionEqX (h : T ∈ detEqUniv g r) {γ : submoduleAddSubmonoid (g + r)} (k : baseVarInProof γ) : arithmeticActionImpl (γ⁻¹).1 (arithmeticActionImpl γ.1 T) = T := by
+theorem arithmeticActionEqX (h : T ∈ upperLeftSiegelDomain g r) {γ : submoduleAddSubmonoid (g + r)} (k : baseVarInProof γ) : arithmeticActionImpl (γ⁻¹).1 (arithmeticActionImpl γ.1 T) = T := by
   rw [← F.arithmeticActionIdentity_54 h (baseVarInProof_3 k) k, inv_mul_cancel, GaloisOrbitLemmas.G.arithmeticActionEqEval F.l2Impl]
-theorem actIdentity_3 (h : T ∈ detEqUniv g r) {γ : submoduleAddSubmonoid (g + r)} (k : baseVarInProof γ) {γ₀ : submoduleAddSubmonoid g} (e : γ₀.1 = coeffMembership γ.1) :
+theorem actIdentity_3 (h : T ∈ upperLeftSiegelDomain g r) {γ : submoduleAddSubmonoid (g + r)} (k : baseVarInProof γ) {γ₀ : submoduleAddSubmonoid g} (e : γ₀.1 = coeffMembership γ.1) :
     rankLeMinpoly (arithmeticActionImpl γ.1 T) = arithmeticActionImpl γ₀.1 (rankLeMinpoly T) := by
   obtain ⟨a, b⟩ := F.arithmeticActionIdentity_24 h k
   obtain ⟨c, d⟩ := toRIdentity F.l2Impl γ₀ (τ := rankLeMinpoly T) h.2
   refine (F.l1 g).2.1 a.2 c (Matrix.map_injective ofReal_injective ?_)
   change matrixInProof_12 (ofRealIdentity (rankLeMinpoly _)) = matrixInProof_12 _
   rw [← F.coeffMembershipEqMatrix a, b, coeffMembershipIdentity_8 (F.coneCondition h) k e, F.coeffMembershipEqMatrix h, d, matrixIdentity_1336]
-theorem continuousAtInProof_2 : ContinuousOn grImpl (detEqUniv g r) := fun T h => by
+theorem continuousAtInProof_2 : ContinuousOn grImpl (upperLeftSiegelDomain g r) := fun T h => by
   have c1 : Continuous (matrixInProof_37 : Pt (g + r) → _) := continuous_matrix fun a b => by
     rcases a with a | a
     · exact continuous_id.matrix_elem a b
@@ -134,13 +134,13 @@ theorem mulMembership_47 {A u : matrixSymplecticGroup (g + r) ℚ} (h : LowLieCo
   refine ((F.m1 g r).2.2.1 𝔲 _).2 ⟨(2 * c) • S', 𝔲.smul_mem _ k, ?_⟩
   rw [h3, F.mulEqAdd_4 _ _ _ _ _ _ h1 filterUpwardsEventuallyGeAtTopGt]
   simp [bkImpl]
-theorem lieLeL (h : T ∈ detEqUniv g r) (u : IsSymmSubCondition 𝔲) : lieInProof_2 𝔲 T ≤ closedBallMembership 𝔲 T := fun A hA =>
+theorem lieLeL (h : T ∈ upperLeftSiegelDomain g r) (u : IsSymmSubCondition 𝔲) : lieInProof_2 𝔲 T ≤ closedBallMembership 𝔲 T := fun A hA =>
   lieIff.2 ⟨fun _ hb => wMembership hA hb, (F.lieInProof_15 h u).2.1 A hA⟩
-theorem lieIffLie (h : T ∈ detEqUniv g r) (u : IsSymmSubCondition 𝔲) : OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership 𝔲 T) T :=
+theorem lieIffLie (h : T ∈ upperLeftSiegelDomain g r) (u : IsSymmSubCondition 𝔲) : OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership 𝔲 T) T :=
   ⟨h, fun _ hA => (lieIff.1 hA).2, integralBoundLeLinearMap (F.lieLeL h u) (F.lieInProof_15 h u).2.2⟩
-theorem mulMemIntegralBound (h : T ∈ detEqUniv g r) (u : IsSymmSubCondition 𝔲) {Y : matrixSymplecticGroup (g + r) ℂ} (k : Y ∈ OptimalSubvarieties.integralBound (closedBallMembership 𝔲 T)) :
+theorem mulMemIntegralBound (h : T ∈ upperLeftSiegelDomain g r) (u : IsSymmSubCondition 𝔲) {Y : matrixSymplecticGroup (g + r) ℂ} (k : Y ∈ OptimalSubvarieties.integralBound (closedBallMembership 𝔲 T)) :
     Y * grImpl T - grImpl T * Y ∈ OptimalSubvarieties.integralBound (lieInProof_2 𝔲 T) := valueEqZero_49 (fun _ hA => (lieIff.1 hA).1) Y k _ (F.lieInProof_15 h u).2.2
-theorem aMembership_24 (h : T ∈ detEqUniv g r) (u : IsSymmSubCondition 𝔲) {A : matrixSymplecticGroup (g + r) ℚ} (hA : LowLieCondition A)
+theorem aMembership_24 (h : T ∈ upperLeftSiegelDomain g r) (u : IsSymmSubCondition 𝔲) {A : matrixSymplecticGroup (g + r) ℚ} (hA : LowLieCondition A)
     (k : matrixInProof_23 ℂ A * grImpl T - grImpl T * matrixInProof_23 ℂ A ∈ OptimalSubvarieties.integralBound (closedBallMembership 𝔲 T)) : A ∈ closedBallMembership 𝔲 T := by
   have k2Impl := F.mulMemIntegralBound h u (integralBoundLeLinearMap (F.lieLeL h u) (F.mulMemIntegralBound h u k))
   have k3 : matrixInProof_23 ℂ A * grImpl T - grImpl T * matrixInProof_23 ℂ A ∈ OptimalSubvarieties.integralBound (lieInProof_2 𝔲 T) := by
@@ -154,9 +154,9 @@ theorem aMembership_24 (h : T ∈ detEqUniv g r) (u : IsSymmSubCondition 𝔲) {
   have : lieInProof_2 𝔲 T ≤ mulEqDiagonal A (lieInProof_2 𝔲 T) := sup_le (F.subDepLeU h (yMemSubmoduleMatrix (F.lieInProof_15 h u).2.2 k3)) fun x hx =>
     ⟨(le_sup_right : detNeAlgebraMap g 𝔲 ≤ lieInProof_2 𝔲 T) hx, (le_sup_right : detNeAlgebraMap g 𝔲 ≤ lieInProof_2 𝔲 T) (F.mulMembership_47 hA hx)⟩
   exact lieIff.2 ⟨fun b hb => (this hb).2, hA⟩
-theorem aMembership_17 (h : T ∈ detEqUniv g r) (u : IsSymmSubCondition 𝔲) {A : matrixSymplecticGroup (g + r) ℚ} (hA : LowLieCondition A) (k : A ∈ (closedBallMembership 𝔲 T).normalizer) :
+theorem aMembership_17 (h : T ∈ upperLeftSiegelDomain g r) (u : IsSymmSubCondition 𝔲) {A : matrixSymplecticGroup (g + r) ℚ} (hA : LowLieCondition A) (k : A ∈ (closedBallMembership 𝔲 T).normalizer) :
     A ∈ closedBallMembership 𝔲 T := F.aMembership_24 h u hA (valueEqZero_49 (fun _ hA => normalizerIffMul_2.1 hA) _ (toCMemIntegralBound_2 k) _ (F.lieIffLie h u).2.2)
-theorem submoduleSubmoduleInclusion_3 (h : T ∈ detEqUniv g r) (u : IsSymmSubCondition 𝔲) : OptimalSubvarieties.submoduleSubmodule (closedBallMembership 𝔲 T) T ⊆ OptimalSubvarieties.submoduleSubmodule (lieInProof_2 𝔲 T) T := by
+theorem submoduleSubmoduleInclusion_3 (h : T ∈ upperLeftSiegelDomain g r) (u : IsSymmSubCondition 𝔲) : OptimalSubvarieties.submoduleSubmodule (closedBallMembership 𝔲 T) T ⊆ OptimalSubvarieties.submoduleSubmodule (lieInProof_2 𝔲 T) T := by
   refine ((F.modelInProof_5 g r _ T (F.inlEqMvPolynomial (F.lieIffLie h u))).2.2.2.1 _ (F.inlEqMvPolynomial (F.lieInProof_15 h u))).2.2.2.1.2 ?_
   rw [inf_eq_right.2 (F.lieLeL h u)]
   refine Submodule.finrank_mono (Submodule.span_le.2 ?_)
@@ -174,9 +174,9 @@ theorem submoduleSubmoduleInclusion_3 (h : T ∈ detEqUniv g r) (u : IsSymmSubCo
   rw [Matrix.mul_sub, Matrix.sub_mul, ← Matrix.mul_assoc _ (grImpl T), r2, ← Matrix.mul_assoc, Matrix.mul_assoc _ (grImpl T), r1,
     Matrix.neg_mul, Matrix.neg_mul, Matrix.mul_smul, Matrix.smul_mul, Matrix.smul_mul, sub_neg_eq_add, ← add_smul] at k
   exact (Submodule.smul_mem_iff _ (by simp [← two_mul])).1 k
-theorem derivationLie (h : T ∈ detEqUniv g r) {γ : submoduleAddSubmonoid (g + r)} (k : baseVarInProof γ) : SiegelModularVarieties.numberFieldHeight (derivationInProof γ.1) (lieInProof_2 𝔲 T) (lieInProof_2 𝔲 (arithmeticActionImpl γ.1 T)) := by
+theorem derivationLie (h : T ∈ upperLeftSiegelDomain g r) {γ : submoduleAddSubmonoid (g + r)} (k : baseVarInProof γ) : SiegelModularVarieties.numberFieldHeight (derivationInProof γ.1) (lieInProof_2 𝔲 T) (lieInProof_2 𝔲 (arithmeticActionImpl γ.1 T)) := by
   rw [F.arithmeticActionIdentity_9]; exact (F.modelInProof_3 g r _ (F.natDegreeEqEval k)).2.2.1 𝔲 T h
-theorem derivationArithmeticAction (h : T ∈ detEqUniv g r) {γ : submoduleAddSubmonoid (g + r)} (k : baseVarInProof γ) : SiegelModularVarieties.numberFieldHeight (derivationInProof γ.1) (closedBallMembership 𝔲 T) (closedBallMembership 𝔲 (arithmeticActionImpl γ.1 T)) := by
+theorem derivationArithmeticAction (h : T ∈ upperLeftSiegelDomain g r) {γ : submoduleAddSubmonoid (g + r)} (k : baseVarInProof γ) : SiegelModularVarieties.numberFieldHeight (derivationInProof γ.1) (closedBallMembership 𝔲 T) (closedBallMembership 𝔲 (arithmeticActionImpl γ.1 T)) := by
   have c := iffDerivationCastMatrix (F.derivationLie (𝔲 := 𝔲) h k)
   refine factorialMat fun A => ?_
   rw [lieIff, lieIff]
@@ -186,7 +186,7 @@ theorem derivationArithmeticAction (h : T ∈ detEqUniv g r) {γ : submoduleAddS
   · rw [c, mulIdentity_264]; exact a _ ((c x).1 hx)
   · have := aevalIffImp_2 b (baseVarInProof_3 k)
     rwa [xIdentity_18] at this
-theorem expGt_5 (h : T ∈ detEqUniv g r) : ∃ w ∈ OptimalSubvarieties.subDep T, ConeCondition (-1) w ∧ coeffMembership w = 0 := by
+theorem expGt_5 (h : T ∈ upperLeftSiegelDomain g r) : ∃ w ∈ OptimalSubvarieties.subDep T, ConeCondition (-1) w ∧ coeffMembership w = 0 := by
   obtain ⟨l, hl⟩ := oneIdentity_156 ℝ
   refine ⟨_, algebraMapIff_5.1 (F.subDep_2 h).2.2 (l ∘ₗ imLm.restrictScalars ℚ), ?_, ?_⟩
   · have := (F.coneCondition h).matrixIdentity_5 (l ∘ₗ imLm.restrictScalars ℚ)

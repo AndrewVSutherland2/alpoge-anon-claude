@@ -20,7 +20,7 @@ noncomputable section
 namespace ArtinLSeries.ProjectiveLineCones
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArithmeticProofFramework.BinaryForms
 
-variable {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : MatrixZModCondition M}
+variable {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : OppositeFiltrationPair M}
 
 private theorem distIdentity_101 {L : Type} [CompleteRankLattice L] (e : subgroupInProof_17 L) (a b : L2Filtration L) :
     dist (e • a) (e • b) = dist a b := by
@@ -33,14 +33,14 @@ private theorem distIdentity_101 {L : Type} [CompleteRankLattice L] (e : subgrou
   have := congrArg Real.sqrt h2
   rwa [Real.sqrt_sq dist_nonneg, Real.sqrt_sq dist_nonneg] at this
 
-theorem onePointEqSubmonoidEnd (aevalIdentityEqZero_2 : ∀ a, N.up.rankMeasure {a} = 0) (hNu : N.up.firstMoment = 0) (hNdImpl : N.totalDegreeIffEval.firstMoment = 0)
+theorem onePointEqSubmonoidEnd (aevalIdentityEqZero_2 : ∀ a, N.up.rankMeasure {a} = 0) (hNu : N.up.firstMoment = 0) (hNdImpl : N.down.firstMoment = 0)
     {y : M.F} (hy : y.firstMoment = 0) (hfp : AtTopOfForallCondition N p fun _ (_ : Unit) => y) (x : PrimeFieldClosure p → M.F)
     (hx : ∀ s : (PrimeFieldClosure p)ˣ, ArtinLSeries.WittLinearExtension.AtTopCondition_2 p (fun D => subgroupSub (N.tor p D (ArtinLSeries.WittLinearExtension.adjoinRoot D s))⁻¹ • y) (x s)) :
     ∃ ξ : MonotoneCharZeroCondition p M, ξ.MatrixSubmonoidEndCondition ∧
       (∀ s : PrimeFieldClosure p, s ≠ 0 → s ≠ 1 → ξ.ringHomBound (s : OnePoint (PrimeFieldClosure p)) = x s) ∧
-      submonoidEnd.isIntegralToSubring ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) N.up ξ = -conePairing N.totalDegreeIffEval y ∧
-      submonoidEnd.isIntegralToSubring OnePoint.infty N.totalDegreeIffEval ξ = -conePairing N.up y ∧
-      ξ.ringHomEqSupport ≤ -conePairing N.up y - conePairing N.totalDegreeIffEval y := by
+      submonoidEnd.isIntegralToSubring ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) N.up ξ = -conePairing N.down y ∧
+      submonoidEnd.isIntegralToSubring OnePoint.infty N.down ξ = -conePairing N.up y ∧
+      ξ.ringHomEqSupport ≤ -conePairing N.up y - conePairing N.down y := by
   classical
   haveI : CompleteSpace (MonotoneCharZeroCondition p M) := L2Filtration.completeSpace
   obtain ⟨c, hc⟩ := hfp
@@ -166,35 +166,35 @@ theorem onePointEqSubmonoidEnd (aevalIdentityEqZero_2 : ∀ a, N.up.rankMeasure 
       simp_rw [e5]
       exact tendsto_iff_dist_tendsto_zero.2 (by simpa [dist_comm] using L2Filtration.tendstoGtDist_2 (x s))
     exact tendsto_nhds_unique hA' hB
-  have hc0 : submonoidEnd.isIntegralToSubring ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) N.up hTransApply = -conePairing N.totalDegreeIffEval y := by
+  have hc0 : submonoidEnd.isIntegralToSubring ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) N.up hTransApply = -conePairing N.down y := by
     have h1 := LeOfTendstoOfTendstoSqueezeZeroTheory.tendstoGtMatrix_2 ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) (tendsto_const_nhds (x := N.up)) hlim
     have h2 : Tendsto (fun n => submonoidEnd.isIntegralToSubring ((0 : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p)) N.up (ξ n)) atTop
-        (𝓝 (-conePairing N.totalDegreeIffEval y)) := by
+        (𝓝 (-conePairing N.down y)) := by
       simp_rw [hContradiction_2]
       exact (LeOfTendstoOfTendstoSqueezeZeroTheory.tendstoGtLim tendsto_const_nhds hTendstoIdentity_16).neg
     exact tendsto_nhds_unique h1 h2
-  have hCIdentity_3 : submonoidEnd.isIntegralToSubring OnePoint.infty N.totalDegreeIffEval hTransApply = -conePairing N.up y := by
-    have h1 := LeOfTendstoOfTendstoSqueezeZeroTheory.tendstoGtMatrix_2 OnePoint.infty (tendsto_const_nhds (x := N.totalDegreeIffEval)) hlim
-    have h2 : Tendsto (fun n => submonoidEnd.isIntegralToSubring OnePoint.infty N.totalDegreeIffEval (ξ n)) atTop (𝓝 (-conePairing N.up y)) := by
+  have hCIdentity_3 : submonoidEnd.isIntegralToSubring OnePoint.infty N.down hTransApply = -conePairing N.up y := by
+    have h1 := LeOfTendstoOfTendstoSqueezeZeroTheory.tendstoGtMatrix_2 OnePoint.infty (tendsto_const_nhds (x := N.down)) hlim
+    have h2 : Tendsto (fun n => submonoidEnd.isIntegralToSubring OnePoint.infty N.down (ξ n)) atTop (𝓝 (-conePairing N.up y)) := by
       simp_rw [torsionPoints_38]
       exact (LeOfTendstoOfTendstoSqueezeZeroTheory.tendstoGtLim tendsto_const_nhds hTendstoIdentity_16).neg
     exact tendsto_nhds_unique h1 h2
-  have hb : Tendsto (fun n : ℕ => -conePairing N.up (y.truncate n) - conePairing N.totalDegreeIffEval (y.truncate n)) atTop
-      (𝓝 (-conePairing N.up y - conePairing N.totalDegreeIffEval y)) :=
+  have hb : Tendsto (fun n : ℕ => -conePairing N.up (y.truncate n) - conePairing N.down (y.truncate n)) atTop
+      (𝓝 (-conePairing N.up y - conePairing N.down y)) :=
     (LeOfTendstoOfTendstoSqueezeZeroTheory.tendstoGtLim tendsto_const_nhds hTendstoIdentity_16).neg.sub
       (LeOfTendstoOfTendstoSqueezeZeroTheory.tendstoGtLim tendsto_const_nhds hTendstoIdentity_16)
-  have hB : 0 ≤ -conePairing N.up y - conePairing N.totalDegreeIffEval y :=
+  have hB : 0 ≤ -conePairing N.up y - conePairing N.down y :=
     ge_of_tendsto' hb fun n => le_trans ENNReal.toReal_nonneg (torsionPoints n)
-  have hDn : ∀ n, (ξ n).matrixInProof_16 ≤ ENNReal.ofReal (-conePairing N.up (y.truncate n) - conePairing N.totalDegreeIffEval (y.truncate n)) := by
+  have hDn : ∀ n, (ξ n).matrixInProof_16 ≤ ENNReal.ofReal (-conePairing N.up (y.truncate n) - conePairing N.down (y.truncate n)) := by
     intro n
     rw [← ENNReal.ofReal_toReal (hfin n)]
     exact ENNReal.ofReal_le_ofReal (torsionPoints n)
-  have hle : hTransApply.matrixInProof_16 ≤ ENNReal.ofReal (-conePairing N.up y - conePairing N.totalDegreeIffEval y) := by
+  have hle : hTransApply.matrixInProof_16 ≤ ENNReal.ofReal (-conePairing N.up y - conePairing N.down y) := by
     refine (submonoidEnd.matrixLeLiminf hTransApply ξ hlim).trans ?_
     rw [← (ENNReal.tendsto_ofReal hb).liminf_eq]
     exact liminf_le_liminf (Eventually.of_forall hDn)
   have hNeTopOfLeNeTopIdentity : hTransApply.MatrixSubmonoidEndCondition := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hle
-  have hMatrixEqBy_54 : hTransApply.ringHomEqSupport ≤ -conePairing N.up y - conePairing N.totalDegreeIffEval y := by
+  have hMatrixEqBy_54 : hTransApply.ringHomEqSupport ≤ -conePairing N.up y - conePairing N.down y := by
     have := ENNReal.toReal_mono ENNReal.ofReal_ne_top hle
     rwa [ENNReal.toReal_ofReal hB] at this
   exact ⟨hTransApply, hNeTopOfLeNeTopIdentity, hOnePointIdentity_7, hc0, hCIdentity_3, hMatrixEqBy_54⟩

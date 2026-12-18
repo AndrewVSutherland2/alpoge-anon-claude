@@ -44,7 +44,7 @@ theorem existsHcExistsMax (M0 : 0 < M) (k : snocLast) [NumberField k] (c₀ : to
   push Not at good
   obtain ⟨b, hb⟩ := good
   have wp := (comapIffValuation_6 (algebraMap k ℂ) O (p : k)).2 (by simpa using vp)
-  obtain ⟨π, hAlgebraMapNeZero_2, isUnitInProof_122, valuationBound, ord⟩ := valuationIdentity_2 _ (Nat.cast_ne_zero.2 pp.ne_zero) wp
+  obtain ⟨π, argumentInProof_406, isUnitInProof_122, valuationBound, ord⟩ := valuationIdentity_2 _ (Nat.cast_ne_zero.2 pp.ne_zero) wp
   choose! a ha using fun c => ord (u c) (mem c)
   by_cases factorialBound : ∃ c, u c ≠ 0 ∧ A ≤ a c
   · obtain ⟨c, c0, hc⟩ := factorialBound
@@ -60,7 +60,7 @@ theorem existsHcExistsMax (M0 : 0 < M) (k : snocLast) [NumberField k] (c₀ : to
   have singleIdentity : ∀ c, u c ≠ 0 → ((if h : u c = 0 then ⟨0, A0Impl⟩ else ⟨a c, factorialBound c h⟩ : Fin A) : ℕ) = a c := fun c h => by
     rw [dif_neg h]
   refine ⟨fun c => if h : u c = 0 then ⟨0, A0Impl⟩ else ⟨a c, factorialBound c h⟩, c₁, u0 c₁ h1, ?_, ⟨b, fun c hc => ?_⟩, pp, pM, _, π,
-    wp, hAlgebraMapNeZero_2, isUnitInProof_122, valuationBound, fun c c0 => ?_⟩
+    wp, argumentInProof_406, isUnitInProof_122, valuationBound, fun c c0 => ?_⟩
   · exact (pos c₁ h2 (u0 c₁ h1)).trans_eq (singleIdentity c₁ (u0 c₁ h1)).symm
   · exact or_iff_not_imp_left.2 fun c0 => (pos c hc c0).trans_eq (singleIdentity c c0).symm
   · exact (ha c c0).trans (congrArg _ (singleIdentity c c0).symm)

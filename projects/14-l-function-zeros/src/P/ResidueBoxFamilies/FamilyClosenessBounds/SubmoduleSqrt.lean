@@ -17,7 +17,7 @@ namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.RestrictRestrictCont
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.FilterExpCondition
 
-theorem ioiLeLog_4 {h c : ℝ} (hh : 0 < h) (hc : 1 ≤ c) {f : ℝ → ℝ} (rEqZero : ∀ μ, 0 ≤ f μ)
+theorem ioiLeLog_4 {h c : ℝ} (hh : 0 < h) (hc : 1 ≤ c) {f : ℝ → ℝ} (argumentInProof_438 : ∀ μ, 0 ≤ f μ)
     (hf1 : ∀ μ, f μ ≤ 1) (hs : ∀ μ, 0 < μ → f μ ≠ 0 → h < μ ∧ μ ≤ c * h) :
     ∫ μ in Set.Ioi (0 : ℝ), f μ / μ ≤ Real.log c := by
   have hch : h ≤ c * h := le_mul_of_one_le_left hh.le hc
@@ -30,7 +30,7 @@ theorem ioiLeLog_4 {h c : ℝ} (hh : 0 < h) (hc : 1 ≤ c) {f : ℝ → ℝ} (rE
       ≤ ∫ μ in Set.Ioi (0 : ℝ), (Set.Ioc h (c * h)).indicator (fun μ : ℝ => μ⁻¹) μ := by
         refine integral_mono_of_nonneg ?_ hg ?_
         · refine (ae_restrict_iff' measurableSet_Ioi).2 (Filter.Eventually.of_forall fun μ hμ => ?_)
-          exact div_nonneg (rEqZero μ) (le_of_lt hμ)
+          exact div_nonneg (argumentInProof_438 μ) (le_of_lt hμ)
         · refine (ae_restrict_iff' measurableSet_Ioi).2 (Filter.Eventually.of_forall fun μ hμ => ?_)
           have hμ0 : (0 : ℝ) < μ := hμ
           show f μ / μ ≤ _
@@ -137,7 +137,7 @@ theorem submoduleSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafil
     [DecidableEq Φ] {qs : ℕ} [NeZero qs] {D R o ε : ℝ} (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) (hh : 1 ≤ h) (hη : 0 < η)
     (existsCongr : η ≤ 1 / 10 ^ 4) (hε : 0 ≤ ε)
     (s : ArtinLSeries.BoxShearEstimates.mvPolynomialInProof_2 w sc h η (ArtinLSeries.FilterExpCondition.matrixInProof_106 n (rangeFilter_12 η (1 / 20) n h₀ (Φ := Φ))) (fun _ => qs) D R o ε) :
-    FamilyOperations.submoduleInProof_46 s.y ≤ ε * Real.sqrt (Fintype.card (StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1))) +
+    FamilyOperations.uniformRadius s.y ≤ ε * Real.sqrt (Fintype.card (StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1))) +
       Real.sqrt (Fintype.card (StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1)) * (n + 1)) := by
   have coefficientNormInProof : 1 / sc.T ≤ 1 := by
     have h1 : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT.1
@@ -156,7 +156,7 @@ theorem submoduleSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafil
     show radius ((s.ζ α).Y X) ≤ _
     exact (le_abs_self _).trans (Real.abs_le_sqrt h3)
   have hpi := CondSuccCondition.pi hcell
-  unfold submoduleInProof_46
+  unfold uniformRadius
   split_ifs with hX
   · have hy := s.isOpenMemTarget _ hX.choose_spec
     have hp := hpi _ hX.choose_spec

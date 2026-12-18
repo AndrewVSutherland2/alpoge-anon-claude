@@ -130,20 +130,20 @@ namespace ArtinLSeries.Filter
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones
 
 theorem neZeroLeLog_19 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), 𝓔.Nonempty → Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)], (∀ i, qInProof * sc.T ^ c ≤ Q i) →
       (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
-      |FamilyOperations.submoduleInProof_46 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) ^ 2 -
-          ∑ α : matrixInProof_2 κ m, rangeIoi sc.n (icoIndicator_2 g i₀ kl hMap α) (icoIndicator_2 g i₀ kl hMap α)| ≤ ResidueFamilyEstimates.oneInProof sc 6 := by
+    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
+      |FamilyOperations.uniformRadius (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) ^ 2 -
+          ∑ α : matrixInProof_2 κ m, rangeIoi sc.n (icoIndicator_2 g i₀ kl argumentInProof_413 α) (icoIndicator_2 g i₀ kl argumentInProof_413 α)| ≤ ResidueFamilyEstimates.oneInProof sc 6 := by
   classical
   obtain ⟨CsImpl, cs, hs⟩ := neZeroLeLog_3 hH
   obtain ⟨subringMvPolynomial_2, cf, hf⟩ := RLeRpowNegOneTheory.neZeroLeLog_11 hH
   refine ⟨CsImpl + subringMvPolynomial_2, cs + cf + 6000, ?_⟩
-  intro w sc g hE ε Θ r κ m N inlInr ϖ i₀ kl hMap hS 𝓔 hNeInProof hinj qInProof hToRingEquivEqBy hLogLePow_15 Q hAevalGtElim hQ1Impl hQ2Impl J
+  intro w sc g hE ε Θ r κ m N inlInr ϖ i₀ kl argumentInProof_413 hS 𝓔 hNeInProof hinj qInProof hToRingEquivEqBy hLogLePow_15 Q hAevalGtElim hQ1Impl hQ2Impl J
   have hSMembership_2 := hS.mono (C' := CsImpl) (c' := cs) (by omega) (by omega)
   have hSfLeMul := hS.mono (C' := subringMvPolynomial_2) (c' := cf) (by omega) (by omega)
   have submoduleSpanInProof_53 := hE.mono (c' := cs) (by omega)
@@ -164,12 +164,12 @@ theorem neZeroLeLog_19 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
   set f := entropyFiltration w.A.toGaussianGeometry B' with rpowPosOfPos_4
   set submoduleInProof_39 : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q := fun o => zMod_19 1 (B' o) (X o) with submoduleZMod_156
   set b := (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y submoduleInProof_39 with argumentInProof_206
-  have sqrtLog_7 : FamilyOperations.submoduleInProof_46 y = radius a := FamilyOperations.submoduleIdentity_5 y X hX
+  have sqrtLog_7 : FamilyOperations.uniformRadius y = radius a := FamilyOperations.submoduleIdentity_5 y X hX
   have hordle : IsUniformLocal submoduleInProof_39 := FamilyOperations.comapGt zModToFun (pairVariables B' X) hBX
   have hMatrixIdentity_6 : conePairing a f = 0 :=
     ResidueFamilyEstimates.TilesHXTheory.matrixEqZero_43 hind.symm (matrixCondition_2 (y.mean X hX)) (y.fix X hX) (submoduleMatrix_3 hB'.1)
-  have hDistGtToNNReal := hs w sc g submoduleSpanInProof_53 ε Θ r κ m N ϖ i₀ kl hMap hSMembership_2 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15 Q hQs hQ2Impl J B' X hBX
-  have submoduleZMod_126 := hf w sc g algebraMapInProof_166 ε Θ r κ m N ϖ i₀ kl hMap hSfLeMul 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15 Q hQf hQ2Impl J B' X hBX
+  have hDistGtToNNReal := hs w sc g submoduleSpanInProof_53 ε Θ r κ m N ϖ i₀ kl argumentInProof_413 hSMembership_2 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15 Q hQs hQ2Impl J B' X hBX
+  have submoduleZMod_126 := hf w sc g algebraMapInProof_166 ε Θ r κ m N ϖ i₀ kl argumentInProof_413 hSfLeMul 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15 Q hQf hQ2Impl J B' X hBX
   have hBc := (iffCardSubmoduleIndep (E := fun α ω => submoduleInProof_39 ω α)).1 hordle
   have prodApply : ∀ α, (J α).Y (fun o => submoduleInProof_39 o α) ∈ submoduleMatrix_14 w.A (fun o => submoduleInProof_39 o α) :=
     fun α => ⟨(J α).fix _ (hBc.1 α), (J α).mean _ (hBc.1 α)⟩
@@ -184,7 +184,7 @@ theorem neZeroLeLog_19 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
   have realInProof_62 : (κ * (m + 1) : ℝ) ≤ Θ * (Θ + 1) :=
     mul_le_mul hS.realInProof_6 (by linarith) (by positivity) (by linarith)
   have hEBound : 0 ≤ 100 * sc.e * sc.T := mul_nonneg (mul_nonneg (by norm_num) sc.valuePos.le) hT0Impl.le
-  set G := ∑ α : matrixInProof_2 κ m, rangeIoi sc.n (icoIndicator_2 g i₀ kl hMap α) (icoIndicator_2 g i₀ kl hMap α) with matrixOfApply_12
+  set G := ∑ α : matrixInProof_2 κ m, rangeIoi sc.n (icoIndicator_2 g i₀ kl argumentInProof_413 α) (icoIndicator_2 g i₀ kl argumentInProof_413 α) with matrixOfApply_12
   have hNatDegreeIdentity_19 : |radius b ^ 2 - G| ≤ Θ * (Θ + 1) * (100 * sc.e * sc.T) := by
     rw [P, matrixOfApply_12, ← Finset.sum_sub_distrib]
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_

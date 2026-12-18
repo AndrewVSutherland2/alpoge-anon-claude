@@ -29,7 +29,7 @@ theorem asIdealMembership_5 {M : Type} [Field M] [NumberField M] {l : ℕ} (hl :
   set q := Ideal.Quotient.mk w'.asIdeal
   have : CharP (𝓞 M ⧸ w'.asIdeal) l := (CharP.charP_iff_prime_eq_zero hl).2 <| by
     simpa using (Ideal.Quotient.eq_zero_iff_mem).2 bindInProof_9
-  have hAlgebraMapNeZero : l ≠ 0 := hl.ne_zero
+  have argumentInProof_405 : l ≠ 0 := hl.ne_zero
   have hmem : ∀ c : 𝓞 M, q c = 0 ↔ c ∈ w'.asIdeal := fun c => Ideal.Quotient.eq_zero_iff_mem
   have hprodImpl : (∑ a ∈ s, MvPolynomial.X a * MvPolynomial.C (q (x a - y a ^ l))) *
       (∑ a ∈ s, MvPolynomial.X a ^ l * MvPolynomial.C (q (x a) ^ l - q (z a))) = 0 := by
@@ -54,7 +54,7 @@ theorem asIdealMembership_5 {M : Type} [Field M] [NumberField M] {l : ℕ} (hl :
   · right
     intro a ha
     have := congrArg (fun P : MvPolynomial α (𝓞 M ⧸ w'.asIdeal) => P.coeff (Finsupp.single a l)) h2
-    simp only [AddMonoidAlgebra.coeff_zero, mvPolynomialIdentity_413 s _ hAlgebraMapNeZero ha] at this
+    simp only [AddMonoidAlgebra.coeff_zero, mvPolynomialIdentity_413 s _ argumentInProof_405 ha] at this
     rw [← hmem, map_sub, map_pow]
     exact this
 

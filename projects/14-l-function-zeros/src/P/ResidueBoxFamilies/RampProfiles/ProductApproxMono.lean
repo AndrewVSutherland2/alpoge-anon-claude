@@ -21,19 +21,19 @@ namespace ArtinLSeries.RampProfiles.PowLeNamesTheory.MinLeMinRightTsubLeTsubRigh
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition
 
 theorem matrixGt_15 {P : MatrixInProof} {m : ℕ} {k₀ k₁ : ℤ} (hP : P.SubringLamCondition m k₀ k₁) (f : ℝ≥0 → ℝ≥0) (hf : Monotone f)
-    (rEqZero : f 0 = 0) (hf1 : ∀ z, z ≤ 1 → f z ≤ 1) : MatrixInProof.SubringLamCondition (fun j k => f (P j k)) m k₀ k₁ := by
+    (argumentInProof_438 : f 0 = 0) (hf1 : ∀ z, z ≤ 1 → f z ≤ 1) : MatrixInProof.SubringLamCondition (fun j k => f (P j k)) m k₀ k₁ := by
   obtain ⟨hanti, hle, hzeroImpl, hsupp⟩ := hP
   refine ⟨fun k i j hij => hf (hanti k hij), fun j k => hf1 _ (hle j k),
-    fun j k hj => by simp only [hzeroImpl j k hj, rEqZero], fun j k hNeInProof => hsupp j k ?_⟩
+    fun j k hj => by simp only [hzeroImpl j k hj, argumentInProof_438], fun j k hNeInProof => hsupp j k ?_⟩
   intro h0
   apply hNeInProof
-  simp only [h0, rEqZero]
+  simp only [h0, argumentInProof_438]
 
-theorem matrixEqOfApply_2 (P : MatrixInProof) (f : ℝ≥0 → ℝ≥0) (rEqZero : f 0 = 0) (h η : ℝ) :
+theorem matrixEqOfApply_2 (P : MatrixInProof) (f : ℝ≥0 → ℝ≥0) (argumentInProof_438 : f 0 = 0) (h η : ℝ) :
     MatrixInProof.of_applyInProof (fun j k => f (P j k)) h η = fun j μ => f (P.of_applyInProof h η j μ) := by
   funext j μ
   unfold MatrixInProof.of_applyInProof
-  split_ifs <;> simp [rEqZero]
+  split_ifs <;> simp [argumentInProof_438]
 
 theorem productApprox_mono {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ]
     {p : σ → ℕ → ℝ → ℝ≥0} {q : σ → ℕ} [∀ α, NeZero (q α)] {y : FamImpl w (∀ α, ZMod (q α))}
@@ -51,7 +51,7 @@ theorem logLtB {S : ℝ} (hS : (10 : ℝ) ^ 20 ≤ S) : 1000000 * Real.log S ≤
   have hLeTransIdentity_27 : (10000000000 : ℝ) ≤ Real.sqrt S := by
     have := Real.sqrt_le_sqrt hS
     rwa [show ((10 : ℝ) ^ 20) = (10000000000 : ℝ) ^ 2 by norm_num, Real.sqrt_sq (by norm_num)] at this
-  have differentiableOnEqExp : Real.log S = 2 * Real.log (Real.sqrt S) := by
+  have argumentInProof_397 : Real.log S = 2 * Real.log (Real.sqrt S) := by
     rw [Real.log_sqrt hS0.le]; ring
   have hl := Real.log_le_sub_one_of_pos (lt_of_lt_of_le (by norm_num) hLeTransIdentity_27)
   have hm : (10000000000 : ℝ) * Real.sqrt S ≤ Real.sqrt S * Real.sqrt S :=
@@ -157,12 +157,12 @@ theorem matrixGt_26 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInPro
       ∀ (g : ℕ → ℝ → ℝ≥0) (α : σ), (∀ j μ, g j μ = f ((a α).of_applyInProof h η j μ)) →
       ∀ (Q : ℕ) [NeZero Q], (q : ℝ) * sc.T ^ 10 ≤ Q → Real.log Q ≤ U + 30 * Real.log sc.T →
       Nonempty (w.AtTopMeasureCondition sc Q g) := by
-    intro f hf rEqZero hf1 g α hg Q _ hQ logInProof_156
+    intro f hf argumentInProof_438 hf1 g α hg Q _ hQ logInProof_156
     have hgeImpl : g = fun j μ => f ((a α).of_applyInProof h η j μ) := funext fun j => funext fun μ => hg j μ
     subst hgeImpl
     have key := (hc₁ c (by omega) B x w sc h η m (fun j k => f (a α j k)) H.scales hη existsCongr hSubBound_2 hmn
-      (MinLeMinRightTsubLeTsubRightTheory.matrixGt_15 (H.forAllData_2 α) f hf rEqZero hf1)).1 Q ?_ (by linarith)
-    · rwa [MinLeMinRightTsubLeTsubRightTheory.matrixEqOfApply_2 _ _ rEqZero] at key
+      (MinLeMinRightTsubLeTsubRightTheory.matrixGt_15 (H.forAllData_2 α) f hf argumentInProof_438 hf1)).1 Q ?_ (by linarith)
+    · rwa [MinLeMinRightTsubLeTsubRightTheory.matrixEqOfApply_2 _ _ argumentInProof_438] at key
     · calc sc.Y ^ sc.n * (h * sc.T) ^ c ≤ q₃ := H.hPowBound_38
         _ ≤ q₁' := c3Impl
         _ ≤ q₂ := c2

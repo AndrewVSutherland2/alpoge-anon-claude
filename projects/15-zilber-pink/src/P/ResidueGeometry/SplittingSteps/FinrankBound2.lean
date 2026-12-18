@@ -29,11 +29,11 @@ theorem zInProof {Γ' : Type} {A : MixedSampleSpace → Γ} {B : MixedSampleSpac
 
 theorem submoduleMatrixMonoEq {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] {A : MixedSampleSpace → Γ}
     {B : MixedSampleSpace → Δ} {Z : MixedSampleSpace → Θ} (hA : Indep A (pairVariables B Z)) (hB : Indep B Z) {a b y d : W.M.F}
-    (sumLeMul : IsPolarToInvariants a) (fa : IsFixedByStabilizer A a) (nb : IsPolarToInvariants b) (fb : IsFixedByStabilizer B b) (xEqZero : IsFixedByStabilizer Z y) (fd : IsFixedByStabilizer Z d) :
+    (sumLeMul : IsPolarToInvariants a) (fa : IsFixedByStabilizer A a) (nb : IsPolarToInvariants b) (fb : IsFixedByStabilizer B b) (argumentInProof_444 : IsFixedByStabilizer Z y) (fd : IsFixedByStabilizer Z d) :
     (a ⊞₂ b) ⊞₂ (y ⊞₂ d) = (a ⊞₂ y) ⊞₂ (b ⊞₂ d) := by
   have hAB : Indep A B := hA.mono submoduleInjectiveSubmodule fun _ _ e => (Prod.mk.inj e).1
   exact (distIdentity_2 (hA.elimInProof hB).1 sumLeMul nb ((polynomialIffMatrixCondition hAB sumLeMul fa fb).2 nb)
-    (fa.mono fun _ _ e => (Prod.mk.inj e).1) (fb.mono fun _ _ e => (Prod.mk.inj e).2) xEqZero
+    (fa.mono fun _ _ e => (Prod.mk.inj e).1) (fb.mono fun _ _ e => (Prod.mk.inj e).2) argumentInProof_444
     fd).2.2.symm
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ}

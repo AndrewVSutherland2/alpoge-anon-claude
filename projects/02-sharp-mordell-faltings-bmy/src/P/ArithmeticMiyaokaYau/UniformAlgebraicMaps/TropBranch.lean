@@ -63,7 +63,7 @@ theorem le (primrecSucc : CramerGeneratesSolutionsGlobalData) (minAnalyticAt : r
 
 theorem matrixAckMembership (primrecSucc : CramerGeneratesSolutionsGlobalData) (minAnalyticAt : roleInProof) (branchInProof_27 : GenusConditionMatrixCondition) (xiImpl : SlopeInequality.GenusCondition_3) (valuationSubringInProof_3 : SlopeInequality.FrameGenusCondition) (ixImpl : SlopeInequality.CardCarrier) (wl : SubCondition_3)
     (relIndexNeZero : CoeffFrameCondition) (en : ValFrameConditionCondition_2) (li : Lift) (tt : MatrixLamCondition_3) : ∃ B : ℕ → ℕ, lamInProof B ∧ ∀ (g n N s : ℕ) (A₀ ε : ℝ), 0 < ε →
-      ∀ c : FrameDimFixedBranchData g n N s A₀, PostCarrier g (33 * N ^ 2) c.X c.b
+      ∀ c : FrameDimFixedBranchData g n N s A₀, SlopeInequalitiesUpTo g (33 * N ^ 2) c.X c.b
         (ε * ht c.a + B (g + n + N + N + N * N * (33 * N ^ 2 + 1) * N + sz ε⁻¹)) := by
   have ⟨k, no, polynomialMvPolynomial_3, hp, mapMulMulNeZeroEq, sp⟩ := primrecSucc
   have re := hcardHunit k.aevalEqAlgebraMap polynomialMvPolynomial_3.cardIffValuationIdentity

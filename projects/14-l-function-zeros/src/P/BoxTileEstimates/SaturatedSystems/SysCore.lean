@@ -29,12 +29,12 @@ def coreInProof {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n : ℕ) (ϖ : ℝ�
     (E : MixedSampleSpace → Unit × Fin (m + 1) → ZMod ((P : ℕ) ^ n)) : (w.core P).W'.M.F :=
   if h : 7 ≤ (P : ℕ) then ProfileConeEstimates.existsDetNatAbs (w.sys P h) n ϖ m k (rangeInProof_7 g f) fun o i => E o ((), i) else 0
 
-def bkImpl (r m k n : ℕ) (g : TendstoFinsetSumCondition) (i₀ kl hMap : ℕ) : FinSignTypeAttributeData m := fun i j μ =>
-  (if j < n then ((5 * r - k : ℕ) : ℝ≥0) else 0) + (5 * m : ℝ≥0) * CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl hMap ((0 : Fin 1), i) j μ
+def bkImpl (r m k n : ℕ) (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 : ℕ) : FinSignTypeAttributeData m := fun i j μ =>
+  (if j < n then ((5 * r - k : ℕ) : ℝ≥0) else 0) + (5 * m : ℝ≥0) * CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl argumentInProof_413 ((0 : Fin 1), i) j μ
 
-def coreInProof_21 {w : ZeroFreeHalfPlane.PairMemDomUpperData} (r m k n : ℕ) (g : TendstoFinsetSumCondition) (i₀ kl hMap : ℕ) (P : Nat.Primes)
+def coreInProof_21 {w : ZeroFreeHalfPlane.PairMemDomUpperData} (r m k n : ℕ) (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 : ℕ) (P : Nat.Primes)
     (E : MixedSampleSpace → Unit × Fin (m + 1) → ZMod ((P : ℕ) ^ n)) : (w.core P).W'.M.F :=
-  if h : 7 ≤ (P : ℕ) then ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h) n (bkImpl r m k n g i₀ kl hMap) fun o i => E o ((), i) else 0
+  if h : 7 ≤ (P : ℕ) then ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h) n (bkImpl r m k n g i₀ kl argumentInProof_413) fun o i => E o ((), i) else 0
 
 def rangeIndicator_4 (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) (r k : ℕ) (α : Unit × Fin (r + 1)) : ℕ → ℝ → ℝ≥0 :=
   if (α.2 : ℕ) < k then 0 else rangeIndicator_2 g f

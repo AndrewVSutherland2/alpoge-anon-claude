@@ -3,7 +3,7 @@ public import P.GaloisReductionEstimates.RationalPointHeights.BoundedDegreeMembe
 public import P.GaloisReductionEstimates.RationalPointHeights.ValuationSubringDistCondition
 public import P.GaloisReductionEstimates.RationalPointHeights.ModelCondition
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
-public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
+public import P.Framework.GaussianModelRealization.PartitionPaths.RenamedBlock
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.GaloisReductionEstimates.RationalPointHeights.SuppIntegralIdentity
 public import P.GaloisReductionEstimates.RationalPointHeights.MatrixNonneg

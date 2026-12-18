@@ -46,7 +46,7 @@ def SizeDimCondition_2 : Prop := ∀ g n d, let c := size (uNeFinrank g + dimInP
     towerInProof_7 (g + d) g ≤ towerInProof_4 (g + d)
 
 def DepthCondition_4 : Prop := NumberFieldAffineOpensCondition_4 → DivisorialModels.PairFilterLogUpdateCommData → LamSizeCondition →
-  (∀ g, PairValuationSubringCondition (g + 1) (rankLePow (g + 1))^[99 ^ 2 * (2 * (g + 1) + 1)]) → NumberFieldBasisCondition_17
+  (∀ g, PairValuationSubringCondition (g + 1) (explicitGrowth (g + 1))^[99 ^ 2 * (2 * (g + 1) + 1)]) → NumberFieldBasisCondition_17
 def DepthCondition_3 : Prop := NumberFieldPlaceCondition → CharZeroGermCondition → SharpForm.NumberFieldGermCondition → NumberFieldGermCondition_11
 def TowerSizeCondition_2 : Prop := NumberFieldPlaceCondition → NumberFieldDimCondition → CharZeroGermCondition → NumberFieldPointCondition_3 → NumberFieldBasisCondition_10 → CharZeroGermCondition_5 →
   TowerFactorials.CharZeroAlgebraicIndependent → NumberFieldGermCondition_7 → SharpForm.NumberFieldGermCondition_4 → SharpForm.NumberFieldGermCondition_2 → NumberFieldBasisCondition_17 → NumberFieldGermCondition_11 →

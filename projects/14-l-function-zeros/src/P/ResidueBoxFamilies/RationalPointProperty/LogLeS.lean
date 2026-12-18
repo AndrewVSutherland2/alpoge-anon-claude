@@ -178,10 +178,10 @@ theorem logLeS_5 {TorsionValuationSubringCondition n κ subringInProof_13 : ℕ}
   have b2Impl : Θ ^ 2 ≤ Θ ^ 3 := pow_le_pow_right₀ hOneStrictBound_2 (by norm_num)
   have hsum : Real.log (2 * ((subringInProof_13 : ℝ) * (TorsionValuationSubringCondition : ℝ) ^ n * ((κ : ℝ) * n) ^ TorsionValuationSubringCondition) + 1) ≤ 4 * Θ ^ 3 := by nlinarith
   have hd : (κ * (n + 1) : ℝ) ≤ 2 * Θ ^ 2 := by nlinarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log (2 * ((subringInProof_13 : ℝ) * (TorsionValuationSubringCondition : ℝ) ^ n * ((κ : ℝ) * n) ^ TorsionValuationSubringCondition) + 1) := Real.log_nonneg (by linarith)
+  have argumentInProof_405 : 0 ≤ Real.log (2 * ((subringInProof_13 : ℝ) * (TorsionValuationSubringCondition : ℝ) ^ n * ((κ : ℝ) * n) ^ TorsionValuationSubringCondition) + 1) := Real.log_nonneg (by linarith)
   have h8Impl := mul_le_mul_of_nonneg_left (show (8 : ℝ) ≤ Θ by linarith) (pow_nonneg (by linarith : (0 : ℝ) ≤ Θ) 5)
   calc (κ * (n + 1) : ℝ) * Real.log (2 * ((subringInProof_13 : ℝ) * (TorsionValuationSubringCondition : ℝ) ^ n * ((κ : ℝ) * n) ^ TorsionValuationSubringCondition) + 1)
-      ≤ (2 * Θ ^ 2) * (4 * Θ ^ 3) := mul_le_mul hd hsum hAlgebraMapNeZero (by positivity)
+      ≤ (2 * Θ ^ 2) * (4 * Θ ^ 3) := mul_le_mul hd hsum argumentInProof_405 (by positivity)
     _ ≤ Θ ^ 6 := by nlinarith
     _ ≤ S := hS
 

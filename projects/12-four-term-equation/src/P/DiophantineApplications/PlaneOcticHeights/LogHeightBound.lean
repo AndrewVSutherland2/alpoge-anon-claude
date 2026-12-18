@@ -1,7 +1,7 @@
-import P.DiophantineApplications.PlaneOcticHeights.MixedExponentBounds
+import P.DiophantineApplications.PlaneOcticHeights.DoubleJumpBound
 
 noncomputable section
-namespace Arithmetic.SubIffFamCondition
+namespace Arithmetic.FourTermHeightBounds
 open NumberField IsDedekindDomain Height Module WithZero IntermediateField Arithmetic.LevelSeven Arithmetic.LevelSeven.Field TwoAdicEighthPowers
 open Arithmetic.LevelSeven.Field.equivIdentityAlgebraMap
 
@@ -179,7 +179,7 @@ theorem countLeLogHeight_3 {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) (hG : singleI
   linarith
 
 theorem logHeightLeCount_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} (hA : CastRingHomSeparableCondition_4 A) {s : Fin 4 → F} (i : Fin 4) (s0 : ∀ j, s j ≠ 0)
-    (hY : BoxCondition_2 fun j => algebraMap F (AlgebraicClosure F) (s j))
+    (hY : IsExceptionalEighthPowers fun j => algebraMap F (AlgebraicClosure F) (s j))
     (h8Impl : ∀ v ∉ S, v.valuation F (s i) ≠ exp (-8 : ℤ) * Finset.univ.sup fun j => v.valuation F (s j)) :
     logHeight s ≤ 512 * count (· ∈ S) +
       (finrank ℚ F * (84 ^ 2 * A 3 3 (finrank ℚ F) 8 + 84 ^ 3) : ℕ) * (1 + Real.log |(discr F : ℝ)|) := by
@@ -252,7 +252,7 @@ theorem logHeightLeAck_2 {s : Fin 4 → F} (p : IsNondegenerateZeroSum s) (i : F
       obtain ⟨k, -, algebraMapIdentity_6⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty fun j => v.valuation F (s j)
       refine (h v hvImpl k fun j => (Finset.le_sup (Finset.mem_univ j)).trans_eq algebraMapIdentity_6).1 ?_
       rwa [map_div₀, div_eq_iff ((Valuation.ne_zero_iff _).2 (p.2.1 k)), ← algebraMapIdentity_6]
-  refine (boxConditionLeAck F s p).elim (fun y => (logHeightLeCount_2 hS (arithmeticLevelSeven_2 (corollariesInProof_85 abcStatementRelativeInequalityAt_4)) i p.2.1 y h8Impl).trans
+  refine (isExceptionalEighthPowers_or_logHeight_le_ack F s p).elim (fun y => (logHeightLeCount_2 hS (arithmeticLevelSeven_2 (corollariesInProof_85 abcStatementRelativeInequalityAt_4)) i p.2.1 y h8Impl).trans
     (add_le_add (mul_le_mul_of_nonneg_right (Nat.ofNat_le_cast.2 ((show 512 ≤ 8 ^ 8 by norm_num).trans
       ((addLeAck 6 le_rfl le_rfl).2.2.trans (ack_mono_right 13 (by norm_num)))))
       (finsum_nonneg fun _ => finsum_nonneg fun _ => Real.log_natCast_nonneg _)) (mul_le_mul_of_nonneg_right
@@ -304,4 +304,4 @@ theorem logHeightBound_59 (N : ℕ) (h7 : 7 ≤ N) (h8Impl : N ≠ 8) (c x : Fin
       v.valuation F (c j * x j ^ N / (c k * x k ^ N)) ≤ 1)
   exact ⟨mt (g 0).2 h8Impl, fun j => (g j).1⟩
 
-end Arithmetic.SubIffFamCondition
+end Arithmetic.FourTermHeightBounds

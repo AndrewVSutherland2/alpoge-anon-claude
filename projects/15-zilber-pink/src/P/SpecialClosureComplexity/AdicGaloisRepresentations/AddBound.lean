@@ -38,7 +38,7 @@ theorem aevalIdentityMembership_16 {U : CoeffConstantZeroCondition D.n} {t : Mat
   rw [addIdentity_2, Matrix.add_mulVec, Matrix.mulVec_add, Matrix.mulVec_add, e1, e2, hab w hw w' hw', add_zero, add_zero, add_zero]
   exact hsub s hs s' hs'
 
-theorem mulIdentity_971 {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ pts D.L) : D.ofRealIdentity_2 y * D.pm y = -Complex.I • D.pm y := by
+theorem mulIdentity_971 {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ periodPoints D.L) : D.ofRealIdentity_2 y * D.pm y = -Complex.I • D.pm y := by
   have a3 : D.ofRealIdentity_2 y ^ 3 = -D.ofRealIdentity_2 y := comapIdentityIdentity hy
   simp only [Dt.pm]
   calc D.ofRealIdentity_2 y * ((2 : ℂ)⁻¹ • (Complex.I • D.ofRealIdentity_2 y - D.ofRealIdentity_2 y ^ 2))
@@ -88,7 +88,7 @@ theorem aevalIdentityIdentity_83 (addBound_3 : F.LieSubmoduleCondition) (dimInPr
     refine PureShimura.TorCondition.wEqZero hNsImpl hs fun a ha => ?_
     have hd : D.aevalEqPolynomial (PureShimura.SpecialClosureComplexity.aevalIdentity_2 D U) = PureShimura.SpecialClosureComplexity.aevalIdentity_2 D U := ((dimInProof_2 D (PureShimura.SpecialClosureComplexity.aevalIdentity_2 D U) y).2 (PureShimura.SpecialClosureComplexity.R.valuationPrimesAevalIdentity hT)).2.1
     rw [← hd] at ha
-    refine Submodule.span_induction (p := fun a _ => s ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ a = 0) ?_ ?_ ?_ ?_ ha
+    refine Submodule.span_induction (p := fun a _ => s ⬝ᵥ killingMatrix D.L ℚ *ᵥ a = 0) ?_ ?_ ?_ ?_ ha
     · rintro _ ⟨x, hx, x', hx', rfl⟩
       have := vecMulTransposeDotProductMulVecEq (L := D.L) x s x'
       rw [mulVecDotProductEq, hk x hx, neg_zero, zero_dotProduct] at this
@@ -211,7 +211,7 @@ theorem valueEqZero_888 {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.
     have := mulIdentity_3 (L := D.L) y (isAdicCompleteIdeal t); rw [hytImpl, valueEqZero] at this; exact (sub_eq_zero.1 this.symm)
   have htc : Commute (matrixInProof_21 D.L y) (ad D.L ℝ (isAdicCompleteIdeal t)) :=
     show Commute (1 + (2 : ℝ) • ad D.L ℝ y ^ 2) _ from (Commute.one_left _).add_left ((hcomm.pow_left 2).smul_left _)
-  have key : isAdicCompleteIdeal (ad D.L ℚ t *ᵥ v) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ matrixInProof_21 D.L y *ᵥ (ad D.L ℝ (isAdicCompleteIdeal t) *ᵥ isAdicCompleteIdeal v) = 0 := by
+  have key : isAdicCompleteIdeal (ad D.L ℚ t *ᵥ v) ⬝ᵥ killingMatrix D.L ℝ *ᵥ matrixInProof_21 D.L y *ᵥ (ad D.L ℝ (isAdicCompleteIdeal t) *ᵥ isAdicCompleteIdeal v) = 0 := by
     rw [Matrix.mulVec_mulVec (isAdicCompleteIdeal v) (matrixInProof_21 D.L y), htc.eq, ← Matrix.mulVec_mulVec]
     have := vecMulTransposeDotProductMulVecEq (L := D.L) (isAdicCompleteIdeal t) (isAdicCompleteIdeal (ad D.L ℚ t *ᵥ v)) (matrixInProof_21 D.L y *ᵥ isAdicCompleteIdeal v)
     rw [hw, zero_dotProduct] at this
@@ -248,7 +248,7 @@ theorem bMemAevalIdentity (commuteRefl : ValuationConditionLieCondition) (y : Ma
   have htsImpl : ad D.L ℚ (zeroLocusGt t) *ᵥ s = 0 := by rw [mulVecDotProductEq, cenIff_9.1 ht' s hs, neg_zero]
   refine Submodule.mem_sup.2 ⟨s, hs, c, cenIff_7.2 ⟨hcen ▸ hc, ?_⟩, rfl⟩
   rw [Matrix.mulVec_add, htsImpl, zero_add] at hEqInProof_35; exact hEqInProof_35
-theorem mulPos_11 {P Q : CoeffConstantZeroCondition D.n} {N₁ N₂ : ℕ} (hPQ : ∀ p ∈ P, ∀ q ∈ Q, p ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ q = 0)
+theorem mulPos_11 {P Q : CoeffConstantZeroCondition D.n} {N₁ N₂ : ℕ} (hPQ : ∀ p ∈ P, ∀ q ∈ Q, p ⬝ᵥ killingMatrix D.L ℚ *ᵥ q = 0)
     (d1 : D.MatrixSubmoduleCondition P N₁) (d2 : D.MatrixSubmoduleCondition Q N₂) : D.MatrixSubmoduleCondition (P ⊔ Q) (N₁ * N₂) := by
   refine ⟨Nat.mul_pos d1.1 d2.1, fun a => ?_⟩
   obtain ⟨b₁, hb₁, o₁⟩ := d1.2 a
@@ -259,11 +259,11 @@ theorem mulPos_11 {P Q : CoeffConstantZeroCondition D.n} {N₁ N₂ : ℕ} (hPQ 
   · rw [hcz]
     exact add_mem (Submodule.mem_sup_left (Submodule.smul_mem _ _ hb₁)) (Submodule.mem_sup_right (Submodule.smul_mem _ _ hb₂))
   obtain ⟨p, hp, q, hq, rfl⟩ := Submodule.mem_sup.1 hx
-  have hsym : ∀ u v : MatrixMvPolynomialCondition D.n ℚ, u ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ v = v ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ u := fun u v => traceIdentityTraceMulCommEq (L := D.L) u v
+  have hsym : ∀ u v : MatrixMvPolynomialCondition D.n ℚ, u ⬝ᵥ killingMatrix D.L ℚ *ᵥ v = v ⬝ᵥ killingMatrix D.L ℚ *ᵥ u := fun u v => traceIdentityTraceMulCommEq (L := D.L) u v
   have e1 := o₁ p hp
   have e2 := o₂ q hq
-  have e3Impl : zeroLocusGt b₂ ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ p = 0 := by rw [hsym]; exact hPQ p hp _ hb₂
-  have e4 : zeroLocusGt b₁ ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ q = 0 := hPQ _ hb₁ q hq
+  have e3Impl : zeroLocusGt b₂ ⬝ᵥ killingMatrix D.L ℚ *ᵥ p = 0 := by rw [hsym]; exact hPQ p hp _ hb₂
+  have e4 : zeroLocusGt b₁ ⬝ᵥ killingMatrix D.L ℚ *ᵥ q = 0 := hPQ _ hb₁ q hq
   rw [hcz, Matrix.mulVec_add, dotProduct_add]
   simp only [sub_dotProduct, add_dotProduct, smul_dotProduct, smul_eq_mul] at e1 e2 ⊢
   push_cast
@@ -312,11 +312,11 @@ theorem existsAevalIdentity_3 (dimInProof_2 : F.LieValuationPrimesCondition) (co
   have hZeroMemIdentity : D.SubSubmoduleCondition (PureShimura.SpecialClosureComplexity.algebraMapIdentity_3 D U t) y := ⟨hN.1, fun a ha b hb => by rw [hab a ha b hb]; exact zero_mem _,
     fun x hx => by rw [hy0 x hx]; exact zero_mem _⟩
   obtain ⟨N₂, hN₂, hd2Impl⟩ := (hc _ _ hTMembership).1 y hZeroMemIdentity
-  have hPQ : ∀ p ∈ PureShimura.SpecialClosureComplexity.aevalIdentity_2 D U, ∀ q ∈ PureShimura.SpecialClosureComplexity.algebraMapIdentity_3 D U t, p ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ q = 0 := by
+  have hPQ : ∀ p ∈ PureShimura.SpecialClosureComplexity.aevalIdentity_2 D U, ∀ q ∈ PureShimura.SpecialClosureComplexity.algebraMapIdentity_3 D U t, p ⬝ᵥ killingMatrix D.L ℚ *ᵥ q = 0 := by
     intro p hp q hq
     have hd : D.aevalEqPolynomial (PureShimura.SpecialClosureComplexity.aevalIdentity_2 D U) = PureShimura.SpecialClosureComplexity.aevalIdentity_2 D U := ((dimInProof_2 D (PureShimura.SpecialClosureComplexity.aevalIdentity_2 D U) y).2 (PureShimura.SpecialClosureComplexity.R.valuationPrimesAevalIdentity hT)).2.1
     rw [← hd] at hp
-    refine Submodule.span_induction (p := fun p _ => p ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ q = 0) ?_ ?_ ?_ ?_ hp
+    refine Submodule.span_induction (p := fun p _ => p ⬝ᵥ killingMatrix D.L ℚ *ᵥ q = 0) ?_ ?_ ?_ ?_ hp
     · rintro _ ⟨x, hx, x', hx', rfl⟩
       rw [vecMulTransposeDotProductMulVecEq, hcs x (hd ▸ hx) q (cenIff_7.1 hq).1, Matrix.mulVec_zero, dotProduct_zero, neg_zero]
     · simp

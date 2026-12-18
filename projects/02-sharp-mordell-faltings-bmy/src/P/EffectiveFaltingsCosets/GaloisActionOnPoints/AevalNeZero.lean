@@ -228,7 +228,7 @@ private theorem aevalEqAlgebraMap_5 {κ F : Type} [Fintype κ] [CommRing F] {d :
   rw [this]
   ring
 
-theorem aevalNeZero_14 {E Ω ι κ : Type} [Field E] [Field Ω] [Algebra E Ω] [Fintype κ] {G : ℕ → ℕ} (hG : ValuationCondition G)
+theorem aevalNeZero_14 {E Ω ι κ : Type} [Field E] [Field Ω] [Algebra E Ω] [Fintype κ] {G : ℕ → ℕ} (hG : IsGrowthFunction G)
     {M g' g'' : ℕ} (hM : G (g' + g'' + Fintype.card κ) ≤ M) (W : ι → Ω) (x : ι → E)
     (hAevalNeZero_3 : ∀ h : MvPolynomial ι ℤ, Bounded M h → aeval W h ≠ 0 → aeval x h ≠ 0) (a b : κ → MvPolynomial ι ℤ)
     (hab : ∀ j, Bounded g' (a j) ∧ Bounded g' (b j)) (w : κ → Ω) (hb : ∀ j, aeval W (b j) ≠ 0)

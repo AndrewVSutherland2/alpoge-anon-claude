@@ -45,7 +45,7 @@ theorem idealInProof_3.totalDegreeEqElim {A B : Type} [CommRing A] [CommRing B] 
 theorem idealInProof_3.idealIdentity_44 (s : submoduleInProof_7) {p m : ℕ} {A R : Type} [CommRing A] [IsAddTorsionFree A] [CommRing R] (hp : p.Prime) (p3Impl : 3 < p) (pd : IsRegularIsAdicCompleteCondition p A)
     (g : ∀ (A : Type) [CommRing A] (I : Ideal A), IsAdicComplete I A → (p : A) ∈ I → TwoFamGenSymData s.H s.μ A) (a : HasDerivAtCondition s.s.N m R) (x : R →+* A)
     (Z : MatrixMvPolynomialCondition s.s.N A) (ok : a.SubringLamCondition p s.H s.μ ⊤) (t : ad s.H.L _ Z ^ 3 = 0) : ∃ ψ : R →+* A⟦X⟧, constantCoeff.comp ψ = x ∧
-    (∀ c, (∀ i, a.d i c = 0) → ψ c = C (x c)) ∧ SubMatrixRelEqCases s a.t a.A ψ ((p : A) • Z) ∧ ∀ ev : A⟦X⟧ →ₐ[A] A,
+    (∀ c, (∀ i, a.d i c = 0) → ψ c = C (x c)) ∧ HasFundamentalSolution s a.t a.A ψ ((p : A) • Z) ∧ ∀ ev : A⟦X⟧ →ₐ[A] A,
       ∃ Y, PrimrecPrimrecRelCondition s.H a (Ideal.span {(p : A)}) x (ev.toRingHom.comp ψ) Y ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ (Y * ex s.H ((ev X * p) • Z)) := by
   have pd' : IsRegularIsAdicCompleteCondition p (PowerSeries A) := MvPowerSeriesSliceCondition.mvPolynomialIdentity_6 pd
   have P := FrobeniusLifts.spanInProof_2 hp (by omega) pd

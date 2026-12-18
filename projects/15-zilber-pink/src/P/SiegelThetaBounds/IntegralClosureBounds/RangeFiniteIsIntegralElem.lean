@@ -75,7 +75,7 @@ theorem oMembership_37 (hF : ArithmeticSubmoduleMatrixCondition K j) (h : Over j
   classical
   have h' := fun x => (h x).1
   have fin := (constEqC (K := K) β)
-  have := detIdentityLeM (K := K) (L := L)
+  have := isGalois_of_isAlgClosed (K := K) (L := L)
   have cbImpl : ∀ η c : L, j.IsIntegralElem c → ∃ m, ∀ g : L ≃ₐ[K] L, O.valuation (g η - η) = 1 ∨ O.valuation (g c - c) = 1 →
       ¬ O.valuation (g (η + j (x m) * c) - (η + j (x m) * c)) < 1 := fun η c isIntegrallyClosedMvPolynomial => by
     have := ((constEqC (K := K) η).prodMk (constEqC c)).range_finite.to_subtype

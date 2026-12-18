@@ -151,7 +151,7 @@ private theorem insertGtMul (resInProof_21 : SubmoduleIndepCondition_2) [W.IsDen
     have h1 : J⁻¹ ≤ 1 / 16 := by rw [one_div]; exact inv_anti₀ (by norm_num) hJImpl
     have h0 : 0 ≤ J⁻¹ := inv_nonneg.2 (by linarith)
     nlinarith [pow_le_pow_left₀ h0 h1 3]
-  have differentiableOnEqExp : Real.log (Fintype.card (ZMod (p ^ j))) ≤ J := by
+  have argumentInProof_397 : Real.log (Fintype.card (ZMod (p ^ j))) ≤ J := by
     rw [ZMod.card, Nat.cast_pow, Real.log_pow]
     have hp : 0 ≤ Real.log p := Real.log_natCast_nonneg p
     obtain ⟨hNormLeX, -, hJt⟩ := hN.existsNeZeroInjective

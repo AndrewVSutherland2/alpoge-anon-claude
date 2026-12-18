@@ -27,7 +27,7 @@ theorem convexInProof : Convex ℝ (fromBlocksIdentity L y) := convex_iff_forall
   rw [← mul_smul_comm, ← mul_smul_comm, ← mul_add, addIdentity_2, matrixMapSmulEq, matrixMapSmulEq]
   congr 1
   linear_combination (norm := module) e.symm • (1 : Matrix (Fin n) (Fin n) ℝ)⟩
-variable (h : y ∈ pts L)
+variable (h : y ∈ periodPoints L)
 include h
 theorem matrixEqZero_24 : 0 ∈ fromBlocksIdentity L y ∧ y = primrecGtUnpair_2 L y 0 := by
   have : 0 ∈ fromBlocksIdentity L y := ⟨by simp [PpImpl], by simpa [valueEqZero] using matrixPosDef h⟩
@@ -85,7 +85,7 @@ theorem isCompactLeMul : IsCompact {b | PpImpl L y b ∧ ∀ v, 0 ≤ v ⬝ᵥ (
   have := c.tr (1 - id * id) fun a m => by
     obtain ⟨v, d, k⟩ := c.mulEqDiagonal_2 a m
     have := finitePlaceLeOne h s k d
-    have := finitePlaceLeOne h s (p.mulEqDiagonal_2 h k) fun q => d (by rw [← sumIffAeval h v, q, mulVec_zero])
+    have := finitePlaceLeOne h s (p.mulEqDiagonal_2 h k) fun q => d (by rw [← mulVec_mulVec_eq_self h v, q, mulVec_zero])
     change 0 ≤ 1 - a * a
     nlinarith
   rw [map_sub, map_mul, map_one, c.id, trace_sub, trace_one, Fintype.card_fin, sub_nonneg] at this
@@ -103,7 +103,7 @@ theorem submoduleIdentity_235 : submoduleInProof_26 L y {y} = primrecGtUnpair_2 
     subst m
     exact ⟨b, (expIdentity_169 h p.1 p.2 e).1, ((evalIff_5 (expIdentity_169 h p.1 p.2 e).1).2 e).symm⟩,
   fun ⟨b, m, e⟩ => ⟨b, ⟨m.1, m.2.posSemidef.dotProduct_mulVec_nonneg⟩, y, rfl, (evalIff_5 m).1 e.symm⟩⟩
-theorem eq_of_ad_sq_eq_of_det_ne_zero (k : z ∈ pts L) (t : matrixInProof_21 L z = matrixInProof_21 L y) (d : (4 + (ad L ℝ y - ad L ℝ z) ^ 2).det ≠ 0) : z = y := by
+theorem eq_of_ad_sq_eq_of_det_ne_zero (k : z ∈ periodPoints L) (t : matrixInProof_21 L z = matrixInProof_21 L y) (d : (4 + (ad L ℝ y - ad L ℝ z) ^ 2).det ≠ 0) : z = y := by
   have c := mulIdentity_3 (L := L) y z
   rw [valueEqZero_359 h (t ▸ matrixEqY), valueEqZero] at c
   have s : ad L ℝ z ^ 2 = ad L ℝ y ^ 2 := smul_right_injective _ two_ne_zero (add_left_cancel t)

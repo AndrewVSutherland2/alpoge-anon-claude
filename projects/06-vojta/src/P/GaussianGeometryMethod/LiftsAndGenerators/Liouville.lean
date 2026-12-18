@@ -42,7 +42,7 @@ def DepSubCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι 
   ∀ (T T' : A.M.Sub Unit) (U : matrixDep_5 K dep) (ϱ realInProof_38 : ℝ) (c c' : ℕ), a.submoduleInProof_47 T U ϱ c → a.submoduleInProof_47 T' U realInProof_38 c' → c + c' ≤ K.Q ^ 9 →
     RealValuedLattice.rankDistance T T' ≤ 2 * (ϱ + realInProof_38 + 1 / (K.Q : ℝ) ^ 60)
 def DepSubgroupEquivCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : RealDepData A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
-  (a : DepPrimesMatrixDepData K dep τ), K.LamLowDepData → DepTauCardDepData K dep τ → ∀ V : a.DepSubMembershipFinDepData, (∀ (g : subgroupEquiv) z s t (l : ℤ), DepCondition_2 s t → subalgebraMvPolynomial (submoduleInProof_21 g a.F) (eNNRealIdentity (matrixDep_3 K dep z) a.F) K.π →
+  (a : DepPrimesMatrixDepData K dep τ), K.LamLowDepData → DepTauCardDepData K dep τ → ∀ V : a.DepSubMembershipFinDepData, (∀ (g : mixedRenamingGroup) z s t (l : ℤ), DepCondition_2 s t → subalgebraMvPolynomial (submoduleInProof_21 g a.F) (eNNRealIdentity (matrixDep_3 K dep z) a.F) K.π →
     a.submoduleInProof_47 (A.cardPos_2 g ((V.x s t).step l)) (specialisesElim K z s t l) (1 / (K.Q : ℝ) ^ 32) 3 ∧
     (s ≤ t → a.submoduleInProof_47 (A.cardPos_2 g ((V.x s t).step l)) (specialisesElim K 0 s t l) (1 / (K.Q : ℝ) ^ 32) 3)) ∧
   ∀ x, a.SubringLamCondition x → a.submoduleInProof_47 (V.val x) (V.valuationBound_2 x) (1 / (K.Q : ℝ) ^ 32) 3 ∧

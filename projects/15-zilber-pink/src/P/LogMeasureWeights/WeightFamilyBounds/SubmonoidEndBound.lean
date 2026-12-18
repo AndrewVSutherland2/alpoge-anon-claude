@@ -56,7 +56,7 @@ theorem addLeMid (hG : ∀ g ∈ G, moveVar g (submoduleSize I₀) = submoduleSi
   have k1Impl := mul_le_mul_of_nonneg_left (show dist u v ≤ η from hu) hL
   have k2Impl := mul_le_mul_of_nonneg_left (show dist u' v' ≤ η from hu') hL
   have hu0 : dist u v ≤ η := hu
-  have hValueEqZero_27 : dist u' v' ≤ η := hu'
+  have argumentInProof_426 : dist u' v' ≤ η := hu'
   have k3 : (t : ℝ) * radius w * dist (mid v v') (mid u u') ≤ (t : ℝ) * radius w * η := by
     apply mul_le_mul_of_nonneg_left _ hL
     linarith
@@ -95,10 +95,10 @@ theorem submonoidEndBound_3 (hG : ∀ g ∈ G, moveVar g (submoduleSize I₀) = 
     (projIdentity (submoduleMatrixIsClosed (submoduleSize I₀)).1 (submoduleMatrixIsClosed (submoduleSize I₀)).2 x).1
   set v := projFixedByStabilizer (submoduleSize I₀) u with hvdef
   have hvImpl : IsFixedByStabilizer (submoduleSize I₀) v := hfix u
-  have hB : (FamElimInrDepNilData.cardLeMul I₀).Is (submoduleSize I₀) := ExportDependsOnTheory.setoidIff.2 (setoidIdentity I₀)
+  have hB : (RenamedBlock.ofFinset I₀).Is (submoduleSize I₀) := ExportDependsOnTheory.setoidIff.2 (setoidIdentity I₀)
   have hCutEqMin : ArithmeticProofFramework.ResidueGeometry.aevalEqRange W e v = projFixedByStabilizer (submoduleSize I₀) (v ⊞₂ e • negCoordinateFiltration W I₀) := by
     rw [iocIdentity hB hvImpl e]
-    simp [FamElimInrDepNilData.existsCharZeroIsAlgClosed, FamElimInrDepNilData.cardLeMul]
+    simp [RenamedBlock.smulNegCoordinateFiltration, RenamedBlock.ofFinset]
   have hcf : IsFixedByStabilizer (submoduleSize I₀) (ArithmeticProofFramework.ResidueGeometry.aevalEqRange W e v) := submoduleMatrix_35 (ExportDependsOnTheory.locSubmoduleSize I₀) hvImpl e
   have h5 : submonoidEndSubfield_2 G s t w (projFixedByStabilizer (submoduleSize I₀) (v ⊞₂ e • negCoordinateFiltration W I₀)) =
       submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p s) (t • ArithmeticProofFramework.ResidueGeometry.aevalEqRange W e v) w := by

@@ -491,7 +491,7 @@ theorem poleDivisor : LiftAvoidsCentersCondition_4 := by
           _ = 1 := by simp
       · push Not at hc
         have hLtOfMulLtMulLeftIdentity : O.valuation β < 1 := lt_of_le_of_ne hβ (hc j0Impl)
-        have hValueNeZero : (A * X.x b) ^ E * β ≠ 0 := by
+        have argumentInProof_428 : (A * X.x b) ^ E * β ≠ 0 := by
           have : (A * X.x b) ^ E * β = A ^ E * aeval X.x (B j0Impl) := by
             rw [poleDivisor.aevalIdentity_429 X B j0Impl E hE b hb0Impl]
             ring
@@ -501,7 +501,7 @@ theorem poleDivisor : LiftAvoidsCentersCondition_4 := by
           rw [map_mul, map_pow]
           calc _ ≤ 1 ^ E * O.valuation β := mul_le_mul' (pow_le_pow_left' (hAx b) _) le_rfl
             _ < 1 := by rw [one_pow, one_mul]; exact hLtOfMulLtMulLeftIdentity
-        obtain ⟨u₀, minimalPeriodInProof, hle⟩ := hDivisorIdentity _ hValueNeZero hDifferentiableOn hWithZeroIdentity_3
+        obtain ⟨u₀, minimalPeriodInProof, hle⟩ := hDivisorIdentity _ argumentInProof_428 hDifferentiableOn hWithZeroIdentity_3
         have h2 : O.valuation ((A * X.x b) ^ E * β * V) ≤ 1 := by
           refine (hle u).trans ?_
           rw [pow_one]

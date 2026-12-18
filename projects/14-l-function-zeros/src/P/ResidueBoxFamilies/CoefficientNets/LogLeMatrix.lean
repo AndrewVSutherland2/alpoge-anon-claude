@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxFamilies.CoefficientNets.IcoRowLeIcoIndicator
-public import P.ResidueBoxFamilies.CoefficientNets.NumberFieldFinrankCondition
+public import P.ResidueBoxFamilies.CoefficientNets.WindowProfilesHaveCells
 public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroLog
 import P.ResidueBoxFamilies.UniformVariables.ActGt
 import P.ResidueBoxFamilies.UniformVariables.ActMemRange
@@ -168,8 +168,8 @@ private theorem existsPushNot_8 (g : TendstoFinsetSumCondition) (s : Finset ℕ)
   push Not at hNeInProof
   exact h (indicatorEqZero_2 g s c hNeInProof)
 
-private theorem icoIndicatorEqIco_3 (g : TendstoFinsetSumCondition) {κ m : ℕ} (i₀ kl hMap : ℕ) (α : matrixInProof_2 κ m) (j : ℕ) (μ : ℝ) :
-    icoIndicator_3 g i₀ kl hMap α j μ = ∑ i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap),
+private theorem icoIndicatorEqIco_3 (g : TendstoFinsetSumCondition) {κ m : ℕ} (i₀ kl argumentInProof_413 : ℕ) (α : matrixInProof_2 κ m) (j : ℕ) (μ : ℝ) :
+    icoIndicator_3 g i₀ kl argumentInProof_413 α j μ = ∑ i ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413),
       (fun i => if i₀ ≤ i then ((m - (α.2 : ℕ) - j : ℕ) : ℝ≥0) / (5 * m) else if j < m then 1 else 0) i *
         (g.tendstoGtElimDistinct i).indicator 1 μ := rfl
 
@@ -185,16 +185,16 @@ private theorem mulLeOne_30 {κ m : ℕ} (i₀ i : ℕ) (α : matrixInProof_2 κ
   · exact le_rfl
   · exact zero_le
 
-private theorem measurableConditionIcoIndicator {g : TendstoFinsetSumCondition} {i₀ kl hMap κ m : ℕ} (hK : i₀ + hMap ≤ g.K) (α : matrixInProof_2 κ m) :
-    ZeroFreeHalfPlane.MeasurableCondition m (icoIndicator_3 g i₀ kl hMap α) ∧ g.LamCondition (icoIndicator_3 g i₀ kl hMap α) ∧ (∀ j μ, icoIndicator_3 g i₀ kl hMap α j μ ≤ 1) ∧
-      (∀ j μ, icoIndicator_3 g i₀ kl hMap α j μ ≠ 0 → ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap), μ ∈ g.tendstoGtElimDistinct i) := by
-  have hle : ∀ j μ, icoIndicator_3 g i₀ kl hMap α j μ ≤ 1 := by
+private theorem measurableConditionIcoIndicator {g : TendstoFinsetSumCondition} {i₀ kl argumentInProof_413 κ m : ℕ} (hK : i₀ + argumentInProof_413 ≤ g.K) (α : matrixInProof_2 κ m) :
+    ZeroFreeHalfPlane.MeasurableCondition m (icoIndicator_3 g i₀ kl argumentInProof_413 α) ∧ g.LamCondition (icoIndicator_3 g i₀ kl argumentInProof_413 α) ∧ (∀ j μ, icoIndicator_3 g i₀ kl argumentInProof_413 α j μ ≤ 1) ∧
+      (∀ j μ, icoIndicator_3 g i₀ kl argumentInProof_413 α j μ ≠ 0 → ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413), μ ∈ g.tendstoGtElimDistinct i) := by
+  have hle : ∀ j μ, icoIndicator_3 g i₀ kl argumentInProof_413 α j μ ≤ 1 := by
     intro j μ
     rw [icoIndicatorEqIco_3]
     by_cases h : ∃ i, μ ∈ g.tendstoGtElimDistinct i
     · obtain ⟨i, hi⟩ := h
       rw [indicatorIdentity_28 g _ _ hi]
-      by_cases hs : i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap)
+      by_cases hs : i ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413)
       · simp only [hs, ↓reduceIte]
         exact mulLeOne_30 i₀ i α j
       · simp only [hs, ↓reduceIte]
@@ -225,16 +225,16 @@ private theorem measurableConditionIcoIndicator {g : TendstoFinsetSumCondition} 
   · rw [icoIndicatorEqIco_3] at h
     exact existsPushNot_8 g _ _ h
 
-private theorem measurableConditionIcoRow {g : TendstoFinsetSumCondition} {i₀ kl hMap m : ℕ} (hK : i₀ + hMap ≤ g.K) (row : ℕ) :
-    ZeroFreeHalfPlane.MeasurableCondition m (icoRow g i₀ kl hMap m m row) ∧ g.LamCondition (icoRow g i₀ kl hMap m m row) ∧
-      (∀ j μ, icoRow g i₀ kl hMap m m row j μ ≤ 1) ∧
-      (∀ j μ, icoRow g i₀ kl hMap m m row j μ ≠ 0 → ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap), μ ∈ g.tendstoGtElimDistinct i) := by
+private theorem measurableConditionIcoRow {g : TendstoFinsetSumCondition} {i₀ kl argumentInProof_413 m : ℕ} (hK : i₀ + argumentInProof_413 ≤ g.K) (row : ℕ) :
+    ZeroFreeHalfPlane.MeasurableCondition m (icoRow g i₀ kl argumentInProof_413 m m row) ∧ g.LamCondition (icoRow g i₀ kl argumentInProof_413 m m row) ∧
+      (∀ j μ, icoRow g i₀ kl argumentInProof_413 m m row j μ ≤ 1) ∧
+      (∀ j μ, icoRow g i₀ kl argumentInProof_413 m m row j μ ≠ 0 → ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413), μ ∈ g.tendstoGtElimDistinct i) := by
   obtain ⟨h1, h2, h3⟩ := measurableConditionLeIcoRow (kl := kl) (m := m) hK (n := m) le_rfl m row
   obtain ⟨-, -, h01Impl⟩ := measurableConditionEqIcoRow (kl := kl) hK (n := m) (k := m) (row := row) le_rfl
   refine ⟨h1, h2, fun j μ => (h3 j μ).trans ?_, fun j μ h => ?_⟩
   · rcases h01Impl j μ with h | h <;> rw [h]
     exact zero_le
-  · have hs : icoRow_2 g i₀ kl hMap m row j μ ≠ 0 := by
+  · have hs : icoRow_2 g i₀ kl argumentInProof_413 m row j μ ≠ 0 := by
       intro h0
       exact h (le_antisymm ((h3 j μ).trans h0.le) zero_le)
     unfold icoRow_2 at hs
@@ -310,14 +310,14 @@ private theorem logPos_51 {T : ℝ} (hT : 100 ≤ T)
   exact ⟨Q', Q₂, by exact_mod_cast hLtOfLtOfLeIdentity_12, by exact_mod_cast hPosOfNeZeroIdentity_4,
     (mul_le_mul_of_nonneg_right hMulEqMulComm (by positivity)).trans hPowEqLeCeil_9, hstepImpl, hlo, hmono.trans hhi, hlo.trans hmono, hhi⟩
 
-theorem logLeMatrix_4 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {κ m N Q N₁ i₀ kl hMap : ℕ} [NeZero N]
+theorem logLeMatrix_4 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {κ m N Q N₁ i₀ kl argumentInProof_413 : ℕ} [NeZero N]
     [NeZero Q] [NeZero N₁] {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {ξ : FamImpl w (CoeffEvalCondition 𝓔 N)} {δ S Λ e τ : ℝ},
-    ResidueFamilyEstimates.TendstoNhdsCondition sc → m ≤ sc.n → i₀ + hMap ≤ g.K →
+    ResidueFamilyEstimates.TendstoNhdsCondition sc → m ≤ sc.n → i₀ + argumentInProof_413 ≤ g.K →
     sc.T ^ (1 / 2000 : ℝ) + 21 * Real.log sc.T ≤ sc.T ^ (1 / 1000 : ℝ) →
-    NumberFieldFinrankCondition_9 w sc g i₀ kl hMap m Q →
+    WindowProfilesHaveCells w sc g i₀ kl argumentInProof_413 m Q →
     (N₁ : ℝ) * sc.T ^ c ≤ Q → Real.log Q ≤ sc.T ^ (1 / 2000 : ℝ) →
-    ∀ (ζ₁ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoRow g i₀ kl hMap m m α.2))
-      (ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap α)),
+    ∀ (ζ₁ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoRow g i₀ kl argumentInProof_413 m m α.2))
+      (ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl argumentInProof_413 α)),
     (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α)) → (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
     Le (zMod_15 (𝓔 := 𝓔) (N₁ := Q)) ξ (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ₁ α).toFamImpl)) δ →
     FamilyOperations.distLeAdd ξ S Λ e → 0 ≤ τ → τ ≤ 1 → ((κ * (m + 1) * N₁ : ℕ) : ℝ) ≤ τ * Q →
@@ -325,7 +325,7 @@ theorem logLeMatrix_4 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperD
       (2 * δ + 2 * (5 * m * (ResidueFamilyEstimates.oneInProof sc 2 * √((κ * (m + 1) : ℕ) : ℝ))) + e + Λ * toFunToLex τ S) := by
   obtain ⟨c₀, hc₀⟩ := ResidueFamilyEstimates.existsNeZeroLog_2
   refine ⟨c₀, ?_⟩
-  intro w sc g κ m N Q N₁ i₀ kl hMap _ _ _ 𝓔 ξ δ S Λ e τ hByIdentity _ hK hAddLeFoldl hsup idealAbsNorm_17 hLogLePow_12 ζ₁ ζ hζ₁ hζ h₁ hM
+  intro w sc g κ m N Q N₁ i₀ kl argumentInProof_413 _ _ _ 𝓔 ξ δ S Λ e τ hByIdentity _ hK hAddLeFoldl hsup idealAbsNorm_17 hLogLePow_12 ζ₁ ζ hζ₁ hζ h₁ hM
     isSymmInProof_32 hτ₁ hτ
   obtain ⟨Q', Q₂, hPolynomialIdentity_5, hCastPosIdentity_3, hQQ', hByIdentity_785, hScIdentity_5, hLtOfLtOfLeIdentity_2, hLogEqLogLeLog_3, hByIdentity_99⟩ :=
     logPos_51 sc.tEqLeSelfPowLe hAddLeFoldl (NeZero.pos Q) hLogLePow_12

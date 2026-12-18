@@ -55,7 +55,7 @@ theorem memSingletonSelfSubgroupZMod (ι : ℕ ↪ ℕ) (g : stableGLModPow p j)
 
 theorem coordSubgroupZMod (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (l : ℕ) : (matrixZModSubgroupZMod ι g l).Is (vEqZero ι g l) := by
   have h := coordInProof (logHeightLeLog p j) (ι l)
-  unfold FamElimInrDepNilData.Is at h ⊢; rw [locIdentity_23, setoidEqElimInr, h]; rfl
+  unfold RenamedBlock.Is at h ⊢; rw [locIdentity_23, setoidEqElimInr, h]; rfl
 
 theorem locEqMul (g' : stableGLModPow p j) (l : ℕ) : moveVar (stableGLToRenaming _ ι g') (vEqZero ι g l) = vEqZero ι (g' * g) l :=
   matrixZModIdentity_2 ι (logHeightLeLog p j) g' _
@@ -81,11 +81,11 @@ theorem rangeImage_3 (hg : stableGL.ActsBelow g d) {l : ℕ} (hl : l < d) {z : W
   simpa [smul_inv_smul] using RenamingDisjointCondition.renaming h1 (renamingMatrixZMod ι (logHeightLeLog p j) hg)
 
 def finrankIdentityLowRange (W : ResidueGaussianGeometry p) (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) : Set W.M.F :=
-  {z | ∀ l, RadialMetricAction.IdealIndRenameBindData ((matrixZModSubgroupZMod ι g l).top W) ((matrixZModSubgroupZMod ι g l).existsCharZeroIsAlgClosed W) z}
+  {z | ∀ l, RadialMetricAction.ConePairingsCancelAt ((matrixZModSubgroupZMod ι g l).top W) ((matrixZModSubgroupZMod ι g l).smulNegCoordinateFiltration W) z}
 
 theorem evalIffSmul_3 : SmulBoxSpanDisjointUnionRightData (finrankIdentityLowRange W ι g) := by
-  have o l := FamElimInrDepNilData.topInProof (W := W) (matrixZModSubgroupZMod ι g l)
-  refine ⟨fun l => by simp [RadialMetricAction.IdealIndRenameBindData, RadialMetricAction.matrixEqZero_2], fun c z hz l => ?_,
+  have o l := RenamedBlock.topInProof (W := W) (matrixZModSubgroupZMod ι g l)
+  refine ⟨fun l => by simp [RadialMetricAction.ConePairingsCancelAt, RadialMetricAction.matrixEqZero_2], fun c z hz l => ?_,
     fun x hx y hy l => ?_⟩
   · exact (o l).iffStepAddComm.1 ((o l).smulStep ((o l).iffStepAddComm.2 (hz l)) c)
   · exact (o l).iffStepAddComm.1
@@ -93,7 +93,7 @@ theorem evalIffSmul_3 : SmulBoxSpanDisjointUnionRightData (finrankIdentityLowRan
 
 private theorem oneSmulEq_5 {a : mixedRenamingGroup} {I : Finset MixedAlphabetIndex} (h : Renaming a.1 I) :
     a • negCoordinateFiltration W I = negCoordinateFiltration W I :=
-  (FamElimInrDepNilData.subIdentityBackEq (B := ⟨a, I⟩) (B' := FamElimInrDepNilData.cardLeMul I) h.valuationBoundIdentity.2).trans (one_smul _ _)
+  (RenamedBlock.subIdentityBackEq (B := ⟨a, I⟩) (B' := RenamedBlock.ofFinset I) h.valuationBoundIdentity.2).trans (one_smul _ _)
 
 theorem submoduleSizeIdentity_4 {a : mixedRenamingGroup} {I : Finset MixedAlphabetIndex} (h : Renaming a.1 I) :
     a • entropyFiltration W (submoduleSize I) = entropyFiltration W (submoduleSize I) ∧ a • negCoordinateFiltration W I = negCoordinateFiltration W I := by
@@ -109,16 +109,16 @@ theorem subMembershipIdentity_17 (a : mixedRenamingGroup) (n n' : W.M.F) (b : �
 
 theorem matrixZModEqMul (g' : stableGLModPow p j) : stableGLToRenaming _ ι g' • AddSubmonoidIsFormCondition W ι g β = AddSubmonoidIsFormCondition W ι (g' * g) β := by
   unfold AddSubmonoidIsFormCondition; rw [spanIdentity_2]; refine spanIdentity fun l _ => ?_
-  have hB : matrixZModSubgroupZMod ι (g' * g) l = FamElimInrDepNilData.move (stableGLToRenaming (p ^ (j + 1)) ι g') (matrixZModSubgroupZMod ι g l) := by
-    simp [matrixZModSubgroupZMod, FamElimInrDepNilData.move, map_mul]
-  rw [hB, (FamElimInrDepNilData.moveEqTop _ _).1, (FamElimInrDepNilData.moveEqTop _ _).2, subMembershipIdentity_17]
+  have hB : matrixZModSubgroupZMod ι (g' * g) l = RenamedBlock.move (stableGLToRenaming (p ^ (j + 1)) ι g') (matrixZModSubgroupZMod ι g l) := by
+    simp [matrixZModSubgroupZMod, RenamedBlock.move, map_mul]
+  rw [hB, (RenamedBlock.moveEqTop _ _).1, (RenamedBlock.moveEqTop _ _).2, subMembershipIdentity_17]
 
 theorem rangeImage_4 (hg : stableGL.ActsBelow g d) (hβ : β.support ⊆ Finset.range d) :
     RenamingDisjointCondition (coordIndices (p ^ (j + 1)) ι d) (AddSubmonoidIsFormCondition W ι g β) := by
   have hc := (isClosedInProof (X := W.M.F) (coordIndices (p ^ (j + 1)) ι d)).1
   unfold AddSubmonoidIsFormCondition; refine SmulBoxSpanDisjointUnionRightData.spanInProof hc fun l hl => ?_
   have hLdNonneg : l < d := Finset.mem_range.1 (hβ hl)
-  obtain ⟨ht, hn⟩ := FamElimInrDepNilData.subringTop (W := W) (matrixZModSubgroupZMod ι g l)
+  obtain ⟨ht, hn⟩ := RenamedBlock.subringTop (W := W) (matrixZModSubgroupZMod ι g l)
   exact hc.box _ (hc.smul _ _ (rangeImage_3 hg hLdNonneg ht)) _ (hc.smul _ _ (rangeImage_3 hg hLdNonneg hn))
 
 theorem existsSubgroupZModSubgroup (W : ResidueGaussianGeometry p) (j d : ℕ) : ∃ τ : mixedRenamingGroup, ∀ (g : stableGLModPow p j) (β : ℕ →₀ ℝ),
@@ -127,33 +127,33 @@ theorem existsSubgroupZModSubgroup (W : ResidueGaussianGeometry p) (j d : ℕ) :
   refine ⟨τ, fun g β hg hβ => ?_⟩
   unfold AddSubmonoidIsFormCondition; rw [spanIdentity_2]; refine spanIdentity fun l hl => ?_
   obtain ⟨h1, h2⟩ := hm l (Finset.mem_range.1 (hβ hl))
-  have hB : FamElimInrDepNilData.move τ (matrixZModSubgroupZMod evenEmbedding g l) = ⟨stableGLToRenaming _ submoduleSubfieldZMod_4 g * τ, {coordIndex (p ^ (j + 1)) (evenEmbedding l)}⟩ := by
-    simp [matrixZModSubgroupZMod, FamElimInrDepNilData.move, hc g hg]
-  have ht : (FamElimInrDepNilData.move τ (matrixZModSubgroupZMod evenEmbedding g l)).top W = (matrixZModSubgroupZMod submoduleSubfieldZMod_4 g l).top W := by
-    rw [hB]; unfold FamElimInrDepNilData.top FamElimInrDepNilData.existsArithmeticAbelianHeights; simp [matrixZModSubgroupZMod, Subgroup.coe_mul, SamplePartition.move_mul, h1]
-  have hn : (FamElimInrDepNilData.move τ (matrixZModSubgroupZMod evenEmbedding g l)).existsCharZeroIsAlgClosed W = (matrixZModSubgroupZMod submoduleSubfieldZMod_4 g l).existsCharZeroIsAlgClosed W := by
-    refine FamElimInrDepNilData.subIdentityBackEq ?_
-    rw [hB]; unfold FamElimInrDepNilData.evalEqFderiv; simp [matrixZModSubgroupZMod, Subgroup.coe_mul, SamplePartition.move_mul, h2]
-  rw [subMembershipIdentity_17, ← (FamElimInrDepNilData.moveEqTop _ _).1, ← (FamElimInrDepNilData.moveEqTop _ _).2, ht, hn]
+  have hB : RenamedBlock.move τ (matrixZModSubgroupZMod evenEmbedding g l) = ⟨stableGLToRenaming _ submoduleSubfieldZMod_4 g * τ, {coordIndex (p ^ (j + 1)) (evenEmbedding l)}⟩ := by
+    simp [matrixZModSubgroupZMod, RenamedBlock.move, hc g hg]
+  have ht : (RenamedBlock.move τ (matrixZModSubgroupZMod evenEmbedding g l)).top W = (matrixZModSubgroupZMod submoduleSubfieldZMod_4 g l).top W := by
+    rw [hB]; unfold RenamedBlock.top RenamedBlock.movedCoordinatePartition; simp [matrixZModSubgroupZMod, Subgroup.coe_mul, SamplePartition.move_mul, h1]
+  have hn : (RenamedBlock.move τ (matrixZModSubgroupZMod evenEmbedding g l)).smulNegCoordinateFiltration W = (matrixZModSubgroupZMod submoduleSubfieldZMod_4 g l).smulNegCoordinateFiltration W := by
+    refine RenamedBlock.subIdentityBackEq ?_
+    rw [hB]; unfold RenamedBlock.movedOutsidePartition; simp [matrixZModSubgroupZMod, Subgroup.coe_mul, SamplePartition.move_mul, h2]
+  rw [subMembershipIdentity_17, ← (RenamedBlock.moveEqTop _ _).1, ← (RenamedBlock.moveEqTop _ _).2, ht, hn]
 
 variable [W.IsDense]
 
 private theorem submoduleSize_21 {I : Finset MixedAlphabetIndex} {x : W.M.F} (h : RenamingDisjointCondition I x) :
-    RadialMetricAction.IdealIndRenameBindData (entropyFiltration W (submoduleSize I)) (negCoordinateFiltration W I) x :=
+    RadialMetricAction.ConePairingsCancelAt (entropyFiltration W (submoduleSize I)) (negCoordinateFiltration W I) x :=
   (submoduleSize_3 I).iffStepAddComm.1 h.comapBound
 
 private theorem submoduleSize_19 {I J : Finset MixedAlphabetIndex} {x : W.M.F} (h : RenamingDisjointCondition J x) (hd : Disjoint I J) :
-    RadialMetricAction.IdealIndRenameBindData (entropyFiltration W (submoduleSize I)) (negCoordinateFiltration W I) x :=
+    RadialMetricAction.ConePairingsCancelAt (entropyFiltration W (submoduleSize I)) (negCoordinateFiltration W I) x :=
   (submoduleSize_3 I).iffStepAddComm.1 fun t => submoduleSize_5 (h.existsMvPolynomialAeval hd t)
 
 omit [W.IsDense] in
-private theorem unfoldSmulInvSmul (r : mixedRenamingGroup) {a b z : W.M.F} (hp : RadialMetricAction.IdealIndRenameBindData a b (r⁻¹ • z)) :
-    RadialMetricAction.IdealIndRenameBindData (r • a) (r • b) z := by
-  unfold RadialMetricAction.IdealIndRenameBindData at hp ⊢; rw [← smul_inv_smul r z, matrixIdentity_11, matrixIdentity_11]; exact hp
+private theorem unfoldSmulInvSmul (r : mixedRenamingGroup) {a b z : W.M.F} (hp : RadialMetricAction.ConePairingsCancelAt a b (r⁻¹ • z)) :
+    RadialMetricAction.ConePairingsCancelAt (r • a) (r • b) z := by
+  unfold RadialMetricAction.ConePairingsCancelAt at hp ⊢; rw [← smul_inv_smul r z, matrixIdentity_11, matrixIdentity_11]; exact hp
 
 theorem zMembership_11 {I : Finset MixedAlphabetIndex} {z : W.M.F} (h : RenamingDisjointCondition I ((stableGLToRenaming _ ι g)⁻¹ • z))
     (hI : ∀ l, coordIndex (p ^ (j + 1)) (ι l) ∉ I ∨ I ⊆ {coordIndex (p ^ (j + 1)) (ι l)}) : z ∈ finrankIdentityLowRange W ι g := by
-  intro l; rw [FamElimInrDepNilData.topEqSubmoduleSize]; apply unfoldSmulInvSmul
+  intro l; rw [RenamedBlock.topEqSubmoduleSize]; apply unfoldSmulInvSmul
   rcases hI l with hn | hsub
   · exact submoduleSize_19 h (Finset.disjoint_singleton_left.2 hn)
   · exact submoduleSize_21 (RenamingDisjointCondition.mono h hsub)
@@ -174,9 +174,9 @@ theorem zMembership_5 {I : Finset MixedAlphabetIndex} {z : W.M.F} (h : RenamingD
     fun l => Or.inl (hI l)
 
 theorem subMembershipGtMatrix (l : ℕ) (b : ℝ) :
-    CharZeroCondition_2 (finrankIdentityLowRange W ι g) (subMembership ((matrixZModSubgroupZMod ι g l).top W) ((matrixZModSubgroupZMod ι g l).existsCharZeroIsAlgClosed W) b)
+    CharZeroCondition_2 (finrankIdentityLowRange W ι g) (subMembership ((matrixZModSubgroupZMod ι g l).top W) ((matrixZModSubgroupZMod ι g l).smulNegCoordinateFiltration W) b)
       fun z => b * conePairing z ((matrixZModSubgroupZMod ι g l).top W) := by
-  obtain ⟨h1, h2⟩ := FamElimInrDepNilData.subringTop (W := W) (matrixZModSubgroupZMod ι g l)
+  obtain ⟨h1, h2⟩ := RenamedBlock.subringTop (W := W) (matrixZModSubgroupZMod ι g l)
   exact CharZeroCondition_2.subMembership evalIffSmul_3 (zMembership_10 h1) (zMembership_10 h2) (fun z hz => hz l) b
 
 theorem sumGt (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (β : ℕ →₀ ℝ) : CharZeroCondition_2 (finrankIdentityLowRange W ι g) (AddSubmonoidIsFormCondition W ι g β)
@@ -196,7 +196,7 @@ theorem sumGtIsomorphicEq (c : ℝ≥0) : AddSubmonoidIsFormCondition W ι g ((c
   simp only [mul_assoc]
 
 theorem finsuppEqSubMembership (l : ℕ) (b : ℝ) :
-    AddSubmonoidIsFormCondition W ι g (Finsupp.single l b) = subMembership ((matrixZModSubgroupZMod ι g l).top W) ((matrixZModSubgroupZMod ι g l).existsCharZeroIsAlgClosed W) b :=
+    AddSubmonoidIsFormCondition W ι g (Finsupp.single l b) = subMembership ((matrixZModSubgroupZMod ι g l).top W) ((matrixZModSubgroupZMod ι g l).smulNegCoordinateFiltration W) b :=
   (sumGt ι g _).eq_of_eqOn (subMembershipGtMatrix l b) fun z _ => Finsupp.sum_single_index (zero_mul _)
 
 theorem finsuppIdentity_15 (l : ℕ) (c : ℝ≥0) :
@@ -226,7 +226,7 @@ theorem finsuppEqMatrixZMod (s : Finset ℕ) :
       Finset.image_insert, Finset.insert_eq, submoduleSizeIdentity_2 hd, unionIdentity_2 hd, isometrySmulLipschitzWithEq, isometrySmulLipschitzWithEq,
       finsuppEqSubMembership, finsuppEqSubMembership]
     have hm : (-1 : ℝ).toNNReal = 0 := Real.toNNReal_of_nonpos (by norm_num)
-    simp [subMembership, FamElimInrDepNilData.topEqSubmoduleSize, FamElimInrDepNilData.existsCharZeroIsAlgClosed, matrixZModSubgroupZMod, hm, RadialMetricAction.valueEqZero_3]
+    simp [subMembership, RenamedBlock.topEqSubmoduleSize, RenamedBlock.smulNegCoordinateFiltration, matrixZModSubgroupZMod, hm, RadialMetricAction.valueEqZero_3]
 
 theorem rangeEqSubmoduleSize (hg : stableGL.ActsBelow g d) :
     AddSubmonoidIsFormCondition W ι g (∑ l ∈ Finset.range d, Finsupp.single l 1) = entropyFiltration W (submoduleSize (coordIndices (p ^ (j + 1)) ι d)) ∧

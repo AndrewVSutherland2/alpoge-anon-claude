@@ -24,12 +24,12 @@ private theorem spanIdentity_120 {X : Type} [MetricSpace X] [RadialMetricAction 
   | nil => simp
   | cons x l ih => simp only [List.map_cons, List.foldr_cons, boxIdentity, ih]
 
-private theorem coneIdentity_59 (finsuppStrictBound : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0}
+private theorem coneIdentity_59 (argumentInProof_399 : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0}
     (ha : MeasurableCondition n a) (c : ℝ≥0) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) :
-    finsuppStrictBound.localDigitFiltration P n (fun m μ => c * a m μ) E = c • finsuppStrictBound.localDigitFiltration P n a E := by
+    argumentInProof_399.localDigitFiltration P n (fun m μ => c * a m μ) E = c • argumentInProof_399.localDigitFiltration P n a E := by
   unfold ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration
   split_ifs with h7
-  · rw [show (fun m μ => c * a m μ) = c • a from rfl, ZeroFreeHalfPlane.Cone.matrixMatrixMembershipMem (finsuppStrictBound.sys P h7) ha c hE, Core.isometryDistEqEq]
+  · rw [show (fun m μ => c * a m μ) = c • a from rfl, ZeroFreeHalfPlane.Cone.matrixMatrixMembershipMem (argumentInProof_399.sys P h7) ha c hE, Core.isometryDistEqEq]
   · exact (RadialMetricAction.valueEqZero_10 c).symm
 
 private theorem measurableConditionGtMul {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (c : ℝ≥0) :

@@ -75,7 +75,7 @@ theorem existsCardMorGt (modelInProof : DetMatrixCondition) : ∃ K : ℕ, ∀ (
         (by norm_num))))).trans (by linarith), norm_zero.trans_le (by linarith), norm_zero.trans_le (by linarith),
     (o _ a b (by simp)).trans (by linarith)]
 
-theorem condDistinct_2 {I : submoduleSubmoduleZMod g r M m} {c₀ T T'} {s : Fin m → ℂ} (h : EncodesThetaRatios I c₀ T T' s) (j) : cond j T' T ∈ detEqUniv g r ∧
+theorem condDistinct_2 {I : submoduleSubmoduleZMod g r M m} {c₀ T T'} {s : Fin m → ℂ} (h : EncodesThetaRatios I c₀ T T' s) (j) : cond j T' T ∈ upperLeftSiegelDomain g r ∧
     OptimalSubvarieties.co M (cond j T' T) (none, c₀) ≠ 0 ∧ F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) (cond j T' T) = s ∘ cond j I.u' I.u :=
   j.rec ⟨h.1, h.2.2.1, funext fun c => (h.2.2.2.2.2 c).1.symm⟩
     ⟨h.2.1, h.2.2.2.1, funext fun c => (h.2.2.2.2.2 c).2.symm⟩
@@ -268,7 +268,7 @@ theorem linearIndependentIdentity (l2Impl : TendstoFilterCondition) (j2Impl : Se
         EncodesThetaRatios I c₀ (tj false p.2.1) (tj true p.2.1) p.2.2) ∧
       ∃ p ∈ 𝒮, p.1 = w ∧ tj false p.2.1 = T ∧ tj true p.2.1 = T' ∧ p.2.2 = s := by
   obtain ⟨φ, f1, f2, f3Impl⟩ := symDistinct l2Impl j2Impl prodEqMul maxLeMaxRightMap hCardBound_3 fun γ h => ((b.mem γ).1 h).1
-  have on : ∀ {T T' s}, EncodesThetaRatios I c₀ T T' s → ∀ j, subringInProof_3 {v | sym v ∈ detEqUniv g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀)
+  have on : ∀ {T T' s}, EncodesThetaRatios I c₀ T T' s → ∀ j, subringInProof_3 {v | sym v ∈ upperLeftSiegelDomain g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀)
       (isTranscendenceBasisEqTrdeg (cond j T' T)) (s ∘ cond j I.u' I.u) := fun h j => by
     have := condDistinct_2 h j
     rwa [← symIdentity_2 this.1.1] at this
@@ -308,8 +308,8 @@ theorem inlBoth (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCon
   obtain ⟨C2Impl, mapDomainEqDegree⟩ := both (m := m) b hT
   obtain ⟨fEqFinrank, e, ar⟩ := isIntegralDistinct (m := m) l2Impl subgroupInProof_2 decayLog f2 c1 prodEqMul maxLeMaxRightMap modelInProof hCardBound_3 b1Impl valuationLtOne b lc
   obtain ⟨e', he⟩ := GaloisOrbitLemmas.R.dLePow m 0 fEqFinrank
-  choose 𝓔 E1Impl E2 using existsMvPolynomialAeval_2 dq (Y := detEqUniv g r) (θ := OptimalSubvarieties.co M) (ζ := ThetaGaloisOrbits.mvPolynomialInProof_7 M)
-    (O := fun x => (detEqUniv g r).Nonempty ∧ subalgebraMvPolynomial 𝒯 x) (fun x ⟨⟨T, h⟩, o⟩ => (hp T h).2.1 ▸
+  choose 𝓔 E1Impl E2 using existsMvPolynomialAeval_2 dq (Y := upperLeftSiegelDomain g r) (θ := OptimalSubvarieties.co M) (ζ := ThetaGaloisOrbits.mvPolynomialInProof_7 M)
+    (O := fun x => (upperLeftSiegelDomain g r).Nonempty ∧ subalgebraMvPolynomial 𝒯 x) (fun x ⟨⟨T, h⟩, o⟩ => (hp T h).2.1 ▸
       (cl g r M c' 𝒯 valuationLtOne 𝔭 T (hp T h).1).2.2.2 x o) fun σ u p v => (gc g r M valuationLtOne.maxIdentity.1 valuationLtOne.overSpec σ (by
         rw [InrInlCondition.mvPolynomialEqPow, map_pow]; exact congrArg (· ^ 4) u) p v).imp fun _ w => w.elim fun _ w => w.2
   obtain ⟨matrixInProof_11, R⟩ := re m

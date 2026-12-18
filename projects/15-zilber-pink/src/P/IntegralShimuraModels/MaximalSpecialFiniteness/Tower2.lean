@@ -102,12 +102,12 @@ theorem detMatrixInj (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondi
     by rintro _ ⟨k, rfl⟩ b; exact (rangeGam _ _ _ _ G₀ y I₁ τ₁ c₀).1 ry _ _, ?_, ?_⟩
   · obtain ⟨κ, h⟩ := (o.im.2 _ _).1 ((o.sc c factorialBoundIdentity.1.1).1.trans pxImpl.symm)
     obtain ⟨w1Impl, w2Impl⟩ := derivMemW L u0 G₀ c₀ e1 I (e2.symm.trans h) fun k => Submodule.subset_span (Set.mem_range_self k)
-    rintro _ (rfl | ⟨w, a, finsuppStrictBound, k, rfl⟩)
+    rintro _ (rfl | ⟨w, a, argumentInProof_399, k, rfl⟩)
     · exact w1Impl
-    obtain ⟨w₁, b0Impl, b1Impl, b2Impl⟩ := differentiableAtGt_5 ch auImpl rangeLeStar l a finsuppStrictBound k
+    obtain ⟨w₁, b0Impl, b1Impl, b2Impl⟩ := differentiableAtGt_5 ch auImpl rangeLeStar l a argumentInProof_399 k
     obtain ⟨κ', h'⟩ := (o₁.im.2 _ _).1 ((o₁.sc _ l.one.1.1.1.1).1.trans pyImpl.symm)
     refine w2Impl (fun s => κ' • e.x.symm (o₁.sec (w₁ s))) (fun s => o.sec (w s)) (e.x.injective (by rw [(e.act _).1, e.x.apply_symm_apply, b0Impl, h']))
-      (congrArg _ finsuppStrictBound) (fun j f d => ?_) (fun i => differentiableAtGt_3 (secGt M0 is i) a.2.1 (differentiableOnGtBall a)) ?_
+      (congrArg _ argumentInProof_399) (fun j f d => ?_) (fun i => differentiableAtGt_3 (secGt M0 is i) a.2.1 (differentiableOnGtBall a)) ?_
     · simp only [show ∀ y, T'.ev (κ' • y) f = _ from d κ']
       exact (b2Impl _ (differentiableAtGtTop j f d)).const_mul _
     · filter_upwards [Metric.ball_mem_nhds (0 : ℂ) one_pos] with s u

@@ -39,7 +39,7 @@ theorem filterInProof_2 : BirationalData :=
     liftCondition_43, hstepAlgebraicIndependent, hstepPowBound_2, hGSubalgebra, liftMulIdentity,
     keyMatrixDet, hclosureLaw, hgoodProper, liftCondition_50, powBoundHg,
     leTransAddMem, succLaw, errLogNonneg, errDual, errHlowerEq, algOfSizeClosureOfBasicRules,
-    basisSizeRulesOfSizedTransfer, powBoundMonotone, sizeDepth_3, towerZeroLe, valuationIdentityAeval_2,
+    basisSizeRulesOfSizedTransfer, powBoundMonotone, iterate_le_size_depth, towerZeroLe, valuationIdentityAeval_2,
     hPdimTErr, towerFactorialUnfold, towerUnfold⟩
 
 theorem computableCurvesFilter : TowerCondition_2 := (computableCurves compactnessRegSpecialise filterInProof_2 towerGt_2).1

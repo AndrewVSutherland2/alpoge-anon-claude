@@ -143,7 +143,7 @@ theorem submoduleExtLePow {c : ℕ} (hc : 10 ≤ c) {sc : UltrafilterTendstoAtTo
   calc (m : ℝ) * (((κ * (m + 1) : ℕ) : ℝ) * (50 * sc.e + (20 * sc.e + 20 * binEntropyBound t T)))
       = ((m : ℝ) * ((κ * (m + 1) : ℕ) : ℝ)) * (50 * sc.e + (20 * sc.e + 20 * binEntropyBound t T)) := by ring
     _ ≤ T ^ (1 / 1000 : ℝ) * (150 * (T ^ 2)⁻¹) := by
-      have rEqZero : 0 ≤ binEntropyBound t T := Real.sqrt_nonneg _
+      have argumentInProof_438 : 0 ≤ binEntropyBound t T := Real.sqrt_nonneg _
       apply mul_le_mul hcountImpl htermImpl (by linarith) (Real.rpow_nonneg hT0Impl.le _)
     _ ≤ ResidueFamilyEstimates.oneInProof sc 5 := hfin
 

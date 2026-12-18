@@ -135,9 +135,9 @@ theorem zModGt_40 (X : PointHyperplaneModel a) (ι : ℕ ↪ ℕ) :
         ← X.smul_H g _ addIdentityZMod, ← X.smul_H g _ (eventuallyGtAtTopMono 1),
             ← X.smul_H g _ (eventuallyGtAtTopMono 0), ← continuousContinuousEq,
         ← continuousContinuousEq, X.box_H_add_self_left] }
-def finrankBound (X : PointHyperplaneModel a) (ι : ℕ ↪ ℕ) : PointHyperplaneModel (a.comp (valuationEqOne_7 p ι)) := (zModGt_40 X ι).toModel
-@[simp] theorem coeffIdentity_10 (X : PointHyperplaneModel a) (ι i) : (X.finrankBound ι).f i = X.f (ι i) := congrArg X.F (zModIdentity_10 ι i)
-@[simp] theorem finrankBoundIdentity_2 (X : PointHyperplaneModel a) (ι i) : (X.finrankBound ι).h i = X.h (ι i)
+def reindex (X : PointHyperplaneModel a) (ι : ℕ ↪ ℕ) : PointHyperplaneModel (a.comp (valuationEqOne_7 p ι)) := (zModGt_40 X ι).toModel
+@[simp] theorem coeffIdentity_10 (X : PointHyperplaneModel a) (ι i) : (X.reindex ι).f i = X.f (ι i) := congrArg X.F (zModIdentity_10 ι i)
+@[simp] theorem finrankBoundIdentity_2 (X : PointHyperplaneModel a) (ι i) : (X.reindex ι).h i = X.h (ι i)
     := congrArg X.H (finsuppLapplyIdentity ι i)
 theorem smulEqGt (d : ZModSubAppLeComapData a b) (h : d.DifferentiableOnIccCondition X) :
     IsPointHyperplaneModel b (fun v => d.linearMapIff (X.F v)) fun φ => d.linearMapIff (X.H φ) := by
@@ -189,7 +189,7 @@ theorem evalIdentityIdentity_6 (t : ℝ≥0) (X : PointHyperplaneModel a) : (t �
   by_cases hφ : IsNonzeroFinitelySupported p φ
   · rw [smulEqEq, evalIdentityIdentity_20 _ hφ, evalIdentityIdentity_20 _ hφ]; rfl
   · rw [smulEqEq, evalIdentityEqZero_5 _ hφ, evalIdentityEqZero_5 _ hφ, RadialMetricAction.valueEqZero_10]
-theorem finrankBoundIdentity_4 (t : ℝ≥0) (X : PointHyperplaneModel a) (ι) : (t • X).finrankBound ι = t • X.finrankBound ι := rfl
+theorem finrankBoundIdentity_4 (t : ℝ≥0) (X : PointHyperplaneModel a) (ι) : (t • X).reindex ι = t • X.reindex ι := rfl
 theorem Compatible.smul (h : Compatible X Y) (s t : ℝ≥0) : Compatible (s • X) (t • Y) :=
   have k := fun {z} (hz : Y.IsBalancedAt 0 z) => Y.antipodal.smulStepCondition (Y.antipodal.smulStep hz s) t
   ⟨k h.1, k h.2.1, k h.2.2.1, k h.2.2.2⟩
@@ -268,7 +268,7 @@ theorem Compatible.evalIdentity_3 (h : Compatible X Y) : Compatible X.evalIdenti
   rw [Compatible, IsBalancedAt, IsBalancedAt, IsBalancedAt, IsBalancedAt]
   simp only [evalIdentityIdentity, evalIdentityIdentity_3]
   exact ⟨h.2.1.symm, h.1.symm, h.2.2.2.symm, h.2.2.1.symm⟩
-theorem Compatible.finrankBound (h : Compatible X Y) (ι) : Compatible (X.finrankBound ι) (Y.finrankBound ι) := by
+theorem Compatible.reindex (h : Compatible X Y) (ι) : Compatible (X.reindex ι) (Y.reindex ι) := by
   rw [Compatible, IsBalancedAt, IsBalancedAt, IsBalancedAt, IsBalancedAt]
   simp only [coeffIdentity_10, finrankBoundIdentity_2]
   exact ⟨eqOrNeElim_2 h _ _, eqOrNeElim_3 h _ _, eqOrNeElim_2 h _ _, eqOrNeElim_3 h _ _⟩
@@ -459,17 +459,17 @@ theorem differentiableGtEval (h : d.NullCondition X X') (h' : d.NullCondition Z 
     d.NullCondition Y Y' := by
   have kf : X.IsBalancedAt 0 (Z.f 0)
       := by rw [hs.2.1]; exact X.antipodal.stepInProof X.antipodal.constSmul hs.1.symm.1
-  have hMap : X.IsBalancedAt 0 (Z.h 0)
+  have argumentInProof_413 : X.IsBalancedAt 0 (Z.h 0)
       := by rw [hs.2.2]; exact X.antipodal.stepInProof X.antipodal.constSmulConst hs.1.symm.2.1
   exact ⟨by rw [hs'.differentiableGtEval.1, hs.differentiableGtEval.1, h.2, h'.1,
       matrixIdentityConeEq_2 d h.comapBound (eventuallyGtAtTopMono 0) (valueNeZero_137 0) kf],
     by rw [hs'.differentiableGtEval.2, hs.differentiableGtEval.2, h.1, h'.2,
-        matrixIdentityConeEq d h.comapBound (eventuallyGtAtTopMono 0) (valueNeZero_137 0) hMap]⟩
+        matrixIdentityConeEq d h.comapBound (eventuallyGtAtTopMono 0) (valueNeZero_137 0) argumentInProof_413]⟩
 theorem evalIdentity_3 (h : d.NullCondition X X') : (d.finrankBound (rankLeMinpoly p)).NullCondition X.evalIdentity_3 X'.evalIdentity_3 := by
   unfold ZModSubAppLeComapData.NullCondition
   rw [evalIdentityIdentity, evalIdentityIdentity, evalIdentityIdentity_3, evalIdentityIdentity_3, ZModSubAppLeComapData.finrankBoundIdentity_6, ZModSubAppLeComapData.finrankBoundIdentity_6]
   exact ⟨h.2, h.1⟩
-theorem finrankBound (h : d.NullCondition X X') (ι) : (d.finrankBound (valuationEqOne_7 p ι)).NullCondition (X.finrankBound ι) (X'.finrankBound ι) :=
+theorem finrankBound (h : d.NullCondition X X') (ι) : (d.finrankBound (valuationEqOne_7 p ι)).NullCondition (X.reindex ι) (X'.reindex ι) :=
   ⟨by rw [coeffIdentity_10, coeffIdentity_10, ZModSubAppLeComapData.finrankBoundIdentity_6]; exact h.F (valueNeZero_3 _),
     by rw [finrankBoundIdentity_2, finrankBoundIdentity_2, ZModSubAppLeComapData.finrankBoundIdentity_6]; exact h.H (eventuallyGtAtTopMono _)⟩
 end ZModSubAppLeComapData.NullCondition

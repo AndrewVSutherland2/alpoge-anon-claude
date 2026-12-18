@@ -55,10 +55,10 @@ theorem matrixFull (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynom
   obtain ⟨Θ, rfl⟩ : ∃ Θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ, φ = fun i y => Θ y i := ⟨fun y i => φ i y, rfl⟩
   have hMvPolynomialIdentity_24 : ∀ i, (Θ · i) ∈ mvPolynomialInProof_2.minpolyIdentity D := fun i => (psImpl D _ le).1 ⟨_, p1 i⟩
   have f3Impl : ∀ y F, IsFrame D.L D.y₀ y F → Θ y = d F ^ k' • (θ' · F) := fun y F h => funext fun i => (p2 i y F h).symm.trans (mul_comm _ _)
-  have finsuppStrictBound := fun y F h => pow_ne_zero k' (d0 y F h)
+  have argumentInProof_399 := fun y F h => pow_ne_zero k' (d0 y F h)
   have cn : ∀ W ⊆ D.X, cone D.L D.y₀ θ' W = addSubgroupLam W Θ := fun W hW => Set.ext fun x =>
-    ⟨fun ⟨y, a, F, h, s, s0, e⟩ => ⟨y, a, _, div_ne_zero s0 (finsuppStrictBound y F h), by rw [f3Impl y F h, smul_smul, div_mul_cancel₀ _ (finsuppStrictBound y F h)]; exact e⟩,
-      fun ⟨y, a, t, t0, e⟩ => (derivationRatFunc_2 y (hW a)).elim fun F h => ⟨y, a, F, h, _, mul_ne_zero t0 (finsuppStrictBound y F h), by rw [e, f3Impl y F h, smul_smul]; rfl⟩⟩
+    ⟨fun ⟨y, a, F, h, s, s0, e⟩ => ⟨y, a, _, div_ne_zero s0 (argumentInProof_399 y F h), by rw [f3Impl y F h, smul_smul, div_mul_cancel₀ _ (argumentInProof_399 y F h)]; exact e⟩,
+      fun ⟨y, a, t, t0, e⟩ => (derivationRatFunc_2 y (hW a)).elim fun F h => ⟨y, a, F, h, _, mul_ne_zero t0 (argumentInProof_399 y F h), by rw [e, f3Impl y F h, smul_smul]; rfl⟩⟩
   have mem : ∀ y ∈ D.X, Θ y ∈ cone D.L D.y₀ θ' D.X := fun y u => cn _ le_rfl ▸ ⟨y, u, 1, one_ne_zero, (one_smul _ _).symm⟩
   choose α a2 using fun m : Fin r × Fin r => full (fun y => Θ y m.1 * Θ y m.2 ^ l) (mul_mem (hMvPolynomialIdentity_24 m.1) (pow_mem (hMvPolynomialIdentity_24 m.2) l) :) fun γ g y v => by
     have := fun i => (p1 i).2.1 γ g y v

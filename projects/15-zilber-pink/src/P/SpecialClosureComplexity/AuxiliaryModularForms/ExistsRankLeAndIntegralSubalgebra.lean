@@ -7,7 +7,7 @@ namespace PureShimura.AuxiliaryModularForms.A
 open MvPolynomial Module
 
 theorem submoduleInProof_140 {e : ℕ} {R : Type} [CommRing R] [Algebra ℂ R] {V : ℕ → Submodule ℂ R} {x : Fin (e + 1) → R} {δ 𝔇 d}
-    (h : recInl V x δ 𝔇 d) {a w n : ℕ} (finsuppStrictBound : 0 < w) (l : a * w ^ e * (e + 2) ^ (e + 1) ≤ n)
+    (h : recInl V x δ 𝔇 d) {a w n : ℕ} (argumentInProof_399 : 0 < w) (l : a * w ^ e * (e + 2) ^ (e + 1) ≤ n)
     (b : ∀ k n (f : Fin n → R), (∀ i, f i ∈ V k) → LinearIndependent ℂ f → n ≤ a * (w * k + 1) ^ e) :
     CardMonoCondition x (⨆ k, V k : Submodule ℂ R) n := fun f m => by_contra fun c => by
   letI : Algebra (MvPolynomial (Fin (e + 1)) ℂ) R := (aeval x).toRingHom.toAlgebra
@@ -72,7 +72,7 @@ theorem exists_rank_le_and_integral_subalgebra {S : EvenAevalIdentityValuationDa
     exact ⟨δ, (funext fun i => Subtype.ext ((a i).1.trans (dl i).1.symm) : x' = x) ▸ b⟩
   obtain ⟨⟨δ, hLeTransIdentity_32⟩, _, addBound⟩ := And.intro (finrankIdentity_2 _ ⟨lv.1, lv.2.1, le_rfl, expLeNorm⟩) (finrankIdentity_2 _ ⟨lv.1, lv.2.1, expLeNorm, le_rfl⟩)
   have ext : ∀ {a b : subringPadicAlgCl D M w}, (∀ y t, mvPolynomialGerm y t a = mvPolynomialGerm y t b) → a = b := fun e => Subtype.ext (funext fun p => e p.1 p.2)
-  obtain ⟨finsuppStrictBound, w1Impl, -⟩ := logHeightLeFinrank_2 ch
+  obtain ⟨argumentInProof_399, w1Impl, -⟩ := logHeightLeFinrank_2 ch
   obtain ⟨_, Δ, z, hMultiEqMatrix, em, -⟩ := ch.emb
   have argumentInProof_167 : ∀ N, 0 < N → D.subMembership N ≤ D.subMembership 3 → ∀ k n (f : Fin n → subringPadicAlgCl D M w), (∀ i, f i ∈ submoduleInProof_9 M w (D.subMembership N) k) →
       LinearIndependent ℂ f → n ≤ Δ * N ^ D.n ^ 2 * (w * k + 1) ^ W.existsFderivContDiff D := fun N inlInr_2 l k n f m i =>
@@ -83,10 +83,10 @@ theorem exists_rank_le_and_integral_subalgebra {S : EvenAevalIdentityValuationDa
   obtain ⟨I, _, ε, -, ⟨i₀, e₀⟩, epImpl⟩ := inlEqOne (w := w) cn addBound_2 autInProof_2 ⟨lv.1, lv.2.1, expLeNorm, le_rfl⟩
   have en := (finrankDivLeSelfLe D).trans totalDegreeIffEval
   have y2 := valueEqZero_22.2.1
-  refine ⟨Δ * 3 ^ D.n ^ 2 * w ^ W.existsFderivContDiff D * (W.existsFderivContDiff D + 2) ^ (W.existsFderivContDiff D + 1), le_trans ?_ (hc Y y2), fun f _ => submoduleInProof_140 hLeTransIdentity_32 finsuppStrictBound ?_
+  refine ⟨Δ * 3 ^ D.n ^ 2 * w ^ W.existsFderivContDiff D * (W.existsFderivContDiff D + 2) ^ (W.existsFderivContDiff D + 1), le_trans ?_ (hc Y y2), fun f _ => submoduleInProof_140 hLeTransIdentity_32 argumentInProof_399 ?_
     (argumentInProof_167 M lv.1 expLeNorm) f fun _ => (autInProof_2 D M w).2.2.1.ge trivial, (⨆ k, submoduleInProof_9 M w (D.subMembership 3) k).toSubalgebra
       (Submodule.mem_iSup_of_mem 0 addBound.grImpl.1) fun a b u v => ?_, fun i => Submodule.mem_iSup_of_mem 1 (addBound.grImpl.2.1 i),
-    submoduleInProof_140 addBound finsuppStrictBound le_rfl (argumentInProof_167 3 three_pos le_rfl), fun k r m => ?_⟩
+    submoduleInProof_140 addBound argumentInProof_399 le_rfl (argumentInProof_167 3 three_pos le_rfl), fun k r m => ?_⟩
   · push_cast
     exact mul_le_mul (mul_le_mul (by gcongr; norm_num) ((pow_le_pow_left₀ w.cast_nonneg w1Impl _).trans
       (pow_le_pow_right₀ (by linarith) en)) (by positivity) (by positivity)) (by exact_mod_cast pow_le_pow (by omega) (by omega) (by omega))

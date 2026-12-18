@@ -6,7 +6,7 @@ noncomputable section
 namespace PureShimura.GaloisRepresentations.subgroupInProof_6
 open Matrix PureShimura.L PureShimura.E.IsRegularIsAdicCompleteCondition Module Filter NumberField
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof)
-open E (snocLast canonicalHeights_3 CoreConditionGeneralPosition EqvSymCondition)
+open E (snocLast canonicalHeights_3 CoreConditionGeneralPosition ChebotarevBound)
 open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (valuationSubringInProof subringInProof_5)
 open InvariantKernel (matrixInProof_8)
@@ -14,7 +14,7 @@ open A (normIff normBoundInProof_3 adjugateMatrixIffNorm adjoinLeSubmodule norma
 open B (matrixIff_2 existsNumberFieldFinrank)
 variable {l : ℕ} [Fact l.Prime] {D : Dt} {𝔱 V : CoeffConstantZeroCondition D.n} {N d : ℕ} {z : MatrixMvPolynomialCondition D.n ℤ} {f : Polynomial ℤ}
 
-theorem valuationBound_5 (chartAtEqFderiv : EqvSymCondition → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (oneIdentity_20 : PrimeNumberFieldCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (jd : RangeFilterMatrixCondition) (wf : ArithmeticBoundConditionCondition) (prodEqZero : MatrixPrimeCondition) (genIdentity : SubfieldSubringCondition) (st : ValuationConditionLieCondition) (ta : subalgebraExpSym) (submoduleInProof_140 : DifferentiableDimCondition)
+theorem valuationBound_5 (chartAtEqFderiv : ChebotarevBound → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (oneIdentity_20 : PrimeNumberFieldCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (jd : RangeFilterMatrixCondition) (wf : ArithmeticBoundConditionCondition) (prodEqZero : MatrixPrimeCondition) (genIdentity : SubfieldSubringCondition) (st : ValuationConditionLieCondition) (ta : subalgebraExpSym) (submoduleInProof_140 : DifferentiableDimCondition)
     (sl : MvPolynomialSubgroupCondition) (submodulePderivGt : DiagonalFMembershipSubalgebra) (morSubalgebraEndGt : AdicIndexBounds.IntermediateFieldIsAlgClosed) (S : EvenAevalIdentityValuationData) : FrobeniusLevelBoundStep S := by
   intro ch ty fixedFieldMemIcc f₀ D
   obtain ⟨c₁, ch⟩ := chartAtEqFderiv ch

@@ -37,8 +37,8 @@ theorem oneLeMatrixIdentity (k H : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (E : h.Su
   have hlen := IsGaloisSuffixConsTheory.mulLeIoc h z b
   rw [hrange] at hstepImpl
   push_cast at hstepImpl
-  have differentiableOnEqExp : Real.log (2 * (2 * (b : ℝ))) = Real.log (4 * b) := by ring_nf
-  rw [differentiableOnEqExp] at hstepImpl
+  have argumentInProof_397 : Real.log (2 * (2 * (b : ℝ))) = Real.log (4 * b) := by ring_nf
+  rw [argumentInProof_397] at hstepImpl
   have hb0Impl : (0 : ℝ) ≤ b := by positivity
   have hm := mul_le_mul_of_nonneg_left hlen (by positivity : (0 : ℝ) ≤ C * (2 * b))
   linarith

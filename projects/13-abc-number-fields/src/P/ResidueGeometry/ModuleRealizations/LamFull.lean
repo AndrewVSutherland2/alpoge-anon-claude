@@ -49,16 +49,16 @@ theorem matrixFinrank_2 [NeZero p] (y : WittVectorSubfieldCarrier p) : Orthonorm
 
 variable [NeZero p] {W : ResidueGeometry.ResidueGaussianGeometry p} {n : ℕ} {ξ : SubmoduleZModCarrier W n}
   {V : Bool → MixedSampleSpace → ZMod (p ^ n)}
-  {L : ZMod (p ^ n) → MatrixZModCondition W.M}
+  {L : ZMod (p ^ n) → OppositeFiltrationPair W.M}
 
 theorem atTopGtProd (hU : ZModMatrixFinrankCondition ξ V L) (a : Unit × Fin n → ℝ≥0)
     (l : List (ZMod (p ^ n) × PrimeFieldClosure p)) (y : WittVectorSubfieldCarrier p) :
-    ∃ c : ℝ, ∀ᶠ D in atTop, CondSuccCondition (subgroupSub (l.map fun q => torUnits L D q.1 (subfieldInProof_7 D q.2)).prod • ξ V
+    ∃ c : ℝ, ∀ᶠ D in atTop, ShiftClose (subgroupSub (l.map fun q => torUnits L D q.1 (subfieldInProof_7 D q.2)).prod • ξ V
         (matrixFinrank y) a)
       (ξ V (matrixFinrank (y + (l.map fun q => WittVector.teichmuller p q.2 * (q.1.val : WittVectorSubfieldCarrier p)).sum)) a)
           (c / (p : ℝ) ^ D) := by
   induction l generalizing y with
-  | nil => exact ⟨0, .of_forall fun D => by simpa using CondSuccCondition.reflImpl _ le_rfl⟩
+  | nil => exact ⟨0, .of_forall fun D => by simpa using ShiftClose.reflImpl _ le_rfl⟩
   | cons q l ih =>
     obtain ⟨c₁, h₁⟩ := ih y
     obtain ⟨c₂, h₂⟩ := hU q.1 q.2 (y + (l.map fun q =>
@@ -144,13 +144,13 @@ theorem lamToNat : LamSubfieldCondition_2 := by
   let i : Bool ↪ ℕ := ⟨Bool.toNat, fun a b h => by cases a <;> cases b <;> simp_all⟩
   obtain ⟨N, hN, up, totalDegreeIffEval⟩ := hξ.1.2 ι i false (fun k => if k then z else 1) rfl
   have hNX : N = (X.finsuppEqAdd z).map hφ := by
-    refine MatrixZModCondition.ext ?_ ?_
+    refine OppositeFiltrationPair.ext ?_ ?_
     · rw [up]
       change _ = isHomogeneousInProof hφ (X.finsuppEqAdd z).up
       rw [SubfieldActSubgroupZModModulesData.algebraMapEqFinrank, isHomogeneousInProof, val _ (.inl (submoduleFgSpanSingleton _ _)), submoduleSubfieldEqAevalIdentity]
       rfl
     · rw [totalDegreeIffEval]
-      change _ = isHomogeneousInProof hφ (X.finsuppEqAdd z).totalDegreeIffEval
+      change _ = isHomogeneousInProof hφ (X.finsuppEqAdd z).down
       rw [SubfieldActSubgroupZModModulesData.stabEq_2, isHomogeneousInProof, val _ (.inr (filterUpwardsEventuallyNeAtTop _ _))]
       rfl
   rw [← hNX, ← updateEqSubmoduleZMod ι z]

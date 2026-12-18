@@ -75,11 +75,11 @@ theorem uniformPoints_55 (uniformBounds_42 : UniformBounds.BoxConditionBoxCondit
   have := zeroLocusGt k F
   let _ : Algebra AlgebraicClosureCarrier F := ((algebraMap k F).comp (algebraMap AlgebraicClosureCarrier k)).toAlgebra
   have : IsScalarTower AlgebraicClosureCarrier k F := .of_algebraMap_eq fun _ => rfl
-  have submoduleZMod_2 : IntermediateFieldCharZeroCondition k F := by
+  have argumentInProof_439 : IntermediateFieldCharZeroCondition k F := by
     obtain ⟨_, _, _, _, _, _, _, _, T, -⟩ := powBoundCastInjective
     exact T.fg
   have ptsImage := UniformBounds.IntermediateFieldCharZeroCondition.top F submoduleZMod.fg
-  obtain ⟨β, _, s, existsSubalgebraIsAlgebraic⟩ := UniformBounds.StopLinTheory.existsIsTranscendenceBasis (fkImpl.trans submoduleZMod_2)
+  obtain ⟨β, _, s, existsSubalgebraIsAlgebraic⟩ := UniformBounds.StopLinTheory.existsIsTranscendenceBasis (fkImpl.trans argumentInProof_439)
   have := Fintype.ofFinite β
   refine ⟨fun injectiveIdentity => ?_, fun ι κ _ _ b g w m m0 hb hh => ?_⟩
   · let v : Empty → M := Empty.elim

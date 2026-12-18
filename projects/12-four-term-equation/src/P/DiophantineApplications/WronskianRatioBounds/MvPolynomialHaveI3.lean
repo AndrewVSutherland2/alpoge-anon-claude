@@ -4,34 +4,34 @@ noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
 open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
-theorem eqOrNeNeZeroIffEq {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} (S : DualNumberInProof 2 K F D) (e : S.Dir)
-    {g : F} (h : primrecSucc (S.w e g) = 0) : S.w e g = S.finsuppStrictBound g := by
+theorem eqOrNeNeZeroIffEq {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} (S : DirectionalSystem 2 K F D) (e : S.Dir)
+    {g : F} (h : ord (S.w e g) = 0) : S.w e g = S.baseValuation g := by
   rcases eq_or_ne g 0 with rfl | g0Impl
   · simp
   · have b1Impl := (S.w e).ne_zero_iff.2 g0Impl
-    have b2Impl := S.finsuppStrictBound.ne_zero_iff.2 g0Impl
-    exact le_antisymm ((multiplicativeIff b1Impl b2Impl).2 (Or.inr ⟨S.size _ _, by rw [h, S.hPrimrecSuccEqZero]⟩))
-      ((multiplicativeIff b2Impl b1Impl).2 (Or.inr ⟨(S.size _ _).symm, by rw [h, S.hPrimrecSuccEqZero]⟩))
+    have b2Impl := S.baseValuation.ne_zero_iff.2 g0Impl
+    exact le_antisymm ((multiplicativeIff b1Impl b2Impl).2 (Or.inr ⟨S.size _ _, by rw [h, S.ord_baseValuation_eq_zero]⟩))
+      ((multiplicativeIff b2Impl b1Impl).2 (Or.inr ⟨(S.size _ _).symm, by rw [h, S.ord_baseValuation_eq_zero]⟩))
 
 theorem valuationCondition_19 : binaryPolynomialBinaryPolynomial_4.ValuationCondition := by
   rintro K F _ _ _ _ _ D S G EvalEvalCondition ⟨d0⟩
   by_contra h
-  have supportLeLog : ∀ d, ∃ g ∈ G, primrecSucc (S.w d g) ≠ 0 := fun d => by_contra fun b =>
+  have supportLeLog : ∀ d, ∃ g ∈ G, ord (S.w d g) ≠ 0 := fun d => by_contra fun b =>
     h ⟨d, fun g hg => by_contra fun z => b ⟨g, hg, z⟩⟩
   haveI : Finite S.Dir := Set.finite_univ_iff.1 ((G.finite_toSet.biUnion fun g _ => S.fin g).subset fun d _ => by
     obtain ⟨g, hg, b⟩ := supportLeLog d
     exact Set.mem_biUnion hg b)
   haveI := Fintype.ofFinite S.Dir
-  have cc : ∀ d (c : K), S.w d (algebraMap K F c) = S.finsuppStrictBound (algebraMap K F c) := fun d c => eqOrNeNeZeroIffEq S d (S.const d c)
-  have notBallCountable : ∀ f, S.finsuppStrictBound f = 1 → S.w d0 f ≠ 1 → ∃ d, 1 < S.w d f := fun f f1 f2 => by_contra fun b => by
+  have cc : ∀ d (c : K), S.w d (algebraMap K F c) = S.baseValuation (algebraMap K F c) := fun d c => eqOrNeNeZeroIffEq S d (S.const d c)
+  have notBallCountable : ∀ f, S.baseValuation f = 1 → S.w d0 f ≠ 1 → ∃ d, 1 < S.w d f := fun f f1 f2 => by_contra fun b => by
     obtain ⟨c, hc⟩ := S.regular f fun d => le_of_not_gt fun z => b ⟨d, z⟩
     have c1 : S.w d0 (algebraMap K F c) = 1 := by
-      rw [cc, ← f1]; exact S.finsuppStrictBound.map_eq_of_sub_lt (by rwa [Valuation.map_sub_swap, f1])
+      rw [cc, ← f1]; exact S.baseValuation.map_eq_of_sub_lt (by rwa [Valuation.map_sub_swap, f1])
     exact f2 (((S.w d0).map_eq_of_sub_lt ((oneStrictBound_2 S d0 hc).trans_eq c1.symm)).trans c1)
-  obtain ⟨r, r1, r2⟩ : ∃ r, S.finsuppStrictBound r = 1 ∧ S.w d0 r ≠ 1 := by
+  obtain ⟨r, r1, r2⟩ : ∃ r, S.baseValuation r = 1 ∧ S.w d0 r ≠ 1 := by
     obtain ⟨g, hg, b⟩ := supportLeLog d0
     obtain ⟨c, hc⟩ := S.scale g
-    have c0 : S.finsuppStrictBound (algebraMap K F c) ≠ 0 := hc ▸ S.finsuppStrictBound.ne_zero_iff.2 fun z => EvalEvalCondition (z ▸ hg)
+    have c0 : S.baseValuation (algebraMap K F c) ≠ 0 := hc ▸ S.baseValuation.ne_zero_iff.2 fun z => EvalEvalCondition (z ▸ hg)
     refine ⟨g / algebraMap K F c, by rw [map_div₀, hc, div_self c0], fun z => b ?_⟩
     rw [map_div₀, div_eq_one_iff_eq ((cc d0 c).trans_ne c0)] at z
     rw [z, S.const]
@@ -41,7 +41,7 @@ theorem valuationCondition_19 : binaryPolynomialBinaryPolynomial_4.ValuationCond
   replace h2 : S.w d2 r ≤ 1 := le_of_not_gt fun z => h2.not_ge (inv_le_one_of_one_le₀ z.le)
   obtain ⟨c, c1, c3Impl⟩ : ∃ c : S.Dir → K, (∀ d e, S.w e (algebraMap K F (c d)) ≤ 1) ∧
       ∀ d, S.w d r ≤ 1 → S.w d (r - algebraMap K F (c d)) < 1 := by
-    have : ∀ d, ∃ c : K, S.finsuppStrictBound (algebraMap K F c) ≤ 1 ∧ (S.w d r ≤ 1 → S.w d (r - algebraMap K F c) < 1) := fun d => by
+    have : ∀ d, ∃ c : K, S.baseValuation (algebraMap K F c) ≤ 1 ∧ (S.w d r ≤ 1 → S.w d (r - algebraMap K F c) < 1) := fun d => by
       by_cases b : S.w d r ≤ 1
       · obtain ⟨c, hc⟩ := S.value d r b
         refine ⟨c, ?_, fun _ => hc⟩
@@ -70,7 +70,7 @@ theorem valuationCondition_19 : binaryPolynomialBinaryPolynomial_4.ValuationCond
   exact b2Impl.false
 
 theorem maxIdentity_51 {F : Type} [Field F] {w : Valuation F Γ} {a : Fin 4 → F} {ζ : F} (hPowIdentity_39 : ζ ^ 8 = -1)
-    (notBallCountable : ∀ q, ¬ FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.subMemSubmodule a ζ q) < 1) (i j : Fin 4) (h : i ≠ j) : max (w (a i)) (w (a j)) = maxCoordinateValuation w a := by
+    (notBallCountable : ∀ q, ¬ FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.orientedPairingTuple a ζ q) < 1) (i j : Fin 4) (h : i ≠ j) : max (w (a i)) (w (a j)) = maxCoordinateValuation w a := by
   have wz : ∀ x, w (ζ * x) = w x := fun x => by
     rw [map_mul, (pow_eq_one_iff_of_nonneg zero_le' (by norm_num : 8 ≠ 0)).1 (show w ζ ^ 8 = 1 by
       rw [← map_pow, hPowIdentity_39, Valuation.map_neg, map_one]), one_mul]
@@ -110,8 +110,8 @@ theorem mvPolynomialHaveI (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMe
     ⟨fun i => D (a i) / (a i * algebraMap K F mvPolynomialInProof), fun i j => by
       have := hs.ne i; have := hs.ne j
       rw [la, coordinateWronskian]; field_simp⟩
-  have up : ∀ d i, S.w d (a i) = maxCoordinateValuation (S.w d) a → S.finsuppStrictBound (a i) = maxCoordinateValuation S.finsuppStrictBound a := fun d i h => by
-    obtain ⟨k, hk⟩ := existsExistsMemEqSupUniv S.finsuppStrictBound a
+  have up : ∀ d i, S.w d (a i) = maxCoordinateValuation (S.w d) a → S.baseValuation (a i) = maxCoordinateValuation S.baseValuation a := fun d i h => by
+    obtain ⟨k, hk⟩ := existsExistsMemEqSupUniv S.baseValuation a
     exact le_antisymm (leSupMemUnivLe_2 _ _ _) (hk ▸ lamLeB S d (h ▸ leSupMemUnivLe_2 _ _ _))
   have P := fun d => p1 K F D _ _ a _ X (oneStrictBound_2 S d normBoundInProof_5) hPowIdentity_39 hs (hO d)
   have hValuePos_12 : ∀ d m, S.w d (a m) ≠ maxCoordinateValuation (S.w d) a → ∀ i, i ≠ m → S.w d (a i) = maxCoordinateValuation (S.w d) a := fun d m h i hi => by
@@ -129,68 +129,68 @@ theorem mvPolynomialHaveI (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMe
       rw [maxWronskianRatio, div_eq_mul_inv, div_eq_mul_inv]
       exact mul_le_mul' (Finset.le_sup (f := fun q : Fin 4 × Fin 4 => S.w d (coordinateWronskian D a q.1 q.2))
         (Finset.mem_univ (i, j))) le_rfl
-  have reg : ∀ f, (∀ d, S.w d f ≤ 1) → ∃ c : K, ‖c‖ ≤ 1 ∧ S.finsuppStrictBound (f - algebraMap K F c) < 1 := fun f h => by
+  have reg : ∀ f, (∀ d, S.w d f ≤ 1) → ∃ c : K, ‖c‖ ≤ 1 ∧ S.baseValuation (f - algebraMap K F c) < 1 := fun f h => by
     obtain ⟨c, hc⟩ := S.regular f h
     obtain ⟨d⟩ := hd
-    have := S.finsuppStrictBound.map_sub_le ((lamLeB S (h := 1) d ((h d).trans (map_one _).ge)).trans (map_one _).le) hc.le
+    have := S.baseValuation.map_sub_le ((lamLeB S (h := 1) d ((h d).trans (map_one _).ge)).trans (map_one _).le) hc.le
     rw [sub_sub_cancel] at this
     exact ⟨c, by simpa using (hN c 1).1 (by simpa using this), hc⟩
-  have fin : ∀ (b : Fin 4) (x y : K), ‖x‖ ≤ 1 → ‖y‖ ≤ 1 → (∀ i, S.finsuppStrictBound (a i) = maxCoordinateValuation S.finsuppStrictBound a →
-      S.finsuppStrictBound (θ i - θ b - algebraMap K F (![x + y, x, y, 0] i - ![x + y, x, y, 0] b)) < 1) →
-      ∃ polynomialMvPolynomial : Fin 4 → K, polynomialMvPolynomial 3 = 0 ∧ polynomialMvPolynomial 0 = polynomialMvPolynomial 1 + polynomialMvPolynomial 2 ∧ (∀ i, ‖polynomialMvPolynomial i‖ ≤ 1) ∧ AlgebraMapMvPolynomialCondition D a mvPolynomialInProof polynomialMvPolynomial S.finsuppStrictBound ∧
+  have fin : ∀ (b : Fin 4) (x y : K), ‖x‖ ≤ 1 → ‖y‖ ≤ 1 → (∀ i, S.baseValuation (a i) = maxCoordinateValuation S.baseValuation a →
+      S.baseValuation (θ i - θ b - algebraMap K F (![x + y, x, y, 0] i - ![x + y, x, y, 0] b)) < 1) →
+      ∃ polynomialMvPolynomial : Fin 4 → K, polynomialMvPolynomial 3 = 0 ∧ polynomialMvPolynomial 0 = polynomialMvPolynomial 1 + polynomialMvPolynomial 2 ∧ (∀ i, ‖polynomialMvPolynomial i‖ ≤ 1) ∧ AlgebraMapMvPolynomialCondition D a mvPolynomialInProof polynomialMvPolynomial S.baseValuation ∧
         ∀ d, AlgebraMapMvPolynomialCondition D a mvPolynomialInProof polynomialMvPolynomial (S.w d) := fun b x y hx hy h => by
-    have s0 : AlgebraMapMvPolynomialCondition D a mvPolynomialInProof ![x + y, x, y, 0] S.finsuppStrictBound := fun i j hi hj => by
+    have s0 : AlgebraMapMvPolynomialCondition D a mvPolynomialInProof ![x + y, x, y, 0] S.baseValuation := fun i j hi hj => by
       rw [hθ]
-      convert S.finsuppStrictBound.map_sub_lt (h j hj) (h i hi) using 2
+      convert S.baseValuation.map_sub_lt (h j hj) (h i hi) using 2
       simp only [map_sub]; ring
     refine ⟨_, rfl, rfl, fun i => ?_, s0, fun d i j hi hj => oneStrictBound_2 S d (s0 i j (up d i hi) (up d j hj))⟩
     fin_cases i
     exacts [(IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx hy), hx, hy, norm_zero.trans_le zero_le_one]
   have submatrixIdentity_3 : ∀ {x y : K}, ‖x‖ ≤ 1 → ‖y‖ ≤ 1 → ‖x - y‖ ≤ 1 := fun hx hy => by
     rw [sub_eq_add_neg]; exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hx (by rwa [norm_neg]))
-  have coeffIffRange : ∀ m, S.finsuppStrictBound (a m) ≠ maxCoordinateValuation S.finsuppStrictBound a → ∀ i j, i ≠ m → j ≠ m →
-      ∃ c : K, ‖c‖ ≤ 1 ∧ S.finsuppStrictBound (θ j - θ i - algebraMap K F c) < 1 := fun m h i j hi hj =>
+  have coeffIffRange : ∀ m, S.baseValuation (a m) ≠ maxCoordinateValuation S.baseValuation a → ∀ i j, i ≠ m → j ≠ m →
+      ∃ c : K, ‖c‖ ≤ 1 ∧ S.baseValuation (θ j - θ i - algebraMap K F c) < 1 := fun m h i j hi hj =>
     reg _ fun d => le d i j (hValuePos_12 d m (fun z => h (up d m z)) i hi) (hValuePos_12 d m (fun z => h (up d m z)) j hj)
   have four : ∀ {P : Fin 4 → Prop}, P 0 → P 1 → P 2 → P 3 → ∀ i, P i := fun a b c d i => by
     fin_cases i
     exacts [a, b, c, d]
-  by_cases h0 : S.finsuppStrictBound (a 0) = maxCoordinateValuation S.finsuppStrictBound a
+  by_cases h0 : S.baseValuation (a 0) = maxCoordinateValuation S.baseValuation a
   swap
   · obtain ⟨x, hx, e1⟩ := coeffIffRange 0 h0 3 1 (by decide) (by decide)
     obtain ⟨y, hy, e2⟩ := coeffIffRange 0 h0 3 2 (by decide) (by decide)
     exact fin 3 x y hx hy (four (fun z => (h0 z).elim) (fun _ => by simpa using e1) (fun _ => by simpa using e2)
       fun _ => by simp)
-  by_cases h1 : S.finsuppStrictBound (a 1) = maxCoordinateValuation S.finsuppStrictBound a
+  by_cases h1 : S.baseValuation (a 1) = maxCoordinateValuation S.baseValuation a
   swap
   · obtain ⟨x, hx, e1⟩ := coeffIffRange 1 h1 3 0 (by decide) (by decide)
     obtain ⟨y, hy, e2⟩ := coeffIffRange 1 h1 3 2 (by decide) (by decide)
     exact fin 3 (x - y) y (submatrixIdentity_3 hx hy) hy (four (fun _ => by simpa using e1) (fun z => (h1 z).elim)
       (fun _ => by simpa using e2) fun _ => by simp)
-  by_cases h2' : S.finsuppStrictBound (a 2) = maxCoordinateValuation S.finsuppStrictBound a
+  by_cases h2' : S.baseValuation (a 2) = maxCoordinateValuation S.baseValuation a
   swap
   · obtain ⟨x, hx, e1⟩ := coeffIffRange 2 h2' 3 0 (by decide) (by decide)
     obtain ⟨y, hy, e2⟩ := coeffIffRange 2 h2' 3 1 (by decide) (by decide)
     exact fin 3 y (x - y) hy (submatrixIdentity_3 hx hy) (four (fun _ => by simpa using e1) (fun _ => by simpa using e2)
       (fun z => (h2' z).elim) fun _ => by simp)
-  by_cases h3 : S.finsuppStrictBound (a 3) = maxCoordinateValuation S.finsuppStrictBound a
+  by_cases h3 : S.baseValuation (a 3) = maxCoordinateValuation S.baseValuation a
   swap
   · obtain ⟨x, hx, e1⟩ := coeffIffRange 3 h3 0 2 (by decide) (by decide)
     obtain ⟨y, hy, e2⟩ := coeffIffRange 3 h3 0 1 (by decide) (by decide)
     refine fin 0 (-x) (-y) (by rwa [norm_neg]) (by rwa [norm_neg]) (four (fun _ => by simp) (fun _ => ?_) (fun _ => ?_)
       fun z => (h3 z).elim)
-    · exact (congrArg (fun c => S.finsuppStrictBound (θ 1 - θ 0 - algebraMap K F c)) (show -x - (-x + -y) = y by ring)).trans_lt e2
-    · exact (congrArg (fun c => S.finsuppStrictBound (θ 2 - θ 0 - algebraMap K F c)) (show -y - (-x + -y) = x by ring)).trans_lt e1
-  have ga : S.finsuppStrictBound (θ 1 - θ 0 + (θ 3 - θ 2)) < 1 := by
+    · exact (congrArg (fun c => S.baseValuation (θ 1 - θ 0 - algebraMap K F c)) (show -x - (-x + -y) = y by ring)).trans_lt e2
+    · exact (congrArg (fun c => S.baseValuation (θ 2 - θ 0 - algebraMap K F c)) (show -y - (-x + -y) = x by ring)).trans_lt e1
+  have ga : S.baseValuation (θ 1 - θ 0 + (θ 3 - θ 2)) < 1 := by
     obtain ⟨e, he⟩ := valuationCondition_19 K F D S (Finset.univ.image a) (by simpa using hs.ne) hd
     have al : ∀ i, S.w e (a i) = maxCoordinateValuation (S.w e) a := fun i => by
       obtain ⟨k, hk⟩ := existsExistsMemEqSupUniv (S.w e) a
       rw [← hk, eqOrNeNeZeroIffEq S e (he (a i) (by simp)), eqOrNeNeZeroIffEq S e (he (a k) (by simp)),
-        four (P := fun i => S.finsuppStrictBound (a i) = maxCoordinateValuation S.finsuppStrictBound a) h0 h1 h2' h3 i,
-        four (P := fun i => S.finsuppStrictBound (a i) = maxCoordinateValuation S.finsuppStrictBound a) h0 h1 h2' h3 k]
+        four (P := fun i => S.baseValuation (a i) = maxCoordinateValuation S.baseValuation a) h0 h1 h2' h3 i,
+        four (P := fun i => S.baseValuation (a i) = maxCoordinateValuation S.baseValuation a) h0 h1 h2' h3 k]
     have b := (p2 K F D _ _ a _ X (oneStrictBound_2 S e normBoundInProof_5) hPowIdentity_39 hs (hO e) al).2.2
     rw [← hk, ← eqOrNeNeZeroIffEq S e (S.const e mvPolynomialInProof), ← map_pow, ← map_mul] at b
     replace b := lamLeB S e b
-    have q := zero_lt_iff.2 (S.finsuppStrictBound.ne_zero_iff.2 (pow_ne_zero 2 hAlgebraMapDistinct_12))
+    have q := zero_lt_iff.2 (S.baseValuation.ne_zero_iff.2 (pow_ne_zero 2 hAlgebraMapDistinct_12))
     rw [map_mul, ← div_le_iff₀ q, ← map_div₀, ← div_pow, add_div, hθ, hθ, map_pow] at b
     exact (pow_lt_one_iff_of_nonneg zero_le' two_ne_zero).1 (b.trans_lt normBoundInProof_5)
   have both : ∀ d, S.w d (θ 1 - θ 3) ≤ 1 ∧ S.w d (θ 2 - θ 3) ≤ 1 := fun d => by
@@ -215,8 +215,8 @@ theorem mvPolynomialHaveI (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMe
   obtain ⟨x, hx, e1⟩ := reg _ fun d => (both d).1
   obtain ⟨y, hy, e2⟩ := reg _ fun d => (both d).2
   refine fin 3 x y hx hy (four (fun _ => ?_) (fun _ => by simpa using e1) (fun _ => by simpa using e2) fun _ => by simp)
-  have y1Impl : S.finsuppStrictBound (algebraMap K F y) ≤ 1 := by simpa using (hN y 1).2 (by simpa using hy)
-  refine (congrArg S.finsuppStrictBound ?_).trans_lt (S.finsuppStrictBound.map_sub_lt (S.finsuppStrictBound.map_sub_lt (S.finsuppStrictBound.map_sub_lt e1 e2) ga) (valuationLtOne_16 normBoundInProof_5 y1Impl))
+  have y1Impl : S.baseValuation (algebraMap K F y) ≤ 1 := by simpa using (hN y 1).2 (by simpa using hy)
+  refine (congrArg S.baseValuation ?_).trans_lt (S.baseValuation.map_sub_lt (S.baseValuation.map_sub_lt (S.baseValuation.map_sub_lt e1 e2) ga) (valuationLtOne_16 normBoundInProof_5 y1Impl))
   show θ 0 - θ 3 - algebraMap K F (x + y - 0) = _
   rw [sub_zero, map_add]; ring
 

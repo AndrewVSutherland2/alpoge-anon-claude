@@ -181,9 +181,9 @@ theorem detLeLog {n d : ℕ} {J : ℝ} (hJImpl : 1 ≤ J) (hF : finrank ℚ F �
   obtain ⟨gam_3, hasCompactSupportInProof_5, -, hBd, hS, hSB⟩ := hAB
   have hd : (finrank ℚ F : ℝ) ≤ n := by exact_mod_cast hF
   have hN : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-  have differentiableOnEqExp : log ((n : ℝ) + 1) ≤ n := by linarith [log_le_sub_one_of_pos (by linarith : (0 : ℝ) < n + 1)]
+  have argumentInProof_397 : log ((n : ℝ) + 1) ≤ n := by linarith [log_le_sub_one_of_pos (by linarith : (0 : ℝ) < n + 1)]
   have hLogNonneg : 0 ≤ log ((n : ℝ) + 1) := log_nonneg (by linarith)
-  have hl : (finrank ℚ F : ℝ) * log (n + 1) ≤ n * n := mul_le_mul hd differentiableOnEqExp hLogNonneg hN
+  have hl : (finrank ℚ F : ℝ) * log (n + 1) ≤ n * n := mul_le_mul hd argumentInProof_397 hLogNonneg hN
   have hl2Impl : (finrank ℚ F : ℝ) * log 2 ≤ n := by
     nlinarith [log_two_lt_d9, log_nonneg (by norm_num : (1 : ℝ) ≤ 2), Nat.cast_nonneg (α := ℝ) (finrank ℚ F)]
   set Q := (finrank ℚ F : ℝ) * log (n + 1) + (n + 1) * (J + n * (n * J)) with hQ
@@ -317,20 +317,20 @@ end Data
 theorem sqrtLeExp {G G' : ℕ → ℕ} (hG : Lift G G') (n : ℕ) :
     n * n + 16 * n ^ 3 * G (32 * (n + 1) ^ 4 * (n + 1)) ≤ G' n := by
   have h := hG.1
-  have a2 : n + 2 ≤ G^[2] n := h.addLeMax 2 n
+  have a2 : n + 2 ≤ G^[2] n := h.add_le_iterate 2 n
   have k2Impl : 1000 ≤ G^[2] n := h.powBoundInProof_7 n
-  have p3Impl : (n + 1) ^ 4 ≤ G^[3] n := h.derivIdealSheafIterate_pow_le (by omega : n + 1 ≤ G^[2] n) (by omega : 4 ≤ G^[2] n)
+  have p3Impl : (n + 1) ^ 4 ≤ G^[3] n := h.pow_le_iterate_succ (by omega : n + 1 ≤ G^[2] n) (by omega : 4 ≤ G^[2] n)
   have modelInProof : 32 * (n + 1) ^ 4 ≤ G^[4] n :=
-    h.mulLeMax (h.up (by omega : 32 ≤ G^[2] n) (by norm_num : 2 ≤ 3)) p3Impl
+    h.mul_le_iterate_succ (h.up (by omega : 32 ≤ G^[2] n) (by norm_num : 2 ≤ 3)) p3Impl
   have sizeInProof : 32 * (n + 1) ^ 4 * (n + 1) ≤ G^[5] n :=
-    h.mulLeMax modelInProof (h.up (by omega : n + 1 ≤ G^[2] n) (by norm_num : 2 ≤ 4))
+    h.mul_le_iterate_succ modelInProof (h.up (by omega : n + 1 ≤ G^[2] n) (by norm_num : 2 ≤ 4))
   have liftExistsNatGe : G (32 * (n + 1) ^ 4 * (n + 1)) ≤ G^[6] n := h.powBoundInProof_4 sizeInProof
-  have c3Impl : n ^ 3 ≤ G^[3] n := h.derivIdealSheafIterate_pow_le (by omega : n ≤ G^[2] n) (by omega : 3 ≤ G^[2] n)
-  have ofNatCond : 16 * n ^ 3 ≤ G^[4] n := h.mulLeMax (h.up (by omega : 16 ≤ G^[2] n) (by norm_num : 2 ≤ 3)) c3Impl
+  have c3Impl : n ^ 3 ≤ G^[3] n := h.pow_le_iterate_succ (by omega : n ≤ G^[2] n) (by omega : 3 ≤ G^[2] n)
+  have ofNatCond : 16 * n ^ 3 ≤ G^[4] n := h.mul_le_iterate_succ (h.up (by omega : 16 ≤ G^[2] n) (by norm_num : 2 ≤ 3)) c3Impl
   have dvdRflMk : 16 * n ^ 3 * G (32 * (n + 1) ^ 4 * (n + 1)) ≤ G^[7] n :=
-    h.mulLeMax (h.up ofNatCond (by norm_num : 4 ≤ 6)) liftExistsNatGe
-  have s3Impl : n * n ≤ G^[3] n := h.mulLeMax (by omega : n ≤ G^[2] n) (by omega : n ≤ G^[2] n)
-  exact hG.le (h.add_memInProof (h.up s3Impl (by norm_num : 3 ≤ 7)) dvdRflMk) (by norm_num)
+    h.mul_le_iterate_succ (h.up ofNatCond (by norm_num : 4 ≤ 6)) liftExistsNatGe
+  have s3Impl : n * n ≤ G^[3] n := h.mul_le_iterate_succ (by omega : n ≤ G^[2] n) (by omega : n ≤ G^[2] n)
+  exact hG.le (h.add_le_iterate_succ (h.up s3Impl (by norm_num : 3 ≤ 7)) dvdRflMk) (by norm_num)
 
 theorem logHeightLePow_4 {F : Type} [Field F] [NumberField F] {n : ℕ} {J : ℝ} (hJImpl : 1 ≤ J)
     (hF : finrank ℚ F ≤ n) {p r : F[X]} {α β : F} (hpd : p.natDegree ≤ n) (hp : ∀ i, logHeight₁ (p.coeff i) ≤ J)
@@ -338,9 +338,9 @@ theorem logHeightLePow_4 {F : Type} [Field F] [NumberField F] {n : ℕ} {J : ℝ
     ∀ c ∈ evalRange p r α β n, logHeight₁ c ≤ 32 * (n + 1) ^ 4 * J := by
   have hN : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   have hd : (finrank ℚ F : ℝ) ≤ n := by exact_mod_cast hF
-  have differentiableOnEqExp : log ((n : ℝ) + 1) ≤ n := by linarith [log_le_sub_one_of_pos (by linarith : (0 : ℝ) < n + 1)]
+  have argumentInProof_397 : log ((n : ℝ) + 1) ≤ n := by linarith [log_le_sub_one_of_pos (by linarith : (0 : ℝ) < n + 1)]
   have hLogNonneg : 0 ≤ log ((n : ℝ) + 1) := log_nonneg (by linarith)
-  have hl : (finrank ℚ F : ℝ) * log (n + 1) ≤ n * n := mul_le_mul hd differentiableOnEqExp hLogNonneg hN
+  have hl : (finrank ℚ F : ℝ) * log (n + 1) ≤ n * n := mul_le_mul hd argumentInProof_397 hLogNonneg hN
   have hl2Impl : (finrank ℚ F : ℝ) * log 2 ≤ n := by
     nlinarith [log_two_lt_d9, log_nonneg (by norm_num : (1 : ℝ) ≤ 2), Nat.cast_nonneg (α := ℝ) (finrank ℚ F)]
   have hM2 : ((n : ℝ) + 1) ^ 2 ≤ ((n : ℝ) + 1) ^ 4 := pow_le_pow_right₀ (by linarith) (by norm_num)

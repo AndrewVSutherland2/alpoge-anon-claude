@@ -336,21 +336,21 @@ theorem addGtErr (hPL : NumberFieldPlaceCondition) (hbal : NumberFieldDimConditi
       (by rw [hL1Impl]; exact hn.frame) hCardEqBy_67 hByIdentity_146 with hex | hgf
   · exact absurd hex hExceptionalIdentity_3
   rw [← hzvImpl]
-  have hConstantCoeffEqZero : φ ≠ 0 := by
+  have argumentInProof_407 : φ ≠ 0 := by
     rintro rfl
     exact hK.1 (zero_smul _ _)
   have hValueNonneg_22 : ∀ i, κ i ≠ 0 := fun i => fNeZero ⟨P.pt, hP i⟩ (hκ i).1
   have listHeightLog : ∀ w : T, h w ≠ 0 := fun w => fNeZero ⟨P.pt, hP _⟩ (hD w).2.1
-  have hvne : ∀ f : V.K, AlgOfSize g 𝒜.τ f → f ≠ 0 → z.val f ≠ 0 := fun f hf rEqZero =>
-    ((injectiveAlgebraMap_25 F 𝒢 (g + 1) 2 (g + 1)).2.2.2.2.1 f (hR0Impl 0 (by norm_num)) (hreg f hf)).1 rEqZero
+  have hvne : ∀ f : V.K, AlgOfSize g 𝒜.τ f → f ≠ 0 → z.val f ≠ 0 := fun f hf argumentInProof_438 =>
+    ((injectiveAlgebraMap_25 F 𝒢 (g + 1) 2 (g + 1)).2.2.2.2.1 f (hR0Impl 0 (by norm_num)) (hreg f hf)).1 argumentInProof_438
   obtain ⟨hfin, hSupportIdentity⟩ := logElimEqPlace hPL (fun i => z.val (κ i)) (fun i => hvne _ (hκ i).2 (hValueNonneg_22 i))
-    (z.val φ) (hvne _ hφ hConstantCoeffEqZero) c T (fun w => z.val (h w)) (fun w => hvne _ (hD w).2.2 (listHeightLog w))
+    (z.val φ) (hvne _ hφ argumentInProof_407) c T (fun w => z.val (h w)) (fun w => hvne _ (hD w).2.2 (listHeightLog w))
   have hfam := fun (n' : ℕ) (hn' : n' ≤ (g + 2) ^ (2 * g + 3)) =>
     hn.family s V.dim n' (show s ≤ g by omega) (show V.dim ≤ g by omega) hn'
   have key := hgf (N₁ ^ (𝒢.s + 1) * logInProof N₁ (size (L₂ + dimInProof a₂ 5)))
     (logElim (fun i => z.val (κ i)) (z.val φ) c T fun w => z.val (h w))
     hfin (fun w => by
-      obtain ⟨hq, hqv, -⟩ := hdivImpl (κ (c w)) φ (hreg _ (hκ _).2) (hreg _ hφ) hConstantCoeffEqZero
+      obtain ⟨hq, hqv, -⟩ := hdivImpl (κ (c w)) φ (hreg _ (hκ _).2) (hreg _ hφ) argumentInProof_407
       by_cases hw : w ∈ T
       · obtain ⟨hb, hbv⟩ := hWithTopIdentity_3 _ (h ⟨w, hw⟩) hq (hreg _ (hD ⟨w, hw⟩).2.2)
         have hfr := ((hHstrictIdentity_2.2 (c w) ⟨P.pt, hP _⟩).1 K φ (κ (c w)) hK (hκ _).1).2 (D ⟨w, hw⟩) (h ⟨w, hw⟩)

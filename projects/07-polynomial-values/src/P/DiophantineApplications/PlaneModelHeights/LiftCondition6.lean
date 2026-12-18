@@ -184,13 +184,13 @@ private lemma hspanFinrankEqZero (hVMemL : DerivationValuationCondition) (flatAl
       subIdentity_158 z (mul_mem p1 m0) (mul_mem m1 p0), mulIdentity_805 z p1 m0, mulIdentity_805 z m1 p0] at e
   set κ : F := z.val (subalgebraOpensDualNumber P j a₀ o) / z.val (subalgebraOpensDualNumber P j a₁ o) with hκ
   set existsSubalgebraIsAlgebraic : K := algebraMap F K κ * l a₁ / l a₀ with htsImpl
-  have hAlgebraMapNeZero : ∀ i ∉ insert o (Set.range j), valueImpl (x i) (l a₀) ≠ 0 := fun i hi => by
+  have argumentInProof_405 : ∀ i ∉ insert o (Set.range j), valueImpl (x i) (l a₀) ≠ 0 := fun i hi => by
     rw [(hl a₀ i).2]
     exact (hgood i hi).1
-  have integerInProof_23 : l a₀ ≠ 0 := aNeZero_6 (incInProof i₀) (hAlgebraMapNeZero i₀ hi₀)
+  have integerInProof_23 : l a₀ ≠ 0 := aNeZero_6 (incInProof i₀) (argumentInProof_405 i₀ hi₀)
   have hInsertRange : ∀ i ∉ insert o (Set.range j), (l a₀)⁻¹ ∈ (x i).1 ∧
       valueImpl (x i) (l a₀)⁻¹ = (valueImpl (x i) (l a₀))⁻¹ := fun i hi =>
-    ⟨hInjectiveEqMvPolynomial i _ (hAlgebraMapNeZero i hi), valueIdentity_8 (incInProof i) (hl a₀ i).1 (hInjectiveEqMvPolynomial i _ (hAlgebraMapNeZero i hi)) (hAlgebraMapNeZero i hi)⟩
+    ⟨hInjectiveEqMvPolynomial i _ (argumentInProof_405 i hi), valueIdentity_8 (incInProof i) (hl a₀ i).1 (hInjectiveEqMvPolynomial i _ (argumentInProof_405 i hi)) (argumentInProof_405 i hi)⟩
   have hInsertRange_2 : ∀ i ∉ insert o (Set.range j), existsSubalgebraIsAlgebraic ∈ (x i).1 ∧
       valueImpl (x i) existsSubalgebraIsAlgebraic = z.val (matrixIdentity_3 P j o a₀ a₁ i) := by
     intro i hi
@@ -218,12 +218,12 @@ private lemma hspanFinrankEqZero (hVMemL : DerivationValuationCondition) (flatAl
     have e := congrArg (valueImpl (x i)) hPowIdentity_508
     obtain ⟨m0, v0⟩ := hl a₀ i
     obtain ⟨m1, v1⟩ := hl a₁ i
-    obtain ⟨d0, finsuppStrictBound⟩ := hDl a₀ i hij
+    obtain ⟨d0, argumentInProof_399⟩ := hDl a₀ i hij
     obtain ⟨d1, w1Impl⟩ := hDl a₁ i hij
     rw [valueIdentity_9 (incInProof i) explicitBounds_10 (pow_mem m0 2), valueIdentity_34 (incInProof i) m0,
       valueIdentity_9 (incInProof i) (hAlgebraMapIdentity_205 i κ) (sub_mem (mul_mem d1 m0) (mul_mem m1 d0)), hφc,
       valueIdentity_35 (incInProof i) (mul_mem d1 m0) (mul_mem m1 d0), valueIdentity_9 (incInProof i) d1 m0,
-      valueIdentity_9 (incInProof i) m1 d0, v0, v1, finsuppStrictBound, w1Impl] at e
+      valueIdentity_9 (incInProof i) m1 d0, v0, v1, argumentInProof_399, w1Impl] at e
     have hs := (equationInProof i hi).2
     have h0 := (hgood i hi).1
     have h1 := hsMem a₁

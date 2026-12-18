@@ -16,11 +16,11 @@ theorem topEqLam {Q n n' n'' M i x r w e c K z N B : ℕ} (hR : SiegelOptimalBou
     (hw : w ≤ Q * Q) (hB : B ≤ (N + 2) ^ ((2 + e) * ((n + n) * (n + n) * ((n + n) * (n + n))) + (2 * c + 2) * (n'' * n''))) :
     z * B + 1 ≤ (N + 2) ^ E 1 Q ∧ (w + 1) * (K * (i ^ x * (z * B))) + 1 ≤ (N + 2) ^ E 1 Q := by
   have A : ∀ {a}, a ≤ Q → Le 0 Q a := .subInProof_2
-  have n1 : Le 0 Q 1 := .ackBound
-  have n2Impl : Le 0 Q 2 := .ackBound
-  have powBoundInProof_3 : Le 0 Q 4 := .ackBound
+  have n1 : Le 0 Q 1 := .of_le_65536
+  have n2Impl : Le 0 Q 2 := .of_le_65536
+  have powBoundInProof_3 : Le 0 Q 4 := .of_le_65536
   have ofRealIdentity : Le 2 Q x := (ad (evalGtIdentity (A hr) (A hr)) n1).lamInProof_2 hx
-  have cg : Le 9 Q z := ((evalGtIdentity (evalGtIdentity (A hi).primrecGtFactorial (evalIdentity_4 (evalGtIdentity powBoundInProof_3 (A hM)) (evalGtIdentity ofRealIdentity (A hi)))) (evalIdentity_4 (evalIdentity_4 (A hM) (A h1)) (A h1))).lamInProof_2 hz).mono (by norm_num)
+  have cg : Le 9 Q z := ((evalGtIdentity (evalGtIdentity (A hi).factorial (evalIdentity_4 (evalGtIdentity powBoundInProof_3 (A hM)) (evalGtIdentity ofRealIdentity (A hi)))) (evalIdentity_4 (evalIdentity_4 (A hM) (A h1)) (A h1))).lamInProof_2 hz).mono (by norm_num)
   have c2 := ad (A hn) (A hn)
   have ce : Le 98 Q _ := (ad (evalGtIdentity (ad n2Impl (A he)) (evalGtIdentity (evalGtIdentity c2 c2) (evalGtIdentity c2 c2))) (evalGtIdentity (ad (evalGtIdentity n2Impl (A hc)) n2Impl) (evalGtIdentity (A h2) (A h2)))).mono (by norm_num)
   have fin : ∀ a, Le 98 Q a → a * B + 1 ≤ (N + 2) ^ E 1 Q := fun a h =>

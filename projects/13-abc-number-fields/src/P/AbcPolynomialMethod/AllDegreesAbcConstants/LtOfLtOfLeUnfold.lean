@@ -58,7 +58,7 @@ theorem logBound_141 (F : Type) [Field F] [NumberField F] (h0 : 0 ≤ cfInProof 
   have h5 : Real.log 5 ≤ 4 := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 5 by norm_num)
     linarith
-  have differentiableOnEqExp : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
+  have argumentInProof_397 : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
   calc Real.log (3 + finrankExp_2 F)
         ≤ Real.log (5 * (finrank ℚ F : ℝ) ^ 2 * Real.exp (cfInProof F)) :=
         Real.log_le_log (by unfold finrankExp_2; positivity) hle

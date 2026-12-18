@@ -25,7 +25,7 @@ def ValuationSubringNeZeroUnitGermData : Prop := ∀ (K L : Type) [Field K] [Fie
   [Fintype α] [Fintype β] (w : ι → K) (θ : α → ι) (u : β → ι) (T : L), Transcendental K T →
     ∀ C : LiftCondition_3.Cone s ρ w θ u T n, ∃ c : K, C.y = algebraMap K L c * T ^ C.wt
 
-def ValuationConditionArithmetic_2 : Prop := ValuationSubringNeZeroUnitGermData → ∀ G, ValuationCondition G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (s ρ n : ℕ)
+def ValuationConditionArithmetic_2 : Prop := ValuationSubringNeZeroUnitGermData → ∀ G, IsGrowthFunction G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (s ρ n : ℕ)
   (ι α β L : Type) [Fintype ι] [Fintype α] [Fintype β] [Field L] [CharZero L] [Algebra E.K L] (w : ι → E.K)
   (θ : α → ι) (u : β → ι) (X : L), E.FamImpl s w → card α + card β + ρ ≤ s → Transcendental E.K X →
   ∀ C : LiftCondition_3.Cone s ρ w θ u X n, ∃ (D : MvPolynomial (Fin (n + 2)) ℤ) (N : ℕ)
@@ -43,7 +43,7 @@ def ValuationConditionArithmetic_2 : Prop := ValuationSubringNeZeroUnitGermData 
       Ideal.span (Set.range fun i => map (Int.castRingHom ℚ) (rel i)) ∧
     IsIntegrallyClosed (EffectiveAlgebra.subalgebraInProof_16 fun k => derivationInProof_2 C (rangeEqTop k) / aeval (formsEncodeBound C) D)
 
-def RedData : Prop := ValuationSubringNeZeroUnitGermData → ∀ G, ValuationCondition G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (s ρ n : ℕ)
+def RedData : Prop := ValuationSubringNeZeroUnitGermData → ∀ G, IsGrowthFunction G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (s ρ n : ℕ)
   (ι α β L : Type) [Fintype ι] [Fintype α] [Fintype β] [Field L] [CharZero L] [Algebra E.K L] (w : ι → E.K)
   (θ : α → ι) (u : β → ι) (X : L), E.FamImpl s w → card α + card β + ρ ≤ s → Transcendental E.K X →
   ∀ C : LiftCondition_3.Cone s ρ w θ u X n, ∃ (D : MvPolynomial (Fin (n + 2)) ℤ)
@@ -53,7 +53,7 @@ def RedData : Prop := ValuationSubringNeZeroUnitGermData → ∀ G, ValuationCon
       ((num o).coeff i).IsHomogeneous d) ∧
     ∀ o, derivationInProof_2 C (num o) = aeval (formsEncodeBound C) D * encodeBound X w o
 
-def ValuationConditionArithmetic_4 : Prop := ValuationSubringNeZeroUnitGermData → ∀ G, ValuationCondition G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (s g ρ n : ℕ)
+def ValuationConditionArithmetic_4 : Prop := ValuationSubringNeZeroUnitGermData → ∀ G, IsGrowthFunction G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (s g ρ n : ℕ)
   (ι α β L : Type) [Fintype ι] [Fintype α] [Fintype β] [Field L] [CharZero L] [Algebra E.K L] (w : ι → E.K)
   (θ : α → ι) (u : β → ι) (X : L), E.FamImpl s w → card α + card β + ρ ≤ s → s ≤ g → Transcendental E.K X →
   ∀ (C : LiftCondition_3.Cone s ρ w θ u X n) (D : MvPolynomial (Fin (n + 2)) ℤ)

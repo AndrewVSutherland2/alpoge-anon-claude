@@ -16,7 +16,7 @@ private theorem mulBoundInProof_86 {ι : Type} {K : Type} [Field K] {dep : ι �
 
 theorem grpOverMemNull_2 (hB : MvPolynomialIsHomogeneousCondition_32) {p : ℕ} [Fact p.Prime] {n k R K e H δ t₀ : ℕ}
     {c lam s γ₀ : ℝ} {F : MvPolynomial (Fin 2) ℤ} {Q : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)}
-    {f : MvPolynomial (Fin 2) (ResidueGeometry.PrimeFieldClosure p)} {τ : RadicalSystemVar R → ℝ} (hn : 1 ≤ n) (rEqZero : f ≠ 0)
+    {f : MvPolynomial (Fin 2) (ResidueGeometry.PrimeFieldClosure p)} {τ : RadicalSystemVar R → ℝ} (hn : 1 ≤ n) (argumentInProof_438 : f ≠ 0)
     (hf : f.IsHomogeneous δ) (hδ : δ + K ≤ H) (hk : 5 * H + e ≤ k) (hQ : Q ∈ submoduleDep_2 p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) 1 e)
     (valuationSubringInProof_116 : grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) f ∈ idealDep p c Q)
     (h0 : ∀ I : ProjectiveVarietiesCondition (pairDep n), asIdealEqP p 1 I ≤ c →
@@ -119,7 +119,7 @@ theorem grpOverMemNull_2 (hB : MvPolynomialIsHomogeneousCondition_32) {p : ℕ} 
       · refine Submodule.mul_mem_mul (Submodule.mem_sup_right hP) (hmono ?_ connectedComponentInInProof_2)
         have : 5 * H - K ≤ k := by omega
         exact_mod_cast this
-  obtain ⟨⟨a, b, ha, hb, hab⟩, ⟨a', b', ha', hb', hab'⟩⟩ := hB (ResidueGeometry.PrimeFieldClosure p) f δ H rEqZero hf (by omega)
+  obtain ⟨⟨a, b, ha, hb, hab⟩, ⟨a', b', ha', hb', hab'⟩⟩ := hB (ResidueGeometry.PrimeFieldClosure p) f δ H argumentInProof_438 hf (by omega)
   have place : ∀ (w : Fin 2) (a b : MvPolynomial (Fin 2) (ResidueGeometry.PrimeFieldClosure p)), a.totalDegree ≤ 4 * H →
       b.totalDegree ≤ 4 * H → (X 0 * X 1) ^ (2 * H) = a * (X 1 ^ (H - δ) * f) + b * X w ^ (3 * H) →
       grpOver p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (X (Sum.inl 0) * X (Sum.inl 1)) ^ (2 * H) ∈

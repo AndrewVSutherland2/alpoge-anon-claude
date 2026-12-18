@@ -85,10 +85,10 @@ theorem logBound_226 {E : Finset Nat.Primes} {Φ : Finset X.K} {r : ℕ} {v : Fi
   obtain ⟨e, he, hb⟩ := h
   exact ⟨e, he, fun w f hf ha a => (hb w f hf ha a).trans (logBound_43 hΛ w)⟩
 
-theorem valuationConditionHk (mono : EtaleCoordinatesValuationCondition) {G G' : ℕ → ℕ} (values : DerivationValuationCondition G) (hG : ValuationCondition G) {g g₁ k : ℕ}
+theorem valuationConditionHk (mono : EtaleCoordinatesValuationCondition) {G G' : ℕ → ℕ} (values : DerivationValuationCondition G) (hG : IsGrowthFunction G) {g g₁ k : ℕ}
     {J : ℝ} (hg₁ : g ≤ g₁) (hk : g₁ ≤ G^[k] g) (hG' : ∀ b ≥ g, G^[k + 1 + 3] b ≤ G' b) (h : X.DisjointSubgroupEquivCondition G' g J) :
     X.IntermediateFieldValMaskMaskData g₁ (G g₁) J := by
-  have hle : g₁ ≤ G g₁ := (ValuationCondition.valuationStrictBound_2 hG g₁).le
+  have hle : g₁ ≤ G g₁ := (IsGrowthFunction.lt_apply hG g₁).le
   have hk' : G g₁ ≤ G^[k + 1] g := by
     rw [Function.iterate_succ_apply']; exact hG.1 hk
   have hd := mono G G' X g (G g₁) (k + 1) J hG (hg₁.trans hle) hk' hG' h

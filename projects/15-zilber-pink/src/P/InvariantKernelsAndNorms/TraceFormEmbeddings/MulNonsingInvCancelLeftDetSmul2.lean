@@ -85,7 +85,7 @@ theorem matrixEqPow_26 (addBound_3 : F.LieSubmoduleCondition) (sp : AdelicGalois
     toAffinePoint _ _ (impDenIdentity detMatrix w1Impl) supportEqUpdate⟩
 theorem mulNonsingInvCancelLeftDetSmul_2 (addBound_3 : F.LieSubmoduleCondition) (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) (w : MvPolynomialTopCondition_8) (z : MatrixSubringCondition) (cn : MvPolynomialTopCondition_30) (h : MvPolynomialTopCondition_13) : SubsemiringDepMatrixCondition_6 := fun D₀ t₀ H₀ φ₀ c₀ s₀ i₀ tt S n => by
   obtain ⟨q, q0, k⟩ := S.isKillingDistinct
-  have Y : MulNeZeroMapMulCondition D₀ H₀ t₀ φ₀ ((q • isKillingDistinct H₀.L ℚ)⁻¹ * (φ₀ᵀ * isKillingDistinct D₀.L ℚ)) c₀ q := ⟨S, i₀, q0, k, mul_nonsing_inv_cancel_left _ _ (by
+  have Y : MulNeZeroMapMulCondition D₀ H₀ t₀ φ₀ ((q • killingMatrix H₀.L ℚ)⁻¹ * (φ₀ᵀ * killingMatrix D₀.L ℚ)) c₀ q := ⟨S, i₀, q0, k, mul_nonsing_inv_cancel_left _ _ (by
     rw [det_smul]; exact (mul_ne_zero (pow_ne_zero _ q0.ne') (detNeZero H₀.mem)).isUnit)⟩
   have hDelta := (PureShimuraBounds.W.OfNatLeRelIndexTheory.numMemSpan Y tt s₀).1.1
   obtain ⟨⟨c1, a⟩, ⟨c2, b⟩, c3Impl, c⟩ := matrixEqPow_26 addBound_3 sp w h Y tt s₀ n, powIffMul_2 w h cn n, matrixSubring_5 w z n

@@ -132,11 +132,11 @@ theorem oneLeDeg : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arakel
   have hN2 : 2 ≤ 2 * R * k := by
     calc 2 = 2 * 1 * 1 := rfl
       _ ≤ 2 * R * k := by gcongr
-  have hMvPolynomialEqZero_2 : A.IsStepGenerated (pull node R (subInProof_64 E.z R)) :=
+  have argumentInProof_415 : A.IsStepGenerated (pull node R (subInProof_64 E.z R)) :=
     ArithmeticGaussianGeometry.comapSub _ (ArithmeticGaussianGeometry.submoduleSystemSub_3 fun v => ArithmeticGaussianGeometry.submoduleSystem fun m => (E.fin v).2 _)
-  have submoduleInProof_679 : A.IsStepGenerated (ArithmeticGaussianGeometry.reindexSubspace (revPermInProof R) (pull node R (subInProof_64 E.z R))) := ArithmeticGaussianGeometry.subInProof_16 _ hMvPolynomialEqZero_2
+  have submoduleInProof_679 : A.IsStepGenerated (ArithmeticGaussianGeometry.reindexSubspace (revPermInProof R) (pull node R (subInProof_64 E.z R))) := ArithmeticGaussianGeometry.subInProof_16 _ argumentInProof_415
   have hToBlocksEqSym := ZeroFreeHalfPlane.degLeRange_3 d submoduleInProof_679
-  rw [d.reindex _ _ hMvPolynomialEqZero_2] at hToBlocksEqSym
+  rw [d.reindex _ _ argumentInProof_415] at hToBlocksEqSym
   have onePointInfty_2 : E.subalgebraMvPolynomial ((1 : ℚ), 0) := by
     refine ⟨by simp, fun v => ?_⟩
     simp [BinaryForms.Data.natDegreeNeEval, E.cast v, hg v, zMod_9, intMatrixCast]
@@ -157,7 +157,7 @@ theorem oneLeDeg : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arakel
   have hpowImpl : 2 ^ (Nat.clog 2 (2 * R * k) - 1) < 2 * R * k := by
     have := Nat.pow_pred_clog_lt_self (b := 2) (by norm_num) hN2
     simpa [Nat.pred_eq_sub_one] using this
-  have differentiableOnEqExp : ((Nat.clog 2 (2 * R * k) : ℝ) - 1) * Real.log 2 < Real.log ((2 * R * k : ℕ) : ℝ) := by
+  have argumentInProof_397 : ((Nat.clog 2 (2 * R * k) : ℝ) - 1) * Real.log 2 < Real.log ((2 * R * k : ℕ) : ℝ) := by
     have h := Real.log_lt_log (by positivity)
       (show ((2 : ℝ) ^ (Nat.clog 2 (2 * R * k) - 1)) < ((2 * R * k : ℕ) : ℝ) by exact_mod_cast hpowImpl)
     rw [Real.log_pow, Nat.cast_sub hc1, Nat.cast_one] at h
@@ -171,7 +171,7 @@ theorem oneLeDeg : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arakel
         = ((2 * R * k : ℕ) : ℝ) * ((Nat.clog 2 (2 * R * k) : ℝ) * Real.log 2) := by ring
       _ ≤ ((2 * R * k : ℕ) : ℝ) * (2 * Real.log ((2 * R * k : ℕ) : ℝ)) := by
         refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-        rw [sub_mul, one_mul] at differentiableOnEqExp
+        rw [sub_mul, one_mul] at argumentInProof_397
         linarith
       _ = 4 * k * R * Real.log (2 * k * R) := by rw [realInProof_33]; ring
   linarith

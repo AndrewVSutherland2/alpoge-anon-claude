@@ -35,7 +35,7 @@ theorem octicEqualSums_finite : OcticEqualSumsFinite := revertInProof sevenFull_
 theorem offLines : OffLines := inlInrMulNeZero dualNumber_3
 
 theorem lowGenusFermatCurves_classification : LowGenusFermatClassification ∧ FermatCurveCounts :=
-  ⟨notOrHc (powGt_43 low idealIdentity_8 irreducibleXPowSubCIrreducibleOf (keyAlgebraMap SubIffFamCondition.curvesLevelSeven centerInvariant_3))
+  ⟨notOrHc (powGt_43 low idealIdentity_8 irreducibleXPowSubCIrreducibleOf (keyAlgebraMap FourTermHeightBounds.curvesLevelSeven centerInvariant_3))
     (charZeroCharZeroOfInjectiveAlgebra_27 regularCondition_2 birationalInProof_15 (memOfPredEqCharZero curvesCorollariesCurves)) (conjIdentityEquiv regularCondition_2)
     aevalToRingHom_2 coneCondition_10 hANe (isAlgClosedExistsPowNatEq_6 idealIdentity_8 irreducibleXPowSubCIrreducibleOf), generatorsCondition_2⟩
 

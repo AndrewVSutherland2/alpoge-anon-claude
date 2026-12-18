@@ -9,7 +9,7 @@ open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Pol
 variable {K F : Type} [Field K] [Field F] [Algebra K F]
 
 theorem mulMemUnivImage_2 {L : List F} {N : ℕ} (hN : 1 ≤ N) {x y : F} (hx : x ∈ L)
-    (hy : y ∈ L) : x * y⁻¹ ∈ univImage N L := by
+    (hy : y ∈ L) : x * y⁻¹ ∈ boundedLaurentMonomials N L := by
   by_cases hxy : x = y
   · subst hxy
     by_cases h0 : x = 0
@@ -27,13 +27,13 @@ theorem mulMemUnivImage_2 {L : List F} {N : ℕ} (hN : 1 ≤ N) {x y : F} (hx : 
       exact ⟨0, fun i => by simp, by simp⟩
   obtain ⟨k, rfl⟩ := List.mem_iff_get.1 hx
   obtain ⟨l, rfl⟩ := List.mem_iff_get.1 hy
-  have existsDenCast : k ≠ l := fun h => hxy (by rw [h])
+  have argumentInProof_398 : k ≠ l := fun h => hxy (by rw [h])
   refine ⟨fun i => if i = k then 1 else if i = l then -1 else 0, fun i => ?_, ?_⟩
   · have : (1 : ℤ) ≤ N := by exact_mod_cast hN
     show |(if i = k then (1 : ℤ) else if i = l then -1 else 0)| ≤ N
     split_ifs <;> simp <;> omega
-  · rw [Finset.prod_eq_mul k l existsDenCast]
-    · simp [existsDenCast.symm]
+  · rw [Finset.prod_eq_mul k l argumentInProof_398]
+    · simp [argumentInProof_398.symm]
     · intro c _ hc; simp [hc.1, hc.2]
     · intro h; exact absurd (Finset.mem_univ k) h
     · intro h; exact absurd (Finset.mem_univ l) h
@@ -46,22 +46,22 @@ theorem algebraMapEqOne_4 (hu : PlaceImpl K u) {c : K} (hc : c ≠ 0) : u (algeb
   have b := hu.2 c
   obtain ⟨x, hx⟩ := WithZero.ne_zero_iff_exists.1 e
   rw [← hx] at a b ⊢
-  simp [logLeNatAbs, primrecSucc] at a b
+  simp [logSize, ord] at a b
   have : x = 1 := by
     apply Multiplicative.toAdd.injective; apply ofLex.injective; ext <;> simp [a, b]
   simp [this]
 
-theorem valueEqZero_15 : logLeNatAbs (1 : Γ) = 0 := by simp [logLeNatAbs] <;> rfl
-theorem normRightCongrRight : primrecSucc (1 : Γ) = 0 := by simp [primrecSucc] <;> rfl
+theorem valueEqZero_15 : logSize (1 : Γ) = 0 := by simp [logSize] <;> rfl
+theorem normRightCongrRight : ord (1 : Γ) = 0 := by simp [ord] <;> rfl
 
-theorem primrecSuccPos (hu : PlaceImpl K u) {g : F} (hg : g ≠ 0) (h : u g < 1) : 0 < primrecSucc (u g) := by
+theorem primrecSuccPos (hu : PlaceImpl K u) {g : F} (hg : g ≠ 0) (h : u g < 1) : 0 < ord (u g) := by
   have ne : u g ≠ 0 := (Valuation.ne_zero_iff _).2 hg
   by_contra b
   push_neg at b
   have : (1 : Γ) ≤ u g := (multiplicativeIff one_ne_zero ne).2 (Or.inr ⟨by rw [valueEqZero_15, hu.1 g], by rw [normRightCongrRight]; exact b⟩)
   exact h.not_ge this
 
-theorem primrecSuccNeg (hu : PlaceImpl K u) {g : F} (hg : g ≠ 0) (h : 1 < u g) : primrecSucc (u g) < 0 := by
+theorem primrecSuccNeg (hu : PlaceImpl K u) {g : F} (hg : g ≠ 0) (h : 1 < u g) : ord (u g) < 0 := by
   have ne : u g ≠ 0 := (Valuation.ne_zero_iff _).2 hg
   by_contra b
   push_neg at b

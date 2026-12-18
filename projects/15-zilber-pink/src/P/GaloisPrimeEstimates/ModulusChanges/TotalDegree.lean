@@ -236,7 +236,7 @@ private theorem addLeAlgebraMap_2 {d algebraMapInProof N T G e Λ G₀ e₀ : �
   have frameInProof_2 : S ≤ 3 * N * G₀ := by rw [hSdef]; nlinarith
   have hLogNonneg : 0 ≤ Real.log (2 * S / e₀) := Real.log_nonneg ((le_div_iff₀ he₀).2 (by nlinarith))
   have hLogBound_38 : Real.log N ≤ T := (Real.log_le_iff_le_exp (by linarith)).2 hN'
-  have differentiableOnEqExp : Real.log (2 * S / e₀) ≤ 3 * T := by
+  have argumentInProof_397 : Real.log (2 * S / e₀) ≤ 3 * T := by
     have h6Impl : 2 * S / e₀ ≤ 6 * N * (G₀ / e₀) := by
       rw [div_le_iff₀ he₀, mul_assoc, div_mul_cancel₀ _ he₀.ne']
       linarith
@@ -250,7 +250,7 @@ private theorem addLeAlgebraMap_2 {d algebraMapInProof N T G e Λ G₀ e₀ : �
           linarith
       _ ≤ 3 * T := by linarith
   have hmid : algebraMapInProof * N * S * Real.log (2 * S / e₀) ≤ algebraMapInProof * N * (3 * N * G₀) * (3 * T) :=
-    mul_le_mul (mul_le_mul_of_nonneg_left frameInProof_2 (by positivity)) differentiableOnEqExp hLogNonneg (by positivity)
+    mul_le_mul (mul_le_mul_of_nonneg_left frameInProof_2 (by positivity)) argumentInProof_397 hLogNonneg (by positivity)
   have hDistGt : algebraMapInProof * N * (3 * N * G₀) * (3 * T) = 9 * (algebraMapInProof * N ^ 2 * T * G₀) := by ring
   have hH : N * G₀ + algebraMapInProof * N * S * Real.log (2 * S / e₀) ≤ G := by
     linarith [hMulBound_25, hAlgebraMapEqBy_28, hmid, hDistGt, hG, hClosedBallMembership]

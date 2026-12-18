@@ -87,9 +87,9 @@ theorem sumNonneg_7 {ν : Type} [Fintype ν] [DecidableEq ν] (tEq : Ultrafilter
     · rw [← g1, Real.sqrt_sq (valueNonneg _)]
     · rw [← g2, Real.sqrt_sq (valueNonneg _)]
     · rw [← hd2Impl, Real.sqrt_sq dist_nonneg]
-  obtain ⟨-, hAx, hAevalEqZero⟩ := hx
+  obtain ⟨-, hAx, argumentInProof_403⟩ := hx
   obtain ⟨-, hAlgebraMapIdentity_74, hHx_6⟩ := hx'
-  have hM2 := TotalDegreeRegularCondition.EvalGtNcardCondition.depGt tEq.ω hAevalEqZero hHx_6
+  have hM2 := TotalDegreeRegularCondition.EvalGtNcardCondition.depGt tEq.ω argumentInProof_403 hHx_6
   obtain ⟨P0, hP0, hAevalGtElim, hAevalAevalDistinct⟩ := TotalDegreeRegularCondition.EvalGtNcardCondition.exists tEq.ω hM2 (by norm_num)
   obtain ⟨subalgebraInProof_4, hE0⟩ := expIdentityBound P0 hP0
   obtain ⟨n1, n2Impl, toNNRealSubmodule, hIdealDistinct_6, hSqNonnegIdentity, hSqNonnegIdentity_3⟩ := aMemIntermediateField P0 hP0 subalgebraInProof_4 hE0

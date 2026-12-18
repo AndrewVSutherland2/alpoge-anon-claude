@@ -61,5 +61,5 @@ def SubfieldAlgebraicIndependent : Prop := ∀ (n : ℕ) (κ : Fin n → ℂ) (K
     ∀ (𝒰 : Ultrafilter ℕ) (p : ℕ → (S a).A), (∀ m, p m ∈ (S a).X) →
       ∃ q, (S a).subfieldInProof_3 K 𝒰 p q ∧ ∀ k, (S b).subfieldInProof_3 AlgebraicNumbersImpl 𝒰 (fun m => e k (p m)) (e k q)
 def SubringPullCondition : Prop := ∀ (ι : Type) (S : ι → FinModelModelPData), (∀ a, IntermediateFieldDisjointCondition S a ∧ LamIsAlgebraicCondition S a) → ∀ a, (S a).Core
-def ClsCondition : Prop := ∀ (ι : Type) (S : ι → FinModelModelPData) a, (∀ a, (S a).Core) → SubfieldAlgebraicIndependent S a → ClosedConditionCondition_2 (S a).X (isHomogeneousIdentity (S a).θ) (S a).subMembershipSubalgebra
+def ClsCondition : Prop := ∀ (ι : Type) (S : ι → FinModelModelPData) a, (∀ a, (S a).Core) → SubfieldAlgebraicIndependent S a → OptFinite (S a).X (isHomogeneousIdentity (S a).θ) (S a).subMembershipSubalgebra
 end MixedShimura

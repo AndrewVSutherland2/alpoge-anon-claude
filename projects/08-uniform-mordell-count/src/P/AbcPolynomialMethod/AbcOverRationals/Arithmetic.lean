@@ -39,7 +39,7 @@ private theorem mvPolynomialMemSubmoduleDep_5 (τ : EncodingVar r → ℝ) (γ :
 
 end
 
-theorem arithmeticInProof_103 : PrimePlaceCarrierCondition_2 := fun p _ K _ r m =>
+theorem arithmeticInProof_103 : EncodingInclusionCompatibility := fun p _ K _ r m =>
   ⟨mvPolynomialMemSubmoduleDep_5 p K r m, mvPolynomialEqGrpOver p K r m⟩
 
 end Arithmetic.RationalAbc

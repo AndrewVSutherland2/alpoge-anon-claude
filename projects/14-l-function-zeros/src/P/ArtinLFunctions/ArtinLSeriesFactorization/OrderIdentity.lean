@@ -14,7 +14,7 @@ open NumberField
 variable {M : Type} [Field M] [NumberField M] [IsGalois ℚ M]
 
 theorem orderIdentity_6 (hR : NumberFieldIsGaloisCondition) (hMI : SubgroupCardCondition_2) (D : MatrixInProof_3 (ZeroFreeHalfPlane.frobeniusWeight M)) (H : Subgroup Gal(M/ℚ)) (ψ : H →* ℂˣ) (F : ℂ → ℂ) (hF : Differentiable ℂ F)
-    (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator ψ * Complex.exp (artinLSeries_6 (inducedLinearCharacter H ψ) s))
+    (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator ψ * Complex.exp (logArtinLSeries (inducedLinearCharacter H ψ) s))
     (γ : ℝ) :
     (analyticOrderNatAt F (1 / 2 + γ * Complex.I) : ℂ) = ∑ g, D.aevalIdentity_4 γ g * inducedLinearCharacter H ψ g := by
   classical
@@ -38,21 +38,21 @@ theorem orderIdentity_6 (hR : NumberFieldIsGaloisCondition) (hMI : SubgroupCardC
     · simp only [Nat.add_sub_cancel, pow_succ]
       field_simp
   have hIdealIdentity_2 : ∀ s : ℂ, 1 < s.re →
-      F s ≠ 0 ∧ deriv F s / F s = (trivialCharIndicator ψ : ℂ) / (s - 1) + deriv (artinLSeries_6 (inducedLinearCharacter H ψ)) s := by
+      F s ≠ 0 ∧ deriv F s / F s = (trivialCharIndicator ψ : ℂ) / (s - 1) + deriv (logArtinLSeries (inducedLinearCharacter H ψ)) s := by
     intro s hs
     have hs1 : s - 1 ≠ 0 := by
       refine sub_ne_zero.mpr ?_
       rintro rfl
       simp at hs
     have hL := LogEulerProduct.hasDerivAtHeightOneSpectrum (inducedLinearCharacter H ψ) hs
-    have logHeightLeFinrank : F =ᶠ[nhds s] fun t => (t - 1) ^ trivialCharIndicator ψ * Complex.exp (artinLSeries_6 (inducedLinearCharacter H ψ) t) :=
+    have logHeightLeFinrank : F =ᶠ[nhds s] fun t => (t - 1) ^ trivialCharIndicator ψ * Complex.exp (logArtinLSeries (inducedLinearCharacter H ψ) t) :=
       Filter.eventually_of_mem (hopen.mem_nhds hs) (fun t ht => hSubIdentity_3 t ht)
     have h1 : HasDerivAt (fun t : ℂ => (t - 1) ^ trivialCharIndicator ψ)
         ((trivialCharIndicator ψ : ℂ) * (s - 1) ^ (trivialCharIndicator ψ - 1) * 1) s :=
       ((hasDerivAt_id' s).sub_const 1).pow (trivialCharIndicator ψ)
-    have hG : HasDerivAt (fun t => (t - 1) ^ trivialCharIndicator ψ * Complex.exp (artinLSeries_6 (inducedLinearCharacter H ψ) t)) _ s :=
+    have hG : HasDerivAt (fun t => (t - 1) ^ trivialCharIndicator ψ * Complex.exp (logArtinLSeries (inducedLinearCharacter H ψ) t)) _ s :=
       h1.mul hL.differentiableAt.hasDerivAt.cexp
-    have hX : Complex.exp (artinLSeries_6 (inducedLinearCharacter H ψ) s) ≠ 0 := Complex.exp_ne_zero _
+    have hX : Complex.exp (logArtinLSeries (inducedLinearCharacter H ψ) s) ≠ 0 := Complex.exp_ne_zero _
     refine ⟨?_, ?_⟩
     · rw [hSubIdentity_3 s hs]
       exact mul_ne_zero (pow_ne_zero _ hs1) hX

@@ -11,7 +11,7 @@ noncomputable section
 namespace ArtinLSeries.ProjectiveLineCones.TorStepTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArithmeticProofFramework.BinaryForms
 
-variable {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : MatrixZModCondition M}
+variable {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : OppositeFiltrationPair M}
 
 theorem maxInProof_74 {D : ℕ} {c : ℝ} {y : M.F} (h : N.TorCondition p D c y) (A : ℝ≥0) :
     N.TorCondition p D (max c 0) (y.truncate A) := by
@@ -25,7 +25,7 @@ theorem maxInProof_74 {D : ℕ} {c : ℝ} {y : M.F} (h : N.TorCondition p D c y)
     | exact (SubmoduleSystem.Sub.subEqBot_5 _).le.trans bot_le
     | (exfalso; linarith)
 
-theorem subgroupSubIdentity_2 (u : (mvPolynomialMatrix M)ˣ) (A : ℝ≥0) (y : M.F) :
+theorem subgroupSubIdentity_2 (u : (systemEndAlgebra M)ˣ) (A : ℝ≥0) (y : M.F) :
     subgroupSub u • y.truncate A = (subgroupSub u • y).truncate A := by
   refine L2Filtration.ext (funext fun a => ?_)
   rw [subgroupInProof_17.stepBoundInProof, L2Filtration.stepIdentity, L2Filtration.stepIdentity, subgroupInProof_17.stepBoundInProof]
@@ -34,8 +34,8 @@ theorem subgroupSubIdentity_2 (u : (mvPolynomialMatrix M)ˣ) (A : ℝ≥0) (y : 
     | exact OrderIso.map_top _
     | exact OrderIso.map_bot _
 
-theorem keyStep {L : Type} [CompleteRankLattice L] {x y : L2Filtration L} {c : ℝ} (hc : 0 ≤ c) (h : CondSuccCondition x y c)
-    (A : ℝ≥0) : CondSuccCondition (x.truncate A) (y.truncate A) c := by
+theorem keyStep {L : Type} [CompleteRankLattice L] {x y : L2Filtration L} {c : ℝ} (hc : 0 ≤ c) (h : ShiftClose x y c)
+    (A : ℝ≥0) : ShiftClose (x.truncate A) (y.truncate A) c := by
   have key : ∀ {z w : L2Filtration L}, (∀ a, z.step a ≤ w.step (a - c)) →
       ∀ a, (z.truncate A).step a ≤ (w.truncate A).step (a - c) := by
     intro z w hzw a

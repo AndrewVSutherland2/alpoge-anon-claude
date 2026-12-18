@@ -75,7 +75,7 @@ theorem hsmoothHcharts : LiftConditionDualConditionCondition_2 := by
     rw [pow_zero, Function.iterate_one] at this
     exact this
   let G₀ : ℕ → ℕ := fun b => ExplicitHeights.jumpAckBound13 b + rangeFind h b
-  have filterInProof_55 : ValuationCondition G₀ := ⟨fun a b hab => add_le_add (hHsmooth_9.1 hab) (monotoneRangeFind h hab),
+  have filterInProof_55 : IsGrowthFunction G₀ := ⟨fun a b hab => add_le_add (hHsmooth_9.1 hab) (monotoneRangeFind h hab),
     fun b => (hHsmooth_9.2 b).trans (Nat.le_add_right _ _)⟩
   obtain ⟨-, -, -, hiterImpl, -, -, -, hlift, lamTop, -, -⟩ := hframesInProof G₀ filterInProof_55
   have hle : ∀ j, 1 ≤ j → ∀ b, G₀ b ≤ G₀^[j] b := fun j hj b => by

@@ -58,12 +58,12 @@ theorem nBound_24 (n n' n'' : S.MvPolynomialAevalCondition) (i : ℕ) : S.logFac
 theorem distLeLog_15 (n n' : S.MvPolynomialAevalCondition) {i : ℕ} (hu : 2 ≤ u i) (hl : 0 < (S.lam i : ℝ)) :
     (∑ ℓ ∈ valueEqZero_7 (u i), dist (n i ℓ) (n' i ℓ) * Real.log ℓ) ^ 2 ≤
       (Real.log (u i) * S.lam i) ^ 2 * S.logFactorization u n n' i := by
-  have differentiableOnEqExp : 0 < Real.log (u i) := Real.log_pos (by exact_mod_cast hu)
+  have argumentInProof_397 : 0 < Real.log (u i) := Real.log_pos (by exact_mod_cast hu)
   have hcs := Finset.sq_sum_div_le_sum_sq_div (valueEqZero_7 (u i))
     (fun ℓ => dist (n i ℓ) (n' i ℓ) * Real.log ℓ)
     (g := fun ℓ : Nat.Primes => ((u i).factorization ℓ : ℝ) * Real.log ℓ)
     fun ℓ hℓ => mul_pos (factorizationStrictBound hℓ) (Real.log_pos (by exact_mod_cast ℓ.2.one_lt))
-  rw [factorizationEqLog_2, div_le_iff₀ differentiableOnEqExp] at hcs
+  rw [factorizationEqLog_2, div_le_iff₀ argumentInProof_397] at hcs
   refine hcs.trans (le_of_eq ?_)
   have hsum : ∑ ℓ ∈ valueEqZero_7 (u i), (dist (n i ℓ) (n' i ℓ) * Real.log ℓ) ^ 2 /
       (((u i).factorization ℓ : ℝ) * Real.log ℓ) =
@@ -116,7 +116,7 @@ theorem finIdentity_5 : S.IntegralIdentityFilterCondition u (fun _ _ => L2Point.
   have h := ((S.finInProof_3 hu).inlCondition_2 0 _ S.repEqZero_2).2
   simpa [GeometryPlace.integralIdentityEq] using h
 
-theorem existsLinkFin (Γ : ℕ → Subgroup subgroupEquiv) (p : (S.surjectiveIffValuation (.fin u)).B)
+theorem existsLinkFin (Γ : ℕ → Subgroup mixedRenamingGroup) (p : (S.surjectiveIffValuation (.fin u)).B)
     (hp : ∀ h : RenamingSeq, (∀ i, h i ∈ Γ i) → h • p = p) :
     ∃ n, S.IntegralIdentityFilterCondition u n ∧ S.mvPolynomialEqAeval u n = p ∧ ∀ i, ∀ ℓ ∈ valueEqZero_7 (u i), ∀ h ∈ Γ i, h • n i ℓ = n i ℓ := by
   obtain ⟨n₀, hn₀, rfl⟩ := (S.finInProof_3 hu).surj p
@@ -124,10 +124,10 @@ theorem existsLinkFin (Γ : ℕ → Subgroup subgroupEquiv) (p : (S.surjectiveIf
       (∀ ℓ ∈ valueEqZero_7 (u i), ∀ h ∈ Γ i, h • q ℓ = q ℓ) ∧
       ∑ ℓ ∈ valueEqZero_7 (u i), Real.log ℓ / (u i).factorization ℓ * dist (q ℓ) (n₀ i ℓ) ^ 2 ≤
         2 * ∑ ℓ ∈ valueEqZero_7 (u i),
-          Real.log ℓ / (u i).factorization ℓ * dist ((g₀ : subgroupEquiv) • n₀ i ℓ) (n₀ i ℓ) ^ 2 := by
+          Real.log ℓ / (u i).factorization ℓ * dist ((g₀ : mixedRenamingGroup) • n₀ i ℓ) (n₀ i ℓ) ^ 2 := by
     intro i
     have : ∀ ℓ, IsIsometricSMul (Γ i) (S.A.X ℓ) := fun ℓ =>
-      ⟨fun g => isometry_smul (S.A.X ℓ) (g : subgroupEquiv)⟩
+      ⟨fun g => isometry_smul (S.A.X ℓ) (g : mixedRenamingGroup)⟩
     obtain ⟨q, g₀, hK, hfix, hle⟩ := IsCompleteCAT0.distBound_87 (G := Γ i) (valueEqZero_7 (u i))
       (w := fun ℓ => Real.log ℓ / (u i).factorization ℓ) (fun ℓ hℓ => logPos_5 hℓ)
       (K := fun ℓ => {n | n ∈ (S.A.pl ℓ).B ∧ (S.A.pl ℓ).integralIdentity n = 0}) (fun ℓ => GeometryPlace.integralIdentityIdentity_5 _)
@@ -135,7 +135,7 @@ theorem existsLinkFin (Γ : ℕ → Subgroup subgroupEquiv) (p : (S.surjectiveIf
       (fun g ℓ => ⟨by rw [S.A.B_pl_eq_univ]; trivial, (S.A.integralIdentityIdentity_3 ℓ g _).1.trans (hn₀.1 i ℓ)⟩)
     exact ⟨q, g₀, fun ℓ => (hK ℓ).2, fun ℓ hℓ h hh => hfix ⟨h, hh⟩ ℓ hℓ, hle⟩
   choose q g₀ hq hfix hle using step
-  let h : RenamingSeq := fun i => (g₀ i : subgroupEquiv)
+  let h : RenamingSeq := fun i => (g₀ i : mixedRenamingGroup)
   obtain ⟨hNatDegreeEqNatDegreeComp, hptImpl⟩ := (S.finInProof_3 hu).existsSmulInvSmulCastNeZero h n₀ hn₀
   rw [hp h fun i => (g₀ i).2] at hptImpl
   have homogeneousComponentMemMove := (S.finInProof_3 hu).distEqPow _ _ hNatDegreeEqNatDegreeComp hn₀

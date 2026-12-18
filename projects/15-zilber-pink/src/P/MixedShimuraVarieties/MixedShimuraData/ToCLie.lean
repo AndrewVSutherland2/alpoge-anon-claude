@@ -7,7 +7,7 @@ noncomputable section
 namespace MixedShimura.SiegelModel.Eq
 open Matrix Complex PureShimura
 open SiegelModularVarieties (matrixSymplecticGroup Pt submoduleAddSubmonoid derivationInProof SubringIsHomogeneousOneData)
-open OptimalSubvarieties (detEqUniv analyticAtIdentity integralBound toC detNeAlgebraMap subringInProof_9 subalgebraInProof_3 e3Impl detEqFromCols)
+open OptimalSubvarieties (upperLeftSiegelDomain analyticAtIdentity integralBound toC detNeAlgebraMap subringInProof_9 subalgebraInProof_3 e3Impl detEqFromCols)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {n g r : ℕ} {𝔲 : OptimalSubvarieties.Sub r} {D : Datum n} {ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} {T : Pt (g + r)} {μ μ' : MatrixMvPolynomialCondition n ℂ}
 
@@ -44,8 +44,8 @@ theorem complexStructureMatchesArithmetic {β : submoduleAddSubmonoid (g + r)} (
   refine ⟨OptimalSubvarieties.arithmeticActionMembership a.G a.l i u.1, ?_⟩
   rw [(a.G.f.coeffX (g + r)).1, ((a.l.extInProof_9 g r T u.1).2.2.2 _ ((a.l.extInProof_10 g r).2.2.1 β i).1).2.1, u.2, Matrix.mul_smul, Matrix.smul_mul,
     ← castEqToC h, mul_nonsing_inv_cancel_right _ _ d]
-theorem mulEqAdd_87 (subIsSymm : ∀ S ∈ 𝔲, S.IsSymm) (hT : T ∈ detEqUniv g r) (sp : SubringIsHomogeneousOneData (OptimalSubvarieties.matrixInProof_12 (SiegelModularVarieties.ofRealIdentity (OptimalSubvarieties.rankLeMinpoly T)))) {Y} (y : Y ∈ integralBound (detNeAlgebraMap g 𝔲)) :
-    Y * OptimalSubvarieties.grImpl T - OptimalSubvarieties.grImpl T * Y = (2 * I) • Y ∧ ∃ T' ∈ detEqUniv g r, OptimalSubvarieties.grImpl T' = OptimalSubvarieties.grImpl T + Y := by
+theorem mulEqAdd_87 (subIsSymm : ∀ S ∈ 𝔲, S.IsSymm) (hT : T ∈ upperLeftSiegelDomain g r) (sp : SubringIsHomogeneousOneData (OptimalSubvarieties.matrixInProof_12 (SiegelModularVarieties.ofRealIdentity (OptimalSubvarieties.rankLeMinpoly T)))) {Y} (y : Y ∈ integralBound (detNeAlgebraMap g 𝔲)) :
+    Y * OptimalSubvarieties.grImpl T - OptimalSubvarieties.grImpl T * Y = (2 * I) • Y ∧ ∃ T' ∈ upperLeftSiegelDomain g r, OptimalSubvarieties.grImpl T' = OptimalSubvarieties.grImpl T + Y := by
   obtain ⟨a1, -, a3, -⟩ := a.l.extInProof_7 g r
   have z : ∀ t (S S' : subalgebraInProof_3 r ℂ), analyticAtIdentity 0 0 (0 : subringInProof_9 g r ℂ) S + t • analyticAtIdentity 0 0 (0 : subringInProof_9 g r ℂ) S' = analyticAtIdentity 0 0 0 (S + t • S') :=
     fun t S S' => by simpa using (a1 ℂ 0 0 t 0 0 0 0 S S').1
@@ -107,15 +107,15 @@ theorem aevalNeEval (toAffinePoint : PrimeMatrixCondition) (pt : FamIsAlgClosedC
       rw [st T μ h s m']
       exact inj (smul_right_injective _ i2Impl (h'.2.symm.trans (complexStructureMatchesArithmetic a (OptimalSubvarieties.baseVarInProof_2 a.l m) b2Impl
         ⟨w.1, by rw [map_add, smul_add, ← h.2, e, smul_inv_smul₀ i2Impl, add_sub_cancel]⟩).2))
-  have argumentInProof_167 : ∀ (𝔥 : SiegelModularVarieties.Lie (g + r)) (U : CoeffConstantZeroCondition n), (𝔥 : Set (matrixSymplecticGroup (g + r) ℚ)) = ρ '' U → (∀ μ ∈ existsSurjectiveMapRingHom D μ₀ U, ∃ T, ComplexStructureMatches ρ T μ ∧ OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T) ∧
-      ∀ T, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T → ∃ μ ∈ existsSurjectiveMapRingHom D μ₀ U, ComplexStructureMatches ρ T μ := fun 𝔥 U e => ⟨fun μ m =>
+  have argumentInProof_167 : ∀ (𝔥 : SiegelModularVarieties.Lie (g + r)) (U : CoeffConstantZeroCondition n), (𝔥 : Set (matrixSymplecticGroup (g + r) ℚ)) = ρ '' U → (∀ μ ∈ domain D μ₀ U, ∃ T, ComplexStructureMatches ρ T μ ∧ OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T) ∧
+      ∀ T, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T → ∃ μ ∈ domain D μ₀ U, ComplexStructureMatches ρ T μ := fun 𝔥 U e => ⟨fun μ m =>
     (((pt n g r 𝔲 D ρ T₀ μ₀ P h₀).2 μ).1 m.1).imp fun T h => ⟨h, h.1, fun A u => (P.mulMemLinearMap A).2 ((e.le u).imp fun _ v => v.2),
       h.2 ▸ Submodule.smul_mem _ _ ((submoduleEqIntegralBound e).ge ⟨μ, m.2, rfl⟩)⟩, fun T h => by
     obtain ⟨μ, m, v⟩ := (submoduleEqIntegralBound e).le (Submodule.smul_mem _ (2 * I)⁻¹ h.2.2)
     have : ComplexStructureMatches ρ T μ := ⟨h.1, by rw [v, smul_inv_smul₀ i2Impl]⟩
     exact ⟨μ, ⟨((pt n g r 𝔲 D ρ T₀ μ₀ P h₀).2 μ).2 ⟨T, this⟩, m⟩, this⟩⟩
   have e2 : ∀ (𝔥 : SiegelModularVarieties.Lie (g + r)) (U : CoeffConstantZeroCondition n), (𝔥 : Set (matrixSymplecticGroup (g + r) ℚ)) = ρ '' U → ∀ T, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T → detNeAlgebraMap g 𝔲 ≤ 𝔥 →
-      OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) (existsSurjectiveMapRingHom D μ₀ U) = {μ | ∃ T' ∈ SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔥 T), ComplexStructureMatches ρ T' μ} := fun 𝔥 U e T h u =>
+      OptimalSubvarieties.hull (Eqv D Γ) (domain D μ₀ U) = {μ | ∃ T' ∈ SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔥 T), ComplexStructureMatches ρ T' μ} := fun 𝔥 U e T h u =>
     Set.ext fun μ' => ⟨fun ⟨μ, m, v⟩ => let ⟨T₁, t1, t2⟩ := (argumentInProof_167 𝔥 U e).1 μ m
       ((e1 T₁ μ μ' t1).1 v).imp fun _ w => ⟨OptimalSubvarieties.lieSubset _ ((OptimalSubvarieties.submoduleSubmoduleInclusion u _).trans (h.matrixIdentity_28 t2).le) w.1, w.2⟩,
       fun ⟨T', ⟨β, m, T₁, w, v⟩, h'⟩ => let ⟨μ, t1, t2⟩ := (argumentInProof_167 𝔥 U e).2 T₁ (h.submoduleSubmoduleIff.1 w)

@@ -38,8 +38,8 @@ include hB
 theorem matrixEqArithmeticAction_2 {γ : memPts D.n} (a : γ ∈ D.subMembership 3) (hx : x ∈ D.X) : ∃ u : Matrix (Fin (W.existsFderivContDiff D)) (Fin (W.existsFderivContDiff D)) ℂ,
     matrixInProof_49 γ.1 * starIdentity_3 D B₀ x = starIdentity_3 D B₀ (arithmeticAction γ x) * u ∧ u.det = D.castGt (adjoinEqA D γ) x :=
   starIdentityIdentity_2 hB hx (AutomorphicForms.P.mulEqArithmeticAction (subgroupEquiv_2 a)).1 ((AutomorphicForms.P.mulEqArithmeticAction (subgroupEquiv_2 a)).2.2 x hx)
-theorem starIdentityIdentity_4 {γ : memPts D.n} (a : γ ∈ D.subMembership 3) (hx : x ∈ D.X) (hy : y ∈ D.X) : ((starIdentity_3 D B₀ (arithmeticAction γ y))ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B₀ (arithmeticAction γ x)).det *
-    D.castGt (adjoinEqA D γ) x * star (D.castGt (adjoinEqA D γ) y) = ((starIdentity_3 D B₀ y)ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B₀ x).det := by
+theorem starIdentityIdentity_4 {γ : memPts D.n} (a : γ ∈ D.subMembership 3) (hx : x ∈ D.X) (hy : y ∈ D.X) : ((starIdentity_3 D B₀ (arithmeticAction γ y))ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B₀ (arithmeticAction γ x)).det *
+    D.castGt (adjoinEqA D γ) x * star (D.castGt (adjoinEqA D γ) y) = ((starIdentity_3 D B₀ y)ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B₀ x).det := by
   obtain ⟨u, u1, primrecGtUnpair⟩ := matrixEqArithmeticAction_2 hB a hx
   obtain ⟨u', ofRealInv_2, hDivisors⟩ := matrixEqArithmeticAction_2 hB a hy
   rw [← primrecGtUnpair, ← hDivisors]
@@ -73,7 +73,7 @@ theorem aevalIdentity_3 : ∃ φ : PrImpl h 3 →* ℂ, ∀ a, φ a * star (φ a
     nth_rw 1 [← e2]
     rw [← k2Impl, ← starIdentityIdentity_4 hB a.2.1 hx.1 hy.1]
     linear_combination (SiegelModularVarieties.den a.1.2.1 (τ x)).det ^ b * star (SiegelModularVarieties.den a.1.2.1 (τ y)).det ^ b * e1 -
-      ((starIdentity_3 D B₀ (arithmeticAction a.1.1 y))ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B₀ (arithmeticAction a.1.1 x)).det ^ p * (star (𝒥 (arithmeticAction a.1.1 y)) *
+      ((starIdentity_3 D B₀ (arithmeticAction a.1.1 y))ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B₀ (arithmeticAction a.1.1 x)).det ^ p * (star (𝒥 (arithmeticAction a.1.1 y)) *
         star (SiegelModularVarieties.den a.1.2.1 (τ y)).det ^ b * c0 a x hx + χ a x * (D.castGt (adjoinEqA D a.1.1) x ^ p * 𝒥 x) * e3Impl)
   have c2 : ∀ a, ∀ x ∈ subgroupRingAut D (matrixInProof_6 l), χ a x = χ a y := fun a x hx =>
     mul_right_cancel₀ (right_ne_zero_of_mul_eq_one (c1 a y hy)) ((c1 a x hx).trans (c1 a y hy).symm)
@@ -108,7 +108,7 @@ theorem comapAlgebraMap_2 (s1 : ContinuousDifferentiableCondition comapIffValuat
     nth_rw 1 [← (P.2 y hy).2 y hy]
     rw [mul_left_comm _ C, ← mul_pow, e2, mul_mul_mul_comm, ← mul_pow, e1]
     linear_combination (SiegelModularVarieties.den a.1.2.1 (τ y)).det ^ b * (P.2 _ f).2 y hy -
-      star (𝒥 y) * ((starIdentity_3 D B₀ y)ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B₀ (arithmeticAction a.1.1 y)).det ^ p * (c a).2 y hy
+      star (𝒥 y) * ((starIdentity_3 D B₀ y)ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B₀ (arithmeticAction a.1.1 y)).det ^ p * (c a).2 y hy
   have u0 := fun a => right_ne_zero_of_mul ((ofNatCond a).1.trans_ne (ofNatCond a).2)
   have g1 := pow_mem (detMembership_2 (A := fun m : ℤ => matrixInProof_49 (a ^ m).1.1.1) (powMembership_41 ((Units.coeHom _).comp ((MonoidHom.fst _ _).comp
     (PrImpl h 3).subtype)) (γ := a) (((canonicalHeights D 3).1 _).1 a.2.1).2) (noncommRing H) (noncommRing H) (1 - noncommRing H)) p
@@ -130,8 +130,8 @@ theorem onePosOneMul_2 (k : ModelClosedConditionCondition) (fractionRingAlgebraM
   ⟨1, one_pos, fun D l r τ B q p b 𝒥 C n1 s1 h a _ C0 e => by
     rw [one_mul, one_mul, pow_one]
     refine ⟨⟨a, differentiableAtGtTop h k⟩, ⟨C, C0, e⟩, fun γ m δ c1 c2 c3Impl x hx => ?_⟩
-    replace h := submonoidEnd_12 h (Nat.le_add_right B (isKillingDistinct D.L ℤ).det.natAbs)
-    have k1Impl : |(isKillingDistinct D.L ℤ).det| ≤ (B + (isKillingDistinct D.L ℤ).det.natAbs : ℕ) := by push_cast; omega
+    replace h := submonoidEnd_12 h (Nat.le_add_right B (killingMatrix D.L ℤ).det.natAbs)
+    have k1Impl : |(killingMatrix D.L ℤ).det| ≤ (B + (killingMatrix D.L ℤ).det.natAbs : ℕ) := by push_cast; omega
     obtain ⟨B₀, hB⟩ := AutomorphicForms.P.fieldIdentity (D := D)
     obtain ⟨C', P⟩ := existsAddSubmonoid h hB k a C0 e
     obtain ⟨y, hy, Z, -, s⟩ := (commuteRefl polynomialMvPolynomial topEquivFin n g q).choose_spec D l r τ _ n1 s1 k1Impl h x hx

@@ -17,7 +17,7 @@ namespace NodeInjInjectiveNodeData
 variable {A : ArithmeticGaussianGeometry} {k : ℕ} (F : NodeInjInjectiveNodeData A k)
 
 def subInProof_137 (ℓ : Nat.Primes) (𝔟 : SaturatedFamily A.M) (b i : ℕ) : (A.pl ℓ).T.Sub (Fin b × Fin k) :=
-  SubmoduleSystem.Sub.pi fun v => (A.realize ℓ (𝔟.supportMemIdeal (F.E.g v) b)).map (polyMulMatrix (((F.univErase v).comp (Polynomial.X + Polynomial.C (F.node v))) ^ i) b b)
+  SubmoduleSystem.Sub.pi fun v => (A.realize ℓ (𝔟.truncComap (F.E.g v) b)).map (polyMulMatrix (((F.univErase v).comp (Polynomial.X + Polynomial.C (F.node v))) ^ i) b b)
 
 theorem eNNRealLeRel_6 (ℓ : Nat.Primes) {𝔟 : SaturatedFamily A.M} (hConstBound : 𝔟.HasFiniteDegree) {b i : ℕ} (hb : 1 ≤ b) (hbiImpl : b ≤ i)
     (hi : i ≤ 2 * F.intermediateFieldFrame) {ε : ℝ} (hε : 0 < ε) : ∃ e : ℕ,
@@ -28,7 +28,7 @@ theorem eNNRealLeRel_6 (ℓ : Nat.Primes) {𝔟 : SaturatedFamily A.M} (hConstBo
   refine ⟨e, ?_⟩
   have hU := OfRealSumOfNonnegNodeTheory.relEqENNReal_39 F ℓ 𝔟 b i
   have htriImpl := MeasuredSubmoduleSystem.relBound_2 (A.pl ℓ).T.toMeasuredSubmoduleSystem
-    (SubmoduleSystem.Sub.pi fun v => A.realize ℓ (𝔟.supportMemIdeal (F.E.g v) b))
+    (SubmoduleSystem.Sub.pi fun v => A.realize ℓ (𝔟.truncComap (F.E.g v) b))
     ((A.realize ℓ (𝔟.b e)).map (F.matrixInProof_231 b e) ⊔ F.subInProof_137 ℓ 𝔟 b i) (F.subInProof_137 ℓ 𝔟 b i)
   rw [MeasuredSubmoduleSystem.relIdentity] at htriImpl
   unfold subInProof_137 at htriImpl ⊢

@@ -24,8 +24,8 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
     simp only [pairVariables, Prod.mk.injEq] at h
     simp [hAlgebraMapCoeff, hX, mvPolynomialPolynomial_2, lieLeNorm, h.1, h.2]
   have fa : IsFixedByStabilizer (pairVariables E Z) a := hS.fix.mono hValuationSubringEqRangeStep
-  have submoduleZMod_2 : IsFixedByStabilizer (pairVariables E Z) F := submoduleMatrix_7 ((submoduleMatrix_3 ((subInProof_14.1.evalEqZero hS.loc).of_isDeterminedBy argumentInProof_232)).mono argumentInProof_232) l
-  have primeInProof : IsFixedByStabilizer (pairVariables E Z) (a ⊞₂ F) := submoduleMatrixGt fa submoduleZMod_2
+  have argumentInProof_439 : IsFixedByStabilizer (pairVariables E Z) F := submoduleMatrix_7 ((submoduleMatrix_3 ((subInProof_14.1.evalEqZero hS.loc).of_isDeterminedBy argumentInProof_232)).mono argumentInProof_232) l
+  have primeInProof : IsFixedByStabilizer (pairVariables E Z) (a ⊞₂ F) := submoduleMatrixGt fa argumentInProof_439
   have hYE : Y E = projFixedByStabilizer E (a ⊞₂ F) := by
     rw [hY.2 E subInProof_14 (ENNRealIsDenseTheory.indepInProof_3 hEvalDistinctEqPull (ENNRealIsDenseTheory.submoduleInjective_2 A E)), eqvIndep]
     refine projMonoEq (fun ω ω' h => by simp [lieLeNorm, h]) (fun ω ω' h => ?_) _
@@ -35,7 +35,7 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
       projFixedByStabilizer (pairVariables S E) (r S ⊞₂ (a ⊞₂ F)) = r S ⊞₂ Y E := fun S uS algebraMapIdeal => by
     rw [hYE]
     exact distBoundUIdentityEq algebraMapIdeal submoduleZMod (hr.isCentered S uS) (hr.eqv.aevalEqU uS) primeInProof
-  obtain ⟨-, -, -, ⟨differentiableOnEqExp, ht, htJ⟩, hCardEqBy⟩ := hN
+  obtain ⟨-, -, -, ⟨argumentInProof_397, ht, htJ⟩, hCardEqBy⟩ := hN
   have hJImpl : 16 ≤ J := by nlinarith
   have hJ0Impl : 0 < J := by linarith
   have hQ : (0 : ℝ) < Q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne Q)
@@ -75,7 +75,7 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
       rw [ZMod.card, Nat.cast_pow, Real.log_pow]
       have := Real.log_nonneg (Nat.one_le_cast.2 (Fact.out : p.Prime).one_lt.le)
       calc (j : ℝ) * Real.log p ≤ n * Real.log p := by gcongr
-        _ ≤ J := differentiableOnEqExp.trans htJ
+        _ ≤ J := argumentInProof_397.trans htJ
     have le : √(Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * Real.log (Fintype.card (ZMod (p ^ j)))) ≤
         √(Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J) := by
       gcongr
@@ -85,12 +85,12 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
   have c2 : r (fun ω => D ω + κ (argumentInProof_131 ω)) ⊞₂ (a ⊞₂ F) = (r D ⊞₂ a) ⊞₂ F := by
     calc r (fun ω => D ω + κ (argumentInProof_131 ω)) ⊞₂ (a ⊞₂ F) = r (fun ω => D ω + κ (argumentInProof_131 ω)) ⊞₂ (F ⊞₂ a) := by rw [boxMidIdentityEq a F]
       _ = (r (fun ω => D ω + κ (argumentInProof_131 ω)) ⊞₂ F) ⊞₂ a :=
-          (distIdentity_3 argumentInProof_348 (hr.isCentered _ argumentInProof_349) (hr.eqv.aevalEqU argumentInProof_349) submoduleZMod_2 fa).2
+          (distIdentity_3 argumentInProof_348 (hr.isCentered _ argumentInProof_349) (hr.eqv.aevalEqU argumentInProof_349) argumentInProof_439 fa).2
       _ = (r D ⊞₂ F) ⊞₂ a := by rw [hF, addIdentity_10 hr.eqv hle uD (ENNRealIsDenseTheory.indepInProof_2 frameFrame argumentInProof_232)             κ]
-      _ = r D ⊞₂ (a ⊞₂ F) := by rw [← (distIdentity_3 frameFrame boundRange (hr.eqv.aevalEqU uD) submoduleZMod_2 fa).2, boxMidIdentityEq F a]
-      _ = (r D ⊞₂ a) ⊞₂ F := (distIdentity_3 frameFrame boundRange (hr.eqv.aevalEqU uD) fa submoduleZMod_2).2
+      _ = r D ⊞₂ (a ⊞₂ F) := by rw [← (distIdentity_3 frameFrame boundRange (hr.eqv.aevalEqU uD) argumentInProof_439 fa).2, boxMidIdentityEq F a]
+      _ = (r D ⊞₂ a) ⊞₂ F := (distIdentity_3 frameFrame boundRange (hr.eqv.aevalEqU uD) fa argumentInProof_439).2
   have c3Impl : dist ((r D ⊞₂ a) ⊞₂ F) (r A ⊞₂ (a ⊞₂ F)) ≤ d := by
-    rw [(distIdentity_3 iA (hr.isCentered A powMemMem) (hr.eqv.aevalEqU powMemMem) fa submoduleZMod_2).2]
+    rw [(distIdentity_3 iA (hr.isCentered A powMemMem) (hr.eqv.aevalEqU powMemMem) fa argumentInProof_439).2]
     refine (distBound_17 _ _ _).trans ?_
     have back : (fun ω => D ω + ((x (Z ω)).val : ZMod (p ^ j))) = A := funext fun ω => by simp [hD, castAddInProof_7]
     have := hlo D uD (ENNRealIsDenseTheory.indepInProof_2 frameFrame hValuationSubringEqRangeStep)

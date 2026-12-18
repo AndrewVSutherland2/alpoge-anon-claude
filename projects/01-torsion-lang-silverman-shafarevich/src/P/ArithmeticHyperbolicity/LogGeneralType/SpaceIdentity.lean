@@ -172,7 +172,7 @@ theorem spaceIdentity_4 (extInProof_5 : ConeIsCompactCondition) (pderivInProof_1
   have hchart : ∀ z ∈ closedBall (0 : ℂ) 1, E (X z, L z, 0) = X z ∧ ∀ v ∈ closedBall (0 : Space (n + 1)) realInProof_96,
       AnalyticAt ℂ E (X z, L z, v) ∧ E (X z, L z, v) ∈ C.pts ∧ ∀ a, L z a ⬝ᵥ (E (X z, L z, v) - X z) = v a := by
     intro z hz
-    have hValueEqZero_22 : ‖X z‖ ≤ T := eqnsInProof_3.2.1 z hz
+    have argumentInProof_423 : ‖X z‖ ≤ T := eqnsInProof_3.2.1 z hz
     refine hE (X z) (Fin.cons (X z) (B z)) (L z) (hfr z hz).1 (by linarith)
       (by nlinarith [norm_nonneg (X z), hNormEqBy_9 z hz]) ?_ (by linarith [hLbImpl.2.1 z hz]) (hfr z hz).2
     refine (pi_norm_le_iff_of_nonneg (by linarith)).2 fun a => ?_
@@ -304,7 +304,7 @@ theorem spaceIdentity_4 (extInProof_5 : ConeIsCompactCondition) (pderivInProof_1
     have hEvalSubringEqZero : AnalyticAt ℂ χ 0 := by
       have h0 := ((hchart z hz).2 (spaceInProof_23 0) (hClosedBallEqBy_3 0 (mem_ball_self continuousInProof_99))).1
       exact AnalyticAt.comp_of_eq h0 (analyticAt_const.prod (analyticAt_const.prod (spaceInProof_23.analyticAt 0))) rfl
-    have hValueEqZero_20 : χ 0 = X z := by
+    have argumentInProof_422 : χ 0 = X z := by
       show E (X z, L z, spaceInProof_23 0) = X z
       rw [map_zero]; exact (hchart z hz).1
     have hSpaceEqBy : ∀ᶠ w in 𝓝 (0 : Space n), C.OrthonormalCondition (χ w) (spaceInProof χ w) := by
@@ -344,7 +344,7 @@ theorem spaceIdentity_4 (extInProof_5 : ConeIsCompactCondition) (pderivInProof_1
         | succ k =>
           have := key k.succ
           simpa [spaceIdentity_16, hg0, tendstoGtAtTop_3, Pi.single_apply, Fin.succ_ne_zero] using this
-    have hcov := ((extInProof_5 N n C).2.2 (X z) hPtsIdentity_2).2.2.2.2 χ 0 hEvalSubringEqZero hValueEqZero_20 hSpaceEqBy (ball (0 : Space n) realInProof_96)
+    have hcov := ((extInProof_5 N n C).2.2 (X z) hPtsIdentity_2).2.2.2.2 χ 0 hEvalSubringEqZero argumentInProof_422 hSpaceEqBy (ball (0 : Space n) realInProof_96)
       (isOpen_ball.mem_nhds (mem_ball_self continuousInProof_99))
     have hAnalyticAtIdentity_16 : ∀ t ∈ ball (0 : ℂ) ρ, AnalyticAt ℂ (fun t => Y t z) t := fun t ht =>
       AnalyticAt.comp_of_eq (hAnalyticAtEqAnalyticAtId t ht z hz).1 (analyticAt_id.prod analyticAt_const) rfl

@@ -9,18 +9,18 @@ open MvPolynomial
 
 variable {G : ℕ → ℕ}
 
-theorem powBoundInProof_49 (hG : ValuationCondition G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
+theorem powBoundInProof_49 (hG : IsGrowthFunction G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
 
-theorem mulLePow_3 (hG : ValuationCondition G) (b : ℕ) : b ≤ G b := by
+theorem mulLePow_3 (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b := by
   nlinarith [powBoundInProof_49 hG b]
 
-theorem bLePow_3 (hG : ValuationCondition G) (k b : ℕ) : b ≤ G^[k] b := by
+theorem bLePow_3 (hG : IsGrowthFunction G) (k b : ℕ) : b ≤ G^[k] b := by
   induction k with
   | zero => rfl
   | succ k ih => rw [Function.iterate_succ_apply']; exact ih.trans (mulLePow_3 hG _)
 
-theorem powBoundInProof_173 (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+theorem powBoundInProof_173 (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [add_comm, Function.iterate_add_apply]
@@ -74,7 +74,7 @@ theorem yMemSubmodule_6 {K : Type} [Field K] [CharZero K] {L F : IntermediateFie
   | add x y _ _ hx hy => exact add_mem hx hy
   | smul a x _ hx => exact Submodule.smul_mem _ (⟨a, h a.2⟩ : F) hx
 
-theorem genEqAeval_2 (hG : ValuationCondition G) (toSInProof : AlgOfSizeQuotOfSizeCondition G) (hCr : MatrixMvPolynomialCondition_2 G)
+theorem genEqAeval_2 (hG : IsGrowthFunction G) (toSInProof : AlgOfSizeQuotOfSizeCondition G) (hCr : MatrixMvPolynomialCondition_2 G)
     (E : FieldCharZeroCharZeroQuotData) {g e : ℕ} {γ ι B Y : Type} [Fintype ι] (c : γ → E.K)
     (hc : ∀ i, AlgOfSize g E.y (c i)) (hgeImpl : g ≤ e) (hι : Fintype.card ι ≤ e) (y₂ : Y → E.K)
     (hy₂ : AlgebraicIndependent (gen c) y₂) (R : Option ι → B → MvPolynomial (Y ⊕ γ) ℤ)

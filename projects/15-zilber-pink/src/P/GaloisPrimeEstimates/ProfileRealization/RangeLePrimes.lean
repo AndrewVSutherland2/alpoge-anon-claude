@@ -69,7 +69,7 @@ private lemma measurableConditionMembership_3 {n : ℕ} (s : Finset ℕ) (j : �
 private lemma logLeS_4 {ω : TotalDegreeRegularCondition} {S : ℝ} {n q : ℕ} (hS : 1 ≤ S)
     (elimSym_2 : MatrixPosCardBitsData ω S n (fun _ : Unit => q)) : ∀ P ∈ ω.S, (n : ℝ) * Real.log P ≤ S := by
   intro P hP
-  obtain ⟨differentiableOnEqExp, hq⟩ := elimSym_2 ()
+  obtain ⟨argumentInProof_397, hq⟩ := elimSym_2 ()
   have h4 := hq P hP
   have hPosOfMulPosRightIdentity : (0 : ℝ) < (P : ℝ) := by exact_mod_cast P.2.pos
   have hSumMemRange : (0 : ℝ) < (P : ℝ) ^ n := pow_pos hPosOfMulPosRightIdentity n
@@ -77,7 +77,7 @@ private lemma logLeS_4 {ω : TotalDegreeRegularCondition} {S : ℝ} {n q : ℕ} 
   have hle : (P : ℝ) ^ n ≤ q := by nlinarith
   calc (n : ℝ) * Real.log P = Real.log ((P : ℝ) ^ n) := by rw [Real.log_pow]
     _ ≤ Real.log q := Real.log_le_log hSumMemRange hle
-    _ ≤ S := differentiableOnEqExp
+    _ ≤ S := argumentInProof_397
 
 private lemma monoInProof_5 {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {σ : Type} [Fintype σ] [DecidableEq σ]
     {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S : ℝ} {n : ℕ} {a : Nat.Primes → σ → ℕ → ℝ → ℝ≥0} {β : L ≃ₐ[ℚ] L}

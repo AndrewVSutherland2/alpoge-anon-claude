@@ -53,14 +53,14 @@ section Step
 variable {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ → ℕ} [∀ α, NeZero (q α)]
   {Γ Θ : Type} [Fintype Γ] [Fintype Θ]
 
-private theorem spanIdentity_162 {𝒦 : Set w.A.M.F} (spanInProof_19 : SmulBoxMatrixInfixlData 𝒦) (α : σ) (u : σ → w.A.M.F)
+private theorem spanIdentity_162 {𝒦 : Set w.A.M.F} (spanInProof_19 : IsPairingAdditiveCone 𝒦) (α : σ) (u : σ → w.A.M.F)
     (hu : ∀ β, u β ∈ 𝒦) : boxSum Finset.univ u = u α ⊞₂ boxSum (Finset.univ.erase α) u := by
   rw [← Finset.insert_erase (Finset.mem_univ α)]
   rw [spanIdentity_4 spanInProof_19 (Finset.notMem_erase α _) (fun i _ => hu i)]
   rw [Finset.insert_erase (Finset.mem_univ α)]
 
 omit [Fintype σ] in
-private theorem submoduleMatrixSpan_3 {𝒦 : Set w.A.M.F} (spanInProof_19 : SmulBoxMatrixInfixlData 𝒦) {Δ : Type} {Z : MixedSampleSpace → Δ} (s : Finset σ)
+private theorem submoduleMatrixSpan_3 {𝒦 : Set w.A.M.F} (spanInProof_19 : IsPairingAdditiveCone 𝒦) {Δ : Type} {Z : MixedSampleSpace → Δ} (s : Finset σ)
     (u : σ → w.A.M.F) (hu : ∀ β, u β ∈ 𝒦) (hf : ∀ β ∈ s, IsFixedByStabilizer Z (u β)) : IsFixedByStabilizer Z (boxSum s u) := by
   induction s using Finset.induction_on with
   | empty => rw [spanEqZero]; exact MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 Z
@@ -69,9 +69,9 @@ private theorem submoduleMatrixSpan_3 {𝒦 : Set w.A.M.F} (spanInProof_19 : Smu
     exact ENNRealIsDenseTheory.submoduleMatrixGt (hf a (Finset.mem_insert_self a s)) (ih fun β hβ => hf β (Finset.mem_insert_of_mem hβ))
 
 omit [Fintype σ] [DecidableEq σ] in
-private theorem matrixConditionSpan_7 {𝒦 : Set w.A.M.F} (spanInProof_19 : SmulBoxMatrixInfixlData 𝒦) (hN : ∀ y ∈ 𝒦, IsPolarToInvariants y) (s : Finset σ)
+private theorem matrixConditionSpan_7 {𝒦 : Set w.A.M.F} (spanInProof_19 : IsPairingAdditiveCone 𝒦) (hN : ∀ y ∈ 𝒦, IsPolarToInvariants y) (s : Finset σ)
     (u : σ → w.A.M.F) (hu : ∀ β, u β ∈ 𝒦) : IsPolarToInvariants (boxSum s u) :=
-  hN _ (SmulBoxMatrixInfixlData.spanMembership spanInProof_19 fun i _ => hu i)
+  hN _ (IsPairingAdditiveCone.spanMembership spanInProof_19 fun i _ => hu i)
 
 theorem distLeAdd_28 (K : ∀ α, FamImpl w (ZMod (q α))) (α : σ) {a : ℕ → ℝ → ℝ≥0} (J : w.AtTopMeasureCondition sc (q α) a)
     (hK : (K α).Y = J.Y) (c : Γ → Θ) (hcard : (Fintype.card Θ : ℝ) ≤ Real.exp sc.T) (κ : Θ → ℤ)
@@ -252,7 +252,7 @@ variable {κ m : ℕ} {q : Fin κ × Fin (m + 1) → ℕ} [∀ α, NeZero (q α)
 def famZMod_21 (K : ∀ α : Fin κ × Fin (m + 1), FamImpl w (ZMod (q α))) (i' : ℕ) : FamImpl w (∀ α, ZMod (q α)) :=
   FamImpl.pi fun α => if (α.2 : ℕ) ≤ i' then K α else FamilyOperations.aevalIff
 
-theorem spanIdentity_164 {Γ : Type} [Fintype Γ] {𝒦 : Set w.A.M.F} (spanInProof_19 : SmulBoxMatrixInfixlData 𝒦) (t : ℕ → FamImpl w Γ)
+theorem spanIdentity_164 {Γ : Type} [Fintype Γ] {𝒦 : Set w.A.M.F} (spanInProof_19 : IsPairingAdditiveCone 𝒦) (t : ℕ → FamImpl w Γ)
     (X : MixedSampleSpace → Γ) (n : ℕ) (hu : ∀ i < n, (t i).Y X ∈ 𝒦) :
     (differentialEqAevalAeval t n).Y X = boxSum (Finset.range n) fun i => (t i).Y X := by
   induction n with
@@ -289,15 +289,15 @@ theorem famGt_10 (K : ∀ α : Fin κ × Fin (m + 1), FamImpl w (ZMod (q α))) :
     show boxSum Finset.univ (fun α => (if (α.2 : ℕ) ≤ i' then K α else FamilyOperations.aevalIff).Y fun o => X o α) = _
     exact spanIdentity fun α _ => hlowImpl i' α
   have hFamZModIdentity_2 : ∀ i', (famZMod_21 K i').Y X ∈ 𝒦 := fun i' => by
-    rw [hpi]; exact SmulBoxMatrixInfixlData.spanMembership spanInProof_19 fun α _ => hByIdentity_522 i' α
+    rw [hpi]; exact IsPairingAdditiveCone.spanMembership spanInProof_19 fun α _ => hByIdentity_522 i' α
   rw [spanIdentity_164 spanInProof_19 _ X m fun i _ => hFamZModIdentity_2 i]
   have hL : (FamImpl.pi fun α => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (K α)).Y X =
       boxSum Finset.univ fun α => ((m : ℝ≥0) - (α.2 : ℕ)) • (K α).Y (fun o => X o α) := rfl
   rw [hL]
   have hLLeM : (boxSum Finset.univ fun α => ((m : ℝ≥0) - (α.2 : ℕ)) • (K α).Y (fun o => X o α)) ∈ 𝒦 :=
-    SmulBoxMatrixInfixlData.spanMembership spanInProof_19 fun α _ => spanInProof_19.smul _ _ (hmem α)
+    IsPairingAdditiveCone.spanMembership spanInProof_19 fun α _ => spanInProof_19.smul _ _ (hmem α)
   have isLtInProof_6 : (boxSum (Finset.range m) fun i => (famZMod_21 K i).Y X) ∈ 𝒦 :=
-    SmulBoxMatrixInfixlData.spanMembership spanInProof_19 fun i _ => hFamZModIdentity_2 i
+    IsPairingAdditiveCone.spanMembership spanInProof_19 fun i _ => hFamZModIdentity_2 i
   rw [uEqV_19 hLLeM isLtInProof_6 ?_, dist_self]
   intro z hz
   rw [IndepIsDenseTheory.matrixIdentity_40 spanInProof_19 hz (fun α _ => spanInProof_19.smul _ _ (hmem α)),

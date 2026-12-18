@@ -102,10 +102,10 @@ theorem topEqAlg : ContainsSpecialLinearCardCondition_2 := by
   have addBound := SiegelOptimalBounds.rBound 3 R
   have a2 := fun j => Le.subInProof_2 (j := j) (le_refl (E 2 R))
   have a3 := fun j => Le.subInProof_2 (j := j) (le_refl (E 3 R))
-  have w : Le 3 (E 2 R) ((E 2 R + 1) ^ 2) := ((a2 0).add Le.ackBound).pow Le.ackBound
-  have n1 := SiegelOptimalBounds.polynomialIdentity_2 hR (((w.add (b := 1) Le.ackBound).pow (a2 _)).mul (Le.pow (a := 2) Le.ackBound (w.mono (k := 4)))).mono
+  have w : Le 3 (E 2 R) ((E 2 R + 1) ^ 2) := ((a2 0).add Le.of_le_65536).pow Le.of_le_65536
+  have n1 := SiegelOptimalBounds.polynomialIdentity_2 hR (((w.add (b := 1) Le.of_le_65536).pow (a2 _)).mul (Le.pow (a := 2) Le.of_le_65536 (w.mono (k := 4)))).mono
   have n2Impl : E 2 R ^ R ≤ E 4 R := SiegelOptimalBounds.up (SiegelOptimalBounds.polynomialIdentity_2 hR ((a2 0).pow (Le.subInProof_2 r2)).mono)
-  have toNNRealSubmodule : 3 * E 3 R ^ 3 ≤ E 4 R := SiegelOptimalBounds.polynomialIdentity_2 hR (Le.mul Le.ackBound ((a3 0).pow Le.ackBound)).mono
+  have toNNRealSubmodule : 3 * E 3 R ^ 3 ≤ E 4 R := SiegelOptimalBounds.polynomialIdentity_2 hR (Le.mul Le.of_le_65536 ((a3 0).pow Le.of_le_65536)).mono
   have tendstoGtAtTop : 65536 ≤ R := hR
   have key := fun j => (submoduleEqAeval_3 hR hα hβ (j := e j) fun L _ _ z v => by
     have := h _ ((famEqConstantCoeff (RingHom.ker_isPrime _) fun _ => Iff.rfl).2 v) (fun i => by simp [RingHom.mem_ker]) j

@@ -108,11 +108,11 @@ theorem dualIndep : LiftHeightTransferCondition_3 := by
     obtain ⟨D', hD'⟩ := dual X.K X.κ B Subtype.val hB
     refine ⟨fun k => D' ⟨t k, hsub ⟨k, rfl⟩⟩, fun k => hD'.1 _, fun k l => ?_⟩
     have h := hD'.2 ⟨t k, hsub ⟨k, rfl⟩⟩ ⟨t l, hsub ⟨l, rfl⟩⟩
-    by_cases existsDenCast : k = l
-    · subst existsDenCast
+    by_cases argumentInProof_398 : k = l
+    · subst argumentInProof_398
       simpa using h
     · have hNeInProof : (⟨t k, hsub ⟨k, rfl⟩⟩ : B) ≠ ⟨t l, hsub ⟨l, rfl⟩⟩ :=
-        fun e => existsDenCast (ht.injective (congrArg Subtype.val e))
-      simpa [existsDenCast, hNeInProof] using h
+        fun e => argumentInProof_398 (ht.injective (congrArg Subtype.val e))
+      simpa [argumentInProof_398, hNeInProof] using h
 
 end Arithmetic.V.UltrafilterLogDerivatives.DerivationCondition_2

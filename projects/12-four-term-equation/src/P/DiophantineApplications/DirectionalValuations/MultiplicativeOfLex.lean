@@ -15,11 +15,11 @@ def mk (x : ℝ) (k : ℤ) : Γ :=
 theorem mulEqAdd_5 (x y : ℝ) (k j : ℤ) : mk x k * mk y j = mk (x + y) (k + j) := by
   unfold mk; rw [← WithZero.coe_mul, ← ofAdd_add]; rfl
 
-theorem multiplicativeEqR (x : ℝ) (k : ℤ) : logLeNatAbs (mk x k) = x := by
-  simp [logLeNatAbs, mk]
+theorem multiplicativeEqR (x : ℝ) (k : ℤ) : logSize (mk x k) = x := by
+  simp [logSize, mk]
 
-theorem primrecSuccIdentity_3 (x : ℝ) (k : ℤ) : primrecSucc (mk x k) = -k := by
-  simp [primrecSucc, mk]
+theorem primrecSuccIdentity_3 (x : ℝ) (k : ℤ) : ValuationComplexes.ord (mk x k) = -k := by
+  simp [ValuationComplexes.ord, mk]
 
 theorem submoduleEqY (γ : Γ) (h : γ ≠ 0) : ∃ x k, γ = mk x k := by
   obtain ⟨m, rfl⟩ := WithZero.ne_zero_iff_exists.mp h
@@ -31,19 +31,19 @@ theorem lieEqFinrank (x y : ℝ) (k j : ℤ) :
 
 theorem ackMembershipEqExp : (1 : Γ) = mk 0 0 := rfl
 
-theorem valueEqZero_604 : logLeNatAbs (1 : Γ) = 0 := by rw [ackMembershipEqExp, multiplicativeEqR]
+theorem valueEqZero_604 : logSize (1 : Γ) = 0 := by rw [ackMembershipEqExp, multiplicativeEqR]
 
-theorem mulBoundInProof_5 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) : logLeNatAbs (a * b) = logLeNatAbs a + logLeNatAbs b := by
+theorem mulBoundInProof_5 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) : logSize (a * b) = logSize a + logSize b := by
   obtain ⟨x, k, rfl⟩ := submoduleEqY a ha
   obtain ⟨y, j, rfl⟩ := submoduleEqY b hb
   rw [mulEqAdd_5]; simp only [multiplicativeEqR]
 
-theorem subEqCard_2 {a : Γ} (ha : a ≠ 0) (n : ℕ) : logLeNatAbs (a ^ n) = n * logLeNatAbs a := by
+theorem subEqCard_2 {a : Γ} (ha : a ≠ 0) (n : ℕ) : logSize (a ^ n) = n * logSize a := by
   induction n with
   | zero => simp [valueEqZero_604]
   | succ n ih => rw [pow_succ, mulBoundInProof_5 (pow_ne_zero _ ha) ha, ih]; push_cast; ring
 
-theorem logBound_227 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (h : a ≤ b) : logLeNatAbs a ≤ logLeNatAbs b := by
+theorem logBound_227 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (h : a ≤ b) : logSize a ≤ logSize b := by
   obtain ⟨x, k, rfl⟩ := submoduleEqY a ha
   obtain ⟨y, j, rfl⟩ := submoduleEqY b hb
   rw [lieEqFinrank] at h; simp only [multiplicativeEqR]
@@ -51,8 +51,8 @@ theorem logBound_227 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (h : a ≤ b) : lo
   · exact h.le
   · exact h.le
 
-theorem primrecSuccBound {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (h : a ≤ b) (hl : logLeNatAbs a = logLeNatAbs b) :
-    primrecSucc b ≤ primrecSucc a := by
+theorem primrecSuccBound {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (h : a ≤ b) (hl : logSize a = logSize b) :
+    ValuationComplexes.ord b ≤ ValuationComplexes.ord a := by
   obtain ⟨x, k, rfl⟩ := submoduleEqY a ha
   obtain ⟨y, j, rfl⟩ := submoduleEqY b hb
   rw [lieEqFinrank] at h; simp only [multiplicativeEqR, primrecSuccIdentity_3] at hl ⊢
@@ -60,7 +60,7 @@ theorem primrecSuccBound {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) (h : a ≤ b) 
   · exact absurd hl h.ne
   · omega
 
-theorem xLtY {a b : Γ} (hb : b ≠ 0) (h : logLeNatAbs a < logLeNatAbs b) : a < b := by
+theorem xLtY {a b : Γ} (hb : b ≠ 0) (h : logSize a < logSize b) : a < b := by
   rcases eq_or_ne a 0 with rfl | ha
   · exact zero_lt_iff.mpr hb
   obtain ⟨x, k, rfl⟩ := submoduleEqY a ha
@@ -70,7 +70,7 @@ theorem xLtY {a b : Γ} (hb : b ≠ 0) (h : logLeNatAbs a < logLeNatAbs b) : a <
   rw [lieEqFinrank] at h'
   rcases h' with h' | ⟨h', -⟩ <;> linarith
 
-theorem valueNeg {a : Γ} (ha : a ≠ 0) (h : a < 1) (subgroupZMod_3 : primrecSucc a = 0) : logLeNatAbs a < 0 := by
+theorem valueNeg {a : Γ} (ha : a ≠ 0) (h : a < 1) (subgroupZMod_3 : ValuationComplexes.ord a = 0) : logSize a < 0 := by
   obtain ⟨x, k, rfl⟩ := submoduleEqY a ha
   simp only [multiplicativeEqR]; simp only [primrecSuccIdentity_3] at subgroupZMod_3
   have hk : k = 0 := by omega
@@ -84,7 +84,7 @@ theorem valueNeg {a : Γ} (ha : a ≠ 0) (h : a < 1) (subgroupZMod_3 : primrecSu
   · exact absurd (Or.inl hx) h2
 
 theorem equivSumComp {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
-    {u : Fin 4 → F} (hu : SubMatrixRelEqCases D u) (σ : Perm (Fin 4)) : SubMatrixRelEqCases D (u ∘ σ) where
+    {u : Fin 4 → F} (hu : FourTermSolution D u) (σ : Perm (Fin 4)) : FourTermSolution D (u ∘ σ) where
   eq := by rw [← hu.eq]; exact Equiv.sum_comp σ u
   ne i := hu.ne (σ i)
   off i j hij := hu.off (σ i) (σ j) (σ.injective.ne hij)
@@ -93,15 +93,15 @@ theorem equivSumComp {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivat
     exact ⟨σ.symm i, σ.symm j, by simpa using h⟩
 
 theorem algebraMapMapOfNatLt {K F : Type} [Field K] [CharZero K] [Field F] [Algebra K F]
-    {D : Derivation K F F} (S : DualNumberInProof 2 K F D) : S.finsuppStrictBound 2 < 1 ∧ logLeNatAbs (S.finsuppStrictBound 2) < 0 := by
+    {D : Derivation K F F} (S : DirectionalSystem 2 K F D) : S.baseValuation 2 < 1 ∧ logSize (S.baseValuation 2) < 0 := by
   have h2 : (2 : F) = algebraMap K F 2 := (map_ofNat (algebraMap K F) 2).symm
   have hNeInProof : (2 : F) ≠ 0 := by
     rw [h2]; exact (map_ne_zero (algebraMap K F)).mpr two_ne_zero
-  have h0 : S.finsuppStrictBound 2 < 1 := by exact_mod_cast S.small
-  exact ⟨h0, valueNeg ((Valuation.ne_zero_iff _).mpr hNeInProof) h0 (S.hPrimrecSuccEqZero 2)⟩
+  have h0 : S.baseValuation 2 < 1 := by exact_mod_cast S.small
+  exact ⟨h0, valueNeg ((Valuation.ne_zero_iff _).mpr hNeInProof) h0 (S.ord_baseValuation_eq_zero 2)⟩
 
 theorem oneStrictBound_13 {K F : Type} [Field K] [CharZero K] [Field F] [Algebra K F]
-    {D : Derivation K F F} (S : DualNumberInProof 2 K F D) (d : S.Dir) : S.w d 2 < 1 := by
+    {D : Derivation K F F} (S : DirectionalSystem 2 K F D) (d : S.Dir) : S.w d 2 < 1 := by
   apply xLtY one_ne_zero
   rw [S.size, valueEqZero_604]; exact (algebraMapMapOfNatLt S).2
 
@@ -112,19 +112,19 @@ theorem notForallNotLt : LocPointCondition_3 := by
   obtain ⟨_, liftCondition_216, symplecticGroupInProof_19, hNeZeroIffExists_12, hNeZeroIffExists_13, _⟩ := hL
   simp only [SubmoduleCondition, not_forall, not_lt, exists_prop] at finrankLog_3
   obtain ⟨hValueNonneg_29, E, hE, hRE⟩ := finrankLog_3
-  have hvImpl : SubMatrixRelEqCases D (u ∘ hValueNonneg_29) := notForallNotLt.equivSumComp hu hValueNonneg_29
+  have hvImpl : FourTermSolution D (u ∘ hValueNonneg_29) := notForallNotLt.equivSumComp hu hValueNonneg_29
   obtain ⟨h0, hl2Impl⟩ := notForallNotLt.algebraMapMapOfNatLt S
-  have factInProof_2 := liftCondition_216 K F D u hu S.finsuppStrictBound S.δ0 q0 h0 S.subgroupEquivIdentity hF0
-  have aevalInProof_81 := ((hNeZeroIffExists_12 K F D (u ∘ hValueNonneg_29) hvImpl S.finsuppStrictBound S.δ0 q0 h0 S.subgroupEquivIdentity hF0).2 E hE).1
-  have hValueEqZero_16 : dEqAdd D S.finsuppStrictBound S.δ0 (u ∘ hValueNonneg_29) = dEqAdd D S.finsuppStrictBound S.δ0 u := factInProof_2.2.1 hValueNonneg_29
-  have hEqImpl : isUnitIffEval S.finsuppStrictBound (u ∘ hValueNonneg_29) E = dEqAdd D S.finsuppStrictBound S.δ0 u := le_antisymm (hValueEqZero_16 ▸ aevalInProof_81) hRE
-  have hR0Impl : dEqAdd D S.finsuppStrictBound S.δ0 u ≠ 0 := factInProof_2.1
-  have hy0 : S.finsuppStrictBound ((∏ i, (u ∘ hValueNonneg_29) i) ^ 2 * E ^ 7 / (u ∘ hValueNonneg_29) 0) ^ 7 = dEqAdd D S.finsuppStrictBound S.δ0 u := hEqImpl
+  have factInProof_2 := liftCondition_216 K F D u hu S.baseValuation S.δ0 q0 h0 S.base_isApproximateDerivation hF0
+  have aevalInProof_81 := ((hNeZeroIffExists_12 K F D (u ∘ hValueNonneg_29) hvImpl S.baseValuation S.δ0 q0 h0 S.base_isApproximateDerivation hF0).2 E hE).1
+  have hValueEqZero_16 : wronskianThreshold D S.baseValuation S.δ0 (u ∘ hValueNonneg_29) = wronskianThreshold D S.baseValuation S.δ0 u := factInProof_2.2.1 hValueNonneg_29
+  have hEqImpl : isUnitIffEval S.baseValuation (u ∘ hValueNonneg_29) E = wronskianThreshold D S.baseValuation S.δ0 u := le_antisymm (hValueEqZero_16 ▸ aevalInProof_81) hRE
+  have hR0Impl : wronskianThreshold D S.baseValuation S.δ0 u ≠ 0 := factInProof_2.1
+  have hy0 : S.baseValuation ((∏ i, (u ∘ hValueNonneg_29) i) ^ 2 * E ^ 7 / (u ∘ hValueNonneg_29) 0) ^ 7 = wronskianThreshold D S.baseValuation S.δ0 u := hEqImpl
   have hy : (∏ i, (u ∘ hValueNonneg_29) i) ^ 2 * E ^ 7 / (u ∘ hValueNonneg_29) 0 ≠ 0 := by
     intro h; rw [h, map_zero, zero_pow (by norm_num)] at hy0; exact hR0Impl hy0.symm
   have hE0 : E ≠ 0 := by rintro rfl; simp at hy
   unfold Sub
-  refine ⟨fun d => primrecSucc (S.w d (((∏ i, (u ∘ hValueNonneg_29) i) ^ 2 * E ^ 7 / (u ∘ hValueNonneg_29) 0) ^ 7)),
+  refine ⟨fun d => ValuationComplexes.ord (S.w d (((∏ i, (u ∘ hValueNonneg_29) i) ^ 2 * E ^ 7 / (u ∘ hValueNonneg_29) 0) ^ 7)),
     S.fin _, fun d => ?_, (S.sum _).le⟩
   unfold valuationIdentity_5
   have hd := notForallNotLt.oneStrictBound_13 S d
@@ -133,7 +133,7 @@ theorem notForallNotLt : LocPointCondition_3 := by
     (hNeZeroIffExists_12 K F D (u ∘ hValueNonneg_29) hvImpl (S.w d) (S.δ d) (q d) hd (S.ap d) (finiteDimensionalInProof_43 d)).1 0
   have hN' := ((hNeZeroIffExists_12 K F D ((u ∘ hValueNonneg_29) ∘ σ') (notForallNotLt.equivSumComp hvImpl σ') (S.w d) (S.δ d)
     (q d) hd (S.ap d) (finiteDimensionalInProof_43 d)).2 E' hEImpl).1
-  have hInsertNotMem : dEqAdd D (S.w d) (S.δ d) ((u ∘ hValueNonneg_29) ∘ σ') = dEqAdd D (S.w d) (S.δ d) u := by
+  have hInsertNotMem : wronskianThreshold D (S.w d) (S.δ d) ((u ∘ hValueNonneg_29) ∘ σ') = wronskianThreshold D (S.w d) (S.δ d) u := by
     have := hSd.2.1 (hValueNonneg_29 * σ')
     rwa [Equiv.Perm.coe_mul, ← Function.comp_assoc] at this
   have hFactorialBound := hNeZeroIffExists_13 K F D (u ∘ hValueNonneg_29) hvImpl S q0 q hB hF0 finiteDimensionalInProof_43 d σ' E E' hσ' hE hEImpl
@@ -142,14 +142,14 @@ theorem notForallNotLt : LocPointCondition_3 := by
   have hwE : S.w d E' = S.w d E := by
     rcases eq_or_ne (E - E') 0 with h | h
     · rw [sub_eq_zero.mp h]
-    have hc : S.finsuppStrictBound ((∏ i, (u ∘ hValueNonneg_29) i) ^ 2 / (u ∘ hValueNonneg_29) 0) ≠ 0 := by
+    have hc : S.baseValuation ((∏ i, (u ∘ hValueNonneg_29) i) ^ 2 / (u ∘ hValueNonneg_29) 0) ≠ 0 := by
       rw [Valuation.ne_zero_iff]
       exact div_ne_zero (pow_ne_zero _ (Finset.prod_ne_zero_iff.mpr fun i _ => hvImpl.ne i))
         (hvImpl.ne 0)
-    set c := S.finsuppStrictBound ((∏ i, (u ∘ hValueNonneg_29) i) ^ 2 / (u ∘ hValueNonneg_29) 0) with submoduleInProof_696
-    have ha : S.finsuppStrictBound E ≠ 0 := (Valuation.ne_zero_iff _).mpr hE0
-    have hb : S.finsuppStrictBound (E - E') ≠ 0 := (Valuation.ne_zero_iff _).mpr h
-    have ht : S.finsuppStrictBound 2 ≠ 0 := fun h2 => by rw [h2] at hl2Impl; simp [logLeNatAbs] at hl2Impl
+    set c := S.baseValuation ((∏ i, (u ∘ hValueNonneg_29) i) ^ 2 / (u ∘ hValueNonneg_29) 0) with submoduleInProof_696
+    have ha : S.baseValuation E ≠ 0 := (Valuation.ne_zero_iff _).mpr hE0
+    have hb : S.baseValuation (E - E') ≠ 0 := (Valuation.ne_zero_iff _).mpr h
+    have ht : S.baseValuation 2 ≠ 0 := fun h2 => by rw [h2] at hl2Impl; simp [logSize] at hl2Impl
     have key := notForallNotLt.logBound_227 (pow_ne_zero _ (mul_ne_zero hc (pow_ne_zero _ hb)))
       (mul_ne_zero (pow_ne_zero _ ht) (pow_ne_zero _ (mul_ne_zero hc (pow_ne_zero _ ha)))) hFactorialBound
     rw [notForallNotLt.subEqCard_2 (mul_ne_zero hc (pow_ne_zero _ hb)),
@@ -170,10 +170,10 @@ theorem notForallNotLt : LocPointCondition_3 := by
       S.w d ((∏ i, ((u ∘ hValueNonneg_29) ∘ σ') i) ^ 2 * E' ^ 7 / ((u ∘ hValueNonneg_29) ∘ σ') 0) := by
     rw [hp, h0Impl]; simp only [map_mul, map_div₀, map_pow, hwE]
   have hle : S.w d (((∏ i, (u ∘ hValueNonneg_29) i) ^ 2 * E ^ 7 / (u ∘ hValueNonneg_29) 0) ^ 7) ≤
-      dEqAdd D (S.w d) (S.δ d) u := by
+      wronskianThreshold D (S.w d) (S.δ d) u := by
     rw [map_pow, distInProof_13, ← hInsertNotMem]; exact hN'
-  have hlg : logLeNatAbs (S.w d (((∏ i, (u ∘ hValueNonneg_29) i) ^ 2 * E ^ 7 / (u ∘ hValueNonneg_29) 0) ^ 7)) =
-      logLeNatAbs (dEqAdd D (S.w d) (S.δ d) u) := by
+  have hlg : logSize (S.w d (((∏ i, (u ∘ hValueNonneg_29) i) ^ 2 * E ^ 7 / (u ∘ hValueNonneg_29) 0) ^ 7)) =
+      logSize (wronskianThreshold D (S.w d) (S.δ d) u) := by
     rw [S.size, map_pow, hy0]; exact (symplecticGroupInProof_19 K F D u hu S q0 q hB hF0 finiteDimensionalInProof_43 d).symm
   exact notForallNotLt.primrecSuccBound ((Valuation.ne_zero_iff _).mpr (pow_ne_zero _ hy)) hSd.1 hle hlg
 

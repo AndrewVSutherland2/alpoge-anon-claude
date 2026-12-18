@@ -13,7 +13,7 @@ public import P.EffectiveHeightBounds.SkolemAndPositivity.PrimrecGtOfEq
 public import P.EffectiveHeightBounds.SkolemAndPositivity.RecSeqIterateSuccApply
 public import P.EffectiveHeightBounds.SkolemAndPositivity.RevRevMonic
 public import P.EffectiveHeightBounds.SkolemAndPositivity.SkolemBoundOfZerosPeriodic
-public import P.EffectiveHeightBounds.SkolemAndPositivity.SkolemPeriodFactorialPos
+public import P.EffectiveHeightBounds.SkolemAndPositivity.ExpPolySumEqZeroOfLateZero
 public import P.EffectiveHeightBounds.SkolemAndPositivity.ComputableComputableGt
 public import P.EffectiveHeightBounds.SkolemAndPositivity.HboundUnfold
 public import P.EffectiveHeightBounds.SkolemAndPositivity.HlastRev
@@ -27,27 +27,27 @@ namespace Arithmetic.Roth.Subspace
 theorem hRootHcardCard_2 (A : ℕ → ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ) : ComputableConditionSkolemZeros A C :=
   hRootInProof_2 eq_zero_of_expPolySum_eq_zero mulCommMapMul recSeqLast revRevMonic
     hcardCard_6 hRootHlast hcoeffHlead oneBoundNormEmbeddingEq
-    hkillLin skolemPeriodFactorialPos hlastRev recSeqIterateSuccApply
+    hkillLin expPolySum_eq_zero_of_late_zero hlastRev recSeqIterateSuccApply
     factorialPosRecSeq A C
 
 theorem hRootHcardCard (A : ℕ → ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ) : ComputableConditionSkolemBound A C :=
   hRootInProof eq_zero_of_expPolySum_eq_zero mulCommMapMul recSeqLast revRevMonic
     hcardCard_6 hRootHlast hcoeffHlead oneBoundNormEmbeddingEq
-    hkillLin skolemPeriodFactorialPos hlastRev recSeqIterateSuccApply
+    hkillLin expPolySum_eq_zero_of_late_zero hlastRev recSeqIterateSuccApply
     factorialPosRecSeq
     skolemBound_of_skolemZerosPeriodic A C
 
 theorem hcardCardHkillLin_2 : ComputableSkolemBoundOfSteps :=
   hCompComputableGt eq_zero_of_expPolySum_eq_zero mulCommMapMul recSeqLast revRevMonic
     hcardCard_6 hRootHlast hcoeffHlead oneBoundNormEmbeddingEq
-    hkillLin skolemPeriodFactorialPos hlastRev recSeqIterateSuccApply
+    hkillLin expPolySum_eq_zero_of_late_zero hlastRev recSeqIterateSuccApply
     factorialPosRecSeq
     skolemBound_of_skolemZerosPeriodic computableComputableGt
 
 theorem hcardCardHkillLin_3 : SkolemDecidableCondition :=
   hRootHComp eq_zero_of_expPolySum_eq_zero mulCommMapMul recSeqLast revRevMonic
     hcardCard_6 hRootHlast hcoeffHlead oneBoundNormEmbeddingEq
-    hkillLin skolemPeriodFactorialPos hlastRev recSeqIterateSuccApply
+    hkillLin expPolySum_eq_zero_of_late_zero hlastRev recSeqIterateSuccApply
     factorialPosRecSeq
     skolemBound_of_skolemZerosPeriodic computableComputableGt primrecGtOfEq
     hboundUnfold
@@ -55,7 +55,7 @@ theorem hcardCardHkillLin_3 : SkolemDecidableCondition :=
 theorem hcardCardHkillLin : SkolemZeroSetCondition :=
   hCompComputableGt_2 eq_zero_of_expPolySum_eq_zero mulCommMapMul recSeqLast revRevMonic
     hcardCard_6 hRootHlast hcoeffHlead oneBoundNormEmbeddingEq
-    hkillLin skolemPeriodFactorialPos hlastRev recSeqIterateSuccApply
+    hkillLin expPolySum_eq_zero_of_late_zero hlastRev recSeqIterateSuccApply
     factorialPosRecSeq
     computableComputableGt primrecGtOfEq computableInProof_18
 

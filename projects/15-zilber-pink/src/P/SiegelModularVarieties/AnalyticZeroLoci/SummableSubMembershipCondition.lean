@@ -122,7 +122,7 @@ theorem impSymInjInd : AnaConditionCondition := by
   have idealEqTop : z (totalDegreeEqAeval (C.θ 3) c₁ p ∘ I) ∈ c.Ω := colIdentity.2.1 ▸ v1
   obtain ⟨U, inlEqMvPolynomial, hDenThreePos, den⟩ := bijAnalyticAtPiIff D 3 _ _ _ three_pos dvd_rfl (b3Impl C) c s _ I z c₁ p hp bas colIdentity.1 colIdentity.2.1 p1 colIdentity.2.2
   obtain ⟨ρ, g, ind, tb⟩ := tb D c U p inlEqMvPolynomial
-  obtain ⟨i, ρ', σ, P, finsuppStrictBound⟩ := injInd s c.N ρ (fun a w => D.castGt (g a) (c.pt (z w))) z _
+  obtain ⟨i, ρ', σ, P, argumentInProof_399⟩ := injInd s c.N ρ (fun a w => D.castGt (g a) (c.pt (z w))) z _
     (fun a => analyticAtGt_24 minpolyIdentity (AutomorphicForms.P.castGtMembership cn _) colIdentity.1 idealEqTop) colIdentity.1 (injectiveFderiv minpolyIdentity (b3Impl C) hp p1 colIdentity) fun b h => ind b (den ρ g b h)
   obtain ⟨C₁, e₁, tb⟩ := tb s i ρ' σ P
   obtain ⟨T, hT, t0⟩ := (b3Impl C).model.aevalIdentity_3 p hp
@@ -139,7 +139,7 @@ theorem impSymInjInd : AnaConditionCondition := by
     exact mvPolynomialInProof_9.of_norm_bounded fun γ => (congrArg norm (argumentInProof_159 z' b γ).symm).trans_le (hvImpl.self_of_nhds γ)) (by
     rw [eventuallyCongrMonoEq (z := arithmeticActionBij c 1 z) (z' := z) f1 ((colIdentity.1.continuousAt.eventually (c.op.1.mem_nhds idealEqTop)).mono fun w h =>
       (congrArg c.cd (AutomorphicForms.P.arithmeticActionEqEval _)).trans (c.bij.1 _ h).2), matrixGtCoeff, if_pos hDenThreePos, hcoordEachInl, colIdentity.2.1, v2]
-    exact mul_ne_zero (mul_ne_zero p1 (pow_ne_zero 2 t0)) (pow_ne_zero n finsuppStrictBound))
+    exact mul_ne_zero (mul_ne_zero p1 (pow_ne_zero 2 t0)) (pow_ne_zero n argumentInProof_399))
   obtain ⟨c₀, p0, b, -⟩ := ex (L M M0 d) A0Impl
   exact ⟨M, a, s, 𝒜, c₀, I, A0Impl, L M M0 d, p0, b, inrGt_2 K J (L M M0 d) A0Impl evalEqFderiv p1 mvPolynomialEqT subMembership hp p0 f1 (analyticAtInProof_28 minpolyIdentity cn (b3Impl C) n)
     fun z' b' => (tsum_congr fun γ : D.subMembership M => argumentInProof_159 z' b' γ).trans_ne nz⟩

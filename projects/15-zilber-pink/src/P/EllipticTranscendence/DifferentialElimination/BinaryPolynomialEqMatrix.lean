@@ -116,18 +116,18 @@ theorem addIdentity_1095 (ddImpl : Derivation argumentInProof_168 K K) (l β : K
   · linear_combination h1 - e1
   · linear_combination h2 - e2
 
-theorem valueNeZero_44 {l : K} (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) : IsogenyEstimates.a l ≠ 0 := by
+theorem valueNeZero_44 {l : K} (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1) : IsogenyEstimates.a l ≠ 0 := by
   have : l - 1 ≠ 0 := sub_ne_zero.mpr hl1Impl
-  simp [IsogenyEstimates.a, hAlgebraMapNeZero, this]
+  simp [IsogenyEstimates.a, argumentInProof_405, this]
 
-theorem mulEqOne_134 {l : K} (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) : 2 * l * (l - 1) * IsogenyEstimates.a l = 1 := by
+theorem mulEqOne_134 {l : K} (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1) : 2 * l * (l - 1) * IsogenyEstimates.a l = 1 := by
   have : l - 1 ≠ 0 := sub_ne_zero.mpr hl1Impl
   simp only [IsogenyEstimates.a]; field_simp
 
 theorem valueNeZero_583 (ddImpl : Derivation argumentInProof_168 K K) (l β : K) (v : Fin 3 → K) (hdl : ddImpl l ≠ 0)
-    (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) (hv0Impl : v ≠ 0) (hvImpl : matrixMulVec ddImpl l v = β • v) : v 0 ≠ 0 := by
+    (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1) (hv0Impl : v ≠ 0) (hvImpl : matrixMulVec ddImpl l v = β • v) : v 0 ≠ 0 := by
   obtain ⟨h0, h1, _⟩ := addIdentity_1095 ddImpl l β v hvImpl
-  have ha := valueNeZero_44 hAlgebraMapNeZero hl1Impl
+  have ha := valueNeZero_44 argumentInProof_405 hl1Impl
   intro e0
   rw [e0] at h0 h1
   simp only [map_zero, mul_zero, zero_add] at h0
@@ -153,8 +153,8 @@ theorem charZeroCharZeroOfInjectiveAlgebra_44 (hM2 : AlgebraicNumbersIsCMConditi
     (v : Fin 3 → K) (hv0Impl : v ≠ 0) (hvImpl : matrixMulVec ddImpl l v = β • v)
     (hq : v 1 * v 1 - v 0 * v 2 ≠ 0) : False := by
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap argumentInProof_168 K).injective
-  obtain ⟨htrImpl, hfin, hdl, hAlgebraMapNeZero, hl1Impl⟩ := hS
-  have he := valueNeZero_583 ddImpl l β v hdl hAlgebraMapNeZero hl1Impl hv0Impl hvImpl
+  obtain ⟨htrImpl, hfin, hdl, argumentInProof_405, hl1Impl⟩ := hS
+  have he := valueNeZero_583 ddImpl l β v hdl argumentInProof_405 hl1Impl hv0Impl hvImpl
   obtain ⟨h0, h1, h2⟩ := addIdentity_1095 ddImpl l β v hvImpl
   set submoduleMatrix_20 := (v 1 * v 1 - v 0 * v 2)⁻¹ with hDegreeOfNeZero
   have hSubmoduleMatrixIdentity_102 : ddImpl submoduleMatrix_20 = -2 * β * submoduleMatrix_20 := by
@@ -173,19 +173,19 @@ theorem charZeroCharZeroOfInjectiveAlgebra_44 (hM2 : AlgebraicNumbersIsCMConditi
       smul_eq_mul, mulEqAdd_133]
     fin_cases i <;> fin_cases j <;>
       simp [matrixInProof_135, matrixInProof_162, hw0, hw1, hw2Impl, Derivation.leibniz, valueEqZero_849, h0, h1, h2, hSubmoduleMatrixIdentity_102] <;> ring
-  have := hM2 argumentInProof_168 K s ddImpl l l ⟨htrImpl, hfin, hdl, hAlgebraMapNeZero, hl1Impl⟩ hAlgebraMapNeZero hl1Impl Ψ hΨ
+  have := hM2 argumentInProof_168 K s ddImpl l l ⟨htrImpl, hfin, hdl, argumentInProof_405, hl1Impl⟩ argumentInProof_405 hl1Impl Ψ hΨ
   have e : Ψ 0 2 = v 0 * (-(v 0) * 2⁻¹) * submoduleMatrix_20 := rfl
   rw [e] at this
   have hValuationDistinct_37 : submoduleMatrix_20 ≠ 0 := inv_ne_zero hq
   simp [he, hValuationDistinct_37] at this
 
 theorem powEqZero_36 (ddImpl : Derivation argumentInProof_168 K K) (l β : K) (v : Fin 3 → K)
-    (hdl : ddImpl l ≠ 0) (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) (hv0Impl : v ≠ 0) (hvImpl : matrixMulVec ddImpl l v = β • v)
+    (hdl : ddImpl l ≠ 0) (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1) (hv0Impl : v ≠ 0) (hvImpl : matrixMulVec ddImpl l v = β • v)
     (hq : v 1 * v 1 - v 0 * v 2 = 0) :
     2 * l * (l - 1) * ddImpl (v 1 / v 0) + ddImpl l * (l ^ 2 - l + (v 1 / v 0) ^ 2) = 0 := by
-  have he := valueNeZero_583 ddImpl l β v hdl hAlgebraMapNeZero hl1Impl hv0Impl hvImpl
+  have he := valueNeZero_583 ddImpl l β v hdl argumentInProof_405 hl1Impl hv0Impl hvImpl
   obtain ⟨h0, h1, _⟩ := addIdentity_1095 ddImpl l β v hvImpl
-  have ha1Impl := mulEqOne_134 (K := K) hAlgebraMapNeZero hl1Impl
+  have ha1Impl := mulEqOne_134 (K := K) argumentInProof_405 hl1Impl
   set r := v 1 / v 0 with hr0
   have hr2Impl : r * v 0 = v 1 := by rw [hr0]; field_simp
   have hr : ddImpl r * v 0 ^ 2 = v 0 * ddImpl (v 1) - v 1 * ddImpl (v 0) := by
@@ -204,9 +204,9 @@ theorem charZeroCharZeroOfInjectiveAlgebra_20 (hM2 : AlgebraicNumbersIsCMConditi
   rw [detIdentity_70] at hdetImpl
   obtain ⟨v, hv0Impl, β, hvImpl⟩ := existsColIdentityMIdentity ddImpl l n hn hdetImpl
   by_cases hq : v 1 * v 1 - v 0 * v 2 = 0
-  · obtain ⟨htrImpl, hfin, hdl, hAlgebraMapNeZero, hl1Impl⟩ := hS
-    exact hR argumentInProof_168 K s ddImpl l ⟨htrImpl, hfin, hdl, hAlgebraMapNeZero, hl1Impl⟩ (v 1 / v 0)
-      (powEqZero_36 ddImpl l β v hdl hAlgebraMapNeZero hl1Impl hv0Impl hvImpl hq)
+  · obtain ⟨htrImpl, hfin, hdl, argumentInProof_405, hl1Impl⟩ := hS
+    exact hR argumentInProof_168 K s ddImpl l ⟨htrImpl, hfin, hdl, argumentInProof_405, hl1Impl⟩ (v 1 / v 0)
+      (powEqZero_36 ddImpl l β v hdl argumentInProof_405 hl1Impl hv0Impl hvImpl hq)
   · exact charZeroCharZeroOfInjectiveAlgebra_44 hM2 argumentInProof_168 K s ddImpl l hS β v hv0Impl hvImpl hq
 
 end Main

@@ -119,10 +119,10 @@ private theorem powDvdF_2 {K : Type*} [Field K] {a b N : ℕ} (hb : 0 < b) (hab 
     rw [mul_sub, ← mul_assoc, ← C_mul, hlam, mul_div_cancel₀ _ hza]
   rw [hl, (IsUnit.map C (Ne.isUnit hza)).mul_left_dvd]
   set h' : MvPolynomial (Fin 2) K := X 0 ^ b - C lam * X 1 ^ a with hh'
-  by_cases rEqZero : f = 0
-  · rw [rEqZero]; exact dvd_zero _
+  by_cases argumentInProof_438 : f = 0
+  · rw [argumentInProof_438]; exact dvd_zero _
   obtain ⟨m₀, hm₀⟩ : f.support.Nonempty :=
-    Finset.nonempty_iff_ne_empty.2 fun h => rEqZero (support_eq_empty.1 h)
+    Finset.nonempty_iff_ne_empty.2 fun h => argumentInProof_438 (support_eq_empty.1 h)
   let T : (Fin 2 →₀ ℕ) → MvPolynomial (Fin 2) K := fun m =>
     C (f.coeff m * lam ^ (m 0 / b)) * (X 0 ^ (m₀ 0 % b) * X 1 ^ (m₀ 1 + a * (m₀ 0 / b)))
   have hw : ∀ m ∈ f.support, m 0 * a + m 1 * b = m₀ 0 * a + m₀ 1 * b := fun m hm => by
@@ -349,7 +349,7 @@ theorem charPCharPOfInjectiveAlgebraMap_5 (isWeightedHomogeneous_42 : PrimeEvalI
   intro p _ a b E i x Q ha hb hab hMulEqLtOfLeOfLt hx hQ hip hind hnot
   have : CharP (intermediateFieldAlgebraicClosure p) p := charP_of_injective_algebraMap (algebraMap (ZMod p) (intermediateFieldAlgebraicClosure p)).injective p
   have hp : p.Prime := Fact.out
-  have hValueEqZero_18 : (b : intermediateFieldAlgebraicClosure p) ≠ 0 := by
+  have argumentInProof_421 : (b : intermediateFieldAlgebraicClosure p) ≠ 0 := by
     rw [Ne, CharP.cast_eq_zero_iff (intermediateFieldAlgebraicClosure p) p]
     intro hdvd
     have h1 := Nat.le_of_dvd hb hdvd
@@ -369,7 +369,7 @@ theorem charPCharPOfInjectiveAlgebraMap_5 (isWeightedHomogeneous_42 : PrimeEvalI
       pderiv_X_self, pderiv_X_of_ne (by decide : (1 : Fin 2) ≠ 0)]
     simp only [smul_zero, mul_zero, sub_zero, nsmul_eq_mul, smul_eq_mul, mul_one, map_mul, map_natCast]
     ring
-  have hc : (b : intermediateFieldAlgebraicClosure p) * ((x 1 : ℤ) : intermediateFieldAlgebraicClosure p) ^ a ≠ 0 := mul_ne_zero hValueEqZero_18 (pow_ne_zero _ hIsWeightedHomogeneous)
+  have hc : (b : intermediateFieldAlgebraicClosure p) * ((x 1 : ℤ) : intermediateFieldAlgebraicClosure p) ^ a ≠ 0 := mul_ne_zero argumentInProof_421 (pow_ne_zero _ hIsWeightedHomogeneous)
   have hX : ¬ (X 0 : intermediateFieldFrame p) ∣ castRingHomInProof p (mvPolynomialInProof_15 a b x) := by
     rintro ⟨e, he⟩
     have h := congrArg (eval (![0, 1] : Fin 2 → intermediateFieldAlgebraicClosure p)) he

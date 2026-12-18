@@ -22,13 +22,13 @@ theorem subfieldIff (lv : F.MemCongruenceSubgroupIff) (fr : SubringAddSubgroupCo
       (forall_mem_image.2 fun y u => ⟨y, (h y u).1⟩), fun _ _ => rfl⟩, fun γ v y u => ?_, C / c ^ k, fun y u => ?_⟩,
       fun y F b => ?_⟩
     · have u' := arithmeticActionMembership lv (le v) u
-      obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ((h _ u').2.2.2.2.2 _ (ofRealIdentity_11 (subgroupEquiv_2 lv (le v)) (h y u).1)).2
-      exact (a.wt _ _ (h _ u').1 w finsuppStrictBound).symm.trans ((mul_comm _ _).trans (congrArg₂ (· ^ k * ·)
+      obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := ((h _ u').2.2.2.2.2 _ (ofRealIdentity_11 (subgroupEquiv_2 lv (le v)) (h y u).1)).2
+      exact (a.wt _ _ (h _ u').1 w argumentInProof_399).symm.trans ((mul_comm _ _).trans (congrArg₂ (· ^ k * ·)
         (w2Impl.symm.trans ((h y u).2.2.2.2.1 _)) ((congrArg f w1Impl.symm).trans (a.inv γ v y _ (h y u).1))))
     · rw [le_div_iff₀ (by positivity), mul_assoc, ← mul_pow, mul_comm _ c, ← (h y u).2.2.2.1]
       exact hC y _ (h y u).1
-    · obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2
-      exact (congrArg₂ (· * · ^ k) (congrArg f w1Impl) w2Impl).trans (a.wt _ _ (h y b.1).1 w finsuppStrictBound)
+    · obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2
+      exact (congrArg₂ (· * · ^ k) (congrArg f w1Impl) w2Impl).trans (a.wt _ _ (h y b.1).1 w argumentInProof_399)
   rintro f k a l ⟨C, hC⟩
   obtain ⟨φ, p1, p2⟩ := ((ho D).2.1 f a).2.1
   have v : ∀ y F, IsFrame D.L D.y₀ y F → φ (T F) = f y ∧ d F ≠ 0 := fun y F b =>
@@ -46,13 +46,13 @@ theorem subfieldIff (lv : F.MemCongruenceSubgroupIff) (fr : SubringAddSubgroupCo
         ((argumentInProof_167 _ w).trans (congrArg₂ (· * ·) ((h y b.1).2.2.2.2.1 _) w2Impl.symm))
     rw [a3] at a2
     rw [a1, a3, (v y F b).1, l γ t y b.1, mul_pow, mul_div_mul_left _ _ (pow_ne_zero _ (left_ne_zero_of_mul a2))]
-  · obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2
-    have := norm_pos_iff.2 finsuppStrictBound
-    have g : ‖((of F)ᴴ * isKillingDistinct D.L ℂ * of F).det‖ = ‖w.det‖ ^ 2 * (c * AutomorphicForms.cardEqT D y) :=
-      (congrArg (fun G : Matrix (Fin D.n) (Fin (PureShimura.complexDimension D.L D.y₀)) ℂ => ‖(Gᴴ * isKillingDistinct D.L ℂ * G).det‖) w1Impl).trans
+  · obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2
+    have := norm_pos_iff.2 argumentInProof_399
+    have g : ‖((of F)ᴴ * killingMatrix D.L ℂ * of F).det‖ = ‖w.det‖ ^ 2 * (c * AutomorphicForms.cardEqT D y) :=
+      (congrArg (fun G : Matrix (Fin D.n) (Fin (PureShimura.complexDimension D.L D.y₀)) ℂ => ‖(Gᴴ * killingMatrix D.L ℂ * G).det‖) w1Impl).trans
         ((SymplecticEmbeddingZilberPink.ToROfAssociativeAlgebraTheory.cardEqT (starIdentity_3 D B y) w).trans (congrArg (‖w.det‖ ^ 2 * ·) (h y b.1).2.2.2.1))
     have e2 : (‖w.det‖ ^ 2) ^ k = (‖w.det‖ ^ k) ^ 2 := pow_right_comm _ _ _
-    show ‖φ (T F) / d F ^ k‖ ^ 2 * ‖((of F)ᴴ * isKillingDistinct D.L ℂ * of F).det‖ ^ k ≤ _
+    show ‖φ (T F) / d F ^ k‖ ^ 2 * ‖((of F)ᴴ * killingMatrix D.L ℂ * of F).det‖ ^ k ≤ _
     rw [(v y F b).1, g, w2Impl, norm_div, norm_pow]
     refine le_of_eq_of_le ?_ (mul_le_mul_of_nonneg_right (hC y b.1) (by positivity))
     rw [mul_pow, mul_pow, div_pow, e2, ← mul_assoc, div_mul_cancel₀ _ (by positivity)]

@@ -31,7 +31,7 @@ open CoversAndRothBounds
 
 namespace torsionPointsHdisc
 
-theorem sLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : G b ≤ G^[99] b := by
+theorem sLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : G b ≤ G^[99] b := by
   have hidImpl : id ≤ G := fun x => by
     have h1 : x ≤ (x + 2) ^ (x + 2) :=
       le_trans (Nat.le_add_right x 2) (Nat.le_self_pow (by omega) _)

@@ -51,7 +51,7 @@ theorem strictMonoEqUniv {x : L2Filtration L} (hx : (range x.step).Finite) : ∃
     · exact .inl (none a (not_exists.1 h))
   · exact ((strict.monotone (Fin.le_last i)).trans_lt ha).not_ge hi
 
-theorem CoeffCondition.numberFieldEqOne {x : L2Filtration L} {n : ℕ} {β : Fin (n + 1) → ℝ} (h : CoeffCondition x β) : ∃ a, x.step a = ⊥ :=
+theorem CoeffCondition.exists_step_eq_bot {x : L2Filtration L} {n : ℕ} {β : Fin (n + 1) → ℝ} (h : CoeffCondition x β) : ∃ a, x.step a = ⊥ :=
   ⟨_, h.high _ (lt_add_one _)⟩
 
 theorem CoeffCondition.stepEqUniv {x : L2Filtration L} {n : ℕ} {β : Fin (n + 1) → ℝ} (h : CoeffCondition x β) (y : L2Filtration L) (c : ℝ) :
@@ -85,7 +85,7 @@ theorem stepIdentity_44 {x : L2Filtration L} (hx : (range x.step).Finite) (y : L
 theorem stepMemS {S : Sublattice L} {x y : L2Filtration L} (hx : (range x.step).Finite) (hxS : ∀ a, x.step a ∈ S)
     (hyS : ∀ a, y.step a ∈ S) (c : ℝ) : (convolution x y).step c ∈ S := by
   obtain ⟨n, β, h⟩ := strictMonoEqUniv hx
-  obtain ⟨a, ha⟩ := h.numberFieldEqOne
+  obtain ⟨a, ha⟩ := h.exists_step_eq_bot
   rw [stepIdentity_44 hx, h.stepEqUniv]
   exact Finset.sup_induction (ha ▸ hxS a) (fun _ h₁ _ h₂ => S.supClosed h₁ h₂)
     fun i _ => S.infClosed (hxS _) (hyS _)

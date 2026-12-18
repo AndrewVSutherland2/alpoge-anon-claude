@@ -6,7 +6,7 @@ namespace Arithmetic.Roth.Positivity
 
 open Arithmetic.Roth.Subspace Polynomial
 
-theorem skolemPeriodEqOne_2 {k H : ℕ} {a : Fin k → ℤ} {u : ℕ → ℤ}
+theorem exists_conj_expPolySum_with_period {k H : ℕ} {a : Fin k → ℤ} {u : ℕ → ℤ}
     (hu : IsRecurrence k H a u) :
     ∃ (n : ℕ) (γ : Fin n → ℂ) (μ : Fin n → ℕ) (R : Fin n → ℂ[X]) (π : Equiv.Perm (Fin n)),
       Function.Injective γ ∧ (∀ i, γ i ≠ 0) ∧ ∑ i, μ i = k ∧ (∀ i, (R i).natDegree < μ i) ∧
@@ -70,7 +70,7 @@ theorem skolemPeriodEqOne_2 {k H : ℕ} {a : Fin k → ℤ} {u : ℕ → ℤ}
     simp only [hMulDistinct_5] at h
     exact sub_eq_zero.1 h
   · rintro i j ⟨M, hM, h⟩
-    have hζ : (α i / α j) ^ skolemPeriod k = 1 := skolemPeriodEqOne hdegImpl
+    have hζ : (α i / α j) ^ skolemPeriod k = 1 := pow_skolemPeriod_eq_one hdegImpl
       ⟨M, hM, σ.injective (by rw [map_pow, map_div₀, map_one, ← hγ, ← hγ, h])⟩
     rw [hγ, hγ, ← map_div₀, ← map_pow, hζ, map_one]
 
@@ -195,7 +195,7 @@ theorem isClassFormEqStarRingEnd {u : ℕ → ℤ} {n k L : ℕ} {γ : Fin n →
 
 theorem hformFactorialPos : ExistsNondegenerateClassForm := by
   intro k H a u hu r _
-  obtain ⟨n, γ, μ, R, π, hinj, hNeInProof, hμ, hR, hform, hπ, oneLeExpExp⟩ := skolemPeriodEqOne_2 hu
+  obtain ⟨n, γ, μ, R, π, hinj, hNeInProof, hμ, hR, hform, hπ, oneLeExpExp⟩ := exists_conj_expPolySum_with_period hu
   exact isClassFormEqStarRingEnd π hinj hNeInProof hμ hR hform hπ (Nat.factorial_pos _) oneLeExpExp r
 
 end Arithmetic.Roth.Positivity

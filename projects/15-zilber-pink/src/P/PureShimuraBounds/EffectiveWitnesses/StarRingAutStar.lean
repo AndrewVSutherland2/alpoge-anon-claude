@@ -62,20 +62,20 @@ theorem heightBound_7 : r ≤ n := by
           LinearMap.zero_apply] at this
         exact (Finset.sum_congr rfl fun j _ => mul_comm _ _).trans ((smul_eq_zero.1 this).resolve_right (t.e0 i))))
   simpa using li.fintype_card_le_finrank
-theorem xEqZero_4 (h : J ∈ pts L) (a : x ∈ integralBound U) (b : ∀ σ i, B L x (S σ (P.e i)) = 0) : x = 0 := by
+theorem xEqZero_4 (h : J ∈ periodPoints L) (a : x ∈ integralBound U) (b : ∀ σ i, B L x (S σ (P.e i)) = 0) : x = 0 := by
   have s : Lie.Sub L (integralBound U) := P.gen.1.1
   have toSubmoduleInProof_2 := fun σ i => integralBoundMembership_3 σ _ (submoduleLeIntegralBound P (submoduleMembership_5 i))
   refine mulEqZero h (integralBoundMembership_3 cjImpl) (fun w a => (gen P (aevalEqPolynomial s s (comapIdentity J)) (fun σ i => ⟨toSubmoduleInProof_2 σ i,
     mem_comap.2 (by rw [torsionPoints]; exact smul_mem _ _ (toSubmoduleInProof_2 σ i))⟩) a).2) x a fun u c => ?_
-  have k : ∀ u ∈ integralBound U, ∀ y, toBilin' (isKillingDistinct L ℂ) x (B L u y) = 0 := fun u c y => by
+  have k : ∀ u ∈ integralBound U, ∀ y, toBilin' (killingMatrix L ℂ) x (B L u y) = 0 := fun u c y => by
     rw [toBilin'_apply', fderivIdentityEvalEq, ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, ← fderivIdentityEvalEq, evalEqCoeff_2,
       show B L x u = 0 from (gen P (aevalEqPolynomial s submoduleMembership_18 x) (fun σ i => ⟨toSubmoduleInProof_2 σ i, b σ i⟩) c).2, neg_zero, zero_dotProduct]
-  refine (toBilin'_apply' _ _ _).symm.trans (gen P (W := integralBound U ⊓ LinearMap.ker (toBilin' (isKillingDistinct L ℂ) x))
+  refine (toBilin'_apply' _ _ _).symm.trans (gen P (W := integralBound U ⊓ LinearMap.ker (toBilin' (killingMatrix L ℂ) x))
     (fun u d v e => ⟨s u d.1 v e.1, k u d.1 v⟩) (fun σ i => ⟨toSubmoduleInProof_2 σ i, ?_⟩) c).2
   have := k _ (integralBoundMembership_3 σ _ (submoduleLeIntegralBound P (submoduleMembership_11 (submoduleMembership_5 i) (submoduleMembership_9 i)))) (S σ (P.e i))
   rw [← mulVecDotProductEq_2, (triImpl P).evalIdentity_22, mapMulMulVecEq, map_smul, map_ofNat] at this
   exact (smul_eq_zero.1 this).resolve_left two_ne_zero
-theorem oneBound_155 (h : J ∈ pts L) (σ : valuationSubringArithmeticAction) (i : Fin r) : |P.μ σ i| ≤ 1 := by
+theorem oneBound_155 (h : J ∈ periodPoints L) (σ : valuationSubringArithmeticAction) (i : Fin r) : |P.μ σ i| ≤ 1 := by
   obtain ⟨m, a, b⟩ := LT.mulEqDiagonal_2 h (valueNeZero_22 ((triImpl P).e0 i)) (torsionPoints P σ i)
   rwa [Int.cast_injective (mul_left_cancel₀ I_ne_zero b)]
 theorem submoduleInProof_661 (s : submoduleInProof_25 R L) {i : Fin r} (h : submoduleInProof_32 R (P.e i)) : submoduleInProof_32 (finrankEqSubmodule^[40] R) (P.f i) := fun k => by
@@ -95,7 +95,7 @@ omit P
 
 theorem triPts (g : submoduleCompletion F) (h : ∀ R, casesZero F R ≤ G R) (lin : CardCondition_2 F) (ssImpl : SSImpl F) : MvPolynomialMulIdentityCondition G := fun D R J E r M U P s hJImpl _ p => by
   have t := triImpl P
-  have hp : J ∈ pts D.L := connectedComponentIn_subset _ _ hJImpl
+  have hp : J ∈ periodPoints D.L := connectedComponentIn_subset _ _ hJImpl
   have hPowLeG : ∀ k, k ≤ 99 → F^[k] R ≤ G R := fun k l => (up g R k 99).trans (h R)
   have sl := fun k => submoduleInProof_269 s (up g R 0 k)
   have starIdentity_2 : ∀ σ i, submoduleInProof_32 R (S σ (P.e i)) := fun σ i k => isAlgebraicInProof_13 σ ((p.2 i).1 k)
@@ -156,7 +156,7 @@ def inrInl (H : Submodule ℂ (MatrixMvPolynomialCondition n ℂ)) (Q : MatrixMv
   (∀ x ∈ H, ∀ z ∈ H, ad L ℂ x *ᵥ z = 0) ∧ (∀ z, (∀ x ∈ H, ad L ℂ x *ᵥ ad L ℂ x *ᵥ z = 0) → z ∈ H) ∧
   ∀ (β : MatrixMvPolynomialCondition n ℂ →ₗ[ℂ] ℂ) z, z ≠ 0 → (∀ x ∈ H, ad L ℂ x *ᵥ z = β x • z) → ∃ w : MatrixMvPolynomialCondition n ℂ, w ≠ 0 ∧ (∀ k, w k ∈ E) ∧ Q w ∧
     ∀ x ∈ H, ad L ℂ x *ᵥ w = β x • w ∧ ad L ℂ x *ᵥ star w = -β x • star w
-theorem existsInrInlSubmodule (g : submoduleCompletion F) (ln : CardCondition_2 F) (ev : ContainsSpecialLinearSubring_3 F) (s : submoduleInProof_25 R L) (h : y ∈ pts L) {a : CoeffConstantZeroCondition n} (a0 : SubringCoeffCondition R a) (a1 : y ∈ submoduleInProof_2 a)
+theorem existsInrInlSubmodule (g : submoduleCompletion F) (ln : CardCondition_2 F) (ev : ContainsSpecialLinearSubring_3 F) (s : submoduleInProof_25 R L) (h : y ∈ periodPoints L) {a : CoeffConstantZeroCondition n} (a0 : SubringCoeffCondition R a) (a1 : y ∈ submoduleInProof_2 a)
     (a2 : ∀ z, z ∈ a ↔ ∀ x ∈ a, ad L ℚ x *ᵥ z = 0) : ∃ H E, FiniteDimensionalStarCondition E ∧ SubringMonoCondition (F^[2] R) E ∧ inrInl L y E H (submoduleInProof_32 (F^[4] R)) := by
   have hc : ∀ x, x ∈ Submodule.span ℂ (linearMapCompLeft n '' a) ↔ ∀ t ∈ a, ad L ℂ (linearMapCompLeft n t) *ᵥ x = 0 := fun x =>
     (submoduleIff_3 (R := ℂ)).trans ⟨fun k t u => funext fun i => (forall_dual_apply_eq_zero_iff ℚ _).1 fun φ =>
@@ -203,15 +203,15 @@ theorem existsInrInlSubmodule (g : submoduleCompletion F) (ln : CardCondition_2 
     · exact zero_mem E
   have sp := ((ln (F^[3] R) (Fin n) _ N 0 E (sl 3).1 ((Fintype.card_fin n).trans_le (sl 3).2.1) n1 fun _ => subringCard (b2Impl (sl 3).1)).1
     fun q => ⟨zero_mem E, n2Impl q⟩).1 z ((mv z).2 fun t v => k t v.1)
-  obtain ⟨w, finsuppStrictBound⟩ := not_forall.1 (mt Submodule.span_eq_bot.2 fun q => d (q.le sp))
-  obtain ⟨⟨finsuppStrictBound, submoduleInProof_20, w2Impl⟩, w1Impl⟩ := Classical.not_imp.1 finsuppStrictBound
-  have submoduleExpSym : ∀ t ∈ a, ad L ℂ (linearMapCompLeft n t) *ᵥ w = β (linearMapCompLeft n t) • w := fun t u => lin _ β w ((mv w).1 finsuppStrictBound) _ ((Submodule.span_le
+  obtain ⟨w, argumentInProof_399⟩ := not_forall.1 (mt Submodule.span_eq_bot.2 fun q => d (q.le sp))
+  obtain ⟨⟨argumentInProof_399, submoduleInProof_20, w2Impl⟩, w1Impl⟩ := Classical.not_imp.1 argumentInProof_399
+  have submoduleExpSym : ∀ t ∈ a, ad L ℂ (linearMapCompLeft n t) *ᵥ w = β (linearMapCompLeft n t) • w := fun t u => lin _ β w ((mv w).1 argumentInProof_399) _ ((Submodule.span_le
     (p := ((Submodule.span ℂ (linearMapCompLeft n '' {t | t ∈ a ∧ submoduleInProof_32 R t})).restrictScalars ℚ).comap (linearMapCompLeft n))).2
     (fun t v => Submodule.subset_span ⟨t, v, rfl⟩) (a0 u))
   exact ⟨w, w1Impl, w2Impl, submoduleInProof_20, fun x u => ⟨lin _ β w submoduleExpSym x u, lin _ (-β) _ (fun t v => (powIdentityMatrixEq starRingAut ((mapRatCastApplySymmApplyEq _ t).symm ▸ submoduleExpSym t v)).trans
     (congrArg (· • star w) ((sk t v w _).1 w1Impl (submoduleExpSym t v)))) x u⟩⟩
 
-theorem existsAevalIffSubgroup (aut : SiegelModularVarieties.F.SubfieldCountableCondition) (p : y ∈ pts L) (hcAnd : SubmoduleColIdentityCondition L) (cm : FiniteDimensionalStarCondition E) {H Q} (t : inrInl L y E H Q) :
+theorem existsAevalIffSubgroup (aut : SiegelModularVarieties.F.SubfieldCountableCondition) (p : y ∈ periodPoints L) (hcAnd : SubmoduleColIdentityCondition L) (cm : FiniteDimensionalStarCondition E) {H Q} (t : inrInl L y E H Q) :
     ∃ r A, ∃ P : IntermediateFieldMatrixSubmoduleData L y E (r := r) A ⊤, (∀ σ, TwoNegCondition_2 A (P.μ σ)) ∧ ∀ i, Q (P.e i) := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := t
   obtain ⟨r, A, e, f, α, S, aevalIff_3, g1, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog⟩ : ∃ (r : ℕ) (A : Matrix (Fin r) (Fin r) ℤ) (e f : Fin r → MatrixMvPolynomialCondition n ℂ)
@@ -281,7 +281,7 @@ theorem ptsCondition_3 (aut : SiegelModularVarieties.F.SubfieldCountableConditio
   have sl := fun k => submoduleInProof_269 (L := D.L) ⟨s.1, s.2.1⟩ (up g R 0 k)
   obtain ⟨y, -, a, y1Impl, a2, a0, y2⟩ := tor D R Set.univ s isOpen_univ (fun _ _ _ _ _ _ => trivial)
     ⟨D.y₀, trivial, mem_connectedComponentIn D.4⟩
-  have p : y ∈ pts D.L := connectedComponentIn_subset _ _ y1Impl.1
+  have p : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ y1Impl.1
   obtain ⟨H, E, cm, sf, t⟩ := existsInrInlSubmodule g ln ev (sl 1) p a0 y1Impl.2.2 fun z => (SetLike.ext_iff.1 a2 z).symm.trans cenIff
   obtain ⟨r, M, P, m, q⟩ := existsAevalIffSubgroup aut p hcAnd cm t
   exact ⟨y, y1Impl.1, E, r, M, cm, P, m, ⟨le_trans sf (IntermediateField.adjoin.mono _ _ _ fun _ a => ⟨a.1, subringMono a.2 (hPowLeG 3 (by omega))⟩),

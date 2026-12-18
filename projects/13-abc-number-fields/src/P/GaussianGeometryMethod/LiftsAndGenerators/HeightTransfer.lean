@@ -46,7 +46,7 @@ structure MetricDistPData {A : SubmoduleMaskElimMaskData} {n : ℕ} (S : SubRead
   metric : ∀ a b, dist (S.mvPolynomialEqAeval w a P E) (S.mvPolynomialEqAeval w b P E) = valuationLtOne S a b ∧ radius (S.mvPolynomialEqAeval w a P E) = valuationLtOne S a 0 ∧
       (S.mvPolynomialEqAeval w a P E).firstMoment = 0 ∧
     conePairing (S.mvPolynomialEqAeval w a P E) (S.mvPolynomialEqAeval w b P E) = singleIdentityLeD S (fun x => (a x : ℝ)) fun x => (b x : ℝ)
-  fix : ∀ a (h : subgroupEquiv), (∀ α, moveVar h (E α) = E α) → h • S.mvPolynomialEqAeval w a P E = S.mvPolynomialEqAeval w a P E
+  fix : ∀ a (h : mixedRenamingGroup), (∀ α, moveVar h (E α) = E α) → h • S.mvPolynomialEqAeval w a P E = S.mvPolynomialEqAeval w a P E
   sub : ∀ {τ : Type} [Fintype τ] (f : τ → σ) (a : σ × Fin n → ℝ≥0) b, Function.Injective f →
       (∀ β j, a (f β, j) = b (β, j)) →
     (∀ x, x.1 ∉ Set.range f → a x = 0) → MatrixCondition_2 P (w ∘ f) ∧ S.mvPolynomialEqAeval w a P E = S.mvPolynomialEqAeval (w ∘ f) b P E
@@ -70,11 +70,11 @@ structure SubmoduleDistSmulPData {A : SubmoduleMaskElimMaskData} {n : ℕ} (S : 
       dist (A.resInProof P (y ⊞₂ y')) (A.resInProof P y ⊞₂ A.resInProof P y') ≤ t →
     S.MatrixConditionZModCondition P Z w (a + b) (y ⊞₂ y') (e + e' + t) p
   carry : ∀ {𝒜' : Type} [Fintype 𝒜'] [DecidableEq 𝒜'] (Z' : 𝒜' → submoduleInProof_16) (φ : (𝒜' → ℤ) → 𝒜 → ℤ)
-      (w' : σ → 𝒜' → A.idealMvPowerSeries) (g : subgroupEquiv)
+      (w' : σ → 𝒜' → A.idealMvPowerSeries) (g : mixedRenamingGroup)
     (p' : ℝ), (∀ α, Loc (Z α)) → subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity φ Z') p' → TopBotCondition φ w w' →
         S.MatrixConditionZModCondition P Z' w' a (g • y) e (p - p')
   reset : ∀ {𝒜' : Type} [Fintype 𝒜'] [DecidableEq 𝒜'] (Z' : 𝒜' → submoduleInProof_16) (φ : (𝒜 → ℤ) → 𝒜' → ℤ)
-      (w' : σ → 𝒜' → A.idealMvPowerSeries) (g : subgroupEquiv)
+      (w' : σ → 𝒜' → A.idealMvPowerSeries) (g : mixedRenamingGroup)
     (p' p'' : ℝ), (∀ α, Loc (Z α)) → (∃ E : FilterPrimesPrimesCondition A n P 𝒜, ZModCondition ((P.1 : ℕ) ^ n) Z E p) →
         subalgebraMvPolynomial (submoduleInProof_21 g (eNNRealIdentity φ Z)) Z' p' →
     TopBotCondition φ w' w → p + p' + p'' ≤ 1 / 2 →
@@ -91,7 +91,7 @@ def SubmoduleFamCondition : Prop := ∀ {𝒜 : Type} [Fintype 𝒜] [DecidableE
   ∀ (s : Set 𝒜) (f : (𝒜 → ℤ) → 𝒜 → ℤ), (∀ α, DependsOn (fun v => f v α) sᶜ) →
       (∀ v, ∀ α ∉ s, f v α = 0) →
     (∀ v : 𝒜 → ℤ, (∀ β, |(v β : ℝ)| ≤ Real.exp (z β)) → ∀ α, |(f v α : ℝ)| ≤ Real.exp (z α - x)) →
-    ∃ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (fun v => v + f v) Z) (2 * Fintype.card 𝒜 * Real.exp (-x))
+    ∃ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (fun v => v + f v) Z) (2 * Fintype.card 𝒜 * Real.exp (-x))
 def SubmoduleElimCondition : Prop := ∀ {𝒜 : Type} [Fintype 𝒜] [DecidableEq 𝒜] (Z : 𝒜 ⊕ 𝒜 → submoduleInProof_16) (z z₁ : 𝒜 → ℝ)
     (u : ℕ) (x : ℝ), 0 < u →
   0 ≤ x → LocMeasureCondition Z (Sum.elim z₁ fun α => z α - Real.log u) 0 →
@@ -146,25 +146,25 @@ structure SubmoduleRepMonoPData {A : SubmoduleMaskElimMaskData} {n : ℕ} (S : S
     S.NatDegreeBoundedDegreeCondition_2 F (y ⊞₂ y') (e + e' + S.algebraicIndependentEqZero) p (m + m' + S.lamBinEntropy_2)
   comp : ∀ y e p m (φ : ℝ → ℝ) (hφ : L2Filtration.PrimesPminLogPminData φ), LipschitzWith 1 φ → S.NatDegreeBoundedDegreeCondition_2 F y e p m →
       S.NatDegreeBoundedDegreeCondition_2 F (L2Filtration.comp φ hφ y) e p m
-  move : ∀ (φ ψ : (𝒜 → ℤ) → 𝒜 → ℤ) (g : subgroupEquiv) y e p p' m, (∀ α, Loc (F α)) →
+  move : ∀ (φ ψ : (𝒜 → ℤ) → 𝒜 → ℤ) (g : mixedRenamingGroup) y e p p' m, (∀ α, Loc (F α)) →
       subalgebraMvPolynomial (submoduleInProof_21 g F) (eNNRealIdentity φ F) p' → ValuationSubringFintyCondition ψ →
     (∀ v, ψ (φ v) = v) → S.NatDegreeBoundedDegreeCondition_2 F y e (p + p') m → S.NatDegreeBoundedDegreeCondition_2 F (g⁻¹ • y) e p m
-  sym : ∀ I (g : subgroupEquiv) y e p m m', S.NatDegreeBoundedDegreeCondition_2 F y e p m → S.LeadInlCarrier I F g p m' →
+  sym : ∀ I (g : mixedRenamingGroup) y e p m m', S.NatDegreeBoundedDegreeCondition_2 F y e p m → S.LeadInlCarrier I F g p m' →
       S.SubmoduleFinrankBoundCondition_2 I (g • y) (2 * (radius y.shiftByNegFirstMoment + e)) e (m + m')
 def SubmoduleLocCondition_2 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (S : SubReadSurjReadData A n) {𝒜 : Type} [Fintype 𝒜] [DecidableEq 𝒜]
     (F : 𝒜 → submoduleInProof_16), SubmoduleRepMonoPData S F
 def SubmoduleLocCondition_4 : Prop := ∀ {K : Type} [Field K] (W : GaussianGeometry K) {Γ : Type} (E : MixedSampleSpace → Γ)
     (x : W.M.F) (δ : ℝ), Loc E →
-  (∀ h : subgroupEquiv, moveVar h E = E → h • x = x) → (∀ g : subgroupEquiv, Indep (moveVar g E) E → dist x (g • x) ≤ δ) →
-  (∀ h : subgroupEquiv, dist x (h • x) ≤ 2 * δ) ∧ ∀ g g' : subgroupEquiv, Indep (moveVar g E) E →
+  (∀ h : mixedRenamingGroup, moveVar h E = E → h • x = x) → (∀ g : mixedRenamingGroup, Indep (moveVar g E) E → dist x (g • x) ≤ δ) →
+  (∀ h : mixedRenamingGroup, dist x (h • x) ≤ 2 * δ) ∧ ∀ g g' : mixedRenamingGroup, Indep (moveVar g E) E →
     Indep (moveVar g' (ResidueGeometry.pairVariables (moveVar g E) E)) (ResidueGeometry.pairVariables (moveVar g E) E) →
         dist (x ⊞₂ g • x) (g' • (x ⊞₂ g • x)) ≤ √2 * δ
 def SubgroupEquivCardCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (S : SubReadSurjReadData A n) (I : Finset MixedAlphabetIndex) (y : A.M.F)
     (δ e m : ℝ), S.SubmoduleCondition y → S.SubmoduleFinrankBoundCondition_2 I y δ e m →
-  (∃ g : subgroupEquiv, E.UnivFilterCondition.DisjointRenamingCondition I g ∧ S.SubmoduleFinrankBoundCondition_2 I (y ⊞₂ g • y) (√2 * δ) (2 * e + S.algebraicIndependentEqZero) (m + S.lamBinEntropy_2)) ∧
-  (m + S.lamBinEntropy_2 < S.card → ∀ h : subgroupEquiv, dist y (h • y) ≤ 2 * δ + 2 * e + S.algebraicIndependentEqZero)
+  (∃ g : mixedRenamingGroup, E.UnivFilterCondition.DisjointRenamingCondition I g ∧ S.SubmoduleFinrankBoundCondition_2 I (y ⊞₂ g • y) (√2 * δ) (2 * e + S.algebraicIndependentEqZero) (m + S.lamBinEntropy_2)) ∧
+  (m + S.lamBinEntropy_2 < S.card → ∀ h : mixedRenamingGroup, dist y (h • y) ≤ 2 * δ + 2 * e + S.algebraicIndependentEqZero)
 def SubgroupEquivCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (S : SubReadSurjReadData A n) (I : Finset MixedAlphabetIndex) (Φ : A.M.F → ℝ)
-    {j₀ : ℕ} (h : Fin j₀ → subgroupEquiv) (a₀ a₁ a' μ : ℝ),
+    {j₀ : ℕ} (h : Fin j₀ → mixedRenamingGroup) (a₀ a₁ a' μ : ℝ),
   S.SubgroupEquivBoxPminData I Φ h a₀ a₁ a' μ → 0 ≤ a₀ → 0 ≤ a₁ → 0 ≤ a' → 0 ≤ μ →
       ∀ (j : ℕ) (y : A.M.F) (ρ : ℕ) (D δ e m : ℝ), A.FamIsClosedIInterData ρ D y →
   2 ^ j * ρ ≤ S.ratFuncSubmodule → 2 ^ j * (D + S.lamBinEntropy) ≤ S.TrdegOverCondition → S.SubmoduleFinrankBoundCondition_2 I y δ e m → 0 ≤ δ → 0 ≤ e →

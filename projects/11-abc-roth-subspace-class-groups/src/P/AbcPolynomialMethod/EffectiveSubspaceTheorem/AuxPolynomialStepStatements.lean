@@ -133,6 +133,6 @@ def HalfKappa22Bounds : Prop :=
         4 * (kappa18 N q d t u (d + 1) + kappa19 N q d t u (d + 1) + kappa16 N q d t + 2) ≤ halfKappa22 N q d t u ∧
       2 * halfKappa22 N q d t u ≤ kappa22 N q d t u
 
-def MonomialMemOfSteps : Prop := PrimeWittVectorCondition_20 → PrimeInfinitePlaceCondition → HalfKappa22Bounds → PrimeWittVectorCondition_10 → PrimeWittVectorCondition_12
+def MonomialMemOfSteps : Prop := PrimeWittVectorCondition_20 → BinaryFormEliminationModPrime → HalfKappa22Bounds → PrimeWittVectorCondition_10 → PrimeWittVectorCondition_12
 
 end ExplicitBounds.SubspaceTheorem

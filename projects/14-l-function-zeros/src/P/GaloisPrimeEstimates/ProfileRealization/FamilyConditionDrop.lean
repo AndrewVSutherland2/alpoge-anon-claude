@@ -42,7 +42,7 @@ theorem PairMemDomUpperData.FamilyCondition.drop {w : PairMemDomUpperData L} {ω
   have rangeConst : w.algebraMapInProof ≤ G ^ 2 := by
     have : S ≤ S ^ 3 := le_self_pow₀ (by linarith) (by norm_num)
     linarith
-  obtain ⟨y, f, hy, rEqZero, hfe, hfy⟩ := h
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hfy⟩ := h
   have locInProof_65 : Loc (fun o α => V α o) := Loc.pi ha.1
   have hLeAddLeftIdentity_2 : S ^ 20 ≤ (⌈S ^ 20⌉₊ : ℝ) := Nat.le_ceil _
   have hN2 : (⌈S ^ 20⌉₊ : ℝ) ≤ 2 * S ^ 20 := by
@@ -66,7 +66,7 @@ theorem PairMemDomUpperData.FamilyCondition.drop {w : PairMemDomUpperData L} {ω
       nlinarith [pow_pos hS0 3]
     have h2 : (1 : ℝ) ≤ S ^ 3 := one_le_pow₀ (by linarith)
     linarith
-  refine w.oneDivLeOneDivOfLeSqrtLog hreg ha hu' argumentInProof_388 E (fun P hP => ?_) rEqZero (by linarith) hfe ?_
+  refine w.oneDivLeOneDivOfLeSqrtLog hreg ha hu' argumentInProof_388 E (fun P hP => ?_) argumentInProof_438 (by linarith) hfe ?_
   · obtain ⟨hH, -⟩ := hEE P hP
     exact ⟨(indepGt_11 hH.1).1, fun α => (hH.2 (Sum.inl α)).trans (by linarith)⟩
   · have hε : S⁻¹ ^ 9 / 2 + S⁻¹ ^ 9 / 2 ≤ S⁻¹ ^ 9 := by ring_nf; exact le_rfl
@@ -127,7 +127,7 @@ theorem PairMemDomUpperData.FamilyCondition.zModBound_6 {w : PairMemDomUpperData
   have rangeConst : w.algebraMapInProof ≤ G ^ 2 := by
     have : S ≤ S ^ 3 := le_self_pow₀ (by linarith) (by norm_num)
     linarith
-  obtain ⟨y, f, hy, rEqZero, hfe, hfy⟩ := h
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hfy⟩ := h
   have locInProof_65 : Loc (fun o α => V α o) := Loc.pi ha.1
   have hLeAddLeftIdentity_2 : S ^ 20 ≤ (⌈S ^ 20⌉₊ : ℝ) := Nat.le_ceil _
   have hN2 : (⌈S ^ 20⌉₊ : ℝ) ≤ 2 * S ^ 20 := by
@@ -153,7 +153,7 @@ theorem PairMemDomUpperData.FamilyCondition.zModBound_6 {w : PairMemDomUpperData
           IsCompleteCAT0.distBound_14 (hK.1.projIdentitySmul hK.2) u (projIdentity hK.1 hK.2 y).1
       _ ≤ 1 / S := le_trans hdu (sqrtBound_12 hS hLeAddLeftIdentity_2)
   · intro P
-    have := rEqZero P
+    have := argumentInProof_438 P
     beta_reduce
     split_ifs <;> positivity
   · beta_reduce
@@ -221,7 +221,7 @@ theorem PairMemDomUpperData.FamilyCondition.zModBound_6 {w : PairMemDomUpperData
           unfold radius
           exact le_trans (dist_triangle _ 0 _) (by rw [dist_comm (0 : (w.A.res P).M.F) z])
         exact key _ _
-      have := rEqZero P
+      have := argumentInProof_438 P
       have : 0 ≤ S⁻¹ ^ 2 := by positivity
       linarith
 
@@ -272,7 +272,7 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.drop {w : PairMemDomUpperDa
     push_cast; exact (hq γ).2 P hP
   have hm : ∀ γ, (P : ℕ) ^ n ≤ Sum.elim q q' γ := fun γ => by
     have h1 := elimSym_2 γ
-    have memComplSingletonIff : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ (by linarith)
+    have argumentInProof_436 : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ (by linarith)
     have h0 : (0 : ℝ) ≤ (((P : ℕ) ^ n : ℕ) : ℝ) := Nat.cast_nonneg _
     exact_mod_cast (show ((((P : ℕ) ^ n : ℕ)) : ℝ) ≤ Sum.elim q q' γ by nlinarith)
   obtain ⟨Θ, hAevalIdentity_56, hMulLeMulOfNonnegRightIdentity_6, hLeTransIdentity_64, E, Q, dec, -, hdec, hGt_9, hIndepEqBy, hAlgebraMapIdentity_39⟩ :=

@@ -528,7 +528,7 @@ public theorem computableInlInr : ComputableCondition_55 := by
     linarith
   have h := logHeightBound_58 𝒞 (fun b => (q b).natDegree) R hRI hIsWeightedHomogeneousGtOne hRs hc hB supportCoeff_37
     supportCoeff_38 L L' t y hI
-  have differentiableOnEqExp : Real.log (arithmeticAbelianHeights_282 N) ≤ arithmeticAbelianHeights_282 N :=
+  have argumentInProof_397 : Real.log (arithmeticAbelianHeights_282 N) ≤ arithmeticAbelianHeights_282 N :=
     (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   linarith
 

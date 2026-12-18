@@ -66,7 +66,7 @@ theorem sqrtBound (δ K : ℕ) (hδ : 1024 ≤ δ) (hK1 : 1 ≤ K) (hK : K ≤ �
   have hd1Impl : 1 ≤ δ ^ 63 := Nat.one_le_pow _ _ (by omega)
   have hA1 : 20 * K ≤ A := by rw [hA]; nlinarith
   have gam_3 : A ≤ 20 * δ ^ 64 := by rw [hA, pow_succ]; nlinarith
-  have memComplSingletonIff : 20 ^ 10 ≤ δ ^ 5 := (show 20 ^ 10 ≤ 1024 ^ 5 by norm_num).trans (Nat.pow_le_pow_left hδ 5)
+  have argumentInProof_436 : 20 ^ 10 ≤ δ ^ 5 := (show 20 ^ 10 ≤ 1024 ^ 5 by norm_num).trans (Nat.pow_le_pow_left hδ 5)
   have tailInProof_7 : A ^ 9 ≤ 20 ^ 9 * δ ^ 576 := by
     calc A ^ 9 ≤ (20 * δ ^ 64) ^ 9 := Nat.pow_le_pow_left gam_3 9
       _ = _ := by ring

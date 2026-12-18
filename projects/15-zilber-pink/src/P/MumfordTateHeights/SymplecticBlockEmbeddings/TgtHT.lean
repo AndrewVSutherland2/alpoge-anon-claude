@@ -41,7 +41,7 @@ theorem intermediateFieldIdentity_44 (τ : Pt g) (x y : idealMvPowerSeries_2 g �
 abbrev numberFieldInProof (T : Pt (g + r)) := SSImpl (J (Fin g) ℤ) (intermediateFieldInProof_2 (rankLeMinpoly T)) (matrixInProof_12 (morGt T)) (ssImpl T)
 abbrev OfAddZModCondition (σ : ℂ ≃+* ℂ) (T T' : Pt (g + r)) (U : ℕ → M3Impl (idealMvPowerSeries_2 g) (Fin r) ℤ) : Prop :=
   subalgebraInProof_6 (J (Fin g) ℤ) σ (intermediateFieldInProof_2 (rankLeMinpoly T)) (intermediateFieldInProof_2 (rankLeMinpoly T')) (matrixInProof_12 (morGt T)) (matrixInProof_12 (morGt T')) (ssImpl T) (ssImpl T') U
-theorem numberFieldIdentity_4 (b1Impl : B1Impl) (hT : T ∈ detEqUniv g r) (y : idealMvPowerSeries_2 (g + r) → ℚ) : linearIndependentEqInl T y = numberFieldInProof T fun a => (y (e3Impl g r a) : ℂ) := by
+theorem numberFieldIdentity_4 (b1Impl : B1Impl) (hT : T ∈ upperLeftSiegelDomain g r) (y : idealMvPowerSeries_2 (g + r) → ℚ) : linearIndependentEqInl T y = numberFieldInProof T fun a => (y (e3Impl g r a) : ℂ) := by
   obtain ⟨x, t, m, rfl⟩ : ∃ (x : idealMvPowerSeries_2 g → ℚ) (t m : Fin r → ℚ), y = Sum.elim x (Sum.elim t (-m)) ∘ (e3Impl g r).symm :=
     ⟨fun i => y (e3Impl g r (.inl i)), fun i => y (e3Impl g r (.inr (.inl i))), fun i => -y (e3Impl g r (.inr (.inr i))), by
       ext a; obtain ⟨a | a | a, rfl⟩ := (e3Impl g r).surjective a <;> simp⟩
@@ -49,12 +49,12 @@ theorem numberFieldIdentity_4 (b1Impl : B1Impl) (hT : T ∈ detEqUniv g r) (y : 
       ThetaGaloisAction.powLtOne_2 (fderivEqZero fun i => x i) (fun i => t i) (-fun i => (m i : ℂ)) := by ext (a | a | a) <;> simp [fderivEqZero]
   rw [((b1Impl g r).1 T hT).1, e, numberFieldInProof, ThetaGaloisAction.addIdentity_405, intermediateFieldIdentity_44, show fderivEqZero (morGt T *ᵥ fun j => (m j : ℝ)) = matrixInProof_12 (morGt T) *ᵥ fun i => (m i : ℂ) by
     ext; simp [fderivEqZero, matrixInProof_12, mulVec, dotProduct]]
-theorem numberFieldIdentity_5 (b1Impl : B1Impl) (hT : T ∈ detEqUniv g r) (y : idealMvPowerSeries_2 (g + r) → ℤ) (N : ℕ) :
+theorem numberFieldIdentity_5 (b1Impl : B1Impl) (hT : T ∈ upperLeftSiegelDomain g r) (y : idealMvPowerSeries_2 (g + r) → ℤ) (N : ℕ) :
     (linearIndependentEqInl T fun i => (y i : ℚ) / N) = numberFieldInProof T ((N : ℂ)⁻¹ • zeroLocusGt (y ∘ e3Impl g r)) := by
   rw [numberFieldIdentity_4 b1Impl hT]; congr 1; ext a; simp [ThetaGaloisAction.matrixMatrixEq, div_eq_inv_mul]
 theorem submatrixMulVecEquivValuationIffEq (A : matrixSymplecticGroup (g + r) ℤ) (y : idealMvPowerSeries_2 (g + r) → ℤ) : (A *ᵥ y) ∘ e3Impl g r = s3Impl A *ᵥ (y ∘ e3Impl g r) := by
   rw [s3Impl, submatrix_mulVec_equiv]; congr 2; ext; simp
-theorem valuationIff_34 (b1Impl : B1Impl) (hT : T ∈ detEqUniv g r) (hT' : T' ∈ detEqUniv g r) {κ : ℂ} {N N' : ℕ} (a : 0 < N') (b : 2 * N ^ 2 ∣ N')
+theorem valuationIff_34 (b1Impl : B1Impl) (hT : T ∈ upperLeftSiegelDomain g r) (hT' : T' ∈ upperLeftSiegelDomain g r) {κ : ℂ} {N N' : ℕ} (a : 0 < N') (b : 2 * N ^ 2 ∣ N')
     {A : matrixSymplecticGroup (g + r) ℤ} : (∀ y : idealMvPowerSeries_2 (g + r) → ℤ, σ (linearIndependentEqInl T fun i => (y i : ℚ) / N) = κ * linearIndependentEqInl T' fun i => ((A *ᵥ y) i : ℚ) / N) ↔
       ∀ y, (N : ℂ) • y ∈ addSubgroupInProof_5 _ → σ (numberFieldInProof T y) = κ * numberFieldInProof T' (matrixInProof_8 (s3Impl A) *ᵥ y) := by
   have h0 : (N : ℂ) ≠ 0 := by rw [Nat.cast_ne_zero]; rintro rfl; simp at b; omega
@@ -65,7 +65,7 @@ theorem valuationIff_34 (b1Impl : B1Impl) (hT : T ∈ detEqUniv g r) (hT' : T' �
 theorem coreConditionIffExpSym {N : ℕ} {A : matrixSymplecticGroup (g + r) ℤ} {k : ℤ} : CoreCondition N (Aᵀ * J (Fin (g + r)) ℤ * A) (k • J (Fin (g + r)) ℤ) ↔
     ThetaGaloisAction.expSym N ((s3Impl A)ᵀ * OfFunCondition_2 (Fin r) (J (Fin g) ℤ) * s3Impl A) (k • OfFunCondition_2 (Fin r) (J (Fin g) ℤ)) := by
   rw [← expSymIffCoreCondition, mulIdentity_492, mulIdentity_492, ← addIdentity_404]; rfl
-theorem ofAddIdentity (b1Impl : B1Impl) (hT : T ∈ detEqUniv g r) (hT' : T' ∈ detEqUniv g r) (zModIdentity : ∀ N N', 0 < N' → N ∣ N' → CoreCondition N (u N) (u N'))
+theorem ofAddIdentity (b1Impl : B1Impl) (hT : T ∈ upperLeftSiegelDomain g r) (hT' : T' ∈ upperLeftSiegelDomain g r) (zModIdentity : ∀ N N', 0 < N' → N ∣ N' → CoreCondition N (u N) (u N'))
     (row : ∀ N j, u N (.inr (Fin.natAdd g j)) = Pi.single (.inr (Fin.natAdd g j)) 1)
     (mul : ∀ N : ℕ, 0 < N → ∃ k : ℤ, σ (ex (1 / N)) = ex (k / N) ∧
       CoreCondition N ((u N)ᵀ * J (Fin (g + r)) ℤ * u N) (k • J (Fin (g + r)) ℤ))
@@ -74,14 +74,14 @@ theorem ofAddIdentity (b1Impl : B1Impl) (hT : T ∈ detEqUniv g r) (hT' : T' ∈
   ⟨⟨fun N N' a b => expSymIffCoreCondition.2 (zModIdentity N N' a b), fun N h => (mul N h).imp fun _ a => ⟨a.1, coreConditionIffExpSym.1 a.2⟩,
     val.imp fun _ h => ⟨h.1, fun N N' a b => (valuationIff_34 b1Impl hT hT' a b).1 (h.2 N N' a b)⟩⟩, fun N => inrIff_15.2 (row N)⟩
 theorem valuationBound (b1Impl : B1Impl) (m : SrcTgtPureClsData σ T T' u) : OfAddZModCondition σ T T' fun N => s3Impl (u N) := ofAddIdentity b1Impl m.src m.tgt m.zModIdentity m.row m.mul m.val
-theorem hTInrIff (l1 : ComplexStructureFacts) (b1Impl : B1Impl) (hT : T ∈ detEqUniv g r) (hT' : T' ∈ detEqUniv g r) (m : OfAddZModCondition σ T T' fun N => s3Impl (u N)) :
+theorem hTInrIff (l1 : ComplexStructureFacts) (b1Impl : B1Impl) (hT : T ∈ upperLeftSiegelDomain g r) (hT' : T' ∈ upperLeftSiegelDomain g r) (m : OfAddZModCondition σ T T' fun N => s3Impl (u N)) :
     SrcTgtPureClsData σ T T' u := by
   obtain ⟨κ, V⟩ := m.am.val
   refine ⟨hT, hT', iffPosOfDvdOfPosCastNeZero.2 ⟨hT.2, hT'.2, ?_⟩, fun N N' a b => expSymIffCoreCondition.1 (m.am.zModIdentity N N' a b), fun N => inrIff_15.1 (m.row N),
     fun N h => (m.am.mul N h).imp fun _ a => ⟨a.1, coreConditionIffExpSym.2 a.2⟩, κ, V.1,
     fun N N' a b => (valuationIff_34 b1Impl hT hT' a b).2 (V.2 N N' a b)⟩
   simp only [coeffMembershipEqToBlocks]; exact (m.valGt (subgroupGtArithmeticAction l1 hT'.2) V).2.1
-theorem reindexGt (l1 : ComplexStructureFacts) (b1Impl : B1Impl) (hT : T ∈ detEqUniv g r) (hT' : T' ∈ detEqUniv g r) {U : ℕ → M3Impl (idealMvPowerSeries_2 g) (Fin r) ℤ}
+theorem reindexGt (l1 : ComplexStructureFacts) (b1Impl : B1Impl) (hT : T ∈ upperLeftSiegelDomain g r) (hT' : T' ∈ upperLeftSiegelDomain g r) {U : ℕ → M3Impl (idealMvPowerSeries_2 g) (Fin r) ℤ}
     (m : OfAddZModCondition σ T T' U) : SrcTgtPureClsData σ T T' fun N => reindex (e3Impl g r) (e3Impl g r) (U N) :=
   hTInrIff l1 b1Impl hT hT' (by simpa only [reindexEqA] using m)
 theorem univIdentity_5 (M : ℕ) (τ : Pt g) (y : idealMvPowerSeries_2 g → ℝ) : ringHomBound M τ y = ThetaGaloisAction.subMembershipMatrix_2 (J (Fin g) ℤ) (intermediateFieldInProof_2 τ) M (fderivEqZero y) := by

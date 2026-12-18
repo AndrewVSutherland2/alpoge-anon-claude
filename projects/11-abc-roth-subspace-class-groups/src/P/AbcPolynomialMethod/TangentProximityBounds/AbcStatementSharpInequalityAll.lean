@@ -15,7 +15,7 @@ import P.AbcPolynomialMethod.TangentProximityBounds.HdownHliftIdealSpan
 namespace ExplicitBounds.NumberFieldAbc.FinalStage
 open Arithmetic Arithmetic.V NumberFieldAbc.GrowthSteps Arithmetic.V.EffectiveForm NumberFieldAbc.SystemValuationCondition
 
-theorem unfoldPassHcalcCard (a : ℕ) : ChainLiftValidData (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) :=
+theorem unfoldPassHcalcCard (a : ℕ) : HoldsAbove (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) :=
   bGtCardMembership arithmeticInProof_17 succIterateSuccApply hstepAevalHstepHsize unfoldPass
       hcalcCard_3
     hstepWide hstepNumBound trueGtMerge powBoundArithmetic

@@ -10,7 +10,7 @@ open Lie (IsUnitCondition colIdentity)
 variable {n l : ℕ} (H : SingleSubmoduleSpanCoprimeData n l) {R : Type} [CommRing R]
 
 structure Std : Prop where
-  isKillingDistinct : (isKillingDistinct H.L ℚ).det ≠ 0
+  isKillingDistinct : (killingMatrix H.L ℚ).det ≠ 0
   expIdentity : ∀ i, H.wt i ≠ 0 → ad H.L ℤ (Pi.single i 1) ^ 3 = 0
   base : (∀ k, ∃ i, H.wt i = Pi.single k 1) ∧ ∀ i, 0 ≤ H.wt i ∨ H.wt i ≤ 0
   rank : (Finset.univ.filter fun i => H.wt i = 0).card = l
@@ -32,7 +32,7 @@ def IsNoetherianRingMaximalIdeal {F : Type} [Field F] (O : ValuationSubring F) (
 def ForAllDataStdCondition (I : Ideal R) (g h : FlipCondition n R) : Prop := ∀ i j, (g - h) i j ∈ I
 def ForAllDataInProof (P : ∀ {n l : ℕ}, SingleSubmoduleSpanCoprimeData n l → ℕ → LtImpl l → Prop) : Prop := ∀ n l (H : SingleSubmoduleSpanCoprimeData n l), Std H → ∃ c, 0 < c ∧ ∀ Λ, P H c Λ
 
-def LieDetCondition : Prop := ∀ n (L : LieLattice n), Lie.ArithmeticCondition L → (isKillingDistinct L ℚ).det ≠ 0 →
+def LieDetCondition : Prop := ∀ n (L : LieLattice n), Lie.ArithmeticCondition L → (killingMatrix L ℚ).det ≠ 0 →
   (∀ i, (L.c i).IsDiag ∨ L.c i ^ 3 = 0) → ∃ (l : ℕ) (H : SingleSubmoduleSpanCoprimeData n l), H.L = L ∧ Std H
 def MvPolynomialCardCondition : Prop := ForAllDataInProof fun H c Λ => ∀ (R : Type) [CommRing R] (A : Subring R), SubringLamCondition c A → H.K A = G H ⊤ A ∧
   (∀ g ∈ G H Λ A, IsUnitCondition H.L g ∧ (∀ i j, g i j ∈ A) ∧ ∃ g' ∈ G H Λ A, g * g' = 1) ∧ ∀ i, H.wt i ≠ 0 →
@@ -86,7 +86,7 @@ def SSImpl : Prop := ForAllDataInProof fun H c Λ => ∀ (k : Type) [Field k] [I
   (∀ g ∈ G H Λ (⊤ : Subring k), ∃ h ∈ G H Λ (⊤ : Subring k), ∃ t ∈ T H (⊤ : Subring k), ∃ u ∈ mvPolynomialInProof_6 H Λ (⊤ : Subring k) 1, h * g = t * u * h ∧ t * u = u * t) ∧
   (∀ y : MatrixMvPolynomialCondition _ k, Module.End.IsSemisimple (toLin' (ad H.L k y)) → ∃ h ∈ H.K (⊤ : Subring k), AddSubgroupIsOpenDifferentiableOn H (h *ᵥ y)) ∧
   ∀ t ∈ T H (⊤ : Subring k), ∀ t' ∈ T H (⊤ : Subring k), ∀ h ∈ G H Λ (⊤ : Subring k), h * t = t' * h → ∃ w ∈ N H Λ (⊤ : Subring k), w * t = t' * w
-def MorGtSubringCondition : Prop := ∀ n (L : LieLattice n) (K : Type) [Field K] [CharZero K], (isKillingDistinct L ℚ).det ≠ 0 → ∀ g : FlipCondition n K, IsUnitCondition L g →
+def MorGtSubringCondition : Prop := ∀ n (L : LieLattice n) (K : Type) [Field K] [CharZero K], (killingMatrix L ℚ).det ≠ 0 → ∀ g : FlipCondition n K, IsUnitCondition L g →
   ∃ (s : FlipCondition n K) (e h f : MatrixMvPolynomialCondition n K), IsUnitCondition L s ∧ Module.End.IsSemisimple (toLin' s) ∧ s ∈ Algebra.adjoin K {g} ∧
     IsNilpotent (ad L K e) ∧ g = s * IsNilpotent.exp (ad L K e) ∧ s *ᵥ e = e ∧ s *ᵥ f = f ∧ colIdentity L K e f = h ∧
     colIdentity L K h e = (2 : K) • e ∧ colIdentity L K h f = -((2 : K) • f)
@@ -131,7 +131,7 @@ def TopologicalSpaceIsTopologicalGroup : Prop := ∀ (Δ 𝒢 : Type) [Group Δ]
   (ι : Δ →* 𝒢), DenseRange ι → ∀ (K : Type) [Field K] m (f : Δ →* FlipCondition m K) (V : Set 𝒢), IsOpen V → V.Nonempty →
     ∀ Q : MvPolynomial (Fin m × Fin m) K, (∀ δ, ι δ ∈ V → MvPolynomial.eval (fun i => f δ i.1 i.2) Q = 0) →
       ∀ δ, MvPolynomial.eval (fun i => f δ i.1 i.2) Q = 0
-def PtsLieCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ pts L, ∀ E r A (P : Lie.IntermediateFieldMatrixSubmoduleData L J E (r := r) A ⊤), Lie.FiniteDimensionalStarCondition E → P.ConjugatesCommute →
+def PtsLieCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ periodPoints L, ∀ E r A (P : Lie.IntermediateFieldMatrixSubmoduleData L J E (r := r) A ⊤), Lie.FiniteDimensionalStarCondition E → P.ConjugatesCommute →
   ∃ J' ∈ hermitianDomain L J, ∃ P' : Lie.IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.ConjugatesCommute ∧ P'.μ = P.μ ∧ ∀ (v : Fin r → ℤ) (e : MatrixMvPolynomialCondition n ℂ), Lie.SubmonoidMatrixSubmoduleIdealData A v →
     (∃ j, Odd ((v ᵥ* A) j)) → (∀ i, e i ∈ E) → (∀ j, colIdentity L ℂ (colIdentity L ℂ (P'.e j) (P'.f j)) e = (v ᵥ* A) j • e) →
     ∀ a : MatrixMvPolynomialCondition n ℚ, (fun i => (a i : ℂ)) ∈ Submodule.span ℂ {z | ∃ σ : ℂ ≃+* ℂ, z = σ ∘ e ∨ z = σ ∘ colIdentity L ℂ e (star e)} →

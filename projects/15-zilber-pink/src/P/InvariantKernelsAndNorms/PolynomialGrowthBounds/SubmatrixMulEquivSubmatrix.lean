@@ -41,37 +41,37 @@ theorem starIdentityIdentity_2 {M : FlipCondition D.n ℂ} (hx : x ∈ D.X) (a :
   rw [← AutomorphicForms.P.comapIdentityEqOfRealHom_2, ← AutomorphicForms.P.mulIdentity_99] at s p
   have e := congrArg (· * of B₀) (AutomorphicForms.P.famEqConstantCoeff continuousContinuous comapIdentityConnectedComponentIn hx a t)
   simp only [Matrix.mul_assoc, p] at e
-  refine ⟨((of B₀)ᴴ * isKillingDistinct D.L ℂ * of B₀)⁻¹ * ((of B₀)ᴴ * isKillingDistinct D.L ℂ * (M * E D x * of B₀)), e.trans ?_, ?_⟩
+  refine ⟨((of B₀)ᴴ * killingMatrix D.L ℂ * of B₀)⁻¹ * ((of B₀)ᴴ * killingMatrix D.L ℂ * (M * E D x * of B₀)), e.trans ?_, ?_⟩
   · rw [s]
     simp only [starIdentity_3, Matrix.mul_assoc]
   · rw [det_mul, ← detIdentity_9 hB, ← AutomorphicForms.P.castGtEqDet, mul_left_comm, det_nonsing_inv_mul_det _ (SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory.cardEqT hB).isUnit, mul_one]
-theorem starIdentityDistinct (hy : y ∈ D.X) : ((starIdentity_3 D B₀ y)ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B₀ y).det ≠ 0 ∧
-    D.natDegreeNeEval_2 y = starIdentity_3 D B₀ y * (((starIdentity_3 D B₀ y)ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B₀ y)⁻¹ * ((starIdentity_3 D B₀ y)ᴴ * isKillingDistinct D.L ℂ)) := by
+theorem starIdentityDistinct (hy : y ∈ D.X) : ((starIdentity_3 D B₀ y)ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B₀ y).det ≠ 0 ∧
+    D.natDegreeNeEval_2 y = starIdentity_3 D B₀ y * (((starIdentity_3 D B₀ y)ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B₀ y)⁻¹ * ((starIdentity_3 D B₀ y)ᴴ * killingMatrix D.L ℂ)) := by
   obtain ⟨b, m, e, e'⟩ := existsMatrixTrace mvPolynomialEqSum hy
   have f := ((lieInProof_3 _ D.L _ D.mem).2.2.2.2.2.2 b m).2.1 B₀ hB
   rw [e, ← e'] at f
   exact ⟨SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory.cardEqT f, mvPolynomialInProof_2.mulIdentity_347 (mvPolynomialInProof_2.addEqSub lieInProof_3 hy) (yMemPts hy) f.2.1 f.2.2⟩
 theorem castGtEqStarIdentity (x y : MatrixMvPolynomialCondition D.n ℝ) :
-    D.castGt (kroneckerMapEqTrace D y) x * ((of B₀)ᴴ * isKillingDistinct D.L ℂ * of B₀).det = ((starIdentity_3 D B₀ y)ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B₀ x).det := by
-  rw [A.subringStarIdentityEq, AutomorphicForms.P.castGtEqDet, detIdentity_9 hB, starIdentity_3, starIdentity_3, conjTranspose_mul, Matrix.mul_assoc _ _ (isKillingDistinct D.L ℂ), ← mulIdentity_797]
+    D.castGt (kroneckerMapEqTrace D y) x * ((of B₀)ᴴ * killingMatrix D.L ℂ * of B₀).det = ((starIdentity_3 D B₀ y)ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B₀ x).det := by
+  rw [A.subringStarIdentityEq, AutomorphicForms.P.castGtEqDet, detIdentity_9 hB, starIdentity_3, starIdentity_3, conjTranspose_mul, Matrix.mul_assoc _ _ (killingMatrix D.L ℂ), ← mulIdentity_797]
   simp only [Matrix.mul_assoc]
 end
 variable (l τ B₀) in
 def addSubmonoidInProof (p b : ℕ) (𝒥 : MatrixMvPolynomialCondition D.n ℝ → ℂ) (C : ℂ) : Prop := C ≠ 0 ∧ ∀ x ∈ subgroupRingAut D (matrixInProof_6 l), 𝒥 x ≠ 0 ∧ ∀ y ∈ subgroupRingAut D (matrixInProof_6 l),
-  𝒥 x * star (𝒥 y) * ((starIdentity_3 D B₀ y)ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B₀ x).det ^ p = C * (matrixInProof_36 (grpOver (τ y)) * matrixInProof_37 (τ x)).det ^ b
+  𝒥 x * star (𝒥 y) * ((starIdentity_3 D B₀ y)ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B₀ x).det ^ p = C * (matrixInProof_36 (grpOver (τ y)) * matrixInProof_37 (τ x)).det ^ b
 section
 variable (h : submonoidEnd_2 D l r τ B q) (hB : IsFrame D.L D.y₀ D.y₀ B₀) {𝒥 : MatrixMvPolynomialCondition D.n ℝ → ℂ} {p b : ℕ}
 include h hB
 theorem existsAddSubmonoid (k : ModelClosedConditionCondition) {C : ℝ} (a : D.OpensDifferentiableAtToMulData 𝒥) (C0 : 0 < C) (e : ∀ y ∈ subgroupRingAut D (matrixInProof_6 l), ‖𝒥 y‖ ^ 2 * cardEqT D y ^ p = C * ((τ y).map im).det ^ b) :
     ∃ C, addSubmonoidInProof l τ B₀ p b 𝒥 C := by
-  refine ⟨C * ((of B₀)ᴴ * isKillingDistinct D.L ℂ * of B₀).det ^ p / ((2 * I) ^ g) ^ b, by simp [C0.ne', SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory.cardEqT hB],
+  refine ⟨C * ((of B₀)ᴴ * killingMatrix D.L ℂ * of B₀).det ^ p / ((2 * I) ^ g) ^ b, by simp [C0.ne', SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory.cardEqT hB],
     fun x hx => ⟨valueNeZero_11 h C0 e hx, fun y hy => ?_⟩⟩
   rw [← castGtEqStarIdentity hB, matrixEqZero_34, div_mul_eq_mul_div, eq_div_iff (by simp)]
-  linear_combination ((of B₀)ᴴ * isKillingDistinct D.L ℂ * of B₀).det ^ p * mNePolynomial h k a C0 e hx hy
+  linear_combination ((of B₀)ᴴ * killingMatrix D.L ℂ * of B₀).det ^ p * mNePolynomial h k a C0 e hx hy
 theorem addSubmonoidInProof.ext {C : ℂ} (P : addSubmonoidInProof l τ B₀ p b 𝒥 C) (hx : x ∈ subgroupRingAut D (matrixInProof_6 l)) (hy : y ∈ subgroupRingAut D (matrixInProof_6 l)) (f : prodIdentity_3 l *ᵥ ξ = ξ) (m : D.pm x *ᵥ ξ = ξ) :
-    𝒥 x * star (𝒥 y) * ((starIdentity_3 D B₀ y)ᴴ * isKillingDistinct D.L ℂ * (D.e2 ξ * starIdentity_3 D B₀ x)).det ^ p =
+    𝒥 x * star (𝒥 y) * ((starIdentity_3 D B₀ y)ᴴ * killingMatrix D.L ℂ * (D.e2 ξ * starIdentity_3 D B₀ x)).det ^ p =
       C * (matrixInProof_36 (grpOver (τ y)) * ((1 + zMod_7 r ξ) * matrixInProof_37 (τ x))).det ^ b := by
-  refine ext1 h hx f m (F := fun ξ => 𝒥 x * star (𝒥 y) * ((starIdentity_3 D B₀ y)ᴴ * isKillingDistinct D.L ℂ * (D.e2 ξ * starIdentity_3 D B₀ x)).det ^ p)
+  refine ext1 h hx f m (F := fun ξ => 𝒥 x * star (𝒥 y) * ((starIdentity_3 D B₀ y)ᴴ * killingMatrix D.L ℂ * (D.e2 ξ * starIdentity_3 D B₀ x)).det ^ p)
     (G := fun ξ => C * (matrixInProof_36 (grpOver (τ y)) * ((1 + zMod_7 r ξ) * matrixInProof_37 (τ x))).det ^ b)
     (((differentiableGtDet fun i j => ?_).pow p).const_mul _) (((differentiableGtDet fun i j => ?_).pow b).const_mul _) fun z hz => ?_
   · simp only [Dt.e2, ad, sq, mul_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.sum_apply, smul_eq_mul]
@@ -82,7 +82,7 @@ theorem addSubmonoidInProof.ext {C : ℂ} (P : addSubmonoidInProof l τ B₀ p b
   obtain ⟨u, u1, -⟩ := starIdentityIdentity_2 hB hx.1 ((comapIdentityConnectedComponentIn D).1 _ (((comapIdentityConnectedComponentIn D).2.2 x hx.1).2.1 _ c1)) c2
   obtain ⟨W, w1Impl, w2Impl⟩ := matrixEqExp h hz hx
   obtain ⟨g0Impl, g1⟩ := starIdentityDistinct hB hx.1
-  have primrecGtUnpair : ((starIdentity_3 D B₀ x)ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B₀ z).det * u.det = ((starIdentity_3 D B₀ x)ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B₀ x).det := by
+  have primrecGtUnpair : ((starIdentity_3 D B₀ x)ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B₀ z).det * u.det = ((starIdentity_3 D B₀ x)ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B₀ x).det := by
     rw [← det_mul, Matrix.mul_assoc, ← u1, ← detIdentity_34 g0Impl g1, AutomorphicForms.P.boundedDegreePolynomial hx.1 c1, AutomorphicForms.P.interIdentity hx.1, add_sub_cancel, det_one, one_mul]
   replace w2Impl := congrArg det w2Impl
   have a1 := (P.2 z hz).2 x hx
@@ -91,8 +91,8 @@ theorem addSubmonoidInProof.ext {C : ℂ} (P : addSubmonoidInProof l τ B₀ p b
   rw [← w2Impl, mul_pow, ← mul_assoc, ← a1, ← primrecGtUnpair, mul_pow] at a2
   simp only [u1, w1Impl, ← Matrix.mul_assoc, det_mul, mul_pow]
   refine mul_right_cancel₀ (mul_ne_zero (star_ne_zero.2 (P.2 x hx).1) (pow_ne_zero p (left_ne_zero_of_mul (primrecGtUnpair ▸ g0Impl)))) ?_
-  linear_combination star (𝒥 y) * ((starIdentity_3 D B₀ y)ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B₀ z).det ^ p * a2 +
-    star (𝒥 x) * ((starIdentity_3 D B₀ x)ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B₀ z).det ^ p * W.det ^ b * (P.2 z hz).2 y hy
+  linear_combination star (𝒥 y) * ((starIdentity_3 D B₀ y)ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B₀ z).det ^ p * a2 +
+    star (𝒥 x) * ((starIdentity_3 D B₀ x)ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B₀ z).det ^ p * W.det ^ b * (P.2 z hz).2 y hy
 end
 
 section
@@ -148,19 +148,19 @@ theorem aMemSubmodule_4 (sp : PosDefSubmoduleCondition) (n : ℕ) : ∃ c : ℕ,
   · rw [Matrix.smul_apply, k2Impl, pow_one]
     exact W.ConsInjectiveIffLinearIndependentTheory.mono (d2 _ _).1 ((mul_le_mul_of_nonneg_left ((Real.log_le_self (by positivity)).trans ((pow_one _).ge.trans
       (up t (Nat.cast_nonneg _) T1 1))) c.cast_nonneg).trans ((starRingEndEqPadicAlgCl _ _ t).trans (idealBound t (by omega))))
-theorem isTranscendenceBasisEqTrdeg (hy : y ∈ D.X) (cs : ∀ v w, (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ w) ^ 2 ≤ instValuationSubringMax D y v * instValuationSubringMax D y w) {P : memPts D.n} (t : 2 ≤ T) (t1 : D.n ≤ T) {k : ℕ}
+theorem isTranscendenceBasisEqTrdeg (hy : y ∈ D.X) (cs : ∀ v w, (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ w) ^ 2 ≤ instValuationSubringMax D y v * instValuationSubringMax D y w) {P : memPts D.n} (t : 2 ≤ T) (t1 : D.n ≤ T) {k : ℕ}
     (hP : ∀ i, instValuationSubringMax D y (cardIdentity_2 (P.1ᵀ i)) ≤ T ^ k) {w : MatrixMvPolynomialCondition D.n ℤ} (hw : instValuationSubringMax D y (cardIdentity_2 w) ≤ T ^ k) (i : Fin D.n) :
     |((P⁻¹.1 *ᵥ w) i : ℝ)| ≤ T ^ (D.n + k * D.n) := by
-  have d0 : (P.1ᵀ * (isKillingDistinct D.L ℤ * P.1)).det ≠ 0 := by
+  have d0 : (P.1ᵀ * (killingMatrix D.L ℤ * P.1)).det ≠ 0 := by
     have := (isUnit_iff_isUnit_det _).1 P.isUnit |>.ne_zero
     rw [det_mul, det_mul, det_transpose]
-    exact mul_ne_zero this (mul_ne_zero (fun z => detNeZero (R := ℝ) D.mem (((Int.castRingHom ℝ).map_det (isKillingDistinct D.L ℤ)).symm.trans
+    exact mul_ne_zero this (mul_ne_zero (fun z => detNeZero (R := ℝ) D.mem (((Int.castRingHom ℝ).map_det (killingMatrix D.L ℤ)).symm.trans
       (by rw [z, map_zero]))) this)
-  have e := congrFun (cramer_eq_adjugate_mulVec (P.1ᵀ * (isKillingDistinct D.L ℤ * P.1)) ((P.1ᵀ * (isKillingDistinct D.L ℤ * P.1)) *ᵥ P⁻¹.1 *ᵥ w)) i
+  have e := congrFun (cramer_eq_adjugate_mulVec (P.1ᵀ * (killingMatrix D.L ℤ * P.1)) ((P.1ᵀ * (killingMatrix D.L ℤ * P.1)) *ᵥ P⁻¹.1 *ᵥ w)) i
   rw [mulVec_mulVec _ (adjugate _), adjugate_mul, smul_mulVec, one_mulVec, mulVec_mulVec, mul_assoc, mul_assoc, Units.mul_inv, mul_one,
     ← mulVec_mulVec, cramer_apply, Pi.smul_apply, smul_eq_mul] at e
-  have b := det_le (abv := AbsoluteValue.abs) (x := T ^ k) (A := (((P.1ᵀ * (isKillingDistinct D.L ℤ * P.1)).updateCol i
-    (P.1ᵀ *ᵥ isKillingDistinct D.L ℤ *ᵥ w)).map (Int.cast : ℤ → ℝ))) fun a b => by
+  have b := det_le (abv := AbsoluteValue.abs) (x := T ^ k) (A := (((P.1ᵀ * (killingMatrix D.L ℤ * P.1)).updateCol i
+    (P.1ᵀ *ᵥ killingMatrix D.L ℤ *ᵥ w)).map (Int.cast : ℤ → ℝ))) fun a b => by
       rw [map_apply, updateCol_apply]
       split_ifs
       exacts [powBoundInProof_85 t ((cardIdentityIdentity_3 (P.1ᵀ a) w ▸ cs _ _ :).trans (mulLePow_12 t (hP a) hw (submoduleCardGtLe hy _))),
@@ -215,7 +215,7 @@ theorem mvPolynomialEqAeval_2 (fractionRingAlgebraMap : SiegelModularVarieties.S
     · have := mulIdentity_3 (L := D.L) y (cardIdentity_2 a)
       rw [a2, valueEqZero] at this
       rw [← cardIdentityIdentity, PureShimura.L.matrixInProof_17, matrixInProof_21]
-      linear_combination (norm := ((try simp only [mul_add, add_mul, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, mul_assoc, mul_one, one_mul, mul_neg, neg_mul, mul_zero, zero_mul, pow_succ, pow_zero]); module)) (2 : ℝ) • (isKillingDistinct D.L ℝ * (this * ad D.L ℝ y + ad D.L ℝ y * this)) -
+      linear_combination (norm := ((try simp only [mul_add, add_mul, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, mul_assoc, mul_one, one_mul, mul_neg, neg_mul, mul_zero, zero_mul, pow_succ, pow_zero]); module)) (2 : ℝ) • (killingMatrix D.L ℝ * (this * ad D.L ℝ y + ad D.L ℝ y * this)) -
         mulIdentity_13 (L := D.L) (cardIdentity_2 a) * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2)
   · have := idealInProof_2.hA _ (primrecGtUnpair A a).1 i j
     rw [← mulIdentity_21, ← mulIdentity_21, matrixIdentity_117 (mvPolynomialPolynomial_3 h hy) (primrecGtUnpair A a).1 (primrecGtUnpair A a).2.1] at this

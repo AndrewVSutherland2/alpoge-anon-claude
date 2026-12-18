@@ -158,8 +158,8 @@ theorem UniformPoints.TrivExistsEqSuccOfNeZeroTheory.C.canonicalHeights_17 (unif
   have cm := (addBound_2 k F L K j σ z f.tb).2 D D' f f'
   have r := (uniformPoints_9 k K f.fg σ z D f).1
   have r' := (uniformPoints_9 F L f'.fg σ _ D' f').1
-  refine ⟨fun μ m hf => le_antisymm (fun g h => ?_) (Submodule.span_le.2 ?_), fun ι _ b μ' w finsuppStrictBound p hb =>
-    ⟨fun i => transitionMapImpl vEqZero valuationIff uniformBounds addBound_2 evalEqSum ge fr f f' eta existsMvPolynomialTotalDegree finsuppStrictBound (fun _ _ => rfl) ((r' μ' w).2.2.1 p _ (hb i)),
+  refine ⟨fun μ m hf => le_antisymm (fun g h => ?_) (Submodule.span_le.2 ?_), fun ι _ b μ' w argumentInProof_399 p hb =>
+    ⟨fun i => transitionMapImpl vEqZero valuationIff uniformBounds addBound_2 evalEqSum ge fr f f' eta existsMvPolynomialTotalDegree argumentInProof_399 (fun _ _ => rfl) ((r' μ' w).2.2.1 p _ (hb i)),
       fun m g h => Submodule.subset_span fun O comapInProof π un => ?_⟩⟩
   · rcases m.eq_zero_or_pos with rfl | m0
     · refine Submodule.span_mono (Set.image_mono fun a q => Submodule.subset_span fun O comapInProof π _ => ?_)
@@ -182,5 +182,5 @@ theorem UniformPoints.TrivExistsEqSuccOfNeZeroTheory.C.canonicalHeights_17 (unif
   have n := Nat.notMem_of_lt_sInf ((lt_max_iff.1 (s.lt_succ_self.trans_eq hs.symm)).resolve_left (not_lt.2 s0))
   obtain ⟨i, n⟩ := not_forall.1 (not_and.1 n s0)
   obtain ⟨ϖ, n⟩ := not_forall.1 n
-  exact algebraMapMemEval vEqZero valuationIff uniformBounds uniformBounds_2 f f' _ matrixMvPolynomial comapInProof un d s0 (p O) finsuppStrictBound q (Classical.not_imp.1 n).1 (Classical.not_imp.1 n).2
+  exact algebraMapMemEval vEqZero valuationIff uniformBounds uniformBounds_2 f f' _ matrixMvPolynomial comapInProof un d s0 (p O) argumentInProof_399 q (Classical.not_imp.1 n).1 (Classical.not_imp.1 n).2
     (((r' μ' w).1 _).1 (hb i) O comapInProof π un)

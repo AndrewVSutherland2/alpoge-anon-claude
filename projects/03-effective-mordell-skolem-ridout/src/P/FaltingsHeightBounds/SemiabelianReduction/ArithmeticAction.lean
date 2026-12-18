@@ -113,10 +113,10 @@ lemma isGaloisInProof [Fact p.Prime] [CharP k p] (χ : subgroupInProof_28 s →*
   have halg : Algebra.IsAlgebraic (detIdentity_2 χ) (ValuationSubringIdealCondition_2 k) := by
     constructor
     intro x
-    obtain ⟨f, rEqZero, hf⟩ := (Algebra.IsAlgebraic.isAlgebraic x : IsAlgebraic (RatFunc k) x)
+    obtain ⟨f, argumentInProof_438, hf⟩ := (Algebra.IsAlgebraic.isAlgebraic x : IsAlgebraic (RatFunc k) x)
     let φ : RatFunc k →+* detIdentity_2 χ := (algebraMap (RatFunc k) (ValuationSubringIdealCondition_2 k)).codRestrict (detIdentity_2 χ)
       (fun r => xMemDetIdentity fun g => algebraMapIdentity_575 g r)
-    refine ⟨f.map φ, (Polynomial.map_ne_zero_iff φ.injective).mpr rEqZero, ?_⟩
+    refine ⟨f.map φ, (Polynomial.map_ne_zero_iff φ.injective).mpr argumentInProof_438, ?_⟩
     rw [Polynomial.aeval_def, Polynomial.eval₂_map]
     exact hf
   have : IsAlgClosure (detIdentity_2 χ) (ValuationSubringIdealCondition_2 k) := ⟨inferInstance, halg⟩

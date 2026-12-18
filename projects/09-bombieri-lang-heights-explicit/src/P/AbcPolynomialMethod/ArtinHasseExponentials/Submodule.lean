@@ -1,6 +1,6 @@
 module
 public import P.AbcPolynomialMethod.WittCoordinatePolynomials.MvPolynomialIffAeval
-public import P.AbcPolynomialMethod.WittGroupRepresentations.AffineHeight
+public import P.AbcPolynomialMethod.WittGroupRepresentations.WittMonomialWeightsAndLifts
 import P.AbcPolynomialMethod.WittGroupRepresentations.SingleWittVector
 import P.AbcPolynomialMethod.WittGroupRepresentations.ExistsLift
 

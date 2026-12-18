@@ -18,10 +18,10 @@ variable (K k θ x ξ σ) in
 def GaloisConjugateDerivative : Prop := ∃ (d : numberFieldHeight D) (θ' : _) (ψ : _) (J : _) (z : _), d.σ = σ ∧ K.idealInProof_4 d k θ θ' ∧ IsOpenIsConnectedCondition K k θ θ' ψ J d.y' ∧ ψ d.y' = x ∧ MvPolynomialCarrier_3 K k θ θ' ψ J d.y' z ξ
 section
 variable {R : Type} [Field R] [CharZero R]
-theorem rep (l : MatrixMvPolynomialCondition D.n R →ₗ[R] R) : ∃ w, ∀ a, l a = w ⬝ᵥ isKillingDistinct D.L R *ᵥ a := by
+theorem rep (l : MatrixMvPolynomialCondition D.n R →ₗ[R] R) : ∃ w, ∀ a, l a = w ⬝ᵥ killingMatrix D.L R *ᵥ a := by
   obtain ⟨w, h⟩ := vecMul_surjective_iff_isUnit.2 ((isUnit_iff_isUnit_det _).2 (L.detNeZero (R := R) D.mem).isUnit) fun i => l (Pi.single i 1)
   exact ⟨w, fun a => by rw [dotProduct_mulVec, show w ᵥ* _ = _ from h, linearIndependentMemSubmodule a, map_sum, ← linearIndependentMemSubmodule a]; simp [dotProduct, mul_comm]⟩
-theorem mulEqZero {w : MatrixMvPolynomialCondition D.n R} (h : ∀ a, w ⬝ᵥ isKillingDistinct D.L R *ᵥ a = 0) : w = 0 :=
+theorem mulEqZero {w : MatrixMvPolynomialCondition D.n R} (h : ∀ a, w ⬝ᵥ killingMatrix D.L R *ᵥ a = 0) : w = 0 :=
   eq_zero_of_vecMul_eq_zero (L.detNeZero D.mem) (dotProduct_eq_zero _ fun a => (dotProduct_mulVec _ _ _).symm.trans (h a))
 theorem perfectFieldResidueField (l : MatrixMvPolynomialCondition D.n R →ₗ[R] R) (h : ∀ u v, l (ad D.L R u *ᵥ v) = 0) (x : MatrixMvPolynomialCondition D.n R) : l x = 0 := by
   obtain ⟨w, e⟩ := rep l
@@ -34,8 +34,8 @@ theorem aevalNeElim {V : Submodule ℝ (MatrixMvPolynomialCondition r ℝ)} {A :
       ((Submodule.mem_dualAnnihilator l).1 m _ (h t)))))
 theorem comapIffValuation_2 (A B : FlipCondition r ℝ) : (A * B).map ofReal = A.map ofReal * B.map ofReal := Matrix.map_mul (f := ofRealHom)
 theorem idealIdentityIdentity_7 (γ : memPts D.n) : adjoinEqA D γ = (L.idealIdentity ℝ γ).map ofReal := Matrix.ext fun _ _ => (ofReal_intCast _).symm
-theorem countableLeIntermediateField {A B : FlipCondition D.n ℂ} (h : Aᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * B) (u v : MatrixMvPolynomialCondition D.n ℂ) :
-    (A *ᵥ u) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ v = u ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ B *ᵥ v := by rw [← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, h, mulVec_mulVec]
+theorem countableLeIntermediateField {A B : FlipCondition D.n ℂ} (h : Aᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * B) (u v : MatrixMvPolynomialCondition D.n ℂ) :
+    (A *ᵥ u) ⬝ᵥ killingMatrix D.L ℂ *ᵥ v = u ⬝ᵥ killingMatrix D.L ℂ *ᵥ B *ᵥ v := by rw [← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, h, mulVec_mulVec]
 theorem eeImpl (subIdentity_4 : SubmoduleSpanCondition_4 D e) (v : MatrixMvPolynomialCondition D.n ℂ) : e.map ofReal *ᵥ (v - e.map ofReal *ᵥ v) = 0 := by
   rw [mulVec_sub, mulVec_mulVec, ← comapIffValuation_2, TraceZeroMulVecInjectiveTheory.sNeMass subIdentity_4, sub_self]
 theorem valueEqZero_27 (subIdentity_4 : SubmoduleSpanCondition_4 D e) (h : e.map ofReal *ᵥ ξ = 0) (p) : K.V (0, ξ) p = 0 := by
@@ -78,8 +78,8 @@ theorem charpolyIdentity (subIdentity_4 : SubmoduleSpanCondition_4 D e) (hy : y 
         rw [L.comapIdentityEqOfRealHom, L.valueEqZero]; simp)) Z
   refine (Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff _ _).1 fun l m => ?_
   obtain ⟨w, h⟩ := rep l
-  have t : ∀ a ∈ W, w ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ a = 0 := fun a o => (h a).symm.trans ((Submodule.mem_dualAnnihilator l).1 m a o)
-  have := TraceZeroMulVecInjectiveTheory.colLeSpan subIdentity_4 hy I_ne_zero (W := {w | ∀ a ∈ W, w ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ a = 0}) (fun Z w p a o => by
+  have t : ∀ a ∈ W, w ⬝ᵥ killingMatrix D.L ℂ *ᵥ a = 0 := fun a o => (h a).symm.trans ((Submodule.mem_dualAnnihilator l).1 m a o)
+  have := TraceZeroMulVecInjectiveTheory.colLeSpan subIdentity_4 hy I_ne_zero (W := {w | ∀ a ∈ W, w ⬝ᵥ killingMatrix D.L ℂ *ᵥ a = 0}) (fun Z w p a o => by
     rw [L.vecMulTransposeDotProductMulVecEq, p _ (L.comapIdentityEqOfRealHom (L := D.L) Z ▸ s2 Z a o), neg_zero]) (fun w p => by
       have := mulEqZero fun a => (countableLeIntermediateField (mulIdentity_319 y) w a).trans (p _ (b a))
       simpa [Dt.natDegreeNeEval_2, neg_mulVec, smul_mulVec, add_mulVec, sq, Dt.ofRealIdentity_2, ← neg_add, ← smul_add] using this) w t
@@ -153,7 +153,7 @@ theorem subtypeEqIdeal (hx : x ∈ D.X) (hy : y ∈ D.X) : GaloisConjugateDeriva
       rw [RingHom.map_det, show (c.σ : ℂ →+* ℂ).mapMatrix _ = c.s ^ (k * G.1) • of fun a b => G' a b c.y' from Matrix.ext fun a b =>
         ((H.matrixIdentityEqToP D K c).2.2.2.1 _ _ _ (liftExistsNatGe a b)).2.2.1, det_smul]
       exact mul_eq_zero_of_right _ z))
-  obtain ⟨O, o, oneMemPow, powBoundInProof, oneBound⟩ := subgroupEquivEval H l.m (((l.isOpenMemTarget H).and n).and ((eventually_all.2 fun i => ((H.it D _).2.1 _ l.m (fIff H (j i)).2.1).2.1).and
+  obtain ⟨O, o, oneMemPow, powBoundInProof, oneBound⟩ := exists_preconnected_subset H l.m (((l.isOpenMemTarget H).and n).and ((eventually_all.2 fun i => ((H.it D _).2.1 _ l.m (fIff H (j i)).2.1).2.1).and
     (eventually_all.2 fun a => eventually_all.2 fun b => (h a b).2.1)))
   have t : ∀ x ∈ O, ∀ y ∈ O, ∀ z, MvPolynomialCarrier_3 K k θ θ' ψ J x z ξ → MvPolynomialCarrier_3 K k θ θ' ψ J y z ξ := fun x m y m' z p i =>
     mem_of_superset (oneMemPow y m').2 ((H.it D _).2.2 _ _ oneMemPow powBoundInProof (fun u v => ⟨oneNeZeroAnalyticAt H (oneMemPow u v).1 ((o v).2.1 i),

@@ -24,8 +24,8 @@ private lemma instNontrivialHomogeneous {f : MvPolynomial (Fin 2) ℚ} (hf : f �
   exact zero_ne_one h'
 
 private lemma projBasicOpen_2 {f : MvPolynomial (Fin 2) ℚ} {m : ℕ} (hf : f ∈ submoduleMvPolynomial_5 m)
-    (hm : 0 < m) (rEqZero : f ≠ 0) : Nonempty (Proj.basicOpen submoduleMvPolynomial_5 f) := by
-  have := instNontrivialHomogeneous rEqZero
+    (hm : 0 < m) (argumentInProof_438 : f ≠ 0) : Nonempty (Proj.basicOpen submoduleMvPolynomial_5 f) := by
+  have := instNontrivialHomogeneous argumentInProof_438
   have hU := Proj.isAffineOpen_basicOpen submoduleMvPolynomial_5 f hf hm
   obtain ⟨q⟩ : Nonempty (PrimeSpectrum (Away submoduleMvPolynomial_5 f)) := inferInstance
   exact ⟨⟨_, fromSpecMemU hU

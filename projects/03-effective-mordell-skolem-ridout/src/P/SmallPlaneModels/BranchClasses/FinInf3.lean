@@ -13,7 +13,7 @@ open scoped WithZero Polynomial.Bivariate
 namespace Arithmetic.CurveReduction
 
 theorem BaseClassesClassesData.LeadingDenominatorCondition.finInf_4 {s : BasisBranchData} {φ A : Type} [CommRing A] {t : BaseClassesClassesData s φ A}
-    {c : PivotLineConeClassesData s φ} {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} (h : t.LeadingDenominatorCondition c) (hs : s.SizePolyCentreClassesData (G^[i] b))
+    {c : PivotLineConeClassesData s φ} {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} (h : t.LeadingDenominatorCondition c) (hs : s.SizePolyCentreClassesData (G^[i] b))
     (hc : c.SizePolyCentreClassesData (G^[i] b)) (hdegImpl : t.SizePolyCentreClassesData (sizeSizeZero A) (G^[i] b)) :
     PrimeSubmoduleCondition_6 (G^[i + 20] b) (t.cardLeN c) (t.finInf c) := by
   classical
@@ -23,16 +23,16 @@ theorem BaseClassesClassesData.LeadingDenominatorCondition.finInf_4 {s : BasisBr
     have hF : Fintype.card (BranchCarrierCarrier s.σ.g) ≤ G^[i + 11] b :=
       Fintype.card_eq_nat_card.trans_le (cardLePow_12 hG hs.model.genusImpl)
     have hT : s.branchInProof_2 ≤ G^[i + 11] b := hG.up (hs.powBoundInProof_240 hG) (by omega)
-    have hK : K₀ ≤ G^[i + 12] b := hG.mulLeMax hF hT
-    have h3 : 3 + K₀ ≤ G^[i + 13] b := hG.add_memInProof (hG.subalgebraBound (i := i + 10) (by norm_num)) hK
-    have algebraMapInProof_152 : D * (3 + K₀) ≤ G^[i + 14] b := hG.mulLeMax (hG.up hD (by omega)) h3
+    have hK : K₀ ≤ G^[i + 12] b := hG.mul_le_iterate_succ hF hT
+    have h3 : 3 + K₀ ≤ G^[i + 13] b := hG.add_le_iterate_succ (hG.subalgebraBound (i := i + 10) (by norm_num)) hK
+    have algebraMapInProof_152 : D * (3 + K₀) ≤ G^[i + 14] b := hG.mul_le_iterate_succ (hG.up hD (by omega)) h3
     have hP : s.σ.irredInProof ≤ G^[i + 14] b := hG.up (hs.model.powBoundInProof_39 hG) (by omega)
     have hA : c.A ≤ G^[i + 14] b := hG.up hc.toAlgebraSubtype (by omega)
-    have h₁ : s.σ.irredInProof + c.A ≤ G^[i + 15] b := hG.add_memInProof hP hA
+    have h₁ : s.σ.irredInProof + c.A ≤ G^[i + 15] b := hG.add_le_iterate_succ hP hA
     have h₂ : s.σ.irredInProof + c.A + 13 ≤ G^[i + 16] b :=
-      hG.add_memInProof h₁ (hG.subalgebraBound (i := i + 13) (by norm_num))
+      hG.add_le_iterate_succ h₁ (hG.subalgebraBound (i := i + 13) (by norm_num))
     have h₃ : s.σ.irredInProof + c.A + 13 + D * (3 + K₀) ≤ G^[i + 17] b :=
-      hG.add_memInProof h₂ (hG.up algebraMapInProof_152 (by omega))
+      hG.add_le_iterate_succ h₂ (hG.up algebraMapInProof_152 (by omega))
     exact hG.up h₃ (by omega)
   refine PrimeSubmoduleCondition_6.mono ?_ hk
   rcases isEmpty_or_nonempty φ with hφ | ⟨⟨f₀⟩⟩

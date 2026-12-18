@@ -33,7 +33,7 @@ theorem evalIdentity_3 {K P P' Q Q' : FlipCondition n A} (u : IsUnit K.det) (hP 
   have e2 : (Q * (g * P))ᵀ * K = K * (P' * g' * Q') := by rw [transpose_mul, mul_assoc, hQ, ← mul_assoc, e1, mul_assoc]
   have v := (isUnit_iff_isUnit_det K).2 u
   exact ⟨fun h => v.mul_left_cancel (by rw [← e2, ← e1, h]), fun h => transpose_injective (v.mul_right_cancel (by rw [e2, e1, h]))⟩
-theorem mulIdentity_338 (a : DerivationSubmoduleDiagonalCondition H Λ g) : gᵀ * isKillingDistinct H.L A = isKillingDistinct H.L A * g⁻¹ :=
+theorem mulIdentity_338 (a : DerivationSubmoduleDiagonalCondition H Λ g) : gᵀ * killingMatrix H.L A = killingMatrix H.L A * g⁻¹ :=
   (mul_nonsing_inv_cancel_right g _ (analyticAtGtDet a)).symm.trans (congrArg (· * g⁻¹) (L.MvPolynomialIsHomogeneousCondition.isKillingDistinct a.1.2 (mul_nonsing_inv _ (analyticAtGtDet a))))
 theorem matrixEqZ (a : SubmoduleCondition H μ Λ Z) : matrixInProof_40 H μ A *ᵥ Z = Z := funext fun i => by
   by_cases z : Z i = 0
@@ -155,7 +155,7 @@ theorem isUnitInProof_17 {I : Ideal A} (j : I ≤ Ideal.jacobson ⊥) (h : IsUni
   (isUnit_iff_isUnit_det _).2 (isUnitIdentity j (by
     rw [RingHom.map_det, RingHom.mapMatrix_apply, sumIdentity_24]; exact (isUnit_iff_isUnit_det _).1 h))
 theorem isUnitInProof_24 (a : DerivationSubmoduleDiagonalCondition H Λ g) (u : IsUnit (renameEqCoeff H (-μ) g).det) : IsUnit (renameEqCoeff H μ g⁻¹) := by
-  have : (renameEqCoeff H (-μ) g)ᵀ * isKillingDistinct H.L A = isKillingDistinct H.L A * renameEqCoeff H μ g⁻¹ := by
+  have : (renameEqCoeff H (-μ) g)ᵀ * killingMatrix H.L A = killingMatrix H.L A * renameEqCoeff H μ g⁻¹ := by
     rw [renameEqCoeff, renameEqCoeff, transpose_add, transpose_mul, transpose_mul, transpose_sub, transpose_one, add_mul, sub_mul, mul_assoc, mul_assoc,
       matrixIdentity_273, ← mul_assoc gᵀ, mulIdentity_338 a, ← mul_assoc, ← mul_assoc, matrixIdentity_273, mul_add, mul_sub, one_mul, mul_one, mul_assoc, mul_assoc, mul_assoc]
   have := congrArg det this

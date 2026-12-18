@@ -118,11 +118,11 @@ theorem keyAeval : NumberFieldMvPolynomialCondition_130 := by
     (fun v hvImpl ↦ by
       simpa only [maxIdentity_269] using
         maxBound_10 (isNonarchimedean v hvImpl) hP z w)
-  have differentiableOnEqExp := log_le_log (mulHeight₁_pos _) key
+  have argumentInProof_397 := log_le_log (mulHeight₁_pos _) key
   rw [log_mul (by positivity) (by positivity), log_mul (by positivity) (by positivity), log_pow,
     NumberField.totalWeight_eq_finrank, ← logHeight₁_eq_log_mulHeight₁,
     ← logHeight₁_eq_log_mulHeight₁, ← logHeight₁_eq_log_mulHeight₁, logHeight₁_pow,
-    logHeight₁_pow] at differentiableOnEqExp
+    logHeight₁_pow] at argumentInProof_397
   have hd : (0 : ℝ) < finrank ℚ K := mod_cast finrank_pos
   rw [ht, ht, ht, div_le_iff₀ hd]
   have : (a * (logHeight₁ z / finrank ℚ K + logHeight₁ w / finrank ℚ K) +

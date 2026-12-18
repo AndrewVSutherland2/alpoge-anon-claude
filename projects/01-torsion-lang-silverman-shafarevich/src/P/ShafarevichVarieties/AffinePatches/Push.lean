@@ -96,7 +96,7 @@ theorem distIdentityGenMap : CramerGeneratesSolutionsGlobalData → ValuationSub
   intro o co r n n' d a₀ b₀ p L J _ _ _ _ τ F h ha hb hp algebraicIndependentElim smImpl distIdentity_6 gen
   obtain ⟨_⟩ := OverExampleTheory.supIdentity L
   obtain ⟨E, τ₀, F₀, h₀, hτ, hF, hh, fg, kill⟩ := LieValuationPrimesCondition.algebraMapEqZero_2 (k := AlgebraicNumbersImpl) τ F h
-  obtain ⟨m, π, hAlgebraMapNeZero_2, H⟩ := OverExampleTheory.rangeEqIdeal o co E L J τ F h τ₀ F₀ h₀ hτ hF hh fg ha hb hp (OverExampleTheory.adjoinEqTop AlgebraicNumbersImpl algebraicIndependentElim) smImpl
+  obtain ⟨m, π, argumentInProof_406, H⟩ := OverExampleTheory.rangeEqIdeal o co E L J τ F h τ₀ F₀ h₀ hτ hF hh fg ha hb hp (OverExampleTheory.adjoinEqTop AlgebraicNumbersImpl algebraicIndependentElim) smImpl
     (fun D Y e a => by
       obtain ⟨D', q⟩ := OverExampleTheory.transitionMapImpl AlgebraicNumbersImpl D
       exact (q _).symm.trans (distIdentity_6 D' Y (Eq.trans (by simp only [supportMonomial_4, q]) e) a)) fun D hD y => by
@@ -105,7 +105,7 @@ theorem distIdentityGenMap : CramerGeneratesSolutionsGlobalData → ValuationSub
       refine kill D hD (fun α => ?_) (fun j i i' => (q _).symm.trans (g2 j i i')) y
       rw [← q, ← ((o.aevalInProof r n L F).2.2.2.2.2.2.2.2.2 ℚ D').1, g1]
       simp
-  refine ⟨m, π, hAlgebraMapNeZero_2, fun O hO => ?_⟩
+  refine ⟨m, π, argumentInProof_406, fun O hO => ?_⟩
   obtain ⟨⟨z, M, M', z1Impl, z2Impl, powMemAddSubmonoid⟩, H2⟩ := H O (OverExampleTheory.elimBound_3 AlgebraicNumbersImpl hO)
   refine ⟨⟨z, M, M', z1Impl, fun D b => ?_, powMemAddSubmonoid⟩, fun j hj => ?_⟩
   · obtain ⟨D', q⟩ := OverExampleTheory.up AlgebraicNumbersImpl o.smoothHypersurfaces D

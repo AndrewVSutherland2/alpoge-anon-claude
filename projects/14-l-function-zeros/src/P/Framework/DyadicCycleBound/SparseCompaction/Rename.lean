@@ -1,5 +1,5 @@
 module
-public import P.Framework.DyadicCycleBound.SortingByKeys.PostCarrier
+public import P.Framework.DyadicCycleBound.SortingByKeys.ShiftedSortRouting
 
 @[expose] public section
 
@@ -100,7 +100,7 @@ lemma ValuationConditionInlCondition.valuationConditionGt_2 [Fintype P] [Nonempt
       · simp [Function.extend_apply' _ _ _ hu, existsMatrixFull]
 
 lemma pEqInl {J' : Type} [Fintype J'] {R : ℕ} (h : 3 * card J' ≤ R) :
-    ∃ ρ : PostCarrier J J' ↪ J ⊕ Fin R, ∀ p s, ρ p = .inl s → p = .inl (.inl (.inl s)) := by
+    ∃ ρ : SumThreeCopies J J' ↪ J ⊕ Fin R, ∀ p s, ρ p = .inl s → p = .inl (.inl (.inl s)) := by
   have e : (J' ⊕ J') ⊕ J' ↪ Fin R :=
     (Fintype.equivFin _).toEmbedding.trans (Fin.castLEEmb (by simp [Fintype.card_sum]; omega))
   refine ⟨(((Equiv.sumAssoc J J' J').sumCongr (Equiv.refl J')).trans (Equiv.sumAssoc _ _ _)).toEmbedding.trans

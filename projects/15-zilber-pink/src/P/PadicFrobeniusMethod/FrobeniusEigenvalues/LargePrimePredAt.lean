@@ -1,7 +1,7 @@
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.CoprimeMulRightRightDivisibleHull
 import P.PadicFrobeniusMethod.TorusFrobeniusComparison.Module
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.SubSmulEqNegOfAddEqZeroRight
-import P.PadicFrobeniusMethod.FrobeniusEigenvalues.PostCarrier
+import P.PadicFrobeniusMethod.FrobeniusEigenvalues.BoundedWitnessConstants
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +10,7 @@ open Matrix PureShimura PureShimura.PadicFrobenius PureShimura.PadicFrobenius.hM
 open PureShimura.L (MvPolynomialIsHomogeneousCondition)
 open PureShimura.SubgroupZModCondition (subringInProof isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
 def ofRealIdentity_4 (n : ℕ) : ℕ := ((n + 1) ^ n).factorial * n.factorial
-def PrimeDetCondition : Prop := ∀ n (L : LieLattice n) (q : ℕ) [Fact q.Prime] (x : (FlipCondition n ℚ_[q])ˣ), (isKillingDistinct L ℚ).det ≠ 0 → MvPolynomialIsHomogeneousCondition L x.1 →
+def PrimeDetCondition : Prop := ∀ n (L : LieLattice n) (q : ℕ) [Fact q.Prime] (x : (FlipCondition n ℚ_[q])ˣ), (killingMatrix L ℚ).det ≠ 0 → MvPolynomialIsHomogeneousCondition L x.1 →
   (∃ f : Polynomial ℚ_[q], f.Separable ∧ Polynomial.aeval x.1 f = 0) → ∃ τ : (FlipCondition n ℚ_[q])ˣ, τ.1 ∈ B.U L ℚ_[q] ∧
     (∀ η, Commute η x → Commute η τ) ∧ ∃ j : ℕ, ∀ (k : ℕ) a b, ‖((x ^ ofRealIdentity_4 n * τ) ^ k).1 a b‖ ≤ q ^ j ∧ ‖((x ^ ofRealIdentity_4 n * τ) ^ k)⁻¹.1 a b‖ ≤ q ^ j
 section

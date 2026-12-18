@@ -81,7 +81,7 @@ open scoped Classical in
 theorem hlocNoethNotSeparableZero : CorollariesUpdateConditionCondition_5 := by
   intro hDerivativeIdentity_7 separableInProof_20 argumentInProof_19 cardCondition_62 K hK f hf H hH a b N L hN hNlt hlocNoeth
   obtain ⟨u, v, D, hD, hDle, huv⟩ := hDerivativeIdentity_7 f hf H hH
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact not_separable_zero (by simpa using hf)
   have hT : corollariesUpdateCondition_32 f.natDegree H a b ^ (a + 1) ≤ N :=
@@ -110,7 +110,7 @@ theorem hlocNoethNotSeparableZero : CorollariesUpdateConditionCondition_5 := by
   set j := corollariesUpdateCondition_34 a with hj
   set J := corollariesUpdateCondition_30 a b with hJImpl
   set C := corollariesUpdateCondition_18 K d H J with hC
-  have hAlgebraMapNeZero : 0 < l := by rw [hl]; unfold corollariesUpdateCondition_8; omega
+  have argumentInProof_405 : 0 < l := by rw [hl]; unfold corollariesUpdateCondition_8; omega
   have hDisjointIdentity : J = 12 * (j + 1) * (b + 1) := by rw [hJImpl, hj]; rfl
   have hz1Impl : 1 ≤ z := le_trans (Nat.succ_le_of_lt (by positivity)) hNatDegreeEqBy_10
   have hN1 : 1 ≤ N := by omega
@@ -146,10 +146,10 @@ theorem hlocNoethNotSeparableZero : CorollariesUpdateConditionCondition_5 := by
     have hb0Impl : (0 : ℝ) ≤ b := by positivity
     have hd0Impl : (0 : ℝ) ≤ d := by positivity
     nlinarith [mul_le_mul_of_nonneg_right memComplSingletonIff_4 hL0Impl, mul_nonneg hb0Impl hL0Impl]
-  have hE := argumentInProof_19 S N L l J j hAlgebraMapNeZero (filter_subset _ _)
+  have hE := argumentInProof_19 S N L l J j argumentInProof_405 (filter_subset _ _)
   have hEle : #{m ∈ Ioc ((N : ℤ) - ((J * l : ℕ) : ℤ)) ((N : ℤ) + (L : ℤ)) |
       j < #{i ∈ range J | m + ((i * l : ℕ) : ℤ) ∈ S}} ≤ d * J := by
-    refine le_trans (card_le_card fun m hm => ?_) (evalLeNatDegree_2 f rEqZero
+    refine le_trans (card_le_card fun m hm => ?_) (evalLeNatDegree_2 f argumentInProof_438
       (Ioc ((N : ℤ) - ((J * l : ℕ) : ℤ)) ((N : ℤ) + (L : ℤ))) l J)
     obtain ⟨hmI, hmjImpl⟩ := mem_filter.mp hm
     refine mem_filter.mpr ⟨hmI, ?_⟩

@@ -129,41 +129,41 @@ theorem killingFormEqMatrix (x y : WeightCarrier L K) :
     LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin']
 
 theorem matrixIdentity_882 (x y : Fin n → K) :
-    Matrix.trace (ad L K x * ad L K y) = x ⬝ᵥ (isKillingDistinct L K *ᵥ y) := by
+    Matrix.trace (ad L K x * ad L K y) = x ⬝ᵥ (killingMatrix L K *ᵥ y) := by
   have htrImpl : ∀ i j, ((L.c i).map (Int.cast : ℤ → K) * (L.c j).map (Int.cast : ℤ → K)).trace =
       (((L.c i * L.c j).trace : ℤ) : K) := by
     intro i j
     simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.map_apply, Int.cast_sum, Int.cast_mul]
   rw [castInProof_58, castInProof_58, Finset.sum_mul_sum, Matrix.trace_sum]
   simp only [smul_mul_smul_comm, Matrix.trace_sum, Matrix.trace_smul, htrImpl, smul_eq_mul, dotProduct, Matrix.mulVec,
-    isKillingDistinct, Matrix.of_apply, Finset.mul_sum]
+    killingMatrix, Matrix.of_apply, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   ring
 
 theorem killingFormIdentity_4 (x y : WeightCarrier L K) :
-    killingForm K (WeightCarrier L K) x y = ((linearEquivRefl L K).symm x) ⬝ᵥ (isKillingDistinct L K *ᵥ (linearEquivRefl L K).symm y) := by
+    killingForm K (WeightCarrier L K) x y = ((linearEquivRefl L K).symm x) ⬝ᵥ (killingMatrix L K *ᵥ (linearEquivRefl L K).symm y) := by
   rw [killingFormEqMatrix]; exact matrixIdentity_882 L K _ _
 
-theorem castRingHomIdentity_36 (R : Type) [CommRing R] : isKillingDistinct L R = (Int.castRingHom R).mapMatrix (isKillingDistinct L ℤ) := by
-  ext i j; simp [isKillingDistinct]
+theorem castRingHomIdentity_36 (R : Type) [CommRing R] : killingMatrix L R = (Int.castRingHom R).mapMatrix (killingMatrix L ℤ) := by
+  ext i j; simp [killingMatrix]
 
-theorem detNeZero_37 {J : Fin n → ℝ} (hJImpl : J ∈ pts L) : (isKillingDistinct L ℤ).det ≠ 0 := by
+theorem detNeZero_37 {J : Fin n → ℝ} (hJImpl : J ∈ periodPoints L) : (killingMatrix L ℤ).det ≠ 0 := by
   intro h0
   have hp := hJImpl.2.det_pos
   rw [Matrix.det_neg, Matrix.det_mul, castRingHomIdentity_36, ← RingHom.map_det, h0] at hp
   simp at hp
 
-theorem detNeZero_57 {J : Fin n → ℝ} (hJImpl : J ∈ pts L) : (isKillingDistinct L K).det ≠ 0 := by
+theorem detNeZero_57 {J : Fin n → ℝ} (hJImpl : J ∈ periodPoints L) : (killingMatrix L K).det ≠ 0 := by
   rw [castRingHomIdentity_36, ← RingHom.map_det]
   exact (Int.cast_ne_zero).mpr (detNeZero_37 L hJImpl)
 
-theorem lieAlgebraIsKilling_12 {J : Fin n → ℝ} (hJImpl : J ∈ pts L) : LieAlgebra.IsKilling K (WeightCarrier L K) := by
+theorem lieAlgebraIsKilling_12 {J : Fin n → ℝ} (hJImpl : J ∈ periodPoints L) : LieAlgebra.IsKilling K (WeightCarrier L K) := by
   have hdetImpl := detNeZero_57 L K hJImpl
   refine ⟨?_⟩
   rw [eq_bot_iff]
   intro x hx
   rw [LieIdeal.mem_killingCompl] at hx
-  have h1 : isKillingDistinct L K *ᵥ ((linearEquivRefl L K).symm x) = 0 := by
+  have h1 : killingMatrix L K *ᵥ ((linearEquivRefl L K).symm x) = 0 := by
     funext i
     have := hx (linearEquivRefl L K (Pi.single i 1)) (LieSubmodule.mem_top _)
     rw [killingFormIdentity_4, LinearEquiv.symm_apply_apply, single_dotProduct, one_mul] at this
@@ -454,7 +454,7 @@ theorem singleCast_7 (R : Type) [CommRing R] (i : Fin n) :
   simp [Pi.single_apply]
 
 theorem mulIdentity_1160 (R : Type) [CommRing R] (x : Fin n → R) :
-    (ad L R x)ᵀ * isKillingDistinct L R = -(isKillingDistinct L R * ad L R x) := by
+    (ad L R x)ᵀ * killingMatrix L R = -(killingMatrix L R * ad L R x) := by
   have hC : ∀ i, ∑ k, (ad L R x) k i • (L.c k).map (Int.cast : ℤ → R) =
       ad L R x * (L.c i).map (Int.cast : ℤ → R) - (L.c i).map (Int.cast : ℤ → R) * ad L R x := by
     intro i
@@ -462,10 +462,10 @@ theorem mulIdentity_1160 (R : Type) [CommRing R] (x : Fin n → R) :
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [Matrix.mulVec_single_one]
     rfl
-  have hk : ∀ i j, isKillingDistinct L R i j =
+  have hk : ∀ i j, killingMatrix L R i j =
       ((L.c i).map (Int.cast : ℤ → R) * (L.c j).map (Int.cast : ℤ → R)).trace := by
     intro i j
-    simp only [isKillingDistinct, Matrix.of_apply, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.map_apply, Int.cast_sum,
+    simp only [killingMatrix, Matrix.of_apply, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.map_apply, Int.cast_sum,
       Int.cast_mul]
   ext i j
   rw [Matrix.neg_apply, Matrix.mul_apply, Matrix.mul_apply]
@@ -489,16 +489,16 @@ theorem mulIdentity_1160 (R : Type) [CommRing R] (x : Fin n → R) :
     rw [Matrix.trace_mul_comm, Matrix.mul_assoc]
   linear_combination hcyc
 
-theorem powIdentity_440 (J : Fin n → ℝ) (A : Matrix (Fin n) (Fin n) ℝ) (hk : Aᵀ * isKillingDistinct L ℝ = -(isKillingDistinct L ℝ * A))
+theorem powIdentity_440 (J : Fin n → ℝ) (A : Matrix (Fin n) (Fin n) ℝ) (hk : Aᵀ * killingMatrix L ℝ = -(killingMatrix L ℝ * A))
     (hcomm : A * ad L ℝ J = ad L ℝ J * A) :
-    Aᵀ * (-(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ J ^ 2))) = -((-(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ J ^ 2))) * A) := by
+    Aᵀ * (-(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ J ^ 2))) = -((-(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ J ^ 2))) * A) := by
   have hc : Commute A (ad L ℝ J) := hcomm
   have hc2Impl : Commute A (1 + (2 : ℝ) • ad L ℝ J ^ 2) :=
     (Commute.one_right A).add_right ((hc.pow_right 2).smul_right 2)
   rw [Matrix.mul_neg, ← Matrix.mul_assoc, hk, Matrix.neg_mul, Matrix.neg_mul, neg_neg, neg_neg, Matrix.mul_assoc,
     Matrix.mul_assoc, hc2Impl.eq]
 
-theorem endIsSemisimple_4 (J : Fin n → ℝ) (hJImpl : J ∈ pts L) (𝔱 : Submodule ℚ (Fin n → ℚ))
+theorem endIsSemisimple_4 (J : Fin n → ℝ) (hJImpl : J ∈ periodPoints L) (𝔱 : Submodule ℚ (Fin n → ℚ))
     (hab : ∀ a ∈ 𝔱, ∀ b ∈ 𝔱, ad L ℚ a *ᵥ b = 0)
     (hJt : J ∈ Submodule.span ℝ ((fun (x : Fin n → ℚ) (i : Fin n) => (x i : ℝ)) '' (𝔱 : Set (Fin n → ℚ))))
     (K : Type) [Field K] [CharZero K] (b : Fin n → ℚ) (hb : b ∈ 𝔱) :

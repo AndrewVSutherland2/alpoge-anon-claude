@@ -23,7 +23,7 @@ theorem fromColsLeLog_2 {S : A.M.Sub ι} {V : A.M.Sub ι'} (hS : A.IsStepGenerat
   have hSV := submoduleSystemDirectSumSubmodules hS hV
   have hle : (V.map (t * g) : A.M.Sub κ) ≤ S.map t := by
     rw [← SubmoduleSystem.Sub.hIdentity]; exact SubmoduleSystem.Sub.monoIdentity t h
-  have h1 := aevalEqPolynomial_2 d hS hV hle hx
+  have h1 := rationalMapDegreeDefect_fromCols_smul_le d hS hV hle hx
   have h2 := cardBound_68 d hS hSV (t := t) (t' := fromCols t (t * g))
     (g := fromCols (1 : Matrix ι ι ℚ) g)
     (fun k j => by

@@ -69,13 +69,13 @@ theorem mvPolynomialIdentity_8 (fr : SmallPointsDescentNumberField.M.MatrixIsHom
     rw [he Q ((hx _ _ q1Impl.rename_isHomogeneous).1 (by rw [aeval_rename, q2Impl L _ x1, aeval_rename]; exact h)), map_zero, aeval_rename] at this
     exact (aeval_X_left_apply P).symm.trans this.symm
   · rw [Fintype.card_fin, Fintype.card_fin]
-    exact cMFieldProperties 1 0 ((a (by omega)).add (a (by omega)))
+    exact le_T_of_tower_bound 1 0 ((a (by omega)).add (a (by omega)))
   obtain ⟨ι, _, Y, y1Impl, y2⟩ := linearIndependentEqInl fr o (e 0) fun t : Option (Fin κ) => t.elim i fun j => e j.succ
   obtain ⟨Ω, _, _, _, b, hb⟩ := ValuationHeightToolkit.D.valuationIdentity_4 (ι := Option (Fin κ)) (k := AlgebraicClosureCarrier) Ideal.isPrime_bot
   have ib : AlgebraicIndependent AlgebraicClosureCarrier b := algebraicIndependent_iff.2 fun P h => hb.le h
   have := EffectiveElimination.C.charZeroInProof_2 Ω
   have := EffectiveElimination.C.charZeroInProof_2 L
-  obtain ⟨μ, R, r1, r2, addBound, zMod_4⟩ := EffectiveElimination.uNeFinrank _ _ ι Ω _ _ Y (Sum.elim (algebraMap AlgebraicClosureCarrier Ω) b) ((Fintype.card_fin _).trans_le
+  obtain ⟨μ, R, r1, r2, addBound, zMod_4⟩ := EffectiveElimination.boundedElimination _ _ ι Ω _ _ Y (Sum.elim (algebraMap AlgebraicClosureCarrier Ω) b) ((Fintype.card_fin _).trans_le
     ((show M + 2 ≤ k + 2 by omega).trans (Nat.le_self_pow (n := M + 3) (by omega) _))) y1Impl
   have v : ∀ (F : Type) [Field F] [Algebra AlgebraicClosureCarrier F] (w : Option (Fin κ) → F) (r : MvPolynomial (AlgebraicClosureCarrier ⊕ Option (Fin κ)) ℤ),
       aeval w (aeval (Sum.elim C X) r : MvPolynomial (Option (Fin κ)) AlgebraicClosureCarrier) = aeval (Sum.elim (algebraMap AlgebraicClosureCarrier F) w) r := fun F _ _ w r =>
@@ -84,7 +84,7 @@ theorem mvPolynomialIdentity_8 (fr : SmallPointsDescentNumberField.M.MatrixIsHom
   have dg := aevalLeTotalDegree_9 (R := ℤ) (K := AlgebraicClosureCarrier) (τ := Option (Fin κ)) (f := Sum.elim C X) (fun r => by
     rw [eq_intCast, ← map_intCast (C : AlgebraicClosureCarrier →+* MvPolynomial (Option (Fin κ)) AlgebraicClosureCarrier), totalDegree_C]) (Sum.forall.2 ⟨fun _ => by simp, fun _ => by simp⟩) μ
   refine ⟨aeval (Sum.elim C X) μ, fun z => r2 (by rw [← v, z, map_zero]), dg.trans
-      ((r1.1.trans (Nat.sub_le _ _)).trans (cMFieldProperties 7 0 (EffectiveElimination.C.monoLeSucc (((a (by omega)).pow (a (by omega))).add (.mvPolynomialOfNat (by norm_num)))))),
+      ((r1.1.trans (Nat.sub_le _ _)).trans (le_T_of_tower_bound 7 0 (EffectiveElimination.C.monoLeSucc (((a (by omega)).pow (a (by omega))).add (.of_le_65536' (by norm_num)))))),
     by_contra fun n => ?_⟩
   obtain ⟨z, z1Impl, z2Impl, powMemAddSubmonoid⟩ := (y2 Ω b).1 ((zMod_4 L _ (fun z => n ((v L _ μ).trans z)) fun r q => by
     rw [← v, ib.eq_zero_of_aeval_eq_zero _ ((v Ω b r).trans (addBound r q).2), map_zero]).1 ((y2 L _).2 ⟨x, fun P h => by
@@ -124,10 +124,10 @@ theorem rel (al : SmallPointsDescent.CharZeroFamCondition) {L σ : Type} [Field 
 theorem evalIffAeval (gp : IsHomogeneousAevalCondition) (al : SmallPointsDescent.CharZeroFamCondition) (genIdentity : SmallPointsDescentNumberField.M.SubfieldSubringCondition) (fr : SmallPointsDescentNumberField.M.MatrixIsHomogeneousCondition) : SubringContainsSpecialLinear_3 := fun M κ δ D k G o => by
   obtain ⟨L, _, _, x, e, hx, he, x1, fkImpl⟩ := gp M κ δ D k G o
   obtain ⟨P, p1, p2, p3Impl⟩ := rel al fkImpl
-  replace p2 : P.totalDegree ≤ T 20 k := p2.trans (addBound_16 (cMFieldProperties 2 9 (((Le.mvPolynomialOfNat (by norm_num)).mul (.subInProof_2 le_rfl)).add (.mvPolynomialOfNat (by norm_num))) le_rfl))
+  replace p2 : P.totalDegree ≤ T 20 k := p2.trans (addBound_16 (le_T_of_tower_bound 2 9 (((Le.of_le_65536' (by norm_num)).mul (.subInProof_2 le_rfl)).add (.of_le_65536' (by norm_num))) le_rfl))
   refine ⟨_, le_rfl, e, ?_⟩
   generalize T 20 k = d at p2
-  obtain ⟨n, χ, A, c, w, ⟨finsuppStrictBound, w1Impl⟩, n1, c1, c2, c3Impl, c0, hA⟩ := monicEqAlgebraMap x fkImpl.1 p1 p2 rfl (fun _ => rfl) (fun _ => rfl) p3Impl
+  obtain ⟨n, χ, A, c, w, ⟨argumentInProof_399, w1Impl⟩, n1, c1, c2, c3Impl, c0, hA⟩ := monicEqAlgebraMap x fkImpl.1 p1 p2 rfl (fun _ => rfl) (fun _ => rfl) p3Impl
   have submoduleInProof_59 : AlgebraicIndependent AlgebraicClosureCarrier fun j : Fin κ => w j.succ := (funext w1Impl).symm ▸ fkImpl.1
   obtain ⟨u, rfl⟩ := (fr AlgebraicClosureCarrier κ d).2.2.1 χ c2
   choose a ha using fun i => (fr AlgebraicClosureCarrier κ d).2.2.1 (A i) (hA i).1
@@ -135,7 +135,7 @@ theorem evalIffAeval (gp : IsHomogeneousAevalCondition) (al : SmallPointsDescent
   obtain ⟨μ, m1, prodEqMul⟩ := ((fr AlgebraicClosureCarrier κ d).2.2.2 u).2.2 α a1
   have v : ∀ R, aeval x (inlGtInr e (fun i => (n i : AlgebraicClosureCarrier)) R) = aeval w (detIsHomogeneous R) := fun R => by
     rw [inlGtInr, detIsHomogeneous, aeval_bind₁, aeval_bind₁]
-    exact congrArg (aeval · R) (funext (Fin.cases (by simp [x1]) (Fin.cases (by simp [finsuppStrictBound]) fun j => by simp [w1Impl])))
+    exact congrArg (aeval · R) (funext (Fin.cases (by simp [x1]) (Fin.cases (by simp [argumentInProof_399]) fun j => by simp [w1Impl])))
   have s : (∑ i, C (n i : AlgebraicClosureCarrier) * X i : subringInProof_4 M AlgebraicClosureCarrier).IsHomogeneous 1 := .sum _ _ _ fun i _ => (isHomogeneous_X _ i).C_mul _
   have h : ∀ {R : subringInProof_4 (κ + 1) AlgebraicClosureCarrier} {m}, R.IsHomogeneous m → (inlGtInr e (fun i => (n i : AlgebraicClosureCarrier)) R).IsHomogeneous (1 * m) := fun r =>
     r.aeval _ (Fin.cases (isHomogeneous_X _ (e 0)) (Fin.cases s fun j => isHomogeneous_X _ (e j.succ)))

@@ -80,9 +80,9 @@ open Polynomial IntermediateField Arithmetic.ValuationComplexes Arithmetic.Padic
 
 variable {k L : Type} [Field k] [Field L] [Algebra k L]
 
-theorem oneIdentity_311 {γ : Γ} (h0 : γ ≠ 0) (hl : logLeNatAbs γ = 0) (ho : primrecSucc γ = 0) : γ = 1 := by
+theorem oneIdentity_311 {γ : Γ} (h0 : γ ≠ 0) (hl : logSize γ = 0) (ho : ord γ = 0) : γ = 1 := by
   obtain ⟨x, rfl⟩ := WithZero.ne_zero_iff_exists.mp h0
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, not_false_eq_true, dif_neg, WithZero.unzero_coe]
+  simp only [logSize, ord, WithZero.coe_ne_zero, not_false_eq_true, dif_neg, WithZero.unzero_coe]
     at hl ho
   rw [← WithZero.coe_one, WithZero.coe_inj]
   apply Multiplicative.toAdd.injective
@@ -217,10 +217,10 @@ theorem strictMonoInProof_9 : StrictMono withZeroMultiplicative := by
   rw [Prod.Lex.toLex_lt_toLex]
   exact Or.inr ⟨rfl, h⟩
 
-theorem valueEqZero_920 (y : WithZero (Multiplicative ℤ)) : logLeNatAbs (withZeroMultiplicative y) = 0 := by
+theorem valueEqZero_920 (y : WithZero (Multiplicative ℤ)) : logSize (withZeroMultiplicative y) = 0 := by
   induction y using WithZero.recZeroCoe with
-  | zero => simp [logLeNatAbs, withZeroMultiplicative]
-  | coe n => simp [logLeNatAbs, withZeroMultiplicative, toFunToLex] <;> rfl
+  | zero => simp [logSize, withZeroMultiplicative]
+  | coe n => simp [logSize, withZeroMultiplicative, toFunToLex] <;> rfl
 
 theorem valuationEqIdeal {z : L} (hz : Transcendental k z) (htop : k⟮z⟯ = ⊤) {π : k[X]}
     (hπ : Irreducible π) : ∃ u : Valuation L Γ, PlaceImpl k u ∧ (∀ q : k[X], u (aeval z q) ≤ 1) ∧
@@ -245,11 +245,11 @@ theorem valuationEqIdeal {z : L} (hz : Transcendental k z) (htop : k⟮z⟯ = �
   · simp only [u, Valuation.map_apply]
     exact valueEqZero_920 _
   · by_cases hc : c = 0
-    · simp [hc, primrecSucc]
+    · simp [hc, ord]
     · have h := hcop (C c) ⟨C c⁻¹, 0, by simp [← C_mul, inv_mul_cancel₀ hc]⟩
       rw [aeval_C] at h
       rw [h]
-      simp [primrecSucc] <;> rfl
+      simp [ord] <;> rfl
   · rw [hvalImpl, ← map_one withZeroMultiplicative]
     exact strictMonoInProof_9.monotone (IsDedekindDomain.HeightOneSpectrum.intValuation_le_one _ _)
   · rw [hvalImpl, ← map_one withZeroMultiplicative]

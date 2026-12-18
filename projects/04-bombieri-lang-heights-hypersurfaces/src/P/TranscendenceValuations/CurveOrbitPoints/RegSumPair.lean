@@ -222,22 +222,22 @@ theorem adjoinIdentity_2 (finrankEqProd : ∀ (O : PlaceImpl k Φ) a, CoeffEvalC
     simp only [map_sub, map_mul, map_pow, map_ofNat]
     linear_combination e - B1Impl - (x - algebraMap k Φ a) * B2Impl
   obtain ⟨u0, u1⟩ := addNeValuationIdentity_2 y0Impl t2
-  obtain ⟨finsuppStrictBound, w1Impl⟩ := addNeValuationIdentity_2 y0Impl t2.existsCharZeroIsAlgClosed
-  rw [← sub_eq_add_neg] at finsuppStrictBound w1Impl
+  obtain ⟨argumentInProof_399, w1Impl⟩ := addNeValuationIdentity_2 y0Impl t2.existsCharZeroIsAlgClosed
+  rw [← sub_eq_add_neg] at argumentInProof_399 w1Impl
   have cardFactorial_24 := fun v : PlaceImpl k Φ => v.valuationIdentityIdentity_2 u0 (pow_ne_zero 2 xNeZeroIsHomogeneousXNotMem)
   simp only [PlaceImpl.orderIdentity_3, Nat.cast_ofNat] at cardFactorial_24
   have h0 := div_ne_zero u0 (pow_ne_zero 2 xNeZeroIsHomogeneousXNotMem)
   generalize (y + t) / (x - algebraMap k Φ a) ^ 2 = h at id cardFactorial_24 h0
   have sumMemMulCommMem : ∀ v, v ≠ O → 0 ≤ v.valuationIdentity (y - t) + v.valuationIdentity h := fun v hvImpl => by
-    rw [← v.orderIdentity_2 finsuppStrictBound h0, id]
+    rw [← v.orderIdentity_2 argumentInProof_399 h0, id]
     exact (valuationIdentityIff_5 v le_rfl).1 ((hx.intermediateFieldGt _).1.reg v hvImpl)
   have oneMemPow := fun v hvImpl => (valuationIdentityIff_5 v le_rfl).1 ((hy v hvImpl).intermediateFieldGt (t1 v hvImpl))
   have powBoundInProof := fun v hvImpl => (valuationIdentityIff_5 v le_rfl).1 ((hy v hvImpl).add (t1 v hvImpl))
   have hSubGt_3 := ((hb.add (t3Impl P ha)).mvPolynomialIdentity (add_self_eq_zero.not.2 b0Impl)).2
   obtain ⟨R, subringInProof_50, hR⟩ : ∃ R, R ≠ O ∧ R.valuationIdentity (y - t) < R.valuationIdentity (x - algebraMap k Φ a) := by_contra fun n =>
     finrankEqProd O ((y - t) / (x - algebraMap k Φ a)) (fun v hvImpl => (valuationIdentityIff_5 v le_rfl).2 (by
-      rw [v.valuationIdentityIdentity_2 finsuppStrictBound xNeZeroIsHomogeneousXNotMem, sub_nonneg]
-      exact not_lt.1 fun s => n ⟨v, hvImpl, s⟩)) (by rw [O.valuationIdentityIdentity_2 finsuppStrictBound xNeZeroIsHomogeneousXNotMem]; omega)
+      rw [v.valuationIdentityIdentity_2 argumentInProof_399 xNeZeroIsHomogeneousXNotMem, sub_nonneg]
+      exact not_lt.1 fun s => n ⟨v, hvImpl, s⟩)) (by rw [O.valuationIdentityIdentity_2 argumentInProof_399 xNeZeroIsHomogeneousXNotMem]; omega)
   have R1Impl := oneMemPow R subringInProof_50
   have colIdentityMemValuationSubring := (P.valuationIff_3 xNeZeroIsHomogeneousXNotMem).1 ha
   have LieRangeCondition : P ≠ R := fun s => by

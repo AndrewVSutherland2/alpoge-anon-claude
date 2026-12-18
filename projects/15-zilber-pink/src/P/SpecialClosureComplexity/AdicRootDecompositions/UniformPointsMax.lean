@@ -34,7 +34,7 @@ theorem uniformPointsMax_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedIm
   let argumentInProof_142 : Finset PrImpl := (i.N.primeFactors.subtype Nat.Prime).filter
     (fun l => 2 * c * C * q.factorization l < i.N.factorization l)
   have key : ∀ l : PrImpl, ∃ (v : valuationSubringInProof l) (h x E F hw : MatrixMvPolynomialCondition D.n ℂ) (B : Prop) (r : ℝ) (a : ℕ), l ∈ argumentInProof_142 →
-      (isKillingDistinct D.L ℂ).det ≠ 0 ∧ TotalDegreeValuationSubringCondition s.R (integralBound i.divisorsInProof_3) c i.e s.μ h x E F hw B ∧
+      (killingMatrix D.L ℂ).det ≠ 0 ∧ TotalDegreeValuationSubringCondition s.R (integralBound i.divisorsInProof_3) c i.e s.μ h x E F hw B ∧
       (¬ l.1 ∣ i.p * i.p' ∧ 0 < a ∧ l.1 ^ a ∣ i.N ∧ 0 < r ∧ r * l.1 ^ (2 * a - 2) < 1 ∧ r ^ c ^ 3 * l.1 ^ a ≤ 1 ∧
         StabilizerIndexBound D.L v.toVal (integralBound i.𝔱) c i.e i.ψ h hw r) ∧
       i.N.factorization l ≤ 2 * c * C * q.factorization l + 8 * c ^ 2 * a := by
@@ -52,7 +52,7 @@ theorem uniformPointsMax_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedIm
     rw [map_mul, oneIdentity_180 v hm, one_mul, Nat.sub_add_cancel hA] at hvImpl
     have hpd := s.pd v.toVal (by have := oneIdentity_180 v hcop; simpa using this)
     have hb : (v.toVal.ν (q : ℂ))⁻¹ = (l.1 : ℝ) ^ q.factorization l := factorizationIdentity_3 v hq.ne'
-    have hdetImpl : (isKillingDistinct D.L ℂ).det ≠ 0 := fun h0 => by
+    have hdetImpl : (killingMatrix D.L ℂ).det ≠ 0 := fun h0 => by
       have := hpd.ok.1.2
       rw [h0, mul_zero, map_zero, mul_zero] at this
       linarith

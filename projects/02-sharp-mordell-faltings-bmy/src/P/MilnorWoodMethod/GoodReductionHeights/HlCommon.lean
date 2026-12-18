@@ -23,9 +23,9 @@ private lemma isomorphicGtPow (T : ValuationAlgebraMapNatTraceDualData X n) {φ 
   have hn' : ‖l' ζ‖ ^ 2 ≠ 0 := pow_ne_zero _ (norm_ne_zero_iff.2 hl')
   have hpowImpl : (‖l' ζ‖ ^ e) ^ 2 = (‖l' ζ‖ ^ 2) ^ e := by
     rw [← zpow_natCast, ← zpow_natCast (‖l' ζ‖) 2, ← zpow_mul, ← zpow_mul, mul_comm]
-  have differentiableOnEqExp : Real.log (‖l ζ * l' ζ ^ e‖ ^ 2) = Real.log (‖l ζ‖ ^ 2) + e * Real.log (‖l' ζ‖ ^ 2) := by
+  have argumentInProof_397 : Real.log (‖l ζ * l' ζ ^ e‖ ^ 2) = Real.log (‖l ζ‖ ^ 2) + e * Real.log (‖l' ζ‖ ^ 2) := by
     rw [norm_mul, norm_zpow, mul_pow, hpowImpl, Real.log_mul hn (zpow_ne_zero e hn'), Real.log_zpow]
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, differentiableOnEqExp]
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, argumentInProof_397]
   calc |φ (T.ι ζ) + e * φ' (T.ι ζ) - (Real.log (‖l ζ‖ ^ 2) + e * Real.log (‖l' ζ‖ ^ 2))|
       = |(φ (T.ι ζ) - Real.log (‖l ζ‖ ^ 2)) + e * (φ' (T.ι ζ) - Real.log (‖l' ζ‖ ^ 2))| := by ring_nf
     _ ≤ |φ (T.ι ζ) - Real.log (‖l ζ‖ ^ 2)| + |(e : ℝ)| * |φ' (T.ι ζ) - Real.log (‖l' ζ‖ ^ 2)| := by
@@ -68,8 +68,8 @@ private lemma expMulNonnegIffOfPosRightSubset {U : SpaceMvPolynomialIsCoveringMa
     _ = C * Real.exp D * Real.exp (φ' x) := by rw [Real.exp_add]; ring
 
 private lemma effectiveForm_12 {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ φ' : X → ℝ} (h : U.Le φ φ') (hφ : U.IsEffective φ) : U.IsEffective φ' := by
-  obtain ⟨k, hk, f, hf, rEqZero⟩ := hφ
-  exact ⟨k, hk, f, expMulNonnegIffOfPosRightSubset (smulApplySmulEqMul_10 h k) hf, rEqZero⟩
+  obtain ⟨k, hk, f, hf, argumentInProof_438⟩ := hφ
+  exact ⟨k, hk, f, expMulNonnegIffOfPosRightSubset (smulApplySmulEqMul_10 h k) hf, argumentInProof_438⟩
 
 private lemma hDFilterUpwards {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ φ' : X → ℝ} (h : U.Le φ φ') (h' : U.Le φ' φ) {σ : ℂ → X}
     {a : ℝ} (hσ : U.PowerSeriesCoeffCondition σ) (ho : LogCondition_2 σ φ' a) : LogCondition_2 σ φ a := by

@@ -42,17 +42,17 @@ theorem SubmoduleMvPolynomialCondition.isOpenMemTarget {c : K} (h : SubmoduleMvP
     exact ⟨h.subIff_2 t t'.2, t, t'.1⟩
 
 variable (A j) in
-theorem ifNegNormPosIff (hc : A.c j ≠ 0) (h : IntegralIdentityLogCondition (A.c j) 0 ρ) (S : DualNumberInProof p K F D) (d : S.Dir)
-    (h0 : S.finsuppStrictBound = (A.H j).v 0 ρ) (hw : NumberFieldCloseLogHeightSetupData A j 0 ρ o (S.w d)) : MeasureSubgroupEquivCondition S d := by
+theorem ifNegNormPosIff (hc : A.c j ≠ 0) (h : IntegralIdentityLogCondition (A.c j) 0 ρ) (S : DirectionalSystem p K F D) (d : S.Dir)
+    (h0 : S.baseValuation = (A.H j).v 0 ρ) (hw : NumberFieldCloseLogHeightSetupData A j 0 ρ o (S.w d)) : MeasureSubgroupEquivCondition S d := by
   obtain ⟨padicAlgCl_21, hValueNonneg_22, hst⟩ := A.dirInProof j
   simp only [if_neg hc] at hst
   have p0 : 0 < ‖ρ‖ := norm_pos_iff.2 h.2.1
   have hd : SubmoduleMvPolynomialCondition (A.c j) 0 ρ o := ⟨h.1, h.2.1, by
     split_ifs
     exacts [⟨h.2.2.1, h.2.2.2.le⟩, ⟨h.2.2.1.le, h.2.2.2⟩]⟩
-  have hconst : ∀ t : K, t ≠ 0 → logLeNatAbs (S.w d (ι t)) = Real.log ‖t‖ := fun t _ => by rw [S.size, h0, (A.H j).norm]
-  have hbound : ∀ g : F, g ≠ 0 → ∀ τ : K, ‖((primrecSucc (S.w d g) : ℤ) : K)‖ ≠ ‖τ‖ → D g / g - ι (padicAlgCl_21 * τ) ≠ 0 ∧
-      Real.log (‖padicAlgCl_21‖ * max ‖((primrecSucc (S.w d g) : ℤ) : K)‖ ‖τ‖) ≤ logLeNatAbs (S.w d (D g / g - ι (padicAlgCl_21 * τ))) := by
+  have hconst : ∀ t : K, t ≠ 0 → logSize (S.w d (ι t)) = Real.log ‖t‖ := fun t _ => by rw [S.size, h0, (A.H j).norm]
+  have hbound : ∀ g : F, g ≠ 0 → ∀ τ : K, ‖((ord (S.w d g) : ℤ) : K)‖ ≠ ‖τ‖ → D g / g - ι (padicAlgCl_21 * τ) ≠ 0 ∧
+      Real.log (‖padicAlgCl_21‖ * max ‖((ord (S.w d g) : ℤ) : K)‖ ‖τ‖) ≤ logSize (S.w d (D g / g - ι (padicAlgCl_21 * τ))) := by
     intro g hg τ hτ
     obtain ⟨P, Q, hs, -⟩ := (A.H j).split g hg
     obtain ⟨n1, n2Impl⟩ := polynomialGerm.aevalDistinct_19 _ _ g P Q (hs 0 ρ h)
@@ -70,13 +70,13 @@ theorem ifNegNormPosIff (hc : A.c j ≠ 0) (h : IntegralIdentityLogCondition (A.
     have e1 := (hw.subInProof_8 h.2.1 hg (n := (k : ℤ) - k') tendstoGtAtTop r1 fun σ t1 t2 => ⟨(r2 σ t1 t2).1,
       (polynomialGerm.logIdentity_123 (A.H j).tosubmoduleInProof_22 σ (r2 σ t1 t2).1 g P Q (hs 0 σ (r2 σ t1 t2).1) k k'
         (dom _ (r2 σ t1 t2).2).1 (dom _ (r2 σ t1 t2).2).2).trans (by push_cast; rfl)⟩).2
-    have hn : ‖((primrecSucc (S.w d g) : ℤ) : K)‖ = ‖(((k : ℤ) - k' : ℤ) : K)‖ := by
+    have hn : ‖((ord (S.w d g) : ℤ) : K)‖ = ‖(((k : ℤ) - k' : ℤ) : K)‖ := by
       rw [e1]
       split_ifs
       exacts [by rw [Int.cast_neg, norm_neg], rfl]
     rw [hn] at hτ ⊢
     have ev : subringInProof_10 (A.c j) 0 ρ o fun σ => D g / g - ι (padicAlgCl_21 * τ) ≠ 0 ∧
-        Real.log (‖padicAlgCl_21‖ * max ‖(((k : ℤ) - k' : ℤ) : K)‖ ‖τ‖) ≤ logLeNatAbs ((A.H j).v 0 σ (D g / g - ι (padicAlgCl_21 * τ))) := by
+        Real.log (‖padicAlgCl_21‖ * max ‖(((k : ℤ) - k' : ℤ) : K)‖ ‖τ‖) ≤ logSize ((A.H j).v 0 σ (D g / g - ι (padicAlgCl_21 * τ))) := by
       refine ⟨|Real.log r - Real.log ‖ρ‖|, abs_pos.2 (sub_ne_zero.2 fun e => ?_), fun σ s t1 t2 => ?_⟩
       · rw [Real.log_injOn_pos tendstoGtAtTop p0 e] at r1
         simp at r1
@@ -94,27 +94,27 @@ theorem ifNegNormPosIff (hc : A.c j ≠ 0) (h : IntegralIdentityLogCondition (A.
     generalize D g / g - ι (padicAlgCl_21 * τ) = x at *
     generalize Real.log (‖padicAlgCl_21‖ * max ‖(((k : ℤ) - k' : ℤ) : K)‖ ‖τ‖) = L at *
     have smImpl : subringInProof_10 (A.c j) 0 ρ o fun σ =>
-        |Real.log ‖σ‖ - Real.log ‖ρ‖| < (L - logLeNatAbs (S.w d x)) / (|(primrecSucc (S.w d x) : ℝ)| + 1) :=
+        |Real.log ‖σ‖ - Real.log ‖ρ‖| < (L - logSize (S.w d x)) / (|(ord (S.w d x) : ℝ)| + 1) :=
       ⟨_, by have := sub_pos.2 hlt; positivity, fun _ _ _ t => t⟩
     obtain ⟨σ, -, t, ⟨c1, c2⟩, c3Impl⟩ := ((ev.depGt smImpl).depGt (hw x x0)).denumerableIdentity h
     have ofNatCond := (lt_div_iff₀ (by positivity)).1 c2
     have ofNatCond_2 := c1.2
     rw [c3Impl] at ofNatCond_2
-    nlinarith [neg_abs_le (primrecSucc (S.w d x) : ℝ)]
+    nlinarith [neg_abs_le (ord (S.w d x) : ℝ)]
   refine ⟨padicAlgCl_21, hValueNonneg_22, fun g hg => ⟨?_, ?_⟩⟩
-  · by_cases hm : primrecSucc (S.w d g) = 0
+  · by_cases hm : ord (S.w d g) = 0
     · rw [hm]
       simp
-    have hMinpolyIdentity : ((primrecSucc (S.w d g) : ℤ) : PadicAlgCl p) ≠ 0 := Int.cast_ne_zero.2 hm
-    have h0 : ‖((primrecSucc (S.w d g) : ℤ) : PadicAlgCl p)‖ ≠ ‖(0 : PadicAlgCl p)‖ := by
+    have hMinpolyIdentity : ((ord (S.w d g) : ℤ) : PadicAlgCl p) ≠ 0 := Int.cast_ne_zero.2 hm
+    have h0 : ‖((ord (S.w d g) : ℤ) : PadicAlgCl p)‖ ≠ ‖(0 : PadicAlgCl p)‖ := by
       rw [norm_zero]
       exact norm_ne_zero_iff.2 hMinpolyIdentity
     obtain ⟨hNeInProof, hle⟩ := hbound g hg 0 h0
     simp only [mul_zero, map_zero, sub_zero, norm_zero] at hNeInProof hle
-    have e1 : ((primrecSucc (S.w d g) : ℤ) : F) * algebraMap (PadicAlgCl p) F padicAlgCl_21 =
-        algebraMap (PadicAlgCl p) F (((primrecSucc (S.w d g) : ℤ) : PadicAlgCl p) * padicAlgCl_21) := by
+    have e1 : ((ord (S.w d g) : ℤ) : F) * algebraMap (PadicAlgCl p) F padicAlgCl_21 =
+        algebraMap (PadicAlgCl p) F (((ord (S.w d g) : ℤ) : PadicAlgCl p) * padicAlgCl_21) := by
       rw [map_mul, map_intCast]
-    have hmkImpl : ((primrecSucc (S.w d g) : ℤ) : PadicAlgCl p) * padicAlgCl_21 ≠ 0 := mul_ne_zero hMinpolyIdentity hValueNonneg_22
+    have hmkImpl : ((ord (S.w d g) : ℤ) : PadicAlgCl p) * padicAlgCl_21 ≠ 0 := mul_ne_zero hMinpolyIdentity hValueNonneg_22
     rw [e1, polynomialGerm.iffValuationNeZeroIff S d
       ((_root_.map_ne_zero (algebraMap (PadicAlgCl p) F)).2 hmkImpl) hNeInProof, hconst _ hmkImpl, norm_mul]
     rw [max_eq_left (norm_nonneg _)] at hle
@@ -125,12 +125,12 @@ theorem ifNegNormPosIff (hc : A.c j ≠ 0) (h : IntegralIdentityLogCondition (A.
       rw [map_zero, Valuation.map_zero] at hκ
       exact absurd hκ (not_lt.2 zero_le)
     have hAlgebraMapNeRoot_2 : algebraMap (PadicAlgCl p) F κ ≠ 0 := (_root_.map_ne_zero _).2 hκ'
-    have hIsFractionRingIdentity : ‖((primrecSucc (S.w d g) : ℤ) : PadicAlgCl p)‖ = ‖κ / padicAlgCl_21‖ := by
+    have hIsFractionRingIdentity : ‖((ord (S.w d g) : ℤ) : PadicAlgCl p)‖ = ‖κ / padicAlgCl_21‖ := by
       by_contra hNeInProof
       obtain ⟨hx, hle⟩ := hbound g hg (κ / padicAlgCl_21) hNeInProof
       rw [mul_div_cancel₀ _ hValueNonneg_22] at hx hle
-      have hle' : S.finsuppStrictBound (algebraMap (PadicAlgCl p) F κ) ≤
-          S.finsuppStrictBound (D g / g - algebraMap (PadicAlgCl p) F κ) := by
+      have hle' : S.baseValuation (algebraMap (PadicAlgCl p) F κ) ≤
+          S.baseValuation (D g / g - algebraMap (PadicAlgCl p) F κ) := by
         rw [polynomialGerm.iffValuationNeZeroIff S d hAlgebraMapNeRoot_2 hx, hconst κ hκ']
         refine le_trans ?_ hle
         apply Real.log_le_log (norm_pos_iff.2 hκ')
@@ -139,17 +139,17 @@ theorem ifNegNormPosIff (hc : A.c j ≠ 0) (h : IntegralIdentityLogCondition (A.
         rw [h2]
         exact mul_le_mul_of_nonneg_left (le_max_right _ _) (norm_nonneg _)
       exact absurd hκ (not_lt.2 hle')
-    have hMinpolyIdentity : ((primrecSucc (S.w d g) : ℤ) : PadicAlgCl p) ≠ 0 := by
+    have hMinpolyIdentity : ((ord (S.w d g) : ℤ) : PadicAlgCl p) ≠ 0 := by
       intro h
       rw [h, norm_zero, eq_comm, norm_eq_zero] at hIsFractionRingIdentity
       exact div_ne_zero hκ' hValueNonneg_22 hIsFractionRingIdentity
-    have hmkImpl : ((primrecSucc (S.w d g) : ℤ) : PadicAlgCl p) * padicAlgCl_21 ≠ 0 := mul_ne_zero hMinpolyIdentity hValueNonneg_22
-    have hnorm : ‖((primrecSucc (S.w d g) : ℤ) : PadicAlgCl p) * padicAlgCl_21‖ = ‖κ‖ := by
+    have hmkImpl : ((ord (S.w d g) : ℤ) : PadicAlgCl p) * padicAlgCl_21 ≠ 0 := mul_ne_zero hMinpolyIdentity hValueNonneg_22
+    have hnorm : ‖((ord (S.w d g) : ℤ) : PadicAlgCl p) * padicAlgCl_21‖ = ‖κ‖ := by
       rw [norm_mul, hIsFractionRingIdentity, norm_div, div_mul_cancel₀ _ (norm_ne_zero_iff.2 hValueNonneg_22)]
-    have e1 : ((primrecSucc (S.w d g) : ℤ) : F) * algebraMap (PadicAlgCl p) F padicAlgCl_21 =
-        algebraMap (PadicAlgCl p) F (((primrecSucc (S.w d g) : ℤ) : PadicAlgCl p) * padicAlgCl_21) := by
+    have e1 : ((ord (S.w d g) : ℤ) : F) * algebraMap (PadicAlgCl p) F padicAlgCl_21 =
+        algebraMap (PadicAlgCl p) F (((ord (S.w d g) : ℤ) : PadicAlgCl p) * padicAlgCl_21) := by
       rw [map_mul, map_intCast]
-    have hm0 : algebraMap (PadicAlgCl p) F (((primrecSucc (S.w d g) : ℤ) : PadicAlgCl p) * padicAlgCl_21)
+    have hm0 : algebraMap (PadicAlgCl p) F (((ord (S.w d g) : ℤ) : PadicAlgCl p) * padicAlgCl_21)
         ≠ 0 := (_root_.map_ne_zero _).2 hmkImpl
     rw [e1]
     apply le_antisymm

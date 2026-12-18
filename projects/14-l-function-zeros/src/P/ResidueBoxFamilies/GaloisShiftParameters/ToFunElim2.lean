@@ -65,14 +65,14 @@ theorem maxLeOfMaxLeLeft : ScIndepConditionCondition := by
   obtain ⟨x₁, hx₁⟩ := hF c₄ (le_of_max_le_left hc₄) A a₄ ce cS countableAlgebraicNumbers hce hBoundedDegreeIdentity_3 B
   obtain ⟨x₂, hx₂⟩ := hM c₄ (le_of_max_le_right hc₄) A a₄ ce cS countableAlgebraicNumbers hce hBoundedDegreeIdentity_3 B
   refine ⟨max x₁ x₂, fun x hx η hη existsCongr n hn hnx w sc sc' h k₀ hSet hk₀ hSideHM hn' hT' hY' heImpl hByIdentity hSE hSup q _ hq1Impl
-    hq2Impl r N M' g e₀ EsImpl cF E ρ o ε D R hr1 hr hN hM' he₀ hNM sizesInProof_7 hg differentiableOnEqExp hScInProof_30 hScInProof_32 hE0 hE1 kInProof algebraMapInProof_148 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow hD
+    hq2Impl r N M' g e₀ EsImpl cF E ρ o ε D R hr1 hr hN hM' he₀ hNM sizesInProof_7 hg argumentInProof_397 hScInProof_30 hScInProof_32 hE0 hE1 kInProof algebraMapInProof_148 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow hD
     hR st => ?_⟩
   obtain ⟨hlq, hIsSaturatedIdentity, sinInProof_4, hcell⟩ := hx₁ x (le_of_max_le_left hx) η hη existsCongr n hn hnx w sc sc' h k₀ hSet hk₀ hSideHM
-    hn' hT' hY' heImpl hByIdentity hSE hSup q hq1Impl hq2Impl r N M' g e₀ EsImpl cF E ρ o ε D R hr1 hr hN hM' he₀ hNM sizesInProof_7 hg differentiableOnEqExp hScInProof_30
+    hn' hT' hY' heImpl hByIdentity hSE hSup q hq1Impl hq2Impl r N M' g e₀ EsImpl cF E ρ o ε D R hr1 hr hN hM' he₀ hNM sizesInProof_7 hg argumentInProof_397 hScInProof_30
     hScInProof_32 hE0 hE1 kInProof algebraMapInProof_148 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow hD hR st
   obtain ⟨D₁, R₁, o₁, ε₁, hPowBound_73, hR₁, hε₁, hErrBound, ⟨s⟩⟩ := hx₂ x (le_of_max_le_right hx) η hη existsCongr n hn hnx w sc sc' h k₀
     hSet hk₀ hSideHM hn' hT' hY' heImpl hByIdentity hSE hSup q hq1Impl hq2Impl r N M' g e₀ EsImpl cF E ρ o ε D R hr1 hr hN hM' he₀ hNM sizesInProof_7 hg
-    differentiableOnEqExp hScInProof_30 hScInProof_32 hE0 hE1 kInProof algebraMapInProof_148 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow hD hR st
+    argumentInProof_397 hScInProof_30 hScInProof_32 hE0 hE1 kInProof algebraMapInProof_148 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow hD hR st
   have hzeroImpl : ∀ (b : Fin N × Fin (n - r) × Fin M') (j : ℕ) (k : ℤ),
       (MatrixInProof.matrixInProof_42 fun k => g (toFunElim_14 N r n M' hr (Sum.inr b)).1 k -
         ((toFunElim_14 N r n M' hr (Sum.inr b)).2.1 : ℕ)) j k = 0 := by

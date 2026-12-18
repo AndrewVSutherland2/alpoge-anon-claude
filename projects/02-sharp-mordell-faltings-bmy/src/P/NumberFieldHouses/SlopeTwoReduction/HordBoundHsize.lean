@@ -119,10 +119,10 @@ theorem hordBoundHsize : FactorialOrderCondition := by
     rw [← Real.exp_log hA, ← Real.exp_log (pow_pos (hpos 5) _), ← Real.exp_add, ← Real.exp_add, Real.exp_le_exp,
       Real.log_prod fun s _ => (pow_pos (hpos s) _).ne', Real.log_pow]
     simp only [Real.log_pow]
-    have differentiableOnEqExp : ∀ s, Real.log (v ((aeval (elimValueValue a b (t (.inr j))) (FrameTopSideSideData.natDegreeIdentity (Sum.inr j : FrameTopSideSideData r) s) : 𝓞 F) : F)) =
+    have argumentInProof_397 : ∀ s, Real.log (v ((aeval (elimValueValue a b (t (.inr j))) (FrameTopSideSideData.natDegreeIdentity (Sum.inr j : FrameTopSideSideData r) s) : 𝓞 F) : F)) =
         FrameTopSideSideData.inlInProof_13 (Sum.inr j : FrameTopSideSideData r) s * θ - updateBound θ a b t (.inr j) (.inr v) s := fun s => by
       show _ = _ - (_ - _); ring
-    simp only [differentiableOnEqExp]
+    simp only [argumentInProof_397]
     have hlo : FrameTopSideSideData.leastShift (Sum.inr j : FrameTopSideSideData r) (updateBound θ a b t (.inr j) (.inr v)) = updateBound θ a b t (.inr j) (.inr v) 5 := by
       simp [FrameTopSideSideData.leastShift, FrameTopSideSideData.e]
     have valuationInProof_86 : (FrameTopSideSideData.shiftExpBound (Sum.inr j : FrameTopSideSideData r) : ℝ) = FrameTopSideSideData.inlInProof_13 (Sum.inr j : FrameTopSideSideData r) 5 := by

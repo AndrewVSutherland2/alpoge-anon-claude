@@ -17,10 +17,10 @@ include l
 theorem vandermondeGtDet (h : ∀ i j, |M i j| ≤ x) : |M.det| ≤ (q (q x) : ℕ) := by
   refine (det_le (abv := AbsoluteValue.abs) h).trans ?_
   rw [Fintype.card_fin, nsmul_eq_mul]
-  exact_mod_cast AckLeAckLtAckRightTheory.mulLeMax ((Nat.factorial_le l).trans (AckLeAckLtAckRightTheory.isUnitFactorial x)) (AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (by omega) (by omega))
+  exact_mod_cast AckLeAckLtAckRightTheory.mulLeMax ((Nat.factorial_le l).trans (AckLeAckLtAckRightTheory.isUnitFactorial x)) (AckLeAckLtAckRightTheory.pow_le_of_le_add_two (by omega) (by omega))
 theorem matrixIdentity_5 (u : ∀ i j, |M i j| ≤ x) (v : ∀ i j, |N i j| ≤ x) (i j) : |(M * N) i j| ≤ (q (q x) : ℕ) :=
   (AppendBijTheory.mulLeMax u v i j).trans (Nat.cast_le.2 (AckLeAckLtAckRightTheory.mulLeMax (l.trans (AckLeAckLtAckRightTheory.bLePow_2 x)) (AckLeAckLtAckRightTheory.mulLeMax le_rfl le_rfl)))
-theorem addBound_2 : (2 * x + 1) ^ (n * n) ≤ q (q x) := AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (by nlinarith [AckLeAckLtAckRightTheory.idealLeValuationBound x]) ((AckLeAckLtAckRightTheory.mulLeMax l l).trans (by omega))
+theorem addBound_2 : (2 * x + 1) ^ (n * n) ≤ q (q x) := AckLeAckLtAckRightTheory.pow_le_of_le_add_two (by nlinarith [AckLeAckLtAckRightTheory.idealLeValuationBound x]) ((AckLeAckLtAckRightTheory.mulLeMax l l).trans (by omega))
 theorem on (i j) : |(1 : FlipCondition n ℤ) i j| ≤ x := by
   have := i.pos
   rw [one_apply]
@@ -41,7 +41,7 @@ end
 variable {D : Dt} {γ : memPts D.n}
 theorem bkImpl (γ : memPts D.n) (y) : arithmeticAction γ⁻¹ (arithmeticAction γ y) = y := by rw [← TorCondition.arithmeticActionIdentity, inv_mul_cancel, TorCondition.arithmeticActionEqEval]
 theorem inj (γ : memPts D.n) : Function.Injective (arithmeticAction γ) := Function.LeftInverse.injective (bkImpl γ)
-theorem small (sg : LinearMapRangeCondition) {R : ℕ} {P y} (b : IsLarge R) (n : D.n ≤ R) (p : subringMvPolynomial R P) (a : ArithmeticActionCondition_2 D.L D.y₀ γ) (h : D.KillingFormToSubmoduleCondition P (1 / R) y)
+theorem small (sg : LinearMapRangeCondition) {R : ℕ} {P y} (b : IsLarge R) (n : D.n ≤ R) (p : subringMvPolynomial R P) (a : IsAut D.L D.y₀ γ) (h : D.KillingFormToSubmoduleCondition P (1 / R) y)
     (k : subringInProof_35 R (arithmeticAction γ y)) : subringMvPolynomial (q^[10] (A 2 R)) γ := by
   obtain ⟨-, P₀, d, s, χ', w'⟩ := k
   obtain ⟨-, χ, w⟩ := PureShimuraBounds.F.NcardLeNcardElimNoneTheory.polynomialIdentityEqRes a h
@@ -64,7 +64,7 @@ theorem small (sg : LinearMapRangeCondition) {R : ℕ} {P y} (b : IsLarge R) (n 
   have toNNRealSubmodule := n2Impl.trans (AckLeAckLtAckRightTheory.xLePow_2 6 _)
   exact fun r s => ⟨bindEqAdd toNNRealSubmodule γ.mul_inv (abs_ne_zero.1 (un _ ▸ one_ne_zero)) (on toNNRealSubmodule) i r s, (i r s).trans (Nat.cast_le.2 (AckLeAckLtAckRightTheory.xLePow_2 4 _))⟩
 
-theorem comapBound (a : ArithmeticActionCondition_2 D.L D.y₀ γ) {v y} (h : D.DifferentiableOnIccCondition v y) : D.DifferentiableOnIccCondition (idealIdentity ℂ γ * v * idealIdentity ℂ γ⁻¹) (arithmeticAction γ y) := by
+theorem comapBound (a : IsAut D.L D.y₀ γ) {v y} (h : D.DifferentiableOnIccCondition v y) : D.DifferentiableOnIccCondition (idealIdentity ℂ γ * v * idealIdentity ℂ γ⁻¹) (arithmeticAction γ y) := by
   have e : D.ofRealIdentity_2 (arithmeticAction γ y) = idealIdentity ℂ γ * D.ofRealIdentity_2 y * idealIdentity ℂ γ⁻¹ :=
     (congrArg (ad D.L ℂ) (funext fun i => by simp [comapIdentity, arithmeticAction, mulVec, dotProduct])).trans (idealIdentityIdentity_5 a (comapIdentity y))
   have m : ∀ x y, idealIdentity ℂ γ * x * idealIdentity ℂ γ⁻¹ * (idealIdentity ℂ γ * y * idealIdentity ℂ γ⁻¹) = idealIdentity ℂ γ * (x * y) * idealIdentity ℂ γ⁻¹ := fun x y => by
@@ -78,7 +78,7 @@ theorem comapBound (a : ArithmeticActionCondition_2 D.L D.y₀ γ) {v y} (h : D.
     rw [Dt.natDegreeNeEval_2, Dt.natDegreeNeEval_2, e, sq, sq, m]
     simp only [mul_add, add_mul, mul_neg, neg_mul, mul_smul_comm, smul_mul_assoc]
   exact ⟨by rw [p, o, m, m, h.1, mul_zero, zero_mul], by rw [l, o, m, m, h.2, mul_zero, zero_mul]⟩
-theorem constantCoeffEqAlgebraMap (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (a : ArithmeticActionCondition_2 D.L D.y₀ γ) {y} (h : D.MetricBallCondition y) : D.MetricBallCondition fun t => arithmeticAction γ (y t) := by
+theorem constantCoeffEqAlgebraMap (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (a : IsAut D.L D.y₀ γ) {y} (h : D.MetricBallCondition y) : D.MetricBallCondition fun t => arithmeticAction γ (y t) := by
   refine ⟨fun i => ?_, fun t m => a.2.le ⟨_, h.2.1 t m, rfl⟩, h.2.2.imp fun t m => ⟨m.1, (inj γ).ne m.2⟩⟩
   obtain ⟨φ, d, e⟩ := ((ho D).2.1 (fun y => D.co D.y₀ y i) ⟨(· i), (differentiable_apply i).differentiableOn, fun _ _ => rfl⟩).2.2 γ a
   exact (d.comp (differentiableOn_pi.2 h.1) fun t m => ⟨_, h.2.1 t m, rfl⟩).congr fun t m => e _ (h.2.1 t m)
@@ -105,7 +105,7 @@ theorem existsEncArr {N K Z c : ℕ} {T ε : ℝ} (u : N * K ≤ Z) (k : (1 : �
 theorem subMembershipSubtypeRange (lv : PureShimura.F.MemCongruenceSubgroupIff) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (tb : SiegelModularVarieties.ElimPolynomialCondition) (sg : LinearMapRangeCondition) : BaseConditionContainsSpecialLinear := by
   intro D M κ _ θ 𝒯 _ _ B R 𝔉 c P b n p h cn δ e W e0 cW T S v T1 hS hc
   classical
-  have auImpl : ∀ {γ}, γ ∈ D.subMembership M → ArithmeticActionCondition_2 D.L D.y₀ γ := fun m => (((lv D M).1 _).1 m).1
+  have auImpl : ∀ {γ}, γ ∈ D.subMembership M → IsAut D.L D.y₀ γ := fun m => (((lv D M).1 _).1 m).1
   have subtypeRange : ∀ γ ∈ D.subMembership M, ∀ y ∈ W, arithmeticAction γ y ∈ W := by
     obtain ⟨𝒢, f, rfl⟩ := cW
     intro γ m y u
@@ -118,7 +118,7 @@ theorem subMembershipSubtypeRange (lv : PureShimura.F.MemCongruenceSubgroupIff) 
       fun y r => (h y r.1).imp fun γ u => ⟨u.1, u.2.1, small sg b n p (auImpl u.1) r u.2.2⟩⟩
   choose! γ g1 g2 continuousLinearMapInProof using k
   obtain ⟨G, submonoidInProof, G2⟩ := cardIff D.n a
-  have K1 : (1 : ℝ) ≤ (q (q a) : ℕ) := Nat.one_le_cast.2 (AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (a := 1) (b := 0) (Nat.le_add_left 1 _) (Nat.zero_le _))
+  have K1 : (1 : ℝ) ≤ (q (q a) : ℕ) := Nat.one_le_cast.2 (AckLeAckLtAckRightTheory.pow_le_of_le_add_two (a := 1) (b := 0) (Nat.le_add_left 1 _) (Nat.zero_le _))
   have powerSeries := zero_le_one.trans T1
   obtain ⟨g, lamBinEntropy, hg⟩ := Finset.exists_lt_card_fiber_of_nsmul_lt_card_of_maps_to (s := S) (t := G.filter (· ∈ D.subMembership M)) (f := γ)
     (b := c δ e * ((q (q a) : ℕ) * T) ^ (1 / (e : ℝ)))
@@ -128,7 +128,7 @@ theorem subMembershipSubtypeRange (lv : PureShimura.F.MemCongruenceSubgroupIff) 
   rw [G2] at s
   have mp : ∀ u : FlipCondition D.n ℤ, (g.1 * u * g⁻¹.1).map (Int.cast : ℤ → ℂ) = idealIdentity ℂ g * u.map Int.cast * idealIdentity ℂ g⁻¹ := fun u =>
     (Matrix.map_mul (f := Int.castRingHom ℂ)).trans (congrArg (· * _) (Matrix.map_mul (f := Int.castRingHom ℂ)))
-  obtain ⟨_, m1, _, prodEqMul, y, w, ar, hw, y0Impl, finsuppStrictBound, r1, mvPolynomialIff⟩ := cn δ e W e0 cW _ ((S.filter (γ · = g)).image (arithmeticAction g))
+  obtain ⟨_, m1, _, prodEqMul, y, w, ar, hw, y0Impl, argumentInProof_399, r1, mvPolynomialIff⟩ := cn δ e W e0 cW _ ((S.filter (γ · = g)).image (arithmeticAction g))
     (fun z => g.1 * v (arithmeticAction g⁻¹ z) * g⁻¹.1) (one_le_mul_of_one_le_of_one_le K1 T1) (fun z u => by
       obtain ⟨z, u', rfl⟩ := Finset.mem_image.1 u
       obtain ⟨o, o'⟩ := Finset.mem_filter.1 u'
@@ -147,7 +147,7 @@ theorem subMembershipSubtypeRange (lv : PureShimura.F.MemCongruenceSubgroupIff) 
   have r := finrankLeMinpoly tb (idealIdentity ℂ g⁻¹) (idealIdentity ℂ g⁻¹⁻¹) hw r1
   refine ⟨z, (Finset.mem_filter.1 u).1, z', (Finset.mem_filter.1 u').1, _, _, constantCoeffEqAlgebraMap ho (auImpl (inv_mem m)) ar, r.1, by rw [y0Impl, bkImpl], ?_, r.2,
     fun t o => ⟨subtypeRange _ (inv_mem m) _ (mvPolynomialIff t o).1, comapBound (auImpl (inv_mem m)) (mvPolynomialIff t o).2⟩⟩
-  rw [finsuppStrictBound, bkImpl, mp, ← mul_assoc, ← mul_assoc, (idealIdentityIdentity g).2, one_mul, mul_assoc, (idealIdentityIdentity g⁻¹).1, mul_one]
+  rw [argumentInProof_399, bkImpl, mp, ← mul_assoc, ← mul_assoc, (idealIdentityIdentity g).2, one_mul, mul_assoc, (idealIdentityIdentity g⁻¹).1, mul_one]
 
 theorem baseRedIdx (lv : PureShimura.F.MemCongruenceSubgroupIff) (idx : mvPolynomialInProof_2.OneCardCondition) : MatrixCondition_39 := fun evalEqSuccAbove li ge a0 re leCiSupBddAboveRangeLe D C M M0 M3Impl => by
   obtain ⟨s, ζ, i⟩ := a0 D M _ _ _ M0 M3Impl (C.base M M0 M3Impl).1

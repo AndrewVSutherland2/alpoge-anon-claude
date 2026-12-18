@@ -15,7 +15,7 @@ section Graph
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
 theorem comapIdentity_55 (t : Matrix κ ι K) (Λ : M.Sub κ) :
-    RedDisjointEmptyLeftTheory.evalDistinctEqComap t Λ = (Λ.comap t).map (Matrix.fromRows (1 : Matrix ι ι K) t) := by
+    RedDisjointEmptyLeftTheory.restrictedGraph t Λ = (Λ.comap t).map (Matrix.fromRows (1 : Matrix ι ι K) t) := by
   refine aEqB fun x => ?_
   rw [RedDisjointEmptyLeftTheory.comapIffInr]
   simp only [specIffTop, submoduleSystemIffArithmeticAction, arithmeticActionEqElim, arithmeticActionEqEval]
@@ -118,13 +118,13 @@ theorem lamInProof_20 : A.B.toGaussianGeometry.IsStepGenerated (RedDisjointEmpty
   exact SubmoduleSystem.GeneratedBy.infGtPow _ fun i _ => ((E.fin i.1).2 _).comap _
 
 theorem subBound_12 (hn : (A.natDegreeNeEval_2 q).integralIdentity n = 0) {e : ℕ} (he : 2 * E.sumR ≤ e) :
-    ∑ v, (A.natDegreeNeEval_2 q).b (E.z v) n - (A.B.relGrpOver q (RedDisjointEmptyLeftTheory.evalDistinctElim (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e))
+    ∑ v, (A.natDegreeNeEval_2 q).b (E.z v) n - (A.B.relGrpOver q (RedDisjointEmptyLeftTheory.graphMatrix (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e))
       ((⊤ : A.M.Sub (Fin e)).directSum (RedDisjointEmptyLeftTheory.lam E.z E.R))).toReal ≤ A.B.grpOverPrimes q (E.sections e) n := by
   classical
   set co := RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e
   set Λ := RedDisjointEmptyLeftTheory.lam E.z E.R
   set S : A.M.Sub (Fin e ⊕ RedDisjointEmptyLeftTheory.TruncCarrier E.R) := (⊤ : A.M.Sub (Fin e)).directSum Λ
-  set t := RedDisjointEmptyLeftTheory.evalDistinctElim co
+  set t := RedDisjointEmptyLeftTheory.graphMatrix co
   have word : A.B.toGaussianGeometry.IsStepGenerated S :=
     SubmoduleSystem.GeneratedBy.directSumSubmodules (SubmoduleSystem.GeneratedBy.top _) (lamInProof_20 E)
   have fin : A.B.relGrpOver q t S ≠ ∞ := PadicValIntENNRealTheory.PrimesSupportMonomialCondition.matrixDistinct A q (A.dg.summable t S word)
@@ -178,9 +178,9 @@ theorem logLogNonneg : PrimesIntegralIdentityCondition_6 := by
   · have gam := SubBigOperatorsTheory.arithmeticAllDegreesForm_18 A E (2 * E.sumR) {q} hR (by omega)
     rw [Finset.sum_singleton] at gam
     have twist := subBound_12 E hn (le_refl (2 * E.sumR))
-    have differentiableOnEqExp := PadicValIntENNRealTheory.LogDegCondition_2.logNonneg_19 E.H E.sumR hR
+    have argumentInProof_397 := PadicValIntENNRealTheory.LogDegCondition_2.logNonneg_19 E.H E.sumR hR
     have hsq : 0 ≤ (E.sumR : ℝ) ^ 2 := sq_nonneg _
-    have factorialBound := mul_nonneg hsq differentiableOnEqExp
+    have factorialBound := mul_nonneg hsq argumentInProof_397
     have mapDomainEqDegree := mul_le_mul_of_nonneg_left twist hL
     rw [degLog]
     nlinarith

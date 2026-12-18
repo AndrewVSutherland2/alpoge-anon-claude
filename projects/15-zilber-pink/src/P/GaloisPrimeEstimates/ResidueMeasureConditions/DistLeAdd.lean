@@ -126,7 +126,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLePow_2 {q q' : ℕ} [NeZe
     (Indep.mvPolynomialDvdAeval hX hIndepIff fun c => Equiv.addRight (expIdentity_2 (w.linearIndependentMemSubmodule β) q (lieLeNorm (w.linearIndependentMemSubmodule β) c))).1
   have hτ : 0 < sc.τ := sc.valuePos_2
   have hq0Impl : (0 : ℝ) < q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
-  have hConstantCoeffEqZero_2 : (0 : ℝ) < q' := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q')
+  have argumentInProof_408 : (0 : ℝ) < q' := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q')
   have hd1Impl : (1 : ℝ) ≤ Fintype.card w.D := by exact_mod_cast w.oneLeCard
   have hDepGtIdentity : sc.ω.EvalGtNcardCondition (1 / 2) fun P =>
       dist (w.polynomialIdentity P (J.Y (w.submoduleSubfieldZMod β X (w.submoduleInProof_5 β Y'))) ⊞₂ w.polynomialIdentity P (J'.Y Y'))
@@ -148,7 +148,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLePow_2 {q q' : ℕ} [NeZe
     have hmqImpl : (((P : ℕ) ^ sc.n : ℕ) : ℝ) / q ≤ sc.τ / 10 := by
       rw [div_le_iff₀ hq0Impl]; push_cast; linarith only [hSumMemRange, J.hat, differentiableOnBall_3]
     have hPowEqBy_2 : (((P : ℕ) ^ sc.n : ℕ) : ℝ) / q' ≤ sc.τ / 10 := by
-      rw [div_le_iff₀ hConstantCoeffEqZero_2]; push_cast; linarith only [hSumMemRange, J'.hat, differentiableOnBall_3]
+      rw [div_le_iff₀ argumentInProof_408]; push_cast; linarith only [hSumMemRange, J'.hat, differentiableOnBall_3]
     have hqqImpl : (Fintype.card w.D : ℝ) * q' / q ≤ sc.τ / 4 := by rw [div_le_iff₀ hq0Impl]; linarith
     have d₁ := h₁ (fun o => E o + hEInProof_18 o)
       ⟨(Indep.mvPolynomialDvdAeval hIndepIff_2 hEi.symm fun c => Equiv.addLeft c).1, by linarith⟩

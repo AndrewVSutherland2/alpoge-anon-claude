@@ -18,7 +18,7 @@ theorem existsIsUnitFactorial_3 (σ : Std H) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀
   obtain ⟨c1, h1⟩ := Finite.exists_le fun p => (m p).natAbs
   obtain ⟨c2, h2⟩ := Finite.exists_le fun p : Fin n × Fin n × Fin l => (H.wt p.1 p.2.2 - H.wt p.2.1 p.2.2).natAbs
   obtain ⟨c3Impl, h3⟩ := Finite.exists_le fun p : Fin n × Fin n × Fin n => (H.L.c p.1 p.2.1 p.2.2).natAbs
-  exact ⟨(PureShimura.isKillingDistinct H.L ℤ).det.natAbs + 3 + c1 + c2 + c3Impl, fun c hk R _ h => ⟨σ.valuationLtOne (by omega) h, σ,
+  exact ⟨(PureShimura.killingMatrix H.L ℤ).det.natAbs + 3 + c1 + c2 + c3Impl, fun c hk R _ h => ⟨σ.valuationLtOne (by omega) h, σ,
     fun i j a b => ⟨_, _, hc ⟨(i, j), a, b⟩, isUnitIdentity h (hc _).ne ((h1 _).trans (by omega))⟩,
     fun a b k e => isUnitIdentity h e ((h2 (a, b, k)).trans (by omega)), fun i a b e => isUnitIdentity h e ((h3 (i, a, b)).trans (by omega))⟩⟩
 theorem StdIsUnitSepKaData.map (γ : StdIsUnitSepKaData H R) {R' : Type} [CommRing R'] (φ : R →+* R') : StdIsUnitSepKaData H R' := by

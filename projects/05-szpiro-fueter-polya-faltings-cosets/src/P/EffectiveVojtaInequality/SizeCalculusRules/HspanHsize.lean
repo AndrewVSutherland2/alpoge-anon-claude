@@ -163,21 +163,21 @@ private theorem algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g
   obtain ⟨H, hH, hb, hvImpl⟩ := hx
   exact ⟨H, hH, ⟨hb.1.trans h, hb.2.trans (Nat.pow_le_pow_right two_pos h)⟩, hvImpl⟩
 
-private theorem ValuationCondition.addBound_9 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem IsGrowthFunction.addBound_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-private theorem ValuationCondition.bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (k b : ℕ) : b ≤ G^[k] b := by
+private theorem IsGrowthFunction.le_iterate {G : ℕ → ℕ} (hG : IsGrowthFunction G) (k b : ℕ) : b ≤ G^[k] b := by
   induction k with
   | zero => rfl
   | succ k ih => rw [Function.iterate_succ_apply']; exact ih.trans (hG.addBound_9 _)
 
-private theorem ValuationCondition.powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {m n : ℕ} (hmn : m ≤ n)
+private theorem IsGrowthFunction.powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {m n : ℕ} (hmn : m ≤ n)
     (b : ℕ) : G^[m] b ≤ G^[n] b := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hmn
   rw [Function.iterate_add_apply]
-  exact hG.1.iterate m (hG.bLePow k b)
+  exact hG.1.iterate m (hG.le_iterate k b)
 
-private theorem algOfSize_46 {G : ℕ → ℕ} (hG : ValuationCondition G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G)
+private theorem algOfSize_46 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G)
     (E : FieldCharZeroCharZeroQuotData) {h m n : ℕ} {u v : E.K} (hu : AlgOfSize h E.y u) (hvImpl : AlgOfSize h E.y v)
     (hm : m ≤ 2 ^ G h) (hn : n ≤ 2 ^ G h) : AlgOfSize (G^[5] h) E.y (m * u - n * v) := by
   have hu1 := algOfSize (hG.addBound_9 h) hu
@@ -196,16 +196,16 @@ private def CardSubmoduleCondition_6 (E : FieldCharZeroCharZeroQuotData) {γ ι 
     (∀ k, f k ∈ Submodule.span ℤ (Set.range z)) ∧ (∀ k, AlgOfSize e E.y (f k)) ∧
     AlgebraicIndependent (gen c) f ∧ ∀ i, IsIntegral (Algebra.adjoin (gen c) (Set.range f)) (z i)
 
-private theorem equivFinCard_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (E : FieldCharZeroCharZeroQuotData)
+private theorem equivFinCard_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (E : FieldCharZeroCharZeroQuotData)
     {γ ι : Type} [Fintype ι] (c : γ → E.K) (z : ι → E.K) (h m : ℕ)
     (hz : ∀ i, AlgOfSize h E.y (z i)) (hind : AlgebraicIndependent (gen c) z) :
     CardSubmoduleCondition_6 E c z (G^[m] h) := by
   let e := (Fintype.equivFin ι).symm
   exact ⟨Fintype.card ι, z ∘ e, le_rfl, fun k => Submodule.subset_span ⟨e k, rfl⟩,
-    fun k => algOfSize (hG.bLePow m h) (hz (e k)), hind.comp e e.injective,
+    fun k => algOfSize (hG.le_iterate m h) (hz (e k)), hind.comp e e.injective,
     fun i => isIntegralInProof_3 (Algebra.subset_adjoin ⟨e.symm i, by simp⟩)⟩
 
-private theorem cardFam_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G)
+private theorem cardFam_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G)
     (hMem_2 : SizeCalculus.FamAlgebraicIndependentCondition_2 G) (E : FieldCharZeroCharZeroQuotData) {γ : Type} [Fintype γ] (c : γ → E.K) (n : ℕ) :
     ∀ (ι : Type) [Fintype ι] (z : ι → E.K) (h : ℕ), Fintype.card ι ≤ n → E.FamImpl h c →
       E.FamImpl h z → CardSubmoduleCondition_6 E c z (G^[5 * n] h) := by
@@ -259,7 +259,7 @@ private theorem cardFam_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (phiInPr
     have hcard : Fintype.card {i // i ≠ i0} ≤ n :=
       Nat.lt_succ_iff.mp
         ((Fintype.card_subtype_lt (p := fun i => i ≠ i0) (x := i0) (by simp)).trans_le hn)
-    have hmono := hG.bLePow 5 h
+    have hmono := hG.le_iterate 5 h
     obtain ⟨r, f, hr, hspanImpl, hsize, hHsizeHcard, hint⟩ := ih _ z' (G^[5] h) hcard
       ⟨hc.1.trans hmono, hc.2.1.trans hmono, fun l => algOfSize hmono (hc.2.2 l)⟩
       ⟨hz.1.trans hmono, (Fintype.card_subtype_le _).trans (hz.2.1.trans hmono),
@@ -293,7 +293,7 @@ theorem SizeCalculus.hspanHsize : SizeCalculus.LiftSpanCondition_2 := by
       _ ≤ G^[99] g := hG.powBoundInProof_6 (by norm_num : 1 ≤ 99) g
   have hbound : G^[5 * Fintype.card ι] g ≤ G' g :=
     (hG.powBoundInProof_6 h5 g).trans (by simpa [jump] using hJImpl.2 g)
-  have hg : g ≤ G' g := (hG.bLePow _ g).trans hbound
+  have hg : g ≤ G' g := (hG.le_iterate _ g).trans hbound
   subst hf
   refine ⟨r, ℓ, ⟨hc.1.trans hg, ?_, fun k => algOfSize hbound (hsize k)⟩, hind, hint⟩
   rw [Fintype.card_fin]

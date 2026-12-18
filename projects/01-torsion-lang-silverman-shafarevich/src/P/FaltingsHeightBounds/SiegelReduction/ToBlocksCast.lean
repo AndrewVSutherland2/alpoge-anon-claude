@@ -289,7 +289,7 @@ private theorem addIdentity_948 {τ τ' S idealAddSubmonoid_3 : Matrix (Fin g) (
   have hAddEqValuation : d₁ ⬝ᵥ (z + lam) = d₁ ⬝ᵥ z + d₁ ⬝ᵥ m₁ + d₁ ⬝ᵥ τ *ᵥ m₂ := by
     rw [hlam, dotProduct_add, dotProduct_add]
     ring
-  have subNeZero : u ⬝ᵥ m₂ = z ⬝ᵥ m₂ + e ⬝ᵥ m₂ := add_dotProduct _ _ _
+  have argumentInProof_440 : u ⬝ᵥ m₂ = z ⬝ᵥ m₂ + e ⬝ᵥ m₂ := add_dotProduct _ _ _
   have hDotProductCommIdentity_2 : m₂ ⬝ᵥ z = z ⬝ᵥ m₂ := dotProduct_comm _ _
   have e11 : e ⬝ᵥ m₂ = (1 / 2 : ℂ) * ((τ *ᵥ d₁) ⬝ᵥ m₂ + d₂ ⬝ᵥ m₂) := by
     rw [he, smul_dotProduct, add_dotProduct, smul_eq_mul]
@@ -298,7 +298,7 @@ private theorem addIdentity_948 {τ τ' S idealAddSubmonoid_3 : Matrix (Fin g) (
   unfold arithmeticAbelianHeights_296 arithmeticAbelianHeights_250
   set c : ℂ := Real.pi * I * a with hc
   linear_combination (-c) * h2 + (-c) * e4 + (-2 * c) * e3Impl + (-c) * e5 + (-c) * e6 + c * e7Impl +
-    c * e8 + (-c) * intermediateFieldIndepConditionMap + (2 * c) * hDotProductCommIdentity_3 + c * hAddEqValuation + (-2 * c) * subNeZero + (2 * c) * hDotProductCommIdentity_2 +
+    c * e8 + (-c) * intermediateFieldIndepConditionMap + (2 * c) * hDotProductCommIdentity_3 + c * hAddEqValuation + (-2 * c) * argumentInProof_440 + (2 * c) * hDotProductCommIdentity_2 +
     (-2 * c) * e11 + (-c) * e12Impl
 
 theorem toBlocksCast_2 : MatrixSymplecticGroupCondition_12 := by

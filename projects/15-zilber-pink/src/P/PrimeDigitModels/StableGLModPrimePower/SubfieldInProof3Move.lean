@@ -38,7 +38,7 @@ theorem subfieldInProof_3.move (hΦ : subfieldInProof_3 O η' l' u Φ) (g : stab
     stableGLToRenaming _ evenEmbedding g • Φ ∈ prodMapInProof G g {0, 1} (hiEndNNReal η' l') ∧
     O.embed (stableGLToRenaming _ evenEmbedding g • Φ) = zModSubmoduleZMod O η' l' (column g 0) (column g 1) ∧
       (matrixZModSubgroupZMod_2 g 0 1).subringInProof_3 (stableGLToRenaming _ evenEmbedding g • Φ) := by
-  refine ⟨by simpa using prodMapInProof.move h hG hΦ.isUnitComap g, ?_, by simpa [FamElimInrDepNilData.subringInProof_3, matrixZModSubgroupZMod_2] using hΦ.on⟩
+  refine ⟨by simpa using prodMapInProof.move h hG hΦ.isUnitComap g, ?_, by simpa [RenamedBlock.subringInProof_3, matrixZModSubgroupZMod_2] using hΦ.on⟩
   rw [LiftingModel.embed, ← subgroupZModEqMatrixZMod, ← O.T.stepEq, ← LiftingModel.embed, hΦ.grImpl, zModSubmoduleZMod, zModSubmoduleZMod,
     ← eqvSubfieldEq h hG g (zModNeZero_2 0), ← eqvSubfieldEq h hG g (zModNeZero_2 1),
     ← O.actEqMove h hG (unfoldFunProp η' l') g (zModNeZero_2 0)]
@@ -125,7 +125,7 @@ theorem subfieldInProof_3.aevalEqU (hΦ : subfieldInProof_3 O η' l' u Φ) : IsF
   have hSubgroupZModIdentity_4 := submoduleZModFinrankIdentity_5 (subgroupZMod_13 p j i) zero_ne_one
   rw [c₀, c₁] at hSubgroupZModIdentity_4
   have hLtSuccSelfIdentity : RenamingDisjointCondition (flatInProof p j (2 * i + 2) (2 * i + 3)) (stableGLToRenaming _ evenEmbedding (subgroupZMod_13 p j i) • Φ) :=
-    subringIff.1 ((FamElimInrDepNilData.subringIff_2 (hSubgroupZModIdentity_4.symm.trans subalgebraEqTop.is) (subgroupPowBoundEq (by omega) c₂ c₃ c₄) _).1
+    subringIff.1 ((RenamedBlock.subringIff_2 (hSubgroupZModIdentity_4.symm.trans subalgebraEqTop.is) (subgroupPowBoundEq (by omega) c₂ c₃ c₄) _).1
       (hΦ.move h hG _).2.2)
   have hSubgroupZModIdentity_2 := submoduleZModFinrankIdentity_5 (subgroupZMod_7 p j i * subgroupZMod_13 p j i) zero_ne_one
   rw [f₀, f₁, evenForm, evenForm, formEqSym, formEqSym] at hSubgroupZModIdentity_2

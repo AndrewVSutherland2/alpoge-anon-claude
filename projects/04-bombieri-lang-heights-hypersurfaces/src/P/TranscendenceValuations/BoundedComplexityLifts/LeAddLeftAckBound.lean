@@ -17,7 +17,7 @@ theorem polynomialIdentity_82 {P : MvPolynomial σ AlgebraicClosureCarrier} (h :
     exacts [(h.2 _).mono g.le_succ, matrixInProof_239 (by omega)]⟩
 theorem ackBound (g : ℕ) : (g + 1) * (g + 1) ^ g + (g + g + 9) ≤ U 1 g :=
   have x : ∀ {j}, EffectiveElimination.Le j (EffectiveElimination.T 0 (U 0 g)) g := .subInProof_2 ((xBound_3 0 g).trans (EffectiveElimination.xBound_2 0 _))
-  mulLeAdd_6 0 5 (.add (.mul (.add x .ackBound) (.pow (.add x .ackBound) x)) (.add (.add x x) .ackBound))
+  mulLeAdd_6 0 5 (.add (.mul (.add x .of_le_65536) (.pow (.add x .of_le_65536) x)) (.add (.add x x) .of_le_65536))
 
 theorem powMemIdeal (mNePolynomial : MvPolynomialTotalDegreeCondition_3) (minimalPrimesInProof : UncountableLogDetCondition) (factorialBound : NumberFieldFinrankCondition_2) [Fintype σ] [Fintype τ] (a : card σ ≤ g) (b : card τ ≤ g) (H : σ → MvPolynomial τ AlgebraicClosureCarrier)
     (d : ∀ l, (H l).totalDegree ≤ g) (p : Ideal (MvPolynomial τ AlgebraicClosureCarrier)) [p.IsPrime] (hH : ∀ l, H l ∈ p)

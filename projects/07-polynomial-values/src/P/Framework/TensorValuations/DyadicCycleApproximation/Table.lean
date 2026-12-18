@@ -26,15 +26,15 @@ theorem sumIdentity_155 {M : Type} [AddCommMonoid M] {A : Fin 4 → Type} [∀ i
 
 variable {u : ℕ}
 
-def tableInProof_11 (t : DyadicFourCycleTable u) (z : weierstrassCurveSubmodule → Fin (2 ^ u)) : ℤ :=
+def tableInProof_11 (t : DyadicFourCycleTable u) (z : CellLeg → Fin (2 ^ u)) : ℤ :=
   ∑ hAbel, ∑ i₂₃, ∑ signType_10, ∑ signType_9, (t.table 0 (z (loadInProof_2 0)) hAbel signType_10 : ℤ) * (t.table 1 (z (loadInProof_2 1)) hAbel signType_9 : ℤ) *
     (t.table 2 (z (loadInProof_2 2)) i₂₃ signType_9 : ℤ) * (t.table 3 (z (loadInProof_2 3)) i₂₃ signType_10 : ℤ)
 
-theorem valueEqTable (t : DyadicFourCycleTable u) (z : weierstrassCurveSubmodule → Fin (2 ^ u)) :
+theorem valueEqTable (t : DyadicFourCycleTable u) (z : CellLeg → Fin (2 ^ u)) :
     t.contract (fun v => z (loadInProof_2 v)) = tableInProof_11 t z / 2 ^ t.h := by
   simp [DyadicFourCycleTable.contract, tableInProof_11]
 
-theorem tableLePow (t : DyadicFourCycleTable u) (z : weierstrassCurveSubmodule → Fin (2 ^ u)) : |(tableInProof_11 t z : ℝ)| ≤ 2 ^ (2 * u) := by
+theorem tableLePow (t : DyadicFourCycleTable u) (z : CellLeg → Fin (2 ^ u)) : |(tableInProof_11 t z : ℝ)| ≤ 2 ^ (2 * u) := by
   have hs : ∀ s : SignType, |(s : ℝ)| ≤ 1 := fun s => by cases s <;> simp
   have hsum : ∀ {n : ℕ} {f : Fin n → ℝ} {b : ℝ}, (∀ i, |f i| ≤ b) → |∑ i, f i| ≤ n * b := fun h =>
     (abs_sum_le_sum_abs _ _).trans ((sum_le_sum fun i _ => h i).trans_eq (by simp))
@@ -61,22 +61,22 @@ theorem tableGt (t : DyadicFourCycleTable u) : MaxCondition (fun z => (tableInPr
   · simp only [tableInProof_11, Int.cast_sum, Int.cast_mul, Fin.prod_univ_four]
     exact (sumIdentity_155 (A := fun i => Fin (2 ^ ![t.p, t.p, u - t.p, u - t.p] i)) _).symm
 
-theorem cellIndicatorIdentity (z : weierstrassCurveSubmodule → Fin (2 ^ u)) : cellIndicator _ z = oppositePairIndicator u fun v => z (loadInProof_2 v) := by
+theorem cellIndicatorIdentity (z : CellLeg → Fin (2 ^ u)) : cellIndicator _ z = oppositePairIndicator u fun v => z (loadInProof_2 v) := by
   rw [cellIndicator, oppositePairIndicator, Int.cast_ite, Int.cast_one, Int.cast_zero]
   exact if_congr (by simp [loadInProof_2, Fin.forall_fin_two, eq_comm]) rfl rfl
 
-theorem sumLeCard_13 {T : (weierstrassCurveSubmodule → Fin (2 ^ u)) → ℚ} {b : ℝ} (h : ∀ z, |(T z : ℝ)| ≤ b) :
+theorem sumLeCard_13 {T : (CellLeg → Fin (2 ^ u)) → ℚ} {b : ℝ} (h : ∀ z, |(T z : ℝ)| ≤ b) :
     ∑ z, |(T z : ℝ)| ≤ 2 ^ (4 * u) * b :=
   (sum_le_sum fun z _ => h z).trans_eq (by simp [pow_mul'])
 
 theorem tableIdentity {J C₀ : ℕ} (hu : 2 ≤ u) (hJImpl : (J : ℝ) ≤ 2 ^ u)
     (h : HasDyadicCycleApproximation u J (1 / 2) (1 / 2 ^ ((C₀ + 5) * u))) :
-    ∃ (L : Fin 3 → (weierstrassCurveSubmodule → Fin (2 ^ u)) → ℚ) (t : Fin J → DyadicFourCycleTable u),
+    ∃ (L : Fin 3 → (CellLeg → Fin (2 ^ u)) → ℚ) (t : Fin J → DyadicFourCycleTable u),
       L 0 = ∑ j, (2 / 2 ^ (t j).h : ℚ) • (fun z => (tableInProof_11 (t j) z : ℚ)) ∧
         ArithmeticCondition L (1 / 2 ^ (C₀ * u)) (2 ^ (8 * u)) := by
   obtain ⟨t, Z, hZImpl⟩ := h
-  set D : (weierstrassCurveSubmodule → Fin (2 ^ u)) → ℚ := ∑ j, (2 / 2 ^ (t j).h : ℚ) • fun z => (tableInProof_11 (t j) z : ℚ) with hD
-  set Z' : (weierstrassCurveSubmodule → Fin (2 ^ u)) → ℚ := fun z => 2 * Z fun v => z (loadInProof_2 v) with hZ'
+  set D : (CellLeg → Fin (2 ^ u)) → ℚ := ∑ j, (2 / 2 ^ (t j).h : ℚ) • fun z => (tableInProof_11 (t j) z : ℚ) with hD
+  set Z' : (CellLeg → Fin (2 ^ u)) → ℚ := fun z => 2 * Z fun v => z (loadInProof_2 v) with hZ'
   have hDv : ∀ z, (D z : ℝ) = 2 * ∑ j, (t j).contract fun v => z (loadInProof_2 v) := fun z => by
     simp only [hD, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, valueEqTable, mul_sum]
     push_cast

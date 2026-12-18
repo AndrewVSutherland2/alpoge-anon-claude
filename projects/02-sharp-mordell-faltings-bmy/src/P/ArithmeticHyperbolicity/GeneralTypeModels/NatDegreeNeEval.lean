@@ -230,12 +230,12 @@ theorem isHomogeneousNeAeval_4 (X : Model L K) (y : Fin (X.M + 1) → F)
     apply mul_right_cancel₀ hh
     linear_combination (aeval X.x (map (algebraMap F L) (natDegreeNeEval φ H))) * hgh - hEvalIdentity_2
   refine ⟨natDegreeNeEval φ G, natDegreeNeEval φ H, isHomogeneousInProof_6 φ hG, isHomogeneousInProof_6 φ hH, hAevalIdentity_188 ▸ hφ, hAEqAeval, ?_⟩
-  have hEvalNeZero : aeval X.x G = a * aeval X.x H := by rw [ha, div_mul_cancel₀ _ hAevalIdentity_5]
+  have argumentInProof_412 : aeval X.x G = a * aeval X.x H := by rw [ha, div_mul_cancel₀ _ hAevalIdentity_5]
   have hAevalIdentity_88 : aeval X.x (map (algebraMap F L) (natDegreeNeEval φ G)) =
       a * aeval X.x (map (algebraMap F L) (natDegreeNeEval φ H)) := by rw [hAEqAeval, div_mul_cancel₀ _ hAevalDistinct_61]
   have hvImpl := hy.2 (G * map (algebraMap F L) (natDegreeNeEval φ H) - H * map (algebraMap F L) (natDegreeNeEval φ G)) (e + e)
     ((hG.mul ((isHomogeneousInProof_6 φ hH).map _)).sub (hH.mul ((isHomogeneousInProof_6 φ hG).map _))) (by
-      rw [map_sub, map_mul, map_mul, hEvalNeZero, hAevalIdentity_88]
+      rw [map_sub, map_mul, map_mul, argumentInProof_412, hAevalIdentity_88]
       ring)
   rw [map_sub, map_mul, map_mul] at hvImpl
   rw [map_div₀, algebraMapEqAeval_12, algebraMapEqAeval_12, div_eq_div_iff polynomialEval_20 hAevalDistinct_60]

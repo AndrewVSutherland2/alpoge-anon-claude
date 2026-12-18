@@ -66,13 +66,13 @@ theorem distLeCur {Or : ℝ}
   have hgdet : intermediateFieldInProof_7.det = 1 := by simp [hGLeM, Matrix.det_fin_two]
   have hgx : intermediateFieldInProof_7.map p.1.ι = toZeroMatrix (OnePoint.infty : OnePoint (AlgebraicClosureZMod p.1.P)) := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [hGLeM, toZeroMatrix]
-  have hzeroImpl : onePointMatrix (toF intermediateFieldInProof_7 : Matrix (Fin 2) (Fin 2) L) = (-1 : L) • ((1, 0) : L × L) := by
-    simp [hGLeM, onePointMatrix, toF]
-  have hoff : D.cur.D.subalgebraMvPolynomial (onePointMatrix (toF intermediateFieldInProof_7 : Matrix (Fin 2) (Fin 2) L)) := by
+  have hzeroImpl : firstRowKernelVector (toF intermediateFieldInProof_7 : Matrix (Fin 2) (Fin 2) L) = (-1 : L) • ((1, 0) : L × L) := by
+    simp [hGLeM, firstRowKernelVector, toF]
+  have hoff : D.cur.D.subalgebraMvPolynomial (firstRowKernelVector (toF intermediateFieldInProof_7 : Matrix (Fin 2) (Fin 2) L)) := by
     rw [hzeroImpl]
     refine ⟨by simp, fun v => ?_⟩
     simp [BinaryForms.Data.natDegreeNeEval, D.cur.hg v, matrixInProof_31, toF]
-  have hSLeUniv : h.fiber (onePointMatrix (toF intermediateFieldInProof_7 : Matrix (Fin 2) (Fin 2) L)) = h.fiber (1, 0) := by
+  have hSLeUniv : h.fiber (firstRowKernelVector (toF intermediateFieldInProof_7 : Matrix (Fin 2) (Fin 2) L)) = h.fiber (1, 0) := by
     rw [hzeroImpl]; exact supportMonomialEq_4 h _ (by norm_num)
   have hR : ∀ v, D.cur.D.R v ≤ D.divisorsImage.R₀ := fun v => (D.cur.hR v).le
   have hOnePointIdentity_4 : Z.ValuationLamCondition h OnePoint.infty (max (2 * (D.divisorsImage.R₀ + 3)) (2 * matrixInProof_92 sc g)) ≤ Or :=
@@ -80,7 +80,7 @@ theorem distLeCur {Or : ℝ}
   set u : w.W.M.F := (k : ℝ≥0)⁻¹ • h.fiber (1, 0) with hu
   set Φ := a⁻¹ • Z.resInProof u with hΦ
   have hResIdentity_8 : a • Φ = Z.resInProof u := by rw [hΦ, smul_smul, mul_inv_cancel₀ ha.ne', one_smul]
-  have he : dist (Z.resInProof ((k : ℝ≥0)⁻¹ • h.fiber (onePointMatrix (toF intermediateFieldInProof_7 : Matrix (Fin 2) (Fin 2) L)))) (a • Φ) ≤ 0 := by
+  have he : dist (Z.resInProof ((k : ℝ≥0)⁻¹ • h.fiber (firstRowKernelVector (toF intermediateFieldInProof_7 : Matrix (Fin 2) (Fin 2) L)))) (a • Φ) ≤ 0 := by
     rw [hSLeUniv, hResIdentity_8, dist_self]
   have key := DepSubalgebraEndDegreeDepData.distLeToF Z D.cur.D hk2Impl hR ha hgdet hgx hoff (le_max_left _ _) hOnePointIdentity_4 he
   rw [hSLeUniv] at key

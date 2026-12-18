@@ -89,8 +89,8 @@ theorem PairMemDomUpperData.iocGt (w : PairMemDomUpperData) {ω : TotalDegreeReg
   have h1 := PairMemDomUpperData.SrcCompatAevalIffTgtData.aevalEqRange hreg hPairIdentityIdentity_3 hσ hq₁ hPowEqBy_116 (fun _ => hPowEqBy_117) hwjImpl hB1 he1 coeffCondition_100
   have hLeDivIffIdentity_3 : (400 : ℝ) ≤ 40 / de := by rw [le_div_iff₀ hde]; linarith
   have hNS : (((4 * j + 2) ^ 3 : ℕ) : ℝ) ≤ S := by
-    have memComplSingletonIff : (4 : ℝ) ≤ 20 / de := by rw [le_div_iff₀ hde]; linarith
-    have h := mul_le_mul_of_nonneg_right memComplSingletonIff (by positivity : (0 : ℝ) ≤ (((4 * j + 2) ^ 3 : ℕ) : ℝ) / 4)
+    have argumentInProof_436 : (4 : ℝ) ≤ 20 / de := by rw [le_div_iff₀ hde]; linarith
+    have h := mul_le_mul_of_nonneg_right argumentInProof_436 (by positivity : (0 : ℝ) ≤ (((4 * j + 2) ^ 3 : ℕ) : ℝ) / 4)
     have e1 : 20 / de * ((((4 * j + 2) ^ 3 : ℕ) : ℝ) / 4) = 20 / de * (((4 * j + 2) ^ 3 : ℕ) : ℝ) / 4 := by ring
     linarith
   have hHrank : (0 : ℝ) < 1 / S := by positivity

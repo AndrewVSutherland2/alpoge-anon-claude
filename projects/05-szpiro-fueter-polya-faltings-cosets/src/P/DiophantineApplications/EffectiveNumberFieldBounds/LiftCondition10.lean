@@ -9,16 +9,16 @@ namespace Corollaries.EffectiveNumberFieldBounds
 
 open Polynomial AbcStatement Arithmetic.V.EffectiveForm
 
-private theorem powBoundInProof_1594 {G : ℕ → ℕ} (h : ValuationCondition G) (g : ℕ) :
+private theorem powBoundInProof_1594 {G : ℕ → ℕ} (h : IsGrowthFunction G) (g : ℕ) :
     2 ^ g * (2 * (g + 1) * g + 2) ≤ G^[5] g := by
   have h₁ : g + 2 ≤ G^[1] g := by
     rw [Function.iterate_one]
     exact h.addBound_4 g
-  have ha : 2 * (g + 1) ≤ G^[2] g := h.mulLeMax (by omega) (by omega)
-  have hb : 2 * (g + 1) * g ≤ G^[3] g := h.mulLeMax ha (h.up (h.bLePow 1 g) (by norm_num))
+  have ha : 2 * (g + 1) ≤ G^[2] g := h.mul_le_iterate_succ (by omega) (by omega)
+  have hb : 2 * (g + 1) * g ≤ G^[3] g := h.mul_le_iterate_succ ha (h.up (h.le_iterate 1 g) (by norm_num))
   have hc : 2 * (g + 1) * g + 2 ≤ G^[4] g :=
-    h.add_memInProof hb (h.up (show 2 ≤ G^[1] g by omega) (by norm_num))
-  exact h.mulLeMax (h.up (h.powLeExp (h.bLePow 1 g)) (by norm_num)) hc
+    h.add_le_iterate_succ hb (h.up (show 2 ≤ G^[1] g by omega) (by norm_num))
+  exact h.mul_le_iterate_succ (h.up (h.powLeExp (h.le_iterate 1 g)) (by norm_num)) hc
 
 theorem liftCondition_177 : LiftCondition_160 := by
   intro G G' hG oneLeExpExp hprodImpl g F _ _ P Q hP hPb hQ hQP

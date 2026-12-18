@@ -101,8 +101,8 @@ theorem algebraMapEqSingle (fl : K.ContainsSpecialLinearNcardCondition) (denIsIn
   refine ⟨ξ, fun z h => a2.ge (IntermediateField.subset_adjoin _ _ (AckLeAckLtAckRightTheory.subringMono h (AckLeAckLtAckRightTheory.rBound_3 3 b))), fun n L J r θ Γ ζ h => ?_⟩
   obtain ⟨f, p0, p1, p2⟩ := h.alg
   obtain ⟨𝓔, 𝓧, e1, e2⟩ := h.eqn
-  have finrankIdentity_2 := fun G : MvPolynomial (Fin r) ℂ => AlgebraicNumbersMatrixIntermediate.finrankIdentity_2 (c := (sAImpl B).mvPolynomialInProof_3 4) (G := G) denIsIntegral a3 (subgroupEquivEval (sAImpl B) _ 9) (subgroupEquivEval (sAImpl B) _ 9)
-  have : ∀ f : MvPolynomial (Option (Fin r)) ℤ, TotalDegreeCondition b f → ∃ H : MvPolynomial (Option (Fin r)) ℤ, TotalDegreeCondition (A 9 b) H ∧
+  have finrankIdentity_2 := fun G : MvPolynomial (Fin r) ℂ => AlgebraicNumbersMatrixIntermediate.finrankIdentity_2 (c := (sAImpl B).mvPolynomialInProof_3 4) (G := G) denIsIntegral a3 (le_seq_of_le (sAImpl B) _ 9) (le_seq_of_le (sAImpl B) _ 9)
+  have : ∀ f : MvPolynomial (Option (Fin r)) ℤ, SizeAtMost b f → ∃ H : MvPolynomial (Option (Fin r)) ℤ, SizeAtMost (A 9 b) H ∧
       ∀ x, aeval (fun o => o.elim ξ x) H = 0 ↔ aeval (fun o => o.elim ζ x) f = 0 := fun f u =>
     let ⟨G, q1Impl, q2Impl⟩ := Q.H.matrixEqAeval_2 B h.card (NeIffEvalMvPolynomialTheory.AddRightCommCompHasStrictFDerivAtTheory.valuationSubringCardGt B p0 p1 p2) u
     (finrankIdentity_2 G q1Impl).imp fun _ v => ⟨v.1, fun x => (v.2 x).trans (by rw [q2Impl])⟩

@@ -21,17 +21,17 @@ theorem arithmeticExplicitInequalities_5_agree :
 
 theorem explicitInequalities_11_agree :
     @SquarefreeShortIntervals.explicitInequalities_11 =
-      @Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.explicitInequalities_11 := by
+      @Arithmetic.AckermannBounds.PolynomialValueApplications.explicitInequalities_11 := by
   unfold SquarefreeShortIntervals.explicitInequalities_11
-    Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.explicitInequalities_11
+    Arithmetic.AckermannBounds.PolynomialValueApplications.explicitInequalities_11
   rw [arithmeticExplicitInequalities_5_agree, abcStatementTower_4_agree]
 
 theorem arithmeticInProof_131_agree :
     @SquarefreeShortIntervals.arithmeticInProof_131 =
-      @Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131 := by
+      @Arithmetic.AckermannBounds.PolynomialValueApplications.arithmeticInProof_131 := by
   funext e H n
   unfold SquarefreeShortIntervals.arithmeticInProof_131
-    Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131
+    Arithmetic.AckermannBounds.PolynomialValueApplications.arithmeticInProof_131
   rw [explicitInequalities_11_agree]
 
 theorem corollariesUpdateCondition_3_agree :
@@ -86,11 +86,11 @@ theorem statement_agree :
     SquarefreeShortIntervals.Statement =
       Corollaries.PowerFreeValues.SquarefreeShortIntervalBound
         (Corollaries.PowerFreeValues.squarefreeShortIntervalThreshold
-          Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.arithmeticInProof_131) := by
+          Arithmetic.AckermannBounds.PolynomialValueApplications.arithmeticInProof_131) := by
   unfold SquarefreeShortIntervals.Statement
   rw [SquarefreeShortIntervalBound_agree, squarefreeShortIntervalThreshold_agree, arithmeticInProof_131_agree]
 
 theorem theoremProved : SquarefreeShortIntervals.Statement :=
-  statement_agree.mpr Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.squarefree_shortIntervals
+  statement_agree.mpr Arithmetic.AckermannBounds.PolynomialValueApplications.squarefree_shortIntervals
 
 end SquarefreeShortIntervalsProof

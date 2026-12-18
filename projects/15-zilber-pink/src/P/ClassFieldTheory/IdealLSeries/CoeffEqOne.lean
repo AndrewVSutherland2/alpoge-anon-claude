@@ -26,7 +26,7 @@ theorem ackMembershipEqCard (n : ℕ) :
   rw [coeffEqIdeal, cardEqIdeal]
   simp [NumberFieldToFunIdealModulusData.ackMembership]
 
-theorem ackMembershipEqDedekindZeta (s : ℂ) : (ackMembership K).lSeriesCoeff s = dedekindZeta K s := by
+theorem lSeries_trivial_eq_dedekindZeta (s : ℂ) : (ackMembership K).lSeriesCoeff s = dedekindZeta K s := by
   simp only [NumberFieldToFunIdealModulusData.lSeriesCoeff, dedekindZeta]
   congr 1
   funext n

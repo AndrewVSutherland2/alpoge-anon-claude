@@ -17,6 +17,6 @@ public theorem offHmono : OffMvPolynomialCondition := by
     exact ⟨H, hH, hmono (Nat.le_add_right _ _) hb, h⟩
   obtain ⟨H, hH, hb, hzeroImpl⟩ := hS.1.2.2.2.2.2.2.2.2.1 E (s + s') ι w T off hy hw'
     (hmono (Nat.le_add_left _ _) hoff) hw
-  exact ⟨H, hH, hmono (hG.powLeSize (i := 1) (by norm_num) le_rfl) hb, hzeroImpl F x hx h0⟩
+  exact ⟨H, hH, hmono (hG.iterate_mono (i := 1) (by norm_num) le_rfl) hb, hzeroImpl F x hx h0⟩
 
 end Arithmetic.AbelianHeights.ThetaNullHeight

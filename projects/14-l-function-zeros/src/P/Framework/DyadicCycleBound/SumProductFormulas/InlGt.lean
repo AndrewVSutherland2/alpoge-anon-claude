@@ -113,32 +113,32 @@ lemma equivFinIdentity_6 [Fintype Y] [Zero Y] (hS : distBound_5 S ≤ card J') (
     obtain ⟨j', hj'⟩ := equivFinEqN ((cardLtCardEquivFinLt hS').trans_le hS)
     refine ⟨j', canonicalHeightsIff.2 ⟨hS', hj'.symm⟩, fun i hi => iEqJ_8 ((canonicalHeightsIff.1 hi).2.symm.trans hj'.symm)⟩
 
-def submoduleInProof_46 (recInl : (P ⊕ W₀ → F) → submoduleInProof_3) (a : F) (p : P → F) (w : W₀ → F) : submoduleInProof_3 :=
+def zeroIndicatorOrRec (recInl : (P ⊕ W₀ → F) → submoduleInProof_3) (a : F) (p : P → F) (w : W₀ → F) : submoduleInProof_3 :=
   if a = 1 then adjoinEqTop (w = 0) else recInl (Sum.elim p w)
-def submoduleInProof_175 (recInl : (P ⊕ W₀ → F) → submoduleInProof_3) (a : F) (p : P → F) (w : W₀ → F) : submoduleInProof_3 :=
+def recOrZeroIndicator (recInl : (P ⊕ W₀ → F) → submoduleInProof_3) (a : F) (p : P → F) (w : W₀ → F) : submoduleInProof_3 :=
   if a = 1 then recInl (Sum.elim p w) else adjoinEqTop (p = 0 ∧ w = 0)
 
 variable [Fintype P] [Fintype W₀] [Fintype W₁] [Fintype submoduleSubmonoidEnd]
 
 lemma submoduleEqElim_4 (recInl : (P ⊕ W₀ → F) → submoduleInProof_3) {E : (W₀ → F) → submoduleInProof_3} (h : E 0 = 1) (s : Prop) [Decidable s]
     (p : P → F) :
-    ∑ w, submoduleInProof_46 recInl (adjoinEqTop s) p w * E w = if s then 1 else ∑ w, recInl (Sum.elim p w) * E w := by
+    ∑ w, zeroIndicatorOrRec recInl (adjoinEqTop s) p w * E w = if s then 1 else ∑ w, recInl (Sum.elim p w) * E w := by
   by_cases hs : s
-  · simp [submoduleInProof_46, hs, sumIdentity_4, h]
-  · simp [submoduleInProof_46, hs]
+  · simp [zeroIndicatorOrRec, hs, sumIdentity_4, h]
+  · simp [zeroIndicatorOrRec, hs]
 lemma submoduleEqElim_2 (recInl : (P ⊕ W₀ → F) → submoduleInProof_3) {E : (W₀ → F) → submoduleInProof_3} (h : E 0 = 1) (s : Prop) [Decidable s]
     (p : P → F) :
-    ∑ w, submoduleInProof_175 recInl (adjoinEqTop s) p w * E w = if s then ∑ w, recInl (Sum.elim p w) * E w else adjoinEqTop (p = 0) := by
+    ∑ w, recOrZeroIndicator recInl (adjoinEqTop s) p w * E w = if s then ∑ w, recInl (Sum.elim p w) * E w else adjoinEqTop (p = 0) := by
   by_cases hs : s
-  · simp [submoduleInProof_175, hs]
+  · simp [recOrZeroIndicator, hs]
   · rw [valueEqZero_9 hs]
-    simp only [submoduleInProof_175, hs, zero_ne_one, ↓reduceIte, ← mulIdentity_11, mul_assoc]
+    simp only [recOrZeroIndicator, hs, zero_ne_one, ↓reduceIte, ← mulIdentity_11, mul_assoc]
     rw [← Finset.mul_sum, sumIdentity_4, h, mul_one]
 
 def inlGt (cd : ℕ → submoduleSubmonoidEnd → F) (R₀ : (P ⊕ W₀ → F) → submoduleInProof_3) (R₁ : (P ⊕ W₁ → F) → submoduleInProof_3) (S : J → Prop) (p : J → P → F)
     (c : J → Bool ⊕ submoduleSubmonoidEnd → F) (c' : J' → Bool ⊕ submoduleSubmonoidEnd → F) (y : J' → P → F) (w : J → W₀ → F) (w' : J' → W₁ → F) : submoduleInProof_3 :=
-  adjoinEqTop (ElimCondInlCondition cd c c') * ((∏ j, adjoinEqTop (c j (.inl true) = 1 ↔ S j) * submoduleInProof_46 R₀ (c j (.inl true)) (p j) (w j)) *
-    ∏ j', submoduleInProof_175 R₁ (c' j' (.inl true)) (y j') (w' j'))
+  adjoinEqTop (ElimCondInlCondition cd c c') * ((∏ j, adjoinEqTop (c j (.inl true) = 1 ↔ S j) * zeroIndicatorOrRec R₀ (c j (.inl true)) (p j) (w j)) *
+    ∏ j', recOrZeroIndicator R₁ (c' j' (.inl true)) (y j') (w' j'))
 
 theorem inlGtEqElim (hS : distBound_5 S ≤ card J') (hcd : ∀ a < card J', ∀ b < card J', cd a = cd b → a = b)
     (R₀ : (P ⊕ W₀ → F) → submoduleInProof_3) (R₁ : (P ⊕ W₁ → F) → submoduleInProof_3) {E₀ : (W₀ → F) → submoduleInProof_3} {E₁ : (W₁ → F) → submoduleInProof_3} (h₀ : E₀ 0 = 1)
@@ -149,7 +149,7 @@ theorem inlGtEqElim (hS : distBound_5 S ≤ card J') (hcd : ∀ a < card J', ∀
   classical
   have hDistEqHcover : ∀ (c : J → Bool ⊕ submoduleSubmonoidEnd → F) (c' : J' → Bool ⊕ submoduleSubmonoidEnd → F) (y : J' → P → F) (w : J → W₀ → F)
       (w' : J' → W₁ → F), inlGt cd R₀ R₁ S p c c' y w w' = adjoinEqTop (c = elimCond_4 cd S) * adjoinEqTop (c' = elimCond_3 cd S) *
-      ((∏ j, submoduleInProof_46 R₀ (c j (.inl true)) (p j) (w j)) * ∏ j', submoduleInProof_175 R₁ (c' j' (.inl true)) (y j') (w' j')) := by
+      ((∏ j, zeroIndicatorOrRec R₀ (c j (.inl true)) (p j) (w j)) * ∏ j', recOrZeroIndicator R₁ (c' j' (.inl true)) (y j') (w' j')) := by
     intro c c' y w w'
     have key : adjoinEqTop (ElimCondInlCondition cd c c') * adjoinEqTop (∀ j, c j (.inl true) = 1 ↔ S j) = (adjoinEqTop (c = elimCond_4 cd S) * adjoinEqTop (c' = elimCond_3 cd S) : submoduleInProof_3) := by
       rw [mulIdentity_11, propextExactsEq (inlIffElimCond c c'), ← mulIdentity_11]
@@ -160,10 +160,10 @@ theorem inlGtEqElim (hS : distBound_5 S ≤ card J') (hcd : ∀ a < card J', ∀
   simp only [hDistEqHcover, propextExactsEq (iffElimCondEquivFin hS hcd _ _), hp.eq_iff, oneIdentity_4, one_mul]
   simp only [elimCond_4, elimCond_3, Sum.elim_inl, Bool.cond_true]
   calc _ = ∑ y : J' → P → F, adjoinEqTop (∀ j j', S j → finrankLeMinpoly S j = equivFinInProof_3 j' → p j = y j') *
-          ((∏ j, ∑ x, submoduleInProof_46 R₀ (adjoinEqTop (S j)) (p j) x * E₀ x) *
-            ∏ j', ∑ x, submoduleInProof_175 R₁ (adjoinEqTop (equivFinInProof_3 j' < distBound_5 S)) (y j') x * E₁ x) := Finset.sum_congr rfl fun y _ => by
-        rw [← sumIdentity_8 (X := fun _ : J => W₀ → F) (fun j x => submoduleInProof_46 R₀ (adjoinEqTop (S j)) (p j) x * E₀ x),
-          ← sumIdentity_8 (X := fun _ : J' => W₁ → F) (fun j' x => submoduleInProof_175 R₁ (adjoinEqTop (equivFinInProof_3 j' < distBound_5 S)) (y j') x * E₁ x),
+          ((∏ j, ∑ x, zeroIndicatorOrRec R₀ (adjoinEqTop (S j)) (p j) x * E₀ x) *
+            ∏ j', ∑ x, recOrZeroIndicator R₁ (adjoinEqTop (equivFinInProof_3 j' < distBound_5 S)) (y j') x * E₁ x) := Finset.sum_congr rfl fun y _ => by
+        rw [← sumIdentity_8 (X := fun _ : J => W₀ → F) (fun j x => zeroIndicatorOrRec R₀ (adjoinEqTop (S j)) (p j) x * E₀ x),
+          ← sumIdentity_8 (X := fun _ : J' => W₁ → F) (fun j' x => recOrZeroIndicator R₁ (adjoinEqTop (equivFinInProof_3 j' < distBound_5 S)) (y j') x * E₁ x),
           Finset.sum_mul_sum, Finset.mul_sum]
         refine Finset.sum_congr rfl fun w _ => ?_
         rw [Finset.mul_sum]

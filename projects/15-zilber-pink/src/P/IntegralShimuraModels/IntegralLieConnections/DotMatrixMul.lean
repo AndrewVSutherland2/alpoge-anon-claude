@@ -98,7 +98,7 @@ theorem analyticAtMatrix_2 (cn : SubmoduleFiniteDimensionalCondition) (jt : MvPo
   · exact fun w => by rw [List.ofFn_zero, e0]; ext b a; exact (analyticAtInProof _).2 (by rw [one_apply]; split_ifs; exacts [isAlgebraic_one, isAlgebraic_zero])
   obtain ⟨Z, hZImpl⟩ : ∃ Z : (Fin k → Fin n) → FlipCondition n ℂ, Z = fun w => (R (List.ofFn w) * Ξ).map l := ⟨_, rfl⟩
   let T := fun g : FlipCondition D.n ℝ => R [] * (g.map ofReal * Ξ)
-  let S := fun g : FlipCondition D.n ℝ => R [] * ((isKillingDistinct D.L ℂ)⁻¹ * ((g.map ofReal)ᵀ * isKillingDistinct D.L ℂ) * Ξ)
+  let S := fun g : FlipCondition D.n ℝ => R [] * ((killingMatrix D.L ℂ)⁻¹ * ((g.map ofReal)ᵀ * killingMatrix D.L ℂ) * Ξ)
   have cr : Continuous fun g : FlipCondition D.n ℝ => g.map ofReal := continuous_id.matrix_map continuous_ofReal
   have gam_2 : Continuous T := continuous_const.matrix_mul (cr.matrix_mul continuous_const)
   have cS : Continuous S := continuous_const.matrix_mul ((continuous_const.matrix_mul (cr.matrix_transpose.matrix_mul

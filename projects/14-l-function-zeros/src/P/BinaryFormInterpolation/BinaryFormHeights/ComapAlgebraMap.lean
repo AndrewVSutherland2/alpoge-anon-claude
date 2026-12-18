@@ -235,7 +235,7 @@ theorem submoduleSystemBound_7 (z : Fin k → h.W.M.F) (b : ℕ) (q : Fin k → 
 def comapAlgebraMap_2 (k b : ℕ) : Fin k × Fin (2 * b) ≃ Fin (evalIdentity k b) :=
   finProdFinEquiv.trans (finCongr (by unfold evalIdentity; ring))
 
-theorem submoduleSystemEqOne (E : h.SupportMonomialDataMatrixExtData k) (b : ℕ) :
+theorem exists_matrix_map_le_mul_eq_one (E : h.SupportMonomialDataMatrixExtData k) (b : ℕ) :
     ∃ D : Matrix (Fin k × Fin (2 * b)) (Fin k × Fin (2 * b)) L,
       (∀ z : Fin k → h.W.M.F, SubmoduleSystem.Sub.map D (subInProof_38 h z b) ≤ subInProof_38 h z b) ∧
       (toF (isPullbackSpec E b) : Matrix (Fin (evalIdentity k b)) (Fin k × Fin (2 * b)) L) * D * (toF (trdegEqCardinal E b) : Matrix (Fin k × Fin (2 * b)) (Fin (evalIdentity k b)) L) = 1 := by
@@ -284,14 +284,14 @@ theorem numberFieldLeEvalIdentity_3 (E : h.SupportMonomialDataMatrixExtData k) (
   simpa using SumAntidiagonalEqSumRangeSuccMulEqTheory.numberFieldLeEvalIdentity_4 E b r p
 
 theorem injectiveToF (E : h.SupportMonomialDataMatrixExtData k) (b : ℕ) : Function.Injective (toF (trdegEqCardinal E b) : Matrix (Fin k × Fin (2 * b)) (Fin (evalIdentity k b)) L).mulVec := by
-  obtain ⟨D, -, hToF_4⟩ := SumAntidiagonalEqSumRangeSuccMulEqTheory.submoduleSystemEqOne E b
+  obtain ⟨D, -, hToF_4⟩ := SumAntidiagonalEqSumRangeSuccMulEqTheory.exists_matrix_map_le_mul_eq_one E b
   intro x y hxy
   have := congrArg (fun w => Matrix.mulVec ((toF (isPullbackSpec E b) : Matrix (Fin (evalIdentity k b)) (Fin k × Fin (2 * b)) L) * D) w) hxy
   simpa [Matrix.mulVec_mulVec, hToF_4] using this
 
 theorem gamEqSubmoduleSystem (E : h.SupportMonomialDataMatrixExtData k) (z : Fin k → h.W.M.F) (b : ℕ) :
     gam h E z b = SubmoduleSystem.Sub.map (toF (isPullbackSpec E b)) (subInProof_38 h z b) := by
-  obtain ⟨D, hD, hToF_4⟩ := SumAntidiagonalEqSumRangeSuccMulEqTheory.submoduleSystemEqOne E b
+  obtain ⟨D, hD, hToF_4⟩ := SumAntidiagonalEqSumRangeSuccMulEqTheory.exists_matrix_map_le_mul_eq_one E b
   apply le_antisymm
   · calc gam h E z b = SubmoduleSystem.Sub.map ((toF (isPullbackSpec E b) : Matrix (Fin (evalIdentity k b)) (Fin k × Fin (2 * b)) L) * D * (toF (trdegEqCardinal E b) : Matrix (Fin k × Fin (2 * b)) (Fin (evalIdentity k b)) L)) (gam h E z b) := by
           rw [hToF_4, SubmoduleSystem.Sub.matrixEqS]

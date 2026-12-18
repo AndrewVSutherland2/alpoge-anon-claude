@@ -273,9 +273,9 @@ private theorem fieldIdentityTriv (η : s.ArithmeticCarrierCarrier) {k : ℕ} {f
     · rw [zero_mul]
       refine Frame.transcendentalAlgebraMap_3 X.existsCharZeroIsAlgClosed_2 X.L fun P => ?_
       simp only [Nat.cast_zero, zero_mul, Frame.trivEqPow, pow_zero, mul_one]
-      rcases eq_or_ne f 0 with rfl | rEqZero
+      rcases eq_or_ne f 0 with rfl | argumentInProof_438
       · simp [valuationSubringInProof.valuationIdentity]
-      have h := (addIff_4 ((_root_.map_ne_zero _).2 rEqZero)).1 (algebraMapIff_8.1 hf)
+      have h := (addIff_4 ((_root_.map_ne_zero _).2 argumentInProof_438)).1 (algebraMapIff_8.1 hf)
       simpa [valuationIdentityIdentity_3] using h P
     obtain ⟨N, hN⟩ := (C.rangeInProof c).existsCharZeroCharZeroOfInjective s.σ.two_le hk hf
     have hd : derivationRatFunc X.F X.x (C.toAffinePoint_4 c) * derivationRatFunc X.F (C.toAffinePoint_4 c) X.x = 1 := by

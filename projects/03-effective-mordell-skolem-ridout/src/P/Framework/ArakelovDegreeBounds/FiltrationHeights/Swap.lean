@@ -171,14 +171,14 @@ theorem fromColsEqSubmoduleSystem [DecidableEq ι] (hS : A.IsStepGenerated S) (h
     (h : (S.map t : A.M.Sub κ) ≤ S'.map t') :
     d.rationalMapDegreeDefect (directSumSubspace S S') (fromCols t t') = d.rationalMapDegreeDefect S' t' -
       d.rationalMapDegreeDefect (directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (fromCols t t') ⊥) (fromCols (1 : Matrix ι ι ℚ) (0 : Matrix ι ι' ℚ)) := by
-  rw [← swapEqFromCols d (submoduleSystemDirectSumSubmodules hS hS'), swapIdentity_2, d.matrixEqSubmoduleSystem hS' hS t' t h, ← swapEqSubmoduleSystem,
+  rw [← swapEqFromCols d (submoduleSystemDirectSumSubmodules hS hS'), swapIdentity_2, d.rationalMapDegreeDefect_fromCols hS' hS t' t h, ← swapEqSubmoduleSystem,
     swapEqFromCols d (submoduleSystemSub_6 (submoduleSystemDirectSumSubmodules hS hS') _)]
 
 theorem fromColsEqZero [DecidableEq ι'] (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') :
     d.rationalMapDegreeDefect (directSumSubspace S S') (fromCols (0 : Matrix ι' ι ℚ) (1 : Matrix ι' ι' ℚ)) = 0 := by
   have zero : ∀ {μ : Type} [Fintype μ] {X : A.M.Sub μ}, A.IsStepGenerated X → d.rationalMapDegreeDefect X (0 : Matrix Unit μ ℚ) = 0 :=
     fun hX => d.valueEqZero_62 hX (le_bot_iff.1 (comapIff_3.2 (by rw [comapEqTop]; exact le_top)))
-  have := d.matrixEqSubmoduleSystem hS hS' (0 : Matrix Unit ι ℚ) 0
+  have := d.rationalMapDegreeDefect_fromCols hS hS' (0 : Matrix Unit ι ℚ) 0
     ((comapIff_3.2 (by rw [comapEqTop]; exact le_top) : _ ≤ ⊥).trans bot_le)
   rw [fromCols_zero, zero (submoduleSystemDirectSumSubmodules hS hS'), zero hS, comapEqTop, inf_top_eq] at this
   linarith
@@ -191,12 +191,12 @@ theorem mulEqSub_3 [DecidableEq ι] (hS : A.IsStepGenerated S) (p : Matrix κ ι
     (h : S ⊓ SubmoduleSystem.Sub.comap (p * g) ⊥ ≤ SubmoduleSystem.Sub.comap (g - 1) ⊥) :
     d.rationalMapDegreeDefect S (p * g) = d.rationalMapDegreeDefect S g + d.rationalMapDegreeDefect (S.map g : A.M.Sub ι) p := by
   have hK := submoduleSystemSub_6 hS (p * g)
-  rw [← d.submoduleSystemEqSub_2 hS p g, d.huSubmoduleSystemEq hK h, d.matrixEqZero_11 hK, add_zero]
+  rw [← d.rationalMapDegreeDefect_mul hS p g, d.huSubmoduleSystemEq hK h, d.matrixEqZero_11 hK, add_zero]
 
 theorem fromColsIdentity (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') (t' : Matrix κ ι' ℚ) :
     d.rationalMapDegreeDefect (directSumSubspace S S') (fromCols (0 : Matrix κ ι ℚ) t') = d.rationalMapDegreeDefect S' t' := by
   classical
-  have := d.submoduleSystemEqSub_2 (submoduleSystemDirectSumSubmodules hS hS') t' (fromCols (0 : Matrix ι' ι ℚ) 1)
+  have := d.rationalMapDegreeDefect_mul (submoduleSystemDirectSumSubmodules hS hS') t' (fromCols (0 : Matrix ι' ι ℚ) 1)
   have hkerImpl : directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (fromCols (0 : Matrix κ ι ℚ) t') ⊥ = directSumSubspace S (S' ⊓ SubmoduleSystem.Sub.comap t' ⊥) :=
     aEqB fun x => by
       simp only [iffIff, submoduleSystemIffArithmeticAction, directSumIffInl, arithmeticActionIdentity_6, arithmeticActionEqZero, zero_add, and_assoc]
@@ -209,7 +209,7 @@ theorem fromColsIdentity (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S')
 theorem fromRowsIdentity_3 (hS : A.IsStepGenerated S) (t : Matrix κ ι ℚ) :
     d.rationalMapDegreeDefect S (fromRows t (0 : Matrix κ' ι ℚ)) = d.rationalMapDegreeDefect S t := by
   classical
-  have := d.submoduleSystemEqSub_2 hS (fromCols (1 : Matrix κ κ ℚ) (0 : Matrix κ κ' ℚ)) (fromRows t 0)
+  have := d.rationalMapDegreeDefect_mul hS (fromCols (1 : Matrix κ κ ℚ) (0 : Matrix κ κ' ℚ)) (fromRows t 0)
   have hmapImpl : S.map (fromRows t (0 : Matrix κ' ι ℚ)) = directSumSubspace (S.map t) ⊥ := aEqB fun y => by
     simp only [specIffTop, directSumIffInl, subIff_3, arithmeticActionEqElim, arithmeticActionEqZero]
     constructor

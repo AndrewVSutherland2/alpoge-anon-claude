@@ -20,7 +20,7 @@ structure SubmoduleZModOnePointConData_2 (S : PrimePowerFiltrationSystem D) (n :
   onePointSubfield_8 : ∀ s : OnePoint (PrimeFieldClosure p), IsFixedByStabilizer Z (η.ringHomBound s)
   hDistBound_2 : ∀ v : SpecAlgebraicClosureCarrier, dist (η.ringHomBound (onePointEmbedding (K := PrimeFieldClosure p) p (v.idealInclusion p))) (coneRev S n σ Z v) ≤ δ
   pos : ∀ u : W.M.F, SubmoduleMatrixSubmoduleSize u → 0 ≤ conePairing (submonoidEnd.coeffEqSupport _ u) η
-  neg : ∀ B : FamElimInrDepNilData, -coneInProof_9 p n σ - δ ≤ conePairing (submonoidEnd.coeffEqSupport _ (B.existsCharZeroIsAlgClosed W)) η
+  neg : ∀ B : RenamedBlock, -coneInProof_9 p n σ - δ ≤ conePairing (submonoidEnd.coeffEqSupport _ (B.smulNegCoordinateFiltration W)) η
   curBound : η.ringHomEqSupport ≤ matrixZModRange p n σ + δ
   gen : ∀ j, UnivFilterCondition_2 p (y j) → ∀ v : SpecAlgebraicClosureCarrier, coneRev_3 p n (y j) σ - δ ≤ conePairing (submonoidEnd.coeffEqSupport _ (coneRev S n (y j) Z v)) η
   con : ∀ j, (∀ (i : Fin r) (l : ℕ), ∀ μ ∈ windowRange p, (∃ i' l', σ i' l' μ ≠ 0) →

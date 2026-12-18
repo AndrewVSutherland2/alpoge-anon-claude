@@ -26,7 +26,7 @@ theorem MatrixCastCondition.bkImpl {a b : subringInProof_9 g r ℝ} (h : MatrixC
   simpa [OptimalSubvarieties.bkImpl, sub_eq_add_neg] using ((h'.algebraicIndependentEqZero.mul j).mul h).add (((h.algebraicIndependentEqZero.mul j).mul h').smul (-1))
 end
 
-def SubIffTraceCondition (q Y : ℕ) (T : Pt (g + r)) : Prop := T ∈ detEqUniv g r ∧ (∃ t : matrixSymplecticGroup g ℤ, SubringIsHomogeneousOneData t ∧ MumfordTateBounds.IntermediateFieldMatrixSubmoduleData ⊤ t (rankLeMinpoly T) ∧
+def SubIffTraceCondition (q Y : ℕ) (T : Pt (g + r)) : Prop := T ∈ upperLeftSiegelDomain g r ∧ (∃ t : matrixSymplecticGroup g ℤ, SubringIsHomogeneousOneData t ∧ MumfordTateBounds.IntermediateFieldMatrixSubmoduleData ⊤ t (rankLeMinpoly T) ∧
   |(t * t).trace| ≤ Y) ∧ MatrixCastCondition ((q : ℝ) • morGt T) ∧ ∃ s, ssImpl T = matrixInProof_12 s ∧ MatrixCastCondition ((q : ℝ) • s)
 
 theorem powIdentity_83 {N : ℕ} {z : ℂ} (n : ℤ) (h : N * z = n) : ex z ^ N = 1 := by
@@ -139,7 +139,7 @@ theorem isSymmEqMatrix (l : submoduleFrame) {𝔩 lieInProof_138 : Lie (g + r)} 
     rw [cjImpl, nonsing_inv_nonsing_inv _ u, ← mul_assoc, mul_nonsing_inv_cancel_left _ _ u,
       mul_nonsing_inv_cancel_right _ _ u]).2.2 T h.1).2.1 h
   obtain ⟨triImpl, -, eq, -⟩ := (l.extInProof_23 g r _ h.1).2.2.1 lieInProof_138 (k _ h).2.1 (lieInProof_138.le_normalizer w)
-  have k2Impl := fun T (h : T ∈ detEqUniv g r) => ((l.extInProof_23 g r T h).2.1 _ _ _ triImpl).1
+  have k2Impl := fun T (h : T ∈ upperLeftSiegelDomain g r) => ((l.extInProof_23 g r T h).2.1 _ _ _ triImpl).1
   simp only [← eq w] at k2Impl
   refine ⟨triImpl.2.1, fun T hT => ?_, fun τ v s hs a => ?_⟩
   · have m := (k T hT).1

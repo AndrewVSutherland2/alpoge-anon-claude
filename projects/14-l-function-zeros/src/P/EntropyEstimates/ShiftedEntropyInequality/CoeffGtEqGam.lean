@@ -185,7 +185,7 @@ theorem coeffGtEqMatrix_2 (r : ℕ) :
 
 theorem matrixIsLt (r : ℕ) (v : Fin 3) {k l : Fin (r + 1)} (h : k < l) :
     (matrixInProof_317 (R := ℝ) r v * matrixInProof_19 r v) k l = 0 := by
-  have existsDenCast : (k : ℕ) < l := h
+  have argumentInProof_398 : (k : ℕ) < l := h
   have hl := l.isLt
   rcases taylorMul.finCasesInlEq v with ⟨t, ht⟩ | rfl
   · rw [taylorMul.matrixTaylor ht, taylorMul.taylorEqSqrt ht, taylorMul.coeffIdentity_289, if_neg (by omega)]

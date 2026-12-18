@@ -66,9 +66,9 @@ private lemma addSubgroupZmultiplesEq {K : Type} [Field K] (W : WeierstrassCurve
     rw [icoIffAddSubgroup hp hQ, icoIffAddSubgroup hp hP, hzmImpl]
   have hinj : ∀ R : W.toAffine.Point, addOrderOf R = p →
       Set.InjOn (· • R) (Finset.Ico 1 p : Set ℕ) := by
-    intro R hR k hk l hl existsDenCast
+    intro R hR k hk l hl argumentInProof_398
     rw [Finset.coe_Ico, Set.mem_Ico] at hk hl
-    exact nsmul_injOn_Iio_addOrderOf (x := R) (by rw [hR]; exact hk.2) (by rw [hR]; exact hl.2) existsDenCast
+    exact nsmul_injOn_Iio_addOrderOf (x := R) (by rw [hR]; exact hk.2) (by rw [hR]; exact hl.2) argumentInProof_398
   unfold icoTwoCubic
   congr 2
   rw [← Finset.prod_image (f := fun R => twoCubic W (R.xRep 0)) (hinj Q hQ),
@@ -124,8 +124,8 @@ private lemma vAddEqFinrank_2 {F : Type} [Field F] [NumberField F]
     simp
   have hx0 : w.valuation F (p : F) ≠ 0 := by simpa using hp.ne_zero
   have hx1 : w.valuation F (p : F) ≤ 1 := hvalImpl ▸ w.intValuation_le_one _
-  have differentiableOnEqExp := (WithZero.log_le_log hx0 one_ne_zero).mpr hx1
-  rw [WithZero.log_one] at differentiableOnEqExp
+  have argumentInProof_397 := (WithZero.log_le_log hx0 one_ne_zero).mpr hx1
+  rw [WithZero.log_one] at argumentInProof_397
   obtain ⟨k, hk⟩ : ∃ k : ℕ, vAdd w (p : F) = k :=
     ⟨(vAdd w (p : F)).toNat, (Int.toNat_of_nonneg (by simp only [vAdd]; omega)).symm⟩
   refine ⟨k, hk, ?_⟩

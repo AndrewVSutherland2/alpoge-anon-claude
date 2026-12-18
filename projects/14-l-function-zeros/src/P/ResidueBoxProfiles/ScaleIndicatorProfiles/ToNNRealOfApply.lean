@@ -58,7 +58,7 @@ private theorem maxLeSub_2 (X Y D : ℝ) (hD : 0 < D) : |max X 0 / D - max (Y / 
   calc |max (X / D) 0 - max (Y / D) 0| ≤ |X / D - Y / D| := abs_max_sub_max_le_abs _ _ _
     _ = |X - Y| / D := by rw [← sub_div, abs_div, abs_of_pos hD]
 
-private theorem maxMin_17 {a b c μ ν R l ρ η : ℝ} (ha : 0 < a) (hR : 0 < R) (hρ : R ≤ ρ) (hAlgebraMapNeZero : 0 ≤ l)
+private theorem maxMin_17 {a b c μ ν R l ρ η : ℝ} (ha : 0 < a) (hR : 0 < R) (hρ : R ≤ ρ) (argumentInProof_405 : 0 ≤ l)
     (logInProof_159 : l ≤ R) (hμν : μ ≤ ν) (hν : ν - μ ≤ 2 * η * μ) (hMulBound_49 : μ ≤ 3 * a) (hη : 0 ≤ η) :
     |(3 * a * (c + R * b / 2) + max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ) * (R / 2 - l)) -
       (3 * a * (c + R * b / 2) + max 0 (6 * min (a * b) ν - 3 * a * b - 2 * ν) * (R / 2 - l))| /
@@ -127,15 +127,15 @@ theorem ofApplyMatrix_2 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {ω : 
     (maxMin_17 ha hR hρ (Nat.cast_nonneg _) hSMembership_4 t2 hν hμ' hη.le)
 
 def toNNRealOfApply (h η β : ℝ) (r : ℕ) (k₀ : ℤ) (i : ℕ) : ProjectiveLineCones.FinSignTypeAttributeData (stepCount β r) := fun l j μ =>
-  Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η j μ +
+  Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l).of_applyInProof h η j μ +
     (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * centerScale h * interpDenominator β r * η)) μ else 0)
 
 theorem existsPolynomialMatrix (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {p n : ℕ} [Fact p.Prime] {lo : ℝ} (hlo : 2 ≤ lo)
     (hp : 3 * centerScale h ≤ p * lo) (hrn : r ≤ n) (hScIdentity_5 : lo ≤ h * Real.exp (k₀ * η))
     (hIooIdentity : ∀ μ ∈ expLog_3 h η k₀, μ ∈ ArithmeticProofFramework.PrimePowerModules.windowRange p) (i : ℕ) :
     ∃ L : PolynomialAPosMeasurableCondition p n, (L.a : ℝ) = centerScale h ∧ L.lo = lo ∧ L.polynomialInProof_4 = r ∧
-      L.b = (matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η ∧
-      L.c = (countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η ∧
+      L.b = (matrixInProof_86 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η ∧
+      L.c = (countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η ∧
       MeasurableSetPolynomialCondition L (expLog_3 h η k₀) ∧ ProjectiveLineCones.MeasurableConditionCondition n (toNNRealOfApply h η β r k₀ i) ∧
       (∀ l j μ, μ ∈ tailSet L.a → indicatorMatrixZMod (stepCount β r) L.a L.b L.c l j μ ≤ toNNRealOfApply h η β r k₀ i l j μ) ∧
       (∀ l j μ, μ ∉ tailSet L.a → toNNRealOfApply h η β r k₀ i l j μ = toNNRealOfApply h η β r k₀ i 0 j μ) ∧

@@ -12,16 +12,16 @@ open MixedShimura.S hiding vEqZero_6 addSubmonoidInProof existsEndIsPrimitiveRoo
 open PureShimuraBounds (A IsAlgebraicSubringCondition submoduleCompletion casesZero)
 variable {s : Sc} {n m : ℕ} {D : Datum n} {L' : LieLattice m} {α : Matrix (Fin m) (Fin n) ℚ} {β : Matrix (Fin n) (Fin m) ℚ} {y : MatrixMvPolynomialCondition n ℝ}
 
-theorem dEqZero_27 (a : InrInlCondition_2 D L' α β) (h : SubRelCondition D y) {d : MatrixMvPolynomialCondition n ℚ} (d0 : d ∈ G D ℚ 0) (q : α *ᵥ d = 0)
-    (k : (subgroupEquiv_4 D ℚ - β * α)ᵀ *ᵥ isKillingDistinct D.L ℚ *ᵥ d = 0) : d = 0 := by
-  have c : ∀ z ∈ G D ℚ 0, α *ᵥ z = 0 → ofRealIdentity_3 ℝ z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ ofRealIdentity_3 ℝ d = 0 := fun z p q => by
+theorem dEqZero_27 (a : InrInlCondition_2 D L' α β) (h : MixedShimura.Pure D y) {d : MatrixMvPolynomialCondition n ℚ} (d0 : d ∈ G D ℚ 0) (q : α *ᵥ d = 0)
+    (k : (subgroupEquiv_4 D ℚ - β * α)ᵀ *ᵥ killingMatrix D.L ℚ *ᵥ d = 0) : d = 0 := by
+  have c : ∀ z ∈ G D ℚ 0, α *ᵥ z = 0 → MixedShimura.cast ℝ z ⬝ᵥ killingMatrix D.L ℝ *ᵥ MixedShimura.cast ℝ d = 0 := fun z p q => by
     have := congrArg (dotProduct z) k
     rw [dotProduct_mulVec, vecMul_transpose, sub_mulVec, ← mulVec_mulVec, q, (subgroupEquivEqBinaryPolynomial_2 p).1, mulVec_zero, sub_zero] at this
     rw [← mvPolynomialIdentity_79, mvPolynomialIdentity_34]
-    simpa [dotProduct, MixedShimura.ofRealIdentity_3] using congrArg (Rat.cast : ℚ → ℝ) this
-  exact funext fun i => Rat.cast_eq_zero.1 (congrFun (a.zeroLocusGt (d := ofRealIdentity_3 ℝ d) h (generalLinearGroupMembership (Rat.castHom ℝ) d0)
+    simpa [dotProduct, MixedShimura.cast] using congrArg (Rat.cast : ℚ → ℝ) this
+  exact funext fun i => Rat.cast_eq_zero.1 (congrFun (a.zeroLocusGt (d := MixedShimura.cast ℝ d) h (generalLinearGroupMembership (Rat.castHom ℝ) d0)
     ((mvPolynomialIdentity_34 α d).trans (funext fun i => by simp [q])) (c D.w (finsuppStrictBound (R := ℚ)) (a.subringInProof_25 (R := ℚ))) (c d d0 q)) i)
-theorem existsDimSubgroupEquiv [u : submoduleInProof_25 s D.L 0] [CsImpl ℚ s D.w 0] [mulIdentity s m 0] [CsImpl ℚ s α 0] [CsImpl ℚ s β 20] (a : InrInlCondition_2 D L' α β) (h : SubRelCondition D y) :
+theorem existsDimSubgroupEquiv [u : submoduleInProof_25 s D.L 0] [CsImpl ℚ s D.w 0] [mulIdentity s m 0] [CsImpl ℚ s α 0] [CsImpl ℚ s β 20] (a : InrInlCondition_2 D L' α β) (h : MixedShimura.Pure D y) :
     ∃ β', CsImpl ℚ s β' 50 ∧ InrInlCondition_2 D L' α β' ∧ ∀ x z, ad D.L ℚ (β' *ᵥ x) *ᵥ β' *ᵥ z = β' *ᵥ ad L' ℚ x *ᵥ z := by
   have := u.dim
   have zeroLocusGt := @dEqZero_27 _ _ _ _ _ _ _ a h
@@ -34,14 +34,14 @@ theorem existsDimSubgroupEquiv [u : submoduleInProof_25 s D.L 0] [CsImpl ℚ s D
   generalize subgroupEquiv_4 D ℚ - β * α = Q at *
   have q0 : ∀ v, Q *ᵥ v ∈ G D ℚ 0 ∧ α *ᵥ Q *ᵥ v = 0 := fun v =>
     ⟨by rw [← q2Impl, ← mulVec_mulVec]; exact matrixEqZero_4 _, by rw [mulVec_mulVec, q1Impl, zero_mulVec]⟩
-  obtain ⟨N, _, q4Impl, d⟩ : ∃ N, CsImpl ℚ s N 30 ∧ Qᵀ * isKillingDistinct D.L ℚ * Q = Qᵀ * N ∧ ∀ v, Q *ᵥ v = 0 → v ⬝ᵥ N *ᵥ v = v ⬝ᵥ v :=
-    ⟨Qᵀ * isKillingDistinct D.L ℚ * Q + (1 - Qᵀ), ⟨integralBound s _⟩, by linear_combination (norm := noncomm_ring) q3Impl * (1 - isKillingDistinct D.L ℚ * Q), fun v e => by
+  obtain ⟨N, _, q4Impl, d⟩ : ∃ N, CsImpl ℚ s N 30 ∧ Qᵀ * killingMatrix D.L ℚ * Q = Qᵀ * N ∧ ∀ v, Q *ᵥ v = 0 → v ⬝ᵥ N *ᵥ v = v ⬝ᵥ v :=
+    ⟨Qᵀ * killingMatrix D.L ℚ * Q + (1 - Qᵀ), ⟨integralBound s _⟩, by linear_combination (norm := noncomm_ring) q3Impl * (1 - killingMatrix D.L ℚ * Q), fun v e => by
       simp [add_mulVec, sub_mulVec, ← mulVec_mulVec, e, dotProduct_mulVec v Qᵀ, vecMul_transpose]⟩
   replace d : N * N⁻¹ = 1 := mul_nonsing_inv _ (Ne.isUnit fun e => by
     obtain ⟨v, v0, e⟩ := exists_mulVec_eq_zero_iff.2 e
     refine v0 (dotProduct_self_eq_zero.1 ((d v (zeroLocusGt (q0 v).1 (q0 v).2 ?_)).symm.trans (by rw [e, dotProduct_zero])))
     rw [mulVec_mulVec, mulVec_mulVec, q4Impl, ← mulVec_mulVec, e, mulVec_zero])
-  have a' : InrInlCondition_2 D L' α ((1 - Q * N⁻¹ * Qᵀ * isKillingDistinct D.L ℚ) * β) := ⟨by simp [← Matrix.mul_assoc, Matrix.mul_sub, q1Impl, a.inv],
+  have a' : InrInlCondition_2 D L' α ((1 - Q * N⁻¹ * Qᵀ * killingMatrix D.L ℚ) * β) := ⟨by simp [← Matrix.mul_assoc, Matrix.mul_sub, q1Impl, a.inv],
     by simp [← Matrix.mul_assoc, Matrix.mul_sub, Matrix.sub_mul, q2Impl, a.b0Impl], a.ker, a.hom⟩
   refine ⟨_, ⟨integralBound s _⟩, a', fun x z => sub_eq_zero.1 (zeroLocusGt (sub_mem (addMembership_2 (j := 0) (k := 0) (a'.mvPolynomialMembership_19 x) (a'.mvPolynomialMembership_19 z)) (a'.mvPolynomialMembership_19 _)) ?_ ?_)⟩
   · rw [← mvPolynomialEqA α, ← mvPolynomialEqA (_ * β), mulVec_sub, a'.mvPolynomialIdentity_40, a'.mvPolynomialEqU, a'.mvPolynomialEqU, a'.mvPolynomialEqU, sub_self]
@@ -50,8 +50,8 @@ theorem existsDimSubgroupEquiv [u : submoduleInProof_25 s D.L 0] [CsImpl ℚ s D
   · rw [dotProduct_comm, dotProduct_mulVec, vecMul_transpose, ← neg_inj, ← vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, ← mvPolynomialEqA (_ * β),
       (a.existsMemPtsSubMembership (q0 v).1).1 (q0 v).2 _ (a'.mvPolynomialMembership_19 x)]
     simp
-  · rw [← mulVec_mulVec, mulVec_mulVec, mulVec_mulVec, show Qᵀ * isKillingDistinct D.L ℚ * (1 - Q * N⁻¹ * Qᵀ * isKillingDistinct D.L ℚ) = 0 by
-      linear_combination (norm := noncomm_ring) -(q4Impl * N⁻¹ + Qᵀ * d) * Qᵀ * isKillingDistinct D.L ℚ - q3Impl * isKillingDistinct D.L ℚ, zero_mulVec]
+  · rw [← mulVec_mulVec, mulVec_mulVec, mulVec_mulVec, show Qᵀ * killingMatrix D.L ℚ * (1 - Q * N⁻¹ * Qᵀ * killingMatrix D.L ℚ) = 0 by
+      linear_combination (norm := noncomm_ring) -(q4Impl * N⁻¹ + Qᵀ * d) * Qᵀ * killingMatrix D.L ℚ - q3Impl * killingMatrix D.L ℚ, zero_mulVec]
 
 theorem evalEqFderiv (x : SubmoduleFrameSubalgebraEmbGraphData) {F : ℕ → ℕ} (γ : submoduleCompletion F) : SubringCharZeroCondition (casesZero F) := by
   intro n D μ₀ h₀ g r B 𝔲 e f R ⟨smImpl, existsCastSubmatrix, ⟨sd, _⟩, c1, c2, _⟩
@@ -94,7 +94,7 @@ theorem evalEqFderiv (x : SubmoduleFrameSubalgebraEmbGraphData) {F : ℕ → ℕ
   refine ⟨n, ⟨fun i => primrecEqAdd e (β *ᵥ Pi.single i 1), fun i => primrecEqAdd e ((subgroupEquiv_4 D ℚ - β * e.α) *ᵥ Pi.single i 1), mvPolynomialInProof_22 μ, OptimalSubvarieties.rankLeMinpoly (e.σ μ).1,
     Fintype.linearIndependent_iff.2 fun c o => congrFun (?_ : c = 0), fun i j => ?_, fun _ => (idealSpanIdentity_4 e x _).2.1, fun _ => (idealSpanIdentity_4 e x _).2.1,
     fun _ => ⟨fun _ => z1Impl _ _ (a.mvPolynomialMembership_19 _), fun _ => z1Impl _ _ (z0 _)⟩, (vMembership_4 e m).1.1.2, (((x.G.f.coefficientNormInProof_4 g).1 _ (vMembership_4 e m).1.1.2).2.2.2.2 _).2 (mEqN fun φ => ?_)⟩,
-    (le_of_add_le_left existsCastSubmatrix).trans ((s.up (i := 0)).trans l), (subgroupEquivEval s _ _).trans l, fun i => c3Impl _ ⟨integralBound s _⟩, fun i => c3Impl _ ⟨integralBound s _⟩⟩
+    (le_of_add_le_left existsCastSubmatrix).trans ((s.up (i := 0)).trans l), (le_seq_of_le s _ _).trans l, fun i => c3Impl _ ⟨integralBound s _⟩, fun i => c3Impl _ ⟨integralBound s _⟩⟩
   · rw [smImpl] at o
     have := congrArg (e.α *ᵥ ·) (f (β *ᵥ c - mapDomainEqDegree D ℚ (β *ᵥ c) • D.w) (sub_mem (S := Submodule ℚ _) (a.mvPolynomialMembership_19 c) ((G D ℚ 0).smul_mem _ finsuppStrictBound)) ?_)
     · simpa [mulVec_sub, mulVec_smul, subringInProof_25 e, a.inv] using this

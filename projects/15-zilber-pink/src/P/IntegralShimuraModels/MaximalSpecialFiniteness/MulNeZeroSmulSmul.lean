@@ -11,7 +11,7 @@ theorem mulNeZeroSmulSmul_2 (u0 : U0Impl) (matrixMembership : FinrankValuationCo
   obtain ⟨⟨c, aevalMemSubmodule⟩, ⟨pb, fx⟩, fr⟩ := colIdentity
   obtain ⟨γ, g1, g2⟩ := gam matrixMembership T
   obtain ⟨k, hk, n⟩ := valueNeZero_89 c
-  obtain ⟨lt, hAlgebraMapNeZero_2, isUnitInProof_122⟩ := valuationDistinct_7 G pi
+  obtain ⟨lt, argumentInProof_406, isUnitInProof_122⟩ := valuationDistinct_7 G pi
   have p0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.2 G.1.ne_zero
   have ex : ∀ f, T.ev x (Φ f) = T.ev x f := fun f => by rw [pb, fx]
   have rNeEval := (rangeGam T m V p G x I τ c).1 aevalMemSubmodule
@@ -115,7 +115,7 @@ theorem mulNeZeroSmulSmul_2 (u0 : U0Impl) (matrixMembership : FinrankValuationCo
   obtain ⟨y, hy⟩ := (subringSubtype T m _ ((T.up A o).2.1 _ ((T.up A o).2.2 g⁻¹))).2 a (c.1.2.imp fun d e => ⟨e.1, fun z => by
     have i := integrableGt (m.optionEquivLeftEqZero d) (fMembership_2 le (prod_mem fun i _ => pow_mem (onePointSubfield m V i).2 _))
     have := mulMemNonunits isUnitInProof_122 (add_mem (matrixMembership_7 (evalMemMul _ i)) (sum_mem fun d (_ : d ∈ Finset.univ) => mul_mem (i (.single d.succ 1)) (hS d).1))
-    rw [sub_add_cancel, mul_div_cancel₀ _ hAlgebraMapNeZero_2, z, zero_sub, Valuation.map_neg] at this
+    rw [sub_add_cancel, mul_div_cancel₀ _ argumentInProof_406, z, zero_sub, Valuation.map_neg] at this
     exact this.ne e.2⟩)
   have y1Impl : ∀ f ∈ T.aevalEqU A, T.ev y f = a f := fun f h => (hy f fun b k => h b k.1).symm
   have coeffEqSign := fun f => ((leAntisymmFderivIdentity T m V p G).2 A f).1.1

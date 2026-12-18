@@ -11,8 +11,8 @@ open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic
 
 theorem pairCondition_3 (hF : PairLiftCondition) (G : ℕ → ℕ) (h : RegularConditionCondition G) :
     PairCondition_4 := by
-  intro P m k N f differentiableOnEqExp ε hε
-  obtain ⟨g₁, T, hb₁, hLogHeight_34⟩ := hF P m k N f differentiableOnEqExp
+  intro P m k N f argumentInProof_397 ε hε
+  obtain ⟨g₁, T, hb₁, hLogHeight_34⟩ := hF P m k N f argumentInProof_397
   obtain ⟨g, q, p, hg, hb, hfr, hpb, hq, hp⟩ :=
     mvPolynomialNeAeval_5 P T m k f ⌈1 / ε⌉₊ g₁ hb₁ hLogHeight_34
   obtain ⟨U, hU⟩ := logHeightBound_20 P m k f T hb.1.2.1 q p hq hp (G g)

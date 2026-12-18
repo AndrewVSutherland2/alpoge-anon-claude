@@ -64,12 +64,12 @@ private theorem jumpLeAck_10 (b : ℕ) : jump arithmeticGenus_10 b ≤ ack 12 (b
     _ ≤ ack 6 (ack 10 (b + 4)) := ack_mono_right 6 hsum
     _ ≤ ack 12 (b + 4) := (ack_ack_lt_ack_max_add_two 6 10 _).le
 
-private theorem valuationCondition_69 : ValuationCondition arithmeticGenus_10 := by
+private theorem valuationCondition_69 : IsGrowthFunction arithmeticGenus_10 := by
   refine ⟨fun a b hab => ?_, fun _ => le_rfl⟩
   unfold arithmeticGenus_10
   exact (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (by omega))
 
-private theorem jumpInProof_35 : ClosedConditionDimCondition 1 arithmeticGenus_10 (jump arithmeticGenus_10) :=
+private theorem jumpInProof_35 : JumpLift 1 arithmeticGenus_10 (jump arithmeticGenus_10) :=
   ⟨valuationCondition_69, fun b => by rw [Function.iterate_one]⟩
 
 private theorem boundedDegree {σ : Type} {P : MvPolynomial σ ℤ} {s s' : ℕ} (h : Bounded s P) (hs : s ≤ s') :

@@ -30,7 +30,7 @@ theorem powBoundInProof_5 {F : ℕ → ℕ} (g : submoduleCompletion F) {j n : �
 
 class mulIdentity (s : Sc) (n : ℕ) (j : outParam ℕ) : Prop where le : n ≤ s.mvPolynomialInProof_3 j
 variable {s : Sc} {i j k l m n : ℕ} {K α β γ σ τ υ ι E : Type}
-theorem subgroupEquivEval (s : Sc) (n k : ℕ) {j : ℕ} [h : mulIdentity s n j] (l : j ≤ k := by first | decide | omega) : n ≤ s.mvPolynomialInProof_3 k := h.le.trans (s.up l)
+theorem le_seq_of_le (s : Sc) (n k : ℕ) {j : ℕ} [h : mulIdentity s n j] (l : j ≤ k := by first | decide | omega) : n ≤ s.mvPolynomialInProof_3 k := h.le.trans (s.up l)
 namespace mulIdentity
 class NoIndexPriorityBleOutParamClass (b : Bool) : Prop where h : b = true
 instance : NoIndexPriorityBleOutParamClass (no_index true) := ⟨rfl⟩
@@ -41,11 +41,11 @@ instance instMulIdentity_6 {F R} {g : submoduleCompletion F} {b : IsLarge R} : m
 instance instMulIdentityStarIdentity {R : ℕ} {b : IsLarge R} : mulIdentity (starIdentity_4 k b) R 0 := ⟨le_rfl⟩
 section
 variable [a : mulIdentity s m i] [b : mulIdentity s n j]
-instance mul : mulIdentity s (m * n) (max i j + 1) := ⟨(mulLeMax (subgroupEquivEval s m _) (subgroupEquivEval s n _)).trans (s.mulEqDiagonal _ 1)⟩
-instance add : mulIdentity s (m + n) (max i j + 1) := ⟨le_trans (by nlinarith [subgroupEquivEval s m (max i j), subgroupEquivEval s n (max i j)]) ((idealLeValuationBound _).trans (s.mulEqDiagonal _ 1))⟩
-instance pow : mulIdentity s (m ^ n) (max i j + 1) := ⟨(derivIdealSheafIterate_pow_le ((subgroupEquivEval s m _).trans (Nat.le_add_right _ _)) ((subgroupEquivEval s n _).trans (Nat.le_add_right _ _))).trans
+instance mul : mulIdentity s (m * n) (max i j + 1) := ⟨(mulLeMax (le_seq_of_le s m _) (le_seq_of_le s n _)).trans (s.mulEqDiagonal _ 1)⟩
+instance add : mulIdentity s (m + n) (max i j + 1) := ⟨le_trans (by nlinarith [le_seq_of_le s m (max i j), le_seq_of_le s n (max i j)]) ((idealLeValuationBound _).trans (s.mulEqDiagonal _ 1))⟩
+instance pow : mulIdentity s (m ^ n) (max i j + 1) := ⟨(pow_le_of_le_add_two ((le_seq_of_le s m _).trans (Nat.le_add_right _ _)) ((le_seq_of_le s n _).trans (Nat.le_add_right _ _))).trans
   (s.mulEqDiagonal _ 1)⟩
-instance valuationBound : mulIdentity s (max m n) (max i j) := ⟨max_le (subgroupEquivEval s m _) (subgroupEquivEval s n _)⟩
+instance valuationBound : mulIdentity s (max m n) (max i j) := ⟨max_le (le_seq_of_le s m _) (le_seq_of_le s n _)⟩
 omit b
 instance cardEqAlgebraMap : mulIdentity s m.factorial (i + 1) := ⟨((Nat.factorial_le a.le).trans (isUnitFactorial _)).trans (s.mulEqDiagonal _ 1)⟩
 instance intermediateFieldGt : mulIdentity s (m - n) i := ⟨(Nat.sub_le _ _).trans a.le⟩

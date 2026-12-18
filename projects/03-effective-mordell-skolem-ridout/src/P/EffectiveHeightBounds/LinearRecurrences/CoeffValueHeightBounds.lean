@@ -68,7 +68,7 @@ theorem evalBoundInProof_14 {K : Type} [Field K] [NumberField K] {p : K[X]} {E h
   have hle := Finset.sum_le_sum htermImpl
   beta_reduce at hsum hle
   simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hle hsum
-  have differentiableOnEqExp : ((E : ℝ) + 1) * Real.log 2 ≤ (E : ℝ) + 1 :=
+  have argumentInProof_397 : ((E : ℝ) + 1) * Real.log 2 ≤ (E : ℝ) + 1 :=
     mul_le_of_le_one_right (by positivity) logLeOne_7
   unfold evalHeightBound
   push_cast at hle hsum ⊢
@@ -114,7 +114,7 @@ private theorem coeffLeCard_5 {K : Type} [Field K] [NumberField K]
     have h2 := mulLeAdd_69 (-(a : K)) ((∏ l ∈ S, (X - C (l : K))).coeff t)
     have h3 := formHeightLeM_2 (K := K) a
     have h4 := ih hS' t
-    have differentiableOnEqExp := logLeOne_7
+    have argumentInProof_397 := logLeOne_7
     linarith
 
 def interpCoeffHeightBound (n H : ℕ) : ℕ :=
@@ -196,7 +196,7 @@ theorem coeffBound_17 {K : Type} [Field K] [NumberField K] {q : K[X]} {n H : ℕ
   have hle := Finset.sum_le_sum htermImpl
   beta_reduce at hsum hle
   simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hle hsum
-  have differentiableOnEqExp : ((n : ℝ) + 1) * Real.log 2 ≤ (n : ℝ) + 1 :=
+  have argumentInProof_397 : ((n : ℝ) + 1) * Real.log 2 ≤ (n : ℝ) + 1 :=
     mul_le_of_le_one_right (by positivity) logLeOne_7
   unfold interpCoeffHeightBound
   push_cast at hle hsum ⊢

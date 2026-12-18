@@ -30,7 +30,7 @@ private lemma icoIdentity_31 {L : Type} [Field L] [CharZero L]
           RatFunc.C (icoInProof_3 A B p xs))) =
       (RatFunc.C α * RatFunc.X + RatFunc.C β) / (2 * ratFunc_24 A B) + ratFunc_33 A B h)
     (hΔ : 4 * A ^ 3 + 27 * B ^ 2 ≠ 0)
-    (hValueNeZero_15 : 4 * icoInProof_4 A p xs ^ 3 + 27 * icoInProof_3 A B p xs ^ 2 ≠ 0)
+    (argumentInProof_429 : 4 * icoInProof_4 A p xs ^ 3 + 27 * icoInProof_3 A B p xs ^ 2 ≠ 0)
     (hNeInProof : 2 * A * β - 3 * B * α ≠ 0) :
     (p : L) * (2 * icoInProof_4 A p xs * β' - 3 * icoInProof_3 A B p xs * α') * (4 * A ^ 3 + 27 * B ^ 2) =
       (2 * A * β - 3 * B * α) * (4 * icoInProof_4 A p xs ^ 3 + 27 * icoInProof_3 A B p xs ^ 2) := by
@@ -41,9 +41,9 @@ private lemma icoIdentity_31 {L : Type} [Field L] [CharZero L]
   set A' := icoInProof_4 A p xs with hA'
   set B' := icoInProof_3 A B p xs with hB'
   set G := I ^ 3 + RatFunc.C A' * I + RatFunc.C B' with hGdef
-  have rEqZero := valueNeZero_283 A B
+  have argumentInProof_438 := valueNeZero_283 A B
   obtain ⟨a, b, U, hU, hb⟩ := ratFunc_90 L A B α β hΔ
-  obtain ⟨a', b', U', hU', hb'⟩ := ratFunc_90 L A' B' α' β' hValueNeZero_15
+  obtain ⟨a', b', U', hU', hb'⟩ := ratFunc_90 L A' B' α' β' argumentInProof_429
   have hf : (RatFunc.C α * RatFunc.X + RatFunc.C β) / (2 * ratFunc_24 A B) =
       RatFunc.C a + RatFunc.C b * RatFunc.X +
         ratFunc_33 A B (Polynomial.aeval RatFunc.X U /
@@ -54,7 +54,7 @@ private lemma icoIdentity_31 {L : Type} [Field L] [CharZero L]
     have e := congrArg (Polynomial.aeval (RatFunc.X : RatFunc L)) hU
     simp only [map_add, map_mul, map_sub, Polynomial.aeval_C, Polynomial.aeval_X, map_pow,
       map_ofNat, RatFunc.algebraMap_eq_C] at e
-    have hf1 : RatFunc.X ^ 3 + RatFunc.C A * RatFunc.X + RatFunc.C B ≠ (0 : RatFunc L) := rEqZero
+    have hf1 : RatFunc.X ^ 3 + RatFunc.C A * RatFunc.X + RatFunc.C B ≠ (0 : RatFunc L) := argumentInProof_438
     have hc : Polynomial.aeval RatFunc.X U * (3 * RatFunc.X ^ 2 + RatFunc.C A) /
         (2 * (RatFunc.X ^ 3 + RatFunc.C A * RatFunc.X + RatFunc.C B)) *
         (2 * (RatFunc.X ^ 3 + RatFunc.C A * RatFunc.X + RatFunc.C B)) =
@@ -236,7 +236,7 @@ private lemma powerSeriesDerivative_6 {K : Type} [Field K] [CharZero K]
       27 * HahnSeries.ofPowerSeries ℤ K B ^ 2 ≠ 0 := by
     have := hne0 _ hΔ
     simpa [map_mul, map_add, map_pow, map_ofNat] using this
-  have hValueNeZero_15 : 4 * icoInProof_4 (HahnSeries.ofPowerSeries ℤ K A) p
+  have argumentInProof_429 : 4 * icoInProof_4 (HahnSeries.ofPowerSeries ℤ K A) p
         (fun k => HahnSeries.ofPowerSeries ℤ K (x k)) ^ 3 +
       27 * icoInProof_3 (HahnSeries.ofPowerSeries ℤ K A) (HahnSeries.ofPowerSeries ℤ K B) p
         (fun k => HahnSeries.ofPowerSeries ℤ K (x k)) ^ 2 ≠ 0 := by
@@ -262,7 +262,7 @@ private lemma powerSeriesDerivative_6 {K : Type} [Field K] [CharZero K]
     simpa [map_mul, map_sub, map_ofNat] using this
   have key := icoIdentity_31 ratFunc_92 ratFunc_90 ratFunc_89 ratFunc_84 (HahnSeries.ofPowerSeries ℤ K A)
     (HahnSeries.ofPowerSeries ℤ K B) _ _ _ _ p (by omega)
-    (fun k => HahnSeries.ofPowerSeries ℤ K (x k)) hN ratFuncRatFunc hBaseChangeEqAlgebraMap hValueNeZero_15 hHahnSeriesOfPowerSeries
+    (fun k => HahnSeries.ofPowerSeries ℤ K (x k)) hN ratFuncRatFunc hBaseChangeEqAlgebraMap argumentInProof_429 hHahnSeriesOfPowerSeries
   rw [← icoIdentity_32, ← icoIdentity_14] at key
   apply hinj
   simp only [map_mul, map_sub, map_add, map_pow, map_natCast, map_ofNat]

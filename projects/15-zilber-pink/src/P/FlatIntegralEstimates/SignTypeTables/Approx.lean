@@ -25,21 +25,21 @@ private theorem tNeZero_3 {n : ℕ} {t : FamElimInrDepNilData n → ℝ≥0} (β
   fun e => h (by simp [e])
 
 private theorem depInProof_64 (s : UltrafilterTendstoAtTopRepData) (h0 : IntegralIdentityLogCondition R τ 0) :
-    (s.M (V := Pt uniformOnInProof) R.n).ForAllDataInProof fun a => IntegralIdentityLogCondition R τ a.y ∧ a.ElimInrCondition_2 := by
+    (s.M (V := Pt IntSeq) R.n).ForAllDataInProof fun a => IntegralIdentityLogCondition R τ a.y ∧ a.ElimInrCondition_2 := by
   simp only [UltrafilterTendstoAtTopRepData.M, submoduleInProof_6.submoduleIffForAllData, submoduleInProof_6.atomIff, List.mem_map]
   refine ⟨⟨h0, Or.inl (tNeZero_3 none (by simp [UltrafilterTendstoAtTopRepData.integralIdentity]))⟩, ?_⟩
   rintro _ ⟨β, -, rfl⟩
   exact ⟨⟨h0, Or.inl (tNeZero_3 β (by simp [UltrafilterTendstoAtTopRepData.integralIdentity]))⟩, h0, Or.inr (tNeZero_3 β (by simp))⟩
 
 private theorem depInProof_57 (s : UltrafilterTendstoAtTopRepData) (h0 : IntegralIdentityLogCondition R τ 0) :
-    (s.idealMvPowerSeries (V := Pt uniformOnInProof) R.n).ForAllDataInProof fun a => IntegralIdentityLogCondition R τ a.y ∧ a.ElimInrCondition_2 := by
+    (s.idealMvPowerSeries (V := Pt IntSeq) R.n).ForAllDataInProof fun a => IntegralIdentityLogCondition R τ a.y ∧ a.ElimInrCondition_2 := by
   refine ⟨depInProof_64 s h0, ?_⟩
   simp only [submoduleInProof_6.forAllData, submoduleInProof_6.atomIff, List.mem_map]
   refine ⟨⟨h0, Or.inr (tNeZero_3 none (by simp [UltrafilterTendstoAtTopRepData.aevalEqRange]))⟩, ?_⟩
   rintro _ ⟨β, -, rfl⟩
   exact ⟨h0, Or.inl (tNeZero_3 β (by simp [UltrafilterTendstoAtTopRepData.integralIdentity]))⟩
 
-theorem UltrafilterTendstoAtTopRepData.depGt_7 (s : UltrafilterTendstoAtTopRepData) (h0 : IntegralIdentityLogCondition R τ 0) (hn : 0 < R.n) {x : IhCases (Pt uniformOnInProof)} (hx : x.SubringLamCondition ∧ x.IntegralIdentityLogCondition R τ) :
+theorem UltrafilterTendstoAtTopRepData.depGt_7 (s : UltrafilterTendstoAtTopRepData) (h0 : IntegralIdentityLogCondition R τ 0) (hn : 0 < R.n) {x : IhCases (Pt IntSeq)} (hx : x.SubringLamCondition ∧ x.IntegralIdentityLogCondition R τ) :
     (s.S R.n x).ForAllDataInProof fun a => IntegralIdentityLogCondition R τ a.y ∧ a.ElimInrCondition_2 := by
   obtain ⟨hok, hadm⟩ := hx
   cases x with
@@ -86,12 +86,12 @@ private theorem isLocalRingIffValuation_3 (i m : ℕ) : finrankBound i m 0 = 0 :
   funext l
   simp [finrankBound]
 
-private theorem relBound_49 (W : TightValInvCornerData X R τ) (s : UltrafilterTendstoAtTopRepData) (hn : 0 < R.n) (h0 : IntegralIdentityLogCondition R τ 0) {q : submoduleInProof_290 (Pt uniformOnInProof)}
+private theorem relBound_49 (W : TightValInvCornerData X R τ) (s : UltrafilterTendstoAtTopRepData) (hn : 0 < R.n) (h0 : IntegralIdentityLogCondition R τ 0) {q : submoduleInProof_290 (Pt IntSeq)}
     (hq : (q.1.ForAllDataInProof fun x => x.SubringLamCondition ∧ x.IntegralIdentityLogCondition R τ) ∧ q.2.ForAllDataInProof fun x => x.SubringLamCondition ∧ x.IntegralIdentityLogCondition R τ) {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ p in R.filterPrimes, |RealValuedLattice.rel (W.ev s q.1) (W.ev s q.2) -
       RealValuedLattice.rel (((q.1.map (IhCases.map (finrankBound p.1 _))).accCard (s.S R.n)).eval (prodGt_2 (W.ζ p) (W.E p) (W.σ p)))
         (((q.2.map (IhCases.map (finrankBound p.1 _))).accCard (s.S R.n)).eval (prodGt_2 (W.ζ p) (W.E p) (W.σ p)))| ≤ δ := by
-  have hallImpl : ∀ x : submoduleInProof_6 (IhCases (Pt uniformOnInProof)), x.ForAllDataInProof (fun x => x.SubringLamCondition ∧ x.IntegralIdentityLogCondition R τ) →
+  have hallImpl : ∀ x : submoduleInProof_6 (IhCases (Pt IntSeq)), x.ForAllDataInProof (fun x => x.SubringLamCondition ∧ x.IntegralIdentityLogCondition R τ) →
       (x.accCard (s.S R.n)).ForAllDataInProof fun a => IntegralIdentityLogCondition R τ a.y ∧ a.ElimInrCondition_2 :=
     fun x hx => submoduleInProof_6.ForAllDataInProof.accCard (fun _ ha => s.depGt_7 h0 hn ha) hx
   filter_upwards [Metric.tendsto_nhds.1 (W.red _ _ (hallImpl _ hq.1) (hallImpl _ hq.2)) δ hδ] with p hp
@@ -99,7 +99,7 @@ private theorem relBound_49 (W : TightValInvCornerData X R τ) (s : UltrafilterT
   rw [abs_sub_comm]
   exact hp.le
 
-theorem TightValInvCornerData.approx (W : TightValInvCornerData X R τ) (hD : SubmoduleForAllDataCondition_2 X D) (hn : 0 < R.n) (h0 : IntegralIdentityLogCondition R τ 0) (𝒲 : List (submoduleInProof_290 (Pt uniformOnInProof)))
+theorem TightValInvCornerData.approx (W : TightValInvCornerData X R τ) (hD : SubmoduleForAllDataCondition_2 X D) (hn : 0 < R.n) (h0 : IntegralIdentityLogCondition R τ 0) (𝒲 : List (submoduleInProof_290 (Pt IntSeq)))
     (defaultInProof_2 : ∀ q ∈ 𝒲, (q.1.ForAllDataInProof fun x => x.SubringLamCondition ∧ x.IntegralIdentityLogCondition R τ) ∧ q.2.ForAllDataInProof fun x => x.SubringLamCondition ∧ x.IntegralIdentityLogCondition R τ) {η : ℝ} (hη : 0 < η) :
     ∃ s : UltrafilterTendstoAtTopRepData, ∀ᶠ p in R.filterPrimes, ∃ ℓ > 0, ∀ q ∈ 𝒲,
       |RealValuedLattice.rel (W.ev s q.1) (W.ev s q.2) - ℓ * D p.2 R.n (s.N * W.σ p)

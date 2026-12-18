@@ -47,7 +47,7 @@ theorem submoduleMembership_84 {A : Type} (Y : Set A) (S : (A → ℂ) → Prop)
   exact ⟨c, fun y hy => (congrFun e ⟨y, hy⟩).symm.trans (by simp)⟩
 
 theorem mulMemSubmodule_3 (cn : BasisAevalIdentityCondition) (mulBoundInProof : SubalgebraCastGtCondition) (lv : F.MemCongruenceSubgroupIff) : SubMembershipRelIndexCondition_2 := fun D M w d Γ le _ ixImpl dim sep => by
-  have auImpl : ∀ g : D.subMembership M, ArithmeticActionCondition_2 D.L D.y₀ g.1 := fun g => (((lv D M).1 g.1).1 g.2).1
+  have auImpl : ∀ g : D.subMembership M, IsAut D.L D.y₀ g.1 := fun g => (((lv D M).1 g.1).1 g.2).1
   obtain ⟨m, minpolyIdentity, f, a, li, b⟩ := submoduleMembership_84 D.X (fun φ => φ ∈ D.castGtDet ∧ matrixInProof_18 D Γ w φ) d fun n f a b => dim n f (fun i =>
     let ⟨⟨p, B, c, q⟩, l⟩ := a i
     ⟨⟨p, B, c, fun y hy => q y hy.1⟩, fun γ hγ _ y hy => l γ hγ y hy.1⟩) b
@@ -121,10 +121,10 @@ theorem existsMatrix_33 (valueEqZero_11 : FinrankSubmoduleCondition) {r m j n c 
   have := nn n 0 (by omega)
   have := nn r 2 (by omega)
   have := nn m 2 (by omega)
-  have : mulIdentity (cardGt factorialBoundIdentity) (N * (j + 1)) 2 := have := nn j 0 (by omega); have := nn N 0 (by omega); ⟨subgroupEquivEval _ _ _⟩
+  have : mulIdentity (cardGt factorialBoundIdentity) (N * (j + 1)) 2 := have := nn j 0 (by omega); have := nn N 0 (by omega); ⟨le_seq_of_le _ _ _⟩
   have := nn j 2 (by omega)
   have := nn N 2 (by omega)
-  have : mulIdentity (cardGt factorialBoundIdentity) c 9 := ⟨t1.trans (subgroupEquivEval _ _ _)⟩
+  have : mulIdentity (cardGt factorialBoundIdentity) c 9 := ⟨t1.trans (le_seq_of_le _ _ _)⟩
   have l1 : Fintype.card (subringInProof_17 (Fin r ⊕ Option (Fin m)) (N * (j + 1))) ≤ A 1 b := containsSpecialLinearIntermediate factorialBoundIdentity _
   have l2Impl : N.factorial ^ c ≤ A 1 b := containsSpecialLinearIntermediate factorialBoundIdentity _
   have expLeNorm : Fintype.card (Fin r ⊕ Option (Fin m)) * (N * (j + 1)) ≤ A 1 b := containsSpecialLinearIntermediate factorialBoundIdentity _

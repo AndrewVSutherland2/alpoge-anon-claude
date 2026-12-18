@@ -115,7 +115,7 @@ theorem equivIdentity_11 {A : ArithmeticGaussianGeometry} {ι κ n : Type} [Fint
   rw [← h]
   exact WordSumSumSumCommTheory.submatrixIdentity_10 _ _ _ _
 
-section NumberFieldLogHeightCondition
+section ShiftParameterBounds
 variable {ι κ n : Type} [Fintype ι] [Fintype κ] [Fintype n] [DecidableEq n]
 
 theorem leAntisymmSupLeEq_3 [Nonempty n] (g : Matrix κ ι ℤ) : maxEntryNatAbs (matrixInProof_109 n g) = maxEntryNatAbs g := by
@@ -161,7 +161,7 @@ theorem cardIdentity_50 (g : Matrix κ ι ℤ) : logRowSupportCost (matrixInProo
   rw [Fintype.sum_prod_type, Finset.mul_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   simp only [hc, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-end NumberFieldLogHeightCondition
+end ShiftParameterBounds
 
 section LamInsertRangeParData
 variable {A : ArithmeticGaussianGeometry} {𝔽 : Type} [Field 𝔽] [NumberField 𝔽] {ω : Basis (Fin (finrank ℚ 𝔽)) ℤ (𝓞 𝔽)}
@@ -336,7 +336,7 @@ theorem degBoundInProof_16 {ι : Type} [Fintype ι] (g : Matrix ι ι (𝓞 𝔽
     push_cast
     ring
   have hLogNonneg : 0 ≤ Real.log (maxEntryNatAbs (matrixInProof_597 ω g)) := Real.log_natCast_nonneg _
-  have differentiableOnEqExp := logBound_122 good g c hc
+  have argumentInProof_397 := logBound_122 good g c hc
   have hmgImpl := cardBound_11 (matrixInProof_597 ω g)
   simp only [Fintype.card_prod, Fintype.card_fin, Nat.cast_mul] at hmgImpl
   have hm : 0 ≤ m := Nat.cast_nonneg _
@@ -347,7 +347,7 @@ theorem degBoundInProof_16 {ι : Type} [Fintype ι] (g : Matrix ι ι (𝓞 𝔽
   have hs : Real.log D ≤ s := by nlinarith [sq_nonneg (Real.log D + 1 / 2)]
   have hprodImpl : FiniteMassSubmoduleSystem.rank X * Real.log (maxEntryNatAbs (matrixInProof_597 ω g)) ≤
       m * D * (c + 8 * s + cfInProof 𝔽) :=
-    mul_le_mul hlg differentiableOnEqExp hLogNonneg (by positivity)
+    mul_le_mul hlg argumentInProof_397 hLogNonneg (by positivity)
   have hMLeD : 0 ≤ m * D := by positivity
   have hAddEqAddMul_2 : logRowSupportCost (matrixInProof_597 ω g) ≤ m * D * (Real.log (1 + m) + s) := by
     have h2 : Real.log (1 + m) + Real.log D ≤ Real.log (1 + m) + s := by linarith

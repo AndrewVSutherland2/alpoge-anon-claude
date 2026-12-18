@@ -40,9 +40,9 @@ open scoped Classical
 theorem hrowsSubmatrixDet : SpanValCondition := by
   intro hrows k J _ _ r v A ω hvImpl hω
   choose finiteIndexInProof_32 hPolynomialEqZero_4 using hω
-  have hValueNeZero_18 : ∀ j, 0 ≤ ω j := fun j => by rw [hPolynomialEqZero_4 j]; exact v.nonneg _
+  have argumentInProof_431 : ∀ j, 0 ≤ ω j := fun j => by rw [hPolynomialEqZero_4 j]; exact v.nonneg _
   obtain ⟨-, hR⟩ := hrows k J r A
-  obtain ⟨-, hle, -, regularOnAlgebraMap_2, -⟩ := hR v ω hValueNeZero_18
+  obtain ⟨-, hle, -, regularOnAlgebraMap_2, -⟩ := hR v ω argumentInProof_431
   have hm : ∃ c, submatrixDet v A ω = v c := by
     rcases regularOnAlgebraMap_2 with ⟨σ, hσ⟩ | h0
     · refine ⟨(A.submatrix id σ).det * ∏ j, finiteIndexInProof_32 (σ j), ?_⟩
@@ -117,7 +117,7 @@ theorem hrowsSubmatrixDet : SpanValCondition := by
       have hPosOfMulPosRightIdentity : 0 < ∏ j ∈ univ.erase l, ω (σ j) := by
         have h3 : 0 < v B.det * ∏ j, ω (σ j) := hσ ▸ hpos
         rw [hP] at h3
-        exact pos_of_mul_pos_right (pos_of_mul_pos_right h3 hValuationPolynomial.le) (hValueNeZero_18 _)
+        exact pos_of_mul_pos_right (pos_of_mul_pos_right h3 hValuationPolynomial.le) (argumentInProof_431 _)
       have h1 : submatrixUpdateCol v A ω p (σ, l) ≤ t * (v B.det * ∏ j, ω (σ j)) :=
         (le_ciSup (Finite.bddAbove_range _) (σ, l)).trans hsup
       rw [submatrixUpdateCol, hP] at h1

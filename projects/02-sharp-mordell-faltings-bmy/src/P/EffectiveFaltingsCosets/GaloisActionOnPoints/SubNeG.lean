@@ -19,8 +19,8 @@ noncomputable section
 namespace Corollaries.LogCotangent.GPointConditionCondition_3
 open MvPolynomial Arithmetic.V.EffectiveForm
 
-theorem subNeG (tInProof_3 : PointGeneratesCondition) (dualNumber_36 : PointLamCondition) {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G')
-    (hJ' : ClosedConditionDimCondition 1 G' G'') (hT : BallEtaleSizedIteratesData G) (logMax_19 : CharZeroCardCondition_2 G G') (argumentInProof_3 : MvPolynomialCardCondition_14 G) (hLogBound_47 : PointCondition_3 G)
+theorem subNeG (tInProof_3 : PointGeneratesCondition) (dualNumber_36 : PointLamCondition) {G G' G'' : ℕ → ℕ} (hJImpl : JumpLift 1 G G')
+    (hJ' : JumpLift 1 G' G'') (hT : BallEtaleSizedIteratesData G) (logMax_19 : CharZeroCardCondition_2 G G') (argumentInProof_3 : MvPolynomialCardCondition_14 G) (hLogBound_47 : PointCondition_3 G)
     (submoduleFrame_2 : PointCardCondition G) (hdescInProof_3 : CharZeroIsAlgClosedCondition_51 G) (S : UltrafilterTendstoTendstoCharZero) (g : ℕ) (θ : S.k) (hS : S.GenCardCondition g θ)
     (Ω : Type) [Field Ω] [Algebra S.k Ω] [Algebra S.E Ω] [IsScalarTower S.k S.E Ω]
     (P : S.G.Point Ω) (o : Fin (S.r + 1)) (ξ : Fin (S.r + 1) → Ω) (T : Finset (Fin (S.r + 1)))
@@ -33,8 +33,8 @@ theorem subNeG (tInProof_3 : PointGeneratesCondition) (dualNumber_36 : PointLamC
   have : CharZero S.E := charZero_of_injective_algebraMap (algebraMap S.k S.E).injective
   have : Algebra.IsAlgebraic ℚ S.E := Algebra.IsAlgebraic.trans ℚ S.k S.E
   have : IsAlgClosed S.E := IsAlgClosure.isAlgClosed S.k
-  have hG : ValuationCondition G := hJImpl.1
-  have hG' : ValuationCondition G' := hJ'.1
+  have hG : IsGrowthFunction G := hJImpl.1
+  have hG' : IsGrowthFunction G' := hJ'.1
   have hGG' : ∀ b, G b ≤ G' b := fun b => (hG.xLeJump b).trans (by simpa using hJImpl.2 b)
   obtain ⟨_, ⟨hIntermediateFieldEqTop_11, hμ, -, hrgImpl, -, hLe_66, -, -⟩, -⟩ := id hS
   set n := Φ.natDegree with denInProof_13
@@ -56,17 +56,17 @@ theorem subNeG (tInProof_3 : PointGeneratesCondition) (dualNumber_36 : PointLamC
     rw [Fintype.card_coe]; exact (Finset.card_le_univ T').trans hcmImpl
   have hCardEqBy_92 : 2 * Fintype.card (Option (Fin Ψ.p × Fin S.ω.g ⊕ Fin (n + 1) × Fin (S.r + 1))) + g ≤ G'^[6] g := by
     rw [hCardEqHbound]
-    have h1 : Ψ.p * S.ω.g ≤ G'^[1] g := hG'.mulLeMax (i := 0) hpg hLe_66
+    have h1 : Ψ.p * S.ω.g ≤ G'^[1] g := hG'.mul_le_iterate_succ (i := 0) hpg hLe_66
     have h2 : (n + 1) * (S.r + 1) ≤ G'^[2] g :=
-      hG'.mulLeMax (i := 1) (by have := hG'.addLeMax 1 g; omega) (by have := hG'.addLeMax 1 g; omega)
-    have h3 : Ψ.p * S.ω.g + (n + 1) * (S.r + 1) ≤ G'^[3] g := hG'.add_memInProof (hG'.up h1 (by norm_num)) h2
+      hG'.mul_le_iterate_succ (i := 1) (by have := hG'.add_le_iterate 1 g; omega) (by have := hG'.add_le_iterate 1 g; omega)
+    have h3 : Ψ.p * S.ω.g + (n + 1) * (S.r + 1) ≤ G'^[3] g := hG'.add_le_iterate_succ (hG'.up h1 (by norm_num)) h2
     have h4 : Ψ.p * S.ω.g + (n + 1) * (S.r + 1) + 1 ≤ G'^[4] g :=
-      hG'.add_memInProof h3 (by have := hG'.addLeMax 3 g; omega)
+      hG'.add_le_iterate_succ h3 (by have := hG'.add_le_iterate 3 g; omega)
     have h5 : 2 * (Ψ.p * S.ω.g + (n + 1) * (S.r + 1) + 1) ≤ G'^[5] g :=
-      hG'.mulLeMax (by have := hG'.addLeMax 4 g; omega) h4
-    exact hG'.add_memInProof h5 (hG'.bLePow 5 g)
+      hG'.mul_le_iterate_succ (by have := hG'.add_le_iterate 4 g; omega) h4
+    exact hG'.add_le_iterate_succ h5 (hG'.le_iterate 5 g)
   have hmBImpl : m ≤ G'^[7] g := by
-    have h1 := hG.bLePow 50 m
+    have h1 := hG.le_iterate 50 m
     have h2 : G' (2 * Fintype.card (Option (Fin Ψ.p × Fin S.ω.g ⊕ Fin (n + 1) × Fin (S.r + 1))) + g) ≤
         G'^[7] g := by
       have := hG'.1 hCardEqBy_92
@@ -83,15 +83,15 @@ theorem subNeG (tInProof_3 : PointGeneratesCondition) (dualNumber_36 : PointLamC
   have hbound : ∀ k, k ≤ 80 → G^[k] m ≤ G'' g := by
     intro k hk
     have h1 : G^[k] m ≤ G'^[k + 7] g := by
-      rw [Function.iterate_add_apply]; exact (hiterImpl k m).trans (hG'.powLeSize le_rfl hmBImpl)
+      rw [Function.iterate_add_apply]; exact (hiterImpl k m).trans (hG'.iterate_mono le_rfl hmBImpl)
     have h2 : G'^[k + 7] g ≤ Arithmetic.V.EffectiveForm.jump G' g :=
-      hG'.powLeJump_2 (by have := hG'.addLeMax 99 g; have := hG'.bLePow 99 g; omega)
+      hG'.powLeJump_2 (by have := hG'.add_le_iterate 99 g; have := hG'.le_iterate 99 g; omega)
     exact h1.trans (h2.trans (by simpa using hJ'.2 g))
   have hrel : ∀ h : MvPolynomial _ ℤ, Bounded (G^[50] m) h → aeval Xb h = 0 → aeval W h = 0 :=
     fun h hb h0 => by_contra fun hNeInProof => hAevalNeZero_3 h hb hNeInProof h0
   have hAlgebraicIndependentEqHbasis : AlgebraicIndependent S.E fun t : T' => W t := hbasis.1
   have hAlgebraicIndependentEqRestrict : AlgebraicIndependent ℚ fun t : T' => W t := (S.algebraicIndependentIff _).1 hAlgebraicIndependentEqHbasis
-  have hPowIdentity_841 : g ≤ G^[50] m := hAddEqLeTrans_2.trans (hG.bLePow 50 m)
+  have hPowIdentity_841 : g ≤ G^[50] m := hAddEqLeTrans_2.trans (hG.le_iterate 50 m)
   have hAlgebraMapIdentity_22 : W none = algebraMap S.k Ω₁ θ := by
     rw [algebraMapIdentity_221 W Xb hspec hrel none (by
       obtain ⟨μ, hμ0, arithmeticEffectiveForm_60, hAevalGt_4⟩ := hμ
@@ -107,7 +107,7 @@ theorem subNeG (tInProof_3 : PointGeneratesCondition) (dualNumber_36 : PointLamC
   have hwo : S.ω.AevalCondition o w := aevalCondition_2 S Ψ.sized.1 hgen.1
   have hPrimrecSuccEqZero_3 : ∀ i, S.ω.AevalCondition o fun l => Xb (evalEqUniv i l) := fun i => mapOneMapZeroGt S (σ ^ (i : ℕ)) hwo
   have isOpenInProof_31 : ∀ i, S.ω.AevalCondition o fun l => W (evalEqUniv i l) := fun i =>
-    aevalConditionGt S hS W Xb (by have := hG.addLeMax 50 m; omega) hrel none hAlgebraMapIdentity_22 rfl (evalEqUniv i) (hPrimrecSuccEqZero_3 i)
+    aevalConditionGt S hS W Xb (by have := hG.add_le_iterate 50 m; omega) hrel none hAlgebraMapIdentity_22 rfl (evalEqUniv i) (hPrimrecSuccEqZero_3 i)
   have hPointIdentity_4 : ∀ i, ∃ Z : S.G.Point Ω₁, Z.SrcCompatAevalIffTgtData fun l => W (evalEqUniv i l) := fun i =>
     LogForms.Point.existsPoint S.homogeneous (isOpenInProof_31 i).2.2 ⟨o, (isOpenInProof_31 i).1, by rw [(isOpenInProof_31 i).2.1]; exact one_ne_zero⟩
   choose Pt hEvalGtElim using hPointIdentity_4
@@ -186,10 +186,10 @@ theorem subNeG (tInProof_3 : PointGeneratesCondition) (dualNumber_36 : PointLamC
   refine ⟨mvPolynomialGtEval, M, hxq, hM0Impl, hMdImpl.trans ?_, hMq⟩
   have hMatrixBound_9 : Fintype.card (Fin n × Fin Ψ.p) ≤ G^[1] m := by
     rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]
-    exact hG.mulLeMax (i := 0) (hng.trans hAddEqLeTrans_2) (hpg.trans hAddEqLeTrans_2)
+    exact hG.mul_le_iterate_succ (i := 0) (hng.trans hAddEqLeTrans_2) (hpg.trans hAddEqLeTrans_2)
   have h1 : G (Fintype.card (Fin n × Fin Ψ.p)) ≤ G^[30] m := hG.up (hG.powBoundInProof_4 hMatrixBound_9) (by norm_num)
   have h2 : G (Fintype.card (Fin n × Fin Ψ.p)) + G^[30] m ≤ G'' g :=
-    (hG.add_memInProof h1 le_rfl).trans (hbound 31 (by norm_num))
+    (hG.add_le_iterate_succ h1 le_rfl).trans (hbound 31 (by norm_num))
   exact (Nat.factorial_mul_factorial_dvd_factorial_add _ _).trans (Nat.factorial_dvd_factorial h2)
 
 end Corollaries.LogCotangent.GPointConditionCondition_3

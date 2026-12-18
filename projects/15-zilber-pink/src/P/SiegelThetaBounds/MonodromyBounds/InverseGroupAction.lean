@@ -28,7 +28,7 @@ theorem bLePow_2 {B : ℝ} (hB : 2 ≤ B) (c : ℕ) : B ≤ B ^ (c + 1) := le_se
 section
 variable (lv : F.MemCongruenceSubgroupIff)
 include lv
-theorem subgroupEquiv_2 (γ : D.subMembership 3) : ArithmeticActionCondition_2 D.L D.y₀ γ.1 := (((lv D 3).1 _).1 γ.2).1
+theorem subgroupEquiv_2 (γ : D.subMembership 3) : IsAut D.L D.y₀ γ.1 := (((lv D 3).1 _).1 γ.2).1
 theorem arithmeticActionEqSpanInsert (γ : D.subMembership 3) (x : MatrixMvPolynomialCondition D.n ℝ) : ad D.L ℝ (arithmeticAction γ.1 x) = spanInsert γ.1.1 * ad D.L ℝ x * spanInsert γ⁻¹.1.1 := idealIdentityIdentity_5 (subgroupEquiv_2 lv γ) x
 theorem spanInsertIdentity_2 (γ δ : D.subMembership 3) (a b : MatrixMvPolynomialCondition D.n ℝ) (y : FlipCondition D.n ℤ) :
     spanInsert γ.1.1 * Dd (arithmeticAction γ⁻¹.1 a) (arithmeticAction δ⁻¹.1 b) (spanInsert y) * spanInsert δ⁻¹.1.1 = Dd a b (spanInsert (γ.1.1 * y * δ⁻¹.1.1)) := by

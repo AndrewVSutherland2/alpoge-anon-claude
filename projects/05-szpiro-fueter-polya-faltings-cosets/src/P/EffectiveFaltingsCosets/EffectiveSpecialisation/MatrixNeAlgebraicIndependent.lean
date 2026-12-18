@@ -68,7 +68,7 @@ theorem matrixNeAlgebraicIndependent {K : Type} [Field K] [CharZero K] (hK : (�
   let w : Fin p → Fin n → K := fun i j => W i (aevalEqPolynomial j)
   have hspanImpl : Submodule.span K (Set.range w) = ⊤ := by
     by_contra h
-    obtain ⟨f, rEqZero, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 h)
+    obtain ⟨f, argumentInProof_438, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 h)
     let c : Fin n → K := fun j => f fun k => if j = k then 1 else 0
     have hD : ∑ j, c j • aevalEqPolynomial j = 0 := by
       refine hinj _ fun i => ?_
@@ -79,7 +79,7 @@ theorem matrixNeAlgebraicIndependent {K : Type} [Field K] [CharZero K] (hK : (�
       refine Finset.sum_congr rfl fun j _ => ?_
       simp [w, c, mul_comm]
     have hc : ∀ j, c j = 0 := Fintype.linearIndependent_iff.1 aevalEqPolynomial.linearIndependent c hD
-    apply rEqZero
+    apply argumentInProof_438
     refine LinearMap.ext fun x => ?_
     rw [LinearMap.pi_apply_eq_sum_univ, LinearMap.zero_apply]
     simp [show ∀ j, (f fun k => if j = k then (1 : K) else 0) = 0 from hc]

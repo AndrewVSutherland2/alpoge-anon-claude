@@ -308,10 +308,10 @@ theorem mvPolynomialEqIsHomogeneous {F ι κ : Type} [Field F] [NumberField F] [
     have hsum : ∑ kkImpl, logHeight (w kkImpl) ≤ s * S := by
       calc ∑ kkImpl, logHeight (w kkImpl) ≤ ∑ logHeightSumLeSum : Fin s, S := Finset.sum_le_sum fun kkImpl _ => derivationInProof_133 kkImpl
         _ = s * S := by simp
-    have differentiableOnEqExp := logLePow_74 hs1
+    have argumentInProof_397 := logLePow_74 hs1
     rw [totalWeight_eq_finrank]
     have : (finrank ℚ F : ℝ) * Real.log (s.factorial * 2) ≤ finrank ℚ F * s ^ 2 :=
-      mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)
+      mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)
     linarith
   let a : κ → MvPolynomial ι F := fun k =>
     ∑ i, if (J i).1 = k then monomial ((J i).2 : ι →₀ ℕ) (u i) else 0

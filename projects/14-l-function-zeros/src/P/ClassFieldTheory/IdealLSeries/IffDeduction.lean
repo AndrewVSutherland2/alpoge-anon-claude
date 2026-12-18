@@ -59,7 +59,7 @@ private theorem idealAbsNorm_13 (hhk : NumberFieldDifferentiableCondition) (c d 
   obtain ⟨A1, extInProof_46, hAckMembership_2, hA1⟩ := mulEqExp (NumberFieldToFunIdealModulusData.ackMembership K) T hT
   have hBallMembership : ∀ s : ℂ, 1 < s.re → AdImpl s * d.lSeriesCoeff s = A1 s * dedekindZeta K s := by
     intro s hs
-    rw [gam_3 s hs, ← NumberFieldToFunIdealModulusData.ackMembershipEqDedekindZeta (K := K) s, hA1 s hs]
+    rw [gam_3 s hs, ← NumberFieldToFunIdealModulusData.lSeries_trivial_eq_dedekindZeta (K := K) s, hA1 s hs]
     congr 2
     funext n
     by_cases hn : ∀ ℓ ∈ T, ¬ ℓ ∣ n

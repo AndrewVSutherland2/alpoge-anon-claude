@@ -26,12 +26,12 @@ theorem leftNeZeroOfMulKey (hH : MatrixZModIsHomogeneousCondition) (hS : NatDegr
 theorem natDegreeBound_39 (hS : CastRingHomSeparableCondition_16) (h3 : CastRingHomSeparableCondition_18) (hW : IccCardCondition) {f : ℤ[X]}
     (hsep : (f.map (Int.castRingHom ℚ)).Separable) (hr : 1 ≤ f.natDegree) {A : ℝ}
     (hL : NatDegreeCastRingHomCondition (3 * f.natDegree) (1 / 4) A) :
-    ∃ C : ℝ, ∀ X : ℕ, (heightOneSpectrumValuation_4 f X : ℝ) ≤ C * (X : ℝ) ^ (1 - powerSavingExponent f.natDegree A) := by
+    ∃ C : ℝ, ∀ X : ℕ, (largePrimeSquareCount f X : ℝ) ≤ C * (X : ℝ) ^ (1 - powerSavingExponent f.natDegree A) := by
   obtain ⟨l₀, hl⟩ := hS f hsep
   obtain ⟨M, hM⟩ := h3 f A l₀ hsep hr hL hl
   have hη : 0 < powerSavingExponent f.natDegree A := by unfold powerSavingExponent; positivity
   have hLe_52 : powerSavingExponent f.natDegree A ≤ 1 / 2 := (hArithmeticEqBy hr).trans (by norm_num)
-  obtain ⟨C, hC⟩ := hW (EvalPrimeCondition f) _ l₀ M hη hLe_52 hM
+  obtain ⟨C, hC⟩ := hW (HasLargePrimeSquareDivisor f) _ l₀ M hη hLe_52 hM
   exact ⟨C, fun X => hC X⟩
 where
   hArithmeticEqBy {r : ℕ} {A : ℝ} (hr : 1 ≤ r) : powerSavingExponent r A ≤ 1 / 8 := by
@@ -45,7 +45,7 @@ theorem natDegreeBound_32 (hH : MatrixZModIsHomogeneousCondition) (hS : NatDegre
     (hT : MvPolynomialIsCoprimeCondition) (hR : IsCoprimeAbcStatementCondition) (hQ : ArithmeticLogDiscrCondition) (extInProof_4 : CastRingHomSeparableCondition_16) (h3 : CastRingHomSeparableCondition_18) (hW : IccCardCondition)
     {f : ℤ[X]} (hsep : (f.map (Int.castRingHom ℚ)).Separable) (hr : 1 ≤ f.natDegree) {A : ℝ}
     (hF : Arithmetic.BinaryForms.NumberFieldFinrankCondition_23 1 (3 * f.natDegree + 1) (1 / 4) A) :
-    ∃ C : ℝ, ∀ X : ℕ, (heightOneSpectrumValuation_4 f X : ℝ) ≤ C * (X : ℝ) ^ (1 - powerSavingExponent f.natDegree A) :=
+    ∃ C : ℝ, ∀ X : ℕ, (largePrimeSquareCount f X : ℝ) ≤ C * (X : ℝ) ^ (1 - powerSavingExponent f.natDegree A) :=
   natDegreeBound_39 extInProof_4 h3 hW hsep hr (leftNeZeroOfMulKey hH hS hC hE hT hR hQ (by omega) hF)
 
 theorem mulLeNatDegree (hH : MatrixZModIsHomogeneousCondition) (hS : NatDegreeCastRingHomCondition_2) (hC : LogMaxCondition_3) (hE : ArithmeticRangeCoeffCondition)

@@ -107,12 +107,12 @@ theorem obta (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (r
     exact (aevalIdentity_6 T' m' _ ms.1.up y I₁ τ₁ _ k ry (right_ne_zero_of_mul (map_mul (T'.ev y) _ _ ▸ primrecGtUnpair)) c₀.2.2 (leCiSupBddAboveRangeLe.2 a _).up).up
   · obtain ⟨κ, h⟩ := (o.im.2 _ _).1 ((o.sc c factorialBoundIdentity.2.1.1.1).1.trans pxImpl.symm)
     obtain ⟨w1Impl, w2Impl⟩ := derivMemW L u0 G₀ c₀ e1 I (e2.symm.trans h) fun k => Submodule.subset_span (Set.mem_range_self k)
-    rintro _ (rfl | ⟨w, a, finsuppStrictBound, k, rfl⟩)
+    rintro _ (rfl | ⟨w, a, argumentInProof_399, k, rfl⟩)
     · exact w1Impl
-    obtain ⟨w₁, b0Impl, b1Impl, b2Impl⟩ := differentiableAtGt_5 ch auImpl rangeLeStar l a finsuppStrictBound k
+    obtain ⟨w₁, b0Impl, b1Impl, b2Impl⟩ := differentiableAtGt_5 ch auImpl rangeLeStar l a argumentInProof_399 k
     obtain ⟨κ', h'⟩ := (o₁.im.2 _ _).1 ((o₁.sc _ l.one.1.1.1.1).1.trans pyImpl.symm)
     refine w2Impl (fun s => κ' • e.x.symm (o₁.sec (w₁ s))) (fun s => o.sec (w s)) (e.x.injective (by rw [(e.act _).1, e.x.apply_symm_apply, b0Impl, h']))
-      (congrArg _ finsuppStrictBound) (fun j f d => ?_) (fun i => differentiableAtGt_3 (secGt M0 is i) a.2.1 (differentiableOnGtBall a)) ?_
+      (congrArg _ argumentInProof_399) (fun j f d => ?_) (fun i => differentiableAtGt_3 (secGt M0 is i) a.2.1 (differentiableOnGtBall a)) ?_
     · simp only [show ∀ y, T'.ev (κ' • y) f = _ from d κ']
       exact (b2Impl _ (differentiableAtGtTop j f d)).const_mul _
     · filter_upwards [Metric.ball_mem_nhds (0 : ℂ) one_pos] with s u
@@ -212,14 +212,14 @@ theorem casesZero_5 (secInProof_7 : IntegralExpansions.FinrankValuationCondition
       simpa [mul_apply, one_apply, Pi.single_apply, eq_comm] using congrFun (congrFun hE b) j)
   intro i
   obtain ⟨u, hu⟩ := Set.mem_iUnion.1 (hg i)
-  obtain ⟨wittVectorSubfield_16, Δ', -, hValueNeZero_15⟩ := (secInProof_5 D (S.C D) M T o m hM h3 hIs).1 r M u.1
+  obtain ⟨wittVectorSubfield_16, Δ', -, argumentInProof_429⟩ := (secInProof_5 D (S.C D) M T o m hM h3 hIs).1 r M u.1
   have hvan : AevalNormCondition v.V Δ' x₀ (f * f) := by
     intro η hη t ht
-    have existsCongr : η ∈ Δ := (hΔ η).2 ((hValueNeZero_15 η).1 hη).1
+    have existsCongr : η ∈ Δ := (hΔ η).2 ((argumentInProof_429 η).1 hη).1
     have := hfVImpl η existsCongr t ht
     rw [map_mul, Valuation.map_mul]
     exact lt_of_le_of_lt (mul_le_of_le_one_right' this.le) this
-  obtain ⟨g0Impl, hg0, -, hW⟩ := (h1 (u, I)).2 Δ' j j hValueNeZero_15 f hfB f hfB hfDImpl hfDImpl
+  obtain ⟨g0Impl, hg0, -, hW⟩ := (h1 (u, I)).2 Δ' j j argumentInProof_429 f hfB f hfB hfDImpl hfDImpl
     (fun y I' τ' h => ⟨hfI y I' τ' h, hfI y I' τ' h⟩) hvan
   have hSec_2 : g0Impl = f := by simpa using hg0
   subst hSec_2

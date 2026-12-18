@@ -179,12 +179,12 @@ theorem valuationIdentity_6 {Q : Matrix (Fin n) (Fin n) ℝ} (hQ : Q.PosDef) {ρ
       refine sq_le_sq' ?_ ?_
       · rw [neg_le, le_div_iff₀ (by linarith)]; linarith
       · rw [le_div_iff₀ (by linarith)]; linarith
-    have finsuppStrictBound : 0 ≤ ∑ i, w i ^ 2 := by positivity
+    have argumentInProof_399 : 0 ≤ ∑ i, w i ^ 2 := by positivity
     have : ∀ i, ((C * (p - q) * C⁻¹) *ᵥ w) i ^ 2 ≤ n * (1 / c) ^ 2 * ∑ i, w i ^ 2 := fun i =>
-      (sum_mul_sq_le_sq_mul_sq _ _ _).trans (mul_le_mul_of_nonneg_right ((sum_le_sum fun j _ => b i j).trans (by simp)) finsuppStrictBound)
+      (sum_mul_sq_le_sq_mul_sq _ _ _).trans (mul_le_mul_of_nonneg_right ((sum_le_sum fun j _ => b i j).trans (by simp)) argumentInProof_399)
     refine (sum_le_sum fun i _ => this i).trans ?_
     rw [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, ← mul_assoc, ← mul_assoc, ← sq, ← mul_pow]
-    refine mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) ?_ _) finsuppStrictBound
+    refine mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) ?_ _) argumentInProof_399
     rw [mul_one_div, div_le_iff₀ (by linarith)]; linarith
   · rw [Fintype.card_piFinset, prod_const, card_range, card_univ, Fintype.card_prod, Fintype.card_fin, mul_div_assoc, ← hc, ← sq]
     push_cast

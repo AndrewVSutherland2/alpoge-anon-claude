@@ -28,8 +28,8 @@ theorem cEqAeval {σ : Type} {P : MvPolynomial σ ℤ} {N : ℕ} (h : IntegralCl
 theorem existsNatAbsIsSymm (sizeInProof : LieIntegralBoundCondition) {g r M : ℕ} {𝔲 : OptimalSubvarieties.Sub r} (D : distLeAdd g r M 𝔲) {R : ℕ} (hR : IsLarge R) (hD : MatrixPosCardBitsData D R) {μ : ℕ}
     (𝒢 : Set (MvPolynomial (Fin μ ⊕ Fin D.n) ℤ)) (c₀ : Ox r → toLexInProof g M) (degreeEqSum_2 : MatrixAttributeFromColsData R 𝒢) :
     ∃ e : Fin D.n → Ox r → ℤ, (∀ i, PpImpl 𝔲 (e i) ∧ ∀ o, (e i o).natAbs ≤ R) ∧
-    ∀ a : Fin μ → ℂ, ∀ T ∈ ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a, (∀ o, OptimalSubvarieties.co M T (o, c₀ o) ≠ 0) → ∀ (Δ : Pt (g + r)) (S : Pt r),
-      Δ.IsSymm → rankLeMinpoly Δ = 0 → S.IsSymm → MetricBallCondition_4 𝔲 (ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a) T →
+    ∀ a : Fin μ → ℂ, ∀ T ∈ ZModTailDistSigData (upperLeftSiegelDomain g r) D.θ 𝒢 a, (∀ o, OptimalSubvarieties.co M T (o, c₀ o) ≠ 0) → ∀ (Δ : Pt (g + r)) (S : Pt r),
+      Δ.IsSymm → rankLeMinpoly Δ = 0 → S.IsSymm → MetricBallCondition_4 𝔲 (ZModTailDistSigData (upperLeftSiegelDomain g r) D.θ 𝒢 a) T →
       (∀ f : MvPolynomial (Fin μ ⊕ elimAddCases g r M ⊕ Fin D.n) ℤ, IntegralClosureBounds.submoduleInProof_10 f (iteratedTower 2 R) (2 ^ iteratedTower 2 R) →
         aeval (Sum.elim a (genIdentity c₀ e T)) f = 0 → ∀ᶠ s in 𝓝 (0 : ℂ), aeval (Sum.elim a (genIdentity c₀ e (constantCoeffEqAlgebraMap T Δ S s))) f = 0) →
       ∀ (X : Type) (e' : X → Ox r → ℤ), (∀ χ, PpImpl 𝔲 (e' χ)) → ∀ j, ∀ᶠ s in 𝓝 (0 : ℂ), genIdentity c₀ e' (constantCoeffEqAlgebraMap T Δ S s) j = genIdentity c₀ e' T j := by
@@ -99,7 +99,7 @@ theorem existsNatAbsIsSymm (sizeInProof : LieIntegralBoundCondition) {g r M : �
             pow_le_pow_left₀ (norm_nonneg _) (r2 _) _
       · rw [← pow_mul]
         exact mul_le_mul (pow_le_pow_right₀ one_le_two (SiegelOptimalBounds.xBound 2 R)) (pow_le_pow_right₀ r1
-          (((SiegelOptimalBounds.Le.subInProof_2 le_rfl).add (SiegelOptimalBounds.Le.ackBound (j := 0))).mul (SiegelOptimalBounds.Le.subInProof_2 le_rfl) hR))
+          (((SiegelOptimalBounds.Le.subInProof_2 le_rfl).add (SiegelOptimalBounds.Le.of_le_65536 (j := 0))).mul (SiegelOptimalBounds.Le.subInProof_2 le_rfl) hR))
           (pow_nonneg (zero_le_one.trans r1) _) (pow_nonneg zero_le_two _)
     have a2 : AnalyticOnNhd ℂ (fun s => aeval (Sum.elim a (D.θ (constantCoeffEqAlgebraMap T Δ S s))) F) Set.univ := fun s _ => by
       simp only [← MvPolynomial.aeval_map_algebraMap ℂ _ F]
@@ -117,7 +117,7 @@ theorem existsNatAbsIsSymm (sizeInProof : LieIntegralBoundCondition) {g r M : �
     fun_prop)
   have := hN (constantCoeffEqAlgebraMap T Δ S) ⟨differentiableAtGtTop, fun t _ => (ac t).1⟩ (tIdentity _ _ _) (fun t _ => ⟨(ac t).1, fun f hf => xMembership_16 f hf t⟩)
     fun j => (pNeEval_2 fun i => .C (T (j i).1 (j i).2) + .X * .C (Δ (j i).1 (j i).2) +
-      .X ^ 2 * .C (distBound_6 g S (j i).1 (j i).2)).imp fun P hP => ⟨hP.1, fun t _ => by
+      .X ^ 2 * .C (lowerRightBlock g S (j i).1 (j i).2)).imp fun P hP => ⟨hP.1, fun t _ => by
         rw [← hP.2 t]
         simp only [existsNeZeroInjective, constantCoeffEqAlgebraMap, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Polynomial.eval_add, Polynomial.eval_mul,
           Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_X]⟩

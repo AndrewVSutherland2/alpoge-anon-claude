@@ -172,7 +172,7 @@ theorem maximalIdealIdentity (f : NumberFieldSmoothCurveCondition_3) {c : ℕ ×
   obtain ⟨κ, e, -, -, c1⟩ := SlopeInequality.valuationIdentity_5 hg
   have hk : ∀ l, rangeBound C l ≠ 0 → ∃ k : ℕ, SchemeIsIntegralCondition_4 C (l.valuation F).valuationSubring k ∧
       κ * sInfInsert C l + ε + ε ≤ k := fun l hl => by
-    obtain ⟨ν, h1, h2⟩ := DerivationIntermediateFieldCondition.existsSubalgebraDistCondition mp (hν l hl)
+    obtain ⟨ν, h1, h2⟩ := DerivationIntermediateFieldCondition.exists_nodeCount mp (hν l hl)
     have argumentInProof_195 : (1 : ℝ) ≤ ν := Nat.one_le_cast.2 (Nat.pos_of_ne_zero fun h => hl
       (le_antisymm (iInf₂_le 0 (SlopeInequality.castZeroNonposIffEqZero (by simpa [h] using h1))) bot_le))
     have a1 := ((FormsNcardCondition.genusInsert F C l (hC ▸ hg)).2.2 _ h1).trans (FormsNcardCondition.addBoundNonneg (hC ▸ hg) (by positivity)).2

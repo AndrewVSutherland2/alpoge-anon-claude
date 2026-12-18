@@ -89,12 +89,12 @@ theorem expNonneg_4 {g : TendstoFinsetSumCondition} {L m : ℕ} {wd : ℝ} (hm2I
   have hx1 : 1 ≤ (m : ℝ) * wd / (g.expInProof_8 L / 2) := by
     rw [le_div_iff₀ hj2]
     linarith
-  have differentiableOnEqExp : 0 ≤ Real.log ((m : ℝ) * wd / (g.expInProof_8 L / 2)) := Real.log_nonneg hx1
+  have argumentInProof_397 : 0 ≤ Real.log ((m : ℝ) * wd / (g.expInProof_8 L / 2)) := Real.log_nonneg hx1
   have edgeInProof_7 : logExp_2 g L m ((m : ℝ) * wd) =
       ⌊Real.log ((m : ℝ) * wd / (g.expInProof_8 L / 2)) / ((m : ℝ) ^ 40)⁻¹⌋ := rfl
   refine ⟨?_, ?_⟩
   · rw [edgeInProof_7]
-    exact Int.floor_nonneg.mpr (div_nonneg differentiableOnEqExp hLeMulOfOneLeRight.le)
+    exact Int.floor_nonneg.mpr (div_nonneg argumentInProof_397 hLeMulOfOneLeRight.le)
   · have hfl : ((logExp_2 g L m ((m : ℝ) * wd) : ℤ) : ℝ) * ((m : ℝ) ^ 40)⁻¹ ≤
         Real.log ((m : ℝ) * wd / (g.expInProof_8 L / 2)) := by
       rw [edgeInProof_7]
@@ -204,10 +204,10 @@ theorem primesGtToNNReal (isLtInProof_6 : MGeLogTopLeData κ ω g L m h k Y ℓ 
   have hSumMemRange : ∀ n : ℕ, n ≤ 2 * m → ∀ P ∈ ω.S, (n : ℝ) * Real.log P ≤ S := by
     intro n hn P hP
     have hl := isLtInProof_6.hLogLePow P hP
-    have hAlgebraMapNeZero : 0 ≤ Real.log P := Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
+    have argumentInProof_405 : 0 ≤ Real.log P := Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
     have hn' : (n : ℝ) ≤ 2 * m := by exact_mod_cast hn
     have hHmeas : ℓ ≤ m := by linarith
-    calc (n : ℝ) * Real.log P ≤ (2 * m) * m := mul_le_mul hn' (hl.trans hHmeas) hAlgebraMapNeZero (by positivity)
+    calc (n : ℝ) * Real.log P ≤ (2 * m) * m := mul_le_mul hn' (hl.trans hHmeas) argumentInProof_405 (by positivity)
       _ ≤ (m : ℝ) ^ 3 := by nlinarith [sq_nonneg (m : ℝ)]
       _ ≤ (m : ℝ) ^ 13 := pow_le_pow_right₀ hm1 (by norm_num)
       _ ≤ S := hValuationIdentity_2

@@ -5,7 +5,7 @@ noncomputable section
 namespace SymplecticEmbeddingZilberPink.ToCConjOfRealTheory
 open Matrix Complex SubdomainZilberPink Finset SymplecticEmbeddingZilberPink.B SymplecticEmbeddingZilberPink.ToROfAssociativeAlgebraTheory
 open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData ComplexStructureFacts TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
-open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension FrameMatrix IsFrame ArithmeticActionCondition_2 DimCondition)
+open PureShimura (LieLattice ad killingMatrix periodPoints hermitianDomain complexDimension FrameMatrix IsFrame IsAut Arithmetic)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ}
 
@@ -46,13 +46,13 @@ theorem subringInProof_2.fderivIdentity (h : subringInProof_2 f x) (d : (f x).de
   · exact (h a b).congr (Filter.Eventually.of_forall fun _ => (updateRow_apply.trans (if_neg u)).symm)
 end
 
-theorem E3 (h : J₀ ∈ pts L) : EEImpl L J₀ * (EEImpl L J₀ * EEImpl L J₀) = -EEImpl L J₀ := by
+theorem E3 (h : J₀ ∈ periodPoints L) : EEImpl L J₀ * (EEImpl L J₀ * EEImpl L J₀) = -EEImpl L J₀ := by
   have := congrArg ofRealHom.mapMatrix h.1
   rw [pow_three, map_mul, map_mul, map_neg] at this
   rw [EEImpl, ← castEqToC]
   exact this
 
-theorem valuationEqOne_4 (h : J₀ ∈ pts L) : ∃ (B : Matrix (Fin n) (Fin (complexDimension L J₀)) ℂ) (C : Matrix (Fin (complexDimension L J₀)) (Fin n) ℂ),
+theorem valuationEqOne_4 (h : J₀ ∈ periodPoints L) : ∃ (B : Matrix (Fin n) (Fin (complexDimension L J₀)) ℂ) (C : Matrix (Fin (complexDimension L J₀)) (Fin n) ℂ),
     C * B = 1 ∧ ∀ v, EEImpl L J₀ *ᵥ v = I • v ↔ ∃ w, B *ᵥ w = v := by
   let F := LinearMap.ker ((EEImpl L J₀).mulVecLin - I • LinearMap.id)
   have hF : ∀ v, v ∈ F ↔ EEImpl L J₀ *ᵥ v = I • v := fun v => sub_eq_zero
@@ -106,14 +106,14 @@ theorem vEqZero (pt : FamIsAlgClosedCondition) (gEqInl : ForAllDataFrameConditio
       obtain ⟨-, z, _, r, -, -, -, e⟩ := split c hs
       obtain rfl : l (xiImpl c.τ₀ s) = z := (congrArg l r.symm).trans (LinearMap.congr_fun hl z)
       exact ⟨r, e⟩⟩
-  have vIdentity_4 : isKillingDistinct L ℂ * EEImpl L J₀ = -((EEImpl L J₀)ᵀ * isKillingDistinct L ℂ) := eq_neg_of_add_eq_zero_right (addEqZero _)
+  have vIdentity_4 : killingMatrix L ℂ * EEImpl L J₀ = -((EEImpl L J₀)ᵀ * killingMatrix L ℂ) := eq_neg_of_add_eq_zero_right (addEqZero _)
   obtain ⟨μ, hμ⟩ := ((mulRightLinearMap _ ℂ B ∘ₗ matrixInProof_14 L ℂ ∘ₗ ζ).domRestrict (slice c.prodMemF c.τ₀)).exists_leftInverse_of_injective
     (LinearMap.ker_eq_bot'.2 fun s e => by
       obtain ⟨r, z⟩ := hζ s.1 s.2
-      have a : ∀ v, ζ s.1 ⬝ᵥ isKillingDistinct L ℂ *ᵥ EEImpl L J₀ *ᵥ v = I * ζ s.1 ⬝ᵥ isKillingDistinct L ℂ *ᵥ v := fun v => by
+      have a : ∀ v, ζ s.1 ⬝ᵥ killingMatrix L ℂ *ᵥ EEImpl L J₀ *ᵥ v = I * ζ s.1 ⬝ᵥ killingMatrix L ℂ *ᵥ v := fun v => by
         rw [mulVec_mulVec, vIdentity_4, neg_mulVec, ← mulVec_mulVec, dotProduct_neg, dotProduct_mulVec, vecMul_transpose, z,
           neg_dotProduct, neg_neg, smul_dotProduct, smul_eq_mul]
-      have b : ∀ v, ζ s.1 ⬝ᵥ isKillingDistinct L ℂ *ᵥ v = 0 := fun v => by
+      have b : ∀ v, ζ s.1 ⬝ᵥ killingMatrix L ℂ *ᵥ v = 0 := fun v => by
         obtain ⟨w, u⟩ := (hB (EEImpl L J₀ *ᵥ EEImpl L J₀ *ᵥ v + I • EEImpl L J₀ *ᵥ v)).1 (by
           rw [mulVec_add, mulVec_smul, smul_add, smul_smul, I_mul_I, neg_one_smul, add_comm, mulVec_mulVec, mulVec_mulVec,
             E3 h, neg_mulVec])
@@ -122,7 +122,7 @@ theorem vEqZero (pt : FamIsAlgClosedCondition) (gEqInl : ForAllDataFrameConditio
         rw [mulVecDotProductEq, mulVec_neg, mulVec_mulVec, eq_neg_of_add_eq_zero_right (addEqZero (B *ᵥ w)), neg_mulVec, neg_neg,
           ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, mulVecDotProductEq, z0, neg_zero, zero_dotProduct, u, mulVec_add,
           mulVec_smul, dotProduct_add, dotProduct_smul, a, a, smul_eq_mul] at z1Impl
-        linear_combination (-I / 2) * z1Impl - (I ^ 2 - 1) * (ζ s.1 ⬝ᵥ isKillingDistinct L ℂ *ᵥ v) * I_sq
+        linear_combination (-I / 2) * z1Impl - (I ^ 2 - 1) * (ζ s.1 ⬝ᵥ killingMatrix L ℂ *ᵥ v) * I_sq
       have z2Impl : ζ s.1 = 0 := eq_zero_of_vecMul_eq_zero (detNeZero h) (funext fun i => by
         have := b (Pi.single i 1)
         rwa [dotProduct_mulVec, dotProduct_single_one] at this)
@@ -137,7 +137,7 @@ theorem vEqZero (pt : FamIsAlgClosedCondition) (gEqInl : ForAllDataFrameConditio
   have b0Impl : matrixInProof_52 L (ζ (co c.τ₀ c.τ₀)) * B = B := by
     rw [expLeNorm, map_zero, matrixInProof_52, matrixIdentity_13, map_zero, mul_zero, smul_zero, add_zero, add_zero, Matrix.one_mul]
   have key : ∀ τ x, c.subringMvPolynomial_3 τ x → IsFrame L J₀ x (matrixInProof_52 L (ζ (co c.τ₀ τ)) * B :) ∧
-      Bᴴ * isKillingDistinct L ℂ * (matrixInProof_52 L (ζ (co c.τ₀ τ)) * B) = Bᴴ * isKillingDistinct L ℂ * B ∧ ∀ F, IsFrame L J₀ x F → S F = co c.τ₀ τ ∧
+      Bᴴ * killingMatrix L ℂ * (matrixInProof_52 L (ζ (co c.τ₀ τ)) * B) = Bᴴ * killingMatrix L ℂ * B ∧ ∀ F, IsFrame L J₀ x F → S F = co c.τ₀ τ ∧
         (U F).det ≠ 0 ∧ of F = matrixInProof_52 L (ζ (co c.τ₀ τ)) * B * U F := fun τ x o => by
     obtain ⟨hs, hc⟩ := chartImpl o
     obtain ⟨r, z⟩ := hζ _ hs
@@ -169,7 +169,7 @@ theorem vEqZero (pt : FamIsAlgClosedCondition) (gEqInl : ForAllDataFrameConditio
       ext p q
       simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.zero_apply, smul_eq_mul]
       linear_combination (B p q + 2⁻¹ * B₂ p q) * I_mul_I
-    have bkImpl : Bᴴ * isKillingDistinct L ℂ * EEImpl L J₀ = I • (Bᴴ * isKillingDistinct L ℂ) := by
+    have bkImpl : Bᴴ * killingMatrix L ℂ * EEImpl L J₀ = I • (Bᴴ * killingMatrix L ℂ) := by
       rw [Matrix.mul_assoc, vIdentity_4, Matrix.mul_neg, ← Matrix.mul_assoc, show (EEImpl L J₀)ᵀ = (EEImpl L J₀)ᴴ by
         rw [EEImpl, ← castEqToC]; exact Matrix.ext fun _ _ => (conj_ofReal _).symm, ← conjTranspose_mul, e0, conjTranspose_smul,
         Matrix.smul_mul, ← neg_smul, star_def, conj_I, neg_neg]
@@ -179,10 +179,10 @@ theorem vEqZero (pt : FamIsAlgClosedCondition) (gEqInl : ForAllDataFrameConditio
         rw [castEqToC, smul_mulVec, ← mulVec_mulVec, ← mulVec_mulVec]; exact (hc _).1 ((hB _).2 ⟨v, rfl⟩)
     · refine le_antisymm (rank_le_width (X * B)) (le_trans ?_ (rank_mul_le_right (C * X') (X * B)))
       rw [Matrix.mul_assoc, ← Matrix.mul_assoc X', mul_eq_one_comm.1 i1Impl, Matrix.one_mul, cbImpl, rank_one, Fintype.card_fin]
-    · refine Eq.trans (Eq.symm ?_) (congrArg (fun M => Bᴴ * isKillingDistinct L ℂ * M) p1)
+    · refine Eq.trans (Eq.symm ?_) (congrArg (fun M => Bᴴ * killingMatrix L ℂ * M) p1)
       beta_reduce
       generalize X * B = Z
-      generalize Bᴴ * isKillingDistinct L ℂ = K at bkImpl
+      generalize Bᴴ * killingMatrix L ℂ = K at bkImpl
       rw [← Matrix.mul_assoc, Matrix.mul_smul, Matrix.mul_add, Matrix.mul_smul, ← Matrix.mul_assoc K, bkImpl,
         Matrix.smul_mul I K, bkImpl, ← two_smul ℂ, smul_smul, smul_smul, smul_smul,
         show -(2 : ℂ)⁻¹ * 2 * I * I = 1 by linear_combination -I_mul_I, one_smul]

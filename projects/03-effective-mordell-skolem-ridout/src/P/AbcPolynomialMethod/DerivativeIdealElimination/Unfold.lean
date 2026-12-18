@@ -25,10 +25,10 @@ theorem unfoldInProof_9 : FactorialConditionCondition_17 := by
   obtain ⟨α, β, depInProof_134, hprim, hind⟩ := splittingFieldInProof p n d F (by omega) hF.1 ha0 hsq
   obtain ⟨Q, hAevalGtElim, hQ, hQMemSubfield⟩ := boundsInProof p α β hprim
   have hS : ∑ l : Fin 2, (pairDep n l - 1) ≤ 2 * (n - 1) := by simp [pairDep, Fin.sum_univ_two]
-  obtain ⟨f, δ, rEqZero, hfh, hδ, argumentInProof_366⟩ := naturalInProof_54 (2 * (n - 1)) e p (by omega) (ResidueGeometry.PrimeFieldClosure p) (Fin 2) (pairDep n) Q e
+  obtain ⟨f, δ, argumentInProof_438, hfh, hδ, argumentInProof_366⟩ := naturalInProof_54 (2 * (n - 1)) e p (by omega) (ResidueGeometry.PrimeFieldClosure p) (Fin 2) (pairDep n) Q e
     (fun _ => hn) hS hAevalGtElim hQ le_rfl
   refine ⟨grpOver p _ _ (X (Sum.inl 0) * X (Sum.inl 1)) ^ (2 * h), ?_, hNV p n r h F x y hn hpxy⟩
-  refine grpOverMemNull_2 hprimInProof_4 hn rEqZero hfh (by omega) hMulEqMulLeMul hQ argumentInProof_366 (fun I hI => ?_) inlInProof_57 hτ1
+  refine grpOverMemNull_2 hprimInProof_4 hn argumentInProof_438 hfh (by omega) hMulEqMulLeMul hQ argumentInProof_366 (fun I hI => ?_) inlInProof_57 hτ1
   refine subfieldMemSubmodule hRootInProof_3 hY hE h6Impl ofSymmApply hn (by omega) hF.1 depInProof_134 hprim hind hQ hQMemSubfield hIntermediateFieldNonneg (by omega) aevalCoeff_5
     ht₀ hlam hs hM hMdImpl hτ inlInProof_57 hτ1 hτ2 I ?_
   have h4 : ((t₀ + 2 * (2 * (n - 1)) : ℕ) : ℝ) ≤ ν := by exact_mod_cast (by omega : t₀ + 2 * (2 * (n - 1)) ≤ ν)

@@ -164,17 +164,17 @@ private theorem algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g
   obtain ⟨H, hH, hb, hvImpl⟩ := hx
   exact ⟨H, hH, ⟨hb.1.trans h, hb.2.trans (Nat.pow_le_pow_right two_pos h)⟩, hvImpl⟩
 
-private theorem algOfSize_46 {G : ℕ → ℕ} (hG : ValuationCondition G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G)
+private theorem algOfSize_46 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G)
     (E : FieldCharZeroCharZeroQuotData) {h m n : ℕ} {u v : E.K} (hu : AlgOfSize h E.y u) (hvImpl : AlgOfSize h E.y v)
     (hm : m ≤ 2 ^ G h) (hn : n ≤ 2 ^ G h) : AlgOfSize (G^[5] h) E.y (m * u - n * v) := by
-  have hu1 := algOfSize (hG.valuationStrictBound_2 h).le hu
-  have hv1 := algOfSize (hG.valuationStrictBound_2 h).le hvImpl
+  have hu1 := algOfSize (hG.lt_apply h).le hu
+  have hv1 := algOfSize (hG.lt_apply h).le hvImpl
   have hint : ∀ k : ℕ, k ≤ 2 ^ G h → AlgOfSize (G (G h)) E.y (k : E.K) := fun k hk => by
     simpa using (phiInProof_4 E (G h) u u hu1 hu1).2.2.2.2.2 k (by simpa using hk)
-  have hmuImpl := (phiInProof_4 E _ _ _ (hint m hm) (algOfSize (hG.valuationStrictBound_2 _).le hu1)).2.1
-  have hValuationLeOne := (phiInProof_4 E _ _ _ (hint n hn) (algOfSize (hG.valuationStrictBound_2 _).le hv1)).2.1
+  have hmuImpl := (phiInProof_4 E _ _ _ (hint m hm) (algOfSize (hG.lt_apply _).le hu1)).2.1
+  have hValuationLeOne := (phiInProof_4 E _ _ _ (hint n hn) (algOfSize (hG.lt_apply _).le hv1)).2.1
   rw [sub_eq_add_neg]
-  exact (phiInProof_4 E _ _ _ (algOfSize (hG.valuationStrictBound_2 _).le hmuImpl) (phiInProof_4 E _ _ _ hValuationLeOne hValuationLeOne).2.2.1).1
+  exact (phiInProof_4 E _ _ _ (algOfSize (hG.lt_apply _).le hmuImpl) (phiInProof_4 E _ _ _ hValuationLeOne hValuationLeOne).2.2.1).1
 
 
 
@@ -202,7 +202,7 @@ private theorem equivFinCard_3 (E : FieldCharZeroCharZeroQuotData) {γ ι : Type
     exact ⟨fun k => algOfSize hHLeExp (hz (σ k)), hind.comp σ σ.injective,
       fun i => isIntegralInProof_3 (Algebra.subset_adjoin ⟨σ.symm i, by simp⟩)⟩
 
-private theorem cardFam {G : ℕ → ℕ} (hG : ValuationCondition G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G)
+private theorem cardFam {G : ℕ → ℕ} (hG : IsGrowthFunction G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G)
     (hMem_2 : SizeCalculus.FamAlgebraicIndependentCondition_2 G) (E : FieldCharZeroCharZeroQuotData) {γ : Type} [Fintype γ] (c : γ → E.K) (n : ℕ) :
     ∀ (ι : Type) [Fintype ι] (z : ι → E.K) (h : ℕ), Fintype.card ι ≤ n → E.FamImpl h c →
       E.FamImpl h z → CardNatAbsCondition_4 E c z (G^[7 * n] h) := by
@@ -210,14 +210,14 @@ private theorem cardFam {G : ℕ → ℕ} (hG : ValuationCondition G) (phiInProo
   | zero =>
     intro ι _ z h hn _ hz
     have : IsEmpty ι := Fintype.card_eq_zero_iff.mp (Nat.le_zero.mp hn)
-    exact equivFinCard_3 E c z (hG.bLePow _ h) isEmptyElim hz.2.2
+    exact equivFinCard_3 E c z (hG.le_iterate _ h) isEmptyElim hz.2.2
       algebraicIndependent_empty_type
   | succ n ih =>
     intro ι _ z h hn hc hz
     rw [show 7 * (n + 1) = 7 * n + 5 + 1 + 1 by ring]
     by_cases hind : AlgebraicIndependent (gen c) z
-    · exact equivFinCard_3 E c z (hG.bLePow _ h)
-        (fun _ => le_trans (by omega) (hG.addLeMax _ h)) hz.2.2 hind
+    · exact equivFinCard_3 E c z (hG.le_iterate _ h)
+        (fun _ => le_trans (by omega) (hG.add_le_iterate _ h)) hz.2.2 hind
     classical
     obtain ⟨P, hPb, hP0, i0, hNatDegreeLeN⟩ := hMem_2 E h γ ι c z hc hz hind
     let cc : γ → gen c := fun j => ⟨c j, IntermediateField.subset_adjoin ℚ _ ⟨j, rfl⟩⟩
@@ -259,7 +259,7 @@ private theorem cardFam {G : ℕ → ℕ} (hG : ValuationCondition G) (phiInProo
     have hcard : Fintype.card {i // i ≠ i0} ≤ n :=
       Nat.lt_succ_iff.mp
         ((Fintype.card_subtype_lt (p := fun i => i ≠ i0) (x := i0) (by simp)).trans_le hn)
-    have hmono := hG.bLePow 5 h
+    have hmono := hG.le_iterate 5 h
     obtain ⟨r, hMap_8, hr, hDecIdentity, hsize, hHsizeHcard, hint⟩ := ih _ z' (G^[5] h) hcard
       ⟨hc.1.trans hmono, hc.2.1.trans hmono, fun l => algOfSize hmono (hc.2.2 l)⟩
       ⟨hz.1.trans hmono, (Fintype.card_subtype_le _).trans (hz.2.1.trans hmono),
@@ -269,9 +269,9 @@ private theorem cardFam {G : ℕ → ℕ} (hG : ValuationCondition G) (phiInProo
     have hpowImpl : 2 ^ G h ≤ G^[7 * n + 5] h :=
       hG.up (hG.powLeExp (i := 1) (b := h) le_rfl) (by omega)
     have hmul : ∀ x : ℕ, x ≤ G^[7 * n] (G^[5] h) → x * 2 ^ G h ≤ G^[7 * n + 5 + 1] h :=
-      fun x hx => hG.mulLeMax (hx.trans heImpl.le) hpowImpl
+      fun x hx => hG.mul_le_iterate_succ (hx.trans heImpl.le) hpowImpl
     have hCardIdentity_188 : Fintype.card {i // i ≠ i0} ≤ G^[7 * n + 5 + 1] h :=
-      ((Fintype.card_subtype_le _).trans hz.2.1).trans (hG.bLePow _ h)
+      ((Fintype.card_subtype_le _).trans hz.2.1).trans (hG.le_iterate _ h)
     let ℓ : Fin r → ι → ℤ := fun k i => if hi : i = i0 then
         -∑ j : {i // i ≠ i0}, hMap_8 k j * ((a j + 1 : ℕ) : ℤ)
       else hMap_8 k ⟨i, hi⟩ * ((a i0 + 1 : ℕ) : ℤ)
@@ -302,12 +302,12 @@ private theorem cardFam {G : ℕ → ℕ} (hG : ValuationCondition G) (phiInProo
                 rw [Int.natAbs_mul, Int.natAbs_natCast]
                 exact Nat.mul_le_mul (hDecIdentity k j) (hb j)
           _ = Fintype.card {j // j ≠ i} * (G^[7 * n] (G^[5] h) * 2 ^ G h) := by simp
-          _ ≤ G^[7 * n + 5 + 1 + 1] h := hG.mulLeMax hCardIdentity_188 (hmul _ le_rfl)
+          _ ≤ G^[7 * n + 5 + 1 + 1] h := hG.mul_le_iterate_succ hCardIdentity_188 (hmul _ le_rfl)
       · rw [show ℓ k i = hMap_8 k ⟨i, hi0Impl⟩ * ((a i0 + 1 : ℕ) : ℤ) by simp [ℓ, hi0Impl],
           Int.natAbs_mul, Int.natAbs_natCast]
         exact hG.up ((Nat.mul_le_mul_left _ (hb i0)).trans (hmul _ (hDecIdentity k _))) (by omega)
     have hle : G^[7 * n] (G^[5] h) ≤ G^[7 * n + 5 + 1 + 1] h :=
-      heImpl.le.trans (hG.powLeSize (by omega) le_rfl)
+      heImpl.le.trans (hG.iterate_mono (by omega) le_rfl)
     refine ⟨r, ℓ, hr.trans (Fintype.card_subtype_le _), hℓ, fun k => ?_, ?_, fun i => ?_⟩
     · rw [hf k]
       exact algOfSize hle (hsize k)
@@ -329,10 +329,10 @@ theorem hsizeCard_2 : LiftCondition_205 := by
         nlinarith
       _ ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
       _ ≤ G g := hG.2 g
-      _ ≤ G^[99] g := hG.powLeSize (i := 1) (by norm_num) le_rfl
+      _ ≤ G^[99] g := hG.iterate_mono (i := 1) (by norm_num) le_rfl
   have hbound : G^[7 * Fintype.card ι] g ≤ G' g :=
-    (hG.powLeSize h7 le_rfl).trans (by simpa [jump] using hJImpl.2 g)
-  have hg : g ≤ G' g := (hG.bLePow _ g).trans hbound
+    (hG.iterate_mono h7 le_rfl).trans (by simpa [jump] using hJImpl.2 g)
+  have hg : g ≤ G' g := (hG.le_iterate _ g).trans hbound
   refine ⟨r, ℓ, fun k i => (hℓ k i).trans hbound,
     ⟨hc.1.trans hg, ?_, fun k => algOfSize hbound (hsize k)⟩, hind, hint⟩
   rw [Fintype.card_fin]

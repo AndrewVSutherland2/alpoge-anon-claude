@@ -16,10 +16,10 @@ def CoprimeSubalgebraConditionCondition : Prop := ∀ (p m : ℕ) (R : Type) [Co
 def IntegralBoundCenCondition : Prop := ∀ n l (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l), ChevalleyGroups.Std H → ∃ N : ℕ, 0 < N ∧ (∀ g : FlipCondition n ℂ, IsUnitCondition H.L g → g ^ N ∈ ChevalleyGroups.G H ⊤ ⊤ ∧
   ∀ k ∈ ChevalleyGroups.G H ⊤ (⊤ : Subring ℂ), g * k * g⁻¹ ∈ ChevalleyGroups.G H ⊤ ⊤) ∧
   ∃ cl : FlipCondition n ℂ → Fin N, ∀ g g', IsUnitCondition H.L g → IsUnitCondition H.L g' → cl g = cl g' → g * g'⁻¹ ∈ ChevalleyGroups.G H ⊤ ⊤
-def PrimeAddSubmonoidCondition : Prop := ∀ n (L : LieLattice n) (α : FlipCondition n ℚ) (N : ℕ), (isKillingDistinct L ℚ).det ≠ 0 → IsUnitCondition L α → 0 < N →
+def PrimeAddSubmonoidCondition : Prop := ∀ n (L : LieLattice n) (α : FlipCondition n ℚ) (N : ℕ), (killingMatrix L ℚ).det ≠ 0 → IsUnitCondition L α → 0 < N →
   (∀ i j, ((α - 1) i j / 3).den.Coprime 3) → ∃ s u : FlipCondition n ℂ, IsUnitCondition L s ∧ IsUnitCondition L u ∧ matrixInProof_3.idealEqFinrank α = s ^ N * u ^ N ∧
     ∀ W : Submodule ℂ (MatrixMvPolynomialCondition n ℂ), (∀ x, ∀ y ∈ W, ad L ℂ x *ᵥ y ∈ W) → (∀ y ∈ W, matrixInProof_3.idealEqFinrank α *ᵥ y ∈ W) → ∀ y ∈ W, s *ᵥ y ∈ W ∧ u *ᵥ y ∈ W
-def SubLieCondition : Prop := ∀ n (L : LieLattice n), (isKillingDistinct L ℚ).det ≠ 0 → ∃ c : ℕ, 0 < c ∧ ∀ (K : Type) [Field K] [CharZero K] (h : MatrixMvPolynomialCondition n K) (z : K),
+def SubLieCondition : Prop := ∀ n (L : LieLattice n), (killingMatrix L ℚ).det ≠ 0 → ∃ c : ℕ, 0 < c ∧ ∀ (K : Type) [Field K] [CharZero K] (h : MatrixMvPolynomialCondition n K) (z : K),
   z ≠ 0 → (∃ s : Finset ℤ, Polynomial.aeval (ad L K h) (∏ i ∈ s, (Polynomial.X - Polynomial.C i : Polynomial ℤ)) = 0) →
   ∃ τ ∈ Submonoid.closure {u | ∃ x, IsNilpotent (ad L K x) ∧ u = IsNilpotent.exp (ad L K x)},
     ∀ (x : MatrixMvPolynomialCondition n K) (i : ℤ), ad L K h *ᵥ x = (i : K) • x → τ *ᵥ x = z ^ (c * i) • x

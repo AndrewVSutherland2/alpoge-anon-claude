@@ -39,7 +39,7 @@ theorem bLePow_2 (K X : ℕ) : K ≤ (X + 2) ^ K := Nat.lt_two_pow_self.le.trans
 end
 variable {D₀ D : Dt} {ι : Matrix (Fin D.n) (Fin D₀.n) ℚ} {N X : ℕ}
 theorem ofRealIdentity_6 {ω : FlipCondition D.n ℚ} (h : ω ∈ TrdegOverCondition_2 D) : subalgebraMatrix D ω := fun z => (h z).symm
-theorem matrixInProof_58 (D : Dt) : isKillingDistinct D.L ℚ = (isKillingDistinct D.L ℤ).map (Int.cast : ℤ → ℚ) := rfl
+theorem matrixInProof_58 (D : Dt) : killingMatrix D.L ℚ = (killingMatrix D.L ℤ).map (Int.cast : ℤ → ℚ) := rfl
 theorem gen (b : PrimeMatrixCondition D₀ D ι N X) {P : CoeffConstantZeroCondition D.n} (h : ∀ ω ∈ TrdegOverCondition_2 D, ∀ x, ω *ᵥ ι *ᵥ x ∈ P) (v : MatrixMvPolynomialCondition D.n ℚ) : v ∈ P :=
   (b.2.2.2.2.2.trans (Submodule.span_le.2 (by rintro _ ⟨ω, x, w, rfl⟩; exact h ω w x))) trivial
 theorem toPIdentity (b : PrimeMatrixCondition D₀ D ι N X) {s t : FlipCondition D.n ℚ} (hs : ∀ ω ∈ TrdegOverCondition_2 D, ω * s = s * ω) (ht : ∀ ω ∈ TrdegOverCondition_2 D, ω * t = t * ω)
@@ -122,19 +122,19 @@ theorem subsemiringDep_3 {α : FlipCondition D.n ℚ} (a : D.subsemiringDep D α
   MvPolynomialIsHomogeneousCondition.fderivIdentity a.2.2.1 (projectiveVarieties a), fun y h => by
     obtain ⟨x, m, rfl⟩ := (bijectiveSubsetMatrix a).2 h
     exact ((secEqProd a).submatrixIdentity x).symm ▸ m⟩
-theorem memDet {α : FlipCondition D.n ℚ} (a : D.subsemiringDep D α) (k : |(isKillingDistinct D.L ℤ).det| ≤ X) (h : DenMatrixCondition N α) : DenMatrixCondition (X * N) α⁻¹ := by
+theorem memDet {α : FlipCondition D.n ℚ} (a : D.subsemiringDep D α) (k : |(killingMatrix D.L ℤ).det| ≤ X) (h : DenMatrixCondition N α) : DenMatrixCondition (X * N) α⁻¹ := by
   have u := detNeZero (R := ℚ) D.mem
-  have e : (isKillingDistinct D.L ℚ).det = ((isKillingDistinct D.L ℤ).det : ℤ) := ((Int.castRingHom ℚ).map_det _).symm
-  have : DenMatrixCondition X (isKillingDistinct D.L ℚ)⁻¹ := denIffCastRingHom.2 ⟨(isKillingDistinct D.L ℤ).det.natAbs, Int.natAbs_pos.2 fun z => u (by rw [e, z, Int.cast_zero]),
+  have e : (killingMatrix D.L ℚ).det = ((killingMatrix D.L ℤ).det : ℤ) := ((Int.castRingHom ℚ).map_det _).symm
+  have : DenMatrixCondition X (killingMatrix D.L ℚ)⁻¹ := denIffCastRingHom.2 ⟨(killingMatrix D.L ℤ).det.natAbs, Int.natAbs_pos.2 fun z => u (by rw [e, z, Int.cast_zero]),
     by rwa [← Int.ofNat_le, Int.natCast_natAbs], fun i j => by
-      have j1Impl : adjugate (isKillingDistinct D.L ℚ) i j = ((adjugate (isKillingDistinct D.L ℤ) i j : ℤ) : ℚ) :=
-        (congrFun (congrFun ((Int.castRingHom ℚ).map_adjugate (isKillingDistinct D.L ℤ)) i) j).symm
+      have j1Impl : adjugate (killingMatrix D.L ℚ) i j = ((adjugate (killingMatrix D.L ℤ) i j : ℤ) : ℚ) :=
+        (congrFun (congrFun ((Int.castRingHom ℚ).map_adjugate (killingMatrix D.L ℤ)) i) j).symm
       rw [Matrix.inv_def, Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul, ← mul_assoc, j1Impl, Nat.cast_natAbs, Int.cast_abs, ← e]
       refine mul_mem ?_ (intCast_mem _ _)
-      rcases abs_choice (isKillingDistinct D.L ℚ).det with c | c <;> simp [c, u]⟩
-  rw [inv_eq_left_inv (show (isKillingDistinct D.L ℚ)⁻¹ * αᵀ * isKillingDistinct D.L ℚ * α = 1 by
+      rcases abs_choice (killingMatrix D.L ℚ).det with c | c <;> simp [c, u]⟩
+  rw [inv_eq_left_inv (show (killingMatrix D.L ℚ)⁻¹ * αᵀ * killingMatrix D.L ℚ * α = 1 by
     rw [mul_assoc, mul_assoc, ← mul_assoc αᵀ, MvPolynomialIsHomogeneousCondition.isKillingDistinct a.2.2.1 (projectiveVarieties a), nonsing_inv_mul _ u.isUnit])]
-  exact mul_one (X * N) ▸ denIdentity (denIdentity this (impSubring_2 h)) (mvPolynomialMemCastRingHom (isKillingDistinct D.L ℤ))
+  exact mul_one (X * N) ▸ denIdentity (denIdentity this (impSubring_2 h)) (mvPolynomialMemCastRingHom (killingMatrix D.L ℤ))
 theorem mapZsmulCastSmulEqZsmulEq {n : ℕ} (c : ℚ) (x : MatrixMvPolynomialCondition n ℚ) : isAdicCompleteIdeal (c • x) = (c : ℝ) • isAdicCompleteIdeal x := funext fun _ => Rat.cast_mul _ _
 theorem valueNonneg_24 {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ D.X) (v : MatrixMvPolynomialCondition D.n ℝ) : 0 ≤ instValuationSubringMax D y v := (matrixPosDef (yMemPts h)).posSemidef.dotProduct_mulVec_nonneg v
 theorem mulLeMulOfNonnegRightCastLe {T T' : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} (h : SecNilIsNilpotentSecData D T y) (l : T ≤ T') : SecNilIsNilpotentSecData D T' y :=

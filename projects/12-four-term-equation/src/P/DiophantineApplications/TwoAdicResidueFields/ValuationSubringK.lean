@@ -4,21 +4,21 @@ noncomputable section
 namespace Arithmetic.FourTermFunctionFields
 open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven TwoAdicEighthPowers
 
-variable {K F : Type} [Field K] [Field F] [CharZero F] [Algebra K F] {D E : Derivation K F F} {S : DualNumberInProof 2 K F D}
+variable {K F : Type} [Field K] [Field F] [CharZero F] [Algebra K F] {D E : Derivation K F F} {S : DirectionalSystem 2 K F D}
   {u θ η : Fin 4 → F} {q : S.Dir → F → F}
 local notation "ι" => algebraMap K F
 variable (E S u θ η q) in
 structure ValuationSubringValuationSubringData : Prop where
-  pt : Pt E u θ η S.finsuppStrictBound 1
-  hz : S.finsuppStrictBound (1 ^ 7 * ZcImpl E u θ) ≤ S.finsuppStrictBound 8
+  pt : Pt E u θ η S.baseValuation 1
+  hz : S.baseValuation (1 ^ 7 * ZcImpl E u θ) ≤ S.baseValuation 8
   fr : ∀ d, BoundMaxOfFnData (S.w d) (S.δ d) (q d)
   hs : ∃ (s : Fin 4 → F) (k : Fin 4 → K), ∀ d i, s i * s i = θ i - θ 3 ∧
-    2 * s i * S.δ d (s i) = η i - η 3 + 2 * ι (k i) ∧ ι (k i) ∈ S.finsuppStrictBound.valuationSubring
-  hH : ∀ d, S.finsuppStrictBound (natDegreeIdentity E (S.δ d) (q d) (germFilter u 0) (germFilter u 1)) < 1 ∧ S.finsuppStrictBound (natDegreeIdentity E (S.δ d) (q d) (germFilter u 1) (germFilter u 2)) < 1
+    2 * s i * S.δ d (s i) = η i - η 3 + 2 * ι (k i) ∧ ι (k i) ∈ S.baseValuation.valuationSubring
+  hH : ∀ d, S.baseValuation (natDegreeIdentity E (S.δ d) (q d) (germFilter u 0) (germFilter u 1)) < 1 ∧ S.baseValuation (natDegreeIdentity E (S.δ d) (q d) (germFilter u 1) (germFilter u 2)) < 1
   addBound_2 : ∀ i, ∃ c, θ i - θ 3 = ι c
-  mv : ∃ i j, ∀ c, ¬ S.finsuppStrictBound (u j / u i - ι c) < 1
+  mv : ∃ i j, ∀ c, ¬ S.baseValuation (u j / u i - ι c) < 1
 omit [CharZero F] in
-theorem submoduleIdentity_24 {x : F} (h : S.finsuppStrictBound x = 1) : submoduleInProof_2 S x⁻¹ * submoduleInProof_2 S x = 1 := by
+theorem submoduleIdentity_24 {x : F} (h : S.baseValuation x = 1) : submoduleInProof_2 S x⁻¹ * submoduleInProof_2 S x = 1 := by
   rw [← submoduleIdentity_6 (subsemiringDepEqMul h) h.le, inv_mul_cancel₀ fun z => by simp [z] at h, submoduleEqW]
 omit [CharZero F] in
 theorem germFilterIdentity_4 (hu : ∀ i, u i ≠ 0) : ∀ m, germFilter u 0 * germFilter u 1 * germFilter u 2 =
@@ -51,12 +51,12 @@ theorem matrixInProof_49 {z : ZetaCarrier S} (ez : ∀ i, i ≠ 3 → submoduleI
   refine mv k ?_
   rw [show u j / u i = germFilter u j * (germFilter u i)⁻¹ by simp only [germFilter]; field_simp]
   exact (submoduleIffToR (eNNRealBound_2 (u1 j).le (subsemiringDepEqMul (u1 i))) k1Impl).1 k2Impl.symm
-theorem aaImpl {Y : Γ} (d : S.Dir) (h2 : S.finsuppStrictBound 2 ≤ Y) (hL : S.finsuppStrictBound (submoduleInProof_19 E u θ η (S.δ d)) ≤ Y) :
-    S.finsuppStrictBound (submoduleSubfield E u θ η (S.δ d) 1) ≤ Y ∧ S.finsuppStrictBound (Yc E u θ η (S.δ d) - submoduleInProof_19 E u θ η (S.δ d)) < Y := by
-  have a : S.finsuppStrictBound (submoduleSubfield E u θ η (S.δ d) 1) ≤ Y := le_of_not_gt fun c => by
+theorem aaImpl {Y : Γ} (d : S.Dir) (h2 : S.baseValuation 2 ≤ Y) (hL : S.baseValuation (submoduleInProof_19 E u θ η (S.δ d)) ≤ Y) :
+    S.baseValuation (submoduleSubfield E u θ η (S.δ d) 1) ≤ Y ∧ S.baseValuation (Yc E u θ η (S.δ d) - submoduleInProof_19 E u θ η (S.δ d)) < Y := by
+  have a : S.baseValuation (submoduleSubfield E u θ η (S.δ d) 1) ≤ Y := le_of_not_gt fun c => by
     have p := zero_le'.trans_lt c
-    have n : submoduleSubfield E u θ η (S.δ d) 1 ≠ 0 := S.finsuppStrictBound.ne_zero_iff.1 p.ne'
-    have smImpl : ∀ {x}, S.finsuppStrictBound x ≤ Y → S.finsuppStrictBound (x * (submoduleSubfield E u θ η (S.δ d) 1)⁻¹) < 1 := fun b => by
+    have n : submoduleSubfield E u θ η (S.δ d) 1 ≠ 0 := S.baseValuation.ne_zero_iff.1 p.ne'
+    have smImpl : ∀ {x}, S.baseValuation x ≤ Y → S.baseValuation (x * (submoduleSubfield E u θ η (S.δ d) 1)⁻¹) < 1 := fun b => by
       rw [← div_eq_mul_inv, map_div₀, div_lt_one₀ p]; exact b.trans_lt c
     obtain ⟨s, k, hs⟩ := h.hs
     obtain ⟨z, e0, ez⟩ := aevalNeIdeal h.pt
@@ -66,14 +66,14 @@ theorem aaImpl {Y : Γ} (d : S.Dir) (h2 : S.finsuppStrictBound 2 ≤ Y) (hL : S.
     exact pow_ne_zero 2 (mul_ne_zero (fun c : z = 0 => h.matrixInProof_49 ez (by rw [c]; exact zero_mem _)) (mul_ne_zero (mul_ne_zero (ez 0 (by decide)).1
       (ez 1 (by decide)).1) (ez 2 (by decide)).1)) (by linear_combination -this)
   obtain ⟨r, hr, e, -⟩ := submoduleSubfieldEqSubmodule (η := η) (boundDualNumber S d (h.fr d)) h.pt (by decide) (by decide) (h.hH d).1
-  have b := S.finsuppStrictBound.map_add_le ((xLeY hr e).trans h2) ((xLeY ((sumEqSubmodule h.pt).2 0 (by decide)).2.1.le rfl).trans a)
+  have b := S.baseValuation.map_add_le ((xLeY hr e).trans h2) ((xLeY ((sumEqSubmodule h.pt).2 0 (by decide)).2.1.le rfl).trans a)
   rw [sub_add_cancel, map_mul, h.pt.hasDerivAtGtAeval, mul_one] at b
   obtain ⟨g, hg, eg⟩ := polynomialDvdP h.pt.subringInProof_22
   refine ⟨a, (xLeY (y := 2 * submoduleSubfield E u θ η (S.δ d) 0) (mul_mem (mul_mem (h.pt.M1Impl h.hz).le hg) h.pt.valuationSubringMembership)
     (by rw [Yc]; linear_combination subalgebraInProof_6 E u * submoduleSubfield E u θ η (S.δ d) 0 / 7 * eg)).trans_lt ?_⟩
   rw [map_mul]
   exact (mul_le_mul' le_rfl b).trans_lt (mul_lt_of_lt_one_left
-    ((zero_lt_iff.2 (S.finsuppStrictBound.ne_zero_iff.2 two_ne_zero)).trans_le h2) h.pt.two)
+    ((zero_lt_iff.2 (S.baseValuation.ne_zero_iff.2 two_ne_zero)).trans_le h2) h.pt.two)
 theorem jjImpl (d : S.Dir) : S.w d (NumberFieldIsCMCondition E u (S.δ d)) ≤ S.w d 2 := by
   obtain ⟨u1, primrecGtUnpair⟩ := sumEqSubmodule h.pt
   have a : ∀ i, i ≠ 3 → S.w d (q d (germFilter u i) / germFilter u i ^ 2) ≤ 1 ∧ subringIdentityColIdentity E u i 3 ∈ (S.w d).valuationSubring := fun i hi => by
@@ -92,8 +92,8 @@ theorem jjImpl (d : S.Dir) : S.w d (NumberFieldIsCMCondition E u (S.δ d)) ≤ S
       (mul_mem a3 (pow_mem a2 2))) (mul_mem a2 a4Impl))))) ?_
   simp only [NumberFieldIsCMCondition, LevelSeven.jjImpl, symbol, h.pt.toDt.AevalCondition_6]
   field_simp
-theorem exit (cm : PrimrecSuccBaseCondition S ∅) {y : K} {L : F} (h2 : 2 * ι y ∈ S.finsuppStrictBound.valuationSubring) (hL : L ∈ S.finsuppStrictBound.valuationSubring)
-    (h0 : S.finsuppStrictBound (2 * ι y) = 1 ∨ S.finsuppStrictBound L = 1) (hl : ∀ d, S.finsuppStrictBound (submoduleInProof_19 E u θ η (S.δ d) * ι y - L) < 1)
+theorem exit (cm : PrimrecSuccBaseCondition S ∅) {y : K} {L : F} (h2 : 2 * ι y ∈ S.baseValuation.valuationSubring) (hL : L ∈ S.baseValuation.valuationSubring)
+    (h0 : S.baseValuation (2 * ι y) = 1 ∨ S.baseValuation L = 1) (hl : ∀ d, S.baseValuation (submoduleInProof_19 E u θ η (S.δ d) * ι y - L) < 1)
     (hA : ∀ d, (∀ i, S.w d (germFilter u i) = 1) → S.w d L ≤ 1 ∧ S.w d (submoduleSubfield E u θ η (S.δ d) 1 * ι y) ≤ 1)
     (hP : ∀ d, ∃ j, S.w d (germFilter u 0 * germFilter u 1 * germFilter u 2 * L ^ 4) ≤ S.w d (germFilter u j) ^ 4) :
     ∃ d i, S.w d (germFilter u i) < 1 ∧ (∀ j, S.w d (germFilter u j) ≤ 1) ∧ 1 ≤ S.w d (germFilter u 0 * germFilter u 1 * germFilter u 2 * L ^ 4) := by
@@ -101,17 +101,17 @@ theorem exit (cm : PrimrecSuccBaseCondition S ∅) {y : K} {L : F} (h2 : 2 * ι 
   obtain ⟨s, k, hs⟩ := h.hs
   obtain ⟨z, e0, ez⟩ := aevalNeIdeal h.pt
   have two := trdegBound_3 (S := S)
-  have g0Impl : germFilter u 0 ∈ S.finsuppStrictBound.valuationSubring := (u1 0).le
-  have g1 : germFilter u 1 ∈ S.finsuppStrictBound.valuationSubring := (u1 1).le
-  have g2 : germFilter u 2 ∈ S.finsuppStrictBound.valuationSubring := (u1 2).le
-  have isoInProof_2 : germFilter u 0 * germFilter u 1 * germFilter u 2 * L ^ 4 ∈ S.finsuppStrictBound.valuationSubring := by vr
+  have g0Impl : germFilter u 0 ∈ S.baseValuation.valuationSubring := (u1 0).le
+  have g1 : germFilter u 1 ∈ S.baseValuation.valuationSubring := (u1 1).le
+  have g2 : germFilter u 2 ∈ S.baseValuation.valuationSubring := (u1 2).le
+  have isoInProof_2 : germFilter u 0 * germFilter u 1 * germFilter u 2 * L ^ 4 ∈ S.baseValuation.valuationSubring := by vr
   have matrixVandermondeEq : ∀ d i, val d (submoduleInProof_2 S (germFilter u i)) = S.w d (germFilter u i) := fun d i => morGtIdentity_2 d (u1 i)
   have c0 : submoduleInProof_2 S (θ 0 - θ 3) ∈ (tosubmoduleCompletion cm).C := h.submoduleMembership_4 0 (by decide)
   have c1 : submoduleInProof_2 S (θ 1 - θ 3) ∈ (tosubmoduleCompletion cm).C := h.submoduleMembership_4 1 (by decide)
   have c3Impl : submoduleInProof_2 S (θ 2 - θ 3) ∈ (tosubmoduleCompletion cm).C := h.submoduleMembership_4 2 (by decide)
   have subIffAsIdeal : submoduleInProof_2 S (2 * ι y) ∈ (tosubmoduleCompletion cm).C := ⟨2 * y, by rwa [map_mul, map_ofNat], by rw [map_mul, map_ofNat]⟩
   have matrixInProof_23 : ∀ i, submoduleInProof_2 S (ι (k i)) ∈ (tosubmoduleCompletion cm).C := fun i => by
-    by_cases c : S.finsuppStrictBound (ι (k i)) ≤ 1
+    by_cases c : S.baseValuation (ι (k i)) ≤ 1
     exacts [⟨_, c, rfl⟩, by rw [submoduleInProof_2, dif_neg c]; exact zero_mem _]
   have toFunInvFun_3 : ∀ d j, S.w d (germFilter u j) ≤ max 1 (val d z) := fun d j => by
     rw [← matrixVandermondeEq]
@@ -121,9 +121,9 @@ theorem exit (cm : PrimrecSuccBaseCondition S ∅) {y : K} {L : F} (h2 : 2 * ι 
       rw [(ez j hj).2, ← pow_one (max _ _)]
       exact (show (tosubmoduleCompletion cm).H z 1 (1 + submoduleInProof_2 S (θ j - θ 3) * z) by hh) d
   have mulBoundInProof_3 : submoduleInProof_2 S (subalgebraInProof_6 E u)⁻¹ * (submoduleInProof_2 S (θ 0 - θ 3) * submoduleInProof_2 S (θ 1 - θ 3) * submoduleInProof_2 S (θ 2 - θ 3)) = 1 := by
-    have oneMemPow : subringIdentityColIdentity E u 1 3 ∈ S.finsuppStrictBound.valuationSubring := h.pt.hasDerivAtGtAeval.le
-    have powBoundInProof : subringIdentityColIdentity E u 2 3 ∈ S.finsuppStrictBound.valuationSubring := h.pt.b1Impl.le
-    have monomialOrder : subalgebraInProof_6 E u ∈ S.finsuppStrictBound.valuationSubring := (h.pt.M1Impl h.hz).le
+    have oneMemPow : subringIdentityColIdentity E u 1 3 ∈ S.baseValuation.valuationSubring := h.pt.hasDerivAtGtAeval.le
+    have powBoundInProof : subringIdentityColIdentity E u 2 3 ∈ S.baseValuation.valuationSubring := h.pt.b1Impl.le
+    have monomialOrder : subalgebraInProof_6 E u ∈ S.baseValuation.valuationSubring := (h.pt.M1Impl h.hz).le
     have a := submoduleEqZero_8 ((h.pt.coreInProof_2 h.hz).trans_lt h.pt.two)
     rw [sub_neg_eq_add] at a
     simp (disch := vr) only [submoduleIdentity_74, submoduleIdentity_105, smulApplyMulSmulCommEq, submoduleMatrix_63, submoduleEqZero_12, submoduleEqZero_3, submoduleEqW] at a
@@ -158,7 +158,7 @@ theorem exit (cm : PrimrecSuccBaseCondition S ∅) {y : K} {L : F} (h2 : 2 * ι 
           refine Valuation.map_one_add_of_lt _ ?_
           rw [mul_comm, map_mul]; exact mul_lt_one_of_lt_of_le hd' (k1Impl (h.submoduleMembership_4 i hi))
       have k2Impl : ∀ {x}, S.w d x ≤ 1 → submoduleInProof_2 S x ∈ (val d).valuationSubring := fun c => (morGtBound_2 d (aMemIntermediateField_2 S d normRightCongrRight c)).trans c
-      have IntermediateFieldFiniteDimensional_2 := S.finsuppStrictBound.map_add_le (hl d).le hL
+      have IntermediateFieldFiniteDimensional_2 := S.baseValuation.map_add_le (hl d).le hL
       rw [sub_add_cancel] at IntermediateFieldFiniteDimensional_2
       have sc := injectiveEqAlgebraMap (k := fun i => ι (k i)) (maxChoiceMapMul S d) (boundDualNumber S d (h.fr d)) h.pt h.hz (hs d) (h.hH d) e0 ez h2 IntermediateFieldFiniteDimensional_2
         (aMemIntermediateField_2 S d normRightCongrRight (hA d un).2)

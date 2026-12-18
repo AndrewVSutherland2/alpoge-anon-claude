@@ -60,9 +60,9 @@ theorem mvPolynomialAlgebraMap_9 : NumberFieldNatDegreeCondition_7 := by
   have hf : ψ Φ = g.map (algebraMap (𝓞 F) F) := mvPolynomialEqAlgebraMap_44 g
   have hfdegImpl : (g.map (algebraMap (𝓞 F) F)).natDegree = g.natDegree :=
     Polynomial.natDegree_map_eq_of_injective (FaithfulSMul.algebraMap_injective (𝓞 F) F) g
-  have rEqZero : g.map (algebraMap (𝓞 F) F) ≠ 0 := by
+  have argumentInProof_438 : g.map (algebraMap (𝓞 F) F) ≠ 0 := by
     intro h; rw [h, Polynomial.natDegree_zero] at hfdegImpl; omega
-  have mvPowerSeriesConstantCoeff_4 : Φ ≠ 0 := by intro h; rw [h, map_zero] at hf; exact rEqZero hf.symm
+  have mvPowerSeriesConstantCoeff_4 : Φ ≠ 0 := by intro h; rw [h, map_zero] at hf; exact argumentInProof_438 hf.symm
   have hy0 : y ≠ 0 := by rintro rfl; simp at hz; exact mvPowerSeriesConstantCoeff_4 hz
   have hz0Impl : z ≠ 0 := by rintro rfl; simp at hz; exact mvPowerSeriesConstantCoeff_4 hz
   have himgImpl : ψ y * ψ y * ψ z = g.map (algebraMap (𝓞 F) F) := by rw [← hf, hz, map_mul, map_mul]

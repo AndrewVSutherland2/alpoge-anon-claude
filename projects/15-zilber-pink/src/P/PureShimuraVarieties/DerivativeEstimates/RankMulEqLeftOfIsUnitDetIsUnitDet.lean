@@ -49,7 +49,7 @@ theorem matrixEqArithmeticAction (γ : memPts D.n) : matrixInProof_4 (algebraMap
 theorem arithmeticActionIdentity_13 (α : FlipCondition D.n ℚ) (γ : memPts D.n) (y : MatrixMvPolynomialCondition D.n ℝ) : valuationStrictBound D (α * algebraMapIffMul γ) y = valuationStrictBound D α (arithmeticAction γ y) := by
   show matrixInProof_4 (α * algebraMapIffMul γ) *ᵥ y = matrixInProof_4 α *ᵥ idealIdentity ℝ γ *ᵥ y
   rw [mulIdentity_4, matrixEqArithmeticAction, mulVec_mulVec]
-theorem rankMulEqLeftOfIsUnitDetIsUnitDet {q : ℕ} {α : FlipCondition D.n ℚ} (h : SubalgebraEndFilterRelData D q α) {γ : memPts D.n} (g : ArithmeticActionCondition_2 D.L D.y₀ γ) : SubalgebraEndFilterRelData D q (α * algebraMapIffMul γ) := by
+theorem rankMulEqLeftOfIsUnitDetIsUnitDet {q : ℕ} {α : FlipCondition D.n ℚ} (h : SubalgebraEndFilterRelData D q α) {γ : memPts D.n} (g : IsAut D.L D.y₀ γ) : SubalgebraEndFilterRelData D q (α * algebraMapIffMul γ) := by
   refine ⟨⟨(rank_mul_eq_left_of_isUnit_det _ α (isUnit_det_of_right_inverse (idealIdentityIdentity (R := ℚ) γ).1)).trans h.1.1, rfl,
     MvPolynomialIsHomogeneousCondition.mul h.1.2.2.1 (idealIdentityIdentity_3 g), fun y hy => ?_⟩, fun i j => ?_⟩
   · show valuationStrictBound D (α * algebraMapIffMul γ) y ∈ D.X

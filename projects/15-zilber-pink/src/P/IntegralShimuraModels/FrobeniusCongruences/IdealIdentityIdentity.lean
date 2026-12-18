@@ -39,8 +39,8 @@ theorem subalgebraMvPolynomial_2 {s : Sc} {n b i : ℕ} (w : List (FlipCondition
   have t := K.P.starIdentity (k := 2) (s.factorialBoundIdentity (i + 6))
   rw [q]
   refine subringMono (subringCard_2 (subringInProof_14 ((c x y).trans ?_) (by omega)) (subringFderivIdentity (subringInProof_14 ?_ (by omega))) t) (s.mulEqDiagonal _ 4)
-  · exact_mod_cast K.subgroupEquivEval s ((n * (b.factorial * (b + 1)) + 1) ^ w.length) (i + 6)
-  · exact (Nat.abs_cast _).trans_le (Int.ofNat_le.2 (K.subgroupEquivEval s _ (i + 6)))
+  · exact_mod_cast K.le_seq_of_le s ((n * (b.factorial * (b + 1)) + 1) ^ w.length) (i + 6)
+  · exact (Nat.abs_cast _).trans_le (Int.ofNat_le.2 (K.le_seq_of_le s _ (i + 6)))
 
 theorem idealIdentityIdentity_6 (f3Impl : AdelicGaloisAction.hscalarImpl) (pderivGt : HeckeFrobenius.matrixInProof_72) (totalDegreeIffEval : ValuationSubringOneCondition) {F : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (G : submoduleCompletion F) (ch : RationalPointAlgebraicNumbers_5 F) (mulIdentity_8 : SubsemiringDepMatrixCondition_3 F S) (fkImpl : ContainsSpecialLinearExistsSingle F) (tor : TorsionPointsIsOfFinAddOrder F)
     (mulLePow_8 : mulIdentityEqMatrix F) (existsSubalgebraIsAlgebraic : ValuationSubringPrimeCondition_6 F) (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition F) : RationalPointAlgebraicNumbers_2 (casesZero F) S := by

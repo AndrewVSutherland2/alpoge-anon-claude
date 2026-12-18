@@ -35,7 +35,7 @@ theorem impIntermediateField (h : PermCondition_2) (x : ℕ) : ∃ n₀ β K : �
     (Nat.mul_le_mul_left β hSubmoduleIdentity_10).trans_eq (by ring)
   have h2 := hb₀ (n / (6 * (x + 1))) (by omega)
   rw [pow_one] at h2
-  refine mvPowerSeries_6.specHC hG hB hC hC' (by omega) (Nat.mul_div_le n _) ?_ rfl
+  refine MaskGadgets.specHC hG hB hC hC' (by omega) (Nat.mul_div_le n _) ?_ rfl
   simp only [BsImpl, Fintype.card_sum, Fintype.card_fin, Fintype.card_option, Fintype.card_prod]
   rw [pow_add]
   omega

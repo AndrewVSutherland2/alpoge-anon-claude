@@ -373,7 +373,7 @@ theorem corollariesCurves_15 (hpf : NumberFieldSupportCondition) (hfactImpl : Nu
     have hμ : ∀ i, 0 < max (mF i p) (mBImpl i p) := fun i => lt_max_of_lt_left (isHomogeneousGt i p)
     have hv0Impl : c a * z.val (subalgebraOpensDualNumber P j a i.1) ^ m a ≠ 0 :=
       mul_ne_zero (hc0 a) (pow_ne_zero _ (hRangeNotMem a i.1 i.2))
-    have differentiableOnEqExp : Real.log (p.placeAbsoluteValue (c a * z.val (subalgebraOpensDualNumber P j a i.1) ^ m a)) =
+    have argumentInProof_397 : Real.log (p.placeAbsoluteValue (c a * z.val (subalgebraOpensDualNumber P j a i.1) ^ m a)) =
         Real.log (p.placeAbsoluteValue (c a)) + m a * Real.log (p.placeAbsoluteValue (z.val (subalgebraOpensDualNumber P j a i.1))) := by
       rw [logIdentity_87 _ (hc0 a) (pow_ne_zero _ (hRangeNotMem a i.1 i.2)), logIdentity_101]
     rcases hcases p with hb | ⟨w, rfl, hw⟩
@@ -389,7 +389,7 @@ theorem corollariesCurves_15 (hpf : NumberFieldSupportCondition) (hfactImpl : Nu
           (Real.rpow_pos_of_pos (Real.exp_pos _) _)
       have hl := Real.log_le_log ((AbsoluteValue.pos_iff _).2 hv0Impl) hbdImpl
       rw [Real.log_mul hLp.ne' hB.ne', logIdentity_140 (fun b => max (mF (j b) p) (mBImpl (j b) p)) (e a) _ _ _ (m a)
-        (fun b => hμ (j b)) (hμ i.1) (Real.exp_pos _), Real.log_exp, differentiableOnEqExp, hLogEqLam] at hl
+        (fun b => hμ (j b)) (hμ i.1) (Real.exp_pos _), Real.log_exp, argumentInProof_397, hLogEqLam] at hl
       simp only [hLogEqLam] at hl
       have hLogIdentity_308 : lamIdentityMatrix p = Real.log (max 1 (p.placeAbsoluteValue (N : F)) * max 1 (p.placeAbsoluteValue (N : F)⁻¹)) := rfl
       have : (m a : ℝ) / (k + 1) * placeMax_2 p = η * m a * placeMax_2 p := by rw [hη]; ring
@@ -402,7 +402,7 @@ theorem corollariesCurves_15 (hpf : NumberFieldSupportCondition) (hfactImpl : Nu
         (fun b => ((hgood w hw i.1).1 b).trans min_le_max)
       rw [← hMinLeMax_2] at hdl
       have hl := Real.log_le_log ((AbsoluteValue.pos_iff _).2 hv0Impl) hdl
-      rw [differentiableOnEqExp, Real.log_mul (Finset.prod_ne_zero_iff.2 fun b _ => pow_ne_zero _ (hμ (j b)).ne')
+      rw [argumentInProof_397, Real.log_mul (Finset.prod_ne_zero_iff.2 fun b _ => pow_ne_zero _ (hμ (j b)).ne')
         (pow_ne_zero _ (hμ i.1).ne'), hLogLeS, Real.log_pow, hLogEqLam] at hl
       have := hLamBound_7 a (.inr w)
       linarith
@@ -446,7 +446,7 @@ theorem corollariesCurves_15 (hpf : NumberFieldSupportCondition) (hfactImpl : Nu
     have hs0 : z.val (valuationIdentity_5 P j o a₀ a₁ i.1) ≠ 0 := hslImpl i.1 hi'
     have hValueNeZero_36 := hRangeNotMem a₁ i.1 i.2
     have hValueNeZero_44 := hRangeNotMem a₁ o ho
-    have hValueNeZero_38 := hRangeNotMem a₀ i.1 i.2
+    have argumentInProof_434 := hRangeNotMem a₀ i.1 i.2
     have hValueNeZero_54 := hRangeNotMem a₀ o ho
     rcases hcases p with hb | ⟨w, rfl, hw⟩
     · left
@@ -459,21 +459,21 @@ theorem corollariesCurves_15 (hpf : NumberFieldSupportCondition) (hfactImpl : Nu
           Real.exp (lam i.1 p) := by
         rw [hExpEqMax]
         exact (hInrIdentity_58 p hb i.1 _ hMatrixIdentityEqHi).trans (le_max_left _ _)
-      exact logLeLam_3 p.placeAbsoluteValue hvalImpl hs0 hValueNeZero_36 hValueNeZero_44 hValueNeZero_38 hValueNeZero_54 hq
+      exact logLeLam_3 p.placeAbsoluteValue hvalImpl hs0 hValueNeZero_36 hValueNeZero_44 argumentInProof_434 hValueNeZero_54 hq
     · right
       have hμ : ∀ i, 0 < max (mF i (.inr w)) (mBImpl i (.inr w)) := fun i => lt_max_of_lt_left (isHomogeneousGt i _)
       have hgd := ((absoluteValueInProof_14 _ _ (hOverBound _) hμ).2 (hNoetherian w) (hEncardEqBy_2 w hw) (hN1 w hw)
         (fun i a => ((hgood w hw i).1 a).trans min_le_max)).2
       have hvalImpl := valuationIdentityEqInlIdentity P j a₀ a₁ z i.2 (Ne.symm inlInProof_59) (hRangeIdentity_34 a₀ i.1 i.2).1
         (hRangeIdentity_34 a₀ i.1 i.2).2 (hRangeIdentity_34 a₁ i.1 i.2).1 (hRangeIdentity_34 a₀ o ho).1 (hRangeIdentity_34 a₁ o ho).1 (hRangeIdentity_34 a₁ o ho).2 hdc
-        (periodPair i.1) (hnez hValueNeZero_38) (hnez hValueNeZero_54) (hnez hValueNeZero_44)
+        (periodPair i.1) (hnez argumentInProof_434) (hnez hValueNeZero_54) (hnez hValueNeZero_44)
       have hα : ∀ a', ∀ b, PlaceImpl.placeAbsoluteValue (Sum.inr w : PlaceImpl T) (z.val (matrixInlIdentity P j a' b)) ≤
           Real.exp ((R a' (.inr w) - algebraMapInProof a' (.inr w)) / matrixInProof_60 a') := fun a' b =>
         expBound_108 _ (hCardDistinct_2 a').1 (hCardDistinct_2 a').2.1 (hgd a' b) (by rw [hLogLeS]; exact hLamBound_7 a' (.inr w))
       exact logBound_297 (PlaceImpl.placeAbsoluteValue (Sum.inr w : PlaceImpl T)) hyperfilterNeMul (hNoetherian w)
         (fun b => z.val (inlIdentity P (.inr i.1) b))
         (fun b => z.val (P.x (.inr i.1) (𝓑.D (𝓑.s b)))) (fun b => z.val (matrixInlIdentity P j a₀ b))
-        (fun b => z.val (matrixInlIdentity P j a₁ b)) (lam := lam i.1 (.inr w)) hvalImpl hs0 hValueNeZero_54 hValueNeZero_44 hValueNeZero_38
+        (fun b => z.val (matrixInlIdentity P j a₁ b)) (lam := lam i.1 (.inr w)) hvalImpl hs0 hValueNeZero_54 hValueNeZero_44 argumentInProof_434
         (fun a b => ((hgood w hw i.1).2 a b).trans (by
           rw [hExpEqMax]; exact pow_le_pow_left₀ (lt_min (isHomogeneousGt _ _) (hmBImpl _ _)).le min_le_max 3)) (hα a₀) (hα a₁)
   have logInProof_168 : ∀ a, ∑ p : PlaceImpl T, p.expBound * algebraMapInProof a p = 0 := fun a => hPlaceIdentity_14 _ (hXc a) (hCardDistinct_2 a).1

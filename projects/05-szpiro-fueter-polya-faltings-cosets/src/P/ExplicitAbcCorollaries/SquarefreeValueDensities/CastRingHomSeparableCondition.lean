@@ -33,7 +33,7 @@ def FilterTendstoCondition_2 : Prop :=
 
 def CastRingHomSeparableCondition_31 : Prop :=
   CoprimeFilterCondition → ∀ (f : ℤ[X]) (η : ℝ), (f.map (Int.castRingHom ℚ)).Separable → 1 ≤ f.natDegree → 0 < η →
-    η ≤ 1 / 8 → (∃ C : ℝ, ∀ X : ℕ, (heightOneSpectrumValuation_4 f X : ℝ) ≤ C * (X : ℝ) ^ (1 - η)) →
+    η ≤ 1 / 8 → (∃ C : ℝ, ∀ X : ℕ, (largePrimeSquareCount f X : ℝ) ≤ C * (X : ℝ) ^ (1 - η)) →
       ∃ c : ℝ, Filter.Tendsto (cardTotient f) Filter.atTop (nhds c) ∧
         Filter.Tendsto (fun X : ℕ => (rangePrime f X : ℝ) * Real.log X / X) Filter.atTop (nhds c)
 

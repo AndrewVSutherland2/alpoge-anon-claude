@@ -28,7 +28,7 @@ theorem distLeAdd_59 {q₁ q₂ : ℕ} [NeZero q₁] [NeZero q₂] {a₁ a₂ : 
     (Indep.mvPolynomialDvdAeval hX hIndepIff fun c => Equiv.addRight (((c.val : ℕ) : ℤ) : ZMod q₁)).1
   have hτ : 0 < sc.τ := sc.valuePos_2
   have hq0Impl : (0 : ℝ) < q₁ := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q₁)
-  have hConstantCoeffEqZero_2 : (0 : ℝ) < q₂ := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q₂)
+  have argumentInProof_408 : (0 : ℝ) < q₂ := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q₂)
   have hT : 100 ≤ sc.T := sc.tEqLeSelfPowLe
   have he : 0 < sc.e := sc.valuePos
   have he1 : sc.e ≤ 1 / 100 := sc.oneDivLeOneDivOfLeLe
@@ -41,8 +41,8 @@ theorem distLeAdd_59 {q₁ q₂ : ℕ} [NeZero q₁] [NeZero q₂] {a₁ a₂ : 
   have hValueNonneg_50 : 0 ≤ τ₀ := by
     by_contra hn
     push_neg at hn
-    nlinarith only [hn, hq0Impl, hConstantCoeffEqZero_2, hq]
-  have rEqZero : 0 ≤ binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := Real.sqrt_nonneg _
+    nlinarith only [hn, hq0Impl, argumentInProof_408, hq]
+  have argumentInProof_438 : 0 ≤ binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := Real.sqrt_nonneg _
   have hDepGtIdentity : sc.ω.EvalGtNcardCondition (1 / 2) fun P =>
       dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (lieLeNorm Y'))) ⊞₂ w.A.reduceFiltration P (J'.Y Y'))
         (w.A.reduceFiltration P (J.Y X) ⊞₂ w.A.reduceFiltration P (J'.Y Y')) ≤ 4 * sc.e + 4 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := by
@@ -61,7 +61,7 @@ theorem distLeAdd_59 {q₁ q₂ : ℕ} [NeZero q₁] [NeZero q₂] {a₁ a₂ : 
     have hmqImpl : (((P : ℕ) ^ sc.n : ℕ) : ℝ) / q₁ ≤ sc.τ / 10 := by
       rw [div_le_iff₀ hq0Impl]; push_cast; linarith only [hSumMemRange, J.hat]
     have hPowEqBy_2 : (((P : ℕ) ^ sc.n : ℕ) : ℝ) / q₂ ≤ sc.τ / 10 := by
-      rw [div_le_iff₀ hConstantCoeffEqZero_2]; push_cast; linarith only [hSumMemRange, J'.hat]
+      rw [div_le_iff₀ argumentInProof_408]; push_cast; linarith only [hSumMemRange, J'.hat]
     have hqqImpl : (q₂ : ℝ) / q₁ ≤ τ₀ := by rw [div_le_iff₀ hq0Impl]; linarith
     have factInProof_2 : IsUniformLocal (fun ω => E ω + hEInProof_18 ω) := (Indep.mvPolynomialDvdAeval hIndepIff_2 hEi.symm fun c => Equiv.addLeft c).1
     have d₁ := h₁ E'' ⟨hE''.1, by linarith [hE''.2]⟩

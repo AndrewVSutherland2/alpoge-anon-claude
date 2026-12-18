@@ -53,7 +53,7 @@ theorem mulBoundInProof_71 {h : ℝ} (hh : 0 < h) (β : ℝ) (r : ℕ) {l : ℕ}
   have ha : 0 < centerScale h := by unfold centerScale; positivity
   set a := centerScale h
   have hl' : (l : ℝ) ≤ stepCount β r := by exact_mod_cast hl
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg l
+  have argumentInProof_405 : (0 : ℝ) ≤ l := Nat.cast_nonneg l
   have hd : |(stepCount β r : ℝ) / 2 - l| ≤ (stepCount β r : ℝ) / 2 := abs_le.mpr ⟨by linarith, by linarith⟩
   have hab : a * b₁ ≤ a * b₂ := mul_le_mul_of_nonneg_left hb ha.le
   have m1 : min (a * b₁) μ ≤ min (a * b₂) μ := min_le_min_right _ hab
@@ -84,7 +84,7 @@ theorem mulLeOne_5 {h : ℝ} (hh : 0 < h) (β : ℝ) (r : ℕ) {l : ℕ} (hl : l
   have ha : 0 < centerScale h := by unfold centerScale; positivity
   set a := centerScale h
   have hl' : (l : ℝ) ≤ stepCount β r := by exact_mod_cast hl
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg l
+  have argumentInProof_405 : (0 : ℝ) ≤ l := Nat.cast_nonneg l
   have hR0Impl : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg _
   have hg : 6 * min (a * b) μ - 3 * a * b - 2 * μ ≤ a * b := by

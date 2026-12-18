@@ -24,8 +24,8 @@ theorem topEqPolynomialIdentity (w : PairMemDomUpperData L) {cp : ExtSpecSubgrou
     (hNormLeT : IsUniformLocal fun o => (X o, T₀ o, T₁ o)) (hN : (Fintype.card w.D : ℝ) * Real.log N ≤ T)
     (cardInProof_129 : (Fintype.card carrierInProof_13 : ℝ) ≤ Real.exp T) (cardInProof_131 : (Fintype.card carrierInProof_14 : ℝ) ≤ Real.exp T) (U : MixedSampleSpace → 𝓞 L)
     (hU : IsDeterminedBy U T₁) :
-    ∃ evalFinrankIdentity : FamElimInrDepNilData, radius (evalFinrankIdentity.top w.W) ^ 2 ≤ 3 * T ∧
-      S.polynomialIdentity (evalFinrankIdentity.top w.W) ⊞₂ S.polynomialIdentity (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) = 0 ∧
+    ∃ evalFinrankIdentity : RenamedBlock, radius (evalFinrankIdentity.top w.W) ^ 2 ≤ 3 * T ∧
+      S.polynomialIdentity (evalFinrankIdentity.top w.W) ⊞₂ S.polynomialIdentity (evalFinrankIdentity.smulNegCoordinateFiltration w.W) = 0 ∧
       ∀ u : 𝓞 L, IsUniformLocal (fun o => (w.submoduleSubfieldZMod 1 X (fun o => u * U o) o, T₀ o)) ∧
         S.polynomialIdentity (entropyFiltration w.W T₁) ⊞₂ S.polynomialIdentity (entropyFiltration w.W fun o => (w.submoduleSubfieldZMod 1 X (fun o => u * U o) o, T₀ o)) =
           S.polynomialIdentity (evalFinrankIdentity.top w.W) := by
@@ -35,7 +35,7 @@ theorem topEqPolynomialIdentity (w : PairMemDomUpperData L) {cp : ExtSpecSubgrou
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne N)
   have hT0Impl : 0 ≤ T := le_trans (mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg hN1)) hN
   refine ⟨evalFinrankIdentity, ?_, ?_, ?_⟩
-  · rw [FamElimInrDepNilData.Is.top topInProof_63, radius_sq_entropyFiltration_eq_entropy hNormLeT.1]
+  · rw [RenamedBlock.Is.top topInProof_63, radius_sq_entropyFiltration_eq_entropy hNormLeT.1]
     refine (ZeroFreeHalfPlane.logBound_3 hNormLeT.1).trans ?_
     rcases Nat.eq_zero_or_pos (Fintype.card (expIdentity w.D N × carrierInProof_13 × carrierInProof_14)) with h0 | h0
     · rw [h0]
@@ -77,7 +77,7 @@ theorem topEqPolynomialIdentity (w : PairMemDomUpperData L) {cp : ExtSpecSubgrou
     rw [hY] at hYLePow hBallMembership_6
     refine ⟨hYLePow, ?_⟩
     have hP := (ArtinLSeries.LamDenseIsDenseLamData.matrixIdentity_247 S (indepIff.2 ⟨coefficientNormInProof, hYLePow, hBallMembership_6.symm⟩)).1
-    rw [FamElimInrDepNilData.Is.top topInProof_63]
+    rw [RenamedBlock.Is.top topInProof_63]
     refine hP.symm.trans (congrArg S.polynomialIdentity (leAntisymmSetoidBoundEq ?_ ?_))
     · intro o o' h
       simp only [pairVariables, Prod.mk.injEq] at h ⊢

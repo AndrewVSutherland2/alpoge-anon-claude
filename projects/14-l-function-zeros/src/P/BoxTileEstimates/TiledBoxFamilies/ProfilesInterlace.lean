@@ -36,7 +36,7 @@ theorem boxGtZMod {Q N : σ → ℕ} [∀ α, NeZero (Q α)] [∀ α, NeZero (N 
   rw [Nat.card_congr f, Nat.card_eq_fintype_card, Fintype.card_prod, mul_comm]
 
 def famBox {Q : σ → ℕ} [∀ α, NeZero (Q α)] (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ) : FamImpl w (Box Q) :=
-  FamilyOperations.comap (e.mvPolynomialDvdAeval u) (e.submoduleCondition_3 u) (FamImpl.pi J)
+  FamilyOperations.comap (e.boxShearEquiv u) (e.submoduleCondition_3 u) (FamImpl.pi J)
 
 def subInProof_30 {Q : σ → ℕ} [∀ α, NeZero (Q α)] (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ) (N : σ → ℕ)
     [∀ α, NeZero (N α)] : FamImpl w (Box N) :=
@@ -62,7 +62,7 @@ def ProfilesInterlace (st : σ → ℕ → ℝ → ℝ≥0) : Prop :=
 def elimInr_18 : Pl ⊕ rInProof_4 → σ := Sum.elim e.lo fun i => e (Sum.inr i)
 
 def submoduleZMod_36 {N : σ → ℕ} (v : ℤ) (Z : MixedSampleSpace → Box N) : MixedSampleSpace → ∀ π, ZMod (N (e.up π)) :=
-  fun o π => e.mvPolynomialDvdAeval v (Z o) (e.up π)
+  fun o π => e.boxShearEquiv v (Z o) (e.up π)
 
 def submoduleZMod_34 {N : σ → ℕ} (Z : MixedSampleSpace → Box N) : MixedSampleSpace → ∀ x, ZMod (N (elimInr_18 e x)) := fun o x => Z o (elimInr_18 e x)
 

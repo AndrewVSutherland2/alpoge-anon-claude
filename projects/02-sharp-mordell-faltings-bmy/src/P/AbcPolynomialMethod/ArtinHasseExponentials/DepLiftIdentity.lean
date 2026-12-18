@@ -409,8 +409,8 @@ theorem depLiftIdentity : PrimeDepCondition_33 := by
   · obtain ⟨J, hJImpl, hErrBound⟩ := hlift.point z
     rw [sub_eq_zero.1 (fEqZero_50 g hp hErrBound)]
     exact idealSpanLeLift_2 g _ T (iteratedPreimageBound_4 (fun w hw β _ => hw β) hJImpl) t c hc
-  · obtain ⟨J, hJImpl, f, rEqZero, hf⟩ := hlift.top β
-    refine ⟨f, rEqZero, fun t c hc => ?_⟩
+  · obtain ⟨J, hJImpl, f, argumentInProof_438, hf⟩ := hlift.top β
+    refine ⟨f, argumentInProof_438, fun t c hc => ?_⟩
     rw [← hf, ← aevalIdentityEqSingle β]
     refine idealSpanLeLift_2 g _ {β} (iteratedPreimageBound_4 (fun w hw β' hβ' => ?_) hJImpl) t c ?_
     · rw [Finset.mem_singleton.1 hβ']; exact hw.1

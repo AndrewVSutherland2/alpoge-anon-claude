@@ -100,7 +100,7 @@ private theorem leadBound_2 (h₀ : (c.R : ℤ) ≤ N) (h₁ : N - n ≤ -c.R) (
   have le : subInProof (fun m => mulEqDiagonal c.z m ⊓ mulEqDiagonal c'.z m) (n + 1) (N + 1) ≤
       subInProof (fun m => mulEqDiagonal c.z m ⊓ mulEqDiagonal c'.z m) (n + 1) N ⊓ subInProof (mulEqDiagonal c.z) (n + 1) (N + 1) :=
     le_inf (addBound_64 ((antitoneInProof_2 _).inf (antitoneInProof_2 _)) _ _) (supportMonomialLe fun _ => inf_le_left)
-  have evalBoundInProof := RealValuedLattice.subLeAdd (L := M.Sub (Fin (n + 1))) (𝔟.supportMemIdeal g (n + 1)) le
+  have evalBoundInProof := RealValuedLattice.subLeAdd (L := M.Sub (Fin (n + 1))) (𝔟.truncComap g (n + 1)) le
   rw [leadEqSub ((infLeRightLe _ _).trans (supportMonomialLe fun _ => inf_le_left)), freeAlgebraLePow, inf_assoc]
   simp only [FiniteMassSubmoduleSystem.subCardEq, freeAlgebraLePow] at evalBoundInProof full
   linarith [supportMonomial_37 (n := n + 1) (N := N) sumMemSubmodule_2 h]

@@ -33,7 +33,7 @@ def FlipClosedCondition (D i : ℕ) (p : AddMonoidAlgebraData) (x x' w s q C : �
       ∀ b, wt (fun r : J × Bool => y ((r.1, .inl (r.2, b)), .inl (.inl true))) ≤ 2 * traceLePow_2 y b) ∧
     (∃ ρ : J × Bool × Bool → F, ∀ z y, IsOpenIsConnectedCondition (Sum.elim (Sum.elim c z) y) * PrImpl y ≠ 0 →
       ∀ r : J × Bool × Bool, y ((r.1, .inl r.2), .inl (.inl false)) = ρ r) ∧
-    ∀ α : J × inlInProof_16 x → F, SplitRankLe (fun r : J × addSubgroupInProof x' w => decide (c (r.1, .inl false) = 1))
+    ∀ α : J × inlInProof_16 x → F, SplitRankLeTwoPow (fun r : J × addSubgroupInProof x' w => decide (c (r.1, .inl false) = 1))
       (wt (fun j => c (j, .inl true)) * (x' * w / 2 + 2 * w) + N * w / q - wt α * w / 4 +
         (x + 1) * w * wt fun r : J × Bool × Bool => α (r.1, .inl r.2))
       fun z => ∑ y, adjoinEqTop (∀ j, y (j, .inl (.inl true)) = α j) * (IsOpenIsConnectedCondition (Sum.elim (Sum.elim c z) y) * PrImpl y)

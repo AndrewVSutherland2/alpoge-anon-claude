@@ -68,7 +68,7 @@ theorem natDegreeIdentity {Q : matrixSymplecticGroup (g + r) ℝ} (h : Q.PosDef)
     generalize (finrankLeMinpoly ρ ℝ u)ᵀ = U, (finrankLeMinpoly ρ ℝ x)ᵀ = X, Q⁻¹ = Q' at *
     refine congrArg trace ?_
     linear_combination (norm := noncomm_ring) U * q * finrankLeMinpoly ρ ℝ v * Q' - U * Q * finrankLeMinpoly ρ ℝ v * (Q' * q * Q' - Q' * X * i - i' * finrankLeMinpoly ρ ℝ x' * Q')
-theorem appIdentity_4 (M : SubringSubalgebraCondition) (l : ComplexStructureFacts) (h : PosDefCondition ρ τ y) : SubRelCondition D y := by
+theorem appIdentity_4 (M : SubringSubalgebraCondition) (l : ComplexStructureFacts) (h : PosDefCondition ρ τ y) : Pure D y := by
   obtain ⟨x2Impl, xs, normEqCastGt, -⟩ := (l g).1 τ h.1
   have e := h.2
   rw [SiegelModularVarieties.matrixInProof_17] at normEqCastGt
@@ -101,25 +101,25 @@ theorem appIdentity_4 (M : SubringSubalgebraCondition) (l : ComplexStructureFact
         · exact add_pos_of_pos_of_nonneg (normEqCastGt.dotProduct_mulVec_pos c) (PosDef.one.posSemidef.dotProduct_mulVec_nonneg _))
       (OptimalSubvarieties.e3Impl g r).symm.injective)
     have mulBoundInProof := (P.aevalIdentity_2 M q).1
-    obtain ⟨z, rfl, q'⟩ : ∃ z, x = z - c • ofRealIdentity_3 ℝ D.w ∧ finrankLeMinpoly ρ ℝ z = analyticAtIdentity 0 a 0 0 := ⟨x + c • ofRealIdentity_3 ℝ D.w, by simp, by
+    obtain ⟨z, rfl, q'⟩ : ∃ z, x = z - c • cast ℝ D.w ∧ finrankLeMinpoly ρ ℝ z = analyticAtIdentity 0 a 0 0 := ⟨x + c • cast ℝ D.w, by simp, by
       rw [map_add, map_smul, q, P.castHomEqIffEq M, mulIdentity_42 M, addIdentity_33 M]; simp⟩
     have a1 := ha z (matrixInProof_21 D.L y *ᵥ z) (by
       rw [q', polynomialMvPolynomial q']
       simpa using subringEqReindex (r := r) (a' := -(X * a * X)) (by
         rw [SubringIsHomogeneousOneData] at mulBoundInProof; linear_combination (norm := noncomm_ring) J (Fin g) ℝ * x2Impl * a * X - mulBoundInProof * X) 0)
-    have a2 := ha (ofRealIdentity_3 ℝ D.w) (-ofRealIdentity_3 ℝ D.w) (by
+    have a2 := ha (cast ℝ D.w) (-cast ℝ D.w) (by
       rw [map_neg, P.castHomEqIffEq M, mulIdentityInjectiveEq M]; simpa using subringEqReindex (r := r) (a := 0) (a' := 0) (by simp) (-1))
-    have t : ∀ u, (matrixInProof_21 D.L y *ᵥ u) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ ofRealIdentity_3 ℝ D.w = u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ ofRealIdentity_3 ℝ D.w := fun u => by
+    have t : ∀ u, (matrixInProof_21 D.L y *ᵥ u) ⬝ᵥ killingMatrix D.L ℝ *ᵥ cast ℝ D.w = u ⬝ᵥ killingMatrix D.L ℝ *ᵥ cast ℝ D.w := fun u => by
       rw [matrixInProof_21, add_mulVec, one_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec, add_dotProduct, smul_dotProduct, valueEqZero_566, smul_zero, add_zero]
-    have k1Impl : z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ ofRealIdentity_3 ℝ D.w = 0 := by
+    have k1Impl : z ⬝ᵥ killingMatrix D.L ℝ *ᵥ cast ℝ D.w = 0 := by
       have u := hp.det_pos.ne'.isUnit
       have := t z
       rw [traceIdentity z, ← trace_transpose, transpose_mul, ← mul_nonsing_inv_cancel_right H (_ * _) u, mul_assoc _ _ H, a1, mul_neg,
         ← mul_assoc, a2, matrixMapNegEq, mul_neg, neg_neg, neg_mul, trace_neg, mul_assoc H, trace_mul_comm, nonsing_inv_mul_cancel_left _ _ u,
-        ← traceIdentity, traceIdentityTraceMulCommEq (ofRealIdentity_3 ℝ D.w), t] at this
+        ← traceIdentity, traceIdentityTraceMulCommEq (cast ℝ D.w), t] at this
       linarith
-    have k2Impl : c * (ofRealIdentity_3 ℝ D.w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ ofRealIdentity_3 ℝ D.w) = 0 := by simpa [k1Impl] using k
-    have mapDomainEqDegree : matrixInProof_21 D.L y *ᵥ ofRealIdentity_3 ℝ D.w = ofRealIdentity_3 ℝ D.w := P.injectiveInProof_85 (by rw [polynomialMvPolynomial (P.castHomEqIffEq M), P.castHomEqIffEq M]; simp)
+    have k2Impl : c * (cast ℝ D.w ⬝ᵥ killingMatrix D.L ℝ *ᵥ cast ℝ D.w) = 0 := by simpa [k1Impl] using k
+    have mapDomainEqDegree : matrixInProof_21 D.L y *ᵥ cast ℝ D.w = cast ℝ D.w := P.injectiveInProof_85 (by rw [polynomialMvPolynomial (P.castHomEqIffEq M), P.castHomEqIffEq M]; simp)
     have := LT.A.traceMemSpan hp a1 fun c0 => x0 (by
       obtain rfl : a = 0 := aEqZero_16 mulBoundInProof fun b hb => by
         obtain ⟨u, p⟩ := P.gEqInl M 0 hb 0 isSymm_zero
@@ -130,13 +130,13 @@ theorem appIdentity_4 (M : SubringSubalgebraCondition) (l : ComplexStructureFact
         ((subringEqZero M).trans (map_zero _).symm)))
       obtain ⟨u, p⟩ := P.gEqInl M (0 : ℝ) spanIdentity_13 0 isSymm_one
       have := P.addIdentity_301 M (P.castHomEqIffEq M) p
-      rw [show ad D.L ℝ (ofRealIdentity_3 ℝ D.w) = 0 from by_contra fun c1 => (LT.A.traceMemSpan hp a2 c1).ne (by
+      rw [show ad D.L ℝ (cast ℝ D.w) = 0 from by_contra fun c1 => (LT.A.traceMemSpan hp a2 c1).ne (by
         rw [← traceIdentity, mulVec_neg, dotProduct_neg, k3, neg_zero]), zero_mulVec, map_zero, ← subringEqZero M, bIdentity_2 M] at this
       exact by_contra fun tendstoGtAtTop => by simpa [bkImpl] using congrFun (congrFun this.2.2.2 ⟨0, Nat.pos_of_ne_zero tendstoGtAtTop⟩) ⟨0, Nat.pos_of_ne_zero tendstoGtAtTop⟩)
     rw [← traceIdentity] at this
     change _ ⬝ᵥ (_ * matrixInProof_21 D.L y) *ᵥ _ < 0
     rw [← mulVec_mulVec, mulVec_sub, mulVec_smul, mapDomainEqDegree, mulVec_sub, dotProduct_sub, mulVec_smul, dotProduct_smul, k, sub_dotProduct,
-      smul_dotProduct, traceIdentityTraceMulCommEq (ofRealIdentity_3 ℝ D.w), t, k1Impl]
+      smul_dotProduct, traceIdentityTraceMulCommEq (cast ℝ D.w), t, k1Impl]
     simpa using this
   · obtain ⟨V, q⟩ := (P.cartanMatrixIdentity M).1 m
     refine ⟨P.injectiveInProof_85 ?_, fun v0 => ?_⟩

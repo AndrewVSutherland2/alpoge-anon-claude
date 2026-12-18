@@ -74,9 +74,9 @@ theorem sqrtBound_24 {n : ℕ} (hn : 4 ≤ n) :
           exact centralBinomLeSqrt (by omega)
       _ = 4 ^ (2 * n / 3) * (2 * n) ^ k := by rw [hk]; ring
   have keyImpl : (4 : ℝ) ^ m < (2 * n : ℝ) ^ k := by exact_mod_cast key
-  have differentiableOnEqExp := Real.log_lt_log (by positivity) keyImpl
-  rw [Real.log_pow, Real.log_pow, hk] at differentiableOnEqExp
-  push_cast at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_lt_log (by positivity) keyImpl
+  rw [Real.log_pow, Real.log_pow, hk] at argumentInProof_397
+  push_cast at argumentInProof_397
   have h3 : (n : ℝ) ≤ 3 * (m : ℝ) := by exact_mod_cast (by omega : n ≤ 3 * m)
   have h4 : (1 : ℝ) ≤ Real.log 4 := by
     rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow]; have := Real.log_two_gt_d9; norm_num at *

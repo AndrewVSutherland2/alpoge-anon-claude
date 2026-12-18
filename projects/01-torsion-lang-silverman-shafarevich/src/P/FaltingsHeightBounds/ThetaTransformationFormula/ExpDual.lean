@@ -351,14 +351,14 @@ theorem powGt_46 {M : ℕ} (hM : 0 < M) (c : CharZeroDerivationRankGermData g M)
     exact isAlgebraicInProof_83 (leRflPiFinsetEq hM c T).to_subtype _
       fun n => isAlgebraicExpDual hM c n
   · intro τ hτ
-    obtain ⟨l, hAlgebraMapNeZero, hl⟩ := sumBound_183 hτ
+    obtain ⟨l, argumentInProof_405, hl⟩ := sumBound_183 hτ
     have htermImpl : ∀ n, expDual c n * expInProof_46 (2 * M ^ 2) (summableInProof_20 c n) τ =
         exp (Real.pi * I * (dualInProof_14 c n ⬝ᵥ τ *ᵥ dualInProof_14 c n)) * expDual c n := by
       intro n
       rw [expIdentity_322 hM c n hτ.1, mul_comm]
     have hs : Summable fun n => ‖expDual c n * expInProof_46 (2 * M ^ 2)
         (summableInProof_20 c n) τ‖ := by
-      refine (expGt_34 hAlgebraMapNeZero c).of_nonneg_of_le (fun _ => norm_nonneg _)
+      refine (expGt_34 argumentInProof_405 c).of_nonneg_of_le (fun _ => norm_nonneg _)
         fun n => ?_
       rw [htermImpl, norm_mul, expDualEqOne, mul_one]
       refine (expBound_212 hl c n).trans ?_
@@ -406,7 +406,7 @@ theorem dualGt_2 {M : ℕ} (c : CharZeroDerivationRankGermData g M) (p : arithme
     HasSum (fun n : Fin g → ℤ => dualInProof_14 c n p.1.1 * dualInProof_14 c n p.1.2 *
       (exp (Real.pi * I * (dualInProof_14 c n ⬝ᵥ τ *ᵥ dualInProof_14 c n)) * expDual c n))
       (derivExp M τ c p) := by
-  obtain ⟨l, hAlgebraMapNeZero, hl⟩ := sumBound_183 hτ
+  obtain ⟨l, argumentInProof_405, hl⟩ := sumBound_183 hτ
   set D := matrixInProof_67 p
   let F : (Fin g → ℤ) → ℂ → ℂ := fun n t =>
     exp (Real.pi * I * (dualInProof_14 c n ⬝ᵥ (τ + t • D) *ᵥ dualInProof_14 c n)) * expDual c n
@@ -465,7 +465,7 @@ theorem dualGt_2 {M : ℕ} (c : CharZeroDerivationRankGermData g M) (p : arithme
     intro n
     rw [hF n]
     fun_prop
-  have hsum := hasSum_deriv_of_summable_norm (expGt_34 (half_pos hAlgebraMapNeZero) c)
+  have hsum := hasSum_deriv_of_summable_norm (expGt_34 (half_pos argumentInProof_405) c)
     (fun n => (hdiff n).differentiableOn) Metric.isOpen_ball hbound
     (Metric.mem_ball_self (by positivity : (0 : ℝ) < l / 4))
   have hIocEqBy : (fun w => ∑' n, F n w) = fun t => expInProof M (τ + t • D) c := by
@@ -502,7 +502,7 @@ theorem powGt_41 {M : ℕ} (hM : 0 < M) (c : CharZeroDerivationRankGermData g M)
       (isAlgebraicIffIntegralClosure.mp (isAlgebraicDual hM c n _ _))
       (isAlgebraicIffIntegralClosure.mp (isAlgebraicExpDual hM c n))
   · intro τ hτ
-    obtain ⟨l, hAlgebraMapNeZero, hl⟩ := sumBound_183 hτ
+    obtain ⟨l, argumentInProof_405, hl⟩ := sumBound_183 hτ
     have htermImpl : ∀ n, dualInProof_14 c n p.1.1 * dualInProof_14 c n p.1.2 * expDual c n *
         expInProof_46 (2 * M ^ 2) (summableInProof_20 c n) τ =
         dualInProof_14 c n p.1.1 * dualInProof_14 c n p.1.2 *
@@ -512,7 +512,7 @@ theorem powGt_41 {M : ℕ} (hM : 0 < M) (c : CharZeroDerivationRankGermData g M)
       ring
     have hs : Summable fun n => ‖dualInProof_14 c n p.1.1 * dualInProof_14 c n p.1.2 * expDual c n *
         expInProof_46 (2 * M ^ 2) (summableInProof_20 c n) τ‖ := by
-      refine (expGt_34 hAlgebraMapNeZero c).of_nonneg_of_le (fun _ => norm_nonneg _)
+      refine (expGt_34 argumentInProof_405 c).of_nonneg_of_le (fun _ => norm_nonneg _)
         fun n => ?_
       have hw : ‖dualInProof_14 c n p.1.1 * dualInProof_14 c n p.1.2‖ =
           |arithmeticAbelianHeights_18 c n p.1.1 * arithmeticAbelianHeights_18 c n p.1.2| := by

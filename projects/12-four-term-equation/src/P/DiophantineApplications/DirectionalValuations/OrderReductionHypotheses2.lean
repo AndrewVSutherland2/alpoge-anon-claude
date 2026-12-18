@@ -9,20 +9,20 @@ open Classical
 
 namespace charZeroCharZeroOfInjectiveAlgebra_33
 
-theorem primrecSuccIdentity {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : primrecSucc (x * y) = primrecSucc x + primrecSucc y := by
+theorem primrecSuccIdentity {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : ord (x * y) = ord x + ord y := by
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.mp hx
   obtain ⟨b, rfl⟩ := WithZero.ne_zero_iff_exists.mp hy
   rw [← WithZero.coe_mul]
-  simp only [primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, toAdd_mul, ofLex_add,
+  simp only [ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe, toAdd_mul, ofLex_add,
     Prod.snd_add, neg_add]
 
 section
 variable {F : Type} [Field F] {w : Valuation F Γ}
 
-theorem supportIdentity {t : F} (ht : Odd (primrecSucc (w t))) (a b : F) :
+theorem supportIdentity {t : F} (ht : Odd (ord (w t))) (a b : F) :
     w (a ^ 2 + t * b ^ 2) = max (w a ^ 2) (w t * w b ^ 2) := by
   have ht0Impl : w t ≠ 0 := by
-    intro h; rw [h] at ht; simp [primrecSucc] at ht
+    intro h; rw [h] at ht; simp [ord] at ht
   by_cases ha : a = 0
   · subst ha; simp
   by_cases hb : b = 0
@@ -32,7 +32,7 @@ theorem supportIdentity {t : F} (ht : Odd (primrecSucc (w t))) (a b : F) :
   rw [Valuation.map_add_of_distinct_val, map_pow, map_mul, map_pow]
   rw [map_pow, map_mul, map_pow]
   intro h
-  have h2 := congrArg primrecSucc h
+  have h2 := congrArg ord h
   rw [pow_two, pow_two, primrecSuccIdentity ha' ha', primrecSuccIdentity ht0Impl (mul_ne_zero hb' hb'), primrecSuccIdentity hb' hb'] at h2
   obtain ⟨k, hk⟩ := ht
   omega
@@ -214,7 +214,7 @@ variable {F : Type} [Field F] {w : Valuation F Γ} {δ : F → F} {t : F}
 theorem OrderReductionHypotheses.drop (H : OrderReductionHypotheses w δ) {x y : F} (h : w x ≤ w (2 * y)) : w x ≤ w y :=
   h.trans (H.evalNeTop le_rfl)
 
-theorem OrderReductionHypotheses.fderivEqMul (H : OrderReductionHypotheses w δ) (ht : Odd (primrecSucc (w t))) {r A B α β D : F}
+theorem OrderReductionHypotheses.fderivEqMul (H : OrderReductionHypotheses w δ) (ht : Odd (ord (w t))) {r A B α β D : F}
     (he : α ^ 2 + t * β ^ 2 = 2 * D - 2 * (A * α) - 2 * (t * B * β))
     (hA : w (A ^ 2) ≤ w r) (hB : w (t * B ^ 2) ≤ w r) (hD : w D ≤ w r) :
     w (α ^ 2) ≤ w (2 * r) ∧ w (t * β ^ 2) ≤ w (2 * r) := by
@@ -244,7 +244,7 @@ theorem OrderReductionHypotheses.fderivEqMul (H : OrderReductionHypotheses w δ)
     · exact key (A * α) (finsuppLeN (ofRealIdentity_4 hA hα) (by ring) rfl) h'
   · exact key (t * B * β) (finsuppLeN (ofRealIdentity_4 hB hβ) (by ring) rfl) h
 
-theorem OrderReductionHypotheses.toPIdentity [CharZero F] (H : OrderReductionHypotheses w δ) (ht : Odd (primrecSucc (w t))) {r g A B C A' B' C' : F}
+theorem OrderReductionHypotheses.toPIdentity [CharZero F] (H : OrderReductionHypotheses w δ) (ht : Odd (ord (w t))) {r g A B C A' B' C' : F}
     (h1 : ProjectiveVarietiesCondition_5 w t r g A B C) (h2 : ProjectiveVarietiesCondition_5 w t r g A' B' C') :
     w (Q δ t g A' B' C' - Q δ t g A B C) ≤ w (2 * r ^ 2) := by
   obtain ⟨hg1, hA, hB, hC⟩ := h1

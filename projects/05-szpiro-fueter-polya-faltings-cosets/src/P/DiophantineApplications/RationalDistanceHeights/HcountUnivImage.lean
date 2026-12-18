@@ -14,11 +14,11 @@ private theorem addBound_504 {G G' : ℕ → ℕ} (hG : Lift G G') (g : ℕ) :
     50 * (g + 1) + 3 * G (g + 40) ≤ G' g := by
   have h₀ := hG.1.powBoundInProof_7 g
   have h₀' : 1000 ≤ G^[3] g := hG.1.up h₀ (by norm_num)
-  have h₁ : g + 40 ≤ G^[3] g := hG.1.add_memInProof (hG.1.bLePow 2 g) (by omega)
+  have h₁ : g + 40 ≤ G^[3] g := hG.1.add_le_iterate_succ (hG.1.le_iterate 2 g) (by omega)
   have h₂ : 3 * G (g + 40) ≤ G^[5] g :=
-    hG.1.mulLeMax (hG.1.up (i := 3) (by omega) (by norm_num)) (hG.1.powBoundInProof_4 h₁)
-  have h₃ : 50 * (g + 1) ≤ G^[4] g := hG.1.mulLeMax (by omega) (by omega)
-  exact hG.le (hG.1.add_memInProof (hG.1.up h₃ (by norm_num)) h₂) (by norm_num)
+    hG.1.mul_le_iterate_succ (hG.1.up (i := 3) (by omega) (by norm_num)) (hG.1.powBoundInProof_4 h₁)
+  have h₃ : 50 * (g + 1) ≤ G^[4] g := hG.1.mul_le_iterate_succ (by omega) (by omega)
+  exact hG.le (hG.1.add_le_iterate_succ (hG.1.up h₃ (by norm_num)) h₂) (by norm_num)
 
 open scoped Classical in
 theorem hcountUnivImage : LiftCondition_167 := by

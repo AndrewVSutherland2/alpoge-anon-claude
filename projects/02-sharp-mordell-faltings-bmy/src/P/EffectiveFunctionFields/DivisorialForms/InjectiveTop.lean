@@ -89,7 +89,7 @@ theorem oneIdentity_162 {R : Type} [CommRing R] [Algebra R K] (O : ValuationSubr
     _ < 1 := hπ
 
 theorem pEqZero (O : ValuationSubring K) {m : ℕ} (π : K) (w : Fin m → K)
-    (hq : ∀ a : ℚ, algebraMap ℚ K a ∈ O) (hValueNeZero : π ≠ 0) (hπ : O.valuation π < 1) (hOMembership : π ∈ O)
+    (hq : ∀ a : ℚ, algebraMap ℚ K a ∈ O) (argumentInProof_428 : π ≠ 0) (hπ : O.valuation π < 1) (hOMembership : π ∈ O)
     (hwO : ∀ i, w i ∈ O)
     (hw : ∀ P : MvPolynomial (Fin m) ℚ, P ≠ 0 → O.valuation (aeval w P) = 1) :
     AlgebraicIndependent ℚ (Fin.cons π w : Fin (m + 1) → K) := by
@@ -109,14 +109,14 @@ theorem pEqZero (O : ValuationSubring K) {m : ℕ} (π : K) (w : Fin m → K)
     (by rw [AlgEquiv.apply_symm_apply]; exact fun h => hq' (Polynomial.X_dvd_iff.mpr h))
   rw [hP', map_mul, map_pow, aeval_X, Fin.cons_zero] at hP
   rcases mul_eq_zero.mp hP with h | h
-  · exact hValueNeZero (pow_eq_zero_iff'.mp h).1
+  · exact argumentInProof_428 (pow_eq_zero_iff'.mp h).1
   · rw [h, map_zero] at hu
     exact zero_ne_one hu
 
 theorem rangeEqIdeal (finSuccEquivInProof : CharZeroValuationSubringCondition_10) (hDD : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5)
     (hDE : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3) {m : ℕ} (t : Fin (m + 1) → K) (hb : IsTranscendenceBasis ℚ t)
     (D : Fin (m + 1) → Derivation ℚ K K) (O : ValuationSubring K) (π : K)
-    (hdivImpl : IsDivisorialImpl (m + 1) O) (hValueNeZero : π ≠ 0) (hπ : O.valuation π < 1) :
+    (hdivImpl : IsDivisorialImpl (m + 1) O) (argumentInProof_428 : π ≠ 0) (hπ : O.valuation π < 1) :
     ∃ u₀ : Fin (m + 1) → K, (∀ i, O.valuation (u₀ i) = 1) ∧
       ∀ u, O.valuation (π * eNNReal_2 D u) ≤ O.valuation (eNNReal_2 D u₀) ^ 1 := by
   obtain ⟨hq, -, w, hwO, hw⟩ := hdivImpl
@@ -125,7 +125,7 @@ theorem rangeEqIdeal (finSuccEquivInProof : CharZeroValuationSubringCondition_10
   have hzO : ∀ i, z i ∈ O := fun i =>
     Fin.cases (motive := fun i => z i ∈ O) (by simpa [hz] using hOMembership)
       (fun j => by simpa [hz] using hwO j) i
-  have hind : AlgebraicIndependent ℚ z := pEqZero O π w hq hValueNeZero hπ hOMembership hwO hw
+  have hind : AlgebraicIndependent ℚ z := pEqZero O π w hq argumentInProof_428 hπ hOMembership hwO hw
   have hbasis : IsTranscendenceBasis ℚ z :=
     hind.isTranscendenceBasis_of_lift_trdeg_le_of_finite hb.lift_cardinalMk_eq_trdeg.symm.le
   have : Algebra.IsIntegral ℚ (⊥ : IntermediateField ℚ K) := Algebra.IsIntegral.of_finite ℚ _
@@ -141,7 +141,7 @@ theorem rangeEqIdeal (finSuccEquivInProof : CharZeroValuationSubringCondition_10
   have ltIffLeAndNe : ArithmeticCondition_46 O z 0 := fun h =>
     ⟨⟨fun a => by have h' := hq a; rwa [eq_ratCast] at h', hzO⟩, by simpa [hz] using hπ,
       fun c _ hc => oneIdentity_162 (R := ℤ) O π w hZImpl hπ hOMembership hwO complexInProof_13 c (aevalNeZero_5 c hc)⟩
-  have differentiableOnEqExp := finSuccEquivInProof K O (m + 1) z D' 0 hbasis hSpanGtWithLp ltIffLeAndNe
+  have argumentInProof_397 := finSuccEquivInProof K O (m + 1) z D' 0 hbasis hSpanGtWithLp ltIffLeAndNe
   have hbound : ∀ u : Fin (m + 1) → K, O.valuation (π * eNNReal_2 D' u) ≤ 1 := by
     intro u
     rw [O.valuation_le_one_iff]
@@ -154,11 +154,11 @@ theorem rangeEqIdeal (finSuccEquivInProof : CharZeroValuationSubringCondition_10
     by_cases ha : a = 0
     · subst ha
       simp only [Matrix.updateRow_self, Pi.smul_apply, smul_eq_mul, Matrix.of_apply]
-      have h := (differentiableOnEqExp (u i)).1.1
+      have h := (argumentInProof_397 (u i)).1.1
       rw [O.valuation_le_one_iff, Derivation.smul_apply, smul_eq_mul] at h
       simpa [hz, mul_div_assoc] using h
     · rw [Matrix.updateRow_ne ha, Matrix.of_apply]
-      exact (O.valuation_le_one_iff _).mp ((differentiableOnEqExp (u i)).2 a ha).1
+      exact (O.valuation_le_one_iff _).mp ((argumentInProof_397 (u i)).2 a ha).1
   have minimalPeriodInProof : ∀ i, O.valuation (1 + z i) = 1 := by
     intro i
     refine Fin.cases (motive := fun i => O.valuation (1 + z i) = 1) ?_ (fun j => ?_) i
@@ -216,12 +216,12 @@ theorem injectiveTop_4 : LiftCondition_201 := by
   intro finSuccEquivInProof hDD hDE d X
   cases X with
   | mk K n y T D injective zero one top basis dual =>
-  intro O π hdivImpl hValueNeZero hπ
+  intro O π hdivImpl argumentInProof_428 hπ
   cases n with
   | zero =>
     refine ⟨fun i => i.elim0, fun i => i.elim0, fun u => ?_⟩
     simp only [LocMeasureCondition.Le, eNNReal_2, Matrix.det_isEmpty, mul_one, map_one, one_pow]
     exact hπ.le
-  | succ m => exact injectiveTop_4.rangeEqIdeal finSuccEquivInProof hDD hDE _ basis _ O π hdivImpl hValueNeZero hπ
+  | succ m => exact injectiveTop_4.rangeEqIdeal finSuccEquivInProof hDD hDE _ basis _ O π hdivImpl argumentInProof_428 hπ
 
 end Arithmetic.MilnorWood.TupleHeightInequality

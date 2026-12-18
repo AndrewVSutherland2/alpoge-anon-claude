@@ -23,7 +23,7 @@ theorem coeffNeEval (elimCondition : ElimCondition_3) (coreInProof_13 : Polynomi
   have q1Impl : ∀ z ∈ MvPolynomial.zeroLocus ℂ P, ∀ j, subInProof_4 (Q.P (.inl j)) (z ∘ i) (z j) = 0 := fun z hz j =>
     let ⟨_, _, k⟩ := hQ (.inl j)
     valueEqZero_223 k (hR j z hz)
-  obtain ⟨finsuppStrictBound, σ, b1Impl, b2Impl⟩ := f3Impl G m _ U Q _ i (by
+  obtain ⟨argumentInProof_399, σ, b1Impl, b2Impl⟩ := f3Impl G m _ U Q _ i (by
     simp only [MvPolynomial.zeroLocus, Set.setOf_forall]
     exact isClosed_iInter fun p => isClosed_iInter fun _ =>
       isClosed_eq (MvPolynomial.continuous_eval p) continuous_const) hZImpl.2.subset q1Impl fun w hw => by
@@ -31,19 +31,19 @@ theorem coeffNeEval (elimCondition : ElimCondition_3) (coreInProof_13 : Polynomi
       t1 q1Impl w hw
     exact ⟨z, MvPolynomial.zeroLocus_anti_mono (MvPolynomial.le_vanishingIdeal_zeroLocus P) z1Impl, z2Impl⟩
   have le : s.card ≤ Fintype.card (matrixInProof_34 G) := by
-    have d1 : HasFDerivAt (Prod.fst ∘ σ) (fderiv ℂ (Prod.fst ∘ σ) finsuppStrictBound) finsuppStrictBound :=
+    have d1 : HasFDerivAt (Prod.fst ∘ σ) (fderiv ℂ (Prod.fst ∘ σ) argumentInProof_399) argumentInProof_399 :=
       (analyticAt_fst.comp b1Impl).differentiableAt.hasFDerivAt
     have d2 := (AnalyticAt.pi fun a => analyticAt_pi_iff.1 (U.analyticAtGtPolynomial _ b2Impl.self_of_nhds.1.2.1) (i a)
       ).differentiableAt.hasFDerivAt
-    have d3 := (HasFDerivAt.comp (g := fun y a => U.x y (i a)) (f := Prod.fst ∘ σ) finsuppStrictBound d2 d1).unique
-      ((hasFDerivAt_id finsuppStrictBound).congr_of_eventuallyEq (b2Impl.mono fun w hw => hw.2.2))
-    have i1Impl : Function.Injective (fderiv ℂ (Prod.fst ∘ σ) finsuppStrictBound) := fun a b k => by
+    have d3 := (HasFDerivAt.comp (g := fun y a => U.x y (i a)) (f := Prod.fst ∘ σ) argumentInProof_399 d2 d1).unique
+      ((hasFDerivAt_id argumentInProof_399).congr_of_eventuallyEq (b2Impl.mono fun w hw => hw.2.2))
+    have i1Impl : Function.Injective (fderiv ℂ (Prod.fst ∘ σ) argumentInProof_399) := fun a b k => by
       have e1 := congrArg (fun L => L a) d3
       have e2 := congrArg (fun L => L b) d3
       simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] at e1 e2
       rw [← e1, ← e2]
       exact congrArg _ k
-    simpa using LinearMap.finrank_le_finrank_of_injective (f := (fderiv ℂ (Prod.fst ∘ σ) finsuppStrictBound).toLinearMap) i1Impl
+    simpa using LinearMap.finrank_le_finrank_of_injective (f := (fderiv ℂ (Prod.fst ∘ σ) argumentInProof_399).toLinearMap) i1Impl
   obtain ⟨k⟩ : Nonempty (Fin (s.card + 1) ↪ Option (matrixInProof_34 G)) :=
     Function.Embedding.nonempty_of_card_le (by rw [Fintype.card_fin, Fintype.card_option]; omega)
   obtain ⟨T, powerSeries, hT⟩ := (f2 m _ P i hZImpl.1 t1 fun j => ⟨R j, intermediateFieldFrame j, hR j⟩).2
@@ -126,15 +126,15 @@ theorem chartImpl {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition D.n
         rw [map_smul]; exact smul_eq_zero_of_right _ (hz k)
       refine (smul_eq_zero.1 (?_ : (ε : ℂ) • z = 0)).resolve_left (ofReal_ne_zero.2 ε0.ne')
       generalize (ε : ℂ) • z = w at m hz
-      by_contra finsuppStrictBound
+      by_contra argumentInProof_399
       have d : ∀ s, HasDerivAt (fun t : ℂ => v + t • w) w s := fun s => by
         simpa using ((hasDerivAt_id s).smul_const w).const_add v
       have dBImpl : ∀ i s, HasDerivAt (fun t : ℂ => (c.B *ᵥ (v + t • w)) i) ((c.B *ᵥ w) i) s := fun i s => by
         simpa [mulVec_add, mulVec_smul] using ((hasDerivAt_id s).mul_const ((c.B *ᵥ w) i)).const_add ((c.B *ᵥ v) i)
-      refine finsuppStrictBound (inj (funext fun i => ((dBImpl i 0).congr_of_eventuallyEq (mem_of_superset (ball_mem_nhds 0 one_pos)
+      refine argumentInProof_399 (inj (funext fun i => ((dBImpl i 0).congr_of_eventuallyEq (mem_of_superset (ball_mem_nhds 0 one_pos)
         fun t ht => congrFun (c.co (m t ht)) i)).deriv.symm.trans ((hB.imm (fun t => c.pt (v + t • w)) ⟨fun i t ht =>
           (dBImpl i t).differentiableAt.differentiableWithinAt.congr (fun s hs => congrFun (c.co (m s hs)) i)
-            (congrFun (c.co (m t ht)) i), fun t ht => (c.bij.1 _ (m t ht)).1, 1 / 2, by norm_num, fun e => finsuppStrictBound ?_⟩
+            (congrFun (c.co (m t ht)) i), fun t ht => (c.bij.1 _ (m t ht)).1, 1 / 2, by norm_num, fun e => argumentInProof_399 ?_⟩
           (fderiv ℂ (fun y => θ (c.pt y) c₀) v w / θ (c.pt v) c₀) (fun k => ?_) i).trans (by simp))))
       · have := congrArg c.cd e
         rw [(c.bij.1 _ (m _ (by norm_num))).2, (c.bij.1 _ (m _ (by norm_num))).2] at this

@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
-import P.ClassFieldTheory.IdealLSeries.DifferentiableDedekindZetaCondition
+import P.ClassFieldTheory.IdealLSeries.LSeriesDividesDedekindZeta
 import P.ClassFieldTheory.IdealLSeries.MulEqExp
 import P.ClassFieldTheory.IdealLSeries.DifferentiableNeValuationIdentity
 import P.ClassFieldTheory.IdealLSeries.IffDeduction

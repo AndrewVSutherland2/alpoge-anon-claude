@@ -96,8 +96,8 @@ theorem rangeMembership_12 [IsAlgClosed Ω'] (S₀ : mvPolynomialInProof_2 O O')
       exact (congrArg _ e6).trans ((Polynomial.map_map _ _ _).trans
         (congrArg (Polynomial.map · g) (RingHom.ext e5.right))))
       (e8 ▸ (minpoly.natDegree_pos hx').ne')
-    have subNeZero := mul_ne_zero_iff.1 (e6 ▸ (hg.map (χ.comp ψ)).ne_zero : u.map χ * v ≠ 0)
-    have e11 := (natDegree_mul subNeZero.1 subNeZero.2).symm.trans
+    have argumentInProof_440 := mul_ne_zero_iff.1 (e6 ▸ (hg.map (χ.comp ψ)).ne_zero : u.map χ * v ≠ 0)
+    have e11 := (natDegree_mul argumentInProof_440.1 argumentInProof_440.2).symm.trans
       ((congrArg natDegree e6).trans (natDegree_map (χ.comp ψ)))
     exact e11.symm.trans ((congrArg _ intermediateFieldIndepConditionMap).trans e8)
   obtain ⟨S₁, ψ, h6Impl, h7⟩ := rangeMembership_38 S (AdjoinRoot.powerBasis' hg).basis

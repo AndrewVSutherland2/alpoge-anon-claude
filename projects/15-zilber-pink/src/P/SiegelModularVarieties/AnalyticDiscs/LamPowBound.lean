@@ -37,7 +37,7 @@ theorem coeffEqConstantCoeff (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsC
   generalize B ^ (e + 1) = X at x1 b3Impl hsmImpl
   have hX : 2 ≤ X := hB.trans x1
   obtain ⟨Φ, hΦ, castAddCard_2⟩ := hF (GaloisOrbitLemmas.spanInsert v)
-  have hw : ∀ T ∈ detEqUniv g r, SequenceOfBlowupsCondition.isTranscendenceBasisEqTrdeg (rankLeMinpoly T) ∈ submoduleInProof_11 g ∧ castAddNatAdd (SequenceOfBlowupsCondition.isTranscendenceBasisEqTrdeg (rankLeMinpoly T)) = ofRealIdentity (rankLeMinpoly T) := fun T hT => by
+  have hw : ∀ T ∈ upperLeftSiegelDomain g r, SequenceOfBlowupsCondition.isTranscendenceBasisEqTrdeg (rankLeMinpoly T) ∈ submoduleInProof_11 g ∧ castAddNatAdd (SequenceOfBlowupsCondition.isTranscendenceBasisEqTrdeg (rankLeMinpoly T)) = ofRealIdentity (rankLeMinpoly T) := fun T hT => by
     have e1 := (j2Impl g).1 (rankLeMinpoly T) hT.2
     exact ⟨by change sym _ ∈ pNeEval g; rw [e1]; exact hT.2, congrArg ofRealIdentity e1⟩
   have key := h₂ Γ (fun _ => π) 𝒯 A X (X ^ cF * (X ^ cF * X * ε)) v F hA hX

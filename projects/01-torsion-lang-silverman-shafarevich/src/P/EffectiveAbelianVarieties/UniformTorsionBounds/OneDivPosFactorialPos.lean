@@ -59,7 +59,7 @@ theorem TorsionPoints.P.topEqAlg (h1 : TorsionPoints.IsSaturatedAddSubmonoidCond
   have hB : SiegelOptimalBounds.IsLarge (SiegelOptimalBounds.E 1 R) := hR.E 1
   have hn' : Fintype.card ι + Fintype.card κ ≤ SiegelOptimalBounds.E 1 R := SiegelOptimalBounds.cardLeMinpoly 1 hn
   have hf : (Fintype.card ι + Fintype.card κ + 1).factorial ≤ SiegelOptimalBounds.E 1 R :=
-    SiegelOptimalBounds.integralBoundEqMin hR (SiegelOptimalBounds.Le.primrecGtFactorial (SiegelOptimalBounds.Le.add (j := 0) (SiegelOptimalBounds.Le.subInProof_2 hn) SiegelOptimalBounds.Le.ackBound)).mono
+    SiegelOptimalBounds.integralBoundEqMin hR (SiegelOptimalBounds.Le.factorial (SiegelOptimalBounds.Le.add (j := 0) (SiegelOptimalBounds.Le.subInProof_2 hn) SiegelOptimalBounds.Le.of_le_65536)).mono
   have hsmImpl := h3 Γ ι κ L₁ L₁' (SiegelOptimalBounds.E 1 R) N (1 / (Fintype.card ι + Fintype.card κ + 1).factorial) χ E E' w w' Δ hB hn'
     (one_div_pos.2 (Nat.cast_pos.2 (Nat.factorial_pos _))) (by rw [one_div, inv_inv]; exact_mod_cast hf)
     hE hEImpl (eNNRealLeMul (by omega) hw) (eNNRealLeMul (by omega) hw') hN

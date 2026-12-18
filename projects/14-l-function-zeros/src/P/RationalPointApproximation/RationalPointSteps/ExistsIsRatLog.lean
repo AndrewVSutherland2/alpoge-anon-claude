@@ -20,7 +20,7 @@ theorem existsIsRatLog (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondi
     (hc : w.algebraMapInProof ≤ S) (hδ : 1 / S ≤ δ) (hδ₁ : δ ≤ 1) {k : ℕ}
     (existsIsUnitFactorial : Fin k → Matrix (Fin 2) (Fin 2) (𝓞 L)) (hdetImpl : ∀ v, (existsIsUnitFactorial v).det = 1)
     (hap : Pairwise fun v v' => existsIsUnitFactorial v 0 0 * existsIsUnitFactorial v' 0 1 - existsIsUnitFactorial v 0 1 * existsIsUnitFactorial v' 0 0 ≠ 0) {Hn HsImpl : ℕ}
-    (hH : ∀ v i j, NumberField.house ((existsIsUnitFactorial v i j : 𝓞 L) : L) ≤ Hn) (hHn : 1 ≤ Hn) (differentiableOnEqExp : Real.log Hn ≤ S)
+    (hH : ∀ v i j, NumberField.house ((existsIsUnitFactorial v i j : 𝓞 L) : L) ≤ Hn) (hHn : 1 ≤ Hn) (argumentInProof_397 : Real.log Hn ≤ S)
     (s₀ : 𝓞 L) (hs₀ : NumberField.house ((s₀ : 𝓞 L) : L) ≤ HsImpl) (hoff : ∀ v, existsIsUnitFactorial v 0 0 * s₀ + existsIsUnitFactorial v 0 1 ≠ 0)
     {C : ℝ} (hC : 0 ≤ C) (hMV : ArtinLSeries.GaloisConjugateShifts.BinaryFormHeights.NumberFieldHouseCondition_10 w.toSubmoduleMaskElimMaskData k Hn HsImpl C)
     {y : Fin k → w.W.M.F} {R : ℝ} {B : Fin k → ℝ} (hy : ∀ v, w.IsRat (y v) R (B v)) (hR : 0 ≤ R)
@@ -128,11 +128,11 @@ theorem existsIsRatLog (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondi
         rw [h1]; exact dist_nonneg
       nlinarith [sqrtLog_7 v, h0]
     have hL : (R' : ℝ) * Real.log (2 * (R' : ℝ)) ≤ (R + 3) * Real.log (2 * (R + 3)) := by
-      have hAlgebraMapNeZero : 0 ≤ Real.log (2 * (R' : ℝ)) := Real.log_nonneg (by linarith)
+      have argumentInProof_405 : 0 ≤ Real.log (2 * (R' : ℝ)) := Real.log_nonneg (by linarith)
       have hl : Real.log (2 * (R' : ℝ)) ≤ Real.log (2 * (R + 3)) :=
         Real.log_le_log (by linarith) (by linarith)
       calc (R' : ℝ) * Real.log (2 * (R' : ℝ)) ≤ (R + 3) * Real.log (2 * (R' : ℝ)) :=
-            mul_le_mul_of_nonneg_right hAddEqBy_125 hAlgebraMapNeZero
+            mul_le_mul_of_nonneg_right hAddEqBy_125 argumentInProof_405
         _ ≤ (R + 3) * Real.log (2 * (R + 3)) := mul_le_mul_of_nonneg_left hl (by linarith)
     have h1 : C * ∑ v, radius (E.z v) ^ 2 ≤ C * ∑ v, (radius (y v) + 2) ^ 2 := mul_le_mul_of_nonneg_left hN hC
     have h2 : C * (R' : ℝ) * Real.log (2 * (R' : ℝ)) ≤ C * (R + 3) * Real.log (2 * (R + 3)) := by
@@ -162,7 +162,7 @@ theorem existsIsRatLog (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondi
       · left; exact_mod_cast h
       · right; exact_mod_cast h
     have expInProof_149 : (1 : ℝ) ≤ E.H := by rw [hMonoIdentity_2]; exact hDist
-    have hlH : Real.log (E.H : ℝ) ≤ S := by rw [hMonoIdentity_2]; exact differentiableOnEqExp
+    have hlH : Real.log (E.H : ℝ) ≤ S := by rw [hMonoIdentity_2]; exact argumentInProof_397
     exact finsuppBound hS hc hPowerSeriesIdentity_4.le hLeTransIdentity_81 dirInProof_9 hr1 hDist_2 (hbal.trans hB) expInProof_149 hlH
   let f : valuationSubringInProof L → ℝ := fun r => 16 * E.sumR * evalInProof_2 r / δ ^ 2
   let g : Nat.Primes → ℝ := fun P => if hP : P ∈ w.submoduleAddSubmonoid then f (w.pairNode P hP) else 0

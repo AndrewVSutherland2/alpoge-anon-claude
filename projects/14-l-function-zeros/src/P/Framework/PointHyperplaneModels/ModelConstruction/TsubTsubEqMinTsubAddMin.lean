@@ -74,32 +74,32 @@ theorem subMembershipBox_2 (B : SpectralRepresentation X) (γ) (h : j ≠ i) : N
   ⟨eqOrNeExacts (B.topBoxCondition γ δ) i j, valueEqZero_155 (B.topBoxCondition γ δ) h⟩
 theorem subMembershipBox (B : SpectralRepresentation X) (γ) (h : j ≠ i) : NegZeroBoxCondition B i ((B.ofWeight γ).h j) := fun δ =>
   ⟨eqOrNeExacts_2 (B.topBoxCondition γ δ) i j, valueEqZero_199 (B.topBoxCondition γ δ) h⟩
-theorem subMembership_13 (B : SpectralRepresentation X) (γ γ') (h : j ≠ i) : NegZeroBoxCondition B i (B.subMembership γ γ' j) :=
+theorem subMembership_13 (B : SpectralRepresentation X) (γ γ') (h : j ≠ i) : NegZeroBoxCondition B i (B.pointHyperplaneBoxSum γ γ' j) :=
   (subMembershipBox_2 B γ h).box (subMembershipBox B γ' h)
 theorem NegZeroBoxCondition.subMembership (h : NegZeroBoxCondition B i u) (γ γ') :
-    L2Filtration.PairingsCancelOnSteps (B.subMembership γ γ' i) (B.subMembership γ' γ i) u ∧ conePairing u (B.subMembership γ γ' i) = 0 := by
+    L2Filtration.PairingsCancelOnSteps (B.pointHyperplaneBoxSum γ γ' i) (B.pointHyperplaneBoxSum γ' γ i) u ∧ conePairing u (B.pointHyperplaneBoxSum γ γ' i) = 0 := by
   have o' := (eqOrNeExacts_3 (B.ofWeight γ') i).symm
   have k₁ := (eqOrNeExacts (B.topBoxCondition γ γ') i i).symm
   refine ⟨?_, ?_⟩
-  · rw [SpectralRepresentation.subMembership, SpectralRepresentation.subMembership, boxMidIdentityEq ((B.ofWeight γ').f i)]
+  · rw [SpectralRepresentation.pointHyperplaneBoxSum, SpectralRepresentation.pointHyperplaneBoxSum, boxMidIdentityEq ((B.ofWeight γ').f i)]
     exact o'.boxHz (eqOrNeExacts_3 _ i) k₁ (eqOrNeExacts_2 (B.topBoxCondition γ γ') i i).symm (h γ').1.symm (h γ).1
-  · rw [SpectralRepresentation.subMembership, o'.matrixBound k₁ (h γ').1.symm, (h γ).2, h.valueEqZero_594, add_zero]
+  · rw [SpectralRepresentation.pointHyperplaneBoxSum, o'.matrixBound k₁ (h γ').1.symm, (h γ).2, h.valueEqZero_594, add_zero]
 theorem icoSmul (B : SpectralRepresentation X) (γ : BoundedWeight (p := p)) (i : ℕ) :
-    (B.ofWeight γ.primeLogbPrime).f i ⊞₂ (((p : ℝ≥0) + 1) / 2) • (B.ofWeight γ).h i = B.subMembership γ.logbPrimeSmul γ.smulLogbPrime i := by
-  have hC := B.add γ.logbPrimeSmul (γ.primeLogbPrime.logbPrime γ.logbPrimeSmul) γ.primeLogbPrime fun _ =>
+    (B.ofWeight γ.roundUp).f i ⊞₂ (((p : ℝ≥0) + 1) / 2) • (B.ofWeight γ).h i = B.pointHyperplaneBoxSum γ.roundingExcess γ.roundingDeficit i := by
+  have hC := B.add γ.roundingExcess (γ.roundUp.sub γ.roundingExcess) γ.roundUp fun _ =>
     (add_tsub_cancel_of_le tsub_le_self).symm
-  have hT := B.add γ.smulLogbPrime (γ.primeLogbPrime.logbPrime γ.logbPrimeSmul) (γ.smul ((p + 1) / 2)) fun μ => by
+  have hT := B.add γ.roundingDeficit (γ.roundUp.sub γ.roundingExcess) (γ.smul ((p + 1) / 2)) fun μ => by
     change _ = _ - _ + (_ - (_ - _))
     rw [tsub_tsub_eq_min, min_comm, tsub_add_min]
   rw [← smulEqEq, ← (B.smul _ γ (γ.smul _) fun _ => rfl).H (eventuallyGtAtTopMono i), theorEq hC hT i]
   rfl
 theorem existsReflToRingEquiv (B : SpectralRepresentation X) (γ γ') :
-    a.smul (subgroupZMod_5 p 0 1) (B.subMembership γ γ' 1) = B.subMembership γ γ' 0 := by
+    a.smul (subgroupZMod_5 p 0 1) (B.pointHyperplaneBoxSum γ γ' 1) = B.pointHyperplaneBoxSum γ γ' 0 := by
   have hf : a.smul (subgroupZMod_5 p 0 1) ((B.ofWeight γ).f 1) = (B.ofWeight γ).f 0 := by
     rw [(B.ofWeight γ).smul_F _ _ (valueNeZero_3 1), equivIdentity_5, Equiv.swap_apply_right]
   have hh : a.smul (subgroupZMod_5 p 0 1) ((B.ofWeight γ').h 1) = (B.ofWeight γ').h 0 :=
     ((B.ofWeight γ').smul_H _ _ (eventuallyGtAtTopMono 1)).trans
       (congrArg _ ((equivIdentity_15 0 1 1).trans (by rw [Equiv.swap_apply_right])))
-  rw [SpectralRepresentation.subMembership, SpectralRepresentation.subMembership, coneIdentityActIdentityEq, hf, hh]
+  rw [SpectralRepresentation.pointHyperplaneBoxSum, SpectralRepresentation.pointHyperplaneBoxSum, coneIdentityActIdentityEq, hf, hh]
 
 end ArithmeticProofFramework.ResidueGeometry.PerfectRingSigTheory

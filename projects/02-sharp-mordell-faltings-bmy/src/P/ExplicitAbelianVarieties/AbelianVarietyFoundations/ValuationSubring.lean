@@ -225,11 +225,11 @@ theorem normIdentity_116 (K : intermediateFieldAlgebraicClosure_2) [NumberField 
     ∃ (π : algebraicClosureInProof) (N : ℕ), ∀ w ∈ K, (p : ℝ)⁻¹ ≤ ‖eA w‖ → ‖eA w‖ ≤ 1 → ∃ m < N, ‖eA w‖ = ‖eA π‖ ^ m := by
   let ι : K →+* PadicAlgCl p := eA.comp (algebraMap K algebraicClosureInProof)
   obtain ⟨π, hπ⟩ := IsDedekindDomain.HeightOneSpectrum.valuation_exists_uniformizer K (PlaceImpl.heightOneSpectrum_5 ι)
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     simp at hπ
     exact WithZero.exp_ne_zero hπ.symm
-  have hc0 : 0 < ‖ι π‖ := norm_pos_iff.2 ((map_ne_zero ι).2 hValueNeZero)
+  have hc0 : 0 < ‖ι π‖ := norm_pos_iff.2 ((map_ne_zero ι).2 argumentInProof_428)
   have hc1 : ‖ι π‖ ≤ 1 := (PlaceImpl.valuationIffNorm ι).1 (by
     rw [hπ, ← WithZero.exp_zero, WithZero.exp_le_exp]
     norm_num)

@@ -18,7 +18,7 @@ theorem mulLePow_15 {F : ℕ → ℕ} (g : submoduleCompletion F) (k R : ℕ) : 
     rw [Function.iterate_succ_apply', mul_add, add_comm, ← addIdentity_4]
     exact (g.le _).trans (g.mono i)
 theorem cardEqAdd (g : ℕ) : Fintype.card (idealMvPowerSeries_2 g) = g + g := by simp
-theorem submoduleInProof_218 {S : EvenAevalIdentityValuationData} (f : AddSubgroupDiffDifferentiableData S) (sg : AnalyticAtFderivCondition) (B : IsLarge R) {D : Dt} {g : ℕ} (n : D.n ≤ R) (d : (isKillingDistinct D.L ℤ).det.natAbs ≤ R)
+theorem submoduleInProof_218 {S : EvenAevalIdentityValuationData} (f : AddSubgroupDiffDifferentiableData S) (sg : AnalyticAtFderivCondition) (B : IsLarge R) {D : Dt} {g : ℕ} (n : D.n ≤ R) (d : (killingMatrix D.L ℤ).det.natAbs ≤ R)
     (h : g ≤ R) : submoduleInProof_35 60 R (binaryPolynomialPrime S D g) := by
   obtain ⟨a2, l1, l2Impl, -, -, -, -, -, -, s3Impl, -, -, a3, dbImpl, c2, f1⟩ := f.elimMono
   obtain ⟨addBound_3, dimInProof_2, coeffIffRange, -, submoduleInProof_36, univPiFinset, elimMono, -⟩ := f.xs

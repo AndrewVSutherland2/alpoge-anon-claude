@@ -79,12 +79,12 @@ theorem pairIdentity_16 {A : Subalgebra ℚ (pairInProof_5 k).K}
   exact prodIdentity_156 i
 
 theorem aevalNeZero_54 {e : ℕ} {G : MvPolynomial (Fin (k + 2)) ℤ} (hG : G.IsHomogeneous e) (a : Fin (k + 2) → ℤ)
-    (ha0 : a 0 ≠ 0) (hPolynomialEqZero_2 : eval a G ≠ 0) : aeval (fun i => (a i : ℚ) / a 0) G ≠ 0 := by
+    (ha0 : a 0 ≠ 0) (argumentInProof_417 : eval a G ≠ 0) : aeval (fun i => (a i : ℚ) / a 0) G ≠ 0 := by
   have hIdealEqHa : ((a 0 : ℤ) : ℚ) ≠ 0 := Int.cast_ne_zero.2 ha0
   have hy : (fun i => (a i : ℚ) / a 0) = (a 0 : ℚ)⁻¹ • fun i => (a i : ℚ) :=
     funext fun i => by simp [div_eq_inv_mul]
   rw [hy, aevalEqAlgebraMap_2 hG, aevalEqEval_16]
-  exact mul_ne_zero (pow_ne_zero _ (inv_ne_zero hIdealEqHa)) (Int.cast_ne_zero.2 hPolynomialEqZero_2)
+  exact mul_ne_zero (pow_ne_zero _ (inv_ne_zero hIdealEqHa)) (Int.cast_ne_zero.2 argumentInProof_417)
 
 theorem aevalEqZero_134 :
     aeval (algebraMapMvPolynomial_2 k) (∑ i, X i : MvPolynomial (Fin (k + 2)) ℤ) = 0 := by
@@ -102,20 +102,20 @@ theorem divPosPair (hpts : Arithmetic.V.PairForm.PairSubalgebraCondition_3)
   have hε' : 0 < ε / (1 + ε) := div_pos hε hAddIdentity_27
   obtain ⟨U, C, hU⟩ := hV (pairInProof_5 k) 1 0 (k + 2) (fun i => arithmeticInProof_255 i)
     (fun i => lastUnfold i) 1 (ε / (1 + ε)) hε'
-  obtain ⟨e, G, hCoeffEqBy, hEvalNeZero, hPair_4⟩ := hpts (pairInProof_5 k) U.A U.singleMemAntidiagonalTupleMem U.fg
+  obtain ⟨e, G, hCoeffEqBy, argumentInProof_412, hPair_4⟩ := hpts (pairInProof_5 k) U.A U.singleMemAntidiagonalTupleMem U.fg
   refine ⟨G, e, Real.exp ((1 + ε) * C), hCoeffEqBy, ?_, ?_⟩
   · rintro ⟨H, hH⟩
-    apply hEvalNeZero
+    apply argumentInProof_412
     have h0 : aeval (algebraMapMvPolynomial_2 k) G = 0 := by
       rw [hH, map_mul, aevalEqZero_134, zero_mul]
     exact h0
-  intro a hsum hgcd ha hPolynomialEqZero_2 i
+  intro a hsum hgcd ha argumentInProof_417 i
   have ha0 : ((a 0 : ℤ) : ℚ) ≠ 0 := Int.cast_ne_zero.2 (ha 0)
   set y : Fin (k + 2) → ℚ := fun i => (a i : ℚ) / a 0 with hy
   have hy' : y = (a 0 : ℚ)⁻¹ • fun i => (a i : ℚ) := funext fun i => by simp [hy, div_eq_inv_mul]
   have hy0 : y 0 = 1 := div_self ha0
   have hyneImpl : ∀ i, y i ≠ 0 := fun i => div_ne_zero (Int.cast_ne_zero.2 (ha i)) ha0
-  have polynomialEval_19 := aevalNeZero_54 hCoeffEqBy a (ha 0) hPolynomialEqZero_2
+  have polynomialEval_19 := aevalNeZero_54 hCoeffEqBy a (ha 0) argumentInProof_417
   obtain ⟨φ, hφ⟩ := hPair_4 ℚ y hy0 (arithmeticGt_12 a (ha 0) hsum) polynomialEval_19
   have h := hU ℚ (Module.finrank_self ℚ) φ
   have hxφ : (fun i => φ ⟨(pairInProof_5 k).x i, U.singleMemAntidiagonalTupleMem i⟩) = y := funext fun i => hφ i

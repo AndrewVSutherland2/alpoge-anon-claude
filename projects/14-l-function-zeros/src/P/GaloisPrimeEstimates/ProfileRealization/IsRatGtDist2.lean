@@ -41,14 +41,14 @@ private theorem logNonneg_30 {S c : ℝ} (hS : 100 ≤ S) (hc0 : 0 ≤ c) :
   have hS0 : 0 < S := by linarith
   have he : S / S⁻¹ ^ 10 = S ^ 11 := by field_simp
   have hl : Real.log (S / S⁻¹ ^ 10) = 11 * Real.log S := by rw [he, Real.log_pow]; norm_num
-  have hAlgebraMapNeZero : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
+  have argumentInProof_405 : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
   have hl1Impl : Real.log S ≤ S := by linarith [Real.log_le_sub_one_of_pos hS0]
   rw [hl]
   have extInProof_4 : S ≤ S ^ 2 := by nlinarith
   refine ⟨by positivity, ?_, by positivity, by nlinarith [mul_le_mul_of_nonneg_left extInProof_4 hc0]⟩
   have : 1 + 11 * Real.log S ≤ 12 * S := by linarith
-  have memComplSingletonIff : 0 ≤ 20 * S * S := by positivity
-  nlinarith [mul_le_mul_of_nonneg_left this memComplSingletonIff]
+  have argumentInProof_436 : 0 ≤ 20 * S * S := by positivity
+  nlinarith [mul_le_mul_of_nonneg_left this argumentInProof_436]
 
 private theorem isRatLeMul (w : PairMemDomUpperData L) {a : w.W.M.F} {R mvPolynomialInProof_1023 S δ : ℝ} (ha : w.IsRat a R mvPolynomialInProof_1023) (hR : 0 ≤ R)
     (coeffInProof_57 : 0 ≤ mvPolynomialInProof_1023) {v : ∀ P : Nat.Primes, (w.A.res P).M.F} (hvImpl : ∀ P ∈ w.submoduleAddSubmonoid, dist (w.polynomialIdentity P a) (v P) ≤ δ)
@@ -96,7 +96,7 @@ private theorem topNonneg {S L δ B R H k c : ℝ} (hS : 100 ≤ S) (hL0Impl : 0
   nlinarith
 
 private theorem isRatGtDist_4 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondition) (hω : w.subalgebraInProof ω) {S G B k : ℝ} (hS : 100 ≤ S)
-    (hcSImpl : w.algebraMapInProof ≤ S) (frameInProof_17 : S ^ 9 ≤ G) (hB : B ≤ 3 * G) (differentiableOnEqExp : Real.log G ≤ S) (hΛ : G ^ 1000 ≤ ω.Λ)
+    (hcSImpl : w.algebraMapInProof ≤ S) (frameInProof_17 : S ^ 9 ≤ G) (hB : B ≤ 3 * G) (argumentInProof_397 : Real.log G ≤ S) (hΛ : G ^ 1000 ≤ ω.Λ)
     (hk3 : k ≤ 3) {c b : w.W.M.F}
     (hc : w.IsRat c ((1 + 250 * k) * S ^ 3) (B + k * (10 ^ 5 * w.algebraMapInProof) * S ^ 4))
     (hb : w.IsRat b (240 * S ^ 3) (2 * w.algebraMapInProof * S ^ 2)) {t u : ∀ P : Nat.Primes, (w.A.res P).M.F} {ε e e' : ℝ}

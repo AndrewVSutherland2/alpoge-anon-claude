@@ -42,12 +42,12 @@ theorem clogLeExp {j R H : ℕ} (hj : j < 2 * R) (hH : 1 ≤ H) (p : ℤ × ℤ)
   have e4 := key (j + 1 + 1) (by nlinarith)
   have hFinrankIdentity := valueNonneg_2 p
   have hHImpl : (1 : ℝ) ≤ H := by exact_mod_cast hH
-  have hAlgebraMapNeZero : 0 ≤ Real.log (2 * H) := Real.log_nonneg (by linarith)
+  have argumentInProof_405 : 0 ≤ Real.log (2 * H) := Real.log_nonneg (by linarith)
   have hl1Impl : Real.log (2 * H) ≤ Real.log (2 * H * ((R : ℝ) + 1)) :=
     Real.log_le_log (by positivity) (by nlinarith)
   have hc : ((j + 1 + 2 * R : ℕ) : ℝ) * (2 * R) ≤ 8 * ((R : ℝ) + 1) ^ 2 := by
     exact_mod_cast (by nlinarith : (j + 1 + 2 * R) * (2 * R) ≤ 8 * (R + 1) ^ 2)
-  have t2 := mul_le_mul hc hl1Impl hAlgebraMapNeZero (by positivity)
+  have t2 := mul_le_mul hc hl1Impl argumentInProof_405 (by positivity)
   have univPiFinset := mul_le_mul_of_nonneg_right (by exact_mod_cast (by omega : j ≤ 2 * (R + 1)) :
     (j : ℝ) ≤ 2 * ((R : ℝ) + 1)) hFinrankIdentity
   simp only [logInProof, Real.log_one, mul_zero, zero_add, Nat.cast_pow, Real.log_pow, Nat.cast_one,

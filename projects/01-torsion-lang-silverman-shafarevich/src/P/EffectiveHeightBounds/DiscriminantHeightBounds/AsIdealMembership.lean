@@ -108,11 +108,11 @@ private lemma mvPolynomialEqZero_94 {ι : Type} [DecidableEq ι] (M : ℕ) (hM :
     refine ⟨fun m => ?_, fun m j hj hm => ?_⟩
     · rw [key]
       split_ifs with h
-      · have charZeroSubEqZero : m a ≠ 0 := by
+      · have argumentInProof_395 : m a ≠ 0 := by
           have := h a
           simp only [Finsupp.single_eq_same] at this
           omega
-        rw [hs m a haTImpl charZeroSubEqZero, zero_sub]
+        rw [hs m a haTImpl argumentInProof_395, zero_sub]
         push_cast
         rw [abs_neg]
         exact hb _
@@ -273,7 +273,7 @@ private lemma addGtCard_4 {R : Type*} [CommRing R] {ι : Type*} [Fintype ι]
       rcases hPp.mem_or_mem hdiff with h | h
       · exact h
       · exact absurd (hPp.mem_of_pow_mem g h) hf₀
-    have hAlgebraMapNeZero := (l f₀).isLt
+    have argumentInProof_405 := (l f₀).isLt
     have integerInProof_23 := (l' f₀).isLt
     have h0 := mEqZero_6 P hPp.ne_top hq hqPImpl _ (by omega) (by omega) hm
     funext f

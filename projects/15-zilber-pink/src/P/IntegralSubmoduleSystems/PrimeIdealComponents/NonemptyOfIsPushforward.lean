@@ -1,7 +1,7 @@
 module
 public import P.IntegralSubmoduleSystems.PrimeIdealComponents.IsoToF
 public import P.GaloisPrimeEstimates.WitnessPrimePowers.LogIdealIdentity
-public import P.GaloisGaussianGeometry.BaseGeometryExistence.ComapEqBot9
+public import P.GaloisGaussianGeometry.BaseGeometryExistence.InfComapSmulOneBotEqBot
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant

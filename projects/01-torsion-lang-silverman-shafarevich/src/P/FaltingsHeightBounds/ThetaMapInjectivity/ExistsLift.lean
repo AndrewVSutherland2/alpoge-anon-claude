@@ -90,7 +90,7 @@ theorem exists_torsion_detects_thetaForms (g N K : ℕ) (hN : 0 < N) (h2 : 2 ∣
     obtain ⟨l, hl⟩ := (Finset.dvd_prod_of_mem m (Finset.mem_range.2 hk)).trans hd
     rw [e]
     refine h k τ P hτ hP (fun p q => ?_) z
-    have hAlgebraMapNeZero : (l : ℂ) ≠ 0 := by
+    have argumentInProof_405 : (l : ℂ) ≠ 0 := by
       rintro h0
       rw [Nat.cast_eq_zero.1 h0] at hl
       omega

@@ -20,10 +20,10 @@ theorem algebraicGeometryIsDiscrete : BirationalCMFieldPropertiesCondition_5 := 
     exact (hRed F C.field w O 𝒜 C.genus hO).2 h𝒜 hgen
   · intro hw
     obtain ⟨φ, hφ, hsmImpl⟩ := submoduleFrame_2 F C.field w O C.genus hO hgen hw
-    have hConstantCoeffEqZero : φ ≠ 0 := fun h => hφ (h ▸ isAlgebraic_zero)
-    obtain ⟨G⟩ := iffInProof_3 O C.field φ hConstantCoeffEqZero
-    obtain ⟨hprop, hsmooth⟩ := errInProof_16 O C.field φ G hConstantCoeffEqZero
-    obtain ⟨G', i', hpb'⟩ := errInProof_15 F C.field O φ G hConstantCoeffEqZero
+    have argumentInProof_407 : φ ≠ 0 := fun h => hφ (h ▸ isAlgebraic_zero)
+    obtain ⟨G⟩ := iffInProof_3 O C.field φ argumentInProof_407
+    obtain ⟨hprop, hsmooth⟩ := errInProof_16 O C.field φ G argumentInProof_407
+    obtain ⟨G', i', hpb'⟩ := errInProof_15 F C.field O φ G argumentInProof_407
     obtain ⟨C', e, he, ⟨f⟩, -⟩ := conjInProof F C.field φ G' (ihxInProof_4 F C).1 hφ
     obtain ⟨e2, he2Impl⟩ := (birationalInProof_70 F C C').2 ⟨f.symm⟩
     refine ⟨G.X, G.t, CategoryStruct.comp e2.hom (CategoryStruct.comp e.hom i'),

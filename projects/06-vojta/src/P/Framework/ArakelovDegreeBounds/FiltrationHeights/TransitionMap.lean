@@ -26,7 +26,7 @@ theorem arithmeticActionIdentity_65 {W : Type u} [AddCommGroup W] [Module R W] {
   classical
   simp [supportLeCard, arithmeticActionEqSum, Fintype.sum_prod_type, Matrix.one_apply]
 
-section FamElimInrDepNilData
+section RenamedBlock
 variable {M N : SubmoduleSystem.{u} R}
 def detEqFromCols (Y : J → M.Sub ι) : M.Sub (ι × Unit × J) := (Sub.pi Y).comap (selImpl R fun p : ι × J => (p.1, (), p.2))
 
@@ -98,7 +98,7 @@ theorem transitionMapIdentity (t : Matrix κ ι R) (X : M.Sub (ι × Unit)) :
     exact ⟨fun i => x (i, ()), transitionMapIff.2 hx, funext fun k => (arithmeticActionIdentity_65 t x k ()).symm.trans (congrFun e (k, ()))⟩
   · rintro ⟨x, hx, rfl⟩
     exact transitionMapIff.2 ⟨_, transitionMapIff.1 hx, funext fun p => arithmeticActionIdentity_65 t _ p.1 p.2⟩
-end FamElimInrDepNilData
+end RenamedBlock
 
 section absSubNonpos
 open FiniteMassSubmoduleSystem

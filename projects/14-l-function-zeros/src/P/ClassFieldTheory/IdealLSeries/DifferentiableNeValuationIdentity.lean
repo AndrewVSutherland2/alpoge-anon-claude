@@ -41,13 +41,13 @@ theorem differentiableNeValuationIdentity (hhk : NumberFieldDifferentiableCondit
   · refine ⟨f₀, hGamma_6, fun s hs => ?_⟩
     simp only [hc, ↓reduceIte]
     exact hGamma_5 s hs
-  · obtain ⟨hValueEqZero_25, hValueNeZero_17⟩ := hGamma_4 hc
+  · obtain ⟨argumentInProof_424, argumentInProof_430⟩ := hGamma_4 hc
     set g : ℂ → ℂ := fun s => (c.gammaNrRealPlaces s)⁻¹ with finitePlaceLog_9
     have hgd : Differentiable ℂ g := differentiableGt_6 c
     set h : ℂ → ℂ := fun s => ξ s * g s with hHEqSum
     have hNatDegreeEqPolynomial : Differentiable ℂ h := differentiableInProof_28.mul hgd
-    have listHeightLog : h 0 = 0 := by simp [hHEqSum, hValueNeZero_17]
-    have hh1Impl : h 1 = 0 := by simp [hHEqSum, hValueEqZero_25]
+    have listHeightLog : h 0 = 0 := by simp [hHEqSum, argumentInProof_430]
+    have hh1Impl : h 1 = 0 := by simp [hHEqSum, argumentInProof_424]
     set u : ℂ → ℂ := dslope h 0 with starProjectionInProof
     have hud : Differentiable ℂ u := by
       rw [← differentiableOn_univ]

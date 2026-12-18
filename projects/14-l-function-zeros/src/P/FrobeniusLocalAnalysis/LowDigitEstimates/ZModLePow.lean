@@ -164,7 +164,7 @@ theorem zModLePow_6 {𝒢 : Set (h.W.M.F × h.W.M.F)} {A : ℝ≥0} {ρ γ : ℝ
         = n * ((n : ℝ)⁻¹ * conePairing (S.polynomialIdentity (F.c n ⊞₂ z)) (S.polynomialIdentity (F.P n ⊞₂ (n : ℝ≥0) • z))) := by
           rw [← mul_assoc, mul_inv_cancel₀ hnR.ne', one_mul]
       _ ≤ n * (radius z ^ 2 + ε) := by gcongr
-  set pairIdentity := conePairing v (S.polynomialIdentity (y ⊞₂ z)) with rEqZero
+  set pairIdentity := conePairing v (S.polynomialIdentity (y ⊞₂ z)) with argumentInProof_438
   have hfaImpl : ∀ n : ℕ, conePairing v (S.polynomialIdentity (F.a z n)) = pairIdentity := by
     intro n
     rw [F.closureIdentity toExtInProof_24 n, matrixIdentity_1182 S (F.aevalEqU polynomialInProof_118 n)]

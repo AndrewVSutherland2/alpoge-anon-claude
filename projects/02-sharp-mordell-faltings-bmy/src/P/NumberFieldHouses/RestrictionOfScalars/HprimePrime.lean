@@ -57,7 +57,7 @@ theorem hprimePrime : ArithmeticAllDegreesFormCondition_42 := by
   have : Fact (P : ℕ).Prime := ⟨P.2⟩
   set τ : 𝓞 𝔽 →+* AlgebraicClosureZMod P := Pair.finrankBound ⟨P, hSmulLe⟩ with hτ
   have hP : ((P : ℕ) : 𝓞 𝔽) ∉ RingHom.ker τ ^ 2 := (hprime 𝔽 P).1 hSmulLe
-  obtain ⟨f, rEqZero, hf⟩ := cardEqPow_4 (P : ℕ) τ
+  obtain ⟨f, argumentInProof_438, hf⟩ := cardEqPow_4 (P : ℕ) τ
   obtain ⟨a, b, ha0, hb0Impl, valuationInProof_89, hva, hvb, hbker⟩ := aNePadicValInt (P : ℕ) τ hf hP
   obtain ⟨C, hC⟩ := matrixFinrankIdentity_2 (P : ℕ) ω τ hf hbker
   set V := matrixFinrank_6 (P : ℕ) ω τ f with hV
@@ -145,7 +145,7 @@ theorem hprimePrime : ArithmeticAllDegreesFormCondition_42 := by
   have hcb := hMatrixBound_15 b hb0Impl
   have hPadicValIntIdentity_2 : (padicValInt P (Algebra.norm ℤ a) : ℝ) ≤ f := by exact_mod_cast hva
   have hPadicValIntIdentity_3 : (padicValInt P (Algebra.norm ℤ b) : ℝ) + f ≤ finrank ℚ 𝔽 := by exact_mod_cast hvb
-  have hf' : (0 : ℝ) < f := by exact_mod_cast rEqZero
+  have hf' : (0 : ℝ) < f := by exact_mod_cast argumentInProof_438
   show FiniteMassSubmoduleSystem.rank (X.map (matrixFinrank ω ⟨P, hSmulLe⟩ ι)) = FiniteMassSubmoduleSystem.rank S
   rw [← hL]
   have h1 : (f : ℝ) * L ≤ f * FiniteMassSubmoduleSystem.rank S := by nlinarith

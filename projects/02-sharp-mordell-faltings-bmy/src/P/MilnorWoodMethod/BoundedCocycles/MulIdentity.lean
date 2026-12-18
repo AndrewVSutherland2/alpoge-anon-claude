@@ -173,7 +173,7 @@ theorem mulIdentity_618 : ArithmeticOrderCondition_13 := by
     change m = rangeModLt d m.length at hA
     rw [injRingHom] at hA
     subst hA
-    have existsDenCast : (rangeModLt d k).length = k := by simp [rangeModLt]
+    have argumentInProof_398 : (rangeModLt d k).length = k := by simp [rangeModLt]
     by_cases hdvd : (d + 2) ∣ k
     · obtain ⟨q, rfl⟩ := hdvd
       exact absurd (by rw [addIdentity_1039]; exact Subgroup.npow_mem_zpowers _ q) hh

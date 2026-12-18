@@ -210,8 +210,8 @@ theorem size (s : mvPowerSeries_3 D R) (h : MvPolynomialMatrixCondition ℝ R y)
   have w : R.factorial ^ d * R.factorial ^ d ≤ A 2 R :=
     (pow_add _ _ _).ge.trans ((finrankInProof_5 (factorialBound_62 R) (r.trans (powBoundInProof_1027 R))).trans_eq (addIdentity_20 1 1 R))
   generalize A 2 R = B at w
-  have finsuppStrictBound : 0 < R.factorial ^ d := by positivity
-  refine PureShimuraBounds.K.CastNeZeroValInjectiveTheory.oneLeAbsPolynomial (a := (R.factorial ^ d : ℕ)) (b := t) ((Nat.mul_pos finsuppStrictBound finsuppStrictBound).trans_le w) (Int.natCast_ne_zero.2 finsuppStrictBound.ne')
+  have argumentInProof_399 : 0 < R.factorial ^ d := by positivity
+  refine PureShimuraBounds.K.CastNeZeroValInjectiveTheory.oneLeAbsPolynomial (a := (R.factorial ^ d : ℕ)) (b := t) ((Nat.mul_pos argumentInProof_399 argumentInProof_399).trans_le w) (Int.natCast_ne_zero.2 argumentInProof_399.ne')
     ((Nat.abs_cast _).trans_le (Int.ofNat_le.2 ((Nat.le_mul_self _).trans w))) (t2.trans (by exact_mod_cast w)) (by rw [t1]; push_cast; rfl)
 
 theorem containsSpecialLinearLeTrans_2 : SubmoduleCompletionCondition_5 := fun auImpl gp D R y s ⟨c, h⟩ => by

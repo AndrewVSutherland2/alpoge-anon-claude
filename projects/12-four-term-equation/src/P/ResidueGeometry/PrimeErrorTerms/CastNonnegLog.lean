@@ -203,12 +203,12 @@ theorem castNonnegLog : PrimesConditionCondition_2 := by
     rw [eA]
     refine ⟨by positivity, ?_⟩
     have hX : 4 * W.t ^ 19 ≤ W.t ^ W.b := by
-      have memComplSingletonIff : W.t ^ 20 ≤ W.t ^ W.b := pow_le_pow_right₀ t1 (by have := hB.hBBound; omega)
+      have argumentInProof_436 : W.t ^ 20 ≤ W.t ^ W.b := pow_le_pow_right₀ t1 (by have := hB.hBBound; omega)
       have memComplSingletonIff_6 := pow_nonneg t0 19
       calc 4 * W.t ^ 19 ≤ 20 * W.t ^ 19 := by linarith
         _ ≤ W.t * W.t ^ 19 := mul_le_mul_of_nonneg_right hTBound_5 memComplSingletonIff_6
         _ = W.t ^ 20 := by ring
-        _ ≤ W.t ^ W.b := memComplSingletonIff
+        _ ≤ W.t ^ W.b := argumentInProof_436
     have hPowEqLeSelfPow_3 : 8 * W.t ^ 31 ≤ W.J := by
       have h32 := fromRowsEqMul 32 (by norm_num)
       have h31 := pow_nonneg t0 31

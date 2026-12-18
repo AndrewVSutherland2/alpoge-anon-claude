@@ -24,12 +24,12 @@ theorem isUnitMatrix_14 (r : ℕ) (v : Fin 3) : IsUnit (matrixInProof_864 r v).d
   rw [show matrixInProof_864 r v l l = sd r v l from matrixMatrixTaylor r v l]
   exact (lt_of_lt_of_le (by positivity) (powBoundInProof_210 r v l)).ne'
 
-theorem finrankIdentityEqZero_3 (r : ℕ) (v : Fin 3) {i : ℕ} (h : i + 1 ≤ r + 1) {k l : Fin (i + 1)} (existsDenCast : k < l) :
+theorem finrankIdentityEqZero_3 (r : ℕ) (v : Fin 3) {i : ℕ} (h : i + 1 ≤ r + 1) {k l : Fin (i + 1)} (argumentInProof_398 : k < l) :
     finrankIdentity r v h k l = 0 := by
   have hLogBound_47 := matrixBlockTriangular r v
   haveI := (matrixInProof_864 r v).invertibleOfIsUnitDet (isUnitMatrix_14 r v)
   have hinv := Matrix.blockTriangular_inv_of_blockTriangular hLogBound_47
-  exact hinv (OrderDual.toDual_lt_toDual.2 ((Fin.castLE_lt_castLE_iff h).2 existsDenCast))
+  exact hinv (OrderDual.toDual_lt_toDual.2 ((Fin.castLE_lt_castLE_iff h).2 argumentInProof_398))
 
 theorem finrankIdentityEqCastLE (r : ℕ) (v : Fin 3) {i : ℕ} (h : i + 1 ≤ r + 1) (l : Fin (i + 1)) :
     finrankIdentity r v h l l = 1 / sd r v (Fin.castLE h l) := by

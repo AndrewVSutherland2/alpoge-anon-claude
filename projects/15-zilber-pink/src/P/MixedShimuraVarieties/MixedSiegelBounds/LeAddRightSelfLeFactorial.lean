@@ -27,12 +27,12 @@ theorem arithmeticAllDegreesForm_3 (h : subringInProof k g M) : IsLarge M := ((f
 theorem subalgebraBound_2 (h : subringInProof k g M) : g ≤ M := (cardLeMinpoly k (Nat.le_add_right _ _)).trans h.le
 
 theorem polynomialIdentity_2 (h : subringInProof (k + 1) g M) (l : Le 98 (g + 65536) g') : subringInProof k g' M :=
-  h.lamInProof_2 (addIdentity_3 k 1 _ ▸ stepIffWIdentityLe k (integralBoundEqMin (factorialBound g) (Le.add l Le.ackBound)))
+  h.lamInProof_2 (addIdentity_3 k 1 _ ▸ stepIffWIdentityLe k (integralBoundEqMin (factorialBound g) (Le.add l Le.of_le_65536)))
 
 theorem adjoinIdentity_2 (h : subringInProof (k + 1) g M) : subringInProof k (g + g) M :=
   h.polynomialIdentity_2 (Le.add (Le.subInProof_2 (Nat.le_add_right _ _)) (Le.subInProof_2 (Nat.le_add_right _ _)))
 
-theorem succImpl (h : subringInProof (k + 1) g M) : subringInProof k (g + 1) M := h.polynomialIdentity_2 (Le.add (Le.subInProof_2 (Nat.le_add_right _ _)) Le.ackBound)
+theorem succImpl (h : subringInProof (k + 1) g M) : subringInProof k (g + 1) M := h.polynomialIdentity_2 (Le.add (Le.subInProof_2 (Nat.le_add_right _ _)) Le.of_le_65536)
 
 theorem subMembership {P : ℕ → Prop} (h : ∀ M, subringInProof k g M → P M) : SiegelModularVarieties.PrimesPminLogPminData P :=
   ⟨_, Nat.factorial_pos _, fun M h0 d => h M ⟨h0, d⟩⟩

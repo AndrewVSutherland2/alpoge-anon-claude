@@ -13,19 +13,19 @@ theorem normLeRange {K Γ : Type} [Field K] [LinearOrderedCommGroupWithZero Γ] 
     (r : p.eval w = 0) {M : Γ} (M1Impl : 1 ≤ M) (h : ∀ i < p.natDegree, v (p.coeff i) ≤ M) : v w ≤ M := by
   refine not_lt.1 fun c => ?_
   have w1Impl : 1 < v w := M1Impl.trans_lt c
-  have finsuppStrictBound := zero_lt_one.trans w1Impl
+  have argumentInProof_399 := zero_lt_one.trans w1Impl
   rw [m.as_sum, eval_add, eval_pow, eval_X, eval_finset_sum, add_eq_zero_iff_eq_neg] at r
   have := v.map_sum_lt (s := Finset.range p.natDegree) (f := fun i => eval w (C (p.coeff i) * X ^ i))
-    (pow_pos finsuppStrictBound p.natDegree).ne' fun i hi => by
+    (pow_pos argumentInProof_399 p.natDegree).ne' fun i hi => by
       rw [eval_mul, eval_C, eval_pow, eval_X, map_mul, map_pow]
       have hi := Finset.mem_range.1 hi
-      refine (mul_lt_mul_of_pos_right ((h i hi).trans_lt c) (pow_pos finsuppStrictBound i)).trans_le ?_
+      refine (mul_lt_mul_of_pos_right ((h i hi).trans_lt c) (pow_pos argumentInProof_399 i)).trans_le ?_
       rw [← pow_succ']
       exact pow_le_pow_right₀ w1Impl.le hi
   rw [← v.map_neg, ← r, map_pow] at this
   exact lt_irrefl _ this
 
-section congruenceSubgroup
+section subMembership
 variable {k K : Type} [Field k] [Field K] [Algebra k K] (H : ∀ O : ValuationSubring K, O.ValueGroup) (H1 : ∀ O, 1 ≤ H O)
   {S : Set K} (hS : ∀ O : ValuationSubring K, ∀ s ∈ S, O.valuation s ≤ H O)
 include H1 hS
@@ -76,7 +76,7 @@ theorem valuationSubringLePow {κ : Type} [Fintype κ] {x : κ → K} (a : ∀ i
   rcases max_choice 1 (O.valuation (x i)) with q | q <;> rw [q]
   · exact (mul_one _).trans_le (h i O o).1
   · exact (h i O o).2
-end congruenceSubgroup
+end subMembership
 
 section rat
 variable {K L : Type} [Field K] [Field L] [Algebra K L]

@@ -80,10 +80,10 @@ theorem elimVAddNeZero_2 (t : OnePoint (PrimeFieldClosure p)) : elimVAdd t (subf
       have h0Impl : subfieldInProof_69 g - C w * subfieldInProof_69 f = 0 := h0
       have errInProof_15 : subfieldInProof_69 g = C w * subfieldInProof_69 f := sub_eq_zero.1 h0Impl
       have hu : IsUnit (subfieldInProof_69 f) := hc.isUnit_of_dvd' (dvd_refl _) ⟨C w, by rw [errInProof_15, mul_comm]⟩
-      have rEqZero := natDegree_eq_zero_of_isUnit hu
-      refine ⟨rEqZero, ?_⟩
+      have argumentInProof_438 := natDegree_eq_zero_of_isUnit hu
+      refine ⟨argumentInProof_438, ?_⟩
       rw [errInProof_15]
-      exact Nat.le_zero.1 (rEqZero ▸ natDegree_C_mul_le w _)
+      exact Nat.le_zero.1 (argumentInProof_438 ▸ natDegree_C_mul_le w _)
   have : maxNatDegree f g = 0 := by
     unfold maxNatDegree
     rw [← hF, ← hG, hdegImpl.1, hdegImpl.2]

@@ -7,25 +7,25 @@ open Finset
 
 variable {r m : ℕ}
 
-theorem natDegreeNeCoeff {f g : Fin r → ℝ} {k l : Fin r} (existsDenCast : k ≠ l) (h : ∀ x, x ≠ k → x ≠ l → f x = g x)
+theorem natDegreeNeCoeff {f g : Fin r → ℝ} {k l : Fin r} (argumentInProof_398 : k ≠ l) (h : ∀ x, x ≠ k → x ≠ l → f x = g x)
     (hle : ∑ x, f x ≤ ∑ x, g x) : f k + f l ≤ g k + g l := by
-  have := Fintype.sum_eq_add (f := fun x => g x - f x) k l existsDenCast fun x hx => by rw [h x hx.1 hx.2, sub_self]
+  have := Fintype.sum_eq_add (f := fun x => g x - f x) k l argumentInProof_398 fun x hx => by rw [h x hx.1 hx.2, sub_self]
   rw [sum_sub_distrib] at this
   linarith
 
 theorem inlBound_2 {τ₀ : Fin r ⊕ Fin r ≃ Fin (m + 3)} {D : Fin (m + 3) → Fin (m + 3) → ℝ}
-    (hminImpl : ∀ τ : Fin r ⊕ Fin r ≃ Fin (m + 3), subInProof_89 τ₀ D ≤ subInProof_89 τ D) {k l : Fin r} (existsDenCast : k ≠ l) :
+    (hminImpl : ∀ τ : Fin r ⊕ Fin r ≃ Fin (m + 3), subInProof_89 τ₀ D ≤ subInProof_89 τ D) {k l : Fin r} (argumentInProof_398 : k ≠ l) :
     D (τ₀ (.inl k)) (τ₀ (.inr k)) + D (τ₀ (.inl l)) (τ₀ (.inr l)) ≤
         D (τ₀ (.inl k)) (τ₀ (.inr l)) + D (τ₀ (.inl l)) (τ₀ (.inr k)) ∧
       D (τ₀ (.inl k)) (τ₀ (.inr k)) + D (τ₀ (.inl l)) (τ₀ (.inr l)) ≤
         D (τ₀ (.inl k)) (τ₀ (.inl l)) + D (τ₀ (.inr k)) (τ₀ (.inr l)) := by
   constructor
-  · have := natDegreeNeCoeff existsDenCast (fun x hk hl => by simp [Equiv.swap_apply_of_ne_of_ne, hk, hl])
+  · have := natDegreeNeCoeff argumentInProof_398 (fun x hk hl => by simp [Equiv.swap_apply_of_ne_of_ne, hk, hl])
       (hminImpl ((Equiv.swap (.inr k) (.inr l)).trans τ₀))
     simpa [Equiv.swap_apply_of_ne_of_ne] using this
-  · have := natDegreeNeCoeff existsDenCast (fun x hk hl => by simp [Equiv.swap_apply_of_ne_of_ne, hk, hl])
+  · have := natDegreeNeCoeff argumentInProof_398 (fun x hk hl => by simp [Equiv.swap_apply_of_ne_of_ne, hk, hl])
       (hminImpl ((Equiv.swap (.inr k) (.inl l)).trans τ₀))
-    simpa [Equiv.swap_apply_of_ne_of_ne, existsDenCast, existsDenCast.symm] using this
+    simpa [Equiv.swap_apply_of_ne_of_ne, argumentInProof_398, argumentInProof_398.symm] using this
 
 theorem powBoundInProof_895 (hr : 5 ≤ r) (τ₀ τ : Fin r ⊕ Fin r ≃ Fin (m + 3)) (p : Fin (m + 2) → Fin (m + 3))
     (hi lo : Fin (m + 3) × Fin (m + 3)) (D : Fin (m + 3) → Fin (m + 3) → ℝ) {κ Λ : ℝ} (hκ : 0 ≤ κ)
@@ -61,7 +61,7 @@ theorem powBoundInProof_895 (hr : 5 ≤ r) (τ₀ τ : Fin r ⊕ Fin r ≃ Fin (
   rw [hsum, map_sum]
   refine sum_nonpos fun β _ => mulNonpos hr τ₀ τ p hi lo (S β) (fun k l hk hl => ?_)
     (fun k hk j hj hlt => hclImpl hk ((isOpenMemTarget k j hlt).trans (hinImpl hk hj))) (fun h0 j hj => ?_) hlo hhi
-  · by_contra existsDenCast
+  · by_contra argumentInProof_398
     have key : ∀ u u' v v', u ∈ S β → u' ∉ S β → v ∈ S β → v' ∉ S β → D u v + D u' v' < D u u' + D v v' := by
       intro u u' v v' hu hu' hvImpl hv'
       have h1 := (completionIdentity u u').resolve_left fun h => hu' (hclImpl hu h)
@@ -74,7 +74,7 @@ theorem powBoundInProof_895 (hr : 5 ≤ r) (τ₀ τ : Fin r ⊕ Fin r ≃ Fin (
       rcases le_total (D u u') (D u v') with h | h
       · rw [max_eq_right h] at h4; linarith
       · rw [max_eq_left h] at h4; linarith
-    obtain ⟨e1, e2⟩ := inlBound_2 hminImpl existsDenCast
+    obtain ⟨e1, e2⟩ := inlBound_2 hminImpl argumentInProof_398
     by_cases h1 : τ₀ (.inl k) ∈ S β <;> by_cases h2 : τ₀ (.inl l) ∈ S β
     · linarith [key _ (τ₀ (.inr k)) _ (τ₀ (.inr l)) h1 (by tauto) h2 (by tauto)]
     · linarith [key _ (τ₀ (.inr k)) (τ₀ (.inr l)) _ h1 (by tauto) (by tauto) h2, symm (τ₀ (.inr k)) (τ₀ (.inl l)),

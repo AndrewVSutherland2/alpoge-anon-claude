@@ -108,14 +108,14 @@ theorem valueEqZero_467 (𝔲 : Sub r) : ∃ S : Fin (Module.finrank ℚ 𝔲) �
       push_cast at this
       rw [this]; split_ifs <;> simp
     · simpa [matrixInProof_12, matrixInProof_4, Matrix.sum_apply] using congrFun (congrFun e p.1) p.2
-theorem distBoundMembership_2 {𝔲 : Sub r} {S : subalgebraInProof_3 r ℚ} (h : S ∈ 𝔲) (T : Pt (g + r)) : distBound_6 g (matrixInProof_12 (matrixInProof_4 S)) ∈ evalEqCoeff (detNeAlgebraMap g 𝔲) T := by
+theorem distBoundMembership_2 {𝔲 : Sub r} {S : subalgebraInProof_3 r ℚ} (h : S ∈ 𝔲) (T : Pt (g + r)) : lowerRightBlock g (matrixInProof_12 (matrixInProof_4 S)) ∈ evalEqCoeff (detNeAlgebraMap g 𝔲) T := by
   refine Submodule.subset_span ⟨_, LieSubalgebra.subset_lieSpan ⟨S, h, rfl⟩, ?_⟩
   have : toC (fromBlocks 0 (reindex finSumFinEquiv finSumFinEquiv (fromBlocks 0 0 0 S)) 0 0 : matrixSymplecticGroup (g + r) ℚ) =
-      fromBlocks 0 (distBound_6 g (matrixInProof_12 (matrixInProof_4 S))) 0 0 := by
+      fromBlocks 0 (lowerRightBlock g (matrixInProof_12 (matrixInProof_4 S))) 0 0 := by
     ext (i | i) (j | j) <;> try simp [toC]
     obtain ⟨i, rfl⟩ := finSumFinEquiv.surjective i
     obtain ⟨j, rfl⟩ := finSumFinEquiv.surjective j
-    rcases i with i | i <;> rcases j with j | j <;> simp [distBound_6, matrixInProof_12, matrixInProof_4]
+    rcases i with i | i <;> rcases j with j | j <;> simp [lowerRightBlock, matrixInProof_12, matrixInProof_4]
   simp only [this, matrixInProof_36, matrixInProof_37, fromCols_mul_fromBlocks, fromCols_mul_fromRows]
   simp
 instance (G : ℕ) : Countable (submoduleAddSubmonoid G) :=

@@ -47,7 +47,7 @@ theorem torsionBoundBound_2 {a b : ℕ} (h : a ≤ b) : torsionBound a ≤ torsi
   · calc (2 * a) ^ (a + 1) ≤ (2 * b) ^ (a + 1) := Nat.pow_le_pow_left (by omega) _
       _ ≤ (2 * b) ^ (b + 1) := Nat.pow_le_pow_right (by omega) (by omega)
 
-theorem skolemPeriodEqOne {K : Type} [Field K] [NumberField K] {k : ℕ}
+theorem pow_skolemPeriod_eq_one {K : Type} [Field K] [NumberField K] {k : ℕ}
     (hK : Module.finrank ℚ K ≤ k.factorial) {ζ : K} (hζ : ∃ m : ℕ, 0 < m ∧ ζ ^ m = 1) :
     ζ ^ skolemPeriod k = 1 := by
   obtain ⟨L, hL0Impl, hBlockTriangularEqBy, hkill⟩ := torsionOrderTorsionOrderPos K
@@ -197,7 +197,7 @@ theorem expPolySumIdentity {F E : Type*} [Field F] [Field E] (φ : F →+* E) {n
   rw [map_mul, map_pow, eval_map, ← map_natCast φ m, eval₂_hom]
 
 def classFormIntegralBound (k H : ℕ) : ℕ :=
-  factorialInProof_57 k H + (H + 1) ^ skolemPeriod k + skolemPeriodFactorial k H
+  factorialInProof_57 k H + (H + 1) ^ skolemPeriod k + skolemClassCoeffBound k H
 
 theorem exists_integral_classForm : IsRecurrenceNumberFieldCondition classFormIntegralBound := by
   intro k H a u hu
@@ -213,7 +213,7 @@ theorem exists_integral_classForm : IsRecurrenceNumberFieldCondition classFormIn
       _ = k := hμ
   obtain ⟨n', β, Q, -, hβ, hAevalGtElim, -, hLogEqBy_3, hQb, hQe⟩ := hkillLin K k H
     (skolemPeriod k) (factorialInProof_57 k H) n α P hnk hinj hNeInProof hLogEqBy_14
-    (fun i => (hSumMemRange i).trans_le (realInProof_88 i)) hPc hL (fun ζ hζ => skolemPeriodEqOne hdegImpl hζ) r hr
+    (fun i => (hSumMemRange i).trans_le (realInProof_88 i)) hPc hL (fun ζ hζ => pow_skolemPeriod_eq_one hdegImpl hζ) r hr
   have hB1 : (factorialInProof_57 k H : ℝ) ≤ classFormIntegralBound k H := by
     exact_mod_cast (Nat.le_add_right _ _).trans (Nat.le_add_right _ _)
   have hB2 : (((H + 1) ^ skolemPeriod k : ℕ) : ℝ) ≤ classFormIntegralBound k H := by
@@ -270,8 +270,8 @@ theorem computableInProof_29 : Computable₂ classFormIntegralBound := by
     unfold factorialInProof_57
     exact mul (primrecFactorial_4.to_comp.comp hk)
       (pow (mul (pow hk hk) (pow (add hH (.const 1)) hk)) hk)
-  have hS : Computable fun p : ℕ × ℕ => skolemPeriodFactorial p.1 p.2 := by
-    unfold skolemPeriodFactorial classCoeffBound
+  have hS : Computable fun p : ℕ × ℕ => skolemClassCoeffBound p.1 p.2 := by
+    unfold skolemClassCoeffBound classCoeffBound
     exact mul (mul (mul (pow hk (.const 2)) (pow (add hH (.const 1)) hL))
       (pow (mul (.const 2) hL) hk)) hC
   exact add (add hC (pow (add hH (.const 1)) hL)) hS

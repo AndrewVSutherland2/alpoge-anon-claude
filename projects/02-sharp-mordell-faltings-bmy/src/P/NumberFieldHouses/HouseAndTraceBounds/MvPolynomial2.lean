@@ -106,11 +106,11 @@ private lemma aNeInfinitePlace_2 {D ε : ℝ} (hD : 2 * logInProof_4 F + 5 ≤ D
     rw [← hPowEqExp]; exact (hbal_2 w).2
   refine ⟨a, ha, ?_, fun w => ⟨?_, ?_⟩⟩
   · intro h0
-    have finsuppStrictBound : InfinitePlace F := Classical.arbitrary _
-    have h1 := (hbal_2 finsuppStrictBound).1
+    have argumentInProof_399 : InfinitePlace F := Classical.arbitrary _
+    have h1 := (hbal_2 argumentInProof_399).1
     rw [h0] at h1
     simp only [map_zero] at h1
-    have := mul_pos hμ (hNpos finsuppStrictBound)
+    have := mul_pos hμ (hNpos argumentInProof_399)
     linarith
   · exact (hwa w).trans (Real.exp_le_exp.mpr (by linarith [hp0 w]))
   · have hx' : p w = Real.posLog (Real.exp (4 * D) * Z w / ε) := by rw [hp]
@@ -152,11 +152,11 @@ private lemma subLeExp_4 {R ε D : ℝ} (hR : 0 < R) (hε : 0 < ε) {g y : F}
   rcases hx0.eq_or_lt with h0 | hpos
   · rw [← h0]; positivity
   · have hq : 0 < R * w (g - y) / ε := by positivity
-    have differentiableOnEqExp : Real.log (R * w (g - y) / ε) ≤ finrank ℚ F * D := by
+    have argumentInProof_397 : Real.log (R * w (g - y) / ε) ≤ finrank ℚ F * D := by
       rw [Real.posLog_apply] at hplImpl
       exact le_trans (le_max_right _ _) hplImpl
     have hexpImpl : R * w (g - y) / ε ≤ Real.exp (finrank ℚ F * D) := by
-      rw [← Real.exp_log hq]; exact Real.exp_le_exp.2 differentiableOnEqExp
+      rw [← Real.exp_log hq]; exact Real.exp_le_exp.2 argumentInProof_397
     rw [div_le_iff₀ hε] at hexpImpl
     rw [div_mul_eq_mul_div, le_div_iff₀ hR]
     nlinarith
@@ -182,13 +182,13 @@ private lemma logLeFinrank_8 {R ε D : ℝ} (hR : 0 < R) (hε : 0 < ε) (t : Fin
     have hIdealBound_2 : ((Ideal.absNorm (t.inf fun g => idealInProof_23 (y g)) ^ 2 ^ t.card : ℕ) : ℝ) ≤
         ((∏ u ∈ t.powerset, Ideal.absNorm (idealInProof_23 (∑ g ∈ u, y g)) ^ 2 : ℕ) : ℝ) := by
       exact_mod_cast hle'
-    have differentiableOnEqExp := Real.log_le_log (by exact_mod_cast hpos) hIdealBound_2
-    push_cast at differentiableOnEqExp
-    rw [Real.log_pow, Real.log_prod] at differentiableOnEqExp
-    · simp only [Real.log_pow] at differentiableOnEqExp
+    have argumentInProof_397 := Real.log_le_log (by exact_mod_cast hpos) hIdealBound_2
+    push_cast at argumentInProof_397
+    rw [Real.log_pow, Real.log_prod] at argumentInProof_397
+    · simp only [Real.log_pow] at argumentInProof_397
       rw [Finset.mul_sum]
-      push_cast at differentiableOnEqExp
-      exact differentiableOnEqExp
+      push_cast at argumentInProof_397
+      exact argumentInProof_397
     · intro u hu
       exact pow_ne_zero _ (by exact_mod_cast fun h => (ht u hu).1 (Ideal.absNorm_eq_zero_iff.1 h))
   have hOverBound : ∀ w : InfinitePlace F, (2 : ℝ) ^ t.card * Real.posLog (R * V w / (2 * ε)) ≤
@@ -312,7 +312,7 @@ theorem mvPolynomialInProof_128 : NumberFieldLogCondition_2 := by
     intro w
     obtain ⟨g, hg⟩ := hNeInProof
     exact le_trans (by positivity) (hSubIdentity_21 w g hg)
-  have hEvalEqZero : ∀ w : InfinitePlace F, ∃ g ∈ S, Z w / 2 ≤ w (g - y g) := by
+  have argumentInProof_411 : ∀ w : InfinitePlace F, ∃ g ∈ S, Z w / 2 ≤ w (g - y g) := by
     intro w
     rcases (hZ0 w).eq_or_lt with h0 | hpos
     · obtain ⟨g, hg⟩ := hNeInProof
@@ -320,7 +320,7 @@ theorem mvPolynomialInProof_128 : NumberFieldLogCondition_2 := by
     · obtain ⟨_, ⟨g, hg, rfl⟩, hlt⟩ :=
         exists_lt_of_lt_csSup (hNeInProof.image _) (show Z w / 2 < Z w by linarith)
       exact ⟨g, hg, hlt.le⟩
-  choose subInProof_6 posLogInProof_4 hEvalEqZero using hEvalEqZero
+  choose subInProof_6 posLogInProof_4 argumentInProof_411 using argumentInProof_411
   set k₀ : ℕ := ⌈3 * finrank ℚ F * D⌉₊ with hk₀
   have hFinrankIdentity_29 : (k₀ : ℝ) ≤ 3 * finrank ℚ F * D + 1 :=
     (Nat.ceil_lt_add_one (by nlinarith)).le
@@ -372,7 +372,7 @@ theorem mvPolynomialInProof_128 : NumberFieldLogCondition_2 := by
   have spanUniv_33 := logLeFinrank_8 hR hε t y
     (fun u hu => hsum u (fun x hx => htS (Finset.mem_powerset.1 hu hx))
       (le_trans (by exact_mod_cast Finset.card_le_card (Finset.mem_powerset.1 hu)) htc))
-    (fun w => Z w / 2) (fun w => Or.inr ⟨subInProof_6 w, by simp [htdef], by linarith [hZ0 w], hEvalEqZero w⟩)
+    (fun w => Z w / 2) (fun w => Or.inr ⟨subInProof_6 w, by simp [htdef], by linarith [hZ0 w], argumentInProof_411 w⟩)
   set J := t.inf fun g => idealInProof_23 (y g) with hJdef
   have hJImpl : J ≠ ⊥ := infNeBot _ hI _
   have hIdealEqBy_2 : ∀ g ∈ S, J ≤ idealInProof_23 (y g) := fun g hg =>

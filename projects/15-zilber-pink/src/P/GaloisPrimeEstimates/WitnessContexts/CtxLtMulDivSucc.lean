@@ -209,10 +209,10 @@ theorem neZeroLeRfl_3 : ∀ c₂ cF : ℕ, ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤
   have hY : (1 : ℝ) ≤ sc.Y := by linarith [sc.logLe]
   have hN : elimFind (Ps := Ps) g sc.T sc.n q (Sum.inr (⟨p, hp⟩, α, j)) =
       findInProof_3 (quantitativeInProof p) (quantitativeInProof_5 g sc.T) sc.n (q α) (j.1 + 1) := rfl
-  obtain ⟨hNeInProof, -, differentiableOnEqExp⟩ := (U.hCtxIdentity p hp).2 (Sum.inr (⟨p, hp⟩, α, j))
+  obtain ⟨hNeInProof, -, argumentInProof_397⟩ := (U.hCtxIdentity p hp).2 (Sum.inr (⟨p, hp⟩, α, j))
   obtain ⟨-, hn0Impl, hY0Impl, hT0Impl, -⟩ := (U.ctx p hp).hTEqIdentity
   obtain ⟨⟨-, hn2, -, hOneIdentity_12, hT2Impl⟩, -⟩ := U.inner
-  refine ⟨hNeInProof, ?_, ?_, differentiableOnEqExp⟩
+  refine ⟨hNeInProof, ?_, ?_, argumentInProof_397⟩
   · rw [U.hCtxEqFind p hp, hN]
     unfold findInProof_3 findInProof_2
     exact Dvd.dvd.mul_right (pow_dvd_pow _ (by omega)) _

@@ -48,7 +48,7 @@ theorem logBoundLeMaxLeft (hR : NumberFieldInfinitePlaceCondition) (hC : NumberF
   intro F _ _ β ζ s₀ φ hζ hφ hw
   obtain ⟨c, hc⟩ := hR F ζ φ hφ
   have hμ : 2 ≤ finrankExp F := (hC F).2.1
-  have differentiableOnEqExp := logBound_296 hμ
+  have argumentInProof_397 := logBound_296 hμ
   refine ⟨ζ - c * φ, c * β, by rw [← hζ]; ring, ?_, ?_⟩
   · have h := logBound_46 (x := ζ - c * φ) (by linarith) (le_max_left 1 (house (φ : F))) fun w =>
       (hc w).trans (mul_le_mul_of_nonneg_left ((houseBound _ w).trans (le_max_right _ _)) (by linarith))
@@ -72,7 +72,7 @@ theorem logBoundLeMaxLeft (hR : NumberFieldInfinitePlaceCondition) (hC : NumberF
       have filterInProof_54 : 0 ≤ w (β : F) := by positivity
       have hs0 : 0 ≤ w (s₀ : F) := by positivity
       have kInProof : 0 ≤ w ((c * β : 𝓞 F) : F) := by positivity
-      have hConstantCoeffEqZero : 0 ≤ w (φ : F) := by positivity
+      have argumentInProof_407 : 0 ≤ w (φ : F) := by positivity
       have key : w ((c * β : 𝓞 F) : F) * w (φ : F) ≤ w (φ : F) * (w (s₀ : F) + finrankExp F * w (β : F)) := by
         nlinarith [mul_le_mul_of_nonneg_right hr filterInProof_54]
       have key2Impl : w ((c * β : 𝓞 F) : F) ≤ w (s₀ : F) + finrankExp F * w (β : F) := by

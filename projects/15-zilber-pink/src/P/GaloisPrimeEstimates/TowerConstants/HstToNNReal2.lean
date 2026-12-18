@@ -45,7 +45,7 @@ theorem toNNRealEqMaxMin_2 {η : ℝ} (hη : 0 < η) (x : ℝ) :
   congr 1
   field_simp
 
-private theorem primesGt {ω : TotalDegreeRegularCondition} {S : ℝ} (hS : 1 ≤ S) (differentiableOnEqExp : ∀ P ∈ ω.S, Real.log P ≤ S)
+private theorem primesGt {ω : TotalDegreeRegularCondition} {S : ℝ} (hS : 1 ≤ S) (argumentInProof_397 : ∀ P ∈ ω.S, Real.log P ≤ S)
     {g : Nat.Primes → ℝ → ℝ≥0} (hgm : ∀ P ∈ ω.S, Measurable (g P)) (hgb : ∀ P ∈ ω.S, ∀ μ, (g P μ : ℝ) ≤ S) :
     MeasurableConditionCardCondition ω S 1 (fun P (_ : Unit) => digitsInProof (g P)) := by
   refine ⟨fun P hP => ⟨fun _ => measurableCondition (hgm P hP) ⟨S.toNNReal, fun μ => ?_⟩, fun _ m μ => ?_⟩,
@@ -59,10 +59,10 @@ private theorem primesGt {ω : TotalDegreeRegularCondition} {S : ℝ} (hS : 1 �
       linarith
   · simp only [Fintype.card_unit, Nat.cast_one]
     exact hS
-  · simpa using differentiableOnEqExp P hP
+  · simpa using argumentInProof_397 P hP
 
 theorem PairMemDomUpperData.primesGtToNNReal_3 {w : PairMemDomUpperData} {ω : TotalDegreeRegularCondition} {S G η l : ℝ} (hreg : UltrafilterFilterAtTopUniformOnData ω S G) (hη : 0 < η)
-    (hLe_61 : η ≤ 1 / 5) (hSBound_7 : 1 / η ≤ S) (differentiableOnEqExp : ∀ P ∈ ω.S, Real.log P ≤ S) {q q₁ : ℕ} [NeZero q] [NeZero q₁] (hq : MatrixPosCardBitsData ω S 1 (fun _ : Unit => q))
+    (hLe_61 : η ≤ 1 / 5) (hSBound_7 : 1 / η ≤ S) (argumentInProof_397 : ∀ P ∈ ω.S, Real.log P ≤ S) {q q₁ : ℕ} [NeZero q] [NeZero q₁] (hq : MatrixPosCardBitsData ω S 1 (fun _ : Unit => q))
     (hq₁ : MatrixPosCardBitsData ω S 1 (fun _ : Unit => q₁)) (hqqImpl : (q : ℝ) * S ^ 20 ≤ q₁) {f : Nat.Primes → ℝ → ℝ≥0}
     (hfm : ∀ P, Measurable (f P)) (hfb : ∀ P μ, (f P μ : ℝ) ≤ 3)
     (hf : ∀ P ∈ ω.S, ∀ μ, f P μ - (2 - η / 2).toNNReal = (η * maxMin_2 η (μ / l)).toNNReal)
@@ -77,7 +77,7 @@ theorem PairMemDomUpperData.primesGtToNNReal_3 {w : PairMemDomUpperData} {ω : T
     rw [hθ, Real.coe_toNNReal _ (by linarith)]
     linarith
   have hst : MeasurableConditionCardCondition ω S 1 (fun P (_ : Unit) => digitsInProof (f P)) :=
-    primesGt (by linarith) differentiableOnEqExp (fun P _ => hfm P) (fun P _ μ => (hfb P μ).trans (by linarith))
+    primesGt (by linarith) argumentInProof_397 (fun P _ => hfm P) (fun P _ μ => (hfb P μ).trans (by linarith))
   have hσ : 2 * (Fintype.card Unit : ℝ) ≤ S := by simp; linarith
   have h1 := h.aevalEqRange hreg hst hσ hq₁ hq (fun _ => hqqImpl) hAlgebraMapEqIntermediateField hB he
   have hfam : (fun (P : Nat.Primes) (α : Unit) (i : ℕ) (μ : ℝ) => digitsInProof (f P) i μ - θ) =
@@ -91,7 +91,7 @@ theorem PairMemDomUpperData.primesGtToNNReal_3 {w : PairMemDomUpperData} {ω : T
     have := maxMinBound hη (μ / l)
     nlinarith
   have hst' : MeasurableConditionCardCondition ω S 1 (fun P (_ : Unit) => digitsInProof fun μ => f P μ - θ) :=
-    primesGt (by linarith) differentiableOnEqExp (fun P _ => (hfm P).sub measurable_const)
+    primesGt (by linarith) argumentInProof_397 (fun P _ => (hfm P).sub measurable_const)
       (fun P hP μ => (hgt P hP μ).trans (by linarith))
   set c : ℝ≥0 := (1 / η).toNNReal with hc
   have hCoeToNNRealIdentity_2 : (c : ℝ) = 1 / η := by rw [hc, Real.coe_toNNReal _ (by positivity)]
@@ -103,7 +103,7 @@ theorem PairMemDomUpperData.primesGtToNNReal_3 {w : PairMemDomUpperData} {ω : T
     exact digitsIdentity_2 c _
   have hPrimesEqBy_2 : MeasurableConditionCardCondition ω S 1 (c • fun (P : Nat.Primes) (_ : Unit) => digitsInProof fun μ => f P μ - θ) := by
     rw [hsmImpl]
-    refine primesGt (by linarith) differentiableOnEqExp (fun P _ => ((hfm P).sub measurable_const).const_smul c) ?_
+    refine primesGt (by linarith) argumentInProof_397 (fun P _ => ((hfm P).sub measurable_const).const_smul c) ?_
     intro P hP μ
     simp only [Pi.smul_apply, smul_eq_mul, NNReal.coe_mul]
     rw [hCoeToNNRealIdentity_2]

@@ -90,9 +90,9 @@ theorem polynomialIdentityLeSubmonoidEnd_2 {Or : ℝ}
   have hdetImpl : idealIdentity.det = 1 := by simp [hgm, Matrix.det_fin_two]
   have hgx : idealIdentity.map p.1.ι = toZeroMatrix (OnePoint.infty : OnePoint (AlgebraicClosureZMod p.1.P)) := by
     ext i j; fin_cases i <;> fin_cases j <;> simp [hgm, toZeroMatrix]
-  have hz : onePointMatrix (toF idealIdentity : Matrix (Fin 2) (Fin 2) L) = (-1, 0) := by
-    simp [hgm, onePointMatrix, toF]
-  have hoff : D.cur.D.subalgebraMvPolynomial (onePointMatrix (toF idealIdentity : Matrix (Fin 2) (Fin 2) L)) := by
+  have hz : firstRowKernelVector (toF idealIdentity : Matrix (Fin 2) (Fin 2) L) = (-1, 0) := by
+    simp [hgm, firstRowKernelVector, toF]
+  have hoff : D.cur.D.subalgebraMvPolynomial (firstRowKernelVector (toF idealIdentity : Matrix (Fin 2) (Fin 2) L)) := by
     rw [hz]
     refine ⟨by simp, fun v => ?_⟩
     simp [BinaryForms.Data.natDegreeNeEval, D.cur.hg v, toF, matrixInProof_31]
@@ -102,7 +102,7 @@ theorem polynomialIdentityLeSubmonoidEnd_2 {Or : ℝ}
   have htle : t ≤ D.divisorsImage.matrixInProof_19.toNNReal := by rw [← NNReal.coe_le_coe, ha₀]; exact ht
   have key := S.res.toFLeSubmonoidEnd (Φ := S.polynomialIdentity x) D.cur.D hk hR D.divisorsImage.matrixInProof_19.toNNReal hdetImpl hgx hoff hq1Impl
     (hOr _ hq2Impl) le_rfl htle
-  have hf : D.cur.D.saturatedFiltration.fiber (onePointMatrix (toF idealIdentity : Matrix (Fin 2) (Fin 2) L)) = D.cur.D.saturatedFiltration.fiber (1, 0) := by
+  have hf : D.cur.D.saturatedFiltration.fiber (firstRowKernelVector (toF idealIdentity : Matrix (Fin 2) (Fin 2) L)) = D.cur.D.saturatedFiltration.fiber (1, 0) := by
     rw [hz, show ((-1 : L), (0 : L)) = (-1 : L) • ((1 : L), (0 : L)) by simp,
       ZeroFreeHalfPlane.supportMonomialEq D.cur.D _ (by norm_num)]
   have hNeInProof : ((1 : L), (0 : L)) ≠ 0 := by simp

@@ -23,10 +23,10 @@ omit c in
 theorem starIdentityAddBound (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (fr : Lie.MatrixIsHomogeneousCondition) (lv : F.MemCongruenceSubgroupIff) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition)
     (matrixInProof_30 : IsCompactIsOpenCondition) (comapIffValuation : IntermediateFieldAdjoinCondition.SubMembershipArithmeticAction) (subIsSymm : MatrixSubmoduleCondition_2) (wz : AdelicGaloisAction.MinpolyIdentityPderivDivisibility) (he : IsOpenConvexCondition_3) (boundedDegreePolynomial : SubringBaseCondition) (dg : IsOpenConvexCondition_4) (starIdentity_2 : MvPolynomialTopCondition_88) : MvPolynomialTopCondition_64 := fun n => by
   obtain ⟨c₁, -, H⟩ := starIdentity_2 n
-  refine ⟨c₁ * (2 * ((n + 1) * (4 * n + 1)) + 1), fun D _ hn _ _ M w s p d finsuppStrictBound fs h k hk y hy g rationalPointAlgebraicNumbersMem => ?_⟩
+  refine ⟨c₁ * (2 * ((n + 1) * (4 * n + 1)) + 1), fun D _ hn _ _ M w s p d argumentInProof_399 fs h k hk y hy g rationalPointAlgebraicNumbersMem => ?_⟩
   obtain ⟨c, -⟩ := addBound_2 D
   obtain ⟨i₀, n0⟩ := Function.ne_iff.1 (valueNeZero_33 boundedDegreePolynomial p d h hy)
-  obtain ⟨μ, hμ⟩ := analyticAtEqSum c hc ce finsuppAntidiagIffDegree boundedDegreePolynomial wz he p d finsuppStrictBound (fun i => (fs i).1.1) h hy n0
+  obtain ⟨μ, hμ⟩ := analyticAtEqSum c hc ce finsuppAntidiagIffDegree boundedDegreePolynomial wz he p d argumentInProof_399 (fun i => (fs i).1.1) h hy n0
   obtain ⟨oneMemPow, powBoundInProof, oneBound, mulBoundInProof_4⟩ := isOpenMemSubringIdentity c hy
   obtain ⟨G, g1, g2, continuousLinearMapInProof⟩ := dg _ _ ((4 * n + 1) * w) _ μ _ oneMemPow powBoundInProof oneBound mulBoundInProof_4 (by positivity) (fun i => by
     have f : D.subringInProof_4 M w fun x => s y i₀ * s x i - s y i * s x i₀ := ⟨(subalgebraInProof_6 D).sub_mem ((subalgebraInProof_6 D).smul_mem (fs i).1 _)

@@ -210,15 +210,15 @@ theorem matrixPrimeDiscr (hH : NumberFieldDifferentiableCondition) (hR : NumberF
       have h' : (2 + t * I - 1 : ℂ).re = 1 := by simp; norm_num
       rw [h', abs_one] at h
       exact h
-    have h2 : Real.exp (-IsDomainHenselianLocalRingCondition k) ≤ Real.exp (artinLSeries_6 (inducedLinearCharacter k.1 k.2) (2 + t * I)).re := by
+    have h2 : Real.exp (-IsDomainHenselianLocalRingCondition k) ≤ Real.exp (logArtinLSeries (inducedLinearCharacter k.1 k.2) (2 + t * I)).re := by
       apply Real.exp_le_exp.2
       have := extInProof_5 k (2 + t * I) (by rw [hreImpl])
-      have := Complex.abs_re_le_norm (artinLSeries_6 (inducedLinearCharacter k.1 k.2) (2 + t * I))
-      have := neg_abs_le (artinLSeries_6 (inducedLinearCharacter k.1 k.2) (2 + t * I)).re
+      have := Complex.abs_re_le_norm (logArtinLSeries (inducedLinearCharacter k.1 k.2) (2 + t * I))
+      have := neg_abs_le (logArtinLSeries (inducedLinearCharacter k.1 k.2) (2 + t * I)).re
       linarith
     have h3 := zpowersInProof_2 k (2 + t * I) (by rw [hreImpl])
     calc Real.exp (-IsDomainHenselianLocalRingCondition k) * subalgebraMatrixOfReal k
-        ≤ (1 * Real.exp (artinLSeries_6 (inducedLinearCharacter k.1 k.2) (2 + t * I)).re) * ‖E k (2 + t * I)‖ := by
+        ≤ (1 * Real.exp (logArtinLSeries (inducedLinearCharacter k.1 k.2) (2 + t * I)).re) * ‖E k (2 + t * I)‖ := by
           rw [one_mul]; exact mul_le_mul h2 h3 (hMulLeJ k).le (Real.exp_pos _).le
       _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le)
           (norm_nonneg _)
@@ -244,8 +244,8 @@ theorem matrixPrimeDiscr (hH : NumberFieldDifferentiableCondition) (hR : NumberF
   obtain ⟨B, topInProof_63⟩ : ∃ B : ℝ, ∀ k, SubringEqvCondition k ≤ B :=
     ⟨∑ k, |SubringEqvCondition k|, fun k => (le_abs_self _).trans
       (Finset.single_le_sum (f := fun k => |SubringEqvCondition k|) (fun k _ => abs_nonneg _) (Finset.mem_univ k))⟩
-  have differentiableOnEqExp : ∀ k {s : ℂ}, 1 < s.re → deriv (fun z => F k z * E k z) s / (F k s * E k s) =
-      (trivialCharIndicator k.2 : ℂ) / (s - 1) + deriv (artinLSeries_6 (inducedLinearCharacter k.1 k.2)) s + deriv (E k) s / E k s :=
+  have argumentInProof_397 : ∀ k {s : ℂ}, 1 < s.re → deriv (fun z => F k z * E k z) s / (F k s * E k s) =
+      (trivialCharIndicator k.2 : ℂ) / (s - 1) + deriv (logArtinLSeries (inducedLinearCharacter k.1 k.2)) s + deriv (E k) s / E k s :=
     fun k s hs => logDerivIdentity (unfoldEqInProof_31 k.2) hs
       (LogEulerProduct.hasDerivAtHeightOneSpectrum (inducedLinearCharacter k.1 k.2) hs).differentiableAt.hasDerivAt
       ((detFinThree_13 k) s) (hE0 k s (by linarith)) (hSubIdentity_3 k)
@@ -301,7 +301,7 @@ theorem matrixPrimeDiscr (hH : NumberFieldDifferentiableCondition) (hR : NumberF
               ∑ g, inducedLinearCharacter (Subgroup.zpowers σ) ψ g * primeDiscr_2 g s := by
         intro ψ
         have h := submoduleSpanInProof_53 ⟨_, ψ⟩ s hs
-        rw [differentiableOnEqExp ⟨_, ψ⟩ hs]
+        rw [argumentInProof_397 ⟨_, ψ⟩ hs]
         dsimp only at h ⊢
         linear_combination h
       rw [subgroupZpowersEqSubgroup σ]

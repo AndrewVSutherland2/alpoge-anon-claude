@@ -36,7 +36,7 @@ theorem insertIdentity_4 (d : CardSubMembershipCondition ζ κ j E) {β : σ} {T
   simp only [Pi.zero_apply, Int.cast_zero] at single
   rw [← single, ← d.addIdentity_143, insertEqSingle h, add_zero]
 
-theorem subZeroLeTop {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} (φ : mvPolynomialMatrix M) : LocSubmoduleCondition_2 φ 0 0 0 := fun a => by
+theorem subZeroLeTop {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} (φ : systemEndAlgebra M) : LocSubmoduleCondition_2 φ 0 0 0 := fun a => by
   rw [sub_zero, L2Filtration.stepEqBot]
   split_ifs
   · exact le_top
@@ -46,7 +46,7 @@ theorem commuteEqOrNeGt (d : CardSubMembershipCondition ζ κ j E) {D : ℕ} {c 
     (ξ : WittCoordinatePolynomials.Pt p σ (intermediateFieldAlgebraicClosure p)) (β : σ) {y : W.M.F} {ε : ℝ}
     (h : LocSubmoduleCondition_2 ((u β).U (ξ β)).1 (d.prodIdentity_5 β 0).up y ε) :
     LocSubmoduleCondition_2 (univToList fun β => ((u β).U (ξ β)).1) (d.prodIdentity_5 β 0).up y ε := by
-  set f : σ → mvPolynomialMatrix W.M := fun β => ((u β).U (ξ β)).1
+  set f : σ → systemEndAlgebra W.M := fun β => ((u β).U (ξ β)).1
   have mvPolynomialNeAeval : ∀ a b, Commute (f a) (f b) := fun a b => by
     rcases eq_or_ne a b with rfl | ne
     · exact Commute.refl _

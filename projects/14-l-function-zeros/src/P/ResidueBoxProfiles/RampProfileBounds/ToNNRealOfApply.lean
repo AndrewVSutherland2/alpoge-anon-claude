@@ -12,8 +12,8 @@ namespace ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates ArtinLSeries.IndicatorProfiles
 
-private theorem oneBound_51 (r : ℕ) (η : ℝ) (k₀ : ℤ) (i j : ℕ) (k : ℤ) : RampProfiles.logbPrimeSmul r η k₀ i j k ≤ 1 := by
-  unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+private theorem oneBound_51 (r : ℕ) (η : ℝ) (k₀ : ℤ) (i j : ℕ) (k : ℤ) : RampProfiles.rampMatrix r η k₀ i j k ≤ 1 := by
+  unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
   split_ifs
   · rw [Real.toNNReal_le_one]
     have : (0 : ℝ) ≤ ((i : ℝ) + j) / r := by positivity
@@ -65,7 +65,7 @@ private theorem valueEqZero_323 {h β : ℝ} {r : ℕ} (l : ℕ) {m : ℝ} (hm :
   simp
 
 theorem toNNRealOfApply_3 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} {Φ : Type} {finiteIndexInProof_18 : Φ × Fin (r + 1) → MatrixInProof}
-    (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (hle : ∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.logbPrimeSmul r η k₀ α.2 j k)
+    (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (hle : ∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.rampMatrix r η k₀ α.2 j k)
     (hoff : ∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) (α : Φ × Fin (r + 1)) (l : Fin (stepCount β r + 1))
     (j : ℕ) (μ : ℝ) :
     |((((3 : ℕ) : ℝ≥0) * Real.toNNReal (centerScale h * interpDenominator β r))⁻¹ : ℝ≥0) *

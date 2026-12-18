@@ -238,7 +238,7 @@ theorem powLeLog_38 {T h Θ m σ R' D o : ℝ} (ω : TotalDegreeRegularCondition
 end MPosCoeOfNatTheory
 
 theorem existsNeZeroMatrix_8 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∀ CsImpl cs : ℕ, ∃ C c : ℕ, ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData)
-    (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N], ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R,
+    (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ) [NeZero N], ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R,
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), InjectiveMatrixCondition CsImpl 𝓔 N →
     ∀ (U δ e₁ S Λ e R' D o : ℝ),
       (N : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * (h * sc.T) ^ c ≤ Real.exp (3 * sc.n * Real.log sc.Y) → sc.T ^ (1 / 1000 : ℝ) / 10 ≤ U → U ≤ 9 / 20 * sc.T ^ (1 / 1000 : ℝ) →
@@ -251,13 +251,13 @@ theorem existsNeZeroMatrix_8 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCo
             (δ * Real.sqrt (Fintype.card (matrixInProof_2 κ m)))) →
       (∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * sc.T ^ cs ≤ N →
           ((CsImpl : ℝ) / ε) ^ m * sc.T ^ cs ≤ N₁ →
-          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl argumentInProof_413 α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
           Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)) e₁) →
       distLeAdd (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) S Λ e → RationalPointInProof (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) R' D o →
       distLeAdd (famMatrix (w := w) 𝓔 N (toNNRealInProof_12 h) R) S (Λ + 2) (e + ResidueFamilyEstimates.oneInProof sc 9) ∧
         RationalPointInProof (famMatrix (w := w) 𝓔 N (toNNRealInProof_12 h) R) (R' + Θ ^ C) ((5 * m : ℝ)⁻¹ * D + sc.T ^ c) (o + sc.T ^ (-(49 / 50 : ℝ))) := by
   refine ⟨0, fun ce _ CsImpl cs => ⟨CsImpl + 20, 1300, ?_⟩⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ hS 𝓔 toNatInProof_18 U δ e₁ S Λ e R' D o _ _ _ _ hSc hValueNonneg_23 _ hD0 isHomogeneousTotalDegree_4 hR1 hRT _ _ he ho _ _
+  intro B x w sc h η ε Θ m κ kl argumentInProof_413 N R _ hS 𝓔 toNatInProof_18 U δ e₁ S Λ e R' D o _ _ _ _ hSc hValueNonneg_23 _ hD0 isHomogeneousTotalDegree_4 hR1 hRT _ _ he ho _ _
     hMod toSInProof
   have hC : ((CsImpl + 20 : ℕ) : ℝ) = (CsImpl : ℝ) + 20 := by push_cast; ring
   have realInProof_72 := hS.realInProof_20

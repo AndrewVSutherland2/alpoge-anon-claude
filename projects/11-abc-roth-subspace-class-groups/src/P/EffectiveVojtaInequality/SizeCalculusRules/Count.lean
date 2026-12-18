@@ -115,7 +115,7 @@ def ModelCondition : Prop := AlgOfSizeNatAbsCondition G ∧ AlgOfSizeQuotOfSizeC
   MvPolynomialAlgOfSizeCondition G ∧ CharZeroMvPolynomialCondition_2 G ∧ Integral G ∧ FamIsAlgebraicCondition G
 
 def LiftCountCondition_6 : Prop := ∀ G G', Lift G G' → AlgOfSizeNatAbsCondition G'
-def LiftCountCondition_2 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → AlgOfSizeNatAbsCondition G → AlgOfSizeQuotOfSizeCondition G'
+def LiftCountCondition_2 : Prop := ∀ G G', JumpLift 1 G G' → AlgOfSizeNatAbsCondition G → AlgOfSizeQuotOfSizeCondition G'
 def LiftCountCondition : Prop := ∀ G G', Lift G G' → ExceptionalOfCardGt G'
 def LiftCountCondition_3 : Prop := ∀ G G', Lift G G' → AlgOfSizeNatAbsCondition G → ExceptionalOfCardGt G → InrInlCarrier G'
 def LiftCondition_100 : Prop := ∀ G G', Lift G G' → InrInlCarrier G → FamAlgebraicIndependentCondition_2 G'
@@ -130,14 +130,14 @@ def LiftCountCondition_4 : Prop := ∀ G G', Lift G G' → AlgOfSizeNatAbsCondit
 def LiftCountCondition_7 : Prop := ∀ G G', Lift G G' → AlgOfSizeQuotOfSizeCondition G → MvPolynomialAlgOfSizeCondition G'
 def LiftCountCondition_8 : Prop := ∀ G G', Lift G G' → ExceptionalOfCardGt G → MvPolynomialCardCondition_48 G'
 def LiftSpanCondition_3 : Prop := ∀ G G', Lift G G' → PrimeCharPCondition_26 → MvPolynomialCardCondition_48 G → CharZeroMvPolynomialCondition_2 G'
-def LiftSpanCondition_2 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → AlgOfSizeNatAbsCondition G → FamAlgebraicIndependentCondition_2 G → FamAlgebraicIndependentCondition G'
+def LiftSpanCondition_2 : Prop := ∀ G G', JumpLift 1 G G' → AlgOfSizeNatAbsCondition G → FamAlgebraicIndependentCondition_2 G → FamAlgebraicIndependentCondition G'
 def LiftSpanCondition : Prop := ∀ G G', Lift G G' → MvPolynomialAlgebraicIndependent_2 → AlgOfSizeQuotOfSizeCondition G → FamAlgebraicIndependentCondition_2 G → Span G →
   FamAlgebraicIndependentCondition G → Integral G'
 def LiftCondition_120 : Prop := ∀ G G', Lift G G' → AlgOfSizeQuotOfSizeCondition G → FamAlgebraicIndependentCondition_2 G → FamIsAlgebraicCondition G'
 
 def LiftConditionCondition_5 : Prop := LiftCountCondition_6 → LiftCountCondition_2 → LiftCountCondition → LiftCountCondition_3 → LiftCondition_100 → LiftCondition_114 → LiftQuotCondition_2 →
   LiftQuotCondition → LiftQuotCondition_3 → LiftQuotCondition_4 → FactorialConditionMonicCondition → LiftCountCondition_5 → LiftCountCondition_4 → LiftCountCondition_7 → LiftCountCondition_8 → PrimeCharPCondition_26 → LiftSpanCondition_3 →
-  LiftSpanCondition_2 → MvPolynomialAlgebraicIndependent_2 → LiftSpanCondition → LiftCondition_120 → ∀ G G', ClosedConditionDimCondition 3 G G' → ModelCondition G'
+  LiftSpanCondition_2 → MvPolynomialAlgebraicIndependent_2 → LiftSpanCondition → LiftCondition_120 → ∀ G G', JumpLift 3 G G' → ModelCondition G'
 
 end SizeCalculus
 end Arithmetic.V.EffectiveForm

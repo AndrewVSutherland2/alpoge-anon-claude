@@ -80,26 +80,26 @@ def subgroupInProof_7 : Prop := ∀ (g : ℕ), ∀ v0 ∈ submoduleInProof_11 g,
   Set.MapsTo β HsInProof (submoduleInProof_11 g) → β I = v0 → ∀ u ∈ HsInProof, ∀ i j, |castAddNatAdd (β u) i j| ≤ C * halfPlaneWeight u ^ 3
 def subgroupInProof_36 : Prop := DifferentiableOnMapsToCondition → subgroupInProof_7
 
-def addSubgroupToAffine : Prop := ∀ (d : Type) [Fintype d] (P : Polynomial (MvPolynomial d ℂ)) (finsuppStrictBound : d → ℂ) (y0Impl : ℂ),
-  subInProof_4 P finsuppStrictBound y0Impl = 0 → subInProof_4 (Polynomial.derivative P) finsuppStrictBound y0Impl ≠ 0 → ∃ y : (d → ℂ) → ℂ, AnalyticAt ℂ y finsuppStrictBound ∧
-    y finsuppStrictBound = y0Impl ∧ (∀ᶠ w in 𝓝 finsuppStrictBound, subInProof_4 P w (y w) = 0) ∧ ∀ᶠ q in 𝓝 (finsuppStrictBound, y0Impl), subInProof_4 P q.1 q.2 = 0 → q.2 = y q.1
+def addSubgroupToAffine : Prop := ∀ (d : Type) [Fintype d] (P : Polynomial (MvPolynomial d ℂ)) (argumentInProof_399 : d → ℂ) (y0Impl : ℂ),
+  subInProof_4 P argumentInProof_399 y0Impl = 0 → subInProof_4 (Polynomial.derivative P) argumentInProof_399 y0Impl ≠ 0 → ∃ y : (d → ℂ) → ℂ, AnalyticAt ℂ y argumentInProof_399 ∧
+    y argumentInProof_399 = y0Impl ∧ (∀ᶠ w in 𝓝 argumentInProof_399, subInProof_4 P w (y w) = 0) ∧ ∀ᶠ q in 𝓝 (argumentInProof_399, y0Impl), subInProof_4 P q.1 q.2 = 0 → q.2 = y q.1
 def AnalyticAtInjectiveCondition : Prop := ∀ (κ : Type) [Fintype κ] (φ : (κ → ℂ) → κ → ℂ) (v : κ → ℂ), AnalyticAt ℂ φ v →
   Function.Injective (fderiv ℂ φ v) → ∃ ψ : (κ → ℂ) → κ → ℂ, AnalyticAt ℂ ψ (φ v) ∧
     (∀ᶠ y in 𝓝 v, ψ (φ y) = y) ∧ ∀ᶠ z in 𝓝 (φ v), φ (ψ z) = z
 def SubmoduleCharZeroCondition_2 : Prop := ∀ (g : ℕ) (m d e : Type) [Fintype m] [Fintype d] [Fintype e] (U : IooCarrierCondition g m)
-  (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (finsuppStrictBound : d → ℂ) (q0 : ZModTailDistSigData g e), SubMatrixRelEqCases U Q finsuppStrictBound q0 → ∃ σ : (d → ℂ) → ZModTailDistSigData g e,
-    AnalyticAt ℂ σ finsuppStrictBound ∧ σ finsuppStrictBound = q0 ∧ ∀ᶠ p in 𝓝 (finsuppStrictBound, q0), SubMatrixRelEqCases U Q p.1 p.2 → p.2 = σ p.1
+  (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (argumentInProof_399 : d → ℂ) (q0 : ZModTailDistSigData g e), IsSolutionAt U Q argumentInProof_399 q0 → ∃ σ : (d → ℂ) → ZModTailDistSigData g e,
+    AnalyticAt ℂ σ argumentInProof_399 ∧ σ argumentInProof_399 = q0 ∧ ∀ᶠ p in 𝓝 (argumentInProof_399, q0), IsSolutionAt U Q p.1 p.2 → p.2 = σ p.1
 def MvPolynomialEvalCondition_15 : Prop := addSubgroupToAffine → AnalyticAtInjectiveCondition → SubmoduleCharZeroCondition_2
 def MvPolynomialEvalCondition_12 : Prop := ∀ (g : ℕ) (m d e : Type) [Fintype m] [Fintype d] [Fintype e] (U : IooCarrierCondition g m)
-  (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (finsuppStrictBound : d → ℂ), MvPolynomial.eval finsuppStrictBound Q.h ≠ 0 → ∃ K : Set (ZModTailDistSigData g e), IsCompact K ∧
-    (∀ q ∈ K, q.1 ∈ U.Ω) ∧ ∀ᶠ w in 𝓝 finsuppStrictBound, ∀ q, SubMatrixRelEqCases U Q w q → ∃ γ ∈ U.Γ, inrIdentity γ q ∈ K
+  (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (argumentInProof_399 : d → ℂ), MvPolynomial.eval argumentInProof_399 Q.h ≠ 0 → ∃ K : Set (ZModTailDistSigData g e), IsCompact K ∧
+    (∀ q ∈ K, q.1 ∈ U.Ω) ∧ ∀ᶠ w in 𝓝 argumentInProof_399, ∀ q, IsSolutionAt U Q w q → ∃ γ ∈ U.Γ, inrIdentity γ q ∈ K
 def MvPolynomialEvalCondition_16 : Prop := ∀ (g : ℕ) (m d e : Type) [Fintype m] [Fintype d] [Fintype e] (U : IooCarrierCondition g m)
-  (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (finsuppStrictBound : d → ℂ), MvPolynomial.eval finsuppStrictBound Q.h ≠ 0 → ∃ r > 0,
+  (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (argumentInProof_399 : d → ℂ), MvPolynomial.eval argumentInProof_399 Q.h ≠ 0 → ∃ r > 0,
     ∃ 𝓑 : Set (((d → ℂ) → ZModTailDistSigData g e) × Set (ZModTailDistSigData g e)), 𝓑.Finite ∧
-      (∀ w ∈ ball finsuppStrictBound r, MvPolynomial.eval w Q.h ≠ 0) ∧
-      (∀ b ∈ 𝓑, AnalyticOnNhd ℂ b.1 (ball finsuppStrictBound r) ∧ IsOpen b.2 ∧
-        ∀ w ∈ ball finsuppStrictBound r, (b.1 w).1 ∈ U.Ω ∧ ∀ q ∈ b.2, SubMatrixRelEqCases U Q w q → q = b.1 w) ∧
-      ∀ w ∈ ball finsuppStrictBound r, ∀ q, SubMatrixRelEqCases U Q w q → ∃ γ ∈ U.Γ, ∃ b ∈ 𝓑, inrIdentity γ q ∈ b.2
+      (∀ w ∈ ball argumentInProof_399 r, MvPolynomial.eval w Q.h ≠ 0) ∧
+      (∀ b ∈ 𝓑, AnalyticOnNhd ℂ b.1 (ball argumentInProof_399 r) ∧ IsOpen b.2 ∧
+        ∀ w ∈ ball argumentInProof_399 r, (b.1 w).1 ∈ U.Ω ∧ ∀ q ∈ b.2, IsSolutionAt U Q w q → q = b.1 w) ∧
+      ∀ w ∈ ball argumentInProof_399 r, ∀ q, IsSolutionAt U Q w q → ∃ γ ∈ U.Γ, ∃ b ∈ 𝓑, inrIdentity γ q ∈ b.2
 def ZeroLocusCondition : Prop := SubmoduleCharZeroCondition_2 → MvPolynomialEvalCondition_12 → MvPolynomialEvalCondition_16
 def MvPolynomialAlgebraicNumbers : Prop := ∀ (g : ℕ) (m d e : Type) [Fintype m] [Fintype d] [Fintype e] (U : IooCarrierCondition g m)
   (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)), MvPolynomialSubgroupMemZeroLocusData Q.h (openPartialHomeomorphEqTarget U Q) U.Γ
@@ -117,7 +117,7 @@ def MvPolynomialSubgroupCondition_11 : Prop := MvPolynomialIsConnectedCondition 
 def AddSubgroupCardCondition : Prop := ∀ (g : ℕ) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ)
   (S : Set (inrIdentitySubmodule g d e)) (Γ : Subgroup (submoduleAddSubmonoid g)), MvPolynomialSubgroupMemZeroLocusData h S Γ → IsPreconnected S → ∀ F : inrIdentitySubmodule g d e → ℂ,
     (∀ p ∈ S, AnalyticAt ℝ F p) →
-    (∃ finsuppStrictBound σ, ContinuousAt σ finsuppStrictBound ∧ ∀ᶠ w in 𝓝 finsuppStrictBound, (w, σ w) ∈ S ∧ F (w, σ w) = 0) → ∀ p ∈ S, F p = 0
+    (∃ argumentInProof_399 σ, ContinuousAt σ argumentInProof_399 ∧ ∀ᶠ w in 𝓝 argumentInProof_399, (w, σ w) ∈ S ∧ F (w, σ w) = 0) → ∀ p ∈ S, F p = 0
 def MvPolynomialSubgroupCondition_14 : Prop := SubmoduleSubalgebraSubringCondition → AddSubgroupCardCondition
 def MvPolynomialSubgroupCondition_5 : Prop := ∀ (g : ℕ) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ)
   (S : Set (inrIdentitySubmodule g d e)) (Γ : Subgroup (submoduleAddSubmonoid g)), MvPolynomialSubgroupMemZeroLocusData h S Γ →

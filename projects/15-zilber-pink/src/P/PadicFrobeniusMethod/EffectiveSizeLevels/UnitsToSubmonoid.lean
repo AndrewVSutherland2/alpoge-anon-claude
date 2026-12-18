@@ -80,14 +80,14 @@ theorem addNonpos_3 (i0 : H.wt i ≠ 0) (e : H.wt i + H.wt j = 0) : a i + a j �
     have := submatrixEqMul (R := O.toSubring) (a := i) (singleMemSubmodule_3 (H := H) (S := {H.wt b}) rfl) fun z => f (H.one j b
       ((eq_neg_of_add_eq_zero_right e).trans z) (valueNeZero_30 e i0)).symm
     rwa [mulVec_single_one] at this) _) (by simp)] at k
-  have : isKillingDistinct H.L F i j * (v ^ (-a i + -a j)).1 ∈ O := by
+  have : killingMatrix H.L F i j * (v ^ (-a i + -a j)).1 ∈ O := by
     rw [← (logBoundDiagonal δ h).isKillingDistinct (mulIdentity_117 δ h).2.1]
     simp only [Matrix.mul_apply, Finset.sum_mul, transpose_apply, _root_.zpow_add, Units.val_mul]
     refine sum_mem fun x _ => sum_mem fun y _ => ?_
-    convert mul_mem (mul_mem ((c i i0).1 y) ((c j (valueNeZero_30 e i0)).1 x)) (show isKillingDistinct H.L F y x ∈ O from intCast_mem _ _) using 1
+    convert mul_mem (mul_mem ((c i i0).1 y) ((c j (valueNeZero_30 e i0)).1 x)) (show killingMatrix H.L F y x ∈ O from intCast_mem _ _) using 1
     ring
-  have := mul_mem this ((isKillingDistinct H.L O.toSubring)⁻¹ j i).2
-  rw [mul_right_comm, show isKillingDistinct H.L F i j * _ = 1 from congrArg Subtype.val k, one_mul] at this
+  have := mul_mem this ((killingMatrix H.L O.toSubring)⁻¹ j i).2
+  rw [mul_right_comm, show killingMatrix H.L F i j * _ = 1 from congrArg Subtype.val k, one_mul] at this
   have := (φ.pow _).1 this
   omega
 theorem mulMemToSubring_2 (z : ∑ j, a j • H.wt j = 0) (τ : F →+* F) (t : ∀ x ∈ O, τ x ∈ O) (b : u ∈ O.toSubring.toSubmonoid.units)

@@ -26,7 +26,7 @@ theorem mulBoundInProof_505 {n R : ℕ} (hR : 65536 ≤ R) (hn : n ≤ R) : 5 * 
     rw [pow_mul, show (2 : ℕ) ^ 4 = 16 by norm_num, pow_succ]
     omega
   have a4Impl : 4 * (n + 1) ≤ 2 ^ R := by
-    have := SiegelOptimalBounds.idealLeValuationBound (x := R) hR
+    have := SiegelOptimalBounds.mul_self_le_two_pow_of_isLarge (x := R) hR
     nlinarith
   have ackBound_2 : 2 ^ 2 ^ R ≤ SiegelOptimalBounds.E 2 R := by
     refine le_trans ?_ (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (show 1 ≤ 2 by norm_num) R)

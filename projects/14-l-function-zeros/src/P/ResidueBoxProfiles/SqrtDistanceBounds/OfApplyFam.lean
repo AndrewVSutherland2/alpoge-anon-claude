@@ -56,7 +56,7 @@ theorem ofApplyFam {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilter
     (labOfApply : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup ((HcLeDsimpTheory.matrixInProof_441 h η β r k₀ x).of_applyInProof h η)) {δ : ℝ}
     (valuationAlgebraMap_5 : CondSuccCondition (FamImpl.smul (interpDenominator β r : ℝ≥0) (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) labOfApply) δ)
     (hQ : 4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup) (hQ' : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q)
-    (differentiableOnEqExp : Real.log FixMemMvPolynomialSymplecticGroup ≤ sc.T ^ (1 / 1000 : ℝ)) (v : Fin 3) (X : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q)
+    (argumentInProof_397 : Real.log FixMemMvPolynomialSymplecticGroup ≤ sc.T ^ (1 / 1000 : ℝ)) (v : Fin 3) (X : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q)
     (hX : IsUniformLocal X) :
     Real.sqrt (∑ x : SubringOrderExponentTestData Φ β r, rangeIoi sc.n ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η) ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η)) -
         ResidueFamilyEstimates.oneInProof sc 5 / (interpDenominator β r : ℝ) - δ / (interpDenominator β r : ℝ) ≤
@@ -71,7 +71,7 @@ theorem ofApplyFam {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilter
     have hp : 0 ≤ ((stepCount β r : ℝ) + 1) * (Q : ℝ) * sc.T ^ 10 := by positivity
     nlinarith [ltTransPolynomialIdentityLt, hp]
   have hl := sqrtLeMatrix (w := w) (Φ := Φ × Fin (r + 1)) (m := stepCount β r) (Q := FixMemMvPolynomialSymplecticGroup) (Q' := Q) hscImpl
-    (some (onePointZMod_3 v)) (injFinCasesLe v) (2 * r : ℝ≥0) (hρ.trans hM) labOfApply hPowBound_80 hQ' differentiableOnEqExp hM X hX
+    (some (onePointZMod_3 v)) (injFinCasesLe v) (2 * r : ℝ≥0) (hρ.trans hM) labOfApply hPowBound_80 hQ' argumentInProof_397 hM X hX
   have hsum : (∑ α : SubringOrderExponentTestData Φ β r, ((((stepCount β r - (α.2 : ℕ) : ℕ) : ℝ≥0) + (2 * r : ℝ≥0) : ℝ≥0) : ℝ) ^ 2 *
       rangeIoi sc.n ((HcLeDsimpTheory.matrixInProof_441 h η β r k₀ α).of_applyInProof h η) ((HcLeDsimpTheory.matrixInProof_441 h η β r k₀ α).of_applyInProof h η)) =
       (interpDenominator β r : ℝ) ^ 2 * ∑ x : SubringOrderExponentTestData Φ β r, rangeIoi sc.n ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η)

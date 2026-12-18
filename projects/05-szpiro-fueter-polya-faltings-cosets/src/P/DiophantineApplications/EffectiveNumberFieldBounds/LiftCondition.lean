@@ -133,7 +133,7 @@ theorem liftCondition_160 : LiftCondition_169 := by
   set c : ℕ := g + 1 with hc
   set g1 : ℕ := 3 * g + 4 with hg1
   have hPowEqBy_409 : g1 ≤ G^[2] g := by
-    have h := hG.mulLeMax (i := 1) (hG.addBound_4 g) (hG.addBound_4 g)
+    have h := hG.mul_le_iterate_succ (i := 1) (hG.addBound_4 g) (hG.addBound_4 g)
     exact le_trans (by nlinarith) h
   have hb : G g1 ≤ G^[3] g := hG.powBoundInProof_4 hPowEqBy_409
   have hAddEqAddBound_6 : g1 + 2 ≤ G g1 := hG.addBound_4 g1
@@ -164,7 +164,7 @@ theorem liftCondition_160 : LiftCondition_169 := by
       rw [← hpq, h0]; simp
     have := injectiveGtAdd_6 hj (a₁ := ((P i).1 + c, (P i).2)) (a₂ := (0, 0)) h
     exact hpos i (Prod.mk.injEq _ _ _ _ ▸ this).1
-  have differentiableOnEqExp := Real.log_two_lt_d9
+  have argumentInProof_397 := Real.log_two_lt_d9
   have hCLeH : ht (c : F) ≤ g + 1 := by
     exact (logBound_10 c).trans_eq (by rw [hc]; push_cast; ring)
   have hph (i : Fin 4) : ht (p i) ≤ g1 := by
@@ -209,8 +209,8 @@ theorem liftCondition_160 : LiftCondition_169 := by
     have hxR := (hR F x (3 * b)).2 hxh
     refine exceptionalInProof (exceptionalInProof_12 hxR y) (hL.le (i := 6) ?_ (by norm_num))
     have h3 : 3 ≤ G^[3] g := hG.up ((by norm_num : 3 ≤ 1000).trans (hG.powBoundInProof_7 g)) (by norm_num)
-    have h3bImpl : 3 * b ≤ G^[4] g := hG.mulLeMax h3 hb
-    have hR' : 3 ^ (3 * b) ≤ G^[5] g := hG.derivIdealSheafIterate_pow_le (hG.up h3 (by norm_num)) h3bImpl
-    exact hG.mulLeMax (hG.up ((by norm_num : 2 ≤ 1000).trans (hG.powBoundInProof_7 g)) (by norm_num)) hR'
+    have h3bImpl : 3 * b ≤ G^[4] g := hG.mul_le_iterate_succ h3 hb
+    have hR' : 3 ^ (3 * b) ≤ G^[5] g := hG.pow_le_iterate_succ (hG.up h3 (by norm_num)) h3bImpl
+    exact hG.mul_le_iterate_succ (hG.up ((by norm_num : 2 ≤ 1000).trans (hG.powBoundInProof_7 g)) (by norm_num)) hR'
 
 end Corollaries.EffectiveNumberFieldBounds

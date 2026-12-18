@@ -286,10 +286,10 @@ theorem dependsOnRangeImage {a : ℕ →₀ ZMod q} {n : ℕ} (h : a.support ⊆
   Finset.sum_congr rfl fun l hl => by simp only [coordVar, hω _ (Finset.mem_image_of_mem _ (h hl))]
 
 theorem rangeImageGtCoord (hq : 2 ≤ q) (n : ℕ) :
-    (FamElimInrDepNilData.cardLeMul (coordIndices q ι n)).Is fun ω (l : Fin n) => coordVar q (ι l) ω := by
+    (RenamedBlock.ofFinset (coordIndices q ι n)).Is fun ω (l : Fin n) => coordVar q (ι l) ω := by
   refine Setoid.ext fun ω ω' => ?_
-  rw [Setoid.ker_def, FamElimInrDepNilData.existsArithmeticAbelianHeights, SamplePartition.move, Setoid.comap_rel, ArithmeticProofFramework.coordinatePartition, Setoid.ker_def]
-  simp only [FamElimInrDepNilData.cardLeMul, OneMemClass.coe_one, funext_iff, Subtype.forall]
+  rw [Setoid.ker_def, RenamedBlock.movedCoordinatePartition, SamplePartition.move, Setoid.comap_rel, ArithmeticProofFramework.coordinatePartition, Setoid.ker_def]
+  simp only [RenamedBlock.ofFinset, OneMemClass.coe_one, funext_iff, Subtype.forall]
   refine ⟨fun h m hm => ?_, fun h l =>
     (SymmCompCompSymmTheory.coordIff hq).2 (h _ (Finset.mem_image_of_mem _ (Finset.mem_range.2 l.isLt)))⟩
   obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 hm

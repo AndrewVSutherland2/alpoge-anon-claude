@@ -12,37 +12,37 @@ open MvPolynomial (eval)
 open OptimalSubvarieties.ThetaGaloisOrbits.ExpLieCondition (tLeNatAbs MatrixDetCondition IsAlgClosedMvPolynomialCondition)
 variable {g r : ℕ}
 
-def up (lam : ℝ) (T : Pt (g + r)) : Pt (g + r) := T + distBound_6 g (((lam : ℂ) * I) • (1 : Pt r))
-@[simp] theorem distBoundEqZero_3 (S : Pt r) (i : Fin g) (b : Fin (g + r)) : distBound_6 g S (Fin.castAdd r i) b = 0 := by
-  refine Fin.addCases (fun j => ?_) (fun j => ?_) b <;> simp [distBound_6]
-@[simp] theorem distBoundEqZero_4 (S : Pt r) (i : Fin g) (b : Fin (g + r)) : distBound_6 g S b (Fin.castAdd r i) = 0 := by
-  refine Fin.addCases (fun j => ?_) (fun j => ?_) b <;> simp [distBound_6]
-@[simp] theorem distBoundIdentity_26 (S : Pt r) (i j : Fin r) : distBound_6 g S (Fin.natAdd g i) (Fin.natAdd g j) = S i j := by simp [distBound_6]
+def up (lam : ℝ) (T : Pt (g + r)) : Pt (g + r) := T + lowerRightBlock g (((lam : ℂ) * I) • (1 : Pt r))
+@[simp] theorem distBoundEqZero_3 (S : Pt r) (i : Fin g) (b : Fin (g + r)) : lowerRightBlock g S (Fin.castAdd r i) b = 0 := by
+  refine Fin.addCases (fun j => ?_) (fun j => ?_) b <;> simp [lowerRightBlock]
+@[simp] theorem distBoundEqZero_4 (S : Pt r) (i : Fin g) (b : Fin (g + r)) : lowerRightBlock g S b (Fin.castAdd r i) = 0 := by
+  refine Fin.addCases (fun j => ?_) (fun j => ?_) b <;> simp [lowerRightBlock]
+@[simp] theorem distBoundIdentity_26 (S : Pt r) (i j : Fin r) : lowerRightBlock g S (Fin.natAdd g i) (Fin.natAdd g j) = S i j := by simp [lowerRightBlock]
 theorem aEqB_74 {R : Type} {A B : Matrix (Fin (g + r)) (Fin (g + r)) R}
     (h1 : ∀ i b, A (Fin.castAdd r i) b = B (Fin.castAdd r i) b) (h2 : ∀ i b, A b (Fin.castAdd r i) = B b (Fin.castAdd r i))
     (h3 : ∀ i j, A (Fin.natAdd g i) (Fin.natAdd g j) = B (Fin.natAdd g i) (Fin.natAdd g j)) : A = B := by
   ext a b
   refine Fin.addCases (fun i => h1 i b) (fun i => ?_) a
   exact Fin.addCases (fun j => h2 j _) (fun j => h3 i j) b
-theorem distBoundIdentity_25 (S S' : Pt r) : distBound_6 g S + distBound_6 g S' = distBound_6 g (S + S') := aEqB_74 (by simp) (by simp) (by simp)
-theorem distBoundEqZero_5 : distBound_6 g (0 : Pt r) = 0 := aEqB_74 (by simp) (by simp) (by simp)
-theorem distBoundIsSymm {S : Pt r} (h : S.IsSymm) : (distBound_6 g S).IsSymm :=
+theorem distBoundIdentity_25 (S S' : Pt r) : lowerRightBlock g S + lowerRightBlock g S' = lowerRightBlock g (S + S') := aEqB_74 (by simp) (by simp) (by simp)
+theorem distBoundEqZero_5 : lowerRightBlock g (0 : Pt r) = 0 := aEqB_74 (by simp) (by simp) (by simp)
+theorem distBoundIsSymm {S : Pt r} (h : S.IsSymm) : (lowerRightBlock g S).IsSymm :=
   aEqB_74 (by simp) (by simp) fun i j => by simp [h.apply]
 theorem isSymmInProof_6 (c : ℂ) : (c • (1 : Pt r)).IsSymm := isSymm_one.smul c
-theorem distBoundIdentity_6 (T : Pt (g + r)) (S : Pt r) : rankLeMinpoly (T + distBound_6 g S) = rankLeMinpoly T := by ext i j; simp [rankLeMinpoly]
-theorem distBoundMembership {T : Pt (g + r)} (h : T ∈ detEqUniv g r) {S : Pt r} (hS : S.IsSymm) : T + distBound_6 g S ∈ detEqUniv g r :=
+theorem distBoundIdentity_6 (T : Pt (g + r)) (S : Pt r) : rankLeMinpoly (T + lowerRightBlock g S) = rankLeMinpoly T := by ext i j; simp [rankLeMinpoly]
+theorem distBoundMembership {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) {S : Pt r} (hS : S.IsSymm) : T + lowerRightBlock g S ∈ upperLeftSiegelDomain g r :=
   ⟨h.1.add (distBoundIsSymm hS), by have := distBoundIdentity_6 T S; unfold rankLeMinpoly at this; rw [this]; exact h.2⟩
 theorem submatrixMembership {G G' : ℕ} {ι : Fin G' → Fin G} (hι : Function.Injective ι) {τ : Pt G} (h : τ ∈ pNeEval G) :
     τ.submatrix ι ι ∈ pNeEval G' := ⟨h.1.submatrix ι, h.2.submatrix hι⟩
-theorem tMembership_6 {T : Pt (g + r)} (h : T ∈ pNeEval (g + r)) : T ∈ detEqUniv g r :=
+theorem tMembership_6 {T : Pt (g + r)} (h : T ∈ pNeEval (g + r)) : T ∈ upperLeftSiegelDomain g r :=
   ⟨h.1, submatrixMembership (Fin.castAdd_injective _ _) h⟩
-theorem lamMembership_7 {T : Pt (g + r)} (h : T ∈ detEqUniv g r) (lam : ℝ) : up lam T ∈ detEqUniv g r := distBoundMembership h (isSymmInProof_6 _)
-theorem lamEqT (lam : ℝ) (T : Pt (g + r)) : up lam T + distBound_6 g (-((lam : ℂ) * I) • (1 : Pt r)) = T := by
+theorem lamMembership_7 {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) (lam : ℝ) : up lam T ∈ upperLeftSiegelDomain g r := distBoundMembership h (isSymmInProof_6 _)
+theorem lamEqT (lam : ℝ) (T : Pt (g + r)) : up lam T + lowerRightBlock g (-((lam : ℂ) * I) • (1 : Pt r)) = T := by
   rw [up, add_assoc, distBoundIdentity_25, neg_smul, add_neg_cancel, distBoundEqZero_5, add_zero]
 
-theorem arithmeticActionIdentity_51 (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
-    arithmeticActionImpl γ.1 T ∈ detEqUniv g r ∧ rankLeMinpoly (arithmeticActionImpl γ.1 T) = arithmeticActionImpl (coeffMembership γ.1) (rankLeMinpoly T) ∧
-      ∀ S : Pt r, S.IsSymm → arithmeticActionImpl γ.1 (T + distBound_6 g S) = arithmeticActionImpl γ.1 T + distBound_6 g S := by
+theorem arithmeticActionIdentity_51 (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
+    arithmeticActionImpl γ.1 T ∈ upperLeftSiegelDomain g r ∧ rankLeMinpoly (arithmeticActionImpl γ.1 T) = arithmeticActionImpl (coeffMembership γ.1) (rankLeMinpoly T) ∧
+      ∀ S : Pt r, S.IsSymm → arithmeticActionImpl γ.1 (T + lowerRightBlock g S) = arithmeticActionImpl γ.1 T + lowerRightBlock g S := by
   obtain ⟨γ₀, h0, b, c, hc, e⟩ := (((prodEqMul g r).1 ℚ).1 _).1 ((prodEqMul g r).2.2.1 γ hγ).1
   have e0 : derivationInProof (coeffMembership γ.1) = γ₀ := (congrArg coeffMembership e).trans (((prodEqMul g r).1 ℚ).2.2 γ₀ h0 b c).1
   obtain ⟨t1, t2, -, univPiFinset⟩ := (maxLeMaxRightMap g r).1 T hT
@@ -74,7 +74,7 @@ theorem coeffMembershipIdentity_14 (prodEqMul : CharZeroSymplecticGroupCondition
   rw [(((prodEqMul g r).1 ℚ).2.2 _ (sp _) _ _).1, (((prodEqMul g r).1 ℚ).2.2 _ (mul_mem (sp _) (sp _)) _ _).1, ← tm] at e2
   exact e2
 
-theorem lamIff (maxLeMaxRightMap : MorGtIsSymmCondition) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (lam : ℝ) :
+theorem lamIff (maxLeMaxRightMap : MorGtIsSymmCondition) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (lam : ℝ) :
     up lam T ∈ pNeEval (g + r) ↔ ((ssImpl T).map im + lam • (1 : Matrix (Fin r) (Fin r) ℝ)).PosDef := by
   obtain ⟨-, t2, -, univPiFinset⟩ := (maxLeMaxRightMap g r).1 T hT
   rw [((maxLeMaxRightMap g r).1 _ (lamMembership_7 hT lam)).2.2.1, up, univPiFinset, ((maxLeMaxRightMap g r).2.1 (rankLeMinpoly T) hT.2 _ _ (t2.add (isSymmInProof_6 _))).2.2.2.1]
@@ -104,7 +104,7 @@ theorem natAddGt (x : Fin (g + r) → ℝ) : Fin.append (fun i => x (Fin.castAdd
     x - Fin.append (0 : Fin g → ℝ) fun j => x (Fin.natAdd g j) := by
   funext a
   refine Fin.addCases (fun i => ?_) (fun i => ?_) a <;> simp
-theorem lamMemAdd {lam : ℝ} {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (h : LamPosSemidefCondition lam T) : up (lam + 1) T ∈ pNeEval (g + r) := by
+theorem lamMemAdd {lam : ℝ} {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (h : LamPosSemidefCondition lam T) : up (lam + 1) T ∈ pNeEval (g + r) := by
   have hs := (lamMembership_7 hT (lam + 1)).1
   refine ⟨hs, .of_dotProduct_mulVec_pos (isHermitian_iff_isSymm.2 (hs.map im)) fun x hx => ?_⟩
   rw [star_trivial]
@@ -122,7 +122,7 @@ theorem lamMemAdd {lam : ℝ} {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (h : L
     rw [lamIdentity_111]
     exact add_pos_of_nonneg_of_pos (h x)
       (Finset.sum_pos' (fun _ _ => sq_nonneg _) ⟨j, Finset.mem_univ _, by positivity⟩)
-theorem lamInProof_35 (l1 : ComplexStructureFacts) {lam B M : ℝ} {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (h : LamPosSemidefCondition lam T) (h0 : 0 ≤ B) (h1 : 0 ≤ M)
+theorem lamInProof_35 (l1 : ComplexStructureFacts) {lam B M : ℝ} {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (h : LamPosSemidefCondition lam T) (h0 : 0 ≤ B) (h1 : 0 ≤ M)
     (hB : Bd B (ofRealIdentity (rankLeMinpoly T))) (hM : Bd M ((up (lam + 1) T).map im)) :
     Bd (1 + B * (2 + 2 * ((g + r : ℕ) * ((g + r : ℕ) * M)))) ((up (lam + 1) T).map im)⁻¹ := by
   have hQ := lamMemAdd hT h
@@ -160,7 +160,7 @@ include hB
 theorem HFCondition.idImpl : HFCondition B B := HFCondition.self fun i => (Real.norm_of_nonneg (zero_le_two.trans (hB i))).le
 theorem submonoidInProof_3.ofRealIdentity {τ : ι → Pt g} (h : submonoidInProof_3 B τ) (h' : submonoidInProof_3 B fun i => ((τ i).map Complex.im)⁻¹) : submonoidInProof_3 B fun i => ofRealIdentity (τ i) :=
   submonoidInProof_3.detGtFromBlocks (h.existsEncArr.mul hB h') (h.integrableGtNorm.add hB ((h.existsEncArr.mul hB h').mul hB h.existsEncArr)).existsCharZeroIsAlgClosed h' (h'.mul hB h.existsEncArr).existsCharZeroIsAlgClosed
-theorem submonoidInProof_3.arithmeticActionIdentity_3 {c : ι → ℂ} (h : HFCondition B c) : submonoidInProof_3 B fun i => distBound_6 g (c i • (1 : Pt r)) :=
+theorem submonoidInProof_3.arithmeticActionIdentity_3 {c : ι → ℂ} (h : HFCondition B c) : submonoidInProof_3 B fun i => lowerRightBlock g (c i • (1 : Pt r)) :=
   (submonoidInProof_3.detGtFromBlocks (submonoidInProof_3.const hB 0) (submonoidInProof_3.const hB 0) (submonoidInProof_3.const hB 0) fun p q => h.mul (HFCondition.const hB ((1 : Pt r) p q))).sub' _ _
 theorem submonoidInProof_3.isUnitEqResidue {τ : ι → Pt g} (h : ∀ i, τ i ∈ pNeEval g ∧ Bd (B i) (SiegelModularVarieties.ofRealIdentity (τ i))) : submonoidInProof_3 B τ :=
   submonoidInProof_3.xIdentity_47 ((HFCondition.const hB ((g : ℝ) + 1)).mul ((HFCondition.idImpl hB).pow hB 2)) fun i =>
@@ -201,9 +201,9 @@ theorem inlIdentity_65 {R : Type} [Field R] (c : R) (a : matrixSymplecticGroup g
     ∀ p q, analyticAtIdentity c a v S (e3Impl g r (.inr (.inl p))) (e3Impl g r (.inr (.inr q))) = S p q := by
   refine ⟨fun p q => ?_, fun p q => ?_, fun p q => ?_⟩ <;> simp [analyticAtIdentity, detEqFromCols]
 
-theorem existsLam_2 (l1 : ComplexStructureFacts) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (g r : ℕ) : ∃ c : ℕ, ∀ T ∈ detEqUniv g r, ∀ lam B : ℝ, 2 ≤ B → |lam + 1| ≤ B →
+theorem existsLam_2 (l1 : ComplexStructureFacts) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (g r : ℕ) : ∃ c : ℕ, ∀ T ∈ upperLeftSiegelDomain g r, ∀ lam B : ℝ, 2 ≤ B → |lam + 1| ≤ B →
     LamPosSemidefCondition lam T → Bd B (grImpl T) → Bd (B ^ c) (ofRealIdentity (up (lam + 1) T)) := by
-  let ι := {x : ℝ × Pt (g + r) × ℝ // x.2.1 ∈ detEqUniv g r ∧ 2 ≤ x.2.2 ∧ |x.1 + 1| ≤ x.2.2 ∧ LamPosSemidefCondition x.1 x.2.1 ∧ Bd x.2.2 (grImpl x.2.1)}
+  let ι := {x : ℝ × Pt (g + r) × ℝ // x.2.1 ∈ upperLeftSiegelDomain g r ∧ 2 ≤ x.2.2 ∧ |x.1 + 1| ≤ x.2.2 ∧ LamPosSemidefCondition x.1 x.2.1 ∧ Bd x.2.2 (grImpl x.2.1)}
   let B : ι → ℝ := fun i => i.1.2.2
   have hB : ∀ i, 2 ≤ B i := fun i => i.2.2.1
   let T : ι → Pt (g + r) := fun i => i.1.2.1

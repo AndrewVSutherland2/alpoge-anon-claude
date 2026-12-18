@@ -37,10 +37,10 @@ private theorem iccMembership_15 {A : MatrixInProof} {m : ℕ} {k₀ k₁ : ℤ}
     constructor
     · linarith [neg_abs_le (k₀ : ℝ), abs_nonneg (k₁ : ℝ)]
     · linarith [le_abs_self (k₁ : ℝ), abs_nonneg (k₀ : ℝ)]
-  have differentiableOnEqExp : Real.log (μ / |h|) = x * η := by
+  have argumentInProof_397 : Real.log (μ / |h|) = x * η := by
     rw [hx, div_mul_cancel₀ _ hη, ← Real.log_abs (μ / h), abs_div, abs_of_pos hμ]
   have hL : |Real.log (μ / |h|)| ≤ K * |η| := by
-    rw [differentiableOnEqExp, abs_mul]
+    rw [argumentInProof_397, abs_mul]
     exact mul_le_mul_of_nonneg_right hxK (abs_nonneg η)
   rw [abs_le] at hL
   have listHeightLog : 0 < |h| := abs_pos.mpr hh
@@ -219,7 +219,7 @@ private theorem sqrtBound_68 {sc : UltrafilterTendstoAtTopRepData} (hT : Residue
   have hEquivEqBy : ResidueFamilyEstimates.oneInProof sc 2 ≤ u := by
     rw [hu, o₁, ResidueFamilyEstimates.oneInProof, ResidueFamilyEstimates.oneInProof]
     exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
-  have memComplSingletonIff : 0 ≤ ResidueFamilyEstimates.oneInProof sc 2 := by rw [ResidueFamilyEstimates.oneInProof]; positivity
+  have argumentInProof_436 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 2 := by rw [ResidueFamilyEstimates.oneInProof]; positivity
   have hs : (10 : ℝ) ≤ Real.sqrt sc.T := by
     rw [Real.le_sqrt (by norm_num) hT0Impl.le]
     calc (10 : ℝ) ^ 2 ≤ 10 ^ 5000 := pow_le_pow_right₀ (by norm_num) (by norm_num)
@@ -237,7 +237,7 @@ private theorem sqrtBound_68 {sc : UltrafilterTendstoAtTopRepData} (hT : Residue
         linarith [mul_comm (u ^ 2) (Real.sqrt sc.T)]
       nlinarith
     linarith
-  have hsq : ResidueFamilyEstimates.oneInProof sc 2 ^ 2 ≤ u ^ 2 := pow_le_pow_left₀ memComplSingletonIff hEquivEqBy 2
+  have hsq : ResidueFamilyEstimates.oneInProof sc 2 ^ 2 ≤ u ^ 2 := pow_le_pow_left₀ argumentInProof_436 hEquivEqBy 2
   calc Real.sqrt (2 / sc.T + ResidueFamilyEstimates.oneInProof sc 2 ^ 2 / 50) ≤ Real.sqrt (u ^ 2) := Real.sqrt_le_sqrt (by nlinarith [sq_nonneg u])
     _ = u := Real.sqrt_sq hu0
 

@@ -46,12 +46,12 @@ theorem lamMatrix (w : PairMemDomUpperData L) {β : L ≃ₐ[ℚ] L} {ω : Total
     {a : Nat.Primes → σ → ℕ → ℝ → ℝ≥0} (hst : MeasurableConditionCardCondition ω S n a) {q : σ → ℕ} [∀ α, NeZero (q α)]
     (hq : w.MatrixPosCardBitsData ω S n q) {X : (α : σ) → MixedSampleSpace → expIdentity w.D (q α)} (hX : IsUniformLocal fun o α => X α o) :
     w.lamInProof ω S n a fun α => w.submoduleInProof_5 β (X α) := by
-  obtain ⟨hA, hcard, differentiableOnEqExp⟩ := hst
+  obtain ⟨hA, hcard, argumentInProof_397⟩ := hst
   obtain ⟨idealInProof_10, hIX⟩ := hX.1
   refine ⟨fun α => hX.1.of_isDeterminedBy (fun o o' h => by
     have h' : X α o = X α o' := congrFun h α
     simp only [PairMemDomUpperData.submoduleInProof_5, h']), hcard,
-    fun P hP => ⟨(hA P hP).1, (hA P hP).2, differentiableOnEqExp P hP, ?_⟩⟩
+    fun P hP => ⟨(hA P hP).1, (hA P hP).2, argumentInProof_397 P hP, ?_⟩⟩
   have : NeZero ((P : ℕ) ^ n) := ⟨pow_ne_zero _ P.2.ne_zero⟩
   have hP0 : (0 : ℝ) < ((P : ℕ) : ℝ) := Nat.cast_pos.2 P.2.pos
   have hValueNonneg_28 : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ hS

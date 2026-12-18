@@ -112,7 +112,7 @@ section
 variable {V : CoeffConstantZeroCondition D.n} {H H' : Dt} {α : Matrix (Fin D.n) (Fin H.n) ℚ}
 theorem matrixIdentity_870 {n m : ℕ} (φ : Matrix (Fin n) (Fin m) ℤ) : matrixInProof_49 φ = matrixInProof_8 (φ.map Int.cast) ∧ matrixInProof_65 φ = matrixInProof_4 (φ.map Int.cast) :=
   ⟨Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, Matrix.ext fun _ _ => (Rat.cast_intCast _).symm⟩
-theorem matrixInj_2 {r A} (hJImpl : J ∈ pts D.L) (P : IntermediateFieldMatrixSubmoduleData D.L J E (r := r) A V) : ∃ H α, matrixInProof_97 J V H α := by
+theorem matrixInj_2 {r A} (hJImpl : J ∈ periodPoints D.L) (P : IntermediateFieldMatrixSubmoduleData D.L J E (r := r) A V) : ∃ H α, matrixInProof_97 J V H α := by
   obtain ⟨m, L', φ, J', h', ⟨-, z, -⟩, k⟩ := fullEqMatrix hJImpl P
   rw [(matrixIdentity_870 φ).1] at k
   rw [(matrixIdentity_870 φ).2] at z
@@ -206,7 +206,7 @@ theorem constantCoeffEqAdd (a2 : SiegelModularVarieties.F.SubfieldCountableCondi
     exact (matEqMul R' a2 c d).imp fun ω' g => ⟨g.1, mapDomainEqDegree ω ω' f e g.2⟩
   · obtain ⟨f, c, d, e⟩ := starEqMatrix R' b
     exact (matEqMul R a2 c d).imp fun ω' g => ⟨g.1, mapDomainEqDegree ω' ω f g.2 e⟩
-  · simpa [mul_apply, isKillingDistinct, matrixInProof_4, Rat.smul_def] using congrFun (congrFun hq u) v
+  · simpa [mul_apply, killingMatrix, matrixInProof_4, Rat.smul_def] using congrFun (congrFun hq u) v
   · obtain ⟨ω, b, nb⟩ := factorialBoundIdentity
     obtain ⟨f, c, d, e⟩ := starEqMatrix R b
     obtain ⟨v, hvImpl⟩ := valueNeZero_51 R'

@@ -22,7 +22,7 @@ theorem hDTotalDegreeMap : SubringGenCondition → IsDomainIsHomogeneousConditio
   refine ⟨q, fun t i => ∑ α : F, C (Z (.inl (i, α)) (ε t)) * finsuppAntidiagIffDegree A (r i) α, fun t => ⟨fun i => IsHomogeneous.sum _ _ _ fun α _ =>
     (isHomogeneousInProof_44 _ _).C_mul _, fun j => ?_⟩, u, u0, fun L _ φ n g hg hm => ?_⟩
   · have := h1 (ε t) j
-    rw [idealMembershipSystemEqInl F r M G fun s => Z s (ε t), sub_eq_zero] at this
+    rw [sum_idealMembershipSystem_eq_sub F r M G fun s => Z s (ε t), sub_eq_zero] at this
     exact this ▸ Ideal.sum_mem _ fun l _ => Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨l, rfl⟩)
   obtain ⟨c1, -, c2⟩ := (gb N L J (toAffinePoint φ G)).2.1 d fun j => (hG j).map φ
   have co : ∀ f ∈ gen (toAffinePoint φ G), f.totalDegree ≤ D → ∃ p : J → AddSubmonoidSubmoduleCarrier N L, (∀ l, (p l).totalDegree ≤ D) ∧ f = ∑ l, p l * map φ (G l) := fun f m differentiableOnGtEval => by
@@ -38,7 +38,7 @@ theorem hDTotalDegreeMap : SubringGenCondition → IsDomainIsHomogeneousConditio
   obtain ⟨v, v1, v2⟩ : ∃ v : ι × F ⊕ κ × J × F → L, (∀ i α, v (.inl (i, α)) = (g i).coeff α) ∧ ∀ j l α, v (.inr (j, l, α)) = (p j l).coeff α :=
     ⟨Sum.elim (fun s => (g s.1).coeff s.2) fun s => (p s.1 s.2.1).coeff s.2.2, fun _ _ => rfl, fun _ _ _ => rfl⟩
   have h3 := h2 L φ v fun j => by
-    simp only [mvPolynomialEqIdealMembershipSystem, idealMembershipSystemEqInl, v1, v2, eg, powerSeriesExpand F (hF L _ (p1 _ _))]
+    simp only [mvPolynomialEqIdealMembershipSystem, sum_idealMembershipSystem_eq_sub, v1, v2, eg, powerSeriesExpand F (hF L _ (p1 _ _))]
     exact sub_eq_zero.2 (p2 j)
   refine ⟨fun t => v (ε t) / φ u, fun i => ?_⟩
   simp only [map_sum, map_mul, map_C, mvPolynomialIdentity_287, Finset.mul_sum]

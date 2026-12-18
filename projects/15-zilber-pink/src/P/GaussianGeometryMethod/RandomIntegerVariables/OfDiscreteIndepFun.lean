@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.ProjectiveVarieties
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.IntegerVariablesAndPrimeFilters
 import P.GaussianGeometryMethod.RandomIntegerVariables.Box
 
 @[expose] public section
@@ -18,9 +18,9 @@ theorem measurableInProof {α : Type} [MeasurableSpace α] {f : MixedSampleSpace
         (ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory.measurableSubmoduleSize I)
 private theorem locGt_9 (n : MixedAlphabetIndex) : Loc fun ω : MixedSampleSpace => ω n :=
   ⟨{n}, fun _ _ h => h n (by simp)⟩
-theorem measurableSubmodule (g : subgroupEquiv) : Measurable (g.1 : MixedSampleSpace → MixedSampleSpace) :=
+theorem measurableSubmodule (g : mixedRenamingGroup) : Measurable (g.1 : MixedSampleSpace → MixedSampleSpace) :=
   measurable_pi_iff.2 fun m => measurableInProof ((locGt_9 m).locInProof g⁻¹)
-theorem measureEqInfinitePiEq (g : subgroupEquiv) : productUniformMeasure.map g.1 = productUniformMeasure := by
+theorem measureEqInfinitePiEq (g : mixedRenamingGroup) : productUniformMeasure.map g.1 = productUniformMeasure := by
   refine ext_of_generate_finite _ generateFrom_measurableCylinders.symm
     isPiSystem_measurableCylinders (fun C hC => ?_) (by simp [Measure.map_apply (measurableSubmodule g)])
   obtain ⟨s, S, hS, rfl⟩ := (mem_measurableCylinders C).1 hC
@@ -33,52 +33,52 @@ instance (z : ℝ) : IsProbabilityMeasure (measureInProof_4 z) := ArithmeticAbel
 section IsCMConditionUniformBoundsCondition
 variable {α β : Type} [MeasurableSpace α] [MeasurableSpace β] [DiscreteMeasurableSpace α]
     [DiscreteMeasurableSpace β]
-theorem valueNonneg_27 (p q : Measure α) : 0 ≤ fderivEqAdd p q :=
+theorem valueNonneg_27 (p q : Measure α) : 0 ≤ tvDist p q :=
   Real.iSup_nonneg fun _ => abs_nonneg _
-theorem absSubCommMeasureEq (p q : Measure α) : fderivEqAdd p q = fderivEqAdd q p :=
+theorem absSubCommMeasureEq (p q : Measure α) : tvDist p q = tvDist q p :=
   congrArg iSup (funext fun _ => abs_sub_comm _ _)
-@[simp] theorem valueEqZero_39 (p : Measure α) : fderivEqAdd p p = 0 := by
-  simp [fderivEqAdd]
+@[simp] theorem valueEqZero_39 (p : Measure α) : tvDist p p = 0 := by
+  simp [tvDist]
 variable (p q r : Measure α) [IsProbabilityMeasure p] [IsProbabilityMeasure q] [IsProbabilityMeasure
     r]
-theorem realBound (A : Set α) : |p.real A - q.real A| ≤ fderivEqAdd p q :=
+theorem realBound (A : Set α) : |p.real A - q.real A| ≤ tvDist p q :=
   le_ciSup (f := fun B => |p.real B - q.real B|) ⟨1, by
     rintro _ ⟨B, rfl⟩
     exact abs_sub_le_iff.2 ⟨(sub_le_self _ measureReal_nonneg).trans measureReal_le_one,
       (sub_le_self _ measureReal_nonneg).trans measureReal_le_one⟩⟩ A
-theorem addBound_17 : fderivEqAdd p r ≤ fderivEqAdd p q + fderivEqAdd q r :=
+theorem addBound_17 : tvDist p r ≤ tvDist p q + tvDist q r :=
   ciSup_le fun A => (abs_sub_le _ _ _).trans (add_le_add (realBound p q A)
       (realBound q r A))
-theorem ciSupLeMapMeasureRealApplyLe (f : α → β) : fderivEqAdd (p.map f) (q.map f) ≤ fderivEqAdd p q :=
+theorem ciSupLeMapMeasureRealApplyLe (f : α → β) : tvDist (p.map f) (q.map f) ≤ tvDist p q :=
   ciSup_le fun B => by
     rw [map_measureReal_apply .of_discrete .of_discrete,
         map_measureReal_apply .of_discrete .of_discrete]
     exact realBound p q _
-private theorem eNNRealBound_10 (A : Set α) : p A ≤ q A + ENNReal.ofReal (fderivEqAdd p q) := by
+private theorem eNNRealBound_10 (A : Set α) : p A ≤ q A + ENNReal.ofReal (tvDist p q) := by
   rw [← ofReal_measureReal, ← ofReal_measureReal (μ := q), ← ENNReal.ofReal_add measureReal_nonneg
       (valueNonneg_27 p q)]
   exact ENNReal.ofReal_le_ofReal (by linarith [(le_abs_self _).trans (realBound p q A)])
 private theorem prodBound_21 (p' q' : Measure β) [IsProbabilityMeasure p'] [IsProbabilityMeasure q']
     {A : Set (α × β)} (hA : MeasurableSet A) : (p.prod p').real A ≤ (q.prod q').real A +
-        (fderivEqAdd p q + fderivEqAdd p' q') := by
+        (tvDist p q + tvDist p' q') := by
   have n := valueNonneg_27 p q
   have n' := valueNonneg_27 p' q'
-  have s1 : p.prod p' A ≤ q.prod p' A + ENNReal.ofReal (fderivEqAdd p q) := by
+  have s1 : p.prod p' A ≤ q.prod p' A + ENNReal.ofReal (tvDist p q) := by
     rw [Measure.prod_apply_symm hA, Measure.prod_apply_symm hA]
     refine (lintegral_mono fun y => eNNRealBound_10 p q _).trans ?_
     rw [lintegral_add_right _ measurable_const, lintegral_const, measure_univ, mul_one]
-  have s2 : q.prod p' A ≤ q.prod q' A + ENNReal.ofReal (fderivEqAdd p' q') := by
+  have s2 : q.prod p' A ≤ q.prod q' A + ENNReal.ofReal (tvDist p' q') := by
     rw [Measure.prod_apply hA, Measure.prod_apply hA]
     refine (lintegral_mono fun x => eNNRealBound_10 p' q' _).trans ?_
     rw [lintegral_add_right _ measurable_const, lintegral_const, measure_univ, mul_one]
   refine ENNReal.toReal_le_of_le_ofReal (by positivity) ?_
   rw [ENNReal.ofReal_add (by positivity) (by positivity),
     ENNReal.ofReal_add (by positivity) (by positivity), ofReal_measureReal,
-    add_comm (ENNReal.ofReal (fderivEqAdd p q)), ← add_assoc]
+    add_comm (ENNReal.ofReal (tvDist p q)), ← add_assoc]
   exact s1.trans (by gcongr)
 theorem prodLeAdd [Countable β] (p' q' : Measure β) [IsProbabilityMeasure p'] [IsProbabilityMeasure
     q'] :
-    fderivEqAdd (p.prod p') (q.prod q') ≤ fderivEqAdd p q + fderivEqAdd p' q' := by
+    tvDist (p.prod p') (q.prod q') ≤ tvDist p q + tvDist p' q' := by
   refine ciSup_le fun A => ?_
   have hA : MeasurableSet A := by
     rw [show A = ⋃ b : β, {a | (a, b) ∈ A} ×ˢ {b} by ext ⟨a, b⟩; simp]
@@ -89,17 +89,17 @@ theorem prodLeAdd [Countable β] (p' q' : Measure β) [IsProbabilityMeasure p'] 
   exact abs_sub_le_iff.2 ⟨by linarith, by linarith⟩
 theorem measureLeSum [Countable α] {σ : Type} [Fintype σ] (μ ν : σ → Measure α) [∀ a,
     IsProbabilityMeasure (μ a)]
-    [∀ a, IsProbabilityMeasure (ν a)] : fderivEqAdd (Measure.pi μ) (Measure.pi ν) ≤ ∑ a, fderivEqAdd (μ a) (ν a) := by
+    [∀ a, IsProbabilityMeasure (ν a)] : tvDist (Measure.pi μ) (Measure.pi ν) ≤ ∑ a, tvDist (μ a) (ν a) := by
   classical
   revert μ ν
   refine Fintype.induction_empty_option (P := fun σ _ => ∀ (μ ν : σ → Measure α)
     [∀ a, IsProbabilityMeasure (μ a)] [∀ a, IsProbabilityMeasure (ν a)],
-    fderivEqAdd (Measure.pi μ) (Measure.pi ν) ≤ ∑ a, fderivEqAdd (μ a) (ν a)) ?_ ?_ ?_ σ
+    tvDist (Measure.pi μ) (Measure.pi ν) ≤ ∑ a, tvDist (μ a) (ν a)) ?_ ?_ ?_ σ
   · intro σ' τ' _ e ih μ ν _ _
     letI := Fintype.ofEquiv τ' e.symm
     rw [← (measurePreserving_piCongrLeft (μ := μ) e).map_eq,
       ← (measurePreserving_piCongrLeft (μ := ν) e).map_eq,
-      ← e.sum_comp fun a => fderivEqAdd (μ a) (ν a)]
+      ← e.sum_comp fun a => tvDist (μ a) (ν a)]
     exact (ciSupLeMapMeasureRealApplyLe _ _ _).trans (ih (fun a => μ (e a)) fun a => ν (e a))
   · intro μ ν _ _
     simp [Measure.pi_of_empty μ, Measure.pi_of_empty ν]
@@ -110,7 +110,7 @@ theorem measureLeSum [Countable α] {σ : Type} [Fintype σ] (μ ν : σ → Mea
     rw [Fintype.sum_option]
     exact (ciSupLeMapMeasureRealApplyLe _ _ _).trans ((prodLeAdd _ _ _ _).trans (add_le_add_right (ih _ _) _))
 theorem realBound_3 {f g : MixedSampleSpace → α} (hf : Loc f) (hg : Loc g) :
-    fderivEqAdd (productUniformMeasure.map f) (productUniformMeasure.map g) ≤ productUniformMeasure.real {ω | f ω ≠ g ω} := by
+    tvDist (productUniformMeasure.map f) (productUniformMeasure.map g) ≤ productUniformMeasure.real {ω | f ω ≠ g ω} := by
   refine ciSup_le fun A => abs_sub_le_iff.2 ⟨?_, ?_⟩ <;>
     rw [map_measureReal_apply (measurableInProof hf) .of_discrete,
       map_measureReal_apply (measurableInProof hg) .of_discrete, sub_le_iff_le_add'] <;>
@@ -175,7 +175,7 @@ private theorem locEqMeasure {σ τ : Type} [Fintype σ] [Fintype τ] {Z : Mixed
       (ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory.submoduleInjectiveSubmodule Z))⟩
 theorem realBound_2 {α : Type} [MeasurableSpace α] [DiscreteMeasurableSpace α] {f f' : MixedSampleSpace → α}
     (h : Loc f)
-    (h' : Loc f') : ∃ g : subgroupEquiv, productUniformMeasure.real {ω | moveVar g f ω ≠ f' ω} ≤ fderivEqAdd (productUniformMeasure.map f) (productUniformMeasure.map f') := by
+    (h' : Loc f') : ∃ g : mixedRenamingGroup, productUniformMeasure.real {ω | moveVar g f ω ≠ f' ω} ≤ tvDist (productUniformMeasure.map f) (productUniformMeasure.map f') := by
   obtain ⟨I, hI, hI'⟩ := ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory.existsDependsOn h h'
   obtain ⟨g, -, hg⟩ := ArithmeticProofFramework.ResidueGeometry.renamingBound hI hI' fun A => by
     have := realBound (productUniformMeasure.map f) (productUniformMeasure.map f') A
@@ -189,15 +189,15 @@ variable {R : UltrafilterFilterAtTopUniformOnData} {σ τ : Type} [Fintype σ] [
 theorem tendstoFilter : Tendsto R.J (R.U : Filter ℕ) atTop :=
   R.hJImpl.mono_left R.hU
 theorem tendstoFilter_2 {f : ℕ → ℝ} {C : ℝ} (h : ∀ᶠ i in (R.U : Filter ℕ), |f i| ≤ C) :
-    Tendsto f (R.U : Filter ℕ) (𝓝 (R.mvPolynomialIffHyperfilter f)) := by
+    Tendsto f (R.U : Filter ℕ) (𝓝 (R.realUltralimit f)) := by
   obtain ⟨x, -, hx⟩ := (isCompact_Icc (a := -C) (b := C)).ultrafilter_le_nhds (R.U.map f)
     (Filter.le_principal_iff.2 (h.mono fun i hi => abs_le.1 hi))
   exact tendsto_nhds_limUnder ⟨x, hx⟩
-theorem limsupENNRealIdentity {f : ℕ → ℝ} {x : ℝ} (h : Tendsto f (R.U : Filter ℕ) (𝓝 x)) : R.mvPolynomialIffHyperfilter f = x :=
+theorem limsupENNRealIdentity {f : ℕ → ℝ} {x : ℝ} (h : Tendsto f (R.U : Filter ℕ) (𝓝 x)) : R.realUltralimit f = x :=
   h.limUnder_eq
 private theorem tendstoMemIcc {z : ℕ → ℝ} {c : ℝ} (h0 : ∀ᶠ i in (R.U : Filter ℕ), 0 ≤ z i)
     (h1 : ∀ᶠ i in (R.U : Filter ℕ), z i ≤ c * R.J i) :
-    Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 (R.logHeightLeFinrank_2 z)) ∧ 0 ≤ R.logHeightLeFinrank_2 z ∧ R.logHeightLeFinrank_2 z ≤ c := by
+    Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 (R.scaledUltralimit z)) ∧ 0 ≤ R.scaledUltralimit z ∧ R.scaledUltralimit z ≤ c := by
   have hb : ∀ᶠ i in (R.U : Filter ℕ), 0 ≤ z i / R.J i ∧ z i / R.J i ≤ c := by
     filter_upwards [h0, h1, R.tendstoFilter.eventually_gt_atTop 0] with i a b hJImpl
     exact ⟨div_nonneg a hJImpl.le, (div_le_iff₀ hJImpl).2 b⟩
@@ -207,26 +207,26 @@ private theorem tendstoMemIcc {z : ℕ → ℝ} {c : ℝ} (h0 : ∀ᶠ i in (R.U
 theorem FilterLogCondition.valueNonneg_3 {z} (h : R.FilterLogCondition z) : ∀ᶠ i in (R.U : Filter ℕ), 0 ≤ z i :=
   h.1.mono fun i hi => (sq_nonneg _).trans hi
 theorem FilterLogCondition.tendstoGtAtTop_5 {z} (h : R.FilterLogCondition z) : Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝
-    (R.logHeightLeFinrank_2 z)) :=
+    (R.scaledUltralimit z)) :=
   (R.tendstoMemIcc h.valueNonneg_3 h.2.choose_spec.2).1
-theorem FilterLogCondition.valueNonneg_55 {z} (h : R.FilterLogCondition z) : 0 ≤ R.logHeightLeFinrank_2 z ∧ R.logHeightLeFinrank_2 z < 2 :=
+theorem FilterLogCondition.valueNonneg_55 {z} (h : R.FilterLogCondition z) : 0 ≤ R.scaledUltralimit z ∧ R.scaledUltralimit z < 2 :=
   have := R.tendstoMemIcc h.valueNonneg_3 h.2.choose_spec.2
   ⟨this.2.1, this.2.2.trans_lt h.2.choose_spec.1⟩
 theorem tIdentity_2 {z : ℕ → ℝ} {t : ℝ} (h0 : ∀ᶠ i in (R.U : Filter ℕ), R.logInProof_17 i ≤ z i)
     (ht : t < 2)
-    (h : Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 t)) : R.FilterLogCondition z ∧ R.logHeightLeFinrank_2 z = t := by
+    (h : Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 t)) : R.FilterLogCondition z ∧ R.scaledUltralimit z = t := by
   refine ⟨⟨h0, (t + 2) / 2, by linarith, ?_⟩, R.limsupENNRealIdentity h⟩
   filter_upwards [h.eventually (gt_mem_nhds (show t < (t + 2) / 2 by linarith)),
     R.tendstoFilter.eventually_gt_atTop 0] with i a hJImpl
   exact ((div_lt_iff₀ hJImpl).1 a).le
-private theorem FilterExpCondition_2.filterNonneg {u : uniformOnInProof} (h : R.FilterExpCondition_2 u) :
+private theorem FilterExpCondition_2.filterNonneg {u : IntSeq} (h : R.FilterExpCondition_2 u) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ i in (R.U : Filter ℕ), (|u i| : ℝ) ≤ Real.exp (C * R.J i) := by
   obtain ⟨C, hC⟩ := h
   refine ⟨max C 0, le_max_right _ _, ?_⟩
   filter_upwards [hC, R.tendstoFilter.eventually_ge_atTop 0] with i a hJImpl
   exact a.trans (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right (le_max_left _ _) hJImpl))
-theorem FilterExpCondition_2.filterGtLog {u : ℕ → ℕ} (h : R.FilterExpCondition_2 (coeffEqSupport u)) : Tendsto (fun i => Real.log (u i) / R.J i)
-    (R.U : Filter ℕ) (𝓝 (R.logHeightLeFinrank_2 fun i => Real.log (u i))) ∧ 0 ≤ R.logHeightLeFinrank_2 fun i => Real.log (u i) := by
+theorem FilterExpCondition_2.filterGtLog {u : ℕ → ℕ} (h : R.FilterExpCondition_2 (castNatSeq u)) : Tendsto (fun i => Real.log (u i) / R.J i)
+    (R.U : Filter ℕ) (𝓝 (R.scaledUltralimit fun i => Real.log (u i))) ∧ 0 ≤ R.scaledUltralimit fun i => Real.log (u i) := by
   obtain ⟨C, hC, hb⟩ := FilterExpCondition_2.filterNonneg h
   have := R.tendstoMemIcc (z := fun i => Real.log (u i)) (c := C)
     (.of_forall fun i => Real.log_natCast_nonneg _) ?_
@@ -235,8 +235,8 @@ theorem FilterExpCondition_2.filterGtLog {u : ℕ → ℕ} (h : R.FilterExpCondi
   rcases Nat.eq_zero_or_pos (u i) with h0 | h0
   · simp [h0, mul_nonneg hC hJImpl]
   · rw [Real.log_le_iff_le_exp (by exact_mod_cast h0)]
-    simpa [coeffEqSupport] using hi
-theorem FilterExpCondition_2.add {u v : uniformOnInProof} (h : R.FilterExpCondition_2 u) (h' : R.FilterExpCondition_2 v) : R.FilterExpCondition_2 (u + v) := by
+    simpa [castNatSeq] using hi
+theorem FilterExpCondition_2.add {u v : IntSeq} (h : R.FilterExpCondition_2 u) (h' : R.FilterExpCondition_2 v) : R.FilterExpCondition_2 (u + v) := by
   obtain ⟨C, hC, hu⟩ := FilterExpCondition_2.filterNonneg h
   obtain ⟨C', hC', hvImpl⟩ := FilterExpCondition_2.filterNonneg h'
   refine ⟨C + C' + 1, ?_⟩
@@ -248,14 +248,14 @@ theorem FilterExpCondition_2.add {u v : uniformOnInProof} (h : R.FilterExpCondit
     Real.exp_le_exp.2 (show C' * R.J i ≤ (C + C') * R.J i by nlinarith),
     mul_le_mul_of_nonneg_left (show 2 ≤ Real.exp (R.J i) by linarith [Real.add_one_le_exp (R.J i)])
       (Real.exp_pos ((C + C') * R.J i)).le]
-theorem FilterExpCondition_2.mul {u v : uniformOnInProof} (h : R.FilterExpCondition_2 u) (h' : R.FilterExpCondition_2 v) : R.FilterExpCondition_2 (u * v) := by
+theorem FilterExpCondition_2.mul {u v : IntSeq} (h : R.FilterExpCondition_2 u) (h' : R.FilterExpCondition_2 v) : R.FilterExpCondition_2 (u * v) := by
   obtain ⟨C, hu⟩ := h
   obtain ⟨C', hvImpl⟩ := h'
   refine ⟨C + C', ?_⟩
   filter_upwards [hu, hvImpl] with i a b
   simp only [Pi.mul_apply, Int.cast_mul, abs_mul, add_mul, Real.exp_add]
   exact mul_le_mul a b (abs_nonneg _) (Real.exp_pos _).le
-theorem FilterExpCondition_2.existsCharZeroIsAlgClosed {u : uniformOnInProof} (h : R.FilterExpCondition_2 u) : R.FilterExpCondition_2 (-u) := by
+theorem FilterExpCondition_2.neg {u : IntSeq} (h : R.FilterExpCondition_2 u) : R.FilterExpCondition_2 (-u) := by
   simpa [UltrafilterFilterAtTopUniformOnData.FilterExpCondition_2] using h
 theorem cGt (c : ℤ) : R.FilterExpCondition_2 fun _ => c := by
   refine ⟨|(c : ℝ)|, ?_⟩
@@ -283,26 +283,26 @@ theorem FilterRealCondition.congr' {δ δ' : ℕ → ℝ} (h : R.FilterRealCondi
     δ i = δ' i) : R.FilterRealCondition δ' :=
   IsBigO.congr' h e .rfl
 
-theorem RealCondition_2.reflImpl (Z : submoduleProjectiveVarieties) : R.RealCondition_2 Z Z := by
+theorem RealCondition_2.reflImpl (Z : IntVariableSeq) : R.RealCondition_2 Z Z := by
   unfold UltrafilterFilterAtTopUniformOnData.RealCondition_2
   simpa using R.zeroGt
 theorem RealCondition_2.symm {Z Z'} (h : R.RealCondition_2 Z Z') : R.RealCondition_2 Z' Z :=
   FilterRealCondition.congr' h (.of_forall fun i => congrArg productUniformMeasure.real (Set.ext fun _ => ne_comm))
-theorem RealCondition_2.comp {Z Z' : σ → submoduleProjectiveVarieties} (h : ∀ α, R.RealCondition_2 (Z α) (Z' α)) (f : ℕ → (σ → ℤ) → ℤ) :
+theorem RealCondition_2.comp {Z Z' : σ → IntVariableSeq} (h : ∀ α, R.RealCondition_2 (Z α) (Z' α)) (f : ℕ → (σ → ℤ) → ℤ) :
     R.RealCondition_2 (fun i ω => f i fun α => Z α i ω) fun i ω => f i fun α => Z' α i ω :=
   (FilterRealCondition.mprInProof (δ := fun α i => productUniformMeasure.real {ω | Z α i ω ≠ Z' α i ω}) h).mono (fun i => measureReal_nonneg)
     fun i =>
     (realBound_5 (fun α => Z α i) fun α => Z' α i).trans' (measureReal_mono fun ω hω e => hω
         (congrArg (f i) e))
 
-theorem FilterLogCondition_2.symm {Z Z' : σ → submoduleProjectiveVarieties} (h : R.FilterLogCondition_2 Z Z') : R.FilterLogCondition_2 Z' Z :=
+theorem FilterLogCondition_2.symm {Z Z' : σ → IntVariableSeq} (h : R.FilterLogCondition_2 Z Z') : R.FilterLogCondition_2 Z' Z :=
   FilterRealCondition.congr' h (.of_forall fun i => absSubCommMeasureEq _ _)
-theorem monoValueNonneg_3 {Z Z' : σ → submoduleProjectiveVarieties} (l : ∀ α i, Loc (Z α i)) (l' : ∀ α i, Loc (Z' α i))
+theorem monoValueNonneg_3 {Z Z' : σ → IntVariableSeq} (l : ∀ α i, Loc (Z α i)) (l' : ∀ α i, Loc (Z' α i))
     (h : ∀ α, R.RealCondition_2 (Z α) (Z' α)) : R.FilterLogCondition_2 Z Z' :=
   (FilterRealCondition.mprInProof h).mono (fun i => valueNonneg_27 _ _) fun i =>
     (realBound_3 (ArithmeticProofFramework.ResidueGeometry.Loc.pi (l · i)) (ArithmeticProofFramework.ResidueGeometry.Loc.pi (l' · i))).trans
         (realBound_5 _ _)
-theorem zeroGtCongrGt {Z : σ → submoduleProjectiveVarieties} (l : ∀ α i, Loc (Z α i)) (g : RenamingSeq) : R.FilterLogCondition_2
+theorem zeroGtCongrGt {Z : σ → IntVariableSeq} (l : ∀ α i, Loc (Z α i)) (g : RenamingSeq) : R.FilterLogCondition_2
     (fun α => g • Z α) Z := by
   refine zeroGt.congr' (.of_forall fun i => ?_)
   have e : (productUniformMeasure.map fun ω α => (g • Z α) i ω) = productUniformMeasure.map fun ω α => Z α i ω := by
@@ -311,42 +311,42 @@ theorem zeroGtCongrGt {Z : σ → submoduleProjectiveVarieties} (l : ∀ α i, L
     rfl
   simp only [e, valueEqZero_39]
 
-theorem LocMeasureCondition_2.monoValueNonneg_2 {Z Z' : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) (l' : ∀ α i, Loc (Z' α i))
+theorem LocMeasureCondition_2.monoValueNonneg_2 {Z Z' : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z) (l' : ∀ α i, Loc (Z' α i))
     (hl : R.FilterLogCondition_2 Z Z') : R.LocMeasureCondition_2 Z' z :=
   ⟨l', h.2.1, (FilterRealCondition.add hl.symm h.2.2).mono (fun i => valueNonneg_27 _ _) fun i => addBound_17 _ _ _⟩
-theorem LocMeasureCondition_2.monoValueNonneg {Z Z' : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z)
+theorem LocMeasureCondition_2.monoValueNonneg {Z Z' : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z)
     (h' : R.LocMeasureCondition_2 Z' z) : R.FilterLogCondition_2 Z Z' :=
   (FilterRealCondition.add h.2.2 h'.2.2).mono (fun i => valueNonneg_27 _ _) fun i =>
     (addBound_17 _ (Measure.pi fun α => measureInProof_4 (z α i)) _).trans (by rw [absSubCommMeasureEq (Measure.pi _)])
-theorem LocMeasureCondition_2.smul {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) (g : RenamingSeq) : R.LocMeasureCondition_2
+theorem LocMeasureCondition_2.smul {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z) (g : RenamingSeq) : R.LocMeasureCondition_2
     (fun α => g • Z α) z :=
   h.monoValueNonneg_2 (fun α i => (h.1 α i).locInProof (g i)) (zeroGtCongrGt h.1 g).symm
-theorem LocMeasureCondition_2.measureGt_2 {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) {β : Type} [MeasurableSpace β]
+theorem LocMeasureCondition_2.measureGt_2 {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z) {β : Type} [MeasurableSpace β]
     [DiscreteMeasurableSpace β] (F : ℕ → (σ → ℤ) → β) :
-    R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map fun ω => F i fun α => Z α i ω) ((Measure.pi fun α => measureInProof_4
+    R.FilterRealCondition fun i => tvDist (productUniformMeasure.map fun ω => F i fun α => Z α i ω) ((Measure.pi fun α => measureInProof_4
         (z α i)).map (F i)) :=
   h.2.2.mono (fun i => valueNonneg_27 _ _) fun i => by
     have e : productUniformMeasure.map (fun ω => F i fun α => Z α i ω) = (productUniformMeasure.map fun ω α => Z α i ω).map (F i) :=
       (Measure.map_map .of_discrete (measurableGt_2 (h.1 · i))).symm
     rw [e]
     exact ciSupLeMapMeasureRealApplyLe _ _ _
-theorem LocMeasureCondition_2.comp {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) (e : τ ↪ σ) : R.LocMeasureCondition_2 (Z ∘ e) (z ∘ e) :=
+theorem LocMeasureCondition_2.comp {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z) (e : τ ↪ σ) : R.LocMeasureCondition_2 (Z ∘ e) (z ∘ e) :=
   ⟨fun β => h.1 (e β), fun β => h.2.1 (e β), h.2.2.mono (fun i => valueNonneg_27 _ _) fun i => by
     have := ciSupLeMapMeasureRealApplyLe (productUniformMeasure.map fun ω α => Z α i ω) (Measure.pi fun α => measureInProof_4 (z α i)) fun x b => x
         (e b)
     rwa [ArithmeticAbelianHeightsCondition_6.measureIdentity_11, Measure.map_map .of_discrete (measurableGt_2
         (h.1 · i))] at this⟩
-theorem LocMeasureCondition_2.addGtLog {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) (α : σ) : R.MeasureUniformOnCondition (Z α) (z α) :=
+theorem LocMeasureCondition_2.addGtLog {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z) (α : σ) : R.MeasureUniformOnCondition (Z α) (z α) :=
   h.comp ⟨fun _ => α, fun _ _ _ => rfl⟩
-theorem MeasureUniformOnCondition.measureGt {Z z} (h : R.MeasureUniformOnCondition Z z) : R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map (Z i)) (measureInProof_4
+theorem MeasureUniformOnCondition.measureGt {Z z} (h : R.MeasureUniformOnCondition Z z) : R.FilterRealCondition fun i => tvDist (productUniformMeasure.map (Z i)) (measureInProof_4
     (z i)) :=
   h.2.2.mono (fun i => valueNonneg_27 _ _) fun i => by
     have := ciSupLeMapMeasureRealApplyLe (productUniformMeasure.map fun ω (_ : Unit) => Z i ω) (Measure.pi fun _ : Unit => measureInProof_4
         (z i)) fun x => x ()
     rwa [ArithmeticAbelianHeightsCondition_6.measureIdentity_23, Measure.map_map .of_discrete (measurableGt_2
         (Z := fun _ : Unit => Z i) fun _ => h.1 () i)] at this
-theorem monoValueNonneg_4 {Z : submoduleProjectiveVarieties} {z} (l : ∀ i, Loc (Z i)) (hz : R.FilterLogCondition z)
-    (h : R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map (Z i)) (measureInProof_4 (z i))) : R.MeasureUniformOnCondition Z z :=
+theorem monoValueNonneg_4 {Z : IntVariableSeq} {z} (l : ∀ i, Loc (Z i)) (hz : R.FilterLogCondition z)
+    (h : R.FilterRealCondition fun i => tvDist (productUniformMeasure.map (Z i)) (measureInProof_4 (z i))) : R.MeasureUniformOnCondition Z z :=
   ⟨fun _ => l, fun _ => hz, h.mono (fun i => valueNonneg_27 _ _) fun i => by
     have := ciSupLeMapMeasureRealApplyLe (productUniformMeasure.map (Z i)) (measureInProof_4 (z i)) fun x (_ : Unit) => x
     rwa [Measure.map_map .of_discrete (measurableInProof (l i)), ArithmeticAbelianHeightsCondition_6.measureIdentity_20] at this⟩
@@ -357,7 +357,7 @@ theorem MeasureUniformOnCondition.finitePlaceEqFinrank {Z z} (h : R.MeasureUnifo
     rwa [map_measureReal_apply (measurableInProof (h.1 () i)) .of_discrete, measureReal_def (measureInProof_4 _),
       ArithmeticAbelianHeightsCondition_6.measureEqZero_2, ENNReal.toReal_zero, sub_zero] at this
 
-theorem LocMeasureCondition_2.measureGtMono {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) (α : σ) (e : τ → σ) (he : ∀ β, e β ≠ α) :
+theorem LocMeasureCondition_2.measureGtMono {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z) (α : σ) (e : τ → σ) (he : ∀ β, e β ≠ α) :
     R.ProdRealCondition (Z α) (Z ∘ e) :=
   (((h.measureGt_2 fun _ x => (x α, fun b => x (e b))).add (h.measureGt_2 fun _ x => x α)).add
     (h.measureGt_2 fun _ x b => x (e b))).mono (fun i => valueNonneg_27 _ _) fun i => by
@@ -366,7 +366,7 @@ theorem LocMeasureCondition_2.measureGtMono {Z : σ → submoduleProjectiveVarie
       ((Measure.pi fun α => measureInProof_4 (z α i)).map fun x b => x (e b))) _).trans ((add_le_add_right
       ((prodLeAdd _ _ _ _).trans_eq (congrArg₂ (· + ·) (absSubCommMeasureEq _ _) (absSubCommMeasureEq _ _))) _).trans_eq
       (add_assoc _ _ _).symm)
-theorem ProdRealCondition.comp {Z : submoduleProjectiveVarieties} {V : σ → submoduleProjectiveVarieties} (l : ∀ i, Loc (Z i)) (l' : ∀ α i, Loc (V α i))
+theorem ProdRealCondition.comp {Z : IntVariableSeq} {V : σ → IntVariableSeq} (l : ∀ i, Loc (Z i)) (l' : ∀ α i, Loc (V α i))
     (h : R.ProdRealCondition Z V)
     (f : τ → ℕ → (σ → ℤ) → ℤ) : R.ProdRealCondition Z fun β i ω => f β i fun α => V α i ω :=
   h.mono (fun i => valueNonneg_27 _ _) fun i => by
@@ -376,12 +376,12 @@ theorem ProdRealCondition.comp {Z : submoduleProjectiveVarieties} {V : σ → su
     rwa [Measure.map_map .of_discrete ((measurableInProof (l i)).prodMk rangeIff_2),
       ← Measure.map_prod_map _ _ measurable_id .of_discrete, Measure.map_id,
       Measure.map_map .of_discrete rangeIff_2] at this
-theorem zeroGtCongr {Z : submoduleProjectiveVarieties} {V : σ → submoduleProjectiveVarieties} (l : ∀ i, Loc (Z i)) (l' : ∀ α i, Loc (V α i))
+theorem zeroGtCongr {Z : IntVariableSeq} {V : σ → IntVariableSeq} (l : ∀ i, Loc (Z i)) (l' : ∀ α i, Loc (V α i))
     (h : ∀ i, ProbabilityTheory.IndepFun (Z i) (fun ω α => V α i ω) productUniformMeasure) : R.ProdRealCondition Z V :=
   zeroGt.congr' (.of_forall fun i => by
     rw [(ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map (measurableInProof (l i)).aemeasurable
       (measurableGt_2 (l' · i)).aemeasurable).1 (h i), valueEqZero_39])
-theorem LocMeasureCondition_2.option {V : σ → submoduleProjectiveVarieties} {v} (h : R.LocMeasureCondition_2 V v) {Z z} (hZImpl : R.MeasureUniformOnCondition Z z)
+theorem LocMeasureCondition_2.option {V : σ → IntVariableSeq} {v} (h : R.LocMeasureCondition_2 V v) {Z z} (hZImpl : R.MeasureUniformOnCondition Z z)
     (hi : R.ProdRealCondition Z V) :
     R.LocMeasureCondition_2 (fun o : Option σ => o.elim Z V) fun o => o.elim z v :=
   ⟨fun o => o.rec (hZImpl.1 ()) h.1, fun o => o.rec (hZImpl.2.1 ()) h.2.1,
@@ -398,27 +398,27 @@ theorem LocMeasureCondition_2.option {V : σ → submoduleProjectiveVarieties} {
       · funext o; cases o <;> rfl
     · exact (add_le_add_right (prodLeAdd _ _ _ _) _).trans_eq (add_assoc _ _ _).symm⟩
 
-theorem existsProjectiveVarietiesReal {Z Z' : σ → submoduleProjectiveVarieties} (h : ∀ α i, Loc (Z α i)) (h' : ∀ α i, Loc (Z' α i))
+theorem existsProjectiveVarietiesReal {Z Z' : σ → IntVariableSeq} (h : ∀ α i, Loc (Z α i)) (h' : ∀ α i, Loc (Z' α i))
     (hl : R.FilterLogCondition_2 Z Z') : ∃ g : RenamingSeq, ∀ α, R.RealCondition_2 (g • Z α) (Z' α) := by
   choose g hg using fun i => realBound_2 (ArithmeticProofFramework.ResidueGeometry.Loc.pi (h · i)) (ArithmeticProofFramework.ResidueGeometry.Loc.pi
       (h' · i))
   exact ⟨g, fun α => FilterRealCondition.mono hl (fun i => measureReal_nonneg) fun i =>
     (hg i).trans' (measureReal_mono fun ω hω e => hω (congrFun e α))⟩
-private theorem measureIdentity_45 {Z : σ → submoduleProjectiveVarieties} (h : ∀ α i, Loc (Z α i)) {w : τ → ℕ → ℝ} (hw : ∀ β,
+private theorem measureIdentity_45 {Z : σ → IntVariableSeq} (h : ∀ α i, Loc (Z α i)) {w : τ → ℕ → ℝ} (hw : ∀ β,
     R.FilterLogCondition (w β)) :
-    ∃ W : τ → submoduleProjectiveVarieties, R.LocMeasureCondition_2 W w ∧ (∀ i, productUniformMeasure.map (fun ω β => W β i ω) = Measure.pi fun β => measureInProof_4
+    ∃ W : τ → IntVariableSeq, R.LocMeasureCondition_2 W w ∧ (∀ i, productUniformMeasure.map (fun ω β => W β i ω) = Measure.pi fun β => measureInProof_4
         (w β i)) ∧
       ∀ i, ProbabilityTheory.IndepFun (fun ω β => W β i ω) (fun ω α => Z α i ω) productUniformMeasure := by
   choose W hl hm hi using fun i => locEqMeasure (ArithmeticProofFramework.ResidueGeometry.Loc.pi (h · i)) fun β => w β i
   exact ⟨fun β i => W i β, ⟨fun β i => hl i β, hw, zeroGt.congr' (.of_forall fun i => by
     simp only [hm i, valueEqZero_39])⟩, hm, hi⟩
-theorem indepFunGt {Z : σ → submoduleProjectiveVarieties} (h : ∀ α i, Loc (Z α i)) {w : ℕ → ℝ} (hw : R.FilterLogCondition w) :
-    ∃ W : submoduleProjectiveVarieties, R.MeasureUniformOnCondition W w ∧ ∀ i, ProbabilityTheory.IndepFun (W i) (fun ω α => Z α i ω) productUniformMeasure := by
+theorem indepFunGt {Z : σ → IntVariableSeq} (h : ∀ α i, Loc (Z α i)) {w : ℕ → ℝ} (hw : R.FilterLogCondition w) :
+    ∃ W : IntVariableSeq, R.MeasureUniformOnCondition W w ∧ ∀ i, ProbabilityTheory.IndepFun (W i) (fun ω α => Z α i ω) productUniformMeasure := by
   obtain ⟨W, hW, -, hi⟩ := measureIdentity_45 (τ := Unit) h fun _ => hw
   exact ⟨W (), hW, fun i => (hi i).comp (measurable_pi_apply ()) measurable_id⟩
-theorem elimGt_3 {Z : σ → submoduleProjectiveVarieties} (h : ∀ α i, Loc (Z α i)) {w : τ → ℕ → ℝ} (hw : ∀ β, R.FilterLogCondition
+theorem elimGt_3 {Z : σ → IntVariableSeq} (h : ∀ α i, Loc (Z α i)) {w : τ → ℕ → ℝ} (hw : ∀ β, R.FilterLogCondition
     (w β)) :
-    ∃ W : τ → submoduleProjectiveVarieties, R.LocMeasureCondition_2 W w ∧
+    ∃ W : τ → IntVariableSeq, R.LocMeasureCondition_2 W w ∧
       (∀ i, ProbabilityTheory.IndepFun (fun ω β => W β i ω) (fun ω α => Z α i ω) productUniformMeasure) ∧
       ∀ {ρ : Type} [Fintype ρ] (f : ρ → ℕ → (σ → ℤ) → ℤ) (y : ρ → ℕ → ℝ),
         R.LocMeasureCondition_2 (fun γ i ω => f γ i fun α => Z α i ω) y →
@@ -439,13 +439,13 @@ theorem elimGt_3 {Z : σ → submoduleProjectiveVarieties} (h : ∀ α i, Loc (Z
   congr 2
   · funext ω x; cases x <;> rfl
   · funext x; cases x <;> rfl
-private def subgroupSubgroupEquiv (I : Finset MixedAlphabetIndex) : Subgroup subgroupEquiv where
+private def subgroupSubgroupEquiv (I : Finset MixedAlphabetIndex) : Subgroup mixedRenamingGroup where
   carrier := {k | ∀ ω, ∀ m ∈ I, k.1 ω m = ω m}
   one_mem' _ _ _ := rfl
   mul_mem' {_ k'} hk hk' ω m hm := (hk (k'.1 ω) m hm).trans (hk' ω m hm)
   inv_mem' {k} hk ω m hm := (hk (k.1.symm ω) m hm).symm.trans (congrFun (k.1.apply_symm_apply ω) m)
 
-theorem ProjectiveVarietiesPairwiseCondition.projectiveVarietiesIdentity {ι : Type} {H : ι → Set RenamingSeq} (h : ProjectiveVarietiesPairwiseCondition H) (a : ι) :
+theorem IsDisjointBlockStabilizerFamily.projectiveVarietiesIdentity {ι : Type} {H : ι → Set RenamingSeq} (h : IsDisjointBlockStabilizerFamily H) (a : ι) :
     ∃ K : Subgroup RenamingSeq, (K : Set RenamingSeq) = H a := by
   obtain ⟨g, I, -, hH⟩ := h
   exact ⟨Subgroup.pi Set.univ fun i => (subgroupSubgroupEquiv (I a i)).comap (MulAut.conj (g i)⁻¹).toMonoidHom,

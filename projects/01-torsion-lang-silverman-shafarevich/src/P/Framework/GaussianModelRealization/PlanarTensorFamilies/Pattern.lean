@@ -8,12 +8,12 @@ public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.FamBox
 open Finset
 noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.IteNeRightIffFlatTheory
-open kroneckerMapTraceEnd
+open WeightedLabelledTensor
 open Flat (Vleft)
-variable (F : Flat) (a : kroneckerMapTraceEnd) {M : Type} (v₀ : a.V) (c : a.X v₀ → M)
+variable (F : Flat) (a : WeightedLabelledTensor) {M : Type} (v₀ : a.V) (c : a.X v₀ → M)
 
 open Classical in
-theorem iteNeRightIffNe {a : kroneckerMapTraceEnd} {v₀ : a.V} {c : a.X v₀ → M} {n : ℕ} {k : M → ℕ} {z : ∀ v, Fin n → a.X v}
+theorem iteNeRightIffNe {a : WeightedLabelledTensor} {v₀ : a.V} {c : a.X v₀ → M} {n : ℕ} {k : M → ℕ} {z : ∀ v, Fin n → a.X v}
     (hz : (lab a v₀ c n k).T z ≠ 0) : logLeFinrank c (z v₀) = k ∧ tensorPower n a.T z ≠ 0 := ite_ne_right_iff.1 hz
 
 theorem lab_3 (n : ℕ) (k : M → ℕ) : (lab a v₀ c n k).MatrixTranslateIsSymmPhaseCases (pow a n) := by
@@ -24,20 +24,20 @@ theorem lab_3 (n : ℕ) (k : M → ℕ) : (lab a v₀ c n k).MatrixTranslateIsSy
   exact (iteNeRightIffNe hz).1
 
 theorem labLeZMod (ha : a.T ≠ 0) {n : ℕ} {k : M → ℕ} (h : (lab a v₀ c n k).T ≠ 0) :
-    (lab a v₀ c n k).zMod_7 F ≤ n * a.zMod_7 F :=
+    (lab a v₀ c n k).flatValue F ≤ n * a.flatValue F :=
   (MatrixTranslateIsSymmPhaseCases.zModBound F (lab_3 a v₀ c n k) h).trans_eq (mulIdentity_327 F ha n)
 
-theorem addIdentity_138 (g : a.X v₀ → ℝ) (x : ∀ v, a.X v) : (a.recInProof_3 v₀ g).supportLeUniv x = a.supportLeUniv x + g (x v₀) := by
-  have : (a.recInProof_3 v₀ g).supportLeUniv x = ∑ v, (a.wt v (x v) + if h : v = v₀ then g (h ▸ x v) else 0) + a.finsuppStrictBound := rfl
-  rw [this, sum_add_distrib, sum_dite_eq', ite_eq_left (mem_univ _), supportLeUniv, add_right_comm]
+theorem addIdentity_138 (g : a.X v₀ → ℝ) (x : ∀ v, a.X v) : (a.recInProof_3 v₀ g).totalWeight x = a.totalWeight x + g (x v₀) := by
+  have : (a.recInProof_3 v₀ g).totalWeight x = ∑ v, (a.wt v (x v) + if h : v = v₀ then g (h ▸ x v) else 0) + a.weightOffset := rfl
+  rw [this, sum_add_distrib, sum_dite_eq', ite_eq_left (mem_univ _), totalWeight, add_right_comm]
 
 variable [Fintype M]
 
 theorem labIdentity_16 (g : M → ℝ) {n : ℕ} {k : M → ℕ} (h : (lab a v₀ c n k).T ≠ 0) :
-    (lab (a.recInProof_3 v₀ fun x => g (c x)) v₀ c n k).zMod_7 F = (lab a v₀ c n k).zMod_7 F + ∑ m, k m * g m := by
+    (lab (a.recInProof_3 v₀ fun x => g (c x)) v₀ c n k).flatValue F = (lab a v₀ c n k).flatValue F + ∑ m, k m * g m := by
   classical
   have coeffInProof_52 (z : ∀ v, Fin n → a.X v) (hz : (lab a v₀ c n k).T z ≠ 0) :
-      (pow (a.recInProof_3 v₀ fun x => g (c x)) n).supportLeUniv z = (pow a n).supportLeUniv z + ∑ m, k m * g m := by
+      (pow (a.recInProof_3 v₀ fun x => g (c x)) n).totalWeight z = (pow a n).totalWeight z + ∑ m, k m * g m := by
     refine (sumIdentity_138 ..).trans <| (sum_congr rfl fun i _ => addIdentity_138 a v₀ _ _).trans ?_
     rw [sum_add_distrib, sumIdentity_138, sumIdentity_28 c (z v₀) g, (iteNeRightIffNe hz).1]
     exact congrArg₂ (· + ·) rfl (sum_congr rfl fun _ _ => mul_comm ..)
@@ -49,13 +49,13 @@ theorem labIdentity_16 (g : M → ℝ) {n : ℕ} {k : M → ℕ} (h : (lab a v�
       (fun _ _ => rfl) (fun _ _ _ => trivial) fun z hz => ((coeffInProof_52 z hz).trans (add_assoc ..)).ge
   exact (le_antisymm (MatrixTranslateIsSymmPhaseCases.zModBound F h1 h) (MatrixTranslateIsSymmPhaseCases.zModBound F h2 h)).trans (add_assoc ..).symm
 
-variable (Y : M → kroneckerMapTraceEnd)
+variable (Y : M → WeightedLabelledTensor)
 
-theorem inlIdentity_14 (z : ∀ v, (a.recInl_2 v₀ c Y).X v) : (a.recInl_2 v₀ c Y).supportLeUniv z = a.supportLeUniv (fun v => z (.inl v)) +
-    ((Y (c (z (.inl v₀)))).finsuppStrictBound + ∑ p : Σ m, (Y m).V, (z (.inr p)).elim 0 ((Y p.1).wt p.2)) := by
-  have : (a.recInl_2 v₀ c Y).supportLeUniv z = ∑ v : a.V ⊕ Σ m, (Y m).V, (a.recInl_2 v₀ c Y).wt v (z v) + a.finsuppStrictBound := rfl
+theorem inlIdentity_14 (z : ∀ v, (a.recInl_2 v₀ c Y).X v) : (a.recInl_2 v₀ c Y).totalWeight z = a.totalWeight (fun v => z (.inl v)) +
+    ((Y (c (z (.inl v₀)))).weightOffset + ∑ p : Σ m, (Y m).V, (z (.inr p)).elim 0 ((Y p.1).wt p.2)) := by
+  have : (a.recInl_2 v₀ c Y).totalWeight z = ∑ v : a.V ⊕ Σ m, (Y m).V, (a.recInl_2 v₀ c Y).wt v (z v) + a.weightOffset := rfl
   rw [this, Fintype.sum_sum_type, add_right_comm, ← add_assoc]
-  exact congrArg (· + _) (addIdentity_138 a v₀ (fun x => (Y (c x)).finsuppStrictBound) fun v => z (.inl v))
+  exact congrArg (· + _) (addIdentity_138 a v₀ (fun x => (Y (c x)).weightOffset) fun v => z (.inl v))
 
 variable {a v₀ c Y} {n : ℕ} {k : M → ℕ} {z : ∀ v, Fin n → (a.recInl_2 v₀ c Y).X v}
 
@@ -77,8 +77,8 @@ theorem labIdentity_14 : (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k).T z =
   refine (ite_eq_left (funext h)).trans (prod_mul_distrib.trans (congrArg₂ (· * ·) ?_ (prod_eq_T_pi_pow Y h hc)))
   exact (ite_eq_left (funext h)).symm
 
-theorem labIdentity_23 : (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k).supportLeUniv z =
-    (lab a v₀ c n k).supportLeUniv (fun v => z (.inl v)) + (pi fun m => pow (Y m) (k m)).supportLeUniv ξ := by
+theorem labIdentity_23 : (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k).totalWeight z =
+    (lab a v₀ c n k).totalWeight (fun v => z (.inl v)) + (pi fun m => pow (Y m) (k m)).totalWeight ξ := by
   refine (sumIdentity_138 (a.recInl_2 v₀ c Y) n z).trans <| (sum_congr rfl fun i _ => inlIdentity_14 a v₀ c Y _).trans ?_
   exact sum_add_distrib.trans (congrArg₂ (· + ·) (sumIdentity_138 a n _).symm (sum_eq_totalWeight_pi_pow Y h hc))
 
@@ -123,7 +123,7 @@ theorem labGt_6 :
     · exact ⟨_, _, hη p⟩
 
 open Classical in
-def recGt_6 : kroneckerMapTraceEnd := a.recGt v₀ c fun p : Σ m, (Y m).V => (Y p.1).y p.2
+def recGt_6 : WeightedLabelledTensor := a.recGt v₀ c fun p : Σ m, (Y m).V => (Y p.1).y p.2
 
 variable {a v₀ c Y n k} in
 theorem inrEqInl_3 {x : ∀ v, Fin n → (recGt_6 a v₀ c Y).X v}
@@ -143,7 +143,7 @@ theorem labIdentity_17 {x : ∀ v, Fin n → (recGt_6 a v₀ c Y).X v}
   rfl
 
 theorem labIdentity_15 (x : ∀ v, Fin n → (recGt_6 a v₀ c Y).X v) :
-    (lab (recGt_6 a v₀ c Y) (.inl v₀) c n k).supportLeUniv x = (lab a v₀ c n k).supportLeUniv fun v => x (.inl v) := by
+    (lab (recGt_6 a v₀ c Y) (.inl v₀) c n k).totalWeight x = (lab a v₀ c n k).totalWeight fun v => x (.inl v) := by
   classical
   exact (sumIdentity_138 _ n x).trans ((sum_congr rfl fun i _ => inlIdentity_6 ..).trans (sumIdentity_138 a n _).symm)
 
@@ -195,7 +195,7 @@ include hY
 
 theorem T_pi_pow_ne_zero : (pi fun m => pow (Y m) (k m)).T ≠ 0 := T_pi_ne_zero fun m => valueNeZero_8 (hY m) _
 
-theorem val_pi_pow : (pi fun m => pow (Y m) (k m)).zMod_7 F = ∑ m, k m * (Y m).zMod_7 F :=
+theorem val_pi_pow : (pi fun m => pow (Y m) (k m)).flatValue F = ∑ m, k m * (Y m).flatValue F :=
   (val_pi F _ fun m => valueNeZero_8 (hY m) _).trans (sum_congr rfl fun m _ => mulIdentity_327 F (hY m) _)
 
 include ha
@@ -208,16 +208,16 @@ theorem valueNeZero_149 : (a.recInl_2 v₀ c Y).T ≠ 0 := by
     _root_.mul_ne_zero hx ?_⟩
   exact (arithmeticActionIdentity_21 (fun _ _ h => ite_eq_right h) fun _ => ite_eq_left rfl).trans_ne (hξ _)
 
-theorem zModBound_14 : (a.recInProof_3 v₀ fun x => (Y (c x)).zMod_7 F).zMod_7 F ≤ (a.recInl_2 v₀ c Y).zMod_7 F := by
-  refine sBound_14 F (a := a.recInProof_3 v₀ fun x => (Y (c x)).zMod_7 F) ha v₀ c fun n k h => ?_
+theorem zModBound_14 : (a.recInProof_3 v₀ fun x => (Y (c x)).flatValue F).flatValue F ≤ (a.recInl_2 v₀ c Y).flatValue F := by
+  refine sBound_14 F (a := a.recInProof_3 v₀ fun x => (Y (c x)).flatValue F) ha v₀ c fun n k h => ?_
   have h0 := valueNeZero_20 (a := lab a v₀ c n k) h (T_pi_pow_ne_zero k hY)
   have hs := labGt_6 a v₀ c Y n k
   have h1 := (MatrixTranslateIsSymmPhaseCases.zModBound F hs h0).trans (labLeZMod F _ _ _ (valueNeZero_149 v₀ c ha hY) (MatrixTranslateIsSymmPhaseCases.lamNeZero hs h0))
   rw [submatrixIdentity_7 F (a := lab a v₀ c n k) h (T_pi_pow_ne_zero k hY), val_pi_pow F k hY] at h1
-  exact (labIdentity_16 F a v₀ c (fun m => (Y m).zMod_7 F) h).trans_le h1
+  exact (labIdentity_16 F a v₀ c (fun m => (Y m).flatValue F) h).trans_le h1
 
 theorem zModLeRecGt :
-    (a.recInl_2 v₀ c Y).zMod_7 F ≤ ((recGt_6 a v₀ c Y).recInProof_3 (.inl v₀) fun x => (Y (c x)).zMod_7 F).zMod_7 F := by
+    (a.recInl_2 v₀ c Y).flatValue F ≤ ((recGt_6 a v₀ c Y).recInProof_3 (.inl v₀) fun x => (Y (c x)).flatValue F).flatValue F := by
   have hB : (recGt_6 a v₀ c Y).T ≠ 0 := by
     classical
     exact MatrixTranslateIsSymmPhaseCases.lamNeZero (inrInlUniv ..) ha
@@ -227,8 +227,8 @@ theorem zModLeRecGt :
     MatrixTranslateIsSymmPhaseCases.lamNeZero hs h (funext fun x => mul_eq_zero_of_left (congrFun h0 _) _)
   have h1 := MatrixTranslateIsSymmPhaseCases.zModBound F hs h
   rw [submatrixIdentity_7 F h0 (T_pi_pow_ne_zero k hY), val_pi_pow F k hY] at h1
-  exact (h1.trans_eq (labIdentity_16 F _ _ _ (fun m => (Y m).zMod_7 F) h0).symm).trans
-    (labLeZMod F ((recGt_6 a v₀ c Y).recInProof_3 (.inl v₀) fun x => (Y (c x)).zMod_7 F) (.inl v₀) c hB h0)
+  exact (h1.trans_eq (labIdentity_16 F _ _ _ (fun m => (Y m).flatValue F) h0).symm).trans
+    (labLeZMod F ((recGt_6 a v₀ c Y).recInProof_3 (.inl v₀) fun x => (Y (c x)).flatValue F) (.inl v₀) c hB h0)
 
 omit ha hY in
 theorem recGtInl {Q : Type} [Fintype Q] [DecidableEq Q] (q : Q → EuclideanPlane) (g : a.X v₀ → ℝ) :

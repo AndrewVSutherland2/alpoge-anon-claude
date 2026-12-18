@@ -227,7 +227,7 @@ theorem eNNRealBound_4 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (L :
         have hDetEqBy : continuousLinearMapProj_3 L.a e μ ≤ μ := by
           unfold continuousLinearMapProj_3
           exact max_le hμ0.le (by linarith [abs_nonneg ((L.a : ℝ) - e * μ)])
-        have existsDenCast : ∑ i : Fin (r + 1), (depIndicator r L.a L.c L.polynomialInProof_4 B e i j μ : ℝ) ^ 2 =
+        have argumentInProof_398 : ∑ i : Fin (r + 1), (depIndicator r L.a L.c L.polynomialInProof_4 B e i j μ : ℝ) ^ 2 =
             continuousLinearMapProj_3 L.a e μ ^ 2 * ∑ i : Fin (r + 1), matrixZMod r i ^ 2 +
               (r + 1) * (3 * (L.a : ℝ) * ((L.c j μ : ℝ) + r / 2)) ^ 2 := by
           simp only [depIndicator, Set.indicator_of_mem hELeL, if_pos hj]

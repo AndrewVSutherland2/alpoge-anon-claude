@@ -32,9 +32,9 @@ theorem aevalIffNegZero (h : TagMatrixCondition_4 F r) (hx : TagCondition I x)
       (fun o : Bool => if o then ⟨aevalIffEvalIff x y, β⟩ else ⟨PartitionPath.zero, 0⟩) (fun _ _ => 1)
       (fun _ => aevalIff_10 I) fun o => by cases o; exacts [aevalIff_10 I, hx.aevalIffEvalIff y]).congr
       fun j => leAntisymmEq one_pos
-        (fun _ => by simpa [onePointIdentity_2, mvPolynomialMatrix.MvPolynomialLenData] using aevalIff_13) (fun o => ?_) _
+        (fun _ => by simpa [onePointIdentity_2, PlanarTensorFamily.MvPolynomialLenData] using aevalIff_13) (fun o => ?_) _
     cases o
-    · simpa [onePointIdentity_2, mvPolynomialMatrix.MvPolynomialLenData] using aevalIff_13
+    · simpa [onePointIdentity_2, PlanarTensorFamily.MvPolynomialLenData] using aevalIff_13
     · exact eqvInProof_2 _
 
 theorem chainGt (h0 : MatrixMoveTagData r) (hx : TagCondition I x) :
@@ -54,7 +54,7 @@ theorem chainGtPowIdentity (hm : ExpMulCondition F F') (h : TagMatrixCondition_4
   aevalIffNegZero (h.matrixGeneralLinearGroup hm) hx
     (fun y hy => by rw [ackMembershipIdentity, e.ackMembershipEqExp_3 z z true hy, powIdentity_319]; simp)
     fun y hy β => Eq.trans (congrArg NNReal.toReal <| (r.tagIdentity _ _ _).trans <| by
-      congr 1 <;> funext o <;> cases o <;> first | rfl | simp [Tag.existsCharZeroIsAlgClosed])
+      congr 1 <;> funext o <;> cases o <;> first | rfl | simp [Tag.neg])
       (e.matrixEqMul_16 z z true hy β 0)
 
 theorem subBound_20 {σ : ℝ} (hσ : 0 < σ) (b : ℝ) : gaussianRealReal_2 σ b ≤ 1 - gaussianRealReal_2 σ (-b) := by

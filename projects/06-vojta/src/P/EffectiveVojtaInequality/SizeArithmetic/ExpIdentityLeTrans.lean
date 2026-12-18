@@ -87,15 +87,15 @@ private theorem polynomialEqZero_16 (hM : PolynomialMvPolynomialCondition_5) (hC
   exact ⟨⟨S.charpoly, S.charpoly_monic, boundedDegree_7 hle (hC S (2 * n) fun i j => (hSP i j).1), hS⟩,
     ⟨P.charpoly, P.charpoly_monic, boundedDegree_7 hle (hC P (2 * n) fun i j => (hSP i j).2), hP⟩⟩
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   (Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b)
 
-private theorem bLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (n b : ℕ) : b ≤ G^[n] b := by
+private theorem bLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n b : ℕ) : b ≤ G^[n] b := by
   induction n with
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply']; exact ih.trans ((Nat.le_add_right _ 2).trans (mulLePow_3 hG _))
 
-private theorem coeffLeCard {G : ℕ → ℕ} (hG : ValuationCondition G) {m x : ℕ} (hm : m ≤ x) (hx : 2 ≤ x) :
+private theorem coeffLeCard {G : ℕ → ℕ} (hG : IsGrowthFunction G) {m x : ℕ} (hm : m ≤ x) (hx : 2 ≤ x) :
     (m ^ 2 + 2 * m + 1) ^ 2 ≤ G x := by
   have h1 : (m ^ 2 + 2 * m + 1) ^ 2 = (m + 1) ^ 4 := by ring
   rw [h1]

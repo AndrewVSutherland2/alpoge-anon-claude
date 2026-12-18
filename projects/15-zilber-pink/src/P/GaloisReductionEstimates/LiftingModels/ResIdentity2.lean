@@ -22,7 +22,7 @@ theorem resIdentity_28 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : Ultrafilte
     {κ : Type} [Fintype κ] [DecidableEq κ] {K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ} {ν : Type} [Fintype ν]
     [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
     {Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {pos : κ → ν} {ω : ℕ} [NeZero ω]
-    {W : κ → MixedSampleSpace → expIdentity w.D ω} (hG : ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W) {TrdegSubmoduleCondition : FamElimInrDepNilData} (hBX : TrdegSubmoduleCondition.Is (fun o α => X (pos α) o)) (t : κ → ℝ≥0)
+    {W : κ → MixedSampleSpace → expIdentity w.D ω} (hG : ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W) {TrdegSubmoduleCondition : RenamedBlock} (hBX : TrdegSubmoduleCondition.Is (fun o α => X (pos α) o)) (t : κ → ℝ≥0)
     (ht : ∀ α, t α ≤ 1) :
     normLeBoundedContinuousFunction (w.A.res p.1.P) (fun α o => submoduleInProof_48 p (X (pos α)) o + submoduleInProof_48 p (W α) o) t ⊞₂ TrdegSubmoduleCondition.top (w.A.res p.1.P) =
       normLeBoundedContinuousFunction (w.A.res p.1.P) (fun α => submoduleInProof_48 p (W α)) t ⊞₂ TrdegSubmoduleCondition.top (w.A.res p.1.P) := by

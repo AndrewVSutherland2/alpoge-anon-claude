@@ -25,7 +25,7 @@ theorem distLePow_25 (IsSymmSubCondition : PrimePowerFiltrationSystem Dg) {n r :
     (hS : 100 ≤ S) {q₁ : ℕ} [NeZero q₁] (hq₁ : (p : ℝ) ^ n * S ^ 80 ≤ q₁)
     (hcard : (Fintype.card ((Fin (r + 1) × ν) × Λ) : ℝ) ≤ S) (X : Fin (r + 1) × ν → MixedSampleSpace → D → ZMod q₁)
     {T : MixedSampleSpace → Θ} (hU : IsUniformLocal (pairVariables (fun o x => X x o) T)) (hH : H (pairVariables (fun o x => X x o) T) ≤ S ^ 2)
-    (B : Fin (r + 1) → FamElimInrDepNilData)
+    (B : Fin (r + 1) → RenamedBlock)
     (hB : ∀ l, (B l).Is (pairVariables T fun o (x : {x : Fin (r + 1) × ν // x.1 < l}) => X x o))
     (hoff : ∀ l, (B l).LocSetoidCondition fun o (x : {x : Fin (r + 1) × ν // l ≤ x.1}) => X x o)
     (F₀ : Fin (r + 1) × ν → MixedSampleSpace → D → ZMod (p ^ n)) (Q : Fin (r + 1) × ν → MixedSampleSpace → D → Fin (q₁ / p ^ n))
@@ -45,7 +45,7 @@ theorem distLePow_25 (IsSymmSubCondition : PrimePowerFiltrationSystem Dg) {n r :
   classical
   have hS1 : (1 : ℝ) ≤ S := by linarith
   have hS0 : (0 : ℝ) < S := by linarith
-  have differentiableOnEqExp := logBound_35 X hU hH
+  have argumentInProof_397 := logBound_35 X hU hH
   have hPowEqBy_415 : ((p ^ n : ℕ) : ℝ) ≤ q₁ := by
     have h80 : (1 : ℝ) ≤ S ^ 80 := one_le_pow₀ hS1
     have hp0 : (0 : ℝ) ≤ (p : ℝ) ^ n := by positivity
@@ -84,7 +84,7 @@ theorem distLePow_25 (IsSymmSubCondition : PrimePowerFiltrationSystem Dg) {n r :
     (fun l => pairVariables T (pairVariables (fun o (x : {x : Fin (r + 1) × ν // x.1 < l}) => F₀ x o)
       fun o (x : {x : Fin (r + 1) × ν // x.1 < l}) => Q x o))
     (fun _ => S ^ (-14 : ℝ)) (fun _ => S ^ (-13 : ℝ))
-    (fun l => distLePow_37 hS hq₁ X hU differentiableOnEqExp F₀ Q hAevalEqDerivation hpr l)
+    (fun l => distLePow_37 hS hq₁ X hU argumentInProof_397 F₀ Q hAevalEqDerivation hpr l)
     (V := fun o => (T o, fun x j => Q x o j)) (E := fun o i => R (F₀ i.1 o) i.2)
     (addGt_103 F₀ Q hAevalEqDerivation R)
     (fun l o o' h => by

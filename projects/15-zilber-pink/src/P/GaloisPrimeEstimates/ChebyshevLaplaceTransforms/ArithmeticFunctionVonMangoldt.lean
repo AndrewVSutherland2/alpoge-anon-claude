@@ -87,20 +87,20 @@ lemma lSeriesSummable_5 {y : ℝ} (hy : 1 / 2 < y) :
   have hp0 : (p : ℕ) ≠ 0 := p.prop.ne_zero
   have hPowNePowNeZero_4 : (p : ℕ) ^ (k + 2) ≠ 0 := pow_ne_zero _ hp0
   have hp2 : (2 : ℝ) ≤ (p : ℕ) := by exact_mod_cast p.prop.two_le
-  have differentiableOnEqExp : 0 ≤ Real.log (p : ℕ) := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log (p : ℕ) := Real.log_nonneg (by linarith)
   set q : ℝ := ((p : ℕ) : ℝ) ^ y
   have hq : r ≤ q := Real.rpow_le_rpow (by norm_num) hp2 hy0.le
   have hr0 : 0 < r := by linarith
   simp only [Function.comp, g, a, LSeries.norm_term_eq, ite_eq_right hPowNePowNeZero_4, ite_eq_right hp0,
     powEqLog_7, primeLog_4, ite_eq_left p.prop, Complex.ofReal_re, Complex.norm_real,
-    Real.norm_of_nonneg differentiableOnEqExp]
+    Real.norm_of_nonneg argumentInProof_397]
   have e1 : (((p : ℕ) ^ (k + 2) : ℕ) : ℝ) ^ y = q ^ 2 * q ^ k := by
     rw [Nat.cast_pow, ← Real.rpow_pow_comm (by positivity), ← pow_add, add_comm]
   have e2 : ((p : ℕ) : ℝ) ^ (2 * y) = q ^ 2 := by
     rw [mul_comm, show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_mul_natCast (by positivity)]
   rw [e1, e2, inv_pow, ← div_eq_mul_inv, div_div]
   have hq2Impl : 0 < q ^ 2 := by positivity
-  exact div_le_div_of_nonneg_left differentiableOnEqExp (mul_pos hq2Impl (pow_pos hr0 k))
+  exact div_le_div_of_nonneg_left argumentInProof_397 (mul_pos hq2Impl (pow_pos hr0 k))
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hr0.le hq k) hq2Impl.le)
 
 theorem primesEqDeriv :

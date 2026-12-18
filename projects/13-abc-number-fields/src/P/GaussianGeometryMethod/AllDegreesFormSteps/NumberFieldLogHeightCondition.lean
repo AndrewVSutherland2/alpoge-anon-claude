@@ -390,7 +390,7 @@ theorem addLtCard (h : L.FieldIdentitySubmatrixCondition) : NumberFieldLogHeight
   have powerSeries : 0 ≤ L.top := h0.trans hT
   have hPowIdentity_41 : (L.U : ℝ) ^ 15 * L.J ≤ L.μ₁ :=
     le_trans (mul_le_mul_of_nonneg_left (le_self_pow₀ LamAlgebraicNumbersCondition two_ne_zero) (by positivity)) l₃
-  have valueNeZero_2 : 0 ≤ L.μ₁ := le_trans (by positivity) hPowIdentity_41
+  have argumentInProof_443 : 0 ≤ L.μ₁ := le_trans (by positivity) hPowIdentity_41
   obtain ⟨ε, hε⟩ : ∃ ε, ε = L.ε := ⟨_, rfl⟩
   have hAevalIdentity_11 : (L.S.lam : ℝ) = (L.U : ℝ) ^ 5 * ε := by rw [hε, LiftData.ε]; field_simp
   have hPowEqLeOfMulLeMulLeft : (L.U : ℝ) ^ 25 ≤ ε := le_of_mul_le_mul_left (by rw [← hAevalIdentity_11, ← pow_add]; exact lam)
@@ -483,9 +483,9 @@ theorem addLtCard (h : L.FieldIdentitySubmatrixCondition) : NumberFieldLogHeight
   · rcases le_total L.S.lamBinEntropy_2 0 with l | l
     · linarith
     · exact (le_mul_of_one_le_left l (one 15)).trans l₁
-  · have := w valueNeZero_2 (show 1 < 2 by norm_num)
+  · have := w argumentInProof_443 (show 1 < 2 by norm_num)
     rw [pow_one] at this
-    linarith [mul_nonneg (zero_le_one.trans U1Impl) valueNeZero_2]
+    linarith [mul_nonneg (zero_le_one.trans U1Impl) argumentInProof_443]
   · rw [← hm]
     exact le_trans (mul_le_mul_of_nonneg_right (by linarith) L.S.hValuePos_2.le) (Real.sqrt_le_one.1 tr)
   · have s : √(2 * (L.U * L.S.κ)) ≤ (L.U : ℝ) ^ 6 * ε := Real.sqrt_le_iff.2 ⟨by positivity, by

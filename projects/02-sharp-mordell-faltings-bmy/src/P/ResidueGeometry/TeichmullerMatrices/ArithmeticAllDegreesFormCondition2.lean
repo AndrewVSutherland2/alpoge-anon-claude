@@ -5,7 +5,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGeometry.ResidueGaussianGeometry p} {n : ℕ}
 
@@ -27,7 +27,7 @@ def SubmoduleZModCondition_34 (ξ : SubmoduleZModCarrier W n) : Prop :=
 def SubmoduleZModCondition_33 (ξ : SubmoduleZModCarrier W n) : Prop :=
   ∀ {A : Type} [Fintype A] [DecidableEq A] (Z : A → MixedSampleSpace → ZMod (p ^ n)) (N : ℕ) (V : Fin (N + 1) → MixedSampleSpace → ZMod (p ^ n))
     (b : Fin n → ℝ≥0), IsUniformLocal (fun ω α => Sum.elim Z V α ω) →
-    radius (((N + 1 : ℕ) : ℝ≥0)⁻¹ • succBoxMem (fun s => if h : s < N + 1 then
+    radius (((N + 1 : ℕ) : ℝ≥0)⁻¹ • partialBoxSum (fun s => if h : s < N + 1 then
             ξ (Sum.elim Z V) (matrixInProof_460 (Pi.single (Sum.inr ⟨s, h⟩) 1)) (fun q => b q.2) else 0) (N + 1)) ^ 2 =
       radius (ξ (Sum.elim Z V) (matrixInProof_460 (Pi.single (Sum.inr 0) 1)) (fun q => b q.2)) ^ 2 / (N + 1)
 

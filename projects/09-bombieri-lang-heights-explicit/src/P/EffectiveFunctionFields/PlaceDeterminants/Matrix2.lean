@@ -93,10 +93,10 @@ theorem cardMatrix_5 : AbsoluteValueMatrixCondition_6 := by
     have h0 := hA (Sum.elim y 0) (by rw [hX, fromCols_mulVec_sumElim, hy, mulVec_zero, add_zero])
     funext a
     exact congrFun h0 (.inl a)
-  obtain ⟨pairIdentity, rEqZero⟩ := submatrixNeZero matrixInl_4 hκ
+  obtain ⟨pairIdentity, argumentInProof_438⟩ := submatrixNeZero matrixInl_4 hκ
   have : Nonempty (κ → ι) := ⟨pairIdentity⟩
   obtain ⟨f1, hf1⟩ := Finite.exists_max fun f : κ → ι => w (matrixInl_4.submatrix f id).det
-  have hM1 : (matrixInl_4.submatrix f1 id).det ≠ 0 := w.pos_iff.mp ((w.pos rEqZero).trans_le (hf1 pairIdentity))
+  have hM1 : (matrixInl_4.submatrix f1 id).det ≠ 0 := w.pos_iff.mp ((w.pos argumentInProof_438).trans_le (hf1 pairIdentity))
   set P := (matrixInl_4.submatrix f1 id)⁻¹ with hPdef
   have hP : ∀ α a, w ((matrixInl_4 * P) α a) ≤ 1 := submatrixLeOne w matrixInl_4 f1 hf1 hM1
   have hI1 : (matrixInl_4 * P).submatrix f1 id = 1 := by

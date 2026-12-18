@@ -168,8 +168,8 @@ theorem equivFinLeTrans (sc : ContainsSpecialLinearCharZero_7) (re : GaloisOrbit
   have R2Impl : 2 ≤ R := le_trans (by norm_num) hR
   obtain ⟨r, X, L, _, _, _, T, ξ, ev, N, -, injectiveNeSubmatrix, logLeSubmodule, minpolyIdentity⟩ := C2Impl ℂ (S ∘ e.symm) R R2Impl
   rw [addIdentity_3] at C1
-  have hb : 9 * X ^ 3 ≤ E 5 R := polynomialIdentity_2 hR (Le.mono (j := 5) (Le.mul Le.ackBound (Le.pow (Le.lamInProof_2 logLeSubmodule
-    (Le.pow (Le.subInProof_2 (rBound 4 R)) (Le.subInProof_2 C1))) Le.ackBound)))
+  have hb : 9 * X ^ 3 ≤ E 5 R := polynomialIdentity_2 hR (Le.mono (j := 5) (Le.mul Le.of_le_65536 (Le.pow (Le.lamInProof_2 logLeSubmodule
+    (Le.pow (Le.subInProof_2 (rBound 4 R)) (Le.subInProof_2 C1))) Le.of_le_65536)))
   have finrankIdentity_2 : ∀ {σ τ : Type} (k : σ → τ) (p : MvPolynomial σ ℤ) D B, submoduleInProof_10 p D B → submoduleInProof_10 (rename k p) D B :=
     fun k p D B hp t ρ h1 h2 => by rw [aeval_rename]; exact hp _ ρ h1 fun i => h2 _
   have inlInr_2 : (N : L) ≠ 0 := Nat.cast_ne_zero.2 minpolyIdentity.pos.ne'

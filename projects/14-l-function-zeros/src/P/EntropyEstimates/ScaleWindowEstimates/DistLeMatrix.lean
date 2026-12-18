@@ -22,17 +22,17 @@ theorem distConvLhsEq (g : mixedRenamingGroup) (x : W.M.F) : radius (g • x) = 
 theorem existsSubmoduleSizeTop {A : MixedSampleSpace → Γ} {A₀ : MixedSampleSpace → Δ} (hu : IsUniformLocal (pairVariables A A₀)) :
     ∃ N : W.M.F, entropyFiltration W A = entropyFiltration W (pairVariables A A₀) ⊞₂ N ∧ radius N = radius (entropyFiltration W A₀) := by
   obtain ⟨B, hB⟩ := IsUniformLocal.existsIndRangeIdentity hu
-  obtain ⟨B₁, B₂, hS, h1, h2⟩ := FamElimInrDepNilData.fEqCoeff hB hu
+  obtain ⟨B₁, B₂, hS, h1, h2⟩ := RenamedBlock.fEqCoeff hB hu
   obtain ⟨g, I₁, I₂, hd, v1, _c1, v2, c2, v, _c⟩ := hS
   have e1 : entropyFiltration W A = g • entropyFiltration W (submoduleSize I₁) := by
-    rw [← h1.top, ← FamElimInrDepNilData.topEqSubmoduleSize (W := W) (⟨g, I₁⟩ : FamElimInrDepNilData)]
-    unfold FamElimInrDepNilData.top; rw [v1]
+    rw [← h1.top, ← RenamedBlock.topEqSubmoduleSize (W := W) (⟨g, I₁⟩ : RenamedBlock)]
+    unfold RenamedBlock.top; rw [v1]
   have e2 : entropyFiltration W A₀ = g • entropyFiltration W (submoduleSize I₂) := by
-    rw [← h2.top, ← FamElimInrDepNilData.topEqSubmoduleSize (W := W) (⟨g, I₂⟩ : FamElimInrDepNilData)]
-    unfold FamElimInrDepNilData.top; rw [v2]
+    rw [← h2.top, ← RenamedBlock.topEqSubmoduleSize (W := W) (⟨g, I₂⟩ : RenamedBlock)]
+    unfold RenamedBlock.top; rw [v2]
   have e : entropyFiltration W (pairVariables A A₀) = g • entropyFiltration W (submoduleSize (I₁ ∪ I₂)) := by
-    rw [← hB.top, ← FamElimInrDepNilData.topEqSubmoduleSize (W := W) (⟨g, I₁ ∪ I₂⟩ : FamElimInrDepNilData)]
-    unfold FamElimInrDepNilData.top; rw [v]
+    rw [← hB.top, ← RenamedBlock.topEqSubmoduleSize (W := W) (⟨g, I₁ ∪ I₂⟩ : RenamedBlock)]
+    unfold RenamedBlock.top; rw [v]
   refine ⟨g • negCoordinateFiltration W I₂, ?_, ?_⟩
   · rw [e1, e, ← isometrySmulLipschitzWithEq, ← topEqSubmoduleSize hd]
   · rw [distConvLhsEq, e2, distConvLhsEq]

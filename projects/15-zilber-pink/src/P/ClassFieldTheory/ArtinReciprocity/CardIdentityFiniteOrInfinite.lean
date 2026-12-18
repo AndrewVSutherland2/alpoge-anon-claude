@@ -5,8 +5,8 @@ import P.ClassFieldTheory.ArtinReciprocity.CardLeLog
 import P.ClassFieldTheory.ArtinReciprocity.TopNeBotIdealSubset
 import P.ClassFieldTheory.ArtinReciprocity.PrimeUnder
 import P.ClassFieldTheory.ArtinReciprocity.PrimeIdealZetaSumNonPrimeNormLe
-import P.ClassFieldTheory.IdealLSeries.DedekindZetaEqLog
-import P.ClassFieldTheory.ArtinReciprocity.DedekindZetaIdentity
+import P.ClassFieldTheory.IdealLSeries.LogDedekindZetaLePrimeIdealZetaSum
+import P.ClassFieldTheory.ArtinReciprocity.DedekindZetaOfRealIm
 import P.ClassFieldTheory.ArtinReciprocity.NormLeDedekindZeta
 import P.ClassFieldTheory.ArtinReciprocity.NormLeB
 import P.ClassFieldTheory.ArtinReciprocity.TendstoInvNhdsGTZeroTendstoNhdsWithinOfTendstoNhdsOfEventuallyWithin
@@ -61,9 +61,9 @@ private lemma cardLeFinrank_8 (hH : NumberFieldDifferentiableCondition) (K M : T
     [Field M] [NumberField M] [Algebra K M] [IsGalois K M] (m : Ideal (𝓞 K)) (hm : m ≠ ⊥)
     [Finite (AlgebraMapCondition_5.QuotientCarrier K M m)] [Finite (AlgebraMapCondition_5.QuotientCarrier K M m →* ℂˣ)] :
     (Nat.card (AlgebraMapCondition_5.QuotientCarrier K M m) : ℝ) ≤ Module.finrank K M := by
-  obtain ⟨C₁, hC₁⟩ := AlgebraMapCondition_5.dedekindZetaIdentity K
-  obtain ⟨C₂, hC₂⟩ := AlgebraMapCondition_5.dedekindZetaIdentity M
-  obtain ⟨C₃, hValuePos_31⟩ := AlgebraMapCondition_5.dedekindZetaEqLog M
+  obtain ⟨C₁, hC₁⟩ := AlgebraMapCondition_5.abs_log_dedekindZeta_sub_le K
+  obtain ⟨C₂, hC₂⟩ := AlgebraMapCondition_5.abs_log_dedekindZeta_sub_le M
+  obtain ⟨C₃, hValuePos_31⟩ := AlgebraMapCondition_5.log_dedekindZeta_le_primeIdealZetaSum M
   obtain ⟨C₄, hValueNonneg_45⟩ := AlgebraMapCondition_5.primeIdealZetaSum_primeNorm_le (K := K) (M := M) hm
   obtain ⟨C₅, hOneBound_52⟩ := AlgebraMapCondition_5.primeIdealZetaSum_nonPrimeNorm_le M
   obtain ⟨C₆, hValueNonneg_59⟩ := sLeQuotientCarrier hH K M m hm

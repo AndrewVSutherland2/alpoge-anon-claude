@@ -103,7 +103,7 @@ private theorem cardMembershipGtSingle (hB : BaseLiftCondition) (hD : LiftSingle
     have hz2 : 2 ^ p * (10 * L.x) ≤ z / 2 := by rw [pow_succ] at hz; linarith
     have hm : ((LiftData.finInf z : ℕ) : ℝ) ≤ Real.exp (z / 2) :=
       Nat.floor_le (Real.exp_pos _).le
-    have differentiableOnEqExp : Real.log (LiftData.finInf z) ≤ z / 2 := by
+    have argumentInProof_397 : Real.log (LiftData.finInf z) ≤ z / 2 := by
       rcases Nat.eq_zero_or_pos (LiftData.finInf z) with h | h
       · rw [h, Nat.cast_zero, Real.log_zero]; linarith
       · calc Real.log (LiftData.finInf z) ≤ Real.log (Real.exp (z / 2)) :=

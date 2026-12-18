@@ -53,7 +53,7 @@ def T.MatrixDepGtCondition [PureShimuraBounds.T.Sc] : Prop := ∀ n s, PureShimu
   (Function.Injective fun i => fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule (linearMapKer (δ i)) (x i))) →
   ∃ d : Fin m → ℕ, ∑ i, d i ≤ (Δ + M + 2) ^ c ∧ ∀ i, D.IntegralIdentityLogCondition (linearMapKer (δ i)) (x i) ∧ endInProof_3 D (D.subMembership M) (linearMapKer (δ i)) (x i) (d i)
 def T.topInProof_5 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] : Prop := ∀ D : Dt, PureShimuraBounds.T.matrixInProof_7 (PureShimuraBounds.T.subringInProof_5 D) (PureShimuraBounds.T.mvPolynomialInProof_3 1) PureShimuraBounds.T.subringInProof_5 fun c : ℕ => ∀ x ∈ D.X, ∀ (a : MatrixMvPolynomialCondition D.n ℤ) (B : ℕ), AdelicGaloisAction.HdImpl D x (zeroLocusGt a) →
-  ((∀ i, |a i| ≤ B) → ∃ G q m, AlgebraMapCondition_12 D a ((B + 2) ^ c) G q m) ∧ (|a ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ a| ≤ B → ∃ δ N, N ≤ (B + 2) ^ c ∧ D.Hom D δ ∧ MvPolynomialIsHomogeneousCondition_2 N δ ∧
+  ((∀ i, |a i| ≤ B) → ∃ G q m, AlgebraMapCondition_12 D a ((B + 2) ^ c) G q m) ∧ (|a ⬝ᵥ killingMatrix D.L ℤ *ᵥ a| ≤ B → ∃ δ N, N ≤ (B + 2) ^ c ∧ D.Hom D δ ∧ MvPolynomialIsHomogeneousCondition_2 N δ ∧
     δ ∈ Algebra.adjoin ℚ {ad D.L ℚ (zeroLocusGt a)} ∧ ∀ b, δ *ᵥ b = b ↔ ad D.L ℚ (zeroLocusGt a) *ᵥ b = 0)
 end PureShimura.SpecialClosureComplexity
 end
@@ -125,7 +125,7 @@ def T.MvPolynomialLinearMapCondition [PureShimuraBounds.T.Sc] : Prop := T.Unifor
   let Q := fun a' => ∃ u u', subfieldInProof_2 L v c V a r u ∧ subfieldInProof_2 L v c V (-a) (b ^ C) u' ∧ a' = (u * u').1 *ᵥ a
   (∃ a' ∈ T', Q a') ∧ ∀ 𝒜, Is L v e ψ 𝒜 → ∀ g ∈ 𝒜, Q (g.1 *ᵥ a)
 def T.IsAlgClosedDenCondition [PureShimuraBounds.T.Sc] : Prop := ∀ n, PureShimuraBounds.T.matrixInProof_7 (PureShimuraBounds.T.subringInProof_5 n) (PureShimuraBounds.T.mvPolynomialInProof_3 1) PureShimuraBounds.T.subringInProof_5 fun c₀ : ℕ => ∀ c, c₀ ≤ c → ∀ (L : LieLattice n) (K : Type) [Field K] [CharZero K] T (R : MemLineSpanInclData L T) (e : FlipCondition n K) μ a,
-  (isKillingDistinct L K).det ≠ 0 → subringInProof_5 L e → R.submoduleInProof_25 e → μ ∈ T → Zd L 1 μ → e *ᵥ μ ≠ 0 → a ∈ T → a ≠ 0 → e *ᵥ a = a → Zd L c a →
+  (killingMatrix L K).det ≠ 0 → subringInProof_5 L e → R.submoduleInProof_25 e → μ ∈ T → Zd L 1 μ → e *ᵥ μ ≠ 0 → a ∈ T → a ≠ 0 → e *ᵥ a = a → Zd L c a →
   ∃ h x E F B, TotalDegreeValuationSubringCondition R T c e μ h x E F h B ∧ ∀ i, ∀ y ∈ wt L a i, e *ᵥ y = y → (i = 0 → y ∈ wt L h 0) ∧ (i ≤ 0 → y ∈ lo L h 0)
 def T.MvPolynomialTotalDegreeCondition_3 [PureShimuraBounds.T.Sc] : Prop := T.UniformBoundsCondition (PureShimuraBounds.T.mvPolynomialInProof_3 5) fun c C _ _ L _ _ _ _ T T' R _ v b e ψ => ∀ μ ∈ T, Zd L 1 μ → e *ᵥ μ ≠ 0 → ∀ i j, b ^ C < v.ν (ψ i j) →
   ∃ h x E F hw B r, TotalDegreeValuationSubringCondition R T' c e μ h x E F hw B ∧ 0 < r ∧ r ^ c * v.ν (ψ i j) ≤ b ^ C ∧ StabilizerIndexBound L v T c e ψ h hw r
@@ -184,7 +184,7 @@ def T.DerivationSubringCondition [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.S
   ∀ (i : subalgebraInProof D D') q (s : EmbeddingDimAddSubgroupToOverData i c q), P C s
 def T.SubalgebraFactorialCondition [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] : Prop := T.DerivationSubringCondition (PureShimuraBounds.T.mvPolynomialInProof_3 6) fun C _ _ i _ q s => i.N ≤ q ^ C ∨ ∃ τ : periodPair_4 s, i.N ≤ (q * τ.N) ^ C
 def T.CharZeroIsAlgClosedCondition_3 [PureShimuraBounds.T.Sc] : Prop := ∀ c₁, PureShimuraBounds.T.matrixInProof_7 (PureShimuraBounds.T.subringInProof_5 c₁) (PureShimuraBounds.T.mvPolynomialInProof_3 1) PureShimuraBounds.T.subringInProof_5 fun C : ℕ => ∀ (D D' D₁ : Dt) (i : subalgebraInProof D D') c q q₁ (s : EmbeddingDimAddSubgroupToOverData i c q) (τ : periodPair_4 s) (b : Bc D D₁ i.F s.ε q₁) δ w δ₀,
-  q * (2 * c₁).factorial * (isKillingDistinct D₁.L ℤ).det.natAbs ∣ q₁ → D₁.n + c ≤ c₁ → b.mvPolynomialInProof_6 w s.w.1 → b.mvPolynomialInProof_6 δ δ₀ → LstSubgroupCondition D.L τ.h s.u δ₀ →
+  q * (2 * c₁).factorial * (killingMatrix D₁.L ℤ).det.natAbs ∣ q₁ → D₁.n + c ≤ c₁ → b.mvPolynomialInProof_6 w s.w.1 → b.mvPolynomialInProof_6 δ δ₀ → LstSubgroupCondition D.L τ.h s.u δ₀ →
   ∀ l ∈ τ.𝓛, ∀ β, C * q₁.factorization l ≤ β → (∀ ρ, (τ.v l).commuteInProof ρ → ValuationAlgebraMapCondition i.F ρ (.refl ℂ) → ValuationAlgebraMapCondition s.L ρ (.refl ℂ)) ∧
     ∃ (t₀ : _) (d : subInProof_13 D₁.L l c₁ (τ.a l) β τ.B (existsCastSubmatrix l δ) (existsCastSubmatrix l w) t₀), d.t₀ = t₀ ∧ b.SubmoduleParSubalgebraMatrixBindData (τ.v l) s.L i.e τ.h τ.x d.e₁ d.e d.h d.h' d.x
 def T.logBound_19 [PureShimuraBounds.T.Sc] : Prop := ∀ c₁, PureShimuraBounds.T.matrixInProof_7 (PureShimuraBounds.T.subringInProof_5 c₁) (PureShimuraBounds.T.mvPolynomialInProof_3 2) PureShimuraBounds.T.subringInProof_5 fun C : ℕ => ∀ (D D' D₁ : Dt) (i : subalgebraInProof D D') c q q₁ (s : EmbeddingDimAddSubgroupToOverData i c q) (τ : periodPair_4 s) (b : Bc D D₁ i.F s.ε q₁), q ∣ q₁ →
@@ -221,7 +221,7 @@ def T.InlConditionSubgroupEquivCondition [PureShimuraBounds.T.Sc] : Prop := ∀ 
     Γ₁.index ≤ (q₁ * i.N.divisors.card) ^ k ∧ ∀ g ∈ Γ₁, (ρ g (κ.M ^ 3)).map (Int.cast : ℤ → ZMod (κ.M ^ 3)) ∈ 𝒢
 def T.AnalyticOnNhdMetricCondition_2 [PureShimuraBounds.T.Sc] : Prop := ∀ n, PureShimuraBounds.T.matrixInProof_7 (PureShimuraBounds.T.subringInProof_5 n) (PureShimuraBounds.T.mvPolynomialInProof_3 1) PureShimuraBounds.T.subringInProof_5 fun c : ℕ => ∀ D : Dt, D.n ≤ n → ∀ y ∈ D.X, ∀ g : subalgebraInProof_2 D.n, D.Hom D g.1 →
   (instValuationSubringMax D y (aevalIff_2 g.1 y - y) ≤ 1 → ∀ j ≤ n, mvPowerSeriesDvdDiagonal D y (g ^ j) ≤ c) ∧ ∀ Z : ℕ, g ∈ (D.subMembership 3).map existsIsUnitFactorial →
-    (Z + (isKillingDistinct D.L ℤ).det.natAbs + 2) ^ c * instValuationSubringMax D y (aevalIff_2 g.1 y - y) < 1 → ∃ a, IsNilpotent (ad D.L ℚ (zeroLocusGt a)) ∧
+    (Z + (killingMatrix D.L ℤ).det.natAbs + 2) ^ c * instValuationSubringMax D y (aevalIff_2 g.1 y - y) < 1 → ∃ a, IsNilpotent (ad D.L ℚ (zeroLocusGt a)) ∧
       ad D.L ℚ (zeroLocusGt a) ∈ Submodule.span ℚ {A | ∃ j ≤ n, A = (g ^ j).1} ∧ Z * instValuationSubringMax D y (isAdicCompleteIdeal (zeroLocusGt a)) < 1 ∧ (a = 0 → g = 1)
 def T.SubringMatrixCondition_8 [PureShimuraBounds.T.Sc] : Prop := T.FinrankConditionDimCondition (PureShimuraBounds.T.mvPolynomialInProof_3 3) .top fun k D _ i _ _ s τ _ _ _ q₁ κ => ∀ q₂ a a', κ.subringInProof_7 q₂ a → κ.subringInProof_7 q₂ a' → ∀ j, s.R'.z j ∈ lo D.L (-τ.hw) (-1) →
   ∀ l ∈ τ.𝓛, ∀ σ : ℂ ≃+* ℂ, let ξ := (τ.v l).ν (σ (s.R'.π j * κ.b.J' * matrixInProof_8 (a * a'⁻¹).1 * κ.b.J * (1 - ∑ j, s.R'.π j) * κ.b.J' *

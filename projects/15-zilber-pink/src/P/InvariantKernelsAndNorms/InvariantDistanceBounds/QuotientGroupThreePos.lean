@@ -83,13 +83,13 @@ theorem pNeNatDegree_10 (fs : ∀ i, D.subringInProof_4 3 w (s · i)) {C : ℕ} 
 section
 variable {B : Type} [CommRing B] [IsDomain B] [Algebra ℂ B] [Algebra (expAevalIdentity D) B] [IsScalarTower ℂ (expAevalIdentity D) B] [Algebra.IsIntegral (expAevalIdentity D) B]
   [FaithfulSMul (expAevalIdentity D) B] {ev : D.X → ℂ → B →ₐ[ℂ] ℂ} (e1 : ∀ a b, (∀ x t, ev x t a = ev x t b) → a = b)
-  (e2 : ∀ Q x t, ev x t (algebraMap (expAevalIdentity D) B Q) = eval (t ^ w • s x) Q) (finsuppStrictBound : 0 < w)
+  (e2 : ∀ Q x t, ev x t (algebraMap (expAevalIdentity D) B Q) = eval (t ^ w • s x) Q) (argumentInProof_399 : 0 < w)
   (e3Impl : ∀ k f, mvPowerSeries_2 D Γ 1 k f → ∃ b, ∀ x t, ev x t b = t ^ k * f x) (l : MatrixZModCondition D Γ Y)
 include e2 in
 theorem evalIdentity_19 {b : B} (h : ∀ x t, ev x t b = t ^ (w * k) * f x) (P : Polynomial (expAevalIdentity D)) (x : D.X) (t : ℂ) :
     ev x t (Polynomial.aeval b P) = P.eval₂ (eval (t ^ w • s x)) ((t ^ w) ^ k * f x) :=
   (Polynomial.hom_eval₂ P _ (ev x t).toRingHom _).trans (congrArg₂ P.eval₂ (RingHom.ext fun Q => e2 Q x t) (pow_mul t w k ▸ h x t))
-include e1 e2 finsuppStrictBound e3Impl l
+include e1 e2 argumentInProof_399 e3Impl l
 theorem ringHomBound (mulIdentity_28 : ∀ y ∈ D.X, ∃ f, D.subringInProof_4 3 (w * c) f ∧ f y = 1 ∧ ∀ x ∈ D.X, SiegelModularVarieties.IdealIndRenameBindData (s x) (s y) → f x = 0 ∨ ∃ γ ∈ D.subMembership 3, x = arithmeticAction γ y)
     (re : ∀ f, D.subringInProof_4 3 (w * c) f → ∃ P : Polynomial (expAevalIdentity D), P ≠ 0 ∧ P.natDegree ≤ δ ∧
       ∀ x ∈ D.X, ∀ u : ℂ, P.eval₂ (eval (u • s x)) (u ^ c * f x) = 0) (v : Fin (existsFderivContDiff D + 1) → ℂ) (T : Finset ℂ) (x : ℂ → D.X) (u : ℂ → ℂ)
@@ -105,7 +105,7 @@ theorem ringHomBound (mulIdentity_28 : ∀ y ∈ D.X, ∃ f, D.subringInProof_4 
       ((Polynomial.card_roots' _).trans (Polynomial.natDegree_map_le.trans ((Polynomial.natDegree_le_of_dvd
         (minpoly.isIntegrallyClosed_dvd i (e1 _ _ fun y t =>
           (evalIdentity_19 (f := fun x => ∑ a : T, a / u a ^ c * F a x) e2 hb P y t).trans ((p2 _ y.2 _).trans (map_zero _).symm))) p0).trans p1))))
-  obtain ⟨t, ht⟩ := IsAlgClosed.exists_pow_nat_eq (u a) finsuppStrictBound
+  obtain ⟨t, ht⟩ := IsAlgClosed.exists_pow_nat_eq (u a) argumentInProof_399
   have := evalIdentity_19 (f := fun x => ∑ a : T, a / u a ^ c * F a x) e2 hb (minpoly (expAevalIdentity D) b) (x a) t
   rw [minpoly.aeval, map_zero, ht, ← (h a m).2.1, Finset.sum_eq_single ⟨a, m⟩ (fun a' _ n => mul_eq_zero_of_right _
     ((f3Impl a' _ (x a).2 ⟨(u a')⁻¹ * u a, mul_ne_zero (inv_ne_zero (h _ a'.2).1) (h a m).1, by
@@ -161,12 +161,12 @@ theorem minpolyLeMul (lv : F.MemCongruenceSubgroupIff) (cn : BasisAevalIdentityC
       have := congrArg ψ (q3Impl i)
       rw [c, hValueEqZero_31, RelAevalAllRelData.mvPolynomialIdentity_2 (q1Impl i), ← q2Impl i x m] at this
       simpa using this
-    have valueNeZero_2 : μ ^ w ≠ 0 := left_ne_zero_of_mul ((condInr 0).symm.trans_ne (mul_ne_zero (pow_ne_zero _ n0) n0))
+    have argumentInProof_443 : μ ^ w ≠ 0 := left_ne_zero_of_mul ((condInr 0).symm.trans_ne (mul_ne_zero (pow_ne_zero _ n0) n0))
     have := (Polynomial.hom_eval₂ p _ ψ.toRingHom _).symm.trans ((congrArg ψ p3Impl).trans (map_zero ψ))
     rw [show ψ.toRingHom.comp (aeval Θ).toRingHom = eval (μ • θ x) from RingHom.ext hValueEqZero_31, show ψ.toRingHom _ =
       μ ^ (w * k) * (ψ b * v 0 ^ (k₀ * k) / μ ^ (w * k)) from (map_mul ψ _ _).trans (by
-        rw [map_pow, c, MvPolynomial.eval_X, mul_div_cancel₀ _ (pow_mul μ w k ▸ pow_ne_zero _ valueNeZero_2)]), p1, p2 ⟨x, m⟩,
-      mul_comm p.natDegree, mul_assoc, pow_mul, mul_eq_zero_iff_left (pow_ne_zero _ valueNeZero_2), Finset.prod_eq_zero_iff] at this
+        rw [map_pow, c, MvPolynomial.eval_X, mul_div_cancel₀ _ (pow_mul μ w k ▸ pow_ne_zero _ argumentInProof_443)]), p1, p2 ⟨x, m⟩,
+      mul_comm p.natDegree, mul_assoc, pow_mul, mul_eq_zero_iff_left (pow_ne_zero _ argumentInProof_443), Finset.prod_eq_zero_iff] at this
     obtain ⟨_, q', z⟩ := this
     obtain ⟨β, q, rfl⟩ := Finset.mem_image.1 q'
     have j := (valuationSubringValuation cn (MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg (d2 β q)) m).1
@@ -174,7 +174,7 @@ theorem minpolyLeMul (lv : F.MemCongruenceSubgroupIff) (cn : BasisAevalIdentityC
     · rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, mul_assoc, ← condInr, mul_div_cancel_left₀ _ (pow_ne_zero _ n0)]
     · replace z : _ = f (arithmeticAction β x) * s (arithmeticAction β x) 0 ^ (k₀ * k) / D.castGt (adjoinEqA D β) x ^ ((k₀ + 1) * (w * k)) := sub_eq_zero.1 z
       rw [show s (arithmeticAction β x) 0 = D.castGt (adjoinEqA D β) x ^ w * s x 0 from (fs 0).2 β (d2 β q) x m,
-        pow_mul μ, div_eq_iff (pow_ne_zero _ valueNeZero_2), ← eq_div_iff (pow_ne_zero _ n0)] at z
+        pow_mul μ, div_eq_iff (pow_ne_zero _ argumentInProof_443), ← eq_div_iff (pow_ne_zero _ n0)] at z
       change _ = _ * (f (arithmeticAction β x) / D.castGt (adjoinEqA D β) x ^ (w * k))
       rw [z, div_pow]
       field_simp
@@ -217,18 +217,18 @@ theorem dim (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondit
   obtain ⟨c₃, H₃⟩ := d0 D₀ s₀ n
   obtain ⟨e, he⟩ : PbImpl fun W => W ^ c₃ * ((W + 3) ^ c₁ * (c₂ + n) + 1) ^ (2 * n + 1) := by pb
   refine ⟨e, fun D ι X Γ Y k j f siImpl hn toAffinePoint l a li => ?_⟩
-  obtain ⟨w, r, finsuppStrictBound, w1Impl, z, f₁, b₁⟩ := H₁ D X hn siImpl toAffinePoint.2.2.2.2.1 3 three_pos dvd_rfl
-  obtain ⟨s, s1, s2, s3Impl, s4Impl⟩ := existsSubringUniv lv fs three_pos dvd_rfl finsuppStrictBound f₁ b₁
-  obtain ⟨B, _, _, _, _, _, _, _, ev, e1, e2, e3Impl⟩ := powIdentity_161 addBound_3 finsuppStrictBound (fun i => (s1 i).1) s2
+  obtain ⟨w, r, argumentInProof_399, w1Impl, z, f₁, b₁⟩ := H₁ D X hn siImpl toAffinePoint.2.2.2.2.1 3 three_pos dvd_rfl
+  obtain ⟨s, s1, s2, s3Impl, s4Impl⟩ := existsSubringUniv lv fs three_pos dvd_rfl argumentInProof_399 f₁ b₁
+  obtain ⟨B, _, _, _, _, _, _, _, ev, e1, e2, e3Impl⟩ := powIdentity_161 addBound_3 argumentInProof_399 (fun i => (s1 i).1) s2
   replace e3Impl := fun k f (q : mvPowerSeries_2 D Γ 1 k f) => e3Impl k f (arithmeticActionIff.1 q).1 (s3Impl Γ Y k _ l (powMembership_7 q w))
-  have dg := fun f => @minpolyLeMul D w k _ Y s f Γ B _ _ _ _ _ _ _ ev e1 e2 finsuppStrictBound e3Impl l lv cn addBound_2 boundedDegreePolynomial subIsSymm s1 (ringHomBound e1 e2 finsuppStrictBound e3Impl l (c := c₂) (fun y m =>
-    (H₂ D X hn siImpl toAffinePoint.2.2.2.2.1 3 w s three_pos dvd_rfl finsuppStrictBound s1 (fun k f => s4Impl 3 k f three_pos) _ (mul_comm _ _).le y m _
+  have dg := fun f => @minpolyLeMul D w k _ Y s f Γ B _ _ _ _ _ _ _ ev e1 e2 argumentInProof_399 e3Impl l lv cn addBound_2 boundedDegreePolynomial subIsSymm s1 (ringHomBound e1 e2 argumentInProof_399 e3Impl l (c := c₂) (fun y m =>
+    (H₂ D X hn siImpl toAffinePoint.2.2.2.2.1 3 w s three_pos dvd_rfl argumentInProof_399 s1 (fun k f => s4Impl 3 k f three_pos) _ (mul_comm _ _).le y m _
       ((subalgebraInProof_6 D).one_mem).1).imp fun _ q => ⟨q.1, q.2.2.1, q.2.2.2.2⟩) fun _ => pNeNatDegree_10 s1 (fun k j f => H₃ D ι X k j f siImpl hn toAffinePoint) rfl)
   have en : existsFderivContDiff D ≤ n := (Nat.div_le_self _ _).trans ((rank_le_height _).trans hn)
   rcases j.eq_zero_or_pos with rfl | j0Impl
   · exact Nat.zero_le _
   have a' : ∀ i, mvPowerSeries_2 D Γ 1 (w * k) fun x => f i x * f ⟨0, j0Impl⟩ x ^ (w - 1) := fun i => by
-    rw [mulEqAdd finsuppStrictBound]; exact mulMembership_3 (a i) (powMembership_7 (a _) _)
+    rw [mulEqAdd argumentInProof_399]; exact mulMembership_3 (a i) (powMembership_7 (a _) _)
   choose b hb using fun i => e3Impl _ _ (a' i)
   have evalIdentity : ∀ (u : Fin j → ℂ) x t, ev x t (∑ i, u i • b i) = t ^ (w * k) * ∑ i, u i * (f i x * f ⟨0, j0Impl⟩ x ^ (w - 1)) := fun u x t => by
     simp only [map_sum, map_smul, hb, smul_eq_mul, Finset.mul_sum, mul_left_comm (u _)]

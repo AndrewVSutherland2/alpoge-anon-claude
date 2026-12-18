@@ -148,7 +148,7 @@ theorem recurrenceCharPolyHfdeg : IsSimpleRecurrenceNumberField := by
   obtain ⟨hrec, hsep, h0, ha, hu0⟩ := hu
   set f := recurrenceCharPoly a with hf
   obtain ⟨hfm, hfdegImpl⟩ := recurrenceCharPolyEqK a
-  have rEqZero : f ≠ 0 := hfm.ne_zero
+  have argumentInProof_438 : f ≠ 0 := hfm.ne_zero
   have hsplit : (f.map (algebraMap ℚ ℂ)).Splits := IsAlgClosed.splits _
   let M : IntermediateField ℚ ℂ := IntermediateField.adjoin ℚ (f.rootSet ℂ)
   have modMonomialInProof : IsSplittingField ℚ M f := IntermediateField.adjoin_rootSet_isSplittingField hsplit
@@ -193,7 +193,7 @@ theorem recurrenceCharPolyHfdeg : IsSimpleRecurrenceNumberField := by
     constructor
     · rintro ⟨j, rfl⟩
       rw [mem_rootSet]
-      refine ⟨rEqZero, ?_⟩
+      refine ⟨argumentInProof_438, ?_⟩
       apply Subtype.ext
       rw [hvalImpl, IntermediateField.coe_zero]
       exact (mem_rootSet.1 (e j).2).2
@@ -201,7 +201,7 @@ theorem recurrenceCharPolyHfdeg : IsSimpleRecurrenceNumberField := by
       rw [mem_rootSet] at hx
       have hxC : (x : ℂ) ∈ f.rootSet ℂ := by
         rw [mem_rootSet]
-        refine ⟨rEqZero, ?_⟩
+        refine ⟨argumentInProof_438, ?_⟩
         have h := congrArg Subtype.val hx.2
         rwa [hvalImpl, IntermediateField.coe_zero] at h
       refine ⟨e.symm ⟨x, hxC⟩, ?_⟩
@@ -224,7 +224,7 @@ theorem recurrenceCharPolyHfdeg : IsSimpleRecurrenceNumberField := by
       rintro _ ⟨z, hz, rfl⟩
       apply IntermediateField.subset_adjoin
       rw [mem_rootSet] at hz ⊢
-      refine ⟨rEqZero, ?_⟩
+      refine ⟨argumentInProof_438, ?_⟩
       rw [Polynomial.aeval_algHom_apply, hz.2, map_zero]
     exact hmapImpl ⟨x, hx, rfl⟩
   let σ : M →+* ℂ := (IntermediateField.val M).toRingHom
@@ -337,7 +337,7 @@ theorem recurrenceCharPolyHfdeg : IsSimpleRecurrenceNumberField := by
     have hinv := heightLogHeight_3 heightIdentity_3 M V.det (-1)
     rw [zpow_neg_one] at hinv
     have hinv' : formHeightInProof (V.det)⁻¹ = formHeightInProof V.det := by rw [hinv]; norm_num
-    have differentiableOnEqExp : Real.log (k.factorial * (B ^ k) ^ k) ≤ k ^ 2 * B := logLePow_16 k hH0
+    have argumentInProof_397 : Real.log (k.factorial * (B ^ k) ^ k) ≤ k ^ 2 * B := logLePow_16 k hH0
     have hDetIdentity_8 : γ j = (V.det)⁻¹ * (V.updateCol j b).det := by simp [γ, Matrix.cramer_apply]
     have hk3 : (k : ℝ) ^ 2 ≤ k ^ 3 := by
       rcases Nat.eq_zero_or_pos k with hk | hk

@@ -44,8 +44,8 @@ theorem absoluteValueEqNorm (_ : F.MemCongruenceSubgroupIff) (_ : F.LieSubmodule
   have := fullCondition_4; have := B.oneIdentity_20; have := B.submoduleBound_3; have := fullCondition_2; have := fullCondition_3; have := fullCondition_5; have := matrixLim
   have := mulIdentityLieIdeal; have := leAntisymmFinrankBound; have := finInProof_11; have := A.measureMa; have := A.submodulePderivGt; have := A.degreeEqPow; have := A.finrankStrongInductionOn; have := B1Impl.impCoprimeFactorialOfLt
   have := B1Impl.valuationSubringInjective; have := expAevalIdentity.mvPolynomialXCharpoly; have := expAevalIdentity.addBoundContinuous; have := haveICharZeroOfInjectiveAlgebraMap; have := AdicIndexBounds.expAevalIdentity.polynomialIdentityLog; have := AdicIndexBounds.expAevalIdentity.valuationBound_5; have := E.algebraMapIdentity_4; have := logBound_230
-  have c : E.EqvSymCondition → SubmoduleFiniteDimensionalCondition := fun c => powBoundNumberField c p d r
-  have : E.EqvSymCondition → RangeFilterFiniteDimensional := fun h => subgroupInProof.haveIIntermediateField finInProof_11 (c h) fullCondition_4 B.oneIdentity_20
+  have c : E.ChebotarevBound → SubmoduleFiniteDimensionalCondition := fun c => powBoundNumberField c p d r
+  have : E.ChebotarevBound → RangeFilterFiniteDimensional := fun h => subgroupInProof.haveIIntermediateField finInProof_11 (c h) fullCondition_4 B.oneIdentity_20
   have : PrimeMatrixCondition_6 := by apply ringHomMapMatrix <;> with_reducible assumption
   have : ValuationConditionLieCondition := by apply CardConditionSubmonoidEndCondition <;> with_reducible assumption
   have : SubfieldSubringCondition := by apply SubringContainsSpecialLinear_7 <;> with_reducible assumption

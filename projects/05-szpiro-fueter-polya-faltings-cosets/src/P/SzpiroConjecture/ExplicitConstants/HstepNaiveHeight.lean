@@ -151,8 +151,8 @@ private lemma logNaiveHeight (hF : XRepCondition) (symplecticGroupInProof_19 : I
     simp only [Pi.zero_apply, Int.cast_eq_zero] at h0 h1
     rw [h0, h1] at hg1
     simp at hg1
-  have differentiableOnEqExp := abs_le.mp (hC₀ A B hD _ hvImpl)
-  obtain ⟨hAlgebraMapNeZero, hLogEqLogNonneg_13⟩ := logNonneg_43 hD hgd
+  have argumentInProof_397 := abs_le.mp (hC₀ A B hD _ hvImpl)
+  obtain ⟨argumentInProof_405, hLogEqLogNonneg_13⟩ := logNonneg_43 hD hgd
   rw [hNaiveHeightEqLog, hP', abs_le, add_mul]
   constructor <;> linarith
 

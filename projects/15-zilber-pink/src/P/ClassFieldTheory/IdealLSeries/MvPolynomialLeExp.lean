@@ -35,7 +35,7 @@ theorem mvPolynomialLeExp (hFE : NumberFieldDifferentiableCondition_2) (hO : Num
       mvPolynomialInProof_1018 s = s * (s - 1) * (NumberFieldToFunIdealModulusData.ackMembership K).gammaNrRealPlaces s * (NumberFieldToFunIdealModulusData.ackMembership K).lSeriesCoeff s := by
     intro s hs
     simp only [stepCondition_30]
-    rw [mvPolynomialEqDiscr hFE K hs, NumberFieldToFunIdealModulusData.ackMembershipEqGamma, NumberFieldToFunIdealModulusData.ackMembershipEqDedekindZeta]
+    rw [mvPolynomialEqDiscr hFE K hs, NumberFieldToFunIdealModulusData.ackMembershipEqGamma, NumberFieldToFunIdealModulusData.lSeries_trivial_eq_dedekindZeta]
     have h1 := hmul s
     calc ((D : ℝ) : ℂ) ^ (-(s / 2)) * (s * (s - 1) * ((D : ℝ) : ℂ) ^ (s / 2) *
           Gammaℝ s ^ nrRealPlaces K * Gammaℂ s ^ nrComplexPlaces K * dedekindZeta K s)

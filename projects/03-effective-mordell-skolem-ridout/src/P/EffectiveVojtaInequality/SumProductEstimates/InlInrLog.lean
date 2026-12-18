@@ -289,7 +289,7 @@ private theorem ncardLeLog_3 {X : Finset ℂ} {ν : ℂ → ℝ} {θ lo : ℝ} (
     ((sizesInProof X ν θ x).ncard : ℝ) * θ ≤ 5 * Real.log (1 / lo) := by
   obtain ⟨hmono, hLoBound_4, hHiBound⟩ := monotoneGtSum hlo hν hs hx 0
   have hOneLeLo : lo ≤ 1 := (hLoBound_4 0).trans (hHiBound 0)
-  have differentiableOnEqExp : 0 ≤ Real.log (1 / lo) := Real.log_nonneg (by rw [le_div_iff₀ hlo]; linarith)
+  have argumentInProof_397 : 0 ≤ Real.log (1 / lo) := Real.log_nonneg (by rw [le_div_iff₀ hlo]; linarith)
   by_cases hfin : (sizesInProof X ν θ x).Finite
   · rw [Set.ncard_eq_toFinset_card _ hfin]
     have key := logBound_686 hmono hlo hLoBound_4 hHiBound (ρ := 1 - θ) (by linarith)

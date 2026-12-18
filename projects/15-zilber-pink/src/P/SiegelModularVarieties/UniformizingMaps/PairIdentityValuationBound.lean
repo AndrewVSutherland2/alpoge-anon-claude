@@ -48,7 +48,7 @@ theorem pairIdentityValuationBound : SubmoduleSpanBoundCondition_2 := by
     rw [fderiv_pi fun p => hR (f p)]
     exact (injective_iff_map_eq_zero _).2 fun z hz => hf z fun p => congrFun hz p
   refine ⟨chartImpl, fun 𝒰 hbig c₀ hc₀ => ?_⟩
-  set Ω : Set (submoduleInProof_9 (g + r)) := sym ⁻¹' elimCard_4 (detEqUniv g r) (co M) 𝒰 with mvPowerSeriesPderiv
+  set Ω : Set (submoduleInProof_9 (g + r)) := sym ⁻¹' elimCard_4 (upperLeftSiegelDomain g r) (co M) 𝒰 with mvPowerSeriesPderiv
   have hπ : AnalyticOnNhd ℂ (fun v => ∏ k ∈ 𝒰, co M (sym v) k) (submoduleZModIdentity g r) := ((hH _).1 (prodMembership_8 _ fun k => intermediateFieldAdjoin_53 M k)).1
   have hNeInProof : ∀ v ∈ Ω, co M (sym v) c₀ ≠ 0 := fun v hvImpl => Finset.prod_ne_zero_iff.1 hvImpl.2 _ hc₀
   have hden : ∀ γ ∈ subgroupInProof_5 g r M, ∀ v ∈ submoduleZModIdentity g r, (den γ.1 (sym v)).det ≠ 0 := fun γ hγ v hvImpl => by
@@ -63,7 +63,7 @@ theorem pairIdentityValuationBound : SubmoduleSpanBoundCondition_2 := by
     refine ⟨⟨?_, h3 hvImpl.2⟩, h4⟩
     rw [(l2Impl _).1]
     exact ((detFinsuppIdentity g r _ hvImpl.1).2.2.2 _ ((charZeroSymplecticGroup g r).2.2.1 γ h1).1).1
-  have hcrImpl : ∀ T ∈ detEqUniv g r, isTranscendenceBasisEqTrdeg T ∈ submoduleZModIdentity g r := fun T h => by show sym _ ∈ detEqUniv g r; rwa [symIdentity_2 h.1]
+  have hcrImpl : ∀ T ∈ upperLeftSiegelDomain g r, isTranscendenceBasisEqTrdeg T ∈ submoduleZModIdentity g r := fun T h => by show sym _ ∈ upperLeftSiegelDomain g r; rwa [symIdentity_2 h.1]
   refine ⟨⟨subgroupInProof_5 g r M, Ω, fun v => elimCard_2 (co M) c₀ 𝒰 (sym v),
     isOpen_iff_mem_nhds.2 fun v hvImpl => Filter.Eventually.and (hopImpl.mem_nhds hvImpl.1)
       ((hπ v hvImpl.1).continuousAt.eventually_ne hvImpl.2), fun γ hγ v hvImpl => hden γ hγ v hvImpl.1, hst,
@@ -111,7 +111,7 @@ theorem pairIdentityValuationBound : SubmoduleSpanBoundCondition_2 := by
       refine ⟨γ⁻¹, (subgroupInProof_5 g r M).inv_mem hγ, ⟨T, hT, h2.symm⟩, ?_⟩
       rw [norm_prod, ← Finset.prod_const, ← Finset.prod_const, ← Finset.prod_mul_distrib]
       refine Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun k hk => 
-        ((normLeElimCard (X := detEqUniv g r) (θ := co M) (T := sym (submoduleInProof_13 γ⁻¹ v)) hc₀ h4).2 k hk).trans ?_
+        ((normLeElimCard (X := upperLeftSiegelDomain g r) (θ := co M) (T := sym (submoduleInProof_13 γ⁻¹ v)) hc₀ h4).2 k hk).trans ?_
       rw [h5]
       gcongr
       exact hR _ hx
@@ -119,7 +119,7 @@ theorem pairIdentityValuationBound : SubmoduleSpanBoundCondition_2 := by
     exact (hB.idealIdentity_2 γ hγ).1.imp (fun h i j => hd.trans (h i j)) fun h i j => hd.trans (h.2 i j)
   · obtain ⟨C, hC⟩ := hB.matrixEqFinitePlace
     refine ⟨C * (((𝒰.card + 1) * 4 ^ g : ℕ) : ℝ), fun v hvImpl i j => ?_⟩
-    obtain ⟨-, h2⟩ := normLeElimCard (X := detEqUniv g r) (θ := co M) (T := sym v) hc₀ hvImpl
+    obtain ⟨-, h2⟩ := normLeElimCard (X := upperLeftSiegelDomain g r) (θ := co M) (T := sym v) hc₀ hvImpl
     obtain ⟨T, hT, hT'⟩ := hbig.1
     rw [mul_assoc, ← Real.log_pow]
     have hR2Impl : 2 ≤ 2 + ‖elimCard_2 (co M) c₀ 𝒰 (sym v)‖ := le_add_of_nonneg_right (norm_nonneg _)
@@ -136,10 +136,10 @@ theorem pairIdentityValuationBound : SubmoduleSpanBoundCondition_2 := by
     exact ⟨γ, hγ, by rw [submoduleInProof_13, ← h1, symEqV]⟩
   · obtain ⟨v0, hv0Impl : v0 ∈ Ω⟩ := hValuePos_34
     obtain ⟨𝔭, -, hWeightedHomogeneousComponent⟩ := (symInProof_5 g r).2.1
-    obtain ⟨P, hP, hZImpl, hiff⟩ := (pairIdentity_2 _ _ (detEqUniv g r) (co M) 𝒰 _ hc₀).2 (fun x hx0 hrel => by
+    obtain ⟨P, hP, hZImpl, hiff⟩ := (pairIdentity_2 _ _ (upperLeftSiegelDomain g r) (co M) 𝒰 _ hc₀).2 (fun x hx0 hrel => by
       have := (cl g r M c 𝒯 hG 𝔭 _ (hWeightedHomogeneousComponent _ hv0Impl.1).1).2.2.2 x (prodNeZeroIffImp hbig hx0)
       rw [(hWeightedHomogeneousComponent _ hv0Impl.1).2.1] at this
-      exact this hrel) (detEqUniv g r) ⟨⟨∅, Set.empty_subset _, by simp⟩, ⟨_, hv0Impl.1⟩, by
+      exact this hrel) (upperLeftSiegelDomain g r) ⟨⟨∅, Set.empty_subset _, by simp⟩, ⟨_, hv0Impl.1⟩, by
         rintro _ _ ⟨𝒴, interiorInProof_4, rfl⟩ ⟨𝒵, hIsClosedEqEmpty, rfl⟩ hU
         refine or_iff_not_imp_left.2 fun hn T' hT' => ⟨hT', fun Φ' latticeInProof_18 => ?_⟩
         obtain ⟨T, hT, hn⟩ := Set.not_subset.1 hn

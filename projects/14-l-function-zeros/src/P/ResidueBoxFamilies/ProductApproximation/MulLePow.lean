@@ -160,7 +160,7 @@ theorem logBound_33 {z : ℝ} (hz : z ≤ carrierInProof_13) :
   rw [b.powIdentity_485]
   have hn := b.addBound_6
   have hl : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
-  have hAlgebraMapNeZero : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have argumentInProof_405 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hΘ := b.leTransLe
   have hEInProof_7 := b.hLe_14
   have h2 : Θ ^ 2 ≤ s := b.powLeS_6 (by norm_num)

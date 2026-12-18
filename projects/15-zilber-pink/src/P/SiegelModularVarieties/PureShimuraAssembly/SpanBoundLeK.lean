@@ -144,7 +144,7 @@ def submoduleInProof_630 (subringInProof_501 : SubalgebraCastGtCondition) (D : D
   smul_mem' c _ a := (subringInProof_501 D).1.elim fun 𝓜 h => ⟨(h _).1 (𝓜.smul_mem ((h _).2 a.1) c), fun γ g y m => by
     rw [Pi.smul_apply, Pi.smul_apply, a.2 γ g y m, mul_smul_comm]⟩
 def spanBoundLeK (D : Dt) (k : ℕ) : Submodule ℂ (MatrixMvPolynomialCondition D.n ℝ → ℂ) where
-  carrier := {f | ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → LinearIndependentEvalCondition D k (idealInProof D γ k f)}
+  carrier := {f | ∀ γ, IsAut D.L D.y₀ γ → LinearIndependentEvalCondition D k (idealInProof D γ k f)}
   add_mem' a b γ g c x hx j y h := by
     simpa only [idealInProof, Pi.add_apply, add_div, add_zero] using (a γ g c x hx j y h).add (b γ g c x hx j y h)
   zero_mem' γ _ c x _ j y _ := by simpa only [idealInProof, Pi.zero_apply, zero_div] using tendsto_const_nhds
@@ -157,7 +157,7 @@ theorem subringGtPow (subringInProof_501 : SubalgebraCastGtCondition) {k f} (a :
   (subringInProof_501 D).1.elim fun 𝓜 h => ⟨(h _).1 (pow_mem ((h _).2 a.1) d), fun γ g y m => by
     rw [Pi.pow_apply, Pi.pow_apply, a.2 γ g y m, mul_pow, pow_mul]⟩
 theorem imageIdCongr (cn : BasisAevalIdentityCondition) {k f} (h : f ∈ spanBoundLeK D k) : LinearIndependentEvalCondition D k f := fun a x hx j y hy => by
-  have i : ArithmeticActionCondition_2 D.L D.y₀ 1 := ⟨fun x => by simp, by rw [funext arithmeticActionEqX_3]; exact Set.image_id' _⟩
+  have i : IsAut D.L D.y₀ 1 := ⟨fun x => by simp, by rw [funext arithmeticActionEqX_3]; exact Set.image_id' _⟩
   refine (h 1 i a x hx j y hy).congr' ((eventually_ge_atTop 0).mono fun t ht => ?_)
   obtain ⟨n, c, -⟩ := (cn D).1 _ (mulEqArithmeticAction i).1 _ (hy t ht).1 _ ((mulEqArithmeticAction i).2.2 _ (hy t ht).1)
   have := c (adjoinEqA D 1)
@@ -208,10 +208,10 @@ theorem redSubring : CanonicalHeightsSubmoduleCondition := by
     obtain ⟨F, g1, g2, continuousLinearMapInProof⟩ := c.1.ext _ f f1
     exact ⟨F, g1, fun p m => by rw [g2 p m.2, pow_mul, ← hπ _ p m.2]; rfl, fun m => continuousLinearMapInProof (f2 m)⟩
   · obtain ⟨γ, g, a, ha, t, t0, x', m, tr⟩ := c2 x.1 x.2
-    obtain ⟨c, hc, p, hp, μ, valueNeZero_2, hμ⟩ := a2 a ha x' m _ _ (fun j => by simpa using t0 j) tr
+    obtain ⟨c, hc, p, hp, μ, argumentInProof_443, hμ⟩ := a2 a ha x' m _ _ (fun j => by simpa using t0 j) tr
     have i := mulEqArithmeticAction (((lv D M).1 γ).1 g).1
     have n := ((cn D).1 _ i.1 _ x.2.1 _ (i.2.2 _ x.2.1)).1
-    refine ⟨⟨c, Set.mem_biUnion ha hc⟩, p, hp, (μ / D.castGt (adjoinEqA D γ) x.1) ^ k, pow_ne_zero _ (div_ne_zero valueNeZero_2 n), ?_⟩
+    refine ⟨⟨c, Set.mem_biUnion ha hc⟩, p, hp, (μ / D.castGt (adjoinEqA D γ) x.1) ^ k, pow_ne_zero _ (div_ne_zero argumentInProof_443 n), ?_⟩
     rintro j _ ⟨f, hf, rfl⟩
     change f x.1 = _ * f (π c p).1
     rw [hπ c p hp.2, ← pow_mul, div_pow, div_mul_eq_mul_div, ← hμ _ f hf, hf.2 γ g _ x.2.1]

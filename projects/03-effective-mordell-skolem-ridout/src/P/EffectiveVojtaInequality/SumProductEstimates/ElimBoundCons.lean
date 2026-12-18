@@ -72,7 +72,7 @@ theorem elimBoundCons : CorollariesSumProductCondition_2 := by
           ring
   have hε' : 3 ≤ ε * g := hSingleEqBy
   have hε : 0 < ε := by nlinarith [(Nat.cast_nonneg g : (0 : ℝ) ≤ g)]
-  have differentiableOnEqExp : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
+  have argumentInProof_397 : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
   have hg0 : (0 : ℝ) ≤ g := Nat.cast_nonneg _
   have hLogHeightSucc : (logHeight₁ (v 0) + ∑ j : Fin k, (logHeight₁ (v j.succ) + 2 * logHeight₁ (v j.succ - 1))) /
       ((g : ℝ) + 1) ≤ d' * (T + ε * ∑ j, absoluteLogHeight (u j) + 2 * k * Real.log 2) := by
@@ -81,7 +81,7 @@ theorem elimBoundCons : CorollariesSumProductCondition_2 := by
     have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg _
     have key : T + 3 * ∑ j, absoluteLogHeight (u j) + 2 * k * Real.log 2 ≤
         (T + ε * ∑ j, absoluteLogHeight (u j) + 2 * k * Real.log 2) * ((g : ℝ) + 1) := by
-      nlinarith [mul_nonneg hT hg0, mul_nonneg (mul_nonneg hk differentiableOnEqExp) hg0, mul_le_mul_of_nonneg_right hε' hX,
+      nlinarith [mul_nonneg hT hg0, mul_nonneg (mul_nonneg hk argumentInProof_397) hg0, mul_le_mul_of_nonneg_right hε' hX,
         mul_nonneg hε.le hX]
     nlinarith [mul_le_mul_of_nonneg_left key (by linarith : (0 : ℝ) ≤ d')]
   have hdisc : Real.log |(discr K' : ℝ)| ≤ d' * (4 * r ^ 2 * T + 2 * r ^ 2) := by

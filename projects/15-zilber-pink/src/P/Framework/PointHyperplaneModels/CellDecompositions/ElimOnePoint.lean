@@ -22,7 +22,7 @@ def elimZMod_2 (y : M.F) (i : OnePoint (ZMod p)) (t : OnePoint (ZMod p)) : M.F :
   t.elim y (zModOnePoint_6 X i)
 def elimOnePoint_2 (r r' : ZMod p) (t : OnePoint (ZMod p)) : M.F :=
   t.elim (zModOnePoint_6 X OnePoint.infty r') fun s => zModOnePoint_6 X s (r + s * r')
-section OnePointZModCondition
+section SampleClassTuple
 omit [Infinite K] [CharP K p] [PerfectRing K p] [Algebra (ZMod p) K]
 theorem powIdentityInftyEq (i r) : radius (zModOnePoint_6 X i r) = radius (X.f 0) := by
   refine X.powIdentity_12 fun h0 => ?_
@@ -60,7 +60,7 @@ theorem distIdentity_147 (y y' : M.F) (i) :
   · induction t using OnePoint.rec with
     | infty => exact absurd rfl ht
     | coe s => simp [elimZMod_2]
-end OnePointZModCondition
+end SampleClassTuple
 private theorem matrixIdentity_1155 (g : eventuallyFixingGL p) : matrixInProof_54 (fun s => a.smul g (X.F (pointVector s))) = radius X.onePointInfty_3 :=
   appMatrix (fun s => X.F (pointVector s)) (a.hom g) (a.rank_hom_app g Unit)
 theorem matrixIdentity_692 (g : eventuallyFixingGL p) :

@@ -77,7 +77,7 @@ theorem maxHdiff : ArithmeticHyperbolicCondition_14 := by
     deriv_comp_mul_left (r : ℂ) X z
   set f : ℂ → ℝ := fun z => detIdentity (deriv X z) / detIdentity (X z)
   set G : ℂ → ℝ := fun z => C.natDegreeIdentity δ φ (X z) (deriv X z)
-  have rEqZero : ∀ z, 0 ≤ f z := fun z => div_nonneg (valueNonneg_9 _) (valueNonneg_9 _)
+  have argumentInProof_438 : ∀ z, 0 ≤ f z := fun z => div_nonneg (valueNonneg_9 _) (valueNonneg_9 _)
   have hfr : ∀ z, detIdentity (deriv (fun z => X (r * z)) z) / detIdentity (X (r * z)) = r ^ 2 * f (r * z) := by
     intro z
     rw [hderiv, normIdentity_3, hnr, mul_div_assoc]
@@ -103,11 +103,11 @@ theorem maxHdiff : ArithmeticHyperbolicCondition_14 := by
     (Integrable.const_mul hXint (max b 0)).mono' (hContinuousOnEqBy_2.aestronglyMeasurable measurableSet_ball)
       (ae_restrict_of_forall_mem measurableSet_ball fun z hz => by
         rw [Real.norm_eq_abs]; exact hMaxEqBy_29 z hz)
-  have differentiableOnEqExp : ∀ R : ℝ, IntegrableOn (fun z : ℂ => 2 / Real.pi * -Real.log ‖z‖) (ball 0 R) := fun R =>
+  have argumentInProof_397 : ∀ R : ℝ, IntegrableOn (fun z : ℂ => 2 / Real.pi * -Real.log ‖z‖) (ball 0 R) := fun R =>
     Integrable.const_mul (Integrable.neg (integrableOnGtLog_2 R)) (2 / Real.pi)
   have hIntegrableOnEqBy_6 : IntegrableOn (fun z => 2 / Real.pi * -Real.log ‖z‖ * G z) (ball 0 r) := by
     have h := IntegrableOn.continuousOn_mul_of_subset (hContinuousOnEqBy_2.mono (closedBall_subset_ball hr1))
-      (differentiableOnEqExp r) (isCompact_closedBall 0 r) measurableSet_ball ball_subset_closedBall
+      (argumentInProof_397 r) (isCompact_closedBall 0 r) measurableSet_ball ball_subset_closedBall
     exact h.congr_fun (fun z _ => mul_comm _ _) measurableSet_ball
   have hLogEqLogExp : Real.log r < 0 := Real.log_neg hr0 hr1
   set K := 2 / Real.pi * -Real.log r * max b 0 with hK
@@ -176,8 +176,8 @@ theorem maxHdiff : ArithmeticHyperbolicCondition_14 := by
       exact norm_integral_le_of_norm_le (Integrable.const_mul (hXint.mono_set hsub) _)
         (ae_restrict_of_forall_mem measurableSet_ball fun z hz => by
           rw [Real.norm_eq_abs]; exact hMaxEqBy_29 z (hsub hz))
-    have hp : 0 ≤ ∫ z in ball (0 : ℂ) r, f z := setIntegral_nonneg measurableSet_ball fun z _ => rEqZero z
-    have hq : 0 ≤ ∫ z in ball (0 : ℂ) 1 \ ball 0 r, f z := setIntegral_nonneg hMeasurableSetEqMeasurableSetBall fun z _ => rEqZero z
+    have hp : 0 ≤ ∫ z in ball (0 : ℂ) r, f z := setIntegral_nonneg measurableSet_ball fun z _ => argumentInProof_438 z
+    have hq : 0 ≤ ∫ z in ball (0 : ℂ) 1 \ ball 0 r, f z := setIntegral_nonneg hMeasurableSetEqMeasurableSetBall fun z _ => argumentInProof_438 z
     have hpi : 2 / Real.pi ≤ 1 := by
       rw [div_le_one Real.pi_pos]; linarith [Real.pi_gt_three]
     have hL : 0 ≤ 2 / Real.pi * -Real.log r := mul_nonneg (by positivity) (by linarith)

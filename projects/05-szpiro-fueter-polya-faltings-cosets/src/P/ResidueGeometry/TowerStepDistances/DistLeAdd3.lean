@@ -53,7 +53,7 @@ theorem _root_.Arithmetic.ScaleRegime.zModLeDist_2 {Δ : Type} {X₁ : MixedSamp
   have u₁ := (indepInProof_7 (V := fun ω => p * Z ω) hX hi fun ω ω' e => by simp only [hZImpl ω ω' e]).1
   have lamSubmodule := (indepInProof_7 (V := fun ω => p * lieLeNorm (mvPolynomialPolynomial_2 Y Z) ω) eqvInProof_51 iX fun ω ω' e => by
     simp only [lieLeNorm, hWrap ω ω' e]).1
-  have up := isOpenMemTarget h.powBoundLamLe hq hS.eqv hS.up u₁ lamSubmodule ((measureRealMonoSubmoduleLe fun ω hNeInProof hw => hNeInProof (by
+  have up := dist_le_of_eventProbability_le h.powBoundLamLe hq hS.eqv hS.up u₁ lamSubmodule ((measureRealMonoSubmoduleLe fun ω hNeInProof hw => hNeInProof (by
     simp only [mvPolynomialPolynomial_2, hAlgebraMapEqEval] at hw ⊢
     rw [hw]; push_cast; ring)).trans (wrap.trans (by linarith)))
   have := h.mulLeOne_3 h.lamBound_17.2
@@ -107,13 +107,13 @@ theorem _root_.Arithmetic.ScaleRegime.distLeAdd_10 (hmqImpl : (p : ℝ) ^ n / q'
   have move : ∀ {X₂ : MixedSampleSpace → ZMod q}, IsUniformLocal X₂ → Indep E (pairVariables X₂ E') →
       (yo X₂ ⊞₂ R • T.G j (mvPolynomialPolynomial_2 E fun ω => -lieLeNorm E' ω)) ⊞₂ R • T.G j E' = R • T.G j E ⊞₂ (yo X₂ ⊞₂ R • T.G j E') ∧
       (yo X₂ ⊞₂ R • T.G j E) ⊞₂ R • T.G j E' = R • T.G j E ⊞₂ (yo X₂ ⊞₂ R • T.G j E') := fun {X₂} lamSubmodule i₂ => by
-    have xEqZero := (hS.eqv.aevalEqU lamSubmodule).mono (submoduleInjective X₂ E')
+    have argumentInProof_444 := (hS.eqv.aevalEqU lamSubmodule).mono (submoduleInjective X₂ E')
     have fb := (subgroupInProof_16 eInProof).mono (submoduleInjective_2 X₂ E')
     have i₃ := (indepInProof_7 subInProof_14 i₂ (zInProof_2 hValuationSubringEqRangeStep (submoduleInjective_2 _ _))).2
     constructor
-    · rw [boxMidIdentityEq (yo X₂), ← (distIdentity_3 i₃ (realInProof_41 uD) (subgroupInProof_16 uD) xEqZero fb).2, indepIndepGtEq i₃ (realInProof_41 uD) (subgroupInProof_16 uD) xEqZero fb, flat,
-        indepIndepGtEq i₂ (realInProof_41 subInProof_14) (subgroupInProof_16 subInProof_14) xEqZero fb]
-    · rw [boxMidIdentityEq (yo X₂), ← (distIdentity_3 i₂ (realInProof_41 subInProof_14) (subgroupInProof_16 subInProof_14) xEqZero fb).2]
+    · rw [boxMidIdentityEq (yo X₂), ← (distIdentity_3 i₃ (realInProof_41 uD) (subgroupInProof_16 uD) argumentInProof_444 fb).2, indepIndepGtEq i₃ (realInProof_41 uD) (subgroupInProof_16 uD) argumentInProof_444 fb, flat,
+        indepIndepGtEq i₂ (realInProof_41 subInProof_14) (subgroupInProof_16 subInProof_14) argumentInProof_444 fb]
+    · rw [boxMidIdentityEq (yo X₂), ← (distIdentity_3 i₂ (realInProof_41 subInProof_14) (subgroupInProof_16 subInProof_14) argumentInProof_444 fb).2]
   have u₁ := (indepInProof_7 (V := fun ω => -(p * lieLeNorm E' ω)) hX hi (by traceDivisibilityY)).1
   have i₁ : Indep E (pairVariables (mvPolynomialPolynomial_2 X₁ fun ω => -(p * lieLeNorm E' ω)) E') := indepInProof_2 hBoundedDegreeIdentity_2 (by traceDivisibilityY)
   have hIndepEqElim : Indep E (pairVariables X E') := (iX.elimInProof hIndepIdentity_13).2

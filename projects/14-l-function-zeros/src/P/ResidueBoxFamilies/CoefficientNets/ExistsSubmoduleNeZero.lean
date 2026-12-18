@@ -21,7 +21,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 set_option maxHeartbeats 800000 in
 theorem existsSubmoduleNeZero : ∃ C : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {κ m k N submoduleInProof_18 N₁ : ℕ} [NeZero N]
-    [NeZero submoduleInProof_18] [NeZero N₁] {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {matrixInProof_962 : Finset (matrixInProof_2 κ k → ℤ)} {ϖ : ℝ≥0} {R R₀ i₀ kl hMap : ℕ}
+    [NeZero submoduleInProof_18] [NeZero N₁] {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {matrixInProof_962 : Finset (matrixInProof_2 κ k → ℤ)} {ϖ : ℝ≥0} {R R₀ i₀ kl argumentInProof_413 : ℕ}
     {δ δ' o e S τ : ℝ}, ResidueFamilyEstimates.TendstoNhdsCondition sc → k < m → 0 < ϖ → 100 / (ϖ : ℝ) ≤ o → S ≤ sc.T ^ (1 / 1000 : ℝ) →
     Function.Injective (matrixInProof_47 𝓔 N) → Function.Injective (matrixInProof_47 matrixInProof_962 submoduleInProof_18) → matrixInProof_962.Nonempty →
     (∀ v, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (famInProof (w := w) m v (matrixInProof_47 𝓔 N))) (R / ϖ) o) →
@@ -32,14 +32,14 @@ theorem existsSubmoduleNeZero : ∃ C : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemD
     FamilyOperations.distLeAdd (mulNotMemNonunits (w := w) 𝓔 N ϖ R) S (100 * m) e → 0 ≤ τ → τ ≤ 1 → ((κ * (k + 1) * N₁ : ℕ) : ℝ) ≤ τ * submoduleInProof_18 →
     FamilyOperations.CoeffCondition_3 (FamImpl.filterLocal (w := w) (Γ := CoeffEvalCondition matrixInProof_962 submoduleInProof_18) 1) (R₀ / ϖ) o →
     FamilyOperations.CondSuccCondition (MvPolynomialIsHomogeneousCondition (w := w) matrixInProof_962 submoduleInProof_18 ϖ R) (FamilyOperations.distDistBound (5 * k : ℝ≥0) id (mulNotMemNonunits matrixInProof_962 submoduleInProof_18 ϖ R)) o →
-    ∀ ζ : ∀ α : matrixInProof_2 κ k, NeZeroFamZModCellData w sc N₁ (icoIndicator_2 g i₀ kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+    ∀ ζ : ∀ α : matrixInProof_2 κ k, NeZeroFamZModCellData w sc N₁ (icoIndicator_2 g i₀ kl argumentInProof_413 α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
     Le (zMod_15 (𝓔 := matrixInProof_962) (N₁ := N₁)) (mulNotMemNonunits (w := w) matrixInProof_962 submoduleInProof_18 ϖ R)
       (FamImpl.smul (5 * k : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)) δ →
     Le (matrixZMod_8 (k := k) 𝓔 N (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
       (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)))
       (C * (δ + δ' + e + (m + 1) * o) + 100 * m * toFunToLex τ S) := by
   refine ⟨1000, ?_⟩
-  intro w sc g κ m k N submoduleInProof_18 N₁ _ _ _ 𝓔 matrixInProof_962 ϖ R R₀ i₀ kl hMap δ δ' o e S τ hT injRingHom hϖ hAevalMembershipEqMulNonneg hS hinj injectiveMatrix_36 hNeInProof submoduleInProof_709 submoduleInProof_702
+  intro w sc g κ m k N submoduleInProof_18 N₁ _ _ _ 𝓔 matrixInProof_962 ϖ R R₀ i₀ kl argumentInProof_413 δ δ' o e S τ hT injRingHom hϖ hAevalMembershipEqMulNonneg hS hinj injectiveMatrix_36 hNeInProof submoduleInProof_709 submoduleInProof_702
     hchainInProof_5 hLe_2 hδ he hle hM inlInProof_57 hτ1 hτ hF argumentInProof_6 ζ hζ hsup
   have valuationAlgebraMap_7 : (0 : ℝ) < ϖ := by exact_mod_cast hϖ
   have ho : 0 < o := lt_of_lt_of_le (by positivity) hAevalMembershipEqMulNonneg

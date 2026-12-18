@@ -14,21 +14,21 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
-def icoRow_2 (g : TendstoFinsetSumCondition) (i₀ kl hMap k row : ℕ) : ℕ → ℝ → ℝ≥0 := fun j μ =>
-  ∑ i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap),
+def icoRow_2 (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 k row : ℕ) : ℕ → ℝ → ℝ≥0 := fun j μ =>
+  ∑ i ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413),
     if (i₀ ≤ i ∧ row + j < k) ∨ (i < i₀ ∧ j < k) then (g.tendstoGtElimDistinct i).indicator 1 μ else 0
 
-theorem icoRowIdentity (g : TendstoFinsetSumCondition) {κ k : ℕ} (i₀ kl hMap : ℕ) (α : matrixInProof_2 κ k) :
-    icoIndicator_2 g i₀ kl hMap α = icoRow_2 g i₀ kl hMap k α.2 := rfl
+theorem icoRowIdentity (g : TendstoFinsetSumCondition) {κ k : ℕ} (i₀ kl argumentInProof_413 : ℕ) (α : matrixInProof_2 κ k) :
+    icoIndicator_2 g i₀ kl argumentInProof_413 α = icoRow_2 g i₀ kl argumentInProof_413 k α.2 := rfl
 
 def degreeGapRatio (m k : ℕ) : ℝ≥0 := ((m - k : ℕ) : ℝ≥0) / (5 * m)
 
-def xLeAdd (g : TendstoFinsetSumCondition) (i₀ kl hMap m k : ℕ) (t : ℕ → ℕ → ℝ → ℝ≥0) : ℕ → ℕ → ℝ → ℝ≥0 := fun row j μ =>
-  if row ≤ k ∧ t row j μ = 1 then degreeGapRatio m k + (1 - degreeGapRatio m k) * icoRow_2 g i₀ kl hMap k row j μ else t row j μ
+def xLeAdd (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 m k : ℕ) (t : ℕ → ℕ → ℝ → ℝ≥0) : ℕ → ℕ → ℝ → ℝ≥0 := fun row j μ =>
+  if row ≤ k ∧ t row j μ = 1 then degreeGapRatio m k + (1 - degreeGapRatio m k) * icoRow_2 g i₀ kl argumentInProof_413 k row j μ else t row j μ
 
-def icoRow (g : TendstoFinsetSumCondition) (i₀ kl hMap m : ℕ) : ℕ → ℕ → ℕ → ℝ → ℝ≥0
-  | 0 => icoRow_2 g i₀ kl hMap m
-  | d + 1 => xLeAdd g i₀ kl hMap m (m - (d + 1)) (icoRow g i₀ kl hMap m d)
+def icoRow (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 m : ℕ) : ℕ → ℕ → ℕ → ℝ → ℝ≥0
+  | 0 => icoRow_2 g i₀ kl argumentInProof_413 m
+  | d + 1 => xLeAdd g i₀ kl argumentInProof_413 m (m - (d + 1)) (icoRow g i₀ kl argumentInProof_413 m d)
 
 def oneGt_2 (t : ℕ → ℕ → ℝ → ℝ≥0) (row : ℕ) : ℕ → ℝ → ℝ≥0 := fun j μ => if t row j μ = 1 then 1 else 0
 

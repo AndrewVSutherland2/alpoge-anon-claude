@@ -24,7 +24,7 @@ structure MvPolynomialTotalDegreeCondition (N : ℕ) (ε : matrixSymplecticGroup
 theorem matrixEqY_6 {m n : Type} [Fintype m] {U : Submodule ℚ (Matrix m n ℚ)} {ε : Matrix m m ℚ} (h : ∀ b ∈ U, ε * b = b) :
     ∀ Y ∈ submoduleMatrix_6 ℝ U, matrixInProof_23 ℝ ε * Y = Y := fun _ y => LinearMap.eqOn_span (f := matrixInProof_89 (matrixInProof_23 ℝ ε)) (g := LinearMap.id) (by
   rintro _ ⟨b, hb, rfl⟩; exact (matrixIdentity_79 ε b).symm.trans (congrArg (matrixInProof_23 ℝ) (h b hb))) y
-theorem subringIdentity_10 (E : Ext) (F : frameInProof) {N : ℕ} {T : Pt (g + r)} (m : T ∈ detEqUniv g r) (h : ThetaGaloisOrbits.IdempotentSliceWitness N T) :
+theorem subringIdentity_10 (E : Ext) (F : frameInProof) {N : ℕ} {T : Pt (g + r)} (m : T ∈ upperLeftSiegelDomain g r) (h : ThetaGaloisOrbits.IdempotentSliceWitness N T) :
     ∃ β ε 𝔨 B, mapMatrixIdentity_2 β ∧ MvPolynomialIsHomogeneousCondition_2 (2 * N * N) β ∧ subringInProof_5 (N ^ 2) ε ∧ ε * ε = ε ∧ ε ≠ 0 ∧ MvPolynomialTotalDegreeCondition N ε 𝔨 B (castToBlocks β T) := by
   obtain ⟨e, 𝔨, B, v₀, inlInr_2, e1, e2, be, -, sk, s1, s2, k1Impl, k2Impl, matrixIdentityEqToP, hvImpl, w1Impl, w2Impl⟩ := h
   have triImpl : ConstVarSaturationData 𝔨 B (subInProof_131 B) := ⟨sk, fun S hS => ThetaGaloisOrbits.G.submoduleSpanInduction_2 S (Submodule.span_mono (by
@@ -90,7 +90,7 @@ theorem mulIdentity_1426 {R : Type} [CommRing R] {ε Y : matrixSymplecticGroup g
 theorem mulMembershipEqMorGt_2 (E : Ext) (F : frameInProof) (hD : subringMvPowerSeries) {N P D : ℕ} {ε α : matrixSymplecticGroup (g₀ + g₁) ℚ} {𝔨 B} {T : Pt ((g₀ + g₁) + r)}
     (C : MvPolynomialTotalDegreeCondition N ε 𝔨 B T) (s : α ∈ symplecticGroup (Fin (g₀ + g₁)) ℚ) (e : α * ε = up (Fin.natAdd g₀) 1 * α) (D0Impl : 0 < D)
     (hα : IBImpl (P ^ 1) ((D : ℚ) • α)) (argumentInProof_136 : 2 ≤ P) (hn : Fintype.card (idealMvPowerSeries_2 (g₀ + g₁)) ≤ P) (hN : N ≤ P ^ 1) :
-    ∃ T₀ ∈ detEqUniv g₀ r, ∃ T₁ ∈ detEqUniv g₁ r, ∃ modelLie B₁, castToBlocks (mulMembership α 0 0) T = morSubalgebraEndGt T₀ T₁ ∧ ToSubmoduleLieCondition (P ^ 9) modelLie B₁ (subInProof_131 B) ∧
+    ∃ T₀ ∈ upperLeftSiegelDomain g₀ r, ∃ T₁ ∈ upperLeftSiegelDomain g₁ r, ∃ modelLie B₁, castToBlocks (mulMembership α 0 0) T = morSubalgebraEndGt T₀ T₁ ∧ ToSubmoduleLieCondition (P ^ 9) modelLie B₁ (subInProof_131 B) ∧
       SiegelModularVarieties.IntegralIdentityLogCondition modelLie (rankLeMinpoly T₁) ∧ morGt T₁ ∈ submoduleMatrix_6 ℝ B₁ ∧ RingExpCharProveClosedDistance modelLie B₁ (subInProof_131 B) (morSubalgebraEndGt T₀ T₁) := by
   have hh := Fin.natAdd_injective g₁ g₀
   have m := C.unfoldTransposeMul.1.1

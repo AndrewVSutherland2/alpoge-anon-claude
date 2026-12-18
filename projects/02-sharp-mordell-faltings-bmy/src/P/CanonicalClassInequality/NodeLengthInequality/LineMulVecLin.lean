@@ -197,7 +197,7 @@ end SubmoduleConditionMatrixCondition
 
 open SubmoduleConditionMatrixCondition in
 theorem meanInrGt : ArithmeticConditionCondition_39 := by
-  intro k hSub lineInProof_4 groundCondition_33 L Ω _ _ _ t hB r ν hν s Ξ κ ε hκ differentiableOnEqExp hε
+  intro k hSub lineInProof_4 groundCondition_33 L Ω _ _ _ t hB r ν hν s Ξ κ ε hκ argumentInProof_397 hε
   have aevalEqZero : BothOffVData L t := k.spanRange_3.mean L Ω t hB
   have inrGt := k.spanRange_3.degree L Ω t hB (Fin r → Ω) (Fin s → Ω) (Fin s → Ω)
   have zMod_16 := k.spanRange_3.degree L Ω t hB (Fin s → Ω) (Fin s → Ω) (Fin s → Ω)
@@ -261,7 +261,7 @@ theorem meanInrGt : ArithmeticConditionCondition_39 := by
       rw [← hElim]
       exact hfac _ _ (by rw [hAddEqSumUnivFour, h])
     have hLogBound_82 : AlgebraMapCondition_13 hZeroGe_7 realInProof_77 := by
-      obtain ⟨Z, hZImpl⟩ := differentiableOnEqExp
+      obtain ⟨Z, hZImpl⟩ := argumentInProof_397
       refine ⟨Z, fun b => ?_⟩
       obtain ⟨c, hc, hcvImpl⟩ := hZImpl b
       refine ⟨c, hc, fun w hw => ?_⟩

@@ -30,7 +30,7 @@ theorem resGtEvalIdentity {y : Fin 3 → ℕ → S.A.M.F} (h : ∀ v, S.Integral
   convert hp using 3
   exact triIdentity fun v => y v p.1
 
-theorem filterNeFilterPrimes {Z : Fin 2 → submoduleProjectiveVarieties} {z} (hZImpl : R.LocMeasureCondition_2 Z z)
+theorem filterNeFilterPrimes {Z : Fin 2 → IntVariableSeq} {z} (hZImpl : R.LocMeasureCondition_2 Z z)
     (hz : ∀ᶠ i in (R.U : Filter ℕ), z 1 i + 2 * Real.log (R.J i) ≤ z 0 i) :
     ∃ (q l₁ l₂ : ℕ → ℕ) (E : _), R.FilterPrimesPrimesCondition Z E ∧
       (∀ᶠ i in (R.U : Filter ℕ), l₁ i ≠ l₂ i ∧ R.J i * (2 * R.P₀ i) ^ R.n ≤ q i ∧
@@ -63,7 +63,7 @@ theorem filterNeFilterPrimes {Z : Fin 2 → submoduleProjectiveVarieties} {z} (h
         Finset.subset_union_right))
       fun v => S.resGt_2 hZImpl hz hE v
 
-theorem tendstoGtEvalIdentity {Z : Fin 2 → submoduleProjectiveVarieties} {z} (hZImpl : R.LocMeasureCondition_2 Z z)
+theorem tendstoGtEvalIdentity {Z : Fin 2 → IntVariableSeq} {z} (hZImpl : R.LocMeasureCondition_2 Z z)
     (hz : ∀ᶠ i in (R.U : Filter ℕ), z 1 i + 2 * Real.log (R.J i) ≤ z 0 i) {E} (hE : R.FilterPrimesPrimesCondition Z E) :
     Tendsto (fun p : ℕ × Nat.Primes => RadialMetricAction.radius (evalIdentity_7 (K := AlgebraicClosure (ZMod p.2)) p.2 (onePoint_2 _)
         (isHomogeneousDvdCastRingHom (S.ζ p) (E p)) (0 : AlgebraicClosure (ZMod p.2))) / S.lam p.1) R.filterPrimes
@@ -77,7 +77,7 @@ theorem tendstoGtEvalIdentity {Z : Fin 2 → submoduleProjectiveVarieties} {z} (
   exact ((S.resGtEvalIdentity (y := fun v => S.rep (S.adjoinEqA Z v)) fun v => (rep v).1).trans
     (S.resGt_3 fun v => S.resGt_2 hZImpl hz hE v)).tendstoGtLam lim
 
-theorem filterLeLog (hn : 0 < R.n) : ∀ (Z : Fin 2 → submoduleProjectiveVarieties) z, R.LocMeasureCondition_2 Z z → (∀ α, 0 < R.logHeightLeFinrank_2 (z α)) →
+theorem filterLeLog (hn : 0 < R.n) : ∀ (Z : Fin 2 → IntVariableSeq) z, R.LocMeasureCondition_2 Z z → (∀ α, 0 < R.scaledUltralimit (z α)) →
     (∀ᶠ i in (R.U : Filter ℕ), z 1 i + 2 * Real.log (R.J i) ≤ z 0 i) →
     (2 * S.κ - 3 / 2 * S.κ₁) * R.n ≤ √(R.n * S.κ) * (2 * √(Real.log 2) + 2 * √(5 * (R.n * S.κ) -
       S.SSImpl (S.valuationLePow_3.ζ 1 (Z 0)) (S.valuationLePow_3.ζ 1 (Z 0 + Z 1)) (S.valuationLePow_3.ζ 1 (Z 1)) ^ 2)) := by

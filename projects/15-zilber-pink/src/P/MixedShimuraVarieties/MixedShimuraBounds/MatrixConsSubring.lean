@@ -54,7 +54,7 @@ theorem valuationBound_44 {c R r : ℕ} (b : SiegelOptimalBounds.IsLarge c) (h1 
     R + r * r ≤ E 1 c ∧ R + R * r * (R * r) ≤ E 1 c ∧ c.factorial ≤ E 1 c := by
   have h5 := le_refl c
   refine ⟨integralBoundEqMin b ?_, integralBoundEqMin b ?_, integralBoundEqMin b ?_, integralBoundEqMin b ?_, integralBoundEqMin b ?_, (Nat.factorial_le_pow c).trans (integralBoundEqMin b ?_)⟩ <;>
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (apply Le.mvPolynomialOfNat; decide) | with_reducible apply Le.add | with_reducible apply Le.mul | with_reducible apply Le.pow
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (apply Le.of_le_65536'; decide) | with_reducible apply Le.add | with_reducible apply Le.mul | with_reducible apply Le.pow
 
 attribute [local irreducible] SiegelOptimalBounds.E in
 theorem matrixConsSubring (a : SubmoduleFrameSubalgebraEmbGraphData) (y : SubgroupZModSpanIdentityDerivation) (cjImpl : LieValuationPrimesCondition_2) (l1 : LieMinpolyIdentityCondition) (fl : PureShimuraBounds.K.ContainsSpecialLinearNcardCondition) (asIdealLeFinrank : ContainsSpecialLinearCardCondition_27) (go : OptimalSubvarieties.InfinitePlaceValuationCondition 8) (al : ModSpecTheory.MatrixOptCondition 8)
@@ -126,7 +126,7 @@ theorem matrixConsSubring (a : SubmoduleFrameSubalgebraEmbGraphData) (y : Subgro
     · obtain ⟨c, hc⟩ := Function.ne_iff.1 (bs.model.ne _ u.1.2)
       let e := Fintype.equivFin (Fin μ ⊕ Fin ((S.C i.B.D).r M) × Fin ((S.C i.B.D).r M))
       obtain ⟨𝒢', g1, g2⟩ := aevalIff_72 pr c e
-      have e3Impl : (ZModTailDistSigData (OptimalSubvarieties.detEqUniv g i.r) i.𝒟.θ 𝒢' fun j => ((Sum.elim α' ω ∘ e.symm) j : ℂ)) = {T | (T, x.2) ∈ ZModTailDistSigData f.aevalIdentity_2.X f.aevalIdentity_2.θ 𝒢 α} := by
+      have e3Impl : (ZModTailDistSigData (OptimalSubvarieties.upperLeftSiegelDomain g i.r) i.𝒟.θ 𝒢' fun j => ((Sum.elim α' ω ∘ e.symm) j : ℂ)) = {T | (T, x.2) ∈ ZModTailDistSigData f.aevalIdentity_2.X f.aevalIdentity_2.θ 𝒢 α} := by
         rw [show (fun j => ((Sum.elim α' ω ∘ e.symm) j : ℂ)) = Sum.elim α (rtImpl ((S.C i.B.D).θ M x.2)) ∘ e.symm from funext fun j => by
           rw [Function.comp_apply, Function.comp_apply]
           rcases e.symm j with o | o

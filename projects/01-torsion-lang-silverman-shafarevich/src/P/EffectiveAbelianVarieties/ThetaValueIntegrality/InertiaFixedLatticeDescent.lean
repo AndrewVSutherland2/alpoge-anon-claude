@@ -12,7 +12,7 @@ theorem vMemSubmodule_7 {p : ℕ} [Fact p.Prime] {ι : AlgebraicNumbers →+* Pa
     (h : ∀ γ : DualCondition K, SubalgebraMatrixCondition ι 1 γ.1 → ∀ i, γ.1 (v i) = v i) {M : Submodule (padicEmbeddingValuationSubring ι) (Fin n → AlgebraicNumbers)}
     (hM : ∀ γ : DualCondition K, γ.1 ∘ v ∈ M) : v ∈ Submodule.span (padicEmbeddingValuationSubring ι) {u ∈ M | ∀ i, u i ∈ K} := by
   classical
-  have := AllData.C2Impl.detIdentityLeM K
+  have := AllData.C2Impl.isGalois_algebraicNumbers K
   let L := adjoin K (Set.range v)
   have : FiniteDimensional K L := finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x
   have : NumberField L := .of_module_finite K L

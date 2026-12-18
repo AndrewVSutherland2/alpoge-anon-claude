@@ -11,11 +11,11 @@ open Matrix Complex PureShimura Filter Topology SubmoduleFinAttributeCandData Mi
 open SiegelModularVarieties (Pt IdealIndRenameBindData)
 open SiegelModularVarieties.F (isHomogeneousIdentity)
 open SiegelModularVarieties.SequenceOfBlowupsCondition (HsInProof)
-open OptimalSubvarieties (co matrixInProof_12 ssImpl detEqUniv)
+open OptimalSubvarieties (co matrixInProof_12 ssImpl upperLeftSiegelDomain)
 open OptimalSubvarieties.UniformizingMaps (elimCard_4 elimCard_2)
 variable {n g r M : ℕ} {B : SubmoduleFinAttributeCandData g} {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} {D : Datum n} {μ₀ : MatrixMvPolynomialCondition n ℂ} {𝔲 : OptimalSubvarieties.Sub r}
 
-theorem mvPolynomialMemEval (a : SubmoduleFrameSubalgebraEmbGraphData) {𝒯} (submoduleInProof_8 : OptimalSubvarieties.OffMonoBaseVarTData g r M 𝒯) : ∃ E, 0 < E ∧ ∀ β ∈ OptimalSubvarieties.subgroupInProof_5 g r M, ∀ T ∈ detEqUniv g r, ∀ k,
+theorem mvPolynomialMemEval (a : SubmoduleFrameSubalgebraEmbGraphData) {𝒯} (submoduleInProof_8 : OptimalSubvarieties.OffMonoBaseVarTData g r M 𝒯) : ∃ E, 0 < E ∧ ∀ β ∈ OptimalSubvarieties.subgroupInProof_5 g r M, ∀ T ∈ upperLeftSiegelDomain g r, ∀ k,
     co M (SiegelModularVarieties.arithmeticActionImpl β.1 T) k ^ (2 * E) = (SiegelModularVarieties.den β.1 T).det ^ E * co M T k ^ (2 * E) := by
   classical
   obtain ⟨e, e0, h⟩ := submoduleInProof_8.mono
@@ -38,7 +38,7 @@ theorem mvPolynomialMemEval (a : SubmoduleFrameSubalgebraEmbGraphData) {𝒯} (s
   rw [t1, Pi.smul_apply, smul_eq_mul, mul_pow, pow_mul _ e, ← s1, mul_comm 2 (e * _), pow_mul t, pow_mul t,
     mul_right_cancel₀ (pow_ne_zero e c) i]
   ring
-theorem castInProof_14 {γ : memPts n} (h : ArithmeticActionCondition_2 D μ₀ (γ.1.map Int.cast)) {μ F} (m : μ ∈ hermitianDomain D μ₀) : γ.1.map Int.cast *ᵥ μ ∈ hermitianDomain D μ₀ ∧
+theorem castInProof_14 {γ : memPts n} (h : IsAut D μ₀ (γ.1.map Int.cast)) {μ F} (m : μ ∈ hermitianDomain D μ₀) : γ.1.map Int.cast *ᵥ μ ∈ hermitianDomain D μ₀ ∧
     (IsFrame D μ₀ (γ.1.map Int.cast *ᵥ μ) F → IsFrame D μ₀ μ ((γ.1.map (Int.cast : ℤ → ℂ))ᵀ * of F :)) := by
   have e : matrixInProof_12 (γ.1.map Int.cast) = γ.1.map Int.cast := Matrix.ext fun _ _ => ofReal_intCast _
   refine ⟨e ▸ S.matrixMembership_13 h m, fun f => ⟨m, ?_, (rank_mul_eq_right_of_isUnit_det _ _ (isUnit_det_transpose _
@@ -58,7 +58,7 @@ theorem rankEqN_4 {N : ℕ} {T : Type} [TopologicalSpace T] {F : T → Fin n →
       ((((rank_of_isUnit _ ((isUnit_iff_isUnit_det _).2 (Ne.isUnit i))).trans (Fintype.card_fin N)).ge).trans (rank_mul_le_right _ _))
 
 section
-variable (fx : CharZeroIntermediateFieldCondition_7) (h₀ : μ₀ ∈ pts D) {e : RankMatrixCondition D μ₀ r B 𝔲} {Λ : Subgroup (memPts n)} {k q : ℕ} {s : Finset (MatrixMvPolynomialCondition n ℚ)} {f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ}
+variable (fx : CharZeroIntermediateFieldCondition_7) (h₀ : μ₀ ∈ periodPoints D) {e : RankMatrixCondition D μ₀ r B 𝔲} {Λ : Subgroup (memPts n)} {k q : ℕ} {s : Finset (MatrixMvPolynomialCondition n ℚ)} {f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ}
   (hf : ∀ χ ∈ s, IsForm D μ₀ Λ k χ (f χ)) {σ} {ψ : B.P r → ℂ}
   (p : ∀ μ F, IsFrame D μ₀ μ F → ψ (e.σ μ) = (∑ χ ∈ s, f χ F) ^ q * mvPolynomialInProof_9 σ (of F) ^ k)
 include fx h₀ hf p
@@ -109,7 +109,7 @@ theorem memConnectedComponentInAckBoundMem (auImpl : SubfieldCountableCondition)
   obtain ⟨F', e', powBoundAddBoundLe⟩ : ∃ F' : ℂ → FrameMatrix D μ₀, (∀ u, F' u = ((1 + ad D.L ℂ (-(I • comapIdentity (t u))))ᵀ * (((A u)⁻¹.map ofReal)ᵀ * of F) :)) ∧
       ∀ i j, (fun u => F' u i j) ∈ ex mulEqDiagonal := ⟨_, fun _ => rfl, (((ConstAlgebraMapMemCondition.const 1).add valuePos_6).algebraicIndependentEqZero.mul (powBoundInProof_8.algebraicIndependentEqZero.mul (.const (of F)))).existsNeZeroInjective⟩
   have mulLePow_7 : (fun u => mvPolynomialInProof_9 σ (of (F' u))) ∈ ex mulEqDiagonal := evalIffArithmeticAction (a := fun u (x : _ × _) => F' u x.1 x.2) (fun x => powBoundAddBoundLe x.1 x.2) σ
-  have powBoundInProof_43 : ∀ χ, (fun u => OptimalSubvarieties.eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ -(I • comapIdentity (t u)))) ∈ ex mulEqDiagonal := fun χ => x1 (‖2 * Real.pi * I‖ * ∑ i, ‖ofRealIdentity_3 ℂ χ i‖) _ fun u _ => by
+  have powBoundInProof_43 : ∀ χ, (fun u => OptimalSubvarieties.eeImpl (cast ℂ χ ⬝ᵥ -(I • comapIdentity (t u)))) ∈ ex mulEqDiagonal := fun χ => x1 (‖2 * Real.pi * I‖ * ∑ i, ‖cast ℂ χ i‖) _ fun u _ => by
     refine (norm_exp_le_exp_norm _).trans (Real.exp_le_exp.2 ?_)
     rw [norm_mul, mul_assoc ‖_‖, Finset.sum_mul]
     refine mul_le_mul_of_nonneg_left ((norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)) (norm_nonneg _)
@@ -133,7 +133,7 @@ theorem castGtNeSec {A S d J c c' t : ℂ} {q k E j : ℕ} (d0 : d ≠ 0) (J0Imp
   simp only [mul_pow, inv_pow]
   field_simp
   ring
-theorem existsMatrixTrace (a : SubmoduleFrameSubalgebraEmbGraphData) (auImpl : SubfieldCountableCondition) (totalDegreeIffEval : IsAlgClosedMvPolynomialCondition_2) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (h₀ : μ₀ ∈ pts D) (e : RankMatrixCondition D μ₀ r B 𝔲) {Γ Λ} (gp : e.SubgroupSubMembershipCondition M Γ) (le : Λ ≤ Γ)
+theorem existsMatrixTrace (a : SubmoduleFrameSubalgebraEmbGraphData) (auImpl : SubfieldCountableCondition) (totalDegreeIffEval : IsAlgClosedMvPolynomialCondition_2) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (h₀ : μ₀ ∈ periodPoints D) (e : RankMatrixCondition D μ₀ r B 𝔲) {Γ Λ} (gp : e.SubgroupSubMembershipCondition M Γ) (le : Λ ≤ Γ)
     (lv : F.MemCongruenceSubgroupIff) {hMinpolyIdentityPar hBaseInProof_4} (submoduleInProof_8 : OptimalSubvarieties.OffMonoBaseVarTData g r M hMinpolyIdentityPar) (b : B.D.Base M θ hBaseInProof_4) {k : ℕ} {s : Finset (MatrixMvPolynomialCondition n ℚ)} {f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ}
     (hf : ∀ χ ∈ s, IsForm D μ₀ Λ k χ (f χ)) (c₀ : OptimalSubvarieties.elimAddCases g r M × κ) : ∃ φ : B.P r → ℂ,
     (∀ μ F, IsFrame D μ₀ μ F → intermediateFieldIdentity (co M) θ (e.σ μ) c₀ ≠ 0 → (φ (e.σ μ) = 0 ↔ ∑ χ ∈ s, f χ F = 0)) ∧
@@ -183,7 +183,7 @@ theorem monoDepGt_8 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonical
   have submoduleInProof_8 := a.b.extInProof_2 g r M c hMinpolyIdentityPar valuationLtOne
   obtain ⟨-, finsuppAntidiagIffDegree⟩ := finsuppAntidiagIffDegree r 𝔲 𝒟 M3Impl B κ θ hBaseInProof_4 b
   obtain ⟨⟨𝒯, minpolyIdentity⟩, fderivGt, -⟩ := fderivGt r 𝔲 𝒟 M3Impl B κ θ hBaseInProof_4 b
-  have top : existsSurjectiveMapRingHom D μ₀ ⊤ = hermitianDomain D μ₀ := Set.ext fun μ => and_iff_left (PureShimura.L.submoduleIff_3.2 fun _ => trivial)
+  have top : domain D μ₀ ⊤ = hermitianDomain D μ₀ := Set.ext fun μ => and_iff_left (PureShimura.L.submoduleIff_3.2 fun _ => trivial)
   obtain ⟨ad, un, vAddRingChar⟩ := (argumentInProof_167 n D μ₀ h₀ g r B 𝔲 e).2.2.1 ⊤ (fun _ _ _ _ => trivial) μ₀ (top.ge (mem_connectedComponentIn h₀))
   have finrankEqProd : SubSubmoduleCondition (e.lieSubalgebraLieSpan ⊤) (e.σ μ₀) := ⟨ad.1.inlEqMvPolynomial a.l, PureShimura.L.submoduleSpanInduction ad.2⟩
   obtain ⟨G, Φ, π, idealIdentity⟩ := aMemIntermediateField a y d t lc subringInProof_19.j2Impl M0 M3Impl finrankEqProd

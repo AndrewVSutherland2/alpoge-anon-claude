@@ -64,8 +64,8 @@ theorem integrableOnLeMul {lo hi de : ℝ} (hlo : 0 < lo) (hlh : lo < hi) (hde :
     linarith
   have hbdImpl : ∀ μ, 0 < μ → 0 ≤ f μ / μ ∧ f μ / μ ≤ g μ := by
     intro μ hμ
-    obtain ⟨rEqZero, hf1⟩ := h01Impl μ hμ
-    refine ⟨div_nonneg rEqZero hμ.le, ?_⟩
+    obtain ⟨argumentInProof_438, hf1⟩ := h01Impl μ hμ
+    refine ⟨div_nonneg argumentInProof_438 hμ.le, ?_⟩
     by_cases hfz : f μ = 0
     · rw [hfz, zero_div]
       exact hg0 μ

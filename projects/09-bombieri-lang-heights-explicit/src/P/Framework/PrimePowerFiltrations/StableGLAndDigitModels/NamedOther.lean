@@ -48,18 +48,18 @@ theorem finrankIdentityEqSubmoduleSubfield_2 (i : ℕ) : column (subgroupZMod_13
 end Frames
 
 theorem locEqSubmoduleZMod (g : stableGLModPow p j) (a : VectorModPow p j) : moveVar (stableGLToRenaming _ evenEmbedding g) (evenForm a) = evenForm (g.1 a) := matrixZModIdentity_2 evenEmbedding (powBoundInProof_21 p j) g a
-def matrixZModSubgroupZMod_2 (g : stableGLModPow p j) (a b : ℕ) : FamElimInrDepNilData := ⟨stableGLToRenaming _ evenEmbedding g, flatInProof p j a b⟩
+def matrixZModSubgroupZMod_2 (g : stableGLModPow p j) (a b : ℕ) : RenamedBlock := ⟨stableGLToRenaming _ evenEmbedding g, flatInProof p j a b⟩
 theorem submoduleZModFinrankIdentity_5 (g : stableGLModPow p j) {a b : ℕ} (h : a ≠ b) : (matrixZModSubgroupZMod_2 g a b).Is (pairVariables (evenForm (column g a)) (evenForm (column g b))) := by
-  rw [FamElimInrDepNilData.Is, ← locEqSubmoduleZMod, ← locEqSubmoduleZMod]
+  rw [RenamedBlock.Is, ← locEqSubmoduleZMod, ← locEqSubmoduleZMod]
   exact (setoidEqElimInr (stableGLToRenaming _ evenEmbedding g) (submoduleZMod_9 p j a b)).trans (congrArg _ (generalPositionSubmoduleZMod h).is)
 theorem matrixZModTopIdentityEq (g : stableGLModPow p j) {a b : ℕ} (h : a ≠ b) :
-    (matrixZModSubgroupZMod_2 g a b).existsCharZeroIsAlgClosed W = (matrixZModSubgroupZMod evenEmbedding g a).existsCharZeroIsAlgClosed W ⊞₂ (matrixZModSubgroupZMod evenEmbedding g b).existsCharZeroIsAlgClosed W :=
+    (matrixZModSubgroupZMod_2 g a b).smulNegCoordinateFiltration W = (matrixZModSubgroupZMod evenEmbedding g a).smulNegCoordinateFiltration W ⊞₂ (matrixZModSubgroupZMod evenEmbedding g b).smulNegCoordinateFiltration W :=
   (arithmeticCondition_8 (stableGLToRenaming _ evenEmbedding g) (by simpa [iffInjectivePrime] using h)).topIdentity.2.1
 theorem submoduleZModFinrankIdentity (g : stableGLModPow p j) {a b : ℕ} (h : a ≠ b) : IsUniformLocal (pairVariables (evenForm (column g a)) (evenForm (column g b))) := by
   rw [← locEqSubmoduleZMod, ← locEqSubmoduleZMod]
   exact (generalPositionSubmoduleZMod h).valuationIdentity_2.locInProof _
 
-theorem subgroupZModEqSubmoduleZMod (i : ℕ) : (matrixZModSubgroupZMod_2 (subgroupZMod_7 p j i) 0 1).existsCharZeroIsAlgClosed W = submoduleZMod_24 W j (2 * i + 2) (2 * i + 3) := by
+theorem subgroupZModEqSubmoduleZMod (i : ℕ) : (matrixZModSubgroupZMod_2 (subgroupZMod_7 p j i) 0 1).smulNegCoordinateFiltration W = submoduleZMod_24 W j (2 * i + 2) (2 * i + 3) := by
   have supportEqAlgebraMap : Renaming (stableGLToRenaming _ evenEmbedding (subgroupZMod_7 p j i)).1 (flatInProof p j 0 1 ∪ flatInProof p j (2 * i + 2) (2 * i + 3)) := by
     refine (renamingGt evenEmbedding (powBoundInProof_21 p j) (s := {2 * i + 2, 2 * i + 3}) fun l hl =>
       (finrankIdentityEqSubmoduleSubfield i).2.2 l (fun e => hl (by simp [e])) fun e => hl (by simp [e])).mono ?_
@@ -78,7 +78,7 @@ theorem subgroupZModEqSubmoduleZMod (i : ℕ) : (matrixZModSubgroupZMod_2 (subgr
   have s := (arithmeticCondition_8 (stableGLToRenaming _ evenEmbedding (subgroupZMod_7 p j i))
     (disjointInProof_3 (p := p) (j := j) (a := 0) (b := 1) (c := 2 * i + 2) (d := 2 * i + 3) (by omega))).topIdentity (W := W)
   rw [matrixZModSubgroupZMod_2, s.2.2, ← matrixZModSubgroupZMod_2, (submoduleZModFinrankIdentity_5 _ (by omega)).top,
-    FamElimInrDepNilData.subIdentityBackEq (B := ⟨_, _⟩) (B' := FamElimInrDepNilData.cardLeMul _) supportEqAlgebraMap.valuationBoundIdentity.2,
+    RenamedBlock.subIdentityBackEq (B := ⟨_, _⟩) (B' := RenamedBlock.ofFinset _) supportEqAlgebraMap.valuationBoundIdentity.2,
     oneSmulDisjointEq, (finrankIdentityEqSubmoduleSubfield i).1, (finrankIdentityEqSubmoduleSubfield i).2.1, evenForm, evenForm, formEqSym, formEqSym]
   rfl
 theorem subgroupZModSubmoduleZMod (i : ℕ) : (matrixZModSubgroupZMod_2 (subgroupZMod_7 p j i) 0 1).Is (submoduleZMod_9 p j 0 1) := by
@@ -91,7 +91,7 @@ theorem coordIff {q : ℕ} (hq : 2 ≤ q) (l : ℕ) (x y : MixedSampleSpace) : c
     fun e => funext fun ⟨n, hn⟩ => by obtain rfl := Finset.mem_singleton.1 hn; exact e⟩
 
 theorem subgroupPowBoundEq {g : stableGLModPow p j} {m m' : ℕ} (hm : 2 ≤ m ∧ 2 ≤ m') (h₀ : column g m = basisVec 0) (h₁ : column g m' = basisVec 1)
-    (h : ∀ l, l ≠ 0 → l ≠ 1 → l ≠ m → l ≠ m' → column g l = basisVec l) : (matrixZModSubgroupZMod_2 g 0 1).evalEqFderiv = outsidePartition (flatInProof p j m m') := by
+    (h : ∀ l, l ≠ 0 → l ≠ 1 → l ≠ m → l ≠ m' → column g l = basisVec l) : (matrixZModSubgroupZMod_2 g 0 1).movedOutsidePartition = outsidePartition (flatInProof p j m m') := by
   obtain ⟨d, hd⟩ := (stableGL.atTopSubgroup g).exists
   have supportEqAlgebraMap := (renamingMatrixZMod evenEmbedding (powBoundInProof_21 p j) hd).fderivIdentity
   ext x y
@@ -136,7 +136,7 @@ theorem atTopIdentity (I : Finset MixedAlphabetIndex) : ∃ m, ∀ i ≥ m, Disj
   simp [flatInProof, this (2 * i + 2) (by omega), this (2 * i + 3) (by omega)]
 
 theorem finsuppIdentity_8 (g : stableGLModPow p j) (a : ℕ) (θ : ℝ≥0) :
-    AddSubmonoidIsFormCondition W evenEmbedding g (Finsupp.single a (-(θ : ℝ))) = θ • (matrixZModSubgroupZMod evenEmbedding g a).existsCharZeroIsAlgClosed W := by
+    AddSubmonoidIsFormCondition W evenEmbedding g (Finsupp.single a (-(θ : ℝ))) = θ • (matrixZModSubgroupZMod evenEmbedding g a).smulNegCoordinateFiltration W := by
   rcases eq_or_ne θ 0 with rfl | h
   · simp [AddSubmonoidIsFormCondition, boxSum]
   · rw [AddSubmonoidIsFormCondition, Finsupp.support_single _ (by simpa using h), spanIdentity_9 (Finset.mem_singleton_self a) (by simp)]

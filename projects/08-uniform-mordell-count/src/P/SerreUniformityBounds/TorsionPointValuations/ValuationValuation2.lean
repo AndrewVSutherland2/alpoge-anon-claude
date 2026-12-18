@@ -126,11 +126,11 @@ theorem hcBaseChange : CorollariesCondition_371 := by
   have hMulIdentity_347 : ∀ m : ℤ, baseChangeToAffine_5 W σ (m • P₀) = (m * n) • P₀ := by
     intro m; rw [map_zsmul, hXRep_17, smul_smul]
   have hValuationIdentity_5 := valuationIdentity_64 hI hJImpl hG P₀ hP₀ hValueNeZero_45
-  have hValueNeZero_17 : w.valuation L (toAffinePoint_28 _ P₀) ≠ 0 := by
+  have argumentInProof_430 : w.valuation L (toAffinePoint_28 _ P₀) ≠ 0 := by
     intro h; rw [h, zero_pow (by norm_num)] at hValuationIdentity_3; exact hValueNonneg_26 hValuationIdentity_3.symm
   have hValueNonneg_21 : w.valuation L (toAffinePoint_30 _ P₀) ≠ 0 := by
     intro h; rw [h, zero_pow (by norm_num)] at hValuationIdentity_5; exact hValueNonneg_26 hValuationIdentity_5.symm
-  have hMatrixDetDistinct_2 : toAffinePoint_28 _ P₀ ≠ 0 := by simpa using hValueNeZero_17
+  have hMatrixDetDistinct_2 : toAffinePoint_28 _ P₀ ≠ 0 := by simpa using argumentInProof_430
   have hNeDistinct_8 : toAffinePoint_30 _ P₀ ≠ 0 := by simpa using hValueNonneg_21
   have hXLeMax : ∀ P : (W.baseChange L).toAffine.Point, p • P = 0 →
       w.valuation L (toAffinePoint_28 _ P) ≤ w.valuation L (toAffinePoint_28 _ P₀) := by
@@ -174,7 +174,7 @@ theorem hcBaseChange : CorollariesCondition_371 := by
     · right; apply hd; rw [add_smul, hn, h, one_smul, neg_add_cancel]
   have hValuation_14 : ∀ c : L, w.valuation L c < 1 → ∀ P, p • P = 0 →
       w.valuation L (c * toAffinePoint_28 _ P) < w.valuation L (toAffinePoint_28 _ P₀) :=
-    fun c hc P hP => valuationLtR hc (hXLeMax P hP) hValueNeZero_17
+    fun c hc P hP => valuationLtR hc (hXLeMax P hP) argumentInProof_430
   have hv1 : ∀ c : L, w.valuation L c ≤ 1 → w.valuation L (c - 1) ≤ 1 := fun c hc =>
     le_trans (Valuation.map_sub _ _ _) (max_le hc (by simp))
   rcases valuationIdentity_112 hI hJImpl hG hσ P₀ hP₀ hValueNeZero_45 hValuationIdentity_3 S hS hSLeStep ξ hξ with
@@ -193,7 +193,7 @@ theorem hcBaseChange : CorollariesCondition_371 := by
             (toAffinePoint_28 _ (baseChangeToAffine_5 W σ (baseChangeToAffine_5 W σ P₀)) - α * toAffinePoint_28 _ (baseChangeToAffine_5 W σ P₀)) +
               (α + 1) * ((α - 1) * toAffinePoint_28 _ P₀) := by rw [hX1]; ring
         rw [e]
-        refine valuationLtR_2 (E1Impl _ t1) (valuationLtR hα ?_ hValueNeZero_17)
+        refine valuationLtR_2 (E1Impl _ t1) (valuationLtR hα ?_ argumentInProof_430)
         rw [map_mul]; exact mul_le_of_le_one_left' (hv1 α hα1)
       · rw [(toAffineNegYEq _ P₀).2]
         have e : toAffinePoint_30 _ (baseChangeToAffine_5 W σ (baseChangeToAffine_5 W σ P₀)) - -toAffinePoint_30 _ P₀ =
@@ -292,7 +292,7 @@ theorem hcBaseChange : CorollariesCondition_371 := by
               α * (toAffinePoint_28 _ (baseChangeToAffine_5 W σ (baseChangeToAffine_5 W σ P₀)) - α * toAffinePoint_28 _ (baseChangeToAffine_5 W σ P₀)) +
               (α ^ 3 - 1) * toAffinePoint_28 _ P₀ := by rw [hX1]; ring
         rw [e]
-        exact valuationLtR_2 (valuationLtR_2 (E1Impl _ t2) (valuationLtOne_33 hα1 (E1Impl _ t1))) (valuationLtR hα3 le_rfl hValueNeZero_17)
+        exact valuationLtR_2 (valuationLtR_2 (E1Impl _ t2) (valuationLtOne_33 hα1 (E1Impl _ t1))) (valuationLtR hα3 le_rfl argumentInProof_430)
       · rw [(hsP P₀).2]
         have e : toAffinePoint_30 _ (baseChangeToAffine_5 W σ (baseChangeToAffine_5 W σ (baseChangeToAffine_5 W σ P₀))) - s * toAffinePoint_30 _ P₀ =
             (toAffinePoint_30 _ (baseChangeToAffine_5 W σ (baseChangeToAffine_5 W σ (baseChangeToAffine_5 W σ P₀))) -

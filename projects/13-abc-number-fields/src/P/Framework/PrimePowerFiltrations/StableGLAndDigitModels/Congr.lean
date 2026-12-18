@@ -119,7 +119,7 @@ theorem onesFinsuppEq (g g' : stableGLModPow p j) (s s' : Finset ℕ)
     fun _ _ argumentInProof_159 => funext fun i => evalIdentityLinearMapGt ?_ _ _ argumentInProof_159)
   exacts [e ▸ Submodule.subset_span ⟨i, i.2, rfl⟩, e ▸ Submodule.subset_span ⟨i, i.2, rfl⟩]
 theorem isClosedInProof_3 (g : stableGLModPow p j) : SmulBoxSpanDisjointUnionRightData (subInProof_15 G g) ∧ IsClosed (subInProof_15 G g) :=
-  ⟨SmulBoxSpanDisjointUnionRightData.existsCharZeroIsAlgClosed_2 ⟨⟨0, valueEqZero_109 (W := W) ▸ monoOffPar h hG g 0⟩, fun c _ ⟨_, hu⟩ => ⟨_, hu.smul h hG c⟩,
+  ⟨SmulBoxSpanDisjointUnionRightData.closure ⟨⟨0, valueEqZero_109 (W := W) ▸ monoOffPar h hG g 0⟩, fun c _ ⟨_, hu⟩ => ⟨_, hu.smul h hG c⟩,
     fun _ ⟨_, hu⟩ _ ⟨_, hu'⟩ => ⟨_, hu.box h hG hu'⟩⟩, isClosed_closure⟩
 variable (T : DirectionalUltralimit (stableGLAction W j) (coordBoxSum G))
 theorem distIdentity_9 {g : stableGLModPow p j} {u u' : W.M.F} (hu : u ∈ subInProof_15 G g) (hu' : u' ∈ subInProof_15 G g) :

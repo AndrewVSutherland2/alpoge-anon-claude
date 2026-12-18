@@ -28,9 +28,9 @@ variable {z : ℕ} [Fact (2 ≤ z)] (n) (bit : (TwoFamGenSymData D IsSymmSubCond
 def submoduleCard_2 (j : Fin z) : dualNumber := fun b => ω (bit ((g, o), j) b)
 def evalGtIdentity : submoduleInProof_69 :=
   (injectiveInjective (n · · ω) o g, fun row =>
-    subgroupEquivEval (RowSubmoduleCondition row (toAffinePoint (injectiveInjective (n · · ω) o g)) fun j => encodeBound_2 (submoduleCard_2 bit o ω g j)))
+    countSatisfying (RowSubmoduleCondition row (toAffinePoint (injectiveInjective (n · · ω) o g)) fun j => encodeBound_2 (submoduleCard_2 bit o ω g j)))
 def inlInProof_11 : ℕ :=
-  subgroupEquivEval fun j : Fin z => j < toAffinePoint (injectiveInjective (n · · ω) o g) ∧ (encodeBound_2 (submoduleCard_2 bit o ω g j)).isRight
+  countSatisfying fun j : Fin z => j < toAffinePoint (injectiveInjective (n · · ω) o g) ∧ (encodeBound_2 (submoduleCard_2 bit o ω g j)).isRight
 
 variable {n} {Γ : RealDepData (Fin z) z}
 lemma monoConditionCard (hn : ∀ k o, MonoCondition Γ c (n k o)) :
@@ -181,16 +181,16 @@ variable {U : Type} [Fintype U] {lab : R → Option (ℕ × Bool)} {i σ : ℕ}
   {ω : R ⊕ U × (Bool ⊕ Unit) → F}
 lemma valuationConditionGtInl (h : ValuationCondition σ (lab' lab i) ω) : ValuationCondition σ lab fun r => ω (.inl r) := ValuationCondition.fromColsGt h
 lemma inrBound_4 (h : ValuationCondition σ (lab' lab i) ω) (b : Bool) :
-    subgroupEquivEval (fun u => ω (.inr (u, .inl b)) = 1) ≤ σ :=
+    countSatisfying (fun u => ω (.inr (u, .inl b)) = 1) ≤ σ :=
   le_trans (card_le_card_of_injOn (fun u => .inr (u, .inl b)) (fun u hu => by simpa using hu)
     fun u _ v _ e => by simpa using e) (h (i, b))
 end good
 
-lemma inlLeCard {σ : ℕ} {ω : R → F} (h : ∀ b, subgroupEquivEval (fun u => ω (bit u (.inl b)) = 1) ≤ σ) :
+lemma inlLeCard {σ : ℕ} {ω : R → F} (h : ∀ b, countSatisfying (fun u => ω (bit u (.inl b)) = 1) ≤ σ) :
     ∑ o, ∑ g, inlInProof_11 n bit o ω g ^ 2 ≤ 2 * (𝒜.z * σ) := by
-  have hf : ∀ b, ∑ o, ∑ g, subgroupEquivEval (fun j => ω (bit ((g, o), j) (.inl b)) = 1) ≤ σ := fun b => by
+  have hf : ∀ b, ∑ o, ∑ g, countSatisfying (fun j => ω (bit ((g, o), j) (.inl b)) = 1) ≤ σ := fun b => by
     have := h b; rwa [sumIdentity_30, Fintype.sum_prod_type (α₁ := TwoFamGenSymData D IsSymmSubCondition), sum_comm] at this
-  calc _ ≤ ∑ o, ∑ g, 𝒜.z * ∑ b, subgroupEquivEval fun j => ω (bit ((g, o), j) (.inl b)) = 1 :=
+  calc _ ≤ ∑ o, ∑ g, 𝒜.z * ∑ b, countSatisfying fun j => ω (bit ((g, o), j) (.inl b)) = 1 :=
         sum_le_sum fun o _ => sum_le_sum fun g _ => by
           rw [sq]
           refine Nat.mul_le_mul ((candLe (q := fun _ => True) fun _ _ => trivial).trans_eq
@@ -203,7 +203,7 @@ lemma inlLeCard {σ : ℕ} {ω : R → F} (h : ∀ b, subgroupEquivEval (fun u =
         nlinarith [hf true, hf false]
 
 lemma bitLeCard {δ Ψ : ℝ} (hδ : 0 < δ) {σ : ℕ} {ω : R → F} (hn : ∀ k o, n k o ω ≤ 𝒜.z)
-    (h : ∀ b, subgroupEquivEval (fun u => ω (bit u (.inl b)) = 1) ≤ σ) (hΨ : ∑ k, ∑ o, (n k o ω : ℝ) ^ 2 ≤ Ψ) :
+    (h : ∀ b, countSatisfying (fun u => ω (bit u (.inl b)) = 1) ≤ σ) (hΨ : ∑ k, ∑ o, (n k o ω : ℝ) ^ 2 ≤ Ψ) :
     ∑ q, ∑ o, (∑ p, ((valuationLePow π cl (n · · ω) (evalGtIdentity n bit · ω) (fun o => opt (evalGtIdentity n bit o ω)) q p o).valuationInProof_2 : ℝ))
       ^ 2 / finInf q ≤
       (1 + δ) * (Ψ / 640 + card (TwoFamGenSymData D IsSymmSubCondition) * card X) + (1 + δ⁻¹) * (2 * (𝒜.z * σ)) := by

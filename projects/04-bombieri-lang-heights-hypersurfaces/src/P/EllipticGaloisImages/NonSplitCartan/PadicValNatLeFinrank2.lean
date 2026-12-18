@@ -41,12 +41,12 @@ theorem padicValNatLeFinrank_2 {F : Type*} [Field F] [NumberField F] {l : ℕ}
     rintro rfl
     apply he1
     rwa [zero_add, pow_one]
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hP.ne_top (Ideal.absNorm_eq_one_iff.mp (by simpa using hf))
   have hn : ¬ l ^ (1 + padicValNat l (finrank ℚ F).factorial) ∣ e * f := by
     intro h
-    have h2 := h.trans (Nat.dvd_factorial (Nat.pos_of_ne_zero (mul_ne_zero he0 rEqZero)) hef)
+    have h2 := h.trans (Nat.dvd_factorial (Nat.pos_of_ne_zero (mul_ne_zero he0 argumentInProof_438)) hef)
     rw [padicValNat_dvd_iff_le (Nat.factorial_ne_zero _)] at h2
     omega
   exact powDvdDifferentIdeal hl hQ.symm hQP hf hn

@@ -69,7 +69,7 @@ theorem addBound_428 (e : InjectiveElimCondition Unit Empty σ) {Q : σ → ℕ}
         (a : ℤ) * (((e.ex a wi (X' o) (e.up ())).val : ℤ) + wi * ((e.ex a wi (X' o) (e.lo ())).val : ℤ)) +
           ((e.ex a wi (X' o) (e.lo ())).val : ℤ)) ≤ 2 * (T ^ 4)⁻¹ ∧
       ∀ s : ℤ, 0 ≤ s → (s : ℝ) ≤ Hn →
-        eventProbability (fun o => ((e.mvPolynomialDvdAeval s (e.ex a wi (X' o)) (e.up ())).val : ℤ) ≠
+        eventProbability (fun o => ((e.boxShearEquiv s (e.ex a wi (X' o)) (e.up ())).val : ℤ) ≠
           ((e.ex a wi (X' o) (e.up ())).val : ℤ) + s * ((e.ex a wi (X' o) (e.lo ())).val : ℤ)) ≤ (T ^ 4)⁻¹ := by
   classical
   obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hw0
@@ -173,7 +173,7 @@ theorem addBound_428 (e : InjectiveElimCondition Unit Empty σ) {Q : σ → ℕ}
     obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hs0
     have hYLePow : IsUniformLocal fun o => e.ex a (n : ℤ) (X' o) (e.up ()) := evalAddMonoidHomZModGt_9 hE _
     have key : ∀ Z : Box Q, ¬ (Q (e.up ()) ≤ (Z (e.up ())).val + m * Q (e.lo ())) →
-        ((e.mvPolynomialDvdAeval (m : ℤ) Z (e.up ())).val : ℤ) = ((Z (e.up ())).val : ℤ) + (m : ℤ) * ((Z (e.lo ())).val : ℤ) := by
+        ((e.boxShearEquiv (m : ℤ) Z (e.up ())).val : ℤ) = ((Z (e.up ())).val : ℤ) + (m : ℤ) * ((Z (e.lo ())).val : ℤ) := by
       intro Z hZImpl
       rw [not_le] at hZImpl
       have hxl : (Z (e.lo ())).val < Q (e.lo ()) := ZMod.val_lt _

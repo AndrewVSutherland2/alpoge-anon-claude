@@ -108,7 +108,7 @@ theorem totientLeRangeFilter {p c₁ l : ℕ} (hp : p.Prime) (hl : l.Prime) (hc�
     rw [add_div] at keyImpl
     rw [hδ]
     linarith
-  have rEqZero : ((c₁ * l).totient : ℝ) * δ ^ 2 ≤ (f 0).re := by
+  have argumentInProof_438 : ((c₁ * l).totient : ℝ) * δ ^ 2 ≤ (f 0).re := by
     have e : f 0 = (((((Finset.range (c₁ * l)).filter fun x : ℕ => (x : ZMod p) = a₀).card : ℝ) /
         ((c₁ * l : ℕ) : ℝ) *
         ((((Finset.range (c₁ * l)).filter fun x : ℕ => (x : ZMod p) = d₀).card : ℝ) /

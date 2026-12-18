@@ -49,7 +49,7 @@ theorem powEqMatrix (x y : X) : radius (x ⊞₂ y) ^ 2 = radius x ^ 2 + radius 
 theorem distBound (x y x' y' : X) : dist (x ⊞₂ y) (x' ⊞₂ y') ≤ dist x x' + dist y y' := ZeroSmulMetricSpaceTheory.distBound x y x' y'
 theorem distIdentity_4 (x y : X) : dist x (x ⊞₂ y) = radius y := ZeroSmulMetricSpaceTheory.distIdentity_4 x y
 theorem matrixLeDist_3 (x x' y y' : X) : conePairing x y - conePairing x' y - conePairing x y' + conePairing x' y' ≤ dist x x' * dist y y' := ZeroSmulMetricSpaceTheory.matrixLeDist_3 x x' y y'
-theorem SmulBoxMatrixInfixlData.elimInProof {K : Set X} (h : SmulBoxMatrixInfixlData K) {x y z : X} (hx : x ∈ K) (hy : y ∈ K) (hz : z ∈ K) :
+theorem IsPairingAdditiveCone.elimInProof {K : Set X} (h : IsPairingAdditiveCone K) {x y z : X} (hx : x ∈ K) (hy : y ∈ K) (hz : z ∈ K) :
     x ⊞₂ y ⊞₂ z = x ⊞₂ (y ⊞₂ z) := ZeroSmulMetricSpaceTheory.boxMatrixIdentityEq h hx hy hz
 theorem boxMidIdentityEq (x y : X) : x ⊞₂ y = y ⊞₂ x := by rw [box, box, IsCompleteCAT0.midIdentity_2]
 @[simp] theorem boxEqTop (x : X) : x ⊞₂ 0 = x := ZeroSmulMetricSpaceTheory.boxEqTop x
@@ -90,14 +90,14 @@ theorem projIdentity_6 {K : Set X} (h : IsCompleteCAT0.IsClosedConvexNonempty K)
 theorem sumEqPow [Nonempty X] {ι : Type*} (s : Finset ι) (w : ι → ℝ) (x : ι → X) (h0 : ∀ i ∈ s, 0 ≤ w i)
     (h1 : ∑ i ∈ s, w i = 1) : (∀ u, ∑ i ∈ s, w i * conePairing (x i) u ≤ conePairing (IsCompleteCAT0.distBoundInter s w x) u) ∧
       ∑ i ∈ s, w i * conePairing (x i) (IsCompleteCAT0.distBoundInter s w x) = radius (IsCompleteCAT0.distBoundInter s w x) ^ 2 := ZeroSmulMetricSpaceTheory.sumEqPow s w x h0 h1
-theorem addIdentity_52 (x : ℕ → X) (n : ℕ) : IsCompleteCAT0.distLimUnder x n = ((n : ℝ≥0) + 1)⁻¹ • succBoxMem x (n + 1) :=
+theorem addIdentity_52 (x : ℕ → X) (n : ℕ) : IsCompleteCAT0.distLimUnder x n = ((n : ℝ≥0) + 1)⁻¹ • partialBoxSum x (n + 1) :=
   ZeroSmulMetricSpaceTheory.addIdentity_52 x n
-theorem rangeLeMatrix (z : X) (x : ℕ → X) (n : ℕ) : ∑ i ∈ Finset.range n, conePairing z (x i) ≤ conePairing z (succBoxMem x n) :=
+theorem rangeLeMatrix (z : X) (x : ℕ → X) (n : ℕ) : ∑ i ∈ Finset.range n, conePairing z (x i) ≤ conePairing z (partialBoxSum x n) :=
   ZeroSmulMetricSpaceTheory.rangeLeMatrix z x n
 theorem antitoneGeDist (V x y : X) : Antitone fun t : ℝ≥0 => dist (x ⊞₂ t • V) (y ⊞₂ t • V) :=
   ZeroSmulMetricSpaceTheory.antitoneGeDist V x y
 theorem mulCommMatrixGe (x : X) : IsCompleteCAT0.DistLimUnderCondition (fun t : ℝ≥0 => t • x) (radius x) := fun s t => by
-  rw [dist_smul_smul_eq_abs_sub, mul_comm]; rfl
+  rw [dist_smul_smul_eq_abs_sub_mul, mul_comm]; rfl
 theorem tendstoLimUnderEqGe (x n : X) : IsCompleteCAT0.limUnderAtTop (fun t : ℝ≥0 => t • x) n = conePairing x n := ZeroSmulMetricSpaceTheory.tendstoLimUnderEqGe x n
 end RadialMetricAction
 

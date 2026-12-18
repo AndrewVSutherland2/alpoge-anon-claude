@@ -205,7 +205,7 @@ private theorem powBoundInProof_920 (hF : MonotoneConditionCondition) (g : ℕ) 
     _ = arithmeticInProof 0 g := by simp only [arithmeticInProof]; ring
 
 private theorem addLeJ {T y K J l N2 submoduleInProof_35 n j ringHomEqMatrix G P E c : ℝ} (hc : c = N2 + l)
-    (hE : E = N2 + 2 * (n + 1) ^ 2 * ringHomEqMatrix) (hN2 : 0 ≤ N2) (hN2LeSubmodule : N2 ≤ submoduleInProof_35) (hAlgebraMapNeZero : 0 ≤ l)
+    (hE : E = N2 + 2 * (n + 1) ^ 2 * ringHomEqMatrix) (hN2 : 0 ≤ N2) (hN2LeSubmodule : N2 ≤ submoduleInProof_35) (argumentInProof_405 : 0 ≤ l)
     (hl : 10 * K * T * l ≤ J + 10 * K * T) (hj : j ≤ K) (hn0Impl : 0 ≤ n) (hn : n ≤ K)
     (hy : 2 * y + 1 ≤ T) (hT : 2 ≤ T) (hK : 1 ≤ K)
     (hsmImpl : 3 * K * T * submoduleInProof_35 + 3 * K * T + T * submoduleInProof_35 ≤ 7 * P) (hsm2 : T * (n + 1) ^ 2 ≤ P)
@@ -228,7 +228,7 @@ private theorem addLeJ {T y K J l N2 submoduleInProof_35 n j ringHomEqMatrix G P
 
 private theorem jLeMatrix {T y D K J R Γ SL U Q PrimrecConstCondition E c n j matrixInProof_25 matrixInProof_19 : ℝ}
     (hΓ : R + SL + U - E ≤ Γ) (hR0Impl : 0 ≤ R) (hR : R ≤ 2 * K * J) (hLLeM : 2 * K * J ≤ matrixInProof_25)
-    (hSLImpl : SL ≤ j * matrixInProof_25) (hQ : Q ≤ SL + j * c) (hU : U ≤ n * c) (hAevalEqZero : PrimrecConstCondition ≤ Q + U)
+    (hSLImpl : SL ≤ j * matrixInProof_25) (hQ : Q ≤ SL + j * c) (hU : U ≤ n * c) (argumentInProof_403 : PrimrecConstCondition ≤ Q + U)
     (isCoprimeAlgebraMap_2 : matrixInProof_25 ≤ matrixInProof_19) (hbalanced : D + 1 ≤ T) (hy0 : 0 ≤ y) (hM : 2 * y + 1 ≤ T) (hE : 0 ≤ E)
     (hj0 : 0 ≤ j) (hj : j ≤ K) (hK : 2 ≤ K)
     (hB : T * j * c + (2 * y + 1) * n * c + (j + n) * c + T * E ≤ J) (hJImpl : 0 ≤ J) :
@@ -263,7 +263,7 @@ private theorem powBoundInProof_690 {y K Y : ℝ} (hy0 : 0 ≤ y) (hK : 2 ≤ K)
 
 private theorem jLePow_2 {T y D K J R Γ SL U Q PrimrecConstCondition E c n j hLNonneg A0Impl k Z : ℝ}
     (hΓ : R + SL + U - E ≤ Γ) (hR0Impl : 0 ≤ R) (hR : R ≤ 2 * K * J)
-    (hSLImpl : SL ≤ K * (hLNonneg + 2 * K * J)) (hQ : Q ≤ SL + j * c) (hU : U ≤ n * c) (hAevalEqZero : PrimrecConstCondition ≤ Q + U)
+    (hSLImpl : SL ≤ K * (hLNonneg + 2 * K * J)) (hQ : Q ≤ SL + j * c) (hU : U ≤ n * c) (argumentInProof_403 : PrimrecConstCondition ≤ Q + U)
     (hA0Impl : hLNonneg ≤ A0Impl) (hL0Impl : J ≤ k * hLNonneg) (hk : 1 ≤ k) (ncardInProof_5 : k * Z ≤ T)
     (hZImpl : y + 3 + (2 * y + 2) * K + 2 * K * (2 * y + 1) + 4 * K ^ 2 * (y + 1) + 10 * (K + 1) ^ 2 + 2 ≤ Z)
     (hbalanced : D + 1 ≤ T) (hy0 : 0 ≤ y) (hE : 0 ≤ E) (hK : 2 ≤ K)
@@ -367,7 +367,7 @@ theorem hbalancedHmono : ArithmeticFixedDegreeCondition_26 := by
           have : ((Finset.univ.filter fun i : Fin (s + r) => j.val ≤ i.val).card : ℝ) ≤ (s + r : ℕ) := by
             exact_mod_cast (Finset.card_filter_le _ _).trans (by simp)
           exact mul_le_mul_of_nonneg_right this hc0
-  have hAevalEqZero : ((Finset.univ.sup (d.size j) : ℕ) : ℝ) * l ≤ Q + U := by
+  have argumentInProof_403 : ((Finset.univ.sup (d.size j) : ℕ) : ℝ) * l ≤ Q + U := by
     rw [← hsum, ← Finset.sum_mul]
     refine mul_le_mul_of_nonneg_right ?_ hLogEqMulPos.le
     exact_mod_cast Finset.sup_le fun i _ =>
@@ -456,7 +456,7 @@ theorem hbalancedHmono : ArithmeticFixedDegreeCondition_26 := by
     have hk1Impl : (1 : ℝ) ≤ k := by exact_mod_cast hk
     have ncardInProof_5 : (k : ℝ) * (20 * ((d.K : ℝ) + 1) ^ 2 * (Y : ℝ)) ≤ d.T := by exact_mod_cast hRingHomIdentity_3
     have hElimEqBy : 6 * ((d.polynomialMvPolynomial_2 j : ℝ) + 6 * ((d.K : ℝ) + 1)) ≤ (Y : ℝ) := by exact_mod_cast hLeTransIdentity_22
-    have key := jLePow_2 hΓ hR0Impl hR hSLImpl hQ hU hAevalEqZero hA0Impl (hJLeLog _) hk1Impl ncardInProof_5
+    have key := jLePow_2 hΓ hR0Impl hR hSLImpl hQ hU argumentInProof_403 hA0Impl (hJLeLog _) hk1Impl ncardInProof_5
       (powBoundInProof_690 hy0 hSize_3 hElimEqBy) hAddEqHbalanced hy0 hE hSize_3 hB hIdealEqBy.le
     rw [← hpowImpl] at key
     exact key
@@ -503,7 +503,7 @@ theorem hbalancedHmono : ArithmeticFixedDegreeCondition_26 := by
             exact hmono (Fin.mk_le_mk.mpr (by omega))
         _ = j.val * d.L ⟨j.val - 1, hSubIdentity_19⟩ := by
             rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-    have key := jLeMatrix hΓ hR0Impl hR hLLeM hSLImpl hQ hU hAevalEqZero isCoprimeAlgebraMap_2 hAddEqHbalanced hy0 hAddIdentity_102 hE (Nat.cast_nonneg _) hJLeK hSize_3 hB
+    have key := jLeMatrix hΓ hR0Impl hR hLLeM hSLImpl hQ hU argumentInProof_403 isCoprimeAlgebraMap_2 hAddEqHbalanced hy0 hAddIdentity_102 hE (Nat.cast_nonneg _) hJLeK hSize_3 hB
       hIdealEqBy.le
     rw [← hpowImpl] at key
     exact key

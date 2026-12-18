@@ -638,7 +638,7 @@ theorem supportNeZero {D : Dt} {𝔱 : CoeffConstantZeroCondition D.n} {C : D.Ba
     obtain ⟨γ, hγ, c, hc, hcs⟩ := hLow_4 _ hpx
     have hk : arithmeticAction γ (o.pr x) ∈ c.K := haveIIsEmptySubset c (valueEqZero_1351 hOne.2 c) hcs
     have realInProof_48 : arithmeticAction γ (o.pr x) ∈ D.X := c.existsValuationSubringAlgebraMap.2 hk
-    obtain ⟨l, hAlgebraMapNeZero, hl⟩ := (baseInProof_25.sep _ hpx _ realInProof_48).2 ⟨γ, hγ, rfl⟩
+    obtain ⟨l, argumentInProof_405, hl⟩ := (baseInProof_25.sep _ hpx _ realInProof_48).2 ⟨γ, hγ, rfl⟩
     refine ⟨_, Set.mem_biUnion hc hk, s * (l⁻¹) ^ (a + 1), fun i => ?_⟩
     rw [hs i, htrImpl, hl]
     simp only [finiteIndexInProof_60, Pi.smul_apply, smul_eq_mul, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ,

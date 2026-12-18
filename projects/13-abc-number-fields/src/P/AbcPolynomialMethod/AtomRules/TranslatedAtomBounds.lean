@@ -32,8 +32,8 @@ theorem cardBound_46 (h : T.ArithmeticBoundConditionCondition) : Fintype.card (G
   rw [sq]
   exact hinj.trans (Nat.mul_le_mul h.card.1 h.card.2.1)
 
-theorem depLePow (h : T.ArithmeticBoundConditionCondition) (U : Finset T.ι) : G.subgroupEquivEval T.dep U ≤ T.k ^ 2 := by
-  unfold G.subgroupEquivEval
+theorem depLePow (h : T.ArithmeticBoundConditionCondition) (U : Finset T.ι) : G.coordIndexCountOver T.dep U ≤ T.k ^ 2 := by
+  unfold G.coordIndexCountOver
   exact (Finset.card_le_univ _).trans (cardBound_46 h)
 
 theorem logBound_2 (h : OrderReductionHypotheses T s m) : (1 : ℝ) ≤ m := by
@@ -70,17 +70,17 @@ theorem mulLePow_121 (h : OrderReductionHypotheses T s m) {γ : ℝ} (hValueNonn
   rw [abs_le]; constructor <;> linarith
 
 theorem depLogBound (h : OrderReductionHypotheses T s m) (U : Finset T.ι) {θ : ℝ} (hValuePos_26 : 0 ≤ θ) (hθ : θ ≤ m) :
-    |(G.subgroupEquivEval T.dep U : ℝ) * s.A - θ * s.N| ≤ 2 * (m : ℝ) ^ 3 := by
+    |(G.coordIndexCountOver T.dep U : ℝ) * s.A - θ * s.N| ≤ 2 * (m : ℝ) ^ 3 := by
   have h1 := logBound_2 h
   have h3 := cardLePow_6 h
-  have hnb : (G.subgroupEquivEval T.dep U : ℝ) ≤ (m : ℝ) ^ 2 := by
-    have : G.subgroupEquivEval T.dep U ≤ m ^ 2 := (depLePow h.wf U).trans (Nat.pow_le_pow_left h.k 2)
+  have hnb : (G.coordIndexCountOver T.dep U : ℝ) ≤ (m : ℝ) ^ 2 := by
+    have : G.coordIndexCountOver T.dep U ≤ m ^ 2 := (depLePow h.wf U).trans (Nat.pow_le_pow_left h.k 2)
     exact_mod_cast this
   have hA := h.A
   have hA0Impl := s.cartanMatrixPosDef
-  have hDepEqMulLeMul : (G.subgroupEquivEval T.dep U : ℝ) * s.A ≤ (m : ℝ) ^ 2 * m := mul_le_mul hnb hA hA0Impl.le (sq_nonneg _)
+  have hDepEqMulLeMul : (G.coordIndexCountOver T.dep U : ℝ) * s.A ≤ (m : ℝ) ^ 2 * m := mul_le_mul hnb hA hA0Impl.le (sq_nonneg _)
   have toIntegerInProof : (m : ℝ) ^ 2 * m = (m : ℝ) ^ 3 := by ring
-  have hDepEqMulNonneg : 0 ≤ (G.subgroupEquivEval T.dep U : ℝ) * s.A := mul_nonneg (Nat.cast_nonneg _) hA0Impl.le
+  have hDepEqMulNonneg : 0 ≤ (G.coordIndexCountOver T.dep U : ℝ) * s.A := mul_nonneg (Nat.cast_nonneg _) hA0Impl.le
   have hNBound_7 : θ * s.N ≤ θ := mul_le_of_le_one_right hValuePos_26 h.N
   have hMulEqMulNonneg_70 : 0 ≤ θ * s.N := mul_nonneg hValuePos_26 s.valuePos_7.le
   rw [abs_le]; constructor <;> linarith

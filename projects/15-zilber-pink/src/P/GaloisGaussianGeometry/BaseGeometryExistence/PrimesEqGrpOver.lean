@@ -11,7 +11,7 @@ namespace ArithmeticProofFramework
 theorem PowerInvariantGaussianModel.primesEqGrpOver (Z : PowerInvariantGaussianModel) : ∃ A : ArithmeticGaussianGeometry, ∀ ℓ : Nat.Primes, ∀ U ∈ A.stepSubspaces, ∀ U' ∈ A.stepSubspaces,
     A.realize ℓ (U ⊔ U') = A.realize ℓ U ⊔ A.realize ℓ U' := by
   have D : ∀ ℓ : Nat.Primes, Z.LocalImpl ℓ := fun ℓ => (Z.powerSeriesEqMvPolynomial ℓ.2).some
-  have r : ∀ P : Nat.Primes, NumberFieldFinrankCondition Z.massRep (D P).grpOverPrimes_2 (AlgebraicClosureZMod P) :=
+  have r : ∀ P : Nat.Primes, GaussianGeometryReduction Z.massRep (D P).grpOverPrimes_2 (AlgebraicClosureZMod P) :=
     fun P => ((D P).surjectiveEqCone P).some
   refine ⟨{
     toGaussianGeometry := Z.massRep

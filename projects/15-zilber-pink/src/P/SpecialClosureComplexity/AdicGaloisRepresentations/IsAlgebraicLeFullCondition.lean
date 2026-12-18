@@ -24,18 +24,18 @@ theorem integralBound_30 (h : SubgroupCondition D ε) : subalgebraValuationSubri
 theorem cardBound_187 {s : Finset (FlipCondition D.n ℂ)} (h : ∀ ε, ε ∈ s ↔ SubgroupCondition D ε) : s.card ≤ D.n :=
   let ⟨_, a, b, _⟩ := (integralBound_31 D).mulEqSubring
   (Finset.card_le_card fun ε m => (b ε).2 (integralBound_30 ((h ε).1 m))).trans a
-theorem detNatAbs_5 (h : SubgroupCondition D ε) : AdicIndexBounds.MatrixCastCondition (isKillingDistinct D.L ℤ).det.natAbs ε := by
+theorem detNatAbs_5 (h : SubgroupCondition D ε) : AdicIndexBounds.MatrixCastCondition (killingMatrix D.L ℤ).det.natAbs ε := by
   simpa using AdicIndexBounds.matrixPowerSeries.eqCommMulVecSmul (q := 1) (q' := 1) (N := 1) (AdicIndexBounds.matrixPowerSeries.matrixInProof_435 (AdicIndexBounds.matrixPowerSeries.subringTotalDegree (integralBound_30 h) (integralBound_31 D))) (integralBound_30 h) (integralBound_31 D)
     ⟨one_pos, fun a => ⟨a, trivial, fun x _ => by simp⟩⟩ (fun a b => by
       rw [traceIdentity, mul_assoc (PureShimura.ad _ _ _), AdicIndexBounds.NormNatCastEqOneIffPadicTheory.mulIdentity_394 h.2.1 b, mul_assoc ε, ← h.2.1, ← mul_assoc ε, h.1]) (one_mul _).dvd
-theorem detPos_3 (D : Dt) : 0 < (isKillingDistinct D.L ℤ).det.natAbs :=
-  Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem ((Int.cast_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [z, Int.cast_zero]))
+theorem detPos_3 (D : Dt) : 0 < (killingMatrix D.L ℤ).det.natAbs :=
+  Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem ((Int.cast_det (killingMatrix D.L ℤ)).symm.trans (by rw [z, Int.cast_zero]))
 theorem detLeFactorial_5 (h : ∀ i j k, (D.L.c i j k).natAbs ≤ R) :
-    (isKillingDistinct D.L ℤ).det.natAbs ≤ D.n.factorial * (D.n * (D.n * (R * R))) ^ D.n := by
+    (killingMatrix D.L ℤ).det.natAbs ≤ D.n.factorial * (D.n * (D.n * (R * R))) ^ D.n := by
   have c : ∀ i j k, |D.L.c i j k| ≤ R := fun i j k => (Int.natCast_natAbs _).symm.trans_le (by exact_mod_cast h i j k)
   have s : ∀ (f : Fin D.n → ℤ) (x : ℕ), (∀ i, |f i| ≤ x) → |∑ i, f i| ≤ (D.n * x : ℕ) := fun f x p =>
     (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ _ fun i _ => p i).trans_eq (by simp))
-  have := det_le (A := isKillingDistinct D.L ℤ) (abv := AbsoluteValue.abs) fun i j => s _ _ fun a => s _ (R * R) fun b =>
+  have := det_le (A := killingMatrix D.L ℤ) (abv := AbsoluteValue.abs) fun i j => s _ _ fun a => s _ (R * R) fun b =>
     (abs_mul _ _).trans_le ((mul_le_mul (c ..) (c ..) (abs_nonneg _) (by positivity)).trans_eq (by simp))
   rw [AbsoluteValue.abs_apply, ← Int.natCast_natAbs, Fintype.card_fin, nsmul_eq_mul] at this
   exact_mod_cast this

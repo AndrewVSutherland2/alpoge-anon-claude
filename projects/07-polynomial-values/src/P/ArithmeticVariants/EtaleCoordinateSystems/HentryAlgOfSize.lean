@@ -32,9 +32,9 @@ theorem hentryAlgOfSize : ValuationConditionCondition_41 := by
   have hentry : ∀ a i, AlgOfSize (G^[2] g) E.y (Matrix.of (fun a i => D a (u i) / u i) a i) :=
     fun a i => DerivationCardCondition.algOfSize_20 hL E g (D a) (u i) hτ (hD a) (hu i)
   have hcard : card (Fin s) ≤ G^[2] g := by
-    simpa using hs.trans (hG.bLePow 2 g)
+    simpa using hs.trans (hG.le_iterate 2 g)
   have hdetImpl : AlgOfSize (G^[3] g) E.y (matrixDet_2 D u) := (hL.2.1 E (G^[2] g) (Fin s)).2 _ hcard hentry
-  refine ⟨DerivationCardCondition.algOfSize (hG.valuationStrictBound_2 _).le hdetImpl, ?_⟩
+  refine ⟨DerivationCardCondition.algOfSize (hG.lt_apply _).le hdetImpl, ?_⟩
   exact (hL.1 E (G^[3] g) _ _ hdetImpl hdetImpl).2.2.2.1
 
 end Arithmetic.Variants.LogDerivativeLemmas.StrictDerivationTheory

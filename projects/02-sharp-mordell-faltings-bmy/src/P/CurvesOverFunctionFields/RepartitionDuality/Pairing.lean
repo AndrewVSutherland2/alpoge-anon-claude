@@ -138,12 +138,12 @@ theorem pairingInProof : CombConditionCondition_5 := by
     refine hV h hqm ?_
     intro d a hla
     obtain ⟨hlift, θ, hθ, -⟩ := sigmaInProof_5 k F X
-    obtain ⟨a₀, ⟨hAlgebraMapNeZero, ha0⟩, -⟩ := hlift d 0
+    obtain ⟨a₀, ⟨argumentInProof_405, ha0⟩, -⟩ := hlift d 0
     have e1 : flipCondition X a h = θ d ⟨h, hqm⟩ := hθ d a hla ⟨h, hqm⟩
-    have e0 : flipCondition X a₀ h = θ d ⟨h, hqm⟩ := hθ d a₀ hAlgebraMapNeZero ⟨h, hqm⟩
+    have e0 : flipCondition X a₀ h = θ d ⟨h, hqm⟩ := hθ d a₀ argumentInProof_405 ⟨h, hqm⟩
     rw [e1, ← e0]
     unfold flipCondition
-    rw [finsum_congr (fun P => htermImpl d a₀ hAlgebraMapNeZero ha0 h hh P)]
+    rw [finsum_congr (fun P => htermImpl d a₀ argumentInProof_405 ha0 h hh P)]
     exact finsum_zero
   have hFinrankIdentity_16 : finrank k (pImpl k (X.K - (2 : ℤ) • L)) = 0 := by
     have h1 : pImpl k (X.K - (2 : ℤ) • L) = ⊥ := (Submodule.eq_bot_iff _).2 hbot

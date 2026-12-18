@@ -131,7 +131,7 @@ theorem hcomapMax (hH : NeZeroMeasurableConditionCondition) (hP : NeZeroAlgebraM
     rw [hG']; linarith only [this, hLogLeLx]
   have hCardEqRpowLeRpowOfExponentLe : (Fintype.card Λ : ℝ) ≤ x ^ ofRealIdentity_2 := hΛ.trans (Real.rpow_le_rpow_of_exponent_le hx1Impl hMatrixIdentityIdentity_7)
   have hmodImpl := hRpowAdd x hScInProof_34 n hn₁ hn₂ m G e₀ hmn hDivisorsImageIdentity_8 he₀
-  obtain ⟨side, hs1, hs2Impl, r, N, M', g, k₀, realInProof_104, hSideHM_2, hrn, hN, hM', hNM, hgr, hTotalDegreeLeG, hk₀, hSideHM, hEvalEqZero, hENNRealGt,
+  obtain ⟨side, hs1, hs2Impl, r, N, M', g, k₀, realInProof_104, hSideHM_2, hrn, hN, hM', hNM, hgr, hTotalDegreeLeG, hk₀, hSideHM, argumentInProof_411, hENNRealGt,
     hbEq_2, smoothCurve_4⟩ := hx₂ x hx2 η hPowEqRpowLeRpowOfExponentLe_4 hIsIrreducibleEqGenericPointMem n hn₁ hn₂ m Λ f e₀ G G' hcmImpl hmn hCardEqRpowLeRpowOfExponentLe hWfImpl hPl hfm hmodImpl hMaxEqBy_25
   have hr1 : 1 ≤ r := by
     have h0 : (0 : ℝ) < r := lt_of_lt_of_le (mul_pos hcrImpl (by linarith only [hPadicValIntIdentity])) hSideHM_2
@@ -140,7 +140,7 @@ theorem hcomapMax (hH : NeZeroMeasurableConditionCondition) (hP : NeZeroAlgebraM
   have hPowEqBy_673 : (realInProof_104 : ℝ) ≤ x ^ 2 := by
     have h1 : (realInProof_104 : ℝ) ≤ ((realInProof_104 + (G' + 1) * r : ℕ) : ℝ) := by exact_mod_cast Nat.le_add_right _ _
     linarith only [h1, hbEq_2, hLogBound_129 x hSubalgebraEqPowNonneg n hn₂]
-  have hMulMemAdjoin := addEqIco_2 β₀ η n r N g k₀ hrn hgr hEvalEqZero
+  have hMulMemAdjoin := addEqIco_2 β₀ η n r N g k₀ hrn hgr argumentInProof_411
   have hPowIdentity_558 : ((N * M' : ℕ) : ℝ) ≤ x ^ a₄ :=
     hNM.trans (Real.rpow_le_rpow_of_exponent_le hx1Impl (by linarith only [hAddEqLeMaxLeft_3]))
   refine ⟨N, M', fun t k => g t (k + k₀), hN, hM', ?_, hMulMemAdjoin.1, by rw [hMulMemAdjoin.2]; exact hENNRealGt, ?_⟩
@@ -214,7 +214,7 @@ theorem hcomapMax (hH : NeZeroMeasurableConditionCondition) (hP : NeZeroAlgebraM
     have hBoundedDegreeMemUniv : E ≤ (max CC 0 * (max CP 0 + 2) + 2) * n ^ 2 * Real.log n + (max CC 0 * (max CP 0 + 2) + 2) := by
       linarith only [hE1, hmxImpl, mul_nonneg hMaxEqLeMaxRight_15 hL, mul_nonneg hMaxEqLeMaxRight_15 hMaxEqLeMaxRight_16, hL, hMaxEqLeMaxRight_15]
     have hnum := hMaxInProof_6 x hKeyIdentity_2 η hValueNonneg_21 hByIdentity_68 n hn₁ hn₂ sc.T h q r N M' g k₀ realInProof_104 EsImpl E hTBound_2 (hTY.trans hSubmoduleDepMembership) listHeightLog
-      hk₀ hSideHM hrn hN hM' hgr hEvalEqZero hq1Impl (by rw [← hT']; exact hScInProof_32) hBoundedDegreeMemUniv
+      hk₀ hSideHM hrn hN hM' hgr argumentInProof_411 hq1Impl (by rw [← hT']; exact hScInProof_32) hBoundedDegreeMemUniv
     exact fun X hX => PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w (hScIdentity_20 X hX) le_rfl hnum le_rfl
 
 end ArtinLSeries.RpowLeRpowOfExponentLeRpowOneTheory

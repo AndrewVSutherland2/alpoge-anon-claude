@@ -198,8 +198,8 @@ theorem basisFinrankEqZero_2 [Nontrivial R] [IsAlgClosed Ω] (trivSqZeroExt_11 :
     rw [hT, mem_filter, hχ _ _ h0, sub_div, div_self h0]
     simp
   have hTne : ∀ l ∈ T, F l ≠ 0 := by
-    intro l hl hAlgebraMapNeZero
-    rw [hTeqImpl, mem_filter, hAlgebraMapNeZero, map_zero] at hl
+    intro l hl argumentInProof_405
+    rw [hTeqImpl, mem_filter, argumentInProof_405, map_zero] at hl
     exact (map_ne_zero χ).2 h0 hl.2.symm
   have hMvPolynomialEval_3 : ∀ l ∈ T, polynomialMvPolynomial_2 𝒲 D (F l) ∈ O := fun l hl =>
     oMembership_13 𝒲 D ((hF l).resolve_left (hTne l hl)).1 ((hF l).resolve_left (hTne l hl)).2

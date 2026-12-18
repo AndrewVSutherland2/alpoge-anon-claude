@@ -25,7 +25,7 @@ theorem oddBound (hN : OddGenusCondition) (g : ℕ) :
   have : A * δ ≤ (⌈A⌉₊ : ℝ) * δ := mul_le_mul_of_nonneg_right (Nat.le_ceil A) hδ
   linarith
 
-theorem detNeZMod (hN : OddGenusCondition) (hL : GenElimCondition) (hS : GenusBoxCondition) (hF : SubmoduleSubgroupEquivCondition) : OddMvPolynomialCondition_2 := by
+theorem detNeZMod (hN : OddGenusCondition) (hL : GenElimCondition) (hS : ExistsBoundedFrame) (hF : SubmoduleSubgroupEquivCondition) : OddMvPolynomialCondition_2 := by
   intro g n hg
   obtain ⟨n₀, n₁, h0, h1, h2, A', hA'⟩ := oddBound hN g
   obtain ⟨N, A₀, hA₀, hSt⟩ := hS g n n₀ n₁ hg h0 h1

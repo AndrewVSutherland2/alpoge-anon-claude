@@ -10,7 +10,7 @@ theorem factorialBound_2 (bGt : MonotoneConditionCondition) (a : ℕ) {i j : ℕ
 
 theorem oneGateBGt (s : One.MatrixSectionsModelGateData) (span : UniformlyEncardCondition.PrimeCharPCondition_2) (bounded : MvPolynomialBoundedDegreeCondition) (bGt : MonotoneConditionCondition)
     (aux : PrimeCharPCondition_24) (gateInProof : PrimeCharPCondition_9) (tensor : PrimeCharPCondition_7)
-    (point : ∀ a, ChainLiftValidData (existsLogCard a 4) (NumberFieldMvPolynomialCondition_7 a)) (formula : ∀ a, ChainLiftValidData (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a)) {i : ℕ}
+    (point : ∀ a, HoldsAbove (existsLogCard a 4) (NumberFieldMvPolynomialCondition_7 a)) (formula : ∀ a, HoldsAbove (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a)) {i : ℕ}
     (hi : 8 ≤ i) (a : ℕ) : NumberFieldCardCondition a (existsLogCard a i) :=
   One.gateBGt s span bounded bGt aux gateInProof tensor (point a _ (factorialBound_2 bGt a (by norm_num)))
     (formula a _ fun _ => le_rfl) _ (factorialBound_2 bGt a hi)

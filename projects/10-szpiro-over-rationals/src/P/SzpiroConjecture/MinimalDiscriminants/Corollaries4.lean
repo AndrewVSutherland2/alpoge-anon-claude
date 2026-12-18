@@ -33,7 +33,7 @@ private lemma logBound_168 {ε K : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 5) (hK :
       10 ^ 18 * (N : ℝ) * (9 + log N) ^ 6 * sizeRoot ε K N ^ 2 := by
   have hT' : (1 : ℝ) ≤ T := by exact_mod_cast hT
   have hMulLeMulOfNonnegLeftIdentity_14 : (T : ℝ) ≤ N := by exact_mod_cast hadmImpl
-  have differentiableOnEqExp : log (T : ℝ) ≤ log N := Real.log_le_log (by linarith) hMulLeMulOfNonnegLeftIdentity_14
+  have argumentInProof_397 : log (T : ℝ) ≤ log N := Real.log_le_log (by linarith) hMulLeMulOfNonnegLeftIdentity_14
   have hLogBound_37 : 0 ≤ log (T : ℝ) := Real.log_nonneg hT'
   have hs := sizeRootBound hε hε' hK hMulLeMulOfNonnegLeftIdentity_14
   have hs0 := sizeRootNonneg_2 (ε := ε) hK T

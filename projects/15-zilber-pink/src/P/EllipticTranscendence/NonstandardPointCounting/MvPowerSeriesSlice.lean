@@ -369,8 +369,8 @@ theorem aLeMvPowerSeries (ha : MvPowerSeriesCondition_2) (hb : MvPowerSeriesCond
       have hα' : MvPowerSeries.coeff α (pick a : MvPowerSeries σ ℂ) ≠ 0 := right_ne_zero_of_mul hα
       have := submoduleStrictBound_3 hNeInProof hα' (by rw [hMvPowerSeries_14]; exact hαa)
       rwa [hMvPowerSeries_14] at this
-  · intro f hf rEqZero
-    have hE : mvPowerSeriesCoeff_4 (f : MvPowerSeries σ ℂ) ∈ E := ⟨f, hf, rEqZero, rfl⟩
+  · intro f hf argumentInProof_438
+    have hE : mvPowerSeriesCoeff_4 (f : MvPowerSeries σ ℂ) ∈ E := ⟨f, hf, argumentInProof_438, rfl⟩
     obtain ⟨m, hm, hminImpl⟩ := hIsPWOEqIsPWOOfWellQuasiOrderedLE.exists_le_minimal hE
     exact ⟨m, (Set.Finite.mem_toFinset hByIdentity_104).2 hminImpl, hm⟩
 

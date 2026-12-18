@@ -10,7 +10,7 @@ namespace Corollaries.Integral
 open NumberField Height Module Polynomial AbcStatement Arithmetic.V.EffectiveForm Corollaries.ModelValuationSubringFieldAdjoinData Corollaries.Curves
 
 private theorem cardLeFinrank_27 (rootInProof : NumberFieldCondition_10) (idxInProof : NumberFieldCondition_22)
-    (sum : ErrNumberFieldCondition_3) {G : ℕ → ℕ} (hG : ValuationCondition G) (facts : NumberFieldIntermediateField G) (fibre : CorollariesCondition_5 G)
+    (sum : ErrNumberFieldCondition_3) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (facts : NumberFieldIntermediateField G) (fibre : CorollariesCondition_5 G)
     {F : Type} [Field F] [NumberField F] (a b c : F) (H : ℕ) (hc : c ≠ 0) (hCLeH : ht c ≤ H)
     (hΔ : 4 * a ^ 3 + 27 * b ^ 2 ≠ 0) (s : Finset (F × F))
     (hs : ∀ p ∈ s, p ∈ goodPlaceIntegralPoints a b c ∧ p.1 * p.2 ≠ 0) :

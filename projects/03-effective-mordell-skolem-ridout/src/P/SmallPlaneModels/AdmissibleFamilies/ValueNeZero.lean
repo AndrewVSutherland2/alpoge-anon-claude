@@ -205,15 +205,15 @@ theorem valueNeZero_78 {K : Ω → Type} [∀ o, Field (K o)] [∀ o, Algebra (F
   have hPolynomialEqEval : ∀ s : (subringInProof_31 F H)[X], φ (s.map C) = s := fun s => by
     have : (compRingHom w).comp C = C := RingHom.ext fun a => by simp
     simp only [φ, coe_eval₂RingHom, eval₂_map, this, eval₂_C_X]
-  have hConstantCoeffEqZero : ∀ s : (subringInProof_31 F H)[X], φ (C s) = s.comp w := fun s => by
+  have argumentInProof_407 : ∀ s : (subringInProof_31 F H)[X], φ (C s) = s.comp w := fun s => by
     simp [φ]
   have hRenameIdentity_5 : φ subringInProof_522 = 0 := by
     have hLamBound_4 : C ρ * C ρ' = (1 : (subringInProof_31 F H)[X]) := by rw [← C_mul, hρ, C_1]
-    simp only [subringInProof_522, map_sub, hPolynomialEqEval, hConstantCoeffEqZero, add_comp, mul_comp, C_comp, X_comp, w]
+    simp only [subringInProof_522, map_sub, hPolynomialEqEval, argumentInProof_407, add_comp, mul_comp, C_comp, X_comp, w]
     linear_combination (-(π - C b)) * hLamBound_4
   have hcomp : (resultant subringInProof_522 (r.map C) m r.natDegree).comp w = r * φ b' := by
     have := congrArg φ hab
-    rw [map_add, map_mul, map_mul, hRenameIdentity_5, zero_mul, zero_add, hPolynomialEqEval, hConstantCoeffEqZero] at this
+    rw [map_add, map_mul, map_mul, hRenameIdentity_5, zero_mul, zero_add, hPolynomialEqEval, argumentInProof_407] at this
     exact this.symm
   refine ⟨C (φ b') * q, resultant subringInProof_522 (r.map C) m r.natDegree, fun o => ?_,
     ⟨-(C (φ b') * p), ?_⟩⟩

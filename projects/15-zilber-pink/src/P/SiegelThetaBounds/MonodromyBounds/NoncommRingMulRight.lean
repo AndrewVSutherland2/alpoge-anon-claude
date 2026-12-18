@@ -31,10 +31,10 @@ theorem arithmeticActionInProof_16 (α : D.subMembership 3) (h : ValuationPrimes
     (Matrix.map_mul (f := Int.castRingHom ℚ)).trans (congrArg (· * _) (Matrix.map_mul (f := Int.castRingHom ℚ)))
   have i := (idealIdentityIdentity (R := ℚ) α.1).2
   have u := (detNeZero (R := ℚ) D.mem).isUnit
-  have k : idealIdentity ℚ α.1⁻¹ * (isKillingDistinct D.L ℚ)⁻¹ = (isKillingDistinct D.L ℚ)⁻¹ * (idealIdentity ℚ α.1)ᵀ := by
-    linear_combination (norm := noncomm_ring) -(isKillingDistinct D.L ℚ)⁻¹ * idealIdentityIdentity_4 (R := ℚ) auImpl * idealIdentity ℚ α.1⁻¹ * (isKillingDistinct D.L ℚ)⁻¹ -
-      nonsing_inv_mul _ u * idealIdentity ℚ α.1⁻¹ * (isKillingDistinct D.L ℚ)⁻¹ + (isKillingDistinct D.L ℚ)⁻¹ * (idealIdentity ℚ α.1)ᵀ * isKillingDistinct D.L ℚ * (idealIdentityIdentity (R := ℚ) α.1).1 * (isKillingDistinct D.L ℚ)⁻¹ +
-      (isKillingDistinct D.L ℚ)⁻¹ * (idealIdentity ℚ α.1)ᵀ * mul_nonsing_inv _ u
+  have k : idealIdentity ℚ α.1⁻¹ * (killingMatrix D.L ℚ)⁻¹ = (killingMatrix D.L ℚ)⁻¹ * (idealIdentity ℚ α.1)ᵀ := by
+    linear_combination (norm := noncomm_ring) -(killingMatrix D.L ℚ)⁻¹ * idealIdentityIdentity_4 (R := ℚ) auImpl * idealIdentity ℚ α.1⁻¹ * (killingMatrix D.L ℚ)⁻¹ -
+      nonsing_inv_mul _ u * idealIdentity ℚ α.1⁻¹ * (killingMatrix D.L ℚ)⁻¹ + (killingMatrix D.L ℚ)⁻¹ * (idealIdentity ℚ α.1)ᵀ * killingMatrix D.L ℚ * (idealIdentityIdentity (R := ℚ) α.1).1 * (killingMatrix D.L ℚ)⁻¹ +
+      (killingMatrix D.L ℚ)⁻¹ * (idealIdentity ℚ α.1)ᵀ * mul_nonsing_inv _ u
   rw [m, m, m, e, mul_assoc _ (idealIdentity ℚ α.1⁻¹), k, ← mul_assoc, mul_assoc _ (p.map _), mul_smul_comm, smul_mul_assoc]
   generalize v.map (Int.cast : ℤ → ℚ) = z
   refine congrArg _ (Eq.trans ?_ (singleIdentity_8 (LinearMap.mk₂ ℚ (fun a b => ⁅matrixInProof_14 D.L ℚ a, ⁅matrixInProof_14 D.L ℚ b, idealIdentity ℚ α.1 * z * idealIdentity ℚ α.1⁻¹⁆⁆)

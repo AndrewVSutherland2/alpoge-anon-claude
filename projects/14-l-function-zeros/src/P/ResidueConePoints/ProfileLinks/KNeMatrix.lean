@@ -93,7 +93,7 @@ theorem subMembershipLeLog_2 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n
 
 theorem kNeMatrix_2 {κ : ℕ} {Z : MixedSampleSpace → Fin κ → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z)
     (e : (Fin (r + 1) → ZMod (p ^ n)) ≃ (Fin (r + 1) → ZMod (p ^ n))) :
-    ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧
+    ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧
       (∀ a : FinSignTypeAttributeData r, MeasurableConditionCondition n a → ∀ k, ZeroFreeHalfPlane.Cone.lNeCard S n a (fun ω => e (Z ω k)) ∈ ℒ) ∧
       (∀ a b : FinSignTypeAttributeData r, MeasurableConditionCondition n a → MeasurableConditionCondition n b → ∀ k l, k ≠ l →
         conePairing (ZeroFreeHalfPlane.Cone.lNeCard S n a (fun ω => e (Z ω k))) (ZeroFreeHalfPlane.Cone.lNeCard S n b (fun ω => e (Z ω l))) = 0) := by
@@ -104,18 +104,18 @@ theorem kNeMatrix_2 {κ : ℕ} {Z : MixedSampleSpace → Fin κ → Fin (r + 1) 
   obtain ⟨ℒ, coneInProof_45, hmem, -, hYIdentity_2⟩ := S.matrixEqZero_5 (E := fun α ω => Φ (Z ω) α) hΦ
   have hptImpl : ∀ (a : FinSignTypeAttributeData r) (k : Fin κ), ZeroFreeHalfPlane.Cone.lNeCard S n a (fun ω => e (Z ω k)) =
       boxSum Finset.univ fun i => ZeroFreeHalfPlane.spanRange S n (a i) (fun ω => Φ (Z ω) (k, i)) := fun a k => rfl
-  refine ⟨ℒ, coneInProof_45, fun a ha k => ?_, fun a b ha hb k l existsDenCast => ?_⟩
+  refine ⟨ℒ, coneInProof_45, fun a ha k => ?_, fun a b ha hb k l argumentInProof_398 => ?_⟩
   · rw [hptImpl a k]
     exact coneInProof_45.spanMembership fun i _ => hmem (k, i) _ (ZeroFreeHalfPlane.Cone.coneSpanRange S (ha i))
   · rw [hptImpl a k, hptImpl b l, coneInProof_45.matrixIdentity_76 (fun i _ => hmem (k, i) _ (ZeroFreeHalfPlane.Cone.coneSpanRange S (ha i)))
       (fun i _ => hmem (l, i) _ (ZeroFreeHalfPlane.Cone.coneSpanRange S (hb i)))]
     refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => ?_
-    exact hYIdentity_2 (k, i) (l, j) _ _ (fun h => existsDenCast (congrArg Prod.fst h)) (ZeroFreeHalfPlane.Cone.coneSpanRange S (ha i))
+    exact hYIdentity_2 (k, i) (l, j) _ _ (fun h => argumentInProof_398 (congrArg Prod.fst h)) (ZeroFreeHalfPlane.Cone.coneSpanRange S (ha i))
       (ZeroFreeHalfPlane.Cone.coneSpanRange S (hb j))
 
 theorem kNeMatrix {κ : ℕ} {Z : MixedSampleSpace → Fin κ → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z)
     (w : SpecAlgebraicClosureCarrier) :
-    ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧
+    ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧
       (∀ a : FinSignTypeAttributeData r, MeasurableConditionCondition n a → ∀ k, coneRev S n a (fun ω => Z ω k) w ∈ ℒ) ∧
       (∀ a b : FinSignTypeAttributeData r, MeasurableConditionCondition n a → MeasurableConditionCondition n b → ∀ k l, k ≠ l →
         conePairing (coneRev S n a (fun ω => Z ω k) w) (coneRev S n b (fun ω => Z ω l) w) = 0) := by
@@ -124,7 +124,7 @@ theorem kNeMatrix {κ : ℕ} {Z : MixedSampleSpace → Fin κ → Fin (r + 1) �
   | none =>
     obtain ⟨ℒ, coneInProof_45, hmem, hYIdentity_2⟩ := kNeMatrix_2 S hZImpl (Equiv.refl _)
     exact ⟨ℒ, coneInProof_45, fun a ha k => hmem (a ∘ Fin.rev) (fun i => ha _) k,
-      fun a b ha hb k l existsDenCast => hYIdentity_2 _ _ (fun i => ha _) (fun i => hb _) k l existsDenCast⟩
+      fun a b ha hb k l argumentInProof_398 => hYIdentity_2 _ _ (fun i => ha _) (fun i => hb _) k l argumentInProof_398⟩
   | some v =>
     let C := matrixInProof_53 r ((v : ℤ) : ZMod (p ^ n))
     have hC : IsUnit C.det := by rw [matrixEqOne_9]; exact isUnit_one
@@ -134,6 +134,6 @@ theorem kNeMatrix {κ : ℕ} {Z : MixedSampleSpace → Fin κ → Fin (r + 1) �
         left_inv := fun x => by simp [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hC]
         right_inv := fun x => by simp [Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ hC] }
     obtain ⟨ℒ, coneInProof_45, hmem, hYIdentity_2⟩ := kNeMatrix_2 S hZImpl e
-    exact ⟨ℒ, coneInProof_45, fun a ha k => hmem a ha k, fun a b ha hb k l existsDenCast => hYIdentity_2 a b ha hb k l existsDenCast⟩
+    exact ⟨ℒ, coneInProof_45, fun a ha k => hmem a ha k, fun a b ha hb k l argumentInProof_398 => hYIdentity_2 a b ha hb k l argumentInProof_398⟩
 
 end ArtinLSeries.IciMeasureRealRestrictApplyUnivTheory

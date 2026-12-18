@@ -65,7 +65,7 @@ theorem tor (h : WithTopCondition F G) (ssImpl : SSImpl F) : TorsionPointsIsOfFi
   intro D R O s o d ne
   have : K.Dd (K.cardGt s.1) D 0 := ⟨s⟩
   have : ∀ (α : Type) [LstSubgroupCondition ℝ α] (f : α → MatrixMvPolynomialCondition D.n ℝ) (i : ℕ) [K.IsAlgebraicCoeffCondition intermediateFieldInProof_9 (K.cardGt s.1) f i], K.logDet intermediateFieldInProof_9 (K.cardGt s.1) (fun _ a => f a ∈ O) (max 5 i + 2) :=
-    K.logDet.prodGt (S := fun _ y => y ∈ O) ⟨K.subgroupEquivEval _ _ 5, K.P.eqvAddSubmonoid d (K.subgroupEquivEval _ R 5)⟩
+    K.logDet.prodGt (S := fun _ y => y ∈ O) ⟨K.le_seq_of_le _ _ 5, K.P.eqvAddSubmonoid d (K.le_seq_of_le _ R 5)⟩
   obtain ⟨q, a, k⟩ := K.ForAllDataInProof.idealMembership_2 (Fin D.n) (A 1 R) _ (s.1.trans (AckLeAckLtAckRightTheory.rBound_3 1 R)) (K.containsSpecialLinearIntermediate s.1 _)
     (K.P.eqvAddSubmonoid (K.mvPolynomialValuationSubring (K.cardGt s.1) 99) (K.cardGtMvPolynomial s.1 99)) (isOpenMemTarget o ne)
   obtain ⟨⟨x, sigInProof, hx, e⟩, k⟩ := k (isAdicCompleteIdeal q) ((dist_self _).trans_le (by positivity))

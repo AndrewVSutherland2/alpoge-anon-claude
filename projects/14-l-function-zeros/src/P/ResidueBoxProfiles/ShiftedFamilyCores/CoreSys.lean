@@ -52,7 +52,7 @@ theorem coreInProof_73 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueF
     (ρ₀ : ℝ≥0) (hρ : (r : ℝ) + ρ₀ ≤ sc.T ^ (1 / 1000 : ℝ)) {g : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0}
     (hst : ∀ α, MeasurableCondition sc.n (g α)) (hg : ∀ α m μ, g α m μ ≤ 1)
     (hQ' : ∀ α, 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' α)
-    (differentiableOnEqExp : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
+    (argumentInProof_397 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
     (X : MixedSampleSpace → ∀ α, ZMod (Q' α)) (A : MixedSampleSpace → ∀ α, ZMod (Q α)) (eqvInProof_52 : IsUniformLocal (pairVariables X A))
     (P : Nat.Primes) (errInProof_14 : P ∈ sc.ω.S)
@@ -100,7 +100,7 @@ theorem coreInProof_73 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueF
           mul_le_mul (add_le_add h1 le_rfl) (hg _ _ _) (by positivity) (by positivity)
       _ = ϱ := mul_one _
   have zeroRe_2 : H A ≤ u * u :=
-    (cardBound_247 hA differentiableOnEqExp).trans (mul_le_mul_of_nonneg_right hnm hu0)
+    (cardBound_247 hA argumentInProof_397).trans (mul_le_mul_of_nonneg_right hnm hu0)
   have logHeightInProof_10 : ∀ {Γ : Type} (Z : MixedSampleSpace → Γ), Loc Z → IsDeterminedBy Z A → radius (entropyFiltration (w.core P).W' Z) ≤ u := by
     intro Γ Z hZImpl hZord
     rw [← Real.sqrt_sq (valueNonneg _), radius_sq_entropyFiltration_eq_entropy hZImpl]

@@ -45,7 +45,7 @@ private theorem cellIndicatorLeS (K ε : ℝ) (hε : 0 < ε) :
   rw [TensorValuation.comapIdentity_14, h2] at h3
   linarith
 
-private theorem cellIndicatorPos (F : Flat) (pos : Λ → EuclideanPlane) (e : weierstrassCurveSubmodule → Λ) {Q : Type} [Fintype Q]
+private theorem approx_cellIndicator_of_tensorPower (F : Flat) (pos : Λ → EuclideanPlane) (e : CellLeg → Λ) {Q : Type} [Fintype Q]
     [DecidableEq Q] [Nonempty Q] {x : (∀ v, X v) → ℚ} {b : (∀ v, Y v) → ℚ} (hb : Integral b)
     {B s H c η acc : ℝ} {l J : ℕ}
     (hX : ∑ v, Real.log (Fintype.card (X v)) ≤ B) (hY : ∑ v, Real.log (Fintype.card (Y v)) ≤ B)
@@ -69,7 +69,7 @@ private theorem cellIndicatorPos (F : Flat) (pos : Λ → EuclideanPlane) (e : w
   refine H2.mono (add_le_add le_rfl ((key (-c)).trans_eq (by rw [← sub_eq_add_neg]))) (key H) ?_
   nlinarith [mul_le_mul_of_nonneg_left hJ' (F.valueNonneg_17 pos)]
 
-theorem Flat.subst (F : Flat) (hF : F.MemUnivCondition) (pos : Λ → EuclideanPlane) (e : weierstrassCurveSubmodule → Λ)
+theorem Flat.subst (F : Flat) (hF : F.MemUnivCondition) (pos : Λ → EuclideanPlane) (e : CellLeg → Λ)
     (he : ∀ l, pos (e l) = euclideanSpaceSingle l)
     {Q : Type} [Fintype Q] [DecidableEq Q] [Nontrivial Q] {x : (∀ v, X v) → ℚ} {b : (∀ v, Y v) → ℚ}
     (hb : Integral b) (h : MemExpCondition MemConstMaxMaxData.memUniv (push e (cellIndicator Q)) (tensorKroneckerProduct x b)) {B s H c : ℝ}
@@ -91,9 +91,9 @@ theorem Flat.subst (F : Flat) (hF : F.MemUnivCondition) (pos : Λ → EuclideanP
       ((eventually_ge_atTop q₀).and
         (tendsto_natCast_atTop_atTop.eventually_ge_atTop (n₀ (7 * B + 1)))))).exists
     obtain ⟨J, hJImpl, hA⟩ := hn₀ (7 * B + 1) (by linarith) l hln (1 / 2)
-    have H1 := cellIndicatorPos F pos e hb hX hY hb' hη.le hJImpl hA hl
+    have H1 := approx_cellIndicator_of_tensorPower F pos e hb hX hY hb' hη.le hJImpl hA hl
     rw [show pos ∘ e = euclideanSpaceSingle from funext he] at H1
-    have hAlgebraMapNeZero : (2 : ℝ) ≤ l := by exact_mod_cast hLogEqLogNonneg
+    have argumentInProof_405 : (2 : ℝ) ≤ l := by exact_mod_cast hLogEqLogNonneg
     have hc : (Fintype.card (Fin l → Q) : ℝ) = Real.exp (u * l) := by
       rw [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow,
         ← Real.exp_log (by positivity : (0 : ℝ) < Fintype.card Q), hud,

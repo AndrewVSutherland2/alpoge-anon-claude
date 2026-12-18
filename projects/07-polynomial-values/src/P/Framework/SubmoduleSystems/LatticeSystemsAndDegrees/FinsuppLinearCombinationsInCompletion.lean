@@ -71,7 +71,7 @@ theorem finsuppLinearCombinationSingleEq (a : subsemiringDep A) : tosubmoduleCom
 
 theorem SubsemiringDepNegStepMoveCases.negMapNeg {c : subsemiringDep A →₀ ℤ} {γ : ℝ} (h : SubsemiringDepNegStepMoveCases A c γ) : SubmoduleCondition_48 (tosubmoduleCompletion c) γ := by
   cases h with
-  | neg t => simpa only [map_neg, finsuppLinearCombinationSingleEq] using SubmoduleCondition_48.existsCharZeroIsAlgClosed t
+  | neg t => simpa only [map_neg, finsuppLinearCombinationSingleEq] using SubmoduleCondition_48.neg_grImpl t
   | step hU => simpa only [finsuppLinearCombinationSingleEq] using SubmoduleCondition_48.indepFunGt (.polynomialIdentity_2 hU)
   | add a b => simpa only [map_sub, map_add, finsuppLinearCombinationSingleEq, sub_self] using SubmoduleCondition_48.aevalIff
   | sub a b => simpa only [map_sub, map_add, finsuppLinearCombinationSingleEq, sub_self] using SubmoduleCondition_48.aevalIff

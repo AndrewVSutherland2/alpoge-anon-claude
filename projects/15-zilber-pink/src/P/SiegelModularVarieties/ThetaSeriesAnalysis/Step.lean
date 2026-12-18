@@ -165,7 +165,7 @@ theorem addLeNonnegative (h : iteratedTower 3 (g + 8) ≤ b) : g + 14 ≤ b ∧ 
   have h3 : IsLarge b := le_trans (Nat.pow_le_pow_right two_pos (show 16 ≤ (g + 4) ^ 2 by nlinarith)) h2
   have h4 : (g + 4) ^ 2 < siegelSetConst g := Nat.lt_two_pow_self
   have a : Le 0 b b := Le.subInProof_2 le_rfl
-  exact ⟨by nlinarith, h2, integralBoundEqMin h3 (Le.mul Le.ackBound (a.mul a)).mono, integralBoundEqMin h3 (a.pow Le.ackBound).mono⟩
+  exact ⟨by nlinarith, h2, integralBoundEqMin h3 (Le.mul Le.of_le_65536 (a.mul a)).mono, integralBoundEqMin h3 (a.pow Le.of_le_65536).mono⟩
 
 end DeprecatedContDiffTheory
 open DeprecatedContDiffTheory

@@ -38,7 +38,7 @@ theorem subLeStep_2 (n q : ℕ) :
 
 theorem matrixLeStep_2 (𝔟 : SaturatedFamily M) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {i n q : ℕ}
     (hinImpl : i ≤ n) (hnq : n ≤ q) :
-    (𝔟.supportMemIdeal g i).map (polyMulMatrix ((X : K[X]) ^ (n - i)) i q) ≤ 𝔟.supportMemIdeal g q ⊔ (subInProof_25 (0 : M.F) q).step (n : ℝ) := by
+    (𝔟.truncComap g i).map (polyMulMatrix ((X : K[X]) ^ (n - i)) i q) ≤ 𝔟.truncComap g q ⊔ (subInProof_25 (0 : M.F) q).step (n : ℝ) := by
   rw [ComapEqTruncTheory.elimIdentity_2 𝔟 hg, ComapEqTruncTheory.elimIdentity_2 𝔟 hg]
   have h1 : (ComapEqTruncTheory.evalEqZero_34 (ComapEqTruncTheory.chartImpl 𝔟 hg) i).map (polyMulMatrix ((X : K[X]) ^ (n - i)) i n) ≤
       ComapEqTruncTheory.evalEqZero_34 (ComapEqTruncTheory.chartImpl 𝔟 hg) n := by

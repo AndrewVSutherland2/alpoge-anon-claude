@@ -67,7 +67,7 @@ theorem isSaturatedComapDistinct (g : submoduleCompletion F) (e : topInProof_5 F
   have : Dd (sAImpl t.1) D 0 := ⟨t⟩
   exact (addNotMemInsert c (u := (sAImpl t.1).mvPolynomialInProof_3 151) (ValInvImpTheory.coeffEqSupport t.1 (a := 1) (j := 151) (by omega))
     (asIdealIdentity_2 (ValInvImpTheory.factorialBound t.1) (elimCardMvPolynomial c t) (atTopMvPolynomial c sp) (ValInvImpTheory.addIdentity_4 (j := 1) (k := 150)).le)
-    ((subgroupEquivEval (sAImpl t.1) _ 170).trans ((powBoundInProof_22 g R (j := 170) (k := 40)).trans (powBoundInProof_31 g l)))).imp fun _ h =>
+    ((le_seq_of_le (sAImpl t.1) _ 170).trans ((powBoundInProof_22 g R (j := 170) (k := 40)).trans (powBoundInProof_31 g l)))).imp fun _ h =>
       ⟨h.1, h.2.1, fun x m => h.2.2 x (impCastMul (J.ackBound_7 g (a := 0) (by omega) R) m)⟩
 
 end PureShimuraBounds.SiegelSetBounds.AddRightCommCompHasStrictFDerivAtTheory

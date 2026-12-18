@@ -17,7 +17,7 @@ private theorem valuationLtOne_203 (alg : Arithmetic.V.SpaceAnalyticAtCondition.
     (hm : m ∈ O) (halg : IsAlgebraic E⟮τ⟯ m) : O.valuation (τ⁻¹ * DifferentiableAtMatrixCondition m) < 1 := by
   obtain ⟨finiteSet_2, powerSeriesCoeff_13, himp⟩ := alg M O (fun q => by rw [← map_ratCast (algebraMap E M)]; exact hE q)
     (E⟮τ⟯.restrictScalars ℚ) m halg
-  have differentiableOnEqExp : Arithmetic.V.SpaceAnalyticAtCondition.ValuationStrictCondition O False DifferentiableAtMatrixCondition m := himp False DifferentiableAtMatrixCondition fun z hz =>
+  have argumentInProof_397 : Arithmetic.V.SpaceAnalyticAtCondition.ValuationStrictCondition O False DifferentiableAtMatrixCondition m := himp False DifferentiableAtMatrixCondition fun z hz =>
     ⟨(O.valuation_le_one_iff _).2
       (arithmeticMem_2 hE hσ hτ DifferentiableAtMatrixCondition hD0 hKaehlerDifferentialIdentity ((mem_restrictScalars ℚ).1 (powerSeriesCoeff_13 z hz))),
       False.elim⟩
@@ -25,7 +25,7 @@ private theorem valuationLtOne_203 (alg : Arithmetic.V.SpaceAnalyticAtCondition.
   · simp [hm0]
   have hd : τ⁻¹ * DifferentiableAtMatrixCondition m = τ⁻¹ * (DifferentiableAtMatrixCondition m / m * m) := by rw [div_mul_cancel₀ _ hm0]
   rw [hd, map_mul, map_mul]
-  have h1 := differentiableOnEqExp.1
+  have h1 := argumentInProof_397.1
   have h2 := (O.valuation_le_one_iff _).2 hm
   calc _ ≤ O.valuation τ⁻¹ * (1 * 1) := by gcongr
     _ < 1 := by simpa using hσ

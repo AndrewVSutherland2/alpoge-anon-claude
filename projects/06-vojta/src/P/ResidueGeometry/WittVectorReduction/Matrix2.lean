@@ -6,7 +6,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace SubmoduleZModCondition_22
 
@@ -118,13 +118,13 @@ theorem ruleHY : SubmoduleZModCondition_22 := by
   set T := fun D => ArithmeticProofFramework.PrimePowerModules.subgroupSub (N.tor p D (adjoinRoot D submoduleInProof_36))
   have tendstoGtEval : ∀ {Y : A ⊕ B → MixedSampleSpace → ZMod (p ^ n)}, (IsUniformLocal fun ω α => Y α ω) →
       MatrixSubfieldCondition ζ ξ Y (Sum.inr b) N →
-        ∃ e : ℝ, ∀ᶠ D in atTop, CondSuccCondition (T D • ξ Y (matrixInProof_184 b k c t) a) (ξ Y r a) (e / (p : ℝ) ^ D) :=
+        ∃ e : ℝ, ∀ᶠ D in atTop, ShiftClose (T D • ξ Y (matrixInProof_184 b k c t) a) (ξ Y r a) (e / (p : ℝ) ^ D) :=
     fun hY hN => by
       rw [← scale hY]
       exact hN.2 (matrixInProof_184 b k c t) a submoduleInProof_36 coreInProof_95
   obtain ⟨c₁, h₁⟩ := tendstoGtEval hY hN
   obtain ⟨c₂, h₂⟩ := tendstoGtEval hY' hN'
-  have hDistIdentity_18 : ∀ (y y' : W.M.F) (e : ℝ), 0 ≤ e → CondSuccCondition y y' e → dist y y' ≤ e :=
+  have hDistIdentity_18 : ∀ (y y' : W.M.F) (e : ℝ), 0 ≤ e → ShiftClose y y' e → dist y y' ≤ e :=
     fun y y' e he h => (hNlt p W.M fun _ => y).2.2 y y' e W.mass he h
   refine le_of_forall_pos_le_add fun ε hε => ?_
   obtain ⟨D, hPowBound_73, hPowBound_75, hValueNonnegIdentity, hComputable_16⟩ := (h₁.and (h₂.and ((powBoundInProof_241 (p := p) c₁ (half_pos hε)).and

@@ -48,11 +48,11 @@ theorem hLtExp {N n M : ℕ} {f : Fin N → ℤ → ℕ} {β₀ h η : ℝ} (hIc
   have hf : f β.1 (⌈Real.log (μ / h) / η⌉ - 1) ≠ 0 := by omega
   obtain ⟨hK0, logInProof_169⟩ := (hIcoInclusion β.1).2 _ hf
   have hx0 : 0 < Real.log (μ / h) / η := Int.ceil_pos.1 (by omega)
-  have differentiableOnEqExp : Real.log (μ / h) = Real.log (μ / h) / η * η := by field_simp
+  have argumentInProof_397 : Real.log (μ / h) = Real.log (μ / h) / η * η := by field_simp
   have hOneStrictBound_6 : Real.log (μ / h) ≤ β₀ := by
     have h1 : (((⌈Real.log (μ / h) / η⌉ - 1 : ℤ) : ℝ) + 1) = (⌈Real.log (μ / h) / η⌉ : ℝ) := by push_cast; ring
     rw [h1] at logInProof_169
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     exact le_trans (mul_le_mul_of_nonneg_right (Int.le_ceil _) hη.le) logInProof_169
   constructor
   · by_contra hle

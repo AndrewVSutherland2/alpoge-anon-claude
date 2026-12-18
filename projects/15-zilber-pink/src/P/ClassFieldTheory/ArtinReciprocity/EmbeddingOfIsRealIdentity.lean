@@ -174,16 +174,16 @@ theorem embeddingOfIsRealIdentity (hH : NumberFieldDifferentiableCondition) (h�
   have hEvalEqEvalMapAlgebraMap : γ - 1 ∈ Ideal.span {(Q : 𝓞 E)} := Ideal.mul_le_left hSubMemIdeal_2
   have measurableInProof_42 : γ - 1 ∈ m.map (algebraMap (𝓞 K) (𝓞 E)) := Ideal.mul_le_right hSubMemIdeal_2
   have hb1 : Algebra.intNorm (𝓞 K) (𝓞 E) γ - 1 ∈ m := intNormMemM m measurableInProof_42
-  have hValueEqZero_18 : ((Algebra.intNorm (𝓞 K) (𝓞 E) γ : 𝓞 K) : K) = Algebra.norm K (γ : E) :=
+  have argumentInProof_421 : ((Algebra.intNorm (𝓞 K) (𝓞 E) γ : 𝓞 K) : K) = Algebra.norm K (γ : E) :=
     Algebra.algebraMap_intNorm (A := 𝓞 K) (K := K) (L := E) (B := 𝓞 E) γ
   have hIntNorm_2 : (γ : E) ≠ 0 := by exact_mod_cast hValueNonneg_24
   have hLtInProof_10 := embeddingOfIsRealPos_3 (K := K) hIntNorm_2 w₀ hw₀ hIntNorm_5 hLtOfLtOfLeIdentity_11
   have hbv : embedding_of_isReal v.2 ((Algebra.intNorm (𝓞 K) (𝓞 E) γ : 𝓞 K) : K) < 0 := by
-    rw [hValueEqZero_18]; exact (hLtInProof_10 v.1 v.2).1 hComapIdentity_13
+    rw [argumentInProof_421]; exact (hLtInProof_10 v.1 v.2).1 hComapIdentity_13
   have hbw : ∀ w ∈ infinitePlaceIsReal_2 K L, w ≠ v →
       0 < embedding_of_isReal w.2 ((Algebra.intNorm (𝓞 K) (𝓞 E) γ : 𝓞 K) : K) := by
     intro w _ hwv
-    rw [hValueEqZero_18]
+    rw [argumentInProof_421]
     exact (hLtInProof_10 w.1 w.2).2 (by rw [hComapIdentity_13]; exact fun h => hwv (Subtype.ext h.symm))
   have hb0Impl : Algebra.intNorm (𝓞 K) (𝓞 E) γ ≠ 0 := by
     intro h

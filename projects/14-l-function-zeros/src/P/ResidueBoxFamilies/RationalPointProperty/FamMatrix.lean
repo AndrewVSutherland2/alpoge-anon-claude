@@ -14,10 +14,10 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
-def expMulPos (h η : ℝ) (hh : 0 < h) (hη : 0 < η) (existsCongr : η ≤ 1 / 50) (kl hMap : ℕ) : TendstoFinsetSumCondition where
+def expMulPos (h η : ℝ) (hh : 0 < h) (hη : 0 < η) (existsCongr : η ≤ 1 / 50) (kl argumentInProof_413 : ℕ) : TendstoFinsetSumCondition where
   β := h * Real.exp (-(kl * η))
   η := η
-  K := kl + hMap
+  K := kl + argumentInProof_413
   hValuePos := mul_pos hh (Real.exp_pos _)
   hValuePos_2 := hη
   hLe_3 := existsCongr

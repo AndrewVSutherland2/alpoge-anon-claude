@@ -155,14 +155,14 @@ theorem mulGt_7 : NormedAddCommGroupNormedSpace_5 := by
     have hpos : 0 < ‖u - a‖ ^ 2 := by
       have : 0 < ‖u - a‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hu)
       positivity
-    have differentiableOnEqExp : (fun t : ℂ => Real.log ‖t - a‖) = fun t => (fun x : ℝ => Real.log x / 2) (‖t - a‖ ^ 2) := by
+    have argumentInProof_397 : (fun t : ℂ => Real.log ‖t - a‖) = fun t => (fun x : ℝ => Real.log x / 2) (‖t - a‖ ^ 2) := by
       funext t
       simp only
       rw [Real.log_pow]
       push_cast
       ring
     have hAnalyticAtEqBy_8 : AnalyticAt ℝ (fun t : ℂ => Real.log ‖t - a‖) u := by
-      rw [differentiableOnEqExp]
+      rw [argumentInProof_397]
       have h1 : AnalyticAt ℝ (fun t : ℂ => Real.log (‖t - a‖ ^ 2)) u := by
         exact (analyticAt_log hpos).comp_of_eq (analyticAtGtNorm a u) rfl
       show AnalyticAt ℝ (fun t : ℂ => Real.log (‖t - a‖ ^ 2) / 2) u
@@ -170,7 +170,7 @@ theorem mulGt_7 : NormedAddCommGroupNormedSpace_5 := by
     have hAnalyticAtIdentity_27 : AnalyticAt ℝ (fun t : ℂ => (‖t - a‖ ^ 2)⁻¹) u :=
       (analyticAtGtNorm a u).inv hpos.ne'
     refine ⟨hAnalyticAtEqBy_8, ?_, hAnalyticAtIdentity_27, ?_⟩
-    · rw [differentiableOnEqExp] at hAnalyticAtEqBy_8 ⊢
+    · rw [argumentInProof_397] at hAnalyticAtEqBy_8 ⊢
       rw [normIdentity_109 (fun x : ℝ => Real.log x / 2) (fun x => x⁻¹ / 2) (fun x => -(x ^ 2)⁻¹ / 2) a u hu
         (fun x hx => (Real.hasDerivAt_log hx.ne').div_const 2)
         (fun x hx => by simpa using (hasDerivAt_inv hx.ne').div_const 2) hAnalyticAtEqBy_8]
@@ -231,7 +231,7 @@ theorem huPairIdentity : DifferentiableOnMapsToCondition := by
   have hb : 0 < (f I).im := hmapImpl hI
   have hu' : 0 < u.im := hu
   have hy : 0 < (f u).im := hmapImpl hu
-  set pairIdentity := f I with rEqZero
+  set pairIdentity := f I with argumentInProof_438
   set P : ℂ → ℂ := fun z => I * (1 + z) / (1 - z) with hP
   set Φ : ℂ → ℂ := fun w => (w - pairIdentity) / (w - (starRingEnd ℂ) pairIdentity) with hΦ
   have coeffInProof_61 : ∀ z ∈ ball (0 : ℂ) 1, P z ∈ HsInProof := by
@@ -262,7 +262,7 @@ theorem huPairIdentity : DifferentiableOnMapsToCondition := by
     rw [mem_closedBall_zero_iff]
     exact (starRingEndNePairIdentity pairIdentity _ hb (hmapImpl (coeffInProof_61 z hz))).2.le
   have hF0 : (fun z => Φ (f (P z))) 0 = 0 := by
-    simp [hP, hΦ, rEqZero]
+    simp [hP, hΦ, argumentInProof_438]
   have hIntegerIdentity_2 : u + I ≠ 0 := by
     intro h
     have := congrArg Complex.im h

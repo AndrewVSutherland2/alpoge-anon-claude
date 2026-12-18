@@ -377,7 +377,7 @@ theorem inlInr_92 {N q d t u : ℕ} (hN : 2 ≤ N) (hd1Impl : 1 ≤ d)
 theorem detLeCard_3 {q N : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (𝓞 F)) (f : Fin q) :
     modularFormCard.varLocalHeight (B f).det ≤ (N : ℝ) * N + N * Real.log (maxHouse B) := by
   have hH0 : 0 < maxHouse B := lt_of_lt_of_le one_pos (oneLeMaxHouse B)
-  have differentiableOnEqExp : 0 ≤ Real.log (maxHouse B) := Real.log_nonneg (oneLeMaxHouse B)
+  have argumentInProof_397 : 0 ≤ Real.log (maxHouse B) := Real.log_nonneg (oneLeMaxHouse B)
   refine logBound_21 _ (by positivity) ?_
   have h := houseLeCard (B f) (fun i j => houseLeMaxHouse_2 B f i j)
   rw [Fintype.card_fin] at h

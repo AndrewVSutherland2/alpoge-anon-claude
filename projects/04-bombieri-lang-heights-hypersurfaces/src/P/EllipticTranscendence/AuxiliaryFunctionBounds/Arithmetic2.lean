@@ -2,7 +2,7 @@ import P.EllipticTranscendence.AuxiliaryFunctionBounds.Arithmetic
 import P.EllipticGaloisImages.LatticeIsogenies.LatticeEqWeierstrassP
 import P.EllipticGaloisImages.LargeImageFrames.ModularFormCondition
 
-namespace Arithmetic.SubTranscendentalCondition.AddSubmonoidTendstoCondition
+namespace Arithmetic.EllipticCurveBounds.AddSubmonoidTendstoCondition
 
 open Corollaries Polynomial WeierstrassCurve
 
@@ -72,4 +72,4 @@ theorem powBoundInProof_365 {d m : ℕ} (hd : d ≤ m) :
   exact powBoundInProof_190 hK (le_trans (by decide +kernel) depCondition_6) (le_trans (by decide +kernel) depCondition_6)
     (by decide +kernel)
 
-end Arithmetic.SubTranscendentalCondition.AddSubmonoidTendstoCondition
+end Arithmetic.EllipticCurveBounds.AddSubmonoidTendstoCondition

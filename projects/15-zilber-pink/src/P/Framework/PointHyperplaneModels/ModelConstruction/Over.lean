@@ -21,7 +21,7 @@ theorem iEqJ_10 {G : Type} [Group G] {M N : FiniteMassSubmoduleSystem.{0} K} {a 
     exact BoundedLatticeHom.ext (h ι)
   rfl
 theorem denseRangeGe (m : Measure ℝ) [IsFiniteMeasure m] :
-    ∃ l : ℕ → ℝ≥0, DenseRange l ∧ ∀ n, LogbPrimePrimeCondition p m (l n) := by
+    ∃ l : ℕ → ℝ≥0, DenseRange l ∧ ∀ n, IsRoundingGeneric p m (l n) := by
   obtain ⟨t, htsImpl, htc, htd⟩ := (dense_biInter_of_isOpen (fun _ _ => isOpen_compl_singleton)
     (countableGe (p := p) m) fun x _ => dense_compl_singleton x).exists_countable_dense_subset
   obtain ⟨l, rfl⟩ := htc.exists_eq_range htd.nonempty

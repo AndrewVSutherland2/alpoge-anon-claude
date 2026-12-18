@@ -21,7 +21,7 @@ theorem valuationBound_8 (uniformBounds : UniformBounds.UpdateSubringCondition) 
       split_ifs
       · exact one_mem O
       · exact zero_mem O
-  obtain ⟨hAlgebraMapNeZero_2, isUnitInProof_122, un⟩ := hπ
+  obtain ⟨argumentInProof_406, isUnitInProof_122, un⟩ := hπ
   obtain ⟨e, ε, hMulLeftCancelIdentity, ez⟩ := cardEqAlgebraMap O hO.1 isUnitInProof_122 un (hz.tb.1.ne_zero i) hvImpl.2.1
   obtain ⟨ε0, finiteIndexInProof_37, hSubmoduleMatrix_3⟩ := xDistinct O hMulLeftCancelIdentity
   have hKeep_2 : ∀ a, D' a π = if a = i then 1 else 0 := fun a => by
@@ -63,7 +63,7 @@ theorem valuationBound_8 (uniformBounds : UniformBounds.UpdateSubringCondition) 
     rw [ez, spanMembership_7, hKeep_2, if_neg j.2] at h3
     have h4 : D j.1 π = π * (-D' j.1 ε * ε⁻¹ * η⁻¹) := by
       have h5 : (π * D' j.1 ε + D j.1 π * η * ε) * π ^ e = 0 := by linear_combination -h3
-      have h6Impl := (mul_eq_zero.1 h5).resolve_right (pow_ne_zero e hAlgebraMapNeZero_2)
+      have h6Impl := (mul_eq_zero.1 h5).resolve_right (pow_ne_zero e argumentInProof_406)
       field_simp
       linear_combination h6Impl
     have s2 : O.valuation (D j.1 π) < 1 := by

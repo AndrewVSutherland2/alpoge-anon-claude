@@ -10,9 +10,9 @@ open scoped Classical
 
 theorem finiteDimensionalInProof_30 {K L : Type} [Field K] [Field L] [Algebra K L] (w : Fin 2 → L)
     (hw : adjoin K (Set.range w) = ⊤) {P : MvPolynomial (Fin 2) K} (hP : P ≠ 0)
-    (hMvPolynomialEqZero_2 : MvPolynomial.aeval w P = 0) (j j' : Fin 2) (hj : Transcendental K (w j)) (hNeInProof : j' ≠ j) :
+    (argumentInProof_415 : MvPolynomial.aeval w P = 0) (j j' : Fin 2) (hj : Transcendental K (w j)) (hNeInProof : j' ≠ j) :
     FiniteDimensional K⟮w j⟯ L := by
-  have hDepPos_3 : ¬ AlgebraicIndependent K w := fun h => hP (h.eq_zero_of_aeval_eq_zero P hMvPolynomialEqZero_2)
+  have hDepPos_3 : ¬ AlgebraicIndependent K w := fun h => hP (h.eq_zero_of_aeval_eq_zero P argumentInProof_415)
   have halg : IsAlgebraic K⟮w j⟯ (w j') := by
     by_contra htrImpl
     apply hDepPos_3

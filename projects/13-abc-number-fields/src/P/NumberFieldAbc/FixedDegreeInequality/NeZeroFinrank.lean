@@ -346,7 +346,7 @@ theorem neZeroFinrank : FinrankCondition_3 := by
     cases a
     · simp [NumberFieldMatrixInfinitePlaceData.factorialInProof_19]
     · simp [NumberFieldMatrixInfinitePlaceData.factorialInProof_19, evalEqNatDegree.ne']
-  have differentiableOnEqExp : ∀ (w : AbsoluteValue F ℝ) (f : φ), Real.log (w ((d.finrankEqLogHeight ch e).β (some j) f)) =
+  have argumentInProof_397 : ∀ (w : AbsoluteValue F ℝ) (f : φ), Real.log (w ((d.finrankEqLogHeight ch e).β (some j) f)) =
       d.D * Real.log (w (∏ l, d.x l)) + ((d.T - 2 * d.polynomialMvPolynomial_2 j - 1 : ℕ) : ℝ) *
         ∑ i : Fin (s + r) with j.val ≤ i.val, Real.log (w ((d.matrixInProof_155 ch f j).2 i i)) -
         ((ch.shape f).valuationEqOne_2 d.D d.W * Real.log (w (d.u (ch.shape f).real)) +
@@ -370,7 +370,7 @@ theorem neZeroFinrank : FinrankCondition_3 := by
             Real.log (v ((d.matrixInProof_155 ch (d.clsInfinitePlace ch v) j).2 i i)) -
           ((d.infinitePlaceInProof v).valuationEqOne_2 d.D d.W * Real.log (v (d.u true)) + d.existsSubalgebraAlgebraicIndependent j * -d.logEvalIff) := by
     intro v
-    have h1 := differentiableOnEqExp v.1 (d.clsInfinitePlace ch v)
+    have h1 := argumentInProof_397 v.1 (d.clsInfinitePlace ch v)
     have h2 : v.1 (d.factorialInProof_19 true) = ((d.evalIff : ℕ) : ℝ)⁻¹ := by
       simp only [NumberFieldMatrixInfinitePlaceData.factorialInProof_19, ite_true, map_inv₀]
       exact congrArg _ (InfinitePlace.map_natCast v d.evalIff)
@@ -383,7 +383,7 @@ theorem neZeroFinrank : FinrankCondition_3 := by
             Real.log (w ((d.matrixInProof_155 ch (d.clsMatrix ch w) j).2 i i)) -
           (d.κ₁ w).valuationEqOne_2 d.D d.W * Real.log (w (d.u false)) := by
     intro w
-    have h1 := differentiableOnEqExp w.1 (d.clsMatrix ch w)
+    have h1 := argumentInProof_397 w.1 (d.clsMatrix ch w)
     have h2 : w.1 (d.factorialInProof_19 false) = 1 := by simp [NumberFieldMatrixInfinitePlaceData.factorialInProof_19]
     rw [hShapeIdentity_3 w, (hfin w).2.1, h2, Real.log_one, mul_zero, add_zero] at h1
     exact h1

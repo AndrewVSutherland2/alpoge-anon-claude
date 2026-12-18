@@ -275,7 +275,7 @@ private theorem arithmeticBound_5 {m n : ℕ} (h : m ≤ n) :
   exact Nat.mul_le_mul (Nat.mul_le_mul_left 2 h) (Nat.succ_le_succ h)
 
 private theorem hLeAdd {n d c cn K l D σ measureInProof H : ℝ} (hn0Impl : 0 ≤ n) (hnd : n ≤ d)
-    (algebraMapInProof_146 : 0 ≤ σ) (hD0 : 0 ≤ D) (hCnNonneg : 0 ≤ cn) (hCnLeC : cn ≤ c) (hK1 : 1 ≤ K) (hAlgebraMapNeZero : 0 ≤ l)
+    (algebraMapInProof_146 : 0 ≤ σ) (hD0 : 0 ≤ D) (hCnNonneg : 0 ≤ cn) (hCnLeC : cn ≤ c) (hK1 : 1 ≤ K) (argumentInProof_405 : 0 ≤ l)
     (hH : H ≤ n * (measureInProof + cn * (1 + D))) (hMeasureLeAdd : measureInProof ≤ K * σ + l) :
     H ≤ (d * c + K + l + c + 1) * (D + n * (σ + 1)) := by
   set C : ℝ := d * c + K + l + c + 1 with hC
@@ -383,7 +383,7 @@ private theorem intermediateFieldEqAdjoin (d : ℕ) (hL : finrank ℚ L ≤ d)
   have hCnNonneg : 0 ≤ cn := by positivity
   have hCnLeC : cn ≤ c := by rw [hcnImpl, hc]; exact_mod_cast arithmeticBound_5 hL
   have hK1 : 1 ≤ K := by rw [hK]; linarith [(Nat.cast_nonneg c₁ : (0 : ℝ) ≤ c₁)]
-  have hAlgebraMapNeZero : 0 ≤ l := mul_nonneg (by linarith) (Real.log_nonneg (by norm_num))
+  have argumentInProof_405 : 0 ≤ l := mul_nonneg (by linarith) (Real.log_nonneg (by norm_num))
   have hM1 : (1 : ℝ) ≤ M := by exact_mod_cast hMPos
   set R : ℝ := Real.exp (cn * (1 + D)) with hR
   have hR1 : 1 ≤ R := Real.one_le_exp (by positivity)
@@ -430,7 +430,7 @@ private theorem intermediateFieldEqAdjoin (d : ℕ) (hL : finrank ℚ L ≤ d)
       _ = K * σ + l := by rw [hl]; ring
   rw [hLogIdentity_136] at hB
   have hn0Impl : (0 : ℝ) ≤ n := le_trans zero_le_one hn1
-  have hmainImpl := hLeAdd hn0Impl hnd algebraMapInProof_146 hD0 hCnNonneg hCnLeC hK1 hAlgebraMapNeZero hB hMeasureLeAdd
+  have hmainImpl := hLeAdd hn0Impl hnd algebraMapInProof_146 hD0 hCnNonneg hCnLeC hK1 argumentInProof_405 hB hMeasureLeAdd
   refine hmainImpl.trans (mul_le_mul_of_nonneg_right ?_ (by positivity))
   have hLogIdentity_3 : Real.log 2 ≤ 1 := by
     have := Real.log_two_lt_d9

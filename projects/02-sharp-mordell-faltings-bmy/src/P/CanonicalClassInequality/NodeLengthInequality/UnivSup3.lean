@@ -39,7 +39,7 @@ theorem univSup_20 : SubmoduleSpanCondition_2 (univSup_21 (L := L) (t := t) (s :
 
 theorem univSup_18 (aevalEqZero : BothOffVData L t) {v : Fin s → Ω} (h0 : v ≠ 0) (hs : SubmoduleColIdentityCondition fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (univSup_21 b v)) : arithmeticInProof_9 (univSup_21 (L := L) (t := t)) v ≤ 0 := by
   obtain ⟨a, ha⟩ : ∃ a, v a ≠ 0 := by simpa using Function.ne_iff.1 h0
-  obtain ⟨hsa, charZeroSubEqZero⟩ := aevalEqZero.product (v a) ha
+  obtain ⟨hsa, argumentInProof_395⟩ := aevalEqZero.product (v a) ha
   have hle : (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (univSup_21 b v)) ≤ fun b => logLeNatAbs (b.1 (v a)) := fun b =>
     negLeNegIffLogLeLogLe (zero_lt_iff.2 ((map_ne_zero b.1).2 ha))
       (Finset.le_sup (f := fun a => b.1 (v a)) (Finset.mem_univ a))

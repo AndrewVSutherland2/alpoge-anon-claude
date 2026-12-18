@@ -13,7 +13,7 @@ private theorem corollariesLogCotangent_6 {S : UltrafilterTendstoTendstoCharZero
     S.MvPolynomialIsHomogeneousCondition_8 B δ :=
   fun q e hq h0 => h q e hq fun p hp => h0 p (hAB hp)
 
-theorem lamEqZero_4 (tInProof_3 : PointGeneratesCondition) {G : ℕ → ℕ} (hG : ValuationCondition G) (hLogBound_47 : PointCondition_3 G)
+theorem lamEqZero_4 (tInProof_3 : PointGeneratesCondition) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hLogBound_47 : PointCondition_3 G)
     (submoduleFrame_2 : PointCardCondition G) (S : UltrafilterTendstoTendstoCharZero) (g : ℕ) (θ : S.k) (hS : S.GenCardCondition g θ) {Ω : Type} [Field Ω]
     [Algebra S.k Ω] [Algebra S.E Ω] [IsScalarTower S.k S.E Ω] {P : S.G.Point Ω}
     {o : Fin (S.r + 1)} {ξ : Fin (S.r + 1) → Ω} {T : Finset (Fin (S.r + 1))} (Ψ : S.MvPolynomialIsHomogeneousCondition_6 g P o ξ T)
@@ -68,10 +68,10 @@ theorem lamEqZero_4 (tInProof_3 : PointGeneratesCondition) {G : ℕ → ℕ} (hG
   obtain ⟨-, b₁, -, hLeTransIdentity_47, hb₁⟩ := submoduleFrame_2 S (2 * m) θ (hS.mono (by omega)) Ω₁ T' (fun t : T' => W t) N Pt
     (fun i l => W (evalEqUniv i l)) c isPreconnectedInProof_12 hind fun i =>
       ⟨hEvalGtElim i, (hc i).trans hm2Impl, fun l => (hsize (evalEqUniv i l)).mono hm2Impl⟩
-  have hMulLtN : 2 * m ≤ G^[1] m := hG.add_memInProof (i := 0) (le_refl m) (le_refl m) |>.trans_eq' (by ring)
+  have hMulLtN : 2 * m ≤ G^[1] m := hG.add_le_iterate_succ (i := 0) (le_refl m) (le_refl m) |>.trans_eq' (by ring)
   have hg₁ : G (2 * m) ≤ G^[2] m := hG.powBoundInProof_4 hMulLtN
   have hgg : G (G (2 * m)) ≤ G^[50] m := hG.up (hG.powBoundInProof_4 hg₁) (by norm_num)
-  have hmgImpl : 2 * m ≤ G (2 * m) := (hG.valuationStrictBound_2 _).le
+  have hmgImpl : 2 * m ≤ G (2 * m) := (hG.lt_apply _).le
   obtain ⟨o', b', T'', heightLeFinrank⟩ := Ψ.sizeIdentity_3
   have hr : S.r + 1 ≤ G (2 * m) := by
     obtain ⟨_, hD, -⟩ := hS

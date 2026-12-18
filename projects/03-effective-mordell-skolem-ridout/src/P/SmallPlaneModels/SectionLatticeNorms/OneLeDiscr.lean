@@ -34,15 +34,15 @@ private lemma rangeLePow_28 (d D : ℕ) (hD : 1 ≤ D) :
         push_cast
         ring
 
-private lemma powBoundInProof_1917 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b d : ℕ} (hd : d ≤ G^[i] b) :
+private lemma powBoundInProof_1917 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b d : ℕ} (hd : d ≤ G^[i] b) :
     d * 2 ^ ((d + 1) * d) + 1 ≤ G^[i + 5] b := by
   have h1 : d + 1 ≤ G^[i + 1] b := hG.succLeCastSucc hd
-  have h2 : (d + 1) * d ≤ G^[i + 2] b := hG.mulLeMax h1 (hG.up hd (by omega))
+  have h2 : (d + 1) * d ≤ G^[i + 2] b := hG.mul_le_iterate_succ h1 (hG.up hd (by omega))
   have h3 : 2 ^ ((d + 1) * d) ≤ G^[i + 3] b := hG.powLeExp h2
-  have h4 : d * 2 ^ ((d + 1) * d) ≤ G^[i + 4] b := hG.mulLeMax (hG.up hd (by omega)) h3
+  have h4 : d * 2 ^ ((d + 1) * d) ≤ G^[i + 4] b := hG.mul_le_iterate_succ (hG.up hd (by omega)) h3
   exact hG.succLeCastSucc h4
 
-theorem oneLeDiscr_3 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} (K : Type) [Field K] [NumberField K]
+theorem oneLeDiscr_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} (K : Type) [Field K] [NumberField K]
     (hd : finrank ℚ K ≤ G^[i] b) :
     ∃ κ : ℝ, 1 ≤ κ ∧ κ ≤ (G^[i + 6] b : ℕ) * ((discr K).natAbs : ℝ) ^ G^[i + 6] b ∧ InfinitePlaceCondition_3 K κ ∧
       InfinitePlaceCondition_2 K (⌈8 * κ⌉₊ ^ finrank ℚ K) := by

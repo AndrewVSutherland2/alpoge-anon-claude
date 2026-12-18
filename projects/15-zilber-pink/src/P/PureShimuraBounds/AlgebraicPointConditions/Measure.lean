@@ -13,7 +13,7 @@ open PureShimura Set SiegelOptimalBounds
   mul_smul := mvPolynomialInProof_2.arithmeticActionIdentity
 attribute [local instance] measureInProof_2
 variable {D : Dt} {Γ N : Subgroup (memPts D.n)} {i R : ℕ}
-theorem isIntegralDistinct (h : Index D.L D.y₀ Γ i) : DimCondition D.L D.y₀ Γ := ⟨h.1, h.2.elim fun T k => ⟨T, T.finite_toSet, k.2⟩⟩
+theorem isIntegralDistinct (h : Index D.L D.y₀ Γ i) : Arithmetic D.L D.y₀ Γ := ⟨h.1, h.2.elim fun T k => ⟨T, T.finite_toSet, k.2⟩⟩
 variable (lv : F.MemCongruenceSubgroupIff) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : GaussianRealDistCondition)
 include lv isHomogeneousIdentity
 theorem isAlgClosedIsLocalRing (h : Index D.L D.y₀ Γ i) : Closed D.L D.y₀ Γ = SiegelModularVarieties.F.ClosedImpl D.X (mvPolynomialInProof_2.coeffEqSign D Γ) :=
@@ -72,7 +72,7 @@ theorem factorialBoundMatrix (lv : F.MemCongruenceSubgroupIff) (isHomogeneousIde
   obtain ⟨Q, q1Impl, q⟩ := cardLeIntermediateField lv isHomogeneousIdentity evalEqOne finrankEqProd i a n2Impl toNNRealSubmodule
   let := measureInProof_2 D.n
   refine (p.up (pow_pos (Nat.factorial_pos _) 2) (q.transitionMapImpl h)).mono p.c' fun δ => ?_
-  have f : ∀ {j x}, Le (j + 3) (x + R) (R * R).factorial := ((Le.subInProof_2 (Nat.le_add_left _ _)).mul (Le.subInProof_2 (Nat.le_add_left _ _))).primrecGtFactorial
-  exact integralBoundEqMin (factorialBound.mono (Nat.le_add_left _ _)) ((f.pow Le.ackBound).mul ((Le.pow Le.ackBound (Le.lamInProof_2 q1Impl f)).mul ((Le.lamInProof_2 q1Impl f).mul (Le.subInProof_2 ((finsuppAntidiagIffDegree
-    (integralBoundEqMin (factorialBound.mono (Nat.le_add_left _ _)) ((f.pow Le.ackBound).mul (Le.subInProof_2 (Nat.le_add_right _ _))))).trans (Nat.le_add_right _ _))))))
+  have f : ∀ {j x}, Le (j + 3) (x + R) (R * R).factorial := ((Le.subInProof_2 (Nat.le_add_left _ _)).mul (Le.subInProof_2 (Nat.le_add_left _ _))).factorial
+  exact integralBoundEqMin (factorialBound.mono (Nat.le_add_left _ _)) ((f.pow Le.of_le_65536).mul ((Le.pow Le.of_le_65536 (Le.lamInProof_2 q1Impl f)).mul ((Le.lamInProof_2 q1Impl f).mul (Le.subInProof_2 ((finsuppAntidiagIffDegree
+    (integralBoundEqMin (factorialBound.mono (Nat.le_add_left _ _)) ((f.pow Le.of_le_65536).mul (Le.subInProof_2 (Nat.le_add_right _ _))))).trans (Nat.le_add_right _ _))))))
 end PureShimuraBounds.B

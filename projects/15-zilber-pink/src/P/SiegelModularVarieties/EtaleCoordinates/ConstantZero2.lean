@@ -52,9 +52,9 @@ def MvPowerSeriesElimCondition : Prop := ∀ (g : ℕ) (d1 d2 : Type) [Fintype d
       ∀ b ∈ Submodule.span ℂ (Set.range ω), ev τ b ∈ E
 def LieCastCondition : Prop := ∀ (g : ℕ) (m d : Type) [Fintype m] [Fintype d] (U : IooCarrierCondition g m) (v1 : submoduleInProof_9 g) (C : submonoidMatrix U v1)
   (h : MvPolynomial d ℂ) (S : Set (inrIdentitySubmodule g d (nonUnitalSubalgebra g × nonUnitalSubalgebra g))) (Γ : Subgroup (submoduleAddSubmonoid g)) (𝔥 : Submodule ℂ (matrixSymplecticGroup g ℂ))
-  (s : (d → ℂ) → submoduleInProof_9 g) (idealIdentity : (d → ℂ) → matrixSymplecticGroup g ℂ) (finsuppStrictBound : d → ℂ), MvPolynomialSubgroupMemZeroLocusData h S Γ → IsPreconnected S → Γ ≤ U.Γ →
-    (∀ p ∈ S, p.2.1 ∈ U.Ω) → ContinuousAt s finsuppStrictBound → AnalyticOnNhdMatrixCondition ℂ idealIdentity {finsuppStrictBound} → idealIdentity finsuppStrictBound = C.G (s finsuppStrictBound) →
-    (∀ᶠ w in 𝓝 finsuppStrictBound, (w, s w, fun e : nonUnitalSubalgebra g × nonUnitalSubalgebra g => idealIdentity w e.1 e.2) ∈ S ∧ s w ∈ C.W ∧ idealIdentity w * (C.G (s w))⁻¹ ∈ matrixInProof_38 𝔥) →
+  (s : (d → ℂ) → submoduleInProof_9 g) (idealIdentity : (d → ℂ) → matrixSymplecticGroup g ℂ) (argumentInProof_399 : d → ℂ), MvPolynomialSubgroupMemZeroLocusData h S Γ → IsPreconnected S → Γ ≤ U.Γ →
+    (∀ p ∈ S, p.2.1 ∈ U.Ω) → ContinuousAt s argumentInProof_399 → AnalyticOnNhdMatrixCondition ℂ idealIdentity {argumentInProof_399} → idealIdentity argumentInProof_399 = C.G (s argumentInProof_399) →
+    (∀ᶠ w in 𝓝 argumentInProof_399, (w, s w, fun e : nonUnitalSubalgebra g × nonUnitalSubalgebra g => idealIdentity w e.1 e.2) ∈ S ∧ s w ∈ C.W ∧ idealIdentity w * (C.G (s w))⁻¹ ∈ matrixInProof_38 𝔥) →
     ∀ γ ∈ Γ, NotInPrimeSubalgebraCondition 𝔥 (castMatrixMatrix ℂ γ)
 def SubmoduleSubmonoidMatrixCondition_6 : Prop := U1Impl → AddSubgroupCardCondition → LieCastCondition
 def T2Impl : Prop := ∀ (g : ℕ) (Γ : Subgroup (submoduleAddSubmonoid g)) (𝔥 : Submodule ℂ (matrixSymplecticGroup g ℂ)) (N : Set (matrixSymplecticGroup g ℚ)), SubmoduleSubmonoidMatrixCondition_5 𝔥 →

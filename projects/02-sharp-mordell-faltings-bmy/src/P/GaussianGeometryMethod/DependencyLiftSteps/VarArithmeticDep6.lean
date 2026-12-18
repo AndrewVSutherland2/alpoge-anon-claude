@@ -12,8 +12,8 @@ private theorem polynomialBound_10 {A : SubmoduleMaskElimMaskData} {c : ℝ} (hL
     (hp : (A.natDegreeNeEval_2 q).integralIdentity p = 0) {T T' : A.M.Sub Unit} (hdegImpl : A.asIdealEqP T' = A.asIdealEqP T) :
     A.polynomialInProof_2 q p T - Real.log (q : ℕ) * (√(RealValuedLattice.rankDistance T T') * dist p L2Point.o) ≤ A.polynomialInProof_2 q p T' := by
   have h := (hL.twist.evalBoundInProof q p p hp hp).2.2 T T'
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
-  have hb := mul_le_mul_of_nonneg_left (abs_le.1 h).2 differentiableOnEqExp
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
+  have hb := mul_le_mul_of_nonneg_left (abs_le.1 h).2 argumentInProof_397
   rw [mul_sub] at hb
   simp only [SubmoduleMaskElimMaskData.polynomialInProof_2, hdegImpl]
   linarith
@@ -26,13 +26,13 @@ private theorem logLeMul_7 {A : SubmoduleMaskElimMaskData} {n : ℕ} {K : RealDe
     refine Real.sqrt_le_iff.2 ⟨by have := hN.powStrictBound_2 15; positivity, ?_⟩
     rw [div_pow, one_pow, ← pow_mul]
     exact hδ
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
   have h8Impl : (K.Q : ℝ) ^ 15 = (K.Q : ℝ) ^ 8 * (K.Q : ℝ) ^ 7 := by rw [← pow_add]
   have hPowEqOnePow := (hN.powStrictBound_2 8).ne'
   have hMulLeMulOfNonnegLeftIdentity := (hN.powStrictBound_2 7).ne'
   calc Real.log (q : ℕ) * (√δ * r) = √δ * (Real.log (q : ℕ) * r) := by ring
     _ ≤ 1 / (K.Q : ℝ) ^ 15 * ((K.Q : ℝ) ^ 8 * K.lam * K.J) :=
-        mul_le_mul hs hr (mul_nonneg differentiableOnEqExp hr0) (by have := hN.powStrictBound_2 15; positivity)
+        mul_le_mul hs hr (mul_nonneg argumentInProof_397 hr0) (by have := hN.powStrictBound_2 15; positivity)
     _ = K.erImpl 7 * K.J := by
         rw [RealDepData.erImpl, RealDepData.lam, h8Impl]
         field_simp
@@ -87,10 +87,10 @@ theorem varArithmeticDep_5 : DepConditionLiouvilleCondition_3 := by
   have injectiveWord : A.SubGenBotBotMemCases T₀ := by
     have := (hv1 (a.mv 0) 0 x.s x.t l hW (a.submoduleMatrixDep 0 (hadm 0 hadm0))).1.1
     rwa [honeImpl] at this
-  have hinv : ∀ g : subgroupEquiv, A.polynomialInProof_2 a.q (g • a.Λ) (A.cardPos_2 g T₀) = A.polynomialInProof_2 a.q a.Λ T₀ :=
+  have hinv : ∀ g : mixedRenamingGroup, A.polynomialInProof_2 a.q (g • a.Λ) (A.cardPos_2 g T₀) = A.polynomialInProof_2 a.q a.Λ T₀ :=
     fun g => (hL.twist.inv a.q g a.Λ).1 T₀ injectiveWord
-  have hdegImpl : ∀ g : subgroupEquiv, A.asIdealEqP (A.cardPos_2 g T₀) = A.asIdealEqP T₀ := fun g => A.cardPosIdentity g injectiveWord
-  have hvol : ∀ g : subgroupEquiv, (A.natDegreeNeEval_2 a.q).integralIdentity (g • a.Λ) = 0 :=
+  have hdegImpl : ∀ g : mixedRenamingGroup, A.asIdealEqP (A.cardPos_2 g T₀) = A.asIdealEqP T₀ := fun g => A.cardPosIdentity g injectiveWord
+  have hvol : ∀ g : mixedRenamingGroup, (A.natDegreeNeEval_2 a.q).integralIdentity (g • a.Λ) = 0 :=
     fun g => (A.integralIdentityIdentity_3 a.q g a.Λ).1.trans a.integralIdentity
   have hsum := addLeMul_7 hN
   have hJImpl := hN.valuePos_3

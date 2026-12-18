@@ -13,9 +13,9 @@ theorem aevalEqIntermediateField {F : Type} [Field F] [NumberField F] {f : F[X]}
       aeval ρ f = 0 ∧ IntermediateField.adjoin F ({ρ} : Set L) = ⊤ ∧
         Module.finrank F L ≤ f.natDegree := by
   classical
-  have rEqZero : f ≠ 0 := by rintro rfl; simp at hf
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; simp at hf
   have hfu : ¬IsUnit f := fun h => by simp [natDegree_eq_zero_of_isUnit h] at hf
-  obtain ⟨g, hg, hgf⟩ := WfDvdMonoid.exists_irreducible_factor hfu rEqZero
+  obtain ⟨g, hg, hgf⟩ := WfDvdMonoid.exists_irreducible_factor hfu argumentInProof_438
   have : Fact (Irreducible g) := ⟨hg⟩
   have : Module.Finite F (AdjoinRoot g) := (AdjoinRoot.powerBasis hg.ne_zero).finite
   have : CharZero (AdjoinRoot g) :=
@@ -27,6 +27,6 @@ theorem aevalEqIntermediateField {F : Type} [Field F] [NumberField F] {f : F[X]}
     exact hgf
   · exact IntermediateField.adjoin_root_eq_top g
   · rw [(AdjoinRoot.powerBasis hg.ne_zero).finrank, AdjoinRoot.powerBasis_dim]
-    exact natDegree_le_of_dvd hgf rEqZero
+    exact natDegree_le_of_dvd hgf argumentInProof_438
 
 end Corollaries

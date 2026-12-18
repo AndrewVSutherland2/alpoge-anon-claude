@@ -164,8 +164,8 @@ theorem toNNRealInProof_19 (hτ : S.D.divisorsImage.τ = 1)
       quantitativeInProof_2 p * submonoidEnd.isIntegralToSubring (S.D.mvPolynomialEqAeval v) (r • w.resInProof p (S.xs v)) S.D.submonoidEndRes
     rw [NNReal.coe_mul, hδ]
     linarith
-  · have equivRefl : conePairing S.submonoidEndRes_2 (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (w.resInProof p (S.B.existsCharZeroIsAlgClosed w.W))) =
-        conePairing S.D.submonoidEndRes (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (w.resInProof p (S.B.existsCharZeroIsAlgClosed w.W))) := InftyZeroPowTheory.elimIdentity_15 _ _ _
+  · have equivRefl : conePairing S.submonoidEndRes_2 (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (w.resInProof p (S.B.smulNegCoordinateFiltration w.W))) =
+        conePairing S.D.submonoidEndRes (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (w.resInProof p (S.B.smulNegCoordinateFiltration w.W))) := InftyZeroPowTheory.elimIdentity_15 _ _ _
     rw [equivRefl, hToNNRealEqCoeToNNReal_7]
     have h := S.D.powLeMatrix_4 S.B S.hB
     have h' := mul_le_mul_of_nonneg_left h hLtOfLtOfLeIdentity_10
@@ -295,10 +295,10 @@ theorem matrixBound_75 (hτ : S.D.divisorsImage.τ = 1)
   have G : (ε : ℝ) * radius (w.resInProof p (S.xs S.D.c₀)) ^ 2 - rationalPointAlgebraicNumbersMem - radius (matrixGt_3 • S.D.repEqZero S.D.divisorsImage.X) * S.D.curInProof ≤
       submonoidEnd.isIntegralToSubring ((0 : AlgebraicClosureZMod p.1.P) : OnePoint (AlgebraicClosureZMod p.1.P)) (matrixGt_3 • S.D.repEqZero S.D.divisorsImage.X ⊞₂ ε • w.resInProof p (S.xs S.D.c₀)) S.submonoidEndRes_2 - submonoidEnd.isIntegralToSubring ((0 : AlgebraicClosureZMod p.1.P) : OnePoint (AlgebraicClosureZMod p.1.P)) (matrixGt_3 • S.D.repEqZero S.D.divisorsImage.X) S.submonoidEndRes_2 :=
     mvPolynomialInProof_4 (p.1.P : ℕ) ((0 : AlgebraicClosureZMod p.1.P) : OnePoint (AlgebraicClosureZMod p.1.P)) θ ε hValuePos_26 hNNRealIdentity_6 hε0 h1 h2 h3 h4
-  have ihInProof_2 : L2Filtration.IsOpposite (matrixGt_3 • S.D.repEqZero S.D.divisorsImage.X) (matrixGt_3 • w.resInProof p (S.TrdegSubmoduleCondition.existsCharZeroIsAlgClosed w.W)) := by
+  have ihInProof_2 : L2Filtration.IsOpposite (matrixGt_3 • S.D.repEqZero S.D.divisorsImage.X) (matrixGt_3 • w.resInProof p (S.TrdegSubmoduleCondition.smulNegCoordinateFiltration w.W)) := by
     rw [← hbx]
     exact XEqTsubPosOfLtTheory.valueEqZero_12 S.resTop_3 matrixGt_3
-  have hk : L2Filtration.PairingsCancelOnSteps (matrixGt_3 • S.D.repEqZero S.D.divisorsImage.X) (matrixGt_3 • w.resInProof p (S.TrdegSubmoduleCondition.existsCharZeroIsAlgClosed w.W)) (w.resInProof p (S.xs S.D.c₀)) := by
+  have hk : L2Filtration.PairingsCancelOnSteps (matrixGt_3 • S.D.repEqZero S.D.divisorsImage.X) (matrixGt_3 • w.resInProof p (S.TrdegSubmoduleCondition.smulNegCoordinateFiltration w.W)) (w.resInProof p (S.xs S.D.c₀)) := by
     rw [← hbx]
     exact XEqTsubPosOfLtTheory.smulStep S.topInProof_12 matrixGt_3
   have hSphereMembership : (ε : ℝ) * radius (w.resInProof p (S.xs S.D.c₀)) ^ 2 - (rationalPointAlgebraicNumbersMem + radius (matrixGt_3 • S.D.repEqZero S.D.divisorsImage.X) * S.D.curInProof) ≤
@@ -316,7 +316,7 @@ theorem matrixBound_75 (hτ : S.D.divisorsImage.τ = 1)
     have := S.E.submonoidEndBound matrixGt_3 (by rw [← NNReal.coe_le_coe, NNReal.coe_one]; exact hOneLeExp) hθ htT
     rwa [hDerivIdentity] at this
   have hSLeUniv := S.E.distLeHyyHy S.existsValuationSubringAlgebraic S.u' S.toExtInProof_5
-  have hβ' : -((matrixGt_3 : ℝ) * S.bindInProof) ≤ conePairing (w.resInProof p S.u') (matrixGt_3 • w.resInProof p (S.TrdegSubmoduleCondition.existsCharZeroIsAlgClosed w.W)) := by
+  have hβ' : -((matrixGt_3 : ℝ) * S.bindInProof) ≤ conePairing (w.resInProof p S.u') (matrixGt_3 • w.resInProof p (S.TrdegSubmoduleCondition.smulNegCoordinateFiltration w.W)) := by
     rw [matrixIdentity_2]
     have := mul_le_mul_of_nonneg_left S.hBindLeMatrix (NNReal.coe_nonneg matrixGt_3)
     linarith
@@ -332,13 +332,13 @@ theorem matrixBound_75 (hτ : S.D.divisorsImage.τ = 1)
     calc (matrixGt_3 : ℝ) * radius (S.D.repEqZero S.D.divisorsImage.X) ≤ (g.β * S.realInProof ^ 3) * S.realInProof :=
           mul_le_mul expInProof_156 onePointZMod_41 hF0 (mul_nonneg g.hValuePos.le (pow_nonneg hRealIdentity_6 3))
       _ = g.β * S.realInProof ^ 4 := by ring
-  have hValueNeZero_18 := valueNonneg S.E.submonoidEndRes
+  have argumentInProof_431 := valueNonneg S.E.submonoidEndRes
   have hMatrixIdentity_66 : radius S.E.submonoidEndRes ≤ 2 * S.realInProof ^ 3 := by
     have h1 := S.E.powLeRes_2 S.u' S.toExtInProof_5
     have h2 := InvMulEqDivZpowMulTheory.powLeSubmoduleZMod_2 isOpenInProof_32 hTT (valueNonneg (w.resInProof p S.u')) S.resLePow_2
     have h3 : S.realInProof ^ (-200 : ℤ) ≤ 1 := zpow_le_one_of_nonpos₀ (by linarith) (by norm_num)
     have h4 : (1 : ℝ) ≤ S.realInProof ^ 6 := one_le_pow₀ (by linarith)
-    refine XEqTsubPosOfLtTheory.xLeSqrt hValueNeZero_18 (by have := pow_nonneg hRealIdentity_6 3; linarith) ?_
+    refine XEqTsubPosOfLtTheory.xLeSqrt argumentInProof_431 (by have := pow_nonneg hRealIdentity_6 3; linarith) ?_
     have e : (2 * S.realInProof ^ 3) ^ 2 = 4 * S.realInProof ^ 6 := by ring
     rw [e]
     linarith [S.resLePow_2]
@@ -355,7 +355,7 @@ theorem matrixBound_75 (hτ : S.D.divisorsImage.τ = 1)
     (nz := radius (matrixGt_3 • S.D.repEqZero S.D.divisorsImage.X)) (resInProof_6 := radius (w.resInProof p (S.xs S.D.c₀))) (hNormIdentity_5 := radius S.E.submonoidEndRes)
     (o₂ := S.E.curInProof + √(2 * S.E.hyyHy (6 * S.E.curInProof * √sc.T) / S.E.cur.k) / S.E.divisorsImage.matrixInProof_19) (bindInProof := S.bindInProof)
     (quantitativeRes_2 := S.D.lo * quantitativeInProof_2 p) (Q := quantitativeInProof_2 p) (quantitativeRes := S.E.o) (o₁ := (radius (w.resInProof p (S.xs S.D.c₀)) + 1) * sc.T ^ (-8 : ℤ))
-    (g := rationalPointAlgebraicNumbersMem + radius (matrixGt_3 • S.D.repEqZero S.D.divisorsImage.X) * S.D.curInProof) isOpenInProof_32 hTT hβ hSubringEqMulLeMulOfNonnegRight (NNReal.coe_nonneg matrixGt_3) expInProof_156 hz0Impl hz hx0 hxTImpl hValueNeZero_18 hMatrixIdentity_66
+    (g := rationalPointAlgebraicNumbersMem + radius (matrixGt_3 • S.D.repEqZero S.D.divisorsImage.X) * S.D.curInProof) isOpenInProof_32 hTT hβ hSubringEqMulLeMulOfNonnegRight (NNReal.coe_nonneg matrixGt_3) expInProof_156 hz0Impl hz hx0 hxTImpl argumentInProof_431 hMatrixIdentity_66
     hValueNonneg_129 ho₂ S.hBindNonneg S.hBindLePow hAevalGtElim.le hPowBound_80 hMulEqMulNonneg_37 hLogEqLeTrans_3 rfl (mul_nonneg (by linarith) hderivPowAt) le_rfl
     (add_nonneg (by rw [subringIdentity_58]; linarith) (mul_nonneg hz0Impl (mul_nonneg (by norm_num) (zpow_nonneg (by linarith) _))))
     (le_of_eq (by subst subringIdentity_58; rfl))

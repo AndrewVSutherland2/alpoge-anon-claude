@@ -10,7 +10,7 @@ open PureShimura MixedShimura.L SubmoduleFinAttributeCandData SiegelModularVarie
 open OptimalSubvarieties (detNeAlgebraMap baseVarInProof)
 open OptimalSubvarieties.N (wSubsetX_2)
 open PureShimuraBounds (mvPowerSeries_3 IsLarge)
-open PureShimuraBounds.K (monoMvPolynomial subgroupEquivEval)
+open PureShimuraBounds.K (monoMvPolynomial le_seq_of_le)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {R R' : ℕ}
 theorem impOfNatLe {K : Type} [CommRing K] {z : K} (h : PureShimuraBounds.IsAlgebraicSubringCondition R z) (l : R ≤ R') : PureShimuraBounds.IsAlgebraicSubringCondition R' z :=
@@ -58,27 +58,27 @@ theorem subringInfinitePlace (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : 
     ⟨γ, u, δ, d, v, impOfNatLe_5 w (M0.trans_le (CoreConditionGeneralPosition.trans (up _))) 𝔰.up⟩
   obtain ⟨Γ, hCardEqSubmonoid, hΓ⟩ := (OptimalSubvarieties.hFMembershipIdentity.basicInProof a.G a.l a.b).baseVarMemSubgroup (g := g) (r := r) M0 h2
   obtain ⟨T, gam_2, hT⟩ := PureShimuraBounds.AppendBijTheory.cardIff B.D.n (𝔰.mvPolynomialInProof_3 (0 + 1))
-  obtain ⟨x₁, _, ex⟩ : ∃ x, PureShimuraBounds.K.mulIdentity 𝔰 x 2 ∧ Fintype.card (SiegelModularVarieties.toLexInProof g M) = x := ⟨M ^ (g + g), ⟨subgroupEquivEval 𝔰 _ _⟩, by simp⟩
+  obtain ⟨x₁, _, ex⟩ : ∃ x, PureShimuraBounds.K.mulIdentity 𝔰 x 2 ∧ Fintype.card (SiegelModularVarieties.toLexInProof g M) = x := ⟨M ^ (g + g), ⟨le_seq_of_le 𝔰 _ _⟩, by simp⟩
   obtain ⟨x₂, _, eyImpl⟩ : ∃ x, PureShimuraBounds.K.mulIdentity 𝔰 x 2 ∧ Fintype.card (OptimalSubvarieties.Ox r) = x := ⟨_, ⟨le_trans (by
-    rw [Fintype.card_option]; exact Nat.succ_le_succ ((Fintype.card_subtype_le _).trans (by simp))) (subgroupEquivEval 𝔰 (r * r + 1) _)⟩, rfl⟩
+    rw [Fintype.card_option]; exact Nat.succ_le_succ ((Fintype.card_subtype_le _).trans (by simp))) (le_seq_of_le 𝔰 (r * r + 1) _)⟩, rfl⟩
   replace hCardEqSubmonoid : Γ.card ≤ x₁.factorial * (4 * M) ^ (x₂ * x₁) := by rw [← ex, ← eyImpl, ← Fintype.card_prod]; exact hCardEqSubmonoid
-  have powDivisibility : PureShimuraBounds.K.mulIdentity 𝔰 Γ.card 9 := ⟨hCardEqSubmonoid.trans (subgroupEquivEval 𝔰 _ _)⟩
-  have mulLePow_6 : PureShimuraBounds.K.mulIdentity 𝔰 T.card 9 := ⟨gam_2.trans (subgroupEquivEval 𝔰 _ _)⟩
+  have powDivisibility : PureShimuraBounds.K.mulIdentity 𝔰 Γ.card 9 := ⟨hCardEqSubmonoid.trans (le_seq_of_le 𝔰 _ _)⟩
+  have mulLePow_6 : PureShimuraBounds.K.mulIdentity 𝔰 T.card 9 := ⟨gam_2.trans (le_seq_of_le 𝔰 _ _)⟩
   have nu : Γ.card * T.card * Fintype.card (OptimalSubvarieties.Ox r → SiegelModularVarieties.toLexInProof g M) * 𝔰.mvPolynomialInProof_3 (20 + 1) * 3 ≤ PureShimuraBounds.casesZero Φ R := by
     rw [Fintype.card_fun (α := OptimalSubvarieties.Ox r), ex, eyImpl]
-    exact (subgroupEquivEval 𝔰 _ 99).trans_eq s3Impl
+    exact (le_seq_of_le 𝔰 _ 99).trans_eq s3Impl
   have L := (l1 g r B).2
   have evalEqSuccAbove := fun V (cut : SiegelOptimalBounds.MvPolynomialEvalCondition_5 (B.X r) (intermediateFieldIdentity D.θ ((𝒮.C B.D).θ M)) Set.univ R V) S Q => submoduleInProof_234 (S := S) (Q := Q) (C := 𝔰.mvPolynomialInProof_3 (20 + 1))
     a x₀ traceMemSpan l1 h3 hg D M0 (finsuppAntidiagIffDegree g M prodEqZero r 𝔲 D h3 B _ _ _ hb).2 (fun p h =>
       (al g M prodEqZero r 𝔲 D h3 B _ _ _ hb _ p ((L _ p).1 ((l1 g r B).1 𝔲 D.symm p h).1).1 le_sup_right).2) (fderivGt g M prodEqZero r 𝔲 D h3 B _ _ _ hb).2.2
     (ju g M prodEqZero r 𝔲 D h3 B _ _ _ hb) red hΓ (T := T) (fun δ d => let ⟨t, u, _, w⟩ := r2 δ (subMembershipLePow x₀.lv _ (one_dvd 3) d)
       ⟨t, (hT t).2 u, by simpa using mul_mem d (inv_mem (subMembershipLePow x₀.lv _ h3 w)), w⟩) nu (cut.nontrivialTensorProduct subset_rfl)
-    (mvPolynomialIffArithmeticAction a x₀ traceMemSpan l1 subringInProof_501 M0 h2 (a.b.extInProof_2 g r M _ _ hg) D bs finiteTypeEqSpec.1.2.2.1 cut (subgroupEquivEval 𝔰 _ _) (subgroupEquivEval 𝔰 _ _))
+    (mvPolynomialIffArithmeticAction a x₀ traceMemSpan l1 subringInProof_501 M0 h2 (a.b.extInProof_2 g r M _ _ hg) D bs finiteTypeEqSpec.1.2.2.1 cut (le_seq_of_le 𝔰 _ _) (le_seq_of_le 𝔰 _ _))
   rw [← s1 20] at evalEqSuccAbove
   refine ⟨fun e V e0 eRImpl cut k N F n1 hF => ?_, fun e V e0 eRImpl cut s hs k N F n1 hF => ?_⟩
   · have hV : ClosedImpl (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity D.θ ((𝒮.C B.D).θ M))) V := cut.nontrivialTensorProduct subset_rfl
     have addBound_23 := i eRImpl
-    refine evalEqSuccAbove V cut _ _ (submoduleSubmoduleGt a l1 cn addLePow_2 φ (submoduleSpanMono_5 finiteTypeEqSpec (up 20))) 0 e0 (subgroupEquivEval 𝔰 _ _) () k N N F (Nat.one_le_cast.2 n1) le_rfl
+    refine evalEqSuccAbove V cut _ _ (submoduleSubmoduleGt a l1 cn addLePow_2 φ (submoduleSpanMono_5 finiteTypeEqSpec (up 20))) 0 e0 (le_seq_of_le 𝔰 _ _) () k N N F (Nat.one_le_cast.2 n1) le_rfl
       fun p m => ⟨(hF p m).1, (hF p m).2.1, fun z u γ i δ d => ?_⟩
     obtain ⟨v, -, n, v1, l, x, v2, v3, gLePow⟩ := hF p m
     obtain ⟨z1Impl, z2Impl, -⟩ := subfieldInProof_23 a l1 D.symm (wSubsetX_2 hV v) u
@@ -101,16 +101,16 @@ theorem subringInfinitePlace (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : 
   obtain ⟨D₂, e₁, q, d₂⟩ := pd B.D B.D _ (ofNatLeSubsemiringDep mulBoundInProof.1 (up 0)) (ofNatLeSubsemiringDep mulBoundInProof.1 (up 0))
   obtain ⟨E₂, e₂, q₂, d₃⟩ := pd B.E B.E _ (ofNatLeSubsemiringDep mulBoundInProof.2.2.1 (up 0)) (ofNatLeSubsemiringDep mulBoundInProof.2.2.1 (up 0))
   rw [s1] at d₂ d₃
-  obtain ⟨B₂, rfl, rationalInProof_4⟩ := pxImpl.ambientImpl_2 (g + g) D₂ _ (subgroupEquivEval 𝔰 _ _) d₂
+  obtain ⟨B₂, rfl, rationalInProof_4⟩ := pxImpl.ambientImpl_2 (g + g) D₂ _ (le_seq_of_le 𝔰 _ _) d₂
   have hRedIdentity_3 := submoduleIdentity_27 (pxImpl.red B.E _ (ofNatLeSubsemiringDep mulBoundInProof.2.2.1 (up 0))).1 (pxImpl.red B.E _ (ofNatLeSubsemiringDep mulBoundInProof.2.2.1 ((up _).trans (s1 0).ge))).2.1
   rw [s1] at rationalInProof_4 hRedIdentity_3
   rw [s1] at hRedIdentity_3
   obtain ⟨⟨a₁, j1Impl, k1Impl⟩, a₂, j2Impl, k2Impl⟩ := And.intro (AdelicGaloisAction.FiniteDimensionalMatrixCondition.mulBoundCastBound B.E _ (𝔰.factorialBoundIdentity 0) (ofNatLeNatCastNatAbs_3 (ofNatLeSubsemiringDep mulBoundInProof.2.2.1 (up 0)))) (AdelicGaloisAction.FiniteDimensionalMatrixCondition.mulBoundCastBound E₂ _ d₃.1 (ofNatLeNatCastNatAbs_3 d₃))
   obtain ⟨c, hValuationSubringGtPowerSeries, k3⟩ := existsMulIdentity 𝔰 q₂ x₀ hRedIdentity_3 k1Impl k2Impl ⟨𝔰.up⟩ ⟨(j1Impl.trans (s2 _)).trans 𝔰.up⟩ ⟨(j2Impl.trans (s2 _)).trans 𝔰.up⟩
-  obtain ⟨n, hPowerSeriesGt, hEdge⟩ := subMembershipMembership_3 𝔰 a l1 D.symm x₀ traceMemSpan q k3 (mapDomainEqDegree g r B B B₂ e₁ E₂ e₂ _ q q₂ (subgroupEquivEval 𝔰 _ _) (submoduleSpanMono_6 mulBoundInProof (up _)) (submoduleSpanMono_6 mulBoundInProof (up _)) rationalInProof_4
+  obtain ⟨n, hPowerSeriesGt, hEdge⟩ := subMembershipMembership_3 𝔰 a l1 D.symm x₀ traceMemSpan q k3 (mapDomainEqDegree g r B B B₂ e₁ E₂ e₂ _ q q₂ (le_seq_of_le 𝔰 _ _) (submoduleSpanMono_6 mulBoundInProof (up _)) (submoduleSpanMono_6 mulBoundInProof (up _)) rationalInProof_4
     (ofNatLeSubsemiringDep d₃ 𝔰.up)) finiteTypeEqSpec.1.2.2.2 hValuationSubringGtPowerSeries ⟨(s1 _).le⟩ i1Impl
   obtain ⟨γ₁, i₁, δ₁, d₁, r₁⟩ := red s hs
-  refine evalEqSuccAbove V cut _ _ (mvPolynomialSubmoduleMatrixGt a l1 y₀ two existsMulAutConj addLePow_2 φ (submoduleSpanMono_5 finiteTypeEqSpec (up 20)) q (submoduleSpanMono_6 rationalInProof_4 𝔰.up)) n e0 (subgroupEquivEval 𝔰 _ _) ⟨_, r₁⟩ k ⌊N⌋₊ N F n1
+  refine evalEqSuccAbove V cut _ _ (mvPolynomialSubmoduleMatrixGt a l1 y₀ two existsMulAutConj addLePow_2 φ (submoduleSpanMono_5 finiteTypeEqSpec (up 20)) q (submoduleSpanMono_6 rationalInProof_4 𝔰.up)) n e0 (le_seq_of_le 𝔰 _ _) ⟨_, r₁⟩ k ⌊N⌋₊ N F n1
     (Nat.floor_le (by linarith)) fun p m => ⟨(hF p m).1, (hF p m).2.1, fun z u γ i δ d => ?_⟩
   obtain ⟨v, -, ⟨𝔮, n₁, v1, v2⟩, U, n₂, v3, gLePow, argumentInProof_181, v6, hCardEqCardFin⟩ := hF p m
   exact (hEdge _ s hs p (wSubsetX_2 hV v) ⟨𝔮, n₁, Nat.cast_le.2 (Nat.le_floor v1), v2⟩ ⟨U, n₂, v3, gLePow, argumentInProof_181, Nat.cast_le.2 (Nat.le_floor v6), hCardEqCardFin⟩

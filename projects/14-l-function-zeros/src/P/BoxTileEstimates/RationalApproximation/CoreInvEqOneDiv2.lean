@@ -45,14 +45,14 @@ theorem logLtOne {G Λ ε : ℝ} (hG : 100 ≤ G) (hΛ : G ^ 20 ≤ Λ) (hε : �
         ((G + G + 10 ^ 4 * (G + G + 1) * Real.log G) + (G + G + 10 ^ 4 * (G + G + 1) * Real.log G) +
             2000 * G ^ 2 * (2 * G ^ 2 / (1 / G))) / (1 / (8 * G ^ 4) * Λ) < 1 := by
   have hG0Impl : 0 < G := by linarith
-  have differentiableOnEqExp : Real.log G ≤ G := (Real.log_le_sub_one_of_pos hG0Impl).trans (by linarith)
+  have argumentInProof_397 : Real.log G ≤ G := (Real.log_le_sub_one_of_pos hG0Impl).trans (by linarith)
   have hLogNonneg : 0 ≤ Real.log G := Real.log_nonneg (by linarith)
   have hG3 : (10 : ℝ) ^ 6 ≤ G ^ 3 := by
     have : (100 : ℝ) ^ 3 ≤ G ^ 3 := pow_le_pow_left₀ (by norm_num) hG 3
     norm_num at this ⊢; linarith
   have hB : (G + G + 10 ^ 4 * (G + G + 1) * Real.log G) ≤ 10 ^ 5 * G ^ 2 := by
     have : 10 ^ 4 * (G + G + 1) * Real.log G ≤ 10 ^ 4 * (G + G + 1) * G :=
-      mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+      mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
     nlinarith
   have hnum : (G + G + 10 ^ 4 * (G + G + 1) * Real.log G) + (G + G + 10 ^ 4 * (G + G + 1) * Real.log G) +
       2000 * G ^ 2 * (2 * G ^ 2 / (1 / G)) ≤ 5000 * G ^ 5 := by
@@ -74,7 +74,7 @@ theorem logLtOne {G Λ ε : ℝ} (hG : 100 ≤ G) (hΛ : G ^ 20 ≤ Λ) (hε : �
       rw [le_div_iff₀ (by positivity)]
       have : 5000 * G ^ 5 * (800 * G ^ 4) = 4000000 * G ^ 9 := by ring
       rw [this]
-      have memComplSingletonIff : G ^ 20 = G ^ 9 * G ^ 11 := by ring
+      have argumentInProof_436 : G ^ 20 = G ^ 9 * G ^ 11 := by ring
       have : 4000000 * G ^ 9 ≤ G ^ 9 * G ^ 11 := by nlinarith [pow_pos hG0Impl 9]
       linarith
     linarith

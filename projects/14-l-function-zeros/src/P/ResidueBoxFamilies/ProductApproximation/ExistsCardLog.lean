@@ -82,7 +82,7 @@ theorem existsCardLog (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
   obtain ⟨mvPolynomialBound, hC'⟩ := hC ce (by omega)
   obtain ⟨cF, hF'⟩ := hF ce (by omega)
   refine ⟨cS * 3 + matrixInProof_11 * 12 + mvPolynomialBound * 350 + cF + 602000 + ⌈InrInlCondition⌉₊, ?_⟩
-  intro B x carrierInProof_13 Θ w sc h η β r Φ _ _ _ k₀ h₀ N₂ N₃ N₄ eA realInProof_104 G' E₁ D R o ε hx hst hN hrn hN₂ hStarEqBy hMulLeH differentiableOnEqExp
+  intro B x carrierInProof_13 Θ w sc h η β r Φ _ _ _ k₀ h₀ N₂ N₃ N₄ eA realInProof_104 G' E₁ D R o ε hx hst hN hrn hN₂ hStarEqBy hMulLeH argumentInProof_397
     hN₃ hPowBound_135 hOneBound_54 s2InProof hLogBound_68 he logInProof_151 hLogIdentity_85 he₀ hR0Impl hRBound_2 hD0 hDLeMul_2 hONonneg_2 ho hCoeffMemExpBound hDW hε0 hs hsn s0
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
@@ -140,7 +140,7 @@ theorem existsCardLog (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
     (U := sc.T ^ (1 / 1000 : ℝ) / 2) hx hCardEqBy_114 (fun α => logHPos hN α.1) hrn (by linarith) le_rfl hR0Impl
     (hRBound_2.trans (le_self_pow₀ hOneStrictBound_2 (by norm_num))) hD0
     (hDLeMul_2.trans (mul_le_mul_of_nonneg_left (le_self_pow₀ hOneStrictBound_2 (by norm_num)) (by linarith))) hONonneg_2
-    (ho.trans (Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num))) hε0 (by linarith) hLogIdentity_85 h7 differentiableOnEqExp s0
+    (ho.trans (Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num))) hε0 (by linarith) hLogIdentity_85 h7 argumentInProof_397 s0
   obtain ⟨s1'⟩ := SExpBoundDivOneSubOfIntervalTheory.mvPolynomialMatrix_5 hN s1
   have hS2InProof : (e' : ℝ) ≤ eA := by exact_mod_cast cardInProof_134
   have hAddIdentity_240 : (eA : ℝ) ≤ e' + sc.n := by exact_mod_cast hChartMembership_4

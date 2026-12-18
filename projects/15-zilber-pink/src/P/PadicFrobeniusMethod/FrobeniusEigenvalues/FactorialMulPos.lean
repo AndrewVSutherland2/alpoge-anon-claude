@@ -12,8 +12,8 @@ open Matrix Polynomial Top.TopAdjoinIUnionTheory IntermediateField
 open Top (dualNumber)
 theorem factorialMulPos_2 : PrimeMatrixCondition_18 := fun charPIsLocalRing_2 mvPolynomialEqEval_4 subInProof_6 n => by
   classical
-  obtain ⟨w, finsuppStrictBound, hw⟩ := powIdentity_371 ((n + 2) ^ (n + 2))
-  refine ⟨n.factorial * w, mul_pos n.factorial_pos finsuppStrictBound, fun δ e N e0 inlInr_2 s d h => ?_⟩
+  obtain ⟨w, argumentInProof_399, hw⟩ := powIdentity_371 ((n + 2) ^ (n + 2))
+  refine ⟨n.factorial * w, mul_pos n.factorial_pos argumentInProof_399, fun δ e N e0 inlInr_2 s d h => ?_⟩
   have pairIdentity : δ.charpoly * (X ^ 2 - C (-1)) ≠ 0 := (δ.charpoly_monic.mul (monic_X_pow_sub_C _ two_ne_zero)).ne_zero
   have dg : (δ.charpoly * (X ^ 2 - C (-1))).natDegree ≤ n + 2 := natDegree_mul_le.trans_eq (by
     rw [charpoly_natDegree_eq_dim, Fintype.card_fin, natDegree_X_pow_sub_C])

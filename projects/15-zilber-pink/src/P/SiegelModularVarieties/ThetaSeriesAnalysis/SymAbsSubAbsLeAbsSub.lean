@@ -9,7 +9,7 @@ noncomputable section
 namespace MixedSiegelBounds.C.EqvSymCondition
 open SiegelModularVarieties SiegelOptimalBounds SiegelOptimalBounds.DeprecatedContDiffTheory Matrix Complex Finset
 open SiegelModularVarieties.SequenceOfBlowupsCondition (submoduleInProof_9 matrixInProof_34 sym isTranscendenceBasisEqTrdeg)
-open OptimalSubvarieties (detEqUniv rankLeMinpoly zzImpl morGt ssImpl)
+open OptimalSubvarieties (upperLeftSiegelDomain rankLeMinpoly zzImpl morGt ssImpl)
 open CardAlgOfSizeCondition (symIdentity_2)
 variable {g r : ℕ}
 

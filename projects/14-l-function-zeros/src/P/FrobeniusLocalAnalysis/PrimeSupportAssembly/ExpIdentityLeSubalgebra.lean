@@ -113,7 +113,7 @@ theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstim
   have hAlgebraMapLeZ : subalgebraInProof.w.algebraMapInProof ≤ R.Z := le_trans (le_self_pow₀ hOneLeC_2 (by norm_num)) R.algebraMapLeS
   have hxe : subalgebraInProof.x ^ (2 * a + 20) ≤ R.Z :=
     le_trans (Real.rpow_le_rpow_of_exponent_le hx1 (by linarith)) hTensorProductEqAlgebraMap
-  have differentiableOnEqExp : Real.log (2 * S / e₀) ≤ 2 * R.Z := by
+  have argumentInProof_397 : Real.log (2 * S / e₀) ≤ 2 * R.Z := by
     have hdivImpl : 2 * S / e₀ = 2 * S * subalgebraInProof.x ^ (2 * a + 20) := by
       rw [he₀, Real.rpow_neg hx0.le, div_inv_eq_mul]
     rw [hdivImpl]
@@ -129,7 +129,7 @@ theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstim
     have hSubalgebraIdentity_64 : subalgebraInProof.w.algebraMapInProof * N' * S ≤ R.Z * R.Z * R.Z :=
       mul_le_mul (mul_le_mul hAlgebraMapLeZ (hNS.trans hSLeZ) inlInr (by linarith)) hSLeZ hS0.le (by positivity)
     calc subalgebraInProof.w.algebraMapInProof * N' * S * Real.log (2 * S / e₀) ≤ subalgebraInProof.w.algebraMapInProof * N' * S * (2 * R.Z) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp hSubalgebraEqMulNonneg_4
+          mul_le_mul_of_nonneg_left argumentInProof_397 hSubalgebraEqMulNonneg_4
       _ ≤ R.Z * R.Z * R.Z * (2 * R.Z) := mul_le_mul_of_nonneg_right hSubalgebraIdentity_64 (by linarith)
       _ = 2 * R.Z ^ 4 := by ring
   have hNB : N' * B₁ ≤ subalgebraInProof.h / 8 := by
@@ -154,7 +154,7 @@ theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstim
     have hSubalgebraEqRpowLeRpowOfExponentLe : subalgebraInProof.x ^ (a + 1) * subalgebraInProof.x ^ (-(2 * a + 20)) ≤ subalgebraInProof.x ^ (-12 : ℝ) * subalgebraInProof.x⁻¹ := by
       rw [← Real.rpow_add hx0, ← Real.rpow_neg_one, ← Real.rpow_add hx0]
       exact Real.rpow_le_rpow_of_exponent_le hx1 (by linarith)
-    have memComplSingletonIff : 20 * K * subalgebraInProof.x⁻¹ ≤ 1 := by
+    have argumentInProof_436 : 20 * K * subalgebraInProof.x⁻¹ ≤ 1 := by
       rw [← div_eq_mul_inv, div_le_one hx0]
       linarith
     have hx12 : 0 ≤ subalgebraInProof.x ^ (-12 : ℝ) := Real.rpow_nonneg hx0.le _
@@ -163,7 +163,7 @@ theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstim
       _ = 20 * K * (subalgebraInProof.x ^ (a + 1) * subalgebraInProof.x ^ (-(2 * a + 20))) := by ring
       _ ≤ 20 * K * (subalgebraInProof.x ^ (-12 : ℝ) * subalgebraInProof.x⁻¹) := mul_le_mul_of_nonneg_left hSubalgebraEqRpowLeRpowOfExponentLe (by positivity)
       _ = subalgebraInProof.x ^ (-12 : ℝ) * (20 * K * subalgebraInProof.x⁻¹) := by ring
-      _ ≤ subalgebraInProof.x ^ (-12 : ℝ) * 1 := mul_le_mul_of_nonneg_left memComplSingletonIff hx12
+      _ ≤ subalgebraInProof.x ^ (-12 : ℝ) * 1 := mul_le_mul_of_nonneg_left argumentInProof_436 hx12
       _ = subalgebraInProof.x ^ (-12 : ℝ) := mul_one _
   have hSubalgebraEqBy_46 : ∀ V : ℝ, ∃ e₁ : ℝ, 0 < e₁ ∧ V / e₁ ^ 3 ≤ subalgebraInProof.sc.ω.Λ := by
     intro V

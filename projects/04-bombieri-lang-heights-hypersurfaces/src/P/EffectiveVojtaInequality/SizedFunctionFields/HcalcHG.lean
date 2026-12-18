@@ -12,11 +12,11 @@ open Arithmetic.V.EffectiveForm
 
 namespace ArithmeticVariantsCondition_45
 
-private theorem jumpBound_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) :
+private theorem jumpBound_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) :
     (jump^[3] G)^[99] b ≤ jump^[8] G b := by
   have h := (hG.valuationConditionEffectiveForm 3).powLeJump (i := 1) (by norm_num) b
   rw [pow_one, ← Function.iterate_succ_apply' jump 3 G] at h
-  exact h.trans (hG.jumpLeRoot 4 4 b)
+  exact h.trans (hG.jump_iterate_le_add 4 4 b)
 
 end ArithmeticVariantsCondition_45
 

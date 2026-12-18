@@ -31,8 +31,8 @@ theorem aevalIff_7 {F : MvPolynomial (ι ⊕ κ) ℤ} (h : ∃ k : ℕ, F.IsWeig
   rw [← p2, ← p2, mvPolynomialIdentity_2 p1, mul_eq_zero, or_iff_right (pow_ne_zero _ s0)]
 
 def idealMvPolynomial_9 (D : OptimalSubvarieties.distLeAdd g r M 𝔲) (𝒢 : Finset (MvPolynomial (ι ⊕ Fin D.n) ℤ)) (a : ι → ℂ) : Set (Pt (g + r)) :=
-  {p ∈ detEqUniv g r | ∀ F ∈ 𝒢, aeval (Sum.elim a (D.θ p)) F = 0}
-theorem mvPolynomialNeAeval_15 (D : OptimalSubvarieties.distLeAdd g r M 𝔲) (c₀ : Ox r → SiegelModularVarieties.toLexInProof g M) {T₀ : Pt (g + r)} (h : T₀ ∈ detEqUniv g r) : ∃ (e : Fin D.n → Ox r → ℤ)
+  {p ∈ upperLeftSiegelDomain g r | ∀ F ∈ 𝒢, aeval (Sum.elim a (D.θ p)) F = 0}
+theorem mvPolynomialNeAeval_15 (D : OptimalSubvarieties.distLeAdd g r M 𝔲) (c₀ : Ox r → SiegelModularVarieties.toLexInProof g M) {T₀ : Pt (g + r)} (h : T₀ ∈ upperLeftSiegelDomain g r) : ∃ (e : Fin D.n → Ox r → ℤ)
     (φ : Fin D.n → MvPolynomial (elimAddCases g r M ⊕ Fin D.n) ℤ), (∀ i, PpImpl 𝔲 (e i)) ∧ ∀ T, (∀ o, OptimalSubvarieties.co M T (o, c₀ o) ≠ 0) →
       IdealIndRenameBindData (fun i => aeval (genIdentity c₀ e T) (φ i)) (D.θ T) := by
   classical
@@ -166,7 +166,7 @@ theorem hbpImpl (𝔞 : SubmoduleFrameSubalgebraEmbGraphData) (sz : NumberFieldM
   obtain ⟨e₁, he₁⟩ := aevalIdentity_3 r 𝔲 s (p 0).bij
   obtain ⟨e₂, φ, he₂, hφ⟩ := mvPolynomialNeAeval_15 D c₀ (p 0).pts.1
   have pp : ∀ χ, PpImpl 𝔲 (Sum.elim e₁ e₂ χ) := Sum.forall.2 ⟨fun μ => (he₁ μ).1, he₂⟩
-  have hT : ∀ m, (p m).T ∈ detEqUniv g r := fun m => (p m).pts.1
+  have hT : ∀ m, (p m).T ∈ upperLeftSiegelDomain g r := fun m => (p m).pts.1
   have ikImpl := fun m c => genIdentityMemK (fun e => (redInProof_8 r 𝔲 D).1 _ (hT m) _ e (p m).ζ (p m).rat) c pp
   have cn := fun m => spanBoundIdentity (M := M) (hT m).1
   obtain ⟨z, hz⟩ : ∃ z : elimAddCases g r M ⊕ (PrimrecConstCondition r ⊕ Fin D.n) → ∀ m, (p m).k,

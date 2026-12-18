@@ -31,7 +31,7 @@ namespace SaturatedFamily
 variable (𝔟 : SaturatedFamily M) {g : Matrix (Fin 2) (Fin 2) K}
 
 def truncInProof (g : Matrix (Fin 2) (Fin 2) K) (q : ℕ) (X : ℕ → M.Sub Unit) : ℝ :=
-  FiniteMassSubmoduleSystem.rank (M := M) (𝔟.supportMemIdeal g q ⊓ piSubspace fun i : Fin q => X i)
+  FiniteMassSubmoduleSystem.rank (M := M) (𝔟.truncComap g q ⊓ piSubspace fun i : Fin q => X i)
 
 theorem valueEqZero_173 (X : ℕ → M.Sub Unit) : 𝔟.truncInProof g 0 X = 0 := by
   rw [truncInProof, SubmoduleSystem.Sub.sIdentity_2 (_ ⊓ _) ⊤, FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass]
@@ -45,10 +45,10 @@ theorem addIdentity_212 (hg : g.det ≠ 0) {q : ℕ} {X : ℕ → M.Sub Unit} (h
     rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, iffEquivIdentity, iffEquivIdentity, Fin.forall_fin_succ']
     simp [arithmeticActionEqCastLE, h]
     rfl
-  have hJImpl := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K q (q + 1)) (𝔟.supportMemIdeal g (q + 1))
+  have hJImpl := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K q (q + 1)) (𝔟.truncComap g (q + 1))
   rw [𝔟.truncIdentity hg q.le_succ, 𝔟.mulIdentity_17 hg, 𝔟.mulIdentity_17 hg] at hJImpl
   unfold truncInProof
-  rw [hD, FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K q (q + 1)) (𝔟.supportMemIdeal g (q + 1) ⊓ _), SubmoduleSystem.Sub.comapIdentity_2,
+  rw [hD, FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K q (q + 1)) (𝔟.truncComap g (q + 1) ⊓ _), SubmoduleSystem.Sub.comapIdentity_2,
     𝔟.truncIdentity hg q.le_succ, inf_assoc, ← SubmoduleSystem.Sub.comapIdentity_3, inf_bot_eq]
   push_cast at hJImpl
   linarith
@@ -92,7 +92,7 @@ theorem addIdentity_246 (hg : g.det ≠ 0) (q : ℕ) {n : ℕ} {X : ℕ → M.Su
     simp only [add_assoc]
 
 theorem arithmeticActionCoordEq (hg : g.det ≠ 0) (X : ℕ → M.Sub Unit) :
-    𝔟.truncInProof g 1 X = FiniteMassSubmoduleSystem.rank (M := M) (𝔟.fiber (onePointMatrix g) ⊓ X 0) := by
+    𝔟.truncInProof g 1 X = FiniteMassSubmoduleSystem.rank (M := M) (𝔟.fiber (firstRowKernelVector g) ⊓ X 0) := by
   have hact (x : Fin 1 → M.W) : arithmeticAction M.W (coordImpl K 1 0) x = fun _ => x 0 := by
     funext u
     simp [arithmeticActionEqSum, coordImpl]

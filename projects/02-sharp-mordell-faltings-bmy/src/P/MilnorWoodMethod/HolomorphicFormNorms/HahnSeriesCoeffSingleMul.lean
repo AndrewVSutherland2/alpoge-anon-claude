@@ -474,11 +474,11 @@ theorem lieSubalgebraLeCard (oneLeExpExp : PointedCurveNormalForms.SubmonoidMatr
     rwa [inv_one] at this
   set ω : ℂ := Complex.exp (2 * Real.pi * Complex.I / k) with expInProof_161
   have hω : IsPrimitiveRoot ω k := Complex.isPrimitiveRoot_exp k hk.ne'
-  have hValueNeZero_18 : ∀ j : ℕ, ω ^ j ≠ 0 := fun j => pow_ne_zero _ (hω.ne_zero hk.ne')
+  have argumentInProof_431 : ∀ j : ℕ, ω ^ j ≠ 0 := fun j => pow_ne_zero _ (hω.ne_zero hk.ne')
   have hR : ∀ j : Fin k, ∃ R : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩, ∀ z m,
       (R z).coeff m = (ω ^ (j : ℕ)) ^ m * z.coeff m := by
     intro j
-    obtain ⟨R, -, hR⟩ := ((hch ℂ).2 (Units.mk0 (ω ^ (j : ℕ)) (hValueNeZero_18 j))).1
+    obtain ⟨R, -, hR⟩ := ((hch ℂ).2 (Units.mk0 (ω ^ (j : ℕ)) (argumentInProof_431 j))).1
     exact ⟨R, fun z m => by rw [hR, Units.val_zpow_eq_zpow_val, Units.val_mk0]⟩
   choose R hR using hR
   let h : Fin k → (A →ₐ[ℂ] ℂ⸨X⸩) := fun j =>

@@ -7,7 +7,7 @@ open W (TrdegOverCondition_2 matrixInProof_6 aevalIff_2 IsStarProjectionConditio
 open AutomorphicForms (adjoinEqA cardEqT BasisAevalIdentityCondition)
 variable {D : Dt} {Γ : Subgroup (memPts D.n)} {k : ℕ}
 
-theorem rtImpl {κ : Type} {R : Polynomial (MvPolynomial κ ℂ)} (m : R.Monic) {w : ℕ} (finsuppStrictBound : 0 < w) {x : κ → ℂ} {P : MvPolynomial κ ℂ} {t : ℂ}
+theorem rtImpl {κ : Type} {R : Polynomial (MvPolynomial κ ℂ)} (m : R.Monic) {w : ℕ} (argumentInProof_399 : 0 < w) {x : κ → ℂ} {P : MvPolynomial κ ℂ} {t : ℂ}
     (h : (R.scaleRoots (P ^ w)).eval₂ (eval x) (t ^ w) = 0) :
     ‖t‖ ≤ (R.natDegree + 1) * (1 + ∑ i ∈ Finset.range R.natDegree, ‖eval x (R.coeff i)‖) * ‖eval x P‖ := by
   rw [Polynomial.eval₂_eq_sum_range, Polynomial.natDegree_scaleRoots, Finset.sum_range_succ_comm,
@@ -20,9 +20,9 @@ theorem rtImpl {κ : Type} {R : Polynomial (MvPolynomial κ ℂ)} (m : R.Monic) 
         (le_add_of_nonneg_left zero_le_one)).trans (le_self_pow₀ (by linarith) (Nat.sub_ne_zero_of_lt (Finset.mem_range.1 hi))))
         (by positivity)) h
   rw [norm_pow, Finset.card_range, ← mul_assoc] at this
-  refine le_of_pow_le_pow_left₀ finsuppStrictBound.ne' (by positivity) (this.trans ?_)
+  refine le_of_pow_le_pow_left₀ argumentInProof_399.ne' (by positivity) (this.trans ?_)
   rw [mul_pow]
-  exact mul_le_mul_of_nonneg_right (le_self_pow₀ (one_le_mul_of_one_le_of_one_le (by simp) (by linarith)) finsuppStrictBound.ne') (by positivity)
+  exact mul_le_mul_of_nonneg_right (le_self_pow₀ (one_le_mul_of_one_le_of_one_le (by simp) (by linarith)) argumentInProof_399.ne') (by positivity)
 theorem grImpl {ι : Type} (s : Finset ι) {a : ι → MatrixMvPolynomialCondition D.n ℝ → ℂ} (h : ∀ i, a i ∈ D.castGtDet) :
     ∃ (C : ℝ) (j : ℕ), ∀ y ∈ D.X, 1 + ∑ i ∈ s, ‖a i y‖ ≤ C * (1 + ‖y‖) ^ j := by
   induction s using Finset.cons_induction with
@@ -35,7 +35,7 @@ theorem grImpl {ι : Type} (s : Finset ι) {a : ι → MatrixMvPolynomialConditi
       rw [Finset.sum_cons, add_mul]
       linarith [p y m, q y m, k C y (Nat.le_add_right j j'), k C' y (Nat.le_add_left j' j)]⟩
 theorem isHomogeneousEqEval (prodLeSum : DifferentiableContinuousCondition) (cn : BasisAevalIdentityCondition) (c : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D) (ir : D.MvPolynomialEvalCondition_6 D.X) (L : Γ ≤ D.subMembership 3) {κ : Type} {s : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ}
-    (hs : ∀ i, (s · i) ∈ D.castGtDet) {R : Polynomial (MvPolynomial κ ℂ)} (m : R.Monic) {w a : ℕ} (finsuppStrictBound : 0 < w) {P : MvPolynomial κ ℂ}
+    (hs : ∀ i, (s · i) ∈ D.castGtDet) {R : Polynomial (MvPolynomial κ ℂ)} (m : R.Monic) {w a : ℕ} (argumentInProof_399 : 0 < w) {P : MvPolynomial κ ℂ}
     {φ p : MatrixMvPolynomialCondition D.n ℝ → ℂ} (f : mvPowerSeries_2 D Γ 1 (k + a) φ) (q : mvPowerSeries_2 D Γ 1 a p) (e : ∀ y ∈ D.X, p y = eval (s y) P) (p0 : ¬ ∀ y ∈ D.X, p y = 0)
     (h : ∀ y ∈ D.X, (R.scaleRoots (P ^ w)).eval₂ (eval (s y)) (φ y ^ w) = 0) : ∃ u, mvPowerSeries_2 D Γ 1 k u ∧ ∀ y ∈ D.X, φ y = u y * p y := by
   have cm := fun i => evalMemCard (subalgebraInProof_6 D) hs (R.coeff i)
@@ -49,7 +49,7 @@ theorem isHomogeneousEqEval (prodLeSum : DifferentiableContinuousCondition) (cn 
       filter_upwards [t.eventually (gt_mem_nhds (lt_add_one _)), c.op.1.mem_nhds hvImpl] with x x1 x2Impl
       have powBoundInProof_2 := (c.bij.1 x x2Impl).1
       rw [e _ powBoundInProof_2]
-      exact (rtImpl m finsuppStrictBound (h _ powBoundInProof_2)).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ((b _ powBoundInProof_2).trans x1.le)
+      exact (rtImpl m argumentInProof_399 (h _ powBoundInProof_2)).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ((b _ powBoundInProof_2).trans x1.le)
         (by positivity)) (norm_nonneg _))
   obtain ⟨u, u1, primrecGtUnpair⟩ : ∃ u, D.OpensDifferentiableAtToMulData u ∧ ∀ y ∈ D.X, φ y = u y * p y := ⟨fun y => ψ (c.cd y), (pullIff c).2 (a1.congr fun v hvImpl =>
     congrArg ψ (c.bij.1 v hvImpl).2), fun y m => by simpa only [(c.bij.2 y m).2.1] using a2 _ (c.bij.2 y m).1⟩
@@ -61,7 +61,7 @@ theorem isHomogeneousEqEval (prodLeSum : DifferentiableContinuousCondition) (cn 
         Polynomial.eval₂_eq_sum_range] at this
       simp only [Pi.mul_apply, Pi.pow_apply, pow_mul]
       exact mul_eq_zero.2 ((mul_eq_zero.1 this).imp_left fun z => eq_zero_of_pow_eq_zero (eq_zero_of_pow_eq_zero z))).resolve_left p0 y x
-    have := rtImpl (P := 1) (t := u y) (x := s y) m finsuppStrictBound (by
+    have := rtImpl (P := 1) (t := u y) (x := s y) m argumentInProof_399 (by
       rw [one_pow, Polynomial.scaleRoots_one, Polynomial.eval₂_eq_sum_range]
       simpa only [Pi.mul_apply, Pi.pow_apply, pow_mul] using this)
     rw [map_one, norm_one, mul_one] at this
@@ -127,12 +127,12 @@ theorem linearIndependentIdentity (cn : BasisAevalIdentityCondition) (addBound_2
   obtain ⟨c, -⟩ := addBound_2 D
   have ir := vanishingIdealEqIdeal addBound_3 D
   haveI := mvPolynomialEqAdjoin ir
-  obtain ⟨w, r, finsuppStrictBound, w1Impl, z, z1Impl, z2Impl⟩ := h1 D X hn s b.2.2.2.2.1 3 three_pos dvd_rfl
+  obtain ⟨w, r, argumentInProof_399, w1Impl, z, z1Impl, z2Impl⟩ := h1 D X hn s b.2.2.2.2.1 3 three_pos dvd_rfl
   replace w1Impl : w ≤ (S + 3) ^ c₁ := w1Impl.trans (Nat.pow_le_pow_left (by omega) _)
   have G : ∃ (σ : MatrixMvPolynomialCondition D.n ℝ → Fin (existsFderivContDiff D + 1) → ℂ) (h : ∀ i, mvPowerSeries_2 D Γ 1 w (σ · i)), TwoFamGenSymData (EEImpl D Γ) (fun i => mk (h i)) w (S ^ c₂ * S) := by
-    obtain ⟨A, a1, a2⟩ := fs D 3 w r z three_pos dvd_rfl finsuppStrictBound z1Impl z2Impl
+    obtain ⟨A, a1, a2⟩ := fs D 3 w r z three_pos dvd_rfl argumentInProof_399 z1Impl z2Impl
     refine ⟨fun x => A *ᵥ z x, fun i => arithmeticActionIff.2 ⟨sumIdentity_5 Finset.univ fun j => (subalgebraInProof_6 D).smul_mem (z1Impl j).1 (A i j), fun γ q y m => ?_⟩,
-      valuationLtOne L.1 finsuppStrictBound _ a1 (fun k f => a2 Γ Y k f L) fun k j f u v => (h2 D ι X Γ Y k j f s hn b L u v).trans (by gcongr <;> omega)⟩
+      valuationLtOne L.1 argumentInProof_399 _ a1 (fun k f => a2 Γ Y k f L) fun k j f u v => (h2 D ι X Γ Y k j f s hn b L u v).trans (by gcongr <;> omega)⟩
     beta_reduce
     rw [show z (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ w • z y from funext fun j => (z1Impl j).2 γ (L.1 q) y m, mulVec_smul]; rfl
   obtain ⟨e, he⟩ := addIdentity_236 s
@@ -140,7 +140,7 @@ theorem linearIndependentIdentity (cn : BasisAevalIdentityCondition) (addBound_2
   rw [he] at G
   obtain ⟨σ, hσ, G⟩ := G
   have mvPolynomialInProof : ∀ x c, x ≤ S → c ≤ c₄ + diagonalInProof_6 → x ^ c ≤ w * S ^ (c₄ + diagonalInProof_6) := fun x c u v =>
-    (Nat.pow_le_pow_left u c).trans ((Nat.pow_le_pow_right (by omega) v).trans (Nat.le_mul_of_pos_left _ finsuppStrictBound))
+    (Nat.pow_le_pow_left u c).trans ((Nat.pow_le_pow_right (by omega) v).trans (Nat.le_mul_of_pos_left _ argumentInProof_399))
   obtain ⟨u₀, ⟨u1, y₁, y1Impl, y2⟩, -, wittVector⟩ := h4 D ι X t s hn b E B _ (mvPolynomialInProof _ _ (by omega) (by omega))
   replace u1 : mvPowerSeries_2 D Γ 1 _ u₀ := ⟨u1.1, fun γ g => u1.2 γ (L.1 g)⟩
   obtain ⟨𝓛, -, o⟩ := h0 D ι X t s hn b E Γ Y B L
@@ -190,7 +190,7 @@ theorem linearIndependentIdentity (cn : BasisAevalIdentityCondition) (addBound_2
   obtain ⟨φ, f2, rfl⟩ := gIdentity_5 L.1 zMod_4
   obtain ⟨p, f3Impl, e3Impl⟩ := gIdentity_5 L.1 (G.ev r2)
   have p0 : mk f3Impl ≠ 0 := fun z => addBound (G.ind _ _ r2 (e3Impl.trans z))
-  obtain ⟨u, f4, e4⟩ := isHomogeneousEqEval prodLeSum cn c ir L.1 (fun i => (arithmeticActionIff.1 (hσ i)).1) hideal finsuppStrictBound f2 f3Impl
+  obtain ⟨u, f4, e4⟩ := isHomogeneousEqEval prodLeSum cn c ir L.1 (fun i => (arithmeticActionIff.1 (hσ i)).1) hideal argumentInProof_399 f2 f3Impl
     (fun y m => (congrArg (evalIdentity_24 ⟨y, m⟩) e3Impl).symm.trans (RingHom.congr_fun (evalIdentityEqEval hσ ⟨y, m⟩) P))
     (fun z => p0 (Subtype.ext (funext fun y => z y y.2))) fun y m => by
       have := congrArg (evalIdentity_24 ⟨y, m⟩).toRingHom baseInProof_2

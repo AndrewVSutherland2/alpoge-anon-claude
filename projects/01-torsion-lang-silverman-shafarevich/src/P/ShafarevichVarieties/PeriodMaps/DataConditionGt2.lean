@@ -14,7 +14,7 @@ theorem dataConditionGt_3 : AnalyticAtData → DataCondition fun _ J _ _ _ D => 
   rw [(o.ContainsSpecialLinearCardCondition_11 σ J J' D ok p U G G' P comapIffValuation y hy).2]
   refine int o.EvalEvalCondition (D.K (G' y)).integralIdentity (g := fun x => (∑ i, D.γ (G' y) (P y) i x).det.re) (Real.sqrt_nonneg _) (by positivity) (fun _ => sq_nonneg _) ?_ fun x => ?_
   · have := (o.hMap_68 _ _ (fun x => ∑ i, D.γ (G' y) (P y) i x) fun x => ⟨_, (D.Z (G' y)).differentiableAtGtTop x, mem_chart_source _ x,
-      mvPolynomialEqSubtype o.toDepConditionSourceData.toSubmoduleZModSourceData.toPostCarrier.toBinaryPolynomialSourceConditionSub.toMvPolynomialEvalCondition_2.toMatrixConditionSubmonoidSingleData fun i =>
+      mvPolynomialEqSubtype o.toDepConditionSourceData.toSubmoduleZModSourceData.toDerivedHypotheses.toBinaryPolynomialSourceConditionSub.toMvPolynomialEvalCondition_2.toMatrixConditionSubmonoidSingleData fun i =>
         let ⟨q, hq⟩ := ((pf i).1 x).2 _ ((D.Z (G' y)).differentiableAtGtTop x) (mem_chart_source _ x); ⟨_, ((pf i).2 _ q x hq).2⟩⟩).comp (Continuous.prodMk_right 0)
     simpa [Function.comp_def] using this
   have hc := (D.Z (G' y)).differentiableAtGtTop x

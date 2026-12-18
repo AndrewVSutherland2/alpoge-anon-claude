@@ -38,7 +38,7 @@ namespace SaturatedFamily
 variable (𝔟 : SaturatedFamily M) {g : Matrix (Fin 2) (Fin 2) K}
 
 def truncInProof (g : Matrix (Fin 2) (Fin 2) K) (q : ℕ) (X : ℕ → M.Sub Unit) : ℝ :=
-  FiniteMassSubmoduleSystem.rank (M := M) (𝔟.supportMemIdeal g q ⊓ piSubspace fun i : Fin q => X i)
+  FiniteMassSubmoduleSystem.rank (M := M) (𝔟.truncComap g q ⊓ piSubspace fun i : Fin q => X i)
 
 theorem valueEqZero_173 (X : ℕ → M.Sub Unit) : 𝔟.truncInProof g 0 X = 0 := by
   rw [truncInProof, sIdentity_2 (_ ⊓ _) ⊥, FiniteMassSubmoduleSystem.rank_bot]
@@ -51,7 +51,7 @@ theorem addIdentity_212 (hg : g.det ≠ 0) {q : ℕ} {X : ℕ → M.Sub Unit} (h
     refine forall_congr' fun i => ?_
     rw [dite_eq_left (i.2.trans q.lt_succ_self)]
     rfl
-  have argumentInProof_144 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K q (q + 1)) (𝔟.supportMemIdeal g (q + 1))
+  have argumentInProof_144 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K q (q + 1)) (𝔟.truncComap g (q + 1))
   rw [𝔟.truncIdentity hg q.le_succ, 𝔟.mulIdentity_17 hg, 𝔟.mulIdentity_17 hg] at argumentInProof_144
   rw [truncInProof, truncInProof, FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K q (q + 1)), pre, comapIdentity_2, 𝔟.truncIdentity hg q.le_succ, inf_assoc,
     inf_eq_right.2 (Sub.monotoneSetoid _ bot_le)]
@@ -86,7 +86,7 @@ theorem addIdentity_246 (hg : g.det ≠ 0) (q : ℕ) {n : ℕ} {X : ℕ → M.Su
     rfl
 
 theorem arithmeticActionCoordEq (hg : g.det ≠ 0) (X : ℕ → M.Sub Unit) :
-    𝔟.truncInProof g 1 X = FiniteMassSubmoduleSystem.rank (M := M) (𝔟.fiber (onePointMatrix g) ⊓ X 0) := by
+    𝔟.truncInProof g 1 X = FiniteMassSubmoduleSystem.rank (M := M) (𝔟.fiber (firstRowKernelVector g) ⊓ X 0) := by
   have co : ∀ x : Fin 1 → M.W, arithmeticAction M.W (coordImpl K 1 0) x = fun _ => x 0 := fun x => by
     funext u
     simp [arithmeticActionEqSum, coordImpl]

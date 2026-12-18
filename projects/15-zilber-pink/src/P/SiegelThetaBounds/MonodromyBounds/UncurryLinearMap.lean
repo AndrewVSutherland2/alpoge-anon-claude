@@ -91,7 +91,7 @@ theorem baseSuppIdentity (subringInProof_26 : MonodromyFramework.BasisDifferenti
     ((a2.submatrixIdentity (.wt fun _ _ h => ofRealIff.2 h.2)).r a1) b).ev).and (((b3Impl false).add (b3Impl true)).smul 2).ev).exists
   refine ⟨k, fun z => ?_⟩
   have g : submonoidInProof_3 (N.EventuallyNhdsIffBallGermTheory.subalgebraInProof_41 _) fun ξ => D.e2 ξ := ElimSubmonoidCondition.e2 fun i => ⟨.X i, fun _ => MvPolynomial.eval_X _⟩
-  have v := ((((submonoidInProof_3.const (isKillingDistinct D.L ℂ)⁻¹).mul g.algebraicIndependentEqZero).mul (submonoidInProof_3.const (isKillingDistinct D.L ℂ))).mul (submonoidInProof_3.const (z.map ofReal))).mul g
+  have v := ((((submonoidInProof_3.const (killingMatrix D.L ℂ)⁻¹).mul g.algebraicIndependentEqZero).mul (submonoidInProof_3.const (killingMatrix D.L ℂ))).mul (submonoidInProof_3.const (z.map ofReal))).mul g
   have p : ∀ b, submonoidInProof_3 (N.EventuallyNhdsIffBallGermTheory.subalgebraInProof_41 _) fun ξ => detEqFromCols D.y₀ (prodMemF (D.e2 ξ) * z.map ofReal * D.e2 ξ) b :=
     Bool.rec (((submonoidInProof_3.const _).mul v).mul (submonoidInProof_3.const _)) (((submonoidInProof_3.const _).mul v).mul (submonoidInProof_3.const _))
   choose Q hQ using p

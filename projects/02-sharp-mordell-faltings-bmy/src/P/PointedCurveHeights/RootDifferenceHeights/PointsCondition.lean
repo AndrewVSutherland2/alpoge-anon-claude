@@ -59,8 +59,8 @@ theorem finitePlaceInclusion (argumentInProof_160 : NumberFieldFinitePlaceCondit
   have hv' : v ∈ aevalEqZero_3 K {w} := ⟨w, rfl, hw⟩
   have hc' : algebraMap F K c ≠ 0 := (_root_.map_ne_zero _).2 hc
   have key : ∀ k l, k ≠ l → v (β k - β l) = v (algebraMap F K c) := by
-    intro k l existsDenCast
-    have h1 := (hce v hv' k).2 l existsDenCast
+    intro k l argumentInProof_398
+    have h1 := (hce v hv' k).2 l argumentInProof_398
     rw [← div_mul_cancel₀ (β k - β l) hc', map_mul, h1, one_mul]
   by_cases hab : a = b
   · subst hab

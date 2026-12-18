@@ -3,7 +3,7 @@ module
 public import P.Framework.SubmoduleSystems.MeasuredSystems.MeasuredSubmoduleSystem
 public import P.Framework.SubmoduleSystems.MeasuredSystems.SizeBound
 public import P.Framework.SubmoduleSystems.MeasuredSystems.SurjectiveIff
-import P.Framework.SubmoduleSystems.MeasuredSystems.WittVector
+import P.Framework.SubmoduleSystems.MeasuredSystems.EnnrealUltralimit
 
 @[expose] public section
 
@@ -55,7 +55,7 @@ theorem relEqCard_2 (M : MeasuredSubmoduleSystem.{u} R) {ι κ : Type} [Fintype 
     M.rel (A.mvPolynomialIffEval ι) (B.mvPolynomialIffEval ι) = Fintype.card ι * M.rel A B := RelAddEdistTheory.relEqCard_2 M A B
 theorem existsSubmoduleSystem_2 (M : MeasuredSubmoduleSystem.{u} R) :
     ∃ (N : CompleteMeasuredSubmoduleSystem.{u} R) (φ : M.toSubmoduleSystem.Hom N.toSubmoduleSystem), SubmoduleSystem.Hom.OverValuationCondition_2 (N := N.toMeasuredSubmoduleSystem) φ ∧
-      ∀ ι [Fintype ι] (A B : M.toSubmoduleSystem.Sub ι), N.rel (φ.app ι A) (φ.app ι B) = M.rel A B := RelAddEdistTheory.algebraicIndependentLeCard M
+      ∀ ι [Fintype ι] (A B : M.toSubmoduleSystem.Sub ι), N.rel (φ.app ι A) (φ.app ι B) = M.rel A B := RelAddEdistTheory.exists_dense_rel_preserving_completion M
 theorem algebraicIndependentLeCard (M : MeasuredSubmoduleSystem.{u} R) : ∃ (N : CompleteMeasuredSubmoduleSystem.{u} R) (φ : M.toSubmoduleSystem.Hom N.toSubmoduleSystem),
     ∀ ι [Fintype ι] (A B : M.toSubmoduleSystem.Sub ι), N.rel (φ.app ι A) (φ.app ι B) = M.rel A B :=
   let ⟨N, φ, h⟩ := M.existsSubmoduleSystem_2

@@ -42,7 +42,7 @@ theorem distLeSum_2 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ w.s
           (Sum.elim (fun (_ : Unit) => E₆) (fun (_ : Unit) ω => E₆ ω - 4 * E' ω))) ≤
       ∑ v, d v + (6 + δ) / l := by
   have : Fact (P : ℕ).Prime := ⟨P.2⟩
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   set χ : ZMod ((P : ℕ) ^ 1) ≃+* ZMod (P : ℕ) := ZMod.ringEquivCongr (pow_one (P : ℕ)) with hχ
   have hcongInProof_3 : ∀ x : ZMod ((P : ℕ) ^ 1), digitAt (P : ℕ) 0 x = χ x := by
     intro x
@@ -142,8 +142,8 @@ theorem distLeSum_2 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ w.s
     simp only [hlab]
     rw [← algebraMapInProof_147 v, w.polynomialIdentityEqResidue]
     erw [RadialMetricAction.distIdentity]
-    rw [Real.coe_toNNReal _ hAlgebraMapNeZero.le]
-    exact mul_le_mul_of_nonneg_left (hy v) hAlgebraMapNeZero.le
+    rw [Real.coe_toNNReal _ argumentInProof_405.le]
+    exact mul_le_mul_of_nonneg_left (hy v) argumentInProof_405.le
   have spanUniv_33 : ∑ v, (z (nd v)).firstMoment = 0 := by
     refine Finset.sum_eq_zero fun v _ => ?_
     rw [hzvImpl]
@@ -153,7 +153,7 @@ theorem distLeSum_2 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ w.s
     erw [w.derivationInProof.valueEqZero_71 P naturalInProof_35 (fun _ => measurableCondition measurableSetInProof_34 ⟨1, extInProof⟩) (PrimesRightInvTheory.singleSumEqSingleGt (hMulEqBy_34 _)), mul_zero]
   rw [spanUniv_33, abs_zero, add_zero] at modelInProof_49
   have hinv : l⁻¹.toNNReal * l.toNNReal = 1 := by
-    rw [← Real.toNNReal_mul (inv_nonneg.mpr hAlgebraMapNeZero.le), inv_mul_cancel₀ hAlgebraMapNeZero.ne', Real.toNNReal_one]
+    rw [← Real.toNNReal_mul (inv_nonneg.mpr argumentInProof_405.le), inv_mul_cancel₀ argumentInProof_405.ne', Real.toNNReal_one]
   have hback : w.derivationInProof.indicatorIdentity P f (fun ω => e₁ ω + 6 * e₂ ω) ⊞₂ w.derivationInProof.indicatorIdentity P g (fun ω => e₁ ω + 2 * e₂ ω) =
       l⁻¹.toNNReal • (l.toNNReal • (w.derivationInProof.indicatorIdentity P f (fun ω => e₁ ω + 6 * e₂ ω) ⊞₂
         w.derivationInProof.indicatorIdentity P g (fun ω => e₁ ω + 2 * e₂ ω))) := by
@@ -161,13 +161,13 @@ theorem distLeSum_2 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ w.s
   rw [hT, hback, w.polynomialIdentityEqResidue]
   erw [RadialMetricAction.distIdentity]
   rw [Real.toNNReal_inv, NNReal.coe_inv,
-    Real.coe_toNNReal _ hAlgebraMapNeZero.le]
+    Real.coe_toNNReal _ argumentInProof_405.le]
   have key : dist (w.polynomialIdentity P arithmeticSearchHeights) (l.toNNReal • (w.derivationInProof.indicatorIdentity P f (fun ω => e₁ ω + 6 * e₂ ω) ⊞₂
       w.derivationInProof.indicatorIdentity P g (fun ω => e₁ ω + 2 * e₂ ω))) ≤ l * ∑ v, d v + (6 + δ) := by
     have h6Impl : (2 : ℝ) * ((3 : ℕ) : ℝ) = 6 := by norm_num
     linarith
   calc l⁻¹ * dist (w.polynomialIdentity P arithmeticSearchHeights) _ ≤ l⁻¹ * (l * ∑ v, d v + (6 + δ)) :=
-        mul_le_mul_of_nonneg_left key (inv_nonneg.mpr hAlgebraMapNeZero.le)
+        mul_le_mul_of_nonneg_left key (inv_nonneg.mpr argumentInProof_405.le)
     _ = ∑ v, d v + (6 + δ) / l := by field_simp
 
 end ToNNRealInvRingEquivCongrTheory

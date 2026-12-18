@@ -114,8 +114,8 @@ theorem totalDegreeLeMvPolynomial {MatrixCenDecData : MvPolynomial (Fin (n + 1))
   refine (MvPolynomial.totalDegree_le_of_dvd_of_isDomain (dvd_mul_left MatrixCenDecData (MvPolynomial.X 0))
     (mul_ne_zero (MvPolynomial.X_ne_zero _) fun e => h (e ▸ dvd_zero _))).trans ?_
   rw [this]; exact MvPolynomial.totalDegree_rename_le _ _
-theorem postCarrier {𝔲 : Sub r} {Y Y' : ℝ} {B : ℕ} {T T' : Pt (g + r)} {t : ExpCondition_3 g r M} (h : PostCarrier 𝔲 Y B T T' t) (hY : Y ≤ Y') :
-    PostCarrier 𝔲 Y' B T T' t := by
+theorem postCarrier {𝔲 : Sub r} {Y Y' : ℝ} {B : ℕ} {T T' : Pt (g + r)} {t : ExpCondition_3 g r M} (h : ThetaCaseWitness 𝔲 Y B T T' t) (hY : Y ≤ Y') :
+    ThetaCaseWitness 𝔲 Y' B T T' t := by
   rcases t with t | t
   · obtain ⟨⟨q, N, h1, h2⟩, h3⟩ := h
     exact ⟨⟨q, N, h1.trans hY, h2⟩, h3⟩

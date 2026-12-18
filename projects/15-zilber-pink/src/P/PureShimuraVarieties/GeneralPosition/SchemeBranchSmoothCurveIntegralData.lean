@@ -56,10 +56,10 @@ theorem mvPolynomialEqAeval_2 : CanonicalHeightsSubgroupCondition := fun lv addB
 theorem submoduleIff {a b : ℕ} {U : CoeffConstantZeroCondition a} {V : Submodule ℝ (MatrixMvPolynomialCondition b ℝ)} (A : Matrix (Fin b) (Fin a) ℝ) (h : ∀ x ∈ U, A *ᵥ isAdicCompleteIdeal x ∈ V)
     {y} (u : y ∈ submoduleInProof_2 U) : A *ᵥ y ∈ V :=
   (Submodule.span_le (p := V.comap A.mulVecLin)).2 (forall_mem_image.2 h) u
-theorem submoduleSubmoduleIdentity {U y} (h : D.IntegralIdentityLogCondition U y) : D.SubSubmoduleCondition U y ∧ existsSurjectiveMapRingHom D.L D.y₀ U = D.submoduleSubmodule U y :=
+theorem submoduleSubmoduleIdentity {U y} (h : D.IntegralIdentityLogCondition U y) : D.SubSubmoduleCondition U y ∧ domain D.L D.y₀ U = D.submoduleSubmodule U y :=
   ⟨L.submoduleSpanInduction h, Set.ext fun _ => and_congr_right fun _ => ((submoduleInProof_2 U).sub_mem_iff_left h.2.2).symm⟩
 theorem subIdentity_15 (lv : F.MemCongruenceSubgroupIff) {γ} (g : γ ∈ D.subMembership 1) {U} (h : D.Sub U) :
-    ∃ U', D.Sub U' ∧ arithmeticAction γ '' existsSurjectiveMapRingHom D.L D.y₀ U = existsSurjectiveMapRingHom D.L D.y₀ U' := by
+    ∃ U', D.Sub U' ∧ arithmeticAction γ '' domain D.L D.y₀ U = domain D.L D.y₀ U' := by
   have e : matrixInProof_4 (idealIdentity ℚ γ) = idealIdentity ℝ γ := Matrix.ext fun _ _ => Rat.cast_intCast _
   have k : ∀ x, x ∈ submoduleInProof_2 (U.map (idealIdentity ℚ γ).mulVecLin) ↔ ∃ y ∈ submoduleInProof_2 U, arithmeticAction γ y = x := fun x => by
     rw [L.submoduleIdentity_3, e]
@@ -96,7 +96,7 @@ structure SchemeBranchSmoothCurveIntegralData (D : Dt) {κ : Type} (θ : MatrixM
   sp : ∀ U y, D.SubSubmoduleCondition U y → SiegelModularVarieties.F.Subvariety D.X (coeffEqSign D Λ) (fixedFieldMemIcc Λ (D.submoduleSubmodule U y))
   e : Closed D.L D.y₀ Γ = SiegelModularVarieties.F.ClosedImpl D.X (coeffEqSign D Γ)
 theorem evalEqPow (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) (lv : F.MemCongruenceSubgroupIff) (subringInProof_18 : CharZeroFamCondition_2) (ixImpl : OneCardCondition) (ho : CastGtContinuousOnCondition) (psImpl : SubMembershipClosedCondition) (isHomogeneousIdentity : MatrixIsHomogeneousCondition)
-    (sp : SubringCharZeroCondition_3) {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒯} (B : D.Base 3 θ 𝒯) (ar : DimCondition D.L D.y₀ Γ) :
+    (sp : SubringCharZeroCondition_3) {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒯} (B : D.Base 3 θ 𝒯) (ar : Arithmetic D.L D.y₀ Γ) :
     ∃ Λ, SchemeBranchSmoothCurveIntegralData D θ Γ Λ := by
   obtain ⟨g1, Λ, le, f1, f3Impl, nm⟩ := (ixImpl D).2 Γ ar
   have expLeNorm := ((ixImpl D).1 3 three_pos).1
@@ -128,8 +128,8 @@ theorem evalEqPow (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneckerMapE
     fun U y => sp D 3 _ θ 𝒯 three_pos dvd_rfl B Λ U y f3Impl, funext fun W => propext (isHomogeneousIdentity D Γ g1 W)⟩
 
 theorem mulEqDiagonal : SubmoduleMatrixBinaryPolynomial := fun n1 n2Impl aLePow kroneckerMapEqTrace p2 lv addBound_3 _ al subringInProof_18 ixImpl ho psImpl isHomogeneousIdentity sp => by
-  suffices h : ∀ (D : Dt) r (θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ) 𝒯 Γ, D.Base 3 θ 𝒯 → DimCondition D.L D.y₀ Γ → WellDefined D.L D.y₀ Γ ∧
-      (SiegelModularVarieties.F.ClosedConditionCondition_2 D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) D.subMembershipSubalgebra → (∀ V, Subvariety D.L D.y₀ Γ V → {W | Optimal D.L D.y₀ Γ V W}.Finite) ∧
+  suffices h : ∀ (D : Dt) r (θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ) 𝒯 Γ, D.Base 3 θ 𝒯 → Arithmetic D.L D.y₀ Γ → WellDefined D.L D.y₀ Γ ∧
+      (SiegelModularVarieties.F.OptFinite D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) D.subMembershipSubalgebra → (∀ V, Subvariety D.L D.y₀ Γ V → {W | Optimal D.L D.y₀ Γ V W}.Finite) ∧
         AtypFinite D.L D.y₀ Γ) from
     ⟨fun b n L J Γ m a => let ⟨r, θ, 𝒯, B⟩ := b ⟨n, L, J, m⟩ 3 three_pos dvd_rfl; (h _ r θ 𝒯 Γ B a).1,
       fun b n L J Γ m a => let ⟨r, θ, 𝒯, B, o⟩ := b ⟨n, L, J, m⟩; (h _ r θ 𝒯 Γ B a).imp_right fun u => u o⟩
@@ -146,13 +146,13 @@ theorem mulEqDiagonal : SubmoduleMatrixBinaryPolynomial := fun n1 n2Impl aLePow 
   have : Countable (CoeffConstantZeroCondition D.n) := Function.Surjective.countable
     (f := fun s : Finset (MatrixMvPolynomialCondition D.n ℚ) => Submodule.span ℚ (s : Set (MatrixMvPolynomialCondition D.n ℚ))) fun U => IsNoetherian.noetherian U
   have s3Impl : SiegelModularVarieties.F.ClosedConditionIsLeastCondition D.X (coeffEqSign D Λ) (Special D.L D.y₀ Λ) := SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.natDegreeEqZeroLocus gen
-    ((countable_range fun U => fixedFieldMemIcc Λ (existsSurjectiveMapRingHom D.L D.y₀ U)).mono fun _ h => h.imp fun _ e => e.2.2.symm) (by
+    ((countable_range fun U => fixedFieldMemIcc Λ (domain D.L D.y₀ U)).mono fun _ h => h.imp fun _ e => e.2.2.symm) (by
       rintro _ ⟨U, a, ⟨x, b⟩, rfl⟩
       obtain ⟨k1Impl, k2Impl⟩ := submoduleSubmoduleIdentity ⟨b.1, a, b.2⟩
       rw [k2Impl]
       exact sp U x k1Impl) fun p u => by
       obtain ⟨-, a, b⟩ := (addBound_3 D ⊥ p (nb p u)).2.2.2.2.1
-      refine ⟨fixedFieldMemIcc Λ (existsSurjectiveMapRingHom D.L D.y₀ (D.subDep p)), ⟨⟨_, a, ⟨p, u, b⟩, rfl⟩, xInclusion _ _ ⟨u, b⟩⟩, ?_⟩
+      refine ⟨fixedFieldMemIcc Λ (domain D.L D.y₀ (D.subDep p)), ⟨⟨_, a, ⟨p, u, b⟩, rfl⟩, xInclusion _ _ ⟨u, b⟩⟩, ?_⟩
       rintro _ ⟨⟨U, a, -, rfl⟩, γ, v, x, t, e⟩ _ ⟨δ, v', y, t', rfl⟩
       obtain ⟨U', a', e'⟩ := subIdentity_15 lv (g1 (le v)) a
       obtain ⟨z, w, rfl⟩ := e'.ge ⟨t'.1, Submodule.span_mono (image_mono

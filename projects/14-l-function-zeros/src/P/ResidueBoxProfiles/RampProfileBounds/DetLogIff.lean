@@ -27,7 +27,7 @@ theorem detLogIff : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMem
     [DecidableEq Φ] {k₀ : ℤ} {Θ z lo U envInProof US zc : ℝ} {finiteIndexInProof_18 : Φ × Fin (r + 1) → MatrixInProof},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
     (∀ α j k, (finiteIndexInProof_18 α j k : ℝ) ≤ r * ((finiteIndexInProof_18 α j k : ℝ) - finiteIndexInProof_18 α (j + 1) k)) →
-    (∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.logbPrimeSmul r η k₀ α.2 j k) → (∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) →
+    (∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.rampMatrix r η k₀ α.2 j k) → (∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) →
     sc.ω.EvalGtNcardCondition (1 / 8) fun P => ∀ E : MixedSampleSpace → SubringOrderExponentTestData Φ β r → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
       dist (((((3 : ℕ) : ℝ≥0) * Real.toNNReal (centerScale h * interpDenominator β r))⁻¹ •
         fibZMod (P : ℕ) (Finset.univ.image fun i : Fin 3 => SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some (onePointZMod_3 i)))
@@ -130,7 +130,7 @@ theorem detLogIff : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMem
   have hExpIdentity_20 : ResidueFamilyEstimates.oneInProof sc 1 ≤ ResidueFamilyEstimates.oneInProof sc 5 := by
     unfold ResidueFamilyEstimates.oneInProof
     exact Real.rpow_le_rpow_of_exponent_le (by linarith [sc.tEqLeSelfPowLe]) (by norm_num)
-  have subNeZero : 0 ≤ ResidueFamilyEstimates.oneInProof sc 1 := by unfold ResidueFamilyEstimates.oneInProof; exact Real.rpow_nonneg (by linarith [sc.tEqLeSelfPowLe]) _
+  have argumentInProof_440 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 1 := by unfold ResidueFamilyEstimates.oneInProof; exact Real.rpow_nonneg (by linarith [sc.tEqLeSelfPowLe]) _
   have hP1 : (1 : ℝ) ≤ ((P : ℕ) : ℝ) := by exact_mod_cast (le_trans (by norm_num) naturalInProof_35)
   have hx0 : 0 ≤ (sc.n : ℝ) * Real.log ((P : ℕ) : ℝ) := mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg hP1)
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hr
@@ -141,6 +141,6 @@ theorem detLogIff : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMem
     exact mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt hXBound) hOneLeSM
   have k4 := mul_le_mul_of_nonneg_left hsq (by positivity : (0 : ℝ) ≤ 10 * η)
   have k5 := mul_le_mul_of_nonneg_right hExpIdentity_20 hOneLeSM
-  nlinarith [k3, k4, k5, hOneLeSM, subNeZero]
+  nlinarith [k3, k4, k5, hOneLeSM, argumentInProof_440]
 
 end ArtinLSeries.ProductFamilyEstimates.ToNNRealCoeHPosTheory

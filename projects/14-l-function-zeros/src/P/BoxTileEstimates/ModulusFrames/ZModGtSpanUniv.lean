@@ -148,7 +148,7 @@ theorem zModGtSpanUniv_2 (hH : NeZeroMeasurableConditionCondition) : ∀ c₁ : 
     have ht0Impl : 0 ≤ (S ^ c₁)⁻¹ := (inv_pos.2 (hSPos _)).le
     have isIntegralInProof_185 : S⁻¹ ≤ 1 / 100 := by rw [one_div]; exact inv_anti₀ (by norm_num) hSBound_3
     have extInProof_4 : S * S⁻¹ = 1 := mul_inv_cancel₀ hS0.ne'
-    have memComplSingletonIff : 20 * (N : ℝ) * (S ^ (c₁ + 2))⁻¹ ≤ 40 * S * (S ^ (c₁ + 2))⁻¹ := by
+    have argumentInProof_436 : 20 * (N : ℝ) * (S ^ (c₁ + 2))⁻¹ ≤ 40 * S * (S ^ (c₁ + 2))⁻¹ := by
       have := mul_le_mul_of_nonneg_right hN2 hLeTransIdentity_2.le
       linarith
     have hcd : (Fintype.card σ : ℝ) * (6 * (S ^ (c₁ + 2))⁻¹) ≤ 6 * S * (S ^ (c₁ + 2))⁻¹ := by

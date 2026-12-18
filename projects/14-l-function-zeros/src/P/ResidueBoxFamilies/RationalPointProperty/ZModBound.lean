@@ -56,8 +56,8 @@ end ToNatLeProdLeProdTheory
 
 open ToNatLeProdLeProdTheory in
 theorem zModBound_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∀ CsImpl : ℕ, ∃ C₀ : ℕ, ∀ C : ℕ, C₀ ≤ C → ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
-    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N],
-    ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R,
+    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ) [NeZero N],
+    ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R,
     ∀ (e q : ℕ) [NeZero q], 3 * sc.n * Real.log sc.Y ≤ e * Real.log 2 →
       e * Real.log 2 ≤ 9 / 20 * sc.T ^ (1 / 1000 : ℝ) → (2 ^ e : ℝ) * 3 ^ m * (m + 1) * sc.T ^ 10 ≤ q →
       Real.log q ≤ sc.T ^ (1 / 1000 : ℝ) / 2 →
@@ -69,7 +69,7 @@ theorem zModBound_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
       Le (matrixZMod_14 𝓔 N (2 ^ e)) (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : matrixInProof_2 κ m => 2 ^ e) v 0 (ShiftedCoefficientFamilies.famZMod (Q := fun _ : matrixInProof_2 κ m => q) 0 fun α => J₀ α.1)))
         (FamImpl.smul (padicIntDistinct v) (famInProof (w := w) m v (matrixInProof_47 𝓔 N))) (4 * ResidueFamilyEstimates.oneInProof sc 5) := by
   refine ⟨0, fun _ _ CsImpl => ⟨0, fun _ _ => ⟨3000, fun c hc => ?_⟩⟩⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ hS e q _ he1 he2Impl hLogLePow_13 baseInProof_26 a _ J₀ 𝓔 depInProof_133 hB v _
+  intro B x w sc h η ε Θ m κ kl argumentInProof_413 N R _ hS e q _ he1 he2Impl hLogLePow_13 baseInProof_26 a _ J₀ 𝓔 depInProof_133 hB v _
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hS.subfieldIdentity_2.1
   have hT0Impl : 0 < sc.T := by linarith
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith [hS.leTransLe]
@@ -118,13 +118,13 @@ theorem zModBound_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
       exact Fintype.card_pos_iff.2 ⟨(⟨y, hy⟩, 0)⟩
     have hcR : (Fintype.card (CoeffEvalCondition 𝓔 N) : ℝ) ≤ ((2 : ℝ) ^ (e + 2)) ^ Fintype.card (matrixInProof_2 κ m) := by
       exact_mod_cast cardLeIcc 𝓔 N e depInProof_133.2.1 hbdImpl
-    have differentiableOnEqExp := Real.log_le_log (by exact_mod_cast hpos) hcR
-    rw [Real.log_pow, Real.log_pow] at differentiableOnEqExp
+    have argumentInProof_397 := Real.log_le_log (by exact_mod_cast hpos) hcR
+    rw [Real.log_pow, Real.log_pow] at argumentInProof_397
     have hE : ((e + 2 : ℕ) : ℝ) * Real.log 2 ≤ u := by
       push_cast
       rw [add_mul]
       linarith [hS.leTransLe]
-    calc Real.log (Fintype.card (CoeffEvalCondition 𝓔 N)) ≤ (Fintype.card (matrixInProof_2 κ m) : ℝ) * (((e + 2 : ℕ) : ℝ) * Real.log 2) := differentiableOnEqExp
+    calc Real.log (Fintype.card (CoeffEvalCondition 𝓔 N)) ≤ (Fintype.card (matrixInProof_2 κ m) : ℝ) * (((e + 2 : ℕ) : ℝ) * Real.log 2) := argumentInProof_397
       _ ≤ u * u := mul_le_mul hK hE (mul_nonneg (Nat.cast_nonneg _) hLogEqLogNonneg_6.le) hu0
       _ ≤ u ^ 10 := hIdealGtElim
       _ = sc.T ^ (1 / 100 : ℝ) := hCoeffIdentity_3.symm

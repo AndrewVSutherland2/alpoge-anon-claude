@@ -144,7 +144,7 @@ theorem low {F F' : FlipCondition D.n ℝ} {d : MatrixMvPolynomialCondition D.n 
       have := congrArg (fun A => (w * A) i I) singleIdentityIdentity
       simp only [← Matrix.mul_assoc, h1 w m, mul_diagonal, Matrix.smul_mul, Matrix.smul_apply, smul_eq_mul] at this
       exact (mul_eq_zero.1 (show (χ - ∑ j, d (I j)) * _ = 0 by linear_combination -this)).resolve_left (sub_pos.2 l).ne')
-    fun μ valueNeZero_2 z a v b i I l => by
+    fun μ argumentInProof_443 z a v b i I l => by
       have r : matrixZMod κ F * matrixZMod κ F' = 1 := by rw [← matrixZModIdentity_3, e, matrixZModEqOne_2]
       have r' := mul_eq_one_comm.1 r
       have c := matrixIdentity_486 (κ := κ) (ad D.L ℝ h) (ad D.L ℝ z)
@@ -199,7 +199,7 @@ theorem submoduleMatrixIdentity (m : z ∈ zzImpl D.L k) : ∃ c : ℝ, ∀ w �
   induction m using Submodule.span_induction with
   | mem _ a =>
     obtain ⟨u, hu, z, rfl⟩ := a
-    refine ⟨-2⁻¹ * (u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z), fun w m => ?_⟩
+    refine ⟨-2⁻¹ * (u ⬝ᵥ killingMatrix D.L ℝ *ᵥ z), fun w m => ?_⟩
     have := m u hu z
     rw [polynomialMvPolynomial_6, LinearMap.mk₂_apply, Matrix.mul_add, Matrix.mul_smul, Matrix.mul_smul, Matrix.mul_one] at this
     linear_combination (norm := module) (2⁻¹ : ℝ) • this

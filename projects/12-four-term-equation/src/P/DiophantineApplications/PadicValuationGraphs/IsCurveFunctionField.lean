@@ -52,17 +52,17 @@ def Over (P : ∀ (p : ℕ) [Fact p.Prime] (F : Type) [Field F] [Algebra (PadicA
 def DepTauCardDepData : Prop := Over fun _ _ _ _ _ D => ∀ z c η Φ, CharZeroMvPolynomialCondition_2 z c η Φ → ∃ H : submoduleInProof_22 D z c, H.SignIdentityWittVectorCondition η
 def OverSubmoduleCondition : Prop := Over fun _ _ _ _ _ D => ∀ z c η Φ, CharZeroMvPolynomialCondition_2 z c η Φ → ∀ H : submoduleInProof_22 D z c, H.SignIdentityWittVectorCondition η → SubElimCondition z c η
 def SpaceAnalyticAtCondition : Prop := Over fun p _ F _ _ D => ∀ l z c η Φ, MaxCondition_5 p l → CharZeroMvPolynomialCondition_2 z c η Φ → ∀ H : submoduleInProof_22 D z c, H.SignIdentityWittVectorCondition η →
-  ∀ a ρ, IntegralIdentityLogCondition c a ρ → ∃ δ : F → F, IsHomogeneousSubalgebraCondition p (H.v a ρ) δ ∧ δ (z - algebraMap _ F a) = 0 ∧
+  ∀ a ρ, IntegralIdentityLogCondition c a ρ → ∃ δ : F → F, IsApproximateDerivation p (H.v a ρ) δ ∧ δ (z - algebraMap _ F a) = 0 ∧
     ∀ t, δ (algebraMap _ F t) = algebraMap _ F (t * l t)
 def MatrixLinearIndependentCondition : Prop := Over fun p _ _ _ _ D => ∀ l z c η Φ, MaxCondition_5 p l → CharZeroMvPolynomialCondition_2 z c η Φ → D z ≠ 0 →
   ∃ H : EtaleCoordinates l D z c, H.tosubmoduleInProof_22.SignIdentityWittVectorCondition η ∧ SubElimCondition z c η
 def RestrictIsOpenBaseSecData : Prop := Over fun p _ F _ _ D => ∀ l z c (H : EtaleCoordinates l D z c) (b : Bool), (b = false → c ≠ 0) →
-  ∃ w, H.Germ b w ∧ IsHomogeneousSubalgebraCondition p w (H.δ 0) ∧ (∀ g, ∃ t : PadicAlgCl p, logLeNatAbs (w g) = Real.log ‖t‖ ∧ (t = 0 ↔ g = 0)) ∧
+  ∃ w, H.Germ b w ∧ IsApproximateDerivation p w (H.δ 0) ∧ (∀ g, ∃ t : PadicAlgCl p, logSize (w g) = Real.log ‖t‖ ∧ (t = 0 ↔ g = 0)) ∧
     ∀ g, w g ≤ 1 → ∃ t : PadicAlgCl p, w (g - algebraMap _ F t) < 1
 def OverValuationCondition_4 : Prop := Over fun p _ F _ _ D => ∀ z η Φ (w : Valuation F Γ) δ δ', CharZeroMvPolynomialCondition_2 z (0 : PadicAlgCl p) η Φ →
-  SubElimCondition z (0 : PadicAlgCl p) η → D z ≠ 0 → (∀ g, primrecSucc (w g) = 0) → (∀ t : PadicAlgCl p, logLeNatAbs (w (algebraMap _ F t)) = Real.log ‖t‖) →
+  SubElimCondition z (0 : PadicAlgCl p) η → D z ≠ 0 → (∀ g, ord (w g) = 0) → (∀ t : PadicAlgCl p, logSize (w (algebraMap _ F t)) = Real.log ‖t‖) →
   (∀ P : (PadicAlgCl p)[X], w (aeval z P) = P.support.sup fun n => w (algebraMap _ F (P.coeff n))) →
-  (∀ g ∈ detLog z (0 : PadicAlgCl p) η, w g ≤ 1) → IsHomogeneousSubalgebraCondition p w δ → IsHomogeneousSubalgebraCondition p w δ' →
+  (∀ g ∈ detLog z (0 : PadicAlgCl p) η, w g ≤ 1) → IsApproximateDerivation p w δ → IsApproximateDerivation p w δ' →
   (∀ t : PadicAlgCl p, δ (algebraMap _ F t) = δ' (algebraMap _ F t)) →
   ∃ φ : F, ∀ g, w (δ' g - δ g - φ * D g) ≤ w p * w g
 def OverValuationConditionCondition : Prop := Over fun _ _ _ _ _ D => ∀ α x y, NumberFieldSmoothCurveCondition_2 D α x y → α ^ 3 ≠ 27 → PairSpaceCondition D

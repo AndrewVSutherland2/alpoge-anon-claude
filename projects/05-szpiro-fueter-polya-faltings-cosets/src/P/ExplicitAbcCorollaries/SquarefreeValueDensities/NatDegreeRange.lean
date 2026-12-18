@@ -61,7 +61,7 @@ private theorem valueNonneg_276 (r : ℕ) (A : ℝ) (hr : 1 ≤ r) : 0 ≤ power
   rw [div_le_one (by positivity)]
   nlinarith
 
-theorem natDegreeRange_3 (hC : CardLogCondition_2) (hD : SubalgebraEndNatDegreeCondition) (hE : SubalgebraEndEvalCondition) (hH : CorollariesEvalCondition)
+theorem natDegreeRange_3 (hC : CardLogCondition_2) (hD : ProductOfShiftsNatDegreeEq) (hE : ProductOfShiftsEvalEq) (hH : CorollariesEvalCondition)
     (hR : PrimeAbcStatementCondition) : CastRingHomSeparableCondition_18 := by
   intro f A l₀ _ hr isWeightedHomogeneous_33 hCross_2
   obtain ⟨C₁, hC₁⟩ := hC f 3
@@ -101,7 +101,7 @@ theorem natDegreeRange_3 (hC : CardLogCondition_2) (hD : SubalgebraEndNatDegreeC
     intro a ha
     simp only [hS, Finset.mem_insert, Finset.mem_singleton] at ha
     rcases ha with rfl | rfl | rfl <;> rw [abs_le] <;> omega
-  set g := subalgebraEnd_4 f S with hg
+  set g := productOfShifts f S with hg
   have hNatDegreeMapOfLeadingCoeffNeZero : g.natDegree = 3 * r := by rw [hg, hD, hcard]
   have hB : ∀ i, Real.log (max 1 |(g.coeff i : ℝ)|) ≤ C₁ + 3 * r * Real.log (1 + t) := by
     intro i

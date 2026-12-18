@@ -131,7 +131,7 @@ theorem matrixDet_13 : SupportMonomialStepCondition_2 := by
   intro A k E s j hk hs
   set g : Matrix (Fin 2) (Fin 2) A.F := !![1, -s; 0, 1] with hg
   have det : g.det ≠ 0 := by simp [hg, Matrix.det_fin_two]
-  have pt : onePointMatrix g = (s, 1) := by simp [hg, onePointMatrix]
+  have pt : firstRowKernelVector g = (s, 1) := by simp [hg, firstRowKernelVector]
   have idx : E.sectionCoeffCountAt ((E.sumR : ℝ) - j) = j + 1 := by
     rw [Data.sectionCoeffCountAt, show ((E.sumR : ℝ) - j : ℝ) =
         ((E.sumR - j : ℤ) : ℝ) by push_cast; rfl, Int.ceil_intCast]
@@ -142,7 +142,7 @@ theorem matrixDet_13 : SupportMonomialStepCondition_2 := by
   have one : trunc A.F (j + 1) (j + 1) = 1 := by
     ext a b
     simp [trunc, Matrix.one_apply, Fin.ext_iff]
-  have low : (E.sections (j + 1)).comap (symPowMatrix g (j + 1)) ≤ (E.saturatedHull (j + 1)).supportMemIdeal g (j + 1) :=
+  have low : (E.sections (j + 1)).comap (symPowMatrix g (j + 1)) ≤ (E.saturatedHull (j + 1)).truncComap g (j + 1) :=
     le_iSup_of_le (j + 1) (by rw [one, SubmoduleSystem.Sub.matrixEqS]; exact monotoneSetoid _ (E.leRflMonotoneLe le_rfl))
   have unit := (matrixNeZero_2 det (j + 1)).isUnit
   have back : E.sections (j + 1) = ((E.sections (j + 1)).comap (symPowMatrix g (j + 1))).map
@@ -356,13 +356,13 @@ theorem kposSupportMonomial (hclosedInProof : PadicValIntENNRealTheory.PrimesLog
     fun q m => ?_⟩
   · refine (hclosedInProof A C.E hAlgebraicClosureIdentity_2 s).trans ?_
     have hD := A.valueNonneg_4 powMemSubmodule_2
-    have differentiableOnEqExp : 0 ≤ Real.log (2 * H * (k * R : ℝ)) := by
+    have argumentInProof_397 : 0 ≤ Real.log (2 * H * (k * R : ℝ)) := by
       have h := Real.log_natCast_nonneg (2 * H * (k * R))
       push_cast at h
       exact h
     simp only [logInProof_6, C.lab, hCardLeR, C.diteEqLeftConstEq]
     push_cast
-    nlinarith [mul_nonneg (sq_nonneg ((k : ℝ) * R)) differentiableOnEqExp]
+    nlinarith [mul_nonneg (sq_nonneg ((k : ℝ) * R)) argumentInProof_397]
   have := Fact.mk q.2
   set u : ℤ := (((q : ℕ) ^ m : ℕ) : ℤ) with hu
   have vMemSubmodule_2 : (0 : ℤ) < u := by rw [hu]; exact_mod_cast pow_pos q.2.pos m

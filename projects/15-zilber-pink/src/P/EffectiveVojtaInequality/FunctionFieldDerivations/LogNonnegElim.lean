@@ -135,7 +135,7 @@ theorem logNonnegElim : ArithmeticCondition_105 := by
     exact (hzw w₀ hw₀).2 (Ideal.zero_mem _)
   have hvalImpl : ∀ w ∈ T, w (z : F) = ((Ideal.absNorm w.maximalIdeal.asIdeal : ℝ) ^ k w)⁻¹ :=
     fun w hw => idealIdentity_20 w z _ (hzw w hw).1 (hzw w hw).2
-  have differentiableOnEqExp : ∀ w ∈ T, -Real.log (w (z : F)) = k w * Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) := by
+  have argumentInProof_397 : ∀ w ∈ T, -Real.log (w (z : F)) = k w * Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) := by
     intro w hw
     rw [hvalImpl w hw, Real.log_inv, Real.log_pow, neg_neg]
   have hpos : ∀ w ∈ T, 0 < n w := fun w hw =>
@@ -167,7 +167,7 @@ theorem logNonnegElim : ArithmeticCondition_105 := by
       apply one_lt_pow₀ _ (by omega)
       have := idealBound_3 w
       exact_mod_cast (show 1 < Ideal.absNorm w.maximalIdeal.asIdeal by omega)
-    · rw [differentiableOnEqExp w hwTImpl]
+    · rw [argumentInProof_397 w hwTImpl]
       exact (hb w hwTImpl).1
   · intro w hw
     by_cases hwTImpl : w ∈ T
@@ -188,7 +188,7 @@ theorem logNonnegElim : ArithmeticCondition_105 := by
           apply Finset.sum_le_sum
           intro w hw
           obtain ⟨hwTImpl, hk2Impl⟩ := Finset.mem_filter.mp hw
-          rw [differentiableOnEqExp w hwTImpl]
+          rw [argumentInProof_397 w hwTImpl]
           exact (hb w hwTImpl).2.2 hk2Impl
       _ ≤ ∑ w ∈ T, 2 * n w / A :=
           Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)

@@ -164,7 +164,7 @@ theorem IsAdmissibleWindow.maxLePow {η l : ℝ} (h : IsAdmissibleWindow p η l)
   have := h.eta_pos; have := h.eta_lt; have := h.expLeY
   obtain ⟨hlo, hle⟩ := h.valuePos_9
   have kInProof : 0 < ρ := by linarith
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have hexpImpl : ∀ a : ℝ, 0 ≤ a → (max (l - ρ * a) 0) ^ 2 ≤ l ^ 2 * Real.exp (-(2 * ρ / l * a)) := by
     intro a ha
     have h1 : max (l - ρ * a) 0 ≤ l * Real.exp (-(ρ / l * a)) := by

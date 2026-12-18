@@ -15,7 +15,7 @@ open Lie (IsUnitCondition)
 open E.TraceCompCommExtIffMulVecTheory (prodGt mvPolynomialIff_2 polynomialEqCastHom)
 variable {n m : ℕ} {L : LieLattice n} {L' : LieLattice m} {K K' : Type} [Field K] [CharZero K] [Field K'] [CharZero K']
 variable {u g s ε : FlipCondition n K} {x : MatrixMvPolynomialCondition n K}
-variable [IsAlgClosed K] (arithmeticActionIdentity_3 : DetMatrixCondition_3) (hk : (isKillingDistinct L ℚ).det ≠ 0)
+variable [IsAlgClosed K] (arithmeticActionIdentity_3 : DetMatrixCondition_3) (hk : (killingMatrix L ℚ).det ≠ 0)
 include arithmeticActionIdentity_3 hk
 theorem succPosElimBound (a : MvPolynomialIsHomogeneousCondition L s) (t : matrixInProof_16 s) (φ : K → ℤ) (hφ : ∀ μ ∈ subringInProof_10 s, ∀ ν ∈ subringInProof_10 s, φ (μ * ν) = φ μ + φ ν) {z : K} (z0 : z ≠ 0) :
     ∃ τ ∈ U L K, ∀ (μ : K) v, s *ᵥ v = μ • v → τ *ᵥ v = z ^ φ μ • v := by

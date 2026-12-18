@@ -9,12 +9,12 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd AnalyticOnNhdBallMapsToKroneck
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 
-def tLeNatAbs (lam : ℝ) (w : submoduleInProof_9 (g + r)) : Pt (g + r) := sym w + distBound_6 g (-((lam : ℂ) * I) • (1 : Pt r))
+def tLeNatAbs (lam : ℝ) (w : submoduleInProof_9 (g + r)) : Pt (g + r) := sym w + lowerRightBlock g (-((lam : ℂ) * I) • (1 : Pt r))
 structure LamTwoExpToSubmoduleData {Γ : Type} [Group Γ] (c₀ : ℕ) (ρ : Γ →* submoduleAddSubmonoid (g + r)) (π : Γ →* submoduleAddSubmonoid g) (𝒯 : Set (Pt (g + r))) (A : Set Γ)
     (a : AnalyticOnNhdBallMapsToKroneckerData (g + r)) (lam Y : ℝ) : Prop where
   two : 2 ≤ Y
   sz : |lam| ≤ Real.exp Y
-  mem : 𝒯 ⊆ detEqUniv g r
+  mem : 𝒯 ⊆ upperLeftSiegelDomain g r
   baseVarInProof_4 : ∀ γ, baseVarInProof (ρ γ) ∧ (π γ).1 = coeffMembership (ρ γ).1
   adjoinLeSubmodule : ∀ γ, ∀ T ∈ 𝒯, arithmeticActionImpl (ρ γ).1 T ∈ 𝒯
   pure : FamImpl (fun _ => π) ((fun T _ => rankLeMinpoly T) '' 𝒯)
@@ -29,14 +29,14 @@ def ExistsBoundedNormalizerPoint : Prop := ∀ g r c₀, ∃ c : ℕ, ∀ (Γ : 
   LamTwoExpToSubmoduleData c₀ ρ π 𝒯 A a lam Y → baseVarInProof δ → Bd (Real.exp Y) (castAddNatAdd (submoduleInProof_13 δ (a.β 0))) → ∃ T ∈ 𝒯, ∃ N N' : ℕ, (N : ℝ) ≤ Y ^ c ∧
     (N' : ℝ) ≤ Real.exp (Y ^ c) ∧ TotalDegreeCondition (closedBallMembership ⊥ T) N ∧ SubmoduleSpanCondition (closedBallMembership ⊥ (arithmeticActionImpl δ.1 T)).toSubmodule N' ∧ ∀ P ∈ 𝒯, OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ T) P
 
-def SubmoduleSubmoduleLieCondition_2 : Prop := ∀ g r, ∀ T ∈ detEqUniv g r, OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ T) T ∧ OptimalSubvarieties.submoduleSubmodule (closedBallMembership ⊥ T) T ⊆ OptimalSubvarieties.submoduleSubmodule (lieInProof_2 ⊥ T) T ∧
+def SubmoduleSubmoduleLieCondition_2 : Prop := ∀ g r, ∀ T ∈ upperLeftSiegelDomain g r, OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ T) T ∧ OptimalSubvarieties.submoduleSubmodule (closedBallMembership ⊥ T) T ⊆ OptimalSubvarieties.submoduleSubmodule (lieInProof_2 ⊥ T) T ∧
   (∀ A, LowLieCondition A → A ∈ (closedBallMembership ⊥ T).normalizer → A ∈ closedBallMembership ⊥ T) ∧
   ∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → SiegelModularVarieties.numberFieldHeight (derivationInProof γ.1) (closedBallMembership ⊥ T) (closedBallMembership ⊥ (arithmeticActionImpl γ.1 T))
 def MatrixDetCondition (B : ℝ) (T : Pt (g + r)) : Prop := Bd B (ofRealIdentity (rankLeMinpoly T)) ∧ Bd B (morGt T) ∧ Bd B (ssImpl T)
-def IsAlgClosedMvPolynomialCondition : Prop := ∀ g r, ∃ c : ℕ, ∀ (lam : ℝ), ∀ w ∈ submoduleInProof_11 (g + r), tLeNatAbs lam w ∈ detEqUniv g r ∧
+def IsAlgClosedMvPolynomialCondition : Prop := ∀ g r, ∃ c : ℕ, ∀ (lam : ℝ), ∀ w ∈ submoduleInProof_11 (g + r), tLeNatAbs lam w ∈ upperLeftSiegelDomain g r ∧
   (∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → tLeNatAbs lam (submoduleInProof_13 γ w) = arithmeticActionImpl γ.1 (tLeNatAbs lam w)) ∧
   ∀ B : ℝ, 2 ≤ B → |lam| ≤ B → Bd B (castAddNatAdd w) → Bd (B ^ c) (tLeNatAbs lam w) ∧ MatrixDetCondition (B ^ c) (tLeNatAbs lam w)
-def BaseVarArithmeticActionCondition : Prop := ∀ g r (c : ℝ), 0 < c → ∃ e : ℕ, ∀ T ∈ detEqUniv g r, ∀ (γ : submoduleAddSubmonoid (g + r)) (B : ℝ), 2 ≤ B → MatrixDetCondition B T → baseVarInProof γ →
+def BaseVarArithmeticActionCondition : Prop := ∀ g r (c : ℝ), 0 < c → ∃ e : ℕ, ∀ T ∈ upperLeftSiegelDomain g r, ∀ (γ : submoduleAddSubmonoid (g + r)) (B : ℝ), 2 ≤ B → MatrixDetCondition B T → baseVarInProof γ →
   MorGtSubmoduleCondition c (arithmeticActionImpl γ.1 T) → Bd (B ^ e) γ.1 ∧ Bd (B ^ e) γ⁻¹.1
 def algebraMapIdentity_5 {m n : Type} (q : ℕ) (z : Matrix m n ℤ) : Matrix m n ℚ := (q : ℚ)⁻¹ • z.map Int.cast
 def SubalgebraEndIdemSupportIdentityData (N q : ℕ) (v₀ : OptimalSubvarieties.subringInProof_9 g r ℤ) (s₀ : subalgebraInProof_3 r ℤ) (𝔥 : Lie g) (B : Submodule ℚ (OptimalSubvarieties.subringInProof_9 g r ℚ)) (L : Sub r)
@@ -58,13 +58,13 @@ def LieSubmoduleCondition_3 : Prop := ∀ g r, ∃ e : ℕ, ∀ (𝔥 : Lie g) (
 def CharZeroIsAlgClosedCondition : Prop := ∀ g (𝒯 : Set (Pt g)) (γ : submoduleAddSubmonoid g) (x : matrixSymplecticGroup g ℚ), 𝒯.Nonempty → 𝒯 ⊆ pNeEval g → CoreCondition 4 γ.1 1 →
   (∀ τ ∈ 𝒯, arithmeticActionImpl γ⁻¹.1 τ ∈ 𝒯) → (∀ τ ∈ 𝒯, ofRealIdentity τ * toR x = toR x * ofRealIdentity τ) → derivationInProof γ.1 * x = x * derivationInProof γ.1
 
-def MvPowerSeriesMonomialCondition (B : ℝ) (T : Pt (g + r)) : Prop := T ∈ detEqUniv g r ∧ Bd B T ∧ MatrixDetCondition B T
+def MvPowerSeriesMonomialCondition (B : ℝ) (T : Pt (g + r)) : Prop := T ∈ upperLeftSiegelDomain g r ∧ Bd B T ∧ MatrixDetCondition B T
 def ContinuousDifferentiableCondition (F : Pt (g + r) → ℂ) : Prop := ∀ T : submoduleInProof_9 (g + r) → Pt (g + r), (∀ i j, Differentiable ℂ fun w => T w i j) →
   Differentiable ℂ fun w => F (T w)
 def AevalNormCondition (𝔮 : Lie (g + r)) (B ε : ℝ) (T₁ : Pt (g + r)) : Prop := MvPowerSeriesMonomialCondition B T₁ ∧ ∀ (F : Pt (g + r) → ℂ) (M : ℝ), ContinuousDifferentiableCondition F →
   (∀ T, MvPowerSeriesMonomialCondition B T → ‖F T‖ ≤ M) → (∀ T, OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 T → F T = 0) → ‖F T₁‖ ≤ M * ε
 def SubringSubalgebraCondition_7 : Prop := ∀ g r (b : OptimalSubvarieties.subringInProof_9 g r ℚ) (c : subalgebraInProof_3 r ℚ) 𝔥 B L 𝔮, c.IsSymm → ConstVarSaturationData 𝔥 B L → SiegelModularVarieties.numberFieldHeight (mulMembership 1 b c) (mk true 𝔥 B L) 𝔮 →
-  ∀ T ∈ detEqUniv g r, OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 T ↔ SiegelModularVarieties.IntegralIdentityLogCondition 𝔥 (rankLeMinpoly T) ∧ morGt T - matrixInProof_4 b ∈ submoduleMatrix_6 ℝ B ∧
+  ∀ T ∈ upperLeftSiegelDomain g r, OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 T ↔ SiegelModularVarieties.IntegralIdentityLogCondition 𝔥 (rankLeMinpoly T) ∧ morGt T - matrixInProof_4 b ∈ submoduleMatrix_6 ℝ B ∧
     ssImpl T - matrixInProof_12 (matrixInProof_4 c + (2 : ℝ)⁻¹ • bkImpl (matrixInProof_4 b) (morGt T)) ∈ submoduleMatrix_6 ℂ L
 def MvPolynomialAlgebraicNumbers : Prop := ∀ g r, ∃ c : ℕ, ∀ (Γ : Type) [Group Γ] (ρ : Γ →* submoduleAddSubmonoid (g + r)) (π : Γ →* submoduleAddSubmonoid g) (𝒯 : Set (Bool → Pt g))
   (A : Set Γ) (B ε : ℝ) (N : ℕ) (𝔥 : Lie g) 𝔮 T₀, FamImpl (fun _ => π) 𝒯 → Submonoid.closure A = ⊤ → 2 ≤ B → (N : ℝ) ≤ B →

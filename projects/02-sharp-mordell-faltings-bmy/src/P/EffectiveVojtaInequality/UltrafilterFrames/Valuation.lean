@@ -345,7 +345,7 @@ theorem dualIntermediateField : ArithmeticCondition_382 := by
   obtain ⟨a₀, hExistsMinImageValuation, ha₀⟩ := A.exists_min_image (fun a => O.valuation (x - a)) ⟨0, Finset.mem_insert_self _ _⟩
   have hδ : x - a₀ ≠ 0 := hxa a₀ (hA a₀ hExistsMinImageValuation)
   have hOneLeMul_7 : O.valuation (x - a₀) ≠ 0 := (Valuation.ne_zero_iff _).2 hδ
-  obtain ⟨b, hValueEqZero_18, hb0Impl, hnoneInProof_2⟩ : ∃ b ∈ K₀, b ≠ 0 ∧ (O.valuation b = O.valuation (x - a₀) ∨
+  obtain ⟨b, argumentInProof_421, hb0Impl, hnoneInProof_2⟩ : ∃ b ∈ K₀, b ≠ 0 ∧ (O.valuation b = O.valuation (x - a₀) ∨
       (b = 1 ∧ ∀ h ∈ K₀, O.valuation h ≠ O.valuation (x - a₀))) := by
     by_cases hex : ∃ h ∈ K₀, O.valuation h = O.valuation (x - a₀)
     · obtain ⟨h, hK, hvImpl⟩ := hex
@@ -359,7 +359,7 @@ theorem dualIntermediateField : ArithmeticCondition_382 := by
     unfold valuationInProof_42
     split_ifs
     · exact sub_mem (hA a₀ hExistsMinImageValuation) ha
-    · exact hValueEqZero_18
+    · exact argumentInProof_421
   have hValuationEqBy_29 : ∀ s : Multiset M, (∀ a ∈ s, a ∈ K₀) → (s.map (valuationInProof_42 O x a₀ b)).prod ∈ K₀ := by
     intro s hs
     refine multiset_prod_mem _ fun y hy => ?_
@@ -375,14 +375,14 @@ theorem dualIntermediateField : ArithmeticCondition_382 := by
     intro y hy
     rcases Finset.mem_union.1 hy with hy | hy
     · obtain ⟨a, ha, rfl⟩ := Finset.mem_image.1 hy
-      exact div_mem (sub_mem (hA a₀ hExistsMinImageValuation) (hA a ha)) hValueEqZero_18
+      exact div_mem (sub_mem (hA a₀ hExistsMinImageValuation) (hA a ha)) argumentInProof_421
     · obtain ⟨g, -, rfl⟩ := Finset.mem_image.1 hy
       exact hProd g
   refine ⟨finiteSet_2, hInlConditionDistinct, fun strict D hD => ?_⟩
   obtain ⟨D', hOrder_2, hPowEqPowBound_5⟩ : ∃ D' : Derivation ℚ M M, (∀ y ∈ K₀, D' y = D y) ∧
       D' x = D a₀ + (x - a₀) * (D b / b) :=
     ⟨D + (D a₀ + (x - a₀) * (D b / b) - D x) • E, fun y hy => by simp [hE0 y hy], by simp [hE1]⟩
-  rw [← hOrder_2 a₀ (hA a₀ hExistsMinImageValuation), ← hOrder_2 b hValueEqZero_18] at hPowEqPowBound_5
+  rw [← hOrder_2 a₀ (hA a₀ hExistsMinImageValuation), ← hOrder_2 b argumentInProof_421] at hPowEqPowBound_5
   have hbound : ∀ y ∈ finiteSet_2, ValuationStrictCondition O strict D' y := by
     intro y hy
     unfold ValuationStrictCondition

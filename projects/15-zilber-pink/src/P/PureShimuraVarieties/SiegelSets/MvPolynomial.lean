@@ -43,7 +43,7 @@ theorem valuationLtOne_3 {C : ℝ} (C0 : 0 < C) (n : ℕ) : ∃ P : ℝ, ∀ x :
   rw [Real.exp_neg, inv_mul_le_iff₀ (Real.exp_pos _)]
   exact this.trans_eq (by ring)
 theorem yMembership_9 {a : D.IsCompactIndLinearIndependentYData} {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ a.set) : y ∈ D.X := let ⟨_, _, _, _, t⟩ := h; t.1
-theorem subgroupEquiv_2 {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((L.canonicalHeights D M).1 γ).1 h).1
+theorem subgroupEquiv_2 {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) : IsAut D.L D.y₀ γ := (((L.canonicalHeights D M).1 γ).1 h).1
 
 theorem existsMatrixFinrank (a : D.IsCompactIndLinearIndependentYData) {Θ : (Fin a.m → ℂ) × MatrixMvPolynomialCondition D.n ℂ → κ → ℂ} (h : a.Ext 3 θ 𝒯 Θ)
     (ne : ∀ p ∈ closedBall 0 1 ×ˢ (D.co D.y₀ '' a.K), Θ p ≠ 0) :

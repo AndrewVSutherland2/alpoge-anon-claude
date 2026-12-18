@@ -27,7 +27,7 @@ theorem projBound (h : SmulBoxSpanDisjointUnionRightData 𝒦) (hc : IsClosed �
 omit [IsCompleteCAT0 X] in
 theorem distBound_15 (x y : X) : radius x ≤ radius y + dist x y := (dist_triangle x y 0).trans_eq (add_comm _ _)
 
-theorem spanLeCard (x y : X) : radius (x ⊞₂ y) ≤ radius x + radius y := by
+theorem radius_box_le_add (x y : X) : radius (x ⊞₂ y) ≤ radius x + radius y := by
   simpa [radius] using distBound x y 0 0
 
 theorem powLeProj (h : SmulBoxSpanDisjointUnionRightData 𝒦) (hc : IsClosed 𝒦) {u g : X} (hg : g ∈ 𝒦) {ϱ κ : ℝ} (hLamBound_3 : 0 ≤ ϱ) (hκ : 0 ≤ κ)

@@ -58,11 +58,11 @@ private theorem prodIdentity_116 [DecidableEq Z] {m : ℕ} (f : Z → ℚ) (z : 
 
 private theorem aLeB_9 {a b c : ℝ}
     (h : ∀ m : ℕ, 0 < m → m * a ≤ m * b + c * Real.log (m + 1)) : a ≤ b := by
-  have differentiableOnEqExp : Tendsto (fun m : ℕ => Real.log (m + 1) / m) atTop (𝓝 0) := by
+  have argumentInProof_397 : Tendsto (fun m : ℕ => Real.log (m + 1) / m) atTop (𝓝 0) := by
     simpa [Function.comp_def] using (Real.tendsto_pow_log_div_mul_add_atTop 1 (-1) 1 one_ne_zero).comp
       (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
   have hlim : Tendsto (fun m : ℕ => b + c * (Real.log (m + 1) / m)) atTop (𝓝 b) := by
-    simpa using (differentiableOnEqExp.const_mul c).const_add b
+    simpa using (argumentInProof_397.const_mul c).const_add b
   refine ge_of_tendsto hlim ?_
   filter_upwards [eventually_gt_atTop 0] with m hm
   have hm' : (0 : ℝ) < m := Nat.cast_pos.2 hm

@@ -14,12 +14,12 @@ private theorem submoduleEqTop_41 {K ι T : Type} [Field K] [Fintype T] [Decidab
     (h : ∀ c : T → K, (∀ i, ∑ t, c t * g i t = 0) → c = 0) :
     Submodule.span K (Set.range g) = ⊤ := by
   by_contra hNeInProof
-  obtain ⟨f, rEqZero, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
+  obtain ⟨f, argumentInProof_438, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
   have hc : (fun t => f fun k => if t = k then (1 : K) else 0) = 0 := h _ fun i => by
     have h1 : f (g i) = 0 := hf (Submodule.subset_span ⟨i, rfl⟩)
     rw [LinearMap.pi_apply_eq_sum_univ] at h1
     exact (Finset.sum_congr rfl fun t _ => by rw [smul_eq_mul, mul_comm]).trans h1
-  apply rEqZero
+  apply argumentInProof_438
   refine LinearMap.ext fun x => ?_
   rw [LinearMap.pi_apply_eq_sum_univ, LinearMap.zero_apply]
   simp [show ∀ t, (f fun k => if t = k then (1 : K) else 0) = 0 from fun t => congrFun hc t]

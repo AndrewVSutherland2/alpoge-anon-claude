@@ -19,8 +19,8 @@ theorem closedSubmodule_2 : MatrixBaseCondition_2 := by
     | zero =>
       intro _
       have h0 : S 0 = ⊥ := by simp [S]
-      have rEqZero : Finset.univ.filter (fun j : Fin ρ => (j : ℕ) < 0) = ∅ := by simp
-      rw [h0, rEqZero, hClosureMembership.bot.1, hClosureMembership.bot.2, Finset.sum_empty, Finset.sum_empty]
+      have argumentInProof_438 : Finset.univ.filter (fun j : Fin ρ => (j : ℕ) < 0) = ∅ := by simp
+      rw [h0, argumentInProof_438, hClosureMembership.bot.1, hClosureMembership.bot.2, Finset.sum_empty, Finset.sum_empty]
       exact ⟨ProjectiveVarietiesCondition_3.rfl, rfl⟩
     | succ k ih =>
       intro hk

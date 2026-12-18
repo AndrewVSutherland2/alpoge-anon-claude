@@ -51,8 +51,8 @@ theorem sIdentity_84 {s p s' p' : B.P r} (h : jjImpl e s p = jjImpl e s' p') : s
   let ⟨u', v'⟩ := (AdelicGaloisAction.RangeIsAlgClosedCondition.elimBoundIff_2 _ _ _ _).1 (congrArg Prod.snd h)
   ⟨Prod.ext u u', Prod.ext v v'⟩
 include q
-theorem aevalNeEval {α : Type} [Fintype α] {η : SiegelModularVarieties.Pt (g + r) → α → ℂ} (n1 : ∀ T ∈ OptimalSubvarieties.detEqUniv g r, η T ≠ 0) (s1 : ∀ T ∈ OptimalSubvarieties.detEqUniv g r,
-    ∀ T' ∈ OptimalSubvarieties.detEqUniv g r, IdealIndRenameBindData (η T) (η T') → ∃ γ ∈ OptimalSubvarieties.subgroupInProof_5 g r M, T' = SiegelModularVarieties.arithmeticActionImpl γ.1 T) (hb : B.D.Base M θ finiteSet) {f : Finset (MvPolynomial (α × κ) ℂ)} (hf : ∀ P ∈ f, ∃ e, P.IsHomogeneous e) :
+theorem aevalNeEval {α : Type} [Fintype α] {η : SiegelModularVarieties.Pt (g + r) → α → ℂ} (n1 : ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, η T ≠ 0) (s1 : ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r,
+    ∀ T' ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, IdealIndRenameBindData (η T) (η T') → ∃ γ ∈ OptimalSubvarieties.subgroupInProof_5 g r M, T' = SiegelModularVarieties.arithmeticActionImpl γ.1 T) (hb : B.D.Base M θ finiteSet) {f : Finset (MvPolynomial (α × κ) ℂ)} (hf : ∀ P ∈ f, ∃ e, P.IsHomogeneous e) :
     ∃ (β : Type) (_ : Fintype β) (δ : ℕ), ∀ s ∈ B.X r, ∃ f₂ : β → MvPolynomial _ ℂ, (∀ k, ∃ e ≤ δ, (f₂ k).IsHomogeneous e) ∧
       (∀ p, (∀ P ∈ f, eval (intermediateFieldIdentity η θ p) P = 0) → ∀ k, eval (intermediateFieldIdentity (blockProductFamily η) (AdelicGaloisAction.intermediateFieldIdentity e θ θ) (jjImpl e s p)) (f₂ k) = 0) ∧
       ∀ z ∈ B₂.X (r + r), (∀ k, eval (intermediateFieldIdentity (blockProductFamily η) (AdelicGaloisAction.intermediateFieldIdentity e θ θ) z) (f₂ k) = 0) → ∃ s' ∈ B.X r, ∃ p ∈ B.X r, z = jjImpl e s' p ∧
@@ -120,13 +120,13 @@ theorem existsBall_2 {z : ℂ → B₂.P (r + r)} (u : MetricBallCondition z) {s
   have mulLePow : OpensDifferentiableAtToMulData fun t => contDiffAtEqFderiv (w t) := fun i => (recBallGt u _).congr fun t m => (k t m i).1
   have valuationIdentity_8 : OpensDifferentiableAtToMulData fun t => contDiffAtEqFderiv (x t) := fun i => (recBallGt u _).congr fun t m => (k t m i).2
   have z0 := mem_ball_self (x := (0 : ℂ)) one_pos
-  obtain ⟨valueEqZero_18, eventuallyMem⟩ := sIdentity_84 (u0.symm.trans (d1 0 z0))
+  obtain ⟨argumentInProof_441, eventuallyMem⟩ := sIdentity_84 (u0.symm.trans (d1 0 z0))
   have := countableMemPts (B := B) (r := r)
   have hPrimrecGtZip : ∀ t ∈ ball (0 : ℂ) 1, z t = jjImpl e s (x t) := fun t m => by
     rw [d1 t m, pEqZ x₀ (w1Impl t m) (w1Impl 0 z0) (funext fun i =>
       (Set.countable_range fun γ : SiegelModularVarieties.submoduleAddSubmonoid (g + r) × memPts B.D.n => contDiffAtEqFderiv (valuationStrictBound γ.1 γ.2 s) i).isTotallyDisconnected _
         (Set.image_subset_iff.2 fun t w => (d2 t w).imp fun _ e => congrArg (contDiffAtEqFderiv · i) e)
-        ((convex_ball _ _).isPreconnected.image _ (mulLePow i).continuousOn) ⟨t, m, rfl⟩ ⟨0, z0, rfl⟩), ← valueEqZero_18]
+        ((convex_ball _ _).isPreconnected.image _ (mulLePow i).continuousOn) ⟨t, m, rfl⟩ ⟨0, z0, rfl⟩), ← argumentInProof_441]
   exact ⟨x, ⟨⟨fun i => valuationIdentity_8 (.inl i), fun t m => (x1 t m).1⟩, fun i => valuationIdentity_8 (.inr i), fun t m => (x1 t m).2,
     u.2.2.2.imp fun t m => ⟨m.1, fun v => m.2 (by rw [hPrimrecGtZip t m.1, v, hPrimrecGtZip 0 z0])⟩⟩, eventuallyMem, fun t m => ⟨hPrimrecGtZip t m, d3 t m⟩,
     fun n v j => (v (φ' ∘ j)).imp fun P o => ⟨o.1, fun t m => (congrArg (eval · P) (funext fun i => (k t m (j i)).2)).trans (o.2 t m)⟩⟩

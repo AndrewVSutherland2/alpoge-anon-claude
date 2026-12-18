@@ -129,13 +129,13 @@ theorem isRatLeDist_3 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
   have hB0' : 0 ≤ B' := (Ext.heightNonneg (h := w.toExt) hz.fin).trans hz.ht
   have hc0 : 0 ≤ w.algebraMapInProof := le_trans (by norm_num) w.algebraMapInProof_5.hundred
   have hdc : (Fintype.card w.D : ℝ) ≤ w.algebraMapInProof := w.algebraMapInProof_5.finrankPos
-  obtain ⟨algebraMapInProof_148, realInProof_79, differentiableOnEqExp⟩ := maxBound_7 hS hδ hδ₁ hR0Impl hValueNonneg_79 hR hR'
+  obtain ⟨algebraMapInProof_148, realInProof_79, argumentInProof_397⟩ := maxBound_7 hS hδ hδ₁ hR0Impl hValueNonneg_79 hR hR'
   have hd0Impl : 0 < δ / 40 := by positivity
-  obtain ⟨y', xEqZero, my, algebraMapIdentity_8, valueEqZero_14, eyImpl, ly, uy⟩ := addLeDist w hy hd0Impl
+  obtain ⟨y', argumentInProof_444, my, algebraMapIdentity_8, valueEqZero_14, eyImpl, ly, uy⟩ := addLeDist w hy hd0Impl
   obtain ⟨z', subringInProof_8, idealMvPolynomial, SizedSubringUnivDescPochhammerClass, totalDegreeEqElim, ez, mvPolynomialInProof_15, valuationEqOne_12⟩ := addLeDist w hz hd0Impl
   have hMultiplicityEqBy := le_max_left R R'
   have hLeMaxRightIdentity_5 := le_max_right R R'
-  generalize hMaxSqrtEqMax : max R R' + 2 * (δ / 40) = ρ at algebraMapInProof_148 realInProof_79 differentiableOnEqExp
+  generalize hMaxSqrtEqMax : max R R' + 2 * (δ / 40) = ρ at algebraMapInProof_148 realInProof_79 argumentInProof_397
   have hTopLeIffIdentity_2 : StepLogCondition y' (δ / 40) ρ := ⟨my.1, top_le_iff.1 (my.2.1.symm.trans_le (y'.anti (by linarith))),
     fun a ha => my.2.2 a (by linarith)⟩
   have hTopLeIffIdentity : StepLogCondition z' (δ / 40) ρ := ⟨idealMvPolynomial.1, top_le_iff.1 (idealMvPolynomial.2.1.symm.trans_le (z'.anti (by linarith))),
@@ -144,11 +144,11 @@ theorem isRatLeDist_3 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
   have hzr : StepCondition z' (R' + 2 * (δ / 40)) := ⟨idealMvPolynomial.2.1, idealMvPolynomial.2.2⟩
   have hNormBound_5 : δ / 40 ≤ ρ := by linarith
   have hDominantModulusEqLtOfLeOfNe : 0 < ρ := lt_of_lt_of_le hd0Impl hNormBound_5
-  have fb : w.RangeStepCondition (y' ⊞₂ z') := Ext.piFiniteIccLe (h := w.toExt) xEqZero subringInProof_8
+  have fb : w.RangeStepCondition (y' ⊞₂ z') := Ext.piFiniteIccLe (h := w.toExt) argumentInProof_444 subringInProof_8
   have key : ∀ s : Finset (valuationSubringInProof L), w.heightImpl (y' ⊞₂ z') + ∑ q ∈ s, w.logCard q * w.resMatrix q y' z' ρ ≤
       B + B' + w.algebraMapInProof * ρ * Real.log (2 * ρ / (δ / 40)) := by
     intro s
-    have k := w.algebraMapInProof_5.box y' z' (δ / 40) ρ hd0Impl hNormBound_5 xEqZero subringInProof_8 hTopLeIffIdentity_2 hTopLeIffIdentity (toExtInProof_7 w) s
+    have k := w.algebraMapInProof_5.box y' z' (δ / 40) ρ hd0Impl hNormBound_5 argumentInProof_444 subringInProof_8 hTopLeIffIdentity_2 hTopLeIffIdentity (toExtInProof_7 w) s
       (by intro _ _ _ hq; simp [toExtInProof_7] at hq)
     simp only [suppLogEqHeight_2] at k
     linarith
@@ -156,7 +156,7 @@ theorem isRatLeDist_3 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
   have hLogBound_40 : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
   have hL0Impl : 0 ≤ Real.log (2 * ρ / (δ / 40)) := Real.log_nonneg (by rw [le_div_iff₀ hd0Impl]; linarith)
   have hLogIdentity_66 : ρ * Real.log (2 * ρ / (δ / 40)) ≤ (R + R' + 1) * (3 * Real.log S) :=
-    (mul_le_mul_of_nonneg_left differentiableOnEqExp hDominantModulusEqLtOfLeOfNe.le).trans (mul_le_mul_of_nonneg_right algebraMapInProof_148 (by positivity))
+    (mul_le_mul_of_nonneg_left argumentInProof_397 hDominantModulusEqLtOfLeOfNe.le).trans (mul_le_mul_of_nonneg_right algebraMapInProof_148 (by positivity))
   have hAlgebraMapEqBy_32 : w.algebraMapInProof * ρ * Real.log (2 * ρ / (δ / 40)) ≤ w.algebraMapInProof * ((R + R' + 1) * (3 * Real.log S)) := by
     rw [mul_assoc]; exact mul_le_mul_of_nonneg_left hLogIdentity_66 hc0
   have spanUniv_33 : (y ⊞₂ z).firstMoment = 0 := by rw [L2Filtration.addIdentity, hy.mean, hz.mean]; ring
@@ -169,7 +169,7 @@ theorem isRatLeDist_3 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
   have forAllDataDetIdentity : z' ≤ L2Filtration.const (R' + 2 * (δ / 40)) := xLeConst hzr
   have hConstIdentity : L2Filtration.const (-(R' + 2 * (δ / 40))) ≤ z' := constLeX hzr
   have hctr : (y' ⊞₂ z').shiftByNegFirstMoment = (y' ⊞₂ z').shift (-(y' ⊞₂ z').firstMoment) := rfl
-  have charZeroSubEqZero := abs_le.1 hFinrankIdentity_15
+  have argumentInProof_395 := abs_le.1 hFinrankIdentity_15
   have hlo : y.shift (-(R' + δ)) ≤ (y' ⊞₂ z').shiftByNegFirstMoment := by
     rw [hctr]; intro a
     have h1 : y'.shift (-(R' + 2 * (δ / 40))) ≤ y' ⊞₂ z' := by
@@ -207,11 +207,11 @@ theorem isRatLeDist_3 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
     exact h
   have hCoefficientNormEqMulPos : 0 < δ ^ 2 / (32 * ρ) := by positivity
   set f : Nat.Primes → ℝ := fun P => if hP : P ∈ w.submoduleAddSubmonoid then w.resMatrix (w.pairNode P hP) y' z' ρ else 0 with hf
-  have rEqZero : ∀ P, 0 ≤ f P := by
+  have argumentInProof_438 : ∀ P, 0 ≤ f P := by
     intro P
     simp only [hf]
     split_ifs with hP
-    · exact (distNonneg_2 w _ xEqZero subringInProof_8 hDominantModulusEqLtOfLeOfNe).1
+    · exact (distNonneg_2 w _ argumentInProof_444 subringInProof_8 hDominantModulusEqLtOfLeOfNe).1
     · exact le_rfl
   have hSp : ∀ P ∈ ω.S, P ∈ w.submoduleAddSubmonoid := fun P hP => hω (Finset.mem_coe.2 hP)
   have hfP : ∀ P (hP : P ∈ w.submoduleAddSubmonoid), f P = w.resMatrix (w.pairNode P hP) y' z' ρ := by
@@ -241,13 +241,13 @@ theorem isRatLeDist_3 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
     rw [hMatrix_2]
     have k := key s
     exact mul_le_mul_of_nonneg_left (by linarith) hcard0.le
-  have hmkImpl := ω.mulGt f rEqZero hCoefficientNormEqMulPos hFinitePlaceEqLog
-  have hε := powBoundInProof_714 hS hδ hDominantModulusEqLtOfLeOfNe realInProof_79 hB0 hB0' hB hB' hL0Impl differentiableOnEqExp hc0 hc hcard0.le (hdc.trans hc) hΛ
+  have hmkImpl := ω.mulGt f argumentInProof_438 hCoefficientNormEqMulPos hFinitePlaceEqLog
+  have hε := powBoundInProof_714 hS hδ hDominantModulusEqLtOfLeOfNe realInProof_79 hB0 hB0' hB hB' hL0Impl argumentInProof_397 hc0 hc hcard0.le (hdc.trans hc) hΛ
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω hmkImpl hε fun P errInProof_14 hP => ?_
   have hAttach_2 := hSp P errInProof_14
   have hP' : f P < δ ^ 2 / (32 * ρ) := hP
   rw [hfP P hAttach_2] at hP'
-  obtain ⟨-, hb1, hb2⟩ := distNonneg_2 w (w.pairNode P hAttach_2) xEqZero subringInProof_8 hDominantModulusEqLtOfLeOfNe
+  obtain ⟨-, hb1, hb2⟩ := distNonneg_2 w (w.pairNode P hAttach_2) argumentInProof_444 subringInProof_8 hDominantModulusEqLtOfLeOfNe
   simp only [polynomialIdentityIffValuation w hAttach_2]
   have hfK : 8 * ρ * w.resMatrix (w.pairNode P hAttach_2) y' z' ρ < δ ^ 2 / 4 := by
     have h1 := mul_lt_mul_of_pos_left hP' (by positivity : (0 : ℝ) < 8 * ρ)

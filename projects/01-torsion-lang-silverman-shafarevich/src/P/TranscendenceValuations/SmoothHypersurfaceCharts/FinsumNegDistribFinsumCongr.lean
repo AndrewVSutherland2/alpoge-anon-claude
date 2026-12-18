@@ -19,7 +19,7 @@ theorem germInProof_2 : SmoothHypersurfacesProjectiveData → GenIndexLocRedData
     (finite_iUnion fun j => hf (y j)).subset fun p hp => by simpa using hp
   obtain ⟨ord, t, Γ, H, K, ho, ht', hΓ, hH, hK, H0, un, factorialBoundIdentity⟩ := valuationLePow_3 o.vEqZero o.uniformBounds o.uniformBounds_2 o.subMembership a (fun p : 𝒜 => p.1) u i hd hf (singleMembership h3)
     (fun p => μ p.1) ((fa y).subset fun p hp hn => hp (fixedFieldMemIcc.2.1 _ hn)) x al
-  rcases algebraMapEqSingle 𝒜 Γ H K H0 un with ⟨N, inlInr_2, γ, m, le⟩ | ⟨w, finsuppStrictBound, hAddSubgroupEqBy, expIdentity_19, wK⟩
+  rcases algebraMapEqSingle 𝒜 Γ H K H0 un with ⟨N, inlInr_2, γ, m, le⟩ | ⟨w, argumentInProof_399, hAddSubgroupEqBy, expIdentity_19, wK⟩
   · obtain ⟨g, g0Impl, hg⟩ := factorialBoundIdentity N γ m le
     exact .inl ⟨N, inlInr_2, g, g0Impl, factorialBound fun j => h4 N _ fun O hO π hπ => hg j ⟨O, hO⟩ π hπ⟩
   refine .inr ?_
@@ -50,7 +50,7 @@ theorem germInProof_2 : SmoothHypersurfacesProjectiveData → GenIndexLocRedData
         obtain ⟨γ, m, hγ⟩ := hΓ b b0Impl
         have e : ∀ p : {p : 𝒜 // 0 < w p}, Real.log (v p (algebraMap E (AlgebraicClosure E) b)) = -(w p.1 * γ p.1) := fun p => by
           rw [(ho p.1).valuationBound_8 (hπ p) (hvImpl p) b0Impl, hγ, Rat.cast_intCast]
-        rw [finsum_congr e, finsum_neg_distrib, sumIdentity_5 w finsuppStrictBound, hAddSubgroupEqBy γ m, neg_zero] }
+        rw [finsum_congr e, finsum_neg_distrib, sumIdentity_5 w argumentInProof_399, hAddSubgroupEqBy γ m, neg_zero] }
   let X : ValuationSubringSubfieldDerivation k (AlgebraicClosure E) n μ := ⟨A, fun p => p.1.1, F, ξ, fun _ => rfl, hg⟩
   have dl : ∀ p : {p : 𝒜 // 0 < w p}, (X.co z p).det ≠ 0 ∧ Real.log (v p (X.co z p).det) = -(w p.1 * K p.1) := fun p => by
     obtain ⟨u', i', D', s, d', h', a', hA, -, hs⟩ := (hg p).frame
@@ -69,7 +69,7 @@ theorem germInProof_2 : SmoothHypersurfacesProjectiveData → GenIndexLocRedData
       fun p => by
         rw [algebraMapIdentity_275 (ht' p.1) (hvImpl p), (ho p.1).valuationBound_8 (hπ p) (hvImpl p) (homogeneousComponentNeZero (ht' p.1)), hH]
         push_cast; ring
-    exact (finsum_congr e).trans ((sumIdentity_5 w finsuppStrictBound H).trans expIdentity_19)
+    exact (finsum_congr e).trans ((sumIdentity_5 w argumentInProof_399 H).trans expIdentity_19)
   · have e : ∀ p : {p : 𝒜 // 0 < w p}, Real.log (idealEqLog (v p) (X.co z p * (1 : Matrix (Fin n) (Fin n) E).map
         (algebraMap E (AlgebraicClosure E)))) = -(w p.1 * K p.1) := fun p => by
       rw [Matrix.map_one _ (map_zero _) (map_one _), Matrix.mul_one,
@@ -77,6 +77,6 @@ theorem germInProof_2 : SmoothHypersurfacesProjectiveData → GenIndexLocRedData
       exact (dl p).2
     refine le_trans (le_of_eq ?_) wK
     refine (congrArg Neg.neg (finsum_congr e)).trans ?_
-    rw [finsum_neg_distrib, neg_neg, sumIdentity_5 w finsuppStrictBound]
+    rw [finsum_neg_distrib, neg_neg, sumIdentity_5 w argumentInProof_399]
 
 end ProjectiveVarieties.K

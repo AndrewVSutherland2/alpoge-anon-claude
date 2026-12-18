@@ -162,7 +162,7 @@ theorem matrixIdentity_1343 {a b : ℕ} {G : A.M.Sub (Fin (a + b) × κ)} (hG : 
       rfl
     have hk := submoduleSystemSub_35 G (Fin.castAdd b j)
     simp only [Fin.val_castAdd] at hk ⊢
-    have := d.submoduleSystemEqSub_2 (hw j) (matrixInProof_488 (κ := κ) j) (matrixInProof_886 κ a b)
+    have := d.rationalMapDegreeDefect_mul (hw j) (matrixInProof_488 (κ := κ) j) (matrixInProof_886 κ a b)
     rw [← hm, hk, matrixIdentity_1119 G j.isLt.le] at this
     linarith
   have h2 : ∀ i : Fin b, d.rationalMapDegreeDefect (subInProof_134 G (Fin.natAdd a i : ℕ)) (matrixInProof_488 (κ := κ) (Fin.natAdd a i)) =
@@ -174,7 +174,7 @@ theorem matrixIdentity_1343 {a b : ℕ} {G : A.M.Sub (Fin (a + b) × κ)} (hG : 
       rfl
     have hk := submoduleSystemSub_35 G (Fin.natAdd a i)
     simp only [Fin.val_natAdd] at hk ⊢
-    have := d.submoduleSystemEqSub_2 (hw (a + i)) (matrixInProof_488 (κ := κ) i) (matrixInProof_771 κ a b)
+    have := d.rationalMapDegreeDefect_mul (hw (a + i)) (matrixInProof_488 (κ := κ) i) (matrixInProof_771 κ a b)
     rw [← hm, hk, matrixIdentity_1236 G (i : ℕ)] at this
     linarith
   have t1 : ∑ j : Fin a, (d.rationalMapDegreeDefect (subInProof_134 G j) (matrixInProof_886 κ a b) -

@@ -440,12 +440,12 @@ theorem arithmeticLeRfl_3 (resInProof_18 : SubringSubmoduleCondition) (resInProo
   rw [Arithmetic.ScaleRegime.iffSubIffSubring] at prodMulDistribHprod hproj
   have eqvInProof_55 : ∀ p, Eqv ((Y p).up n) := fun p g E hE => (hY p).1 g _ (hE.comp (polynomialIdentityZMod hj))
   have hJ2 : s.J ≤ s.J ^ 2 := le_self_pow₀ (hL.logBound_2.trans hL.J) two_ne_zero
-  have hLamEqDivEqMulInv : s.lam ^ 138 ≤ s.J := (hL.derivIdealSheafIterate_pow_le (by have := K.hBeBound; omega)).trans ok.2.2.1
+  have hLamEqDivEqMulInv : s.lam ^ 138 ≤ s.J := (hL.lam_pow_le_lam_pow (by have := K.hBeBound; omega)).trans ok.2.2.1
   have h3 : R + s.lam * sumIffAeval s ^ 2 + 2 ≤ s.lam ^ 3 := by
     linarith [hL.lamBound_10, hL.lamBound_7 (show 2 < 3 by omega), hL.oneLeLam 2]
   have hti : s.tiImpl 3 ≤ s.tiImpl 1 := hL.powLePowOfLeOneInvPosLe_2 (by omega)
   have hToNNRealEqBy_4 := hL.oneBound_14 3
-  have key : ∀ V, MatrixPosCardBitsData s n 10 V → (∀ ω, |(V ω : ℝ)| ≤ s.logHeightLeFinrank_2 n 10 k) →
+  have key : ∀ V, MatrixPosCardBitsData s n 10 V → (∀ ω, |(V ω : ℝ)| ≤ s.powAddTwo n 10 k) →
       ∃ u, IsRat d u (R + s.lam * sumIffAeval s ^ 2 + 2) (B + s.lam ^ 138) ∧
         Arithmetic.ScaleRegime.RedAlgebraMapMapAlgebraMapOnFunData 𝒮 (ς + 2 * s.tiImpl 1) (e + δ + 4) u (fun p => (Y p).up n) V := by
     intro V elimSym_2 hV
@@ -463,8 +463,8 @@ theorem arithmeticLeRfl_3 (resInProof_18 : SubringSubmoduleCondition) (resInProo
     have finsuppSingle_53 : Arithmetic.ScaleRegime.MatrixDerivationCondition s Q := by
       have hPowEqLeTrans_16 := (resInProof_19 hs).2.2.2.2.2.2.2
       have hAevalGtElim : (0 : ℝ) < Q := by exact_mod_cast NeZero.pos Q
-      have differentiableOnEqExp : Real.log Q ≤ Real.log (size n s 0) := Real.log_le_log hAevalGtElim (by exact_mod_cast hQ)
-      have hAlgebraMapNeZero : 0 ≤ Real.log Q := Real.log_nonneg (by exact_mod_cast NeZero.one_le)
+      have argumentInProof_397 : Real.log Q ≤ Real.log (size n s 0) := Real.log_le_log hAevalGtElim (by exact_mod_cast hQ)
+      have argumentInProof_405 : 0 ≤ Real.log Q := Real.log_nonneg (by exact_mod_cast NeZero.one_le)
       have hn : (1 : ℝ) ≤ n := by exact_mod_cast hs.order
       unfold Arithmetic.ScaleRegime.MatrixDerivationCondition
       nlinarith
@@ -472,7 +472,7 @@ theorem arithmeticLeRfl_3 (resInProof_18 : SubringSubmoduleCondition) (resInProo
     rw [show 3 * 2 + 11 = 17 from rfl] at hv₁
     obtain ⟨w, hw, -, hZModIdentity⟩ := hproj s ok 𝒮 V' v₁ _ _
         (fun p => b p ⊞₂ s.lamIdentity • entropyFiltration (𝒮 p).W (mvPolynomialPolynomial_2 (x ∘ Z) V')) hLocIdentity_20 hv₁
-      (by linarith) (by linarith [hL.derivIdealSheafIterate_pow_le (show 17 ≤ 138 by omega)])
+      (by linarith) (by linarith [hL.lam_pow_le_lam_pow (show 17 ≤ 138 by omega)])
     rw [show 30 * 3 + 47 = 137 from rfl] at hw
     have lift : Arithmetic.ScaleRegime.RedAlgebraMapMapAlgebraMapOnFunData 𝒮 (ς + 2 * s.tiImpl 1) (e + δ + 4) w (fun p => (Y p).up n) V' := by
       refine EvalGtNcardCondition.mono ((hper.depGt hZModIdentity_2).depGt hZModIdentity) (by linarith) ?_
@@ -502,11 +502,11 @@ theorem arithmeticLeRfl_3 (resInProof_18 : SubringSubmoduleCondition) (resInProo
     · have back : moveVar g⁻¹ V' = V := funext fun ω => congrArg V (g.1.symm_apply_apply ω)
       simpa only [back] using lift.g eqvInProof_55 hLocIdentity_20 g⁻¹
   refine ⟨?_, key⟩
-  have : NeZero (s.logHeightLeFinrank_2 n 10 k) := ⟨by have := s.leAddLeftLamIdentityLe n 10 k; omega⟩
+  have : NeZero (s.powAddTwo n 10 k) := ⟨by have := s.leAddLeftLamIdentityLe n 10 k; omega⟩
   have elimSym_2 := (Arithmetic.ScaleRegime.iffSubIffSubring.1 (Arithmetic.ScaleRegime.coordBound (C₀ := 10) n le_rfl)) s
       ok k 0 hk1Impl
   obtain ⟨u, hu, lift⟩ := key _ elimSym_2 fun ω => by
-    have := ZMod.val_lt (coordVar (s.logHeightLeFinrank_2 n 10 k) 0 ω)
+    have := ZMod.val_lt (coordVar (s.powAddTwo n 10 k) 0 ω)
     rw [lieLeNorm, abs_of_nonneg (by positivity)]
     exact_mod_cast this.le
   choose E₀ distInProof_12 using Arithmetic.ScaleRegime.iffSubIffSubring.1 Arithmetic.ScaleRegime.arithmeticSubIff_6 s ok elimSym_2

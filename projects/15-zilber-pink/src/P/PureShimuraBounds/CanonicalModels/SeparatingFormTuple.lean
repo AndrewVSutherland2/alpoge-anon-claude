@@ -186,7 +186,7 @@ theorem SeparatingFormTuple.vEqZero (S : SeparatingFormTuple D M w z) (cn : Auto
   field_simp
   linear_combination -(mul_left_cancel₀ (pow_ne_zero _ j0Impl) e1)
 omit c in
-theorem analyticAtMatrix_2 {r' k : ℕ} {u : _ → Option (Fin r) → ℂ} {θ : _ → Fin r' → ℂ} (subIsSymm : AlgebraicCoordinates.K.IsSymmSubCondition M w z (valuationSubringInProof_3 j) u some) (finsuppStrictBound : 0 < w)
+theorem analyticAtMatrix_2 {r' k : ℕ} {u : _ → Option (Fin r) → ℂ} {θ : _ → Fin r' → ℂ} (subIsSymm : AlgebraicCoordinates.K.IsSymmSubCondition M w z (valuationSubringInProof_3 j) u some) (argumentInProof_399 : 0 < w)
     (it : ∀ k f, D.subringInProof_4 M (w * k) f → Int D.X Set.univ k f z) (subringInProof_505 : ∀ i, D.subringInProof_4 M k (θ · i)) (T) (t : submoduleResidueField T)
     (s : ∀ i, polynomialMvPolynomial_6 D.X (Sum.elim (fun o => w * valuationSubringInProof_3 j o) fun _ => k) (fun y => Sum.elim (u y) (θ y)) (X (.inl (some i))) ∈ T) (x) : x ∈ T := by
   have cardSubmodule := isWeightedHomogeneous_X ℂ (Sum.elim (fun o : Option (Fin r) => w * valuationSubringInProof_3 j o) fun _ : Fin r' => k)
@@ -202,7 +202,7 @@ theorem analyticAtMatrix_2 {r' k : ℕ} {u : _ → Option (Fin r) → ℂ} {θ :
     · simp only [eval_X, Sum.elim_inl, subIsSymm.eq]
       exact it _ _ (subIsSymm.isHomogeneousIdentity o)
   | inr i =>
-    refine subringIdentity_3 t finsuppStrictBound ?_
+    refine subringIdentity_3 t argumentInProof_399 ?_
     rw [← map_pow (polynomialMvPolynomial_6 D.X _ _)]
     refine tMembership_2 (a := w) (k := k) (g := fun i : Fin r => (X (Sum.inl (some i)) : MvPolynomial (Option (Fin r) ⊕ Fin r') ℂ))
       x1 ?_ ?_ t s

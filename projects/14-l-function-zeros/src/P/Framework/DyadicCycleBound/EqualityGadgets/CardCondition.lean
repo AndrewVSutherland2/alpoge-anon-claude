@@ -44,7 +44,7 @@ lemma existsCardSubmoduleCompletion {g : (V → Λ ⊕ U₀ → 𝓦.W) → subm
     fun v c (w : Λ ⊕ U ⊕ (P × Fin z ⊕ Fin z) → 𝓦.W) => op v c (w ∘ Sum.elim (Sum.map id .inl)
         (.inr ∘ .inr)),
     fun v c => TensorClass.comp (h1 v c) _, ?_, fun x => ?_⟩
-  · calc _ ≤ ∑ v, (card U₀ + (subgroupEquivEval (lv v) + subgroupEquivEval (op v · ≠ 1))) := sum_le_sum fun v _ => by
+  · calc _ ≤ ∑ v, (card U₀ + (countSatisfying (lv v) + countSatisfying (op v · ≠ 1))) := sum_le_sum fun v _ => by
           simp only [inlIdentity_13, Sum.elim_inl, Sum.elim_inr, ← add_assoc]; gcongr
           · exact (depLePow e fun u ⟨u₀, hu⟩ => ⟨u₀, trivial, hu⟩).trans (by simp)
           · exact candLe fun c hc h' => hc (funext fun w => by simp [h'])
@@ -93,9 +93,9 @@ lemma cardBound_3 {P₀ : Type} [Fintype P₀] {flagInProof_3 : P₀ → Bool �
   obtain ⟨r, nn, hr, hn, hq, hg⟩ := hc (Σ p, Fin (al p)) (fun j => flagInProof_3 j.1 false) (fun j =>
       flagInProof_3 j.1 true)
   simp only [Fintype.card_sigma, Fintype.card_fin] at hr hn hg
-  have hdegImpl : ∀ b, ∑ u, subgroupEquivEval (fun j : Σ p, Fin (al p) => flagInProof_3 j.1 b = u) ^ 2 ≤ h * ∑ p, al p ^ 2 :=
+  have hdegImpl : ∀ b, ∑ u, countSatisfying (fun j : Σ p, Fin (al p) => flagInProof_3 j.1 b = u) ^ 2 ≤ h * ∑ p, al p ^ 2 :=
       fun b => by
-    have e1 : ∀ u, subgroupEquivEval (fun j : Σ p, Fin (al p) => flagInProof_3 j.1 b = u) = ∑ p with flagInProof_3 p b = u, al p :=
+    have e1 : ∀ u, countSatisfying (fun j : Σ p, Fin (al p) => flagInProof_3 j.1 b = u) = ∑ p with flagInProof_3 p b = u, al p :=
         fun u => by
       rw [sumIdentity_17, Fintype.sum_sigma, sum_filter]
       exact sum_congr rfl fun p _ => by by_cases hp : flagInProof_3 p b = u <;> simp [hp]

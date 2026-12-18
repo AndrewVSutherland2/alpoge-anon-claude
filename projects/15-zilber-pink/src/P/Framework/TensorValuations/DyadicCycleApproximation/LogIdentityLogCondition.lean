@@ -11,13 +11,13 @@ open Finset
 namespace ArithmeticProofFramework.ForAllDataTranscendentalCondition.OffDiagOneLtTwoTheory
 open GridTensorNetworks
 
-variable {Λ : Type} [Fintype Λ] [DecidableEq Λ] {κ h k n u J β : ℕ} {pos : Λ → EuclideanPlane} {hm : mvPolynomialMatrix κ → Λ}
-  {L : Fin 3 → (weierstrassCurveSubmodule → Fin (2 ^ u)) → ℚ} {H : ℝ}
+variable {Λ : Type} [Fintype Λ] [DecidableEq Λ] {κ h k n u J β : ℕ} {pos : Λ → EuclideanPlane} {hm : BoundaryEdge κ → Λ}
+  {L : Fin 3 → (CellLeg → Fin (2 ^ u)) → ℚ} {H : ℝ}
 
-def LogIdentityLogCondition (u J : ℕ) (L : Fin 3 → (weierstrassCurveSubmodule → Fin (2 ^ u)) → ℚ) (H : ℝ) : Prop :=
+def LogIdentityLogCondition (u J : ℕ) (L : Fin 3 → (CellLeg → Fin (2 ^ u)) → ℚ) (H : ℝ) : Prop :=
   ∀ (k : ℕ) (τ : Fin 3 → ℕ), τ 0 ≤ k →
-    ∃ (R : Fin (u * k + 1) → (weierstrassCurveSubmodule → Fin k → Fin (2 ^ u)) → ℚ) (sz : Fin (u * k + 1) → Fin 4 → ℕ),
-      expIntegral L k τ = ∑ P, R P ∧ ∀ P, (∀ i, 0 < sz P i) ∧
+    ∃ (R : Fin (u * k + 1) → (CellLeg → Fin k → Fin (2 ^ u)) → ℚ) (sz : Fin (u * k + 1) → Fin 4 → ℕ),
+      tensorTermByCounts L k τ = ∑ P, R P ∧ ∀ P, (∀ i, 0 < sz P i) ∧
         MaxConditionCondition (H ^ k) (R P) (logIdentity loadInProof fun i => Fin (sz P i)) ∧
         ∑ z, |(R P z : ℝ)| ≤ H ^ k ∧
         ∑ i, Real.log (sz P i) ≤
@@ -29,13 +29,13 @@ theorem pushIdentity_4 [Nontrivial Λ] (hpos : Function.Injective pos) (hh : 0 <
     (hβ : (3 / 2 * κ ^ 2 + 13 * κ) * Real.log 2 + 1 ≤ β) (hk : 100 * (h * k) ≤ 101 * n)
     (hE : #(univ : Finset Λ).offDiag ≤ n) {τ : Fin 1 → GeneratorsCondition (κ * h) k}
     (hτ : τ ∈ comapBoundZeroLeOneLe (κ * h) k 1 (k * (κ * h) ^ 2 / 100 + 1) (k * (κ * h) ^ 2 / 100 + 1)) :
-    ∃ R : (LamDenseIsDenseLamData (κ * h) → Fin (u * k + 1)) → (mvPolynomialMatrix (κ * h) → Fin k → Fin (2 ^ u)) → ℚ,
+    ∃ R : (GridCell (κ * h) → Fin (u * k + 1)) → (BoundaryEdge (κ * h) → Fin k → Fin (2 ^ u)) → ℚ,
       elimEqMatrix L (τ 0) = ∑ P, R P ∧
       ∀ P, MaxConditionCondition ((H ^ k) ^ (κ * h) ^ 2) (push (hm ∘ existsTop) (R P)) (tensorPower n (tensorPower β (expLenUniv pos u))) ∧
         ∀ x, |(R P x : ℝ)| ≤ (H ^ k) ^ (κ * h) ^ 2 := by
-  choose R sz hR using fun s : LamDenseIsDenseLamData (κ * h) => hH k (fun c => τ 0 s c) (Fin.is_le _)
-  refine ⟨fun P => algebraMapIdentity_15 fun s => R s (P s),
-    (congrArg algebraMapIdentity_15 (funext fun s => (hR s).1)).trans (algPolynomialGt _),
+  choose R sz hR using fun s : GridCell (κ * h) => hH k (fun c => τ 0 s c) (Fin.is_le _)
+  refine ⟨fun P => gridContraction fun s => R s (P s),
+    (congrArg gridContraction (funext fun s => (hR s).1)).trans (algPolynomialGt _),
     fun P => ⟨?_, fun x => ?_⟩⟩
   · refine (pushExistsTop_2 hpos hcoImpl _ _ (fun s => ((hR s).2 (P s)).1)
       (fun s => ((hR s).2 (P s)).2.1) (by omega) (m := n * β) ?_).leRfl_5 (ofIsomorphicEquiv _ n β).1
@@ -49,8 +49,8 @@ theorem pushIdentity_4 [Nontrivial Λ] (hpos : Function.Injective pos) (hh : 0 <
     push_cast
     nlinarith [mul_le_mul_of_nonneg_left hEImpl hu0,
       mul_le_mul_of_nonneg_left hβ (mul_nonneg hu0 (Nat.cast_nonneg n))]
-  · calc |(algebraMapIdentity_15 (fun s => R s (P s)) x : ℝ)| ≤ ∏ s, ∑ z, |(R s (P s) z : ℝ)| := sumBound_25 _ x
-      _ ≤ ∏ _s : LamDenseIsDenseLamData (κ * h), H ^ k :=
+  · calc |(gridContraction (fun s => R s (P s)) x : ℝ)| ≤ ∏ s, ∑ z, |(R s (P s) z : ℝ)| := sumBound_25 _ x
+      _ ≤ ∏ _s : GridCell (κ * h), H ^ k :=
         prod_le_prod₀ (fun _ _ => sum_nonneg fun _ _ => abs_nonneg _)
           fun s _ => ((hR s).2 (P s)).2.2.1
       _ = _ := by simp
@@ -71,7 +71,7 @@ theorem pushEvalIdentity_2 [Nontrivial Λ] (hpos : Function.Injective pos) (hh :
     powerSeriesExpand L hL (κ * h) k 1 (k * (κ * h) ^ 2 / 100 + 1) (k * (κ * h) ^ 2 / 100 + 1) θ
   choose R hR using fun τ : comapBoundZeroLeOneLe (κ * h) k 1 _ _ =>
     pushIdentity_4 hpos hh hcoImpl hu hJ0Impl hJImpl hH hβ hk hE τ.2
-  refine ⟨_ × (LamDenseIsDenseLamData (κ * h) → Fin (u * k + 1)), inferInstance,
+  refine ⟨_ × (GridCell (κ * h) → Fin (u * k + 1)), inferInstance,
     fun i x => R i.1 i.2 fun e => r e (fun j => x (hm (existsTop e)) j (existsTop e)) 0, fun _ => θ₁,
     fun x => Z fun e => r e fun j => x (hm (existsTop e)) j (existsTop e), ?_,
     fun i => ⟨?_, fun _ => (hR i.1).2 i.2 |>.2 _⟩,
@@ -79,7 +79,7 @@ theorem pushEvalIdentity_2 [Nontrivial Λ] (hpos : Function.Injective pos) (hh :
   · norm_cast
     rw [Fintype.card_prod, Fintype.card_coe]
     exact Nat.mul_le_mul ((card_le_univ _).trans_eq (by simp)) (by simp)
-  · exact (MaxCondition.sub' (fun _ (w : Fin n → mvPolynomialMatrix κ → Fin (2 ^ u)) e => r e (fun j => w j (existsTop e)) 0)
+  · exact (MaxCondition.sub' (fun _ (w : Fin n → BoundaryEdge κ → Fin (2 ^ u)) e => r e (fun j => w j (existsTop e)) 0)
       fun _ => rfl).leMulOfOneLeRightZeroLeOne ((hR i.1).2 i.2).1
   · have h1 := hZImpl fun e => r e fun j => x (hm (existsTop e)) j (existsTop e)
     rw [one_mul, ← sum_coe_sort (s := comapBoundZeroLeOneLe (κ * h) k 1 _ _)] at h1

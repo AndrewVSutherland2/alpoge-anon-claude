@@ -397,13 +397,13 @@ theorem matrixCardSized {d d' N g : ℕ} {h : ℝ} {w : Fin N → Fin 2 → ℤ}
         _ ≤ 1 + 1 := add_le_add (hX _) (by simpa using h3)
         _ ≤ exp h := by linarith
 
-private theorem addBound_9 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b := by
+private theorem addBound_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b := by
   have h1 : b < (b + 2) ^ (b + 2) := by
     calc b < b + 2 := by omega
       _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
   exact (h1.trans_le (hG.2 b)).le
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) (b k j : ℕ) : G^[k] b ≤ G^[k + j] b := by
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b k j : ℕ) : G^[k] b ≤ G^[k + j] b := by
   induction j with
   | zero => simp
   | succ j ih =>

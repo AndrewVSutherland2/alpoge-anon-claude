@@ -66,10 +66,10 @@ def DepPrimesCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : Arake
   SubgroupEquivSubmoduleCondition Z pt (depInProof_8 K dep τ u) ((K.Q : ℝ) ^ 15 * p) ((K.Q : ℝ) ^ 15 * δ)
 def DepPrimesCondition_4 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
   K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → R.DepLamCondition q m ∧
-  (∀ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g (R.Z ∘ Sum.inl)) (R.Z ∘ Sum.inl) K.π → dist (g • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) ≤ m * (3 * K.erImpl 60)) ∧
+  (∀ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g (R.Z ∘ Sum.inl)) (R.Z ∘ Sum.inl) K.π → dist (g • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) ≤ m * (3 * K.erImpl 60)) ∧
   LogDistCondition K q (R.mvPolynomialEqAeval q m)
 def DepPrimesCondition_2 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
-  K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ) (g : subgroupEquiv),
+  K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ) (g : mixedRenamingGroup),
   subalgebraMvPolynomial (submoduleInProof_21 g R.Z) (eNNRealIdentity (depInProof_8 K dep τ (((q : ℕ) : ℤ) ^ m)) R.Z) (K.π / 4) → UnivFilterCondition.LeadInlCarrier K.S R.I R.F g⁻¹ (10 * K.π) 1
 def DepPrimesCondition_5 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
   K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m →
@@ -84,11 +84,11 @@ def DepPrimesCondition_6 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : Ara
   K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → ∀ ω : ι → ℝ≥0, (∀ l, ω l = τ l ∨ ω l = 0) → R.LocalBoxSumDefectDepCondition q ω →
   MatrixDepCondition K q (R.mvPolynomialEqAeval q m) R.F ω (R.subInProof_19 q m ω)
 def DepPrimesCondition_8 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
-  K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → ∀ (ω : ι → ℝ≥0) (z : ι → ℤ) (g : subgroupEquiv), (∀ l, ω l ≠ τ l → z l = 0) →
+  K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → ∀ (ω : ι → ℝ≥0) (z : ι → ℤ) (g : mixedRenamingGroup), (∀ l, ω l ≠ τ l → z l = 0) →
   subalgebraMvPolynomial (submoduleInProof_21 g R.Z) (eNNRealIdentity (depInProof_11 K dep τ z) R.Z) K.π → Real.log (q : ℕ) * dist (g • R.subInProof_19 q m ω) (R.subInProof_19 q m ω) ≤ K.erImpl 10 * K.J
 def DepPrimesCondition_10 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
   K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → (∀ l, τ l * K.J ≤ (m * rangeInclusion K τ l : ℕ) * Real.log (q : ℕ) ∧
-    (m * rangeInclusion K τ l : ℕ) * Real.log (q : ℕ) ≤ 2 * K.J) ∧ ∃ mv : (ι → ℤ) → subgroupEquiv, mv 0 = 1 ∧
+    (m * rangeInclusion K τ l : ℕ) * Real.log (q : ℕ) ≤ 2 * K.J) ∧ ∃ mv : (ι → ℤ) → mixedRenamingGroup, mv 0 = 1 ∧
   ∀ z, ExpLogCondition K q (fun l => m * rangeInclusion K τ l) z →
     subalgebraMvPolynomial (submoduleInProof_21 (mv z) R.Z) (eNNRealIdentity (depInProof_11 K dep τ z) R.Z) K.π ∧ subalgebraMvPolynomial (submoduleInProof_21 (mv z) R.F) (G.finrankIdentity dep z R.F) K.π
 def DepStdCondition_3 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),

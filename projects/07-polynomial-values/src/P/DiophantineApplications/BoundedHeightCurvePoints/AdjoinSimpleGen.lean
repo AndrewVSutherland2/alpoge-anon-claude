@@ -313,7 +313,7 @@ lemma polynomialIdentity_2 (elim : CharZeroMvPolynomialCondition_15 G) {m g X : 
       exact hb n
     have hEMembership_3 : ht finrankEqLinearMap ≤ 7 * (X : ℝ) ^ 5 * (1 + h) := by
       refine (logBound_39 hn haE b finrankEqLinearMap hrel).trans ?_
-      have differentiableOnEqExp : Real.log n ≤ X := (Real.log_le_sub_one_of_pos (by exact_mod_cast hn)).trans (by linarith)
+      have argumentInProof_397 : Real.log n ≤ X := (Real.log_le_sub_one_of_pos (by exact_mod_cast hn)).trans (by linarith)
       have hs : ∑ i ∈ Finset.range n, ht (b i / a) ≤ n * (6 * (X : ℝ) ^ 4 * (1 + h)) := by
         refine (Finset.sum_le_card_nsmul _ _ (6 * (X : ℝ) ^ 4 * (1 + h)) fun i _ ↦
           (Corollaries.logBound_11 _ _).trans (by linarith [hb i, ha'])).trans ?_
@@ -349,7 +349,7 @@ lemma polynomialIdentity_2 (elim : CharZeroMvPolynomialCondition_15 G) {m g X : 
           have e3Impl : (1 : ℝ) ≤ (X : ℝ) ^ 5 := hAlgebraMapIdentity_10.trans e2
           linarith [algebraMapRatFunc_6 i]
 
-lemma algebraicClosureLePow (hG : ValuationCondition G) (elim : CharZeroMvPolynomialCondition_15 G) : ∀ (m g : ℕ) (h : ℝ) (I : Set (MvPolynomial (Fin m) ℤ)),
+lemma algebraicClosureLePow (hG : IsGrowthFunction G) (elim : CharZeroMvPolynomialCondition_15 G) : ∀ (m g : ℕ) (h : ℝ) (I : Set (MvPolynomial (Fin m) ℤ)),
     m ≤ g → 0 ≤ h → (∀ f ∈ I, SizedImpl g h f) → (∃ u : Fin m → AlgebraicClosure ℚ, AevalCondition_5 I u) →
       ∃ u : Fin m → AlgebraicClosure ℚ, AevalCondition_5 I u ∧ finrank ℚ (adjoin ℚ (Set.range u)) ≤ G^[3 * m + 1] g ∧
         ∀ i, adjoinSimpleGen_5 (u i) ≤ G^[3 * m + 1] g * (1 + h) := by
@@ -360,29 +360,29 @@ lemma algebraicClosureLePow (hG : ValuationCondition G) (elim : CharZeroMvPolyno
     obtain ⟨u, hu⟩ := hz
     refine ⟨u, hu, ?_, fun i ↦ i.elim0⟩
     rw [Set.range_eq_empty, adjoin_empty, IntermediateField.finrank_bot]
-    have := hG.addLeMax (3 * 0 + 1) g
+    have := hG.add_le_iterate (3 * 0 + 1) g
     omega
   | succ m ih =>
     intro g h I hm hh hS hz
     have honeImpl : 1 ≤ G^[3 * (m + 1) + 1] g := by
-      have := hG.addLeMax (3 * (m + 1) + 1) g
+      have := hG.add_le_iterate (3 * (m + 1) + 1) g
       omega
     by_cases hNeInProof : ∃ f ∈ I, f ≠ 0
     · have hX : G^[3 * m + 1] (G g) = G^[3 * m + 2] g := (Function.iterate_succ_apply G (3 * m + 1) g).symm
-      have hSubmoduleSubfieldIdentity_2 : G g ≤ G^[3 * m + 1] (G g) := hG.bLePow _ _
-      obtain ⟨v, hvImpl, hdegImpl, hFinrankIdentity⟩ := polynomialIdentity_2 G elim (X := G^[3 * m + 1] (G g)) hm hSubmoduleSubfieldIdentity_2 (hG.valuationStrictBound_2 g).le hh hS hNeInProof hz
-        fun h' I' hh' hS' hz' ↦ ih (G g) h' I' (by have := (hG.valuationStrictBound_2 g).le; omega) hh' hS' hz'
+      have hSubmoduleSubfieldIdentity_2 : G g ≤ G^[3 * m + 1] (G g) := hG.le_iterate _ _
+      obtain ⟨v, hvImpl, hdegImpl, hFinrankIdentity⟩ := polynomialIdentity_2 G elim (X := G^[3 * m + 1] (G g)) hm hSubmoduleSubfieldIdentity_2 (hG.lt_apply g).le hh hS hNeInProof hz
+        fun h' I' hh' hS' hz' ↦ ih (G g) h' I' (by have := (hG.lt_apply g).le; omega) hh' hS' hz'
       rw [hX] at hdegImpl hFinrankIdentity
-      have hGDivisibility : G^[3 * m + 2] g * g ≤ G^[3 * m + 3] g := hG.mulLeMax le_rfl (hG.bLePow _ _)
-      have h2 : G^[3 * m + 2] g + G^[3 * m + 2] g ≤ G^[3 * m + 3] g := hG.add_memInProof le_rfl le_rfl
+      have hGDivisibility : G^[3 * m + 2] g * g ≤ G^[3 * m + 3] g := hG.mul_le_iterate_succ le_rfl (hG.le_iterate _ _)
+      have h2 : G^[3 * m + 2] g + G^[3 * m + 2] g ≤ G^[3 * m + 3] g := hG.add_le_iterate_succ le_rfl le_rfl
       have h6Impl : 6 ≤ G^[3 * m + 3] g := by
         have := hG.up (hG.powBoundInProof_7 g) (by omega : 2 ≤ 3 * m + 3)
         omega
-      have hpowImpl : (G^[3 * m + 2] g + G^[3 * m + 2] g) ^ 6 ≤ G^[3 * (m + 1) + 1] g := hG.derivIdealSheafIterate_pow_le h2 h6Impl
-      refine ⟨v, hvImpl, hdegImpl.trans (hGDivisibility.trans (hG.powLeSize (by omega) le_rfl)), fun i ↦ (hFinrankIdentity i).trans ?_⟩
+      have hpowImpl : (G^[3 * m + 2] g + G^[3 * m + 2] g) ^ 6 ≤ G^[3 * (m + 1) + 1] g := hG.pow_le_iterate_succ h2 h6Impl
+      refine ⟨v, hvImpl, hdegImpl.trans (hGDivisibility.trans (hG.iterate_mono (by omega) le_rfl)), fun i ↦ (hFinrankIdentity i).trans ?_⟩
       have hr : (13 : ℝ) * (G^[3 * m + 2] g : ℝ) ^ 5 ≤ G^[3 * (m + 1) + 1] g := by
         have h1 : (1 : ℝ) ≤ G^[3 * m + 2] g := by
-          have := hG.addLeMax (3 * m + 2) g
+          have := hG.add_le_iterate (3 * m + 2) g
           exact_mod_cast (by omega : 1 ≤ G^[3 * m + 2] g)
         have hc : ((G^[3 * m + 2] g + G^[3 * m + 2] g) ^ 6 : ℕ) ≤ (G^[3 * (m + 1) + 1] g : ℝ) := by
           exact_mod_cast hpowImpl
@@ -413,7 +413,7 @@ lemma sizedMvPolynomial_3 {σ τ : Type} (e : σ ≃ τ) {g : ℕ} {h : ℝ} {P 
 end MvPolynomialCardCondition_15
 
 open MvPolynomialCardCondition_15 in
-theorem hcardCard_5 (G G' : ℕ → ℕ) (hG : ClosedConditionDimCondition 1 G G') (facts : Curves.NumberFieldIntermediateField G) (elim : CharZeroMvPolynomialCondition_15 G) :
+theorem hcardCard_5 (G G' : ℕ → ℕ) (hG : JumpLift 1 G G') (facts : Curves.NumberFieldIntermediateField G) (elim : CharZeroMvPolynomialCondition_15 G) :
     MvPolynomialCardCondition_15 G' := by
   intro g h σ _ I hcard hh hS hz
   classical
@@ -446,14 +446,14 @@ theorem hcardCard_5 (G G' : ℕ → ℕ) (hG : ClosedConditionDimCondition 1 G G
     have hsq : 3 * g + 3 ≤ (g + 2) ^ (g + 2) :=
       (by nlinarith : 3 * g + 3 ≤ (g + 2) ^ 2).trans (Nat.pow_le_pow_right (by omega) (by omega))
     have hPowEqLeTrans_5 : 3 * m + 3 ≤ G^[99] g :=
-      (by omega : 3 * m + 3 ≤ 3 * g + 3).trans (hsq.trans ((hFInProof.2 g).trans (hFInProof.powLeSize (i := 1) (j := 99) (by omega) le_rfl)))
+      (by omega : 3 * m + 3 ≤ 3 * g + 3).trans (hsq.trans ((hFInProof.2 g).trans (hFInProof.iterate_mono (i := 1) (j := 99) (by omega) le_rfl)))
     have := hG.2 g
     rw [Function.iterate_one] at this
-    exact (hFInProof.powLeSize hk le_rfl).trans ((hFInProof.powLeJump_2 (hPowEqLeTrans_5.trans' le_rfl)).trans this)
-  have hN1 : 1 + N ≤ G^[3 * m + 2] g := hFInProof.add_memInProof (by have := hFInProof.addLeMax (3 * m + 1) g; omega) le_rfl
+    exact (hFInProof.iterate_mono hk le_rfl).trans ((hFInProof.powLeJump_2 (hPowEqLeTrans_5.trans' le_rfl)).trans this)
+  have hN1 : 1 + N ≤ G^[3 * m + 2] g := hFInProof.add_le_iterate_succ (by have := hFInProof.add_le_iterate (3 * m + 1) g; omega) le_rfl
   have encodeInProof_9 : G N = G^[3 * m + 2] g := (Function.iterate_succ_apply' G (3 * m + 1) g).symm
-  have hprodImpl : G N * (1 + N) ≤ G' g := (hFInProof.mulLeMax (encodeInProof_9.le) hN1).trans (lamTop _ le_rfl)
-  have hNN : N * N ≤ G' g := (hFInProof.mulLeMax le_rfl le_rfl).trans (lamTop _ (by omega))
+  have hprodImpl : G N * (1 + N) ≤ G' g := (hFInProof.mul_le_iterate_succ (encodeInProof_9.le) hN1).trans (lamTop _ le_rfl)
+  have hNN : N * N ≤ G' g := (hFInProof.mul_le_iterate_succ le_rfl le_rfl).trans (lamTop _ (by omega))
   have hUnivGtGood_2 : N ≤ G' g := lamTop _ (by omega)
   refine ⟨E, inferInstance, inferInstance, subInProof_14, ⟨hd.trans hUnivGtGood_2, ?_⟩, ?_, fun i ↦ ?_⟩
   · have hdisc := (facts E).1 (Set.range subInProof_14) (N * (1 + h)) (intermediateFieldEqTop_6 u) (by positivity)

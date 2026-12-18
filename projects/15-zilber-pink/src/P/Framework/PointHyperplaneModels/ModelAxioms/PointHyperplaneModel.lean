@@ -359,7 +359,7 @@ theorem setoidInProof_4 (X : PointHyperplaneModel a) {s t} (h : s ≠ t) : L2Fil
 private theorem Compatible.matrixIdentity_569 (h : Compatible X Y) {u v φ ψ} (fr : frameInProof u v φ ψ) :
     conePairing (X.F u ⊞₂ X.H ψ) (Y.F u ⊞₂ Y.H ψ) = 2 * pairing X Y ∧ conePairing (X.F u ⊞₂ X.H ψ) (Y.F v ⊞₂ Y.H φ) = -(2
       * pairing X Y) := by
-  have P : ∀ {x y z : M.F}, L2Filtration.IsOpposite x y → L2Filtration.PairingsCancelOnSteps y x z → IdealIndRenameBindData x y z := fun o k => o.evalIffAeval k.symm
+  have P : ∀ {x y z : M.F}, L2Filtration.IsOpposite x y → L2Filtration.PairingsCancelOnSteps y x z → ConePairingsCancelAt x y z := fun o k => o.evalIffAeval k.symm
   have hImageMonoIdentity := (X.valueEqZero_32 fr.hIntegrableOnGtRel fr.hValueNeZero_6).symm
   have hRatFuncIdentity := (Y.valueEqZero_32 fr.hIntegrableOnGtRel fr.hValueNeZero_6).symm
   have hUpdateBoundIdentity := (Y.valueEqZero_32 fr.hIntegrableOnGtRel_2 fr.hValueNeZero_3).symm
@@ -371,10 +371,10 @@ private theorem Compatible.matrixIdentity_569 (h : Compatible X Y) {u v φ ψ} (
   have b2Impl := (topConstSmul Y).impTop fr
   have t := h.mvPolynomialEqAeval_3 fr
   have t' := h.mvPolynomialEqAeval_3 fr.symm
-  rw [IdealIndRenameBindData.matrixBound_24 hImageMonoIdentity hRatFuncIdentity (P hImageMonoIdentity a1.2.2.1) (P hImageMonoIdentity a2.2.2.1) (P hImageMonoIdentity a2.2.1) (P hRatFuncIdentity a3.2.2.1) (P hRatFuncIdentity
+  rw [ConePairingsCancelAt.matrixBound_24 hImageMonoIdentity hRatFuncIdentity (P hImageMonoIdentity a1.2.2.1) (P hImageMonoIdentity a2.2.2.1) (P hImageMonoIdentity a2.2.1) (P hRatFuncIdentity a3.2.2.1) (P hRatFuncIdentity
     a4Impl.2.2.1)
       (P hRatFuncIdentity a3.2.1),
-    IdealIndRenameBindData.matrixBound_24 hImageMonoIdentity hUpdateBoundIdentity (P hImageMonoIdentity a1.2.2.1) (P hImageMonoIdentity a2.1) (P hImageMonoIdentity a2.2.2.2) (P hUpdateBoundIdentity b1Impl.1) (P hUpdateBoundIdentity b2Impl.2.2.1)
+    ConePairingsCancelAt.matrixBound_24 hImageMonoIdentity hUpdateBoundIdentity (P hImageMonoIdentity a1.2.2.1) (P hImageMonoIdentity a2.1) (P hImageMonoIdentity a2.2.2.2) (P hUpdateBoundIdentity b1Impl.1) (P hUpdateBoundIdentity b2Impl.2.2.1)
       (P hUpdateBoundIdentity b1Impl.2.2.2)]
   constructor <;> linarith [t.hcoordEachInl, t.hMatrixEqZero_4, t'.hMatrixEqZero_7, t'.HH, t'.hMatrixEqZero_6, t'.HF, t.DifferentiableCondition, t.hMatrixEqZero_5]
 
@@ -436,8 +436,8 @@ theorem setoidIdentity_2 (X : PointHyperplaneModel a) (s) : X.pointFiltration s 
   have o := X.valueEqZero_32 fr.hIntegrableOnGtRel_2 fr.hValueNeZero_3
   have o' := (X.valueEqZero_32 fr.hIntegrableOnGtRel fr.hValueNeZero_6).symm
   rw [(hV X).1, (hV X).2, pointFiltration, ← boxIdentity, ← boxIdentity,
-    IdealIndRenameBindData.hnEq o' (o'.evalIffAeval k'.2.2.1.symm) (o'.evalIffAeval k'.2.2.1.symm), boxMidIdentityEq (X.F _) (X.H _),
-    boxMidIdentityEq (X.H (pointCovector t)), IdealIndRenameBindData.hnEq o (o.evalIffAeval k.2.2.2) (o.evalIffAeval k.2.2.2), xIdentity_53,
+    ConePairingsCancelAt.hnEq o' (o'.evalIffAeval k'.2.2.1.symm) (o'.evalIffAeval k'.2.2.1.symm), boxMidIdentityEq (X.F _) (X.H _),
+    boxMidIdentityEq (X.H (pointCovector t)), ConePairingsCancelAt.hnEq o (o.evalIffAeval k.2.2.2) (o.evalIffAeval k.2.2.2), xIdentity_53,
     xIdentity_53]
   exact ⟨rfl, rfl⟩
 

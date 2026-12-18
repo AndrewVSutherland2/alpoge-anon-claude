@@ -55,10 +55,10 @@ private theorem mvPolynomialNeZero_6 {σ : Type} {n : ℕ} (f : Fin n → σ) :
   have := congrArg (fun P : MvPolynomial σ ℤ => P.coeff 0) h
   simp [coeff_zero_X] at this
 
-private theorem bBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem bBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-private theorem monotoneGtPow_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
+private theorem monotoneGtPow_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [Function.iterate_add_apply]
@@ -324,7 +324,7 @@ theorem liftCondition_21 : LiftCondition_22 := by
   have hS1 : ∑ i, logHeight₁ (x i) ≤ n * Y := by
     simpa using Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => logHeightCons_2 x i
   have hc := finrankBound_15 x
-  have differentiableOnEqExp : Real.log (n + 1) ≤ n + 1 := (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
+  have argumentInProof_397 : Real.log (n + 1) ≤ n + 1 := (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
   have hC := addBound_179 hL hn d
   set C0 : ℝ := (G ((g + 2) ^ 2 + d) : ℝ) with hC0Impl
   set α : ℝ := 1 / ((((g + 2) ^ 2 : ℕ) : ℝ) + 1) with hLogIdentity_17

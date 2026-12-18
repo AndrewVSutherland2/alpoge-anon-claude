@@ -2,7 +2,7 @@ import P.EllipticTranscendence.AuxiliaryFunctionBounds.Arithmetic2
 import P.EllipticTranscendence.IsogenyEstimates.NumberFieldFinrankCondition
 import P.EllipticTranscendence.IsogenyEstimates.NumberFieldPolynomialCondition
 
-namespace Arithmetic.SubTranscendentalCondition.AddSubmonoidTendstoCondition
+namespace Arithmetic.EllipticCurveBounds.AddSubmonoidTendstoCondition
 
 open Corollaries IsogenyEstimates IsogenyEstimates.TranscendenceMethod IsogenyEstimates.F Module
 
@@ -65,4 +65,4 @@ theorem finrankBound_72 {A : ℝ} {B : ℕ} (hA : 1 ≤ A) (hU : NumberFieldFinr
     ((ValuationFilterCondition_2.finrankInlMemInsert A B hA K hU W N hst).imp_left fun h => (Nat.cast_le.2 h).trans_eq (Nat.cast_pow _ _))
     (finrankBound_99 hW hst)
 
-end Arithmetic.SubTranscendentalCondition.AddSubmonoidTendstoCondition
+end Arithmetic.EllipticCurveBounds.AddSubmonoidTendstoCondition

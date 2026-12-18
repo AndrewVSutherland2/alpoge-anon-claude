@@ -32,13 +32,13 @@ theorem proj : SubmoduleTransposeCondition := fun s ζ F R o b r l Q q p p' h =>
     simp only [univIdentity_5] at e n n' ⊢
     exact sMemEval (subringInProof_37 ζ R (finrankEqSubmodule L)) .aevalIff z1Impl z2Impl (e x) (e y) (fun M m => h _ ((subringInProof_37.det m).residueIdentity
       (w _ ((mulLeMax c (le_trans (by omega) (bLePow_2 L))).trans (bLePow_2 _)))
-      (w _ (mulLeMax ((Nat.factorial_le c).trans (isUnitFactorial _)) (derivIdealSheafIterate_pow_le (by omega) (by omega)))))) n n'
+      (w _ (mulLeMax ((Nat.factorial_le c).trans (isUnitFactorial _)) (pow_le_of_le_add_two (by omega) (by omega)))))) n n'
   have g : ∀ x : V r, (ringHomBound Q x).roots.toFinset.card ≤ R := fun x =>
     (Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' _).trans ((natDegreeLeTotalDegree_5 Q x).trans q.asIdealEqP))
   exact le_antisymm (key p' p (fun P a => (h P a).2) (mt n.2 n0) n0 _ (g _) le_rfl) (key p p' (fun P a => (h P a).1) n0 (mt n.2 n0) _ (g _) le_rfl)
 
 theorem mvPolynomialAeval_37 : ContainsSpecialLinearCondition_9 := fun s ζ => by
-  have : ∀ R : ℕ, ∃ c : ℕ, ∀ P : MvPolynomial (Fin s) ℤ, TotalDegreeCondition R P → ‖aeval ζ P‖⁻¹ ≤ c := fun R => by
+  have : ∀ R : ℕ, ∃ c : ℕ, ∀ P : MvPolynomial (Fin s) ℤ, SizeAtMost R P → ‖aeval ζ P‖⁻¹ ≤ c := fun R => by
     obtain ⟨S, -, h⟩ := cardIff_2 (ζ := ζ) (κ := Empty) (R := R) (R' := R + s + 65536) le_add_self (by omega) (by rw [Fintype.card_empty]; omega)
     refine ⟨S.sup fun Q => ⌈‖Q.coeff 0‖⁻¹⌉₊, fun P p => Nat.ceil_le.1 ?_⟩
     simpa only [coeff_zero_C] using Finset.le_sup (f := fun Q : MvPolynomial Empty ℂ => ⌈‖Q.coeff 0‖⁻¹⌉₊) ((h (C (aeval ζ P))).2

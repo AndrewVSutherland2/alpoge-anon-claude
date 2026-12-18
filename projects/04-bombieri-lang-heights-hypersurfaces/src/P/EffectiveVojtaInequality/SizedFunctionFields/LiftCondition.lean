@@ -8,20 +8,20 @@ noncomputable section
 namespace Arithmetic.V.EffectiveForm.Field
 open MvPolynomial
 
-private theorem bLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (n b : ℕ) : b ≤ G^[n] b := by
+private theorem bLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n b : ℕ) : b ≤ G^[n] b := by
   have hle : ∀ c, c ≤ G c := fun c =>
     (Nat.le_add_right c 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 c))
   induction n generalizing b with
   | zero => rfl
   | succ n ih => exact (hle b).trans (by rw [Function.iterate_succ_apply]; exact ih _)
 
-private theorem mulLePow_90 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : g * G g ≤ G^[2] g := by
+private theorem mulLePow_90 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : g * G g ≤ G^[2] g := by
   have hg : g ≤ G g := bLePow_3 hG 1 g
   calc g * G g ≤ (G g + 2) ^ 2 := by nlinarith
     _ ≤ (G g + 2) ^ (G g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G^[2] g := hG.2 (G g)
 
-private theorem boundedDegreeMembership_3 {G : ℕ → ℕ} (hG : ValuationCondition G) {g : ℕ} {ι κ : Type} (s : Finset κ)
+private theorem boundedDegreeMembership_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g : ℕ} {ι κ : Type} (s : Finset κ)
     (b : κ → MvPolynomial ι ℤ) (hs : s.card ≤ g) (hb : ∀ f ∈ s, Bounded (G g) (b f)) :
     Bounded (G^[2] g) (∏ f ∈ s, b f) := by
   have hcard : s.card * G g ≤ G^[2] g :=

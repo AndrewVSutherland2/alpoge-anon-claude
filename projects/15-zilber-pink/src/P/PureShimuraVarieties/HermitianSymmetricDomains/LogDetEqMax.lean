@@ -115,7 +115,7 @@ theorem mvPolynomialIdentity_87 (valueEqZero_48 : ContainsSpecialLinearCondition
 theorem logDetEqMax (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (mkHu : F.CardMvPolynomialCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (wo : MonodromyFramework.SubringMatrixCondition) (disjointCen : AdelicGaloisAction.SubringPderivDivisibilityCondition) (pc : AdelicGaloisAction.submoduleInProof_14) (hk : AdelicGaloisAction.YPairCondition) (valueEqZero_48 : ContainsSpecialLinearCondition_2) (S : EvenAevalIdentityValuationData) : ContainsSpecialLinearSpanCondition S :=
   fun D M w r z Δ A B b E sp starIdentity_2 hA => by
   generalize S.C D = C
-  obtain ⟨-, p, d, finsuppStrictBound, -⟩ := E.pos
+  obtain ⟨-, p, d, argumentInProof_399, -⟩ := E.pos
   obtain ⟨c, -⟩ := addBound_2 D
   have addBound_3 := connectedComponentInSubsetReplace lieInProof_3 lieInProof_6 continuousContinuous comapIdentityConnectedComponentIn
   have wz := AdelicGaloisAction.Ab.injInd lieInProof_3 lieInProof_6 addBound_3
@@ -128,7 +128,7 @@ theorem logDetEqMax (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2)
     fun i n => ⟨n, HeckeWronskians.P.castPosDenPos a2 lieClosure mkHu pc hk p d h ((canonicalHeights D 1).2 1 (canonicalHeightsMulNonneg (D.subMembership 1).one_mem)) i⟩
   have isHomogeneousIdentity : ∀ i, D.subringInProof_4 M (k + 1) fun y => C.θ M y i := fun i =>
     mul_one (k + 1) ▸ (wt.2 1 _).2 ⟨X i, isHomogeneous_X ℂ i, fun y _ => (eval_X i).symm⟩
-  refine ⟨finsuppStrictBound, fun f => idealIffSubmodule sp, w * (1 + k * (c.N + 1)), mvPolynomialIdentity_87 valueEqZero_48 c b E (fun y hy n => ?_) starIdentity_2 hA wt al
+  refine ⟨argumentInProof_399, fun f => idealIffSubmodule sp, w * (1 + k * (c.N + 1)), mvPolynomialIdentity_87 valueEqZero_48 c b E (fun y hy n => ?_) starIdentity_2 hA wt al
     (G := fun (J : Fin (c.N + 1) → _) y => AdelicGaloisAction.pderivDivisibility c (fun i x => C.θ M x (J i)) y ^ (k * w))
     (fun J => subringGtPow (wo D c M _ (fun i x => C.θ M x (J i)) fun i => isHomogeneousIdentity _) _) (fun y hy => ?_) (fun x h I J => ?_) (by ring)⟩
   · obtain ⟨J, hJImpl⟩ := E.imm β hβ y hy

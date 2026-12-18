@@ -141,9 +141,9 @@ theorem aevalIff_56 (hC : CardInjectiveSupportMonomialPrimes) (X : Frame Ω F) (
 theorem unfoldPlaceEq (hC : CardInjectiveSupportMonomialPrimes) (P : PlaceImpl Ω F) (z : F) {f : F} (hf : P.oneLeFinrank 0 f) :
     P.aevalEqZero_4 z 0 f = P.val f := by
   unfold PlaceImpl.aevalEqZero_4
-  rcases eq_or_ne f 0 with rfl | rEqZero
+  rcases eq_or_ne f 0 with rfl | argumentInProof_438
   · simp [PlaceImpl.valuationEqWithZero, PlaceImpl.polynomialMvPolynomial_17]
-  have ho : 0 ≤ P.valuationIdentity f := (P.valuationIdentityIff rEqZero).mp hf
+  have ho : 0 ≤ P.valuationIdentity f := (P.valuationIdentityIff argumentInProof_438).mp hf
   rcases ho.lt_or_eq with h | h
   · simp only [h, ↓reduceIte]
     exact (P.aevalEqC hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2
@@ -334,7 +334,7 @@ theorem unfoldNeZero : PrimeConditionCondition_15 := by
   intro k prodEqZero hH
   unfold AlgebraMapFinrankCondition_2 AlgebraMapCondition_21 GenusExtCondition
   intro L Ω F _ _ _ _ _ _ t ht hg ρ r E η ξ hE K _ _ _ _ hx B hB
-  obtain ⟨⟨hAlgebraMapNeZero, hl⟩, -⟩ := hH L Ω F t ht hg ρ r E η ξ hE
+  obtain ⟨⟨argumentInProof_405, hl⟩, -⟩ := hH L Ω F t ht hg ρ r E η ξ hE
   have ht0Impl : t ≠ 0 := fun h => ht.trans.ne_zero (h ▸ rfl)
   have hclImpl : idealInclusion (algebraMap F K ∘ ![(1 : F), algebraMap Ω F t]) = ringHomBound K t := by
     unfold ringHomBound
@@ -347,7 +347,7 @@ theorem unfoldNeZero : PrimeConditionCondition_15 := by
   have hff : B (ringHomBound K t) (ringHomBound K t) = 0 := by
     have h0 : (finrank Ω⟮E.X.x⟯ F : ℝ) ≠ 0 := by exact_mod_cast finrankNeZero_2 k.aevalEqAlgebraMap E.X
     simpa [h0] using hSLeUniv
-  have hon := hB.aevalEqAlgebraMap F E.X.x rfl E.l (fun q : E.l => q.1) hAlgebraMapNeZero
+  have hon := hB.aevalEqAlgebraMap F E.X.x rfl E.l (fun q : E.l => q.1) argumentInProof_405
   have hlinImpl : ∀ D, B (algebraMapInProof t K E) D = (1 / 3 : ℝ) * (B (idealInclusion (algebraMap F K ∘ fun q : E.l => q.1)) D -
       (E.k : ℝ) * B (ringHomBound K t) D) := by
     intro D

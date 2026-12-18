@@ -13,8 +13,8 @@ open AutomorphicForms.P (mvPolynomialEqSum arithmeticActionMembership)
 open ValInvImpTheory (powIdentity_2 coeffEqSupport finrankEqSubmodule evalGtIdentity traceEqZero)
 variable {F : ℕ → ℕ} {H D : Dt} {φ : Matrix (Fin D.n) (Fin H.n) ℚ} {ψ : Matrix (Fin H.n) (Fin D.n) ℚ} {N : ℕ} {v : FlipCondition D.n ℤ}
 
-theorem continuousLinearMapProj (p : φᵀ * isKillingDistinct D.L ℚ * (φ * ψ) = φᵀ * isKillingDistinct D.L ℚ) (inlInr_2 : 0 < N) (e : v.map (Int.cast : ℤ → ℚ) = (N : ℚ) • (φ * ψ)) {η : memPts D.n}
-    (a : ArithmeticActionCondition_2 D.L D.y₀ η) : D.AddSubmonoidFormIsHomogeneousData ((mulVecLinMatrixIdentity φ).map (isAlgebraicIff η).mulVecLin) N (η.1 * v * η⁻¹.1) := ⟨inlInr_2, fun x => by
+theorem continuousLinearMapProj (p : φᵀ * killingMatrix D.L ℚ * (φ * ψ) = φᵀ * killingMatrix D.L ℚ) (inlInr_2 : 0 < N) (e : v.map (Int.cast : ℤ → ℚ) = (N : ℚ) • (φ * ψ)) {η : memPts D.n}
+    (a : IsAut D.L D.y₀ η) : D.AddSubmonoidFormIsHomogeneousData ((mulVecLinMatrixIdentity φ).map (isAlgebraicIff η).mulVecLin) N (η.1 * v * η⁻¹.1) := ⟨inlInr_2, fun x => by
   rw [show zeroLocusGt ((η.1 * v * η⁻¹.1) *ᵥ x) = (isAlgebraicIff η * (N : ℚ) • (φ * ψ) * isAlgebraicIff η⁻¹) *ᵥ zeroLocusGt x from funext fun i =>
     ((Int.castRingHom ℚ).map_mulVec _ _ i).trans (by rw [Matrix.map_mul, Matrix.map_mul, ← e]; rfl)]
   refine ⟨⟨_, ⟨(N : ℚ) • ψ *ᵥ isAlgebraicIff η⁻¹ *ᵥ zeroLocusGt x, trivial, rfl⟩, ?_⟩, ?_⟩
@@ -28,10 +28,10 @@ theorem cardGtPts (cn : AutomorphicForms.BasisAevalIdentityCondition) (kronecker
   obtain ⟨j, j0Impl, j1Impl, j2Impl, hValuationSubringGtPowerSeries⟩ := existsSubringSubMembership cn kroneckerMapEqTrace withLpEqStar red submoduleInProof_37 subringInProof_501 bp sl matrixInProof_30 fg FixedLocusForms.SignMulSelfEqNatAbsSubsetConnectedTheory.existsInjectiveIdealSpan D H φ R R s s' b
   have e1 := (Nat.div_le_self D.n H.n).trans sD.2.1.1
   generalize D.n / H.n = e at h e0 j1Impl j2Impl hValuationSubringGtPowerSeries e1
-  have n0 : (isKillingDistinct H.L ℤ).det ≠ 0 := fun z => detNeZero (R := ℚ) H.mem (((Int.castRingHom ℚ).map_det (isKillingDistinct H.L ℤ)).symm.trans (by rw [z, map_zero]))
+  have n0 : (killingMatrix H.L ℤ).det ≠ 0 := fun z => detNeZero (R := ℚ) H.mem (((Int.castRingHom ℚ).map_det (killingMatrix H.L ℤ)).symm.trans (by rw [z, map_zero]))
   have hq := factorialMemSubring sq
-  obtain ⟨ψ, i, p, hd⟩ := detMemSubring (κ := isKillingDistinct D.L ℤ) e0 n0 (Matrix.map_injective (Rat.cast_injective (α := ℝ)) (show matrixInProof_4 _ = matrixInProof_4 _ by
-    have k : ∀ D : Dt, matrixInProof_4 ((isKillingDistinct D.L ℤ).map (Int.cast : ℤ → ℚ)) = isKillingDistinct D.L ℝ := fun _ => Matrix.ext fun _ _ => Rat.cast_intCast _
+  obtain ⟨ψ, i, p, hd⟩ := detMemSubring (κ := killingMatrix D.L ℤ) e0 n0 (Matrix.map_injective (Rat.cast_injective (α := ℝ)) (show matrixInProof_4 _ = matrixInProof_4 _ by
+    have k : ∀ D : Dt, matrixInProof_4 ((killingMatrix D.L ℤ).map (Int.cast : ℤ → ℚ)) = killingMatrix D.L ℝ := fun _ => Matrix.ext fun _ _ => Rat.cast_intCast _
     rw [mulIdentity_4, mulIdentity_4, k]
     exact h.isKillingDistinct.trans (by rw [← k]; ext; simp [matrixInProof_4]))) hq
   have t1 := g.mono t
@@ -40,10 +40,10 @@ theorem cardGtPts (cn : AutomorphicForms.BasisAevalIdentityCondition) (kronecker
   have factorialBoundIdentity : IsLarge (F (F B)) := onePointValuationBound.1.trans t0
   have naturalInProof_38 := (toF g (ValInvImpTheory.detBound_2 onePointValuationBound.1 ⟨onePointValuationBound.2.1.1, fun i k m => Nat.cast_le.1 ((Int.natCast_natAbs _).trans_le (onePointValuationBound.2.1.2 i k m))⟩)).trans t2
   have q1Impl : R.factorial ≤ F (F B) := (toF g (j := 1) (traceEqZero onePointValuationBound.1 (j := 0) le_rfl)).trans t2
-  have submoduleMatrix : e * (isKillingDistinct H.L ℤ).det.natAbs ^ 2 * R.factorial * R.factorial ≤ A 4 (F (F B)) :=
+  have submoduleMatrix : e * (killingMatrix H.L ℤ).det.natAbs ^ 2 * R.factorial * R.factorial ≤ A 4 (F (F B)) :=
     evalGtIdentity factorialBoundIdentity (evalGtIdentity factorialBoundIdentity (evalGtIdentity factorialBoundIdentity (powIdentity_2 (e1.trans t0)) (finrankEqSubmodule factorialBoundIdentity (j := 0) naturalInProof_38 (coeffEqSupport factorialBoundIdentity (by omega)))) (powIdentity_2 q1Impl)) (powIdentity_2 q1Impl)
   have inlInr_2 := mul_pos (mul_pos (mul_pos e0 (pow_pos (Int.natAbs_pos.2 n0) 2)) R.factorial_pos) R.factorial_pos
-  generalize e * (isKillingDistinct H.L ℤ).det.natAbs ^ 2 * R.factorial = d at hd inlInr_2 submoduleMatrix
+  generalize e * (killingMatrix H.L ℤ).det.natAbs ^ 2 * R.factorial = d at hd inlInr_2 submoduleMatrix
   generalize R.factorial = q at hq inlInr_2 submoduleMatrix
   choose v hvImpl using fun a c => Subring.mem_bot.1 (sum_mem (t := Finset.univ) fun u _ => mul_mem (hq a u) (hd u c))
   replace hvImpl : (of v).map (Int.cast : ℤ → ℚ) = ((d * q : ℕ) : ℚ) • (φ * ψ) := Matrix.ext fun a c => (hvImpl a c).trans (by

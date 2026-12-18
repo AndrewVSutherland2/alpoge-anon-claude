@@ -28,7 +28,7 @@ theorem isIntegralEqMinpoly {l g : A} (hl : Prime l) (hlg : ¬ l ∣ g) {i : ℕ
     rw [Algebra.smul_def, map_pow, ← IsScalarTower.algebraMap_apply]
   have hgu : algebraMap A K g * u = algebraMap A F g • u := by
     rw [Algebra.smul_def, ← IsScalarTower.algebraMap_apply]
-  have hMvPolynomialEqZero_2 : minpoly F (algebraMap A K l ^ i * u) =
+  have argumentInProof_415 : minpoly F (algebraMap A K l ^ i * u) =
       (minpoly F u).scaleRoots (algebraMap A F l ^ i) := by
     rw [withZeroInProof]
     exact minpolyIdentity_9 (pow_ne_zero _ hOutDistinct) u
@@ -38,7 +38,7 @@ theorem isIntegralEqMinpoly {l g : A} (hl : Prime l) (hlg : ¬ l ∣ g) {i : ℕ
   have algebraMapInProof_149 : ∀ r, algebraMap A F ((minpoly A (algebraMap A K l ^ i * u)).coeff r) =
       (minpoly F u).coeff r * algebraMap A F l ^ (i * ((minpoly F u).natDegree - r)) := by
     intro r
-    rw [← coeff_map, ← minpoly.isIntegrallyClosed_eq_field_fractions' F hw, hMvPolynomialEqZero_2, coeff_scaleRoots,
+    rw [← coeff_map, ← minpoly.isIntegrallyClosed_eq_field_fractions' F hw, argumentInProof_415, coeff_scaleRoots,
       ← pow_mul]
   have hcg : ∀ r, algebraMap A F ((minpoly A (algebraMap A K g * u)).coeff r) =
       (minpoly F u).coeff r * algebraMap A F g ^ ((minpoly F u).natDegree - r) := by
@@ -71,7 +71,7 @@ theorem isIntegralEqMinpoly {l g : A} (hl : Prime l) (hlg : ¬ l ∣ g) {i : ℕ
     rw [hAsIdealIff, natDegree_map_eq_of_injective hinj]
   have hDistBound_9 : (minpoly A (algebraMap A K l ^ i * u)).natDegree = (minpoly F u).natDegree := by
     rw [← natDegree_map_eq_of_injective hinj, ← minpoly.isIntegrallyClosed_eq_field_fractions' F hw,
-      hMvPolynomialEqZero_2, natDegree_scaleRoots]
+      argumentInProof_415, natDegree_scaleRoots]
   refine ⟨hu, hdu.trans hDistBound_9.symm, fun r => ?_⟩
   apply hinj
   rw [map_mul, map_pow, hdu, algebraMapInProof_149 r, ← coeff_map, ← hAsIdealIff]

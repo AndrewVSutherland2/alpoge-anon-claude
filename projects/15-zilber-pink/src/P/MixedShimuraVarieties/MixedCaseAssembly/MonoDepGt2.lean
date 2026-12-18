@@ -61,9 +61,9 @@ theorem matrixEqCard (a₀ : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.MemCo
   exact ⟨b, hb.1, rangeLeStar, pointSubmoduleLePow, phiInProof_2, hZImpl.trans (lieSubset (by rw [aclInProof]; exact b3Impl.le.trans (Set.inter_subset_inter_right _ phiInProof)))⟩
 
 theorem monoDepGt_6 (a₀ : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.MemCongruenceSubgroupIff) : ClsConditionCondition := by
-  intro traceMemSpan l1 aevalEqZero al finsuppStrictBound ge sl S g
-  refine PrimesPminLogPminData.mono (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (al g) (finsuppStrictBound g)) (PrimesPminLogPminData.depGt (ge g) (sl S g))) ?_
-  rintro M M0 ⟨⟨al, finsuppStrictBound⟩, ge, sl⟩ h3 f a V cVImpl sV
+  intro traceMemSpan l1 aevalEqZero al argumentInProof_399 ge sl S g
+  refine PrimesPminLogPminData.mono (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (al g) (argumentInProof_399 g)) (PrimesPminLogPminData.depGt (ge g) (sl S g))) ?_
+  rintro M M0 ⟨⟨al, argumentInProof_399⟩, ge, sl⟩ h3 f a V cVImpl sV
   have bs := fun D => ((S.C D).base M M0 h3).1
   replace al := fun b : toLexInProof g M => al b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)
   have L := (l1 g a.r a.B).2
@@ -88,7 +88,7 @@ theorem monoDepGt_6 (a₀ : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.MemCon
   rw [hl] at s1 s2 s3Impl s4Impl
   have lx := (L l x).2 n1
   obtain ⟨b, hb, -, pointSubmoduleLePow, phiInProof_2, aclInProof⟩ := matrixEqCard a₀ lv traceMemSpan l1 a.𝒟.symm h3 (fun l x u v => (al a l x u v).1.1) no.empty
-    (finsuppStrictBound a.r a.𝔲 a.𝒟 h3 a.B _ _ _ (bs _)).2 n1 n2Impl hp s0 (OptimalSubvarieties.aMemDetLog _ _ hp) (w1Impl.trans toNNRealSubmodule.1.2)
+    (argumentInProof_399 a.r a.𝔲 a.𝒟 h3 a.B _ _ _ (bs _)).2 n1 n2Impl hp s0 (OptimalSubvarieties.aMemDetLog _ _ hp) (w1Impl.trans toNNRealSubmodule.1.2)
     (OptimalSubvarieties.detLogIdentity (closedAlgebraicNumbers_2 (S := (f a).aevalIdentity_2) a₀.G hp) ((f a).spec.least p hp).1.2)
   have b1Impl := (lx.2.2.1 b hb).1
   have ul : OptimalSubvarieties.detNeAlgebraMap g a.𝔲 ≤ (l ⊓ lieInProof_2 a.𝔲 b).1 := le_inf n2Impl le_sup_right

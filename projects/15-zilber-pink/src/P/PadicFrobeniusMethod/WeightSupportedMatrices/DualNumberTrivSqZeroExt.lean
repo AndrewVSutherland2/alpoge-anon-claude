@@ -47,7 +47,7 @@ theorem mulDivisibility_2 (f : AddSubgroupMonoEqZeroOfNegEqZeroOf H μ k) (i j :
 theorem insertDistinctDetMul (f : AddSubgroupMonoEqZeroOfNegEqZeroOf H μ (g * k)) (f' : AddSubgroupMonoEqZeroOfNegEqZeroOf H μ (Y * k)) (u : IsUnit Y.det) (v : IsUnit k.det) : AddSubgroupMonoEqZeroOfNegEqZeroOf H μ (g * Y⁻¹) := by
   have := mulEqSubmodule f (insertDistinct f' (det_mul Y k ▸ u.mul v))
   rwa [Matrix.mul_inv_rev, ← mul_assoc, mul_nonsing_inv_cancel_right _ _ v] at this
-theorem subgroupEquivEval (K : submoduleSubmonoidEnd p H μ Λ) (o : a.SubringLamCondition p H μ Λ) (d : RangeIsAlgClosedCondition p I π) (x : R →+* A) (u : DerivationSubmoduleDiagonalCondition H Λ g)
+theorem exists_congr_lift_factor (K : submoduleSubmonoidEnd p H μ Λ) (o : a.SubringLamCondition p H μ Λ) (d : RangeIsAlgClosedCondition p I π) (x : R →+* A) (u : DerivationSubmoduleDiagonalCondition H Λ g)
     (h : ∀ i j, H.wt i ⬝ᵥ μ < H.wt j ⬝ᵥ μ → π ∣ g i j) :
     ∃ x' Y, distLeAdd (Ideal.span {π}) x x' ∧ PrimrecPrimrecRelCondition H a I x x' Y ∧ DerivationSubmoduleDiagonalCondition H Λ Y ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf H μ (g * Y⁻¹) := by
   obtain ⟨Z, ⟨z, f⟩, -⟩ := (K.idealIdentity _ _ a o A I π x d).2 g u h

@@ -28,10 +28,10 @@ private theorem addLeDist_3 (h : SubmoduleMaskElimMaskData L) (p : valuationSubr
     (ξ : ℝ) * ((h.surjectiveIffValuation p).b (h.W.F x) n + (h.surjectiveIffValuation p).b (h.W.F x') n) ≤ dist n L2Point.o ^ 2 := by
   set y := h.W.F x with hy
   set y' := h.W.F x' with hy'
-  have hValueNeZero_17 : (0 : ℝ) < ξ := lt_of_le_of_ne ξ.2 (fun e => hξ (NNReal.coe_eq_zero.mp e.symm))
+  have argumentInProof_430 : (0 : ℝ) < ξ := lt_of_le_of_ne ξ.2 (fun e => hξ (NNReal.coe_eq_zero.mp e.symm))
   obtain ⟨hr, -, hd⟩ := matrixIdentity_21 (show y ⊞₂ y' = 0 from ihInProof_2)
-  have hxs : (x.dilate ξ).IsFinitelySupportedFiltration := aevalIffImpMap.scale hx hValueNeZero_17
-  have hxs' : (x'.dilate ξ).IsFinitelySupportedFiltration := aevalIffImpMap.scale hx' hValueNeZero_17
+  have hxs : (x.dilate ξ).IsFinitelySupportedFiltration := aevalIffImpMap.scale hx argumentInProof_430
+  have hxs' : (x'.dilate ξ).IsFinitelySupportedFiltration := aevalIffImpMap.scale hx' argumentInProof_430
   have hs : h.W.F (x.dilate ξ) = ξ • y := h.W.scale ξ x hξ hx
   have hs' : h.W.F (x'.dilate ξ) = ξ • y' := h.W.scale ξ x' hξ hx'
   have iso := h.distIdentity_22 p hxs hxs'
@@ -53,7 +53,7 @@ private theorem addLeDist_3 (h : SubmoduleMaskElimMaskData L) (p : valuationSubr
   have ha := dist_nonneg (x := n) (y := (h.surjectiveIffValuation p).isUnitIffEval (ξ • y))
   have hb := dist_nonneg (x := n) (y := (h.surjectiveIffValuation p).isUnitIffEval (ξ • y'))
   nlinarith [sq_nonneg (dist n ((h.surjectiveIffValuation p).isUnitIffEval (ξ • y)) - dist n ((h.surjectiveIffValuation p).isUnitIffEval (ξ • y'))),
-    mul_nonneg hValueNeZero_17.le hr0, mul_le_mul triImpl triImpl (by positivity) (by positivity)]
+    mul_nonneg argumentInProof_430.le hr0, mul_le_mul triImpl triImpl (by positivity) (by positivity)]
 
 theorem addNonpos_2 (h : SubmoduleMaskElimMaskData L) (p : valuationSubringInProof L) {x x' : PartitionPath MixedAlphabetIndex} (hx : x.IsFinitelySupportedFiltration) (hx' : x'.IsFinitelySupportedFiltration)
     (ihInProof_2 : L2Filtration.IsOpposite (h.W.F x) (h.W.F x')) (n : (h.surjectiveIffValuation p).T.toLatticeSystem.X) (hn : (h.surjectiveIffValuation p).integralIdentity n = 0) :

@@ -8,17 +8,17 @@ open MvPolynomial Arithmetic.V.EffectiveForm Arithmetic.PolynomialElimination Z 
 open Fintype (card)
 namespace Z
 variable {σ τ : Type} {g g' : ℕ} {P Q : MvPolynomial σ ℤ}
-theorem boundedDegree_10 (h : Arithmetic.V.EffectiveForm.Bounded g P) (l : g ≤ g' := by omega) : Arithmetic.V.EffectiveForm.Bounded g' P := (fromBlocksIdentity σ σ g g' P P).1 l h
-theorem mvPolynomialBound_3 (i : σ) : Arithmetic.V.EffectiveForm.Bounded 1 (X i : MvPolynomial σ ℤ) := (fromBlocksIdentity σ σ 0 0 0 0).2.2.1 i
-theorem boundedDegreeMvPolynomial_6 {m : ℤ} (h : m.natAbs ≤ 2 ^ g) : Arithmetic.V.EffectiveForm.Bounded g (C m : MvPolynomial σ ℤ) := (fromBlocksIdentity σ σ g 0 0 0).2.2.2.1 m h
-theorem b0Impl : Arithmetic.V.EffectiveForm.Bounded g (0 : MvPolynomial σ ℤ) := (fromBlocksIdentity σ σ g 0 0 0).2.1
+theorem boundedDegree_10 (h : Arithmetic.V.EffectiveForm.Bounded g P) (l : g ≤ g' := by omega) : Arithmetic.V.EffectiveForm.Bounded g' P := (boundedPolynomialClosure σ σ g g' P P).1 l h
+theorem mvPolynomialBound_3 (i : σ) : Arithmetic.V.EffectiveForm.Bounded 1 (X i : MvPolynomial σ ℤ) := (boundedPolynomialClosure σ σ 0 0 0 0).2.2.1 i
+theorem boundedDegreeMvPolynomial_6 {m : ℤ} (h : m.natAbs ≤ 2 ^ g) : Arithmetic.V.EffectiveForm.Bounded g (C m : MvPolynomial σ ℤ) := (boundedPolynomialClosure σ σ g 0 0 0).2.2.2.1 m h
+theorem b0Impl : Arithmetic.V.EffectiveForm.Bounded g (0 : MvPolynomial σ ℤ) := (boundedPolynomialClosure σ σ g 0 0 0).2.1
 theorem b1Impl : Arithmetic.V.EffectiveForm.Bounded g (1 : MvPolynomial σ ℤ) := boundedDegreeMvPolynomial_6 Nat.one_le_two_pow
 theorem boundedDegree_17 (h : Arithmetic.V.EffectiveForm.Bounded g P) (h' : Arithmetic.V.EffectiveForm.Bounded g Q) : Arithmetic.V.EffectiveForm.Bounded (g + 1) (P - Q) := by
-  rw [sub_eq_add_neg]; exact (fromBlocksIdentity σ σ g 0 P _).2.2.2.2.2.1 h ((fromBlocksIdentity σ σ g 0 Q 0).2.2.2.2.1 h')
-theorem boundedDegree_11 (h : Arithmetic.V.EffectiveForm.Bounded g P) (h' : Arithmetic.V.EffectiveForm.Bounded g' Q) : Arithmetic.V.EffectiveForm.Bounded (g + g') (P * Q) := (fromBlocksIdentity σ σ g g' P Q).2.2.2.2.2.2.1 h h'
-theorem boundedDegreeRename_3 (h : Arithmetic.V.EffectiveForm.Bounded g P) (f : σ → τ) : Arithmetic.V.EffectiveForm.Bounded g (rename f P) := (fromBlocksIdentity σ τ g 0 P 0).2.2.2.2.2.2.2.2.2.1 h f
+  rw [sub_eq_add_neg]; exact (boundedPolynomialClosure σ σ g 0 P _).2.2.2.2.2.1 h ((boundedPolynomialClosure σ σ g 0 Q 0).2.2.2.2.1 h')
+theorem boundedDegree_11 (h : Arithmetic.V.EffectiveForm.Bounded g P) (h' : Arithmetic.V.EffectiveForm.Bounded g' Q) : Arithmetic.V.EffectiveForm.Bounded (g + g') (P * Q) := (boundedPolynomialClosure σ σ g g' P Q).2.2.2.2.2.2.1 h h'
+theorem boundedDegreeRename_3 (h : Arithmetic.V.EffectiveForm.Bounded g P) (f : σ → τ) : Arithmetic.V.EffectiveForm.Bounded g (rename f P) := (boundedPolynomialClosure σ τ g 0 P 0).2.2.2.2.2.2.2.2.2.1 h f
 theorem boundedDegreeOptionEquivLeft_2 {R : MvPolynomial (Option σ) ℤ} (h : Arithmetic.V.EffectiveForm.Bounded g R) (j) : Arithmetic.V.EffectiveForm.Bounded g ((optionEquivLeft ℤ σ R).coeff j) :=
-  ((fromBlocksIdentity σ σ g 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 R h).2 j
+  ((boundedPolynomialClosure σ σ g 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 R h).2 j
 variable {A : Type} [CommRing A] {t : τ → A}
 theorem evalInProof_2 {f : σ → τ} (i : f.Injective) (h : Exceptional g (t ∘ f)) (l : g ≤ g') : Exceptional g' t :=
   let ⟨H, a, b, c⟩ := h; ⟨_, (map_ne_zero_iff _ (rename_injective f i)).2 a, boundedDegree_10 (boundedDegreeRename_3 b f), (aeval_rename _ _ _).trans c⟩
@@ -32,7 +32,7 @@ end Z
 theorem rel : MvPolynomialCardCondition := by
   intro γ ι κ _ _ M g Y hM hY h
   obtain ⟨Ω₀, _, _, _, c₀, i⟩ := gen γ
-  obtain ⟨μ, R, b, n, r, k⟩ := uNeFinrank γ ι κ Ω₀ M g Y c₀ hM hY
+  obtain ⟨μ, R, b, n, r, k⟩ := boundedElimination γ ι κ Ω₀ M g Y c₀ hM hY
   refine ⟨μ, fun e => n (by rw [e, map_zero]), boundedDegree_10 b, ?_⟩
   rintro Ω _ _ c ⟨y, s⟩
   by_contra o
@@ -66,7 +66,7 @@ theorem FamImpl.mvPolynomialEqZero (F : FamImpl g y w) (q : ∀ i, QuotOfSize k 
     exacts [quotOfSize_6 (t := Sum.elim y w) (.inl t) (by omega), quotOfSize_7 (t := Sum.elim y w) .inr (q l) le_rfl]) matrixValuationSubring.le
     (by simpa only [Nat.card_eq_fintype_card] using n) (by rw [Fintype.card_sum]; omega)
   obtain ⟨a, m⟩ := ne_zero_iff.1 ((map_ne_zero_iff _ (sumAlgEquiv ℤ T σ).injective).2 o)
-  exact ⟨_, m, (fromBlocksIdentity T σ _ 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 μ b a, aevalEqZero_4 i e a⟩
+  exact ⟨_, m, (boundedPolynomialClosure T σ _ 0 0 0).2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 μ b a, aevalEqZero_4 i e a⟩
 
 theorem vanishingIdealIff : CharZeroFamCondition := by
   intro L τ κ _ _ _ _ g y w a F q
@@ -76,7 +76,7 @@ theorem vanishingIdealIff : CharZeroFamCondition := by
     exacts [quotOfSize_7 (t := Sum.elim y w) .inr q (by omega), quotOfSize_6 (t := Sum.elim y w) (.inl t) (by omega)]
   · have x : ∀ {j}, Le j (T 0 g) g := .subInProof_2 (xBound_2 0 g)
     unfold arithmeticInProof_13
-    exact cMFieldProperties 8 0 (.pow (.add (.add (.add (.add x .ackBound) .ackBound) (.add (.mul .ackBound x) .ackBound)) .ackBound)
-      (.mul .ackBound (.pow (.add (.add (.mul .ackBound x) .ackBound) .ackBound) .ackBound)))
+    exact le_T_of_tower_bound 8 0 (.pow (.add (.add (.add (.add x .of_le_65536) .of_le_65536) (.add (.mul .of_le_65536 x) .of_le_65536)) .of_le_65536)
+      (.mul .of_le_65536 (.pow (.add (.add (.mul .of_le_65536 x) .of_le_65536) .of_le_65536) .of_le_65536)))
 
 end EffectiveElimination.B

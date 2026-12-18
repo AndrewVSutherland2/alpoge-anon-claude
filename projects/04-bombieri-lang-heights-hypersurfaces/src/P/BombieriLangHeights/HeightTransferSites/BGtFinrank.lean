@@ -22,8 +22,8 @@ theorem bGtFinrank : HeightTransferCondition := by
   have h₁ := hL.1
   have top : G^[9] s ≤ G' (g + d) := by
     have two : g + d + 2 ≤ G₁^[1] (g + d) := h₁.addBound_4 _
-    have sq : g * g ≤ G₁^[1] (g + d) := h₁.mulLeMax (i := 0) (Nat.le_add_right _ _) (Nat.le_add_right _ _)
-    exact b.trans (hL.le (h₁.powBoundInProof_4 (le_trans (by omega) (h₁.add_memInProof sq two))) (by norm_num))
+    have sq : g * g ≤ G₁^[1] (g + d) := h₁.mul_le_iterate_succ (i := 0) (Nat.le_add_right _ _) (Nat.le_add_right _ _)
+    exact b.trans (hL.le (h₁.powBoundInProof_4 (le_trans (by omega) (h₁.add_le_iterate_succ sq two))) (by norm_num))
   have hc := countNonneg (B := B) (e := e) y
   have hh := logHeight_nonneg y
   have valuationLtIsAlgebraic : g ≤ s := by omega
@@ -38,7 +38,7 @@ theorem bGtFinrank : HeightTransferCondition := by
       obtain ⟨H, H₀, H₁, H₂⟩ := bGt.2.2.2.2.2.2.2.2.1 X.indepInProof_4 s _ X.x X.T ρ rfl hX (boundedDegree valuationLtIsAlgebraic hρ) h
       exact free ⟨H, H₀, boundedDegree (hG.up (i := 1) le_rfl (by norm_num)) H₁, H₂ F y sp zero⟩
     exact ⟨j, m, k, q, j₀, by omega, h⟩
-  have hb : G (s + d) ≤ G^[9] s := hG.up (hG.powBoundInProof_4 (hG.add_memInProof (i := 0) le_rfl morSubalgebraEndGt)) (by norm_num)
+  have hb : G (s + d) ≤ G^[9] s := hG.up (hG.powBoundInProof_4 (hG.add_le_iterate_succ (i := 0) le_rfl morSubalgebraEndGt)) (by norm_num)
   have key := (impArithmeticGt s M r N m k B e _ X q (hd.pow j valuationLtIsAlgebraic (by nlinarith)) hX (by omega)
     (ne.imp fun l hl h => hl (sp _ h)) hq (fun i => by simpa only [map_pow] using sec i) F y sp).resolve_left
     fun h => free (exceptionalInProof hb h)

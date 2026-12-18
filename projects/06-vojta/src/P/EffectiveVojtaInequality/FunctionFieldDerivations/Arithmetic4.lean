@@ -5,7 +5,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl
 open NumberField MvPolynomial Module Arithmetic.V
 open AbcStatement (ht)
-open Arithmetic.V.EffectiveForm (ValuationCondition jump ClosedConditionDimCondition Bounded Exceptional MvPolynomialSmallAevalIsLeftData NumberFieldCardCondition_2)
+open Arithmetic.V.EffectiveForm (IsGrowthFunction jump JumpLift Bounded Exceptional MvPolynomialSmallAevalIsLeftData NumberFieldCardCondition_2)
 
 private theorem boundedDegree {g g' : ℕ} {σ : Type} {P : MvPolynomial σ ℤ} (h : g ≤ g') (hP : Bounded g P) :
     Bounded g' P :=
@@ -29,34 +29,34 @@ private theorem mulLeMulOfNonnegRight {g g' : ℕ} {σ ι F : Type} [Fintype σ]
 
 private def sqrtBound (G : ℕ → ℕ) (g i : ℕ) : ℕ := (G^[2])^[i] g
 
-private theorem monotoneSqrtBound {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : Monotone (sqrtBound G g) :=
+private theorem monotoneSqrtBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : Monotone (sqrtBound G g) :=
   monotone_nat_of_le_succ fun n => by
     simp only [sqrtBound, Function.iterate_succ_apply']
-    exact hG.bLePow 2 _
+    exact hG.le_iterate 2 _
 
-private theorem sqrtBoundLeJump_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {g i : ℕ} (hi : i ≤ g + 1) :
+private theorem sqrtBoundLeJump_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g i : ℕ} (hi : i ≤ g + 1) :
     G^[99] (sqrtBound G g i) ≤ jump G g := by
   have hrec : G^[99] (sqrtBound G g (g + 1)) ≤ jump G g := by
-    refine hG.powLeEffectiveForm ?_ (hG.bLePow 99 g) fun j _ => ?_
-    · have := hG.addLeMax 97 g
+    refine hG.powLeEffectiveForm ?_ (hG.le_iterate 99 g) fun j _ => ?_
+    · have := hG.add_le_iterate 97 g
       omega
     · simp only [sqrtBound, Function.iterate_succ_apply']
-      exact hG.powLeSize (i := 2) (j := 99) (by norm_num) le_rfl
-  exact (hG.powLeSize le_rfl (monotoneSqrtBound hG g hi)).trans hrec
+      exact hG.iterate_mono (i := 2) (j := 99) (by norm_num) le_rfl
+  exact (hG.iterate_mono le_rfl (monotoneSqrtBound hG g hi)).trans hrec
 
-private theorem sqrtBoundLeJump {G : ℕ → ℕ} (hG : ValuationCondition G) {g i : ℕ} (d : ℕ) (hi : i ≤ g + 1) :
+private theorem sqrtBoundLeJump {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g i : ℕ} (d : ℕ) (hi : i ≤ g + 1) :
     G^[99] (sqrtBound G g i + d) ≤ jump G (g + d) := by
   have hrec : G^[99] (sqrtBound G g (g + 1) + d) ≤ jump G (g + d) := by
-    refine hG.powLeEffectiveForm (x := fun j => sqrtBound G g j + d) ?_ (hG.bLePow 99 (g + d)) fun j _ => ?_
-    · have := hG.addLeMax 97 (g + d)
+    refine hG.powLeEffectiveForm (x := fun j => sqrtBound G g j + d) ?_ (hG.le_iterate 99 (g + d)) fun j _ => ?_
+    · have := hG.add_le_iterate 97 (g + d)
       omega
     · simp only [sqrtBound, Function.iterate_succ_apply']
       have h₁ : (G^[2]) ((G^[2])^[j] g) ≤ G^[2] ((G^[2])^[j] g + d) :=
-        hG.powLeSize le_rfl (Nat.le_add_right _ _)
+        hG.iterate_mono le_rfl (Nat.le_add_right _ _)
       have h₂ : d ≤ G^[2] ((G^[2])^[j] g + d) :=
-        (Nat.le_add_left _ _).trans (hG.bLePow 2 _)
-      exact hG.up (j := 99) (hG.add_memInProof h₁ h₂) (by norm_num)
-  exact (hG.powLeSize le_rfl (Nat.add_le_add_right (monotoneSqrtBound hG g hi) d)).trans hrec
+        (Nat.le_add_left _ _).trans (hG.le_iterate 2 _)
+      exact hG.up (j := 99) (hG.add_le_iterate_succ h₁ h₂) (by norm_num)
+  exact (hG.iterate_mono le_rfl (Nat.add_le_add_right (monotoneSqrtBound hG g hi) d)).trans hrec
 
 theorem arithmeticInProof_12 : EliminationStepOfTrichotomy := by
   intro hframesInProof G G' hJImpl next step g σ ν _ _ _ _ ρ S hcard hρ hS F _ _ g' r hg' hr x v c htan isIntegralInProof_181 hContradiction hPowDistinct_3 hc
@@ -70,9 +70,9 @@ theorem arithmeticInProof_12 : EliminationStepOfTrichotomy := by
   have hFinrankIdentity : ∀ y : F, 0 ≤ ht y := fun y => by unfold ht; positivity
   have heightLeFinrank : ∀ i ≤ g + 1, G^[99] (sqrtBound G g i) ≤ G' g := fun i hi => (sqrtBoundLeJump_2 hG hi).trans (hJ' g)
   have hFieldTermLeMul : ∀ i ≤ g + 1, G (sqrtBound G g i + d) ≤ G' (g + d) := fun i hi =>
-    (hG.powLeSize (i := 1) (by norm_num) le_rfl).trans ((sqrtBoundLeJump hG d hi).trans (hJ' _))
+    (hG.iterate_mono (i := 1) (by norm_num) le_rfl).trans ((sqrtBoundLeJump hG d hi).trans (hJ' _))
   have hgd : g + d ≤ G' (g + d) :=
-    (hG.valuationStrictBound_2 (g + d)).le.trans ((hG.xLeJump _).trans (hJ' _))
+    (hG.lt_apply (g + d)).le.trans ((hG.xLeJump _).trans (hJ' _))
   have elimPos : ∀ j, ht (c j) ≤ r * ∑ l, ht (x l) := fun j => by
     have hN : ((g + d : ℕ) : ℝ) ≤ (G' (g + d) : ℝ) := by exact_mod_cast hgd
     calc ht (c j) = 1 * ht (c j) := (one_mul _).symm
@@ -96,12 +96,12 @@ theorem arithmeticInProof_12 : EliminationStepOfTrichotomy := by
     simp only [sqrtBound, Function.iterate_succ_apply']
     rfl
   have hSqrtBoundIdentity_2 : sqrtBound G g (i + 1) ≤ G' g :=
-    (hG.bLePow 99 _).trans (heightLeFinrank _ hi1)
+    (hG.le_iterate 99 _).trans (heightLeFinrank _ hi1)
   have hLe_48 : G (sqrtBound G g i) ≤ G' g :=
-    (hG.valuationStrictBound_2 (G (sqrtBound G g i))).le.trans (hnext ▸ hSqrtBoundIdentity_2)
+    (hG.lt_apply (G (sqrtBound G g i))).le.trans (hnext ▸ hSqrtBoundIdentity_2)
   have hσ : Fintype.card σ ≤ G (sqrtBound G g i) := by
     have := Fintype.card_sum (α := σ) (β := ν)
-    have := (hG.valuationStrictBound_2 (sqrtBound G g i)).le
+    have := (hG.lt_apply (sqrtBound G g i)).le
     omega
   have hSqrtBoundIdentity_7 : sizeMvPolynomial (G (sqrtBound G g i + d)) F ≤ sizeMvPolynomial (G' (g + d)) F :=
     ((hframesInProof F).2.1 _ _ (hFieldTermLeMul i (by omega)))
@@ -125,7 +125,7 @@ theorem arithmeticInProof_12 : EliminationStepOfTrichotomy := by
   rcases hstepImpl with hE | hE | hR
   · exact Or.inl (exceptionalInProof hLe_48 hE)
   · obtain ⟨S', c', hS', hMulEqNNReal_2, hc', hT'⟩ := (next (G (sqrtBound G g i)) σ F S₁ c₁ (x ∘ .inl) hσ
-      (sizeBound_2 (hG.valuationStrictBound_2 _).le hS₁) hnextInProof_2).1 hE
+      (sizeBound_2 (hG.lt_apply _).le hS₁) hnextInProof_2).1 hE
     rcases hT' with hlt | ⟨hTeqImpl, hValuationEqMapMul⟩
     · exact Or.inr ⟨S', c', hsize' S' hS', hMulEqNNReal_2, finsuppSingle_53 S' c' hc', lt_of_lt_of_le hlt hT₁⟩
     · refine ih S'.U.card (hm ▸ hValuationEqMapMul) (i + 1) S' c' rfl (by omega) (hnext ▸ hS') hMulEqNNReal_2 (hTeqImpl ▸ hT₁) ?_
@@ -134,7 +134,7 @@ theorem arithmeticInProof_12 : EliminationStepOfTrichotomy := by
       obtain ⟨j₀, hMulLeAdd⟩ := hc₁ j₁
       exact ⟨j₀, hj₁.trans hMulLeAdd⟩
   · obtain ⟨S', c', hS', hMulEqNNReal_2, hc', hlt⟩ := (next (G (sqrtBound G g i)) σ F S₁ c₁ (x ∘ .inl) hσ
-      (sizeBound_2 (hG.valuationStrictBound_2 _).le hS₁) hnextInProof_2).2 (r * ∑ l, ht (x l)) hR
+      (sizeBound_2 (hG.lt_apply _).le hS₁) hnextInProof_2).2 (r * ∑ l, ht (x l)) hR
     refine Or.inr ⟨S', c', hsize' S' hS', hMulEqNNReal_2, fun j' => ?_, lt_of_lt_of_le hlt hT₁⟩
     rcases hc' j' with ⟨j₁, hj₁⟩ | h
     · obtain ⟨j₀, hMulLeAdd⟩ := hc₁ j₁

@@ -28,13 +28,13 @@ theorem _root_.ModSpecTheory.monoBase {infinitePlaceInProof : ℕ} (lb : ModSpec
     (mulNeZeroSmulSmul (invNeZeroSmulSmul c0.2.2) h.2.2)
   obtain ⟨γ, g1, w, g2, e⟩ := (𝒟.sep T c1.2.1 _ h.2.1.1).1 h1
   obtain ⟨δ, continuousLinearMapInProof, e'⟩ := (boundedDegreePolynomial.sep p c2.2.1 _ h.2.1.2).1 h2
-  have nlImpl : ∀ T ∈ OptimalSubvarieties.detEqUniv g r, SiegelModularVarieties.spanBound M (OptimalSubvarieties.rankLeMinpoly T) = fun k => OptimalSubvarieties.co M T (none, k) := fun T h => funext fun k =>
+  have nlImpl : ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, SiegelModularVarieties.spanBound M (OptimalSubvarieties.rankLeMinpoly T) = fun k => OptimalSubvarieties.co M T (none, k) := fun T h => funext fun k =>
     (((a.b.hB1 g r).1 T h).2.2.2 M (none, k)).2.symm
   have mapDomainEqDegree : OptimalSubvarieties.rankLeMinpoly w = OptimalSubvarieties.rankLeMinpoly T := by
     rw [(((a.l.extInProof_3 g r).2.2 T c1.2.1).2.2.2.2.2 𝔲 𝒟.symm).2.2.2] at g2
     obtain ⟨S, -, rfl⟩ := g2
     ext i j
-    simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.distBound_6]
+    simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.lowerRightBlock]
   obtain ⟨v, m1, c3Impl⟩ := existsIsIntegralCoreCondition a.G hg maxLeMaxRightMap s1 (τ := OptimalSubvarieties.rankLeMinpoly x.1) (τ' := OptimalSubvarieties.rankLeMinpoly x'.1) ⟨hx.1.2, h.2.1.1.2, by
     refine mulNeZeroSmulSmul (y := SiegelModularVarieties.spanBound M (OptimalSubvarieties.rankLeMinpoly T)) ?_ ?_
     · rw [nlImpl _ hx.1, nlImpl _ c1.2.1]; exact mulDivCancelMatrixGt _ c1.2.2

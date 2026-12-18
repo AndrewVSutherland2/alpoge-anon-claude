@@ -81,7 +81,7 @@ theorem existsIntermediateFieldSubalgebra (auImpl : SiegelModularVarieties.F.Sub
 
 def AevalIffCondition_2 : Prop := ∀ D : Dt, InvariantKernel.PlaceValuationIdentityCondition D → ∃ b : ℕ, ∀ (x : MatrixMvPolynomialCondition D.n ℝ) (δ : FlipCondition D.n ℚ) (N : ℕ), D.Hom D δ → SubgroupZModCondition.MvPolynomialIsHomogeneousCondition_2 N δ →
   x ∈ D.X → (∀ y ∈ D.X, W.aevalIff_2 δ y = y ↔ y = x) →
-    ∃ t : MatrixMvPolynomialCondition D.n ℤ, E.IntermediateFieldMatrixSubmoduleData D ⊤ t x ∧ |t ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ t| ≤ (((N + 2) ^ b : ℕ) : ℤ)
+    ∃ t : MatrixMvPolynomialCondition D.n ℤ, E.IntermediateFieldMatrixSubmoduleData D ⊤ t x ∧ |t ⬝ᵥ killingMatrix D.L ℤ *ᵥ t| ≤ (((N + 2) ^ b : ℕ) : ℤ)
 
 theorem cenEqTop (D : Dt) : D.cenImpl ⊥ = ⊤ := by
   refine eq_top_iff.2 fun v _ => ?_
@@ -148,7 +148,7 @@ theorem submoduleIffAevalIff {δ : FlipCondition D.n ℚ} {y : MatrixMvPolynomia
 
 theorem valueEqZero_919 : isAdicCompleteIdeal (0 : MatrixMvPolynomialCondition D.n ℚ) = 0 := funext fun i => by simp [isAdicCompleteIdeal]
 
-theorem submoduleMemTop (δ : FlipCondition D.n ℚ) (x : MatrixMvPolynomialCondition D.n ℝ) (hxp : x ∈ pts D.L) (hxV : x ∈ submoduleInProof_2 (linearMapKer_2 δ)) (j₀ : ℕ)
+theorem submoduleMemTop (δ : FlipCondition D.n ℚ) (x : MatrixMvPolynomialCondition D.n ℝ) (hxp : x ∈ periodPoints D.L) (hxV : x ∈ submoduleInProof_2 (linearMapKer_2 δ)) (j₀ : ℕ)
     (hlowImpl : ∀ j < j₀, ∀ a ∈ linearMapKer_2 δ, MvPolynomial.eval a (mvPolynomialInProof_425 D.L j) = 0) (t : MatrixMvPolynomialCondition D.n ℤ)
     (htV : E.IntermediateFieldMatrixSubmoduleData D (linearMapKer_2 δ) t x) (hP : MvPolynomial.eval (zeroLocusGt t) (mvPolynomialInProof_425 D.L j₀) ≠ 0) : E.IntermediateFieldMatrixSubmoduleData D ⊤ t x := by
   refine ⟨Submodule.mem_top, fun a _ ha => ?_⟩

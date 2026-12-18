@@ -414,7 +414,7 @@ theorem isFiniteMeasureEqReal : IsFiniteMeasure D.m ∧ D.m (Set.Ico 1 (p : ℝ)
   exact (Real.log_pos (by exact_mod_cast (Fact.out : p.Prime).one_lt)).ne hRealEqTrue
 
 theorem flat {σ : Type} [Fintype σ] [DecidableEq σ] {E : σ → MixedSampleSpace → ZMod p} (hE : IsUniformLocal fun ω α => E α ω) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ γ α, IsBoundedWeight p γ → D.weightedFiltration γ (E α) ∈ 𝒦) ∧
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ γ α, IsBoundedWeight p γ → D.weightedFiltration γ (E α) ∈ 𝒦) ∧
       (∀ x ∈ 𝒦, IsPolarToInvariants x ∧ IsFixedByStabilizer (fun ω α => E α ω) x) ∧
       ∀ x ∈ 𝒦, ∃ γ : σ → ℝ → ℝ≥0, (∀ α, IsBoundedWeight p (γ α)) ∧ x = boxSum Finset.univ fun α => D.weightedFiltration (γ α) (E α) := by
   have hu : ∀ α, IsUniformLocal (E α) := evalAddMonoidHomZMod hE
@@ -522,12 +522,12 @@ private theorem zModEqSum_2 {n : ℕ} {E : Fin n → MixedSampleSpace → ZMod p
     simpa only [hZImpl, hcoord] using
       congrFun h ⟨v, hAnalyticAtEqAnalyticAtId_2, by rw [rangeIdentity_13 φ hAnalyticAtEqAnalyticAtId_2]; simpa only [hcoord] using a.2⟩
 
-theorem subringDistinct {n : ℕ} {B : FamElimInrDepNilData} {E : Fin n → MixedSampleSpace → ZMod p} (hE : IsUniformLocal fun ω α => E α ω)
+theorem subringDistinct {n : ℕ} {B : RenamedBlock} {E : Fin n → MixedSampleSpace → ZMod p} (hE : IsUniformLocal fun ω α => E α ω)
     (hB : B.Is fun ω α => E α ω) : ∃ B' : WeightedProjectiveModel p W.M, B'.m = D.m ∧
       (∀ γ (d : FpSpace p), IsBoundedWeight p γ → d ≠ 0 → IsSupportedBelow p n d → B'.F γ d = D.weightedFiltration γ fun ω => ∑ α : Fin n, d α * E α ω) ∧
       (∀ φ : FpDual p, (∀ l, n ≤ l → φ (Finsupp.single l 1) = 0) → φ ≠ 0 → B'.H 1 φ =
         entropyFiltration W (fun ω (d : {d : Fin n → ZMod p // ∑ α, d α * φ (Finsupp.single α 1) = 0}) => ∑ α, d.1 α * E α ω) ⊞₂
-          B.existsCharZeroIsAlgClosed W) ∧
+          B.smulNegCoordinateFiltration W) ∧
       ∀ γ (φ : FpDual p), IsBoundedWeight p γ → (∀ l, n ≤ l → φ (Finsupp.single l 1) = 0) → φ ≠ 0 →
         IsPolarToInvariants (B'.H γ φ) ∧ B.subringInProof_3 (B'.H γ φ) := by
   obtain ⟨g, hg, hneg⟩ := isUnitLeMul (W := W) (.refl ℕ) hE hB
@@ -537,10 +537,10 @@ theorem subringDistinct {n : ℕ} {B : FamElimInrDepNilData} {E : Fin n → Mixe
     rw [hB', WeightedProjectiveModel.moveIdentity_6, D.link _ γ d hγ hd, D.eqv γ hγ g _ (linearIndependentUniqueIffLinear hd), hg d hdn]
   have hH : ∀ φ : FpDual p, (∀ l, n ≤ l → φ (Finsupp.single l 1) = 0) → φ ≠ 0 → B'.H 1 φ =
       entropyFiltration W (fun ω (d : {d : Fin n → ZMod p // ∑ α, d α * φ (Finsupp.single α 1) = 0}) =>
-        ∑ α, d.1 α * E α ω) ⊞₂ B.existsCharZeroIsAlgClosed W := fun φ hn h₀ => by
+        ∑ α, d.1 α * E α ω) ⊞₂ B.smulNegCoordinateFiltration W := fun φ hn h₀ => by
     rw [hB', WeightedProjectiveModel.moveIdentity_9, show (D.B (.refl ℕ)).H 1 φ = formsInProof_2 W (.refl ℕ) (Finset.range n) φ from
       D.H_one _ φ n hn h₀, formsEqLoc, hneg]
-    exact congrArg (· ⊞₂ B.existsCharZeroIsAlgClosed W) (zModEqSum_2 φ fun ω d => congrFun (hg d.1 d.2.1) ω)
+    exact congrArg (· ⊞₂ B.smulNegCoordinateFiltration W) (zModEqSum_2 φ fun ω d => congrFun (hg d.1 d.2.1) ω)
   have hvar : ∀ {Γ : Type} {Z : MixedSampleSpace → Γ}, IsDeterminedBy Z (fun ω α => E α ω) → B.SetoidKerCondition Z := fun h =>
     hB.ge.trans (setoidBound_2 h)
   have hlinImpl : ∀ (c : Fin n → ZMod p), IsDeterminedBy (fun ω => ∑ α, c α * E α ω) (fun ω α => E α ω) :=

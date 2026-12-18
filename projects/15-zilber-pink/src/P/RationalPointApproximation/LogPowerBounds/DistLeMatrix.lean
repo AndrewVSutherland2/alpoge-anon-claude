@@ -83,8 +83,8 @@ theorem distLeMatrix_2 (w : PairMemDomUpperData L) {β : L ≃ₐ[ℚ] L} {P : N
   set D := w.derivationInProof.digits P
   set F : ℝ → ℝ≥0 := aevalEqRange P f with hArgIdentity
   have hIooIdentity : ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) = Set.Ioo 1 ((P : ℕ) : ℝ) := w.window_spec.1 P
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by linarith
-  have hToNNRealEqCoeToNNReal_5 : ((l.toNNReal : ℝ≥0) : ℝ) = l := Real.coe_toNNReal _ hAlgebraMapNeZero.le
+  have argumentInProof_405 : (0 : ℝ) < l := by linarith
+  have hToNNRealEqCoeToNNReal_5 : ((l.toNNReal : ℝ≥0) : ℝ) = l := Real.coe_toNNReal _ argumentInProof_405.le
   have hIntermediateFieldIdentity_3 : ∀ μ, F μ ≤ f μ := fun μ => Set.indicator_le_self _ _ μ
   have monicInProof_34 : Measurable F := measurableGt hIooIdentity hfm
   have depInProof_134 : ∀ μ, (F μ : ℝ) ≤ l := fun μ => le_trans (by exact_mod_cast hIntermediateFieldIdentity_3 μ) (hfl μ)
@@ -154,7 +154,7 @@ theorem distLeMatrix_2 (w : PairMemDomUpperData L) {β : L ≃ₐ[ℚ] L} {P : N
           · rw [hPolynomialIdentityIdentity_7, hAddBound_23]
             refine (le_of_eq (RadialMetricAction.distIdentity ..)).trans ?_
             rw [hToNNRealEqCoeToNNReal_5]
-            exact mul_le_mul_of_nonneg_left (hy _ hZModConditionEqBy_2) hAlgebraMapNeZero.le
+            exact mul_le_mul_of_nonneg_left (hy _ hZModConditionEqBy_2) argumentInProof_405.le
       _ = l * f₀ + 2 := by ring
   have hδ : 0 ≤ l * f₀ + 2 := by positivity
   have hf2 := measureLePow hIooIdentity hfm hl hfl hfμ hsupp

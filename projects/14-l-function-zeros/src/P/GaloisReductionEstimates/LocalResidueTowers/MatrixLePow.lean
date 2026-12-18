@@ -97,7 +97,7 @@ theorem matrixLePow_28 : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionDat
       { toFun := fun x _ => x, map_zero' := rfl, map_add' := fun _ _ => rfl }
     have hg : Function.Surjective g := fun y => ⟨y (), funext fun _ => rfl⟩
     exact IsUniformLocal.comp hClosedBallMembership (cardEqFintypeCardCardSubtype g hg)
-  have differentiableOnEqExp : Real.log (Fintype.card (expIdentity E.w.D F.S.cardOnePoint)) ≤ E.Z ^ 6 := by
+  have argumentInProof_397 : Real.log (Fintype.card (expIdentity E.w.D F.S.cardOnePoint)) ≤ E.Z ^ 6 := by
     rw [← powEqLog E F.X.V hV]
     have e : E.Z ^ 6 = (E.Z ^ 3) ^ 2 := by ring
     rw [e]
@@ -106,7 +106,7 @@ theorem matrixLePow_28 : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionDat
     rw [Fintype.card_unit, Nat.cast_one]; exact one_le_pow₀ hZ1
   have hT := h₂ E hE2Impl (ν := Unit) (μ := Unit) F.m (fun _ => E.coneAckMembershipNe F.v) (fun _ => F.S.N 0)
     (fun _ => F.X.X 0) (fun _ => expIdentity E.w.D F.S.cardOnePoint) (fun _ => F.X.V) (fun _ => 0) (fun _ => 1) honeImpl honeImpl
-    (fun _ => F.topBound_2) (fun _ => hClosedBallMembership) (fun _ => hV) (fun _ => differentiableOnEqExp) (fun _ => zero_le_one) (fun _ => le_rfl)
+    (fun _ => F.topBound_2) (fun _ => hClosedBallMembership) (fun _ => hV) (fun _ => argumentInProof_397) (fun _ => zero_le_one) (fun _ => le_rfl)
   rw [Finset.univ_unique, SupportSingleSubsetIsDenseTheory.spanIdentity_8, SupportSingleSubsetIsDenseTheory.spanIdentity_8, RadialMetricAction.zero_smul',
     one_smul, RadialMetricAction.xIdentity] at hT
   have memStabilizerIff : IsFixedByStabilizer F.X.V (entropyFiltration E.w.W F.X.V) := submoduleMatrix_3 hV.1

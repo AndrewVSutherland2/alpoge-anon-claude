@@ -176,17 +176,17 @@ theorem distLeCard_29 {m q n : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L}
       have hx0 : 0 ≤ τ₁ + (Fintype.card w.D : ℝ) / sc.lo :=    by linarith
       have hx : τ₁ + (Fintype.card w.D : ℝ) / sc.lo ≤ 2 * (sc.e / sc.T) ^ 4 := by linarith
       have hf := hCardEqBy _ hx0 hx
-      have rEqZero : 0 ≤ binEntropyBound (τ₁ + (Fintype.card w.D : ℝ) / sc.lo) sc.T := by unfold binEntropyBound; positivity
+      have argumentInProof_438 : 0 ≤ binEntropyBound (τ₁ + (Fintype.card w.D : ℝ) / sc.lo) sc.T := by unfold binEntropyBound; positivity
       have hs : τ₁ + (Fintype.card w.D : ℝ) / sc.lo ≤ 1 / 2    := by linarith
       have hTn : ∀ P ∈ sc.ω.S, (n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ sc.T := by
         intro P hP
         have hPY : ((P : ℕ) : ℝ) ≤ sc.Y := (sc.existsComputableEffectiveCase P hP).2
         have hP1 : (1 : ℝ) ≤ ((P : ℕ) : ℝ) := by exact_mod_cast P.2.one_lt.le
         have hl := Real.log_le_log (by linarith) hPY
-        have hAlgebraMapNeZero : 0 ≤ Real.log ((P : ℕ) : ℝ) := Real.log_nonneg hP1
+        have argumentInProof_405 : 0 ≤ Real.log ((P : ℕ) : ℝ) := Real.log_nonneg hP1
         have hnn : (n : ℝ) ≤ sc.n := by exact_mod_cast hn.trans ha.2.1
         have hnl := sc.hLogLeT
-        linarith only [mul_le_mul_of_nonneg_right hnn hAlgebraMapNeZero,
+        linarith only [mul_le_mul_of_nonneg_right hnn argumentInProof_405,
           mul_le_mul_of_nonneg_left hl (Nat.cast_nonneg (α := ℝ) sc.n), hnl]
       refine ⟨(Fintype.card w.D : ℝ) / sc.lo,
         eA + 4 * binEntropyBound (τ₁ + (Fintype.card w.D : ℝ) / sc.lo) sc.T, le_rfl, by positivity,

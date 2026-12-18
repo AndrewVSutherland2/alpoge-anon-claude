@@ -46,9 +46,9 @@ structure BirationalData : Prop where
   lang : LiftLangCondition_2
   schemeSetting_3 : LiftSchemeSettingCondition
 
-theorem jumpGt_7 (k : CompleteVarieties.DualDualConditionExpansionData) (s : BoundCondition) (a : DomIntegralIdentityFinFaceData) (p : BirationalData) {G : ℕ → ℕ} (h₀ : ValuationCondition G)
-    (tendstoGtCoeff : ChainLiftValidData G HeightBoundSteps) : ChainLiftValidData (jump (jump G))^[99 ^ 0] fun H => EquivPermCondition_3 H fun _ => True := by
-  replace tendstoGtCoeff : ChainLiftValidData G^[99 ^ 0] HeightBoundSteps := tendstoGtCoeff
+theorem jumpGt_7 (k : CompleteVarieties.DualDualConditionExpansionData) (s : BoundCondition) (a : DomIntegralIdentityFinFaceData) (p : BirationalData) {G : ℕ → ℕ} (h₀ : IsGrowthFunction G)
+    (tendstoGtCoeff : HoldsAbove G HeightBoundSteps) : HoldsAbove (jump (jump G))^[99 ^ 0] fun H => EquivPermCondition_3 H fun _ => True := by
+  replace tendstoGtCoeff : HoldsAbove G^[99 ^ 0] HeightBoundSteps := tendstoGtCoeff
   have bGt : ∀ i, SizeCalculus.ModelCondition G^[99 ^ i] := fun i => (tendstoGtCoeff.at h₀ i (Nat.zero_le i)).existsLift.1
   have un := p.formallyUnramifiedLocalization p.sizes p.fraction p.cardIffValuationIdentity (p.generatorInProof a.isAlgebraicAdjoin a.closure) p.conductor
   have ce := h₀.liftInProof_3 0 fun _ h => k.hcardToFinset _ _ h
@@ -66,11 +66,11 @@ theorem jumpGt_7 (k : CompleteVarieties.DualDualConditionExpansionData) (s : Bou
     p.round _ _ h (bGt 5) (sh.at h₀ 5) (algebraMapInProof_10.at h₀ 5)
   exact h₀.jumpImpl.effectiveFormJump fun _ h => p.inlStrictBound s.maximalIdealEqLog _ _ h ((toPArithmeticAction.next h₀).at h₀.jumpImpl 0)
 
-theorem jumpInProof_8 (k : CompleteVarieties.DualDualConditionExpansionData) (s : BoundCondition) (q : IdealSheafHeights.ComapBaseGConditionAtlasData) (a : DomIntegralIdentityFinFaceData) (p : BirationalData) {H : ℕ → ℕ} (h₁ : ValuationCondition H)
-    (tendstoGtCoeff : ChainLiftValidData H^[99 ^ 0] HeightBoundSteps) (fr : ChainLiftValidData H^[99 ^ 1] IdealSheafHeights.PairAlgOfSizeCondition_3)
-    (toPArithmeticAction : ChainLiftValidData H^[99 ^ 0] fun H => EquivPermCondition_3 H fun _ => True) :
+theorem jumpInProof_8 (k : CompleteVarieties.DualDualConditionExpansionData) (s : BoundCondition) (q : IdealSheafHeights.ComapBaseGConditionAtlasData) (a : DomIntegralIdentityFinFaceData) (p : BirationalData) {H : ℕ → ℕ} (h₁ : IsGrowthFunction H)
+    (tendstoGtCoeff : HoldsAbove H^[99 ^ 0] HeightBoundSteps) (fr : HoldsAbove H^[99 ^ 1] IdealSheafHeights.PairAlgOfSizeCondition_3)
+    (toPArithmeticAction : HoldsAbove H^[99 ^ 0] fun H => EquivPermCondition_3 H fun _ => True) :
     (RegularConditionCondition (jump H) ∧ LangVojtaWith (jump H) ∧ SchemeSetting.BombieriLangWith (jump H)) ∧
-      (ChainLiftValidData H^[99 ^ 0] mvPolynomialMatrix.PairCardCondition_2 → DivisorialModels.PairMvPolynomialCondition (jump H) ∧ RegularPairCondition (jump H)) := by
+      (HoldsAbove H^[99 ^ 0] mvPolynomialMatrix.PairCardCondition_2 → DivisorialModels.PairMvPolynomialCondition (jump H) ∧ RegularPairCondition (jump H)) := by
   have bGt : ∀ i, SizeCalculus.ModelCondition H^[99 ^ i] := fun i => (tendstoGtCoeff.at h₁ i (Nat.zero_le i)).existsLift.1
   have ce := h₁.liftInProof_3 0 fun _ h => k.hcardToFinset _ _ h
   have wittVector_6 := h₁.liftInProof_3 0 fun _ h => k.transfer _ _ h (bGt 0) (tendstoGtCoeff.at h₁ 0).existsLift.2.2.2.2.2.2.1
@@ -87,7 +87,7 @@ theorem jumpInProof_8 (k : CompleteVarieties.DualDualConditionExpansionData) (s 
   have sumLeIsNonarchimedean := h₁.liftInProof_3 6 fun _ h => (p.impArithmeticGt _ _ h (bGt 6) (psImpl.at h₁ 6) (gp.at h₁ 6) (hg.at h₁ 6)).1 (submoduleInProof_37.at h₁ 6)
   have lv := h₁.liftInProof_3 7 fun _ h => (p.lang _ _ h (hs.at h₁ 7)).1 (sumLeIsNonarchimedean.at h₁ 7)
   have fromBlocksIdentity := h₁.liftInProof_3 8 fun _ h => p.schemeSetting_3 a.trdeg a.basis a.evaluation q.base _ _ h (bGt 8) (lv.at h₁ 8)
-  have top : ∀ {i P}, i ≤ 99 → ChainLiftValidData H^[99 ^ i] P → P (jump H) := fun hi h => h _ (h₁.powLeJump hi)
+  have top : ∀ {i P}, i ≤ 99 → HoldsAbove H^[99 ^ i] P → P (jump H) := fun hi h => h _ (h₁.powLeJump hi)
   refine ⟨⟨top (by norm_num) sumLeIsNonarchimedean, top (by norm_num) lv, top (by norm_num) fromBlocksIdentity⟩, fun elimInProof_3 => ?_⟩
   have fs := h₁.liftInProof_3 1 fun _ h => (s.infinitePlaceMult s.maximalIdealEqLog _ _ h (bGt 1) (ce.at h₁ 1)).1 (elimInProof_3.at h₁ 1)
   have wittVector_6 := h₁.liftInProof_3 6 fun _ h => (p.impArithmeticGt _ _ h (bGt 6) (psImpl.at h₁ 6) (gp.at h₁ 6) (hg.at h₁ 6)).2 (fs.at h₁ 6)
@@ -97,7 +97,7 @@ theorem jumpInProof_8 (k : CompleteVarieties.DualDualConditionExpansionData) (s 
 theorem explicitInequalities (k : CompleteVarieties.DualDualConditionExpansionData) (k' : CharZeroIntermediateFieldCondition_4.DualDualConditionExpansionData) (l : CharZeroIntermediateFieldCondition_4.BirationalData) (s : BoundCondition) (q : IdealSheafHeights.ComapBaseGConditionAtlasData)
     (a : DomIntegralIdentityFinFaceData) (p : BirationalData) (w : ValuationConditionAckCondition) (e : ValuationConditionJumpAckCondition) : ExplicitInequalitiesImpl := by
   have three : ∀ (f : (ℕ → ℕ) → ℕ → ℕ) G, f^[3] G = f (f (f G)) := fun _ _ => rfl
-  have up : ∀ {G P}, ValuationCondition G → ChainLiftValidData G P → ChainLiftValidData (jump (jump G))^[99 ^ 0] P := fun h₀ h _ h' =>
+  have up : ∀ {G P}, IsGrowthFunction G → HoldsAbove G P → HoldsAbove (jump (jump G))^[99 ^ 0] P := fun h₀ h _ h' =>
     h _ fun b => ((h₀.xLeJump b).trans (h₀.jumpImpl.xLeJump b)).trans (h' b)
   have weak := jumpInProof_8 k s q a p w.1.jumpImpl.jumpImpl (up w.1 w.2.2)
     (IdealSheafHeights.jumpInProof_14 k' l q w.1 fun _ h => (w.2.2 _ h).existsLift.1) (jumpGt_7 k s a p w.1 w.2.2)

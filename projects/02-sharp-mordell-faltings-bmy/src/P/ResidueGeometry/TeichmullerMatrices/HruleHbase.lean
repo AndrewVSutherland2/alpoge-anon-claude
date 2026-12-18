@@ -5,7 +5,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace MatrixIsUnitCondition
 
@@ -19,9 +19,9 @@ theorem isUnitWittVector {σ : Type} [Fintype σ] [DecidableEq σ] (M : Matrix �
   exact Matrix.linearIndependent_rows_of_isUnit unit
 
 theorem xEqY_2 (hNlt : PrimeSubfieldCondition_2) {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} {x y : M.F}
-    (h : ∀ ε > 0, CondSuccCondition x y ε) : x = y := by
+    (h : ∀ ε > 0, ShiftClose x y ε) : x = y := by
   have hx : AtTopCondition_2 p (fun _ => x) x := ⟨0, Eventually.of_forall fun _ => by
-    simpa using PrimePowerModules.CondSuccCondition.reflImpl x le_rfl⟩
+    simpa using PrimePowerModules.ShiftClose.reflImpl x le_rfl⟩
   have hy : AtTopCondition_2 p (fun _ => x) y := ⟨1, Eventually.of_forall fun D =>
     h _ (by have : (0 : ℝ) < (p : ℝ) ^ D := pow_pos (by exact_mod_cast (Fact.out : p.Prime).pos) D; positivity)⟩
   exact (hNlt p M (fun _ => x)).2.1 x y hx hy

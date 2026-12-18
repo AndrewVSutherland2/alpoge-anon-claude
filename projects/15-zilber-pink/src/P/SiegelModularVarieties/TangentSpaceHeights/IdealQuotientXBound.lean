@@ -53,7 +53,7 @@ theorem tanPairIdentity (p3Impl : subIff) (gen : SubfieldSubringCondition) : MvP
   obtain ⟨ρ, n, J, I, P, -, ch, -⟩ := valuationConditionIff (γ := Empty) st.adjoinLeSubmodule (le_trans (by norm_num) st.factorialBound)
     (idealQuotient.trans (SiegelOptimalBounds.xBound 40 Y)) Empty.elim
   obtain ⟨q, q1Impl, q2Impl, q3Impl, -⟩ := gen _ _ k (iteratedTower 5 Y) _ z _ P (addIff_12 ch ((addBound_457 st.factorialBound).trans (st.le.trans (SiegelOptimalBounds.xBound 5 Y))))
-    (toNNRealInProof_4.mapDomainEqDegree 5) (st.card.trans (idealQuotient.trans (SiegelOptimalBounds.xBound 5 Y))) (by rw [SiegelOptimalBounds.addIdentity_19]; exact SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (by norm_num) Y)
+    (toNNRealInProof_4.iteratedTower 5) (st.card.trans (idealQuotient.trans (SiegelOptimalBounds.xBound 5 Y))) (by rw [SiegelOptimalBounds.addIdentity_19]; exact SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (by norm_num) Y)
   replace q3Impl := q3Impl 𝒟 fun j => q2Impl _ (fun t r r1 r2 => ?_) (by
     rw [aevalIdentity_210]; exact tan _ (submoduleRename ((ch.sz j).mono (addBound_457 st.factorialBound)) _) (by rw [aeval_rename, ch.root]))
   · have maxMatrix : AnalyticAt ℂ y 0 := Complex.analyticAt_iff_eventually_differentiableAt.2 (hy.mono fun _ a => a.differentiableAt)

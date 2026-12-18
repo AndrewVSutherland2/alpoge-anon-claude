@@ -60,8 +60,8 @@ theorem powLtP {c γ d : ℕ} (hd : 1 ≤ d) {κ a t : ℝ} (hκ₁ : 1 ≤ κ)
     refine lt_of_pow_lt_pow_left₀ 8 hq0Impl.le ?_
     rw [realInProof_66, ← pow_mul, mul_comm]
     exact hp'
-  have differentiableOnEqExp := logLePow_32 hp1 γ
-  rw [← hq] at differentiableOnEqExp
+  have argumentInProof_397 := logLePow_32 hp1 γ
+  rw [← hq] at argumentInProof_397
   set L : ℝ := log p with hLdef
   clear_value L
   have ht' : t ≤ 200 * Y * L := by
@@ -89,7 +89,7 @@ theorem powLtP {c γ d : ℕ} (hd : 1 ≤ d) {κ a t : ℝ} (hκ₁ : 1 ≤ κ)
   have hdt' : ((d : ℝ) + t) ^ γ ≤ Z ^ γ * q := by
     calc ((d : ℝ) + t) ^ γ ≤ (201 * d * Y) ^ γ * L ^ γ := hpowImpl
       _ ≤ (201 * d * Y) ^ γ * ((8 * γ) ^ γ * q) :=
-          mul_le_mul_of_nonneg_left differentiableOnEqExp (pow_nonneg hM0Impl _)
+          mul_le_mul_of_nonneg_left argumentInProof_397 (pow_nonneg hM0Impl _)
       _ = (201 * d * Y) ^ γ * (8 * γ) ^ γ * q := by ring
       _ ≤ Z ^ γ * q := mul_le_mul_of_nonneg_right hPowEqBy_558 hq0Impl.le
   have hqqImpl : q * q ≤ (p : ℝ) := by

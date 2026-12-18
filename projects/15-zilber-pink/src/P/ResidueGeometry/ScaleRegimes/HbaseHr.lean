@@ -41,12 +41,12 @@ theorem zLeLam {j a c : ℕ} (hj : j ≤ n) (h : SubIffFamCondition_3 d n C₀ j
     with s h tr mulEqCard ⟨hΔ, _, _⟩ h2 hti ⟨_, anti, _⟩ hJImpl ht 𝒮 z hz hz'
   have hz₀ : 0 ≤ z := by linarith
   have hb : (1 : ℝ) ≤ s.algebraMapIdentity n C₀ := (one_le_pow₀ hJImpl).trans (Nat.le_ceil _)
-  have heightLeFinrank : Real.exp z ≤ s.logHeightLeFinrank_2 n C₀ (ex n j) :=
+  have heightLeFinrank : Real.exp z ≤ s.powAddTwo n C₀ (ex n j) :=
     calc Real.exp z ≤ Real.exp (30 * s.logSubIff n C₀) := Real.exp_le_exp.2 hz'
       _ = Real.exp (s.logSubIff n C₀) ^ 30 := by rw [← Real.exp_nat_mul]; norm_num
       _ = (s.algebraMapIdentity n C₀ : ℝ) ^ 30 := by rw [Sc.logSubIff, Real.exp_log (by linarith)]
       _ ≤ (s.algebraMapIdentity n C₀ : ℝ) ^ ex n j := pow_le_pow_right₀ hb (by unfold ex; omega)
-      _ ≤ s.logHeightLeFinrank_2 n C₀ (ex n j) := by simp only [Sc.logHeightLeFinrank_2]; push_cast; linarith
+      _ ≤ s.powAddTwo n C₀ (ex n j) := by simp only [Sc.powAddTwo]; push_cast; linarith
   have hL := submoduleInProof_83 (J := s.J) (by linarith) hz₀ 0
   obtain ⟨y, hy, hl⟩ := h 𝒮 _ (mulEqCard z _ hz hL) fun ω => (submoduleLeExp hz₀ 0 ω).trans heightLeFinrank
   exact tr 𝒮 _ y _ z _ _ _ _ (fun p => ⟨((𝒮 p).T.eqvReflSubmoduleMatrix j hj).eqv, (𝒮 p).T.diffHj j hj⟩) hz hL hy hl

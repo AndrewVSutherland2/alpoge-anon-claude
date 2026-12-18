@@ -124,13 +124,13 @@ theorem submonoidEnd_2.closedMulIdentity (o : Subvariety X' (isHomogeneousIdenti
   obtain ⟨𝒯, finsuppAntidiagIffDegree⟩ := h.finsuppAntidiagIffDegree
   obtain ⟨finiteSet, modelInProof_6⟩ := h.modelInProof_6
   obtain ⟨c, c0⟩ := Function.ne_iff.1 (finsuppAntidiagIffDegree.ne p a)
-  obtain ⟨q₀, b, q0, finsuppStrictBound⟩ : ∃ q ∈ X, Θ q c ≠ 0 ∧ J q ∈ W := by_contra fun y => c0 ((eval_X c).symm.trans (z 1 _ (isHomogeneous_X ℂ c)
+  obtain ⟨q₀, b, q0, argumentInProof_399⟩ : ∃ q ∈ X, Θ q c ≠ 0 ∧ J q ∈ W := by_contra fun y => c0 ((eval_X c).symm.trans (z 1 _ (isHomogeneous_X ℂ c)
     fun q ⟨_, t, u, e, m⟩ => (eval_X c).trans (by_contra fun x => y ⟨t, u, parNeZero e x, m⟩)))
   obtain ⟨m, μ, m0, k⟩ := h.reg q₀ b
   choose Q hQ eQImpl using k
   obtain ⟨c', c1⟩ := Function.ne_iff.1 (modelInProof_6.ne _ (h.mem b))
   obtain ⟨k1Impl, k2Impl⟩ := (G.f.coeffX_3 _ _ X' carrierInProof finiteSet modelInProof_6).2 c'
-  obtain ⟨pr, hW, T, t, χ⟩ := k1Impl W o ⟨_, finsuppStrictBound, c1⟩
+  obtain ⟨pr, hW, T, t, χ⟩ := k1Impl W o ⟨_, argumentInProof_399, c1⟩
   have ev : ∀ q ∈ X, ∀ i, eval (totalDegreeEqAeval carrierInProof c' (J q)) (Q i) = (carrierInProof (J q) c')⁻¹ ^ m * μ q * Θ q i := fun q u i => by
     rw [mul_assoc, ← eQImpl i q u, ← PureShimura.RelAevalAllRelData.mvPolynomialIdentity_2 (hQ i)]
     exact congrArg (eval · _) (funext fun _ => div_eq_inv_mul _ _)
@@ -149,7 +149,7 @@ theorem submonoidEnd_2.closedMulIdentity (o : Subvariety X' (isHomogeneousIdenti
       (fun c => (h.addBound_2.1 c).mono fun x u => s1 u.1) (s3Impl.mono fun y u x ⟨v, t, t1, t2, t3Impl⟩ w e => let ⟨q, k, l⟩ := u x v w e
         ⟨q, ⟨k, s1 k, t, t1, mulNeZeroSmulSmul t2 (invNeZeroSmulSmul l), t3Impl⟩, l⟩) cl
     exact ⟨a, q', u', mulNeZeroSmulSmul e' (invNeZeroDivEqInvMul w c0 e), v⟩
-  refine closure_mono ?_ (chartImpl G.f.coeffX_11 totalDegreeIffEval pr Q (fun x => (nz _ b n0).2 (evalEqZero_31.1 x _ finsuppStrictBound c1)) χ fun f y => ?_)
+  refine closure_mono ?_ (chartImpl G.f.coeffX_11 totalDegreeIffEval pr Q (fun x => (nz _ b n0).2 (evalEqZero_31.1 x _ argumentInProof_399 c1)) χ fun f y => ?_)
   · rintro _ ⟨x, u, v, w, rfl⟩
     obtain ⟨y, y1Impl, -, rfl⟩ := (k2Impl _ fun f u => evalEqZero_31.2 fun y v => evalEqZero_31.1 u y ((closedIffMvPolynomial.1 o.1).1 v)).1 x u ⟨T, t, by
       simpa only [map_prod, eval_X] using w⟩
@@ -158,7 +158,7 @@ theorem submonoidEnd_2.closedMulIdentity (o : Subvariety X' (isHomogeneousIdenti
     exact ⟨q, ⟨q1Impl, (rtImpl q q1Impl.1 v).1⟩, (rtImpl q q1Impl.1 v).2.symm⟩
   · obtain ⟨n, F, f1, f2⟩ := OptimalSubvarieties.C.evalIdentity_114 f c
     refine (f2 _).1 (z n F f1 fun q u => (h.mulIdentitySubsetZ (hyp X Θ f1) ((o.2.2 _ _ (h.closedInProof_18 (hyp X Θ f1)) (hyp X' carrierInProof hc) fun w v =>
-      or_iff_not_imp_right.2 fun x => ?_).resolve_right fun x => n0 (x finsuppStrictBound).2) u).2) c0
+      or_iff_not_imp_right.2 fun x => ?_).resolve_right fun x => n0 (x argumentInProof_399).2) u).2) c0
     obtain ⟨t, ⟨t1, -⟩, t2, t3Impl⟩ := h.ex o.1 s v
     obtain ⟨r1, r2⟩ := nz t t1 fun e => x ⟨(s v).1, (evalIff_9 hc t3Impl).2 e⟩
     exact ⟨(s v).1, t, ⟨t1, (f2 _).2 fun _ => (congrArg (eval · f) (rtImpl t t1 r2).2).symm.trans

@@ -16,7 +16,7 @@ import P.PointedCurveHeights.DiscFormComparison.HdiscHspan
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ValuationSubringSubfieldDerivation
 
-theorem filterInProof_2 : BirationalData where
+theorem filterInProof_2 : PolarFormBoundSteps where
   convergentInProof_3 := hahnSeriesCoeff
   clear := avoidsCenters
   convergentInProof_2 := hdiscHclear

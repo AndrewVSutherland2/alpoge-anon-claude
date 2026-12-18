@@ -137,7 +137,7 @@ theorem submoduleEqMatrix_8 {a : ℕ} (ha : 1 ≤ a) (hu : ∀ w v, F.u a w v �
 theorem submoduleIdentity_205 (a : ℕ) (c : Fin k) (n : Fin (k * (2 * F.intermediateFieldFrame))) :
     F.submoduleInProof_106 a c ((n : ℕ) + 1) = F.submoduleInProof_106 a c n ⊓ SubmoduleSystem.Sub.comap (F.matrixInProof_372 a c n) ⊥ := by
   have key : ∀ (j : ℕ) (x : Fin (2 * F.intermediateFieldFrame) × Fin k → A.M.W), arithmeticAction A.M.W (F.matrixInProof_456 a c j) x = 0 ↔
-      ∀ m : Fin (k * (2 * F.intermediateFieldFrame)), (m : ℕ) < j → arithmeticAction A.M.W (F.evalDistinctElim a c) x m = 0 := by
+      ∀ m : Fin (k * (2 * F.intermediateFieldFrame)), (m : ℕ) < j → arithmeticAction A.M.W (F.taylorCoeffMatrix a c) x m = 0 := by
     intro j x
     rw [funext_iff]
     refine forall_congr' fun m => ?_
@@ -148,7 +148,7 @@ theorem submoduleIdentity_205 (a : ℕ) (c : Fin k) (n : Fin (k * (2 * F.interme
         Finset.sum_const_zero, Pi.zero_apply]
       exact ⟨fun _ h => absurd h hm, fun _ => trivial⟩
   have hPolynomialEqInr : ∀ x : Fin (2 * F.intermediateFieldFrame) × Fin k → A.M.W,
-      arithmeticAction A.M.W (F.matrixInProof_372 a c n) x = 0 ↔ arithmeticAction A.M.W (F.evalDistinctElim a c) x n = 0 := by
+      arithmeticAction A.M.W (F.matrixInProof_372 a c n) x = 0 ↔ arithmeticAction A.M.W (F.taylorCoeffMatrix a c) x n = 0 := by
     intro x
     simp only [funext_iff, Unique.forall_iff, Pi.zero_apply, arithmeticActionEqSum, NodeInjInjectiveNodeData.matrixInProof_372, Matrix.of_apply]
   unfold NodeInjInjectiveNodeData.submoduleInProof_106

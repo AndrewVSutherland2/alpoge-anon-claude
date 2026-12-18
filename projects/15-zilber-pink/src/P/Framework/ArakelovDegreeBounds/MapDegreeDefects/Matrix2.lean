@@ -247,7 +247,7 @@ theorem logEqLogUniv (g : Matrix κ ι ℤ) :
   simp [logRowSupportCost, inlInr_15, Fintype.sum_sum_type, Finset.card_filter]
   congr!
 
-theorem evalDistinctElim {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec) {S : A.M.Sub ι} {S' : A.M.Sub μ}
+theorem of_rationalImage {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec) {S : A.M.Sub ι} {S' : A.M.Sub μ}
     {a : ι → ℝ} {b : κ → ℝ} {a' : μ → ℝ} (hab : ∀ k i, g k i ≠ 0 → Real.log |(g k i : ℝ)| ≤ a i - b k) {X y}
     (h : A.SubNilIsEmptyNilCases (κ ⊕ μ) (directSumSubspace (rationalImage g S) S') (Sum.elim b a') 0 X y) :
     ∃ X' y', X + A.globalImageDefectENNReal g S ≤ X' ∧ y - logRowSupportCost g ≤ y' ∧

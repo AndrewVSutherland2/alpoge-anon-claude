@@ -121,7 +121,7 @@ theorem aevalEqAlgebraMap_15 {k E : Type} [Field k] [PerfectField k] [Field E] [
   have hAevalIdentity_5 : ∀ (A : Type) [CommRing A] [Algebra k A] (z : A),
       aeval z H = aeval z (existsDifferentiableOnEval n) := by
     intro A _ _ z; rw [hH, ← algebraMap_int_eq, aeval_map_algebraMap]
-  have hEvalNeZero : aeval x G = x ^ 3 - 2 := by
+  have argumentInProof_412 : aeval x G = x ^ 3 - 2 := by
     rw [hG, ← algebraMap_int_eq, aeval_map_algebraMap]; simp [map_ofNat]
   have overInProof_24 : UpdateCondition 2 (aeval x (existsDifferentiableOnEval n)) := by
     rw [← hAevalIdentity_5]; exact (ofPowerSeriesInProof_5 k E E G H x y inferInstance h2 hGH hRenameIdentity coeffInProof_60 hxy).1
@@ -148,7 +148,7 @@ theorem aevalEqAlgebraMap_15 {k E : Type} [Field k] [PerfectField k] [Field E] [
   have hgn := (ofPowerSeriesInProof_5 k E K' G H x y inferInstance h2 hGH hRenameIdentity coeffInProof_60 hxy).2 w g hwH hg
   rw [hH, castRingHomEqN n hn] at hgn
   have hy2 : (algebraMap E K' y) ^ 2 = (algebraMap E K' x) ^ 3 - 2 := by
-    rw [← map_pow, hxy.2.1, hEvalNeZero, map_sub, map_pow, map_ofNat]
+    rw [← map_pow, hxy.2.1, argumentInProof_412, map_sub, map_pow, map_ofNat]
   have hw2Impl : w ^ 2 = aeval (algebraMap E K' x) (existsDifferentiableOnEval n) := by
     rw [hw.1, mvPolynomialIdentity_26]
   have hAlgebraMapIdentity_117 : AlgebraMapHahnSeriesCondition j' (algebraMap E K' x) (algebraMap E K' y) a b :=

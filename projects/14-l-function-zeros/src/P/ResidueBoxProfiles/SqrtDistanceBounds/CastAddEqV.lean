@@ -5,7 +5,7 @@ public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
 public import P.ResidueConePoints.PrimewiseSpans.MeasurableConditionCardCondition
 public import P.ResidueConePoints.PrimewiseSpans.PolynomialIdentityIdentity
 public import P.GaloisPrimeEstimates.BumpProfiles.ConeIdentity
-public import P.ResidueGeometry.ScaleRegimes.DerivIdealSheafIteratePowLe
+public import P.ResidueGeometry.ScaleRegimes.ScaleInequalitiesAndSampling
 
 @[expose] public section
 
@@ -136,10 +136,10 @@ theorem lamInProof_22 {σ : Type} [Fintype σ] [DecidableEq σ] {ω : TotalDegre
   ⟨hV, hst.2.1, fun P hP => ⟨(hst.1 P hP).1, (hst.1 P hP).2, hst.2.2 P hP, hE P hP⟩⟩
 
 theorem primesGt {ω : TotalDegreeRegularCondition} {S r : ℝ} (hS : 1 ≤ S) (hrS : r ≤ S)
-    (differentiableOnEqExp : ∀ P ∈ ω.S, Real.log P ≤ S) {γ : Nat.Primes → ℝ → ℝ≥0}
+    (argumentInProof_397 : ∀ P ∈ ω.S, Real.log P ≤ S) {γ : Nat.Primes → ℝ → ℝ≥0}
     (hγ : ∀ P ∈ ω.S, Measurable (γ P) ∧ ∀ μ, (γ P μ : ℝ) ≤ r) :
     MeasurableConditionCardCondition ω S 1 fun P (_ : Unit) => digitsInProof (γ P) := by
-  refine ⟨fun P hP => ⟨fun _ => ?_, fun _ m μ => ?_⟩, by simpa using hS, fun P hP => by simpa using differentiableOnEqExp P hP⟩
+  refine ⟨fun P hP => ⟨fun _ => ?_, fun _ m μ => ?_⟩, by simpa using hS, fun P hP => by simpa using argumentInProof_397 P hP⟩
   · have hr : 0 ≤ r := le_trans (γ P 0).2 ((hγ P hP).2 0)
     exact measurableCondition (hγ P hP).1 ⟨r.toNNReal, fun μ => by
       rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ hr]; exact (hγ P hP).2 μ⟩

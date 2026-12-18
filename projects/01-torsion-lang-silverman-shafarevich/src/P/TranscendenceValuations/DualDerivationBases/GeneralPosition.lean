@@ -99,11 +99,11 @@ theorem detEqInr [Fintype Λ] [DecidableEq Λ] {e : ℕ} {P : Λ → MvPolynomia
   have : ∀ s : Finset Λ, LinearIndepOn Q (fun l k => aeval (p l) (P k)) (s : Set Λ) := fun s => by
     refine Finset.induction_on_max_value τ s (by simp) fun a s n u ih => ?_
     · have l := finsuppAntidiagIffDegree (τ a).zero_le
-      obtain ⟨w, w1Impl, finsuppStrictBound⟩ := (Submodule.ne_bot_iff _).1 (LinearMap.ker_ne_bot_of_finrank_lt (f := mulVecLin (of fun (x : s) k =>
+      obtain ⟨w, w1Impl, argumentInProof_399⟩ := (Submodule.ne_bot_iff _).1 (LinearMap.ker_ne_bot_of_finrank_lt (f := mulVecLin (of fun (x : s) k =>
         (⟨_, aevalMemK (gMembership_25 l (c k).1) (succLeOfLtLtOfNeMem finsuppAntidiagIffDegree i h n u x.2)⟩ : K (τ a)))) (by
           simpa using Finset.card_lt_univ_of_notMem n))
       rw [Finset.coe_insert]
-      refine ih.insert fun q => finsuppStrictBound (funext fun k => Subtype.ext (congrFun (b (fun k => w k) ((h a).1 _
+      refine ih.insert fun q => argumentInProof_399 (funext fun k => Subtype.ext (congrFun (b (fun k => w k) ((h a).1 _
         (sum_mem fun k _ => mul_mem ⟨C (w k), map_C _ _⟩ (gMembership_25 l (c k).1)) e (IsHomogeneous.sum _ _ _ fun k _ => (c k).2.C_mul _) ?_)) k))
       have := Submodule.span_le (p := LinearMap.ker (dotProductBilin Q Q fun k => (w k : Q))).2 (by
         rintro _ ⟨x, m, rfl⟩

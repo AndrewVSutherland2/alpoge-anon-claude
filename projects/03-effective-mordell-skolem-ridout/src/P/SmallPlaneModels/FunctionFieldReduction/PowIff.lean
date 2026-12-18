@@ -36,11 +36,11 @@ theorem addMembership_20 {z : L} (hz : CoeffSubfieldCondition k z) {E : Dv k L} 
   · refine (oneBound_10 P h1).trans ?_
     rw [← WithZero.exp_zero, WithZero.exp_le_exp]
     omega
-  · have rEqZero : f ≠ 0 := by
+  · have argumentInProof_438 : f ≠ 0 := by
       rintro rfl
       simp at h1
-    refine (withZeroBound P rEqZero).trans (WithZero.exp_le_exp.2 ?_)
-    have h2 := (valuationIdentityIff_3 rEqZero).1 hf P
+    refine (withZeroBound P argumentInProof_438).trans (WithZero.exp_le_exp.2 ?_)
+    have h2 := (valuationIdentityIff_3 argumentInProof_438).1 hf P
     have h3 : P.valuationIdentity f < 0 := by
       rw [← not_le, valuationSubringInProof.vAddIffValuation]
       exact h1
@@ -48,10 +48,10 @@ theorem addMembership_20 {z : L} (hz : CoeffSubfieldCondition k z) {E : Dv k L} 
 
 theorem valuationIdentityDistinct_6 {z : L} (hz : CoeffSubfieldCondition k z) {P : valuationSubringInProof k L} {f : L} (hf : P.valuationIdentity f = 1) :
     derivationRatFunc k z f ≠ 0 ∧ P.valuationIdentity (derivationRatFunc k z f) = -supportValuationSubring k z P := by
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp [valuationSubringInProof.valuationIdentity] at hf
-  obtain ⟨hNeInProof, hordImpl⟩ := valuationIdentityDistinct_2 P rEqZero (by rw [hf]; simp)
+  obtain ⟨hNeInProof, hordImpl⟩ := valuationIdentityDistinct_2 P argumentInProof_438 (by rw [hf]; simp)
   have hu0 : derivationRatFunc k z P.u ≠ 0 := left_ne_zero_of_mul_eq_one (mulEqOne_45 hz P)
   rw [mulIdentity_36 hz (transcendentalIsSeparable P) f]
   refine ⟨mul_ne_zero hu0 hNeInProof, ?_⟩

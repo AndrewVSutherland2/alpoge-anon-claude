@@ -45,7 +45,7 @@ def ClosedConditionSubmoduleCondition_4 : Prop :=
     ∃ U ∈ 𝒰, ∃ J, SubMatrixLowRelEqCases L J₀ U J ∧ IsLeast {S | IsLeastCondition_2 L J₀ Γ S ∧ W ⊆ S} (matrixEqCard L J₀ Γ U J)
 
 def SubComapBoundInfLeDepData : Prop :=
-  ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ)), J₀ ∈ pts L → DimCondition L J₀ Γ →
+  ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ)), J₀ ∈ periodPoints L → Arithmetic L J₀ Γ →
     WellDefined L J₀ Γ ∧ ClosedConditionDimCondition_4 L J₀ Γ ∧ FrameDifferentiableOnCondition L J₀ Γ ∧ ClosedConditionSubmoduleCondition_4 L J₀ Γ
 
 end PureShimura

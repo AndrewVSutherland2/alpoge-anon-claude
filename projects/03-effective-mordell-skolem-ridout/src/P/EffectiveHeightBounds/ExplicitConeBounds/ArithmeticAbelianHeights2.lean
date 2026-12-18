@@ -78,7 +78,7 @@ theorem logLeAdd_2 {ι : Type} [Fintype ι] (D : MvPolynomial ι ℤ)
   have honeImpl : (1 : ℝ) ≤ (s + 1) ^ s := one_le_pow₀ (by linarith)
   have hpowImpl : 1 + (s + 1 : ℝ) ^ s * s ≤ (s + 1 : ℝ) ^ (s + 1) := by
     rw [pow_succ]; nlinarith
-  have differentiableOnEqExp : Real.log (s + 1 : ℝ) ≤ s := by
+  have argumentInProof_397 : Real.log (s + 1 : ℝ) ≤ s := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < s + 1 by positivity)
     linarith
   have hRangeEqSumNonneg : 0 ≤ ∑ m ∈ D.support, |((D.coeff m : ℤ) : ℝ)| :=

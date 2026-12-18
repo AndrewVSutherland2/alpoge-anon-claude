@@ -62,17 +62,17 @@ theorem adjoinEqTop (co : ∀ a ∈ V, ∀ i, a i ≠ 0 → H.wt i ≠ 0 ∧ Pi.
     refine ih M (by simpa using c) (fun j p => st j (Multiset.mem_cons_of_mem p)) d (co _ (st b b1Impl _ m) d f).2 ?_
     rw [H.grImpl b i d (by simpa [derivativeEqCoeff] using f), ← e, Multiset.map_cons, Multiset.sum_cons, add_comm (H.wt b), add_assoc]
 theorem weierstrassPIdentity (constantCoeffEqAdd : ∀ a ∈ W, ∀ b ∈ W, ad H.L ℂ a *ᵥ b ∈ W) (caImpl : ∀ h, AddSubgroupIsOpenDifferentiableOn H h → h ∈ W) (ce : ∀ z, AddSubgroupIsOpenDifferentiableOn H z →
-    (∀ a ∈ W, ∀ b ∈ W, a ⬝ᵥ isKillingDistinct H.L ℂ *ᵥ ad H.L ℂ b *ᵥ z = 0) → ∀ a ∈ W, ad H.L ℂ z *ᵥ a = 0) :
+    (∀ a ∈ W, ∀ b ∈ W, a ⬝ᵥ killingMatrix H.L ℂ *ᵥ ad H.L ℂ b *ᵥ z = 0) → ∀ a ∈ W, ad H.L ℂ z *ᵥ a = 0) :
     ∃ Λ : LtImpl l, ∀ a, a ∈ W ↔ ∀ i, a i ≠ 0 → H.wt i ∈ Λ := by
   classical
-  obtain ⟨P, hP⟩ : ∃ P : Submodule ℂ (MatrixMvPolynomialCondition n ℂ), ∀ v, v ∈ P ↔ ∀ a ∈ W, a ⬝ᵥ isKillingDistinct H.L ℂ *ᵥ v = 0 :=
-    ⟨(toBilin' (isKillingDistinct H.L ℂ)).orthogonal W, fun v => by
+  obtain ⟨P, hP⟩ : ∃ P : Submodule ℂ (MatrixMvPolynomialCondition n ℂ), ∀ v, v ∈ P ↔ ∀ a ∈ W, a ⬝ᵥ killingMatrix H.L ℂ *ᵥ v = 0 :=
+    ⟨(toBilin' (killingMatrix H.L ℂ)).orthogonal W, fun v => by
       simp only [LinearMap.BilinForm.mem_orthogonal_iff, LinearMap.BilinForm.isOrtho_def, toBilin'_apply']⟩
   have placeValuationIdentity : ∀ a ∈ W, ∀ v ∈ P, ad H.L ℂ a *ᵥ v ∈ P := fun a m v p => (hP _).2 fun b q => by
     rw [← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, (hP v).1 p _ (constantCoeffEqAdd a m b q)]
   have cW : ∀ a ∈ W, ∀ i, a i ≠ 0 → Pi.single i 1 ∈ W := fun a m i e => (eq_or_ne (H.wt i) 0).elim
     (fun w => caImpl _ (singleInProof_5 w)) (singleMemV σ (fun h c => constantCoeffEqAdd h (caImpl h c)) m e)
-  have kw : ∀ (R : Type) [CommRing R] i j, H.wt i + H.wt j ≠ 0 → isKillingDistinct H.L R i j = 0 := fun R _ i j e => by
+  have kw : ∀ (R : Type) [CommRing R] i j, H.wt i + H.wt j ≠ 0 → killingMatrix H.L R i j = 0 := fun R _ i j e => by
     have := traceIdentity (L := H.L) (R := R) (Pi.single i 1) (Pi.single j 1)
     rw [single_one_dotProduct, mulVec_single_one] at this
     exact this.trans (Finset.sum_eq_zero fun a _ => mulMemSubmodule (S'' := {H.wt i + H.wt j}) (singleMemSubmodule_2 (S := {H.wt i}) rfl)
@@ -83,7 +83,7 @@ theorem weierstrassPIdentity (constantCoeffEqAdd : ∀ a ∈ W, ∀ b ∈ W, ad 
     refine mul_ne_zero c0 e (b2Impl.symm.trans (congrFun (eq_zero_of_mulVec_eq_zero (v := b) (intermediateFieldIff σ ℂ).isKillingDistinct.ne_zero
       (funext fun j => ?_)) i))
     exact (eq_or_ne (H.wt j) 0).elim (fun q => (single_one_dotProduct j _).symm.trans ((hP b).1 b1Impl _ (caImpl _ (singleInProof_5 q))))
-      fun q => show ∑ r, isKillingDistinct H.L ℂ j r * b r = 0 from Finset.sum_eq_zero fun r _ => (eq_or_ne (H.wt r) (H.wt i)).elim (fun u => mul_eq_zero_of_left
+      fun q => show ∑ r, killingMatrix H.L ℂ j r * b r = 0 from Finset.sum_eq_zero fun r _ => (eq_or_ne (H.wt r) (H.wt i)).elim (fun u => mul_eq_zero_of_left
         (kw ℂ j r (by rwa [u, w, add_zero])) _) fun u => mul_eq_zero_of_right _ (b3Impl r u)
   have op : ∀ i j, H.wt i + H.wt j = 0 → Pi.single i 1 ∉ W → Pi.single j 1 ∈ P := fun i j o e => (hP _).2 fun a m => by
     rw [mulVec_single_one]
@@ -96,8 +96,8 @@ theorem weierstrassPIdentity (constantCoeffEqAdd : ∀ a ∈ W, ∀ b ∈ W, ad 
       ⟨(countablePolynomial a m.2 i e).1, cW a m.1 i e, (countablePolynomial a m.2 i e).2⟩
     have s2 : ∀ a ∈ W, ∀ v ∈ W ⊓ P, ad H.L ℂ a *ᵥ v ∈ W ⊓ P := fun a m v p => ⟨constantCoeffEqAdd a m v p.1, placeValuationIdentity a m v p.2⟩
     obtain ⟨z, hz⟩ := mulVec_surjective_iff_isUnit.2 ((isUnit_iff_isUnit_det _).2 σ.leRflCastNeZero.isKillingDistinct) fun j => ∑ r ∈ R, (H.L.c j r r : ℝ)
-    have z1Impl : ∀ u, u ⬝ᵥ isKillingDistinct H.L ℂ *ᵥ comapIdentity z = ∑ r ∈ R, ad H.L ℂ u r r := fun u => by
-      rw [show isKillingDistinct H.L ℂ = (isKillingDistinct H.L ℝ).map ofReal from (FrobeniusMatrices.mapMatrixIdentity_6 ofRealHom).symm, ← comapIdentityEqOfReal, hz]
+    have z1Impl : ∀ u, u ⬝ᵥ killingMatrix H.L ℂ *ᵥ comapIdentity z = ∑ r ∈ R, ad H.L ℂ u r r := fun u => by
+      rw [show killingMatrix H.L ℂ = (killingMatrix H.L ℝ).map ofReal from (FrobeniusMatrices.mapMatrixIdentity_6 ofRealHom).symm, ← comapIdentityEqOfReal, hz]
       simp only [FrobeniusMatrices.sumIdentity_18, dotProduct, comapIdentity, ofReal_sum, ofReal_intCast, Finset.mul_sum]
       exact Finset.sum_comm
     have z2Impl : AddSubgroupIsOpenDifferentiableOn H z := fun j w => by
@@ -157,7 +157,7 @@ theorem mvPowerSeries_2.ssImpl (h : mvPowerSeries_2 E S) (m : y ∈ D.X) (e : ad
   have := congrArg (E *ᵥ · *ᵥ S *ᵥ z) (AdelicGaloisAction.ExistsEvalEqIffExistsEqMulSelfTheory.equivPerm_3 (connectedComponentIn_subset _ _ m).2 (A := ad D.L ℝ b)
     (M := S * LinearMap.toMatrix' g * E) (M' := 0) (by
       linear_combination (norm := (simp only [two_smul]; noncomm_ring)) -(mulIdentity_13 (L := D.L) b * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2)) -
-        (2 : ℝ) • (isKillingDistinct D.L ℝ * (c * ad D.L ℝ y + ad D.L ℝ y * c))) fun μ v q => by
+        (2 : ℝ) • (killingMatrix D.L ℝ * (c * ad D.L ℝ y + ad D.L ℝ y * c))) fun μ v q => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, LinearMap.toMatrix'_mulVec, zero_mulVec]
     obtain o | o := eq_or_ne (E *ᵥ v) 0
     · rw [o, map_zero, mulVec_zero]

@@ -54,7 +54,7 @@ private lemma rLtBall (hD : SpaceIooCondition) {C : ConeSpaceToConeEqnData N n} 
     residueEqZero_2] at hg
   rw [← hf] at hg
   have hLogNonneg : 0 ≤ -Real.log r := neg_nonneg.2 (Real.log_nonpos hr0.le hr2Impl.le)
-  have differentiableOnEqExp : -Real.log r ≤ 2 * (1 - r) := by
+  have argumentInProof_397 : -Real.log r ≤ 2 * (1 - r) := by
     have h1 := Real.one_sub_inv_le_log_of_pos hr0
     have h2 : r⁻¹ * r = 1 := inv_mul_cancel₀ hr0.ne'
     have h3 : 0 < r⁻¹ := inv_pos.2 hr0
@@ -67,7 +67,7 @@ private lemma rLtBall (hD : SpaceIooCondition) {C : ConeSpaceToConeEqnData N n} 
     have := neg_abs_le (C.ballLog δ φ X - C.ballLog δ φ fun z => X (r * z))
     linarith
   have h4 : b * ballDetIdentity X * (-Real.log r) ≤ |b * ballDetIdentity X| * (2 * (1 - r)) :=
-    mul_le_mul (le_abs_self _) differentiableOnEqExp hLogNonneg (abs_nonneg _)
+    mul_le_mul (le_abs_self _) argumentInProof_397 hLogNonneg (abs_nonneg _)
   rw [div_mul_eq_mul_div, le_div_iff₀ hε]
   nlinarith
 
@@ -150,13 +150,13 @@ private lemma ballLeNorm (hE : SpaceDifferentiableOnCondition) (hD : SpaceIooCon
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _)
   · have matrixIdentity_56 : a ∈ closedBall (0 : ℂ) (2 / 3) := mem_closedBall_zero_iff.2 (by linarith)
     have hDa := hD a matrixIdentity_56
-    have charZeroSubEqZero : ‖X z0‖ ≤ ‖X a‖ := isMinOn_iff.1 hminImpl a matrixIdentity_56
+    have argumentInProof_395 : ‖X z0‖ ≤ ‖X a‖ := isMinOn_iff.1 hminImpl a matrixIdentity_56
     calc ‖deriv X a‖ ^ 2 * (1 - ‖a‖) ≤ D ^ 2 * 1 :=
           mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) hDa 2) (by linarith [norm_nonneg a]) (by linarith)
             (sq_nonneg _)
       _ = D ^ 2 / ‖X z0‖ ^ 2 * ‖X z0‖ ^ 2 := by rw [mul_one, div_mul_cancel₀ _ (pow_ne_zero 2 hm.ne')]
       _ ≤ D ^ 2 / ‖X z0‖ ^ 2 * ‖X a‖ ^ 2 :=
-          mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hm.le charZeroSubEqZero 2) (by positivity)
+          mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hm.le argumentInProof_395 2) (by positivity)
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) (sq_nonneg _)
 
 theorem isClosedSpace : LiftRegularCondition := by
@@ -175,7 +175,7 @@ theorem isClosedSpace : LiftRegularCondition := by
   refine (hX.1.2.2.const_mul ((N : ℝ) * B ^ 2)).mono'
     (((differentiableOnBall_3.analyticOnNhd isOpen_ball).deriv.continuousOn.norm.pow 2).aestronglyMeasurable measurableSet_ball)
     ((ae_restrict_mem measurableSet_ball).mono fun z hz => ?_)
-  have hValueEqZero_22 : X z ≠ 0 := (hX.1.1.2 z hz).1.1
+  have argumentInProof_423 : X z ≠ 0 := (hX.1.1.2 z hz).1.1
   have hpos : 0 < detIdentity (X z) := lt_of_lt_of_le (by positivity) (normLeDetIdentity (X z))
   have hXB : ‖X z‖ ≤ B := hYX hz ▸ hB z (ball_subset_closedBall hz)
   rw [hderImpl hz, Real.norm_of_nonneg (sq_nonneg _)]

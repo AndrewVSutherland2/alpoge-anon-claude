@@ -110,7 +110,7 @@ theorem comapIdentity_105 {U : ℕ → M.Sub Unit} (hU : Monotone U) {q : K[X]} 
 
 theorem comapIdentity_90 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {U : ℕ → M.Sub Unit}
     (hU : Monotone U) {f : K[X]} {d : ℕ} (hf : f.natDegree ≤ d)
-    (h0 : ∑ i ∈ Finset.range (d + 1), f.coeff i * (onePointMatrix g).1 ^ i * (onePointMatrix g).2 ^ (d - i) ≠ 0) (e : ℕ) :
+    (h0 : ∑ i ∈ Finset.range (d + 1), f.coeff i * (firstRowKernelVector g).1 ^ i * (firstRowKernelVector g).2 ^ (d - i) ≠ 0) (e : ℕ) :
     (DetFinTwoValSuccTheory.existsIdealMvPolynomial g U (e + d)).comap (polyMulMatrix f e (e + d)) = DetFinTwoValSuccTheory.existsIdealMvPolynomial g U e := by
   classical
   obtain ⟨y, hy⟩ := ValInjValAddNatTheory.xEqMatrix hg (ValInjValAddNatTheory.prodGt (d + 1) f)
@@ -122,14 +122,14 @@ theorem comapIdentity_90 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {U : 
   have hq0Impl : q.coeff 0 ≠ 0 := by
     intro hq0Impl
     apply h0
-    have hL : (monomialRow (onePointMatrix g) (d + 1) *ᵥ ValInjValAddNatTheory.prodGt (d + 1) f) () =
-        ∑ i ∈ Finset.range (d + 1), f.coeff i * (onePointMatrix g).1 ^ i * (onePointMatrix g).2 ^ (d - i) := by
+    have hL : (monomialRow (firstRowKernelVector g) (d + 1) *ᵥ ValInjValAddNatTheory.prodGt (d + 1) f) () =
+        ∑ i ∈ Finset.range (d + 1), f.coeff i * (firstRowKernelVector g).1 ^ i * (firstRowKernelVector g).2 ^ (d - i) := by
       rw [Finset.sum_range]
       simp only [Matrix.mulVec, dotProduct, monomialRow, ValInjValAddNatTheory.prodGt, Nat.add_sub_cancel]
       exact Finset.sum_congr rfl fun i _ => by ring
-    have hp : (g 0 0 * (onePointMatrix g).1 + g 0 1 * (onePointMatrix g).2, g 1 0 * (onePointMatrix g).1 + g 1 1 * (onePointMatrix g).2) =
+    have hp : (g 0 0 * (firstRowKernelVector g).1 + g 0 1 * (firstRowKernelVector g).2, g 1 0 * (firstRowKernelVector g).1 + g 1 1 * (firstRowKernelVector g).2) =
         ((0 : K), g.det) := by
-      simp only [onePointMatrix, Matrix.det_fin_two, Prod.mk.injEq]
+      simp only [firstRowKernelVector, Matrix.det_fin_two, Prod.mk.injEq]
       constructor <;> ring
     rw [← hL, hy, Matrix.mulVec_mulVec, BinaryForms.matrixIdentity_38, hp]
     simp only [Matrix.mulVec, dotProduct, monomialRow, ValInjValAddNatTheory.prodGt]
@@ -159,7 +159,7 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMas
 variable {k : ℕ}
 
 theorem submoduleSystemIdentity_57 (E : h.SupportMonomialDataMatrixExtData k) (z : Fin k → h.W.M.F) (v : Fin k) (a : ℤ) (e d : ℕ)
-    (F : (𝓞 L)[X]) (hF : F.natDegree ≤ d) (h0 : rangeCoeff F d (BinaryForms.onePointMatrix (E.g v)) ≠ 0) :
+    (F : (𝓞 L)[X]) (hF : F.natDegree ≤ d) (h0 : rangeCoeff F d (BinaryForms.firstRowKernelVector (E.g v)) ≠ 0) :
     SubmoduleSystem.Sub.comap (toF (BinaryForms.polyMulMatrix F e (e + d))) (subInProof_90 E z v a (e + d)) = subInProof_90 E z v a e := by
   have hU : Monotone fun j : ℕ => (z v).step ((a : ℝ) - (j : ℝ)) := by
     intro i j hij
@@ -171,7 +171,7 @@ theorem submoduleSystemIdentity_57 (E : h.SupportMonomialDataMatrixExtData k) (z
     rw [toF, BinaryForms.matrixIdentity_66]
   have hdegImpl : (F.map (algebraMap (𝓞 L) L)).natDegree ≤ d := Polynomial.natDegree_map_le.trans hF
   have h0Impl : ∑ i ∈ Finset.range (d + 1), (F.map (algebraMap (𝓞 L) L)).coeff i *
-      (BinaryForms.onePointMatrix (E.g v)).1 ^ i * (BinaryForms.onePointMatrix (E.g v)).2 ^ (d - i) ≠ 0 := by
+      (BinaryForms.firstRowKernelVector (E.g v)).1 ^ i * (BinaryForms.firstRowKernelVector (E.g v)).2 ^ (d - i) ≠ 0 := by
     convert h0 using 1
     unfold rangeCoeff
     simp only [Polynomial.coeff_map]

@@ -19,7 +19,7 @@ namespace ArtinLSeries.Base
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.Filter ArtinLSeries.CoefficientNets
 
 theorem existsNeZeroMatrix (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∀ CsImpl cs : ℕ, ∃ C c : ℕ, ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData)
-    (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N], ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R,
+    (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ) [NeZero N], ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R,
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), InjectiveMatrixCondition CsImpl 𝓔 N →
     ∀ (U δ e₁ S Λ e R' D o : ℝ),
       (N : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * (h * sc.T) ^ c ≤ Real.exp (3 * sc.n * Real.log sc.Y) → sc.T ^ (1 / 1000 : ℝ) / 10 ≤ U → U ≤ 9 / 20 * sc.T ^ (1 / 1000 : ℝ) →
@@ -32,13 +32,13 @@ theorem existsNeZeroMatrix (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCond
             (δ * Real.sqrt (Fintype.card (matrixInProof_2 κ m)))) →
       (∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * sc.T ^ cs ≤ N →
           ((CsImpl : ℝ) / ε) ^ m * sc.T ^ cs ≤ N₁ →
-          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl argumentInProof_413 α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
           Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)) e₁) →
       distLeAdd (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) S Λ e → RationalPointInProof (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) R' D o →
       ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_230 η m α.2).of_applyInProof h η) (famMatrix (w := w) 𝓔 N (toNNRealInProof_12 h) R) (3 * sc.n * Real.log sc.Y) (U - 10 * Real.log sc.T) (C * δ + ResidueFamilyEstimates.oneInProof sc 9) ∧
         (∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * sc.T ^ cs ≤ N →
           ((CsImpl : ℝ) / ε) ^ m * sc.T ^ cs ≤ N₁ →
-          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl argumentInProof_413 α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
             Le zMod_2 (famMatrix (w := w) 𝓔 N (toNNRealInProof_12 h) R) (FamImpl.pi fun α => (ζ α).toFamImpl) (e₁ + ResidueFamilyEstimates.oneInProof sc 9)) ∧
         distLeAdd (famMatrix (w := w) 𝓔 N (toNNRealInProof_12 h) R) S (Λ + 2) (e + ResidueFamilyEstimates.oneInProof sc 9) ∧
         RationalPointInProof (famMatrix (w := w) 𝓔 N (toNNRealInProof_12 h) R) (R' + Θ ^ C) ((5 * m : ℝ)⁻¹ * D + sc.T ^ c) (o + sc.T ^ (-(49 / 50 : ℝ))) := by
@@ -50,7 +50,7 @@ theorem existsNeZeroMatrix (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCond
   obtain ⟨C₂, c₂, h₂⟩ := hU ce (le_of_max_le_left (le_of_max_le_right hce)) CsImpl cs
   obtain ⟨C₃, c₃, h₃⟩ := naturalInProof_41 ce (le_of_max_le_right (le_of_max_le_right hce)) CsImpl cs
   refine ⟨max C₁ (max C₂ C₃), max c₁ (max c₂ c₃), ?_⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ hS 𝓔 hE U δ e₁ S Λ e R' D o H1 H2 H3Impl CharZeroIsAlgClosedCondition_2 PolynomialIsAlgebraicCondition CharZeroIsAlgClosedCondition_6 hSqrtEqBy_5 IndepMatrixCondition DegreeEqOneIffMulEqZeroIffRightTheory CanonicalFgSpanIffFgSpanFinsetTheory CardFinsuppAntidiagNatEqChooseTheory AlgebraMapEqOfIntegralValuationLeTheory
+  intro B x w sc h η ε Θ m κ kl argumentInProof_413 N R _ hS 𝓔 hE U δ e₁ S Λ e R' D o H1 H2 H3Impl CharZeroIsAlgClosedCondition_2 PolynomialIsAlgebraicCondition CharZeroIsAlgClosedCondition_6 hSqrtEqBy_5 IndepMatrixCondition DegreeEqOneIffMulEqZeroIffRightTheory CanonicalFgSpanIffFgSpanFinsetTheory CardFinsuppAntidiagNatEqChooseTheory AlgebraMapEqOfIntegralValuationLeTheory
     hPowBound_120 RankFunCardinalLeRankTheory CardAlgHomLeFinrankOfInjectiveTheory leOfMaxLeRight_3 leOfMaxLeRight_2 leOfMaxLeRight leOfMaxLeRight_4
   have hx : 0 ≤ x := by
     have h2 : 1 < ⌈x⌉₊ := lt_of_lt_of_le (by omega) (hS.hLe_33.trans hS.scales.addBound_6)
@@ -81,17 +81,17 @@ theorem existsNeZeroMatrix (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCond
     ((le_max_left _ _).trans (le_max_right _ _))
   have hMvPolynomialIdentity_13 := hS.mono hx (C' := C₃) (c' := c₃) ((le_max_right _ _).trans (le_max_right _ _))
     ((le_max_right _ _).trans (le_max_right _ _))
-  have A := h₁ B x w sc h η ε Θ m κ kl hMap N R hS₁ 𝓔 hE U δ e₁ S Λ e R' D o
+  have A := h₁ B x w sc h η ε Θ m κ kl argumentInProof_413 N R hS₁ 𝓔 hE U δ e₁ S Λ e R' D o
     (hMaxBound_12 c₁ (le_max_left _ _)) H2 H3Impl CharZeroIsAlgClosedCondition_2 PolynomialIsAlgebraicCondition CharZeroIsAlgClosedCondition_6 hSqrtEqBy_5 IndepMatrixCondition DegreeEqOneIffMulEqZeroIffRightTheory CanonicalFgSpanIffFgSpanFinsetTheory CardFinsuppAntidiagNatEqChooseTheory AlgebraMapEqOfIntegralValuationLeTheory hPowBound_120 RankFunCardinalLeRankTheory CardAlgHomLeFinrankOfInjectiveTheory (hNeZeroEqPow c₁) leOfMaxLeRight_2 leOfMaxLeRight leOfMaxLeRight_4
-  have mvPolynomialInProof_6 := h₂ B x w sc h η ε Θ m κ kl hMap N R hS₂ 𝓔 hE U δ e₁ S Λ e R' D o
+  have mvPolynomialInProof_6 := h₂ B x w sc h η ε Θ m κ kl argumentInProof_413 N R hS₂ 𝓔 hE U δ e₁ S Λ e R' D o
     (hMaxBound_12 c₂ ((le_max_left _ _).trans (le_max_right _ _))) H2 H3Impl CharZeroIsAlgClosedCondition_2 PolynomialIsAlgebraicCondition CharZeroIsAlgClosedCondition_6 hSqrtEqBy_5 IndepMatrixCondition DegreeEqOneIffMulEqZeroIffRightTheory CanonicalFgSpanIffFgSpanFinsetTheory CardFinsuppAntidiagNatEqChooseTheory AlgebraMapEqOfIntegralValuationLeTheory hPowBound_120 RankFunCardinalLeRankTheory CardAlgHomLeFinrankOfInjectiveTheory
     (hNeZeroEqPow c₂) leOfMaxLeRight_2 leOfMaxLeRight leOfMaxLeRight_4
-  have CoreConditionGeneralPosition := h₃ B x w sc h η ε Θ m κ kl hMap N R hMvPolynomialIdentity_13 𝓔 hE U δ e₁ S Λ e R' D o
+  have CoreConditionGeneralPosition := h₃ B x w sc h η ε Θ m κ kl argumentInProof_413 N R hMvPolynomialIdentity_13 𝓔 hE U δ e₁ S Λ e R' D o
     (hMaxBound_12 c₃ ((le_max_right _ _).trans (le_max_right _ _))) H2 H3Impl CharZeroIsAlgClosedCondition_2 PolynomialIsAlgebraicCondition CharZeroIsAlgClosedCondition_6 hSqrtEqBy_5 IndepMatrixCondition DegreeEqOneIffMulEqZeroIffRightTheory CanonicalFgSpanIffFgSpanFinsetTheory CardFinsuppAntidiagNatEqChooseTheory AlgebraMapEqOfIntegralValuationLeTheory hPowBound_120 RankFunCardinalLeRankTheory CardAlgHomLeFinrankOfInjectiveTheory
     (hNeZeroEqPow c₃) leOfMaxLeRight_2 leOfMaxLeRight leOfMaxLeRight_4
   refine ⟨?_, mvPolynomialInProof_6, CoreConditionGeneralPosition.1, ?_⟩
-  · intro Q _ hQ differentiableOnEqExp J
-    refine actInProof (A Q hQ differentiableOnEqExp J) ?_
+  · intro Q _ hQ argumentInProof_397 J
+    refine actInProof (A Q hQ argumentInProof_397 J) ?_
     have hC : ((C₁ : ℕ) : ℝ) ≤ ((max C₁ (max C₂ C₃) : ℕ) : ℝ) := Nat.cast_le.2 (le_max_left _ _)
     have := mul_le_mul_of_nonneg_right hC AlgebraMapEqOfIntegralValuationLeTheory
     gcongr

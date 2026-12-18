@@ -29,7 +29,7 @@ theorem submoduleMatrixLog (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {ω
     exact ToNNRealOneToNNRealLeToNNRealTheory.toNNRealLeOne_6 hh hr l _ (hω.2.1 j k)
 
 theorem logInProof_68 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) {l : ℕ} (hl : l ≤ stepCount β r) :
-    (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).SubringLamCondition r k₀ (logInProof_13 η) := by
+    (PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l).SubringLamCondition r k₀ (logInProof_13 η) := by
   have hh := hN.h_pos
   have hr := hN.hOneLeR
   have hω := ToNNRealOneToNNRealLeToNNRealTheory.castPosUnfold hN i
@@ -72,7 +72,7 @@ theorem logInProof_68 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ
         exact absurd rfl hNeInProof
 
 theorem matrixLog_5 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) {l : ℕ} (hl : l ≤ stepCount β r) :
-    (matrixInProof_102 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).SubringLamCondition r k₀ (logInProof_13 η) := by
+    (matrixInProof_102 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l).SubringLamCondition r k₀ (logInProof_13 η) := by
   have hω := ToNNRealOneToNNRealLeToNNRealTheory.castPosUnfold hN i
   have hρ : (0 : ℝ≥0) < interpDenominator β r := by
     have := hN.hOneLeR
@@ -113,7 +113,7 @@ theorem matrixLog_5 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) 
       simp only [ite_eq_right h1, ite_eq_right hj', ite_self, mul_zero, add_zero, zero_div]
   · by_contra hc
     apply hNeInProof
-    have hz : RampProfiles.logbPrimeSmul r η k₀ i j k = 0 := by
+    have hz : RampProfiles.rampMatrix r η k₀ i j k = 0 := by
       by_contra h0
       exact hc (hω.2.2.2 j k h0)
     have hW : ¬RangeSubmoduleCondition η k₀ k := hc
@@ -172,7 +172,7 @@ theorem submoduleMatrixEqSum (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (
 theorem toNNRealEqIdeal (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {ω : MatrixInProof} (hω : ∀ j k, ω j k ≤ 1) {i : ℕ}
     (heq : ∀ j k, RampProfiles.ExpCondition_12 η β k → ω j k = RampProfiles.subringIdentity r i j k) {l : ℕ} (hl : l ≤ stepCount β r) (j : ℕ) (k : ℤ) :
     Real.toNNReal ((submoduleMatrix_50 h η β r ω l j k : ℝ) - cexpInProof_2 β r) = idealInProof_3 h η β r l (i + j) k ∧
-      Real.toNNReal ((PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l j k : ℝ) - cexpInProof_2 β r) = idealInProof_3 h η β r l (i + j) k := by
+      Real.toNNReal ((PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l j k : ℝ) - cexpInProof_2 β r) = idealInProof_3 h η β r l (i + j) k := by
   have hh := hN.h_pos
   have hr := hN.hOneLeR
   have hθ := ToNNRealOneToNNRealLeToNNRealTheory.cexpNonneg hN
@@ -182,8 +182,8 @@ theorem toNNRealEqIdeal (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {ω : 
       simp only [RampProfiles.subringIdentity, Real.coe_toNNReal']
       push_cast
       exact max_comm _ _
-    have hSubringIdentityIdentity_14 : RampProfiles.logbPrimeSmul r η k₀ i j k = RampProfiles.subringIdentity r i j k := by
-      simp only [RampProfiles.logbPrimeSmul]
+    have hSubringIdentityIdentity_14 : RampProfiles.rampMatrix r η k₀ i j k = RampProfiles.subringIdentity r i j k := by
+      simp only [RampProfiles.rampMatrix]
       exact ite_eq_left (show 0 ≤ k ∧ k < ⌈Real.log 2 / η⌉ from ⟨h0, h1⟩)
     constructor
     · rw [ToNNRealOneToNNRealLeToNNRealTheory.submoduleMatrixEqToNNReal, Real.coe_toNNReal _ (ToNNRealOneToNNRealLeToNNRealTheory.mulNonneg_9 hh hr hl _ (NNReal.coe_nonneg _)),
@@ -216,7 +216,7 @@ theorem idealBound_28 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {l ν : 
   have hD : 0 < 3 * centerScale h * (interpDenominator β r : ℝ) := mul_pos (mul_pos (by norm_num) ha) hρ
   have hr0 : (0 : ℝ) < r := Nat.cast_pos.2 (by omega)
   have hR0Impl : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg _
+  have argumentInProof_405 : (0 : ℝ) ≤ l := Nat.cast_nonneg _
   have hIntegrableGt : ExpCondition_10 h η β k :=
     ⟨le_trans (mul_le_mul_of_nonneg_left (by linarith) ha.le) hk,
       le_trans hk' (mul_le_mul_of_nonneg_left (by linarith) ha.le)⟩
@@ -252,7 +252,7 @@ theorem idealBound_28 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {l ν : 
   have e2 : 0 ≤ centerScale h * stepCount β r * (b - (1 - β / 20)) := mul_nonneg (mul_nonneg ha.le hR0Impl) (by linarith)
   have e3Impl : 0 ≤ centerScale h * r * (b - (1 - β / 20)) := mul_nonneg (mul_nonneg ha.le hr0.le) (by linarith)
   have e4 : centerScale h * l ≤ centerScale h * (β * stepCount β r / 20) := mul_le_mul_of_nonneg_left hl ha.le
-  have e5 : 0 ≤ centerScale h * β * l := mul_nonneg (mul_nonneg ha.le hβ.le) hAlgebraMapNeZero
+  have e5 : 0 ≤ centerScale h * β * l := mul_nonneg (mul_nonneg ha.le hβ.le) argumentInProof_405
   have e6 : centerScale h * r * β ≤ centerScale h * r * (1 / 20) := mul_le_mul_of_nonneg_left hβ' (mul_nonneg ha.le hr0.le)
   have e7Impl : 0 ≤ centerScale h * β * stepCount β r := mul_nonneg (mul_nonneg ha.le hβ.le) hR0Impl
   have e8 : 0 ≤ centerScale h * r := mul_nonneg ha.le hr0.le
@@ -261,7 +261,7 @@ theorem idealBound_28 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {l ν : 
   linarith
 
 theorem mulLeMatrix_14 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) (l : Fin (stepCount β r + 1)) (j : ℕ) (k : ℤ) :
-    interpWeight β r l * RampProfiles.logbPrimeSmul r η k₀ i j k ≤ matrixInProof_102 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l j k := by
+    interpWeight β r l * RampProfiles.rampMatrix r η k₀ i j k ≤ matrixInProof_102 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l j k := by
   have hω := ToNNRealOneToNNRealLeToNNRealTheory.castPosUnfold hN i
   rw [interpWeight, div_mul_eq_mul_div]
   simp only [matrixInProof_102, matrixInProof_86, countablePolynomial]
@@ -272,13 +272,13 @@ theorem mulLeMatrix_14 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : �
     · simp only [ite_eq_right h1, ite_eq_left h2]
       by_cases hj : j < r
       · simp only [ite_eq_left hj, mul_one]
-        calc ((stepCount β r - (l : ℕ) + r : ℕ) : ℝ≥0) * RampProfiles.logbPrimeSmul r η k₀ i j k ≤ ((stepCount β r - (l : ℕ) + r : ℕ) : ℝ≥0) :=
+        calc ((stepCount β r - (l : ℕ) + r : ℕ) : ℝ≥0) * RampProfiles.rampMatrix r η k₀ i j k ≤ ((stepCount β r - (l : ℕ) + r : ℕ) : ℝ≥0) :=
               mul_le_of_le_one_right zero_le (hω.2.1 j k)
           _ ≤ _ := by
               rw [← Nat.cast_add]
               exact_mod_cast (by omega : stepCount β r - (l : ℕ) + r ≤ stepCount β r - (l : ℕ) + (2 * r - j))
       · simp only [ite_eq_right hj, hω.2.2.1 j k (by omega), mul_zero, add_zero, le_refl]
-    · have hz : RampProfiles.logbPrimeSmul r η k₀ i j k = 0 := by
+    · have hz : RampProfiles.rampMatrix r η k₀ i j k = 0 := by
         by_contra h0
         exact h2 (hω.2.2.2 j k h0)
       simp only [ite_eq_right h1, ite_eq_right h2, hz, mul_zero, add_zero, le_refl]

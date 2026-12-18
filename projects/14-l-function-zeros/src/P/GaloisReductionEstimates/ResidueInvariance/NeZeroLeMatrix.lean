@@ -366,17 +366,17 @@ theorem neZeroLeMatrix : ∃ K : ℝ, 1 ≤ K ∧ ∀ (w : PairMemDomUpperData L
     rw [← mul_div_assoc]
     exact div_le_of_le_mul₀ (by positivity) hm (by rw [mul_comm]; exact mul_le_mul_of_nonneg_left realInProof_147 hm)
   have mXInProof : -(HI : ℝ) * (Q.D.gMemIdeal + Q.D.divisorsImageInr) - o ≤
-      (HI : ℝ) * conePairing Q.submonoidEndRes_2 (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (S.polynomialIdentity (B.existsCharZeroIsAlgClosed w.W))) := by
+      (HI : ℝ) * conePairing Q.submonoidEndRes_2 (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (S.polynomialIdentity (B.smulNegCoordinateFiltration w.W))) := by
     have hneg := Q.D.powLeMatrix_4 B hB
-    rw [← (Q.matrixIdentity_260 (S.polynomialIdentity (B.existsCharZeroIsAlgClosed w.W))).2.2.1] at hneg
+    rw [← (Q.matrixIdentity_260 (S.polynomialIdentity (B.smulNegCoordinateFiltration w.W))).2.2.1] at hneg
     have h1 := mul_le_mul_of_nonneg_left hneg hLtOfLtOfLeIdentity_10.le
     have h2 := hPowIdentity_616 _ hUnfoldIdentity_14
     rw [hToNNRealEqCoeToNNReal_7]
     linarith
   have mXMY : -(HI : ℝ) * (Q.E.gMemIdeal + Q.E.divisorsImageInr) - o ≤
-      (HI : ℝ) * conePairing Q.submonoidEndHaveIPrime_2 (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (S.polynomialIdentity (B.existsCharZeroIsAlgClosed w.W))) := by
+      (HI : ℝ) * conePairing Q.submonoidEndHaveIPrime_2 (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (S.polynomialIdentity (B.smulNegCoordinateFiltration w.W))) := by
     have hneg := Q.E.powLeMatrix_4 B hB'
-    rw [← (Q.matrixIdentity_260 (S.polynomialIdentity (B.existsCharZeroIsAlgClosed w.W))).2.2.2] at hneg
+    rw [← (Q.matrixIdentity_260 (S.polynomialIdentity (B.smulNegCoordinateFiltration w.W))).2.2.2] at hneg
     have h1 := mul_le_mul_of_nonneg_left hneg hLtOfLtOfLeIdentity_10.le
     have h2 := hPowIdentity_616 _ hUnfoldIdentity_11
     rw [hToNNRealEqCoeToNNReal_7]

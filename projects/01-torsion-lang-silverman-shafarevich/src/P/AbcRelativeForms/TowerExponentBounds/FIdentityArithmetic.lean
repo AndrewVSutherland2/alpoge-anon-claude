@@ -108,7 +108,7 @@ theorem normLeEval (hS : MvPolynomialFactorialCondition) (hA : NumberFieldCharZe
     (hd : Module.finrank k F = d) (hx0 : x₀ ≠ 0) (hx1 : x₀ ≠ 1) (lmulCharpoly_4 : PowerSeriesCoeffCondition (lmulCharpoly k d x₀) u γ)
     {L : Type} [Field L] [CharZero L] [IsAlgClosed L] (ι : F →+* L) (w' : AbsoluteValue L ℝ)
     (fIdentity : ∀ z, w' (ι z) = w z) (hna : IsNonarchimedean w' ∨ ∀ n : ℕ, w (n : F) = n)
-    (differentiableOnEqExp : ∀ f ∈ rangeCoeffSymbols (MvPolynomial.X : Fin d → MvPolynomial (Fin d) ℚ),
+    (argumentInProof_397 : ∀ f ∈ rangeCoeffSymbols (MvPolynomial.X : Fin d → MvPolynomial (Fin d) ℚ),
       w (algebraMap k F (valuationIdentity_9 (lmulCharpoly k d x₀) u f)) ≤ 1) :
     w (valuationIdentity_5 x₀ u) ≤ (4 * d * 4 ^ d * max 1 (w (d.factorial : F))⁻¹) ^ d * min (w x₀) (w (1 - x₀)) ∧
     ∀ q : ℕ, q.Prime → d < q → w q < 1 → w (valuationIdentity_5 x₀ u) ≤ min (w x₀) (w (1 - x₀)) ∧
@@ -131,7 +131,7 @@ theorem normLeEval (hS : MvPolynomialFactorialCondition) (hA : NumberFieldCharZe
       (PowerSeries.coeff 0 s = 0 → s = 0) ∧ w' (powerSeriesCoeff s) ≤ 1 := by
     intro s hs
     obtain ⟨f, hf, h0, -, hj⟩ := sEqPowerSeries hS lmulCharpoly_4 hs
-    exact ⟨h0, by rw [hj, hk]; exact differentiableOnEqExp f hf⟩
+    exact ⟨h0, by rw [hj, hk]; exact argumentInProof_397 f hf⟩
   obtain ⟨hm₁, hn₁, he₁⟩ := monicEqEval η
   obtain ⟨hm₂, hn₂, he₂⟩ := monicEqEval fun i => 1 - η i
   rw [← hη] at hm₁ hn₁ he₁
@@ -197,9 +197,9 @@ theorem normLeEval (hS : MvPolynomialFactorialCondition) (hA : NumberFieldCharZe
 end ArithmeticRelativeFormCondition_10
 
 theorem fIdentityArithmetic : ArithmeticRelativeFormCondition_10 := by
-  intro hS hA hR hT hC k F _ _ _ _ _ w d x₀ u γ hd hx0 hx1 lmulCharpoly_4 hw 𝒮 differentiableOnEqExp
+  intro hS hA hR hT hC k F _ _ _ _ _ w d x₀ u γ hd hx0 hx1 lmulCharpoly_4 hw 𝒮 argumentInProof_397
   obtain ⟨L, _, _, _, ι, w', fIdentity, hna⟩ :=
     ArithmeticRelativeFormCondition_10.algebraMapDistinct Arithmetic.Variants.Toolkit.SymbolBound.isNontrivialInProof w hw
-  exact ArithmeticRelativeFormCondition_10.normLeEval hS hA hR hT hC w x₀ u γ hd hx0 hx1 lmulCharpoly_4 ι w' fIdentity hna differentiableOnEqExp
+  exact ArithmeticRelativeFormCondition_10.normLeEval hS hA hR hT hC w x₀ u γ hd hx0 hx1 lmulCharpoly_4 ι w' fIdentity hna argumentInProof_397
 
 end Arithmetic.RelativeForm

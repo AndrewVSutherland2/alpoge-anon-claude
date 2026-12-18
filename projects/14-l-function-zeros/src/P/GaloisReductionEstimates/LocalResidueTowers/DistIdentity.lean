@@ -111,15 +111,15 @@ theorem distIdentity_78 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringL
     have hOneBound_33 : (1 : ℝ) ≤ F.S.Ω := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
     have hOneLeIffNeZeroIdentity : (1 : ℝ) ≤ (E.Υ : ℝ) := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne _)
     have hExpEqLeTrans_2 : (F.S.Ω : ℝ) ≤ 2 * Real.exp (E.Z ^ 2) := le_trans (le_mul_of_one_le_right (by linarith) hOneLeIffNeZeroIdentity) F.hMulLeExp_2
-    have differentiableOnEqExp : Real.log F.S.Ω ≤ E.Z ^ 2 + 1 := by
+    have argumentInProof_397 : Real.log F.S.Ω ≤ E.Z ^ 2 + 1 := by
       have h := Real.log_le_log (by linarith) hExpEqLeTrans_2
       rw [Real.log_mul (by norm_num) (Real.exp_pos _).ne', Real.log_exp] at h
       have h2 : Real.log 2 ≤ 1 := by
         have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 2 by norm_num); linarith
       linarith
-    have hAlgebraMapNeZero : 0 ≤ Real.log F.S.Ω := Real.log_nonneg hOneBound_33
+    have argumentInProof_405 : 0 ≤ Real.log F.S.Ω := Real.log_nonneg hOneBound_33
     calc (Fintype.card E.w.D : ℝ) * Real.log F.S.Ω ≤ E.Z * (E.Z ^ 2 + 1) :=
-          mul_le_mul extInProof_22 differentiableOnEqExp hAlgebraMapNeZero hZ0.le
+          mul_le_mul extInProof_22 argumentInProof_397 argumentInProof_405 hZ0.le
       _ ≤ E.Z ^ (2 * 2) := by
           have h3 : E.Z ≤ E.Z ^ 3 := le_self_pow₀ hZ1 (by norm_num)
           have e : E.Z ^ (2 * 2) = E.Z * E.Z ^ 3 := by ring

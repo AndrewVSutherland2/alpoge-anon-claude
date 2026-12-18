@@ -15,13 +15,13 @@ variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 
 set_option maxHeartbeats 600000 in
 theorem submoduleZMod_72 : SubspaceDichotomyOfSteps := by
-  intro G C₃ C₇ Cₛ naturalInProof_49 hMin hMk dualNumber_36 hSc hSP argumentInProof_4 n R d t hn K _ _ hd L T infinitePlaceInProof_42 submoduleZMod_2 hF x hx hlhs hA
+  intro G C₃ C₇ Cₛ naturalInProof_49 hMin hMk dualNumber_36 hSc hSP argumentInProof_4 n R d t hn K _ _ hd L T infinitePlaceInProof_42 argumentInProof_439 hF x hx hlhs hA
   obtain ⟨hHs, hBaseChangeIdentity_2, arithmeticAllDegreesForm, -, -, -, hHfv_12, hValuationIdentityIdentity_2⟩ := heightLogHeight_2
-  by_cases hD0 : (∃ w i, L (infinitePlaceInProof_42 w i) ⬝ᵥ x = 0) ∨ ∃ v ∈ T, ∃ i, L (submoduleZMod_2 v i) ⬝ᵥ x = 0
+  by_cases hD0 : (∃ w i, L (infinitePlaceInProof_42 w i) ⬝ᵥ x = 0) ∨ ∃ v ∈ T, ∃ i, L (argumentInProof_439 v i) ⬝ᵥ x = 0
   · left
     rcases hD0 with ⟨w, i, h0⟩ | ⟨v, hvImpl, i, h0⟩
     · exact ⟨infinitePlaceInProof_42 w i, (hF.1 w).ne_zero i, h0⟩
-    · exact ⟨submoduleZMod_2 v i, (hF.2 v hvImpl).ne_zero i, h0⟩
+    · exact ⟨argumentInProof_439 v i, (hF.2 v hvImpl).ne_zero i, h0⟩
   right
   push_neg at hD0
   obtain ⟨hI, hT⟩ := hD0
@@ -36,7 +36,7 @@ theorem submoduleZMod_72 : SubspaceDichotomyOfSteps := by
   have hdR : (1 : ℝ) ≤ d := by exact_mod_cast hDPos
   have hnR : (1 : ℝ) ≤ n := by exact_mod_cast hn0Impl
   have hCardLeR : (1 : ℝ) ≤ R := by exact_mod_cast hR
-  have hhh' : prodMemF L T = 1 + listHeight L + Real.log |(discr K : ℝ)| + Real.log (idealAbsNorm T) := rfl
+  have hhh' : subspaceDataSize L T = 1 + listHeight L + Real.log |(discr K : ℝ)| + Real.log (idealAbsNorm T) := rfl
   obtain ⟨m, hm, hInt, logInProof_153⟩ := hSc n R d K hd L
   obtain ⟨h₁, hh₁⟩ : ∃ h₁ : ℝ, h₁ = (Cₛ n R d : ℝ) * (1 + listHeight L) := ⟨_, rfl⟩
   obtain ⟨L', hL'⟩ : ∃ L' : Fin R → Fin n → K, L' = fun r => (m r : K) • L r := ⟨_, rfl⟩
@@ -48,7 +48,7 @@ theorem submoduleZMod_72 : SubspaceDichotomyOfSteps := by
   have hByIdentity_84 : 0 ≤ h₁ := by
     rw [hh₁]
     exact mul_nonneg (Nat.cast_nonneg _) (by linarith)
-  have hMulEqBy_28 : h₁ ≤ (Cₛ n R d : ℝ) * prodMemF L T := by
+  have hMulEqBy_28 : h₁ ≤ (Cₛ n R d : ℝ) * subspaceDataSize L T := by
     rw [hh₁]
     exact mul_le_mul_of_nonneg_left (by rw [hhh']; linarith) (Nat.cast_nonneg _)
   have hLogIdentity_82 : ∀ r, Real.log (m r) ≤ h₁ := fun r => by
@@ -63,13 +63,13 @@ theorem submoduleZMod_72 : SubspaceDichotomyOfSteps := by
     funext i
     rw [hL']
     simp [Pi.smul_apply', Units.smul_def]
-  have hF' : Frames L' T infinitePlaceInProof_42 submoduleZMod_2 := ⟨fun w => hLinearIndependentGt _ (hF.1 w), fun v hvImpl => hLinearIndependentGt _ (hF.2 v hvImpl)⟩
+  have hF' : Frames L' T infinitePlaceInProof_42 argumentInProof_439 := ⟨fun w => hLinearIndependentGt _ (hF.1 w), fun v hvImpl => hLinearIndependentGt _ (hF.2 v hvImpl)⟩
   obtain ⟨μ, hμ, hValuePos_29, finsuppWeight_36, hμf⟩ := hSP n d K hd x hx
   obtain ⟨c, hc⟩ : ∃ c : ℝ, c = (naturalInProof_49 d : ℝ) * (1 + Real.log |(discr K : ℝ)|) := ⟨_, rfl⟩
   have hc0 : 0 ≤ c := by
     rw [hc]
     exact mul_nonneg (Nat.cast_nonneg _) (by linarith)
-  have etaleInProof_15 : c ≤ (naturalInProof_49 d : ℝ) * prodMemF L T := by
+  have etaleInProof_15 : c ≤ (naturalInProof_49 d : ℝ) * subspaceDataSize L T := by
     rw [hc]
     exact mul_le_mul_of_nonneg_left (by rw [hhh']; linarith) (Nat.cast_nonneg _)
   obtain ⟨x', hx'⟩ : ∃ x' : Fin n → K, x' = μ • x := ⟨_, rfl⟩
@@ -89,31 +89,31 @@ theorem submoduleZMod_72 : SubspaceDichotomyOfSteps := by
   have hI' : ∀ w i, L' (infinitePlaceInProof_42 w i) ⬝ᵥ x' ≠ 0 := fun w i => by
     rw [hElim]
     exact mul_ne_zero (mul_ne_zero (hMinpolyIdentity _) hμ) (hI w i)
-  have hT' : ∀ v ∈ T, ∀ i, L' (submoduleZMod_2 v i) ⬝ᵥ x' ≠ 0 := fun v hvImpl i => by
+  have hT' : ∀ v ∈ T, ∀ i, L' (argumentInProof_439 v i) ⬝ᵥ x' ≠ 0 := fun v hvImpl i => by
     rw [hElim]
     exact mul_ne_zero (mul_ne_zero (hMinpolyIdentity _) hμ) (hT v hvImpl i)
   have hLhs : ∀ w i, L (infinitePlaceInProof_42 w i) ⬝ᵥ x' ≠ 0 := fun w i => by
     rw [hx', dotProduct_smul, smul_eq_mul]
     exact mul_ne_zero hμ (hI w i)
-  have hT'' : ∀ v ∈ T, ∀ i, L (submoduleZMod_2 v i) ⬝ᵥ x' ≠ 0 := fun v hvImpl i => by
+  have hT'' : ∀ v ∈ T, ∀ i, L (argumentInProof_439 v i) ⬝ᵥ x' ≠ 0 := fun v hvImpl i => by
     rw [hx', dotProduct_smul, smul_eq_mul]
     exact mul_ne_zero hμ (hT v hvImpl i)
   have hgx' : affineHeight x' = affineHeight x := by
     rw [hx']
     exact hHs K n x μ hμ
-  have hLhsIdentity : lhs L T infinitePlaceInProof_42 submoduleZMod_2 x' = lhs L T infinitePlaceInProof_42 submoduleZMod_2 x := by
+  have hLhsIdentity : lhs L T infinitePlaceInProof_42 argumentInProof_439 x' = lhs L T infinitePlaceInProof_42 argumentInProof_439 x := by
     rw [hx']
-    exact hBaseChangeIdentity_2 K n R L T infinitePlaceInProof_42 submoduleZMod_2 x μ hμ
+    exact hBaseChangeIdentity_2 K n R L T infinitePlaceInProof_42 argumentInProof_439 x μ hμ
   obtain ⟨a, ha⟩ : ∃ a : FinitePlace K → Fin n → ℕ,
-      a = fun v i => logInProof_38 v (L' (submoduleZMod_2 v i) ⬝ᵥ x') := ⟨_, rfl⟩
+      a = fun v i => logInProof_38 v (L' (argumentInProof_439 v i) ⬝ᵥ x') := ⟨_, rfl⟩
   obtain ⟨b, hb⟩ : ∃ b : InfinitePlace K → Fin n → ℝ,
       b = fun (w : InfinitePlace K) i => Real.log (w (L' (infinitePlaceInProof_42 w i) ⬝ᵥ x')) := ⟨_, rfl⟩
-  have submoduleSpanInProof_52 : x' ∈ weierstrassPIdentity (EvenAevalIdentityValuationData.infMatrix L' T infinitePlaceInProof_42 submoduleZMod_2) a := by
+  have submoduleSpanInProof_52 : x' ∈ weierstrassPIdentity (EvenAevalIdentityValuationData.infMatrix L' T infinitePlaceInProof_42 argumentInProof_439) a := by
     rw [ha]
-    exact xMemInfMatrix L' T infinitePlaceInProof_42 submoduleZMod_2 (fun r j => (hByIdentity_79 r j).1) hMapMulDistinct_2 hT'
-  have hbnImpl : infinitePlaceExp (EvenAevalIdentityValuationData.infMatrix L' T infinitePlaceInProof_42 submoduleZMod_2) b x' = 1 := by
+    exact xMemInfMatrix L' T infinitePlaceInProof_42 argumentInProof_439 (fun r j => (hByIdentity_79 r j).1) hMapMulDistinct_2 hT'
+  have hbnImpl : infinitePlaceExp (EvenAevalIdentityValuationData.infMatrix L' T infinitePlaceInProof_42 argumentInProof_439) b x' = 1 := by
     rw [hb]
-    exact infMatrixEqOne L' T infinitePlaceInProof_42 submoduleZMod_2 hn0Impl hI'
+    exact infMatrixEqOne L' T infinitePlaceInProof_42 argumentInProof_439 hn0Impl hI'
   have hLogLeAdd_2 : 0 ≤ Real.log n := Real.log_nonneg hnR
   have hLogEqBy_57 : Real.log n ≤ n := by
     have := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < n)
@@ -149,15 +149,15 @@ theorem submoduleZMod_72 : SubspaceDichotomyOfSteps := by
   have hbSImpl : ∀ w i, b w i ≤ affineHeight x + S₀ := fun w i => by
     rw [hb]
     exact (hwB _ w).trans hBS
-  have hadmissible : -infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L' T infinitePlaceInProof_42 submoduleZMod_2) a b ≤ d * (R * affineHeight x + S₀) := by
-    have h1 := infMatrixLeFinrank L' T infinitePlaceInProof_42 submoduleZMod_2 hF' (fun r j => (hByIdentity_79 r j).1) hMapMulDistinct_2 hT' hB0 hwB
+  have hadmissible : -infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L' T infinitePlaceInProof_42 argumentInProof_439) a b ≤ d * (R * affineHeight x + S₀) := by
+    have h1 := infMatrixLeFinrank L' T infinitePlaceInProof_42 argumentInProof_439 hF' (fun r j => (hByIdentity_79 r j).1) hMapMulDistinct_2 hT' hB0 hwB
     rw [← ha, ← hb, hd] at h1
     calc _ ≤ R * d * B := h1
       _ = d * (R * affineHeight x + S₀) := by
           rw [hB, hCardIdentity_4]
           ring
-  obtain ⟨xs, lam, hsmImpl⟩ := hMin n R K L' T infinitePlaceInProof_42 submoduleZMod_2 hF' a b
-  obtain ⟨hlpImpl, hlm⟩ := hValuationIdentityIdentity_2 K n R L' T infinitePlaceInProof_42 submoduleZMod_2 hF' a b xs lam hsmImpl
+  obtain ⟨xs, lam, hsmImpl⟩ := hMin n R K L' T infinitePlaceInProof_42 argumentInProof_439 hF' a b
+  obtain ⟨hlpImpl, hlm⟩ := hValuationIdentityIdentity_2 K n R L' T infinitePlaceInProof_42 argumentInProof_439 hF' a b xs lam hsmImpl
   have hli : LinearIndependent K xs := hsmImpl.1
   have htop : maximalIdealMembership xs n = ⊤ := topIdentity_15 hli
   obtain ⟨mvPolynomialInProof, hk0Impl, hMvPolynomial_34⟩ : ∃ mvPolynomialInProof, x' ∈ maximalIdealMembership xs mvPolynomialInProof ∧ ∀ k < mvPolynomialInProof, x' ∉ maximalIdealMembership xs k := by
@@ -197,38 +197,38 @@ theorem submoduleZMod_72 : SubspaceDichotomyOfSteps := by
   have h7 : (0 : ℝ) ≤ C₇ n R d := Nat.cast_nonneg _
   have hRecInlEqCastNonneg : (0 : ℝ) ≤ (R : ℝ) ^ n := by positivity
   have frameInProof_4 : (0 : ℝ) ≤ 4 ^ n * n * (2 * Cₛ n R d + n + 1) := by positivity
-  have valuationSubringInProof_119 : (0 : ℝ) ≤ prodMemF L T := by linarith
+  have valuationSubringInProof_119 : (0 : ℝ) ≤ subspaceDataSize L T := by linarith
   have modInProof : ∀ X : ℝ, X ≤ 8 * n ^ 2 * (t + 1) * M * (g + 1) →
-      X * prodMemF L T ≤ (kappa38 G C₃ C₇ Cₛ naturalInProof_49 n R d t : ℝ) * prodMemF L T := fun X hX =>
+      X * subspaceDataSize L T ≤ (kappa38 G C₃ C₇ Cₛ naturalInProof_49 n R d t : ℝ) * subspaceDataSize L T := fun X hX =>
     mul_le_mul_of_nonneg_right (by rw [hMatrixNonneg]; linarith) valuationSubringInProof_119
-  have hsS : logDiscr_5 K h₁ ≤ ((Cₛ n R d : ℝ) + 1) * prodMemF L T := by
+  have hsS : logDiscr_5 K h₁ ≤ ((Cₛ n R d : ℝ) + 1) * subspaceDataSize L T := by
     have e : logDiscr_5 K h₁ = 1 + h₁ + Real.log |(discr K : ℝ)| := rfl
     rw [e]
     linarith
-  have hLogDiscrEqBy : logDiscr_5 K h₁ + Real.log (idealAbsNorm T) + S₀ ≤ M * prodMemF L T := by
+  have hLogDiscrEqBy : logDiscr_5 K h₁ + Real.log (idealAbsNorm T) + S₀ ≤ M * subspaceDataSize L T := by
     have e : logDiscr_5 K h₁ = 1 + h₁ + Real.log |(discr K : ℝ)| := rfl
     have i1Impl : (R : ℝ) * (Real.log n + h₁ + c) ≤
-        R * (n * prodMemF L T + Cₛ n R d * prodMemF L T + naturalInProof_49 d * prodMemF L T) := by
+        R * (n * subspaceDataSize L T + Cₛ n R d * subspaceDataSize L T + naturalInProof_49 d * subspaceDataSize L T) := by
       apply mul_le_mul_of_nonneg_left _ (by linarith)
-      have : (n : ℝ) ≤ n * prodMemF L T := le_mul_of_one_le_right (by linarith) permInProof_12
+      have : (n : ℝ) ≤ n * subspaceDataSize L T := le_mul_of_one_le_right (by linarith) permInProof_12
       linarith
-    have i2Impl : ((Cₛ n R d : ℝ) + 1 + R * (n + Cₛ n R d + naturalInProof_49 d)) * prodMemF L T ≤ M * prodMemF L T :=
+    have i2Impl : ((Cₛ n R d : ℝ) + 1 + R * (n + Cₛ n R d + naturalInProof_49 d)) * subspaceDataSize L T ≤ M * subspaceDataSize L T :=
       mul_le_mul_of_nonneg_right hAddEqBy_4 valuationSubringInProof_119
-    have i3Impl : 1 + Real.log |(discr K : ℝ)| + Real.log (idealAbsNorm T) ≤ prodMemF L T := by
+    have i3Impl : 1 + Real.log |(discr K : ℝ)| + Real.log (idealAbsNorm T) ≤ subspaceDataSize L T := by
       rw [hhh']
       linarith
-    have i4Impl : ((Cₛ n R d : ℝ) + 1 + R * (n + Cₛ n R d + naturalInProof_49 d)) * prodMemF L T =
-        prodMemF L T + Cₛ n R d * prodMemF L T + R * (n * prodMemF L T + Cₛ n R d * prodMemF L T + naturalInProof_49 d * prodMemF L T) := by
+    have i4Impl : ((Cₛ n R d : ℝ) + 1 + R * (n + Cₛ n R d + naturalInProof_49 d)) * subspaceDataSize L T =
+        subspaceDataSize L T + Cₛ n R d * subspaceDataSize L T + R * (n * subspaceDataSize L T + Cₛ n R d * subspaceDataSize L T + naturalInProof_49 d * subspaceDataSize L T) := by
       ring
     rw [e, hCardIdentity_4]
     linarith
   have hFieldTermLeMul : (G n R d (n ^ 2 * (t + 1) - 1) (2 * R ^ n * n ^ 2 * (n + R + 1) * (t + 1) - 1) : ℝ) *
       (logDiscr_5 K h₁ + Real.log (idealAbsNorm T) + S₀) ≤ affineHeight x := by
     rw [← hg]
-    have i1Impl : g * (logDiscr_5 K h₁ + Real.log (idealAbsNorm T) + S₀) ≤ g * (M * prodMemF L T) :=
+    have i1Impl : g * (logDiscr_5 K h₁ + Real.log (idealAbsNorm T) + S₀) ≤ g * (M * subspaceDataSize L T) :=
       mul_le_mul_of_nonneg_left hLogDiscrEqBy hg0
     have i2Impl := modInProof (g * M) hGLeM
-    have i3Impl : g * (M * prodMemF L T) = g * M * prodMemF L T := by ring
+    have i3Impl : g * (M * subspaceDataSize L T) = g * M * subspaceDataSize L T := by ring
     linarith
   have hs₁ : ((n ^ 2 * (t + 1) - 1 : ℕ) : ℝ) + 1 = (n : ℝ) ^ 2 * ((t : ℝ) + 1) := by
     have h1 : 1 ≤ n ^ 2 * (t + 1) := Nat.mul_pos (pow_pos hn0Impl 2) (Nat.succ_pos t)
@@ -255,7 +255,7 @@ theorem submoduleZMod_72 : SubspaceDichotomyOfSteps := by
     obtain ⟨k, hk, hLogEqBy_27, hMatrixBound⟩ := hE
     have hk1Impl : 1 ≤ k := le_trans hOneLeMvPolynomial hLogEqBy_27
     have hω := argumentInProof_4 n R d (n ^ 2 * (t + 1) - 1) (2 * R ^ n * n ^ 2 * (n + R + 1) * (t + 1) - 1)
-      hn K hd L' h₁ hByIdentity_79 hByIdentity_84 T infinitePlaceInProof_42 submoduleZMod_2 hF' a b xs lam hsmImpl (affineHeight x) S₀ hByIdentity_35 hbSImpl hadmissible k hk hk1Impl hMatrixBound
+      hn K hd L' h₁ hByIdentity_79 hByIdentity_84 T infinitePlaceInProof_42 argumentInProof_439 hF' a b xs lam hsmImpl (affineHeight x) S₀ hByIdentity_35 hbSImpl hadmissible k hk hk1Impl hMatrixBound
       hFieldTermLeMul
     rw [hu₁] at hω
     rw [hs₁] at hMatrixBound
@@ -269,13 +269,13 @@ theorem submoduleZMod_72 : SubspaceDichotomyOfSteps := by
       exact mul_le_mul_of_nonneg_left hω hRecInlEqCastNonneg
     have e3Impl : (C₇ n R d : ℝ) * logDiscr_5 K h₁ < affineHeight x / ((n : ℝ) ^ 2 * ((t : ℝ) + 1)) / 2 := by
       rw [div_div, lt_div_iff₀ (by positivity)]
-      have i1Impl : (C₇ n R d : ℝ) * logDiscr_5 K h₁ ≤ (C₇ n R d : ℝ) * (((Cₛ n R d : ℝ) + 1) * prodMemF L T) :=
+      have i1Impl : (C₇ n R d : ℝ) * logDiscr_5 K h₁ ≤ (C₇ n R d : ℝ) * (((Cₛ n R d : ℝ) + 1) * subspaceDataSize L T) :=
         mul_le_mul_of_nonneg_left hsS h7
       have i2Impl := mul_le_mul_of_nonneg_right i1Impl
         (by positivity : (0 : ℝ) ≤ (n : ℝ) ^ 2 * ((t : ℝ) + 1) * 2)
       have i4Impl := modInProof _ hPowNonneg_8
       linarith
-    have dualNumber_35 := dualNumber_36 n R d K hd L' h₁ hByIdentity_79 hByIdentity_84 T infinitePlaceInProof_42 submoduleZMod_2 hF' a b xs lam hsmImpl k hk hk1Impl
+    have dualNumber_35 := dualNumber_36 n R d K hd L' h₁ hByIdentity_79 hByIdentity_84 T infinitePlaceInProof_42 argumentInProof_439 hF' a b xs lam hsmImpl k hk hk1Impl
       (by linarith)
     refine ⟨maximalIdealMembership xs k, castLEMembershipCastLEInjective L hli hk hk1Impl ?_, ?_⟩
     · have e := submoduleIdentity_42 L hMinpolyIdentity (dimInProof_4 (castLEInProof xs k hk.le))
@@ -309,20 +309,20 @@ theorem submoduleZMod_72 : SubspaceDichotomyOfSteps := by
         ring
       have : 0 ≤ ε' / (2 * n) := by positivity
       linarith
-    have hmkImpl := hMk n R d K hd L' h₁ hByIdentity_79 hByIdentity_84 T infinitePlaceInProof_42 submoduleZMod_2 hF' a b xs lam hsmImpl
+    have hmkImpl := hMk n R d K hd L' h₁ hByIdentity_79 hByIdentity_84 T infinitePlaceInProof_42 argumentInProof_439 hF' a b xs lam hsmImpl
     rw [Real.log_prod (fun j _ => (hlpImpl j).ne')] at hmkImpl
     have hmk' := (abs_le.mp hmkImpl).1
     have hdSImpl : (d : ℝ) * ∑ j : Fin n, Real.log (lam j) ≤ d * (ε' / 2) :=
       mul_le_mul_of_nonneg_left (hsum.trans hkeyImpl) (by linarith)
-    have hV := infMatrixLeLog L L' m hHLIdentity T infinitePlaceInProof_42 submoduleZMod_2 hMulNeZeroDistinct hMapMulDistinct_2 hm hLogIdentity_82 hLhs hT''
+    have hV := infMatrixLeLog L L' m hHLIdentity T infinitePlaceInProof_42 argumentInProof_439 hMulNeZeroDistinct hMapMulDistinct_2 hm hLogIdentity_82 hLhs hT''
     rw [← ha, ← hb, hd] at hV
     have hd0Impl : (d : ℝ) ≠ 0 := (by linarith : (0 : ℝ) < d).ne'
     have hrel : Real.log (relativeLogHeight x) = d * affineHeight x := by
       have e : affineHeight x = Real.log (relativeLogHeight x) / (Module.finrank ℚ K : ℝ) := rfl
       rw [e, hd]
       field_simp
-    have hLogEqMulPos : 0 < lhs L T infinitePlaceInProof_42 submoduleZMod_2 x' := lhsPosInProof L T infinitePlaceInProof_42 submoduleZMod_2 hMulNeZeroDistinct hLhs hT''
-    have hL1Impl : Real.log (lhs L T infinitePlaceInProof_42 submoduleZMod_2 x') ≤ -(n * (d * affineHeight x)) - d * ε' := by
+    have hLogEqMulPos : 0 < lhs L T infinitePlaceInProof_42 argumentInProof_439 x' := lhsPosInProof L T infinitePlaceInProof_42 argumentInProof_439 hMulNeZeroDistinct hLhs hT''
+    have hL1Impl : Real.log (lhs L T infinitePlaceInProof_42 argumentInProof_439 x') ≤ -(n * (d * affineHeight x)) - d * ε' := by
       have h1 := Real.log_le_log hLogEqMulPos (hLhsIdentity.symm ▸ hlhs)
       rw [Real.log_rpow hrel0, hrel] at h1
       have e : -((n : ℝ) + 1 / ((t : ℝ) + 1)) * ((d : ℝ) * affineHeight x) =
@@ -349,39 +349,39 @@ theorem submoduleZMod_72 : SubspaceDichotomyOfSteps := by
       linarith
     have hnW := mul_le_mul_of_nonneg_left hW (Nat.cast_nonneg n : (0 : ℝ) ≤ n)
     have j1Impl : (C₃ n R d : ℝ) * logDiscr_5 K h₁ ≤
-        d * ((C₃ n R d : ℝ) * ((Cₛ n R d : ℝ) + 1) * prodMemF L T) := by
+        d * ((C₃ n R d : ℝ) * ((Cₛ n R d : ℝ) + 1) * subspaceDataSize L T) := by
       have i1Impl := mul_le_mul_of_nonneg_left hsS h3
-      have i2Impl : (C₃ n R d : ℝ) * ((Cₛ n R d : ℝ) + 1) * prodMemF L T ≤
-          d * ((C₃ n R d : ℝ) * ((Cₛ n R d : ℝ) + 1) * prodMemF L T) :=
+      have i2Impl : (C₃ n R d : ℝ) * ((Cₛ n R d : ℝ) + 1) * subspaceDataSize L T ≤
+          d * ((C₃ n R d : ℝ) * ((Cₛ n R d : ℝ) + 1) * subspaceDataSize L T) :=
         le_mul_of_one_le_left (by positivity) hdR
       linarith
-    have j2Impl : (n : ℝ) * c ≤ d * ((n : ℝ) * naturalInProof_49 d * prodMemF L T) := by
+    have j2Impl : (n : ℝ) * c ≤ d * ((n : ℝ) * naturalInProof_49 d * subspaceDataSize L T) := by
       have i1Impl := mul_le_mul_of_nonneg_left etaleInProof_15 (Nat.cast_nonneg n : (0 : ℝ) ≤ n)
-      have i2Impl : (n : ℝ) * naturalInProof_49 d * prodMemF L T ≤ d * ((n : ℝ) * naturalInProof_49 d * prodMemF L T) :=
+      have i2Impl : (n : ℝ) * naturalInProof_49 d * subspaceDataSize L T ≤ d * ((n : ℝ) * naturalInProof_49 d * subspaceDataSize L T) :=
         le_mul_of_one_le_left (by positivity) hdR
       linarith
-    have hValuationSubringGtPowerSeries : (n : ℝ) * Real.log (idealAbsNorm T) ≤ d * ((n : ℝ) * prodMemF L T) := by
-      have h1 : Real.log (idealAbsNorm T) ≤ prodMemF L T := by
+    have hValuationSubringGtPowerSeries : (n : ℝ) * Real.log (idealAbsNorm T) ≤ d * ((n : ℝ) * subspaceDataSize L T) := by
+      have h1 : Real.log (idealAbsNorm T) ≤ subspaceDataSize L T := by
         rw [hhh']
         linarith
       have i1Impl := mul_le_mul_of_nonneg_left h1 (Nat.cast_nonneg n : (0 : ℝ) ≤ n)
-      have i2Impl : (n : ℝ) * prodMemF L T ≤ d * ((n : ℝ) * prodMemF L T) :=
+      have i2Impl : (n : ℝ) * subspaceDataSize L T ≤ d * ((n : ℝ) * subspaceDataSize L T) :=
         le_mul_of_one_le_left (by positivity) hdR
       linarith
-    have hPowerSeriesGt : (n : ℝ) * d * h₁ ≤ d * ((n : ℝ) * Cₛ n R d * prodMemF L T) := by
+    have hPowerSeriesGt : (n : ℝ) * d * h₁ ≤ d * ((n : ℝ) * Cₛ n R d * subspaceDataSize L T) := by
       have i1Impl := mul_le_mul_of_nonneg_left hMulEqBy_28 (by positivity : (0 : ℝ) ≤ (n : ℝ) * d)
       linarith
-    have hZImpl : (d : ℝ) * (ε' / 2) ≤ d * (prodMemF L T * ((n : ℝ) * (naturalInProof_49 d + Cₛ n R d + 1) +
+    have hZImpl : (d : ℝ) * (ε' / 2) ≤ d * (subspaceDataSize L T * ((n : ℝ) * (naturalInProof_49 d + Cₛ n R d + 1) +
         (C₃ n R d : ℝ) * ((Cₛ n R d : ℝ) + 1))) := by
-      have e : (d : ℝ) * ((C₃ n R d : ℝ) * ((Cₛ n R d : ℝ) + 1) * prodMemF L T) +
-          d * ((n : ℝ) * naturalInProof_49 d * prodMemF L T) + d * ((n : ℝ) * prodMemF L T) +
-          d * ((n : ℝ) * Cₛ n R d * prodMemF L T) = d * (prodMemF L T * ((n : ℝ) * (naturalInProof_49 d + Cₛ n R d + 1) +
+      have e : (d : ℝ) * ((C₃ n R d : ℝ) * ((Cₛ n R d : ℝ) + 1) * subspaceDataSize L T) +
+          d * ((n : ℝ) * naturalInProof_49 d * subspaceDataSize L T) + d * ((n : ℝ) * subspaceDataSize L T) +
+          d * ((n : ℝ) * Cₛ n R d * subspaceDataSize L T) = d * (subspaceDataSize L T * ((n : ℝ) * (naturalInProof_49 d + Cₛ n R d + 1) +
             (C₃ n R d : ℝ) * ((Cₛ n R d : ℝ) + 1))) := by ring
       have e2 : (n : ℝ) * (d * affineHeight x + c) = n * (d * affineHeight x) + n * c := by ring
       linarith
     have hZ' := le_of_mul_le_mul_left hZImpl (by linarith : (0 : ℝ) < d)
     have hH : affineHeight x ≤ 2 * ((t : ℝ) + 1) * ((n : ℝ) * (naturalInProof_49 d + Cₛ n R d + 1) +
-        (C₃ n R d : ℝ) * ((Cₛ n R d : ℝ) + 1)) * prodMemF L T := by
+        (C₃ n R d : ℝ) * ((Cₛ n R d : ℝ) + 1)) * subspaceDataSize L T := by
       have e : affineHeight x = 2 * ((t : ℝ) + 1) * (ε' / 2) := by
         rw [hε']
         field_simp
@@ -392,11 +392,11 @@ theorem submoduleZMod_72 : SubspaceDichotomyOfSteps := by
     linarith
 
 theorem hhhListHeight : SubspaceWithOfSteps := by
-  intro G C₃ C₇ Cₛ naturalInProof_49 hMin hMk dualNumber_36 nhdsInProof valuationCondition_92 hSc hSP argumentInProof_4 n R d t hn K _ _ hd L T infinitePlaceInProof_42 submoduleZMod_2 hF x hx
+  intro G C₃ C₇ Cₛ naturalInProof_49 hMin hMk dualNumber_36 nhdsInProof valuationCondition_92 hSc hSP argumentInProof_4 n R d t hn K _ _ hd L T infinitePlaceInProof_42 argumentInProof_439 hF x hx
     hlhs hA
   obtain ⟨-, -, -, -, -, monicInProof_34, hHfv_12, -⟩ := heightLogHeight_2
   obtain ⟨hD, cardInProof_125, hL0Impl, permInProof_12⟩ := hHfv_12 K n R L T
-  have hhh' : prodMemF L T = 1 + listHeight L + Real.log |(discr K : ℝ)| + Real.log (idealAbsNorm T) := rfl
+  have hhh' : subspaceDataSize L T = 1 + listHeight L + Real.log |(discr K : ℝ)| + Real.log (idealAbsNorm T) := rfl
   have hs : (0 : ℝ) ≤ Cₛ n R d := Nat.cast_nonneg _
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast (by omega : 1 ≤ n)
   have h4 : (1 : ℝ) ≤ 4 ^ n := one_le_pow₀ (by norm_num)
@@ -410,12 +410,12 @@ theorem hhhListHeight : SubspaceWithOfSteps := by
   have hK : (4 : ℝ) ^ n * n * (Cₛ n R d + n) ≤ (4 : ℝ) ^ n * n * (2 * Cₛ n R d + n + 1) := by
     have : (0 : ℝ) ≤ 4 ^ n * n := by positivity
     exact mul_le_mul_of_nonneg_left (by linarith) this
-  have valuationSubringInProof_119 : (0 : ℝ) ≤ prodMemF L T := by linarith
-  rcases submoduleZMod_72 G C₃ C₇ Cₛ naturalInProof_49 hMin hMk dualNumber_36 hSc hSP argumentInProof_4 n R d t hn K hd L T infinitePlaceInProof_42 submoduleZMod_2 hF x
+  have valuationSubringInProof_119 : (0 : ℝ) ≤ subspaceDataSize L T := by linarith
+  rcases submoduleZMod_72 G C₃ C₇ Cₛ naturalInProof_49 hMin hMk dualNumber_36 hSc hSP argumentInProof_4 n R d t hn K hd L T infinitePlaceInProof_42 argumentInProof_439 hF x
     hx hlhs hA with ⟨r, hr0, hr⟩ | ⟨U, hU, hxU⟩
   · refine ⟨L r, hr0, hr, ?_⟩
     obtain ⟨h1, h2⟩ := monicInProof_34 K n R L r hr0
-    have e1 : prodMemF L T ≤ (kappa38 G C₃ C₇ Cₛ naturalInProof_49 n R d t : ℝ) * prodMemF L T := by
+    have e1 : subspaceDataSize L T ≤ (kappa38 G C₃ C₇ Cₛ naturalInProof_49 n R d t : ℝ) * subspaceDataSize L T := by
       have : (1 : ℝ) ≤ kappa38 G C₃ C₇ Cₛ naturalInProof_49 n R d t := by
         have : (1 : ℝ) ≤ (4 : ℝ) ^ n * n * (2 * Cₛ n R d + n + 1) := by
           exact one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le h4 hn1)
@@ -432,14 +432,14 @@ theorem hhhListHeight : SubspaceWithOfSteps := by
     have hHUIdentity := nhdsInProof n R K (fun r => (m r : K) • L r) _ hInt hValueNonneg_60 U hU'
     obtain ⟨y, hy0, hyU, hyh⟩ := valuationCondition_92 n K U hU.2.1
     refine ⟨y, hy0, hyU x hxU, ?_⟩
-    have e1 : (Cₛ n R d : ℝ) * (1 + listHeight L) ≤ Cₛ n R d * prodMemF L T :=
+    have e1 : (Cₛ n R d : ℝ) * (1 + listHeight L) ≤ Cₛ n R d * subspaceDataSize L T :=
       mul_le_mul_of_nonneg_left (by rw [hhh']; linarith) hs
-    have e2 : (n : ℝ) ≤ n * prodMemF L T := le_mul_of_one_le_right (by linarith) permInProof_12
+    have e2 : (n : ℝ) ≤ n * subspaceDataSize L T := le_mul_of_one_le_right (by linarith) permInProof_12
     have e3Impl : (4 : ℝ) ^ n * n * ((Cₛ n R d : ℝ) * (1 + listHeight L) + n) ≤
-        (4 : ℝ) ^ n * n * (Cₛ n R d + n) * prodMemF L T := by
+        (4 : ℝ) ^ n * n * (Cₛ n R d + n) * subspaceDataSize L T := by
       have : (0 : ℝ) ≤ 4 ^ n * n := by positivity
       have i1Impl := mul_le_mul_of_nonneg_left
-        (by linarith : (Cₛ n R d : ℝ) * (1 + listHeight L) + n ≤ (Cₛ n R d + n) * prodMemF L T) this
+        (by linarith : (Cₛ n R d : ℝ) * (1 + listHeight L) + n ≤ (Cₛ n R d + n) * subspaceDataSize L T) this
       linarith
     have e4 := mul_le_mul_of_nonneg_right (hK.trans hMatrixNonneg) valuationSubringInProof_119
     linarith

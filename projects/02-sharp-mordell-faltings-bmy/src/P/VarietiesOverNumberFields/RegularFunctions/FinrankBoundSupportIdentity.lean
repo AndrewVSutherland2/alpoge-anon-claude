@@ -192,7 +192,7 @@ private theorem logPos_41 {L y S β β₂ : ℝ} {M : ℕ} (hy : 0 < y) (hβ : 1
     linarith
   have hS : 0 < S := pos_of_mul_pos_left hSubMembership hy.le
   refine ⟨hS, ?_⟩
-  have differentiableOnEqExp : Real.log S = Real.log (S * y) - Real.log y := by
+  have argumentInProof_397 : Real.log S = Real.log (S * y) - Real.log y := by
     rw [Real.log_mul hS.ne' hy.ne']
     ring
   have hu : Real.log (S * y) ≤ Real.log β := Real.log_le_log hSubMembership hupImpl
@@ -209,7 +209,7 @@ private theorem logPos_41 {L y S β β₂ : ℝ} {M : ℕ} (hy : 0 < y) (hβ : 1
   have e2 : Real.log (β₂ ^ M * β) = M * Real.log β₂ + Real.log β := by
     rw [Real.log_mul (by positivity) (by positivity), Real.log_pow]
   rw [e2] at hl'
-  rw [e1, differentiableOnEqExp]
+  rw [e1, argumentInProof_397]
   rw [abs_le] at hl ⊢
   constructor <;> linarith [hl.1, hl.2]
 

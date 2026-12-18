@@ -19,8 +19,8 @@ theorem idealIsGeneral (h : y ∈ D.X) {g : FlipCondition D.n ℚ} (hm : MvPolyn
   obtain ⟨g', hg⟩ := u.exists_right_inv
   exact ⟨(rank_of_isUnit _ u).trans (Fintype.card_fin _), rfl, mapMatrixInProof (Rat.castHom ℂ) hm, fun x m =>
     (connectedComponentIn_eq h).ge ((isPreconnected_connectedComponentIn.image (matrixInProof_4 g *ᵥ ·)
-      (continuous_const.matrix_mulVec continuous_id).continuousOn).subset_connectedComponentIn (F := pts D.L) ⟨y, h, fx⟩
-      (Set.image_subset_iff.2 fun z b => MvPolynomialIsHomogeneousCondition.pts (g := matrixInProof_4 g) (mapMatrixInProof ofRealHom ((congrArg (MvPolynomialIsHomogeneousCondition D.L) (Matrix.ext fun i j =>
+      (continuous_const.matrix_mulVec continuous_id).continuousOn).subset_connectedComponentIn (F := periodPoints D.L) ⟨y, h, fx⟩
+      (Set.image_subset_iff.2 fun z b => MvPolynomialIsHomogeneousCondition.mulVec_mem_periodPoints (g := matrixInProof_4 g) (mapMatrixInProof ofRealHom ((congrArg (MvPolynomialIsHomogeneousCondition D.L) (Matrix.ext fun i j =>
         ofReal_ratCast (g i j))).mpr hm)) (g' := matrixInProof_4 g') (by rw [← mulIdentity_4, hg, matrixEqOne])
         (connectedComponentIn_subset _ _ b)) ⟨x, m, rfl⟩)⟩
 def subMemSubmodule (a s : ℂ) : ℂ := a * ((s * s - s) / 2) + a⁻¹ * ((s + s * s) / 2) + (1 - s * s)
@@ -69,12 +69,12 @@ theorem comapIdentityEqZero (c : D.FiniteDimensionalStarCondition y) (σ : ℂ �
   exact funext fun _ => rfl
 theorem isIntegralComapIdentity (c : D.FiniteDimensionalStarCondition y) (i : Fin D.n) : IsIntegral ℚ (comapIdentity y i) := by
   have M := subDep_2 c.1
-  have p : y ∈ pts D.L := connectedComponentIn_subset _ _ c.1
+  have p : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ c.1
   obtain ⟨b, b1Impl, b2Impl⟩ := subEqZero_6 (D.subDep y) (fun w a k => funext fun j => Rat.cast_eq_zero.1
-    (congrFun (wEqZero_2 (submoduleSpanInduction M) _ (submoduleMembership a) (valueEqZero_60 k)) j)) ((isKillingDistinct D.L ℚ)⁻¹ *ᵥ Pi.single i 1)
+    (congrFun (wEqZero_2 (submoduleSpanInduction M) _ (submoduleMembership a) (valueEqZero_60 k)) j)) ((killingMatrix D.L ℚ)⁻¹ *ᵥ Pi.single i 1)
   have e := valueEqZero_60 b2Impl y M.2.2
   rw [traceIdentityTraceMulCommEq, show isAdicCompleteIdeal (_ - b) = isAdicCompleteIdeal _ - isAdicCompleteIdeal b from funext fun _ => Rat.cast_sub _ _, mulVec_sub, dotProduct_sub,
-    sub_eq_zero, traceIdentity y (isAdicCompleteIdeal b), show isKillingDistinct D.L ℝ = matrixInProof_4 (isKillingDistinct D.L ℚ) from Matrix.ext fun i j => by simp [isKillingDistinct, matrixInProof_4], matrixIdentity_8,
+    sub_eq_zero, traceIdentity y (isAdicCompleteIdeal b), show killingMatrix D.L ℝ = matrixInProof_4 (killingMatrix D.L ℚ) from Matrix.ext fun i j => by simp [killingMatrix, matrixInProof_4], matrixIdentity_8,
     mulVec_mulVec, mul_nonsing_inv _ (detNeZero p).isUnit, one_mulVec, show isAdicCompleteIdeal (Pi.single i 1) = Pi.single i 1 from
       funext fun j => by simp [isAdicCompleteIdeal, Pi.single_apply, apply_ite (Rat.cast : ℚ → ℝ)], dotProduct_single_one] at e
   have cbImpl := mulIdentity_3 (L := D.L) y (isAdicCompleteIdeal b)

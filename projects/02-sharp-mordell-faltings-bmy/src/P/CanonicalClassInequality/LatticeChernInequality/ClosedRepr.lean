@@ -111,7 +111,7 @@ theorem closedRepr_2 : ArithmeticCondition_124 := by
     valueNeZero_25 (M i) V (by rw [← (hw i).2.2, h, map_zero])
   have hdegImpl : ∀ i, o.degree (natDegreeNeEval e (w i)) = Finsupp.single i 1 := fun i =>
     degreeEqFinsupp_2 o e (w i) i (hw i).2.1 (hu i)
-  have rEqZero : ∀ i, natDegreeNeEval e (w i) ≠ 0 := fun i h => by
+  have argumentInProof_438 : ∀ i, natDegreeNeEval e (w i) ≠ 0 := fun i h => by
     have := coeffEqRepr_3 e (w i) i
     rw [h] at this
     simp at this
@@ -119,7 +119,7 @@ theorem closedRepr_2 : ArithmeticCondition_124 := by
   set P : (σ →₀ ℕ) → MvPolynomial σ K := fun β => ∏ i, natDegreeNeEval e (w i) ^ β i with hP
   have hPdeg : ∀ β, o.degree (P β) = β := by
     intro β
-    rw [hP, o.degree_prod (fun i _ => pow_ne_zero _ (rEqZero i))]
+    rw [hP, o.degree_prod (fun i _ => pow_ne_zero _ (argumentInProof_438 i))]
     simp_rw [o.degree_pow, hdegImpl]
     ext j
     simp

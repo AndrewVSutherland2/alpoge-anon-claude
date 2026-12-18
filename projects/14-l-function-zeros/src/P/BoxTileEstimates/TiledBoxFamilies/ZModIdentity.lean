@@ -14,7 +14,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 variable {Pl rInProof_4 σ : Type} (e : InjectiveElimCondition Pl rInProof_4 σ) {N Q : σ → ℕ}
 
-theorem unfoldZModEq (u : ℤ) (b : Box Q) (z : Box N) (α : σ) (hα : ¬ e.LimitsPullbackCondition α) :
+theorem unfoldZModEq (u : ℤ) (b : Box Q) (z : Box N) (α : σ) (hα : ¬ e.IsUpperCoordinate α) :
     boxInProof_14 e u b z α = b α := by
   unfold boxInProof_14
   rw [InjectiveElimCondition.boxSurjectiveEq e u _ α hα, InjectiveElimCondition.boxSurjectiveEq e u _ α hα]

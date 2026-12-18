@@ -129,7 +129,7 @@ def ContainsSpecialLinearAbsoluteValue : Prop := ∀ g M R, 4 ∣ M → 0 < M �
   submoduleInProof_103 v E → v 2⁻¹ ≤ E → (∀ c, (u c : ℂ) = matrixIdentity_3 M c₀ τ c ∧ (x c : ℂ) = tendstoGtAtTop_2 M τ c z / tendstoGtAtTop_2 M τ c₁ z ∧ v (x c) ≤ 1 ∧
     v (u c) ≤ E ∧ v (u c)⁻¹ ≤ E) → ∃ A : toLexInProof g M → toLexInProof g M → k, (∀ b c, v (A b c) ≤ E ^ iteratedTower 5 R) ∧
       ∀ w b, derivLogDeriv M τ c₀ 0 w b = ∑ c, (A b c : ℂ) * derivLogDeriv M τ c₁ z w c
-def SubringNumberFieldCondition_7 : Prop := ∀ g M, subringInProof 7 g M → ∀ r R, repEqTop g r M R → ∀ T ∈ detEqUniv g r, ∀ (c₀ : Ox r → toLexInProof g M) (k : snocLast)
+def SubringNumberFieldCondition_7 : Prop := ∀ g M, subringInProof 7 g M → ∀ r R, repEqTop g r M R → ∀ T ∈ upperLeftSiegelDomain g r, ∀ (c₀ : Ox r → toLexInProof g M) (k : snocLast)
   (x v : Option (elimAddCases g r M) → k) (c : Finset (Option (elimAddCases g r M))), (∀ o, OptimalSubvarieties.co M T (o, c₀ o) ≠ 0) → (x none : ℂ) = ThetaGaloisOrbits.mvPolynomialInProof_7 M →
   (∀ p, (x (some p) : ℂ) = OptimalSubvarieties.co M T p / OptimalSubvarieties.co M T (p.1, c₀ p.1)) → none ∈ c → (∀ a, some (none, a) ∈ c) →
   AnalyticAtComapIdentityCondition (E 10 R) x c v → ∃ Δ : Pt (g + r), Δ.IsSymm ∧ rankLeMinpoly Δ = 0 ∧
@@ -140,13 +140,13 @@ def SubContainsSpecialLinearCondition : Prop := ∀ r R (𝔲 : OptimalSubvariet
     ∀ χ, PpImpl 𝔲 χ → (∀ μ ∉ s, χ (some μ) = 0) → χ = 0
 def SubContainsSpecialLinearCondition_2 : Prop := ∀ g r M (𝔲 : OptimalSubvarieties.Sub r) (D : distLeAdd g r M 𝔲) R, IsLarge R → MatrixPosCardBitsData D R → ∀ μ (𝒢 : Set (MvPolynomial (Fin μ ⊕ Fin D.n) ℤ))
   (c₀ : Ox r → toLexInProof g M), MatrixAttributeFromColsData R 𝒢 → ∃ e : Fin D.n → Ox r → ℤ, (∀ i, PpImpl 𝔲 (e i) ∧ ∀ o, (e i o).natAbs ≤ R) ∧
-    ∀ a : Fin μ → ℂ, ∀ T ∈ ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a, (∀ o, OptimalSubvarieties.co M T (o, c₀ o) ≠ 0) → ∀ (Δ : Pt (g + r)) (S : Pt r),
-      Δ.IsSymm → rankLeMinpoly Δ = 0 → S.IsSymm → MetricBallCondition_4 𝔲 (ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a) T →
+    ∀ a : Fin μ → ℂ, ∀ T ∈ ZModTailDistSigData (upperLeftSiegelDomain g r) D.θ 𝒢 a, (∀ o, OptimalSubvarieties.co M T (o, c₀ o) ≠ 0) → ∀ (Δ : Pt (g + r)) (S : Pt r),
+      Δ.IsSymm → rankLeMinpoly Δ = 0 → S.IsSymm → MetricBallCondition_4 𝔲 (ZModTailDistSigData (upperLeftSiegelDomain g r) D.θ 𝒢 a) T →
       (∀ f ∈ subalgebraInProof_9 (iteratedTower 2 R) (Sum.elim a (genIdentity c₀ e T)), ∀ᶠ s in 𝓝 (0 : ℂ), aeval (Sum.elim a (genIdentity c₀ e (constantCoeffEqAlgebraMap T Δ S s))) f = 0) →
       ∀ (X : Type) (e' : X → Ox r → ℤ), (∀ χ, PpImpl 𝔲 (e' χ)) → ∀ j, ∀ᶠ s in 𝓝 (0 : ℂ), genIdentity c₀ e' (constantCoeffEqAlgebraMap T Δ S s) j = genIdentity c₀ e' T j
 def SubringNumberFieldCondition_6 : Prop := ∀ g M, subringInProof 7 g M → ∀ R, repEqTop g 0 M R → ∀ τ ∈ pNeEval g, ∀ (k : snocLast) [NumberField k] (y : toLexInProof g M × toLexInProof g M → k),
   ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ k → (∀ c, (y c : ℂ) = rtImpl (spanBound M τ) c) → ht y ≤ E 20 R * (logDiscr_2 k + Module.finrank ℚ k)
-def IdealValuationSubringCondition : Prop := SubringCondition_11 7 fun g r M 𝔲 D _ => ∀ T ∈ detEqUniv g r, ∀ (k : snocLast) (e : elimAddCases g r M → ℤ), ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ k →
+def IdealValuationSubringCondition : Prop := SubringCondition_11 7 fun g r M 𝔲 D _ => ∀ T ∈ upperLeftSiegelDomain g r, ∀ (k : snocLast) (e : elimAddCases g r M → ℤ), ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ k →
   (∀ i, rtImpl (D.θ T) i ∈ k) → ∑ j, e j = 0 → (∀ S ∈ 𝔲, ∑ j, (e j : ℚ) * j.1.elim 0 (ThetaGaloisOrbits.idealSpan_2 S) = 0) → ∏ j, OptimalSubvarieties.co M T j ^ e j ∈ k
 
 end MixedSiegelBounds.H

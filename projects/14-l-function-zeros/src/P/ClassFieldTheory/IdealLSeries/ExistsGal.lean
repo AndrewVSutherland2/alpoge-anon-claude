@@ -130,11 +130,11 @@ theorem existsGal (hr : NumberFieldIsGaloisCondition) (hhk : NumberFieldDifferen
     split_ifs
     · rcases lt_or_ge n 2 with hn | hn
       · interval_cases n <;> simp <;> positivity
-      · have differentiableOnEqExp : Real.log 2 ≤ Real.log n := Real.log_le_log two_pos (by exact_mod_cast hn)
+      · have argumentInProof_397 : Real.log 2 ≤ Real.log n := Real.log_le_log two_pos (by exact_mod_cast hn)
         rw [norm_div, norm_mul, norm_div, norm_one, Complex.norm_real, Complex.norm_real,
-          Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hl2Impl, abs_of_pos (hl2Impl.trans_le differentiableOnEqExp),
+          Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hl2Impl, abs_of_pos (hl2Impl.trans_le argumentInProof_397),
           one_div_mul_eq_div]
-        exact div_le_div_of_nonneg_left (norm_nonneg _) hl2Impl differentiableOnEqExp
+        exact div_le_div_of_nonneg_left (norm_nonneg _) hl2Impl argumentInProof_397
     · rw [norm_zero]
       exact norm_nonneg _
   have hidImpl : ∀ s : ℂ, 1 < s.re →
@@ -147,7 +147,7 @@ theorem existsGal (hr : NumberFieldIsGaloisCondition) (hhk : NumberFieldDifferen
       simp only [hNeInProof χ, ↓reduceIte, one_mul]
       exact hMvPolynomialIdentity_6 χ s hs
     rw [Finset.prod_congr rfl fun χ _ => h1 χ, ← Complex.exp_sum,
-      ← LSeries_sum fun χ _ => hsum χ s hs, ← NumberFieldToFunIdealModulusData.ackMembershipEqDedekindZeta (K := K') s, hAckMembership_3 s hs]
+      ← LSeries_sum fun χ _ => hsum χ s hs, ← NumberFieldToFunIdealModulusData.lSeries_trivial_eq_dedekindZeta (K := K') s, hAckMembership_3 s hs]
     congr 2
     funext n
     rw [Finset.sum_apply]

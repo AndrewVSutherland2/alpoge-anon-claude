@@ -43,7 +43,7 @@ def SubmoduleParSubalgebraMatrixBindData (u : ℕ → FlipCondition n ℤ) (a a'
 def MatrixCastCondition_2 (u : ℕ → FlipCondition n ℤ) (u₁ : ℕ → FlipCondition n' ℤ) (U : CoeffConstantZeroCondition n) (α β : Matrix (Fin n') (Fin n) ℚ) : Prop :=
   ∃ (d : ℕ) (A B : Matrix (Fin n') (Fin n) ℤ), 0 < d ∧ A.map (Int.cast : ℤ → ℚ) = (d : ℚ) • α ∧
     B.map (Int.cast : ℤ → ℚ) = (d : ℚ) • β ∧ ∀ N : ℕ, 0 < N → ∀ a, zeroLocusGt a ∈ U → ∀ i, (N : ℤ) ∣ ((u₁ N * A - B * u N) *ᵥ a) i
-def lamNeZero_2 (D : Dt) {R : Type} [CommRing R] (a b : MatrixMvPolynomialCondition D.n R) : R := a ⬝ᵥ isKillingDistinct D.L R *ᵥ b
+def lamNeZero_2 (D : Dt) {R : Type} [CommRing R] (a b : MatrixMvPolynomialCondition D.n R) : R := a ⬝ᵥ killingMatrix D.L R *ᵥ b
 def HdImpl (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) (a : MatrixMvPolynomialCondition D.n ℚ) : Prop := ad D.L ℝ y *ᵥ isAdicCompleteIdeal a = 0
 def SubalgebraMatrixCondition_2 (D D' : Dt) (α : Matrix (Fin D'.n) (Fin D.n) ℚ) : Prop := ∀ x, α * ad D.L ℚ x = ad D'.L ℚ (α *ᵥ x) * α
 def subalgebraInProof_9 (D D' : Dt) (U : CoeffConstantZeroCondition D.n) (α : Matrix (Fin D'.n) (Fin D.n) ℚ) (y : MatrixMvPolynomialCondition D.n ℝ) (y₁ : MatrixMvPolynomialCondition D'.n ℝ) : Prop :=
@@ -206,7 +206,7 @@ def InjectiveLinearMapCondition {g : ℕ} (D : Dt) (ρ : MatrixMvPolynomialCondi
 def DerivationSubringCondition (P : ∀ (g : ℕ) (D : Dt), (MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] SiegelModularVarieties.matrixSymplecticGroup g ℚ) → (SiegelModularVarieties.Pt g → MatrixMvPolynomialCondition D.n ℝ) → Prop) : Prop :=
   ∀ g D ρ π, InjectiveLinearMapCondition D ρ π → P g D ρ π
 def DerivationCondition_3 : Prop := ∀ g, ∃ (D : Dt) (ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] SiegelModularVarieties.matrixSymplecticGroup g ℚ), ∃ π, InjectiveLinearMapCondition D ρ π
-def DerivationCondition : Prop := DerivationSubringCondition fun g D ρ _ => ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → ∃ β : SiegelModularVarieties.submoduleAddSubmonoid g, ∀ a, ρ (algebraMapIffMul γ *ᵥ a) * SiegelModularVarieties.derivationInProof β.1 = SiegelModularVarieties.derivationInProof β.1 * ρ a
+def DerivationCondition : Prop := DerivationSubringCondition fun g D ρ _ => ∀ γ, IsAut D.L D.y₀ γ → ∃ β : SiegelModularVarieties.submoduleAddSubmonoid g, ∀ a, ρ (algebraMapIffMul γ *ᵥ a) * SiegelModularVarieties.derivationInProof β.1 = SiegelModularVarieties.derivationInProof β.1 * ρ a
 def ExpSymArithmeticActionCondition {g : ℕ} {D : Dt} (ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] SiegelModularVarieties.matrixSymplecticGroup g ℚ) (π : SiegelModularVarieties.Pt g → MatrixMvPolynomialCondition D.n ℝ) (T : ExpSymYData D) : Prop := ∀ σ x x' u,
   T.SrcTgtCoreConditionToRData σ x x' u ↔ expSym 3 (u 3) 1 ∧ ∃ τ τ' v, ∃ β : SiegelModularVarieties.submoduleAddSubmonoid g, SiegelModularVarieties.SrcTgtCoreConditionToRData σ τ τ' v ∧ x = π τ ∧ x' = π (SiegelModularVarieties.arithmeticActionImpl β.1 τ') ∧
     ∀ N, 0 < N → ∀ a A B, SiegelModularVarieties.derivationInProof A = ρ (zeroLocusGt a) → SiegelModularVarieties.derivationInProof B = ρ (zeroLocusGt (u N *ᵥ a)) → SiegelModularVarieties.CoreCondition N (β.1 * v N * A) (B * (β.1 * v N))

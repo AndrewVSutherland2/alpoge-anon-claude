@@ -60,7 +60,7 @@ private theorem addGt_124 (G : ℕ → ℕ) (trace : PrimeCharPCondition_122 G)
     have := congrArg cc hu
     rw [map_mul, h0, zero_mul, map_one] at this
     exact zero_ne_one this
-  have hEvalDerivationEqZero : cc ((𝒜.W.map χ).eval ϑ) ≠ 0 := by
+  have argumentInProof_410 : cc ((𝒜.W.map χ).eval ϑ) ≠ 0 := by
     rw [Polynomial.eval_map, Polynomial.hom_eval₂, hlev]
     have e1 : cc ∘ c' = algebraMap (ResidueGeometry.PrimeFieldClosure p) Ω ∘ fun g => (c g).coeff 0 :=
       funext fun g => WittVector.map_coeff _ _ _
@@ -69,7 +69,7 @@ private theorem addGt_124 (G : ℕ → ℕ) (trace : PrimeCharPCondition_122 G)
       (by rintro (l | l) <;> simp) (fun g => (c g).coeff 0) 𝒜.W 𝒜.monic
   have hValueNonneg_21 : cc ((∏ i, (X - C (Θ i))).eval ϑ * u) ≠ 0 := by
     rw [← hW, map_mul]
-    exact mul_ne_zero hEvalDerivationEqZero hu0
+    exact mul_ne_zero argumentInProof_410 hu0
   have hu' : u * (derivative (∏ i, (X - C (Θ i)))).eval ϑ = 1 := by rw [← hW]; exact hu
   obtain ⟨hε, hcoefImpl, hexpImpl⟩ := expansion (WittVector p Ω) 𝒜.W.natDegree Θ ϑ u hu'
     fun h0 => hValueNonneg_21 (by rw [h0, map_zero])
@@ -188,9 +188,9 @@ theorem liftCondition_28 : LiftCondition_60 := by
   obtain ⟨E, k', hb, sumMemSubmodule_2⟩ := addGt_124 G trace specIdentity N M n k hn
   refine ⟨E, k', hb.trans (hG.le (i := 3) ?_ (by norm_num)), sumMemSubmodule_2⟩
   set b := N + M + n + k
-  have h1 : b + 1 ≤ G^[2] b := hG.1.up (i := 1) (by simpa using hG.1.valuationStrictBound_2 b) (by norm_num)
-  have h2 : G (b + 1) ≤ G^[2] b := by simpa using hG.1.powBoundInProof_4 (i := 1) (by simpa using hG.1.valuationStrictBound_2 b)
-  have := hG.1.add_memInProof h2 h1
+  have h1 : b + 1 ≤ G^[2] b := hG.1.up (i := 1) (by simpa using hG.1.lt_apply b) (by norm_num)
+  have h2 : G (b + 1) ≤ G^[2] b := by simpa using hG.1.powBoundInProof_4 (i := 1) (by simpa using hG.1.lt_apply b)
+  have := hG.1.add_le_iterate_succ h2 h1
   simpa [Nat.add_assoc] using this
 
 end Arithmetic.V.EffectiveForm.ModelProximityRelations

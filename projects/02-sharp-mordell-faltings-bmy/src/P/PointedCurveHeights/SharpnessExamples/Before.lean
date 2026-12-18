@@ -42,8 +42,8 @@ theorem elimInProof_3 : NumberFieldInjectiveCondition ∧ ArithmeticCondition_22
 
 theorem before : IndependentGeneratorDimensionData where
   toDegreeMvPolynomialCondition := coreInProof_3
-  slope := cardEqGenus.1
-  orderInProof_3 := cardEqGenus.2
+  slope := slope_and_riemannRoch.1
+  orderInProof_3 := slope_and_riemannRoch.2
   orderInProof_4 := algebraicClosureRatFunc_2
   normal := aevalToRingHom_2
   evalCondition := powerSeriesCoeffZeroEq aevalToRingHom_2

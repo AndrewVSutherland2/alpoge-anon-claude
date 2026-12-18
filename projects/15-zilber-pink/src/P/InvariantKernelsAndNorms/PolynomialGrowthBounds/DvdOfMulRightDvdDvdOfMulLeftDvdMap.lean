@@ -103,7 +103,7 @@ theorem dvdOfMulRightDvdDvdOfMulLeftDvdMap : FixedLocusForms.MatrixSubsemiringDe
   obtain ⟨I, hI⟩ := submatrixNeZero_3 (τ y) δ
   obtain ⟨I', hI'⟩ : ∃ I, mulIdentity_5 D B₀ y (P.1.submatrix id I) ≠ 0 := by
     have := (starIdentityDistinct hB hy.1).1
-    rw [Matrix.mul_assoc, ← matrixEqM (P := P⁻¹.1ᵀ) (P' := P.1ᵀ) (M := isKillingDistinct D.L ℂ * starIdentity_3 D B₀ y) (by
+    rw [Matrix.mul_assoc, ← matrixEqM (P := P⁻¹.1ᵀ) (P' := P.1ᵀ) (M := killingMatrix D.L ℂ * starIdentity_3 D B₀ y) (by
       rw [← transpose_mul, P.mul_inv, transpose_one]), ← Matrix.mul_assoc, prodGt_15] at this
     obtain ⟨I, -, k⟩ := Finset.exists_ne_zero_of_sum_ne_zero this
     exact ⟨I, by rw [mulIdentity_5, Matrix.mul_assoc]; exact right_ne_zero_of_mul k⟩
@@ -120,8 +120,8 @@ theorem dvdOfMulRightDvdDvdOfMulLeftDvdMap : FixedLocusForms.MatrixSubsemiringDe
   have ackBound_2 : mulIdentity_5 D B₀ (arithmeticAction γ y) (γ.1 * P.1.submatrix id I') * D.castGt (adjoinEqA D γ) y = mulIdentity_5 D B₀ y (P.1.submatrix id I') := by
     obtain ⟨u, g1, g2⟩ := matrixEqArithmeticAction_2 hB a hy.1
     rw [mulIdentity_5, mulIdentity_5, ← g2, ← det_mul, Matrix.mul_assoc, ← g1, castMatrix_2,
-      transpose_mul, ← Matrix.mul_assoc, Matrix.mul_assoc _ _ (isKillingDistinct D.L ℂ),
-      Matrix.mul_assoc _ _ (matrixInProof_49 γ.1), show (matrixInProof_49 γ.1)ᵀ * isKillingDistinct D.L ℂ * matrixInProof_49 γ.1 = _ from idealIdentityIdentity_4 (subgroupEquiv_2 a)]
+      transpose_mul, ← Matrix.mul_assoc, Matrix.mul_assoc _ _ (killingMatrix D.L ℂ),
+      Matrix.mul_assoc _ _ (matrixInProof_49 γ.1), show (matrixInProof_49 γ.1)ᵀ * killingMatrix D.L ℂ * matrixInProof_49 γ.1 = _ from idealIdentityIdentity_4 (subgroupEquiv_2 a)]
   have castGt := castGtNeZero hB a hy.1
   simp only [Sum.elim_inl, Sum.elim_inr, i2Impl] at a1 a2 a3 a4Impl
   rw [← ackBound_2] at a1 hI'

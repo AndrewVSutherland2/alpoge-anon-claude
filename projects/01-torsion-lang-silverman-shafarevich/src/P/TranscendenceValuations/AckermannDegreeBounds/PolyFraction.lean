@@ -99,13 +99,13 @@ theorem spec {E : ℕ → ℕ} (matrixInProof_17 : ExplicitTowerBounds.MvPolynom
 
 theorem evalIdentity (g : ℕ) : ∃ E : ℕ → ℕ, E (T 12 g) ≤ T 30 g ∧ ExplicitTowerBounds.MvPolynomialCardCondition_8 E := by
   refine ⟨_, ?_, adjoinRootMaximalIdeal⟩
-  refine cMFieldProperties 14 12 ?_
+  refine le_T_of_tower_bound 14 12 ?_
   generalize T 12 g = R
-  have a : Le 6 R (((R + 1) ^ 3 + 1) ^ 5) := ((((Le.subInProof_2 (j := 0) le_rfl).add Le.ackBound).pow Le.ackBound).add Le.ackBound).pow Le.ackBound
-  have b : Le 6 R (10 ^ 15) := Le.pow (j := 4) Le.ackBound Le.ackBound
+  have a : Le 6 R (((R + 1) ^ 3 + 1) ^ 5) := ((((Le.subInProof_2 (j := 0) le_rfl).add Le.of_le_65536).pow Le.of_le_65536).add Le.of_le_65536).pow Le.of_le_65536
+  have b : Le 6 R (10 ^ 15) := Le.pow (j := 4) Le.of_le_65536 Le.of_le_65536
   have c := b.mul a
   generalize 10 ^ 15 * ((R + 1) ^ 3 + 1) ^ 5 = Z at c ⊢
-  exact (Le.pow Le.ackBound (Le.pow Le.ackBound (Le.pow Le.ackBound c))).add Le.ackBound
+  exact (Le.pow Le.of_le_65536 (Le.pow Le.of_le_65536 (Le.pow Le.of_le_65536 c))).add Le.of_le_65536
 attribute [local irreducible] T in
 set_option maxHeartbeats 800000 in
 theorem pow (hcAnd : CharZeroExceptionalCondition) (cd : MvPolynomialBoundedDegreeCondition_8) (evalEqSuccAbove : NumberFieldPointCondition_8) (ms : CharZeroNumberFieldCondition_2) : NumberFieldSubfieldCondition := by
@@ -116,8 +116,8 @@ theorem pow (hcAnd : CharZeroExceptionalCondition) (cd : MvPolynomialBoundedDegr
   have cs : card ((S ⊕ Fin n × Fin ν) ⊕ ι) ≤ g := by have := M.evalEqZero_3.2.1; simp only [Fintype.card_sum] at this ⊢; omega
   have cS : card (S ⊕ Fin n × Fin ν) ≤ g := le_trans (by rw [Fintype.card_sum (β := ι)]; omega) cs
   have g2 : g + 2 + g ≤ T 1 g := le_trans (by nlinarith) (sq1Impl g)
-  have impLieMem : g + 2 + (g + 2) ≤ T 7 g := cMFieldProperties 1 1 ((Le.subInProof_2 (by omega)).add (Le.subInProof_2 (by omega)))
-  have mem : ∀ {x}, QuotOfSize (T 7 g) (Sum.elim M.ξ M.η) x → x ∈ M.z.A := fun h => M.aMembership_2 _ (quotOfSize_10 h (unfoldContainsSpecialLinearLe (by omega) le_rfl))
+  have impLieMem : g + 2 + (g + 2) ≤ T 7 g := le_T_of_tower_bound 1 1 ((Le.subInProof_2 (by omega)).add (Le.subInProof_2 (by omega)))
+  have mem : ∀ {x}, QuotOfSize (T 7 g) (Sum.elim M.ξ M.η) x → x ∈ M.z.A := fun h => M.aMembership_2 _ (quotOfSize_10 h (T_mono (by omega) le_rfl))
   have w1Impl : ∀ l, QuotOfSize 1 (Sum.elim M.ξ M.η) (Sum.elim M.ξ M.η l) := fun l => by simpa using quotOfSizeAeval_2 (mvPolynomialBound_3 l) id
   have equivPerm : ∀ l, submoduleAddSubmonoid M.z (Sum.elim M.ξ M.η l) (Sum.elim c y l) := fun l => by
     have := aevalIdentity_2 (mem (quotOfSize_10 (w1Impl l) (by omega)))
@@ -138,16 +138,16 @@ theorem pow (hcAnd : CharZeroExceptionalCondition) (cd : MvPolynomialBoundedDegr
       obtain ⟨⟨p, q⟩, -⟩ := mQ (I.1 t)
       rw [lam, Matrix.of_apply, valuationLtOne_5, sub_eq_add_neg]
       exact quotOfSize_10 (computableGtAdd_2 (computableGtMul_2 (mvPolynomialGt_2 (continuousAtEqHasStrictFDerivAt p _)) (computableGt_4 (mvPolynomialGt_2 p))) (computableGt_50 (computableGtMul_2 (mvPolynomialGt_2 (continuousAtEqHasStrictFDerivAt q _)) (computableGt_4 (mvPolynomialGt_2 q))))) (by omega))
-    (cMFieldProperties 5 0 ((Le.subInProof_2 (cardLeMinpoly 0 cS)).primrecGtFactorial.mul ((((Le.subInProof_2 (cardLeMinpoly 0 cS)).mul (Le.mul Le.ackBound ((Le.subInProof_2 (j := 0) (xBound_2 0 g)).add Le.ackBound))).add Le.ackBound))))
+    (le_T_of_tower_bound 5 0 ((Le.subInProof_2 (le_T_of_le 0 cS)).factorial.mul ((((Le.subInProof_2 (le_T_of_le 0 cS)).mul (Le.mul Le.of_le_65536 ((Le.subInProof_2 (j := 0) (xBound_2 0 g)).add Le.of_le_65536))).add Le.of_le_65536))))
   have sj : ∀ I : B, submoduleAddSubmonoid M.z (lam X ((↑) ∘ I.1)).det (lam x ((↑) ∘ I.1)).det := fun I => submoduleAddSubmonoid.det fun s t =>
     ((nonnegativeStarIdentity _).mul (lieLeNorm (mQ _).1.1 (mQ _).2.1).2).intermediateFieldGt ((nonnegativeStarIdentity _).mul (lieLeNorm (mQ _).1.2 (mQ _).2.2).2)
   have k1Impl : T 8 (g + 2 + card ((S ⊕ Fin n × Fin ν) ⊕ ι)) ≤ T 10 g := sumIffAeval (le_trans (by omega) g2)
   obtain ⟨E, hE, matrixInProof_17⟩ := evalIdentity g
-  have fs := spec matrixInProof_17 (G := T 12 g) x ((↑) : Q → _) (cMFieldProperties 2 10 ((Le.subInProof_2 (cardLeMinpoly 10 cs)).add (((Le.subInProof_2 k1Impl).mul (Le.subInProof_2 k1Impl)).lamInProof_2 isAdicCompleteIdeal)))
+  have fs := spec matrixInProof_17 (G := T 12 g) x ((↑) : Q → _) (le_T_of_tower_bound 2 10 ((Le.subInProof_2 (le_T_of_le 10 cs)).add (((Le.subInProof_2 k1Impl).mul (Le.subInProof_2 k1Impl)).lamInProof_2 isAdicCompleteIdeal)))
     (fun i => (hcAnd F S (fun t => c t) (c i) k (fun ⟨P, p0, p1, p2⟩ => ne ⟨rename inl P, (map_ne_zero_iff _ (rename_injective _ inl_injective)).2 p0,
-      boundedDegree_10 (boundedDegreeRename_3 p1 _) (cardLeMinpoly 30 neBotIffMemIff), by rwa [aeval_rename]⟩) ((M.alg i).imp fun P p => ⟨p.1, p.2.1, submoduleAddSubmonoid.aevalIff (z := M.z) (by
-        rw [← p.2.2]; refine submoduleAddSubmonoid.ev ?_ P; rintro (_ | t); exacts [equivPerm (inl i), equivPerm (inl t)])⟩)).imp fun _ h => ⟨boundedDegree_10 h.1 (cMFieldProperties 3 0
-          ((Le.pow Le.ackBound (Le.subInProof_2 (cardLeMinpoly 0 neBotIffMemIff))).mul (Le.subInProof_2 (cardLeMinpoly 0 neBotIffMemIff)))), by rw [hx]; exact h.2⟩)
+      boundedDegree_10 (boundedDegreeRename_3 p1 _) (le_T_of_le 30 neBotIffMemIff), by rwa [aeval_rename]⟩) ((M.alg i).imp fun P p => ⟨p.1, p.2.1, submoduleAddSubmonoid.aevalIff (z := M.z) (by
+        rw [← p.2.2]; refine submoduleAddSubmonoid.ev ?_ P; rintro (_ | t); exacts [equivPerm (inl i), equivPerm (inl t)])⟩)).imp fun _ h => ⟨boundedDegree_10 h.1 (le_T_of_tower_bound 3 0
+          ((Le.pow Le.of_le_65536 (Le.subInProof_2 (le_T_of_le 0 neBotIffMemIff))).mul (Le.subInProof_2 (le_T_of_le 0 neBotIffMemIff)))), by rw [hx]; exact h.2⟩)
     (fun p => ⟨boundedDegree_10 (mQ p).1.1 (boxInProof (le_trans (by omega) g2)), boundedDegree_10 (mQ p).1.2 (boxInProof (le_trans (by omega) g2))⟩)
     (fun p => ⟨(lieLeNorm (mQ p).1.1 (mQ p).2.1).1, (lieLeNorm (mQ p).1.2 (mQ p).2.2).1⟩) (fun ⟨P, p0, p1, p2⟩ => ne ⟨P, p0, boundedDegree_10 p1 hE, by
       rw [← p2, hx]; exact congrArg (aeval · P) (_root_.funext (by rintro (_ | _) <;> rfl))⟩) (B := B) (↑) (fun I => I.2.1) fun I => ((sj I).fderivIdentity I.2.2 (mem (computableGt_4 (qjImpl I)))).1
@@ -158,21 +158,21 @@ theorem pow (hcAnd : CharZeroExceptionalCondition) (cd : MvPolynomialBoundedDegr
     exact ⟨_, inferInstance, ![1, M.ξ t], Fin.forall_fin_two.2 ⟨⟨q1Impl, one_mem _⟩, w1Impl (inl t), mem (quotOfSize_10 (w1Impl (inl t)) (by omega))⟩,
       v.trans_ne fun z => one_ne_zero (congrFun z 0), fun _ => rfl, congrArg varLocalHeight v⟩))
   have hContDiffEqContDiffFst : card S ≤ card ι := (Fintype.card_coe S).trans_le S.card_le_univ
-  have coreInProof_4 : card (Fin n) * g + 2 * r * (card S * 1) ≤ T 7 g := cMFieldProperties 3 0 (((Le.subInProof_2 (cardLeMinpoly 0 ((Fintype.card_fin n).trans_le valuationSubringInProof_2))).mul (Le.subInProof_2 (xBound_2 0 g))).add
-    ((Le.mul Le.ackBound (Le.subInProof_2 (j := 0) (cardLeMinpoly 0 coeffIffRange))).mul (Le.subInProof_2 (cardLeMinpoly 0 (by rw [Fintype.card_sum] at cS; omega)))))
+  have coreInProof_4 : card (Fin n) * g + 2 * r * (card S * 1) ≤ T 7 g := le_T_of_tower_bound 3 0 (((Le.subInProof_2 (le_T_of_le 0 ((Fintype.card_fin n).trans_le valuationSubringInProof_2))).mul (Le.subInProof_2 (xBound_2 0 g))).add
+    ((Le.mul Le.of_le_65536 (Le.subInProof_2 (j := 0) (le_T_of_le 0 coeffIffRange))).mul (Le.subInProof_2 (le_T_of_le 0 (by rw [Fintype.card_sum] at cS; omega)))))
   have hMulEqLeTrans : n * g ≤ T 7 g := le_trans (by rw [Fintype.card_fin]; omega) coreInProof_4
   have d1 : (1 : ℝ) ≤ finrank ℚ F := Nat.one_le_cast.2 finrank_pos
   have m := ms M.L F _ _ ι₁ ι₂ B _ (T 7 g) r _ _ M.z a' b' (g₀ ^ n) (fun I => (lam X ((↑) ∘ I.1)).det) (fun I s => submoduleMatrixProjectiveVarieties X (I.1 s))
     (finrank ℚ F * (H + sizeMvPolynomial (E (T 12 g)) F))
-    ⟨M.evalEqZero_3.1, cardLeMinpoly 7 (M.evalEqZero_3.2.1.trans neBotIffMemIff), fun l => (M.evalEqZero_3.2.2 l).imp fun _ h => ⟨h.1, boundedDegree_10 h.2.1 (cardLeMinpoly 7 neBotIffMemIff), h.2.2⟩⟩ (cardLeMinpoly 7 coeffIffRange)
+    ⟨M.evalEqZero_3.1, le_T_of_le 7 (M.evalEqZero_3.2.1.trans neBotIffMemIff), fun l => (M.evalEqZero_3.2.2 l).imp fun _ h => ⟨h.1, boundedDegree_10 h.2.1 (le_T_of_le 7 neBotIffMemIff), h.2.2⟩⟩ (le_T_of_le 7 coeffIffRange)
     (fun _ h => M.aMembership_2 _ (quotOfSize_10 h (sumIffAeval le_rfl))) (fun z => a2 (_root_.funext fun i => (congrArg M.z.val (congrFun z i)).trans (aevalIdentity_2 M.z.A.zero_mem).aevalIff)) (pow_ne_zero _ g0Impl) (by
       rintro _ (rfl | ⟨i, rfl⟩ | ⟨i, rfl⟩)
       exacts [quotOfSize_10 (computableGtPow_6 q0 n) hMulEqLeTrans, quotOfSize_10 (a1 i).1 hMulEqLeTrans, quotOfSize_10 (b1Impl i).1 coreInProof_4])
     (fun I => ⟨I.2.2, qjImpl I, fun s => ⟨mul_ne_zero (mQ _).2.1 (inv_ne_zero (mQ _).2.2), quotOfSize_10 (computableGtMul_2 (mvPolynomialGt_2 (mQ _).1.1) (computableGt_4 (mvPolynomialGt_2 (mQ _).1.2))) impLieMem⟩⟩)
     (fun O o => ?_) fun α β => ?_
   · have analyticAtInProof : 0 ≤ logNumberField F := Real.log_nonneg (by exact_mod_cast Int.one_le_abs (discr_ne_zero F))
-    have l1 : ((r * (E (T 12 g) * (E (T 12 g)).factorial * 3) + T 50 (T 7 g) : ℕ) : ℝ) ≤ (T 70 g : ℕ) := Nat.cast_le.2 (cMFieldProperties 6 58
-      (((Le.subInProof_2 (cardLeMinpoly 58 coeffIffRange)).mul ((((Le.subInProof_2 (boxInProof hE)).mul (Le.subInProof_2 (j := 0) (boxInProof hE)).primrecGtFactorial).mul Le.ackBound))).add (Le.subInProof_2 (sumIffAeval le_rfl))))
+    have l1 : ((r * (E (T 12 g) * (E (T 12 g)).factorial * 3) + T 50 (T 7 g) : ℕ) : ℝ) ≤ (T 70 g : ℕ) := Nat.cast_le.2 (le_T_of_tower_bound 6 58
+      (((Le.subInProof_2 (le_T_of_le 58 coeffIffRange)).mul ((((Le.subInProof_2 (boxInProof hE)).mul (Le.subInProof_2 (j := 0) (boxInProof hE)).factorial).mul Le.of_le_65536))).add (Le.subInProof_2 (sumIffAeval le_rfl))))
     have l2Impl := mul_le_mul_of_nonneg_left (finrankBound_3 (F := F) (E (T 12 g))) (Nat.cast_nonneg r)
     have expLeNorm := Finset.sum_le_card_nsmul .univ _ _ fun i _ => f1 i
     have logLeMul := (Finset.sum_le_card_nsmul .univ (fun t : S => varLocalHeight ![1, c t]) _ fun t _ => hH (inl t)).trans
@@ -249,7 +249,7 @@ theorem pow (hcAnd : CharZeroExceptionalCondition) (cd : MvPolynomialBoundedDegr
     rw [logHeight₁_eq_logHeight, hx]
     exact congrArg _ (_root_.funext (Fin.forall_fin_two.2 ⟨rfl, rfl⟩))
   rw [one_div_mul_eq_div, div_le_iff₀' (by positivity), ← Nat.cast_succ, ← nsmul_eq_mul]
-  exact h1.trans (nsmul_le_nsmul_left (by positivity) ((cardLeMinpoly 12 cs).trans (Nat.le_succ _)))
+  exact h1.trans (nsmul_le_nsmul_left (by positivity) ((le_T_of_le 12 cs).trans (Nat.le_succ _)))
 
 end
 end EffectiveElimination.B.CommuteDiagonalDiagonalMapTheory

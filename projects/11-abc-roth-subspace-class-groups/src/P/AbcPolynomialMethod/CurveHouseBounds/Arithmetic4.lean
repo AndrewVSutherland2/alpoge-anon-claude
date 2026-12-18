@@ -279,20 +279,20 @@ theorem polynomialEqCoeff :
     exact dataSubring hD isHomogeneousGt (j : F)
   have hSubMemIdeal : MvPolynomialMonicMonicWittVectorData_2 a N matrixSubmoduleZMod := monicMvPolynomial RingOfIntegers.coe_injective
     ⟨dataLam.form.monic, dataLam.form.deg, dataLam.form.hom⟩
-  have hValueNeZero_15 : finrankBound (subringInProof_40 matrixSubmoduleZMod) (derivative (subringInProof_40 matrixSubmoduleZMod)) =
+  have argumentInProof_429 : finrankBound (subringInProof_40 matrixSubmoduleZMod) (derivative (subringInProof_40 matrixSubmoduleZMod)) =
       subringInProof_72 (m : F) (j : F) (finrankBound G (derivative G)) := by
     rw [hSubringIdentity_6]
     exact finrankBoundEqSubring hD.form.monic _ _
   have h01Impl :
       MvPolynomial.eval ![0, 1] (finrankBound (subringInProof_40 matrixSubmoduleZMod) (derivative (subringInProof_40 matrixSubmoduleZMod))) ≠ 0 := by
-    rw [hValueNeZero_15, mvPolynomialIdentity_58, show (m : F) * (0 - (j : F) * 1) = (m : F) * -(j : F) by ring,
+    rw [argumentInProof_429, mvPolynomialIdentity_58, show (m : F) * (0 - (j : F) * 1) = (m : F) * -(j : F) by ring,
       mvPolynomialIdentity_21 hMvPolynomialAlgebraMap]
     exact mul_ne_zero (pow_ne_zero _ isHomogeneousGt) hMvPolynomialDistinct_5
   set t' := t / (1 + (j : F) * t) with ht'
   have hMvPolynomialIdentity_38 : MvPolynomial.eval ![1, t'] (finrankBound (subringInProof_40 matrixSubmoduleZMod) (derivative (subringInProof_40 matrixSubmoduleZMod))) =
       ((m : F) / (1 + (j : F) * t)) ^ (N * (a * (N - 1))) *
         MvPolynomial.eval ![1, t] (finrankBound G (derivative G)) := by
-    rw [hValueNeZero_15, mvPolynomialIdentity_58, ← mvPolynomialIdentity_21 hMvPolynomialAlgebraMap]
+    rw [argumentInProof_429, mvPolynomialIdentity_58, ← mvPolynomialIdentity_21 hMvPolynomialAlgebraMap]
     congr 2
     ext i
     fin_cases i <;> simp [ht'] <;> field_simp; ring

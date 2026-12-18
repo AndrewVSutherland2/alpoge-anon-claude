@@ -88,39 +88,39 @@ theorem existsAevalConditionAlgOfSize_3 {G : ℕ → ℕ} (hG : SizeCalculus.Alg
     ∃ o z, S.ω.AevalCondition o z ∧ (P - Q).SrcCompatAevalIffTgtData z ∧ ∀ l, AlgOfSize (G g) y (z l) :=
   existsAevalConditionAlgOfSize_4 S hG le_rfl hS hy hx hx' hs hs'
 
-private theorem existsAevalConditionAlgOfSize_9 {G : ℕ → ℕ} (hG : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hG' : ValuationCondition G) {g m : ℕ} (hgm : g ≤ m)
+private theorem existsAevalConditionAlgOfSize_9 {G : ℕ → ℕ} (hG : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hG' : IsGrowthFunction G) {g m : ℕ} (hgm : g ≤ m)
     {θ : S.k} (hS : S.GenCardCondition g θ) {y : τ → L} (hy : AlgebraicIndependent ℚ y) {P : S.G.Point L}
     {x : Fin (S.r + 1) → L} (hx : P.SrcCompatAevalIffTgtData x) (hs : ∀ l, AlgOfSize m y (x l)) :
     ∃ o z, S.ω.AevalCondition o z ∧ (-P).SrcCompatAevalIffTgtData z ∧ ∀ l, AlgOfSize (G^[2] m) y (z l) := by
   obtain ⟨-, z, -, hz, hzs⟩ := existsAevalConditionAlgOfSize_4 S hG hgm hS hy hx hx hs hs
-  have hm : m ≤ G m := (hG'.valuationStrictBound_2 m).le
-  obtain ⟨o, w, hw, hMvPolynomialEqZero_2, hws⟩ := existsAevalConditionAlgOfSize_4 S hG (hgm.trans hm) hS hy hz hx hzs fun l => (hs l).mono hm
-  exact ⟨o, w, hw, by simpa using hMvPolynomialEqZero_2, hws⟩
+  have hm : m ≤ G m := (hG'.lt_apply m).le
+  obtain ⟨o, w, hw, argumentInProof_415, hws⟩ := existsAevalConditionAlgOfSize_4 S hG (hgm.trans hm) hS hy hz hx hzs fun l => (hs l).mono hm
+  exact ⟨o, w, hw, by simpa using argumentInProof_415, hws⟩
 
-private theorem existsAevalConditionAlgOfSize_7 {G : ℕ → ℕ} (hG : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hG' : ValuationCondition G) {g m : ℕ} (hgm : g ≤ m)
+private theorem existsAevalConditionAlgOfSize_7 {G : ℕ → ℕ} (hG : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hG' : IsGrowthFunction G) {g m : ℕ} (hgm : g ≤ m)
     {θ : S.k} (hS : S.GenCardCondition g θ) {y : τ → L} (hy : AlgebraicIndependent ℚ y) {P Q : S.G.Point L}
     {x x' : Fin (S.r + 1) → L} (hx : P.SrcCompatAevalIffTgtData x) (hx' : Q.SrcCompatAevalIffTgtData x') (hs : ∀ l, AlgOfSize m y (x l))
     (hs' : ∀ l, AlgOfSize m y (x' l)) :
     ∃ o z, S.ω.AevalCondition o z ∧ (P + Q).SrcCompatAevalIffTgtData z ∧ ∀ l, AlgOfSize (G^[3] m) y (z l) := by
   obtain ⟨-, z, -, hz, hzs⟩ := existsAevalConditionAlgOfSize_9 S hG hG' hgm hS hy hx' hs'
-  have hm : m ≤ G^[2] m := hG'.bLePow 2 m
-  obtain ⟨o, w, hw, hMvPolynomialEqZero_2, hws⟩ := existsAevalConditionAlgOfSize_4 S hG (hgm.trans hm) hS hy hx hz (fun l => (hs l).mono hm) hzs
-  exact ⟨o, w, hw, by simpa [sub_eq_add_neg] using hMvPolynomialEqZero_2, hws⟩
+  have hm : m ≤ G^[2] m := hG'.le_iterate 2 m
+  obtain ⟨o, w, hw, argumentInProof_415, hws⟩ := existsAevalConditionAlgOfSize_4 S hG (hgm.trans hm) hS hy hx hz (fun l => (hs l).mono hm) hzs
+  exact ⟨o, w, hw, by simpa [sub_eq_add_neg] using argumentInProof_415, hws⟩
 
-theorem existsAevalConditionAlgOfSize_6 {G : ℕ → ℕ} (hG : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hG' : ValuationCondition G) {g : ℕ} {θ : S.k}
+theorem existsAevalConditionAlgOfSize_6 {G : ℕ → ℕ} (hG : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hG' : IsGrowthFunction G) {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) {y : τ → L} (hy : AlgebraicIndependent ℚ y) {P : S.G.Point L} {x : Fin (S.r + 1) → L}
     (hx : P.SrcCompatAevalIffTgtData x) (hs : ∀ l, AlgOfSize g y (x l)) :
     ∃ o z, S.ω.AevalCondition o z ∧ (-P).SrcCompatAevalIffTgtData z ∧ ∀ l, AlgOfSize (G^[2] g) y (z l) :=
   existsAevalConditionAlgOfSize_9 S hG hG' le_rfl hS hy hx hs
 
-theorem existsAevalConditionAlgOfSize_2 {G : ℕ → ℕ} (hG : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hG' : ValuationCondition G) {g : ℕ} {θ : S.k}
+theorem existsAevalConditionAlgOfSize_2 {G : ℕ → ℕ} (hG : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hG' : IsGrowthFunction G) {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) {y : τ → L} (hy : AlgebraicIndependent ℚ y) {P Q : S.G.Point L}
     {x x' : Fin (S.r + 1) → L} (hx : P.SrcCompatAevalIffTgtData x) (hx' : Q.SrcCompatAevalIffTgtData x') (hs : ∀ l, AlgOfSize g y (x l))
     (hs' : ∀ l, AlgOfSize g y (x' l)) :
     ∃ o z, S.ω.AevalCondition o z ∧ (P + Q).SrcCompatAevalIffTgtData z ∧ ∀ l, AlgOfSize (G^[3] g) y (z l) :=
   existsAevalConditionAlgOfSize_7 S hG hG' le_rfl hS hy hx hx' hs hs'
 
-private theorem existsAevalConditionAlgOfSize_11 {G : ℕ → ℕ} (hG : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hG' : ValuationCondition G) {g : ℕ} {θ : S.k}
+private theorem existsAevalConditionAlgOfSize_11 {G : ℕ → ℕ} (hG : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hG' : IsGrowthFunction G) {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) {y : τ → L} (hy : AlgebraicIndependent ℚ y) (n : ℕ)
     (P : Fin (n + 1) → S.G.Point L) (x : Fin (n + 1) → Fin (S.r + 1) → L) (hx : ∀ i, (P i).SrcCompatAevalIffTgtData (x i))
     (hs : ∀ i l, AlgOfSize g y (x i l)) :
@@ -129,18 +129,18 @@ private theorem existsAevalConditionAlgOfSize_11 {G : ℕ → ℕ} (hG : SizeCal
   | zero =>
     obtain ⟨o, z, hz, hPz, hzs⟩ := existsAevalConditionAlgOfSize_12 S hG hy (hx 0) (hs 0)
     refine ⟨o, z, hz, by simpa using hPz, fun l => (hzs l).mono ?_⟩
-    exact hG'.powLeSize (i := 1) (by norm_num) le_rfl
+    exact hG'.iterate_mono (i := 1) (by norm_num) le_rfl
   | succ n ih =>
     obtain ⟨-, z, -, hz, hzs⟩ := ih (fun i => P i.castSucc) (fun i => x i.castSucc) (fun i => hx _) fun i => hs _
-    have hm : g ≤ G^[3 * (n + 1)] g := hG'.bLePow _ g
-    obtain ⟨o, w, hw, hMvPolynomialEqZero_2, hws⟩ := existsAevalConditionAlgOfSize_7 S hG hG' hm hS hy hz (hx (Fin.last _)) hzs
+    have hm : g ≤ G^[3 * (n + 1)] g := hG'.le_iterate _ g
+    obtain ⟨o, w, hw, argumentInProof_415, hws⟩ := existsAevalConditionAlgOfSize_7 S hG hG' hm hS hy hz (hx (Fin.last _)) hzs
       fun l => (hs _ l).mono hm
-    refine ⟨o, w, hw, by rw [Fin.sum_univ_castSucc]; exact hMvPolynomialEqZero_2, fun l => ?_⟩
+    refine ⟨o, w, hw, by rw [Fin.sum_univ_castSucc]; exact argumentInProof_415, fun l => ?_⟩
     have e : 3 * (n + 1 + 1) = 3 + 3 * (n + 1) := by ring
     rw [e, Function.iterate_add_apply]
     exact hws l
 
-theorem existsAevalConditionAlgOfSize {G : ℕ → ℕ} (hG : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hG' : ValuationCondition G) {g : ℕ} {θ : S.k}
+theorem existsAevalConditionAlgOfSize {G : ℕ → ℕ} (hG : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hG' : IsGrowthFunction G) {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) {y : τ → L} (hy : AlgebraicIndependent ℚ y) {n : ℕ} (hn : 0 < n)
     (P : Fin n → S.G.Point L) (x : Fin n → Fin (S.r + 1) → L) (hx : ∀ i, (P i).SrcCompatAevalIffTgtData (x i))
     (hs : ∀ i l, AlgOfSize g y (x i l)) :
@@ -149,7 +149,7 @@ theorem existsAevalConditionAlgOfSize {G : ℕ → ℕ} (hG : SizeCalculus.AlgOf
   | zero => omega
   | succ n => exact existsAevalConditionAlgOfSize_11 S hG hG' hS hy n P x hx hs
 
-theorem existsAevalConditionAlgOfSize_5 {G : ℕ → ℕ} (hG : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hG' : ValuationCondition G) {g : ℕ} {θ : S.k}
+theorem existsAevalConditionAlgOfSize_5 {G : ℕ → ℕ} (hG : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) (hG' : IsGrowthFunction G) {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) {y : τ → L} (hy : AlgebraicIndependent ℚ y) {m : ℕ} (hm : 0 < m) {P : S.G.Point L}
     {x : Fin (S.r + 1) → L} (hx : P.SrcCompatAevalIffTgtData x) (hs : ∀ l, AlgOfSize g y (x l)) :
     ∃ o z, S.ω.AevalCondition o z ∧ (m • P).SrcCompatAevalIffTgtData z ∧ ∀ l, AlgOfSize (G^[3 * m] g) y (z l) := by
@@ -157,7 +157,7 @@ theorem existsAevalConditionAlgOfSize_5 {G : ℕ → ℕ} (hG : SizeCalculus.Alg
     fun _ => hs
   exact ⟨o, z, h1, by simpa using h2, h3⟩
 
-theorem algebraicIndependentGtAlgOfSize {G : ℕ → ℕ} (hG : SizeCalculus.InrInlCarrier G) (hG' : ValuationCondition G) {g : ℕ} {y : τ → L}
+theorem algebraicIndependentGtAlgOfSize {G : ℕ → ℕ} (hG : SizeCalculus.InrInlCarrier G) (hG' : IsGrowthFunction G) {g : ℕ} {y : τ → L}
     (hy : AlgebraicIndependent ℚ y) (hτ : Fintype.card τ ≤ g) (x : Fin (S.r + 1) → L) (hr : S.r + 1 ≤ g)
     (hs : ∀ l, AlgOfSize g y (x l)) :
     ∃ T : Finset (Fin (S.r + 1)), AlgebraicIndependent ℚ (fun t : T => x t) ∧

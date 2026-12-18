@@ -337,7 +337,7 @@ public theorem frameMem : FilterConditionFreeRingCondition_3 := by
   let iooCarrier : F ≃ₐ[K] IntermediateField.adjoin K {y} :=
     IntermediateField.topEquiv.symm.trans (IntermediateField.equivOfEq hIntermediateFieldEqTop_9.symm)
   let bindEqAlgebraMap : F →ₐ[K] Ω := (pb.lift _ hgen).comp iooCarrier.toAlgHom
-  have hValueEqZero_18 : ∀ k : K, bindEqAlgebraMap (algebraMap K F k) = a₀ k := fun k => bindEqAlgebraMap.commutes k
+  have argumentInProof_421 : ∀ k : K, bindEqAlgebraMap (algebraMap K F k) = a₀ k := fun k => bindEqAlgebraMap.commutes k
   have hby : bindEqAlgebraMap y = z := by
     have h : iooCarrier y = pb.gen := by
       apply Subtype.ext
@@ -348,9 +348,9 @@ public theorem frameMem : FilterConditionFreeRingCondition_3 := by
     { bindEqAlgebraMap.toRingHom with
       commutes' := fun c => by
         show bindEqAlgebraMap (algebraMap AlgebraicClosureCarrier F c) = algebraMap AlgebraicClosureCarrier Ω c
-        rw [IsScalarTower.algebraMap_apply AlgebraicClosureCarrier K F c, hValueEqZero_18]
+        rw [IsScalarTower.algebraMap_apply AlgebraicClosureCarrier K F c, argumentInProof_421]
         exact a₀.commutes c }
-  have haK : ∀ k : K, a (algebraMap K F k) = a₀ k := hValueEqZero_18
+  have haK : ∀ k : K, a (algebraMap K F k) = a₀ k := argumentInProof_421
   have hay : a y = z := hby
   have hring : ∀ x ∈ Subring.closure (insert y {x ∈ Set.range (algebraMap K F) | v x ≤ 1}),
       ∃ (nodeInProof : v.valuationSubring) (cardSubmodule : w.valuationSubring), (nodeInProof : F) = x ∧ (cardSubmodule : Ω) = a x ∧

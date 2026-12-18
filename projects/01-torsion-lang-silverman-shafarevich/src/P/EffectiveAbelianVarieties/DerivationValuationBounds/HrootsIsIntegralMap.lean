@@ -176,9 +176,9 @@ public theorem hrootsIsIntegralMap : AlgebraicIndependentAlgebraMap → GroundDe
       simp [f, hu i, Algebra.smul_def]
     have h0 : (MvPolynomial.bind₁ f P).coeff 0 = derivationInProof_2 u₀ P := by
       have h := MvPolynomial.eval₂Hom_bind₁ (RingHom.id AlgebraicClosureCarrier) 0 f P
-      have rEqZero : (fun i => MvPolynomial.eval₂Hom (RingHom.id AlgebraicClosureCarrier) 0 (f i)) = fun i => (u₀ i : AlgebraicClosureCarrier) := by
+      have argumentInProof_438 : (fun i => MvPolynomial.eval₂Hom (RingHom.id AlgebraicClosureCarrier) 0 (f i)) = fun i => (u₀ i : AlgebraicClosureCarrier) := by
         funext i; simp [f]
-      rw [rEqZero] at h
+      rw [argumentInProof_438] at h
       refine Eq.trans ?_ h
       change _ = MvPolynomial.eval 0 _
       rw [MvPolynomial.eval_zero]; rfl

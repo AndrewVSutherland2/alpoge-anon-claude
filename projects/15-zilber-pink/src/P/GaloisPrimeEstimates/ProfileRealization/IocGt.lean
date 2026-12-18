@@ -37,8 +37,8 @@ theorem qGt (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCondition} {S : 
 theorem leTransOneLtGt (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCondition} {S : ℝ} {j n q : ℕ} (hjn : j ≤ n)
     (hq : w.MatrixPosCardBitsData ω S n (fun _ : Unit => q)) : w.MatrixPosCardBitsData ω S j (fun _ : Unit => q) := by
   intro α
-  obtain ⟨differentiableOnEqExp, hlowImpl⟩ := hq α
-  refine ⟨differentiableOnEqExp, fun P hP => le_trans ?_ (hlowImpl P hP)⟩
+  obtain ⟨argumentInProof_397, hlowImpl⟩ := hq α
+  refine ⟨argumentInProof_397, fun P hP => le_trans ?_ (hlowImpl P hP)⟩
   have hP1 : (1 : ℝ) ≤ P := by exact_mod_cast P.2.one_lt.le
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hP1 hjn) (by norm_num)) (by positivity)
 
@@ -115,8 +115,8 @@ theorem PairMemDomUpperData.iocGt (w : PairMemDomUpperData L) {ω : TotalDegreeR
   have h1 := PairMemDomUpperData.SrcCompatAevalIffTgtData.aevalEqRange hreg hPairIdentityIdentity_3 hσ hq₁ hPowEqBy_116 (fun _ => hPowEqBy_117) hwjImpl hB1 he1 coeffCondition_100
   have hLeDivIffIdentity_3 : (400 : ℝ) ≤ 40 / de := by rw [le_div_iff₀ hde]; linarith
   have hNS : (((4 * j + 2) ^ 3 : ℕ) : ℝ) ≤ S := by
-    have memComplSingletonIff : (4 : ℝ) ≤ 20 / de := by rw [le_div_iff₀ hde]; linarith
-    have h := mul_le_mul_of_nonneg_right memComplSingletonIff (by positivity : (0 : ℝ) ≤ (((4 * j + 2) ^ 3 : ℕ) : ℝ) / 4)
+    have argumentInProof_436 : (4 : ℝ) ≤ 20 / de := by rw [le_div_iff₀ hde]; linarith
+    have h := mul_le_mul_of_nonneg_right argumentInProof_436 (by positivity : (0 : ℝ) ≤ (((4 * j + 2) ^ 3 : ℕ) : ℝ) / 4)
     have e1 : 20 / de * ((((4 * j + 2) ^ 3 : ℕ) : ℝ) / 4) = 20 / de * (((4 * j + 2) ^ 3 : ℕ) : ℝ) / 4 := by ring
     linarith
   have hHrank : (0 : ℝ) < 1 / S := by positivity

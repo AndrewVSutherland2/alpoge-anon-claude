@@ -62,21 +62,21 @@ theorem sIdentity_40 (hS : NeZeroMeasurableConditionCondition) (c₂ : ℕ) :
   have hind : Indep (pairVariables B' Z) D := (Indep.elimInProof hHBHmaxIdx hIndepIffHmaxIdx).1
   have hBZ : IsUniformLocal (pairVariables B' Z) := indepIff.2 ⟨hB', hZImpl,
     hHBHmaxIdx.mono (fun _ _ h => h) (fun o o' h => congrArg Prod.fst h)⟩
-  set X₁ : MixedSampleSpace → Box Q := fun o => e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) with hX₁
-  set D' : MixedSampleSpace → Box Q₂ := fun o => e.mvPolynomialDvdAeval u (D o) with hD'
-  set X₂ : MixedSampleSpace → Box Q₂ := fun o => e.mvPolynomialDvdAeval u (zMod_2 (D o + fun β => ((B' o β).val : ZMod (Q₂ β))) (Z o))
+  set X₁ : MixedSampleSpace → Box Q := fun o => e.boxShearEquiv u (zMod_2 (B' o) (Z o)) with hX₁
+  set D' : MixedSampleSpace → Box Q₂ := fun o => e.boxShearEquiv u (D o) with hD'
+  set X₂ : MixedSampleSpace → Box Q₂ := fun o => e.boxShearEquiv u (zMod_2 (D o + fun β => ((B' o β).val : ZMod (Q₂ β))) (Z o))
     with hX₂
   have hSubmoduleConditionIdentity_5 : IsUniformLocal X₁ := IsUniformLocal.comp (IsUniformLocal.comp hBZ boxGtZMod) (e.submoduleCondition_3 u)
   have hPowIdentity_202 : IsUniformLocal D' := IsUniformLocal.comp hD (e.submoduleCondition_3 u)
   have hBox_20 : IsDeterminedBy X₁ (pairVariables B' Z) := fun o o' h => by
     have h1 : B' o = B' o' := congrArg Prod.fst h
     have h2 : Z o = Z o' := congrArg Prod.snd h
-    show e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) = e.mvPolynomialDvdAeval u (zMod_2 (B' o') (Z o'))
+    show e.boxShearEquiv u (zMod_2 (B' o) (Z o)) = e.boxShearEquiv u (zMod_2 (B' o') (Z o'))
     rw [h1, h2]
   have hFiniteDimensionalEqHcomapEq : IsDeterminedBy D' D := fun o o' h => by
-    show e.mvPolynomialDvdAeval u (D o) = e.mvPolynomialDvdAeval u (D o')
+    show e.boxShearEquiv u (D o) = e.boxShearEquiv u (D o')
     rw [h]
-  have hcomapEq : IsDeterminedBy D D' := fun o o' h => (e.mvPolynomialDvdAeval u).injective h
+  have hcomapEq : IsDeterminedBy D D' := fun o o' h => (e.boxShearEquiv u).injective h
   have hIndepEqMono_27 : Indep X₁ D' := hind.mono hBox_20 hFiniteDimensionalEqHcomapEq
   have hDX : IsUniformLocal (pairVariables D' X₁) := indepIff.2 ⟨hPowIdentity_202, hSubmoduleConditionIdentity_5, hIndepEqMono_27.symm⟩
   obtain ⟨hcu, hci⟩ := toFunInvFunGt hDX

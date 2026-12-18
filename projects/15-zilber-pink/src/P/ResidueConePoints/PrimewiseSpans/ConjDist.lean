@@ -61,7 +61,7 @@ theorem SrcCompatAevalIffTgtData.exit {w : PairMemDomUpperData L} {ω : TotalDeg
   have hU₀ : IsUniformLocal fun o (_ : Unit) => X₀ o := submoduleIndepEquivGt_2 hValuationIdentity_3
   have hat := h (fun _ => X₀) hU₀
   have ht := lamMatrix w (β := β) (by linarith) hω ha hq (X := fun _ => X₀) hU₀
-  obtain ⟨y, f, hy, hyz, rEqZero, hfsImpl, hfd⟩ := hat.zModBound_6 hreg ht (by linarith) (by linarith)
+  obtain ⟨y, f, hy, hyz, argumentInProof_438, hfsImpl, hfd⟩ := hat.zModBound_6 hreg ht (by linarith) (by linarith)
   set Z₀ : MixedSampleSpace → Unit → 𝓞 L := fun o _ => w.submoduleInProof_5 β X₀ o with dependsOnInProof_13
   set z := projFixedByStabilizer Z₀ y with hz
   have hAlgebraicClosure : IsFixedByStabilizer Z₀ z := MatrixTranslateIsSymmPhaseCases.submoduleMatrix_11 Z₀ y
@@ -124,7 +124,7 @@ theorem SrcCompatAevalIffTgtData.exit {w : PairMemDomUpperData L} {ω : TotalDeg
         exact mul_le_mul_of_nonneg_left (le_of_lt (not_le.1 hP')) (ω.nonneg P)
     have h2 : ∑ P ∈ ω.S.filter (fun P => ¬ f P ≤ s), ω.w P * f P ≤ ∑ P ∈ ω.S, ω.w P * f P :=
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun P _ _ =>
-        mul_nonneg (ω.nonneg P) (rEqZero P)
+        mul_nonneg (ω.nonneg P) (argumentInProof_438 P)
     rw [← Finset.sum_mul] at h1
     have h3 : (∑ P ∈ ω.S.filter (fun P => ¬ f P ≤ s), ω.w P) * s ≤ s * s := by linarith
     exact le_of_mul_le_mul_right h3 hs0
@@ -172,7 +172,7 @@ theorem NeZeroSubmoduleZModDigitsData.unfoldEqv {w : PairMemDomUpperData L} {ω 
   have d1 := hQ E hE
   have hpr := DigitsCondition.integralBoundEqZero hE hEImpl
   have hp0 : 0 ≤ τ := (ExportDependsOnTheory.valueNonneg_6 _).trans hE.2
-  have differentiableOnEqExp : 0 ≤ (n : ℝ) * Real.log P := by
+  have argumentInProof_397 : 0 ≤ (n : ℝ) * Real.log P := by
     have : (1 : ℝ) ≤ (P : ℝ) := by exact_mod_cast (P.2.one_lt.le)
     exact mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg this)
   have d2 := ZeroFreeHalfPlane.PairMemDomUpperData.distLeCard w.derivationInProof P (a := fun _ : Unit => a) (fun _ => ha) (ϱ := (ϱ : ℝ))
@@ -186,7 +186,7 @@ theorem NeZeroSubmoduleZModDigitsData.unfoldEqv {w : PairMemDomUpperData L} {ω 
     have h1 : (τ + τ') ^ ((3 : ℝ) / 4) ≤ (2 * τ') ^ ((3 : ℝ) / 4) :=
       Real.rpow_le_rpow (by linarith) (by linarith) (by norm_num)
     have h2 : (τ + τ') * (n * Real.log P) ≤ 2 * τ' * S :=
-      mul_le_mul (by linarith) (hn P hP) differentiableOnEqExp (by linarith)
+      mul_le_mul (by linarith) (hn P hP) argumentInProof_397 (by linarith)
     linarith
   have hValueNonneg_43 : (0 : ℝ) ≤ ϱ := ϱ.2
   calc dist (w.polynomialIdentity P (ζ.Y X)) (w.derivationInProof.localDigitFiltration P n a E')

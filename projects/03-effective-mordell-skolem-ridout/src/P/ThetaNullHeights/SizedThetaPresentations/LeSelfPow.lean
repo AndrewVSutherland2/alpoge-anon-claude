@@ -76,7 +76,7 @@ private theorem algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {a b
   obtain ⟨H, hH, hb, he⟩ := hx
   exact ⟨H, hH, (boundedDegree_2 _ (Option τ) a b H H).1 h hb, he⟩
 
-theorem leSelfPow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (hA : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ} {T : ConeConeFrameData g M} (hL : ArithmeticAbelianHeightsCondition_13 g M)
+theorem leSelfPow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hA : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ} {T : ConeConeFrameData g M} (hL : ArithmeticAbelianHeightsCondition_13 g M)
     (hs : LevelCardFrameConeData T s) {N : ℕ} (inlInr : 0 < N) (hN : (G^[10] s)! ∣ N) (k : Fin T.r) :
     SmoothChartCondition_2 (T.ConeCarrier N k) (algebraMapSubalgebraOpens (g := g) M) := by
   classical
@@ -102,7 +102,7 @@ theorem leSelfPow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (hA : Arithmet
   let E : FieldCharZeroCharZeroQuotData := FieldCharZeroCharZeroQuotData.mk (SubalgebraOpensCarrier g) τ y hy
   have hFamIdentity_16 : E.FamImpl s (encodeBound T) := hfam
   have hN' : (N : SubalgebraOpensCarrier g) ≠ 0 := Nat.cast_ne_zero.2 inlInr.ne'
-  have hValueEqZero_20 : fractionRingSubalgebraOpens g (T.ρ (T.ch k)) ≠ 0 := T.algebraMapNeZero_11 k
+  have argumentInProof_422 : fractionRingSubalgebraOpens g (T.ρ (T.ch k)) ≠ 0 := T.algebraMapNeZero_11 k
   have hEvalSubringEqZero : algebraMap T.cone.subalgebraInProof_17 (SubalgebraOpensCarrier g) (T.cone.zMod_22 (T.ch k)) = fractionRingSubalgebraOpens g (T.ρ (T.ch k)) :=
     rfl
   have hComapAlgebraMap := aevalIdentity_571 T
@@ -116,8 +116,8 @@ theorem leSelfPow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (hA : Arithmet
   have hAlgOfSizeEqHsize : ∀ o, AlgOfSize (G s) E.y (w o) := by
     rintro (_ | l)
     · refine (toSInProof E s (T.cone.θ ⊕ T.cone.η)).1 _ _ hx ⟨1, T.ch k, hB1, hs.formsImpl.2.2.1 k, ?_, ?_⟩
-      · rw [← hComapAlgebraMap]; exact hValueEqZero_20
-      · rw [← hComapAlgebraMap, map_one]; exact mul_inv_cancel₀ hValueEqZero_20
+      · rw [← hComapAlgebraMap]; exact argumentInProof_422
+      · rw [← hComapAlgebraMap, map_one]; exact mul_inv_cancel₀ argumentInProof_422
     · exact algOfSize (hidImpl s) (hx l)
   have withZeroInProof : E.FamImpl (G s) w := by
     refine ⟨hFamIdentity_16.1.trans (hidImpl s), ?_, hAlgOfSizeEqHsize⟩

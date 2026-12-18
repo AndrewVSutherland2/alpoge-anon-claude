@@ -6,11 +6,11 @@ namespace MixedShimura.ModelSequenceOfBlowupsCondition
 open Matrix Complex PureShimura Filter Topology SubmoduleFinAttributeCandData MixedShimura.L
 open SiegelModularVarieties (Pt IdealIndRenameBindData ofRealIdentity)
 open SiegelModularVarieties.SequenceOfBlowupsCondition (sym isTranscendenceBasisEqTrdeg submoduleInProof_100 symIdentity_2 symEqV HsInProof halfPlaneWeight)
-open OptimalSubvarieties (co matrixInProof_12 rankLeMinpoly morGt zzImpl ssImpl detEqUniv)
+open OptimalSubvarieties (co matrixInProof_12 rankLeMinpoly morGt zzImpl ssImpl upperLeftSiegelDomain)
 open OptimalSubvarieties.UniformizingMaps (elimCard_4 elimCard_2 prodNeElimCard)
 variable {g r M : ℕ} {B : SubmoduleFinAttributeCandData g} {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} {W : Set (B.P r)} {G : MonodromyFramework.MatrixMvPolynomialMatrixZeroLocus} {Φ : MonodromyFramework.submoduleInProof_9 G → B.P r}
 
-theorem subgroupMemComapMem (a : SubmoduleFrameSubalgebraEmbGraphData) {A : Set ℂ} {T : ℂ → Pt (g + r)} (m : ∀ u ∈ HsInProof, T u ∈ detEqUniv g r) (h : ConstAlgebraMapMemCondition (ex A) T)
+theorem subgroupMemComapMem (a : SubmoduleFrameSubalgebraEmbGraphData) {A : Set ℂ} {T : ℂ → Pt (g + r)} (m : ∀ u ∈ HsInProof, T u ∈ upperLeftSiegelDomain g r) (h : ConstAlgebraMapMemCondition (ex A) T)
     (j : ConstAlgebraMapMemCondition (ex A) fun u => matrixInProof_12 (ofRealIdentity (rankLeMinpoly (T u)))) : ConstAlgebraMapMemCondition (ex A) fun u => OptimalSubvarieties.grImpl (T u) := by
   have mu : ∀ {a b c : Type} [Fintype b] (P : Matrix a b ℝ) (Q : Matrix b c ℝ), matrixInProof_12 (P * Q) = matrixInProof_12 P * matrixInProof_12 Q :=
     fun _ _ => Matrix.map_mul (f := ofRealHom)
@@ -69,7 +69,7 @@ theorem valuationIdentity_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieC
   obtain ⟨c1, c2⟩ := Finset.mem_product.1 c0
   refine ⟨c₀, _, c0, ⟨pXImpl, Finset.prod_ne_zero_iff.2 fun k => (u k).1⟩, fun W G Φ π h mvPolynomialInProof_9 => ?_⟩
   have X : ∀ v ∈ G.X, Φ v ∈ B.X r := fun v m => h.im.2 (h.im.1.le ⟨v, m, rfl⟩)
-  have om : ∀ z, z ∈ elimCard_4 (B.X r) (intermediateFieldIdentity (co M) θ) (finiteSet_8 ×ˢ finiteSet_7) ↔ z.1 ∈ elimCard_4 (detEqUniv g r) (co M) finiteSet_8 ∧ z.2 ∈ elimCard_4 B.D.X θ finiteSet_7 := fun z => by
+  have om : ∀ z, z ∈ elimCard_4 (B.X r) (intermediateFieldIdentity (co M) θ) (finiteSet_8 ×ˢ finiteSet_7) ↔ z.1 ∈ elimCard_4 (upperLeftSiegelDomain g r) (co M) finiteSet_8 ∧ z.2 ∈ elimCard_4 B.D.X θ finiteSet_7 := fun z => by
     simp only [elimCard_4, Set.mem_ofPred, Finset.prod_ne_zero_iff, Finset.mem_product, intermediateFieldIdentity, mul_ne_zero_iff]
     exact ⟨fun m => ⟨⟨m.1.1, fun k i => (m.2 (k, c₀.2) ⟨i, c2⟩).1⟩, m.1.2, fun k i => (m.2 (c₀.1, k) ⟨c1, i⟩).2⟩,
       fun m => ⟨⟨m.1.1, m.2.1⟩, fun k i => ⟨m.1.2 _ i.1, m.2.2 _ i.2⟩⟩⟩
@@ -92,7 +92,7 @@ theorem valuationIdentity_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieC
   have analyticAtGtPolynomial : ∀ v ∈ G.X, (∀ k, AnalyticAt ℂ (fun v => co M (Φ v).1 k) v) ∧ ∀ i, AnalyticAt ℂ (fun v => θ (Φ v).2 i) v := fun v m => by
     obtain ⟨-, -, 𝓗, H, -, -, H', -⟩ := a.valuationBound g r
     obtain ⟨hHMod, -, -, -, H''⟩ := y.mod B.D C
-    exact ⟨fun k => ((((H _).1 (H' M k)).1 _ ((e1 v m).symm.subst (motive := (· ∈ detEqUniv g r)) (X v m).1)).comp
+    exact ⟨fun k => ((((H _).1 (H' M k)).1 _ ((e1 v m).symm.subst (motive := (· ∈ upperLeftSiegelDomain g r)) (X v m).1)).comp
       (f := fun v => isTranscendenceBasisEqTrdeg (Φ v).1) (a1 v m).1).congr ((G.op.eventually_mem m).mono fun v m => congrArg (co M · k) (e1 v m)), fun i =>
       (((H'' _).1 (b.differentiableAtGtTop i).1 _ (e2 v m).1).comp (f := fun v => C.cd (Φ v).2) (a1 v m).2).congr
         ((G.op.eventually_mem m).mono fun v m => congrArg (θ · i) (e2 v m).2.1)⟩

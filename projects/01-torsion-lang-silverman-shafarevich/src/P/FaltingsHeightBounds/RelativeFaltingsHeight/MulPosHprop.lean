@@ -16,7 +16,7 @@ private lemma bNeAlgebraMap_2 {L E W : Type} [Field L] [Field E] [Algebra L E]
   refine ⟨a / a', div_ne_zero ha ha', ?_⟩
   rw [h, h', smul_smul, ← map_mul, div_mul_cancel₀ a ha']
 
-private lemma infinitePlaceNeZero {g M : ℕ} {L : Type} [Field L] {i : L →+* ℂ}
+private lemma thetaScale_ne_zero {g M : ℕ} {L : Type} [Field L] {i : L →+* ℂ}
     {y : CharZeroDerivationRankGermData g M → L} {τ : Matrix (Fin g) (Fin g) ℂ} {infinitePlaceInProof : ℂ} {b₀ : ℝ} (hb₀ : 0 < b₀)
     (hInfinitePlaceNonneg : expInProof M τ = infinitePlaceInProof • (i ∘ y))
     (hlowImpl : b₀ ≤ (⨆ c, ‖expInProof M τ c‖) ^ 4 * (τ.map Complex.im).det) : infinitePlaceInProof ≠ 0 := by
@@ -44,7 +44,7 @@ theorem mulPosHprop : ArithmeticAbelianHeightsCondition_278 := by
     (fun c => ((hTS g M hM 1).2.1 c).symm) τ infinitePlaceInProof hτ (by rw [hε]; exact hkerImpl)
     (by funext c; simp only [hε, Equiv.refl_apply, one_mul]; exact congrFun hInfinitePlaceNonneg c)
   rw [hε] at helimInProof
-  have hInfinitePlaceDistinct : infinitePlaceInProof ≠ 0 := infinitePlaceNeZero hb₀ hInfinitePlaceNonneg (hlowImpl τ hτ)
+  have hInfinitePlaceDistinct : infinitePlaceInProof ≠ 0 := thetaScale_ne_zero hb₀ hInfinitePlaceNonneg (hlowImpl τ hτ)
   have hc₀ : infinitePlaceInProof ^ 2 * (2 * Real.pi * Complex.I) ^ g ≠ 0 := by
     refine mul_ne_zero (pow_ne_zero _ hInfinitePlaceDistinct) (pow_ne_zero _ ?_)
     simp [Real.pi_ne_zero, Complex.I_ne_zero]
@@ -52,12 +52,12 @@ theorem mulPosHprop : ArithmeticAbelianHeightsCondition_278 := by
   have hsepImpl := hsep τ hτ L i y ⟨infinitePlaceInProof, hInfinitePlaceNonneg⟩ F ρ hcone i τ (Equiv.refl _) (fun _ => 1) hτ hnorm hkerImpl
   have hconst' := hconst τ hτ L i y ⟨infinitePlaceInProof, hInfinitePlaceNonneg⟩ hζ hdefImpl F ρ hcone i τ (Equiv.refl _) (fun _ => 1)
     hτ hnorm hkerImpl
-  obtain ⟨a, ha, charZeroSubEqZero⟩ :=
+  obtain ⟨a, ha, argumentInProof_395⟩ :=
     hclosedInProof_8 g M hM L F ρ i τ (Equiv.refl _) (fun _ => 1) m m₀ _ hτ hnorm hkerImpl hsepImpl hconst' hc₀
       helimInProof hm
   obtain ⟨a', ha', hDistEqBy_6⟩ :=
     hclosedInProof_8 g M hM L F ρ i τ (Equiv.refl _) (fun _ => 1) m' m₀ _ hτ hnorm hkerImpl hsepImpl hconst' hc₀
       helimInProof hm'
-  exact bNeAlgebraMap_2 ha ha' charZeroSubEqZero hDistEqBy_6
+  exact bNeAlgebraMap_2 ha ha' argumentInProof_395 hDistEqBy_6
 
 end Arithmetic.AbelianHeights

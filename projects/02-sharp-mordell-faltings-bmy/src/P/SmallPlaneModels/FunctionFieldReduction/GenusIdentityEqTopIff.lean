@@ -68,11 +68,11 @@ theorem powIdentity_31 (f : L) (n : ℕ) : R.existsPresheafStalk (f ^ n) = R.exi
   · cases n with
     | zero => simp
     | succ n =>
-      have rEqZero : f ≠ 0 := fun h => hf (h ▸ zero_mem _)
+      have argumentInProof_438 : f ≠ 0 := fun h => hf (h ▸ zero_mem _)
       have hinv : f⁻¹ ∈ R.W := (R.W.mem_or_inv_mem f).resolve_left hf
       have hpowImpl : f ^ (n + 1) ∉ R.W := fun h => hf (by
         have : f ^ (n + 1) * f⁻¹ ^ n = f := by
-          rw [inv_pow, pow_succ, mul_comm (f ^ n) f, mul_assoc, mul_inv_cancel₀ (pow_ne_zero n rEqZero),
+          rw [inv_pow, pow_succ, mul_comm (f ^ n) f, mul_assoc, mul_inv_cancel₀ (pow_ne_zero n argumentInProof_438),
             mul_one]
         exact this ▸ mul_mem h (pow_mem hinv n))
       rw [valueEqZero_116 hpowImpl, valueEqZero_116 hf, zero_pow n.succ_ne_zero]

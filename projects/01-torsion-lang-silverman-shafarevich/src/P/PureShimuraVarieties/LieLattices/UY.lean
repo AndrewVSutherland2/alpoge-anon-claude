@@ -31,7 +31,7 @@ def SubmoduleIsHomogeneousCondition : Prop := ∀ D : Dt, ∃ (c : ℝ) (PP : Fi
 def AnalyticAtFderivCondition : Prop := ∀ (D : Dt) P (c : ℝ), 0 < c → ∃ 𝒞 : Set D.IsCompactIndLinearIndependentYData, 𝒞.Finite ∧ ∀ y, D.KillingFormToSubmoduleCondition P c y → ∃ a ∈ 𝒞, y ∈ a.set
 def LieDerivationCondition : Prop := ∀ (D : Dt) P (c : ℝ), 0 < c → ∃ C : ℝ, ∀ U y N, D.KillingFormToSubmoduleCondition P c y → D.SubSubmoduleCondition U y → D.MatrixSubmoduleCondition U N →
   ∃ v : FlipCondition D.n ℤ, (∀ i j, |(v i j : ℝ)| ≤ C * N ^ 2) ∧ ∀ a, zeroLocusGt (v *ᵥ a) ∈ U ∧
-    ∀ x ∈ U, ((N : ℚ) • zeroLocusGt a - zeroLocusGt (v *ᵥ a)) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0
+    ∀ x ∈ U, ((N : ℚ) • zeroLocusGt a - zeroLocusGt (v *ᵥ a)) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0
 def SubringBaseCondition : Prop := ∀ (D : Dt) (M : ℕ), 0 < M → 3 ∣ M → ∃ (r : ℕ) (θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ), ∃ 𝒯, D.Base M θ 𝒯
 def CharZeroFamCondition_2 : Prop := BaseCondition fun D M _ _ θ => ∀ W, SiegelModularVarieties.F.ClosedImpl D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) W ↔
   SiegelModularVarieties.F.ClosedImpl D.X D.castGtDet W ∧ fixedFieldMemIcc (D.subMembership M) W = W
@@ -77,7 +77,7 @@ def IsDomainFiniteTypeCondition : Prop := ∀ (S : EvenAevalIdentityValuationDat
 def NumberFieldSubmoduleCondition : Prop := ∀ (D : Dt) (κ : Type) [Fintype κ] (θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) 𝒯, D.Base 3 θ 𝒯 →
   SiegelModularVarieties.F.ClosedDimCondition D.X θ D.lieMvPolynomial D.LieMvPolynomialCondition
 def BaseSubalgebraCondition : Prop := (∀ D : Dt, ∃ (r : ℕ) (θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ), ∃ 𝒯, D.Base 3 θ 𝒯 ∧
-  SiegelModularVarieties.F.ClosedConditionCondition_2 D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) D.subMembershipSubalgebra) → ZilberPink
+  SiegelModularVarieties.F.OptFinite D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) D.subMembershipSubalgebra) → ZilberPink
 def ContainsSpecialLinearCondition (S : EvenAevalIdentityValuationData) : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ y k η, (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η →
   ∃ N, D.EncArrTopEncData y N ∧ (N : ℝ) ≤ (Module.finrank ℚ k + η + 2) ^ c
 def AffineHeightInlIdentityCondition (S : EvenAevalIdentityValuationData) : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ y k N, (S.C D).subalgebraInProof k y → D.EncArrTopEncData y N →
@@ -88,7 +88,7 @@ def ContainsSpecialLinearPderivCondition (S : EvenAevalIdentityValuationData) : 
     Module.finrank ℚ (D.subDep y₁) < Module.finrank ℚ (D.subDep y) ∧ ∀ N₁, D.EncArrTopEncData y₁ N₁ → ∃ N, D.EncArrTopEncData y N ∧ N ≤ (X + N₁ + 2) ^ c
 def ToRCondition (S : EvenAevalIdentityValuationData) : Prop := ∀ D : Dt, SiegelModularVarieties.F.ClosedDimCondition_3 D.X ((S.C D).θ 3) D.lieMvPolynomial D.LieMvPolynomialCondition ⊥
 def NumberFieldDifferentiableOnCondition_2 : Prop := ∀ S, ContainsSpecialLinearCondition S → AffineHeightInlIdentityCondition S → ContainsSpecialLinearPderivCondition S → ToRCondition S
-def NumberFieldDifferentiableOnCondition : Prop := ∃ δ : ℝ, 0 < δ ∧ ∀ (K : Type) [Field K] [NumberField K], ∃ f : ℂ → ℂ,
+def UniformZeroFreeStrip : Prop := ∃ δ : ℝ, 0 < δ ∧ ∀ (K : Type) [Field K] [NumberField K], ∃ f : ℂ → ℂ,
   DifferentiableOn ℂ f {s | 1 - δ < s.re} ∧ (∀ s, 1 < s.re → f s = (s - 1) * NumberField.dedekindZeta K s) ∧
     ∀ s, 1 - δ < s.re → f s ≠ 0
 

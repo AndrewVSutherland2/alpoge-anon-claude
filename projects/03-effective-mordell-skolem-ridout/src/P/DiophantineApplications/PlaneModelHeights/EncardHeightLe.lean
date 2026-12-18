@@ -153,7 +153,7 @@ private theorem pointsLePow_4 [NumberField F] (flatAlgebraMap : CharZeroLinearIn
         by
   classical
   set f := ∑ b, algebraMap F K (c b) * 𝓑.s b
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     intro h0
     apply hc
     have hli := (flatAlgebraMap F K 𝓑).1
@@ -180,7 +180,7 @@ private theorem pointsLePow_4 [NumberField F] (flatAlgebraMap : CharZeroLinearIn
   have hdegImpl : DegreeLe P₁ ((g₂ + 2) ^ 2) :=
     ⟨hS.degree.1.trans (by nlinarith), fun i => (hS.degree.2 i).trans (by nlinarith)⟩
   have hL := ((hunitInProof_4 F K P₁ 𝓑.t y 𝓑.D ((g₂ + 2) ^ 2) H' hS.model 𝓑.hOneIdentity hdegImpl
-    (hS.height_le.trans (le_max_left _ _))).2 f f hSubalgebraEndMembership hSubalgebraEndMembership).2.1 rEqZero
+    (hS.height_le.trans (le_max_left _ _))).2 f f hSubalgebraEndMembership hSubalgebraEndMembership).2.1 argumentInProof_438
   exact (Set.encard_le_encard fun O hO => Or.inl hO).trans hL
 
 end encardInProof_8
@@ -482,7 +482,7 @@ theorem pointsMembership (hVMemL : DerivationValuationCondition) (flatAlgebraMap
   set r : W' → (𝓑.CardCarrier → F) := fun c b => valueImpl (σ c.1) (𝓑.s b)
   have hspanImpl : Submodule.span F (Set.range r) = ⊤ := by
     by_contra hNeInProof
-    obtain ⟨φ, hConstantCoeffEqZero, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
+    obtain ⟨φ, argumentInProof_407, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
     set c : 𝓑.CardCarrier → F := fun b => φ (fun j => if b = j then 1 else 0)
     have hφ : ∀ v, φ v = ∑ b, c b * v b := by
       intro v
@@ -490,7 +490,7 @@ theorem pointsMembership (hVMemL : DerivationValuationCondition) (flatAlgebraMap
       simp [c, smul_eq_mul, mul_comm]
     have hc : c ≠ 0 := by
       intro h0
-      apply hConstantCoeffEqZero
+      apply argumentInProof_407
       ext v
       simp [hφ, h0]
     have hz : σ '' W' ⊆ {O : pointsImpl F K | valueImpl O (∑ b, algebraMap F K (c b) * 𝓑.s b) = 0} := by

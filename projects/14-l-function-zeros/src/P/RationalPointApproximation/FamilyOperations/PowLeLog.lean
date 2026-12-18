@@ -180,7 +180,7 @@ theorem powLeLog {A T G N K : ℝ} (hA : 100 ≤ A) (hMulNonneg_2 : A ^ 40 ≤ T
     rw [h7, le_div_iff₀ (by norm_num)]
     nlinarith
   have hS0 : 0 < N * (K * G + 2) := by positivity
-  have differentiableOnEqExp : Real.log (2 * (N * (K * G + 2)) / (K * (T ^ 2)⁻¹)) ≤ G ^ 4 := by
+  have argumentInProof_397 : Real.log (2 * (N * (K * G + 2)) / (K * (T ^ 2)⁻¹)) ≤ G ^ 4 := by
     have hx : 0 < 2 * (N * (K * G + 2)) / (K * (T ^ 2)⁻¹) := by positivity
     refine (Real.log_le_sub_one_of_pos hx).trans ?_
     have he : 2 * (N * (K * G + 2)) / (K * (T ^ 2)⁻¹) = 2 * (N * (K * G + 2)) * T ^ 2 / K := by

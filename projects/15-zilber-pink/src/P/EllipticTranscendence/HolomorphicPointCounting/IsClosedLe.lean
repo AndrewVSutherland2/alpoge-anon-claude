@@ -63,7 +63,7 @@ theorem interLeMax (h6Impl : CardBallCondition) (h7 : DifferentiableOnBallCondit
   obtain ⟨t, htsImpl, htf, hcov⟩ := finite_cover_balls_of_compact (isCompactInProof_8 1) hε
   refine ⟨max ((htf.toFinset.card : ℝ) * evalNeEvalEval) 0, le_max_right _ _, ?_⟩
   intro ι _ J _ c w r η hι hJImpl hc hNeInProof hr0 hr1 hValueNonneg_21 hOneBound_22 y0Impl y1Impl
-  have differentiableOnEqExp : 0 ≤ Real.log (1 / η) := Real.log_nonneg (by rw [le_div_iff₀ hValueNonneg_21]; linarith)
+  have argumentInProof_397 : 0 ≤ Real.log (1 / η) := Real.log_nonneg (by rw [le_div_iff₀ hValueNonneg_21]; linarith)
   have hNBound_4 : 0 ≤ r⁻¹ ^ 2 * Real.log (1 / η) := by positivity
   have hball : ∀ naturalInProof_46 ∈ R, MvPolynomialSubmoduleSubgroupData c r η (ball naturalInProof_46 (aevalIdentity_4 μ realInProof_50 * (1 / 4) / 2))
       (evalNeEvalEval * r⁻¹ ^ 2 * Real.log (1 / η)) := by

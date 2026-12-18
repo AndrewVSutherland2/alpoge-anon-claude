@@ -23,14 +23,14 @@ theorem colMapEqSum {x : Fin q → MatrixMvPolynomialCondition n ℂ} {v : Fin q
 theorem subgroupEquivEqFromRows (h : Function.Injective ε) : ∃ subgroupEquiv_3 : MatrixMvPolynomialCondition g ℂ →ₗ[ℂ] Fin q → MatrixMvPolynomialCondition n ℂ, ∀ b, (∀ t, subgroupEquiv_3 b t ∈ G D ℂ 1) ∧
     colMap e ε (subgroupEquiv_3 b) = fromRows (1 : Pt g) (0 : Pt g) *ᵥ b := by
   choose v hvImpl ev using fun i : Fin g => e.col.surjOn (Set.mem_univ (Pi.single (.inl i) 1))
-  refine ⟨Fintype.linearCombination ℂ fun i => Function.extend ε (fun j => ofRealIdentity_3 ℂ (v i j)) 0, fun b => ⟨fun t => ?_, ?_⟩⟩
+  refine ⟨Fintype.linearCombination ℂ fun i => Function.extend ε (fun j => cast ℂ (v i j)) 0, fun b => ⟨fun t => ?_, ?_⟩⟩
   · rw [Fintype.linearCombination_apply, Finset.sum_apply]
     refine sum_mem fun i _ => Submodule.smul_mem _ _ ?_
     by_cases c : ∃ j, ε j = t
     · obtain ⟨j, rfl⟩ := c
       rw [h.extend_apply]; exact generalLinearGroupMembership (Rat.castHom ℂ) (hvImpl i j)
     · rw [Function.extend_apply' _ _ _ c]; exact zero_mem _
-  have : ∀ i, colMap e ε (Function.extend ε (fun j => ofRealIdentity_3 ℂ (v i j)) 0) = Pi.single (.inl i) 1 := fun i => funext fun k => by
+  have : ∀ i, colMap e ε (Function.extend ε (fun j => cast ℂ (v i j)) 0) = Pi.single (.inl i) 1 := fun i => funext fun k => by
     have := congrArg (Rat.cast : ℚ → ℂ) (congrFun (ev i) k)
     simp only [colMap, LinearMap.coe_mk, AddHom.coe_mk, h.extend_apply, mvPolynomialIdentity_299, mvPolynomialInProof_5, map_apply]
     rw [← Rat.cast_sum, this, Pi.single_apply, Pi.single_apply]; split_ifs <;> simp
@@ -83,11 +83,11 @@ theorem linearMapEqMvPolynomial {subgroupEquiv_3 : MatrixMvPolynomialCondition g
     change (K * mvPolynomialInProof_5 ℂ e.α) *ᵥ Γ *ᵥ (C₁ *ᵥ x t + (subgroupEquiv_3 y.1 t + y.2 t)) = _ *ᵥ x t
     rw [mulVec_mulVec, Matrix.mul_assoc, ha]
     simp only [← mulVec_mulVec, mulVec_add, mvPolynomialEqZero_17 e ((hm _).1 _), mvPolynomialEqZero_17 e (y.2 t).2, mulVec_zero, add_zero]
-theorem lamIff_2 (NumberFieldValuationCondition : DetMatrixCondition) (l1 : SiegelModularVarieties.ComplexStructureFacts) (hc : Lie.PtsBijOnCondition) (auImpl : SubfieldCountableCondition) (h₀ : μ₀ ∈ pts D) (hs : ∀ t, (∃ j, ε j = t) ∨ IsEmpty (Fin r))
+theorem lamIff_2 (NumberFieldValuationCondition : DetMatrixCondition) (l1 : SiegelModularVarieties.ComplexStructureFacts) (hc : Lie.PtsBijOnCondition) (auImpl : SubfieldCountableCondition) (h₀ : μ₀ ∈ periodPoints D) (hs : ∀ t, (∃ j, ε j = t) ∨ IsEmpty (Fin r))
     {F : FrameMatrix D μ₀} (f : IsFrame D μ₀ μ F) {repEqZero : PureShimura.FrameMatrix B.D.L B.D.y₀} (f' : PureShimura.IsFrame B.D.L B.D.y₀ (e.σ μ).2 repEqZero) (x : Fin q → MatrixMvPolynomialCondition n ℂ) :
-    nonUnitalSubalgebra e ε lam ((of repEqZero)ᵀ * isKillingDistinct B.D.L ℂ * mvPolynomialInProof_5 ℂ e.α) (e.σ μ).1 x = 0 ↔ renameEqCoeff q (of F)ᵀ x = 0 := by
+    nonUnitalSubalgebra e ε lam ((of repEqZero)ᵀ * killingMatrix B.D.L ℂ * mvPolynomialInProof_5 ℂ e.α) (e.σ μ).1 x = 0 ↔ renameEqCoeff q (of F)ᵀ x = 0 := by
   have h := f.1
-  have z0 : ∀ z : Fin q → MatrixMvPolynomialCondition n ℂ, nonUnitalSubalgebra e ε lam ((of repEqZero)ᵀ * isKillingDistinct B.D.L ℂ * mvPolynomialInProof_5 ℂ e.α) (e.σ μ).1 (fun t => (ad D.L ℂ μ + 1) *ᵥ z t) = 0 :=
+  have z0 : ∀ z : Fin q → MatrixMvPolynomialCondition n ℂ, nonUnitalSubalgebra e ε lam ((of repEqZero)ᵀ * killingMatrix B.D.L ℂ * mvPolynomialInProof_5 ℂ e.α) (e.σ μ).1 (fun t => (ad D.L ℂ μ + 1) *ᵥ z t) = 0 :=
     fun z => by
       simp only [nonUnitalSubalgebra, LinearMap.coe_mk, AddHom.coe_mk, addEqZero_8 e NumberFieldValuationCondition h, map_zero]
       exact Prod.mk_eq_zero.2 ⟨funext fun t => by rw [matrixLinearMapEq, mulVec_mulVec, mvPolynomialEqZero_29 e h f', zero_mulVec]; rfl,
@@ -135,7 +135,7 @@ theorem subIsSymmEq (τ : Pt g) (v : subringInProof_9 g r ℝ) (s : Pt r) : Opti
 theorem comapIdentityEqIdealIdentity {m : ℕ} (δ : memPts m) (y : MatrixMvPolynomialCondition m ℝ) : comapIdentity (arithmeticAction δ y) = idealIdentity ℂ δ *ᵥ comapIdentity y :=
   (comapIdentityEqOfReal _ _).trans (congrArg (· *ᵥ comapIdentity y) (Matrix.ext fun _ _ => ofReal_intCast _))
 theorem matrixEqExp (M2 : CharZeroSymplecticGroupCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) {γ : memPts n} {β : SiegelModularVarieties.submoduleAddSubmonoid (g + r)} {δ : memPts B.D.n} (matrixInProof : OptimalSubvarieties.baseVarInProof β)
-    (hδ : PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ) (ha : e.α * idealIdentity ℚ γ = idealIdentity ℚ δ * e.α)
+    (hδ : PureShimura.IsAut B.D.L B.D.y₀ δ) (ha : e.α * idealIdentity ℚ γ = idealIdentity ℚ δ * e.α)
     (hr : ∀ x, e.ρ (idealIdentity ℚ γ *ᵥ x) * SiegelModularVarieties.derivationInProof β.1 = SiegelModularVarieties.derivationInProof β.1 * e.ρ x) (h : μ ∈ hermitianDomain D μ₀) :
     e.σ (idealIdentity ℂ γ *ᵥ μ) = valuationStrictBound β δ (e.σ μ) ∧ mvPolynomialInProof_5 ℂ e.α * idealIdentity ℂ γ = idealIdentity ℂ δ * mvPolynomialInProof_5 ℂ e.α ∧ ∃ (γ₀ : matrixSymplecticGroup g ℂ) (b₀ : subringInProof_9 g r ℂ),
       (∀ x v S, matrixZModIdentity e x = analyticAtIdentity 0 0 v S → matrixZModIdentity e (idealIdentity ℂ γ *ᵥ x) = analyticAtIdentity 0 0 (γ₀ * v) (S + bkImpl b₀ (γ₀ * v))) ∧
@@ -169,9 +169,9 @@ theorem matrixEqExp (M2 : CharZeroSymplecticGroupCondition) (M3Impl : MorGtIsSym
     exact fromRowsEqOne γ₀ (((l2Impl g).2.1 γ₀).2 _ valuationBound.2).1 valuationBound.2.1 (ta ▸ m1.2.1)
 def polynomialMvPolynomial_3 {a b : Type} (s : MvPolynomial (a × b) ℂ) (F : Matrix a b ℂ) : ℂ := s.eval fun p => F p.1 p.2
 theorem idealIdentityIdentity_6 (M1Impl : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (hc : Lie.PtsBijOnCondition) (existsIdealSpan : mvPolynomialInProof_2.SubringAddSubgroupCondition) (auImpl : SubfieldCountableCondition)
-    (h₀ : μ₀ ∈ pts D) : ∃ (q : ℕ) (s : MvPolynomial (Fin n × Fin (complexDimension D μ₀)) ℂ), 0 < q ∧
+    (h₀ : μ₀ ∈ periodPoints D) : ∃ (q : ℕ) (s : MvPolynomial (Fin n × Fin (complexDimension D μ₀)) ℂ), 0 < q ∧
       (∀ (F : Matrix (Fin n) _ ℂ) (u : FlipCondition (complexDimension D μ₀) ℂ), polynomialMvPolynomial_3 s (F * u) = u.det ^ q * polynomialMvPolynomial_3 s F) ∧ ∀ μ F, IsFrame D μ₀ μ F → polynomialMvPolynomial_3 s (of F) ≠ 0 ∧
-        ∀ (γ : memPts n) (β : SiegelModularVarieties.submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), OptimalSubvarieties.baseVarInProof β → PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ → e.α * idealIdentity ℚ γ = idealIdentity ℚ δ * e.α →
+        ∀ (γ : memPts n) (β : SiegelModularVarieties.submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), OptimalSubvarieties.baseVarInProof β → PureShimura.IsAut B.D.L B.D.y₀ δ → e.α * idealIdentity ℚ γ = idealIdentity ℚ δ * e.α →
           (∀ x, e.ρ (idealIdentity ℚ γ *ᵥ x) * SiegelModularVarieties.derivationInProof β.1 = SiegelModularVarieties.derivationInProof β.1 * e.ρ x) → ∀ μ' ∈ hermitianDomain D μ₀, μ = idealIdentity ℂ γ *ᵥ μ' →
             e.σ μ = valuationStrictBound β δ (e.σ μ') ∧ polynomialMvPolynomial_3 s ((idealIdentity ℂ γ)ᵀ * of F) * (SiegelModularVarieties.den β.1 (e.σ μ').1).det *
               B.D.castGt (idealIdentity ℂ δ) (e.σ μ').2 ^ q = polynomialMvPolynomial_3 s (of F) := by
@@ -184,9 +184,9 @@ theorem idealIdentityIdentity_6 (M1Impl : SubringSubalgebraCondition) (M2 : Char
   obtain ⟨β, hβ⟩ := mvPolynomialEqOne_7 e
   obtain ⟨subgroupEquiv_3, hm⟩ := subgroupEquivEqFromRows e ε hε
   obtain ⟨lam, hl⟩ := lamEqS e M1Impl
-  have top : ∀ (F : Matrix (Fin B.D.n) (Fin (PureShimura.complexDimension B.D.L B.D.y₀)) ℂ) (δ δ' : FlipCondition B.D.n ℂ), δᵀ * isKillingDistinct B.D.L ℂ * δ = isKillingDistinct B.D.L ℂ → δ * δ' = 1 →
-      (Fᵀ * isKillingDistinct B.D.L ℂ * δ * (mvPolynomialInProof_5 ℂ e.α * (β * ((isKillingDistinct B.D.L ℂ)⁻¹ * Cᵀ)))).det = (C * (δ' * F)).det := fun F δ δ' a b => by
-    have : isKillingDistinct B.D.L ℂ * δ = δ'ᵀ * isKillingDistinct B.D.L ℂ := by
+  have top : ∀ (F : Matrix (Fin B.D.n) (Fin (PureShimura.complexDimension B.D.L B.D.y₀)) ℂ) (δ δ' : FlipCondition B.D.n ℂ), δᵀ * killingMatrix B.D.L ℂ * δ = killingMatrix B.D.L ℂ → δ * δ' = 1 →
+      (Fᵀ * killingMatrix B.D.L ℂ * δ * (mvPolynomialInProof_5 ℂ e.α * (β * ((killingMatrix B.D.L ℂ)⁻¹ * Cᵀ)))).det = (C * (δ' * F)).det := fun F δ δ' a b => by
+    have : killingMatrix B.D.L ℂ * δ = δ'ᵀ * killingMatrix B.D.L ℂ := by
       conv_rhs => rw [← a, ← mul_assoc, ← mul_assoc, ← transpose_mul, b, transpose_one, one_mul]
     rw [← Matrix.mul_assoc (mvPolynomialInProof_5 ℂ e.α), hβ, Matrix.one_mul, Matrix.mul_assoc Fᵀ, this, ← Matrix.mul_assoc Fᵀ, Matrix.mul_assoc,
       mul_nonsing_inv_cancel_left _ _ (detNeZero B.D.mem).isUnit, ← transpose_mul, ← transpose_mul, det_transpose]
@@ -197,8 +197,8 @@ theorem idealIdentityIdentity_6 (M1Impl : SubringSubalgebraCondition) (M2 : Char
     have := c
     rw [congrArg (C * ·) b, ← Matrix.mul_assoc, det_mul] at this
     exact mul_right_cancel₀ a (this.trans (one_mul _).symm)
-  have d0 : ∀ μ ∈ hermitianDomain D μ₀, LinearMap.det (nonUnitalSubalgebra e ε lam ((mvPolynomialInProof_2.starIdentity_3 B.D B₀ (e.σ μ).2)ᵀ * isKillingDistinct B.D.L ℂ * mvPolynomialInProof_5 ℂ e.α) (e.σ μ).1 ∘ₗ
-      RangeStepCondition_4 (β * ((isKillingDistinct B.D.L ℂ)⁻¹ * Cᵀ)) subgroupEquiv_3) = 1 := fun μ h => by
+  have d0 : ∀ μ ∈ hermitianDomain D μ₀, LinearMap.det (nonUnitalSubalgebra e ε lam ((mvPolynomialInProof_2.starIdentity_3 B.D B₀ (e.σ μ).2)ᵀ * killingMatrix B.D.L ℂ * mvPolynomialInProof_5 ℂ e.α) (e.σ μ).1 ∘ₗ
+      RangeStepCondition_4 (β * ((killingMatrix B.D.L ℂ)⁻¹ * Cᵀ)) subgroupEquiv_3) = 1 := fun μ h => by
     rw [← LinearMap.id_comp (RangeStepCondition_4 _ _), show LinearMap.id = renameEqCoeff q (1 : FlipCondition n ℂ) from
       LinearMap.ext fun _ => funext fun _ => (one_mulVec _).symm, linearMapEqMvPolynomial e ε M1Impl hl hm _ _ _ (δ := 1) (γ := 1) (b₀ := 0) (by simp)
       (fun x v S k => by simp [k, bkImpl]), top _ 1 1 (by simp) (one_mul _), Matrix.one_mul, d1 _ (mvPolynomialEqComapIdentity e h).2.1, matrixInProof_36]
@@ -212,10 +212,10 @@ theorem idealIdentityIdentity_6 (M1Impl : SubringSubalgebraCondition) (M2 : Char
   · exact ⟨q, 0, q0, fun _ _ => by simp [polynomialMvPolynomial_3], fun μ F f => (ex (A μ F f).1).elim⟩
   obtain ⟨κ⟩ := ex
   obtain ⟨s, ev⟩ := mNePolynomial (κ := Fin n × Fin (complexDimension D μ₀))
-    { toFun c := renameEqCoeff q (of fun i j => c (i, j))ᵀ ∘ₗ RangeStepCondition_4 (β * ((isKillingDistinct B.D.L ℂ)⁻¹ * Cᵀ)) subgroupEquiv_3 ∘ₗ κ.toLinearMap
+    { toFun c := renameEqCoeff q (of fun i j => c (i, j))ᵀ ∘ₗ RangeStepCondition_4 (β * ((killingMatrix B.D.L ℂ)⁻¹ * Cᵀ)) subgroupEquiv_3 ∘ₗ κ.toLinearMap
       map_add' a b := LinearMap.ext fun _ => funext fun _ => add_mulVec (of fun i j => a (i, j))ᵀ (of fun i j => b (i, j))ᵀ _
       map_smul' t a := LinearMap.ext fun _ => funext fun _ => smul_mulVec t (of fun i j => a (i, j))ᵀ _ }
-  replace ev : ∀ F, polynomialMvPolynomial_3 s F = LinearMap.det (renameEqCoeff q Fᵀ ∘ₗ RangeStepCondition_4 (β * ((isKillingDistinct B.D.L ℂ)⁻¹ * Cᵀ)) subgroupEquiv_3 ∘ₗ κ.toLinearMap) := fun _ => ev _
+  replace ev : ∀ F, polynomialMvPolynomial_3 s F = LinearMap.det (renameEqCoeff q Fᵀ ∘ₗ RangeStepCondition_4 (β * ((killingMatrix B.D.L ℂ)⁻¹ * Cᵀ)) subgroupEquiv_3 ∘ₗ κ.toLinearMap) := fun _ => ev _
   refine ⟨q, s, q0, fun F u => by
     rw [ev, ev, transpose_mul, mulEqLinearMap, LinearMap.comp_assoc, LinearMap.det_comp, linearMapEqDet, det_transpose], fun μ F f => ?_⟩
   obtain ⟨c, k⟩ := (A μ F f).2 κ

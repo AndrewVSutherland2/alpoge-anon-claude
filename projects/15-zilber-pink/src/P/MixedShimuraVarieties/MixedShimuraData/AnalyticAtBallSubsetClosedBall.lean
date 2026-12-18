@@ -87,8 +87,8 @@ theorem metricIdentity_5 {A E F : Type} [NormedAddCommGroup A] [NormedSpace ℂ 
     have e : (ψ ∘ y) w = x' := by rw [Function.comp_apply, ← h4, (hψ x' h3).2]
     rw [e]; exact ⟨h2 h3, h4⟩
 
-theorem isSymmInProof_18 {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
-    ∀ᶠ T' : Pt (g + r) in 𝓝 T, T'.IsSymm → T' ∈ detEqUniv g r := by
+theorem isSymmInProof_18 {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
+    ∀ᶠ T' : Pt (g + r) in 𝓝 T, T'.IsSymm → T' ∈ upperLeftSiegelDomain g r := by
   have hc : Continuous fun z : Pt (g + r) × (Fin g → ℝ) => z.2 ⬝ᵥ ((rankLeMinpoly z.1).map im) *ᵥ z.2 :=
     continuous_snd.dotProduct (((continuous_fst.matrix_submatrix _ _).matrix_map continuous_im).matrix_mulVec continuous_snd)
   have := (isCompact_sphere (0 : Fin g → ℝ) 1).eventually_forall_of_forall_eventually (x₀ := T)
@@ -131,7 +131,7 @@ def coneImpl (g r M : ℕ) (x : ℂ × LieSubmoduleSubmoduleCondition_2 (g + r))
   (fun k => x.1 * co M (Matrix.of x.2) k, fun i j => x.2 i j - x.2 j i)
 
 theorem vEqZero_31 (b1Impl : B1Impl) {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) (x : ℂ × LieSubmoduleSubmoduleCondition_2 (g + r))
-    (hs : x.1 ≠ 0) (hT : Matrix.of x.2 ∈ detEqUniv g r) :
+    (hs : x.1 ≠ 0) (hT : Matrix.of x.2 ∈ upperLeftSiegelDomain g r) :
     AnalyticAt ℂ (coneImpl g r M) x ∧ ∀ v, fderiv ℂ (coneImpl g r M) x v = 0 → v = 0 := by
   have hcoImpl : ∀ k, AnalyticAt ℂ (fun T' : LieSubmoduleSubmoduleCondition_2 (g + r) => co M (Matrix.of T') k) x.2 := fun k =>
     ((b1Impl g r).1 _ hT).2.2.1 _
@@ -180,7 +180,7 @@ theorem lift (L : submoduleFrame) (B : MvPolynomialSubringCondition_2) {M : ℕ}
     (U : Set (Fin n → ℂ)) (hU : U ∈ 𝓝 (0 : Fin n → ℂ)) :
     ∃ (w₀ : Fin n → ℂ) (ρ : ℝ) (β : (Fin n → ℂ) → Pt (g + r)), 0 < ρ ∧ Metric.ball w₀ ρ ⊆ U ∧
       (∀ i j, AnalyticOnNhd ℂ (fun w => β w i j) (Metric.ball w₀ ρ)) ∧
-      ∀ w ∈ Metric.ball w₀ ρ, IntegralIdentityLogCondition 𝔮 (β w) ∧ IdealIndRenameBindData (co M (β w)) (Y w) ∧ β w ∈ F.detLog (detEqUniv g r) (co M) F.AlgebraicNumbersImpl p := by
+      ∀ w ∈ Metric.ball w₀ ρ, IntegralIdentityLogCondition 𝔮 (β w) ∧ IdealIndRenameBindData (co M (β w)) (Y w) ∧ β w ∈ F.detLog (upperLeftSiegelDomain g r) (co M) F.AlgebraicNumbersImpl p := by
   have submoduleInProof_8 := B.extInProof_2 g r M c 𝒯 hg
   obtain ⟨-, -, hdefImpl, hclImpl⟩ := B.extInProof_5 g r M c 𝒯 hg 𝔮 p hp
   have hNormalIdentity : SubSubmoduleCondition 𝔮 p := (((L.extInProof_3 g r).2.2 p hp.1).2.2.1 𝔮 hp).1
@@ -220,7 +220,7 @@ theorem lift (L : submoduleFrame) (B : MvPolynomialSubringCondition_2) {M : ℕ}
       exact sub_eq_zero.2 (hT.1.1.apply j i))
     (fun x hx => by
       have e1 : ∀ᶠ x' : ℂ × LieSubmoduleSubmoduleCondition_2 (g + r) in 𝓝 x, x'.1 ≠ 0 := continuous_fst.continuousAt.eventually_ne hx.1
-      have e2 : ∀ᶠ x' : ℂ × LieSubmoduleSubmoduleCondition_2 (g + r) in 𝓝 x, (Matrix.of x'.2).IsSymm → Matrix.of x'.2 ∈ detEqUniv g r :=
+      have e2 : ∀ᶠ x' : ℂ × LieSubmoduleSubmoduleCondition_2 (g + r) in 𝓝 x, (Matrix.of x'.2).IsSymm → Matrix.of x'.2 ∈ upperLeftSiegelDomain g r :=
         continuous_snd.continuousAt.eventually (isSymmInProof_18 hx.2.1)
       refine (e1.and e2).mono fun x' h hx' => ⟨h.1, ?_⟩
       have e3Impl : Matrix.of x'.2 ∈ closure (submoduleSubmodule 𝔮 p) :=

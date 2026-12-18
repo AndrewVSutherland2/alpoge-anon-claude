@@ -106,7 +106,7 @@ theorem expLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
   have hAddEqAddBound_4 : (stepCount (1 / 20) sc.n : ℝ) + 1 ≤ carrierInProof_13 := OneSubInvLeLogOfPosLeSqrtTheory.addBound_341 hNBound_8 cardInProof_129
   have hLeTransIdentity_8 : (stepCount (1 / 20) sc.n : ℝ) ≤ carrierInProof_13 := le_trans (le_add_of_nonneg_right zero_le_one) hAddEqAddBound_4
   have hStepIdentity_2 := OneSubInvLeLogOfPosLeSqrtTheory.cardLePow_60 hS.step.names (hAddEqAddBound_4.trans hEInProof_7)
-  have memComplSingletonIff : 1 / (1 / 20 : ℝ) ≤ carrierInProof_13 := le_trans (by norm_num) cardInProof_129
+  have argumentInProof_436 : 1 / (1 / 20 : ℝ) ≤ carrierInProof_13 := le_trans (by norm_num) cardInProof_129
   have hPowEqMulNonneg : Θ ≤ Θ ^ 2 := le_self_pow₀ hOneStrictBound_2 (by norm_num)
   have hTBound_3 : 100 * Θ ≤ Θ ^ 2 := by rw [pow_two]; exact mul_le_mul_of_nonneg_right hΘ hFrameIdentity_4
   have hPowIdentity_589 : ∀ a : ℕ, a ≤ 2 * c₀ → Θ ^ a ≤ sc.T := fun a ha =>
@@ -132,7 +132,7 @@ theorem expLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
     have h2 : MetricSpaceCountablePolynomialDep ce (c₀ * 2) (hEInProof_20 + isAdicCompleteIdeal_2 + 8) B x carrierInProof_13 Θ sc h η (Fintype.card (Φ × Fin (sc.n + 1))) := by
       rw [mul_comm]; exact hS
     exact MetricSpaceCountablePolynomialDep.mono hx (by omega) (by omega) le_rfl (MetricSpaceCountablePolynomialDep.pow hx (by norm_num) hStepIdentity_2 h2)
-  obtain ⟨u, -⟩ := hMonoIdentity_12 (e' := e'' + 4 * sc.n) (e₂ := e'' + 2 * sc.n) hx hS2 hN hLeTransIdentity_8 memComplSingletonIff hX hCutEqMin
+  obtain ⟨u, -⟩ := hMonoIdentity_12 (e' := e'' + 4 * sc.n) (e₂ := e'' + 2 * sc.n) hx hS2 hN hLeTransIdentity_8 argumentInProof_436 hX hCutEqMin
     (le_trans (div_le_div_of_nonneg_left ht0Impl (by norm_num) (by norm_num)) extInProof) argumentInProof_197 hR0Impl (hRBound_2.trans hPowEqMulNonneg) hD0
     (isHomogeneousTotalDegree_4.trans (mul_le_mul_of_nonneg_left hPowEqMulNonneg hLtOfLtOfLeIdentity_3.le)) hONonneg_2
     (hOLePow.trans (Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num))) le_rfl heq hValueNonneg hδ1 hValueNonneg_65 hMulEqBy_4 realInProof_32 hPowLeMul_3

@@ -78,12 +78,12 @@ theorem CutOutInWeightContainsSpecial.aevalEqRange (H : CutOutInWeightContainsSp
   exact f1 ((e x).symm.trans (adjoinEqTop (W := inlIdentity_2 x) this (fun a p b => k a ⟨p, b⟩)
     ((m _).2 fun y q => (e y).trans (f2.le (Submodule.mem_map_of_mem q)))))
 
-variable {D : Dt} (s : PureShimuraBounds.MatrixDerivationCondition D.L R)
+variable {D : Dt} (s : PureShimuraBounds.Small D.L R)
 include s
 theorem mulBoundInProof_258 (a : MatrixMvPolynomialCondition D.n ℤ) (X : ℕ) (b : ∀ i, |a i| ≤ X) (i j) : |ad D.L ℤ a i j| ≤ (D.n * (X * R) : ℕ) := by
   rw [ad, Matrix.sum_apply]
   exact valuationLePow b fun l => s.2 l i j
-theorem mulBoundInProof_228 (i j) : |isKillingDistinct D.L ℤ i j| ≤ (D.n * (D.n * (R * R) * 1) : ℕ) := by
+theorem mulBoundInProof_228 (i j) : |killingMatrix D.L ℤ i j| ≤ (D.n * (D.n * (R * R) * 1) : ℕ) := by
   have := valuationLePow (f := fun k => ∑ l, D.L.c i k l * D.L.c j l k) (g := fun _ => 1) (b := 1) (fun k => valuationLePow (s.2 i k) fun l => s.2 j l k) fun _ => le_rfl
   simp only [mul_one] at this ⊢
   exact this

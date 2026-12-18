@@ -10,7 +10,7 @@ open AutomorphicForms.P (mvPolynomialEqSum normLeC connectedComponentInEqCastGtE
 open Z.submonoidCondition (ofRealIdentity_16 mulIdentity_64)
 
 section
-variable {n : ℕ} {L L' : LieLattice n} {g g' h : FlipCondition n ℝ} {a a' : MatrixMvPolynomialCondition n ℝ} {m : a ∈ pts L} {m' : a' ∈ pts L'} (i : Is L L' g g')
+variable {n : ℕ} {L L' : LieLattice n} {g g' h : FlipCondition n ℝ} {a a' : MatrixMvPolynomialCondition n ℝ} {m : a ∈ periodPoints L} {m' : a' ∈ periodPoints L'} (i : Is L L' g g')
   (b : g *ᵥ a ∈ PureShimura.hermitianDomain L' a')
 include i b
 lemma Is.aevalMemSubmodule (r : StarCastGtCondition ⟨n, L, a, m⟩ h) : StarCastGtCondition ⟨n, L', a', m'⟩ (g * (h * g')) :=
@@ -98,7 +98,7 @@ theorem pullIffSubring (cn : BasisAevalIdentityCondition) (addBound_2 : Monodrom
   · have k := castGtIdentity_6 r (r'.2 x hx) mvPolynomialEqSum
     rw [z, mulVec_mulVec, e, one_mulVec, c, zero_mul, zero_mul, castGtEqOne_2 cn (r'.2 x hx)] at k
     exact zero_ne_one k
-  · have k : ∀ x y, derivLogDeriv D y x = -((x - y) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ (x - y)) + 2 * ((ad D.L ℝ y *ᵥ x) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ ad D.L ℝ y *ᵥ x) :=
+  · have k : ∀ x y, derivLogDeriv D y x = -((x - y) ⬝ᵥ killingMatrix D.L ℝ *ᵥ (x - y)) + 2 * ((ad D.L ℝ y *ᵥ x) ⬝ᵥ killingMatrix D.L ℝ *ᵥ ad D.L ℝ y *ᵥ x) :=
       fun x y => by
       rw [show ad D.L ℝ y *ᵥ x = ad D.L ℝ y *ᵥ (x - y) by rw [mulVec_sub, valueEqZero_5, sub_zero], vecMulTransposeDotProductMulVecEq, derivLogDeriv, instValuationSubringMax, Dt.summableGtExp, neg_mulVec,
         ← mulVec_mulVec, add_mulVec, one_mulVec, smul_mulVec, sq, ← mulVec_mulVec, mulVec_add, mulVec_smul, dotProduct_neg,

@@ -13,8 +13,8 @@ variable {D : Dt} {y y₁ : MatrixMvPolynomialCondition D.n ℝ} {M : ℕ}
 
 theorem hasSumInProof {ι α : Type} [AddCommMonoid α] [TopologicalSpace α] {f g : ι → α} {a : α} (h : HasSum f a)
     (e : ∀ i, g i = f i) : HasSum g a := (funext e : g = f) ▸ h
-theorem idealIdentity_19 {γ : memPts D.n} (h : ArithmeticActionCondition_2 D.L D.y₀ γ) : IsUnitCondition D (idealIdentity ℝ γ) := ⟨isUnit_det_of_right_inverse (idealIdentityIdentity γ).1, idealIdentityIdentity_3 h⟩
-theorem existsArithmeticActionSqrtBound (hc : PtsBijOnCondition) : ∃ C, 0 ≤ C ∧ ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → ∀ y ∈ D.X, ∀ i j,
+theorem idealIdentity_19 {γ : memPts D.n} (h : IsAut D.L D.y₀ γ) : IsUnitCondition D (idealIdentity ℝ γ) := ⟨isUnit_det_of_right_inverse (idealIdentityIdentity γ).1, idealIdentityIdentity_3 h⟩
+theorem existsArithmeticActionSqrtBound (hc : PtsBijOnCondition) : ∃ C, 0 ≤ C ∧ ∀ γ, IsAut D.L D.y₀ γ → ∀ y ∈ D.X, ∀ i j,
     |(γ.1 i j : ℝ)| ≤ C * ((1 + ‖y‖) * (1 + ‖arithmeticAction γ y‖)) := by
   obtain ⟨C, h⟩ := sqrtBound (D := D)
   refine ⟨D.n * (C * C), mul_nonneg (Nat.cast_nonneg _) (mul_self_nonneg C), fun γ a y hy i j => ?_⟩
@@ -75,7 +75,7 @@ structure filterInProof_5 : Prop where
   lv : F.MemCongruenceSubgroupIff
 variable (H : filterInProof_5) (h₁ : y₁ ∈ D.X)
 include H
-theorem filterInProof_5.subgroupEquiv_2 (γ : D.subMembership M) : ArithmeticActionCondition_2 D.L D.y₀ γ.1 := (((H.lv D M).1 _).1 γ.2).1
+theorem filterInProof_5.subgroupEquiv_2 (γ : D.subMembership M) : IsAut D.L D.y₀ γ.1 := (((H.lv D M).1 _).1 γ.2).1
 theorem castGtEqMul (hy : y ∈ D.X) : (‖D.castGt (kroneckerMapEqTrace D y₁) y‖ * evalGtIdentity h₁ y) ^ 2 = cardEqT D y * cardEqT D y₁ := by
   rw [mul_pow, evalGtIdentity, Real.sq_sqrt (show 0 ≤ cardEqT (normLeC h₁) y from norm_nonneg _), mul_comm, mul_comm (cardEqT D y)]
   exact cardEqLinearMap H.ch H.auImpl h₁ hy

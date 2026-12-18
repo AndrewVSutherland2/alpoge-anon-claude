@@ -95,7 +95,7 @@ theorem distLeCard_36 (e : ℕ) {f g : (ZMod p)[X]} (powMemO : IsMaxOrderIndexSe
   replace h₁ := h₁.trans (Finset.sum_le_card_nsmul C _ (2 * radius S.toSubalgebraEndIdemSupportIdentityData_2.valuationInProof_2 + (1 + √M.mass)) fun v hvImpl => by
     rw [boxIdentity, ← mul_smul, hw v hvImpl, ha]
     refine (distBound _ _ _ _).trans (add_le_add ?_ (isOpenMemTarget v hvImpl))
-    rw [dist_smul_smul_eq_abs_sub, ← radius, valuationIdentity_52]
+    rw [dist_smul_smul_eq_abs_sub_mul, ← radius, valuationIdentity_52]
     exact mul_le_mul_of_nonneg_right (nNRealCoeLeCoe p ω e v) (valueNonneg _))
   rw [exact, nsmul_eq_mul] at h₁
   rw [scale, scale]

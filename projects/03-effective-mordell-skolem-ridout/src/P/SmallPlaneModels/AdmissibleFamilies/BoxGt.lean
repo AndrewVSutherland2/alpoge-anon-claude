@@ -13,7 +13,7 @@ namespace BaseRedAlgebraMapOnFunData
 
 variable {g d c : ℕ} {X : BaseRedAlgebraMapOnFunData g d} {J : ℝ} {e : Fin (corollariesLogCotangent g d) → X.K}
   {la : Fin 3 → Fin (corollariesLogCotangent g d) → Fin (c + 1)} {E : X.F[X][Y]} {G : ℕ → ℕ} {i b : ℕ}
-variable (hG : ValuationCondition G) (hg : 2 ≤ g) (hgb : g ≤ G^[i] b) (hd : d ≤ G^[i] b) (hc : c ≤ G^[i] b) (he : X.SpanEqSubmoduleSpanReductionData J e)
+variable (hG : IsGrowthFunction G) (hg : 2 ≤ g) (hgb : g ≤ G^[i] b) (hd : d ≤ G^[i] b) (hc : c ≤ G^[i] b) (he : X.SpanEqSubmoduleSpanReductionData J e)
   (hE : X.AlgebraMapMapRingHomCondition e la E)
 include hG hg hgb hd hc he hE
 
@@ -22,7 +22,7 @@ theorem AlgebraMapMapRingHomCondition.boxGt : (sizeMax X.F J).finsuppEqAdd.size 
   have hs0 : arithmeticInProof_11 e la 0 ≠ 0 := hE.lamNeZero.1
   have hnatImpl : E.natDegree = 8 * g - 8 := hE.natDegreeEqDegree hg
   have coeffInProof_52 : CoeffCondition_5 (8 * g - 8) E := hE.coeffCondition_5 hg
-  have h8Impl : 8 * g ≤ G^[i + 3] b := hG.mulLeMax (hG.subalgebraBound (by norm_num)) (hG.up hgb (by omega))
+  have h8Impl : 8 * g ≤ G^[i + 3] b := hG.mul_le_iterate_succ (hG.subalgebraBound (by norm_num)) (hG.up hgb (by omega))
   have hn : 8 * g - 8 ≤ G^[i + 3] b := hG.up ((Nat.sub_le _ _).trans h8Impl) le_rfl
   have hNatDegreeStrictBound : (E - Y ^ (8 * g - 8)).degree < ((8 * g - 8 : ℕ) : WithBot ℕ) := by
     have hdegImpl : E.degree = ((8 * g - 8 : ℕ) : WithBot ℕ) := by
@@ -41,18 +41,18 @@ theorem AlgebraMapMapRingHomCondition.boxGt : (sizeMax X.F J).finsuppEqAdd.size 
     have := SizeCondition_2.evalLtTaylor (F := X.F) (J := J) (e := e) (l := fun a => (la 2 a : ℕ))
       (n := G^[i] b) fun a => (Nat.lt_succ_iff.mp (la 2 a).isLt).trans hc
     simpa only [arithmeticInProof_11, arithmeticInProof_28] using this
-  have hpowImpl : (8 * g - 8) * G^[i] b ≤ G^[i + 4] b := hG.mulLeMax hn (hG.up le_rfl (by omega))
+  have hpowImpl : (8 * g - 8) * G^[i] b ≤ G^[i + 4] b := hG.mul_le_iterate_succ hn (hG.up le_rfl (by omega))
   have honeImpl : (sizeMax X.F J).size (-1 : X.F) ≤ G^[i + 4] b :=
     (sizeMax X.F J).sizeLePow_12 hG ((sizeMax X.F J).logBound_2 hG)
   have hform : SizeCondition_2 X.F J e (8 * g - 8) (G^[i + 5] b)
       (rangeNatDegree_3 (8 * g - 8) (E - Y ^ (8 * g - 8)) (arithmeticInProof_11 e la 0) (arithmeticInProof_11 e la 1) (arithmeticInProof_11 e la 2)) := by
     rw [heq]
-    exact ((hlinImpl.pow _).smul honeImpl).mono (hG.add_memInProof le_rfl hpowImpl)
+    exact ((hlinImpl.pow _).smul honeImpl).mono (hG.add_le_iterate_succ le_rfl hpowImpl)
   have hq : (sizeMax X.F J).finsuppEqAdd.size (E - Y ^ (8 * g - 8)) ≤ G^[i + 5 + 20] b :=
     AlgebraMapMapRingHomCondition.sizeMaxLePow (i := i + 5) hG hg (hG.up hgb (by omega)) (hG.up hd (by omega))
       (hG.up hc (by omega)) he hE hNatDegreeStrictBound coeffCondition_101 hform
   have hY : (sizeMax X.F J).finsuppEqAdd.size ((Y : X.F[X][Y]) ^ (8 * g - 8)) ≤ G^[i + 5] b :=
-    (sizeMax X.F J).finsuppEqAdd.derivIdealSheafIterate_pow_le hG ((sizeMax X.F J).starRingEndEqPadicAlgCl.sizeLePow_4 hG (i := i + 3) (b := b))
+    (sizeMax X.F J).finsuppEqAdd.size_pow_le_iterate_succ hG ((sizeMax X.F J).starRingEndEqPadicAlgCl.sizeLePow_4 hG (i := i + 3) (b := b))
       (hG.up hn (by omega))
   have hsum := (sizeMax X.F J).finsuppEqAdd.add_memInProof hG hq (hG.up hY (show i + 5 ≤ i + 5 + 20 by omega))
   rw [sub_add_cancel] at hsum

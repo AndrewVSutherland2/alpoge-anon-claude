@@ -289,7 +289,7 @@ private lemma latticeIdentity_13 (W : WeierstrassCurve ℂ) (Λ : PeriodPair) (h
   have hc₄ : (weierstrassCurve_4 W p (φ t)).c₄ = W.c₄ + 120 * icoXRep_2 W p (φ t) := by
     simp only [weierstrassCurve_4, c₄, b₂, b₄]
     ring
-  have hValueNeZero_19 : (weierstrassCurve_4 W p (φ t)).c₆ =
+  have argumentInProof_432 : (weierstrassCurve_4 W p (φ t)).c₆ =
       W.c₆ + 252 * W.b₂ * icoXRep_2 W p (φ t) + 3024 * icoXRep_3 W p (φ t) := by
     simp only [weierstrassCurve_4, c₆, b₂, b₄, b₆]
     ring
@@ -298,7 +298,7 @@ private lemma latticeIdentity_13 (W : WeierstrassCurve ℂ) (Λ : PeriodPair) (h
     have : 60 * Λ.G 4 = W.c₄ / 12 := hg₂
     linear_combination this
   have hPeriodPairIdentity_5 : Λ'.g₃ = (weierstrassCurve_4 W p (φ t)).c₆ / 216 := by
-    rw [PeriodPair.g₃, hG 6 (by norm_num), hValueNeZero_19]
+    rw [PeriodPair.g₃, hG 6 (by norm_num), argumentInProof_432]
     have : 140 * Λ.G 6 = W.c₆ / 216 := hg₃
     linear_combination this - 14 * hω
   exact ⟨Λ', hmem, hPeriodPairIdentity_3, hPeriodPairIdentity_5⟩
@@ -438,7 +438,7 @@ private theorem weierstrassCurveIdentity_30 (hA : WeierstrassCurvePeriodPairCond
     have hc₄ : (weierstrassCurve_2 (1728 : ℤ) (0 : ℂ)).c₄ = 1296 := by
       simp [weierstrassCurve_2, c₄, b₂, b₄]
       norm_num
-    have hValueNeZero_19 : (weierstrassCurve_2 (1728 : ℤ) (0 : ℂ)).c₆ = 0 := by simp [weierstrassCurve_2, c₆, b₂, b₄, b₆]
+    have argumentInProof_432 : (weierstrassCurve_2 (1728 : ℤ) (0 : ℂ)).c₆ = 0 := by simp [weierstrassCurve_2, c₆, b₂, b₄, b₆]
     have hΔ : (weierstrassCurve_2 (1728 : ℤ) (0 : ℂ)).Δ ≠ 0 := by
       simp [weierstrassCurve_2, Δ, b₂, b₄, b₆, b₈]
     have hLe_81 : θ ^ 4 = 1 := by linear_combination (θ ^ 2 - 1) * hθ
@@ -447,7 +447,7 @@ private theorem weierstrassCurveIdentity_30 (hA : WeierstrassCurvePeriodPairCond
       simp [corollariesInProof_9]
     obtain ⟨L, t, ht, hptImpl, hValuationIdentityIdentity, hIsPrimitiveRootEqMapOfInjective, hLtInProof_10, hfin⟩ :=
       latticeEqPow_2 hA _ hb₂ hΔ p hp hPBound T₀ hordImpl θ hValuePos_26 (by rw [hLe_81, mul_one])
-        (by rw [hValueNeZero_19, zero_mul]) l hl hXRepIdentity
+        (by rw [argumentInProof_432, zero_mul]) l hl hXRepIdentity
     have halImpl : ((a + b * l : ℤ) : ℂ) * t ∈ L.lattice := (hValuationIdentityIdentity _).mpr hκ
     rcases hLtInProof_10 with hs | hs
     · have hcaseImpl : (θ ^ 2 + 1 = 0 ∧ a ^ 2 + b ^ 2 = p) ∨
@@ -462,7 +462,7 @@ private theorem weierstrassCurveIdentity_30 (hA : WeierstrassCurvePeriodPairCond
         (latticeIff_6 L θ hIsPrimitiveRootEqMapOfInjective a b p hp hcaseImpl t ht hptImpl hOneLeMul_8)
       refine ⟨θ, Or.inl ⟨rfl, hθ, ?_, ?_⟩⟩
       · rw [e4, hc₄]
-      · rw [e6, hValueNeZero_19, mul_zero]
+      · rw [e6, argumentInProof_432, mul_zero]
     · have hcaseImpl : ((-θ) ^ 2 + 1 = 0 ∧ a ^ 2 + b ^ 2 = p) ∨
           ((-θ) ^ 2 + -θ + 1 = 0 ∧ a ^ 2 - a * b + b ^ 2 = p) :=
         Or.inl ⟨by linear_combination hθ, hab⟩
@@ -478,7 +478,7 @@ private theorem weierstrassCurveIdentity_30 (hA : WeierstrassCurvePeriodPairCond
         (latticeIff_6 L (-θ) hLatticeEqBy_4 a b p hp hcaseImpl t ht hptImpl hOneLeMul_8)
       refine ⟨-θ, Or.inl ⟨rfl, by linear_combination hθ, ?_, ?_⟩⟩
       · rw [e4, hc₄]
-      · rw [e6, hValueNeZero_19, mul_zero]
+      · rw [e6, argumentInProof_432, mul_zero]
   ·
     have hl : ¬ p ∣ l := lDivisibility_3 hp (l + 1) (by convert hdvd using 1; ring)
     have hValuePos_26 : θ ≠ 0 := by
@@ -487,7 +487,7 @@ private theorem weierstrassCurveIdentity_30 (hA : WeierstrassCurvePeriodPairCond
     have hPowEqPowMul_2 : θ ^ 3 = 1 := by linear_combination (θ - 1) * hθ
     have hb₂ : (weierstrassCurve_2 (0 : ℤ) (0 : ℂ)).b₂ = 0 := by simp [weierstrassCurve_2, b₂]
     have hc₄ : (weierstrassCurve_2 (0 : ℤ) (0 : ℂ)).c₄ = 0 := by simp [weierstrassCurve_2, c₄, b₂, b₄]
-    have hValueNeZero_19 : (weierstrassCurve_2 (0 : ℤ) (0 : ℂ)).c₆ = 46656 := by
+    have argumentInProof_432 : (weierstrassCurve_2 (0 : ℤ) (0 : ℂ)).c₆ = 46656 := by
       simp [weierstrassCurve_2, c₆, b₂, b₄, b₆]
       norm_num
     have hΔ : (weierstrassCurve_2 (0 : ℤ) (0 : ℂ)).Δ ≠ 0 := by
@@ -514,7 +514,7 @@ private theorem weierstrassCurveIdentity_30 (hA : WeierstrassCurvePeriodPairCond
         (latticeIff_6 L θ hIsPrimitiveRootEqMapOfInjective a b p hp hcaseImpl t ht hptImpl hOneLeMul_8)
       refine ⟨θ, Or.inr ⟨rfl, hθ, ?_, ?_⟩⟩
       · rw [e4, hc₄, mul_zero]
-      · rw [e6, hValueNeZero_19]
+      · rw [e6, argumentInProof_432]
     · exfalso
       have hmem : ((l ^ 2 - l + 1 : ℤ) : ℂ) * t ∈ L.lattice := by
         have : ((l ^ 2 - l + 1 : ℤ) : ℂ) * t =

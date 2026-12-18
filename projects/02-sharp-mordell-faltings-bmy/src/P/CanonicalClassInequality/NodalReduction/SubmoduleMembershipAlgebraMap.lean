@@ -52,9 +52,9 @@ theorem valuationSubringIffRed (hC : CardInjectiveSupportMonomialPrimes) {b : Va
     · rintro a ⟨h1, h2⟩
       exact ⟨by rwa [Valuation.map_neg], by rw [hV.redIdentity_7 h1]; exact P.unfoldMapNeg hC.unfoldVAdd h2⟩
     · intro f
-      by_cases rEqZero : f = 0
+      by_cases argumentInProof_438 : f = 0
       · left
-        rw [rEqZero]
+        rw [argumentInProof_438]
         exact ⟨by simp, by rw [hV.redEqZero]; exact Or.inl rfl⟩
       rcases lt_trichotomy (M.v i f) 1 with hlt | heq | hgt
       · left
@@ -97,24 +97,24 @@ theorem padicValRatDistinct (hC : CardInjectiveSupportMonomialPrimes) (x : Place
     · rintro a ⟨h1, h2⟩
       exact ⟨x.unfoldMapNeg hM h1, by rwa [x.mapNegNegMemEq hC h1, Valuation.map_neg]⟩
     · intro f
-      by_cases rEqZero : f = 0
+      by_cases argumentInProof_438 : f = 0
       · left
-        rw [rEqZero]
+        rw [argumentInProof_438]
         exact ⟨Or.inl rfl, by simp [h0]⟩
       have key : ∀ g : F, 0 < x.valuationIdentity g → x.oneLeFinrank 0 g ∧ b (x.val g) ≤ 1 := fun g hp =>
         ⟨Or.inr hp.le, by rw [(x.iffAlgebraMap hC (Or.inr hp.le)).mpr (Or.inr (by omega))]; simp⟩
       rcases lt_trichotomy (x.valuationIdentity f) 0 with hn | hz | hp
       · right
         apply key
-        rw [x.orderIdentity hM rEqZero]
+        rw [x.orderIdentity hM argumentInProof_438]
         omega
-      · have hv0Impl : x.val f ≠ 0 := (x.valuationIdentityIff_2 hC rEqZero (Or.inr hz.ge)).mpr hz
+      · have hv0Impl : x.val f ≠ 0 := (x.valuationIdentityIff_2 hC argumentInProof_438 (Or.inr hz.ge)).mpr hz
         rcases le_or_gt (b (x.val f)) 1 with hb1 | hb1
         · left
           exact ⟨Or.inr hz.ge, hb1⟩
         · right
-          refine ⟨x.inrOrderIdentity hC rEqZero hz, ?_⟩
-          rw [x.eqOrNeInvZeroEq hC rEqZero hz, map_inv₀]
+          refine ⟨x.inrOrderIdentity hC argumentInProof_438 hz, ?_⟩
+          rw [x.eqOrNeInvZeroEq hC argumentInProof_438 hz, map_inv₀]
           exact (inv_lt_one_of_one_lt₀ hb1).le
       · left
         exact key f hp
@@ -132,11 +132,11 @@ theorem aDistinct_9 (hC : CardInjectiveSupportMonomialPrimes) {X : Frame Ω F} {
     rw [h0]
     exact (γ.2.iffAlgebraMap hC (Or.inl rfl)).mpr (Or.inl rfl)
   have e1 := hv1 β ha.2.1 he
-  have hMulEqZero_10 : M.ev (S.topInProof β) a ≠ 0 := by
+  have argumentInProof_414 : M.ev (S.topInProof β) a ≠ 0 := by
     have := h.redEqTop_3 hb ha
     unfold ValuationRedRedData.ev at he ⊢
     rwa [← this]
-  have e2 := hv1 (S.topInProof β) ha.2.2 hMulEqZero_10
+  have e2 := hv1 (S.topInProof β) ha.2.2 argumentInProof_414
   have ha0 : a ≠ 0 := by
     rintro rfl
     simp at e1

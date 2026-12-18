@@ -29,15 +29,15 @@ theorem addBoundOneIdentity : CanonicalHeightsSubgroupZMod_4 := fun lv addBound_
   have pl : ∀ {D U₀ D' factInProof_3 R}, ValInvImpTheory.SubmoduleSubmoduleCondition R → SelMinpolyIdentityPrimeTopData S D U₀ R → SelMinpolyIdentityPrimeTopData S D' factInProof_3 R → ∃ c ≤ A 80 R, sizedMatrixEvalGt_2 S D D' c := fun a i i' =>
     filterInProof_4 (B.existsSubmodule_10 (factorialBound a.1) (ch a) fullCondition_65 ne oneLtValuation log fullCondition_66 (powIdentity_2 i.sz.1) (powIdentity_2 i'.sz.1) (zMod_10 i) (zMod_10 i'))
   have notBallCountable : ∀ {D U₀ R}, ValInvImpTheory.SubmoduleSubmoduleCondition R → SelMinpolyIdentityPrimeTopData S D U₀ R → ∃ N ≤ A 80 R, ∃ ζ, IsAlgebraicSubringCondition (A 80 R) ζ ∧ ∃ c ≤ A 80 R, sizedMatrixEvalGt S D U₀ c N ζ := fun a i => by
-    have : E.EqvSymCondition → SubmoduleFiniteDimensionalCondition := fun _ => (ch a).imp fun _ h => h.2
+    have : E.ChebotarevBound → SubmoduleFiniteDimensionalCondition := fun _ => (ch a).imp fun _ h => h.2
     obtain ⟨r₀, b, _, r2, factorialBoundIdentity, ⟨c, c', b', ζ, z, prodEqZero⟩, -⟩ := i.prodEqZero
     exact ⟨r₀, powIdentity_2 b, ζ, coeffGtLePow z (powIdentity_2 le_rfl), filterInProof_4 (B.existsSubmodule_23 (factorialBound (j := 15) a.1) dimInProof_2 expAevalIdentity.addBoundContinuous oneLtValuation log fullCondition_66 submoduleBound_3 commuteRefl idealMvPolynomial
       (by apply B.topFactorialBound <;> with_reducible assumption) x rk i.selImpl r2 factorialBoundIdentity (powIdentity_2 b') prodEqZero (natDegreeEqQ (E.SquarefreeCondition.existsDetNatAbs_2 a.1 S _ i.minpolyIdentity.1))
         (filterInProof_4 (B1Impl.existsSubmodule_28 (factorialBound a.1) fullCondition_66 _ (powIdentity_2 i.sz.1) (detBound_2 a.1 i.sz))))⟩
   refine ⟨fun D U₀ R a i => filterInProof_4 (MvPowerSeriesMonomialCondition.coefficientNormInProof_20 (factorialBound a.1) fullCondition_65 mk pxImpl commuteRefl log addBound_3 ty (memSupportIffCoeffSum a i) (pl a i i) (notBallCountable a i)
     (filterInProof_4 (B1Impl.elimGt_9 (factorialBound a.1) dimInProof_2 D (powIdentity_2 i.sz.1) (detBound_2 a.1 i.sz)))), fun D D' U₀ factInProof_3 f R a i ⟨cr, smImpl, lm, _⟩ i' hf => ?_⟩
-  have c : E.EqvSymCondition → SubmoduleFiniteDimensionalCondition := fun _ => (ch a).imp fun _ h => h.2
-  have : E.EqvSymCondition → RangeFilterFiniteDimensional := fun h => subgroupInProof.haveIIntermediateField finInProof_11 (c h) fullCondition_65 oneIdentity_20
+  have c : E.ChebotarevBound → SubmoduleFiniteDimensionalCondition := fun _ => (ch a).imp fun _ h => h.2
+  have : E.ChebotarevBound → RangeFilterFiniteDimensional := fun h => subgroupInProof.haveIIntermediateField finInProof_11 (c h) fullCondition_65 oneIdentity_20
   have st : subgroupInProof_6.N.FrobeniusCongruenceStep S := by apply subgroupInProof_6.N.exists_frobenius_congruence_class <;> with_reducible assumption
   obtain ⟨r₀, b, _, r2, factorialBoundIdentity, -, prodEqZero⟩ := i.prodEqZero
   obtain ⟨_, _, _, _, _, _, _, _, d⟩ := cr

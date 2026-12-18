@@ -7,10 +7,10 @@ open MvPolynomial Complex Metric
 
 theorem supportIdentity {N : ℕ} {ω : ℂ} (h : IsPrimitiveRoot ω N) {a b : ℕ} (ha : a < N) (hb : b < N) :
     ∑ k : Fin N, (ω ^ a * (ω ^ b)⁻¹) ^ (k : ℕ) = if a = b then (N : ℂ) else 0 := by
-  have finsuppStrictBound : ω ^ b ≠ 0 := pow_ne_zero _ (h.ne_zero (by omega))
+  have argumentInProof_399 : ω ^ b ≠ 0 := pow_ne_zero _ (h.ne_zero (by omega))
   split_ifs with e
-  · rw [e, mul_inv_cancel₀ finsuppStrictBound]; simp
-  · have n1 : ω ^ a * (ω ^ b)⁻¹ ≠ 1 := fun e' => e (h.pow_inj ha hb ((mul_inv_eq_one₀ finsuppStrictBound).1 e'))
+  · rw [e, mul_inv_cancel₀ argumentInProof_399]; simp
+  · have n1 : ω ^ a * (ω ^ b)⁻¹ ≠ 1 := fun e' => e (h.pow_inj ha hb ((mul_inv_eq_one₀ argumentInProof_399).1 e'))
     have := mul_geom_sum (ω ^ a * (ω ^ b)⁻¹) N
     rw [mul_pow, inv_pow, pow_right_comm ω a, pow_right_comm ω b, h.pow_eq_one, one_pow, one_pow, inv_one, one_mul,
       sub_self] at this

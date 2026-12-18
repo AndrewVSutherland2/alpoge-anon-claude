@@ -137,7 +137,7 @@ theorem boundBound_2 (h4 : DetMatrixCondition) (𝔥 : Lie ((g₁ + g) + (r₁ +
     exact ⟨(iffMatrixOneApply.1 a1).2, c, ((lowIff_2 c).1 a2).2⟩
   · have := colIdentity _ ((hk (toC B)).1 (Submodule.subset_span ⟨B, hB, rfl⟩))
     rwa [hg, mulIdentity_100, mulIdentity_100, subIdentity_20, mul_zero, zero_mul, sub_self] at this
-  · have e : boundedDegreeMembership s T' ∈ detEqUniv _ _ → (grImpl T' - grImpl T ∈ integralBound 𝔨 ↔ grImpl (boundedDegreeMembership s T') ∈ integralBound 𝔥) := fun h' => by
+  · have e : boundedDegreeMembership s T' ∈ upperLeftSiegelDomain _ _ → (grImpl T' - grImpl T ∈ integralBound 𝔨 ↔ grImpl (boundedDegreeMembership s T') ∈ integralBound 𝔥) := fun h' => by
       rw [hk, ← sub_self (grImpl s), ← subIdentity_20, ← hg, ← addIffEq h4 s T' h', (integralBound 𝔥).sub_mem_iff_left h.2.2]
     exact ⟨fun h' => have := (addIff_5 s T').2 ⟨hs, h'.1⟩; ⟨this, h.2.1, (e this).1 h'.2⟩,
       fun h' => ⟨((addIff_5 s T').1 h'.1).2, (e h'.1).2 h'.2.2⟩⟩
@@ -162,7 +162,7 @@ theorem boundBound_2 (h4 : DetMatrixCondition) (𝔥 : Lie ((g₁ + g) + (r₁ +
     refine ⟨_, (integralBound 𝔨).smul_mem (4 : ℂ)⁻¹ c2, ?_⟩
     rw [map_smul, (proj b1Impl b2Impl B).1, inv_smul_smul₀ (by norm_num : (4 : ℂ) ≠ 0)]
 
-theorem detEqFromCols (h4 : DetMatrixCondition) {X : Pt ((g₁ + g) + (r₁ + r))} (hX : X ∈ detEqUniv (g₁ + g) (r₁ + r)) {Y : matrixSymplecticGroup (g₁ + r₁) ℂ}
+theorem detEqFromCols (h4 : DetMatrixCondition) {X : Pt ((g₁ + g) + (r₁ + r))} (hX : X ∈ upperLeftSiegelDomain (g₁ + g) (r₁ + r)) {Y : matrixSymplecticGroup (g₁ + r₁) ℂ}
     {Y' : matrixSymplecticGroup (g + r) ℂ} (h : grImpl X = rootMultiplicityEqD Y Y') : ∃ s T, X = boundedDegreeMembership s T := by
   obtain ⟨Z, hZImpl⟩ := GrpOverDetCondition.T.matrixIdentity_644 (h4 _ _ X hX).1 (h4 _ _ X hX).1 (a := rootMultiplicityEqD (fromBlocks 1 0 0 1) (fromBlocks 0 0 0 0))
     (by rw [h, mulIdentity_100, mulIdentity_100]; simp)
@@ -229,7 +229,7 @@ theorem normLeRep (h4 : DetMatrixCondition) (𝔮 𝔟 lieInProof_139 : Lie (g +
     · rintro _ ⟨A, b1Impl, A', b2Impl, -, b4Impl, rfl⟩
       obtain ⟨c1, c, c2⟩ := hP A b1Impl
       exact ⟨iffMatrixOneApply.2 ⟨c1, (hP A' (hq b2Impl)).1⟩, c, (lowIff_2 c).2 ⟨c2, fun j => (b4Impl j).trans (c2 j)⟩⟩
-    · have e : ∀ T ∈ detEqUniv g r, (grImpl T).map f *ᵥ low ℚ g j = f (-I) • low ℚ g j := fun T hT =>
+    · have e : ∀ T ∈ upperLeftSiegelDomain g r, (grImpl T).map f *ᵥ low ℚ g j = f (-I) • low ℚ g j := fun T hT =>
         (lowIffInl _ _ j).2 fun y => by
           rw [Matrix.map_apply, (lowIffInl _ _ j).1 ((((h4 g r T hT).2.1 _).2 rfl).2.2 j), apply_ite f, map_zero]
       rw [e T a1.1, e T' a2.1]

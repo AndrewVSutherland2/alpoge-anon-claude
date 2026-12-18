@@ -73,7 +73,7 @@ theorem mulIdentityLePow_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
     (hle rpowLeRpowOfExponentLe_3 rpowLeRpowOfExponentLe_2) hmodImpl rpowLeRpowOfExponentLe
   have hLtOfLtOfLeIdentity_29 : 0 < S₁ := lt_of_lt_of_le (by norm_num) hCardLeR.hPowBound_6
   have hValuationEqZeroLtIff : 0 < realInProof_39 := lt_of_lt_of_le (one_div_pos.2 hLtOfLtOfLeIdentity_29) hCardLeR.hLe_9
-  have differentiableOnEqExp : 0 ≤ Real.log (s / realInProof_39) :=
+  have argumentInProof_397 : 0 ≤ Real.log (s / realInProof_39) :=
     Real.log_nonneg ((one_le_div hValuationEqZeroLtIff).2 (le_trans hCardLeR.hOneBound hs1))
   have factorialInProof_189 : R ≤ S₁ := by nlinarith
   have hRationalPointUnivCard := FamilyOperations.rationalPointRestrict hCardLeR 1 (by simpa using le_trans hs1 hsS) q'' hs1 hsS hH factorialInProof_189

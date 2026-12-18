@@ -16,7 +16,7 @@ theorem addGt_189 {B cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ}
       (kappa10 N q t + 1) (d + 1) (5 * kappa22 N q d t u ^ 2) (B N q d t u) (B N q d t u))
     (hW : PrimeVanishingRescaling) (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF) (hA : PrimeWittVectorCondition_12) :
     NumberFieldFinrankCondition_148 fun N q d t u => (B N q d t u + 1) * (cF N q d t u + 1) := by
-  intro N q d t u hN F _ _ hd matrixInProof_20 hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc hclImpl mulLeAdd ha2Impl differentiableOnEqExp matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol hJImpl
+  intro N q d t u hN F _ _ hd matrixInProof_20 hB T infinitePlaceInProof_42 argumentInProof_439 y hy c a J hc hclImpl mulLeAdd ha2Impl argumentInProof_397 matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol hJImpl
       ξ hξ hMonoIdentity_5
   by_contra hcon
   push_neg at hcon
@@ -48,7 +48,7 @@ theorem addGt_189 {B cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ}
       linarith only [hsum, conjInProof_4, hMulEqMulNonneg_13, hONonneg_2, hh1Impl]
   have hAnalyticOrderAtIdentity : o ≤ J := by linarith only [hsum, hMulEqMulNonneg_13, hPolynomialEqMinpoly_2, hh1Impl]
   obtain ⟨z, finiteIndexInProof_15, M, M₀, jjImpl, j₁, j₂, c', h', fd⟩ :=
-    hF N q d t u hN F hd matrixInProof_20 hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc hclImpl mulLeAdd ha2Impl differentiableOnEqExp matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol (ho ▸
+    hF N q d t u hN F hd matrixInProof_20 hB T infinitePlaceInProof_42 argumentInProof_439 y hy c a J hc hclImpl mulLeAdd ha2Impl argumentInProof_397 matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol (ho ▸
         hAnalyticOrderAtIdentity) ξ hξ hMonoIdentity_5 hcon
   rw [← ho] at fd
   have torsionPoints_3 := hO N q d t u hN hd1Impl

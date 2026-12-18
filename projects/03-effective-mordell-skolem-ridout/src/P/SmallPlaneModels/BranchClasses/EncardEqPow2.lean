@@ -10,7 +10,7 @@ open scoped Polynomial.Bivariate
 
 namespace Arithmetic.CurveReduction
 
-variable {S : Type} [CommRing S] {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {s : BasisBranchData} {ψ φ : Type} [Finite ψ] [Finite φ]
+variable {S : Type} [CommRing S] {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {s : BasisBranchData} {ψ φ : Type} [Finite ψ] [Finite φ]
 include hG
 
 theorem ModelMvPolynomialDualIsHomogeneous.SizePolyCentreClassesData.encardEqPow {t : ModelMvPolynomialDualIsHomogeneous S} (ht : t.SizePolyCentreClassesData (sizeSizeZero S) (G^[i] b)) :

@@ -280,8 +280,8 @@ theorem shortPrimes : LiftBoundConditionCondition := by
   set submoduleInProof_30 : ℕ → Option Nat.Primes → Φ → Fin r → ℚ := fun i w => mvPolynomialIffEval X Φ (arithmeticInProof_54 X v) i w with sqrtCard_3
   set ρ : ℕ → ℝ := fun i => Real.exp (-μ * 𝒮.J i) with hρ
   set MvPolynomialIsHomogeneousCondition_2 : ℕ → ℕ := fun i => ∏ p : Φ × Fin r, (xs i p.1 p.2).den with hDn
-  set PrimrecConstCondition : ℕ → ℝ := fun i => 1 + ∑ p : Φ × Fin r, |(xs i p.1 p.2 : ℝ)| with hAevalEqZero
-  have hM0Impl : ∀ i, 0 ≤ PrimrecConstCondition i := fun i => by simp only [hAevalEqZero]; positivity
+  set PrimrecConstCondition : ℕ → ℝ := fun i => 1 + ∑ p : Φ × Fin r, |(xs i p.1 p.2 : ℝ)| with argumentInProof_403
+  have hM0Impl : ∀ i, 0 ≤ PrimrecConstCondition i := fun i => by simp only [argumentInProof_403]; positivity
   have kInProof : ∀ i, 0 < ρ i := fun i => Real.exp_pos _
   have hD0 : ∀ i, 0 < MvPolynomialIsHomogeneousCondition_2 i := fun i => Finset.prod_pos fun p _ => (xs i p.1 p.2).den_pos
   have hFinrankIdentity : ∀ p : Φ × Fin r, ∃ C : ℝ, ∀ᶠ i in 𝒮.U, ht (xs i p.1 p.2) ≤ C * 𝒮.J i :=

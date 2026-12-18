@@ -88,9 +88,9 @@ private theorem valuationIdentity_136 (hS : PairFilterLogUpdateCommData) (hO : F
   have hValueNonneg_21 : η ≠ 0 := div_ne_zero (pow_ne_zero _ ha) (pow_ne_zero _ hz0Impl)
   have hLogIdentity_68 : O.valuation η = 1 := by
     rw [hη, map_div₀, map_pow, map_pow, qIdentity, div_self (pow_ne_zero _ hValuationDistinct_48)]
-  have differentiableOnEqExp := hL K O n z D i ht hD hA
-  obtain ⟨resInProof_20, -⟩ := differentiableOnEqExp a |>.1
-  obtain ⟨-, realInProof_115⟩ := differentiableOnEqExp η |>.1
+  have argumentInProof_397 := hL K O n z D i ht hD hA
+  obtain ⟨resInProof_20, -⟩ := argumentInProof_397 a |>.1
+  obtain ⟨-, realInProof_115⟩ := argumentInProof_397 η |>.1
   replace realInProof_115 := realInProof_115 trivial hLogIdentity_68
   simp only [Derivation.smul_apply, smul_eq_mul] at resInProof_20 realInProof_115
   have hPowEqDivMulCancel : η * z i ^ (c + 1) = a ^ (e + 1) := div_mul_cancel₀ _ (pow_ne_zero _ hz0Impl)
@@ -198,13 +198,13 @@ end CountingFieldsCondition
 open CountingFieldsCondition in
 public theorem neZeroEqOrNe : CountingFieldsCondition := by
   intro hS hF hO hL hC K _ _ O n N z D i y W ht hD hA hW hN hy j x hx
-  have differentiableOnEqExp := hL K O n z D i ht hD hA x
+  have argumentInProof_397 := hL K O n z D i ht hD hA x
   have hz0Impl : z i ≠ 0 := ht.1.ne_zero i
   rcases eq_or_ne x 0 with rfl | hx0
   · simp
   by_cases hji : j = i
   · rw [hji]
-    obtain ⟨h1, h2⟩ := differentiableOnEqExp.1
+    obtain ⟨h1, h2⟩ := argumentInProof_397.1
     replace h2 := h2 trivial
     simp only [Derivation.smul_apply, smul_eq_mul] at h1 h2
     have htlImpl : O.valuation (z i * D i x) < 1 := by
@@ -216,7 +216,7 @@ public theorem neZeroEqOrNe : CountingFieldsCondition := by
     have he : D i x = z i * D i x / z i := by field_simp
     rw [he]
     exact oMembership_60 hS hF hO hL hC ht hD hA hW hN hy htlImpl
-  · obtain ⟨h1, -⟩ := differentiableOnEqExp.2 j hji
+  · obtain ⟨h1, -⟩ := argumentInProof_397.2 j hji
     have he : D j x = x * (D j x / x) := by field_simp
     rw [he]
     exact mul_mem hx ((O.valuation_le_one_iff _).1 h1)

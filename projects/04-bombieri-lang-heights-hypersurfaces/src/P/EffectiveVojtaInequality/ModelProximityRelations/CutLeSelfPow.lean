@@ -298,7 +298,7 @@ private theorem boundedDegreeMvPolynomial_26 {γ τ : Type} [Fintype τ] [Decida
       _ = (g + 1) ^ Fintype.card τ := by simp
       _ ≤ 2 ^ (g + 2) ^ (g + 2) := hpowImpl.trans Nat.lt_two_pow_self.le
 
-private theorem isEtalePointEqCard_2 (cut : JacobianExchange) {σ F : Type} [Fintype σ] [Field F]
+private theorem exists_isEtalePoint_card_lt_of_exchange (cut : JacobianExchange) {σ F : Type} [Fintype σ] [Field F]
     [CharZero F] {g N : ℕ} (hN : 2 ^ g * g ≤ N) (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F) (t : σ → F)
     (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.IsEtalePoint c t) (hex : Exceptional g (S.vEqAlgebraicIndependent c t)) :
     ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition N ∧ S'.IsEtalePoint c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
@@ -429,7 +429,7 @@ theorem cutLeSelfPow : CutOutInWeightCondition_3 := by
   intro cut G G' hG g σ F _ _ _ S c t hσ hS isIntegralInProof_181
   have hN := leAddRightLeSelfPowLe hG g
   have hg : g ≤ (g + 2) ^ (g + 2) := (Nat.le_self_pow (by omega) (g + 2)).trans' (by omega)
-  exact ⟨isEtalePointEqCard_2 cut ((Nat.mul_le_mul_left _ hg).trans hN) S c t hS isIntegralInProof_181,
+  exact ⟨exists_isEtalePoint_card_lt_of_exchange cut ((Nat.mul_le_mul_left _ hg).trans hN) S c t hS isIntegralInProof_181,
     fun r hrel => isEtalePointLtCard_3 cut hσ hN S c t hS isIntegralInProof_181 r hrel⟩
 
 end Arithmetic.V.EffectiveForm.PrimeCharPCondition

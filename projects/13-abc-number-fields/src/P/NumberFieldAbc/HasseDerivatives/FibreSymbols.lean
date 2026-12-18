@@ -76,7 +76,7 @@ structure IntegerSimpleRootIffGateData : Prop where
   normLeEval : TowerFactorialCondition
 
 theorem clearTaylorExpansion (s : MaxFieldWideLeafData) (a : ℕ) :
-    ChainLiftValidData (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) := by
+    HoldsAbove (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) := by
   have up : ∀ i j, i < j → MatrixTranslateIsSymmPhaseCases a (existsLogCard a i) (existsLogCard a j) := fun _ _ h => bGtPowLePowRight arithmeticInProof_17 h
   have clear := WittTaylorExpansion.aevalIdentity_54 arithmeticSubmoduleMatrix
   have root := powBoundArithmetic a _ _ (up 0 1 (by norm_num))

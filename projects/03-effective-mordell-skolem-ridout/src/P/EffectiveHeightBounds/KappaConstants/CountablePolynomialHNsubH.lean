@@ -361,7 +361,7 @@ private theorem inlInrLeRangeNum {N q d t u : ℕ} (hN : 2 ≤ N) (hd1Impl : 1 �
 private theorem detLeCard_3 {q N : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (𝓞 F)) (f : Fin q) :
     modularFormCard.varLocalHeight (B f).det ≤ (N : ℝ) * N + N * Real.log (maxHouse B) := by
   have hH0 : 0 < maxHouse B := lt_of_lt_of_le one_pos (oneLeMaxHouse B)
-  have differentiableOnEqExp : 0 ≤ Real.log (maxHouse B) := Real.log_nonneg (oneLeMaxHouse B)
+  have argumentInProof_397 : 0 ≤ Real.log (maxHouse B) := Real.log_nonneg (oneLeMaxHouse B)
   refine logBound_21 _ (by positivity) ?_
   have h := houseLeCard (B f) (fun i j => houseLeMaxHouse_2 B f i j)
   rw [Fintype.card_fin] at h
@@ -372,7 +372,7 @@ private theorem detLeCard_3 {q N : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (�
 end Field
 
 theorem countablePolynomialHNsubH : CountablePolynomialCondition := by
-  intro spanBoundSubmodule cN countablePolynomial haveILimUnder onePointData sigmaInProof_5 countablePolynomialHNsubH_4 countablePolynomialHNsubH_3 hNsubH N q d t u hN F _ _ hd B hdetImpl T infinitePlaceInProof_42 submoduleZMod_2 y hli c a J hc1 hc2Impl
+  intro spanBoundSubmodule cN countablePolynomial haveILimUnder onePointData sigmaInProof_5 countablePolynomialHNsubH_4 countablePolynomialHNsubH_3 hNsubH N q d t u hN F _ _ hd B hdetImpl T infinitePlaceInProof_42 argumentInProof_439 y hli c a J hc1 hc2Impl
     mulLeAdd hT2Impl hLogBound_63 hordImpl hinf hfin hvol hJImpl ξ hξ hGt_13 hOrderEmbOfFin_3
   have hd1Impl : 1 ≤ d := hd ▸ Module.finrank_pos
   have hdisc : 0 ≤ Real.log |(discr F : ℝ)| :=
@@ -393,7 +393,7 @@ theorem countablePolynomialHNsubH : CountablePolynomialCondition := by
   have hJ0Impl : 0 ≤ J := by linarith
   obtain ⟨num, ε, θ, hI⟩ := haveILimUnder N q d t u hN F hd B hdetImpl infinitePlaceInProof_42 y hli c J hc1 hc2Impl hinf (hcF _ (by omega))
   obtain ⟨mvPolynomialEqDet, y', A, M, hF⟩ :=
-    onePointData N q d t u hN F hd B hdetImpl T submoduleZMod_2 y hli a J mulLeAdd hT2Impl hLogBound_63 hordImpl hfin hI.hAddBound_8 (hcF _ (by omega))
+    onePointData N q d t u hN F hd B hdetImpl T argumentInProof_439 y hli a J mulLeAdd hT2Impl hLogBound_63 hordImpl hfin hI.hAddBound_8 (hcF _ (by omega))
   obtain ⟨j₁, j₂, jjImpl, M₀, a', cc, gg, s₀, t₀, h', hP⟩ :=
     sigmaInProof_5 N q d t u hN F hd B y hli J hI.hAddBound_8 (hcF _ (by omega)) ξ hξ hGt_13 hOrderEmbOfFin_3
   have hN' : (2 : ℝ) ≤ N := by exact_mod_cast hN

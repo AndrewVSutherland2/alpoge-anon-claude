@@ -84,9 +84,9 @@ private theorem continuousGe_2 (h : IsWindowRangeWeight p γ) {ε : ℝ} (hε : 
       ((γ μ : ℝ) - f μ) ^ 2
     by_cases hμ : μ ∈ windowRange p
     · rw [Set.indicator_of_mem hμ]
-      rcases le_total 0 (f μ) with rEqZero | rEqZero
-      · rw [Real.coe_toNNReal _ rEqZero]
-      · rw [Real.toNNReal_of_nonpos rEqZero, NNReal.coe_zero]; nlinarith
+      rcases le_total 0 (f μ) with argumentInProof_438 | argumentInProof_438
+      · rw [Real.coe_toNNReal _ argumentInProof_438]
+      · rw [Real.toNNReal_of_nonpos argumentInProof_438, NNReal.coe_zero]; nlinarith
     · rw [Set.indicator_of_notMem hμ, h.2 μ hμ, NNReal.coe_zero]; nlinarith [sq_nonneg (f μ)]
 theorem indicatorBaseGe (hp : 7 ≤ p) (h : IsWindowRangeWeight p γ) {ε : ℝ} (hε : 0 < ε) :
     ∃ (k : ℕ) (η l : Fin k → ℝ) (c : Fin k → ℝ≥0),

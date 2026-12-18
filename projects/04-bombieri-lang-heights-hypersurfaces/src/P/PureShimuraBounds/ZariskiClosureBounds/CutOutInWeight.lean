@@ -282,14 +282,14 @@ theorem resultantIffRoots (π : A →+* K) {P : A[X]} (z : P.map π ≠ 0) {s : 
     (hp : p = pp s (C ω) (·.1 + C ε) (·.2 + C ε)) (hq : q = atTopElim s τ (C ω) (·.1 + C ε) (·.2 + C ε)) (d : p.natDegree ≤ D ∧ q.natDegree ≤ D) :
     v (π (P.resultant p (P.map π).natDegree D)) < v (π (P.resultant q (P.map π).natDegree D)) ↔
       ∃ r ∈ (P.map π).roots, ∀ i ∈ s, τ i ↔ v (i.1.eval₂ π r) ≤ v (i.2.eval₂ π r) := by
-  obtain ⟨⟨e0, e1⟩, finsuppStrictBound, w1Impl, w2Impl⟩ := And.intro he hw
+  obtain ⟨⟨e0, e1⟩, argumentInProof_399, w1Impl, w2Impl⟩ := And.intro he hw
   have u : ∀ x ∈ valuationBound_9 π P s, v (x + π ε) = max (v x) (v (π ε)) := fun x m => (eq_or_ne x 0).elim (fun e => by simp [e])
     fun e => v.map_add_of_distinct_val (e1 x m e).ne'
   have n : ∀ x ∈ valuationBound_9 π P s, x + π ε ≠ 0 := fun x m => v.pos_iff.1 (u x m ▸ lt_max_of_lt_right (v.pos_iff.2 e0))
   have c : ∀ r ∈ (P.map π).roots, ∀ i ∈ s, i.1.eval₂ π r ∈ valuationBound_9 π P s ∧ i.2.eval₂ π r ∈ valuationBound_9 π P s := fun r m i t =>
     ⟨Finset.mem_image₂_of_mem (Finset.mem_union_left _ (Finset.mem_image_of_mem _ t)) (Multiset.mem_toFinset.2 m),
       Finset.mem_image₂_of_mem (Finset.mem_union_right _ (Finset.mem_image_of_mem _ t)) (Multiset.mem_toFinset.2 m)⟩
-  have k := fun r m => centerInvariant τ finsuppStrictBound w1Impl fun i t => ⟨n _ (c r m i t).1, n _ (c r m i t).2, fun l => w2Impl _ (Finset.add_mem_add (c r m i t).2
+  have k := fun r m => centerInvariant τ argumentInProof_399 w1Impl fun i t => ⟨n _ (c r m i t).1, n _ (c r m i t).2, fun l => w2Impl _ (Finset.add_mem_add (c r m i t).2
     (Finset.mem_singleton_self _)) _ (Finset.add_mem_add (c r m i t).1 (Finset.mem_singleton_self _)) l⟩
   have e : ∀ r, (p.map π).eval r = pp s (π ω) (·.1.eval₂ π r + π ε) (·.2.eval₂ π r + π ε) ∧
       (q.map π).eval r = atTopElim s τ (π ω) (·.1.eval₂ π r + π ε) (·.2.eval₂ π r + π ε) := fun r => by

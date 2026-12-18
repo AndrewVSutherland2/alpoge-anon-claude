@@ -114,8 +114,8 @@ theorem oMembership_57 {O : ValuationSubring K} {p : ℕ}
 end updateInProof_25
 
 theorem consOMembership : ArithmeticCondition_386 := by
-  intro hF L K _ _ _ _ p t O D z c y i hD hO hπ differentiableOnEqExp
-  obtain ⟨t', g, y', hg, hω⟩ := differentiableOnEqExp
+  intro hF L K _ _ _ _ p t O D z c y i hD hO hπ argumentInProof_397
+  obtain ⟨t', g, y', hg, hω⟩ := argumentInProof_397
   have hFderivIdentity_8 : ∀ r, consInProof_2 D c y r = consInProof_2 D (fun a => g a / ∏ j, y' a j) y' r :=
     fun r => (hF L K p t D c y r).1 t' _ y' hω
   have hzO : z i ∈ O := oMembership_33 hπ

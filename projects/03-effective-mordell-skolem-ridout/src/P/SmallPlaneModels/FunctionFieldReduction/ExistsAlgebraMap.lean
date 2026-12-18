@@ -21,9 +21,9 @@ variable [IsAlgClosed k] [submoduleInProof_4 k L] [IsAlgClosed cardFactorial] [s
 omit [IsAlgClosed k] [IsAlgClosed cardFactorial] in
 private theorem MemTranscendentalTranscendentalData.oneStrictBound_127 {t : L} (ht : R.MemTranscendentalTranscendentalData t) (d : Derivation k L L)
     (hd : ∀ f ∈ R.W, d f ∈ R.W) {f : L} (hvImpl : R.valuationValueGroup f < 1) : R.valuationValueGroup (d f) < 1 := by
-  rcases eq_or_ne f 0 with rfl | rEqZero
+  rcases eq_or_ne f 0 with rfl | argumentInProof_438
   · simp
-  obtain ⟨c, hc⟩ := ht.algebraMapEqOne_3 rEqZero
+  obtain ⟨c, hc⟩ := ht.algebraMapEqOne_3 argumentInProof_438
   have hc0 : c ≠ 0 := by
     rintro rfl
     simp at hc

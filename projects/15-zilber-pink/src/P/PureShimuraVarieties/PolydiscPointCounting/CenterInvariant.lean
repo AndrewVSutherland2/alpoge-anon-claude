@@ -26,7 +26,7 @@ theorem singleIdentity_6 : LinearMapRangeCondition := fun n R Q U χ χ' g l d b
       gcongr) i j
   rw [SiegelOptimalBounds.addIdentity_3] at c
   have a := fun j => SiegelOptimalBounds.Le.subInProof_2 (j := j) (SiegelOptimalBounds.rBound 6 R)
-  have y : SiegelOptimalBounds.E 6 R * (2 * (R * R * R)) ≤ A 1 R := (SiegelOptimalBounds.polynomialIdentity_2 g ((SiegelOptimalBounds.Le.subInProof_2 le_rfl).mul (SiegelOptimalBounds.Le.mul .ackBound
+  have y : SiegelOptimalBounds.E 6 R * (2 * (R * R * R)) ≤ A 1 R := (SiegelOptimalBounds.polynomialIdentity_2 g ((SiegelOptimalBounds.Le.subInProof_2 le_rfl).mul (SiegelOptimalBounds.Le.mul .of_le_65536
     (((a 0).mul (a _)).mul (a _)))).mono).trans (submoduleSubfield_2 g (by unfold IsLarge at g; nlinarith))
   have z : |(U.det • U) i j| ≤ (SiegelOptimalBounds.E 6 R * (2 * (R * R * R)) : ℕ) := by
     exact_mod_cast this.trans (mul_le_mul_of_nonneg_right c (by positivity))
@@ -43,11 +43,11 @@ theorem appLeStep (x : MatrixMvPolynomialCondition D.n ℝ) : ∃ C : ℝ, ∀ v
   rw [norm_mul, Pi.star_apply, norm_star, sq, mul_comm, ← mul_assoc, sum_mul]
   exact mul_le_mul ((norm_sum_le _ _).trans (sum_le_sum fun j _ => (norm_mul _ _).trans_le
     (mul_le_mul_of_nonneg_left (norm_le_pi_norm v j) (norm_nonneg _)))) (norm_le_pi_norm v i) (norm_nonneg _) (by positivity)
-theorem evalEqZero (m : y ∈ pts D.L) (u w : MatrixMvPolynomialCondition D.n ℝ) : 2 * (w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ u) ≤ u ⬝ᵥ D.summableGtExp y *ᵥ u + w ⬝ᵥ D.summableGtExp y *ᵥ w := by
+theorem evalEqZero (m : y ∈ periodPoints D.L) (u w : MatrixMvPolynomialCondition D.n ℝ) : 2 * (w ⬝ᵥ killingMatrix D.L ℝ *ᵥ u) ≤ u ⬝ᵥ D.summableGtExp y *ᵥ u + w ⬝ᵥ D.summableGtExp y *ᵥ w := by
   have p : 0 ≤ (u + matrixInProof_21 D.L y *ᵥ w) ⬝ᵥ D.summableGtExp y *ᵥ (u + matrixInProof_21 D.L y *ᵥ w) := m.2.posSemidef.dotProduct_mulVec_nonneg _
   have s : ∀ a b, a ⬝ᵥ D.summableGtExp y *ᵥ b = b ⬝ᵥ D.summableGtExp y *ᵥ a := fun a b => by
     rw [dotProduct_mulVec, ← mulVec_transpose, show (D.summableGtExp y)ᵀ = D.summableGtExp y from m.2.1, dotProduct_comm]
-  have e : ∀ v, D.summableGtExp y *ᵥ v = -(isKillingDistinct D.L ℝ *ᵥ matrixInProof_21 D.L y *ᵥ v) := fun v => by rw [mulVec_mulVec, ← neg_mulVec]; rfl
+  have e : ∀ v, D.summableGtExp y *ᵥ v = -(killingMatrix D.L ℝ *ᵥ matrixInProof_21 D.L y *ᵥ v) := fun v => by rw [mulVec_mulVec, ← neg_mulVec]; rfl
   rw [mulVec_add, dotProduct_add, add_dotProduct, add_dotProduct, s (_ *ᵥ w) u, e (_ *ᵥ w), mulVec_mulVec w, matrixEqOne_6 m.1, one_mulVec,
     dotProduct_neg, dotProduct_neg, traceIdentityTraceMulCommEq u, traceIdentityTraceMulCommEq (_ *ᵥ w)] at p
   rw [e w, dotProduct_neg]
@@ -79,7 +79,7 @@ theorem centerInvariant (g0Impl : ClosedConditionSubmoduleCondition_2) (k1Impl :
   obtain ⟨R, hR⟩ := exists_nat_ge (max (max (b : ℝ) (b * C)) (max ‖r u‖ (max ‖h‖ ‖f‖)))
   simp only [max_le_iff, Nat.cast_le] at hR
   obtain ⟨B, argumentInProof_141, hB⟩ : ∃ B : ℝ, 0 ≤ B ∧ iteratedTower 4 R * ‖w‖ ^ 2 = B := ⟨_, by positivity, rfl⟩
-  obtain ⟨μ, hμ⟩ : ∃ μ, μ * (w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ r s) = B + 1 := ⟨_, div_mul_cancel₀ _ z⟩
+  obtain ⟨μ, hμ⟩ : ∃ μ, μ * (w ⬝ᵥ killingMatrix D.L ℝ *ᵥ r s) = B + 1 := ⟨_, div_mul_cancel₀ _ z⟩
   obtain ⟨τ, mvPowerSeriesConstantCoeff_5, hτ⟩ : ∃ τ : ℝ, 0 < τ ∧ μ ^ 2 * A 1 b + B + 1 = τ := ⟨_, by positivity, rfl⟩
   have im : 0 ≤ (I * τ).im := by simpa using mvPowerSeriesConstantCoeff_5.le
   obtain ⟨x', a1⟩ := q _ im _ x0

@@ -16,15 +16,15 @@ theorem ev {n : ℕ} (C : ℝ) (e : ℕ) : ∀ᶠ b : ℕ in atTop, ∀ y : Matr
   rw [mul_pow]
   exact mul_le_mul (k.trans (le_self_pow₀ (Nat.one_le_cast.2 (by omega)) e.succ_ne_zero))
     (pow_le_pow_right₀ (le_add_of_nonneg_right (norm_nonneg y)) e.le_succ) (by positivity) (by positivity)
-theorem ackBound {T j y w : ℝ} (powerSeries : 0 ≤ T) (j0Impl : 0 ≤ j) (y0Impl : 0 ≤ y) (finsuppStrictBound : 0 ≤ w) (h : w ≤ T * (j + y + w))
+theorem ackBound {T j y w : ℝ} (powerSeries : 0 ≤ T) (j0Impl : 0 ≤ j) (y0Impl : 0 ≤ y) (argumentInProof_399 : 0 ≤ w) (h : w ≤ T * (j + y + w))
     (l : 2 * T * ((1 + j) * (1 + y)) ≤ 1) : w ≤ 1 := by
   have a := mul_nonneg powerSeries j0Impl
   have b := mul_nonneg powerSeries y0Impl
   have c := mul_nonneg a y0Impl
-  linarith [mul_le_mul_of_nonneg_right (show 2 * T ≤ 1 by linarith) finsuppStrictBound]
+  linarith [mul_le_mul_of_nonneg_right (show 2 * T ≤ 1 by linarith) argumentInProof_399]
 
 section
-variable {n : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L)
+variable {n : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L)
 include hJImpl
 theorem lieLeNorm : ∃ C : ℝ, 0 < C ∧ ∀ (b : MatrixMvPolynomialCondition n ℝ) (ε : ℝ), 0 < ε → ε ≤ 1 → (1 + ε) • b ∈ Lie.tailGt L J →
     ∀ y, ε * ‖y‖ ≤ C * ‖y - ad L ℝ b *ᵥ y‖ := by

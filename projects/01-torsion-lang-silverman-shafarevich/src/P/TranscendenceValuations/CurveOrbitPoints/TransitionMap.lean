@@ -84,7 +84,7 @@ theorem polynomialDvdP_2 {E A : addSubmonoidInProof κ 2} (hE : Prime E) (hJImpl
   haveI := charZero_of_injective_algebraMap (algebraMap κ (addSubmonoidInProof κ 2 ⧸ Ideal.span {E})).injective
   obtain ⟨π, hs, z⟩ : ∃ π : addSubmonoidInProof κ 2 →ₐ[κ] addSubmonoidInProof κ 2 ⧸ Ideal.span {E}, Function.Surjective π ∧ ∀ a, π a = 0 ↔ E ∣ a :=
     ⟨Ideal.Quotient.mkₐ κ _, Ideal.Quotient.mkₐ_surjective κ _, fun _ => Ideal.Quotient.eq_zero_iff_mem.trans Ideal.mem_span_singleton⟩
-  obtain ⟨w, finsuppStrictBound, hw⟩ := exists_mulVec_eq_zero_iff.2 ((π.map_det _).symm.trans ((z _).2 hJImpl))
+  obtain ⟨w, argumentInProof_399, hw⟩ := exists_mulVec_eq_zero_iff.2 ((π.map_det _).symm.trans ((z _).2 hJImpl))
   choose v hvImpl using fun l => hs (w l)
   have e1 : ∀ P, mkDerivation κ v P = ∑ l, pderiv l P * v l := fun P => by
     induction P using MvPolynomial.induction_on with
@@ -107,7 +107,7 @@ theorem polynomialDvdP_2 {E A : addSubmonoidInProof κ 2} (hE : Prime E) (hJImpl
   have hd : ∀ x, π x = 0 → π (mkDerivation κ v x) = 0 := fun x hx => by
     obtain ⟨y, rfl⟩ := (z x).1 hx
     simp only [Derivation.leibniz, smul_eq_mul, map_add, map_mul, e0, e3Impl, zero_mul, mul_zero, zero_add]
-  obtain ⟨l, hl⟩ := Function.ne_iff.1 finsuppStrictBound
+  obtain ⟨l, hl⟩ := Function.ne_iff.1 argumentInProof_399
   obtain ⟨p, p1, p2⟩ := f.pullToRingHom (X l)
   refine (p1.map (π.toRingHom.comp f.pull.toRingHom)).ne_zero (EncPrimrecCondition.pEqZero_17 (Derivation.liftOfSurjective hs hd) (x := π (X l))
     (by rwa [Derivation.liftOfSurjective_apply, mkDerivation_X, hvImpl]) _ _ le_rfl (fun i => ?_) ?_)

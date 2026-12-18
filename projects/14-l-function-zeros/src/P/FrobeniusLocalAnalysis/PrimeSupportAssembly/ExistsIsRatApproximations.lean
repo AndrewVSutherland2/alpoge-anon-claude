@@ -42,7 +42,7 @@ theorem SubalgebraGamPrimitiveElementData.exists_isRat_approximations (hH : Zero
   refine ⟨max (max c₁ (max c₂ (max c₃ (max c₄ diagonalInProof_6)))) c₆, ?_⟩
   intro gamPrimitiveElementConstant_8 hc₀ gam_2 argumentInProof_152 c B
   have hc := le_trans (le_max_left _ _) hc₀
-  have hValueNeZero_19 : c₆ ≤ gamPrimitiveElementConstant_8 := le_trans (le_max_right _ _) hc₀
+  have argumentInProof_432 : c₆ ≤ gamPrimitiveElementConstant_8 := le_trans (le_max_right _ _) hc₀
   have hc₁ : c₁ ≤ gamPrimitiveElementConstant_8 := le_trans (le_max_left _ _) hc
   have hc₂ : c₂ ≤ gamPrimitiveElementConstant_8 := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hc
   have hc₃ : c₃ ≤ gamPrimitiveElementConstant_8 :=
@@ -56,7 +56,7 @@ theorem SubalgebraGamPrimitiveElementData.exists_isRat_approximations (hH : Zero
   obtain ⟨x₃, k₃⟩ := h₃ gamPrimitiveElementConstant_8 hc₃ gam_2 argumentInProof_152 c B
   obtain ⟨x₄, k₄⟩ := h₄ gamPrimitiveElementConstant_8 hc₄ gam_2 argumentInProof_152 c B
   obtain ⟨x₅, hCBound_3⟩ := h₅ gamPrimitiveElementConstant_8 hAddIdentity_14 gam_2 argumentInProof_152 c B
-  obtain ⟨x₆, hJumpEqJumpLift⟩ := h₆ gamPrimitiveElementConstant_8 hValueNeZero_19 gam_2 argumentInProof_152 c B
+  obtain ⟨x₆, hJumpEqJumpLift⟩ := h₆ gamPrimitiveElementConstant_8 argumentInProof_432 gam_2 argumentInProof_152 c B
   refine ⟨max (max 1 (max x₁ (max x₂ (max x₃ (max x₄ x₅))))) x₆, ?_⟩
   intro subalgebraInProof R hx₀ X Xb hJU δ
   have hx := le_trans (le_max_left _ _) hx₀
@@ -81,7 +81,7 @@ theorem SubalgebraGamPrimitiveElementData.exists_isRat_approximations (hH : Zero
   obtain ⟨u, hSpecEqFromSpec, hunImpl, hud⟩ := IsGaloisScTheory.isRatLeDist_7 subalgebraInProof.w hyR hLogLeR_2 hZ1 hHrangeHdist_2 (hsplit ▸ hN) distInProof_13 distMvPolynomial hInrGtEqLtMin hHrangeHdist_4
   obtain ⟨submoduleSubfield_4, supportCoeff_37, hAn, gam_3⟩ := k₄ subalgebraInProof R hSubalgebraEqLeTrans_4 (IsGaloisScTheory.ExpIdentityCarrier_2 R X Xb) extInProof hc1 1 le_rfl hZ1 (IsGaloisScTheory.weierstrassCurve_3 R)
     hHrangeHdist_3 hWeierstrassCurveEqInvLeOneOfOneLe
-  obtain ⟨y2, hAddNeZero_3, h2n, h2InProof_3⟩ := k₄ subalgebraInProof R hSubalgebraEqLeTrans_4 (IsGaloisScTheory.Vright R X Xb) argumentInProof_197 hc2Impl ((subalgebraInProof.x ^ 10).toNNReal) algebraMapInProof_148 aevalInProof_85
+  obtain ⟨y2, argumentInProof_401, h2n, h2InProof_3⟩ := k₄ subalgebraInProof R hSubalgebraEqLeTrans_4 (IsGaloisScTheory.Vright R X Xb) argumentInProof_197 hc2Impl ((subalgebraInProof.x ^ 10).toNNReal) algebraMapInProof_148 aevalInProof_85
     (IsGaloisScTheory.weierstrassCurve_3 R) hHrangeHdist_3 hWeierstrassCurveEqInvLeOneOfOneLe
   refine ⟨u, submoduleSubfield_4, y2, ⟨?_, ?_, ?_⟩, ⟨?_, hAn, ?_⟩, ⟨?_, h2n, h2InProof_3⟩⟩
   · refine ZeroFreeHalfPlane.Field.Ext.IsRat.mono hSpecEqFromSpec hrange ?_
@@ -90,6 +90,6 @@ theorem SubalgebraGamPrimitiveElementData.exists_isRat_approximations (hH : Zero
   · rw [hsplit]; exact le_trans hud hdist
   · exact supportCoeff_37
   · rw [one_smul] at gam_3; exact gam_3
-  · exact hAddNeZero_3
+  · exact argumentInProof_401
 
 end ArtinLSeries

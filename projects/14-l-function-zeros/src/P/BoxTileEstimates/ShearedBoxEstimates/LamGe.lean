@@ -81,7 +81,7 @@ theorem boxGt_3 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
   set matrixMorGt : ∀ α, FamImpl w (ZMod (Q α)) := fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl with hJInvIdentity
   set X : MixedSampleSpace → Box Q := fun o => zMod_2 (B' o) (Z o) with hDerivativeIdentity_3
   have hX : IsUniformLocal X := FamilyOperations.comapGt boxGtZMod (pairVariables B' Z) hBZ
-  set Y : MixedSampleSpace → Box Q := fun o => e.mvPolynomialDvdAeval u (X o) with differentiableOnBall_3
+  set Y : MixedSampleSpace → Box Q := fun o => e.boxShearEquiv u (X o) with differentiableOnBall_3
   have hY : IsUniformLocal Y := FamilyOperations.comapGt (e.submoduleCondition_3 u) X hX
   have hU : ∀ α, IsUniformLocal fun o => Y o α := fun α => (iffCardSubmoduleIndep.mp hY).1 α
   have submoduleZMod_124 : (famBox e matrixMorGt u).Y X = ArtinLSeries.BoxNeZeroTheory_2.sumIdentity_5 (Finset.univ : Finset σ).toList (fun α => (matrixMorGt α).Y (fun o => Y o α)) := rfl

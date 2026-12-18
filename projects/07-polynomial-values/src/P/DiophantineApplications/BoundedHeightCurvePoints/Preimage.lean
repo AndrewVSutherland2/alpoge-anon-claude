@@ -132,11 +132,11 @@ theorem algebraMapMembership_29 (c : ℚ) : algebraMap ℚ (RatFunc ℚ) c ∈ v
 
 theorem valuationLtOne_187 (hδ : δ RatFunc.X = 1) {f : RatFunc ℚ} (hf : f ∈ valuationSubringRatFunc_3) :
     valuationSubringRatFunc_3.valuation (δ f) < 1 := by
-  rcases eq_or_ne f 0 with rfl | rEqZero
+  rcases eq_or_ne f 0 with rfl | argumentInProof_438
   · simp
   have hc := algebraMapMembership_29
-  have hnum : f.num ≠ 0 := RatFunc.num_ne_zero rEqZero
-  have differentiableOnEqExp : RatFunc.X * δ f / f ∈ valuationSubringRatFunc_3 := by
+  have hnum : f.num ≠ 0 := RatFunc.num_ne_zero argumentInProof_438
+  have argumentInProof_397 : RatFunc.X * δ f / f ∈ valuationSubringRatFunc_3 := by
     have hsplit : f = aeval RatFunc.X f.num / aeval RatFunc.X f.denom := by
       conv_lhs => rw [← RatFunc.num_div_denom f]
       rw [algebraMapEqAeval_33, algebraMapEqAeval_33]
@@ -159,7 +159,7 @@ theorem valuationLtOne_187 (hδ : δ RatFunc.X = 1) {f : RatFunc ℚ} (hf : f �
     (valuationSubringRatFunc_3.valuation.one_lt_val_iff hClosedBallMembership).mp oneLtValuation_9
   rw [heq, map_mul, map_mul]
   refine lt_of_le_of_lt (mul_le_of_le_one_left' ?_) hAlgebraMapIdentity_42
-  exact mul_le_one' ((valuationSubringRatFunc_3.valuation_le_one_iff _).mpr differentiableOnEqExp) ((valuationSubringRatFunc_3.valuation_le_one_iff _).mpr hf)
+  exact mul_le_one' ((valuationSubringRatFunc_3.valuation_le_one_iff _).mpr argumentInProof_397) ((valuationSubringRatFunc_3.valuation_le_one_iff _).mpr hf)
 
 section Embedding
 variable {k F : Type} [Field k] [Field F] [Algebra k F]

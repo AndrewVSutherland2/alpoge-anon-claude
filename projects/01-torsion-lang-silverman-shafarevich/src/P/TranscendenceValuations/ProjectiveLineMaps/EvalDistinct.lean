@@ -124,16 +124,16 @@ theorem evalDistinct_5 {m : ℕ} {evalDistinct_39 evalDistinct_40 : L[X][X]} (h1
     omega
   intro x hx
   obtain ⟨hx1, hx2⟩ := hx
-  obtain ⟨pairIdentity, rEqZero⟩ : ∃ pairIdentity : L[X], pairIdentity = ringHomBound evalDistinct_39 x := ⟨_, rfl⟩
-  have hPairIdentityDistinct_2 : pairIdentity ≠ 0 := rEqZero ▸ C.submoduleNeZero h1 x
+  obtain ⟨pairIdentity, argumentInProof_438⟩ : ∃ pairIdentity : L[X], pairIdentity = ringHomBound evalDistinct_39 x := ⟨_, rfl⟩
+  have hPairIdentityDistinct_2 : pairIdentity ≠ 0 := argumentInProof_438 ▸ C.submoduleNeZero h1 x
   obtain ⟨S1, hPts_2⟩ : ∃ S1 : Finset L, S1 = pts evalDistinct_39 x := ⟨_, rfl⟩
   have hS1 : ∀ y, y ∈ S1 ↔ pairIdentity.eval y = 0 := fun y => by
-    rw [hPts_2, rEqZero]
+    rw [hPts_2, argumentInProof_438]
     unfold pts
-    rw [Multiset.mem_toFinset, mem_roots (rEqZero ▸ hPairIdentityDistinct_2), IsRoot.def]
+    rw [Multiset.mem_toFinset, mem_roots (argumentInProof_438 ▸ hPairIdentityDistinct_2), IsRoot.def]
   have hcard1 : S1.card = natDegreeInProof_2 evalDistinct_39 := hPts_2 ▸ hx1
   obtain ⟨-, hfac1⟩ := C.natDegreeEqCard_9 hPairIdentityDistinct_2 hS1
-    (by rw [hcard1, rEqZero]; unfold ringHomBound; exact natDegree_map_le)
+    (by rw [hcard1, argumentInProof_438]; unfold ringHomBound; exact natDegree_map_le)
   obtain ⟨g, hg⟩ : ∃ g : L → L[X], ∀ y, g y = ringHomBound (Bivariate.swap evalDistinct_40) y := ⟨_, fun _ => rfl⟩
   have hgne : ∀ y, g y ≠ 0 := fun y => (hg y) ▸ C.submoduleNeZero (C.bivariateIffSubmodule.mpr h2) y
   obtain ⟨S2Impl, hPtsBivariate⟩ : ∃ S2Impl : L → Finset L, ∀ y, S2Impl y = pts (Bivariate.swap evalDistinct_40) y :=
@@ -153,7 +153,7 @@ theorem evalDistinct_5 {m : ℕ} {evalDistinct_39 evalDistinct_40 : L[X][X]} (h1
   have hc : (evalRingHom x).comp (Polynomial.C : L →+* L[X]) = RingHom.id L :=
     RingHom.ext fun a => by simp
   have hF' : F.map (Polynomial.mapRingHom (evalRingHom x)) = pairIdentity.map Polynomial.C := by
-    rw [hArgIdentity, rEqZero]
+    rw [hArgIdentity, argumentInProof_438]
     unfold ringHomBound
     rw [Polynomial.map_map, Polynomial.map_map]
     congr 1

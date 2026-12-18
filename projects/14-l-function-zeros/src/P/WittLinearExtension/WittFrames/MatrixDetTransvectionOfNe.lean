@@ -3,7 +3,7 @@ module
 public import P.WittLinearExtension.WittFrames.MatrixDetCondition
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.TendstoNhdsUniqueLeAntisymm
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
-public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
+public import P.CellFunctionalCalculus.CellStabilisers.SystemEndAlgebra
 public import P.Framework.SubmoduleSystems.MeasuredSystems.FiniteMassSubmoduleSystemSub
 public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 
@@ -52,6 +52,6 @@ theorem matrixDetTransvectionOfNe : MatrixTransvectionCondition := by
   have hp := hξ.pull Z _ (L i) (x i) hZImpl hE (hL i)
   rw [matrixIdentity_504] at hp
   rw [hidImpl]
-  convert PrimePowerModules.CondSuccCondition.reflImpl (ξ Z (L i * Matrix.transvection a b (c : WittVectorSubfieldCarrier p)) (x i)) hε.le using 2
+  convert PrimePowerModules.ShiftClose.reflImpl (ξ Z (L i * Matrix.transvection a b (c : WittVectorSubfieldCarrier p)) (x i)) hε.le using 2
 
 end ArtinLSeries.WittLinearExtension.ModuleRealization.FramesImpl

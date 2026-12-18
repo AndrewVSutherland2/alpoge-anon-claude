@@ -373,7 +373,7 @@ theorem comapIdentityEqSubring (D : Dt) (γ : memPts D.n) (y : MatrixMvPolynomia
 
 theorem mvPolynomialIdentity_406 {D : Dt} {s : DepTauCardDepData} {l : ℕ} {H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l} {𝒬 : Finset (MvPolynomial (Fin s.N) ℤ)}
     {E₀ : Matrix (Fin s.N) (Fin D.n) ℂ} (hL : s.L = H.L) (hInv : IsAlgebraicInlIdentityCondition H 𝒬) (hLinearIndependentGt : Frame s D.y₀ E₀)
-    {Q : MvPolynomial (Fin s.N) ℤ} (hQ : Q ∈ 𝒬) (γ : memPts D.n) (hA : ArithmeticActionCondition_2 D.L D.y₀ γ) (h3 : expSym 3 γ.1 1) :
+    {Q : MvPolynomial (Fin s.N) ℤ} (hQ : Q ∈ 𝒬) (γ : memPts D.n) (hA : IsAut D.L D.y₀ γ) (h3 : expSym 3 γ.1 1) :
     mvPolynomialInProof_916 (AutomorphicForms.adjoinEqA D γ) (mvPolynomialInProof_916 E₀ (map (Int.castRingHom ℂ) Q)) = mvPolynomialInProof_916 E₀ (map (Int.castRingHom ℂ) Q) := by
   obtain ⟨hrk, hMulIdentity_16, hkerImpl, -⟩ := hLinearIndependentGt
   obtain ⟨⟨c, hc⟩, ⟨S, hS⟩, -⟩ := hInv

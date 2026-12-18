@@ -56,7 +56,7 @@ theorem jLtExp {β₀ η h : ℝ} {n : ℕ} {g : ℤ → ℕ} (hg : BoundedWindo
     linarith
   have formHeightInProof_9 : 0 < μ / h := div_pos hμ hh
   have hLogLeLx : Real.log (μ / h) = x * η := by rw [hx]; field_simp
-  have hAlgebraMapNeZero : 0 < Real.log (μ / h) := by rw [hLogLeLx]; exact mul_pos hx0 hη
+  have argumentInProof_405 : 0 < Real.log (μ / h) := by rw [hLogLeLx]; exact mul_pos hx0 hη
   have hl1Impl : Real.log (μ / h) ≤ β₀ := by
     have := mul_le_mul_of_nonneg_right hx1 hη.le
     rw [hLogLeLx]
@@ -65,7 +65,7 @@ theorem jLtExp {β₀ η h : ℝ} {n : ℕ} {g : ℤ → ℕ} (hg : BoundedWindo
   refine ⟨by omega, ?_, ?_⟩
   · have h1 : 1 < μ / h := by
       rw [← he, ← Real.exp_zero]
-      exact Real.exp_lt_exp.2 hAlgebraMapNeZero
+      exact Real.exp_lt_exp.2 argumentInProof_405
     exact (one_lt_div hh).1 h1
   · have h1 : μ / h ≤ Real.exp β₀ := by
       rw [← he]

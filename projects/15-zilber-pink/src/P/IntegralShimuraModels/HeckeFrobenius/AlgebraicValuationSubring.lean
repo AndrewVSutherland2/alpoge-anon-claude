@@ -213,7 +213,7 @@ theorem placeInlInr : SubringCoprimeCondition := by
   obtain ⟨S₀, rfl⟩ : ∃ S : Fin r → algebraicValuationSubring V, S₀ = fun b => jW V (S b) := ⟨fun b => ⟨⟨_, (h b).2.2.2.1⟩, (h b).2.2.1⟩, rfl⟩
   have p1 : p - 1 ≠ 0 := Nat.sub_ne_zero_of_lt hp.one_lt
   have l : V.valuation π < 1 := (pow_lt_one_iff_of_nonneg zero_le' p1).1 (by rwa [← map_pow, hπ, Valuation.map_neg])
-  have hAlgebraMapNeZero_2 : π ≠ 0 := by rintro rfl; simp [p1, hp.ne_zero] at hπ
+  have argumentInProof_406 : π ≠ 0 := by rintro rfl; simp [p1, hp.ne_zero] at hπ
   obtain ⟨π, rfl⟩ : ∃ w, π = jW V w := ⟨⟨⟨π, mem_algebraicClosure_iff.2 (.of_pow (Nat.pos_of_ne_zero p1)
     (hπ ▸ (isAlgebraic_nat p).neg))⟩, (V.valuation_le_one_iff π).1 l.le⟩, rfl⟩
   replace hπ : π ^ (p - 1) = -p := injectiveInProof_93 (by simpa using hπ)
@@ -261,7 +261,7 @@ theorem placeInlInr : SubringCoprimeCondition := by
   have i : ε (q F) = _ := (hε F).trans (congrArg g (funext i : _ = Pi.ringHom f _ + Pi.ringHom f π * (Pi.ringHom f _ + Pi.ringHom f t * m)))
   simp only [map_add, map_mul g, hg] at i
   have a : (ε (q F) - jW V (constantCoeff F)) / jW V π - jW V (∑ c, coeff (.single c 1) F * S₀ c) = jW V t * g m := by
-    rw [i, add_sub_cancel_left, mul_div_cancel_left₀ _ hAlgebraMapNeZero_2, add_sub_cancel_left]
+    rw [i, add_sub_cancel_left, mul_div_cancel_left₀ _ argumentInProof_406, add_sub_cancel_left]
   have w : ∀ a, jW V a ∈ AlgebraicNumbersImpl := fun a => a.1.2
   have b : jW V t * g m ∈ AlgebraicNumbersImpl := a ▸ sub_mem (div_mem (sub_mem k (w _)) (w _)) (w _)
   simp only [map_sum, map_mul] at a

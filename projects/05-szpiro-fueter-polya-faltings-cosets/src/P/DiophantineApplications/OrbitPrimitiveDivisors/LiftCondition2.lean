@@ -78,25 +78,25 @@ private theorem notSupportedCondition {d : ℕ} (f : FormMvPolynomialHomogeneous
     Polynomial.eval_one, map_one] at key
   exact lt_irrefl _ key
 
-private theorem finsuppBound {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) :
+private theorem finsuppBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) :
     2 * ((3 * g + 3) * (G (G (G g)) + 1)) * G (G (G g)) ≤ G^[8] g := by
   have h3 : G (G (G g)) ≤ G^[3] g := le_rfl
   have hc : ∀ j, 2 ≤ j → 3 ≤ G^[j] g := fun j hj =>
     le_trans (by norm_num) (hG.up (hG.powBoundInProof_7 g) hj)
-  have h4 : 3 * g ≤ G^[4] g := hG.mulLeMax (hc 3 (by norm_num)) (hG.bLePow 3 g)
-  have h5 : 3 * g + 3 ≤ G^[5] g := hG.add_memInProof h4 (hc 4 (by norm_num))
+  have h4 : 3 * g ≤ G^[4] g := hG.mul_le_iterate_succ (hc 3 (by norm_num)) (hG.le_iterate 3 g)
+  have h5 : 3 * g + 3 ≤ G^[5] g := hG.add_le_iterate_succ h4 (hc 4 (by norm_num))
   have h5' : G (G (G g)) + 1 ≤ G^[5] g :=
-    hG.add_memInProof (hG.up h3 (by norm_num)) (le_trans (by norm_num) (hc 4 (by norm_num)))
+    hG.add_le_iterate_succ (hG.up h3 (by norm_num)) (le_trans (by norm_num) (hc 4 (by norm_num)))
   have h7 : 2 * ((3 * g + 3) * (G (G (G g)) + 1)) ≤ G^[7] g :=
-    hG.mulLeMax (le_trans (by norm_num) (hc 6 (by norm_num))) (hG.mulLeMax h5 h5')
-  exact hG.mulLeMax h7 (hG.up h3 (by norm_num))
+    hG.mul_le_iterate_succ (le_trans (by norm_num) (hc 6 (by norm_num))) (hG.mul_le_iterate_succ h5 h5')
+  exact hG.mul_le_iterate_succ h7 (hG.up h3 (by norm_num))
 
 theorem liftCondition_84 : LiftCondition_140 := by
   intro G G' hL hBad hNe hCardBound_14 hDiv hDerivativeIdentity_7 evenIffTwoDvd g F _ _ d f β i P hd hf hβ hi hP
   classical
   have hG := hL.1
-  have hFInProof : G g ≤ G (G g) := (hG.valuationStrictBound_2 _).le
-  have hHvalid : G (G g) ≤ G (G (G g)) := (hG.valuationStrictBound_2 _).le
+  have hFInProof : G g ≤ G (G g) := (hG.lt_apply _).le
+  have hHvalid : G (G g) ≤ G (G (G g)) := (hG.lt_apply _).le
   have hT : ∀ s ≤ i, OpensCondition (G g) (pNeTotalDegree (f.mvPolynomialInProof_110 β s)) ∧
       OpensCondition (G g) (pNeTotalDegree (f.mvPolynomialInProof_90 s 1)) := fun s hs =>
     hCardBound_14 g F d f β s hf hβ (hs.trans hi)

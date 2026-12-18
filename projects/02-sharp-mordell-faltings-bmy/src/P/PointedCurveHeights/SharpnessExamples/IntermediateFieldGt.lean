@@ -44,14 +44,14 @@ theorem oneLeHahnSeries {f : k⸨X⸩} (hf : ∀ n : ℤ, n ≤ 0 → f.coeff n 
 
 theorem coeffEqZero_62 {f g : k⸨X⸩} (hf : f = 0 ∨ 1 ≤ f.order) (hg : 0 ≤ g.order) :
     (f * g).coeff 0 = 0 := by
-  by_cases rEqZero : f = 0
-  · simp [rEqZero]
+  by_cases argumentInProof_438 : f = 0
+  · simp [argumentInProof_438]
   by_cases hg0 : g = 0
   · simp [hg0]
   apply HahnSeries.coeff_eq_zero_of_lt_order
-  rw [HahnSeries.order_mul rEqZero hg0]
+  rw [HahnSeries.order_mul argumentInProof_438 hg0]
   rcases hf with h | h
-  · exact absurd h rEqZero
+  · exact absurd h argumentInProof_438
   · omega
 
 theorem algebraMapEqC_2 (c : k) : (algebraMap k k⸨X⸩ c).coeff 0 = c := by

@@ -6,7 +6,7 @@ namespace Arithmetic.AbcPolynomialMethod
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.Ultralimits.BoundedDegreeCondition RadialMetricAction E E.LeFloorIffPrimesTheory E.WidthExponentTheory
 
 theorem containsSpecialLinearMax {n : ℕ} {J t : ℝ} (hT : 10 ^ 6 * ((maxInProof_2 2000 n : ℝ) + 1) ^ 3 ≤ t) (hJImpl : t ^ (maxInProof_5 n * 530) ≤ J)
-    (differentiableOnEqExp : Real.log J ≤ t) : IsAdmissibleScale n (maxInProof_5 n) (maxInProof_5 n * 530) 2000 J t := by
+    (argumentInProof_397 : Real.log J ≤ t) : IsAdmissibleScale n (maxInProof_5 n) (maxInProof_5 n * 530) 2000 J t := by
   have m0 : (0 : ℝ) ≤ maxInProof_2 2000 n := Nat.cast_nonneg _
   have m1 : (n : ℝ) ≤ maxInProof_2 2000 n := Nat.cast_le.2 (le_trans (le_max_left n 10) (le_max_left _ _))
   have prodEqMul : 2000 ≤ maxInProof_2 2000 n := le_max_right _ _
@@ -22,8 +22,8 @@ theorem containsSpecialLinearMax {n : ℕ} {J t : ℝ} (hT : 10 ^ 6 * ((maxInPro
           le_mul_of_one_le_right (Nat.cast_nonneg _) one
       _ = Real.log (t ^ (maxInProof_5 n * 530)) := (Real.log_pow _ _).symm
       _ ≤ Real.log J := Real.log_le_log (by positivity) hC
-      _ ≤ t := differentiableOnEqExp
-  exact ⟨differentiableOnEqExp, by linarith, by unfold maxInProof_5; omega, ⟨MvPolynomialTotalDegreeCondition, by linarith, by nlinarith⟩, hC,
+      _ ≤ t := argumentInProof_397
+  exact ⟨argumentInProof_397, by linarith, by unfold maxInProof_5; omega, ⟨MvPolynomialTotalDegreeCondition, by linarith, by nlinarith⟩, hC,
     finrankEqSubmodule _ (by unfold maxInProof_5; omega)⟩
 
 theorem logLeT_2 {n K : ℕ} {J t : ℝ} (hn : 0 < n) (hT : 10 ^ 6 * ((maxInProof_2 2000 n : ℝ) + 1) ^ 3 ≤ t) (hJImpl : t ^ K ≤ J)

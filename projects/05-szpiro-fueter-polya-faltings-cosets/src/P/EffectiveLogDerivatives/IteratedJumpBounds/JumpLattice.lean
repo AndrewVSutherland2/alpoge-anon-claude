@@ -37,7 +37,7 @@ theorem jumpLattice : ArithmeticVariantsCondition_54 := by
   have fd := h₂.liftInProof_3 1 fun _ h => ModelProximityRelations.liftCondition_28 UniformlyEncardCondition.baseChangeToAffine _ _ h (tr.at h₂ 1)
   have pf := h₂.liftInProof_3 3 fun _ h => ModelProximityRelations.liftCondition_16 ModelProximityRelations.etaleLamElim _ _ h (ws.at h₂ 3) (boundedDegreePolynomial.at h₂ 3)
     (fd.at h₂ 3) (aevalMemSubmodule.at h₂ 3)
-  have top : ChainLiftValidData (jump^[3] G) fun G' => ModelProximityRelations.IdealMvPolynomialCondition_22 G' fun _ => True := pf.next h₂
+  have top : HoldsAbove (jump^[3] G) fun G' => ModelProximityRelations.IdealMvPolynomialCondition_22 G' fun _ => True := pf.next h₂
   simpa only [← Function.iterate_add_apply] using jumpInProof_4 (h₀.valuationConditionEffectiveForm 3) top 5
 
 end Arithmetic.Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory

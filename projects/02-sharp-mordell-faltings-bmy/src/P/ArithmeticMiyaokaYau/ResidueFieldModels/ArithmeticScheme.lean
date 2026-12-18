@@ -251,7 +251,7 @@ theorem rangeEqIdeal : ArithmeticAllDegreesFormCondition_14 := by
     rw [(hc _).2] at h1
     rw [hInfinitePlaceEqFinrank]
     exact hMem_31 E C'.field withTopInProof_5 K X d₁ hadj1 hx1 hField_11 F n SubgroupIndexCondition σ m _ (i t₀) hm2Impl hxt hRangeIdentity_23 h1
-  have differentiableOnEqExp : ∀ v : FinitePlace E, (γ' v).det ≠ 0 ∧ ∀ i' (v' : AbsoluteValue AlgebraicClosureCarrier ℝ)
+  have argumentInProof_397 : ∀ v : FinitePlace E, (γ' v).det ≠ 0 ∧ ∀ i' (v' : AbsoluteValue AlgebraicClosureCarrier ℝ)
       (V : ValuationSubring K), (∀ a : E, v' (up a) = v a) → AlgebraMapIntermediateFieldCondition V v' →
         ArithmeticCondition_73 X V m (∑ j, up (γ' v i' j) • algebraMap C'.field K (s j * c)) := by
     intro v
@@ -266,7 +266,7 @@ theorem rangeEqIdeal : ArithmeticAllDegreesFormCondition_14 := by
     (fun a ha => by
       obtain ⟨b, hb⟩ := ha
       exact ⟨algebraMap F E b, by rw [hupImpl]; exact hb⟩)
-    hd hToNatIdentity ((hField_7 X.x).2 hx0) absoluteValueInProof_14 (fun j => hRationalPointEqCommutes E _ (hAlgebraMapMemSubfield _)) hFieldIdentity_2 hsspan hENNRealGt differentiableOnEqExp
+    hd hToNatIdentity ((hField_7 X.x).2 hx0) absoluteValueInProof_14 (fun j => hRationalPointEqCommutes E _ (hAlgebraMapMemSubfield _)) hFieldIdentity_2 hsspan hENNRealGt argumentInProof_397
     hfinite
   rw [hsum] at key
   refine key.trans ?_

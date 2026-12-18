@@ -72,11 +72,11 @@ theorem algebraMapLog_2 (hX : IsUniformLocal fun o i => X i o) {submoduleSubfiel
     have h1 : dist y (D.adjoinMembershipZMod X) ≤ 2 * E + 30 * δ := distInProof_13
     linarith [dist_triangle y (D.adjoinMembershipZMod X) ŷ]
   have hAlgebraMapLeT : 0 ≤ w.algebraMapInProof := by linarith [w.algebraMapInProof_5.hundred]
-  have differentiableOnEqExp : 0 ≤ Real.log (100 * R / δ) :=
+  have argumentInProof_397 : 0 ≤ Real.log (100 * R / δ) :=
     Real.log_nonneg (by rw [le_div_iff₀ hδ]; nlinarith)
   have hB' : 0 ≤ 2 * B + 2 * B₁ + 100 * w.algebraMapInProof * R * Real.log (100 * R / δ) := by
     have : 0 ≤ 100 * w.algebraMapInProof * R * Real.log (100 * R / δ) := by
-      have := mul_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 100) hAlgebraMapLeT) (by linarith : (0:ℝ) ≤ R)) differentiableOnEqExp
+      have := mul_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 100) hAlgebraMapLeT) (by linarith : (0:ℝ) ≤ R)) argumentInProof_397
       exact this
     linarith
   have hwt : ∀ p : valuationSubringInProof L, 0 ≤ w.logCard p := fun p =>

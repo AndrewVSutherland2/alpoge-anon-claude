@@ -203,11 +203,11 @@ theorem toRingHomIdentity (u : ValuationSubringIdealCondition_2 k) (hu : u = exi
   obtain ⟨g0Impl, hSplittingField, hRatFunc_15⟩ := isAlgebraicGtCoord u hu x
   obtain ⟨G, hG⟩ := Polynomial.map_surjective castAddEqEval hsurj g0Impl
   have hDetIdentityDistinct : G ≠ 0 := by rintro rfl; exact hSplittingField (by simp [← hG])
-  have hEvalNeZero : aeval x (G.map ψ) = 0 := by
+  have argumentInProof_412 : aeval x (G.map ψ) = 0 := by
     rw [← Polynomial.map_map, hG, aeval_def, eval₂_map]; exact hRatFunc_15
   have hc : G.content ≠ 0 := fun h => hDetIdentityDistinct (Polynomial.content_eq_zero_iff.mp h)
   have hAevalIdentity_72 : aeval x (G.primPart.map ψ) = 0 := by
-    have h := hEvalNeZero
+    have h := argumentInProof_412
     rw [Polynomial.eq_C_content_mul_primPart G, Polynomial.map_mul, Polynomial.map_C, aeval_mul,
       aeval_C] at h
     refine (mul_eq_zero.mp h).resolve_left ?_

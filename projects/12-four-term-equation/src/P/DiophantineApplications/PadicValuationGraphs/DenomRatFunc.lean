@@ -1,4 +1,4 @@
-import P.DiophantineApplications.PadicValuationGraphs.Complex
+import P.DiophantineApplications.PadicValuationGraphs.IsApproximateDerivation
 
 noncomputable section
 
@@ -805,7 +805,7 @@ theorem matrixIdentityLeMul_3 {p : ℕ} [Fact p.Prime] (l : intermediateFieldInP
   simpa using logBound_554 s k 0 _ _ he hp0 hb
 
 theorem matrixIdentity_1300 (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (hl : IntermediateFieldMaxCondition p l) (b : intermediateFieldInProof_13 p) (s : ℝ)
-    (k : ℤ) : IsHomogeneousSubalgebraCondition p (valuationStrictBound b true s k) (matrixIdentity_10 l b) :=
+    (k : ℤ) : IsApproximateDerivation p (valuationStrictBound b true s k) (matrixIdentity_10 l b) :=
   ⟨matrixIdentityLeMax l hl b s k, matrixIdentityLeMul_6 l hl b s k, matrixIdentityLeMul_3 l hl b s k⟩
 
 theorem normLeMax_11 {p : ℕ} [Fact p.Prime] (x y : intermediateFieldInProof_13 p) : ‖x + y‖ ≤ max ‖x‖ ‖y‖ :=
@@ -1317,15 +1317,15 @@ theorem mulEqAdd_167 (x y : ℝ) (k j : ℤ) : mk x k * mk y j = mk (x + y) (k +
 theorem unfoldWithZeroEq_2 (x : ℝ) (k : ℤ) : (mk x k)⁻¹ = mk (-x) (-k) := by
   unfold mk; rw [← WithZero.coe_inv, ← ofAdd_neg]; rfl
 
-theorem xIdentity_158 (x : ℝ) (k : ℤ) : logLeNatAbs (mk x k) = x := by
-  simp [logLeNatAbs, mk]
+theorem xIdentity_158 (x : ℝ) (k : ℤ) : logSize (mk x k) = x := by
+  simp [logSize, mk]
 
-theorem primrecSuccIdentity_61 (x : ℝ) (k : ℤ) : primrecSucc (mk x k) = -k := by
-  simp [primrecSucc, mk]
+theorem primrecSuccIdentity_61 (x : ℝ) (k : ℤ) : ord (mk x k) = -k := by
+  simp [ord, mk]
 
-theorem valueEqZero_1171 : logLeNatAbs 0 = 0 := by simp [logLeNatAbs]
+theorem valueEqZero_1171 : logSize 0 = 0 := by simp [logSize]
 
-theorem primrecSuccEqZero_112 : primrecSucc 0 = 0 := by simp [primrecSucc]
+theorem primrecSuccEqZero_112 : ord 0 = 0 := by simp [ord]
 
 theorem existsWithZeroNeZeroIffExists (γ : Γ) (h : γ ≠ 0) : ∃ x k, γ = mk x k := by
   obtain ⟨m, rfl⟩ := WithZero.ne_zero_iff_exists.mp h
@@ -1338,14 +1338,14 @@ theorem iffUnfoldWithZero (x y : ℝ) (k j : ℤ) :
 theorem uniformConditionEq_6 : (1 : Γ) = mk 0 0 := rfl
 
 theorem subIdentity_341 (γ δ : Γ) (hγ : γ ≠ 0) (hδ : δ ≠ 0) :
-    logLeNatAbs (γ / δ) = logLeNatAbs γ - logLeNatAbs δ := by
+    logSize (γ / δ) = logSize γ - logSize δ := by
   obtain ⟨x, k, rfl⟩ := existsWithZeroNeZeroIffExists γ hγ
   obtain ⟨y, j, rfl⟩ := existsWithZeroNeZeroIffExists δ hδ
   rw [div_eq_mul_inv, unfoldWithZeroEq_2, mulEqAdd_167]
   simp only [xIdentity_158]; ring
 
 theorem primrecSuccIdentity_43 (γ δ : Γ) (hγ : γ ≠ 0) (hδ : δ ≠ 0) :
-    primrecSucc (γ / δ) = primrecSucc γ - primrecSucc δ := by
+    ord (γ / δ) = ord γ - ord δ := by
   obtain ⟨x, k, rfl⟩ := existsWithZeroNeZeroIffExists γ hγ
   obtain ⟨y, j, rfl⟩ := existsWithZeroNeZeroIffExists δ hδ
   rw [div_eq_mul_inv, unfoldWithZeroEq_2, mulEqAdd_167]
@@ -1364,8 +1364,8 @@ theorem algebraMapIdentity_582 {p : ℕ} [Fact p.Prime] (v : Valuation (hcoordEa
     exact RatFunc.denom_ne_zero g
 
 theorem subIdentityEq_2 {p : ℕ} [Fact p.Prime] (v w : Valuation (hcoordEachInl p) Γ)
-    (h : ∀ P, logLeNatAbs (v (algebraMap (intermediateFieldInProof_13 p)[X] (hcoordEachInl p) P)) = logLeNatAbs (w (algebraMap (intermediateFieldInProof_13 p)[X] (hcoordEachInl p) P)))
-    (g : hcoordEachInl p) : logLeNatAbs (v g) = logLeNatAbs (w g) := by
+    (h : ∀ P, logSize (v (algebraMap (intermediateFieldInProof_13 p)[X] (hcoordEachInl p) P)) = logSize (w (algebraMap (intermediateFieldInProof_13 p)[X] (hcoordEachInl p) P)))
+    (g : hcoordEachInl p) : logSize (v g) = logSize (w g) := by
   by_cases hg : g = 0
   · simp [hg]
   obtain ⟨hvImpl, hv1, hv2Impl⟩ := algebraMapIdentity_582 v g hg
@@ -1373,7 +1373,7 @@ theorem subIdentityEq_2 {p : ℕ} [Fact p.Prime] (v w : Valuation (hcoordEachInl
   rw [hvImpl, hw, subIdentity_341 _ _ hv1 hv2Impl, subIdentity_341 _ _ hw1 hw2Impl, h, h]
 
 theorem primrecSuccEqZero_19 {p : ℕ} [Fact p.Prime] (v : Valuation (hcoordEachInl p) Γ)
-    (h : ∀ P, primrecSucc (v (algebraMap (intermediateFieldInProof_13 p)[X] (hcoordEachInl p) P)) = 0) (g : hcoordEachInl p) : primrecSucc (v g) = 0 := by
+    (h : ∀ P, ord (v (algebraMap (intermediateFieldInProof_13 p)[X] (hcoordEachInl p) P)) = 0) (g : hcoordEachInl p) : ord (v g) = 0 := by
   by_cases hg : g = 0
   · simp [hg, primrecSuccEqZero_112]
   obtain ⟨hvImpl, hv1, hv2Impl⟩ := algebraMapIdentity_582 v g hg
@@ -1410,7 +1410,7 @@ theorem logBound_476 {p : ℕ} [Fact p.Prime] (a : intermediateFieldInProof_13 p
 
 theorem logBound_546 {p : ℕ} [Fact p.Prime] (a : intermediateFieldInProof_13 p) (s : ℝ) (k : ℤ) (P : (intermediateFieldInProof_13 p)[X])
     (n : ℕ) (hn : n ∈ (ex a P).support) :
-    Real.log ‖(ex a P).coeff n‖ + n * s ≤ logLeNatAbs (inrLeValuation a true s k P) := by
+    Real.log ‖(ex a P).coeff n‖ + n * s ≤ logSize (inrLeValuation a true s k P) := by
   have hP : P ≠ 0 := by
     rintro rfl; simp [ex] at hn
   obtain ⟨m, -, he⟩ := logIdentity_218 a s k P hP
@@ -1448,11 +1448,11 @@ theorem logLeM_4 {p : ℕ} [Fact p.Prime] (Q : (intermediateFieldInProof_13 p)[X
 
 theorem genIntermediateFieldEq_2 {p : ℕ} [Fact p.Prime] (a b : intermediateFieldInProof_13 p) (s : ℝ) (k : ℤ)
     (hb : ‖b - a‖ ≤ Real.exp s) (P : (intermediateFieldInProof_13 p)[X]) :
-    logLeNatAbs (inrLeValuation b true s k P) = logLeNatAbs (inrLeValuation a true s 0 P) := by
+    logSize (inrLeValuation b true s k P) = logSize (inrLeValuation a true s 0 P) := by
   by_cases hP : P = 0
   · subst hP; rw [intermediateFieldEqZero_4, intermediateFieldEqZero_4]
   have gen : ∀ (c d : intermediateFieldInProof_13 p) (k1Impl k2Impl : ℤ), ‖d - c‖ ≤ Real.exp s →
-      logLeNatAbs (inrLeValuation d true s k1Impl P) ≤ logLeNatAbs (inrLeValuation c true s k2Impl P) := by
+      logSize (inrLeValuation d true s k1Impl P) ≤ logSize (inrLeValuation c true s k2Impl P) := by
     intro c d k1Impl k2Impl hcd
     obtain ⟨n, hn, he⟩ := logIdentity_218 d s k1Impl P hP
     have hex : ex d P = taylor (d - c) (ex c P) := by
@@ -1478,7 +1478,7 @@ theorem algebraMapEqLog_3 {p : ℕ} [Fact p.Prime] (b : intermediateFieldInProof
   rw [algebraMapIdentity_580, algebraMapIdentity_472, logIdentity_165 _ _ _ _ hx]
 
 theorem primrecSuccEqZero_109 {p : ℕ} [Fact p.Prime] (b : intermediateFieldInProof_13 p) (s : ℝ) (k : ℤ) (x : intermediateFieldInProof_13 p) :
-    primrecSucc (valuationStrictBound b true s k (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x)) = 0 := by
+    ord (valuationStrictBound b true s k (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x)) = 0 := by
   by_cases hx : x = 0
   · rw [hx, map_zero, map_zero, primrecSuccEqZero_112]
   rw [algebraMapEqLog_3 _ _ _ _ hx, primrecSuccIdentity_61]; rfl
@@ -1488,14 +1488,14 @@ theorem oneStrictBound_87 {p : ℕ} [Fact p.Prime] (a : intermediateFieldInProof
   have hp0 : (p : intermediateFieldInProof_13 p) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
   have hn : ‖(p : intermediateFieldInProof_13 p)‖ = ‖(p : ℚ_[p])‖ := by
     rw [← map_natCast (algebraMap ℚ_[p] (PadicAlgCl p)) p]; exact PadicAlgCl.norm_extends p _
-  have differentiableOnEqExp : Real.log ‖(p : intermediateFieldInProof_13 p)‖ < 0 :=
+  have argumentInProof_397 : Real.log ‖(p : intermediateFieldInProof_13 p)‖ < 0 :=
     Real.log_neg (norm_pos_iff.mpr hp0) (hn ▸ Padic.norm_p_lt_one)
   rw [← map_natCast (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p)) p, algebraMapEqLog_3 _ _ _ _ hp0,
     uniformConditionEq_6, lt_iff_not_ge, iffUnfoldWithZero]
   rintro (h | ⟨h, -⟩) <;> linarith
 
 theorem primrecSuccEqZero_154 {p : ℕ} [Fact p.Prime] (a : intermediateFieldInProof_13 p) (s : ℝ) (g : hcoordEachInl p) :
-    primrecSucc (valuationStrictBound a true s 0 g) = 0 := by
+    ord (valuationStrictBound a true s 0 g) = 0 := by
   refine primrecSuccEqZero_19 _ (fun P => ?_) g
   rw [algebraMapIdentity_472]
   by_cases hP : P = 0
@@ -1601,7 +1601,7 @@ theorem adjoinLePrimrecSucc {p : ℕ} [Fact p.Prime] (l : intermediateFieldInPro
     ∀ g ∈ Algebra.adjoin (intermediateFieldInProof_13 p) {(RatFunc.X : hcoordEachInl p)},
       D0Impl p g ∈ Algebra.adjoin (intermediateFieldInProof_13 p) {(RatFunc.X : hcoordEachInl p)} ∧
       (∀ b, matrixIdentity_10 l b g ∈ Algebra.adjoin (intermediateFieldInProof_13 p) {(RatFunc.X : hcoordEachInl p)}) ∧
-      ∀ b, 0 ≤ primrecSucc (valuationStrictBound b true s (-1) g) := by
+      ∀ b, 0 ≤ ord (valuationStrictBound b true s (-1) g) := by
   intro g hg
   obtain ⟨P, rfl⟩ := gEqAlgebraMap_3 g hg
   refine ⟨?_, fun b => ?_, fun b => ?_⟩
@@ -1619,10 +1619,10 @@ theorem adjoinLePrimrecSucc {p : ℕ} [Fact p.Prime] (l : intermediateFieldInPro
 theorem logLtPrimrecSucc (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (Z : Finset (intermediateFieldInProof_13 p)) (a c : intermediateFieldInProof_13 p) :
     (∀ d : IntermediateFieldExpCarrier a (Real.log ‖c‖), ‖intermediateFieldInProof_117 Z a (Real.log ‖c‖) d - a‖ ≤ Real.exp (Real.log ‖c‖)) ∧
     valuationStrictBound a true (Real.log ‖c‖) 0 (p : hcoordEachInl p) < 1 ∧
-    (∀ g, primrecSucc (valuationStrictBound a true (Real.log ‖c‖) 0 g) = 0) ∧
+    (∀ g, ord (valuationStrictBound a true (Real.log ‖c‖) 0 g) = 0) ∧
     (∀ (b : intermediateFieldInProof_13 p) (k : ℤ) (g : hcoordEachInl p), ‖b - a‖ ≤ Real.exp (Real.log ‖c‖) →
-      logLeNatAbs (valuationStrictBound b true (Real.log ‖c‖) k g) = logLeNatAbs (valuationStrictBound a true (Real.log ‖c‖) 0 g)) ∧
-    (∀ (b : intermediateFieldInProof_13 p) (k : ℤ) (x : intermediateFieldInProof_13 p), primrecSucc (valuationStrictBound b true (Real.log ‖c‖) k (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x)) = 0) ∧
+      logSize (valuationStrictBound b true (Real.log ‖c‖) k g) = logSize (valuationStrictBound a true (Real.log ‖c‖) 0 g)) ∧
+    (∀ (b : intermediateFieldInProof_13 p) (k : ℤ) (x : intermediateFieldInProof_13 p), ord (valuationStrictBound b true (Real.log ‖c‖) k (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x)) = 0) ∧
     (∀ g, ∃ x : intermediateFieldInProof_13 p, valuationStrictBound a true (Real.log ‖c‖) 0 g =
       valuationStrictBound a true (Real.log ‖c‖) 0 (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x)) ∧
     (∃ s : hcoordEachInl p, (∀ P : (intermediateFieldInProof_13 p)[X], valuationStrictBound a true (Real.log ‖c‖) 0 (Polynomial.aeval s P) =
@@ -1632,7 +1632,7 @@ theorem logLtPrimrecSucc (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_
     (∀ g ∈ Algebra.adjoin (intermediateFieldInProof_13 p) {(RatFunc.X : hcoordEachInl p)},
       D0Impl p g ∈ Algebra.adjoin (intermediateFieldInProof_13 p) {(RatFunc.X : hcoordEachInl p)} ∧
       (∀ b, matrixIdentity_10 l b g ∈ Algebra.adjoin (intermediateFieldInProof_13 p) {(RatFunc.X : hcoordEachInl p)}) ∧
-      ∀ b, 0 ≤ primrecSucc (valuationStrictBound b true (Real.log ‖c‖) (-1) g)) := by
+      ∀ b, 0 ≤ ord (valuationStrictBound b true (Real.log ‖c‖) (-1) g)) := by
   set s := Real.log ‖c‖ with hs
   obtain ⟨ρ, hρ, hLogEqS⟩ : ∃ ρ : intermediateFieldInProof_13 p, ρ ≠ 0 ∧ Real.log ‖ρ‖ = s := by
     by_cases hc : c = 0
@@ -1660,39 +1660,39 @@ theorem iffUnfoldWithZero_3 {x y : ℝ} {k j : ℤ} : mk x k < mk y j ↔ x < y 
   unfold mk
   rw [WithZero.coe_lt_coe, Multiplicative.ofAdd_lt, Prod.Lex.toLex_lt_toLex]
 
-theorem primrecSuccIdentity_52 (x : ℝ) (k : ℤ) : primrecSucc (mk x k) = -k := by
-  unfold primrecSucc; rw [dif_neg (valueNeZero_378 x k)]; rfl
+theorem primrecSuccIdentity_52 (x : ℝ) (k : ℤ) : ord (mk x k) = -k := by
+  unfold ord; rw [dif_neg (valueNeZero_378 x k)]; rfl
 
-theorem xIdentity_231 (x : ℝ) (k : ℤ) : logLeNatAbs (mk x k) = x := by
-  unfold logLeNatAbs; rw [dif_neg (valueNeZero_378 x k)]; rfl
+theorem xIdentity_231 (x : ℝ) (k : ℤ) : logSize (mk x k) = x := by
+  unfold logSize; rw [dif_neg (valueNeZero_378 x k)]; rfl
 
 theorem existsOfLexMultiplicative_2 {γ : Γ} (h : γ ≠ 0) : ∃ x k, γ = mk x k :=
   ⟨(ofLex (Multiplicative.toAdd (WithZero.unzero h))).1,
     (ofLex (Multiplicative.toAdd (WithZero.unzero h))).2, (WithZero.coe_unzero h).symm⟩
 
-theorem primrecSuccEqZero_45 : primrecSucc (0 : Γ) = 0 := by
-  unfold primrecSucc; simp
+theorem primrecSuccEqZero_45 : ord (0 : Γ) = 0 := by
+  unfold ord; simp
 
-theorem primrecSuccEqZero_26 : primrecSucc (1 : Γ) = 0 := by
+theorem primrecSuccEqZero_26 : ord (1 : Γ) = 0 := by
   rw [← oneIdentity_308, primrecSuccIdentity_52]; rfl
 
-theorem primrecSuccIdentity_229 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) : primrecSucc (γ * δ) = primrecSucc γ + primrecSucc δ := by
+theorem primrecSuccIdentity_229 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) : ord (γ * δ) = ord γ + ord δ := by
   obtain ⟨x, k, rfl⟩ := existsOfLexMultiplicative_2 hγ
   obtain ⟨y, j, rfl⟩ := existsOfLexMultiplicative_2 hδ
   rw [mulEqAdd_190, primrecSuccIdentity_52, primrecSuccIdentity_52, primrecSuccIdentity_52]; ring
 
-theorem mulEqAdd_111 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) : logLeNatAbs (γ * δ) = logLeNatAbs γ + logLeNatAbs δ := by
+theorem mulEqAdd_111 {γ δ : Γ} (hγ : γ ≠ 0) (hδ : δ ≠ 0) : logSize (γ * δ) = logSize γ + logSize δ := by
   obtain ⟨x, k, rfl⟩ := existsOfLexMultiplicative_2 hγ
   obtain ⟨y, j, rfl⟩ := existsOfLexMultiplicative_2 hδ
   rw [mulEqAdd_190, xIdentity_231, xIdentity_231, xIdentity_231]
 
-theorem primrecSuccIdentity_35 (γ : Γ) : primrecSucc γ⁻¹ = -primrecSucc γ := by
+theorem primrecSuccIdentity_35 (γ : Γ) : ord γ⁻¹ = -ord γ := by
   by_cases h : γ = 0
   · subst h; rw [inv_zero, primrecSuccEqZero_45]; rfl
   obtain ⟨x, k, rfl⟩ := existsOfLexMultiplicative_2 h
   rw [uniformConditionEq_4, primrecSuccIdentity_52, primrecSuccIdentity_52]
 
-theorem primrecSuccIdentity_221 {γ : Γ} (h : γ ≠ 0) : γ = mk (logLeNatAbs γ) (-primrecSucc γ) := by
+theorem primrecSuccIdentity_221 {γ : Γ} (h : γ ≠ 0) : γ = mk (logSize γ) (-ord γ) := by
   obtain ⟨x, k, rfl⟩ := existsOfLexMultiplicative_2 h
   rw [xIdentity_231, primrecSuccIdentity_52, neg_neg]
 
@@ -1726,7 +1726,7 @@ theorem unfoldSubIdentityEq {p : ℕ} [Fact p.Prime] (b : intermediateFieldInPro
   unfold algebraMapIntermediateField_4; rw [algebraMapIdentity_331, subIdentity_278]
 
 theorem primrecSuccEqZero_17 {p : ℕ} [Fact p.Prime] (b : intermediateFieldInProof_13 p) (s : ℝ) (k : ℤ) (x : intermediateFieldInProof_13 p) :
-    primrecSucc (valuationStrictBound b true s k (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x)) = 0 := by
+    ord (valuationStrictBound b true s k (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x)) = 0 := by
   by_cases hx : x = 0
   · subst hx; rw [map_zero, map_zero, primrecSuccEqZero_45]
   rw [algebraMapEqLog_2 b s k hx, primrecSuccIdentity_52, neg_zero]
@@ -1739,7 +1739,7 @@ theorem algebraMapIdentity_416 {p : ℕ} [Fact p.Prime] (b α : intermediateFiel
   unfold algebraMapIntermediateField_4; rw [algebraMapIdentity_369, ← map_add]; congr 1; rw [C_sub]; ring
 
 theorem primrecSuccEqAlgebraMap_2 {p : ℕ} [Fact p.Prime] (b : intermediateFieldInProof_13 p) (s : ℝ) {k : ℤ} (hk : k ≠ 0)
-    (α : intermediateFieldInProof_13 p) : primrecSucc (valuationStrictBound b true s k (algebraMapIntermediateField_4 α)) =
+    (α : intermediateFieldInProof_13 p) : ord (valuationStrictBound b true s k (algebraMapIntermediateField_4 α)) =
       if valuationStrictBound b true s k (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) (b - α)) < mk s k then -k else 0 := by
   rw [algebraMapIdentity_416 b α]
   split_ifs with h
@@ -1762,7 +1762,7 @@ theorem algebraMapIdentity_583 {p : ℕ} [Fact p.Prime] (P : (intermediateFieldI
   rw [map_mul, map_multiset_prod, Multiset.map_map, algebraMapIdentity_369]; rfl
 
 theorem primrecSuccIdentity_166 {p : ℕ} [Fact p.Prime] (V : Valuation (hcoordEachInl p) Γ) {x y : hcoordEachInl p}
-    (hx : x ≠ 0) (hy : y ≠ 0) : primrecSucc (V (x * y)) = primrecSucc (V x) + primrecSucc (V y) := by
+    (hx : x ≠ 0) (hy : y ≠ 0) : ord (V (x * y)) = ord (V x) + ord (V y) := by
   rw [map_mul]; exact primrecSuccIdentity_229 ((V.ne_zero_iff).mpr hx) ((V.ne_zero_iff).mpr hy)
 
 theorem prodNeZero_12 {p : ℕ} [Fact p.Prime] (M : Multiset (intermediateFieldInProof_13 p)) :
@@ -1770,7 +1770,7 @@ theorem prodNeZero_12 {p : ℕ} [Fact p.Prime] (M : Multiset (intermediateFieldI
   Multiset.prod_ne_zero (by simp [valueNeZero_623])
 
 theorem primrecSuccIdentity_141 {p : ℕ} [Fact p.Prime] (V : Valuation (hcoordEachInl p) Γ) (M : Multiset (intermediateFieldInProof_13 p)) :
-    primrecSucc (V (M.map algebraMapIntermediateField_4).prod) = (M.map fun α => primrecSucc (V (algebraMapIntermediateField_4 α))).sum := by
+    ord (V (M.map algebraMapIntermediateField_4).prod) = (M.map fun α => ord (V (algebraMapIntermediateField_4 α))).sum := by
   induction M using Multiset.induction_on with
   | empty => simp [primrecSuccEqZero_26]
   | cons a M ih =>
@@ -1779,9 +1779,9 @@ theorem primrecSuccIdentity_141 {p : ℕ} [Fact p.Prime] (V : Valuation (hcoordE
     simp
 
 theorem primrecSuccEqNum {p : ℕ} [Fact p.Prime] (V : Valuation (hcoordEachInl p) Γ)
-    (hV : ∀ x : intermediateFieldInProof_13 p, primrecSucc (V (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x)) = 0) (g : hcoordEachInl p) (hg : g ≠ 0) :
-    primrecSucc (V g) = (g.num.roots.map fun α => primrecSucc (V (algebraMapIntermediateField_4 α))).sum -
-      (g.denom.roots.map fun α => primrecSucc (V (algebraMapIntermediateField_4 α))).sum := by
+    (hV : ∀ x : intermediateFieldInProof_13 p, ord (V (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x)) = 0) (g : hcoordEachInl p) (hg : g ≠ 0) :
+    ord (V g) = (g.num.roots.map fun α => ord (V (algebraMapIntermediateField_4 α))).sum -
+      (g.denom.roots.map fun α => ord (V (algebraMapIntermediateField_4 α))).sum := by
   have hn : g.num ≠ 0 := fun h => hg (by rw [← RatFunc.num_div_denom g, h, map_zero, zero_div])
   have hd : g.denom ≠ 0 := RatFunc.denom_ne_zero g
   have hn' : algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) g.num.leadingCoeff ≠ 0 := by
@@ -1859,12 +1859,12 @@ theorem intermediateFieldLtExp {p : ℕ} [Fact p.Prime] (Z : Finset (intermediat
   · simp [Real.exp_pos]
 
 theorem primrecSuccEqExp {p : ℕ} [Fact p.Prime] (a : intermediateFieldInProof_13 p) (s : ℝ) (α : intermediateFieldInProof_13 p) :
-    primrecSucc (valuationStrictBound a true s 1 (algebraMapIntermediateField_4 α)) = if ‖α - a‖ ≤ Real.exp s then -1 else 0 := by
+    ord (valuationStrictBound a true s 1 (algebraMapIntermediateField_4 α)) = if ‖α - a‖ ≤ Real.exp s then -1 else 0 := by
   rw [primrecSuccEqAlgebraMap_2 a s one_ne_zero α]; simp only [algebraMapIffExp_2]
 
 theorem primrecSuccIdentity_62 {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)) (s : ℝ) {x : intermediateFieldInProof_13 p}
     (hx : fEqMvPolynomial s x = x) (α : intermediateFieldInProof_13 p) :
-    primrecSucc (valuationStrictBound (intermediateFieldInProof_110 Z s x) true s (-1) (algebraMapIntermediateField_4 α)) = if fEqMvPolynomial s α = x then 1 else 0 := by
+    ord (valuationStrictBound (intermediateFieldInProof_110 Z s x) true s (-1) (algebraMapIntermediateField_4 α)) = if fEqMvPolynomial s α = x then 1 else 0 := by
   rw [primrecSuccEqAlgebraMap_2 _ s (by norm_num) α]; simp only [algebraMapIffExp]
   have : ‖α - intermediateFieldInProof_110 Z s x‖ < Real.exp s ↔ fEqMvPolynomial s α = x := by
     rw [← expIff_8 s hx α]; constructor
@@ -1881,7 +1881,7 @@ def expInProof_128 {p : ℕ} [Fact p.Prime] (a : intermediateFieldInProof_13 p) 
 
 theorem primrecSuccEqZero_100 {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)) (a : intermediateFieldInProof_13 p) (s : ℝ)
     (S : Finset (IntermediateFieldExpCarrier a s)) (α : intermediateFieldInProof_13 p) (h0 : none ∈ S) (h1 : expInProof_128 a s α ∈ S) :
-    ∑ d ∈ S, primrecSucc (valuationStrictBound (intermediateFieldInProof_117 Z a s d) true s (lamIdentityBlockSize d) (algebraMapIntermediateField_4 α)) = 0 := by
+    ∑ d ∈ S, ord (valuationStrictBound (intermediateFieldInProof_117 Z a s d) true s (lamIdentityBlockSize d) (algebraMapIntermediateField_4 α)) = 0 := by
   by_cases hα : ‖α - a‖ ≤ Real.exp s
   · have hvImpl : ‖fEqMvPolynomial s α - a‖ ≤ Real.exp s ∧ fEqMvPolynomial s (fEqMvPolynomial s α) = fEqMvPolynomial s α :=
       ⟨le_trans (normLeMax_10 _ α a) (max_le (normLtExp_3 s α).le hα),
@@ -1889,13 +1889,13 @@ theorem primrecSuccEqZero_100 {p : ℕ} [Fact p.Prime] (Z : Finset (intermediate
     have hd : expInProof_128 a s α = some ⟨fEqMvPolynomial s α, hvImpl⟩ := by
       unfold expInProof_128; rw [dif_pos hvImpl]
     rw [hd] at h1
-    have hptImpl : ∀ d ∈ S, primrecSucc (valuationStrictBound (intermediateFieldInProof_117 Z a s d) true s (lamIdentityBlockSize d) (algebraMapIntermediateField_4 α)) =
+    have hptImpl : ∀ d ∈ S, ord (valuationStrictBound (intermediateFieldInProof_117 Z a s d) true s (lamIdentityBlockSize d) (algebraMapIntermediateField_4 α)) =
         (if d = none then -1 else 0) + (if d = some ⟨fEqMvPolynomial s α, hvImpl⟩ then 1 else 0) := by
       intro d _
       rcases d with _ | x
-      · show primrecSucc (valuationStrictBound a true s 1 (algebraMapIntermediateField_4 α)) = _
+      · show ord (valuationStrictBound a true s 1 (algebraMapIntermediateField_4 α)) = _
         rw [primrecSuccEqExp, if_pos hα]; simp
-      · show primrecSucc (valuationStrictBound (intermediateFieldInProof_110 Z s x.1) true s (-1) (algebraMapIntermediateField_4 α)) = _
+      · show ord (valuationStrictBound (intermediateFieldInProof_110 Z s x.1) true s (-1) (algebraMapIntermediateField_4 α)) = _
         rw [primrecSuccIdentity_62 Z s x.2.2 α, if_neg (Option.some_ne_none x), zero_add]
         by_cases hx : fEqMvPolynomial s α = x.1
         · obtain rfl : x = ⟨fEqMvPolynomial s α, hvImpl⟩ := Subtype.ext hx.symm
@@ -1906,9 +1906,9 @@ theorem primrecSuccEqZero_100 {p : ℕ} [Fact p.Prime] (Z : Finset (intermediate
     norm_num
   · apply Finset.sum_eq_zero; intro d _
     rcases d with _ | x
-    · show primrecSucc (valuationStrictBound a true s 1 (algebraMapIntermediateField_4 α)) = 0
+    · show ord (valuationStrictBound a true s 1 (algebraMapIntermediateField_4 α)) = 0
       rw [primrecSuccEqExp, if_neg hα]
-    · show primrecSucc (valuationStrictBound (intermediateFieldInProof_110 Z s x.1) true s (-1) (algebraMapIntermediateField_4 α)) = 0
+    · show ord (valuationStrictBound (intermediateFieldInProof_110 Z s x.1) true s (-1) (algebraMapIntermediateField_4 α)) = 0
       rw [primrecSuccIdentity_62 Z s x.2.2 α, if_neg]; intro h; apply hα
       exact le_trans (normLeMax_10 α x.1 a)
         (max_le ((expIff_8 s x.2.2 α).mpr h).le x.2.1)
@@ -1916,7 +1916,7 @@ theorem primrecSuccEqZero_100 {p : ℕ} [Fact p.Prime] (Z : Finset (intermediate
 theorem primrecSuccEqZero_160 {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)) (a : intermediateFieldInProof_13 p) (s : ℝ)
     (x : {x : intermediateFieldInProof_13 p // ‖x - a‖ ≤ Real.exp s ∧ fEqMvPolynomial s x = x}) (α : intermediateFieldInProof_13 p)
     (h : expInProof_128 a s α ≠ some x) :
-    primrecSucc (valuationStrictBound (intermediateFieldInProof_110 Z s x.1) true s (-1) (algebraMapIntermediateField_4 α)) = 0 := by
+    ord (valuationStrictBound (intermediateFieldInProof_110 Z s x.1) true s (-1) (algebraMapIntermediateField_4 α)) = 0 := by
   rw [primrecSuccIdentity_62 Z s x.2.2 α, if_neg]; intro he; apply h
   unfold expInProof_128
   rw [dif_pos (by rw [he]; exact x.2)]; congr 1; exact Subtype.ext he
@@ -1932,14 +1932,14 @@ def insertNum {p : ℕ} [Fact p.Prime] (a : intermediateFieldInProof_13 p) (s : 
 
 theorem primrecSuccEqZero_60 {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)) (a : intermediateFieldInProof_13 p) (s : ℝ)
     (g : hcoordEachInl p) (d : IntermediateFieldExpCarrier a s) (hd : d ∉ insertNum a s g) :
-    primrecSucc (valuationStrictBound (intermediateFieldInProof_117 Z a s d) true s (lamIdentityBlockSize d) g) = 0 := by
+    ord (valuationStrictBound (intermediateFieldInProof_117 Z a s d) true s (lamIdentityBlockSize d) g) = 0 := by
   by_cases hg : g = 0
   · rw [hg, map_zero, primrecSuccEqZero_45]
   rcases d with _ | x
   · exact absurd (Finset.mem_insert_self _ _) hd
   rw [primrecSuccEqNum _ (primrecSuccEqZero_17 _ _ _) g hg]
   have hz : ∀ α ∈ g.num.roots + g.denom.roots,
-      primrecSucc (valuationStrictBound (intermediateFieldInProof_117 Z a s (some x)) true s (lamIdentityBlockSize (some x)) (algebraMapIntermediateField_4 α)) = 0 := by
+      ord (valuationStrictBound (intermediateFieldInProof_117 Z a s (some x)) true s (lamIdentityBlockSize (some x)) (algebraMapIntermediateField_4 α)) = 0 := by
     intro α hα; apply primrecSuccEqZero_160; intro he; apply hd
     exact Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨α, Multiset.mem_toFinset.mpr hα, he⟩)
   rw [Multiset.sum_eq_zero, Multiset.sum_eq_zero, sub_zero]
@@ -1949,12 +1949,12 @@ theorem primrecSuccEqZero_60 {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateF
     exact hz α (Multiset.mem_add.mpr (Or.inl hα))
 
 theorem primrecSuccDistinct_10 {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)) (a : intermediateFieldInProof_13 p) (s : ℝ) (g : hcoordEachInl p) :
-    {d : IntermediateFieldExpCarrier a s | primrecSucc (valuationStrictBound (intermediateFieldInProof_117 Z a s d) true s (lamIdentityBlockSize d) g) ≠ 0}.Finite :=
+    {d : IntermediateFieldExpCarrier a s | ord (valuationStrictBound (intermediateFieldInProof_117 Z a s d) true s (lamIdentityBlockSize d) g) ≠ 0}.Finite :=
   (insertNum a s g).finite_toSet.subset fun d hd => by
     by_contra h; exact hd (primrecSuccEqZero_60 Z a s g d h)
 
 theorem primrecSuccEqZero_96 {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)) (a : intermediateFieldInProof_13 p) (s : ℝ) (g : hcoordEachInl p) :
-    ∑ᶠ d : IntermediateFieldExpCarrier a s, primrecSucc (valuationStrictBound (intermediateFieldInProof_117 Z a s d) true s (lamIdentityBlockSize d) g) = 0 := by
+    ∑ᶠ d : IntermediateFieldExpCarrier a s, ord (valuationStrictBound (intermediateFieldInProof_117 Z a s d) true s (lamIdentityBlockSize d) g) = 0 := by
   rw [finsum_eq_sum_of_support_subset _ (s := insertNum a s g) fun d hd => by
     by_contra h; exact (Function.mem_support.mp hd) (primrecSuccEqZero_60 Z a s g d h)]
   by_cases hg : g = 0
@@ -1998,7 +1998,7 @@ theorem prodLtOne_6 {p : ℕ} [Fact p.Prime] (V : Valuation (hcoordEachInl p) Γ
   | empty => simp
   | cons a M ih => rw [Multiset.map_cons, Multiset.prod_cons]; exact mulLtOne_10 V (hu a) ih
 
-theorem primrecSuccIdentity_53 {γ : Γ} (h : γ ≠ 0) (n : ℕ) : primrecSucc (γ ^ n) = n * primrecSucc γ := by
+theorem primrecSuccIdentity_53 {γ : Γ} (h : γ ≠ 0) (n : ℕ) : ord (γ ^ n) = n * ord γ := by
   induction n with
   | zero => simp [primrecSuccEqZero_26]
   | succ n ih => rw [pow_succ, primrecSuccIdentity_229 (pow_ne_zero _ h) h, ih]; push_cast; ring
@@ -2102,8 +2102,8 @@ theorem algebraMapLtOne_11 {p : ℕ} [Fact p.Prime] (b : intermediateFieldInProo
     have h1 : algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) g.denom.leadingCoeff ≠ 0 := (_root_.map_ne_zero _).mpr hLdNonneg
     have h2 : algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) RangeIsAlgClosedCondition ≠ 0 := (_root_.map_ne_zero _).mpr hMapZeroDistinct_5
     field_simp
-  have subgroupZMod_3 : primrecSucc (V (g * FrameCondition ^ boundRange)) =
-      primrecSucc (V (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) c0 * FrameCondition ^ nN * (subfieldInProof_2 / denomRoots))) := by rw [hkeyImpl]
+  have subgroupZMod_3 : ord (V (g * FrameCondition ^ boundRange)) =
+      ord (V (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) c0 * FrameCondition ^ nN * (subfieldInProof_2 / denomRoots))) := by rw [hkeyImpl]
   rw [primrecSuccIdentity_166 V hg (pow_ne_zero _ hLbImpl),
     primrecSuccIdentity_166 V (mul_ne_zero hC0Impl (pow_ne_zero _ hLbImpl)) hPolynomialGtAlgebraMap,
     primrecSuccIdentity_166 V hC0Impl (pow_ne_zero _ hLbImpl), map_pow, map_pow,
@@ -2134,9 +2134,9 @@ theorem logIdentity_212 (p : ℕ) [Fact p.Prime] (Z : Finset (intermediateFieldI
       ∃ x : intermediateFieldInProof_13 p, valuationStrictBound (intermediateFieldInProof_117 Z a (Real.log ‖c‖) d) true (Real.log ‖c‖) (lamIdentityBlockSize d)
         (g - algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x) < 1) ∧
     (∀ g : hcoordEachInl p, {d : IntermediateFieldExpCarrier a (Real.log ‖c‖) |
-      primrecSucc (valuationStrictBound (intermediateFieldInProof_117 Z a (Real.log ‖c‖) d) true (Real.log ‖c‖) (lamIdentityBlockSize d) g) ≠ 0}.Finite) ∧
+      ord (valuationStrictBound (intermediateFieldInProof_117 Z a (Real.log ‖c‖) d) true (Real.log ‖c‖) (lamIdentityBlockSize d) g) ≠ 0}.Finite) ∧
     (∀ g : hcoordEachInl p, ∑ᶠ d : IntermediateFieldExpCarrier a (Real.log ‖c‖),
-      primrecSucc (valuationStrictBound (intermediateFieldInProof_117 Z a (Real.log ‖c‖) d) true (Real.log ‖c‖) (lamIdentityBlockSize d) g) = 0) ∧
+      ord (valuationStrictBound (intermediateFieldInProof_117 Z a (Real.log ‖c‖) d) true (Real.log ‖c‖) (lamIdentityBlockSize d) g) = 0) ∧
     (∀ g : hcoordEachInl p, (∀ d : IntermediateFieldExpCarrier a (Real.log ‖c‖),
       valuationStrictBound (intermediateFieldInProof_117 Z a (Real.log ‖c‖) d) true (Real.log ‖c‖) (lamIdentityBlockSize d) g ≤ 1) →
       ∃ x : intermediateFieldInProof_13 p, valuationStrictBound a true (Real.log ‖c‖) 0 (g - algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x) < 1) := by
@@ -2156,14 +2156,14 @@ theorem logIdentity_212 (p : ℕ) [Fact p.Prime] (Z : Finset (intermediateFieldI
     by_cases h0 : h = 0
     · rw [h0, map_zero]; exact zero_lt_one
     have heightLeFinrank : ∀ d : IntermediateFieldExpCarrier a s,
-        logLeNatAbs (valuationStrictBound (intermediateFieldInProof_117 Z a s d) true s (lamIdentityBlockSize d) h) = logLeNatAbs (valuationStrictBound a true s 0 h) :=
+        logSize (valuationStrictBound (intermediateFieldInProof_117 Z a s d) true s (lamIdentityBlockSize d) h) = logSize (valuationStrictBound a true s 0 h) :=
       fun d => hE.2.2.2.1 _ _ h (hE.1 d)
     have hNeInProof : ∀ (b : intermediateFieldInProof_13 p) (k : ℤ), valuationStrictBound b true s k h ≠ 0 :=
       fun b k => (Valuation.ne_zero_iff _).mpr h0
-    by_cases hL : logLeNatAbs (valuationStrictBound a true s 0 h) < 0
+    by_cases hL : logSize (valuationStrictBound a true s 0 h) < 0
     · rw [primrecSuccIdentity_221 (hNeInProof a 0), ← oneIdentity_308, iffUnfoldWithZero_3]; exact Or.inl hL
     exfalso
-    have hDenom_2 : logLeNatAbs (valuationStrictBound a true s 1 h) = logLeNatAbs (valuationStrictBound a true s 0 h) := heightLeFinrank none
+    have hDenom_2 : logSize (valuationStrictBound a true s 1 h) = logSize (valuationStrictBound a true s 0 h) := heightLeFinrank none
     have hupImpl := hx
     rw [primrecSuccIdentity_221 (hNeInProof a 1), ← oneIdentity_308, iffUnfoldWithZero_3, hDenom_2] at hupImpl
     rcases hupImpl with hupImpl | ⟨hL0Impl, subgroupZMod_3⟩
@@ -2171,7 +2171,7 @@ theorem logIdentity_212 (p : ℕ) [Fact p.Prime] (Z : Finset (intermediateFieldI
     have hxv : valuationStrictBound a true s 1 (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x) ≤ 1 := by
       have : algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x = g - h := by rw [hh]; ring
       rw [this]; exact le_trans (Valuation.map_sub _ _ _) (max_le (hreg none) hx.le)
-    have hdn : ∀ y, 0 ≤ primrecSucc (valuationStrictBound (intermediateFieldInProof_117 Z a s (some y)) true s (lamIdentityBlockSize (some y)) h) := by
+    have hdn : ∀ y, 0 ≤ ord (valuationStrictBound (intermediateFieldInProof_117 Z a s (some y)) true s (lamIdentityBlockSize (some y)) h) := by
       intro y
       have h1 : valuationStrictBound (intermediateFieldInProof_117 Z a s (some y)) true s (lamIdentityBlockSize (some y)) h ≤ 1 := by
         rw [hh]; refine le_trans (Valuation.map_sub _ _ _) (max_le (hreg (some y)) ?_)
@@ -2187,24 +2187,24 @@ theorem logIdentity_212 (p : ℕ) [Fact p.Prime] (Z : Finset (intermediateFieldI
     rw [← Finset.add_sum_erase _ _ (by unfold insertNum; exact Finset.mem_insert_self none _)]
       at hsum
     have hpos : 0 ≤ ∑ d ∈ (insertNum a s h).erase none,
-        primrecSucc (valuationStrictBound (intermediateFieldInProof_117 Z a s d) true s (lamIdentityBlockSize d) h) := by
+        ord (valuationStrictBound (intermediateFieldInProof_117 Z a s d) true s (lamIdentityBlockSize d) h) := by
       apply Finset.sum_nonneg; intro d hd
       rcases d with _ | y
       · exact absurd rfl (Finset.ne_of_mem_erase hd)
       · exact hdn y
-    have : 0 < primrecSucc (valuationStrictBound (intermediateFieldInProof_117 Z a s none) true s (lamIdentityBlockSize (none : IntermediateFieldExpCarrier a s)) h) := by
-      show 0 < primrecSucc (valuationStrictBound a true s 1 h); linarith
+    have : 0 < ord (valuationStrictBound (intermediateFieldInProof_117 Z a s none) true s (lamIdentityBlockSize (none : IntermediateFieldExpCarrier a s)) h) := by
+      show 0 < ord (valuationStrictBound a true s 1 h); linarith
     linarith
 
 def star (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (hl : IntermediateFieldMaxCondition p l) (Z : Finset (intermediateFieldInProof_13 p)) (a c : intermediateFieldInProof_13 p) :
-    DualNumberInProof p (intermediateFieldInProof_13 p) (hcoordEachInl p) (D0Impl p) where
-  finsuppStrictBound := valuationStrictBound a true (Real.log ‖c‖) 0
+    DirectionalSystem p (intermediateFieldInProof_13 p) (hcoordEachInl p) (D0Impl p) where
+  baseValuation := valuationStrictBound a true (Real.log ‖c‖) 0
   δ0 := matrixIdentity_10 l a
   Dir := IntermediateFieldExpCarrier a (Real.log ‖c‖)
   w d := valuationStrictBound (intermediateFieldInProof_117 Z a (Real.log ‖c‖) d) true (Real.log ‖c‖) (lamIdentityBlockSize d)
   δ d := matrixIdentity_10 l (intermediateFieldInProof_117 Z a (Real.log ‖c‖) d)
   small := (logLtPrimrecSucc p l Z a c).2.1
-  hPrimrecSuccEqZero := (logLtPrimrecSucc p l Z a c).2.2.1
+  ord_baseValuation_eq_zero := (logLtPrimrecSucc p l Z a c).2.2.1
   size d g := (logLtPrimrecSucc p l Z a c).2.2.2.1 _ _ g ((logLtPrimrecSucc p l Z a c).1 d)
   const _ x := (logLtPrimrecSucc p l Z a c).2.2.2.2.1 _ _ x
   scale := (logLtPrimrecSucc p l Z a c).2.2.2.2.2.1
@@ -2212,7 +2212,7 @@ def star (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → interme
   fin := (logIdentity_212 p Z a c).2.1
   sum := (logIdentity_212 p Z a c).2.2.1
   regular := (logIdentity_212 p Z a c).2.2.2
-  subgroupEquivIdentity := matrixIdentity_1300 p l hl a _ 0
+  base_isApproximateDerivation := matrixIdentity_1300 p l hl a _ 0
   ap _ := matrixIdentity_1300 p l hl _ _ _
   compat d := ⟨_, matrixIdentityLeMul_8 p l hl a _ _ ((logLtPrimrecSucc p l Z a c).1 d)⟩
 
@@ -2243,14 +2243,14 @@ theorem iffUnfoldWithZero_5 (x y : ℝ) (k j : ℤ) : mk x k < mk y j ↔ x < y 
   unfold mk
   rw [WithZero.coe_lt_coe, Multiplicative.ofAdd_lt, Prod.Lex.toLex_lt_toLex]
 
-theorem xIdentity_186 (x : ℝ) (k : ℤ) : logLeNatAbs (mk x k) = x := by
-  unfold logLeNatAbs
+theorem xIdentity_186 (x : ℝ) (k : ℤ) : logSize (mk x k) = x := by
+  unfold logSize
   split_ifs with h
   · exact absurd h (valueNeZero_564 x k)
   · rfl
 
-theorem primrecSuccIdentity_224 (x : ℝ) (k : ℤ) : primrecSucc (mk x k) = -k := by
-  unfold primrecSucc
+theorem primrecSuccIdentity_224 (x : ℝ) (k : ℤ) : ord (mk x k) = -k := by
+  unfold ord
   split_ifs with h
   · exact absurd h (valueNeZero_564 x k)
   · rfl
@@ -2345,18 +2345,18 @@ theorem existsSupportIdentityRatFunc {p : ℕ} [Fact p.Prime] (c : intermediateF
   exact ⟨_, by rw [hi, hj, subIdentity_318, sub_self]⟩
 
 theorem valueEqZero_961 {p : ℕ} [Fact p.Prime] (c : intermediateFieldInProof_13 p) (k : ℤ) (g : hcoordEachInl p) :
-    logLeNatAbs (valuationStrictBound c false 0 k g) = 0 := by
+    logSize (valuationStrictBound c false 0 k g) = 0 := by
   by_cases hg : g = 0
   · rw [hg, map_zero]
-    simp [logLeNatAbs]
+    simp [logSize]
   · obtain ⟨j, hj⟩ := existsSupportIdentityRatFunc c k hg
     rw [hj, xIdentity_186]
 
 theorem primrecSuccEqZero_35 {p : ℕ} [Fact p.Prime] (c : intermediateFieldInProof_13 p) (k : ℤ) (x : intermediateFieldInProof_13 p) :
-    primrecSucc (valuationStrictBound c false 0 k (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x)) = 0 := by
+    ord (valuationStrictBound c false 0 k (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x)) = 0 := by
   by_cases hx : x = 0
   · rw [hx, map_zero, map_zero]
-    simp [primrecSucc]
+    simp [ord]
   · rw [algebraMapIdentity_420, algebraMapIdentity_458, supportIdentity_43]
     simp [ex, Polynomial.support_C hx, primrecSuccIdentity_224]
 
@@ -2544,12 +2544,12 @@ theorem logIdentity_168 {p : ℕ} [Fact p.Prime] (c : intermediateFieldInProof_1
 theorem existsValuationIntermediateField {p : ℕ} [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (c : intermediateFieldInProof_13 p) {k : ℤ}
     (hk : k = 1 ∨ k = -1) (s : ℝ) (T : Set (hcoordEachInl p)) (n : ℤ) (hn : n = 1 + k)
     (hT : ∀ g ∈ T, ∀ σ ∈ existsMonicNatDegree c g, (k : ℝ) * σ < k * s) :
-    ∃ u : Valuation (hcoordEachInl p) Γ, (∀ g, logLeNatAbs (u g) = 0) ∧
-      (∀ x : intermediateFieldInProof_13 p, primrecSucc (u (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x)) = 0) ∧
-      (∀ g, D0Impl p g ≠ 0 → (0 ≤ primrecSucc (u g) → n ≤ primrecSucc (u (D0Impl p g))) ∧
-        n - 1 ≤ primrecSucc (u (D0Impl p g)) - primrecSucc (u g)) ∧
+    ∃ u : Valuation (hcoordEachInl p) Γ, (∀ g, logSize (u g) = 0) ∧
+      (∀ x : intermediateFieldInProof_13 p, ord (u (algebraMap (intermediateFieldInProof_13 p) (hcoordEachInl p) x)) = 0) ∧
+      (∀ g, D0Impl p g ≠ 0 → (0 ≤ ord (u g) → n ≤ ord (u (D0Impl p g))) ∧
+        n - 1 ≤ ord (u (D0Impl p g)) - ord (u g)) ∧
       (∀ g, u (matrixIdentity_10 l c g) ≤ u g) ∧
-      ∀ g ∈ T, primrecSucc (valuationStrictBound c true s k g) = primrecSucc (u g) ∧ (valuationStrictBound c true s k g ≤ 1 → u g ≤ 1) := by
+      ∀ g ∈ T, ord (valuationStrictBound c true s k g) = ord (u g) ∧ (valuationStrictBound c true s k g ≤ 1 → u g ≤ 1) := by
   subst hn
   refine ⟨valuationStrictBound c false 0 k, valueEqZero_961 c k, primrecSuccEqZero_35 c k, ?_, matrixIdentityBound_11 l c k,
     ?_⟩
@@ -2618,10 +2618,10 @@ theorem existsValuationIntermediateField {p : ℕ} [Fact p.Prime] (l : intermedi
 theorem logNeIntermediateField (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (hl : IntermediateFieldMaxCondition p l) (Z : Finset (intermediateFieldInProof_13 p))
     (a c : intermediateFieldInProof_13 p) (T : Set (hcoordEachInl p)) :
     ((∀ g ∈ T, ∀ σ ∈ existsMonicNatDegree a g, σ < Real.log ‖c‖) →
-      (star p l hl Z a c).AddSubgroupRealCondition T 2 (none : IntermediateFieldExpCarrier a (Real.log ‖c‖))) ∧
+      (star p l hl Z a c).HasComparisonValuation T 2 (none : IntermediateFieldExpCarrier a (Real.log ‖c‖))) ∧
     ∀ d : IntermediateFieldExpCarrier a (Real.log ‖c‖), d ≠ none →
       (∀ g ∈ T, ∀ σ ∈ existsMonicNatDegree (intermediateFieldInProof_117 Z a (Real.log ‖c‖) d) g, Real.log ‖c‖ < σ) →
-      (star p l hl Z a c).AddSubgroupRealCondition T 0 d := by
+      (star p l hl Z a c).HasComparisonValuation T 0 d := by
   refine ⟨fun h => ?_, ?_⟩
   · exact existsValuationIntermediateField l a (Or.inl rfl) _ T 2 (by norm_num) fun g hg σ hσ => by
       have := h g hg σ hσ
@@ -2644,8 +2644,8 @@ theorem unfoldWithZeroEq (x : ℝ) (k : ℤ) : (mk x k)⁻¹ = mk (-x) (-k) := b
   rw [← WithZero.coe_inv, ← ofAdd_neg]
   rfl
 
-theorem primrecSuccIdentity_148 (x : ℝ) (k : ℤ) : primrecSucc (mk x k) = -k := by
-  unfold primrecSucc mk
+theorem primrecSuccIdentity_148 (x : ℝ) (k : ℤ) : ord (mk x k) = -k := by
+  unfold ord mk
   rw [dif_neg WithZero.coe_ne_zero, WithZero.unzero_coe]
   rfl
 
@@ -2834,11 +2834,11 @@ theorem algebraMapIdentity_544 {p : ℕ} [Fact p.Prime] (Z : Finset (intermediat
 
 theorem primrecSuccNonneg_26 {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)) (z : intermediateFieldInProof_13 p) (s : ℝ)
     (hz : ∀ y ∈ Z, Real.exp s ≤ ‖y - z‖) {g : hcoordEachInl p} (hg : g ∈ subalgebraIntermediateField Z) :
-    0 ≤ primrecSucc (valuationStrictBound z true s (-1) g) := by
+    0 ≤ ord (valuationStrictBound z true s (-1) g) := by
   obtain ⟨P, n, rfl⟩ := hg
   by_cases hP : P = 0
   · subst hP
-    simp [primrecSucc]
+    simp [ord]
   have hvImpl : ∀ P : (intermediateFieldInProof_13 p)[X], valuationStrictBound z true s (-1) (algebraMap (intermediateFieldInProof_13 p)[X] (hcoordEachInl p) P) =
       inrLeValuation z true s (-1) P := Classical.choose_spec (intermediateFieldIdentity_55 p z true s (-1))
   obtain ⟨x, m, hx⟩ := existsSupportNonemptyIffNeEmpty z s hP
@@ -2850,7 +2850,7 @@ theorem starBase (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p →
     (base : Set (hcoordEachInl p)) (hB : BaseIntermediateFieldCondition Z base) (a c : intermediateFieldInProof_13 p)
     (z : {x : intermediateFieldInProof_13 p // ‖x - a‖ ≤ Real.exp (Real.log ‖c‖) ∧ fEqMvPolynomial (Real.log ‖c‖) x = x})
     (hz : ∀ y ∈ Z, Real.exp (Real.log ‖c‖) ≤ ‖y - z.1‖) :
-    (star p l hl Z a c).LeadInlCarrier base (some z : IntermediateFieldExpCarrier a (Real.log ‖c‖)) := by
+    (star p l hl Z a c).HasStableSubalgebra base (some z : IntermediateFieldExpCarrier a (Real.log ‖c‖)) := by
   have hc : intermediateFieldInProof_117 Z a (Real.log ‖c‖) (some z) = z.1 := by
     show intermediateFieldInProof_110 Z _ z.1 = z.1
     unfold intermediateFieldInProof_110
@@ -2859,7 +2859,7 @@ theorem starBase (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p →
     exact absurd (hz y hy) (not_le.mpr hlt)
   refine ⟨subalgebraIntermediateField Z, fun g hg => gMembership_26 hB hg,
     fun g hg => ⟨intermediateFieldAlgebraMapMem Z hg, matrixIdentityMembership Z l (intermediateFieldInProof_117 Z a (Real.log ‖c‖) (some z)) hg, ?_⟩⟩
-  show 0 ≤ primrecSucc (valuationStrictBound (intermediateFieldInProof_117 Z a (Real.log ‖c‖) (some z)) true (Real.log ‖c‖) (-1) g)
+  show 0 ≤ ord (valuationStrictBound (intermediateFieldInProof_117 Z a (Real.log ‖c‖) (some z)) true (Real.log ‖c‖) (-1) g)
   rw [hc]
   exact primrecSuccNonneg_26 Z z.1 _ hz hg
 
@@ -3088,7 +3088,7 @@ def signInr {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)
     intermediateFieldIdentity_73 Z _ (intermediateFieldLeExp _ h0).2⟩
 
 def dualNumberIntermediateField (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (hl : IntermediateFieldMaxCondition p l) (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ)
-    (idealMembership : ℕ → intermediateFieldInProof_13 p) (x : FinrankCondition Z m idealMembership) : DualNumberInProof p (intermediateFieldInProof_13 p) (hcoordEachInl p) (D0Impl p) :=
+    (idealMembership : ℕ → intermediateFieldInProof_13 p) (x : FinrankCondition Z m idealMembership) : DirectionalSystem p (intermediateFieldInProof_13 p) (hcoordEachInl p) (D0Impl p) :=
   star p l hl Z x.1.2 (idealMembership x.1.1)
 
 def IdealMembershipCondition_2 {p : ℕ} [Fact p.Prime] {Z : Finset (intermediateFieldInProof_13 p)} {m : ℕ} {idealMembership : ℕ → intermediateFieldInProof_13 p} (x : FinrankCondition Z m idealMembership)
@@ -3128,8 +3128,8 @@ theorem idealMembershipBound_5 (p : ℕ) [Fact p.Prime] (l : intermediateFieldIn
     (algebraMapIff : (hcoordEachInl p → hcoordEachInl p) → Set (hcoordEachInl p)) (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (idealMembership : ℕ → intermediateFieldInProof_13 p)
     (hG : ValuationCondition p Z (fun b => algebraMapIff (matrixIdentity_10 l b)) m idealMembership) (hB : BaseIntermediateFieldCondition Z base) (x : FinrankCondition Z m idealMembership)
     (d : (dualNumberIntermediateField p l hl Z m idealMembership x).Dir) :
-    (∃ e', UniformConditionCondition_6 p l hl Z m idealMembership ⟨x, d⟩ e') ∨ (dualNumberIntermediateField p l hl Z m idealMembership x).LeadInlCarrier base d ∨
-      ∃ n : ℤ, 0 ≤ n ∧ (dualNumberIntermediateField p l hl Z m idealMembership x).AddSubgroupRealCondition (algebraMapIff ((dualNumberIntermediateField p l hl Z m idealMembership x).δ d)) n d := by
+    (∃ e', UniformConditionCondition_6 p l hl Z m idealMembership ⟨x, d⟩ e') ∨ (dualNumberIntermediateField p l hl Z m idealMembership x).HasStableSubalgebra base d ∨
+      ∃ n : ℤ, 0 ≤ n ∧ (dualNumberIntermediateField p l hl Z m idealMembership x).HasComparisonValuation (algebraMapIff ((dualNumberIntermediateField p l hl Z m idealMembership x).δ d)) n d := by
   obtain ⟨⟨j, a⟩, hj, ha, hca⟩ := x
   have hr : ∀ i ≤ m, Real.exp (Real.log ‖idealMembership i‖) = ‖idealMembership i‖ := fun i hi =>
     Real.exp_log (norm_pos_iff.mpr (hG.2.1 i hi))
@@ -3187,11 +3187,11 @@ theorem idealMembershipBound_5 (p : ℕ) [Fact p.Prime] (l : intermediateFieldIn
 
 theorem valueNeZero_561 (x : ℝ) (k : ℤ) : mk x k ≠ 0 := WithZero.coe_ne_zero
 
-theorem xIdentity_140 (x : ℝ) (k : ℤ) : logLeNatAbs (mk x k) = x := by
-  simp [logLeNatAbs, mk]
+theorem xIdentity_140 (x : ℝ) (k : ℤ) : logSize (mk x k) = x := by
+  simp [logSize, mk]
 
-theorem primrecSuccIdentity_197 (x : ℝ) (k : ℤ) : primrecSucc (mk x k) = -k := by
-  simp [primrecSucc, mk]
+theorem primrecSuccIdentity_197 (x : ℝ) (k : ℤ) : ord (mk x k) = -k := by
+  simp [ord, mk]
 
 theorem iffUnfoldWithZero_13 (x x' : ℝ) (k k' : ℤ) :
     mk x k ≤ mk x' k' ↔ x < x' ∨ (x = x' ∧ k ≤ k') := by
@@ -3314,12 +3314,12 @@ theorem polynomialMemSupportIffMem {p : ℕ} [Fact p.Prime] (b : intermediateFie
 
 theorem primrecSuccIdentity_37 {p : ℕ} [Fact p.Prime] (b : intermediateFieldInProof_13 p) (lo hi : ℝ) (hlt : lo < hi)
     (g : hcoordEachInl p) (hc : ∀ σ ∈ existsMonicNatDegree b g, ¬ (lo < σ ∧ σ < hi)) :
-    primrecSucc (valuationStrictBound b true lo 1 g) = -primrecSucc (valuationStrictBound b true hi (-1) g) ∧
-    logLeNatAbs (valuationStrictBound b true lo 1 g) = logLeNatAbs (valuationStrictBound b true hi (-1) g) - (hi - lo) * primrecSucc (valuationStrictBound b true hi (-1) g) ∧
+    ord (valuationStrictBound b true lo 1 g) = -ord (valuationStrictBound b true hi (-1) g) ∧
+    logSize (valuationStrictBound b true lo 1 g) = logSize (valuationStrictBound b true hi (-1) g) - (hi - lo) * ord (valuationStrictBound b true hi (-1) g) ∧
     (valuationStrictBound b true hi (-1) g ≤ 1 ↔ valuationStrictBound b true lo 1 g ≤ 1) := by
   by_cases hg : g = 0
   · subst hg
-    simp [primrecSucc, logLeNatAbs]
+    simp [ord, logSize]
   have hnum := RatFunc.num_ne_zero hg
   have hden := RatFunc.denom_ne_zero g
   have own : ∀ P : (intermediateFieldInProof_13 p)[X], (P = g.num ∨ P = g.denom) →
@@ -3446,9 +3446,9 @@ theorem idealMembershipIdentity (p : ℕ) [Fact p.Prime] (l : intermediateFieldI
     (h : UniformConditionCondition_6 p l hl Z m idealMembership e e') :
     (dualNumberIntermediateField p l hl Z m idealMembership e.1).δ e.2 = (dualNumberIntermediateField p l hl Z m idealMembership e'.1).δ e'.2 ∧ ∃ len : ℝ, 0 < len ∧
       ∀ g ∈ algebraMapIff ((dualNumberIntermediateField p l hl Z m idealMembership e.1).δ e.2),
-        primrecSucc ((dualNumberIntermediateField p l hl Z m idealMembership e'.1).w e'.2 g) = -primrecSucc ((dualNumberIntermediateField p l hl Z m idealMembership e.1).w e.2 g) ∧
-        logLeNatAbs ((dualNumberIntermediateField p l hl Z m idealMembership e'.1).w e'.2 g) =
-          logLeNatAbs ((dualNumberIntermediateField p l hl Z m idealMembership e.1).w e.2 g) - len * primrecSucc ((dualNumberIntermediateField p l hl Z m idealMembership e.1).w e.2 g) ∧
+        ord ((dualNumberIntermediateField p l hl Z m idealMembership e'.1).w e'.2 g) = -ord ((dualNumberIntermediateField p l hl Z m idealMembership e.1).w e.2 g) ∧
+        logSize ((dualNumberIntermediateField p l hl Z m idealMembership e'.1).w e'.2 g) =
+          logSize ((dualNumberIntermediateField p l hl Z m idealMembership e.1).w e.2 g) - len * ord ((dualNumberIntermediateField p l hl Z m idealMembership e.1).w e.2 g) ∧
         ((dualNumberIntermediateField p l hl Z m idealMembership e.1).w e.2 g ≤ 1 ↔ (dualNumberIntermediateField p l hl Z m idealMembership e'.1).w e'.2 g ≤ 1) := by
   rcases h with ⟨hd, heImpl⟩ | ⟨hd, he⟩
   · obtain ⟨x, d⟩ := e
@@ -3650,10 +3650,10 @@ def morGtBound (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → i
 def baseIdealMembership (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (hl : IntermediateFieldMaxCondition p l) (base : Set (hcoordEachInl p))
     (algebraMapIff : (hcoordEachInl p → hcoordEachInl p) → Set (hcoordEachInl p)) (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (idealMembership : ℕ → intermediateFieldInProof_13 p)
     (hG : ValuationCondition p Z (fun b => algebraMapIff (matrixIdentity_10 l b)) m idealMembership) (hB : BaseIntermediateFieldCondition Z base) :
-    (morGtBound p l hl base algebraMapIff Z m idealMembership hG hB).SubalgebraIdealCondition_2 (Algebra.adjoin (intermediateFieldInProof_13 p) {(RatFunc.X : hcoordEachInl p)}) where
+    (morGtBound p l hl base algebraMapIff Z m idealMembership hG hB).Rooting (Algebra.adjoin (intermediateFieldInProof_13 p) {(RatFunc.X : hcoordEachInl p)}) where
   up _ := none
   height x := m - x.1.1
-  mvPolynomialDistinct x := (logLtPrimrecSucc p l Z x.1.2 (idealMembership x.1.1)).2.2.2.2.2.2.1
+  hasGaussApproximation x := (logLtPrimrecSucc p l Z x.1.2 (idealMembership x.1.1)).2.2.2.2.2.2.1
   top := (logNeIntermediateField p l hl Z _ _ _).1 fun g hg σ hσ =>
     (hG.2.2.2.2 _ (intermediateFieldLeExp _ hG.1).1 g hg σ hσ).2.1
   parent := (relationReflTransGen_5 p l hl Z _ m idealMembership hG).2.1

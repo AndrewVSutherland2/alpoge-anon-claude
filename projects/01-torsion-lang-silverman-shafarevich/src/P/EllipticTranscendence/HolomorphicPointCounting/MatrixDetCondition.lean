@@ -441,7 +441,7 @@ theorem ncardLeC {n : ℕ} (P : JInvariantUnlikelyIntersections.cardCharZero n) 
       linarith
   by_cases hNeInProof : (matrixDetCondition P i k C X).Nonempty
   · obtain ⟨u0, hu0⟩ := hNeInProof
-    obtain ⟨b0Impl, d0, hHdet_7, realInProof_171, hValueEqZero_20, -, hcl0⟩ := hptImpl u0 hu0
+    obtain ⟨b0Impl, d0, hHdet_7, realInProof_171, argumentInProof_422, -, hcl0⟩ := hptImpl u0 hu0
     have hZImpl := submoduleMemInf μ κ (1 / 4) _ 0 (by norm_num) (conjInProof_3 (aevalIdentity_3 P i k (JInvariantUnlikelyIntersections.eeImpl u0)))
     have hsub : matrixDetCondition P i k C X ⊆ JInvariantUnlikelyIntersections.R ∩ JInvariantUnlikelyIntersections.eeImpl ⁻¹'
         {z | z ∈ ball (0 : ℂ) (aevalIdentity_4 μ κ * (1 / 4)) ∧
@@ -455,7 +455,7 @@ theorem ncardLeC {n : ℕ} (P : JInvariantUnlikelyIntersections.cardCharZero n) 
       have aevalInProof_80 : |(b : ℝ) / d - b0Impl / d0| < 1 / X ^ 2 := by
         have h9Impl : ((((b : ℝ) / d - b0Impl / d0 : ℝ)) : ℂ) =
             aevalIdentity_3 P i k (JInvariantUnlikelyIntersections.eeImpl u) - aevalIdentity_3 P i k (JInvariantUnlikelyIntersections.eeImpl u0) := by
-          rw [hχ, hValueEqZero_20]; push_cast; ring
+          rw [hχ, argumentInProof_422]; push_cast; ring
         have h10Impl : ‖aevalIdentity_3 P i k (JInvariantUnlikelyIntersections.eeImpl u) - aevalIdentity_3 P i k (JInvariantUnlikelyIntersections.eeImpl u0)‖ ≤
             ‖aevalIdentity_3 P i k (JInvariantUnlikelyIntersections.eeImpl u) - aevalIdentity_3 P i k 0‖ + ‖aevalIdentity_3 P i k (JInvariantUnlikelyIntersections.eeImpl u0) - aevalIdentity_3 P i k 0‖ := by
           have := norm_sub_le (aevalIdentity_3 P i k (JInvariantUnlikelyIntersections.eeImpl u) - aevalIdentity_3 P i k 0)
@@ -466,7 +466,7 @@ theorem ncardLeC {n : ℕ} (P : JInvariantUnlikelyIntersections.cardCharZero n) 
         rw [← Real.norm_eq_abs, ← Complex.norm_real, h9Impl]
         linarith
       have hRealEqTrue := intermediateFieldIdentity_7 b d b0Impl d0 hd0Impl hHdet_7 X cardInProof_132 realInProof_171 aevalInProof_80
-      rw [hχ, hValueEqZero_20, hRealEqTrue]
+      rw [hχ, argumentInProof_422, hRealEqTrue]
     have xEmb : (matrixDetCondition P i k C X).encard ≤ ((2 * μ : ℕ) : ℕ∞) := by
       refine (Set.encard_le_encard hsub).trans ((encardBound_17 _).trans ?_)
       push_cast

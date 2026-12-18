@@ -46,7 +46,7 @@ theorem powLeCard_3 (ST : LabNeZeroOfApplyScData w sc g S hi q J P s cS) (hq : �
         _ ≤ (P : ℝ) * ((ST.h : ℝ) * ST.D α) * sc.T ^ 41 := by gcongr
         _ = (P : ℝ) * ST.h * ST.D α * sc.T ^ 41 := by ring
         _ ≤ q α := ST.hPowBound_13 α
-    have differentiableOnEqExp : Real.log ((ST.h * ST.D α : ℕ) : ℝ) ≤ Real.log (q α) := Real.log_le_log hpos hle
+    have argumentInProof_397 : Real.log ((ST.h * ST.D α : ℕ) : ℝ) ≤ Real.log (q α) := Real.log_le_log hpos hle
     linarith [hq α]
   · intro α d
     have hvImpl : (d.val : ℝ) ≤ (ST.h : ℝ) * ST.D α := by

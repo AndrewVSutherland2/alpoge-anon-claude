@@ -112,13 +112,13 @@ private lemma isFormIdentity (bGt : IsAdmissibleSubsemiringDepCondition) (table 
     {cell : Fin Q.r → Finset ℕ} (hg : 0 < g) (hD : DenMinpolyCondition g n S₀ Q co cell) {K : Type} [Field K] [CharZero K]
     (x : Fin Q.N → K) (hx : Q.IsPointInProof x) (R : Subalgebra ℚ K) (x' : Fin Q.N → R) (hx' : ∀ p, (x' p : K) = x p) :
     ∃ M : CellData R g n, M.IsNormalForm S₀ ∧ M.evalIdentity_2 ∘ co = x' := by
-  obtain ⟨M, hM, hAevalEqZero⟩ := (hD.point K x).1 hx.1
+  obtain ⟨M, hM, argumentInProof_403⟩ := (hD.point K x).1 hx.1
   have hu : IsUnit (small g : R.toSubring) := by
     obtain ⟨⟨a, b, hab, hba⟩, ha⟩ := isUnitGenus R g
     exact ⟨⟨⟨a.1, a.2⟩, ⟨b.1, b.2⟩, Subtype.ext (congrArg Subtype.val hab),
       Subtype.ext (congrArg Subtype.val hba)⟩, Subtype.ext (congrArg Subtype.val ha)⟩
   obtain ⟨M₀, hOneBound_23, hmapImpl⟩ := ((table g n S₀ Q co cell hg hD K).1 M hM).2.1 R.toSubring hu
-    fun p => by rw [show M.evalIdentity_2 (co p) = (M.evalIdentity_2 ∘ co) p from rfl, hAevalEqZero, ← hx' p]; exact (x' p).2
+    fun p => by rw [show M.evalIdentity_2 (co p) = (M.evalIdentity_2 ∘ co) p from rfl, argumentInProof_403, ← hx' p]; exact (x' p).2
   let e : R.toSubring →+* R :=
     { toFun := fun a => ⟨a.1, a.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl, map_zero' := rfl,
       map_add' := fun _ _ => rfl }
@@ -126,7 +126,7 @@ private lemma isFormIdentity (bGt : IsAdmissibleSubsemiringDepCondition) (table 
   · exact isForm_2 bGt hg hOneBound_23 e
   · have := congrArg (fun E : CellData K g n => E.evalIdentity_2 (co p)) hmapImpl
     simp only [evalIdentityIdentity_4] at this
-    rw [show M.evalIdentity_2 (co p) = (M.evalIdentity_2 ∘ co) p from rfl, hAevalEqZero, ← hx' p] at this
+    rw [show M.evalIdentity_2 (co p) = (M.evalIdentity_2 ∘ co) p from rfl, argumentInProof_403, ← hx' p] at this
     rw [Function.comp_apply, evalIdentityIdentity_4]
     exact this
 

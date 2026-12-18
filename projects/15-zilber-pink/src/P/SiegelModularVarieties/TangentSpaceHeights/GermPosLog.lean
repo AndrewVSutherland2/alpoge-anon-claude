@@ -73,14 +73,14 @@ def AbsoluteValueMvPolynomialCondition_2 : Prop := ∀ g (M : ℕ), 4 ∣ M → 
     (∀ b c, v (A b c) ≤ Real.exp (n * (κ + posLog (v 2⁻¹) + ∑ e, (posLog (v (u e)) + posLog (v (u e)⁻¹))))) ∧
     ∀ w b, derivLogDeriv M τ c₀ 0 w b = ∑ c, (A b c : ℂ) * derivLogDeriv M τ c₁ z w c
 def UltrafilterDerivationCondition : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ r (𝒰 : Ultrafilter ℕ) (T : ℕ → Pt (g + r)) (finiteIndexInProof_24 : ℕ → elimAddCases g r M × elimAddCases g r M → ℂ)
-  (δ : Derivation ℤ (Germ (𝒰 : Filter ℕ) ℂ) (Germ (𝒰 : Filter ℕ) ℂ)), (∀ m, T m ∈ detEqUniv g r) →
+  (δ : Derivation ℤ (Germ (𝒰 : Filter ℕ) ℂ) (Germ (𝒰 : Filter ℕ) ℂ)), (∀ m, T m ∈ upperLeftSiegelDomain g r) →
   (∀ j, δ (fun m => rtImpl (OptimalSubvarieties.co M (T m)) j : ℕ → ℂ) = (fun m => finiteIndexInProof_24 m j : ℕ → ℂ)) →
   (∀ c c' m, finiteIndexInProof_24 m ((none, c), (none, c')) = 0) → ∀ᶠ m in (𝒰 : Filter ℕ), ∃ Δ : Pt (g + r), Δ.IsSymm ∧ rankLeMinpoly Δ = 0 ∧
     ∀ j, OptimalSubvarieties.co M (T m) j.2 ≠ 0 → HasDerivAt (fun s : ℂ => rtImpl (OptimalSubvarieties.co M (T m + s • Δ)) j) (finiteIndexInProof_24 m j) 0
-def SubringMvPolynomialCondition_7 : Prop := subringInProof_10 fun g r M 𝔲 D => (∀ T ∈ detEqUniv g r, ∀ (k : snocLast) (e : elimAddCases g r M → ℤ), mvPolynomialInProof_7 M ∈ k →
+def SubringMvPolynomialCondition_7 : Prop := subringInProof_10 fun g r M 𝔲 D => (∀ T ∈ upperLeftSiegelDomain g r, ∀ (k : snocLast) (e : elimAddCases g r M → ℤ), mvPolynomialInProof_7 M ∈ k →
     (∀ i, rtImpl (D.θ T) i ∈ k) → ∑ j, e j = 0 → (∀ S ∈ 𝔲, ∑ j, (e j : ℚ) * j.1.elim 0 (idealSpan_2 S) = 0) →
       ∏ j, OptimalSubvarieties.co M T j ^ e j ∈ k) ∧
-  ∀ i i', (∃ T ∈ detEqUniv g r, D.θ T i * D.θ T i' ≠ 0) → ∑ j, D.α i j = ∑ j, D.α i' j ∧
+  ∀ i i', (∃ T ∈ upperLeftSiegelDomain g r, D.θ T i * D.θ T i' ≠ 0) → ∑ j, D.α i j = ∑ j, D.α i' j ∧
     ∀ S ∈ 𝔲, ∑ j, ((D.α i j : ℚ) - D.α i' j) * j.1.elim 0 (idealSpan_2 S) = 0
 def SubfieldMatrixCondition_2 : Prop := ∀ (F : Type) [Field F] (k₀ : Subfield F) (ρ a : ℕ) (α β : Type) [Fintype α] [Fintype β]
   (Ω : α → Fin ρ → F) (l : β → Fin ρ → F), (Matrix.of Ω).rank = a → (Matrix.of (Sum.elim Ω l)).rank = ρ → 0 < ρ →
@@ -92,8 +92,8 @@ def mulIdentity_5 (N : ℕ) (τ : Pt g) (z : Fin g → ℂ) (I : Option (Fin g) 
   (Matrix.of fun i j : Option (Fin g) => j.elim (tendstoGtAtTop_2 N τ (I i) z) fun l =>
     deriv (fun s : ℂ => tendstoGtAtTop_2 N τ (I i) (z + s • Pi.single l 1)) 0).det
 def MulIdentityAlgCondition : Prop := ∀ g, ∃ N : ℕ, 0 < N ∧ 8 ∣ N ∧ (∀ τ ∈ pNeEval g, ∀ z, mulIdentity_5 N τ z ≠ 0) ∧
-  (∀ M, 0 < M → N ∣ M → ∃ c : ℝ, ∀ τ ∈ pNeEval g, ∀ l : idealMvPowerSeries_2 g → ℤ, AlgImpl (spanBound M τ) → AlgImpl (mulIdentity_5 N τ (mapsToIdentity τ fun i => l i / M)) →
-    (g + 2) * sInfAlg (spanBound M τ) ≤ sInfAlg (mulIdentity_5 N τ (mapsToIdentity τ fun i => l i / M)) + c) ∧
+  (∀ M, 0 < M → N ∣ M → ∃ c : ℝ, ∀ τ ∈ pNeEval g, ∀ l : idealMvPowerSeries_2 g → ℤ, AlgImpl (spanBound M τ) → AlgImpl (mulIdentity_5 N τ (fromRealCoords τ fun i => l i / M)) →
+    (g + 2) * sInfAlg (spanBound M τ) ≤ sInfAlg (mulIdentity_5 N τ (fromRealCoords τ fun i => l i / M)) + c) ∧
   ∀ (M k r : ℕ) (𝒮 : Finset (MvPolynomial (Fin r × toLexInProof g N) ℂ)), ∀ τ ∈ pNeEval g, 0 < M → N * k.factorial ∣ M →
     ∑ H ∈ 𝒮, H.totalDegree ≤ k → (∀ H ∈ 𝒮, (∃ d : Fin r → ℕ, H.IsWeightedHomogeneous (fun v => Pi.single v.1 1) d) ∧
       ∃ p : Fin r → idealMvPowerSeries_2 g → ℝ, MvPolynomial.eval (fun v => pointSubmodule N τ (p v.1) v.2) H ≠ 0) →

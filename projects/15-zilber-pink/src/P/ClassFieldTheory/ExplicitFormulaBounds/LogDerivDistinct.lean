@@ -100,9 +100,9 @@ theorem logDerivDistinct (F : ℂ → ℂ) (hF : Differentiable ℂ F) (hG : Exp
   have hsum : Summable (fun ρ : {ρ : ℂ // F ρ = 0} =>
       (analyticOrderNatAt F (ρ : ℂ) : ℂ) * (1 / (s - ρ) - 1 / (s₁ - ρ))) :=
     summableGtAnalyticOrderNatAt_2 F hF hG 2 h2 (fun ρ => 1 / (s - ρ) - 1 / (s₁ - ρ)) K hK
-  have differentiableOnEqExp : logDeriv F s = logDeriv F s₁ + sumLePow F (fun ρ => 1 / (s - ρ) - 1 / (s₁ - ρ)) := by
+  have argumentInProof_397 : logDeriv F s = logDeriv F s₁ + sumLePow F (fun ρ => 1 / (s - ρ) - 1 / (s₁ - ρ)) := by
     rw [← hsub]; ring
-  rw [differentiableOnEqExp, Complex.add_re]
+  rw [argumentInProof_397, Complex.add_re]
   congr 1
   unfold sumLePow analyticOrderNatAtInProof
   rw [Complex.re_tsum hsum]

@@ -7,7 +7,7 @@ public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Pi
 open Finset
 noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.IteNeRightIffFlatTheory
-open kroneckerMapTraceEnd
+open WeightedLabelledTensor
 
 section recInProof
 variable {ι : Type} {L : ι → Type} {X : ∀ i, L i → Type} [∀ i, Fintype (L i)] [∀ i, DecidableEq (L i)]
@@ -76,7 +76,7 @@ theorem OrderEmbOfFinCondition.supportEqHeight (hc : OrderEmbOfFinCondition P h 
   exact sum_congr rfl fun j _ => by rw [hc.2, Option.elim_some]
 end compress
 
-variable {M : Type} [Fintype M] {n : ℕ} (Y : M → kroneckerMapTraceEnd)
+variable {M : Type} [Fintype M] {n : ℕ} (Y : M → WeightedLabelledTensor)
 
 open Classical in
 def ringHomBound (ω : Fin n → M) (m : M) : Finset (Fin n) := {i | ω i = m}
@@ -100,10 +100,10 @@ theorem prod_eq_T_pi_pow : ∏ i, recInProof (X := fun m => (Y m).X) (ω i) (Y (
   exact arithmeticActionIdentity_21 (fun m' l hm' => (hc ⟨m', l⟩).1 _ fun hi => hm' ((iffOrderEmbOfFin.1 hi).symm.trans hj))
     fun l => (hc ⟨m, l⟩).2 j
 
-theorem sum_eq_totalWeight_pi_pow : ∑ i, ((Y (ω i)).finsuppStrictBound + ∑ p : Σ m, (Y m).V, (η p i).elim 0 ((Y p.1).wt p.2)) =
-    (pi fun m => pow (Y m) (k m)).supportLeUniv ξ := by
-  rw [sum_add_distrib, sum_comm, sumIdentity_28 (fun m => m) ω fun m => (Y m).finsuppStrictBound, add_comm]
+theorem sum_eq_totalWeight_pi_pow : ∑ i, ((Y (ω i)).weightOffset + ∑ p : Σ m, (Y m).V, (η p i).elim 0 ((Y p.1).wt p.2)) =
+    (pi fun m => pow (Y m) (k m)).totalWeight ξ := by
+  rw [sum_add_distrib, sum_comm, sumIdentity_28 (fun m => m) ω fun m => (Y m).weightOffset, add_comm]
   exact congrArg₂ (· + ·) (sum_congr rfl fun p _ => (hc p).supportEqHeight _)
-    (sum_congr rfl fun m _ => (mul_comm ..).trans (congrArg (fun r : ℕ => r * (Y m).finsuppStrictBound) (h m)))
+    (sum_congr rfl fun m _ => (mul_comm ..).trans (congrArg (fun r : ℕ => r * (Y m).weightOffset) (h m)))
 
 end ArithmeticProofFramework.FlatRealization.IteNeRightIffFlatTheory

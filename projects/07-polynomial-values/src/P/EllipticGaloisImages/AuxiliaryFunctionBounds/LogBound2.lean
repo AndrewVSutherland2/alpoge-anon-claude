@@ -13,7 +13,7 @@ private theorem logBound_625 {x : ℝ} (hx : 1 ≤ x) :
     rw [Real.log_div (by positivity) hx0.ne'] at h
     have : (x + 1) / x - 1 = 1 / x := by field_simp; ring
     linarith
-  have differentiableOnEqExp : 0 ≤ Real.log (x + 1) - Real.log x := by
+  have argumentInProof_397 : 0 ≤ Real.log (x + 1) - Real.log x := by
     have := Real.log_le_log hx0 (show x ≤ x + 1 by linarith)
     linarith
   have hmul : (x + 1) * (Real.log (x + 1) - Real.log x) ≤ 2 := by

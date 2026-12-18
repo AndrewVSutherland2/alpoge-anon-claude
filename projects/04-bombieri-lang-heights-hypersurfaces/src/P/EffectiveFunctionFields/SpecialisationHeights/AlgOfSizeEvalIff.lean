@@ -115,7 +115,7 @@ private theorem boundedDegreeMvPolynomial_77 {Q : System} (hL : Q.ModelCondition
   · exact boundedDegree (by omega) (boundedDegreeMvPolynomial_8 _ _)
   · exact boundedDegree (by omega) (boundedDegreeMvPolynomial_8 _ _)
 
-theorem algOfSizeEvalIff {G : ℕ → ℕ} (hG : ValuationCondition G) (modelCondition_11 : SizeCalculus.ModelCondition G) {Q : System} {X : submoduleInProof_4 n}
+theorem algOfSizeEvalIff {G : ℕ → ℕ} (hG : IsGrowthFunction G) (modelCondition_11 : SizeCalculus.ModelCondition G) {Q : System} {X : submoduleInProof_4 n}
     {z : Fin Q.N → X.K} {a : X.K} {s : ℕ} (hL : Q.ModelCondition) (hQ : Q.CardNatAbsCondition s) (hz : ∀ p, AlgOfSize s X.τ (z p))
     (ha : AlgOfSize s X.τ a) :
     (∀ p, AlgOfSize (G^[4] s) X.τ (Q.evalIff a⁻¹ z p)) ∧

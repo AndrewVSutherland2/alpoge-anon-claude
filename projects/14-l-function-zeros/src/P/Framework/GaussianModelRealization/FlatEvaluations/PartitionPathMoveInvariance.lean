@@ -14,8 +14,8 @@ variable {I : Finset BinaryIndex} {j : ℕ} {g : Equiv.Perm (SampleSpace BinaryI
 
 theorem singleIdentityIdentity_10 (x : PartitionPath BinaryIndex) : singleIdentity_5 (x.move g) = singleIdentity_5 x := by
   have hi : Function.Injective (SamplePartition.move g) := (ElimCondition.elimInr_8 g).injective
-  have h : RenamingCondition_2 (x.move g) = RenamingCondition_2 x := funext fun E => by
-    simp only [RenamingCondition_2, PartitionPath.move, hi.eq_iff]
+  have h : JumpsWithin (x.move g) = JumpsWithin x := funext fun E => by
+    simp only [JumpsWithin, PartitionPath.move, hi.eq_iff]
   unfold singleIdentity_5; rw [h]
 
 private theorem univIdentity_22 {A B : Type} [Fintype A] [DecidableEq B] {f f' : A → B}
@@ -37,7 +37,7 @@ theorem moveIdentity_34 (Y : SamplePartition BinaryIndex) : logUniv_2 (Y.move g)
   rw [logUniv_2, logUniv_2, ← h]
   exact congrArg (fun n : ℕ => Real.log n) (univIdentity_22 (he Y))
 
-theorem moveComap (x : PartitionPath BinaryIndex) : ((cMFieldProperties_2 I j (x.move g)).comap e).Eqv (cMFieldProperties_2 I j x) := by
+theorem moveComap (x : PartitionPath BinaryIndex) : ((sampleFamily I j (x.move g)).comap e).Eqv (sampleFamily I j x) := by
   have hw : ioiLogUniv (x.move g) I j = ioiLogUniv x I j := by simp only [ioiLogUniv, PartitionPath.move, moveIdentity_34 he]
   have hb := singleIdentityIdentity_10 (g := g) x
   have d₁ := (FlatRecTheory.recGt_2 I j (x.move g) (singleIdentity_5 (x.move g))).comap e

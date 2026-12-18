@@ -84,7 +84,7 @@ theorem submoduleMatrixIdentity_2 (h : MatrixMoveTagData r) {x : PartitionPath B
       (ρ.M.strict (by simp [hrel])) (traceEqZero_2 ρ _ _ c b)
 
 omit [DecidableEq σ] in
-theorem columnImageStrictBound (h : MatrixMoveTagData r) {x : PartitionPath BinaryIndex} (hx : TagCondition I x) (b : ℝ) (v : σ → ℚ) :
+theorem exists_columnImage_sup_pow_eq (h : MatrixMoveTagData r) {x : PartitionPath BinaryIndex} (hx : TagCondition I x) (b : ℝ) (v : σ → ℚ) :
     ∃ u w, AevalIffInjectiveIdentityCondition A u ∧ ∀ c, columnImage v (step1Impl ρ x c b) ⊔ pow σ (submoduleMatrix_5 ρ) =
       columnImage w (ρ.U ⟨u, c⟩) ⊔ pow σ (submoduleMatrix_5 ρ) := by
   rcases submoduleMatrixIdentity_2 ρ h hx b with ⟨u, hu, he⟩ | he
@@ -155,7 +155,7 @@ omit [DecidableEq σ] in
 theorem matrixIdentity_647 (h : MatrixMoveTagData r) (hx : ∀ i, TagCondition I (x i)) (β : ℝ) :
     ∃ (u : ι → A.C) (w : Matrix σ ι ℚ), (∀ i, AevalIffInjectiveIdentityCondition A (u i)) ∧
       ∀ c, cardBound_2 ρ v x β₀ β c = subInProof_161 ρ u w c := by
-  choose u w hu he using fun i => columnImageStrictBound ρ h (hx i) (β - β₀ i) fun m => v m i
+  choose u w hu he using fun i => exists_columnImage_sup_pow_eq ρ h (hx i) (β - β₀ i) fun m => v m i
   exact ⟨u, fun m i => w i m, hu, fun c => leAntisymmSupLeEq_4 fun i => he i c⟩
 
 theorem addEqMin (h : MatrixMoveTagData r) (hx : ∀ i, TagCondition I (x i)) :

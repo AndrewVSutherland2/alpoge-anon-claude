@@ -140,36 +140,36 @@ variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {y z : A.M.F} {
 include d
 open ArithmeticGaussianGeometry
 
-private theorem convGtStep (δ R : ℝ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (i : ℤ) :
+private theorem convGtStep (δ R : ℝ) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (i : ℤ) :
     (convInProof ⌊R / δ⌋₊ (fun j => y.step (j * δ)) (fun j => z.step (j * δ)) i).ValuationCondition :=
-  convValuationCondition d (fun j => ⟨xEqZero.2 _, subringInProof_8.2 _⟩) i
+  convValuationCondition d (fun j => ⟨argumentInProof_444.2 _, subringInProof_8.2 _⟩) i
 
-private theorem hasSumGtLocalBoxSumDefect (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz :
+private theorem hasSum_weighted_localBoxSumDefect (hδ : 0 < δ) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz :
     StepLogCondition z δ R)
     {w : Nat.Primes → ℝ} {c : ℝ} (hw : ∀ ℓ, |w ℓ| ≤ c * Real.log ℓ) :
     HasSum (fun ℓ => w ℓ * A.localBoxSumDefect ℓ y z) (δ * ∑ i ∈ Finset.Ioc (-(2 * ⌊R / δ⌋₊ : ℤ)) (2 * ⌊R / δ⌋₊),
       ∑' ℓ, w ℓ * ((convInProof ⌊R / δ⌋₊ (fun j => y.step (j * δ)) (fun j => z.step (j * δ)) i).adjoinEqTop
           ℓ).toReal) := by
   convert (hasSum_sum (s := Finset.Ioc (-(2 * ⌊R / δ⌋₊ : ℤ)) (2 * ⌊R / δ⌋₊)) fun i _ =>
-    ((convGtStep d δ R xEqZero subringInProof_8 i).fin.summableGtToReal hw).hasSum).mul_left δ using 1
+    ((convGtStep d δ R argumentInProof_444 subringInProof_8 i).fin.summableGtToReal hw).hasSum).mul_left δ using 1
   funext ℓ
   simp only [localBoxSumDefectEqIoc_2 ℓ hδ hy hz, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => by ring
 
-theorem relDistinct_13 (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) 
+theorem relDistinct_13 (hδ : 0 < δ) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) 
     (hz : StepLogCondition z δ R) (ℓ : Nat.Primes) (i : ℤ) : (A.pl ℓ).T.rel (A.realize ℓ ((y ⊞₂ z).step (i * δ)))
       ((Finset.Icc (-(⌊R / δ⌋₊ : ℤ)) ⌊R / δ⌋₊).sup fun j =>
         A.realize ℓ (y.step (j * δ) ⊓ z.step ((i - j : ℤ) * δ))) ≠ ∞ := by
   rw [← convEqRel ℓ hδ hy hz]
-  exact (convGtStep d _ _ xEqZero subringInProof_8 i).fin.comapAtTop ℓ
+  exact (convGtStep d _ _ argumentInProof_444 subringInProof_8 i).fin.comapAtTop ℓ
 
-theorem summableGtLog_2 (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) 
+theorem summableGtLog_2 (hδ : 0 < δ) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) 
     (hz : StepLogCondition z δ R) :
     Summable fun ℓ : Nat.Primes => Real.log ℓ * A.localBoxSumDefect ℓ y z := by
-  exact (hasSumGtLocalBoxSumDefect d hδ xEqZero subringInProof_8 hy hz (c := 1) fun ℓ => by
+  exact (hasSum_weighted_localBoxSumDefect d hδ argumentInProof_444 subringInProof_8 hy hz (c := 1) fun ℓ => by
     rw [one_mul, abs_of_nonneg (Real.log_natCast_nonneg _)]).summable
 
-theorem toRingHomEqFinrank (hδ : 0 < δ) (hR : δ ≤ R) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz :
+theorem toRingHomEqFinrank (hδ : 0 < δ) (hR : δ ≤ R) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz :
     StepLogCondition z δ R)
     (χ : A.M.Sub Unit → ℝ) (h₀ : χ ⊥ = 0) (w : Nat.Primes → ℝ) (c : ℝ) (hw : ∀ ℓ, |w ℓ| ≤ c *
         Real.log ℓ)
@@ -181,13 +181,13 @@ theorem toRingHomEqFinrank (hδ : 0 < δ) (hR : δ ≤ R) (xEqZero : A.IsFiniteS
   obtain ⟨q, hq, hq'⟩ := mulLeLog ((one_le_div hδ).2 hR)
   have hY := hy.stepEqTop_3 hδ le_rfl
   have hZImpl := hz.stepEqTop_3 hδ le_rfl
-  have key := iocBound_2 d hY.1 hZImpl.1 hq (hY.2.trans hZImpl.2.symm) (fun j => ⟨xEqZero.2 _, subringInProof_8.2 _⟩)
+  have key := iocBound_2 d hY.1 hZImpl.1 hq (hY.2.trans hZImpl.2.symm) (fun j => ⟨argumentInProof_444.2 _, subringInProof_8.2 _⟩)
       χ h₀ hw hχ
   have h2 : 24 * (R / δ) * Real.log (2 * (R / δ)) * (δ * e) = 24 * R * Real.log (2 * R / δ) * e :=
       by
     rw [← mul_div_assoc]; field_simp
   simp only [NumberFieldFinrankCondition_10.conv] at key
-  simp only [StepLogCondition.stepEqIcc hδ hy hz, (hasSumGtLocalBoxSumDefect d hδ xEqZero subringInProof_8 hy hz hw).tsum_eq]
+  simp only [StepLogCondition.stepEqIcc hδ hy hz, (hasSum_weighted_localBoxSumDefect d hδ argumentInProof_444 subringInProof_8 hy hz hw).tsum_eq]
   linarith [mul_le_mul_of_nonneg_left key hδ.le, mul_le_mul_of_nonneg_right hq' (mul_nonneg hδ.le
       he)]
 

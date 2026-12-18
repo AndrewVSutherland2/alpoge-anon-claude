@@ -46,7 +46,7 @@ private theorem logBound_621 (hL : NumberFieldPlaceCondition) {F : Type} [Field 
   have hprodImpl : Real.log (∏ i, w.norm (u i)) = ∑ i, Real.log (w.norm (u i)) :=
     Real.log_prod fun i _ => (hnz _ (hu i)).ne'
   have hInfinitePlaceIdentity_4 : 0 < ∏ i, w.norm (u i) := Finset.prod_pos fun i _ => hnz _ (hu i)
-  have differentiableOnEqExp : 0 ≤ Real.log (w.bound N) + Real.log (w.norm b) + Real.log (w.norm j) := by
+  have argumentInProof_397 : 0 ≤ Real.log (w.bound N) + Real.log (w.norm b) + Real.log (w.norm j) := by
     rw [← Real.log_mul hN.ne' hb.ne', ← Real.log_mul (mul_pos hN hb).ne' hj.ne', mul_assoc, ← (h1 w b j).1]
     exact Real.log_nonneg hbj
   rw [Real.log_div hj.ne' hInfinitePlaceIdentity_4.ne', hprodImpl, logIdentity_6 hL]

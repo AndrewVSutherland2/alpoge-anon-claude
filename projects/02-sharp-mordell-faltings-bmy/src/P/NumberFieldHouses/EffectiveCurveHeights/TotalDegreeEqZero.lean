@@ -32,10 +32,10 @@ theorem totalDegreeEqZero_4 {D : ℕ} {Δ Φ : subringInProof_4 F} (hΔ : Δ.IsH
   by_contra hdegImpl
   have hinj : Function.Injective (MvPolynomial.map (σ := Fin 2) (algebraMap F (AlgebraicClosure F))) :=
     MvPolynomial.map_injective _ (algebraMap F (AlgebraicClosure F)).injective
-  set Δ' := MvPolynomial.map (algebraMap F (AlgebraicClosure F)) Δ with hValueNeZero_15
+  set Δ' := MvPolynomial.map (algebraMap F (AlgebraicClosure F)) Δ with argumentInProof_429
   set Φ' := MvPolynomial.map (algebraMap F (AlgebraicClosure F)) Φ with latticeInProof_18
   set h' := MvPolynomial.map (algebraMap F (AlgebraicClosure F)) h with hh'
-  have hMapZeroDistinct_4 : Δ' ≠ 0 := fun h0 => hValueNonneg_26 (hinj (by rw [← hValueNeZero_15, h0, map_zero]))
+  have hMapZeroDistinct_4 : Δ' ≠ 0 := fun h0 => hValueNonneg_26 (hinj (by rw [← argumentInProof_429, h0, map_zero]))
   have hIsHomogeneousIdentity_5 : Δ'.IsHomogeneous D := hΔ.map _
   have hEvalDistinctEqDeg : mvPolynomialPolynomial_5 Δ' ≠ 0 := fun h0 =>
     hMapZeroDistinct_4 (pEqQ_3 hIsHomogeneousIdentity_5 (MvPolynomial.isHomogeneous_zero _ _ D) (by rw [h0, map_zero]))
@@ -98,7 +98,7 @@ theorem totalDegreeEqZero_4 {D : ℕ} {Δ Φ : subringInProof_4 F} (hΔ : Δ.IsH
   obtain ⟨q, hq⟩ := h1
   obtain ⟨r, hr⟩ := h2
   refine hz t (1 + c * t) hnz ?_ ?_
-  · rw [hValueNeZero_15, hq, map_mul, map_mul, ← hh', hzeroImpl, zero_mul]
+  · rw [argumentInProof_429, hq, map_mul, map_mul, ← hh', hzeroImpl, zero_mul]
   · rw [latticeInProof_18, hr, map_mul, map_mul, ← hh', hzeroImpl, zero_mul]
 
 end Arithmetic.EffectiveCurveHeights.SmoothEtaleChart

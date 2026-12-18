@@ -39,7 +39,7 @@ theorem isAlgebraicInsert (_h : ValuationSubringData_20) : LaurentExpansions.Val
     exact ⟨μ, ⟨Δ, addMembership, hμ, w⟩, this.1, i, this.2⟩
   choose χ hχ using fun v : InfinitePlace E => FiniteDimensionalRangeFiniteRangeTheory.existsToAlgebraIsAlgebraic σ v.embedding
   choose W hW using castSuccEqLast σ
-  choose μ hμ valueNeZero_2 hm using fun v => key _ ((locInProof_2.restrictInProof_21 K).2.1 (χ v))
+  choose μ hμ argumentInProof_443 hm using fun v => key _ ((locInProof_2.restrictInProof_21 K).2.1 (χ v))
   choose μ' hμ' hRaHa hm' using fun v => key _ ((locInProof_2.restrictInProof_21 K).1 (W v))
   have hNormEqInfinitePlace_3 : ∀ v a, ‖χ v (σ a)‖ = v a := fun v a => by rw [hχ, InfinitePlace.norm_embedding_eq]
   refine ⟨μ, μ', fun v => ?_, fun v => ?_, ?_⟩
@@ -50,7 +50,7 @@ theorem isAlgebraicInsert (_h : ValuationSubringData_20) : LaurentExpansions.Val
   have := locInProof_2.restrictInProof_12 E _ _ 1 k N (ι ∘ b) (ι ∘ a) l μ μ' one_pos N.pos (FiniteDimensionalRangeFiniteRangeTheory.valueNeZero_194 ι hb)
     (FiniteDimensionalRangeFiniteRangeTheory.valueNeZero_194 ι ha) hl'
     (finiteDimensionalFieldRange σ T (fun Δ => x.ev (τ / Δ.u)) fun v => (hμ' v).imp fun _ h => ⟨h.1, h.2.1⟩)
-    (fun v => ⟨valueNeZero_2 v, (hm v).imp fun i h j => (h j).imp fun G e => ⟨(hNormEqInfinitePlace_3 v G).ge.trans e.1, e.2⟩⟩)
+    (fun v => ⟨argumentInProof_443 v, (hm v).imp fun i h j => (h j).imp fun G e => ⟨(hNormEqInfinitePlace_3 v G).ge.trans e.1, e.2⟩⟩)
     fun v => ⟨hRaHa v, (hm' v).imp fun i h j => (h j).imp fun G e => ⟨(hW v _).1 (by
       rw [map_mul, map_natCast]; exact e.1), e.2⟩⟩
   simp only [FiniteDimensionalRangeFiniteRangeTheory.logHeight_comp_ringHom, Nat.cast_one, one_mul] at this

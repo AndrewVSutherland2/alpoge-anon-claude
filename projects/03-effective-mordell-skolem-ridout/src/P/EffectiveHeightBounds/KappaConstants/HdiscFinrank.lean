@@ -157,7 +157,7 @@ theorem mvPolynomialLeAdjoinMembership (A : ℕ → ℕ → ℕ → ℕ → ℕ)
           mul_le_mul_of_nonneg_left hyh he0
       _ ≤ _ := mul_le_mul he1 (mul_le_mul hAle hHLEqBy hExpEqMulPos hRangeEqSumNonneg)
           (mul_nonneg (by positivity) hExpEqMulPos) hLogIdentity_29
-  have differentiableOnEqExp : Real.log e ≤ (d.factorial : ℝ) * (1 + hL + MatrixDetCondition_4) := by
+  have argumentInProof_397 : Real.log e ≤ (d.factorial : ℝ) * (1 + hL + MatrixDetCondition_4) := by
     calc Real.log e ≤ e := Real.log_le_self he0
       _ ≤ d.factorial := he1
       _ ≤ (d.factorial : ℝ) * (1 + hL + MatrixDetCondition_4) := le_mul_of_one_le_right hLogIdentity_29 hB1
@@ -170,7 +170,7 @@ theorem mvPolynomialLeAdjoinMembership (A : ℕ → ℕ → ℕ → ℕ → ℕ)
   calc mvPolynomialInProof_15 ≤ (e : ℝ) * hy + Real.log e := hz
     _ ≤ (d.factorial : ℝ) * ((∑ e' ∈ Finset.range (d.factorial + 1), (A n (R * e') e' t : ℝ)) *
           (((C d : ℝ) + 1) * (1 + hL + MatrixDetCondition_4))) + (d.factorial : ℝ) * (1 + hL + MatrixDetCondition_4) :=
-        add_le_add hstepImpl differentiableOnEqExp
+        add_le_add hstepImpl argumentInProof_397
     _ ≤ (d.factorial : ℝ) * ((∑ e' ∈ Finset.range (d.factorial + 1), (A n (R * e') e' t : ℝ)) *
           (((C d : ℝ) + 1) * (1 + hL + MatrixDetCondition_4))) + (d.factorial : ℝ) * (1 + hL + MatrixDetCondition_4) +
           (1 + hL + MatrixDetCondition_4) := le_add_of_nonneg_right (zero_le_one.trans hB1)
@@ -194,16 +194,16 @@ theorem hdiscFinrank : AdjoinMembershipCondition := by
     intro r g
     funext j
     simp [L']
-  choose subInProof_6 hEvalEqZero using fun w : InfinitePlace M => existsInjectiveInjective M w.embedding τ
+  choose subInProof_6 argumentInProof_411 using fun w : InfinitePlace M => existsInjectiveInjective M w.embedding τ
   let infinitePlaceInProof_42 : InfinitePlace M → Fin n → Fin (R * e) := fun w i => P (f i, subInProof_6 w)
-  let submoduleZMod_2 : FinitePlace M → Fin n → Fin (R * e) := fun _ i => P (f i, 1)
+  let argumentInProof_439 : FinitePlace M → Fin n → Fin (R * e) := fun _ i => P (f i, 1)
   let xM : Fin n → M := fun i => (x i : M)
   obtain ⟨i₀, hi₀⟩ : ∃ i, x i ≠ 0 := by
     by_contra h
     push_neg at h
     exact hx (funext h)
   have hAevalEqRange : xM ≠ 0 := fun h => hi₀ (by simpa [xM] using congrFun h i₀)
-  have posLogInProof_3 : Frames L' ∅ infinitePlaceInProof_42 submoduleZMod_2 := by
+  have posLogInProof_3 : Frames L' ∅ infinitePlaceInProof_42 argumentInProof_439 := by
     refine ⟨fun w => ?_, fun v hvImpl => by simp at hvImpl⟩
     have mulLeAdd : (fun i => L' (infinitePlaceInProof_42 w i)) =
         (((subInProof_6 w : M →+* M).comp ι).mapMatrix (Matrix.of fun i j => L (f i) j)).row := by
@@ -218,9 +218,9 @@ theorem hdiscFinrank : AdjoinMembershipCondition := by
       w (L' (infinitePlaceInProof_42 w i) ⬝ᵥ xM) = ‖∑ j : Fin n, σ (L (f i) j) * (x j : ℂ)‖ := by
     intro w i
     rw [← InfinitePlace.norm_embedding_eq, show infinitePlaceInProof_42 w i = P (f i, subInProof_6 w) from rfl, hL']
-    simp only [dotProduct, xM, map_sum, map_mul, map_intCast, hEvalEqZero, hτ']
+    simp only [dotProduct, xM, map_sum, map_mul, map_intCast, argumentInProof_411, hτ']
   have hnI : ∀ w : InfinitePlace M, infiniteNorm w xM = intSupNorm x := fun w => infiniteNormIdentity_4 w x
-  have hlhs : lhs L' ∅ infinitePlaceInProof_42 submoduleZMod_2 xM =
+  have hlhs : lhs L' ∅ infinitePlaceInProof_42 argumentInProof_439 xM =
       (∏ i, ‖∑ j : Fin n, σ (L (f i) j) * (x j : ℂ)‖ / intSupNorm x) ^ e := by
     unfold lhs
     rw [Finset.prod_empty, mul_one]
@@ -247,16 +247,16 @@ theorem hdiscFinrank : AdjoinMembershipCondition := by
     have : (0 : ℝ) ≤ 1 / ((t : ℝ) + 1) := by positivity
     have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     linarith
-  have hineq : lhs L' ∅ infinitePlaceInProof_42 submoduleZMod_2 xM ≤ relativeLogHeight xM ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1))) := by
+  have hineq : lhs L' ∅ infinitePlaceInProof_42 argumentInProof_439 xM ≤ relativeLogHeight xM ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1))) := by
     rw [hlhs]
     calc _ ≤ (intSupNorm x ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1)))) ^ e := pow_le_pow_left₀ hAevalGtElim hleInProof e
       _ = (intSupNorm x ^ e) ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1))) := by
         rw [← Real.rpow_mul_natCast hSPos.le, ← Real.rpow_natCast_mul hSPos.le, mul_comm]
       _ ≤ _ := Real.rpow_le_rpow_of_nonpos hRelativeLogHeightIdentity hrel hz
   obtain ⟨y, hy0, hyx, hyh⟩ : ∃ y : Fin n → M, y ≠ 0 ∧ y ⬝ᵥ xM = 0 ∧
-      affineHeight y ≤ (A n (R * e) e t : ℝ) * prodMemF L' ∅ := by
-    by_cases hcaseImpl : (A n (R * e) e t : ℝ) * prodMemF L' ∅ < affineHeight xM
-    · exact hNF n (R * e) e t hn M he L' ∅ infinitePlaceInProof_42 submoduleZMod_2 posLogInProof_3 xM hAevalEqRange hineq hcaseImpl
+      affineHeight y ≤ (A n (R * e) e t : ℝ) * subspaceDataSize L' ∅ := by
+    by_cases hcaseImpl : (A n (R * e) e t : ℝ) * subspaceDataSize L' ∅ < affineHeight xM
+    · exact hNF n (R * e) e t hn M he L' ∅ infinitePlaceInProof_42 argumentInProof_439 posLogInProof_3 xM hAevalEqRange hineq hcaseImpl
     · push_neg at hcaseImpl
       obtain ⟨u, hu0, tendstoAtTop_26, hUpperRightHomIdentity⟩ := affineHeightDistinct_2 hn hAevalEqRange
       exact ⟨u, hu0, tendstoAtTop_26, hUpperRightHomIdentity.trans hcaseImpl⟩
@@ -280,8 +280,8 @@ theorem hdiscFinrank : AdjoinMembershipCondition := by
     exact Real.iSup_le (fun k => (hFormHeightIdentity_3 k).le.trans
       (Finite.le_ciSup_of_le (P.symm k).1 le_rfl)) h0
   have hHLNonneg : 0 ≤ listHeight L' := (hbasic M n (R * e) L' ∅).2.2.1
-  have permInProof_12 : prodMemF L' ∅ = 1 + listHeight L' + Real.log |(discr M : ℝ)| := by
-    unfold prodMemF idealAbsNorm
+  have permInProof_12 : subspaceDataSize L' ∅ = 1 + listHeight L' + Real.log |(discr M : ℝ)| := by
+    unfold subspaceDataSize idealAbsNorm
     rw [Finset.prod_empty, Real.log_one, add_zero]
   rw [permInProof_12] at hyh
   exact mvPolynomialLeAdjoinMembership A C n R d t e hdegImpl hMatrixDetEqProd hyh hHLBound hHLNonneg (hbasic M n (R * e) L' ∅).1 hdisc

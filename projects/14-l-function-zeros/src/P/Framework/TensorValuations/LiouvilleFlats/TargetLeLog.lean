@@ -34,13 +34,13 @@ private theorem cardIdentity_38 (ι : Type) [Fintype ι] [DecidableEq ι] :
     Real.log (Fintype.card (ι → Q)) = Fintype.card ι * Real.log (Fintype.card Q) := by
   rw [Fintype.card_fun, Nat.cast_pow, Real.log_pow]
 
-private theorem logGt_12 {P : Type} (F : TensorValuation P) (L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ) {k : ℕ}
-    (τ : Fin 3 → ℕ) (M : Finset (Fin k)) (z : P) (y : weierstrassCurveSubmodule → P) {t : ℝ} (ht : ∀ l, F.d z (y l) ≤ t)
-    (h0 : (fun x : weierstrassCurveSubmodule → Fin k → Q => (∏ i ∈ M, L 0 fun l => x l i) * sumMemSubmodule_2 L k τ M x) ≠ 0) :
-    F.val (labelledTensor (fun x : weierstrassCurveSubmodule → Fin k → Q => (∏ i ∈ M, L 0 fun l => x l i) * sumMemSubmodule_2 L k τ M x) y) ≤
+private theorem logGt_12 {P : Type} (F : TensorValuation P) (L : Fin 3 → (CellLeg → Q) → ℚ) {k : ℕ}
+    (τ : Fin 3 → ℕ) (M : Finset (Fin k)) (z : P) (y : CellLeg → P) {t : ℝ} (ht : ∀ l, F.d z (y l) ≤ t)
+    (h0 : (fun x : CellLeg → Fin k → Q => (∏ i ∈ M, L 0 fun l => x l i) * sumMemSubmodule_2 L k τ M x) ≠ 0) :
+    F.val (labelledTensor (fun x : CellLeg → Fin k → Q => (∏ i ∈ M, L 0 fun l => x l i) * sumMemSubmodule_2 L k τ M x) y) ≤
       #M * F.val (labelledTensor (L 0) y) + (k - #M) * (4 * t * Real.log (Fintype.card Q)) := by
   obtain ⟨x₀, hx₀⟩ := Function.ne_iff.1 h0
-  let R : (weierstrassCurveSubmodule → ↥Mᶜ → Q) → ℚ := fun u =>
+  let R : (CellLeg → ↥Mᶜ → Q) → ℚ := fun u =>
     sumMemSubmodule_2 L k τ M fun l i => if hi : i ∈ M then x₀ l i else u l ⟨i, mem_compl.2 hi⟩
   have hR := logBound_460 F R z y ht
   simp only [cardIdentity_38, Fintype.card_coe, card_compl, Fintype.card_fin, Fintype.card_prod,
@@ -59,10 +59,10 @@ private theorem logGt_12 {P : Type} (F : TensorValuation P) (L : Fin 3 → (weie
         card_univ, Fintype.card_coe, nsmul_eq_mul]
       linarith
 
-theorem logBound_313 {P : Type} (F : TensorValuation P) (L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ) (k : ℕ) (τ : Fin 3 → ℕ)
-    {μ : ℕ} (hμ : μ ≤ τ 0) (hk : μ ≤ k) (z : P) (y w : weierstrassCurveSubmodule → P) {t : ℝ}
+theorem logBound_313 {P : Type} (F : TensorValuation P) (L : Fin 3 → (CellLeg → Q) → ℚ) (k : ℕ) (τ : Fin 3 → ℕ)
+    {μ : ℕ} (hμ : μ ≤ τ 0) (hk : μ ≤ k) (z : P) (y w : CellLeg → P) {t : ℝ}
     (ht : ∀ l, F.d z (y l) ≤ t) :
-    F.val (labelledTensor (expIntegral L k τ) y) ≤
+    F.val (labelledTensor (tensorTermByCounts L k τ) y) ≤
       μ * (F.val (labelledTensor (L 0) w) + Real.log (Fintype.card Q) * ∑ l, F.d (w l) (y l)) +
       (k - μ) * (4 * t * Real.log (Fintype.card Q)) + 4 * t * Real.log (k.choose μ) := by
   have hQ := Real.log_natCast_nonneg (Fintype.card Q)
@@ -70,7 +70,7 @@ theorem logBound_313 {P : Type} (F : TensorValuation P) (L : Fin 3 → (weierstr
   have hc := Real.log_natCast_nonneg (k.choose μ)
   have hsum : F.g y ≤ 4 * t := (F.sumBound_31 y z).trans <| by
     simpa using sum_le_card_nsmul univ _ t fun l _ => ht l
-  by_cases h0 : expIntegral L k τ = 0
+  by_cases h0 : tensorTermByCounts L k τ = 0
   · rw [h0, F.zero]
     have := mul_nonneg (Nat.cast_nonneg μ) (add_nonneg (F.valueNonneg_3 (labelledTensor (L 0) w))
       (mul_nonneg hQ (sum_nonneg fun l (_ : l ∈ univ) => F.valueNonneg_14 (w l) (y l))))
@@ -90,9 +90,9 @@ theorem logBound_313 {P : Type} (F : TensorValuation P) (L : Fin 3 → (weierstr
     linarith
 
 private theorem logBound_92 {P : Type} (G : IccMaxData P) {g k : ℕ} (hg : 0 < g)
-    (L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ) (τ : GeneratorsCondition g k) (μ : LamDenseIsDenseLamData g → ℕ) (hμ : ∀ s, μ s ≤ τ s 0)
-    (z : LamDenseIsDenseLamData g → P) (Φ : MeasureProdCondition g → P)
-    (c : LamDenseIsDenseLamData g → weierstrassCurveSubmodule → P) (y : mvPolynomialMatrix g → P) {σ ε : ℝ} (hσ : ∀ s, G.val (labelledTensor (L 0) (c s)) ≤ σ)
+    (L : Fin 3 → (CellLeg → Q) → ℚ) (τ : GeneratorsCondition g k) (μ : GridCell g → ℕ) (hμ : ∀ s, μ s ≤ τ s 0)
+    (z : GridCell g → P) (Φ : GridEdge g → P)
+    (c : GridCell g → CellLeg → P) (y : BoundaryEdge g → P) {σ ε : ℝ} (hσ : ∀ s, G.val (labelledTensor (L 0) (c s)) ≤ σ)
     (sumEqZero_6 : ∀ s l, G.d (z s) (Φ (succCastSucc s l)) ≤ 1 / g)
     (hdiagInProof_2 : ∑ s, ∑ l, G.d (G.aMemIntermediateField (z s) (c s l) (1 / g)) (Φ (succCastSucc s l)) ≤ ε * g)
     (hend : ∀ e, G.d (Φ (lastInProof e)) (y e) ≤ ε) :
@@ -103,7 +103,7 @@ private theorem logBound_92 {P : Type} (G : IccMaxData P) {g k : ℕ} (hg : 0 < 
   have hg' : (0 : ℝ) < g := by exact_mod_cast hg
   have hr : (1 / g : ℝ) ∈ Set.Icc (0 : ℝ) 1 :=
     ⟨by positivity, (div_le_one hg').2 (by exact_mod_cast hg)⟩
-  have hPolynomialBound : ∀ s, G.val (labelledTensor (expIntegral L k fun c => (τ s c : ℕ)) (Φ ∘ succCastSucc s)) ≤
+  have hPolynomialBound : ∀ s, G.val (labelledTensor (tensorTermByCounts L k fun c => (τ s c : ℕ)) (Φ ∘ succCastSucc s)) ≤
       μ s * σ * (1 / g) + k * Real.log (Fintype.card Q) *
         ∑ l, G.d (G.aMemIntermediateField (z s) (c s l) (1 / g)) (Φ (succCastSucc s l)) +
       (k - μ s) * (4 * (1 / g) * Real.log (Fintype.card Q)) +
@@ -126,7 +126,7 @@ private theorem logBound_92 {P : Type} (G : IccMaxData P) {g k : ℕ} (hg : 0 < 
   rw [cardIdentity_38, Fintype.card_fin] at hΦ
   have shrinkInProof := sum_le_card_nsmul univ (fun e => G.d ((Φ ∘ lastInProof) e) (y e)) ε fun e _ => hend e
   have hPolynomialBound_2 : G.val (labelledTensor (elimEqMatrix L τ) (Φ ∘ lastInProof)) ≤
-      ∑ s, G.val (labelledTensor (expIntegral L k fun c => (τ s c : ℕ)) (Φ ∘ succCastSucc s)) := polynomialBound_5 _ _ _
+      ∑ s, G.val (labelledTensor (tensorTermByCounts L k fun c => (τ s c : ℕ)) (Φ ∘ succCastSucc s)) := polynomialBound_5 _ _ _
   have hsum := sum_le_sum fun s (_ : s ∈ univ) => hPolynomialBound s
   simp only [sum_add_distrib, sum_sub_distrib, ← sum_mul, ← mul_sum, sum_const, card_univ,
     Fintype.card_fun, Fintype.card_fin, Fintype.card_prod, Fintype.card_bool,
@@ -138,8 +138,8 @@ private theorem logBound_92 {P : Type} (G : IccMaxData P) {g k : ℕ} (hg : 0 < 
   linarith
 
 theorem targetLeLog {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∃ q : ℕ, ∀ (h k : ℕ), 0 < h →
-    ∀ (Q : Type) [Fintype Q] [DecidableEq Q] (L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ) (τ : GeneratorsCondition (2 * m * h) k)
-      (μ : LamDenseIsDenseLamData (2 * m * h) → ℕ), (∀ s, μ s ≤ τ s 0) → ∀ (F : TensorValuation (TendstoFinsetSumCondition m)) (σ : ℝ), DistBoundDistCondition F.d →
+    ∀ (Q : Type) [Fintype Q] [DecidableEq Q] (L : Fin 3 → (CellLeg → Q) → ℚ) (τ : GeneratorsCondition (2 * m * h) k)
+      (μ : GridCell (2 * m * h) → ℕ), (∀ s, μ s ≤ τ s 0) → ∀ (F : TensorValuation (TendstoFinsetSumCondition m)) (σ : ℝ), DistBoundDistCondition F.d →
       (∀ α, F.val (labelledTensor (L 0) (target α)) ≤ σ) →
       F.val (labelledTensor (elimEqMatrix L τ) fun e => elimCenterInvariant (existsTop e)) +
           h * k * q * Real.log (Fintype.card Q) * distBound_61 F.d ≤

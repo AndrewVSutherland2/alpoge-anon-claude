@@ -101,11 +101,11 @@ theorem valuationBound_40 {I I' : Finset MixedAlphabetIndex} {x x' : PartitionPa
   have top' : (PartitionPath.negativeStep ⊤ I).IsFiltrationOn I := PartitionPath.submoduleCondition_2 le_top
   have chain := (h.liftValuationBound le_rfl le_rfl).2
   rw [h.valuationEqZero] at chain
-  have par : IdealIndRenameBindData (A.F (PartitionPath.F (coordinatePartition I))) (A.F (PartitionPath.negativeStep ⊤ I)) (A.F x) := by
-    rw [IdealIndRenameBindData, A.matrixIdentity_249 chain.1, A.matrixIdentity_249 chain.2, PartitionPath.valuationBoundIdentity_4 I x (.negativeStep ⊤ I), PartitionPath.valuationBoundIdentity_18 h,
+  have par : ConePairingsCancelAt (A.F (PartitionPath.F (coordinatePartition I))) (A.F (PartitionPath.negativeStep ⊤ I)) (A.F x) := by
+    rw [ConePairingsCancelAt, A.matrixIdentity_249 chain.1, A.matrixIdentity_249 chain.2, PartitionPath.valuationBoundIdentity_4 I x (.negativeStep ⊤ I), PartitionPath.valuationBoundIdentity_18 h,
       PartitionPath.valuationBoundIdentity_4 I x, add_neg_cancel]
-  have par' : IdealIndRenameBindData (A.F (PartitionPath.F (coordinatePartition I))) (A.F (PartitionPath.negativeStep ⊤ I)) (A.F x') := by
-    rw [IdealIndRenameBindData, A.matrixEqZero_14 h' top hd.symm, A.matrixEqZero_14 h' top' hd.symm, add_zero]
+  have par' : ConePairingsCancelAt (A.F (PartitionPath.F (coordinatePartition I))) (A.F (PartitionPath.negativeStep ⊤ I)) (A.F x') := by
+    rw [ConePairingsCancelAt, A.matrixEqZero_14 h' top hd.symm, A.matrixEqZero_14 h' top' hd.symm, add_zero]
   rw [(A.valuationBound_30 I).iffStepAddComm, A.add I I' x x' h h' hd]
   exact par.box (A.valuationBound_30 I) par'
 private theorem powIdentity_1187 {I : Finset MixedAlphabetIndex} {Y : SamplePartition MixedAlphabetIndex} (h : Y.IsSupportedOn I) : radius (A.F (PartitionPath.F Y)) ^ 2 = partitionEntropy I Y := by

@@ -57,7 +57,7 @@ theorem existsExistsNatGeAbsNonneg (e2 : 2 ≤ e) : ∃ U : ℕ, SubmoduleCondit
   obtain ⟨U, hU⟩ := exists_nat_ge (C + ε)
   exact ⟨U, fun x a => ⟨a.1, (arithmeticActionSucc_2 e2 ((abs_nonneg _).trans (h 0))
     (fun z _ => neg_le_sub_iff_le_add.1 (abs_le.1 (h z)).1) x a).2.trans hU⟩⟩
-theorem matrixLeAddRight (e2 : 2 ≤ e) {V : ℝ} (valueEqZero_27 : 0 ≤ V) (h : e * ε ≤ ε') (h' : ε ≤ ε') (o : subalgebraMvPolynomial k (arithmeticActionSubring f ε') fun x => ht x ≤ V)
+theorem matrixLeAddRight (e2 : 2 ≤ e) {V : ℝ} (argumentInProof_442 : 0 ≤ V) (h : e * ε ≤ ε') (h' : ε ≤ ε') (o : subalgebraMvPolynomial k (arithmeticActionSubring f ε') fun x => ht x ≤ V)
     (g : GeneralPositionImpl (2 * (ProjectiveDynamics.X.submoduleInProof_8 N e + e) + (k + e * k)) (arithmeticActionSubring f ε)) : SubmoduleCondition (coeffEqSupport N (ProjectiveDynamics.X.submoduleInProof_8 N e + e) * (V + 1) + 1) (arithmeticActionSubring f 1) :=
   arithmeticActionSucc_2 e2 (by positivity) fun _ => mulLeArithmeticAction (Y := {x ∈ arithmeticActionSubring f ε' | ht x ≤ V}) (fun i => by
       obtain ⟨A, -, w⟩ := ProjectiveDynamics.X.matrixInProof_125 f (by omega) (Nat.le_add_right _ _) (isHomogeneous_X_pow i _)

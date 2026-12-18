@@ -64,7 +64,7 @@ theorem evalLeRoots (D : MatrixInProof_3 sh) {C0 : ℝ}
   have hu0 : 0 < u := by linarith
   have hu1 : 1 ≤ u := by linarith
   have hA0Impl : 0 ≤ A := Finset.sum_nonneg fun τ _ => Finset.sum_nonneg fun k _ => norm_nonneg _
-  have hValueNeZero_17 : 0 < ξ := by linarith
+  have argumentInProof_430 : 0 < ξ := by linarith
   have hsq : 1 ≤ u ^ (1 / 2 : ℝ) := Real.one_le_rpow hu1 (by norm_num)
   have valuationWithZero_4 : ‖1 / ((Fintype.card G : ℂ) * (s - 1))‖ ≤ 5 / 2 := by
     have hs1 : 2 / 5 ≤ ‖s - 1‖ := by
@@ -77,7 +77,7 @@ theorem evalLeRoots (D : MatrixInProof_3 sh) {C0 : ℝ}
       exact_mod_cast Fintype.card_pos
     rw [norm_div, norm_one, norm_mul, div_le_iff₀ (by positivity)]
     nlinarith
-  have differentiableOnEqExp : ∀ k, ‖logDeriv (D.fn k) s‖ ≤ 40 * |C0| * u ^ (1 / 2 : ℝ) := by
+  have argumentInProof_397 : ∀ k, ‖logDeriv (D.fn k) s‖ ≤ 40 * |C0| * u ^ (1 / 2 : ℝ) := by
     intro k
     have h1 := hC0Impl k (1 / 10) s (by norm_num) (by norm_num) (by rw [hs, addIdentity_626]; norm_num)
       (by rw [hs, addIdentity_626]; norm_num)
@@ -102,7 +102,7 @@ theorem evalLeRoots (D : MatrixInProof_3 sh) {C0 : ℝ}
       _ ≤ ∑ k, ‖D.coef σ k‖ * (40 * |C0| * u ^ (1 / 2 : ℝ)) := by
           refine Finset.sum_le_sum fun k _ => ?_
           rw [norm_mul]
-          exact mul_le_mul_of_nonneg_left (differentiableOnEqExp k) (norm_nonneg _)
+          exact mul_le_mul_of_nonneg_left (argumentInProof_397 k) (norm_nonneg _)
       _ = (∑ k, ‖D.coef σ k‖) * (40 * |C0| * u ^ (1 / 2 : ℝ)) := by rw [Finset.sum_mul]
       _ ≤ A * (40 * |C0| * u ^ (1 / 2 : ℝ)) := mul_le_mul_of_nonneg_right hσ hM
   have hB : ‖1 / ((Fintype.card G : ℂ) * (s - 1)) - ∑ k, D.coef σ k * logDeriv (D.fn k) s‖ ≤
@@ -112,19 +112,19 @@ theorem evalLeRoots (D : MatrixInProof_3 sh) {C0 : ℝ}
     nlinarith
   have hsre : s.re = 3 / 5 := by rw [hs, addIdentity_626]
   have hW : ‖rampWeightMellin ξ h s‖ ≤ 800 / 9 * ξ ^ (8 / 5 : ℝ) / (h * u ^ 2) := by
-    have h1 := normBoundInProof_19 hValueNeZero_17 hh (s := s) (by rw [hsre]; norm_num)
+    have h1 := normBoundInProof_19 argumentInProof_430 hh (s := s) (by rw [hsre]; norm_num)
     rw [hsre] at h1
     have e1 : (3 / 5 : ℝ) + 1 = 8 / 5 := by norm_num
     rw [e1] at h1
     have h2 : (ξ + h) ^ (8 / 5 : ℝ) ≤ (2 * ξ) ^ (8 / 5 : ℝ) :=
       Real.rpow_le_rpow (by linarith) (by linarith) (by norm_num)
     have h3 : (2 * ξ) ^ (8 / 5 : ℝ) = (2 : ℝ) ^ (8 / 5 : ℝ) * ξ ^ (8 / 5 : ℝ) :=
-      Real.mul_rpow (by norm_num) hValueNeZero_17.le
+      Real.mul_rpow (by norm_num) argumentInProof_430.le
     have h4 : (2 : ℝ) ^ (8 / 5 : ℝ) ≤ 4 := by
       calc (2 : ℝ) ^ (8 / 5 : ℝ) ≤ 2 ^ (2 : ℝ) :=
             Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
         _ = 4 := by rw [Real.rpow_two]; norm_num
-    have hP : 0 ≤ ξ ^ (8 / 5 : ℝ) := Real.rpow_nonneg hValueNeZero_17.le _
+    have hP : 0 ≤ ξ ^ (8 / 5 : ℝ) := Real.rpow_nonneg argumentInProof_430.le _
     have h5 : (ξ + h) ^ (8 / 5 : ℝ) ≤ 4 * ξ ^ (8 / 5 : ℝ) := by
       rw [h3] at h2
       nlinarith [mul_le_mul_of_nonneg_right h4 hP]
@@ -171,7 +171,7 @@ theorem MatrixInProof_3.hLeCardCoef (D : MatrixInProof_3 sh) : ∃ C : ℝ, ∀ 
     integrable_one_add_norm (by rw [Module.finrank_self]; norm_num)
   refine ⟨K * (∫ t : ℝ, (1 + ‖t‖) ^ (-(3 / 2 : ℝ))) / (2 * Real.pi),
     fun σ ξ h hξ hh hHBound_3 => ?_⟩
-  have hValueNeZero_17 : 0 < ξ := by linarith
+  have argumentInProof_430 : 0 < ξ := by linarith
   have hint : ‖∫ t : ℝ, D.cardCoef σ ξ h (3 / 5 + t * I)‖ ≤
       ∫ t : ℝ, K * ξ ^ (8 / 5 : ℝ) / h * (1 + ‖t‖) ^ (-(3 / 2 : ℝ)) :=
     norm_integral_le_of_norm_le (hgi.const_mul _)

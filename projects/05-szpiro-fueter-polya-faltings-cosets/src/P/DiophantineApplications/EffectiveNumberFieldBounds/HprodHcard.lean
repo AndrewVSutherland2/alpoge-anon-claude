@@ -95,9 +95,9 @@ theorem hprodHcard : LiftNumberFieldCondition := by
   intro G G' hG hprodImpl F _ _ g₀ hLogBound_36 g R hg hcard hR x hx
   have hgg : g ≤ 2 ^ g * (g + 1) :=
     Nat.lt_two_pow_self.le.trans (Nat.le_mul_of_pos_right _ g.succ_pos)
-  have h₁ : g + 1 ≤ G^[1] g := hG.1.valuationStrictBound_2 g
+  have h₁ : g + 1 ≤ G^[1] g := hG.1.lt_apply g
   have h₂ : 2 ^ g ≤ G^[1] g := hG.1.powLeExp (i := 0) le_rfl
-  have hFInProof : G (2 ^ g * (g + 1)) ≤ G' g := hG.le (hG.1.powBoundInProof_4 (hG.1.mulLeMax h₂ h₁)) (by norm_num)
+  have hFInProof : G (2 ^ g * (g + 1)) ≤ G' g := hG.le (hG.1.powBoundInProof_4 (hG.1.mul_le_iterate_succ h₂ h₁)) (by norm_num)
   have := cardLeAdd_24 hprodImpl hLogBound_36 hg hgg le_rfl R hcard hR hx
   have hcast : (G (2 ^ g * (g + 1)) : ℝ) ≤ G' g := by exact_mod_cast hFInProof
   linarith

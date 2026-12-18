@@ -147,7 +147,7 @@ theorem ballLtDim (n1 : SiegelModularVarieties.F.submoduleMatrix) (k1Impl : Sieg
 theorem matrixAckMembership (n1 : SiegelModularVarieties.F.submoduleMatrix) (aLePow : SiegelModularVarieties.F.SubgroupClosedCondition) (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2Impl : SiegelModularVarieties.F.ModelClosedConditionCondition_2) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) (hc : Lie.PtsBijOnCondition)
     (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (fr : SubringAddSubgroupCondition) (ch : BasisDifferentiableCondition) (ixImpl : OneCardCondition) (ho : CastGtContinuousOnCondition) (psImpl : SubMembershipClosedCondition) (isHomogeneousIdentity : MatrixIsHomogeneousCondition) (sp : SubringCharZeroCondition_3)
     (snd : SubringBaseCondition → InlIdentityUnivCondition) : G.ForAllDataOverCondition := fun boundedDegreePolynomial as al subringInProof_18 aevalIff_2 _ ge => by
-  suffices h : ∀ (D : Dt) Γ, DimCondition D.L D.y₀ Γ → ClosedConditionDimCondition_4 D.L D.y₀ Γ ∧ FrameDifferentiableOnCondition D.L D.y₀ Γ ∧ ClosedConditionSubmoduleCondition_4 D.L D.y₀ Γ from
+  suffices h : ∀ (D : Dt) Γ, Arithmetic D.L D.y₀ Γ → ClosedConditionDimCondition_4 D.L D.y₀ Γ ∧ FrameDifferentiableOnCondition D.L D.y₀ Γ ∧ ClosedConditionSubmoduleCondition_4 D.L D.y₀ Γ from
     fun n L J Γ m a => ⟨snd boundedDegreePolynomial n L J Γ m a, h ⟨n, L, J, m⟩ Γ a⟩
   intro D Γ ar
   obtain ⟨r, θ, 𝒯, B⟩ := boundedDegreePolynomial D 3 three_pos dvd_rfl

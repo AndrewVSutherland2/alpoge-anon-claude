@@ -109,7 +109,7 @@ private theorem oMembership_22 {D : Derivation F K K} {t : K} {r : F[X]}
 private theorem valuationIdentity_230 [CharZero F] {D : Derivation F K K} {t : K} {r : F[X]}
     {O : ValuationSubring K} (hc : ∀ c : F, algebraMap F K c ∈ O) (ht : t ∈ O)
     (hr : Squarefree r) (hlt : O.valuation (aeval t r) < 1) {e₀ : ℕ} {π : K} (he₀ : 0 < e₀)
-    (hValueNeZero : π ≠ 0) (hπ : O.valuation π < 1)
+    (argumentInProof_428 : π ≠ 0) (hπ : O.valuation π < 1)
     (hordImpl : ∀ f : K, f ≠ 0 → ∃ m : ℤ, O.valuation f = O.valuation π ^ m)
     (orderTopInProof_2 : ∀ (f : K) (m : ℤ), f ≠ 0 → O.valuation f = O.valuation π ^ m →
       O.valuation (aeval t r * D f - (m : K) / e₀ * (aeval t (derivative r) * f)) <
@@ -122,7 +122,7 @@ private theorem valuationIdentity_230 [CharZero F] {D : Derivation F K K} {t : K
   obtain ⟨m, hm⟩ := hordImpl f h0
   have hm0 : 0 ≤ m := by
     have h1 : O.valuation π ^ m ≤ 1 := hm ▸ (O.valuation_le_one_iff f).2 hf
-    have hValuationEqZeroLtIff_5 : 0 < O.valuation π := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hValueNeZero)
+    have hValuationEqZeroLtIff_5 : 0 < O.valuation π := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 argumentInProof_428)
     exact (zpow_le_one_iff_right_of_lt_one₀ hValuationEqZeroLtIff_5 hπ).1 h1
   have hu := orderTopInProof_2 f m h0 hm
   obtain ⟨m', rfl⟩ := Int.eq_ofNat_of_zero_le hm0
@@ -158,7 +158,7 @@ private theorem valuationIdentity_230 [CharZero F] {D : Derivation F K K} {t : K
 private theorem valuationIdentity_245 [CharZero F] {D : Derivation F K K} {t : K} {r : F[X]}
     {O : ValuationSubring K} (hc : ∀ c : F, algebraMap F K c ∈ O) (ht : t ∈ O)
     (hr : Squarefree r) (hlt : O.valuation (aeval t r) < 1) {e₀ : ℕ} {π : K} (he₀ : 0 < e₀)
-    (hValueNeZero : π ≠ 0) (hπ : O.valuation π < 1)
+    (argumentInProof_428 : π ≠ 0) (hπ : O.valuation π < 1)
     (hordImpl : ∀ f : K, f ≠ 0 → ∃ m : ℤ, O.valuation f = O.valuation π ^ m)
     (orderTopInProof_2 : ∀ (f : K) (m : ℤ), f ≠ 0 → O.valuation f = O.valuation π ^ m →
       O.valuation (aeval t r * D f - (m : K) / e₀ * (aeval t (derivative r) * f)) <
@@ -176,7 +176,7 @@ private theorem valuationIdentity_245 [CharZero F] {D : Derivation F K K} {t : K
       have hmem : aevalDerivative_4 D t r i m g ∈ O :=
         (O.valuation_le_one_iff _).1 (h ▸ (O.valuation_le_one_iff _).2 hg)
       simp only [aevalDerivative_4, Function.comp_apply]
-      rw [valuationIdentity_230 hc ht hr hlt he₀ hValueNeZero hπ hordImpl orderTopInProof_2 hi hmem, h]
+      rw [valuationIdentity_230 hc ht hr hlt he₀ argumentInProof_428 hπ hordImpl orderTopInProof_2 hi hmem, h]
   induction M generalizing f with
   | zero => rfl
   | succ M ih =>
@@ -200,8 +200,8 @@ private theorem aevalMembership_17 [CharZero F] (hL : CharZeroDerivationConditio
       rw [← O.valuation_le_one_iff, map_div₀, hΔ, div_one, O.valuation_le_one_iff]
       exact hg
     exact ⟨supportInProof_11, ⟨fun _ => hdivImpl f hf, fun _ => hdivImpl _ supportInProof_11⟩⟩
-  · obtain ⟨e₀, π, he₀, -, hValueNeZero, hπ, hordImpl, -, orderTopInProof_2⟩ := hUnivGtGood hlt
-    have hvImpl := valuationIdentity_245 hc ht hr hlt he₀ hValueNeZero hπ hordImpl orderTopInProof_2 n M hf
+  · obtain ⟨e₀, π, he₀, -, argumentInProof_428, hπ, hordImpl, -, orderTopInProof_2⟩ := hUnivGtGood hlt
+    have hvImpl := valuationIdentity_245 hc ht hr hlt he₀ argumentInProof_428 hπ hordImpl orderTopInProof_2 n M hf
     refine ⟨(O.valuation_le_one_iff _).1 (hvImpl ▸ (O.valuation_le_one_iff _).2 hf), ?_⟩
     rw [← O.valuation_le_one_iff, ← O.valuation_le_one_iff, map_div₀, map_div₀, hvImpl]
 

@@ -10,7 +10,7 @@ noncomputable section
 namespace Arithmetic.CurveReduction
 open Arithmetic.V.EffectiveForm NumberField Matrix
 
-variable {F : Type} [Field F] [NumberField F] {J : ℝ} {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ}
+variable {F : Type} [Field F] [NumberField F] {J : ℝ} {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ}
   {m n : Type*} [Finite m] [Fintype n]
 include hG
 
@@ -31,7 +31,7 @@ theorem sizeMaxLePow_5 {A : Matrix m n F} {v : m → F} {c : n → F} (hn : Nat.
   have h₁ := (sizeMax F J).sizeLePow_24 hG hn hM (fun k => hvImpl (I k)) l
   have h₂ := (sizeMax F J).valuationBound_19 hG hn hM
   rw [hclImpl]
-  exact hG.up ((sizeMaxBound _ _).trans (hG.add_memInProof h₁ h₂)) (by omega)
+  exact hG.up ((sizeMaxBound _ _).trans (hG.add_le_iterate_succ h₁ h₂)) (by omega)
 
 theorem sizeMaxEqV {A : Matrix m n F} {v : m → F} (hn : Nat.card n ≤ G^[i] b)
     (hA : ∀ k l, (sizeMax F J).size (A k l) ≤ G^[i] b) (hvImpl : ∀ k, (sizeMax F J).size (v k) ≤ G^[i] b)

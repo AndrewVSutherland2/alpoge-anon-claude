@@ -93,7 +93,7 @@ private theorem specialiseNeZero [CharZero K] {y : τ → K} (hy : AlgebraicInde
 
 end Roots
 
-private theorem finsuppLeCard {G : ℕ → ℕ} (hG : ValuationCondition G) {c m : ℕ} (hc : c ≤ m) :
+private theorem finsuppLeCard {G : ℕ → ℕ} (hG : IsGrowthFunction G) {c m : ℕ} (hc : c ≤ m) :
     (2 * 2 ^ m + 1) ^ (m + 1) ^ (c + 1) * m ≤ G^[3] m := by
   set a := G m
   have h1 : (m + 2) ^ (m + 2) ≤ a := hG.2 m
@@ -117,7 +117,7 @@ private theorem finsuppLeCard {G : ℕ → ℕ} (hG : ValuationCondition G) {c m
     _ ≤ G (G a) := hself _
     _ = G^[3] m := rfl
 
-theorem xMemS {G : ℕ → ℕ} (hG : ValuationCondition G) {τ K : Type} [Fintype τ] [Field K] [CharZero K]
+theorem xMemS {G : ℕ → ℕ} (hG : IsGrowthFunction G) {τ K : Type} [Fintype τ] [Field K] [CharZero K]
     (y : τ → K) (hy : AlgebraicIndependent ℚ y) (m : ℕ) (hτ : Fintype.card τ ≤ m) :
     ∃ S : Finset K, S.card ≤ G^[3] m ∧ ∀ x, AlgOfSize m y x → x ∈ S := by
   classical

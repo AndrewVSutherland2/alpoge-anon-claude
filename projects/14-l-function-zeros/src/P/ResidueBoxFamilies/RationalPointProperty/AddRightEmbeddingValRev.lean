@@ -179,7 +179,7 @@ private theorem iffAevalIdentity {i : ℕ} (hi : m ≤ i) (a : ℤ) (T : Γ → 
   · intro h; rw [h]
 
 private theorem existsInlInr_3 (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (r + 1) → ℤ) (X : MixedSampleSpace → Γ) (hX : IsUniformLocal X) :
-    ∃ 𝒦 : Set w.A.M.F, SmulBoxMatrixInfixlData 𝒦 ∧
+    ∃ 𝒦 : Set w.A.M.F, IsPairingAdditiveCone 𝒦 ∧
       (∀ i, i < r → entropyFiltration w.A.toGaussianGeometry (fun o => truncatedShift v i (T (X o))) ∈ 𝒦) ∧
       entropyFiltration w.A.toGaussianGeometry (fun o => T (X o)) ∈ 𝒦 := by
   classical
@@ -276,7 +276,7 @@ theorem famInProof_43 {m : ℕ} (hm : m ≤ r) (a : ℤ) (ρ₀ : ℝ≥0) (T : 
   simp only [famInProof_19, famInProof_26, famInProof, spanRange_16]
   rw [hsplit, ZeroFreeHalfPlane.spanIdentity_58 spanInProof_19 hd fun i hi => hmemU i (by
       simp only [Finset.mem_union, Finset.mem_range, Finset.mem_Ico] at hi; omega), hhi,
-    RadialMetricAction.SmulBoxMatrixInfixlData.elimInProof spanInProof_19 hSpanRange (spanInProof_19.smul _ _ hmemP) (spanInProof_19.smul _ _ hmemP), RadialMetricAction.addIdentity_5, hlo, hP]
+    RadialMetricAction.IsPairingAdditiveCone.elimInProof spanInProof_19 hSpanRange (spanInProof_19.smul _ _ hmemP) (spanInProof_19.smul _ _ hmemP), RadialMetricAction.addIdentity_5, hlo, hP]
   exact (dist_self _).le
 
 theorem famInProof_36 {m : ℕ} (hm : m ≤ r) (ρ₀ : ℝ≥0) (T : Γ → Φ × Fin (r + 1) → ℤ)

@@ -37,16 +37,16 @@ end ArtinLSeries.CoreApproximation.SysProdCongrTheory
 namespace ArtinLSeries.CoreApproximation.RestrictLeSelfMeasurableConstTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
-theorem isSaturatedPolynomial_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {n : ℕ} {ϖ : ℝ≥0} {g : TendstoFinsetSumCondition} {f : ℕ → ℕ} {r m k i₀ kl hMap : ℕ}
+theorem isSaturatedPolynomial_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {n : ℕ} {ϖ : ℝ≥0} {g : TendstoFinsetSumCondition} {f : ℕ → ℕ} {r m k i₀ kl argumentInProof_413 : ℕ}
     (hmkImpl : m + k = r) (hrn : r ≤ n) {P : Nat.Primes} [Fact (P : ℕ).Prime] (h7 : 7 ≤ (P : ℕ)) (asIdealInProof_4 : r < (P : ℕ)) (hn : 1 ≤ n)
-    (hϖ : 0 < ϖ) (hB : ProfileConeEstimates.OfSupportFiniteCoeCondition P n ϖ (rangeInProof_7 g f)) (hAddBound_17 : ∀ i, f i ≠ 0 → i₀ ≤ i ∧ i < i₀ + hMap)
-    {δ : ℝ} (hδ : 0 ≤ δ) (h : DistSubmoduleCondition δ (coreInProof n ϖ m k g f P) (coreInProof_21 (w := w) r m k n g i₀ kl hMap P)) :
+    (hϖ : 0 < ϖ) (hB : ProfileConeEstimates.OfSupportFiniteCoeCondition P n ϖ (rangeInProof_7 g f)) (hAddBound_17 : ∀ i, f i ≠ 0 → i₀ ≤ i ∧ i < i₀ + argumentInProof_413)
+    {δ : ℝ} (hδ : 0 ≤ δ) (h : DistSubmoduleCondition δ (coreInProof n ϖ m k g f P) (coreInProof_21 (w := w) r m k n g i₀ kl argumentInProof_413 P)) :
     DistSubmoduleCondition (√(4 * δ * √(coneInProof_3 P n (ProfileConeEstimates.polynomialInProof_3 r m k (rangeInProof_7 g f)) (ProfileConeEstimates.polynomialInProof_3 r m k (rangeInProof_7 g f)))))
       (coreInProof_17 (w := w) n (ProfileConeEstimates.centerInvariantNeNoneIffExists r k (ProfileConeEstimates.polynomialInProof_3 r m k (rangeInProof_7 g f))) P)
       (fun E => coreInProof n ϖ m k g f P (submoduleZMod_63 k m E)) := by
   have h' : DistSubmoduleCondition δ (fun E : MixedSampleSpace → Unit × Fin (m + 1) → ZMod ((P : ℕ) ^ n) =>
       ProfileConeEstimates.existsDetNatAbs (w.sys P h7) n ϖ m k (rangeInProof_7 g f) fun o i => E o ((), i))
-      (fun E => ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h7) n (bkImpl r m k n g i₀ kl hMap) fun o i => E o ((), i)) := by
+      (fun E => ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h7) n (bkImpl r m k n g i₀ kl argumentInProof_413) fun o i => E o ((), i)) := by
     intro E E' hU
     have key := h E E' hU
     simp only [coreInProof, coreInProof_21, dif_pos h7] at key

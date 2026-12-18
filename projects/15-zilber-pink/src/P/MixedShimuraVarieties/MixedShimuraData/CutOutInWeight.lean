@@ -105,17 +105,17 @@ theorem existsIdealSpan_2 (μ : MatrixMvPolynomialCondition n ℂ) : idealIdenti
 theorem wInclusion_2 : W ⊆ rangeLeStar Γ W := fun p u => ⟨1, one_mem _, p, u, (existsIdealSpan_2 p).symm⟩
 theorem subsetAntisymmEq : rangeLeStar Γ (rangeLeStar Γ W) = rangeLeStar Γ W := Subset.antisymm
   (fun _ ⟨γ, u, _, ⟨δ, v, p, w, e⟩, e'⟩ => ⟨γ * δ, mul_mem u v, p, w, by rw [idealIdentityIdentity_12, ← e, e']⟩) wInclusion_2
-theorem eqvIdentity_2 (h : SubmoduleMemPtsCondition D W) : OptimalSubvarieties.isGaloisLeFinrank (Eqv D Γ) W = rangeLeStar Γ W := Subset.antisymm
+theorem eqvIdentity_2 (h : SubmoduleMemPtsCondition D W) : OptimalSubvarieties.hull (Eqv D Γ) W = rangeLeStar Γ W := Subset.antisymm
   (fun _ ⟨p, u, γ, v, s, w, e⟩ => ⟨γ, v, _, h s w p u, e.trans (mulVec_mulVec _ _ _).symm⟩)
   fun _ ⟨γ, v, p, u, e⟩ => ⟨p, u, γ, v, 0, zero_mem _, by rw [valueEqZero, add_zero, mul_one, e]⟩
 theorem submoduleSpanLe_2 : SubmoduleMemPtsCondition D.numberFieldEqOne W := fun s u μ m => by
   rwa [show s = 0 from (Submodule.span_le (p := ⊥)).2 (forall_mem_image.2 fun x v => by
     rw [show x = 0 from v]; exact funext fun _ => Rat.cast_zero) u, valueEqZero, add_zero, one_mulVec]
 theorem eqvIffCast : Eqv D.numberFieldEqOne Γ μ μ' ↔ ∃ γ ∈ Γ, μ' = idealIdentity ℂ γ *ᵥ μ := by
-  simpa [OptimalSubvarieties.isGaloisLeFinrank, rangeLeStar] using Set.ext_iff.1 (eqvIdentity_2 (Γ := Γ) (submoduleSpanLe_2 (D := D) (W := {μ}))) μ'
-theorem idealIdentityMembership (a : DimCondition D μ₀ Γ) {γ} (u : γ ∈ Γ) (m : μ ∈ hermitianDomain D μ₀) : idealIdentity ℂ γ *ᵥ μ ∈ hermitianDomain D μ₀ :=
+  simpa [OptimalSubvarieties.hull, rangeLeStar] using Set.ext_iff.1 (eqvIdentity_2 (Γ := Γ) (submoduleSpanLe_2 (D := D) (W := {μ}))) μ'
+theorem idealIdentityMembership (a : Arithmetic D μ₀ Γ) {γ} (u : γ ∈ Γ) (m : μ ∈ hermitianDomain D μ₀) : idealIdentity ℂ γ *ᵥ μ ∈ hermitianDomain D μ₀ :=
   (a.1 γ u).2.2.2.le ⟨μ, m, congrArg (· *ᵥ μ) (Matrix.ext fun _ _ => ofReal_intCast _)⟩
-theorem submoduleZModEqAlg (a : DimCondition D μ₀ Γ) (a' : DimCondition D μ₀ Λ) (le : Λ ≤ Γ) :
+theorem submoduleZModEqAlg (a : Arithmetic D μ₀ Γ) (a' : Arithmetic D μ₀ Λ) (le : Λ ≤ Γ) :
     ∃ s : Finset (memPts n), (∀ t ∈ s, t ∈ Γ) ∧ ∀ γ ∈ Γ, ∃ t ∈ s, t * γ ∈ Λ := by
   obtain ⟨T, f, h⟩ := a'.2
   refine ⟨((f.preimage inv_injective.injOn).inter_of_left Γ).toFinset, fun t u => ((Finite.mem_toFinset _).1 u).2, fun γ u => ?_⟩
@@ -133,14 +133,14 @@ structure HasDerivAtCondition {G : MonodromyFramework.MatrixMvPolynomialMatrixZe
     (∀ γ ∈ Λ, ∀ μ ∈ hermitianDomain D μ₀, φ (idealIdentity ℂ γ *ᵥ μ) = φ μ) ∧ MonodromyFramework.lamInProof U fun v => φ (ν v)
 variable (D μ₀ Γ A R) in
 structure ConeCondition {G : MonodromyFramework.MatrixMvPolynomialMatrixZeroLocus} (ν : MonodromyFramework.submoduleInProof_9 G → MatrixMvPolynomialCondition n ℂ) : Prop where
-  ar : DimCondition D μ₀ Γ
+  ar : Arithmetic D μ₀ Γ
   im : Convex ℝ G.X ∧ ν '' G.X = A ∧ A ⊆ hermitianDomain D μ₀
   analyticAtGtPolynomial : ∀ F ∈ R, AnalyticOnNhd ℂ (fun v => F (ν v)) G.X
   cl : CutOutByAlgebra D μ₀ R (rangeLeStar Γ A)
   ch : ∀ p ∈ A, ∃ (m : Type) (_ : Fintype m) (U : MonodromyFramework.IooCarrierCondition G m), ∃ O x, p ∈ O ∧ HasDerivAtCondition D μ₀ Γ R ν U O x
 variable (c : ∀ γ ∈ Γ, ∀ F ∈ R, (fun μ => F (idealIdentity ℂ γ *ᵥ μ)) ∈ R)
 include c
-theorem up (a : DimCondition D μ₀ Γ) (a' : DimCondition D μ₀ Λ) (le : Λ ≤ Γ) (h : CutOutByAlgebra D μ₀ R (rangeLeStar Λ A)) : CutOutByAlgebra D μ₀ R (rangeLeStar Γ A) := fun q m y => by
+theorem up (a : Arithmetic D μ₀ Γ) (a' : Arithmetic D μ₀ Λ) (le : Λ ≤ Γ) (h : CutOutByAlgebra D μ₀ R (rangeLeStar Λ A)) : CutOutByAlgebra D μ₀ R (rangeLeStar Γ A) := fun q m y => by
   obtain ⟨s, s1, s2⟩ := submoduleZModEqAlg a a' le
   choose! F f1 f2 f3Impl using fun t (u : t ∈ s) => h _ (idealIdentityMembership a (s1 t u) m) fun ⟨l, v, p, w, e⟩ =>
     y ⟨t⁻¹ * l, mul_mem (inv_mem (s1 t u)) (le v), p, w, by rw [idealIdentityIdentity_12, ← e, ← idealIdentityIdentity_12, inv_mul_cancel, existsIdealSpan_2]⟩
@@ -148,9 +148,9 @@ theorem up (a : DimCondition D μ₀ Γ) (a' : DimCondition D μ₀ Λ) (le : Λ
   · exact Finset.prod_ne_zero_iff.2 f2
   · obtain ⟨t, v, z⟩ := s2 γ u
     exact Finset.prod_eq_zero v (f3Impl t v _ ⟨_, z, p, w, by rw [idealIdentityIdentity_12, e]⟩)
-variable (subInProof_11 : AddSubgroupMatrixCondition_2) (psImpl : ClosedFormsCondition) (h₀ : μ₀ ∈ pts D) {G : MonodromyFramework.MatrixMvPolynomialMatrixZeroLocus} {ν : MonodromyFramework.submoduleInProof_9 G → MatrixMvPolynomialCondition n ℂ} (k : ConeCondition D μ₀ Γ A R ν)
+variable (subInProof_11 : AddSubgroupMatrixCondition_2) (psImpl : ClosedFormsCondition) (h₀ : μ₀ ∈ periodPoints D) {G : MonodromyFramework.MatrixMvPolynomialMatrixZeroLocus} {ν : MonodromyFramework.submoduleInProof_9 G → MatrixMvPolynomialCondition n ℂ} (k : ConeCondition D μ₀ Γ A R ν)
 include subInProof_11 psImpl h₀ k
-theorem transitionMapImpl (a' : DimCondition D μ₀ Λ) (le : Λ ≤ Γ) : CutOutByAlgebra D μ₀ R (rangeLeStar Λ A) := fun q m y => by
+theorem transitionMapImpl (a' : Arithmetic D μ₀ Λ) (le : Λ ≤ Γ) : CutOutByAlgebra D μ₀ R (rangeLeStar Λ A) := fun q m y => by
   by_cases z : q ∈ rangeLeStar Γ A
   swap
   · exact (k.cl q m z).imp fun F u => ⟨u.1, u.2.1, fun _ ⟨γ, v, w⟩ => u.2.2 _ ⟨γ, le v, w⟩⟩

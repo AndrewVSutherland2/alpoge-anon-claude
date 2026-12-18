@@ -85,7 +85,7 @@ theorem expGt_5 (starIdentitySubEqAddNeg : H.wt o ≠ 0) : ∃ j τ w x, w ≠ 0
   obtain ⟨V, hV⟩ : ∃ V : Submodule ℂ (MatrixMvPolynomialCondition D.n ℂ), ∀ y, y ∈ V ↔ (P⁻¹ *ᵥ y) o = 0 :=
     ⟨LinearMap.ker ((LinearMap.proj o).comp P⁻¹.mulVecLin), fun _ => Iff.rfl⟩
   have := (hV _).1 (all p (fun j τ y u => span_le (p := comap (S τ) V).2 (by
-    rintro y (⟨i, rfl⟩ | ⟨-, w, finsuppStrictBound, -, v⟩)
+    rintro y (⟨i, rfl⟩ | ⟨-, w, argumentInProof_399, -, v⟩)
     · exact (hV _).2 (mulVecZeroMatrixMem a m (coeffIffXIdentity p τ _ (coeffIffSubmoduleMembershipMem p j i)) o starIdentitySubEqAddNeg)
     refine (hV (S τ y)).2 (by_contra fun d => ?_)
     obtain ⟨c, e⟩ := mem_span_singleton.1 (evalIdentityMemW m.σ (W := ℂ ∙ P⁻¹ *ᵥ S τ y) (fun h u _ s => by
@@ -93,7 +93,7 @@ theorem expGt_5 (starIdentitySubEqAddNeg : H.wt o ≠ 0) : ∃ j τ w x, w ≠ 0
       obtain ⟨b, e⟩ := matrixEqSum_37 a j m τ u
       exact mem_span_singleton.2 ⟨c * τ (∑ k, w k * b k), m.ijImpl (by
         rw [m.isPullbackSpec, mulVec_smul, mulVec_smul, m.i1Impl, map_smul, e w _ v, smul_smul])⟩) (mem_span_singleton_self _) d starIdentitySubEqAddNeg)
-    exact z j τ w (τ.symm c • y) finsuppStrictBound ⟨smul_mem _ _ v.1, fun i => by rw [map_smul, v.2, smul_comm]⟩ (by
+    exact z j τ w (τ.symm c • y) argumentInProof_399 ⟨smul_mem _ _ v.1, fun i => by rw [map_smul, v.2, smul_comm]⟩ (by
       rw [← e, mulVec_smul, m.i1Impl, mapMulMulVecEq, τ.apply_symm_apply])) ((cardEqNatDegree D.mem (eqOrNeExactsMem p j)).choose_spec.span u)) (P *ᵥ evalIdentity o))
   rw [m.ijImpl (m.i1Impl _)] at this
   simp at this
@@ -112,9 +112,9 @@ theorem valuationInProof_9 {τ w x y i} {c : ℂ} (wxImpl : matrixInProof_3.TopA
 omit a m
 
 theorem selImpl : ValuationSubringTranscendental := fun D 𝔱 l H P ⟨E, p, a⟩ m o starIdentitySubEqAddNeg => by
-  obtain ⟨j, τ, w, x, finsuppStrictBound, wxImpl, e⟩ := expGt_5 a m starIdentitySubEqAddNeg
+  obtain ⟨j, τ, w, x, argumentInProof_399, wxImpl, e⟩ := expGt_5 a m starIdentitySubEqAddNeg
   have x0 : x ≠ 0 := fun u => m.algebraMapNeZero o (by rw [e, u, map_zero])
-  obtain ⟨ρ, d⟩ := valueNeZero_541 a j finsuppStrictBound
+  obtain ⟨ρ, d⟩ := valueNeZero_541 a j argumentInProof_399
   refine ⟨⟨τ.symm.trans ρ, ?_⟩, (W (p.P j)).comap (S τ.symm), fun y z u => ?_, ?_, fun σ => ?_⟩
   · rw [e, ← symmApplyApplyApplySymmApplyEq, xIdentity_12, wxImpl.torsionPoints p.cm]
     exact smul_ne_zero (mul_ne_zero I_ne_zero (Int.cast_ne_zero.2 d)) (valueNeZero_22 x0)
@@ -130,7 +130,7 @@ theorem selImpl : ValuationSubringTranscendental := fun D 𝔱 l H P ⟨E, p, a�
     rw [s, ← xIdentity_8 τ z, ← mulVecDotProductEq_2]
     exact (congrArg (S τ) this).trans (map_zero _)
   refine .inl ((triToSubmoduleMap (P := p.P j) p.cm q).elim (fun k => ?_) fun k => ?_)
-  · obtain ⟨c, u⟩ := (cardEqNatDegree D.mem (eqOrNeExactsMem p j)).choose_spec.line w x _ finsuppStrictBound wxImpl x0 (k w x wxImpl)
+  · obtain ⟨c, u⟩ := (cardEqNatDegree D.mem (eqOrNeExactsMem p j)).choose_spec.line w x _ argumentInProof_399 wxImpl x0 (k w x wxImpl)
     exact ⟨o, τ c, .inl rfl, by rw [s, ← u, mapMulMulVecEq, e]⟩
   obtain ⟨i, c, v, u⟩ := m.evalIdentityDistinct starIdentitySubEqAddNeg σ
   exact ⟨i, c, .inr (valuationInProof_9 a j m wxImpl (k w x wxImpl) e v (s.symm.trans u)), u⟩

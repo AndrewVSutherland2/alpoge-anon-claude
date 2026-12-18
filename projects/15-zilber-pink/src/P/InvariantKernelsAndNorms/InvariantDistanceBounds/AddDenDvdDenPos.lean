@@ -26,7 +26,7 @@ theorem matrixInProof_577 {n R S : ℕ} (T : FlipCondition n ℚ) (b : PureShimu
   obtain ⟨P, p0, d, c, e⟩ := EqIntCastCoeMulStarSelfTheory.pNeNatDegree_11 (M := finrankEqSubmodule (finrankEqSubmodule S)) T l (by omega) h (mulLeMax (mulLeMax le_rfl le_rfl) (isUnitFactorial S)) (by omega)
   have powBoundInProof_12 := powBoundInProof_211 (k := 5) (R := R) (le_trans (by norm_num) b)
   simp only [Function.iterate_succ_apply', Function.iterate_zero_apply] at powBoundInProof_12
-  refine matrixInProof_19.mono ⟨P, p0, d.trans (le_trans (by omega) (bLePow_2 _)), fun i => (c i).trans (Nat.cast_le.2 (derivIdealSheafIterate_pow_le (by omega) (by omega))), ?_⟩
+  refine matrixInProof_19.mono ⟨P, p0, d.trans (le_trans (by omega) (bLePow_2 _)), fun i => (c i).trans (Nat.cast_le.2 (pow_le_of_le_add_two (by omega) (by omega))), ?_⟩
     ((monotoneInProof (monotoneInProof (monotoneInProof s))).trans powBoundInProof_12)
   exact (Polynomial.aeval_def _ _).trans ((congrArg (fun f => P.eval₂ f T) (RingHom.eq_intCast' _)).trans e)
 theorem pNeNatDegree_11 : ContainsSpecialLinearDenCondition := fun _ _ T b l h => matrixInProof_577 T b l ((bLePow_2 _).trans (bLePow_2 _)) (le_trans (by norm_num) b) h
@@ -64,7 +64,7 @@ theorem powBoundInProof_1154 (k R : ℕ) : X k R ≤ (finrankEqSubmodule^[k] R :
     have : 3 ^ m ≤ finrankEqSubmodule m := by
       cases m with
       | zero => simp [finrankEqSubmodule]
-      | succ m => exact derivIdealSheafIterate_pow_le (by omega) (by omega)
+      | succ m => exact pow_le_of_le_add_two (by omega) (by omega)
     rw [← Real.exp_one_pow]
     exact (pow_le_pow_left₀ (Real.exp_pos 1).le Real.exp_one_lt_three.le m).trans (by exact_mod_cast this)
 theorem powBoundCastLeLe {k R : ℕ} (h : 4 * k ≤ R) : X k R ≤ (A 1 R : ℕ) := (powBoundInProof_1154 k R).trans (Nat.cast_le.2 (powBoundInProof_211 h))

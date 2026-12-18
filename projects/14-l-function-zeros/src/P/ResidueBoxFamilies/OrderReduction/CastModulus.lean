@@ -126,7 +126,7 @@ private theorem powLeLog_34 {T U : ℝ} (hT : (10 : ℝ) ^ 5000 ≤ T) {Q q : �
       have hx : (0 : ℝ) ≤ Q * (⌈T⌉₊ : ℝ) ^ 4 := by positivity
       nlinarith only [this, h6Impl, hx]
     have e2 : (q : ℝ) * (⌈T⌉₊ : ℝ) ^ 10 ≤ Real.exp U / 2 := by
-      have memComplSingletonIff : (2 : ℝ) ^ 11 ≤ T ^ 20 := by
+      have argumentInProof_436 : (2 : ℝ) ^ 11 ≤ T ^ 20 := by
         calc (2 : ℝ) ^ 11 ≤ 100 ^ 20 := by norm_num
           _ ≤ T ^ 20 := pow_le_pow_left₀ (by norm_num) hTBound_2 20
       have : (q : ℝ) * (⌈T⌉₊ : ℝ) ^ 10 * T ^ 20 ≤ 1024 * Real.exp U := by
@@ -134,7 +134,7 @@ private theorem powLeLog_34 {T U : ℝ} (hT : (10 : ℝ) ^ 5000 ≤ T) {Q q : �
           _ = 1024 * (q * T ^ 30) := by ring
           _ ≤ 1024 * Real.exp U := by linarith only [hB]
       have hx : (0 : ℝ) ≤ q * (⌈T⌉₊ : ℝ) ^ 10 := by positivity
-      nlinarith only [this, memComplSingletonIff, hx]
+      nlinarith only [this, argumentInProof_436, hx]
     linarith only [e1, e2]
 
 theorem rBound_23 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {m : ℕ} {k₀ k₁ : ℤ} {lo U zc z : ℝ}
@@ -182,7 +182,7 @@ theorem rBound_23 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData}
     rw [sub_zero, abs_of_nonneg (sq_nonneg _)] at hx
     exact (le_abs_self _).trans (Real.abs_le_sqrt hx)
   have he : 100 * sc.e * sc.T ≤ 1 / sc.T := by
-    have memComplSingletonIff : sc.e ≤ (sc.T ^ (20 : ℕ))⁻¹ := by
+    have argumentInProof_436 : sc.e ≤ (sc.T ^ (20 : ℕ))⁻¹ := by
       have := hT.2.2
       rwa [Real.rpow_neg hT0Impl.le, show (20 : ℝ) = ((20 : ℕ) : ℝ) by norm_num, Real.rpow_natCast] at this
     have hTBound_2 : (100 : ℝ) ≤ sc.T := le_trans (by

@@ -62,7 +62,7 @@ variable {D : Dt} {x y y' : MatrixMvPolynomialCondition D.n ℝ} {g g' : FlipCon
 theorem comapIdentityEqOfRealHom_2 (y : MatrixMvPolynomialCondition D.n ℝ) : D.ofRealIdentity_2 y = matrixInProof_8 (ad D.L ℝ y) := by
   ext p q; simp [Dt.ofRealIdentity_2, comapIdentity, ad, Matrix.sum_apply]
 theorem mulIdentity_99 (y : MatrixMvPolynomialCondition D.n ℝ) : D.natDegreeNeEval_2 y = degreeOfEqMinpoly (D.ofRealIdentity_2 y) := by rw [Dt.natDegreeNeEval_2, degreeOfEqMinpoly, sq]; module
-theorem mvPolynomialEqAeval (h : y ∈ D.X) : y ∈ pts D.L := connectedComponentIn_subset _ _ h
+theorem mvPolynomialEqAeval (h : y ∈ D.X) : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ h
 theorem mvPolynomialEqSum : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
 theorem cbImpl (h : y ∈ D.X) : D.ofRealIdentity_2 y ^ 3 = -D.ofRealIdentity_2 y := by rw [comapIdentityEqOfRealHom_2]; exact expIdentity (mvPolynomialEqAeval h)
 theorem mulIdentity_232 (h : y ∈ D.X) : D.ofRealIdentity_2 y * D.natDegreeNeEval_2 y = I • D.natDegreeNeEval_2 y := by rw [mulIdentity_99]; exact mulIdentity_502 (cbImpl h)
@@ -109,8 +109,8 @@ theorem valuationStrictBound (hx : x ∈ D.X) (a : IsUnitCondition D g) (t : Com
     Matrix.mul_smul]
 
 variable (D) in
-def ringHomEqSupport (M : FlipCondition D.n ℂ) : FlipCondition D.n ℂ := (isKillingDistinct D.L ℂ)⁻¹ * (Mᴴ * isKillingDistinct D.L ℂ)
-theorem isUnitDet_3 : IsUnit (isKillingDistinct D.L ℂ).det := (detNeZero D.mem).isUnit
+def ringHomEqSupport (M : FlipCondition D.n ℂ) : FlipCondition D.n ℂ := (killingMatrix D.L ℂ)⁻¹ * (Mᴴ * killingMatrix D.L ℂ)
+theorem isUnitDet_3 : IsUnit (killingMatrix D.L ℂ).det := (detNeZero D.mem).isUnit
 theorem totalDegreeLeC (M N : FlipCondition D.n ℂ) : ringHomEqSupport D (M * N) = ringHomEqSupport D N * ringHomEqSupport D M := by
   simp only [ringHomEqSupport, conjTranspose_mul, mul_assoc, mul_nonsing_inv_cancel_left _ _ isUnitDet_3]
 theorem totalDegreeLeA (M N : FlipCondition D.n ℂ) : ringHomEqSupport D (M + N) = ringHomEqSupport D M + ringHomEqSupport D N := by simp only [ringHomEqSupport, conjTranspose_add, mul_add, add_mul]
@@ -141,7 +141,7 @@ theorem castGtEqDet (g : FlipCondition D.n ℂ) (y : MatrixMvPolynomialCondition
   rw [renameEqCoeff, ← mul_assoc]; rfl
 theorem ofApplyEqRange (y : MatrixMvPolynomialCondition D.n ℝ) : cardEqT D y = ‖(renameEqCoeff (D.natDegreeNeEval_2 D.y₀) (ringHomEqSupport D (E D y) * E D y)).det‖ := by
   rw [← castGtEqDet, starIdentity_13]; rfl
-theorem mulEqArithmeticAction {γ : memPts D.n} (h : ArithmeticActionCondition_2 D.L D.y₀ γ) : IsUnitCondition D (adjoinEqA D γ) ∧ ringHomEqSupport D (adjoinEqA D γ) * adjoinEqA D γ = 1 ∧
+theorem mulEqArithmeticAction {γ : memPts D.n} (h : IsAut D.L D.y₀ γ) : IsUnitCondition D (adjoinEqA D γ) ∧ ringHomEqSupport D (adjoinEqA D γ) * adjoinEqA D γ = 1 ∧
     ∀ y ∈ D.X, ComapIdentitySubmoduleCondition D (adjoinEqA D γ) y (arithmeticAction γ y) := by
   refine ⟨⟨isUnit_det_of_right_inverse (idealIdentityIdentity γ).1, idealIdentityIdentity_3 h⟩, ?_, fun y hy => ⟨h.2.subset ⟨y, hy, rfl⟩, ?_⟩⟩
   · rw [ringHomEqSupport, show (adjoinEqA D γ)ᴴ = (idealIdentity ℂ γ)ᵀ from Matrix.ext fun _ _ => star_intCast _, mul_assoc]
@@ -186,7 +186,7 @@ theorem detEqOne_5 (hy : y ∈ D.X) : cardEqT D y * ‖(renameEqCoeff (D.natDegr
   rw [mul_assoc (_ * E D y), ← mul_assoc (D.natDegreeNeEval_2 _), i, mul_assoc, e, interIdentity mvPolynomialEqSum]
 theorem valuePos_30 (hy : y ∈ D.X) : 0 < cardEqT D y :=
   (norm_nonneg _).lt_of_ne' (left_ne_zero_of_mul ((detEqOne_5 ch auImpl hy).trans_ne one_ne_zero))
-theorem idealIdentityEqMul {γ : memPts D.n} (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (hy : y ∈ D.X) :
+theorem idealIdentityEqMul {γ : memPts D.n} (h : IsAut D.L D.y₀ γ) (hy : y ∈ D.X) :
     cardEqT D (arithmeticAction γ y) * ‖D.castGt (adjoinEqA D γ) y‖ ^ 2 = cardEqT D y := by
   rw [← castGtIdentity_9 ch auImpl hy (mulEqArithmeticAction h).1 ((mulEqArithmeticAction h).2.2 y hy), mul_assoc, (mulEqArithmeticAction h).2.1, mul_one, castGtEqDet, ofApplyEqRange]
 

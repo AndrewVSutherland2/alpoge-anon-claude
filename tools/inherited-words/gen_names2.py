@@ -130,6 +130,10 @@ for r in R:
     d0 = clean(r['reason']); d1 = fix_names(d0)
     if d1 != d0: stats['December descriptions with a name carried to its new form'] += 1
     add(r['original_qualified_name'], r['kind'], r['proposed_name'], q, r['source'], r['confidence'], r.get('variants', ''), d1, base)
+    if base in mp.get('third_pre', {}):                # a name of December that the third review found false and replaced
+        t3_ = mp['third_pre'][base]
+        rows[r['original_qualified_name']].update(name=q.rpartition('.')[2], basis='Third review, renamed', confidence=t3_['confidence'], description=fix_names(clean(t3_['description'])))
+        stats['December rows renamed by the third review'] += 1
 # ---- 2. the decisions of the review
 DEC17 = pickle.load(open(W2 + '/data/map-new.pkl.t10', 'rb'))['dec']
 KIND = {'ns': 'namespace', 'field': 'field'}
@@ -147,6 +151,7 @@ for base, d in sorted(mp['dec'].items()):
     desc = fix_names(clean(mp['reason2'].get(base) or d['why']))
     second = base not in DEC17          # an item of the pass of 18 Dec: a machine-made name that mentions a published result or an identified word
     basis = ('Machine-made name, kept' if kept else 'Machine-made name, renamed') if second else ('Inherited word, kept' if kept else 'Inherited word, renamed')
+    if d.get('third'): basis = 'Third review, renamed' if d['third'] == 'rename' else 'Third review, kept'      # decided (again) by the third review
     assert d['conf'] in ('high', 'medium', 'low', 'reviewed'), (base, d['conf'])      # set by merge2.py: the confidence of the reading whose name is published
     add(rel, kind, new, q, basis, d['conf'], variants(base, d['kind']), desc, base)
     stats[('pass of 18 Dec: ' if second else 'review: ') + ('kept' if kept else 'renamed')] += 1

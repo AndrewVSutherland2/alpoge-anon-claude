@@ -80,8 +80,8 @@ theorem CoeffEvalCondition.vEqAlgebraicIndependent (h0 : germFilter u 0 ∈ O �
   rw [e, div_eq_mul_inv]; vr
 end
 
-theorem algebraMapMemEval {w v : Valuation F Γ} {t : F} {Y : Γ} (hvImpl : PlaceImpl K v) (ht : primrecSucc (v t) = 1)
-    (h : CoeffEvalCondition E u θ η δ v.valuationSubring) (hd : ∀ g, v (δ g) ≤ v g) (hm : primrecSucc (v (germFilter u 0)) = (8 : ℕ))
+theorem algebraMapMemEval {w v : Valuation F Γ} {t : F} {Y : Γ} (hvImpl : PlaceImpl K v) (ht : ord (v t) = 1)
+    (h : CoeffEvalCondition E u θ η δ v.valuationSubring) (hd : ∀ g, v (δ g) ≤ v g) (hm : ord (v (germFilter u 0)) = (8 : ℕ))
     (subringEqOne : ∀ x ∈ tendstoGtCoeff E u θ η δ, ∀ y ∈ tendstoGtCoeff E u θ η δ, v y < v x → w y < w x) (valuationInProof_88 : v (subalgebraInProof_6 E u) = 1) (va : v (subringIdentityColIdentity E u 1 3) = 1)
     (valuationLePow_5 : v (germFilter u 0 * Yc E u θ η δ ^ 4) = 1) (h2 : w 2 < 1) (subalgebraIdentity_20 : w (subalgebraInProof_6 E u) = 1) (expInProof_15 : w (subringIdentityColIdentity E u 1 3) = 1)
     (hY : w 2 ≤ Y) (hz : w (germFilter u 0 * ZcImpl E u θ ^ 4) ≤ w 2 ^ 12) (hA : w (submoduleSubfield E u θ η δ 1) ≤ Y)

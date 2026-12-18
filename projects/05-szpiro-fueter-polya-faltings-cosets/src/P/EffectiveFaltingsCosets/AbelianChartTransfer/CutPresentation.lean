@@ -35,9 +35,9 @@ theorem cutPresentation_5 : AbelianSettingCondition_7 := by
   have hSpanIdentity_12 := continuousPlaceEq K r (Fin n) ρ hρ ω G₁ span closed FractionRingMvPolynomialCarrier o ξ hgen hΛ
   have hcard : Fintype.card (Fin n') ≤ G g := by
     rw [Fintype.card_fin]
-    exact hn'.trans (hJImpl.1.valuationStrictBound_2 g).le
+    exact hn'.trans (hJImpl.1.lt_apply g).le
   obtain ⟨q, m, hqS, hq, hAevalIdentity_21, h⟩ := elimInProof_3 (G g) K θ r (Fin n) ρ hρ ω G₁ span closed hdata FractionRingMvPolynomialCarrier o ξ hgen hSpanIdentity_12 (Fin n')
-    σ e hσ hcard (fun i => sizedInProof (hJImpl.1.valuationStrictBound_2 g).le (ballInProof_13 i)) hResize hSpanIdentity_7
+    σ e hσ hcard (fun i => sizedInProof (hJImpl.1.lt_apply g).le (ballInProof_13 i)) hResize hSpanIdentity_7
   refine ⟨q, m, sizedInProof (cardLePow hJImpl g) hqS, hq, ?_, fun F _ hKLeF P z hz => ?_⟩
   · by_contra hno
     push_neg at hno

@@ -27,7 +27,7 @@ theorem matrixInProof_149 {w₁ w₂ v₁ v₂ : S.TorCondition} (h : S.CondSucc
     S.CondSuccCondition (fun p => w₁ p ⊞₂ v₁ p) fun p => w₂ p ⊞₂ v₂ p :=
   tendstoGtDist_6 (IsLittleO.add h h') (.of_forall fun _ => distBound _ _ _ _)
 
-theorem rootFilterPrimesGt {Z : Unit → submoduleProjectiveVarieties} {E E'} (h : R.FilterPrimesPrimesCondition Z E) (h' : R.FilterPrimesPrimesCondition Z E') (a) :
+theorem rootFilterPrimesGt {Z : Unit → IntVariableSeq} {E E'} (h : R.FilterPrimesPrimesCondition Z E) (h' : R.FilterPrimesPrimesCondition Z E') (a) :
     S.CondSuccCondition (fun p => S.ζ p (E p) a) fun p => S.ζ p (E' p) a := by
   have lim := ((tendstoGtFilterPrimes h h').sqrt.const_mul (4 * ∑ j, (a ((), j) : ℝ)))
   rw [Real.sqrt_zero, mul_zero] at lim

@@ -51,12 +51,12 @@ private lemma zLatticeEqFractionalIdeal (Λ M : FractionalIdeal (𝓞 K)⁰ K) (
   have hd0Impl : ((Real.sqrt |(discr K : ℝ)| : ℝ) : ℂ) ≠ 0 := by
     refine Complex.ofReal_ne_zero.2 (Real.sqrt_ne_zero'.2 (abs_pos.2 ?_))
     exact_mod_cast discr_ne_zero K
-  have memComplSingletonIff : (((2 : ℝ)⁻¹ ^ nrComplexPlaces K : ℝ) : ℂ) ≠ 0 := by
+  have argumentInProof_436 : (((2 : ℝ)⁻¹ ^ nrComplexPlaces K : ℝ) : ℂ) ≠ 0 := by
     exact Complex.ofReal_ne_zero.2 (pow_ne_zero _ (by norm_num))
   have hcov := mixedEmbedding.covolume_idealLattice (K := K) (Units.mk0 M hM)
   rw [Units.val_mk0, hnorm] at hcov
   rw [hcov]
-  push_cast at memComplSingletonIff ⊢
+  push_cast at argumentInProof_436 ⊢
   field_simp
 
 theorem aevalIdentityEqCard_3 (Λ M : FractionalIdeal (𝓞 K)⁰ K) (hΛ : Λ ≠ 0) (hM : M ≠ 0) (hMBound_11 : M ≤ Λ)

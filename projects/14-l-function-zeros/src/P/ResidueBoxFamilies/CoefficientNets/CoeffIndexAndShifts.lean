@@ -21,8 +21,8 @@ def zMod_51 {G : Type} {κ m : ℕ} (𝓔 : Finset (matrixInProof_2 κ m → ℤ
     (Z : ∀ α, ZMod (q α)) (γ : G → CoeffEvalCondition 𝓔 N) : ∀ α, ZMod (q α) :=
   ShiftedCoefficientFamilies.zMod_23 Z fun α => matrixInProof_47 𝓔 N (γ α.1.1) (α.1.2, α.2)
 
-def icoIndicator_3 (g : TendstoFinsetSumCondition) {κ m : ℕ} (i₀ kl hMap : ℕ) (α : matrixInProof_2 κ m) : ℕ → ℝ → ℝ≥0 := fun j μ =>
-  ∑ i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap),
+def icoIndicator_3 (g : TendstoFinsetSumCondition) {κ m : ℕ} (i₀ kl argumentInProof_413 : ℕ) (α : matrixInProof_2 κ m) : ℕ → ℝ → ℝ≥0 := fun j μ =>
+  ∑ i ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413),
     (if i₀ ≤ i then ((m - (α.2 : ℕ) - j : ℕ) : ℝ≥0) / (5 * m) else if j < m then 1 else 0) *
       (g.tendstoGtElimDistinct i).indicator 1 μ
 

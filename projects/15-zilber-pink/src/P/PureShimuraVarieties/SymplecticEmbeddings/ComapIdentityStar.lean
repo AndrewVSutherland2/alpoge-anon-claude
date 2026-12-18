@@ -86,7 +86,7 @@ theorem powIdentity_974 (y : MatrixMvPolynomialCondition n R) (h3 : ad L R y ^ 3
   have hPermIdentity : A *ᵥ (A *ᵥ (ad L R u0 *ᵥ v1)) = -(ad L R u0 *ᵥ v1) := by
     rw [d u0 v1, hu0, z0, Matrix.zero_mulVec, add_zero, d u0 (A *ᵥ v1), hu0, z0, Matrix.zero_mulVec, add_zero, hv1,
       Matrix.mulVec_neg]
-  have subNeZero : A *ᵥ (A *ᵥ (ad L R u1 *ᵥ v0)) = -(ad L R u1 *ᵥ v0) := by
+  have argumentInProof_440 : A *ᵥ (A *ᵥ (ad L R u1 *ᵥ v0)) = -(ad L R u1 *ᵥ v0) := by
     rw [d u1 v0, hv0Impl, Matrix.mulVec_zero, zero_add, d (A *ᵥ u1) v0, hv0Impl, Matrix.mulVec_zero, zero_add, hu1, negApplyNegSmulEq,
       Matrix.neg_mulVec]
   have e11 : A *ᵥ (A *ᵥ (ad L R u1 *ᵥ v1)) = 0 := by
@@ -109,7 +109,7 @@ theorem powIdentity_974 (y : MatrixMvPolynomialCondition n R) (h3 : ad L R y ^ 3
     rw [← hbrImpl, ← hu, ← hvImpl]
   rw [submoduleInProof_36, fderivEqAdd, hbs, polynomialMvPolynomial, L1]
   simp only [Matrix.mulVec_add]
-  rw [mulIdentity_22, hPermIdentity, subNeZero, e11]
+  rw [mulIdentity_22, hPermIdentity, argumentInProof_440, e11]
   module
 end
 
@@ -134,12 +134,12 @@ theorem comapIdentityEqOfRealHom_5 (x : MatrixMvPolynomialCondition D.n ℝ) : a
   ext i j
   simp [ad, comapIdentity, Matrix.sum_apply]
 
-theorem ofRealHomIdentity : isKillingDistinct D.L ℂ = (isKillingDistinct D.L ℝ).map Complex.ofRealHom := by
+theorem ofRealHomIdentity : killingMatrix D.L ℂ = (killingMatrix D.L ℝ).map Complex.ofRealHom := by
   ext i j
-  simp [isKillingDistinct]
+  simp [killingMatrix]
 
 theorem comapIdentityIdentity_47 (hy : y ∈ D.X) : ad D.L ℂ (comapIdentity y) ^ 3 = -ad D.L ℂ (comapIdentity y) := by
-  obtain ⟨h3, -⟩ : y ∈ pts D.L := connectedComponentIn_subset _ _ hy
+  obtain ⟨h3, -⟩ : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ hy
   rw [comapIdentityEqOfRealHom_5, ← Matrix.map_pow, h3, Matrix.map_neg _ (map_neg Complex.ofRealHom)]
 
 def comapIdentity_40 : FlipCondition D.n ℂ := 1 + (2 : ℂ) • ad D.L ℂ (comapIdentity y) ^ 2
@@ -196,10 +196,10 @@ theorem ofRealHomEqAdd (P : FlipCondition D.n ℝ) (x : MatrixMvPolynomialCondit
   simp [Complex.mul_re, Complex.conj_re, Complex.conj_im, Pi.star_apply, Complex.star_def]
   try ring
 
-theorem valueNeZero_522 (hy : y ∈ D.X) (x : MatrixMvPolynomialCondition D.n ℂ) (hx : x ≠ 0) : x ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ comapIdentityStar D y x ≠ 0 := by
-  obtain ⟨-, hpd⟩ : y ∈ pts D.L := connectedComponentIn_subset _ _ hy
-  set P := -(isKillingDistinct D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2)) with hP
-  have e : x ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ comapIdentityStar D y x = x ⬝ᵥ P.map Complex.ofRealHom *ᵥ star x := by
+theorem valueNeZero_522 (hy : y ∈ D.X) (x : MatrixMvPolynomialCondition D.n ℂ) (hx : x ≠ 0) : x ⬝ᵥ killingMatrix D.L ℂ *ᵥ comapIdentityStar D y x ≠ 0 := by
+  obtain ⟨-, hpd⟩ : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ hy
+  set P := -(killingMatrix D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2)) with hP
+  have e : x ⬝ᵥ killingMatrix D.L ℂ *ᵥ comapIdentityStar D y x = x ⬝ᵥ P.map Complex.ofRealHom *ᵥ star x := by
     unfold comapIdentityStar
     rw [comapIdentityEqOfRealHom_6, ofRealHomIdentity, Matrix.mulVec_neg, Matrix.mulVec_mulVec, ← Matrix.map_mul, hP, Matrix.map_neg _ (map_neg Complex.ofRealHom),
       Matrix.neg_mulVec]
@@ -299,7 +299,7 @@ theorem integralBound_14 : SubSubmoduleCondition_4 := by
   have hIsOpenSubsetBall := integralBoundMembership_15 D y hy V hst
   have hIntegralBound : ∀ c ∈ integralBound V, ∀ b ∈ I, ad D.L ℂ c *ᵥ b ∈ I := fun c hc b hb => hidImpl c hc b hb
   have differentiableOnIdentity : ∀ a ∈ I, ∀ b ∈ I, ad D.L ℂ a *ᵥ b = 0 := fun a ha b hb => hab a ha b hb
-  have pos : ∀ x, x ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ comapIdentityStar D y x = 0 → x = 0 := fun x h => by
+  have pos : ∀ x, x ⬝ᵥ killingMatrix D.L ℂ *ᵥ comapIdentityStar D y x = 0 → x = 0 := fun x h => by
     by_contra hx
     exact valueNeZero_522 D y hy x hx h
   have comm : ∀ a b : MatrixMvPolynomialCondition D.n ℂ, ad D.L ℂ a *ᵥ b = 0 → ad D.L ℂ a * ad D.L ℂ b = ad D.L ℂ b * ad D.L ℂ a := by
@@ -337,7 +337,7 @@ theorem integralBound_14 : SubSubmoduleCondition_4 := by
       have := congrArg (comapIdentityStar D y) h1
       rwa [xIdentity_217 D y hy, show comapIdentityStar D y 0 = 0 by simp [comapIdentityStar]] at this
     have key : ∀ w ∈ Submodule.span ℂ {z | ∃ b ∈ integralBound V, ∃ b' ∈ integralBound V, z = ad D.L ℂ b *ᵥ b'},
-        w ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ comapIdentityStar D y a = 0 := by
+        w ⬝ᵥ killingMatrix D.L ℂ *ᵥ comapIdentityStar D y a = 0 := by
       intro w hw
       induction hw using Submodule.span_induction with
       | mem w hw =>

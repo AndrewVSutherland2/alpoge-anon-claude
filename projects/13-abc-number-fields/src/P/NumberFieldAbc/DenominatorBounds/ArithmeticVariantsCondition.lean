@@ -146,8 +146,8 @@ theorem hgFinrankExp : ProConditionBirationalDataCondition := by
     have hle : (Real.exp X / 2) ^ finrank ℚ F ≤ max 1 |((Algebra.norm ℤ (1 + a * g) : ℤ) : ℝ)| :=
       le_max_of_le_right (by nlinarith)
     have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
-    have differentiableOnEqExp := Real.log_le_log hpowImpl hle
-    rw [Real.log_pow, Real.log_div hE.ne' two_ne_zero, Real.log_exp] at differentiableOnEqExp
+    have argumentInProof_397 := Real.log_le_log hpowImpl hle
+    rw [Real.log_pow, Real.log_div hE.ne' two_ne_zero, Real.log_exp] at argumentInProof_397
     show X - 1 ≤ Real.log (max 1 |((Algebra.norm ℤ (1 + a * g) : ℤ) : ℝ)|) / finrank ℚ F
     rw [le_div_iff₀ hd]
     have h2 : (X - 1) * finrank ℚ F ≤ finrank ℚ F * (X - Real.log 2) := by
@@ -201,7 +201,7 @@ theorem logBound_115 {F : Type} [Field F] [NumberField F] (a : 𝓞 F) {m : ℕ}
             fun w _ => pow_le_pow_left₀ (hSumNonnegIdentity w) (hinf w) _) (prodLeOne_2 hToAffineEqSubset hfin)
             (finprod_nonneg hToAffineEqSubset) (Finset.prod_nonneg fun _ _ => by positivity)
       _ = _ := mul_one _
-  have differentiableOnEqExp : logHeight₁ ((a : F) / m) ≤ finrank ℚ F * Real.log m := by
+  have argumentInProof_397 : logHeight₁ ((a : F) / m) ≤ finrank ℚ F * Real.log m := by
     rw [logHeight₁_div_eq_logHeight, logHeight_eq_log_mulHeight, ← Real.log_pow]
     exact Real.log_le_log (mulHeight_pos _) hH
   unfold AbcStatement.ht

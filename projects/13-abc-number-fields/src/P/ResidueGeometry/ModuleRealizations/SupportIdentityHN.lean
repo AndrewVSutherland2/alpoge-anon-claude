@@ -39,21 +39,21 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} (c : Core W) {
 
 theorem torInProof_7 : FiniteMassSubmoduleSystem.SubAppCondition c.φ := c.logLeNatAbs
 
-theorem torIdentity_8 (N : MatrixZModCondition c.W'.M) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) (x : c.W'.M.F) :
+theorem torIdentity_8 (N : OppositeFiltrationPair c.W'.M) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) (x : c.W'.M.F) :
     c.evalEqZero_2 (subgroupSub (N.tor p D t) • x) = subgroupSub ((N.map (torInProof_7 c)).tor p D t) • c.evalEqZero_2 x := by
   rw [← N.unitsEqTor (torInProof_7 c)]
   exact isHomogeneousEqSubgroupSub (torInProof_7 c) _ x
 
-theorem iffTor {x y : c.W'.M.F} {δ : ℝ} : CondSuccCondition (c.evalEqZero_2 x) (c.evalEqZero_2 y) δ ↔ CondSuccCondition x y δ :=
+theorem iffTor {x y : c.W'.M.F} {δ : ℝ} : ShiftClose (c.evalEqZero_2 x) (c.evalEqZero_2 y) δ ↔ ShiftClose x y δ :=
   isHomogeneousIff (torInProof_7 c)
 
-theorem coneInProof_29 (N : MatrixZModCondition c.W'.M) {x : c.W'.M.F} (h : N.DifferentiableOnIccCondition x) :
-    (N.map (torInProof_7 c)).DifferentiableOnIccCondition (c.evalEqZero_2 x) :=
+theorem coneInProof_29 (N : OppositeFiltrationPair c.W'.M) {x : c.W'.M.F} (h : N.PairingsCancelOnSteps x) :
+    (N.map (torInProof_7 c)).PairingsCancelOnSteps (c.evalEqZero_2 x) :=
   (ResidueGeometry.coneInProof_4 c.φ ((torInProof_7 c) Unit)).2 h
 
 theorem coneMonoGt {ζ : BotStepLinesCases c.W' n} {ξ : SubmoduleZModCarrier c.W' n} {A : Type} [Fintype A]
     [DecidableEq A]
-    {Z : A → MixedSampleSpace → ZMod (p ^ n)} {l : A} {N : MatrixZModCondition c.W'.M} (h : MatrixSubfieldCondition ζ ξ Z l N) :
+    {Z : A → MixedSampleSpace → ZMod (p ^ n)} {l : A} {N : OppositeFiltrationPair c.W'.M} (h : MatrixSubfieldCondition ζ ξ Z l N) :
     MatrixSubfieldCondition (backInProof c ζ) (fun Z w a => c.evalEqZero_2 (ξ Z w a)) Z l (N.map (torInProof_7 c)) := by
   refine ⟨fun a => coneInProof_29 c N (h.1 a), fun w a t hw => ?_⟩
   obtain ⟨C, hC⟩ := h.2 w a t hw

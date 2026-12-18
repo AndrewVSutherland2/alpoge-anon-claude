@@ -8,7 +8,7 @@ namespace MixedShimura.T
 open Matrix PureShimura PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition SubmoduleFinAttributeCandData
 open SiegelModularVarieties (Pt IdealIndRenameBindData)
 open SiegelModularVarieties.F (ClosedImpl isHomogeneousIdentity AlgebraicNumbersImpl)
-open OptimalSubvarieties (boundedDegreeMembership detEqUniv co detNeAlgebraMap)
+open OptimalSubvarieties (boundedDegreeMembership upperLeftSiegelDomain co detNeAlgebraMap)
 open OptimalSubvarieties.C (invNeZeroSmulSmul)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r M : ℕ}
@@ -43,7 +43,7 @@ theorem inrBound {T} (t : T ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlg
   refine congrArg (fun τ => degreeOfEqMinpoly B.e (B.π τ) _) (show OptimalSubvarieties.rankLeMinpoly (SiegelModularVarieties.arithmeticActionImpl γ.1 T) = _ from ?_)
   rw [e]
   ext i j
-  simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.distBound_6]
+  simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.lowerRightBlock]
 include a x b m h in
 theorem zMembership_16 : z ∈ B.X r ∧ IdealIndRenameBindData (intermediateFieldIdentity 𝒟.θ θ p) (intermediateFieldIdentity 𝒟.θ θ z) := by
   obtain ⟨γ, u, δ, v, _, rfl, rfl⟩ := h

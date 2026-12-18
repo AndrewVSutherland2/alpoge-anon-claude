@@ -14,9 +14,9 @@ namespace ArtinLSeries.Base.BaseBoxTheory.ExistsPrimeLtAndLeTwoMulFloorPosTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ResidueFamilyEstimates ArtinLSeries.RampProfiles ArtinLSeries.Filter ArtinLSeries.Base
 
 theorem logLeOfApply_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ cS c₀ : ℕ, ∀ C c : ℕ, c₀ ≤ c →
-    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ),
-    InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R →
-    ∀ P : MatrixInProof, P.SubringLamCondition m (-(kl : ℤ)) hMap →
+    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ),
+    InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R →
+    ∀ P : MatrixInProof, P.SubringLamCondition m (-(kl : ℤ)) argumentInProof_413 →
       (∀ (Q : ℕ) [NeZero Q], ((sc.n : ℝ) + 2) * Real.log sc.Y + cS * Real.log sc.T ≤ Real.log Q →
         Real.log Q ≤ sc.T / 4 → Nonempty (w.AtTopMeasureCondition sc Q (P.of_applyInProof h η))) ∧
       ∀ (q : ℕ) [NeZero q], (16 / ε) ^ m * sc.T ^ cS ≤ q → Real.log q ≤ sc.T / 4 →
@@ -24,7 +24,7 @@ theorem logLeOfApply_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
   obtain ⟨hScIdentity_24, hce⟩ := ArtinLSeries.BoxShearEstimates.logInProof_10 hH
   refine ⟨hScIdentity_24, fun ce hPowIdentity_106 => ?_⟩
   obtain ⟨cS, hcSImpl⟩ := hce ce hPowIdentity_106
-  refine ⟨cS, max cS 3, fun C c hc B x w sc h η ε Θ m κ kl hMap N R hS P hP => ?_⟩
+  refine ⟨cS, max cS 3, fun C c hc B x w sc h η ε Θ m κ kl argumentInProof_413 N R hS P hP => ?_⟩
   have hLeTransIdentity_131 : cS ≤ c := le_trans (le_max_left _ _) hc
   have hc3 : 3 ≤ c := le_trans (le_max_right _ _) hc
   have hη := hS.hη
@@ -59,20 +59,20 @@ theorem logLeOfApply_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
   have hExpEqBy_93 : Real.exp (2 * η) < 2.7182818286 := by
     have := Real.exp_one_lt_d9
     linarith
-  have hLogIdentity_7 : (hMap : ℝ) * η < Real.log 2 + η := by
-    have h1 : (hMap : ℝ) < Real.log 2 / η + 1 := by
+  have hLogIdentity_7 : (argumentInProof_413 : ℝ) * η < Real.log 2 + η := by
+    have h1 : (argumentInProof_413 : ℝ) < Real.log 2 / η + 1 := by
       rw [hS.hLogIdentity]
       exact Nat.ceil_lt_add_one (div_nonneg hLogEqLogNonneg_28 hη.le)
     have := mul_lt_mul_of_pos_right h1 hη
     rwa [add_mul, div_mul_cancel₀ _ hη.ne', one_mul] at this
-  have existsDenCast : (kl : ℝ) * η < Real.log ε⁻¹ + η := by
+  have argumentInProof_398 : (kl : ℝ) * η < Real.log ε⁻¹ + η := by
     have h1 : (kl : ℝ) < Real.log ε⁻¹ / η + 1 := by
       rw [hS.finCasesEq]
       exact Nat.ceil_lt_add_one (div_nonneg hLogEqLogNonneg_81 hη.le)
     have := mul_lt_mul_of_pos_right h1 hη
     rwa [add_mul, div_mul_cancel₀ _ hη.ne', one_mul] at this
-  have hAddEqBy_106 : (hMap : ℝ) ≤ Θ + 1 := by
-    have h1 : (hMap : ℝ) < Real.log 2 / η + 1 := by
+  have hAddEqBy_106 : (argumentInProof_413 : ℝ) ≤ Θ + 1 := by
+    have h1 : (argumentInProof_413 : ℝ) < Real.log 2 / η + 1 := by
       rw [hS.hLogIdentity]
       exact Nat.ceil_lt_add_one (div_nonneg hLogEqLogNonneg_28 hη.le)
     have h2 : Real.log 2 / η ≤ 1 * Θ := by
@@ -102,7 +102,7 @@ theorem logLeOfApply_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
   have hByIdentity_513 : (q₀ : ℝ) ≤ sc.T := by
     have h3 : (16 : ℝ) / ε = 16 * ε⁻¹ := by ring
     nlinarith
-  have hSup := hcSImpl c hLeTransIdentity_131 B x w sc h η m (-(kl : ℤ)) (hMap : ℤ) q₀
+  have hSup := hcSImpl c hLeTransIdentity_131 B x w sc h η m (-(kl : ℤ)) (argumentInProof_413 : ℤ) q₀
     (((sc.n : ℝ) + 2) * Real.log sc.Y + cS * Real.log sc.T) (sc.T / 4) hS.scales hS.subfieldIdentity_2 hη existsCongr
     (by omega) hExistsPrimeLtAndLeTwoMulExp hByIdentity_513
     (by

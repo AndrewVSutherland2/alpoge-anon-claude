@@ -34,7 +34,7 @@ theorem evalIdentity_16 (Ψ : MvPolynomial (κ ⊕ Option μ) ℂ) (f : κ → �
   | add p q u v => simp only [map_add, u, v]
   | mul_X p i u => simp only [map_mul, u]; rcases i with i | _ | i <;> simp
 section
-variable {D : Dt} {u : MatrixMvPolynomialCondition D.n ℝ → Fin N → μ → ℂ} {α β : memPts D.n} {p q r : Fin N} (cn : AutomorphicForms.BasisAevalIdentityCondition) (a : ArithmeticActionCondition_2 D.L D.y₀ β)
+variable {D : Dt} {u : MatrixMvPolynomialCondition D.n ℝ → Fin N → μ → ℂ} {α β : memPts D.n} {p q r : Fin N} (cn : AutomorphicForms.BasisAevalIdentityCondition) (a : IsAut D.L D.y₀ β)
 include cn a
 theorem mulIdentity_18 (h : SubgroupEquivSubmoduleCondition D k u α p q) (h' : SubgroupEquivSubmoduleCondition D k u β q r) : SubgroupEquivSubmoduleCondition D k u (α * β) p r := fun y m => by
   rw [arithmeticActionIdentity, h _ (arithmeticActionMembership a m), h' y m, mulIdentity_14, (valuationSubringValuation cn a m).2.1, smul_smul, mul_pow]

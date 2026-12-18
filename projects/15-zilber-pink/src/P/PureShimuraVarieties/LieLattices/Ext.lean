@@ -103,7 +103,7 @@ def CoreConditionGeneralPosition (D : Dt) (U : CoeffConstantZeroCondition D.n) :
 def IntermediateFieldMatrixSubmoduleData (D : Dt) (V : CoeffConstantZeroCondition D.n) (t : MatrixMvPolynomialCondition D.n ℤ) (x : MatrixMvPolynomialCondition D.n ℝ) : Prop :=
   zeroLocusGt t ∈ V ∧ ∀ a ∈ V, ad D.L ℚ a *ᵥ zeroLocusGt t = 0 → ad D.L ℝ x *ᵥ isAdicCompleteIdeal a = 0
 def SubalgebraValuationPrimesCondition : Prop := ∀ D, submoduleInProof_6 D → ∃ c : ℕ, ∀ y k η U t x (B : ℕ), (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η → D.valuationPrimes U y →
-  D.MatrixSubmoduleCondition U B → CoreConditionGeneralPosition D U → x ∈ D.submoduleSubmodule (D.cenImpl U) y → IntermediateFieldMatrixSubmoduleData D (D.cenImpl U) t x → |t ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ t| ≤ B →
+  D.MatrixSubmoduleCondition U B → CoreConditionGeneralPosition D U → x ∈ D.submoduleSubmodule (D.cenImpl U) y → IntermediateFieldMatrixSubmoduleData D (D.cenImpl U) t x → |t ⬝ᵥ killingMatrix D.L ℤ *ᵥ t| ≤ B →
   let X : ℝ := (Module.finrank ℚ k + η + B + 2) ^ c
   ∃ k', k ≤ k' ∧ (Module.finrank ℚ k' : ℝ) ≤ X ∧ (S.C D).subalgebraInProof k' x ∧ (S.C D).DerivationMvPolynomialCondition k' x X ∧ ∀ σ u u', (∀ a ∈ k', σ a = a) →
     (S.C D).SrcTgtCoreConditionToRData σ y y u → (S.C D).SrcTgtCoreConditionToRData σ x x u' → ∀ N : ℕ, 0 < N → ∀ a, zeroLocusGt a ∈ U → ∀ i, (N : ℤ) ∣ ((u N - u' N) *ᵥ a) i
@@ -138,10 +138,10 @@ structure Ext : Prop where
   selImpl : MatrixSubmoduleCondition_3 ∧ SubalgebraFinrankCondition_2 S ∧ MinimalValuationPrimesCondition S ∧ Top.MatrixLieCondition
   prodEqZero : MulFinTwoEtaFinTwoTheory.TopPrimeCondition ∧ MulFinTwoEtaFinTwoTheory.PrimeTopCondition S ∧ MulFinTwoEtaFinTwoTheory.BoxSubmoduleCondition S ∧ MulFinTwoEtaFinTwoTheory.SubalgebraSubmoduleCondition S ∧ MulFinTwoEtaFinTwoTheory.TopPrimeCondition_2 S ∧ NumberFieldPrimeCondition S
   w : AlgEtaleCoordinatesCondition S ∧ W.CharZeroFiniteDimensionalCondition
-def ExtCondition : Prop := NumberFieldDifferentiableOnCondition → MulFinTwoEtaFinTwoTheory.PrimeTopCondition S → SubmoduleValuationSubringCondition S
-def AddSubgroupCondition_6 : Prop := Ext S → EqvSymCondition → submoduleField → LieSubgroupCondition → StdSingleCondition → ContinuousUncurryCondition → DerivationCondition → SubalgebraForAllDataCondition_6 → SubalgebraNumberFieldCondition S → SubMembershipValuationCondition S → ContainsSpecialLinearCardCondition_2 S → ratFuncAlgebraicClosure S
+def ExtCondition : Prop := UniformZeroFreeStrip → MulFinTwoEtaFinTwoTheory.PrimeTopCondition S → SubmoduleValuationSubringCondition S
+def AddSubgroupCondition_6 : Prop := Ext S → ChebotarevBound → submoduleField → LieSubgroupCondition → StdSingleCondition → ContinuousUncurryCondition → DerivationCondition → SubalgebraForAllDataCondition_6 → SubalgebraNumberFieldCondition S → SubMembershipValuationCondition S → ContainsSpecialLinearCardCondition_2 S → ratFuncAlgebraicClosure S
 def ExtCondition_2 : Prop := Ext S → submoduleField → SubalgebraValuationPrimesCondition S
 def ExtSubringCondition : Prop := Ext S → ratFuncAlgebraicClosure S → subringInProof_36 S
-def ExtSubmoduleFieldCondition_2 : Prop := Ext S → NumberFieldDifferentiableOnCondition → EqvSymCondition → ForAllDataIsLocalRingCondition_2 → submoduleField → LieSubgroupCondition → PrimeMatrixCondition_10 → ModelSequenceOfBlowupsCondition_2 → DerivationCondition → SubalgebraNumberFieldCondition S → SubMembershipValuationCondition S → ContainsSpecialLinearCardCondition_2 S → SubalgebraValuationPrimesCondition S →
+def ExtSubmoduleFieldCondition_2 : Prop := Ext S → UniformZeroFreeStrip → ChebotarevBound → ForAllDataIsLocalRingCondition_2 → submoduleField → LieSubgroupCondition → PrimeMatrixCondition_10 → ModelSequenceOfBlowupsCondition_2 → DerivationCondition → SubalgebraNumberFieldCondition S → SubMembershipValuationCondition S → ContainsSpecialLinearCardCondition_2 S → SubalgebraValuationPrimesCondition S →
   SubmoduleValuationSubringCondition S → ratFuncAlgebraicClosure S → subringInProof_36 S → subalgebraInProof_25 S
 end PureShimura.E

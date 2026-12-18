@@ -30,7 +30,7 @@ include cn
 include normLeR
 end summableOfSumLe
 set_option maxHeartbeats 1000000 in
-theorem trySizeBoundAt_2 (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) : MvPolynomialTopCondition_146 := fun normLeR nu ta morSubalgebraEndGt n => by
+theorem exists_prescribed_form_near_point (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) : MvPolynomialTopCondition_146 := fun normLeR nu ta morSubalgebraEndGt n => by
   classical
   obtain ⟨c₀, p0, nu⟩ := nu n
   obtain ⟨c₂, p2, ta⟩ := mvPolynomialTop_35 ta n

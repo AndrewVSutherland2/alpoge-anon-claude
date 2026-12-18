@@ -149,7 +149,7 @@ private theorem existsLam_7 (V : LamLogCardBoundAdmissibleData hT s d Ω) {δ M 
       field_simp; ring
     linarith
 
-theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.sizeGt_2 (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (hd : d ≤ b)
+theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.sizeGt_2 (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (hd : d ≤ b)
     {V : LamLogCardBoundAdmissibleData hT s d Ω} (hV : V.SizePolyCentreClassesData b) {m : ℕ} (hm : 0 < m) (hmb : m ≤ b) :
     ∃ R A : ℕ, R ≤ jump G b ∧ A ≤ jump G b ∧ ∀ o, (jump G b : ℕ) * (V.X o).size ≤ V.J o →
       ∃ U q : ℕ, (V.C o).LamHmarkedLePowBoundRaiseData (V.lam o) ((m : ℝ)⁻¹ * V.J o) R A U q := by
@@ -160,12 +160,12 @@ theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.sizeGt_2 (hG : V
   have depGt_2 : r ≤ b := hs.branch.values
   have hb2 : b + 2 ≤ G^[2] b := hG.succLeCastSucc (hG.succLeCastSucc (hG.lamInProof_2 0 le_rfl))
   set c : ℕ := G^[3] b with submoduleInProof_696
-  have hc : 1000 * (b + 2) ≤ c := hG.mulLeMax (hG.powBoundInProof_7 b) hb2
-  have h4 : c ^ 4 ≤ G^[4] b := hG.derivIdealSheafIterate_pow_le le_rfl (by omega)
+  have hc : 1000 * (b + 2) ≤ c := hG.mul_le_iterate_succ (hG.powBoundInProof_7 b) hb2
+  have h4 : c ^ 4 ≤ G^[4] b := hG.pow_le_iterate_succ le_rfl (by omega)
   obtain ⟨R, maxInProof_118⟩ : ∃ R : ℕ, R = 384 * (r * r) * d * (2 * b + 1) * n * m + 1 := ⟨_, rfl⟩
   obtain ⟨A, toFinsetInProof_2⟩ : ∃ A : ℕ, A = 16 * n * b * m := ⟨_, rfl⟩
   have factorialInProof_189 : R ≤ jump G b := by
-    have h7 : c ^ 7 ≤ G^[4] b := hG.derivIdealSheafIterate_pow_le le_rfl (by omega)
+    have h7 : c ^ 7 ≤ G^[4] b := hG.pow_le_iterate_succ le_rfl (by omega)
     refine hG.xLeEffectiveForm (n := 5) (by norm_num) (maxInProof_118 ▸ hG.succLeCastSucc (h7.trans' ?_))
     calc 384 * (r * r) * d * (2 * b + 1) * n * m ≤ c * (c * c) * c * c * c * c := by
           gcongr <;> omega

@@ -118,7 +118,7 @@ def ValuationConditionLieCondition : Prop := ∀ D c 𝔱 m R, KerIsOfFinAddOrde
   BsImpl (F R) fun r _ => BsImpl (F (R + r)) fun _ v => ∃ δ, SubMembershipCoprimeRedUData v (S.C D) r (3 * m) c 𝔱 δ
 open matrixInProof_3 in
 def CharZeroCardCondition (Z : ∀ {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {s : DepTauCardDepData} {K N}, ℕ → Set (DomIsDomainIsUnitSubringData C s K N) → Prop) : Prop := ∀ D c 𝔱 m R, KerIsOfFinAddOrderRangeKerData D c 𝔱 R → 0 < m → m ≤ R →
-  ∃ (s : DepTauCardDepData) (l : ℕ) (H : PureShimura.SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ) (r N₀ : ℕ) (K : dualNumber) (𝒢 : Set (DomIsDomainIsUnitSubringData (S.C D) s K N₀)), MulSemiringActionCarrier.SubalgebraStdCondition_2 s H μ ∧ MatrixDerivationCondition s.L (F R) ∧
+  ∃ (s : DepTauCardDepData) (l : ℕ) (H : PureShimura.SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ) (r N₀ : ℕ) (K : dualNumber) (𝒢 : Set (DomIsDomainIsUnitSubringData (S.C D) s K N₀)), MulSemiringActionCarrier.SubalgebraStdCondition_2 s H μ ∧ Small s.L (F R) ∧
     r.Prime ∧ ¬ r ∣ 3 * m ∧ 0 < N₀ ∧ 3 * m * r ∣ N₀ ∧ N₀ ≤ F R ∧ K ≤ existsSingle_2 (F R) ∧ Z (F R) 𝒢 ∧ placeMax (S.C D) s 𝒢 ∧
     ∀ (p : ℕ) [Fact p.Prime], F R < p → ∀ v : valuationSubringInProof p, (∀ M ∈ ActValidCondition D.n p, ValuationSubringIdealCondition v (S.C D) M 0) ∧ (InjInjectivePadicValNatData K v.V p →
       ∃ δ, SubMembershipCoprimeRedUData v (S.C D) r (3 * m) c 𝔱 δ ∧ (PosLinMonLinData v → ∃ 𝒜 Φ, IntermediateFieldPhiIsDomainXData v (S.C D) s H 𝒜 Φ 𝒢 r (3 * m) c 𝔱 δ))

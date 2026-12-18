@@ -26,7 +26,7 @@ theorem cardInProof_79 : PureShimura.AevalIdentityDenseConditionCondition.Matrix
   have d3 := (hN ▸ cardBound_40 _ d).trans (d2 _ (by simp))
   have mulLePow := d2 1 (by omega)
   have valuationIdentity_8 := (Nat.pow_le_pow_left (by omega : d - 1 + 1 ≤ d + 1) e).trans (d2 e (by omega))
-  have valueEqZero_18 : Δ + 2 ≤ (Δ + 2) ^ ((E + 1) * (e + 2)) := Nat.le_self_pow (by positivity) _
+  have argumentInProof_441 : Δ + 2 ≤ (Δ + 2) ^ ((E + 1) * (e + 2)) := Nat.le_self_pow (by positivity) _
   have c0 : (0 : ℝ) ≤ Fintype.card κ := Nat.cast_nonneg _
   have D0Impl : (0 : ℝ) ≤ Δ := Nat.cast_nonneg _
   have w1Impl : (Δ + Fintype.card κ + B + 2 : ℝ) ≤ (Δ + Fintype.card κ + B + 2) ^ ((E + 1) * (e + 2)) :=

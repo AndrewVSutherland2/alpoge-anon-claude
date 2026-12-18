@@ -158,11 +158,11 @@ theorem pNeNatDegree_2 (fr : ∀ s, ∃ a b, π b ≠ 0 ∧ π a = π b * s) {ξ
     (m : ℕ) : ∃ f g, π g ≠ 0 ∧ ∀ z, (∀ f, π f = 0 → eval z f = 0) → ∀ r : ℂ, (∀ (η : Fin n → ℂ) (s : ℂ), (∀ S, polynomialMvPolynomial_3 ξ t S = 0 → polynomialMvPolynomial_3 η s S = 0) →
       polynomialMvPolynomial_3 η s c ≠ 0 → (fun i => polynomialMvPolynomial_3 η s (S i) / polynomialMvPolynomial_3 η s c) = z → polynomialMvPolynomial_3 η s F = polynomialMvPolynomial_3 η s c ^ m * r) → eval z f = eval z g * r := by
   choose a b b0Impl differentiableOnIdentity using fr
-  obtain ⟨w, finsuppStrictBound, hw⟩ : ∃ w, π w ≠ 0 ∧ ∀ o : Option (Option (Fin n)), b (o.elim (polynomialMvPolynomial_3 ξ t c)⁻¹ fun o => o.elim t ξ) ∣ w :=
+  obtain ⟨w, argumentInProof_399, hw⟩ : ∃ w, π w ≠ 0 ∧ ∀ o : Option (Option (Fin n)), b (o.elim (polynomialMvPolynomial_3 ξ t c)⁻¹ fun o => o.elim t ξ) ∣ w :=
     ⟨∏ o : Option (Option (Fin n)), b (o.elim (polynomialMvPolynomial_3 ξ t c)⁻¹ fun o => o.elim t ξ), by
       rw [map_prod]
       exact Finset.prod_ne_zero_iff.2 fun _ _ => b0Impl _, fun o => Finset.dvd_prod_of_mem _ (Finset.mem_univ o)⟩
-  obtain ⟨R, hR, pt⟩ := SmoothHypersurfaces.hMap_26.detLog π finsuppStrictBound
+  obtain ⟨R, hR, pt⟩ := SmoothHypersurfaces.hMap_26.detLog π argumentInProof_399
   have mem : ∀ s, b s ∣ w → s ∈ R := fun s ⟨r, hr⟩ => (hR _).2 ⟨1, a s * r, by
     rw [pow_one, hr, map_mul, map_mul, differentiableOnIdentity]
     ring⟩
@@ -174,7 +174,7 @@ theorem pNeNatDegree_2 (fr : ∀ s, ∃ a b, π b ≠ 0 ∧ π a = π b * s) {ξ
   obtain ⟨prodEqMul, submonoidInProof, hG⟩ := (hR _).1 (polynomialMvPolynomial_3 finiteIndexInProof t' c ^ m).2
   refine ⟨hcoordEach * w ^ (prodEqMul + 1), submonoidInProof * w ^ (m1 + 1), ?_, fun z hz r H => ?_⟩
   · rw [map_mul, map_pow, hG]
-    exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ finsuppStrictBound) (pow_ne_zero m c0)) (pow_ne_zero _ finsuppStrictBound)
+    exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ argumentInProof_399) (pow_ne_zero m c0)) (pow_ne_zero _ argumentInProof_399)
   by_cases wz : eval z w = 0
   · simp [wz]
   obtain ⟨ev, logHeightLeFinrank⟩ := pt (aeval z) hz wz

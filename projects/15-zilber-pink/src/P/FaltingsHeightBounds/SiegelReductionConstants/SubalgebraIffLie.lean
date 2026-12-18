@@ -172,7 +172,7 @@ theorem factorialMatrix_4 (g N K : ℕ) (hN : 0 < N) (h2 : 2 ∣ N) : ∀ M : �
     obtain ⟨l, hl⟩ : m k ∣ M := (mul_dvd_mul_left N (Nat.factorial_dvd_factorial hk)).trans hd
     rw [e]
     refine h k τ P hτ hP (fun p q => ?_) z
-    have hAlgebraMapNeZero : (l : ℂ) ≠ 0 := by
+    have argumentInProof_405 : (l : ℂ) ≠ 0 := by
       rintro h0
       rw [Nat.cast_eq_zero.1 h0] at hl
       omega

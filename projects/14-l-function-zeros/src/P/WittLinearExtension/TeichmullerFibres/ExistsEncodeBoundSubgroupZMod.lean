@@ -41,7 +41,7 @@ theorem existsEncodeBoundSubgroupZMod (hU : IsOpen U) (hUI : U ⊆ windowRange p
     have h := ZeroFreeHalfPlane.Cone.coreIdentityConeEq S (A := fun _ : Fin (0 + 1) => (0 : ℕ → ℝ → ℝ≥0))
       (fun _ => hst (m + 1)) (0 : ℝ≥0) hL
     simpa using h
-  have hdn : (powBoundFinsuppSingle hφ (X := X) 0).totalDegreeIffEval = 0 :=
+  have hdn : (powBoundFinsuppSingle hφ (X := X) 0).down = 0 :=
     (coneGam_2 (r := 0) S ι hφ hU hUI ok hX).1.trans (hzeroImpl _ (fun i => by
       fin_cases i; simp) 0)
   have hupImpl : (powBoundFinsuppSingle hφ (X := X) 0).up = 0 := by

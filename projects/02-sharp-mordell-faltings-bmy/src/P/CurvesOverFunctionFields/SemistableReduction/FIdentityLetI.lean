@@ -11,8 +11,8 @@ theorem isUnitGt_2 {X k G : Type} [Field k] [Fintype G] [DecidableEq G] (f : G �
   let E : X → (G → k) := fun x σ => f σ x
   have hspanImpl : Submodule.span k (Set.range E) = ⊤ := by
     by_contra hNeInProof
-    obtain ⟨φ, hConstantCoeffEqZero, hφ⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.mpr hNeInProof)
-    apply hConstantCoeffEqZero
+    obtain ⟨φ, argumentInProof_407, hφ⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.mpr hNeInProof)
+    apply argumentInProof_407
     have hlam : ∀ σ, φ (fun j => if σ = j then (1 : k) else 0 : G → k) = 0 := by
       have := Fintype.linearIndependent_iff.mp hf (fun σ => φ (fun j => if σ = j then (1 : k) else 0 : G → k)) (by
         funext x

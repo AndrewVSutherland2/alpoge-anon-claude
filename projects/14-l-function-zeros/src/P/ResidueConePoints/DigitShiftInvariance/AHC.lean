@@ -307,7 +307,7 @@ theorem injectiveNeZMod_2 (c : ℕ) (hc : 1 ≤ c) (sc : UltrafilterTendstoAtTop
       _ ≤ (sc.G / sc.e) ^ 20 := by gcongr
       _ ≤ sc.ω.Λ := sc.hPowBound
   have hValueNonneg_23 : 0 < sc.ω.Λ := lt_of_lt_of_le (by positivity) hΛ
-  have differentiableOnEqExp : Real.log (2 * H) ≤ sc.T + 1 := by
+  have argumentInProof_397 : Real.log (2 * H) ≤ sc.T + 1 := by
     rw [Real.log_mul (by norm_num) (by linarith)]
     have h2 : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
     linarith
@@ -317,7 +317,7 @@ theorem injectiveNeZMod_2 (c : ℕ) (hc : 1 ≤ c) (sc : UltrafilterTendstoAtTop
     have h1 : ((N.card : ℝ) + 1) ^ 2 ≤ (sc.T + 1) ^ 2 :=
       pow_le_pow_left₀ (add_nonneg (Nat.cast_nonneg _) zero_le_one) (by linarith) 2
     have h2 : ((N.card : ℝ) + 1) ^ 2 * Real.log (2 * H) ≤ (sc.T + 1) ^ 2 * (sc.T + 1) :=
-      mul_le_mul h1 differentiableOnEqExp hLogNonneg (by positivity)
+      mul_le_mul h1 argumentInProof_397 hLogNonneg (by positivity)
     have h3 : (sc.T + 1) ^ 2 * (sc.T + 1) ≤ 8 * sc.T ^ 3 := by nlinarith
     have h4 : 64 * sc.T ^ 3 ≤ sc.T ^ 4 := by
       have : 0 ≤ sc.T ^ 3 := by positivity

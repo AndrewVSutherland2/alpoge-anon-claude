@@ -1380,7 +1380,7 @@ theorem separableIffPolynomial {K : Type} [Field K] [CharZero K] (f : Polynomial
   have key : Polynomial.resultant f (Polynomial.derivative f) e (e - 1) =
       Polynomial.resultant f (Polynomial.derivative f) := by
     rw [h1, hf]
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hf
     omega
@@ -1390,7 +1390,7 @@ theorem separableIffPolynomial {K : Type} [Field K] [CharZero K] (f : Polynomial
     exact hn hs
   · intro h
     by_contra hn
-    exact h ⟨Or.inl rEqZero, hn⟩
+    exact h ⟨Or.inl argumentInProof_438, hn⟩
 
 theorem cardLePolynomial_3 (P : Polynomial (Polynomial ℚ)) (e : ℕ) (c : ℚ) (hc : c ≠ 0)
     (hirr : Irreducible P) (hdegImpl : P.natDegree = e) (he : 1 ≤ e)
@@ -1480,7 +1480,7 @@ theorem aevalCompAevalApply {K : Type} [Field K] [CharZero K] (F : MvPolynomial 
     (f g : Fin 3 → MvPolynomial (Fin 3) ℚ) (hfg : ∀ j, aeval g (f j) = X j)
     (hz : aeval (fun j => aeval (![0, X 1, X 2] : Fin 3 → MvPolynomial (Fin 3) ℚ) (f j)) F = 0)
     (hl : aeval v (g 0) ≠ 0)
-    (hAlgebraMapNeZero : eval 0 (g 0) = 0) : False := by
+    (argumentInProof_405 : eval 0 (g 0) = 0) : False := by
   have hidImpl : aeval g (aeval f F) = F := by
     rw [comp_aeval_apply, show (fun j => aeval g (f j)) = X from funext hfg, aeval_X_left_apply]
   have hz' : aeval (![0, X 1, X 2] : Fin 3 → MvPolynomial (Fin 3) ℚ) (aeval f F) = 0 := by
@@ -1491,7 +1491,7 @@ theorem aevalCompAevalApply {K : Type} [Field K] [CharZero K] (F : MvPolynomial 
   have hFUImpl : F = g 0 * aeval g U := by rw [← hidImpl, hU, map_mul, aeval_X]
   rcases hF.isUnit_or_isUnit hFUImpl with h | h
   · have := h.map (eval 0)
-    rw [hAlgebraMapNeZero] at this
+    rw [argumentInProof_405] at this
     exact not_isUnit_zero this
   · have h2 := (h.map (aeval v)).ne_zero
     rw [hFUImpl, map_mul] at hvImpl
@@ -1528,10 +1528,10 @@ theorem aevalNeZero_76 {K : Type} [Field K] [CharZero K] (G : MvPolynomial (Fin 
     (hfg : ∀ j, aeval g (f j) = X j)
     (hpq : ∀ j, aeval (![0, X 1, X 2] : Fin 3 → MvPolynomial (Fin 3) ℚ) (f j) =
       C (p j) * X 1 + C (q j) * X 2)
-    (hl : aeval v (g 0) ≠ 0) (hAlgebraMapNeZero : eval 0 (g 0) = 0) :
+    (hl : aeval v (g 0) ≠ 0) (argumentInProof_405 : eval 0 (g 0) = 0) :
     aeval (fun j => Polynomial.C (p j) + Polynomial.C (q j) * Polynomial.X) G ≠ 0 := by
   intro hQ
-  refine aevalCompAevalApply _ hirr v ?_ f g hfg ?_ hl hAlgebraMapNeZero
+  refine aevalCompAevalApply _ hirr v ?_ f g hfg ?_ hl argumentInProof_405
   · rw [aevalIdentity_603]; exact hvImpl
   · rw [← algebraMap_int_eq, aeval_map_algebraMap]
     simp_rw [hpq]

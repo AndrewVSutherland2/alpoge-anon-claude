@@ -188,8 +188,8 @@ theorem topBound_6 : ∀ c₀ ce : ℕ, ∃ C₁ : ℕ, ∀ (C c : ℕ), 8 ≤ C
     (g.β * sc.T) ^ c ≤ sc.G → sc.G ^ c ≤ sc.ω.Λ → ResidueFamilyEstimates.TendstoNhdsCondition sc →
     ∀ (ε Θ : ℝ) (m κ : ℕ), 0 < ε → ε ≤ 1 / 10 → g.η ≤ 1 / 10 → κ = ⌈ε⁻¹ ^ 2⌉₊ → 1 ≤ m → m ≤ sc.n →
       (m : ℝ) ≤ Θ → (κ : ℝ) ≤ Θ → ε⁻¹ ≤ Θ → Real.log sc.Y ≤ Θ → 100 ≤ Θ → (C : ℝ) ≤ Θ → Θ ^ c ≤ sc.T →
-    ∀ (ϖ : ℝ≥0) (i₀ kl hMap : ℕ), kl ≤ i₀ → i₀ + hMap ≤ g.K →
-      (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → hMap = ⌈Real.log 2 / g.η⌉₊ →
+    ∀ (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ), kl ≤ i₀ → i₀ + argumentInProof_413 ≤ g.K →
+      (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → argumentInProof_413 = ⌈Real.log 2 / g.η⌉₊ →
       kl = ⌈Real.log ε⁻¹ / g.η⌉₊ →
     ∀ (N : ℕ) [NeZero N], ((C : ℝ) / ε) ^ (2 * m) * ((κ : ℝ) * m) ^ C * sc.T ^ c ≤ N → Real.log N ≤ Θ →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), 𝓔.Nonempty → Function.Injective (matrixInProof_47 𝓔 N) →
@@ -210,7 +210,7 @@ theorem topBound_6 : ∀ c₀ ce : ℕ, ∃ C₁ : ℕ, ∀ (C c : ℕ), 8 ≤ C
   intro c₀ ce
   refine ⟨100, ?_⟩
   intro C c hMaxEqLeMaxRight_3 hc w sc g invLeInv hStepIdentity_2 hce hExpLeMul_5 hPowEqPowLePowRight hByIdentity ε Θ m κ hε hSubMemPow hη hκ hm hmn hMBound_6 hLe_51 hLe_78 hY hΘ realInProof_72
-    hPowBound_3 ϖ i₀ kl hMap existsDenCast hLogIdentity_7 hϖ hLogIdentity_39 hKlEqLog N _ hN hLogBound_38 𝓔 toNatInProof_18 hinj heightLeFinrank R hR1 hR2Impl valuationAlgebraMap_5 hmodImpl G _ _ _ q _ x ρ
+    hPowBound_3 ϖ i₀ kl argumentInProof_413 existsDenCast hLogIdentity_7 hϖ hLogIdentity_39 hKlEqLog N _ hN hLogBound_38 𝓔 toNatInProof_18 hinj heightLeFinrank R hR1 hR2Impl valuationAlgebraMap_5 hmodImpl G _ _ _ q _ x ρ
     δ' S Λ e hG hS hΛ hρ hq hx Rx o hxR hle
   set M : ℕ := Fintype.card (CoeffIndex G κ m) with hMdefImpl
   obtain ⟨hValueNeZero_16, hByIdentity_51⟩ := powPos_20 invLeInv hϖ

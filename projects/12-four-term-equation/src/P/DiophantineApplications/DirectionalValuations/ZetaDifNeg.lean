@@ -16,11 +16,11 @@ theorem propextEq_3 {α : Type} {p q : α → Prop} (h : ∀ x, p x ↔ q x) (hp
 section InjectiveCondition_4
 variable {F : Type} [Field F]
 
-theorem univImageInclusion {N M : ℕ} {L : List F} (h : N ≤ M) : univImage N L ⊆ univImage M L := by
+theorem univImageInclusion {N M : ℕ} {L : List F} (h : N ≤ M) : boundedLaurentMonomials N L ⊆ boundedLaurentMonomials M L := by
   rintro g ⟨e, he, rfl⟩
   exact ⟨e, fun i => (he i).trans (by exact_mod_cast h), rfl⟩
 
-theorem xMemUnivImage_2 {L : List F} {x : F} (hx : x ∈ L) : x ∈ univImage 1 L := by
+theorem xMemUnivImage_2 {L : List F} {x : F} (hx : x ∈ L) : x ∈ boundedLaurentMonomials 1 L := by
   obtain ⟨n, rfl⟩ := List.get_of_mem hx
   refine ⟨Pi.single n 1, fun i => ?_, ?_⟩
   · by_cases h : i = n
@@ -29,17 +29,17 @@ theorem xMemUnivImage_2 {L : List F} {x : F} (hx : x ∈ L) : x ∈ univImage 1 
   · rw [Finset.prod_eq_single n (fun b _ hb => by simp [hb]) (by simp)]
     simp
 
-theorem univImageMembership_3 {L : List F} (N : ℕ) : (1 : F) ∈ univImage N L :=
+theorem univImageMembership_3 {L : List F} (N : ℕ) : (1 : F) ∈ boundedLaurentMonomials N L :=
   ⟨0, fun _ => by simp, by simp⟩
 
-theorem univImageMembership_7 {N : ℕ} {L : List F} {g : F} (hg : g ∈ univImage N L) : g⁻¹ ∈ univImage N L := by
+theorem univImageMembership_7 {N : ℕ} {L : List F} {g : F} (hg : g ∈ boundedLaurentMonomials N L) : g⁻¹ ∈ boundedLaurentMonomials N L := by
   obtain ⟨e, he, rfl⟩ := hg
   refine ⟨-e, fun i => by simpa using he i, ?_⟩
   rw [← Finset.prod_inv_distrib]
   simp [zpow_neg]
 
-theorem mulMemUnivImage_3 {N M : ℕ} {L : List F} {g h : F} (hg : g ∈ univImage N L)
-    (hh : h ∈ univImage M L) (h0 : g * h ≠ 0) : g * h ∈ univImage (N + M) L := by
+theorem mulMemUnivImage_3 {N M : ℕ} {L : List F} {g h : F} (hg : g ∈ boundedLaurentMonomials N L)
+    (hh : h ∈ boundedLaurentMonomials M L) (h0 : g * h ≠ 0) : g * h ∈ boundedLaurentMonomials (N + M) L := by
   obtain ⟨e, he, rfl⟩ := hg
   obtain ⟨e', heImpl, rfl⟩ := hh
   have hg0 := Finset.prod_ne_zero_iff.1 (left_ne_zero_of_mul h0)
@@ -70,33 +70,33 @@ variable {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
   (w w' : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (ζ : F)
 
 def InlCondition (N : ℕ) (f : Valuation F Γ → Γ) : Prop :=
-  ∃ g ∈ univImage N (rangeEqTop D δ a ζ), f w = w g ∧ f w' = w' g
+  ∃ g ∈ boundedLaurentMonomials N (testGenerators D δ a ζ), f w = w g ∧ f w' = w' g
 
-def MvPolynomialMemEvalIsPrimeData (b : Fin 4 → F) : Prop := ∃ k i, b = equivPermLam k (evalEqZero_3 ζ i a)
+def MvPolynomialMemEvalIsPrimeData (b : Fin 4 → F) : Prop := ∃ k i, b = equivPermLam k (pairingTuple ζ i a)
 
 variable {D w w' δ a ζ}
 
 theorem valueEqZero_588 (b : Fin 4 → F) (i : Fin 4) : coordinateWronskian D b i i = 0 := by simp [coordinateWronskian]
 
-theorem memAppendMemConsMem_2 (i j : Fin 4) : coordinateWronskian D a i j ∈ rangeEqTop D δ a ζ := by
-  simp only [rangeEqTop, List.mem_append, List.mem_cons, List.mem_flatMap, List.mem_finRange,
+theorem memAppendMemConsMem_2 (i j : Fin 4) : coordinateWronskian D a i j ∈ testGenerators D δ a ζ := by
+  simp only [testGenerators, List.mem_append, List.mem_cons, List.mem_flatMap, List.mem_finRange,
     List.mem_ofFn, true_and]
   exact Or.inl (Or.inr ⟨i, j, rfl⟩)
 
-theorem memAppendMemConsMem (j : Fin 4) : a j ∈ rangeEqTop D δ a ζ := by
-  simp only [rangeEqTop, List.mem_append, List.mem_cons, List.mem_flatMap, List.mem_finRange,
+theorem memAppendMemConsMem (j : Fin 4) : a j ∈ testGenerators D δ a ζ := by
+  simp only [testGenerators, List.mem_append, List.mem_cons, List.mem_flatMap, List.mem_finRange,
     List.mem_ofFn, true_and]
   exact Or.inl (Or.inl (Or.inr ⟨j, rfl⟩))
 
-theorem resolveLeftMem : (2 : F) ∈ rangeEqTop D δ a ζ := by
-  simp [rangeEqTop]
+theorem resolveLeftMem : (2 : F) ∈ testGenerators D δ a ζ := by
+  simp [testGenerators]
 
 theorem equivPermMembership {b : Fin 4 → F} (hb : MvPolynomialMemEvalIsPrimeData a ζ b) : ∀ x ∈
-    ([eighthPowerDifference b, equivPermLam_2 D δ b, equivPerm_6 D δ b, equivPerm_8 D δ b, equivPerm_8 D δ ![b 0, b 2, b 1, b 3]] ++
-      List.ofFn (scaledDifferentialMinor D δ b)), x ∈ rangeEqTop D δ a ζ := by
+    ([eighthPowerDifference b, scaledEighthPowerSymbol D δ b, minorWronskianQuotientAtZero D δ b, minorWronskianQuotientAtTwo D δ b, minorWronskianQuotientAtTwo D δ ![b 0, b 2, b 1, b 3]] ++
+      List.ofFn (scaledDifferentialMinor D δ b)), x ∈ testGenerators D δ a ζ := by
   obtain ⟨k, i, rfl⟩ := hb
   intro x hx
-  unfold rangeEqTop
+  unfold testGenerators
   exact List.mem_append.2 (Or.inr (List.mem_flatMap.2 ⟨i, List.mem_finRange _,
     List.mem_flatMap.2 ⟨k, List.mem_finRange _, hx⟩⟩))
 
@@ -111,7 +111,7 @@ theorem inlCondition {N M : ℕ} {f : Valuation F Γ → Γ} (hf : InlCondition 
     InlCondition D w w' δ a ζ M f :=
   let ⟨g, hg, h1, h2⟩ := hf; ⟨g, univImageInclusion h hg, h1, h2⟩
 
-theorem inlConditionGt_9 {x : F} (hx : x ∈ rangeEqTop D δ a ζ) : InlCondition D w w' δ a ζ 1 fun v => v x :=
+theorem inlConditionGt_9 {x : F} (hx : x ∈ testGenerators D δ a ζ) : InlCondition D w w' δ a ζ 1 fun v => v x :=
   ⟨x, xMemUnivImage_2 hx, rfl, rfl⟩
 
 theorem repIdentity {N M : ℕ} {f h : Valuation F Γ → Γ} (hf : InlCondition D w w' δ a ζ N f)
@@ -184,7 +184,7 @@ theorem mulIdentityIdentity_7 (k k' j : Fin 4) : mulIdentity_5 k' (mulIdentity_5
 def sf : Fin 3 → Fin 4 → Fin 4 := ![![0, 1, 2, 3], ![0, 2, 1, 3], ![0, 3, 2, 1]]
 
 theorem mulIdentity_554 (i : Fin 3) (j : Fin 4) :
-    ∃ c : F, (c = 1 ∨ c = ζ) ∧ evalEqZero_3 ζ i a j = c * a (sf i j) := by
+    ∃ c : F, (c = 1 ∨ c = ζ) ∧ pairingTuple ζ i a j = c * a (sf i j) := by
   fin_cases i <;> fin_cases j <;>
     first
     | exact ⟨1, Or.inl rfl, (one_mul _).symm⟩
@@ -210,7 +210,7 @@ theorem mulIdentity_915 {b : Fin 4 → F} (hb : MvPolynomialMemEvalIsPrimeData a
 
 theorem resolveLeft_4 : MvPolynomialMemEvalIsPrimeData a ζ a := ⟨0, 0, rfl⟩
 
-theorem resolveLeft_5 (q : Fin 3 × Bool) : MvPolynomialMemEvalIsPrimeData a ζ (subMemSubmodule a ζ q) := by
+theorem resolveLeft_5 (q : Fin 3 × Bool) : MvPolynomialMemEvalIsPrimeData a ζ (orientedPairingTuple a ζ q) := by
   obtain ⟨i, s⟩ := q
   cases s
   · exact ⟨0, i, rfl⟩
@@ -238,7 +238,7 @@ theorem valuationIdentity_138 [CharZero F] (hζ : ζ ^ 8 = -1) {b : Fin 4 → F}
 end Zeta
 
 section SubringMapsCondition
-variable (H : ∀ g ∈ algebraMapIff D δ a ζ, (w g ≤ 1 ↔ w' g ≤ 1))
+variable (H : ∀ g ∈ boundedTestProducts D δ a ζ, (w g ≤ 1 ↔ w' g ≤ 1))
 include H
 
 theorem aevalIdentity_5 {N M : ℕ} {f h : Valuation F Γ → Γ} (hf : InlCondition D w w' δ a ζ N f)
@@ -253,7 +253,7 @@ theorem aevalIdentity_5 {N M : ℕ} {f h : Valuation F Γ → Γ} (hf : InlCondi
   by_cases h0Impl : g' = 0
   · simp only [h0Impl, Valuation.map_zero]
     exact iff_of_false (hn w) (hn w')
-  have hm : g * g'⁻¹ ∈ univImage 200 (rangeEqTop D δ a ζ) :=
+  have hm : g * g'⁻¹ ∈ boundedLaurentMonomials 200 (testGenerators D δ a ζ) :=
     univImageInclusion hNM (mulMemUnivImage_3 hg (univImageMembership_7 hg') (mul_ne_zero h0 (inv_ne_zero h0Impl)))
   have := H _ hm
   have p1 : 0 < w g' := (Valuation.pos_iff w).2 h0Impl
@@ -330,7 +330,7 @@ theorem inlConditionGtUniv {ι : Type} [Fintype ι] [Nonempty ι] {N : ℕ} (f :
 end SubringMapsCondition
 
 section EtaleCoordinates
-variable [CharZero F] (H : ∀ g ∈ algebraMapIff D δ a ζ, (w g ≤ 1 ↔ w' g ≤ 1)) (hζ : ζ ^ 8 = -1)
+variable [CharZero F] (H : ∀ g ∈ boundedTestProducts D δ a ζ, (w g ≤ 1 ↔ w' g ≤ 1)) (hζ : ζ ^ 8 = -1)
 
 theorem inlConditionGt_13 : InlCondition D w w' δ a ζ 1 fun v => v 2 := inlConditionGt_9 resolveLeftMem
 
@@ -427,10 +427,10 @@ theorem inlConditionGt_19 : InlCondition D w w' δ a ζ 6 fun v => maxNonnegativ
       (inlConditionGt_17 H hζ hb) (by norm_num)) (by norm_num) 1) le_rfl) (by norm_num) 1) (by norm_num))
     (repIdentity (inlConditionGtNonnegative H hζ hb) (inlConditionGt_17 H hζ hb) (by norm_num)) (inlConditionGtUnivSup H hζ hb)) (by norm_num)
 
-theorem iffMulIdentityUnfold : ToMultisetCondition D w δ b ↔ ToMultisetCondition D w' δ b := by
+theorem iffMulIdentityUnfold : WronskianValuationBounds D w δ b ↔ WronskianValuationBounds D w' δ b := by
   have e1 := iffNotLeAevalIdentity H (inlConditionGt_12 H hζ hb) (repEqOne 1) (by norm_num)
-  have hac : MvPolynomialMemEvalIsPrimeData a ζ (existsFrameFlat b) := mulIdentity_915 hb 2
-  unfold ToMultisetCondition
+  have hac : MvPolynomialMemEvalIsPrimeData a ζ (swapCoordinatePairs b) := mulIdentity_915 hb 2
+  unfold WronskianValuationBounds
   by_cases h : firstPairValuationRatio w b < 1
   · have h' : firstPairValuationRatio w' b < 1 := e1.1 h
     rw [if_pos h, if_pos h']
@@ -446,7 +446,7 @@ theorem iffMulIdentityUnfold : ToMultisetCondition D w δ b ↔ ToMultisetCondit
         (and_congr (iffNotLeAevalIdentity H (inlConditionGtNonnegative H hζ hb) (inlConditionGt_17 H hζ hb) (by norm_num))
           (iffNotLeAevalIdentity H (inlConditionGt_18 H hζ hb) (inlConditionGt_17 H hζ hb) (by norm_num))))
 
-theorem genIff : CondSuccCondition w b ↔ CondSuccCondition w' b :=
+theorem genIff : IsSmallEighthPowerGap w b ↔ IsSmallEighthPowerGap w' b :=
   iffNotLeAevalIdentity H (inlConditionGt_11 H hζ hb) (repIdentity inlConditionGt_6 (repIdentity_10 (inlConditionGt_10 H hζ hb) (by norm_num) 7)
     (by norm_num)) (by norm_num)
 
@@ -460,13 +460,13 @@ open resolveLeft_2
 
 theorem resolveLeft_2 : SubmonoidEndCondition_2 := by
   intro K F _ _ _ _ D w w' δ a ζ hζ _ H
-  have hch : ∀ q, MvPolynomialMemEvalIsPrimeData a ζ (subMemSubmodule a ζ q) := resolveLeft_5
-  have hR : ∀ q, ToMultisetCondition D w δ (subMemSubmodule a ζ q) ↔ ToMultisetCondition D w' δ (subMemSubmodule a ζ q) := fun q => iffMulIdentityUnfold H hζ (hch q)
-  have hE : ∀ q, firstPairValuationRatio w (subMemSubmodule a ζ q) < 1 ↔ firstPairValuationRatio w' (subMemSubmodule a ζ q) < 1 := fun q =>
+  have hch : ∀ q, MvPolynomialMemEvalIsPrimeData a ζ (orientedPairingTuple a ζ q) := resolveLeft_5
+  have hR : ∀ q, WronskianValuationBounds D w δ (orientedPairingTuple a ζ q) ↔ WronskianValuationBounds D w' δ (orientedPairingTuple a ζ q) := fun q => iffMulIdentityUnfold H hζ (hch q)
+  have hE : ∀ q, firstPairValuationRatio w (orientedPairingTuple a ζ q) < 1 ↔ firstPairValuationRatio w' (orientedPairingTuple a ζ q) < 1 := fun q =>
     iffNotLeAevalIdentity H (inlConditionGt_12 H hζ (hch q)) (repEqOne 1) (by norm_num)
   have hxi : InlCondition D w w' δ a ζ 200 fun v => xi2 D v δ a ζ := by
-    by_cases h1 : ∃ q, ToMultisetCondition D w δ (subMemSubmodule a ζ q)
-    · have h1Impl : ∃ q, ToMultisetCondition D w' δ (subMemSubmodule a ζ q) := let ⟨q, hq⟩ := h1; ⟨q, (hR q).1 hq⟩
+    by_cases h1 : ∃ q, WronskianValuationBounds D w δ (orientedPairingTuple a ζ q)
+    · have h1Impl : ∃ q, WronskianValuationBounds D w' δ (orientedPairingTuple a ζ q) := let ⟨q, hq⟩ := h1; ⟨q, (hR q).1 hq⟩
       have hc : h1.choose = h1Impl.choose := propextEq_3 hR h1 h1Impl
       obtain ⟨g, hg, e1, e2⟩ := inlConditionGtMaxNonnegative H hζ (hch h1.choose)
       refine ⟨g, univImageInclusion (by norm_num) hg, ?_, ?_⟩
@@ -474,9 +474,9 @@ theorem resolveLeft_2 : SubmonoidEndCondition_2 := by
         rw [xi2, dif_pos h1]; exact e1
       · show xi2 D w' δ a ζ = w' g
         rw [xi2, dif_pos h1Impl, ← hc]; exact e2
-    · have h1Impl : ¬ ∃ q, ToMultisetCondition D w' δ (subMemSubmodule a ζ q) := fun ⟨q, hq⟩ => h1 ⟨q, (hR q).2 hq⟩
-      by_cases h2 : ∃ q, firstPairValuationRatio w (subMemSubmodule a ζ q) < 1
-      · have h2' : ∃ q, firstPairValuationRatio w' (subMemSubmodule a ζ q) < 1 := let ⟨q, hq⟩ := h2; ⟨q, (hE q).1 hq⟩
+    · have h1Impl : ¬ ∃ q, WronskianValuationBounds D w' δ (orientedPairingTuple a ζ q) := fun ⟨q, hq⟩ => h1 ⟨q, (hR q).2 hq⟩
+      by_cases h2 : ∃ q, firstPairValuationRatio w (orientedPairingTuple a ζ q) < 1
+      · have h2' : ∃ q, firstPairValuationRatio w' (orientedPairingTuple a ζ q) < 1 := let ⟨q, hq⟩ := h2; ⟨q, (hE q).1 hq⟩
         have hc : h2.choose = h2'.choose := propextEq_3 hE h2 h2'
         obtain ⟨g, hg, e1, e2⟩ := repIdentity_10 (inlConditionGtMax H
           (repIdentity (inlConditionGt_8 H hζ (hch h2.choose)) (inlConditionGt_17 H hζ resolveLeft_4) (by norm_num))
@@ -487,7 +487,7 @@ theorem resolveLeft_2 : SubmonoidEndCondition_2 := by
           rw [xi2, dif_neg h1, dif_pos h2]; exact e1
         · show xi2 D w' δ a ζ = w' g
           rw [xi2, dif_neg h1Impl, dif_pos h2', ← hc]; exact e2
-      · have h2' : ¬ ∃ q, firstPairValuationRatio w' (subMemSubmodule a ζ q) < 1 := fun ⟨q, hq⟩ => h2 ⟨q, (hE q).2 hq⟩
+      · have h2' : ¬ ∃ q, firstPairValuationRatio w' (orientedPairingTuple a ζ q) < 1 := fun ⟨q, hq⟩ => h2 ⟨q, (hE q).2 hq⟩
         obtain ⟨g, hg, e1, e2⟩ := repIdentity_10 (inlConditionGtMax H (inlConditionGt_17 H hζ resolveLeft_4)
           (inlConditionGt_18 H hζ resolveLeft_4) (by norm_num)) (by norm_num) 3
         refine ⟨g, univImageInclusion (by norm_num) hg, ?_, ?_⟩
@@ -495,33 +495,33 @@ theorem resolveLeft_2 : SubmonoidEndCondition_2 := by
           rw [xi2, dif_neg h1, dif_neg h2]; exact e1
         · show xi2 D w' δ a ζ = w' g
           rw [xi2, dif_neg h1Impl, dif_neg h2']; exact e2
-  have residueEqZero_2 : InlCondition D w w' δ a ζ 200 fun v => padicIntIffValuation D v δ a ζ := by
-    by_cases h1 : ∃ q, ToMultisetCondition D w δ (subMemSubmodule a ζ q)
-    · have h1Impl : ∃ q, ToMultisetCondition D w' δ (subMemSubmodule a ζ q) := let ⟨q, hq⟩ := h1; ⟨q, (hR q).1 hq⟩
+  have residueEqZero_2 : InlCondition D w w' δ a ζ 200 fun v => secondaryRatio D v δ a ζ := by
+    by_cases h1 : ∃ q, WronskianValuationBounds D w δ (orientedPairingTuple a ζ q)
+    · have h1Impl : ∃ q, WronskianValuationBounds D w' δ (orientedPairingTuple a ζ q) := let ⟨q, hq⟩ := h1; ⟨q, (hR q).1 hq⟩
       have hc : h1.choose = h1Impl.choose := propextEq_3 hR h1 h1Impl
       obtain ⟨g, hg, e1, e2⟩ := inlConditionGt_19 H hζ (hch h1.choose)
       refine ⟨g, univImageInclusion (by norm_num) hg, ?_, ?_⟩
-      · show padicIntIffValuation D w δ a ζ = w g
-        rw [padicIntIffValuation, dif_pos h1]; exact e1
-      · show padicIntIffValuation D w' δ a ζ = w' g
-        rw [padicIntIffValuation, dif_pos h1Impl, ← hc]; exact e2
-    · have h1Impl : ¬ ∃ q, ToMultisetCondition D w' δ (subMemSubmodule a ζ q) := fun ⟨q, hq⟩ => h1 ⟨q, (hR q).2 hq⟩
-      by_cases h2 : ∃ q, firstPairValuationRatio w (subMemSubmodule a ζ q) < 1
-      · have h2' : ∃ q, firstPairValuationRatio w' (subMemSubmodule a ζ q) < 1 := let ⟨q, hq⟩ := h2; ⟨q, (hE q).1 hq⟩
+      · show secondaryRatio D w δ a ζ = w g
+        rw [secondaryRatio, dif_pos h1]; exact e1
+      · show secondaryRatio D w' δ a ζ = w' g
+        rw [secondaryRatio, dif_pos h1Impl, ← hc]; exact e2
+    · have h1Impl : ¬ ∃ q, WronskianValuationBounds D w' δ (orientedPairingTuple a ζ q) := fun ⟨q, hq⟩ => h1 ⟨q, (hR q).2 hq⟩
+      by_cases h2 : ∃ q, firstPairValuationRatio w (orientedPairingTuple a ζ q) < 1
+      · have h2' : ∃ q, firstPairValuationRatio w' (orientedPairingTuple a ζ q) < 1 := let ⟨q, hq⟩ := h2; ⟨q, (hE q).1 hq⟩
         have hc : h2.choose = h2'.choose := propextEq_3 hE h2 h2'
         obtain ⟨g, hg, e1, e2⟩ := inlConditionGtUnivSup H hζ (hch h2.choose)
         refine ⟨g, univImageInclusion (by norm_num) hg, ?_, ?_⟩
-        · show padicIntIffValuation D w δ a ζ = w g
-          rw [padicIntIffValuation, dif_neg h1, dif_pos h2]; exact e1
-        · show padicIntIffValuation D w' δ a ζ = w' g
-          rw [padicIntIffValuation, dif_neg h1Impl, dif_pos h2', ← hc]; exact e2
-      · have h2' : ¬ ∃ q, firstPairValuationRatio w' (subMemSubmodule a ζ q) < 1 := fun ⟨q, hq⟩ => h2 ⟨q, (hE q).2 hq⟩
+        · show secondaryRatio D w δ a ζ = w g
+          rw [secondaryRatio, dif_neg h1, dif_pos h2]; exact e1
+        · show secondaryRatio D w' δ a ζ = w' g
+          rw [secondaryRatio, dif_neg h1Impl, dif_pos h2', ← hc]; exact e2
+      · have h2' : ¬ ∃ q, firstPairValuationRatio w' (orientedPairingTuple a ζ q) < 1 := fun ⟨q, hq⟩ => h2 ⟨q, (hE q).2 hq⟩
         obtain ⟨g, hg, e1, e2⟩ := inlConditionGtUnivSup H hζ resolveLeft_4
         refine ⟨g, univImageInclusion (by norm_num) hg, ?_, ?_⟩
-        · show padicIntIffValuation D w δ a ζ = w g
-          rw [padicIntIffValuation, dif_neg h1, dif_neg h2]; exact e1
-        · show padicIntIffValuation D w' δ a ζ = w' g
-          rw [padicIntIffValuation, dif_neg h1Impl, dif_neg h2']; exact e2
+        · show secondaryRatio D w δ a ζ = w g
+          rw [secondaryRatio, dif_neg h1, dif_neg h2]; exact e1
+        · show secondaryRatio D w' δ a ζ = w' g
+          rw [secondaryRatio, dif_neg h1Impl, dif_neg h2']; exact e2
   have hep : InlCondition D w w' δ a ζ 200 fun v => maxWronskianRatio D v a := inlCondition (inlConditionGt_17 H hζ resolveLeft_4) (by norm_num)
   refine ⟨?_, fun q => ⟨hR q, genIff H hζ (hch q), ?_⟩⟩
   · intro f hf

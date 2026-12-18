@@ -65,8 +65,8 @@ theorem toNNRealEqPow (h : IsAdmissibleWindow p η l) {α : ℝ} (hα : α ∈ S
   rw [yIdentity] at m1 o
   rw [toNNRealIdentity_4 _ _ hα.1, integrableOnEqIoi, ← matrixEqPow, ← matrixEqPow, m, m1, o, Real.coe_toNNReal _ hα.1]
   refine ⟨(T.spanGtIndicatorIdentity j hj _ ha E _ (algebraMapEqMatrixDependent hE).choose_spec).1, ?_, by push_cast; ring⟩
-  have finsuppStrictBound : 0 ≤ windowMass η := by linarith [h.expBound_2.1, h.eta_pos]
-  nlinarith [mul_nonneg (mul_nonneg hα.1 (sub_nonneg.2 hα.2)) finsuppStrictBound, mul_nonneg (sub_nonneg.2 hα.2) finsuppStrictBound]
+  have argumentInProof_399 : 0 ≤ windowMass η := by linarith [h.expBound_2.1, h.eta_pos]
+  nlinarith [mul_nonneg (mul_nonneg hα.1 (sub_nonneg.2 hα.2)) argumentInProof_399, mul_nonneg (sub_nonneg.2 hα.2) argumentInProof_399]
 
 variable {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables E₁ E₂))
 include hE

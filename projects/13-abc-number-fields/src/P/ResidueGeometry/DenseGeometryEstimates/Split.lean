@@ -117,15 +117,15 @@ theorem split (h : ResidueGeometry.IsAdmissibleWindow p η l) (L : GoodRuleTower
       (((O.liftInProof_2 h hG).isCenteredEquivariant.isCentered _ hIndepIffIdentity_4).smul _)
   have key := distLeLamSubmodule hE hi (injectiveAlgebraicClosure (injectiveGtAlgebraicClosure hp) fx 6) (injectiveAlgebraicClosure (injectiveGtAlgebraicClosure hp) hc 6) (toNNRealSubmodule_3 η l) hTopIdentity_20 hMatrixConditionEqBy_3
   rw [hAddIdentity_51] at key
-  have differentiableOnEqExp := logBound_7 (by omega) hj hn
+  have argumentInProof_397 := logBound_7 (by omega) hj hn
   have hLamEqLamSubmodule : ∀ {y : PrimePowerFiltrationRule W (j + 1)}, IsCenteredEquivariant y → Le y (entropyFiltration W) → ∀ E, IsUniformLocal E → radius (y E) ≤ t :=
       fun hy hle E hEImpl =>
     (logBound_37 hy hle hEImpl).trans (by
       rw [ZMod.card, Nat.cast_pow, Real.log_pow]
       push_cast
-      exact (Real.sqrt_le_sqrt differentiableOnEqExp).trans (Real.sqrt_sq ht).le)
+      exact (Real.sqrt_le_sqrt argumentInProof_397).trans (Real.sqrt_sq ht).le)
   have casesZero : ∀ v, radius (x v) ≤ 2 * l * t := fun v => by
-    refine (ShareDistSmulTheory.spanLeCard _ _).trans ?_
+    refine (ShareDistSmulTheory.radius_box_le_add _ _).trans ?_
     rw [valuationIdentity_3, valuationIdentity_3, Real.coe_toNNReal _ hl]
     have a := hLamEqLamSubmodule (O.liftInProof_5 h hG).isCenteredEquivariant (by simpa using (O.liftInProof_5 h hG).le) _
         (indepIff.1 (shiftZMod hE (toNNRealSubmodule v))).1

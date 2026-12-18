@@ -98,8 +98,8 @@ theorem logLeSqrt_2 : ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ C : ℝ, C₀ ≤ C →
     have hq3 : Real.exp 1 ≤ (q : ℝ) := by linarith [Real.exp_one_lt_d9, sc.tEqLeSelfPowLe]
     calc (1 : ℝ) = Real.log (Real.exp 1) := (Real.log_exp 1).symm
       _ ≤ Real.log q := Real.log_le_log (Real.exp_pos 1) hq3
-  have realInProof_32 : 0 ≤ submoduleInProof_46 S.st.y := by
-    unfold submoduleInProof_46; split_ifs
+  have realInProof_32 : 0 ≤ uniformRadius S.st.y := by
+    unfold uniformRadius; split_ifs
     exacts [dist_nonneg, le_rfl]
   have onePoint_30 := DiteEqRightIffIsRatTheory.submoduleLeAdd_2 (by linarith) hONonneg_2 S.st.rat
   have hch : (((r + 1).choose 2 : ℕ) : ℝ) ≤ ((r : ℝ) + 1) ^ 2 := by
@@ -110,7 +110,7 @@ theorem logLeSqrt_2 : ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ C : ℝ, C₀ ≤ C →
     push_cast at h1 h2
     linarith
   have N := LeOfPowLePowLeftSqrtTheory.normLeEval (C / 1000) sc.T h Θ sc.ω.Λ r (Fintype.card (σ₀ × Fin (r + 1))) (Real.log q) R D o unpairPair
-    (submoduleInProof_46 S.st.y) (((r + 1).choose 2 : ℕ) : ℝ) sizesInProof_6 sc.tEqLeSelfPowLe stepsInProof.ge hPowBound_3 intermediateFieldInProof_131 hΛ stepsInProof.hT
+    (uniformRadius S.st.y) (((r + 1).choose 2 : ℕ) : ℝ) sizesInProof_6 sc.tEqLeSelfPowLe stepsInProof.ge hPowBound_3 intermediateFieldInProof_131 hΛ stepsInProof.hT
     (by exact_mod_cast hr1) hrM stepsInProof.names hL1Impl hlq (by rw [hMaxEqLeMaxRight_11]; exact sqrtInProof_23) (by rw [hMaxEqLeMaxRight_11]; exact unpairPair_7)
     hD0 hD1 hR1 hONonneg_2 hPrimrecSuccIdentity realInProof_32 onePoint_30 (by positivity) hch
   dsimp only at N

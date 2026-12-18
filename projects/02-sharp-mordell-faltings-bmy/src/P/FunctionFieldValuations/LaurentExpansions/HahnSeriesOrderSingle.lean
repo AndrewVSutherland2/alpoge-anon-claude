@@ -34,11 +34,11 @@ theorem eqOrNeValuationSubring (h : x.valuationIdentity u = 1) {J : L →ₐ[K] 
   rcases eq_or_ne z 0 with rfl | z0
   · simp [valuationSubringInProof.valuationIdentity]
   have p0 := zpow_ne_zero (x.valuationIdentity z) (lamNeZero h)
-  have finsuppStrictBound : J (z / u ^ x.valuationIdentity z) ≠ 0 := (map_ne_zero J).2 (div_ne_zero z0 p0)
+  have argumentInProof_399 : J (z / u ^ x.valuationIdentity z) ≠ 0 := (map_ne_zero J).2 (div_ne_zero z0 p0)
   have h1 := r _ (mvPolynomialIdentity_17 h z0).le
   have h2 := r (z / u ^ x.valuationIdentity z)⁻¹ (by rw [map_inv₀, mvPolynomialIdentity_17 h z0, inv_one])
-  have h3 := orderEqZero_2 _ finsuppStrictBound
-  have h4 := HahnSeries.order_mul finsuppStrictBound ((map_ne_zero J).2 p0)
+  have h3 := orderEqZero_2 _ argumentInProof_399
+  have h4 := HahnSeries.order_mul argumentInProof_399 ((map_ne_zero J).2 p0)
   rw [← map_mul, div_mul_cancel₀ _ p0, powEqHahnSeries e, HahnSeries.order_single one_ne_zero] at h4
   rw [map_inv₀] at h2
   omega⟩

@@ -109,7 +109,7 @@ variable {R : Type} [CommRing R] {M : FiniteMassSubmoduleSystem.{u} R} {ι : Typ
 variable {C : ∀ (ι : Type) [Fintype ι], Set (M.Sub ι)}
 
 theorem submoduleSystemGt_3 (h : SubmoduleSystem.SubBotInfAppData C) :
-    SubmoduleSystem.SubBotInfAppData fun ι _ => RealValuedLattice.isAlgClosedIsLocalRing (L := M.Sub ι) (C ι) where
+    SubmoduleSystem.SubBotInfAppData fun ι _ => RealValuedLattice.rankClosure (L := M.Sub ι) (C ι) where
   bot ι _ := RealValuedLattice.sInclusion_2 _ (h.bot ι)
   inf {ι} _ {_ _} hA hB := RealValuedLattice.infClosedInProof (L := M.Sub ι) (fun _ ha _ hb => h.inf ha hb) hA hB
   sup {ι} _ {_ _} hA hB := RealValuedLattice.supClosedInProof (L := M.Sub ι) (fun _ ha _ hb => h.sup ha hb) hA hB
@@ -128,7 +128,7 @@ theorem relGt (h : SubmoduleSystem.SubBotInfAppData C) :
   rel_map t A B := by rw [SubmoduleSystem.Hom.appIdentity_3, h.mvPolynomialIdentity_12.app_map, h.mvPolynomialIdentity_12.app_comap]; exact M.rel_map t _ _
 
 theorem bMembership_5 {s : Set (M.Sub ι)} {A : ℕ → M.Sub ι} {B : M.Sub ι} (hA : ∀ n, A n ∈ s)
-    (h : Tendsto (fun n => M.rel (A n) B + M.rel B (A n)) atTop (𝓝 0)) : B ∈ RealValuedLattice.isAlgClosedIsLocalRing s := by
+    (h : Tendsto (fun n => M.rel (A n) B + M.rel B (A n)) atTop (𝓝 0)) : B ∈ RealValuedLattice.rankClosure s := by
   intro ε hε
   have h' := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h
   obtain ⟨n, hn⟩ := (h'.eventually (gt_mem_nhds (by simpa using hε))).exists
@@ -136,7 +136,7 @@ theorem bMembership_5 {s : Set (M.Sub ι)} {A : ℕ → M.Sub ι} {B : M.Sub ι}
   simpa [ENNReal.toReal_add, relDistinct, relIdentity_4, RealValuedLattice.relIdentity_2, add_comm] using hn
 
 theorem subRel (h : SubmoduleSystem.SubBotInfAppData C)
-    (hc : ∀ ι [Fintype ι], RealValuedLattice.isAlgClosedIsLocalRing (L := M.Sub ι) (C ι) ⊆ C ι) : StrictSubRelRelMapData_2
+    (hc : ∀ ι [Fintype ι], RealValuedLattice.rankClosure (L := M.Sub ι) (C ι) ⊆ C ι) : StrictSubRelRelMapData_2
     (MeasuredSubmoduleSystem.subringLinearMap h.linearIndependentEqInl (fun A B => M.rel (h.mvPolynomialIdentity_12.app _ A) (h.mvPolynomialIdentity_12.app _ B)) (relGt h)) where
   strict hAB := M.strict hAB
   fin := relDistinct _ _

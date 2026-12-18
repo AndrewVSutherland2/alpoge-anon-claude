@@ -37,12 +37,12 @@ theorem cardBound_250 {m m' ρ : ℕ} {X : Type} [Nonempty X] (v : Fin m → Fin
 
 theorem castNonnegLtOfLeOfLt {ρ ν d : ℕ} {G S L l : ℝ} (hG : 0 < G) (hl : 0 ≤ l)
     (hcountImpl : (ρ + 1) * G ≤ ν * S) (h4 : S * L ≤ d * G * ((2 * ρ + 1) * l))
-    (differentiableOnEqExp : 2 * ν * d * l < L) : False := by
+    (argumentInProof_397 : 2 * ν * d * l < L) : False := by
   have hν : (0 : ℝ) ≤ ν := Nat.cast_nonneg _
   have hd : (0 : ℝ) ≤ d := Nat.cast_nonneg _
   have hρ : (0 : ℝ) ≤ ρ := Nat.cast_nonneg _
   have hMulIdentity_206 : 0 ≤ 2 * ν * d * l := by positivity
-  have hL : 0 < L := lt_of_le_of_lt hMulIdentity_206 differentiableOnEqExp
+  have hL : 0 < L := lt_of_le_of_lt hMulIdentity_206 argumentInProof_397
   have h1 : (ρ + 1) * G * L ≤ ν * (S * L) := by
     have := mul_le_mul_of_nonneg_right hcountImpl hL.le
     linarith
@@ -55,7 +55,7 @@ theorem castNonnegLtOfLeOfLt {ρ ν d : ℕ} {G S L l : ℝ} (hG : 0 < G) (hl : 
   linarith
 
 theorem binaryPolynomial_10 : ThetaFunctions.B1Impl → ThetaFunctions.B2Impl → ThetaFunctions.MatrixDetCondition → DetLiouvilleBound → IsNoetherianRingIsAlgebraicCondition := by
-  intro hB1 hB2 frameInProof_3 hP2 K _ _ T G R C _ _ _ _ _ _ s S₀ w n ν d ρ π Φ η ε y hCardIdentity_4 hw hν hd hη hε hFinrankIdentity hγ hZImpl hP differentiableOnEqExp
+  intro hB1 hB2 frameInProof_3 hP2 K _ _ T G R C _ _ _ _ _ _ s S₀ w n ν d ρ π Φ η ε y hCardIdentity_4 hw hν hd hη hε hFinrankIdentity hγ hZImpl hP argumentInProof_397
   classical
   haveI : Nonempty R := ⟨y 0⟩
   obtain ⟨S, hS0, -, hSLeSubmoduleCompletion, hAddEqBy_15, hRootsIdentity, hCardEqBy_38⟩ := hB1 T G S₀ w n ν hCardIdentity_4 hw hν
@@ -237,18 +237,18 @@ theorem binaryPolynomial_10 : ThetaFunctions.B1Impl → ThetaFunctions.B2Impl �
       (S := ∑ γ, ((good γ).card : ℝ)) (L := -Real.log ε) (l := η + Real.log (2 * ρ + 1))
       (by exact_mod_cast Nat.card_pos)
       (add_nonneg hη (Real.log_nonneg (by have : (0 : ℝ) ≤ ρ := Nat.cast_nonneg _; linarith)))
-      (by exact_mod_cast hcountImpl) ?_ differentiableOnEqExp
+      (by exact_mod_cast hcountImpl) ?_ argumentInProof_397
     rw [Finset.sum_neg_distrib, ← Finset.sum_mul] at hGoodIdentity
     push_cast at hGoodIdentity
     linarith
-  · obtain ⟨f, rEqZero, hRingHomEqBy_2⟩ :=
+  · obtain ⟨f, argumentInProof_438, hRingHomEqBy_2⟩ :=
       (Submodule.span K (col '' ⋃ t, S' t)).exists_le_ker_of_lt_top (lt_top_iff_ne_top.2 hspanImpl)
     let ξ : Fin (2 * ρ + 1) → K := fun i => f fun j => if i = j then 1 else 0
     have hf : ∀ v, f v = ∑ i, v i * ξ i := fun v => by
       rw [LinearMap.pi_apply_eq_sum_univ]; rfl
     refine ⟨fun i => ((ξ i : K) : ℂ), ?_, ?_⟩
     · intro h0
-      apply rEqZero
+      apply argumentInProof_438
       have hξ : ∀ i, ξ i = 0 := fun i => by
         have := congrFun h0 i
         simpa using this

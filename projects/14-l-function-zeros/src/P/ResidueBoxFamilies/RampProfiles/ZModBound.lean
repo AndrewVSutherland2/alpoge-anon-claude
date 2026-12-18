@@ -132,7 +132,7 @@ theorem zModBound_2 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
     calc 3 ^ r * ((r : ℝ) + 1) * (q' : ℝ) * sc.T ^ 4 ≤ 3 ^ r * ((r : ℝ) + 1) * q' * sc.T ^ 10 := this
       _ = (q' : ℝ) * 3 ^ r * (r + 1) * sc.T ^ 10 := by ring
       _ ≤ q := hqqImpl
-  have differentiableOnEqExp : Real.log (∏ _α : σ₀ × Fin (r + 1), (Q₀ : ℝ)) + Real.log (∏ _α : σ₀ × Fin (r + 1), (Q₁ : ℝ)) ≤
+  have argumentInProof_397 : Real.log (∏ _α : σ₀ × Fin (r + 1), (Q₀ : ℝ)) + Real.log (∏ _α : σ₀ × Fin (r + 1), (Q₁ : ℝ)) ≤
       sc.T ^ (1 / 100 : ℝ) := by
     rw [Finset.prod_const, Finset.card_univ, Real.log_pow, Finset.prod_const, Finset.card_univ, Real.log_pow,
       ← mul_add]
@@ -144,7 +144,7 @@ theorem zModBound_2 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
     rw [← Real.rpow_add (by linarith)]
     exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   have h3 := ShiftedCoefficientFamilies.zModEvalIdentity (Φ := σ₀) (r := r) (Q := fun _ => Q₁) (q := fun _ => q) (Q' := fun _ => Q₀)
-    (q' := fun _ => q') hT v hv' 0 hρ _ _ h2 hmodImpl hLogBound_86 hQ' hq3 differentiableOnEqExp hLogLePow_14
+    (q' := fun _ => q') hT v hv' 0 hρ _ _ h2 hmodImpl hLogBound_86 hQ' hq3 argumentInProof_397 hLogLePow_14
   have h4 := actSmul h3 (padicIntDistinct v)
   refine actInProof h4 ?_
   have hX : 0 ≤ (r : ℝ) * δ * Real.sqrt (Fintype.card (σ₀ × Fin (r + 1))) :=

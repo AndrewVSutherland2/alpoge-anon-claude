@@ -10,7 +10,7 @@ private lemma logLePow_66 (q r : ℕ) (hr : 2 ≤ r) :
     2 + Real.log ((q : ℝ) + 1) ≤ 100 * ((q : ℝ) + r) ^ 5 := by
   have hq : (0 : ℝ) ≤ q := Nat.cast_nonneg q
   have hr' : (2 : ℝ) ≤ r := by exact_mod_cast hr
-  have differentiableOnEqExp : Real.log ((q : ℝ) + 1) ≤ q := by
+  have argumentInProof_397 : Real.log ((q : ℝ) + 1) ≤ q := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < q + 1 by linarith)
     linarith
   have h1 : (1 : ℝ) ≤ (q : ℝ) + r := by linarith
@@ -23,7 +23,7 @@ end NumberFieldLogCondition_17
 
 theorem finrankFinrankPos_13 (hC : NumberFieldLogCondition_3) : NumberFieldLogCondition_17 := by
   intro F _ _ q r H hr hH
-  obtain ⟨hD, -, -, hE, differentiableOnEqExp⟩ := hC F
+  obtain ⟨hD, -, -, hE, argumentInProof_397⟩ := hC F
   have hd : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos (R := ℚ) (M := F)
   have hLdNonneg : 0 ≤ 1 + Real.log (finrank ℚ F) := by linarith [Real.log_nonneg hd]
   have hq : 0 ≤ 2 + Real.log ((q : ℝ) + 1) := by
@@ -41,6 +41,6 @@ theorem finrankFinrankPos_13 (hC : NumberFieldLogCondition_3) : NumberFieldLogCo
     unfold logFinrank_7
     rw [show (1 + Real.log (finrank ℚ F) + cfInProof F) = logFinrank_3 F from rfl]
     nlinarith
-  exact (differentiableOnEqExp q).trans (step1Impl.trans (step2Impl.trans step3))
+  exact (argumentInProof_397 q).trans (step1Impl.trans (step2Impl.trans step3))
 
 end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates

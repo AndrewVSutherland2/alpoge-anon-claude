@@ -1,6 +1,6 @@
 import P.NumberFieldAbc.FixedDegreeInequality.Index2
 import P.NumberFieldAbc.FixedDegreeInequality.WittVectorHJ
-import P.NumberFieldAbc.FixedDegreeInequality.MulLeMax
+import P.NumberFieldAbc.FixedDegreeInequality.MulLeIterateSucc
 
 namespace Arithmetic.FixedDegree.CardConditionLenConditionCondition_3.NumberFieldLogHeightCondition
 

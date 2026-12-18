@@ -108,9 +108,9 @@ theorem appHz_4 (c : TopIntSmulSubData M) (φ : M.toSubmoduleSystem.Hom N.toSubm
     (hφ : ∀ A : M.Sub Unit, FiniteMassSubmoduleSystem.rank (M := N) (φ.app Unit A) = FiniteMassSubmoduleSystem.rank A) (c' : TopIntSmulSubData N)
     (hz : c'.z = FiniteMassSubmoduleSystem.mapFiltration φ hφ c.z) (hz' : c'.z' = FiniteMassSubmoduleSystem.mapFiltration φ hφ c.z') (y : M.F) :
     FiniteMassSubmoduleSystem.mapFiltration φ hφ (c.valueNonnegPolynomialLe.mapFiltration y) = c'.valueNonnegPolynomialLe.mapFiltration (FiniteMassSubmoduleSystem.mapFiltration φ hφ y) := by
-  have coeffEqSupport : (submonoidEnd.coeffEqSupport (Frobenius.ackMembership K) y).hom φ hφ = submonoidEnd.coeffEqSupport _ (FiniteMassSubmoduleSystem.mapFiltration φ hφ y) :=
+  have coeffEqSupport : (submonoidEnd.coeffEqSupport (Frobenius.identity K) y).hom φ hφ = submonoidEnd.coeffEqSupport _ (FiniteMassSubmoduleSystem.mapFiltration φ hφ y) :=
     submonoidEnd.submonoidEndStepEq _ _ fun s => by rw [submonoidEnd.appIdentity_5, submonoidEnd.zIdentity_3, submonoidEnd.zIdentity_3]
-  rw [← submonoidEnd.submonoidEndComapBoundEq_2 (Λ := Frobenius.ackMembership K) 0 OnePoint.infty c, ← submonoidEnd.submonoidEndComapBoundEq_2 (Λ := Frobenius.ackMembership K) 0 OnePoint.infty c',
+  rw [← submonoidEnd.submonoidEndComapBoundEq_2 (Λ := Frobenius.identity K) 0 OnePoint.infty c, ← submonoidEnd.submonoidEndComapBoundEq_2 (Λ := Frobenius.identity K) 0 OnePoint.infty c',
     ← coeffEqSupport, submonoidEnd.appHz _ _ _ c φ hφ c' hz hz']
 
 variable (j : ℕ) (s : OnePoint K) (c : TopIntSmulSubData M)
@@ -136,7 +136,7 @@ theorem matrixBound_81 {y : M.F} (hy : L2Filtration.PairingsCancelOnSteps c.z c.
 variable {z} {n n' : M.F}
 theorem matrixIdentity_323 (hn : L2Filtration.IsOpposite n n') (hk : ∀ s, L2Filtration.PairingsCancelOnSteps n n' (z s)) (h₁ : L2Filtration.PairingsCancelOnSteps c.z c.z' n)
     (h₂ : L2Filtration.PairingsCancelOnSteps c.z c.z' n') : conePairing ((univInvFun_2 z).subInProof_12 j s c) n = ∑ s, conePairing (z s) n ∧
-      conePairing (univInvFun_2 z) (submonoidEnd.coeffEqSupport _ n) = ∑ s, conePairing (z s) n ∧ IdealIndRenameBindData n n' ((univInvFun_2 z).subInProof_12 j s c) := by
+      conePairing (univInvFun_2 z) (submonoidEnd.coeffEqSupport _ n) = ∑ s, conePairing (z s) n ∧ ConePairingsCancelAt n n' ((univInvFun_2 z).subInProof_12 j s c) := by
   have sum : ∑ s, conePairing (z s) n + ∑ s, conePairing (z s) n' = 0 := by
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_eq_zero fun s _ => (hn.sEqStep _).1 (hk s)
@@ -145,13 +145,13 @@ theorem matrixIdentity_323 (hn : L2Filtration.IsOpposite n n') (hk : ∀ s, L2Fi
   have := matrixBound_150 j s (univInvFun_2 z) h₁
   have := matrixBound_81 z j s h₂
   refine ⟨by linarith, by linarith, ?_⟩
-  rw [IdealIndRenameBindData]; linarith
+  rw [ConePairingsCancelAt]; linarith
 theorem addIdentity_261 (hn : L2Filtration.IsOpposite n n') (hk : ∀ s, L2Filtration.PairingsCancelOnSteps n n' (z s)) (h₁ : L2Filtration.PairingsCancelOnSteps c.z c.z' n)
     (h₂ : L2Filtration.PairingsCancelOnSteps c.z c.z' n') (t : ℝ≥0) :
     (univInvFun_2 fun s => z s ⊞₂ t • n).subInProof_12 j s c ⊞₂ ((p + 1) * t) • n' = (univInvFun_2 z).subInProof_12 j s c := by
   obtain ⟨e₁, e₂, par⟩ := matrixIdentity_323 j s hn hk h₁ h₂
   set r : ℝ≥0 := (p + 1) * t
-  have comapBoundZeroLeOneLe : L2Filtration.PairingsCancelOnSteps c.z c.z' (r • n) := (c.topInProof.sEqStep _).2 (IdealIndRenameBindData.smul ((c.topInProof.sEqStep _).1 h₁) r)
+  have comapBoundZeroLeOneLe : L2Filtration.PairingsCancelOnSteps c.z c.z' (r • n) := (c.topInProof.sEqStep _).2 (ConePairingsCancelAt.smul ((c.topInProof.sEqStep _).1 h₁) r)
   have coeffEqSupport : (submonoidEnd.coeffEqSupport (Frobenius.ofPerfectRing K p) (r • n)).subInProof_12 j s c = r • n := by rw [submonoidEnd.submonoidEndComapBoundEq_2, yIdentity_11 c comapBoundZeroLeOneLe]
   have box : submonoidEnd.subInProof_12 (univInvFun_2 z ⊞₂ submonoidEnd.coeffEqSupport _ (r • n)) j s c =
       (univInvFun_2 z).subInProof_12 j s c ⊞₂ (submonoidEnd.coeffEqSupport (Frobenius.ofPerfectRing K p) (r • n)).subInProof_12 j s c := by
@@ -159,7 +159,7 @@ theorem addIdentity_261 (hn : L2Filtration.IsOpposite n n') (hk : ∀ s, L2Filtr
     change conePairing ((univInvFun_2 z).subInProof_12 j s c) ((submonoidEnd.coeffEqSupport (Frobenius.ofPerfectRing K p) (r • n)).subInProof_12 j s c) = _
     rw [coeffEqSupport, submonoidEnd.matrixLintegralCongrEq, matrixIdentity_2, matrixIdentity_2, e₁, e₂]
   rw [addIdentity_513 z hn hk, box, coeffEqSupport]
-  exact IdealIndRenameBindData.equivEqZero (valueEqZero_12 hn r) (par.stepCondition r)
+  exact ConePairingsCancelAt.equivEqZero (valueEqZero_12 hn r) (par.stepCondition r)
 
 end PerfectRingInftyTheory
 end ArithmeticProofFramework.ResidueGeometry

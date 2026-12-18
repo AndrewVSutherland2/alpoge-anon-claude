@@ -13,7 +13,7 @@ namespace Arithmetic.E.LeFloorIffPrimesTheory
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.Ultralimits.BoundedDegreeCondition RadialMetricAction
 
 theorem cRkRange {M n : ℕ} {c₀ J t : ℝ} (hM : c₀ ≤ M) (hT : 10 ^ 6 * ((maxInProof_2 M n : ℝ) + 1) ^ 3 ≤ t)
-    (hK : t ^ maxSubmodule M n ≤ J) (differentiableOnEqExp : Real.log J ≤ t) :
+    (hK : t ^ maxSubmodule M n ≤ J) (argumentInProof_397 : Real.log J ≤ t) :
     IsAdmissibleScale n (rootsInProof_2 M n) (maxInProof_13 M n) c₀ J t ∧ ∀ k ≤ maxSubmodule M n, t ^ k ≤ J := by
   have m0 : (0 : ℝ) ≤ maxInProof_2 M n := Nat.cast_nonneg _
   have m1 : (n : ℝ) ≤ maxInProof_2 M n := Nat.cast_le.2 (le_trans (le_max_left n 10) (le_max_left _ _))
@@ -28,23 +28,23 @@ theorem cRkRange {M n : ℕ} {c₀ J t : ℝ} (hM : c₀ ≤ M) (hT : 10 ^ 6 * (
     calc (maxInProof_13 M n : ℝ) ≤ maxInProof_13 M n * Real.log t := le_mul_of_one_le_right (Nat.cast_nonneg _) one
       _ = Real.log (t ^ maxInProof_13 M n) := (Real.log_pow _ _).symm
       _ ≤ Real.log J := Real.log_le_log (by positivity) hC
-      _ ≤ t := differentiableOnEqExp
+      _ ≤ t := argumentInProof_397
   have pos : 1 ≤ 1755 ^ n := Nat.one_le_pow _ _ (by norm_num)
-  refine ⟨⟨differentiableOnEqExp, hTBound_5.trans (by simpa using finrankEqSubmodule 1 (by unfold maxSubmodule; omega)), by unfold rootsInProof_2; omega,
+  refine ⟨⟨argumentInProof_397, hTBound_5.trans (by simpa using finrankEqSubmodule 1 (by unfold maxSubmodule; omega)), by unfold rootsInProof_2; omega,
     ⟨MvPolynomialTotalDegreeCondition, by linarith, by nlinarith⟩, hC, finrankEqSubmodule _ (by unfold maxSubmodule; omega)⟩, finrankEqSubmodule⟩
 
 theorem containsSpecialLinearIdentity {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {c₀ : ℝ} {M n : ℕ} {J t : ℝ} (hc : d.NumberFieldAlgebraMapCondition c₀) (hM : c₀ ≤ M)
-    (hT : 10 ^ 6 * ((maxInProof_2 M n : ℝ) + 1) ^ 3 ≤ t) (hK : t ^ maxSubmodule M n ≤ J) (differentiableOnEqExp : Real.log J ≤ t) (𝔖 : Finset ℝ)
+    (hT : 10 ^ 6 * ((maxInProof_2 M n : ℝ) + 1) ^ 3 ≤ t) (hK : t ^ maxSubmodule M n ≤ J) (argumentInProof_397 : Real.log J ≤ t) (𝔖 : Finset ℝ)
     (h𝔖 : ∀ z ∈ 𝔖, t ^ 2 ≤ z ∧ z ≤ 2 * J) (card : 100 * (n : ℝ) * 𝔖.card ≤ t ^ 3) :
     ∃ S : PrimesPminLogPminData d n, PowBoundAddBoundLamSqLeData S (rootsInProof_2 M n) J t ∧ IsAdmissibleScale n (rootsInProof_2 M n) (maxInProof_13 M n) S.c₀ J t ∧ S.sizes = 𝔖 ∧ S.c₀ = c₀ := by
-  obtain ⟨hB, finrankEqSubmodule⟩ := cRkRange hM hT hK differentiableOnEqExp
+  obtain ⟨hB, finrankEqSubmodule⟩ := cRkRange hM hT hK argumentInProof_397
   have m1 : n ≤ maxInProof_2 M n := le_trans (le_max_left n 10) (le_max_left _ _)
   have prodEqMul : 10 ≤ maxInProof_2 M n := le_trans (le_max_right n 10) (le_max_left _ _)
   have modelInProof : (2 : ℝ) ≤ (maxInProof_2 M n : ℝ) := by exact_mod_cast (show 2 ≤ maxInProof_2 M n by omega)
   have sizeInProof : c₀ ≤ (maxInProof_2 M n : ℝ) := hM.trans (Nat.cast_le.2 (le_max_right _ _))
   have hTBound_5 : (20 : ℝ) ≤ t := by linarith [hB.hLe_6.2.1, Nat.cast_nonneg (α := ℝ) n]
   have lifts := Arithmetic.ScaleRegime.resLogGt d hc (b := rootsInProof_2 M n) (c := cW n) le_rfl m1 prodEqMul modelInProof sizeInProof le_rfl le_rfl hT
-    (finrankEqSubmodule _ (by unfold maxSubmodule; omega)) differentiableOnEqExp
+    (finrankEqSubmodule _ (by unfold maxSubmodule; omega)) argumentInProof_397
   have small : 3 * subringMembership t < 1 - 1 / 2 := by
     have : subringMembership t ≤ (20 : ℝ)⁻¹ ^ 2 := pow_le_pow_left₀ (by positivity) (inv_anti₀ (by norm_num) hTBound_5) 2
     linarith

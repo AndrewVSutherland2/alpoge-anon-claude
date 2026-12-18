@@ -422,12 +422,12 @@ theorem inlInrNe : ThetaFormsFinrankLe := by
         rfl }
   have hinj : Function.Injective Φ := by
     rw [injective_iff_map_eq_zero]
-    intro f rEqZero
+    intro f argumentInProof_438
     obtain ⟨G, hG, hfG⟩ := isHomogeneousEqEval_6 f.2
     have ha := hexpImpl f f.2
     have hres : ∀ r : Fin g → Fin (k * N ^ 2),
         arithmeticAbelianHeights_107 N (f : (Fin g → ℂ) → ℂ) (fun j => ((r j : ℕ) : ℤ)) = 0 :=
-      fun r => congrFun rEqZero r
+      fun r => congrFun argumentInProof_438 r
     have hqp : ∀ (p : Fin g → ℤ) (z : Fin g → ℂ),
         (f : (Fin g → ℂ) → ℂ) (z + toAffinePoint_3 τ (fun j => (N : ℤ) * p j) 0) =
           expInProof_45 N k τ p * expInProof_125 N (-fun j => ((k * N ^ 2 : ℕ) : ℤ) * p j) z *

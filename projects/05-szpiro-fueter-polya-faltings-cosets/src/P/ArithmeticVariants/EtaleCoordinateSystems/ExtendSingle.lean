@@ -93,7 +93,7 @@ theorem rangeNotMem {μ ι K : Type} [Fintype ι] [Field K] (M : μ → ι → K
     obtain ⟨k, rfl⟩ := hallImpl l
     exact congrFun hz k)
 
-theorem addBound_40 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : g * (g + g) ≤ G g := by
+theorem addBound_40 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : g * (g + g) ≤ G g := by
   refine le_trans ?_ (hG.2 g)
   rcases g with _ | g
   · simp

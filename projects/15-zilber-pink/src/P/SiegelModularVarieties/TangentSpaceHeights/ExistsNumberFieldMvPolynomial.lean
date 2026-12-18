@@ -19,8 +19,8 @@ theorem finrankIdentity (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_
   classical
   intro τ _ ρ' a n d logLeNatAbs s y y' ha hρ hd y0Impl hl
   obtain ⟨ρ, m, J, I, P, Q, c1, c2, ex⟩ := h.valuationConditionIff .inl
-  have toNNRealInProof_4 := (h.factorialBound.mapDomainEqDegree 4).mono h.le
-  have one : 1 ≤ iteratedTower 40 Y := le_trans (by norm_num) (toNNRealInProof_4.mapDomainEqDegree 40)
+  have toNNRealInProof_4 := (h.factorialBound.iteratedTower 4).mono h.le
+  have one : 1 ≤ iteratedTower 40 Y := le_trans (by norm_num) (toNNRealInProof_4.iteratedTower 40)
   have inj := injectiveInProof_55 c1.ind one
   have cd := (Fintype.card_le_of_injective _ inj).trans h.card
   obtain rfl : ρ' = ρ := by
@@ -89,15 +89,15 @@ theorem finrankIdentity (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_
     mul_le_mul_of_nonneg_left a2 a0, mul_le_mul_of_nonneg_left a3 a0]
 
 theorem subMembershipLeAck {K X : ℕ} (h : IsLarge X) : 4 * iteratedTower K X * iteratedTower 16 X ≤ iteratedTower (4 + (K + 26)) X := by
-  refine (Le.mul (j := 13) (Le.mul (j := 12) .ackBound (.subInProof_2 (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (Nat.le_add_right K 16) X)))
-    (.subInProof_2 (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (Nat.le_add_left 16 K) X)) (h.mapDomainEqDegree _)).trans_eq ?_
+  refine (Le.mul (j := 13) (Le.mul (j := 12) .of_le_65536 (.subInProof_2 (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (Nat.le_add_right K 16) X)))
+    (.subInProof_2 (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (Nat.le_add_left 16 K) X)) (h.iteratedTower _)).trans_eq ?_
   rw [SiegelOptimalBounds.addIdentity_19]; congr 1; omega
 theorem logBound_20 {K X P c n : ℕ} (h : IsLarge X) (h2 : X ≤ iteratedTower ((44 + (K + 26)) * 2 ^ c) P) (m : c ≤ n) :
     1 + 2 * iteratedTower K X * (iteratedTower 20 (iteratedTower (4 + (K + 26)) X) + 2 + X) ≤ iteratedTower ((K + 99) * (2 ^ n + 1)) P := by
   have b1Impl := (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (show K ≤ 4 + (K + 26) by omega) X).trans (SiegelOptimalBounds.xBound 20 _)
   have b2Impl := (SiegelOptimalBounds.xBound K X).trans b1Impl
-  refine (Le.add (j := 3) .ackBound (Le.mul (j := 2) (Le.mul (j := 1) .ackBound (.subInProof_2 b1Impl)) (Le.add (j := 1)
-    (Le.add (j := 0) (.subInProof_2 le_rfl) .ackBound) (.subInProof_2 b2Impl))) ((h.mapDomainEqDegree _).mapDomainEqDegree 20)).trans ?_
+  refine (Le.add (j := 3) .of_le_65536 (Le.mul (j := 2) (Le.mul (j := 1) .of_le_65536 (.subInProof_2 b1Impl)) (Le.add (j := 1)
+    (Le.add (j := 0) (.subInProof_2 le_rfl) .of_le_65536) (.subInProof_2 b2Impl))) ((h.iteratedTower _).iteratedTower 20)).trans ?_
   rw [SiegelOptimalBounds.addIdentity_19, SiegelOptimalBounds.addIdentity_19]
   refine (SiegelOptimalBounds.succPowLePowRightLe _ h2).trans ?_
   rw [SiegelOptimalBounds.addIdentity_19, mul_add (K + 99), mul_one, add_comm]
@@ -131,7 +131,7 @@ theorem existsNumberFieldMvPolynomial (matrixInProof_17 : H.MvPolynomialContains
   have n2Impl := (Nat.cast_le (α := ℝ)).2 (logBound_20 s.factorialBound h2 m)
   simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one] at n1 n2Impl
   exact (normStrictBound_2 p1 p2 p3Impl (ht0Impl κ) (ht0Impl _) (ht0Impl _) (Nat.cast_nonneg _) (Nat.cast_nonneg _)
-    (Nat.cast_pos.2 (lt_of_lt_of_le (by norm_num) (s.factorialBound.mapDomainEqDegree _))) (Nat.one_le_cast.2 (le_trans (by norm_num)
-      ((s.factorialBound.mapDomainEqDegree _).mapDomainEqDegree 20))) n1 a (h X _ _ h1 s (finrankIdentity matrixInProof_17 s hW))).trans (mul_le_mul_of_nonneg_right n2Impl (by linarith [ht0Impl κ]))
+    (Nat.cast_pos.2 (lt_of_lt_of_le (by norm_num) (s.factorialBound.iteratedTower _))) (Nat.one_le_cast.2 (le_trans (by norm_num)
+      ((s.factorialBound.iteratedTower _).iteratedTower 20))) n1 a (h X _ _ h1 s (finrankIdentity matrixInProof_17 s hW))).trans (mul_le_mul_of_nonneg_right n2Impl (by linarith [ht0Impl κ]))
 
 end MixedSiegelBounds.ThetaHeightBounds

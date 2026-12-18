@@ -101,7 +101,7 @@ private theorem hNeIsHomogeneous_5 (S N : ℕ) (p : ℕ) [Fact p.Prime] (hp : (N
     rw [← depEqGrpOver hle h0Impl h, h2]
     exact idealDepBound_2 hD (depMemIdealDep hle hb)
 
-private theorem powLeJump_6 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : G^[3] b ≤ jump G b := by
+private theorem powLeJump_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : G^[3] b ≤ jump G b := by
   have hidImpl : id ≤ G := fun x => by
     have h1 : x + 2 ≤ (x + 2) ^ (x + 2) := Nat.le_self_pow (by omega) _
     have h2 := hG.2 x
@@ -116,7 +116,7 @@ private theorem powLeJump_6 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : �
   simp only [Function.iterate_one] at h1
   omega
 
-private theorem mulLeFactorial {G : ℕ → ℕ} (hG : ValuationCondition G) (s n k : ℕ) :
+private theorem mulLeFactorial {G : ℕ → ℕ} (hG : IsGrowthFunction G) (s n k : ℕ) :
     (n * k + 1) ^ 2 ^ ((s + 1) * (n - 1)) + 2 * (s + 1) * n ≤ G^[3] (s + n + k) := by
   set b := s + n + k
   set y := G b
@@ -152,7 +152,7 @@ private theorem mulLeFactorial {G : ℕ → ℕ} (hG : ValuationCondition G) (s 
 
 theorem clearHgood : LiftFacCondition := by
   intro clear G G' hG s n k hn
-  have hgood : ValuationCondition G := hG.1
+  have hgood : IsGrowthFunction G := hG.1
   set κ := (n * k + 1) ^ 2 ^ ((s + 1) * (n - 1))
   refine ⟨κ + 2 * (s + 1) * n, (mulLeFactorial hgood s n k).trans
     ((powLeJump_6 hgood _).trans (hG.2 _)), fun p _ hp K _ _ _ Q hAevalGtElim realInProof_53 => ?_⟩

@@ -12,8 +12,8 @@ namespace ArtinLSeries.Base.BoxNeZeroTheory.HceilPowRpowInvNatCastTheory
 
 open ZeroFreeHalfPlane
 
-theorem powBoundInProof_635 {ce C c : ℕ} {B x : ℝ} {sc : UltrafilterTendstoAtTopRepData} {h η ε Θ : ℝ} {m κ kl hMap N R : ℕ}
-    (hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R) (hc : 3000 ≤ c) (e : ℕ)
+theorem powBoundInProof_635 {ce C c : ℕ} {B x : ℝ} {sc : UltrafilterTendstoAtTopRepData} {h η ε Θ : ℝ} {m κ kl argumentInProof_413 N R : ℕ}
+    (hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R) (hc : 3000 ≤ c) (e : ℕ)
     (he : 3 * sc.n * Real.log sc.Y ≤ e * Real.log 2) :
     1 ≤ κ ∧ (m : ℝ) + 4 ≤ sc.T ^ (1 / 1000 : ℝ) ∧ (κ : ℝ) * (m + 1) ≤ sc.T ^ (1 / 1000 : ℝ) ∧
       10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * 2 ^ e ∧ sc.T ≤ (toNNRealInProof_12 h : ℝ) ∧ (toNNRealInProof_12 h : ℝ) ≤ sc.G ∧

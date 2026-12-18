@@ -29,7 +29,7 @@ def ArithmeticCondition_69 (G : ℕ → ℕ) : Prop := ∀ d, IsWeightedHomogene
 structure LogDerivativeSteps (G : ℕ → ℕ) : Prop where
   weak : HeightBoundSteps G
   valuationConditionIff : LocalImpl G
-  adjoin : ValuationCondition G → ChainLiftValidData (jump^[2] G) (EtaleCoordinatesCardCondition G)
+  adjoin : IsGrowthFunction G → HoldsAbove (jump^[2] G) (EtaleCoordinatesCardCondition G)
   free : CharZeroCondition_6 G fun _ => True
   pole : EtaleCoordinatesPrimesCondition G
   log_deriv_det_bound : LogJacobianBound G
@@ -52,7 +52,7 @@ def jumpAck : ℕ → ℕ := jump^[10] fun b => ack (4 * b + 21) (b + 5)
 
 def ValuationLiftCondition : Prop := valuationInProof.SystemOrderReductionHypotheses → ∀ G G', Lift G G' → MvPolynomialCardCondition_24 G → SystemLeadCondition_4 G →
   SystemLeadCondition G → ArithmeticCondition_69 G'
-def ValuationConditionAckCondition : Prop := ValuationCondition ackInProof ∧ Computable ackInProof ∧ ChainLiftValidData ackInProof HeightBoundSteps
-def ValuationConditionJumpAckCondition : Prop := ValuationCondition jumpAck ∧ Computable jumpAck ∧ ChainLiftValidData jumpAck LogDerivativeSteps
+def ValuationConditionAckCondition : Prop := IsGrowthFunction ackInProof ∧ Computable ackInProof ∧ HoldsAbove ackInProof HeightBoundSteps
+def ValuationConditionJumpAckCondition : Prop := IsGrowthFunction jumpAck ∧ Computable jumpAck ∧ HoldsAbove jumpAck LogDerivativeSteps
 
 end Arithmetic.V.EffectiveLogDerivatives

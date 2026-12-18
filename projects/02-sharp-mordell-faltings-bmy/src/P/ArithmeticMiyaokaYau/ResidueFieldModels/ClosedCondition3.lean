@@ -553,12 +553,12 @@ theorem rangeEqIdeal (hL : CardInjectiveSupportMonomialPrimes) (hS : CMFieldProp
       (div_mul_cancel₀ φ (pow_ne_zero w hSqrtNonneg)).symm⟩
     have h1 : algebraMap K₀ K φ / X.D z ^ w ∈ P.R := by
       rw [ringHomIffBind hL]
-      by_cases hConstantCoeffEqZero : algebraMap K₀ K φ = 0
-      · left; rw [hConstantCoeffEqZero, zero_div]
+      by_cases argumentInProof_407 : algebraMap K₀ K φ = 0
+      · left; rw [argumentInProof_407, zero_div]
       rcases h P z hz with h0 | h0
-      · exact absurd h0 hConstantCoeffEqZero
+      · exact absurd h0 argumentInProof_407
       right
-      rw [div_eq_mul_inv, hL.unfoldVAdd AlgebraicClosureCarrier K P _ _ hConstantCoeffEqZero (inv_ne_zero (pow_ne_zero _ hDz)),
+      rw [div_eq_mul_inv, hL.unfoldVAdd AlgebraicClosureCarrier K P _ _ argumentInProof_407 (inv_ne_zero (pow_ne_zero _ hDz)),
         orderIdentity hL P (pow_ne_zero _ hDz), orderIdentity_3 hL P hDz]
       linarith
     have h2 : (E (algebraMap K₀ K z₁))⁻¹ ^ w ∈ P.R := P.R.pow_mem (detDistinct hL P hE0 hEord) _

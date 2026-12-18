@@ -142,7 +142,7 @@ theorem algebraMapInProof_50 : SubmoduleConditionConeCondition_5 := by
   set M := j * Q.existsLogCard c + (n + 5) * Q.E + 1 with hM
   have hu0 : R.u ≠ 0 := R.free.ne_zero
   obtain ⟨hPolynomialGtAlgebraMap, hNatAbsEqBy_3, hdisc⟩ := logHeightInProof_12.weights
-  obtain ⟨f, hFamElim, rEqZero, hFMemO⟩ := hclosedInProof_3 Q n c j (n + 5) X R x logHeightInProof_12 hRootInProof_4 coeIInf
+  obtain ⟨f, hFamElim, argumentInProof_438, hFMemO⟩ := hclosedInProof_3 Q n c j (n + 5) X R x logHeightInProof_12 hRootInProof_4 coeIInf
   obtain ⟨hSystem_15, hPowEqPowLePowRight_14, lamInProof_81⟩ := rpowNonneg_2 Q X.K R.Ω ρ x R.u logHeightInProof_12 hptImpl hu0
   obtain ⟨-, -, hSystem_19⟩ := lamInProof_81 splitsMinpoly
   have hcone : Q.genericWeightedScaling R x = Q.evalIff R.u (ρ ∘ x) := rfl
@@ -201,7 +201,7 @@ theorem algebraMapInProof_50 : SubmoduleConditionConeCondition_5 := by
       rw [← ht, mul_div_cancel_right₀ _ (pow_ne_zero _ hu0)]
       exact t.2
   obtain ⟨P, hPdeg, boundedDegree_141⟩ := (systemInProof_12 X.K R.Ω R.u R.free).2 R.top g ((n + 3) * Q.W) lamInProof_78
-  have hg0 : g ≠ 0 := mul_ne_zero (pow_ne_zero _ hu0) rEqZero
+  have hg0 : g ≠ 0 := mul_ne_zero (pow_ne_zero _ hu0) argumentInProof_438
   have hP0 : P ≠ 0 := by
     rintro rfl
     simp at boundedDegree_141
@@ -269,8 +269,8 @@ theorem algebraMapInProof_50 : SubmoduleConditionConeCondition_5 := by
       exact one_le_pow_of_one_le' hq _
     have h1 := hξ _ hB B hB1 padicNormInProof psImpl
     set Λ := O'.valuation (eNNReal_2 R.D ξ) with hΛ
-    have hPolynomialEqZero_2 := hG.2 (P.comp (Polynomial.C a⁻¹ * Polynomial.X)) i'
-    rw [hres a ha, Polynomial.comp_C_mul_X_coeff] at hPolynomialEqZero_2
+    have argumentInProof_417 := hG.2 (P.comp (Polynomial.C a⁻¹ * Polynomial.X)) i'
+    rw [hres a ha, Polynomial.comp_C_mul_X_coeff] at argumentInProof_417
     have hid1 : (R.u * ρ a) ^ J * (Q.pow (Q.genericWeightedScaling R x) psImpl ^ (n + 5) * f) =
         ρ (a ^ J * Q.pow x psImpl ^ (n + 5)) * g := by
       rw [hcone, hPowEqPowLePowRight_14, hg, map_mul, map_pow, map_pow]
@@ -278,7 +278,7 @@ theorem algebraMapInProof_50 : SubmoduleConditionConeCondition_5 := by
     rw [hid1, map_mul] at h1
     have h2 : O'.valuation (ρ (a ^ J * Q.pow x psImpl ^ (n + 5))) *
         O'.valuation (ρ (P.coeff i' * a⁻¹ ^ i')) ≤ B ^ (n + 3) * Λ ^ M :=
-      le_trans (mul_le_mul_right hPolynomialEqZero_2 _) h1
+      le_trans (mul_le_mul_right argumentInProof_417 _) h1
     have h3 := mul_le_mul_right h2 (O'.valuation (ρ (a ^ Q.W)) ^ (n + 3))
     set T := O'.valuation (ρ (a ^ (J + i) * cc)) with hT
     have hkeyImpl : (a ^ Q.W) ^ (n + 3) * a⁻¹ ^ i' = a ^ i := by

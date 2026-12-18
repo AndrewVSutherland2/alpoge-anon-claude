@@ -16,10 +16,10 @@ theorem powEqMul_95 (X m N : Γ) (hm : m ≠ 0) (hN : N ≠ 0) : X / N ^ 2 / (m 
 section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F) (v : Valuation F Γ) (δ : F → F)
 
-theorem maxIdentity_170 [CharZero F] {b : Fin 4 → F} (s : FourTermEighthPowers.SubMatrixRelEqCases D b) (side : Bool)
-    (hR : FourTermEighthPowers.ToMultisetCondition D v δ (FourTermEighthPowers.resultantIffRoots side b)) {i j : Fin 4} (hi : i = 0 ∨ i = 1) (hj : j = 2 ∨ j = 3)
+theorem maxIdentity_170 [CharZero F] {b : Fin 4 → F} (s : FourTermEighthPowers.EighthPowerSolution D b) (side : Bool)
+    (hR : FourTermEighthPowers.WronskianValuationBounds D v δ (FourTermEighthPowers.swapPairsIf side b)) {i j : Fin 4} (hi : i = 0 ∨ i = 1) (hj : j = 2 ∨ j = 3)
     (hmi : v (b i) = max (v (b 0)) (v (b 1))) (hmjImpl : v (b j) = max (v (b 2)) (v (b 3))) :
-    univSup_11 D v b = FourTermEighthPowers.inlIdentityInr D v b * (max (v (b 0)) (v (b 1)) * max (v (b 2)) (v (b 3))) := by
+    univSup_11 D v b = FourTermEighthPowers.wronskianToPairRatio D v b * (max (v (b 0)) (v (b 1)) * max (v (b 2)) (v (b 3))) := by
   have hvImpl : ∀ k, v (b k) ≠ 0 := fun k => (Valuation.ne_zero_iff v).2 (s.ne k)
   have hm1 : max (v (b 0)) (v (b 1)) ≠ 0 := ne_of_gt (lt_of_lt_of_le (zero_lt_iff.2 (hvImpl 0)) (le_max_left _ _))
   have hm2Impl : max (v (b 2)) (v (b 3)) ≠ 0 := ne_of_gt (lt_of_lt_of_le (zero_lt_iff.2 (hvImpl 2)) (le_max_left _ _))
@@ -27,10 +27,10 @@ theorem maxIdentity_170 [CharZero F] {b : Fin 4 → F} (s : FourTermEighthPowers
   have inlInr : maxCoordinateValuation v b ≠ 0 := by rw [hN]; exact ne_of_gt (lt_of_lt_of_le (zero_lt_iff.2 hm1) (le_max_left _ _))
   have hminImpl : min (max (v (b 0)) (v (b 1))) (max (v (b 2)) (v (b 3))) ≠ 0 := by
     rcases min_choice (max (v (b 0)) (v (b 1))) (max (v (b 2)) (v (b 3))) with h | h <;> rw [h] <;> assumption
-  rw [FourTermEighthPowers.inlIdentityInr, univSupIdentity_5, smallerPairValuationRatio, powEqMul_95 _ _ _ hminImpl inlInr, hN, min_mul_max, div_mul_cancel₀ _ (mul_ne_zero hm1 hm2Impl)]
+  rw [FourTermEighthPowers.wronskianToPairRatio, univSupIdentity_5, smallerPairValuationRatio, powEqMul_95 _ _ _ hminImpl inlInr, hN, min_mul_max, div_mul_cancel₀ _ (mul_ne_zero hm1 hm2Impl)]
 
-theorem mvPolynomialEqOne_26 [CharZero F] {b : Fin 4 → F} (s : FourTermEighthPowers.SubMatrixRelEqCases D b) (side : Bool)
-    (hR : FourTermEighthPowers.ToMultisetCondition D v δ (FourTermEighthPowers.resultantIffRoots side b)) {mvPolynomialInProof : K} {L : Γ} (hL : FourTermEighthPowers.inlIdentityInr D v b = L)
+theorem mvPolynomialEqOne_26 [CharZero F] {b : Fin 4 → F} (s : FourTermEighthPowers.EighthPowerSolution D b) (side : Bool)
+    (hR : FourTermEighthPowers.WronskianValuationBounds D v δ (FourTermEighthPowers.swapPairsIf side b)) {mvPolynomialInProof : K} {L : Γ} (hL : FourTermEighthPowers.wronskianToPairRatio D v b = L)
     (hk : v (algebraMap K F mvPolynomialInProof) = L) {i j : Fin 4} (hi : i = 0 ∨ i = 1) (hj : j = 2 ∨ j = 3)
     (hmi : v (b i) = max (v (b 0)) (v (b 1))) (hmjImpl : v (b j) = max (v (b 2)) (v (b 3))) :
     v (algebraMapMvPolynomial_3 D b mvPolynomialInProof i j) = 1 := by
@@ -40,16 +40,16 @@ theorem mvPolynomialEqOne_26 [CharZero F] {b : Fin 4 → F} (s : FourTermEighthP
   have hm1 : max (v (b 0)) (v (b 1)) ≠ 0 := ne_of_gt (lt_of_lt_of_le (zero_lt_iff.2 (hvImpl 0)) (le_max_left _ _))
   have hm2Impl : max (v (b 2)) (v (b 3)) ≠ 0 := ne_of_gt (lt_of_lt_of_le (zero_lt_iff.2 (hvImpl 2)) (le_max_left _ _))
   have hE0 : univSup_11 D v b ≠ 0 := ne_of_gt (lt_of_lt_of_le
-    (zero_lt_iff.2 ((Valuation.ne_zero_iff v).2 (s.atTopAlgebraMap 0 1 (by decide)))) (univSupBound D v b 0 1))
-  have hSumNonnegIdentity_8 : FourTermEighthPowers.inlIdentityInr D v b ≠ 0 := by
+    (zero_lt_iff.2 ((Valuation.ne_zero_iff v).2 (s.coordinateWronskian_ne_zero 0 1 (by decide)))) (univSupBound D v b 0 1))
+  have hSumNonnegIdentity_8 : FourTermEighthPowers.wronskianToPairRatio D v b ≠ 0 := by
     intro h0; rw [h0, zero_mul] at hE; exact hE0 hE
   rw [algebraMapMvPolynomial_3, map_div₀, map_mul, map_mul, valuationMapNegEq D v b j i, htop, hE, hmi, hmjImpl, hk, ← hL,
-    mul_comm (FourTermEighthPowers.inlIdentityInr D v b)]
+    mul_comm (FourTermEighthPowers.wronskianToPairRatio D v b)]
   exact div_self (mul_ne_zero (mul_ne_zero hm1 hm2Impl) hSumNonnegIdentity_8)
 
 
-theorem mvPolynomialLtOne_8 [CharZero F] {b : Fin 4 → F} (s : FourTermEighthPowers.SubMatrixRelEqCases D b) (side : Bool)
-    (hR : FourTermEighthPowers.ToMultisetCondition D v δ (FourTermEighthPowers.resultantIffRoots side b)) {mvPolynomialInProof : K} {L : Γ} (hL : FourTermEighthPowers.inlIdentityInr D v b = L)
+theorem mvPolynomialLtOne_8 [CharZero F] {b : Fin 4 → F} (s : FourTermEighthPowers.EighthPowerSolution D b) (side : Bool)
+    (hR : FourTermEighthPowers.WronskianValuationBounds D v δ (FourTermEighthPowers.swapPairsIf side b)) {mvPolynomialInProof : K} {L : Γ} (hL : FourTermEighthPowers.wronskianToPairRatio D v b = L)
     (hk : v (algebraMap K F mvPolynomialInProof) = L) {i j i' j' : Fin 4} (hi : i = 0 ∨ i = 1) (hj : j = 2 ∨ j = 3)
     (hi' : i' = 0 ∨ i' = 1) (hj' : j' = 2 ∨ j' = 3)
     (hmi : v (b i) = max (v (b 0)) (v (b 1))) (hmjImpl : v (b j) = max (v (b 2)) (v (b 3)))
@@ -62,7 +62,7 @@ theorem mvPolynomialLtOne_8 [CharZero F] {b : Fin 4 → F} (s : FourTermEighthPo
   have hm1 : max (v (b 0)) (v (b 1)) ≠ 0 := ne_of_gt (lt_of_lt_of_le (zero_lt_iff.2 (hvImpl 0)) (le_max_left _ _))
   have hm2Impl : max (v (b 2)) (v (b 3)) ≠ 0 := ne_of_gt (lt_of_lt_of_le (zero_lt_iff.2 (hvImpl 2)) (le_max_left _ _))
   have hE0 : univSup_11 D v b ≠ 0 := ne_of_gt (lt_of_lt_of_le
-    (zero_lt_iff.2 ((Valuation.ne_zero_iff v).2 (s.atTopAlgebraMap 0 1 (by decide)))) (univSupBound D v b 0 1))
+    (zero_lt_iff.2 ((Valuation.ne_zero_iff v).2 (s.coordinateWronskian_ne_zero 0 1 (by decide)))) (univSupBound D v b 0 1))
   have hL0Impl : L ≠ 0 := by intro h0; rw [h0, zero_mul] at hE; exact hE0 hE
   have hk0Impl : algebraMap K F mvPolynomialInProof ≠ 0 := by
     intro h0; rw [h0, map_zero] at hk; exact hL0Impl hk.symm
@@ -111,20 +111,20 @@ end
 section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
 
-theorem algebraMapIdentity_442 (S : DualNumberInProof 2 K F D) (d : S.Dir) (c : K) :
-    S.w d (algebraMap K F c) = S.finsuppStrictBound (algebraMap K F c) := by
+theorem algebraMapIdentity_442 (S : DirectionalSystem 2 K F D) (d : S.Dir) (c : K) :
+    S.w d (algebraMap K F c) = S.baseValuation (algebraMap K F c) := by
   rcases eq_or_ne c 0 with rfl | hc
   · simp
   have h0 : algebraMap K F c ≠ 0 := (map_ne_zero _).2 hc
   have n1 : S.w d (algebraMap K F c) ≠ 0 := (Valuation.ne_zero_iff _).2 h0
-  have n2Impl : S.finsuppStrictBound (algebraMap K F c) ≠ 0 := (Valuation.ne_zero_iff _).2 h0
+  have n2Impl : S.baseValuation (algebraMap K F c) ≠ 0 := (Valuation.ne_zero_iff _).2 h0
   apply le_antisymm
-  · rw [multiplicativeIff n1 n2Impl]; exact Or.inr ⟨S.size d _, by rw [S.hPrimrecSuccEqZero, S.const d c]⟩
-  · rw [multiplicativeIff n2Impl n1]; exact Or.inr ⟨(S.size d _).symm, by rw [S.hPrimrecSuccEqZero, S.const d c]⟩
+  · rw [multiplicativeIff n1 n2Impl]; exact Or.inr ⟨S.size d _, by rw [S.ord_baseValuation_eq_zero, S.const d c]⟩
+  · rw [multiplicativeIff n2Impl n1]; exact Or.inr ⟨(S.size d _).symm, by rw [S.ord_baseValuation_eq_zero, S.const d c]⟩
 
-theorem leMaxLeftLeMaxRightLe_2 (S : DualNumberInProof 2 K F D) (d : S.Dir) (b : Fin 4 → F) {i : Fin 4} (k : Fin 4)
+theorem leMaxLeftLeMaxRightLe_2 (S : DirectionalSystem 2 K F D) (d : S.Dir) (b : Fin 4 → F) {i : Fin 4} (k : Fin 4)
     (h : S.w d (b i) = max (S.w d (b k)) (S.w d (b i)) ∨ S.w d (b i) = max (S.w d (b i)) (S.w d (b k))) :
-    S.finsuppStrictBound (b k) ≤ S.finsuppStrictBound (b i) := by
+    S.baseValuation (b k) ≤ S.baseValuation (b i) := by
   apply lamLeB S d
   rcases h with h | h
   · rw [h]; exact le_max_left _ _
@@ -139,7 +139,7 @@ theorem mvPolynomialHaveI_3 : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUl
   obtain ⟨hL0Impl, hDifferentiableOnStrictBound, -⟩ := hSt
   have factorialInProof_2 : ∀ d, S.w d (algebraMap K F mvPolynomialInProof) = L := fun d => by rw [algebraMapIdentity_442, hk]
   obtain ⟨⟨s0, hR0Impl, -⟩, -⟩ := hF0
-  have hInsertNotMem : ∀ d, ∃ sd, FourTermEighthPowers.ToMultisetCondition D (S.w d) (S.δ d) (FourTermEighthPowers.resultantIffRoots sd b) := fun d => by
+  have hInsertNotMem : ∀ d, ∃ sd, FourTermEighthPowers.WronskianValuationBounds D (S.w d) (S.δ d) (FourTermEighthPowers.swapPairsIf sd b) := fun d => by
     obtain ⟨⟨sd, hInsertNotMem, -⟩, -⟩ := finiteDimensionalInProof_43 d
     exact ⟨sd, hInsertNotMem⟩
   have ex : ∀ w : Valuation F Γ, ∃ i j, (i = 0 ∨ i = 1) ∧ (j = 2 ∨ j = 3) ∧
@@ -156,23 +156,23 @@ theorem mvPolynomialHaveI_3 : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUl
     exact ⟨i, j, hi, hj, hmi, hmjImpl⟩
   have up : ∀ d i j, (i = 0 ∨ i = 1) → (j = 2 ∨ j = 3) → S.w d (b i) = max (S.w d (b 0)) (S.w d (b 1)) →
       S.w d (b j) = max (S.w d (b 2)) (S.w d (b 3)) →
-      S.finsuppStrictBound (b i) = max (S.finsuppStrictBound (b 0)) (S.finsuppStrictBound (b 1)) ∧ S.finsuppStrictBound (b j) = max (S.finsuppStrictBound (b 2)) (S.finsuppStrictBound (b 3)) := by
+      S.baseValuation (b i) = max (S.baseValuation (b 0)) (S.baseValuation (b 1)) ∧ S.baseValuation (b j) = max (S.baseValuation (b 2)) (S.baseValuation (b 3)) := by
     intro d i j hi hj hmi hmjImpl
     constructor
-    · have a0 : S.finsuppStrictBound (b 0) ≤ S.finsuppStrictBound (b i) := lamLeB S d (by rw [hmi]; exact le_max_left _ _)
-      have a1 : S.finsuppStrictBound (b 1) ≤ S.finsuppStrictBound (b i) := lamLeB S d (by rw [hmi]; exact le_max_right _ _)
+    · have a0 : S.baseValuation (b 0) ≤ S.baseValuation (b i) := lamLeB S d (by rw [hmi]; exact le_max_left _ _)
+      have a1 : S.baseValuation (b 1) ≤ S.baseValuation (b i) := lamLeB S d (by rw [hmi]; exact le_max_right _ _)
       apply le_antisymm _ (max_le a0 a1)
       rcases hi with rfl | rfl
       · exact le_max_left _ _
       · exact le_max_right _ _
-    · have a2 : S.finsuppStrictBound (b 2) ≤ S.finsuppStrictBound (b j) := lamLeB S d (by rw [hmjImpl]; exact le_max_left _ _)
-      have a3 : S.finsuppStrictBound (b 3) ≤ S.finsuppStrictBound (b j) := lamLeB S d (by rw [hmjImpl]; exact le_max_right _ _)
+    · have a2 : S.baseValuation (b 2) ≤ S.baseValuation (b j) := lamLeB S d (by rw [hmjImpl]; exact le_max_left _ _)
+      have a3 : S.baseValuation (b 3) ≤ S.baseValuation (b j) := lamLeB S d (by rw [hmjImpl]; exact le_max_right _ _)
       apply le_antisymm _ (max_le a2 a3)
       rcases hj with rfl | rfl
       · exact le_max_left _ _
       · exact le_max_right _ _
-  obtain ⟨i0, j0Impl, hi0Impl, hj0, hCoeffNeMemSupportIff, hExpBound_24⟩ := ex S.finsuppStrictBound
-  have g0Impl : S.finsuppStrictBound (algebraMapMvPolynomial_3 D b mvPolynomialInProof i0 j0Impl) = 1 := mvPolynomialEqOne_26 D S.finsuppStrictBound S.δ0 s s0 hR0Impl hL0Impl hk hi0Impl hj0 hCoeffNeMemSupportIff hExpBound_24
+  obtain ⟨i0, j0Impl, hi0Impl, hj0, hCoeffNeMemSupportIff, hExpBound_24⟩ := ex S.baseValuation
+  have g0Impl : S.baseValuation (algebraMapMvPolynomial_3 D b mvPolynomialInProof i0 j0Impl) = 1 := mvPolynomialEqOne_26 D S.baseValuation S.δ0 s s0 hR0Impl hL0Impl hk hi0Impl hj0 hCoeffNeMemSupportIff hExpBound_24
   have valuationLtOne : ∀ d, S.w d (algebraMapMvPolynomial_3 D b mvPolynomialInProof i0 j0Impl) ≤ 1 := by
     intro d
     obtain ⟨i, j, hi, hj, hmi, hmjImpl⟩ := ex (S.w d)
@@ -180,26 +180,26 @@ theorem mvPolynomialHaveI_3 : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUl
     obtain ⟨u1, primrecGtUnpair⟩ := up d i j hi hj hmi hmjImpl
     have h1 : S.w d (algebraMapMvPolynomial_3 D b mvPolynomialInProof i j) = 1 := mvPolynomialEqOne_26 D (S.w d) (S.δ d) s sd hR (hDifferentiableOnStrictBound d) (factorialInProof_2 d) hi hj hmi hmjImpl
     have h2 : S.w d (algebraMapMvPolynomial_3 D b mvPolynomialInProof i0 j0Impl - algebraMapMvPolynomial_3 D b mvPolynomialInProof i j) < 1 :=
-      oneStrictBound_2 S d (mvPolynomialLtOne_8 D S.finsuppStrictBound S.δ0 s s0 hR0Impl hL0Impl hk hi0Impl hj0 hi hj hCoeffNeMemSupportIff hExpBound_24 u1 primrecGtUnpair)
+      oneStrictBound_2 S d (mvPolynomialLtOne_8 D S.baseValuation S.δ0 s s0 hR0Impl hL0Impl hk hi0Impl hj0 hi hj hCoeffNeMemSupportIff hExpBound_24 u1 primrecGtUnpair)
     calc S.w d (algebraMapMvPolynomial_3 D b mvPolynomialInProof i0 j0Impl) = S.w d ((algebraMapMvPolynomial_3 D b mvPolynomialInProof i0 j0Impl - algebraMapMvPolynomial_3 D b mvPolynomialInProof i j) + algebraMapMvPolynomial_3 D b mvPolynomialInProof i j) := by
           rw [sub_add_cancel]
       _ ≤ max (S.w d (algebraMapMvPolynomial_3 D b mvPolynomialInProof i0 j0Impl - algebraMapMvPolynomial_3 D b mvPolynomialInProof i j)) (S.w d (algebraMapMvPolynomial_3 D b mvPolynomialInProof i j)) := (S.w d).map_add _ _
       _ ≤ 1 := max_le h2.le h1.le
   obtain ⟨c, hc⟩ := S.regular _ valuationLtOne
-  have hc1 : S.finsuppStrictBound (algebraMap K F c) = 1 := by
+  have hc1 : S.baseValuation (algebraMap K F c) = 1 := by
     have e2 : algebraMap K F c = algebraMapMvPolynomial_3 D b mvPolynomialInProof i0 j0Impl - (algebraMapMvPolynomial_3 D b mvPolynomialInProof i0 j0Impl - algebraMap K F c) := by ring
-    rw [e2, Valuation.map_sub_eq_of_lt_left S.finsuppStrictBound (by rw [g0Impl]; exact hc), g0Impl]
+    rw [e2, Valuation.map_sub_eq_of_lt_left S.baseValuation (by rw [g0Impl]; exact hc), g0Impl]
   have hcnImpl : ‖c‖ = 1 := by
     have a := (hN c 1).1 (by rw [hc1, map_one, map_one])
     have b' := (hN 1 c).1 (by rw [hc1, map_one, map_one])
     simp at a b'
     exact le_antisymm a b'
-  have spanIdentity_13 : MaxMvPolynomialCondition D b mvPolynomialInProof c S.finsuppStrictBound := by
+  have spanIdentity_13 : MaxMvPolynomialCondition D b mvPolynomialInProof c S.baseValuation := by
     intro i j hi hj hmi hmjImpl
-    have h2 := mvPolynomialLtOne_8 D S.finsuppStrictBound S.δ0 s s0 hR0Impl hL0Impl hk hi hj hi0Impl hj0 hmi hmjImpl hCoeffNeMemSupportIff hExpBound_24
-    calc S.finsuppStrictBound (algebraMapMvPolynomial_3 D b mvPolynomialInProof i j - algebraMap K F c)
-        = S.finsuppStrictBound ((algebraMapMvPolynomial_3 D b mvPolynomialInProof i j - algebraMapMvPolynomial_3 D b mvPolynomialInProof i0 j0Impl) + (algebraMapMvPolynomial_3 D b mvPolynomialInProof i0 j0Impl - algebraMap K F c)) := by ring_nf
-      _ ≤ max _ _ := S.finsuppStrictBound.map_add _ _
+    have h2 := mvPolynomialLtOne_8 D S.baseValuation S.δ0 s s0 hR0Impl hL0Impl hk hi hj hi0Impl hj0 hmi hmjImpl hCoeffNeMemSupportIff hExpBound_24
+    calc S.baseValuation (algebraMapMvPolynomial_3 D b mvPolynomialInProof i j - algebraMap K F c)
+        = S.baseValuation ((algebraMapMvPolynomial_3 D b mvPolynomialInProof i j - algebraMapMvPolynomial_3 D b mvPolynomialInProof i0 j0Impl) + (algebraMapMvPolynomial_3 D b mvPolynomialInProof i0 j0Impl - algebraMap K F c)) := by ring_nf
+      _ ≤ max _ _ := S.baseValuation.map_add _ _
       _ < 1 := max_lt h2 hc
   refine ⟨c, hcnImpl, spanIdentity_13, fun d i j hi hj hmi hmjImpl => ?_⟩
   obtain ⟨u1, primrecGtUnpair⟩ := up d i j hi hj hmi hmjImpl

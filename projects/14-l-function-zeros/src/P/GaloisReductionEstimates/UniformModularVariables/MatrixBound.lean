@@ -58,26 +58,26 @@ end Cone
 section DerivationParCondition
 variable {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] {Γ : Type}
 
-private theorem matrixIdentity_1130 {B : FamElimInrDepNilData} {Z : MixedSampleSpace → Γ} {α β : W.M.F} (hα : RadialMetricAction.IdealIndRenameBindData (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) α)
-    (hβ : RadialMetricAction.IdealIndRenameBindData (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) β) (hαβ : RadialMetricAction.IdealIndRenameBindData (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) (α ⊞₂ β)) :
+private theorem matrixIdentity_1130 {B : RenamedBlock} {Z : MixedSampleSpace → Γ} {α β : W.M.F} (hα : RadialMetricAction.ConePairingsCancelAt (entropyFiltration W Z) (B.smulNegCoordinateFiltration W) α)
+    (hβ : RadialMetricAction.ConePairingsCancelAt (entropyFiltration W Z) (B.smulNegCoordinateFiltration W) β) (hαβ : RadialMetricAction.ConePairingsCancelAt (entropyFiltration W Z) (B.smulNegCoordinateFiltration W) (α ⊞₂ β)) :
     conePairing (α ⊞₂ β) (entropyFiltration W Z) = conePairing α (entropyFiltration W Z) + conePairing β (entropyFiltration W Z) := by
   have h1 := matrixBound (entropyFiltration W Z) α β
-  have h2 := matrixBound (B.existsCharZeroIsAlgClosed W) α β
-  unfold RadialMetricAction.IdealIndRenameBindData at hα hβ hαβ
+  have h2 := matrixBound (B.smulNegCoordinateFiltration W) α β
+  unfold RadialMetricAction.ConePairingsCancelAt at hα hβ hαβ
   rw [matrixIdentity_462 (entropyFiltration W Z) α, matrixIdentity_462 (entropyFiltration W Z) β, matrixIdentity_462 (entropyFiltration W Z) (α ⊞₂ β)] at h1
-  rw [matrixIdentity_462 (B.existsCharZeroIsAlgClosed W) α, matrixIdentity_462 (B.existsCharZeroIsAlgClosed W) β, matrixIdentity_462 (B.existsCharZeroIsAlgClosed W) (α ⊞₂ β)] at h2
+  rw [matrixIdentity_462 (B.smulNegCoordinateFiltration W) α, matrixIdentity_462 (B.smulNegCoordinateFiltration W) β, matrixIdentity_462 (B.smulNegCoordinateFiltration W) (α ⊞₂ β)] at h2
   linarith
 
 private theorem submoduleMatrix_7 {Z : MixedSampleSpace → Γ} {y : W.M.F} (hy : IsFixedByStabilizer Z y) (t : ℝ≥0) : IsFixedByStabilizer Z (t • y) :=
   fun g hg => by rw [smul_comm, hy g hg]
 
-private theorem isSaturatedTopSubringEq {B : FamElimInrDepNilData} {Z : MixedSampleSpace → Γ} (hB : B.Is Z) (hZImpl : Loc Z) {α β : W.M.F}
-    (hα : RadialMetricAction.IdealIndRenameBindData (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) α) (hβ : RadialMetricAction.IdealIndRenameBindData (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) β) (t : ℝ≥0) :
+private theorem isSaturatedTopSubringEq {B : RenamedBlock} {Z : MixedSampleSpace → Γ} (hB : B.Is Z) (hZImpl : Loc Z) {α β : W.M.F}
+    (hα : RadialMetricAction.ConePairingsCancelAt (entropyFiltration W Z) (B.smulNegCoordinateFiltration W) α) (hβ : RadialMetricAction.ConePairingsCancelAt (entropyFiltration W Z) (B.smulNegCoordinateFiltration W) β) (t : ℝ≥0) :
     (α ⊞₂ β) ⊞₂ t • entropyFiltration W Z = α ⊞₂ (β ⊞₂ t • entropyFiltration W Z) := by
   set F := entropyFiltration W Z
-  have hF : RadialMetricAction.IdealIndRenameBindData F (B.existsCharZeroIsAlgClosed W) F := ProfileConeEstimates.topSubring hB (submoduleMatrix_3 hZImpl)
+  have hF : RadialMetricAction.ConePairingsCancelAt F (B.smulNegCoordinateFiltration W) F := ProfileConeEstimates.topSubring hB (submoduleMatrix_3 hZImpl)
   have hαβ := ProfileConeEstimates.addBound_48 hB hZImpl hα hβ
-  have hBGtIdentity : RadialMetricAction.IdealIndRenameBindData F (B.existsCharZeroIsAlgClosed W) (β ⊞₂ t • F) := ProfileConeEstimates.addBound_48 hB hZImpl hβ (ProfileConeEstimates.topSubring hB (submoduleMatrix_7 (submoduleMatrix_3 hZImpl) t))
+  have hBGtIdentity : RadialMetricAction.ConePairingsCancelAt F (B.smulNegCoordinateFiltration W) (β ⊞₂ t • F) := ProfileConeEstimates.addBound_48 hB hZImpl hβ (ProfileConeEstimates.topSubring hB (submoduleMatrix_7 (submoduleMatrix_3 hZImpl) t))
   have e1 := matrixIdentity_1130 hα hβ hαβ
   have idealInProof_5 : radius ((α ⊞₂ β) ⊞₂ t • F) ^ 2 = radius α ^ 2 + radius β ^ 2 + 2 * conePairing α β + (t : ℝ) ^ 2 * radius F ^ 2 +
       2 * t * (conePairing α F + conePairing β F) := by
@@ -114,7 +114,7 @@ private theorem distSmulHgEq (g : mixedRenamingGroup) (x : W.M.F) : radius (g �
     _ = dist x 0 := _root_.dist_smul g x 0
 
 theorem matrixBound_208 (hW : ZeroFreeHalfPlane.IooCondition) {b : σ → ℕ → ℝ → ℝ≥0} (hb : ∀ α, ZeroFreeHalfPlane.MeasurableCondition n (b α))
-    {K : ℝ≥0} (hValueEqZero_18 : ∀ α i, ∀ μ ∈ windowRange p, b α i μ ≤ K) {h : (MixedSampleSpace → σ → ZMod (p ^ n)) → W.M.F} (hh : Eqv h)
+    {K : ℝ≥0} (argumentInProof_421 : ∀ α i, ∀ μ ∈ windowRange p, b α i μ ≤ K) {h : (MixedSampleSpace → σ → ZMod (p ^ n)) → W.M.F} (hh : Eqv h)
     {δ : ℝ} (hδ : 0 ≤ δ) (hl₁ : DistSubmoduleCondition δ (ZeroFreeHalfPlane.Cone.lNeCard S n b) h) (hl₂ : DistSubmoduleCondition δ h fun E => K • entropyFiltration W E)
     (h₀ : ∀ E : MixedSampleSpace → σ → ZMod (p ^ n), IsUniformLocal E → radius (polynomialIff (h E)) ≤ δ)
     {E : MixedSampleSpace → σ → ZMod (p ^ n)} (hE : IsUniformLocal E) :

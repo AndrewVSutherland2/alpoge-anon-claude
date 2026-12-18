@@ -84,7 +84,7 @@ theorem selGt (f : ∀ J, ι J → ι' J) : MatrixDerivationCondition σ fun J =
 
 theorem matrixGt_11 : MatrixDerivationCondition σ fun J => (0 : Matrix (ι J) (ι' J) ℚ) := filterUpwardsAtTop fun J k i => by simp
 
-theorem MatrixDerivationCondition.existsCharZeroIsAlgClosed {g : ∀ J, Matrix (ι J) (ι' J) ℚ} (h : MatrixDerivationCondition σ g) : MatrixDerivationCondition σ fun J => -g J :=
+theorem MatrixDerivationCondition.neg {g : ∀ J, Matrix (ι J) (ι' J) ℚ} (h : MatrixDerivationCondition σ g) : MatrixDerivationCondition σ fun J => -g J :=
   fun ε hε => (h ε hε).mono fun J hJImpl k i => by simpa using hJImpl k i
 
 theorem MatrixDerivationCondition.matrixGt_20 {g : ∀ J, Matrix (ι J) (ι' J) ℚ} {g' : ∀ J, Matrix (κ J) (ι' J) ℚ} (h : MatrixDerivationCondition σ g)

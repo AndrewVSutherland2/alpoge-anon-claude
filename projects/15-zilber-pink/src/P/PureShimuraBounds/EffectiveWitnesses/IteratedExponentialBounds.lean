@@ -65,7 +65,7 @@ theorem mvPowerSeriesDegree (pts : FamIsAlgClosedCondition) : MvPowerSeriesDegre
     (fun i => .subringLinearMap h (aevalIff_2 _ _ (A 4 R) _ _ X (show 65536 ≤ _ by omega) (by rw [Fintype.card_fin]; omega) h (fun j => (congrArg (TrdegGeneralTypeCondition X) (f.pt.1 _)).mp (hf j 0 (by simp)))
       (pts D C s K N g R fd b c smImpl n υ primrecGtEncode efImpl x) i) (Function.iterate_add_apply _ 1 4 R).ge)
     (fun j ν l => .subringLinearMap (b := 1) h ((pow_one X).symm ▸ hf j ν (by omega)) (by omega)) i ν (by omega)).matrixAckMembership h (by omega)
-theorem sumEqZero_11 (s : submoduleInProof_7) (d R : ℕ) (b : IsLarge R) (smImpl : MatrixDerivationCondition s.s.L R) (X : ℝ) (W : MatrixMvPolynomialCondition s.s.N (MvPowerSeries (Fin d) ℂ)) (h : 2 ≤ X)
+theorem sumEqZero_11 (s : submoduleInProof_7) (d R : ℕ) (b : IsLarge R) (smImpl : Small s.s.L R) (X : ℝ) (W : MatrixMvPolynomialCondition s.s.N (MvPowerSeries (Fin d) ℂ)) (h : 2 ≤ X)
     (u : ∀ i (ν : _ →₀ ℕ), ν.degree ≤ 3 → TrdegGeneralTypeCondition X ((W i).coeff ν)) : (∀ i j, TrdegGeneralTypeCondition (X ^ A 1 R) (M₁ W i j)) ∧ ∀ i j, TrdegGeneralTypeCondition (X ^ A 1 R) (M₂ W i j) := by
   have b' : 65536 ≤ R := b
   obtain ⟨r1, r2, addBound⟩ := hAuxBnd b

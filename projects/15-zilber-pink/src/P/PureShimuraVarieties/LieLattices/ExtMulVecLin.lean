@@ -32,7 +32,7 @@ def SubmoduleValuationSubringCondition : Prop := ∀ D, Top.CastAddCondition D �
 def ContainsSpecialLinearCardCondition_2 : Prop := ∀ D, PlaceValuationIdentityCondition D → ∃ c : ℕ, ∀ x δ N, D.Hom D δ → MvPolynomialIsHomogeneousCondition_2 N δ → x ∈ D.X → (∀ y ∈ D.X, aevalIff_2 δ y = y ↔ y = x) →
   ∃ k, (S.C D).subalgebraInProof k x ∧ Module.finrank ℚ k ≤ (N + 2) ^ c ∧ (S.C D).DerivationMvPolynomialCondition k x ((N + 2) ^ c)
 def SubalgebraValuationPrimesCondition : Prop := ∀ D, PlaceValuationIdentityCondition D → ∃ c : ℕ, ∀ y k η U t x (B : ℕ), (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η → D.valuationPrimes U y →
-  D.MatrixSubmoduleCondition U B → CoreConditionGeneralPosition D U → x ∈ D.submoduleSubmodule (D.cenImpl U) y → IntermediateFieldMatrixSubmoduleData D (D.cenImpl U) t x → |t ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ t| ≤ B →
+  D.MatrixSubmoduleCondition U B → CoreConditionGeneralPosition D U → x ∈ D.submoduleSubmodule (D.cenImpl U) y → IntermediateFieldMatrixSubmoduleData D (D.cenImpl U) t x → |t ⬝ᵥ killingMatrix D.L ℤ *ᵥ t| ≤ B →
   let X : ℝ := (Module.finrank ℚ k + η + B + 2) ^ c
   ∃ k', k ≤ k' ∧ (Module.finrank ℚ k' : ℝ) ≤ X ∧ (S.C D).subalgebraInProof k' x ∧ (S.C D).DerivationMvPolynomialCondition k' x X ∧ ∀ σ u u', (∀ a ∈ k', σ a = a) →
     (S.C D).SrcTgtCoreConditionToRData σ y y u → (S.C D).SrcTgtCoreConditionToRData σ x x u' → ∀ N : ℕ, 0 < N → ∀ a, zeroLocusGt a ∈ U → ∀ i, (N : ℤ) ∣ ((u N - u' N) *ᵥ a) i
@@ -45,7 +45,7 @@ structure Ext : Prop where
   selImpl : MatrixSubmoduleCondition_3 ∧ SubalgebraFinrankCondition_2 S ∧ MinimalValuationPrimesCondition S ∧ Top.MatrixLieCondition
   prodEqZero : MulFinTwoEtaFinTwoTheory.TopPrimeCondition ∧ ToMonoidHomUnderTheory.PrimeTopCondition S ∧ PadicFrobenius.BoxSubmoduleCondition S ∧ MulFinTwoEtaFinTwoTheory.SubalgebraSubmoduleCondition S ∧ MulFinTwoEtaFinTwoTheory.TopPrimeCondition_2 S ∧ NumberFieldPrimeCondition S
   w : InvariantKernel.EtaleCoordinatesCondition S ∧ InvariantKernel.IsAlgClosedAlgCondition ∧ InvariantKernel.submoduleInProof_11 ∧ InvariantKernel.SpanCondition
-  ar : NumberFieldDifferentiableOnCondition ∧ EqvSymCondition ∧ SubalgebraNumberFieldCondition S ∧ SubMembershipValuationCondition S ∧ StdSingleCondition ∧ ContinuousUncurryCondition ∧ DerivationCondition ∧ PrimeValuationPrimesCondition
+  ar : UniformZeroFreeStrip ∧ ChebotarevBound ∧ SubalgebraNumberFieldCondition S ∧ SubMembershipValuationCondition S ∧ StdSingleCondition ∧ ContinuousUncurryCondition ∧ DerivationCondition ∧ PrimeValuationPrimesCondition
 
 section
 variable {l : ℕ} [Fact l.Prime] {D : Dt}
@@ -102,7 +102,7 @@ def algebraMapIdentity_3 (U : CoeffConstantZeroCondition D.n) (t : MatrixMvPolyn
 structure subgroupInProof_4 (y : MatrixMvPolynomialCondition D.n ℝ) (U : CoeffConstantZeroCondition D.n) (t : MatrixMvPolynomialCondition D.n ℤ) (B : ℕ) : Prop where
   evalInProof_2 : PushLamCondition D U y ∧ ∃ N ≤ B, D.MatrixSubmoduleCondition (aevalIdentity_2 D U) N
   fullEqSingle : IntermediateFieldMatrixSubmoduleData D (D.cenImpl U) t y ∧ (∀ i, |t i| ≤ B) ∧ ∀ a ∈ algebraMapIdentity_3 D U t, ∀ b, ad D.L ℚ (zeroLocusGt t) *ᵥ b = 0 → ad D.L ℚ a *ᵥ b = 0
-def MatrixOverCondition (U : CoeffConstantZeroCondition D.n) (e : FlipCondition D.n ℂ) : Prop := e * e = e ∧ eᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * e ∧ Minimal (fun V : Submodule ℂ _ =>
+def MatrixOverCondition (U : CoeffConstantZeroCondition D.n) (e : FlipCondition D.n ℂ) : Prop := e * e = e ∧ eᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * e ∧ Minimal (fun V : Submodule ℂ _ =>
   V ≠ ⊥ ∧ V ≤ integralBound (aevalIdentity_2 D U) ∧ ∀ a ∈ aevalIdentity_2 D U, ∀ b ∈ V, matrixInProof_8 (ad D.L ℚ a) *ᵥ b ∈ V) (LinearMap.range e.mulVecLin)
 structure DimFinrankCondition (y : MatrixMvPolynomialCondition D.n ℝ) (U : CoeffConstantZeroCondition D.n) (t : MatrixMvPolynomialCondition D.n ℤ) (E : ℕ) (x : MatrixMvPolynomialCondition D.n ℝ) (𝔱 : CoeffConstantZeroCondition D.n) (δ : FlipCondition D.n ℚ) : Prop where
   tor : D.IntegralIdentityLogCondition 𝔱 x ∧ D.cenImpl 𝔱 = 𝔱 ∧ ∀ a, a ∈ 𝔱 ↔ δ *ᵥ a = a

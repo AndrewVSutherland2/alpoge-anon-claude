@@ -100,7 +100,7 @@ theorem iicRexp_belowHsupp_le (w : PairMemDomUpperData L) (sc : UltrafilterTends
     (hQ : ∀ n : ℕ, D.Q n = Fintype.card F / D.CutOutInWeightContainsSpecial n)
     (hBc : ∀ n : ℕ, (D.Bc n : ℝ) ≤ Cc * D.CutOutInWeightContainsSpecial n)
     (hgx : ∀ n t k, D.g n t k ≤ n) (depInProof_135 : (naturalInProof_56 : ℝ) * η + η ≤ β)
-    (hβ : 0 < β) (hM : (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) * (Real.log x / β + 1) ≤ M) (hAevalEqZero : M ≤ x)
+    (hβ : 0 < β) (hM : (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) * (Real.log x / β + 1) ≤ M) (argumentInProof_403 : M ≤ x)
     (conjInProof_2 : M ≤ Fintype.card F)
     (hcountImpl : M * (Fintype.card F : ℝ) ^ 2 * (1 + Cc) * (2 * Real.log x * x ^ a' + 1) ≤ x ^ reprInProof)
     (hT : M * (Fintype.card F : ℝ) ^ 2 * (1 + Cc) * x ^ a' ≤ sc.T)
@@ -204,7 +204,7 @@ theorem iicRexp_belowHsupp_le (w : PairMemDomUpperData L) (sc : UltrafilterTends
   have hCardEqBy_57 : (Fintype.card (NumCarrier D num) : ℝ) ≤ x ^ reprInProof := by linarith
   have hCardEqBy_98 : (Fintype.card (NumCarrier_2 D num) : ℝ) ≤ x ^ reprInProof := by
     have intermediateFieldIndepConditionMap := mul_le_mul_of_nonneg_right hM1 (sq_nonneg (Fintype.card F : ℝ))
-    have subNeZero := mul_nonneg (mul_nonneg hM0Impl (sq_nonneg (Fintype.card F : ℝ))) hCc
+    have argumentInProof_440 := mul_nonneg (mul_nonneg hM0Impl (sq_nonneg (Fintype.card F : ℝ))) hCc
     linarith
   have hN : (Fintype.card (NumCarrier D num) : ℝ) ≤ sc.T := by
     have := le_mul_of_one_le_right hP0 hxa
@@ -302,7 +302,7 @@ theorem iicRexp_belowHsupp_le (w : PairMemDomUpperData L) (sc : UltrafilterTends
     have := mul_le_mul_of_nonneg_right h2 hη.le
     linarith [hok.logPos]
   have hAddLePow_3 := carrierInProof_34 (NumCarrier D num) (NumCarrier_2 D num) (numCarrierNum_2 D (⇑e) num) hCardEqBy_57 hCardEqBy_98
-    (fun b => le_trans (Nat.cast_le.2 (univLeCard_21 D (⇑e) num b)) (hCardEqHbound.trans hAevalEqZero))
+    (fun b => le_trans (Nat.cast_le.2 (univLeCard_21 D (⇑e) num b)) (hCardEqHbound.trans argumentInProof_403))
     (fun n => start n.1) (fun n => num n.1) (numCarrierNum L D num lab naturalInProof_56)
     (fun n τ j => numBoundInProof_4 L D hok num lab n τ j) (fun n => hNumIdentity_6 n.1) hAevalIdentity_16
     (fun n => hstart n.1)

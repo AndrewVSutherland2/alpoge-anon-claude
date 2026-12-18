@@ -104,16 +104,16 @@ theorem analyticAtSubring {F : ℕ → ℕ} (g : submoduleCompletion F) (fl : Pu
       exact mulVec_zero _))⟩, fun y k => by rwa [add_zero, show matrixInProof_4 1 *ᵥ y = y from adjoinIff y]⟩
   have valuationLtIsAlgebraic := (hk _ _ _ _ _ _ _ _ I₃).1 _ _ _ m' 1 1 I' (PureShimuraBounds.M.AndMaxSizeTheory.sq1Impl I'.sz.1.1) (by rw [map_one])
   have cm := (hk _ _ _ _ _ _ _ _ I).2
-  obtain ⟨⟨addBound, ⟨w, w1Impl, -, finsuppStrictBound, w2Impl, -, submoduleExpSym⟩, -⟩, i₃, i', s₃, s'⟩ := And.intro (nm.nm D 3 R B expLeNorm) (And.intro I₃.is (And.intro I'.is
+  obtain ⟨⟨addBound, ⟨w, w1Impl, -, argumentInProof_399, w2Impl, -, submoduleExpSym⟩, -⟩, i₃, i', s₃, s'⟩ := And.intro (nm.nm D 3 R B expLeNorm) (And.intro I₃.is (And.intro I'.is
     (And.intro I₃.sz.2.2.2.1 I'.sz.2.2.2.1)))
   clear I I₃ I' q
   generalize S.C D = C at *
   obtain ⟨A', l', natAbsInProof_2, al⟩ := (b1Impl T' D D o' 1 C m₃ ⟨d, h⟩ i₃).2.2.2.2 M p0 t0
   obtain ⟨_, _, c₃⟩ := valuationSubringGt_2 polynomialMvPolynomial h i₃
   obtain ⟨A₃, l₃⟩ := existsSubMembershipMat (D' := D) o 1 3
-  have := polynomialMvPolynomial T D D o 1 C M m 3 w ⟨d, h⟩ p0 t0 is three_pos dvd_rfl ⟨finsuppStrictBound, fun j f => ⟨submoduleExpSym j f, fun ⟨P, a, b⟩ =>
+  have := polynomialMvPolynomial T D D o 1 C M m 3 w ⟨d, h⟩ p0 t0 is three_pos dvd_rfl ⟨argumentInProof_399, fun j f => ⟨submoduleExpSym j f, fun ⟨P, a, b⟩ =>
     AutomorphicForms.IntermediateFieldAdjoinCondition.subringInProof_61 fl (GaloisActionOnPoints.K.subringGtMvPolynomial w2Impl a) b⟩⟩ A₃ l₃
-  obtain ⟨w, rfl⟩ := Nat.exists_eq_add_one.2 finsuppStrictBound
+  obtain ⟨w, rfl⟩ := Nat.exists_eq_add_one.2 argumentInProof_399
   obtain ⟨a, singleIdentity⟩ := Nat.exists_eq_add_one.2 T.kpos
   have a1 := (singleIdentity.ge.trans ms.1.2.2.2.2.1).trans (g.auxTerm R)
   rw [singleIdentity] at this

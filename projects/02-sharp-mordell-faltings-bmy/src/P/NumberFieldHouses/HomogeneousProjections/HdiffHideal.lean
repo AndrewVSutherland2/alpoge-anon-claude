@@ -118,30 +118,30 @@ theorem isWeightedHomogeneous_6 {R σ : Type} [CommRing R] {w : σ → ℕ} {φ 
   simpa [smul_eq_mul] using hφ.pow n
 
 theorem hdiffHideal_2 : PrimeCharPCondition_117 := by
-  intro p _ K _ _ a N δ finsuppStrictBound w1Impl Q Δ h10Impl isWeightedHomogeneous_41 h11Impl ha hN hg hw1 hEvalEqZero hw0 isWeightedHomogeneous_36 hQ hΔ hmem
-  obtain ⟨hlinImpl, haddImpl, hdiff, hideal_2⟩ := h10Impl p K (MatrixDetCondition K) (derivationInProof_12 p K) (derivationInProof_12 p K finsuppStrictBound) finsuppStrictBound w1Impl hg rfl hw1
-  have hMvPolynomialEqZero_2 : (proj p (derivationInProof_12 p K) (derivationInProof_12 p K finsuppStrictBound) finsuppStrictBound (Q ^ submoduleInProof_26 a N)).IsWeightedHomogeneous (mvPolynomialEval a p) (p * algebraMapNeZero a N) := by
-    have hHrEqHw : finsuppStrictBound.IsWeightedHomogeneous (mvPolynomialEval a p) (a * (N - 1) + a) := by
+  intro p _ K _ _ a N δ argumentInProof_399 w1Impl Q Δ h10Impl isWeightedHomogeneous_41 h11Impl ha hN hg hw1 argumentInProof_411 hw0 isWeightedHomogeneous_36 hQ hΔ hmem
+  obtain ⟨hlinImpl, haddImpl, hdiff, hideal_2⟩ := h10Impl p K (MatrixDetCondition K) (derivationInProof_12 p K) (derivationInProof_12 p K argumentInProof_399) argumentInProof_399 w1Impl hg rfl hw1
+  have argumentInProof_415 : (proj p (derivationInProof_12 p K) (derivationInProof_12 p K argumentInProof_399) argumentInProof_399 (Q ^ submoduleInProof_26 a N)).IsWeightedHomogeneous (mvPolynomialEval a p) (p * algebraMapNeZero a N) := by
+    have hHrEqHw : argumentInProof_399.IsWeightedHomogeneous (mvPolynomialEval a p) (a * (N - 1) + a) := by
       have e : a * (N - 1) + a = a * N := by
         obtain ⟨M, rfl⟩ : ∃ M, N = M + 1 := ⟨N - 1, by omega⟩
         rw [Nat.add_sub_cancel]
         ring
       rw [e]
       exact hw0
-    have hValueEqZero_21 := (isWeightedHomogeneousIff_3 (mvPolynomialEval a p) _ _).2 hEvalEqZero
+    have hValueEqZero_21 := (isWeightedHomogeneousIff_3 (mvPolynomialEval a p) _ _).2 argumentInProof_411
     have hRename := (isWeightedHomogeneousIff_3 (mvPolynomialEval a p) _ _).2 hHrEqHw
     rw [Nat.cast_add] at hRename
     have hAevalNePoint := (isWeightedHomogeneousIff_3 (mvPolynomialEval a p) _ _).2 (isWeightedHomogeneous_6 hQ (submoduleInProof_26 a N))
-    have h := isWeightedHomogeneous_41 p K a _ _ _ finsuppStrictBound _ hValueEqZero_21 hRename hAevalNePoint
+    have h := isWeightedHomogeneous_41 p K a _ _ _ argumentInProof_399 _ hValueEqZero_21 hRename hAevalNePoint
     have e : ((submoduleInProof_26 a N * arithmeticInProof_3 p a N : ℕ) : ℤ) + 2 * p * ((a * (N - 1) : ℕ) : ℤ) = ((p * algebraMapNeZero a N : ℕ) : ℤ) := by
       rw [← submoduleEqMul_7 p a N hN]
       push_cast
       ring
     rw [e] at h
     exact (isWeightedHomogeneousIff_3 (mvPolynomialEval a p) _ _).1 h
-  have logHeightLeFinrank : ∀ ξ : Fin 3 × Fin 2 → K, eval ξ finsuppStrictBound = 0 →
-      eval ξ (proj p (derivationInProof_12 p K) (derivationInProof_12 p K finsuppStrictBound) finsuppStrictBound (Q ^ submoduleInProof_26 a N)) =
-        eval ξ (derivationInProof_12 p K finsuppStrictBound) ^ (2 * p) * eval ξ Q ^ submoduleInProof_26 a N := by
+  have logHeightLeFinrank : ∀ ξ : Fin 3 × Fin 2 → K, eval ξ argumentInProof_399 = 0 →
+      eval ξ (proj p (derivationInProof_12 p K) (derivationInProof_12 p K argumentInProof_399) argumentInProof_399 (Q ^ submoduleInProof_26 a N)) =
+        eval ξ (derivationInProof_12 p K argumentInProof_399) ^ (2 * p) * eval ξ Q ^ submoduleInProof_26 a N := by
     intro ξ hξ
     obtain ⟨r, hr⟩ := Ideal.mem_span_singleton'.1 (hdiff (Q ^ submoduleInProof_26 a N))
     have h := congrArg (eval ξ) hr
@@ -149,26 +149,26 @@ theorem hdiffHideal_2 : PrimeCharPCondition_117 := by
     exact sub_eq_zero.1 h.symm
   obtain ⟨α, z, hz, hMaxIdentity_4⟩ := Ideal.mem_span_insert.1 hmem
   have hRenameSubmodule : (mvPolynomialInProof_77 K (rename ![(0 : Fin 3), 2] Δ) ^ p * Q) ^ submoduleInProof_26 a N -
-      (α * X ((0 : Fin 3), (0 : Fin 2)) ^ (arithmeticInProof_3 p a N + k1Impl p N)) ^ submoduleInProof_26 a N ∈ Ideal.span {finsuppStrictBound, w1Impl} := by
+      (α * X ((0 : Fin 3), (0 : Fin 2)) ^ (arithmeticInProof_3 p a N + k1Impl p N)) ^ submoduleInProof_26 a N ∈ Ideal.span {argumentInProof_399, w1Impl} := by
     rw [← Ideal.Quotient.eq, hMaxIdentity_4]
     simp only [map_pow, map_add, (Ideal.Quotient.eq_zero_iff_mem).2 hz, add_zero]
   obtain ⟨E, E', hIndepIdentity_2⟩ := Ideal.mem_span_pair.1 hRenameSubmodule
   have hc : derivationInProof_12 p K (mvPolynomialInProof_77 K (rename ![(0 : Fin 3), 2] Δ) ^ (p * submoduleInProof_26 a N)) = 0 := by
     rw [Derivation.leibniz_pow, renameEqZero_6, smul_zero, smul_zero]
-  have hkeyImpl : mvPolynomialInProof_77 K (rename ![(0 : Fin 3), 2] Δ) ^ (p * submoduleInProof_26 a N) * proj p (derivationInProof_12 p K) (derivationInProof_12 p K finsuppStrictBound) finsuppStrictBound (Q ^ submoduleInProof_26 a N) =
-      X ((0 : Fin 3), (0 : Fin 2)) ^ ((arithmeticInProof_3 p a N + k1Impl p N) * submoduleInProof_26 a N) * proj p (derivationInProof_12 p K) (derivationInProof_12 p K finsuppStrictBound) finsuppStrictBound (α ^ submoduleInProof_26 a N) +
-        (proj p (derivationInProof_12 p K) (derivationInProof_12 p K finsuppStrictBound) finsuppStrictBound (finsuppStrictBound * E) + proj p (derivationInProof_12 p K) (derivationInProof_12 p K finsuppStrictBound) finsuppStrictBound (w1Impl * E')) := by
+  have hkeyImpl : mvPolynomialInProof_77 K (rename ![(0 : Fin 3), 2] Δ) ^ (p * submoduleInProof_26 a N) * proj p (derivationInProof_12 p K) (derivationInProof_12 p K argumentInProof_399) argumentInProof_399 (Q ^ submoduleInProof_26 a N) =
+      X ((0 : Fin 3), (0 : Fin 2)) ^ ((arithmeticInProof_3 p a N + k1Impl p N) * submoduleInProof_26 a N) * proj p (derivationInProof_12 p K) (derivationInProof_12 p K argumentInProof_399) argumentInProof_399 (α ^ submoduleInProof_26 a N) +
+        (proj p (derivationInProof_12 p K) (derivationInProof_12 p K argumentInProof_399) argumentInProof_399 (argumentInProof_399 * E) + proj p (derivationInProof_12 p K) (derivationInProof_12 p K argumentInProof_399) argumentInProof_399 (w1Impl * E')) := by
     rw [← hlinImpl _ _ hc]
     have e : mvPolynomialInProof_77 K (rename ![(0 : Fin 3), 2] Δ) ^ (p * submoduleInProof_26 a N) * Q ^ submoduleInProof_26 a N =
-        X ((0 : Fin 3), (0 : Fin 2)) ^ ((arithmeticInProof_3 p a N + k1Impl p N) * submoduleInProof_26 a N) * α ^ submoduleInProof_26 a N + (finsuppStrictBound * E + w1Impl * E') := by
+        X ((0 : Fin 3), (0 : Fin 2)) ^ ((arithmeticInProof_3 p a N + k1Impl p N) * submoduleInProof_26 a N) * α ^ submoduleInProof_26 a N + (argumentInProof_399 * E + w1Impl * E') := by
       rw [pow_mul, ← mul_pow, pow_mul]
       linear_combination -hIndepIdentity_2
     rw [e, haddImpl, haddImpl, hlinImpl _ _ (powEqZero_41 p K _)]
   have hle := addLeSubmodule_5 p a N ha hN
-  have hmemI : mvPolynomialInProof_77 K (rename ![(0 : Fin 3), 2] Δ) ^ (p * submoduleInProof_26 a N) * proj p (derivationInProof_12 p K) (derivationInProof_12 p K finsuppStrictBound) finsuppStrictBound (Q ^ submoduleInProof_26 a N) ∈
-      Ideal.span (Set.range ![X ((0 : Fin 3), (0 : Fin 2)) ^ (p * (algebraMapNeZero a N + 1)), finsuppStrictBound ^ p, w1Impl]) := by
-    have hsub : Ideal.span {finsuppStrictBound ^ p, w1Impl} ≤
-        Ideal.span (Set.range ![X ((0 : Fin 3), (0 : Fin 2)) ^ (p * (algebraMapNeZero a N + 1)), finsuppStrictBound ^ p, w1Impl]) := by
+  have hmemI : mvPolynomialInProof_77 K (rename ![(0 : Fin 3), 2] Δ) ^ (p * submoduleInProof_26 a N) * proj p (derivationInProof_12 p K) (derivationInProof_12 p K argumentInProof_399) argumentInProof_399 (Q ^ submoduleInProof_26 a N) ∈
+      Ideal.span (Set.range ![X ((0 : Fin 3), (0 : Fin 2)) ^ (p * (algebraMapNeZero a N + 1)), argumentInProof_399 ^ p, w1Impl]) := by
+    have hsub : Ideal.span {argumentInProof_399 ^ p, w1Impl} ≤
+        Ideal.span (Set.range ![X ((0 : Fin 3), (0 : Fin 2)) ^ (p * (algebraMapNeZero a N + 1)), argumentInProof_399 ^ p, w1Impl]) := by
       refine Ideal.span_le.2 ?_
       rintro x (rfl | rfl)
       · exact Ideal.subset_span ⟨1, rfl⟩
@@ -177,7 +177,7 @@ theorem hdiffHideal_2 : PrimeCharPCondition_117 := by
     refine Ideal.add_mem _ ?_ (Ideal.add_mem _ (hsub (hideal_2 E).1) (hsub (hideal_2 E').2))
     rw [← Nat.add_sub_cancel' hle, pow_add, mul_assoc]
     exact Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨0, rfl⟩)
-  have submoduleSpanInProof_54 : ∀ i, (![X ((0 : Fin 3), (0 : Fin 2)) ^ (p * (algebraMapNeZero a N + 1)), finsuppStrictBound ^ p, w1Impl] i).IsWeightedHomogeneous (mvPolynomialEval a p)
+  have submoduleSpanInProof_54 : ∀ i, (![X ((0 : Fin 3), (0 : Fin 2)) ^ (p * (algebraMapNeZero a N + 1)), argumentInProof_399 ^ p, w1Impl] i).IsWeightedHomogeneous (mvPolynomialEval a p)
       (![p * (algebraMapNeZero a N + 1), p * (a * N), p * (a * N)] i) := by
     intro i
     fin_cases i
@@ -186,14 +186,14 @@ theorem hdiffHideal_2 : PrimeCharPCondition_117 := by
       simpa [mvPolynomialEval, submoduleExpSym] using h
     · exact isWeightedHomogeneous_6 hw0 p
     · exact isWeightedHomogeneous_36
-  have hPe : (mvPolynomialInProof_77 K (rename ![(0 : Fin 3), 2] Δ) ^ (p * submoduleInProof_26 a N) * proj p (derivationInProof_12 p K) (derivationInProof_12 p K finsuppStrictBound) finsuppStrictBound (Q ^ submoduleInProof_26 a N)).IsWeightedHomogeneous
+  have hPe : (mvPolynomialInProof_77 K (rename ![(0 : Fin 3), 2] Δ) ^ (p * submoduleInProof_26 a N) * proj p (derivationInProof_12 p K) (derivationInProof_12 p K argumentInProof_399) argumentInProof_399 (Q ^ submoduleInProof_26 a N)).IsWeightedHomogeneous
       (mvPolynomialEval a p) (p * (submoduleInProof_26 a N * δ + algebraMapNeZero a N)) := by
-    have h := (isWeightedHomogeneous_6 (renameIsWeightedHomogeneous_2 p K a hΔ) (p * submoduleInProof_26 a N)).mul hMvPolynomialEqZero_2
+    have h := (isWeightedHomogeneous_6 (renameIsWeightedHomogeneous_2 p K a hΔ) (p * submoduleInProof_26 a N)).mul argumentInProof_415
     have e : p * (submoduleInProof_26 a N * δ + algebraMapNeZero a N) = p * submoduleInProof_26 a N * δ + p * algebraMapNeZero a N := by ring
     rw [e]
     exact h
   obtain ⟨c, hc, algebraMapInProof_149⟩ := h11Impl K (mvPolynomialEval a p) _ _ _ _ submoduleSpanInProof_54 hPe hmemI
-  refine ⟨proj p (derivationInProof_12 p K) (derivationInProof_12 p K finsuppStrictBound) finsuppStrictBound (Q ^ submoduleInProof_26 a N), c 0, c 1, c 2, hMvPolynomialEqZero_2, logHeightLeFinrank, ?_, (algebraMapInProof_149 0).1, (algebraMapInProof_149 1).1,
+  refine ⟨proj p (derivationInProof_12 p K) (derivationInProof_12 p K argumentInProof_399) argumentInProof_399 (Q ^ submoduleInProof_26 a N), c 0, c 1, c 2, argumentInProof_415, logHeightLeFinrank, ?_, (algebraMapInProof_149 0).1, (algebraMapInProof_149 1).1,
     (algebraMapInProof_149 2).1⟩
   rw [hc, Fin.sum_univ_three]
   rfl

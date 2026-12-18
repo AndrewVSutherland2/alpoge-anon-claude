@@ -163,7 +163,7 @@ theorem locEqSubmoduleZMod_2 {E₁ E₂ : MixedSampleSpace → ZMod (p ^ (j + 1)
   have hcard : Fintype.card (ExportDependsOnTheory.SizeCarrier_2 {coordIndex N k'}) = N :=
     ExportDependsOnTheory.cardEqQ (by omega) k'
   let e := Fintype.equivOfCardEq hcard
-  have hSubmoduleSizeIdentity_5 : (FamElimInrDepNilData.cardLeMul {coordIndex N k'}).Is fun ω => e (submoduleSize {coordIndex N k'} ω) :=
+  have hSubmoduleSizeIdentity_5 : (RenamedBlock.ofFinset {coordIndex N k'}).Is fun ω => e (submoduleSize {coordIndex N k'} ω) :=
     ExportDependsOnTheory.setoidIff.2 (by rw [← setoidIdentity {coordIndex N k'}]; ext ω ω'; exact e.injective.eq_iff)
   have hXLeExp : IsUniformLocal fun ω => e (submoduleSize {coordIndex N k'} ω) := ExportDependsOnTheory.injInjective hSubmoduleSizeIdentity_5 hcard
   obtain ⟨g, hMulMemDep, -⟩ := ExportDependsOnTheory.locEqMove (Finset.disjoint_singleton_left.2 hn)
@@ -209,7 +209,7 @@ theorem labIdentity_5 {q y : PrimePowerFiltrationRule W (j + 1)} (hq : Eqv q) (h
 
 variable [W.IsDense]
 
-theorem depDependsOn {x : PrimePowerFiltrationRule W (j + 1)} (hx : Eqv x) (g : stableGLModPow p j) : (matrixZModSubgroupZMod evenEmbedding g 0).subalgebraMvPolynomial W
+theorem depDependsOn {x : PrimePowerFiltrationRule W (j + 1)} (hx : Eqv x) (g : stableGLModPow p j) : (matrixZModSubgroupZMod evenEmbedding g 0).InvSmulStepsMemDisjointStepClosure W
     (x (evenForm (column g 1))) := by
   have hq := powBoundInProof_21 p j
   have hvImpl : moveVar (stableGLToRenaming (p ^ (j + 1)) evenEmbedding g)⁻¹ (evenForm (column g 1)) = evenForm (column (1 : stableGLModPow p j) 1) := by
@@ -218,7 +218,7 @@ theorem depDependsOn {x : PrimePowerFiltrationRule W (j + 1)} (hx : Eqv x) (g : 
     show (g⁻¹ * g).1 (basisVec 1) = basisVec 1
     rw [inv_mul_cancel]
     rfl
-  change StepIntegrableCondition W {coordIndex (p ^ (j + 1)) (evenEmbedding 0)} ((stableGLToRenaming (p ^ (j + 1)) evenEmbedding g)⁻¹ • x (evenForm (column g 1)))
+  change StepsMemDisjointStepClosure W {coordIndex (p ^ (j + 1)) (evenEmbedding 0)} ((stableGLToRenaming (p ^ (j + 1)) evenEmbedding g)⁻¹ • x (evenForm (column g 1)))
   rw [hx _ _ (submoduleZModFinrankIdentity_6 g 1), hvImpl]
   have hl : RenamingDisjointCondition {coordIndex (p ^ (j + 1)) (evenEmbedding 1)} (x (evenForm (column (1 : stableGLModPow p j) 1))) :=
     IsFixedByStabilizer.renamingZIdentity (Eqv.aevalEqU hx (submoduleZModFinrankIdentity_6 1 1))
@@ -226,9 +226,9 @@ theorem depDependsOn {x : PrimePowerFiltrationRule W (j + 1)} (hx : Eqv x) (g : 
   refine RenamingDisjointCondition.existsMvPolynomialAeval hl (Finset.disjoint_singleton.2 fun h => ?_)
   exact absurd (congrArg Prod.snd h) (by change 2 * 0 ≠ 2 * 1; omega)
 
-theorem SubmoduleDependsOnCondition.existsMvPolynomialAeval {y : W.M.F} (hy : SubmoduleDependsOnCondition p j y) (i : ℕ) : (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).subalgebraMvPolynomial W y := by
+theorem SubmoduleDependsOnCondition.existsMvPolynomialAeval {y : W.M.F} (hy : SubmoduleDependsOnCondition p j y) (i : ℕ) : (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).InvSmulStepsMemDisjointStepClosure W y := by
   obtain ⟨I, hI, hA⟩ := hy
-  change StepIntegrableCondition W {coordIndex (p ^ (j + 1)) (evenEmbedding i)} ((stableGLToRenaming (p ^ (j + 1)) evenEmbedding 1)⁻¹ • y)
+  change StepsMemDisjointStepClosure W {coordIndex (p ^ (j + 1)) (evenEmbedding i)} ((stableGLToRenaming (p ^ (j + 1)) evenEmbedding 1)⁻¹ • y)
   rw [map_one, inv_one, one_smul]
   exact RenamingDisjointCondition.existsMvPolynomialAeval hI (Finset.disjoint_singleton_left.2 (hA _))
 

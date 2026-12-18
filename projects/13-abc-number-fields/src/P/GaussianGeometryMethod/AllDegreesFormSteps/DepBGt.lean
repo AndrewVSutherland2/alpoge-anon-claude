@@ -272,7 +272,7 @@ variable {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [Dec
   {dep : ι → ℕ} {τ : ι → ℝ≥0}
 
 private theorem depGe (hR : ArithmeticCondition_7) (hF : DepMatrixDepCondition) {a : DepPrimesMatrixDepData K dep τ} (hK : K.LamLowDepData)
-    (V : a.DepSubMembershipFinDepData) {g : subgroupEquiv} {z : ι → K.C → ℤ} {s t : FamElimInrDepNilData dep → ℝ≥0} (hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1)
+    (V : a.DepSubMembershipFinDepData) {g : mixedRenamingGroup} {z : ι → K.C → ℤ} {s t : FamElimInrDepNilData dep → ℝ≥0} (hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1)
     (hoff : subalgebraMvPolynomial (submoduleInProof_21 g a.F) (eNNRealIdentity (matrixDep_3 K dep z) a.F) K.π) :
     K.subsemiringMvPolynomial a.F (matrixDep_4 K dep z) (((1 : ℕ) : ℝ≥0) • G.wt dep s t) (g • V.x s t) ((1 : ℕ) * K.erImpl 52)
       90 1 := by
@@ -287,7 +287,7 @@ private theorem depGe (hR : ArithmeticCondition_7) (hF : DepMatrixDepCondition) 
   simpa using h₂
 
 private theorem stepSpecialisesElim (hS : DepCondition_7) {a : DepPrimesMatrixDepData K dep τ} (hK : K.LamLowDepData)
-    (depInProof_133 : DepTauCardDepData K dep τ) (V : a.DepSubMembershipFinDepData) {g : subgroupEquiv} {z : ι → K.C → ℤ} {s t : FamElimInrDepNilData dep → ℝ≥0} (l : ℤ)
+    (depInProof_133 : DepTauCardDepData K dep τ) (V : a.DepSubMembershipFinDepData) {g : mixedRenamingGroup} {z : ι → K.C → ℤ} {s t : FamElimInrDepNilData dep → ℝ≥0} (l : ℤ)
     (hw : DepCondition_2 s t)
     (h : K.subsemiringMvPolynomial a.F (matrixDep_4 K dep z) (((1 : ℕ) : ℝ≥0) • G.wt dep s t) (g • V.x s t)
       ((1 : ℕ) * K.erImpl 52) 90 1) :
@@ -299,7 +299,7 @@ private theorem stepSpecialisesElim (hS : DepCondition_7) {a : DepPrimesMatrixDe
 
 theorem depSubgroupEquiv : DepConditionCondition_21 := by
   intro hR hF hP hS hO A n ι _ _ K dep τ a hK depInProof_133 V
-  have existsMatrixFull : ∀ (g : subgroupEquiv) z s t (l : ℤ), DepCondition_2 s t →
+  have existsMatrixFull : ∀ (g : mixedRenamingGroup) z s t (l : ℤ), DepCondition_2 s t →
       subalgebraMvPolynomial (submoduleInProof_21 g a.F) (eNNRealIdentity (matrixDep_3 K dep z) a.F) K.π →
       a.submoduleInProof_47 (A.cardPos_2 g ((V.x s t).step l)) (specialisesElim K z s t l) (1 / (K.Q : ℝ) ^ 32) 3 ∧
       (s ≤ t → a.submoduleInProof_47 (A.cardPos_2 g ((V.x s t).step l)) (specialisesElim K 0 s t l) (1 / (K.Q : ℝ) ^ 32) 3) := by

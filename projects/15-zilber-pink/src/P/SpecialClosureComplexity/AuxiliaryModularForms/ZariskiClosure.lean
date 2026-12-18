@@ -211,7 +211,7 @@ theorem arithmeticActionMembership_16 (inlInr_2 : 0 < N') (ir : D.MvPolynomialEv
   exact ⟨r q, r1 q, fun x u => (s u).2.2⟩
 omit c
 
-theorem isBoundedAtImInftyGtModularForm (ch : MonodromyFramework.BasisDifferentiableCondition) (boundedDegreePolynomial : SubringBaseCondition) (subringInProof_18 : CharZeroFamCondition_2) (al : CharZeroFamCondition) (fpImpl : TorCondition) (xEqZero : H.EqZeroOfAbsDerivLeMulAbsSelfOfEqTheory.BaseConditionClosedCondition) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition)
+theorem isBoundedAtImInftyGtModularForm (ch : MonodromyFramework.BasisDifferentiableCondition) (boundedDegreePolynomial : SubringBaseCondition) (subringInProof_18 : CharZeroFamCondition_2) (al : CharZeroFamCondition) (fpImpl : TorCondition) (argumentInProof_444 : H.EqZeroOfAbsDerivLeMulAbsSelfOfEqTheory.BaseConditionClosedCondition) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition)
     (fkImpl : F.IsCompactRelBoundCondition) (valuationLePow : GaloisActionOnPoints.ExistsPowMemOfRelIndexNeZeroNeOrEqTheory.AnalyticOnNhdMetricCondition) (ta : PrimeCoprimeCondition_2) (bu : NormedFieldSubmonoidCondition) (id : ContainsSpecialLinearCardCondition) : NatAbsCondition_2 := by
   intro D l _ M ε s M3Impl cp d pl y j W ge mvPolynomialInProof_9 my toExtInProof
   obtain ⟨c, -⟩ := ch D
@@ -237,7 +237,7 @@ theorem isBoundedAtImInftyGtModularForm (ch : MonodromyFramework.BasisDifferenti
     fun B b ir m le α ⟨j', W', p, q, r⟩ => (arithmeticActionMembership_16 cn c (inlInr_2 _) ir m (le.trans hFibIdentity) (comapIdentity_6 subsemiringDep_6) (impSubset p.1) fun x u =>
       Set.mem_of_eq_of_mem (nIdentity_2 x) (yMemZariskiClosure (hFibIdentity (le u)) (q.ge (le u)))).imp fun γ e => ⟨e.1, fun x u =>
         r ⟨_, e.2 x u, by rw [mulIdentity_18, arithmeticActionIdentity_13, show matrixInProof_4 1 *ᵥ x = x from nIdentity_2 x]⟩⟩
-  obtain ⟨B, h, U, b1Impl, b2Impl, b3Impl, b4Impl, ir, phiInProof, Γ, -, 𝓡, st, idealSpan, cardIdentityEqZero⟩ := xEqZero D _ _ θ 𝒯 (inlInr_2 _) onePoint_2 hB W hW
+  obtain ⟨B, h, U, b1Impl, b2Impl, b3Impl, b4Impl, ir, phiInProof, Γ, -, 𝓡, st, idealSpan, cardIdentityEqZero⟩ := argumentInProof_444 D _ _ θ 𝒯 (inlInr_2 _) onePoint_2 hB W hW
   obtain ⟨-, -, b, submoduleInProof_8, -⟩ := b4Impl _ b3Impl.choose_spec.1 b3Impl.choose_spec.2
   obtain ⟨t, sub, lc⟩ := phiInProof b submoduleInProof_8
   have mvPolynomialBound_3 := b1Impl.trans hFibIdentity

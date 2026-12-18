@@ -252,7 +252,7 @@ theorem hstepHsize_4 (hJImpl : NumberFieldEtalePointTangentFrames_3) (hS : Numbe
       left
       have hiTImpl : i ∉ T := by
         rw [hT, Finset.mem_map]; rintro ⟨b, -, hb'⟩; exact hi ⟨b, hb'⟩
-      have rEqZero : aeval (Sum.elim (algebraMap ℚ K' ∘ c') x') (rename (Sum.map j id) (matrixCard 𝓛 i)) = 0 := by
+      have argumentInProof_438 : aeval (Sum.elim (algebraMap ℚ K' ∘ c') x') (rename (Sum.map j id) (matrixCard 𝓛 i)) = 0 := by
         rw [aeval_rename]
         have heq : Sum.elim (algebraMap ℚ K' ∘ c') x' ∘ Sum.map j id = Sum.elim (algebraMap ℚ K' ∘ 𝓛.c) x' := by
           funext l; rcases l with k | l
@@ -261,7 +261,7 @@ theorem hstepHsize_4 (hJImpl : NumberFieldEtalePointTangentFrames_3) (hS : Numbe
         rw [heq]; exact hzeroImpl i hiTImpl
       have hgen : evalDerivation (algebraMap ℚ K' ∘ c') (x' ∘ vEqAlgebraicIndependent 𝓛) sumSubtypeAddSumSubtype
           (domainGtForm B A₂ (rename (Sum.map j id) (matrixCard 𝓛 i))) = 0 := by
-        rw [mvPolynomialIdentity_73 _ _ _ _ _ _ hB0, hgenericImage, rEqZero, mul_zero]
+        rw [mvPolynomialIdentity_73 _ _ _ _ _ _ hB0, hgenericImage, argumentInProof_438, mul_zero]
       have h := algebraMapEqZero_22 c' hAlgebraicIndependentIdentity_2 hmonImpl hminImpl hPolynomialGtAlgebraMap hgen t' θ hAlgebraMapIdentity_22
       rw [totalDegreeIdentity_6 _ _ _ _ _ _ hBuImpl, hAlgebraMapGt] at h
       exact (hBuImpl.pow _).mul_right_eq_zero.1 h

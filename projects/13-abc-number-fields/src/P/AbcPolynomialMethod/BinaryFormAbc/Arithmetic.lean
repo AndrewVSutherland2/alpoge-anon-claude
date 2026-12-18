@@ -141,13 +141,13 @@ theorem arithmeticInProof_133 : NumberFieldFractionalIdealCondition → Arithmet
     exact Finset.prod_pos fun j _ => by rw [map_pow]; exact pow_pos (hm0 j) _
   have hNeEqDistinct : m' ≠ ⊥ := by rw [ne_eq, ← Ideal.absNorm_eq_zero_iff]; omega
   have hLogEqBy_116 : Real.log (Ideal.absNorm m' : ℝ) ≤ (r : ℝ) ^ 4 * (finrank ℚ F * logInProof_25 F) := by
-    have differentiableOnEqExp : Real.log (Ideal.absNorm m' : ℝ) = ∑ j,
+    have argumentInProof_397 : Real.log (Ideal.absNorm m' : ℝ) = ∑ j,
         (ex r j : ℝ) * Real.log (Ideal.absNorm (m j) : ℝ) := by
       rw [idealInProof_79, map_prod]
       push_cast
       rw [Real.log_prod (fun j _ => by rw [map_pow]; exact_mod_cast (pow_pos (hm0 j) _).ne')]
       simp only [map_pow, Nat.cast_pow, Real.log_pow]
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     calc ∑ j, (ex r j : ℝ) * Real.log (Ideal.absNorm (m j) : ℝ)
         ≤ ∑ j, (ex r j : ℝ) * (finrank ℚ F * logInProof_25 F) :=
           Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left (hmdImpl j) (Nat.cast_nonneg _)

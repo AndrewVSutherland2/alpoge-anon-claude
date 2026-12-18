@@ -216,7 +216,7 @@ theorem hLdefSubmoduleZMod : FactorialOrderCondition_2 := by
     · simp at hf
     · rfl
   set l : 𝓞 F := aevalNeIdeal f.1 a b with hl
-  have hAlgebraMapNeZero : l ≠ 0 := hb.eq.2 f.1
+  have argumentInProof_405 : l ≠ 0 := hb.eq.2 f.1
   obtain ⟨-, -, hValueNonneg_26, hθ⟩ := hb.mem
   have hPosLog_2 : varLocalHeight l ≤ θ := hb.le.2 f.1
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
@@ -236,8 +236,8 @@ theorem hLdefSubmoduleZMod : FactorialOrderCondition_2 := by
           have h1 := (hS v hvImpl).2.2
           have h2 : y v ≤ f.e * y v := Nat.le_mul_of_pos_left _ he1
           exact_mod_cast h2.trans h1
-      _ ≤ Real.log (Ideal.absNorm (Ideal.span {l})) := valuationIdentityLeLog S hAlgebraMapNeZero
-      _ ≤ finrank ℚ F * varLocalHeight l := logLeMax_2 hAlgebraMapNeZero
+      _ ≤ Real.log (Ideal.absNorm (Ideal.span {l})) := valuationIdentityLeLog S argumentInProof_405
+      _ ≤ finrank ℚ F * varLocalHeight l := logLeMax_2 argumentInProof_405
       _ ≤ finrank ℚ F * θ := mul_le_mul_of_nonneg_left hPosLog_2 hd.le
   choose c hc using fun (v : HeightOneSpectrum (𝓞 F)) (k : ℕ) => cMemAsIdeal v k
   have hIdealDistinct_15 : Ideal.span {Δ} ≠ ⊥ := by rwa [Ne, Ideal.span_singleton_eq_bot]
@@ -316,8 +316,8 @@ theorem hLdefSubmoduleZMod : FactorialOrderCondition_2 := by
   have hValuationIdentityIdentity_32 : ∀ v ∉ S, valuationIdentity v Δ + f.e * valuationIdentity v Y ≤ valuationIdentity v n := fun v hvImpl => by
     have := (orderIffIdeal v hn0Impl _).1 (hExpIdentity_24 v hvImpl _ (asIdealDvdIdeal_3 v hPowNeMulNeZero_4))
     rwa [orderIdentity_2 v hValueNonneg_26 hPowNePowNeZero_17, orderIdentity_3 v hY0Impl] at this
-  have hdivImpl : Y ^ f.e ∣ n * l := xDvdZ hPowNePowNeZero_17 (mul_ne_zero hn0Impl hAlgebraMapNeZero) fun v => by
-    rw [orderIdentity_3 v hY0Impl, orderIdentity_2 v hn0Impl hAlgebraMapNeZero]
+  have hdivImpl : Y ^ f.e ∣ n * l := xDvdZ hPowNePowNeZero_17 (mul_ne_zero hn0Impl argumentInProof_405) fun v => by
+    rw [orderIdentity_3 v hY0Impl, orderIdentity_2 v hn0Impl argumentInProof_405]
     by_cases hvImpl : v ∈ S
     · rw [hValuationIdentityIdentity_7 v hvImpl]
       have := (hS v hvImpl).2.2
@@ -330,10 +330,10 @@ theorem hLdefSubmoduleZMod : FactorialOrderCondition_2 := by
   have hE0 : E ≠ 0 := by
     rintro rfl
     rw [mul_zero] at hE
-    exact mul_ne_zero hn0Impl hAlgebraMapNeZero hE
+    exact mul_ne_zero hn0Impl argumentInProof_405 hE
   have hEord : ∀ v, valuationIdentity v n + valuationIdentity v l = f.e * valuationIdentity v Y + valuationIdentity v E := fun v => by
     have := congrArg (valuationIdentity v) hE
-    rwa [orderIdentity_2 v hn0Impl hAlgebraMapNeZero, orderIdentity_2 v hPowNePowNeZero_17 hE0, orderIdentity_3 v hY0Impl] at this
+    rwa [orderIdentity_2 v hn0Impl argumentInProof_405, orderIdentity_2 v hPowNePowNeZero_17 hE0, orderIdentity_3 v hY0Impl] at this
   have hTotalDegreeLeE : Δ ∣ E := xDvdZ hValueNonneg_26 hE0 fun v => by
     have h1 := hEord v
     by_cases hvImpl : v ∈ S

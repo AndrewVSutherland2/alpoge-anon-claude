@@ -122,7 +122,7 @@ theorem famGt_4 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : ℝ) �
     AlgebraMapCondition_2 sc (fun α => c • p α) (FamImpl.smul c y) lo U (c * δ + (1 + c) * oneInProof sc 1) := by
   intro Q _ hQ hQl J'
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT.1
-  have differentiableOnEqExp : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
+  have argumentInProof_397 : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
   have J : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α) := fun α =>
     Classical.choice (hex Q hQ (fun α => ⟨(hQl α).1, by linarith [(hQl α).2]⟩) α)
   have h1 := actSmul (h Q hQ hQl J) c
@@ -153,7 +153,7 @@ theorem coefficientNormLeTrans_4 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.
     AlgebraMapCondition_2 sc (p + p') (add y y') lo U (δ + δ' + oneInProof sc 1) := by
   intro Q _ hQ hQl labOfApply
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT.1
-  have differentiableOnEqExp : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
+  have argumentInProof_397 : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
   have hMaxIdentity_14 : ∀ α, lo ≤ Real.log (Q α) ∧ Real.log (Q α) ≤ U + 30 * Real.log sc.T :=
     fun α => ⟨(hQl α).1, by linarith [(hQl α).2]⟩
   have J : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α) := fun α => Classical.choice (hex Q hQ hMaxIdentity_14 α).1

@@ -59,7 +59,7 @@ theorem derivationEqTop (cn : BasisAevalIdentityCondition) (tr : FlipClosedCondi
   exact ⟨(Finset.range (n + 1)).sup c, (), trivial, fun D ι X t a l b d => ⟨_, Finset.le_sup (Finset.mem_range.2 (Nat.lt_succ_of_le l)),
     hc _ D ι X t a rfl b d⟩⟩
 
-theorem subgroupEquiv_2 (h : γ ∈ D.subMembership 3) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((canonicalHeights D 3).1 γ).1 h).1
+theorem subgroupEquiv_2 (h : γ ∈ D.subMembership 3) : IsAut D.L D.y₀ γ := (((canonicalHeights D 3).1 γ).1 h).1
 theorem matrixEqIdealIdentity (γ : memPts D.n) : matrixInProof_4 (isAlgebraicIff γ) = idealIdentity ℝ γ := Matrix.ext fun _ _ => Rat.cast_intCast _
 theorem castRingHomMemSubgroup (withLpEqStar : SubsemiringDepCoprimeCondition) (s : IsStarProjectionCondition D) (h : γ ∈ D.subMembership 3) : idealIdentity ℝ γ ∈ subgroupInProof_4 D := by
   choose A hA using (((canonicalHeights D 3).1 γ).1 h).2
@@ -97,11 +97,11 @@ theorem matrixCondition_90 (kroneckerMapEqTrace : ModelClosedConditionCondition)
     exact pow_le_pow_left₀ (by positivity) (by linarith [Real.sqrt_le_one.2 (show derivLogDeriv D y x ≤ 1 from k.2.trans_eq (one_pow 2))]) c)⟩⟩
 theorem fin (h : y ∈ D.X) (r : ℝ) : {γ ∈ D.subMembership 3 | submoduleResidueField D r (arithmeticAction γ y) y}.Finite := by
   obtain ⟨C, C0, b⟩ := AutomorphicForms.P.existsArithmeticActionSqrtBound (D := D) L.lieInProof_3
-  obtain ⟨μ, _, valueNeZero_2, -, a⟩ := starIdentity h
+  obtain ⟨μ, _, argumentInProof_443, -, a⟩ := starIdentity h
   obtain ⟨R, hR⟩ := exists_nat_ge (C * ((1 + ‖y‖) * (1 + (‖y‖ + √(r ^ 2 / μ)))))
   refine ((Set.Finite.pi' fun _ => Set.Finite.pi' fun _ => Set.finite_Icc (-R : ℤ) R).preimage (f := fun γ : memPts D.n => γ.1)
     Units.val_injective.injOn).subset fun γ m i j => abs_le.1 ?_
-  have k := Real.le_sqrt_of_sq_le ((le_div_iff₀' valueNeZero_2).2 ((a _).1.trans m.2.2))
+  have k := Real.le_sqrt_of_sq_le ((le_div_iff₀' argumentInProof_443).2 ((a _).1.trans m.2.2))
   exact_mod_cast (b γ (subgroupEquiv_2 m.1) y h i j).trans (le_trans (by gcongr; linarith [norm_sub_norm_le (arithmeticAction γ y) y]) hR)
 theorem isIntegralDistinct {S B X k Z c₁ c a w b e : ℕ} (h : X + k + Z + 2 ≤ S) (l : c₁ ≤ c) (p : S ^ (c + (2 * a + 1) + (a + c + 4) * w + e) ≤ B) :
     (X + (2 ^ a * Z + c₁ * k ^ 2) + 2) ^ w ≤ B ∧ 2 ^ a * (2 ^ a * Z) ≤ B ∧ S ≤ B ∧ X + ((X + B + 2) ^ b + B) + 2 ≤ B ^ (2 * b + 3) := by

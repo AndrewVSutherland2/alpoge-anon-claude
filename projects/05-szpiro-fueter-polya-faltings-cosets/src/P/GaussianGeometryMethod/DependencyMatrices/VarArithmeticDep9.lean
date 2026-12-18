@@ -100,7 +100,7 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
   have isIntegralInProof_183 : (((K.Q ^ 13 : ℕ) : ℝ≥0) • x).shiftByNegFirstMoment = ((K.Q ^ 13 : ℕ) : ℝ≥0) • x.shiftByNegFirstMoment := L2Filtration.eqOrNeFieldSimpEq _ _
   rw [isIntegralInProof_183] at hdc
   have cN : (((K.Q ^ 13 : ℕ) : ℝ≥0) : ℝ) = (K.Q : ℝ) ^ 13 := by rw [NNReal.coe_natCast, Nat.cast_pow]
-  have differentiableOnEqExp : 0 < Real.log (q : ℕ) := Real.log_pos (by exact_mod_cast q.2.one_lt)
+  have argumentInProof_397 : 0 < Real.log (q : ℕ) := Real.log_pos (by exact_mod_cast q.2.one_lt)
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hg.pos
   have hu0 : 0 ≤ (m : ℝ) * Real.log (q : ℕ) := by positivity
   have hIntegrableIdentity : (m : ℝ) * Real.log (q : ℕ) ≤ K.L := hg.hi.trans (sub_le_self _ hK.logDetEqMax.1)
@@ -123,7 +123,7 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
       rw [RadialMetricAction.boxIdentity]
       refine ((A.pl q).integralIdentityIdentity _ _).1.trans_eq ?_
       rw [← negAddRevEq_2, dist_comm, RadialMetricAction.distIdentity_4, L2Filtration.eqOrNeFieldSimpEq, RadialMetricAction.valuationIdentity_3, NNReal.coe_natCast]
-    have h₁ := mul_le_mul_of_nonneg_left hd differentiableOnEqExp.le
+    have h₁ := mul_le_mul_of_nonneg_left hd argumentInProof_397.le
     have h₂ : (m : ℝ) * Real.log (q : ℕ) * radius (R.Θ ω).shiftByNegFirstMoment ≤ K.L * radius (R.Θ ω).shiftByNegFirstMoment :=
       mul_le_mul_of_nonneg_right hIntegrableIdentity (valueNonneg _)
     have h₃ := mul_le_mul_of_nonneg_left triImpl hL0Impl.le
@@ -180,7 +180,7 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
     have hValuationLeOne := valueNonneg v.shiftByNegFirstMoment
     have hSquarefreeIdentity_2 : Real.log (q : ℕ) * (radius v.shiftByNegFirstMoment * √(2 * contDiffAtEqFderiv q ((m : ℝ≥0) • R.Θ ω) ((m : ℝ≥0) • R.y₀))) ≤
         radius v.shiftByNegFirstMoment * (28 / 10 * (K.erImpl 11 * K.J)) := by
-      have h₁ := mul_le_mul_of_nonneg_left hsq (mul_nonneg differentiableOnEqExp.le hValuationLeOne)
+      have h₁ := mul_le_mul_of_nonneg_left hsq (mul_nonneg argumentInProof_397.le hValuationLeOne)
       have h₂ := mul_le_mul_of_nonneg_left hS2 hValuationLeOne
       calc Real.log (q : ℕ) * (radius v.shiftByNegFirstMoment * √(2 * contDiffAtEqFderiv q ((m : ℝ≥0) • R.Θ ω) ((m : ℝ≥0) • R.y₀)))
           = Real.log (q : ℕ) * radius v.shiftByNegFirstMoment * √(2 * contDiffAtEqFderiv q ((m : ℝ≥0) • R.Θ ω) ((m : ℝ≥0) • R.y₀)) := by ring
@@ -227,7 +227,7 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
       have h₃ : 0 ≤ K.erImpl 11 * K.J := by positivity
       linarith
     have hEImpl := mul_le_mul_of_nonneg_left hE hValuationLeOne
-    have subalgebraCoreCondition := mul_le_mul_of_nonneg_left g1 differentiableOnEqExp.le
+    have subalgebraCoreCondition := mul_le_mul_of_nonneg_left g1 argumentInProof_397.le
     have hIsIntegralEqBy_4 := mul_le_mul_of_nonneg_left hip hu0
     linarith
 

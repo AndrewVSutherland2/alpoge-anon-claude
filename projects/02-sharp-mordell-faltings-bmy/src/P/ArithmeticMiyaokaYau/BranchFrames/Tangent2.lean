@@ -198,7 +198,7 @@ def PrimeAlgebraicNumbersPadicAlgClMul : Prop := FilterCharZeroCondition fun I U
       IsNonarchimedean v → v (L.factorial : AlgebraicClosureCarrier) = 1 → ∀ w ∈ toNNRealIdentity n₀ n₁,
         CondSuccCondition v (X i) (fun j => φ i (b j)) w (fun j => Φ i (e w j)) (-Real.log (v M))
 
-def GenusBoxCondition : Prop := ∀ g n n₀ n₁ : ℕ, 2 ≤ g → 2 ≤ n₀ → 2 ≤ n₁ → ∃ (N : ℕ) (A : ℝ), 0 ≤ A ∧
+def ExistsBoundedFrame : Prop := ∀ g n n₀ n₁ : ℕ, 2 ≤ g → 2 ≤ n₀ → 2 ≤ n₁ → ∃ (N : ℕ) (A : ℝ), 0 ≤ A ∧
   NumberFieldCondition_6 n fun F K _ _ _ _ _ C => genusImpl AlgebraicClosureCarrier K = g → ∃ (L : ℕ) (X : Frame AlgebraicClosureCarrier K) (s : ℕ) (b : Fin s → AlgebraicClosureCarrier)
     (e : ∀ w, Fin (dim g w) → K), DistCondition g n₀ n₁ N L C.z X b e ∧ MatrixDerivationCondition C g n₀ n₁ N X b e A
 
@@ -262,12 +262,12 @@ def BoundedDegreeCondition_6 : Prop := UnivFilterCondition.ModelCondition → Su
 def MvPolynomialCardCarrierCondition : Prop := CardInjectiveSupportMonomialPrimes → UnivFilterCondition.ModelCondition → FrameConditionAdjoinCondition → mvPolynomialInProof_6
 def LiftCountCondition_2 : Prop := UnivFilterCondition.ModelCondition → FrameConditionAdjoinCondition → SubalgebraValuationSubringCondition → AlgOfSizeQuotOfSizeCondition
 def FamCondition : Prop := SpecialisationHeights.ModelCondition → UnivFilterCondition.ModelCondition → EvalAtPlaces → OnePointInjInjectiveData → SubfieldSubalgebraConditionCondition → SubalgebraValuationSubringCondition → PrimeAlgebraicNumbersPadicAlgClMul
-def InterCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → SpecialisationHeights.ModelCondition → UnivFilterCondition.ModelCondition → ForAllDataSubmoduleCondition → SubalgebraValuationSubringCondition → AlgOfSizeQuotOfSizeCondition → PrimeAlgebraicNumbersPadicAlgClMul → GenusBoxCondition
+def InterCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → SpecialisationHeights.ModelCondition → UnivFilterCondition.ModelCondition → ForAllDataSubmoduleCondition → SubalgebraValuationSubringCondition → AlgOfSizeQuotOfSizeCondition → PrimeAlgebraicNumbersPadicAlgClMul → ExistsBoundedFrame
 def DualCondition_4 : Prop := UnivFilterCondition.ModelCondition → OnePointInjInjectiveData → SubMatrixLowRelEqCases → CharZeroIsAlgClosedCondition_9
 def DistConditionCondition_2 : Prop := FrameDerivationCondition_3 → UnivFilterCondition.ModelCondition → EvalAtPlaces → OnePointInjInjectiveData → SubMatrixLowRelEqCases → SupportMonomialCondition
 def HeightTransferCondition_5 : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → UnivFilterCondition.ModelCondition → TangentImpl → PushAckBoundCondition → ValuationBoundUltrafilterCarrier → SubTranscendentalCondition → NumberFieldFinrankCondition_17 → mvPolynomialInProof_6 → CharZeroIsAlgClosedCondition_9 → SupportMonomialCondition →
   SubmoduleSubgroupEquivCondition
-def CoreCondition_3 : Prop := OddGenusConditionCondition → GenElimCondition → GenusBoxCondition → SubmoduleSubgroupEquivCondition → AlgebraMapCondition_5
+def CoreCondition_3 : Prop := OddGenusConditionCondition → GenElimCondition → ExistsBoundedFrame → SubmoduleSubgroupEquivCondition → AlgebraMapCondition_5
 def FrameConditionCondition_2 : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → FrameCondition_5 → AlgebraMapCondition_5 → DimCondition
 
 end Arithmetic.Parshin.BranchFrames

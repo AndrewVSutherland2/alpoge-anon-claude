@@ -115,7 +115,7 @@ private lemma icoIdentity_13 {G M : Type} [AddCommGroup G] [AddCommMonoid M] (T 
     (p l : ℕ) (hp : p.Prime) (hT : addOrderOf T = p) (hl : ¬ p ∣ l) (f : G → M) :
     ∑ k ∈ Finset.Ico 1 p, f (k • (l • T)) = ∑ k ∈ Finset.Ico 1 p, f (k • T) := by
   have : Fact p.Prime := ⟨hp⟩
-  have hAlgebraMapNeZero : (l : ZMod p) ≠ 0 := by
+  have argumentInProof_405 : (l : ZMod p) ≠ 0 := by
     rwa [Ne, ZMod.natCast_eq_zero_iff]
   have hvalImpl : ∀ n : ℕ, (n : ZMod p).val • T = n • T := by
     intro n
@@ -133,18 +133,18 @@ private lemma icoIdentity_13 {G M : Type} [AddCommGroup G] [AddCommMonoid M] (T 
   · intro k hk
     have hk' := (hmem k).mp hk
     rw [hmem, ZMod.natCast_zmod_val]
-    exact ⟨mul_ne_zero hk'.1 hAlgebraMapNeZero, ZMod.val_lt _⟩
+    exact ⟨mul_ne_zero hk'.1 argumentInProof_405, ZMod.val_lt _⟩
   · intro k hk
     have hk' := (hmem k).mp hk
     rw [hmem, ZMod.natCast_zmod_val]
-    exact ⟨mul_ne_zero hk'.1 (inv_ne_zero hAlgebraMapNeZero), ZMod.val_lt _⟩
+    exact ⟨mul_ne_zero hk'.1 (inv_ne_zero argumentInProof_405), ZMod.val_lt _⟩
   · intro k hk
     have hk' := (hmem k).mp hk
-    simp only [ZMod.natCast_zmod_val, mul_assoc, mul_inv_cancel₀ hAlgebraMapNeZero, mul_one, ZMod.val_natCast]
+    simp only [ZMod.natCast_zmod_val, mul_assoc, mul_inv_cancel₀ argumentInProof_405, mul_one, ZMod.val_natCast]
     exact Nat.mod_eq_of_lt hk'.2
   · intro k hk
     have hk' := (hmem k).mp hk
-    simp only [ZMod.natCast_zmod_val, mul_assoc, inv_mul_cancel₀ hAlgebraMapNeZero, mul_one, ZMod.val_natCast]
+    simp only [ZMod.natCast_zmod_val, mul_assoc, inv_mul_cancel₀ argumentInProof_405, mul_one, ZMod.val_natCast]
     exact Nat.mod_eq_of_lt hk'.2
   · intro k _
     rw [show ((k : ZMod p) * l) = ((k * l : ℕ) : ZMod p) by push_cast; rfl, hvalImpl, mul_smul]

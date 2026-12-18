@@ -22,7 +22,7 @@ def GateCondition (D j s : ℕ) (f : (ι → submoduleInProof_6 l) → submodule
 def ElimCondition_6 (g : (ι → submoduleInProof_6 l) → submoduleInProof_6 l) : Prop := ∃ r : Option ι, ∀ x, g x = r.elim 0 x
 
 omit [Val] in
-lemma ElimCondition_6.existsArithmeticAbelianHeights (i : ι) : ElimCondition_6 fun x : ι → submoduleInProof_6 l => x i := ⟨some i, fun _ => rfl⟩
+lemma ElimCondition_6.proj (i : ι) : ElimCondition_6 fun x : ι → submoduleInProof_6 l => x i := ⟨some i, fun _ => rfl⟩
 omit [Val] in
 lemma ElimCondition_6.opt (o : Option κ) (r : κ → ι) : ElimCondition_6 fun x : ι → submoduleInProof_6 l => o.elim 0 fun k => x (r k) :=
   ⟨o.map r, fun _ => by cases o <;> rfl⟩

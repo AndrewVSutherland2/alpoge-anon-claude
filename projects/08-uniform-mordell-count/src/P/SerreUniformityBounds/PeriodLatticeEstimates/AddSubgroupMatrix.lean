@@ -49,16 +49,16 @@ lemma overNotMemW [Fact p.Prime] {A : Set (Matrix (Fin 2) (Fin 2) (ZMod p))} (hA
   · refine ⟨!![1, 0; 0, 0], fun ⟨s, t, hst⟩ => ?_⟩
     have mulIdentity_22 := congr_fun (congr_fun hst 0) 0
     have hPermIdentity := congr_fun (congr_fun hst 0) 1
-    have subNeZero := congr_fun (congr_fun hst 1) 0
+    have argumentInProof_440 := congr_fun (congr_fun hst 1) 0
     have e11 := congr_fun (congr_fun hst 1) 1
-    simp at mulIdentity_22 hPermIdentity subNeZero e11
+    simp at mulIdentity_22 hPermIdentity argumentInProof_440 e11
     rw [trace_fin_two] at htrImpl
     by_cases ht : t = 0
     · subst ht
       simp at mulIdentity_22 e11
       exact one_ne_zero (mulIdentity_22.trans e11.symm)
     · have h01Impl : J 0 1 = 0 := by simpa [ht] using hPermIdentity
-      have h10Impl : J 1 0 = 0 := by simpa [ht] using subNeZero
+      have h10Impl : J 1 0 = 0 := by simpa [ht] using argumentInProof_440
       apply hdetImpl (J 0 0)
       rw [det_fin_two, h01Impl, h10Impl]
       linear_combination J 0 0 * htrImpl

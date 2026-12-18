@@ -17,7 +17,7 @@ theorem arithmeticExplicitInequalities_5_agree :
     @EllipticPrimitiveDivisors.arithmeticExplicitInequalities_5 = @Arithmetic.PolynomialAbcCorollaries.ExplicitInequalitiesImpl.arithmeticExplicitInequalities_5 := rfl
 
 theorem explicitInequalities_11_agree :
-    @EllipticPrimitiveDivisors.explicitInequalities_11 = @Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.explicitInequalities_11 := rfl
+    @EllipticPrimitiveDivisors.explicitInequalities_11 = @Arithmetic.AckermannBounds.PolynomialValueApplications.explicitInequalities_11 := rfl
 
 theorem IsScalingMinimal_agree :
     @EllipticPrimitiveDivisors.IsScalingMinimal = @Corollaries.IsScalingMinimal := rfl
@@ -111,6 +111,6 @@ theorem theoremProved : EllipticPrimitiveDivisors.Statement := by
   unfold EllipticPrimitiveDivisors.Statement
   rw [EllipticPrimitiveDivisorBound_agree, primitiveDivisorThreshold_agree, integerConstant_agree,
     explicitInequalities_11_agree]
-  exact Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.exists_ellipticPrimitiveDivisor
+  exact Arithmetic.AckermannBounds.ExplicitConsequences.exists_ellipticPrimitiveDivisor
 
 end EllipticPrimitiveDivisorsProof

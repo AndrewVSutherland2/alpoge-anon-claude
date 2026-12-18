@@ -60,10 +60,10 @@ theorem coeffConditionFam_5 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ul
   obtain ⟨σ, hRoots_5⟩ : ∃ σ : ℝ, σ = 3 * Θ ^ 2 := ⟨_, rfl⟩
   have hσ : 1 ≤ σ := by rw [hRoots_5]; nlinarith only [hΘ]
   have hPowIdentity_13 : (κ : ℝ) * (m + 1) * Real.log (3 * (A + 1)) ≤ σ ^ 2 := by
-    have hAlgebraMapNeZero : 0 ≤ Real.log (3 * (A + 1)) := Real.log_nonneg (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log (3 * (A + 1)) := Real.log_nonneg (by linarith)
     have e1 : (κ : ℝ) * (m + 1) ≤ Θ * (2 * Θ) := mul_le_mul hκ (by linarith) (by positivity) (by positivity)
     have e2 : (κ : ℝ) * (m + 1) * Real.log (3 * (A + 1)) ≤ Θ * (2 * Θ) * (4 * Θ ^ 2) :=
-      mul_le_mul e1 hLogIdentity_5 hAlgebraMapNeZero (by positivity)
+      mul_le_mul e1 hLogIdentity_5 argumentInProof_405 (by positivity)
     have e3Impl : Θ * (2 * Θ) * (4 * Θ ^ 2) ≤ σ ^ 2 := by rw [hRoots_5]; nlinarith only [pow_pos hFrameIdentity_4 4]
     linarith
   have he0 : 0 < (sc.T)⁻¹ := inv_pos.mpr hT0Impl

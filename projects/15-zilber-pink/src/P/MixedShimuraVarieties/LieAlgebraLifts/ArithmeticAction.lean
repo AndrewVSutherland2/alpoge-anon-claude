@@ -157,7 +157,7 @@ theorem AlgebraicNumbersMatrixIntermediate.arithmeticActionImpl {β : submoduleA
   rw [← (l2Impl g).1, h.ofRealIdentity _ t, h.ofRealIdentity _ (SiegelModularVarieties.colIdentityMemValuationSubring.arithmeticActionMembership l2Impl β t), inv_eq_right_inv i, mul_smul_comm, a', smul_mul_assoc, mul_assoc, i,
     mul_one] at this
   exact h.injectiveRangeInclusion (smul_right_injective _ two_ne_zero this)
-theorem AlgebraicNumbersMatrixIntermediate.existsIsAlgebraic (β : submoduleAddSubmonoid g) : ∃ γ : memPts D.n, ArithmeticActionCondition_2 D.L D.y₀ γ ∧ subgroupInProof b β.1 γ.1 := by
+theorem AlgebraicNumbersMatrixIntermediate.existsIsAlgebraic (β : submoduleAddSubmonoid g) : ∃ γ : memPts D.n, IsAut D.L D.y₀ γ ∧ subgroupInProof b β.1 γ.1 := by
   obtain ⟨u, a⟩ := h.exceptionalInProof_3 β
   obtain ⟨u', a'⟩ := h.exceptionalInProof_3 β⁻¹
   let γ : memPts D.n := ⟨u, u', subgroupInProof.toPIdentity h.inj (mul_one 1) (mulEqOne_16 β ▸ a.mul a') .ackMembership,
@@ -169,7 +169,7 @@ theorem AlgebraicNumbersMatrixIntermediate.existsIsAlgebraic (β : submoduleAddS
   · obtain ⟨τ, t, rfl⟩ := h.bij.2.2 m
     have t' := SiegelModularVarieties.colIdentityMemValuationSubring.arithmeticActionMembership l2Impl β⁻¹ t
     exact ⟨_, h.bij.1 t', by rw [← h.arithmeticActionImpl l2Impl (γ := γ) a t', SiegelModularVarieties.colIdentityMemValuationSubring.arithmeticActionIdentity_2 l2Impl β t]⟩
-theorem AlgebraicNumbersMatrixIntermediate.xIdentity_6 (l1 : ComplexStructureFacts) {γ : memPts D.n} (a : ArithmeticActionCondition_2 D.L D.y₀ γ) : ∃ β : submoduleAddSubmonoid g, subgroupInProof b β.1 γ.1 :=
+theorem AlgebraicNumbersMatrixIntermediate.xIdentity_6 (l1 : ComplexStructureFacts) {γ : memPts D.n} (a : IsAut D.L D.y₀ γ) : ∃ β : submoduleAddSubmonoid g, subgroupInProof b β.1 γ.1 :=
   (h.subgroupEquiv_2 l1 l2Impl a).imp fun β q x => injectiveInProof_6 (by
     rw [SiegelModularVarieties.colIdentityMemValuationSubring.mulIdentity_12, SiegelModularVarieties.colIdentityMemValuationSubring.mulIdentity_12, derivationEqRangeInclusion, derivationEqRangeInclusion, ← q]
     exact congrArg (fun y => rangeInclusion ℚ b y * _) (funext fun i => ((Int.castRingHom ℚ).map_mulVec γ.1 x i).symm))

@@ -53,7 +53,7 @@ theorem polynomialIdentity_2 (supportEqUpdate : NumberFieldLamCondition_2) (wt :
   · rw [Finset.sum_const, nsmul_eq_mul]
     exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 ((Finset.card_filter_le _ _).trans hn)) (tNonneg hQ)
 
-theorem natDegreeNeEval {c e w f n L L₁ L₂ t d d₁ d₂ : ℝ} (c0 : 0 ≤ c) (e0 : 0 ≤ e) (finsuppStrictBound : 0 ≤ w) (pairIdentity : 0 ≤ f) (n0 : 0 ≤ n) (hLNonneg : 0 ≤ L) (t0 : 0 ≤ t)
+theorem natDegreeNeEval {c e w f n L L₁ L₂ t d d₁ d₂ : ℝ} (c0 : 0 ≤ c) (e0 : 0 ≤ e) (argumentInProof_399 : 0 ≤ w) (pairIdentity : 0 ≤ f) (n0 : 0 ≤ n) (hLNonneg : 0 ≤ L) (t0 : 0 ≤ t)
     (d0 : 1 ≤ d) (a0 : 0 ≤ d₁) (b0Impl : 0 ≤ d₂) (a : d₁ ≤ d * e) (b : d₂ ≤ d₁ * f) (h₁ : L₁ ≤ L + c * d₁ ^ 2 + e * w)
     (h₂ : L₂ ≤ L₁ + c * d₂ ^ 2 + f * (t + n)) :
     L₂ + d₂ ≤ (1 + c * e ^ 2 + e * w + c * (e * f) ^ 2 + f + f * n + e * f) * (L + t + d ^ 2) := by
@@ -65,7 +65,7 @@ theorem natDegreeNeEval {c e w f n L L₁ L₂ t d d₁ d₂ : ℝ} (c0 : 0 ≤ 
     ((pow_le_pow_left₀ x0 h 2).trans ((mul_pow _ _ _).trans_le (mul_le_mul_of_nonneg_right r2 (sq_nonneg _)))) c0
   have s1 := sq a0 a
   have s2 := sq b0Impl b'
-  have s3Impl := le_mul_of_one_le_right (mul_nonneg e0 finsuppStrictBound) (show 1 ≤ R by linarith)
+  have s3Impl := le_mul_of_one_le_right (mul_nonneg e0 argumentInProof_399) (show 1 ≤ R by linarith)
   have s4Impl := le_mul_of_one_le_right (mul_nonneg pairIdentity n0) (show 1 ≤ R by linarith)
   have cardGt := mul_le_mul_of_nonneg_left (show t ≤ R by linarith) pairIdentity
   have synthInstanceCheckSynthOrder := mul_le_mul_of_nonneg_right (ddImpl.trans r2) (mul_nonneg e0 pairIdentity)

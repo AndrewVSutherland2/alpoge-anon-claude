@@ -80,14 +80,14 @@ theorem mulEqSubmonoid (s : ∀ x ∈ S, Commute j x ∧ ∀ t : ℝ, t • x �
 
 theorem logLeFinrank {s : Finset ℂ} (h : ∀ l ∈ s, ∃ w, w ≠ 0 ∧ α *ᵥ w = l • w ∧ P *ᵥ w = w ∧ E *ᵥ w = 0 ∧ T *ᵥ w = 0) :
     (E * P).rank + s.card ≤ P.rank ∧ (P.rank ≤ (E * P).rank + s.card → ∀ v, P *ᵥ v = v → E *ᵥ v = 0 → T *ᵥ v = 0) := by
-  choose! w finsuppStrictBound w1Impl w2Impl submoduleExpSym submoduleInProof_20 using h
+  choose! w argumentInProof_399 w1Impl w2Impl submoduleExpSym submoduleInProof_20 using h
   let R := LinearMap.range P.mulVecLin
   have e : (E * P).rank + Module.finrank ℂ ↥(R ⊓ LinearMap.ker E.mulVecLin) = P.rank := by
     rw [← Submodule.map_comap_subtype, Submodule.finrank_map_subtype_eq, Matrix.rank, mulVecLin_mul, LinearMap.range_comp,
       ← LinearMap.range_domRestrict, ← LinearMap.ker_domRestrict]
     exact LinearMap.finrank_range_add_finrank_ker _
   have c := finrank_span_eq_card (Module.End.eigenvectors_linearIndependent α.mulVecLin (s : Set ℂ) (fun l => w l)
-    fun l => ⟨Module.End.mem_eigenspace_iff.2 (w1Impl l l.2), finsuppStrictBound l l.2⟩)
+    fun l => ⟨Module.End.mem_eigenspace_iff.2 (w1Impl l l.2), argumentInProof_399 l l.2⟩)
   rw [show Fintype.card (s : Set ℂ) = s.card by simp] at c
   have l : Submodule.span ℂ (Set.range fun l : (s : Set ℂ) => w l) ≤ R ⊓ LinearMap.ker E.mulVecLin :=
     Submodule.span_le.2 (Set.forall_mem_range.2 fun l => ⟨⟨_, w2Impl l l.2⟩, submoduleExpSym l l.2⟩)

@@ -303,7 +303,7 @@ theorem spaceField_2 : EtaleCoordinatesCondition_5 := by
           exact (hptImpl s hs2Impl z hz').2.2.1
       _ ≤ M₁ * ((1 + r * T₁) * (‖deriv X z‖ + ‖deriv b z‖ + 1)) := mul_le_mul_of_nonneg_left key hM₁
       _ = K * (‖deriv X z‖ + ‖deriv b z‖ + 1) := by rw [derivInProof_4]; ring
-  have hPolynomialEqZero_2 : ∀ z ∈ closedBall (0 : ℂ) 1, AnalyticAt ℂ (fun w => sumEqRange C.field (X w) (b w)) z :=
+  have argumentInProof_417 : ∀ z ∈ closedBall (0 : ℂ) 1, AnalyticAt ℂ (fun w => sumEqRange C.field (X w) (b w)) z :=
     fun z hz => analyticAtGt_51 C.field (hX.1 z hz) (hb.1 z hz)
   have hG : ∀ z ∈ closedBall (0 : ℂ) 1, ‖sumEqRange C.field (X z) (b z)‖ ≤ M₁ * T := fun z hz => by
     rw [← (hE (X z) (hNormLeT z hz)).2.1 (b z)]
@@ -316,7 +316,7 @@ theorem spaceField_2 : EtaleCoordinatesCondition_5 := by
       (M₁ * T₁ + hDerivInProof_16) * (‖deriv X z‖ + ‖deriv b z‖ + 1) := by
     intro z hz
     have hz' := ball_subset_closedBall hz
-    have differentiableAtInProof_33 := (hPolynomialEqZero_2 z hz').differentiableAt.hasDerivAt
+    have differentiableAtInProof_33 := (argumentInProof_417 z hz').differentiableAt.hasDerivAt
     have hV : HasDerivAt (fun w : ℂ => w • sumEqRange C.field (X w) (b w))
         (z • deriv (fun w => sumEqRange C.field (X w) (b w)) z + (1 : ℂ) • sumEqRange C.field (X z) (b z)) z :=
       (hasDerivAt_id' z).smul differentiableAtInProof_33
@@ -340,7 +340,7 @@ theorem spaceField_2 : EtaleCoordinatesCondition_5 := by
           exact hG z hz'
       _ ≤ (M₁ * T₁ + hDerivInProof_16) * (‖deriv X z‖ + ‖deriv b z‖ + 1) := by
           linarith [mul_nonneg hp1 (add_nonneg hx hy), mul_le_mul_of_nonneg_left hTT hM₁]
-  refine ⟨⟨fun z hz => (show AnalyticAt ℂ (fun w : ℂ => w) z from analyticAt_id).smul (hPolynomialEqZero_2 z hz), fun z hz => ?_, ?_⟩,
+  refine ⟨⟨fun z hz => (show AnalyticAt ℂ (fun w : ℂ => w) z from analyticAt_id).smul (argumentInProof_417 z hz), fun z hz => ?_, ?_⟩,
     fun s z => E (X z, (s * z) • b z), ⟨fun t ht z hz => ⟨hMap_2 t ?_ z hz, ?_⟩, W, R, ⟨hWa, fun z hz => ?_, ?_⟩,
       fun t ht => ?_⟩, fun t ht z hz hinImpl => ?_⟩
 

@@ -169,10 +169,10 @@ private theorem _root_.Arithmetic.ScaleRegime.bLeIsRat_4 (c : ℕ)
     [Arithmetic.ScaleRegime.Bd (C : ℝ)] (hAddLeArithmetic : 6 * c + 7 ≤ Arithmetic.ScaleRegime.subringInProof.be) : ∃ C' : ℕ, C' = 6 * c + 5 ∧
         (∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (u : ℕ → A.M.F) (N : ℕ) (R B : ℝ),
     (∀ i < N, IsRat d (u i) R B) → (N : ℝ) ≤ s.lam ^ c → R ≤ s.lam ^ c → B ≤ 2 * s.J ^ 2 →
-    ∃ w, IsRat d w (N * (R + 1)) (N * (B + s.lam ^ C')) ∧ dist w (succBoxMem u N) ≤
+    ∃ w, IsRat d w (N * (R + 1)) (N * (B + s.lam ^ C')) ∧ dist w (partialBoxSum u N) ≤
         N * s.tiImpl (2 * c + 1) ∧
       EvalGtNcardCondition (N * s.tiImpl (2 * c + 1)) fun p : submoduleInProof_12 C₀ s.J =>
-        dist (A.reduceFiltration p.1 w) (succBoxMem (fun i => A.reduceFiltration p.1 (u i)) N) ≤ N * s.tiImpl (2 * c + 1)) := by
+        dist (A.reduceFiltration p.1 w) (partialBoxSum (fun i => A.reduceFiltration p.1 (u i)) N) ≤ N * s.tiImpl (2 * c + 1)) := by
   obtain ⟨C', hArithmetic_2, box⟩ := Arithmetic.ScaleRegime.isRatBound hA h₀ (2 * c + 1)
       (Arithmetic.ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega))
   refine ⟨C', by omega, ?_⟩
@@ -193,8 +193,8 @@ private theorem _root_.Arithmetic.ScaleRegime.bLeIsRat_4 (c : ℕ)
       _ = _ := by ring
   induction N with
   | zero =>
-    refine ⟨0, by simpa using IsRat.aevalIff hA, by simp [succBoxMem], .filterCondition (by simp) fun p => ?_⟩
-    simpa [succBoxMem] using iffDistEqZeroDistIdentity.1 ((resIdentity_2 (A := A) p.1 0).2.trans valueEqZero_8)
+    refine ⟨0, by simpa using IsRat.aevalIff hA, by simp [partialBoxSum], .filterCondition (by simp) fun p => ?_⟩
+    simpa [partialBoxSum] using iffDistEqZeroDistIdentity.1 ((resIdentity_2 (A := A) p.1 0).2.trans valueEqZero_8)
   | succ N ih =>
     have hN' : (N : ℝ) ≤ s.lam ^ c := le_trans (by simp) hN
     obtain ⟨w, rat, isOpenMemTarget, algebraMapGt⟩ := ih (fun i hi => hu i (hi.trans N.lt_succ_self)) hN'
@@ -207,17 +207,17 @@ private theorem _root_.Arithmetic.ScaleRegime.bLeIsRat_4 (c : ℕ)
     obtain ⟨w', matrixEqQ, valuationIff_2, hValuationIffBox⟩ := box w (u N) _ _ _ _ rat (hu N N.lt_succ_self) hw
         (by nlinarith) hw'
       (by nlinarith)
-    simp only [succBoxMem, Nat.cast_succ]
+    simp only [partialBoxSum, Nat.cast_succ]
     refine ⟨w', matrixEqQ.mono (by linarith) (by linarith), ?_,
         (algebraMapGt.depGt hValuationIffBox).mono (by linarith) fun p hp => ?_⟩
-    · have := distBound w (u N) (succBoxMem u N) (u N)
+    · have := distBound w (u N) (partialBoxSum u N) (u N)
       rw [dist_self] at this
-      linarith [dist_triangle w' (w ⊞₂ u N) (succBoxMem u N ⊞₂ u N)]
-    · have := distBound (A.reduceFiltration p.1 w) (A.reduceFiltration p.1 (u N)) (succBoxMem (fun i => A.reduceFiltration p.1 (u i)) N)
+      linarith [dist_triangle w' (w ⊞₂ u N) (partialBoxSum u N ⊞₂ u N)]
+    · have := distBound (A.reduceFiltration p.1 w) (A.reduceFiltration p.1 (u N)) (partialBoxSum (fun i => A.reduceFiltration p.1 (u i)) N)
           (A.reduceFiltration p.1 (u N))
       rw [dist_self] at this
       linarith [hp.1, hp.2, dist_triangle (A.reduceFiltration p.1 w') (A.reduceFiltration p.1 w ⊞₂ A.reduceFiltration p.1 (u N))
-        (succBoxMem (fun i => A.reduceFiltration p.1 (u i)) N ⊞₂ A.reduceFiltration p.1 (u N))]
+        (partialBoxSum (fun i => A.reduceFiltration p.1 (u i)) N ⊞₂ A.reduceFiltration p.1 (u N))]
 theorem _root_.Arithmetic.ScaleRegime.bLeIsRat_3 (c : ℕ)
     [Arithmetic.ScaleRegime.Bd (C : ℝ)] (hAddLeArithmetic : 6 * c + 7 ≤ Arithmetic.ScaleRegime.subringInProof.be) : ∃ C' : ℕ, C' = 6 * c + 5 ∧
         (∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (u : ℕ → A.M.F) (N : ℕ) (R B : ℝ), 0 < N →

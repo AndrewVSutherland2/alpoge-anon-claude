@@ -182,8 +182,8 @@ theorem rangeEqIdeal {G ξ : J → addSubmonoidInProof N} (hG : ∀ j, (G j).IsH
     (e : matrixInProof_140 (p y) (fderiv ℂ p y v) (fderiv ℂ p y v) = matrixInProof_140 (p y) (Y - fderiv ℂ p y t) (fderiv ℂ (fun z => fderiv ℂ p z v) y w)) :
     (matrixInProof_140 (p y) (fderiv ℂ p y v) (fderiv ℂ p y v)).re ≤
       ((c * c * c.factorial * N * D ^ (c + 1)) ^ 2 / ρ ^ 2) ^ 2 * (matrixInProof_140 (p y) (fderiv ℂ p y w) (fderiv ℂ p y w)).re := by
-  have hAlgebraMapNeZero_2 : 0 < ∑ i, ‖p y i‖ ^ 2 := (pow_pos (norm_pos_iff.2 P0) 2).trans_le (idealLeValuationBound _)
-  have isUnitInProof_122 : matrixInProof (p y) (p y) ≠ 0 := (matrixEqPow _).trans_ne (Complex.ofReal_ne_zero.2 hAlgebraMapNeZero_2.ne')
+  have argumentInProof_406 : 0 < ∑ i, ‖p y i‖ ^ 2 := (pow_pos (norm_pos_iff.2 P0) 2).trans_le (idealLeValuationBound _)
+  have isUnitInProof_122 : matrixInProof (p y) (p y) ≠ 0 := (matrixEqPow _).trans_ne (Complex.ofReal_ne_zero.2 argumentInProof_406.ne')
   have t0 := tg.self_of_nhds
   have evalEqSuccAbove : ∀ u, instLogDetMax G (p y) (pp (p y) (fderiv ℂ p y u)) = 0 := fun u => by rw [pp, sub_eq_neg_add, ← neg_smul, t0]
   set ν := pp (p y) (Y - fderiv ℂ p y t) with hν
@@ -231,7 +231,7 @@ theorem rangeEqIdeal {G ξ : J → addSubmonoidInProof N} (hG : ∀ j, (G j).IsH
     nlinarith [idealLeValuationBound ν, (by positivity : (0 : ℝ) ≤ c * (ρ⁻¹ * (c * (c.factorial * D ^ c * D))))]
   rw [matrixIdentity_1214, matrixIdentity_1214, matrixEqSum_18 isUnitInProof_122, matrixEqSum_18 isUnitInProof_122, matrixEqPow, ← Complex.ofReal_div, ← Complex.ofReal_div, Complex.ofReal_re, Complex.ofReal_re, ← mul_div_assoc]
   refine div_le_div_of_nonneg_right (fin (by positivity) (norm_nonneg a) (idealLeValuationBound a) (idealLeValuationBound b')
-    (n2Impl.trans ((mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left toNNRealSubmodule (by positivity)) (Nat.cast_nonneg c)).trans_eq ?_))) hAlgebraMapNeZero_2.le
+    (n2Impl.trans ((mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left toNNRealSubmodule (by positivity)) (Nat.cast_nonneg c)).trans_eq ?_))) argumentInProof_406.le
   rw [div_eq_mul_inv, ← inv_pow]
   ring
 

@@ -2,7 +2,7 @@ import P.SiegelModularVarieties.AnalyticDiscs.MonotoneNatOfLeSuccAddRightComm
 set_option autoImplicit false
 namespace SiegelOptimalBounds
 variable {j R g : ℕ}
-theorem AbsOfNonnegLeRflCondition.mvPolynomialOfNat {x : ℝ} (h : |x| ≤ 65536) : AbsOfNonnegLeRflCondition j R x := AbsOfNonnegLeRflCondition.ackBound h
+theorem AbsOfNonnegLeRflCondition.of_abs_le_65536' {x : ℝ} (h : |x| ≤ 65536) : AbsOfNonnegLeRflCondition j R x := AbsOfNonnegLeRflCondition.of_abs_le_65536 h
 theorem Le.cardInProof_31 (h : Le j R g) : Le (j + 2) R (Fintype.card (SiegelModularVarieties.idealMvPowerSeries_2 g × SiegelModularVarieties.idealMvPowerSeries_2 g)) := by
   simpa using (h.add h).mul (h.add h)
 theorem Le.cardInProof_26 (h : Le j R g) : Le (j + 3) R (Fintype.card ((SiegelModularVarieties.idealMvPowerSeries_2 g × SiegelModularVarieties.idealMvPowerSeries_2 g) × (SiegelModularVarieties.idealMvPowerSeries_2 g × SiegelModularVarieties.idealMvPowerSeries_2 g))) := by

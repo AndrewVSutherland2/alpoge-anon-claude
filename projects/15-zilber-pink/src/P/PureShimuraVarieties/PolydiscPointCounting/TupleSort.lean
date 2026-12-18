@@ -74,7 +74,7 @@ theorem ofRealIdentity_14 (k1Impl : submoduleMatrix_9) (s1 : matrixInProof_59) (
   generalize A 1 R = X at *
   have b : IsLarge X := le_trans g.smImpl.1 r.le
   have b' : 65536 ≤ X := b
-  have smImpl : MatrixDerivationCondition D.L X := castLeSubmodule_2 g.smImpl.2 r.le
+  have smImpl : Small D.L X := castLeSubmodule_2 g.smImpl.2 r.le
   have n := smImpl.1
   have r' : (R : ℝ) + 1 ≤ X := by exact_mod_cast r
   have x2Impl : (X : ℝ) ^ 2 ≤ iteratedTower 2 X := subInProof_7 b (by nlinarith)

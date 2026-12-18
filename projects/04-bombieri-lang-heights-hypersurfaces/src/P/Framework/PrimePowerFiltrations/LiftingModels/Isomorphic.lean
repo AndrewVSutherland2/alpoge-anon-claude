@@ -211,7 +211,7 @@ theorem Lift.eNNRealLeMetric (hq : O.Lift ϱ γ q) {L} (hL : IsUniformLocal L) :
   have top := low _ (finsuppGeSubmoduleZMod_2 h hG 1 0).zModIff
   have neg := low _ (finsuppIdentity_8 (W := W) (1 : stableGLModPow p j) 0 ▸ (monoOffPar h hG 1 _).zModIff)
   have topInProof := (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) 0).topInProof (W := W)
-  have comapBoundZeroLeOneLe := (topInProof.sEqStep _).1 (FamElimInrDepNilData.topInProof_3 ((up.1.eqv.aevalEqU (submoduleZMod_15 d)).on is.ge))
+  have comapBoundZeroLeOneLe := (topInProof.sEqStep _).1 (RenamedBlock.topInProof_3 ((up.1.eqv.aevalEqU (submoduleZMod_15 d)).on is.ge))
   have le := topInProof.matrixNonpos (q (evenForm (column 1 0)))
   obtain ⟨m₁, m₂⟩ := O.eNNRealLeMetric h hG hq.isBoundedWeight 1 0 0
   have mG := up.2.2.2.2.1 _ (submoduleZMod_15 d)

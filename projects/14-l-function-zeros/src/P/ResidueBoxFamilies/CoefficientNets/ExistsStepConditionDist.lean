@@ -101,9 +101,9 @@ theorem distLeMul_14 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ m N : ℕ} 
   have algebraMapInProof_146 : 0 < σ := by linarith
   have hH : ArithmeticProofFramework.ResidueGeometry.H X ≤ σ ^ 2 := by
     have hb := ArtinLSeries.Filter.FloorNonnegCardIccTheory.logBound_91 hinj h1 hR X hX
-    have hAlgebraMapNeZero : 0 ≤ Real.log (3 * qInProof) := Real.log_nonneg (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log (3 * qInProof) := Real.log_nonneg (by linarith)
     have e1 : (κ : ℝ) * (m + 1) * Real.log (3 * qInProof) ≤ 2 * Θ ^ 2 * (4 * Θ ^ 3) :=
-      mul_le_mul realInProof_62 logInProof_159 hAlgebraMapNeZero (by positivity)
+      mul_le_mul realInProof_62 logInProof_159 argumentInProof_405 (by positivity)
     have e2 : σ ^ 2 = Θ * (4 * Θ ^ 5) := by rw [hσ]; ring
     have e3Impl : 2 * Θ ^ 2 * (4 * Θ ^ 3) = 8 * Θ ^ 5 := by ring
     have h5 : 0 ≤ Θ ^ 5 := by positivity
@@ -137,9 +137,9 @@ theorem existsStepConditionDist {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ 
   have hσ1 : 1 ≤ σ := by rw [hσ]; linarith
   have algebraMapInProof_146 : 0 < σ := by linarith
   have hPowIdentity_13 : (κ : ℝ) * (m + 1) * Real.log (3 * qInProof) ≤ σ ^ 2 := by
-    have hAlgebraMapNeZero : 0 ≤ Real.log (3 * qInProof) := Real.log_nonneg (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log (3 * qInProof) := Real.log_nonneg (by linarith)
     have e1 : (κ : ℝ) * (m + 1) * Real.log (3 * qInProof) ≤ 2 * Θ ^ 2 * (4 * Θ ^ 3) :=
-      mul_le_mul realInProof_62 logInProof_159 hAlgebraMapNeZero (by positivity)
+      mul_le_mul realInProof_62 logInProof_159 argumentInProof_405 (by positivity)
     have e2 : σ ^ 2 = Θ * (4 * Θ ^ 5) := by rw [hσ]; ring
     have e3Impl : 2 * Θ ^ 2 * (4 * Θ ^ 3) = 8 * Θ ^ 5 := by ring
     have h5 : 0 ≤ Θ ^ 5 := by positivity
@@ -174,9 +174,9 @@ theorem existsStepConditionDist {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ 
     have k3 : Θ * (20 * σ * (3 * Θ ^ 3)) = 120 * Θ ^ 7 := by rw [hσ]; ring
     have h7 : 0 ≤ Θ ^ 7 := by positivity
     have k4 : 120 * Θ ^ 7 ≤ Θ ^ 10 := by
-      have subNeZero : Θ ^ 10 = Θ ^ 3 * Θ ^ 7 := by ring
+      have argumentInProof_440 : Θ ^ 10 = Θ ^ 3 * Θ ^ 7 := by ring
       have h120 : (120 : ℝ) ≤ Θ ^ 3 := by nlinarith
-      rw [subNeZero]; exact mul_le_mul_of_nonneg_right h120 h7
+      rw [argumentInProof_440]; exact mul_le_mul_of_nonneg_right h120 h7
     linarith
   refine ⟨u, hu.mono hr, ?_⟩
   change dist u ((1 : ℝ≥0) • (famInProof (w := w) m v (matrixInProof_47 𝓔 N)).Y X) ≤ ((1 : ℝ≥0) : ℝ) * ((m : ℝ) * (δ / m)) at hd

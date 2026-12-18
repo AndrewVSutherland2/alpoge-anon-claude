@@ -44,11 +44,11 @@ theorem coeffX_22 (y : SubgroupZModSpanIdentityDerivation) (l1 : LieMinpolyIdent
       dim (B.X r) (isHomogeneousIdentity θ) (fixedFieldMemIcc M (submoduleSubmodule l x)) + finrank ℚ 𝔲 = minpolyIdentity l x)
     (al₂ : ∀ l x, SubSubmoduleCondition l x → detNeAlgebraMap (g + g) (primrecGtUnpair 𝔲) ≤ l.1 → Subvariety (B₂.X (r + r)) (isHomogeneousIdentity Θ) (fixedFieldMemIcc M (submoduleSubmodule l x)) ∧
       dim (B₂.X (r + r)) (isHomogeneousIdentity Θ) (fixedFieldMemIcc M (submoduleSubmodule l x)) + finrank ℚ (primrecGtUnpair 𝔲) = minpolyIdentity l x)
-    (finsuppStrictBound : ∀ W (𝒞 : Set (Set (B.P r))), Subvariety (B.X r) (isHomogeneousIdentity θ) W → 𝒞.Countable → (∀ Z ∈ 𝒞, ClosedImpl (B.X r) (isHomogeneousIdentity θ) Z) → W ⊆ ⋃₀ 𝒞 →
+    (argumentInProof_399 : ∀ W (𝒞 : Set (Set (B.P r))), Subvariety (B.X r) (isHomogeneousIdentity θ) W → 𝒞.Countable → (∀ Z ∈ 𝒞, ClosedImpl (B.X r) (isHomogeneousIdentity θ) Z) → W ⊆ ⋃₀ 𝒞 →
       ∃ Z ∈ 𝒞, W ⊆ Z) (mvPolynomialEqAeval_2 : Spec (B₂.X (r + r)) Θ (subMembershipSubalgebra M (primrecGtUnpair 𝔲)) (aevalIdentity_2 M (primrecGtUnpair 𝔲)) (EncArrTopEncData M) ζ)
-    (zp : ClosedConditionCondition_2 (B₂.X (r + r)) (isHomogeneousIdentity Θ) (subMembershipSubalgebra M (primrecGtUnpair 𝔲)))
+    (zp : OptFinite (B₂.X (r + r)) (isHomogeneousIdentity Θ) (subMembershipSubalgebra M (primrecGtUnpair 𝔲)))
     (c2 : ∀ W, ClosedImpl (B.X r ×ˢ B.X r) (isHomogeneousIdentity fun p => evalEqSuccAbove (θ p.1) (θ p.2)) W ↔ ClosedImpl (B.X r ×ˢ B.X r) (isHomogeneousIdentity fun p => Θ (jjImpl e p.1 p.2)) W)
-    {p} (hp : p ∈ B.X r) : ClosedConditionIsLeastCondition (B.X r) (isHomogeneousIdentity θ) (DifferentiableExpSubmoduleDimData M 𝔲 p) ∧ ClosedConditionCondition_2 (B.X r) (isHomogeneousIdentity θ) (DifferentiableExpSubmoduleDimData M 𝔲 p) := by
+    {p} (hp : p ∈ B.X r) : ClosedConditionIsLeastCondition (B.X r) (isHomogeneousIdentity θ) (DifferentiableExpSubmoduleDimData M 𝔲 p) ∧ OptFinite (B.X r) (isHomogeneousIdentity θ) (DifferentiableExpSubmoduleDimData M 𝔲 p) := by
   have no := (a.G.f.coeffX_2 _ _ _ _ _ finsuppAntidiagIffDegree).1
   have hCoeffXIdentity := (a.G.f.coeffX_2 _ _ _ _ _ modelInProof_51).1
   have m : ∀ z ∈ B.X r, jjImpl e p z ∈ B₂.X (r + r) := fun z t => (arithmeticMemR_2 valuationLtOne_3).2 ⟨hp, t⟩
@@ -140,7 +140,7 @@ theorem coeffX_22 (y : SubgroupZModSpanIdentityDerivation) (l1 : LieMinpolyIdent
     rwa [Set.mem_setOf_eq, ← subringEqNorm a c δ' (m _ mt), ← q, subringEqNorm a c δ' ⟨z.1.1, (filterMembership B₂ z.1.1).1 z.2.1⟩]
   have ex : ∀ W, Subvariety (B.X r) (isHomogeneousIdentity θ) W → ∃ z ∈ W, W ⊆ F z := fun W h => by
     have := @countableInProof_11 _ (r + r) B₂
-    obtain ⟨_, ⟨z, u, rfl⟩, v⟩ := finsuppStrictBound W (F '' W) h ((Set.countable_range fun l => fixedFieldMemIcc M {w | IntegralIdentityLogCondition l (jjImpl e p w)}).mono
+    obtain ⟨_, ⟨z, u, rfl⟩, v⟩ := argumentInProof_399 W (F '' W) h ((Set.countable_range fun l => fixedFieldMemIcc M {w | IntegralIdentityLogCondition l (jjImpl e p w)}).mono
       (by rintro _ ⟨z, -, rfl⟩; exact ⟨_, rfl⟩)) (by rintro _ ⟨z, u, rfl⟩; exact (mvPolynomialInProof_9 _ (aevalMemSubmodule_2 z (computableGtSub h.1 u))).1)
       fun z u => ⟨_, ⟨z, u, rfl⟩, xMembership (am z (computableGtSub h.1 u))⟩
     exact ⟨z, u, v⟩
@@ -188,10 +188,10 @@ theorem coeffX_22 (y : SubgroupZModSpanIdentityDerivation) (l1 : LieMinpolyIdent
 omit traceMemSpan maxLeMaxRightMap
 
 theorem eqvCondition (y : SubgroupZModSpanIdentityDerivation) (l2Impl : MinpolyIdentityIsOpenCondition) : EqvCondition_3 := by
-  intro traceMemSpan l1 _ mapDomainEqDegree _ finsuppAntidiagIffDegree _ al finsuppStrictBound S sp zp g
+  intro traceMemSpan l1 _ mapDomainEqDegree _ finsuppAntidiagIffDegree _ al argumentInProof_399 S sp zp g
   refine OptimalSubvarieties.PrimesPminLogPminData.mono (OptimalSubvarieties.PrimesPminLogPminData.depGt (OptimalSubvarieties.PrimesPminLogPminData.depGt (OptimalSubvarieties.PrimesPminLogPminData.depGt (a.b.extInProof_13 g) (OptimalSubvarieties.PrimesPminLogPminData.depGt (a.b.extInProof_13 (g + g)) (a.b.conjInProof_8 (g + g))))
-    (OptimalSubvarieties.PrimesPminLogPminData.depGt (finsuppAntidiagIffDegree g) (OptimalSubvarieties.PrimesPminLogPminData.depGt (al g) (finsuppStrictBound g)))) (OptimalSubvarieties.PrimesPminLogPminData.depGt (finsuppAntidiagIffDegree (g + g)) (OptimalSubvarieties.PrimesPminLogPminData.depGt (al (g + g)) (OptimalSubvarieties.PrimesPminLogPminData.depGt (sp (g + g)) (zp (g + g)))))) ?_
-  rintro M m0 ⟨⟨⟨⟨c, 𝒮, hg⟩, ⟨c₂, fderivGtValuationBound, hg₂⟩, mu⟩, finsuppAntidiagIffDegree, al, finsuppStrictBound⟩, modelInProof_51, al₂, sp, zp⟩ r 𝔲 𝒟 maxLeMaxRightMap B p hp
+    (OptimalSubvarieties.PrimesPminLogPminData.depGt (finsuppAntidiagIffDegree g) (OptimalSubvarieties.PrimesPminLogPminData.depGt (al g) (argumentInProof_399 g)))) (OptimalSubvarieties.PrimesPminLogPminData.depGt (finsuppAntidiagIffDegree (g + g)) (OptimalSubvarieties.PrimesPminLogPminData.depGt (al (g + g)) (OptimalSubvarieties.PrimesPminLogPminData.depGt (sp (g + g)) (zp (g + g)))))) ?_
+  rintro M m0 ⟨⟨⟨⟨c, 𝒮, hg⟩, ⟨c₂, fderivGtValuationBound, hg₂⟩, mu⟩, finsuppAntidiagIffDegree, al, argumentInProof_399⟩, modelInProof_51, al₂, sp, zp⟩ r 𝔲 𝒟 maxLeMaxRightMap B p hp
   obtain ⟨B₂, e, valuationLtOne_3⟩ : ∃ (B₂ : SubmoduleFinAttributeCandData (g + g)) (e : Fin B.D.n ⊕ Fin B.D.n ≃ Fin B₂.D.n), SubgroupZModCondition_2 e :=
     let ⟨D, e, valuationLtOne_3⟩ := y.pd B.D B.D
     let ⟨S, ρ, π, s⟩ := y.spanIdentity_13 (g + g)
@@ -204,6 +204,6 @@ theorem eqvCondition (y : SubgroupZModSpanIdentityDerivation) (l2Impl : MinpolyI
   obtain ⟨⟨hBaseInProof_4, modelInProof_51⟩, hAddMembership_2⟩ := modelInProof_51 _ _ andInProof maxLeMaxRightMap B₂ _ _ _ b₂
   obtain ⟨ζ, -, sp⟩ := sp _ _ andInProof maxLeMaxRightMap B₂
   exact coeffX_22 a x traceMemSpan maxLeMaxRightMap y l1 l2Impl mapDomainEqDegree valuationLtOne_3 𝒟.symm finsuppAntidiagIffDegree starIdentity_2 modelInProof_51 hAddMembership_2 (al r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ b) (al₂ _ _ andInProof maxLeMaxRightMap B₂ _ _ _ b₂)
-    (finsuppStrictBound r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ b).2 sp (zp _ _ andInProof maxLeMaxRightMap B₂)
+    (argumentInProof_399 r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ b).2 sp (zp _ _ andInProof maxLeMaxRightMap B₂)
     (addPos a x valuationLtOne_3 maxLeMaxRightMap (a.b.extInProof_2 g r M c 𝒮 hg) (a.b.extInProof_2 _ _ M c₂ fderivGtValuationBound hg₂) 𝒟 andInProof b b₂) hp
 end MixedShimura.T

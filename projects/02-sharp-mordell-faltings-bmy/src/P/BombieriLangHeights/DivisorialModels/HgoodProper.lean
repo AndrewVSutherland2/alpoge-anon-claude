@@ -123,7 +123,7 @@ private def indepInProof_33 (P : Pair) (T : Fin P.n → Fin (P.M + 1)) (h : Alge
   y := P.x ∘ T
   indep := h
 
-private theorem algOfSize_38 {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G) {g : ℕ} {P : Pair}
+private theorem algOfSize_38 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G) {g : ℕ} {P : Pair}
     {T : Fin P.n → Fin (P.M + 1)} (hP : AlgebraicIndependentAlgOfSize g P T) (l : Fin P.n) (c : Fin 3) :
     AlgOfSize (G g) (P.x ∘ T) (P.x (T l))⁻¹ ∧ AlgOfSize (G^[2] g) (P.x ∘ T) (MapAevalToRatAlgHomTheory.arithmeticSchemeSetting_4 (P.x (T l)) c) ∧
       AlgOfSize (G^[3] g) (P.x ∘ T) (MapAevalToRatAlgHomTheory.arithmeticSchemeSetting_4 (P.x (T l)) c)⁻¹ := by
@@ -135,14 +135,14 @@ private theorem algOfSize_38 {G : ℕ → ℕ} (hG : ValuationCondition G) (hS :
     have h := hA.2.2.2.2.2 1 (by simp [Nat.one_le_two_pow])
     rw [Int.cast_one] at h
     exact h
-  have hDerivativeIdentity_2 : g ≤ G g := (hG.valuationStrictBound_2 g).le
+  have hDerivativeIdentity_2 : g ≤ G g := (hG.lt_apply g).le
   have hG2Impl : G^[2] g = G (G g) := rfl
   have hG3 : G^[3] g = G (G (G g)) := rfl
   have hu : AlgOfSize (G^[2] g) E.y (MapAevalToRatAlgHomTheory.arithmeticSchemeSetting_4 (P.x (T l)) c) := by
     rw [hG2Impl]
     have ha := (hS.1 E (G g) _ _ h1 (LiftFormValueInequality.algOfSize hDerivativeIdentity_2 hτ)).1
     have hb := (hS.1 E (G g) _ _ h1 hinv).1
-    have hc := LiftFormValueInequality.algOfSize (hDerivativeIdentity_2.trans (hG.valuationStrictBound_2 (G g)).le) hτ
+    have hc := LiftFormValueInequality.algOfSize (hDerivativeIdentity_2.trans (hG.lt_apply (G g)).le) hτ
     fin_cases c
     · exact hc
     · exact ha
@@ -193,15 +193,15 @@ private theorem matrixDetEqProd_2 {P : Pair} {T : Fin P.n → Fin (P.M + 1)} (hD
   · subst h; simp [arithmeticInProof_245, div_eq_mul_inv]
   · simp
 
-private theorem normStrictBound_11 (hL : NumberFieldPlaceCondition) {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G) {g : ℕ} {P : Pair}
+private theorem normStrictBound_11 (hL : NumberFieldPlaceCondition) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G) {g : ℕ} {P : Pair}
     {T : Fin P.n → Fin (P.M + 1)} (hP : AlgebraicIndependentAlgOfSize g P T) (hD : HeightBounds.ArithmeticEffectiveFormCondition P T) {F : Type} [Field F]
     [NumberField F] (z : PointImpl P.K F) (hz : AlgOfSizeCondition (G^[3] g) (P.x ∘ T) z) (w : Place F) (h2 : w.bound 2 = 1) :
     ∃ u : Fin P.n → P.K, OrthonormalCondition (G^[2] g) P T u ∧ (∀ l, w.norm (z.val (u l)) = 1) ∧
       0 < w.norm (z.val (P.matrixDet u)) ∧
         -log (w.norm (z.val (P.matrixDet u))) ≤ 2 * ∑ l, log⁺ (w.norm (z.val (P.x (T l)))) := by
-  have hPowIdentity_283 : g ≤ G^[3] g := hG.bLePow 3 g
-  have hPowEqLeRfl_8 : G g ≤ G^[3] g := hG.powLeSize (i := 1) (by norm_num) le_rfl
-  have hPowEqLeRfl_7 : G^[2] g ≤ G^[3] g := hG.powLeSize (by norm_num) le_rfl
+  have hPowIdentity_283 : g ≤ G^[3] g := hG.le_iterate 3 g
+  have hPowEqLeRfl_8 : G g ≤ G^[3] g := hG.iterate_mono (i := 1) (by norm_num) le_rfl
+  have hPowEqLeRfl_7 : G^[2] g ≤ G^[3] g := hG.iterate_mono (by norm_num) le_rfl
   have hMulEqMapMul : ∀ l, P.x (T l) ∈ z.A := fun l => hz _ (LiftFormValueInequality.algOfSize hPowIdentity_283 (hP.2.2.1 (T l)))
   have hBoundInProof_10 : ∀ l, (P.x (T l))⁻¹ ∈ z.A := fun l =>
     hz _ (LiftFormValueInequality.algOfSize hPowEqLeRfl_8 (algOfSize_38 hG hS hP l 0).1)
@@ -273,14 +273,14 @@ theorem hgoodProper : LiftCondition_36 := by
   obtain ⟨hP, hD, hs, he, htS, hbSImpl, hb0Impl, hdivImpl⟩ := hreg
   have hgood := hG.1
   have hg : 1 ≤ g := by obtain ⟨j, -⟩ := P.proper; have := j.pos; have := hP.1; omega
-  have hLeTransIdentity_15 : g ≤ G^[2] g := hgood.bLePow 2 g
-  have hPowEqHgood_2 : g + 1 ≤ G^[2] g := by have := hgood.addLeMax 2 g; omega
+  have hLeTransIdentity_15 : g ≤ G^[2] g := hgood.le_iterate 2 g
+  have hPowEqHgood_2 : g + 1 ≤ G^[2] g := by have := hgood.add_le_iterate 2 g; omega
   have hPowEqIterateSuccApply : G (G^[2] g) = G^[3] g := (Function.iterate_succ_apply' G 2 g).symm
   have hGG' : G g ≤ G' g := hG.le (i := 1) le_rfl (by norm_num)
   have h3 : G^[3] g ≤ G' g := hG.le le_rfl (by norm_num)
   have hmul : (e + 1) * G (G^[2] g) ≤ G' g := by
-    have h1 : e + 1 ≤ G^[3] g := by have := hgood.addLeMax 3 g; omega
-    exact hG.le (hgood.mulLeMax h1 hPowEqIterateSuccApply.le) (by norm_num)
+    have h1 : e + 1 ≤ G^[3] g := by have := hgood.add_le_iterate 3 g; omega
+    exact hG.le (hgood.mul_le_iterate_succ h1 hPowEqIterateSuccApply.le) (by norm_num)
   have hB1 : ∀ N : ℕ+, 1 ≤ w.bound N := fun N => ((hL F).2.1 w N 1).1
   have hLogBound_43 : ∀ {N N' : ℕ+}, (N : ℕ) ∣ N' → log (w.bound N) ≤ log (w.bound N') := fun h =>
     log_le_log (zero_lt_one.trans_le (hB1 _)) (boundBound hL w h)
@@ -324,7 +324,7 @@ theorem hgoodProper : LiftCondition_36 := by
       have h2 : Place.bound (.inr v) 2 = 1 := by
         refine le_antisymm ((boundBound hL _ ?_).trans hN.le) (hB1 2)
         show 2 ∣ (G (G^[2] g)).factorial
-        exact Nat.dvd_factorial two_pos (by have := hgood.valuationStrictBound_2 (G^[2] g); omega)
+        exact Nat.dvd_factorial two_pos (by have := hgood.lt_apply (G^[2] g); omega)
       obtain ⟨u₀, hF₀, hU₀, hJ₀, hMatrixDistinct_3⟩ := normStrictBound_11 hL hgood hS hP hD z
         (fun f hf => hz f (LiftFormValueInequality.algOfSize h3 hf)) (.inr v) h2
       have hSequenceIdentity : AlgOfSizeValuationSubringCondition (G^[2] g) P T e t b := ⟨LiftFormValueInequality.boundedDegree_9 hLeTransIdentity_15 hP, hD, hs.trans hLeTransIdentity_15,
@@ -357,8 +357,8 @@ theorem hgoodProper : LiftCondition_36 := by
           linarith
     ·
       apply hfin
-      have differentiableOnEqExp := ((hL F).2.1 (.inr v) (factorial (G (G^[2] g))) 1).2.2.2 hN
-      have qIdentity := mul_le_mul_of_nonneg_left (hΛ.2.trans differentiableOnEqExp) he0
+      have argumentInProof_397 := ((hL F).2.1 (.inr v) (factorial (G (G^[2] g))) 1).2.2.2 hN
+      have qIdentity := mul_le_mul_of_nonneg_left (hΛ.2.trans argumentInProof_397) he0
       push_cast at hNB
       nlinarith
 

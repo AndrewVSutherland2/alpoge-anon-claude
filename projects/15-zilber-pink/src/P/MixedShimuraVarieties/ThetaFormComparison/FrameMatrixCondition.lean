@@ -14,7 +14,7 @@ open PureShimuraBounds.B (subgroupInProof_24)
 open PureShimura.AutomorphicForms (cardEqT adjoinEqA)
 
 def FrameMatrixCondition_3 : Prop := SubringSubmoduleCondition_2 fun n D μ₀ _ _ _ _ e κ _ Θ Γ b => ∀ δ, 1 ≤ δ → ∀ μ₁ ∈ hermitianDomain D μ₀, ∃ k ≤ E 2 (δ + b),
-  ∃ (χ : κ → MatrixMvPolynomialCondition n ℚ) (f : κ → MixedShimura.FrameMatrix D μ₀ → ℂ), (∀ i, MixedShimuraBounds.matrixInProof_38 (E 2 (δ + b)) (χ i) ∧ IsForm D μ₀ Γ k (χ i) (f i)) ∧
+  ∃ (χ : κ → MatrixMvPolynomialCondition n ℚ) (f : κ → MixedShimura.FrameMatrix D μ₀ → ℂ), (∀ i, MixedShimuraBounds.HeightAtMost (E 2 (δ + b)) (χ i) ∧ IsForm D μ₀ Γ k (χ i) (f i)) ∧
     ∀ μ Y, IsFrame D μ₀ μ Y → ∃ s : ℂ, (μ = μ₁ → s ≠ 0) ∧ ∀ i, f i Y = s * Θ (e.σ μ) i
 
 theorem finValuationLaw (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (auImpl : SubfieldCountableCondition) (finrankEqProd : PtsTailGtCondition) : FrameMatrixCondition_3 := by
@@ -38,13 +38,13 @@ theorem finValuationLaw (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanon
   have T₁ : ∀ c, T 1 0 (comapDistinct e (OptimalSubvarieties.inlIdentity c.1)) fun μ => co M (e.σ μ).1 c := fun c => by
     have v : ∀ {l} p, subgroupInProof_24 l b (OptimalSubvarieties.inlIdentity c.1 p) := fun p => by
       obtain ⟨_ | o, c⟩ := c
-      exacts [⟨1, ⟨by simp [OptimalSubvarieties.inlIdentity], by simp [OptimalSubvarieties.inlIdentity]⟩, .ackBound⟩, .computableGt_2 _ .ackMembership]
+      exacts [⟨1, ⟨by simp [OptimalSubvarieties.inlIdentity], by simp [OptimalSubvarieties.inlIdentity]⟩, .of_le_65536⟩, .computableGt_2 _ .ackMembership]
     have cr : ∀ {l}, Le l b (Fintype.card (Fin r)) := .subInProof_2 ((Fintype.card_fin r).trans_le sr.2.1)
     refine ⟨⟨(comapDistinctGt auImpl h₀ e a x M c).ho, (comapDistinctGt auImpl h₀ e a x M c).ixImpl⟩, hq1Impl fun i => subgroupInProof_24.polynomialIdentity_2 (k := 0) (j := 50) bbImpl ?_,
       fun μ μ' s s' y _ => by simpa using congrFun y c, 1, zero_le_one, fun μ => by simpa using norm_le_pi_norm _ c⟩
     rw [comapDistinct, div_eq_mul_inv]
     exact .mul (.existsCharZeroIsAlgClosed (.mprInProof bbImpl cr fun p => .mul (v p) (.mprInProof bbImpl cr fun p' => .mul (.subInProof_2 (sr.2.2.1 i _ _) le_rfl) (v p'))))
-      ⟨2, PureShimuraBounds.B.matrixIffNatAbs.2 ⟨1, 2, by simp, two_pos, le_rfl, by simp⟩, .ackBound⟩
+      ⟨2, PureShimuraBounds.B.matrixIffNatAbs.2 ⟨1, 2, by simp, two_pos, le_rfl, by simp⟩, .of_le_65536⟩
   have T₂ : ∀ c, T 0 1 0 fun μ => t (e.σ μ).2 c := fun c => ⟨evalIdentityCoefficientNormGt_2 a x auImpl h₀ e (sc.differentiableAtGtTop.2.2.2 c), hq0Impl _ _,
     fun μ μ' s s' _ y => by simpa using congrFun y c, 1, zero_le_one, fun μ => by simpa using norm_le_pi_norm _ c⟩
   have T₃ : T U.card k' 0 fun μ => (∏ c ∈ U, co M (e.σ μ).1 (none, c)) * eval (t (e.σ μ).2) h := by
@@ -80,13 +80,13 @@ theorem finValuationLaw (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanon
   have polynomialInProof : ∀ {l y}, y ≤ b → Le l (E 1 (δ + b)) y := fun y => .subInProof_2 (cardLeMinpoly 1 (y.trans le_add_self))
   have m1 : Le 9 (E 1 (δ + b)) (a₁ * (j * (δ + b))) := .mul (polynomialInProof ab₁) (.mul (polynomialInProof finValuation) (.subInProof_2 (cardLeMinpoly 1 le_rfl)))
   have w1Impl : ∀ {l}, Le l (E 1 (δ + b)) (E 1 b) := .subInProof_2 (SiegelOptimalBounds.stepIffWIdentityLe 1 le_add_self)
-  refine ⟨_, polynomialIdentity_2 valuationLePow (.mul (.lamInProof_2 finrankEqProd.le.2 (.add (polynomialInProof sr.2.1) .ackBound)) m1.mono), _, f,
+  refine ⟨_, polynomialIdentity_2 valuationLePow (.mul (.lamInProof_2 finrankEqProd.le.2 (.add (polynomialInProof sr.2.1) .of_le_65536)) m1.mono), _, f,
     fun c => ⟨fun i => ?_, by simpa only [add_zero] using f₁ c⟩, fun μ Y c => ⟨co M (e.σ μ).1 c₀ ^ i₁ * t (e.σ μ).2 tagInProof_10 ^ i₂ *
       ((∏ c ∈ U, co M (e.σ μ).1 (none, c)) * eval (t (e.σ μ).2) h) * 𝒥 (e.σ μ).2 ^ (q * a₁ * (δ + b)) /
         mvPolynomialInProof_9 s (of Y) ^ (a₁ * (j * (δ + b))), ?_, fun i => (f₂ i μ Y c).trans (by rw [intermediateFieldIdentity]; ring)⟩⟩
   · obtain ⟨z, y, w⟩ := (p c).ht i
-    exact PureShimuraBounds.B.matrixIffNatAbs.2 ⟨z, _, y.trans (polynomialIdentity_2 valuationLePow (.mul (.lamInProof_2 (show _ ≤ 2 * _ by rw [e₁]; omega) (.mul .ackBound m1.mono)) (.mul w1Impl w1Impl.primrecGtFactorial))),
-      Nat.factorial_pos _, polynomialIdentity_2 valuationLePow w1Impl.primrecGtFactorial, w⟩
+    exact PureShimuraBounds.B.matrixIffNatAbs.2 ⟨z, _, y.trans (polynomialIdentity_2 valuationLePow (.mul (.lamInProof_2 (show _ ≤ 2 * _ by rw [e₁]; omega) (.mul .of_le_65536 m1.mono)) (.mul w1Impl w1Impl.factorial))),
+      Nat.factorial_pos _, polynomialIdentity_2 valuationLePow w1Impl.factorial, w⟩
   · rintro rfl
     exact div_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero _ n₀) (pow_ne_zero _ n₀')) (mul_ne_zero U0Impl h0))
       (pow_ne_zero _ (norm_ne_zero_iff.1 (ne_zero_pow two_ne_zero (left_ne_zero_of_mul (z₂ _ (mvPolynomialEqAeval e m₁).2.1).2)))))

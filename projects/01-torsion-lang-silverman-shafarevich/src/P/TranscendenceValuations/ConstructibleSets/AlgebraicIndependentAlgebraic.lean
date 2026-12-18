@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.ComputableDegreeBounds.CardEqGenus
+import P.TranscendenceValuations.ComputableDegreeBounds.SubfieldAndEmbeddingCountBounds
 import P.ShafarevichVarieties.EffectiveSzpiroAndCount.Den
 import P.TranscendenceValuations.ConstructibleSets.SMemEval
 import P.TranscendenceValuations.ConstructibleSets.Clear

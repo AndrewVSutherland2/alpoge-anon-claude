@@ -77,8 +77,8 @@ theorem addLeSupportMonomial : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ} (E : h.Sup
   have hw := finInProof h E (e + 1)
   set S := E.sections (e + 1) with hS
   set σ := toFunInl_3 e
-  have hMvPolynomialEqZero_2 : h.W.IsStepGenerated (S.map (reindexMatrix L σ)) := SubmoduleSystem.GeneratedBy.map _ hw
-  have hCutEqMin := h.toExt.matrixLeComap (κ := Unit) (κ' := Fin e) (S.map (reindexMatrix L σ)) hMvPolynomialEqZero_2
+  have argumentInProof_415 : h.W.IsStepGenerated (S.map (reindexMatrix L σ)) := SubmoduleSystem.GeneratedBy.map _ hw
+  have hCutEqMin := h.toExt.matrixLeComap (κ := Unit) (κ' := Fin e) (S.map (reindexMatrix L σ)) argumentInProof_415
   have hreImpl : h.onePoint (S.map (reindexMatrix L σ)) = h.onePoint S := h.toExt.matrixIdentity_135 σ S hw
   have onePointInfty_2 : E.subalgebraMvPolynomial (0, -(1 : L)) := by
     refine ⟨by simp, fun v => ?_⟩
@@ -96,14 +96,14 @@ theorem addLeSupportMonomial : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ} (E : h.Sup
   rw [hcomap, hmapImpl, hreImpl] at hCutEqMin
   have hUnfoldIdentity : 0 ≤ h.A.globalImageDefect (idealMemAdjoin h.ω (toidealMvPowerSeries (projLeftMatrix Unit (Fin e)))) (h.e (Unit ⊕ Fin e) (S.map (reindexMatrix L σ))) /
       Fintype.card h.D :=
-    div_nonneg (WordSumSumSumCommTheory.valueNonneg_29 _ (h.submoduleSystemFinrank _ hMvPolynomialEqZero_2)) (Nat.cast_nonneg _)
+    div_nonneg (WordSumSumSumCommTheory.valueNonneg_29 _ (h.submoduleSystemFinrank _ argumentInProof_415)) (Nat.cast_nonneg _)
   have hcard : (Fintype.card (Unit ⊕ Fin e) : ℝ) = (e : ℝ) + 1 := by
     simp [Fintype.card_sum]; ring
   rw [hcard] at hCutEqMin
   have he : (0 : ℝ) ≤ (e : ℝ) + 1 := by positivity
-  have differentiableOnEqExp : Real.log 2 ≤ Real.log (2 * ((e : ℝ) + 1)) :=
+  have argumentInProof_397 : Real.log 2 ≤ Real.log (2 * ((e : ℝ) + 1)) :=
     Real.log_le_log (by norm_num) (by nlinarith [(Nat.cast_nonneg e : (0 : ℝ) ≤ e)])
-  have := mul_le_mul_of_nonneg_left differentiableOnEqExp he
+  have := mul_le_mul_of_nonneg_left argumentInProof_397 he
   nlinarith
 
 end HcomapIteSelfTheory

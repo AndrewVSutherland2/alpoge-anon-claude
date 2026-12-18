@@ -50,7 +50,7 @@ theorem addLeLog_6 {T X R₀ β inrInl K n K₀ : ℝ} (hT : 100 ≤ T) (hX : in
   refine ⟨by nlinarith, ?_, ?_, ?_⟩
   · set S := (K * n + 1) * (R₀ + 2)
     set N := K * n + 1
-    have differentiableOnEqExp : Real.log (2 * S / X⁻¹) ≤ 2 * S * X := by
+    have argumentInProof_397 : Real.log (2 * S / X⁻¹) ≤ 2 * S * X := by
       rw [div_inv_eq_mul]; exact Real.log_le_self (by positivity)
     have hX1 : 1 ≤ X := by rw [← hX]; exact one_le_mul_of_one_le_of_one_le isPreconnectedInProof_12 (one_le_pow₀ coefficientNormInProof)
     have hR2Impl : R₀ ≤ R₀ ^ 2 := by nlinarith
@@ -59,7 +59,7 @@ theorem addLeLog_6 {T X R₀ β inrInl K n K₀ : ℝ} (hT : 100 ≤ T) (hX : in
       have : 0 ≤ β * T * R₀ := by positivity
       nlinarith
     have h2 : K₀ * N * S * Real.log (2 * S / X⁻¹) ≤ K₀ * N * S * (2 * S * X) :=
-      mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+      mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
     have h3 : K₀ * N * S * (2 * S * X) ≤ T * (2 * T ^ 2) * (6 * T ^ 2 * R₀) * (2 * (6 * T ^ 2 * R₀) * X) := by
       gcongr
     have h3Impl : T * (2 * T ^ 2) * (6 * T ^ 2 * R₀) * (2 * (6 * T ^ 2 * R₀) * X) = 144 * (T ^ 7 * R₀ ^ 2 * X) := by

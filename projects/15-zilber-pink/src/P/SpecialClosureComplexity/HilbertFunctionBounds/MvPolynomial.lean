@@ -139,7 +139,7 @@ theorem powIdentity_190 (ν : Fin R.m → ℤ) {u : K} (u0 : u ≠ 0) : ∃ t �
       have := Finset.le_sup (f := fun j => (ν ⬝ᵥ (R.A · j)).natAbs) (Finset.mem_univ j)
       constructor <;> omega) (r j))) u0
   exact ⟨t, a, fun s c => by rw [b 0 s (p s c), zpow_zero, one_smul], fun j => b _ _ (r j)⟩
-theorem mulIdentity_401 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) (i : Fin R.m) : ∃ ε ∈ cenImpl L K, ε *ᵥ R.z i = R.z i ∧ ε *ᵥ R.z (R.valuationSubringInProof_2 i) = R.z (R.valuationSubringInProof_2 i) ∧
+theorem mulIdentity_401 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) (i : Fin R.m) : ∃ ε ∈ cenImpl L K, ε *ᵥ R.z i = R.z i ∧ ε *ᵥ R.z (R.valuationSubringInProof_2 i) = R.z (R.valuationSubringInProof_2 i) ∧
     ∀ ω ∈ cenImpl L K, ∀ t : K, ω *ᵥ R.z i = t • R.z i → ε * ω = t • ε := by
   obtain ⟨ε, ⟨c, e⟩, aevalEqZero⟩ := exists_minimalFor_of_wellFoundedLT (fun ω => ω ∈ cenImpl L K ∧ ω *ᵥ R.z i = R.z i)
     (fun ω => {j | ω *ᵥ R.z j ≠ 0}) ⟨1, fun x => Commute.one_left _, one_mulVec _⟩

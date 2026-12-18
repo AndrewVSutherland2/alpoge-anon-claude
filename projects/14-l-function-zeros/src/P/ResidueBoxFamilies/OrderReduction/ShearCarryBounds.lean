@@ -270,14 +270,14 @@ section Action
 
 variable {Q q : σ → ℕ} [∀ α, NeZero (Q α)] [∀ α, NeZero (q α)]
 
-theorem zModIdentity_324 (v : ℤ) (B : Box Q) (D : Box q) (α : σ) (hα : ¬ e.LimitsPullbackCondition α) :
-    e.mvPolynomialDvdAeval v (zMod_2 B D) α = zMod_2 (e.mvPolynomialDvdAeval v B) (e.mvPolynomialDvdAeval v D) α := by
+theorem zModIdentity_324 (v : ℤ) (B : Box Q) (D : Box q) (α : σ) (hα : ¬ e.IsUpperCoordinate α) :
+    e.boxShearEquiv v (zMod_2 B D) α = zMod_2 (e.boxShearEquiv v B) (e.boxShearEquiv v D) α := by
   simp only [e.boxSurjectiveEq v _ α hα, zMod_2]
 
 theorem zModIdentity_255 (v : ℤ) (B : Box Q) (D : Box q) (π : Pl)
     (hlo : (B (e.lo π)).val + (D (e.lo π)).val < Q (e.lo π)) :
-    e.mvPolynomialDvdAeval v (zMod_2 B D) (e.up π) =
-      e.mvPolynomialDvdAeval v B (e.up π) + (((e.mvPolynomialDvdAeval v D (e.up π)).val : ℕ) : ZMod (Q (e.up π))) +
+    e.boxShearEquiv v (zMod_2 B D) (e.up π) =
+      e.boxShearEquiv v B (e.up π) + (((e.boxShearEquiv v D (e.up π)).val : ℕ) : ZMod (Q (e.up π))) +
         ((((q (e.up π) : ℤ) * e.pairIndicatorIdentity v D π : ℤ)) : ZMod (Q (e.up π))) := by
   rw [e.zModIdentity_23, e.zModIdentity_23, e.zModIdentity_23]
   simp only [zMod_2]

@@ -272,7 +272,7 @@ theorem existsNumberFieldDepCondition (h : IsProjectiveEmbeddingWithAlgTorsion e
 theorem keyFiniteEmpty : NumberFieldDimCondition_12 := by
   intro g
   obtain ⟨τ, hτ, -, -, key⟩ := numberFieldEqDiagonal Set.finite_empty
-  have h := siegelGtMul (ν := Fin g) hτ
+  have h := siegel_diagonal_of_im_pos (ν := Fin g) hτ
   have := AlgebraicClosure.isAlgebraic ℚ
   let e : algebraicClosureInProof →+* ℂ := (IsAlgClosed.lift : algebraicClosureInProof →ₐ[ℚ] ℂ)
   obtain ⟨Λ, hΛ, k⟩ := addSubgroupIff_6 h

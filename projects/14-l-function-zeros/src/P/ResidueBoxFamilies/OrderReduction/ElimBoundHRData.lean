@@ -52,8 +52,8 @@ theorem rationalPointSmul {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ) (c 
   intro X hX
   obtain ⟨r, hr', hd⟩ := h X hX
   have hValueNonneg : 0 < δ := lt_of_lt_of_le (by have := hr.hPowBound_6; positivity) hr.hLe_9
-  have differentiableOnEqExp : 0 ≤ Real.log S := Real.log_nonneg (by linarith [hr.hPowLeS])
-  have h6Impl : 0 ≤ S₁ ^ 6 * Real.log S := mul_nonneg (pow_nonneg (by linarith [hr.hPowBound_6]) 6) differentiableOnEqExp
+  have argumentInProof_397 : 0 ≤ Real.log S := Real.log_nonneg (by linarith [hr.hPowLeS])
+  have h6Impl : 0 ≤ S₁ ^ 6 * Real.log S := mul_nonneg (pow_nonneg (by linarith [hr.hPowBound_6]) 6) argumentInProof_397
   refine ⟨c • r, (IsRat.smul w.bGt hr' c).mono (by linarith) (by linarith), ?_⟩
   show dist (c • r) (c • y.Y X) ≤ c * o + δ
   rw [RadialMetricAction.distIdentity]
@@ -73,7 +73,7 @@ theorem rationalPointLog {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ) (ρ 
   have hSBound_8 := hr.hSBound
   have hValueNonneg : 0 < δ := lt_of_lt_of_le (by positivity) hr.hLe_9
   have hδ1 := hr.hOneBound
-  have differentiableOnEqExp : 0 < Real.log S := Real.log_pos (by linarith)
+  have argumentInProof_397 : 0 < Real.log S := Real.log_pos (by linarith)
   have hZImpl : Loc fun o => φ (X o) := hX.1.comp φ
   obtain ⟨s, hs, hsdImpl, -⟩ := isRatLePrimes w.bGt hZImpl hσ hValueNonneg hδ1 (hH X hX)
   have kInProof : (0 : ℝ) ≤ ρ := NNReal.coe_nonneg ρ

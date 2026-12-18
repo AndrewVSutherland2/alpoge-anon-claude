@@ -144,7 +144,7 @@ theorem valuationEqIdeal (pole : Arithmetic.V.DerivationCharZeroTheory.CharZeroI
     have h2 := hIB _ isIntegralInProof_189
     rw [map_mul, h1, one_mul] at h2
     exact absurd shiftInProof_7 (not_lt.mpr h2)
-  have differentiableOnEqExp : ∀ j x, v (d j x / x) ≤ 1 := by
+  have argumentInProof_397 : ∀ j x, v (d j x / x) ≤ 1 := by
     intro j
     have hAevalIdentity_23 : ∀ p : MvPolynomial (Fin s) κ, v (d j (aeval T p)) ≤ 1 := by
       intro p
@@ -196,7 +196,7 @@ theorem valuationEqIdeal (pole : Arithmetic.V.DerivationCharZeroTheory.CharZeroI
     exact place L v R' B hAlgebraMapMemO integralClosureAdjoin (fun b hb => (hB b).mp hb) hunit (d j) hByIdentity_370 hdB H hH0 hvH (hIB _ (isIntegralInProof_187 j))
   obtain ⟨i, hi⟩ := iMemVars hq
   obtain ⟨m, rfl⟩ : ∃ m, s = m + 1 := ⟨s - 1, by have := i.pos; omega⟩
-  refine ⟨m, T, v, hIsTranscendenceBasisEqBy_5, hIsIntegralAlgebraMapIdentity, shiftInProof_7, differentiableOnEqExp, T ∘ i.succAbove, fun l => hIsIntegralAlgebraMapIdentity _ (hTR _), fun P hP => ?_⟩
+  refine ⟨m, T, v, hIsTranscendenceBasisEqBy_5, hIsIntegralAlgebraMapIdentity, shiftInProof_7, argumentInProof_397, T ∘ i.succAbove, fun l => hIsIntegralAlgebraMapIdentity _ (hTR _), fun P hP => ?_⟩
   have hP' : map (algebraMap ℚ κ) P ≠ 0 := fun h =>
     hP (map_injective _ (algebraMap ℚ κ).injective (h.trans (map_zero _).symm))
   have hdvd := renameDivisibility_2 hi _ hP'

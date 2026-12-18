@@ -126,7 +126,7 @@ theorem comapGt_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
     (famZMod_32 : ∀ π, w.AtTopMeasureCondition sc (Q (e.lo π)) (st' (e.lo π))) (δ₀ : ℝ) (he : 54 * sc.e ≤ ResidueFamilyEstimates.oneInProof sc 1) :
     CondSuccCondition (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi)
              (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun v =>
-               comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+               comap (e.boxShearEquiv (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
         (famBox_6 e ha (fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun π => (famZMod_32 π).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (Real.sqrt (Fintype.card Pl) * (δ₀ + o₁ sc + 30 / t) + Fintype.card σ * (ResidueFamilyEstimates.oneInProof sc 1 + 30 / t)) := by
   classical
@@ -134,14 +134,14 @@ theorem comapGt_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
   have hPlNonneg : Fintype.card Pl = 0 := Fintype.card_eq_zero
   have hσ : Fintype.card σ = Fintype.card rInProof_4 := by
     rw [← Fintype.card_congr e]; simp [Fintype.card_sum]
-  have hsh : ∀ v : ℤ, ∀ X : Box Q, e.mvPolynomialDvdAeval v X = X := by
+  have hsh : ∀ v : ℤ, ∀ X : Box Q, e.boxShearEquiv v X = X := by
     intro v X; funext α
     exact e.boxSurjectiveEq v X α (fun ⟨π, _⟩ => isEmptyElim π)
-  have hz : (fun v => comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi matrixMorGt)) = fun _ => FamImpl.pi matrixMorGt := by
+  have hz : (fun v => comap (e.boxShearEquiv (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi matrixMorGt)) = fun _ => FamImpl.pi matrixMorGt := by
     funext v
     apply yIdentity_10
     funext X
-    show (FamImpl.pi matrixMorGt).Y (fun o => e.mvPolynomialDvdAeval (ν v) (X o)) = (FamImpl.pi matrixMorGt).Y X
+    show (FamImpl.pi matrixMorGt).Y (fun o => e.boxShearEquiv (ν v) (X o)) = (FamImpl.pi matrixMorGt).Y X
     simp only [hsh]
   rw [hz]
   intro X' hX'

@@ -29,10 +29,10 @@ open CastRingHomSeparableCondition_26 in
 theorem natDegreeDivLeOne : CastRingHomSeparableCondition_26 := by
   intro T hT f hsep hd H n hH a b hab hNeInProof
   set d := f.natDegree
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp [d] at hd
-  have expInProof_149 := oneLeBound rEqZero hH
+  have expInProof_149 := oneLeBound argumentInProof_438 hH
   have hδ : 1 / ((n : ℝ) + 1) ≤ 1 := by
     rw [div_le_one (by positivity)]; linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
   have hA : (0 : ℝ) ≤ (T (d + 1) n : ℝ) := Nat.cast_nonneg _

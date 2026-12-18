@@ -136,7 +136,7 @@ theorem cmpUnit (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (
   have g0Impl := G.subalgebraBound_2.trans h0
   have a : ∀ {n j}, n ≤ b → Le j b n := Le.subInProof_2
   have c3Impl : Le 4 b (2 * (1 + b + 2 * (b * b))) :=
-    Le.mul Le.ackBound ((Le.add (j := 1) Le.ackBound (a le_rfl)).add (Le.mul Le.ackBound (Le.mul (j := 0) (a le_rfl) (a le_rfl))))
+    Le.mul Le.of_le_65536 ((Le.add (j := 1) Le.of_le_65536 (a le_rfl)).add (Le.mul Le.of_le_65536 (Le.mul (j := 0) (a le_rfl) (a le_rfl))))
   have ofNatCond : Le (25 + 4) b (SiegelOptimalBounds.iteratedTower 25 (2 * (1 + b + 2 * (b * b)))) := fun B => (SiegelOptimalBounds.succPowLePowRightLe 25 (c3Impl B)).trans (SiegelOptimalBounds.addIdentity_19 25 4 b).le
   have ch := chartImpl casesOnInProof_4 padicIntDistinct l1 t h1 g0Impl
   generalize SiegelOptimalBounds.iteratedTower 25 (2 * (1 + b + 2 * (b * b))) = Δ at ofNatCond ch
@@ -174,14 +174,14 @@ theorem cmpUnit (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (
       exact ⟨s'⁻¹ * s, mul_ne_zero (inv_ne_zero s1) s0, by rw [mul_smul, u', inv_smul_smul₀ s1]⟩)] at this
   have c0 : Fintype.card (toLexInProof g M) ≤ b := by simpa [two_mul] using G.le.2.trans h0
   have c1 : Le 1 b (Fintype.card (idealMvPowerSeries_2 g)) := ((a g0Impl).add (a g0Impl)).lamInProof_2 (by simp)
-  have c2 : Le 3 b (b * b ^ 2) := (a le_rfl).mul (Le.pow (j := 0) (a le_rfl) Le.ackBound)
+  have c2 : Le 3 b (b * b ^ 2) := (a le_rfl).mul (Le.pow (j := 0) (a le_rfl) Le.of_le_65536)
   rw [Finset.card_product, Finset.card_product, Fintype.card_piFinset, Fintype.card_piFinset, Finset.prod_const, Finset.prod_const,
     Finset.card_univ, Finset.card_univ, Finset.card_univ, Fintype.card_fun, Fintype.card_prod, Fintype.card_prod,
     show (Finset.Icc (-(b * b ^ 2 : ℕ) : ℤ) (b * b ^ 2 : ℕ)).card = b * b ^ 2 + b * b ^ 2 + 1 by rw [Int.card_Icc]; omega]
   refine SiegelOptimalBounds.up (SiegelOptimalBounds.integralBoundEqMin (G.factorialBound.mono h0) (Le.mono (j := 25 + 4 + 1) (Le.mul ofNatCond
-    (Le.mono (j := 8) (Le.mul (((c2.add c2).add Le.ackBound).pow ((c1.mul c1).mul (c1.mul c1)).mono) (Le.mul ((a c0).pow (a c0))
+    (Le.mono (j := 8) (Le.mul (((c2.add c2).add Le.of_le_65536).pow ((c1.mul c1).mul (c1.mul c1)).mono) (Le.mul ((a c0).pow (a c0))
       (Le.pow (j := 4) ?_ (a c0))))))))
-  exact (Le.mul Le.ackBound (Le.pow (j := 1) (a (G.le.1.trans h0)) Le.ackBound)).lamInProof_2
+  exact (Le.mul Le.of_le_65536 (Le.pow (j := 1) (a (G.le.1.trans h0)) Le.of_le_65536)).lamInProof_2
     ((Multiset.toFinset_card_le _).trans (Polynomial.card_nthRoots _ _))
 
 end PureShimuraBounds.B.SetOfForallSumEqZeroIffOfNonnegTheory

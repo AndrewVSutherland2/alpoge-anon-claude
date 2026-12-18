@@ -47,22 +47,22 @@ structure CharZeroCondition_2 (P : Set X) (x : X) (φ : X → ℝ) : Prop where
   topInProof : ∃ x' ∈ P, ∀ z ∈ P, conePairing z x' = -φ z
 
 namespace CharZeroCondition_2
-theorem lamEqFinrankIdentity (h : CharZeroCondition_2 P x φ) : ∃ x', x ⊞₂ x' = 0 ∧ ∀ z ∈ P, RadialMetricAction.IdealIndRenameBindData x x' z := by
+theorem lamEqFinrankIdentity (h : CharZeroCondition_2 P x φ) : ∃ x', x ⊞₂ x' = 0 ∧ ∀ z ∈ P, RadialMetricAction.ConePairingsCancelAt x x' z := by
   obtain ⟨x', hx', e'⟩ := h.topInProof
   have h1 := h.lowIdentity x h.mem
   have h2 := e' x h.mem
   refine ⟨x', valueEqZero_68 ((pow_left_inj₀ (valueNonneg _) (valueNonneg _) two_ne_zero).mp ?_)
     (by linarith [matrixEqPow x]), fun z hz => ?_⟩
   · linarith [matrixEqPow x, matrixEqPow x', h.lowIdentity x' hx', e' x' hx', matrixIdentity x x']
-  simp [RadialMetricAction.IdealIndRenameBindData, h.lowIdentity z hz, e' z hz]
+  simp [RadialMetricAction.ConePairingsCancelAt, h.lowIdentity z hz, e' z hz]
 
 omit [IsCompleteCAT0 X] in
-theorem matrixGt_52 {n n' : X} (hn : n ∈ P) (hn' : n' ∈ P) (h : ∀ z ∈ P, RadialMetricAction.IdealIndRenameBindData n n' z) :
+theorem matrixGt_52 {n n' : X} (hn : n ∈ P) (hn' : n' ∈ P) (h : ∀ z ∈ P, RadialMetricAction.ConePairingsCancelAt n n' z) :
     CharZeroCondition_2 P n fun z => conePairing z n :=
   ⟨hn, fun _ _ => rfl, n', hn', fun z hz => eq_neg_of_add_eq_zero_right (h z hz)⟩
 
 omit [IsCompleteCAT0 X] in
-theorem matrixGt_55 {n n' : X} (hn : n ∈ P) (hn' : n' ∈ P) (h : ∀ z ∈ P, RadialMetricAction.IdealIndRenameBindData n n' z) :
+theorem matrixGt_55 {n n' : X} (hn : n ∈ P) (hn' : n' ∈ P) (h : ∀ z ∈ P, RadialMetricAction.ConePairingsCancelAt n n' z) :
     CharZeroCondition_2 P n' fun z => -conePairing z n :=
   ⟨hn', fun z hz => eq_neg_of_add_eq_zero_right (h z hz), n, hn, fun _ _ => (neg_neg _).symm⟩
 
@@ -88,7 +88,7 @@ theorem elimInProof (h : CharZeroCondition_2 P x φ) (hu : u ∈ P) (hu' : u' �
 theorem grpOverIdentity_13 (h : CharZeroCondition_2 P x φ) {v : ℕ → X} (hvImpl : ∀ i, v i ∈ P) (N : ℕ) :
     grpOver v N ⊞₂ x = grpOver (fun i => v i ⊞₂ x) N :=
   let ⟨_, ho, hp⟩ := h.lamEqFinrankIdentity
-  grpOverIdentity_6 (isClosedProjIdentity ho) (f := (· ⊞₂ x)) (fun _ ha _ hb => IdealIndRenameBindData.distBound ho ha hb)
+  grpOverIdentity_6 (isClosedProjIdentity ho) (f := (· ⊞₂ x)) (fun _ ha _ hb => ConePairingsCancelAt.distBound ho ha hb)
     (fun i => hp _ (hvImpl i)) N
 
 variable (hP : SmulBoxSpanDisjointUnionRightData P)
@@ -115,7 +115,7 @@ theorem spanInProof {σ : Type} {s : Finset σ} {v : σ → X} {χ : σ → X �
   (spanMembership_4 (r := fun x (φ : X → ℝ) => CharZeroCondition_2 P x φ) (CharZeroCondition_2.aevalIff hP)
     (fun _ _ _ _ a b => CharZeroCondition_2.box hP a b) h).congr fun z _ => Finset.sum_apply z s χ
 
-theorem subMembership {n n' : X} (hn : n ∈ P) (hn' : n' ∈ P) (h : ∀ z ∈ P, RadialMetricAction.IdealIndRenameBindData n n' z) (α : ℝ) :
+theorem subMembership {n n' : X} (hn : n ∈ P) (hn' : n' ∈ P) (h : ∀ z ∈ P, RadialMetricAction.ConePairingsCancelAt n n' z) (α : ℝ) :
     CharZeroCondition_2 P (subMembership n n' α) fun z => α * conePairing z n := by
   refine (CharZeroCondition_2.box hP (CharZeroCondition_2.smul hP (matrixGt_52 hn hn' h) α.toNNReal)
     (CharZeroCondition_2.smul hP (matrixGt_55 hn hn' h) (-α).toNNReal)).congr fun z _ => ?_

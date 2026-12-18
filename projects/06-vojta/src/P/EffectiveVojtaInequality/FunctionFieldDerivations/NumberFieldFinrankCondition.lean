@@ -3,12 +3,12 @@ import P.EffectiveVojtaInequality.FunctionFieldDerivations.VojtaBound
 
 namespace Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl
 open Arithmetic.V
-open Arithmetic.V.EffectiveForm (ValuationCondition jump Lift ClosedConditionDimCondition ChainLiftValidData NumberFieldCardCondition_2 LiftCardConditionCondition_2 LiftCardConditionCondition_3)
+open Arithmetic.V.EffectiveForm (IsGrowthFunction jump Lift JumpLift HoldsAbove NumberFieldCardCondition_2 LiftCardConditionCondition_2 LiftCardConditionCondition_3)
 
-def CardConditionCondition_3 : Prop := ∀ G G', ClosedConditionDimCondition 3 G G' → HouseConditionCondition G → ModelIdealCondition_2 G'
-def ModelConditionCondition_6 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → ChainLiftValidData G EffectiveForm.SizeCalculus.ModelCondition → ChainLiftValidData G ModelIdealCondition_2 → MvPolynomialCardCondition_22 G'
-def ModelConditionCondition_8 : Prop := ∀ G G', ClosedConditionDimCondition 2 G G' → NumberFieldCardCondition_2 G → MvPolynomialCardCondition_22 G → MvPolynomialCardCondition_25 G'
-def ModelConditionCondition_4 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → ChainLiftValidData G EffectiveForm.SizeCalculus.ModelCondition → ChainLiftValidData G MvPolynomialCardCondition_25 → ArithmeticAllDegreesFormCondition_8 G'
+def CardConditionCondition_3 : Prop := ∀ G G', JumpLift 3 G G' → HouseConditionCondition G → ModelIdealCondition_2 G'
+def ModelConditionCondition_6 : Prop := ∀ G G', JumpLift 1 G G' → HoldsAbove G EffectiveForm.SizeCalculus.ModelCondition → HoldsAbove G ModelIdealCondition_2 → MvPolynomialCardCondition_22 G'
+def ModelConditionCondition_8 : Prop := ∀ G G', JumpLift 2 G G' → NumberFieldCardCondition_2 G → MvPolynomialCardCondition_22 G → MvPolynomialCardCondition_25 G'
+def ModelConditionCondition_4 : Prop := ∀ G G', JumpLift 1 G G' → HoldsAbove G EffectiveForm.SizeCalculus.ModelCondition → HoldsAbove G MvPolynomialCardCondition_25 → ArithmeticAllDegreesFormCondition_8 G'
 
 structure NumberFieldFinrankCondition_20 : Prop where
   logInProof : NumberFieldLogFinrankCondition
@@ -80,7 +80,7 @@ theorem liftHeight_2 (bGt : NumberFieldLogCondition) (logInProof : NumberFieldLo
     (generator : LiftCondition_29) (exchange : LiftCondition_89) (tree : LiftCondition_74)
     (model : LiftCondition_61) (choice : LiftCondition_59) (root : LiftCondition_92) (contraction : LiftCondition_56)
     (gate : ExplicitInequalitiesImpl.LiftEffectiveFormCondition) (relation : ExplicitInequalitiesImpl.LiftEffectiveFormCondition_2) (step : ExplicitInequalitiesImpl.EffectiveFormLiftCondition_4) : ModelConditionCondition_6 := by
-  intro G G' hG (la : ChainLiftValidData G^[99 ^ 0] _) (lamBinEntropy : ChainLiftValidData G^[99 ^ 0] _)
+  intro G G' hG (la : HoldsAbove G^[99 ^ 0] _) (lamBinEntropy : HoldsAbove G^[99 ^ 0] _)
   have h₀ := hG.1
   have he := h₀.liftInProof_3 0 fun _ h => height _ _ h
   have ta := h₀.liftInProof_3 0 fun _ h => tangent _ _ h
@@ -100,7 +100,7 @@ theorem liftHeight_2 (bGt : NumberFieldLogCondition) (logInProof : NumberFieldLo
   exact ((h₀.liftInProof_3 4 fun _ h => step bGt (basis dual ext) _ _ h (la.at h₀ 4) (ta.at h₀ 4) (singleMembership.at h₀ 4) (evalIdentity_4.at h₀ 4)
     (sr.at h₀ 4)).next h₀) _ hG.2
 
-theorem stepFinal (bGt : NumberFieldLogCondition) (normLeEval : EffectiveForm.ValuationConditionJumpCondition) (level : EliminationStepOfTrichotomy) (final : LiftConditionLiftCondition) :
+theorem stepFinal (bGt : NumberFieldLogCondition) (normLeEval : EffectiveForm.GrowthIterationLaws) (level : EliminationStepOfTrichotomy) (final : LiftConditionLiftCondition) :
     ModelConditionCondition_8 := fun G _ h next step =>
   final bGt _ _ ((normLeEval G h.1).2.2.2.2.2.2.2.2.2.2 1 _ h).2 (level bGt G _ ⟨h.1, fun _ => le_rfl⟩ next step)
 
@@ -112,7 +112,7 @@ theorem liftHeight (bGt : NumberFieldLogCondition) (dual : DualCondition_2) (ext
     (normLeEval : EffectiveForm.HeightBounds.LiftDualConditionCondition_3) (frames : LiftCondition_13) (quot : LiftCondition_26) (normal : LiftCondition_23)
     (algebraicIndependentIdentity : LiftCondition_27) (algebraMapIff : LiftCondition_22) (hypersurfaceImpl : LiftCondition_28) (field : LiftDualConditionCondition_2)
     (expansionInProof_3 : LiftDualConditionCondition) (impArithmeticGt : DualConditionCondition) : ModelConditionCondition_4 := by
-  intro G G' hG (la : ChainLiftValidData G^[99 ^ 0] _) (normedFieldEqNorm : ChainLiftValidData G^[99 ^ 0] _)
+  intro G G' hG (la : HoldsAbove G^[99 ^ 0] _) (normedFieldEqNorm : HoldsAbove G^[99 ^ 0] _)
   have h₀ := hG.1
   have he := h₀.liftInProof_3 0 fun _ h => height _ _ h
   have ta := h₀.liftInProof_3 0 fun _ h => tangent _ _ h
@@ -135,18 +135,18 @@ theorem liftHeight (bGt : NumberFieldLogCondition) (dual : DualCondition_2) (ext
   exact ⟨(fr.next h₀) _ hG.2, (ga.next h₀) _ hG.2, (mapMulMulNeZeroEq.next h₀) _ hG.2, (hy.next h₀) _ hG.2,
     impArithmeticGt dual ext _ ((vandermondeEqProd.next h₀) _ hG.2)⟩
 
-theorem vojtaBoundImpl_allDegreesForm (bGt : NumberFieldLogCondition) (normLeEval : EffectiveForm.ValuationConditionJumpCondition) (base : ValuationConditionBaseBoundCondition) (next : EffectiveForm.LiftCardConditionCondition)
+theorem vojtaBoundImpl_allDegreesForm (bGt : NumberFieldLogCondition) (normLeEval : EffectiveForm.GrowthIterationLaws) (base : ValuationConditionBaseBoundCondition) (next : EffectiveForm.LiftCardConditionCondition)
     (size : EffectiveForm.CardConditionCondition_4) (gate : CardConditionCondition_3) (step : ModelConditionCondition_6) (algebraicIndependentGtIdeal : ModelConditionCondition_8) (argumentInProof_161 : ModelConditionCondition_4) {B : ℕ → ℕ}
     (maxInProof_9 : HouseConditionCondition B) : ArithmeticAllDegreesFormCondition_8 (vojtaBoundImpl B) := by
   obtain ⟨h₀, hc⟩ := base bGt B maxInProof_9
   unfold vojtaBoundImpl
   generalize baseBoundImpl B = G at h₀ hc
-  have up : ∀ i j, ClosedConditionDimCondition i G (jump^[i + j] G) := (normLeEval _ h₀).2.2.2.2.2.2.2.2.2.1
-  have good : ∀ i, ValuationCondition (jump^[i] G) := fun i => by
+  have up : ∀ i j, JumpLift i G (jump^[i + j] G) := (normLeEval _ h₀).2.2.2.2.2.2.2.2.2.1
+  have good : ∀ i, IsGrowthFunction (jump^[i] G) := fun i => by
     induction i with
     | zero => exact h₀
     | succ i ih => rw [Function.iterate_succ_apply']; exact (normLeEval _ ih).2.2.1
-  have mid : ∀ i j, ClosedConditionDimCondition j (jump^[i] G) (jump^[j + i] G) := fun i j =>
+  have mid : ∀ i j, JumpLift j (jump^[i] G) (jump^[j + i] G) := fun i j =>
     ⟨good i, fun b => by rw [Function.iterate_add_apply]⟩
   have hs : MvPolynomialCardCondition_22 (jump^[4] G) :=
     step _ _ (mid 3 1) (fun _ h => size _ _ ⟨h₀, h⟩) fun _ h => gate _ _ ⟨h₀, h⟩ hc

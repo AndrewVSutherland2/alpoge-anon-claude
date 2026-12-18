@@ -28,19 +28,19 @@ theorem univCardLeMatrix {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type}
   obtain ⟨B, hB⟩ := IndepIsDenseTheory.existsIndRangeIdentity hX
   have hfw : IsFixedByStabilizer X (aevalEqRange w.A.toGaussianGeometry 1 (y.Y X)) := submoduleMatrix_35 hX.1 hfX 1
   have hSubmoduleMatrixIdentity_37 : SubmoduleMatrixSubmoduleSize (aevalEqRange w.A.toGaussianGeometry 1 (y.Y X)) := IsFixedByStabilizer.impMono hfw hX.1
-  have hpc := projIdentity (submoduleMatrixIsClosed X).1 (submoduleMatrixIsClosed X).2 (y.Y X ⊞₂ (1 : ℝ≥0) • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)
-  have hw2Impl : conePairing (y.Y X ⊞₂ (1 : ℝ≥0) • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (aevalEqRange w.A.toGaussianGeometry 1 (y.Y X)) =
+  have hpc := projIdentity (submoduleMatrixIsClosed X).1 (submoduleMatrixIsClosed X).2 (y.Y X ⊞₂ (1 : ℝ≥0) • B.smulNegCoordinateFiltration w.A.toGaussianGeometry)
+  have hw2Impl : conePairing (y.Y X ⊞₂ (1 : ℝ≥0) • B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (aevalEqRange w.A.toGaussianGeometry 1 (y.Y X)) =
       radius (aevalEqRange w.A.toGaussianGeometry 1 (y.Y X)) ^ 2 := by
     rw [iocIdentity hB hfX 1]
     exact hpc.2.1
-  have hopImpl : B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry ⊞₂ B.top w.A.toGaussianGeometry = 0 := by
+  have hopImpl : B.smulNegCoordinateFiltration w.A.toGaussianGeometry ⊞₂ B.top w.A.toGaussianGeometry = 0 := by
     rw [boxMidIdentityEq]
-    exact FamElimInrDepNilData.topInProof B
-  have hp : IdealIndRenameBindData (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (B.top w.A.toGaussianGeometry) (y.Y X) := by
+    exact RenamedBlock.topInProof B
+  have hp : ConePairingsCancelAt (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (B.top w.A.toGaussianGeometry) (y.Y X) := by
     have h := LevelLift.topInProof_4 (W := w.A.toGaussianGeometry) (LevelLift.subringInProof_29 hB hfX)
     show _ + _ = 0
     exact (add_comm _ _).trans h
-  have hsplit := (IdealIndRenameBindData.addIdentity_25 hopImpl hp 0 1).2
+  have hsplit := (ConePairingsCancelAt.addIdentity_25 hopImpl hp 0 1).2
   rw [zero_add, RadialMetricAction.valueEqZero_3, RadialMetricAction.boxEqTop] at hsplit
   have hValueNonneg_100 : 0 ≤ conePairing (entropyFiltration w.A.toGaussianGeometry X) (aevalEqRange w.A.toGaussianGeometry 1 (y.Y X)) := by
     haveI : Nonempty Γ := ⟨X (Classical.arbitrary MixedSampleSpace)⟩
@@ -51,10 +51,10 @@ theorem univCardLeMatrix {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type}
       leAntisymmSetoidBoundEq (fun ω ω' h => e.injective h) (fun ω ω' h => by simp only [Function.comp_apply, h])
     rw [hF]
     exact matrixNonneg submoduleInProof_64 submoduleInProof_68 hX' hSubmoduleMatrixIdentity_37
-  have hb := matrixBound (aevalEqRange w.A.toGaussianGeometry 1 (y.Y X)) (y.Y X ⊞₂ (1 : ℝ≥0) • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)
+  have hb := matrixBound (aevalEqRange w.A.toGaussianGeometry 1 (y.Y X)) (y.Y X ⊞₂ (1 : ℝ≥0) • B.smulNegCoordinateFiltration w.A.toGaussianGeometry)
     ((1 : ℝ≥0) • B.top w.A.toGaussianGeometry)
-  rw [hsplit, matrixIdentity _ (y.Y X ⊞₂ (1 : ℝ≥0) • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry), hw2Impl,
-    matrixIdentity _ ((1 : ℝ≥0) • B.top w.A.toGaussianGeometry), matrixIdentity_4, FamElimInrDepNilData.Is.top (W := w.A.toGaussianGeometry) hB,
+  rw [hsplit, matrixIdentity _ (y.Y X ⊞₂ (1 : ℝ≥0) • B.smulNegCoordinateFiltration w.A.toGaussianGeometry), hw2Impl,
+    matrixIdentity _ ((1 : ℝ≥0) • B.top w.A.toGaussianGeometry), matrixIdentity_4, RenamedBlock.Is.top (W := w.A.toGaussianGeometry) hB,
     matrixIdentity _ (y.Y X)] at hb
   nlinarith [mul_nonneg (1 : ℝ≥0).coe_nonneg hValueNonneg_100]
 

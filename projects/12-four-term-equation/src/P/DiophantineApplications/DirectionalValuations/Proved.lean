@@ -11,9 +11,9 @@ namespace gIdentityValue
 
 def mk (r : ℝ) (n : ℤ) : Γ := ((Multiplicative.ofAdd (toLex (r, n)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ)
 
-lemma multiplicativeIdentity (x : Γ) (hx : x ≠ 0) : x = mk (logLeNatAbs x) (-primrecSucc x) := by
+lemma multiplicativeIdentity (x : Γ) (hx : x ≠ 0) : x = mk (logSize x) (-ord x) := by
   obtain ⟨y, rfl⟩ := WithZero.ne_zero_iff_exists.mp hx
-  simp [mk, logLeNatAbs, primrecSucc]
+  simp [mk, logSize, ord]
 
 lemma lieEqFinrank (r r' : ℝ) (n n' : ℤ) : mk r n ≤ mk r' n' ↔ r < r' ∨ (r = r' ∧ n ≤ n') := by
   unfold mk
@@ -26,7 +26,7 @@ lemma mulEqAdd_5 (r r' : ℝ) (n n' : ℤ) : mk r n * mk r' n' = mk (r + r') (n 
 
 lemma oneIdentity_85 : mk 0 0 = 1 := rfl
 
-lemma cEqOne (x : Γ) (hx : x ≠ 0) (h1 : logLeNatAbs x = 0) (h2 : primrecSucc x = 0) : x = 1 := by
+lemma cEqOne (x : Γ) (hx : x ≠ 0) (h1 : logSize x = 0) (h2 : ord x = 0) : x = 1 := by
   rw [multiplicativeIdentity x hx, h1, h2]; rfl
 
 lemma powBoundInProof_215 {F : Type} [Field F] (w : Valuation F Γ) (a b : F) (m : Γ) (ha : w (a ^ 2) ≤ m)
@@ -214,7 +214,7 @@ lemma oneBound_350 (b : K) (hb : subalgebraInProof c b) (s : K) : H.u b (ι s) �
   · rw [hs, map_zero, map_zero]; exact zero_le
   · exact (oneIdentity_365 H b hb s hs).le
 
-lemma primrecSuccEqZero : primrecSucc (0 : Γ) = 0 := by simp [primrecSucc]
+lemma primrecSuccEqZero : ord (0 : Γ) = 0 := by simp [ord]
 
 lemma subIdentity_276 (b : K) (hb : subalgebraInProof c b) : H.u b (z - ι b) = mk 0 (-1) := by
   have h1 := (H.place b hb).2
@@ -930,15 +930,15 @@ lemma exists_sq_add_mul_sq_add_two_mul : SubmoduleConditionDetCondition := by
     obtain ⟨P, Q, hcop, hP, hQ, hw0, hHrEqHw⟩ := padicAlgCl_22 g hg
     have hP' := hpz P hP
     have hQ' := hpz Q hQ
-    set finsuppStrictBound := g * Polynomial.aeval z Q / Polynomial.aeval z P with argInProof_23
-    have hDivNeZeroDistinct_11 : finsuppStrictBound ≠ 0 := div_ne_zero (mul_ne_zero hg hQ') hP'
-    have hDetLogEqInvDiv : finsuppStrictBound⁻¹ ∈ detLog z c η := by rw [argInProof_23, inv_div]; exact hHrEqHw
-    have hEvalEqZero : g = Polynomial.aeval z P * (Polynomial.aeval z Q)⁻¹ * finsuppStrictBound := by
+    set argumentInProof_399 := g * Polynomial.aeval z Q / Polynomial.aeval z P with argInProof_23
+    have hDivNeZeroDistinct_11 : argumentInProof_399 ≠ 0 := div_ne_zero (mul_ne_zero hg hQ') hP'
+    have hDetLogEqInvDiv : argumentInProof_399⁻¹ ∈ detLog z c η := by rw [argInProof_23, inv_div]; exact hHrEqHw
+    have argumentInProof_411 : g = Polynomial.aeval z P * (Polynomial.aeval z Q)⁻¹ * argumentInProof_399 := by
       rw [argInProof_23]; field_simp
     have hgood := valuationCondition_4 H a _ _ _ (valuationCondition_4 H a _ _ _
       (valuationCondition_6 H a ∅ _ (Set.empty_subset _) _ (valuationConditionPolynomial H a P)) (valuationConditionMemRoots H a Q hz))
-      (valuationCondition_6 H a ∅ _ (Set.empty_subset _) _ (valuationCondition_56 H hf he a ha1Impl hz0Impl hex finsuppStrictBound hw0 hDetLogEqInvDiv hDivNeZeroDistinct_11))
-    rw [← hEvalEqZero] at hgood
+      (valuationCondition_6 H a ∅ _ (Set.empty_subset _) _ (valuationCondition_56 H hf he a ha1Impl hz0Impl hex argumentInProof_399 hw0 hDetLogEqInvDiv hDivNeZeroDistinct_11))
+    rw [← argumentInProof_411] at hgood
     obtain ⟨x, hx1, hx2, hx3, hPowLeX_3⟩ := hgood
     refine ⟨x, hx1, hx2, hx3, fun b hb hgb => hPowLeX_3 b hb fun hBMemRoots => ?_⟩
     have hRootsIdentity_2 : b ∈ Q.roots := hBMemRoots
@@ -952,8 +952,8 @@ lemma exists_sq_add_mul_sq_add_two_mul : SubmoduleConditionDetCondition := by
       simp at this
     have h1 := polynomialEqOne_8 H b hb P hP hBNotMemRoots
     have h2 := polynomialLtOne_3 H b hb Q hRootsIdentity_2
-    have h3 := detLogEqOne_2 H hf he a ha1Impl hz0Impl hex finsuppStrictBound hw0 hDetLogEqInvDiv hDivNeZeroDistinct_11 (H.u b) (Or.inr ⟨b, hb, rfl⟩)
-    have e : g * Polynomial.aeval z Q = Polynomial.aeval z P * finsuppStrictBound := by
+    have h3 := detLogEqOne_2 H hf he a ha1Impl hz0Impl hex argumentInProof_399 hw0 hDetLogEqInvDiv hDivNeZeroDistinct_11 (H.u b) (Or.inr ⟨b, hb, rfl⟩)
+    have e : g * Polynomial.aeval z Q = Polynomial.aeval z P * argumentInProof_399 := by
       rw [argInProof_23]; field_simp
     have := congrArg (H.u b) e
     rw [map_mul, map_mul, h1, h3, one_mul] at this

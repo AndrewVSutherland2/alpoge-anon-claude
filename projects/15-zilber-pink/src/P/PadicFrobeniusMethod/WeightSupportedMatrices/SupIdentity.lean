@@ -43,7 +43,7 @@ theorem continuousLinearMapProj {K v g g' : FlipCondition n A} (u : IsUnit K.det
 end
 
 variable {p : ℕ} {e : Loc p} (v : IsRegularIsAdicCompleteCondition p e.w.V) {π : e.w.V} {Λ : ChevalleyGroups.LtImpl e.l}
-theorem subgroupEquivEval {ι : Type} [Finite ι] {f : ι → e.w.V} {r : ℝ} (tendstoGtAtTop : 0 ≤ r) (h : ∀ i, e.v.ν (f i) ≤ r) : ∃ t : e.w.V, e.v.ν t ≤ r ∧ ∀ i, t ∣ f i :=
+theorem exists_common_divisor_le {ι : Type} [Finite ι] {f : ι → e.w.V} {r : ℝ} (tendstoGtAtTop : 0 ≤ r) (h : ∀ i, e.v.ν (f i) ≤ r) : ∃ t : e.w.V, e.v.ν t ≤ r ∧ ∀ i, t ∣ f i :=
   let ⟨t, a, _, b⟩ := valuationBound 0 f; ⟨t, a.elim (fun u => u ▸ (map_zero e.v.ν).trans_le tendstoGtAtTop) fun ⟨i, u⟩ => u ▸ h i, b⟩
 variable (e) in
 def supIdentity {A : Type} [CommRing A] (w : Fin e.s.m → A) : MatrixMvPolynomialCondition e.s.N A := ∑ k, w k • Pi.single (e.s.low k).1 1

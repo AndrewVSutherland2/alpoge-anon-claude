@@ -93,7 +93,7 @@ theorem rootFix : CoefficientNormCondition := by
     have := hc.subset_connectedComponentIn (x := (a, σ a)) ⟨_, ha, rfl⟩
       (by rintro _ ⟨w, hw, rfl⟩; exact hsh w hw)
     exact fun w hw => this ⟨w, hw, rfl⟩
-  have arithmeticLevelSeven_35 : ∀ p ∈ S0, SubMatrixRelEqCases U Q p.1 p.2 := fun p hp => by
+  have arithmeticLevelSeven_35 : ∀ p ∈ S0, IsSolutionAt U Q p.1 p.2 := fun p hp => by
     obtain ⟨s, -, h2, h3⟩ := connectedComponentIn_subset _ _ hp
     exact h2 ▸ h3.self_of_nhds
   set L := mulMemE A hA.isUnit with hL

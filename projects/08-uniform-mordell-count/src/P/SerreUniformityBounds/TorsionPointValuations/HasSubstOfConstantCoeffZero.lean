@@ -38,9 +38,9 @@ private theorem powIdentity_828 {K : Type} [Field K] (x y a b c p q r : K⟦X⟧
 
 theorem hasSubstOfConstantCoeffZero : CharZeroConstantCoeffCondition := by
   intro K _ _ j₀ u φ ψ _ hu hφ finsuppSingle_54 hψφ
-  obtain ⟨hConstantCoeffEqZero, hφ1, hCompDerIdentity⟩ := hφ
+  obtain ⟨argumentInProof_407, hφ1, hCompDerIdentity⟩ := hφ
   have hψ : HasSubst ψ := HasSubst.of_constantCoeff_zero' finsuppSingle_54
-  have hφψ : PowerSeries.subst ψ φ = X := powerSeriesEqX_4 hConstantCoeffEqZero (hφ1 ▸ hu) hψφ
+  have hφψ : PowerSeries.subst ψ φ = X := powerSeriesEqX_4 argumentInProof_407 (hφ1 ▸ hu) hψφ
   set σ := substAlgHom (R := K) hψ with hσ
   have hMem_33 : ∀ f : K⟦X⟧, σ f = PowerSeries.subst ψ f := fun f => by
     rw [hσ, coe_substAlgHom]

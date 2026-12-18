@@ -73,7 +73,7 @@ theorem logHeightBound_6 {m : ℕ} (hm : 1 ≤ m) {x₀ : Fin 3 → ℤ} (h : �
     ∑ j, Height.logHeight₁ (arithmeticInProof_106 m x₀ j) ≤ 5 / 2 * Real.log m := by
   have hm' : (1 : ℝ) ≤ m := by exact_mod_cast hm
   have hs : 1 ≤ √(m : ℝ) := Real.one_le_sqrt.2 hm'
-  have differentiableOnEqExp : Real.log √(m : ℝ) = Real.log m / 2 := Real.log_sqrt (by positivity)
+  have argumentInProof_397 : Real.log √(m : ℝ) = Real.log m / 2 := Real.log_sqrt (by positivity)
   have h0 : Height.logHeight₁ ((m : ℤ) : ℚ) ≤ Real.log m :=
     logHeightLeFinrank_6 hm' (by simp)
   simp only [Fin.sum_univ_four, arithmeticInProof_106, Matrix.cons_val]
@@ -187,7 +187,7 @@ theorem minBound_9 {δ : ℝ} (hLe_104 : δ ≤ 1 / 4) : 40 / δ ≤ (minInProof
 theorem filterLeMul {G : ℕ → ℕ} (fibre : CorollariesCondition_4 G) (aevalEqAlgebraMap : MvPolynomialTotalDegreeCondition_16 G) (count : MvPolynomialCardCondition_19)
     (vertical : EndConditionMvPolynomialCondition_2) (score : EndConditionMvPolynomialCondition) (fieldEqCorollaries : MvPolynomialMvPolynomialCondition_9) (isIntegralEqMul : MvPolynomialRingKrullDimCondition)
     {δ : ℝ} (hδ : 0 < δ) (hLe_104 : δ ≤ 1 / 4) {m : ℕ} (hm : 1 ≤ m)
-    (differentiableOnEqExp : (4 + 4 * (G (minInProof_8 δ + 1) : ℝ)) / δ ≤ Real.log m) {S : Finset (Fin 3 → ℤ)}
+    (argumentInProof_397 : (4 + 4 * (G (minInProof_8 δ + 1) : ℝ)) / δ ≤ Real.log m) {S : Finset (Fin 3 → ℤ)}
     (hS : ∀ x ∈ S, arithmeticInProof_14 x = m ∧ univGcd x = 1) {x₀ : Fin 3 → ℤ} (hx₀ : x₀ ∈ S)
     (hdiff : ∀ x ∈ S, ∀ i, |((x i - x₀ i : ℤ) : ℝ)| ≤ (m : ℝ) ^ (1 / 4 - δ)) (c : Fin 3) :
     ((S.filter fun x => ∀ i, |x i| ≤ |x c|).card : ℝ) ≤
@@ -245,7 +245,7 @@ theorem filterLeMul {G : ℕ → ℕ} (fibre : CorollariesCondition_4 G) (aevalE
       have := (div_le_iff₀ hδ).1 hg
       nlinarith
     have hL : 4 + 4 * (G (g + 1) : ℝ) ≤ δ * Real.log m := by
-      have := (div_le_iff₀ hδ).1 differentiableOnEqExp
+      have := (div_le_iff₀ hδ).1 argumentInProof_397
       linarith
     have := addLtMul_8 hδ hLe_104 (Nat.cast_nonneg _) hL hOneBound_51 hH0 hH hClosedBallMembership hX
     push_cast
@@ -287,7 +287,7 @@ theorem fibreCount : ValuationConditionExpMinCondition := by
   have hm0 : 0 < (m : ℝ) := by linarith
   by_cases hLe_104 : δ ≤ 1 / 4
   · rw [min_eq_left hLe_104] at ha
-    have differentiableOnEqExp : a ≤ Real.log m := by
+    have argumentInProof_397 : a ≤ Real.log m := by
       rw [← Real.log_exp a]; exact Real.log_le_log (Real.exp_pos a) hexpImpl
     rcases S.eq_empty_or_nonempty with rfl | ⟨x₀, hx₀⟩
     · simp; positivity
@@ -305,7 +305,7 @@ theorem fibreCount : ValuationConditionExpMinCondition := by
     calc (S.card : ℝ) ≤ ∑ c : Fin 3, ((S.filter fun x => ∀ i, |x i| ≤ |x c|).card : ℝ) := hcard
       _ ≤ ∑ _c : Fin 3, 2 * (G (G (minInProof_8 δ) + minInProof_8 δ) : ℝ) * (m : ℝ) ^ (δ / 2) :=
           Finset.sum_le_sum fun c _ => filterLeMul fibre aevalEqAlgebraMap count vertical score fieldEqCorollaries isIntegralEqMul hδ hLe_104
-            (by exact_mod_cast hm1.le) (by rw [← ha]; exact differentiableOnEqExp) hS hx₀ hd c
+            (by exact_mod_cast hm1.le) (by rw [← ha]; exact argumentInProof_397) hS hx₀ hd c
       _ = 6 * (G (G (minInProof_8 δ) + minInProof_8 δ) : ℝ) * (m : ℝ) ^ (δ / 2) := by
           simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
       _ ≤ (m : ℝ) ^ δ := hK

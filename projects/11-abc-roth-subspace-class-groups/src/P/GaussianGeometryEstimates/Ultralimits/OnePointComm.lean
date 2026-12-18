@@ -27,7 +27,7 @@ theorem distLeMatrix_3 (hM : M.mass = 1) (N N' : Finset (OnePoint K)) (hd : Disj
   have hg := submoduleInProof_52 p N' q
   have hh := submoduleInProof_52 p N fun v => a v ⊞₂ r v
   have h3Impl : (3 : ℝ) ≤ N'.card := by exact_mod_cast h3
-  have hValueNeZero_17 : ξ ≠ 0 := by rintro rfl; simp at hξ; linarith
+  have argumentInProof_430 : ξ ≠ 0 := by rintro rfl; simp at hξ; linarith
   have h₁ := hh.le _ hg.fin
   have h₂ := BinaryForms.submonoidEnd.matrixBound_5 (submoduleInProof_34 p N' q) (submoduleInProof_34 p N fun v => a v ⊞₂ r v) s
   rw [submoduleIdentity_2, submoduleIdentity_2] at h₂
@@ -48,7 +48,7 @@ theorem distLeMatrix_3 (hM : M.mass = 1) (N N' : Finset (OnePoint K)) (hd : Disj
     nlinarith
   have hvImpl : ∀ v ∈ N, RadialMetricAction.radius (submoduleInProof_34 p N' q) ^ 2 / ξ - dist (a v) (ξ⁻¹ • frobeniusLimit p N' q v) * RadialMetricAction.radius (submoduleInProof_34 p N' q) +
       ∑ t ∈ N', RadialMetricAction.conePairing (q t) (r v) ≤ BinaryForms.submonoidEnd.isIntegralToSubring v (a v ⊞₂ r v) (submoduleInProof_34 p N' q) := fun v hvImpl => by
-    have c₁ := matrixBound_19 p N' q (by omega) (Finset.disjoint_left.1 hd hvImpl) ξ hξ hValueNeZero_17 (submoduleInProof_34 p N' q)
+    have c₁ := matrixBound_19 p N' q (by omega) (Finset.disjoint_left.1 hd hvImpl) ξ hξ argumentInProof_430 (submoduleInProof_34 p N' q)
     have c₂ := BinaryForms.submonoidEnd.subLeDist (submoduleInProof_34 p N' q) v (ξ⁻¹ • frobeniusLimit p N' q v) (a v)
     have c₃ := BinaryForms.submonoidEnd.addBound_8 (submoduleInProof_34 p N' q) v (a v) (r v)
     have c₄ := hg.le (BinaryForms.submonoidEnd.coeffEqSupport _ (r v)) (by unfold BinaryForms.submonoidEnd.MatrixSubmonoidEndCondition; rw [BinaryForms.submonoidEnd.matrixEqZero_9]; simp)

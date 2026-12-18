@@ -16,10 +16,10 @@ attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iterated
 theorem inrIdentity_2 {M : ℕ} {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) (T : Pt (g + r)) :
     (fun i => eval (co M T) (monomial (D.α i) (1 : ℂ))) = D.θ T := funext fun i => by rw [distLeAdd.θ, mvPolynomialIdentity_25]
 theorem mvPolynomialIffArithmeticAction (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (X : OptimalSubvarieties.B.RealDepData) {M : ℕ} (hM : 0 < M) (hd : 2 ∣ M) {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) {R δ : ℕ}
-    (d1 : ∀ i, (D.α i).degree ≤ R) {V : Set (Pt (g + r))} (hV : SiegelOptimalBounds.MvPolynomialEvalCondition_5 (detEqUniv g r) D.θ Set.univ R V) {γ : submoduleAddSubmonoid (g + r)}
+    (d1 : ∀ i, (D.α i).degree ≤ R) {V : Set (Pt (g + r))} (hV : SiegelOptimalBounds.MvPolynomialEvalCondition_5 (upperLeftSiegelDomain g r) D.θ Set.univ R V) {γ : submoduleAddSubmonoid (g + r)}
     (hγ : baseVarInProof γ) (Z : mvPowerSeries_2 g r M 𝔲) (d2 : ∀ i, (Z.β' i).degree ≤ δ) (d3 : R * R ≤ δ) :
     ∃ (β : Type) (f : β → MvPolynomial (elimAddCases g r M) ℂ), (∀ k, ∃ n ≤ δ, (f k).IsHomogeneous n) ∧
-      ∀ T ∈ detEqUniv g r, (∀ k, eval (co M T) (f k) = 0) ↔ T ∈ arithmeticActionImpl γ.1 '' V ∩ Z.Z := by
+      ∀ T ∈ upperLeftSiegelDomain g r, (∀ k, eval (co M T) (f k) = 0) ↔ T ∈ arithmeticActionImpl γ.1 '' V ∩ Z.Z := by
   obtain ⟨𝒢, h1, rfl⟩ := hV
   obtain ⟨n, n1, n2Impl⟩ : ∃ n ≤ R, ∀ i, (D.α i).degree = n := by
     rcases isEmpty_or_nonempty (Fin D.n) with _ | ⟨⟨i⟩⟩
@@ -48,7 +48,7 @@ theorem mvPolynomialIffArithmeticAction (G : DomIntegralIdentityFinFaceData) (l 
 
 theorem ofRealPosDef {R : ℕ} (hR : IsLarge R) : (0 : ℝ) < 1 / E 1 R :=
   one_div_pos.2 (Nat.cast_pos.2 (lt_of_lt_of_le (by norm_num) (hR.E 1)))
-theorem yEqZero_3 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (finrankIdentity_2 : SiegelModularVarieties.N.ArithmeticActionPolynomialIdentity) {R : ℕ} (hR : IsLarge R) (h : g ≤ R) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+theorem yEqZero_3 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (finrankIdentity_2 : SiegelModularVarieties.N.ArithmeticActionPolynomialIdentity) {R : ℕ} (hR : IsLarge R) (h : g ≤ R) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
     ∃ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ ∧ MorGtSubringCondition (arithmeticActionImpl γ.1 T) ∧ MorGtSubmoduleCondition (1 / E 1 R) (arithmeticActionImpl γ.1 T) :=
   (OptimalSubvarieties.PolynomialBounds.mvPolynomialEqAlgebraMap_4 G.f.coeffX l.extInProof_7 l.extInProof_10 l.extInProof_8 finrankIdentity_2 hT).imp fun _ a => ⟨a.1, a.2, a.2.1, hcMulLeMulOfNonnegRight (ofRealPosDef hR)
     (one_div_le_one_div_of_le (by unfold SiegelModularVarieties.N.polynomialIdentity; positivity) (Nat.cast_le.2 (mulBoundInProof_14 hR h))) ((finrankIdentity_2 g).2 _ a.2.2.1), a.2.2.2⟩
@@ -72,18 +72,18 @@ theorem addLeNonnegative {R n M i x r e m c B ι : ℕ} (hR : IsLarge R) (hn : n
   rw [intermediateFieldInProof_13]
   have mu := @MixedSiegelBounds.S.evalGtIdentity
   have A : ∀ {k a}, a ≤ R → Le 0 (E k R) a := fun a => .subInProof_2 (SiegelOptimalBounds.cardLeMinpoly _ a)
-  have n1 : ∀ {k}, Le 0 (E k R) 1 := .ackBound
-  have toNNRealSubmodule : ∀ {k}, Le 0 (E k R) 3 := .ackBound
-  have powBoundInProof_3 : ∀ {k}, Le 0 (E k R) 4 := .ackBound
+  have n1 : ∀ {k}, Le 0 (E k R) 1 := .of_le_65536
+  have toNNRealSubmodule : ∀ {k}, Le 0 (E k R) 3 := .of_le_65536
+  have powBoundInProof_3 : ∀ {k}, Le 0 (E k R) 4 := .of_le_65536
   have cn : ∀ {k}, Le 1 (E k R) n := (ad (A le_rfl) (A le_rfl)).lamInProof_2 hn
   have cBImpl : ∀ {k}, Le 4 (E k R) B := ((ad (mu powBoundInProof_3 (mu cn cn)) n1).lamInProof_2 hB.le).mono (by norm_num)
   have ci : Le 4 (E 11 R) ι := ((mu (mu (ad cn cn) (ad cn cn)) (mu (ad cn cn) (ad cn cn))).lamInProof_2 hι.le).mono (by norm_num)
-  have toXInProof := ((SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (SiegelOptimalBounds.polynomialIdentity_2 hR ((ad ci (Le.ackBound (j := 0) (a := 40))).mono (by norm_num))) _).trans
+  have toXInProof := ((SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (SiegelOptimalBounds.polynomialIdentity_2 hR ((ad ci (Le.of_le_65536 (j := 0) (a := 40))).mono (by norm_num))) _).trans
     (SiegelOptimalBounds.succPowLePowRightLe _ (SiegelOptimalBounds.polynomialIdentity_2 hR ((ad (ad (ad (ad (ad (mu (A le_rfl) (A le_rfl)) (mu powBoundInProof_3 (A hM))) (mu (ad (ad cBImpl cBImpl) n1) toNNRealSubmodule))
       (mu (ad (Le.subInProof_2 (j := 0) hm) n1) (A he))) ci) (Le.subInProof_2 (j := 0) (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (show 9 ≤ 11 by norm_num) R))).mono
         (by norm_num))))).trans (SiegelOptimalBounds.addIdentity_47 12 R).ge
   have ofRealIdentity : Le 2 (E 13 R) x := (ad (mu (A hr) (A hr)) n1).lamInProof_2 hx
-  have cg : Le 6 (E 13 R) c := ((mu (A hi).primrecGtFactorial (evalIdentity_4 (mu powBoundInProof_3 (A hM)) (mu ofRealIdentity (A hi)))).lamInProof_2 hc).mono (by norm_num)
+  have cg : Le 6 (E 13 R) c := ((mu (A hi).factorial (evalIdentity_4 (mu powBoundInProof_3 (A hM)) (mu ofRealIdentity (A hi)))).lamInProof_2 hc).mono (by norm_num)
   exact (SiegelOptimalBounds.polynomialIdentity_2 hR ((mu (mu (mu (mu cg (evalIdentity_4 (A hi) ofRealIdentity)) (mu cBImpl cBImpl)) (Le.subInProof_2 (j := 0) toXInProof)) (ad (A le_rfl) toNNRealSubmodule)).mono
     (by norm_num))).trans (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by norm_num) R)
 
@@ -104,7 +104,7 @@ theorem cutHs (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b : MvP
   have ha := al g M (lv.mono hκ.1 le_rfl)
   replace ju := ju g M (lv.mono hκ.2.1 le_rfl)
   replace jt := jt g M (lv.mono hκ.2.2 le_rfl)
-  have hV : F.ClosedImpl (detEqUniv g r) D.isHomogeneousIdentity V := cut.nontrivialTensorProduct subset_rfl
+  have hV : F.ClosedImpl (upperLeftSiegelDomain g r) D.isHomogeneousIdentity V := cut.nontrivialTensorProduct subset_rfl
   have hd : 2 ∣ M := dvd_trans ⟨2, rfl⟩ hg.maxIdentity.2.1
   have X := basicInProof G l b
   have submoduleInProof_8 := b.extInProof_2 g r M _ _ hg
@@ -140,11 +140,11 @@ theorem cutHs (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b : MvP
     rw [← mul_assoc, ← Nat.cast_mul]
     exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 nu) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
   clear nu eB hCardEqSubmonoid
-  obtain ⟨x, S', t1, t2, t3Impl⟩ := logPos_2 (β := (Γ.filter baseVarInProof × (Ox r → toLexInProof g M)) × Fin B × Fin B) (fun _ => (K : ℝ)) (fun x p => ∃ q ∈ detEqUniv g r, IdealIndRenameBindData (D.θ p) (D.θ q) ∧ arithmeticActionImpl x.1.1.1.1 q ∈ (Z x.1.1 x.1.2).idealMvPowerSeries ∧
+  obtain ⟨x, S', t1, t2, t3Impl⟩ := logPos_2 (β := (Γ.filter baseVarInProof × (Ox r → toLexInProof g M)) × Fin B × Fin B) (fun _ => (K : ℝ)) (fun x p => ∃ q ∈ upperLeftSiegelDomain g r, IdealIndRenameBindData (D.θ p) (D.θ q) ∧ arithmeticActionImpl x.1.1.1.1 q ∈ (Z x.1.1 x.1.2).idealMvPowerSeries ∧
       (MorGtSubringCondition (arithmeticActionImpl x.1.1.1.1 q) ∧ MorGtSubmoduleCondition (1 / E 1 R) (arithmeticActionImpl x.1.1.1.1 q)) ∧ arithmeticActionImpl x.1.1.1.1 q ∈ arithmeticActionImpl x.1.1.1.1 '' V ∩ (Z x.1.1 x.1.2).Z ∧
       D.algDim (D.aevalIdentity_2 (arithmeticActionImpl x.1.1.1.1 q)) = n ∧ ∃ 𝔥, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl x.1.1.1.1 q)) ∧ TotalDegreeCondition 𝔥 ((1 + R) * N) ∧
         bMemV (integralBound 𝔥) (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl x.1.1.1.1 q)) = x.2.1 ∧ rNeDistBound (integralBound 𝔥) (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl x.1.1.1.1 q)) = x.2.2 ∧
-        ∀ T ∈ detEqUniv g r, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) T) → T ∈ D.aevalIdentity_2 (arithmeticActionImpl x.1.1.1.1 q)) (fun p hp => by
+        ∀ T ∈ upperLeftSiegelDomain g r, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) T) → T ∈ D.aevalIdentity_2 (arithmeticActionImpl x.1.1.1.1 q)) (fun p hp => by
     obtain ⟨a1, a2, 𝔥, a3, a4Impl, ackBound_2⟩ := h1 p hp
     have m := wSubsetX_2 hV a1
     choose o ho using (submoduleInProof_8.off p m).2
@@ -166,12 +166,12 @@ theorem cutHs (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b : MvP
     obtain ⟨minimalInProof_3, d1, d2⟩ := auImpl 𝔥 _ N a3 a4Impl
     obtain ⟨δ, d3, -, mulLePow⟩ := (l.lieCondition g₁ r₁ g r).2.1 γ₁ γ r1 g1
     obtain ⟨hFrame_76, valuationIdentity_8⟩ := existsDerivation G δ minimalInProof_3
-    have valueEqZero_18 := (d2 s hs' q q1Impl.1).2 ⟨p, ((l.extInProof_12 g r _ p n1).2.1 q q1Impl).2.1.ge (yMemSubmoduleSubmodule _ m), a3⟩
+    have argumentInProof_441 := (d2 s hs' q q1Impl.1).2 ⟨p, ((l.extInProof_12 g r _ p n1).2.1 q q1Impl).2.1.ge (yMemSubmoduleSubmodule _ m), a3⟩
     refine ⟨((⟨γ', Finset.mem_filter.2 ⟨continuousLinearMapInProof, subgroupInProof_2⟩⟩, o), ⟨_, (hB (integralBound hFrame_76) (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl γ.1 q))).1⟩,
       ⟨_, (hB (integralBound hFrame_76) (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl γ.1 q))).2⟩), _, liftExistsNatGe, subDep_3, ?_⟩
     rw [impLieMem, e1]
     refine ⟨finrankPosTransLe.1, g2, ⟨⟨_, ackMembershipMembership hV a1 liftExistsNatGe subDep_3, impLieMem⟩, finrankPosTransLe.2⟩, (closedIdentity G b hg D g1 cl).2.2.trans a2, hFrame_76,
-      mulLePow s hs' q q1Impl.1 ▸ ((traceDivisibility G l d3 valuationIdentity_8).2.2 _ valueEqZero_18.1).2.1 valueEqZero_18, prodLeDegree ((traceDivisibility G l d3 valuationIdentity_8).1 _ d1) (add_memInProof submoduleMatrix), rfl, rfl,
+      mulLePow s hs' q q1Impl.1 ▸ ((traceDivisibility G l d3 valuationIdentity_8).2.2 _ argumentInProof_441.1).2.1 argumentInProof_441, prodLeDegree ((traceDivisibility G l d3 valuationIdentity_8).1 _ d1) (add_memInProof submoduleMatrix), rfl, rfl,
       fun T hT h => ?_⟩
     have f1 := arithmeticActionMembership G l (baseVarInProof_3 l g1) hT
     have f2 := arithmeticActionIdentity_2 G l (baseVarInProof_3 l g1) hT

@@ -55,17 +55,17 @@ theorem notBallCountable (h : IsStarProjectionCondition D) : E.SubfieldExplicitI
       ad D.L ℝ D.y₀ *ᵥ v = 0)).trans (zero_mulVec v).symm
 theorem proj {V : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)} (i : ∀ b, ∀ a ∈ V, ad D.L ℝ b *ᵥ a ∈ V) : ∃ p : FlipCondition D.n ℝ, GaloisActionOnPoints.TraceZeroMulVecInjectiveTheory.subalgebraMatrix D p ∧
     (∀ v ∈ V, p *ᵥ v = 0) ∧ ∀ v, v - p *ᵥ v ∈ V := by
-  have c := (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint (B := toBilin' (isKillingDistinct D.L ℝ)) (W := V) fun a b h => by
+  have c := (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint (B := toBilin' (killingMatrix D.L ℝ)) (W := V) fun a b h => by
     rwa [toBilin'_apply', traceIdentityTraceMulCommEq, ← toBilin'_apply']).2 (Submodule.disjoint_def.2 fun v a b => by_contra fun z =>
       ((TorCondition.posDefInProof AutomorphicForms.P.mvPolynomialEqSum).dotProduct_mulVec_pos z).ne' (by
         rw [star_trivial, TorCondition.traceIdentity_2, neg_eq_zero, traceIdentityTraceMulCommEq, ← toBilin'_apply']
         refine b _ ?_
         rw [matrixInProof_21, add_mulVec, one_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec]
         exact add_mem a (V.smul_mem _ (i _ _ (i _ _ a)))))
-  have i' : ∀ b, ∀ a ∈ (toBilin' (isKillingDistinct D.L ℝ)).orthogonal V, ad D.L ℝ b *ᵥ a ∈ (toBilin' (isKillingDistinct D.L ℝ)).orthogonal V :=
-    fun b a m v u => show toBilin' (isKillingDistinct D.L ℝ) v _ = 0 by
+  have i' : ∀ b, ∀ a ∈ (toBilin' (killingMatrix D.L ℝ)).orthogonal V, ad D.L ℝ b *ᵥ a ∈ (toBilin' (killingMatrix D.L ℝ)).orthogonal V :=
+    fun b a m v u => show toBilin' (killingMatrix D.L ℝ) v _ = 0 by
       rw [toBilin'_apply', ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, ← toBilin'_apply']; exact m _ (i b v u)
-  generalize (toBilin' (isKillingDistinct D.L ℝ)).orthogonal V = V' at c i'
+  generalize (toBilin' (killingMatrix D.L ℝ)).orthogonal V = V' at c i'
   obtain ⟨p, p1, p2⟩ : ∃ p : FlipCondition D.n ℝ, (∀ v ∈ V, p *ᵥ v = 0) ∧ ∀ v ∈ V', p *ᵥ v = v :=
     ⟨LinearMap.toMatrix' (LinearMap.ofIsCompl c 0 V'.subtype), fun v m => (LinearMap.toMatrix'_mulVec _ _).trans
       (LinearMap.ofIsCompl_apply_left c ⟨v, m⟩), fun v m => (LinearMap.toMatrix'_mulVec _ _).trans

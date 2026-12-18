@@ -1,4 +1,4 @@
-import P.LocalDegreesAtPrimes.LipschitzStepBounds.PostCarrier
+import P.LocalDegreesAtPrimes.LipschitzStepBounds.LocalPlaceFacts
 import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticAllDegreesFormCondition
 import P.AbcPolynomialMethod.AllDegreesAbc.NumberFieldLogFinrankCondition
 

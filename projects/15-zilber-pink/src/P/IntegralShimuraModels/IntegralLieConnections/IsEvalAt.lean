@@ -57,7 +57,7 @@ def PrimeIsAlgClosedCondition_13 : Prop := ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ p e 
   (x : A →+* k), (∀ a, x a ^ p ^ e = x a) → ∃ (R : Type) (_ : CommRing R) (ι : A →+* R) (g : FlipCondition s.N R) (y : R →+* k),
     ι.Etale ∧ subsemiringDep P 𝒬 ι g ∧ y.comp ι = x ∧ ∀ r, y r ^ p ^ e = y r
 end
-def subfieldInProof_2 (s : DepTauCardDepData) (B : Type) [CommRing B] : Prop := IsUnit (2 : B) ∧ IsUnit (isKillingDistinct s.L B).det
+def subfieldInProof_2 (s : DepTauCardDepData) (B : Type) [CommRing B] : Prop := IsUnit (2 : B) ∧ IsUnit (killingMatrix s.L B).det
 def UniformBoundsCondition (Q : ∀ (s : DepTauCardDepData) {A B : Type} [CommRing A] [CommRing B], RangeIsAlgClosedCondition A s.N s.m → (A →+* B) → Prop) : Prop :=
   ∀ (s : DepTauCardDepData) (A B : Type) [CommRing A] [CommRing B] (P : RangeIsAlgClosedCondition A s.N s.m) (φ : A →+* B), P.SubringLamCondition → subfieldInProof_2 s B → Q s P φ
 def IdealQuotientCondition_2 : Prop := UniformBoundsCondition fun s {_ B} _ _ P φ => ∀ (I : Ideal B) (g : FlipCondition s.N B), I * I = ⊥ →

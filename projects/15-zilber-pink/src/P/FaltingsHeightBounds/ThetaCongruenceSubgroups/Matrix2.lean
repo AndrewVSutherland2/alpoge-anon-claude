@@ -33,7 +33,7 @@ private lemma mulIdentity_1095 (P N : Matrix (Fin g) (Fin g) ℂ) (z : Fin g →
 
 theorem matrixInProof_445 : MatrixSymplecticGroupCondition_13 := by
   intro g γ₁ γ₂ hSymplecticGroupMembership hMatrixBound_11 τ hτ s₁ s₂ hs₁ hs₂ z
-  obtain ⟨hToBlocks_11, -, hP₂, -⟩ := siegelEqMatrix castToBlocks_2 hMatrixBound_11 hτ
+  obtain ⟨hToBlocks_11, -, hP₂, -⟩ := siegel_action_and_invTranspose_eq castToBlocks_2 hMatrixBound_11 hτ
   obtain ⟨hToBlocks_13, -, hPowEqMatrix⟩ := castToBlocks_2 g γ₂ hMatrixBound_11 τ hτ
   obtain ⟨hToBlocks_20, -, -⟩ := castToBlocks_2 g γ₁ hSymplecticGroupMembership _ hToBlocks_11
   have hact : matrixInProof_64 (γ₁ * γ₂) τ = matrixInProof_64 γ₁ (matrixInProof_64 γ₂ τ) := hPowEqMatrix γ₁ hSymplecticGroupMembership

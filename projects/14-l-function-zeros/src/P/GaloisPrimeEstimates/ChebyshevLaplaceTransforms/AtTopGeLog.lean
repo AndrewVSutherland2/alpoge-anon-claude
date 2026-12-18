@@ -82,7 +82,7 @@ theorem logFilterUpwards {δ : ℝ} (hδ : δ ≤ 1) (h : AtTopIicCondition_2 δ
       (fun v => (logMaxLeIocPrime hPowEqPolynomial v).trans (iocPrimeLeLog v)) (fun v hvImpl => ?_)
     refine Finset.sum_eq_zero fun p hp => ?_
     have realInProof_45 : Z < p := Nat.lt_of_floor_lt (not_le.1 (Finset.mem_filter.1 hp).2)
-    have differentiableOnEqExp : Real.log Z < Real.log p := Real.log_lt_log hZ0 realInProof_45
+    have argumentInProof_397 : Real.log Z < Real.log p := Real.log_lt_log hZ0 realInProof_45
     rw [max_eq_right (by linarith), mul_zero]
   have hcomapImpl : 12 * Real.log 4 * x' / Z ≤ 6 * Real.log 4 * x ^ (-δ) := by
     have e1 : x' / Z ≤ 1 / (2 * x) := by

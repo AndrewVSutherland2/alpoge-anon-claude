@@ -65,14 +65,14 @@ theorem shiftIdentity_2 (hW : ZeroFreeHalfPlane.IooCondition) (hUo : IsOpen U) (
   set c : ℝ≥0 := 3 * ((r : ℝ≥0) / 2) with hCEqAdd
   have hZN : Z ⊞₂ N = 0 := ihInProof_2
   have hNZ : N ⊞₂ Z = 0 := ihInProof_2.symm
-  have realInProof_45 : IdealIndRenameBindData N Z Z := (matrixIdentitySmul hZN).symm
+  have realInProof_45 : ConePairingsCancelAt N Z Z := (matrixIdentitySmul hZN).symm
   have e1 : A ⊞₂ (r : ℝ≥0) • Z ⊞₂ c • N = A ⊞₂ ((r : ℝ≥0) • Z ⊞₂ c • N) :=
-    IdealIndRenameBindData.elimInProof (valueEqZero_12 hNZ c) (hCoeffMemComap.stepCondition c) ((realInProof_45.smul _).stepCondition c)
+    ConePairingsCancelAt.elimInProof (valueEqZero_12 hNZ c) (hCoeffMemComap.stepCondition c) ((realInProof_45.smul _).stepCondition c)
   have hc : (r : ℝ≥0) / 2 + r = c := by
     rw [hCEqAdd]
     exact NNReal.eq (by push_cast; ring)
   have e2 : (r : ℝ≥0) • Z ⊞₂ c • N = ((r : ℝ≥0) / 2) • N := by
-    have h := (IdealIndRenameBindData.addIdentity_25 hNZ (evalIff_2 N Z) ((r : ℝ≥0) / 2) (r : ℝ≥0)).2
+    have h := (ConePairingsCancelAt.addIdentity_25 hNZ (evalIff_2 N Z) ((r : ℝ≥0) / 2) (r : ℝ≥0)).2
     simp only [xIdentity] at h
     rw [hc] at h
     rw [boxMidIdentityEq]

@@ -88,7 +88,7 @@ theorem liftCondition_116 : LiftCondition_145 := by
   have hordBound : O ∈ S := (hu.2.1 2).1
   have hAlgebraMapIffValuation_2 : O ∈ Metric.sphere c r := (hu.2.1 2).2
   obtain rfl : r = ‖O - c‖ := by rw [Metric.mem_sphere, Complex.dist_eq] at hAlgebraMapIffValuation_2; exact hAlgebraMapIffValuation_2.symm
-  have hDerivativeIdentity_2 : g ≤ G' g := hGG'.le (hG.bLePow 0 g) (by norm_num)
+  have hDerivativeIdentity_2 : g ≤ G' g := hGG'.le (hG.le_iterate 0 g) (by norm_num)
   by_cases hzO : z = O
   · rw [hzO]
     exact (hu.2.2 2 i).mono hDerivativeIdentity_2
@@ -140,16 +140,16 @@ theorem liftCondition_116 : LiftCondition_145 := by
       (hcenterImpl 0) (hcenterImpl 1)
       ⟨q⁻¹, by rw [distIdentity_170, Complex.dist_eq, hq, Rat.cast_inv]⟩
     simpa only [conjEqZ] using distConditionConj this
-  have hk : k ≤ G^[2] g := hG.mulLeMax (hG.bLePow 1 g)
-    (hG.mulLeMax (hG.bLePow 0 g) (hG.bLePow 0 g))
+  have hk : k ≤ G^[2] g := hG.mul_le_iterate_succ (hG.le_iterate 1 g)
+    (hG.mul_le_iterate_succ (hG.le_iterate 0 g) (hG.le_iterate 0 g))
   have hbkImpl : G k ≤ G^[3] g := hG.powBoundInProof_4 hk
   have hm : m ≤ G^[5] g :=
-    hG.add_memInProof (hG.add_memInProof hbkImpl (hG.up hk (by norm_num))) (hG.bLePow 4 g)
+    hG.add_le_iterate_succ (hG.add_le_iterate_succ hbkImpl (hG.up hk (by norm_num))) (hG.le_iterate 4 g)
   have monicInProof_33 : G m ≤ G^[6] g := hG.powBoundInProof_4 hm
   refine Fin.lastCases ?_ (fun j => ?_) i
   · exact hHcoordIdentity.mono (hGG'.le monicInProof_33 (by norm_num))
   · refine (distCondition_7 (hzb j) hHcoordIdentity (hu.2.2 _ 2) hzO (hNeInProof j)).mono
       (hGG'.le (i := 8) ?_ (by norm_num))
-    exact hG.mulLeMax (hG.mulLeMax (hG.up hbkImpl (by norm_num)) monicInProof_33) (hG.bLePow 7 g)
+    exact hG.mul_le_iterate_succ (hG.mul_le_iterate_succ (hG.up hbkImpl (by norm_num)) monicInProof_33) (hG.le_iterate 7 g)
 
 end Corollaries.EffectiveNumberFieldBounds

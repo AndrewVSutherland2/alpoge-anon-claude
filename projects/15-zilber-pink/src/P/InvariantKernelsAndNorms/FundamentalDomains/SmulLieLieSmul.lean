@@ -163,7 +163,7 @@ theorem arithmeticActionMembership_13 (l : D.n ≤ n) (t : 2 ≤ T) (k : ℕ) : 
     have := q (.inl i)
     simp only [Sum.elim_inl, ← e] at this
     rwa [arithmeticAction, elimIdentity_37]
-  · have := mul_le_mul_of_nonneg_left ((subgroupEquivEval l t (p 1) le_rfl).trans (idealBound t (Nat.le_add_right _ 1))) (sq_nonneg (Real.exp (-a'.2.2 i)))
+  · have := mul_le_mul_of_nonneg_left ((sq_mul_le_pow l t (p 1) le_rfl).trans (idealBound t (Nat.le_add_right _ 1))) (sq_nonneg (Real.exp (-a'.2.2 i)))
     exact (mul_le_mul_of_nonneg_left (s'.2.2.1 i).2.1 (sq_nonneg _)).trans ((le_of_eq (by ring)).trans (this.trans_eq (by ring)))
 
 theorem integralIdentity (u : CardMatrixConditionCondition) : ValuationSubringContainsSpecial := fun n => by

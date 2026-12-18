@@ -30,8 +30,8 @@ theorem addLePow_193 {Θ : ℝ} (hΘ : 100 ≤ Θ) : Θ * (Θ + 2) ≤ Θ ^ 3 :=
     _ = Θ ^ 3 := by ring
 
 theorem valueNonneg_265 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C₀ c₀ : ℕ, ∀ C c : ℕ, C₀ ≤ C → c₀ ≤ c →
-    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N],
-    InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R →
+    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ) [NeZero N],
+    InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R →
     ∀ (W q q₁ : ℕ) [NeZero W] [NeZero q] [NeZero q₁], (W : ℝ) * sc.T ^ 10 ≤ N → (q : ℝ) * sc.T ^ 10 ≤ W →
       (q₁ : ℝ) * sc.T ^ 10 ≤ q → (16 / ε) ^ m * sc.T ^ c ≤ q₁ →
     ∀ (y : FamImpl w (BoxShearEstimates.Box fun _ : matrixInProof_2 κ m => N)) (R' D o U δ e₁ Λ e : ℝ),
@@ -39,15 +39,15 @@ theorem valueNonneg_265 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
       0 ≤ Λ → Λ ≤ sc.T ^ (1 / 100 : ℝ) → sc.T ^ (1 / 1000 : ℝ) / 20 ≤ U → U ≤ 9 / 20 * sc.T ^ (1 / 1000 : ℝ) →
       RationalPointInProof y R' D o → distLeAdd y (sc.T ^ (1 / 1000 : ℝ)) Λ e →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_128 η m α.2).of_applyInProof h η) y (3 * sc.n * Real.log sc.Y) U δ →
-      (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
+      (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((rampMatrix m η (-(kl : ℤ)) α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
         Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl) e₁) →
-      submoduleInProof_46 (restrictImpl 1 (fun _ : matrixInProof_2 κ m => q) y) ≤
+      uniformRadius (restrictImpl 1 (fun _ : matrixInProof_2 κ m => q) y) ≤
         Real.sqrt (Fintype.card (matrixInProof_2 κ m) * (m * (Real.log ε⁻¹ + 2))) + e₁ + e + oneInProof sc 9 := by
   obtain ⟨naturalInProof_34, hC⟩ := MPosExistsPrimeLtAndLeTwoMulTheory.wLeMatrix_2 hH
   refine ⟨naturalInProof_34, fun ce hce => ?_⟩
   obtain ⟨c₀, hC⟩ := hC ce hce
   refine ⟨0, max c₀ 3000, fun C c _ hc => ?_⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ hS W q q₁ _ _ _ hWDvdN hqW hLeTransIdentity_10 hq₁ y R' D o U δ e₁ Λ e hMapInjectiveDistinct hD0 hD1 hONonneg_2
+  intro B x w sc h η ε Θ m κ kl argumentInProof_413 N R _ hS W q q₁ _ _ _ hWDvdN hqW hLeTransIdentity_10 hq₁ y R' D o U δ e₁ Λ e hMapInjectiveDistinct hD0 hD1 hONonneg_2
     hElimGtFlag hδ he₁ he hValueNonneg_23 realInProof_47 extInProof hU2Impl logHeightLeNum hmodImpl hAlgebraMapIffValuation hcell
   have hc0 : c₀ ≤ c := le_trans (le_max_left _ _) hc
   have hc3 : 3000 ≤ c := le_trans (le_max_right _ _) hc
@@ -60,7 +60,7 @@ theorem valueNonneg_265 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
   have hLeTransIdentity_92 : (q₁ : ℝ) ≤ q := le_trans (le_mul_of_one_le_right (Nat.cast_nonneg _) hExpBound_10) hLeTransIdentity_10
   have hSubmoduleEqBy_12 : (16 / ε) ^ m * sc.T ^ c ≤ W := hq₁.trans (hLeTransIdentity_92.trans hLeTransIdentity_114)
   have hMPos_2 : W ≤ N := by exact_mod_cast hLeTransIdentity_40
-  obtain ⟨ζ, hζ⟩ := hC C c hc0 B x w sc h η ε Θ m κ kl hMap N R hS W hSubmoduleEqBy_12 hMPos_2
+  obtain ⟨ζ, hζ⟩ := hC C c hc0 B x w sc h η ε Θ m κ kl argumentInProof_413 N R hS W hSubmoduleEqBy_12 hMPos_2
   have hLe_50 : (100 : ℝ) ≤ Θ := hS.leTransLe
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := le_trans (by norm_num) hLe_50
   have hpowImpl : Θ ^ 3000 ≤ sc.T := le_trans (pow_le_pow_right₀ hOneStrictBound_2 hc3) hS.hPowBound_11
@@ -106,8 +106,8 @@ theorem valueNonneg_265 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
     exact h1.trans (h2.trans (addLePow_193 hLe_50))
   have transvectionInProof_6 := fun α : matrixInProof_2 κ m => (NatCastCeilEqCeilToNNRealOneTheory.ofApplyLeLog hS.hh hS.hη hS.existsCongr hε0 hS.cardDepLe hS.m_pos hS.hLogIdentity hS.finCasesEq
     α.2).2.2.2 sc.n hS.natAbsLeSubgroup
-  have rangeIoi_16 : ∀ α : matrixInProof_2 κ m, rangeIoi sc.n ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η)
-      ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η) ≤ mulIdentity ^ 2 := fun α => hMulIdentityEqLog ▸ transvectionInProof_6 α
+  have rangeIoi_16 : ∀ α : matrixInProof_2 κ m, rangeIoi sc.n ((rampMatrix m η (-(kl : ℤ)) α.2).of_applyInProof h η)
+      ((rampMatrix m η (-(kl : ℤ)) α.2).of_applyInProof h η) ≤ mulIdentity ^ 2 := fun α => hMulIdentityEqLog ▸ transvectionInProof_6 α
   have hsq : Real.sqrt (Fintype.card (matrixInProof_2 κ m)) ≠ 0 := (Real.sqrt_pos.mpr hM0Impl).ne'
   have hle : Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl)
       (e₁ / Real.sqrt (Fintype.card (matrixInProof_2 κ m)) * Real.sqrt (Fintype.card (matrixInProof_2 κ m))) := by
@@ -119,19 +119,19 @@ theorem valueNonneg_265 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
     rw [← submoduleIdentity_5 y X hX]
     exact (DiteEqRightIffIsRatTheory.submoduleLeAdd_2 hMapInjectiveDistinct hONonneg_2 logHeightLeNum).trans hElimGtFlag
   have hErrBound := SqrtEqRpowRpowNegTheory.sqrtBound_15 hS.subfieldIdentity_2 hM0Impl.le hσ hValueNonneg_23 realInProof_47
-  have hsum : ∑ α : matrixInProof_2 κ m, rangeIoi sc.n ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η)
-      ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η) ≤ Fintype.card (matrixInProof_2 κ m) * (m * (Real.log ε⁻¹ + 2)) := by
+  have hsum : ∑ α : matrixInProof_2 κ m, rangeIoi sc.n ((rampMatrix m η (-(kl : ℤ)) α.2).of_applyInProof h η)
+      ((rampMatrix m η (-(kl : ℤ)) α.2).of_applyInProof h η) ≤ Fintype.card (matrixInProof_2 κ m) * (m * (Real.log ε⁻¹ + 2)) := by
     have := Finset.sum_le_card_nsmul Finset.univ (fun α : matrixInProof_2 κ m => rangeIoi sc.n
-      ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η) ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η)) (m * (Real.log ε⁻¹ + 2))
+      ((rampMatrix m η (-(kl : ℤ)) α.2).of_applyInProof h η) ((rampMatrix m η (-(kl : ℤ)) α.2).of_applyInProof h η)) (m * (Real.log ε⁻¹ + 2))
       (fun α _ => transvectionInProof_6 α)
     simpa [Finset.card_univ, nsmul_eq_mul] using this
   have hNNRealEqBy := Real.sqrt_le_sqrt hsum
   have hRpowNonnegIdentity_2 : 0 ≤ oneInProof sc 9 := Real.rpow_nonneg hT0Impl.le _
-  unfold submoduleInProof_46
+  unfold uniformRadius
   split_ifs with hX
   · have hb := NeZeroMeasureTheoryTheory.restrictLeCard (w := w) (sc := sc) hS.subfieldIdentity_2 hσ hSqrtEqOneLeSqrt hMulIdentityLePow (q := fun _ : matrixInProof_2 κ m => N)
       (D := fun _ : matrixInProof_2 κ m => W) (q' := fun _ : matrixInProof_2 κ m => q)
-      (p' := fun α : matrixInProof_2 κ m => (logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η) rangeIoi_16
+      (p' := fun α : matrixInProof_2 κ m => (rampMatrix m η (-(kl : ℤ)) α.2).of_applyInProof h η) rangeIoi_16
       (fun _ => le_trans (mul_le_mul_of_nonneg_left hcoordEach_2 (Nat.cast_nonneg _)) hqW)
       (fun _ => le_trans (mul_le_mul_of_nonneg_left hcoordEach_2 (Nat.cast_nonneg _)) hWDvdN) y submoduleZMod_125 hζ hle hmodImpl
       hX.choose_spec

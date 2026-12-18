@@ -187,11 +187,11 @@ lemma logHeightLeCard_5 {ι F : Type} [Fintype ι] [Field F] [NumberField F]
             hfin (finprod_nonneg fun v ↦ Real.iSup_nonneg_of_nonnegHomClass v.val _)
             (Multiset.prod_map_nonneg fun v _ ↦ by positivity)
       _ = _ := by rw [mul_one, Multiset.map_const', Multiset.prod_replicate, totalWeight]
-  have differentiableOnEqExp := Real.log_le_log (mulHeight_pos x) hmul
-  rw [hBdefImpl, Real.log_pow, Real.log_pow, Real.log_pow, totalWeight_eq_finrank] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (mulHeight_pos x) hmul
+  rw [hBdefImpl, Real.log_pow, Real.log_pow, Real.log_pow, totalWeight_eq_finrank] at argumentInProof_397
   have hl2Impl : Real.log 2 ≤ 1 := (Real.log_two_lt_d9.trans (by norm_num)).le
   rw [logHeight_eq_log_mulHeight]
-  refine differentiableOnEqExp.trans ?_
+  refine argumentInProof_397.trans ?_
   calc _ = ((Module.finrank ℚ F : ℝ) * Fintype.card ι * g) * Real.log 2 := by ring
     _ ≤ ((Module.finrank ℚ F : ℝ) * Fintype.card ι * g) * 1 :=
         mul_le_mul_of_nonneg_left hl2Impl (by positivity)

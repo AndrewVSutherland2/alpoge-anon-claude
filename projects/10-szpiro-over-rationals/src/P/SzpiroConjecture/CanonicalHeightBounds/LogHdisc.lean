@@ -95,7 +95,7 @@ private lemma weierstrassCurveIdentity_2 (W : WeierstrassCurve ℚ) {u : ℚ} (h
   have h6Impl : u / 6 ≠ 0 := div_ne_zero hu (by norm_num)
   refine ⟨⟨Units.mk0 (u / 6) h6Impl, -W.b₂ / 12, -W.a₁ / 2, -(W.a₃ + -W.b₂ / 12 * W.a₁) / 2⟩, ?_⟩
   have hc₄ : W.c₄ = -(u ^ 4 * A) / 27 := by linear_combination (-1 / 27 : ℚ) * hA
-  have hValueNeZero_19 : W.c₆ = -(u ^ 6 * B) / 54 := by linear_combination (-1 / 54 : ℚ) * hB
+  have argumentInProof_432 : W.c₆ = -(u ^ 6 * B) / 54 := by linear_combination (-1 / 54 : ℚ) * hB
   have e₄ : W.a₄ - -W.a₁ / 2 * W.a₃ + 2 * (-W.b₂ / 12) * W.a₂ -
       (-(W.a₃ + -W.b₂ / 12 * W.a₁) / 2 + -W.b₂ / 12 * (-W.a₁ / 2)) * W.a₁ +
       3 * (-W.b₂ / 12) ^ 2 - 2 * (-W.a₁ / 2) * (-(W.a₃ + -W.b₂ / 12 * W.a₁) / 2) = -W.c₄ / 48 := by
@@ -111,7 +111,7 @@ private lemma weierstrassCurveIdentity_2 (W : WeierstrassCurve ℚ) {u : ℚ} (h
   · simp only [variableChange_a₄, shortWeierstrass, Units.val_inv_eq_inv_val, Units.val_mk0]
     rw [e₄, hc₄]; field_simp; ring
   · simp only [variableChange_a₆, shortWeierstrass, Units.val_inv_eq_inv_val, Units.val_mk0]
-    rw [e₆, hValueNeZero_19]; field_simp; ring
+    rw [e₆, argumentInProof_432]; field_simp; ring
 
 theorem logHdisc : CorollariesCondition_107 := by
   intro hM hV

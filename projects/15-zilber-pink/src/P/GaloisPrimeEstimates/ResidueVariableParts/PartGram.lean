@@ -34,8 +34,8 @@ structure FamImpl (sc : UltrafilterTendstoAtTopRepData) (ν : Type) [Fintype ν]
   submoduleZMod_16 : ∀ X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ), (∀ γ, IsUniformLocal (X γ)) →
     w.SubmoduleZModCondition sc a (fun γ => w.submoduleInProof_5 1 (X γ)) (boxSum Finset.univ fun γ => part γ (X γ))
   hMatrixLeO : ∀ γ (X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)), IsUniformLocal X → |conePairing (part γ X) (entropyFiltration w.W X) - rangeIoi_11 sc a γ| ≤ o
-  neg_le : ∀ γ (X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)), IsUniformLocal X → ∀ B : FamElimInrDepNilData, radius (B.top w.W) ^ 2 ≤ sc.T ^ 2 →
-    -rangeIoi_11 sc a γ - o ≤ conePairing (part γ X) (B.existsCharZeroIsAlgClosed w.W)
+  neg_le : ∀ γ (X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)), IsUniformLocal X → ∀ B : RenamedBlock, radius (B.top w.W) ^ 2 ≤ sc.T ^ 2 →
+    -rangeIoi_11 sc a γ - o ≤ conePairing (part γ X) (B.smulNegCoordinateFiltration w.W)
   gram : ∀ γ (X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)), IsUniformLocal X → |radius (part γ X) ^ 2 - rangeIoi_15 sc a γ| ≤ o
   powEqFinrank : ∀ γ (X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)), IsUniformLocal X →
     radius (part γ X) ^ 2 ≤ 2 * (Fintype.card w.D : ℝ) ^ 2 * sc.n * Real.log sc.Y + 1

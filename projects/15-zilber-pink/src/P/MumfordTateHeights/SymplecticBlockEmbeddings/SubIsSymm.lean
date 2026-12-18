@@ -90,7 +90,7 @@ theorem subIsSymm_2 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterConditio
   have main : ∀ σ (T T' : Pt (g + r)) u (𝔲 : Sub r), SrcTgtPureClsData σ T T' u → (∀ S ∈ 𝔲, S.IsSymm) →
       minpolyIdentity (lieInProof_2 𝔲 T') T' ≤ minpolyIdentity (lieInProof_2 𝔲 T) T ∧ (minpolyIdentity (lieInProof_2 𝔲 T) T ≤ minpolyIdentity (lieInProof_2 𝔲 T') T' →
         subalgebraInProof_7 (fun K => matrixInProof_8 (u K)) (sMemEval (lieInProof_2 𝔲 T)) (sMemEval (lieInProof_2 𝔲 T'))) := fun σ T T' u 𝔲 m hu => by
-    have mv : ∀ {α X}, mapMatrixIdentity_2 α → X ∈ detEqUniv g r → castToBlocks α X ∈ detEqUniv g r ∧ minpolyIdentity (lieInProof_2 𝔲 (castToBlocks α X)) (castToBlocks α X) = minpolyIdentity (lieInProof_2 𝔲 X) X ∧
+    have mv : ∀ {α X}, mapMatrixIdentity_2 α → X ∈ upperLeftSiegelDomain g r → castToBlocks α X ∈ upperLeftSiegelDomain g r ∧ minpolyIdentity (lieInProof_2 𝔲 (castToBlocks α X)) (castToBlocks α X) = minpolyIdentity (lieInProof_2 𝔲 X) X ∧
         (∀ A ∈ sMemEval (lieInProof_2 𝔲 X), α * A * α⁻¹ ∈ sMemEval (lieInProof_2 𝔲 (castToBlocks α X))) ∧
         ∀ A ∈ sMemEval (lieInProof_2 𝔲 (castToBlocks α X)), α⁻¹ * A * α ∈ sMemEval (lieInProof_2 𝔲 X) := fun {α X} p q => by
       obtain ⟨c0, -, c1, c2⟩ := modelInProof_3 g r α p

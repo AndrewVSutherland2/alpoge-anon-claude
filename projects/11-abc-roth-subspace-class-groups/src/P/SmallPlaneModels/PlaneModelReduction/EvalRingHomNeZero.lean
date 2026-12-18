@@ -29,7 +29,7 @@ theorem natDegreePos_2 {G : MvPolynomial (Fin 2) K} {i : K →+* AlgebraicNumber
   by_contra h0
   have hc : polynomialInProof_6 G = C ((polynomialInProof_6 G).coeff 0) := eq_C_of_natDegree_eq_zero (by omega)
   set a := (polynomialInProof_6 G).coeff 0
-  have hPolynomialEqZero_2 : G = eval₂ MvPolynomial.C (MvPolynomial.X 0) a := by
+  have argumentInProof_417 : G = eval₂ MvPolynomial.C (MvPolynomial.X 0) a := by
     rw [← mvPolynomialEqG G, hc]
     simp [mvPolynomialInProof_327]
   have key : ((MvPolynomial.aeval ![x, y] : MvPolynomial (Fin 2) AlgebraicNumbers →ₐ[AlgebraicNumbers] Ω) :
@@ -40,14 +40,14 @@ theorem natDegreePos_2 {G : MvPolynomial (Fin 2) K} {i : K →+* AlgebraicNumber
   have ha : aeval x (a.map i) = 0 := by
     have := RingHom.congr_fun key a
     simp only [RingHom.comp_apply, coe_eval₂RingHom, coe_mapRingHom, RingHom.coe_coe] at this
-    rw [← this, ← hPolynomialEqZero_2]
+    rw [← this, ← argumentInProof_417]
     exact hxy
   have hmapImpl : a.map i = 0 := by
     by_contra hNeInProof
     exact hx ⟨_, hNeInProof, ha⟩
   have ha0 : a = 0 := (Polynomial.map_eq_zero_iff i.injective).mp hmapImpl
   apply hirr.ne_zero
-  rw [hPolynomialEqZero_2, ha0]
+  rw [argumentInProof_417, ha0]
   simp
 
 theorem evalRingHomNeZero {G : MvPolynomial (Fin 2) K} {i : K →+* AlgebraicNumbers}

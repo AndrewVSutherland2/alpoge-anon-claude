@@ -87,7 +87,7 @@ theorem subringCoefficientNormMap {S : Set A → Prop} {T : Set B → Prop} {R :
     exact ⟨W, ⟨Z, z, (sub (powMemAddSubmonoid Z z).1).1 b, ⟨⟨w, (sub w.1).1 (it V Z ▸ d)⟩, fun W' h h' =>
       (sub h.1.1).1 (e ⟨v1 W' h.1, (it V Z).symm ▸ mono h.2⟩ (mono h'))⟩, by simpa only [argumentInProof_167] using f⟩, rfl⟩
   refine ⟨⟨fun p hp => ?_, fun W hW => ?_, fun U hU => ?_, ?_, fun W hW => ?_⟩, fun V hV => ?_, fun U V hU hV h => ?_⟩
-  · have : isGaloisLeFinrank R {p} = Φ (isGaloisLeFinrank R' {φ p}) := Set.ext fun q => by simp [isGaloisLeFinrank, mem, hR p hp]
+  · have : hull R {p} = Φ (hull R' {φ p}) := Set.ext fun q => by simp [hull, mem, hR p hp]
     exact this ▸ v1 _ (z1Impl _ (hSsubsetDef p hp))
   · obtain ⟨W, w, rfl⟩ := c2 W hW
     refine Set.ext fun q => ⟨?_, fun h => ?_⟩

@@ -29,11 +29,11 @@ theorem logBound_43 {a b δ : ℕ} {β β' C0 C1 : ℝ} {Φ : MvPolynomial (Fin 
     (hcomapImpl : 0 ≤ C1) (h : NumberFieldFinrankCondition_5 a b δ β' C0 C1 Φ) : NumberFieldFinrankCondition_5 a b δ β C0 C1 Φ := by
   intro x y hm hX
   have hL := logNonneg_13 Φ
-  have differentiableOnEqExp : 1 ≤ Real.log (ratFuncSubmodule_2 a b x y) := le_trans (by nlinarith [mul_nonneg hcomapImpl hL]) hX
+  have argumentInProof_397 : 1 ≤ Real.log (ratFuncSubmodule_2 a b x y) := le_trans (by nlinarith [mul_nonneg hcomapImpl hL]) hX
   have hpos : 0 < ratFuncSubmodule_2 a b x y := by
     rcases (valueNonneg_282 a b x y).lt_or_eq with h0 | h0
     · exact h0
-    · rw [← h0, Real.log_zero] at differentiableOnEqExp; linarith
+    · rw [← h0, Real.log_zero] at argumentInProof_397; linarith
   have hX1 : 1 ≤ ratFuncSubmodule_2 a b x y := by
     by_contra hc
     push_neg at hc

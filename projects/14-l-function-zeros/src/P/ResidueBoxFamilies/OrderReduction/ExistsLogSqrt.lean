@@ -258,7 +258,7 @@ theorem existsLogSqrt (C : ℝ) (mvPolynomialBound cN : ℕ) : ∃ c₀ : ℕ, �
       linarith
     have hY0Impl : 0 ≤ (t : ℝ) * (o + 3 * realInProof_39) + 4 + t * (ε + 9 * ϖ + 20 / T) * Real.sqrt M := by
       have := mul_nonneg ht0Impl.le (by linarith : 0 ≤ o + 3 * realInProof_39)
-      have memComplSingletonIff : 0 ≤ 20 / T := div_nonneg (by norm_num) hT0Impl.le
+      have argumentInProof_436 : 0 ≤ 20 / T := div_nonneg (by norm_num) hT0Impl.le
       have := mul_nonneg (mul_nonneg ht0Impl.le (by linarith : 0 ≤ ε + 9 * ϖ + 20 / T)) hSqrtEqSqrtNonneg_2
       linarith
     have he₁ : Real.sqrt err / mvPolynomialIff ≤ w := by
@@ -333,8 +333,8 @@ theorem existsLogSqrt (C : ℝ) (mvPolynomialBound cN : ℕ) : ∃ c₀ : ℕ, �
     obtain ⟨hL3, frameInProof_5⟩ := logBound_445 (c := c) (C := C) (a := (a : ℝ)) (H := (⌈Hn⌉₊ : ℝ)) hSqrt_3 ht0Impl htsImpl hs1 mulIdentity_8
       hLe_50 realInProof_76 hCLeSetoidSmul (hbig (setoidSmul + 3) (by omega)) (hbig (setoidSmul + 5) (by omega)) (le_trans hku hPowEqPowLePowRight_166) hΘ hρ
       (le_trans hF1Impl hSubMemIdeal) hOneBound_43 hIdealEqHa_2 (by linarith) hL sqrtInProof_22
-    have hAddNeZero_3 : ((2 * R₀ : ℕ) : ℝ) = 2 * R₀ := by rw [Nat.cast_mul, Nat.cast_ofNat]
-    rw [hAddNeZero_3]
+    have argumentInProof_401 : ((2 * R₀ : ℕ) : ℝ) = 2 * R₀ := by rw [Nat.cast_mul, Nat.cast_ofNat]
+    rw [argumentInProof_401]
     have hLogSqrt : (D + sqrtInProof_73 + A * h * sqrtInProof_30 * Real.log a + M * Θ ^ c * (k * t * (ε + Real.sqrt ϖ +
         η ^ (1 / 4 : ℝ) + Real.sqrt oneMemPow) + t + Real.sqrt (k * (k * t) * h * ϖ) +
         (k * t + h) * T ^ (-(1 / 300 : ℝ)))) * (k * t) =

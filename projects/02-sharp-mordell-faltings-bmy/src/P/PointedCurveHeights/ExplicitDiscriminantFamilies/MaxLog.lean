@@ -92,9 +92,9 @@ theorem maxLog_4 : ArithmeticCondition_348 := by
         exact FinitePlace.norm_le_one E w.maximalIdeal (⟨u, hu⟩ : 𝓞 E)
       obtain ⟨p, hp⟩ := exists_eq_ciSup_of_finite (f := fun p : Fin (n + 1) × Fin (n + 1) => w.1 (α p.1 - α p.2))
       exact ⟨p, (hExpEqExpLeExp_2 E u α w hwu h).trans hp.ge⟩
-  have differentiableOnEqExp := Real.log_le_log (by positivity) hbound
-  rw [Real.log_pow, div_div, Real.log_div (by positivity) (by positivity), Real.log_pow] at differentiableOnEqExp
-  refine le_trans (mul_le_mul_of_nonneg_left (sub_le_sub_left ?_ _) (Nat.cast_nonneg _)) differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (by positivity) hbound
+  rw [Real.log_pow, div_div, Real.log_div (by positivity) (by positivity), Real.log_pow] at argumentInProof_397
+  refine le_trans (mul_le_mul_of_nonneg_left (sub_le_sub_left ?_ _) (Nat.cast_nonneg _)) argumentInProof_397
   exact le_max_of_le_right (le_max_right _ _)
 
 end Arithmetic.MilnorWood.CosSinDistCondition

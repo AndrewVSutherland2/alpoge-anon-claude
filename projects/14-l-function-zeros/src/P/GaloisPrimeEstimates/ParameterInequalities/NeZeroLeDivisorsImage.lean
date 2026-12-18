@@ -85,8 +85,8 @@ theorem neZeroLeDivisorsImage_2 {L : Type} [Field L] [NumberField L] [IsGalois �
   have hLogEqBy_5 : ∀ x : ℕ, 0 < x → (Fintype.card w.D : ℝ) * Real.log x ≤ sc.T → (x : ℝ) ≤ Real.exp sc.T := by
     intro x hx h
     have hx' : (0 : ℝ) < x := by exact_mod_cast hx
-    have hAlgebraMapNeZero : 0 ≤ Real.log x := Real.log_nonneg (by exact_mod_cast hx)
-    have : Real.log x ≤ sc.T := le_trans (le_mul_of_one_le_left hAlgebraMapNeZero hCardIdentity_75) h
+    have argumentInProof_405 : 0 ≤ Real.log x := Real.log_nonneg (by exact_mod_cast hx)
+    have : Real.log x ≤ sc.T := le_trans (le_mul_of_one_le_left argumentInProof_405 hCardIdentity_75) h
     exact (Real.log_le_iff_le_exp hx').1 this
   have hMonotoneIdentity : ∀ x : ℝ, sc.Y ^ sc.n * (g.β * sc.T) ^ (3 * cH + 1001) ≤ x → 0 ≤ x →
       sc.Y ^ sc.n * (g.β * sc.T) ^ cH ≤ x := by
@@ -171,10 +171,10 @@ theorem neZeroLeDivisorsImage_2 {L : Type} [Field L] [NumberField L] [IsGalois �
         exact_mod_cast (by omega : 1 ≤ (P : ℕ))
       have hPY : ((P : ℕ) : ℝ) ≤ sc.Y := (sc.existsComputableEffectiveCase P hP).2
       have hLogLeS : Real.log ((P : ℕ) : ℝ) ≤ Real.log sc.Y := Real.log_le_log (by linarith) hPY
-      have hAlgebraMapNeZero : 0 ≤ Real.log ((P : ℕ) : ℝ) := Real.log_nonneg hP1
+      have argumentInProof_405 : 0 ≤ Real.log ((P : ℕ) : ℝ) := Real.log_nonneg hP1
       have hnl : (sc.n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ sc.T :=
         le_trans (mul_le_mul_of_nonneg_left hLogLeS (Nat.cast_nonneg _)) sc.hLogLeT
-      have key := mul_le_mul hNBound_4 hnl (mul_nonneg (Nat.cast_nonneg _) hAlgebraMapNeZero) hT0Impl.le
+      have key := mul_le_mul hNBound_4 hnl (mul_nonneg (Nat.cast_nonneg _) argumentInProof_405) hT0Impl.le
       calc Real.sqrt (Fintype.card (Option (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L)) * sc.n * Real.log ((P : ℕ) : ℝ))
           ≤ Real.sqrt (sc.T * sc.T) := Real.sqrt_le_sqrt (by rw [mul_assoc]; exact key)
         _ = sc.T := Real.sqrt_mul_self hT0Impl.le

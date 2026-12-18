@@ -30,7 +30,7 @@ theorem factorialIdentity_30 {E : Type} [Field E] [NumberField E] (p : PowerBasi
     (evalGtIdentity b ((Nat.le_of_dvd (Nat.factorial_pos _) (Dvd.intro_left _ r.symm)).trans (traceEqZero b le_rfl)) (up le_rfl))))
 theorem gen (id : ContainsSpecialLinearCardCondition) (fl : ContainsSpecialLinearNcardCondition) {σ B L : Type} [Fintype σ] [CommRing B] [IsDomain B] [CharZero B] {ρ : σ → B} (n : Fintype.card σ ≤ R)
     (s : Subring.closure (Set.range ρ) = ⊤) (d : ElimCardValuationSubringCondition R fun ξ : σ → ℂ => ∃ x : B →+* ℂ, ξ = x ∘ ρ) [CommRing L] [Algebra ℂ L] (ξ : σ → L)
-    (h : ∀ P ∈ {P : MvPolynomial σ ℤ | TotalDegreeCondition (A 15 R) P ∧ aeval ρ P = 0}, aeval ξ P = 0) :
+    (h : ∀ P ∈ {P : MvPolynomial σ ℤ | SizeAtMost (A 15 R) P ∧ aeval ρ P = 0}, aeval ξ P = 0) :
     ∃ x : B →+* L, ∀ P : MvPolynomial σ ℤ, x (aeval ρ P) = aeval ξ P := by
   have e := ((id Unit σ R (fun a => ∃ x : B →+* ℂ, a.2 = x ∘ ρ) () b (Nat.zero_le R) n fun _ _ _ _ q => d _ _ _ _ (AckLeAckLtAckRightTheory.eqvInProof_15 q)).2 _
     (.inl rfl)).2 fun j => j.elim

@@ -149,7 +149,7 @@ theorem mulIdentity_614 {c : Fin n → FlipCondition n ℤ} (h : ∀ i, P * (Int
     simp only [Int.cast_smul_eq_zsmul] at this
     simp only [map_sum, map_zsmul, this, k, mulIdentity_3, map_sub, map_mul, mul_sub, sub_mul, ← mul_assoc, h]
     simp only [mul_assoc, h]
-theorem mulIdentity_708 (h : ∀ x, P * ad L₀ ℂ x = ad L ℂ (P *ᵥ x) * P) : isKillingDistinct L₀ ℂ = Pᵀ * isKillingDistinct L ℂ * P := mvPolynomialIdentity_4 fun x y => by
+theorem mulIdentity_708 (h : ∀ x, P * ad L₀ ℂ x = ad L ℂ (P *ᵥ x) * P) : killingMatrix L₀ ℂ = Pᵀ * killingMatrix L ℂ * P := mvPolynomialIdentity_4 fun x y => by
   obtain ⟨Q, e⟩ := u.exists_right_inv
   rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec x Pᵀ, vecMul_transpose, traceIdentity, traceIdentity, ← mul_one (ad L ℂ _ * _), ← e,
     ← mul_assoc, mul_assoc _ _ P, ← h, ← mul_assoc, ← h, trace_mul_comm _ Q, ← mul_assoc, ← mul_assoc, mul_eq_one_comm.1 e, one_mul]
@@ -173,8 +173,8 @@ theorem derivationEqTop : AlgebraicNumbersIsAlgebraicCondition := fun D 𝔱 s b
     exact Int.cast_eq_zero.1 ((mul_eq_zero.1 this).resolve_left d))
   obtain ⟨r, H, rfl, st⟩ := ChevalleyGroups.hdiagHaveI _ L₀ ⟨T, fun i m => (t1 i m).2, t2⟩ (fun z => by
     have d := ((isUnit_iff_isUnit_det P).1 u).ne_zero
-    have := (algebraMap ℚ ℂ).map_det (isKillingDistinct L₀ ℚ)
-    rw [z, map_zero, show (algebraMap ℚ ℂ).mapMatrix (isKillingDistinct L₀ ℚ) = isKillingDistinct L₀ ℂ from Matrix.ext fun _ _ => map_intCast (algebraMap ℚ ℂ) _,
+    have := (algebraMap ℚ ℂ).map_det (killingMatrix L₀ ℚ)
+    rw [z, map_zero, show (algebraMap ℚ ℂ).mapMatrix (killingMatrix L₀ ℚ) = killingMatrix L₀ ℂ from Matrix.ext fun _ _ => map_intCast (algebraMap ℚ ℂ) _,
       mulIdentity_708 u l, det_mul, det_mul, det_transpose] at this
     exact mul_ne_zero (mul_ne_zero d (detNeZero D.mem)) d this.symm) fun j => (em (j ∈ T)).imp (fun m => (t1 j m).2) fun n =>
       injectiveCastRingHom (ext_iff_mulVec.2 fun z => by

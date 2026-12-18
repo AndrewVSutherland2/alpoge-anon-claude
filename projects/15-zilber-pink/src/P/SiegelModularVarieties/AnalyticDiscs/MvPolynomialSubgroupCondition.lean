@@ -25,7 +25,7 @@ structure submoduleInProof_22 (c₀ : ℕ) (R : PrImpl D g) (h : MvPolynomial d 
 
 theorem arithmeticActionIdentity_53 (α γ : D.subMembership 3) (y : MatrixMvPolynomialCondition D.n ℝ) : arithmeticAction (α * γ * α⁻¹).1 (arithmeticAction α.1 y) = arithmeticAction α.1 (arithmeticAction γ.1 y) := by
   rw [Subgroup.coe_mul, Subgroup.coe_mul, arithmeticActionIdentity, arithmeticActionIdentity, Subgroup.coe_inv, arithmeticActionIdentity_2]
-theorem subgroupEquiv_2 (γ : D.subMembership 3) : ArithmeticActionCondition_2 D.L D.y₀ γ.1 := (((L.canonicalHeights D 3).1 γ.1).1 γ.2).1
+theorem subgroupEquiv_2 (γ : D.subMembership 3) : IsAut D.L D.y₀ γ.1 := (((L.canonicalHeights D 3).1 γ.1).1 γ.2).1
 
 def elimCardLam (α : Bool → D.subMembership 3) (R : PrImpl D g) : PrImpl D g where
   pt j v := arithmeticAction (α j).1 (R.pt j v)

@@ -510,7 +510,7 @@ theorem hprimeIdealQuotient : Z.MvPolynomialIdealCondition_9 := by
     x = fun j => MvPolynomial.aeval (Λ.maxLeRange (z + γ)) (Λ.natDegreeBound (u j) b)}
   have hspanImpl : Submodule.span ℂ setInProof_15 = ⊤ := by
     by_contra hNeInProof
-    obtain ⟨f, rEqZero, hPreEqConstantCoeff⟩ :=
+    obtain ⟨f, argumentInProof_438, hPreEqConstantCoeff⟩ :=
       Submodule.exists_dual_map_eq_bot_of_lt_top (lt_top_iff_ne_top.mpr hNeInProof) inferInstance
     let cc : Fin m → ℂ := fun i => f (fun j => if i = j then 1 else 0)
     have hSumIdentity_82 : (∑ j, cc j • u j) ∈ subringMvPowerSeries_2 J :=
@@ -532,7 +532,7 @@ theorem hprimeIdealQuotient : Z.MvPolynomialIdealCondition_9 := by
     have hNeZeroDistinct_2 : (∑ j, cc j • u j) = 0 :=
       Submodule.disjoint_def.mp h.disjoint _ hSumIdentity_82 hStabEqBy
     have hcc : ∀ j, cc j = 0 := Fintype.linearIndependent_iff.mp hli cc hNeZeroDistinct_2
-    apply rEqZero
+    apply argumentInProof_438
     refine LinearMap.ext fun x => ?_
     rw [LinearMap.pi_apply_eq_sum_univ, LinearMap.zero_apply]
     exact Finset.sum_eq_zero fun j _ => by rw [show f _ = cc j from rfl, hcc j, smul_zero]

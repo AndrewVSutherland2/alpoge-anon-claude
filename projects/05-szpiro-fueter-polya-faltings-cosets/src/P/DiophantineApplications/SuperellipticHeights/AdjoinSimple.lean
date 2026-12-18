@@ -62,10 +62,10 @@ private theorem ht_root_le {F K Ω : Type} [Field F] [NumberField F] [Field K] [
   have hdegImpl : (f.natDegree : ℝ) + 1 ≤ n + 1 := by
     have : (f.natDegree : ℝ) ≤ n := by exact_mod_cast hfnImpl
     linarith
-  have hAlgebraMapNeZero : 0 ≤ ht f.leadingCoeff := valueNonneg_2 _
+  have argumentInProof_405 : 0 ≤ ht f.leadingCoeff := valueNonneg_2 _
   have h3 : (f.natDegree + 1 : ℝ) * ht f.leadingCoeff ≤ (n + 1) * rangeNatDegree_4 f :=
-    mul_le_mul hdegImpl hlead hAlgebraMapNeZero (by positivity)
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+    mul_le_mul hdegImpl hlead argumentInProof_405 (by positivity)
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by
     have := Real.log_two_lt_d9
     linarith
   have hn0Impl : (0 : ℝ) ≤ n := n.cast_nonneg
@@ -402,9 +402,9 @@ theorem logIdealBound_9 {L : Type} [Field L] [NumberField L] {ε A : ℝ}
       v.valuation L (D 0 1) = 1 := by
     intro v hvImpl
     have h12 : v ∉ heightOneSpectrum (D 1 2) := fun h => hvImpl (by simp [hT, hB, h])
-    have memComplSingletonIff : v ∉ heightOneSpectrum (D 2 0) := fun h => hvImpl (by simp [hT, hB, h])
+    have argumentInProof_436 : v ∉ heightOneSpectrum (D 2 0) := fun h => hvImpl (by simp [hT, hB, h])
     have h01Impl : v ∉ heightOneSpectrum (D 0 1) := fun h => hvImpl (by simp [hT, hB, h])
-    exact ⟨hunit v (hDne 1 2 (by decide)) h12, hunit v (hDne 2 0 (by decide)) memComplSingletonIff,
+    exact ⟨hunit v (hDne 1 2 (by decide)) h12, hunit v (hDne 2 0 (by decide)) argumentInProof_436,
       hunit v (hDne 0 1 (by decide)) h01Impl⟩
   have hN : -(D 1 2 * ℓ 0) ≠ 0 := neg_ne_zero.2 (mul_ne_zero (hDne 1 2 (by decide)) (hAdjoinSimple_2 0))
   have hDn : D 2 0 * ℓ 1 ≠ 0 := mul_ne_zero (hDne 2 0 (by decide)) (hAdjoinSimple_2 1)

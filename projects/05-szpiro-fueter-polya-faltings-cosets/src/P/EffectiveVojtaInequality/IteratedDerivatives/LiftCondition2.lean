@@ -104,7 +104,7 @@ def EtaleCoordinatesPrimesCondition_10 : Prop := ∀ (X : EtaleCoordinates) (E :
 def LiftProCondition : Prop := CharZeroIntermediateFieldCondition_6 → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → DerivationValuationCondition G → EtaleCoordinatesDerivationCondition G →
   EtaleCoordinatesDerivationCondition_9 G'
 def LiftCondition_117 : Prop := CharZeroDerivationCondition_8 → CharZeroDerivationCondition_24
-def LiftCondition_112 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → SizeCalculus.ModelCondition G → EtaleCoordinatesDerivationCondition_5 G'
+def LiftCondition_112 : Prop := ∀ G G', JumpLift 1 G G' → SizeCalculus.ModelCondition G → EtaleCoordinatesDerivationCondition_5 G'
 def LiftCondition_122 : Prop := CharZeroIntermediateFieldCondition_6 → CharZeroDerivationCondition_24 → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G →
   EtaleCoordinatesDerivationCondition_5 G → EtaleCoordinatesDerivationCondition_12 G'
 def LiftCondition_99 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → EtaleCoordinatesDerivationCondition G → EtaleCoordinatesDerivationCondition_7 G'
@@ -114,7 +114,7 @@ def LiftCondition_49 : Prop := NumberFieldPlaceCondition → LogCardCondition_2 
   EtaleCoordinatesPrimesCondition_4 G → EtaleCoordinatesDerivationCondition_5 G → EtaleCoordinatesPrimesCondition_9 G'
 def LiftCondition_102 : Prop := NumberFieldPlaceCondition → CharZeroPointCondition_5 → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → DerivationValuationCondition G → EtaleCoordinatesDerivationCondition G →
   EtaleCoordinatesPrimesCondition_4 G → EtaleCoordinatesDerivationCondition_5 G → EtaleCoordinatesPrimesCondition_9 G → EtaleCoordinatesPrimesCondition_7 G'
-def LiftCondition_45 : Prop := CharZeroDerivationCondition_24 → ∀ G G', ClosedConditionDimCondition 1 G G' → SizeCalculus.ModelCondition G → DerivationValuationCondition G → EtaleCoordinatesPrimesCondition_4 G →
+def LiftCondition_45 : Prop := CharZeroDerivationCondition_24 → ∀ G G', JumpLift 1 G G' → SizeCalculus.ModelCondition G → DerivationValuationCondition G → EtaleCoordinatesPrimesCondition_4 G →
   EtaleCoordinatesDerivationCondition_5 G → EtaleCoordinatesDerivationCondition_9 G → EtaleCoordinatesDerivationCondition_12 G → EtaleCoordinatesDerivationCondition_2 G → EtaleCoordinatesPrimesCondition_2 G → EtaleCoordinatesPrimesCondition_7 G →
   DerivationLamCondition G'
 def LiftHeightTransferCondition_3 : Prop := DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → CharZeroIntermediateFieldCondition_6 → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → EtaleCoordinatesAlgOfSizeCondition G'

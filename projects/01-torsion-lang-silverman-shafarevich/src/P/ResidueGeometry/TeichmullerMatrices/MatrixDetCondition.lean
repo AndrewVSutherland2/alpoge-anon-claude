@@ -5,7 +5,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 def MatrixCondition_24 : Prop := PrimeNeZeroCondition_5 fun _ ξ _ => ∀ {B : Type} [Fintype B] [DecidableEq B],
   MatrixAlgCondition ξ (1 : Matrix B B (WittVectorSubfieldCarrier _)) ∧ ∀ g h : Matrix B B (WittVectorSubfieldCarrier _), MatrixAlgCondition ξ g → MatrixAlgCondition ξ h → MatrixAlgCondition ξ (g * h)

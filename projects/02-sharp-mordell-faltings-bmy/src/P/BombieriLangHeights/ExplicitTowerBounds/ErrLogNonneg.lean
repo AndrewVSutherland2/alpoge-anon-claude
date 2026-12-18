@@ -32,7 +32,7 @@ theorem errLogNonneg : TowerFactorials.FormValueInequalityOfCore := by
   have hL0Impl := logNonneg F
   have hE0 := hErrBound g (finrank ℚ F) _ hL0Impl
   have inlInr : 0 ≤ Real.log ((N g : ℕ) : ℝ) := Real.log_natCast_nonneg _
-  have differentiableOnEqExp : (4 * m + 2 : ℝ) * Real.log ((N g : ℕ) : ℝ) ≤ (4 * g + 2 : ℝ) * Real.log ((N g : ℕ) : ℝ) :=
+  have argumentInProof_397 : (4 * m + 2 : ℝ) * Real.log ((N g : ℕ) : ℝ) ≤ (4 * g + 2 : ℝ) * Real.log ((N g : ℕ) : ℝ) :=
     mul_le_mul_of_nonneg_right (by have : (m : ℝ) ≤ g := (by exact_mod_cast hmgImpl); linarith) inlInr
   have hAlgebraMapBound_7 : (0 : ℝ) ≤ m * err g (finrank ℚ F) (Real.log |(discr F : ℝ)|) / finrank ℚ F :=
     div_nonneg (mul_nonneg (Nat.cast_nonneg _) hE0) (Nat.cast_nonneg _)

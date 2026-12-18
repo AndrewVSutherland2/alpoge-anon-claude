@@ -133,7 +133,7 @@ theorem existsSubmodulePrime_2 {submoduleInProof_30 : ℕ} (factorialBoundIdenti
   refine ⟨c + 7, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun y k η ⟨hy, fd, aevalIdentity_14, rk⟩ ⟨hValuePos_3, s, s0, hs⟩ => ?_⟩
   obtain ⟨j, z⟩ := Function.ne_iff.1 (bs.model.ne y hy)
   obtain ⟨N, w, inlInr_2, e, hw, -⟩ := idealEqLog (hs j).1 (hs j).2 (mul_ne_zero s0 z)
-  have finsuppStrictBound : w * s ≠ 0 := mul_ne_zero (by rintro rfl; exact Int.cast_ne_zero.2 inlInr_2 (e.symm.trans (mul_zero _))) s0
+  have argumentInProof_399 : w * s ≠ 0 := mul_ne_zero (by rintro rfl; exact Int.cast_ne_zero.2 inlInr_2 (e.symm.trans (mul_zero _))) s0
   have hb : ∀ i, PowLePowRightOneLeTwoCondition (finrank ℚ k * η) (w * s * (S.C D).θ 3 y i) := fun i =>
     (mul_assoc w s _).symm ▸ W.ConsInjectiveIffLinearIndependentTheory.mono (W.ConsInjectiveIffLinearIndependentTheory.mul hw (hs i).2) (le_of_eq (by ring))
   obtain ⟨G, hG⟩ : ∃ G : Set ℂ, G = insert (m * (S.C D).ζ 3) (Set.range fun i => w * s * (S.C D).θ 3 y i) := ⟨_, rfl⟩
@@ -150,8 +150,8 @@ theorem existsSubmodulePrime_2 {submoduleInProof_30 : ℕ} (factorialBoundIdenti
   have submoduleInProof_8 : ∀ i, w * s * (S.C D).θ 3 y i ∈ IntermediateField.adjoin ℚ G := fun i =>
     IntermediateField.subset_adjoin _ _ (hG ▸ Or.inr ⟨i, rfl⟩)
   have p0 : 0 ≤ finrank ℚ k * η := by positivity
-  refine ⟨_, inferInstance, le, ⟨hy, inferInstance, ?_, fun i i' => mul_div_mul_left _ _ finsuppStrictBound ▸ div_mem (submoduleInProof_8 i) (submoduleInProof_8 i')⟩,
-    ⟨p0, _, finsuppStrictBound, fun i => ⟨submoduleInProof_8 i, hb i⟩⟩, (discrLeFinrank_2 (submoduleEqTop_2 (B := finrank ℚ k * η + c) (by positivity) ?_)).trans ?_⟩
+  refine ⟨_, inferInstance, le, ⟨hy, inferInstance, ?_, fun i i' => mul_div_mul_left _ _ argumentInProof_399 ▸ div_mem (submoduleInProof_8 i) (submoduleInProof_8 i')⟩,
+    ⟨p0, _, argumentInProof_399, fun i => ⟨submoduleInProof_8 i, hb i⟩⟩, (discrLeFinrank_2 (submoduleEqTop_2 (B := finrank ℚ k * η + c) (by positivity) ?_)).trans ?_⟩
   · have := div_mem (IntermediateField.subset_adjoin ℚ G (hG.ge (Or.inl rfl))) (intCast_mem _ m)
     rwa [mul_div_cancel_left₀ _ (Int.cast_ne_zero.2 m0)] at this
   · rw [hG]
@@ -185,7 +185,7 @@ theorem existsSubmodulePrime_2 {submoduleInProof_30 : ℕ} (factorialBoundIdenti
 end PureShimura.E.SquarefreeCondition
 namespace PureShimura.GaloisRepresentations
 open NumberField Module
-open E (snocLast EqvSymCondition)
+open E (snocLast ChebotarevBound)
 open Cardinal
 theorem powBoundInProof_1545 (c₁ e : ℕ) : ∃ C ≤ 4 ^ (2 * c₁ + e + 3), 5 ≤ C ∧ ∀ A : ℝ, 2 ≤ A → ((5 + C : ℕ) : ℝ) ^ c₁ * A ^ e ≤ A ^ C := by
   obtain ⟨t, ht⟩ : ∃ t, t = 2 * c₁ + e + 3 := ⟨_, rfl⟩

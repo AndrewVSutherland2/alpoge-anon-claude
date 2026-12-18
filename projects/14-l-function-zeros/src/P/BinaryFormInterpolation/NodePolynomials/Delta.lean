@@ -18,7 +18,7 @@ variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 def iccImage (intermediateFieldFrame b : ℕ) : Finset ℕ := (Finset.Icc 1 (2 * intermediateFieldFrame / b)).image (· * b)
 
 def subInProof_93 (g : Matrix (Fin 2) (Fin 2) K) (intermediateFieldFrame b : ℕ) (B : ℕ → SaturatedFamily M) : M.Sub (Fin (2 * intermediateFieldFrame)) :=
-  ⨆ i ∈ iccImage intermediateFieldFrame b, ((B i).supportMemIdeal g i).map (polyMulMatrix ((Polynomial.X : K[X]) ^ (2 * intermediateFieldFrame - i)) i (2 * intermediateFieldFrame))
+  ⨆ i ∈ iccImage intermediateFieldFrame b, ((B i).truncComap g i).map (polyMulMatrix ((Polynomial.X : K[X]) ^ (2 * intermediateFieldFrame - i)) i (2 * intermediateFieldFrame))
 
 def subInProof_95 (g : Matrix (Fin 2) (Fin 2) K) (intermediateFieldFrame b : ℕ) (B : ℕ → SaturatedFamily M) (z : M.F) : ℝ :=
   FiniteMassSubmoduleSystem.rank (subInProof_93 g intermediateFieldFrame b B) - FiniteMassSubmoduleSystem.rank (subInProof_93 g intermediateFieldFrame b B ⊓ mulEqPrime z intermediateFieldFrame)

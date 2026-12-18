@@ -55,8 +55,8 @@ theorem ltSuccIffIsLt_2 {η : ℝ} (hη : 0 < η) {m : ℕ} {Λ : Type} {f : Λ 
     have hj : j < f α.1 k + (α.2 : ℕ) - m := by
       by_contra hc
       simp [hc] at hNeInProof
-    have rEqZero : f α.1 k ≠ 0 := by omega
-    obtain ⟨hk0Impl, hexpImpl⟩ := hIcoInclusion α.1 k rEqZero
+    have argumentInProof_438 : f α.1 k ≠ 0 := by omega
+    obtain ⟨hk0Impl, hexpImpl⟩ := hIcoInclusion α.1 k argumentInProof_438
     refine ⟨hk0Impl, ?_⟩
     have hl := Real.log_le_log (Real.exp_pos _) hexpImpl
     rw [Real.log_exp] at hl

@@ -45,10 +45,10 @@ theorem rangeEqExp (Z : Fin n → 𝕂) : MvPolynomialIsHomogeneousCondition L (
 
 theorem expMembership {J₀ y : Fin n → ℝ} (Z : Fin n → ℝ) (hy : y ∈ hermitianDomain L J₀) : exp (ad L ℝ Z) *ᵥ y ∈ hermitianDomain L J₀ := by
   have c : Continuous fun t : ℝ => exp (t • ad L ℝ Z) *ᵥ y := (continuousGtExp _).matrix_mulVec continuous_const
-  have := (isPreconnected_range c).subset_connectedComponentIn (x := y) (F := pts L) ⟨0, by simp⟩ (by
+  have := (isPreconnected_range c).subset_connectedComponentIn (x := y) (F := periodPoints L) ⟨0, by simp⟩ (by
     rintro _ ⟨t, rfl⟩
     simp only [← matrixMapSmulEq]
-    exact (rangeEqExp _).pts (expEqOne_2 _) (connectedComponentIn_subset _ _ hy))
+    exact (rangeEqExp _).mulVec_mem_periodPoints (expEqOne_2 _) (connectedComponentIn_subset _ _ hy))
   rw [hermitianDomain, connectedComponentIn_eq hy]
   exact this ⟨1, by simp⟩
 

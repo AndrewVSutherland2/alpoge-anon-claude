@@ -28,9 +28,9 @@ theorem existsComputable_4 {P : α → Prop} (hP : REPred P) : ∃ f : α × ℕ
   refine ⟨fun p => (Code.evaln p.2 c (encode p.1)).isSome, ?_, ?_, ?_⟩
   · exact Primrec.option_isSome.to_comp.comp (Code.primrec_evaln.to_comp.comp
       (Computable.pair (Computable.pair .snd (.const c)) (Computable.encode.comp .fst)))
-  · intro a k l existsDenCast h
+  · intro a k l argumentInProof_398 h
     obtain ⟨x, hx⟩ := Option.isSome_iff_exists.1 h
-    exact Option.isSome_iff_exists.2 ⟨x, Code.evaln_mono existsDenCast hx⟩
+    exact Option.isSome_iff_exists.2 ⟨x, Code.evaln_mono argumentInProof_398 hx⟩
   · intro a
     have e : Code.eval c (encode a) = (Part.assert (P a) fun _ => Part.some ()).map encode := by
       rw [hc]; simp [encodek]

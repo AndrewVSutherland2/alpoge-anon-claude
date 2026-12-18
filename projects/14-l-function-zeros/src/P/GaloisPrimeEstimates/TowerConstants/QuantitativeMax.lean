@@ -104,10 +104,10 @@ theorem quantitativeMax (hL : NeZeroLogCondition L) (hP : NeZeroAlgebraMapCondit
   · rw [hAEqAdd]; positivity
   · exact subfieldInvFun.powBoundInProof_219.trans (frameInProof_2.trans hmcImpl)
   · have hk := (logBound_124 hEqInProof_38).1
-    have differentiableOnEqExp := subfieldInvFun.logLePow_13 hc2Impl
+    have argumentInProof_397 := subfieldInvFun.logLePow_13 hc2Impl
     have hlm : 0 < Real.log m := Real.log_pos (by linarith)
     calc (m : ℝ) / ℓ ^ c ≤ m / (2000 * Real.log m) :=
-          div_le_div_of_nonneg_left hmpos.le (by positivity) differentiableOnEqExp
+          div_le_div_of_nonneg_left hmpos.le (by positivity) argumentInProof_397
       _ ≤ logInProof_51 m := hk
   · exact (logBound_124 hEqInProof_38).2
   · intro x

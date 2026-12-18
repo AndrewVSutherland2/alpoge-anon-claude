@@ -191,7 +191,7 @@ theorem rangeLeAdd_7 (hp : 7 ≤ p) (L : PolynomialAPosMeasurableCondition p n) 
   have hIooIdentity : MeasurableSet (windowRange p) := by unfold windowRange; exact measurableSet_Ioo
   have hS0 : 0 ≤ ∑ i : Fin (r + 1), ProjectiveLineCones.matrixZMod r i ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg _
   have hSLeMul := matrixZModLePow_7 r
-  have differentiableOnEqExp : (logMeasure p).real (windowRange p) ≤ Real.log p := by
+  have argumentInProof_397 : (logMeasure p).real (windowRange p) ≤ Real.log p := by
     rw [← ZeroFreeHalfPlane.ComplexCarrier.measureEqLog]
     exact measureReal_mono (Set.subset_univ _) (measure_ne_top _ _)
   have hLogNonneg : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
@@ -221,7 +221,7 @@ theorem rangeLeAdd_7 (hp : 7 ≤ p) (L : PolynomialAPosMeasurableCondition p n) 
   unfold coneToNNReal
   have hENNRealGt : (logMeasure p).real (windowRange p) * ∑ i : Fin (r + 1), ProjectiveLineCones.matrixZMod r i ^ 2 ≤
       ((r : ℝ) + 1) * r ^ 2 * Real.log p := by
-    have := mul_le_mul differentiableOnEqExp hSLeMul hS0 hLogNonneg
+    have := mul_le_mul argumentInProof_397 hSLeMul hS0 hLogNonneg
     linarith
   calc _ ≤ ∫ μ in windowRange p, (∑ i : Fin (r + 1), (indicatorMatrixZMod r L.a L.b L.c i j μ : ℝ) ^ 2 +
           ∑ i : Fin (r + 1), ProjectiveLineCones.matrixZMod r i ^ 2) ∂logMeasure p := by

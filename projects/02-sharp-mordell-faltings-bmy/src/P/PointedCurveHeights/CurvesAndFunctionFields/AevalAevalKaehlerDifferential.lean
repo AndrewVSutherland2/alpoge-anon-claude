@@ -173,7 +173,7 @@ lemma low (t x : K) (htrImpl : Transcendental k t) [FiniteDimensional k⟮t⟯ K
   have h3 : (r.map ρ).natDegree ≤ r.natDegree := Polynomial.natDegree_map_le
   omega
 
-lemma cardEqLinearMap (t x : K) (f : k[X][X]) (hmonImpl : f.Monic) (rEqZero : aevalAeval t x f = 0) (hf1 : f ≠ 1)
+lemma cardEqLinearMap (t x : K) (f : k[X][X]) (hmonImpl : f.Monic) (argumentInProof_438 : aevalAeval t x f = 0) (hf1 : f ≠ 1)
     (hlowImpl : ∀ r : k[X][X], r.natDegree < f.natDegree → aevalAeval t x r = 0 → r = 0)
     (e : k[X][X]) (he : aevalAeval t x e = 0) : ∃ q, e = f * q := by
   refine ⟨e /ₘ f, ?_⟩
@@ -181,7 +181,7 @@ lemma cardEqLinearMap (t x : K) (f : k[X][X]) (hmonImpl : f.Monic) (rEqZero : ae
   have hm : e %ₘ f = 0 := by
     refine hlowImpl _ (natDegree_modByMonic_lt e hmonImpl hf1) ?_
     have h := congrArg (aevalAeval t x) hsum
-    rwa [map_add, map_mul, he, rEqZero, zero_mul, add_zero] at h
+    rwa [map_add, map_mul, he, argumentInProof_438, zero_mul, add_zero] at h
   rw [hm, zero_add] at hsum
   exact hsum.symm
 
@@ -195,7 +195,7 @@ variable {k K : Type} [Field k] [Field K] [Algebra k K]
 
 lemma algebraMapLocalization [PerfectField k] (t x : K) (W : ValuationSubring K) (f : k[X][X])
     (hW : ∀ c : k, algebraMap k K c ∈ W) (ht : t ∈ W) (hx : x ∈ W)
-    (rEqZero : aevalAeval t x f = 0)
+    (argumentInProof_438 : aevalAeval t x f = 0)
     (hkerImpl : ∀ e, aevalAeval t x e = 0 → ∃ q, e = f * q)
     (hloc : ∀ y ∈ W, ∃ u ∈ Algebra.adjoin k ({t, x} : Set K), W.valuation u = 1 ∧
       u * y ∈ Algebra.adjoin k ({t, x} : Set K))
@@ -231,7 +231,7 @@ lemma algebraMapLocalization [PerfectField k] (t x : K) (W : ValuationSubring K)
     simp only [δ]
     rw [(finsuppSingle_54 _).2 hG, (finsuppSingle_54 _).2 hF]
     ring
-  have hMapZeroIdentity : ψ f = 0 := (finsuppSingle_54 f).2 (by rw [rEqZero, map_zero]; exact zero_lt_one)
+  have hMapZeroIdentity : ψ f = 0 := (finsuppSingle_54 f).2 (by rw [argumentInProof_438, map_zero]; exact zero_lt_one)
   have hAevalAeval_3 : ∀ α β e, φ e = 0 → δ α β e = 0 := by
     intro α β e he
     obtain ⟨q, rfl⟩ := hkerImpl e he
@@ -249,7 +249,7 @@ lemma algebraMapLocalization [PerfectField k] (t x : K) (W : ValuationSubring K)
   have hMapNeZeroIffDistinct_2 : ψ π = 0 :=
     (IsLocalRing.residue_eq_zero_iff _).2 ((IsLocalRing.mem_maximalIdeal _).2 hIrreducibleEqBy.not_isUnit)
   have hDistEqBy_3 : ∀ α β, δ α β π = 0 → ∀ e, ψ e = 0 → δ α β e = 0 := by
-    intro α β hValueNeZero e he
+    intro α β argumentInProof_428 e he
     have hmem : toRingHomCodRestrict_3 e ∈ IsLocalRing.maximalIdeal W := (IsLocalRing.residue_eq_zero_iff _).1 he
     rw [hIrreducibleEqBy.maximalIdeal_eq, Ideal.mem_span_singleton'] at hmem
     obtain ⟨w, hw⟩ := hmem
@@ -261,7 +261,7 @@ lemma algebraMapLocalization [PerfectField k] (t x : K) (W : ValuationSubring K)
       rw [map_sub, map_mul, map_mul, hAevalAeval_5, hAevalAeval_11, ← hw']
       ring
     have h1 := hAevalAeval_3 α β _ hkerel
-    rw [hSubIdentity_11, hMulEqResidue, hMulEqResidue, he, hMapNeZeroIffDistinct_2, hValueNeZero] at h1
+    rw [hSubIdentity_11, hMulEqResidue, hMulEqResidue, he, hMapNeZeroIffDistinct_2, argumentInProof_428] at h1
     have hNeInProof : ψ ũ ≠ 0 := by
       refine (IsLocalRing.residue_ne_zero_iff_isUnit _).2 ((W.valuation_eq_one_iff _).2 ?_)
       show W.valuation (φ ũ) = 1
@@ -305,14 +305,14 @@ lemma algebraMapLocalization [PerfectField k] (t x : K) (W : ValuationSubring K)
       (Submodule.Quotient.mk_eq_zero _ (x := (⟨aeval (φ g) p, hmem p⟩ : tailGt k W 1))).1 hp
     exact lt_of_le_of_lt ((hSubmoduleDepIdentity_2 _).1 hinImpl) hτ1
   have hsep : ∀ α β, δ α β π = 0 → ∀ g, δ α β g = 0 := by
-    intro α β hValueNeZero g
+    intro α β argumentInProof_428 g
     have hint := (halg g).isIntegral
     have hps : (minpoly k (ψ g)).Separable :=
       PerfectField.separable_of_irreducible (minpoly.irreducible hint)
     have hp0 : ψ (aeval g (minpoly k (ψ g))) = 0 := by
       rw [hAevalIdentity_206]
       exact minpoly.aeval k _
-    have h1 := hDistEqBy_3 α β hValueNeZero _ hp0
+    have h1 := hDistEqBy_3 α β argumentInProof_428 _ hp0
     rw [hAevalIdentity_207, hAevalIdentity_206] at h1
     exact (mul_eq_zero.1 h1).resolve_left (hps.aeval_derivative_ne_zero (minpoly.aeval k _))
   have hCX : ∀ α β, δ α β (C Polynomial.X) = α := by
@@ -339,7 +339,7 @@ lemma algebraMapLocalization [PerfectField k] (t x : K) (W : ValuationSubring K)
 end hballFiniteDimensional
 
 theorem hballFiniteDimensional : ArithmeticConditionCondition_77 := by
-  intro iSupConstZero hPl k K _ _ _ _ valuationAlgebraMap_6 t x W f htsImpl hW htWImpl hxW hmonImpl hdegImpl rEqZero hloc s
+  intro iSupConstZero hPl k K _ _ _ _ valuationAlgebraMap_6 t x W f htsImpl hW htWImpl hxW hmonImpl hdegImpl argumentInProof_438 hloc s
   classical
   obtain ⟨hfin, -, hbij⟩ := iSupConstZero k K valuationAlgebraMap_6
   obtain ⟨-, -, -, hAevalIdentity_99⟩ := hPl k K valuationAlgebraMap_6
@@ -348,7 +348,7 @@ theorem hballFiniteDimensional : ArithmeticConditionCondition_77 := by
   set F := Polynomial.aevalAeval t x (Polynomial.derivative f) with hArgIdentity
   set G := Polynomial.aevalAeval t x (hballFiniteDimensional.natDegreeLeIffCoeffEqZeroCoeffEq f) with hGdef
   have hrel : F • KaehlerDifferential.D k K x + G • KaehlerDifferential.D k K t = 0 := by
-    rw [← hballFiniteDimensional.kaehlerDifferentialEqAevalAeval, rEqZero, map_zero]
+    rw [← hballFiniteDimensional.kaehlerDifferentialEqAevalAeval, argumentInProof_438, map_zero]
   have hDt : KaehlerDifferential.D k K t ≠ 0 := by
     intro h
     have := (hbij t htsImpl).1 (a₁ := 1) (a₂ := 0) (by simp [h])
@@ -358,14 +358,14 @@ theorem hballFiniteDimensional : ArithmeticConditionCondition_77 := by
   have hAevalNeZero_5 : G ∈ W := hProjectiveVarietiesBound _ (hballFiniteDimensional.algebraMapMemAdjoin t x _)
   have hf1 : f ≠ 1 := by
     rintro rfl
-    simp at rEqZero
+    simp at argumentInProof_438
   have htop := hballFiniteDimensional.intermediateFieldEqTop t x W hloc
-  have hkerImpl := hballFiniteDimensional.cardEqLinearMap t x f hmonImpl rEqZero hf1
+  have hkerImpl := hballFiniteDimensional.cardEqLinearMap t x f hmonImpl argumentInProof_438 hf1
     (fun r hr h0 => hballFiniteDimensional.low t x htsImpl.1 htop r (hdegImpl ▸ hr) h0)
   have hsmooth : W ≠ ⊤ → ¬ (W.valuation F < 1 ∧ W.valuation G < 1) := by
     rintro hNeInProof ⟨h1, h2⟩
     have := (isDiscreteValuationRingComap_4 hNeInProof).1
-    exact hballFiniteDimensional.algebraMapLocalization t x W f hW htWImpl hxW rEqZero hkerImpl hloc hball h1 h2
+    exact hballFiniteDimensional.algebraMapLocalization t x W f hW htWImpl hxW argumentInProof_438 hkerImpl hloc hball h1 h2
   have hz : W.valuation (0 : K) < 1 := by
     rw [map_zero]
     exact zero_lt_one

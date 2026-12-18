@@ -124,9 +124,9 @@ theorem endRangeInProof : EndSubmoduleCondition_4 := by
   have hMvPolynomialEqMkQ : ∀ i, φ (MvPolynomial.X i) = T i := by
     intro i
     simp [φ, ψ]
-  obtain ⟨P, e, hP, houseInProof_7, hMvPolynomialEqZero_2⟩ := endRangeInProof.rangeEqIdeal φ
+  obtain ⟨P, e, hP, houseInProof_7, argumentInProof_415⟩ := endRangeInProof.rangeEqIdeal φ
     (fun q hq => hk q fun i => by simpa [hMvPolynomialEqMkQ] using hq i) s
-  refine ⟨P, e, hP, houseInProof_7, fun w hw q hq hq0Impl => hMvPolynomialEqZero_2 w hw q hq ?_⟩
+  refine ⟨P, e, hP, houseInProof_7, fun w hw q hq hq0Impl => argumentInProof_415 w hw q hq ?_⟩
   simpa [endRangeInProof.sumIdentity_784, map_sum, map_smul, hMvPolynomialEqMkQ] using hq0Impl
 
 end Arithmetic.MilnorWood.L2RiemannRoch

@@ -82,7 +82,7 @@ theorem RenamingKeepKeepData.submoduleSizeIdentity_17 (h : RenamingKeepKeepData 
     · exact h.keep ω n hI
     · exact h.keepEq ω (by simp [hI, h'])
 
-theorem existsDisjoint_3 {Γ : Type} {T : MixedSampleSpace → Γ} (hT : (FamElimInrDepNilData.cardLeMul I).Is T) (hg : moveVar g T = T) :
+theorem existsDisjoint_3 {Γ : Type} {T : MixedSampleSpace → Γ} (hT : (RenamedBlock.ofFinset I).Is T) (hg : moveVar g T = T) :
     ∃ I' : Finset MixedAlphabetIndex, Disjoint I I' ∧ RenamingKeepKeepData g I I' := by
   obtain ⟨S, hS⟩ := (show IsRenaming g.1 from g.2)
   refine ⟨S \ I, Finset.disjoint_sdiff, ⟨hS.mono fun n hn => ?_, ?_⟩⟩

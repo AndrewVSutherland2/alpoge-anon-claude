@@ -54,7 +54,7 @@ theorem PiCommSMulCommClassTheory.decInProof {Γ Δ : Type} {Y : MixedSampleSpac
 theorem PiCommSMulCommClassTheory.cardBound_211 {σ : Type} [Fintype σ] (n : ℕ) (hn : 1 ≤ n) {T SubMembershipMemPtsCondition σ₀ toOverBaseChange κ₁ κ₂ A B G F g0Impl : ℝ}
     (Lv S2Impl evalTaylor_4 : σ → ℝ) (s : σ → ℝ) (hT : 1 / 4 ≤ T) (hValueNonneg_101 : 0 ≤ SubMembershipMemPtsCondition) (hLP : SubMembershipMemPtsCondition ≤ T) 
     (basisInProof_18 : ∀ α, Lv α ≤ T) (hs0 : ∀ α, 0 ≤ s α) (hκ₁ : 0 ≤ κ₁) (hValuationGt : 0 ≤ σ₀)
-    (hConstantCoeffEqZero : 0 ≤ toOverBaseChange) (hS2 : ∀ α, S2Impl α ≤ 4 * T) (submoduleZMod_126 : ∀ α, evalTaylor_4 α ≤ κ₂) (hSqrtBound_5 : ∀ α, |evalTaylor_4 α| ≤ 2 * T)
+    (argumentInProof_407 : 0 ≤ toOverBaseChange) (hS2 : ∀ α, S2Impl α ≤ 4 * T) (submoduleZMod_126 : ∀ α, evalTaylor_4 α ≤ κ₂) (hSqrtBound_5 : ∀ α, |evalTaylor_4 α| ≤ 2 * T)
     (hA : A ^ 2 = ∑ α, (S2Impl α + (n : ℝ) ^ 2 * Lv α + 2 * n * evalTaylor_4 α + n * SubMembershipMemPtsCondition))
     (hB : B ≤ √((Fintype.card σ : ℝ) * T))
     (realInProof_78 : (n : ℝ) * (G - (√(Fintype.card σ : ℝ) * (σ₀ + n * toOverBaseChange) * B + A * (√(Fintype.card σ : ℝ) * toOverBaseChange))) ≤
@@ -128,7 +128,7 @@ theorem PiCommSMulCommClassTheory.cardBound_211 {σ : Type} [Fintype σ] (n : �
         rw [mul_assoc]
         refine mul_le_mul_of_nonneg_left ?_ hC0Impl
         have q1Impl : 0 ≤ T * σ₀ * ((n : ℝ) - 1) := mul_nonneg (mul_nonneg hT0Impl hValuationGt) (sub_nonneg.mpr hn1)
-        have q2Impl : 0 ≤ T * toOverBaseChange * ((n : ℝ) - 1) := mul_nonneg (mul_nonneg hT0Impl hConstantCoeffEqZero) (sub_nonneg.mpr hn1)
+        have q2Impl : 0 ≤ T * toOverBaseChange * ((n : ℝ) - 1) := mul_nonneg (mul_nonneg hT0Impl argumentInProof_407) (sub_nonneg.mpr hn1)
         have q3Impl : 0 ≤ T * σ₀ := mul_nonneg hT0Impl hValuationGt
         nlinarith
   have hsplit : C * (κ₂ + 2 * κ₁ + 4 * T / n + 10 * n * T * (σ₀ + toOverBaseChange)) =
@@ -223,7 +223,7 @@ theorem matrixLeLog_3 {σ : Type} [Fintype σ] [DecidableEq σ] {q Ω v : σ →
   set ω := boxSum Finset.univ detEqFromCols with expInProof_161
   set v0 := boxSum Finset.univ fun α => siImpl α • entropyFiltration (w.A.res P) (pairVariables (submoduleInProof_2 (P : ℕ) (lieLeNorm (X α))) (submoduleZMod_21 (Ω α) (v α) (X α)))
     with elimInrInr
-  set toOverBaseChange := 2 * binEntropyBound (2 * τ) T with hConstantCoeffEqZero
+  set toOverBaseChange := 2 * binEntropyBound (2 * τ) T with argumentInProof_407
   set C : ℝ := (Fintype.card σ : ℝ) with hCdef
   set δ := √C * (σ₀ + n * toOverBaseChange) with hAddIdentity_8
   have hγ : conePairing (w.A.reduceFiltration P y) v0 ≤ conePairing (w.A.reduceFiltration P ω) v0 := by
@@ -276,7 +276,7 @@ theorem matrixLeLog_3 {σ : Type} [Fintype σ] [DecidableEq σ] {q Ω v : σ →
   rw [Finset.card_univ, Fintype.card_fin, ArithmeticGaussianGeometry.resIdentity_3, hMaxEqMaxLe] at realInProof_78
   have hC0Impl : 0 ≤ C := by positivity
   have hn0Impl : (0 : ℝ) < n := by exact_mod_cast hn
-  have hSMulCommClass : 0 ≤ toOverBaseChange := by rw [hConstantCoeffEqZero, binEntropyBound]; positivity
+  have hSMulCommClass : 0 ≤ toOverBaseChange := by rw [argumentInProof_407, binEntropyBound]; positivity
   have hPowEqLog_3 : radius ω ^ 2 = ∑ α, (radius (S α (X α)) ^ 2 + (n : ℝ) ^ 2 * Real.log (v α) +
       2 * n * conePairing (S α (X α)) (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (X α))) + n * Real.log P) := hNormEqNormMul
   have hS2 : ∀ α, radius (S α (X α)) ^ 2 ≤ 4 * T := fun α => by

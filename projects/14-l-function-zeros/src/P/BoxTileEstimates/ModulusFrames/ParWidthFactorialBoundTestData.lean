@@ -59,7 +59,7 @@ theorem logBound_7 (hr : ParWidthFactorialBoundTestData S S₁ δ) : 4 * S₁ ^ 
   have hS₁ := hr.hPowBound_6
   have h8Impl := hr.hPowLeS_2
   have hp : 0 < S₁ ^ 8 := by positivity
-  have differentiableOnEqExp : Real.log S ≤ 8 * S₁ + S / S₁ ^ 8 := by
+  have argumentInProof_397 : Real.log S ≤ 8 * S₁ + S / S₁ ^ 8 := by
     have e : S = S₁ ^ 8 * (S / S₁ ^ 8) := by field_simp
     have ht : 0 < S / S₁ ^ 8 := by positivity
     rw [e, Real.log_mul hp.ne' ht.ne', Real.log_pow, ← e]
@@ -70,7 +70,7 @@ theorem logBound_7 (hr : ParWidthFactorialBoundTestData S S₁ δ) : 4 * S₁ ^ 
   have e2 : S₁ ^ 6 * (S / S₁ ^ 8) = S / S₁ ^ 2 := by field_simp
   have h6Impl : 0 ≤ S₁ ^ 6 := by positivity
   have hA : S₁ ^ 6 * Real.log S ≤ 8 * S₁ ^ 7 + S / S₁ ^ 2 := by
-    have := mul_le_mul_of_nonneg_left differentiableOnEqExp h6Impl
+    have := mul_le_mul_of_nonneg_left argumentInProof_397 h6Impl
     rw [mul_add, e2] at this
     nlinarith
   have hB : 128 * S₁ ^ 7 ≤ S₁ ^ 8 := by

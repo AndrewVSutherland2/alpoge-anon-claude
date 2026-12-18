@@ -10,19 +10,19 @@ namespace Arithmetic.AbelianHeights.SizedThetaPresentations
 open MvPolynomial Arithmetic.V.EffectiveForm Arithmetic.EffectiveAlgebra Fintype
 open scoped Nat TensorProduct
 
-private lemma powBoundInProof_907 {G : ℕ → ℕ} (hG : ValuationCondition G) {x k : ℕ} (hk : k ≤ x + 2) : (x + 2) ^ k ≤ G x :=
+private lemma powBoundInProof_907 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x k : ℕ} (hk : k ≤ x + 2) : (x + 2) ^ k ≤ G x :=
   (Nat.pow_le_pow_right (by omega) hk).trans (hG.2 x)
 
-private lemma addBound_475 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : 2 * x + 2 ≤ G x :=
+private lemma addBound_475 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : 2 * x + 2 ≤ G x :=
   le_trans (by nlinarith) (powBoundInProof_907 hG (x := x) (k := 2) (by omega))
 
-private lemma powBoundInProof_1402 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : 2 * x ^ 2 ≤ G x ∧ x ^ 3 ≤ G x := by
+private lemma powBoundInProof_1402 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : 2 * x ^ 2 ≤ G x ∧ x ^ 3 ≤ G x := by
   rcases Nat.eq_zero_or_pos x with rfl | hx
   · simp
   · have h := powBoundInProof_907 hG (x := x) (k := 3) (by omega)
     exact ⟨le_trans (by nlinarith) h, le_trans (Nat.pow_le_pow_left (by omega) 3) h⟩
 
-private lemma factorialLePowPowLePowLeftLe {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : x ! ≤ G x :=
+private lemma factorialLePowPowLePowLeftLe {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : x ! ≤ G x :=
   (Nat.factorial_le_pow x).trans <| (Nat.pow_le_pow_left (by omega) x).trans <|
     (Nat.pow_le_pow_right (by omega) (by omega : x ≤ x + 2)).trans (hG.2 x)
 

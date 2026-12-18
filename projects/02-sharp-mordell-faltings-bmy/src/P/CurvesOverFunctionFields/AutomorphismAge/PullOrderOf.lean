@@ -144,8 +144,8 @@ theorem univIdentity_2 (hC : CardInjectiveSupportMonomialPrimes) (arithmeticSubm
   have hrestrict := hC.ratFunc_18 L K X P P.aevalIff_4 _ hz hgeImpl
   have hvs : P.val s = 1 := by rw [hs, ← hrestrict, hMetricIdentity]
   have hw0 : (P.aevalIff_4 / X.D P.aevalIff_4) ^ 2 ≠ 0 := pow_ne_zero _ (div_ne_zero hz0Impl hDz)
-  have rEqZero : q * (P.aevalIff_4 / X.D P.aevalIff_4) ^ 2 ≠ 0 := mul_ne_zero hq hw0
-  obtain ⟨ho, hvImpl⟩ := cartanMatrixIdentity hC φ P h _ rEqZero
+  have argumentInProof_438 : q * (P.aevalIff_4 / X.D P.aevalIff_4) ^ 2 ≠ 0 := mul_ne_zero hq hw0
+  obtain ⟨ho, hvImpl⟩ := cartanMatrixIdentity hC φ P h _ argumentInProof_438
   have algebraMapAdjoinRoot : P.valuationIdentity (q * (P.aevalIff_4 / X.D P.aevalIff_4) ^ 2) = P.valuationIdentity q + 2 * X.K P + 2 := by
     rw [hM L K P _ _ hq hw0, P.orderIdentity_3 hM (div_ne_zero hz0Impl hDz), P.valuationIdentityIdentity_2 hM hz0Impl hDz, hz, hK]
     push_cast; ring
@@ -156,7 +156,7 @@ theorem univIdentity_2 (hC : CardInjectiveSupportMonomialPrimes) (arithmeticSubm
     try ring
   have hs2Impl : P.valuationIdentity (s ^ 2) = 0 := by rw [P.orderIdentity_3 hM hs0, heightOneSpectrum_6, mul_zero]
   refine ⟨?_, ?_⟩
-  · rw [hidImpl, hM L K P _ _ (div_ne_zero (inj φ _ rEqZero) rEqZero) (pow_ne_zero _ hs0), ho, hs2Impl, add_zero]
+  · rw [hidImpl, hM L K P _ _ (div_ne_zero (inj φ _ argumentInProof_438) argumentInProof_438) (pow_ne_zero _ hs0), ho, hs2Impl, add_zero]
   · rw [hidImpl, P.algebraMapInProof_2 hM hC.addValuationWithTop hC.ratFunc hC.ratFunc_2 (Or.inr ho.ge) (Or.inr hs2Impl.ge), hvImpl,
       P.valuationEqUnder hC (Or.inr heightOneSpectrum_6.ge), hvs, one_pow, mul_one, algebraMapAdjoinRoot]
 

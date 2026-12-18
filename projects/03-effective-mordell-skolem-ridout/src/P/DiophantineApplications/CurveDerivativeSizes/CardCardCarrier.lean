@@ -86,7 +86,7 @@ end Main
 section Cases
 variable {F K : Type} [Field F] [NumberField F] [Field K] [Algebra F K]
 
-private theorem inlConditionAeval_2 {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) {ι : Type} [Fintype ι]
+private theorem inlConditionAeval_2 {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) {ι : Type} [Fintype ι]
     {t y : K} (htrImpl : Transcendental F t) {g : ℕ} (hg2 : 2 ≤ g) (hc : Fintype.card ι ≤ g)
     {H Hc : ℝ} (hH : 0 ≤ H) (hHcNonneg : 0 ≤ Hc)
     (hHcLePow : Hc ≤ 2 * g ^ 3 * H + (2 * g ^ 2 + g + 2) * Real.log (g + 1))
@@ -114,7 +114,7 @@ private theorem hLeLog_2 (hg : 1 ≤ g) (hH : 0 ≤ H) :
   have hL0Impl : 0 ≤ Real.log ((g : ℝ) + 1) := Real.log_nonneg (by linarith)
   nlinarith [pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 1) this 3]
 
-private theorem inlCondition_36 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (hS : SizedImpl 𝓑 P₀ y g H) (hg2 : 2 ≤ g)
+private theorem inlCondition_36 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (hS : SizedImpl 𝓑 P₀ y g H) (hg2 : 2 ≤ g)
     (a : 𝓑.CardCarrier) :
     InlCondition F 𝓑.t y (G g) (G g * (1 + H)) (𝓑.s a) := by
   have hH : 0 ≤ H := hNonneg hS
@@ -130,7 +130,7 @@ private theorem inlCondition_36 (hG : Arithmetic.V.EffectiveForm.ValuationCondit
     (fun j => by rw [coeff_one]; split_ifs <;> simp)
   simpa [MatrixIsSymmHermiteHermiteData.s] using key
 
-private theorem inlCondition_28 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (hS : SizedImpl 𝓑 P₀ y 1 H) {e : ℕ}
+private theorem inlCondition_28 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (hS : SizedImpl 𝓑 P₀ y 1 H) {e : ℕ}
     (he : e ≤ Fintype.card 𝓑.CardCarrier) (a b : Fin (𝓑.m + 1)) :
     InlCondition F 𝓑.t y (G 1) (G 1 * (1 + H)) (dualAlgebraMap 𝓑 e a b) := by
   have hH : 0 ≤ H := hNonneg hS
@@ -172,7 +172,7 @@ private theorem inlCondition_28 (hG : Arithmetic.V.EffectiveForm.ValuationCondit
   have hPowEqPowLePowRight_113 : (27 : ℝ) ≤ G 1 := by exact_mod_cast hG1Impl
   nlinarith
 
-private theorem inlCondition_34 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (hS : SizedImpl 𝓑 P₀ y g H) (hg2 : 2 ≤ g) {e : ℕ}
+private theorem inlCondition_34 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (hS : SizedImpl 𝓑 P₀ y g H) (hg2 : 2 ≤ g) {e : ℕ}
     (he : e ≤ Fintype.card 𝓑.CardCarrier) (a b : Fin (𝓑.m + 1)) :
     InlCondition F 𝓑.t y (G g) (G g * (1 + H)) (dualAlgebraMap 𝓑 e a b) := by
   have hH : 0 ≤ H := hNonneg hS
@@ -227,7 +227,7 @@ private theorem inlCondition_34 (hG : Arithmetic.V.EffectiveForm.ValuationCondit
   rw [heq]
   exact key
 
-private theorem inlConditionAlgebraMap_4 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (hS : SizedImpl 𝓑 P₀ y g H)
+private theorem inlConditionAlgebraMap_4 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (hS : SizedImpl 𝓑 P₀ y g H)
     (hq : ∀ j, MvPolynomialLenData 𝓑 y H (q j))
     (hg2 : 2 ≤ g) (j : 𝓑.CardCarrier) : InlCondition F 𝓑.t y (G g) (G g * (1 + H)) (algebraMapInProof_30 𝓑 q j) := by
   have hH : 0 ≤ H := hNonneg hS
@@ -258,7 +258,7 @@ private theorem inlConditionAlgebraMap_4 (hG : Arithmetic.V.EffectiveForm.Valuat
   rw [heq]
   exact key
 
-private theorem inlCondition_26 (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (hS : SizedImpl 𝓑 P₀ y g H)
+private theorem inlCondition_26 (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (hS : SizedImpl 𝓑 P₀ y g H)
     (hq : ∀ j, MvPolynomialLenData 𝓑 y H (q j))
     (hg2 : 2 ≤ g) (j : 𝓑.CardCarrier) : InlCondition F 𝓑.t y (G g) (G g * (1 + H)) (algebraMapValue 𝓑 q j) := by
   have hH : 0 ≤ H := hNonneg hS

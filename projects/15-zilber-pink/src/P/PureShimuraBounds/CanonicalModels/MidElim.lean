@@ -27,5 +27,5 @@ theorem frameGt_16 (o : AllData) (S : EvenAevalIdentityValuationData) (n : PureS
     up (frameGt_17 o) 16 900, up (frameGt_12 o S n) 16 900, up (frameGt_14 o S n) 16 900, up (frameGt_8 o) 16 900,
     up (frameGtSubalgebraCondition o S n) 16 900, PureShimuraBounds.PolydiscPointCounting.ForAllDataInProof.injectivePolynomialMid (hselfUnfoldMvPolynomial_6 o), normalizedChartAtlasVarAtlas o, idealInclusionComapIdentity o, comapIdentity_39 o, allDataAllData_2 o,
     framePowBound_3 o, submoduleFieldDerivationCondition o, coefficientNormSubIff_2 o, haveIFinrankSubringCount o, forAllData_6 o⟩
-theorem rootInProof_2 (h : DedekindZetaIsArithFrobAtTheory.KeepCondition) : EffectiveBound := (PureShimuraBounds.existsExplicitInequalitiesSubfield (subfieldInProof_47 ⟨h⟩)).elim fun S n => mid (frameGt_16 ⟨h⟩ S n)
+theorem rootInProof_2 (h : DedekindZetaIsArithFrobAtTheory.AnalyticInputs) : EffectiveBound := (PureShimuraBounds.existsExplicitInequalitiesSubfield (subfieldInProof_47 ⟨h⟩)).elim fun S n => mid (frameGt_16 ⟨h⟩ S n)
 end MixedShimuraBounds.J

@@ -30,12 +30,12 @@ theorem houseMove : CardConditionCondition_15 := by
   have sqrtInProof : ∑ β, o β ≤ L.U := le_of_add_le_left logBound.sum
   have hSumEqCastLe : ((∑ β, o β : ℕ) : ℝ) ≤ L.U := Nat.cast_le.2 sqrtInProof
   have card : Fintype.card 𝒜 ≤ L.N := le_of_add_le_left logBound.card
-  have hAlgebraMapNeZero_2 := hN.arithmeticOrder.1
+  have argumentInProof_406 := hN.arithmeticOrder.1
   have hMulLeftCancelIdentity := un.placeForm.1
-  have valueNeZero_2 : 0 ≤ L.μ₁ := by linarith
+  have argumentInProof_443 : 0 ≤ L.μ₁ := by linarith
   have mvPolynomialInProof := L.S.hValueNonneg_3
   have hAddEqAddMul : c * L.ε + 5 * L.ε ≤ L.U * L.ε := (add_mul _ _ _).symm.trans_le (mul_le_mul_of_nonneg_right cUImpl (by linarith))
-  have twoInProof : c * L.μ₁ + 5 * L.μ₁ ≤ L.U * L.μ₁ := (add_mul _ _ _).symm.trans_le (mul_le_mul_of_nonneg_right cUImpl valueNeZero_2)
+  have twoInProof : c * L.μ₁ + 5 * L.μ₁ ≤ L.U * L.μ₁ := (add_mul _ _ _).symm.trans_le (mul_le_mul_of_nonneg_right cUImpl argumentInProof_443)
   have e0 : 0 ≤ c * L.ε := mul_nonneg (Nat.cast_nonneg _) (by linarith)
   have evalEqZero_3 : ∀ p, L.π ≤ p → L.S.FamImpl Z p := fun p hp P hP => ((boxFrame Z _ L.x hElimGt).1 L.S logBound.factorialBound P hP).imp fun E h =>
     ⟨h.1, h.2.trans (((mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (Nat.cast_le.2 card) zero_le_two)
@@ -56,7 +56,7 @@ theorem houseMove : CardConditionCondition_15 := by
     ⟨h.1, h.2.1.mono ((Nat.le_mul_of_pos_left _ K0).trans coeffIffRange),
       h.2.2.trans (((le_mul_of_one_le_left (by linarith) K1).trans_eq split.symm).trans TrdegOverCondition)⟩
   have argumentInProof_159 : subalgebraMvPolynomial (submoduleInProof_21 1 (eNNRealIdentity id Z)) Z L.π :=
-    le_trans (show eventProbability (fun ω => ∃ α, Z α ω ≠ Z α ω) ≤ 0 by simp [ResidueGeometry.eventProbability]) hAlgebraMapNeZero_2.le
+    le_trans (show eventProbability (fun ω => ∃ α, Z α ω ≠ Z α ω) ≤ 0 by simp [ResidueGeometry.eventProbability]) argumentInProof_406.le
   have shiftGt_2 : TopBotCondition id w w := ⟨⟨fun _ _ => rfl, Function.surjective_id⟩, fun _ _ => rfl⟩
   obtain ⟨g, nullCondition⟩ := atTopAlgebraMap Z hElimGt
   have quot : ∀ v : Fin (L.U ^ 13), ∃ t : ℤ, ((L.U ^ 13).factorial : ℤ) = -(((v : ℕ) : ℤ) + 1) * t := fun v =>
@@ -159,7 +159,7 @@ theorem houseMove : CardConditionCondition_15 := by
   have ones : ∑ _v : Fin (L.U ^ 13), (1 : ℝ≥0) = (L.U ^ 13 : ℕ) := by
     rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one]
   have tr := hN.low.2.2.1
-  have existsMatrixFull : ∀ a : subgroupEquiv, A.D (a • y) = A.D y := fun a => A.actNatAbsEq a fin
+  have existsMatrixFull : ∀ a : mixedRenamingGroup, A.D (a • y) = A.D y := fun a => A.actNatAbsEq a fin
   have total := liouvilleInProof_31 q y y' _ _ (fun v => g (t v * ((q : ℕ) ^ m : ℕ))) (fun _ => 1) m _ _ (5 * (L.U * L.ε)) 0 _
     (law.trans (add_le_add le_rfl errs)) rfl (fun v => by rw [one_smul, dist_self])
     (fun v => by rw [Nat.cast_pow]; exact isOpenMemTarget v ((mul_le_mul_of_nonneg_right (trdegBound_6 v) (by positivity)).trans lo)) (by

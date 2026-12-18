@@ -133,7 +133,7 @@ theorem filterLeK (Z : FlatMassMoveMoveData C.F) {ρ κ : Type} [Fintype ρ] [De
   · exact ⟨0, by simp [cardSSupEqZero]⟩
   obtain ⟨K, hK⟩ := polynomialGNonnegLeCard C Z hs (P := {ℓ}) (by simpa using hℓ) (fun _ => flatVleft C hℓ E)
     fun hMap_8 h => by obtain rfl := mem_singleton.1 h; rfl
-  have differentiableOnEqExp : 0 < Real.log ℓ := Real.log_pos (by exact_mod_cast hℓ.one_lt)
+  have argumentInProof_397 : 0 < Real.log ℓ := Real.log_pos (by exact_mod_cast hℓ.one_lt)
   set B : ℝ := Fintype.card ρ * ∑ r, ∑ i, (abs (Real.log |(s.v r i : ℝ)|) + 1) + |K|
   refine ⟨|integratedColumnRank Z.F s| + 1 + |B / Real.log ℓ|, ?_⟩
   filter_upwards [hK, filterInProof_16 (I := I), (Z.link s I E hs).eventually (lt_mem_nhds (sub_one_lt _)),
@@ -143,7 +143,7 @@ theorem filterLeK (Z : FlatMassMoveMoveData C.F) {ρ κ : Type} [Fintype ρ] [De
   have h3 : K / p.1 ≤ |K| :=
     (div_le_div_of_nonneg_right (le_abs_self K) (by linarith)).trans (div_le_self (abs_nonneg K) (by linarith))
   rw [sum_singleton] at h
-  have h4 := (le_div_iff₀' differentiableOnEqExp).2 (h.trans (add_le_add h2 h3))
+  have h4 := (le_div_iff₀' argumentInProof_397).2 (h.trans (add_le_add h2 h3))
   rw [abs_le]
   constructor <;>
     linarith [le_abs_self (B / Real.log ℓ), abs_nonneg (B / Real.log ℓ), le_abs_self (integratedColumnRank Z.F s),

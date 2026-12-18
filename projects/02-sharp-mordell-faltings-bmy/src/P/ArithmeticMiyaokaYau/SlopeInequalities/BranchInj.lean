@@ -10,7 +10,7 @@ open scoped Classical
 theorem branchInj : ArithmeticCondition_217 := by
   intro pl F K _ _ _ _ _ _ n C g n₀ n₁ N₀ s X b e A₀ h
   refine ⟨⟨h.branch, ⟨h.branch.inj, h.ne, h.intermediateFieldAlgebraicNumbers⟩, h.rat.1, h.card⟩, ?_⟩
-  obtain ⟨M, hM, differentiableOnEqExp, hn⟩ := h.isOpenMemTarget
+  obtain ⟨M, hM, argumentInProof_397, hn⟩ := h.isOpenMemTarget
   obtain ⟨T, hT⟩ := pl.ext F
   obtain ⟨hfin, hsum⟩ := (pl.plain F).2.2.2.2 M hM
   have hle : ∀ l : FinitePlace F, Real.log (l M) ≤ 0 := fun l => by
@@ -22,7 +22,7 @@ theorem branchInj : ArithmeticCondition_217 := by
     have h1 : ∑ l ∈ S, -Real.log (l M) ≤ ∑ l ∈ S ∪ hfin.toFinset, -Real.log (l M) :=
       Finset.sum_le_sum_of_subset_of_nonneg Finset.subset_union_left fun l _ _ => neg_nonneg.2 (hle l)
     rw [Finset.sum_neg_distrib (s := S ∪ hfin.toFinset), hsum, neg_neg] at h1
-    exact h1.trans (mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _))
+    exact h1.trans (mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _))
   · refine ⟨T.fin l, 1, hT.fin l, one_pos, fun a => by rw [T.evalEqZero_10, Real.rpow_one], fun w hw => ?_⟩
     have := hn (T.fin l) (hT.fin l) (by rw [← map_natCast (algebraMap F AlgebraicClosureCarrier), T.evalEqZero_10]; exact hl) w hw
     rwa [← map_natCast (algebraMap F AlgebraicClosureCarrier), T.evalEqZero_10, ← one_mul (-Real.log _)] at this

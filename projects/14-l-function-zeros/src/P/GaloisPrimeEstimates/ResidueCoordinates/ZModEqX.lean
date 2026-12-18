@@ -23,7 +23,7 @@ theorem zModEqX (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS)
     (hσ : (Fintype.card σ : ℝ) ≤ sc.T) (hs : ∀ α, s α = 0 ∨ g.β / sc.T ≤ s α ∧ s α ≤ g.β * sc.T)
     {s₀ : ℝ≥0} (hs₀ : ∀ α, s α ≤ s₀) (realInProof_68 : (s₀ : ℝ) ≤ g.β * sc.T) {z : ℝ}
     (hq : ∀ α, (Fintype.card w.D : ℝ) * Real.log (q α) ≤ z) (hz : z ≤ sc.T) (hW : w.algebraMapInProof ^ 10 ≤ sc.T)
-    (π : 𝓞 L) (hValueEqZero_34 : p.1.ι π = 0) (hValueNeZero : π ≠ 0) (numberFieldHouse_2 : NumberField.house (π : L) ≤ sc.T)
+    (π : 𝓞 L) (hValueEqZero_34 : p.1.ι π = 0) (argumentInProof_428 : π ≠ 0) (numberFieldHouse_2 : NumberField.house (π : L) ≤ sc.T)
     (numberFieldHouse_6 : NumberField.house ((π : L)⁻¹) ≤ sc.T) {η : ℝ}
     (hη : ∀ (U : ∀ α, MixedSampleSpace → expIdentity w.D (ST.hLogBound_2 α)) (Yv : ∀ α, MixedSampleSpace → expIdentity w.D (ST.D α * ST.h ^ 2)),
       IsUniformLocal (fun ω α => (U α ω, Yv α ω)) →
@@ -203,9 +203,9 @@ theorem zModEqX (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS)
       w.distLeCard_6 ST.MatrixSuccCondition hcImpl hs'₀ (fun α ω => submoduleZMod_49 (fun _ => ST.h) ST.D Yv W ω α)
         (fun α ω => submoduleZMod_43 ST V₀ H Lt ω α) (iffCardSubmoduleIndep.1 hSubmoduleZModEqBy).1 (iffCardSubmoduleIndep.1 hSubmoduleZModIdentity_6).1 hn1
         (fun α => (hPeriodicIdentity_3 α).trans hn3)
-    have hMatrixBound_11 : ∀ B : FamElimInrDepNilData, B.Is W → -(∑ α, s α * rangeIoi_2 sc.n
+    have hMatrixBound_11 : ∀ B : RenamedBlock, B.Is W → -(∑ α, s α * rangeIoi_2 sc.n
         (rangeFinDet g (S α) (hi α) (s α) ((p.1.P : ℕ)) (s α) 1) +
-        Fintype.card σ * s₀ * (400 * ST.scInProof.e * sc.T ^ 2)) ≤ conePairing spanUnivSubmoduleZMod_2 (B.existsCharZeroIsAlgClosed w.W) :=
+        Fintype.card σ * s₀ * (400 * ST.scInProof.e * sc.T ^ 2)) ≤ conePairing spanUnivSubmoduleZMod_2 (B.smulNegCoordinateFiltration w.W) :=
       fun B hB => cardLeMatrix_6 ST hσ hs hs₀ hq hz _ (iffCardSubmoduleIndep.1 hSubmoduleZModEqBy).1 W B hB
     have hLamBound_3 : radius ((toFunFinsupp ⊞₂ spanUnivSubmoduleZMod_2) ⊞₂ m Z) ≤ 10 * s₀ * √(Fintype.card σ * z) :=
       spanUnivLeCard_2 ST xInProof_13 hf hP hσ hs hs₀ realInProof_68 hq hz (fun α ω => U ω α) hByIdentity_149

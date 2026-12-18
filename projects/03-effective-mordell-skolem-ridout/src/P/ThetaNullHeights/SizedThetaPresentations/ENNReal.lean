@@ -37,7 +37,7 @@ def dualInProof_17 (g : ℕ) : ℕ := dualInProof_53 g * (4 * dualInProof_12 g *
 
 def eNNReal_5 (g M : ℕ) : ℕ := jumpRange (SpecialLinearGroupData.rangeSlope arithmeticAbelianHeights_13) (g + M)
 
-theorem eNNRealGt (size : ∀ G G', ClosedConditionDimCondition 3 G G' → SizeCalculus.ModelCondition G') (hn : SizeCalculus.LiftSpanCondition_2) :
+theorem eNNRealGt (size : ∀ G G', JumpLift 3 G G' → SizeCalculus.ModelCondition G') (hn : SizeCalculus.LiftSpanCondition_2) :
     ConeCondition_14 dualInProof_17 eNNReal_5 eNNReal_5 (fun g M _ => 2 * eNNReal_5 g M) ∧
       Computable (jumpRange (SpecialLinearGroupData.rangeSlope arithmeticAbelianHeights_13)) :=
   (rangeSingleLeSum (hGGIndepHspanHsize size hn Arithmetic.MatrixConditionSubmonoidSingleData.computableConst) Arithmetic.MatrixConditionSubmonoidSingleData.computableConst subfieldSubfield hgoodValuationCondition hgoodMono pair_of_lift
@@ -50,7 +50,7 @@ theorem computableInProof_41 : Computable dualInProof_17 :=
     (Primrec.nat_mul.to_comp.comp (Computable.const 4) computableDual)
     (Primrec.nat_mul.to_comp.comp (Computable.const 4) (computableDual.comp Computable.succ)))
 
-theorem sizeComputable (size : ∀ G G', ClosedConditionDimCondition 3 G G' → SizeCalculus.ModelCondition G') (hn : SizeCalculus.LiftSpanCondition_2) :
+theorem sizeComputable (size : ∀ G G', JumpLift 3 G G' → SizeCalculus.ModelCondition G') (hn : SizeCalculus.LiftSpanCondition_2) :
     ComputableConeConditionCondition := by
   obtain ⟨h, hc⟩ := eNNRealGt size hn
   have hb : Computable₂ eNNReal_5 := hc.comp Primrec.nat_add.to_comp

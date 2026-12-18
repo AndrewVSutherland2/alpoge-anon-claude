@@ -85,7 +85,7 @@ private theorem injectiveCoeffInl {σ : DepTauCardDepData} {β : DPosEtaTopIrred
   intro x y hxy
   cases x <;> cases y <;> simp_all [coeffInl]
 
-variable {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ}
+variable {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ}
 include hG
 
 section GenusImpl
@@ -93,20 +93,20 @@ variable {g d k : ℕ} (hg : g ≤ G^[i] b)
 include hg
 
 theorem mulLePow_19 : 8 * g - 8 ≤ G^[i + 3] b :=
-  hG.coordLeWithZero (hG.mulLeMax (hG.subalgebraBound (i := i) (by norm_num)) (hG.up hg (by omega)))
+  hG.coordLeWithZero (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i) (by norm_num)) (hG.up hg (by omega)))
 
 theorem powBoundInProof_242 : laInProof g ≤ G^[i + 5] b := by
   have hPowEqZeroLe : (8 * g - 8) ^ 4 ≤ G^[i + 4] b :=
-    hG.derivIdealSheafIterate_pow_le (mulLePow_19 hG hg) (hG.subalgebraBound (i := i + 1) (by norm_num))
+    hG.pow_le_iterate_succ (mulLePow_19 hG hg) (hG.subalgebraBound (i := i + 1) (by norm_num))
   show 8 * (8 * g - 8) ^ 4 ≤ G^[i + 5] b
-  exact hG.mulLeMax (hG.subalgebraBound (i := i + 2) (by norm_num)) hPowEqZeroLe
+  exact hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 2) (by norm_num)) hPowEqZeroLe
 
 theorem powBoundInProof_1409 (hd : d ≤ G^[i] b) : corollariesLogCotangent g d ≤ G^[i + 4] b := by
   have h₁ : d + 1 ≤ G^[i + 3] b := hG.up (hG.succLeCastSucc hd) (by omega)
   have h₇ : 7 * (g - 1) ≤ G^[i + 3] b :=
-    hG.mulLeMax (hG.subalgebraBound (i := i) (by norm_num)) (hG.coordLeWithZero (hG.up hg (by omega)))
+    hG.mul_le_iterate_succ (hG.subalgebraBound (i := i) (by norm_num)) (hG.coordLeWithZero (hG.up hg (by omega)))
   show (d + 1) * (7 * (g - 1)) ≤ G^[i + 4] b
-  exact hG.mulLeMax h₁ h₇
+  exact hG.mul_le_iterate_succ h₁ h₇
 
 theorem cardLePow_29 (hd : d ≤ G^[i] b) : Nat.card (TendstoFinsetSumCondition g d) ≤ G^[i + 8] b := by
   have hF : Nat.card (Fin (corollariesLogCotangent g d)) ≤ G^[i + 6] b :=
@@ -116,12 +116,12 @@ theorem cardLePow_29 (hd : d ≤ G^[i] b) : Nat.card (TendstoFinsetSumCondition 
   exact hG.powBoundInProof_262 h₃ (hG.powBoundInProof_262 hF hS)
 
 theorem powBoundInProof_100 (hk : k ≤ G^[i] b) : branchInProof g k ≤ G^[i + 4] b := by
-  have h₂ : 2 * k ≤ G^[i + 3] b := hG.mulLeMax (hG.subalgebraBound (i := i) (by norm_num)) (hG.up hk (by omega))
+  have h₂ : 2 * k ≤ G^[i + 3] b := hG.mul_le_iterate_succ (hG.subalgebraBound (i := i) (by norm_num)) (hG.up hk (by omega))
   show (2 * k - 1) * (g - 1) ≤ G^[i + 4] b
-  exact hG.mulLeMax (hG.coordLeWithZero h₂) (hG.coordLeWithZero (hG.up hg (by omega)))
+  exact hG.mul_le_iterate_succ (hG.coordLeWithZero h₂) (hG.coordLeWithZero (hG.up hg (by omega)))
 
 private theorem addLePow_213 : 8 * (8 * g - 8) + 2 ≤ G^[i + 5] b :=
-  hG.add_memInProof (hG.mulLeMax (hG.subalgebraBound (i := i + 1) (by norm_num)) (mulLePow_19 hG hg))
+  hG.add_le_iterate_succ (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 1) (by norm_num)) (mulLePow_19 hG hg))
     (hG.subalgebraBound (i := i + 2) (by norm_num))
 
 theorem finsuppBound (k : ValuationSubringNeZeroUnitGermData g) : k.1 ≤ G^[i + 5] b :=
@@ -147,7 +147,7 @@ include h
 theorem powBoundInProof_39 : σ.irredInProof ≤ G^[i + 3] b := mulLePow_19 hG h.genusImpl
 
 theorem powBoundInProof_933 (t : σ.mvPowerSeries_2) : σ.wt t * σ.irredInProof ^ 2 ≤ G^[i + 5] b :=
-  hG.mulLeMax (hG.up (h.weight t) (by omega)) (hG.derivIdealSheafIterate_pow_le (h.powBoundInProof_39 hG) (hG.subalgebraBound (i := i + 1) (by norm_num)))
+  hG.mul_le_iterate_succ (hG.up (h.weight t) (by omega)) (hG.pow_le_iterate_succ (h.powBoundInProof_39 hG) (hG.subalgebraBound (i := i + 1) (by norm_num)))
 
 theorem cardLePow_64 : Nat.card σ.EqnNumUnitIrredCases ≤ G^[i + 16] b := by
   have hp := h.powBoundInProof_39 hG
@@ -159,10 +159,10 @@ theorem cardLePow_64 : Nat.card σ.EqnNumUnitIrredCases ≤ G^[i + 16] b := by
   have hB : Nat.card (σ.Γ × Σ s : σ.mvPowerSeries_2, ArithmeticCarrier_4 (σ.wt s * σ.irredInProof ^ 2)) ≤ G^[i + 11] b :=
     hG.cardBound_20 hΓ (hG.cardLePow_37 midInProof_2 fun t => hG.up (hG.cardLePow_21 (h.powBoundInProof_933 hG t)) (by omega))
   have hC : Nat.card (σ.Γ × ArithmeticCarrier_4 (σ.irredInProof + 8)) ≤ G^[i + 11] b :=
-    hG.cardBound_20 hΓ (hT (hG.add_memInProof hp (hG.subalgebraBound (i := i + 1) (by norm_num))) (by omega))
+    hG.cardBound_20 hΓ (hT (hG.add_le_iterate_succ hp (hG.subalgebraBound (i := i + 1) (by norm_num))) (by omega))
   have hD : Nat.card (Fin 2 × Fin 3 × Fin 2 × ArithmeticCarrier_4 (3 * σ.irredInProof + 1)) ≤ G^[i + 11] b := by
     have h3 : 3 * σ.irredInProof + 1 ≤ G^[i + 5] b :=
-      hG.succLeCastSucc (hG.mulLeMax (hG.subalgebraBound (i := i + 1) (by norm_num)) hp)
+      hG.succLeCastSucc (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 1) (by norm_num)) hp)
     have hn : ∀ {n : ℕ}, n ≤ 3 → Nat.card (Fin n) ≤ G^[i + 8] b :=
       fun hn => hG.cardLePow_4 (hG.subalgebraBound (i := i + 6) (by omega))
     have coefficientNormMvPolynomial : Nat.card (ArithmeticCarrier_4 (3 * σ.irredInProof + 1)) ≤ G^[i + 8] b := hG.up (hG.cardLePow_21 h3) (by omega)
@@ -172,7 +172,7 @@ theorem cardLePow_64 : Nat.card σ.EqnNumUnitIrredCases ≤ G^[i + 16] b := by
     exact hG.cardBound_20 (hG.up (hn (n := 2) (by norm_num)) (by omega)) h₂
   have hE : Nat.card (σ.Γ × (Fin (σ.irredInProof + 1) × Fin (σ.irredInProof - 1)) × ArithmeticCarrier_4 (4 * σ.irredInProof)) ≤
       G^[i + 11] b := by
-    have h4 : 4 * σ.irredInProof ≤ G^[i + 4] b := hG.mulLeMax (hG.subalgebraBound (i := i + 1) (by norm_num)) hp
+    have h4 : 4 * σ.irredInProof ≤ G^[i + 4] b := hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 1) (by norm_num)) hp
     have hp₁ : Nat.card (Fin (σ.irredInProof + 1)) ≤ G^[i + 4] b := hG.cardLePow_4 (hG.succLeCastSucc hp)
     have hp₂ : Nat.card (Fin (σ.irredInProof - 1)) ≤ G^[i + 4] b := hG.cardLePow_4 (hG.up (hG.coordLeWithZero hp) (by omega))
     have prodMulDistribHprod : Nat.card (Fin (σ.irredInProof + 1) × Fin (σ.irredInProof - 1)) ≤ G^[i + 9] b :=
@@ -183,7 +183,7 @@ theorem cardLePow_64 : Nat.card σ.EqnNumUnitIrredCases ≤ G^[i + 16] b := by
     exact hG.cardBound_20 hΓ h₁
   have hF : Nat.card (σ.Γ × ArithmeticCarrier_4 (4 * σ.irredInProof ^ 3)) ≤ G^[i + 11] b := by
     have idealInProof_69 : 4 * σ.irredInProof ^ 3 ≤ G^[i + 5] b :=
-      hG.mulLeMax (hG.subalgebraBound (i := i + 2) (by norm_num)) (hG.derivIdealSheafIterate_pow_le hp (hG.subalgebraBound (i := i + 1) (by norm_num)))
+      hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 2) (by norm_num)) (hG.pow_le_iterate_succ hp (hG.subalgebraBound (i := i + 1) (by norm_num)))
     exact hG.cardBound_20 hΓ (hT idealInProof_69 (by omega))
   have hsum : Nat.card (BranchCarrier_2 σ) ≤ G^[i + 16] b :=
     hG.cardLePow_16 (hG.up hA (by omega)) (hG.cardLePow_16 (hG.up hB (by omega)) (hG.cardLePow_16 (hG.up hC (by omega))
@@ -205,7 +205,7 @@ variable {s : BasisBranchData} (h : s.SizePolyCentreClassesData (G^[i] b))
 include h
 
 theorem powBoundInProof_240 : s.branchInProof_2 ≤ G^[i + 5] b :=
-  hG.succLeCastSucc (hG.mulLeMax (h.model.powBoundInProof_39 hG) (hG.up h.branch.degree (by omega)))
+  hG.succLeCastSucc (hG.mul_le_iterate_succ (h.model.powBoundInProof_39 hG) (hG.up h.branch.degree (by omega)))
 
 theorem powBoundInProof_134 (η : s.ArithmeticCarrierCarrier) : s.elimInProof_23 η ≤ G^[i + 1] b := by
   cases η with
@@ -233,11 +233,11 @@ theorem powBoundInProof_443 : Nat.card (BranchCarrierCarrier s.σ.g → Fin s.br
   hG.powBoundInProof_262 (cardLePow_12 hG h.model.genusImpl) (hG.cardLePow_4 (hG.up (h.powBoundInProof_240 hG) (by omega)))
 
 theorem powBoundInProof_485 : s.reductionInProof ≤ G^[i + 5] b :=
-  hG.mulLeMax (hG.subalgebraBound (i := i + 2) (by norm_num))
-    (hG.derivIdealSheafIterate_pow_le (h.model.powBoundInProof_39 hG) (hG.subalgebraBound (i := i + 1) (by norm_num)))
+  hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 2) (by norm_num))
+    (hG.pow_le_iterate_succ (h.model.powBoundInProof_39 hG) (hG.subalgebraBound (i := i + 1) (by norm_num)))
 
 private theorem powBoundInProof_1332 : s.irredInProof_3 ≤ G^[i + 5] b :=
-  hG.add_memInProof (hG.derivIdealSheafIterate_pow_le (h.model.powBoundInProof_39 hG) (hG.subalgebraBound (i := i + 1) (by norm_num)))
+  hG.add_le_iterate_succ (hG.pow_le_iterate_succ (h.model.powBoundInProof_39 hG) (hG.subalgebraBound (i := i + 1) (by norm_num)))
     (hG.up h.branch.values (by omega))
 
 theorem powBoundInProof_711 : s.irredInProof_3 ≤ G^[i + 12] b := hG.up (h.powBoundInProof_1332 hG) (by omega)
@@ -247,12 +247,12 @@ theorem logLePow_30 : s.logInProof_14 ≤ G^[i + 20] b := by
     rw [← Nat.card_eq_fintype_card]; exact cardLePow_12 hG h.model.genusImpl
   have hT : s.branchInProof_2 ≤ G^[i + 11] b := hG.up (h.powBoundInProof_240 hG) (by omega)
   have h8Impl : 8 * s.σ.irredInProof + 2 ≤ G^[i + 5] b :=
-    hG.add_memInProof (hG.mulLeMax (hG.subalgebraBound (i := i + 1) (by norm_num)) (h.model.powBoundInProof_39 hG))
+    hG.add_le_iterate_succ (hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 1) (by norm_num)) (h.model.powBoundInProof_39 hG))
       (hG.subalgebraBound (i := i + 2) (by norm_num))
   have hP : (8 * s.σ.irredInProof + 2) * s.irredInProof_3 ≤ G^[i + 12] b :=
-    hG.up (hG.mulLeMax h8Impl (h.powBoundInProof_1332 hG)) (by omega)
+    hG.up (hG.mul_le_iterate_succ h8Impl (h.powBoundInProof_1332 hG)) (by omega)
   unfold BasisBranchData.logInProof_14
-  exact hG.up (hG.mulLeMax (hG.mulLeMax hF hT) hP) (by omega)
+  exact hG.up (hG.mul_le_iterate_succ (hG.mul_le_iterate_succ hF hT) hP) (by omega)
 
 end BasisBranchData.SizePolyCentreClassesData
 

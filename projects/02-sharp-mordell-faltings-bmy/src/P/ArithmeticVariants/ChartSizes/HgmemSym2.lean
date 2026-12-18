@@ -208,8 +208,8 @@ theorem hrHl : ArithmeticVariantsCondition_2 := by
   set g₀ := arithmeticVariants_6 a g
   obtain ⟨hg₀, hLeRflIdentity_5, hHgmem_4⟩ := rankLePow hF stepsInProof hVAddEqB
   have hΛ : 0 ≤ Λ := by
-    obtain ⟨m₀, m₁, hm₀, hm₁, differentiableOnEqExp, -⟩ := hN.2.2
-    refine le_trans (Real.log_nonneg ?_) differentiableOnEqExp
+    obtain ⟨m₀, m₁, hm₀, hm₁, argumentInProof_397, -⟩ := hN.2.2
+    refine le_trans (Real.log_nonneg ?_) argumentInProof_397
     have h₀ : (1 : ℝ) ≤ m₀ := by exact_mod_cast hm₀
     have h₁ : (1 : ℝ) ≤ m₁ := by exact_mod_cast hm₁
     have h₂ : (1 : ℝ) ≤ (m₀ : ℝ) * m₁ := one_le_mul_of_one_le_of_one_le h₀ h₁

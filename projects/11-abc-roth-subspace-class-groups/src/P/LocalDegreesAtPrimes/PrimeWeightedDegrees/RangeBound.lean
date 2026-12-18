@@ -1,7 +1,7 @@
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.StepConditionEvalIdentityLipschitz
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.Range
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.RBound
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GeneralTypeAdjoin
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SectionsGraphMatrix
 
 open scoped NNReal ENNReal BigOperators
 noncomputable section

@@ -44,7 +44,7 @@ theorem quantitativeInProof_15 (w : PairMemDomUpperData L) {ω : TotalDegreeRegu
     (heq : ∀ τ', τ' ≠ lab → b (none, τ') = b (some (.inr j), τ'))
     (V : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → 𝓞 L) (hV : ∀ α, Loc (V α)) (hω : w.subalgebraInProof ω) (hAlgebraMapLeT : w.algebraMapInProof ≤ T)
     (submoduleZMod_7 : ∀ P ∈ ω.S, ∃ E : Option (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n), w.ScCondition P n τ E V)
-    (cN : Fin k → ℤ) (hc : Function.Injective cN) (differentiableOnEqExp : ∀ v, Real.log (1 + |(cN v : ℝ)|) ≤ T)
+    (cN : Fin k → ℤ) (hc : Function.Injective cN) (argumentInProof_397 : ∀ v, Real.log (1 + |(cN v : ℝ)|) ≤ T)
     (u : 𝓞 L) (hu : ∀ v, lab • u ≠ ((cN v : ℤ) : 𝓞 L)) (logNumberField_4 : Real.log (1 + NumberField.house (u : L)) ≤ T)
     (hInjectiveGt : ω.EvalGtNcardCondition ε fun P => Function.Injective (fun v => (cN v : ZMod P)) ∧
       ∀ v, w.fractionRingAlgebraMap P 1 (lab • u) ≠ ((cN v : ℤ) : ZMod ((P : ℕ) ^ 1)))
@@ -157,7 +157,7 @@ theorem quantitativeInProof_15 (w : PairMemDomUpperData L) {ω : TotalDegreeRegu
     have e : (recInl : ℝ) = D.R v := by rw [idealAbsNorm_16, hvImpl]
     rw [e]
     exact hR v
-  have hLogIdentity_199 : Real.log Hc ≤ T := NodupFlatMapNodupSingletonTheory.logLeT_3 hk0Impl cN differentiableOnEqExp
+  have hLogIdentity_199 : Real.log Hc ≤ T := NodupFlatMapNodupSingletonTheory.logLeT_3 hk0Impl cN argumentInProof_397
   have logHeightInProof_13 : NumberField.house ((a : 𝓞 L) : L) = NumberField.house (u : L) := IsGaloisHouseTheory.numberFieldIdentity lab u
   have hLogIdentity_159 : Real.log HomogeneousStdElimFderivData ≤ T + 1 := NodupFlatMapNodupSingletonTheory.oneLeEvalIdentity hNumberFieldIdentity (by rw [logHeightInProof_13]; exact logNumberField_4)
   have hHcNonneg : (0 : ℝ) < Hc := by exact_mod_cast hValuationIdentity_29

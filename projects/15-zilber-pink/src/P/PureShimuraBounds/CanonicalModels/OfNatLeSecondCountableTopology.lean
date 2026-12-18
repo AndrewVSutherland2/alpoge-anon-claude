@@ -117,9 +117,9 @@ theorem casesZero_3 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : Exi
   have : submoduleInProof_25 (cardGt h.1) D.L 0 := ⟨h.2.1⟩
   have n1 : D.n * D.n + 1 ≤ A 1 R := containsSpecialLinearIntermediate h.1 _
   have n2Impl : (R * R) ^ (D.n * D.n + 1) ≤ A 1 R := containsSpecialLinearIntermediate h.1 _
-  have toNNRealSubmodule : IsAlgebraicSubringCondition (A 1 R) (isKillingDistinct D.L ℂ).det := impOfNatLe (K.integralBound (K := ℂ) (cardGt h.1) 99 (b := (isKillingDistinct D.L ℂ).det) (by decide) ()) (cardGtMvPolynomial h.1 99)
-  have totalDegreeEqElim : ∀ (S : Type) [CommRing S], (isKillingDistinct D.L S).det = ((isKillingDistinct D.L ℤ).det : ℤ) := fun S _ => (Int.cast_det (isKillingDistinct D.L ℤ)).symm
-  have powBoundInProof_3 := ((ForAllDataInProof.denIsIntegral _ _ toNNRealSubmodule).2.2.2.2.2.2 ((isKillingDistinct D.L ℤ).det : ℤ) ((totalDegreeEqElim ℂ).trans (Rat.cast_intCast _).symm)).2
+  have toNNRealSubmodule : IsAlgebraicSubringCondition (A 1 R) (killingMatrix D.L ℂ).det := impOfNatLe (K.integralBound (K := ℂ) (cardGt h.1) 99 (b := (killingMatrix D.L ℂ).det) (by decide) ()) (cardGtMvPolynomial h.1 99)
+  have totalDegreeEqElim : ∀ (S : Type) [CommRing S], (killingMatrix D.L S).det = ((killingMatrix D.L ℤ).det : ℤ) := fun S _ => (Int.cast_det (killingMatrix D.L ℤ)).symm
+  have powBoundInProof_3 := ((ForAllDataInProof.denIsIntegral _ _ toNNRealSubmodule).2.2.2.2.2.2 ((killingMatrix D.L ℤ).det : ℤ) ((totalDegreeEqElim ℂ).trans (Rat.cast_intCast _).symm)).2
   rw [Rat.num_intCast] at powBoundInProof_3
   have b4Impl : IsLarge (A 4 R) := (sAImpl h.1).factorialBoundIdentity 4
   have addLePow : ∀ i a b, IsAlgebraicSubringCondition (A 5 R) (ad D.L ℚ (π *ᵥ Pi.single i 1) a b) := fun i a b => by
@@ -142,15 +142,15 @@ theorem casesZero_3 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : Exi
     rw [addIdentity_20] at c2
     exact ⟨c', Matrix.ext fun a b => (Matrix.sum_apply _ _ _ _).trans (c1 (a, b)), c2⟩
   choose c c1 z c2 using k
-  have d0 : (isKillingDistinct D.L ℚ).det ≠ 0 := L.detNeZero D.mem
-  have inlInr_2 : 0 < (A 6 R).factorial * ((isKillingDistinct D.L ℤ).det.natAbs * (isKillingDistinct D.L ℤ).det.natAbs) :=
+  have d0 : (killingMatrix D.L ℚ).det ≠ 0 := L.detNeZero D.mem
+  have inlInr_2 : 0 < (A 6 R).factorial * ((killingMatrix D.L ℤ).det.natAbs * (killingMatrix D.L ℤ).det.natAbs) :=
     Nat.mul_pos (Nat.factorial_pos _) (mul_self_pos.2 (Int.natAbs_ne_zero.2 (Int.cast_ne_zero.1 (totalDegreeEqElim ℚ ▸ d0))))
   refine ⟨_, inlInr_2, ?_, MapTraceIntCastEqIntCastIffDvdSubTheory.ValMulIsPreconnectedConnectedTheory.powerSeriesMulPos epImpl epsilonMulVecMulVec el fx mapDomainEqDegree dimInProof_2 lieClosure t s p coeffIffRange (g := fun _ => g) (γ := fun _ => γ) c1 (fun _ j => (gcdInProof_2 j).1)
-    (fun _ => gcdInProof_3) inlInr_2 (C := fun i j => (z i j * (isKillingDistinct D.L ℤ).det) • (isKillingDistinct D.L ℤ).adjugate) fun i j => ?_⟩
+    (fun _ => gcdInProof_3) inlInr_2 (C := fun i j => (z i j * (killingMatrix D.L ℤ).det) • (killingMatrix D.L ℤ).adjugate) fun i j => ?_⟩
   · have phiInProof : IsLarge (A 6 R) := (sAImpl h.1).factorialBoundIdentity 6
-    have : mulIdentity (cardGt phiInProof) (isKillingDistinct D.L ℤ).det.natAbs 0 := .mulIdentityNatAbs (powBoundInProof_3.trans (Int.ofNat_le.2 (monotoneIterateOfIdLeLtAckRightLe_2 (j := 1) (k := 6) (by omega) R)))
+    have : mulIdentity (cardGt phiInProof) (killingMatrix D.L ℤ).det.natAbs 0 := .mulIdentityNatAbs (powBoundInProof_3.trans (Int.ofNat_le.2 (monotoneIterateOfIdLeLtAckRightLe_2 (j := 1) (k := 6) (by omega) R)))
     exact (containsSpecialLinearIntermediate phiInProof _).trans_eq (addIdentity_20 1 6 R)
-  · rw [map_zsmul, RingHom.map_adjugate, show (Int.castRingHom ℚ).mapMatrix (isKillingDistinct D.L ℤ) = isKillingDistinct D.L ℚ from rfl, inv_def, Ring.inverse_eq_inv',
+  · rw [map_zsmul, RingHom.map_adjugate, show (Int.castRingHom ℚ).mapMatrix (killingMatrix D.L ℤ) = killingMatrix D.L ℚ from rfl, inv_def, Ring.inverse_eq_inv',
       smul_smul, ← Int.cast_smul_eq_zsmul ℚ, Nat.cast_mul, ← Int.cast_natCast (_ * _), Int.natAbs_mul_self, Int.cast_mul, Int.cast_mul,
       ← c2, ← totalDegreeEqElim ℚ]
     congr 1

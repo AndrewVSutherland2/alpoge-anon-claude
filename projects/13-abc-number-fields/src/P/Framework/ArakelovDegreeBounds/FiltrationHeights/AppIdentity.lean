@@ -15,7 +15,7 @@ section Lattice
 variable {L L' : Type*} [Lattice L] [RealValuedLattice L] [Lattice L'] [RealValuedLattice L'] {P : L → L' → Prop}
 
 theorem existsDenseOneDivPosOfNat (iso : ∀ {a a' b b'}, P a a' → P b b' → rankDistance a' b' = rankDistance a b)
-    (dense : ∀ a, a ∈ isAlgClosedIsLocalRing {b | ∃ b', P b b'}) (a : L) : ∃ c : L', ∀ x x', P x x' → rankDistance c x' ≤ rankDistance a x := by
+    (dense : ∀ a, a ∈ rankClosure {b | ∃ b', P b b'}) (a : L) : ∃ c : L', ∀ x x', P x x' → rankDistance c x' ≤ rankDistance a x := by
   choose b hb isOpenMemTarget using fun n : ℕ => dense a (1 / ((n : ℝ) + 1)) Nat.one_div_pos_of_nat
   choose b' hb' using hb
   have lim : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
@@ -31,7 +31,7 @@ theorem existsDenseOneDivPosOfNat (iso : ∀ {a a' b b'}, P a a' → P b b' → 
   linarith [iso (hb' n) hx, relBound_4 c (b' n) x', supCommInfCommEq c (b' n), relBound_4 (b n) a x, supCommInfCommEq (b n) a, isOpenMemTarget n]
 
 theorem existsLatticeHom (val_eq : ∀ {a a'}, P a a' → val a' = val a)
-    (sup : ∀ {a a' b b'}, P a a' → P b b' → P (a ⊔ b) (a' ⊔ b')) (dense : ∀ a, a ∈ isAlgClosedIsLocalRing {b | ∃ b', P b b'}) :
+    (sup : ∀ {a a' b b'}, P a a' → P b b' → P (a ⊔ b) (a' ⊔ b')) (dense : ∀ a, a ∈ rankClosure {b | ∃ b', P b b'}) :
     ∃ f : LatticeHom L L', (∀ a a', P a a' → f a = a') ∧ ∀ a, val (f a) = val a := by
   have iso : ∀ {a a' b b'}, P a a' → P b b' → rankDistance a' b' = rankDistance a b := fun {a a' b b'} ha hb => by
     simp only [rankDistance]
@@ -78,7 +78,7 @@ theorem appIdentity_31 {P : ∀ (ι : Type) [Fintype ι], N.Sub ι → N'.Sub ι
     (relIdentity_11 : ∀ {ι} [Fintype ι] {A A'}, P ι A A' → rank A' = rank A) (top : ∀ ι [Fintype ι], P ι ⊤ ⊤)
     (sup : ∀ {ι} [Fintype ι] {A A' B B'}, P ι A A' → P ι B B' → P ι (A ⊔ B) (A' ⊔ B'))
     (map : ∀ {ι κ} [Fintype ι] [Fintype κ] (t : Matrix κ ι R) {A A'}, P ι A A' → P κ (A.map t) (A'.map t))
-    (dense : ∀ ι [Fintype ι] (A : N.Sub ι), A ∈ isAlgClosedIsLocalRing {B | ∃ B', P ι B B'}) :
+    (dense : ∀ ι [Fintype ι] (A : N.Sub ι), A ∈ rankClosure {B | ∃ B', P ι B B'}) :
     ∃ χ : N.toSubmoduleSystem.Hom N'.toSubmoduleSystem, SubAppCondition χ ∧ ∀ ι [Fintype ι] A A', P ι A A' → χ.app ι A = A' := by
   choose f ext hlg using fun (ι : Type) [Fintype ι] =>
     existsLatticeHom (L := N.Sub ι) (L' := N'.Sub ι) (P := P ι) relIdentity_11 sup (dense ι)

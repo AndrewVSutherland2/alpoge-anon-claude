@@ -36,7 +36,7 @@ theorem submoduleSubmodule_2.mNePolynomial (k : N ≤ R) {c : α → (σ → Fin
   refine ⟨∑ m, Q m * ∏ j, P j ^ (m j).1, matrixMonomial (R := finrankEqSubmodule^[24] R) (le_trans ?_ (powBoundInProof_27 (k := 1) (by omega) R)) fun m _ =>
     matrixInProof_99 (R := finrankEqSubmodule^[16] R) (n.trans (xLePow_2 _ _)) (matrixInProof_46 (p' m) (xLePow_2 _ _)) (submoduleMemCard (R := finrankEqSubmodule^[8] R) (n.trans (xLePow_2 _ _))
       (n'.trans (xLePow_2 _ _)) fun j _ => ?_) (l.trans (xLePow_2 _ _)), fun a => ?_⟩
-  · rw [card_univ, Fintype.card_fun, Fintype.card_fin]; exact derivIdealSheafIterate_pow_le (x := R) (by omega) (by omega)
+  · rw [card_univ, Fintype.card_fun, Fintype.card_fin]; exact pow_le_of_le_add_two (x := R) (by omega) (by omega)
   · simpa only [prod_const, card_range] using submoduleMemCard n (s := range (m j)) ((card_range _).trans_le (by omega)) fun _ _ => p j
   · simp only [prodGtEqAdd, PureShimuraBounds.ev, map_sum, map_mul, map_prod, map_pow, eval_C, eval_X] at e e' ⊢
     simp only [e, e']
@@ -51,7 +51,7 @@ theorem mvPolynomialIdentity (he : K.MatrixMvPolynomialCondition_9) (b : IsLarge
   have e1 : ((of fun (_ : Unit) (o : Option (Fin k)) => o.elim (X i) f) *ᵥ fun o => o.elim B g) () = 1 :=
     (e _).trans ((congrArg _ hg).trans (add_sub_cancel _ _))
   obtain ⟨y, y1Impl, y2⟩ := (he ℂ σ Unit (Option (Fin k)) (A 1 R) (of fun _ o => o.elim (X i) f) (le_trans b r) (n'.trans r) (by
-    have := k1Impl.trans (derivIdealSheafIterate_pow_le (x := R) (by omega) (by omega))
+    have := k1Impl.trans (pow_le_of_le_add_two (x := R) (by omega) (by omega))
     have := idealLeValuationBound (finrankEqSubmodule R)
     rw [Fintype.card_option, Fintype.card_fin]
     exact le_trans (show _ ≤ finrankEqSubmodule (finrankEqSubmodule R) by nlinarith) (powBoundUnfold (k := 2) b)) (by

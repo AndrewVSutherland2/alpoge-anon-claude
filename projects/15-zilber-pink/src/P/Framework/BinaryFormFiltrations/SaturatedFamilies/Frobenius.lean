@@ -40,7 +40,7 @@ def trunc (A : Type) [CommRing A] (q e : ℕ) : Matrix (Fin q) (Fin e) A :=
 def coordImpl (A : Type) [CommRing A] (e i : ℕ) : Matrix Unit (Fin e) A :=
   fun _ j => if (j : ℕ) = i then 1 else 0
 end Ring
-def onePointMatrix (g : Matrix (Fin 2) (Fin 2) K) : K × K := (-g 0 1, g 0 0)
+def firstRowKernelVector (g : Matrix (Fin 2) (Fin 2) K) : K × K := (-g 0 1, g 0 0)
 def toZeroMatrix (s : OnePoint K) : Matrix (Fin 2) (Fin 2) K :=
   s.elim !![0, 1; -1, 0] fun a => !![1, -a; 0, 1]
 def homogeneousCoords (s : OnePoint K) : K × K := s.elim (1, 0) fun a => (a, 1)
@@ -55,7 +55,7 @@ structure Frobenius (K : Type) [Field K] where
   apply_eq_pow : ∀ x, φ x = x ^ q
   poly : ∀ s, (X - C s) ^ q = X ^ q - C (φ s)
 namespace Frobenius
-def ackMembership (K : Type) [Field K] : Frobenius K := ⟨1, one_pos, RingEquiv.refl K, by simp, by simp⟩
+def identity (K : Type) [Field K] : Frobenius K := ⟨1, one_pos, RingEquiv.refl K, by simp, by simp⟩
 def ofPerfectRing (K : Type) [Field K] (p : ℕ) [Fact p.Prime] [CharP K p] [PerfectRing K p] : Frobenius K :=
   ⟨p, (Fact.out : p.Prime).pos, frobeniusEquiv K p, fun _ => rfl, fun s => by
     rw [sub_pow_char, ← C_pow]; rfl⟩
@@ -65,8 +65,8 @@ def up (f : ℕ) : OnePoint K → OnePoint K := OnePoint.map Λ.φ^[f]
 def down (f : ℕ) : OnePoint K → OnePoint K := OnePoint.map Λ.φ.symm^[f]
 theorem starPos (f : ℕ) : 0 < Λ.Q f :=
   Nat.cast_pos.2 (pow_pos Λ.q_pos f)
-@[simp] theorem ackMembershipEqOne (f : ℕ) : (ackMembership K).Q f = 1 := by
-  simp [Q, ackMembership]
+@[simp] theorem identity_Q (f : ℕ) : (identity K).Q f = 1 := by
+  simp [Q, identity]
 end Frobenius
 
 end BinaryForms

@@ -93,7 +93,7 @@ theorem zModGt_109 (hξ : BaseSubmoduleZModBotData ζ ξ κ) {w : Matrix ι ι (
     convert h using 1
     funext ω α
     simp
-  have hAlgebraMapNeZero : ∀ q : (ι ⊕ ι) × Fin n, q.1 ∉ Set.range (⟨Sum.inl, Sum.inl_injective⟩ : ι ↪ ι ⊕ ι) → powBoundInProof_16 a q = 0 := by
+  have argumentInProof_405 : ∀ q : (ι ⊕ ι) × Fin n, q.1 ∉ Set.range (⟨Sum.inl, Sum.inl_injective⟩ : ι ↪ ι ⊕ ι) → powBoundInProof_16 a q = 0 := by
     rintro ⟨i | i, j⟩ h
     · exact absurd ⟨i, rfl⟩ h
     · rfl
@@ -104,7 +104,7 @@ theorem zModGt_109 (hξ : BaseSubmoduleZModBotData ζ ξ κ) {w : Matrix ι ι (
   have h1 : ξ Z (matrixInProof_865 w Finset.univ) (powBoundInProof_16 a) = ξ (fun α ω => E ω α + E' ω α) w a :=
     eq_of_submatrix_eq_mul hξ hw (matrixInProof_807 hw _) ⟨Sum.inl, Sum.inl_injective⟩ (Matrix.fromCols 1 1)
       (by ext α (β | β) <;> simp [matrixInProof_865, Matrix.mul_apply, Matrix.one_apply])
-      Z hZImpl _ (fun α ω => by simp [Fintype.sum_sum_type, spaceInProof_38, Matrix.one_apply]) hS (powBoundInProof_16 a) a hAlgebraMapNeZero fun q => rfl
+      Z hZImpl _ (fun α ω => by simp [Fintype.sum_sum_type, spaceInProof_38, Matrix.one_apply]) hS (powBoundInProof_16 a) a argumentInProof_405 fun q => rfl
   have h2 : ξ Z (matrixInProof_865 w Finset.univ) (pderivDivisibility a) = ξ (fun α ω => E' ω α) w a :=
     eq_of_submatrix_eq_mul hξ hw (matrixInProof_807 hw _) ⟨Sum.inr, Sum.inr_injective⟩ (Matrix.fromCols 0 1)
       (by ext α (β | β) <;> simp [matrixInProof_865, Matrix.mul_apply, Matrix.one_apply])
@@ -112,7 +112,7 @@ theorem zModGt_109 (hξ : BaseSubmoduleZModBotData ζ ξ κ) {w : Matrix ι ι (
   have h3 : ξ Z (matrixInProof_865 w ∅) (powBoundInProof_16 a) = ξ (fun α ω => E ω α) w a :=
     eq_of_submatrix_eq_mul hξ hw (matrixInProof_807 hw _) ⟨Sum.inl, Sum.inl_injective⟩ (Matrix.fromCols 1 0)
       (by ext α (β | β) <;> simp [matrixInProof_865, Matrix.mul_apply, Matrix.one_apply])
-      Z hZImpl _ (fun α ω => by simp [Fintype.sum_sum_type, spaceInProof_38, Matrix.one_apply]) hE (powBoundInProof_16 a) a hAlgebraMapNeZero fun q => rfl
+      Z hZImpl _ (fun α ω => by simp [Fintype.sum_sum_type, spaceInProof_38, Matrix.one_apply]) hE (powBoundInProof_16 a) a argumentInProof_405 fun q => rfl
   have h4 : ξ Z (matrixInProof_865 w ∅) (pderivDivisibility a) = ξ (fun α ω => E' ω α) w a :=
     eq_of_submatrix_eq_mul hξ hw (matrixInProof_807 hw _) ⟨Sum.inr, Sum.inr_injective⟩ (Matrix.fromCols 0 1)
       (by ext α (β | β) <;> simp [matrixInProof_865, Matrix.mul_apply, Matrix.one_apply])

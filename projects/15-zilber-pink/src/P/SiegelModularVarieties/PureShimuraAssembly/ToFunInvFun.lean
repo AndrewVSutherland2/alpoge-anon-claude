@@ -179,7 +179,7 @@ theorem iEqJ_32 (hW : SubringCountableCondition) (ε : ℕ) (hε : 0 < ε) (w : 
   have hj' : (j : ℤ) < ε := by exact_mod_cast hj
   have hi0Impl : (0 : ℤ) ≤ i := by positivity
   have hj0 : (0 : ℤ) ≤ j := by positivity
-  have existsDenCast : k = l := by
+  have argumentInProof_398 : k = l := by
     rcases lt_trichotomy k l with hlt | heq | hgt
     · exfalso
       have : (ε : ℤ) * k ≤ ε * l - ε := by nlinarith
@@ -188,7 +188,7 @@ theorem iEqJ_32 (hW : SubringCountableCondition) (ε : ℕ) (hε : 0 < ε) (w : 
     · exfalso
       have : (ε : ℤ) * l ≤ ε * k - ε := by nlinarith
       linarith
-  subst existsDenCast
+  subst argumentInProof_398
   have : (i : ℤ) = j := by linarith
   exact_mod_cast this
 
@@ -1040,7 +1040,7 @@ theorem powIdentity_1146 (hW : SubringCountableCondition) (hG : FiniteDimensiona
     intro τ hτ hFixingSubgroupEqIntermediateField z hz hzf hz0Impl
     obtain ⟨m, hm⟩ := hValuationIdentity_33 z hz hzf hz0Impl
     have hPowerBasis := v0NeZero e ε hε v0 hv0Impl
-    have rEqZero : v0 ^ (m * (ε / Nat.card φ.range : ℕ)) ≠ 0 := zpow_ne_zero _ hPowerBasis
+    have argumentInProof_438 : v0 ^ (m * (ε / Nat.card φ.range : ℕ)) ≠ 0 := zpow_ne_zero _ hPowerBasis
     have hνf : e.v.ν (v0 ^ (m * (ε / Nat.card φ.range : ℕ))) = e.v.ν z := by rw [map_zpow₀, hm]
     have hCardIdentity_10 : τ (v0 ^ (m * (ε / Nat.card φ.range : ℕ))) = v0 ^ (m * (ε / Nat.card φ.range : ℕ)) := by
       rw [map_zpow₀, hFixingSubgroupEqIntermediateField _ (v0MemIntermediateField e v0)]

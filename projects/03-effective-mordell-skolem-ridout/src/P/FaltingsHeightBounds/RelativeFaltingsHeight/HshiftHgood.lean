@@ -16,11 +16,11 @@ theorem hshiftHgood : ArithmeticAbelianHeightsCondition_384 := by
   intro hshift hBInProof_4 g M hM L _ F _ _ ρ s τ σ ε m hgood hchart
   obtain ⟨hτ, hε, hkerImpl, logHeightLeNum, himage, hsep⟩ := hgood
   have hClosedBallMembership := valueNeZero_179 hM hkerImpl hε m
-  set submoduleZMod_2 : F := ((m.coeff : intermediateFieldInProof_4 hM ρ) : F) with hFMemIntermediateField
+  set argumentInProof_439 : F := ((m.coeff : intermediateFieldInProof_4 hM ρ) : F) with hFMemIntermediateField
   set algebraMapIdentity_13 : Fin g → F := fun j => ((m.coord j : intermediateFieldInProof_4 hM ρ) : F) with hxF
-  set U := subalgebraInProof_52 s τ σ ε ρ submoduleZMod_2 ∩ ⋂ j, subalgebraInProof_52 s τ σ ε ρ (algebraMapIdentity_13 j) with hU
+  set U := subalgebraInProof_52 s τ σ ε ρ argumentInProof_439 ∩ ⋂ j, subalgebraInProof_52 s τ σ ε ρ (algebraMapIdentity_13 j) with hU
   set submoduleExpIdentity_4 : (Fin g → ℂ) → Fin g → ℂ := fun u j => subalgebraInProof_97 s τ σ ε ρ (algebraMapIdentity_13 j) u with hFDivisibility
-  set H := subalgebraInProof_97 s τ σ ε ρ submoduleZMod_2 with hH
+  set H := subalgebraInProof_97 s τ σ ε ρ argumentInProof_439 with hH
   have hrep : ∀ r : m.ring, ∃ PQ : MvPolynomial (CharZeroDerivationRankGermData g M) L ×
       MvPolynomial (CharZeroDerivationRankGermData g M) L,
       ρ PQ.2 ≠ 0 ∧ ((r : intermediateFieldInProof_4 hM ρ) : F) = ρ PQ.1 / ρ PQ.2 := by

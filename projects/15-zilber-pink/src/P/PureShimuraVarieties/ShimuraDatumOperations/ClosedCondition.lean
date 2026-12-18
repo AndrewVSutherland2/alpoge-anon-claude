@@ -54,9 +54,9 @@ theorem pairIdentityMulIdentity (hX : ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYDa
   have hn : Fintype.card (Fin (C.r 3)) ≤ b := by simpa using hr
   have hE := MixedSiegelBounds.A.cardInProof_33 fx hM (hX D C) (Nat.add_le_add_right hn 2) (MixedSiegelBounds.A.MvPolynomialUnivCondition.mono hd (Nat.le_add_right b 2))
   have b1Impl : (b + 2) ^ MixedSiegelBounds.A.kkImpl (Fintype.card (Fin (C.r 3))) + 1 ≤ SiegelOptimalBounds.E 1 b :=
-    SiegelOptimalBounds.integralBoundEqMin hb' (SiegelOptimalBounds.Le.add (SiegelOptimalBounds.Le.pow (SiegelOptimalBounds.Le.add (.subInProof_2 le_rfl) .ackBound)
-      (SiegelOptimalBounds.Le.mul (SiegelOptimalBounds.Le.pow .ackBound (SiegelOptimalBounds.Le.mul (SiegelOptimalBounds.Le.add (.subInProof_2 hn) .ackBound) (SiegelOptimalBounds.Le.add (.subInProof_2 hn) .ackBound)))
-        (SiegelOptimalBounds.Le.pow (SiegelOptimalBounds.Le.add (.subInProof_2 hn) .ackBound) .ackBound))) .ackBound)
+    SiegelOptimalBounds.integralBoundEqMin hb' (SiegelOptimalBounds.Le.add (SiegelOptimalBounds.Le.pow (SiegelOptimalBounds.Le.add (.subInProof_2 le_rfl) .of_le_65536)
+      (SiegelOptimalBounds.Le.mul (SiegelOptimalBounds.Le.pow .of_le_65536 (SiegelOptimalBounds.Le.mul (SiegelOptimalBounds.Le.add (.subInProof_2 hn) .of_le_65536) (SiegelOptimalBounds.Le.add (.subInProof_2 hn) .of_le_65536)))
+        (SiegelOptimalBounds.Le.pow (SiegelOptimalBounds.Le.add (.subInProof_2 hn) .of_le_65536) .of_le_65536))) .of_le_65536)
   generalize (b + 2) ^ MixedSiegelBounds.A.kkImpl (Fintype.card (Fin (C.r 3))) = b₀ at hE b1Impl
   have e : Fin (C.r 3) ≃ Fin (C.r 3) := Equiv.refl _
   have hn' : C.r 3 ≤ b := hr
@@ -66,7 +66,7 @@ theorem pairIdentityMulIdentity (hX : ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYDa
   have x2Impl : b₀ + 1 ≤ SiegelOptimalBounds.E 1 (δ + b) := b1Impl.trans (SiegelOptimalBounds.stepIffWIdentityLe 1 (Nat.le_add_left b δ))
   have b0Impl : 65536 ≤ b := hb
   generalize hx₀ : SiegelOptimalBounds.E 1 (δ + b) = x₀ at x1 x2Impl
-  have u := SiegelOptimalBounds.U.SubringContainsSpecialLinear_4.ackBound (n := C.r 3) hb' hn' f1 f2 (show b ≤ x₀ by omega)
+  have u := SiegelOptimalBounds.U.SubringContainsSpecialLinear_4.iterate_pow_le_iterate_E_one (n := C.r 3) hb' hn' f1 f2 (show b ≤ x₀ by omega)
   have sY : ∀ W, SiegelModularVarieties.F.Optimal D.X (SiegelModularVarieties.F.isHomogeneousIdentity (C.θ 3)) D.subMembershipSubalgebra V W → W ⊆ D.X := fun W h τ t => (hV.le (h.2.1 t)).1
   choose! q q1Impl q2Impl q3Impl using fun W (h : SiegelModularVarieties.F.Optimal D.X (SiegelModularVarieties.F.isHomogeneousIdentity (C.θ 3)) D.subMembershipSubalgebra V W) => SiegelOptimalBounds.U.SubringContainsSpecialLinear_4.exists_isPrime_vanishingIdeal fx hM e h.1
   have one : ∀ {d p} G, G ∉ p → G.totalDegree ≤ f d → 1 ≤ d →

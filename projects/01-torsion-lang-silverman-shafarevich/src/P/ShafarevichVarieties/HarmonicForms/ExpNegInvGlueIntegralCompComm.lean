@@ -157,7 +157,7 @@ theorem integralEqFderiv [CompleteSpace F] (toSubringInProof : Continuous κ) (m
     (∫ z, κ z • f (y - ε • z)) - f y =
       Φ D + ∫ p, (κ p.1 • -ι p.1) (Φ (fderiv ℝ f (y - p.2 • p.1))) ∂isUnitIffEval n ε := by
   have hc : Continuous (fderiv ℝ f) := hf.continuous_fderiv (by simp)
-  have rEqZero := hf.continuous
+  have argumentInProof_438 := hf.continuous
   have hg : Continuous fun p : (Fin n → ℂ) × ℝ => -(ι p.1 ∘L fderiv ℝ f (y - p.2 • p.1)) :=
     (Continuous.clm_comp (by fun_prop) (by fun_prop)).neg
   have i1Impl := integrableGt_11 toSubringInProof mvPolynomialInProof ε hg

@@ -267,8 +267,8 @@ theorem logNonneg_33 {T G M ρ K : ℝ} (hT : (10 : ℝ) ^ 9 ≤ T) (hG : 10 ^ 6
       have := le_self_pow₀ hG1Impl (show 6 ≠ 0 by norm_num)
       linarith
     have phiInProof : 81 * 10 ^ 9 * G ^ 14 ≤ G ^ 20 := by
-      have memComplSingletonIff : G ^ 20 = G ^ 6 * G ^ 14 := by ring
-      rw [memComplSingletonIff]
+      have argumentInProof_436 : G ^ 20 = G ^ 6 * G ^ 14 := by ring
+      rw [argumentInProof_436]
       exact mul_le_mul_of_nonneg_right pointSubmoduleLePow (by positivity)
     rw [le_div_iff₀ (by norm_num)]
     linarith

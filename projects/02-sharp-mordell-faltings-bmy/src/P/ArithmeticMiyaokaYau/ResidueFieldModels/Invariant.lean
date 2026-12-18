@@ -22,13 +22,13 @@ theorem submoduleEqTop_26 (F : Type) [Field F] [NumberField F] [Algebra F Algebr
   classical
   have := isGaloisInProof F
   by_contra hT
-  obtain ⟨f, rEqZero, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hT)
+  obtain ⟨f, argumentInProof_438, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hT)
   set Rel : Set (Fin n → AlgebraicClosureCarrier) :=
     {b | b ≠ 0 ∧ ∀ γ : AlgebraicClosureCarrier ≃ₐ[F] AlgebraicClosureCarrier, ∑ j, b j * γ (c j) = 0} with arithmeticAllDegreesForm
   have hex : ∃ k, ∃ b ∈ Rel, (Finset.univ.filter fun j => b j ≠ 0).card = k := by
     refine ⟨_, fun j => f (fun i => if j = i then 1 else 0), ⟨?_, fun γ => ?_⟩, rfl⟩
     · intro h
-      apply rEqZero
+      apply argumentInProof_438
       refine LinearMap.ext fun x => ?_
       rw [LinearMap.pi_apply_eq_sum_univ f x, LinearMap.zero_apply]
       refine Finset.sum_eq_zero fun i _ => ?_

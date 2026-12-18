@@ -50,11 +50,11 @@ theorem ioiLeMul_2 {g : TendstoFinsetSumCondition} {a : ℕ → ℝ → ℝ≥0}
   have hf_int : IntegrableOn f (Set.Ioi 0) := by
     refine Integrable.mono' hu_int hf_meas.aestronglyMeasurable ?_
     refine (ae_restrict_iff' measurableSet_Ioi).mpr (Filter.Eventually.of_forall fun μ hμ => ?_)
-    have rEqZero : 0 ≤ f μ := by
+    have argumentInProof_438 : 0 ≤ f μ := by
       simp only [f]
       have : (0 : ℝ) ≤ μ := le_of_lt hμ
       positivity
-    rw [Real.norm_eq_abs, abs_of_nonneg rEqZero]
+    rw [Real.norm_eq_abs, abs_of_nonneg argumentInProof_438]
     exact hfu μ hμ
   calc ∫ μ in Set.Ioi (0 : ℝ), f μ ≤ ∫ μ in Set.Ioi (0 : ℝ), u μ :=
         setIntegral_mono_on hf_int hu_int measurableSet_Ioi hfu
@@ -69,78 +69,78 @@ theorem ioiLeMul_2 {g : TendstoFinsetSumCondition} {a : ℕ → ℝ → ℝ≥0}
         rw [hB, mul_div_cancel_left₀ _ (ne_of_gt hβ), Real.log_exp]
 
 
-def expMulPos_3 (g : TendstoFinsetSumCondition) (i₀ kl hMap : ℕ) : TendstoFinsetSumCondition where
+def expMulPos_3 (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 : ℕ) : TendstoFinsetSumCondition where
   β := g.β * Real.exp (((i₀ - kl : ℕ) : ℝ) * g.η)
   η := g.η
-  K := kl + hMap
+  K := kl + argumentInProof_413
   hValuePos := mul_pos g.hValuePos (Real.exp_pos _)
   hValuePos_2 := g.hValuePos_2
   hLe_3 := g.hLe_3
 
-theorem iocEqIocExp {g : TendstoFinsetSumCondition} {i₀ kl hMap : ℕ} (existsDenCast : kl ≤ i₀) :
-    Set.Ioc (expMulPos_3 g i₀ kl hMap).β ((expMulPos_3 g i₀ kl hMap).β *
-      Real.exp ((expMulPos_3 g i₀ kl hMap).K * (expMulPos_3 g i₀ kl hMap).η)) = iocExp g i₀ kl hMap := by
+theorem iocEqIocExp {g : TendstoFinsetSumCondition} {i₀ kl argumentInProof_413 : ℕ} (argumentInProof_398 : kl ≤ i₀) :
+    Set.Ioc (expMulPos_3 g i₀ kl argumentInProof_413).β ((expMulPos_3 g i₀ kl argumentInProof_413).β *
+      Real.exp ((expMulPos_3 g i₀ kl argumentInProof_413).K * (expMulPos_3 g i₀ kl argumentInProof_413).η)) = iocExp g i₀ kl argumentInProof_413 := by
   unfold iocExp expMulPos_3
   dsimp only
   congr 1
   rw [mul_assoc, ← Real.exp_add]
   congr 2
-  push_cast [Nat.cast_sub existsDenCast]
+  push_cast [Nat.cast_sub argumentInProof_398]
   ring
 
-theorem coneLeMul {g : TendstoFinsetSumCondition} {n i₀ kl hMap : ℕ} {ε : ℝ} (existsDenCast : kl ≤ i₀) (hε : 0 < ε) (hSubMemPow : ε ≤ 1 / 10)
-    (hLogIdentity_7 : hMap = ⌈Real.log 2 / g.η⌉₊) (hKlEqLog : kl = ⌈Real.log ε⁻¹ / g.η⌉₊) :
-    rangeIoi n (Cone.coneInProof_2 n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0))) (Cone.coneInProof_2 n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0))) ≤ n * ε⁻¹ := by
-  have hz : ∀ j μ, μ ∉ Set.Ioc (expMulPos_3 g i₀ kl hMap).β ((expMulPos_3 g i₀ kl hMap).β *
-      Real.exp ((expMulPos_3 g i₀ kl hMap).K * (expMulPos_3 g i₀ kl hMap).η)) → Cone.coneInProof_2 n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0)) j μ = 0 := by
+theorem coneLeMul {g : TendstoFinsetSumCondition} {n i₀ kl argumentInProof_413 : ℕ} {ε : ℝ} (argumentInProof_398 : kl ≤ i₀) (hε : 0 < ε) (hSubMemPow : ε ≤ 1 / 10)
+    (hLogIdentity_7 : argumentInProof_413 = ⌈Real.log 2 / g.η⌉₊) (hKlEqLog : kl = ⌈Real.log ε⁻¹ / g.η⌉₊) :
+    rangeIoi n (Cone.coneInProof_2 n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0))) (Cone.coneInProof_2 n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0))) ≤ n * ε⁻¹ := by
+  have hz : ∀ j μ, μ ∉ Set.Ioc (expMulPos_3 g i₀ kl argumentInProof_413).β ((expMulPos_3 g i₀ kl argumentInProof_413).β *
+      Real.exp ((expMulPos_3 g i₀ kl argumentInProof_413).K * (expMulPos_3 g i₀ kl argumentInProof_413).η)) → Cone.coneInProof_2 n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0)) j μ = 0 := by
     intro j μ hμ
-    rw [iocEqIocExp existsDenCast] at hμ
+    rw [iocEqIocExp argumentInProof_398] at hμ
     simp only [Cone.coneInProof_2]
     split_ifs
     · exact Set.indicator_of_notMem hμ _
     · rfl
-  have h1 : ∀ j μ, Cone.coneInProof_2 n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0)) j μ ≤ 1 := by
+  have h1 : ∀ j μ, Cone.coneInProof_2 n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0)) j μ ≤ 1 := by
     intro j μ
     simp only [Cone.coneInProof_2]
     split_ifs
-    · by_cases h : μ ∈ iocExp g i₀ kl hMap <;> simp [Set.indicator, h]
+    · by_cases h : μ ∈ iocExp g i₀ kl argumentInProof_413 <;> simp [Set.indicator, h]
     · exact zero_le_one
-  have hm : ∀ j, Measurable (Cone.coneInProof_2 n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0)) j) := by
+  have hm : ∀ j, Measurable (Cone.coneInProof_2 n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0)) j) := by
     intro j
     simp only [Cone.coneInProof_2]
     split_ifs
     · exact measurable_const.indicator (by unfold iocExp; exact measurableSet_Ioc)
     · exact measurable_const
-  have hK : ((expMulPos_3 g i₀ kl hMap).K : ℝ) * (expMulPos_3 g i₀ kl hMap).η ≤ ε⁻¹ := by
+  have hK : ((expMulPos_3 g i₀ kl argumentInProof_413).K : ℝ) * (expMulPos_3 g i₀ kl argumentInProof_413).η ≤ ε⁻¹ := by
     have hη := g.hValuePos_2
     have hOneBound_22 := g.hLe_3
     have hOneDivIdentity_3 : (10 : ℝ) ≤ ε⁻¹ := by
       rw [le_inv_comm₀ (by norm_num) hε]
       linarith
-    have hAlgebraMapNeZero : 0 ≤ Real.log ε⁻¹ := Real.log_nonneg (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log ε⁻¹ := Real.log_nonneg (by linarith)
     have hl1Impl : Real.log ε⁻¹ ≤ ε⁻¹ - 1 := Real.log_le_sub_one_of_pos (by linarith)
     have hl2Impl : Real.log 2 < 0.6931471808 := Real.log_two_lt_d9
     have hLogEqLogNonneg_6 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
     have hc1 : (kl : ℝ) < Real.log ε⁻¹ / g.η + 1 := by
       rw [hKlEqLog]
-      exact Nat.ceil_lt_add_one (div_nonneg hAlgebraMapNeZero hη.le)
-    have hc2Impl : (hMap : ℝ) < Real.log 2 / g.η + 1 := by
+      exact Nat.ceil_lt_add_one (div_nonneg argumentInProof_405 hη.le)
+    have hc2Impl : (argumentInProof_413 : ℝ) < Real.log 2 / g.η + 1 := by
       rw [hLogIdentity_7]
       exact Nat.ceil_lt_add_one (div_nonneg hLogEqLogNonneg_6 hη.le)
-    show ((kl + hMap : ℕ) : ℝ) * g.η ≤ ε⁻¹
+    show ((kl + argumentInProof_413 : ℕ) : ℝ) * g.η ≤ ε⁻¹
     push_cast
     have e1 : Real.log ε⁻¹ / g.η * g.η = Real.log ε⁻¹ := div_mul_cancel₀ _ hη.ne'
     have e2 : Real.log 2 / g.η * g.η = Real.log 2 := div_mul_cancel₀ _ hη.ne'
     nlinarith
   unfold rangeIoi
-  calc ∑ j ∈ Finset.range n, ∫ μ in Set.Ioi (0 : ℝ), (Cone.coneInProof_2 n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0)) j μ : ℝ) * Cone.coneInProof_2 n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0)) j μ / μ
+  calc ∑ j ∈ Finset.range n, ∫ μ in Set.Ioi (0 : ℝ), (Cone.coneInProof_2 n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0)) j μ : ℝ) * Cone.coneInProof_2 n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0)) j μ / μ
       ≤ ∑ _j ∈ Finset.range n, ε⁻¹ :=
         Finset.sum_le_sum fun j _ => (ioiLeMul_2 hz h1 hm j).trans hK
     _ = n * ε⁻¹ := by simp
 
 theorem mulBoundInProof_378 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc sc' : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {C c : ℕ} {ε Θ : ℝ} {r κ m N : ℕ}
-    {ϖ : ℝ≥0} {i₀ kl hMap : ℕ} (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap) (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc')
-    (hn : sc'.n = m) {q : ℕ} [NeZero q] (J : w.AtTopMeasureCondition sc' q (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0))))
+    {ϖ : ℝ≥0} {i₀ kl argumentInProof_413 : ℕ} (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413) (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc')
+    (hn : sc'.n = m) {q : ℕ} [NeZero q] (J : w.AtTopMeasureCondition sc' q (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0))))
     {Z : MixedSampleSpace → ZMod q} (hZImpl : IsUniformLocal Z) : radius (J.Y Z) ≤ 2 * Θ := by
   obtain ⟨hPowEqBy, -, hEBound⟩ := hT
   have hsmImpl := (ResidueFamilyEstimates.InvLeInvMulLtMulTheory.small sc'.T sc'.e hPowEqBy hEBound).1
@@ -156,9 +156,9 @@ theorem mulBoundInProof_378 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc sc' 
   nlinarith
 
 theorem spanLePow_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc sc' : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {C c : ℕ} {ε Θ : ℝ} {r κ m N : ℕ}
-    {ϖ : ℝ≥0} {i₀ kl hMap : ℕ} (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap) (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc')
+    {ϖ : ℝ≥0} {i₀ kl argumentInProof_413 : ℕ} (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413) (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc')
     (hn : sc'.n = m) {Q' : Fin (m + 1) → ℕ} [∀ i, NeZero (Q' i)]
-    (K : ∀ i, w.AtTopMeasureCondition sc' (Q' i) (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0))))
+    (K : ∀ i, w.AtTopMeasureCondition sc' (Q' i) (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0))))
     (j : matrixInProof_2 κ m → Fin (m + 1)) (Z : MixedSampleSpace → ∀ α : matrixInProof_2 κ m, ZMod (Q' (j α))) (hZImpl : ∀ α, IsUniformLocal fun o => Z o α) :
     radius (boxSum Finset.univ fun α : matrixInProof_2 κ m => ((m : ℝ≥0) - (α.2 : ℕ)) • (K (j α)).Y fun o => Z o α) ≤ Θ ^ 5 := by
   refine (ArtinLSeries.FloorNonnegCardIccTheory_2.spanLeSum _ _).trans ?_
@@ -190,9 +190,9 @@ theorem spanLePow_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc sc' : Ultraf
     _ ≤ Θ ^ 5 := hbig
 
 theorem famBijective {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc sc' : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {C c : ℕ} {ε Θ : ℝ} {r κ m N : ℕ}
-    {ϖ : ℝ≥0} {i₀ kl hMap : ℕ} (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap) (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc')
+    {ϖ : ℝ≥0} {i₀ kl argumentInProof_413 : ℕ} (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413) (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc')
     (hn : sc'.n = m) {Q' : Fin (m + 1) → ℕ} [∀ i, NeZero (Q' i)]
-    (K : ∀ i, w.AtTopMeasureCondition sc' (Q' i) (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0))))
+    (K : ∀ i, w.AtTopMeasureCondition sc' (Q' i) (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0))))
     (v : SpecAlgebraicClosureCarrier) (X : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q') (hX : IsUniformLocal X) :
     radius ((famInProof_7 (κ := κ) K v).Y X) ≤ Θ ^ 5 := by
   cases v with

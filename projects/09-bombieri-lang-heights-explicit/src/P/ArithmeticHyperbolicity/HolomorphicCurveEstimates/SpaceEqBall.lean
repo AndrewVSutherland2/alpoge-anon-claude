@@ -80,7 +80,7 @@ theorem spaceEqBall {N : ℕ} {S : Set (Space N)} (hS : 0 ∉ S) {X : ℂ → Sp
     simp only [hLogHeight_12]
     rw [h, normIdentity_11, hHgmem, zero_div]
     norm_num
-  set PrimrecConstCondition := k z₀ with hAevalEqZero
+  set PrimrecConstCondition := k z₀ with argumentInProof_403
   have hMaxIdentity_18 : 16 * M ^ 2 ≤ PrimrecConstCondition := by
     have : k 0 ≤ k z₀ := hmax (mem_closedBall_self zero_le_one)
     rw [hk0Impl] at this
@@ -91,7 +91,7 @@ theorem spaceEqBall {N : ℕ} {S : Set (Space N)} (hS : 0 ∉ S) {X : ℂ → Sp
     rcases ltOrEqInProof.lt_or_eq with h | h
     · exact h
     · exfalso
-      have : PrimrecConstCondition = 0 := by simp [hAevalEqZero, hLogHeight_12, h]
+      have : PrimrecConstCondition = 0 := by simp [argumentInProof_403, hLogHeight_12, h]
       linarith
   set a : ℝ := 1 - ‖z₀‖ ^ 2 with ha
   have hBMembershipEqLtOfLtOfLe : 0 < a := by nlinarith [norm_nonneg z₀]

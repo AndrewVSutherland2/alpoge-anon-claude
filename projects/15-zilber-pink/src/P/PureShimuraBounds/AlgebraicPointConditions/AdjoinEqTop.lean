@@ -9,10 +9,10 @@ open PureShimura PureShimura.mvPolynomialInProof_2 Matrix Set PureShimuraBounds.
 theorem cardCarrierSubMembership (lv : F.MemCongruenceSubgroupIff) (D : Dt) {i : ℕ} (l : 3 ^ (D.n * D.n) ≤ i) : Index D.L D.y₀ (congruenceSubgroup D.L D.y₀ 3) i := by
   classical
   refine ⟨fun γ g => subgroupEquiv_2 lv (M := 3) g, Finset.univ.image fun m : Fin D.n × Fin D.n → ZMod 3 => Classical.epsilon fun t : memPts D.n =>
-    ArithmeticActionCondition_2 D.L D.y₀ t ∧ (fun p : Fin D.n × Fin D.n => (t.1 p.1 p.2 : ZMod 3)) = m, Finset.card_image_le.trans (by simpa using l),
+    IsAut D.L D.y₀ t ∧ (fun p : Fin D.n × Fin D.n => (t.1 p.1 p.2 : ZMod 3)) = m, Finset.card_image_le.trans (by simpa using l),
     fun γ g => ⟨_, Finset.mem_image_of_mem _ (Finset.mem_univ fun p => (γ.1 p.1 p.2 : ZMod 3)), ?_⟩⟩
-  suffices k : ∀ t : memPts D.n, (ArithmeticActionCondition_2 D.L D.y₀ t ∧ (fun p : Fin D.n × Fin D.n => (t.1 p.1 p.2 : ZMod 3)) =
-      fun p => (γ.1 p.1 p.2 : ZMod 3)) → t⁻¹ * γ ∈ D.subMembership 3 from k _ (Classical.epsilon_spec (p := fun t : memPts D.n => ArithmeticActionCondition_2 D.L D.y₀ t ∧
+  suffices k : ∀ t : memPts D.n, (IsAut D.L D.y₀ t ∧ (fun p : Fin D.n × Fin D.n => (t.1 p.1 p.2 : ZMod 3)) =
+      fun p => (γ.1 p.1 p.2 : ZMod 3)) → t⁻¹ * γ ∈ D.subMembership 3 from k _ (Classical.epsilon_spec (p := fun t : memPts D.n => IsAut D.L D.y₀ t ∧
         (fun p : Fin D.n × Fin D.n => (t.1 p.1 p.2 : ZMod 3)) = fun p => (γ.1 p.1 p.2 : ZMod 3)) ⟨γ, g, rfl⟩)
   rintro t ⟨a, b⟩
   refine ((lv D 3).1 _).2 ⟨subgroupEquiv_2 lv (mul_mem (inv_mem (subMembershipMembership lv a)) (subMembershipMembership lv g)), fun i j => ?_⟩
@@ -49,7 +49,7 @@ theorem adjoinEqTop_6 (fx : SiegelOptimalBounds.subgroupRingAut) (lv : F.MemCong
   have g := ok.grImpl.1.tosubmoduleCompletion
   have b : IsLarge (s + 65536) := le_add_self
   have o : ∀ i, s ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 i := fun i => le_self_add.trans ((monoMvPolynomial g b).up (Nat.zero_le i))
-  have subgroupZMod_6 : ∀ i, MatrixDerivationCondition L ((monoMvPolynomial g b).mvPolynomialInProof_3 i) := fun i => ⟨smImpl.1.trans (o i), fun a j k => (smImpl.2 a j k).trans (Int.ofNat_le.2 (o i))⟩
+  have subgroupZMod_6 : ∀ i, Small L ((monoMvPolynomial g b).mvPolynomialInProof_3 i) := fun i => ⟨smImpl.1.trans (o i), fun a j k => (smImpl.2 a j k).trans (Int.ofNat_le.2 (o i))⟩
   obtain ⟨J', j1Impl, j2Impl⟩ := ok.y0Impl n L _ b (subgroupZMod_6 0) J m
   obtain ⟨D, rfl, e, e'⟩ : ∃ D : Dt, D.n = n ∧ D.L ≍ L ∧ D.y₀ ≍ J' := ⟨⟨n, L, J', connectedComponentIn_subset _ _ j1Impl⟩, rfl, .rfl, .rfl⟩
   subst e e'
@@ -66,25 +66,25 @@ theorem adjoinEqTop_6 (fx : SiegelOptimalBounds.subgroupRingAut) (lv : F.MemCong
   obtain ⟨α, a1, a2, a3⟩ := G.subalgebraIdentity_3 (D := D) (E := D) (fun i => i) (fun _ _ => rfl) (fun _ u => u) sd.1
   have gp := N.grImpl D D α 0 3 3 _ sd sd l l a1 (fun _ => leTransPolynomial sd.1 (mul_zero (0 : ℝ))) a2
   simp only [a3] at gp
-  have dg := MixedSiegelBounds.A.MvPolynomialUnivCondition.mono ((MixedSiegelBounds.A.ncardCard_2 fx finsuppAntidiagIffDegree (δ := (monoMvPolynomial g b).mvPolynomialInProof_3 6) (aevalNeEval ((monoMvPolynomial g b).factorialBoundIdentity 2) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) colLeSpan coeffEqSign
-    (PureShimuraBounds.K.P.eqvAddSubmonoid gp (u0 0)) finsuppAntidiagIffDegree) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) (V := D.X) ⟨∅, nofun, by simp⟩).2 _
-      ⟨⟨((sp S D).sub _ (sp S D).top).1, subset_rfl⟩, fun _ u _ => u.2⟩) (ω' := (monoMvPolynomial g b).mvPolynomialInProof_3 15) (by rw [MixedSiegelBounds.A.kkImpl]; exact subgroupEquivEval _ _ _)
+  have dg := MixedSiegelBounds.A.MvPolynomialUnivCondition.mono ((MixedSiegelBounds.A.ncardCard_2 fx finsuppAntidiagIffDegree (δ := (monoMvPolynomial g b).mvPolynomialInProof_3 6) (aevalNeEval ((monoMvPolynomial g b).factorialBoundIdentity 2) (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) colLeSpan coeffEqSign
+    (PureShimuraBounds.K.P.eqvAddSubmonoid gp (u0 0)) finsuppAntidiagIffDegree) (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) (V := D.X) ⟨∅, nofun, by simp⟩).2 _
+      ⟨⟨((sp S D).sub _ (sp S D).top).1, subset_rfl⟩, fun _ u _ => u.2⟩) (ω' := (monoMvPolynomial g b).mvPolynomialInProof_3 15) (by rw [MixedSiegelBounds.A.kkImpl]; exact le_seq_of_le _ _ _)
   have f1 : Monotone fun d => casesZero F (d + (monoMvPolynomial g b).mvPolynomialInProof_3 1) := fun _ _ h => g.mono.iterate 99 (Nat.add_le_add_right h _)
   have f2 : Monotone fun δ => (fun d => casesZero F (d + (monoMvPolynomial g b).mvPolynomialInProof_3 1))^[3 * (monoMvPolynomial g b).mvPolynomialInProof_3 15 + 9] (δ + (monoMvPolynomial g b).mvPolynomialInProof_3 15) :=
     fun _ _ h => f1.iterate _ (Nat.add_le_add_right h _)
   obtain ⟨a, x1, r, θ, ζ, -, x2Impl, powBoundInProof_2⟩ := matrixIdentity_5 D _ 3 _ sd (notBallCountable D) l
   obtain ⟨y1Impl, T, y2, hRLeY⟩ := ((mv _ _ J m _ j1Impl).1 Γ s id).1 i
-  refine ((mv _ _ J m _ j1Impl).1 Γ s _).2 (impAck (ixImpl _ _ _ D.mem _ Γ _ _ ((monoMvPolynomial g b).factorialBoundIdentity 15) (cardCarrierSubMembership lv D (subgroupEquivEval _ _ _)) ⟨y1Impl, T, y2.trans (o 15), hRLeY⟩
+  refine ((mv _ _ J m _ j1Impl).1 Γ s _).2 (impAck (ixImpl _ _ _ D.mem _ Γ _ _ ((monoMvPolynomial g b).factorialBoundIdentity 15) (cardCarrierSubMembership lv D (le_seq_of_le _ _ _)) ⟨y1Impl, T, y2.trans (o 15), hRLeY⟩
     (fun _ _ h => ack_mono_right 6 (Nat.add_le_add_right (f2 h) _)) (expLeNorm D _ _ _ r θ ζ a ((monoMvPolynomial g b).factorialBoundIdentity 15)
       ⟨n1.trans (u0 13), n2Impl.imp fun _ k => ⟨k.1.trans (u0 13), k.2⟩, toNNRealSubmodule, impOfNatLe_2 powBoundInProof_3 (u0 13), addLePow⟩ (x1.trans (up 13)) f2 (G.modelInProof_19 x2Impl (up 13)) powBoundInProof_2
-      (traceIdentity_3 D _ _ _ ((monoMvPolynomial g b).factorialBoundIdentity 15) (subgroupEquivEval _ _ _) dg f1 (fun x => (powBoundInProof_5 g (by omega) x).trans (g.mono.iterate 99 le_self_add))
+      (traceIdentity_3 D _ _ _ ((monoMvPolynomial g b).factorialBoundIdentity 15) (le_seq_of_le _ _ _) dg f1 (fun x => (powBoundInProof_5 g (by omega) x).trans (g.mono.iterate 99 le_self_add))
         (mulIdentity_5 F ok D _ _ sd (notBallCountable D))))) fun δ => ?_)
   have b' : IsLarge (δ + s + 65536) := le_add_self
   have : mulIdentity (monoMvPolynomial g b') ((monoMvPolynomial g b).mvPolynomialInProof_3 15) 15 := ⟨g.mono.iterate 15 (Nat.add_le_add_right le_add_self _)⟩
   have : mulIdentity (monoMvPolynomial g b') δ 0 := ⟨le_self_add.trans le_self_add⟩
-  have : mulIdentity (monoMvPolynomial g b') (A 1 (δ + (monoMvPolynomial g b).mvPolynomialInProof_3 15)) 17 := ⟨specialisesElim g b' 16 1 (subgroupEquivEval _ _ _)⟩
-  refine (addLeAck_5 (by omega) (addLeAck_5 (by omega) (powLeAck_3 g ok.grImpl.2 ((monoMvPolynomial g b).factorialBoundIdentity 1) ((subgroupEquivEval (monoMvPolynomial g b) _ 15).trans le_add_self) _))).trans
-    ((ack_mono_right 21 (((subgroupEquivEval (monoMvPolynomial g b') _ 99).trans (G.mvPolynomialBound_9 g ok.grImpl.2 _ b')).trans ?_)).trans_eq (ack_succ_succ 21 _).symm)
+  have : mulIdentity (monoMvPolynomial g b') (A 1 (δ + (monoMvPolynomial g b).mvPolynomialInProof_3 15)) 17 := ⟨specialisesElim g b' 16 1 (le_seq_of_le _ _ _)⟩
+  refine (addLeAck_5 (by omega) (addLeAck_5 (by omega) (powLeAck_3 g ok.grImpl.2 ((monoMvPolynomial g b).factorialBoundIdentity 1) ((le_seq_of_le (monoMvPolynomial g b) _ 15).trans le_add_self) _))).trans
+    ((ack_mono_right 21 (((le_seq_of_le (monoMvPolynomial g b') _ 99).trans (G.mvPolynomialBound_9 g ok.grImpl.2 _ b')).trans ?_)).trans_eq (ack_succ_succ 21 _).symm)
   exact ((ack_mono_right 20 (le_trans (by omega) (add_add_one_le_ack 21 (δ + s)))).trans_eq (ack_succ_succ 20 _).symm).trans
     (ack_succ_right_le_ack_succ_left 21 _)
 

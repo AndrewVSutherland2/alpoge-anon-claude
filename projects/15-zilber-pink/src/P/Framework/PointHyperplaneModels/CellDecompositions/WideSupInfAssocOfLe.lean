@@ -32,10 +32,10 @@ variable {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {𝔟 : SaturatedFami
 include hg hConstBound
 private theorem transEqConstIdentityEq {R j : ℕ} (hj : j < 2 * R + 1) :
     𝔟.oneLeValuation g c.z R j ⊓ A = 𝔟.oneLeValuation g c'.z R j ⊓ A := by
-  have matrixInProof_954 : 𝔟.supportMemIdeal g (2 * R + 1) ≤ piSubspace fun _ => A :=
-    (SaturatedFamily.supportMemIdeal_mono hConstBound g _).trans (SaturatedFamily.constIdentity A hg _).le
+  have matrixInProof_954 : 𝔟.truncComap g (2 * R + 1) ≤ piSubspace fun _ => A :=
+    (SaturatedFamily.truncComap_mono hConstBound g _).trans (SaturatedFamily.constIdentity A hg _).le
   have lead : ∀ Z : Fin (2 * R + 1) → M.Sub Unit,
-      (𝔟.supportMemIdeal g (2 * R + 1) ⊓ piSubspace Z).map (coordImpl K (2 * R + 1) j) ≤ A := fun Z => by
+      (𝔟.truncComap g (2 * R + 1) ⊓ piSubspace Z).map (coordImpl K (2 * R + 1) j) ≤ A := fun Z => by
     refine SubmoduleSystem.Sub.comapIff.2 (inf_le_left.trans (matrixInProof_954.trans ((iInf_le _ ⟨j, hj⟩).trans_eq ?_)))
     congr 1; funext _ i; simp only [coordImpl]; split_ifs <;> simp_all [Fin.ext_iff]
   unfold SaturatedFamily.oneLeValuation; rw [sup_inf_assoc_of_le _ (lead _), sup_inf_assoc_of_le _ (lead _), h.z]

@@ -66,7 +66,7 @@ def mvPolynomialInProof_2 (𝒜 : SubmoduleFinAttributeCandData) (c N : ℕ) (Tw
   ∃ (C : Type) (_ : Fintype C) (st : X → Λ → (R → F) → Option (Option 𝒜.submoduleInProof_23))
     (op : X → C → (R → F) → (Λ → 𝒜.W) → submoduleInProof_3), card Λ ≤ 𝒜.Γ.logHeightLeFinrank_2 c ∧ card C ≤ 𝒜.Γ.logHeightLeFinrank_2 c ∧
     (∀ v i, subringAlgebraicNumbers 𝒜.Γ c (st v i)) ∧ (∀ v j, subringAlgebraicNumbers 𝒜.Γ c (op v j)) ∧ (∀ v j κ, 𝒜.Mem _ (op v j κ)) ∧
-    (∀ κ, TwoFamGenSymData κ → ∑ v, (subgroupEquivEval (st v · κ ≠ none) + subgroupEquivEval (op v · κ ≠ 1)) ≤ N) ∧
+    (∀ κ, TwoFamGenSymData κ → ∑ v, (countSatisfying (st v · κ ≠ none) + countSatisfying (op v · κ ≠ 1)) ≤ N) ∧
     (∀ κ o, ∃! p : X × Λ, st p.1 p.2 κ = some (some o)) ∧
     ∀ κ x, V κ x = ∑ a : X → Λ → 𝒜.W,
       (∏ v, adjoinEqTop (∀ i, SatisfiesConstraint x (st v i κ) (a v i)) * ∏ j, op v j κ (a v)) * SubmoduleParSubalgebraMatrixBindData κ a
@@ -154,13 +154,13 @@ theorem mvPolynomialInProof_2.polynomialIdentity_2 {U B : Type} [Fintype U] [Fin
     (Nat.mul_le_mul_right 𝒜.𝓕.finsuppAntidiagIffDegree ((Nat.mul_le_mul_left _ h2').trans h2))
   linarith
 
-lemma sumIdentity_30 {α β : Type} [Fintype α] [Fintype β] (p : α × β → Prop) : subgroupEquivEval p = ∑ a, subgroupEquivEval fun b => p
+lemma sumIdentity_30 {α β : Type} [Fintype α] [Fintype β] (p : α × β → Prop) : countSatisfying p = ∑ a, countSatisfying fun b => p
     (a, b) := by
   simp only [sumIdentity_17, Fintype.sum_prod_type]
 lemma inlIdentity_13 {α β : Type} [Fintype α] [Fintype β] (p : α ⊕ β → Prop) :
-    subgroupEquivEval p = subgroupEquivEval (fun a => p (.inl a)) + subgroupEquivEval fun b => p (.inr b) := by
+    countSatisfying p = countSatisfying (fun a => p (.inl a)) + countSatisfying fun b => p (.inr b) := by
   simp only [sumIdentity_17, Fintype.sum_sum_type]
-lemma candLe {α : Type} [Fintype α] {p q : α → Prop} (h : ∀ a, p a → q a) : subgroupEquivEval p ≤ subgroupEquivEval q := by
+lemma candLe {α : Type} [Fintype α] {p q : α → Prop} (h : ∀ a, p a → q a) : countSatisfying p ≤ countSatisfying q := by
   exact depLePow id fun a ha => ⟨a, h a ha, rfl⟩
 
 lemma mvPolynomialIffValuation {Y S U : Type} [Fintype Y] [Fintype S] [Fintype U] {W : Type} [Fintype W] [Inhabited W]
@@ -215,7 +215,7 @@ lemma mvPolynomialInProof_2.surjectiveIffValuation {S : Type} [Fintype S] (h : m
     exacts [𝒜.𝓕.supportEqAlgebraMap (h5 (cand (v, p.1)) p.2 κ) fun l => some (p.1, l), 𝒜.𝓕.coeffEqSupport 1 (Or.inr rfl)]
   · intro κ hκ
     simp only [sumIdentity_30, ← sum_add_distrib]
-    refine (sumLeCard_10 (pl κ) (hi κ) (fun y => subgroupEquivEval (st y · κ ≠ none) + subgroupEquivEval (op y · κ ≠ 1)) _ (fun y =>
+    refine (sumLeCard_10 (pl κ) (hi κ) (fun y => countSatisfying (st y · κ ≠ none) + countSatisfying (op y · κ ≠ 1)) _ (fun y =>
         ?_)
       fun x s hn => ?_).trans (h6Impl κ hκ)
     · simp only [Prod.mk.eta, hc, if_true]
@@ -245,7 +245,7 @@ variable {Q valuationSubringInProof_14 FinrankCondition P : Type} [Fintype Q] [F
 def SumProductWithConstraint {𝓦 : TensorClass} {Λ U C : Type} [Fintype U] [Fintype C] (N : ℕ) (g : (FinrankCondition → Λ → 𝓦.W) → submoduleInProof_3)
     (g' : (FinrankCondition → Λ ⊕ U → 𝓦.W) → Prop) (lv : FinrankCondition → U → Prop) (op : FinrankCondition → C → (Λ ⊕ U → 𝓦.W) → submoduleInProof_3) : Prop
         :=
-  (∀ v c, 𝓦.Mem _ (op v c)) ∧ ∑ v, (subgroupEquivEval (lv v) + subgroupEquivEval (op v · ≠ 1)) ≤ N ∧
+  (∀ v c, 𝓦.Mem _ (op v c)) ∧ ∑ v, (countSatisfying (lv v) + countSatisfying (op v · ≠ 1)) ≤ N ∧
     ∀ x, g x = ∑ y : FinrankCondition → U → 𝓦.W, (∏ v, adjoinEqTop (∀ u, ¬ lv v u → y v u = 0) *
       ∏ c, op v c (Sum.elim (x v) (y v))) * adjoinEqTop (g' fun v => Sum.elim (x v) (y v))
 lemma mvPolynomialInProof_2.opMvPolynomial_2 {U C' : Type} [Fintype U] [Fintype C'] (hU : subringInProof_5 𝒜.z c₂ U) (hC : subringInProof_5 𝒜.z c₂ C')
@@ -300,15 +300,15 @@ lemma mvPolynomialInProof_2.opMvPolynomial_2 {U C' : Type} [Fintype U] [Fintype 
     · exact 𝒜.𝓕.supportEqAlgebraMap (h5 x j κ) fun l => some (Sum.inl l)
     · exact 𝒜.𝓕.supportEqAlgebraMap ((hL _).2.2 p.2 κ) fun l => some (l.map id (p.1, ·))
   · intro κ hκ
-    refine (sum_le_sum fun x _ => (?_ : _ ≤ (subgroupEquivEval (st x · κ ≠ none) + subgroupEquivEval (op x · κ ≠ 1)) +
-      ∑ submoduleMatrixProjectiveVarieties, (subgroupEquivEval (extendInProof_3 (x, submoduleMatrixProjectiveVarieties) · κ) + subgroupEquivEval (foldrInProof_7 (x, submoduleMatrixProjectiveVarieties) · κ ≠ 1)))).trans ?_
+    refine (sum_le_sum fun x _ => (?_ : _ ≤ (countSatisfying (st x · κ ≠ none) + countSatisfying (op x · κ ≠ 1)) +
+      ∑ submoduleMatrixProjectiveVarieties, (countSatisfying (extendInProof_3 (x, submoduleMatrixProjectiveVarieties) · κ) + countSatisfying (foldrInProof_7 (x, submoduleMatrixProjectiveVarieties) · κ ≠ 1)))).trans ?_
     · simp only [inlIdentity_13, sumIdentity_30, Sum.elim_inl, Sum.elim_inr, ne_eq, ite_eq_right_iff,
         reduceCtorEq, imp_false,
         not_not, sum_add_distrib]
       rw [add_add_add_comm]
       gcongr <;> exact candLe fun j hj e => hj (by rw [e]; rfl)
     · refine sum_add_distrib.le.trans (Nat.add_le_add (h6Impl κ hκ) ((sumLeCard_10 pl hi
-        (fun y => subgroupEquivEval (lv y.1.1 y.1.2 κ y.2) + subgroupEquivEval (op' y.1.1 y.1.2 κ y.2 · ≠ 1)) _ (fun y => ?_)
+        (fun y => countSatisfying (lv y.1.1 y.1.2 κ y.2) + countSatisfying (op' y.1.1 y.1.2 κ y.2 · ≠ 1)) _ (fun y => ?_)
         fun x s hs => ?_).trans ?_))
       · simp only [Prod.mk.eta, extendInProof_3, foldrInProof_7, hi.extend_apply, le_refl]
       · simp [extendInProof_3, foldrInProof_7, Function.extend_apply' _ _ _ hs, funext_iff]

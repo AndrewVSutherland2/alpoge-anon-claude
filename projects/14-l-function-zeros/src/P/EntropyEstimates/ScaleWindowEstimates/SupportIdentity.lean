@@ -23,13 +23,13 @@ namespace ArtinLSeries.Filter.OneLeRpowHQTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 theorem supportIdentity (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)], (∀ i, qInProof * sc.T ^ c ≤ Q i) →
       (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
     ∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * sc.T ^ 10 ≤ N → (N : ℝ) ≤ 2 * N₁ * sc.T ^ 10 →
     ∀ (X₀ : MixedSampleSpace → CoeffEvalCondition 𝓔 N) (D : MixedSampleSpace → (matrixInProof_2 κ m → ZMod N₁)), IsUniformLocal (fun o => (X₀ o, D o)) →
     ∀ u : w.A.M.F, u.firstMoment = 0 → IsFixedByStabilizer X₀ u →
@@ -41,7 +41,7 @@ theorem supportIdentity (hH : NeZeroMeasurableConditionCondition) : ∃ C c : �
   obtain ⟨EncArrTopEncData, ofRealIdentity, hX⟩ := BBijectiveTheory.neZeroLeLog_9 hH
   obtain ⟨ce, hE⟩ := ToNatEqZeroPowRpowInvNatCastTheory.existsNeZeroInjective
   refine ⟨CsImpl + subringMvPolynomial_2 + subgroupEquiv_3 + EncArrTopEncData, cs + cf + cm + ofRealIdentity + ce + 11, ?_⟩
-  intro w sc g hMaxEqBy_2 ε Θ r κ m N inlInr ϖ i₀ kl hMap hS 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15 Q hAevalGtElim hQ1Impl hQ2Impl J N₁ hProdNeZeroIffDistinct_2 hN₁ hN₁' X₀ D
+  intro w sc g hMaxEqBy_2 ε Θ r κ m N inlInr ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15 Q hAevalGtElim hQ1Impl hQ2Impl J N₁ hProdNeZeroIffDistinct_2 hN₁ hN₁' X₀ D
     hXD u hu0 hu
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -66,15 +66,15 @@ theorem supportIdentity (hH : NeZeroMeasurableConditionCondition) : ∃ C c : �
     have h5 : A * sc.T ≤ 2 * N₁ := le_of_mul_le_mul_right h4 hp
     have hCastNonnegIdentity_39 : (0 : ℝ) ≤ N₁ := Nat.cast_nonneg _
     nlinarith
-  have hst := hS2 w sc g (hMaxEqBy_2.mono (by omega)) ε Θ r κ m N ϖ i₀ kl hMap (hS.mono (by omega) (by omega)) 𝓔 hinj qInProof
+  have hst := hS2 w sc g (hMaxEqBy_2.mono (by omega)) ε Θ r κ m N ϖ i₀ kl argumentInProof_413 (hS.mono (by omega) (by omega)) 𝓔 hinj qInProof
     hToRingEquivEqBy hLogLePow_15 Q (hQ' cs (by omega)) hQ2Impl J B' (fun o => zMod_15 (X₀ o) (D o)) hUX
-  have hmodImpl := hM w sc g (hMaxEqBy_2.mono (by omega)) ε Θ r κ m N ϖ i₀ kl hMap (hS.mono (by omega) (by omega)) 𝓔 hinj qInProof
+  have hmodImpl := hM w sc g (hMaxEqBy_2.mono (by omega)) ε Θ r κ m N ϖ i₀ kl argumentInProof_413 (hS.mono (by omega) (by omega)) 𝓔 hinj qInProof
     hToRingEquivEqBy hLogLePow_15 Q (hQ' cm (by omega)) hQ2Impl J N₁ hN₁ hN₁' X₀ D B' hNormLeExp
-  have submoduleZMod_126 := (hMap_2 w sc g (hMaxEqBy_2.mono (by omega)) ε Θ r κ m N ϖ i₀ kl hMap (hS.mono (by omega) (by omega)) 𝓔 hinj
+  have submoduleZMod_126 := (hMap_2 w sc g (hMaxEqBy_2.mono (by omega)) ε Θ r κ m N ϖ i₀ kl argumentInProof_413 (hS.mono (by omega) (by omega)) 𝓔 hinj
     qInProof hToRingEquivEqBy hLogLePow_15 Q (hQ' cf (by omega)) hQ2Impl J N₁ hN₁ hTT X₀ D B' hNormLeExp).1
-  obtain ⟨hx0, hxNImpl, hxF, rEqZero, hFMemIntermediateField⟩ := hX w sc g (hMaxEqBy_2.mono (by omega)) ε Θ r κ m N ϖ i₀ kl hMap
+  obtain ⟨hx0, hxNImpl, hxF, argumentInProof_438, hFMemIntermediateField⟩ := hX w sc g (hMaxEqBy_2.mono (by omega)) ε Θ r κ m N ϖ i₀ kl argumentInProof_413
     (hS.mono (by omega) (by omega)) 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15 Q (hQ' ofRealIdentity (by omega)) hQ2Impl J N₁ hN₁ hN₁' X₀ D B' hNormLeExp
-  obtain ⟨computableInProof_142, independentInProof_2⟩ := hE (CsImpl + subringMvPolynomial_2 + subgroupEquiv_3 + EncArrTopEncData) sc g ε Θ r κ m N ϖ i₀ kl hMap (hS.mono le_rfl (by omega)) 𝓔 hinj qInProof
+  obtain ⟨computableInProof_142, independentInProof_2⟩ := hE (CsImpl + subringMvPolynomial_2 + subgroupEquiv_3 + EncArrTopEncData) sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 (hS.mono le_rfl (by omega)) 𝓔 hinj qInProof
     hToRingEquivEqBy hLogLePow_15 Q hQ2Impl
   have hd : dist (((arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => zMod_15 (X₀ o) (D o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') (((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
             (fun o => zMod_2 (Q := fun α : matrixInProof_2 κ m => Q α.2) (q := fun _ => N₁) (zMod_19 1 (B' o) (X₀ o)) (D o))) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤ 2 * ResidueFamilyEstimates.oneInProof sc 2 := by
@@ -87,7 +87,7 @@ theorem supportIdentity (hH : NeZeroMeasurableConditionCondition) : ∃ C c : �
     linarith
   have hΛ : (1 : ℝ) ≤ sc.T ^ (1 / 18 : ℝ) := Real.one_le_rpow (by linarith) (by norm_num)
   have key := MatrixDimDimData.HB'XBTheory.submoduleMatrixLeSqrt w.A hLift_9 hOneLeLogDiscr hLamDistinct_2 hLift_13 hi₁ hi₂ hf₁ hf₂ (computableInProof_142 X₀ hLift_9) (independentInProof_2 B' hLamDistinct_2)
-    (independentInProof_2 _ hLift_13) hx0 hxNImpl hxF rEqZero hFMemIntermediateField (by linarith [valueNonneg_13 sc 2]) (valueNonneg_13 sc 1) hΛ hd submoduleZMod_126 u hu0 hu
+    (independentInProof_2 _ hLift_13) hx0 hxNImpl hxF argumentInProof_438 hFMemIntermediateField (by linarith [valueNonneg_13 sc 2]) (valueNonneg_13 sc 1) hΛ hd submoduleZMod_126 u hu0 hu
   exact key.trans (mul_le_mul_of_nonneg_right (PowRpowInvNatCastRpowNegTheory.ackBound sc hMaxEqBy_2.subfieldIdentity_2) (valueNonneg u))
 
 end ArtinLSeries.Filter.OneLeRpowHQTheory

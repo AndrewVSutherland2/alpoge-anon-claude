@@ -1,5 +1,5 @@
 module
-public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageEqMatrix
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageConstEqMapSmulOne
 public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.GenDirectSumSubmodulesMatrixSubCasesRelabel
 
 @[expose] public section

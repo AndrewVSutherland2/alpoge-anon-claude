@@ -50,7 +50,7 @@ theorem zModIdentity_276 {n : ℕ} [NeZero n] (s : ℤ) (h0 : 0 ≤ s) (h1 : s <
 
 theorem zModIdentity_254 {N : σ → ℕ} [∀ α, NeZero (N α)] (v : ℤ) (z : Box N) (π : Pl)
     (h : shearOverflow e v z π = false) (q : ℕ) :
-    ((((e.mvPolynomialDvdAeval v z (e.up π)).val : ℕ) : ZMod q)) =
+    ((((e.boxShearEquiv v z (e.up π)).val : ℕ) : ZMod q)) =
       (((((z (e.up π)).val : ℤ) + v * (z (e.lo π)).val : ℤ)) : ZMod q) := by
   rw [InjectiveElimCondition.zModIdentity_23]
   have hw : 0 ≤ ((z (e.up π)).val : ℤ) + v * ((z (e.lo π)).val : ℤ) ∧
@@ -116,7 +116,7 @@ theorem submoduleZModLeCard_2 {Q : σ → ℕ} [∀ α, NeZero (Q α)] (B : Mixe
     funext π
     obtain ⟨hw, hu, hl⟩ := hallImpl π (Finset.mem_univ _)
     have hw' : shearOverflow e v (B o) π = false := by simpa using hw
-    show ((((e.mvPolynomialDvdAeval v (B o) (e.up π))).val : ℕ) : ZMod m) = _
+    show ((((e.boxShearEquiv v (B o) (e.up π))).val : ℕ) : ZMod m) = _
     rw [zModIdentity_254 e v (B o) π hw' m, hu, hl]
     simp only [submoduleInProof_2, lieLeNorm]
     push_cast
@@ -266,8 +266,8 @@ theorem powPosHqLe {T Θ q n : ℝ} (hT : 100 ≤ T) {c : ℕ} (hc : 64 ≤ c) (
   have hT0Impl : 0 < T := by linarith
   have isPreconnectedInProof_12 : 0 < T ^ c := pow_pos hT0Impl c
   have hq' : T ^ c ≤ q := le_trans (le_mul_of_one_le_left isPreconnectedInProof_12.le hn) hq
-  have differentiableOnEqExp : Real.log (T ^ c) ≤ Real.log q := Real.log_le_log isPreconnectedInProof_12 hq'
-  rw [Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 : Real.log (T ^ c) ≤ Real.log q := Real.log_le_log isPreconnectedInProof_12 hq'
+  rw [Real.log_pow] at argumentInProof_397
   have hl2Impl : Real.log 2 ≤ Real.log T := Real.log_le_log (by norm_num) (by linarith)
   have hLogEqLogNonneg := Real.log_two_gt_d9
   have hTarget_2 : (64 : ℝ) ≤ c := by exact_mod_cast hc

@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.FrobeniusEigenvalues.PostCarrier
+import P.PadicFrobeniusMethod.FrobeniusEigenvalues.BoundedWitnessConstants
 import P.SpecialClosureComplexity.HilbertFunctionBounds.TrueMinimal
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.DetBound
 
@@ -8,7 +8,7 @@ namespace PureShimura.GaloisRepresentations
 open Matrix NumberField Module
 open L (MvPolynomialIsHomogeneousCondition)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof MatrixTranslateIsSymmPhaseCases)
-open E (snocLast PushLamCondition canonicalHeights_3 CoreConditionGeneralPosition EqvSymCondition)
+open E (snocLast PushLamCondition canonicalHeights_3 CoreConditionGeneralPosition ChebotarevBound)
 open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subringInProof_5 matrixInProof_9 MemLineSpanInclData)
 open InvariantKernel (matrixInProof_8 PlaceValuationIdentityCondition)
@@ -29,7 +29,7 @@ def MvPolynomialSubringCondition {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {k y}
   0 < N ∧ ∀ p (v : MatrixSubmoduleArithmeticAction p) (σ : matrixInProof_61 k) E x w 𝔱 δ₀, v.σ = σ → ¬ p ∣ N → R.addSubgroupLam N σ s → SubAevalIdentityCondition C y U t v E x w 𝔱 δ₀ → BaseBaseInjAckData D.L e (etaleLam e 𝔱) K
 def ExistsFrobeniusCongruenceClass : Prop := CharZeroCondition_5 S fun _ D _ k _ R U t _ => ∀ e (K : snocLast) (G₀ : Subgroup (matrixInProof_61 k)), MatrixOverCondition D U e → FiniteDimensional ℚ K → G₀.index ≠ 0 →
   ∃ N, ∃ s ∈ G₀, MvPolynomialSubringCondition R U t e K N s
-def FrobeniusCongruenceStep : Prop := EqvSymCondition → SubalgebraPrimeCondition_2 S → AevalIdentitySubmoduleSubmodule → ExistsFrobeniusCongruenceClass S
+def FrobeniusCongruenceStep : Prop := ChebotarevBound → SubalgebraPrimeCondition_2 S → AevalIdentitySubmoduleSubmodule → ExistsFrobeniusCongruenceClass S
 end subgroupInProof_6.N
 def SubmoduleSubalgebraCondition_8 (mm : ℕ) : Prop := ∀ D U₀, SubmoduleForAllDataCondition D U₀ → PlaceValuationIdentityCondition D → ∃ c N₀ : ℕ, 0 < N₀ ∧ ∀ y ∈ submoduleInProof_2 U₀, ∀ k η U t (B : ℕ), (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η →
   subgroupInProof_4 D y U t B → let X : ℝ := finrank ℚ k + η + B + 2
@@ -65,7 +65,7 @@ structure SelMinpolyIdentityPrimeTopData : Prop where
   sz : TotalDegreeCondition D R
   minpolyIdentity : (S.C D).r 3 ≤ R ∧ IsAlgebraicSubringCondition R ((S.C D).ζ 3)
   hasDerivAtEqEta : ∃ c ≤ R, ∃ n ≤ R, evalGtSubgroupZMod S D c n
-  prodEqZero : ∃ r₀ ≤ R, ∃ _ : Fact r₀.Prime, 2 < r₀ ∧ (∀ y ∈ D.X, y ∈ submoduleInProof_2 U₀ → MulFinTwoEtaFinTwoTheory.subringInProof_5 D r₀ y) ∧ EffectiveWitnesses.PostCarrier S D R r₀
+  prodEqZero : ∃ r₀ ≤ R, ∃ _ : Fact r₀.Prime, 2 < r₀ ∧ (∀ y ∈ D.X, y ∈ submoduleInProof_2 U₀ → MulFinTwoEtaFinTwoTheory.subringInProof_5 D r₀ y) ∧ EffectiveWitnesses.BoundedWitnessConstants S D R r₀
 def SubalgebraCanonicalHeightsCondition_2 : Prop := ∀ D U₀ R, SubmoduleSubmoduleCondition R → SelMinpolyIdentityPrimeTopData S D U₀ R → ∃ c ≤ A 300 R, IntermediateFieldAdjoinCondition_10 S D U₀ c
 def SubalgebraCanonicalHeightsCondition : Prop := ∀ D D' U₀ factInProof_3 f R, SubmoduleSubmoduleCondition R → SelMinpolyIdentityPrimeTopData S D U₀ R → FactCondition D R → SelMinpolyIdentityPrimeTopData S D' factInProof_3 R → f ≤ R → ∃ c ≤ A 300 R, subalgebraInProof_45 S D D' U₀ factInProof_3 f c
 def CanonicalHeightsSubgroupZMod_4 : Prop := F.MemCongruenceSubgroupIff → F.LieSubmoduleCondition → F.LieValuationPrimesCondition → F.SymplecticGroupSubDepCondition → PureShimura.SubmoduleIsHomogeneousCondition → PureShimura.LieDerivationCondition → AdelicGaloisAction.MatrixCondition_3 → ToMonoidHomUnderTheory.ValuationSubringComapCondition → SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition → ReplaceNormAddLeOfLeTheory.ContainsSpecialLinearFactorial →

@@ -34,7 +34,7 @@ private theorem isAlgebraicAlgebraMap_5 (S : UltrafilterTendstoTendstoCharZero) 
     IsAlgebraic ℚ (algebraMap S.E Ω e) := by
   have : Algebra.IsAlgebraic ℚ S.E := Algebra.IsAlgebraic.trans ℚ S.k S.E
   exact (Algebra.IsAlgebraic.isAlgebraic e).algebraMap
-theorem exceptionalGt {G G' : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (logMax_19 : CharZeroCardCondition_2
+theorem exceptionalGt {G G' : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (logMax_19 : CharZeroCardCondition_2
     G G')
     (submoduleFrame_2 : PointCardCondition G) (hLogBound_47 : PointCondition_3 G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k} (hA : S.PointSupportMatrixCondition_2 g θ)
         {n : ℕ}
@@ -56,7 +56,7 @@ theorem exceptionalGt {G G' : ℕ → ℕ} (hG : ValuationCondition G) (hT : Bal
   have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap S.E Ω).injective
   have hS' : S.GenCardCondition m θ := hS.mono hgm
   have hy : AlgebraicIndependent ℚ fun t : T => ξ t := (S.algebraicIndependentIff _).1 hbasis.1
-  have hHbasis_13 : m ≤ G m := (hG.valuationStrictBound_2 m).le
+  have hHbasis_13 : m ≤ G m := (hG.lt_apply m).le
   obtain ⟨P, hP⟩ : ∃ P : S.G.Point Ω, P.SrcCompatAevalIffTgtData ξ :=
     Point.existsPoint (ω := S.ω) S.homogeneous hξ.2.2 ⟨b, hξ.1, by rw [hξ.2.1]; exact one_ne_zero⟩
   have hcardTImpl : T.card ≤ m := (T.card_le_univ.trans (by simp)).trans (hrgImpl.trans hgm)
@@ -73,7 +73,7 @@ theorem exceptionalGt {G G' : ℕ → ℕ} (hG : ValuationCondition G) (hT : Bal
     refine exceptionalGtC hy (hcs l) ?_
     rw [← he l]
     exact isAlgebraicAlgebraMap_5 S (e l)
-  have hLamEqZeroLe : G (G m) ≤ G^[50] m := hG.powLeSize (i := 2) (by norm_num) le_rfl
+  have hLamEqZeroLe : G (G m) ≤ G^[50] m := hG.iterate_mono (i := 2) (by norm_num) le_rfl
   have hgen : CharZeroIntermediateFieldCondition (G (G m)) ξ T y := by
     refine renameSubtype hspec hbasis.1 fun H hH hNeInProof => ?_
     have h := hAevalNeZero_3 (rename some H) ((hH.rename _).mono hLamEqZeroLe) (by rw [aeval_rename]; exact hNeInProof)
@@ -95,7 +95,7 @@ theorem exceptionalGt {G G' : ℕ → ℕ} (hG : ValuationCondition G) (hT : Bal
     rwa [map_sub, aeval_X, aeval_C, sub_eq_zero, Algebra.algebraMap_self, RingHom.id_apply] at h
   obtain ⟨p, hp, hpb, hpz⟩ :=
     exceptionalGtC hy (hsize l) (by rw [← ht]; exact isAlgebraicAlgebraMap_5 S t)
-  refine ⟨p, hp, hpb.mono ((hG.bLePow 50 m).trans realInProof_59), ?_⟩
+  refine ⟨p, hp, hpb.mono ((hG.le_iterate 50 m).trans realInProof_59), ?_⟩
   rw [hytImpl]
   apply (algebraMap S.E Ω).injective
   rw [map_zero, ← hpz, ← ht, ← aeval_algebraMap_apply]
@@ -106,14 +106,14 @@ end GPointConditionCondition_6
 open GPointConditionCondition_6 in
 theorem gHJ_4 : GPointConditionCondition_6 := by
   intro G G' G'' hJImpl hJ' hT logMax_19 submoduleFrame_2 hLogBound_47 S g θ hA
-  have hG' : ValuationCondition G' := hJ'.1
+  have hG' : IsGrowthFunction G' := hJ'.1
   have : CharZero S.E := charZero_of_injective_algebraMap (algebraMap S.k S.E).injective
   obtain ⟨V, hVc, hV⟩ := cardIffExceptional hG' (G' g) S.E
   have h3 : G'^[3] g ≤ G'' g := by
     have h1 : 3 ≤ G'^[99] g :=
-      le_trans (by norm_num) ((hG'.powBoundInProof_7 g).trans (hG'.powLeSize (by norm_num) le_rfl))
+      le_trans (by norm_num) ((hG'.powBoundInProof_7 g).trans (hG'.iterate_mono (by norm_num) le_rfl))
     exact (hG'.powLeJump_2 h1).trans (by simpa using hJ'.2 g)
-  have h1 : G' g ≤ G'' g := (hG'.powLeSize (i := 1) (by norm_num) le_rfl).trans h3
+  have h1 : G' g ≤ G'' g := (hG'.iterate_mono (i := 1) (by norm_num) le_rfl).trans h3
   refine ⟨V, ⟨hVc.trans h3, fun t ht => ((hV t).1 ht).mono h1⟩, ?_⟩
   intro n u y b hn hng hnuImpl huy hyb l
   exact (hV _).2 (exceptionalGt hJImpl.1 hT logMax_19 submoduleFrame_2 hLogBound_47 S hA hn hng hnuImpl huy hyb l)

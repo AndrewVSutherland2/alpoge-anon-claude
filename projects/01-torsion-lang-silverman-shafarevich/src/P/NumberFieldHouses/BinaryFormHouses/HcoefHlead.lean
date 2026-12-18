@@ -32,14 +32,14 @@ private theorem cLeNormFinrank (hL : NumberFieldNormFinrankCondition) {F : Type}
     rw [InfinitePlace.prod_eq_abs_norm, ← Algebra.coe_norm_int]
     push_cast
     rfl
-  have differentiableOnEqExp : Real.log |((Algebra.norm ℤ x : ℤ) : ℝ)| = ∑ w : InfinitePlace F, w.mult * Real.log (w (x : F)) := by
+  have argumentInProof_397 : Real.log |((Algebra.norm ℤ x : ℤ) : ℝ)| = ∑ w : InfinitePlace F, w.mult * Real.log (w (x : F)) := by
     rw [hnorm, Real.log_prod (fun w _ => (pow_pos (hpos w) _).ne')]
     simp [Real.log_pow]
   have hsum : finrank ℚ F * c ≤ ∑ w : InfinitePlace F, (w.mult : ℝ) * Real.log (w (x : F)) := by
     rw [← InfinitePlace.sum_mult_eq, Nat.cast_sum, Finset.sum_mul]
     exact Finset.sum_le_sum fun w _ => mul_le_mul_of_nonneg_left (hc w) (Nat.cast_nonneg _)
   have key := (hL F x x hx hx).2.2.2.2
-  rw [differentiableOnEqExp] at key
+  rw [argumentInProof_397] at key
   nlinarith
 
 theorem hcoefHlead : ∀ (_ : NumberFieldLogCondition_3) (_ : NumberFieldNormFinrankCondition) (_ : NumberFieldMvPolynomialCondition_66) (_ : NumberFieldLogCondition_6)
@@ -56,10 +56,10 @@ theorem hcoefHlead : ∀ (_ : NumberFieldLogCondition_3) (_ : NumberFieldNormFin
     have hxF : (x : F) ≠ 0 := w.pos_iff.mp (lt_of_lt_of_le one_pos (hw w).1)
     exact fun h => hxF (by rw [h]; exact_mod_cast rfl)
   have finsuppSingle_54 : ψ ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => pow_ne_zero _ (hu0 i)
-  have hConstantCoeffEqZero : x ^ K * ψ ≠ 0 := mul_ne_zero (pow_ne_zero _ hx0) finsuppSingle_54
+  have argumentInProof_407 : x ^ K * ψ ≠ 0 := mul_ne_zero (pow_ne_zero _ hx0) finsuppSingle_54
   have hPowIdentity_44 : ∀ w : InfinitePlace F, 1 ≤ w ((x ^ K * ψ : 𝓞 F) : F) := fun w =>
     oneLeProd_5 x u K _ w (hw w).1 fun i => hwu w i
-  obtain ⟨ζ', ρ', hsplit, hHsplit, hHsplit_2⟩ := hS F β ζ s₀ (x ^ K * ψ) hMulIdentity_44 hConstantCoeffEqZero hPowIdentity_44
+  obtain ⟨ζ', ρ', hsplit, hHsplit, hHsplit_2⟩ := hS F β ζ s₀ (x ^ K * ψ) hMulIdentity_44 argumentInProof_407 hPowIdentity_44
   obtain ⟨s', t', M, hrootsInProof_8, hM0Impl, hMDivisibility_2, hlt', hAddIdentity_26⟩ := hB F x y hx0 (fun w => (hw w).1) hnorm
   have hLogIdentity_8 : AbcStatement.ht ((a : F) / b) - Real.log (2 * (finrank ℚ F + q + 1)) ≤ normFinrank x :=
     cLeNormFinrank hL x hx0 _ fun w => (hw w).2
@@ -73,7 +73,7 @@ theorem hcoefHlead : ∀ (_ : NumberFieldLogCondition_3) (_ : NumberFieldNormFin
       shift := hj
       lead := hlead
       iffBasicOpen := hY
-      ne := ⟨hs₀, hn₀, hM0Impl, hx0, hConstantCoeffEqZero⟩
+      ne := ⟨hs₀, hn₀, hM0Impl, hx0, argumentInProof_407⟩
       coeff := hSubringClosure
       const := ⟨hInfinitePlace_25, hInfinitePlace_27, hMDivisibility_2⟩
       value := hLLeY

@@ -183,16 +183,16 @@ theorem finrankZModMem (h : BotStepLinesCases Q B x) : ∀ d ∈ B, d ≠ 0 → 
     linarith [valueNonneg_95 Q hw0 ht0Impl]
   obtain ⟨w', hNotLeIffExists_3, hwt⟩ := SetLike.not_le_iff_exists.1 hle
   obtain ⟨φ, -, hφ, hφt⟩ := isHomogeneousIffClosure hwt
-  have hConstantCoeffEqZero : φ w' ≠ 0 := hφ ▸ one_ne_zero
-  have hsup := linearMapEqB hNotLeIffExists_3 hConstantCoeffEqZero
+  have argumentInProof_407 : φ w' ≠ 0 := hφ ▸ one_ne_zero
+  have hsup := linearMapEqB hNotLeIffExists_3 argumentInProof_407
   set D := B ⊓ LinearMap.ker φ
   have : FiniteDimensional (ZMod p) D := Submodule.finiteDimensional_of_le inf_le_left
-  have hDerivativeEqPos : w' ∉ D := fun hm => hConstantCoeffEqZero (mem_inf.1 hm).2
+  have hDerivativeEqPos : w' ∉ D := fun hm => argumentInProof_407 (mem_inf.1 hm).2
   have rationalInProof_3 : v ∉ D := fun hm => hvImpl (mem_inf.1 hm).1
   obtain ⟨z, hz⟩ := cardNeZero Q D
   rw [xEqY_62 hQ h (ih _ hlt h rfl) (hsup ▸ hz.step hDerivativeEqPos), hz.swap hQ hDerivativeEqPos (by rwa [hsup])]
   refine expLeS w' _ (dNeZero hDerivativeEqPos) (ih _ ?_ (hz.step rationalInProof_3) rfl _ ?_ hw0)
-  · rw [← Nat.cast_lt (α := ℝ), finrankIdentity_9 rationalInProof_3, ← finrankIdentity_14 hNotLeIffExists_3 hConstantCoeffEqZero]
+  · rw [← Nat.cast_lt (α := ℝ), finrankIdentity_9 rationalInProof_3, ← finrankIdentity_14 hNotLeIffExists_3 argumentInProof_407]
     exact_mod_cast hlt
   · exact add_mem (mem_sup_left (smul_mem _ _ (mem_span_singleton_self v)))
       (mem_sup_right (mem_inf.2 ⟨ht, hφt t (mem_span_singleton_self t)⟩))

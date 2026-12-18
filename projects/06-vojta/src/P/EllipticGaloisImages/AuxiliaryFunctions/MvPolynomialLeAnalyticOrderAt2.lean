@@ -78,12 +78,12 @@ theorem normEqModularForm (k : Fin 2) (ψ : matrixZMod_2 p) :
         push_cast
         ring
   obtain ⟨l, hl⟩ := hD
-  have hValueNeZero_18 : ω ≠ 0 := by
+  have argumentInProof_431 : ω ≠ 0 := by
     rintro rfl
     simp [hp0.ne'] at hω
   rw [he]
   exact ⟨ω, Complex.norm_eq_one_of_pow_eq_one hω hp0.ne', by
-    simpa [div_eq_mul_inv] using (modularFormGt_5 b ha hd hValueNeZero_18 hl).mul hΔ.fderivIdentity⟩
+    simpa [div_eq_mul_inv] using (modularFormGt_5 b ha hd argumentInProof_431 hl).mul hΔ.fderivIdentity⟩
 
 theorem normLePow_8 (k : Fin 2) (c : matrixZMod_3 p) (N₀ : ℕ) (ψ : CardZModCondition p) :
     ∃ L, ‖L‖ ≤ p ^ (12 * (10 ^ 6 * N₀)) ∧ ContinuousOnClosedBallCondition p (qParamInProof k c ψ N₀) L := by
@@ -121,8 +121,8 @@ private theorem normLeB_5 (H : DetModularGroupCondition t N₀ m₀ c F) (hψ : 
     rw [norm_neg, hynImpl]
     exact (mul_le_of_le_one_right (by positivity) (pow_le_one₀ (norm_nonneg _) l₂)).trans
       ((pow_le_of_le_one (norm_nonneg _) (by linarith) (by omega)).trans l₁)
-  have differentiableOnEqExp := Complex.norm_log_one_add_half_le_self finsuppSingle_53
-  rw [norm_neg, ← sub_eq_add_neg, hynImpl] at differentiableOnEqExp
+  have argumentInProof_397 := Complex.norm_log_one_add_half_le_self finsuppSingle_53
+  rw [norm_neg, ← sub_eq_add_neg, hynImpl] at argumentInProof_397
   have hsq : √((((-(((i + 1 : ℕ) : ℤ) * -(((j + 1 : ℕ) : ℤ)))) : ℤ) : ℝ)) ≤
       ((i + 1 : ℕ) : ℝ) + ((j + 1 : ℕ) : ℝ) := by
     rw [Real.sqrt_le_left (by positivity)]

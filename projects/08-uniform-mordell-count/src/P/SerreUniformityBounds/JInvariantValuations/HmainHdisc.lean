@@ -57,7 +57,7 @@ private theorem xLePow_37 (c γ : ℕ) (x : ℝ) (hx : 1 ≤ x)
     nlinarith
   have hn : (0 : ℝ) < 42 * γ := by positivity
   have hLogNonneg : 0 ≤ log x := Real.log_nonneg hx
-  have differentiableOnEqExp : log x ≤ 42 * γ * x ^ (1 / (42 * γ : ℝ)) := by
+  have argumentInProof_397 : log x ≤ 42 * γ * x ^ (1 / (42 * γ : ℝ)) := by
     have := Real.log_le_rpow_div (by linarith : (0 : ℝ) ≤ x)
       (by positivity : (0 : ℝ) < 1 / (42 * γ))
     rwa [div_div_eq_mul_div, div_one, mul_comm] at this
@@ -155,7 +155,7 @@ private theorem logBound_373 (n : ℕ) (hn : 1 ≤ n) : log n ≤ Nat.log 2 n + 
     rw [← Real.log_pow]
     exact Real.log_lt_log hn0Impl (by exact_mod_cast hlt)
   have hl2Impl := Real.log_two_lt_d9
-  have hAlgebraMapNeZero : 0 < log 2 := Real.log_pos (by norm_num)
+  have argumentInProof_405 : 0 < log 2 := Real.log_pos (by norm_num)
   push_cast at h1
   have : ((Nat.log 2 n : ℝ) + 1) * log 2 ≤ (Nat.log 2 n : ℝ) + 1 := by
     have : (0 : ℝ) ≤ Nat.log 2 n + 1 := by positivity
@@ -200,7 +200,7 @@ private theorem pLeFinrank_2 (hS : NumberFieldWeierstrassCurveCondition_26) (c �
   have hD1 : 1 ≤ D := Nat.one_le_iff_ne_zero.mpr (by simpa [denInProof_12] using discr_ne_zero F)
   have hDiscrIdentity : |(discr F : ℝ)| = (D : ℝ) := by
     rw [denInProof_12, Nat.cast_natAbs, Int.cast_abs]
-  have differentiableOnEqExp := logBound_373 D hD1
+  have argumentInProof_397 := logBound_373 D hD1
   rw [hDiscrIdentity, abs_of_nonneg (Nat.cast_nonneg _)] at hRealEqTrue
   have hmono : (c : ℝ) * (2 * (d + 100 * (A d : ℝ) * (1 + log D))) ^ γ ≤
       c * (2 * (d + 100 * (A d : ℝ) * (2 + Nat.log 2 D))) ^ γ := by
@@ -219,14 +219,14 @@ public theorem hmainHdisc : RelativeInequalityAtCondition_4 := by
   intro hS fullCondition_67 c γ A hc hγ hE hA
   have hmainImpl : NumberFieldWeierstrassCurveCondition_4 (fun d D => explicitInequalities_3 c γ d (A d) D) := by
     intro F _ _ W p hΔ hValueNonneg_31 hp hlt hdisc
-    have memComplSingletonIff : 20 ≤ p := by
+    have argumentInProof_436 : 20 ≤ p := by
       have : 20 ≤ explicitInequalities_3 c γ (finrank ℚ F) (A (finrank ℚ F)) (discr F).natAbs := by
         have h3 := leTransLe_3
         unfold explicitInequalities_3
         generalize corollariesInProof_38 = T at h3 ⊢
         omega
       exact le_of_lt (lt_of_le_of_lt this hlt)
-    refine fullCondition_67 F W p hΔ hp memComplSingletonIff hdisc ?_
+    refine fullCondition_67 F W p hΔ hp argumentInProof_436 hdisc ?_
     by_contra hbig
     have := pLeFinrank_2 hS c γ A hc hγ hE hA F W p hΔ hValueNonneg_31 hp hbig
     exact absurd hlt (not_lt.mpr this)

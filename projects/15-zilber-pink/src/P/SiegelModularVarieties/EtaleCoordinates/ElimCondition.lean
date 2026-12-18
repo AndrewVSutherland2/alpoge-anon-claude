@@ -92,13 +92,13 @@ private lemma castSuccEqLast {E ι d : Type} [Fintype ι] (D : Set E) (f : E →
 theorem elimCondition_2 : ElimCondition_3 := by
   intro E ι _ D f
   refine ⟨fun hD => ?_, fun d a ha => castSuccEqLast D f a ha⟩
-  obtain ⟨finsuppStrictBound, hw0⟩ := hD
+  obtain ⟨argumentInProof_399, hw0⟩ := hD
   have ha : MvPolynomialEvalCondition_14 D (fun (_ : E) (x : Empty) => x.elim) := by
     intro P hP
     apply (MvPolynomial.aeval_injective_iff_of_isEmpty (R := ℂ)
       (f := fun x : Empty => x.elim)).2 (algebraMap ℂ ℂ).injective
     rw [map_zero]
-    exact hP finsuppStrictBound hw0
+    exact hP argumentInProof_399 hw0
   obtain ⟨s, hind, halg⟩ := castSuccEqLast D f _ ha
   refine ⟨s, injectiveSurjInv (Sum.elim (fun x : Empty => x.elim) id)
     (fun i => ⟨Sum.inr i, rfl⟩) (fun w o => ?_) hind,

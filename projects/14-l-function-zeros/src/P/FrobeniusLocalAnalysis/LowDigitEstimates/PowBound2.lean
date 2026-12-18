@@ -224,8 +224,8 @@ theorem powBoundInProof_763 (hH : GaloisPrimeEstimates.NeZeroMeasurableCondition
     obtain ⟨Y₂, hPowBound_84, h3⟩ := hD E hWittVectorGt m r₁ r₂ F F' t₂ q₁ (fun _ => Q) Y₁ hAddIdentity_25 hSet hMemSum hSqrtEqSqrtLeSqrt_2 hCoeffMemExpBound_2
     refine ⟨_, ⟨ν, inferInstance, inferInstance, t₂, Y₂, hRangeEqInfinitePlace, hPowBound_84, rfl⟩, ?_⟩
     linarith
-  have hConstantCoeffEqZero : φ 0 = 0 := sub_self _
-  have hscImpl := ArtinLSeries.NsmulSingletonConsAddTheory.powBoundInProof_634 r₁ r₂ n (3 * (E.Z ^ k)⁻¹) (by positivity) φ hConstantCoeffEqZero haddImpl hrem hswap
+  have argumentInProof_407 : φ 0 = 0 := sub_self _
+  have hscImpl := ArtinLSeries.NsmulSingletonConsAddTheory.powBoundInProof_634 r₁ r₂ n (3 * (E.Z ^ k)⁻¹) (by positivity) φ argumentInProof_407 haddImpl hrem hswap
   have hRangeEqSumNonneg : (∑ _z : ι, ({(r₁, r₂)} : Multiset (ℕ × ℕ))) = n • {(r₁, r₂)} := by
     rw [Finset.sum_const, Finset.card_univ, hcard]
   have hFn : ArtinLSeries.NsmulSingletonConsAddTheory.SignIdentityWittVectorCondition r₁ r₂ (n + r₂ + 1) (n • {(r₁, r₂)}) := by

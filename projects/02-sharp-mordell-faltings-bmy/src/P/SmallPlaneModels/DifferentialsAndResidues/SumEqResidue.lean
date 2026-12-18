@@ -151,16 +151,16 @@ private theorem valuationSubringEqZero_10 {x : F} (hx : CoeffSubfieldCondition k
     intro q hq p
     by_cases hq0Impl : q.natDegree = 0
     · exact ih q (by omega) p
-    have hConstantCoeffEqZero_2 : q ≠ 0 := by
+    have argumentInProof_408 : q ≠ 0 := by
       rintro rfl
       exact hq0Impl natDegree_zero
     obtain ⟨c, hc⟩ := IsAlgClosed.exists_root q fun h => hq0Impl (natDegree_eq_of_degree_eq_some h)
-    obtain ⟨R, hMulLeM, hPrimeNatAbs⟩ := exists_eq_pow_rootMultiplicity_mul_and_not_dvd q hConstantCoeffEqZero_2 c
-    have hm : 0 < rootMultiplicity c q := (rootMultiplicity_pos hConstantCoeffEqZero_2).2 hc
+    obtain ⟨R, hMulLeM, hPrimeNatAbs⟩ := exists_eq_pow_rootMultiplicity_mul_and_not_dvd q argumentInProof_408 c
+    have hm : 0 < rootMultiplicity c q := (rootMultiplicity_pos argumentInProof_408).2 hc
     have hR0Impl : R ≠ 0 := by
       rintro rfl
       rw [mul_zero] at hMulLeM
-      exact hConstantCoeffEqZero_2 hMulLeM
+      exact argumentInProof_408 hMulLeM
     have hDegreeLeMul : R.natDegree ≤ n := by
       have hdegImpl := congrArg natDegree hMulLeM
       rw [natDegree_mul (pow_ne_zero _ (X_sub_C_ne_zero c)) hR0Impl, natDegree_pow,

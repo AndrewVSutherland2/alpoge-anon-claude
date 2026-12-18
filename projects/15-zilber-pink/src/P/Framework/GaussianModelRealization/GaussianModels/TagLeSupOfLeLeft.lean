@@ -209,7 +209,7 @@ theorem subMembershipIdentity_15 (hs : r.LocSubmoduleCondition_2) (hm : TagMatri
 end join
 
 omit [Fintype ι] in
-theorem tagEqSubMembership (h : ℝ) (a : ι → C) : Tag.existsCharZeroIsAlgClosed ∘ subMembership h a = subMembership (-h) a := rfl
+theorem tagEqSubMembership (h : ℝ) (a : ι → C) : Tag.neg ∘ subMembership h a = subMembership (-h) a := rfl
 
 theorem subMembershipIdentity_28 (r : CardMonoCondition C R) (b : κ → C) (a : ι → R) (m : Matrix κ ι ℚ) :
     r.matrixGeneralLinearGroup.N (subMembership 0 b) (subMembership 0 a) m = r.N (subMembership 0 a) (subMembership 0 b) m.transpose := by
@@ -220,7 +220,7 @@ theorem TagMatrixCondition_5.matrixGeneralLinearGroup (h : TagMatrixCondition_5 
   intros
   simp only [PreorderMatrixColTagData.tagIdentity, ← Matrix.kroneckerMap_transpose]
   rw [← h]
-  congr 1 <;> funext x <;> simp [Tag.existsCharZeroIsAlgClosed, Tag.mul, add_comm]
+  congr 1 <;> funext x <;> simp [Tag.neg, Tag.mul, add_comm]
 
 theorem ElimMatrixCondition_2.matrixGeneralLinearGroup {r : CardMonoCondition C R} {c₀ : C} {r₀ : R} {b : κ → R} {v : Matrix κ μ ℚ}
     (h : ElimMatrixCondition_2 r c₀ r₀ b v) : ElimMatrixCondition_3 r.matrixGeneralLinearGroup r₀ c₀ b v.transpose := by
@@ -230,7 +230,7 @@ theorem ElimMatrixCondition_2.matrixGeneralLinearGroup {r : CardMonoCondition C 
 theorem tagElim {r : CardMonoCondition C R} {τ t₀ : R} (h : r.TagMatrixCondition_2 τ t₀) : r.matrixGeneralLinearGroup.TagMatrixCondition τ t₀ := by
   intro ι κ _ _ b a m t
   simp only [PreorderMatrixColTagData.tagIdentity]
-  convert h (Tag.existsCharZeroIsAlgClosed ∘ a) (Tag.existsCharZeroIsAlgClosed ∘ b) m.transpose (-t) using 2 <;> funext o <;> cases o <;> rfl
+  convert h (Tag.neg ∘ a) (Tag.neg ∘ b) m.transpose (-t) using 2 <;> funext o <;> cases o <;> rfl
 
 theorem subMembershipIdentity_11 {c₀ : C} {r₀ : R} {tagInProof_10 : C'} {r₀' : R'} {b : κ → R} {b' : κ' → R'}
     {p : Matrix κ μ ℚ} {p' : Matrix κ' μ' ℚ} (hs : r.LocSubmoduleCondition_2) (hm : TagMatrixCondition_5 r₁ r₂ r)

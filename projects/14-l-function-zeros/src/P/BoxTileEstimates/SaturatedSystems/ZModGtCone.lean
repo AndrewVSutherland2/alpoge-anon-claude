@@ -114,14 +114,14 @@ theorem eqvCore {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n : ℕ) (ϖ : ℝ�
   · simp only [coreInProof, dif_neg h]
     exact valueEqZero_4 γ
 
-theorem zModGtCone {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n m : ℕ) (hmn : m ≤ n) (g : TendstoFinsetSumCondition) (i₀ kl hMap : ℕ) (P : Nat.Primes) :
+theorem zModGtCone {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n m : ℕ) (hmn : m ≤ n) (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 : ℕ) (P : Nat.Primes) :
     Eqv (fun E : MixedSampleSpace → Unit × Fin (m + 1) → ZMod ((P : ℕ) ^ n) => if h : 7 ≤ (P : ℕ) then
-      ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h) n (fun i => (5 * m : ℝ≥0) • CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl hMap ((0 : Fin 1), i))
+      ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h) n (fun i => (5 * m : ℝ≥0) • CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl argumentInProof_413 ((0 : Fin 1), i))
         (fun o i => E o ((), i)) else (0 : (w.core P).W'.M.F)) := by
   intro γ E hE
   by_cases h : 7 ≤ (P : ℕ)
   · simp only [dif_pos h]
-    exact (ZeroFreeHalfPlane.Cone.spanIdentityEqv (w.sys P h) fun i => measurableCondition_2 (unfoldMeasurableSum g hmn i₀ kl hMap _) _).eqv γ _
+    exact (ZeroFreeHalfPlane.Cone.spanIdentityEqv (w.sys P h) fun i => measurableCondition_2 (unfoldMeasurableSum g hmn i₀ kl argumentInProof_413 _) _).eqv γ _
       (addGt_34 hE)
   · simp only [dif_neg h]
     exact valueEqZero_4 γ

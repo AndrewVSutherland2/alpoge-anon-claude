@@ -99,10 +99,10 @@ theorem submoduleEqMul_8 {k K : Type} [Field k] [Field K] [Algebra k K] {j : K �
       ⟨fun hf P hP hz => hf P hP (hy P hP hz), fun hf P hP hyP => hf P hP ⟨y, hyP, by omega⟩⟩
     rw [hoff]
     refine and_congr_right fun hf => ?_
-    rcases eq_or_ne f 0 with rfl | rEqZero
+    rcases eq_or_ne f 0 with rfl | argumentInProof_438
     · simp
     have key : (∀ i < -((n * m : ℕ) : ℤ), (j f).coeff i = 0) ↔ 0 ≤ (j (f / y ^ m)).order := by
-      rw [← HahnSeries.le_order_iff_forall ((map_ne_zero j).2 rEqZero), orderIdentity_19 j rEqZero hy0, hn]
+      rw [← HahnSeries.le_order_iff_forall ((map_ne_zero j).2 argumentInProof_438), orderIdentity_19 j argumentInProof_438 hy0, hn]
       push_cast
       constructor <;> intro H <;> linarith
     rw [key]

@@ -6,7 +6,7 @@ namespace Arithmetic.SubIffFamCondition_2
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.Ultralimits.BoundedDegreeCondition RadialMetricAction E E.LeFloorIffPrimesTheory E.DenseGeometryEstimates
 
 theorem containsSpecialLinearMax_2 {n : ℕ} {J t : ℝ} (hT : 10 ^ 6 * ((maxInProof_2 2000 n : ℝ) + 1) ^ 3 ≤ t) (hJImpl : t ^ maxInProof_36 n ≤ J)
-    (differentiableOnEqExp : Real.log J ≤ t) : IsAdmissibleScale n (maxInProof_24 n) (maxInProof_24 n * maxInProof_23 n) 2000 J t := by
+    (argumentInProof_397 : Real.log J ≤ t) : IsAdmissibleScale n (maxInProof_24 n) (maxInProof_24 n * maxInProof_23 n) 2000 J t := by
   have m0 : (0 : ℝ) ≤ maxInProof_2 2000 n := Nat.cast_nonneg _
   have m1 : (n : ℝ) ≤ maxInProof_2 2000 n := Nat.cast_le.2 (le_trans (le_max_left n 10) (le_max_left _ _))
   have prodEqMul : 2000 ≤ maxInProof_2 2000 n := le_max_right _ _
@@ -22,16 +22,16 @@ theorem containsSpecialLinearMax_2 {n : ℕ} {J t : ℝ} (hT : 10 ^ 6 * ((maxInP
           le_mul_of_one_le_right (Nat.cast_nonneg _) one
       _ = Real.log (t ^ (maxInProof_24 n * maxInProof_23 n)) := (Real.log_pow _ _).symm
       _ ≤ Real.log J := Real.log_le_log (by positivity) hC
-      _ ≤ t := differentiableOnEqExp
-  exact ⟨differentiableOnEqExp, by linarith, by unfold maxInProof_24; omega, ⟨MvPolynomialTotalDegreeCondition, by linarith, by nlinarith⟩, hC,
+      _ ≤ t := argumentInProof_397
+  exact ⟨argumentInProof_397, by linarith, by unfold maxInProof_24; omega, ⟨MvPolynomialTotalDegreeCondition, by linarith, by nlinarith⟩, hC,
     finrankEqSubmodule _ (by unfold maxInProof_36; omega)⟩
 
 theorem arithmeticInProof_12 : PrimeFamilyOfScaleRegimeBound := by
-  intro hL A d hc n J t 𝔖 hn hT hJImpl differentiableOnEqExp h𝔖 card
-  have hB := containsSpecialLinearMax_2 hT hJImpl differentiableOnEqExp
+  intro hL A d hc n J t 𝔖 hn hT hJImpl argumentInProof_397 h𝔖 card
+  have hB := containsSpecialLinearMax_2 hT hJImpl argumentInProof_397
   have hTBound_5 : (20 : ℝ) ≤ t := by linarith [hB.hLe_6.2.1, Nat.cast_nonneg (α := ℝ) n]
   have finrankEqSubmodule : ∀ k ≤ maxInProof_36 n, t ^ k ≤ J := fun k hk => (pow_le_pow_right₀ (by linarith) hk).trans hJImpl
-  have lifts := hL d hc n J t hn hT hB.hPowLeJ_2 differentiableOnEqExp
+  have lifts := hL d hc n J t hn hT hB.hPowLeJ_2 argumentInProof_397
   have small : 3 * LeFloorIffPrimesTheory.subringMembership t < 1 - 1 / 2 := by
     have : LeFloorIffPrimesTheory.subringMembership t ≤ (20 : ℝ)⁻¹ ^ 2 := pow_le_pow_left₀ (by positivity) (inv_anti₀ (by norm_num) hTBound_5) 2
     linarith

@@ -74,7 +74,7 @@ theorem connectedComponentInMembership : (0 : MatrixMvPolynomialCondition D.n �
 theorem submoduleMatrixMembership_8 {𝔱} (ρ : SubmoduleMatrixCondition D 𝔱) (h : y ∈ D.X) {x} (a : x ∈ connectedComponentIn (submoduleInProof D ℝ) 0) : submoduleMatrix_23 D x *ᵥ y ∈ D.X :=
   have s := connectedComponentIn_subset (submoduleInProof D ℝ) 0
   (connectedComponentIn_eq h).ge ((isPreconnected_connectedComponentIn.image _ ((continuousOnGtSubmoduleMatrix y).mono s)).subset_connectedComponentIn
-    (F := pts D.L) ⟨0, connectedComponentInMembership, by simp [submoduleMatrix_23, valueEqZero]⟩ (image_subset_iff.2 fun x b => MvPolynomialIsHomogeneousCondition.pts (submoduleMatrix_78 ρ Complex.ofRealHom (s b)) (submoduleMatrixEqOne (s b))
+    (F := periodPoints D.L) ⟨0, connectedComponentInMembership, by simp [submoduleMatrix_23, valueEqZero]⟩ (image_subset_iff.2 fun x b => MvPolynomialIsHomogeneousCondition.mulVec_mem_periodPoints (submoduleMatrix_78 ρ Complex.ofRealHom (s b)) (submoduleMatrixEqOne (s b))
       (connectedComponentIn_subset _ _ h)) ⟨x, a, rfl⟩)
 theorem connectedComponentInMembership_7 {x} (a : x ∈ connectedComponentIn (submoduleInProof D ℝ) 0) : -x ∈ connectedComponentIn (submoduleInProof D ℝ) 0 :=
   (isPreconnected_connectedComponentIn.image _ continuous_neg.continuousOn).subset_connectedComponentIn (F := submoduleInProof D ℝ)

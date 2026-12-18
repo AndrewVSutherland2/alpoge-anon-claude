@@ -28,7 +28,7 @@ theorem hrestInrSubmodule : SymSubmoduleCondition := by
     exact ((Matrix.isUnit_iff_isUnit_det _).1
       (Matrix.linearIndependent_cols_iff_isUnit.1 hcols)).ne_zero
   · exfalso
-    obtain ⟨f, rEqZero, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hs)
+    obtain ⟨f, argumentInProof_438, hf⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hs)
     have han : AnalyticOnNhd ℂ (fun y : nonUnitalSubalgebra g → ℂ => f (inrSubmodule (sym v) y)) Set.univ := by
       intro y _
       have hw : AnalyticAt ℂ (fun y : nonUnitalSubalgebra g → ℂ => inrSubmodule (sym v) y) y := by
@@ -38,7 +38,7 @@ theorem hrestInrSubmodule : SymSubmoduleCondition := by
     have hzeroImpl := hd (nonUnitalSubalgebra g) _ han fun y => by
       exact hf (Submodule.subset_span ⟨y, rfl⟩)
     obtain ⟨t, ht⟩ : ∃ t, f t ≠ 0 := by
-      obtain ⟨t, ht⟩ := DFunLike.ne_iff.1 rEqZero
+      obtain ⟨t, ht⟩ := DFunLike.ne_iff.1 argumentInProof_438
       exact ⟨t, ht⟩
     let y₁ : nonUnitalSubalgebra g → ℂ := fun i => (y₀ i : ℂ)
     obtain ⟨κ, hκ, hshift⟩ := (hrestImpl v hvImpl y₁).2.2.2 t

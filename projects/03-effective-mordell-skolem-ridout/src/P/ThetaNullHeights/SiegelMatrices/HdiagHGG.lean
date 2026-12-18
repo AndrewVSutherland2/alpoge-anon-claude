@@ -57,7 +57,7 @@ private theorem valuationCondition_6 {𝒞 : Cone} {g : ℕ} {𝓗 : ConeFintype
     h.submoduleInProof_202.trans (by linarith), fun D hD Ψ hΨ hh => le_trans (by linarith) (h.positive D hD Ψ hΨ hh),
     h.crossProductInProof.trans (by linarith), h.discriminant.trans (mul_le_mul_of_nonneg_right hs' hy)⟩
 
-private theorem logBound_5 {G : ℕ → ℕ} (hG : V.EffectiveForm.ValuationCondition G) {g n M d s : ℕ} (hs : s ≤ G (g + M + G (g + M))) :
+private theorem logBound_5 {G : ℕ → ℕ} (hG : V.EffectiveForm.IsGrowthFunction G) {g n M d s : ℕ} (hs : s ≤ G (g + M + G (g + M))) :
     G (G (s + powLeAdd g n + d) + G s + n) ≤ G^[11] (g + n + M + d) := by
   have hB : g + n + M + d + 2 ≤ G^[1] (g + n + M + d) := by
     rw [Function.iterate_one]; exact hG.addBound_4 _
@@ -67,23 +67,23 @@ private theorem logBound_5 {G : ℕ → ℕ} (hG : V.EffectiveForm.ValuationCond
   have hg1 : g + 1 ≤ G^[1] (g + n + M + d) := by omega
   have hn1 : n + 1 ≤ G^[1] (g + n + M + d) := by omega
   have h1 : G (g + M) ≤ G^[1] (g + n + M + d) := hG.powBoundInProof_4 h0
-  have h2 : g + M + G (g + M) ≤ G^[2] (g + n + M + d) := hG.add_memInProof (hG.up h0 (by norm_num)) h1
+  have h2 : g + M + G (g + M) ≤ G^[2] (g + n + M + d) := hG.add_le_iterate_succ (hG.up h0 (by norm_num)) h1
   have h3 : s ≤ G^[3] (g + n + M + d) := hs.trans (hG.powBoundInProof_4 h2)
   have hmarkedImpl : 100 ≤ G^[3] (g + n + M + d) := hG.up ((by norm_num : 100 ≤ 1000).trans (hG.powBoundInProof_7 _)) (by norm_num)
   have hsq : (g + 1) ^ 2 ≤ G^[3] (g + n + M + d) := by
-    rw [sq]; exact hG.mulLeMax (i := 2) (hG.up hg1 (by norm_num)) (hG.up hg1 (by norm_num))
-  have h4 : 100 * (g + 1) ^ 2 ≤ G^[4] (g + n + M + d) := hG.mulLeMax (i := 3) hmarkedImpl hsq
-  have hN : powLeAdd g n ≤ G^[5] (g + n + M + d) := hG.mulLeMax (i := 4) h4 (hG.up hn1 (by norm_num))
-  have h6Impl : s + powLeAdd g n ≤ G^[6] (g + n + M + d) := hG.add_memInProof (i := 5) (hG.up h3 (by norm_num)) hN
-  have h7 : s + powLeAdd g n + d ≤ G^[7] (g + n + M + d) := hG.add_memInProof (i := 6) h6Impl (hG.up hd (by norm_num))
+    rw [sq]; exact hG.mul_le_iterate_succ (i := 2) (hG.up hg1 (by norm_num)) (hG.up hg1 (by norm_num))
+  have h4 : 100 * (g + 1) ^ 2 ≤ G^[4] (g + n + M + d) := hG.mul_le_iterate_succ (i := 3) hmarkedImpl hsq
+  have hN : powLeAdd g n ≤ G^[5] (g + n + M + d) := hG.mul_le_iterate_succ (i := 4) h4 (hG.up hn1 (by norm_num))
+  have h6Impl : s + powLeAdd g n ≤ G^[6] (g + n + M + d) := hG.add_le_iterate_succ (i := 5) (hG.up h3 (by norm_num)) hN
+  have h7 : s + powLeAdd g n + d ≤ G^[7] (g + n + M + d) := hG.add_le_iterate_succ (i := 6) h6Impl (hG.up hd (by norm_num))
   have h8Impl : G (s + powLeAdd g n + d) ≤ G^[8] (g + n + M + d) := hG.powBoundInProof_4 h7
   have h4Impl : G s ≤ G^[4] (g + n + M + d) := hG.powBoundInProof_4 h3
-  have h9Impl : G (s + powLeAdd g n + d) + G s ≤ G^[9] (g + n + M + d) := hG.add_memInProof (i := 8) h8Impl (hG.up h4Impl (by norm_num))
+  have h9Impl : G (s + powLeAdd g n + d) + G s ≤ G^[9] (g + n + M + d) := hG.add_le_iterate_succ (i := 8) h8Impl (hG.up h4Impl (by norm_num))
   have h10Impl : G (s + powLeAdd g n + d) + G s + n ≤ G^[10] (g + n + M + d) :=
-    hG.add_memInProof (i := 9) h9Impl (hG.up hn (by norm_num))
+    hG.add_le_iterate_succ (i := 9) h9Impl (hG.up hn (by norm_num))
   exact hG.powBoundInProof_4 h10Impl
 
-private theorem logHeightLeLog (hL : ModelConditionCondition) {M₁ : ℕ → ℕ} {M₂ : ℕ → ℕ → ℕ} {G : ℕ → ℕ} (hG : V.EffectiveForm.ValuationCondition G)
+private theorem logHeightLeLog (hL : ModelConditionCondition) {M₁ : ℕ → ℕ} {M₂ : ℕ → ℕ → ℕ} {G : ℕ → ℕ} (hG : V.EffectiveForm.IsGrowthFunction G)
     (hC : ArithmeticAbelianHeightsCondition_130 G M₁) (hR : ArithmeticAbelianHeightsCondition_321 G) (hS : SizedCondition G) (hbelowInProof : ArithmeticAbelianHeightsCondition_381 G)
     (hP : SpaceBallCondition M₂ G) (hA : BelowCondition G) {g n M : ℕ} (hg : 2 ≤ g) (hM : 0 < M)
     (hdvd : M₁ g * M₂ g (powLeAdd g n) ∣ M) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)

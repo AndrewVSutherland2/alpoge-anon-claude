@@ -122,12 +122,12 @@ private lemma mulLeFderiv {u : ℂ → ℝ} {ρ α C ε : ℝ} (hρ : 0 < ρ)
   have hs0 : 0 < s := lt_min hIooIdentity_3.1 (Real.exp_pos _)
   have hsr : s ≤ r₀ := min_le_left _ _
   have hsmImpl : s ∈ Ioo 0 δ := ⟨hs0, hsr.trans_lt hIooIdentity_3.2⟩
-  have differentiableOnEqExp : Real.log s ≤ (G - 2 * π * C) / ε - 1 :=
+  have argumentInProof_397 : Real.log s ≤ (G - 2 * π * C) / ε - 1 :=
     (Real.log_le_log hs0 (min_le_right _ _)).trans (Real.log_exp _).le
   have hDetEqBy : G ≤ M s - L * Real.log s := hanti hsmImpl hIooIdentity_3 hsr
   have h3 := hLogBound_50 s hsmImpl
   have h4 : ε * Real.log s ≤ G - 2 * π * C - ε := by
-    calc ε * Real.log s ≤ ε * ((G - 2 * π * C) / ε - 1) := mul_le_mul_of_nonneg_left differentiableOnEqExp hε.le
+    calc ε * Real.log s ≤ ε * ((G - 2 * π * C) / ε - 1) := mul_le_mul_of_nonneg_left argumentInProof_397 hε.le
       _ = G - 2 * π * C - ε := by field_simp
   nlinarith
 

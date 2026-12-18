@@ -40,7 +40,7 @@ theorem valueEqZero_1145 {y : MatrixMvPolynomialCondition D.n ℝ} (c : D.Finite
   have algebraMapAddApply : y ∈ submoduleInProof_2 (D.subDep y) := (subDep_2 c.1).2.2
   have differentiableOnIdentity : ∀ b ∈ D.subDep y, ∀ b' ∈ D.subDep y, ad D.L ℚ b *ᵥ b' = 0 := fun b m b' m' =>
     (Submodule.mem_bot ℚ).1 (c.2 ▸ Submodule.subset_span ⟨b, m, b', m', rfl⟩)
-  have z : ∀ b ∈ D.subDep y, b ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b = 0 → b = 0 := fun b m e =>
+  have z : ∀ b ∈ D.subDep y, b ⬝ᵥ killingMatrix D.L ℚ *ᵥ b = 0 → b = 0 := fun b m e =>
     PureShimura.AdelicGaloisAction.hMulEqZero_9.aEqZero_17 (PureShimura.AdelicGaloisAction.hMulEqZero_9.zEqZero_4 c.1 (submoduleEqZero_5 c.2 y algebraMapAddApply _ (submoduleMembership m)) (by
       rw [PureShimura.AdelicGaloisAction.lamNeZero_2, TorCondition.mulVecDotProductEq_3, e, Rat.cast_zero]))
   have s1 : ∀ b ∈ D.subDep y, ∀ x ∈ U, ad D.L ℚ b *ᵥ x = 0 := fun b m x hx => by

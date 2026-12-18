@@ -26,9 +26,9 @@ theorem FinrankIdentityCondition_2 [NumberField L] {ι S J : Type} [Fintype ι] 
     (v.pos b).trans_le (Finite.le_ciSup (fun i => v (x i)) i)
   have k : ∀ v w, IntegralIdentityLogCondition v w → Real.log (⨆ i, v (z i)) ≤ C * Real.log w + ∑ j, e j * Real.log (⨆ s, v (y j s)) := fun v w a => by
     have p := fun j (_ : j ∈ univ) => pow_pos (pos v (y0Impl j)) (e j)
-    have finsuppStrictBound := pow_pos (one_pos.trans_le a.1) C
-    refine (Real.log_le_log (pos v z0) (Real.iSup_le (h v w a) (mul_pos finsuppStrictBound (prod_pos p)).le)).trans_eq ?_
-    simp only [Real.log_mul finsuppStrictBound.ne' (prod_pos p).ne', Real.log_prod fun j a => (p j a).ne', Real.log_pow]
+    have argumentInProof_399 := pow_pos (one_pos.trans_le a.1) C
+    refine (Real.log_le_log (pos v z0) (Real.iSup_le (h v w a) (mul_pos argumentInProof_399 (prod_pos p)).le)).trans_eq ?_
+    simp only [Real.log_mul argumentInProof_399.ne' (prod_pos p).ne', Real.log_prod fun j a => (p j a).ne', Real.log_pow]
   obtain ⟨f, a⟩ := ValuationHeightToolkit.supportEqInfinitePlace z0
   choose f' a' using fun j => ValuationHeightToolkit.supportEqInfinitePlace (y0Impl j)
   obtain ⟨T, hT⟩ := (f.union (Set.finite_iUnion f')).exists_finset_coe

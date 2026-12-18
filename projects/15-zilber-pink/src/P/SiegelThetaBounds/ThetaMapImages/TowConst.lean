@@ -35,7 +35,7 @@ theorem valuationLtPow (tow : ∀ a, ∃ t : Fin G.n → G.K, DepCondition Ψ N 
     (∀ o, val pt (G.ξ o) = o.elim ζ (totalDegreeEqAeval (C.θ 3) c₀ y)) → (∀ ψ ∈ Ψ, val pt ψ ≠ 0) →
     (∀ p ∈ s, p.Prime ∧ ∃ O : ValuationSubring ℂ, O.valuation (p : ℂ) < 1 ∧ (∀ c, totalDegreeEqAeval (C.θ 3) c₀ y c ∈ O) ∧
       ∀ T ∈ C.𝒯 3, O.valuation (∏ c ∈ T, totalDegreeEqAeval (C.θ 3) c₀ y c) < 1) →
-    PostCarrier (submoduleResidueField C ζ m₀ m c (P ^ c) η y v) (P ^ c) (η / P + (P ^ c : ℕ)) s := by
+    CoveredUpToLogMass (submoduleResidueField C ζ m₀ m c (P ^ c) η y v) (P ^ c) (η / P + (P ^ c : ℕ)) s := by
   choose cl hclImpl using addPos (m₀ := m₀) loc hB hH z aevalIff_3 G inlInr_2 e0 hΨ constantCoeffEqAdd x0 n₀ hj E
   obtain ⟨a, a0, ho, -, detIdentity_2⟩ := zeta z.1
   obtain ⟨F, hF⟩ : ∃ F : Finset G.K, ∀ b, b ∈ F ↔ b ∈ insert 0 Ψ ∨ b ∈ Set.range G.ξ :=
@@ -96,12 +96,12 @@ theorem valuationLtPow (tow : ∀ a, ∃ t : Fin G.n → G.K, DepCondition Ψ N 
   have A1 : 0 < gAImpl (A ^ Ψ.card) (d * A * g) P := Nat.succ_pos _
   generalize gAImpl (A ^ Ψ.card) (d * A * g) P = A' at hc b2Impl A1
   let ex : (Ψ → Fin A) → G.K → ℕ := fun a ψ => if h : ψ ∈ Ψ then a ⟨ψ, h⟩ else 0
-  refine (PostCarrier.instLogDetMax_2 (· ∣ M * G.M) (M * G.M).cast_nonneg (by positivity)
+  refine (CoveredUpToLogMass.instLogDetMax_2 (· ∣ M * G.M) (M * G.M).cast_nonneg (by positivity)
     (fun s h => logLeC (Nat.mul_pos M0 G.pos) s fun p b => ⟨(hQ p (h p b).1).1, (h p b).2⟩) fun s₁ _ h₁ =>
-    PostCarrier.instLogDetMax_2 (fun p => ∃ ψ, SubmoduleEvalCondition k₁ (f ψ) A p) (b := (η / P + 1) / 2) (b' := (η / P + 1) / 2) (n := B) (by positivity) (by positivity)
+    CoveredUpToLogMass.instLogDetMax_2 (fun p => ∃ ψ, SubmoduleEvalCondition k₁ (f ψ) A p) (b := (η / P + 1) / 2) (b' := (η / P + 1) / 2) (n := B) (by positivity) (by positivity)
       (fun s h => (valuationIdentity_6 (fun ψ => SubmoduleEvalCondition k₁ (f ψ) A) (fun _ => (d * g : ℕ) * (η + 1) / A) s (fun p b => (h p b).2) fun ψ => logLePow_3 hB A0Impl
         (((hb ψ (.inl (Finset.mem_insert_of_mem ψ.2))).2 k₁ le_rfl _ (hf ψ)).trans (by rw [Nat.cast_mul, mul_assoc]; gcongr))
-        (pairIdentity ψ)).trans (by simpa using b1Impl)) fun s₂ _ h₂ => (PostCarrier.cardInProof_36 (ι := Ψ → Fin A) (n := 1) (b := (d * A * g : ℕ) * (η + 1) / A' + 0)
+        (pairIdentity ψ)).trans (by simpa using b1Impl)) fun s₂ _ h₂ => (CoveredUpToLogMass.cardInProof_36 (ι := Ψ → Fin A) (n := 1) (b := (d * A * g : ℕ) * (η + 1) / A' + 0)
       (fun a => valuationSubringInProof_4 (C.𝒯 3) (totalDegreeEqAeval (C.θ 3) c₀ y) G.M Ψ (val pt) (ex a)) (by positivity) (fun p b => ?_) fun a s ne h => ?_).mono
       (fun _ => id) (by simpa using (by omega : A ^ Ψ.card ≤ B)) (by simpa using b2Impl)).mono (fun _ => id) le_rfl ?_
   · obtain ⟨b, nb⟩ := h₂ p b

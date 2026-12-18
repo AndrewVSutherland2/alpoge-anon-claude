@@ -179,14 +179,14 @@ theorem memNeIff (m : x ∈ T.Ω) : T.submoduleResidueField a (rangeLeStar (T.Γ
     rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, eq_div_iff x0, mul_comm, e, mul_comm]⟩
   exact ⟨γ, s, x, rfl, t⟩
 theorem matrixIdentity_10 [Fintype ι] (c : T.submoduleResidueField a Y) (p : ι → A) (m : ∀ i, p i ∈ T.Ω ∧ p i ∉ Y) (inj : ∀ i j, ∀ γ ∈ T.Γ a, p i = γ • p j → i = j) (w : ℕ)
-    (finsuppStrictBound : 0 < w) : ∃ C, ∃ χ : ι → A → ℂ, ∀ i, χ i ∈ T.F a (w * C) ∧ (∀ y ∈ Y, χ i y = 0) ∧ ∀ j, χ i (p j) = 0 ↔ i ≠ j := by
+    (argumentInProof_399 : 0 < w) : ∃ C, ∃ χ : ι → A → ℂ, ∀ i, χ i ∈ T.F a (w * C) ∧ (∀ y ∈ Y, χ i y = 0) ∧ ∀ j, χ i (p j) = 0 ↔ i ≠ j := by
   choose d hd using fun i => baseMvPolynomial (T.minpolyIdentity a) (W := {p i}) (T.detNeAlgebraMap (𝒞 := insert Y ((fun j => rangeLeStar (T.Γ a) {p j}) '' {j | j ≠ i})) (Set.toFinite _) (by
     rintro _ (rfl | ⟨j, -, rfl⟩); exacts [c, memNeIff (m j).1])).1 (by simpa using (m i).1) fun l => by
     obtain ⟨_, rfl | ⟨j, n, rfl⟩, u⟩ := l rfl
     · exact (m i).2 u
     · obtain ⟨γ, s, _, rfl, t⟩ := u; exact n (inj i j γ s t).symm
   choose χ x1 x2Impl y powBoundInProof_2 powBoundInProof_8 using fun i => hd i (w * Finset.univ.sup d) ((Finset.le_sup (f := d) (Finset.mem_univ i)).trans
-    (Nat.le_mul_of_pos_left _ finsuppStrictBound))
+    (Nat.le_mul_of_pos_left _ argumentInProof_399))
   exact ⟨_, χ, fun i => ⟨mul_left_comm (T.k a) w _ ▸ x1 i, fun y q => x2Impl i y ⟨Y, .inl rfl, q⟩, fun j =>
     ⟨fun z e => powBoundInProof_8 i (by rw [show y i = p i from powBoundInProof_2 i]; exact e ▸ z), fun n => x2Impl i _ ⟨_, .inr ⟨j, n.symm, rfl⟩, bInclusion rfl⟩⟩⟩⟩
 theorem trace [Fintype ι] {ρ : ι → G} (r1 : ∀ q, ρ q ∈ T.Γ a) (r2 : ∀ g ∈ T.Γ a, ∃ q, g * (ρ q)⁻¹ ∈ T.Γ b)

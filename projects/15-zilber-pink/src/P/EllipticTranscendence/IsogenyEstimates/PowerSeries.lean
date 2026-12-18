@@ -329,7 +329,7 @@ end Main
 theorem analyticAtHx (zmultiplesInProof_3 : CharZeroAnalyticAtCondition) (zmultiplesInProof_4 : CharZeroAnalyticAtCondition_2) : CharZeroAnalyticAtCondition_3 := by
   classical
   intro L _ _ _ analyticAtInProof x1 y1Impl h N O h5 hordImpl hU hx hy
-  obtain ⟨hx', hy', -, -, isUnitInProof_124, -, hw, hAlgebraMapNeZero, hpts⟩ := zmultiplesInProof_3 L analyticAtInProof x1 y1Impl h N O h5 hordImpl hU
+  obtain ⟨hx', hy', -, -, isUnitInProof_124, -, hw, argumentInProof_405, hpts⟩ := zmultiplesInProof_3 L analyticAtInProof x1 y1Impl h N O h5 hordImpl hU
   obtain ⟨d, aevalDerivative_7, -, -, hdl, -, listHeightLog, -, hAnalyticAt_10⟩ := zmultiplesInProof_4 L analyticAtInProof x1 y1Impl h N O h5 hordImpl hU hx hy
   have hdu : IsUnit (d (submoduleSubfield_5 O x1 y1Impl hx hy N)) := isUnitInProof_31 O x1 y1Impl hx hy _ hAnalyticAt_10
   refine ⟨isUnitDerivation_4 O x1 y1Impl hx hy N d aevalDerivative_7 hdl hdu hw isUnitInProof_124, ?_⟩
@@ -350,9 +350,9 @@ theorem analyticAtHx (zmultiplesInProof_3 : CharZeroAnalyticAtCondition) (zmulti
   have hul : IsUnit (2 * submoduleSubfield_3 O x1 y1Impl hx hy * (submoduleSubfield_3 O x1 y1Impl hx hy - 1)) := by
     apply isUnitInProof_31
     have ha : IsUnit (isLocalizationLift O x1 y1Impl hx hy (submoduleSubfield_3 O x1 y1Impl hx hy)) :=
-      (O.valuation_eq_one_iff _).2 (by rw [hAlgebraMapNeZero]; exact hU.2.2.1)
+      (O.valuation_eq_one_iff _).2 (by rw [argumentInProof_405]; exact hU.2.2.1)
     have ha1Impl : IsUnit (isLocalizationLift O x1 y1Impl hx hy (submoduleSubfield_3 O x1 y1Impl hx hy) - 1) :=
-      (O.valuation_eq_one_iff _).2 (by push_cast; rw [hAlgebraMapNeZero, Valuation.map_sub_swap]; exact hU.2.2.2)
+      (O.valuation_eq_one_iff _).2 (by push_cast; rw [argumentInProof_405, Valuation.map_sub_swap]; exact hU.2.2.2)
     rw [show (2 : submoduleSubfield O x1 y1Impl hx hy) = ((2 : ℕ) : submoduleSubfield O x1 y1Impl hx hy) by norm_num, map_mul, map_mul, map_sub,
       map_natCast, map_one]
     exact (hIsUnitEqBy_38.mul ha).mul ha1Impl
@@ -378,7 +378,7 @@ theorem analyticAtHx (zmultiplesInProof_3 : CharZeroAnalyticAtCondition) (zmulti
     · show ((Nat.factorial 0 : ℚ)⁻¹) • algebraMap O L (isLocalizationLift O x1 y1Impl hx hy (submoduleSubfield_3 O x1 y1Impl hx hy)) = _
       simp only [Nat.factorial_zero, Nat.cast_one, inv_one, one_smul, map_add, PowerSeries.coeff_C,
         PowerSeries.coeff_X, if_true]
-      rw [show algebraMap O L (isLocalizationLift O x1 y1Impl hx hy (submoduleSubfield_3 O x1 y1Impl hx hy)) = analyticAtInProof from hAlgebraMapNeZero]
+      rw [show algebraMap O L (isLocalizationLift O x1 y1Impl hx hy (submoduleSubfield_3 O x1 y1Impl hx hy)) = analyticAtInProof from argumentInProof_405]
       simp
     · rw [Function.iterate_one, hDl, map_one]
       simp [PowerSeries.coeff_X]
@@ -420,7 +420,7 @@ theorem analyticAtHx (zmultiplesInProof_3 : CharZeroAnalyticAtCondition) (zmulti
       elimGt (α (submoduleSubfield_3 O x1 y1Impl hx hy)) (AddSubgroup.zmultiples (Point.some _ _ hT)) i :=
     elimGtIdentity_3 O x1 y1Impl hx hy α N (by omega) hLaurentSeriesIdentity_2 hu3 hu2 isUnitSubmoduleSubfield hul hT hordT
   have hElimGtIdentity_5 : ∀ i, α0 (submoduleSubfield_30 O x1 y1Impl hx hy N i) = elimGt analyticAtInProof (AddSubgroup.zmultiples (Point.some _ _ h)) i :=
-    elimGtIdentity_2 O x1 y1Impl hx hy α0 N (by omega) (hpts L α0) hu3 hu2 isUnitSubmoduleSubfield hul analyticAtInProof x1 y1Impl hAlgebraMapNeZero
+    elimGtIdentity_2 O x1 y1Impl hx hy α0 N (by omega) (hpts L α0) hu3 hu2 isUnitSubmoduleSubfield hul analyticAtInProof x1 y1Impl argumentInProof_405
       (x1Identity_2 O x1 y1Impl hx hy) (mvPolynomialEvalXEq O x1 y1Impl hx hy) h hordImpl
   obtain ⟨D0Impl, hD0⟩ := existsDerivation_21 (E := PowerSeries L) (PowerSeries.derivative (R := L))
     (map_add _) (fun a b => by have h := (PowerSeries.derivative (R := L)).leibniz a b; simp only [smul_eq_mul] at h; exact h)

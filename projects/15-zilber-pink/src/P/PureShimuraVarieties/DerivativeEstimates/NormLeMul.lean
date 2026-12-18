@@ -18,9 +18,9 @@ theorem powEqZero {R : Type} [Ring R] {g g' A : R} (e : g * g' = 1) (h : A ^ 3 =
     _ = 0 := by rw [h, mul_zero, zero_mul]
 theorem normLeComapIdentity : ∃ C : ℝ, 0 < C ∧ ∀ x : MatrixMvPolynomialCondition D.n ℝ, ad D.L ℝ x ^ 3 = 0 → ‖x‖ ≤ C * ‖D.pm D.y₀ *ᵥ comapIdentity x‖ := by
   obtain ⟨s, s0, hs⟩ := MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.normBoundInProof_7 D.mem.2
-  obtain ⟨C, C0, hC⟩ := MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.singleIdentity_8 (toBilin' (isKillingDistinct D.L ℝ))
+  obtain ⟨C, C0, hC⟩ := MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.singleIdentity_8 (toBilin' (killingMatrix D.L ℝ))
   refine ⟨4 * C / s, by positivity, fun x h => ?_⟩
-  have mvPolynomialInProof : x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 := by
+  have mvPolynomialInProof : x ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0 := by
     rw [traceIdentity]
     exact (isNilpotent_trace_of_isNilpotent ⟨2, by rw [← sq, ← pow_mul, show 2 * 2 = 3 + 1 from rfl, pow_succ, h, zero_mul]⟩).eq_zero
   have k1Impl := hs x
@@ -39,7 +39,7 @@ theorem normLeComapIdentity : ∃ C : ℝ, 0 < C ∧ ∀ x : MatrixMvPolynomialC
   · rw [← z]; positivity
   rw [div_mul_eq_mul_div, le_div_iff₀ s0]
   refine le_of_mul_le_mul_left ?_ z
-  linarith only [k1Impl, b, neg_abs_le (x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ ad D.L ℝ D.y₀ *ᵥ ad D.L ℝ D.y₀ *ᵥ x),
+  linarith only [k1Impl, b, neg_abs_le (x ⬝ᵥ killingMatrix D.L ℝ *ᵥ ad D.L ℝ D.y₀ *ᵥ ad D.L ℝ D.y₀ *ᵥ x),
     mul_le_mul_of_nonneg_left k2Impl (mul_pos C0 z).le]
 theorem powIdentity_103 (γ : memPts D.n) {v : MatrixMvPolynomialCondition D.n ℤ} (h : v ≠ 0) : ∃ i, 1 ≤ |(idealIdentity ℝ γ *ᵥ fun i => (v i : ℝ)) i| := by
   have n : γ.1 *ᵥ v ≠ 0 := fun z => h (by

@@ -18,12 +18,12 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
-private theorem iocExp_eq_biUnion (g : TendstoFinsetSumCondition) (i₀ kl hMap : ℕ) :
-    RLeIndicatorTheory.iocExp g i₀ kl hMap = ArtinLSeries.Filter.iocExp g i₀ kl hMap := by
+private theorem iocExp_eq_biUnion (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 : ℕ) :
+    RLeIndicatorTheory.iocExp g i₀ kl argumentInProof_413 = ArtinLSeries.Filter.iocExp g i₀ kl argumentInProof_413 := by
   have hf : Monotone fun i : ℕ => g.β * Real.exp ((i : ℝ) * g.η) := fun a b hab =>
     mul_le_mul_of_nonneg_left
       (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (by exact_mod_cast hab) g.hValuePos_2.le)) g.hValuePos.le
-  have h := hf.biUnion_Ico_Ioc_map_succ (i₀ - kl) (i₀ + hMap)
+  have h := hf.biUnion_Ico_Ioc_map_succ (i₀ - kl) (i₀ + argumentInProof_413)
   unfold RLeIndicatorTheory.iocExp ArtinLSeries.Filter.iocExp
   rw [← h]
   ext x
@@ -81,9 +81,9 @@ private theorem powLeRangeIoi {sc : UltrafilterTendstoAtTopRepData} {q : ℕ} [N
   nlinarith
 
 theorem famLeTrans {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc sc' : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {C c : ℕ} {ε Θ : ℝ} {r κ m N : ℕ} {ϖ : ℝ≥0}
-    {i₀ kl hMap : ℕ} (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap) (hT' : ResidueFamilyEstimates.TendstoNhdsCondition sc') (hn : sc'.n = m)
+    {i₀ kl argumentInProof_413 : ℕ} (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413) (hT' : ResidueFamilyEstimates.TendstoNhdsCondition sc') (hn : sc'.n = m)
     (hϖ : (40 : ℝ) ≤ ϖ) (R' : ℕ) {Q' : Fin (m + 1) → ℕ} [∀ i, NeZero (Q' i)]
-    (K : ∀ i, w.AtTopMeasureCondition sc' (Q' i) (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0))))
+    (K : ∀ i, w.AtTopMeasureCondition sc' (Q' i) (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0))))
     (B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q') (hB : IsUniformLocal B) :
     radius ((famInProof_10 (κ := κ) ϖ R' K).Y B) ≤ Θ ^ 6 := by
   have hΘ := hS.leTransLe
@@ -91,8 +91,8 @@ theorem famLeTrans {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc sc' : Ultrafi
   have hNNRealIdentity_2 : 0 < ϖ := by exact_mod_cast (show (0 : ℝ) < ϖ by linarith)
   have hm : (m : ℝ) ≤ Θ := le_trans (by exact_mod_cast hS.hMLeR) hS.r_le
   have hκ : (κ : ℝ) ≤ Θ := hS.realInProof_6
-  have transvectionInProof_6 : rangeIoi sc'.n (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0)))
-      (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0))) ≤ Θ * Θ := by
+  have transvectionInProof_6 : rangeIoi sc'.n (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0)))
+      (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0))) ≤ Θ * Θ := by
     have h := ArtinLSeries.FloorNonnegCardIccTheory_2.coneLeMul (g := g) (m := sc'.n) (n := sc'.n) (i₀ := i₀) le_rfl hS.nBound_2
       hS.ε_pos hS.cardDepLe hS.hLogIdentity hS.finCasesEq
     rw [iocExp_eq_biUnion] at h

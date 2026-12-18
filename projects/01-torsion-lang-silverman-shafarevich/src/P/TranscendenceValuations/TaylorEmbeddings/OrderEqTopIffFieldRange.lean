@@ -123,7 +123,7 @@ theorem logPos_2 (P : ℕ → Cardinal.{0} → Prop) (n : ℕ) (h0 : ∃ c, P 0 
   obtain ⟨c, p, l⟩ := this n le_rfl
   exact (hb n le_rfl c p).not_ge l
 end detIdentity_2
-section supportMemIdeal
+section truncComap
 variable {k F K L σ σ' ι : Type} [Field k] [CharZero k] [Field F] [Field K] [Field L] [Algebra k K] [Algebra k L] [Fintype σ] [DecidableEq σ] [Fintype σ'] [DecidableEq σ'] [Fintype ι]
 def W (τ : K →ₐ[k] MvPowerSeries σ K) (m : ℕ) (u c : ι → K) : Prop := ∀ β : σ →₀ ℕ, β.degree < m → ∑ i, coeff β (τ (u i)) * c i = 0
 def R (τ : K →ₐ[k] MvPowerSeries σ K) (U : Submodule k K) (a : ℕ) (L : Type) [Field L] [Algebra k L] (x x' : K →ₐ[k] L) : Prop :=
@@ -169,7 +169,7 @@ theorem R.trans (h : R τ U a L x x') (h' : R τ U a L x' x'') : R τ U (2 * a) 
   have := congrArg φ (h.supportMemIdeal valuationBound_4 T p q w β s)
   rw [map_sum, map_zero] at this
   exact (Finset.sum_congr rfl fun i _ => (φ.map_smul _ _).symm).trans this
-end supportMemIdeal
+end truncComap
 theorem existsIsTranscendenceBasisCardinal (valuationBound_4 : UniformBoundsCondition_4) {k F K L A E σ' : Type} [Field k] [CharZero k] [Field F] [Field K] [Field L] [Field A] [Field E] [Algebra k K] [Algebra k L] [Fintype σ'] [DecidableEq σ'] {n d a b : ℕ}
     {t : Fin n → K} {D : Fin n → Derivation k K K} {τ : K →ₐ[k] MvPowerSeries (Fin n) K} (T : SubringDerivationMvPowerSeriesData t D τ) {U : Submodule k K} {x x' : K →ₐ[k] L}
     [Algebra k F] [Algebra F K] [IsScalarTower k F K] [Algebra k A] [Algebra A E] [Algebra k E] [IsScalarTower k A E] [Algebra.IsAlgebraic A E] [Algebra F E] [IsScalarTower k F E]

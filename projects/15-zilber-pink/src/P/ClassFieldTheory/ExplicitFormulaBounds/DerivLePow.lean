@@ -19,8 +19,8 @@ theorem derivLePow_2 (g : ℂ → ℂ) (c : ℂ) (R B : ℝ) (hR : 0 < R) (hB : 
     intro z hz
     have hn := congrArg (fun w : ℂ => ‖w‖) (hexpImpl z hz)
     simp only [Complex.norm_exp, norm_div] at hn
-    have differentiableOnEqExp : (h z).re = Real.log (‖g z‖ / ‖g c‖) := by rw [← hn, Real.log_exp]
-    rw [differentiableOnEqExp, Real.log_div (norm_ne_zero_iff.mpr (hNeInProof z hz)) (norm_ne_zero_iff.mpr (hNeInProof c hc))]
+    have argumentInProof_397 : (h z).re = Real.log (‖g z‖ / ‖g c‖) := by rw [← hn, Real.log_exp]
+    rw [argumentInProof_397, Real.log_div (norm_ne_zero_iff.mpr (hNeInProof z hz)) (norm_ne_zero_iff.mpr (hNeInProof c hc))]
     exact hbdImpl z hz
   have hmaps : ∀ w ∈ ball (0 : ℂ) (4 * R), c + w ∈ ball c (4 * R) := by
     intro w hw

@@ -39,14 +39,14 @@ theorem existsCharZeroIsAlgClosed_4 (h1 : colIdentityMemValuationSubring) (hS : 
   have mvPolynomialBound_4 : ∀ i, c i ≤ 2 ^ X := fun i => boundedDegree_13 (hc i).2 (by omega)
   have c0 : (c 0 : L) ≠ 0 := Nat.cast_ne_zero.2 (hc 0).1.ne'
   have hValueNonneg_32 : (c 0 : F) ≠ 0 := Nat.cast_ne_zero.2 (hc 0).1.ne'
-  obtain ⟨w, finsuppStrictBound, w1Impl⟩ : ∃ w : Fin (m + 1) → L, w 0 = 0 ∧ ∀ j : Fin m, c 0 * w j.succ = finiteIndexInProof j :=
+  obtain ⟨w, argumentInProof_399, w1Impl⟩ : ∃ w : Fin (m + 1) → L, w 0 = 0 ∧ ∀ j : Fin m, c 0 * w j.succ = finiteIndexInProof j :=
     ⟨Fin.cons 0 fun j => finiteIndexInProof j / c 0, rfl, fun j => mul_div_cancel₀ _ c0⟩
   have hValuePos_28 : 0 < N * c 0 := Nat.mul_pos M.pos (hc 0).1
   have hν := spanLeCard_2 M.le (mvPolynomialBound_4 0)
-  have hw : ∀ i, PowLePowRightOneLeTwoCondition T ((N * c 0 : ℕ) * w i) (X + X) := Fin.cases (by rw [finsuppStrictBound, mul_zero]; exact zeroLeSubringClass) fun j => by
+  have hw : ∀ i, PowLePowRightOneLeTwoCondition T ((N * c 0 : ℕ) * w i) (X + X) := Fin.cases (by rw [argumentInProof_399, mul_zero]; exact zeroLeSubringClass) fun j => by
     rw [Nat.cast_mul, mul_assoc, w1Impl]; exact monoLeRfl (M.hs j) (Nat.le_add_right _ _)
   have mvPolynomialEqEval_3 : ∀ i, w i ∈ subringInProof_12 T := fun i => aMembership_10 hValuePos_28 (hw i).aMembership
-  have valuationLePow_2 : ∀ i, val ev (w i) + c i * (S 0 / c 0) = S i := Fin.cases (by rw [finsuppStrictBound, valueEqZero_2]; field_simp; simp) fun j => by
+  have valuationLePow_2 : ∀ i, val ev (w i) + c i * (S 0 / c 0) = S i := Fin.cases (by rw [argumentInProof_399, valueEqZero_2]; field_simp; simp) fun j => by
     have := M.optionEquivLeftEqAeval j
     rw [← w1Impl, algebraMapInProof_2 ev (natCast_mem _ _) (mvPolynomialEqEval_3 _), padicValNatIdentity] at this
     field_simp
@@ -83,12 +83,12 @@ theorem existsCharZeroIsAlgClosed_4 (h1 : colIdentityMemValuationSubring) (hS : 
     rw [comp_aeval_apply, ← hDLeG]
     congr 2
     funext i
-    simp [finsuppStrictBound, ← w1Impl]
+    simp [argumentInProof_399, ← w1Impl]
     ring
   · have al : Algebra.IsAlgebraic (submoduleMatrix_5 T) L := M.basis.isAlgebraic_field
     have := finiteDimensionalIntermediateField_2 (K := submoduleMatrix_5 T) finiteIndexInProof
     have heightOneSpectrum_37 : ∀ i, w i ∈ IntermediateField.adjoin (submoduleMatrix_5 T) (Set.range finiteIndexInProof) :=
-      Fin.cases (finsuppStrictBound ▸ zero_mem _) fun j => by
+      Fin.cases (argumentInProof_399 ▸ zero_mem _) fun j => by
         rw [eq_div_of_mul_eq c0 ((mul_comm _ _).trans (w1Impl j))]
         exact div_mem (IntermediateField.subset_adjoin _ _ ⟨j, rfl⟩) (natCast_mem _ _)
     have r1 := finiteDimensionalLePow (K := IntermediateField.adjoin (submoduleMatrix_5 T) (Set.range finiteIndexInProof)) pm.ne_zero (fun k => by
@@ -147,9 +147,9 @@ theorem polynomialIdentityRepeat_2 (h1 : colIdentityMemValuationSubring) (hS : M
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -157,8 +157,8 @@ theorem polynomialIdentityRepeat_2 (h1 : colIdentityMemValuationSubring) (hS : M
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), h⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), h⟩
 end SiegelModularVarieties.IntegralClosureBounds.hMap_9
 end
 
@@ -187,9 +187,9 @@ theorem specMatrixLog (p1 : colIdentityMemValuationSubring) (sh : MvPolynomialTo
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -197,8 +197,8 @@ theorem specMatrixLog (p1 : colIdentityMemValuationSubring) (sh : MvPolynomialTo
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done))
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done))
   rw [SiegelOptimalBounds.addIdentity_3] at b₁
   refine ⟨C' * c, (by
     have b0Impl := fun j => SiegelOptimalBounds.Le.subInProof_2 (j := j) (SiegelOptimalBounds.cardLeMinpoly 4 b₀)
@@ -210,9 +210,9 @@ theorem specMatrixLog (p1 : colIdentityMemValuationSubring) (sh : MvPolynomialTo
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
@@ -220,8 +220,8 @@ theorem specMatrixLog (p1 : colIdentityMemValuationSubring) (sh : MvPolynomialTo
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), ?_⟩
   clear b₁
   intro F _ _ _ S i₀ P hS hP
   obtain ⟨r, X, L, _, _, _, T, ξ, ev, N, zMod_10, argInProof_3, hMulEqZero_9, M⟩ := semiconjByMatrix F S P hP

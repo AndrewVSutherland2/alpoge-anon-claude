@@ -15,7 +15,7 @@ theorem lam : YUConditionCondition_3 := fun colIdentity pr li n => by
   obtain ⟨c, nu⟩ := ackBound n c₁
   refine ⟨c, fun D r M w z Δ totalDegreeIffEval constantZeroMvPolynomial E r' u β Q S B argumentInProof_141 hβ hQ starIdentity_2 valuationEqOne_8 sp hS => ?_⟩
   obtain ⟨cd, ch⟩ := ex colIdentity hβ
-  obtain ⟨-, M0, M3Impl, finsuppStrictBound, wr'⟩ := E.pos
+  obtain ⟨-, M0, M3Impl, argumentInProof_399, wr'⟩ := E.pos
   have en : existsFderivContDiff D ≤ n := ((Fintype.card_fin _).symm.trans_le (hβ.1.fintype_card_le_finrank.trans_eq (Module.finrank_fin_fun ℂ))).trans totalDegreeIffEval
   have submoduleInProof_37 := fun J => (pr D M w r z β J M0 M3Impl E.isHomogeneousIdentity hβ).1
   have hΔ : Δ * M ^ D.n ^ 2 * w ^ existsFderivContDiff D ≤ (Δ + 1) ^ (1 + n ^ 2 + n) := by
@@ -50,7 +50,7 @@ theorem lam : YUConditionCondition_3 := fun colIdentity pr li n => by
   have detBound := Nat.mul_le_mul hasStrictFDerivAtInProof (Nat.mul_le_mul hasStrictFDerivAtInProof d1)
   have primeInProof : ∀ i, D.subringInProof_4 M _ (u · i) := fun i => (sp _).2 ⟨Pi.single i 1, fun y _ => (single_one_dotProduct i _).symm⟩
   have argumentInProof_167 := E.dim M _ _ _ M0 primeInProof valuationEqOne_8
-  have valueEqZero_27 := argumentInProof_141.trans hExpEqLeTrans
+  have argumentInProof_442 := argumentInProof_141.trans hExpEqLeTrans
   have comapIffValuation : ∀ {a : ℕ}, a ≤ Z → (a : ℝ) ≤ V := fun h => (Nat.cast_le.2 h).trans SubringMatrixCondition_6
   have Vleft : 1 ≤ V := Nat.cast_one.symm.trans_le (comapIffValuation (by omega))
   have rangeIff_2 : ((w * (existsFderivContDiff D + 1) + 1 : ℕ) : ℝ) ≤ V * V + 1 := (Nat.cast_le.2 mZ).trans (by push_cast; gcongr)
@@ -58,16 +58,16 @@ theorem lam : YUConditionCondition_3 := fun colIdentity pr li n => by
   have hValuationBoundIdentity : (r' : ℝ) ≤ V * V ^ n ^ 2 * (V * (V * V + 1) + 1) ^ n := (Nat.cast_le.2 argumentInProof_167).trans (by
     rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_pow, Nat.cast_pow, Nat.cast_succ]
     exact mul_le_mul (mul_le_mul (comapIffValuation (by omega)) ((pow_le_pow_left₀ (by positivity) (comapIffValuation (by omega)) _).trans (pow_le_pow_right₀ Vleft
-      (Nat.pow_le_pow_left totalDegreeIffEval 2))) (by positivity) valueEqZero_27) ((pow_le_pow_left₀ (by positivity) (add_le_add kV le_rfl) _).trans
+      (Nat.pow_le_pow_left totalDegreeIffEval 2))) (by positivity) argumentInProof_442) ((pow_le_pow_left₀ (by positivity) (add_le_add kV le_rfl) _).trans
         (pow_le_pow_right₀ (le_add_of_nonneg_left (by positivity)) en)) (by positivity) (by positivity))
   have p1 : 0 ≤ V * (V * (V * b1Impl (n + 2) V + V)) := by unfold b1Impl; positivity
-  have p2 : B ≤ (V * V + 1) * V := hExpEqLeTrans.trans (le_mul_of_one_le_left valueEqZero_27 (le_add_of_nonneg_left (by positivity)))
+  have p2 : B ≤ (V * V + 1) * V := hExpEqLeTrans.trans (le_mul_of_one_le_left argumentInProof_442 (le_add_of_nonneg_left (by positivity)))
   have L : ∀ (κ : Type) [Fintype κ] (h g : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) (k' : ℕ), (Fintype.card κ : ℝ) ≤ V ^ (n + 1) →
       w * (w * (existsFderivContDiff D + 1) + 1) + w * k' ≤ Q → (∀ j, SubringMonoCondition M w k' S t (g · j) (b3Impl n V) ∧ D.subringInProof_4 M (w * (w * (existsFderivContDiff D + 1) + 1)) (h · j)) →
       (∀ y ∈ D.X, ∃ i, h y i ≠ 0 ∧ ∀ l, g y l * h y i = g y i * h y l) → (∃ y ∈ D.X, ∃ i, g y i ≠ 0) → ∃ lam : ℂ, lam ≠ 0 ∧
         ∀ y ∈ S, ∀ s : ℂ, (∀ i, PowLePowRightOneLeTwoCondition B (s * u y i)) → ∀ j, PowLePowRightOneLeTwoCondition ((Δ + B + 2) ^ c) (s * (lam * h y j)) := fun κ _ h g k' a1 a2 a3 a4Impl ⟨y, hy, i, ackBound_2⟩ => by
     have e := (Fintype.equivFin κ).symm
-    obtain ⟨lam, a, analyticAtInProof, l1, l2Impl⟩ := li D r M w z Δ totalDegreeIffEval constantZeroMvPolynomial E _ r' _ u (fun y j => h y (e j)) (fun y j => g y (e j)) (w * k') S _ (b0Impl V valueEqZero_27)
+    obtain ⟨lam, a, analyticAtInProof, l1, l2Impl⟩ := li D r M w z Δ totalDegreeIffEval constantZeroMvPolynomial E _ r' _ u (fun y j => h y (e j)) (fun y j => g y (e j)) (w * k') S _ (b0Impl V argumentInProof_442)
       ⟨starIdentity_2.1, fun k l => starIdentity_2.2 k (l.trans a2)⟩ primeInProof valuationEqOne_8 (fun j => ⟨(a3 _).1.1, (sp _).1 (a3 _).2⟩) (fun y hy => by
         obtain ⟨i, b1Impl, b2Impl⟩ := a4Impl y hy
         obtain ⟨i, rfl⟩ := e.surjective i
@@ -77,7 +77,7 @@ theorem lam : YUConditionCondition_3 := fun colIdentity pr li n => by
     refine ⟨lam, analyticAtInProof, fun y m s hs j => ?_⟩
     obtain ⟨j, rfl⟩ := e.surjective j
     rw [l2Impl y (starIdentity_2.1 m) j, ← smul_eq_mul, ← dotProduct_smul]
-    have := b0Impl V valueEqZero_27
+    have := b0Impl V argumentInProof_442
     have := comapIffValuation (a := Δ) (by omega)
     exact W.ConsInjectiveIffLinearIndependentTheory.mono (inlIdentity_2 (l1 j) (u := s • u y) hs) (le_trans (add_le_add hValuationBoundIdentity (add_le_add (by gcongr) hExpEqLeTrans))
       ((le_add_of_nonneg_right (by positivity)).trans hV))

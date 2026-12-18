@@ -59,11 +59,11 @@ theorem ioiLeMul {g : TendstoFinsetSumCondition} {a : ℕ → ℝ → ℝ≥0} (
   have hf_int : IntegrableOn f (Set.Ioi 0) := by
     refine Integrable.mono' hu_int hf_meas.aestronglyMeasurable ?_
     refine (ae_restrict_iff' measurableSet_Ioi).mpr (Filter.Eventually.of_forall fun μ hμ => ?_)
-    have rEqZero : 0 ≤ f μ := by
+    have argumentInProof_438 : 0 ≤ f μ := by
       simp only [f]
       have : (0 : ℝ) ≤ μ := le_of_lt hμ
       positivity
-    rw [Real.norm_eq_abs, abs_of_nonneg rEqZero]
+    rw [Real.norm_eq_abs, abs_of_nonneg argumentInProof_438]
     exact hfu μ hμ
   calc ∫ μ in Set.Ioi (0 : ℝ), f μ ≤ ∫ μ in Set.Ioi (0 : ℝ), u μ :=
         setIntegral_mono_on hf_int hu_int measurableSet_Ioi hfu

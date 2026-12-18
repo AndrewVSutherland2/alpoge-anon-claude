@@ -179,7 +179,7 @@ theorem aevalEqEval_11 {ι : Type} (z : ι → ℤ) (U : MvPolynomial ι ℤ) :
   · simp [*]
   · simp [*]
 
-section NumberFieldLogHeightCondition
+section ShiftParameterBounds
 
 theorem powLePowRightLeTransLe {ι : Type} (n k : ℕ) (τ : ι → ℝ) (hτ : ∀ l, τ l ≤ 1 / 4) (l : ι) :
     varWeight n k τ l ≤ (n + 1) * k ^ 2 := by
@@ -207,7 +207,7 @@ theorem unfoldOneLePowLe {k : ℕ} (hk : 1 ≤ k) : 2 ≤ traceEqMul k := by
   have : 1 ≤ k ^ 8 := Nat.one_le_pow _ _ hk
   linarith
 
-end NumberFieldLogHeightCondition
+end ShiftParameterBounds
 
 section Values
 
@@ -247,7 +247,7 @@ theorem mvPolynomialInProof_797 {n s k argumentInProof_169 Q' : ℕ} {J : ℝ} {
     CharZeroCondition (traceEqMul k) Q' (mvPolynomialSupport_2 k * J) (mvPolynomialInProof_53 n k τ ρ u i) := by
   have hAevalGtElim : (0 : ℝ) ≤ Q' := Nat.cast_nonneg _
   have hJ0Impl : 0 ≤ J := hAevalGtElim.trans realInProof_73
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by
     have := Real.log_two_lt_d9
     linarith
   have hLogNonneg : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
@@ -256,7 +256,7 @@ theorem mvPolynomialInProof_797 {n s k argumentInProof_169 Q' : ℕ} {J : ℝ} {
     unfold mvPolynomialSupport_2
     push_cast
     nlinarith
-  have hLogEqMulLeMulOfNonnegLeft : (Q' : ℝ) * Real.log 2 ≤ J := (mul_le_mul_of_nonneg_left differentiableOnEqExp hAevalGtElim).trans (by linarith)
+  have hLogEqMulLeMulOfNonnegLeft : (Q' : ℝ) * Real.log 2 ≤ J := (mul_le_mul_of_nonneg_left argumentInProof_397 hAevalGtElim).trans (by linarith)
   have realInProof_51 : ∀ l, varWeight n k τ l ≤ (n + 1) * k ^ 2 := powLePowRightLeTransLe n k τ (fun l => (hC.1 l).2)
   have hdegImpl := powBoundInProof_1380 hk hnk
   have h2 := unfoldOneLePowLe hk

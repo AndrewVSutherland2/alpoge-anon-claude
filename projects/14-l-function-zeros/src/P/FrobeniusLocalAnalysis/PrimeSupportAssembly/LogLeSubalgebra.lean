@@ -21,7 +21,7 @@ theorem logLeSubalgebra (hx : 1 ≤ subalgebraInProof.x) (ν : Fin subalgebraInP
       (subalgebraInProof.num ν : ℝ) ^ 2 * Real.exp (-((subalgebraInProof.start ν : ℝ) * subalgebraInProof.η)) := by
   have hx0 : 0 < subalgebraInProof.x := by linarith
   have hη : 0 < subalgebraInProof.η := lt_of_lt_of_le (Real.rpow_pos_of_pos hx0 _) subalgebraInProof.hPowBound_8
-  have differentiableOnEqExp : 0 ≤ Real.log subalgebraInProof.x := Real.log_nonneg hx
+  have argumentInProof_397 : 0 ≤ Real.log subalgebraInProof.x := Real.log_nonneg hx
   have hSubalgebraEqMulNonneg : 0 ≤ (subalgebraInProof.start ν : ℝ) * subalgebraInProof.η := mul_nonneg (Nat.cast_nonneg _) hη.le
   have hULtSubalgebra : ∀ u, u < (subalgebraInProof.start ν : ℝ) * subalgebraInProof.η →
       polyInProof subalgebraInProof.η (fun j => (subalgebraInProof.ψ ν τ j : ℝ)) (subalgebraInProof.start ν) u = 0 := by
@@ -43,7 +43,7 @@ theorem logLeSubalgebra (hx : 1 ≤ subalgebraInProof.x) (ν : Fin subalgebraInP
       ∫ u in (0 : ℝ)..Real.log subalgebraInProof.x, f u ≤ (subalgebraInProof.num ν : ℝ) ^ 2 * Real.exp (-((subalgebraInProof.start ν : ℝ) * subalgebraInProof.η)) from
     H (fun u => polyInProof subalgebraInProof.η (fun j => (subalgebraInProof.ψ ν τ j : ℝ)) (subalgebraInProof.start ν) u ^ 2 * Real.exp (-u)) (fun _ => rfl)
   intro f hfe
-  have rEqZero : ∀ u, u < (subalgebraInProof.start ν : ℝ) * subalgebraInProof.η → f u = 0 := by
+  have argumentInProof_438 : ∀ u, u < (subalgebraInProof.start ν : ℝ) * subalgebraInProof.η → f u = 0 := by
     intro u hu
     rw [hfe, hULtSubalgebra u hu]
     ring
@@ -58,17 +58,17 @@ theorem logLeSubalgebra (hx : 1 ≤ subalgebraInProof.x) (ν : Fin subalgebraInP
   rcases le_or_gt ((subalgebraInProof.start ν : ℝ) * subalgebraInProof.η) (Real.log subalgebraInProof.x) with hle | hlt
   · have h1 : IntervalIntegrable f MeasureTheory.volume 0 ((subalgebraInProof.start ν : ℝ) * subalgebraInProof.η) :=
       hf.mono_set (by
-        rw [Set.uIcc_of_le hSubalgebraEqMulNonneg, Set.uIcc_of_le differentiableOnEqExp]
+        rw [Set.uIcc_of_le hSubalgebraEqMulNonneg, Set.uIcc_of_le argumentInProof_397]
         exact Set.Icc_subset_Icc le_rfl hle)
     have h2 : IntervalIntegrable f MeasureTheory.volume ((subalgebraInProof.start ν : ℝ) * subalgebraInProof.η) (Real.log subalgebraInProof.x) :=
       hf.mono_set (by
-        rw [Set.uIcc_of_le hle, Set.uIcc_of_le differentiableOnEqExp]
+        rw [Set.uIcc_of_le hle, Set.uIcc_of_le argumentInProof_397]
         exact Set.Icc_subset_Icc hSubalgebraEqMulNonneg le_rfl)
     rw [← intervalIntegral.integral_add_adjacent_intervals h1 h2]
     have A : ∫ u in (0 : ℝ)..((subalgebraInProof.start ν : ℝ) * subalgebraInProof.η), f u ≤
         ∫ u in (0 : ℝ)..((subalgebraInProof.start ν : ℝ) * subalgebraInProof.η), (0 : ℝ) :=
       intervalIntegral.integral_mono_on_of_le_Ioo hSubalgebraEqMulNonneg h1 intervalIntegrable_const
-        (fun u hu => (rEqZero u hu.2).le)
+        (fun u hu => (argumentInProof_438 u hu.2).le)
     have B : ∫ u in ((subalgebraInProof.start ν : ℝ) * subalgebraInProof.η)..Real.log subalgebraInProof.x, f u ≤
         ∫ u in ((subalgebraInProof.start ν : ℝ) * subalgebraInProof.η)..Real.log subalgebraInProof.x, (subalgebraInProof.num ν : ℝ) ^ 2 * Real.exp (-u) :=
       intervalIntegral.integral_mono_on hle h2
@@ -78,8 +78,8 @@ theorem logLeSubalgebra (hx : 1 ≤ subalgebraInProof.x) (ν : Fin subalgebraInP
     have hpos : 0 ≤ (subalgebraInProof.num ν : ℝ) ^ 2 * Real.exp (-Real.log subalgebraInProof.x) := by positivity
     nlinarith
   · have A : ∫ u in (0 : ℝ)..Real.log subalgebraInProof.x, f u ≤ ∫ u in (0 : ℝ)..Real.log subalgebraInProof.x, (0 : ℝ) :=
-      intervalIntegral.integral_mono_on_of_le_Ioo differentiableOnEqExp hf intervalIntegrable_const
-        (fun u hu => (rEqZero u (hu.2.trans hlt)).le)
+      intervalIntegral.integral_mono_on_of_le_Ioo argumentInProof_397 hf intervalIntegrable_const
+        (fun u hu => (argumentInProof_438 u (hu.2.trans hlt)).le)
     rw [intervalIntegral.integral_zero] at A
     linarith
 

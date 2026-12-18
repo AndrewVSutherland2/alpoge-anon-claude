@@ -49,7 +49,7 @@ theorem xLeSqrt_3 {X r D δ : ℝ} (hClosedBallMembership : 0 ≤ X) (hr : 0 ≤
       nlinarith [sq_nonneg D]
   exact (pow_le_pow_iff_left₀ hClosedBallMembership hB two_ne_zero).1 hsq
 
-theorem powEqDist {A : ArithmeticGaussianGeometry} (g : subgroupEquiv) (y : A.M.F) :
+theorem powEqDist {A : ArithmeticGaussianGeometry} (g : mixedRenamingGroup) (y : A.M.F) :
     radius (y ⊞₂ g • y).shiftByNegFirstMoment ^ 2 = 4 * radius y.shiftByNegFirstMoment ^ 2 - dist y (g • y) ^ 2 := by
   have hm : ArithmeticProofFramework.totalRank (A.M.Sub Unit) = 1 := A.mass
   have hnm : radius (g • y).shiftByNegFirstMoment = radius y.shiftByNegFirstMoment := CastRingHomSeparableCondition.isometryDistEqEq_3 g y
@@ -68,16 +68,16 @@ theorem heightTransferHlocMon (hR : HeightTransferSubmoduleCondition) (hX : Subm
   have hlocMon : SubgroupEquivSupportMonomial := hR.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   intro A d n S I y e m finrankLog_3 withTopInProof_4 he hAddLeFoldl
   obtain ⟨onePointData, cInProof_3, hDy⟩ := id finrankLog_3
-  have transferInProof_4 : ∀ g : subgroupEquiv, S.SubmoduleCondition (g • y) := fun g => by
+  have transferInProof_4 : ∀ g : mixedRenamingGroup, S.SubmoduleCondition (g • y) := fun g => by
     obtain ⟨a, b, c⟩ := hlocMon d y S.ratFuncSubmodule g onePointData cInProof_3
     exact (show A.IsFiniteStepGenerated (g • y) ∧ BinaryForms.IsIntegerStepWithin (g • y) S.ratFuncSubmodule ∧ d.D (g • y) ≤
         S.TrdegOverCondition from ⟨a, b, c.le.trans hDy⟩)
   have htrImpl : 0 ≤ S.algebraicIndependentEqZero := Real.sqrt_nonneg _
-  have algebraMapInProof_147 : ∀ (P : Nat.Primes) (k : subgroupEquiv), A.reduceFiltration P (k • y) = k • A.reduceFiltration P y :=
+  have algebraMapInProof_147 : ∀ (P : Nat.Primes) (k : mixedRenamingGroup), A.reduceFiltration P (k • y) = k • A.reduceFiltration P y :=
       fun P k => A.resIdentity_5 P k y
   obtain ⟨B1Impl, hB1, h1⟩ := withTopInProof_4
   obtain ⟨N₀, hN₀⟩ := valuationIdentity_6 S.W (fun P J => P ∉ B1Impl → ∃ (Γ : Type) (E : MixedSampleSpace → Γ) (w : (A.res P).M.F),
-      DependsOn E (J : Set MixedAlphabetIndex) ∧ Indep E (ResidueGeometry.submoduleSize I) ∧ (∀ h : subgroupEquiv, moveVar h E = E → h • w = w) ∧
+      DependsOn E (J : Set MixedAlphabetIndex) ∧ Indep E (ResidueGeometry.submoduleSize I) ∧ (∀ h : mixedRenamingGroup, moveVar h E = E → h • w = w) ∧
       dist (A.reduceFiltration P y) w ≤ e)
     (fun P J J' hJImpl hq hP => by
       obtain ⟨Γ, E, w, hE, hrestImpl⟩ := hq hP
@@ -90,7 +90,7 @@ theorem heightTransferHlocMon (hR : HeightTransferSubmoduleCondition) (hX : Subm
         exact ⟨J, fun _ => ⟨Γ, E, w, hJImpl, overIndep_2, hfix, hdist⟩⟩)
   have hN : ∀ P ∈ S.W, P ∉ B1Impl → ∃ (Γ : Type) (E : MixedSampleSpace → Γ) (w : (A.res P).M.F),
       DependsOn E ((I ∪ N₀ : Finset MixedAlphabetIndex) : Set MixedAlphabetIndex) ∧ Indep E (ResidueGeometry.submoduleSize I) ∧
-      (∀ h : subgroupEquiv, moveVar h E = E → h • w = w) ∧ dist (A.reduceFiltration P y) w ≤ e := fun P hP logHeightInProof_8 => by
+      (∀ h : mixedRenamingGroup, moveVar h E = E → h • w = w) ∧ dist (A.reduceFiltration P y) w ≤ e := fun P hP logHeightInProof_8 => by
     obtain ⟨Γ, E, w, hE, hrestImpl⟩ := hN₀ P hP logHeightInProof_8
     exact ⟨Γ, E, w, dependsOnInProof_10 hE Finset.subset_union_right, hrestImpl⟩
   obtain ⟨g, K', hK', hEx⟩ := ResidueGeometry.existsDisjoint ((I ∪ N₀) \ I) (I ∪ (I ∪ N₀))
@@ -155,14 +155,14 @@ theorem heightTransferHlocMon (hR : HeightTransferSubmoduleCondition) (hX : Subm
     · have hA : moveVar h (moveVar g E) = moveVar g E := congrArg (fun F : MixedSampleSpace → Γ × Γ => fun ω => (F ω).1) hh
       have hB : moveVar h E = E := congrArg (fun F : MixedSampleSpace → Γ × Γ => fun ω => (F ω).2) hh
       have hw : h • w = w := hfix h hB
-      have hEvalEqZero : h • g • w = g • w := by
+      have argumentInProof_411 : h • g • w = g • w := by
         have hc := hfix (g⁻¹ * h * g) (by
           show moveVar g⁻¹ (moveVar h (moveVar g E)) = E
           rw [hA]; exact funext fun ω => congrArg E (g.1.symm_apply_apply ω))
         rw [mul_smul, mul_smul, inv_smul_eq_iff] at hc
         exact hc
       calc h • (w ⊞₂ g • w) = h • w ⊞₂ h • (g • w) := GaussianGeometry.subgroupEquivNatAbsEq_2 (A.res Q) h w (g • w)
-        _ = w ⊞₂ g • w := by rw [hw, hEvalEqZero]
+        _ = w ⊞₂ g • w := by rw [hw, argumentInProof_411]
     · have prodMulDistribHprod := RadialMetricAction.distBound (A.reduceFiltration Q y) (g • A.reduceFiltration Q y) w (g • w)
       have b1Impl := _root_.dist_smul g (A.reduceFiltration Q y) w
       have triImpl := dist_triangle (A.reduceFiltration Q (y ⊞₂ g • y)) (A.reduceFiltration Q y ⊞₂ g • A.reduceFiltration Q y) (w ⊞₂ g • w)

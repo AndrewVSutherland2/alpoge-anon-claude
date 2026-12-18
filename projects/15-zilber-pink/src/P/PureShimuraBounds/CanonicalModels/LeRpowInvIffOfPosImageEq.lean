@@ -142,7 +142,7 @@ theorem normBoundInProof_27 (bs : SubringBaseCondition) (singleMembership : Fixe
     (h : ∀ j f, D.subringInProof_4 3 (k * j) f → ∃ C : ℝ, ∀ y ∈ D.X, ‖f y‖ ≤ C * ‖u y‖ ^ j) : (∀ y ∈ D.X, u y ≠ 0) ∧
     ∀ Γ Y j f, MatrixZModCondition D Γ Y → mvPowerSeries_2 D Γ 1 (k * j) f → ∃ C : ℝ, ∀ y ∈ D.X, ‖f y‖ ≤ C * ‖u y‖ ^ j := by
   obtain ⟨r, θ, 𝒯, b⟩ := bs D 3 three_pos dvd_rfl
-  obtain ⟨w, finsuppStrictBound, primeInProof⟩ := b.full
+  obtain ⟨w, argumentInProof_399, primeInProof⟩ := b.full
   choose C hC using fun i => h w (fun y => θ y i ^ k) (mul_comm w k ▸ (primeInProof k _).2 ⟨X i ^ k, isHomogeneous_X_pow i k, by simp⟩)
   have t : ∀ y ∈ D.X, ‖θ y‖ ^ k ≤ ‖C‖ * ‖u y‖ ^ w := fun y hy => (Real.le_rpow_inv_iff_of_pos (norm_nonneg _) (by positivity)
     (Nat.cast_pos.2 mvPolynomialInProof)).1 ((pi_norm_le_iff_of_nonneg (by positivity)).2 fun i => (Real.le_rpow_inv_iff_of_pos (norm_nonneg _)
@@ -150,9 +150,9 @@ theorem normBoundInProof_27 (bs : SubringBaseCondition) (singleMembership : Fixe
         rw [Real.rpow_natCast, ← norm_pow]
         exact (hC i y hy).trans (mul_le_mul_of_nonneg_right ((le_abs_self _).trans (norm_le_pi_norm C i)) (by positivity))))
       |>.trans' (Real.rpow_natCast _ _).ge
-  refine ⟨fun y hy z => b.model.ne y hy (by simpa [z, finsuppStrictBound.ne', mvPolynomialInProof.ne'] using (t y hy).antisymm (by simp [z, finsuppStrictBound.ne'])),
+  refine ⟨fun y hy z => b.model.ne y hy (by simpa [z, argumentInProof_399.ne', mvPolynomialInProof.ne'] using (t y hy).antisymm (by simp [z, argumentInProof_399.ne'])),
     fun Γ Y j f l s => ?_⟩
-  obtain ⟨A, -, hA⟩ := singleMembership D 3 w r θ three_pos dvd_rfl finsuppStrictBound (fun i => mul_one w ▸ (primeInProof 1 _).2 ⟨X i, isHomogeneous_X ℂ i, by simp⟩)
+  obtain ⟨A, -, hA⟩ := singleMembership D 3 w r θ three_pos dvd_rfl argumentInProof_399 (fun i => mul_one w ▸ (primeInProof 1 _).2 ⟨X i, isHomogeneous_X ℂ i, by simp⟩)
     fun k f m => let ⟨_, p, e⟩ := (primeInProof k f).1 m; ⟨_, fun y hy => e y hy ▸ evalIdentity_80 p _⟩
   have fx : ∀ y ∈ D.X, y ∈ W.subgroupRingAut D (matrixInProof_6 1) := fun y m => ⟨m, by rw [show matrixInProof_6 1 = 1 from matrixEqOne, one_mulVec]⟩
   have m := (subalgebraInProof_6 D).pow_mem (show f ∈ D.castGtDet from ⟨s.1.1, s.1.2.imp fun _ h => h.imp fun _ h y m => h y (fx y m)⟩) w
@@ -164,7 +164,7 @@ theorem normBoundInProof_27 (bs : SubringBaseCondition) (singleMembership : Fixe
       (fun m => Finset.sum_nonneg fun μ (_ : μ ∈ (P.coeff m).support) => norm_nonneg ((P.coeff m).coeff μ))
       (fun m => by rw [← pow_mul, mul_comm (k * j)]; exact evalIdentity_80 (p2 m).1 _) (by
         simpa [Polynomial.eval₂_eq_sum_range, Finset.sum_range_succ, p1.leadingCoeff] using p3Impl y hy)⟩
-  refine ⟨E * (B ^ k * ‖C‖) ^ j + 1, fun y hy => le_of_pow_le_pow_left₀ finsuppStrictBound.ne' (by positivity) ?_⟩
+  refine ⟨E * (B ^ k * ‖C‖) ^ j + 1, fun y hy => le_of_pow_le_pow_left₀ argumentInProof_399.ne' (by positivity) ?_⟩
   have a : ‖A *ᵥ θ y‖ ≤ B * ‖θ y‖ := hB _
   have := t y hy
   calc _ ≤ E * (B * ‖θ y‖) ^ (k * j) := (norm_pow _ _).ge.trans ((hE y hy).trans (by gcongr))
@@ -172,6 +172,6 @@ theorem normBoundInProof_27 (bs : SubringBaseCondition) (singleMembership : Fixe
     _ = E * (B ^ k * ‖C‖) ^ j * (‖u y‖ ^ j) ^ w := by ring
     _ ≤ _ := by
       rw [mul_pow _ _ w]; gcongr
-      exact (le_add_of_nonneg_right zero_le_one).trans (le_self_pow₀ (le_add_of_nonneg_left (by positivity)) finsuppStrictBound.ne')
+      exact (le_add_of_nonneg_right zero_le_one).trans (le_self_pow₀ (le_add_of_nonneg_left (by positivity)) argumentInProof_399.ne')
 
 end PureShimuraBounds.CanonicalModels.TransLeTransEqTheory

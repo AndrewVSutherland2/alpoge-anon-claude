@@ -282,11 +282,11 @@ private theorem Compatible.matrixIdentity_569 (h : Compatible X Y) {u v φ ψ} (
   have t := h.mvPolynomialEqAeval_3 fr
   have t' := h.mvPolynomialEqAeval_3 fr.symm
   constructor
-  · rw [IdealIndRenameBindData.matrixBound_24 hImageMonoIdentity.symm hAddRightEmbedding.symm hImpTopIdentity (hImageMonoIdentity.evalIffAeval hImpTop_3).symm (hImageMonoIdentity.evalIffAeval hImpTop_2).symm
+  · rw [ConePairingsCancelAt.matrixBound_24 hImageMonoIdentity.symm hAddRightEmbedding.symm hImpTopIdentity (hImageMonoIdentity.evalIffAeval hImpTop_3).symm (hImageMonoIdentity.evalIffAeval hImpTop_2).symm
       (hAddRightEmbedding.evalIffAeval (h.impTop fr.symm).2.2.1).symm (hAddRightEmbedding.evalIffAeval (Y.topConstSmul.impTop fr.symm).2.2.1).symm
       (hAddRightEmbedding.evalIffAeval (h.impTop fr.symm).2.1).symm, t.hcoordEachInl, t.hMatrixEqZero_4, t'.hMatrixEqZero_7, t'.HH]
     ring
-  · rw [IdealIndRenameBindData.matrixBound_24 hImageMonoIdentity.symm hAddRightEmbedding_2.symm hImpTopIdentity (hImageMonoIdentity.evalIffAeval hImpTop_4).symm (hImageMonoIdentity.evalIffAeval hImpTop).symm
+  · rw [ConePairingsCancelAt.matrixBound_24 hImageMonoIdentity.symm hAddRightEmbedding_2.symm hImpTopIdentity (hImageMonoIdentity.evalIffAeval hImpTop_4).symm (hImageMonoIdentity.evalIffAeval hImpTop).symm
       (hAddRightEmbedding_2.evalIffAeval (h.impTop fr).1).symm (hAddRightEmbedding_2.evalIffAeval (Y.topConstSmul.impTop fr).2.2.1).symm
       (hAddRightEmbedding_2.evalIffAeval (h.impTop fr).2.2.2).symm, t'.hMatrixEqZero_6, t'.HF, t.DifferentiableCondition, t.hMatrixEqZero_5]
     ring
@@ -335,8 +335,8 @@ theorem setoidIdentity_2 (X : PointHyperplaneModel a) (s) : X.pointFiltration s 
   have k₁ := o₁.evalIffAeval (X.topConstSmul.impTop fr).2.2.2
   have k₂ := (o₂.evalIffAeval (X.topConstSmul.impTop fr.symm).2.2.1).symm
   constructor
-  · rw [pointFiltration, ← boxIdentity, (hV X).1, IdealIndRenameBindData.hnEq o₂.symm k₂ k₂, xIdentity_53]
-  · rw [pointFiltration, ← boxIdentity, (hV X).2, boxMidIdentityEq (X.F _), boxMidIdentityEq (X.H (pointCovector t)), IdealIndRenameBindData.hnEq o₁ k₁ k₁,
+  · rw [pointFiltration, ← boxIdentity, (hV X).1, ConePairingsCancelAt.hnEq o₂.symm k₂ k₂, xIdentity_53]
+  · rw [pointFiltration, ← boxIdentity, (hV X).2, boxMidIdentityEq (X.F _), boxMidIdentityEq (X.H (pointCovector t)), ConePairingsCancelAt.hnEq o₁ k₁ k₁,
       xIdentity_53]
 theorem Eqv.setoidInProof (h : Eqv X Y) (s) : X.pointFiltration s = Y.pointFiltration s := by
   rw [PointHyperplaneModel.pointFiltration, PointHyperplaneModel.pointFiltration, h.F (valueNeZero_5 s), h.H (linearMapZeroApply s)]

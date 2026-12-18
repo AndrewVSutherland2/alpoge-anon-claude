@@ -61,7 +61,7 @@ theorem isSimpleInProof {H : LieSubalgebra ℂ 𝔤} (b : Basis (Fin r) H) (tend
   simpa [← e, c0] using (p1 (b.e i)).2
 end
 
-variable {n r : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} {E : dualNumber} {A : Matrix (Fin r) (Fin r) ℤ} (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ pts L)
+variable {n r : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} {E : dualNumber} {A : Matrix (Fin r) (Fin r) ℤ} (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl : J ∈ periodPoints L)
 theorem integralBoundEqTop (x : MatrixMvPolynomialCondition n ℂ) : x ∈ integralBound ⊤ := PureShimura.L.toCMemIntegralBound.2 fun _ => trivial
 theorem detNeZero_3 (h : TwoNegPosLieSubalgebraData A) : A.det ≠ 0 := fun z => by
   obtain ⟨d, -, p⟩ := h.pos

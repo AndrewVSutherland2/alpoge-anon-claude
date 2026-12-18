@@ -196,7 +196,7 @@ theorem mulEqMvPolynomial (c : ZMod q) (a) : linearForm q ι (c • a) = fun ω 
 theorem dependsOnRangeImage {a : ℕ →₀ ZMod q} {n : ℕ} (h : a.support ⊆ Finset.range n) :
     DependsOn (linearForm q ι a) (coordIndices q ι n : Set MixedAlphabetIndex) :=
   fun _ _ agree => SymmCompCompSymmTheory.evalIdentity_5 ι fun _ hl => agree _ (Finset.mem_image_of_mem _ (h hl))
-theorem rangeImageGtCoord (hq : 2 ≤ q) (n : ℕ) : (FamElimInrDepNilData.cardLeMul (coordIndices q ι n)).Is fun ω (l : Fin n) => coordVar q (ι l) ω := by
+theorem rangeImageGtCoord (hq : 2 ≤ q) (n : ℕ) : (RenamedBlock.ofFinset (coordIndices q ι n)).Is fun ω (l : Fin n) => coordVar q (ι l) ω := by
   refine Setoid.ext fun ω ω' => ⟨fun h => funext fun ⟨m, hm⟩ => ?_, fun h => funext fun l => ?_⟩
   · obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 hm
     exact (SymmCompCompSymmTheory.coordIff hq).1 (congrFun h ⟨l, Finset.mem_range.1 hl⟩)

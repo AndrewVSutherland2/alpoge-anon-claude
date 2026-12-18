@@ -175,7 +175,7 @@ theorem low (realInProof_31 : (p : ℝ) ^ n / q ≤ s.J⁻¹ ^ 5) (hρ : 1 ≤ �
     (zMod_8 _ _ uS hShiftZMod_4 (indepInProof_2 hShiftZMod_3 (by traceDivisibilityY)).symm b₁)
     (zMod_8 A C₀ powMemMem submoduleInProof_74 (indepInProof_2 iC (by traceDivisibilityY)).symm b₀))
   rw [hF] at core
-  have finrankEqProd := isOpenMemTarget (by linarith [h.powBoundInProof_9]) h.logBound_27 ofRealIdentity_5.eqv (valuationIffComap.1 (T.diagonalLePow j hj)) hShiftZMod_4 mvPolynomialInProof_95
+  have finrankEqProd := dist_le_of_eventProbability_le (by linarith [h.powBoundInProof_9]) h.logBound_27 ofRealIdentity_5.eqv (valuationIffComap.1 (T.diagonalLePow j hj)) hShiftZMod_4 mvPolynomialInProof_95
     ((measureRealMonoSubmoduleLe (B := fun ω => lieLeNorm (mvPolynomialPolynomial_2 W' (lieLeNorm B)) ω ≠ lieLeNorm W' ω + lieLeNorm B ω) fun ω hNeInProof heq => hNeInProof (by
       have := congrArg (fun z : ℤ => (z : ZMod (p ^ n))) heq
       simp only [lieLeNorm, Int.cast_add, Int.cast_natCast, ZMod.natCast_zmod_val] at this
@@ -224,7 +224,7 @@ theorem distLeAdd_13 (hq : Real.log (Fintype.card (ZMod q)) ≤ s.J) {m : ℝ}
       simp [submoduleInProof_2]
     · rw [Int.cast_sub, abs_le]
       constructor <;> linarith [qBound_3 X' ω, neZeroSubmoduleLe (submoduleInProof_2 (p ^ n) (lieLeNorm X')) ω, neZeroSubmoduleLe X' ω]
-  have finrankEqProd := isOpenMemTarget (by linarith [h.powBoundInProof_9]) hq hS.eqv hS.up
+  have finrankEqProd := dist_le_of_eventProbability_le (by linarith [h.powBoundInProof_9]) hq hS.eqv hS.up
     (indepInProof_7 (V := (fun ω => lieLeNorm X' ω - lieLeNorm (submoduleInProof_2 (p ^ n) (lieLeNorm X')) ω)) eqvInProof_51 hi (by traceDivisibilityY)).1
     (indepInProof_7 (V := (fun ω => lieLeNorm X' ω - lieLeNorm E ω)) eqvInProof_51 hi (by traceDivisibilityY)).1
     ((measureRealMonoSubmoduleLe fun ω hNeInProof heq => hNeInProof (by simp only [mvPolynomialPolynomial_2, lieLeNorm, heq])).trans hat)

@@ -10,7 +10,7 @@ open Fintype (card)
 theorem LeOfAddLeRightLeOfAddLeLeftTheory.exceptionalInProof_3 {σ τ K : Type} [CommRing K] {e e' : ℕ} {t : σ → K} {t' : τ → K} (g : τ → σ) (s : g.Surjective) (l : e ≤ e')
     (h : ∀ a, t' a = t (g a)) : Exceptional e t → Exceptional e' t' := fun ⟨H, a, b, c⟩ =>
   ⟨rename (Function.surjInv s) H, (map_ne_zero_iff _ (rename_injective _ (Function.injective_surjInv s))).2 a,
-    (fromBlocksIdentity τ τ e e' _ 0).1 l ((fromBlocksIdentity σ τ e 0 H 0).2.2.2.2.2.2.2.2.2.1 b _), by
+    (boundedPolynomialClosure τ τ e e' _ 0).1 l ((boundedPolynomialClosure σ τ e 0 H 0).2.2.2.2.2.2.2.2.2.1 b _), by
       rw [aeval_rename, ← c]
       exact congrArg (aeval · H) (_root_.funext fun i => (h _).trans (congrArg t (Function.surjInv_eq s i)))⟩
 theorem LeOfAddLeRightLeOfAddLeLeftTheory.smImpl {M κ δ l : ℕ} {D : IsSymmSubCondition M κ δ} {z : SubmoduleSubringCarrier M} (h : z ∈ D.P l) {c : ℚ} (n : (c : AlgebraicClosureCarrier) ≠ 0) : (c : AlgebraicClosureCarrier) • z ∈ D.P l :=
@@ -29,7 +29,7 @@ theorem exceptionalInl : ContainsSpecialLinearCardCondition_3 := fun M κ δ k j
   obtain ⟨oneMemPow, d', powBoundInProof, oneBound⟩ := R.off
   refine ⟨R.Δ * rename R.e (map (algebraMap ℚ AlgebraicClosureCarrier) Γ), ⟨fun m => (D.prime.mem_or_mem m).elim oneMemPow fun m =>
     g0Impl ((map_eq_zero_iff _ (map_injective _ (RingHom.injective _))).1 (R.ind _ m)), d' + d,
-      cMFieldProperties 1 12 ((Le.subInProof_2 (cardLeMinpoly 12)).add (.subInProof_2 g2)), oneBound.mul (g1.map _).rename_isHomogeneous⟩, fun z m n => ?_⟩
+      le_T_of_tower_bound 1 12 ((Le.subInProof_2 (le_T_of_le 12)).add (.subInProof_2 g2)), oneBound.mul (g1.map _).rename_isHomogeneous⟩, fun z m n => ?_⟩
   choose r hr using m.2.2.1
   obtain rfl : z = algebraMap ℚ AlgebraicClosureCarrier ∘ r := _root_.funext hr
   rw [map_mul, mul_ne_zero_iff, eval_rename, Function.comp_assoc, ← map_eval, map_ne_zero (algebraMap ℚ AlgebraicClosureCarrier)] at n

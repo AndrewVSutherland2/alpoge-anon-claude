@@ -30,7 +30,7 @@ theorem comapIdentity_36 (Λ : ∀ v, M.Sub (Fin (q v))) (e : ℕ) :
 variable {g} (hg : ∀ v, (g v).det ≠ 0)
 include hg
 
-theorem matrixBound_164 (e : ℕ) : (𝔟.b e).map (matrixInProof_389 g q e) ≤ subInProof_132 q fun v => 𝔟.supportMemIdeal (g v) (q v) :=
+theorem matrixBound_164 (e : ℕ) : (𝔟.b e).map (matrixInProof_389 g q e) ≤ subInProof_132 q fun v => 𝔟.truncComap (g v) (q v) :=
   iffAppLe _ fun v => (comapIdentity_19 (hg v) (q v) _).trans_le
     (le_iSup (fun e => ((𝔟.b e).comap (symPowMatrix (g v) e)).map (trunc K (q v) e)) e)
 
@@ -61,8 +61,8 @@ theorem comapMatrix_2 (e : ℕ) (T : M.Sub (Σ v, Fin (q v))) :
 
 theorem tendstoGt_5 (Λ : ∀ v, M.Sub (Fin (q v))) :
     Tendsto (fun e => rank (M := M) (𝔟.b (e + ∑ v, q v) ⊓ ⨅ v, (Λ v).comap (matrixInProof_66 (g v) (q v) _)) -
-      rank (𝔟.b e)) atTop (𝓝 (∑ v, rank (M := M) (𝔟.supportMemIdeal (g v) (q v) ⊓ Λ v))) := by
-  set T := subInProof_132 q fun v => 𝔟.supportMemIdeal (g v) (q v) with hT
+      rank (𝔟.b e)) atTop (𝓝 (∑ v, rank (M := M) (𝔟.truncComap (g v) (q v) ⊓ Λ v))) := by
+  set T := subInProof_132 q fun v => 𝔟.truncComap (g v) (q v) with hT
   set I : ℕ → M.Sub (Σ v, Fin (q v)) := fun e => (𝔟.b (e + ∑ v, q v)).map (matrixInProof_389 g q _) with hI
   have hle : ∀ e, I e ≤ T := fun e => matrixBound_164 𝔟 q hg _
   have hlim : Tendsto (fun e => rank (I e)) atTop (𝓝 (rank T)) := by
@@ -71,7 +71,7 @@ theorem tendstoGt_5 (Λ : ∀ v, M.Sub (Fin (q v))) :
     refine h.congr fun e => ?_
     simpa using comapMatrix_2 𝔟 q hg matrixInProof_15 e ⊤
   simp only [← comapIdentity_36, comapMatrix_2 𝔟 q hg matrixInProof_15]
-  rw [← sumIdentity_140, show (subInProof_132 q fun v => 𝔟.supportMemIdeal (g v) (q v) ⊓ Λ v) = T ⊓ subInProof_132 q Λ from
+  rw [← sumIdentity_140, show (subInProof_132 q fun v => 𝔟.truncComap (g v) (q v) ⊓ Λ v) = T ⊓ subInProof_132 q Λ from
     (iffIffForallAndGt _ _ _).symm]
   have hlowImpl : Tendsto (fun e => rank (M := M) (T ⊓ subInProof_132 q Λ) - (rank T - rank (I e))) atTop
       (𝓝 (rank (M := M) (T ⊓ subInProof_132 q Λ))) := by

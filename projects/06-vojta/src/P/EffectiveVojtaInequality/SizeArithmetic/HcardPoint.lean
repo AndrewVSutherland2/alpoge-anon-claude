@@ -501,8 +501,8 @@ theorem hcardPoint : DualConditionLiftConditionCondition_4 := by
             simp [h, h']) x,
         fun k hk => by
           have h := hderiv k 0 (fun l => by
-            have existsDenCast : k ≠ eq (Sum.inl l) := fun h' => hk ⟨l, h'.symm⟩
-            simp [hD', existsDenCast]) x
+            have argumentInProof_398 : k ≠ eq (Sum.inl l) := fun h' => hk ⟨l, h'.symm⟩
+            simp [hD', argumentInProof_398]) x
           simpa using h⟩ }
   exact ⟨𝒢', ε, x', eq, fun t => ⟨⟨hxA t, hsize t⟩, (hx' t).2⟩, fun i => rfl, fun u => hTe (Sum.inr u),
     fun t ht => heq t ht⟩

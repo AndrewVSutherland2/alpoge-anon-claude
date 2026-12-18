@@ -115,7 +115,7 @@ theorem haveINeZero_4 : BaseUnivFilterCondition := by
     rw [k4] at k2Impl
     exact k2Impl
   · intro γ hγ
-    obtain ⟨τ, hτ, transcendentalAlgebraMap_9⟩ := siegelEqZeroOrPos g
+    obtain ⟨τ, hτ, transcendentalAlgebraMap_9⟩ := exists_siegel_stabilizer_pm_one g
     obtain ⟨δ, hδ, hcg, e⟩ := h₃ τ (arithmeticActionImpl γ.1 τ) hτ (castToBlocks_3 g _ _ γ.2 hτ).2
       ((aevalIff_7 _ _).1 (spanBoundArithmeticAction_2 hγ τ hτ))
     let d : submoduleAddSubmonoid g := ⟨δ, hδ⟩

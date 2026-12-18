@@ -10,11 +10,11 @@ noncomputable section
 namespace Arithmetic.V.SchemeSetting
 open Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives SchemeToBaseSpecToBaseData
 
-theorem liftJump_2 {G : ℕ → ℕ} (hG : ValuationCondition G) : Lift G (jump G) :=
+theorem liftJump_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) : Lift G (jump G) :=
   ⟨hG, fun b => by simpa using hG.powLeJump (i := 1) (by norm_num) b⟩
 
 theorem jumpInProof_25 (generator : LiftCondition_164)
-    (comparison : LiftCondition_161) {G : ℕ → ℕ} (hG : ValuationCondition G) :
+    (comparison : LiftCondition_161) {G : ℕ → ℕ} (hG : IsGrowthFunction G) :
     NumberFieldIntermediateField_3 (jump G) ∧ NumberFieldIdealSheafDataCondition_6 (jump G) := by
   have gb := hG.liftInProof_3 0 fun _ h => generator _ _ h
   have padicIntDistinct := hG.liftInProof_3 1 fun _ h => comparison _ _ h (gb.at hG 1)

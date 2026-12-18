@@ -11,7 +11,7 @@ open Arithmetic.V.EffectiveForm
 
 theorem rootHeightAfterJumps : RootHeightAfterJumps := by
   intro G hG _ H hH
-  have hK : ValuationCondition (jump^[7] G) := hG.valuationConditionEffectiveForm 7
+  have hK : IsGrowthFunction (jump^[7] G) := hG.valuationConditionEffectiveForm 7
   have hM : Lift (jump^[7] G) (jump^[7] G)^[99] := ⟨hK, fun _ => le_rfl⟩
   refine Arithmetic.V.BoundedDegreeImpl.ExplicitInequalitiesImpl.hliftHquot _ H ⟨hK.iterate (by norm_num), fun b => ?_⟩ (finrankFinrankPos_3 _ _ hM)
   rw [← Function.iterate_mul]

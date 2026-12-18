@@ -59,7 +59,7 @@ theorem sized_of_prob_ne_le : SubmoduleLocCondition_6 := by
   refine ⟨l', ?_⟩
   have := isProbabilityMeasureInProof_3 h.1
   have := isProbabilityMeasureInProof_3 l'
-  have h1 : fderivEqAdd (castGtNeSec Z') (castGtNeSec Z) ≤ π' := by
+  have h1 : tvDist (castGtNeSec Z') (castGtNeSec Z) ≤ π' := by
     refine (realBound_3 (ResidueGeometry.Loc.pi l') (ResidueGeometry.Loc.pi h.1)).trans (le_trans ?_ hoff)
     refine measureReal_mono (fun ω hω => ?_)
     by_contra hc

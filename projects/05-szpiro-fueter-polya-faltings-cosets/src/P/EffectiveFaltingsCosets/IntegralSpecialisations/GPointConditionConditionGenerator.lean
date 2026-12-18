@@ -132,7 +132,7 @@ private theorem algOfSize_36 (W : ι → C) (T₀ : Finset ι) {m g : ℕ} (hmgI
       rw [h1]
       exact algOfSizeGen_2 W T₀ hmgImpl _ (heightLeFinrank _)
 
-theorem genGenIdentity {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) (W : ι → C) (T₀ : Finset ι)
+theorem genGenIdentity {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) (W : ι → C) (T₀ : Finset ι)
     (aevalEqPolynomial : Basis (Fin T₀.card) (gen W) (Derivation ℚ (gen W) (gen W))) (m : ℕ) (hm : Fintype.card ι + 2 ≤ m)
     (hind : AlgebraicIndependent ℚ fun t : T₀ => W t) (heightLeFinrank : ∀ i, AlgOfSize m (fun t : T₀ => W t) (W i)) :
     AlgebraicIndependentAlgOfSize (G m) (pairOfGenerators W aevalEqPolynomial) (cardInProof_19 T₀) := by

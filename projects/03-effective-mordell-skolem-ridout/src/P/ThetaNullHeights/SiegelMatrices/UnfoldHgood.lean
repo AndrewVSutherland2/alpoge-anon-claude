@@ -225,7 +225,7 @@ theorem unfoldHgood_3 (hC : NumberFieldMvPolynomialCondition_95) (hK : MvPolynom
       | some b => simp [x, Cone.elimAlgebraMap]
     rw [heq, hxh]
     have hsS : (s : ℝ) ≤ S := by
-      have : s ≤ S := le_trans (by omega : s ≤ s + N) ((hL.1.valuationStrictBound_2 (s + N)).le.trans hS1)
+      have : s ≤ S := le_trans (by omega : s ≤ s + N) ((hL.1.lt_apply (s + N)).le.trans hS1)
       exact_mod_cast this
     have hfacInProof : (0 : ℝ) ≤ finrank ℚ L' := by positivity
     nlinarith [mul_le_mul_of_nonneg_right hsS hfacInProof]

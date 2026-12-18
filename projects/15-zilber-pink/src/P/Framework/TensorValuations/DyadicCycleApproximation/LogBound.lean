@@ -30,13 +30,13 @@ theorem powLeExp_15 {u N n : ℕ} {C : ℝ} (hu : 1 ≤ u) (hn : 1 ≤ n) (hC : 
   have shortInProof_3 : 1 ≤ C * n := by
     have : (1 : ℝ) ≤ n := by exact_mod_cast hn
     nlinarith
-  have differentiableOnEqExp : C * n ≤ m * Real.log 2 := by
+  have argumentInProof_397 : C * n ≤ m * Real.log 2 := by
     have h1 : (N : ℝ) ≤ 100 * m + 99 := by exact_mod_cast hMatrixBound_9
     have hMBound : 3 * (C * n) ≤ m := by linarith
     have : C * n ≤ 3 * (C * n) * Real.log 2 := by nlinarith [Real.log_two_gt_d9]
     nlinarith [mul_le_mul_of_nonneg_right hMBound (Real.log_pos one_lt_two).le]
   have hexpImpl : Real.exp (C * n) ≤ 2 ^ m :=
-    calc Real.exp (C * n) ≤ Real.exp (m * Real.log 2) := Real.exp_le_exp.2 differentiableOnEqExp
+    calc Real.exp (C * n) ≤ Real.exp (m * Real.log 2) := Real.exp_le_exp.2 argumentInProof_397
       _ = 2 ^ m := by rw [Real.exp_nat_mul, Real.exp_log two_pos]
   calc _ ≤ 1 / (2 : ℝ) ^ (m + 1) + 1 / 2 ^ (m + 1) := by linarith
     _ = 1 / 2 ^ m := by rw [pow_succ]; ring
@@ -61,14 +61,14 @@ theorem logLeMul_10 (K a : ℝ) (hK : 0 ≤ K) (ha : 1 ≤ a) {η : ℝ} (hη : 
     le_of_pow_le_pow_left₀ (by norm_num : 3 ≠ 0) ht0Impl (by rw [mul_pow]; exact hn)
   have hCt : C ≤ t := by nlinarith
   have hla : 0 ≤ Real.log a := Real.log_nonneg ha
-  have differentiableOnEqExp : Real.log (a * t ^ 3) ≤ (Real.log a + 3) * t := by
+  have argumentInProof_397 : Real.log (a * t ^ 3) ≤ (Real.log a + 3) * t := by
     rw [Real.log_mul (by linarith : (0 : ℝ) < a).ne' (pow_pos (by linarith) 3).ne',
       Real.log_pow]
     have := Real.log_le_sub_one_of_pos (by linarith : 0 < t)
     push_cast
     nlinarith [mul_le_mul_of_nonneg_left (by linarith : 1 ≤ t) hla]
   calc K * C ^ 2 * Real.log (a * t ^ 3) ≤ K * C ^ 2 * ((Real.log a + 3) * t) :=
-        mul_le_mul_of_nonneg_left differentiableOnEqExp (mul_nonneg hK (sq_nonneg C))
+        mul_le_mul_of_nonneg_left argumentInProof_397 (mul_nonneg hK (sq_nonneg C))
     _ = C ^ 2 * t * (K * (Real.log a + 3)) := by ring
     _ ≤ C ^ 2 * t * (η * M) := mul_le_mul_of_nonneg_left hKM (mul_nonneg (sq_nonneg C) ht0Impl)
     _ ≤ η * t ^ 3 := by

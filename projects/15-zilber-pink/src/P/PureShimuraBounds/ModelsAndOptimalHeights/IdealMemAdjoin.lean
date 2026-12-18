@@ -33,15 +33,15 @@ theorem evalIdentity_16 {κ ν ι : Type} (Ψ : MvPolynomial (κ ⊕ Option ν) 
   | add p q u v => simp only [map_add, u, v]
   | mul_X p i u => simp only [map_mul, u]; rcases i with i | _ | i <;> simp
 
-theorem mulIdentity_18 (cn : AutomorphicForms.BasisAevalIdentityCondition) (a : ArithmeticActionCondition_2 D.L D.y₀ β) (h : SubgroupEquivSubmoduleCondition D w u α o q) (h' : SubgroupEquivSubmoduleCondition D w u β q q') : SubgroupEquivSubmoduleCondition D w u (α * β) o q' := fun y m => by
+theorem mulIdentity_18 (cn : AutomorphicForms.BasisAevalIdentityCondition) (a : IsAut D.L D.y₀ β) (h : SubgroupEquivSubmoduleCondition D w u α o q) (h' : SubgroupEquivSubmoduleCondition D w u β q q') : SubgroupEquivSubmoduleCondition D w u (α * β) o q' := fun y m => by
   rw [arithmeticActionIdentity, h _ (arithmeticActionMembership a m), h' y m, mulIdentity_14, (valuationSubringValuation cn a m).2.1, smul_smul, mul_pow]
 
-theorem qIdentity_15 (cn : AutomorphicForms.BasisAevalIdentityCondition) (a : ArithmeticActionCondition_2 D.L D.y₀ β) (i : Function.Injective (u D.y₀)) (h : SubgroupEquivSubmoduleCondition D w u β o q) (h' : SubgroupEquivSubmoduleCondition D w u β o q') :
+theorem qIdentity_15 (cn : AutomorphicForms.BasisAevalIdentityCondition) (a : IsAut D.L D.y₀ β) (i : Function.Injective (u D.y₀)) (h : SubgroupEquivSubmoduleCondition D w u β o q) (h' : SubgroupEquivSubmoduleCondition D w u β o q') :
     q = q' :=
   i (smul_right_injective _ (pow_ne_zero w (valuationSubringValuation cn a mvPolynomialEqSum).1) ((h _ mvPolynomialEqSum).symm.trans (h' _ mvPolynomialEqSum)))
 
-theorem idealEqCastGt_3 (cn : AutomorphicForms.BasisAevalIdentityCondition) {φ : MatrixMvPolynomialCondition D.n ℝ → ℂ} (l : matrixInProof_18 D Γ w φ) (d : δ ∈ Γ) (e : δ * β = α * γ) (a : ArithmeticActionCondition_2 D.L D.y₀ α)
-    (b : ArithmeticActionCondition_2 D.L D.y₀ β) (c : ArithmeticActionCondition_2 D.L D.y₀ γ) {y : MatrixMvPolynomialCondition D.n ℝ} (m : y ∈ D.X) :
+theorem idealEqCastGt_3 (cn : AutomorphicForms.BasisAevalIdentityCondition) {φ : MatrixMvPolynomialCondition D.n ℝ → ℂ} (l : matrixInProof_18 D Γ w φ) (d : δ ∈ Γ) (e : δ * β = α * γ) (a : IsAut D.L D.y₀ α)
+    (b : IsAut D.L D.y₀ β) (c : IsAut D.L D.y₀ γ) {y : MatrixMvPolynomialCondition D.n ℝ} (m : y ∈ D.X) :
     idealInProof D α w φ (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ w * idealInProof D β w φ y := by
   have j := (valuationSubringValuation cn b m).2.1 (adjoinEqA D δ)
   have a0 := (valuationSubringValuation cn a (arithmeticActionMembership c m)).1
@@ -67,7 +67,7 @@ theorem openPartialHomeomorphEqTarget [Fintype μ] (cn : AutomorphicForms.BasisA
     (c : D.subringInProof_4 M (k * 1) χ) (m : φ ∈ D.castGtDet) (l : matrixInProof_18 D Γ (k * (j + 1) * i) φ) (t : μ → ℂ) : ∃ U : _ → Fin N → Fin 2 → ℂ,
       submoduleInProof_7 D M (k * ((j + 1) * (i + 1))) U ∧ ∀ y ∈ D.X, U y o 1 = χ y ^ (j + 1) * φ y ∧
         ∀ q, U y q 0 = χ y ^ ((j + 1) * i + 1) * t ⬝ᵥ u y q := by
-  have auImpl : ∀ {γ}, γ ∈ D.subMembership M → ArithmeticActionCondition_2 D.L D.y₀ γ := fun h => (((lv D M).1 _).1 h).1
+  have auImpl : ∀ {γ}, γ ∈ D.subMembership M → IsAut D.L D.y₀ γ := fun h => (((lv D M).1 _).1 h).1
   choose ρ r1 r2 using comapIffValuation.2.2.2.2
   refine ⟨fun y q => ![χ y ^ ((j + 1) * i + 1) * t ⬝ᵥ u y q, χ y ^ (j + 1) * idealInProof D (ρ q) (k * (j + 1) * i) φ y],
     ⟨fun q => Fin.forall_fin_two.2 ⟨(subalgebraInProof_6 D).mul_mem ((subalgebraInProof_6 D).pow_mem c.1 _) (sumIdentity_5 _ fun a => (subalgebraInProof_6 D).smul_mem (comapIffValuation.1.1 q a) (t a)),

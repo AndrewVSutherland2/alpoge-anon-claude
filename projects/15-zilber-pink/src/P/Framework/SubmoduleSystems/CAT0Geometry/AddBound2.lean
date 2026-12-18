@@ -105,7 +105,7 @@ theorem addLeENNReal {f : ℝ → ℝ} (hf : Continuous f) (hg : Continuous g) {
   obtain ⟨hMvPowerSeries_11, hAevalIdentity_38, hF⟩ := Metric.continuous_iff.1 hf a (ε / 3) (by positivity)
   obtain ⟨hMetricContinuousIff, hTsupportEqBallSubsetBall, hA⟩ := Metric.continuous_iff.1 hg a (ε / 3) (by positivity)
   obtain ⟨hExpIdentity_56, boundedDegree_142, hB⟩ := Metric.continuous_iff.1 hg b (ε / 3) (by positivity)
-  obtain ⟨m, hm0, hAndEventuallyGtAtTop, hmf, charZeroSubEqZero, hmb⟩ : ∃ m > 0, m ≤ ε ∧ m ≤ hMvPowerSeries_11 ∧ m ≤ hMetricContinuousIff ∧ m ≤ hExpIdentity_56 :=
+  obtain ⟨m, hm0, hAndEventuallyGtAtTop, hmf, argumentInProof_395, hmb⟩ : ∃ m > 0, m ≤ ε ∧ m ≤ hMvPowerSeries_11 ∧ m ≤ hMetricContinuousIff ∧ m ≤ hExpIdentity_56 :=
     ⟨min ε (min hMvPowerSeries_11 (min hMetricContinuousIff hExpIdentity_56)), by positivity, by simp, by simp, by simp, by simp⟩
   have hδ : 0 < m / 2 := by positivity
   set k := ⌈(b - a) / (m / 2)⌉₊

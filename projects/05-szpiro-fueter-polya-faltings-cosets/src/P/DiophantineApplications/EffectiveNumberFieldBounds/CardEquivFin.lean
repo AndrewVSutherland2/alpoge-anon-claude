@@ -182,12 +182,12 @@ theorem cardEquivFin_5 : LiftCondition_228 := by
     refine ⟨fun a ha h => hz ?_, fun a ha h => hw ?_⟩ <;>
       simp only [S, Matrix.cons_val_zero, Matrix.cons_val_one, Finset.mem_filter,
         Finset.mem_univ, true_and] at ha h <;> rwa [h]
-  have hg1 : g ≤ G^[1] g := hG.bLePow 1 g
+  have hg1 : g ≤ G^[1] g := hG.le_iterate 1 g
   have hPowEqLeTrans_40 : 2 ≤ G^[1] g := by have := hG.addBound_4 g; simp only [Function.iterate_one]; omega
-  have h2g : 2 * g ≤ G^[2] g := hG.mulLeMax hPowEqLeTrans_40 hg1
-  have hg0 : 2 * g + 2 ≤ G^[3] g := hG.add_memInProof h2g (hG.up hPowEqLeTrans_40 (by norm_num : 1 ≤ 2))
-  have hCardIdentity_14 : 2 * G g ≤ G^[2] g := hG.mulLeMax hPowEqLeTrans_40 le_rfl
-  have hPowEqAddMem_10 : g₁ ≤ G^[4] g := hG.add_memInProof hg0 (hG.up hCardIdentity_14 (by norm_num : 2 ≤ 3))
+  have h2g : 2 * g ≤ G^[2] g := hG.mul_le_iterate_succ hPowEqLeTrans_40 hg1
+  have hg0 : 2 * g + 2 ≤ G^[3] g := hG.add_le_iterate_succ h2g (hG.up hPowEqLeTrans_40 (by norm_num : 1 ≤ 2))
+  have hCardIdentity_14 : 2 * G g ≤ G^[2] g := hG.mul_le_iterate_succ hPowEqLeTrans_40 le_rfl
+  have hPowEqAddMem_10 : g₁ ≤ G^[4] g := hG.add_le_iterate_succ hg0 (hG.up hCardIdentity_14 (by norm_num : 2 ≤ 3))
   rcases hIn g₁ s.card 2 0 P Fin.elim0 (by omega) hP hbasis S hS F e ![z, w]
     (fun r hr => RingHom.mem_ker.1 hr) hframe hx with hE | key
   · left
@@ -259,28 +259,28 @@ theorem cardEquivFin_5 : LiftCondition_228 := by
     have h₀ : 0 ≤ Real.log |(discr F : ℝ)| := by
       rw [← Int.cast_abs]
       exact Real.log_intCast_nonneg _
-    have differentiableOnEqExp : Real.log |(discr F : ℝ)| ≤ g := by
+    have argumentInProof_397 : Real.log |(discr F : ℝ)| ≤ g := by
       refine (Real.log_le_self (abs_nonneg _)).trans ?_
       rw [← Int.cast_abs, Int.abs_eq_natAbs]
       exact_mod_cast hF.2
     exact mul_le_mul (by exact_mod_cast hG.1 (by have := hF.1; omega)) (by linarith)
       (by linarith) (Nat.cast_nonneg _)
-  have hgg : 2 * g * g ≤ G^[3] g := hG.mulLeMax h2g (hG.up hg1 (by norm_num : 1 ≤ 2))
+  have hgg : 2 * g * g ≤ G^[3] g := hG.mul_le_iterate_succ h2g (hG.up hg1 (by norm_num : 1 ≤ 2))
   have hPowIdentity_629 : 2 * g + 2 * g * (2 * g) ≤ G^[4] g :=
-    hG.add_memInProof (hG.up h2g (by norm_num : 2 ≤ 3)) (hG.mulLeMax h2g h2g)
+    hG.add_le_iterate_succ (hG.up h2g (by norm_num : 2 ≤ 3)) (hG.mul_le_iterate_succ h2g h2g)
   have hPowIdentity_419 : 2 * (2 * g + 2 * g * (2 * g)) ≤ G^[5] g :=
-    hG.mulLeMax (hG.up hPowEqLeTrans_40 (by norm_num : 1 ≤ 4)) hPowIdentity_629
+    hG.mul_le_iterate_succ (hG.up hPowEqLeTrans_40 (by norm_num : 1 ≤ 4)) hPowIdentity_629
   have hIccIdentity_2 : 2 * g + 1 ≤ G^[3] g :=
-    hG.add_memInProof h2g (hG.up (le_trans (by norm_num) hPowEqLeTrans_40) (by norm_num : 1 ≤ 2))
+    hG.add_le_iterate_succ h2g (hG.up (le_trans (by norm_num) hPowEqLeTrans_40) (by norm_num : 1 ≤ 2))
   have hFInProof : G (g₁ + g) ≤ G^[6] g :=
-    hG.powBoundInProof_4 (hG.add_memInProof hPowEqAddMem_10 (hG.up hg1 (by norm_num : 1 ≤ 4)))
-  have hPowEqAddMem : 1 + g ≤ G^[2] g := hG.add_memInProof (le_trans (by norm_num) hPowEqLeTrans_40) hg1
+    hG.powBoundInProof_4 (hG.add_le_iterate_succ hPowEqAddMem_10 (hG.up hg1 (by norm_num : 1 ≤ 4)))
+  have hPowEqAddMem : 1 + g ≤ G^[2] g := hG.add_le_iterate_succ (le_trans (by norm_num) hPowEqLeTrans_40) hg1
   have hK : 2 * (2 * g + 2 * g * (2 * g)) * (2 * g + 1) + 2 * g * g + G (g₁ + g) * (1 + g) +
       2 * G (2 * g + 2) ≤ G' g :=
-    hL.le (hG.add_memInProof (hG.add_memInProof (hG.add_memInProof
-      (hG.mulLeMax hPowIdentity_419 (hG.up hIccIdentity_2 (by norm_num : 3 ≤ 5))) (hG.up hgg (by norm_num : 3 ≤ 6)))
-      (hG.mulLeMax hFInProof (hG.up hPowEqAddMem (by norm_num : 2 ≤ 6))))
-      (hG.up (hG.mulLeMax (hG.up hPowEqLeTrans_40 (by norm_num : 1 ≤ 4)) (hG.powBoundInProof_4 hg0))
+    hL.le (hG.add_le_iterate_succ (hG.add_le_iterate_succ (hG.add_le_iterate_succ
+      (hG.mul_le_iterate_succ hPowIdentity_419 (hG.up hIccIdentity_2 (by norm_num : 3 ≤ 5))) (hG.up hgg (by norm_num : 3 ≤ 6)))
+      (hG.mul_le_iterate_succ hFInProof (hG.up hPowEqAddMem (by norm_num : 2 ≤ 6))))
+      (hG.up (hG.mul_le_iterate_succ (hG.up hPowEqLeTrans_40 (by norm_num : 1 ≤ 4)) (hG.powBoundInProof_4 hg0))
         (by norm_num : 5 ≤ 8))) (by norm_num)
   have hK' : 2 * ((2 * g + 2 * g * (2 * g) : ℕ) : ℝ) * (2 * g + 1) + 2 * g * g +
       G (g₁ + g) * (1 + g) + 2 * G (2 * g + 2) ≤ G' g := by exact_mod_cast hK

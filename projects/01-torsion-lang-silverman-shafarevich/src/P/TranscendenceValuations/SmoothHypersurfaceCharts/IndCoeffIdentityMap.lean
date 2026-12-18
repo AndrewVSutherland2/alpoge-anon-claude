@@ -5,10 +5,10 @@ set_option autoImplicit false
 namespace ProjectiveVarieties.K
 open Set Matrix UniformBounds
 
-theorem indCoeffIdentityMap : SmoothHypersurfacesProjectiveData → MvPolynomialIsHomogeneousCondition_10 := fun o k E _ _ _ _ n z _ μ X _ b l m x π hAlgebraMapNeZero_2 tm h sl => by
+theorem indCoeffIdentityMap : SmoothHypersurfacesProjectiveData → MvPolynomialIsHomogeneousCondition_10 := fun o k E _ _ _ _ n z _ μ X _ b l m x π argumentInProof_406 tm h sl => by
   have := zeroLocusGt k E
-  have T := o.tensor E _ _ X.A _ b Unit (fun _ => ()) (fun _ => 0) m (fun _ => ()) π (fun _ _ _ u => absurd rfl u) (fun _ s S u w => sl s S u fun i y => absurd trivial y) hAlgebraMapNeZero_2 fun _ _ => rfl
-  obtain ⟨I₀, i0⟩ := Function.ne_iff.1 hAlgebraMapNeZero_2
+  have T := o.tensor E _ _ X.A _ b Unit (fun _ => ()) (fun _ => 0) m (fun _ => ()) π (fun _ _ _ u => absurd rfl u) (fun _ s S u w => sl s S u fun i y => absurd trivial y) argumentInProof_406 fun _ _ => rfl
+  obtain ⟨I₀, i0⟩ := Function.ne_iff.1 argumentInProof_406
   have : Nonempty (Fin m → Fin n) := ⟨I₀⟩
   have f1 : (Function.support fun p => Real.log (⨆ I, X.A.v p (tensorPowerMulVec (X.co z p) (X.A.e p ∘ π) I))).Finite :=
     (b.2.union ((finite_iUnion fun I => X.A.fin (π I)).union (X.A.fin (π I₀)⁻¹))).subset fun p u => by_contra fun y => u (by

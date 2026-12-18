@@ -16,7 +16,7 @@ private theorem appIdentity_41 {T : ClosedSubmoduleSystem} {Γ : Type} [Group Γ
   unfold ClosedSubmoduleSystem.comapDistinct
   rw [a.rel g _ hX S hS, a.rel g S hS _ hX]
 
-private theorem unfoldAppIdentityEq (A : SubmoduleMaskElimMaskData) (q : Nat.Primes) (g : subgroupEquiv) (T : A.M.Sub Unit) (n : A.X q) :
+private theorem unfoldAppIdentityEq (A : SubmoduleMaskElimMaskData) (q : Nat.Primes) (g : mixedRenamingGroup) (T : A.M.Sub Unit) (n : A.X q) :
     A.B.grpOverPrimes q (A.cardPos_2 g T) (g • n) = A.B.grpOverPrimes q T n := by
   unfold NumberFieldPrimesPlaceDegData.grpOverPrimes
   rw [← A.B.hAppEqGrpOver q g Unit T]

@@ -21,9 +21,9 @@ variable {A : ArithmeticGaussianGeometry} {k : ℕ} (F : NodeInjInjectiveNodeDat
 
 theorem relLeENNReal_9 (ℓ : Nat.Primes) {𝔟 : SaturatedFamily A.M} (hConstBound : 𝔟.HasFiniteDegree) {b i : ℕ}
     (hb : 1 ≤ b) (hbiImpl : b ≤ i) (hi : i ≤ 2 * F.intermediateFieldFrame) {ε : ℝ} (hε : 0 < ε) : ∃ e : ℕ,
-      (A.pl ℓ).T.rel (SubmoduleSystem.Sub.pi fun v => A.realize ℓ (𝔟.supportMemIdeal (F.E.g v) b))
+      (A.pl ℓ).T.rel (SubmoduleSystem.Sub.pi fun v => A.realize ℓ (𝔟.truncComap (F.E.g v) b))
           ((A.realize ℓ (𝔟.b e)).map (F.matrixInProof_231 b e) ⊔
-            SubmoduleSystem.Sub.pi fun v => (A.realize ℓ (𝔟.supportMemIdeal (F.E.g v) b)).map
+            SubmoduleSystem.Sub.pi fun v => (A.realize ℓ (𝔟.truncComap (F.E.g v) b)).map
               (polyMulMatrix (((F.univErase v).comp (Polynomial.X + Polynomial.C (F.node v))) ^ i) b b)) ≤
         ENNReal.ofReal (𝔟.rank * ((b : ℝ) ^ 2 / 2) * ∑ v, (padicValInt ℓ (F.metricStrictBound v) : ℝ)) +
           ENNReal.ofReal (∑ v, F.padicValIntInProof_3 ℓ v * ZeroFreeHalfPlane.valuationIdentity ℓ 𝔟 (F.node v : ZMod ℓ) b) + ENNReal.ofReal ε := by

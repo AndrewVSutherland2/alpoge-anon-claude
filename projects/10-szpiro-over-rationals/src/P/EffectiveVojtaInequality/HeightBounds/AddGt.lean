@@ -11,7 +11,7 @@ theorem V.addGt_186 (d : ℕ) : PairNumberFieldCondition_2 {d} fun C L => L + C 
       (dualConstants_2 DerivationCharZeroTheory.dualCondition DerivationCharZeroTheory.intermediateFieldAdjoin adjoinRange_5 DerivationCharZeroTheory.arithmeticInProof_78
         CharZeroCondition.absoluteValueLogMax) (hmainToAlgHom SpaceAnalyticAtCondition.dualLiftStrictValuation.2)
       (liftCondition_78 dualInProof_4 DerivationCharZeroTheory.intermediateFieldAdjoin (PlaceDeterminants.valDual_2 ultraproduct_exists_and_placeSum_le.2.1)
-        (UltrafilterLogDerivatives.dualDualCondition (V.evalDistinctElim.mono (Set.subset_univ _))))
+        (UltrafilterLogDerivatives.dualDualCondition (V.matrixDetNumberFieldCondition_univ.mono (Set.subset_univ _))))
       (hcompHspan finitePlace_2 vecMulVecVecMulVecApply)) d
 
 theorem addGt_194 : IsWeightedHomogeneousLogHeightTheory.PderivCondition := fun d => V.PderivCondition.existsKeyMvPolynomial (V.addGt_186 d)

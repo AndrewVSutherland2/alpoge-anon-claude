@@ -44,7 +44,7 @@ theorem asIdealEqAlgebraMap (w : PrImpl L) {z : L} (hz : w.valuation L z ≤ 1) 
   have hvb : w.intValuation b ≠ 0 := by
     rw [← HeightOneSpectrum.valuation_of_algebraMap (K := L)]
     exact (Valuation.ne_zero_iff _).2 hbL
-  have differentiableOnEqExp : WithZero.log (w.intValuation b) ≤ 0 := by
+  have argumentInProof_397 : WithZero.log (w.intValuation b) ≤ 0 := by
     rw [← WithZero.exp_le_exp, WithZero.exp_log hvb, WithZero.exp_zero]
     exact w.intValuation_le_one b
   set k : ℕ := (-WithZero.log (w.intValuation b)).toNat with hLogHeight_12

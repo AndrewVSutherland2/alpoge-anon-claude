@@ -26,7 +26,7 @@ theorem matrixEqExp : PtsCardCarrierCondition := fun n L J _ J' m M R r θ ζ a 
       ⟨⟨w, l, fun i => (isFormIff L).2 (p' i)⟩, by rwa [q', h, subMembershipIdentity_4 h], by rwa [q, q', h]⟩ (by unfold CutOutOverField; rwa [q', h])
     unfold FewOptimal CutOutOverField at this ⊢
     rwa [q, h, unfoldEqInProof_4 h h2, unfoldEqInProof_5 h h2, unfoldUnfoldEqEq h, unfoldUnfoldEqEq_2 h] at this
-  · unfold SubMembershipArithmeticAction_4 CutOutOverIntegers DimCondition at e ⊢
+  · unfold SubMembershipArithmeticAction_4 CutOutOverIntegers Arithmetic at e ⊢
     rwa [q, h, subMembershipIdentity_4 h, unfoldEqInProof_7 h, unfoldEqInProof_4 h h2, unfoldEqInProof_5 h h2, unfoldUnfoldEqEq h, unfoldUnfoldEqEq_2 h] at e
 
 theorem shift {G A : Type} [Group G] [MulAction G A] {Γ Λ : Subgroup G} {T T' : Finset G} {j j' : ℕ} {C C' C'' S S' S'' : Set A → Prop}
@@ -47,7 +47,7 @@ theorem aevalIdentity_5 (lv : PureShimura.F.MemCongruenceSubgroupIff) (isHomogen
   obtain ⟨-, -, -, n2Impl, toNNRealSubmodule⟩ := n1 _ _ _ n
   obtain ⟨T, t1, t2⟩ := ar.2
   have v : Γ ≤ D.subMembership 1 := fun γ g => mvPolynomialInProof_2.subMembershipMembership lv (ar.1 γ g)
-  have t3Impl : ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → ∃ t ∈ t1.toFinset, t⁻¹ * γ ∈ Γ := fun γ g => (t2 γ g).imp fun _ k => ⟨t1.mem_toFinset.2 k.1, k.2⟩
+  have t3Impl : ∀ γ, IsAut D.L D.y₀ γ → ∃ t ∈ t1.toFinset, t⁻¹ * γ ∈ Γ := fun γ g => (t2 γ g).imp fun _ k => ⟨t1.mem_toFinset.2 k.1, k.2⟩
   obtain ⟨N, U, m1, -, maxLeMaxRightMap, -, sizeInProof⟩ := sMemEval (H := D.subMembership 1) (fun γ g => t3Impl γ (mvPolynomialInProof_2.subgroupEquiv_2 lv g)) fun γ g => t3Impl γ (mvPolynomialInProof_2.subgroupEquiv_2 lv g)
   have i : Index D.L D.y₀ N U.card := ⟨fun γ g => ar.1 γ (m1 g), U, le_rfl, fun γ g => sizeInProof γ (mvPolynomialInProof_2.subMembershipMembership lv g)⟩
   obtain ⟨P, -, p⟩ := cardLeIntermediateField lv isHomogeneousIdentity evalEqOne finrankEqProd i ⟨ar.1, _, le_rfl, t3Impl⟩ m1 maxLeMaxRightMap

@@ -48,7 +48,7 @@ theorem exists_liftImpl (f k : ℕ) (𝔟 : SaturatedFamily M) (h : 𝔟.HasFini
 
 def aevalEqZero_3 (Λ : Frobenius K) (M : FiniteMassSubmoduleSystem.{0} K) (j : ℕ) : Set (submonoidEnd_2 Λ M) := {x | ∃ i 𝔟 h, x = submonoidEnd_2.gen Λ (j + i) 𝔟 h}
 
-theorem xMembership_9 (j : ℕ) (x : submonoidEnd_2 Λ M) : x ∈ RealValuedLattice.isAlgClosedIsLocalRing (aevalEqZero_3 Λ M j) := fun ε hε => by
+theorem xMembership_9 (j : ℕ) (x : submonoidEnd_2 Λ M) : x ∈ RealValuedLattice.rankClosure (aevalEqZero_3 Λ M j) := fun ε hε => by
   obtain ⟨f, 𝔟, h, isOpenMemTarget⟩ := x.2 _ (half_pos hε)
   obtain ⟨limInProof_3, h', e, -⟩ := exists_liftImpl (Λ := Λ) f j 𝔟 h
   rw [Nat.add_comm] at e

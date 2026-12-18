@@ -44,7 +44,7 @@ theorem foldrMemK {K : Set X} (h0 : (0 : X) ∈ K) (hb : ∀ x ∈ K, ∀ y ∈ 
   | nil => exact h0
   | cons a l ih => exact hb _ (hl a (by simp)) _ (ih fun x hx => hl x (by simp [hx]))
 
-theorem foldrIdentity {K : Set X} (h : SmulBoxMatrixInfixlData K) {l l' : List X} (e : l.Perm l') (hl : ∀ x ∈ l, x ∈ K) :
+theorem foldrIdentity {K : Set X} (h : IsPairingAdditiveCone K) {l l' : List X} (e : l.Perm l') (hl : ∀ x ∈ l, x ∈ K) :
     l.foldr (· ⊞₂ ·) 0 = l'.foldr (· ⊞₂ ·) 0 := by
   induction e with
   | nil => rfl

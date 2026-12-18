@@ -112,7 +112,7 @@ theorem isAlgebraicInProof_11 {P} (f : matrixInProof_34 G → m) (hZImpl : IsPri
     (hinv : ∀ γ ∈ U.Γ, ∀ v ∈ U.Ω, φ (submoduleInProof_13 γ v) = φ v) (ht : lamInProof U φ) : PolynomialMvPolynomialCondition_2 U.Ω (fun v p => U.x v (f p)) φ := by
   choose R intermediateFieldFrame hR using coeffNeEval elimCondition_9 fderivGtInlInr hcoordEach_7 fillFillHnorm hscalarInProof_2 G m U P f hZImpl
   obtain ⟨Q, hQ⟩ := fderivGtInlInr _ (m ⊕ Empty) (Sum.elim R Empty.elim) (by rintro (j | j); exacts [intermediateFieldFrame j, j.elim])
-  have bindEqAdd : ∀ p ∈ openPartialHomeomorphEqTarget U Q, SubMatrixRelEqCases U Q p.1 p.2 := fun p ⟨σ, _, a, b⟩ => a ▸ b.self_of_nhds
+  have bindEqAdd : ∀ p ∈ openPartialHomeomorphEqTarget U Q, IsSolutionAt U Q p.1 p.2 := fun p ⟨σ, _, a, b⟩ => a ▸ b.self_of_nhds
   obtain ⟨T, powerSeries, hT⟩ := valuationBoundImage (denSymInlInr_3 G m _ Empty U Q) (fun p => φ p.2.1)
     (fun p hp => AnalyticAt.comp (g := φ) (f := fun p : inrIdentitySubmodule G (matrixInProof_34 G) Empty => p.2.1) (hφ _ (bindEqAdd p hp).2.1)
       (analyticAt_fst.comp analyticAt_snd))

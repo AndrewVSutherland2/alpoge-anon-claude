@@ -82,7 +82,7 @@ theorem varArithmeticDep_2 : HeightTransferDepConditionCondition := by
   have pderivGt := liouvilleInProof K dep τ hN hS
   have mk := arithmeticCondition K hN
   have hμ := hN.valueNonneg_10
-  have hAlgebraMapNeZero := hN.lamBinEntropy_2.1
+  have argumentInProof_405 := hN.lamBinEntropy_2.1
   have hMemFilterDistinct := hN.leMulOfOneLeLeftMulLeMulOfNonnegLe
   have stepsInProof := matrixIdentity_5.all (Finset.univ : Finset (DepMatrixCarrier K dep)) K.μ _
     fun x _ => logBound_235 liouvilleInProof_17 hN matrixIdentity_5 pderivGt R x
@@ -125,7 +125,7 @@ theorem varArithmeticDep_2 : HeightTransferDepConditionCondition := by
     (mul_le_mul_of_nonneg_right (by simpa using hN.relLe (show 1 ≤ 20 by norm_num))
       hN.valuePos_3.le).trans hN.powBoundInProof_83
   have t1 := mul_le_mul_of_nonneg_right hU hμ
-  have t2 := mul_le_mul hC hMemFilterDistinct hAlgebraMapNeZero hPowEqBy_17.le
+  have t2 := mul_le_mul hC hMemFilterDistinct argumentInProof_405 hPowEqBy_17.le
   have t3Impl : ((Finset.range K.j₀).card : ℝ) * (K.S.lamBinEntropy_2 + K.S.lamBinEntropy_2) ≤ (K.Q : ℝ) ^ 15 * K.μ :=
     calc ((Finset.range K.j₀).card : ℝ) * (K.S.lamBinEntropy_2 + K.S.lamBinEntropy_2)
         ≤ (K.Q : ℝ) ^ 2 * (K.μ + K.μ) :=

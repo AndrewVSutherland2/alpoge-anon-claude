@@ -12,6 +12,6 @@ theorem hGCutUniv : ArithmeticVariantsCondition_34 := by
   refine cutUniv G G' ⟨hG, fun b => ?_⟩
   have h₁ : G^[99 ^ 1] b ≤ jump G b := hG.powLeJump (by norm_num) b
   rw [pow_one] at h₁
-  exact h₁.trans ((hG.jumpLeRoot 1 7 b).trans (hG' b))
+  exact h₁.trans ((hG.jump_iterate_le_add 1 7 b).trans (hG' b))
 
 end Arithmetic.Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory

@@ -7,7 +7,7 @@ public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.PrimePowerFiltrat
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.TendstoNhdsUniqueLeAntisymm
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.GaussianGeometryIsDense
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
-public import P.CellFunctionalCalculus.CellStabilisers.CellStab
+public import P.CellFunctionalCalculus.CellStabilisers.OppositeFiltrationPair
 
 @[expose] public section
 
@@ -24,10 +24,10 @@ def PrimeNeZeroCondition_4 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W 
       ResidueGeometry.RenamingDisjointCondition {elimBind p m ι l} (S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p m) l))
 
 def PrimeNeZeroCondition_7 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (n : ℕ) (ζ : BotStepLinesCases W n)
-  (ξ : SubmoduleZModCarrier W n) {A : Type} [Fintype A] [DecidableEq A] (Z : A → MixedSampleSpace → ZMod (p ^ n)) (l : A) (N : MatrixZModCondition W.M) (h : subgroupEquiv),
+  (ξ : SubmoduleZModCarrier W n) {A : Type} [Fintype A] [DecidableEq A] (Z : A → MixedSampleSpace → ZMod (p ^ n)) (l : A) (N : OppositeFiltrationPair W.M) (h : mixedRenamingGroup),
     IsUniformLocal (fun ω α => Z α ω) → (∀ a, h • ζ Z a = ζ (fun α => moveVar h (Z α)) a) →
     (∀ {σ : Type} [Fintype σ] (w : Matrix σ A (WittVectorSubfieldCarrier p)) a, OrthonormalCondition w →
       h • ξ Z w a = ξ (fun α => moveVar h (Z α)) w a) →
-    MatrixSubfieldCondition ζ ξ Z l N → MatrixSubfieldCondition ζ ξ (fun α => moveVar h (Z α)) l (MatrixZModCondition.map (W.rank_act h) N)
+    MatrixSubfieldCondition ζ ξ Z l N → MatrixSubfieldCondition ζ ξ (fun α => moveVar h (Z α)) l (OppositeFiltrationPair.map (W.rank_act h) N)
 
 end ArtinLSeries.WittLinearExtension.ModuleRealization

@@ -58,7 +58,7 @@ theorem rel : MvPolynomialCardCondition := fun g r B μ => by
   let Z := toFunElimBound ℂ B.e ∘ₗ (n ∘ₗ elimInrSumIdentity ∘ₗ T).prod (LinearMap.funLeft ℂ ℂ fun i => Sum.inr (Sum.inr i))
   have p := matrixGtSub Z (elimBound_2 B.e (n τ₀) 0)
   have p' : matrixInProof_40 1 fun w : toLexInProof B r ⊕ OptimalSubvarieties.AlgebraicNumbersCondition (g + r) ⊕ Fin B.D.n → ℂ => zModMatrix fun e => w (.inl e) := fun i j => filterInProof.x (Sum.inl (Sum.inr (i, j)))
-  obtain ⟨ι', Q, q, hQ⟩ := mvPolynomialIff (elimBound_2 B.e (B.π τ₀) B.D.y₀) (((((matrixInProof_40.c (isKillingDistinct B.E.L ℂ)⁻¹).mul p.t).mul (matrixInProof_40.c (isKillingDistinct B.E.L ℂ))).mul p').mul p)
+  obtain ⟨ι', Q, q, hQ⟩ := mvPolynomialIff (elimBound_2 B.e (B.π τ₀) B.D.y₀) (((((matrixInProof_40.c (killingMatrix B.E.L ℂ)⁻¹).mul p.t).mul (matrixInProof_40.c (killingMatrix B.E.L ℂ))).mul p').mul p)
   refine ⟨ι ⊕ ι', Sum.elim (fun l => rename (Sum.map Sum.inl Sum.inl) (R l)) Q, Sum.rec (fun l => (totalDegree_rename_le _ _).trans
     ((d l).trans (by omega))) fun l => (q l).trans (by omega), fun v x m => Sum.forall.trans (and_congr
       (Iff.trans (forall_congr' fun l => ?_) (hR (fun e => v (.inl e)) x.1).1) ((hQ _).trans ?_))⟩

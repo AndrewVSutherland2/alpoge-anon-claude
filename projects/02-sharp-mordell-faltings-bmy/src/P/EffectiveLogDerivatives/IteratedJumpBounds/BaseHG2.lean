@@ -11,8 +11,8 @@ theorem jumpBound_4 {A G' : ℕ → ℕ} (hG' : ∀ b, jump^[8] A b ≤ G' b) (b
   rw [← Function.iterate_add_apply]
   exact hG' b
 
-theorem jumpInProof_37 {G : ℕ → ℕ} (h : ValuationCondition G) (loc : ChainLiftValidData G LocalImpl) (argumentInProof_163 : LogJacobianBound G) :
-    ChainLiftValidData (jump^[4] G) MvPolynomialCardCondition_13 := fun G' hG' => by
+theorem jumpInProof_37 {G : ℕ → ℕ} (h : IsGrowthFunction G) (loc : HoldsAbove G LocalImpl) (argumentInProof_163 : LogJacobianBound G) :
+    HoldsAbove (jump^[4] G) MvPolynomialCardCondition_13 := fun G' hG' => by
   obtain ⟨⟨la, -, -, ta, -⟩, -, -, -, -, -, -, -, -, -, -, -, mapMulMulNeZeroEq, -⟩ := loc _ fun _ => le_rfl
   have top : ∀ b, (jump^[3] G)^[99 ^ (0 + 1)] b ≤ G' b := fun b =>
     ((h.valuationConditionEffectiveForm 3).powLeJump (by norm_num) b).trans (by
@@ -24,8 +24,8 @@ theorem jumpInProof_37 {G : ℕ → ℕ} (h : ValuationCondition G) (loc : Chain
 end JumpConditionCondition_6
 
 theorem baseHG_2 (argumentInProof_163 : JumpConditionCondition_2) : JumpConditionCondition_6 := fun A base G' hG' => by
-  have hA : ValuationCondition A := base.1
-  have loc : ChainLiftValidData (jump^[4] A) LocalImpl := jumpInProof_4 hA base.2.2.1 4
+  have hA : IsGrowthFunction A := base.1
+  have loc : HoldsAbove (jump^[4] A) LocalImpl := jumpInProof_4 hA base.2.2.1 4
   exact JumpConditionCondition_6.jumpInProof_37 (hA.valuationConditionEffectiveForm 4) loc (argumentInProof_163 A base _ fun _ => le_rfl) G'
     (JumpConditionCondition_6.jumpBound_4 hG')
 

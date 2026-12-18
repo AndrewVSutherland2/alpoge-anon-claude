@@ -131,7 +131,7 @@ lemma elimEqInl_4 (h1 : ElimCondition A) (h4 : RangeRenamingElimCondition_2 IsOp
 
 lemma elimGt_20 (h0 : ElimActCondition A) (h1 : ElimCondition A) (h2 : CutOutInWeightElimCondition A) (h3 : RangeRenamingCutOutInWeightCondition IsOpenIsConnectedCondition γ) (h4 : RangeRenamingElimCondition_2 IsOpenIsConnectedCondition)
     (ν : matrixInProof_2 J submoduleSubmonoidEnd x → F)
-    (h : Bool) : SplitRankLe (Sum.elim (fun _ => false) fun q : Bool × J × addSubgroupInProof x w => q.1 == h)
+    (h : Bool) : SplitRankLeTwoPow (Sum.elim (fun _ => false) fun q : Bool × J × addSubgroupInProof x w => q.1 == h)
       (card J * (x * w) + 3 * card J * w + (x + 2) * γ +
         ∑ κ, mvPolynomialInProof_4 x w fun j => ν (.inr (.inl ((h, κ), j))))
       fun z : cutOutInWeightElim J submoduleSubmonoidEnd x w → F => ∑ a₁, ∑ a₂,
@@ -142,14 +142,14 @@ lemma elimGt_20 (h0 : ElimActCondition A) (h1 : ElimCondition A) (h2 : CutOutInW
     pImpl A IsOpenIsConnectedCondition z₀ * PrImpl (rangeInclusion etaleLam em e z₀) ≠ 0
   · obtain ⟨z₀, rfl, hz⟩ := hν
     have L := inlGtInr_2 IsOpenIsConnectedCondition etaleLam em e h1 hz
-    refine (((SplitRankLe.detLog (T := fun z : cutOutInWeightElim J submoduleSubmonoidEnd x w → F => adjoinEqTop ((fun j k => z (.inl (j, .inl k))) =
+    refine (((SplitRankLeTwoPow.detLog (T := fun z : cutOutInWeightElim J submoduleSubmonoidEnd x w → F => adjoinEqTop ((fun j k => z (.inl (j, .inl k))) =
       fun j k => z₀ (.inl (.inl (.inl (j, .inl k)))))) false fun z z' H => ?_).mul
       (cutOutInWeightEqCard h0 h2 h3 L.vandermondeEqProd L.ok L.eq
         (fun κ j => z₀ (.inr (.inl (κ, j, .inl (.inl true))))) h)).mono
       (zero_add _).le).congr fun z => elimEqInl_4 IsOpenIsConnectedCondition etaleLam em e h1 h4 hz z
     exact congrArg (fun c => adjoinEqTop (c = fun j k => z₀ (.inl (.inl (.inl (j, .inl k))))))
       (funext₂ fun j k => H _ rfl)
-  · refine SplitRankLe.aevalIff.congr fun z => sum_eq_zero fun a₁ _ => sum_eq_zero fun a₂ _ => ?_
+  · refine SplitRankLeTwoPow.aevalIff.congr fun z => sum_eq_zero fun a₁ _ => sum_eq_zero fun a₂ _ => ?_
     by_contra H
     exact hν ⟨Sum.elim (Sum.elim z a₁) a₂, prodIdentityIndep (left_ne_zero_of_mul H), right_ne_zero_of_mul H⟩
 

@@ -41,7 +41,7 @@ theorem bLtC {a b c : Γ} (h : a * b < a * c) : b < c :=
   not_le.1 fun h' => absurd h (not_lt.2 (mulBoundInProof_197 h'))
 
 theorem valuationNeZeroIffEq [CharZero F] {c : Fin 4 → F} (hNeInProof : ∀ i, c i ≠ 0) (e : c 0 ^ 8 + c 3 ^ 8 = c 1 ^ 8 + c 2 ^ 8)
-    (algebraMapInProof_147 : ∀ i j, i ≠ j → coordinateWronskian D c i j ≠ 0) (hR : FourTermEighthPowers.ToMultisetCondition D v δ c) {i j : Fin 4} (hi : i = 0 ∨ i = 1)
+    (algebraMapInProof_147 : ∀ i j, i ≠ j → coordinateWronskian D c i j ≠ 0) (hR : FourTermEighthPowers.WronskianValuationBounds D v δ c) {i j : Fin 4} (hi : i = 0 ∨ i = 1)
     (hj : j = 2 ∨ j = 3) (hmi : v (c i) = max (v (c 0)) (v (c 1))) (hmjImpl : v (c j) = max (v (c 2)) (v (c 3))) :
     v (coordinateWronskian D c i j) = univSup_11 D v c := by
   set E := univSup_11 D v c with hBallIdentity_2
@@ -56,7 +56,7 @@ theorem valuationNeZeroIffEq [CharZero F] {c : Fin 4 → F} (hNeInProof : ∀ i,
   have e2 : c 2 ^ 8 - c 3 ^ 8 = c 0 ^ 8 - c 1 ^ 8 := by linear_combination -e
   have U : (∀ l, v (c l) * v (coordinateWronskian D c 0 1) < v (c i) * E) ∧ v (c i) * v (coordinateWronskian D c 2 3) < v (c j) * E ∧
       v (coordinateWronskian D c 0 1) < E ∧ v (coordinateWronskian D c 2 3) < E := by
-    unfold FourTermEighthPowers.ToMultisetCondition at hR
+    unfold FourTermEighthPowers.WronskianValuationBounds at hR
     split_ifs at hR with hem
     · have hMaxEqDivLtOne : max (v (c 0)) (v (c 1)) < N := (div_lt_one₀ inlInr).1 (by simpa [FourTermEighthPowers.firstPairValuationRatio] using hem)
       have hMaxEqDivEqOneIffEq : max (v (c 2)) (v (c 3)) = N := by
@@ -114,7 +114,7 @@ theorem valuationNeZeroIffEq [CharZero F] {c : Fin 4 → F} (hNeInProof : ∀ i,
         have := hac
         simp only [FourTermEighthPowers.firstPairValuationRatio, hA] at this
         have h' := (div_eq_one_iff_eq hN).1 this
-        simpa [existsFrameFlat] using h'
+        simpa [swapCoordinatePairs] using h'
       have hbe : v (c 0 ^ 8 - c 1 ^ 8) < N ^ 8 := by
         simp only [FourTermEighthPowers.eighthPowerGapRatio, FourTermEighthPowers.eighthPowerDifference] at hnb
         exact (div_lt_one₀ (pow_pos inlInr 8)).1 hnb
@@ -137,9 +137,9 @@ theorem valuationNeZeroIffEq [CharZero F] {c : Fin 4 → F} (hNeInProof : ∀ i,
   have hlj : ∀ l, (l = 2 ∨ l = 3) → v (c l) ≤ v (c j) := fun l hl => by
     rw [hmjImpl]; rcases hl with rfl | rfl; exacts [le_max_left _ _, le_max_right _ _]
   have S1 : ∀ k l, (k = 0 ∨ k = 1) → v (coordinateWronskian D c k l) = E → v (coordinateWronskian D c i l) = E := by
-    intro k l hk existsDenCast
+    intro k l hk argumentInProof_398
     by_cases hki' : k = i
-    · rw [← hki']; exact existsDenCast
+    · rw [← hki']; exact argumentInProof_398
     have hp : v (coordinateWronskian D c k i) = v (coordinateWronskian D c 0 1) := by
       rcases hk with rfl | rfl <;> rcases hi with rfl | rfl
       · exact absurd rfl hki'
@@ -147,7 +147,7 @@ theorem valuationNeZeroIffEq [CharZero F] {c : Fin 4 → F} (hNeInProof : ∀ i,
       · exact valuationMapNegEq D v c 1 0
       · exact absurd rfl hki'
     have h1 : v (c i) * E ≤ v (c k * coordinateWronskian D c i l + c l * coordinateWronskian D c k i) := by
-      rw [← mulEqAdd_64 D c k l i, map_mul, existsDenCast]
+      rw [← mulEqAdd_64 D c k l i, map_mul, argumentInProof_398]
     have h2 : v (c l * coordinateWronskian D c k i) < v (c i) * E := by rw [map_mul, hp]; exact U1Impl l
     have h3 := tBound_23 v h1 h2
     rw [map_mul] at h3
@@ -175,18 +175,18 @@ theorem valuationNeZeroIffEq [CharZero F] {c : Fin 4 → F} (hNeInProof : ∀ i,
   have key : ∀ k l, (k = 0 ∨ k = 1) → (l = 2 ∨ l = 3) → v (coordinateWronskian D c k l) = E → v (coordinateWronskian D c i j) = E :=
     fun k l hk hl h => S2Impl l hl (S1 k l hk h)
   have hdiag : ∀ k, v (coordinateWronskian D c k k) = 0 := fun k => by simp [coordinateWronskian]
-  obtain ⟨k, l, existsDenCast⟩ := univSupIdentity_3 D v c
+  obtain ⟨k, l, argumentInProof_398⟩ := univSupIdentity_3 D v c
   have hPowLeT_2 : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := by fin_cases k <;> simp
   have hltInProof : l = 0 ∨ l = 1 ∨ l = 2 ∨ l = 3 := by fin_cases l <;> simp
   rcases hPowLeT_2 with rfl | rfl | rfl | rfl <;> rcases hltInProof with rfl | rfl | rfl | rfl
   all_goals first
-    | exact absurd (existsDenCast.symm.trans (hdiag _)) hE
-    | exact key _ _ (by decide) (by decide) existsDenCast
-    | exact key _ _ (by decide) (by decide) ((valuationMapNegEq D v c _ _).symm.trans existsDenCast)
-    | exact absurd existsDenCast (ne_of_lt hAlgebraMapAlgebraicClosure)
-    | exact absurd existsDenCast (ne_of_lt hLtOfLeOfLtIdentity_3)
-    | exact absurd ((valuationMapNegEq D v c _ _).symm.trans existsDenCast) (ne_of_lt hAlgebraMapAlgebraicClosure)
-    | exact absurd ((valuationMapNegEq D v c _ _).symm.trans existsDenCast) (ne_of_lt hLtOfLeOfLtIdentity_3)
+    | exact absurd (argumentInProof_398.symm.trans (hdiag _)) hE
+    | exact key _ _ (by decide) (by decide) argumentInProof_398
+    | exact key _ _ (by decide) (by decide) ((valuationMapNegEq D v c _ _).symm.trans argumentInProof_398)
+    | exact absurd argumentInProof_398 (ne_of_lt hAlgebraMapAlgebraicClosure)
+    | exact absurd argumentInProof_398 (ne_of_lt hLtOfLeOfLtIdentity_3)
+    | exact absurd ((valuationMapNegEq D v c _ _).symm.trans argumentInProof_398) (ne_of_lt hAlgebraMapAlgebraicClosure)
+    | exact absurd ((valuationMapNegEq D v c _ _).symm.trans argumentInProof_398) (ne_of_lt hLtOfLeOfLtIdentity_3)
 
 end
 end Arithmetic.TwoAdicEighthPowers

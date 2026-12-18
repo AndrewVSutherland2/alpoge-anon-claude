@@ -10,24 +10,24 @@ open scoped NNReal BigOperators
 noncomputable section
 
 namespace ArithmeticProofFramework.Ultralimits.PrimesMassTheory
-variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R) {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties}
+variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R) {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → IntVariableSeq}
   (E : ∀ p : ℕ × Nat.Primes, σ → MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)) (α γ : σ) (w : σ × Fin R.n → ℝ≥0)
 
 abbrev updateZMod_2 (u : ℤ) : S.TorCondition := fun p =>
   S.ζ p (Function.update (E p) α fun ω => E p α ω + (u : ZMod _) * E p γ ω) w
-abbrev updateZMod (s₁ s₂ : uniformOnInProof) : S.TorCondition := fun p =>
+abbrev updateZMod (s₁ s₂ : IntSeq) : S.TorCondition := fun p =>
   S.ζ p (Function.update (E p) α fun ω =>
     (s₂ p.1 : ZMod _) * E p α ω + (s₁ p.1 : ZMod _) * E p γ ω) w
 
-variable {E α γ} {k : ℕ} {N : Fin k → ℤ} {s₁ s₂ : uniformOnInProof}
+variable {E α γ} {k : ℕ} {N : Fin k → ℤ} {s₁ s₂ : IntSeq}
 
 theorem updateGt_5 (hE : R.FilterPrimesPrimesCondition Z E) (hNeInProof : α ≠ γ) (u : ℤ) :
-    R.FilterPrimesPrimesCondition (Function.update Z α (Z α + (fun _ => u : uniformOnInProof) • Z γ)) fun p =>
+    R.FilterPrimesPrimesCondition (Function.update Z α (Z α + (fun _ => u : IntSeq) • Z γ)) fun p =>
       Function.update (E p) α fun ω => E p α ω + (u : ZMod _) * E p γ ω := by
   simpa using hE.mvPolynomialDvdAeval hNeInProof (β := 1) (UltrafilterFilterAtTopUniformOnData.cGt 1) (.of_forall fun _ => one_ne_zero)
     (χ := fun _ => u)
 
-theorem distBound_135 (hN : Function.Injective N) (u u' : Fin k → S.TorCondition) (s₁ s₂ : uniformOnInProof) :
+theorem distBound_135 (hN : Function.Injective N) (u u' : Fin k → S.TorCondition) (s₁ s₂ : IntSeq) :
     ∀ᶠ p in R.filterPrimes, dist (powLeDist N u s₁ s₂ p) (powLeDist N u' s₁ s₂ p) ≤ ∑ v, dist (u v p) (u' v p) ∧
       RadialMetricAction.radius (powLeDist N u s₁ s₂ p) ≤ ∑ v, RadialMetricAction.radius (u v p) := by
   filter_upwards [injectiveGtZMod_2 R hN] with p inj

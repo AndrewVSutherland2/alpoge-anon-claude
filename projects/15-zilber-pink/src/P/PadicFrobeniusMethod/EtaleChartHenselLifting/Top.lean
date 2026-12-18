@@ -49,7 +49,7 @@ theorem top (w : SubringCountableCondition) (ty : PointsUniformCondition) (nat :
   have un := MvPolynomialTotalDegreeCondition_10.existsMvPolynomialTotalDegree analyticAtIdentity ex
   have cl := MvPowerSeriesSliceCondition.pow_dvd_eval2_of_etaleChart analyticAtIdentity
   have cn := IsOpenConvexCondition.subringEqRingHom analyticAtIdentity e3Impl
-  have nb := N.subgroupEquivEval w analyticAtIdentity toAffinePoint inlEqOne padEtaleLam_2 e2 e3Impl (GMemOfEqOfMemTheory.evalEqZero_2 aut) cn (GMemOfEqOfMemTheory.valuationSubringInProof_39 aut logLeNatAbs ex analyticAtIdentity toAffinePoint cn padEtaleLam_2 e3Impl fb)
+  have nb := N.etaleChart_constants_and_lifts w analyticAtIdentity toAffinePoint inlEqOne padEtaleLam_2 e2 e3Impl (GMemOfEqOfMemTheory.evalEqZero_2 aut) cn (GMemOfEqOfMemTheory.valuationSubringInProof_39 aut logLeNatAbs ex analyticAtIdentity toAffinePoint cn padEtaleLam_2 e3Impl fb)
   have sp := N.isUnitGtElim w toAffinePoint padEtaleLam_2 e3Impl
   have existsSubalgebraIsAlgebraic := N.mulIdentityCard w toAffinePoint padEtaleLam_2 e2 e3Impl minpolyIdentity
   have ta := GMemOfEqOfMemTheory.minpolyIdentitySubalgebra w SplitTorusWeights.mulNonsingInvIsUnitIffIsUnitDet (GMemOfEqOfMemTheory.idealEqLog w SplitTorusWeights.mulNonsingInvIsUnitIffIsUnitDet (GMemOfEqOfMemTheory.comapIdentityCastHom a2) (GMemOfEqOfMemTheory.degreeEqPow a2 (GMemOfEqOfMemTheory.impIsPrime w)))

@@ -87,19 +87,19 @@ namespace SaturatedFamily
 variable (𝔟 : SaturatedFamily M) {g : Matrix (Fin 2) (Fin 2) K}
 
 def matrixInProof_209 (g : Matrix (Fin 2) (Fin 2) K) (z : M.F) (q : ℕ) : ℝ :=
-  conePairing (subInProof_25 z q) (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q)) - conePairing (subInProof_25 (0 : M.F) q) (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q))
+  conePairing (subInProof_25 z q) (L2Filtration.ofLatticeElement (𝔟.truncComap g q)) - conePairing (subInProof_25 (0 : M.F) q) (L2Filtration.ofLatticeElement (𝔟.truncComap g q))
 
 def stepInProof_5 (g : Matrix (Fin 2) (Fin 2) K) (q : ℕ) (z : M.F) (a : ℝ) : ℝ := 𝔟.truncInProof g q fun i => z.step (a - i)
 
 private theorem stepIdentity_88 (q : ℕ) (z : M.F) (a : ℝ) :
-    RealValuedLattice.val (𝔟.supportMemIdeal g q ⊓ (subInProof_25 z q).step a) = 𝔟.stepInProof_5 g q z a := by
+    RealValuedLattice.val (𝔟.truncComap g q ⊓ (subInProof_25 z q).step a) = 𝔟.stepInProof_5 g q z a := by
   rw [stepIdentity_13]
   rfl
 
 theorem integrableGtStep_11 (g : Matrix (Fin 2) (Fin 2) K) (q : ℕ) (z z' : M.F) :
     Integrable fun a => 𝔟.stepInProof_5 g q z a - 𝔟.stepInProof_5 g q z' a := by
-  refine ((L2Filtration.integrableGtStep (𝔟.supportMemIdeal g q) (subInProof_25 z q)).sub
-    (L2Filtration.integrableGtStep (𝔟.supportMemIdeal g q) (subInProof_25 z' q))).congr (.of_forall fun a => ?_)
+  refine ((L2Filtration.integrableGtStep (𝔟.truncComap g q) (subInProof_25 z q)).sub
+    (L2Filtration.integrableGtStep (𝔟.truncComap g q) (subInProof_25 z' q))).congr (.of_forall fun a => ?_)
   simp only [Pi.sub_apply, stepIdentity_88, sub_sub_sub_cancel_right]
 
 theorem matrixEqStep (g : Matrix (Fin 2) (Fin 2) K) (z z' : M.F) (q : ℕ) :
@@ -157,8 +157,8 @@ theorem matrixDist (z z' : M.F) (q : ℕ) :
   · simp
     positivity
   have hq' : (0 : ℝ) < q := by exact_mod_cast hq
-  have hn : radius (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q)) = √q * √𝔟.rank := by
-    rw [← Real.sqrt_mul hq'.le, ← 𝔟.mulIdentity_17 (g := g) hg q, ← Real.sqrt_sq (valueNonneg (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q))),
+  have hn : radius (L2Filtration.ofLatticeElement (𝔟.truncComap g q)) = √q * √𝔟.rank := by
+    rw [← Real.sqrt_mul hq'.le, ← 𝔟.mulIdentity_17 (g := g) hg q, ← Real.sqrt_sq (valueNonneg (L2Filtration.ofLatticeElement (𝔟.truncComap g q))),
       L2Filtration.powIdentity_5]
     rfl
   rw [← sub_div, abs_div, abs_of_pos hq', div_le_iff₀ hq', matrixInProof_209, matrixInProof_209, sub_sub_sub_cancel_right,

@@ -67,10 +67,10 @@ def SubmoduleCondition_37 : Prop :=
 
 def SubmoduleLocCondition_7 : Prop :=
   ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (S : PrimesPminLogPminData d n) {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleInProof_16) (w : MvPolynomialIsAlgebraicCondition A n σ) (y : A.M.F) (e p m : ℝ), ZModConditionDistCondition S Z w y e p m → SubAppCondition_2 S w → (∀ α, Loc (Z α)) →
-    S.EvalGtNcardCondition m fun P => ∀ (g : subgroupEquiv) E, ZModCondition ((P : ℕ) ^ n) (submoduleInProof_21 g Z) E p → dist (A.reduceFiltration P (g • y)) (w P E) ≤ e
+    S.EvalGtNcardCondition m fun P => ∀ (g : mixedRenamingGroup) E, ZModCondition ((P : ℕ) ^ n) (submoduleInProof_21 g Z) E p → dist (A.reduceFiltration P (g • y)) (w P E) ≤ e
 
 def SubmoduleSubgroupEquivCondition_6 : Prop :=
-  ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (S : PrimesPminLogPminData d n) {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleInProof_16) (w : MvPolynomialIsAlgebraicCondition A n σ) (y : A.M.F) (e p m : ℝ) (g : subgroupEquiv), ZModConditionDistCondition S Z w y e p m → SubAppCondition_2 S w → (∀ α, Loc (Z α)) → ZModConditionDistCondition S (submoduleInProof_21 g Z) w (g • y) e p m
+  ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (S : PrimesPminLogPminData d n) {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleInProof_16) (w : MvPolynomialIsAlgebraicCondition A n σ) (y : A.M.F) (e p m : ℝ) (g : mixedRenamingGroup), ZModConditionDistCondition S Z w y e p m → SubAppCondition_2 S w → (∀ α, Loc (Z α)) → ZModConditionDistCondition S (submoduleInProof_21 g Z) w (g • y) e p m
 
 def SubmoduleCondition_33 : Prop :=
   ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (S : PrimesPminLogPminData d n) {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleInProof_16) (w : MvPolynomialIsAlgebraicCondition A n σ) (y : A.M.F) (e p m : ℝ) (Z' : σ → submoduleInProof_16) (π : ℝ), ZModConditionDistCondition S Z w y e p m → subalgebraMvPolynomial Z Z' π → ZModConditionDistCondition S Z' w y e (p - π) m
@@ -157,7 +157,7 @@ def SubmoduleCondition_43 : Prop :=
     SubmoduleFinrankBoundCondition S Z a y e p m → ZModConditionDistCondition S Z (fun P E => S.ζ' P E a) y (e + S.eXImpl * ∑ x, (a x : ℝ)) p m
 
 def SubgroupEquivSupportMonomial : Prop :=
-  ∀ {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) (y : A.M.F) (R : ℕ) (g : subgroupEquiv), A.IsFiniteStepGenerated y → BinaryForms.IsIntegerStepWithin y R →
+  ∀ {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) (y : A.M.F) (R : ℕ) (g : mixedRenamingGroup), A.IsFiniteStepGenerated y → BinaryForms.IsIntegerStepWithin y R →
     A.IsFiniteStepGenerated (g • y) ∧ BinaryForms.IsIntegerStepWithin (g • y) R ∧ d.D (g • y) = d.D y
 
 def SupportMonomialCondition_4 : Prop :=

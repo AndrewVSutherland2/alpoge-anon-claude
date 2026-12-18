@@ -68,7 +68,7 @@ theorem addEqHasDerivAt (a b : ℂ) : a + 0 * b = a ∧ HasDerivAt (fun s : ℂ 
   ⟨by rw [zero_mul, add_zero], (hasDerivAt_mul_const b).const_add a⟩
 theorem aBound_9 {a Y : ℕ} (h : IsLarge Y) (l : a ≤ 99 * Y) : a ≤ iteratedTower 9 Y :=
   (l.trans (Nat.mul_le_mul_right _ (le_trans (by norm_num) h))).trans
-    ((SiegelOptimalBounds.idealLeValuationBound h).trans (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (a := 1) (by norm_num) Y))
+    ((SiegelOptimalBounds.mul_self_le_two_pow_of_isLarge h).trans (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (a := 1) (by norm_num) Y))
 
 namespace EncArrTopEncData
 variable {g r M N : ℕ} {k : snocLast} {X α ι : Type} [Fintype X] [Fintype α] {D : EncArrTopEncData g r M k X α} {δ : D.expSymElim → k} {Δ : Pt (g + r)}

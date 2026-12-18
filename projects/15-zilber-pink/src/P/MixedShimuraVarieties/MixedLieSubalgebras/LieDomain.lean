@@ -24,7 +24,7 @@ theorem continuousLinearMapProj {D : Dt} {U : CoeffConstantZeroCondition D.n} {y
     fun a => by rw [Submodule.mem_comap, mulVecLin_apply, ← TorCondition.castInProof]; exact (h.2 a).1
   refine le_antisymm (by rintro _ ⟨a, rfl⟩; exact m a) fun a ha => ⟨(N : ℚ)⁻¹ • a, ?_⟩
   have z := TorCondition.wEqZero o (sub_mem (U.smul_mem (N : ℚ) ha) (m a)) fun w hw => by
-    have := TorCondition.aMemW_3 (W := LinearMap.ker ((Matrix.toLinearMap₂' ℚ (isKillingDistinct D.L ℚ)).flip w ∘ₗ
+    have := TorCondition.aMemW_3 (W := LinearMap.ker ((Matrix.toLinearMap₂' ℚ (killingMatrix D.L ℚ)).flip w ∘ₗ
       ((N : ℚ) • LinearMap.id - (v.map (Int.cast : ℤ → ℚ)).mulVecLin))) (fun a => by
         have := (h.2 a).2 w hw
         rw [TorCondition.castInProof] at this

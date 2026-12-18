@@ -143,7 +143,7 @@ theorem distLeLam_6 {r : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (hr : r 
       fun v => by
         have h₁ := (logBound_37 hr₁ hr₂ (indepIff.1 (shiftZMod hA (toNNRealSubmodule v))).1).trans ok.normLeN
         have h₂ := (logBound_37 hG (T.diffHj j hj.le) hIndepIffIdentity_3).trans ok.normLeN
-        refine (spanLeCard _ _).trans ?_
+        refine (radius_box_le_add _ _).trans ?_
         rw [valuationIdentity_3, valuationIdentity_3, ok.lamIdentity_12]
         nlinarith
     have existsNeZeroInjective : √(H (pairVariables A₁ A₂)) ≤ 2 * ℓ := by

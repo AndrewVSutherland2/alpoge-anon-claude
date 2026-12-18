@@ -1,4 +1,4 @@
-import P.SiegelThetaBounds.IntegralClosureBounds.DerivIdealSheafIteratePowLe
+import P.SiegelThetaBounds.IntegralClosureBounds.DerivationValuationBounds
 import P.SiegelThetaBounds.IntegralClosureBounds.BinaryPolynomial
 
 set_option autoImplicit false
@@ -216,7 +216,7 @@ theorem ValuationAlgebraMapNatTraceDualData.oneBound_124 {Γ' : Type} [LinearOrd
   by_contra hn
   have h0 : a ≠ 0 := by rintro rfl; simp at hn
   have h1 : v' a⁻¹ < 1 := by rw [map_inv₀]; exact inv_lt_one_of_one_lt₀ (not_le.1 hn)
-  have h2 := h'.derivIdealSheafIterate_pow_le (Algebra.IsIntegral.isIntegral _) h1 le_rfl
+  have h2 := h'.valuation_pow_le_of_natDegree_le (Algebra.IsIntegral.isIntegral _) h1 le_rfl
   set N := (minpoly K a⁻¹).natDegree
   have hz : algebraMap K L q ≠ 0 := (_root_.map_ne_zero _).2 h.ne
   have h3 := hi (a⁻¹ ^ N / algebraMap K L q) (by rw [map_div₀, map_pow]; exact div_le_one_of_le₀ h2 zero_le)
@@ -299,7 +299,7 @@ theorem ValuationAlgebraMapNatTraceDualData.totalDegreeEqAeval [CharZero K] [IsA
   have small : ∀ (σ : E →ₐ[K] L) (x y : E), v (σ x) < 1 → v (σ y) = 1 → x ^ n + y ^ n ≠ 0 ∧
       v (σ (x ^ n / (x ^ n + y ^ n))) ≤ v (algebraMap K L q) ^ M := fun σ x y hx hy => by
     have h1 : v (σ x) ^ Module.finrank K E ≤ v (algebraMap K L q) := by
-      simpa using (h.comap σ).derivIdealSheafIterate_pow_le (Algebra.IsIntegral.isIntegral x) hx (minpoly.natDegree_le x)
+      simpa using (h.comap σ).valuation_pow_le_of_natDegree_le (Algebra.IsIntegral.isIntegral x) hx (minpoly.natDegree_le x)
     have h2 : v (σ x) ^ n ≤ v (algebraMap K L q) ^ (M + 1) := by rw [pow_mul]; exact pow_le_pow_left' h1 _
     have h3 : v (σ (x ^ n + y ^ n)) = 1 := by
       rw [map_add, v.map_add_eq_of_lt_right] <;> simp only [map_pow, hy, one_pow]

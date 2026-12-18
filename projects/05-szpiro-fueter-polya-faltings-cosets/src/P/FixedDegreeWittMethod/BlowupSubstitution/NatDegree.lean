@@ -79,10 +79,10 @@ theorem logBound_385 (hM : ClsPrimesCondition_2) {v : ℤ} (hvImpl : v ≠ 0) {P
   haveI : Fact (q : ℕ).Prime := ⟨q.2⟩
   have h1 : 1 ≤ padicValInt q v :=
     one_le_padicValNat_of_dvd (Int.natAbs_ne_zero.mpr hvImpl) (Int.natCast_dvd.mp ((hScEqLeTrans_4 q).mp hq))
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
   calc Real.log (q : ℕ) = 1 * Real.log (q : ℕ) := (one_mul _).symm
     _ ≤ (padicValInt q v : ℝ) * Real.log (q : ℕ) :=
-      mul_le_mul_of_nonneg_right (by exact_mod_cast h1) differentiableOnEqExp
+      mul_le_mul_of_nonneg_right (by exact_mod_cast h1) argumentInProof_397
 
 theorem hnoneHsome {γ Φ B : Type} {s A l c W D₀ : ℕ} {𝓜 : ModelInProof γ s Φ B} {𝒜 : algIcc γ Φ B s A}
     (h : RenameInlCondition 𝓜 l c W D₀ 𝒜) {cp : γ → ℤ} (hH : 𝓜.ValuationConditionConjCondition cp) : 𝒜.ValuationConditionConjCondition cp := by
@@ -233,7 +233,7 @@ theorem natDegreeInProof_29 : ArithmeticSubmoduleMatrixCondition_27 := by
   refine ⟨∑ singleMembership, singleMembershipIcc singleMembership, fun m => ?_⟩
   choose matrixSingleMembership matrixInProof_56 isCoprimeIdeal_4 using fun singleMembership => hCoord_3 singleMembership m
   refine ⟨J₁ + D₀ + W + A * dg ^ 2 + 1 + ∑ singleMembership, matrixSingleMembership singleMembership, A + 1 + ∑ singleMembership, matrixInProof_56 singleMembership, ?_⟩
-  intro J cp t E hJImpl hQ logHeightInProof_19 ht hdl hsep hE hGt_9 L _ _ _ ϑ w β τ βi hcard hcardInProof_7 hcardInProof_9 hEvalDerivationEqZero hw hSphereMembership
+  intro J cp t E hJImpl hQ logHeightInProof_19 ht hdl hsep hE hGt_9 L _ _ _ ϑ w β τ βi hcard hcardInProof_7 hcardInProof_9 argumentInProof_410 hw hSphereMembership
   have hlpImpl : ∀ x : ℤ, 0 ≤ intLogHeight x := fun x => Real.log_nonneg (le_max_left _ _)
   have hIdealEqBy_2 : ∀ singleMembership, matrixSingleMembership singleMembership ≤ J₁ + D₀ + W + A * dg ^ 2 + 1 + ∑ singleMembership, matrixSingleMembership singleMembership := fun singleMembership =>
     (Finset.single_le_sum (f := matrixSingleMembership) (fun _ _ => Nat.zero_le _) (Finset.mem_univ singleMembership)).trans (Nat.le_add_left _ _)
@@ -262,9 +262,9 @@ theorem natDegreeInProof_29 : ArithmeticSubmoduleMatrixCondition_27 := by
     rw [castHomMvPolynomialGt]
     exact_mod_cast hdl
   obtain ⟨-, hinv, oneLeExpExp, -, -⟩ := logHeightInProof_19 L (fun i => ((t i : ℚ) : L)) ϑ (𝓜.val cp t ϑ)
-    (isUnit_iff_ne_zero.mpr hCastNeZeroDistinct_7) hEvalDerivationEqZero (fun f => by rw [ModelInProof.val]; field_simp)
+    (isUnit_iff_ne_zero.mpr hCastNeZeroDistinct_7) argumentInProof_410 (fun f => by rw [ModelInProof.val]; field_simp)
   have hLeftNeZeroOfMulEqOneDistinct : ∀ y, 𝓜.val cp t ϑ y ≠ 0 := fun y => left_ne_zero_of_mul_eq_one (hinv y).1
-  obtain ⟨v, hv0Impl, hSubmoduleIdentity_5, hIntervalIntegrableEqBy_2⟩ := realInProof_89 J cp t L ϑ hJ₁ hHsome_3 logHeightInProof_19 ht hdl hEvalDerivationEqZero
+  obtain ⟨v, hv0Impl, hSubmoduleIdentity_5, hIntervalIntegrableEqBy_2⟩ := realInProof_89 J cp t L ϑ hJ₁ hHsome_3 logHeightInProof_19 ht hdl argumentInProof_410
   obtain ⟨a, Ps, cls, singleMembership, ha, hPs, hAevalIdentity_7, hfi, hineq⟩ := hIntegrableGtMul Φ B s A l c W D₀ (C * (4 * W + 1)) dg L
     (𝓜.val cp t ϑ) 𝓜.inv 𝓜.fr 𝓜.primrecGtUnpair_2 w β τ βi v E ((C₁ : ℝ) * J) hs hPolynomialGtAlgebraMap le_rfl hv0Impl hE hSubmoduleIdentity_5
     (fun y => ⟨(hinv y).1, (hIntervalIntegrableEqBy_2 y).1, (hIntervalIntegrableEqBy_2 y).2 τ⟩) hw
@@ -306,7 +306,7 @@ theorem natDegreeInProof_29 : ArithmeticSubmoduleMatrixCondition_27 := by
     · rw [(hsome f i).1, renameIdentity_22]
       exact hcardInProof_9 _
   · rw [hWeq, renameEqInl]
-    exact hEvalDerivationEqZero
+    exact argumentInProof_410
   · intro f
     rw [(hAevalEqAlgebraMap_3 f).2.1]
     exact div_ne_zero (pow_ne_zero _ (hLeftNeZeroOfMulEqOneDistinct _))

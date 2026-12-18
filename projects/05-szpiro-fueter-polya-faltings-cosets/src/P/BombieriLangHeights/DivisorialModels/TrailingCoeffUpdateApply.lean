@@ -127,7 +127,7 @@ end ArithmeticAbelianHeightsCondition_19
 open ArithmeticAbelianHeightsCondition_19 in
 theorem hcomapEqHspan : ArithmeticAbelianHeightsCondition_19 := by
   intro modMonomialInProof hcomapEq G G' liftInProof_39 _ hcomapEqHspan_2 hSA g K _ _ O n z D c hspanImpl hD hz hc hcs hcvImpl hstar
-  have hG : ValuationCondition G := liftInProof_39.1
+  have hG : IsGrowthFunction G := liftInProof_39.1
   obtain ⟨H, hH0, boundedDegree_138, hHe⟩ := hcs
   obtain ⟨Q, hQ⟩ : ∃ Q, Q = optionEquivLeft ℤ (Fin n) H := ⟨_, rfl⟩
   have hAevalGtElim : Q ≠ 0 := by
@@ -145,9 +145,9 @@ theorem hcomapEqHspan : ArithmeticAbelianHeightsCondition_19 := by
   have hMapZeroDistinct_2 : arithmeticEqMvPolynomial D z' ≠ 0 := fun h => by rw [h, map_zero] at hValuationIdentity_43; exact zero_ne_one hValuationIdentity_43
   obtain ⟨hHDHchain_2, D', hD', hchain⟩ := (hcomapEq K n D z').2 hMapZeroDistinct_2
   have hg1 : 2 * (g * g + g) + 3 ≤ G^[4] g := by
-    have hB : g * g + g ≤ G^[2] g := hG.add_memInProof (hG.mulLeMax le_rfl le_rfl) (hG.bLePow 1 g)
+    have hB : g * g + g ≤ G^[2] g := hG.add_le_iterate_succ (hG.mul_le_iterate_succ le_rfl le_rfl) (hG.le_iterate 1 g)
     have h3 : 3 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
-    exact hG.add_memInProof (hG.mulLeMax (le_trans (by norm_num) h3) hB) (hG.up h3 (by norm_num))
+    exact hG.add_le_iterate_succ (hG.mul_le_iterate_succ (le_trans (by norm_num) h3) hB) (hG.up h3 (by norm_num))
   obtain ⟨g₁, hg₁⟩ : ∃ g₁, g₁ = 2 * (g * g + g) + 3 := ⟨_, rfl⟩
   have hHmonoIdentity : g₁ ≤ G' g := liftInProof_39.le (hg₁ ▸ hg1) (by norm_num)
   have hbig : G (G (G g₁)) ≤ G' g := liftInProof_39.le (i := 3 + 4) (hG.powBoundInProof_32 3 (hg₁ ▸ hg1)) (by norm_num)
@@ -167,7 +167,7 @@ theorem hcomapEqHspan : ArithmeticAbelianHeightsCondition_19 := by
   obtain ⟨hspan', hreImpl⟩ := hcomapEqHspan_2 g₁ K n z z' (huInProof_2 (by omega) hspanImpl) hHDHchain_2 hAlgOfSizeEqBy_14
   have hstar' : ∀ x ∈ O, AlgOfSize (G (G g₁)) z' x → ∀ j, D' j x ∈ O := by
     intro x hx hxs j
-    have hxz : AlgOfSize (G (G (G g₁))) z x := (hreImpl (G (G g₁)) (hG.bLePow 2 g₁) x).2 hxs
+    have hxz : AlgOfSize (G (G (G g₁))) z x := (hreImpl (G (G g₁)) (hG.le_iterate 2 g₁) x).2 hxs
     have hNormLeX : ∀ l, Function.update z' j x l ∈ O ∧ AlgOfSize (G' g) z (Function.update z' j x l) := by
       intro l
       rcases eq_or_ne l j with rfl | hl

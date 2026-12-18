@@ -52,12 +52,12 @@ theorem arithmeticLeTotalDegree {ι : Type} [Fintype ι] (F : MvPolynomial ι �
   have hM : max 1 |(eval z F : ℝ)| ≤ ((k : ℝ) + 1) ^ N * Real.exp (A + k * B) := by
     refine max_le ?_ (hE.trans (by gcongr))
     exact one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by simp)) hexpImpl
-  have differentiableOnEqExp : Real.log ((k : ℝ) + 1) ≤ k := by
+  have argumentInProof_397 : Real.log ((k : ℝ) + 1) ≤ k := by
     linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < k + 1 by positivity)]
   calc Arithmetic.intLogHeight (eval z F) ≤ Real.log (((k : ℝ) + 1) ^ N * Real.exp (A + k * B)) :=
         Real.log_le_log (by positivity) hM
     _ = N * Real.log ((k : ℝ) + 1) + (A + k * B) := by
         rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_exp]
-    _ ≤ A + k * B + k * N := by linarith [mul_le_mul_of_nonneg_left differentiableOnEqExp N.cast_nonneg]
+    _ ≤ A + k * B + k * N := by linarith [mul_le_mul_of_nonneg_left argumentInProof_397 N.cast_nonneg]
 
 end ExplicitBounds

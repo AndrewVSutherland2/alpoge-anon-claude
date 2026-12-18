@@ -24,7 +24,7 @@ structure SubmoduleMaskElimMaskData (D i : ℕ) (p : AddMonoidAlgebraData) (γ :
   rowCond : ∀ b a θ y, A b (Sum.elim (Sum.elim a θ) y) ≠ 0 → hvImpl a ≤ 1
   triImpl : ∀ y : Bool × Bool × L → F, ConstVarSaturationData D i p (∀ b k, y (b, false, k) = y (!b, true, k)) fun t =>
     ∑ a, adjoinEqTop (InlCondition_2 a t) * ∑ θ, ∏ b, A b (Sum.elim (Sum.elim a θ) fun q => y (b, q))
-  cut : ∀ a, SplitRankLe (fun q : Bool × Bool × L => q.2.1) (2 * card L + 4 * w - wt a * w + 2 * γ * hvImpl a)
+  cut : ∀ a, SplitRankLeTwoPow (fun q : Bool × Bool × L => q.2.1) (2 * card L + 4 * w - wt a * w + 2 * γ * hvImpl a)
     fun y => ∑ θ, ∏ b, A b (Sum.elim (Sum.elim a θ) fun q => y (b, q))
 
 def logLeFinrank {T : Type} (y : (J × submoduleInProof_25 (Bool ⊕ R)) × ((Bool ⊕ T) ⊕ Fin w) → F) (b : Bool) : ℕ :=

@@ -155,10 +155,10 @@ theorem closedSubmodule : ArithmeticCondition_58 := by
   obtain ⟨π, primrecSuccPolynomial, hAsIdealNotMem⟩ := Ideal.exists_mem_pow_notMem_pow_succ P.asIdeal P.ne_bot
     P.isPrime.ne_top 1
   rw [pow_one] at primrecSuccPolynomial
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     exact hAsIdealNotMem (Submodule.zero_mem _)
-  have hIdealIdentity_10 : (π : F) ≠ 0 := by exact_mod_cast hValueNeZero
+  have hIdealIdentity_10 : (π : F) ≠ 0 := by exact_mod_cast argumentInProof_428
   have hValuationDistinct_5 : 0 < w π ∧ w π < 1 := ⟨w.pos hIdealIdentity_10, (valuationInProof_86 π).mpr primrecSuccPolynomial⟩
   have hExpIdentity_14 : 0 < l.1 π ∧ l.1 π < 1 := ⟨l.1.pos hIdealIdentity_10, (hlt π).mpr primrecSuccPolynomial⟩
   have key : ∀ a : F, l.1 a < 1 → w a < 1 := by

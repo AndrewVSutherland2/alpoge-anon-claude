@@ -180,10 +180,10 @@ theorem subInProof_13.existsMvPolynomialTotalDegree (P : MatrixLieAlgebras.valua
   have p := L.id.pm i
   obtain ⟨r, tendstoGtAtTop, -, -, addBound⟩ := cardEqDet p
   let f : Matrix ι ι ℚ_[l] →+* Matrix ι ι ℂ := P.j.mapMatrix
-  have sp : ∀ {M : Matrix ι ι ℂ} {a : ℂ} {w}, w ≠ 0 → M *ᵥ w = a • w → a ∈ spectrum ℂ M := fun finsuppStrictBound e => by
+  have sp : ∀ {M : Matrix ι ι ℂ} {a : ℂ} {w}, w ≠ 0 → M *ᵥ w = a • w → a ∈ spectrum ℂ M := fun argumentInProof_399 e => by
     rw [← spectrum_toLin']
-    exact (Module.End.hasEigenvalue_of_hasEigenvector ⟨Module.End.mem_eigenspace_iff.2 e, finsuppStrictBound⟩).mem_spectrum
-  obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := evalGt_6 (Z := f '' subalgebraMatrix (Algebra.adjoin ℚ_[l] 𝒢)) (A := f (ε i)) (a := 1) (by
+    exact (Module.End.hasEigenvalue_of_hasEigenvector ⟨Module.End.mem_eigenspace_iff.2 e, argumentInProof_399⟩).mem_spectrum
+  obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := evalGt_6 (Z := f '' subalgebraMatrix (Algebra.adjoin ℚ_[l] 𝒢)) (A := f (ε i)) (a := 1) (by
     rintro _ ⟨A, a, rfl⟩ _ ⟨B, b, rfl⟩; rw [← map_mul, b.2 A a.1, map_mul]) ⟨_, p.1, rfl⟩ (by
       obtain ⟨k, o⟩ : ∃ k, f (ε i) *ᵥ Pi.single k 1 ≠ 0 := by
         by_contra! z
@@ -210,7 +210,7 @@ theorem subInProof_13.existsMvPolynomialTotalDegree (P : MatrixLieAlgebras.valua
     have g := L.existsCastSubmatrix G i (Subalgebra.smul_mem _ (pow_mem m r) _) g.1 (by rw [g.2, (k r).2.1]; nlinarith)
     have e' : f ((l : ℚ_[l]) ^ (-1 : ℤ) • x ^ r * ε i) *ᵥ w = ((l : ℂ)⁻¹ * a ^ r) • w := by
       rw [map_mul, ← mulVec_mulVec, w1Impl, one_smul, fs, smul_mulVec, (k r).2.2, smul_smul, _root_.zpow_neg_one]
-    obtain ⟨s, s0⟩ := Function.ne_iff.1 finsuppStrictBound
+    obtain ⟨s, s0⟩ := Function.ne_iff.1 argumentInProof_399
     obtain ⟨j, -, hj⟩ := Finset.exists_max_image Finset.univ (fun j => P.O.valuation (w j)) ⟨s, Finset.mem_univ _⟩
     have : P.O.valuation ((l : ℂ)⁻¹ * a ^ r * w j) ≤ P.O.valuation (w j) := (congrArg _ (congrFun e' j)).ge.trans
       (P.O.valuation.map_sum_le fun u _ => by
@@ -223,9 +223,9 @@ theorem subInProof_13.existsMvPolynomialTotalDegree (P : MatrixLieAlgebras.valua
     rw [← nonsing_inv_mul_cancel_left _ (ε i) n.isUnit, z, zero_add, sub_mul, p.2.1, one_mul, sub_self, mul_zero])
   obtain ⟨a, singleIdentity⟩ := w2Impl _ ⟨x, m, rfl⟩
   obtain ⟨c, polynomialEqMvPolynomial⟩ := w2Impl _ ⟨y, y1Impl, rfl⟩
-  have ac : a * c = 1 := smul_left_injective ℂ finsuppStrictBound (by
+  have ac : a * c = 1 := smul_left_injective ℂ argumentInProof_399 (by
     change _ • w = _ • w; rw [← w1Impl, ← y2, map_mul, ← mulVec_mulVec, singleIdentity, mulVec_smul, polynomialEqMvPolynomial, smul_smul])
-  obtain ⟨t, ht⟩ := h a (sp finsuppStrictBound singleIdentity) (left_ne_zero_of_mul_eq_one ac)
+  obtain ⟨t, ht⟩ := h a (sp argumentInProof_399 singleIdentity) (left_ne_zero_of_mul_eq_one ac)
   have e : y * x * ε i = ε i := by rw [y2, p.2.1]
   have q1Impl := addBound (-t) x m.1 n
   have q2Impl := addBound t y y1Impl.1 (detDistinct_2 p m.1 e).1

@@ -37,11 +37,11 @@ theorem algebraMapBound_7 {ι : Type} (S : Finset ι) (wt smImpl : ι → ℝ) {
   rw [one_div]
   have ncardInProof_5 : T ^ 4 ≤ T ^ k := pow_le_pow_right₀ coefficientNormInProof hk
   have hPowEqOneLePow_39 : 1 ≤ T ^ k := one_le_pow₀ coefficientNormInProof
-  have memComplSingletonIff : T ^ 20 ≤ (T ^ k) ^ 5 := by
+  have argumentInProof_436 : T ^ 20 ≤ (T ^ k) ^ 5 := by
     calc T ^ 20 = (T ^ 4) ^ 5 := by ring
       _ ≤ (T ^ k) ^ 5 := pow_le_pow_left₀ (by positivity) ncardInProof_5 5
   have hPowEqPowLePowRight_186 : (T ^ k) ^ 5 ≤ (T ^ k) ^ 20 := pow_le_pow_right₀ hPowEqOneLePow_39 (by norm_num)
-  have hFu : ((T ^ k) ^ 5)⁻¹ ≤ (T ^ 20)⁻¹ := inv_anti₀ (by positivity) memComplSingletonIff
+  have hFu : ((T ^ k) ^ 5)⁻¹ ≤ (T ^ 20)⁻¹ := inv_anti₀ (by positivity) argumentInProof_436
   have hMvPolynomialIdentity_17 : ((T ^ k) ^ 20)⁻¹ ≤ ((T ^ k) ^ 5)⁻¹ := inv_anti₀ (by positivity) hPowEqPowLePowRight_186
   have hu1 : T ^ 20 * (T ^ 20)⁻¹ = 1 := mul_inv_cancel₀ (by positivity)
   have hu0 : 0 < (T ^ 20)⁻¹ := by positivity

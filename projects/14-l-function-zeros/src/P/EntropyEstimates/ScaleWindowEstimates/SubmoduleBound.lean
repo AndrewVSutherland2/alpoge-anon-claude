@@ -42,7 +42,7 @@ private lemma submoduleSizeEqZero : H (submoduleSize (∅ : Finset MixedAlphabet
 private lemma submoduleMatrix_52 {Γ : Type} (Z : MixedSampleSpace → Γ) : IsFixedByStabilizer Z (0 : w.A.M.F) := ArithmeticProofFramework.ResidueGeometry.MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 Z
 
 private lemma valueEqZero_738 (θ : ℝ≥0) : radius (aevalEqRange w.A.toGaussianGeometry θ (0 : w.A.M.F)) = 0 := by
-  have hB : (FamElimInrDepNilData.cardLeMul (∅ : Finset MixedAlphabetIndex)).Is (submoduleSize (∅ : Finset MixedAlphabetIndex)) := by
+  have hB : (RenamedBlock.ofFinset (∅ : Finset MixedAlphabetIndex)).Is (submoduleSize (∅ : Finset MixedAlphabetIndex)) := by
     rw [ExportDependsOnTheory.setoidIff]
     ext a b
     unfold ArithmeticProofFramework.coordinatePartition
@@ -52,13 +52,13 @@ private lemma valueEqZero_738 (θ : ℝ≥0) : radius (aevalEqRange w.A.toGaussi
     have h2 := (powEqSubmoduleSize (W := w.A.toGaussianGeometry) (∅ : Finset MixedAlphabetIndex)).2
     rw [submoduleSizeEqZero] at h2
     exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h2
-  have hB' : FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry (FamElimInrDepNilData.cardLeMul (∅ : Finset MixedAlphabetIndex)) = negCoordinateFiltration w.A.toGaussianGeometry ∅ := by
-    simp [FamElimInrDepNilData.existsCharZeroIsAlgClosed, FamElimInrDepNilData.cardLeMul]
+  have hB' : RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry (RenamedBlock.ofFinset (∅ : Finset MixedAlphabetIndex)) = negCoordinateFiltration w.A.toGaussianGeometry ∅ := by
+    simp [RenamedBlock.smulNegCoordinateFiltration, RenamedBlock.ofFinset]
   refine le_antisymm ?_ (valueNonneg _)
-  calc radius (projFixedByStabilizer (submoduleSize ∅) (0 ⊞₂ θ • FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry (FamElimInrDepNilData.cardLeMul ∅)))
-      ≤ radius (0 ⊞₂ θ • FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry (FamElimInrDepNilData.cardLeMul (∅ : Finset MixedAlphabetIndex))) := Lift.distLeMulNNRealLe _ _
-    _ ≤ radius (0 : w.A.M.F) + radius (θ • FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry (FamElimInrDepNilData.cardLeMul (∅ : Finset MixedAlphabetIndex))) :=
-        ArithmeticProofFramework.ResidueGeometry.MvPolynomialReflMoveIntegerCases.spanLeCard _ _
+  calc radius (projFixedByStabilizer (submoduleSize ∅) (0 ⊞₂ θ • RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry (RenamedBlock.ofFinset ∅)))
+      ≤ radius (0 ⊞₂ θ • RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry (RenamedBlock.ofFinset (∅ : Finset MixedAlphabetIndex))) := Lift.distLeMulNNRealLe _ _
+    _ ≤ radius (0 : w.A.M.F) + radius (θ • RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry (RenamedBlock.ofFinset (∅ : Finset MixedAlphabetIndex))) :=
+        ArithmeticProofFramework.ResidueGeometry.MvPolynomialReflMoveIntegerCases.radius_box_le_add _ _
     _ = 0 := by rw [valueEqZero_8, valuationIdentity_3, hB', hneg]; simp
 
 private lemma distBoundImpMonoLe (θ : ℝ≥0) {Γ : Type} {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) {u : w.A.M.F} (hu : IsFixedByStabilizer Z u) :
@@ -184,14 +184,14 @@ private lemma cardLeIcc {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_
 end Helpers
 
 theorem submoduleBound_63 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ R : ℕ, (ϖ : ℝ) * Θ ^ C ≤ R → (R : ℝ) ≤ ϖ * sc.T →
-      0 ≤ FamilyOperations.submoduleInProof_46 (mulNotMemNonunits (w := w) 𝓔 N ϖ R) ∧ FamilyOperations.submoduleInProof_46 (mulNotMemNonunits (w := w) 𝓔 N ϖ R) * ResidueFamilyEstimates.oneInProof sc 6 ≤ 1 := by
+      0 ≤ FamilyOperations.uniformRadius (mulNotMemNonunits (w := w) 𝓔 N ϖ R) ∧ FamilyOperations.uniformRadius (mulNotMemNonunits (w := w) 𝓔 N ϖ R) * ResidueFamilyEstimates.oneInProof sc 6 ≤ 1 := by
   refine ⟨0, 2916, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 differentiableOnEqExp R hR1 hR2Impl
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof matrixInProof_955 argumentInProof_397 R hR1 hR2Impl
   by_cases hX : ∃ X : MixedSampleSpace → CoeffEvalCondition 𝓔 N, IsUniformLocal X
   · obtain ⟨X, hXLeExp⟩ := hX
     rw [FamilyOperations.submoduleIdentity_5 _ X hXLeExp]
@@ -287,6 +287,6 @@ theorem submoduleBound_63 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDom
           mul_le_mul_of_nonneg_right hb hUnfoldIdentity_2
       _ ≤ sc.T ^ ((1 / 3 : ℝ) ^ 6) * ResidueFamilyEstimates.oneInProof sc 6 := mul_le_mul_of_nonneg_right hkeyImpl hUnfoldIdentity_2
       _ = 1 := by rw [hErrBound, mul_inv_cancel₀ (by positivity)]
-  · simp [FamilyOperations.submoduleInProof_46, hX]
+  · simp [FamilyOperations.uniformRadius, hX]
 
 end ArtinLSeries.Filter

@@ -171,7 +171,7 @@ theorem xMembership_32 (p1 : colIdentityMemValuationSubring) (p3Impl : subIff) (
     ((Bd.mul (a := X₂) ⟨by positivity, by exact_mod_cast hκ⟩ (((Bd.contDiffAtEqFderiv_2 le_rfl).pow le_rfl).mul (Bd.evalEqSuccAbove X₂))).le (by omega))
   obtain ⟨sd, Δ, hAevalGt, -, ⟨b, constantCoeffEqAdd, hb⟩, -⟩ := metricStrictBound _ L T hT u X₂ _ (powBoundInProof X) injectiveIdentity
   rw [hN'] at sd constantCoeffEqAdd
-  obtain ⟨a, Δ', rfl, hValueNeZero_15⟩ := (p3Impl _ Δ 0 0 0).2.2 hAevalGt
+  obtain ⟨a, Δ', rfl, argumentInProof_429⟩ := (p3Impl _ Δ 0 0 0).2.2 hAevalGt
   obtain ⟨δ, hδ⟩ := existsDerivation_5 _ L T hT (Pi.single 0 (T 0))
   have d0 : δ (T 0) = T 0 := by rw [hδ, Pi.single_eq_same]
   have d1 : ∀ i, i ≠ 0 → δ (T i) = 0 := fun i hi => by rw [hδ, Pi.single_eq_of_ne hi]
@@ -219,7 +219,7 @@ theorem xMembership_32 (p1 : colIdentityMemValuationSubring) (p3Impl : subIff) (
   have hCardEqBy_16 : Fintype.card μ ≤ naturalInProof_76 W := by
     rw [twoInProof, mul_comm]; exact Nat.mul_le_mul (Nat.pow_le_pow_left (by omega) _) (by omega)
   obtain ⟨z, z0, hz, subringInProof_19⟩ := natDegreeNeEval sg (algebraicIndependentMatrix hT.1) cc G F _ _ (fun t => pow_ne_zero _ (hκ'.evalIffFilter (mvPolynomialNeZero_15 hJImpl)))
-    (fun t => hκ'.evalIffFilter (by rw [map_pow]; exact pow_ne_zero _ (mvPolynomialNeZero_15 hValueNeZero_15))) hG2Impl hMap_2
+    (fun t => hκ'.evalIffFilter (by rw [map_pow]; exact pow_ne_zero _ (mvPolynomialNeZero_15 argumentInProof_429))) hG2Impl hMap_2
     (D := (n + 1) * D₀ + 2 * N * X₂ + (C + 1) * M) (B := 2 ^ f2 W)
     (fun m t i => (hG1Impl m t i).trans (Nat.add_le_add_left (Nat.mul_le_mul_left _ t.1.2.le) _)) Nat.one_le_two_pow
     (fun m t s => by

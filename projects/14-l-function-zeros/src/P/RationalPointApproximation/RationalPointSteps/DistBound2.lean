@@ -24,8 +24,8 @@ theorem distBound_46 (hA : d.NumberFieldAlgebraMapCondition 2000) {Γ : Type} {Z
   have hδ₁ : 1 / t ≤ 1 := by rw [div_le_one ht0Impl]; exact ht
   obtain ⟨y₀, hy₀, hd₀, hP₀⟩ := isRatLePrimes (A := A) hA hZImpl hσ hδ hδ₁ hH
   obtain ⟨z, N, hf, hN, hNle, -, hD, hDistStrictBound⟩ := supportMonomialLeDist_2 hA hy₀ ht
-  have differentiableOnEqExp : σ / (1 / t) = σ * t := by field_simp
-  rw [differentiableOnEqExp] at hNle
+  have argumentInProof_397 : σ / (1 / t) = σ * t := by field_simp
+  rw [argumentInProof_397] at hNle
   have realInProof_33 : N ≤ R₀ := by
     have : (N : ℝ) ≤ R₀ := by nlinarith
     exact_mod_cast this

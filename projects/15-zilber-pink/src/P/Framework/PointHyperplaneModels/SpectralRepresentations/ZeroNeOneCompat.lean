@@ -40,7 +40,7 @@ theorem submonoidIdentity (A B Y : PointHyperplaneModel a) : submonoidInProof_7 
 theorem submonoidIdentity_3 {A' B' C : PointHyperplaneModel a} (hA : IsBoxSum A C A') (hB : IsBoxSum B C B')
     (hAB : Compatible A B) (Y) : submonoidInProof_7 A' B' Y = submonoidInProof_7 A B Y := by
   simp only [submonoidInProof_7]
-  rw [hA.setoidInProof, hB.setoidInProof, IdealIndRenameBindData.hnEq (C.setoidInProof_4 zModNeOnePoint) (setoidInProof_6 hA.1 zModNeOnePoint)
+  rw [hA.setoidInProof, hB.setoidInProof, ConePairingsCancelAt.hnEq (C.setoidInProof_4 zModNeOnePoint) (setoidInProof_6 hA.1 zModNeOnePoint)
     (setoidInProof_10 hB.1 zModNeOnePoint)]
 
 theorem submonoidIdentity_6 (s t : ℝ≥0) (A B Y : PointHyperplaneModel a) : submonoidInProof_7 (s • A) (s • B) (t • Y) = s * t * submonoidInProof_7 A B Y := by
@@ -48,7 +48,7 @@ theorem submonoidIdentity_6 (s t : ℝ≥0) (A B Y : PointHyperplaneModel a) : s
   ring
 
 theorem submonoidIdentity_2 (h : IsBoxSum B Z A) (hZImpl : Compatible Z Y) : submonoidInProof_7 A B Y = pairing Z Y / 2 := by
-  rw [submonoidInProof_7, h.setoidInProof, boxMidIdentityEq (B.pointFiltration _), IdealIndRenameBindData.equivEqZero (B.setoidInProof_4 zModNeOnePoint)
+  rw [submonoidInProof_7, h.setoidInProof, boxMidIdentityEq (B.pointFiltration _), ConePairingsCancelAt.equivEqZero (B.setoidInProof_4 zModNeOnePoint)
     (setoidInProof_6 h.1.symm zModNeOnePoint), matrixIdentity, matrixIdentity_161 hZImpl ZeroNeOneOnePointTheory.zero_ne_one']
   ring
 
@@ -56,7 +56,7 @@ theorem submonoidBound {A₁ A₂ B₁ B₂} (hA : IsBoxSum A₁ A₂ A) (hB : I
     (h₁₁ : Compatible A₁ B₁) (h₁₂ : Compatible A₁ B₂) (h₂₁ : Compatible A₂ B₁) (h₂₂ : Compatible A₂ B₂) (Y) :
     submonoidInProof_7 A B Y ≤ submonoidInProof_7 A₁ B₁ Y + submonoidInProof_7 A₂ B₂ Y := by
   simp only [submonoidInProof_7]
-  rw [hA.setoidInProof, hB.setoidInProof, IdealIndRenameBindData.elimBoxEq_2 (A₂.setoidInProof_4 zModNeOnePoint) (B₂.setoidInProof_4 zModNeOnePoint.symm)
+  rw [hA.setoidInProof, hB.setoidInProof, ConePairingsCancelAt.elimBoxEq_2 (A₂.setoidInProof_4 zModNeOnePoint) (B₂.setoidInProof_4 zModNeOnePoint.symm)
     (setoidInProof_6 hA.1 zModNeOnePoint) (setoidInProof_10 h₂₁.symm zModNeOnePoint) (setoidInProof_10 h₁₂ zModNeOnePoint.symm)
     (setoidInProof_6 hB.1 zModNeOnePoint.symm) (setoidInProof_10 h₂₂ zModNeOnePoint.symm)]
   exact (neg_le_neg (matrixBound _ _ _)).trans_eq (neg_add _ _)

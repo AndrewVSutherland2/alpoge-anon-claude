@@ -49,7 +49,7 @@ private theorem differentiableIff_2 (hclosedInProof_3 : ConeIsCompactCondition) 
   obtain ⟨-, -, hcone⟩ := hclosedInProof_3 N n C.toCone
   obtain ⟨-, ⟨V, hV⟩, -, hchart, hcover⟩ := hcone y₀ hy₀
   obtain ⟨χ, hχ, hJ0Impl, hJImpl⟩ := hchart V hV
-  have hValueEqZero_20 : χ 0 = y₀ := by simpa [spaceInProof] using congrFun hJ0Impl 0
+  have argumentInProof_422 : χ 0 = y₀ := by simpa [spaceInProof] using congrFun hJ0Impl 0
   obtain ⟨⟨c₀, hc₀⟩, -⟩ := sigmaInProof_5 N n C y₀ hy₀
   have hAlgebraicIndependentIdentity : LinearIndependent ℂ (spaceInProof χ 0) := hJ0Impl ▸ hV.2.2
   obtain ⟨M, hM⟩ := LinearMap.exists_leftInverse_of_injective (Fintype.linearCombination ℂ (spaceInProof χ 0))
@@ -72,7 +72,7 @@ private theorem differentiableIff_2 (hclosedInProof_3 : ConeIsCompactCondition) 
       exact hχ.fderiv.continuousAt.clm_apply continuousAt_const
   have hW : ∀ᶠ t in 𝓝 (0 : Space n), Φ (spaceInProof χ t) ≠ 0 ∧ C.OrthonormalCondition (χ t) (spaceInProof χ t) :=
     ((hNatDegreeLeG.continuous.continuousAt.comp hJcImpl).eventually_ne mvPowerSeriesConstantCoeff_4).and hJImpl
-  have valuationAlgebraMap_5 := hcover χ 0 hχ hValueEqZero_20 hJImpl _ hW
+  have valuationAlgebraMap_5 := hcover χ 0 hχ argumentInProof_422 hJImpl _ hW
   set F : Space N → Fin (n + 1) → Space N := fun y => Fin.cons y fun j => sumEqRange C.field y (c₀ j) with hF
   have aevalEqEvalEval : ∀ p : MvPolynomial (Fin N) ℂ, Differentiable ℂ fun y : Space N => MvPolynomial.eval y p :=
     fun p => differentiableOn_univ.1 (AnalyticOnNhd.eval_mvPolynomial p).differentiableOn

@@ -104,10 +104,10 @@ theorem latticeIff_3 (L : PeriodPair) (w : ℂ) (N : ℕ) (hN : 0 < N) (hw : (N 
     exact (hsum ⟨z, hz⟩).symm
 
 
-theorem addSubgroupIdentity_3 (l : ℂ) (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) (T : (weierstrassCurveSubmodule l).toAffine.Point) (N : ℕ)
+theorem addSubgroupIdentity_3 (l : ℂ) (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1) (T : (weierstrassCurveSubmodule l).toAffine.Point) (N : ℕ)
     (hN : 1 ≤ N) (hT : addOrderOf T = N) :
     ∃ Λ : PeriodPairMatrixPrimData l, Λ.N = N ∧ Λ.traceEqZero 2 = g l (AddSubgroup.zmultiples T) := by
-  obtain ⟨L1, hRedIdentity_7, hPeriodPair_5⟩ := IsogenyEstimates.TranscendenceMethod.periodPair_12 l hAlgebraMapNeZero hl1Impl
+  obtain ⟨L1, hRedIdentity_7, hPeriodPair_5⟩ := IsogenyEstimates.TranscendenceMethod.periodPair_12 l argumentInProof_405 hl1Impl
   obtain ⟨haddImpl, hkerImpl, hsurj⟩ := IsogenyEstimates.TranscendenceMethod.MemLatticePeriodPairTheory.arrIdentityIffLattice l L1 hPeriodPair_5
   obtain ⟨z0, hz0Impl⟩ := hsurj T
   have hArrIdentityIdentity_2 : ∀ k : ℤ, toAffinePoint_17 L1 (arrIdentity l) (weierstrassCurveSubmodule l) ((k : ℂ) * z0) = k • T := by

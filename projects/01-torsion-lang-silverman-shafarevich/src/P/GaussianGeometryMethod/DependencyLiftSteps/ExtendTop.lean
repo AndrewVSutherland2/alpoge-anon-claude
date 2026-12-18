@@ -51,7 +51,7 @@ theorem distLeMul_47 {h z V : X} {c : ℝ≥0} {κ : ℝ}
 omit [IsCompleteCAT0 X] in
 theorem distEqMul_4 {c : ℝ≥0} (hc : c ≤ 1) (x : X) :
     dist (c • x) x = (1 - c) * radius x := by
-  have h := RadialMetricAction.dist_smul_smul_eq_abs_sub c 1 x
+  have h := RadialMetricAction.dist_smul_smul_eq_abs_sub_mul c 1 x
   rw [one_smul] at h
   rw [h, RadialMetricAction.radius, NNReal.coe_one, abs_of_nonpos (by simpa using hc)]
   ring

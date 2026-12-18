@@ -61,8 +61,8 @@ theorem setoidLeCard {Φ : Type} [Fintype Φ] [DecidableEq Φ] {β : ℝ} {r : �
         have := sc.tEqLeSelfPowLe
         positivity
       linarith
-  have hF : submoduleInProof_46 (FamImpl.smul ρ Y) ≤ ρ * Real.sqrt S := by
-    unfold submoduleInProof_46
+  have hF : uniformRadius (FamImpl.smul ρ Y) ≤ ρ * Real.sqrt S := by
+    unfold uniformRadius
     split_ifs with h
     · change radius (ρ • Y.Y h.choose) ≤ _
       rw [valuationIdentity_3]

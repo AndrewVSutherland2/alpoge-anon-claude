@@ -49,7 +49,7 @@ private theorem mulLeAdd_28 (v : ℤ) {u : ℕ} (hu : 0 < u) :
 
 theorem measureLeExp_11 (z z₁ x : ℝ) {u : ℕ} (hu : 0 < u) (hx : 0 ≤ x) (h₁ : Real.log u + x ≤ z₁)
     (h₂ : z₁ + x ≤ z) :
-    fderivEqAdd (((measureInProof_4 z₁).prod (measureInProof_4 (z - Real.log u))).map fun c => c.1 + (u : ℤ) * c.2) (measureInProof_4 z) ≤
+    tvDist (((measureInProof_4 z₁).prod (measureInProof_4 (z - Real.log u))).map fun c => c.1 + (u : ℤ) * c.2) (measureInProof_4 z) ≤
       8 * Real.exp (-x) := by
   set p := measureInProof_4 (z - Real.log u)
   set q := measureInProof_4 z₁ with hq
@@ -79,7 +79,7 @@ theorem measureLeExp_11 (z z₁ x : ℝ) {u : ℕ} (hu : 0 < u) (hx : 0 ≤ x) (
     (div_le_div_of_nonneg_right hu_le (Real.exp_pos z).le).trans hE1
   have hexpImpl : Real.exp (z - Real.log u) = Real.exp z / u := by
     rw [Real.exp_sub, Real.exp_log hSpecEqFromSpec]
-  have hA : fderivEqAdd ((p.prod q).map sh) (p.prod q) ≤ 4 * Real.exp (-x) := by
+  have hA : tvDist ((p.prod q).map sh) (p.prod q) ≤ 4 * Real.exp (-x) := by
     have h := prodLeReal p p q (fun v y => y + v / (u : ℤ)) {v : ℤ | Real.exp z₁ < |(v : ℝ)|}
       (ε := 4 * Real.exp (-x)) (by positivity) fun v hvImpl => ?_
     · rw [hq, measureEqZero_4, add_zero] at h
@@ -101,17 +101,17 @@ theorem measureLeExp_11 (z z₁ x : ℝ) {u : ℕ} (hu : 0 < u) (hx : 0 ≤ x) (
     rw [e]
     rfl
   have hB :
-      fderivEqAdd ((p.prod q).map (fractionRingAlgebraMap ∘ sh)) (p.prod (q.map fun y => y % (u : ℤ))) ≤ 4 * Real.exp (-x) := by
+      tvDist ((p.prod q).map (fractionRingAlgebraMap ∘ sh)) (p.prod (q.map fun y => y % (u : ℤ))) ≤ 4 * Real.exp (-x) := by
     rw [← Measure.map_map Measurable.of_discrete Measurable.of_discrete, ← hProdIdentity_9]
     exact (ciSupLeMapMeasureRealApplyLe _ _ fractionRingAlgebraMap).trans hA
   have := isProbabilityMeasureMeasure_2 z hu1
-  have hC : fderivEqAdd (p.prod (q.map fun y => y % (u : ℤ))) (measureInProof_10 z u) ≤ 2 * Real.exp (-x) := by
+  have hC : tvDist (p.prod (q.map fun y => y % (u : ℤ))) (measureInProof_10 z u) ≤ 2 * Real.exp (-x) := by
     refine (prodLeAdd _ _ _ _).trans ?_
     rw [valueEqZero_39, zero_add]
     refine (measureLeExp z₁ hu1).trans ?_
     rw [mul_div_assoc]
     gcongr
-  have hD : fderivEqAdd ((measureInProof_10 z u).map cbImpl) (measureInProof_4 z) ≤ 2 * Real.exp (-x) := by
+  have hD : tvDist ((measureInProof_10 z u).map cbImpl) (measureInProof_4 z) ≤ 2 * Real.exp (-x) := by
     refine (measureLeExp_3 z hu1).trans ?_
     rw [mul_div_assoc]
     gcongr

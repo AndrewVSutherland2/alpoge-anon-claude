@@ -149,8 +149,8 @@ theorem existsCardLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
     linarith
   have hLogEqBy_31 : 0 < q → Real.log ((q : ℝ) * sc.T ^ 10) + Real.log 2 ≤ U := by
     intro hq0Impl
-    have hConstantCoeffEqZero_2 : (0 : ℝ) < q := by exact_mod_cast hq0Impl
-    rw [Real.log_mul hConstantCoeffEqZero_2.ne' (by positivity), Real.log_pow]
+    have argumentInProof_408 : (0 : ℝ) < q := by exact_mod_cast hq0Impl
+    rw [Real.log_mul argumentInProof_408.ne' (by positivity), Real.log_pow]
     have h2 : Real.log 2 ≤ 1 := by
       have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
       linarith

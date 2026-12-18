@@ -32,7 +32,7 @@ structure DenMinpolyCondition (g : ℕ) (S₀ : Finset ℕ) (Q : System) (co : F
   discr : ∀ (R : Type) [CommRing R] (D : MvPolynomialPolynomialConstBallData R g) S, IsUnit (small g : R) → D.IsAdmissibleImpl → D.SubMatrixLowRelEqCases → D.cardLeDistBound = cell S →
     D.IsAlgClosedCondition fun l => aeval (D.imLmEqReLm co) (Q.δ S l)
 
-def PrimeCharPCondition_20 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → ∀ (g : ℕ) (S₀ : Finset ℕ), 0 < g → CardCondition_8 g S₀ →
+def PrimeCharPCondition_20 : Prop := ∀ G G', JumpLift 1 G G' → ∀ (g : ℕ) (S₀ : Finset ℕ), 0 < g → CardCondition_8 g S₀ →
   ∃ Q co cell, DenMinpolyCondition g S₀ Q co cell ∧ Q.CardNatAbsCondition (G' g)
 
 def CellCondition (P : System → Prop) : Prop := ∀ g S₀ Q co cell, 0 < g → DenMinpolyCondition g S₀ Q co cell → P Q

@@ -55,10 +55,10 @@ theorem SubalgebraGamPrimitiveElementData.gamPrimitiveElementConstant_3 :
   have hT := hx₁ subalgebraInProof R (le_trans (le_max_left _ _) (le_of_max_le_left hx))
   have hS := hx₂ subalgebraInProof R (le_trans (le_max_right _ _) (le_of_max_le_left hx))
   have hx1 : (1 : ℝ) ≤ subalgebraInProof.x := by linarith
-  have differentiableOnEqExp : 0 ≤ Real.log subalgebraInProof.x := Real.log_nonneg hx1
+  have argumentInProof_397 : 0 ≤ Real.log subalgebraInProof.x := Real.log_nonneg hx1
   have hLogIdentity_8 : Real.log subalgebraInProof.x ≤ subalgebraInProof.x := le_trans (Real.log_le_sub_one_of_pos (by linarith)) (by linarith)
   have hmqImpl : subalgebraInProof.x * Real.log subalgebraInProof.x ^ 2 ≤ subalgebraInProof.x ^ 3 := by
-    have : Real.log subalgebraInProof.x ^ 2 ≤ subalgebraInProof.x ^ 2 := pow_le_pow_left₀ differentiableOnEqExp hLogIdentity_8 2
+    have : Real.log subalgebraInProof.x ^ 2 ≤ subalgebraInProof.x ^ 2 := pow_le_pow_left₀ argumentInProof_397 hLogIdentity_8 2
     nlinarith
   have h1 : 1 ≤ subalgebraInProof.mvPolynomialInProof_5 := by
     show 1 ≤ ⌈subalgebraInProof.x * Real.log subalgebraInProof.x ^ 2⌉₊
@@ -156,8 +156,8 @@ theorem SubalgebraGamPrimitiveElementData.gamPrimitiveElementConstant_3 :
       have h1Impl : (1 : ℝ) ≤ (Q : ℝ) ^ R.r' * (R.q₀ : ℝ) ^ subalgebraInProof.sc.n :=
         one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by exact_mod_cast R.primeInProof_3.one_lt.le))
           (one_le_pow₀ (by exact_mod_cast R.primeInProof_2.one_lt.le))
-      have hAlgebraMapNeZero : 0 ≤ lo ^ 3 := by positivity
-      calc lo ^ 3 ≤ (Q : ℝ) ^ R.r' * (R.q₀ : ℝ) ^ subalgebraInProof.sc.n * lo ^ 3 := le_mul_of_one_le_left hAlgebraMapNeZero h1Impl
+      have argumentInProof_405 : 0 ≤ lo ^ 3 := by positivity
+      calc lo ^ 3 ≤ (Q : ℝ) ^ R.r' * (R.q₀ : ℝ) ^ subalgebraInProof.sc.n * lo ^ 3 := le_mul_of_one_le_left argumentInProof_405 h1Impl
         _ ≤ subalgebraInProof.q := R.hSubalgebraBound_3
     have hkeyImpl : 3 * B * Real.log subalgebraInProof.x ^ 3 ≤ subalgebraInProof.x := by
       have h := hx₃ subalgebraInProof.x hSubalgebraEqLeTrans_17
@@ -186,7 +186,7 @@ theorem SubalgebraGamPrimitiveElementData.gamPrimitiveElementConstant_3 :
       rw [Real.log_abs]
       have hY := subalgebraInProof.scales.hLogBound_5
       rcases le_or_gt B 0 with hB | hB
-      · have : Real.log Y ≤ 0 := le_trans hY (mul_nonpos_of_nonpos_of_nonneg hB differentiableOnEqExp)
+      · have : Real.log Y ≤ 0 := le_trans hY (mul_nonpos_of_nonpos_of_nonneg hB argumentInProof_397)
         have : 3 * (m : ℝ) * Real.log Y ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) this
         nlinarith
       · calc 3 * (m : ℝ) * Real.log Y ≤ 3 * (m : ℝ) * (B * Real.log subalgebraInProof.x) :=

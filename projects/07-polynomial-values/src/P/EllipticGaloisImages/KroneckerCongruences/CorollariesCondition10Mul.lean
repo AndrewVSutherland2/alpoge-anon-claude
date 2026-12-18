@@ -25,9 +25,9 @@ theorem CorollariesCondition_10.mul (hN : 0 < N) (hIJ : ∀ x ∈ I, ∀ y ∈ J
           β kl.1 * q ^ kl.1 * (γ kl.2 * q ^ kl.2) := by
     funext n
     rw [Finset.sum_mul]
-    refine Finset.sum_congr rfl fun kl existsDenCast => ?_
-    rw [Finset.HasAntidiagonal.mem_antidiagonal] at existsDenCast
-    rw [← existsDenCast, pow_add]
+    refine Finset.sum_congr rfl fun kl argumentInProof_398 => ?_
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at argumentInProof_398
+    rw [← argumentInProof_398, pow_add]
     ring
   rw [key]
   convert (summable_norm_sum_mul_antidiagonal_of_summable_norm hsa hsbImpl).of_norm.hasSum using 1

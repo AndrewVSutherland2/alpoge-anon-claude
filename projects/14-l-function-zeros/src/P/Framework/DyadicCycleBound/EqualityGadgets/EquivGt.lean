@@ -22,9 +22,9 @@ private def LocPosCondition_2 {H G : Type} [Fintype H] [Fintype G] [AddCommGroup
     (m c₀ : ℕ) : Prop :=
   ∀ (E : Type) [Fintype E] (loc : E → H), ∃ (pos : ℕ → E → H) (mv : ℕ → E → Option G),
     pos 0 = loc ∧ (∀ i e, pos (i + 1) e = pos i e + (mv i e).elim 0 g) ∧
-    card G * ∑ u, ∑ o, (∑ i : Fin m, subgroupEquivEval fun e => pos i e = u ∧ mv i e = some o) ^ 2 ≤
-      2 * (1000 * ∑ u, subgroupEquivEval (loc · = u) ^ 2 + c₀) ∧
-    ∀ v, card H * subgroupEquivEval (pos m · = v) ^ 2 ≤ 1000 * ∑ u, subgroupEquivEval (loc · = u) ^ 2 + c₀
+    card G * ∑ u, ∑ o, (∑ i : Fin m, countSatisfying fun e => pos i e = u ∧ mv i e = some o) ^ 2 ≤
+      2 * (1000 * ∑ u, countSatisfying (loc · = u) ^ 2 + c₀) ∧
+    ∀ v, card H * countSatisfying (pos m · = v) ^ 2 ≤ 1000 * ∑ u, countSatisfying (loc · = u) ^ 2 + c₀
 
 private lemma existsZModLoc {k a : ℕ} (hk : k ≤ a * a) :
     ∃ (g : Fin (2 * 4 ^ a) → zMod k) (m c₀ : ℕ), LocPosCondition_2 g m c₀ := by
@@ -48,20 +48,20 @@ private lemma equivGt_4 {H G : Type} [Fintype H] [Fintype G] [AddCommGroup H]
   have hcJ : (8 * m + 9) * (card J + 1) + card H * (t + 2) * (card J + 1) ≤
       c * (card J + 1) := by
     rw [← Nat.add_mul]; exact Nat.mul_le_mul_right _ (by omega)
-  have mulLePow_27 : ∀ p : J × Bool → Prop, subgroupEquivEval p ≤ card J * 2 := fun p => by
-    unfold subgroupEquivEval; exact (card_filter_le _ _).trans_eq (by simp)
+  have mulLePow_27 : ∀ p : J × Bool → Prop, countSatisfying p ≤ card J * 2 := fun p => by
+    unfold countSatisfying; exact (card_filter_le _ _).trans_eq (by simp)
   obtain ⟨pos, mv, h0, h1, h2, h3⟩ := hb (J × Bool) fun e => cond e.2 a b e.1
   beta_reduce at h2 h3
   obtain ⟨cc, hcc⟩ := cardBound_97 (pos m)
-  obtain ⟨v₀, -, hv₀⟩ := exists_max_image univ (fun u => subgroupEquivEval (pos m · = u)) univ_nonempty
-  obtain ⟨r, hr1, hr2Impl⟩ := vLeSum (subgroupEquivEval (pos m · = v₀) + 2 * (card H * card H)) hH hβ
+  obtain ⟨v₀, -, hv₀⟩ := exists_max_image univ (fun u => countSatisfying (pos m · = u)) univ_nonempty
+  obtain ⟨r, hr1, hr2Impl⟩ := vLeSum (countSatisfying (pos m · = v₀) + 2 * (card H * card H)) hH hβ
   obtain ⟨s, inj, hs⟩ := cardLeN (r := r) (p := pos m) (c := fun e => cc e.1) fun u w =>
     Nat.le_of_mul_le_mul_left
       (((hcc u w).trans (by have := hv₀ u (mem_univ _); omega)).trans hr1) hH
-  have hX : card H * (r * β) ≤ subgroupEquivEval (pos m · = v₀) + t := by omega
+  have hX : card H * (r * β) ≤ countSatisfying (pos m · = v₀) + t := by omega
   have argumentInProof_292 : card H * (r * β) ≤ card J * 2 + t := hX.trans (by have := mulLePow_27 (pos m · = v₀); omega)
   have hS := condLeSum a b
-  refine ⟨r, fun p => ∑ i : Fin m, subgroupEquivEval fun e => pos i e = p.1 ∧ mv i e = some p.2, ?_, fun p => ?_,
+  refine ⟨r, fun p => ∑ i : Fin m, countSatisfying fun e => pos i e = p.1 ∧ mv i e = some p.2, ?_, fun p => ?_,
     ?_, fun 𝓦 Λ cl hContinuousEqContinuousOfFinite => ?_⟩
   · have := (Nat.le_mul_of_pos_right r hβ).trans ((Nat.le_mul_of_pos_left _ hH).trans argumentInProof_292)
     nlinarith [Nat.le_mul_of_pos_left t hH, Nat.zero_le (card H * (t + 2) * card J)]
@@ -69,9 +69,9 @@ private lemma equivGt_4 {H G : Type} [Fintype H] [Fintype G] [AddCommGroup H]
     simp only [sum_const, card_univ, Fintype.card_fin, smul_eq_mul]
     nlinarith [Nat.zero_le (m * card J), Nat.zero_le (card H * (t + 2) * (card J + 1))]
   · dsimp only
-    have k := powBoundInProof_360 (M := subgroupEquivEval (pos m · = v₀)) hC hX
-    have k2Impl : C ^ 2 * (2 * (card H * subgroupEquivEval (pos m · = v₀) ^ 2) + 2 * (card H * t ^ 2)) ≤
-        C ^ 2 * (4000 * (∑ u, subgroupEquivEval (a · = u) ^ 2 + ∑ u, subgroupEquivEval (b · = u) ^ 2) +
+    have k := powBoundInProof_360 (M := countSatisfying (pos m · = v₀)) hC hX
+    have k2Impl : C ^ 2 * (2 * (card H * countSatisfying (pos m · = v₀) ^ 2) + 2 * (card H * t ^ 2)) ≤
+        C ^ 2 * (4000 * (∑ u, countSatisfying (a · = u) ^ 2 + ∑ u, countSatisfying (b · = u) ^ 2) +
           (2 * c₀ + 2 * (card H * t ^ 2))) :=
       Nat.mul_le_mul_left _ (by have := h3 v₀; omega)
     nlinarith [Nat.zero_le (card H * (t + 2)), Nat.zero_le m]

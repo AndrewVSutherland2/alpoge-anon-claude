@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.SumProductFormulas.SplitRankLe
+public import P.Framework.DyadicCycleBound.SumProductFormulas.SplitRankLeTwoPow
 import P.Framework.DyadicCycleBound.SumProductFormulas.AddIdentity
 
 @[expose] public section

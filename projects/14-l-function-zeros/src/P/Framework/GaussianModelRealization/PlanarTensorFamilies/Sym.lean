@@ -10,9 +10,9 @@ noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.ProdUnivSuccAboveSumUnivSuccAboveTheory
 open Flat (Vleft)
 
-variable (F : Flat) {A : Type} [Fintype A] (c u : mvPolynomialMatrix A) (n : ℕ) (l : ℝ) (q : EuclideanPlane)
+variable (F : Flat) {A : Type} [Fintype A] (c u : PlanarTensorFamily A) (n : ℕ) (l : ℝ) (q : EuclideanPlane)
 
-def sym : kroneckerMapTraceEnd :=
+def sym : WeightedLabelledTensor :=
   { submoduleMatrixSubmodule 0 (recInl_3 c n 0 0) u with
     y := Sum.elim (Sum.elim (fun b => bif b then !₂[0, l] else q) fun p => c.d p.2) u.d }
 
@@ -31,12 +31,12 @@ theorem symEqTop : (sym c u n l q).T z =
   simp only [recInl_3, aevalIdentityIdentity_5, mul_assoc, aevalIdentityIdentity_7]
   exact mul_comm _ _
 
-theorem symEqSum : (sym c u n l q).supportLeUniv z = u.supportLeUniv (numMemSpan z) + ∑ p, c.supportLeUniv (mulEqSubring z p) := by
+theorem symEqSum : (sym c u n l q).totalWeight z = u.totalWeight (numMemSpan z) + ∑ p, c.totalWeight (mulEqSubring z p) := by
   refine (inlIdentity_5 0 (recInl_3 c n 0 0) u (fun β α => aevalIdentity_3 (β = α)) z).trans ?_
   rw [add_comm]
   congr 1
   refine (congrArg (· + _) (Fintype.sum_sum_type (α₁ := Bool) (α₂ := Fin n × c.L) _)).trans ?_
-  simp [mvPolynomialMatrix.supportLeUniv, recInl_3, mulEqSubring, Fintype.sum_prod_type, sum_add_distrib]
+  simp [PlanarTensorFamily.totalWeight, recInl_3, mulEqSubring, Fintype.sum_prod_type, sum_add_distrib]
 end encodeBound
 
 variable {c u} in
@@ -77,13 +77,13 @@ theorem recInlEqSym (δ h : ℝ) :
 
 variable {c u} in
 theorem symBound (hc : ∃ ω, c.T ω ≠ 0) (hu : ∃ ω, u.T ω ≠ 0) (q' : EuclideanPlane) :
-    (sym c u n l q').zMod_7 F ≤ (sym c u n l q).zMod_7 F + dist q q' * Real.log (n + 1) := by
+    (sym c u n l q').flatValue F ≤ (sym c u n l q).flatValue F + dist q q' * Real.log (n + 1) := by
   refine (zModBound_17 F (sym c u n l q) (symNeZero n l q hc hu) (symInProof_2 c u n l q) (sym c u n l q').y
     (by rintro (((_ | _) | _) | _) h <;> first | exact (h rfl).elim | rfl)).trans_eq ?_
   show _ + dist q q' * Real.log (Fintype.card (Fin (n + 1))) = _
   rw [Fintype.card_fin, Nat.cast_succ]
 
-theorem symZXCondition : (sym c u n l !₂[0, l]).ZXCondition ((submoduleMatrixSubmodule l (mvPolynomialMatrix.subInProof_9 A) u).mul (indexNodePow l c n)) := by
+theorem symZXCondition : (sym c u n l !₂[0, l]).ZXCondition ((submoduleMatrixSubmodule l (PlanarTensorFamily.subInProof_9 A) u).mul (indexNodePow l c n)) := by
   refine keyProdIteZero (fun z v => match v with
     | .inl v => cutOutInWeightGt l u (top z (comapDistinct z)) (numMemSpan z) v
     | .inr v => indexNodePowCoords l c (fun p => top z ((comapDistinct z).succAbove p)) (mulEqSubring z) v) ?_
@@ -102,14 +102,14 @@ theorem symZXCondition : (sym c u n l !₂[0, l]).ZXCondition ((submoduleMatrixS
   · exact h (.inl (.inr (p, v))) rfl
 
 variable {c u} in
-theorem symLeZMod (hc : ∃ ω, c.T ω ≠ 0) (hu : ∃ ω, u.T ω ≠ 0) : (sym c u n l !₂[0, l]).zMod_7 F ≤
-    (submoduleMatrixSubmodule l (mvPolynomialMatrix.subInProof_9 A) u).zMod_7 F + n * (submoduleMatrixSubmodule l (mvPolynomialMatrix.subInProof_9 A) c).zMod_7 F :=
+theorem symLeZMod (hc : ∃ ω, c.T ω ≠ 0) (hu : ∃ ω, u.T ω ≠ 0) : (sym c u n l !₂[0, l]).flatValue F ≤
+    (submoduleMatrixSubmodule l (PlanarTensorFamily.subInProof_9 A) u).flatValue F + n * (submoduleMatrixSubmodule l (PlanarTensorFamily.subInProof_9 A) c).flatValue F :=
   ((symZXCondition c u n l).zModBound F (symNeZero n l _ hc hu)).trans_eq (by
-    rw [kroneckerMapTraceEnd.submatrixIdentity_7 F (valueNeZero_56 l hu) (indexNodePowNeZero l n hc), indexNodePowEqZMod F l n hc])
+    rw [WeightedLabelledTensor.submatrixIdentity_7 F (valueNeZero_56 l hu) (indexNodePowNeZero l n hc), flatValue_indexNodePow F l n hc])
 
-abbrev symRecGt_2 : kroneckerMapTraceEnd := (sym c c n l 0).recGt (M := Fin (n + 1)) (symInProof_2 c c n l 0) (fun i => i) c.d
+abbrev symRecGt_2 : WeightedLabelledTensor := (sym c c n l 0).recGt (M := Fin (n + 1)) (symInProof_2 c c n l 0) (fun i => i) c.d
 
-abbrev cardLeMul : kroneckerMapTraceEnd := kroneckerMapTraceEnd.mvPolynomialIdentity (Fin (n + 1)) fun o : Option c.L => o.elim 0 c.d
+abbrev cardLeMul : WeightedLabelledTensor := WeightedLabelledTensor.mvPolynomialIdentity (Fin (n + 1)) fun o : Option c.L => o.elim 0 c.d
 
 theorem zXConditionCutAndInterior : (symRecGt_2 c n l).ZXCondition ((cardLeMul c n).mul (indexNodePow l c (n + 1))) := by
   classical
@@ -154,18 +154,18 @@ theorem zXConditionCutAndInterior : (symRecGt_2 c n l).ZXCondition ((cardLeMul c
         show (if _ then _ else _) = _
         split_ifs with h <;> first | rfl | exact (hz h).elim)
     obtain ⟨h1, h2⟩ := hw z hz
-    refine le_of_eq (((kroneckerMapTraceEnd.inlIdentity_6 _ _ _ _ z).trans (symEqSum _)).trans
+    refine le_of_eq (((WeightedLabelledTensor.inlIdentity_6 _ _ _ _ z).trans (symEqSum _)).trans
       (Eq.trans ?_ (IteNeRightIffFlatTheory.inlIdentity_4 _ _ _).symm))
     refine Eq.trans ?_ ((congrArg (· + _)
-      (by simp [cardLeMul, kroneckerMapTraceEnd.supportLeUniv, kroneckerMapTraceEnd.mvPolynomialIdentity] : (cardLeMul c n).supportLeUniv _ = 0)).trans (zero_add _)).symm
+      (by simp [cardLeMul, WeightedLabelledTensor.totalWeight, WeightedLabelledTensor.mvPolynomialIdentity] : (cardLeMul c n).totalWeight _ = 0)).trans (zero_add _)).symm
     refine Eq.trans ?_ (indexNodePowEqSum l c (n + 1) (z (.inl (.inl (.inl true)))) (w z)).symm
     rw [Fin.sum_univ_succAbove _ (z (.inl (.inl (.inl false)))), h1]
     simp only [h2]
     rfl
 
 variable {c} in
-theorem symLeZMod_2 (hc : ∃ ω, c.T ω ≠ 0) {R : ℝ} (hR : c.idealMembership ≤ R) : (sym c c n l 0).zMod_7 F ≤
-    (n + 1) * (submoduleMatrixSubmodule l (mvPolynomialMatrix.subInProof_9 A) c).zMod_7 F + Real.pi * R * Real.log (n + 1) := by
+theorem symLeZMod_2 (hc : ∃ ω, c.T ω ≠ 0) {R : ℝ} (hR : c.labelRadius ≤ R) : (sym c c n l 0).flatValue F ≤
+    (n + 1) * (submoduleMatrixSubmodule l (PlanarTensorFamily.subInProof_9 A) c).flatValue F + Real.pi * R * Real.log (n + 1) := by
   have hR0Impl : 0 ≤ R := c.valueNonneg_30.trans hR
   have hL : 0 ≤ Real.log (n + 1) := Real.log_nonneg (le_add_of_nonneg_left n.cast_nonneg)
   have hV : Vleft (fun o : Option c.L => o.elim 0 c.d) ≤ Real.pi * R := by
@@ -174,20 +174,20 @@ theorem symLeZMod_2 (hc : ∃ ω, c.T ω ≠ 0) {R : ℝ} (hR : c.idealMembershi
     · simpa using hR0Impl
     · simpa using (c.normBoundInProof_6 v).trans hR
   have hNeInProof : (cardLeMul c n).T ≠ 0 :=
-    Function.ne_iff.2 ⟨fun _ => (0 : Fin (n + 1)), by simp [cardLeMul, kroneckerMapTraceEnd.mvPolynomialIdentity]; exact one_ne_zero⟩
-  have h1 := ((kroneckerMapTraceEnd.evalDistinct_6 (sym c c n l 0) (symInProof_2 c c n l 0) (fun i : Fin (n + 1) => i)
+    Function.ne_iff.2 ⟨fun _ => (0 : Fin (n + 1)), by simp [cardLeMul, WeightedLabelledTensor.mvPolynomialIdentity]; exact one_ne_zero⟩
+  have h1 := ((WeightedLabelledTensor.evalDistinct_6 (sym c c n l 0) (symInProof_2 c c n l 0) (fun i : Fin (n + 1) => i)
     c.d).trans (zXConditionCutAndInterior c n l)).zModBound F (symNeZero n l 0 hc hc)
-  rw [kroneckerMapTraceEnd.submatrixIdentity_7 F hNeInProof (indexNodePowNeZero l (n + 1) hc), kroneckerMapTraceEnd.zModEqVleft F, indexNodePowEqZMod F l (n + 1) hc,
+  rw [WeightedLabelledTensor.submatrixIdentity_7 F hNeInProof (indexNodePowNeZero l (n + 1) hc), WeightedLabelledTensor.zModEqVleft F, flatValue_indexNodePow F l (n + 1) hc,
     Fintype.card_fin, Nat.cast_succ] at h1
   linarith [mul_le_mul_of_nonneg_right hV hL]
 
 variable {c} in
 theorem symBound_2 (hc : ∃ ω, c.T ω ≠ 0) {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t = 1) :
-    (sym c (c.evalIff s) n l !₂[0, t * l]).zMod_7 F ≤
-      s * (sym c c n l 0).zMod_7 F + t * (sym c (c.evalIff 0) n l !₂[0, l]).zMod_7 F := by
-  refine le_of_eq_of_le (congrArg (kroneckerMapTraceEnd.zMod_7 F) (eqUpdateIffEq (sym c c n l 0) (funext ?_) (funext ?_) ?_))
-    (zModBound_12 F (sym c c n l 0) (symNeZero n l 0 hc hc) _ (sym c (c.evalIff 0) n l !₂[0, l]).y _
-      (sym c (c.evalIff 0) n l !₂[0, l]).wt _ (sym c (c.evalIff 0) n l !₂[0, l]).finsuppStrictBound hs ht hst)
+    (sym c (c.rescale s) n l !₂[0, t * l]).flatValue F ≤
+      s * (sym c c n l 0).flatValue F + t * (sym c (c.rescale 0) n l !₂[0, l]).flatValue F := by
+  refine le_of_eq_of_le (congrArg (WeightedLabelledTensor.flatValue F) (eqUpdateIffEq (sym c c n l 0) (funext ?_) (funext ?_) ?_))
+    (zModBound_12 F (sym c c n l 0) (symNeZero n l 0 hc hc) _ (sym c (c.rescale 0) n l !₂[0, l]).y _
+      (sym c (c.rescale 0) n l !₂[0, l]).wt _ (sym c (c.rescale 0) n l !₂[0, l]).weightOffset hs ht hst)
   · rintro (((_ | _) | _) | v)
     · show !₂[0, t * l] = s • (0 : EuclideanPlane) + t • !₂[0, l]
       rw [smul_zero, zero_add, mulIdentity_333]
@@ -204,7 +204,7 @@ theorem symBound_2 (hc : ∃ ω, c.T ω ≠ 0) {s t : ℝ} (hs : 0 ≤ s) (ht : 
       linear_combination (-c.wt v x) * hst
     · show s * c.wt v x = s * c.wt v x + t * (0 * c.wt v x)
       ring
-  · show (n : ℝ) * c.finsuppStrictBound + s * c.finsuppStrictBound = s * (n * c.finsuppStrictBound + c.finsuppStrictBound) + t * (n * c.finsuppStrictBound + 0 * c.finsuppStrictBound)
-    linear_combination (-(n * c.finsuppStrictBound)) * hst
+  · show (n : ℝ) * c.weightOffset + s * c.weightOffset = s * (n * c.weightOffset + c.weightOffset) + t * (n * c.weightOffset + 0 * c.weightOffset)
+    linear_combination (-(n * c.weightOffset)) * hst
 
 end ArithmeticProofFramework.FlatRealization.ProdUnivSuccAboveSumUnivSuccAboveTheory

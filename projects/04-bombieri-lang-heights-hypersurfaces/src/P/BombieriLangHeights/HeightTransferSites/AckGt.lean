@@ -5,13 +5,13 @@ import P.BombieriLangHeights.HeightTransferSites.RestrictDegreeDegreeOf
 import P.BombieriLangHeights.HeightTransferSites.IsDiscreteValuationRingExistsBase
 import P.BombieriLangHeights.HeightTransferSites.HfgHunit
 import P.BombieriLangHeights.HeightTransferSites.PoleDivisorDen
-import P.BombieriLangHeights.HeightTransferSites.DerivIdealSheafIteratePowLe
+import P.BombieriLangHeights.HeightTransferSites.SectionBoundsByRescaling
 
 namespace Arithmetic.ProjectiveHeights
 
 open V.EffectiveForm HeightTransfer MilnorWood Brody TwoTopTheory
 
-theorem jumpInProof_43 {G : ℕ → ℕ} (h : ValuationCondition G) : ChainLiftValidData (jump^[5] G) MvPolynomialDataCondition_9 := by
+theorem jumpInProof_43 {G : ℕ → ℕ} (h : IsGrowthFunction G) : HoldsAbove (jump^[5] G) MvPolynomialDataCondition_9 := by
   have t := TupleHeightInequality.denNum (h.valuationConditionEffectiveForm 3) fun _ h' => liftConditionHmonoHG _ _ ⟨h, h'⟩
   have maximalIdealIdentity_2 : ∀ f : (ℕ → ℕ) → ℕ → ℕ, f^[5] G = f (f (f^[3] G)) := fun _ => rfl
   rw [maximalIdealIdentity_2]
@@ -40,9 +40,9 @@ theorem jumpAck_5 {m : ℕ} (hm : 16 ≤ m) : SchemeBranchSmoothCurveIntegralDat
     (fun b => (jumpLeAck (fun _ => le_rfl) 9 b).trans (ackBound_51 (by omega) b))
     (fun b => (ackBound_18 b).trans (ackBound_51 hm b)) explicitInequalities_2.1.2.1
 
-theorem jumpAck_4 (mono : MvPolynomialAlgebraicIndependent) {m : ℕ} (hm : 16 ≤ m) : ChainLiftValidData (jump (ack m)^[5])^[99 ^ 1] LevelWith :=
+theorem jumpAck_4 (mono : MvPolynomialAlgebraicIndependent) {m : ℕ} (hm : 16 ≤ m) : HoldsAbove (jump (ack m)^[5])^[99 ^ 1] LevelWith :=
   have k := jumpAck_5 hm
-  have hK : ValuationCondition (ack m)^[5] := valuationConditionAck (by omega)
+  have hK : IsGrowthFunction (ack m)^[5] := valuationConditionAck (by omega)
   k.good.liftInProof_3 0 fun _ h => secInd mono hNposPowPos hglueHleadHlCommon ⟨hK, hK.powLeJump (i := 1) (by norm_num)⟩
     (jumpInProof_43 (valuationConditionAck (m := 4) (by norm_num)) _ fun b =>
       (jumpLeAck (fun _ => le_rfl) 5 b).trans (ackBound_51 (by omega) b)) h (k.impArithmeticGt _ fun _ => le_rfl)
@@ -58,8 +58,8 @@ theorem ackGt_23 (mono : MvPolynomialAlgebraicIndependent) {j m : ℕ} (hj : j �
       (SearchHeights.NumberFieldDimCondition → IsGeneralTypeSearchHeightsCondition → CharZeroNumberFieldCondition_3 fun g => ack (m + 5) (g + 5)) := by
   have k := jumpAck_5 hm
   have k' := jumpAck_5 (hm.trans m.le_succ)
-  have hK : ValuationCondition (ack m)^[5] := valuationConditionAck (by omega)
-  have hK' : ValuationCondition (ack (m + 1))^[5] := valuationConditionAck (by omega)
+  have hK : IsGrowthFunction (ack m)^[5] := valuationConditionAck (by omega)
+  have hK' : IsGrowthFunction (ack (m + 1))^[5] := valuationConditionAck (by omega)
   have up : ∀ b, jump (ack m)^[5] b ≤ (ack (m + 1))^[5] b := jumpLeAck_2 (by omega) fun _ => le_rfl
   have small : ∀ b, ack j b ≤ jump (ack m)^[5] b := fun b => ((ack_mono_left b hj).trans
     (Function.id_le_iterate_of_id_le (fun x => (lt_ack_right m x).le) 4 _)).trans (hK.xLeJump b)
@@ -73,7 +73,7 @@ theorem ackGt_23 (mono : MvPolynomialAlgebraicIndependent) {j m : ℕ} (hj : j �
   generalize (ack (m + 1))^[5] = K at *
   have hG := k.good
   have singleMembership := hG.liftInProof_3 1 fun _ h => countableEqEval levels (fun n hn => Nat.mul_pos hn (ack_pos _ _))
-    (fun n => hG.up (hG.mulLeMax (hG.bLePow 2 n) ((small _).trans (hG.powBoundInProof_4 (i := 1)
+    (fun n => hG.up (hG.mul_le_iterate_succ (hG.le_iterate 2 n) ((small _).trans (hG.powBoundInProof_4 (i := 1)
       ((Nat.le_succ _).trans (hG.addBound_4 n))))) (by norm_num)) h (le.at hG 1)
   have lift : Lift (jump (jump K)) fun g => ack (m + 5) (g + 5) :=
     ⟨k'.good.jumpImpl, fun b => (k'.good.jumpImpl.powLeJump (i := 1) (by norm_num) b).trans (top b)⟩

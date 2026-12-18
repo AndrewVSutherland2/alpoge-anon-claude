@@ -22,19 +22,19 @@ theorem sizeBound_2 {Q : System} {s s' : ℕ} (h : Q.CardNatAbsCondition s) (hs 
     ⟨hP.1.trans hs, hP.2.trans (Nat.pow_le_pow_right two_pos hs)⟩
   ⟨h.1.trans hs, fun i => ⟨b (h.2 i).1, fun S => ⟨b ((h.2 i).2 S).1, b ((h.2 i).2 S).2⟩⟩⟩
 
-theorem addLeFactorial {H : ℕ → ℕ} (hH : ValuationCondition H) {g s : ℕ} (hg : g ≤ s) :
+theorem addLeFactorial {H : ℕ → ℕ} (hH : IsGrowthFunction H) {g s : ℕ} (hg : g ≤ s) :
     2 ^ (4 * g + 4) ^ 2 ≤ H^[6] s ∧ small g ≤ H^[6] s := by
   have four : 4 ≤ H^[2] s := le_trans (by norm_num) (hH.powBoundInProof_7 s)
-  have a : 4 * g ≤ H^[3] s := hH.mulLeMax four (hg.trans (hH.bLePow 2 s))
-  have b : 4 * g + 4 ≤ H^[4] s := hH.add_memInProof a (hH.up four (by norm_num))
+  have a : 4 * g ≤ H^[3] s := hH.mul_le_iterate_succ four (hg.trans (hH.le_iterate 2 s))
+  have b : 4 * g + 4 ≤ H^[4] s := hH.add_le_iterate_succ a (hH.up four (by norm_num))
   have c : 4 ≤ H^[4] s := hH.up four (by norm_num)
-  exact ⟨hH.powLeExp (hH.derivIdealSheafIterate_pow_le b (by omega)), hH.factorialLeExp (hH.derivIdealSheafIterate_pow_le (x := 4 * g + 2) (by omega) c)⟩
+  exact ⟨hH.powLeExp (hH.pow_le_iterate_succ b (by omega)), hH.factorial_le_iterate_succ (hH.pow_le_iterate_succ (x := 4 * g + 2) (by omega) c)⟩
 
 theorem jumpInProof_15 (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) (existsMvPolynomialAeval_3 : PrimeCharPCondition_20) (bGt : CellCondition System.ModelCondition)
-    (formsImpl : CellCondition System.SubgroupCoreConditionCondition) (cellInProof_5 : CellSmallCondition) {G : ℕ → ℕ} (hG : ValuationCondition G) (height : SystemCondition G)
+    (formsImpl : CellCondition System.SubgroupCoreConditionCondition) (cellInProof_5 : CellSmallCondition) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (height : SystemCondition G)
     {s g : ℕ} (pos : 0 < g) (hg : g ≤ s) : PointHeightAt g s (1 / (s + 1)) (jump (jump G) s) := by
   have hH := hG.jumpImpl
-  have le : s ≤ jump G s := (hH.valuationStrictBound_2 s).le
+  have le : s ≤ jump G s := (hH.lt_apply s).le
   have h := cellInProof_5 g (jump G s) (1 / ((jump G s : ℕ) + 1)) (G (jump G s)) pos fun S hS => by
     obtain ⟨Q, co, cell, hQ, size⟩ := existsMvPolynomialAeval_3 G (jump G) ⟨hG, fun _ => le_rfl⟩ g S pos hS
     exact ⟨Q, co, cell, hQ, height _ Q (sizeBound_2 size (hH.1 hg)) (bGt g S Q co cell pos hQ) (formsImpl g S Q co cell pos hQ)⟩
@@ -43,8 +43,8 @@ theorem jumpInProof_15 (argumentInProof_160 : CoversAndRothBounds.NumberFieldFin
   have one : jump G s ≤ (jump G)^[1] s := le_rfl
   have a : G (jump G s) ≤ (jump G)^[2] s := (hG.xLeJump _).trans (hH.powBoundInProof_4 one)
   have b : 2 ^ (4 * g + 4) ^ 2 + (small g + small g) ≤ (jump G)^[8] s :=
-    hH.add_memInProof (hH.up c₁ (by norm_num)) (hH.add_memInProof c₂ c₂)
-  have c := hH.add_memInProof (hH.up a (by norm_num : 2 ≤ 9)) (hH.mulLeMax (hH.up one (by norm_num)) b)
+    hH.add_le_iterate_succ (hH.up c₁ (by norm_num)) (hH.add_le_iterate_succ c₂ c₂)
+  have c := hH.add_le_iterate_succ (hH.up a (by norm_num : 2 ≤ 9)) (hH.mul_le_iterate_succ (hH.up one (by norm_num)) b)
   have d := (hH.up c (by norm_num : 9 + 1 ≤ 99 ^ 1)).trans (hH.powLeJump (by norm_num) s)
   rw [← two_mul] at d
   exact_mod_cast d

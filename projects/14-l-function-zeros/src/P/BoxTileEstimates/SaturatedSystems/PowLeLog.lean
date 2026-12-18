@@ -100,7 +100,7 @@ theorem powLeLog_19 (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondi
       (le_max_right _ _).trans (le_max_left _ _), le_max_right _ _⟩
   have rangeConst : cG ≤ cc := by omega
   refine ⟨cc, ?_⟩
-  intro w sc g hR hW hCoeffMemSubring hByIdentity he a m hm ha ha1Impl hon l L hAlgebraMapEqLL hexpImpl hIcoInclusion q q' _ _ minLeMinRight_4 hMulEqLinearCombination differentiableOnEqExp minLeMinRight_7 J J'
+  intro w sc g hR hW hCoeffMemSubring hByIdentity he a m hm ha ha1Impl hon l L hAlgebraMapEqLL hexpImpl hIcoInclusion q q' _ _ minLeMinRight_4 hMulEqLinearCombination argumentInProof_397 minLeMinRight_7 J J'
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hT0Impl : 0 ≤ sc.T := by linarith
   have coefficientNormInProof : 1 ≤ sc.T := by linarith

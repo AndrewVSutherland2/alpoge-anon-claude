@@ -8,7 +8,7 @@ namespace PureShimura.MatrixLieAlgebras.subringInProof_7
 open Matrix Module PureShimura.L PureShimura.LT.A.K PureShimura.GaloisRepresentations.B Filter
 open Algebra (adjoin)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
-open E (snocLast canonicalHeights_3 EqvSymCondition)
+open E (snocLast canonicalHeights_3 ChebotarevBound)
 open SpecialClosureComplexity (mvPolynomialXCharpoly MvPolynomialCardCondition_2 adjugateMatrix MvPolynomialCharZeroCondition Ext)
 open AdicIndexBounds (matrixInProof_25 subIffIdeal)
 open GaloisRepresentations (PrimeMatrixLimTopData matrixInProof_61 SubmoduleFiniteDimensionalCondition NumberFieldMatrixCondition PrimeMatrixCondition_6 NumberFieldMvPolynomialCondition_2 MatrixPrimeCondition MatrixIsIntegralCondition CenLieCondition SubalgebraPrimeCondition_3)
@@ -144,7 +144,7 @@ theorem step1Impl (D : Dt) (l : ℕ) [Fact l.Prime] : ∃ c : ℕ, ∀ {C : D.Ba
     exact Nat.mul_le_mul_right _ (Subgroup.relIndex_top_right N ▸ ackBound_2)
   · rintro _ ⟨x, b, rfl⟩ τ' t
     exact ((v τ' t).trans (uniformPoints_5 i oneLtValuation u o).ge).trans (q3Impl ((R.ϱ l (g₁ * x)).map i) (one_mul g₁ ▸ a7 x b 0))
-variable (chartAtEqFderiv : EqvSymCondition → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (submoduleBound_3 : MatrixPrimeCondition) (x : Ext S)
+variable (chartAtEqFderiv : ChebotarevBound → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (submoduleBound_3 : MatrixPrimeCondition) (x : Ext S)
 include chartAtEqFderiv fullCondition_65 submoduleBound_3 x
 theorem mBound_20 {D U₀ y k η m} (s : Top.SubmoduleForAllDataCondition D U₀) (hy : y ∈ submoduleInProof_2 U₀) (R : PrimeMatrixLimTopData (S.C D) k y) (i : ℚ_[3] →+* ℂ) (hi : (S.C D).subalgebraInProof k y)
     (hh : (S.C D).DerivationMvPolynomialCondition k y η) (top : ∀ τ ∈ K R (3 ^ 2), ev R i τ ≤ m) (l : ℕ) [Fact l.Prime] (κ : ℚ_[l] →+* ℂ) :

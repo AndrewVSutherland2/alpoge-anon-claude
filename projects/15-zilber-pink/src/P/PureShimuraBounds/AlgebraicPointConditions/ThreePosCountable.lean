@@ -163,7 +163,7 @@ theorem submoduleAddSubmonoid.detIdentity_2 [Fintype κ] (k3 : SiegelModularVari
   choose! t ht using fun S (m : S ∈ insert W {S | D.subMembershipSubalgebra S}) => (((k3 _ κ D.X θ).1 S) (m.elim (fun e => e ▸ c) fun m =>
     let ⟨_, _, a, e⟩ := (s.sp S).1 m; e ▸ (s.al _ _ (L.submoduleSpanInduction a)).1)).1
   refine ⟨⋃ S ∈ insert W {S | D.subMembershipSubalgebra S}, ↑(t S), Set.Countable.biUnion (Set.Countable.insert _ (Set.Countable.mono (s₁ := {S | D.subMembershipSubalgebra S})
-    (fun S m => m.imp fun _ e => e.2.2.symm) (Set.countable_range fun U => fixedFieldMemIcc (D.subMembership 3) (existsSurjectiveMapRingHom D.L D.y₀ U)))) fun S _ => (t S).countable_toSet,
+    (fun S m => m.imp fun _ e => e.2.2.symm) (Set.countable_range fun U => fixedFieldMemIcc (D.subMembership 3) (domain D.L D.y₀ U)))) fun S _ => (t S).countable_toSet,
     fun K h S m p u x w => ?_⟩
   obtain ⟨T, t1, t2⟩ := ht S m
   refine t2.ge ⟨w.1, fun f v => w.2 f ?_ ((t2.le u).2 f v)⟩
@@ -241,8 +241,8 @@ theorem lowGen (f : subgroupRingAut) (bs : SubringBaseCondition) (evalGt : CharZ
     rw [show E.minpolyIdentity (E.subDep (fromBlocksIdentity e p)) (fromBlocksIdentity e p) = E.sd (fromBlocksIdentity e p) from rfl] at a
     omega
   refine ⟨Q, ⟨⟨k, u1.trans (rBound_3 (k := 8) hR (Le.mul (Le.subInProof_2 ((Finset.card_filter_le _ _).trans ?_))
-    (Le.pow (Le.add (Le.subInProof_2 le_rfl) Le.ackBound) (Le.mul (Le.pow Le.ackBound (Le.mul (Le.add (Le.subInProof_2 c0) Le.ackBound) (Le.add (Le.subInProof_2 c0) Le.ackBound)))
-      (Le.pow (Le.add (Le.subInProof_2 c0) Le.ackBound) Le.ackBound)))) (le_trans (by norm_num) hR)), q1Impl⟩, fun _ => trivial⟩, q2Impl,
+    (Le.pow (Le.add (Le.subInProof_2 le_rfl) Le.of_le_65536) (Le.mul (Le.pow Le.of_le_65536 (Le.mul (Le.add (Le.subInProof_2 c0) Le.of_le_65536) (Le.add (Le.subInProof_2 c0) Le.of_le_65536)))
+      (Le.pow (Le.add (Le.subInProof_2 c0) Le.of_le_65536) Le.of_le_65536)))) (le_trans (by norm_num) hR)), q1Impl⟩, fun _ => trivial⟩, q2Impl,
     fun W a b c y m => q3Impl y ⟨W, ⟨a, b, c⟩, m⟩⟩
   rwa [Nat.cast_le, Set.ncard_eq_toFinset_card _ oneMemPow] at powBoundInProof
 

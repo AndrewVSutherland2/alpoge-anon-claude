@@ -183,11 +183,11 @@ theorem mapZeroHahnSeries : FrameConditionDerivationCondition_2 := by
         simp only [show i - (i - j + 1) + 1 = j by ring]
         ring
   refine ⟨⟨fun h => h z ((hR k F P z).2 (Or.inr (by omega))), fun hLogLeR_2 f hf => ?_⟩, key⟩
-  have rEqZero := (hR k F P f).1 hf
+  have argumentInProof_438 := (hR k F P f).1 hf
   have ha0 := (hR k F P (a z)).1 hLogLeR_2
   rw [hR, iffInlAbsurd hO hU P hz]
   intro i hi
-  rw [key, (iffInlAbsurd hO hU P hz 0 f).1 rEqZero i hi, map_zero, zero_add]
+  rw [key, (iffInlAbsurd hO hU P hz 0 f).1 argumentInProof_438 i hi, map_zero, zero_add]
   refine Finset.sum_eq_zero fun j _ => ?_
   by_cases hj : j < 0
   · rw [(iffInlAbsurd hO hU P hz 0 _).1 ha0 j hj]
@@ -195,7 +195,7 @@ theorem mapZeroHahnSeries : FrameConditionDerivationCondition_2 := by
   by_cases hij : i - j + 1 = 0
   · rw [hij]
     simp
-  · rw [(iffInlAbsurd hO hU P hz 0 f).1 rEqZero (i - j + 1) (by omega)]
+  · rw [(iffInlAbsurd hO hU P hz 0 f).1 argumentInProof_438 (i - j + 1) (by omega)]
     ring
 
 end Arithmetic.FunctionFieldCurves

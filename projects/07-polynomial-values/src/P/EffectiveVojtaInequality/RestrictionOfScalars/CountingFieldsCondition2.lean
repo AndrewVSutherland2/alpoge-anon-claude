@@ -6,7 +6,7 @@ public import P.EffectiveVojtaInequality.RestrictionOfScalars.NumberFieldPolynom
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.V.TorsionImpl
+namespace Arithmetic.V.NumberFieldCounting
 open NumberField Module AbcStatement Filter Polynomial Arithmetic.V.UltrafilterLogDerivatives Arithmetic.V.UltrafilterLogDerivatives.mvPolynomialMatrix
 
 def UnivFilterCondition_3 {n : ℕ} {F : Type} [Field F] (π : Fin n → Fin n) (y : Fin n → F) : Prop :=
@@ -135,4 +135,4 @@ theorem countingFields (dual : DerivationCharZeroTheory.CharZeroIntermediateFiel
   core discriminant (generated theta) (count diamondInProof_12 choice (relation ambientImpl (sequence values points isAlgebraicAdjoin argumentInProof_163
     logBound_33 pole derivative (rank dual expansion) (castNonnegDivNonneg values) (parInProof_22 diamondInProof_12 (mvPolynomialInProof_103 maximalIdealEqLog radical)))))
 
-end Arithmetic.V.TorsionImpl
+end Arithmetic.V.NumberFieldCounting

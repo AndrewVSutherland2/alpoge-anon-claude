@@ -63,10 +63,10 @@ theorem logBound_353 {A j J hi H B : ℝ} {num den : ℕ} (hA : 0 < A) (hj : 0 <
     · rw [← h', mul_zero, zero_mul] at hprodImpl
       exact absurd hprodImpl (lt_irrefl 0)
   have hji : 0 < j⁻¹ := inv_pos.2 hj
-  have differentiableOnEqExp := Real.log_le_log one_pos h
+  have argumentInProof_397 := Real.log_le_log one_pos h
   rw [Real.log_one, Real.log_mul hB0.ne' hprodImpl.ne', Real.log_mul (by positivity) (by positivity),
     Real.log_mul (by positivity) hNatDegreeEqNatDegreeComp.ne', Real.log_pow, Real.log_pow, Real.log_pow,
-    Real.log_mul hA.ne' hji.ne', Real.log_inv] at differentiableOnEqExp
+    Real.log_mul hA.ne' hji.ne', Real.log_inv] at argumentInProof_397
   have hnum : (num : ℝ) * Real.log hi ≤ num * Real.log H := by
     rcases Nat.eq_zero_or_pos num with h0 | h0
     · simp [h0]
@@ -134,7 +134,7 @@ theorem hPdimTHcard_2 : DepthCondition_3 := by
       exact ⟨⟨_, hb, u, i, rfl, hu, hJImpl⟩, hvImpl⟩) w N hw
   have hden := c.den_pos
   have hJ0Impl : matrixDet_2 𝒢.D u ≠ 0 := fun h0 => hb0Impl (by simp only; rw [h0, zero_pow hden.ne', mul_zero])
-  have hConstantCoeffEqZero : φ ≠ 0 := fun h0 => hb0Impl (by simp only; rw [h0, zero_mul, div_zero, zero_pow hden.ne', zero_mul, zero_mul])
+  have argumentInProof_407 : φ ≠ 0 := fun h0 => hb0Impl (by simp only; rw [h0, zero_mul, div_zero, zero_pow hden.ne', zero_mul, zero_mul])
   have hValueNonneg_22 : κ ≠ 0 := fun h0 => hb0Impl (by simp only; rw [h0, zero_div, zero_pow hden.ne', zero_mul, zero_mul])
   have hA : ∀ f ∈ Φ, f ∈ 𝒢.z.A := fun f hf => (hreg f hf).1
   have hInjectiveEqMvPolynomial : φ⁻¹ ∈ 𝒢.z.A := ((hPowEqMatrix φ (hreg φ hφ)).2).1
@@ -153,7 +153,7 @@ theorem hPdimTHcard_2 : DepthCondition_3 := by
       SharpForm.algebraMapInProof_2 _ (pow_mem hqA _) (pow_mem submoduleSubfield_5 _), DepthCondition_3.valuationEqUnder _ hqA,
       DepthCondition_3.valuationEqUnder _ submoduleSubfield_5, DepthCondition_3.valuationEqUnder _ hJA,
       SharpForm.algebraMapInProof_2 _ (mul_mem hIdealIdentity_9 hInjectiveEqMvPolynomial) hji, SharpForm.algebraMapInProof_2 _ hIdealIdentity_9 hInjectiveEqMvPolynomial,
-      DepthCondition_3.eqOrNeInvZeroEq _ hφA hInjectiveEqMvPolynomial hConstantCoeffEqZero, DepthCondition_3.eqOrNeInvZeroEq _ hMvPolynomialLeMax hji hjl, div_eq_mul_inv]
+      DepthCondition_3.eqOrNeInvZeroEq _ hφA hInjectiveEqMvPolynomial argumentInProof_407, DepthCondition_3.eqOrNeInvZeroEq _ hMvPolynomialLeMax hji hjl, div_eq_mul_inv]
   have hbnImpl : w.norm (𝒢.z.val ((κ / (φ * j l)) ^ c.den * h i ^ c.num * matrixDet_2 𝒢.D u ^ c.den)) =
       (w.norm (𝒢.z.val κ / 𝒢.z.val φ) * (w.norm (𝒢.z.val (j l)))⁻¹) ^ c.den * w.norm (𝒢.z.val (h i)) ^ c.num *
         w.norm (𝒢.z.val (matrixDet_2 𝒢.D u)) ^ c.den := by
@@ -164,7 +164,7 @@ theorem hPdimTHcard_2 : DepthCondition_3 := by
   simp only at hle'
   rw [hbnImpl] at hle'
   have hAlgebraMapEqZeroLtIff := (hPowEqMatrix κ (hreg κ hκ)).1 hValueNonneg_22
-  have incInProof := (hPowEqMatrix φ (hreg φ hφ)).1 hConstantCoeffEqZero
+  have incInProof := (hPowEqMatrix φ (hreg φ hφ)).1 argumentInProof_407
   have hOneBound_32 := (hPowEqMatrix _ (hreg _ (algOfSize_108 l).2)).1 hjl
   have hH : w.norm (𝒢.z.val (h i)) ≤ ⨆ i', w.norm (𝒢.z.val (h i')) :=
     le_ciSup (f := fun i' => w.norm (𝒢.z.val (h i'))) (Set.finite_range _).bddAbove i

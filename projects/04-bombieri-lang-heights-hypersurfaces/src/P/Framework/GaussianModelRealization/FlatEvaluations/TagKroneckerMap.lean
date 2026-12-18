@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.GaussianModelRealization.FlatEvaluations.IdealMemAdjoin
-public import P.Framework.GaussianModelRealization.FlatEvaluations.SignIdentityWittVectorCondition
+public import P.Framework.GaussianModelRealization.FlatEvaluations.TaggedPairJumpsWithin
 
 @[expose] public section
 
@@ -14,12 +14,12 @@ variable {I I' J : Finset BinaryIndex} {ι κ : Type} [Fintype ι] [Fintype κ] 
 
 def val (F : Flat) (I : Finset BinaryIndex) (b : κ → Tag (PartitionPath BinaryIndex)) (a : ι → Tag (PartitionPath BinaryIndex)) (m : Matrix κ ι ℚ)
     (j : ℕ) : ℝ :=
-  (adjoinIdentity 1 (fun k => (cMFieldProperties_2 I j (b k).c).up (-(b k).h)) (fun i => (cMFieldProperties_2 I j (a i).c).up (a i).h) m).ex F 1
+  (adjoinIdentity 1 (fun k => (sampleFamily I j (b k).c).up (-(b k).h)) (fun i => (sampleFamily I j (a i).c).up (a i).h) m).ex F 1
 
 theorem elimDistinctLeAtTop : (elimDistinct : Filter ℕ) ≤ atTop := Nat.hyperfilter_le_atTop
 
-private theorem tagEq {A B : Type} (e : mvPolynomialMatrix A) (f : mvPolynomialMatrix B) (c : ℝ) : (e.mul f).up c = (e.up c).mul f := by
-  simp only [mvPolynomialMatrix.mul, mvPolynomialMatrix.up]
+private theorem tagEq {A B : Type} (e : PlanarTensorFamily A) (f : PlanarTensorFamily B) (c : ℝ) : (e.mul f).up c = (e.up c).mul f := by
+  simp only [PlanarTensorFamily.mul, PlanarTensorFamily.up]
   congr 1
   ring
 
@@ -31,10 +31,10 @@ private theorem uLeV_3 {u v : ℝ} (h : ∀ η > (1 : ℝ), u ≤ η * v) : u �
 
 private theorem tendstoGtAevalIff (I' : Finset BinaryIndex) {b : κ → Tag (PartitionPath BinaryIndex)} {a : ι → Tag (PartitionPath BinaryIndex)}
     {m : Matrix κ ι ℚ} {v : ℝ} (h : Tendsto (val F I b a m) elimDistinct (𝓝 v)) :
-    Tendsto (fun j => (adjoinIdentity 1 (fun k : κ × Unit => ((cMFieldProperties_2 I j (b k.1).c).mul (cMFieldProperties_2 I' j .zero)).up (-(b k.1).h))
-      (fun i : ι × Unit => ((cMFieldProperties_2 I j (a i.1).c).mul (cMFieldProperties_2 I' j .zero)).up (a i.1).h)
+    Tendsto (fun j => (adjoinIdentity 1 (fun k : κ × Unit => ((sampleFamily I j (b k.1).c).mul (sampleFamily I' j .zero)).up (-(b k.1).h))
+      (fun i : ι × Unit => ((sampleFamily I j (a i.1).c).mul (sampleFamily I' j .zero)).up (a i.1).h)
       (Matrix.kroneckerMap (· * ·) m (1 : Matrix Unit Unit ℚ))).ex F 1) elimDistinct (𝓝 v) := by
-  let R : ℕ → ℝ := fun j => ∑ k, (cMFieldProperties_2 I j (b k).c).idealMembership + ∑ i, (cMFieldProperties_2 I j (a i).c).idealMembership
+  let R : ℕ → ℝ := fun j => ∑ k, (sampleFamily I j (b k).c).labelRadius + ∑ i, (sampleFamily I j (a i).c).labelRadius
   have hR : Tendsto R atTop (𝓝 0) := by
     simpa using (tendsto_finsetSum univ fun k _ => tendstoGtAtTop_12 I (b k).c).add
       (tendsto_finsetSum univ fun i _ => tendstoGtAtTop_12 I (a i).c)
@@ -45,25 +45,25 @@ private theorem tendstoGtAevalIff (I' : Finset BinaryIndex) {b : κ → Tag (Par
   have both : ∀ᶠ j in (elimDistinct : Filter ℕ), _ := key.mono fun j hj => by
     have := UniformDyadicSample.nonempty_of_isPushforward (max_le_iff.1 hj).1
     have := UniformDyadicSample.nonempty_of_isPushforward (max_le_iff.1 hj).2
-    have hb : 0 ≤ ∑ k, (cMFieldProperties_2 I j (b k).c).idealMembership := sum_nonneg fun _ _ => mvPolynomialMatrix.valueNonneg_30 _
-    have ha : 0 ≤ ∑ i, (cMFieldProperties_2 I j (a i).c).idealMembership := sum_nonneg fun _ _ => mvPolynomialMatrix.valueNonneg_30 _
-    have hp : (mvPolynomialMatrix.subInProof_9 (UniformDyadicSample I' j)).idealMembership ≤ R j := (idealMembershipEqZero _).trans_le (add_nonneg hb ha)
-    have H := adjoinIdentityMatrix F (s := 1) (R := R j) one_pos (fun k => (cMFieldProperties_2 I j (b k).c).up (-(b k).h))
-      (fun i => (cMFieldProperties_2 I j (a i).c).up (a i).h) m (fun _ : Unit => mvPolynomialMatrix.subInProof_9 (UniformDyadicSample I' j))
-      (fun _ : Unit => mvPolynomialMatrix.subInProof_9 _) 1 (add_nonneg hb ha)
-      (fun k => (single_le_sum (f := fun k => (cMFieldProperties_2 I j (b k).c).idealMembership) (fun _ _ => mvPolynomialMatrix.valueNonneg_30 _)
+    have hb : 0 ≤ ∑ k, (sampleFamily I j (b k).c).labelRadius := sum_nonneg fun _ _ => PlanarTensorFamily.valueNonneg_30 _
+    have ha : 0 ≤ ∑ i, (sampleFamily I j (a i).c).labelRadius := sum_nonneg fun _ _ => PlanarTensorFamily.valueNonneg_30 _
+    have hp : (PlanarTensorFamily.subInProof_9 (UniformDyadicSample I' j)).labelRadius ≤ R j := (idealMembershipEqZero _).trans_le (add_nonneg hb ha)
+    have H := adjoinIdentityMatrix F (s := 1) (R := R j) one_pos (fun k => (sampleFamily I j (b k).c).up (-(b k).h))
+      (fun i => (sampleFamily I j (a i).c).up (a i).h) m (fun _ : Unit => PlanarTensorFamily.subInProof_9 (UniformDyadicSample I' j))
+      (fun _ : Unit => PlanarTensorFamily.subInProof_9 _) 1 (add_nonneg hb ha)
+      (fun k => (single_le_sum (f := fun k => (sampleFamily I j (b k).c).labelRadius) (fun _ _ => PlanarTensorFamily.valueNonneg_30 _)
         (mem_univ k)).trans (le_add_of_nonneg_right ha))
-      (fun i => (single_le_sum (f := fun i => (cMFieldProperties_2 I j (a i).c).idealMembership) (fun _ _ => mvPolynomialMatrix.valueNonneg_30 _)
+      (fun i => (single_le_sum (f := fun i => (sampleFamily I j (a i).c).labelRadius) (fun _ _ => PlanarTensorFamily.valueNonneg_30 _)
         (mem_univ i)).trans (le_add_of_nonneg_left hb)) (fun _ => hp) fun _ => hp
     simp only [adjoinIdentityIdentity, oneIdentity_13 F zero_le_one, mul_one] at H
     exact H
   simp only [tagEq]
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' h hupImpl (both.mono fun j hj => hj.1.trans ?_)
     (both.mono fun j hj => le_trans ?_ (hj.2.trans_eq (by simp only [val, Fintype.card_prod])))
-  · exact kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.2)
-      (fun _ => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.2) _) one_pos
-  · exact kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.1)
-      (fun _ => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.1) _) one_pos
+  · exact WeightedLabelledTensor.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => (PlanarTensorFamily.ZXCondition.reflImpl _).mul aevalIff_13.2)
+      (fun _ => (PlanarTensorFamily.ZXCondition.reflImpl _).mul aevalIff_13.2) _) one_pos
+  · exact WeightedLabelledTensor.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => (PlanarTensorFamily.ZXCondition.reflImpl _).mul aevalIff_13.1)
+      (fun _ => (PlanarTensorFamily.ZXCondition.reflImpl _).mul aevalIff_13.1) _) one_pos
 
 private theorem vIdentity_42 (hd : Disjoint I I') {b : κ → Tag (PartitionPath BinaryIndex)} {a : ι → Tag (PartitionPath BinaryIndex)}
     {m : Matrix κ ι ℚ} (hb : ∀ k, TagCondition I (b k).c) (ha : ∀ i, TagCondition I (a i).c) {v v' : ℝ}
@@ -95,7 +95,7 @@ structure FlatLimTagData (F : Flat) (I : Finset BinaryIndex) (r : CardMonoCondit
     (m : Matrix κ ι ℚ), Tendsto (val F I (Tag.map (aevalIff_42 I) ∘ b) (Tag.map (aevalIff_42 I) ∘ a) m) elimDistinct (𝓝 (r.N b a m))
 
 theorem existsElimDistinctFilter_2 (F : Flat) (I : Finset BinaryIndex) : ∃ r, FlatLimTagData F I r ∧ r.LocSubmoduleCondition_2 := by
-  have hs : TendstoIdealMembershipCondition (elimDistinct : Filter ℕ) fun c j => cMFieldProperties_2 I j (aevalIff_42 I c) := fun c =>
+  have hs : LabelRadiusTendstoZero (elimDistinct : Filter ℕ) fun c j => sampleFamily I j (aevalIff_42 I c) := fun c =>
     (tendstoGtAtTop_12 I _).mono_left elimDistinctLeAtTop
   obtain ⟨r, hr, hr'⟩ := existsDataAtToNNReal F elimDistinct one_pos _ _ hs hs fun c k =>
     (atTopLeB F (aevalIff_41 I c) (aevalIff_41 I k) one_pos).imp fun _ h => h.filter_mono elimDistinctLeAtTop
@@ -180,11 +180,11 @@ theorem existsUltrafilterOfLe (F : Flat) : ∃ r, TagMatrixCondition_4 F r ∧ r
 theorem tagTranspose_3 {F F' : Flat} (hm : ExpMulCondition F F') {r} (h : TagMatrixCondition_4 F r) : TagMatrixCondition_4 F' r.matrixGeneralLinearGroup := by
   intro I ι κ _ _ b a m hb ha
   rw [PreorderMatrixColTagData.tagIdentity]
-  refine (h I (Tag.existsCharZeroIsAlgClosed ∘ a) (Tag.existsCharZeroIsAlgClosed ∘ b) m.transpose ha hb).congr fun j => ?_
+  refine (h I (Tag.neg ∘ a) (Tag.neg ∘ b) m.transpose ha hb).congr fun j => ?_
   rw [transposeIdentity hm]
-  simp only [Function.comp, Tag.existsCharZeroIsAlgClosed, neg_neg]
+  simp only [Function.comp, Tag.neg, neg_neg]
   exact le_antisymm
-    (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => eqvInProof_12.2.up le_rfl) (fun _ => eqvInProof_12.2.up le_rfl) _) one_pos)
-    (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => eqvInProof_12.1.up le_rfl) (fun _ => eqvInProof_12.1.up le_rfl) _) one_pos)
+    (WeightedLabelledTensor.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => eqvInProof_12.2.up le_rfl) (fun _ => eqvInProof_12.2.up le_rfl) _) one_pos)
+    (WeightedLabelledTensor.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => eqvInProof_12.1.up le_rfl) (fun _ => eqvInProof_12.1.up le_rfl) _) one_pos)
 
 end ArithmeticProofFramework.FlatRealization.FlatRecTheory

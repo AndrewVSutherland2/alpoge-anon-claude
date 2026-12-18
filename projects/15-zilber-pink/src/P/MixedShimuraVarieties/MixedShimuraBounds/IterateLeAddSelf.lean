@@ -40,7 +40,7 @@ def LinearMapRangeCondition : Prop := ∀ M, 0 < M → 3 ∣ M → ∀ (D E : Dt
 theorem cardBound_4 {g r M R : ℕ} (b : IsLarge R) (l : g + r ≤ R) (m : M ≤ R) : Fintype.card (OptimalSubvarieties.elimAddCases g r M) ≤ E 1 R := integralBoundEqMin b (by
   have r' : ∀ {j}, Le j R r := Le.subInProof_2 (by omega)
   have g' : ∀ {j}, Le j R g := Le.subInProof_2 (by omega)
-  refine Le.lamInProof_2 (b := (r * r + 1) * M ^ (g + g)) ?_ (((r'.mul r').add Le.ackBound).mul ((Le.subInProof_2 m).pow (g'.add g')))
+  refine Le.lamInProof_2 (b := (r * r + 1) * M ^ (g + g)) ?_ (((r'.mul r').add Le.of_le_65536).mul ((Le.subInProof_2 m).pow (g'.add g')))
   rw [Fintype.card_prod, Fintype.card_option]
   exact Nat.mul_le_mul (Nat.succ_le_succ ((Fintype.card_subtype_le _).trans_eq (by simp))) (by simp))
 variable {F : ℕ → ℕ} {S : EvenAevalIdentityValuationData} {g r M R m n k : ℕ}
@@ -73,12 +73,12 @@ theorem pow {B : SubmoduleFinAttributeCandData g} (lv : MixedSiegelBounds.subrin
   have γ := x.grImpl.tosubmoduleCompletion
   have b := s.1.1
   have up : ∀ {m n}, m ≤ n → F^[m] Q ≤ F^[n] Q := fun h => powBoundInProof_28 γ h Q
-  have q1Impl : Q * Q + 65536 ≤ F^[1] Q := mulEqDiagonal γ b 0 (((Le.subInProof_2 le_rfl).mul (Le.subInProof_2 le_rfl)).add Le.ackBound)
+  have q1Impl : Q * Q + 65536 ≤ F^[1] Q := mulEqDiagonal γ b 0 (((Le.subInProof_2 le_rfl).mul (Le.subInProof_2 le_rfl)).add Le.of_le_65536)
   have q2Impl : g * j + r * j ≤ Q * Q := (add_mul _ _ _).ge.trans (Nat.mul_le_mul u l)
   obtain ⟨D', e, p, toNNRealInProof⟩ := finrankEqSubmodule B.D j
   obtain ⟨B', rfl, s'⟩ := x.ambientImpl_2 (g * j) D' (Q * Q) (by omega) (toNNRealInProof Q s.1 l)
   obtain ⟨M', d, natAbsInProof_2, v'⟩ : ∃ M', M ∣ M' ∧ MixedSiegelBounds.subringInProof 9 (g * j) M' ∧ M' ≤ F^[3] Q := ⟨_, dvd_mul_right M _, ⟨Nat.mul_pos lv.1 (Nat.factorial_pos _),
-    dvd_mul_left _ _⟩, mulEqDiagonal γ b 2 ((Le.subInProof_2 (v.trans (up (m := 0) (by omega)))).mul (Le.subInProof_2 (ackBoundPowBound (m := 1) γ le_add_self (by omega))).primrecGtFactorial)⟩
+    dvd_mul_left _ _⟩, mulEqDiagonal γ b 2 ((Le.subInProof_2 (v.trans (up (m := 0) (by omega)))).mul (Le.subInProof_2 (ackBoundPowBound (m := 1) γ le_add_self (by omega))).factorial)⟩
   obtain ⟨h, -⟩ := matrixContainsSpecialLinear a lm fa lv r B
   obtain ⟨-, ptrInProof, ε₁, f₁, e₁, k₁⟩ := matrixContainsSpecialLinear a lm fa ⟨natAbsInProof_2.1, lv.2.trans d⟩ r B
   obtain ⟨h', 𝒟, ε, f, e₂, k₂⟩ := matrixContainsSpecialLinear a lm fa natAbsInProof_2 (r * j) B'
@@ -152,7 +152,7 @@ theorem pow {B : SubmoduleFinAttributeCandData g} (lv : MixedSiegelBounds.subrin
   have cl := (mapDomainEqDegree g r j B B' e p M _ _ _ _ _ d h h').1 _ (closedInProof_8 i)
   replace x2Impl := fun W => x2Impl _ W (closedInProof_8 i)
   obtain ⟨U, u1, primrecGtUnpair⟩ := matrixEqEval_2 (X := MvPolynomialSubgroupCondition_13.pXImpl j (B.X r)) (θ := MvPolynomialSubgroupCondition_13.finrankEqSubmodule (intermediateFieldIdentity (OptimalSubvarieties.co M) ((S.C B.D).θ M))) p1 i
-    ((mulEqDiagonal γ b 0 (Le.pow Le.ackBound (Le.subInProof_2 lR))).trans (up (n := 10) (by omega)))
+    ((mulEqDiagonal γ b 0 (Le.pow Le.of_le_65536 (Le.subInProof_2 lR))).trans (up (n := 10) (by omega)))
   rw [ringHomEqMatrix] at cl x2Impl
   have ratFuncEqTop : ∀ {κ} (v : κ → ℂ), IdealIndRenameBindData v v := fun v => ⟨1, one_ne_zero, (one_smul _ _).symm⟩
   obtain ⟨𝒢', c, g1, ⟨K, existsNumberFieldFinrank, c', g2, continuousLinearMapInProof, subgroupInProof_2⟩, decayLog⟩ := indexDistinct_3 coeffEqSign (factorialBoundIdentity γ b 10) (n₁.trans (up (by omega))) (n₂.trans (up (by omega))) colLeSpan gp denIsIntegral detIdentity_2 u1 cl
@@ -166,18 +166,18 @@ theorem pow {B : SubmoduleFinAttributeCandData g} (lv : MixedSiegelBounds.subrin
   obtain ⟨ω, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ := zp _ M' natAbsInProof_2 _ f _ (matrixCastNeZero t₂ ((up (n := 10) (by omega)).trans (PureShimuraBounds.AckLeAckLtAckRightTheory.rBound_3 20 _))) 1
     (PureShimuraBounds.K.P.starIdentity ((factorialBoundIdentity γ b 10).trans (PureShimuraBounds.AckLeAckLtAckRightTheory.rBound_3 20 _))) 𝒢' g1 c _ _ ⟨K, existsNumberFieldFinrank, c', g2, continuousLinearMapInProof, subgroupInProof_2⟩
   have hLogEqBy_63 : ∀ {j}, Le j (F^[14] Q) (A 19 (F^[10] Q)) := Le.subInProof_2 (mulBoundInProof γ 4 le_rfl)
-  replace w1Impl : ω ≤ F^[15] Q := le_trans (by exact_mod_cast w1Impl) (mulEqDiagonal γ b 14 (((hLogEqBy_63.add hLogEqBy_63).add (Le.ackBound (a := 2))).pow (Le.subInProof_2 (powBoundInProof_66 γ hPowEqMulBound_2))))
+  replace w1Impl : ω ≤ F^[15] Q := le_trans (by exact_mod_cast w1Impl) (mulEqDiagonal γ b 14 (((hLogEqBy_63.add hLogEqBy_63).add (Le.of_le_65536 (a := 2))).pow (Le.subInProof_2 (powBoundInProof_66 γ hPowEqMulBound_2))))
   rw [decayLog] at x2Impl
   have constantCoeffEqAdd : {W | _} ⊆ totalDegreeIffEval e M '' {W | _} := fun W o => (x2Impl W o).imp fun _ v => ⟨v.1, v.2.symm⟩
   refine ⟨(w2Impl.image _).subset constantCoeffEqAdd, (((ncard_le_ncard constantCoeffEqAdd (w2Impl.image _)).trans (ncard_image_le w2Impl)).trans submoduleExpSym).trans (w1Impl.trans (up (by omega))), fun W o => ?_⟩
   obtain ⟨W', o', rfl⟩ := x2Impl W o
   have N : ∀ {j}, Le j (F^[15] Q) (Fintype.card f.aevalIdentity_2.κ) := Le.subInProof_2 (n₂.trans (up (by omega)))
-  obtain ⟨Z, z1Impl, z2Impl⟩ := MixedSiegelBounds.A.univCard fx f.model o'.1 ((mulEqDiagonal γ b 5 ((Le.subInProof_2 n₂).add Le.ackBound)).trans (up (n := 15) (by omega))) (MixedSiegelBounds.A.MvPolynomialUnivCondition.mono (submoduleInProof_20 W' o').1 w1Impl)
+  obtain ⟨Z, z1Impl, z2Impl⟩ := MixedSiegelBounds.A.univCard fx f.model o'.1 ((mulEqDiagonal γ b 5 ((Le.subInProof_2 n₂).add Le.of_le_65536)).trans (up (n := 15) (by omega))) (MixedSiegelBounds.A.MvPolynomialUnivCondition.mono (submoduleInProof_20 W' o').1 w1Impl)
   obtain ⟨ω', dg⟩ := existsDim_4 fx measurableGtMvPolynomial o.1
   refine MixedSiegelBounds.A.MvPolynomialUnivCondition.mono (isAlgebraicInProof_9 (V := {z ∈ MvPolynomialSubgroupCondition_13.pXImpl j (B.X r) | fromBlocksIdentity e z ∈ W'}) (W := totalDegreeIffEval e M W') coeffEqSign (factorialBoundIdentity γ b 16) (n₂.trans (up (by omega))) (n₁.trans (up (by omega))) colLeSpan
     (PureShimuraBounds.K.P.eqvAddSubmonoid (mulIdentityCard_3 (factorialBoundIdentity γ b 10) (n₁.trans (up (by omega))) (n₂.trans (up (by omega))) gp) (mulBoundInProof γ 6 le_rfl))
-    ⟨Z, fun P m => admValuationBound (z1Impl P m) (mulEqDiagonal γ b 15 ((Le.subInProof_2 le_rfl).pow ((Le.pow Le.ackBound ((N.add Le.ackBound).mul (N.add Le.ackBound))).mul
-      ((N.add Le.ackBound).pow Le.ackBound)))), Set.ext fun z => and_congr_right fun m => (Set.ext_iff.1 z2Impl _).trans (and_iff_right (submoduleInProof_8 z m))⟩
+    ⟨Z, fun P m => admValuationBound (z1Impl P m) (mulEqDiagonal γ b 15 ((Le.subInProof_2 le_rfl).pow ((Le.pow Le.of_le_65536 ((N.add Le.of_le_65536).mul (N.add Le.of_le_65536))).mul
+      ((N.add Le.of_le_65536).pow Le.of_le_65536)))), Set.ext fun z => and_congr_right fun m => (Set.ext_iff.1 z2Impl _).trans (and_iff_right (submoduleInProof_8 z m))⟩
     (fun z m => ⟨z, fun i => ⟨m.1 i trivial, (h.sep _ (m.1 i trivial) _ (m.1 i trivial)).1 (ratFuncEqTop _)⟩, m.2⟩) (fun q m => ?_) dg) (mulBoundInProof γ 13 (mulBoundInProof γ 1 le_rfl))
   obtain ⟨z, m1, prodEqMul⟩ := id m
   exact ⟨z, ⟨fun i _ => (m1 i).1, prodEqMul⟩, PureShimuraBounds.U.MapBindKerTheory.evalIffAeval fun i => (h.sep _ (m1 i).1 _ ((o.2.1 m).1 i trivial)).2 (m1 i).2⟩
@@ -197,7 +197,7 @@ theorem rBound_27 (y : LieCanonicalHeightsAddBoundGraphData) (t : BaseVarSubMemb
     (ε.prodCongr (.refl _)) (fun x i => congrArg (· * (S.C B.D).θ M x.2 i.2) (e x.1 i.1)) c) (mulBoundInProof γ 1 le_rfl)) ⟨∅, fun _ => False.elim,
       Set.ext fun _ => (and_iff_left fun _ => False.elim).symm⟩ Subset.rfl
     (fun q m => ⟨q, m, 1, one_ne_zero, (one_smul _ _).symm⟩) d) (mulBoundInProof γ 3 (mulBoundInProof γ 1 le_rfl))
-  have b4Impl := (mulEqDiagonal γ b 0 (((Le.subInProof_2 finiteTypeEqSpec.2).pow (Le.ackBound (a := 2))).add (Le.subInProof_2 s.2.2.1.2.1.1))).trans (up (n := 3 + (1 + 3)) (by omega))
+  have b4Impl := (mulEqDiagonal γ b 0 (((Le.subInProof_2 finiteTypeEqSpec.2).pow (Le.of_le_65536 (a := 2))).add (Le.subInProof_2 s.2.2.1.2.1.1))).trans (up (n := 3 + (1 + 3)) (by omega))
   have b2Impl := n'.trans (up (n := 3 + (1 + 3)) (by omega))
   have b1Impl := factorialBoundIdentity γ b (3 + (1 + 3))
   have b0Impl := up (m := 0) (n := 3 + (1 + 3)) (by omega)

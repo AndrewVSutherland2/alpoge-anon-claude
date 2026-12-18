@@ -105,7 +105,7 @@ theorem realColumnBound_12 {g : ℕ} (U : Matrix (Fin g) (Fin g) ℤ) (i k : Fin
   exact Finset.single_le_sum (f := fun j => realColumn U i j * realColumn U i j) (fun j _ => mul_self_nonneg _)
     (Finset.mem_univ k)
 
-theorem oneLeRealColumn {g : ℕ} {U : Matrix (Fin g) (Fin g) ℤ} (hU : IsUnit U.det) (i : Fin g) :
+theorem one_le_realColumn_dotProduct_self {g : ℕ} {U : Matrix (Fin g) (Fin g) ℤ} (hU : IsUnit U.det) (i : Fin g) :
     1 ≤ realColumn U i ⬝ᵥ realColumn U i := by
   obtain ⟨k, hk⟩ := Function.ne_iff.mp (realColumnNeZero hU i)
   have hk' : U k i ≠ 0 := by

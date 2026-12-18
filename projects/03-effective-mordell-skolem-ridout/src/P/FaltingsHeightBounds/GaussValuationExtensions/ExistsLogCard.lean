@@ -18,7 +18,7 @@ theorem mulGt_28 : ThetaModelDegreeBelowThetaNullHeight (fun g => expSubringMinF
     hmultHy haveIOfAlgebraMapEq _ _ _ _ _ ackBoundValuePos (fun g => (ackBoundValuePos g).1) fun g M hM hd =>
       coneDifferentiableRingHom g M hM ((ackBoundValuePos g).2 M hM hd).2.2.2.2.1).mono logBound_281
 
-theorem logLePow_2 {H : ℕ → ℕ} (h : ValuationCondition H) {M₁ N δ : ℕ → ℕ → ℕ} {L₁ L₂ L₃ C₁ : ℕ → ℕ}
+theorem logLePow_2 {H : ℕ → ℕ} (h : IsGrowthFunction H) {M₁ N δ : ℕ → ℕ → ℕ} {L₁ L₂ L₃ C₁ : ℕ → ℕ}
     (hM : ∀ g n, M₁ g n ≤ H (g + n)) (hN : ∀ g M, N g M ≤ H (g + M)) (hδ : ∀ g M, δ g M ≤ H (g + M))
     (h₁ : ∀ g, L₁ g ≤ H g) (h₂ : ∀ g, L₂ g ≤ H g) (h₃ : ∀ g, L₃ g ≤ H g) (hC : ∀ t, C₁ t ≤ H t) (g n d : ℕ)
     {R : ℕ → ℕ → ℕ} (hR : R g n = 8 * M₁ (8 * g) n *
@@ -27,7 +27,7 @@ theorem logLePow_2 {H : ℕ → ℕ} (h : ValuationCondition H) {M₁ N δ : ℕ
       16 * (2 * (8 * g + 1)!) ^ (8 * g)) + 1 ≤ H^[200] (g + n + d) := by
   have two : ∀ {F : ℕ → ℕ → ℕ}, (∀ x y, F x y ≤ H (x + y)) → ∀ {k x y : ℕ}, x ≤ H^[k] (g + n + d) →
       y ≤ H^[k] (g + n + d) → F x y ≤ H^[k + 1 + 1] (g + n + d) := fun hF _ _ _ hx hy =>
-    (hF _ _).trans (h.powBoundInProof_4 (h.add_memInProof hx hy))
+    (hF _ _).trans (h.powBoundInProof_4 (h.add_le_iterate_succ hx hy))
   have hg : g ≤ H^[0] (g + n + d) := show g ≤ g + n + d by omega
   have hn : n ≤ H^[0] (g + n + d) := show n ≤ g + n + d by omega
   have hd : d ≤ H^[0] (g + n + d) := show d ≤ g + n + d by omega
@@ -35,14 +35,14 @@ theorem logLePow_2 {H : ℕ → ℕ} (h : ValuationCondition H) {M₁ N δ : ℕ
     rw [hR]
     repeat' with_reducible first
       | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply two hM | apply arithmeticCondition_14 h h₁
-      | apply arithmeticCondition_14 h h₂ | apply arithmeticCondition_14 h h₃ | apply h.mulLeMax
+      | apply arithmeticCondition_14 h h₂ | apply arithmeticCondition_14 h h₃ | apply h.mul_le_iterate_succ
   have hS : g + R g n + d ≤ H^[32] (g + n + d) :=
-    h.add_memInProof (i := 31) (h.add_memInProof (i := 30) (h.up hg (by omega)) hR') (h.up hd (by omega))
+    h.add_le_iterate_succ (i := 31) (h.add_le_iterate_succ (i := 30) (h.up hg (by omega)) hR') (h.up hd (by omega))
   have hD : BotLtDvdMulTheory.factorialInProof_4 (g + R g n + d) ≤ H^[100] (g + n + d) := by
     unfold BotLtDvdMulTheory.factorialInProof_4
     repeat' with_reducible first
-      | exact h.up hS (by omega) | exact xLePow_5 h (by decide) (by omega) | apply h.add_memInProof | apply h.mulLeMax
-      | apply h.derivIdealSheafIterate_pow_le | apply h.factorialLeExp
+      | exact h.up hS (by omega) | exact xLePow_5 h (by decide) (by omega) | apply h.add_le_iterate_succ | apply h.mul_le_iterate_succ
+      | apply h.pow_le_iterate_succ | apply h.factorial_le_iterate_succ
   unfold factorialInProof_95 BotLtDvdMulTheory.factorialInProof_70
   generalize BotLtDvdMulTheory.factorialInProof_4 (g + R g n + d) = D at hD
   generalize R g n = r at hR'
@@ -50,7 +50,7 @@ theorem logLePow_2 {H : ℕ → ℕ} (h : ValuationCondition H) {M₁ N δ : ℕ
   dsimp only
   repeat' with_reducible first
     | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply two hN | apply two hδ
-    | apply arithmeticCondition_14 h hC | apply h.add_memInProof | apply h.mulLeMax | apply h.derivIdealSheafIterate_pow_le | apply h.factorialLeExp
+    | apply arithmeticCondition_14 h hC | apply h.add_le_iterate_succ | apply h.mul_le_iterate_succ | apply h.pow_le_iterate_succ | apply h.factorial_le_iterate_succ
 
 theorem factorialLeAck (g n d : ℕ) : factorialInProof_95 existsLogCard (fun t => ack 23 (t + 5)) g n d +
     factorialInProof_161 (8 * g) (existsLogCard g n) + 1 ≤ ack 28 (g + n + d + 5) := by

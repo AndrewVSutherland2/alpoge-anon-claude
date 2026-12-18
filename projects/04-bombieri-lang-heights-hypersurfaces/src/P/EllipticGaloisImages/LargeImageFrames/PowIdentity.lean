@@ -9,7 +9,7 @@ open Corollaries AbcStatement NumberField Module Matrix
 open scoped MatrixGroups Classical
 
 theorem powIdentity_314 {K : Type} [Field K] [CharZero K] {V W : WeierstrassCurve K}
-    (hc₄ : V.c₄ ≠ 0) (hValueNeZero_19 : V.c₆ ≠ 0) {C C' : WeierstrassCurve.VariableChange K} (h : C • V = W)
+    (hc₄ : V.c₄ ≠ 0) (argumentInProof_432 : V.c₆ ≠ 0) {C C' : WeierstrassCurve.VariableChange K} (h : C • V = W)
     (h' : C' • V = W) : (C'.u : K) ^ 2 = (C.u : K) ^ 2 ∧ C'.r = C.r := by
   have hIntegrableGtMul : C • V = C' • V := h.trans h'.symm
   have h4 := congrArg WeierstrassCurve.c₄ hIntegrableGtMul
@@ -20,7 +20,7 @@ theorem powIdentity_314 {K : Type} [Field K] [CharZero K] {V W : WeierstrassCurv
   have hx0 : ((C.u : K)⁻¹) ≠ 0 := inv_ne_zero C.u.ne_zero
   have hy0 : ((C'.u : K)⁻¹) ≠ 0 := inv_ne_zero C'.u.ne_zero
   have e4 : ((C.u : K)⁻¹) ^ 4 = ((C'.u : K)⁻¹) ^ 4 := mul_right_cancel₀ hc₄ h4
-  have e6 : ((C.u : K)⁻¹) ^ 6 = ((C'.u : K)⁻¹) ^ 6 := mul_right_cancel₀ hValueNeZero_19 h6Impl
+  have e6 : ((C.u : K)⁻¹) ^ 6 = ((C'.u : K)⁻¹) ^ 6 := mul_right_cancel₀ argumentInProof_432 h6Impl
   have e2 : ((C.u : K)⁻¹) ^ 2 = ((C'.u : K)⁻¹) ^ 2 := by
     refine mul_right_cancel₀ (pow_ne_zero 4 hx0) ?_
     calc ((C.u : K)⁻¹) ^ 2 * ((C.u : K)⁻¹) ^ 4 = ((C.u : K)⁻¹) ^ 6 := by ring

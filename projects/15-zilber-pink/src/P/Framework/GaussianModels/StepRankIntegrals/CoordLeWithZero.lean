@@ -147,7 +147,7 @@ private theorem integralIdentityIdentity_31 {x x' : PartitionPath N} (hx : Q x) 
   have hvImpl : ((FilteredColumnSystem.starIdentity x β x' β').scaleAndShiftColumn true q t).IsAdmissible Q :=
     ⟨fun b => by cases b <;> simpa [FilteredColumnSystem.scaleAndShiftColumn, FilteredColumnSystem.starIdentity], fun _ => ⟨false, fun _ => by simp [FilteredColumnSystem.scaleAndShiftColumn, FilteredColumnSystem.starIdentity]⟩⟩
   rw [R.integralIdentityEqNatAbs hx hx', ← H _ (FilteredColumnSystem.starIdentityIsAdmissible hx hx' β β') hvImpl, ← R.value _ hvImpl, SubmoduleSystem.Sub.columnImageIdentity_4]
-  simp [FilteredColumnSystem.scaleAndShiftColumn, FilteredColumnSystem.starIdentity, SubmoduleSystem.Sub.submoduleSystemEqU, SubmoduleSystem.Sub.columnImageEqMatrix, SubmoduleSystem.Sub.smulEqMatrix]
+  simp [FilteredColumnSystem.scaleAndShiftColumn, FilteredColumnSystem.starIdentity, SubmoduleSystem.Sub.submoduleSystemEqU, SubmoduleSystem.Sub.columnImage_const_eq_map_smul_one, SubmoduleSystem.Sub.smulEqMatrix]
 private theorem memClosed {x : PartitionPath N} (hx : Q x) : R.T.LocSubmoduleCondition_2 q t (R.U x) := by
   have hU := R.mem x hx
   have hA : (R.T.scale (-t) (R.U x)).smul q ∈ R.T.C Unit := ClosedSubmoduleSystem.smulMembership q (R.T.scale_mem_C _ _ hU)

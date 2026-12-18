@@ -102,15 +102,15 @@ private lemma coeffEqPow_14 {K : Type} [Field K] [CharZero K] (p : ℕ) (a b : �
     (hC0Impl : constantCoeff C = (a + b * θ') ^ 4 * 1296) (hA0Impl : constantCoeff A = 0)
     (hrel : (p : K) * 1296 ^ 2 * coeff 1 A = constantCoeff C ^ 2 * 46656)
     (hφ : ConstantCoeffIcoXRepCondition p 1728 T φ) : coeff 1 φ * p ^ 2 = (a + b * θ') ^ 4 := by
-  obtain ⟨hConstantCoeffEqZero, hCardEqLeMulOfPosLeft⟩ := hφ
+  obtain ⟨argumentInProof_407, hCardEqLeMulOfPosLeft⟩ := hφ
   obtain ⟨g, hg⟩ := hCardEqLeMulOfPosLeft 2
-  rw [truncEqPolynomial_2 φ hConstantCoeffEqZero, jInvEqHahnSeries_3] at hg
-  have hValueNeZero_15 : 1728 * (weierstrassCurve_4 (weierstrassCurveLaurentSeries K 1728) p T).Δ =
+  rw [truncEqPolynomial_2 φ argumentInProof_407, jInvEqHahnSeries_3] at hg
+  have argumentInProof_429 : 1728 * (weierstrassCurve_4 (weierstrassCurveLaurentSeries K 1728) p T).Δ =
       HahnSeries.ofPowerSeries ℤ K (C ^ 3 - A ^ 2) := by
     rw [WeierstrassCurve.c_relation, hC, hA, map_sub, map_pow, map_pow]
   have conjInProof_4 : icoXRep (weierstrassCurveLaurentSeries K 1728) p T *
       HahnSeries.ofPowerSeries ℤ K (C ^ 3 - A ^ 2) = 1728 * HahnSeries.ofPowerSeries ℤ K C ^ 3 := by
-    rw [← hValueNeZero_15, hQ, hC]
+    rw [← argumentInProof_429, hQ, hC]
     field_simp
   obtain ⟨A', rfl⟩ := X_dvd_iff.mpr hA0Impl
   have key : (1728 * C ^ 3 - 1728 * (C ^ 3 - (X * A') ^ 2) -
@@ -193,15 +193,15 @@ private lemma coeffEqPow_9 {K : Type} [Field K] [CharZero K] (p : ℕ) (a b : �
     (hC0Impl : constantCoeff C = 0) (hA0Impl : constantCoeff A = (a + b * θ') ^ 6 * 46656)
     (hrel : (p : K) * 46656 * coeff 1 C = constantCoeff A * 1296)
     (hφ : ConstantCoeffIcoXRepCondition p 0 T φ) : coeff 1 φ * p ^ 3 = (a + b * θ') ^ 6 := by
-  obtain ⟨hConstantCoeffEqZero, hCardEqLeMulOfPosLeft⟩ := hφ
+  obtain ⟨argumentInProof_407, hCardEqLeMulOfPosLeft⟩ := hφ
   obtain ⟨g, hg⟩ := hCardEqLeMulOfPosLeft 2
-  rw [truncEqPolynomial_2 φ hConstantCoeffEqZero, jInvEqHahnSeries_2] at hg
-  have hValueNeZero_15 : 1728 * (weierstrassCurve_4 (weierstrassCurveLaurentSeries K 0) p T).Δ =
+  rw [truncEqPolynomial_2 φ argumentInProof_407, jInvEqHahnSeries_2] at hg
+  have argumentInProof_429 : 1728 * (weierstrassCurve_4 (weierstrassCurveLaurentSeries K 0) p T).Δ =
       HahnSeries.ofPowerSeries ℤ K (C ^ 3 - A ^ 2) := by
     rw [WeierstrassCurve.c_relation, hC, hA, map_sub, map_pow, map_pow]
   have conjInProof_4 : icoXRep (weierstrassCurveLaurentSeries K 0) p T *
       HahnSeries.ofPowerSeries ℤ K (C ^ 3 - A ^ 2) = 1728 * HahnSeries.ofPowerSeries ℤ K C ^ 3 := by
-    rw [← hValueNeZero_15, hQ, hC]
+    rw [← argumentInProof_429, hQ, hC]
     field_simp
   obtain ⟨C', rfl⟩ := X_dvd_iff.mpr hC0Impl
   have key : (1728 * (X * C') ^ 3 -

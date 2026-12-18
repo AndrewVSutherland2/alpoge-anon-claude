@@ -13,7 +13,7 @@ theorem logRadicalBound_of_uniform_budget : CardConditionSizeCondition := by
       (WittCoordinateVanishing.factorialInProof_5 2 (depth j) (sizeDepth j)) :=
     cert _ _ _ (5 * mvPolynomialIdentity j) _ _ hT hDepPos_3 (by omega) (by unfold sizeDepth; omega)
       (logBound (depthSize j) (mvPolynomialIdentity j) hunit)
-  have hcalc := hB (EncodingVar (injOnDistinct j)) (Fin 3) (Place (injOnDistinct j)) (depth j + 1) 2
+  have hcalc := hB (EncodingVar (injOnDistinct j)) (Fin 3) (StageFactorIndex (injOnDistinct j)) (depth j + 1) 2
     (3 * injOnDistinct j + 5) (size j)
     (by simp [Fintype.card_sum, Fintype.card_prod]; omega)
     (by simp)

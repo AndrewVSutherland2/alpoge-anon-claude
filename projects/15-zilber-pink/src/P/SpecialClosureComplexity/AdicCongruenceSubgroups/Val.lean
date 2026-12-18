@@ -31,7 +31,7 @@ variable (v)
 def wt (h : MatrixMvPolynomialCondition n K) (i : ℤ) : Submodule K (MatrixMvPolynomialCondition n K) := Module.End.eigenspace (ad L K h).mulVecLin i
 def lo (h : MatrixMvPolynomialCondition n K) (i : ℤ) : Submodule K (MatrixMvPolynomialCondition n K) := ⨆ j ≤ i, wt L h j
 def Zd (c : ℕ) (h : MatrixMvPolynomialCondition n K) : Prop := ⨆ i ∈ Set.Icc (-c : ℤ) c, wt L h i = ⊤
-def SubringLamCondition (c : ℕ) (b : ℝ) : Prop := n + 2 ≤ c ∧ 1 ≤ b * v.ν ((2 * c).factorial * (isKillingDistinct L K).det)
+def SubringLamCondition (c : ℕ) (b : ℝ) : Prop := n + 2 ≤ c ∧ 1 ≤ b * v.ν ((2 * c).factorial * (killingMatrix L K).det)
 def cenImpl (K : Type) [Field K] : Set (FlipCondition n K) := {z | ∀ x, z * ad L K x = ad L K x * z}
 def comapIffValuation_2 (S : Set (FlipCondition n K)) : Subgroup (GL (Fin n) K) := (Submonoid.centralizer S).units
 def rangeIdentity_2 (x : MatrixMvPolynomialCondition n K) : Subgroup (GL (Fin n) K) :=
@@ -58,7 +58,7 @@ def subgroupInProof_27 (K : Type) [Field K] [CharZero K] : Subgroup (GL (Fin n) 
 def subfieldInProof_2 (c : ℕ) (V : Submodule K (MatrixMvPolynomialCondition n K)) (h : MatrixMvPolynomialCondition n K) (r : ℝ) (u : GL (Fin n) K) : Prop := ∃ s : List (GL (Fin n) K),
   s.length ≤ c ∧ u = s.prod ∧ ∀ g ∈ s, ∃ y ∈ V ⊓ lo L (-h) (-1), subringInProof v r y ∧ matrixInProof_7 L y g
 structure PrimrecPrimrecRelCondition (c : ℕ) (e : FlipCondition n K) (h x E F : MatrixMvPolynomialCondition n K) (B : Prop) : Prop where
-  powMemIdeal : e * e = e ∧ eᵀ * isKillingDistinct L K = isKillingDistinct L K * e ∧ ∀ a, e *ᵥ a = a → ad L K a * e = e * ad L K a ∧ (ad L K a * e = 0 → a = 0)
+  powMemIdeal : e * e = e ∧ eᵀ * killingMatrix L K = killingMatrix L K * e ∧ ∀ a, e *ᵥ a = a → ad L K a * e = e * ad L K a ∧ (ad L K a * e = 0 → a = 0)
   mem : e *ᵥ h = h ∧ e *ᵥ E = E ∧ e *ᵥ F = F ∧ ad L K (x - e *ᵥ x) * e = 0 ∧ h ≠ 0 ∧ E ≠ 0
   cardIdentityEqZero : Zd L c h ∧ Zd L 2 x ∧ x ∈ wt L h 0 ∧ E ∈ wt L h 0 ∧ F ∈ wt L h 0
   subalgebraGt : ∀ y i k, e *ᵥ y = y → y ∈ wt L h i → y ∈ wt L x k → y ≠ 0 → i ≠ 0 → |k| ≤ 1 ∧ (¬ B → 0 ≤ i * k)
@@ -87,7 +87,7 @@ def MvPolynomialSubringCondition_2 : Prop := CharZeroCondition_5 fun c C _ L K _
     ∃ u u', subfieldInProof_2 L v c V h (b ^ C * r) u ∧ subfieldInProof_2 L v c V (-h) (b ^ C * s) u' ∧ h' = (u * u').1 *ᵥ h) ∧
   ∀ u u', subfieldInProof_2 L v c V h r u → subfieldInProof_2 L v c V (-h) s u' → h' = (u * u').1 *ᵥ h →
     ∀ i, CondSuccCondition v (b ^ C * r) (lo L h' i) (lo L h i) ∧ CondSuccCondition v (b ^ C * r) (lo L h i) (lo L h' i)
-def SubringCondition_3 : Prop := ∀ n (L : LieLattice n) (K : Type) [Field K] [CharZero K] c (S : Set (MatrixMvPolynomialCondition n K)), (isKillingDistinct L K).det ≠ 0 →
+def SubringCondition_3 : Prop := ∀ n (L : LieLattice n) (K : Type) [Field K] [CharZero K] c (S : Set (MatrixMvPolynomialCondition n K)), (killingMatrix L K).det ≠ 0 →
   (∀ a ∈ S, Zd L c a ∧ ∀ b ∈ S, ad L K a *ᵥ b = 0) → S.encard ≤ ((2 * c + 1) ^ n : ℕ)
 def GeneralPositionCountCondition_2 : Prop := ∀ n (L : LieLattice n) (l : ℕ) [Fact l.Prime] (i j : ℕ), ∃ s : Finset (GL (Fin n) ℚ_[l]), s.card ≤ l ^ ((2 * i + j) * n ^ 2) ∧
   ∀ g ∈ G L ℚ_[l], Bd (subIffIdeal l) (l ^ i) g → ∃ a ∈ s, a⁻¹ * g ∈ mvPolynomialInProof_23 L (subIffIdeal l) (l ^ j)⁻¹

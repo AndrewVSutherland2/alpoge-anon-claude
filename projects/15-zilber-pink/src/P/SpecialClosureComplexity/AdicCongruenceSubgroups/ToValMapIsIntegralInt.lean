@@ -140,10 +140,10 @@ theorem idealInclusion : SubringNumberFieldCondition := fun d => ⟨_, fun F _ q
     (l.2.coprime_iff_not_dvd.2 (hq l c)).pow_left (a l))
   have expSymElim : I ≠ ⊥ := (Submodule.ne_bot_iff _).2 ⟨_, (hI _).2 (natDegreeBound 𝓛), Nat.cast_ne_zero.2
     (prod_ne_zero_iff.2 fun l _ => pow_ne_zero _ l.2.ne_zero)⟩
-  obtain ⟨π, isUnitInProof_122, hAlgebraMapNeZero_2, ⟨w', e'⟩, hVNotMem⟩ := idealDistinct_3 expSymElim (I.mul_mem_left u ((hI _).2 (natDegreeBound 𝓛))) q0
+  obtain ⟨π, isUnitInProof_122, argumentInProof_406, ⟨w', e'⟩, hVNotMem⟩ := idealDistinct_3 expSymElim (I.mul_mem_left u ((hI _).2 (natDegreeBound 𝓛))) q0
   replace e : π - 1 = q * (-w - w') := by linear_combination e - e'
   obtain ⟨J, hJImpl⟩ := Ideal.dvd_span_singleton.2 isUnitInProof_122
-  have p := Nat.pos_of_ne_zero (mt Ideal.absNorm_eq_zero_iff.1 (mt Ideal.span_singleton_eq_bot.1 hAlgebraMapNeZero_2))
+  have p := Nat.pos_of_ne_zero (mt Ideal.absNorm_eq_zero_iff.1 (mt Ideal.span_singleton_eq_bot.1 argumentInProof_406))
   rw [hJImpl, map_mul] at p hVNotMem
   refine ⟨algebraMap F ℂ π, J.absNorm, (π : F).2, Nat.pos_of_ne_zero (right_ne_zero_of_mul p.ne'),
     (Nat.le_of_mul_le_mul_left hVNotMem (Nat.pos_of_ne_zero (left_ne_zero_of_mul p.ne'))).trans (powBoundInProof_681 hd),

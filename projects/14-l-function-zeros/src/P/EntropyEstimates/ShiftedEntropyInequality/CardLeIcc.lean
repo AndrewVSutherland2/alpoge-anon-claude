@@ -42,7 +42,7 @@ lemma submoduleSizeEqZero : H (submoduleSize (∅ : Finset MixedAlphabetIndex)) 
 lemma submoduleMatrix_52 {Γ : Type} (Z : MixedSampleSpace → Γ) : IsFixedByStabilizer Z (0 : w.A.M.F) := ArithmeticProofFramework.ResidueGeometry.MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 Z
 
 lemma valueEqZero_738 (θ : ℝ≥0) : radius (aevalEqRange w.A.toGaussianGeometry θ (0 : w.A.M.F)) = 0 := by
-  have hB : (FamElimInrDepNilData.cardLeMul (∅ : Finset MixedAlphabetIndex)).Is (submoduleSize (∅ : Finset MixedAlphabetIndex)) := by
+  have hB : (RenamedBlock.ofFinset (∅ : Finset MixedAlphabetIndex)).Is (submoduleSize (∅ : Finset MixedAlphabetIndex)) := by
     rw [ExportDependsOnTheory.setoidIff]
     ext a b
     unfold ArithmeticProofFramework.coordinatePartition
@@ -52,13 +52,13 @@ lemma valueEqZero_738 (θ : ℝ≥0) : radius (aevalEqRange w.A.toGaussianGeomet
     have h2 := (powEqSubmoduleSize (W := w.A.toGaussianGeometry) (∅ : Finset MixedAlphabetIndex)).2
     rw [submoduleSizeEqZero] at h2
     exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h2
-  have hB' : FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry (FamElimInrDepNilData.cardLeMul (∅ : Finset MixedAlphabetIndex)) = negCoordinateFiltration w.A.toGaussianGeometry ∅ := by
-    simp [FamElimInrDepNilData.existsCharZeroIsAlgClosed, FamElimInrDepNilData.cardLeMul]
+  have hB' : RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry (RenamedBlock.ofFinset (∅ : Finset MixedAlphabetIndex)) = negCoordinateFiltration w.A.toGaussianGeometry ∅ := by
+    simp [RenamedBlock.smulNegCoordinateFiltration, RenamedBlock.ofFinset]
   refine le_antisymm ?_ (valueNonneg _)
-  calc radius (projFixedByStabilizer (submoduleSize ∅) (0 ⊞₂ θ • FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry (FamElimInrDepNilData.cardLeMul ∅)))
-      ≤ radius (0 ⊞₂ θ • FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry (FamElimInrDepNilData.cardLeMul (∅ : Finset MixedAlphabetIndex))) := Lift.distLeMulNNRealLe _ _
-    _ ≤ radius (0 : w.A.M.F) + radius (θ • FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry (FamElimInrDepNilData.cardLeMul (∅ : Finset MixedAlphabetIndex))) :=
-        ArithmeticProofFramework.ResidueGeometry.MvPolynomialReflMoveIntegerCases.spanLeCard _ _
+  calc radius (projFixedByStabilizer (submoduleSize ∅) (0 ⊞₂ θ • RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry (RenamedBlock.ofFinset ∅)))
+      ≤ radius (0 ⊞₂ θ • RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry (RenamedBlock.ofFinset (∅ : Finset MixedAlphabetIndex))) := Lift.distLeMulNNRealLe _ _
+    _ ≤ radius (0 : w.A.M.F) + radius (θ • RenamedBlock.smulNegCoordinateFiltration w.A.toGaussianGeometry (RenamedBlock.ofFinset (∅ : Finset MixedAlphabetIndex))) :=
+        ArithmeticProofFramework.ResidueGeometry.MvPolynomialReflMoveIntegerCases.radius_box_le_add _ _
     _ = 0 := by rw [valueEqZero_8, valuationIdentity_3, hB', hneg]; simp
 
 lemma distBoundImpMonoLe (θ : ℝ≥0) {Γ : Type} {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) {u : w.A.M.F} (hu : IsFixedByStabilizer Z u) :

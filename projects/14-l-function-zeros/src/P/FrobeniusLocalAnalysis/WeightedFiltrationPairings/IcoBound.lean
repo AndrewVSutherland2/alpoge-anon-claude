@@ -57,9 +57,9 @@ theorem icoBound_2 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition
   have hCells_2 : (F.M : ℝ) ≤ E.Z ^ (2 * k + 21) := hM2
   obtain ⟨hX, hXs, -⟩ := (indepIff (E := F.X) (E' := fun ω k => F.elimInProof_4 k ω)).1 F.valuationIdentity_2
   obtain ⟨hBoundedDegreeIdentity, -⟩ := (iffCardSubmoduleIndep (E := F.elimInProof_4)).1 hXs
-  obtain ⟨xEqZero, hMkHu_2, -, -, traceEqZero⟩ := h9Impl E (hO mkHu (by omega)) F
+  obtain ⟨argumentInProof_444, hMkHu_2, -, -, traceEqZero⟩ := h9Impl E (hO mkHu (by omega)) F
   have distInProof_15 : radius F.mLeN ≤ E.Z :=
-    MemClosedBallAbsLeSqrtTheory.xLeSqrt (valueNonneg _) hZp.le (h10Impl E (hO valuePosOneNeZero (by omega)) F.m F.q F.y F.X xEqZero hX)
+    MemClosedBallAbsLeSqrtTheory.xLeSqrt (valueNonneg _) hZp.le (h10Impl E (hO valuePosOneNeZero (by omega)) F.m F.q F.y F.X argumentInProof_444 hX)
   have hDistBoundIdentity_3 : F.distBound_5 ^ 2 ≤ E.Z ^ 2 := h10Impl E (hO valuePosOneNeZero (by omega)) F.m F.q F.c F.X traceEqZero hX
   have hysImpl : radius F.spanUniv_3 ≤ E.Z ^ (2 * k + 22) := by
     have h := h11Impl E (hO arithmeticConstantTuple_3 (by omega)) (ν := Fin F.M) F.m (fun _ => F.y) (fun _ => F.q₁) F.elimInProof_4

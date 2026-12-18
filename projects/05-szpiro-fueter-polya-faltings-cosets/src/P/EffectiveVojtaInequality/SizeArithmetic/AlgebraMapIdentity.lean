@@ -11,19 +11,19 @@ open Fintype (card)
 
 namespace PairCardCondition
 
-theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) (b + 2))).trans (hG.2 b)
 
-theorem addBound_28 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+theorem addBound_28 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   (Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b)
 
-theorem mulBoundInProof_35 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * b ≤ G b := by
+theorem mulBoundInProof_35 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * b ≤ G b := by
   refine le_trans ?_ (hG.2 b)
   calc 2 * b ≤ (b + 2) * (b + 2) := by nlinarith
     _ = (b + 2) ^ 2 := (sq _).symm
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-theorem mulBoundInProof_77 {G : ℕ → ℕ} (hG : ValuationCondition G) {b p q r s : ℕ} (hp : p ≤ b) (hq : q ≤ b) (hr : r ≤ b)
+theorem mulBoundInProof_77 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b p q r s : ℕ} (hp : p ≤ b) (hq : q ≤ b) (hr : r ≤ b)
     (hs : s ≤ b) : p * q * r * s ≤ G b := by
   refine le_trans ?_ (hG.2 b)
   refine (show p * q * r * s ≤ b * b * b * b by gcongr).trans ?_
@@ -34,14 +34,14 @@ theorem mulBoundInProof_77 {G : ℕ → ℕ} (hG : ValuationCondition G) {b p q 
         gcongr <;> omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
+theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
     G^[i] b ≤ G^[j] b' := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   calc G^[i] b ≤ G^[i] b' := hG.1.iterate i hb
     _ ≤ G^[k] (G^[i] b') := Function.id_le_iterate_of_id_le (mulLePow_3 hG) k _
     _ = G^[i + k] b' := by rw [add_comm, Function.iterate_add_apply]
 
-theorem addLeMax {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+theorem addLeMax {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x + y ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   exact le_trans (by omega) (mulBoundInProof_35 hG (G^[i] b))
@@ -250,7 +250,7 @@ theorem matrixNeZero_8 {K F : Type} [Field K] [Field F] {n : ℕ} {ν : Type} [F
   rw [hdiag, Matrix.det_diagonal]
   exact Finset.prod_ne_zero_iff.mpr fun p _ => hQ p
 
-theorem addBound_40 {G : ℕ → ℕ} (hG : ValuationCondition G) {b p q : ℕ} (hp : p ≤ b + 2) (hq : q ≤ b + 2) : p * q ≤ G b := by
+theorem addBound_40 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b p q : ℕ} (hp : p ≤ b + 2) (hq : q ≤ b + 2) : p * q ≤ G b := by
   refine le_trans ?_ (hG.2 b)
   calc p * q ≤ (b + 2) * (b + 2) := Nat.mul_le_mul hp hq
     _ = (b + 2) ^ 2 := (sq _).symm

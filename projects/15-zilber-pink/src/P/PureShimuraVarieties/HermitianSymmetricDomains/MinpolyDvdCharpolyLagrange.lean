@@ -182,9 +182,9 @@ theorem topEqAlg {D : Dt} {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ 
       ∀ (z : ℂ) u, u ≠ 0 → matrixInProof_8 ((N : ℚ) • η) *ᵥ u = z • u → ‖z‖ ≤ N := by
   have i := mul_nonsing_inv η d.isUnit
   have i' : matrixInProof_4 η * matrixInProof_4 η⁻¹ = 1 := by rw [← mulIdentity_4, i, matrixEqOne]
-  have k : (matrixInProof_4 η)ᵀ * isKillingDistinct D.L ℝ * matrixInProof_4 η = isKillingDistinct D.L ℝ := by
+  have k : (matrixInProof_4 η)ᵀ * killingMatrix D.L ℝ * matrixInProof_4 η = killingMatrix D.L ℝ := by
     have := congrArg matrixInProof_4 (h.isKillingDistinct i)
-    rwa [mulIdentity_4, mulIdentity_4, show matrixInProof_4 (isKillingDistinct D.L ℚ) = isKillingDistinct D.L ℝ by ext i j; simp [matrixInProof_4, isKillingDistinct]] at this
+    rwa [mulIdentity_4, mulIdentity_4, show matrixInProof_4 (killingMatrix D.L ℚ) = killingMatrix D.L ℝ by ext i j; simp [matrixInProof_4, killingMatrix]] at this
   have e : (matrixInProof_4 η)ᵀ * D.summableGtExp x * matrixInProof_4 η = D.summableGtExp x := by
     have := ((Commute.one_right _).add_right (((Commute.pow_right c 2)).smul_right (2 : ℝ))).eq
     rw [Dt.summableGtExp, mul_neg, neg_mul, mul_assoc, mul_assoc, ← this, ← mul_assoc, ← mul_assoc, k]

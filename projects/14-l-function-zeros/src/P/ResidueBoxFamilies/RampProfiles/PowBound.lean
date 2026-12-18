@@ -102,7 +102,7 @@ theorem powBoundInProof_374 (hH : NeZeroMeasurableConditionCondition) (hT : Arti
   refine ⟨max c1 (⌈729 * (|A| + 3)⌉₊ + 2000), fun c hc => ?_⟩
   have hc1 : c1 ≤ c := le_trans (le_max_left _ _) hc
   have hc2Impl : ⌈729 * (|A| + 3)⌉₊ + 2000 ≤ c := le_trans (le_max_right _ _) hc
-  intro Θ B x w sc h η m r σ₀ _ _ g hSet stepsInProof h1r hrm hmn integralNormalizationInProof hByIdentity hNeInProof Q₁ Q₀ _ _ hQ differentiableOnEqExp inrInProof_38 J J₀ R' hPowEqLeCeil hHRIdentity
+  intro Θ B x w sc h η m r σ₀ _ _ g hSet stepsInProof h1r hrm hmn integralNormalizationInProof hByIdentity hNeInProof Q₁ Q₀ _ _ hQ argumentInProof_397 inrInProof_38 J J₀ R' hPowEqLeCeil hHRIdentity
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -158,7 +158,7 @@ theorem powBoundInProof_374 (hH : NeZeroMeasurableConditionCondition) (hT : Arti
     rw [this]; exact hQ
   have hPowIdentity_958 : (ϖ : ℝ) * sc.G ^ 2 ≤ R' := by rw [hToNNRealEqCoeToNNReal_9]; exact hPowEqLeCeil
   have hB := CoreApproximation.matrixGt_22 hByIdentity (fun a => (J a).of_applyInProof) (fun a => (J a).le_one) J hmkImpl hnm hQ'
-    differentiableOnEqExp hq' hLe_57 realInProof_86 hPowIdentity_958 (le_refl (Fintype.card σ₀ * R'))
+    argumentInProof_397 hq' hLe_57 realInProof_86 hPowIdentity_958 (le_refl (Fintype.card σ₀ * R'))
   have hρ : ∀ v, CoreApproximation.infinityWeight 0 v = 0 := by intro v; cases v <;> simp [CoreApproximation.infinityWeight]
   have hA := injectiveFam hValueNeZero_16 (Fintype.card σ₀ * R')
     (z := fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => Q₀) v 0
@@ -173,7 +173,7 @@ theorem powBoundInProof_374 (hH : NeZeroMeasurableConditionCondition) (hT : Arti
       (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun β : Unit × Fin (r + 1) => (J₀ (a, β.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl))
       (Θ ^ (-(A + 1))) := fun a =>
     hN c hc1 Θ B x w sc h η m r (Fintype.card (σ₀ × Fin (r + 1))) (g a) hSet stepsInProof hrM h1r hrm hmn
-      ⟨fun _ k => integralNormalizationInProof.1 a k, fun _ k => integralNormalizationInProof.2 a k⟩ hByIdentity Q₁ Q₀ hQ differentiableOnEqExp inrInProof_38 (J a) (fun l => J₀ (a, l)) R'
+      ⟨fun _ k => integralNormalizationInProof.1 a k, fun _ k => integralNormalizationInProof.2 a k⟩ hByIdentity Q₁ Q₀ hQ argumentInProof_397 inrInProof_38 (J a) (fun l => J₀ (a, l)) R'
       hPowEqLeCeil hHRIdentity
   have hMulDistinct_12 : (10 * r : ℝ≥0) ≠ 0 := by
     have : (1 : ℝ≥0) ≤ r := by exact_mod_cast h1r

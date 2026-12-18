@@ -111,8 +111,8 @@ theorem hscalarInProof : hscalarImpl := by
           ∏ v ∈ Finset.univ.erase w₀, (⨆ j, v (x j : L)) ^ v.mult :=
           mul_le_mul hab hPQ hP0 (mul_nonneg (apply_nonneg w₀ _) (pow_nonneg (hM0Impl w₀) _))
       _ = _ := by ring
-  have hConstantCoeffEqZero : 0 < ‖φ (x i₀ : L)‖ := norm_pos_iff.2 ((map_ne_zero φ).2 hc0)
-  rw [hw' i, map_div₀, map_mul, norm_div, norm_mul, map_natCast, Complex.norm_natCast, div_le_iff₀ hConstantCoeffEqZero]
+  have argumentInProof_407 : 0 < ‖φ (x i₀ : L)‖ := norm_pos_iff.2 ((map_ne_zero φ).2 hc0)
+  rw [hw' i, map_div₀, map_mul, norm_div, norm_mul, map_natCast, Complex.norm_natCast, div_le_iff₀ argumentInProof_407]
   rw [hap (x i), hap (x i₀)] at *
   calc ((Ideal.absNorm 𝔟 : ℕ) : ℝ) * w₀ (x i : L)
       = F * ((A * (Ideal.absNorm 𝔟 : ℝ)) * w₀ (x i : L)) := by

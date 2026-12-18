@@ -158,7 +158,7 @@ end metricSpaceDist
 end OptionEquivRightInstIsIntegrallyTheory
 
 open OptionEquivRightInstIsIntegrallyTheory in
-theorem polynomialNeAeval_2 (G : ℕ → ℕ) (hG : ValuationCondition G) (hS : PairFilterLogUpdateCommData G) (hM : ToLinearMapSmulEqZModAddRightData G) (E : FieldCharZeroCharZeroQuotData) (g : ℕ) (ι : Type)
+theorem polynomialNeAeval_2 (G : ℕ → ℕ) (hG : IsGrowthFunction G) (hS : PairFilterLogUpdateCommData G) (hM : ToLinearMapSmulEqZModAddRightData G) (E : FieldCharZeroCharZeroQuotData) (g : ℕ) (ι : Type)
     [Fintype ι] (w : ι → E.K) (u : MvPolynomial ι ℤ) (hw : E.FamImpl g w) (hu : Bounded g u)
     (hζ : IsAlgebraic ℚ (aeval w u)) (M : ModelInProof (G g) w) :
     ∃ (N : ℕ) (W : Polynomial (MvPolynomial (Option (Fin M.dim)) ℤ)) (den : MvPolynomial (Fin M.dim) ℤ)
@@ -170,7 +170,7 @@ theorem polynomialNeAeval_2 (G : ℕ → ℕ) (hG : ValuationCondition G) (hS : 
   classical
   obtain ⟨hτ, -, hwl⟩ := hw
   obtain ⟨hdim, -, hbase, hprim, hnum, hminImpl, hden⟩ := M.size
-  have hg1 : g ≤ G g := (hG.valuationStrictBound_2 g).le
+  have hg1 : g ≤ G g := (hG.lt_apply g).le
   have hw1 : ∀ l, AlgOfSize (G g) E.y (w l) := fun l => algOfSize_4 hg1 (hwl l)
   set t : Fin M.dim → E.K := fun j => aeval w (M.base j) with ht
   set p : E.K := aeval w M.prim with hp
@@ -191,16 +191,16 @@ theorem polynomialNeAeval_2 (G : ℕ → ℕ) (hG : ValuationCondition G) (hS : 
   have hpowImpl : ∀ i ≤ D, AlgOfSize (G^[3] g) E.y (p ^ i) := by
     intro i hi
     have hb : Bounded (G^[2] g) (M.prim ^ i) :=
-      boundedDegree_8 (hG.mulLeMax (i := 1) (hi.trans hcompG) le_rfl) (boundedDegree_4 hprim i)
-    have h := algOfSizeAeval hS E w (fun l => algOfSize_4 (hG.bLePow 2 g) (hwl l)) hb
+      boundedDegree_8 (hG.mul_le_iterate_succ (i := 1) (hi.trans hcompG) le_rfl) (boundedDegree_4 hprim i)
+    have h := algOfSizeAeval hS E w (fun l => algOfSize_4 (hG.le_iterate 2 g) (hwl l)) hb
     rw [map_pow] at h
     exact h
   have hcF : E.FamImpl (G^[3] g) (fun o : Option (Fin M.dim) => o.elim ζ t) := by
-    refine ⟨hτ.trans (hG.bLePow 3 g), ?_, fun o => algOfSize_4 (hG.powLeSize (by norm_num) le_rfl) (hc2Impl o)⟩
+    refine ⟨hτ.trans (hG.le_iterate 3 g), ?_, fun o => algOfSize_4 (hG.iterate_mono (by norm_num) le_rfl) (hc2Impl o)⟩
     rw [Fintype.card_option, Fintype.card_fin]
-    exact (Nat.succ_le_of_lt (lt_of_le_of_lt hdim (hG.valuationStrictBound_2 (G g)))).trans (hG.powLeSize (i := 2) (by norm_num) le_rfl)
+    exact (Nat.succ_le_of_lt (lt_of_le_of_lt hdim (hG.lt_apply (G g)))).trans (hG.iterate_mono (i := 2) (by norm_num) le_rfl)
   have iooCarrier_4 : E.FamImpl (G^[3] g) (fun i : Fin D => p ^ (i : ℕ)) :=
-    ⟨hτ.trans (hG.bLePow 3 g), by rw [Fintype.card_fin]; exact hcompG.trans (hG.powLeSize (i := 1) (by norm_num) le_rfl),
+    ⟨hτ.trans (hG.le_iterate 3 g), by rw [Fintype.card_fin]; exact hcompG.trans (hG.iterate_mono (i := 1) (by norm_num) le_rfl),
       fun i => hpowImpl i i.2.le⟩
   have hspanImpl : p ^ D ∈ Submodule.span (gen fun o : Option (Fin M.dim) => o.elim ζ t)
       (Set.range fun i : Fin D => p ^ (i : ℕ)) := by
@@ -233,43 +233,43 @@ theorem polynomialNeAeval_2 (G : ℕ → ℕ) (hG : ValuationCondition G) (hS : 
     have h := algOfSizeAeval hS E w hw1 (boundedDegreeMvPolynomial_3 (G g))
     rw [map_zero] at h
     exact h
-  have zModCastHom_3 : G^[2] g ≤ G^[4] g := hG.powLeSize (by norm_num) le_rfl
-  have hDBound_2 : D ≤ G^[4] g := hcompG.trans (hG.powLeSize (i := 1) (by norm_num) le_rfl)
+  have zModCastHom_3 : G^[2] g ≤ G^[4] g := hG.iterate_mono (by norm_num) le_rfl
+  have hDBound_2 : D ≤ G^[4] g := hcompG.trans (hG.iterate_mono (i := 1) (by norm_num) le_rfl)
   have hFInProof_2 : E.FamImpl (G^[4] g) (fun maxNonnegative : Fin D × Fin D => if maxNonnegative.1 = maxNonnegative.2 then (1 : E.K) else 0) := by
-    refine ⟨hτ.trans (hG.bLePow 4 g), ?_, fun maxNonnegative => ?_⟩
+    refine ⟨hτ.trans (hG.le_iterate 4 g), ?_, fun maxNonnegative => ?_⟩
     · rw [Fintype.card_prod, Fintype.card_fin]
-      exact (hG.mulLeMax (i := 1) hcompG hcompG).trans zModCastHom_3
+      exact (hG.mul_le_iterate_succ (i := 1) hcompG hcompG).trans zModCastHom_3
     · show AlgOfSize (G^[4] g) E.y (if maxNonnegative.1 = maxNonnegative.2 then (1 : E.K) else 0)
       split_ifs
       · exact algOfSize_4 zModCastHom_3 h1
       · exact algOfSize_4 zModCastHom_3 h0
   have haF : E.FamImpl (G^[4] g) a :=
-    ⟨hτ.trans (hG.bLePow 4 g), by rw [Fintype.card_fin]; exact hDBound_2, fun j => (ha j).2⟩
+    ⟨hτ.trans (hG.le_iterate 4 g), by rw [Fintype.card_fin]; exact hDBound_2, fun j => (ha j).2⟩
   obtain ⟨N, A, inlInr, hNle, hAb, hNoetherian⟩ := hM E (G^[4] g) (Option (Fin M.dim)) (Fin D) (Fin D)
     (fun o : Option (Fin M.dim) => o.elim ζ t) (fun maxNonnegative : Fin D × Fin D => if maxNonnegative.1 = maxNonnegative.2 then (1 : E.K) else 0) a
-    (famInProof_42 (hG.powLeSize (by norm_num) le_rfl) hcF) hFInProof_2 haF (by rw [Fintype.card_fin]; exact hDBound_2)
+    (famInProof_42 (hG.iterate_mono (by norm_num) le_rfl) hcF) hFInProof_2 haF (by rw [Fintype.card_fin]; exact hDBound_2)
     ⟨fun j => ⟨-β j, neg_mem (hβ j)⟩, fun s => by simp [hFinsuppDistinct s]⟩
   have hA' : ∀ s, (N : E.K) * a s = (aeval fun o : Option (Fin M.dim) => o.elim ζ t).toRingHom (A s) := by
     intro s
     rw [hNoetherian s]
     simp
   have extInProof_19 : N ≤ G^[5] g := hNle
-  have hExpEqBy_7 : ∀ e ≤ G^[5] g, N ^ e ≤ G^[6] g := fun e he => hG.derivIdealSheafIterate_pow_le extInProof_19 he
-  have frameInProof_25 : D ≤ G^[5] g := hcompG.trans (hG.powLeSize (i := 1) (by norm_num) le_rfl)
-  have mvPolynomialInProof_45 : G g ≤ G^[5] g := hG.powLeSize (i := 1) (by norm_num) le_rfl
+  have hExpEqBy_7 : ∀ e ≤ G^[5] g, N ^ e ≤ G^[6] g := fun e he => hG.pow_le_iterate_succ extInProof_19 he
+  have frameInProof_25 : D ≤ G^[5] g := hcompG.trans (hG.iterate_mono (i := 1) (by norm_num) le_rfl)
+  have mvPolynomialInProof_45 : G g ≤ G^[5] g := hG.iterate_mono (i := 1) (by norm_num) le_rfl
   have hLe_77 : ∀ x y, x ≤ G^[6] g → y ≤ G^[6] g → x + y ≤ G^[40] g :=
-    fun x y hx hy => hG.up (hG.add_memInProof hx hy) (by norm_num)
+    fun x y hx hy => hG.up (hG.add_le_iterate_succ hx hy) (by norm_num)
   obtain ⟨maximalIdealValuation_2, hWEqPolynomial⟩ := monicEqD_5 D N A
   refine ⟨N, polynomialMvPolynomial_93 D N A, C ((N : ℤ) ^ G g) * M.den, fun l => polynomialMvPolynomial_60 (G g) N (M.num l), inlInr,
     hG.up extInProof_19 (by norm_num), ⟨?_, fun k => ?_⟩, ?_, ?_, ⟨maximalIdealValuation_2, by rw [hWEqPolynomial]; exact hD0, ?_, ?_⟩, fun l => ?_⟩
   · rw [hWEqPolynomial]
-    exact hcompG.trans (hG.powLeSize (i := 1) (by norm_num) le_rfl)
+    exact hcompG.trans (hG.iterate_mono (i := 1) (by norm_num) le_rfl)
   · refine boundedDegreeCoeff_3 (fun i => ?_) k
     refine boundedDegree_8 (hLe_77 _ _ le_rfl le_rfl) (boundedDegree_3 (arithmeticEffectiveForm_10 ?_) (boundedDegree_8 ?_ (hAb i)))
     · exact (Nat.pow_le_pow_right inlInr (by omega)).trans (hExpEqBy_7 D frameInProof_25)
-    · exact hG.powLeSize (i := 5) (by norm_num) le_rfl
+    · exact hG.iterate_mono (i := 5) (by norm_num) le_rfl
   · refine boundedDegree_8 (hLe_77 _ _ le_rfl le_rfl) (boundedDegree_3 (arithmeticEffectiveForm_10 (hExpEqBy_7 _ mvPolynomialInProof_45)) (boundedDegree_8 ?_ hden))
-    exact hG.powLeSize (i := 1) (by norm_num) le_rfl
+    exact hG.iterate_mono (i := 1) (by norm_num) le_rfl
   · refine mul_ne_zero ?_ M.den_ne_zero
     rw [Ne, C_eq_zero]
     exact pow_ne_zero _ (Nat.cast_ne_zero.2 inlInr.ne')

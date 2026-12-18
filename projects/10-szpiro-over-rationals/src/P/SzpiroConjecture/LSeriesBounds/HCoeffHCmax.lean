@@ -71,7 +71,7 @@ theorem hCoeffHCmax : CorollariesCondition_108 := by
   have hT : cardTorsion (W.baseChange ℚ) ≤ N₀ := nBound_4 _ e N₀ (hN₀ A B hdisc)
   have mvPowerSeriesPderiv := (hC₂ W hΔ hminImpl).1
   have hR := hValuePos_31 W hΔ hminImpl P hP
-  have differentiableOnEqExp := oneLeLog_15 W hΔ
+  have argumentInProof_397 := oneLeLog_15 W hΔ
   have hM0Impl : 0 < M := hM
   have hMPos : (0 : ℝ) < M := by exact_mod_cast hM0Impl
   have hNpos : (0 : ℝ) < corollariesInProof_3 W := by exact_mod_cast Nat.pos_of_dvd_of_pos hdvd hM0Impl
@@ -89,7 +89,7 @@ theorem hCoeffHCmax : CorollariesCondition_108 := by
   have isSymmInProof_34 : c₂ * (M : ℝ) ^ (-(1 / 2 + δ / 2)) ≤ twoCubicInProof (W.map (Int.castRingHom ℝ)) :=
     (mul_le_mul_of_nonneg_left hpowImpl hc₂.le).trans mvPowerSeriesPderiv
   have hR' : c₃ ≤ canonicalHeightsPoly (W.baseChange ℚ) P := by
-    have h1 : (1 : ℝ) ≤ log (maxInProof_4 (W.map (Int.castRingHom ℂ))) ^ k := one_le_pow₀ differentiableOnEqExp
+    have h1 : (1 : ℝ) ≤ log (maxInProof_4 (W.map (Int.castRingHom ℂ))) ^ k := one_le_pow₀ argumentInProof_397
     nlinarith
   have hA : c₂ * (M : ℝ) ^ (θ + δ / 2) ≤
       (M : ℝ) ^ (1 / 2 + θ + δ) * twoCubicInProof (W.map (Int.castRingHom ℝ)) := by

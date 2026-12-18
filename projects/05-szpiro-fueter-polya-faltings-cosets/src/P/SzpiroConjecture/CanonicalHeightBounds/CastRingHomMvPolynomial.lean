@@ -47,11 +47,11 @@ private lemma mvPolynomialIsHomogeneous_10 (n : ℤ) :
   simpa using isHomogeneous_C (Fin 2) (n : ℚ)
 
 private lemma mvPolynomialIsHomogeneous_21 {u v : MvPolynomial (Fin 2) ℚ} {d : ℕ} (hu : u.IsHomogeneous d)
-    (hvImpl : v.IsHomogeneous d) (c : ℤ) {k l : ℕ} (existsDenCast : k + l = 4) :
+    (hvImpl : v.IsHomogeneous d) (c : ℤ) {k l : ℕ} (argumentInProof_398 : k + l = 4) :
     ((c : MvPolynomial (Fin 2) ℚ) * (u ^ k * v ^ l)).IsHomogeneous (4 * d) := by
   have h := (mvPolynomialIsHomogeneous_10 c).mul ((hu.pow k).mul (hvImpl.pow l))
   convert h using 1
-  rw [← existsDenCast]
+  rw [← argumentInProof_398]
   ring
 
 private lemma mvPolynomialIsHomogeneous_25 (A B : ℤ) (i : ℕ) :

@@ -181,10 +181,10 @@ theorem clear : AvoidsCenters := by
         _ ≤ finrank ℚ L * H := by
             gcongr
             exact (Real.log_le_log hh (h i).2).trans_eq (Real.log_exp H)
-    choose n hn differentiableOnEqExp hdivImpl using ex
+    choose n hn argumentInProof_397 hdivImpl using ex
     refine ⟨∏ i, n i, Finset.prod_ne_zero_iff.2 fun i _ => hn i, ?_, fun i hi => ?_⟩
     · rw [Nat.cast_prod, Real.log_prod fun i _ => by exact_mod_cast hn i]
-      calc ∑ i, Real.log (n i) ≤ ∑ _i : κ, (finrank ℚ L * H : ℝ) := Finset.sum_le_sum fun i _ => differentiableOnEqExp i
+      calc ∑ i, Real.log (n i) ≤ ∑ _i : κ, (finrank ℚ L * H : ℝ) := Finset.sum_le_sum fun i _ => argumentInProof_397 i
         _ = Fintype.card κ * (finrank ℚ L * H) := by
             rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     · classical

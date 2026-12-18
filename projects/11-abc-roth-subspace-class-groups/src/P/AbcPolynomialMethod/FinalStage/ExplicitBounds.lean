@@ -105,11 +105,11 @@ private theorem mulHeightLeFinrank_4 {q : ℚ} {n : ℕ} {z : ℤ} {A : ℝ} (hn
 
 private theorem equivFinOfCardEqAlgHom (hC : NumberFieldFinrankCondition_61) {G : ℕ → ℕ}
     (hG : ∀ b, 2 * b ^ 2 + 3 * b ≤ G b) : NumberFieldLmulCharpolyCondition_2 G := by
-  intro X b s r d F _ _ x₀ S hd hX hdb differentiableOnEqExp i
+  intro X b s r d F _ _ x₀ S hd hX hdb argumentInProof_397 i
   have σ : Fin d ≃ (F →ₐ[ℚ] ℂ) := (Fintype.equivFinOfCardEq ((AlgHom.card ℚ F ℂ).trans hd)).symm
   obtain ⟨N, inlInr, hNsubH, hN⟩ := exists_nat_le_mulHeight₁ x₀
   have hX2 : (2 : ℝ) ≤ X := by exact_mod_cast hX
-  have hXE : (X : ℝ) ≤ Real.exp (AbcStatement.ht x₀) := (Real.log_le_iff_le_exp (by linarith)).1 differentiableOnEqExp
+  have hXE : (X : ℝ) ≤ Real.exp (AbcStatement.ht x₀) := (Real.log_le_iff_le_exp (by linarith)).1 argumentInProof_397
   have hH : mulHeight₁ x₀ = Real.exp (AbcStatement.ht x₀) ^ d := by
     have hd0Impl : (d : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (hd ▸ Module.finrank_pos.ne')
     rw [← Real.exp_nat_mul, AbcStatement.ht, hd, mul_div_cancel₀ _ hd0Impl, logHeight₁_eq_log_mulHeight₁,

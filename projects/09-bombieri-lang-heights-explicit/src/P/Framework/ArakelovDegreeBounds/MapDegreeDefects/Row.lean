@@ -25,7 +25,7 @@ theorem fromColsLeLog_2 {S : A.M.Sub ι} {V : A.M.Sub ι'} (hS : A.IsStepGenerat
     (by rw [directSumIdentity, SubmoduleSystem.Sub.matrixEqS]; exact sup_le le_rfl h)
     (by rw [mul_fromCols, Matrix.mul_one, sub_self, comapEqTop]; exact le_top)
     (by rw [directSumIdentity, sup_eq_left.2 le])
-  have raise := aevalEqPolynomial_2 d hS hV le hx
+  have raise := rationalMapDegreeDefect_fromCols_smul_le d hS hV le hx
   have := monotoneInProof_4 (show Fintype.card ι + Fintype.card ι' ≤ 2 * Fintype.card ι + Fintype.card ι' by omega)
   rw [Real.log_one, mul_zero, add_zero, Fintype.card_sum, ← add_assoc, ← two_mul] at add
   linarith

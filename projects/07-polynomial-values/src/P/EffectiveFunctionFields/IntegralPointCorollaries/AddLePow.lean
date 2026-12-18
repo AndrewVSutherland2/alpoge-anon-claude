@@ -8,7 +8,7 @@ noncomputable section
 namespace Corollaries.Integral
 open NumberField Height Module Polynomial AbcStatement Arithmetic.V.EffectiveForm Corollaries.ModelValuationSubringFieldAdjoinData Corollaries.Curves
 
-theorem addLePow_70 {G : ℕ → ℕ} (hG : ValuationCondition G) {n : ℕ} (hn : 3 ≤ n) (r : ℕ) :
+theorem addLePow_70 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {n : ℕ} (hn : 3 ≤ n) (r : ℕ) :
     n * G (2 * n + r + 6) + 2 * n + 4 ≤ G^[99] (n + r) ∧
     G n ^ (2 * (2 * n + r + 7)) * n * 16 * 3 ^ ((2 * n + r + 7) * G (2 * n + r + 7)) ≤ G^[99] (n + r) ∧
     2 * (2 * n + r + 7) * G n + n + 1 ≤ G^[99] (n + r) := by
@@ -30,10 +30,10 @@ theorem addLePow_70 {G : ℕ → ℕ} (hG : ValuationCondition G) {n : ℕ} (hn 
   have hPolynomialDvdG : G n ≤ G^[3] b := up 1 3 (hHmonoArithmetic 0 b n n hn0Impl hn0Impl).2.2.2.2.2 (by omega)
   have ha3Impl : a ≤ G^[3] b := up 1 3 ha1Impl (by omega)
   have hn3 : n ≤ G^[3] b := up 0 3 hn0Impl (by omega)
-  have hPolynomialEqZero_2 : G a ≤ G^[3] b := up 2 3 (hHmonoArithmetic 1 b a a ha1Impl ha1Impl).2.2.2.2.2 (by omega)
+  have argumentInProof_417 : G a ≤ G^[3] b := up 2 3 (hHmonoArithmetic 1 b a a ha1Impl ha1Impl).2.2.2.2.2 (by omega)
   have h2aImpl : 2 * a ≤ G^[4] b := by rw [two_mul]; exact (hHmonoArithmetic 3 b a a ha3Impl ha3Impl).1
   refine ⟨?_, ?_, ?_⟩
-  · have h1 : n * G a ≤ G^[4] b := (hHmonoArithmetic 3 b n _ hn3 hPolynomialEqZero_2).2.1
+  · have h1 : n * G a ≤ G^[4] b := (hHmonoArithmetic 3 b n _ hn3 argumentInProof_417).2.1
     have h2 : n * G a + a ≤ G^[5] b := (hHmonoArithmetic 4 b _ a h1 (up 3 4 ha3Impl (by omega))).1
     calc n * G (2 * n + r + 6) + 2 * n + 4 ≤ n * G a + a := by
           have := Nat.mul_le_mul_left n hHaIdentity; omega
@@ -42,7 +42,7 @@ theorem addLePow_70 {G : ℕ → ℕ} (hG : ValuationCondition G) {n : ℕ} (hn 
   · have h1 : G n ^ (2 * a) ≤ G^[5] b := (hHmonoArithmetic 4 b _ _ (up 3 4 hPolynomialDvdG (by omega)) h2aImpl).2.2.1
     have h2 : G n ^ (2 * a) * n ≤ G^[6] b := (hHmonoArithmetic 5 b _ _ h1 (up 3 5 hn3 (by omega))).2.1
     have h3 : G n ^ (2 * a) * n * (2 * a) ≤ G^[7] b := (hHmonoArithmetic 6 b _ _ h2 (up 4 6 h2aImpl (by omega))).2.1
-    have h4 : a * G a ≤ G^[4] b := (hHmonoArithmetic 3 b _ _ ha3Impl hPolynomialEqZero_2).2.1
+    have h4 : a * G a ≤ G^[4] b := (hHmonoArithmetic 3 b _ _ ha3Impl argumentInProof_417).2.1
     have h5 : 2 * (a * G a) ≤ G^[5] b := by rw [two_mul]; exact (hHmonoArithmetic 4 b _ _ h4 h4).1
     have h6Impl : 2 ^ (2 * (a * G a)) ≤ G^[7] b := up 6 7 (hHmonoArithmetic 5 b _ _ h5 h5).2.2.2.1 (by omega)
     have h7 : G n ^ (2 * a) * n * (2 * a) * 2 ^ (2 * (a * G a)) ≤ G^[8] b := (hHmonoArithmetic 7 b _ _ h3 h6Impl).2.1

@@ -21,24 +21,24 @@ structure SmulBoxSpanDisjointUnionRightData (𝒦 : Set X) : Prop where
   zero : (0 : X) ∈ 𝒦
   smul : ∀ (c : ℝ≥0), ∀ x ∈ 𝒦, c • x ∈ 𝒦
   box : ∀ x ∈ 𝒦, ∀ y ∈ 𝒦, x ⊞₂ y ∈ 𝒦
-def succBoxMem (u : ℕ → X) : ℕ → X
+def partialBoxSum (u : ℕ → X) : ℕ → X
   | 0 => 0
-  | i + 1 => succBoxMem u i ⊞₂ u i
-def spanToList (u : ℕ → X) (N : ℕ) : X := (N : ℝ≥0)⁻¹ • succBoxMem u N
+  | i + 1 => partialBoxSum u i ⊞₂ u i
+def spanToList (u : ℕ → X) (N : ℕ) : X := (N : ℝ≥0)⁻¹ • partialBoxSum u N
 def boxSum {σ : Type} (s : Finset σ) (u : σ → X) : X := (s.toList.map u).foldr (· ⊞₂ ·) 0
 def grpOver (u : ℕ → X) (N : ℕ) : X := distBoundInter (Finset.range (N + 1)) (fun _ => 1 / (N + 1 : ℝ)) u
 def subMembership (n n' : X) (α : ℝ) : X := α.toNNReal • n ⊞₂ (-α).toNNReal • n'
 
-private theorem succAddIdentityEq_3 (u : ℕ → X) (N : ℕ) : succBoxMem u N = RadialMetricAction.succBoxMem u N := by
+private theorem succAddIdentityEq_3 (u : ℕ → X) (N : ℕ) : partialBoxSum u N = RadialMetricAction.partialBoxSum u N := by
   induction N with
   | zero => rfl
-  | succ n ih => rw [succBoxMem, RadialMetricAction.succBoxMem, ih]
+  | succ n ih => rw [partialBoxSum, RadialMetricAction.partialBoxSum, ih]
 private theorem addIdentity_487 (u : ℕ → X) (n : ℕ) : spanToList u (n + 1) = distLimUnder u n := by
   rw [spanToList, succAddIdentityEq_3, addIdentity_52, Nat.cast_succ]
 
 theorem SmulBoxSpanDisjointUnionRightData.projIdentitySmul {𝒦 : Set X} (h : SmulBoxSpanDisjointUnionRightData 𝒦) (hc : IsClosed 𝒦) : IsClosedConvexNonempty 𝒦 :=
   ⟨hc, projIdentity_7 h.smul h.box, 0, h.zero⟩
-theorem SmulBoxSpanDisjointUnionRightData.existsCharZeroIsAlgClosed_2 {𝒦 : Set X} (h : SmulBoxSpanDisjointUnionRightData 𝒦) : SmulBoxSpanDisjointUnionRightData (closure 𝒦) :=
+theorem SmulBoxSpanDisjointUnionRightData.closure {𝒦 : Set X} (h : SmulBoxSpanDisjointUnionRightData 𝒦) : SmulBoxSpanDisjointUnionRightData (closure 𝒦) :=
   ⟨subset_closure h.zero,
     fun c _ hx => map_mem_closure (RadialMetricAction.continuousGe.comp (.prodMk_right c)) hx (h.smul c),
     fun _ hx _ hy => map_mem_closure₂ continuousGt hx hy h.box⟩
@@ -85,7 +85,7 @@ theorem grpOverMembership (u : ℕ → X) (N : ℕ) :
   change _ = radius (grpOver u N) ^ 2 at self
   change 1 * _ + _ - 2 * (∑ i ∈ Finset.range (N + 1), 1 / (N + 1 : ℝ) * conePairing (u i) (distBoundInter _ _ u)) = _
   rw [self]; ring
-theorem rangeLeMatrix (z : X) (u : ℕ → X) (N : ℕ) : ∑ i ∈ Finset.range N, conePairing z (u i) ≤ conePairing z (succBoxMem u N) :=
+theorem rangeLeMatrix (z : X) (u : ℕ → X) (N : ℕ) : ∑ i ∈ Finset.range N, conePairing z (u i) ≤ conePairing z (partialBoxSum u N) :=
   succAddIdentityEq_3 u N ▸ RadialMetricAction.rangeLeMatrix z u N
 theorem matrixBound_2 {σ : Type} (z : X) (s : Finset σ) (u : σ → X) : ∑ i ∈ s, conePairing z (u i) ≤ conePairing z (boxSum s u) := by
   rw [← Finset.sum_map_toList, boxSum]
@@ -95,7 +95,7 @@ theorem matrixBound_2 {σ : Type} (z : X) (s : Finset σ) (u : σ → X) : ∑ i
 theorem distBound_113 (u u' : ℕ → X) (N : ℕ) {δ : ℝ} (h0 : 0 ≤ δ) (h : ∀ i < N, dist (u i) (u' i) ≤ δ) :
     dist (spanToList u N) (spanToList u' N) ≤ δ := by
   cases N with
-  | zero => simpa [spanToList, succBoxMem] using h0
+  | zero => simpa [spanToList, partialBoxSum] using h0
   | succ n =>
     rw [addIdentity_487, addIdentity_487]
     exact distLeR_3 n fun i hi => h i (Nat.lt_succ_of_le hi)
@@ -109,7 +109,7 @@ theorem distBound_7 {σ : Type} (s : Finset σ) (u u' : σ → X) :
   induction s.toList with
   | nil => simp
   | cons a l ih => simpa using (distBound _ _ _ _).trans (add_le_add_right ih _)
-theorem spanIdentity_4 {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) {σ : Type} [DecidableEq σ] {s : Finset σ} {a : σ} (ha : a ∉ s)
+theorem spanIdentity_4 {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) {σ : Type} [DecidableEq σ] {s : Finset σ} {a : σ} (ha : a ∉ s)
     {u : σ → X} (hu : ∀ i ∈ insert a s, u i ∈ 𝒦) : boxSum (insert a s) u = u a ⊞₂ boxSum s u :=
   ILeSqrtOfSqLeTheory.foldrIdentity h ((Finset.toList_insert ha).map u) fun x hx => by
     obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hx
@@ -130,14 +130,14 @@ def IsFixedByStabilizer (Z : MixedSampleSpace → Γ) (y : X) : Prop := ∀ g : 
 def IsRenamingInvariant (y : X) : Prop := ∀ g : mixedRenamingGroup, g • y = y
 def RenamingDisjointCondition (I : Finset MixedAlphabetIndex) (y : X) : Prop :=
   ∀ (g : mixedRenamingGroup) (I' : Finset MixedAlphabetIndex), Renaming g.1 I' → Disjoint I I' → g • y = y
-def FamElimInrDepNilData.subringInProof_3 (B : FamElimInrDepNilData) (y : X) : Prop := RenamingDisjointCondition B.I (B.g⁻¹ • y)
+def RenamedBlock.subringInProof_3 (B : RenamedBlock) (y : X) : Prop := RenamingDisjointCondition B.I (B.g⁻¹ • y)
 def SubmoduleMatrixSubmoduleSize_2 (y : X) : Prop := ∃ I, RenamingDisjointCondition I y
 def SubmoduleMatrixSubmoduleSize (y : X) : Prop := ∃ I, IsFixedByStabilizer (submoduleSize I) y
 def Eqv [Fintype Γ] (x : (MixedSampleSpace → Γ) → X) : Prop := ∀ (g : mixedRenamingGroup) (E : MixedSampleSpace → Γ), IsUniformLocal E → g • x E = x (moveVar g E)
 open Classical in
 def locInProof_3 (E₀ : MixedSampleSpace → Γ) (y : X) (E : MixedSampleSpace → Γ) : X := if h : ∃ g : mixedRenamingGroup, moveVar g E₀ = E then h.choose • y else y
 
-private theorem subringIffEval (B : FamElimInrDepNilData) (y : X) : B.subringInProof_3 y ↔ ∀ g : mixedRenamingGroup, ILeSqrtOfSqLeTheory.ICondition B.existsArithmeticAbelianHeights B.evalEqFderiv g → g • y = y := by
+private theorem subringIffEval (B : RenamedBlock) (y : X) : B.subringInProof_3 y ↔ ∀ g : mixedRenamingGroup, ILeSqrtOfSqLeTheory.ICondition B.movedCoordinatePartition B.movedOutsidePartition g → g • y = y := by
   constructor
   · intro h g hg
     obtain ⟨I', hI', hd⟩ := ILeSqrtOfSqLeTheory.valuationBoundIffRenaming.1 ((ILeSqrtOfSqLeTheory.moveIffMul B.g g).1 hg)
@@ -155,7 +155,7 @@ theorem IsFixedByStabilizer.impMono {Z : MixedSampleSpace → Γ} {y : X} (h : I
   hZImpl.imp fun _ hI => h.mono (ILeSqrtOfSqLeTheory.submoduleSize_2 hI)
 theorem IsFixedByStabilizer.renamingZIdentity {Z : MixedSampleSpace → Γ} {y : X} (h : IsFixedByStabilizer Z y) {I : Finset MixedAlphabetIndex} (hZImpl : DependsOn Z (I : Set MixedAlphabetIndex)) :
     RenamingDisjointCondition I y := fun g _ hg hd => h g (Renaming.zIdentity_2 hg hd.symm hZImpl)
-theorem IsFixedByStabilizer.on {Z : MixedSampleSpace → Γ} {y : X} (h : IsFixedByStabilizer Z y) {B : FamElimInrDepNilData} (hZImpl : B.SetoidKerCondition Z) : B.subringInProof_3 y :=
+theorem IsFixedByStabilizer.on {Z : MixedSampleSpace → Γ} {y : X} (h : IsFixedByStabilizer Z y) {B : RenamedBlock} (hZImpl : B.SetoidKerCondition Z) : B.subringInProof_3 y :=
   (subringIffEval B y).2 fun g hg => h g (setoidIff_2.2 fun ω => hZImpl (hg.1 ω))
 theorem RenamingDisjointCondition.mono {I J : Finset MixedAlphabetIndex} {y : X} (h : RenamingDisjointCondition I y) (hJImpl : I ⊆ J) : RenamingDisjointCondition J y :=
   fun g I' hg hd => h g I' hg (hd.mono_left hJImpl)
@@ -167,12 +167,12 @@ theorem RenamingDisjointCondition.elimNeZero {I I₁ I₂ : Finset MixedAlphabet
 theorem RenamingDisjointCondition.renaming {I : Finset MixedAlphabetIndex} {y : X} (h : RenamingDisjointCondition I y) {g : mixedRenamingGroup} (hg : Renaming g.1 I) :
     RenamingDisjointCondition I (g • y) := fun k I' hk hd => by
   rw [← mul_smul, ← ILeSqrtOfSqLeTheory.mulIdentity_242 hg hk hd, mul_smul, h k I' hk hd]
-theorem FamElimInrDepNilData.subringInProof_3.monoSubsetUnionLeft {B : FamElimInrDepNilData} {y : X} (h : B.subringInProof_3 y) : SubmoduleMatrixSubmoduleSize_2 y := by
+theorem RenamedBlock.subringInProof_3.monoSubsetUnionLeft {B : RenamedBlock} {y : X} (h : B.subringInProof_3 y) : SubmoduleMatrixSubmoduleSize_2 y := by
   obtain ⟨J, hJImpl⟩ := B.g.2
   have := (RenamingDisjointCondition.mono h (Finset.subset_union_left (s₂ := J))).renaming (hJImpl.mono Finset.subset_union_right)
   exact ⟨_, smul_inv_smul B.g y ▸ this⟩
 theorem IsFixedByStabilizer.monoSubsetUnionLeft {Z : MixedSampleSpace → Γ} {y : X} (h : IsFixedByStabilizer Z y) (hZImpl : Loc Z) : SubmoduleMatrixSubmoduleSize_2 y := hZImpl.imp fun _ hI => h.renamingZIdentity hI
-theorem FamElimInrDepNilData.subringIff_2 {B B' : FamElimInrDepNilData} (h : B.existsArithmeticAbelianHeights = B'.existsArithmeticAbelianHeights) (h' : B.evalEqFderiv = B'.evalEqFderiv) (y : X) : B.subringInProof_3 y ↔ B'.subringInProof_3 y := by
+theorem RenamedBlock.subringIff_2 {B B' : RenamedBlock} (h : B.movedCoordinatePartition = B'.movedCoordinatePartition) (h' : B.movedOutsidePartition = B'.movedOutsidePartition) (y : X) : B.subringInProof_3 y ↔ B'.subringInProof_3 y := by
   rw [subringIffEval, subringIffEval, h, h']
 theorem Eqv.aevalEqU [Fintype Γ] {x : (MixedSampleSpace → Γ) → X} (h : Eqv x) {E : MixedSampleSpace → Γ} (hE : IsUniformLocal E) : IsFixedByStabilizer E (x E) :=
   fun g hg => by rw [h g E hE, hg]
@@ -220,9 +220,9 @@ theorem isClosedInProof (I : Finset MixedAlphabetIndex) : SmulBoxSpanDisjointUni
   have e : {y : X | RenamingDisjointCondition I y} = {y | ∀ g ∈ {g : mixedRenamingGroup | ∃ I', Renaming g.1 I' ∧ Disjoint I I'}, g • y = y} :=
     Set.ext fun y => ⟨fun h g ⟨I', hg, hd⟩ => h g I' hg hd, fun h g I' hg hd => h g ⟨I', hg, hd⟩⟩
   exact e ▸ isClosedIdentity_2 _
-theorem subringIsClosed (B : FamElimInrDepNilData) : SmulBoxSpanDisjointUnionRightData {y : X | B.subringInProof_3 y} ∧ IsClosed {y : X | B.subringInProof_3 y} := by
+theorem subringIsClosed (B : RenamedBlock) : SmulBoxSpanDisjointUnionRightData {y : X | B.subringInProof_3 y} ∧ IsClosed {y : X | B.subringInProof_3 y} := by
   simp only [subringIffEval]
-  exact isClosedIdentity_2 {g | ILeSqrtOfSqLeTheory.ICondition B.existsArithmeticAbelianHeights B.evalEqFderiv g}
+  exact isClosedIdentity_2 {g | ILeSqrtOfSqLeTheory.ICondition B.movedCoordinatePartition B.movedOutsidePartition g}
 private theorem mulActionFixedPoints_2 (Z : MixedSampleSpace → Γ) : IsClosedConvexNonempty {y : X | IsFixedByStabilizer Z y} := (submoduleMatrixIsClosed Z).1.projIdentitySmul (submoduleMatrixIsClosed Z).2
 private theorem isClosedDistSmul (I : Finset MixedAlphabetIndex) : IsClosedConvexNonempty {y : X | RenamingDisjointCondition I y} :=
   (isClosedInProof I).1.projIdentitySmul (isClosedInProof I).2

@@ -12,7 +12,7 @@ theorem addBound_15 (D : Dt) (i j k) : |D.L.c i j k| ≤ comapIffValuation_2 D :
   rw [← Int.natCast_natAbs, Nat.cast_le]; exact le_sup (f := fun p : _ × _ × _ => (D.L.c p.1 p.2.1 p.2.2).natAbs) (mem_univ (i, j, k))
 theorem infinitePlaceLeLogHeight {n : ℕ} {f : Fin n → ℤ} {b : ℕ} (h : ∀ i, |f i| ≤ b) : |∑ i, f i| ≤ (n * b : ℕ) :=
   (abs_sum_le_sum_abs _ _).trans ((sum_le_card_nsmul _ _ _ fun i _ => h i).trans_eq (by simp))
-theorem detBound_3 (D : Dt) (i j : Fin D.n) : |isKillingDistinct D.L ℤ i j| ≤ (D.n * (D.n * (comapIffValuation_2 D * comapIffValuation_2 D)) : ℕ) := infinitePlaceLeLogHeight fun a => infinitePlaceLeLogHeight fun b => by
+theorem detBound_3 (D : Dt) (i j : Fin D.n) : |killingMatrix D.L ℤ i j| ≤ (D.n * (D.n * (comapIffValuation_2 D * comapIffValuation_2 D)) : ℕ) := infinitePlaceLeLogHeight fun a => infinitePlaceLeLogHeight fun b => by
   rw [abs_mul, Nat.cast_mul]; exact mul_le_mul (addBound_15 D _ _ _) (addBound_15 D _ _ _) (abs_nonneg _) (Nat.cast_nonneg _)
 section
 variable [Sc] {S : EncArrTopEncData} {i : ℕ} (D : Dt)
@@ -20,9 +20,9 @@ theorem subringInProof_193 {a b : ℕ} (h : a ≤ b) [Bd S (subringInProof_5 b) 
 instance [SizedImpl Dt] [SizedSubringUnivDescPochhammerClass] [Bd S (subringInProof_5 D) i] : Bd S (subringInProof_5 D.n) i := .evalIdentity_31 (T := subringInProof_5 D) fun R h => (SizedSubringUnivDescPochhammerClass.le D R h).1
 instance [SizedImpl Dt] [SizedSubringUnivDescPochhammerClass] [Bd S (subringInProof_5 D) i] : Bd S (subringInProof_5 (comapIffValuation_2 D)) i := .evalIdentity_31 (T := subringInProof_5 D) fun R h => Finset.sup_le fun _ _ =>
   Nat.cast_le.1 ((Int.natCast_natAbs _).trans_le ((SizedSubringUnivDescPochhammerClass.le D R h).2 _ _ _))
-instance (a b) [Bd S (subringInProof_5 (D.n * (D.n * (comapIffValuation_2 D * comapIffValuation_2 D)))) i] : Bd S (subringInProof_5 (isKillingDistinct D.L ℤ a b).natAbs) i :=
+instance (a b) [Bd S (subringInProof_5 (D.n * (D.n * (comapIffValuation_2 D * comapIffValuation_2 D)))) i] : Bd S (subringInProof_5 (killingMatrix D.L ℤ a b).natAbs) i :=
   subringInProof_193 (Nat.cast_le.1 ((Int.natCast_natAbs _).trans_le (detBound_3 D a b)))
-instance [Bd S (subringInProof_5 (D.n.factorial * (D.n * (D.n * (comapIffValuation_2 D * comapIffValuation_2 D))) ^ D.n)) i] : Bd S (subringInProof_5 (isKillingDistinct D.L ℤ).det.natAbs) i :=
+instance [Bd S (subringInProof_5 (D.n.factorial * (D.n * (D.n * (comapIffValuation_2 D * comapIffValuation_2 D))) ^ D.n)) i] : Bd S (subringInProof_5 (killingMatrix D.L ℤ).det.natAbs) i :=
   subringInProof_193 (b := D.n.factorial * (D.n * (D.n * (comapIffValuation_2 D * comapIffValuation_2 D))) ^ D.n) (by
     have := det_le (abv := AbsoluteValue.abs) (detBound_3 D)
     rw [← Nat.cast_le (α := ℤ), Int.natCast_natAbs]; simpa using this)

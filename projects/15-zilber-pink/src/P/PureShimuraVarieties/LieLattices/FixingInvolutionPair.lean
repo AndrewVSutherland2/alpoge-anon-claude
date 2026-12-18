@@ -22,12 +22,12 @@ structure FixingInvolutionPair (y : MatrixMvPolynomialCondition D.n ℝ) (t : Fi
   inv : ∀ i, D.subsemiringDep D (t i) ∧ t i * t i = 1 ∧ (∀ ω ∈ TrdegOverCondition_2 D, ω * t i = t i * ω) ∧ aevalIff_2 (t i) y = y
   tr : ∀ v ∈ D.pp y, (∀ i, aevalIff_2 (t i) v = -v) → v = 0
   nd : ∀ i, ∃ P ∈ Submodule.span ℝ (matrixInProof_6 '' TrdegOverCondition_2 D), P ≠ 0 ∧ P * P = P ∧ ∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ),
-    (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 ∧ ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v → ad D.L ℝ v *ᵥ x ∈ W) → W = ⊥
+    (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0 ∧ ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v → ad D.L ℝ v *ᵥ x ∈ W) → W = ⊥
 structure MatrixRankEvalDistinctSpanData (t : FlipCondition D.n ℚ) (H : Dt) (φ : Matrix (Fin D.n) (Fin H.n) ℚ) (c : MatrixMvPolynomialCondition D.n ℝ) : Prop where
   hom : IsStarProjectionCondition H ∧ φ.rank = H.n ∧ ∀ x, φ * ad H.L ℚ x = ad D.L ℚ (φ *ᵥ x) * φ ∧ ad D.L ℝ c *ᵥ isAdicCompleteIdeal (φ *ᵥ x) = 0
   evalDistinct : (fun x => aevalIff_2 φ x + c) '' H.X = subgroupRingAut D (matrixInProof_6 t)
   cenImpl : (∀ ω ∈ TrdegOverCondition_2 D, ∃ ω' ∈ TrdegOverCondition_2 H, ω * φ = φ * ω') ∧ ∀ ω' ∈ TrdegOverCondition_2 H, ∃ ω ∈ TrdegOverCondition_2 D, ω * φ = φ * ω'
-  isKillingDistinct : ∃ q : ℚ, 0 < q ∧ φᵀ * isKillingDistinct D.L ℚ * φ = q • isKillingDistinct H.L ℚ
+  isKillingDistinct : ∃ q : ℚ, 0 < q ∧ φᵀ * killingMatrix D.L ℚ * φ = q • killingMatrix H.L ℚ
 variable {D} {m k : ℕ} (ρ : Fin D.n → FlipCondition m ℚ) (ψ a : FlipCondition m ℚ)
 def matrixZModIdentity (x : MatrixMvPolynomialCondition D.n ℂ) : FlipCondition m ℂ := ∑ i, x i • matrixInProof_8 (ρ i)
 def CommuteIsHomogeneousCondition (φ : Matrix (Fin D.n) (Fin k) ℚ) : Set (FlipCondition m ℂ) :=
@@ -75,7 +75,7 @@ def IsAlgClosedIsTranscendenceBasis (R : ∀ D : Dt, MatrixMvPolynomialCondition
   ∀ D ι X t, IsStarProjectionCondition D → D.n ≤ n → PrimeMatrixCondition D₀ D ι X X → matrixInProof_7 D ι t₀ t → P c τ D X (aevalIff_2 ι y₀) t
 abbrev FinrankConditionDimCondition (P : ℕ → ∀ D : Dt, ℕ → MatrixMvPolynomialCondition D.n ℝ → (Fin 2 → FlipCondition D.n ℚ) → Prop) : Prop :=
   IsAlgClosedIsTranscendenceBasis FixingInvolutionPair (fun _ : Unit => True) fun c _ => P c
-def ValuationSubringIsTranscendenc (P : ℕ → Dt → ℕ → Prop) : Prop := ∀ n, ∃ c : ℕ, ∀ (D : Dt) (X : ℕ), D.n ≤ n → IsStarProjectionCondition D → |(isKillingDistinct D.L ℤ).det| ≤ X → P c D X
+def ValuationSubringIsTranscendenc (P : ℕ → Dt → ℕ → Prop) : Prop := ∀ n, ∃ c : ℕ, ∀ (D : Dt) (X : ℕ), D.n ≤ n → IsStarProjectionCondition D → |(killingMatrix D.L ℤ).det| ≤ X → P c D X
 
 def SubsemiringDepCoprimeCondition : Prop := ∀ (D : Dt) (α : FlipCondition D.n ℚ) (q : ℕ), IsStarProjectionCondition D → MatrixLieCondition_3 D ∨ (∃ D₀ ι X, IsStarProjectionCondition D₀ ∧ MatrixLieCondition_3 D₀ ∧ PrimeMatrixCondition D₀ D ι X X) →
   D.subsemiringDep D α → q.Coprime 3 → (∀ i j, ((α - 1) i j / 3).den ∣ q) → matrixInProof_6 α ∈ subgroupInProof_4 D
@@ -170,7 +170,7 @@ def submoduleInProof_11 : Prop := ∀ (A K L : Type) [CommRing A] [IsDomain A] [
   (∀ ν, ν.degree ≤ m → (∀ f g, T ν (f * g) = ∑ p ∈ Finset.HasAntidiagonal.antidiagonal ν, T p.1 f * T p.2 g) ∧
     ∀ a, IsIntegral A (T ν (algebraMap A L a))) → ∀ f ν, ν.degree ≤ m → IsIntegral A f →
     IsIntegral A ((Module.finrank K L * algebraMap A L π) ^ (2 * ν.degree - 1) * T ν f)
-def ForAllDataIdealCondition : Prop := ∀ n, ∃ c : ℕ, ∀ (D D' : Dt) (X : ℕ), D.n ≤ n → IsStarProjectionCondition D → IsStarProjectionCondition D' → |(isKillingDistinct D'.L ℤ).det| ≤ X →
+def ForAllDataIdealCondition : Prop := ∀ n, ∃ c : ℕ, ∀ (D D' : Dt) (X : ℕ), D.n ≤ n → IsStarProjectionCondition D → IsStarProjectionCondition D' → |(killingMatrix D'.L ℤ).det| ≤ X →
   ∃ (𝓓 : Finset (Σ E : Dt, Matrix (Fin E.n) (Fin D'.n) ℚ)) (q e : ℕ), 𝓓.card ≤ n ∧ 0 < q ∧ q ≤ (X + 2) ^ c ∧ 0 < e ∧ e ≤ n ∧
     (∀ α N, PrimeMatrixCondition D' D α N X → (∀ i k, (α i k).den ∣ N) → ∃ p ∈ 𝓓, ∃ η, p.1.subsemiringDep D η ∧ α = η * p.2 ∧ ∀ i k, (η i k).den ∣ q * N) ∧
     ∀ p ∈ 𝓓, IsStarProjectionCondition p.1 ∧ p.1.n = D.n ∧ PrimeMatrixCondition D' p.1 p.2 1 ((X + 2) ^ c) ∧ (∀ t' t B l' y, matrixInProof_7 p.1 p.2 t' t → KInProof D' B (t' 0) l' →
@@ -186,8 +186,8 @@ def EtaleCoordinatesCondition (S : EvenAevalIdentityValuationData) : Prop := ∀
     ∀ N : ℕ, 0 < N → ∃ d, d ≠ 0 ∧ PowLePowRightOneLeTwoCondition ((X + Real.log N + 2) ^ c) d ∧ ∀ α, PrimeMatrixCondition D' D α N X → (∀ i k, (α i k).den ∣ N) →
       ∃ j, D'.OpensDifferentiableAtToMulData j ∧ KeepKeepData D'.X ((X + Real.log N + 2) ^ c) d w w' (fun y => j y • z D M (aevalIff_2 α y)) (z D' M')
 def SpanCondition_5 : Prop := ChevalleyGroups.LieDetCondition → ChevalleyGroups.MvPolynomialCardCondition → ChevalleyGroups.NumberFieldFinrankCondition_2 → ChevalleyGroups.SubfieldCountableCondition → ChevalleyGroups.IdealValuationSubringCondition → ChevalleyGroups.ForAllDataCharZeroCondition → SubsemiringDepCoprimeCondition
-def SubalgebraFilterCondition_2 : Prop := E.EqvSymCondition → ChevalleyGroups.LieDetCondition → ChevalleyGroups.MvPolynomialCardCondition → ChevalleyGroups.MonotoneCharZeroCondition → ChevalleyGroups.aevalIdentityEqArithmeticAction → ChevalleyGroups.ForAllDataPrimeCondition → SubsemiringDepCoprimeCondition → BinaryPolynomialTopCondition → ForAllDataMatrixCondition
-def PullCondition_2 : Prop := E.EqvSymCondition → ChevalleyGroups.LieDetCondition → ChevalleyGroups.ForAllDataPrimeCondition → SubsemiringDepCoprimeCondition → ForAllDataMatrixCondition → SubmoduleMatrixAlgebraicCondition
+def SubalgebraFilterCondition_2 : Prop := E.ChebotarevBound → ChevalleyGroups.LieDetCondition → ChevalleyGroups.MvPolynomialCardCondition → ChevalleyGroups.MonotoneCharZeroCondition → ChevalleyGroups.aevalIdentityEqArithmeticAction → ChevalleyGroups.ForAllDataPrimeCondition → SubsemiringDepCoprimeCondition → BinaryPolynomialTopCondition → ForAllDataMatrixCondition
+def PullCondition_2 : Prop := E.ChebotarevBound → ChevalleyGroups.LieDetCondition → ChevalleyGroups.ForAllDataPrimeCondition → SubsemiringDepCoprimeCondition → ForAllDataMatrixCondition → SubmoduleMatrixAlgebraicCondition
 def FilterSubalgebraCondition_2 : Prop := filterInProof_6 → MatrixLieCondition
 def FilterSubalgebraCondition : Prop := filterInProof_6 → BinaryPolynomialTopCondition → SubmoduleSubmoduleSubringCondition
 def SubalgebraFilterCondition : Prop := ChevalleyGroups.MorGtSubringCondition → ContainsSpecialLinearCondition_2

@@ -98,13 +98,13 @@ theorem locInProof_24 : SubgroupMvPolynomialCondition_3 := by
       _ ≤ A * u.im ^ 3 := by rw [hA]; nlinarith
   have hX2 : 2 ≤ A * u.im ^ 3 := by nlinarith
   have hHboundIdentity := hWittVectorIdentity_10 (α u) (hMapsToEqHS hu) _ hX2 hbound
-  have differentiableOnEqExp : Real.log (A * u.im ^ 3) = Real.log A + 3 * Real.log u.im := by
+  have argumentInProof_397 : Real.log (A * u.im ^ 3) = Real.log A + 3 * Real.log u.im := by
     rw [Real.log_mul (by linarith) (by positivity), Real.log_pow]
     push_cast
     ring
   have hLogEqBy_9 : 0 ≤ Real.log u.im := Real.log_nonneg himImpl
   rw [hAevalIdentity_17]
-  rw [differentiableOnEqExp] at hHboundIdentity
+  rw [argumentInProof_397] at hHboundIdentity
   nlinarith [mul_nonneg (mul_nonneg hHS_11 hLogLeAdd_3) hLogEqBy_9]
 
 end SiegelModularVarieties.SequenceOfBlowupsCondition

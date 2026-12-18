@@ -508,8 +508,8 @@ theorem squarefreePullNeZero (dvdMulOfDvdRight : MvPolynomialDataCondition_2) : 
     have hmax : max 1 (IsOpenIsConnectedCondition Φ) = (Lint : ℝ) := by rw [hLc]; exact max_eq_right hLr
     have hmaxD : max 1 |((c1  * c2 * e : ℤ) : ℝ)| = |((c1 * c2 * e : ℤ) : ℝ)| := max_eq_right hD1
     rw [intLogHeight, hmaxD, hmax]
-    have differentiableOnEqExp := Real.log_le_log (by linarith) hcast
-    rw [hLogEqLogLeLog] at differentiableOnEqExp
+    have argumentInProof_397 := Real.log_le_log (by linarith) hcast
+    rw [hLogEqLogLeLog] at argumentInProof_397
     have hl2Impl : Real.log 2 < 1 := by have := Real.log_two_lt_d9; norm_num at this; linarith
     have hLogLePow_21 : Real.log δ ≤ δ - 1 := Real.log_le_sub_one_of_pos hValuationEqZeroLtIff
     have hAlgebraMapEqLL : 0 ≤ Real.log Lint := Real.log_nonneg hLr

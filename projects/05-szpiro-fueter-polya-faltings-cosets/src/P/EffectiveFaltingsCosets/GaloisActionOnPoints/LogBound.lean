@@ -8,7 +8,7 @@ noncomputable section
 namespace Corollaries.LogCotangent.GPointConditionCondition_3
 open MvPolynomial Arithmetic.V.EffectiveForm
 
-private theorem specialisesInProof_13 {G : ℕ → ℕ} (hG : ValuationCondition G) (argumentInProof_3 : MvPolynomialCardCondition_14 G) {E Ω₁ ι κ : Type} [Field E]
+private theorem specialisesInProof_13 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (argumentInProof_3 : MvPolynomialCardCondition_14 G) {E Ω₁ ι κ : Type} [Field E]
     [Field Ω₁] [CharZero Ω₁] [Algebra E Ω₁] [Fintype κ] (W : ι → Ω₁) (T' : Finset ι)
     (hind : AlgebraicIndependent ℚ fun t : T' => W t) (m : ℕ) (hsize : ∀ i, AlgOfSize m (fun t : T' => W t) (W i))
     (hcard : Fintype.card T' ≤ m) (hκ : Fintype.card κ ≤ m) (Xb : ι → E) (hspec : MvPolynomialAevalCondition_3 E W Xb)
@@ -27,11 +27,11 @@ private theorem specialisesInProof_13 {G : ℕ → ℕ} (hG : ValuationCondition
     have e : (Xb ∘ b) = fun j => σ.toIntAlgHom ((Xb ∘ a) j) := funext fun j => hab j
     rw [e, ← MvPolynomial.comp_aeval_apply]
     simp [h1]
-  have h3 := hrel (rename b h) ((hb.mono (hG.powLeSize (by norm_num : 1 ≤ 50) le_rfl)).rename b)
+  have h3 := hrel (rename b h) ((hb.mono (hG.iterate_mono (by norm_num : 1 ≤ 50) le_rfl)).rename b)
     (by rw [aeval_rename]; exact h2)
   rwa [aeval_rename] at h3
 
-theorem logBound_8 {G : ℕ → ℕ} (hG : ValuationCondition G) (argumentInProof_3 : MvPolynomialCardCondition_14 G) {E Ω₁ ι κ : Type} [Field E]
+theorem logBound_8 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (argumentInProof_3 : MvPolynomialCardCondition_14 G) {E Ω₁ ι κ : Type} [Field E]
     [Field Ω₁] [IsAlgClosed Ω₁] [CharZero Ω₁] [Algebra E Ω₁] [Fintype κ] (W : ι → Ω₁) (T' : Finset ι)
     (hind : AlgebraicIndependent ℚ fun t : T' => W t) (m : ℕ) (hsize : ∀ i, AlgOfSize m (fun t : T' => W t) (W i))
     (hcard : Fintype.card T' ≤ m) (hκ : Fintype.card κ ≤ m) (Xb : ι → E) (hspec : MvPolynomialAevalCondition_3 E W Xb)

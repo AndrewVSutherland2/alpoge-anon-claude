@@ -52,7 +52,7 @@ def SubringContainsSpecialLinear_4 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgeb
   (∀ x, A 1 x ≤ f x) → ClosedConditionDimCondition_3 D (C.θ 3) f → ∀ δ V, MvPolynomialEvalCondition_5 D.X (C.θ 3) Set.univ δ V →
     NcardDimCondition D (C.θ 3) Set.univ (f^[3 * b + 9] (δ + b) : ℕ) V
 def OneCardCondition : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) b (c : ℕ → ℕ), IsLarge b → D.n ≤ b → C.r 3 ≤ b → (∃ k ≤ b, GaloisActionOnPoints.BsImpl 3 k (C.θ 3)) → Monotone c →
-  (∀ δ V, MvPolynomialEvalCondition_5 D.X (C.θ 3) Set.univ δ V → NcardDimCondition D (C.θ 3) Set.univ (c δ) V) → ∀ J ∈ pts D.L, D.y₀ ∈ hermitianDomain D.L J →
+  (∀ δ V, MvPolynomialEvalCondition_5 D.X (C.θ 3) Set.univ δ V → NcardDimCondition D (C.θ 3) Set.univ (c δ) V) → ∀ J ∈ periodPoints D.L, D.y₀ ∈ hermitianDomain D.L J →
   ∀ Γ, Index D.L J Γ b → OptimalBound D.L J Γ fun δ => A 1 (c (A 1 (δ + b)) + b)
 def PolynomialMonotoneConditionCondition : Prop := ZilberPink → ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData), ∃ f, Monotone f ∧ (∀ x, A 1 x ≤ f x) ∧ ClosedConditionDimCondition_3 D (C.θ 3) f
 def HImageDisjointCondition_4 : Prop := submoduleBinaryPolynomial → ModelAlgebraicNumbersCondition → SubringContainsSpecialLinear_3 → hImageDisjoint → PolynomialMonotoneConditionCondition

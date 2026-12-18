@@ -12,8 +12,8 @@ theorem integrableOnGtRel {ι : Type} [Finite ι] (K : Subfield ℂ) {x : ι →
     ∃ E : IntermediateField K ℂ, FiniteDimensional K E ∧ ∀ i, x i ∈ E :=
   ⟨IntermediateField.adjoin K (range x), IntermediateField.finiteDimensional_adjoin
     (forall_mem_range.2 fun i => ((a i).tower_top K).isIntegral), fun i => IntermediateField.subset_adjoin K _ ⟨i, rfl⟩⟩
-theorem mvPolynomialDistinct_6 (v : padicAlgCl) (supportEqUpdate : SubMembershipIsFormCondition) (rtImpl : MvPolynomialAnalyticOnNhdCondition) (D : Dt) {Γ} {M : ℕ} (ar : DimCondition D.L D.y₀ Γ) (M0 : 0 < M) (le : D.subMembership M ≤ Γ) :
-    ∃ c : ArithmeticRelativeFormCarrier D.L D.y₀ Γ, ∀ S, Special D.L D.y₀ Γ S → dim D.L D.y₀ Γ S = 0 → ∀ J ∈ S, ∃ d, c.TotalDegreeTopCondition ∅ d J := by
+theorem mvPolynomialDistinct_6 (v : padicAlgCl) (supportEqUpdate : SubMembershipIsFormCondition) (rtImpl : MvPolynomialAnalyticOnNhdCondition) (D : Dt) {Γ} {M : ℕ} (ar : Arithmetic D.L D.y₀ Γ) (M0 : 0 < M) (le : D.subMembership M ≤ Γ) :
+    ∃ c : ArithmeticRelativeFormCarrier D.L D.y₀ Γ, ∀ S, Special D.L D.y₀ Γ S → dim D.L D.y₀ Γ S = 0 → ∀ J ∈ S, ∃ d, c.CoordinateDegreeAtMost ∅ d J := by
   have h := maxIdentity v ar
   obtain ⟨r, k, u, c, b, a⟩ := rtImpl D Γ M M0 le h.g1
   obtain ⟨B, -, d2, d3⟩ := supportEqUpdate D

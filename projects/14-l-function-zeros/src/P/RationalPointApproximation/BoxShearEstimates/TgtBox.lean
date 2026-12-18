@@ -6,7 +6,7 @@ public import P.RationalPointApproximation.BoxShearEstimates.SubmoduleBound
 public import P.RationalPointApproximation.BoxShearEstimates.ResEqDist
 public import P.RationalPointApproximation.BoxShearEstimates.AddBound
 public import P.RationalPointApproximation.BoxShearEstimates.LogNeZMod
-public import P.RationalPointApproximation.BoxShearEstimates.NotLimitsPullbackConditionLo
+public import P.RationalPointApproximation.BoxShearEstimates.NotIsUpperCoordinateLo
 public import P.RationalPointApproximation.FamilyOperations.PointsHy
 public import P.GaloisPrimeEstimates.ScaleParameters.DistHS
 public import P.RationalPointApproximation.BoxShearEstimates.EvalAddMonoidHomModEqOfLt
@@ -65,7 +65,7 @@ theorem addBound_415 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
     sc.e ≤ (sc.T ^ c)⁻¹ →
       CondSuccCondition (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi)
           (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun v =>
-            comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+            comap (e.boxShearEquiv (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
         (add (comap (e.zModMatrix_4 a) (e.projMatrix_2 ha) idealMvPowerSeries_5.toNeZeroSubmoduleZModDigitsData.toFamImpl)
           (comap (e.zMod_139 a) (e.zMod_142 ha) famZMod_32.toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (δ₀ + sc.T ^ (-((1 / 3 : ℝ) ^ 5)) + 30 / t) := by
@@ -89,7 +89,7 @@ theorem addBound_415 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
   have hXv : IsUniformLocal submoduleZMod_4 := comapGt (e.bijectiveBijectiveIffInjectiveAnd ha wi) X' hX'
   obtain ⟨hAddBoundHX, hlowImpl, hInrGt_2, redInProof_15⟩ := addBound_428 e ha ha2Impl hw0 expInProof_149 hwH (T := sc.T) (by linarith) hQ hX'
   set z : Fin k → FamImpl w (Box Q) := fun v =>
-    comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) with ratFunc_83
+    comap (e.boxShearEquiv (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) with ratFunc_83
   set pt : ℤ × ℤ := ((a : ℤ) * wi + 1, (a : ℤ)) with rInProof_5
   have hptImpl : GcdCondition ν pt :=
     ⟨Int.isCoprime_iff_gcd_eq_one.1 ⟨1, -wi, by simp [rInProof_5]; ring⟩,
@@ -178,7 +178,7 @@ theorem addBound_415 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
   set tgt := idealMvPowerSeries_5.Y (fun o => e.zModMatrix_4 a (X' o)) ⊞₂ famZMod_32.Y (fun o => e.zMod_139 a (X' o)) with hTargetEqMapSource
   have hTgtIdentity : w.IsHomogeneousSubalgebraCondition tgt R₁ D₁ o := hCastGtIdentity idealMvPowerSeries_5 famZMod_32 hUp finrankLog_3
   have hZModEqSubmoduleZMod : (fun o => e.zMod_139 a (X' o)) = fun o => submoduleZMod_4 o (e.lo ()) := funext fun o => hlowImpl o
-  have hB : ∀ v, IsUniformLocal fun o => e.mvPolynomialDvdAeval (ν v) (submoduleZMod_4 o) (e.up ()) := fun v =>
+  have hB : ∀ v, IsUniformLocal fun o => e.boxShearEquiv (ν v) (submoduleZMod_4 o) (e.up ()) := fun v =>
     coordGt (comapGt (e.submoduleCondition_3 (ν v)) submoduleZMod_4 hXv) _
   have hSubmoduleZModEqCoordGt : IsUniformLocal fun o => submoduleZMod_4 o (e.lo ()) := coordGt hXv _
   have hZInProof := sc.ω.inductionOnEmptyMem Finset.univ (fun _ => 3 / sc.T) _ (fun v _ =>
@@ -211,8 +211,8 @@ theorem addBound_415 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
       · have := zModGt_6 hE (c₁ := 1) ((ν v : ℤ) : ZMod ((P : ℕ) ^ sc.n)) isUnit_one
         simpa only [one_mul] using this
       · have h1 := zModLeSubmodule_7 (M := (P : ℕ) ^ sc.n) (E₁ := E₁) (E₂ := E₂) (V₁ := lieLeNorm fun o => submoduleZMod_4 o (e.up ()))
-          (V₂ := lieLeNorm fun o => submoduleZMod_4 o (e.lo ())) (W := lieLeNorm fun o => e.mvPolynomialDvdAeval (ν v) (submoduleZMod_4 o) (e.up ())) 1 (ν v)
-        have h3 : eventProbability (fun o => lieLeNorm (fun o => e.mvPolynomialDvdAeval (ν v) (submoduleZMod_4 o) (e.up ())) o ≠
+          (V₂ := lieLeNorm fun o => submoduleZMod_4 o (e.lo ())) (W := lieLeNorm fun o => e.boxShearEquiv (ν v) (submoduleZMod_4 o) (e.up ())) 1 (ν v)
+        have h3 : eventProbability (fun o => lieLeNorm (fun o => e.boxShearEquiv (ν v) (submoduleZMod_4 o) (e.up ())) o ≠
             1 * lieLeNorm (fun o => submoduleZMod_4 o (e.up ())) o + ν v * lieLeNorm (fun o => submoduleZMod_4 o (e.lo ())) o) ≤ (sc.T ^ 4)⁻¹ := by
           simp only [one_mul]
           exact redInProof_15 (ν v) (by linarith [(realInProof_57 v).1]) (realInProof_57 v).2

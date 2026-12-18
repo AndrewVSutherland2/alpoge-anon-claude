@@ -22,20 +22,20 @@ theorem subringPos_4 {ι : Type} (w : ι → K) {x : K} (hx : x ∈ subalgebraIn
     rw [h]
     exact intCast_mem _ _
   | add x y _ _ hx hy =>
-    obtain ⟨M, hM, hAevalEqZero⟩ := hx
+    obtain ⟨M, hM, argumentInProof_403⟩ := hx
     obtain ⟨M', hM', hMulVecEqZero⟩ := hy
     refine ⟨M * M', Nat.mul_pos hM hM', ?_⟩
     have h : ((M * M' : ℕ) : K) * (x + y) = (M' : K) * ((M : K) * x) + (M : K) * ((M' : K) * y) := by
       push_cast; ring
     rw [h]
-    exact add_mem (mul_mem (natCast_mem _ _) hAevalEqZero) (mul_mem (natCast_mem _ _) hMulVecEqZero)
+    exact add_mem (mul_mem (natCast_mem _ _) argumentInProof_403) (mul_mem (natCast_mem _ _) hMulVecEqZero)
   | mul x y _ _ hx hy =>
-    obtain ⟨M, hM, hAevalEqZero⟩ := hx
+    obtain ⟨M, hM, argumentInProof_403⟩ := hx
     obtain ⟨M', hM', hMulVecEqZero⟩ := hy
     refine ⟨M * M', Nat.mul_pos hM hM', ?_⟩
     have h : ((M * M' : ℕ) : K) * (x * y) = ((M : K) * x) * ((M' : K) * y) := by push_cast; ring
     rw [h]
-    exact mul_mem hAevalEqZero hMulVecEqZero
+    exact mul_mem argumentInProof_403 hMulVecEqZero
 
 theorem toSubringBound_2 {ι : Type} (w : ι → K) (N : ℕ) {x : K} (hx : x ∈ subringInProof_59 N w) : x ∈ subalgebraInProof_16 w := by
   have h : subringInProof_59 N w ≤ (subalgebraInProof_16 w).toSubring := by

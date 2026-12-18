@@ -12,18 +12,18 @@ open Matrix PureShimura.L PureShimura.LT PureShimura.LT.A.K PureShimura.SpecialC
 open Algebra (adjoin)
 open InvariantKernel (matrixInProof_8)
 open SpecialClosureComplexity.MaxStepsIsLeTheory (HFCondition)
-theorem existsSubmodule_28 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (algebraMapIdentity_3 : CenLieCondition) (D : Dt) (hn : D.n ≤ submoduleInProof_30) (hk : (isKillingDistinct D.L ℤ).det.natAbs ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt_3 D c := by
+theorem existsSubmodule_28 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (algebraMapIdentity_3 : CenLieCondition) (D : Dt) (hn : D.n ≤ submoduleInProof_30) (hk : (killingMatrix D.L ℤ).det.natAbs ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt_3 D c := by
   classical
   obtain ⟨-, E, e1, e2, e3Impl, e4⟩ := algebraMapIdentity_3 D
-  have hc : ∀ T, (isKillingDistinct D.L ℤ).det.natAbs * (T ^ D.n * ((2 * T + 1) ^ D.n) ^ D.n) ≤ (T + 2) ^ ((isKillingDistinct D.L ℤ).det.natAbs + (D.n + 2 * D.n * D.n)) := fun T => by
+  have hc : ∀ T, (killingMatrix D.L ℤ).det.natAbs * (T ^ D.n * ((2 * T + 1) ^ D.n) ^ D.n) ≤ (T + 2) ^ ((killingMatrix D.L ℤ).det.natAbs + (D.n + 2 * D.n * D.n)) := fun T => by
     rw [pow_add, pow_add, pow_mul, pow_mul]
     exact Nat.mul_le_mul (Nat.lt_pow_self (by omega)).le (Nat.mul_le_mul (Nat.pow_le_pow_left (by omega) _)
       (Nat.pow_le_pow_left (Nat.pow_le_pow_left (by nlinarith) _) _))
-  refine ⟨(isKillingDistinct D.L ℤ).det.natAbs + (D.n + 2 * D.n * D.n), by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun x hx η N N' q h k cm ⟨p, u, A, _, a, _⟩ p' i => ?_⟩
+  refine ⟨(killingMatrix D.L ℤ).det.natAbs + (D.n + 2 * D.n * D.n), by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun x hx η N N' q h k cm ⟨p, u, A, _, a, _⟩ p' i => ?_⟩
   obtain ⟨dg, z⟩ := normLeN hx h k u
   obtain ⟨f, f1, f2, f3Impl, f4, f5⟩ := z N' i
   obtain ⟨d, d0, d1, d2⟩ := valuationBound_5 f1 f2 f4 f5
-  refine ⟨(zMemSpectrum dg).1, (isKillingDistinct D.L ℤ).det.natAbs * (N ^ D.n * d), mul_pos (PureShimuraBounds.ValInvImpTheory.detPos_3 D)
+  refine ⟨(zMemSpectrum dg).1, (killingMatrix D.L ℤ).det.natAbs * (N ^ D.n * d), mul_pos (PureShimuraBounds.ValInvImpTheory.detPos_3 D)
     (mul_pos (pow_pos (Nat.pos_of_mul_pos_right p) _) d0), le_trans (Nat.mul_le_mul_left _ (Nat.mul_le_mul (Nat.pow_le_pow_left
       le_self_add _) (d1.trans (by have := Nat.le_add_left N' N; gcongr)))) (hc (N + N')), fun v o π m id a' b' => ?_⟩
   rw [← mul_one π, ← e2, Finset.mul_sum, Finset.smul_sum, Matrix.sum_apply]
@@ -75,9 +75,9 @@ namespace PureShimura.GaloisRepresentations.B1Impl
 open Matrix PureShimura.L PureShimura.LT PureShimura.LT.A.K PureShimura.SpecialClosureComplexity.R PureShimura.AdicIndexBounds
 open Algebra (adjoin commute_of_mem_adjoin_self)
 open SpecialClosureComplexity (adjoinFiniteDimensional aevalIdentity_2)
-theorem elimGt_9 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (dimInProof_2 : F.LieValuationPrimesCondition) (D : Dt) (hn : D.n ≤ submoduleInProof_30) (hk : (isKillingDistinct D.L ℤ).det.natAbs ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.mulIdentity_169 D c := by
-  refine ⟨(D.n.factorial * (D.n * (D.n * D.n) + 1) ^ D.n).factorial * (isKillingDistinct D.L ℤ).det.natAbs, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, mul_pos (Nat.factorial_pos _)
-    (Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem ((Int.cast_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [z, Int.cast_zero]))),
+theorem elimGt_9 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (dimInProof_2 : F.LieValuationPrimesCondition) (D : Dt) (hn : D.n ≤ submoduleInProof_30) (hk : (killingMatrix D.L ℤ).det.natAbs ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.mulIdentity_169 D c := by
+  refine ⟨(D.n.factorial * (D.n * (D.n * D.n) + 1) ^ D.n).factorial * (killingMatrix D.L ℤ).det.natAbs, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, mul_pos (Nat.factorial_pos _)
+    (Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem ((Int.cast_det (killingMatrix D.L ℤ)).symm.trans (by rw [z, Int.cast_zero]))),
     fun U y a v d N P tiImpl matrixInProof_6 coeffIffRange id p => ?_⟩
   obtain ⟨z1Impl, z2Impl⟩ := replaceMatrix dimInProof_2 D U y a tiImpl matrixInProof_6 coeffIffRange
   have σ := endIsSemisimpleOfSquarefreeAevalEq tiImpl.1 ((dimInProof_2 D _ y).2 tiImpl).2.1.ge
@@ -87,7 +87,7 @@ theorem elimGt_9 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimu
   have k := matrixFactorial_2 R σ valuationLtOne_3 (fun b h => sup_le_sup inf_le_left integralBoundIffColIdentity.le (z2Impl b fun s m => h s ⟨m.1, t2 (normalizerIffMul.2 fun t q =>
     Set.mem_of_eq_of_mem (z1Impl t (t1 t q).1 s m) T.zero_mem)⟩)) fun t m π q => id π (Algebra.adjoin_le
       (Set.singleton_subset_iff.2 (coeffIffRange.2.2 t m.1 (t1 t m.2).1)) q)
-  have q : ∀ a b, lamNeZero_2 D.L (linearMapCompLeft _ a) (linearMapCompLeft _ b) = (a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b : ℚ) := fun a b => by simp [linearMapCompLeft, isKillingDistinct, mulVec, dotProduct]
+  have q : ∀ a b, lamNeZero_2 D.L (linearMapCompLeft _ a) (linearMapCompLeft _ b) = (a ⬝ᵥ killingMatrix D.L ℚ *ᵥ b : ℚ) := fun a b => by simp [linearMapCompLeft, killingMatrix, mulVec, dotProduct]
   have : P.map (Int.cast : ℤ → ℂ) = (N : ℂ) • e := Matrix.ext fun i j => by
     obtain ⟨p1, p2⟩ := p.2 (Pi.single j 1)
     have := σ.aEqZero_2 (sub_mem (Submodule.smul_mem _ (N : ℂ) (valuationLtOne_3.le (linearMapCompLeft _ (zeroLocusGt (Pi.single j 1))))) (qParamIff p1))

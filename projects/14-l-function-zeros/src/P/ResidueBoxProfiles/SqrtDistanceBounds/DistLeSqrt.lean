@@ -142,11 +142,11 @@ theorem distLeSqrt_10 (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     calc ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℕ) : ℝ) * Real.log Q₂ + ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℕ) : ℝ) * Real.log realInProof_114
         = M * (Real.log Q₂ + Real.log realInProof_114) := by rw [hMdefImpl]; ring
       _ ≤ sc.T ^ (1 / 1000 : ℝ) * (2 * sc.T ^ (1 / 1000 : ℝ)) := by
-          have hAlgebraMapNeZero : 0 ≤ Real.log Q₂ + Real.log realInProof_114 := by
+          have argumentInProof_405 : 0 ≤ Real.log Q₂ + Real.log realInProof_114 := by
             have a1 : (1 : ℝ) ≤ Q₂ := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne _)
             have a2 : (1 : ℝ) ≤ realInProof_114 := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne _)
             have := Real.log_nonneg a1; have := Real.log_nonneg a2; linarith
-          exact mul_le_mul hM hl hAlgebraMapNeZero hT'
+          exact mul_le_mul hM hl argumentInProof_405 hT'
       _ ≤ sc.T ^ (1 / 100 : ℝ) := powBoundInProof_1078 hscImpl
   have hMap_3 := ShiftedCoefficientFamilies.zModEvalIdentity (Q' := fun _ => Q₂) (q' := fun _ => elimInProof_9) hscImpl (some (onePointZMod_3 v)) hvImpl
     (2 * r : ℝ≥0) hTr _ _ hActSmulIdentity_2 hmodImpl hLogBound_86 hAevalDistinct_6 hq'' hLogBound_82 hM

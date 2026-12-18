@@ -276,11 +276,11 @@ theorem natDegreeZeroLe {g : ℕ} (hg : M + card φ ≤ g) (hS : BoundedDegreeCo
 
 theorem powLeAdd_16 {G G' : ℕ → ℕ} (hL : Lift G G') (g : ℕ) : 32 * (g + 1) ^ 3 ≤ G' g := by
   have hG := hL.1
-  have h1 : g + 1 ≤ G^[2] g := hG.up (i := 1) (by simpa using hG.valuationStrictBound_2 g) (by norm_num)
+  have h1 : g + 1 ≤ G^[2] g := hG.up (i := 1) (by simpa using hG.lt_apply g) (by norm_num)
   have h3 : 3 ≤ G^[2] g := le_trans (by norm_num) (hG.powBoundInProof_7 g)
   have h32 : 32 ≤ G^[3] g := hG.up (le_trans (by norm_num) (hG.powBoundInProof_7 g)) (by norm_num)
-  have hp : (g + 1) ^ 3 ≤ G^[3] g := hG.derivIdealSheafIterate_pow_le h1 h3
-  exact hL.le (hG.mulLeMax h32 hp) (by norm_num)
+  have hp : (g + 1) ^ 3 ≤ G^[3] g := hG.pow_le_iterate_succ h1 h3
+  exact hL.le (hG.mul_le_iterate_succ h32 hp) (by norm_num)
 
 end LiftCondition_55
 

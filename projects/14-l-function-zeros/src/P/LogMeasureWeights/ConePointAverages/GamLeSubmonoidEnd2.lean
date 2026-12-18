@@ -44,10 +44,10 @@ theorem gamLeSubmonoidEnd_3 (hW : IooCondition) {U : Set ℝ} (hU : MeasurableSe
   have fx := (S.coneMatrixCondition hL).2 _ (coneSpanRange S hβ (E := L))
   have fx' := (S.coneMatrixCondition hL).2 _ (coneSpanRange S ha' (E := L))
   have hFxInProof := (S.coneMatrixCondition hL).2 _ (coneSpanRange S ha (E := L))
-  have xEqZero := (S.coneMatrixCondition hL').2 _ (coneSpanRange S hz0Impl (E := L'))
+  have argumentInProof_444 := (S.coneMatrixCondition hL').2 _ (coneSpanRange S hz0Impl (E := L'))
   have closeInProof := (S.coneMatrixCondition hL').2 _ (coneSpanRange S hc (E := L'))
   rw [hA] at hFxInProof
-  have hassoc := (distIdentity_2 hi fx.1 fx'.1 hFxInProof.1 fx.2 fx'.2 xEqZero.2 closeInProof.2).2.2
+  have hassoc := (distIdentity_2 hi fx.1 fx'.1 hFxInProof.1 fx.2 fx'.2 argumentInProof_444.2 closeInProof.2).2.2
   rw [valueEqZero_37 S hL', boxEqTop, xIdentity] at hassoc
   have hsplit : spanRange S n a L ⊞₂ spanRange S n c L' = spanRange S n (coneInProof_2 n (fun _ : ℝ => r)) L ⊞₂
       (spanRange S n (LeTsubOfAddLeRightZeroTsubTheory.coneInProof_19 n r a) L ⊞₂ spanRange S n c L') := by

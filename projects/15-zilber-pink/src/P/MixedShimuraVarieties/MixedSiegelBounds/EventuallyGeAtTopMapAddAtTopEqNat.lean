@@ -71,7 +71,7 @@ theorem hbpImpl (h : SubringConditionMvPolynomial_2) (hk : 7 ≤ k) : InfinitePl
   obtain ⟨R, finiteTypeEqSpec, le, psImpl⟩ := ((atTopInProof_32 D).and ((eventually_ge_atTop (Fintype.card μ)).and
     ((eventually_all_finset 𝒢).2 fun F _ => filterAtTop_3 (rename (Sum.map e id) F)))).exists
   refine ⟨SiegelOptimalBounds.E 30 R, fun k k₁ _ _ a V hV T hT y t a1 a2 a3 a4Impl ackBound_2 ackBound_3 => ?_⟩
-  have eVImpl : V = ZModTailDistSigData (OptimalSubvarieties.detEqUniv g r) D.θ (rename (Sum.map e id) '' 𝒢) fun i => (a (e.symm i) : ℂ) := by
+  have eVImpl : V = ZModTailDistSigData (OptimalSubvarieties.upperLeftSiegelDomain g r) D.θ (rename (Sum.map e id) '' 𝒢) fun i => (a (e.symm i) : ℂ) := by
     refine hV.trans (Set.ext fun p => and_congr_right fun _ => ?_)
     have : Sum.elim (fun i => (a (e.symm i) : ℂ)) (D.θ p) ∘ Sum.map e id = Sum.elim (fun i => (a i : ℂ)) (D.θ p) :=
       funext fun i => by cases i <;> simp

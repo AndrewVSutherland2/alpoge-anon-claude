@@ -51,7 +51,7 @@ theorem hcMin : NumberFieldFinrankCondition_7 := by
   set T := ν / c₀ ^ 2 with hTdef
   have hT : 0 < T := by positivity
   have hAevalIdentity_16 : ∀ B ∈ 𝒜, ∀ k l : κ, ν * χ l < c₀ ^ 2 * χ k → B k l = 0 := by
-    intro B hB k l existsDenCast
+    intro B hB k l argumentInProof_398
     by_contra hNeInProof
     have hs : (1 : ℝ) ≤ (B k l : ℝ) ^ 2 := by
       have h1 : (1 : ℤ) ≤ B k l ^ 2 := by
@@ -81,14 +81,14 @@ theorem hcMin : NumberFieldFinrankCondition_7 := by
       (kroneckerMap (· * ·) Q Q⁻¹ *ᵥ fun p : κ × κ => matrixInProof_33 A p.1 p.2) p = 0 := by
     rintro ⟨k, l⟩ hp
     rw [kroneckerMapEqMul Q (matrixInProof_33 A) hQ]
-    have existsDenCast : ν * χ k < c₀ ^ 2 * χ l := by
+    have argumentInProof_398 : ν * χ k < c₀ ^ 2 * χ l := by
       have hl := hχ l
       have h := mul_lt_mul_of_pos_right hp (by positivity : (0 : ℝ) < c₀ ^ 2 * χ l)
       rwa [show T * (χ k * (χ l)⁻¹) * (c₀ ^ 2 * χ l) = ν * χ k by
         rw [hTdef]; field_simp, one_mul] at h
     refine Submodule.span_induction (p := fun X _ => X l k = 0) ?_ ?_ ?_ ?_ hspanImpl
     · rintro _ ⟨B, hB, rfl⟩
-      simp [matrixInProof_33, hAevalIdentity_16 B hB l k existsDenCast]
+      simp [matrixInProof_33, hAevalIdentity_16 B hB l k argumentInProof_398]
     · simp
     · intro X Y _ _ hX hY
       simp [hX, hY]

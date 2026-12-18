@@ -38,8 +38,8 @@ theorem existsEm {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ}
          (mul_le_mul_of_nonneg_right hδ₁ (Real.sqrt_nonneg _))
        mod := FamilyOperations.hXValueNonneg I.mod hΛ he
        hPowLeQ := I.hPowLeQ }, rfl⟩
-  intro Q _ hQ differentiableOnEqExp J
-  exact FamilyOperations.actInProof (I.abv Q hQ (fun α => ⟨(differentiableOnEqExp α).1, (differentiableOnEqExp α).2.trans hU⟩) J)
+  intro Q _ hQ argumentInProof_397 J
+  exact FamilyOperations.actInProof (I.abv Q hQ (fun α => ⟨(argumentInProof_397 α).1, (argumentInProof_397 α).2.trans hU⟩) J)
     (mul_le_mul_of_nonneg_right hδ (Real.sqrt_nonneg _))
 
 end ArtinLSeries.RampProfiles.NSideTheory

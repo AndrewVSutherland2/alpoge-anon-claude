@@ -227,7 +227,7 @@ theorem uLeMvPolynomial (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
   have hHQQ : sc.T ^ (1 / 1000 : ℝ) / 10 ≤ U := hN.arithmeticAllDegreesFormLe
   have heImpl : sc.e ≤ (sc.T ^ cm)⁻¹ := by
     rw [constantZeroNumberField.fderivEqElim]; exact inv_anti₀ (pow_pos hT0Impl _) (pow_le_pow_right₀ coefficientNormInProof hCardDistinct_2)
-  have sqrtLog_7 : submoduleInProof_46 s.y ≤ R + o + 1 := (DiteEqRightIffIsRatTheory.submoduleLeAdd_2 hR0Impl hONonneg_2 s.rat).trans (by linarith)
+  have sqrtLog_7 : uniformRadius s.y ≤ R + o + 1 := (DiteEqRightIffIsRatTheory.submoduleLeAdd_2 hR0Impl hONonneg_2 s.rat).trans (by linarith)
   have hσ1 : 1 ≤ Fintype.card τ := Fintype.card_pos
   have hLogEqBy_15 : 3 * sc.n * Real.log sc.Y + ((cm : ℝ) + 30) * Real.log sc.T ≤ U - 10 * Real.log sc.T := by
     have h1 := mul_le_mul_of_nonneg_left hLBound_3 (by positivity : (0 : ℝ) ≤ (cm : ℝ) + 40)

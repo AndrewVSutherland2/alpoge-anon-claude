@@ -104,7 +104,7 @@ theorem detLeCard [Nonempty ι] : K.d ≤ m := by
   have := congrArg trace f.gb
   simp only [trace_sum, Matrix.map_mul, trace_mul_comm (γ.map _), f.ackMembership, trace_one, sum_const, card_fin, Fintype.card_fin, nsmul_eq_mul] at this
   exact (Nat.le_mul_of_pos_right _ (Fintype.card_pos (α := ι))).trans_eq (by exact_mod_cast this)
-theorem matrixGtMvPolynomial_2 (subringInProof_509 : subringInProof_5 R γ) (cd : K.d ≤ R) {matrixMvPolynomial_41 : Matrix ι ι (MvPolynomial (ι × ι) ℤ)} (insertSubring : ∀ p q, TotalDegreeCondition R (matrixMvPolynomial_41 p q)) :
+theorem matrixGtMvPolynomial_2 (subringInProof_509 : subringInProof_5 R γ) (cd : K.d ≤ R) {matrixMvPolynomial_41 : Matrix ι ι (MvPolynomial (ι × ι) ℤ)} (insertSubring : ∀ p q, SizeAtMost R (matrixMvPolynomial_41 p q)) :
     ∃ Ψ : FlipCondition m (MvPolynomial (Fin m × Fin m) ℚ), matrixInProof_40 (F^[7] R) Ψ ∧ ∀ g X, Q β X g →
     Q β (fun σ => matrixMvPolynomial_41.map (MvPolynomial.aeval fun i => X σ i.1 i.2)) (Ψ.map (MvPolynomial.aeval fun i => g i.1 i.2)) := by
   let b : Matrix ι (Fin m) (MvPolynomial (Fin m × Fin m) E) := of fun p q => .C ⟨_, f.submoduleInProof_8 p q⟩

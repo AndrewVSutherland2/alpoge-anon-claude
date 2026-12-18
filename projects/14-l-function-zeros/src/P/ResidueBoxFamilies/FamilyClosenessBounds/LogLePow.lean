@@ -48,7 +48,7 @@ theorem distBound_246 {X : Type} [MetricSpace X] [IsCompleteCAT0 X] {a b b' m Ma
     (hb : dist m MatrixAevalIffCondition ≤ dist (IsCompleteCAT0.mid a b) b) (hBaseMembership : dist MatrixAevalIffCondition b' ≤ ε₁) (hd : dist a b ≤ dist a b' + ε₂) :
     dist m (IsCompleteCAT0.mid a b') ^ 2 ≤ (ε₁ + ε₂) * (dist a b' + ε₁ + ε₂) := by
   obtain ⟨m1, prodEqMul⟩ := distBound_256 a b
-  have charZeroSubEqZero : dist m a ≤ dist a b / 2 := ha.trans m1
+  have argumentInProof_395 : dist m a ≤ dist a b / 2 := ha.trans m1
   have hmb : dist m b' ≤ dist a b / 2 + ε₁ := (dist_triangle m MatrixAevalIffCondition b').trans (by linarith [hb.trans prodEqMul])
   have hc := IsCompleteCAT0.distBound_20 a b' m
   have d0 := dist_nonneg (x := a) (y := b)

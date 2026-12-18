@@ -90,7 +90,7 @@ theorem evalEqDerivative {L K k : Type} [Field L] [Field K] [Field k] [Algebra L
   have hQ1Impl := hunit LatticeSubmoduleCondition hHnorm_8
   have hEvalNeMapZero : ((P0.eval₂ ψ z₀ : V) : K) ≠ 0 := fun h => by rw [h, map_zero] at hP1; exact zero_ne_one hP1
   have hEvalNeMapZero_3 : ((LatticeSubmoduleCondition.eval₂ ψ z₀ : V) : K) ≠ 0 := fun h => by rw [h, map_zero] at hQ1Impl; exact zero_ne_one hQ1Impl
-  have hValueEqZero_18 : algebraMap L K b ≠ 0 := (map_ne_zero _).mpr hb
+  have argumentInProof_421 : algebraMap L K b ≠ 0 := (map_ne_zero _).mpr hb
   have hqc : q * ((LatticeSubmoduleCondition.eval₂ ψ z₀ : V) : K) = algebraMap L K (a / b) * ((P0.eval₂ ψ z₀ : V) : K) := by
     rw [hPQ, hPe, hQe, map_div₀]
     field_simp

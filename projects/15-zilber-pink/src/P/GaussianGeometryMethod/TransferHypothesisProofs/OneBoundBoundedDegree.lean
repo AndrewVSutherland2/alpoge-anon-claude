@@ -19,16 +19,16 @@ private theorem arithmeticAllDegreesForm_51 {g : Nat.Primes → ℝ} {X X' : ℝ
 
 theorem oneBoundBoundedDegree : HeightTransferCondition := by
   intro mk A n S y y' hy hy'
-  obtain ⟨xEqZero, ly, algebraMapIdentity_8⟩ := hy
+  obtain ⟨argumentInProof_444, ly, algebraMapIdentity_8⟩ := hy
   obtain ⟨closeInProof, hHy_3, hHy_2⟩ := hy'
   have hc := S.bGt.nonneg
   have hR : (1 : ℝ) ≤ S.ratFuncSubmodule := by exact_mod_cast S.one_le
   have hη := S.hValuePos_2
-  obtain ⟨hcol, hdist, hip⟩ := S.bGt.box.box y y' S.ratFuncSubmodule S.one_le xEqZero closeInProof ly hHy_3
-  have D0Impl := A.valueNonneg_4 xEqZero
+  obtain ⟨hcol, hdist, hip⟩ := S.bGt.box.box y y' S.ratFuncSubmodule S.one_le argumentInProof_444 closeInProof ly hHy_3
+  have D0Impl := A.valueNonneg_4 argumentInProof_444
   have hSubtypeDistinct_4 := A.valueNonneg_4 closeInProof
-  have hBoxIdentity_7 := A.valueNonneg_4 (xEqZero.box closeInProof)
-  have differentiableOnEqExp : Real.log (2 * S.ratFuncSubmodule) ≤ 2 * S.ratFuncSubmodule :=
+  have hBoxIdentity_7 := A.valueNonneg_4 (argumentInProof_444.box closeInProof)
+  have argumentInProof_397 : Real.log (2 * S.ratFuncSubmodule) ≤ 2 * S.ratFuncSubmodule :=
     (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
   have hmgImpl : S.c₀ * S.ratFuncSubmodule * Real.log (2 * S.ratFuncSubmodule) ≤ S.lamBinEntropy := by
     calc S.c₀ * S.ratFuncSubmodule * Real.log (2 * S.ratFuncSubmodule) ≤ S.c₀ * S.ratFuncSubmodule * (2 * S.ratFuncSubmodule) := by gcongr

@@ -114,7 +114,7 @@ end DivInvEqMulSubNegEqAddTheory
 
 theorem measureInProof_4 : ∃ c : ℝ, ∀ algebraMapInProof ≥ c, h.LogPrimesLogCondition algebraMapInProof := by
   refine ⟨96, fun algebraMapInProof hAlgebraMapLeT => ?_⟩
-  intro y z δ R hδ algebraMapInProof_163 xEqZero subringInProof_8 my idealMvPolynomial ν s hs
+  intro y z δ R hδ algebraMapInProof_163 argumentInProof_444 subringInProof_8 my idealMvPolynomial ν s hs
   have hR : 0 < R := lt_of_lt_of_le hδ algebraMapInProof_163
   have spanUniv_33 : ∀ p, (DivInvEqMulSubNegEqAddTheory.resInProof_13 h y z R p).firstMoment = 0 := fun p => by
     unfold DivInvEqMulSubNegEqAddTheory.resInProof_13
@@ -133,9 +133,9 @@ theorem measureInProof_4 : ∃ c : ℝ, ∀ algebraMapInProof ≥ c, h.LogPrimes
   have hCardEqBy_15 := ZeroFreeHalfPlane.Field.stepBoundInProof_34 (aevalIdentity_3 h ν s (DivInvEqMulSubNegEqAddTheory.resInProof_13 h y z R)) {S | h.W.IsStepGenerated S}
     (fun a ha b hb => SubmoduleSystem.GeneratedBy.sup ha hb) (fun a ha b hb => SubmoduleSystem.GeneratedBy.inf ha hb)
     (DivInvEqMulSubNegEqAddTheory.aevalIdentityEqZero_10 h ν s _) (DivInvEqMulSubNegEqAddTheory.aevalIdentityEqZero_12 h ν s _ spanUniv_33) (by norm_num : (0 : ℝ) ≤ 4)
-    hsup (fun a => xEqZero.2 a) (fun a => subringInProof_8.2 a) hδ algebraMapInProof_163 my idealMvPolynomial
-  rw [aevalIdentityEqSuppLog h ν s _ spanUniv_33 xEqZero, aevalIdentityEqSuppLog h ν s _ spanUniv_33 subringInProof_8,
-    aevalIdentityEqSuppLog h ν s _ spanUniv_33 (h.piFiniteIccLe xEqZero subringInProof_8)] at hCardEqBy_15
+    hsup (fun a => argumentInProof_444.2 a) (fun a => subringInProof_8.2 a) hδ algebraMapInProof_163 my idealMvPolynomial
+  rw [aevalIdentityEqSuppLog h ν s _ spanUniv_33 argumentInProof_444, aevalIdentityEqSuppLog h ν s _ spanUniv_33 subringInProof_8,
+    aevalIdentityEqSuppLog h ν s _ spanUniv_33 (h.piFiniteIccLe argumentInProof_444 subringInProof_8)] at hCardEqBy_15
   have hsum : ∑ p ∈ s, h.logCard p * h.resMatrix p y z R =
       ∑ p ∈ s, h.logCard p * conePairing (h.resInProof p y) (DivInvEqMulSubNegEqAddTheory.resInProof_13 h y z R p) +
         ∑ p ∈ s, h.logCard p * conePairing (h.resInProof p z) (DivInvEqMulSubNegEqAddTheory.resInProof_13 h y z R p) -

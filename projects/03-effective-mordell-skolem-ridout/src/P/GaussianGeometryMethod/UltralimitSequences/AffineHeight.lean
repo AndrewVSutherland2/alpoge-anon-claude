@@ -27,7 +27,7 @@ def topBot {B σ : Type} [Fintype B] [DecidableEq σ] (top bot : B → σ) (c : 
   fun α => v α + ∑ β, if top β = α then c β * v (bot β) else 0
 def SubmoduleLiftCondition {B σ : Type} (top bot : B → σ) : Prop := Function.Injective top ∧ ∀ β β', top β ≠ bot β'
 def SubgroupEquivSubmoduleCondition {A : ArithmeticGaussianGeometry} {q : Nat.Primes} {σ : Type} [Fintype σ] (Z : σ → submoduleInProof_16) (pt : A.X q) (φ : (σ → ℤ) → σ → ℤ) (p δ : ℝ) : Prop :=
-  ∃ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity φ Z) p ∧ dist (g • pt) pt ≤ δ
+  ∃ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity φ Z) p ∧ dist (g • pt) pt ≤ δ
 
 namespace RealDepData
 variable {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (K : RealDepData d n)

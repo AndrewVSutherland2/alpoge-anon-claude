@@ -97,7 +97,7 @@ theorem logEvalIff_2 : PullCondition_7 := fun isRelPrimeBind log evalIff_7 κ _ 
     have l2Impl := l1
     rw [show (f.pow 1).F = f.F from funext fun i => EncPrimrecCondition.ackMembershipEqA _] at l2Impl
     exact l2Impl
-  obtain ⟨W, submoduleExpSym, submoduleInProof_20, finsuppStrictBound⟩ := aevalMemW (κ := κ) (hx.ne_zero 0)
+  obtain ⟨W, submoduleExpSym, submoduleInProof_20, argumentInProof_399⟩ := aevalMemW (κ := κ) (hx.ne_zero 0)
   have mvPolynomialIff := SubmoduleCondition_9.comapBound isRelPrimeBind denseInProof_3 l
   obtain ⟨s, ind⟩ := SubmoduleCondition_9.adjoinEqTop hx many denseInProof_3
   have pt := SubmoduleCondition_9.pts hx denseInProof_3 tt
@@ -105,7 +105,7 @@ theorem logEvalIff_2 : PullCondition_7 := fun isRelPrimeBind log evalIff_7 κ _ 
     div_ne_zero ((map_ne_zero_iff _ hx).2 t.aevalEqCoeff) ((map_ne_zero_iff _ hx).2 t.differentiableOnIdentity.2.2)
   have w2Impl : adjoin κ (Set.range (SubmoduleCondition_9.v f Y x)) ≤ W := adjoin_le_iff.2 (by
     rintro _ ⟨t, rfl⟩
-    exact finsuppStrictBound _ _ _ t.differentiableOnIdentity.1 t.differentiableOnIdentity.2.1)
+    exact argumentInProof_399 _ _ _ t.differentiableOnIdentity.1 t.differentiableOnIdentity.2.1)
   generalize SubmoduleCondition_9.v f Y x = v at mvPolynomialIff ind pt v0 w2Impl
   have fin : ∀ u ∈ adjoin κ (Set.range v), Transcendental κ u → IsAlgebraic κ⟮u⟯ (φ u) → AddSubmonoidIsHomogeneousCondition_2 f := fun u u1 primrecGtUnpair wittVector =>
     evalIff_7 κ Ω f d2 1 x φ u one_pos ⟨l1, isAlgebraic_algebraMap (⟨u, submoduleExpSym (w2Impl u1)⟩ : adjoin κ (totalDegreeEqAeval x)), primrecGtUnpair, wittVector⟩ (submoduleExpSym (w2Impl u1))
@@ -129,7 +129,7 @@ theorem logEvalIff_2 : PullCondition_7 := fun isRelPrimeBind log evalIff_7 κ _ 
     opt (y := fun _ : Unit => u) ((algebraicIndependent_singleton_iff ()).2 wittVector) (by rwa [Set.range_const])
   have le : adjoin κ (Set.range fun o : Option Unit => o.elim (φ u) fun _ => u) ≤ adjoin κ (Set.range v) :=
     adjoin_le_iff.2 (by rintro _ ⟨_ | _, rfl⟩; exacts [primrecGtUnpair, u1])
-  have r : x i / x j ∈ W := by simpa only [aeval_X] using finsuppStrictBound _ _ _ (isHomogeneous_X κ i) (isHomogeneous_X κ j)
+  have r : x i / x j ∈ W := by simpa only [aeval_X] using argumentInProof_399 _ _ _ (isHomogeneous_X κ i) (isHomogeneous_X κ j)
   refine notAlgebraicIndependent_6 W submoduleInProof_20 _ (by simp) ?_ (opt (a := x i / x j) i2Impl fun q => c (IsAlgebraic.tower_top_of_subalgebra_le
     (A := (adjoin κ (Set.range fun o : Option Unit => o.elim (φ u) fun _ => u)).toSubalgebra)
     (B := (adjoin κ (Set.range v)).toSubalgebra) le q))

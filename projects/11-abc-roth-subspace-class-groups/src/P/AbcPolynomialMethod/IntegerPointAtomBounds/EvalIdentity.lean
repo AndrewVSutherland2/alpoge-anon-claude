@@ -184,13 +184,13 @@ private theorem arithmeticInProof_273 {argumentInProof_169 Q' : ℕ} {J : ℝ} {
     (hC : Arithmetic.ConstantTuple.EvalPairwiseCondition s k argumentInProof_169 J z ρ u g τ γ) (i : ExplicitBoundsCarrier_4 κ φ s) :
     Arithmetic.CharZeroCondition (explicitBounds_17 k) Q' (explicitBounds_33 k * J) (mvPolynomialInProof_147 n k τ ρ u i) := by
   have hAevalGtElim : (0 : ℝ) ≤ Q' := Nat.cast_nonneg _
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
   have hMulEqBy_106 : 3 * J ≤ (explicitBounds_33 k : ℝ) * J := by
     have : (1 : ℝ) ≤ k := by exact_mod_cast hk
     rw [explicitBounds_33]
     push_cast
     nlinarith
-  have hLogEqMulLeMulOfNonnegLeft : (Q' : ℝ) * Real.log 2 ≤ J := (mul_le_mul_of_nonneg_left differentiableOnEqExp hAevalGtElim).trans (by linarith)
+  have hLogEqMulLeMulOfNonnegLeft : (Q' : ℝ) * Real.log 2 ≤ J := (mul_le_mul_of_nonneg_left argumentInProof_397 hAevalGtElim).trans (by linarith)
   have h8Impl : k ≤ k ^ 8 := Nat.le_self_pow (by norm_num) k
   have h4 : k ^ 4 ≤ k ^ 8 := Nat.pow_le_pow_right hk (by norm_num)
   have hdegImpl : k + (n + 1) * k ^ 2 * k ≤ explicitBounds_17 k := by

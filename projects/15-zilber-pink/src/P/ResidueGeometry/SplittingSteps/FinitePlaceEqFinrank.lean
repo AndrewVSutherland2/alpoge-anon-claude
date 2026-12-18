@@ -27,16 +27,16 @@ theorem valueEqZero_279 (L : SubBoundedLatticeHomData M hM) : L.stepSub_2 0 = 0 
 
 theorem stepConditionNeStepSub (hR : 0 ≤ R)
     (hu : ∀ l, StepCondition (u l) R ∧ L.stepSub_2 (u l) ≠ ∞ ∧ (L.stepSub_2 (u l)).toReal ≤ D) (k : ℕ) :
-    StepCondition (succBoxMem u k) (k * R) ∧ L.stepSub_2 (succBoxMem u k) ≠ ∞ ∧
-      (L.stepSub_2 (succBoxMem u k)).toReal ≤ k * D := by
+    StepCondition (partialBoxSum u k) (k * R) ∧ L.stepSub_2 (partialBoxSum u k) ≠ ∞ ∧
+      (L.stepSub_2 (partialBoxSum u k)).toReal ≤ k * D := by
   induction k with
-  | zero => simpa [succBoxMem, valueEqZero_279] using negNonposTransLt
+  | zero => simpa [partialBoxSum, valueEqZero_279] using negNonposTransLt
   | succ k ih =>
     obtain ⟨r, f, d⟩ := hu k
     have le : (k : ℝ) * R ≤ (k + 1 : ℕ) * R := by gcongr; simp
     have sum := toRealDistinct (ih.1.mono le)
       (r.mono (show R ≤ (k + 1 : ℕ) * R by push_cast; nlinarith)) ih.2.1 f
-    simp only [succBoxMem]
+    simp only [partialBoxSum]
     refine ⟨by simpa [add_mul] using ih.1.box r, sum.1, ?_⟩
     push_cast; linarith [sum.2, ih.2.2]
 
@@ -45,28 +45,28 @@ variable {ι : Type} [Fintype ι] [Nonempty ι] {ν : ι → K} {π ε : ℝ}
 theorem distLeMul_55 (hν : UnivFilterCondition ν π) (hπ : 0 ≤ π) (hR : 0 ≤ R)
     (hu : ∀ l, StepCondition (u l) R ∧ L.stepSub_2 (u l) ≠ ∞ ∧ (L.stepSub_2 (u l)).toReal ≤ D) {N : ℕ} (hε₀ : 0 ≤ ε)
     (hε : 4 * π * N ^ 2 * R * D ≤ ε ^ 2) {k : ℕ} (hk : k ≤ N) :
-    mulExpect (fun i => dist (L.evalIdentity_14 (ν i) (succBoxMem u k)) (succBoxMem (fun l => L.evalIdentity_14 (ν i) (u l)) k)) ≤
+    mulExpect (fun i => dist (L.evalIdentity_14 (ν i) (partialBoxSum u k)) (partialBoxSum (fun l => L.evalIdentity_14 (ν i) (u l)) k)) ≤
       k * ε := by
   induction k with
-  | zero => simp [succBoxMem, evalIdentityEqZero, cIdentity_9]
+  | zero => simp [partialBoxSum, evalIdentityEqZero, cIdentity_9]
   | succ k ih =>
     obtain ⟨r, f, d⟩ := hu k
     obtain ⟨r', f', d'⟩ := stepConditionNeStepSub hR hu k
     have hN : (k + 1 : ℝ) ≤ N := by exact_mod_cast hk
     have hD : 0 ≤ D := ENNReal.toReal_nonneg.trans d
-    have s : (L.stepSub_2 (succBoxMem u k)).toReal + (L.stepSub_2 (u k)).toReal ≤ N * D := by nlinarith
+    have s : (L.stepSub_2 (partialBoxSum u k)).toReal + (L.stepSub_2 (u k)).toReal ≤ N * D := by nlinarith
     have one := distBound_147 (R := N * R) hν (by positivity) (r'.mono (by nlinarith))
       (r.mono (by nlinarith)) f' f hε₀ <| by
         nlinarith [mul_le_mul_of_nonneg_left s (by positivity : (0 : ℝ) ≤ 4 * π * N * R)]
     refine (addBound_106 le_rfl (fun _ => dist_nonneg) fun i => ?_).trans
       ((add_le_add (ih (by omega)) (add_le_add le_rfl one)).trans (by push_cast; linarith))
-    have := distBound (L.evalIdentity_14 (ν i) (succBoxMem u k)) (L.evalIdentity_14 (ν i) (u k))
-      (succBoxMem (fun l => L.evalIdentity_14 (ν i) (u l)) k) (L.evalIdentity_14 (ν i) (u k))
+    have := distBound (L.evalIdentity_14 (ν i) (partialBoxSum u k)) (L.evalIdentity_14 (ν i) (u k))
+      (partialBoxSum (fun l => L.evalIdentity_14 (ν i) (u l)) k) (L.evalIdentity_14 (ν i) (u k))
     rw [dist_self, add_zero] at this
-    simp only [succBoxMem]
-    linarith [dist_triangle (L.evalIdentity_14 (ν i) (succBoxMem u k ⊞₂ u k))
-      (L.evalIdentity_14 (ν i) (succBoxMem u k) ⊞₂ L.evalIdentity_14 (ν i) (u k))
-      (succBoxMem (fun l => L.evalIdentity_14 (ν i) (u l)) k ⊞₂ L.evalIdentity_14 (ν i) (u k))]
+    simp only [partialBoxSum]
+    linarith [dist_triangle (L.evalIdentity_14 (ν i) (partialBoxSum u k ⊞₂ u k))
+      (L.evalIdentity_14 (ν i) (partialBoxSum u k) ⊞₂ L.evalIdentity_14 (ν i) (u k))
+      (partialBoxSum (fun l => L.evalIdentity_14 (ν i) (u l)) k ⊞₂ L.evalIdentity_14 (ν i) (u k))]
 
 theorem stepSubDistinct_2 (hν : UnivFilterCondition ν π) (hπ : 0 ≤ π) (hR : 0 ≤ R)
     (hu : ∀ l, StepCondition (u l) R ∧ L.stepSub_2 (u l) ≠ ∞ ∧ (L.stepSub_2 (u l)).toReal ≤ D) {N : ℕ} (hN : 0 < N)

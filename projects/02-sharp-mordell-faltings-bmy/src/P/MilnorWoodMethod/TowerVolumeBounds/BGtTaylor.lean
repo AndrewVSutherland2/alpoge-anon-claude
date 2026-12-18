@@ -12,8 +12,8 @@ private def submoduleInProof_567 (U : SpaceMvPolynomialIsCoveringMapOnData X n) 
   carrier := U.isBoundedAtImInftyGtModularForm φ
   zero_mem' := ⟨fun _ _ _ => differentiableOn_const 0, fun _ _ => rfl, 0, fun _ _ => by simp⟩
   add_mem' := by
-    rintro f g ⟨hf, rEqZero, C, hC⟩ ⟨hg, hg0, D, hD⟩
-    refine ⟨fun O σ h => (hf O σ h).add (hg O σ h), fun y hy => by simp [rEqZero y hy, hg0 y hy],
+    rintro f g ⟨hf, argumentInProof_438, C, hC⟩ ⟨hg, hg0, D, hD⟩
+    refine ⟨fun O σ h => (hf O σ h).add (hg O σ h), fun y hy => by simp [argumentInProof_438 y hy, hg0 y hy],
       2 * C + 2 * D, fun y hy => ?_⟩
     have h1 := hC y hy
     have h2 := hD y hy
@@ -22,8 +22,8 @@ private def submoduleInProof_567 (U : SpaceMvPolynomialIsCoveringMapOnData X n) 
     simp only [Pi.add_apply]
     nlinarith
   smul_mem' := by
-    rintro a f ⟨hf, rEqZero, C, hC⟩
-    refine ⟨fun O σ h => (hf O σ h).const_smul a, fun y hy => by simp [rEqZero y hy], ‖a‖ ^ 2 * C,
+    rintro a f ⟨hf, argumentInProof_438, C, hC⟩
+    refine ⟨fun O σ h => (hf O σ h).const_smul a, fun y hy => by simp [argumentInProof_438 y hy], ‖a‖ ^ 2 * C,
       fun y hy => ?_⟩
     simp only [Pi.smul_apply, smul_eq_mul, norm_mul, mul_pow, mul_assoc]
     exact mul_le_mul_of_nonneg_left (hC y hy) (sq_nonneg _)

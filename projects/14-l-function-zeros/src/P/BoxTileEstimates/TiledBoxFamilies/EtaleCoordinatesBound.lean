@@ -27,7 +27,7 @@ theorem powBoundInProof_1424 {Θ x s : ℝ} {a n : ℕ} (hΘ : 1 ≤ Θ) (hx0 : 
 
 theorem tLePow_4 {Θ T : ℝ} (hΘ : 100 ≤ Θ) (hT : T ≤ Real.exp Θ) : T ≤ Θ ^ Θ := by
   have hZeroLtIffIdentity : 0 < Θ := by linarith
-  have differentiableOnEqExp : 1 ≤ Real.log Θ := by
+  have argumentInProof_397 : 1 ≤ Real.log Θ := by
     rw [Real.le_log_iff_exp_le hZeroLtIffIdentity]
     have := Real.exp_one_lt_d9
     norm_num at this

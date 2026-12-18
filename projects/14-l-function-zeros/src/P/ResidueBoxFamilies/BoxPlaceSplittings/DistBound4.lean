@@ -242,10 +242,10 @@ theorem distBound_188 (hT : TendstoNhdsCondition sc) {Q : ℕ} [NeZero Q] (hLogL
     rw [hs_defImpl, ← Real.rpow_mul_natCast hT0Impl.le]
     norm_num
   have hExpEqBy_11 : sc.e ≤ (s ^ 9)⁻¹ := by
-    have memComplSingletonIff : sc.T ^ (-20 : ℝ) = (s ^ 120)⁻¹ := by
+    have argumentInProof_436 : sc.T ^ (-20 : ℝ) = (s ^ 120)⁻¹ := by
       rw [Real.rpow_neg hT0Impl.le, show (20 : ℝ) = ((20 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, ← hSumUnivSixIdentity, ← pow_mul]
     have h := hT.2.2
-    rw [memComplSingletonIff] at h
+    rw [argumentInProof_436] at h
     exact h.trans (inv_anti₀ (by positivity) (pow_le_pow_right₀ (by linarith) (by norm_num)))
   obtain ⟨τ₀, hEInProof_28⟩ : ∃ τ₀ : ℝ, τ₀ = 1 / sc.T ^ 4 := ⟨_, rfl⟩
   have hcoordEach_2 : 0 < sc.T ^ 4 := pow_pos hT0Impl 4

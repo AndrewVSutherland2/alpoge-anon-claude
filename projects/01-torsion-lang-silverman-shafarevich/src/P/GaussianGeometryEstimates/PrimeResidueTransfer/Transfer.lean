@@ -10,11 +10,11 @@ open Arithmetic.E Arithmetic.E.InlCondition ArithmeticProofFramework ArithmeticP
 theorem transfer : ReductionTransfer := by
   intro A d n S y y' hy hy'
   classical
-  obtain ⟨xEqZero, ly, algebraMapIdentity_8⟩ := hy
+  obtain ⟨argumentInProof_444, ly, algebraMapIdentity_8⟩ := hy
   obtain ⟨closeInProof, hHy_3, hHy_2⟩ := hy'
   set B : Finset Nat.Primes := S.W.filter fun P => S.η < A.localBoxSumDefect P y y' with hB
-  have hsum := ArithmeticProofFramework.Ultralimits.BoundedDegreeCondition.localBoxSumDefectLePow d S.hA S.one_le xEqZero closeInProof ly hHy_3 B
-  have hD0 := d.valueNonneg_4 (xEqZero.box closeInProof)
+  have hsum := ArithmeticProofFramework.Ultralimits.BoundedDegreeCondition.localBoxSumDefectLePow d S.hA S.one_le argumentInProof_444 closeInProof ly hHy_3 B
+  have hD0 := d.valueNonneg_4 (argumentInProof_444.box closeInProof)
   have hη := S.hValuePos_2
   have hcard : (B.card : ℝ) * (S.η / 2) ≤ ∑ P ∈ B, A.localBoxSumDefect P y y' * Real.log P := by
     rw [← nsmul_eq_mul]
@@ -29,7 +29,7 @@ theorem transfer : ReductionTransfer := by
   · have hc : A.localBoxSumDefect P y y' ≤ S.η := not_lt.1 fun h => logHeightInProof_8 (Finset.mem_filter.2 ⟨hP, h⟩)
     have my := supportMonomialIff.2 ly
     have hMeasurableIdentity := supportMonomialIff.2 hHy_3
-    obtain ⟨h1, h2⟩ := d.distLeLocalBoxSumDefect one_pos xEqZero closeInProof my hMeasurableIdentity P
+    obtain ⟨h1, h2⟩ := d.distLeLocalBoxSumDefect one_pos argumentInProof_444 closeInProof my hMeasurableIdentity P
     have c0 := ArithmeticGaussianGeometry.localBoxSumDefectNonneg P y y'
     have hR0Impl : (0 : ℝ) ≤ S.ratFuncSubmodule := Nat.cast_nonneg _
     have hSumEqDivLeIff : 0 ≤ 8 * (S.ratFuncSubmodule : ℝ) * S.η := by positivity

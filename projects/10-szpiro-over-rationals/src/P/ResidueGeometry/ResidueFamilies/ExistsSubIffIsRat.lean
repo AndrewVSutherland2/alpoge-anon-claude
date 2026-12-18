@@ -21,14 +21,14 @@ theorem logIdentity_7 : H (submoduleSize B.I) = Real.log q + Real.log q' := by
     Fintype.card_prod, ZMod.card, ZMod.card, Nat.cast_mul, Real.log_mul (NeZero.ne _) (NeZero.ne _)]
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense]
-theorem labelMonoGt (hp : 7 ≤ p) (θ : ℝ≥0) {z : W.M.F} (hz : IsFixedByStabilizer (pairVariables B.X B.Y) z) : countableAlgebraicNumbers θ B z =
+theorem labelMonoGt (hp : 7 ≤ p) (θ : ℝ≥0) {z : W.M.F} (hz : IsFixedByStabilizer (pairVariables B.X B.Y) z) : boxTranslateCombination θ B z =
     projFixedByStabilizer (submoduleSize B.I) (hZImpl p (fun v => (toNNRealSubmodule v : ℤ)) (fun v => B.g (toNNRealSubmodule v) • z) 6 ⊞₂ θ • negCoordinateFiltration W B.I) := by
   have label : ∀ v, IsFixedByStabilizer (submoduleSize B.I) (B.g v • z) := fun v =>
     ((hz.mono (B.submoduleSize_2 h h').1).smul (B.g v)).mono fun ω ω' e => (B.supportEqAlgebraMap v).fderivIdentity.2 ω ω' e
   have fix : IsFixedByStabilizer (submoduleSize B.I) (hZImpl p (fun v => (toNNRealSubmodule v : ℤ)) (fun v => B.g (toNNRealSubmodule v) • z) 6) := fun g hg => by
     rw [appActGt (injectiveGtAlgebraicClosure hp)]
     exact congrArg (hZImpl p _ · 6) (funext fun v => label _ g hg)
-  rw [countableAlgebraicNumbers, iocIdentity (B := FamElimInrDepNilData.cardLeMul B.I) (T := submoduleSize B.I) rfl fix, FamElimInrDepNilData.existsCharZeroIsAlgClosed, FamElimInrDepNilData.cardLeMul, one_smul]
+  rw [boxTranslateCombination, iocIdentity (B := RenamedBlock.ofFinset B.I) (T := submoduleSize B.I) rfl fix, RenamedBlock.smulNegCoordinateFiltration, RenamedBlock.ofFinset, one_smul]
 end Shadow
 
 theorem distLeMulNNRealLe {K : Type} [Field K] {W : GaussianGeometry K} {Γ : Type} (Z : MixedSampleSpace → Γ) (u : W.M.F) :

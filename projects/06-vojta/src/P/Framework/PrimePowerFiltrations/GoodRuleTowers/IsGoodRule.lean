@@ -15,8 +15,8 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p}
 
 abbrev PrimePowerFiltrationRule (W : ResidueGaussianGeometry p) (j : ℕ) : Type := (MixedSampleSpace → ZMod (p ^ j)) → W.M.F
 def truncEntropySum (W : ResidueGaussianGeometry p) (j : ℕ) : PrimePowerFiltrationRule W j := fun E => boxSum (Finset.range j) fun i => entropyFiltration W (lowDigits p i ∘ E)
-def spanRange_15 (W : ResidueGaussianGeometry p) (j : ℕ) (B : FamElimInrDepNilData) : PrimePowerFiltrationRule W j := fun E =>
-  boxSum (Finset.range j) fun i => entropyFiltration W (fun ω => (E ω).val / p ^ i) ⊞₂ B.existsCharZeroIsAlgClosed W
+def spanRange_15 (W : ResidueGaussianGeometry p) (j : ℕ) (B : RenamedBlock) : PrimePowerFiltrationRule W j := fun E =>
+  boxSum (Finset.range j) fun i => entropyFiltration W (fun ω => (E ω).val / p ^ i) ⊞₂ B.smulNegCoordinateFiltration W
 def digitFiltration (D : PrimeDigitModel W) (j : ℕ) (γ : ℕ → ℝ → ℝ≥0) : PrimePowerFiltrationRule W j := fun E =>
   boxSum (Finset.range j) fun i => D.weightedFiltration (γ i) (digitAt p i ∘ E)
 abbrev PrimePowerFiltrationRule.up {j : ℕ} (n : ℕ) (x : PrimePowerFiltrationRule W j) : PrimePowerFiltrationRule W n := fun E => x (lowDigits p j ∘ E)
@@ -49,19 +49,19 @@ omit [W.IsDense] in
 private theorem submoduleMatrixMatrix {j : ℕ} {E : MixedSampleSpace → ZMod (p ^ j)} (hE : IsUniformLocal E) : IsFixedByStabilizer E (truncEntropySum W j E) :=
   (submoduleMatrixIsClosed E).1.spanInProof fun _ _ => (submoduleMatrix_3 (hE.1.comp _)).mono (dependsOnGt _ E)
 
-theorem matrixSpanRange {j : ℕ} {B : FamElimInrDepNilData} {E : MixedSampleSpace → ZMod (p ^ j)} (hE : IsUniformLocal E) (hB : B.Is E) :
+theorem matrixSpanRange {j : ℕ} {B : RenamedBlock} {E : MixedSampleSpace → ZMod (p ^ j)} (hE : IsUniformLocal E) (hB : B.Is E) :
     L2Filtration.IsOpposite (truncEntropySum W j E) (spanRange_15 W j B E) ∧ (IsPolarToInvariants (truncEntropySum W j E) ∧ IsFixedByStabilizer E (truncEntropySum W j E)) ∧
       (IsPolarToInvariants (spanRange_15 W j B E) ∧ B.subringInProof_3 (spanRange_15 W j B E)) ∧
       (∀ γ : ℕ → ℝ → ℝ≥0, (∀ i, IsBoundedWeight p (γ i)) → L2Filtration.PairingsCancelOnSteps (truncEntropySum W j E) (spanRange_15 W j B E) (digitFiltration D j γ E)) ∧
-      ∀ y, B.subalgebraMvPolynomial W y → L2Filtration.PairingsCancelOnSteps (truncEntropySum W j E) (spanRange_15 W j B E) y := by
+      ∀ y, B.InvSmulStepsMemDisjointStepClosure W y → L2Filtration.PairingsCancelOnSteps (truncEntropySum W j E) (spanRange_15 W j B E) y := by
   have grImpl := fun i (hi : i ∈ Finset.range j) => matrixConditionSubmoduleMatrix_4 (W := W) hE hB (rangeIdentity_30 hi)
-    (polynomialIdentityEqZMod_2 (Finset.mem_range.1 hi).le) (congrArg (· ⊞₂ B.existsCharZeroIsAlgClosed W) (powEqZMod (Finset.mem_range.1 hi).le))
+    (polynomialIdentityEqZMod_2 (Finset.mem_range.1 hi).le) (congrArg (· ⊞₂ B.smulNegCoordinateFiltration W) (powEqZMod (Finset.mem_range.1 hi).le))
   obtain ⟨topInProof, topInProof_2, matrixCondition_13, comapBound⟩ := spanMatrixCondition (Finset.range j) (fun i hi => (grImpl i hi).1)
     (fun i hi k hk => by
       obtain ⟨topInProof, -, -, digit, neg, -⟩ := grImpl i hi
       have mem := fun s => zModMembership_3 hE (s := s) (evalIffSmul_6 topInProof) fun a ha => digit a ha _ (submoduleMatrix_3 (hE.1.comp _))
       rw [polynomialIdentityEqZMod_2 (Finset.mem_range.1 hk).le, powEqZMod (Finset.mem_range.1 hk).le]
-      exact ⟨mem _ (rangeIdentity_30 hk), IdealIndRenameBindData.box topInProof (mem _ Finset.sdiff_subset) neg⟩)
+      exact ⟨mem _ (rangeIdentity_30 hk), ConePairingsCancelAt.box topInProof (mem _ Finset.sdiff_subset) neg⟩)
     (fun i hi => (grImpl i hi).2.1) fun i hi => (grImpl i hi).2.2.1
   have valueEqZero_32 : L2Filtration.IsOpposite (truncEntropySum W j E) (spanRange_15 W j B E) := topInProof
   refine ⟨topInProof, ⟨topInProof_2, submoduleMatrixMatrix hE⟩, ⟨matrixCondition_13, (subringIsClosed B).1.spanInProof fun i _ => (subringIsClosed B).1.box _ ?_ _ B.subringTop.2⟩,
@@ -116,7 +116,7 @@ theorem matrixEqZMod_2 {j : ℕ} {L : MixedSampleSpace → ZMod (p ^ (j + 1))} (
     exact (polynomialIdentityIdentity_5 (Finset.mem_range.1 hi).le j.le_succ _).symm
 
 private theorem indicatorIdentityMemMatrix (D : PrimeDigitModel W) {j : ℕ} {E : MixedSampleSpace → ZMod (p ^ j)} (hE : IsUniformLocal E) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ γ, IsBoundedWeight p γ → ∀ i < j, D.weightedFiltration γ (digitAt p i ∘ E) ∈ 𝒦) ∧ ∀ x ∈ 𝒦, IsPolarToInvariants x :=
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ γ, IsBoundedWeight p γ → ∀ i < j, D.weightedFiltration γ (digitAt p i ∘ E) ∈ 𝒦) ∧ ∀ x ∈ 𝒦, IsPolarToInvariants x :=
   let ⟨𝒦, flat, mem, topInProof_2, _⟩ := D.flat (zModGt hE)
   ⟨𝒦, flat, fun γ hγ i hi => mem γ ⟨i, hi⟩ hγ, fun x hx => (topInProof_2 x hx).1⟩
 
@@ -177,8 +177,8 @@ theorem matrixLow {j n : ℕ} (h : j ≤ n) {E : MixedSampleSpace → ZMod (p ^ 
     have e : lowDigits p j ∘ E = lowDigits p j ∘ lowDigits p n ∘ E := funext fun ω => (polynomialIdentityIdentity_5 h n.le_succ _).symm
     rw [e] at hx hx' hn
     obtain ⟨B, hB⟩ := existsIndRangeIdentity hEImpl
-    have comapBound : ∀ {y : W.M.F}, IsFixedByStabilizer (lowDigits p n ∘ E) y → L2Filtration.PairingsCancelOnSteps (B.top W) (B.existsCharZeroIsAlgClosed W) y := fun hy =>
-      FamElimInrDepNilData.topInProof_3 (hy.on hB.ge)
+    have comapBound : ∀ {y : W.M.F}, IsFixedByStabilizer (lowDigits p n ∘ E) y → L2Filtration.PairingsCancelOnSteps (B.top W) (B.smulNegCoordinateFiltration W) y := fun hy =>
+      RenamedBlock.topInProof_3 (hy.on hB.ge)
     rw [(matrixEqZMod_2 hE).2, ← hB.top]
     exact leAntisymmLeOfLeOfEq (ih hEImpl hx hx' hn) B.topInProof B.topInProof (comapBound (hx.mono (dependsOnGt _ _))) (comapBound (submoduleMatrixMatrix hEImpl))
       (comapBound (hx'.mono (dependsOnGt _ _))) (comapBound (submoduleMatrixMatrix hEImpl))
@@ -427,7 +427,7 @@ theorem matrixIdentity_57 {L} (hL : IsUniformLocal L) : conePairing (lowDigitExt
   have comapBoundZeroLeOneLe := (comapBound _ ((eqvRefl.eqv.aevalEqU hL).on hB.ge)).2 (by rw [hB.top, matrixIdentity, mass L hL, e₁, e₂, add_zero])
   rw [boxMidIdentityEq]
   exact (matrixCondition_5 topInProof ⟨(hG.eqvReflInd h).isCentered L hL, fix.monoSubsetUnionLeft hL.1⟩ ⟨topInProof_2, on.monoSubsetUnionLeft⟩ ((eqvRefl.isCentered L hL).smul b)
-    ((topInProof.sEqStep _).2 (IdealIndRenameBindData.smul ((topInProof.sEqStep _).1 comapBoundZeroLeOneLe) b)) a).1
+    ((topInProof.sEqStep _).2 (ConePairingsCancelAt.smul ((topInProof.sEqStep _).1 comapBoundZeroLeOneLe) b)) a).1
 theorem subalgebraMatrixMatrix : IsCenteredEquivariant (offWindowHighDigits D η l j) := subalgebraMatrix_6
 theorem matrixInProof_207 {L} (hL : IsUniformLocal L) : IsAsymptotic (truncEntropySum W (j + 1) L) (lowDigitExtension G L) (liftDigitFiltration D η l j 1 1 L) ∧
     IsAsymptotic (truncEntropySum W (j + 1) L) (G.up (j + 1) L) (liftDigitFiltration D η l j 1 0 L) := by

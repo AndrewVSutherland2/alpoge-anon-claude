@@ -41,7 +41,7 @@ theorem addLePow_92 {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEst
   have hx0 : (0 : ℝ) ≤ sc.T ^ (1 / 2000 : ℝ) := Real.rpow_nonneg hT0Impl _
   have memComplSingletonIff_6 : (2 : ℝ) ≤ (sc.T ^ (1 / 2000 : ℝ)) ^ (19 : ℕ) :=
     le_trans hx2 (le_self_pow₀ (by linarith) (by norm_num))
-  have memComplSingletonIff : 2 * sc.T ^ (1 / 2000 : ℝ) ≤ (sc.T ^ (1 / 2000 : ℝ)) ^ (20 : ℕ) := by
+  have argumentInProof_436 : 2 * sc.T ^ (1 / 2000 : ℝ) ≤ (sc.T ^ (1 / 2000 : ℝ)) ^ (20 : ℕ) := by
     have := mul_le_mul_of_nonneg_right memComplSingletonIff_6 hx0
     calc 2 * sc.T ^ (1 / 2000 : ℝ) ≤ (sc.T ^ (1 / 2000 : ℝ)) ^ (19 : ℕ) * sc.T ^ (1 / 2000 : ℝ) := this
       _ = (sc.T ^ (1 / 2000 : ℝ)) ^ (20 : ℕ) := by ring
@@ -121,7 +121,7 @@ theorem zModSetoid {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilter
     (hS : Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q : ℝ)) ≤ S)
     (hQ' : (elimInProof_9 : ℝ) * sc.T ^ 4 ≤ q')
     (hq : 3 ^ stepCount β r * ((stepCount β r : ℝ) + 1) * (elimInProof_9 : ℝ) * sc.T ^ 4 ≤ q₁')
-    (differentiableOnEqExp : Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q' : ℝ)) + Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q : ℝ)) ≤
+    (argumentInProof_397 : Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q' : ℝ)) + Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q : ℝ)) ≤
       sc.T ^ (1 / 100 : ℝ))
     (hnm : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) (v : SpecAlgebraicClosureCarrier)
     (hvImpl : ∀ u : ℤ, v = some u → |u| ≤ 2) :
@@ -136,7 +136,7 @@ theorem zModSetoid {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilter
   have h2 := FamilyOperations.smulInProof (interpDenominator β r : ℝ≥0) hy
   have h3 := ShiftedCoefficientFamilies.zModEvalIdentity (Φ := Φ × Fin (r + 1)) (r := stepCount β r) (Q := fun _ => q)
     (q := fun _ => q₁') (Q' := fun _ => q') (q' := fun _ => elimInProof_9) hscImpl v hvImpl (2 * r : ℝ≥0)
-    (by push_cast; linarith) _ _ h1 h2 hS (fun _ => hQ') (fun _ _ => hq) differentiableOnEqExp hnm
+    (by push_cast; linarith) _ _ h1 h2 hS (fun _ => hQ') (fun _ _ => hq) argumentInProof_397 hnm
   have h4 := FamilyOperations.actSmul h3 ((interpDenominator β r : ℝ≥0)⁻¹)
   unfold setoidInProof
   refine FamilyOperations.actInProof h4 ?_

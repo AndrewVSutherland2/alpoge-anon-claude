@@ -112,10 +112,10 @@ theorem logLeM_5 {m hi t : ℝ} (hm : 0 ≤ m) (hhi : 0 < hi) (h4 : 4 * hi ≤ t
     2 * m * hi ^ 2 * Real.log 2 / t ^ 2 ≤ m := by
   have ht : 0 < t := by linarith
   have hl : Real.log 2 < 1 := by linarith [Real.log_two_lt_d9]
-  have hAlgebraMapNeZero : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have argumentInProof_405 : 0 < Real.log 2 := Real.log_pos (by norm_num)
   rw [div_le_iff₀ (by positivity)]
   have expInProof_148 : 16 * hi ^ 2 ≤ t ^ 2 := by nlinarith
-  nlinarith [mul_nonneg hm (sq_nonneg hi), mul_nonneg (mul_nonneg hm (sq_nonneg hi)) hAlgebraMapNeZero.le]
+  nlinarith [mul_nonneg hm (sq_nonneg hi), mul_nonneg (mul_nonneg hm (sq_nonneg hi)) argumentInProof_405.le]
 
 theorem evalAddMonoidHomZModGt {Q : σ → ℕ} [∀ α, NeZero (Q α)] (X : MixedSampleSpace → Box Q) (hX : IsUniformLocal X) (α : σ) :
     IsUniformLocal fun o => X o α := by

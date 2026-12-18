@@ -113,7 +113,7 @@ theorem intermediateFieldIdentity_72 {θ : E.K} (hθ : IsIntegral (gen E.y) θ) 
     rfl
   rw [← Module.Basis.equivFun_apply, hv', LinearEquiv.apply_symm_apply]
 
-theorem algOfSize_49 (hG : ValuationCondition G) (hS : PairFilterLogUpdateCommData G) {θ : E.K} (hθ : IsIntegral (gen E.y) θ) {s : ℕ}
+theorem algOfSize_49 (hG : IsGrowthFunction G) (hS : PairFilterLogUpdateCommData G) {θ : E.K} (hθ : IsIntegral (gen E.y) θ) {s : ℕ}
     (hs1 : 1 ≤ s) (hτ : Fintype.card E.τ ≤ s) (hθs : AlgOfSize s E.y θ)
     (hdegImpl : (minpoly (gen E.y) θ).natDegree ≤ s) {x : E.K} (hx : x ∈ IntermediateField.adjoin (gen E.y) {θ})
     (hxs : AlgOfSize s E.y x) : AlgOfSize (G^[5] s) E.y (intermediateFieldAdjoin_20 E θ x) := by
@@ -121,13 +121,13 @@ theorem algOfSize_49 (hG : ValuationCondition G) (hS : PairFilterLogUpdateCommDa
   obtain ⟨⟨phiInProof_4, hR, -, -, -, hSp, -⟩, -⟩ := hS
   have hn : (IntermediateField.adjoin.powerBasis hθ).dim ≤ s := by
     rw [IntermediateField.adjoin.powerBasis_dim]; exact hdegImpl
-  have hsG : ∀ i j, i ≤ j → G^[i] s ≤ G^[j] s := fun i j hij => hG.powLeSize hij le_rfl
+  have hsG : ∀ i j, i ≤ j → G^[i] s ≤ G^[j] s := fun i j hij => hG.iterate_mono hij le_rfl
   have hpowImpl : ∀ j : ℕ, j ≤ s → AlgOfSize (G s) E.y (θ ^ j) := fun j hj => by
     have h := algOfSizeAeval hR E (w := fun _ : Unit => θ) (fun _ => hθs)
       (boundedDegree (boundedDegreeMvPolynomial_8 () j) hj)
     simpa using h
   have hPowEqAeval : ∀ i, AlgOfSize (G s) E.y (E.y i) := (phiInProof_4 E s θ θ hθs hθs).2.2.2.2.1
-  have hG1Impl : s ≤ G s := (hG.valuationStrictBound_2 s).le
+  have hG1Impl : s ≤ G s := (hG.lt_apply s).le
   have hcoefImpl : ∀ j : Fin (IntermediateField.adjoin.powerBasis hθ).dim, ∃ a : Fin (IntermediateField.adjoin.powerBasis hθ).dim → E.K, (∀ i, a i ∈ gen E.y ∧ AlgOfSize (G^[3] s) E.y (a i)) ∧
       x * θ ^ (j : ℕ) = ∑ i, a i * θ ^ (i : ℕ) := fun j => by
     have hxj : AlgOfSize (G^[2] s) E.y (x * θ ^ (j : ℕ)) :=
@@ -153,12 +153,12 @@ theorem algOfSize_49 (hG : ValuationCondition G) (hS : PairFilterLogUpdateCommDa
     rw [intermediateFieldEqPow_2]
     exact hxa j
   rw [htrImpl]
-  have h := algOfSizeMembership hR E (fun j : Fin (IntermediateField.adjoin.powerBasis hθ).dim => (ha j j).2) (hs1.trans (hG.bLePow 3 s))
+  have h := algOfSizeMembership hR E (fun j : Fin (IntermediateField.adjoin.powerBasis hθ).dim => (ha j j).2) (hs1.trans (hG.le_iterate 3 s))
   refine algOfSize h ?_
   rw [show G^[5] s = G (G^[4] s) from Function.iterate_succ_apply' G 4 s]
   refine hG.1 ?_
   rw [Fintype.card_fin]
-  exact hG.add_memInProof le_rfl (hn.trans (hG.bLePow 3 s))
+  exact hG.add_le_iterate_succ le_rfl (hn.trans (hG.le_iterate 3 s))
 
 end powerBasisInProof_3
 

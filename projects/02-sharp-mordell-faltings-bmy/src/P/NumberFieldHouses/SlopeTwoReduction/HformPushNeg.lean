@@ -30,7 +30,7 @@ theorem numberFieldNonneg (k Q : ℕ) (θ L : ℝ) (hk : 3 ≤ k) (hL : 1 ≤ L)
   have hr0 : 0 < r := by linarith
   have hIsIntegralEqTowerTop : K * θ ≤ r ^ 3 := by rw [← hr2Impl]; nlinarith
   have hq0Impl : (0 : ℝ) < q := by exact_mod_cast (show 0 < q by omega)
-  have differentiableOnEqExp : Real.log q ≤ 31 * r := by
+  have argumentInProof_397 : Real.log q ≤ 31 * r := by
     have e1 : Real.log q ≤ Real.log (2 * (K * θ) ^ 10) := Real.log_le_log hq0Impl realInProof_60
     have hMulEqLtOfLtOfLe_3 : 0 < K * θ := lt_of_lt_of_le (by positivity) (show K * θ ≥ K * s ^ 2 by
       exact mul_le_mul_of_nonneg_left hIcoMembership (by linarith)) |>.trans_le' (by positivity)
@@ -45,7 +45,7 @@ theorem numberFieldNonneg (k Q : ℕ) (θ L : ℝ) (hk : 3 ≤ k) (hL : 1 ≤ L)
   have hPowEqPowNonneg_22 : (620 : ℝ) * (k : ℝ) ^ 4 ≤ K := by rw [← hK1]; nlinarith [pow_nonneg (show (0 : ℝ) ≤ k by linarith) 4]
   have A : (Q : ℝ) * (20 * k ^ 4 * Real.log q) ≤ θ / 100 := by
     calc (Q : ℝ) * (20 * k ^ 4 * Real.log q) ≤ Q * (20 * k ^ 4 * (31 * r)) :=
-          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)) hQ
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)) hQ
       _ = (620 * (k : ℝ) ^ 4) * (Q * r) := by ring
       _ ≤ K * (Q * r) := mul_le_mul_of_nonneg_right hPowEqPowNonneg_22 (by positivity)
       _ = (Q * (100 * K)) * r / 100 := by ring
@@ -425,7 +425,7 @@ theorem hformPushNeg : ArithmeticFlatCondition_11 := by
         Real.log_le_log (by positivity) (by linarith)
       rw [Real.log_mul (by norm_num) (by positivity), show (8 : ℝ) = 2 ^ 3 by norm_num, Real.log_pow] at h8Impl
       have h2 : Real.log 2 ≤ 1 := (Real.log_two_lt_d9).le.trans (by norm_num)
-      have hAlgebraMapNeZero := Real.log_nonneg hd0Impl
+      have argumentInProof_405 := Real.log_nonneg hd0Impl
       push_cast at h8Impl
       linarith
     linarith

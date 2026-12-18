@@ -81,7 +81,7 @@ theorem mvPolynomialInProof_722 (hS : MvPolynomialInjectiveCondition) {k a k' Q 
   have one : ∀ {F : MvPolynomial (Option (σ ⊕ ν)) ℤ} {g : MvPolynomial (LeadInlCarrier σ ν φ) ℤ} {e : ℕ},
       CharZeroCondition k (3 * Q) J F → MonomialTotalDegreeCondition g e → k + e ≤ k' → CharZeroCondition k' Q J (rename .inl F * g) :=
     fun hF hg he => (two hF hg hg he he).1
-  have hMvPolynomialIdentity_94 : ∀ f, MonomialTotalDegreeCondition (subgroupEquivEval bi σ f) 1 := fun f => mvPolynomialInProof_596 _
+  have hMvPolynomialIdentity_94 : ∀ f, MonomialTotalDegreeCondition (biVariable bi σ f) 1 := fun f => mvPolynomialInProof_596 _
   refine ⟨one hD ((hMvPolynomialIdentity_94 none).mul (cardInProof_109 _)) (by omega), ?_⟩
   rintro (⟨f, w⟩ | ⟨f, i⟩)
   · exact one (hb f w) (((mvPolynomialInProof_596 _).mul (hMvPolynomialIdentity_94 none)).mul (cardInProof_109 _)) (by omega)
@@ -228,7 +228,7 @@ theorem clsAddBound : ArithmeticSubmoduleMatrixCondition_18 := by
   have z0 : ∀ o, z (.inl o) = x₀ o := congrFun z1Impl
   have em : ∀ T, eval z (optionEquivLeftEqZero σ ν T) = N * (∏ f, d f) * ∏ f ∈ T, u f := fun T => by
     simp only [optionEquivLeftEqZero, map_mul, map_prod, eval_X, z0, z2Impl, powMemAddSubmonoid, hNone_3]
-  have en : ∀ f, eval z (subgroupEquivEval bi σ f) = x (.inr (bi f)) := fun f => by rw [subgroupEquivEval, eval_X, z0, hNone_2]
+  have en : ∀ f, eval z (biVariable bi σ f) = x (.inr (bi f)) := fun f => by rw [biVariable, eval_X, z0, hNone_2]
   have eD : eval z (mvPolynomialInProof_238 k D bi) = eval x₀ (hom k D) * (x (.inr (bi none)) * (N * (∏ f, d f) * ∏ f, u f)) := by
     rw [mvPolynomialInProof_238, map_mul, map_mul, eval_rename, z1Impl, en, em]
   obtain ⟨hMvPolynomial_58, hMvPolynomial_50⟩ := mvPolynomialInProof_722 hS (a := n * k) (k' := realInProof_132) bi NumberFieldIsCMCondition (by omega) (castNonnegDivNonneg sD (by omega))

@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SubHI
-import P.GaloisGaussianGeometry.BaseGeometryExistence.ComapEqBot9
+import P.GaloisGaussianGeometry.BaseGeometryExistence.InfComapSmulOneBotEqBot
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.HasSumLogMulPadicValInt
 
 @[expose] public section
@@ -64,7 +64,7 @@ private theorem grpOverEqInf {J : Type} (s : Finset J) (t : J → Matrix κ ι �
 theorem grpOverEqSubmoduleSystem {J : Type} [Fintype J] (S : J → A.M.Sub ι) :
     A.realize ℓ (SubmoduleSystem.Sub.pi S : A.M.Sub (ι × J)) = SubmoduleSystem.Sub.pi fun j => A.realize ℓ (S j) := by
   have h := grpOverEqInf ℓ Finset.univ (fun j => matrixInProof_76 ℤ fun i : ι => (i, j)) S
-  simp only [castRingHomTransposeEq, ← productSubmodulesEqUniv] at h
+  simp only [castRingHomTransposeEq, ← pi_eq_inf_comap_columns] at h
   rw [h, inf_eq_right]
   exact fun x hx => aevalMemSubmodule_3.2 fun p => aevalMemSubmodule_3.1 (stepLeN ℓ (S p.2) (submoduleSystemIff.1 hx p.2)) p.1
 open Classical in
@@ -211,9 +211,9 @@ theorem redEqSupportMonomial (U : ι → A.M.Sub Unit) : A.red P (BinaryForms.pi
 theorem redEqSubmoduleSystem {J : Type} [Fintype J] (S : J → A.M.Sub ι) :
     A.red P (SubmoduleSystem.Sub.pi S : A.M.Sub (ι × J)) = SubmoduleSystem.Sub.pi fun j => A.red P (S j) := by
   classical
-  rw [productSubmodulesEqUniv fun j => A.red P (S j)]
+  rw [pi_eq_inf_comap_columns fun j => A.red P (S j)]
   refine le_antisymm (Finset.le_inf fun j hj => ?_) (univLeB _ _ (matrixEqOne_32 _ ι J) fun j => ?_)
-  · rw [← castRingHomTransposeEq, productSubmodulesEqUniv]
+  · rw [← castRingHomTransposeEq, pi_eq_inf_comap_columns]
     exact comapIff_3.1 (redBound_2 P (comapIff_3.2 (castRingHomTransposeEq ℚ _ ▸ Finset.inf_le hj)))
   · rw [← transposeIdentity_2]
     exact redBound_2 P (transposeIdentity_2 ℚ _ ▸ matrixLeProductSubmodules S j)

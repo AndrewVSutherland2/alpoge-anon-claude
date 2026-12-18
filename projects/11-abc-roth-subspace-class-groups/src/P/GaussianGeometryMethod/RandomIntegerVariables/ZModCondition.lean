@@ -16,17 +16,17 @@ variable {σ τ : Type} [Fintype σ] [Fintype τ]
 def measureInProof_12 (Z : σ → submoduleInProof_63) : Measure (σ → ℤ) := productUniformMeasure.map fun ω α => Z α ω
 
 def LocMeasureCondition_4 (Z : σ → submoduleInProof_63) (z : σ → ℝ) (π : ℝ) : Prop :=
-  (∀ α, Loc (Z α)) ∧ fderivEqAdd (measureInProof_12 Z) (Measure.pi fun α => measureInProof_4 (z α)) ≤ π
+  (∀ α, Loc (Z α)) ∧ tvDist (measureInProof_12 Z) (Measure.pi fun α => measureInProof_4 (z α)) ≤ π
 
-def PosCardLeCardVectorData (X : submoduleInProof_63) (x π : ℝ) : Prop := Loc X ∧ fderivEqAdd (productUniformMeasure.map X) (measureInProof_4 x) ≤ π
+def PosCardLeCardVectorData (X : submoduleInProof_63) (x π : ℝ) : Prop := Loc X ∧ tvDist (productUniformMeasure.map X) (measureInProof_4 x) ≤ π
 
 def ExplicitBoundsCondition (Z Z' : σ → submoduleInProof_63) (π : ℝ) : Prop :=
   eventProbability (fun ω => ∃ α, Z α ω ≠ Z' α ω) ≤ π
 
 def MeasureMeasureCondition (Z : σ → submoduleInProof_63) (Q : σ → ℕ) (π : ℝ) : Prop :=
-  fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (Q α : ℤ)) (Measure.pi fun α => measureInProof_6 (Q α : ℤ)) ≤ π
+  tvDist (productUniformMeasure.map fun ω α => Z α ω % (Q α : ℤ)) (Measure.pi fun α => measureInProof_6 (Q α : ℤ)) ≤ π
 
-def submoduleInProof_91 (g : subgroupEquiv) (Z : σ → submoduleInProof_63) : σ → submoduleInProof_63 := fun α => moveVar g (Z α)
+def submoduleInProof_91 (g : mixedRenamingGroup) (Z : σ → submoduleInProof_63) : σ → submoduleInProof_63 := fun α => moveVar g (Z α)
 
 def submoduleInProof_131 [DecidableEq σ] (Z : σ → submoduleInProof_63) (α γ : σ) (β χ : ℤ) : σ → submoduleInProof_63 :=
   Function.update Z α fun ω => β * Z α ω + χ * Z γ ω

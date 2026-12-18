@@ -81,7 +81,7 @@ theorem isDiscreteValuationRingExists_4 (hn : 0 < X.n) {m : ℕ} (hm : 0 < m) {g
   intro O b hO hb hi
   have isDiscreteValuationRingComap_4 := isDiscreteValuationRingInProof_4 X hn hO
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible O
-  have hValueNeZero : (π : X.K) ≠ 0 := fun h0 => hπ.ne_zero (Subtype.ext h0)
+  have argumentInProof_428 : (π : X.K) ≠ 0 := fun h0 => hπ.ne_zero (Subtype.ext h0)
   have hq : ∀ q : ℚ, algebraMap ℚ X.K q ∈ O := hO.1
   obtain ⟨w, hw⟩ := h O isDiscreteValuationRingComap_4 (algebraMapMemO_6 X hq) π hπ
   rw [matrixIdentity_1084] at hw
@@ -90,7 +90,7 @@ theorem isDiscreteValuationRingExists_4 (hn : 0 < X.n) {m : ℕ} (hm : 0 < m) {g
     rw [h0, map_zero, zero_pow hm.ne'] at hw
     apply hg
     have h1 : g * (π : X.K) ^ (m - m ⌈/⌉ finInf X B O) = 0 := (Valuation.zero_iff _).1 (le_antisymm hw zero_le)
-    exact (mul_eq_zero.1 h1).resolve_right (pow_ne_zero _ hValueNeZero)
+    exact (mul_eq_zero.1 h1).resolve_right (pow_ne_zero _ argumentInProof_428)
   by_cases hμ : (∀ q : ℚ, algebraMap ℚ X.K q ∈ O) → ∃ b, AevalCondition X O b ∧ subalgebraMvPolynomial X B O b
   · rw [finInfEqOne X B hμ, ceilDiv_one, Nat.sub_self, pow_zero, mul_one] at hw
     have hunit : ∀ l, IsUnit (if IsUnit (w l) then w l else w l + 1) := by
@@ -120,7 +120,7 @@ theorem isDiscreteValuationRingExists_4 (hn : 0 < X.n) {m : ℕ} (hm : 0 < m) {g
   · rw [finInfEqZero_2 X B hμ, ceilDiv_zero, Nat.sub_zero, map_mul, map_pow] at hw
     obtain ⟨u, hu, hle⟩ := integralIdentityNeValuation O (fun j => X.D j) hq hO.2.1 X.basis hπ (fun l => (w l).2) hJImpl
     refine ⟨u, hu, ?_, fun hoff => ((not_imp.1 hμ).2 ⟨b, ⟨hq, hb, hi⟩, hoff⟩).elim⟩
-    have hValuationEqZeroLtIff_4 : 0 < O.valuation (π : X.K) ^ m := zero_lt_iff.2 (pow_ne_zero _ ((Valuation.ne_zero_iff _).2 hValueNeZero))
+    have hValuationEqZeroLtIff_4 : 0 < O.valuation (π : X.K) ^ m := zero_lt_iff.2 (pow_ne_zero _ ((Valuation.ne_zero_iff _).2 argumentInProof_428))
     have hvu : O.valuation (integralIdentity (fun j => X.D j) u) ≠ 0 := (Valuation.ne_zero_iff _).2 hu
     rw [pow_zero, one_mul, ← O.valuation_le_one_iff, map_div₀, map_pow]
     refine (div_le_one₀ (zero_lt_iff.2 (pow_ne_zero _ hvu))).2 ((mul_le_mul_iff_left₀ hValuationEqZeroLtIff_4).1 ?_)

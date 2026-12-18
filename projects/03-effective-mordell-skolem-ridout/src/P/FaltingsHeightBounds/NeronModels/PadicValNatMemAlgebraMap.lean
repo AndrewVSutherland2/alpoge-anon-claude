@@ -48,7 +48,7 @@ theorem padicValNatMemAlgebraMap (hloc : CharZeroPrimeCondition)
   rcases eq_or_ne x 0 with rfl | hx0
   · rw [map_zero, mul_zero]; exact zero_mem _
   have hinj := algebraicIndependent_iff_injective_aeval.mp hu
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl; rw [map_zero] at hπ; exact WithZero.exp_ne_zero hπ.symm
   have hDvdNegIdentity : w.valuation L π < 1 := by
     rw [hπ, ← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
@@ -68,7 +68,7 @@ theorem padicValNatMemAlgebraMap (hloc : CharZeroPrimeCondition)
       _ ≤ v.valuation K z * 1 := mul_le_mul_right h1 _
       _ = v.valuation K z := mul_one _
   have hValuationDistinct_11 : v.valuation K (algebraMap L K π) ≠ 0 :=
-    (Valuation.ne_zero_iff _).mpr ((map_ne_zero _).mpr hValueNeZero)
+    (Valuation.ne_zero_iff _).mpr ((map_ne_zero _).mpr argumentInProof_428)
   obtain ⟨n, hn⟩ : ∃ n : ℤ, v.valuation K (algebraMap L K π) = WithZero.exp n :=
     ⟨_, (WithZero.exp_log hValuationDistinct_11).symm⟩
   have hn0Impl : n < 0 := by
@@ -129,7 +129,7 @@ theorem padicValNatMemAlgebraMap (hloc : CharZeroPrimeCondition)
         omega
   have hValuationEqBy_7 : (l : K) ∈ O := by
     rw [← map_natCast (algebraMap L K), hOL]; exact valuationInProof_86.le
-  have key := padicValNatMemO hloc u w π O hl valuationInProof_86 hu hfin hδ hG hOL hValueNeZero hDvdNegIdentity hrank D hD x hx0
+  have key := padicValNatMemO hloc u w π O hl valuationInProof_86 hu hfin hδ hG hOL argumentInProof_428 hDvdNegIdentity hrank D hD x hx0
   have hle : (if δ < l then 0 else 2 * padicValNat l δ.factorial + 2) ≤
       2 * padicValNat l δ.factorial + 2 := by split_ifs <;> omega
   have e : (l : K) ^ (2 * padicValNat l δ.factorial + 2) * D x =

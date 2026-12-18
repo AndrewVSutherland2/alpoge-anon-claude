@@ -3,6 +3,6 @@ import P.ArithmeticHyperbolicity.PluriformHeightBounds.Frames2
 
 namespace Arithmetic.BombieriLang
 
-theorem framesInProof_4 : FramesImpl := V.CharZeroCondition.dualContractionCoordinateCompare V.DerivationCharZeroTheory.dualCondition V.DerivationCharZeroTheory.arithmeticInProof_78 Set.univ V.evalDistinctElim
+theorem framesInProof_4 : FramesImpl := V.CharZeroCondition.dualContractionCoordinateCompare V.DerivationCharZeroTheory.dualCondition V.DerivationCharZeroTheory.arithmeticInProof_78 Set.univ V.matrixDetNumberFieldCondition_univ
 
 end Arithmetic.BombieriLang

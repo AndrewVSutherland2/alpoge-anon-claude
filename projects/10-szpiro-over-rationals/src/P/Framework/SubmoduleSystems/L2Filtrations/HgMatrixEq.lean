@@ -17,7 +17,7 @@ variable {g : Matrix (Fin 2) (Fin 2) K}
 theorem iSupMonoInfLeInfRightLe {𝔟 limInProof_3 : SaturatedFamily M} (h : 𝔟 ≤ limInProof_3) (g : Matrix (Fin 2) (Fin 2) K) (c : TopIntSmulSubData M) :
     𝔟.subInProof_12 g c ≤ limInProof_3.subInProof_12 g c :=
   iSup_mono fun _ => inf_le_inf_right _
-    (sup_le_sup_right (monoIdentity _ (inf_le_inf_right _ (SaturatedFamily.supportMemIdeal_mono h g _))) _)
+    (sup_le_sup_right (monoIdentity _ (inf_le_inf_right _ (SaturatedFamily.truncComap_mono h g _))) _)
 
 theorem constIdentity_5 (hg : g.det ≠ 0) (c : TopIntSmulSubData M) (S : M.Sub Unit) : (SaturatedFamily.const S).subInProof_12 g c = c.subInProof_27 Unit S := by
   refine FiniteMassSubmoduleSystem.aEqB_4 ?_ (by rw [swapIdentityEq hg, SaturatedFamily.constIdentity_3, c.topIntMatrixEq])
@@ -62,8 +62,8 @@ theorem hzEq_2 (hg : g.det ≠ 0) (𝔟 : SaturatedFamily M) {c c' : TopIntSmulS
     𝔟.subInProof_12 g c' = 𝔟.subInProof_12 g c :=
   hzSwapIdentityEq (m := 0) (by simp [hz]) (by simp [hz']) hg 𝔟
 
-theorem submonoidEndAevalIffEq (hg : g.det ≠ 0) (𝔟 : SaturatedFamily M) {c : TopIntSmulSubData M} (hz : c.z = 0) : 𝔟.subInProof_12 g c = 𝔟.fiber (onePointMatrix g) := by
-  have hp : onePointMatrix g ≠ 0 := fun h => hg (by
+theorem submonoidEndAevalIffEq (hg : g.det ≠ 0) (𝔟 : SaturatedFamily M) {c : TopIntSmulSubData M} (hz : c.z = 0) : 𝔟.subInProof_12 g c = 𝔟.fiber (firstRowKernelVector g) := by
+  have hp : firstRowKernelVector g ≠ 0 := fun h => hg (by
     have h₀ : g 0 0 = 0 := congrArg Prod.snd h
     have h₁ : g 0 1 = 0 := neg_eq_zero.1 (congrArg Prod.fst h)
     simp [Matrix.det_fin_two, h₀, h₁])
@@ -100,7 +100,7 @@ private theorem existsNeZeroLog_2 {τ : Matrix (Fin 2) (Fin 2) K} (h : τ 0 1 = 
     (𝔟 : SaturatedFamily M) (z : M.F) {R : ℕ} (j : Fin (2 * R + 1)) : 𝔟.oneLeValuation (τ * g) z R j ≤ 𝔟.oneLeValuation g z R j := by
   have mono := 𝔟.monotoneGtComap (g := τ * g) (by simp [hτ, hg]) (2 * R + 1)
   refine sup_le (comapIff.2 ?_) le_sup_right
-  rw [inf_comm, SaturatedFamily.supportMemIdeal, CompleteRankLattice.infLeInfLeftRelBoundEq mono.directed_le]
+  rw [inf_comm, SaturatedFamily.truncComap, CompleteRankLattice.infLeInfLeftRelBoundEq mono.directed_le]
   refine iSup_le fun e₀ x' hx' => ?_
   obtain ⟨e, he, he₀⟩ : ∃ e, 2 * R + 1 ≤ e ∧ e₀ ≤ e := ⟨_, le_max_left _ _, le_max_right _ _⟩
   obtain ⟨y, hy, rfl⟩ := mono he₀ hx'.2
@@ -115,7 +115,7 @@ private theorem existsNeZeroLog_2 {τ : Matrix (Fin 2) (Fin 2) K} (h : τ 0 1 = 
     rw [arithmeticActionEqCastLE he, stepIdentity_25 z (m := R - i + if i < j then 1 else 0)
       (by simp [apply_ite (Int.cast (R := ℝ))])] at this
     exact (Fin.ext hk : k = i.castLE he) ▸ this
-  have supportMemIdeal : arithmeticAction M.W (trunc K (2 * R + 1) e) (arithmeticAction M.W (symPowMatrix τ e) y) ∈ (𝔟.supportMemIdeal g (2 * R + 1)).1 :=
+  have supportMemIdeal : arithmeticAction M.W (trunc K (2 * R + 1) e) (arithmeticAction M.W (symPowMatrix τ e) y) ∈ (𝔟.truncComap g (2 * R + 1)).1 :=
     le_iSup (fun e => ((𝔟.b e).comap (symPowMatrix g e)).map (trunc K (2 * R + 1) e)) e
       ⟨_, by rwa [SetLike.mem_coe, submoduleSystemIffArithmeticAction, arithmeticActionIdentity_4, ← matrixIdentity_16], rfl⟩
   rw [submoduleSystemIffArithmeticAction, iffIffSub_3, arithmeticActionIdentity_23, arithmeticActionEqCastLE he]

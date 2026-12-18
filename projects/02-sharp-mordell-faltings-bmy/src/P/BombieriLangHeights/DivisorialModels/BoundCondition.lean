@@ -4,7 +4,7 @@ namespace Arithmetic.MilnorWood.TupleHeightInequality
 open Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives
 
 structure BallEtaleSizedIteratesData (G : ℕ → ℕ) : Prop where
-  good : ValuationCondition G
+  good : IsGrowthFunction G
   pole : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_12
   dual : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5
   ext : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3
@@ -17,14 +17,14 @@ structure BallEtaleSizedIteratesData (G : ℕ → ℕ) : Prop where
   lift : CharZeroMvPolynomialCondition_5
   etale : MvPolynomialSpecialisesCondition
   count : PairForm.PairNumberFieldCondition
-  bGt : ChainLiftValidData G^[99 ^ 0] SizeCalculus.ModelCondition
-  hcardToFinset : ChainLiftValidData G^[99 ^ 0] CharZeroAlgebraicIndependent
-  finiteDimensionalIffFg : ChainLiftValidData G^[99 ^ 0] SizeCalculus.FamAlgebraicIndependentCondition
-  generator : ChainLiftValidData G^[99 ^ 0] IsHomogeneousGenCondition_2
-  isTranscendenceBasisInProof : ChainLiftValidData G^[99 ^ 0] AppSubMatrixDistribSMulData
-  intermediateFieldAlgebraicNumbers : ChainLiftValidData G^[99 ^ 0] DerivationIntermediateFieldCondition
-  isAlgebraicAdjoin : ChainLiftValidData (jump G)^[99 ^ 0] HeightTransferImpl.IsAlgClosedValuationSubringCondition
-  model : ChainLiftValidData (jump G)^[99 ^ 0] CharZeroIntermediateFieldCondition_4.IsAlgClosedValuationSubringCondition_2
+  bGt : HoldsAbove G^[99 ^ 0] SizeCalculus.ModelCondition
+  hcardToFinset : HoldsAbove G^[99 ^ 0] CharZeroAlgebraicIndependent
+  finiteDimensionalIffFg : HoldsAbove G^[99 ^ 0] SizeCalculus.FamAlgebraicIndependentCondition
+  generator : HoldsAbove G^[99 ^ 0] IsHomogeneousGenCondition_2
+  isTranscendenceBasisInProof : HoldsAbove G^[99 ^ 0] AppSubMatrixDistribSMulData
+  intermediateFieldAlgebraicNumbers : HoldsAbove G^[99 ^ 0] DerivationIntermediateFieldCondition
+  isAlgebraicAdjoin : HoldsAbove (jump G)^[99 ^ 0] HeightTransferImpl.IsAlgClosedValuationSubringCondition
+  model : HoldsAbove (jump G)^[99 ^ 0] CharZeroIntermediateFieldCondition_4.IsAlgClosedValuationSubringCondition_2
 
 structure BirationalData : Prop where
   liftCondition_59 : LiftCondition_146
@@ -68,7 +68,7 @@ structure BoundCondition : Prop where
 variable {G : ℕ → ℕ}
 
 theorem jumpInProof_17 (t : BallEtaleSizedIteratesData G) (p : BirationalData) (formsImpl : BasisDerivationCondition) :
-    ChainLiftValidData (jump (jump (jump (jump G))))^[99 ^ 1] FamAlgOfSizeCondition_3 := by
+    HoldsAbove (jump (jump (jump (jump G))))^[99 ^ 1] FamAlgOfSizeCondition_3 := by
   have h₀ := t.good
   have h₁ := h₀.jumpImpl
   have h₂ := h₁.jumpImpl
@@ -95,21 +95,21 @@ theorem jumpInProof_17 (t : BallEtaleSizedIteratesData G) (p : BirationalData) (
   exact h₄.liftInProof_3 0 fun _ h => p.liftCondition_199 formsImpl (p.power (p.liftCondition_62 t.generatorInProof t.dual t.ext)) _ _ h
     (((l₂.next h₂).next h₃).at h₄ 0) (((((fs.next h₀).next h₁).next h₂).next h₃).at h₄ 0) (sh.at h₄ 0)
 
-theorem jumpGt_4 (t : BallEtaleSizedIteratesData G) (p : BirationalData) (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {G₀ H : ℕ → ℕ} (h₀ : ValuationCondition H)
-    (hLe_70 : ∀ b, G₀ b ≤ H b) (le : ∀ b, G b ≤ H b) (small : ChainLiftValidData H^[99 ^ 1] FamAlgOfSizeCondition_3) :
-    (DivisorialModels.PairMvPolynomialCondition G₀ → ChainLiftValidData (jump (jump H))^[99 ^ 1] (ArithmeticCondition_3 NumberFieldFinrankCondition_157)) ∧
-      (LogCondition_18 G₀ → ChainLiftValidData (jump (jump H))^[99 ^ 1] (ArithmeticCondition_3 fun d _ => NumberFieldInjectiveCondition_5 d)) := by
+theorem jumpGt_4 (t : BallEtaleSizedIteratesData G) (p : BirationalData) (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {G₀ H : ℕ → ℕ} (h₀ : IsGrowthFunction H)
+    (hLe_70 : ∀ b, G₀ b ≤ H b) (le : ∀ b, G b ≤ H b) (small : HoldsAbove H^[99 ^ 1] FamAlgOfSizeCondition_3) :
+    (DivisorialModels.PairMvPolynomialCondition G₀ → HoldsAbove (jump (jump H))^[99 ^ 1] (ArithmeticCondition_3 NumberFieldFinrankCondition_157)) ∧
+      (LogCondition_18 G₀ → HoldsAbove (jump (jump H))^[99 ^ 1] (ArithmeticCondition_3 fun d _ => NumberFieldInjectiveCondition_5 d)) := by
   have h₁ := h₀.jumpImpl
-  have bGt : ChainLiftValidData H^[99 ^ 0] SizeCalculus.ModelCondition := fun _ h => t.bGt _ fun b => (le b).trans (h b)
+  have bGt : HoldsAbove H^[99 ^ 0] SizeCalculus.ModelCondition := fun _ h => t.bGt _ fun b => (le b).trans (h b)
   have elimMono := p.generatorInProof_6 t.count argumentInProof_160 G₀ _ _ (fun b => (hLe_70 b).trans (h₀.factorialBound_2 (Nat.zero_le 1) b))
     (h₀.liftInProof_6 1 (h₀.powLeJump (by norm_num))) (bGt.at h₀ 1) (small.at h₀ 1)
   have de := p.algebraicIndependentGtIdeal t.lift t.etale t.dual t.ext _ h₁ ((bGt.next h₀).at h₁ 0)
   exact ⟨fun v => h₁.jumpImpl.liftInProof_3 0 fun _ h => p.points argumentInProof_160 p.birationalInProof_13 _ _ _ h₁ h de (elimMono.1 v),
     fun v => h₁.jumpImpl.liftInProof_3 0 fun _ h => p.goodRegFilter argumentInProof_160 p.birationalInProof_13 _ _ _ h₁ h de (elimMono.2 v)⟩
 
-theorem jumpInProof_27 (s : BoundCondition) (stepBoundInProof_2 : SuperellipticBounds.NumberFieldInjectiveCondition_2) (lower : SuperellipticBounds.NumberFieldInjectiveCondition_4) (h₀ : ValuationCondition G)
-    (evalIdentity_4 : ChainLiftValidData G^[99 ^ 1] (ArithmeticCondition_3 NumberFieldFinrankCondition_157)) : ChainLiftValidData (jump G) (ArithmeticCondition_3 ArithmeticCondition_179) := by
-  have up : ∀ {P Q} (i : ℕ), LiftCondition_210 P Q → ChainLiftValidData G^[99 ^ i] (ArithmeticCondition_3 P) → ChainLiftValidData G^[99 ^ (i + 1)] (ArithmeticCondition_3 Q) :=
+theorem jumpInProof_27 (s : BoundCondition) (stepBoundInProof_2 : SuperellipticBounds.NumberFieldInjectiveCondition_2) (lower : SuperellipticBounds.NumberFieldInjectiveCondition_4) (h₀ : IsGrowthFunction G)
+    (evalIdentity_4 : HoldsAbove G^[99 ^ 1] (ArithmeticCondition_3 NumberFieldFinrankCondition_157)) : HoldsAbove (jump G) (ArithmeticCondition_3 ArithmeticCondition_179) := by
+  have up : ∀ {P Q} (i : ℕ), LiftCondition_210 P Q → HoldsAbove G^[99 ^ i] (ArithmeticCondition_3 P) → HoldsAbove G^[99 ^ (i + 1)] (ArithmeticCondition_3 Q) :=
     fun i y f => h₀.liftInProof_3 i fun _ h => y _ _ h (f.at h₀ i le_rfl)
   have detMatrix := up 1 s.divisors evalIdentity_4
   have argumentInProof_167 := up 3 s.generatorInProof_3 (up 2 s.complex detMatrix)

@@ -34,7 +34,7 @@ theorem mulIdentity_965 (u : Fin K.N → ℂ) : ad D.L ℂ (epImpl K *ᵥ u) * e
     have := mulIdentity_62 (AutomorphicForms.P.differentiableOnIdentity AutomorphicForms.P.mvPolynomialEqSum (mulIdentityMulVecMulVecEq K u)) (epImpl K)
     rwa [mulIdentity_431, Matrix.zero_mul] at this
   refine ⟨a, ?_⟩
-  rw [← mulIdentity_503, Matrix.mul_assoc, ← neg_neg (isKillingDistinct D.L ℂ * _), ← mulIdentity_13, Matrix.mul_neg, ← Matrix.mul_assoc, ← transpose_mul, a]
+  rw [← mulIdentity_503, Matrix.mul_assoc, ← neg_neg (killingMatrix D.L ℂ * _), ← mulIdentity_13, Matrix.mul_neg, ← Matrix.mul_assoc, ← transpose_mul, a]
   simp
 theorem mulIdentity_777 : inrLeValuation K t v * epImpl K = D.e2 (K.B *ᵥ v) * epImpl K ∧ K.A * etaleLamMvPolynomial_2 K t v = K.A * D.e2 (-(K.B *ᵥ v)) := by
   obtain ⟨a, b⟩ := mulIdentity_965 K ((2 : ℂ) • comapIffValuation K t v)
@@ -100,7 +100,7 @@ theorem rangeIdentity_8 (a : DifferentiableAtMatrixCondition (arithmeticEqMvPoly
   match_scalars
   · linear_combination I_mul_I
   · ring
-theorem mvPolynomialEqMul_16 : (mvPolynomialInProof_9 K t v)ᵀ * isKillingDistinct D.L ℂ = arithmeticEqMvPolynomial t v * (K.A * D.e2 (-(K.B *ᵥ v))) := by
+theorem mvPolynomialEqMul_16 : (mvPolynomialInProof_9 K t v)ᵀ * killingMatrix D.L ℂ = arithmeticEqMvPolynomial t v * (K.A * D.e2 (-(K.B *ᵥ v))) := by
   have := congrArg (· * D.e2 (-(K.B *ᵥ v))) ((canonicalHeightsIdentity_2 K auImpl (v := v)).1.isKillingDistinct (canonicalHeightsIdentity_2 K auImpl).2)
   simp only [mul_assoc, (canonicalHeightsIdentity_2 K auImpl).2, mul_one] at this
   simp only [mvPolynomialInProof_9, transpose_mul, transpose_transpose, Matrix.mul_assoc, this, mulIdentity_62 (mulIdentity_503 K)]
@@ -113,14 +113,14 @@ theorem linearMapIff {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ D.X) 
   have c := (GaloisActionOnPoints.UnivMemAnalyticAtTheory.sMemEval (RingHom.id ℂ) AutomorphicForms.P.mvPolynomialEqSum (AutomorphicForms.P.chartImpl ch auImpl hy).1 m (D.e2 (-D.co D.y₀ y) *ᵥ x)).1
   simp only [mulVec_mulVec _ (inrLeValuation K t _), mulVec_mulVec _ K.A, mulIdentity_777 K]
   rw [(K.bij.2 y hy).2.2] at i ⊢
-  refine ⟨⟨fun h => ⟨(K.Bᵀ * isKillingDistinct D.L ℂ) *ᵥ ((AutomorphicForms.P.E D y)⁻¹ * D.natDegreeNeEval_2 y) *ᵥ x, ?_⟩, fun ⟨u, h⟩ => ?_⟩, ?_⟩
+  refine ⟨⟨fun h => ⟨(K.Bᵀ * killingMatrix D.L ℂ) *ᵥ ((AutomorphicForms.P.E D y)⁻¹ * D.natDegreeNeEval_2 y) *ᵥ x, ?_⟩, fun ⟨u, h⟩ => ?_⟩, ?_⟩
   · rw [mulVec_mulVec, Matrix.mul_assoc, mulIdentity_542, mulVec_mulVec, mul_assoc, m.b, mulIdentity_62 (mul_nonsing_inv _ m.u), one_mul, h]
   · rw [← h, ← mulIdentity_431, ← Matrix.mul_assoc, mulVec_mulVec, mulIdentity_62 m.a]
   · rw [RingHom.coe_id, Function.id_comp, mulVec_mulVec x (AutomorphicForms.P.E D y), i, one_mulVec] at c
     rw [← c, ← mulVec_mulVec]
     exact ⟨fun h => by rw [← mulIdentity_485, ← mulVec_mulVec, h, mulVec_zero], fun h => by rw [← K.differentiableOnIdentity.2, ← mulVec_mulVec, h, mulVec_zero]⟩
 omit ch in
-theorem mvPolynomialEqSubring_2 (ofRealIdentity : GaloisActionOnPoints.ToRCondition) {τ : Fin K.N → MatrixMvPolynomialCondition D.n ℝ → ℂ} {γ : memPts D.n} (g : ArithmeticActionCondition_2 D.L D.y₀ γ) (i : ∀ b, ∀ x ∈ D.X, τ b (arithmeticAction γ x) = τ b x)
+theorem mvPolynomialEqSubring_2 (ofRealIdentity : GaloisActionOnPoints.ToRCondition) {τ : Fin K.N → MatrixMvPolynomialCondition D.n ℝ → ℂ} {γ : memPts D.n} (g : IsAut D.L D.y₀ γ) (i : ∀ b, ∀ x ∈ D.X, τ b (arithmeticAction γ x) = τ b x)
     (hvImpl : v ∈ K.Ω) (a : ∀ b, AnalyticAt ℂ (fun w => τ b (K.pt w)) v)
     (a' : ∀ b, AnalyticAt ℂ (fun w => τ b (K.pt w)) (K.cd (arithmeticAction γ (K.pt v)))) :
     mvPolynomialInProof_9 K (fun b w => τ b (K.pt w)) (K.cd (arithmeticAction γ (K.pt v))) = AutomorphicForms.adjoinEqA D γ * mvPolynomialInProof_9 K (fun b w => τ b (K.pt w)) v := by
@@ -128,8 +128,8 @@ theorem mvPolynomialEqSubring_2 (ofRealIdentity : GaloisActionOnPoints.ToRCondit
   obtain ⟨hy, ev⟩ := K.bij.1 v hvImpl
   have hy' := (powMemAddSubmonoid _ hy).1
   have u := mul_nonsing_inv _ z1Impl.1
-  have k : (mvPolynomialInProof_9 K (fun b w => τ b (K.pt w)) (K.cd (arithmeticAction γ (K.pt v))))ᵀ * isKillingDistinct D.L ℂ * AutomorphicForms.adjoinEqA D γ =
-      (mvPolynomialInProof_9 K (fun b w => τ b (K.pt w)) v)ᵀ * isKillingDistinct D.L ℂ := by
+  have k : (mvPolynomialInProof_9 K (fun b w => τ b (K.pt w)) (K.cd (arithmeticAction γ (K.pt v))))ᵀ * killingMatrix D.L ℂ * AutomorphicForms.adjoinEqA D γ =
+      (mvPolynomialInProof_9 K (fun b w => τ b (K.pt w)) v)ᵀ * killingMatrix D.L ℂ := by
     rw [mvPolynomialEqMul_16 K auImpl, mvPolynomialEqMul_16 K auImpl]
     refine Matrix.ext_iff_mulVec.2 fun x => funext fun b => ?_
     have c := ((ofRealIdentity D K _ z1Impl _ hy _ (powMemAddSubmonoid _ hy)).2.2.2 0 (τ b) ((GaloisActionOnPoints.UnivMemAnalyticAtTheory.analyticAtIff_2 K hy').2 (a' b))).2 x
@@ -144,7 +144,7 @@ theorem mvPolynomialEqSubring_2 (ofRealIdentity : GaloisActionOnPoints.ToRCondit
     exact c.symm
   replace k := k.trans (congrArg (_ * ·) (MvPolynomialIsHomogeneousCondition.isKillingDistinct z1Impl.2 u).symm)
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, ← transpose_mul] at k
-  have := congrArg (fun X : Matrix (Fin K.N) (Fin D.n) ℂ => X * ((AutomorphicForms.adjoinEqA D γ)⁻¹ * (isKillingDistinct D.L ℂ)⁻¹)) k
+  have := congrArg (fun X : Matrix (Fin K.N) (Fin D.n) ℂ => X * ((AutomorphicForms.adjoinEqA D γ)⁻¹ * (killingMatrix D.L ℂ)⁻¹)) k
   simp only [Matrix.mul_assoc, mulIdentity_62 u, one_mul, k1Impl, Matrix.mul_one] at this
   exact transpose_injective this
 

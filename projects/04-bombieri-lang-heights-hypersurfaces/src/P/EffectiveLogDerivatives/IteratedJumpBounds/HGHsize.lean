@@ -53,12 +53,12 @@ end EtaleCoordinates
 theorem hGHsize : EtaleCoordinatesValuationCondition := by
   intro G G' X g g₁ k J hG hg hg₁ hG' ⟨hsize, hLogIdentity_43, g', hg', toNatInProof_17, hswapInProof⟩
   have hJImpl : 0 ≤ J := (Nat.cast_nonneg _).trans toNatInProof_17.1
-  have h₁ : g₁ ≤ G^[k] g' := hg₁.trans (hG.powLeSize le_rfl hg')
+  have h₁ : g₁ ≤ G^[k] g' := hg₁.trans (hG.iterate_mono le_rfl hg')
   have h₂ : G (g' + g₁) ≤ G' g' := by
-    have hs : g' + g₁ ≤ G^[k + 1] g' := hG.add_memInProof (hG.bLePow k g') h₁
-    exact ((hG.powBoundInProof_4 hs).trans (hG.powLeSize (by omega) le_rfl)).trans (hG' g' hg')
+    have hs : g' + g₁ ≤ G^[k + 1] g' := hG.add_le_iterate_succ (hG.le_iterate k g') h₁
+    exact ((hG.powBoundInProof_4 hs).trans (hG.iterate_mono (by omega) le_rfl)).trans (hG' g' hg')
   have h₃ : G g₁ ≤ G' g :=
-    ((hG.powBoundInProof_4 hg₁).trans (hG.powLeSize (by omega) le_rfl)).trans (hG' g le_rfl)
+    ((hG.powBoundInProof_4 hg₁).trans (hG.iterate_mono (by omega) le_rfl)).trans (hG' g le_rfl)
   have h₄ : J / ((g' + g₁ : ℕ) + 1 : ℝ) ≤ J / (g' + 1 : ℝ) :=
     div_le_div_of_nonneg_left hJImpl (by positivity) (by push_cast; linarith [(Nat.cast_nonneg g₁ : (0 : ℝ) ≤ g₁)])
   refine ⟨X.sizeBound_2 hg hsize, X.mulLeMulOfNonnegRight_2 hg hJImpl hLogIdentity_43, g' + g₁, by omega, X.arithmeticInProof_80 h₂ toNatInProof_17,

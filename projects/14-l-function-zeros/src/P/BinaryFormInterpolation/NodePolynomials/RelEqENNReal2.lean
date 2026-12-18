@@ -3,7 +3,7 @@ module
 public import P.BinaryFormInterpolation.NodePolynomials.NodePolynomial
 public import P.BinaryFormInterpolation.NodePolynomials.MatrixEqCoeff
 public import P.BinaryFormInterpolation.NodePolynomials.CoeffIdentity
-public import P.GaloisGaussianGeometry.BaseGeometryExistence.ComapEqBot9
+public import P.GaloisGaussianGeometry.BaseGeometryExistence.InfComapSmulOneBotEqBot
 public import P.Framework.GaussianModels.StepRankIntegrals.DirectSumSubmodules
 
 @[expose] public section
@@ -103,7 +103,7 @@ theorem relEqENNReal_41 (ℓ : Nat.Primes) {b : ℕ} {J : A.M.Sub (Fin b)}
       at h1
     rw [← h1]
     exact le_self_add
-  have rEqZero : ∀ k : ℕ, (f ^ k).coeff 0 ≠ 0 := fun k => by
+  have argumentInProof_438 : ∀ k : ℕ, (f ^ k).coeff 0 ≠ 0 := fun k => by
     rw [coeff_zero_eq_eval_zero, eval_pow, ← coeff_zero_eq_eval_zero]
     exact pow_ne_zero _ hf
   have hpowImpl : ∀ k : ℕ, τ (f ^ k) = k * τ f := by
@@ -114,7 +114,7 @@ theorem relEqENNReal_41 (ℓ : Nat.Primes) {b : ℕ} {J : A.M.Sub (Fin b)}
       rw [h0, shortInProof_3 1 0 one_ne_zero (by simp)]
       simp
     | succ k ih =>
-      rw [pow_succ, hmul _ _ (rEqZero k), ih]
+      rw [pow_succ, hmul _ _ (argumentInProof_438 k), ih]
       push_cast
       ring
   have hbounds : ∀ k : ℕ, b ≤ k → 1 ≤ k →
@@ -122,11 +122,11 @@ theorem relEqENNReal_41 (ℓ : Nat.Primes) {b : ℕ} {J : A.M.Sub (Fin b)}
     intro k hbkImpl _
     obtain ⟨q, hq0Impl, hq⟩ := Poly.coeffIdentity_216 f hbkImpl
     have hc : f.coeff 0 ^ (k + 1 - b) ≠ 0 := pow_ne_zero _ hf
-    have hConstantCoeffEqZero_2 : q.coeff 0 ≠ 0 := by rw [hq0Impl]; exact pow_ne_zero _ hf
+    have argumentInProof_408 : q.coeff 0 ≠ 0 := by rw [hq0Impl]; exact pow_ne_zero _ hf
     have h1 : τ (f ^ k) = τ (C (f.coeff 0 ^ (k + 1 - b)) * q) := hcongrImpl _ _ hq
     rw [hpowImpl, hmul _ _ (by rw [coeff_C_zero]; exact hc),
       shortInProof_3 _ (k + 1 - b) hc (by rw [padicValIntIdentity_4 ℓ _])] at h1
-    have h2 := hupImpl q (b - 1) hConstantCoeffEqZero_2 (by rw [hq0Impl, padicValIntIdentity_4 ℓ _])
+    have h2 := hupImpl q (b - 1) argumentInProof_408 (by rw [hq0Impl, padicValIntIdentity_4 ℓ _])
     rw [h1]
     refine ⟨le_self_add, ?_⟩
     rw [Nat.cast_add, add_mul]

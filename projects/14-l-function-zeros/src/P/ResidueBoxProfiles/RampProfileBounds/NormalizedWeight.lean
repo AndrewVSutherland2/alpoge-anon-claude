@@ -27,7 +27,7 @@ theorem logLeAdd_20 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDat
     [DecidableEq Φ] {k₀ : ℤ} {Θ z lo U envInProof US zc : ℝ} {finiteIndexInProof_18 : Φ × Fin (r + 1) → MatrixInProof} {Q : ℕ} [NeZero Q],
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
     (∀ α j k, (finiteIndexInProof_18 α j k : ℝ) ≤ r * ((finiteIndexInProof_18 α j k : ℝ) - finiteIndexInProof_18 α (j + 1) k)) →
-    (∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.logbPrimeSmul r η k₀ α.2 j k) → (∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) →
+    (∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.rampMatrix r η k₀ α.2 j k) → (∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) →
     envInProof ≤ Real.log Q → Real.log Q ≤ US →
     ∀ J : ∀ α : Φ × Fin (r + 1), w.AtTopMeasureCondition sc Q ((finiteIndexInProof_18 α).of_applyInProof h η),
       ∃ labOfApply : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc Q (subalgebraEqTop h η β r finiteIndexInProof_18 x),

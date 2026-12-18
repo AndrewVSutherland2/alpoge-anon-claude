@@ -136,10 +136,10 @@ theorem powBoundInProof_589 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C →
         have hm1 : (m : ℝ) + 1 ≤ 2 * Θ := by linarith
         have := mul_le_mul hLe_51 hm1 (by positivity) hFrameIdentity_4
         linarith
-      have hAlgebraMapNeZero : 0 ≤ Real.log (3 * P) := Real.log_nonneg (by linarith)
+      have argumentInProof_405 : 0 ≤ Real.log (3 * P) := Real.log_nonneg (by linarith)
       have h2 : ((κ * (m + 1) : ℕ) : ℝ) * Real.log (3 * P)       ≤ 8 * Θ ^ 4 := by
         calc ((κ * (m + 1) : ℕ) : ℝ) * Real.log (3 * P) ≤ 2      * Θ ^ 2 * (4 * Θ ^ 2) :=
-              mul_le_mul hk hLogEqBy_188 hAlgebraMapNeZero (by positivity)
+              mul_le_mul hk hLogEqBy_188 argumentInProof_405 (by positivity)
           _ = 8 * Θ ^ 4 := by ring
       have h5 : Θ ^ 5 ≤ Θ ^ C := pow_le_pow_right₀ hOneStrictBound_2 submoduleMatrix_28
       have h8Impl : 8 * Θ ^ 4 ≤ Θ ^ 5 := by

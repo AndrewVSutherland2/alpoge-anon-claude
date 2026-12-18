@@ -46,12 +46,12 @@ theorem infinitePlaceDistinct_4 {L τ κ Λ : Type} [Field L] [CharZero L] [Fint
   classical
   have a0 : ∀ j k, Le j (T k g) g := fun j k => Le.subInProof_2 (xBound_2 k g)
   choose Q q1Impl q2Impl using fun c => subringInProof_18 ℚ L τ (Z c) (T 8 g) (w ∘ S) _ ⟨h.1, (add_le_add (le_of_add_le_left h.2.1) (c3Impl c)).trans
-    (cMFieldProperties 1 0 ((a0 0 0).add (a0 0 0))), fun l => lamGt_7 al h g1 lam (b2Impl c l).1 (b2Impl c l).2 (m0 c l)⟩ {o c}
+    (le_T_of_tower_bound 1 0 ((a0 0 0).add (a0 0 0))), fun l => lamGt_7 al h g1 lam (b2Impl c l).1 (b2Impl c l).2 (m0 c l)⟩ {o c}
       fun O a b => ⟨_, Finset.mem_singleton_self _, v c O a b⟩
   have d1 : Le 0 (T 39 g) (T 30 (T 8 g)) := Le.subInProof_2 (sumIffAeval le_rfl)
   generalize T 30 (T 8 g) = d at q1Impl d1
   choose t ht using fun c => aevalIdentity_97 (q1Impl c (o c)) fun l => ev w (fun l => (lam l : L)) (n c l) / ev w (fun l => (lam l : L)) (m c l)
-  have d2 : Le 3 (T 39 g) ((d + 1) ^ g) := (d1.add Le.ackBound).pow (a0 _ _)
+  have d2 : Le 3 (T 39 g) ((d + 1) ^ g) := (d1.add Le.of_le_65536).pow (a0 _ _)
   have d3 := d1.mul (a0 _ _)
   obtain ⟨r, hr⟩ : ∃ r : MvPolynomial (κ ⊕ Λ) ℤ → MvPolynomial (κ ⊕ Λ ⊕ Σ c, Z c → Fin (d + 1)) ℤ, (∀ P, Bounded g P → Bounded g (r P)) ∧
       ∀ (Ω : Type) [Field Ω] (x : κ → Ω) mu P, ev x mu (r P) = ev x (mu ∘ inl) P :=
@@ -61,7 +61,7 @@ theorem infinitePlaceDistinct_4 {L τ κ Λ : Type} [Field L] [CharZero L] [Fint
         ev x (mu ∘ inl) (n c (o c)) / ev x (mu ∘ inl) (m c (o c)) * valuationLtIsAlgebraic (fun μ => mu (inr ⟨c, μ⟩))
           (fun l => ev x (mu ∘ inl) (n c l) / ev x (mu ∘ inl) (m c l)) = 1) := by
     have s : g + (1 + g * (d * g + d * g) + (d + 1) ^ g) + 1 ≤ T 46 g :=
-      cMFieldProperties 7 39 (((a0 _ _).add ((Le.add Le.ackBound ((a0 _ _).mul (d3.add d3))).add d2.mono)).add Le.ackBound)
+      le_T_of_tower_bound 7 39 (((a0 _ _).add ((Le.add Le.of_le_65536 ((a0 _ _).mul (d3.add d3))).add d2.mono)).add Le.of_le_65536)
     refine ⟨fun c => addBound_2 (o c) (fun μ => X (inr (inr ⟨c, μ⟩))) (fun l => r (n c l)) fun l => r (m c l), fun c => boundedDegree_14 s
       (boundedDegreeGt (υ := κ ⊕ Λ ⊕ Σ c, Z c → Fin (d + 1)) (d := d) (o := o c) (c := fun μ => inr (inr ⟨c, μ⟩))
         (fun l => hr.1 _ (b2Impl c l).1) (fun l => hr.1 _ (b2Impl c l).2) (c3Impl c)),
@@ -74,7 +74,7 @@ theorem infinitePlaceDistinct_4 {L τ κ Λ : Type} [Field L] [CharZero L] [Fint
         rw [Fintype.card_sum, Fintype.card_sigma]
         exact (add_le_add c1 ((Finset.sum_le_card_nsmul _ _ ((d + 1) ^ g) fun c _ => by
           simpa using Nat.pow_le_pow_right d.succ_pos (c3Impl c)).trans (Nat.mul_le_mul_right _ c2))).trans
-            (cMFieldProperties 5 39 ((a0 _ _).add ((a0 _ _).mul d2)))) (by
+            (le_T_of_tower_bound 5 39 ((a0 _ _).add ((a0 _ _).mul d2)))) (by
       rintro (_ | a | c)
       exacts [boundedDegree_14 (xBound_2 _ _) (hr.1 _ (b1Impl none)), boundedDegree_14 (xBound_2 _ _) (hr.1 _ (b1Impl (some a))), mvPolynomialInProof c]) (by
       rintro (_ | a | c) <;> simp only [optionEquivLeftEqAeval, Option.elim, elim_inl, elim_inr, hr.2]
@@ -88,7 +88,7 @@ theorem infinitePlaceDistinct_4 {L τ κ Λ : Type} [Field L] [CharZero L] [Fint
   have l : T 60 (T 46 g) ≤ T 107 g := sumIffAeval le_rfl
   have l' : T 60 (T 46 g) ≤ T 120 g := sumIffAeval le_rfl
   refine ⟨E, _, ‹_›, mu ∘ inl, (d + 1) ^ g * N, ⟨s1.trans l', s2.trans (Nat.cast_le.2 l'), N, s3Impl, s4Impl.trans l', fun i => cardGt _⟩,
-    by positivity, cMFieldProperties 1 107 ((Le.subInProof_2 (cMFieldProperties 3 39 d2)).mul (Le.subInProof_2 (s4Impl.trans l))),
+    by positivity, le_T_of_tower_bound 1 107 ((Le.subInProof_2 (le_T_of_tower_bound 3 39 d2)).mul (Le.subInProof_2 (s4Impl.trans l))),
     fun Ω _ j x e => (u Ω j x e).1.1, fun E' _ _ j x e z => ⟨fun i => z (exceptionalInProof_6 ((u E' j x e).2 i) l'), fun c i => ?_⟩⟩
   have := (k E' x (j ∘ mu) c i).1 ((u E' j x e).1.2 c)
   exact ⟨fun p b => cardLeLog p (fun μ => (up j (cardGt _)).2 p) b this (Nat.pow_le_pow_right d.succ_pos (c3Impl c)),
@@ -118,9 +118,9 @@ theorem ht (al : CharZeroFamCondition) (subringInProof_18 : CharZeroFamCondition
       ∀ {Ω : Type} [Field Ω] (x : κ → Ω) m β, ev x m (RelationTransGenCondition β) = ev (x ∘ S) m (of fun a i => pderiv (inl a) (u β i)).det ∧
         ev x m (JdImpl β) = ev (x ∘ S) m (∏ i, u β i) := by
     have t := (Fintype.card_fin _).trans_le (n1.trans subgroupNormSq)
-    exact ⟨fun β => rename (Sum.map S id) _, fun β => rename (Sum.map S id) _, fun β => ⟨boundedDegreeRename_4 (boundedDegree_14 (cMFieldProperties 3 0 ((a0 _ t).mul
-      ((Le.mul (Le.ackBound (a := 2)) (a0 _ le_rfl)).add (a0 _ t)))) (boundedDegreeCard_4 fun a i => (fromBlocksIdentity _ Unit G G _ 0).2.2.2.2.2.2.2.2.1 (c2 β i) _)) _,
-      boundedDegreeRename_4 (boundedDegree_14 (cMFieldProperties 1 0 ((a0 _ t).mul (a0 _ le_rfl))) (boundedDegreeCard_2 (c2 β)).2) _⟩, fun x m β => ⟨aevalIdentity_137 x m _ _ _, aevalIdentity_137 x m _ _ _⟩⟩
+    exact ⟨fun β => rename (Sum.map S id) _, fun β => rename (Sum.map S id) _, fun β => ⟨boundedDegreeRename_4 (boundedDegree_14 (le_T_of_tower_bound 3 0 ((a0 _ t).mul
+      ((Le.mul (Le.of_le_65536 (a := 2)) (a0 _ le_rfl)).add (a0 _ t)))) (boundedDegreeCard_4 fun a i => (boundedPolynomialClosure _ Unit G G _ 0).2.2.2.2.2.2.2.2.1 (c2 β i) _)) _,
+      boundedDegreeRename_4 (boundedDegree_14 (le_T_of_tower_bound 1 0 ((a0 _ t).mul (a0 _ le_rfl))) (boundedDegreeCard_2 (c2 β)).2) _⟩, fun x m β => ⟨aevalIdentity_137 x m _ _ _, aevalIdentity_137 x m _ _ _⟩⟩
   have a3 : ∀ j {a}, a ≤ G → Le j (T 3 G) a := fun j _ b => Le.subInProof_2 (b.trans (xBound_2 3 G))
   have t3Impl : ∀ j, Le j (T 3 G) (T 3 G) := fun j => Le.subInProof_2 le_rfl
   have e3Impl := (a3 0 (show e ≤ G by omega)).mul (t3Impl 0)
@@ -130,8 +130,8 @@ theorem ht (al : CharZeroFamCondition) (subringInProof_18 : CharZeroFamCondition
         (ev x m (JdImpl β) ≠ 0 → ev x (m ∘ inl) (p a i) ≠ 0 → ev x m (aevalLeMul a β i) ≠ 0) ∧ ∀ k, ev x m (matrixInProof_26 a β k) / ev x m (aevalLeMul a β i) =
           (ev x m (RelationTransGenCondition β) / ev x m (JdImpl β)) ^ e * aeval x (s a k) / (ev x (m ∘ inl) (p a i) / ev x (m ∘ inl) q) ^ e :=
     ⟨fun a β k => RelationTransGenCondition β ^ e * rename inl (s a k) * ρ q ^ e, fun a β i => JdImpl β ^ e * ρ (p a i) ^ e, fun a β k =>
-      boundedDegree_14 (cMFieldProperties 3 3 ((e3Impl.add (a3 _ subgroupNormSq)).add e3Impl.mono)) (boundedDegree_19 (boundedDegree_19 (boundedDegree_20 (j1Impl β).1 e) (boundedDegreeRename_4 ((bp a).2 k) _)) (boundedDegree_20 (r1 mulSumProdUnivTwo) e)),
-      fun a β i => boundedDegree_14 (cMFieldProperties 2 3 (e3Impl.add e3Impl)) (boundedDegree_19 (boundedDegree_20 (j1Impl β).2 e) (boundedDegree_20 (r1 ((bp a).1 i)) e)), fun x m a β i => by
+      boundedDegree_14 (le_T_of_tower_bound 3 3 ((e3Impl.add (a3 _ subgroupNormSq)).add e3Impl.mono)) (boundedDegree_19 (boundedDegree_19 (boundedDegree_20 (j1Impl β).1 e) (boundedDegreeRename_4 ((bp a).2 k) _)) (boundedDegree_20 (r1 mulSumProdUnivTwo) e)),
+      fun a β i => boundedDegree_14 (le_T_of_tower_bound 2 3 (e3Impl.add e3Impl)) (boundedDegree_19 (boundedDegree_20 (j1Impl β).2 e) (boundedDegree_20 (r1 ((bp a).1 i)) e)), fun x m a β i => by
         simp only [map_mul, map_pow, r2, renameEqAeval, div_pow]
         exact ⟨fun y z => mul_ne_zero (pow_ne_zero _ y) (pow_ne_zero _ z), fun k => natDegreeBound _ _ _ _ _⟩⟩
   have mvPowerSeriesDegree := fun β => (ofNatCond β).2.trans (congrArg₂ (· / ·) (j2Impl w _ β).1 (j2Impl w _ β).2).symm
@@ -146,7 +146,7 @@ theorem ht (al : CharZeroFamCondition) (subringInProof_18 : CharZeroFamCondition
   have cUImpl : card (Option U) ≤ G := le_of_add_le_left c1
   obtain ⟨subfieldInProof_4, f1, f2⟩ : ∃ subfieldInProof_4 : MvPolynomial (κ ⊕ Λ ⊕ Λ') ℤ, Bounded (T 8 G) subfieldInProof_4 ∧ ∀ {Ω : Type} [Field Ω] (x : κ → Ω) m, ev x m subfieldInProof_4 ≠ 0 ↔
       (ev x (m ∘ inl) (F none) ≠ 0 ∧ ev x (m ∘ inl) q ≠ 0) ∧ ∀ β, ev x m (RelationTransGenCondition β) ≠ 0 ∧ ev x m (JdImpl β) ≠ 0 :=
-    ⟨_, boundedDegree_14 (cMFieldProperties 3 3 (((t3Impl _).add (t3Impl _)).add ((a3 _ cUImpl).mul ((t3Impl _).add (t3Impl _)))))
+    ⟨_, boundedDegree_14 (le_T_of_tower_bound 3 3 (((t3Impl _).add (t3Impl _)).add ((a3 _ cUImpl).mul ((t3Impl _).add (t3Impl _)))))
       (boundedDegree_19 (boundedDegree_19 (r1 (bindEqAlgebraMap none)) (r1 mulSumProdUnivTwo)) (boundedDegreeCard_2 fun β => boundedDegree_19 (j1Impl β).1 (j1Impl β).2).2), fun x m => by
         simp only [map_mul, map_prod, r2, mul_ne_zero_iff, Finset.prod_ne_zero_iff, Finset.mem_univ, true_imp_iff]⟩
   obtain ⟨P0, p1, p2⟩ : ∃ P0 : (Σ a, Fin (r a)) → MvPolynomial (κ ⊕ Λ) ℤ, (∀ i, Bounded g (P0 i) ∧
@@ -161,14 +161,14 @@ theorem ht (al : CharZeroFamCondition) (subringInProof_18 : CharZeroFamCondition
     (Z := fun c => Option (Option U × Fin (l c.1.1.1))) S (Sum.elim lam mu) (fun a => a.elim subfieldInProof_4 fun a =>
       ρ (a.elim (fun a => F (some a)) P0)) (fun _ => none) (fun c z => z.elim (c.2.elim (matrixInProof_26 _ none (k₀ c.1)) dimForAllData) fun z => matrixInProof_26 _ z.1 z.2)
     (fun c z => z.elim (c.2.elim (aevalLeMul _ none c.1.1.2) hMvPolynomial_36) fun z => aevalLeMul _ z.1 c.1.1.2)
-    (famInProof_27 h (subgroupNormSq.trans (xBound_2 _ _))) (g1.trans (subgroupNormSq.trans (xBound_2 _ _))) (hContinuousAtEqCompContinuousOn.trans (cMFieldProperties 1 0 ((a0 _ le_rfl).add (a0 _ le_rfl)))) (by
+    (famInProof_27 h (subgroupNormSq.trans (xBound_2 _ _))) (g1.trans (subgroupNormSq.trans (xBound_2 _ _))) (hContinuousAtEqCompContinuousOn.trans (le_T_of_tower_bound 1 0 ((a0 _ le_rfl).add (a0 _ le_rfl)))) (by
       rw [Fintype.card_prod, Fintype.card_option, Fintype.card_prod, Fintype.card_fin, Fintype.card_bool]
-      refine cMFieldProperties 3 0 ((a0 _ ((Fintype.card_subtype_le _).trans ?_)).mul (((a0 _ (n1.trans subgroupNormSq)).mul Le.ackBound).add Le.ackBound))
+      refine le_T_of_tower_bound 3 0 ((a0 _ ((Fintype.card_subtype_le _).trans ?_)).mul (((a0 _ (n1.trans subgroupNormSq)).mul Le.of_le_65536).add Le.of_le_65536))
       simp only [Fintype.card_sigma, Fintype.card_fin, Finset.sum_add_distrib] at k ⊢
       omega) (fun c => by
       have := Finset.single_le_sum (f := fun a => r a + l a) (fun _ _ => Nat.zero_le _) (Finset.mem_univ c.1.1.1)
       rw [Fintype.card_option, Fintype.card_prod, Fintype.card_fin]
-      exact cMFieldProperties 2 0 (((a0 _ cUImpl).mul (a0 _ (by omega))).add Le.ackBound)) (by
+      exact le_T_of_tower_bound 2 0 (((a0 _ cUImpl).mul (a0 _ (by omega))).add Le.of_le_65536)) (by
       rintro (_ | a | i)
       exacts [f1, boundedDegree_14 (boxInProof le_rfl) (r1 (bindEqAlgebraMap (some a))), boundedDegree_14 (boxInProof le_rfl) (r1 (p1 i).1)]) (by
       rintro ⟨i, _ | b⟩ (_ | z) <;> simp only [Option.elim, t1, t2, y1Impl, and_self]) (by
@@ -245,7 +245,7 @@ theorem ht (al : CharZeroFamCondition) (subringInProof_18 : CharZeroFamCondition
   refine (ms E _ _ β _ _ (fun i => ev ξ (m ∘ inl) (p a i) / ev ξ (m ∘ inl) q) (fun k => aeval ξ (s a k)) (fun i => ξ i)
     (fun β => ev ξ m (RelationTransGenCondition β) / ev ξ m (JdImpl β)) (fun β i => ev (ξ ∘ S) m (u β i)) e N _ e0 inlInr_2 (Function.ne_iff.2 ⟨k, mvPolynomialInProof⟩)
     (fun β => ⟨J β, u0 β⟩) (fun P i => ?_) (fun P i => ?_) (fun P t => ?_) (algebraMapIdentity_5 E _ _ _ (T 130 G) m (ξ ∘ S) u H _ N'
-      (le_trans (b := G + G + (G + G)) (by omega) (cMFieldProperties 2 0 (((a0 _ le_rfl).add (a0 _ le_rfl)).add
+      (le_trans (b := G + G + (G + G)) (by omega) (le_T_of_tower_bound 2 0 (((a0 _ le_rfl).add (a0 _ le_rfl)).add
         ((a0 _ le_rfl).add (a0 _ le_rfl))))) lE (fun l => boxInProof ((argumentInProof_167 l).trans l1)) n0
       (boxInProof (n'.trans l1)) s1 (fun β i => boundedDegree_14 (xBound_2 _ _) (c2 β i)) H0 (fun i => powBoundInProof_8 _) (fun v => z (exceptionalInProof_6 v ((sumIffAeval le_rfl).trans wl))) _ _ (fun _ _ => rfl) fun β =>
         ⟨J β, (congrArg₂ (· / ·) (j2Impl ξ m β).1 (j2Impl ξ m β).2).trans (detIdentity_22 (ev (ξ ∘ S) m) _ _).symm⟩)).trans ?_
@@ -263,8 +263,8 @@ theorem ht (al : CharZeroFamCondition) (subringInProof_18 : CharZeroFamCondition
       rw [← x1]; exact (SetLike.ext_iff.1 o (ξ i)).2 (t ⟨i, b⟩))
     exact ⟨_, maxIdentity_7 P o (fun k => x2Impl (s a k)) (x2Impl η) b⟩
   have b1Impl := Finset.sum_le_card_nsmul Finset.univ _ H fun (i : β) _ => powBoundInProof_8 i
-  have b2Impl : T 30 (T 130 G) * T 2 (T 120 (T 8 G)) + 3 * N ≤ W g := (cMFieldProperties 2 161 (((Le.subInProof_2 (sumIffAeval le_rfl)).mul (Le.subInProof_2 (sumIffAeval l1))).add
-    (Le.mul Le.ackBound (Le.subInProof_2 (boxInProof (submoduleMatrix.trans l1)))))).trans wl
+  have b2Impl : T 30 (T 130 G) * T 2 (T 120 (T 8 G)) + 3 * N ≤ W g := (le_T_of_tower_bound 2 161 (((Le.subInProof_2 (sumIffAeval le_rfl)).mul (Le.subInProof_2 (sumIffAeval l1))).add
+    (Le.mul Le.of_le_65536 (Le.subInProof_2 (boxInProof (submoduleMatrix.trans l1)))))).trans wl
   rw [Finset.card_univ, Fintype.card_coe, nsmul_eq_mul] at b1Impl
   rw [max_eq_left (by positivity)]
   refine add_le_add_right (mul_le_mul_of_nonneg_left ?_ e.cast_nonneg) _

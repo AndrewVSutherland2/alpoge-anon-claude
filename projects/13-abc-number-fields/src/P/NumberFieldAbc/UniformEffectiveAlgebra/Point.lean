@@ -66,9 +66,9 @@ end NumberFieldPolynomialCondition_3
 
 open NumberFieldPolynomialCondition_3 in
 theorem aevalElim_4 : NumberFieldPolynomialCondition_3 := by
-  intro s F K _ _ _ W ϑ t hW ht hEvalDerivationEqZero
+  intro s F K _ _ _ W ϑ t hW ht argumentInProof_410
   set φ := aeval (R := F) (fun o : Option (Fin s) => o.elim ϑ t) with hφ
-  obtain ⟨V₀, hToRingHom, hDvdOfMulRightDvdIdentity, locInl⟩ := irreducibleEqZero_2 φ.toRingHom hW hEvalDerivationEqZero
+  obtain ⟨V₀, hToRingHom, hDvdOfMulRightDvdIdentity, locInl⟩ := irreducibleEqZero_2 φ.toRingHom hW argumentInProof_410
   obtain ⟨α, hα⟩ := MvPolynomial.ne_zero_iff.1 hToRingHom.ne_zero
   set V := C (V₀.coeff α)⁻¹ * V₀ with hVdef
   have hunit : IsUnit (C (V₀.coeff α)⁻¹ : MvPolynomial (Option (Fin s)) F) :=

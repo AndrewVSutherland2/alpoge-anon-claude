@@ -126,10 +126,10 @@ theorem matrixEqComap_3 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} 
   rw [← SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapIdentity (Matrix.nonsing_inv_mul _ hu) (Matrix.mul_nonsing_inv _ hu)]
 
 theorem resSubLeRes {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegree) (v : ZMod P) (q : ℕ) :
-    resSub_2 P 𝔟 v q ≤ (resInProof_4 P 𝔟).supportMemIdeal (toZeroMatrix (onePoint_9 P v)) q := by
+    resSub_2 P 𝔟 v q ≤ (resInProof_4 P 𝔟).truncComap (toZeroMatrix (onePoint_9 P v)) q := by
   refine iSup_le fun e => ?_
   rw [matrixEqComap_3]
-  unfold SaturatedFamily.supportMemIdeal
+  unfold SaturatedFamily.truncComap
   exact le_iSup_of_le e (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.monotoneSetoid _ ((resIdentity_11 P h).2.2.2 e)))
 
 theorem monotoneLe_4 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {ι : Type} [Fintype ι] {S T : M.Sub ι} (h : S ≤ T) :
@@ -170,7 +170,7 @@ theorem monotoneGtValuationIdentity {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFi
   refine monotone_nat_of_le_succ fun q => ?_
   have hsplit := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc (AlgebraicClosureZMod P) q (q + 1)) (resSub_2 P 𝔟 v (q + 1))
   rw [resSubIdentity_2] at hsplit
-  have hJImpl := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc (AlgebraicClosureZMod P) q (q + 1)) ((resInProof_4 P 𝔟).supportMemIdeal (toZeroMatrix (onePoint_9 P v)) (q + 1))
+  have hJImpl := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc (AlgebraicClosureZMod P) q (q + 1)) ((resInProof_4 P 𝔟).truncComap (toZeroMatrix (onePoint_9 P v)) (q + 1))
   rw [(resInProof_4 P 𝔟).truncIdentity hg (Nat.le_succ q), (resInProof_4 P 𝔟).mulIdentity_17 hg, (resInProof_4 P 𝔟).mulIdentity_17 hg,
     (resIdentity_11 P h).2.1] at hJImpl
   have hk := monotoneLe_4 (inf_le_inf_right (SubmoduleSystem.Sub.comap (trunc (AlgebraicClosureZMod P) q (q + 1)) ⊥) (resSubLeRes P h v (q + 1)))

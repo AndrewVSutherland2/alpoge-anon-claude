@@ -31,13 +31,13 @@ end Values
 section Bounds
 variable {G G' : ℕ → ℕ}
 
-private theorem powBoundInProof_49 (hG : ValuationCondition G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
+private theorem powBoundInProof_49 (hG : IsGrowthFunction G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
 
-private theorem mulLePow_3 (hG : ValuationCondition G) (b : ℕ) : b ≤ G b := by
+private theorem mulLePow_3 (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b := by
   nlinarith [powBoundInProof_49 hG b]
 
-private theorem powBoundInProof_6 (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
+private theorem powBoundInProof_6 (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
     G^[i] b ≤ G^[j] b' := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   calc G^[i] b ≤ G^[i] b' := hG.1.iterate i hb
@@ -48,7 +48,7 @@ private theorem powBoundInProof_185 (hL : Lift G G') {k b b' : ℕ} (hk : k ≤ 
     G^[k] b ≤ G' b' :=
   (powBoundInProof_6 hL.1 hk hb).trans (hL.2 b')
 
-private theorem addLeMax_3 (hG : ValuationCondition G) {x y i b : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+private theorem addLeMax_3 (hG : IsGrowthFunction G) {x y i b : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x + y ≤ G^[i + 1] b ∧ x * y ≤ G^[i + 1] b ∧ 6 * x ≤ G^[i + 1] b := by
   have h := powBoundInProof_49 hG (G^[i] b)
   have hxy := Nat.mul_le_mul hx hy
@@ -149,7 +149,7 @@ private theorem tLeAdd {t K s₁ s₂ a b g J : ℝ} (hK : 0 ≤ K) (hJImpl : 1 
 
 end Arithmetic
 
-private theorem mvPolynomialDistinct_11 {G : ℕ → ℕ} (hG : ValuationCondition G) (gate : SizedCardCondition G) (g : ℕ) (X : FieldCharZeroCharZeroContractionData)
+private theorem mvPolynomialDistinct_11 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (gate : SizedCardCondition G) (g : ℕ) (X : FieldCharZeroCharZeroContractionData)
     {τ γ ι : Type} [Fintype τ] [Fintype γ] [Fintype ι] (y : τ → X.K) (c : γ → X.K) (w : ι → X.K)
     (hS : SizedImpl g X y c w) (B : Type) [Fintype B] (ξ : B → Fin X.s → X.K) (hB : card B ≤ g)
     (hξ : ∀ β i, AlgOfSize g y (ξ β i)) (hj : ∀ β, matrixDet_2 X.D (ξ β) ≠ 0) :

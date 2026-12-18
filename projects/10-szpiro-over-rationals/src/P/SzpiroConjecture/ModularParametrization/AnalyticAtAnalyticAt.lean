@@ -64,9 +64,9 @@ private lemma HasSumMvPowerSeriesCondition_2.mul {f g : ℂ → ℂ} {s t : ℂ�
         coeff kl.1 s * q ^ kl.1 * (coeff kl.2 t * q ^ kl.2) := by
     funext n
     rw [coeff_mul, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun kl existsDenCast => ?_
-    rw [Finset.HasAntidiagonal.mem_antidiagonal] at existsDenCast
-    rw [← existsDenCast, pow_add]
+    refine Finset.sum_congr rfl fun kl argumentInProof_398 => ?_
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at argumentInProof_398
+    rw [← argumentInProof_398, pow_add]
     ring
   rw [e, Pi.mul_apply, ← h1.tsum_eq, ← h2.tsum_eq,
     tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm n1 n2Impl]
@@ -343,14 +343,14 @@ private lemma filterUpwardsEqOrNeEq : ∀ᶠ z in 𝓝 (0 : ℂ), corollariesInP
 end Derivative
 
 theorem analyticAtAnalyticAt_3 : WeierstrassCurvePeriodPairCondition_14 := by
-  intro W L hW φ g hConstantCoeffEqZero hg
+  intro W L hW φ g argumentInProof_407 hg
   have sg : HasSumMvPowerSeriesCondition_2 g φ := hg
   have hAnalyticAtIdentity_5 : AnalyticAt ℂ g 0 := sg.analyticAtInProof_7
   have hg0 : g 0 = 0 := by
     have hs := hasSum_single (f := fun n : ℕ => coeff n φ * (0 : ℂ) ^ n) 0
       (fun n hn => by simp [hn])
     rw [hg.self_of_nhds.unique hs]
-    simpa [coeff_zero_eq_constantCoeff_apply] using hConstantCoeffEqZero
+    simpa [coeff_zero_eq_constantCoeff_apply] using argumentInProof_407
   have hgt : Tendsto g (𝓝 0) (𝓝 0) := by
     simpa [hg0] using hAnalyticAtIdentity_5.continuousAt.tendsto
   set t := corollariesInProof_521 W L ∘ g
@@ -376,7 +376,7 @@ theorem analyticAtAnalyticAt_3 : WeierstrassCurvePeriodPairCondition_14 := by
       simp only [Pi.add_apply, Pi.mul_apply, Pi.pow_apply, t, w, Function.comp_apply]
       exact hq.symm
   · unfold ConstantCoeffPowerSeriesCondition
-    refine ⟨hConstantCoeffEqZero, ?_⟩
+    refine ⟨argumentInProof_407, ?_⟩
     have sU := (((((eventuallyOfForallGt_2 1).intermediateFieldGt ((eventuallyOfForallGt_2 W.a₁).mul st)).intermediateFieldGt
       ((eventuallyOfForallGt_2 W.a₂).mul (st.pow 2))).intermediateFieldGt
       (((eventuallyOfForallGt_2 2).mul (eventuallyOfForallGt_2 W.a₃)).mul equivPerm)).intermediateFieldGt

@@ -57,8 +57,8 @@ private lemma idealStrictBound {F : Type} [Field F] [NumberField F] (w : HeightO
 private lemma oneLeVAdd_2 {F : Type} [Field F] [NumberField F] (w : HeightOneSpectrum (𝓞 F))
     {x : F} (hx : x ≠ 0) (h : w.valuation F x < 1) : 1 ≤ vAdd w x := by
   have hx0 : w.valuation F x ≠ 0 := by simpa using hx
-  have differentiableOnEqExp := (WithZero.log_lt_log hx0 one_ne_zero).mpr h
-  rw [WithZero.log_one] at differentiableOnEqExp
+  have argumentInProof_397 := (WithZero.log_lt_log hx0 one_ne_zero).mpr h
+  rw [WithZero.log_one] at argumentInProof_397
   simp only [vAdd]
   omega
 
@@ -69,8 +69,8 @@ private lemma vAddLeFinrank_2 {F : Type} [Field F] [NumberField F]
     simp
   have hx0 : w.valuation F (p : F) ≠ 0 := by simpa using hp.ne_zero
   have hx1 : w.valuation F (p : F) ≤ 1 := hvalImpl ▸ w.intValuation_le_one _
-  have differentiableOnEqExp := (WithZero.log_le_log hx0 one_ne_zero).mpr hx1
-  rw [WithZero.log_one] at differentiableOnEqExp
+  have argumentInProof_397 := (WithZero.log_le_log hx0 one_ne_zero).mpr hx1
+  rw [WithZero.log_one] at argumentInProof_397
   obtain ⟨k, hk⟩ : ∃ k : ℕ, vAdd w (p : F) = k :=
     ⟨(vAdd w (p : F)).toNat, (Int.toNat_of_nonneg (by simp only [vAdd]; omega)).symm⟩
   have hxk : w.valuation F (p : F) = WithZero.exp (-(k : ℤ)) := by

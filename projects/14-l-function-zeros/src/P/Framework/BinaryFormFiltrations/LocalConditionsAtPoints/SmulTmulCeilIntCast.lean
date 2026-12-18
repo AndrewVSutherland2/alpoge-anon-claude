@@ -90,9 +90,9 @@ theorem labMembership_2 {e : ℕ} (v : Fin k) {u : Fin e → M.W} {w} (hw : w �
     u j ∈ lab D v (D.R v - (j : ℕ)) := by
   by_contra hj
   obtain ⟨φ, sumSubtypeAddSumSubtype_2, hφ⟩ := Submodule.exists_dual_map_eq_bot_of_notMem hj inferInstance
-  have hConstantCoeffEqZero : ∀ y ∈ lab D v (D.R v - (j : ℕ)), φ y = 0 := fun y hy => by
+  have argumentInProof_407 : ∀ y ∈ lab D v (D.R v - (j : ℕ)), φ y = 0 := fun y hy => by
     simpa [hφ] using Submodule.mem_map_of_mem (f := φ) hy
-  have hO := aevalIdentityMemOnePoint_4 (antitoneLab v) hConstantCoeffEqZero hw
+  have hO := aevalIdentityMemOnePoint_4 (antitoneLab v) argumentInProof_407 hw
   obtain ⟨q, -, realInProof_31⟩ := evalNePow D.R (injectiveInProof_23 hg) v
   have hcoImpl := congrArg (co φ) h
   rw [monomialIdentity, LinearMap.map_smul, realInProof_31, map_mul, map_pow, subEqAevalIdentity, smul_eq_mul] at hcoImpl

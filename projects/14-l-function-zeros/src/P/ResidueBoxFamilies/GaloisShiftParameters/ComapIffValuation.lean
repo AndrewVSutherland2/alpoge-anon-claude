@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.GaloisShiftParameters.AppIdentity
 public import P.ResidueBoxFamilies.GaloisShiftParameters.ResGtBMembership
 public import P.ResidueBoxFamilies.GaloisShiftParameters.ExpBound2
 public import P.ResidueBoxFamilies.GaloisShiftParameters.MaxBoundValuePos
-public import P.ResidueBoxFamilies.GaloisShiftParameters.NumberFieldLogHeightCondition
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ShiftParameterBounds
 public import P.ResidueBoxFamilies.GaloisShiftParameters.ExpBound3
 
 @[expose] public section
@@ -108,7 +108,7 @@ theorem logLeSc (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Intermediat
   refine ⟨c, hBoundedDegreeIdentity_3, fun B => ?_⟩
   obtain ⟨x₁, hx₁⟩ := hx B
   refine ⟨x₁, fun x hxx η hOneBound_22 hLe_52 n hn1 hnx N M f hN hM hMulEqOneLeCast hIcoInclusion w hw sc h hs q _ hq1Impl hq2Impl => ?_⟩
-  have K : LogbRpowAddTheory.NumberFieldLogHeightCondition A a aQ c₀ c countableAlgebraicNumbers subringInProof_20 B (max (intermediateFieldAdjoin_9 w₀ ϖ) (intermediateFieldAdjoin_6 w₀ ϖ)) (intermediateFieldAdjoin_6 w₀ ϖ)
+  have K : LogbRpowAddTheory.ShiftParameterBounds A a aQ c₀ c countableAlgebraicNumbers subringInProof_20 B (max (intermediateFieldAdjoin_9 w₀ ϖ) (intermediateFieldAdjoin_6 w₀ ϖ)) (intermediateFieldAdjoin_6 w₀ ϖ)
       (Fintype.card (L ≃ₐ[ℚ] L)) (Fintype.card w₀.D) (galInProof_2 A x) x := hx₁ x hxx
   have hx2 : (2 : ℝ) ≤ x := K.two
   have hx1 : (1 : ℝ) ≤ x := by linarith

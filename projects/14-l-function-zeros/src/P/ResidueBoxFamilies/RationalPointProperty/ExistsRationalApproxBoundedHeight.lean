@@ -21,7 +21,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 set_option maxHeartbeats 800000 in
 theorem exists_rational_approx_bounded_height (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∀ CsImpl cs : ℕ, ∃ C : ℕ, ∀ InrInlCondition : ℕ, ∃ c : ℕ, ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData)
-    (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N], ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R,
+    (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ) [NeZero N], ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R,
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), InjectiveMatrixCondition CsImpl 𝓔 N → (R : ℝ) ≤ toNNRealInProof_12 h * Θ ^ InrInlCondition →
       RationalPointInProof (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) (Θ ^ (InrInlCondition + C))
         (C * toNNRealInProof_12 h * m ^ 2 * (κ * (m + 1) * (Real.log N + C * m + C * Real.log (κ * m))) + sc.T ^ c)
@@ -29,7 +29,7 @@ theorem exists_rational_approx_bounded_height (hH : ZeroFreeHalfPlane.NeZeroMeas
   obtain ⟨subringMvPolynomial_2, hByIdentity_182, hf⟩ := ClassesPropDecidableTheory.logBound_395
   obtain ⟨LinearIndependentEvalCondition, hMPos_6, hu⟩ := RampProfiles.HsoneDivLtDivOfPosRightTheory.unpairPairLeAevalMembership
   refine ⟨0, fun ce _ CsImpl _ => ⟨⌈subringMvPolynomial_2⌉₊ + 18 * ⌈LinearIndependentEvalCondition⌉₊ + CsImpl + 20, fun InrInlCondition => ⟨InrInlCondition + 1300, ?_⟩⟩⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ hS 𝓔 toNatInProof_18 hR
+  intro B x w sc h η ε Θ m κ kl argumentInProof_413 N R _ hS 𝓔 toNatInProof_18 hR
   have subfieldInvFun : ((⌈subringMvPolynomial_2⌉₊ + 18 * ⌈LinearIndependentEvalCondition⌉₊ + CsImpl + 20 : ℕ) : ℝ) = (⌈subringMvPolynomial_2⌉₊ : ℝ) + 18 * (⌈LinearIndependentEvalCondition⌉₊ : ℝ) + CsImpl + 20 := by
     push_cast; ring
   have hValueNonneg_105 : subringMvPolynomial_2 ≤ (⌈subringMvPolynomial_2⌉₊ : ℝ) := Nat.le_ceil subringMvPolynomial_2
@@ -184,7 +184,7 @@ theorem exists_rational_approx_bounded_height (hH : ZeroFreeHalfPlane.NeZeroMeas
       ((le_mul_of_one_le_left (by positivity) hh1Impl).trans
         (le_mul_of_one_le_left (mul_nonneg listHeightLog.le (by positivity)) (by norm_num)))
   have hfl : ∀ v : ProjectiveLineCones.SpecAlgebraicClosureCarrier, RationalPointInProof (famInProof (w := w) m v (matrixInProof_47 𝓔 N)) subringInProof_27 SizedSubringUnivDescPochhammerClass aevalMembership ∧
-      submoduleInProof_46 (famInProof (w := w) m v (matrixInProof_47 𝓔 N)) ≤ m * σ := by
+      uniformRadius (famInProof (w := w) m v (matrixInProof_47 𝓔 N)) ≤ m * σ := by
     intro v
     rw [hNeZeroIffExists_14, hLogInProof_20, hAevalMembership_3]
     refine hf w hAddLeFoldl v (matrixInProof_47 𝓔 N) σ hσ1 hPowEqLeSelfPow_27 hcard ?_ ?_

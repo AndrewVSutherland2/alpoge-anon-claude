@@ -108,7 +108,7 @@ end TrivialClassFunction
 open TrivialClassFunction
 
 theorem expEqDedekindZeta [IsGalois K L] {s : ℂ} (hs : 1 < s.re) :
-    Complex.exp (artinLSeries_6 (fun _ : Gal(L/K) => (1 : ℂ)) s) = dedekindZeta K s := by
+    Complex.exp (logArtinLSeries (fun _ : Gal(L/K) => (1 : ℂ)) s) = dedekindZeta K s := by
   have hS := summableInProof (fun _ : Gal(L/K) => (1 : ℂ)) hs
   have hinImpl : ∀ v : HeightOneSpectrum (𝓞 K),
       ∑' j : ℕ, idealAbsNorm_4 (fun _ : Gal(L/K) => (1 : ℂ)) s (v, j) =
@@ -122,7 +122,7 @@ theorem expEqDedekindZeta [IsGalois K L] {s : ℂ} (hs : 1 < s.re) :
       invFun := fun P => ⟨P.1, P.2.1, P.2.2⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
-  rw [artinLSeries_6, hS.tsum_prod' (fun v => hS.prod_factor v), tsum_congr hinImpl,
+  rw [logArtinLSeries, hS.tsum_prod' (fun v => hS.prod_factor v), tsum_congr hinImpl,
     ← ZeroFreeHalfPlane.expEqDedekindZeta_2 K hs,
     ← e.tsum_eq (fun P => -Complex.log (1 - (Ideal.absNorm P.1 : ℂ) ^ (-s)))]
   rfl

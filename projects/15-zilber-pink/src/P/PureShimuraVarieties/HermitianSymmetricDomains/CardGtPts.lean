@@ -24,7 +24,7 @@ theorem traceEqSum_2 [IsTotallyReal F] : ∃ ρ : (F →ₐ[ℚ] ℂ) → F →+
     simp only [Complex.ofReal_sum, ComplexEmbedding.IsReal.coe_embedding_apply, Complex.ofReal_ratCast]
     exact trace_eq_sum_embeddings ℂ (K := ℚ) (L := F) (x := x))⟩
 theorem LtImpl.mvPolynomialEqAeval [IsTotallyReal F] (h : LtImpl L ε P) (l : SubalgebraMatrixCondition_2 L' L P) {ι : Matrix (Fin m) (Fin n) ℚ} (e : P * mvPolynomialInProof_5 F ι = ε)
-    {y : MatrixMvPolynomialCondition n ℝ} (p : y ∈ pts L) : mvPolynomialInProof_5 ℝ ι *ᵥ y ∈ pts L' := by
+    {y : MatrixMvPolynomialCondition n ℝ} (p : y ∈ periodPoints L) : mvPolynomialInProof_5 ℝ ι *ᵥ y ∈ periodPoints L' := by
   obtain ⟨ρ, hρ⟩ := traceEqSum_2 (F := F)
   have key : ∀ f : F →+* ℝ, P.map f * ad L' ℝ (mvPolynomialInProof_5 ℝ ι *ᵥ y) = ad L ℝ y * P.map f := fun f => by
     have c : ε.map f ∈ TraceCompCommExtIffMulVecTheory.prodGt L ℝ := xMemProdGt fun x => by
@@ -34,22 +34,22 @@ theorem LtImpl.mvPolynomialEqAeval [IsTotallyReal F] (h : LtImpl L ε P) (l : Su
     induction s with
     | zero => simp
     | succ s ih => rw [pow_succ, ← Matrix.mul_assoc, ih, Matrix.mul_assoc, key, pow_succ, Matrix.mul_assoc]
-  have kl : isKillingDistinct L' ℝ = ∑ τ, (P.map (ρ τ))ᵀ * isKillingDistinct L ℝ * P.map (ρ τ) := Matrix.ext fun i j => by
+  have kl : killingMatrix L' ℝ = ∑ τ, (P.map (ρ τ))ᵀ * killingMatrix L ℝ * P.map (ρ τ) := Matrix.ext fun i j => by
     have := h.algebraMapMemV l (Pi.single i 1) (Pi.single j 1)
     rw [singleIdentity_27, singleIdentity_27, mulVec_single_one, mulVec_single_one, mulVec_single_one, single_one_dotProduct] at this
-    rw [Matrix.sum_apply, show isKillingDistinct L' ℝ i j = ((isKillingDistinct L' ℚ).col j i : ℚ) from (Rat.cast_intCast _).symm, this, hρ]
+    rw [Matrix.sum_apply, show killingMatrix L' ℝ i j = ((killingMatrix L' ℚ).col j i : ℚ) from (Rat.cast_intCast _).symm, this, hρ]
     refine Finset.sum_congr rfl fun τ _ => ?_
     rw [Matrix.mul_assoc]
-    simp [mul_apply, mulVec, dotProduct, isKillingDistinct]
-  have d : (isKillingDistinct L' ℝ).det ≠ 0 := fun z => h.det l p ((Int.cast_det (isKillingDistinct L' ℤ)).symm.trans
-    (Int.cast_eq_zero.2 (Int.cast_eq_zero.1 ((Int.cast_det (R := ℝ) (isKillingDistinct L' ℤ)).trans z))))
+    simp [mul_apply, mulVec, dotProduct, killingMatrix]
+  have d : (killingMatrix L' ℝ).det ≠ 0 := fun z => h.det l p ((Int.cast_det (killingMatrix L' ℤ)).symm.trans
+    (Int.cast_eq_zero.2 (Int.cast_eq_zero.1 ((Int.cast_det (R := ℝ) (killingMatrix L' ℤ)).trans z))))
   have mulIdentity_23 : ∀ u, (∀ τ, P.map (ρ τ) *ᵥ u = 0) → u = 0 := fun u z => eq_zero_of_mulVec_eq_zero d (by
     rw [kl, sum_mulVec]
     exact Finset.sum_eq_zero fun τ _ => by rw [← mulVec_mulVec, z, mulVec_zero])
   refine ⟨ext_iff_mulVec.2 fun v => sub_eq_zero.1 (mulIdentity_23 _ fun τ => ?_), ?_⟩
   · rw [mulVec_sub, mulVec_mulVec, mulVec_mulVec, finrankEqSubmodule, p.1, Matrix.mul_neg, key, Matrix.neg_mul, sub_self]
-  have q : -(isKillingDistinct L' ℝ * (1 + (2 : ℝ) • ad L' ℝ (mvPolynomialInProof_5 ℝ ι *ᵥ y) ^ 2)) =
-      ∑ τ, (P.map (ρ τ))ᴴ * -(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2)) * P.map (ρ τ) := by
+  have q : -(killingMatrix L' ℝ * (1 + (2 : ℝ) • ad L' ℝ (mvPolynomialInProof_5 ℝ ι *ᵥ y) ^ 2)) =
+      ∑ τ, (P.map (ρ τ))ᴴ * -(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2)) * P.map (ρ τ) := by
     rw [kl, Matrix.sum_mul, ← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun τ _ => ?_
     rw [conjTranspose_eq_transpose_of_trivial, Matrix.mul_neg, Matrix.neg_mul, Matrix.mul_assoc, Matrix.mul_add (P.map _),
@@ -98,7 +98,7 @@ theorem memConnectedComponentInMem_2 {D : Dt} (y0Impl : D.y₀ ≠ 0) (c : ∀ a
 theorem rangeEqIdeal [IsTotallyReal F] {D₀ : Dt} (s : W.IsStarProjectionCondition D₀) (j : FlipCondition D₀.n ℚ → F) (j1Impl : j 1 = 1)
     (aevalIdentity_62 : ∀ a ∈ W.TrdegOverCondition_2 D₀, ∀ b ∈ W.TrdegOverCondition_2 D₀, j (a + b) = j a + j b ∧ j (a * b) = j a * j b) :
     ∃ (D : Dt) (ι : Matrix (Fin D.n) (Fin D₀.n) ℚ) (X : ℕ) (ω : F →+* FlipCondition D.n ℚ), W.IsStarProjectionCondition D ∧ D.n ≤ D₀.n * finrank ℚ F ∧
-      W.PrimeMatrixCondition D₀ D ι 1 X ∧ X ≤ ((discr F).natAbs * (isKillingDistinct D₀.L ℤ).det.natAbs) ^ D.n ∧ Set.range ω = W.TrdegOverCondition_2 D ∧
+      W.PrimeMatrixCondition D₀ D ι 1 X ∧ X ≤ ((discr F).natAbs * (killingMatrix D₀.L ℤ).det.natAbs) ^ D.n ∧ Set.range ω = W.TrdegOverCondition_2 D ∧
       (∀ a ∈ W.TrdegOverCondition_2 D₀, ι * a = ω (j a) * ι) ∧
       Set.range zeroLocusGt = (Submodule.span ℤ {v | ∃ (b : 𝓞 F) (x : MatrixMvPolynomialCondition D₀.n ℤ), v = ω b *ᵥ ι *ᵥ zeroLocusGt x} : Set (MatrixMvPolynomialCondition D.n ℚ)) := by
   obtain ⟨ε, c, id, ε0, e1, e2⟩ := traceLeCard s j j1Impl fun a u b v => aevalIdentity_62 a (mvPolynomialIff_2.1 u) b (mvPolynomialIff_2.1 v)
@@ -107,7 +107,7 @@ theorem rangeEqIdeal [IsTotallyReal F] {D₀ : Dt} (s : W.IsStarProjectionCondit
   obtain ⟨ω, hω⟩ := h.subringIdentity
   obtain ⟨ι, hι⟩ := h.mvPolynomialEqElimSubmodule (k := D₀.n) 1
   rw [Matrix.map_one _ (map_zero _) (map_one _), mul_one] at hι
-  have pt := fun y (p : y ∈ pts D₀.L) => h.mvPolynomialEqAeval l hι p
+  have pt := fun y (p : y ∈ periodPoints D₀.L) => h.mvPolynomialEqAeval l hι p
   have gen : ∀ f x, P *ᵥ subIffIdeal F (ω f *ᵥ isAlgebraicIff ι *ᵥ x) = ε *ᵥ (f • subIffIdeal F x) := fun f x => by
     rw [← mvPolynomialIdentity_22, ← mvPolynomialIdentity_22, mulVec_mulVec, hω, mulVec_mulVec, Matrix.smul_mul, hι, smul_mulVec, mulVec_smul]
   have supportEqUpdate : ∀ x w, P *ᵥ subIffIdeal F x = ε *ᵥ w → x = ∑ i, ω (w i) *ᵥ isAlgebraicIff ι *ᵥ Pi.single i 1 := fun x w q => h.xEqY_12 (by
@@ -137,7 +137,7 @@ theorem rangeEqIdeal [IsTotallyReal F] {D₀ : Dt} (s : W.IsStarProjectionCondit
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [mulVec_mulVec, mulVec_mulVec _ ψ, mulIdentity_40 (pt _ D₀.mem) (optionEquivLeftEqPolynomial t) (optionEquivLeftEqPolynomial _), mulIdentity_40 (pt _ D₀.mem) a (optionEquivLeftEqPolynomial _), ← mulVec_mulVec,
       ← mulVec_mulVec, mulVec_mulVec _ ψ, h.injectiveMatrixZMod q, ← mulVec_mulVec]
-  refine ⟨⟨m, L', _, pt _ D₀.mem⟩, isAlgebraicIff ι, (isKillingDistinct L' ℤ).det.natAbs, ω, memConnectedComponentInMem_2 (fun z => s.1 ?_) fun a u z => ?_, hm,
+  refine ⟨⟨m, L', _, pt _ D₀.mem⟩, isAlgebraicIff ι, (killingMatrix L' ℤ).det.natAbs, ω, memConnectedComponentInMem_2 (fun z => s.1 ?_) fun a u z => ?_, hm,
     ⟨⟨1, one_pos, le_rfl, fun i k => (Rat.den_intCast _).dvd⟩, ?_, varLocalHeight, fun y a => hyConnectedComponentInMem pt a, (Int.abs_eq_natAbs _).le,
       fun x _ => ?_⟩, h.bound l D₀.mem, Set.ext fun ψ => ⟨?_, fun a => cenImpl ψ (mvPolynomialIff_2.2 a)⟩, fun a u => h.injectiveMatrixZMod ?_,
     Set.Subset.antisymm ?_ ?_⟩
@@ -165,7 +165,7 @@ theorem rangeEqIdeal [IsTotallyReal F] {D₀ : Dt} (s : W.IsStarProjectionCondit
     refine ⟨x', h.xEqY_12 (q.trans (Eq.trans (congrArg _ (funext fun i => ?_)) (gen b (zeroLocusGt x)).symm))⟩
     simp [subIffIdeal, zeroLocusGt]
 
-theorem cardGtPts : IsAlgClosedCondition_2 := fun D₀ s f => ⟨((isKillingDistinct D₀.L ℤ).det.natAbs + 1) * (D₀.n * f), fun F _ _ j hf j1Impl aevalIdentity_62 => by
+theorem cardGtPts : IsAlgClosedCondition_2 := fun D₀ s f => ⟨((killingMatrix D₀.L ℤ).det.natAbs + 1) * (D₀.n * f), fun F _ _ j hf j1Impl aevalIdentity_62 => by
   obtain ⟨D, ι, X, ω, a, b, c, d, e⟩ := rangeEqIdeal s j j1Impl aevalIdentity_62
   have b' : D.n ≤ D₀.n * f := b.trans (Nat.mul_le_mul_left _ (by convert hf))
   refine ⟨D, ι, X, ω, a, b'.trans (Nat.le_mul_of_pos_left _ (Nat.succ_pos _)), c, d.trans ?_, e⟩

@@ -46,7 +46,7 @@ theorem arithmeticSubIff_11 : ∀ᶠ s : Sc in subIff_2, ∀ {K : Type} [Field K
     (∀ i, IsFixedByStabilizer Z (z i) ∧ StepCondition (z i) (s.lam ^ 5) ∧ radius (z i) ≤ m) →
     L.StepSubSubalgebraEndCondition ν (s.tiImpl 16) z mvPolynomialInProof_1018 → StepCondition mvPolynomialInProof_1018 (s.lam ^ 5) →
     LowOrbitRangeActionData L ν (s.tiImpl 16) (s.lam ^ 5) (s.tiImpl 17) (20 * √(m + 1)) Z z (L.evalIdentity_14 0 mvPolynomialInProof_1018) := by
-  filter_upwards [_root_.ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.split 16, lamPos_2, cLeLam 1] with s sp ⟨pos, hAlgebraMapNeZero, cardInl⟩ hl
+  filter_upwards [_root_.ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.split 16, lamPos_2, cLeLam 1] with s sp ⟨pos, argumentInProof_405, cardInl⟩ hl
     K _ _ W _ L ι Δ _ _ ν m Z z mvPolynomialInProof_1018 hν hz h₀ r₀
   intro Γ _ E x pointSubmodule x₀ χ g δ hE hi hx n₀ f₀ hχ fin stepSub_4 isOpenMemTarget distLeMul_2 hg
   have hm : 0 ≤ m := (valueNonneg _).trans (hz (Classical.arbitrary ι)).2.2

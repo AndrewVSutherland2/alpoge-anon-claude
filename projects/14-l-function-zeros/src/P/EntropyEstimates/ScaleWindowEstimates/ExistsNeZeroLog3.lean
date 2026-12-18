@@ -64,7 +64,7 @@ theorem existsNeZeroLog_5 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDom
   obtain ⟨mvPolynomialBound, hC⟩ := GtIffLtRevTheory.coeffConditionGe
   obtain ⟨continuousGtFderiv, hDr⟩ := RpowMulNatCastRevTheory.rationalPointGe
   refine ⟨0, max (max isAdicCompleteIdeal_2 cBImpl) (max (max mvPolynomialBound continuousGtFderiv) 30), ?_⟩
-  intro w sc g hMaxEqBy_2 Θ hΘ hPowLeT κ m hm1 hMBound_6 hLe_51 ϖ R hLe_57 hScEqBy_2 hRpowNonneg isOfFinAddOrderInProof_5 Q _ hPowIdentity_101 differentiableOnEqExp a J B hBuImpl
+  intro w sc g hMaxEqBy_2 Θ hΘ hPowLeT κ m hm1 hMBound_6 hLe_51 ϖ R hLe_57 hScEqBy_2 hRpowNonneg isOfFinAddOrderInProof_5 Q _ hPowIdentity_101 argumentInProof_397 a J B hBuImpl
   have hCNotMemAdjoin : isAdicCompleteIdeal_2 ≤ max (max isAdicCompleteIdeal_2 cBImpl) (max (max mvPolynomialBound continuousGtFderiv) 30) := le_trans (le_max_left _ _) (le_max_left _ _)
   have hCBound_2 : cBImpl ≤ max (max isAdicCompleteIdeal_2 cBImpl) (max (max mvPolynomialBound continuousGtFderiv) 30) := le_trans (le_max_right _ _) (le_max_left _ _)
   have hcCImpl : mvPolynomialBound ≤ max (max isAdicCompleteIdeal_2 cBImpl) (max (max mvPolynomialBound continuousGtFderiv) 30) :=
@@ -83,7 +83,7 @@ theorem existsNeZeroLog_5 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDom
     nlinarith
   have hPowIdentity_646 : ∀ c' ≤ max (max isAdicCompleteIdeal_2 cBImpl) (max (max mvPolynomialBound continuousGtFderiv) 30), UnivFilterCondition_2 ((g.β * sc.T) ^ c') Q := fun c' h =>
     leTransSumLeSum_2 hPowIdentity_101 (pow_le_pow_right₀ hBaseIdentity_4 h)
-  have hCardIdentity_16 := hA w sc g (hMaxEqBy_2.mono hCNotMemAdjoin) Θ hΘ (hPowIdentity_43 isAdicCompleteIdeal_2 hCNotMemAdjoin) κ m hm1 hMBound_6 hLe_51 Q (hPowIdentity_646 isAdicCompleteIdeal_2 hCNotMemAdjoin) differentiableOnEqExp a J B hBuImpl
+  have hCardIdentity_16 := hA w sc g (hMaxEqBy_2.mono hCNotMemAdjoin) Θ hΘ (hPowIdentity_43 isAdicCompleteIdeal_2 hCNotMemAdjoin) κ m hm1 hMBound_6 hLe_51 Q (hPowIdentity_646 isAdicCompleteIdeal_2 hCNotMemAdjoin) argumentInProof_397 a J B hBuImpl
   have hUnfoldIdentity_2 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 2 := by unfold ResidueFamilyEstimates.oneInProof; positivity
   have hLogEqBy_7 : ResidueFamilyEstimates.oneInProof sc 2 ≤ 1 := by
     unfold ResidueFamilyEstimates.oneInProof
@@ -92,7 +92,7 @@ theorem existsNeZeroLog_5 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDom
     (fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof_7 (κ := κ) J (threePoints i))) hUnfoldIdentity_2 hLogEqBy_7
     (fun i => hC w sc g (hMaxEqBy_2.mono hcCImpl) Θ hΘ (hPowIdentity_43 mvPolynomialBound hcCImpl) κ m hm1 hMBound_6 hLe_51 ϖ R hLe_57 hRpowNonneg Q a J (threePoints i))
     (fun i => hDr w sc g (hMaxEqBy_2.mono hComputableGt) Θ hΘ (hPowIdentity_43 continuousGtFderiv hComputableGt) κ m hm1 hMBound_6 hLe_51 ϖ R hLe_57 hScEqBy_2 hRpowNonneg isOfFinAddOrderInProof_5 Q
-      (hPowIdentity_646 continuousGtFderiv hComputableGt) differentiableOnEqExp a J (threePoints i)) le_rfl B hBuImpl
+      (hPowIdentity_646 continuousGtFderiv hComputableGt) argumentInProof_397 a J (threePoints i)) le_rfl B hBuImpl
   have hRealEqBy : (100 : ℝ) ^ 27 ≤ sc.T :=
     le_trans (pow_le_pow_left₀ (by norm_num) hΘ 27) (hPowIdentity_43 27 (by omega))
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono _ (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt _ hCardIdentity_16 hActIdentity_4) (by norm_num) fun P _ hP => ?_
@@ -103,7 +103,7 @@ theorem existsNeZeroLog_5 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDom
     rw [ZMod.natCast_eq_zero_iff] at h
     exact absurd (Nat.le_of_dvd hk h) (by omega)
   have h10Impl : (1 : (ZMod (P : ℕ))) ≠ 0 := by exact_mod_cast hNeInProof 1 (by norm_num) (by omega)
-  have memComplSingletonIff : (2 : (ZMod (P : ℕ))) ≠ 0 := by exact_mod_cast hNeInProof 2 (by norm_num) (by omega)
+  have argumentInProof_436 : (2 : (ZMod (P : ℕ))) ≠ 0 := by exact_mod_cast hNeInProof 2 (by norm_num) (by omega)
   have h21 : (2 : (ZMod (P : ℕ))) ≠ 1 := fun h => h10Impl (by linear_combination h)
   have hZModNeLinearCombination : (-2 : (ZMod (P : ℕ))) ≠ -1 := fun h => h10Impl (by linear_combination -h)
   let powBoundCastInjective : SpecAlgebraicClosureCarrier → (w.core P).W'.M.F := fun v => boxSum Finset.univ fun k : Fin κ =>
@@ -125,7 +125,7 @@ theorem existsNeZeroLog_5 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDom
       show (powBoundCastInjective (mulEqZero (![2, 1, 0] i))).firstMoment = 0 from (hL h7 E hE (![2, 1, 0] i)).2, mul_zero]
   have hz0Impl : z' ((0 : (ZMod (P : ℕ))) : (OnePoint (ZMod (P : ℕ)))) = ϖ • y 0 := by simp [z']
   have hz1Impl : z' ((1 : (ZMod (P : ℕ))) : (OnePoint (ZMod (P : ℕ)))) = ϖ • y 1 := by simp [z', h10Impl]
-  have hz2 : z' ((2 : (ZMod (P : ℕ))) : (OnePoint (ZMod (P : ℕ)))) = ϖ • y 2 := by simp [z', memComplSingletonIff, h21]
+  have hz2 : z' ((2 : (ZMod (P : ℕ))) : (OnePoint (ZMod (P : ℕ)))) = ϖ • y 2 := by simp [z', argumentInProof_436, h21]
   have hc := hC' h7 y z' hy0 hz0Impl hz1Impl hz2
   have hIdealInclusionIdentity_2 : idealInclusion_2 (P : ℕ) ((-1 : (ZMod (P : ℕ))) : (OnePoint (ZMod (P : ℕ)))) = 0 := by simp [idealInclusion_2, mulEqZero, SpecAlgebraicClosureCarrier.idealInclusion]
   have hZModEqIdealInclusion : idealInclusion_2 (P : ℕ) ((-2 : (ZMod (P : ℕ))) : (OnePoint (ZMod (P : ℕ)))) = 1 := by simp [idealInclusion_2, mulEqZero, SpecAlgebraicClosureCarrier.idealInclusion, hZModNeLinearCombination]
@@ -165,7 +165,7 @@ theorem existsNeZeroLog_5 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDom
     exact mul_le_mul (algebraMapInProof_149 _) h dist_nonneg (by norm_num)
   rw [Fin.sum_univ_three] at hc
   have pointsInProof_13 := mulBoundInProof_459 hRealEqBy
-  have hAlgebraMapNeZero := hlab 0
+  have argumentInProof_405 := hlab 0
   have hl1Impl := hlab 1
   have hl2Impl := hlab 2
   push_cast

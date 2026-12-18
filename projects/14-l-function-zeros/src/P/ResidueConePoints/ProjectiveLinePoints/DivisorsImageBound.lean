@@ -238,7 +238,7 @@ theorem divisorsImageBound_4 {c' : ℕ} (hc' : 1 ≤ c') (hc : 2000 * (c' + 100)
       obtain ⟨b1Impl, b2Impl⟩ := hrange v'
       rw [abs_lt]; constructor <;> omega
     exact hinj (by omega)
-  have differentiableOnEqExp : ∀ v, Real.log (1 + |(cN v : ℝ)|) ≤ sc.T ^ 2 := by
+  have argumentInProof_397 : ∀ v, Real.log (1 + |(cN v : ℝ)|) ≤ sc.T ^ 2 := by
     intro v
     obtain ⟨h1, h2⟩ := hrange v
     have h1Impl : -((k : ℝ) + 2) ≤ (cN v : ℝ) := by exact_mod_cast h1
@@ -304,7 +304,7 @@ theorem divisorsImageBound_4 {c' : ℕ} (hc' : 1 ≤ c') (hc : 2000 * (c' + 100)
     hCardBound_5 := OneLtMulOfLeOfLtLtSelfPowTheory.powBoundInProof_766 hT hcardTImpl
     hc := hinj
     hneg := hrange
-    differentiableOnEqExp := differentiableOnEqExp
+    differentiableOnEqExp := argumentInProof_397
     hInjectiveGt := hInjectiveGt
     hg := hg
     hR := hValueEqZero_16

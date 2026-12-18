@@ -63,7 +63,7 @@ theorem powLtOne_3 {o T G σ' k dEqAdd NF S K Λ hSumEqBy existsLinearMapMkConti
     calc hSumEqBy ≤ k * (σ' * G ^ 20) := hSLeMul_2
       _ ≤ G * (σ' * G ^ 20) := mul_le_mul_of_nonneg_right hKMembership_2 (by positivity)
       _ = σ' * G ^ 21 := by ring
-  have differentiableOnEqExp : Real.log (2 * dEqAdd) ≤ 2 * G ^ 8 := (Real.log_le_self (by positivity)).trans (by linarith)
+  have argumentInProof_397 : Real.log (2 * dEqAdd) ≤ 2 * G ^ 8 := (Real.log_le_self (by positivity)).trans (by linarith)
   have hT2Impl : T ^ 2 ≤ G ^ 2 := pow_le_pow_left₀ hT0Impl.le hIndepGt 2
   have hL : T ^ 2 + Real.log (2 * dEqAdd) ≤ 3 * G ^ 8 := by
     have := hDetEqBy 2 8 (by norm_num)

@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.FrobeniusLiftConnections.OfForallMap
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.NormalizedMonomialMatrix
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.ExplicitInequalities
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.SubringIsAdicComplete

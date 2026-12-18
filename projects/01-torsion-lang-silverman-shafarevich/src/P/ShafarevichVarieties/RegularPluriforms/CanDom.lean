@@ -197,10 +197,10 @@ theorem sMemEval (fs : InjectiveRangeCondition_4) (uniformPointsSucc : CharZeroI
     have e : (P₁.toAffinePoint (A.val : A →+* E)).mvPolynomialEqAeval (algebraMap E L) β z = P₁.mvPolynomialEqAeval (j : A →+* L) β z := funext fun i => funext fun a => congrArg₂ _ (argInProof _ _) (argInProof _ _)
     rw [e] at this
     exact ⟨argInProof z _ ▸ this.1, this.2.1, (congrArg (· * _) (congrArg₂ _ (argInProof _ _) (argInProof _ _))).symm.trans this.2.2⟩
-  have ker : ∀ β (φ : A →ₐ[k] ℂ) w, subringInProof_3 (gen hScIdentity) (φ : A →+* ℂ) w → eval₂ (φ : A →+* ℂ) w (P₁.h β) ≠ 0 → ∀ Q, matrixZMod P₁ β j z Q = 0 → matrixZMod P₁ β φ w Q = 0 := fun β φ w g finsuppStrictBound =>
+  have ker : ∀ β (φ : A →ₐ[k] ℂ) w, subringInProof_3 (gen hScIdentity) (φ : A →+* ℂ) w → eval₂ (φ : A →+* ℂ) w (P₁.h β) ≠ 0 → ∀ Q, matrixZMod P₁ β j z Q = 0 → matrixZMod P₁ β φ w Q = 0 := fun β φ w g argumentInProof_399 =>
     kroneckerMapEqTrace k L A _ P₁ β j z φ w (.of_map ijImpl (hp.hom β).1) (by
       rintro (_ | s)
-      exacts [.of_map ijImpl (hp.hom β).2.1, .of_map ijImpl (((hp.hom β).2.2 s.1).2 _)]) (val β fun u => finsuppStrictBound (by rw [u, eval₂_zero])).1 finsuppStrictBound fun f _ f1 f3Impl =>
+      exacts [.of_map ijImpl (hp.hom β).2.1, .of_map ijImpl (((hp.hom β).2.2 s.1).2 _)]) (val β fun u => argumentInProof_399 (by rw [u, eval₂_zero])).1 argumentInProof_399 fun f _ f1 f3Impl =>
         valuationBound_4 _ _ A E _ _ hScIdentity f ijImpl smImpl ((hp.specIdentity.2 _ _ (f1.map _)).2 ((argInProof z f).trans f3Impl)) ℂ φ w g
   have on : ∀ β, P₁.h β ≠ 0 → ∀ i a, eval₂ (j : A →+* L) (P₁.mvPolynomialEqAeval (j : A →+* L) β z i) (G₁ a) = 0 := fun β u i a => by
     rw [(val β u).2.1, aevalEqPolynomial_2 _ (h1 a), ← argInProof]
@@ -215,8 +215,8 @@ theorem sMemEval (fs : InjectiveRangeCondition_4) (uniformPointsSucc : CharZeroI
     rintro ⟨β, μ, ι, κ, s⟩
     by_cases valuationLtOne : P₁.h β ≠ 0 ∧ ∀ i, (Function.Injective (μ i) ∧ ∀ a, a ∉ range (κ i) ↔ a ∈ range (μ i)) ∧ eval₂ (j : A →+* L) (P₁.mvPolynomialEqAeval (j : A →+* L) β z i) (adjugateEqPerm (G₁ ∘ ι i) id (κ i)) ≠ 0
     swap
-    · exact ⟨0, 0, fun φ w R g finsuppStrictBound _ _ h => (valuationLtOne ⟨fun u => finsuppStrictBound (by rw [u, eval₂_zero]), fun i => ⟨(h i).1, fun u => (h i).2
-        ((matrixZModEqEval P₁ β φ w i _).symm.trans (ker β φ w g finsuppStrictBound _ ((matrixZModEqEval P₁ β j z i _).trans u)))⟩⟩).elim⟩
+    · exact ⟨0, 0, fun φ w R g argumentInProof_399 _ _ h => (valuationLtOne ⟨fun u => argumentInProof_399 (by rw [u, eval₂_zero]), fun i => ⟨(h i).1, fun u => (h i).2
+        ((matrixZModEqEval P₁ β φ w i _).symm.trans (ker β φ w g argumentInProof_399 _ ((matrixZModEqEval P₁ β j z i _).trans u)))⟩⟩).elim⟩
     obtain ⟨h0, valuationLtOne⟩ := valuationLtOne
     obtain ⟨v1, v2, v3⟩ := val β h0
     obtain ⟨B, c, hB⟩ := normBoundInProof_55 dom (matrixZMod P₁ β j z) (fun i => C (y₁ i)) (X none * (∏ i, vandermondeGtDet (padicIntDistinct C (fun a => X (some (i, a))) (G₁ ∘ ι i) (κ i) (μ i)) (Fin.cons (l β i) (S β i))) *
@@ -235,24 +235,24 @@ theorem sMemEval (fs : InjectiveRangeCondition_4) (uniformPointsSucc : CharZeroI
           Finset.prod_congr rfl fun i _ => ((linearIndependentGtSubmodule (fun a => D (.inr (i, a))) _ ((p1 L _ β z i v1).trans_ne one_ne_zero) (S β i)).trans (by
             simp only [p1 L _ β z i v1, one_pow, one_mul, div_one])).symm] at v3
         have k1Impl := mulIdentity_5 fun i => Fin.cons (l β i) (S β i)
-        have valueNeZero_2 := left_ne_zero_of_mul (k1Impl ▸ mul_ne_zero (Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero (n + 1) (valuationLtOne i).2) (right_ne_zero_of_mul (v3 ▸ hg.ne)))
-        refine le_of_mul_le_mul_left ?_ ((O.valuation.pos_iff).2 valueNeZero_2)
+        have argumentInProof_443 := left_ne_zero_of_mul (k1Impl ▸ mul_ne_zero (Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero (n + 1) (valuationLtOne i).2) (right_ne_zero_of_mul (v3 ▸ hg.ne)))
+        refine le_of_mul_le_mul_left ?_ ((O.valuation.pos_iff).2 argumentInProof_443)
         rw [← map_mul, ← map_mul, ← mulIdentity_5 T, ← mul_assoc, mul_left_comm, ← k1Impl, mul_left_comm, v3, mul_assoc, map_mul, map_mul O.valuation (∏ i, _ ^ (n + 1))]
         exact mul_le_mul' le_rfl hT
-    refine ⟨B, c, fun φ w R g finsuppStrictBound R1Impl hR _ => (hB (matrixZMod P₁ β φ w) R (ker β φ w g finsuppStrictBound) R1Impl fun i => (congrArg norm (RingHom.congr_fun (matrixZModIdentity P₁ β φ w) (y₁ i))).trans_le (hR i)).imp fun T h => ?_⟩
+    refine ⟨B, c, fun φ w R g argumentInProof_399 R1Impl hR _ => (hB (matrixZMod P₁ β φ w) R (ker β φ w g argumentInProof_399) R1Impl fun i => (congrArg norm (RingHom.congr_fun (matrixZModIdentity P₁ β φ w) (y₁ i))).trans_le (hR i)).imp fun T h => ?_⟩
     rwa [(matrixZModEqEval_2 P₁ β φ w _ s).trans (congrArg (_ * · * _) (matrixZModEqProd P₁ β φ w _ κ μ _)), matrixZModEqProd P₁ β φ w _ κ μ T] at h
   choose B c hB using one
   obtain ⟨B', c', hu⟩ := valuationIdentity_2 B c
-  refine ⟨B', c', fun φ R R1Impl hR w g β finsuppStrictBound v hvImpl => ?_⟩
+  refine ⟨B', c', fun φ R R1Impl hR w g β argumentInProof_399 v hvImpl => ?_⟩
   have z0 : ∀ i a, eval₂ (φ : A →+* ℂ) (P₁.mvPolynomialEqAeval (φ : A →+* ℂ) β w i) (G₁ a) = 0 := fun i a =>
-    (matrixZModEqEval P₁ β φ w i _).symm.trans (ker β φ w g finsuppStrictBound _ ((matrixZModEqEval P₁ β j z i _).trans (on β (fun u => finsuppStrictBound (by rw [u, eval₂_zero])) i a)))
-  have n0 : ∀ i, P₁.mvPolynomialEqAeval (φ : A →+* ℂ) β w i ≠ 0 := fun i u => one_ne_zero ((p1 ℂ _ β w i finsuppStrictBound).symm.trans (congrFun u _))
-  choose S₀ ι κ _ u cp using fun i => submoduleInProof_54 N n 0 0 e₁ d A ℂ J (φ : A →+* ℂ) G₁ γ (l β i) _ h1 can (p1 ℂ _ β w i finsuppStrictBound) (z0 i)
+    (matrixZModEqEval P₁ β φ w i _).symm.trans (ker β φ w g argumentInProof_399 _ ((matrixZModEqEval P₁ β j z i _).trans (on β (fun u => argumentInProof_399 (by rw [u, eval₂_zero])) i a)))
+  have n0 : ∀ i, P₁.mvPolynomialEqAeval (φ : A →+* ℂ) β w i ≠ 0 := fun i u => one_ne_zero ((p1 ℂ _ β w i argumentInProof_399).symm.trans (congrFun u _))
+  choose S₀ ι κ _ u cp using fun i => submoduleInProof_54 N n 0 0 e₁ d A ℂ J (φ : A →+* ℂ) G₁ γ (l β i) _ h1 can (p1 ℂ _ β w i argumentInProof_399) (z0 i)
   have le : Fin r → n + 1 ≤ N := fun i => by
     obtain ⟨b, -, li, -⟩ := can.2 ℂ (φ : A →+* ℂ) _ (n0 i) (Ideal.span_le.2 (range_subset_iff.2 (z0 i)) : gen G₁ ≤ RingHom.ker (eval₂Hom _ _))
     simpa using li.fintype_card_le_finrank
   choose s hs using fun i => @Finite.exists_max _ _ _ ⟨l β i⟩ _ fun a => ‖P₁.mvPolynomialEqAeval (φ : A →+* ℂ) β w i a‖
-  obtain ⟨T, h⟩ := hB ⟨β, fun i => Fin.cons (l β i) (S₀ i), ι, κ, s⟩ φ w R g finsuppStrictBound R1Impl hR fun i => ⟨inj (le i) (cp i), (u i).ne_zero⟩
+  obtain ⟨T, h⟩ := hB ⟨β, fun i => Fin.cons (l β i) (S₀ i), ι, κ, s⟩ φ w R g argumentInProof_399 R1Impl hR fun i => ⟨inj (le i) (cp i), (u i).ne_zero⟩
   have mulIdentity_5 := fun T : Fin r → Fin (n + 1) → Fin N => (Finset.prod_mul_distrib.symm.trans (Finset.prod_congr rfl fun i (_ : i ∈ Finset.univ) =>
     detLeVecCons cr _ _ (G₁ ∘ ι i) (inj (le i) (cp i)).1 (inj (le i) (cp i)).2 (u i).ne_zero (v i) (fun a b => (hvImpl i).1 a _ (Ideal.subset_span ⟨_, rfl⟩)) (T i))).trans Finset.prod_mul_distrib
   refine fin (t := ∏ i, ‖P₁.mvPolynomialEqAeval (φ : A →+* ℂ) β w i‖ ^ (n + 1)) (Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (u i).ne_zero) (mulIdentity_5 fun i => Fin.cons (l β i) (S β i)) (mulIdentity_5 T)

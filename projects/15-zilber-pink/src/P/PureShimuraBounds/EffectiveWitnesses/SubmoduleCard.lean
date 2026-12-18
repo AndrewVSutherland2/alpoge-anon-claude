@@ -21,7 +21,7 @@ theorem mulEqOne_8 (s : mvPowerSeries_3 D R) (c : MonodromyFramework.MatrixIsOpe
   have : mulIdentity (sAImpl s.1) D.n 0 := ⟨s.2.1.1⟩
   have : mulIdentity (sAImpl s.1) c.N 0 := ⟨(isPrincipalInProof c).trans s.2.1.1⟩
   have : CsImpl ℂ (sAImpl s.1) c.B 0 := ⟨h⟩
-  obtain ⟨G, submonoidInProof, G2⟩ := (SiegelSetBounds.ncardBound_3 (factorialBound (j := 30) s.1) (S := fun G : Matrix (Fin c.N) (Fin D.n) ℂ => G * c.B = 1) (subgroupEquivEval (sAImpl s.1) _ 30)
+  obtain ⟨G, submonoidInProof, G2⟩ := (SiegelSetBounds.ncardBound_3 (factorialBound (j := 30) s.1) (S := fun G : Matrix (Fin c.N) (Fin D.n) ℂ => G * c.B = 1) (le_seq_of_le (sAImpl s.1) _ 30)
     (aMembership_2 (sAImpl s.1) 30) (x := LinearMap.toMatrix' F) (ext_of_mulVec_single fun i => by
       rw [← mulVec_mulVec, LinearMap.toMatrix'_mulVec, hcoordEach, one_mulVec])).1
   rw [addIdentity_4] at G2

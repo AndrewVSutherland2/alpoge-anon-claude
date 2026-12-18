@@ -104,7 +104,7 @@ private theorem closedBallMembership_5 (C : Pair N n) (ρ T : ℝ) (hρ : 0 < ρ
   have htbImpl : t ∈ ball (0 : ℂ) ρ := by rw [mem_ball_zero_iff]; exact hNormEqHt
   obtain ⟨hAnalyticAtEqAnalyticAtId, W, R, hW, hR⟩ := hY
   obtain ⟨hValuationEqBy, hTendstoIdentity_2, -⟩ := hR t htbImpl
-  have hValueEqZero_22 : ‖X z‖ ≤ T₁ := (hX.2.1.2.1 z hz).trans hLeMaxLeftIdentity_3
+  have argumentInProof_423 : ‖X z‖ ≤ T₁ := (hX.2.1.2.1 z hz).trans hLeMaxLeftIdentity_3
   have hcz : ‖c z‖ ≤ T₁ := (hX.2.2.1.2.1 z hz).trans hLeMaxLeftIdentity_3
   have hAevalEqInl : ‖V z‖ ≤ T₁ := (hV.2.1 z hz).trans hLeMaxLeftIdentity_3
   have hCommuteIdentity : ‖W z‖ ≤ T₁ := (hW.2.1 z hz).trans hLeMaxLeftIdentity_3

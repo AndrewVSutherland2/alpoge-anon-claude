@@ -265,7 +265,7 @@ theorem snocLast.existsSubalgebraAlgebraicIndependent {ν : ℕ} (hV : Derivatio
     exacts [hSubfieldIdentity_21 l, add_mem κ.one_mem (hSubfieldIdentity_21 l), add_mem κ.one_mem (inv_mem (hSubfieldIdentity_21 l))]
   have wd : ∀ q k l, 𝒟 q (w k l) = d k l * 𝒟 q l := fun q k l => by
     fin_cases k <;> simp [w, d, Derivation.leibniz_inv]
-  have finsuppStrictBound : ∀ k l, d k l / w k l ≠ 0 := fun k l => by
+  have argumentInProof_399 : ∀ k l, d k l / w k l ≠ 0 := fun k l => by
     fin_cases k
     exacts [div_ne_zero one_ne_zero (t0 l), div_ne_zero one_ne_zero (t1 l),
       div_ne_zero (neg_ne_zero.2 (pow_ne_zero _ (inv_ne_zero (t0 l)))) fun e => t1 l (by
@@ -277,7 +277,7 @@ theorem snocLast.existsSubalgebraAlgebraicIndependent {ν : ℕ} (hV : Derivatio
     (fun β => Sum.elim (fun q => ((β.1 q.1).1 q.2).1) fun l => w (β.2 l) l)
     (fun β => (∏ i, (aevalInProof_3 (D i) (β.1 i).1).1) * ∏ l, d (β.2 l) l / w (β.2 l) l) (fun β => ?_)
     (fun β => mul_ne_zero (Finset.prod_ne_zero_iff.2 fun i _ e => hU i _ (β.1 i).2 (Subtype.ext e))
-      (Finset.prod_ne_zero_iff.2 fun l _ => finsuppStrictBound _ l)) ?_ ?_ ?_
+      (Finset.prod_ne_zero_iff.2 fun l _ => argumentInProof_399 _ l)) ?_ ?_ ?_
   rotate_left
   · have fromBlocksIdentity : ∀ A : Matrix (Fin n × Fin ν ⊕ t) (Fin n × Fin ν ⊕ t) F.σ.Q, (∀ q l, A (.inl q) (.inr l) = 0) →
         A.det = A.toBlocks₁₁.det * A.toBlocks₂₂.det := fun A h => by

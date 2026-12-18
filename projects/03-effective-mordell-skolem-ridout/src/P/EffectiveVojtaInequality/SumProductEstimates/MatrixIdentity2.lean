@@ -31,7 +31,7 @@ theorem negMulLogBound {ι : Type} (s : Finset ι) (q : ι → ℝ) (k : ℕ) (h
     simp only [smul_eq_mul, ← Finset.mul_sum, ← Finset.sum_div, ← hQ, div_self hpos.ne', mul_one]
   rw [hInrMembership] at hJImpl
   simp only [smul_eq_mul, ← Finset.mul_sum] at hJImpl
-  have differentiableOnEqExp : ∑ i ∈ s, negMulLog (q i / Q) ≤ Real.log #s := by
+  have argumentInProof_397 : ∑ i ∈ s, negMulLog (q i / Q) ≤ Real.log #s := by
     have h1 : negMulLog (1 / (#s : ℝ)) = 1 / #s * Real.log #s := by
       simp [negMulLog, Real.log_inv]
     rw [h1] at hJImpl

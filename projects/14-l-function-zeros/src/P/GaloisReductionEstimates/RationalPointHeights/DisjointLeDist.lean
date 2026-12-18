@@ -6,7 +6,7 @@ public import P.GaloisGeometryBaseChange.ResidueStepBounds.HeightBound
 public import P.GaloisReductionEstimates.RationalPointHeights.ValueNonneg
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.BinEntropyLogCondition
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
-public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
+public import P.Framework.GaussianModelRealization.PartitionPaths.RenamedBlock
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 
 @[expose] public section

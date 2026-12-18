@@ -38,9 +38,9 @@ private theorem lLeLog {r n d h L e a C : ℝ} (hd : 1 ≤ d) (hdn : d ≤ n)
     L ≤ (r + 1) * r ^ 2 * (a + r ^ 2 * Real.log 2 + C) := by
   have hr : 0 ≤ r := by linarith
   have hK : 0 ≤ (r + 1) * r ^ 2 := by positivity
-  have differentiableOnEqExp : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
+  have argumentInProof_397 : 0 ≤ Real.log 2 := Real.log_nonneg one_le_two
   have h₁ : (n * (n - 1) + (d - 1)) * Real.log 2 ≤ r ^ 2 * Real.log 2 :=
-    mul_le_mul_of_nonneg_right (by nlinarith) differentiableOnEqExp
+    mul_le_mul_of_nonneg_right (by nlinarith) argumentInProof_397
   have h₂ : (2 * n - 2 + d) * L ≤ 3 * r * L := mul_le_mul_of_nonneg_right (by linarith) hL
   have h₃ : 3 * r * L ≤ 3 * r * ((r + 1) * r ^ 2 * h) :=
     mul_le_mul_of_nonneg_left hunitInProof_8 (by positivity)
@@ -54,23 +54,23 @@ private theorem powLeFactorial_16 {G G' : ℕ → ℕ} (hL : Lift G G') (r : ℕ
         G (6 * (r * ((r + 1) * r ^ 2)) + 6 + r))) ≤ G' r := by
   have h := hL.1
   have hPowEqLeTrans_2 := h.powBoundInProof_7 r
-  have hr : r + 2 ≤ G^[2] r := h.addLeMax 2 r
-  have hr2Impl : r ^ 2 ≤ G^[3] r := h.derivIdealSheafIterate_pow_le (by omega) (by omega)
-  have hs : (r + 1) * r ^ 2 ≤ G^[4] r := h.mulLeMax (h.up (i := 2) (by omega) (by norm_num)) hr2Impl
-  have hA : r * ((r + 1) * r ^ 2) ≤ G^[5] r := h.mulLeMax (h.up (i := 2) (by omega) (by norm_num)) hs
+  have hr : r + 2 ≤ G^[2] r := h.add_le_iterate 2 r
+  have hr2Impl : r ^ 2 ≤ G^[3] r := h.pow_le_iterate_succ (by omega) (by omega)
+  have hs : (r + 1) * r ^ 2 ≤ G^[4] r := h.mul_le_iterate_succ (h.up (i := 2) (by omega) (by norm_num)) hr2Impl
+  have hA : r * ((r + 1) * r ^ 2) ≤ G^[5] r := h.mul_le_iterate_succ (h.up (i := 2) (by omega) (by norm_num)) hs
   have h6Impl : 6 * (r * ((r + 1) * r ^ 2)) ≤ G^[6] r :=
-    h.mulLeMax (h.up (i := 2) (by omega) (by norm_num)) hA
+    h.mul_le_iterate_succ (h.up (i := 2) (by omega) (by norm_num)) hA
   have hJImpl : 6 * (r * ((r + 1) * r ^ 2)) + 6 ≤ G^[7] r :=
-    h.add_memInProof h6Impl (h.up (i := 2) (by omega) (by norm_num))
+    h.add_le_iterate_succ h6Impl (h.up (i := 2) (by omega) (by norm_num))
   have hg : 6 * (r * ((r + 1) * r ^ 2)) + 6 + r ≤ G^[8] r :=
-    h.add_memInProof hJImpl (h.up (i := 2) (by omega) (by norm_num))
+    h.add_le_iterate_succ hJImpl (h.up (i := 2) (by omega) (by norm_num))
   have hC := h.powBoundInProof_4 hg
   have hf : r.factorial + r ^ 2 ≤ G^[4] r :=
-    h.add_memInProof (h.factorialLeExp (by omega)) hr2Impl
-  have hS := h.add_memInProof (h.up hf (by norm_num)) hC
-  have hN := h.mulLeMax (h.up hs (by norm_num)) hS
+    h.add_le_iterate_succ (h.factorial_le_iterate_succ (by omega)) hr2Impl
+  have hS := h.add_le_iterate_succ (h.up hf (by norm_num)) hC
+  have hN := h.mul_le_iterate_succ (h.up hs (by norm_num)) hS
   exact ⟨hL.le hJImpl (by norm_num),
-    hL.le (h.derivIdealSheafIterate_pow_le (h.up (i := 2) (by omega) (by norm_num)) hN) (by norm_num)⟩
+    hL.le (h.pow_le_iterate_succ (h.up (i := 2) (by omega) (by norm_num)) hN) (by norm_num)⟩
 
 theorem liftCondition_145 : LiftCondition_162 := by
   intro G G' hL nhdsInProof r f c hf hdegImpl hdisc hc hcrImpl hrunImpl
@@ -80,10 +80,10 @@ theorem liftCondition_145 : LiftCondition_162 := by
   have hLeTransIdentity_5 : (1 : ℝ) ≤ G' r := by
     exact_mod_cast hL.le (le_trans (by norm_num) (hL.1.powBoundInProof_7 r)) (by norm_num)
   set p := f.map (Int.castRingHom ℂ) with hp
-  have rEqZero : f ≠ 0 := hf.ne_zero
-  have hp0 : p ≠ 0 := (Polynomial.map_ne_zero_iff (Int.castRingHom ℂ).injective_int).2 rEqZero
+  have argumentInProof_438 : f ≠ 0 := hf.ne_zero
+  have hp0 : p ≠ 0 := (Polynomial.map_ne_zero_iff (Int.castRingHom ℂ).injective_int).2 argumentInProof_438
   have hM0Impl : 0 < p.mahlerMeasure := mahlerMeasure_pos_of_ne_zero hp0
-  have hMahlerMeasure_2 := castRingHomMinpoly f hf rEqZero
+  have hMahlerMeasure_2 := castRingHomMinpoly f hf argumentInProof_438
   rcases p.roots.empty_or_exists_mem with hr0 | ⟨z₀, hz₀⟩
   · rw [← hp, hr0, Multiset.map_zero, Multiset.sum_zero, mul_zero,
       Real.log_nonpos_iff hM0Impl.le] at hMahlerMeasure_2
@@ -91,12 +91,12 @@ theorem liftCondition_145 : LiftCondition_162 := by
   have oneLeExpExp (w : ℂ) : w ∈ p.roots ↔ aeval w f = 0 := by
     rw [mem_roots hp0, IsRoot, ← eval_map_algebraMap, algebraMap_int_eq]
   have halg (w : ℂ) (hw : aeval w f = 0) : IsAlgebraic ℚ w :=
-    ⟨f.map (algebraMap ℤ ℚ), (Polynomial.map_ne_zero_iff (algebraMap ℤ ℚ).injective_int).2 rEqZero,
+    ⟨f.map (algebraMap ℤ ℚ), (Polynomial.map_ne_zero_iff (algebraMap ℤ ℚ).injective_int).2 argumentInProof_438,
       by rwa [aeval_map_algebraMap]⟩
   have hAevalEqBy_27 (w : ℂ) (hw : aeval w f = 0) : (minpoly ℚ w).natDegree ≤ f.natDegree := by
     rw [← natDegree_map_eq_of_injective (algebraMap ℤ ℚ).injective_int f]
     refine natDegree_le_of_dvd (minpoly.dvd ℚ w ?_)
-      ((Polynomial.map_ne_zero_iff (algebraMap ℤ ℚ).injective_int).2 rEqZero)
+      ((Polynomial.map_ne_zero_iff (algebraMap ℤ ℚ).injective_int).2 argumentInProof_438)
     rwa [aeval_map_algebraMap]
   obtain ⟨β, hβ, hmax⟩ := p.roots.toFinset.exists_max_image isAlgebraicHaveI
     ⟨z₀, Multiset.mem_toFinset.2 hz₀⟩
@@ -120,11 +120,11 @@ theorem liftCondition_145 : LiftCondition_162 := by
   have hLeadingCoeffIdentity_15 : ‖p.leadingCoeff‖ = |(f.leadingCoeff : ℝ)| := by
     rw [hlc, ← Complex.ofReal_intCast, Complex.norm_real, Real.norm_eq_abs]
   have hLeadingCoeffEqMapOne : 1 ≤ |(f.leadingCoeff : ℝ)| := by
-    exact_mod_cast Int.one_le_abs (leadingCoeff_ne_zero.2 rEqZero)
+    exact_mod_cast Int.one_le_abs (leadingCoeff_ne_zero.2 argumentInProof_438)
   have hM1 : 1 ≤ p.mahlerMeasure :=
     hLeadingCoeffEqMapOne.trans (hLeadingCoeffIdentity_15 ▸ leadingCoeff_le_mahlerMeasure p)
   have hD0 : c * f.leadingCoeff * f.discr ≠ 0 :=
-    mul_ne_zero (mul_ne_zero hc (leadingCoeff_ne_zero.2 rEqZero)) hdisc
+    mul_ne_zero (mul_ne_zero hc (leadingCoeff_ne_zero.2 argumentInProof_438)) hdisc
   have hH := nhdsInProof (J + r) J ℚ⟮β⟯ (by omega) (by omega) f x (c * f.leadingCoeff * f.discr) hD0
     (Dvd.intro_left c (mul_assoc _ _ _).symm) hxf fun i hi => hrunImpl i (hi.trans_le hJumpIdentity)
   have hIntermediateFieldEqTop_9 : adjoin ℚ {f.leadingCoeff • x} = ⊤ := by
@@ -132,7 +132,7 @@ theorem liftCondition_145 : LiftCondition_162 := by
     have hxy : x ∈ adjoin ℚ {f.leadingCoeff • x} := by
       have hx' : x = ((f.leadingCoeff : ℚ⟮β⟯))⁻¹ * (f.leadingCoeff • x) := by
         rw [zsmul_eq_mul, ← mul_assoc, inv_mul_cancel₀
-          (Int.cast_ne_zero.2 (leadingCoeff_ne_zero.2 rEqZero)), one_mul]
+          (Int.cast_ne_zero.2 (leadingCoeff_ne_zero.2 argumentInProof_438)), one_mul]
       have h := mul_mem (inv_mem (intCast_mem (adjoin ℚ {f.leadingCoeff • x}) f.leadingCoeff))
         (mem_adjoin_simple_self ℚ (f.leadingCoeff • x))
       rwa [← hx'] at h

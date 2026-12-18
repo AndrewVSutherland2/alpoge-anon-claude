@@ -69,7 +69,7 @@ theorem castRingHomAlgebraMap_2 : CastRingHomSeparableCondition_37 := by
     rw [Polynomial.map_map,
       RingHom.ext_int ((algebraMap ℚ ℂ).comp (Int.castRingHom ℚ)) (Int.castRingHom ℂ)]
   have hsep : h.Separable := hWittVectorEqToRingHom ▸ hf.map
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hsep.ne_zero (by simp [h])
   set l := corollariesUpdateCondition_8 H with computableGt_294
@@ -83,13 +83,13 @@ theorem castRingHomAlgebraMap_2 : CastRingHomSeparableCondition_37 := by
   apply separable_prod'
   · intro x _ y _ hxy
     apply isCoprimeInProof_25 (R := (H : ℝ) + 1)
-      (fun w hw => normLtAdd rEqZero hH hw)
+      (fun w hw => normLtAdd argumentInProof_438 hH hw)
     have hxy' : (1 : ℝ) ≤ |(x : ℝ) - y| := by
       have := Int.one_le_abs (sub_ne_zero.2 (Nat.cast_injective.ne hxy : (x : ℤ) ≠ y))
       exact_mod_cast this
     have heq : (x : ℂ) * l - (y : ℂ) * l = (((x : ℝ) - y) * l : ℝ) := by push_cast; ring
     rw [heq, Complex.norm_real, Real.norm_eq_abs, abs_mul, Nat.abs_cast]
-    have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg _
+    have argumentInProof_405 : (0 : ℝ) ≤ l := Nat.cast_nonneg _
     nlinarith
   · intro x _
     exact separableInProof_2 hsep _

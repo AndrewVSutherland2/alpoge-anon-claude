@@ -224,7 +224,7 @@ theorem conePairing_le_conePairing_add_zpow (ζ : submonoidEnd (haveIPrime_2 p.1
     unfold NeZeroAlgebraicNumbersResData.instIsUltrametricDistMatrix NeZeroAlgebraicNumbersResData.u
     rw [hResEqReal]
     linarith
-  have mXMY : -(HI : ℝ) * S.instIsUltrametricDistMatrix - S.resInProof_5 ≤ HI * conePairing S.E.submonoidEndRes (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (w.resInProof p (S.B.existsCharZeroIsAlgClosed w.W))) := by
+  have mXMY : -(HI : ℝ) * S.instIsUltrametricDistMatrix - S.resInProof_5 ≤ HI * conePairing S.E.submonoidEndRes (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (w.resInProof p (S.B.smulNegCoordinateFiltration w.W))) := by
     have hB' : S.B.Is fun o => (S.E.divisorsImage.X o, S.E.divisorsImage.T₀ o, S.E.Y o) := by
       rw [S.X_eq, S.hDivisorsImageIdentity, S.prodSingleGt]; exact S.hB
     have h := S.E.powLeMatrix_4 S.B hB'
@@ -242,7 +242,7 @@ theorem conePairing_le_conePairing_add_zpow (ζ : submonoidEnd (haveIPrime_2 p.1
     rw [hResEqReal]
     linarith
   have key := ZeroFreeHalfPlane.Field.OrderLinearOrderCondition.eLeMatrix_2 (K := AlgebraicClosureZMod p.1.P) (M := (w.A.res p.1.P).M) (p.1.P : ℕ) V hOnePointEqBy_3 hq IntermediateFieldFiniteDimensional_2 HI S.δ
-    hNNRealIdentity_9 hNNRealIdentity_10 hCardEqHcard hδ hδ1 hUnfoldIdentity_15 ho₁ (T := w.resInProof p (S.B.top w.W)) (T' := w.resInProof p (S.B.existsCharZeroIsAlgClosed w.W))
+    hNNRealIdentity_9 hNNRealIdentity_10 hCardEqHcard hδ hδ1 hUnfoldIdentity_15 ho₁ (T := w.resInProof p (S.B.top w.W)) (T' := w.resInProof p (S.B.smulNegCoordinateFiltration w.W))
     (modularFormAdjoin := S.E.repEqZero S.E.Y) S.resTop_2 (fun z => S.E.repEqZero fun o => (S.E.submoduleZMod_4 (g0Impl z) o, S.E.divisorsImage.T₀ o))
     (fun z => S.Φ (g0Impl z)) (fun z => S.u (g0Impl z)) hFs gMemIdeal divisorsImageInr S.resInProof_6 S.instIsUltrametricDistMatrix (conePairing (S.Φ S.D.c₀) (S.u S.D.c₀)) hΦ hu he
     (ξ := ζ) (η := S.E.submonoidEndRes) hJ0Impl S.E.transNeENNReal hJn isNilpotentCoeff_2 hJ1 hMYLeSubmonoidEnd hMulLeSubmonoidEnd_2 hMXLeSubmonoidEnd hMulGeZero hMulLeSubmonoidEnd extInProof_18 mXMY

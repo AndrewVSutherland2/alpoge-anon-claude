@@ -60,7 +60,7 @@ theorem rangeIdentity_166 (σ : ℕ → ℝ) (r : ℕ) (h0 : ∀ j, r ≤ j → 
 
 variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X]
 
-theorem spanEqMatrix_2 {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) {σ' : Type} (s : Finset σ') (c : σ' → ℝ≥0)
+theorem spanEqMatrix_2 {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) {σ' : Type} (s : Finset σ') (c : σ' → ℝ≥0)
     (u : σ' → X) (hu : ∀ a ∈ s, u a ∈ 𝒦) :
     radius (boxSum s fun a => c a • u a) ^ 2 =
       ∑ a ∈ s, ∑ b ∈ s, (c a : ℝ) * c b * conePairing (u a) (u b) := by

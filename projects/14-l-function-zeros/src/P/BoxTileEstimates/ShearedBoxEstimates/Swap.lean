@@ -88,8 +88,8 @@ theorem swap (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
     rw [Fintype.card_pi]
     simp only [ZMod.card]
     rw [Nat.cast_prod, Real.log_prod (fun x _ => Nat.cast_ne_zero.mpr (NeZero.ne _))]
-    have differentiableOnEqExp : ∀ x : Pl ⊕ rInProof_4, Real.log (M (elimInr_18 e x)) ≤ sc.T / 100 := fun x => hM _
-    refine le_trans (Finset.sum_le_sum fun x _ => differentiableOnEqExp x) ?_
+    have argumentInProof_397 : ∀ x : Pl ⊕ rInProof_4, Real.log (M (elimInr_18 e x)) ≤ sc.T / 100 := fun x => hM _
+    refine le_trans (Finset.sum_le_sum fun x _ => argumentInProof_397 x) ?_
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     have hOneLeC_3 : (Fintype.card (Pl ⊕ rInProof_4) : ℝ) ≤ sc.T := by
       have h := hCS.card_le

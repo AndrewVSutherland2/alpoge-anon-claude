@@ -50,10 +50,10 @@ theorem derivationInProof_124 (X : Frame k K) (P : PlaceImpl k K) {z : K} (hz : 
   apply hNeInProof
   rcases hf with hf | hf
   · rw [hf, valueEqZero_111 L P hz, map_zero]
-  · have rEqZero : f ≠ 0 := by
+  · have argumentInProof_438 : f ≠ 0 := by
       rintro rfl
       exact h0 (map_zero _)
-    rw [(L.ratFunc_17 k K P z f hz rEqZero).1 _ (by omega), map_zero]
+    rw [(L.ratFunc_17 k K P z f hz argumentInProof_438).1 _ (by omega), map_zero]
 
 theorem finrankBoundIdentity_13 (X : Frame k K) (P : PlaceImpl k K) (d : Derivation ℤ k k) (a : Derivation ℤ K K)
     (hl : RedAlgebraMapMapAlgebraMapOnFunData d a) (hx : a X.x = 0) {c : k} (ht : P.oneLeFinrank (X.K P + 1) (X.x - algebraMap k K c))

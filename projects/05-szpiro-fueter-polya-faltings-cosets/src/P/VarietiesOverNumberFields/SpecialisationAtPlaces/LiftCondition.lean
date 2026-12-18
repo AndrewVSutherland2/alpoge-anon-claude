@@ -91,7 +91,7 @@ def HeightLePlaceSum : Prop := NumberFieldPlaceCondition → ∀ G G', Lift G G'
   NumberFieldGermCondition_2 G'
 def LiftCondition_184 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → PrimeWittVectorCondition G'
 def LiftCondition_21 : Prop := NumberFieldAffineOpensCondition_3 → RankDimCondition → NumberFieldCharZeroCondition →
-  ∀ G G', ClosedConditionDimCondition 1 G G' → SizeCalculus.ModelCondition G → NumberFieldBasisCondition_9 G'
+  ∀ G G', JumpLift 1 G G' → SizeCalculus.ModelCondition G → NumberFieldBasisCondition_9 G'
 def LiftCondition_24 : Prop := RankDimCondition → NumberFieldCharZeroCondition_9 → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → NumberFieldDimCondition
 def TowerConditionArithmeticCondition : Prop := NumberFieldPlaceCondition → ValuationSubringAlgebraMapCondition_7 → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → NumberFieldGermCondition G →
   PrimeWittVectorCondition G → NumberFieldPointCondition G'

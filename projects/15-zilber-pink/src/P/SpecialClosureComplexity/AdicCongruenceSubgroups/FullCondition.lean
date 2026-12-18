@@ -65,7 +65,7 @@ theorem fullCondition_10 [PureShimuraBounds.T.Sc] (mulBoundInProof : PureShimura
     let ⟨x, x1, x2Impl⟩ := (r2 m).2 l; ⟨x, x1, by simpa [mul_assoc] using mul_mem x2Impl (hInrIdentity_28 a m γ k l (τ.pl l o).1)⟩⟩⟩
   have oneMemPow := one_mem κ.g.Γ
   have pa : ∀ a ∈ R', ∀ a' ∈ R', ∀ γ ∈ κ.g.Γ, mvPowerSeriesDvdDiagonal κ.D₁ κ.x' (A a γ * (A a' 1)⁻¹) ≤ cm → κ.Pa (A a γ * (A a' 1)⁻¹).1 :=
-    fun a m a' m' γ k h => mulBoundInProof _ cm _ _ (hPowEqLeMulOfPosRight_2 a m γ k) (hPowEqLeMulOfPosRight_2 a' m' 1 oneMemPow) h (((derivIdealSheafIterate_pow_le (addLePow_3 Vright b₃ (addBound_15 Vright cm)) _).trans
+    fun a m a' m' γ k h => mulBoundInProof _ cm _ _ (hPowEqLeMulOfPosRight_2 a m γ k) (hPowEqLeMulOfPosRight_2 a' m' 1 oneMemPow) h (((pow_le_pow_mul_of_le (addLePow_3 Vright b₃ (addBound_15 Vright cm)) _).trans
       (Nat.pow_le_pow_right (by omega) (by omega))).trans_lt factorialBound)
   have minInProof : κ.x' ∈ κ.D₁.X := κ.b.toAffinePoint.2.2.1.2.2.2.1 _ s.rtImpl.2.1.pt.1.1
   have hom := fun a (m : a ∈ Q κ.D₁) => (((rankOfIsUnitIsUnit _).1 a m.1).2.1.1 m).2.2
@@ -107,7 +107,7 @@ theorem fullCondition_10 [PureShimuraBounds.T.Sc] (mulBoundInProof : PureShimura
     have powerSeries : 0 < i.N.divisors.card := card_pos.2 ⟨1, Nat.one_mem_divisors.2 inlInr_2.ne'⟩
     have u1 := Nat.le_mul_of_pos_right (q₁ + E) powerSeries
     have primrecGtUnpair := Vright.trans u1
-    refine Nat.le_of_mul_le_mul_right (hr.trans (t2.trans (Nat.mul_le_mul_left _ ((addLePow_3 primrecGtUnpair (derivIdealSheafIterate_pow_le (a := 1 + ((C' + 2) * 2 + 4)) ?_ _)
+    refine Nat.le_of_mul_le_mul_right (hr.trans (t2.trans (Nat.mul_le_mul_left _ ((addLePow_3 primrecGtUnpair (pow_le_pow_mul_of_le (a := 1 + ((C' + 2) * 2 + 4)) ?_ _)
       (pow_zero _).ge).trans (Nat.pow_le_pow_right (by omega) (by omega)))))) (by positivity)
     have natDegreeBound := mul_dvd_mul_left P (κ.num.2.2.2.2.trans (mul_dvd_mul_left _ (pow_dvd_pow_of_dvd
       (prodMemAsIdeal _ _ fun l m => (τ.pl l m).2.2.1) 2)))
@@ -115,14 +115,14 @@ theorem fullCondition_10 [PureShimuraBounds.T.Sc] (mulBoundInProof : PureShimura
     rw [pow_add, pow_one, pow_add]
     refine Nat.mul_le_mul primrecGtUnpair ((card_le_card (Nat.divisors_subset_of_dvd (n := (q₁ ^ C' * P) ^ 2 * (i.N * i.N * (i.N * i.N)))
       (by positivity) ((mul_dvd_mul natDegreeBound natDegreeBound).trans (dvd_of_eq (by ring))))).trans ((divisorsBound _ _).trans (Nat.mul_le_mul
-        ((Nat.card_divisors_le_self _).trans (derivIdealSheafIterate_pow_le (b₂.trans (Nat.pow_le_pow_left u1 _)) 2)) ((divisorsBound _ _).trans
+        ((Nat.card_divisors_le_self _).trans (pow_le_pow_mul_of_le (b₂.trans (Nat.pow_le_pow_left u1 _)) 2)) ((divisorsBound _ _).trans
           ((Nat.mul_le_mul this this).trans (le_trans (le_of_eq (by ring))
             (Nat.pow_le_pow_left (Nat.le_mul_of_pos_left _ (by omega)) 4)))))))
   obtain rfl := eq a m a' m' γ k h
   have aQ := subringInProof_12 a (t1 m) 1 oneMemPow
   obtain ⟨v, v1, v2, v3, gLePow⟩ := (lamBinEntropy (aevalIff_2 (A a 1)⁻¹.1 κ.x') ((hom _ (inv_mem aQ)).2 _ minInProof) _ (hom _ (lv γ k).1)).2 ((q₁ + q₁ ^ C' * P) ^ toSubringInProof) ⟨γ, k.1, rfl⟩ (by
     rw [aevalIffEqArithmeticAction_3]
-    exact_mod_cast smImpl _ _ (((derivIdealSheafIterate_pow_le (addLePow_3 Vright (addLePow_3 Vright (derivIdealSheafIterate_pow_le b₃ toSubringInProof) ((Nat.le_of_dvd q0 (Int.natAbs_dvd_natAbs.2
+    exact_mod_cast smImpl _ _ (((pow_le_pow_mul_of_le (addLePow_3 Vright (addLePow_3 Vright (pow_le_pow_mul_of_le b₃ toSubringInProof) ((Nat.le_of_dvd q0 (Int.natAbs_dvd_natAbs.2
       κ.b.toAffinePoint.2.2.2.1)).trans b₁)) (Vright.trans_eq (pow_one _).symm)) cm).trans (Nat.pow_le_pow_right (by omega) (by omega))).trans hZImpl) h)
   have ae := MvPolynomialIsHomogeneousCondition.singleIdentity_3 (show MvPolynomialIsHomogeneousCondition κ.D₁.L (A a 1).1 from aQ.1.1.1) (A a 1).mul_inv (zeroLocusGt v)
   refine ⟨Units.ext (Matrix.map_injective (Int.cast_injective (α := ℚ)) ((congrArg Units.val (gLePow (sc D D' i q s τ q₁ κ _ _ v _

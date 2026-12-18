@@ -142,7 +142,7 @@ theorem matrixLogBound_2 : ElimNeZeroCondition_14 := by
       have e2 := (matrixInProof_102.matrixMulVec_3 hN hN.hOneLeR (φ.2 : ℕ)).2
       have e : ShiftedCoefficientFamilies.mulVecInProof (2 * r : ℝ≥0)
           (fun x : SubringOrderExponentTestData Φ β r => matrixInProof_102.dotProductInProof h η β r k₀ (x.1.2 : ℕ) (x.2 : ℕ)) φ i m μ =
-          ρ * (matrixInProof_102 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ (φ.2 : ℕ)) (i : ℕ)).of_applyInProof h η m μ := by
+          ρ * (matrixInProof_102 h η β r k₀ (RampProfiles.rampMatrix r η k₀ (φ.2 : ℕ)) (i : ℕ)).of_applyInProof h η m μ := by
         rw [show ShiftedCoefficientFamilies.mulVecInProof (2 * r : ℝ≥0) (fun x : SubringOrderExponentTestData Φ β r => matrixInProof_102.dotProductInProof h η β r k₀ (x.1.2 : ℕ) (x.2 : ℕ)) φ =
           ShiftedCoefficientFamilies.mulVecInProof (Φ := Unit) (r := stepCount β r) (2 * r : ℝ≥0)
             (fun b => matrixInProof_102.dotProductInProof h η β r k₀ (φ.2 : ℕ) (b.2 : ℕ)) () from rfl, e1, e2]

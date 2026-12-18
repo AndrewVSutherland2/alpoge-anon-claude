@@ -64,7 +64,7 @@ private theorem wMembership_29 {F : Type} [Field F] [NumberField F] {y : Fin (d 
   rw [mvPolynomialEqMul_9 h₀, map_prod, Finset.prod_eq_one fun p hp => one _ _ (Finset.mem_offDiag.1 hp).2.2, hb] at h
   simp at h
 
-private theorem sMemEval (count : PairForm.PairNumberFieldCondition) (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {G : ℕ → ℕ} (hG : ValuationCondition G)
+private theorem sMemEval (count : PairForm.PairNumberFieldCondition) (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {G : ℕ → ℕ} (hG : IsGrowthFunction G)
     (bGt : SizeCalculus.ModelCondition G) (small : FamAlgOfSizeCondition_3 G) {e : ℕ → ℕ → ℕ} {err : ℕ → ℕ → ℕ → ℝ → ℝ} (impArithmeticGt : DivisorialModels.IsCMConditionIsAlgebraicCondition e err)
     {g : ℕ} (X : LocMeasureCondition d) (hy : X.FamImpl g X.y) : ∃ m : ℕ, 0 < m ∧ ∀ (F : Type) [Field F] [NumberField F]
       (y : Fin (d + 2) → F), Function.Injective y → Specialises X.y y →
@@ -76,8 +76,8 @@ private theorem sMemEval (count : PairForm.PairNumberFieldCondition) (argumentIn
   set P := X.abcStatementPair boundaryMemUniv (aevalNeZero_74 X) with hPdef
   have hd : d + 2 ≤ G^[0] g := hy.1
   have hP : ∀ i, 2 ≤ i → AlgebraicIndependentAlgOfSize (G^[i] g) P X.index := fun i hi => X.indexInProof _ _
-    ⟨hG.up hd (Nat.zero_le i), fun a => algOfSize (hG.bLePow i g) (hy.2 a)⟩ (boundedDegree
-      (hG.up (hG.mulLeMax (hG.mulLeMax hd hd) (hG.up (le_trans (by omega) hd) (Nat.zero_le 1))) hi) boundedDegreeBoundary)
+    ⟨hG.up hd (Nat.zero_le i), fun a => algOfSize (hG.le_iterate i g) (hy.2 a)⟩ (boundedDegree
+      (hG.up (hG.mul_le_iterate_succ (hG.mul_le_iterate_succ hd hd) (hG.up (le_trans (by omega) hd) (Nat.zero_le 1))) hi) boundedDegreeBoundary)
   have hm₁ : m + j ≤ G^[1] g := hmjImpl
   have mvPolynomialBound_3 := fun {σ : Type} (i : σ) => (boundedDegree_2 σ Unit 1 1 0 0).2.2.1 i
   have boundedDegree_72 := fun {σ : Type} {s : ℕ} {p : MvPolynomial σ ℤ} => (boundedDegree_2 σ Unit s s p 0).2.2.2.2.2.2.2.1
@@ -96,7 +96,7 @@ private theorem sMemEval (count : PairForm.PairNumberFieldCondition) (argumentIn
         · exact (hP 3 (by norm_num)).2.2.1 b
       · refine boundedDegree ?_ (boundedDegree_11 (boundedDegree_11 (boundedDegree_72 (mvPolynomialBound_3 _) j) (mvPolynomialBound_3 _)) (boundedDegree_72
           ((boundedDegree_2 _ _ 1 1 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 _ _ fun c _ => mvPolynomialBound_3 _).2 m))
-        refine hG.add_memInProof (hG.up (le_trans (by omega) hm₁) (by norm_num)) (hG.mulLeMax (le_trans (by omega) hm₁) ?_)
+        refine hG.add_le_iterate_succ (hG.up (le_trans (by omega) hm₁) (by norm_num)) (hG.mul_le_iterate_succ (le_trans (by omega) hm₁) ?_)
         simpa using hG.up (hn.trans hd) (Nat.zero_le 1)
       · exact boundedDegree (Nat.zero_le _) (by simpa using boundedDegree_72 (mvPolynomialBound_3 none) 0)
       · simp [matrixDetEqProd (X.derivationInProof_14 _ (aevalNeZero_74 X)), P]
@@ -116,7 +116,7 @@ private theorem sMemEval (count : PairForm.PairNumberFieldCondition) (argumentIn
     have h := hspec (MvPolynomial.X 1 - 1) (by simp [X.one])
     rwa [map_sub, aeval_X, map_one, sub_eq_zero] at h
   refine (impArithmeticGt (G^[5] g) P X.index m 0 (d + 1) _ (fun i => MvPolynomial.X i ^ j) f⁻¹
-    ⟨hP 5 (by norm_num), hG.up (hG.add_memInProof (i := 1) (by omega) (hG.up (le_trans (by omega) hd) (by norm_num)))
+    ⟨hP 5 (by norm_num), hG.up (hG.add_le_iterate_succ (i := 1) (by omega) (hG.up (le_trans (by omega) hd) (by norm_num)))
       (by norm_num), hquot⟩ hdivImpl
     (fun i => boundedDegree (hG.up (le_trans (by omega) hm₁) (by norm_num)) (boundedDegree_72 (mvPolynomialBound_3 i) j))
     (fun i => by simp [mul_comm, hf]) F (y ∘ Fin.succ)
@@ -149,7 +149,7 @@ private theorem sMemEval (count : PairForm.PairNumberFieldCondition) (argumentIn
     rw [one_sub_div hg.ne', ← mul_div_assoc, div_le_iff₀ hg]
     linarith
   have hε : (1 / ((G^[5] g : ℕ) + 1) : ℝ) ≤ m * (1 / (g + 1)) :=
-    (one_div_le_one_div_of_le hg (by exact_mod_cast Nat.succ_le_succ (hG.bLePow 5 g))).trans
+    (one_div_le_one_div_of_le hg (by exact_mod_cast Nat.succ_le_succ (hG.le_iterate 5 g))).trans
       (le_mul_of_one_le_left (by positivity) hm')
   rw [← sub_le_iff_le_add', le_div_iff₀ (by positivity), show (2 / (g + 1) : ℝ) = 2 * (1 / (g + 1)) by ring]
   have a₁ := mul_le_mul_of_nonneg_right hj ht
@@ -164,8 +164,8 @@ theorem countSums : LiftLogConditionCondition_2 := by
   refine ⟨fun v g d X hy F _ _ y hinj hspec => ?_, fun v g d X hy F _ _ y hinj hspec => ?_⟩ <;>
     obtain ⟨m, hm, h⟩ := sMemEval count argumentInProof_160 hG bGt small v X hy <;>
     have hm' : (1 : ℝ) ≤ m := Nat.one_le_cast.2 hm
-  · have hb : G₀ (G^[5] g + finrank ℚ F) ≤ G' (g + finrank ℚ F) := (le _).trans (hL.le (hG.powBoundInProof_4 (hG.add_memInProof
-      (hG.powLeSize le_rfl (Nat.le_add_right _ _)) ((Nat.le_add_left _ _).trans (hG.bLePow 5 _)))) (by norm_num))
+  · have hb : G₀ (G^[5] g + finrank ℚ F) ≤ G' (g + finrank ℚ F) := (le _).trans (hL.le (hG.powBoundInProof_4 (hG.add_le_iterate_succ
+      (hG.iterate_mono le_rfl (Nat.le_add_right _ _)) ((Nat.le_add_left _ _).trans (hG.le_iterate 5 _)))) (by norm_num))
     refine (h F y hinj hspec).imp (exceptionalInProof hb) fun h => h.trans (add_le_add le_rfl ?_)
     rw [add_div, mul_div_cancel_left₀ _ (by positivity)]
     exact add_le_add le_rfl ((div_le_self (by positivity) hm').trans (Nat.cast_le.2 hb))

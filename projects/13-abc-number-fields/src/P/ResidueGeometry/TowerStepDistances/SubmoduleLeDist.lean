@@ -39,7 +39,7 @@ theorem _root_.Arithmetic.ScaleRegime.submoduleLeDist {x x' : (MixedSampleSpace 
     projectionToBaseCongrMatrixEq iL.symm (submoduleInjective_2 _ _) (hx'.isCentered _ eInProof) (hx'.eqv.aevalEqU eInProof)
         ((hx.eqv.aevalEqU affineInProof).mono (submoduleInjective _ _))]
   have d₁ := distLeAdd_6 h.powBoundLamLe h.logBound_27 hx.eqv (oneSmulGe le) affineInProof hi.2.1 fVImpl idealInProof_5 (by linarith)
-  have d₂ := isOpenMemTarget h.powBoundLamLe h.logBound_27 hx.eqv (oneSmulGe le) affineInProof hE.1
+  have d₂ := dist_le_of_eventProbability_le h.powBoundLamLe h.logBound_27 hx.eqv (oneSmulGe le) affineInProof hE.1
     ((addBound_5 idealInProof_5 hE.2 fun ω h₁ h₂ => not_not.2 ((not_not.1 h₁).trans (not_not.1 h₂).symm)).trans
         (by linarith))
   simp only [NNReal.coe_one] at d₁ d₂

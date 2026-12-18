@@ -44,13 +44,13 @@ theorem kposSupportMonomial (hclosedInProof : PadicValIntENNRealTheory.PrimesLog
     fun q m => ?_⟩
   · refine (hclosedInProof A C.E hAlgebraicClosureIdentity_2 s).trans ?_
     have hD := A.valueNonneg_4 powMemSubmodule_2
-    have differentiableOnEqExp : 0 ≤ Real.log (2 * H * (k * R : ℝ)) := by
+    have argumentInProof_397 : 0 ≤ Real.log (2 * H * (k * R : ℝ)) := by
       have h := Real.log_natCast_nonneg (2 * H * (k * R))
       push_cast at h
       exact h
     simp only [logInProof_6, C.lab, hCardLeR, C.diteEqLeftConstEq]
     push_cast
-    nlinarith [mul_nonneg (sq_nonneg ((k : ℝ) * R)) differentiableOnEqExp]
+    nlinarith [mul_nonneg (sq_nonneg ((k : ℝ) * R)) argumentInProof_397]
   have := Fact.mk q.2
   set u : ℤ := (((q : ℕ) ^ m : ℕ) : ℤ) with hu
   have vMemSubmodule_2 : (0 : ℤ) < u := by rw [hu]; exact_mod_cast pow_pos q.2.pos m

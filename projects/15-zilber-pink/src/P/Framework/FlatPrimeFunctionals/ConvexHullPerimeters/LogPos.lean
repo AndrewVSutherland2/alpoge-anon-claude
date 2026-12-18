@@ -72,11 +72,11 @@ theorem logPos_13 {η : ℝ} (hη : 0 < η) : ∀ᶠ m : ℕ in atTop, ∀ s : �
   have uniformPoints := Real.one_le_exp hs
   have hy : 1 ≤ (m : ℝ) * Real.exp s := by nlinarith
   have hd : (0 : ℝ) < ⌊(m : ℝ) * Real.exp s⌋₊ := by exact_mod_cast Nat.floor_pos.2 hy
-  have differentiableOnEqExp : Real.log m + s = Real.log ((m : ℝ) * Real.exp s) := by
+  have argumentInProof_397 : Real.log m + s = Real.log ((m : ℝ) * Real.exp s) := by
     rw [Real.log_mul (by positivity) (Real.exp_pos s).ne', Real.log_exp]
-  refine ⟨_, Nat.floor_pos.2 hy, ?_, differentiableOnEqExp ▸ Real.log_le_log hd (Nat.floor_le (by linarith))⟩
+  refine ⟨_, Nat.floor_pos.2 hy, ?_, argumentInProof_397 ▸ Real.log_le_log hd (Nat.floor_le (by linarith))⟩
   calc Real.log m + s - η = Real.log ((m : ℝ) * Real.exp s * Real.exp (-η)) := by
-        rw [Real.log_mul (by positivity) (Real.exp_pos _).ne', ← differentiableOnEqExp, Real.log_exp]; ring
+        rw [Real.log_mul (by positivity) (Real.exp_pos _).ne', ← argumentInProof_397, Real.log_exp]; ring
     _ ≤ _ := Real.log_le_log (by positivity) (by
         nlinarith [Nat.lt_floor_add_one ((m : ℝ) * Real.exp s),
           mul_nonneg (mul_nonneg (by linarith : (0 : ℝ) ≤ m) hq.le) (sub_nonneg.2 uniformPoints)])

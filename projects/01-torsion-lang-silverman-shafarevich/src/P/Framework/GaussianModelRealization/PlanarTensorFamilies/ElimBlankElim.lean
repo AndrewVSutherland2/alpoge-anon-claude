@@ -11,7 +11,7 @@ namespace ArithmeticProofFramework.FlatRealization.BlankFlatTheory
 variable {A ι ρ : Type} [Fintype A] [Fintype ι] [Fintype ρ]
 
 open Classical in
-@[reducible] def elimBlank (a : ι → mvPolynomialMatrix A) : PostCarrier_2 where
+@[reducible] def elimBlank (a : ι → PlanarTensorFamily A) : PostCarrier_2 where
   L := Σ i, (a i).L
   X p := Option ((a p.1).X p.2)
   d p := (a p.1).d p.2
@@ -19,16 +19,16 @@ open Classical in
   blank _ := none
   hBlankEqZero _ := rfl
 
-@[reducible] def aevalIdentity_17 (a : ι → mvPolynomialMatrix A) (v : Matrix ρ ι ℚ) : subringInProof_5 (elimBlank a) (ρ × A) where
+@[reducible] def aevalIdentity_17 (a : ι → PlanarTensorFamily A) (v : Matrix ρ ι ℚ) : subringInProof_5 (elimBlank a) (ρ × A) where
   O := ι
   Z := Unit
-  T i _ k x := v k.1 i * kroneckerMapTraceEnd.recInProof (X := fun i => (a i).X) i ((a i).T k.2) x
-  w i := (a i).finsuppStrictBound
+  T i _ k x := v k.1 i * WeightedLabelledTensor.recInProof (X := fun i => (a i).X) i ((a i).T k.2) x
+  w i := (a i).weightOffset
 
-def cardOrderEmbOfFin (ρ A : Type) [Fintype A] (c : ℝ) : ρ → mvPolynomialMatrix A := fun _ => (mvPolynomialMatrix.subInProof_9 A).up c
+def cardOrderEmbOfFin (ρ A : Type) [Fintype A] (c : ℝ) : ρ → PlanarTensorFamily A := fun _ => (PlanarTensorFamily.subInProof_9 A).up c
 
 open Classical in
-def recInProof_11 (c : ℝ) (k : ρ × A) : ∀ l, (mvPolynomialMatrix.detEqFromCols (cardOrderEmbOfFin ρ A c)).X l :=
+def recInProof_11 (c : ℝ) (k : ρ × A) : ∀ l, (PlanarTensorFamily.glue (cardOrderEmbOfFin ρ A c)).X l :=
   Option.rec k.1 fun p => if p.1 = k.1 then some k.2 else none
 
 theorem injectiveRec (c : ℝ) : Function.Injective (recInProof_11 (ρ := ρ) (A := A) c) := by
@@ -38,11 +38,11 @@ theorem injectiveRec (c : ℝ) : Function.Injective (recInProof_11 (ρ := ρ) (A
   have key : ∀ ω : A, recInProof_11 c (r, ω) (some ⟨r, ()⟩) = some ω := fun _ => ite_eq_left rfl
   rw [Option.some_injective _ ((key ω).symm.trans ((congrFun e _).trans (key ω')))]
 
-theorem recEqOne (c : ℝ) (k : ρ × A) : (mvPolynomialMatrix.detEqFromCols (cardOrderEmbOfFin ρ A c)).T k (recInProof_11 c k) = 1 := by
+theorem recEqOne (c : ℝ) (k : ρ × A) : (PlanarTensorFamily.glue (cardOrderEmbOfFin ρ A c)).T k (recInProof_11 c k) = 1 := by
   refine (ite_eq_left rfl).trans ((arithmeticActionIdentity_21 (X := fun r => (cardOrderEmbOfFin ρ A c r).X) (x := fun _ => k.2)
     (fun j _ hj => ite_eq_right hj) fun _ => ite_eq_left rfl).trans (ite_eq_left rfl))
 
-theorem jIdentity_5 {c : ℝ} {k : ρ × A} {z} (h : (mvPolynomialMatrix.detEqFromCols (cardOrderEmbOfFin ρ A c)).T k z ≠ 0) : z = recInProof_11 c k := by
+theorem jIdentity_5 {c : ℝ} {k : ρ × A} {z} (h : (PlanarTensorFamily.glue (cardOrderEmbOfFin ρ A c)).T k z ≠ 0) : z = recInProof_11 c k := by
   classical
   obtain ⟨h1, h2⟩ := ite_ne_right_iff.1 h
   obtain ⟨h3, x, hx, h4⟩ := iteNeRightIffExistsNeZeroOfSumNeNe h2
@@ -55,7 +55,7 @@ theorem jIdentity_5 {c : ℝ} {k : ρ × A} {z} (h : (mvPolynomialMatrix.detEqFr
       exact (hx l).trans ((congrArg some h5).trans (ite_eq_left rfl).symm)
     · exact (h3 r l hr).trans (ite_eq_right hr).symm
 
-variable (s c : ℝ) (a : ι → mvPolynomialMatrix A) (v : Matrix ρ ι ℚ)
+variable (s c : ℝ) (a : ι → PlanarTensorFamily A) (v : Matrix ρ ι ℚ)
 
 def adjoinIdentity_16 (i : ι) (k : ρ × A) (x : ∀ l, (elimBlank a).X l) : ∀ l, (adjoinIdentity s (cardOrderEmbOfFin ρ A c) a v).X l :=
   Sum.rec (recInProof_11 c k) (Option.rec i x)
@@ -80,15 +80,15 @@ theorem zEqAdjoinIdentity (z) (h : (adjoinIdentity s (cardOrderEmbOfFin ρ A c) 
   rintro (l | _ | p)
   exacts [congrFun h3 l, rfl, rfl]
 
-theorem adjoinIdentityEqElimBlank (i k x) : (adjoinIdentity s (cardOrderEmbOfFin ρ A c) a v).supportLeUniv (adjoinIdentity_16 s c a v i k x) =
-    c + ((a i).finsuppStrictBound + ∑ l, (elimBlank a).wt l (x l)) - s * Real.log (Fintype.card A) := by
-  have h1 : ∑ l, (mvPolynomialMatrix.detEqFromCols (cardOrderEmbOfFin ρ A c)).wt l (recInProof_11 c k l) = c := by
+theorem adjoinIdentityEqElimBlank (i k x) : (adjoinIdentity s (cardOrderEmbOfFin ρ A c) a v).totalWeight (adjoinIdentity_16 s c a v i k x) =
+    c + ((a i).weightOffset + ∑ l, (elimBlank a).wt l (x l)) - s * Real.log (Fintype.card A) := by
+  have h1 : ∑ l, (PlanarTensorFamily.glue (cardOrderEmbOfFin ρ A c)).wt l (recInProof_11 c k l) = c := by
     refine (Fintype.sum_option _).trans
       ((congrArg₂ (· + ·) (zero_add c) (sum_eq_zero fun p _ => ?_)).trans (add_zero c))
     change Option.elim (recInProof_11 c k (some p)) 0 (fun _ => (0 : ℝ)) = 0
     cases recInProof_11 c k (some p) <;> rfl
-  have h2 : ∑ l, (mvPolynomialMatrix.detEqFromCols a).wt l (Option.rec (motive := (mvPolynomialMatrix.detEqFromCols a).X) i x l) =
-      (a i).finsuppStrictBound + ∑ l, (elimBlank a).wt l (x l) := Fintype.sum_option _
+  have h2 : ∑ l, (PlanarTensorFamily.glue a).wt l (Option.rec (motive := (PlanarTensorFamily.glue a).X) i x l) =
+      (a i).weightOffset + ∑ l, (elimBlank a).wt l (x l) := Fintype.sum_option _
   refine (congrArg₂ (· + ·) ((Fintype.sum_sum_type _).trans (congrArg₂ (· + ·) h1 h2)) rfl).trans ?_
   change _ + (0 + 0 + -(s * Real.log (Fintype.card A))) = _
   ring
@@ -108,16 +108,16 @@ theorem adjoinIdentityEqExp_2 (F : Flat) {c G : ℝ} (hc : c = 0) (hG : 0 < G) :
       exacts [congrFun e (.inr none), rfl, injectiveRec c (funext fun l => congrFun e (.inl l)),
         congrFun e (.inr (some p))]
     · obtain ⟨i, k, x, rfl⟩ := zEqAdjoinIdentity s c a v z hz
-      exact ⟨weierstrassCurveSubmodule.recInProof_4 i () k x, rfl⟩
-    · obtain ⟨i, _, k, x, rfl⟩ := weierstrassCurveSubmodule.pointsNeMvPolynomial x
+      exact ⟨ExtendedLeg.recInProof_4 i () k x, rfl⟩
+    · obtain ⟨i, _, k, x, rfl⟩ := ExtendedLeg.pointsNeMvPolynomial x
       refine Eq.trans ?_ (adjoinIdentityEqElimBlank s c a v i k x).symm
       have := (aevalIdentity_17 a v).recZModEqSum s s i () k x
-      simp only [kroneckerMapTraceEnd.supportLeUniv, add_zero] at this
+      simp only [WeightedLabelledTensor.totalWeight, add_zero] at this
       refine (congrArg₂ (· + ·) this rfl).trans ?_
       change _ + (0 + -(s * Real.log (Fintype.card A))) = _
       rw [hc]
       ring
-  exact (le_antisymm (key.2.sumLeCard F hG) (key.1.sumLeCard F hG)).trans (kroneckerMapTraceEnd.expIdentity_8 F _ _)
+  exact (le_antisymm (key.2.sumLeCard F hG) (key.1.sumLeCard F hG)).trans (WeightedLabelledTensor.expIdentity_8 F _ _)
 
 @[reducible] def subringElimBlank : subringInProof_5 (elimBlank a) (ρ × A) where
   O := ι ⊕ ρ × A
@@ -130,7 +130,7 @@ theorem subringSubmoduleMembership : (subringInProof_5.submoduleMembership_2 (el
 
 theorem inlEqAevalIdentity : (subringElimBlank a v).intermediateFieldGt .inl = aevalIdentity_17 a v := rfl
 
-def elimInProof_60 (ρ : Type) (a : ι → mvPolynomialMatrix A) : ι ⊕ ρ → mvPolynomialMatrix A := Sum.elim a (cardOrderEmbOfFin ρ A 0)
+def elimInProof_60 (ρ : Type) (a : ι → PlanarTensorFamily A) : ι ⊕ ρ → PlanarTensorFamily A := Sum.elim a (cardOrderEmbOfFin ρ A 0)
 
 open Classical in
 def elimBlankElim (o : ι ⊕ ρ × A) (x : ∀ l, (elimBlank a).X l) : ∀ l, (elimBlank (elimInProof_60 ρ a)).X l
@@ -138,8 +138,8 @@ def elimBlankElim (o : ι ⊕ ρ × A) (x : ∀ l, (elimBlank a).X l) : ∀ l, (
   | ⟨.inr r, _⟩ => o.elim (fun _ => none) fun k => if r = k.1 then some k.2 else none
 
 theorem elimInl_12 (i : ι) (T : (∀ l, (a i).X l) → ℚ) (x) :
-    kroneckerMapTraceEnd.recInProof (X := fun i => (a i).X) i T x =
-      kroneckerMapTraceEnd.recInProof (X := fun j => (elimInProof_60 ρ a j).X) (.inl i) T (elimBlankElim a (.inl i) x) := by
+    WeightedLabelledTensor.recInProof (X := fun i => (a i).X) i T x =
+      WeightedLabelledTensor.recInProof (X := fun j => (elimInProof_60 ρ a j).X) (.inl i) T (elimBlankElim a (.inl i) x) := by
   by_cases h : (∀ j l, j ≠ i → x ⟨j, l⟩ = none) ∧ ∃ y : ∀ l, (a i).X l, ∀ l, x ⟨i, l⟩ = some (y l)
   · obtain ⟨h1, y, hy⟩ := h
     refine (arithmeticActionIdentity_21 h1 hy).trans (arithmeticActionIdentity_21 (X := fun j => (elimInProof_60 ρ a j).X) (i := .inl i) (x := y)
@@ -154,7 +154,7 @@ theorem elimInl_12 (i : ι) (T : (∀ l, (a i).X l) → ℚ) (x) :
 
 open Classical in
 theorem elimInr_55 (k : ρ × A) (ω : A) (x) :
-    kroneckerMapTraceEnd.recInProof (X := fun j => (elimInProof_60 ρ a j).X) (.inr k.1) ((mvPolynomialMatrix.subInProof_9 A).T ω) (elimBlankElim a (.inr k) x) =
+    WeightedLabelledTensor.recInProof (X := fun j => (elimInProof_60 ρ a j).X) (.inr k.1) ((PlanarTensorFamily.subInProof_9 A).T ω) (elimBlankElim a (.inr k) x) =
       if k.2 = ω ∧ x = (elimBlank a).blank then 1 else 0 := by
   by_cases hx : x = (elimBlank a).blank
   · refine (arithmeticActionIdentity_21 (X := fun j => (elimInProof_60 ρ a j).X) (i := .inr k.1) (x := fun _ => k.2) ?_
@@ -174,18 +174,18 @@ theorem elimBlankIdentity (o : ι ⊕ ρ × A) (x) :
 theorem recZModZXCondition [DecidableEq ρ] (h : ℝ) :
     ((subringElimBlank a v).recZMod h s).ZXCondition ((aevalIdentity_17 (elimInProof_60 ρ a) (Matrix.fromCols v 1)).recZMod h s) := by
   classical
-  refine keyProdIteZero (fun x => weierstrassCurveSubmodule.recInProof_4 (Sum.map id Prod.fst (x .o)) () (x .t) (elimBlankElim a (x .o) fun l => x (.hidImpl l)))
+  refine keyProdIteZero (fun x => ExtendedLeg.recInProof_4 (Sum.map id Prod.fst (x .o)) () (x .t) (elimBlankElim a (x .o) fun l => x (.hidImpl l)))
     ?_ (fun x => ?_) fun x _ => ?_
   · rintro (_ | _ | _ | ⟨i | r, l⟩) x₁ x₂ e
     exacts [congrArg (Sum.map id Prod.fst) (e .o rfl), rfl, e .t rfl, e (.hidImpl ⟨i, l⟩) rfl,
       congrArg (fun o => elimBlankElim a o (fun l => x₁ (.hidImpl l)) ⟨.inr r, l⟩) (e .o rfl)]
-  · obtain ⟨o, _, k, x, rfl⟩ := weierstrassCurveSubmodule.pointsNeMvPolynomial x
+  · obtain ⟨o, _, k, x, rfl⟩ := ExtendedLeg.pointsNeMvPolynomial x
     rcases o with i | k'
     · exact congrArg (v k.1 i * ·) (elimInl_12 a i _ x)
     · refine Eq.trans ?_ (congrArg ((1 : Matrix ρ ρ ℚ) k.1 k'.1 * ·) (elimInr_55 a k' k.2 x).symm)
       change (subringInProof_5.submoduleMembership_2 (elimBlank a) (ρ × A)).T k' () k x = _
       simp only [Matrix.one_apply, Prod.ext_iff, ite_mul, one_mul, zero_mul, eq_comm (a := k.1), and_assoc, ite_and]
-  · obtain ⟨o, _, k, x, rfl⟩ := weierstrassCurveSubmodule.pointsNeMvPolynomial x
+  · obtain ⟨o, _, k, x, rfl⟩ := ExtendedLeg.pointsNeMvPolynomial x
     refine (subringInProof_5.recZModEqSum _ _ _ _ _ _ _).trans_le (le_of_le_of_eq ?_ (subringInProof_5.recZModEqSum _ _ _ _ _ _ _).symm)
     refine add_le_add ?_ (elimBlankIdentity a o x).ge
     rcases o with i | k'

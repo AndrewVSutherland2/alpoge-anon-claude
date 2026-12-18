@@ -10,8 +10,8 @@ open scoped NNReal BigOperators
 
 namespace ArithmeticProofFramework.Ultralimits
 
-theorem UltrafilterFilterAtTopUniformOnData.LocMeasureCondition_2.monoOfForall {R : UltrafilterFilterAtTopUniformOnData} {σ : Type} [Fintype σ] {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) {α γ : σ}
-    (hNeInProof : α ≠ γ) {u : uniformOnInProof}
+theorem UltrafilterFilterAtTopUniformOnData.LocMeasureCondition_2.monoOfForall {R : UltrafilterFilterAtTopUniformOnData} {σ : Type} [Fintype σ] {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z) {α γ : σ}
+    (hNeInProof : α ≠ γ) {u : IntSeq}
     (hu : ∀ᶠ i in (R.U : Filter ℕ), R.J i * |(u i : ℝ)| * Real.exp (z γ i) ≤ Real.exp (z α i)) :
     R.MeasureUniformOnCondition (Z α + u • Z γ) (z α) := by
   refine (UltrafilterFilterAtTopUniformOnData.addGt_9 (h.addGtLog α) (V := Z ∘ fun _ : Unit => γ) (fun _ => h.1 γ) (h.measureGtMono α _ fun _ => hNeInProof.symm)
@@ -25,7 +25,7 @@ theorem UltrafilterFilterAtTopUniformOnData.LocMeasureCondition_2.monoOfForall {
   exact (mul_le_mul_of_nonneg_left small (by positivity)).trans hi
 
 namespace ConeActMulActionDepthData
-variable {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthData R) {𝔭 : valuationSubringInProof} {σ τ : Type} [Fintype σ] [Fintype τ] {Z Z' : σ → submoduleProjectiveVarieties}
+variable {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthData R) {𝔭 : valuationSubringInProof} {σ τ : Type} [Fintype σ] [Fintype τ] {Z Z' : σ → IntVariableSeq}
 
 def HZCondition (𝔭 : valuationSubringInProof) (x z : W.X) : Prop := ∀ p, W.limUnderAtTop 𝔭 x p + W.limUnderAtTop 𝔭 z p ≤ W.limUnderAtTop 𝔭 (x ⊞ z) p
 
@@ -80,20 +80,20 @@ theorem rangeInProof_48 (hWeightedHomogeneousComponent : 𝔭.SubringLamConditio
   obtain ⟨g, hg⟩ := W.fderivIdentity hZImpl.1 hZ'.1 (hZImpl.monoValueNonneg hZ')
   exact W.rangeInProof_61 hWeightedHomogeneousComponent (hg (fun α _ v => v α) fun α => ⟨_, hZImpl.addGtLog α⟩) h
 
-theorem famInProof_22 {Z : Fin 2 → submoduleProjectiveVarieties} {z} (hZImpl : R.LocMeasureCondition_2 Z z)
+theorem famInProof_22 {Z : Fin 2 → IntVariableSeq} {z} (hZImpl : R.LocMeasureCondition_2 Z z)
     (hz : ∀ᶠ i in (R.U : Filter ℕ), R.J i * Real.exp (z 1 i) ≤ Real.exp (z 0 i)) : FamImpl R ![Z 0 + Z 1, Z 0] := by
-  have size : R.MeasureUniformOnCondition (Z 0 + (1 : uniformOnInProof) • Z 1) (z 0) := hZImpl.monoOfForall zero_ne_one (by simpa using hz)
+  have size : R.MeasureUniformOnCondition (Z 0 + (1 : IntSeq) • Z 1) (z 0) := hZImpl.monoOfForall zero_ne_one (by simpa using hz)
   have mvPolynomialDvdAeval := (FamImpl.famInProof_2 hZImpl).mvPolynomialDvdAeval (α := 1) (γ := 0) one_ne_zero (β := 1) (χ := 1) (UltrafilterFilterAtTopUniformOnData.cGt 1)
     (.of_forall fun _ => one_ne_zero) ⟨z 0, by rwa [add_comm, one_smul _ (Z 0)]⟩
   convert mvPolynomialDvdAeval.comp (Equiv.swap 0 1).toEmbedding using 1
   funext α
   fin_cases α <;> simp [add_comm]
 
-theorem rangeInProof_46 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {Z Z' : Fin 2 → submoduleProjectiveVarieties} {z} (hZImpl : R.LocMeasureCondition_2 Z z) (hZ' : R.LocMeasureCondition_2 Z' z)
+theorem rangeInProof_46 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {Z Z' : Fin 2 → IntVariableSeq} {z} (hZImpl : R.LocMeasureCondition_2 Z z) (hZ' : R.LocMeasureCondition_2 Z' z)
     (hz : ∀ᶠ i in (R.U : Filter ℕ), R.J i * Real.exp (z 1 i) ≤ Real.exp (z 0 i))
     (h : W.IsClean 𝔭 (Set.range (W.K ![Z 0 + Z 1, Z 0]))) : W.IsClean 𝔭 (Set.range (W.K ![Z' 0 + Z' 1, Z' 0])) := by
   obtain ⟨g, hg⟩ := W.fderivIdentity hZImpl.1 hZ'.1 (hZImpl.monoValueNonneg hZ')
-  have form : ∀ Y : Fin 2 → submoduleProjectiveVarieties, (fun γ i ω => ![fun _ v => v 0 + v 1, fun _ (v : Fin 2 → ℤ) => v 0] γ i
+  have form : ∀ Y : Fin 2 → IntVariableSeq, (fun γ i ω => ![fun _ v => v 0 + v 1, fun _ (v : Fin 2 → ℤ) => v 0] γ i
       fun α => Y α i ω) = ![Y 0 + Y 1, Y 0] := fun Y => by
     funext γ
     fin_cases γ <;> rfl
@@ -103,9 +103,9 @@ theorem rangeInProof_46 (hWeightedHomogeneousComponent : 𝔭.SubringLamConditio
   exact W.rangeInProof_61 hWeightedHomogeneousComponent move h
 
 section Step
-variable [DecidableEq σ] [DecidableEq τ] {α γ : σ} {u : uniformOnInProof}
+variable [DecidableEq σ] [DecidableEq τ] {α γ : σ} {u : IntSeq}
 
-def UpdateCondition_3 (𝔭 : valuationSubringInProof) (u : uniformOnInProof) (Z : σ → submoduleProjectiveVarieties) (α γ : σ) : Prop :=
+def UpdateCondition_3 (𝔭 : valuationSubringInProof) (u : IntSeq) (Z : σ → IntVariableSeq) (α γ : σ) : Prop :=
   ∀ a, SubMembershipCondition (fun j => a (α, j)) (fun j => a (γ, j)) →
     W.ν 𝔭 (W.K (Function.update Z α (Z α + u • Z γ)) a) = W.ν 𝔭 (W.K Z a)
 
@@ -137,7 +137,7 @@ theorem updateCondition (hZImpl : FamImpl R Z) (e : τ ≃ σ) {α γ : τ} (hNe
 theorem updateCondition_2 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {z} (hZImpl : R.LocMeasureCondition_2 Z z) (hZ' : R.LocMeasureCondition_2 Z' z) (hNeInProof : α ≠ γ)
     (hs : ∃ y, R.MeasureUniformOnCondition (Z α + u • Z γ) y) (h : W.UpdateCondition_3 𝔭 u Z α γ) : W.UpdateCondition_3 𝔭 u Z' α γ := fun a ha => by
   obtain ⟨g, hg⟩ := W.fderivIdentity hZImpl.1 hZ'.1 (hZImpl.monoValueNonneg hZ')
-  have form : ∀ Y : σ → submoduleProjectiveVarieties, (fun δ i ω => (fun δ i (v : σ → ℤ) => if δ = α then v α + u i * v γ else v δ) δ i
+  have form : ∀ Y : σ → IntVariableSeq, (fun δ i ω => (fun δ i (v : σ → ℤ) => if δ = α then v α + u i * v γ else v δ) δ i
       fun β => Y β i ω) = Function.update Y α (Y α + u • Y γ) := fun Y => by
     funext δ i ω
     by_cases hδ : δ = α <;> simp [hδ]

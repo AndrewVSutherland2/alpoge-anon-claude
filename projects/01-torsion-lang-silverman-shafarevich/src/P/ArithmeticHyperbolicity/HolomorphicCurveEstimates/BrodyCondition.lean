@@ -275,7 +275,7 @@ theorem brodyCondition_2 : BrodyCondition_2 := by
     refine tendsto_nhds_unique (hBallMembership_14 (m + 1) z hz') ?_
     simp only [hAddEqExp_3]
     exact ((Complex.continuous_exp.tendsto _).comp (hBallMembership_15 m z hz)).smul (hBallMembership_14 m z hz)
-  obtain ⟨f, hfd, hfSImpl, c, a, hc, rEqZero, hfd0⟩ :=
+  obtain ⟨f, hfd, hfSImpl, c, a, hc, argumentInProof_438, hfd0⟩ :=
     TendstoUniformlyOnCauchyPowerTheory.spaceNeDeriv (fun y hy c hc => hToSubringIdentity y hy c hc) L Φ hDifferentiableOnStrictBound hBallMembership hNatDegreeLeG hrel
   have hMemBallSelfIdentity_2 : (0 : ℂ) ∈ ball (0 : ℂ) (((0 : ℕ) : ℝ) + 1) := mem_ball_self (by norm_num)
   have hAddNonnegIdentity_2 := hIndexNeSubgroup 0 0 hMemBallSelfIdentity_2
@@ -312,7 +312,7 @@ theorem brodyCondition_2 : BrodyCondition_2 := by
     rw [heq] at hi
     exact hi.unique hj
   have hzeroImpl := valueEqZero_1489 hG hBall_15 hparImpl
-  rw [rEqZero, hfd0, addIdentity_284 hG hAddNonnegIdentity_2 _ hc, hDerivIdentity_9] at hzeroImpl
+  rw [argumentInProof_438, hfd0, addIdentity_284 hG hAddNonnegIdentity_2 _ hc, hDerivIdentity_9] at hzeroImpl
   exact one_ne_zero hzeroImpl
 
 end Arithmetic.Hyperbolic

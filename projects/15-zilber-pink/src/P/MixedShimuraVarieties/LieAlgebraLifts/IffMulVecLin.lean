@@ -142,7 +142,7 @@ theorem matrixInProof_25.colIdentity (v w : MatrixMvPolynomialCondition E₂.n R
   exact ⟨rfl, elimBoundIdentity_2 h.p ..⟩
 end
 theorem matrixInProof_25.evalIdentity : MatrixMulApplyCondition E₂ B₂.E (Λ.map Int.cast) := ⟨by rw [matrixCast_4]; exact h.inj, h.colIdentity⟩
-theorem matrixInProof_25.subgroupEquiv_2 (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (lv : F.MemCongruenceSubgroupIff) {γ} (m : γ ∈ E₂.subMembership 3) : ∃ η, PureShimura.ArithmeticActionCondition_2 B₂.E.L B₂.E.y₀ η ∧
+theorem matrixInProof_25.subgroupEquiv_2 (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (lv : F.MemCongruenceSubgroupIff) {γ} (m : γ ∈ E₂.subMembership 3) : ∃ η, PureShimura.IsAut B₂.E.L B₂.E.y₀ η ∧
     ∀ w, algebraMapIffMul η *ᵥ (Λ.map Int.cast *ᵥ w) = Λ.map Int.cast *ᵥ (algebraMapIffMul γ *ᵥ w) := by
   obtain ⟨_, u, _, u', rfl⟩ := (subMembershipIff_2 h.p₂ lv dvd_rfl γ).1 m
   obtain ⟨α, v, δ, t, rfl⟩ := (subMembershipIff_2 B.prodIdentity_2 lv dvd_rfl _).1 u

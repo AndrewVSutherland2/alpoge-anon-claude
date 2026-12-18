@@ -32,10 +32,10 @@ public import P.VarietiesOverNumberFields.KaehlerDifferentials.SmoothOfRelativeD
 namespace Arithmetic.V.SchemeSetting
 open Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives
 
-theorem proConditionJump {G : ℕ → ℕ} (h₀ : ValuationCondition G) (bGt : ChainLiftValidData G SizeCalculus.ModelCondition) :
+theorem proConditionJump {G : ℕ → ℕ} (h₀ : IsGrowthFunction G) (bGt : HoldsAbove G SizeCalculus.ModelCondition) :
     (CharZeroIntermediateFieldCondition_4.ProCondition_3 (jump^[3] G) → ArithmeticSchemeSettingCondition_3 (jump (jump^[3] G))) ∧
       (CharZeroIntermediateFieldCondition_4.ProConditionPairConditionCondition (jump^[3] G) → ArithmeticSchemeSettingCondition_19 (jump (jump^[3] G))) := by
-  have top := bGt _ (h₀.jumpLeRoot 0 3)
+  have top := bGt _ (h₀.jump_iterate_le_add 0 3)
   have three : jump^[0 + 3] G = jump (jump^[2] G) := Function.iterate_succ_apply' jump 2 G
   have both := jumpInProof_25 mvPolynomialUniqueAlgEquiv hGGMulBound (h₀.valuationConditionEffectiveForm 2)
   rw [← three] at both

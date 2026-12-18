@@ -24,9 +24,9 @@ theorem expBound_4 {x A₁ η : ℝ} {k₀ : ℤ} (hx : 1 ≤ x) (hη : 0 < η) 
   have hfl := Int.sub_one_lt_floor (Real.log (x ^ (-A₁)) / η)
   rw [← hk] at hfl
   have hq : Real.log (x ^ (-A₁)) / η * η = Real.log (x ^ (-A₁)) := div_mul_cancel₀ _ hη.ne'
-  have differentiableOnEqExp : Real.log (x ^ (-A₁)) = -A₁ * Real.log x := Real.log_rpow hxpos _
+  have argumentInProof_397 : Real.log (x ^ (-A₁)) = -A₁ * Real.log x := Real.log_rpow hxpos _
   have h1 : (Real.log (x ^ (-A₁)) / η - 1) * η < (k₀ : ℝ) * η := mul_lt_mul_of_pos_right hfl hη
-  rw [sub_mul, hq, differentiableOnEqExp, one_mul] at h1
+  rw [sub_mul, hq, argumentInProof_397, one_mul] at h1
   have h2 : -((k₀ : ℝ) * η) ≤ A₁ * Real.log x + η := by linarith
   have h3 : Real.exp η ≤ 3 := by
     have := Real.exp_one_lt_d9

@@ -26,15 +26,15 @@ theorem isIntegralJInv (hFPImpl : MatrixIsSquareCondition) (hJImpl : PeriodPairC
     rw [← hg₂, PeriodPair.g₂, PeriodPair.g₂, periodPairLinearEquivEq heq]
   have h₃ : L.g₃ = c ^ 6 * (periodPair_3 τ₀).g₃ := by
     rw [← hg₃, PeriodPair.g₃, PeriodPair.g₃, periodPairLinearEquivEq heq]
-  obtain ⟨hc₄, hValueNeZero_19⟩ := hL
+  obtain ⟨hc₄, argumentInProof_432⟩ := hL
   rw [WeierstrassCurve.map_c₄] at hc₄
-  rw [WeierstrassCurve.map_c₆] at hValueNeZero_19
+  rw [WeierstrassCurve.map_c₆] at argumentInProof_432
   have e₄ : σ W.c₄ = c ^ 4 * periodPair_6 τ₀ := by
     rw [periodPair_6]
     linear_combination (-12) * hc₄ + 12 * h₂
   have e₆ : σ W.c₆ = c ^ 6 * periodPair_8 τ₀ := by
     rw [periodPair_8]
-    linear_combination (-216) * hValueNeZero_19 + 216 * h₃
+    linear_combination (-216) * argumentInProof_432 + 216 * h₃
   have hEvalEqAeval : σ W.Δ = c ^ 12 * periodPair_5 τ₀ := by
     have hr := congrArg σ W.c_relation
     simp only [map_mul, map_sub, map_pow, map_ofNat] at hr

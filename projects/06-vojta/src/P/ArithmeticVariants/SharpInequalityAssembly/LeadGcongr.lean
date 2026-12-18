@@ -69,7 +69,7 @@ private theorem frameLeMatrixLead (S : System) (lead : S.B → S.σ) (hl : S.Inl
       lt_of_lt_of_le zero_lt_one (le_ciSup_of_le (Finite.bddAbove_range _)
         (⟨.inl (lead (S.β (.inl s))), hl s⟩ : {l // S.β l = S.β (.inl s)})
         (by rw [hN.2 s, map_one]))
-    have hMvPolynomialEqZero_2 : 0 < ⨆ J, w (S.inlInProof_3 v J) := lt_of_lt_of_le zero_lt_one
+    have argumentInProof_415 : 0 < ⨆ J, w (S.inlInProof_3 v J) := lt_of_lt_of_le zero_lt_one
       (le_ciSup_of_le (Finite.bddAbove_range _) ⟨Sum.inl, rfl⟩ (by rw [hidImpl, map_one]))
     have hK : 0 < ((Fintype.card S.σ : ℝ) + 1) ^ Fintype.card S.σ * 3 ^ Fintype.card S.σ := by
       positivity
@@ -79,9 +79,9 @@ private theorem frameLeMatrixLead (S : System) (lead : S.B → S.σ) (hl : S.Inl
         (((Fintype.card S.σ : ℝ) + 1) ^ Fintype.card S.σ * 3 ^ Fintype.card S.σ) *
         ((∏ s, ⨆ l : {l // S.β l = S.β (.inl s)}, w (x l)) * w (S.matrixLead lead x v (a w))) :=
       Real.iSup_le (hab w) (by positivity)
-    have differentiableOnEqExp := Real.log_le_log hMvPolynomialEqZero_2 hle
+    have argumentInProof_397 := Real.log_le_log argumentInProof_415 hle
     rw [Real.log_mul hK.ne' (mul_pos hprodImpl hIdealEqBy).ne', Real.log_mul hprodImpl.ne' hIdealEqBy.ne',
-      Real.log_prod (fun s _ => (hInlIdentity_3 s).ne'), ← mul_pow, Real.log_pow] at differentiableOnEqExp
+      Real.log_prod (fun s _ => (hInlIdentity_3 s).ne'), ← mul_pow, Real.log_pow] at argumentInProof_397
     simp only [hP, hJvImpl, hM, hc0]
     linarith
   have hwb : ∀ w : FinitePlace F, P' w ≤ realInProof_100 w + ∑ s, M' s w := by
@@ -91,15 +91,15 @@ private theorem frameLeMatrixLead (S : System) (lead : S.B → S.σ) (hl : S.Inl
       lt_of_lt_of_le zero_lt_one (le_ciSup_of_le (Finite.bddAbove_range _)
         (⟨.inl (lead (S.β (.inl s))), hl s⟩ : {l // S.β l = S.β (.inl s)})
         (by rw [hN.2 s, map_one]))
-    have hMvPolynomialEqZero_2 : 0 < ⨆ J, w (S.inlInProof_3 v J) := lt_of_lt_of_le zero_lt_one
+    have argumentInProof_415 : 0 < ⨆ J, w (S.inlInProof_3 v J) := lt_of_lt_of_le zero_lt_one
       (le_ciSup_of_le (Finite.bddAbove_range _) ⟨Sum.inl, rfl⟩ (by rw [hidImpl, map_one]))
     have hprodImpl : 0 < ∏ s, ⨆ l : {l // S.β l = S.β (.inl s)}, w (x l) :=
       Finset.prod_pos fun s _ => hInlIdentity_3 s
     have hle : (⨆ J, w (S.inlInProof_3 v J)) ≤
         (∏ s, ⨆ l : {l // S.β l = S.β (.inl s)}, w (x l)) * w (S.matrixLead lead x v (b w)) :=
       Real.iSup_le (hbbImpl w) (by positivity)
-    have differentiableOnEqExp := Real.log_le_log hMvPolynomialEqZero_2 hle
-    rw [Real.log_mul hprodImpl.ne' hIdealEqBy.ne', Real.log_prod (fun s _ => (hInlIdentity_3 s).ne')] at differentiableOnEqExp
+    have argumentInProof_397 := Real.log_le_log argumentInProof_415 hle
+    rw [Real.log_mul hprodImpl.ne' hIdealEqBy.ne', Real.log_prod (fun s _ => (hInlIdentity_3 s).ne')] at argumentInProof_397
     simp only [hP', hValuePos_35, hM']
     linarith
   have hmult : ∑ w : InfinitePlace F, (w.mult : ℝ) = finrank ℚ F := by
@@ -148,9 +148,9 @@ private theorem cardBound_298 {a : ℕ} {G G' : ℕ → ℕ} (hS : MatrixTransla
     have h5 : (m + 2) ^ 3 ≤ (a + m + 2) ^ 3 := Nat.pow_le_pow_left (by omega) 3
     have h6Impl : (a + m + 2) ^ 3 ≤ (a + m + 2) ^ (a + 10) ^ 2 := Nat.pow_le_pow_right (by omega) he
     exact hn'.trans (h4.trans (h5.trans h6Impl))
-  have differentiableOnEqExp : Real.log (((n : ℝ) + 1) * 3) ≤ ((n : ℝ) + 1) * 3 := Real.log_le_self (by positivity)
+  have argumentInProof_397 : Real.log (((n : ℝ) + 1) * 3) ≤ ((n : ℝ) + 1) * 3 := Real.log_le_self (by positivity)
   calc (n : ℝ) * Real.log (((n : ℝ) + 1) * 3) ≤ n * (((n : ℝ) + 1) * 3) :=
-        mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)
+        mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)
     _ ≤ G' m := by exact_mod_cast (hpowImpl.trans (hS.1.2 m)).trans hG
 
 theorem leadGcongr_2 : IntermediateFieldSubmoduleMatrixData SystemLeadCondition_4 := by

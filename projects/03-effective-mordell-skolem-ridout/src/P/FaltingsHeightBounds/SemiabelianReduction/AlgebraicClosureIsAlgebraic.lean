@@ -181,13 +181,13 @@ theorem polynomialEqEval_19 (k : Type) [Field k] (p : ℕ) [Fact p.Prime] [CharP
   have hMulEqHt : Transcendental k' (existsArithmeticAbelianHeights k) := fun h => mulIdentity_19 (h.restrictScalars k)
   let toOverBaseChange : Polynomial k' →+* ValuationSubringIdealCondition_2 k :=
     Polynomial.eval₂RingHom (algebraMap k' (ValuationSubringIdealCondition_2 k)) (existsArithmeticAbelianHeights k)
-  have hConstantCoeffEqZero : nonZeroDivisors (Polynomial k') ≤ (nonZeroDivisors (ValuationSubringIdealCondition_2 k)).comap toOverBaseChange := by
+  have argumentInProof_407 : nonZeroDivisors (Polynomial k') ≤ (nonZeroDivisors (ValuationSubringIdealCondition_2 k)).comap toOverBaseChange := by
     intro P hP
     rw [Submonoid.mem_comap, mem_nonZeroDivisors_iff_ne_zero]
     have hP' : P ≠ 0 := nonZeroDivisors.ne_zero hP
     intro h0
     exact hMulEqHt ⟨P, hP', by rw [Polynomial.aeval_def]; exact h0⟩
-  let φ : RatFunc k' →+* ValuationSubringIdealCondition_2 k := RatFunc.liftRingHom toOverBaseChange hConstantCoeffEqZero
+  let φ : RatFunc k' →+* ValuationSubringIdealCondition_2 k := RatFunc.liftRingHom toOverBaseChange argumentInProof_407
   let fractionRingMvPolynomial_13 : Algebra (RatFunc k') (ValuationSubringIdealCondition_2 k) := φ.toAlgebra
   let iA : Algebra (Polynomial k') (ValuationSubringIdealCondition_2 k) :=
     (φ.comp (algebraMap (Polynomial k') (RatFunc k'))).toAlgebra
@@ -195,7 +195,7 @@ theorem polynomialEqEval_19 (k : Type) [Field k] (p : ℕ) [Fact p.Prime] [CharP
     IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have hA : ∀ P : Polynomial k', algebraMap (Polynomial k') (ValuationSubringIdealCondition_2 k) P =
       Polynomial.eval₂ (algebraMap k' (ValuationSubringIdealCondition_2 k)) (existsArithmeticAbelianHeights k) P := fun P =>
-    RatFunc.liftRingHom_algebraMap toOverBaseChange hConstantCoeffEqZero P
+    RatFunc.liftRingHom_algebraMap toOverBaseChange argumentInProof_407 P
   have hAC : ∀ c : k', algebraMap (Polynomial k') (ValuationSubringIdealCondition_2 k) (Polynomial.C c) = c := fun c => by
     rw [hA, Polynomial.eval₂_C]; rfl
   have modInProof : algebraMap (Polynomial k') (ValuationSubringIdealCondition_2 k) Polynomial.X = existsArithmeticAbelianHeights k := by

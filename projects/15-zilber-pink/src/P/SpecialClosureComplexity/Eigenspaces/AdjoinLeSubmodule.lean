@@ -318,9 +318,9 @@ theorem xIdentity_50 {π : FlipCondition n ℚ_[l]} (h : diagonalFMembership L �
   obtain ⟨y, rfl⟩ := h.2.2.2.1.ge m
   rw [mulVecLin_apply, mulVec_mulVec, h.2.1]
 theorem aevalIdentityMembership_5 {π : FlipCondition n ℚ_[l]} (h : diagonalFMembership L π V) (x : MatrixMvPolynomialCondition n ℚ_[l]) : π *ᵥ x ∈ V := h.2.2.2.1.le ⟨x, rfl⟩
-theorem vecMulTransposeDotProductMulVecEq_2 {π : FlipCondition n ℚ_[l]} (h : diagonalFMembership L π V) (x y : MatrixMvPolynomialCondition n ℚ_[l]) : (π *ᵥ x) ⬝ᵥ isKillingDistinct L ℚ_[l] *ᵥ y = x ⬝ᵥ isKillingDistinct L ℚ_[l] *ᵥ π *ᵥ y := by
+theorem vecMulTransposeDotProductMulVecEq_2 {π : FlipCondition n ℚ_[l]} (h : diagonalFMembership L π V) (x y : MatrixMvPolynomialCondition n ℚ_[l]) : (π *ᵥ x) ⬝ᵥ killingMatrix L ℚ_[l] *ᵥ y = x ⬝ᵥ killingMatrix L ℚ_[l] *ᵥ π *ᵥ y := by
   rw [← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, h.2.2.1]
-theorem subMemSubEqZeroEq {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) {π : FlipCondition n ℚ_[l]} (h : diagonalFMembership L π V) (sumLeMul : a ∈ inlEqMvPolynomial L V) {x : MatrixMvPolynomialCondition n ℚ_[l]} (m : x ∈ V) :
+theorem subMemSubEqZeroEq {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) {π : FlipCondition n ℚ_[l]} (h : diagonalFMembership L π V) (sumLeMul : a ∈ inlEqMvPolynomial L V) {x : MatrixMvPolynomialCondition n ℚ_[l]} (m : x ∈ V) :
     ad L ℚ_[l] (π *ᵥ a) *ᵥ x = ad L ℚ_[l] a *ᵥ x := by
   have w : ad L ℚ_[l] (π *ᵥ a) *ᵥ x - ad L ℚ_[l] a *ᵥ x ∈ V := sub_mem (h.2.2.2.2 _ (aevalIdentityMembership_5 h a) x m) (normalizerIffMul.1 sumLeMul x m)
   rw [← sub_eq_zero]

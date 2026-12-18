@@ -43,9 +43,9 @@ theorem mulMembership_3 (h : s ∈ mvPowerSeries_2 τ ((U ^ n :) : Set K)) (h' :
 variable (τ U) in
 def MulNeZeroMapMulCondition (n : ℕ) (g : MvPowerSeries (Fin q) K) : Prop := ∃ w : K, w ≠ 0 ∧ C w * g ∈ mvPowerSeries_2 τ ((U ^ n :) : Set K)
 theorem MulNeZeroMapMulCondition.mul (h : MulNeZeroMapMulCondition τ U n s) (h' : MulNeZeroMapMulCondition τ U m s') : MulNeZeroMapMulCondition τ U (n + m) (s * s') := by
-  obtain ⟨w, finsuppStrictBound, h⟩ := h
+  obtain ⟨w, argumentInProof_399, h⟩ := h
   obtain ⟨v, v0, h'⟩ := h'
-  refine ⟨w * v, mul_ne_zero finsuppStrictBound v0, ?_⟩
+  refine ⟨w * v, mul_ne_zero argumentInProof_399 v0, ?_⟩
   rw [map_mul, mul_mul_mul_comm]
   exact mulMembership_3 h h'
 theorem submoduleExistsMemNeZeroOfNeBot (hU : U ≠ ⊥) (n : ℕ) : MulNeZeroMapMulCondition τ U n 1 := by
@@ -99,13 +99,13 @@ theorem rangeEqTop (hNeInProof : U ≠ ⊥) (hq : 0 < q) {c a B j : ℕ} {S : Se
 theorem finrankLeNcard_2 [IsScalarTower k F K] (hU : U.FG) (hτ : ∀ f, constantCoeff (τ f) = f) {j : ℕ} (g : Fin n → MvPowerSeries (Fin q) K)
     (h1 : ∀ i, MulNeZeroMapMulCondition τ U (2 * j) (g i)) (h2 : AlgebraicIndependentIntermediate g) (fin : (coeffToDegLex τ ((U ^ (3 * j) :) : Set K)).Finite) :
     finrank F (span F ((U ^ j :) : Set K)) * n ≤ (coeffToDegLex τ ((U ^ (3 * j) :) : Set K)).ncard * finrank F (span F ((U ^ (3 * j) :) : Set K)) := by
-  choose w finsuppStrictBound hw using h1
+  choose w argumentInProof_399 hw using h1
   have f1 := fderivIdentity_3 F (hU.pow j)
   have f3Impl := fderivIdentity_3 F (hU.pow (3 * j))
   obtain ⟨u, u1, -, primrecGtUnpair⟩ := Submodule.exists_fun_fin_finrank_span_eq F ((U ^ j :) : Set K)
   obtain ⟨τ', e⟩ : ∃ τ' : F →+* MvPowerSeries (Fin q) K, ∀ f, τ' f = MvPowerSeries.map (algebraMap F K) (τ f) :=
     ⟨(MvPowerSeries.map (algebraMap F K)).comp τ.toRingHom, fun _ => rfl⟩
-  refine countImpl τ' (fun f => by rw [e, constantCoeff_map, hτ]) g h2 w finsuppStrictBound u primrecGtUnpair (span F ((U ^ (3 * j) :) : Set K))
+  refine countImpl τ' (fun f => by rw [e, constantCoeff_map, hτ]) g h2 w argumentInProof_399 u primrecGtUnpair (span F ((U ^ (3 * j) :) : Set K))
     (mvPowerSeries_2 τ ((U ^ (3 * j) :) : Set K)) (fun c => sumMembership_13 _ fun p => ?_) (fun s hs γ => coeffMemSpan hs γ) _ fin fun s hs γ a1 a2 => ⟨s, hs, a1, a2⟩
   rw [e, ← mul_assoc, mul_comm _ (C (u p.2)), show 3 * j = j + 2 * j by omega]
   exact mulMembership_3 (mvPowerSeriesMembership τ (u1 p.2) (c p)) (hw p.1)

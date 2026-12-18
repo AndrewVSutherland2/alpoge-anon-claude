@@ -169,10 +169,10 @@ theorem selExistsMaxImage : ArithmeticCondition_456 := by
         ∏ k, f (mvPolynomialInProof_145 (aevalInProof_2 s z y'' b₀) (mvPolynomialInProof_84 z y'') (selImpl k).1 (selImpl k).2) →
       (∀ i, f (aevalInProof_2 s z y'' b₀ i) * Z ^ s.k ≤ yInProof_6) → (∀ p, f (mvPolynomialInProof_84 z y'' p) ≤ Bl) →
       v Δ ^ q * Z ^ (q * a * R * s.k + N * R * (q + 1)) ≤ (yInProof_6 ^ a * Bl ^ N₀) ^ (R * q) * M ^ (N * R) := by
-    intro f yInProof_6 Bl rEqZero hmul hDetIdentity_16 hω hl
-    have hfac := fun k => ArithmeticCondition_456.ampleCotangentLePow f rEqZero hmul (aevalInProof_2 s z y'' b₀) (mvPolynomialInProof_84 z y'')
+    intro f yInProof_6 Bl argumentInProof_438 hmul hDetIdentity_16 hω hl
+    have hfac := fun k => ArithmeticCondition_456.ampleCotangentLePow f argumentInProof_438 hmul (aevalInProof_2 s z y'' b₀) (mvPolynomialInProof_84 z y'')
       (selImpl k).1 (selImpl k).2 (pow_nonneg hZ0 s.k) hω hl
-    have hallImpl := ArithmeticCondition_456.cardBound_296 Finset.univ _ (fun k => rEqZero _)
+    have hallImpl := ArithmeticCondition_456.cardBound_296 Finset.univ _ (fun k => argumentInProof_438 _)
       (pow_nonneg (pow_nonneg hZ0 s.k) a) hfac
     rw [hcard] at hallImpl
     have hB : v (matrixInProof_217 fun k => mvPolynomialInProof_145 (aevalInProof_2 s z y'' b₀) (mvPolynomialInProof_84 z y'') (selImpl k).1 (selImpl k).2).det *

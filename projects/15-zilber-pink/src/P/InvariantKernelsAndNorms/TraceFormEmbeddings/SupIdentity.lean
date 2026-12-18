@@ -103,11 +103,11 @@ theorem isCompactLePow (cn : BasisAevalIdentityCondition) {ζ : MatrixMvPolynomi
   linarith
 theorem addBoundMinpolyIdentityEq (ch : N.EqvSymCondition) (addBound_3 : F.LieSubmoduleCondition) (c : MatrixIsOpenConvexIsConnectedData D) : existsFderivContDiff D = c.N := by
   rw [← IntermediateFieldAdjoinCondition.minpolyIdentityIdentity_3 ch addBound_3 c, Dt.minpolyIdentity, IntermediateFieldAdjoinCondition.yMemSubmodule, top_inf_eq]; rfl
-theorem existsSubringUniv (lv : F.MemCongruenceSubgroupIff) (fs : FixedLocusForms.SubringMatrixCondition_4) (p : 0 < M) (d : 3 ∣ M) (finsuppStrictBound : 0 < w) {r : ℕ} {z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} (a : ∀ i, D.subringInProof_4 M w (z · i))
+theorem existsSubringUniv (lv : F.MemCongruenceSubgroupIff) (fs : FixedLocusForms.SubringMatrixCondition_4) (p : 0 < M) (d : 3 ∣ M) (argumentInProof_399 : 0 < w) {r : ℕ} {z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} (a : ∀ i, D.subringInProof_4 M w (z · i))
     (b : ∀ k f, D.subringInProof_4 M (w * k) f → ∃ C : ℝ, ∀ y ∈ D.X, ‖f y‖ ≤ C * ‖z y‖ ^ k) : ∃ s : MatrixMvPolynomialCondition D.n ℝ → Fin (existsFderivContDiff D + 1) → ℂ,
       (∀ i, D.subringInProof_4 M w (s · i)) ∧ AlgebraicIndependentIntermediate D.X s ∧ (∀ Γ Y k f, MatrixZModCondition D Γ Y → mvPowerSeries_2 D Γ 1 (w * k) f → Int D.X Set.univ k f s) ∧
         ∀ M' k f, 0 < M' → D.subringInProof_4 M' (w * k) f → Int D.X Set.univ k f s := by
-  obtain ⟨A, h1, h2⟩ := fs D M w r z p d finsuppStrictBound a b
+  obtain ⟨A, h1, h2⟩ := fs D M w r z p d argumentInProof_399 a b
   exact ⟨fun x => A *ᵥ z x, fun i => ⟨sumIdentity_5 Finset.univ fun j => (subalgebraInProof_6 D).smul_mem (a j).1 (A i j), fun γ q y m => by
     beta_reduce
     rw [show z (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ w • z y from funext fun j => (a j).2 γ q y m, mulVec_smul]; rfl⟩, h1, h2,
@@ -123,9 +123,9 @@ theorem supIdentity (ch : N.EqvSymCondition) (hc : Lie.PtsBijOnCondition) (ce : 
   obtain ⟨e, he⟩ : PbImpl fun W => W ^ c₁ * (j + 1) + W ^ c₃ * (W ^ n ^ 2 * (W ^ c₁ * (j + 1) + 1) ^ n) := by pb
   refine ⟨e, (), trivial, fun D ι X t siImpl hn toAffinePoint _ M p d => ?_⟩
   obtain ⟨c, -⟩ := addBound_2 D
-  obtain ⟨w, r₁, finsuppStrictBound, w1Impl, z₁, f₁, b₁⟩ := H₁ D X hn siImpl toAffinePoint.2.2.2.2.1 M p d
-  obtain ⟨s, s1, -, -, s2⟩ := existsSubringUniv lv fs p d finsuppStrictBound f₁ b₁
-  replace H₂ := H₂ D X hn siImpl toAffinePoint.2.2.2.2.1 M w s p d finsuppStrictBound s1 (fun k f => s2 M k f p) (w * (j + 1)) (by
+  obtain ⟨w, r₁, argumentInProof_399, w1Impl, z₁, f₁, b₁⟩ := H₁ D X hn siImpl toAffinePoint.2.2.2.2.1 M p d
+  obtain ⟨s, s1, -, -, s2⟩ := existsSubringUniv lv fs p d argumentInProof_399 f₁ b₁
+  replace H₂ := H₂ D X hn siImpl toAffinePoint.2.2.2.2.1 M w s p d argumentInProof_399 s1 (fun k f => s2 M k f p) (w * (j + 1)) (by
     rw [← hj, mul_comm]; exact Nat.mul_le_mul_left _ (c₂.le_succ.trans (Nat.le_mul_of_pos_left _ p₀)))
   replace H₃ := fun M' k n f p (a : ∀ i, D.subringInProof_4 M' k (f i)) => H₃ D ι X _ _ k n f siImpl hn toAffinePoint (maxIdentity lv p) fun i => subMembership_6 (a i)
   replace he := he (X + M + 2) (by omega)

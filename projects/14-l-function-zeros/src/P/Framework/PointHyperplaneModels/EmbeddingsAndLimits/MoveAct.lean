@@ -68,9 +68,9 @@ theorem actEqU {g : mixedRenamingGroup} {I J : Finset MixedAlphabetIndex} (hg : 
   obtain ⟨x, a, hx, hxJ, rfl⟩ := hU
   rw [W.act_step_eq_step_move g x a hx, hxJ.moveEqX hg hd]
 
-theorem StepIntegrableCondition_2.move {g : mixedRenamingGroup} {I I' : Finset MixedAlphabetIndex} (h₁ : (coordinatePartition I').move g.1 = coordinatePartition I)
-    (h₂ : (outsidePartition I').move g.1 = outsidePartition I) {ι : Type} [Fintype ι] {S : W.M.Sub ι} (h : StepIntegrableCondition_2 W I' S) :
-    StepIntegrableCondition_2 W I ((W.act.hom g).app ι S) := by
+theorem MemDisjointStepClosure.move {g : mixedRenamingGroup} {I I' : Finset MixedAlphabetIndex} (h₁ : (coordinatePartition I').move g.1 = coordinatePartition I)
+    (h₂ : (outsidePartition I').move g.1 = outsidePartition I) {ι : Type} [Fintype ι] {S : W.M.Sub ι} (h : MemDisjointStepClosure W I' S) :
+    MemDisjointStepClosure W I ((W.act.hom g).app ι S) := by
   refine FiniteMassSubmoduleSystem.appMembership_2 (W.rank_act g ι) (fun U hU => ?_) h
   obtain ⟨J, hJImpl, hU⟩ := hU
   obtain ⟨A, hA⟩ := g.2
@@ -81,9 +81,9 @@ theorem StepIntegrableCondition_2.move {g : mixedRenamingGroup} {I I' : Finset M
   · rw [valuationBoundIdentity_8, SamplePartition.moveIdentity_12, hfB, h₂, ← valuationBoundIdentity_8]
   · rw [valuationBoundIdentity_20, SamplePartition.moveIdentity_7, h₁, hPrimrecSuccEqZero_14, ← valuationBoundIdentity_20]
 
-theorem StepIntegrableCondition.move {g : mixedRenamingGroup} {I I' : Finset MixedAlphabetIndex} (h₁ : (coordinatePartition I').move g.1 = coordinatePartition I)
-    (h₂ : (outsidePartition I').move g.1 = outsidePartition I) {y : W.M.F} (h : StepIntegrableCondition W I' y) :
-    StepIntegrableCondition W I (g • y) := fun t => StepIntegrableCondition_2.move h₁ h₂ (h t)
+theorem StepsMemDisjointStepClosure.move {g : mixedRenamingGroup} {I I' : Finset MixedAlphabetIndex} (h₁ : (coordinatePartition I').move g.1 = coordinatePartition I)
+    (h₂ : (outsidePartition I').move g.1 = outsidePartition I) {y : W.M.F} (h : StepsMemDisjointStepClosure W I' y) :
+    StepsMemDisjointStepClosure W I (g • y) := fun t => MemDisjointStepClosure.move h₁ h₂ (h t)
 
 theorem topBot_7 (𝒰 : Set (W.M.Sub Unit)) : TopBotSupIInfSubtypeData (W.M.genClosure 𝒰 Unit) where
   top := by
@@ -95,17 +95,17 @@ theorem topBot_7 (𝒰 : Set (W.M.Sub Unit)) : TopBotSupIInfSubtypeData (W.M.gen
   lim := fun _ => FiniteMassSubmoduleSystem.sMembership_9
 
 theorem isClosedInProof_5 (I : Finset MixedAlphabetIndex) :
-    SmulBoxSpanDisjointUnionRightData {y | StepIntegrableCondition W I y} ∧ IsClosed {y | StepIntegrableCondition W I y} :=
+    SmulBoxSpanDisjointUnionRightData {y | StepsMemDisjointStepClosure W I y} ∧ IsClosed {y | StepsMemDisjointStepClosure W I y} :=
   have h := topBot_7 (W := W) (subInProof_66 W I)
   ⟨⟨h.stepEqBot, fun c _ => h.stepBoundInProof c, fun _ hx _ => h.stepEqIcc hx⟩, h.isClosed_setOf_step_mem⟩
 
-theorem StepIntegrableCondition.mono {I J : Finset MixedAlphabetIndex} {y : W.M.F} (h : StepIntegrableCondition W I y)
-    (hJImpl : J ⊆ I) : StepIntegrableCondition W J y :=
+theorem StepsMemDisjointStepClosure.mono {I J : Finset MixedAlphabetIndex} {y : W.M.F} (h : StepsMemDisjointStepClosure W I y)
+    (hJImpl : J ⊆ I) : StepsMemDisjointStepClosure W J y :=
   fun t => FiniteMassSubmoduleSystem.impMonoSubset (𝒰 := subInProof_66 W I) (𝒰' := subInProof_66 W J)
     (fun _ ⟨I', hd, hU⟩ => ⟨I', hd.mono_left hJImpl, hU⟩) (h t)
 
-theorem StepIntegrableCondition.g {I I' : Finset MixedAlphabetIndex} {y : W.M.F} (h : StepIntegrableCondition W I y) {g : mixedRenamingGroup}
-    (hg : Renaming g.1 I') (hd : Disjoint I I') : StepIntegrableCondition W I (g • y) := by
+theorem StepsMemDisjointStepClosure.g {I I' : Finset MixedAlphabetIndex} {y : W.M.F} (h : StepsMemDisjointStepClosure W I y) {g : mixedRenamingGroup}
+    (hg : Renaming g.1 I') (hd : Disjoint I I') : StepsMemDisjointStepClosure W I (g • y) := by
   refine h.move ?_ (moveIdentity_14 hg hd)
   rw [← Finset.union_sdiff_cancel_right hd, valuationBoundIdentity_8, SamplePartition.moveIdentity_12,
     (hg.mono Finset.subset_union_right).valuationBoundIdentity.1, hg.valuationBoundIdentity.2]
@@ -163,7 +163,7 @@ private theorem elimInrEqValuationBound {τ : ℕ → Equiv.Perm ℕ} (inv : Fun
   · rw [inv.surjective.forall]; simp only [inv.injective.mem_finset_image, point]; rfl
 
 theorem RenamingDisjointCondition.existsMvPolynomialAeval {I I' : Finset MixedAlphabetIndex} {y : W.M.F} (h : RenamingDisjointCondition I y) (hd : Disjoint I' I) :
-    StepIntegrableCondition W I' y := by
+    StepsMemDisjointStepClosure W I' y := by
   refine (isClosedInProof_5 I').2.closure_subset (Metric.mem_closure_iff.2 fun ε hε => ?_)
   obtain ⟨J, z, hz, -, argumentInProof_166⟩ := distLeRange_2 y (half_pos hε)
   obtain ⟨g, I'', indepFunGt, ex⟩ := existsDisjoint I' (I ∪ J)
@@ -173,7 +173,7 @@ theorem RenamingDisjointCondition.existsMvPolynomialAeval {I I' : Finset MixedAl
   obtain ⟨τ, hg, inv, evalDistinct, -⟩ := ex
   obtain ⟨hMove_3, hMove_2⟩ := elimInrEqValuationBound inv I'
   rw [← hg, evalDistinct] at hMove_3 hMove_2
-  refine ⟨g • z, StepIntegrableCondition.move hMove_3 hMove_2 fun t => FiniteMassSubmoduleSystem.aMembership_7
+  refine ⟨g • z, StepsMemDisjointStepClosure.move hMove_3 hMove_2 fun t => FiniteMassSubmoduleSystem.aMembership_7
     (SubmoduleSystem.GeneratedBy.mono (𝒱 := subInProof_66 W I'') (fun _ hU => .gen ⟨J, indepFunGt.2.2, hU⟩) (argumentInProof_166 t)),
     by rw [← fix, _root_.dist_smul]; linarith⟩
 

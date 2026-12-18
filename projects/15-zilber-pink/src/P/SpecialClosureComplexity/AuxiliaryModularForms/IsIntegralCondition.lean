@@ -77,11 +77,11 @@ theorem singleCast_5 {R : Type} [CommRing R] (i : Fin n) :
   simp [ad, Pi.single_apply]
 
 theorem castTrace_2 {R : Type} [CommRing R] (i j : Fin n) :
-    isKillingDistinct L R i j = ((L.c i).map (Int.cast : ℤ → R) * (L.c j).map (Int.cast : ℤ → R)).trace := by
-  simp [isKillingDistinct, Matrix.trace, Matrix.mul_apply]
+    killingMatrix L R i j = ((L.c i).map (Int.cast : ℤ → R) * (L.c j).map (Int.cast : ℤ → R)).trace := by
+  simp [killingMatrix, Matrix.trace, Matrix.mul_apply]
 
 theorem traceIdentity_87 {R : Type} [CommRing R] (u v : MatrixMvPolynomialCondition n R) :
-    u ⬝ᵥ (isKillingDistinct L R *ᵥ v) = (ad L R u * ad L R v).trace := by
+    u ⬝ᵥ (killingMatrix L R *ᵥ v) = (ad L R u * ad L R v).trace := by
   simp only [ad, Finset.sum_mul, Finset.mul_sum, Matrix.trace_sum, Matrix.smul_mul, Matrix.mul_smul,
     Matrix.trace_smul, smul_eq_mul, dotProduct, Matrix.mulVec, castTrace_2]
   conv_rhs => rw [Finset.sum_comm]
@@ -89,7 +89,7 @@ theorem traceIdentity_87 {R : Type} [CommRing R] (u v : MatrixMvPolynomialCondit
   ring
 
 theorem traceIdentityMatrixEq {R : Type} [CommRing R] (u v : MatrixMvPolynomialCondition n R) :
-    u ⬝ᵥ (isKillingDistinct L R *ᵥ v) = v ⬝ᵥ (isKillingDistinct L R *ᵥ u) := by
+    u ⬝ᵥ (killingMatrix L R *ᵥ v) = v ⬝ᵥ (killingMatrix L R *ᵥ u) := by
   rw [traceIdentity_87, traceIdentity_87, Matrix.trace_mul_comm]
 
 theorem traceIdentity_73 {R : Type} [CommRing R] (v x y : MatrixMvPolynomialCondition n R) :
@@ -99,31 +99,31 @@ theorem traceIdentity_73 {R : Type} [CommRing R] (v x y : MatrixMvPolynomialCond
   congr 1
   rw [Matrix.trace_mul_comm, Matrix.mul_assoc]
 
-theorem detNeZero_56 (y : MatrixMvPolynomialCondition n ℝ) (hy : y ∈ pts L) : (isKillingDistinct L ℚ).det ≠ 0 := by
-  have hP : (-(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2))).PosDef := hy.2
+theorem detNeZero_56 (y : MatrixMvPolynomialCondition n ℝ) (hy : y ∈ periodPoints L) : (killingMatrix L ℚ).det ≠ 0 := by
+  have hP : (-(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2))).PosDef := hy.2
   have h1 := hP.det_pos.ne'
   rw [Matrix.det_neg, Matrix.det_mul] at h1
-  have h2 : (isKillingDistinct L ℝ).det ≠ 0 := by intro h; apply h1; rw [h]; ring
-  have h3 : isKillingDistinct L ℝ = (Rat.castHom ℝ).mapMatrix (isKillingDistinct L ℚ) := by ext i j; simp [isKillingDistinct]
+  have h2 : (killingMatrix L ℝ).det ≠ 0 := by intro h; apply h1; rw [h]; ring
+  have h3 : killingMatrix L ℝ = (Rat.castHom ℝ).mapMatrix (killingMatrix L ℚ) := by ext i j; simp [killingMatrix]
   rw [h3, ← RingHom.map_det] at h2
   intro h; apply h2; rw [h]; simp
 
-theorem fEqZero_39 (hK : (isKillingDistinct L ℚ).det ≠ 0) (f : MatrixMvPolynomialCondition n ℚ)
+theorem fEqZero_39 (hK : (killingMatrix L ℚ).det ≠ 0) (f : MatrixMvPolynomialCondition n ℚ)
     (h : ∀ x y, f ⬝ᵥ (ad L ℚ x *ᵥ y) = 0) : f = 0 := by
-  have hKu : IsUnit (isKillingDistinct L ℚ).det := isUnit_iff_ne_zero.mpr hK
-  set v := (isKillingDistinct L ℚ)⁻¹ *ᵥ f with hvdef
-  have hvImpl : isKillingDistinct L ℚ *ᵥ v = f := by
+  have hKu : IsUnit (killingMatrix L ℚ).det := isUnit_iff_ne_zero.mpr hK
+  set v := (killingMatrix L ℚ)⁻¹ *ᵥ f with hvdef
+  have hvImpl : killingMatrix L ℚ *ᵥ v = f := by
     rw [hvdef, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ hKu, Matrix.one_mulVec]
   have hf : ∀ w, f ⬝ᵥ w = (ad L ℚ v * ad L ℚ w).trace := by
     intro w; rw [← hvImpl, dotProduct_comm, traceIdentity_87, Matrix.trace_mul_comm]
-  have hinj : ∀ z, isKillingDistinct L ℚ *ᵥ z = 0 → z = 0 := fun z hz => by
-    have h5 := congrArg (fun t => (isKillingDistinct L ℚ)⁻¹ *ᵥ t) hz
+  have hinj : ∀ z, killingMatrix L ℚ *ᵥ z = 0 → z = 0 := fun z hz => by
+    have h5 := congrArg (fun t => (killingMatrix L ℚ)⁻¹ *ᵥ t) hz
     simpa [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hKu] using h5
   have h2 : ∀ x, ad L ℚ v *ᵥ x = 0 := by
     intro x
     apply hinj
     ext j
-    have h6Impl : Pi.single j 1 ⬝ᵥ (isKillingDistinct L ℚ *ᵥ (ad L ℚ v *ᵥ x)) = 0 := by
+    have h6Impl : Pi.single j 1 ⬝ᵥ (killingMatrix L ℚ *ᵥ (ad L ℚ v *ᵥ x)) = 0 := by
       rw [traceIdentity_87, Matrix.trace_mul_comm, traceIdentity_73, ← hf]
       exact h x _
     simpa using h6Impl
@@ -135,7 +135,7 @@ theorem fEqZero_39 (hK : (isKillingDistinct L ℚ).det ≠ 0) (f : MatrixMvPolyn
   rw [h3, Matrix.zero_mul, Matrix.trace_zero] at h7
   simpa using h7
 
-theorem xEqZero_71 (hK : (isKillingDistinct L ℚ).det ≠ 0) (X : FlipCondition n ℚ) (h : ∀ x, X * ad L ℚ x = 0) : X = 0 := by
+theorem xEqZero_71 (hK : (killingMatrix L ℚ).det ≠ 0) (X : FlipCondition n ℚ) (h : ∀ x, X * ad L ℚ x = 0) : X = 0 := by
   ext i j
   have h8Impl := fEqZero_39 L hK (fun k => X i k) (fun x y => by
     have h1 : X *ᵥ (ad L ℚ x *ᵥ y) = 0 := by rw [Matrix.mulVec_mulVec, h x, Matrix.zero_mulVec]
@@ -149,7 +149,7 @@ theorem mulIdentity_1032 {w : FlipCondition n ℚ} (hw : ∀ z, w * ad L ℚ z =
   rw [negApplySumIdentityEq L (w *ᵥ x) y, Matrix.mulVec_mulVec, ← hw y, ← Matrix.mulVec_mulVec, negApplySumIdentityEq L y x,
     Matrix.mulVec_neg, neg_neg, Matrix.mulVec_mulVec]
 
-theorem mulIdentity_1430 (hK : (isKillingDistinct L ℚ).det ≠ 0) {w₁ w₂ : FlipCondition n ℚ}
+theorem mulIdentity_1430 (hK : (killingMatrix L ℚ).det ≠ 0) {w₁ w₂ : FlipCondition n ℚ}
     (h₁ : ∀ z, w₁ * ad L ℚ z = ad L ℚ z * w₁) (h₂ : ∀ z, w₂ * ad L ℚ z = ad L ℚ z * w₂) :
     w₁ * w₂ = w₂ * w₁ := by
   have h9Impl := xEqZero_71 L hK (w₁ * w₂ - w₂ * w₁) (fun x => by
@@ -241,11 +241,11 @@ theorem wIdentity_43 {N : ℕ} {P W : FlipCondition N ℝ} (hP : P.PosDef) (hW :
       rw [hT, Matrix.mul_one, ← Matrix.mul_assoc, hT, Matrix.one_mul]
     rw [h6Impl, hu, Matrix.mul_zero, Matrix.zero_mul]
 
-theorem wIdentity_65 (y : MatrixMvPolynomialCondition n ℝ) (hy : y ∈ pts L) {w : FlipCondition n ℚ} (hw : ∀ z, w * ad L ℚ z = ad L ℚ z * w)
-    (hs : wᵀ * isKillingDistinct L ℚ = isKillingDistinct L ℚ * w) : 0 ≤ (w * w).trace ∧ ((w * w).trace = 0 → w = 0) := by
+theorem wIdentity_65 (y : MatrixMvPolynomialCondition n ℝ) (hy : y ∈ periodPoints L) {w : FlipCondition n ℚ} (hw : ∀ z, w * ad L ℚ z = ad L ℚ z * w)
+    (hs : wᵀ * killingMatrix L ℚ = killingMatrix L ℚ * w) : 0 ≤ (w * w).trace ∧ ((w * w).trace = 0 → w = 0) := by
   set W := (Rat.castHom ℝ).mapMatrix w with hWdef
-  have hP : (-(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2))).PosDef := hy.2
-  have hK : isKillingDistinct L ℝ = (Rat.castHom ℝ).mapMatrix (isKillingDistinct L ℚ) := by ext i j; simp [isKillingDistinct]
+  have hP : (-(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2))).PosDef := hy.2
+  have hK : killingMatrix L ℝ = (Rat.castHom ℝ).mapMatrix (killingMatrix L ℚ) := by ext i j; simp [killingMatrix]
   have hC : ∀ i, W * (L.c i).map (Int.cast : ℤ → ℝ) = (L.c i).map (Int.cast : ℤ → ℝ) * W := by
     intro i
     have h1 := congrArg (Rat.castHom ℝ).mapMatrix (hw (Pi.single i 1))
@@ -256,15 +256,15 @@ theorem wIdentity_65 (y : MatrixMvPolynomialCondition n ℝ) (hy : y ∈ pts L) 
   have hA : Commute W (ad L ℝ y) := by
     show W * ad L ℝ y = ad L ℝ y * W
     simp only [ad, Finset.mul_sum, Finset.sum_mul, Matrix.mul_smul, Matrix.smul_mul, hC]
-  have hSMemR : Wᵀ * isKillingDistinct L ℝ = isKillingDistinct L ℝ * W := by
+  have hSMemR : Wᵀ * killingMatrix L ℝ = killingMatrix L ℝ * W := by
     have h3 := congrArg (Rat.castHom ℝ).mapMatrix hs
     rw [map_mul, map_mul] at h3
     rw [hK, ← h3]
     congr 1
   have hX : Commute W (1 + (2 : ℝ) • ad L ℝ y ^ 2) :=
     (Commute.one_right W).add_right ((hA.pow_right 2).smul_right (2 : ℝ))
-  have hWP : Wᵀ * (-(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2))) =
-      (-(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2))) * W := by
+  have hWP : Wᵀ * (-(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2))) =
+      (-(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ y ^ 2))) * W := by
     rw [Matrix.mul_neg, Matrix.neg_mul, ← Matrix.mul_assoc, hSMemR, Matrix.mul_assoc, hX.eq,
       Matrix.mul_assoc]
   obtain ⟨h7, h8Impl⟩ := wIdentity_43 hP hWP
@@ -279,12 +279,12 @@ theorem wIdentity_65 (y : MatrixMvPolynomialCondition n ℝ) (hy : y ∈ pts L) 
   simpa [hWdef] using h10Impl
 
 theorem mulIdentity_951 {w : FlipCondition n ℚ} (hw : ∀ z, w * ad L ℚ z = ad L ℚ z * w) :
-    wᵀ * isKillingDistinct L ℚ = isKillingDistinct L ℚ * w := by
+    wᵀ * killingMatrix L ℚ = killingMatrix L ℚ * w := by
   ext i j
-  have e1 : (isKillingDistinct L ℚ * w) i j = (ad L ℚ (Pi.single i 1) * ad L ℚ (w *ᵥ Pi.single j 1)).trace := by
+  have e1 : (killingMatrix L ℚ * w) i j = (ad L ℚ (Pi.single i 1) * ad L ℚ (w *ᵥ Pi.single j 1)).trace := by
     rw [← traceIdentity_87, Matrix.mulVec_mulVec]
     simp [Matrix.mulVec, dotProduct, Pi.single_apply]
-  have e2 : (wᵀ * isKillingDistinct L ℚ) i j = (ad L ℚ (w *ᵥ Pi.single i 1) * ad L ℚ (Pi.single j 1)).trace := by
+  have e2 : (wᵀ * killingMatrix L ℚ) i j = (ad L ℚ (w *ᵥ Pi.single i 1) * ad L ℚ (Pi.single j 1)).trace := by
     rw [← traceIdentity_87]
     simp [Matrix.mulVec, dotProduct, Matrix.mul_apply, Pi.single_apply]
   rw [e1, e2, mulIdentity_1032 L hw, mulIdentity_1032 L hw, hw (Pi.single i 1), Matrix.mul_assoc]

@@ -14,7 +14,7 @@ def kappa29 (B : ℕ → ℕ) (cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ)
 
 theorem matrixPushNeg {B : ℕ → ℕ} {cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} (hO : CardCondition_16 B) (hW : PrimeVanishingRescaling)
     (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF) (hA : PrimeWittVectorCondition_12) : NumberFieldFinrankCondition_148 (kappa29 B cF) := by
-  intro N q d t u hN F _ _ hd matrixInProof_20 hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc hclImpl mulLeAdd ha2Impl differentiableOnEqExp matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol hJImpl ξ hξ hMonoIdentity_5
+  intro N q d t u hN F _ _ hd matrixInProof_20 hB T infinitePlaceInProof_42 argumentInProof_439 y hy c a J hc hclImpl mulLeAdd ha2Impl argumentInProof_397 matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol hJImpl ξ hξ hMonoIdentity_5
   by_contra hcon
   push_neg at hcon
   have hd1Impl : 1 ≤ d := by rw [← hd]; exact Module.finrank_pos
@@ -45,7 +45,7 @@ theorem matrixPushNeg {B : ℕ → ℕ} {cF : ℕ → ℕ → ℕ → ℕ → �
   have hValuationEqValuationLeOneIff : (Q : ℝ) * (1 + Real.log |(discr F : ℝ)|) ≤ J := by linarith only [hsum, conjInProof_4, hMulEqMulNonneg_13, hONonneg_2, hh1Impl]
   have hAnalyticOrderAtIdentity : o ≤ J := by linarith only [hsum, hMulEqMulNonneg_13, hPolynomialEqMinpoly_2, hh1Impl]
   obtain ⟨z, finiteIndexInProof_15, M, M₀, jjImpl, j₁, j₂, c', h', fd⟩ :=
-    hF N q d t u hN F hd matrixInProof_20 hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc hclImpl mulLeAdd ha2Impl differentiableOnEqExp matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol (ho ▸ hAnalyticOrderAtIdentity) ξ hξ hMonoIdentity_5 hcon
+    hF N q d t u hN F hd matrixInProof_20 hB T infinitePlaceInProof_42 argumentInProof_439 y hy c a J hc hclImpl mulLeAdd ha2Impl argumentInProof_397 matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol (ho ▸ hAnalyticOrderAtIdentity) ξ hξ hMonoIdentity_5 hcon
   rw [← ho] at fd
   have torsionPoints_3 := hO d (InrCarrierCarrier N q d (kappa5 N t)) (InrCarrierCarrier_2 N q d (kappa5 N t)) (kappa10 N q t + 1) (d + 1) (5 * kappa22 N q d t u ^ 2) (hAlgebraMapLeT.trans hKBound)
     (hcR.trans hKBound) ((Nat.le_succ d).trans (hdk.trans hKBound)) (Nat.succ_pos _) (hmkImpl.trans hKBound) (hdk.trans hKBound)

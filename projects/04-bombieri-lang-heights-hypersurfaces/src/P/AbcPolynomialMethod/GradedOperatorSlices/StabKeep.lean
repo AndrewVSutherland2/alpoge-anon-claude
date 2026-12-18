@@ -10,21 +10,21 @@ open ArithmeticProofFramework.ResidueGeometry
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 
 section Over
-variable {Z Z' : Type} {L : Z → MatrixZModCondition M} {L' : Z' → MatrixZModCondition M} {φ φ' : mvPolynomialMatrix M}
+variable {Z Z' : Type} {L : Z → OppositeFiltrationPair M} {L' : Z' → OppositeFiltrationPair M} {φ φ' : systemEndAlgebra M}
 
-def Over (L : Z → MatrixZModCondition M) (φ : mvPolynomialMatrix M) : Prop := ∀ ψ, (∀ z, (L z).CommuteIsHomogeneousCondition ψ) → Commute ψ φ
+def Over (L : Z → OppositeFiltrationPair M) (φ : systemEndAlgebra M) : Prop := ∀ ψ, (∀ z, (L z).CommuteIsHomogeneousCondition ψ) → Commute ψ φ
 
 theorem Over.instMulIdentityCard (z : Z) (f : ℝ → K) : Over L ((L z).instMulIdentityCard f) := fun _ h => (h z f).symm
 theorem Over.mul (h : Over L φ) (h' : Over L φ') : Over L (φ * φ') := fun ψ hψ => (h ψ hψ).mul_right (h' ψ hψ)
-theorem Over.fderivIdentity {u : (mvPolynomialMatrix M)ˣ} (h : Over L u.1) : Over L u⁻¹.1 := fun ψ hψ => (h ψ hψ).units_inv_right
+theorem Over.fderivIdentity {u : (systemEndAlgebra M)ˣ} (h : Over L u.1) : Over L u⁻¹.1 := fun ψ hψ => (h ψ hψ).units_inv_right
 
-theorem Over.commuteInProof_6 (keep : ∀ z z', (L z).DifferentiableOnIccCondition (L' z').up ∧ (L z).DifferentiableOnIccCondition (L' z').totalDegreeIffEval) (h : Over L φ)
+theorem Over.commuteInProof_6 (keep : ∀ z z', (L z).PairingsCancelOnSteps (L' z').up ∧ (L z).PairingsCancelOnSteps (L' z').down) (h : Over L φ)
     (h' : Over L' φ') : Commute φ φ' :=
-  h' φ fun z' f => h _ fun z => MatrixZModCondition.topStabIff (keep z z').1 (keep z z').2 f
+  h' φ fun z' f => h _ fun z => OppositeFiltrationPair.topStabIff (keep z z').1 (keep z z').2 f
 end Over
 
 section Action
-variable {p n D : ℕ} [Fact p.Prime] {L : ZMod (p ^ n) → MatrixZModCondition M} {c c' : ℝ}
+variable {p n D : ℕ} [Fact p.Prime] {L : ZMod (p ^ n) → OppositeFiltrationPair M} {c c' : ℝ}
 
 theorem _root_.ArithmeticProofFramework.PrimePowerModules.PrimeZModWittVectorStabData.over (u : PrimeZModWittVectorStabData L D c) (ξ : WittVector p K) : Over L (u.U ξ).1 :=
   fun ψ h => (u.mvPolynomialNeAeval ψ h).1 ξ
@@ -41,7 +41,7 @@ def _root_.ArithmeticProofFramework.PrimePowerModules.PrimeZModWittVectorStabDat
     pt := fun z => (u.pt z).mono (by gcongr) }
 end Action
 
-theorem commuteInProof_8 {φ e : mvPolynomialMatrix M} (he : e * e = e) (h : Stab φ (integrableGtNorm e)) (h' : Stab φ (integrableGtNorm (1 - e))) :
+theorem commuteInProof_8 {φ e : systemEndAlgebra M} (he : e * e = e) (h : Stab φ (integrableGtNorm e)) (h' : Stab φ (integrableGtNorm (1 - e))) :
     Commute φ e := by
   have h₁ : e * (φ * e) = φ * e := (mulIff he).1 ((mulIdentity_48 φ e).trans_le h)
   have h₂ : (1 - e) * (φ * (1 - e)) = φ * (1 - e) :=
@@ -64,13 +64,13 @@ theorem prodIdentity_80 {A : Type} [Monoid A] {f g : σ → A} (h : ∀ β β', 
     simp only [List.map_cons, List.prod_cons, ih hl]
     rw [mul_assoc, ← mul_assoc (g β), mvPolynomialNeAeval.eq, mul_assoc, mul_assoc]
 
-theorem stabProd {f : σ → mvPolynomialMatrix M} {S : M.Sub Unit} (h : ∀ β, Stab (f β) S) (l : List σ) :
+theorem stabProd {f : σ → systemEndAlgebra M} {S : M.Sub Unit} (h : ∀ β, Stab (f β) S) (l : List σ) :
     Stab (l.map f).prod S := by
   induction l with
   | nil => exact .ackMembership S
   | cons β l ih => exact (h β).mul ih
 
-theorem prodInProof_3 {f : σ → mvPolynomialMatrix M} {x : M.F} {c : ℝ} (h : ∀ β, LocSubmoduleCondition_2 (f β) x x c) (l : List σ) :
+theorem prodInProof_3 {f : σ → systemEndAlgebra M} {x : M.F} {c : ℝ} (h : ∀ β, LocSubmoduleCondition_2 (f β) x x c) (l : List σ) :
     LocSubmoduleCondition_2 (l.map f).prod x x (l.length * c) := by
   induction l with
   | nil => simpa using LocSubmoduleCondition_2.subZeroSubmoduleSystem fun a => Stab.ackMembership (x.step a)
@@ -82,15 +82,15 @@ def univToList {A : Type} [Monoid A] (f : σ → A) : A := (Finset.univ.toList.m
 
 theorem oneIdentity_48 {A : Type} [Monoid A] : univToList (fun _ : σ => (1 : A)) = 1 := by simp [univToList]
 
-variable {Z : σ → Type} {L : ∀ β, Z β → MatrixZModCondition M}
-  (keep : ∀ β β', β ≠ β' → ∀ z z', (L β z).DifferentiableOnIccCondition (L β' z').up ∧ (L β z).DifferentiableOnIccCondition (L β' z').totalDegreeIffEval)
+variable {Z : σ → Type} {L : ∀ β, Z β → OppositeFiltrationPair M}
+  (keep : ∀ β β', β ≠ β' → ∀ z z', (L β z).PairingsCancelOnSteps (L β' z').up ∧ (L β z).PairingsCancelOnSteps (L β' z').down)
 include keep
 
-theorem mulIdentity_210 {f g : σ → mvPolynomialMatrix M} (hf : ∀ β, Over (L β) (f β)) (hg : ∀ β, Over (L β) (g β)) :
+theorem mulIdentity_210 {f g : σ → systemEndAlgebra M} (hf : ∀ β, Over (L β) (f β)) (hg : ∀ β, Over (L β) (g β)) :
     univToList f * univToList g = univToList fun β => f β * g β :=
   (prodIdentity_80 (fun β β' h => (hg β).commuteInProof_6 (keep β β' h) (hf β')) (Finset.nodup_toList _)).symm
 
-def valInvMulIdentity (u : σ → (mvPolynomialMatrix M)ˣ) (hu : ∀ β, Over (L β) (u β).1) : (mvPolynomialMatrix M)ˣ where
+def valInvMulIdentity (u : σ → (systemEndAlgebra M)ˣ) (hu : ∀ β, Over (L β) (u β).1) : (systemEndAlgebra M)ˣ where
   val := univToList fun β => (u β).1
   inv := univToList fun β => (u β)⁻¹.1
   val_inv := by simp only [mulIdentity_210 keep hu fun β => (hu β).fderivIdentity, Units.mul_inv, oneIdentity_48]

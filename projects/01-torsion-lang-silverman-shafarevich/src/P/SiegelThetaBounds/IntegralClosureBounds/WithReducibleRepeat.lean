@@ -15,7 +15,7 @@ theorem subgroupInProof.isHomogeneousEqMatrix {c : ℕ} {f : ℕ → ℕ} (h : s
   | zero => rw [zero_mul]; exact hn
   | succ k ih =>
     rw [Function.iterate_succ_apply', add_mul, one_mul, add_comm, ← addIdentity_19]
-    exact h _ _ (hR.mapDomainEqDegree _) ih
+    exact h _ _ (hR.iteratedTower _) ih
 
 theorem subgroupInProof.up {c : ℕ} {f : ℕ → ℕ} (h : subgroupInProof c f) {n k R : ℕ} (hR : IsLarge R) (hn : n ≤ E k R) (hc : c ≤ E k R) :
     f n ≤ E (k + 1) R := (h n _ (hR.E k) hn).trans (monotoneNatOfLeSuccAddBoundLe hc _)
@@ -24,7 +24,7 @@ theorem subgroupInProof_105 : subgroupInProof 99 PosDefIsUnitTheory.algebraMapId
   have e : ∀ x, AbcStatement.tower 3 x = 2 ^ 2 ^ 2 ^ x := fun _ => rfl
   refine (?_ : Le 99 R _) hR
   rw [PosDefIsUnitTheory.algebraMapIdentity, e]
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 theorem subgroupSize : subgroupInProof (99 * (99 * (99 * 99))) PosDefIsUnitTheory.size := by
   rw [PosDefIsUnitTheory.size]
@@ -34,36 +34,36 @@ theorem subgroupInProof.polynomialIdentity_2 {c : ℕ} {f : ℕ → ℕ} (h : su
   have h1 := h n R hR hn
   have h2 := hn.trans (xBound c R)
   rw [← addIdentity_19]
-  refine (?_ : Le 99 (iteratedTower c R) _) (hR.mapDomainEqDegree c)
+  refine (?_ : Le 99 (iteratedTower c R) _) (hR.iteratedTower c)
   rw [IsLeftHeightTheory.polynomialIdentity_2]
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 variable {R g M n : ℕ}
 
 theorem mulBoundInProof_14 (hR : IsLarge R) (hg : g ≤ R) : 8 * polynomialIdentity g ≤ E 1 R := integralBoundEqMin hR (by
   unfold polynomialIdentity
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound)
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536)
 
 theorem mulBoundInProof_126 (hR : IsLarge R) (hg : g ≤ R) (hr : polynomialIdentity g ≤ R) (hn : n ≤ R) : relInProof_3 g n * polynomialIdentityFactorial_2 g ≤ E 1 R := integralBoundEqMin hR (by
   unfold relInProof_3 polynomialIdentityFactorial_2 xLeJ submonoidEnd_5 polynomialIdentityFactorial tsumLeOfSumLe_2 tsumLeOfSumLe
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound)
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536)
 
 theorem unfoldRepeatLe_2 (hR : IsLarge R) (hg : g ≤ R) (hn : n ≤ R) : mulEqSubring g n ≤ E 1 R := integralBoundEqMin hR (by
   unfold mulEqSubring
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound)
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536)
 
 theorem unfoldRepeatLe (hR : IsLarge R) (hg : g ≤ R) : dualRel g ≤ E 1 R := integralBoundEqMin hR (by
   unfold dualRel dualInProof_12 factorialInProof_51 factorialInProof_41 arithmeticAbelianHeights_20 arithmeticAbelianHeights_41
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound)
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536)
 
 theorem expIff {k H e C δ : ℕ} (hR : IsLarge R) (hg : g ≤ R) (hM : M ≤ R) (hk : k ≤ R) (hH : H ≤ R) (he : e ≤ R)
     (hC : C ≤ R) (hδ : δ ≤ R) : arithmeticAllDegreesForm_5 g M k H e C δ ≤ E 2 R := by
   have h0 : evalSubmoduleSubfield g ≤ E 1 R := integralBoundEqMin hR (by
     unfold evalSubmoduleSubfield
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound)
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536)
   have h1 : factorialInProof_80 g M (evalSubmoduleSubfield g + 2) k C ≤ E 1 R := integralBoundEqMin hR (by
     unfold factorialInProof_80 factorialInProof_90 evalSubmoduleSubfield
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound)
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536)
   have h2 := cardLeMinpoly 1 hk
   have h3 := cardLeMinpoly 1 hH
   have h4 := cardLeMinpoly 1 he
@@ -71,7 +71,7 @@ theorem expIff {k H e C δ : ℕ} (hR : IsLarge R) (hg : g ≤ R) (hM : M ≤ R)
   have h6Impl := cardLeMinpoly 1 hδ
   refine polynomialIdentity_2 (k := 1) hR ?_
   unfold arithmeticAllDegreesForm_5 ackGt_3 factorialInProof_89 factorialInProof_65
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 theorem relLeLab (hR : IsLarge R) (hg : g ≤ R) (hM : M ≤ R) : rel g M ≤ E 4 R := by
   have k : ∀ {g k H e C δ : ℕ}, Le 99 R g → Le 99 R k → Le 99 R H → Le 99 R e → Le 99 R C → Le 99 R δ →
@@ -80,24 +80,24 @@ theorem relLeLab (hR : IsLarge R) (hg : g ≤ R) (hM : M ≤ R) : rel g M ≤ E 
   have h1 : arithmeticAllDegreesForm_5 g M 1 (2 ^ g) 0 (max 1 (arithmeticAbelianHeights_13 g M)) 1 ≤ E 3 R := by
     unfold arithmeticAbelianHeights_13 arithmeticAbelianHeights_20
     apply k
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
   have h2 : arithmeticAllDegreesForm_5 g M (arithmeticAbelianHeights_23 g) (factorialInProof_67 g) (arithmeticAbelianHeights_25 g) (max 1 (arithmeticAbelianHeights_13 g M)) (M ^ (2 * evalSubmoduleSubfield g)) ≤
       E 3 R := by
     unfold arithmeticAbelianHeights_13 arithmeticAbelianHeights_20 factorialInProof_67 arithmeticAbelianHeights_25 arithmeticAbelianHeights_23 evalSubmoduleSubfield
     apply k
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
   have h3 : arithmeticAllDegreesForm_5 g M (g + 2) (factorialInProof_69 g) (arithmeticAbelianHeights_27 g) (max 1 (arithmeticAbelianHeights_13 g M)) (M ^ g) ≤ E 3 R := by
     unfold arithmeticAbelianHeights_13 arithmeticAbelianHeights_20 factorialInProof_69 arithmeticAbelianHeights_27 evalSubmoduleSubfield
     apply k
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
   have h4 : arithmeticAllDegreesForm_5 (g + 1) M 1 (2 ^ (g + 1)) 0 (max 1 (arithmeticAbelianHeights_13 (g + 1) M)) 1 ≤ E 3 R := by
     unfold arithmeticAbelianHeights_13 arithmeticAbelianHeights_20
     apply k
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
   have h5 := cardLeMinpoly 3 hM
   refine polynomialIdentity_2 (k := 3) hR ?_
   unfold rel arithmeticExplicitInequalities_2
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 section
 open ExplicitAbelianVarieties
@@ -106,16 +106,16 @@ variable {c : ℕ} {G : ℕ → ℕ}
 theorem factorialBound_35 (hR : IsLarge R) (hg : g ≤ R) : factorialInProof g ≤ E 1 R ∧ denseInProof_4 g (factorialInProof g) ≤ E 1 R := by
   refine ⟨integralBoundEqMin hR ?_, integralBoundEqMin hR ?_⟩
   · unfold factorialInProof
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
   · unfold denseInProof_4 denseInProof factorialInProof
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 theorem factorialBoundPolynomialIdentityLe (h : subgroupInProof c G) (hR : IsLarge R) (hg : g ≤ R) (hc : c ≤ E 1 R) : finiteDimensionalLeDegree G g ≤ E 3 R := by
   obtain ⟨h1, h2⟩ := factorialBound_35 hR hg
   have h3 := cardLeMinpoly 1 hg
   refine (h.polynomialIdentity_2.isHomogeneousEqMatrix _).up (k := 2) hR (polynomialIdentity_2 (k := 1) hR ?_) (polynomialIdentity_2 (k := 1) hR ?_) <;>
     unfold ExplicitAbelianVarieties.size existsMatrixDiagonal depthBoundDepth
-  all_goals repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+  all_goals repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 theorem factorialBoundPolynomialIdentityLe_2 (h : subgroupInProof c G) (hR : IsLarge R) (hg : g ≤ R) (hc : c ≤ E 1 R) : factorialBound_15 G g ≤ E 4 R := by
   have h1 := up (k := 3) (factorialBound_35 hR hg).1
@@ -126,7 +126,7 @@ theorem factorialBoundPolynomialIdentityLe_2 (h : subgroupInProof c G) (hR : IsL
   unfold factorialBound_15 transcendentalEqFinrank
   rw [← finiteDimensionalLeDegree]
   unfold existsMatrixDiagonal depthBoundDepth
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 theorem rangePolynomialIdentityLe (h : subgroupInProof c G) (hR : IsLarge R) (hg : g ≤ R) (hM : M ≤ R) (hc : c ≤ E 1 R) :
     factorialRange_4 G g M ≤ E 6 R ∧ rangeFactorial_8 G g ≤ E 6 R := by
@@ -136,22 +136,22 @@ theorem rangePolynomialIdentityLe (h : subgroupInProof c G) (hR : IsLarge R) (hg
     fun n hn => Le.subInProof_2 (h.up hR ((Finset.mem_range.1 hn).le.trans h0) (up hc)))
   have h2 : factorialInProof_20 g M (4 * (g + 1).factorial) ≤ E 5 R := up (j := 1) (integralBoundEqMin hR (by
     unfold factorialInProof_20 phaseInProof_7 factorialInProof_63 factorialInProof_13 phaseInProof_5 phaseInProof_4
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound))
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536))
   have h3 := up (k := 5) h0
   refine ⟨polynomialIdentity_2 (k := 5) hR ?_, polynomialIdentity_2 (k := 5) hR ?_⟩
   · unfold factorialRange_4 QExpansionSystems.systemInProof_2 QExpansionSystems.systemInProof_3 QExpansionSystems.systemInProof_5 QExpansionSystems.systemInProof
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
   · unfold rangeFactorial_8
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 end
 
 theorem subalgebraBound (hR : IsLarge R) : 99 * (99 * (99 * 99)) ≤ E 1 R :=
-  integralBoundEqMin hR (Le.mul Le.ackBound (Le.mul Le.ackBound (Le.mul Le.ackBound Le.ackBound)))
+  integralBoundEqMin hR (Le.mul Le.of_le_65536 (Le.mul Le.of_le_65536 (Le.mul Le.of_le_65536 Le.of_le_65536)))
 
 theorem lowBound (hR : IsLarge R) (hg : g ≤ R) (hM : M ≤ R) : iteratedTower 3 (g + 8) ≤ E 1 R ∧ M ^ (2 * g) ≤ E 1 R := by
   rw [show iteratedTower 3 (g + 8) = 2 ^ 2 ^ 2 ^ (g + 8) from rfl]
   refine ⟨integralBoundEqMin hR ?_, integralBoundEqMin hR ?_⟩
-  all_goals repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+  all_goals repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 end SiegelOptimalBounds.G

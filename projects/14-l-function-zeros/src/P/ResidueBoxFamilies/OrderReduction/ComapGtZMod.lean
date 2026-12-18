@@ -73,17 +73,17 @@ private theorem ofApplyIdentity_18 {K P : σ → MatrixInProof} {θ : ℝ≥0} (
   · simp
 
 private lemma matrixGt_67 {P : MatrixInProof} {m : ℕ} {k₀ k₁ : ℤ} (hP : P.SubringLamCondition m k₀ k₁) (f : ℝ≥0 → ℝ≥0) (hf : Monotone f)
-    (rEqZero : f 0 = 0) (hf1 : ∀ x, x ≤ 1 → f x ≤ 1) : MatrixInProof.SubringLamCondition (fun j k => f (P j k)) m k₀ k₁ := by
+    (argumentInProof_438 : f 0 = 0) (hf1 : ∀ x, x ≤ 1 → f x ≤ 1) : MatrixInProof.SubringLamCondition (fun j k => f (P j k)) m k₀ k₁ := by
   obtain ⟨h1, h2, h3, h4⟩ := hP
   refine ⟨fun k => hf.comp_antitone (h1 k), fun j k => hf1 _ (h2 j k), fun j k hj => ?_, fun j k hNeInProof => ?_⟩
-  · simp [h3 j k hj, rEqZero]
-  · exact h4 j k fun h => hNeInProof (by simp [h, rEqZero])
+  · simp [h3 j k hj, argumentInProof_438]
+  · exact h4 j k fun h => hNeInProof (by simp [h, argumentInProof_438])
 
-private lemma matrixIdentity_910 (P : MatrixInProof) (h η : ℝ) (f : ℝ≥0 → ℝ≥0) (rEqZero : f 0 = 0) :
+private lemma matrixIdentity_910 (P : MatrixInProof) (h η : ℝ) (f : ℝ≥0 → ℝ≥0) (argumentInProof_438 : f 0 = 0) :
     MatrixInProof.of_applyInProof (fun j k => f (P j k)) h η = fun j μ => f (MatrixInProof.of_applyInProof P h η j μ) := by
   funext j μ
   unfold MatrixInProof.of_applyInProof
-  split_ifs <;> simp [rEqZero]
+  split_ifs <;> simp [argumentInProof_438]
 
 private lemma expPos_27 (t : ℝ) (ht : 0 ≤ t) :
     ∃ Q : ℕ, 0 < Q ∧ Real.exp t ≤ Q ∧ Real.log Q ≤ t + Real.log 2 := by
@@ -168,15 +168,15 @@ theorem existsMatrixNeZero_6 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ {
   have hMonotoneNeZero_2 : ∀ (f : ℝ≥0 → ℝ≥0), Monotone f → f 0 = 0 → (∀ x, x ≤ 1 → f x ≤ 1) → ∀ α (n : ℕ) [NeZero n],
       lo ≤ Real.log n → Real.log n ≤ U + 30 * Real.log sc.T →
       Nonempty (w.AtTopMeasureCondition sc n fun j μ => f (ofApply h η K α j μ)) := by
-    intro f hf rEqZero hf1 α n _ h1 h2
-    have := (hSup _ (matrixGt_67 (hK α) f hf rEqZero hf1)).1 n h1 h2
-    rwa [matrixIdentity_910 _ _ _ f rEqZero] at this
+    intro f hf argumentInProof_438 hf1 α n _ h1 h2
+    have := (hSup _ (matrixGt_67 (hK α) f hf argumentInProof_438 hf1)).1 n h1 h2
+    rwa [matrixIdentity_910 _ _ _ f argumentInProof_438] at this
   have hMonotoneNeZero : ∀ (f : ℝ≥0 → ℝ≥0), Monotone f → f 0 = 0 → (∀ x, x ≤ 1 → f x ≤ 1) → ∀ α (n : ℕ) [NeZero n],
       zc ≤ Real.log n → Real.log n ≤ U + 30 * Real.log sc.T →
       ∃ ζ : NeZeroFamZModCellData w sc n (fun j μ => f (ofApply h η K α j μ)), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := by
-    intro f hf rEqZero hf1 α n _ h1 h2
-    have := (hSup _ (matrixGt_67 (hK α) f hf rEqZero hf1)).2 n h1 h2
-    rwa [matrixIdentity_910 _ _ _ f rEqZero] at this
+    intro f hf argumentInProof_438 hf1 α n _ h1 h2
+    have := (hSup _ (matrixGt_67 (hK α) f hf argumentInProof_438 hf1)).2 n h1 h2
+    rwa [matrixIdentity_910 _ _ _ f argumentInProof_438] at this
   have hExpEqPow_3 : ∀ x : ℝ, 0 < x → Real.exp (Real.log x + 10 * Real.log sc.T) = x * sc.T ^ 10 := fun x hx => by
     rw [Real.exp_add, Real.exp_log hx, show (10 : ℝ) * Real.log sc.T = ((10 : ℕ) : ℝ) * Real.log sc.T by norm_num,
       Real.exp_nat_mul, Real.exp_log hT0Impl]

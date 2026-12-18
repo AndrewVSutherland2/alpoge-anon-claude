@@ -29,9 +29,9 @@ theorem mvPowerSeries_2.arithmeticActionImpl (j : SubmoduleSubalgebraSubringCond
   ⟨fun w hw => AnalyticAt.comp (f := σ) (analyticAtInrIdentity j γ ((hc.mem _ (hσ.2 w hw)).2 γ hγ)) (hσ.1 w hw),
     fun w hw => hc.intermediateFieldAlgebraicNumbers γ hγ _ (hσ.2 w hw)⟩
 
-theorem regularGtSucc (j : SubmoduleSubalgebraSubringCondition) (hc : MvPolynomialSubgroupMemZeroLocusData h S Γ) {finsuppStrictBound : d → ℂ} (h0 : MvPolynomial.eval finsuppStrictBound h ≠ 0) :
-    ∃ r > 0, ∀ p ∈ S, p.1 ∈ ball finsuppStrictBound r → ∃ σ, mvPowerSeries_2 S (ball finsuppStrictBound r) σ ∧ σ p.1 = p.2 := by
-  obtain ⟨r, hr, 𝓑, -, hB, hp⟩ := hc.loc finsuppStrictBound h0
+theorem regularGtSucc (j : SubmoduleSubalgebraSubringCondition) (hc : MvPolynomialSubgroupMemZeroLocusData h S Γ) {argumentInProof_399 : d → ℂ} (h0 : MvPolynomial.eval argumentInProof_399 h ≠ 0) :
+    ∃ r > 0, ∀ p ∈ S, p.1 ∈ ball argumentInProof_399 r → ∃ σ, mvPowerSeries_2 S (ball argumentInProof_399 r) σ ∧ σ p.1 = p.2 := by
+  obtain ⟨r, hr, 𝓑, -, hB, hp⟩ := hc.loc argumentInProof_399 h0
   refine ⟨r, hr, fun p hS hb => ?_⟩
   obtain ⟨γ, hγ, σ, hσ, h1⟩ := hp p hS hb
   exact ⟨_, mvPowerSeries_2.arithmeticActionImpl j hc (hB σ hσ) hγ, h1.symm⟩
@@ -52,36 +52,36 @@ theorem mvPowerSeries_2.eventually_mem_and_apply_fst_eq_snd (hc : MvPolynomialSu
   filter_upwards [h1, (hD.preimage continuous_fst).mem_nhds hw] with q h2 h3 h4
   exact ⟨h3, h2 h4⟩
 
-theorem mvPowerSeries_2.toPIdentity (hc : MvPolynomialSubgroupMemZeroLocusData h S Γ) {finsuppStrictBound : d → ℂ} {r : ℝ} {σ σ' : (d → ℂ) → ZModTailDistSigData g e} (hσ : mvPowerSeries_2 S (ball finsuppStrictBound r) σ)
-    (hσ' : mvPowerSeries_2 S (ball finsuppStrictBound r) σ') {w : d → ℂ} (hw : w ∈ ball finsuppStrictBound r) (he : σ w = σ' w) :
-    Set.EqOn σ σ' (ball finsuppStrictBound r) := by
-  refine hσ.1.eqOn_of_preconnected_of_eventuallyEq hσ'.1 (convex_ball finsuppStrictBound r).isPreconnected hw ?_
+theorem mvPowerSeries_2.toPIdentity (hc : MvPolynomialSubgroupMemZeroLocusData h S Γ) {argumentInProof_399 : d → ℂ} {r : ℝ} {σ σ' : (d → ℂ) → ZModTailDistSigData g e} (hσ : mvPowerSeries_2 S (ball argumentInProof_399 r) σ)
+    (hσ' : mvPowerSeries_2 S (ball argumentInProof_399 r) σ') {w : d → ℂ} (hw : w ∈ ball argumentInProof_399 r) (he : σ w = σ' w) :
+    Set.EqOn σ σ' (ball argumentInProof_399 r) := by
+  refine hσ.1.eqOn_of_preconnected_of_eventuallyEq hσ'.1 (convex_ball argumentInProof_399 r).isPreconnected hw ?_
   have h1 := (continuousAt_id.prodMk (hσ'.1 w hw).continuousAt).eventually
     (hσ.eventually_mem_and_apply_fst_eq_snd hc isOpen_ball (p := (w, σ' w)) hw he)
   filter_upwards [h1, isOpen_ball.mem_nhds hw] with y h2 h3
   exact (h2 (hσ'.2 y h3)).2
 
 theorem memBallSelfSwap : MvPolynomialSubgroupCondition_19 := by
-  intro j g d e _ _ h S Γ hc finsuppStrictBound h0
+  intro j g d e _ _ h S Γ hc argumentInProof_399 h0
   obtain ⟨r, hr, hp⟩ := regularGtSucc j hc h0
-  have hm := mem_ball_self (x := finsuppStrictBound) hr
-  by_cases hNeInProof : ∃ q, (finsuppStrictBound, q) ∈ S
+  have hm := mem_ball_self (x := argumentInProof_399) hr
+  by_cases hNeInProof : ∃ q, (argumentInProof_399, q) ∈ S
   swap
-  · refine (IsEvenlyCovered.of_preimage_eq_empty Empty (ball_mem_nhds finsuppStrictBound hr) ?_).to_isEvenlyCovered_preimage
+  · refine (IsEvenlyCovered.of_preimage_eq_empty Empty (ball_mem_nhds argumentInProof_399 hr) ?_).to_isEvenlyCovered_preimage
     refine Set.eq_empty_of_forall_notMem fun p hb => hNeInProof ?_
     obtain ⟨σ, hσ, -⟩ := hp p.1 p.2 hb
     exact ⟨_, hσ.2 _ hm⟩
   obtain ⟨q0, hq0Impl⟩ := hNeInProof
-  obtain ⟨ι, v, hvImpl, hi, hs⟩ : ∃ (ι : Type) (v : ι → ZModTailDistSigData g e), (∀ i, (finsuppStrictBound, v i) ∈ S) ∧ Function.Injective v ∧
-      ∀ q, (finsuppStrictBound, q) ∈ S → ∃ i, v i = q :=
-    ⟨{q // (finsuppStrictBound, q) ∈ S}, Subtype.val, fun i => i.2, Subtype.val_injective, fun q hq => ⟨⟨q, hq⟩, rfl⟩⟩
+  obtain ⟨ι, v, hvImpl, hi, hs⟩ : ∃ (ι : Type) (v : ι → ZModTailDistSigData g e), (∀ i, (argumentInProof_399, v i) ∈ S) ∧ Function.Injective v ∧
+      ∀ q, (argumentInProof_399, q) ∈ S → ∃ i, v i = q :=
+    ⟨{q // (argumentInProof_399, q) ∈ S}, Subtype.val, fun i => i.2, Subtype.val_injective, fun q hq => ⟨⟨q, hq⟩, rfl⟩⟩
   choose σ hσ algebraMapInProof_146 using fun i => hp _ (hvImpl i) hm
   letI : TopologicalSpace ι := ⊥
   haveI : DiscreteTopology ι := ⟨rfl⟩
   haveI : Nonempty ι := ⟨(hs q0 hq0Impl).choose⟩
   haveI : Nonempty ((d → ℂ) → S) := ⟨fun _ => ⟨_, hq0Impl⟩⟩
   refine (IsEvenlyCovered.of_trivialization (t := IsOpen.trivializationDiscrete (f := fun p : S => p.1.1)
-    (fun i => {p : S | p.1.1 ∈ ball finsuppStrictBound r ∧ σ i p.1.1 = p.1.2}) (ball finsuppStrictBound r) isOpen_ball ?_ ?_ ?_ ?_ ?_)
+    (fun i => {p : S | p.1.1 ∈ ball argumentInProof_399 r ∧ σ i p.1.1 = p.1.2}) (ball argumentInProof_399 r) isOpen_ball ?_ ?_ ?_ ?_ ?_)
     hm).to_isEvenlyCovered_preimage
   · intro i W hW
     refine ⟨fun ho => (ho.preimage (by fun_prop)).inter (isOpen_iff_mem_nhds.2 fun p hp' => ?_),
@@ -139,7 +139,7 @@ theorem haveIConvex : MvPolynomialSubgroupCondition_18 := by
     exact this
 
 theorem hconnKey : MvPolynomialSubgroupCondition_14 := by
-  intro j g d e _ _ h S Γ hc hconn F hF ⟨finsuppStrictBound, hValueNonneg_29, h1, h2⟩
+  intro j g d e _ _ h S Γ hc hconn F hF ⟨argumentInProof_399, hValueNonneg_29, h1, h2⟩
   let Z : inrIdentitySubmodule g d e → Prop := fun p => ∀ᶠ q in 𝓝 p, q ∈ S → F q = 0
   have key : ∀ p ∈ S, ∀ᶠ p' in 𝓝[S] p, (Z p ↔ Z p') := fun p hp => by
     obtain ⟨r, hr, hs⟩ := regularGtSucc j hc (hc.mem p hp).1
@@ -162,8 +162,8 @@ theorem hconnKey : MvPolynomialSubgroupCondition_14 := by
     filter_upwards [mem_nhdsWithin_of_mem_nhds (hσ.eventually_mem_and_apply_fst_eq_snd hc isOpen_ball (mem_ball_self hr) h3),
       self_mem_nhdsWithin] with q h4 h5
     rw [hZImpl p (mem_ball_self hr) h3, hZImpl q (h4 h5).1 (h4 h5).2]
-  have h0 : Z (finsuppStrictBound, hValueNonneg_29 finsuppStrictBound) := by
-    have h4 : Tendsto (fun p : inrIdentitySubmodule g d e => p.1) (𝓝 (finsuppStrictBound, hValueNonneg_29 finsuppStrictBound)) (𝓝 finsuppStrictBound) := continuousAt_fst
+  have h0 : Z (argumentInProof_399, hValueNonneg_29 argumentInProof_399) := by
+    have h4 : Tendsto (fun p : inrIdentitySubmodule g d e => p.1) (𝓝 (argumentInProof_399, hValueNonneg_29 argumentInProof_399)) (𝓝 argumentInProof_399) := continuousAt_fst
     filter_upwards [eventually_apply_fst_eq_snd hc h1 (h2.mono fun _ h => h.1), h4.eventually h2] with q h5 h6Impl h7
     have := h6Impl.2
     rwa [h5 h7] at this

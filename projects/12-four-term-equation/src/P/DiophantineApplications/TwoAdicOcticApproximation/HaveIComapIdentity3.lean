@@ -29,8 +29,8 @@ theorem haveIComapIdentity_2 : LatticeIndexCardCarrierCoordinate := by
   obtain ⟨w, hw⟩ : ∃ w, w = ω ^ 2 := ⟨_, rfl⟩
   have padicIntDistinct : addSubgroupLam w := hw ▸ finiteIndexInProof_32.pow 2
   have mulIdentity_213 : w ^ 8 = 2 := by rw [hw, ← hω]; ring
-  have finsuppStrictBound : w ≠ 0 := by rintro rfl; exact C.valueNeZero_38 (by simpa using mulIdentity_213.symm)
-  have hLogEqBy_40 : max (mvPolynomialInProof_3 (7 / 4)) 0 = subringNorm (w ^ 14) := by
+  have argumentInProof_399 : w ≠ 0 := by rintro rfl; exact C.valueNeZero_38 (by simpa using mulIdentity_213.symm)
+  have hLogEqBy_40 : max (twoPowNeg (7 / 4)) 0 = subringNorm (w ^ 14) := by
     rw [max_eq_left (mPos_2 _).le, hw, ← pow_mul, primrecSuccNonneg_2,
       intCard (isOfFinOrderLeSpan _) (by rw [← primrecSuccNonneg_2, hω, C.n2Impl]) (7 / 4) (2 * 14) (by norm_num)]
   have fr : ∀ {g : subringInProof_32 K (a 1)}, addSubgroupLam g → subringNorm (g ^ 4) = subringNorm (2 : subringInProof_32 K (a 1)) → ∃ p, addSubgroupLam p ∧ g = w ^ 2 * p ∧ subringNorm p = 1 :=
@@ -38,11 +38,11 @@ theorem haveIComapIdentity_2 : LatticeIndexCardCarrierCoordinate := by
       have e : subringNorm (g ^ 4) = subringNorm ((w ^ 2) ^ 4) := h.trans (congrArg subringNorm (by linear_combination -mulIdentity_213))
       have e' := nonnegativeBound_2 four_ne_zero e.ge
       obtain ⟨p, rfl, cp, -⟩ := (padicIntDistinct.pow 2).mulIdentity_10 (nonnegativeBound_2 four_ne_zero e.le)
-      exact ⟨p, cp cg, rfl, le_antisymm (succGt _) (le_of_not_gt fun b => e'.not_gt ((padicIntDistinct.pow 2).valuationStrictBound_2 (pow_ne_zero 2 finsuppStrictBound) b))⟩
+      exact ⟨p, cp cg, rfl, le_antisymm (succGt _) (le_of_not_gt fun b => e'.not_gt ((padicIntDistinct.pow 2).valuationStrictBound_2 (pow_ne_zero 2 argumentInProof_399) b))⟩
   obtain ⟨μ, twoInProof, specOfHom, hZDistinct_2, modelInProof_4⟩ := rtImpl v 8 (by norm_num) v1
   replace modelInProof_4 := modelInProof_4.trans (congrArg subringNorm mulIdentity_213.symm)
   have modelInProof_5 : subringNorm μ = subringNorm w := le_antisymm (nonnegativeBound_2 (by norm_num) modelInProof_4.le) (nonnegativeBound_2 (by norm_num) modelInProof_4.ge)
-  have p0 : 0 < subringNorm μ := (nonnegativePos finsuppStrictBound).trans_eq modelInProof_5.symm
+  have p0 : 0 < subringNorm μ := (nonnegativePos argumentInProof_399).trans_eq modelInProof_5.symm
   have hμ : subringNorm μ < 1 := lt_of_pow_lt_pow_left₀ 8 zero_le_one (by rw [← primrecSuccNonneg_2, modelInProof_4, mulIdentity_213, C.n2Impl]; norm_num)
   rw [← hZDistinct_2, ← specOfHom, siImpl, ← hz] at v2
   rw [← hZDistinct_2, ← specOfHom, indepConditionFlow, ← hx] at v3

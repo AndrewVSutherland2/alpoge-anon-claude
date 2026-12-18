@@ -15,7 +15,7 @@ theorem integralBound (s : Sc) (n : ℕ) {b : β} {j : ℕ} [h : MvPolynomialCar
 instance MvPolynomialCarrier_3.subringLinearMap {f : α → β} [h : valuationSubringInProof K s f i] : MvPolynomialCarrier_3 K s f i := ⟨h⟩
 namespace valuationSubringInProof
 theorem up {f : α → β} (h : valuationSubringInProof K s f i) (l : i ≤ j := by omega) : valuationSubringInProof K s f j := ⟨h.c.trans (s.up l), mono h.h (s.up l)⟩
-theorem subringLinearMap {f : α → β} [mulIdentity s (contDiffAtEqFderiv K α) i] {R : ℕ} (h : addSubmonoidInProof K R f) [mulIdentity s R j] : valuationSubringInProof K s f (max i j) := ⟨subgroupEquivEval s _ _, mono h (subgroupEquivEval s _ _)⟩
+theorem subringLinearMap {f : α → β} [mulIdentity s (contDiffAtEqFderiv K α) i] {R : ℕ} (h : addSubmonoidInProof K R f) [mulIdentity s R j] : valuationSubringInProof K s f (max i j) := ⟨le_seq_of_le s _ _, mono h (le_seq_of_le s _ _)⟩
 theorem casesZero {f : α → β} (c : contDiffAtEqFderiv K α ≤ s.mvPolynomialInProof_3 i) (h : addSubmonoidInProof K (finrankEqSubmodule^[k] (s.mvPolynomialInProof_3 i)) f) (l : k ≤ 99 := by omega) : valuationSubringInProof K s f (i + 1) :=
   ⟨c.trans s.up, mono h (s.mulEqDiagonal i k l)⟩
 theorem continuousAtGt {f g : α → β} (h : valuationSubringInProof K s f i) (e : ∀ a, g a = f a) : valuationSubringInProof K s g i := funext e ▸ h
@@ -24,7 +24,7 @@ theorem comp {g : β → γ} (h : valuationSubringInProof K s g i) (α : Type) [
 section
 variable [Fintype σ] [Fintype τ]
 local instance (priority := 20) pi {f : α → σ → β} [mulIdentity s (contDiffAtEqFderiv K α) i] [h : ∀ x, valuationSubringInProof K s (fun a => f a x) j] : valuationSubringInProof K s f (max i j) :=
-  ⟨subgroupEquivEval s _ _, fun y => (h y.1).up.h y.2⟩
+  ⟨le_seq_of_le s _ _, fun y => (h y.1).up.h y.2⟩
 instance (priority := 30) eNNRealIdentity {f : α → σ → β} {x : σ} [h : valuationSubringInProof K s f i] : valuationSubringInProof K s (fun a => f a x) i := ⟨h.c, fun y => h.h (x, y)⟩
 instance (priority := 30) row {f : α → Matrix σ τ β} {x : σ} [h : valuationSubringInProof K s f i] : valuationSubringInProof K s (fun a => (f a x : τ → β)) i :=
   ⟨h.c, fun y => h.h (x, y)⟩
@@ -52,7 +52,7 @@ instance (priority := 2000) id' [h : mulIdentity s (contDiffAtEqFderiv K α) i] 
 instance instValuationSubring_4 [h : mulIdentity s (contDiffAtEqFderiv K α) i] : valuationSubringInProof K s (id : α → α) i := id'
 instance fstImpl [h : mulIdentity s (contDiffAtEqFderiv K (α × β)) i] : valuationSubringInProof K s (Prod.fst : α × β → α) i := computableGt (h := id')
 instance sndImpl [h : mulIdentity s (contDiffAtEqFderiv K (α × β)) i] : valuationSubringInProof K s (Prod.snd : α × β → β) i := snd (h := id')
-instance (priority := 2000) const {b : β} [h : CsImpl K s b j] [mulIdentity s (contDiffAtEqFderiv K α) i] : valuationSubringInProof K s (fun _ : α => b) (max i j) := ⟨subgroupEquivEval s _ _, coeffEqSupport h.up⟩
+instance (priority := 2000) const {b : β} [h : CsImpl K s b j] [mulIdentity s (contDiffAtEqFderiv K α) i] : valuationSubringInProof K s (fun _ : α => b) (max i j) := ⟨le_seq_of_le s _ _, coeffEqSupport h.up⟩
 theorem comp₂ {g : β → γ → δ} (h : valuationSubringInProof K s (fun p : β × γ => g p.1 p.2) i) (α : Type) [LstSubgroupCondition K α] (f : α → β) (f' : α → γ) (j k : ℕ)
     [u : MvPolynomialCarrier_3 K s f j] [v : MvPolynomialCarrier_3 K s f' k] : valuationSubringInProof K s (fun a => g (f a) (f' a)) (max i (max j k) + 1) :=
   h.comp α (fun a => (f a, f' a)) _ (h' := ⟨mk' (h := u.p) (h' := v.p)⟩)
@@ -63,7 +63,7 @@ theorem sum' {t : Finset ι} {f : ι → α → β} (c : contDiffAtEqFderiv K α
   simpa only [← Finset.sum_apply, ← fun a => show LstSubgroupCondition.e _ = ∑ x ∈ t, LstSubgroupCondition.e (f x a) from map_sum (AddMonoidHom.mk' _ v.add) _ t] using
     P.mprInProof u fun x m => co (h x m).h y)
 local instance mprInProof {t : Finset ι} {f : α → ι → β} [mulIdentity s (contDiffAtEqFderiv K α) i] [mulIdentity s t.card k] [h : ∀ x, valuationSubringInProof K s (fun a => f a x) j] :
-    valuationSubringInProof K s (fun a => t.sum (f a)) (max i (max k j) + 1) := sum' (subgroupEquivEval s _ _) (subgroupEquivEval s _ _) fun x _ => (h x).up
+    valuationSubringInProof K s (fun a => t.sum (f a)) (max i (max k j) + 1) := sum' (le_seq_of_le s _ _) (le_seq_of_le s _ _) fun x _ => (h x).up
 variable [h : valuationSubringInProof K s f i] [h' : valuationSubringInProof K s g j]
 local instance add : valuationSubringInProof K s (fun a => f a + g a) (max i j + 1) := (sum' (t := univ) (f := fun b a => cond b (f a) (g a)) h.up.c (starIdentity (s.factorialBoundIdentity _) (k := 2))
   fun | true, _ => h.up | false, _ => h'.up).continuousAtGt fun _ => by simp
@@ -77,12 +77,12 @@ variable [CommRing E] [r : subringPadicAlgCl K E]
 theorem prodMemCard {t : Finset ι} {f : ι → α → E} (c : contDiffAtEqFderiv K α ≤ s.mvPolynomialInProof_3 i) (u : t.card ≤ s.mvPolynomialInProof_3 i) (h : ∀ x ∈ t, valuationSubringInProof K s (f x) i) :
     valuationSubringInProof K s (fun a => ∏ x ∈ t, f x a) (i + 1) := casesZero c (r.prod (s.factorialBoundIdentity i) c u fun x m => (h x m).h)
 instance inlMemInr {t : Finset ι} {f : α → ι → E} [mulIdentity s (contDiffAtEqFderiv K α) i] [mulIdentity s t.card k] [h : ∀ x, valuationSubringInProof K s (fun a => f a x) j] :
-    valuationSubringInProof K s (fun a => t.prod (f a)) (max i (max k j) + 1) := prodMemCard (subgroupEquivEval s _ _) (subgroupEquivEval s _ _) fun x _ => (h x).up
+    valuationSubringInProof K s (fun a => t.prod (f a)) (max i (max k j) + 1) := prodMemCard (le_seq_of_le s _ _) (le_seq_of_le s _ _) fun x _ => (h x).up
 instance mul {f g : α → E} [h : valuationSubringInProof K s f i] [h' : valuationSubringInProof K s g j] : valuationSubringInProof K s (fun a => f a * g a) (max i j + 1) :=
   (prodMemCard (t := univ) (f := fun b a => cond b (f a) (g a)) h.up.c (starIdentity (s.factorialBoundIdentity _) (k := 2)) fun | true, _ => h.up | false, _ => h'.up).continuousAtGt
     fun _ => by simp
 instance pow {f : α → E} [h : valuationSubringInProof K s f i] [mulIdentity s n j] : valuationSubringInProof K s (fun a => f a ^ n) (max i j + 1) :=
-  (prodMemCard (t := range n) (f := fun _ => f) h.up.c (subgroupEquivEval s _ _) fun _ _ => h.up).continuousAtGt fun _ => by simp
+  (prodMemCard (t := range n) (f := fun _ => f) h.up.c (le_seq_of_le s _ _) fun _ _ => h.up).continuousAtGt fun _ => by simp
 instance evalLePow {E : Type} [LstSubgroupCondition K E] [Field E] [subringPadicAlgCl K E] {f : α → E} {c : E} [CsImpl K s c j] [h : valuationSubringInProof K s f i] :
     valuationSubringInProof K s (fun a => f a / c) (max i (max i (j + 1)) + 1) :=
   have : mulIdentity s (contDiffAtEqFderiv K α) i := ⟨h.c⟩
@@ -90,7 +90,7 @@ instance evalLePow {E : Type} [LstSubgroupCondition K E] [Field E] [subringPadic
 section
 variable [Fintype σ] [Fintype τ] [Fintype υ] [mulIdentity s (Fintype.card τ) k]
 local instance inlIdentity_2 {f g : α → τ → E} [h : valuationSubringInProof K s f i] [valuationSubringInProof K s g j] : valuationSubringInProof K s (fun a => f a ⬝ᵥ g a) (max k (max i j + 1) + 1) :=
-  sum' h.up.c (subgroupEquivEval s (Fintype.card τ) _) fun _ _ => mul.up
+  sum' h.up.c (le_seq_of_le s (Fintype.card τ) _) fun _ _ => mul.up
 local instance valuationStrictBound {f : α → Matrix σ τ E} {g : α → τ → E} [h : valuationSubringInProof K s f i] [valuationSubringInProof K s g j] :
     valuationSubringInProof K s (fun a => f a *ᵥ g a) (max k (max i j + 1) + 1) := ⟨h.up.c, fun y => (inlIdentity_2 (h := row (h := h))).h y.2⟩
 local instance zModMatrix {f : α → τ → E} {g : α → Matrix τ σ E} [h : valuationSubringInProof K s f i] [valuationSubringInProof K s g j] :
@@ -98,7 +98,7 @@ local instance zModMatrix {f : α → τ → E} {g : α → Matrix τ σ E} [h :
 instance ofRealIdentity_4 {f : α → Matrix σ τ E} {g : α → Matrix τ υ E} [h : valuationSubringInProof K s f i] [h' : valuationSubringInProof K s g j] :
     valuationSubringInProof K s (fun a => f a * g a) (max k (max i j + 1) + 1) := algebraMapLeMul h.up.c fun x y => inlIdentity_2 (f := fun a => f a x) (g := fun a => (g a)ᵀ y)
 instance totalDegreeEqTrace {f : α → Matrix τ τ E} [h : valuationSubringInProof K s f i] : valuationSubringInProof K s (fun a => (f a).trace) (max k i + 1) :=
-  sum' h.up.c (subgroupEquivEval s (Fintype.card τ) _) fun _ _ => (eNNRealIdentity (h := row (h := h))).up
+  sum' h.up.c (le_seq_of_le s (Fintype.card τ) _) fun _ _ => (eNNRealIdentity (h := row (h := h))).up
 variable [DecidableEq τ]
 instance instValuationSubringInstHMul {f g : α → Matrix τ τ E} [valuationSubringInProof K s f i] [valuationSubringInProof K s g j] :
     valuationSubringInProof K s (fun a => @HMul.hMul _ _ _ instHMul (f a) (g a)) (max k (max i j + 1) + 1) := ofRealIdentity_4
@@ -107,7 +107,7 @@ instance expIdentity {f : α → Matrix τ τ E} [valuationSubringInProof K s f 
   ofRealIdentity_4.continuousAtGt fun _ => pow_three _
 instance det {f : α → Matrix τ τ E} [h : valuationSubringInProof K s f i] : valuationSubringInProof K s (fun a => (f a).det) (max k i + 3) :=
   have : mulIdentity s (contDiffAtEqFderiv K α) i := ⟨h.c⟩
-  (sum' h.up.c (Fintype.card_perm.trans_le (subgroupEquivEval s _ _)) fun p _ =>
+  (sum' h.up.c (Fintype.card_perm.trans_le (le_seq_of_le s _ _)) fun p _ =>
     have : mulIdentity s (Equiv.Perm.sign p : ℤ).natAbs 0 := ⟨(Int.units_natAbs _).trans_le (starIdentity s.factorialBound)⟩
     mul.up).continuousAtGt fun _ => det_apply' _
 omit [mulIdentity s (Fintype.card τ) k]

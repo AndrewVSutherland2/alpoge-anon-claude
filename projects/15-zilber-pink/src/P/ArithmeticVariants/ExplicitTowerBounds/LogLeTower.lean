@@ -94,7 +94,7 @@ private theorem mulBoundInProof_354 (hS : NumberFieldLogFinrankCondition) (F : T
 private theorem logBound_559 (hS : NumberFieldLogFinrankCondition) {n c C : ℕ} (hc : n + 1 ≤ c) (hC : 4 * c ≤ C) (F : Type)
     [Field F] [NumberField F] : 2 * Real.log (n + 1) + 2 * sizeMvPolynomial c F ≤ sizeMvPolynomial C F := by
   obtain ⟨hself, hmono, hmul⟩ := mulBoundInProof_354 hS F
-  have differentiableOnEqExp : Real.log (n + 1) ≤ n + 1 :=
+  have argumentInProof_397 : Real.log (n + 1) ≤ n + 1 :=
     (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
   have h1 : ((n : ℝ) + 1) ≤ c := by exact_mod_cast hc
   have h2 := hself c

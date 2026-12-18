@@ -31,7 +31,7 @@ theorem rangeBound_64 (v : GeometryPlace (M.Sub Unit)) (ib : ClosedGrpOverSubDat
     (h.fin.image fun B => B.fiber p).subset (by
       rintro _ ⟨a, rfl⟩
       exact ⟨h.step a, ⟨a, rfl⟩, (hstepImpl p a).symm⟩)
-  have rEqZero : v.T.limUnderAtTop_2 (v.realize ⊥) x.pt.1 = 0 := by
+  have argumentInProof_438 : v.T.limUnderAtTop_2 (v.realize ⊥) x.pt.1 = 0 := by
     rw [GeometryPlace.subEqBot]
     exact ClosedSubmoduleSystem.subEqZero_2 hxL
   have hAlgebraMapEqAeval_2 : v.T.limUnderAtTop_2 (v.realize ⊤) x.pt.1 = 0 := by
@@ -42,7 +42,7 @@ theorem rangeBound_64 (v : GeometryPlace (M.Sub Unit)) (ib : ClosedGrpOverSubDat
     simp
   have hint : ∀ p : 𝔽 × 𝔽, MeasureTheory.Integrable fun a => v.T.limUnderAtTop_2 (v.realize ((h.fiber p).step a)) x.pt.1 :=
     fun p => by
-      have h5 := ValBotLintegralLiminfLeTheory.integrableGtStep_10 (f := fun S => v.T.limUnderAtTop_2 (v.realize S) x.pt.1) rEqZero (hfin p)
+      have h5 := ValBotLintegralLiminfLeTheory.integrableGtStep_10 (f := fun S => v.T.limUnderAtTop_2 (v.realize S) x.pt.1) argumentInProof_438 (hfin p)
       simpa [hAlgebraMapEqAeval_2] using h5
   have hbeqImpl : ∀ p : 𝔽 × 𝔽, v.b (h.fiber p) x = ∫ a, v.T.limUnderAtTop_2 (v.realize ((h.fiber p).step a)) x.pt.1 := fun p =>
     v.grpOverIdentity_2 _ (hfin p) x hx

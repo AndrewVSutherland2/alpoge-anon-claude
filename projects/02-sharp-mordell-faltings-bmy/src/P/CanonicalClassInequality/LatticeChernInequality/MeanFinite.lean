@@ -101,21 +101,21 @@ theorem meanFinite_2 : BaseSubCondition := by
   have hrank := hC.ratFunc_10 L N.1 E (by omega)
   have injectivePos_2 : 0 < Module.finrank L (pImpl L E) := by omega
   have := Module.nontrivial_of_finrank_pos injectivePos_2
-  obtain ⟨⟨f, hByIdentity_54⟩, rEqZero⟩ := exists_ne (0 : pImpl L E)
-  have hValueEqZero_26 : f ≠ 0 := fun h => rEqZero (Subtype.ext h)
+  obtain ⟨⟨f, hByIdentity_54⟩, argumentInProof_438⟩ := exists_ne (0 : pImpl L E)
+  have argumentInProof_425 : f ≠ 0 := fun h => argumentInProof_438 (Subtype.ext h)
   have hgeImpl := (hC.placeCondition L N.1 E f).1 hByIdentity_54
   have := ht.closed
   obtain ⟨a, ha⟩ := IsAlgClosed.exists_pow_nat_eq ((f : N.1) : Ω) hn0Impl
   refine ⟨a, ?_, fun b => ?_⟩
   · rintro rfl
-    apply hValueEqZero_26
+    apply argumentInProof_425
     have h0 : ((f : N.1) : Ω) = 0 := by rw [← ha, zero_pow hn0Impl.ne']
     exact_mod_cast h0
   · have hl : logLeNatAbs (b.1 ((f : N.1) : Ω)) = (π b).valuationIdentity f * b.mvPolynomialIdentity N := hordImpl b f
     have hp : logLeNatAbs (b.1 (a ^ n)) = n * logLeNatAbs (b.1 a) := by rw [map_pow, subEqCard_2]
     rw [ha, hl] at hp
     rcases hgeImpl (π b) with h | h
-    · exact absurd h hValueEqZero_26
+    · exact absurd h argumentInProof_425
     rw [hE] at h
     have hfl : (SubringUnivCondition (π b) : ℝ) ≤ n * ψ (π b) := Int.floor_le _
     have hu := (hM.valuationIdentity_2 N b).1

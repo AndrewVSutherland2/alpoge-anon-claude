@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.LabelSpaceGeometry.FlatAndLiouvilleCertificate
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapIdentity31
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ExistsExtensionLeWeightedSum
 public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationSpec
 public import P.Framework.TensorValuations.LabelledTensors.MulLeAdd
 import P.Framework.TensorValuations.LabelSpaceGeometry.CenteredComap

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.SortingByKeys.PostCarrier
+public import P.Framework.DyadicCycleBound.SortingByKeys.ShiftedSortRouting
 
 @[expose] public section
 
@@ -87,7 +87,7 @@ lemma ValuationConditionInlCondition.valuationConditionGt_2 [Fintype P] [Nonempt
     · simp [Function.extend_apply' _ _ _ n, sumIdentity_32]
 
 lemma pEqInl {J' : Type} [Fintype J'] {R : ℕ} (h : 3 * card J' ≤ R) :
-    ∃ ρ : PostCarrier J J' ↪ J ⊕ Fin R, ∀ p s, ρ p = .inl s → p = .inl (.inl (.inl s)) := by
+    ∃ ρ : SumThreeCopies J J' ↪ J ⊕ Fin R, ∀ p s, ρ p = .inl s → p = .inl (.inl (.inl s)) := by
   obtain ⟨r⟩ := Function.Embedding.nonempty_of_card_le (α := (J' ⊕ J') ⊕ J') (β := Fin R) (by simp; omega)
   refine ⟨(((Equiv.sumAssoc ..).sumCongr (.refl _)).trans (Equiv.sumAssoc ..)).toEmbedding.trans
     ((Function.Embedding.refl J).sumMap r), ?_⟩
@@ -121,8 +121,8 @@ theorem existsLogInjective {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ 
     refine ⟨fun o o' e => i.rename ρ _ _ _ ((hψ k t _ _).1 e) ((hψ k t _ _).1 rfl), fun o g p e => ?_⟩
     obtain ⟨p', e1, e2⟩ := (renameIff ρ).1 ((hψ k t _ _).1 e)
     exact key o g p (hρ _ _ e2 ▸ e1)
-  have finsuppStrictBound : T + 1 ≤ (T + 1) ^ 4 := Nat.le_self_pow (by simp) _
-  generalize (T + 1) ^ 4 = w at a3 finsuppStrictBound ⊢
+  have argumentInProof_399 : T + 1 ≤ (T + 1) ^ 4 := Nat.le_self_pow (by simp) _
+  generalize (T + 1) ^ 4 = w at a3 argumentInProof_399 ⊢
   have hN : 0 < B * π := lt_of_lt_of_le (by positivity) h1
   have : Nonempty (Fin B × Fin π) := Fintype.card_pos_iff.1 (by simpa using hN)
   obtain ⟨ε⟩ := Function.Embedding.nonempty_of_card_le (α := Kv) (β := Fin (card Kv / w + 1) × Fin w) (by

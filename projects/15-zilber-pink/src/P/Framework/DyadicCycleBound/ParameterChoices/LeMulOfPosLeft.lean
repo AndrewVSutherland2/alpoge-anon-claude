@@ -45,7 +45,7 @@ lemma mulLeCard_2 {γ L k k' : ℕ} (hValuePos_30 : 0 < γ) (hLNonneg : 0 < L) (
 
 def leMulOfPosLeft (C μ : ℕ) : ℕ := 2 * μ * ofNatCond_2 C + 1
 
-lemma addBound_58 {μ X k k' : ℕ} (valueNeZero_2 : 0 < μ) (mvPolynomialInProof : 0 < k') (h1 : μ * k' ≤ k) (h2 : k ≤ 2 * μ * k')
+lemma addBound_58 {μ X k k' : ℕ} (argumentInProof_443 : 0 < μ) (mvPolynomialInProof : 0 < k') (h1 : μ * k' ≤ k) (h2 : k ≤ 2 * μ * k')
     (hX : (4 * ofNatCond_2 C + 2) * μ ≤ X) : ofNatCond_2 C * k + 1 ≤ leMulOfPosLeft C μ * k' ∧
       leMulOfPosLeft C μ * k' + ofNatCond_2 C * k + 1 ≤ X * k' ∧
       leMulOfPosLeft C μ * (k' + 1) ≤ 2 * (2 * ofNatCond_2 C + 1) * (k + 1) := by
@@ -58,7 +58,7 @@ lemma addBound_58 {μ X k k' : ℕ} (valueNeZero_2 : 0 < μ) (mvPolynomialInProo
 set_option maxHeartbeats 1000000 in
 lemma existsLogCard (H : ValFrameCondition_2 x c c₂ C) (H' : SecNilIsNilpotentSecData x C C') (E : FrameFlatCondition V frameInProof x C T h i₀ i₁ v₀ K n)
     (c1 : 1 ≤ c) (ofRealIdentity : c ≤ x) (xC : x ≤ C) (hOneBound_57 : 1 ≤ c₂) {r μ l w₀ Λ κ k₀ W₀ v₁ : ℕ} (tendstoGtAtTop : 0 < r)
-    (valueNeZero_2 : 0 < μ) (hX : (4 * ofNatCond_2 C + 2) * μ ≤ x ^ r) (hl : Nat.log 2 T + 3 ≤ l) (hn : n ∣ w₀)
+    (argumentInProof_443 : 0 < μ) (hX : (4 * ofNatCond_2 C + 2) * μ ≤ x ^ r) (hl : Nat.log 2 T + 3 ≤ l) (hn : n ∣ w₀)
     (hw₀ : C' * (7 * T) ^ 5 ≤ w₀) (hT₀ : T ≤ w₀) (hΛ : logLeNatAbs (x ^ l * w₀ * (x ^ r * (ofNatCond_2 C * T))) ≤ Λ)
     (hκ : κ * μ ≤ k₀) (hOneStrictBound_3 : n ≤ κ) (hCardBound_13 : r * C + 1 ≤ κ)
     (leMulOfPosLeft_2 : leMulOfPosLeft C μ * (4 * (x ^ l * w₀) * c₂ ^ r) ≤ 2 ^ κ) (hW₁ : 2 ^ (T / 2 + C) ≤ W₀)
@@ -78,12 +78,12 @@ lemma existsLogCard (H : ValFrameCondition_2 x c c₂ C) (H' : SecNilIsNilpotent
   obtain ⟨k', hk'⟩ : ∃ k', k / μ = k' := ⟨_, rfl⟩
   rw [hk']
   have realInProof_88 : μ * k' ≤ k := hk' ▸ Nat.mul_div_le k μ
-  have hk2Impl : k < μ * (k' + 1) := hk' ▸ Nat.lt_mul_div_succ k valueNeZero_2
-  have hHkIdentity_3 : κ ≤ k' := hk' ▸ (Nat.le_div_iff_mul_le valueNeZero_2).2 (by omega)
+  have hk2Impl : k < μ * (k' + 1) := hk' ▸ Nat.lt_mul_div_succ k argumentInProof_443
+  have hHkIdentity_3 : κ ≤ k' := hk' ▸ (Nat.le_div_iff_mul_le argumentInProof_443).2 (by omega)
   have hkkImpl : k' ≤ k := hk' ▸ Nat.div_le_self k μ
   have mvPolynomialInProof : 0 < k' := by omega
   have hμ1 : μ ≤ μ * k' := Nat.le_mul_of_pos_right μ mvPolynomialInProof
-  obtain ⟨L1, L2, SubmoduleFinrankCondition⟩ := addBound_58 (C := C) (X := x ^ r) valueNeZero_2 mvPolynomialInProof realInProof_88 (by linarith) hX
+  obtain ⟨L1, L2, SubmoduleFinrankCondition⟩ := addBound_58 (C := C) (X := x ^ r) argumentInProof_443 mvPolynomialInProof realInProof_88 (by linarith) hX
   obtain ⟨w, hLe_49, zMod_269, hwCImpl, complexInProof_8, hwc⟩ :=
     mulLeAdd_16 (C := C) (r := r) n0 (by omega : n ≤ k') (by omega)
   set L := leMulOfPosLeft C μ with hL

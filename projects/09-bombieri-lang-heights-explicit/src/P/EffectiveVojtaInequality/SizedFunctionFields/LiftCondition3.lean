@@ -131,7 +131,7 @@ private theorem algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g
   obtain ⟨H, hH, ⟨hdegImpl, hsum⟩, logHeightLeFinrank⟩ := h
   exact ⟨H, hH, ⟨hdegImpl.trans hg, hsum.trans (Nat.pow_le_pow_right two_pos hg)⟩, logHeightLeFinrank⟩
 
-private theorem idLeG_2 {G : ℕ → ℕ} (hG : ValuationCondition G) : id ≤ G := fun b =>
+private theorem idLeG_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) : id ≤ G := fun b =>
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
 private theorem idLeIterateOfIdLeIterateAddApplyLe {G G' : ℕ → ℕ} (hG : Lift G G') (b : ℕ) :

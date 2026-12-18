@@ -74,7 +74,7 @@ theorem valuationStrictBound_12 (hR : CharZeroIsAlgClosedCondition_16) {k K L : 
     refine le_antisymm ((valuationSubringInProof_118.valuation_le_one_iff _).mpr (hQ q)) (not_lt.mp fun h => ?_)
     rw [key valuationSubringInProof_118 _ (by exact_mod_cast hq)] at h
     exact h (by simpa using hQ q⁻¹)
-  obtain ⟨l, hl, u0, hValuationCondition_3, hValuationCondition_5, hAlgebraMapNeZero⟩ : ∃ l : L → ℚ, ValuationCondition_16 valuationSubringInProof_118 l ∧ ∃ u0 : K, u0 ∈ E ∧ u0 ≠ 0 ∧
+  obtain ⟨l, hl, u0, hValuationCondition_3, hValuationCondition_5, argumentInProof_405⟩ : ∃ l : L → ℚ, ValuationCondition_16 valuationSubringInProof_118 l ∧ ∃ u0 : K, u0 ∈ E ∧ u0 ≠ 0 ∧
       ((∃ y ∈ E, y ≠ 0 ∧ O.valuation y ≠ 1) → l (ι u0) ≠ 0) := by
     by_cases h : ∃ y ∈ E, y ≠ 0 ∧ O.valuation y ≠ 1
     · obtain ⟨y, isAlgebraicInProof_148, hy0, hy1⟩ := h
@@ -301,7 +301,7 @@ theorem valuationStrictBound_12 (hR : CharZeroIsAlgClosedCondition_16) {k K L : 
   rw [hDz z, map_mul]
   refine ⟨mul_le_of_le_one_right' ((O.valuation_le_one_iff _).mpr (mvPolynomialCastRingHom_6 ▸ univMembership O A hAO)), fun hui hzu => ?_⟩
   obtain ⟨i0, hi0Impl⟩ := hui
-  have integerInProof_23 : l (ι u0) ≠ 0 := hAlgebraMapNeZero ⟨u i0, algebraMapRatFunc_6 i0, hu0 i0, hi0Impl⟩
+  have integerInProof_23 : l (ι u0) ≠ 0 := argumentInProof_405 ⟨u i0, algebraMapRatFunc_6 i0, hu0 i0, hi0Impl⟩
   have hq : (fun i => l (affineInProof i)) ≠ 0 := by
     intro h0
     have := hV _ hEqIffLeNotLt_2

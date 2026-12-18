@@ -128,13 +128,13 @@ theorem hconnProj : ModelConditionCondition_23 := by
         · have := le_self_pow₀ h.le hm.ne'
           rw [← norm_pow, oneLeExpExp w] at this
           linarith
-      have hEvalEqZero : t ^ a * ‖y (π w) i - y (π w) j‖ ≤ K * P ^ (a * (D + 1)) := hK _ hw'
+      have argumentInProof_411 : t ^ a * ‖y (π w) i - y (π w) j‖ ≤ K * P ^ (a * (D + 1)) := hK _ hw'
       have addBoundCls : t ^ a ≤ max 1 K' ^ a * P ^ (a * (D + 1)) := by
         rw [mul_comm a, pow_mul, ← mul_pow]; exact pow_le_pow_left₀ ht0Impl hQMembership a
       calc t ^ a * ‖(w.1.1.2 : LamCountableCondition (d + 2) m).1.2 ⟨(i, j), hij⟩‖
           ≤ t ^ a * (1 + ‖y (π w) i - y (π w) j‖) := mul_le_mul_of_nonneg_left hr (by positivity)
         _ = t ^ a + t ^ a * ‖y (π w) i - y (π w) j‖ := by ring
-        _ ≤ max 1 K' ^ a * P ^ (a * (D + 1)) + K * P ^ (a * (D + 1)) := add_le_add addBoundCls hEvalEqZero
+        _ ≤ max 1 K' ^ a * P ^ (a * (D + 1)) + K * P ^ (a * (D + 1)) := add_le_add addBoundCls argumentInProof_411
         _ = (max 1 K' ^ a + K) * P ^ (a * (D + 1)) := by ring
 
 end Arithmetic.MilnorWood.VolumePositivity

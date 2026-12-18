@@ -29,12 +29,12 @@ theorem algebraicIndependentAlgebraic (k : SchemeBranchSmoothCurveIntegralData) 
   obtain ⟨b₀, -⟩ := hπ₀ (@Nonempty.some _ (@Infinite.nonempty _ (k.aevalEqAlgebraMap.ratFunc_8 L N.1)))
   have hadm := (hG b₀).1.adm
   obtain ⟨ν, hν, hball⟩ := h5 L Ω t hB F ρ d hadm.base.1 hadm.base.2
-  have differentiableOnEqExp := h6Impl L Ω t hB ρ ν hν E.κ fun b => by
+  have argumentInProof_397 := h6Impl L Ω t hB ρ ν hν E.κ fun b => by
     obtain ⟨c, hc⟩ := (hG b).1.hTailGtLeOne
     exact ⟨c, fun v hvImpl => hc v ((hball b v).1 hvImpl)⟩
   obtain ⟨-, hls, hl⟩ := h7 L Ω t hB ρ ν hν r E.Ξ
   obtain ⟨n', π, κ', ν', hν', hle, hκ', hFinrankIdentity_3, hst, hdegImpl⟩ :=
-    h8Impl L Ω t hB ρ ν hν r E.Ξ E.κ (ε / 2 / χ) hκ differentiableOnEqExp (by positivity)
+    h8Impl L Ω t hB ρ ν hν r E.Ξ E.κ (ε / 2 / χ) hκ argumentInProof_397 (by positivity)
   have s1 : SubmoduleColIdentityCondition ((1 / 3 : ℝ) • y) := aevalEqZero.map₂ (fun u _ => (1 / 3 : ℝ) * u) y y (by simp) hy hy
   have s2 : SubmoduleColIdentityCondition ((-χ / 3) • logInProof ν E.Ξ) := aevalEqZero.map₂ (fun u _ => (-χ / 3) * u) _ _ (by simp) hls hls
   have hz : SubmoduleColIdentityCondition ((1 / 3 : ℝ) • y + (-χ / 3) • logInProof ν E.Ξ) := aevalEqZero.map₂ (fun u v => u + v) _ _ (by simp) s1 s2

@@ -198,10 +198,10 @@ theorem subMembershipLeLog (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) 
       rw [← Finset.sum_div, hS, hω, Real.coe_toNNReal _ hμ0.le]
       have h1 := (coeffGtIdentity_9.2 ▸ coeffGtIdentity_9).1 (idealInclusion_2 p v)
       have hValueNonneg_24 : (0 : ℝ) ≤ γ μ := NNReal.coe_nonneg _
-      have hAlgebraMapNeZero : (0 : ℝ) ≤ subMembership := NNReal.coe_nonneg _
+      have argumentInProof_405 : (0 : ℝ) ≤ subMembership := NNReal.coe_nonneg _
       rw [← mul_div_assoc]
       apply div_le_div_of_nonneg_right _ hμ0.le
-      nlinarith [mul_nonneg hAlgebraMapNeZero hValueNonneg_24, h1.1, h1.2]
+      nlinarith [mul_nonneg argumentInProof_405 hValueNonneg_24, h1.1, h1.2]
     have hd := hbestZModLe hp cardIdentity_71 hsum htriImpl
     unfold ZeroFreeHalfPlane.Cone.toNNRealInProof_5
     push_cast

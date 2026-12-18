@@ -126,7 +126,7 @@ end LogNegEqLogCeilZeroTheory
 theorem submoduleLeSqrt_2 {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀] {g : σ₀ → ℤ → ℕ} {q : ℕ}
     [NeZero q] {D R o ε lo U δ : ℝ} {m : ℕ} (hη : 0 < η) (hOneBound_22 : η ≤ 1 / 100) (hT : 1 ≤ sc.T)
     (hg : ExpCondition_2 η m g) (hε : 0 ≤ ε) (S : NeZeroMvPolynomialMatrixBoxData w sc h η σ₀ g q D R o ε lo U δ) :
-    submoduleInProof_46 S.st.y ≤ (ε + Real.sqrt (m + 1)) * Real.sqrt (Fintype.card σ₀) := by
+    uniformRadius S.st.y ≤ (ε + Real.sqrt (m + 1)) * Real.sqrt (Fintype.card σ₀) := by
   have hLe_62 : η ≤ 1 / 50 := by linarith
   have ha : ∀ α, (MatrixInProof.matrixInProof_42 (g α)).SubringLamCondition m 0 (FilterExpCondition.logInProof_3 η) := fun α =>
     LogNegEqLogCeilZeroTheory.matrixLog_3 hη (fun k => hg.1 α k) (fun k => hg.2 α k)
@@ -145,8 +145,8 @@ theorem submoduleLeSqrt_2 {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ
       unfold radius
       exact dist_triangle _ _ _
     nlinarith
-  · have h0 : submoduleInProof_46 S.st.y = 0 := by
-      unfold submoduleInProof_46
+  · have h0 : uniformRadius S.st.y = 0 := by
+      unfold uniformRadius
       rw [dif_neg hX]
     rw [h0]
     exact mul_nonneg (by positivity) hc

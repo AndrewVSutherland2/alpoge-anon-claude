@@ -38,7 +38,7 @@ theorem addGt_8 : fEqFinrank := by
   have hExpEqBy_12 : (M : ℝ) ≤ 90 * s * B + 2 := by
     rw [hAddIdentity_30]; linarith [Nat.ceil_lt_add_one hB0]
   refine ⟨M, by omega, ?_, ?_⟩
-  · have differentiableOnEqExp := logLeAdd_19 n hM1
+  · have argumentInProof_397 := logLeAdd_19 n hM1
     have hLogIdentity_5 : Real.log 3 ≤ 2 := by
       have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 3 by norm_num)
       linarith

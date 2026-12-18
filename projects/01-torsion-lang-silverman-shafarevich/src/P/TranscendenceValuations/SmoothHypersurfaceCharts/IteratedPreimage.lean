@@ -82,7 +82,7 @@ theorem valuationEqOne_13 [DecidableEq σ] [DecidableEq ι] {t : τ → Ω} (ht 
     exact v (vars_map _ _ a)
 
 theorem rangeEqIdeal [CharZero k] (vEqZero : MatrixIsHomogeneousCondition) {n r m : ℕ} {z : Fin n → E} {D} {y : Fin r → E} (hz : subringInProof_4 (k := k) z D) (hy : IsTranscendenceBasis Ω y)
-    {π : (Fin m → Fin n) → E} (hAlgebraMapNeZero_2 : π ≠ 0) : ∃ (m' : ℕ) (π' : (Fin m' → Fin r) → E), π' ≠ 0 ∧ ∀ O (u : Fin r → E) i D', IsTranscendenceBasisValuation Ω O u i → subringInProof_4 (k := Ω) u D' →
+    {π : (Fin m → Fin n) → E} (argumentInProof_406 : π ≠ 0) : ∃ (m' : ℕ) (π' : (Fin m' → Fin r) → E), π' ≠ 0 ∧ ∀ O (u : Fin r → E) i D', IsTranscendenceBasisValuation Ω O u i → subringInProof_4 (k := Ω) u D' →
       ∃ (u' : Fin n → E) (i' : _) (D'' : _), IsTranscendenceBasisValuation k O u' i' ∧ u' i' = u i ∧ subringInProof_4 (k := k) u' D'' ∧ ∀ I : Fin m' → Fin r, ∃ J : Fin m → Fin n,
         (Finset.univ.filter fun s => J s = i').card = (Finset.univ.filter fun s => I s = i).card ∧
         ∑ I', π' I' * ∏ s, D' (I s) (y (I' s)) = ∑ J', π J' * ∏ s, D'' (J s) (z (J' s)) := by
@@ -97,7 +97,7 @@ theorem rangeEqIdeal [CharZero k] (vEqZero : MatrixIsHomogeneousCondition) {n r 
   obtain ⟨m', π', ex, p, w, q⟩ := iteratedPreimage (∑ J, π J • (MultilinearMap.mkPiAlgebra E (Fin m) E).compLinearMap fun s => LinearMap.proj (J s))
     (fun o a => D₁ o (z a)) (fun x => ⟨_, Eq.trans (funext fun a => Eq.trans (by simp [hz.dual])
       (congrFun (map_sum Derivation.coeFnAddMonoidHom (fun b => x b • D b) Finset.univ) (z a)).symm) (ch (∑ b, x b • D b))⟩) (by
-      obtain ⟨J, j⟩ := Function.ne_iff.1 hAlgebraMapNeZero_2
+      obtain ⟨J, j⟩ := Function.ne_iff.1 argumentInProof_406
       refine ⟨fun s => Pi.single (J s) 1, ?_⟩
       simpa [MultilinearMap.sum_apply, Pi.single_apply, Finset.prod_ite_zero, ← _root_.funext_iff] using j)
   refine ⟨m', π', p, fun O u i D' d f => ?_⟩

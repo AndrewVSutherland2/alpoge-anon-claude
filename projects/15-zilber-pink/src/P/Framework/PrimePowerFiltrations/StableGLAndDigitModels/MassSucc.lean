@@ -34,10 +34,10 @@ private theorem sumGt_9 (j : σ) : MeasureMeasurableIntIsFiniteData ν fun ω =>
     (D.submatrixFlat (hγ j) (hE.ackMembership j) (rep j))
 private theorem integral_mul_sum_sub_pow_eq_zero (j : σ) (n : ℕ) : ∫ ω, X j ω * (∑ i, X i ω - X j ω) ^ n ∂ν = 0 := by
   have hR := hE.reindexImpl (τ := {i // i ≠ j}) Subtype.val_injective
-  have xEqZero := D.submoduleMatrixGt_3 (fun i : {i // i ≠ j} => hγ i) hR
-  have matrixIndicatorIdentity := D.matrixEqZero_20 (hγ j) hE (i := Subtype.val) (fun t => t.2) xEqZero
+  have argumentInProof_444 := D.submoduleMatrixGt_3 (fun i : {i // i ≠ j} => hγ i) hR
+  have matrixIndicatorIdentity := D.matrixEqZero_20 (hγ j) hE (i := Subtype.val) (fun t => t.2) argumentInProof_444
   have r := D.repGtSum rep j
-  exact D.integralEqZero (hγ j) (hE.ackMembership j) hR.1 xEqZero xEqZero matrixIndicatorIdentity matrixIndicatorIdentity (rep j) r r
+  exact D.integralEqZero (hγ j) (hE.ackMembership j) hR.1 argumentInProof_444 argumentInProof_444 matrixIndicatorIdentity matrixIndicatorIdentity (rep j) r r
     (F := (·.1 ^ n)) (by fun_prop)
     ((D.submatrixFlat (hγ j) (hE.ackMembership j) (rep j)).mul ((D.sumGt_9 hγ hE rep j).pow n)).integrableInProof
 private theorem sumLeDist_2 (hp : 3 ≤ p) (j : σ) (n : ℕ) :

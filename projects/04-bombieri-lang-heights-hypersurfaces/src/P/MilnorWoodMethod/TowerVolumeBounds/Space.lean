@@ -60,11 +60,11 @@ private lemma expEqDetIdentity_3 {N r : ℕ} (U : SpaceMvPolynomialIsCoveringMap
 private lemma isIntegralDistinct_3 (hl : ModelCondition) (hc : GeneratorsCondition) {N : ℕ} {U : SpaceMvPolynomialIsCoveringMapOnData X N} (hU : U.MvPolynomialEvalCondition) {x₀ : X}
     (hx : x₀ ∈ U.Ω) : ∃ e : X → ℂ, U.MvPolynomialEvalCondition_3 e ∧ e x₀ = 1 ∧ ∀ x ∈ U.detLogIff (U.p x₀), x ≠ x₀ → e x = 0 := by
   obtain ⟨c, hc'⟩ := hc.separation N X U hU
-  obtain ⟨f, hf, hf1, rEqZero⟩ := hc' x₀ hx
+  obtain ⟨f, hf, hf1, argumentInProof_438⟩ := hc' x₀ hx
   obtain ⟨-, -, -, -, -, -, hα, -, -⟩ := hl.detIdentityZeroLeOne N X U hU
   have primeFactorsInProof_6 : U.ContinuousOnClosedBallCondition ((c : ℝ) • U.α) := Submodule.smul_mem _ _ (Submodule.subset_span hα)
   obtain ⟨-, -, hmodImpl, -⟩ := (hl.sliceInProof N X U hU).2 _ primeFactorsInProof_6
-  exact ⟨f, hmodImpl f (Or.inr hf), hf1, rEqZero⟩
+  exact ⟨f, hmodImpl f (Or.inr hf), hf1, argumentInProof_438⟩
 
 private lemma subGt_44 (hl : ModelCondition) {N : ℕ} {U : SpaceMvPolynomialIsCoveringMapOnData X N} (hU : U.MvPolynomialEvalCondition) {f : X → ℂ}
     (hf : U.MvPolynomialEvalCondition_3 f) : U.MvPolynomialEvalCondition_3 fun x => 1 - f x := by

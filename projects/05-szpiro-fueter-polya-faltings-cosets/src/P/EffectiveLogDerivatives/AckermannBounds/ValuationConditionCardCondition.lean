@@ -6,6 +6,6 @@ public import P.EffectiveLogDerivatives.AckermannBounds.HeightBoundSteps
 namespace Arithmetic.Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory
 open Arithmetic.V.EffectiveForm
 
-def ValuationConditionCardCondition (k : ℕ) (P : (ℕ → ℕ) → Prop) : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → CardCondition_16 G → ChainLiftValidData (jump^[k] G) P
+def ValuationConditionCardCondition (k : ℕ) (P : (ℕ → ℕ) → Prop) : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → CardCondition_16 G → HoldsAbove (jump^[k] G) P
 
 end Arithmetic.Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory

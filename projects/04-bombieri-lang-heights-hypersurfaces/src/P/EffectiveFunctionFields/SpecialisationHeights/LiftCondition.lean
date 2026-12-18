@@ -17,16 +17,16 @@ private lemma algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g' 
   obtain ⟨H, hH, hb, hz⟩ := hx
   exact ⟨H, hH, boundedDegree h hb, hz⟩
 
-private lemma bBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private lemma bBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-private lemma powBoundInProof_173 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private lemma powBoundInProof_173 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   induction h with
   | refl => exact le_rfl
   | step _ ih => exact ih.trans (by rw [Function.iterate_succ_apply']; exact bBound_2 hG _)
 
-private lemma algOfSizeENNReal {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {n : ℕ} (Y : submoduleInProof_4 n) {g : ℕ}
+private lemma algOfSizeENNReal {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {n : ℕ} (Y : submoduleInProof_4 n) {g : ℕ}
     (hn : n ≤ g) {x₀ : Y.K} (hx₀ : AlgOfSize g Y.τ x₀) (u : Fin n → Y.K)
     (hu : ∀ l, AlgOfSize g Y.τ (u l)) :
     AlgOfSize (G^[4] g) Y.τ (eNNReal_2 Y.D u) := by
@@ -175,7 +175,7 @@ theorem liftCondition_104 : LiftCondition_133 := by
   have hPowIdentity_256 : ∀ x : M, v (x : E) = w' x ^ k := zMod_270
   have hnorm : ∀ y, AlgOfSize g Y.τ y → v (z.val (ι y)) = w' (z'.val y) ^ k := fun y hy => by
     rw [← hPowIdentity_256, (hvalImpl y hy).2]
-  have differentiableOnEqExp : ∀ y, AlgOfSize g Y.τ y → log (v (z.val (ι y))) = k * log (w' (z'.val y)) := fun y hy => by
+  have argumentInProof_397 : ∀ y, AlgOfSize g Y.τ y → log (v (z.val (ι y))) = k * log (w' (z'.val y)) := fun y hy => by
     rw [hnorm y hy, Real.log_pow]
   have hLogIdentity_249 : ∀ y, AlgOfSize g Y.τ y → log⁺ (v (z.val (ι y))) = k * log⁺ (w' (z'.val y)) := fun y hy => by
     rw [hnorm y hy, Real.posLog_pow]
@@ -225,7 +225,7 @@ theorem liftCondition_104 : LiftCondition_133 := by
       unfold submoduleInProof_4.logNormInProof
       rw [← comonInProof]
       change log (v _) - _ = _
-      rw [differentiableOnEqExp _ hIntegralIdentityIdentity_2]
+      rw [argumentInProof_397 _ hIntegralIdentityIdentity_2]
     have ePImpl : X.rangeMemNonunits z (.inr v) m (ι b') = k * Y.rangeMemNonunits z' (.inr w') m b' := by
       unfold submoduleInProof_4.rangeMemNonunits
       change log⁺ (v _) + 2 * m * ∑ l, log⁺ (v (z.val (X.τ l))) =
@@ -240,7 +240,7 @@ theorem liftCondition_104 : LiftCondition_133 := by
       unfold submoduleInProof_4.logNormInProof at h
       rw [hbound, add_zero] at h
       exact h
-    rw [eSImpl, ePImpl, differentiableOnEqExp _ hbg, mul_div_assoc]
+    rw [eSImpl, ePImpl, argumentInProof_397 _ hbg, mul_div_assoc]
     have h1 := mul_le_mul_of_nonneg_left hHeightBound hk0Impl
     have h2 := mul_le_mul_of_nonneg_left hc hm0
     nlinarith

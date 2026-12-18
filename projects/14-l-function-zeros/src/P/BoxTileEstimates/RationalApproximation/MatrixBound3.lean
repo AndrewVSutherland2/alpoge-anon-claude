@@ -178,7 +178,7 @@ theorem matrixBound_149 {sc : UltrafilterTendstoAtTopRepData} {q : σ → ℕ} [
   have hMulEqFieldSimp_11 : 8 * submoduleAddSubmonoid * K = sc.e := by rw [derivInProof_4]; field_simp
   have hSmoothHypersurfacesEqIdx : (Bp + FInProof + 2000 * submoduleAddSubmonoid * (2 * submoduleAddSubmonoid / hDivPosDivMulCancel)) / (K * sc.ω.Λ) ≤ 1 / 10 := by
     have hpos : 0 < 2 * (N * (sc.G + 2)) / sc.e := by positivity
-    have differentiableOnEqExp := Real.log_le_sub_one_of_pos hpos
+    have argumentInProof_397 := Real.log_le_sub_one_of_pos hpos
     have hLogNonneg : 0 ≤ Real.log (2 * (N * (sc.G + 2)) / sc.e) :=
       Real.log_nonneg (by
         have h1 := mul_le_mul hN1 hG (by norm_num) (by linarith)

@@ -110,7 +110,7 @@ theorem negMulLogLeBinEntropy (c : ℕ) (j : ρ) : Real.negMulLog (u j) + ∑ i,
   have hb := negMulLogBound s (fun i => w j (.inr i)) (fun i => h.nonneg j _)
   simp only [hENNRealGt] at hb
   have hcard : s.card = relBound_6 v j := (relBoundEqUniv v j).symm
-  have hAlgebraMapNeZero : 0 ≤ Real.log s.card := Real.log_natCast_nonneg _
+  have argumentInProof_405 : 0 ≤ Real.log s.card := Real.log_natCast_nonneg _
   have hl1Impl : Real.log s.card ≤ Real.log (c + relBound_6 v j : ℕ) := by
     rcases Nat.eq_zero_or_pos s.card with h0 | h0
     · rw [h0, Nat.cast_zero, Real.log_zero]

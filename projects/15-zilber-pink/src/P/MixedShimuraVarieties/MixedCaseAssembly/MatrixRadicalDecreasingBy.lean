@@ -34,7 +34,7 @@ theorem aevalEqZero_6 (a : SubmoduleFrameSubalgebraEmbGraphData) (sumMemMap : Su
         obtain ⟨v1, v2⟩ := (submoduleSubmoduleEqSubmodule a sumMemMap 𝒟.symm hp).1 v
         obtain ⟨S, s1, s2⟩ := (((a.l.extInProof_3 g r).2.2 _ hp.1).2.2.2.2.2 _ 𝒟.symm).2.2.2.le v1
         have : S = 0 := by simpa [OptimalSubvarieties.submoduleMatrix_6] using s1
-        rwa [show z = p from Prod.ext (by rw [s2, this]; simp [OptimalSubvarieties.distBound_6]) v2]))
+        rwa [show z = p from Prod.ext (by rw [s2, this]; simp [OptimalSubvarieties.lowerRightBlock]) v2]))
     have e1 : Subvariety (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ θ)) = Subvariety (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity (OptimalSubvarieties.co M) θ)) := by unfold SiegelModularVarieties.F.Subvariety; rw [e]
     have e2 : dim (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ θ)) = dim (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity (OptimalSubvarieties.co M) θ)) := by unfold SiegelModularVarieties.F.dim SiegelModularVarieties.F.chains; rw [e1]
     simpa only [e1, e2, finrank_bot, add_zero] using al r _ 𝒟 h3 B κ θ 𝒯 b l x n (botBound a _)
@@ -71,9 +71,9 @@ theorem valueEqZero_99 (G : OptimalSubvarieties.DomIntegralIdentityFinFaceData) 
 
 theorem matrixRadicalDecreasingBy (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanonicalHeightsAddBoundGraphData) (sumMemMap : SubMembershipIsFormCondition) (l2Impl : MinpolyIdentityIsOpenCondition) (finsuppAntidiagIffDegree : ModelSubmoduleSubmoduleCondition) : UniqCondition := by
   classical
-  intro traceMemSpan l1 expLeNorm fderivGt al finsuppStrictBound ge g
-  refine PrimesPminLogPminData.mono (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (fderivGt g) (al g)) (PrimesPminLogPminData.depGt (finsuppStrictBound g) (ge g))) (PrimesPminLogPminData.depGt (finsuppAntidiagIffDegree g) (aevalEqZero_6 a sumMemMap fderivGt al g))) ?_
-  rintro M M0 ⟨⟨⟨fderivGt, al⟩, finsuppStrictBound, ge⟩, finsuppAntidiagIffDegree, a0⟩ r 𝔲 𝒟 h3 B κ _ θ 𝒯 b V hV
+  intro traceMemSpan l1 expLeNorm fderivGt al argumentInProof_399 ge g
+  refine PrimesPminLogPminData.mono (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (fderivGt g) (al g)) (PrimesPminLogPminData.depGt (argumentInProof_399 g) (ge g))) (PrimesPminLogPminData.depGt (finsuppAntidiagIffDegree g) (aevalEqZero_6 a sumMemMap fderivGt al g))) ?_
+  rintro M M0 ⟨⟨⟨fderivGt, al⟩, argumentInProof_399, ge⟩, finsuppAntidiagIffDegree, a0⟩ r 𝔲 𝒟 h3 B κ _ θ 𝒯 b V hV
   obtain ⟨⟨finiteSet_3, m₀⟩, fderivGt, -⟩ := fderivGt r 𝔲 𝒟 h3 B κ θ 𝒯 b
   obtain ⟨⟨hMinpolyIdentityPar, m₁⟩, sep⟩ := finsuppAntidiagIffDegree r 𝔲 𝒟 h3 B κ θ 𝒯 b
   replace al := al r 𝔲 𝒟 h3 B κ θ 𝒯 b
@@ -105,7 +105,7 @@ theorem matrixRadicalDecreasingBy (a : SubmoduleFrameSubalgebraEmbGraphData) (x�
   obtain ⟨c1, c2⟩ := cp V (((fderivGt ⊤).1 V).1 hV.1).1
   choose! 𝒰 u1 primrecGtUnpair using ge r 𝔲 𝒟 h3 B κ θ 𝒯 b
   refine ⟨_, c1.biUnion fun Y y => u1 Y y.1.1, fun W w => ?_⟩
-  obtain ⟨Z₀, z₀⟩ := (finsuppStrictBound r 𝔲 𝒟 h3 B κ θ 𝒯 b).1.2 W w.1
+  obtain ⟨Z₀, z₀⟩ := (argumentInProof_399 r 𝔲 𝒟 h3 B κ θ 𝒯 b).1.2 W w.1
   have d₀ := dimIdentity_4 a.G.f.submoduleMatrix_13 n₁ z₀
   obtain ⟨⟨l₀, y₀, z1Impl, z2Impl, rfl⟩, powMemAddSubmonoid⟩ := z₀.1
   obtain ⟨K, k1Impl, k2Impl, k3, k4, k5⟩ := fd W w.1.1

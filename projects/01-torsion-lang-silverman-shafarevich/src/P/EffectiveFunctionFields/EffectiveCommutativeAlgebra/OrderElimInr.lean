@@ -28,7 +28,7 @@ theorem monoMemSubmodule {m : ℕ} {j : Fin m → E.K} {e w : E.K} (he : e ∈ s
   have h := Submodule.smul_mem _ (⟨e, he⟩ : subalgebraInProof_16 E.y) hw
   simpa [Subalgebra.smul_def] using h
 
-theorem algOfSizeEqMultipliers (hG : ValuationCondition G) (hS : PairFilterLogUpdateCommData G) (hK : FamCardCondition G) {g m s : ℕ} {z : Fin g → E.K}
+theorem algOfSizeEqMultipliers (hG : IsGrowthFunction G) (hS : PairFilterLogUpdateCommData G) (hK : FamCardCondition G) {g m s : ℕ} {z : Fin g → E.K}
     {j : Fin m → E.K} {O : Subring E.K} {d : E.K} {J : Set E.K}
     (hO : (O : Set E.K) = Submodule.span (subalgebraInProof_16 E.y) (Set.range z)) (hd0Impl : d ≠ 0)
     (hJImpl : ∀ x, x ∈ J ↔ x ∈ Submodule.span (subalgebraInProof_16 E.y) (Set.range j)) (hDMemJ : d ∈ J) (hXMemO : ∀ x ∈ J, x ∈ O)
@@ -39,16 +39,16 @@ theorem algOfSizeEqMultipliers (hG : ValuationCondition G) (hS : PairFilterLogUp
   classical
   have phiInProof_4 := hS.1.1
   have hR := hS.1.2.1
-  have hle : ∀ i k, i ≤ k → G^[i] s ≤ G^[k] s := fun i k hik => hG.powLeSize hik le_rfl
+  have hle : ∀ i k, i ≤ k → G^[i] s ≤ G^[k] s := fun i k hik => hG.iterate_mono hik le_rfl
   have hPowEqAeval : ∀ i, AlgOfSize (G s) E.y (E.y i) := (phiInProof_4 E s _ _ hds hds).2.2.2.2.1
   have hy : ∀ n, 1 ≤ n → ∀ i, AlgOfSize (G^[n] s) E.y (E.y i) := fun n hn i =>
     algOfSize (hPowEqAeval i) (hle 1 n hn)
   have hfv : E.FamImpl (G^[3] s) (elimInProof_136 E z j d) := by
     refine ⟨hτ.trans (hle 0 3 (by norm_num)), ?_, ?_⟩
     · simp only [Fintype.card_prod, Fintype.card_sum, Fintype.card_fin]
-      have h1 : m * m ≤ G^[1] s := hG.mulLeMax (i := 0) hms hms
-      have h2 : g + m * m ≤ G^[2] s := hG.add_memInProof (hgs.trans (hle 0 1 (by norm_num))) h1
-      exact hG.mulLeMax h2 (hms.trans (hle 0 2 (by norm_num)))
+      have h1 : m * m ≤ G^[1] s := hG.mul_le_iterate_succ (i := 0) hms hms
+      have h2 : g + m * m ≤ G^[2] s := hG.add_le_iterate_succ (hgs.trans (hle 0 1 (by norm_num))) h1
+      exact hG.mul_le_iterate_succ h2 (hms.trans (hle 0 2 (by norm_num)))
     · rintro ⟨k | ⟨i', n⟩, i⟩
       · exact algOfSize (phiInProof_4 E s _ _ (hzs k) (hjs i)).2.1 (hle 1 3 (by norm_num))
       · simp only [elimInProof_136, Sum.elim_inr]
@@ -59,8 +59,8 @@ theorem algOfSizeEqMultipliers (hG : ValuationCondition G) (hS : PairFilterLogUp
         · simpa using algOfSize ((phiInProof_4 E s _ _ hds hds).2.2.2.2.2 0 (by simp)) (hle 1 3 (by norm_num))
   have hκ : Fintype.card (Fin g ⊕ (Fin m × Fin m)) ≤ G^[3] s := by
     simp only [Fintype.card_prod, Fintype.card_sum, Fintype.card_fin]
-    have h1 : m * m ≤ G^[1] s := hG.mulLeMax (i := 0) hms hms
-    exact (hG.add_memInProof (hgs.trans (hle 0 1 (by norm_num))) h1).trans (hle 2 3 (by norm_num))
+    have h1 : m * m ≤ G^[1] s := hG.mul_le_iterate_succ (i := 0) hms hms
+    exact (hG.add_le_iterate_succ (hgs.trans (hle 0 1 (by norm_num))) h1).trans (hle 2 3 (by norm_num))
   have hfy : E.FamImpl (G^[3] s) E.y :=
     ⟨hτ.trans (hle 0 3 (by norm_num)), hτ.trans (hle 0 3 (by norm_num)), hy 3 (by norm_num)⟩
   obtain ⟨b, hb, aevalElim_16, hallImpl⟩ := aevalIdentity_198 hK E E.y _ hfy hfv hκ
@@ -78,7 +78,7 @@ theorem algOfSizeEqMultipliers (hG : ValuationCondition G) (hS : PairFilterLogUp
     have h8Impl : AlgOfSize (G^[8] s) E.y (∑ k, aeval E.y (b r (Sum.inl k)) * z k) := by
       refine algOfSize hsum ?_
       rw [Fintype.card_fin, show G^[8] s = G (G^[7] s) from Function.iterate_succ_apply' G 7 s]
-      exact hG.1 (hG.add_memInProof le_rfl (hgs.trans (hle 0 6 (by norm_num))))
+      exact hG.1 (hG.add_le_iterate_succ le_rfl (hgs.trans (hle 0 6 (by norm_num))))
     have hinv := (phiInProof_4 E (G^[8] s) _ _ (algOfSize hds (hle 0 8 (by norm_num))) h8Impl).2.2.2.1
     exact (phiInProof_4 E (G^[9] s) _ _ hinv (algOfSize h8Impl (hle 8 9 (by norm_num)))).2.1
   refine ⟨fun r => d⁻¹ * ∑ k, aeval E.y (b r (Sum.inl k)) * z k, hz', ?_⟩

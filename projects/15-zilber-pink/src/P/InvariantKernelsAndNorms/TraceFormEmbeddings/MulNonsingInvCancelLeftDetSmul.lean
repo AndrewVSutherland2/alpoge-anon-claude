@@ -82,7 +82,7 @@ theorem denDvdMul {D₀ D : Dt} {ι α} {N X B W : ℕ} (b : PrimeMatrixConditio
     exact mem_comap.2 (subset_span ⟨ω, x, w, by simp only [mulVecLin_apply, mulVec_mulVec, ← Matrix.mul_assoc, c ω w]⟩)⟩
 theorem mulNonsingInvCancelLeftDetSmul (addBound_3 : F.LieSubmoduleCondition) (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) (w : MemPtsSubMembershipCondition) (z : ContainsSpecialLinearCardCondition_4) (cn : BinaryPolynomialTopCondition) (h : SubsemiringDepMatrixCondition) : SubsemiringDepMatrixCondition_5 := fun D₀ t₀ H₀ φ₀ c₀ s₀ i₀ tt S n => by
   obtain ⟨q, q0, k⟩ := S.isKillingDistinct
-  have Y : MulNeZeroMapMulCondition D₀ H₀ t₀ φ₀ ((q • isKillingDistinct H₀.L ℚ)⁻¹ * (φ₀ᵀ * isKillingDistinct D₀.L ℚ)) c₀ q := ⟨S, i₀, q0, k, mul_nonsing_inv_cancel_left _ _ (by
+  have Y : MulNeZeroMapMulCondition D₀ H₀ t₀ φ₀ ((q • killingMatrix H₀.L ℚ)⁻¹ * (φ₀ᵀ * killingMatrix D₀.L ℚ)) c₀ q := ⟨S, i₀, q0, k, mul_nonsing_inv_cancel_left _ _ (by
     rw [det_smul]; exact (mul_ne_zero (pow_ne_zero _ q0.ne') (detNeZero H₀.mem)).isUnit)⟩
   obtain ⟨⟨c1, a⟩, ⟨c2, b⟩, c3Impl, c⟩ := mvPolynomialMvPolynomial_2 addBound_3 sp w h Y tt s₀ n, comapDistinct w h cn n, mvPolynomialEqAeval_2 w z n
   refine ⟨(2 * c1 + 1) * (c2 + c3Impl + 1), q, fun D ι X t B α l s o e x i f => ?_⟩

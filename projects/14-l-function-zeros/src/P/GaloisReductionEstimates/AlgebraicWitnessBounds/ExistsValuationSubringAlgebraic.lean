@@ -23,7 +23,7 @@ theorem existsValuationSubringAlgebraic_11 :
       (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
       (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
       ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W →
-    ∀ (BallEvalCondition : FamElimInrDepNilData), BallEvalCondition.Is (fun o α => W α o) → ∀ t : κ → ℝ≥0, (∀ α, t α ≤ 1) →
+    ∀ (BallEvalCondition : RenamedBlock), BallEvalCondition.Is (fun o α => W α o) → ∀ t : κ → ℝ≥0, (∀ α, t α ≤ 1) →
       radius (BallEvalCondition.top (w.A.res p.1.P)) ≤ realInProof ^ 2 ∧ radius (resInProof_3 w p X pos t) ≤ realInProof ∧
         100 * sc.e * (3 * realInProof ^ 3 + realInProof ^ 2) ≤ sc.T ^ (-10 : ℤ) ∧
         Fintype.card κ * (2 * binEntropyBound (sc.τ / 4) sc.T) * (2 * realInProof ^ 3 + realInProof ^ 2) ≤ sc.T ^ (-10 : ℤ) := by
@@ -59,9 +59,9 @@ theorem existsValuationSubringAlgebraic_11 :
         mul_one]
     rw [hPowIdentity_100]
     exact inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof (by norm_num))
-  have hk : Setoid.ker (fun o α => W α o) = BallEvalCondition.existsArithmeticAbelianHeights := hBMemW
+  have hk : Setoid.ker (fun o α => W α o) = BallEvalCondition.movedCoordinatePartition := hBMemW
   have htop : BallEvalCondition.top (w.A.res p.1.P) = entropyFiltration (w.A.res p.1.P) (fun o α => W α o) := by
-    rw [FamElimInrDepNilData.top, entropyFiltration, hk]
+    rw [RenamedBlock.top, entropyFiltration, hk]
   have hH : radius (entropyFiltration (w.A.res p.1.P) (fun o α => W α o)) ^ 2 = H (fun o α => W α o) := radius_sq_entropyFiltration_eq_entropy hBMemW.detLog
   have hcard : Real.log (Fintype.card (κ → expIdentity w.D ω)) =
       Fintype.card κ * (Fintype.card w.D * Real.log ω) := by
@@ -112,7 +112,7 @@ theorem existsValuationSubringAlgebraic_11 :
   have hf : binEntropyBound (sc.τ / 4) sc.T ≤ 2 * sc.e / sc.T :=
     mulBoundInProof_23 hTBound_2 he0 sc.addLeLog (by linarith [sc.valuePos_2]) (by linarith [sc.hPowBound_2, sc.valuePos_2])
   have hf' : binEntropyBound (sc.τ / 4) sc.T ≤ 2 * sc.e := hf.trans (div_le_self (by linarith) coefficientNormInProof)
-  have rEqZero : 0 ≤ binEntropyBound (sc.τ / 4) sc.T := Real.sqrt_nonneg _
+  have argumentInProof_438 : 0 ≤ binEntropyBound (sc.τ / 4) sc.T := Real.sqrt_nonneg _
   refine ⟨hTop.trans (by nlinarith), hA, ?_, ?_⟩
   · rw [hPowIdentity_209]
     calc 100 * sc.e * (3 * realInProof ^ 3 + realInProof ^ 2) ≤ sc.e * (400 * realInProof ^ 4) := by nlinarith

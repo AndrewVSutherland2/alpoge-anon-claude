@@ -202,7 +202,7 @@ theorem evalIdentity_70 (f : R →+* S) (F : σ → MvPolynomial σ R) (y : σ �
   exact congrArg (fun M : Matrix σ σ (MvPolynomial σ S) => eval (f ∘ y) M.det) (Matrix.ext fun i j => pderiv_map.symm)
 
 theorem evalNeZero_55 {κ : Type} [Field κ] {F : σ → MvPolynomial σ κ} {d π : ℕ} (hF : ∀ i, (F i).IsHomogeneous d) (y : ℕ → σ → κ)
-    (hy : ∀ n i, y (n + 1) i = eval (y n) (F i)) (hAlgebraMapNeZero_2 : 0 < π) (y0Impl : y 0 ≠ 0)
+    (hy : ∀ n i, y (n + 1) i = eval (y n) (F i)) (argumentInProof_406 : 0 < π) (y0Impl : y 0 ≠ 0)
     (hJImpl : ∀ j < π, y j ≠ 0 → eval (y j) (Matrix.of fun i j => pderiv j (F i)).det ≠ 0) (c : κ) (hc : y π = c • y 0) (n : ℕ) :
     eval (y n) (Matrix.of fun i j => pderiv j (F i)).det ≠ 0 := by
   have nz : ∀ j ≤ π, y j ≠ 0 := fun j => by

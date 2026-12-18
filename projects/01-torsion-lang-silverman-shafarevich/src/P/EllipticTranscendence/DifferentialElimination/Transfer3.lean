@@ -426,14 +426,14 @@ theorem lamHn (fintInProof_3 : IsogenyEstimates.E.CharZeroMvPolynomialCondition_
     · refine mulEqSubmodule 5 11 _ _ _ (by simpa [matrixInProof_256] using hAddEqBy r) (hMatrixIdentity_5 _ 1 3 7 ?_ ?_ ?_) le_rfl <;>
         intro a <;> simp [Matrix.updateCol_apply, matrixInProof_256] <;> first | exact c3Impl a | exact hAddBound_16 a | exact c1 a
   have hε := fintInProof F FractionRingMvPolynomialCarrier z δ ξ lam mu m η w hw hδ hSt.2.1 hSt.2.2.2.1 errInProof_16 hIdealGtElim nu π hIntermediateFieldIdentity
-  have memComplSingletonIff : ∀ φ (k : ℕ), φ ∈ frameInProof z δ lam m η k → k ≤ 20 → φ ≠ 0 →
+  have argumentInProof_436 : ∀ φ (k : ℕ), φ ∈ frameInProof z δ lam m η k → k ≤ 20 → φ ≠ 0 →
       ((-(relInProof_6 δ : ℤ) : ℤ) : WithTop ℤ) ≤ nu φ ∧ nu φ ≤ (((relInProof_6 δ : ℕ) : ℤ) : WithTop ℤ) :=
     fun φ k h hk hNeInProof => hε φ (submoduleMatrixClosedConditionSubset k 20 φ hk h) hNeInProof
   have hnb : ∀ r, WithTopCondition nu (-((relInProof_6 δ : ℕ) : ℤ)) (n r) := by
     intro r
     by_cases h0 : n r = 0
     · rw [h0]; exact genInProof_2 nu _
-    · exact (memComplSingletonIff _ 1 (hAddBound_16 r) (by norm_num) h0).1
+    · exact (argumentInProof_436 _ 1 (hAddBound_16 r) (by norm_num) h0).1
   have hsetImpl : UltrafilterTendstoTendstoCharZero (η w) ddImpl (Y 0) := ⟨htrImpl, hfin, by rw [hdd]; exact hDistBound_9, (hNeInProof Y hryImpl).1, (hNeInProof Y hryImpl).2⟩
   have hdet0 := IsogenyEstimates.M.coeffXMulAdjoin (intermediateFieldInProof_26 z η) FractionRingMvPolynomialCarrier (η w) ddImpl (Y 0) hsetImpl n hn0Impl
   have hAevalIdentity_132 : aeval Q (HasDerivAtCondition_2 ℚ) = aeval Q (HasDerivAtCondition_2 ℤ) := by simp [HasDerivAtCondition_2, charpolyCarrier_4, charpolyCarrier_3]
@@ -444,10 +444,10 @@ theorem lamHn (fintInProof_3 : IsogenyEstimates.E.CharZeroMvPolynomialCondition_
     (relInProof_6 δ) (relInProof_6 δ) (relInProof_6 δ) (relInProof_6 δ) (hbdImpl i hi) (hbdImpl w hwz) n n' nlImpl hn hn' hnl hnb ?_ ?_ hdet0
     ?_ ?_ ?_ ?_
   · unfold relInProof; exact le_trans (by omega) (Nat.le_self_pow (by norm_num) δ)
-  · rw [hAevalIdentity_132]; exact_mod_cast (memComplSingletonIff _ 1 hAevalEqBy_20 (by norm_num) hAevalNeAevalBind_2).2
-  · exact_mod_cast (memComplSingletonIff _ 1 ht1Impl (by norm_num) htne).2
-  · exact_mod_cast (memComplSingletonIff _ 9 hDetIdentity_26 (by norm_num) hdet0).2
-  · intro r hValueNonneg_54; exact_mod_cast (memComplSingletonIff _ 16 (hDet_2 r) (by norm_num) hValueNonneg_54).2
+  · rw [hAevalIdentity_132]; exact_mod_cast (argumentInProof_436 _ 1 hAevalEqBy_20 (by norm_num) hAevalNeAevalBind_2).2
+  · exact_mod_cast (argumentInProof_436 _ 1 ht1Impl (by norm_num) htne).2
+  · exact_mod_cast (argumentInProof_436 _ 9 hDetIdentity_26 (by norm_num) hdet0).2
+  · intro r hValueNonneg_54; exact_mod_cast (argumentInProof_436 _ 16 (hDet_2 r) (by norm_num) hValueNonneg_54).2
   · intro Ψ hΨ
     exact IsogenyEstimates.M.adjoinInProof (intermediateFieldInProof_26 z η) FractionRingMvPolynomialCarrier (η w) ddImpl (Y 0) (Q 0) hsetImpl (hNeInProof Q hrq).1 (hNeInProof Q hrq).2 Ψ hΨ
   · have hA : 1024 * δ ^ 27 ≤ δ ^ 28 := by rw [hμ]; exact Nat.mul_le_mul_right _ hδ

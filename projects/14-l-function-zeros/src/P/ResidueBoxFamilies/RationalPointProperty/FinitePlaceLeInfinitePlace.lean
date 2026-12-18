@@ -48,7 +48,7 @@ theorem sqrtBound_66 (A : ℝ) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀
   linarith
 
 theorem finitePlaceLeInfinitePlace (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hT : ExistsCoefficientNetWithTransfer) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∀ CsImpl cs : ℕ, ∀ A : ℝ, ∃ C c : ℕ, ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData)
-    (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N], ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R,
+    (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ) [NeZero N], ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R,
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), InjectiveMatrixCondition CsImpl 𝓔 N →
       ∀ e : ℕ, (N : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * (h * sc.T) ^ c ≤ 2 ^ e → 3 * sc.n * Real.log sc.Y ≤ e * Real.log 2 →
         e * Real.log 2 ≤ 9 / 20 * sc.T ^ (1 / 1000 : ℝ) →
@@ -65,7 +65,7 @@ theorem finitePlaceLeInfinitePlace (hH : ZeroFreeHalfPlane.NeZeroMeasurableCondi
   obtain ⟨c₃, hc₃⟩ := BaseCeilLtAddOneTheory.logBound_291 hH ce (max C₁ C₂)
   obtain ⟨c₄, hc₄⟩ := sqrtBound_66 A
   refine ⟨max C₁ C₂, max (max c₁ c₂) (max (max c₃ c₄) 4), ?_⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ hS 𝓔 hE e hpowImpl hlo hupImpl J
+  intro B x w sc h η ε Θ m κ kl argumentInProof_413 N R _ hS 𝓔 hE e hpowImpl hlo hupImpl J
   have hx : 0 ≤ x := (Nat.ceil_pos.mp
     (lt_of_lt_of_le (lt_of_lt_of_le (by norm_num : 0 < 2) hS.hLe_33) hS.scales.addBound_6)).le
   have hMaxEqLeTrans_3 : c₁ ≤ max (max c₁ c₂) (max (max c₃ c₄) 4) := le_trans (le_max_left _ _) (le_max_left _ _)
@@ -82,7 +82,7 @@ theorem finitePlaceLeInfinitePlace (hH : ZeroFreeHalfPlane.NeZeroMeasurableCondi
     have h2 := mul_lt_mul_of_pos_right h1 hη
     rw [add_mul, div_mul_cancel₀ _ hη.ne'] at h2
     linarith [hS.existsCongr]
-  obtain ⟨transvectionInProof_6, q, hq, hq₁, hq₂, ⟨J₀⟩⟩ := hc₃ _ hMaxIdentity_47 B x w sc h η ε Θ m κ kl hMap N R hS _ hi₀ e hupImpl
+  obtain ⟨transvectionInProof_6, q, hq, hq₁, hq₂, ⟨J₀⟩⟩ := hc₃ _ hMaxIdentity_47 B x w sc h η ε Θ m κ kl argumentInProof_413 N R hS _ hi₀ e hupImpl
   have coefficientNormInProof : 1 ≤ sc.T := le_trans (one_le_pow₀ (by linarith [hS.leTransLe])) hS.hPowBound_11
   have hh1Impl : 1 ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) hS.scales.hPowLeH
   have h2InProof_5 : (N : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * sc.T ^ 4 ≤ 2 ^ e := by
@@ -90,11 +90,11 @@ theorem finitePlaceLeInfinitePlace (hH : ZeroFreeHalfPlane.NeZeroMeasurableCondi
     calc sc.T ^ 4 ≤ sc.T ^ (max (max c₁ c₂) (max (max c₃ c₄) 4)) := pow_le_pow_right₀ coefficientNormInProof hc4Impl
       _ ≤ (h * sc.T) ^ (max (max c₁ c₂) (max (max c₃ c₄) 4)) :=
           pow_le_pow_left₀ (by linarith) (by nlinarith) _
-  have SubmoduleFinrankCondition := hc₁ B x w sc h η ε Θ m κ kl hMap N R (hS.mono hx le_rfl hMaxEqLeTrans_3) e q hlo hupImpl hq₁ hq₂
-    (fun _ => CoreApproximation.rangeIndicator_2 (expMulPos h η hS.hh hS.hη hS.existsCongr _ hMap)
-      fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η ⌈((max C₁ C₂ : ℕ) : ℝ) * Real.log Θ / η⌉₊ hMap then m else 0)
+  have SubmoduleFinrankCondition := hc₁ B x w sc h η ε Θ m κ kl argumentInProof_413 N R (hS.mono hx le_rfl hMaxEqLeTrans_3) e q hlo hupImpl hq₁ hq₂
+    (fun _ => CoreApproximation.rangeIndicator_2 (expMulPos h η hS.hh hS.hη hS.existsCongr _ argumentInProof_413)
+      fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η ⌈((max C₁ C₂ : ℕ) : ℝ) * Real.log Θ / η⌉₊ argumentInProof_413 then m else 0)
     (fun _ => transvectionInProof_6) (fun _ => J₀) 𝓔 hE h2InProof_5
-  have L2 := hc₂ B x w sc h η ε Θ m κ kl hMap N R (hS.mono hx le_rfl hMaxEqLeTrans_4) _ le_rfl hi₀ e q hlo hupImpl hq₁ hq₂
+  have L2 := hc₂ B x w sc h η ε Θ m κ kl argumentInProof_413 N R (hS.mono hx le_rfl hMaxEqLeTrans_4) _ le_rfl hi₀ e q hlo hupImpl hq₁ hq₂
     (fun _ => J₀) J
   have hκ : 0 < κ := by
     rw [hS.hPowIdentity]

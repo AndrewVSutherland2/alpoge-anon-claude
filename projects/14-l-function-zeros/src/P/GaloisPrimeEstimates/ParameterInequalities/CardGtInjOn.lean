@@ -72,13 +72,13 @@ theorem cardGtInjOn (ω : TotalDegreeRegularCondition) {N : Finset ℤ} {s : ℤ
       have := hMb _ h1
       have := hMb _ h2
       linarith
-    have differentiableOnEqExp := logBound_117 (supportLeLog p) hm fun P hP => (Finset.mem_filter.1 hP).2
+    have argumentInProof_397 := logBound_117 (supportLeLog p) hm fun P hP => (Finset.mem_filter.1 hP).2
     calc ∑ P ∈ supportLeLog p, ω.w P ≤ ∑ P ∈ supportLeLog p, Real.log (P : ℕ) / ω.Λ :=
           Finset.sum_le_sum fun P hP => ω.addLeCard_3 P (Finset.mem_filter.1 hP).1
       _ = (∑ P ∈ supportLeLog p, Real.log (P : ℕ)) / ω.Λ := by rw [Finset.sum_div]
       _ ≤ Real.log (2 * Hn) / ω.Λ := by
           apply div_le_div_of_nonneg_right _ ω.hValuePos_5.le
-          refine differentiableOnEqExp.trans (Real.log_le_log ?_ hMultiplicityEqBy)
+          refine argumentInProof_397.trans (Real.log_le_log ?_ hMultiplicityEqBy)
           exact_mod_cast Nat.pos_of_ne_zero hm
   have hcard : (M.offDiag.card : ℝ) ≤ ((N.card : ℝ) + 1) ^ 2 := by
     rw [← hCardEqBy_53, sq]

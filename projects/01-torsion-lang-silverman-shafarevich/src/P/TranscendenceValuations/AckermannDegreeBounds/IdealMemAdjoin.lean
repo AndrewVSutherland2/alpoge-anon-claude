@@ -7,7 +7,7 @@ attribute [local irreducible] EffectiveElimination.iteratedTower
 open EffectiveElimination
 theorem ackBoundLe_2 (g : ℕ) : valuationLePow g ≤ T 20 g :=
   have a : ∀ {j}, Le j (T 0 g) g := Le.subInProof_2 (xBound_2 0 g)
-  cMFieldProperties 9 0 (Le.mul (Le.mul Le.ackBound (Le.mul (Le.mul a a) (Le.add a Le.ackBound))) (Le.add (Le.pow (Le.add a Le.ackBound) a) Le.ackBound))
+  le_T_of_tower_bound 9 0 (Le.mul (Le.mul Le.of_le_65536 (Le.mul (Le.mul a a) (Le.add a Le.of_le_65536))) (Le.add (Le.pow (Le.add a Le.of_le_65536) a) Le.of_le_65536))
 theorem isHomogeneousEqEval : RangeAdjoinCondition_2 := fun _ _ _ _ _ _ _ _ _ _ g _ _ f s a m ⟨_, p0, p1, p2⟩ => by
   obtain ⟨Q, q0, -, -, q3Impl, q4Impl⟩ := lead p0 p1 p2
   obtain ⟨q, r1, r2, addBound⟩ := sMemEval f.1 (Nat.le_of_add_left_le f.2.1) f.2.2 s (Polynomial.leadingCoeff_ne_zero.2 q0) (q3Impl.trans (Nat.le_mul_self g))

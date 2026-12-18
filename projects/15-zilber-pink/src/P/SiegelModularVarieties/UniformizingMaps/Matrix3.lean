@@ -219,15 +219,15 @@ theorem meanAevalIff : StabSubringCondition := by
         rintro _ ⟨p, hp, q, hq, rfl⟩
         exact h p hp q hq) hx⟩
   obtain ⟨B, hB⟩ := (aevalIff_2 _ _).2 N fun μ hμ l => (n1 _).2 (d1 _ (d2 μ ((n1 μ).1 hμ) l))
-  obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ := matrixEqA_7 (m := idealMvPowerSeries_2 g) (n := Fin r)
+  obtain ⟨analyticAtInProof, argumentInProof_405⟩ := matrixEqA_7 (m := idealMvPowerSeries_2 g) (n := Fin r)
   have hst : Stab X.π B := fun γ x hx => by
     have := ((aevalIff_2 _ _).1 B _).1 (hB.ge ((hj _ (hB.le (matrixMemSubmoduleMatrix hx))).1 γ)) analyticAtInProof
-    rwa [← matrixEqCastMatrix_2, hAlgebraMapNeZero] at this
+    rwa [← matrixEqCastMatrix_2, argumentInProof_405] at this
   obtain ⟨v₀, h0⟩ := arithmeticOrder_2 g r Γ X.π X.b B (mean G d e h S Γ hc hconn g X.toPderivGtCondition) X.castGtDistinct.boundedDegree_11 fun ν hν => by
     obtain ⟨μ, hμ⟩ := traceIdentity_89 ν
     have := d2 (matrixInProof_4 μ) ((n1 _).1 (hB ▸ nMembership ⊥ (matrixInProof_462 (matrixInProof_4 μ)) fun x hx =>
       (traceIdentity_25 μ x).trans (Rat.cast_eq_zero.2 ((hμ x).symm.trans (hν x hx))))) analyticAtInProof
-    simpa only [hAlgebraMapNeZero, hμ] using this
+    simpa only [argumentInProof_405, hμ] using this
   obtain ⟨Y, t1, t2, t3Impl⟩ := grpOver_6 G g r d e h S Γ hc hconn X v₀
   have hMapRingHomIdentity_2 : Y.π = X.π := congrArg PderivGtCondition.π t1
   have epImpl : Y.pr = X.pr := congrArg PderivGtCondition.pr t1

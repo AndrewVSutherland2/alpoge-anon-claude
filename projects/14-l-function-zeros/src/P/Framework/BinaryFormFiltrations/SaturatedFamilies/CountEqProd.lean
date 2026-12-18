@@ -129,8 +129,8 @@ theorem countEqProd (matrixInProof_15 : Pairwise fun v w => g v 0 0 * g w 0 1 �
     (hf : f.degree < (e + ∑ w, q w : ℕ)) (h : ∀ v, matrixInProof_66 (g v) (q v) (e + ∑ w, q w) *ᵥ prodGt _ f = 0) :
     ∃ u : K[X], u.degree < e ∧ f = (∏ w, rowPolynomial (g w) 0 ^ q w) * u := by
   classical
-  by_cases rEqZero : f = 0
-  · exact ⟨0, by simp, by simp [rEqZero]⟩
+  by_cases argumentInProof_438 : f = 0
+  · exact ⟨0, by simp, by simp [argumentInProof_438]⟩
   have hdivImpl : ∀ v, ∃ u : K[X], u.degree < (e + ∑ w ∈ Finset.univ.erase v, q w : ℕ) ∧ f = rowPolynomial (g v) 0 ^ q v * u := by
     intro v
     have hN : e + ∑ w ∈ Finset.univ.erase v, q w + q v = e + ∑ w, q w := by
@@ -142,18 +142,18 @@ theorem countEqProd (matrixInProof_15 : Pairwise fun v w => g v 0 0 * g w 0 1 �
       fun v => let ⟨u, _, hu⟩ := hdivImpl v; ⟨u, hu⟩
   refine ⟨u, ?_, hu⟩
   have hP : ∀ w, rowPolynomial (g w) 0 ^ q w ≠ 0 := fun w => pow_ne_zero _ (matrixMatrixNeZero (hg w))
-  have hu0 : u ≠ 0 := by rintro rfl; exact rEqZero (by rw [hu, mul_zero])
+  have hu0 : u ≠ 0 := by rintro rfl; exact argumentInProof_438 (by rw [hu, mul_zero])
   have hdegImpl : ∀ w, (rowPolynomial (g w) 0).natDegree = if g w 0 0 = 0 then 0 else 1 := fun w => by
     split_ifs with h0 <;> simp [rowPolynomial, h0]
   have hfd : f.natDegree = ∑ w, q w * (rowPolynomial (g w) 0).natDegree + u.natDegree := by
     rw [hu, natDegree_mul (Finset.prod_ne_zero_iff.2 fun w _ => hP w) hu0, natDegree_prod _ _ fun w _ => hP w]
     simp only [natDegree_pow]
   rw [← natDegree_lt_iff_degree_lt hu0]
-  have hlt := (natDegree_lt_iff_degree_lt rEqZero).2 hf
+  have hlt := (natDegree_lt_iff_degree_lt argumentInProof_438).2 hf
   by_cases hinf : ∃ v, g v 0 0 = 0
   · obtain ⟨v, hvImpl⟩ := hinf
     obtain ⟨u', hu', hPolynomialIdentity_13⟩ := hdivImpl v
-    have hCoeffEqHu : u' ≠ 0 := by rintro rfl; exact rEqZero (by rw [hPolynomialIdentity_13, mul_zero])
+    have hCoeffEqHu : u' ≠ 0 := by rintro rfl; exact argumentInProof_438 (by rw [hPolynomialIdentity_13, mul_zero])
     have h1 : f.natDegree = u'.natDegree := by
       simp [hPolynomialIdentity_13, natDegree_mul (hP v) hCoeffEqHu, hdegImpl, hvImpl]
     have h2 := (natDegree_lt_iff_degree_lt hCoeffEqHu).2 hu'

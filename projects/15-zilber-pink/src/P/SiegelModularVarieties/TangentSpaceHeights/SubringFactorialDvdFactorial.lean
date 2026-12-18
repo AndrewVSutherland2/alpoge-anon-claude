@@ -26,8 +26,8 @@ theorem subringFactorialDvdFactorial (l2Impl : TendstoFilterCondition) (j2Impl :
   clear lv hMonoIdentity_36 finiteTypeEqSpec
   obtain ⟨S, s1, s2⟩ := isSymmIdentity (fun o => log (OptimalSubvarieties.co M T₀ (none, c₀ none) / OptimalSubvarieties.co M T₀ (o, c₀ o)) / (2 * Real.pi * I))
     (by rw [div_self (hNeInProof none), log_one, zero_div])
-  obtain ⟨T, eT⟩ : ∃ T, T = T₀ + distBound_6 g S := ⟨_, rfl⟩
-  have hT : T ∈ detEqUniv g r := eT ▸ distBoundMembership hT₀ s1
+  obtain ⟨T, eT⟩ : ∃ T, T = T₀ + lowerRightBlock g S := ⟨_, rfl⟩
+  have hT : T ∈ upperLeftSiegelDomain g r := eT ▸ distBoundMembership hT₀ s1
   have aevalIff_5 : rankLeMinpoly T = rankLeMinpoly T₀ := eT ▸ distBoundIdentity_6 _ _
   have sqrtInProof_5 : ∀ o, valueNonpos T o = valueNonpos T₀ o := fun o => congrArg (· *ᵥ comapIffValuation_3 o) (by rw [eT]; ext i j; simp [zzImpl])
   have gam_2 : ∀ p : elimAddCases g r M, OptimalSubvarieties.co M T p = y 0 p * OptimalSubvarieties.co M T₀ (none, c₀ none) := fun ⟨o, c⟩ => by
@@ -49,9 +49,9 @@ theorem subringFactorialDvdFactorial (l2Impl : TendstoFilterCondition) (j2Impl :
     rw [y0Impl, matrixIdentity_3, ← spanBoundIdentity hT₀.1, ← spanBoundIdentity hT₀.1]
   rw [← y0Impl] at hRLeY
   have hTMembership : sym (isTranscendenceBasisEqTrdeg T) = T := InrInlCondition.symIdentity_2 hT.1
-  have v0 : isTranscendenceBasisEqTrdeg T ∈ {v : submoduleInProof_9 (g + r) | sym v ∈ detEqUniv g r} := show sym _ ∈ detEqUniv g r by rwa [hTMembership]
+  have v0 : isTranscendenceBasisEqTrdeg T ∈ {v : submoduleInProof_9 (g + r) | sym v ∈ upperLeftSiegelDomain g r} := show sym _ ∈ upperLeftSiegelDomain g r by rwa [hTMembership]
   have xa := analyticAt_pi_iff.1 y1Impl
-  have on : MonoidSymTheory.subringInProof_3 {v : submoduleInProof_9 (g + r) | sym v ∈ detEqUniv g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀ none) (isTranscendenceBasisEqTrdeg T) (y 0) :=
+  have on : MonoidSymTheory.subringInProof_3 {v : submoduleInProof_9 (g + r) | sym v ∈ upperLeftSiegelDomain g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀ none) (isTranscendenceBasisEqTrdeg T) (y 0) :=
     ⟨v0, by simpa only [hTMembership] using n0, funext fun k => by simp only [F.totalDegreeEqAeval, hTMembership, ye]⟩
   obtain ⟨ψ, natAddIdentity, natAddIdentity_2, natAddEqAppend⟩ := U.lift ci withReducibleInProof_5 on
   have castAddEqEval : ψ (y 0) = isTranscendenceBasisEqTrdeg T := on.2.2 ▸ natAddIdentity_2.self_of_nhds
@@ -71,12 +71,12 @@ theorem subringFactorialDvdFactorial (l2Impl : TendstoFilterCondition) (j2Impl :
   have aevalNeEval : ∀ᶠ s in 𝓝 0, ∀ f ∈ 𝓔, aeval (fun o : Option (elimAddCases g r M) => o.elim (ThetaGaloisOrbits.mvPolynomialInProof_7 M) (y s)) f = 0 :=
     𝓔.eventually_all.2 fun f hf => (hRLeY _ (subringInProof_5.mono (submoduleRename (E1Impl f hf).1 _) two)
       (by rw [finrankIdentity_2, funext ye]; exact (E1Impl f hf).2 T hT n0)).mono fun s h => (finrankIdentity_2 _ f).symm.trans h
-  have natDegreeEqQ : ∀ᶠ s in 𝓝 0, MonoidSymTheory.subringInProof_3 {v : submoduleInProof_9 (g + r) | sym v ∈ detEqUniv g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀ none)
+  have natDegreeEqQ : ∀ᶠ s in 𝓝 0, MonoidSymTheory.subringInProof_3 {v : submoduleInProof_9 (g + r) | sym v ∈ upperLeftSiegelDomain g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀ none)
       (ψ (y s)) (y s) := by
     filter_upwards [off, aevalNeEval, y1Impl.continuousAt.eventually natAddEqAppend] with s s1 s2 s4Impl
     obtain ⟨τ, t1, t2, t3Impl⟩ := E2 (y s) s2 s1
     have := InrInlCondition.symIdentity_2 t1.1
-    exact s4Impl ⟨isTranscendenceBasisEqTrdeg τ, show sym _ ∈ detEqUniv g r by rwa [this], by simpa only [this] using t2,
+    exact s4Impl ⟨isTranscendenceBasisEqTrdeg τ, show sym _ ∈ upperLeftSiegelDomain g r by rwa [this], by simpa only [this] using t2,
       funext fun k => by simpa only [F.totalDegreeEqAeval, this] using congrFun t3Impl k⟩
   obtain ⟨w, hw⟩ : ∃ w, HasDerivAt (fun s => ψ (y s)) w 0 := ⟨_, (natAddIdentity.comp y1Impl).differentiableAt.hasDerivAt⟩
   have ln : HasDerivAt (fun s : ℂ => isTranscendenceBasisEqTrdeg T + s • w) w 0 := by

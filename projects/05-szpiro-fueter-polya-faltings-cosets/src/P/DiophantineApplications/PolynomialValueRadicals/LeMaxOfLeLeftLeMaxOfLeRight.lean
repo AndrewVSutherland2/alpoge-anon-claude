@@ -54,7 +54,7 @@ private lemma addEqNaturalRadical {K : ℕ} (hK : NaturalInequalityAt (1 / 20) K
   set r : ℝ := (naturalRadical (a * b * (a + b)) : ℝ) with hr
   have hr0 : 0 ≤ r := Nat.cast_nonneg _
   have hc0 : (0 : ℝ) < (a + b : ℕ) := by exact_mod_cast Nat.add_pos_left ha b
-  have memComplSingletonIff : ((a + b : ℕ) : ℝ) ^ 20 ≤ (K : ℝ) ^ 20 * r ^ 21 := by
+  have argumentInProof_436 : ((a + b : ℕ) : ℝ) ^ 20 ≤ (K : ℝ) ^ 20 * r ^ 21 := by
     calc ((a + b : ℕ) : ℝ) ^ 20 ≤ ((K : ℝ) * r ^ (1 + 1 / 20 : ℝ)) ^ 20 := pow_le_pow_left₀ hc0.le h 20
       _ = (K : ℝ) ^ 20 * r ^ 21 := by
         rw [mul_pow, ← Real.rpow_natCast (r ^ _), ← Real.rpow_mul hr0]
@@ -248,11 +248,11 @@ theorem xLeMax_2 {K : ℕ → ℕ} (hK : ∀ t : ℕ, NaturalInequalityAt (1 / (
     x ≤ maxInProof_66 K ∧ y ≤ maxInProof_66 K ∧ m ≤ maxInProof_66 K ∧
       n ≤ maxInProof_66 K := by
   have e : (1 : ℝ) / (((19 : ℕ) : ℝ) + 1) = 1 / 20 := by norm_num
-  have memComplSingletonIff := hK 19
-  rw [e] at memComplSingletonIff
+  have argumentInProof_436 := hK 19
+  rw [e] at argumentInProof_436
   have hM : ∀ A B C : ℕ, 0 < A → 0 < B → A + B = C →
       C ^ 20 ≤ (K 19 ^ 20 + 1) * (naturalRadical A * B * naturalRadical C) ^ 21 :=
-    fun A B C hA hB hC => (addEqNaturalRadical memComplSingletonIff A B C hA hB hC).trans (Nat.mul_le_mul_right _ (Nat.le_succ _))
+    fun A B C hA hB hC => (addEqNaturalRadical argumentInProof_436 A B C hA hB hC).trans (Nat.mul_le_mul_right _ (Nat.le_succ _))
   unfold maxInProof_66
   rcases hn with hn | ⟨hn, hm⟩
   · obtain ⟨h1, h2, h3, h4⟩ := xLePow_54 hM hs hn

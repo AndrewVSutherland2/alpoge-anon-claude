@@ -28,7 +28,7 @@ theorem addGt_2 [AddCommGroup Γ] {E E' : MixedSampleSpace → Γ} (h : IsUnifor
   let ⟨u, u', ind⟩ := indepIff.1 h
   let ⟨v, algebraicIndependentNeZero⟩ := ind.mvPolynomialDvdAeval u fun c => Equiv.addRight c
   indepIff.2 ⟨v, u', algebraicIndependentNeZero⟩
-theorem existsIndRangeIdentity {E : MixedSampleSpace → Γ} (h : IsUniformLocal E) : ∃ B : FamElimInrDepNilData, B.Is E :=
+theorem existsIndRangeIdentity {E : MixedSampleSpace → Γ} (h : IsUniformLocal E) : ∃ B : RenamedBlock, B.Is E :=
   let ⟨_, _, ind⟩ := isRatLeSqrt Unit h.1
   (h.rangeIdentity ind.symm).imp fun _ hB => hB.1
 end Var
@@ -124,7 +124,7 @@ theorem zModMembership_3 (hE : IsUniformLocal E) {𝒦 : Set W.M.F} (h : SmulBox
     obtain ⟨ha', hs'⟩ := Finset.insert_subset_iff.1 hs
     rw [zModIdentity_75 hE ha hs]
     exact h.box _ (hd a (by simpa using ha')) _ (ih hs')
-theorem zModEqSpan_2 (hE : IsUniformLocal E) {𝒦 : Set W.M.F} (h : SmulBoxMatrixInfixlData 𝒦) (hd : ∀ i < j, entropyFiltration W (digitAt p i ∘ E) ∈ 𝒦)
+theorem zModEqSpan_2 (hE : IsUniformLocal E) {𝒦 : Set W.M.F} (h : IsPairingAdditiveCone 𝒦) (hd : ∀ i < j, entropyFiltration W (digitAt p i ∘ E) ∈ 𝒦)
     (hs : s ⊆ Finset.range j) : entropyFiltration W (zMod_30 p s E) = boxSum s fun i => entropyFiltration W (digitAt p i ∘ E) := by
   induction s using Finset.induction_on with
   | empty => exact zModEqZero_4.trans (spanEqZero _).symm
@@ -134,40 +134,40 @@ theorem zModEqSpan_2 (hE : IsUniformLocal E) {𝒦 : Set W.M.F} (h : SmulBoxMatr
 theorem zModIdentity_38 : entropyFiltration W E = entropyFiltration W (zMod_30 p (Finset.range j) E) := by
   rw [← polynomialIdentityEqZMod_2 le_rfl]
   exact congrArg _ (funext fun ω => (polynomialIdentityEqX _).symm)
-theorem existsZModRange (hE : IsUniformLocal E) {B : FamElimInrDepNilData} (hB : B.Is E) (hs : s ⊆ Finset.range j) :
+theorem existsZModRange (hE : IsUniformLocal E) {B : RenamedBlock} (hB : B.Is E) (hs : s ⊆ Finset.range j) :
     ∃ B₁ B₂, B.ArithmeticCondition B₁ B₂ ∧ B₁.Is (zMod_30 p s E) ∧ B₂.Is (zMod_30 p (Finset.range j \ s) E) := by
-  refine FamElimInrDepNilData.fEqCoeff ?_ (zModRange hE hs)
-  rw [FamElimInrDepNilData.Is, ← hB]
+  refine RenamedBlock.fEqCoeff ?_ (zModRange hE hs)
+  rw [RenamedBlock.Is, ← hB]
   refine le_antisymm (setoidBound_2 fun _ _ e => xEqY_10 fun i hi => ?_) (setoidBound_2 fun _ _ e =>
     Prod.ext (funext fun i => congrArg (digitAt p i) e) (funext fun i => congrArg (digitAt p i) e))
   by_cases h : i ∈ s
   exacts [congrFun (congrArg Prod.fst e) ⟨i, h⟩, congrFun (congrArg Prod.snd e) ⟨i, by simp [h, hi]⟩]
 
 variable [W.IsDense]
-theorem zModStrictBound (hE : IsUniformLocal E) : ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ ∀ i < j, entropyFiltration W (digitAt p i ∘ E) ∈ 𝒦 :=
+theorem zModStrictBound (hE : IsUniformLocal E) : ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ ∀ i < j, entropyFiltration W (digitAt p i ∘ E) ∈ 𝒦 :=
   let ⟨𝒦, flat, mem, _⟩ := matrixConditionMembership (iffCardSubmoduleIndep.1 (zModGt hE)).2 (x := fun i : Fin j => entropyFiltration W (digitAt p i ∘ E))
     fun i => ⟨matrixCondition (zMod_17 hE i.2).1, submoduleMatrix_3 (zMod_17 hE i.2).1⟩
   ⟨𝒦, flat, fun i hi => mem ⟨i, hi⟩⟩
-theorem matrixConditionSubmoduleMatrix_4 (hE : IsUniformLocal E) {B : FamElimInrDepNilData} (hB : B.Is E) (hs : s ⊆ Finset.range j) {n n' : W.M.F}
-    (hn : n = entropyFiltration W (zMod_30 p s E)) (hn' : n' = entropyFiltration W (zMod_30 p (Finset.range j \ s) E) ⊞₂ B.existsCharZeroIsAlgClosed W) :
-    n ⊞₂ n' = 0 ∧ (IsPolarToInvariants n ∧ SubmoduleMatrixSubmoduleSize_2 n) ∧ (IsPolarToInvariants n' ∧ SubmoduleMatrixSubmoduleSize_2 n') ∧ (∀ i < j, ∀ y, IsFixedByStabilizer (digitAt p i ∘ E) y → IdealIndRenameBindData n n' y) ∧
-      IdealIndRenameBindData n n' (B.existsCharZeroIsAlgClosed W) ∧ ∀ y, B.subalgebraMvPolynomial W y → IdealIndRenameBindData n n' y := by
+theorem matrixConditionSubmoduleMatrix_4 (hE : IsUniformLocal E) {B : RenamedBlock} (hB : B.Is E) (hs : s ⊆ Finset.range j) {n n' : W.M.F}
+    (hn : n = entropyFiltration W (zMod_30 p s E)) (hn' : n' = entropyFiltration W (zMod_30 p (Finset.range j \ s) E) ⊞₂ B.smulNegCoordinateFiltration W) :
+    n ⊞₂ n' = 0 ∧ (IsPolarToInvariants n ∧ SubmoduleMatrixSubmoduleSize_2 n) ∧ (IsPolarToInvariants n' ∧ SubmoduleMatrixSubmoduleSize_2 n') ∧ (∀ i < j, ∀ y, IsFixedByStabilizer (digitAt p i ∘ E) y → ConePairingsCancelAt n n' y) ∧
+      ConePairingsCancelAt n n' (B.smulNegCoordinateFiltration W) ∧ ∀ y, B.InvSmulStepsMemDisjointStepClosure W y → ConePairingsCancelAt n n' y := by
   obtain ⟨B₁, B₂, split, h₁, h₂⟩ := existsZModRange hE hB hs
   obtain ⟨-, neg, hNegTopIdentity⟩ := split.topIdentity (W := W)
   rw [← h₁.top] at hn
   rw [← h₂.top, ← hNegTopIdentity] at hn'
   subst hn hn'
-  have hBoxIdentity : ∀ y : W.M.F, B₁.subringInProof_3 y → IdealIndRenameBindData (B₁.top W) (B₁.existsCharZeroIsAlgClosed W) y := fun y hy =>
-    (B₁.topInProof.sEqStep y).1 (FamElimInrDepNilData.topInProof_3 hy)
-  have hTopIdentity_4 : ∀ y : W.M.F, B₁.subalgebraMvPolynomial W y → IdealIndRenameBindData (B₁.top W) (B₁.existsCharZeroIsAlgClosed W) y := fun y hy =>
-    (B₁.topInProof.sEqStep y).1 (FamElimInrDepNilData.lamInProof_4 hy)
+  have hBoxIdentity : ∀ y : W.M.F, B₁.subringInProof_3 y → ConePairingsCancelAt (B₁.top W) (B₁.smulNegCoordinateFiltration W) y := fun y hy =>
+    (B₁.topInProof.sEqStep y).1 (RenamedBlock.topInProof_3 hy)
+  have hTopIdentity_4 : ∀ y : W.M.F, B₁.InvSmulStepsMemDisjointStepClosure W y → ConePairingsCancelAt (B₁.top W) (B₁.smulNegCoordinateFiltration W) y := fun y hy =>
+    (B₁.topInProof.sEqStep y).1 (RenamedBlock.lamInProof_4 hy)
   refine ⟨B₁.topInProof, ⟨B₁.topInProof_2.1, B₁.subringTop.1.monoSubsetUnionLeft⟩, ⟨B₁.topInProof_2.2, B₁.subringTop.2.monoSubsetUnionLeft⟩, fun i hi y hy => ?_, ?_,
     fun y hy => hTopIdentity_4 y (split.existsMvPolynomialAeval hy)⟩
   · by_cases h : i ∈ s
     · exact hBoxIdentity y ((hy.mono (zMod_134 h)).on h₁.ge)
     · exact hTopIdentity_4 y (split.subringIffSubmoduleMatrix ((hy.mono (zMod_134 (by simp [h, hi]))).on h₂.ge))
   · rw [neg]
-    exact IdealIndRenameBindData.box B₁.topInProof (hBoxIdentity _ B₁.subringTop.2) (hTopIdentity_4 _ (split.subringIffSubmoduleMatrix B₂.subringTop.2))
+    exact ConePairingsCancelAt.box B₁.topInProof (hBoxIdentity _ B₁.subringTop.2) (hTopIdentity_4 _ (split.subringIffSubmoduleMatrix B₂.subringTop.2))
 
 section Order
 variable {Γ Δ Θ : Type} [Fintype Γ] [AddCommGroup Γ] [Fintype Δ] [AddCommGroup Δ] {x y x' y' : (MixedSampleSpace → Γ) → W.M.F}

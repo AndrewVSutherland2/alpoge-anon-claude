@@ -28,7 +28,7 @@ def CastRingHomCoeffCondition (G : ℕ → ℕ) : Prop := ∀ n, 3 ≤ n → ∀
 def NumberFieldEncardCondition_2 (G : ℕ → ℕ) : Prop := ∀ n, 4 ≤ n → ∀ (F : Type) [Field F] [NumberField F] (φ : F[X]) (m : F),
   SquarefreeNatDegreeCondition_2 n φ → m ≠ 0 → {p : F × F | mvPolynomialIteratedPreimage n φ p.1 p.2 = m}.encard ≤ G (n + finrank ℚ F)
 
-def CorollariesIntegralCondition : Prop := ∀ G G' : ℕ → ℕ, ClosedConditionDimCondition 1 G G' →
+def CorollariesIntegralCondition : Prop := ∀ G G' : ℕ → ℕ, JumpLift 1 G G' →
   (CorollariesCondition_4 G → SIntegralPointsBound (G' 0) ∧ NumberFieldEncardCondition_3 G' ∧ CastRingHomCoeffCondition G') ∧
     (CorollariesCondition_5 G → NumberFieldIntegralPointsBound G') ∧ (NumberFieldGenusCondition G → NumberFieldEncardCondition_2 G')
 

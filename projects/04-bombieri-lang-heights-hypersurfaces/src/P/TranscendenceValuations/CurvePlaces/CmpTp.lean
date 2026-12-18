@@ -119,7 +119,7 @@ theorem first (uniformPoints_25 : UniformPoints.S.GeneralTypeIsTranscendenceBasi
   have e1 : natDegreeNeEval_2 (co none) = b := mulBoundInProof_3 none
   have e2 : ∀ o, natDegreeNeEval_2 (co (some o)) = a o := fun o => mulBoundInProof_3 (some o)
   have e3Impl : natDegreeNeEval_2 (optionEquivLeftCoeff ()) = R := hBoxSpanInsert ()
-  refine ⟨L₀, W, inferInstance, inferInstance, inferInstance, inferInstance, ξ, d, w, M, M', co, optionEquivLeftCoeff (), hd, subgroupEquivEval submoduleInProof_24 mapDomainEqDegree, hξ,
+  refine ⟨L₀, W, inferInstance, inferInstance, inferInstance, inferInstance, ξ, d, w, M, M', co, optionEquivLeftCoeff (), hd, nonempty_of_isTranscendenceBasis submoduleInProof_24 mapDomainEqDegree, hξ,
     fun m hm => (matrixInProof_35 m hm).1, fun m hm => (hBoxSpanInsert_2 m hm).1, ?_⟩
   simp only [e1, e2, e3Impl]
   exact ⟨b0Impl, ind, R1Impl, vAddRingChar, mapDomainEqDegree.1, R2Impl, intermediateFieldFrame, weierstrassCurve_3, gt⟩

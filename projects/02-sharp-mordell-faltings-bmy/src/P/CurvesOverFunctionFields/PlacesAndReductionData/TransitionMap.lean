@@ -158,7 +158,7 @@ structure RootParFinrankBoundJacData (X : Frame Ω F) (B : Finset Ω) (f : F) : 
   inf : ∀ β : S.endInProof, ¬β.2.oneLeFinrank 0 (S.X β.1).x → V.CoeffEvalCondition f β
 
 variable (Ω) in
-def subgroupEquivEval (f : F) (β : S.endInProof) : ℕ := {β' | V.ArithmeticOrderCarrier Ω f β β'}.ncard
+def agreeingCount (f : F) (β : S.endInProof) : ℕ := {β' | V.ArithmeticOrderCarrier Ω f β β'}.ncard
 
 def up (X : Frame Ω F) (f : F) (β : S.endInProof) : ℤ := ∑ᶠ (x) (_ : V.submoduleResidueField b f β x), X.K x
 

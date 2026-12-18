@@ -17,7 +17,7 @@ def ComputableConditionSkolemZeros (A : ℕ → ℕ → ℕ → ℕ) (C : ℕ �
   ComputableCondition_10 A → ComputableCondition_8 C → SkolemZerosPeriodic skolemPeriod (rangeSkolemPeriod A C)
 
 def ComputableConditionSkolemBound (A : ℕ → ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ) : Prop :=
-  ComputableCondition_10 A → ComputableCondition_8 C → SkolemBound (skolemPeriodInProof A C)
+  ComputableCondition_10 A → ComputableCondition_8 C → SkolemBound (skolemBoundWithConstants A C)
 
 def ComputableSkolemBoundOfSteps : Prop := ComputableComputableCondition_7 → ComputableComputableCondition_13 → ComputableSkolemBoundCondition
 
@@ -128,7 +128,7 @@ def ComputableSkolemPeriodCondition : Prop :=
   ∀ (A : ℕ → ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ), Computable (fun q : ℕ × ℕ × ℕ => A q.1 q.2.1 q.2.2) →
     Computable (fun q : ℕ × ℕ => C q.1 q.2) →
     Computable skolemPeriod ∧ Computable₂ (rangeSkolemPeriod A C) ∧
-      Computable₂ (skolemPeriodInProof A C)
+      Computable₂ (skolemBoundWithConstants A C)
 
 def ComputableRecSeqListCondition : Prop :=
   Computable fun q : (List ℤ × List ℤ) × ℕ => recSeqList q.1.1 q.1.2 q.2

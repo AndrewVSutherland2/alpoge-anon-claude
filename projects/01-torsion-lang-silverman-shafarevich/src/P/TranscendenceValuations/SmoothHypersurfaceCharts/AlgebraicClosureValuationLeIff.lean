@@ -36,7 +36,7 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (optionEquivLeftEqP
     [Algebra K K'] [Algebra K' (AlgebraicClosure K)] [IsScalarTower k AlgebraicClosureCarrier K'] [IsScalarTower k K K']
     [IsScalarTower k K' (AlgebraicClosure K)] [IsScalarTower K K' (AlgebraicClosure K)] [Algebra.IsAlgebraic k AlgebraicClosureCarrier]
     (top : adjoin AlgebraicClosureCarrier (range (algebraMap K K')) = ⊤) (p m : ℕ) (𝒯 : Set (Set K)) (τ : Fin p → K) (π : (Fin m → Fin p) → K)
-    (fg : UniformBounds.IntermediateFieldCharZeroCondition k K) (fin : 𝒯.Finite) (hT : ∀ T ∈ 𝒯, T.Finite ∧ adjoin k T = ⊤) (algebraicIndependentElim : AlgebraicIndependent k τ) (hAlgebraMapNeZero_2 : π ≠ 0)
+    (fg : UniformBounds.IntermediateFieldCharZeroCondition k K) (fin : 𝒯.Finite) (hT : ∀ T ∈ 𝒯, T.Finite ∧ adjoin k T = ⊤) (algebraicIndependentElim : AlgebraicIndependent k τ) (argumentInProof_406 : π ≠ 0)
     (fr : ∀ O : ValuationSubring K, Over k O → DerivationAckMembershipCondition k O {z | (∃ T ∈ 𝒯, T ⊆ O) → O.valuation z = 1} τ π) :
     ∃ (M : ℕ) (f : K), f ≠ 0 ∧ ∀ O : ValuationSubring K, Over k O →
       ∃ ρ, Frame k O {z | (∃ T ∈ 𝒯, T ⊆ O) → O.valuation z = 1} τ ρ ∧ ∀ i, f * ackMembership τ i * ρ ^ M ∈ O := by
@@ -69,7 +69,7 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (optionEquivLeftEqP
         exact Algebra.adjoin_le (S := ((Algebra.adjoin AlgebraicClosureCarrier (algebraMap K K' '' S)).restrictScalars k).comap
           (IsScalarTower.toAlgHom k K K')) (fun s q => Algebra.subset_adjoin (R := AlgebraicClosureCarrier) ⟨s, q, rfl⟩) (h ▸ hx : x ∈ Algebra.adjoin k S))
     ((algebraicIndependentElim.map' (f := IsScalarTower.toAlgHom k K K') (algebraMap K K').injective).extendScalars AlgebraicClosureCarrier)
-    (fun h => hAlgebraMapNeZero_2 (funext fun I => (map_eq_zero _).1 (congrFun h I))) fun O pMemIdeal => by
+    (fun h => argumentInProof_406 (funext fun I => (map_eq_zero _).1 (congrFun h I))) fun O pMemIdeal => by
       obtain ⟨q', y, t, a1, a2, a3⟩ := fr (O.comap (algebraMap K K')) fun a => by
         rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply, IsScalarTower.algebraMap_apply k AlgebraicClosureCarrier K']
         exact pMemIdeal _

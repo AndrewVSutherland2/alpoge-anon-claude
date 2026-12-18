@@ -43,7 +43,7 @@ theorem addLeG_3 {S : UltrafilterTendstoTendstoCharZero} {g : ℕ} {θ : S.k} (h
   obtain ⟨_, ⟨-, -, -, hr, -⟩, -⟩ := h
   exact hr
 
-theorem powBoundInProof_413 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') {g : ℕ} (hg : 2 ≤ g) : G (5 * (g + 2) ^ 2) ≤ G' g := by
+theorem powBoundInProof_413 {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') {g : ℕ} (hg : 2 ≤ g) : G (5 * (g + 2) ^ 2) ≤ G' g := by
   have h1 : 5 * (g + 2) ^ 2 ≤ G g := by
     have h4 : (g + 2) ^ 4 ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     have hx : 5 ≤ (g + 2) ^ 2 := by nlinarith
@@ -52,7 +52,7 @@ theorem powBoundInProof_413 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCon
         _ = (g + 2) ^ 4 := by ring
     exact h5.trans (h4.trans (hJImpl.1.2 g))
   have h2 : G (5 * (g + 2) ^ 2) ≤ G^[2] g := hJImpl.1.1 h1
-  have h3 : G^[2] g ≤ G^[G^[99] g] g := hJImpl.1.powLeSize (by have := hJImpl.1.addLeMax 99 g; omega) le_rfl
+  have h3 : G^[2] g ≤ G^[G^[99] g] g := hJImpl.1.iterate_mono (by have := hJImpl.1.add_le_iterate 99 g; omega) le_rfl
   exact h2.trans (h3.trans (hJImpl.2 g))
 
 end GPointConditionCondition_5

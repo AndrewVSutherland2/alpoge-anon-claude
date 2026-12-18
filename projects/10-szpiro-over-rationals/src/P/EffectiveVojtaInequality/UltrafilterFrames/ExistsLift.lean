@@ -361,7 +361,7 @@ theorem dualConstants_2 : DualConditionLiftCondition_2 := by
     show M.subtype (j (T₀ k)) = J (ι' (P.x (gam_2 k)))
     rw [hι']
     exact congrArg M.subtype ((congrFun hjT k).trans (hcTImpl k).symm))
-  have differentiableOnEqExp : ∀ u : Fin P.n → P.K, matrixDet_2 P.aevalEqPolynomial u = P.matrixDet u := fun u => by
+  have argumentInProof_397 : ∀ u : Fin P.n → P.K, matrixDet_2 P.aevalEqPolynomial u = P.matrixDet u := fun u => by
     unfold matrixDet_2 Pair.matrixDet
     rw [← Matrix.det_transpose]
     rfl
@@ -373,7 +373,7 @@ theorem dualConstants_2 : DualConditionLiftCondition_2 := by
           (IsNonarchimedean w →
             w (z.val ψ * z.val (ι' (matrixDet_2 P.aevalEqPolynomial (𝒰.u a)))) ≤ μ * w (z.val (matrixDet_2 D₀ (ι' ∘ 𝒰.u a ∘ e)))) :=
     contraction ⟨K₀, infinitePlaceInProof, hInfinitePlaceNonneg, hfg, s', T₀, hIsTranscendenceBasisEqBy_4, D₀, hv₀, hd₀⟩ P.K hIntermediateFieldIdentity_12 ι' P.n P.aevalEqPolynomial (P.x ∘ gam_2) hNormLeT 𝒰.B 𝒰.u
-      𝒰.ne_zero fun a => by rw [differentiableOnEqExp]; exact 𝒰.valueNeZero_18 a
+      𝒰.ne_zero fun a => by rw [argumentInProof_397]; exact 𝒰.valueNeZero_18 a
   let t : Fin s' → K₁ := fun k => J (T₀ k)
   let B' := {p : 𝒰.B × (Fin s' → Fin P.n) // matrixDet_2 D₀ (ι' ∘ 𝒰.u p.1 ∘ p.2) ≠ 0}
   let v : B' → Fin s' → K₀ := fun p k => ι' (𝒰.u p.1.1 (p.1.2 k))
@@ -443,7 +443,7 @@ theorem dualConstants_2 : DualConditionLiftCondition_2 := by
         obtain ⟨e, he0, he1, he2Impl⟩ := hmainImpl w μ hμ hS β
         have hNeInProof : matrixDet_2 D₀ (ι' ∘ 𝒰.u β ∘ e) ≠ 0 := fun h0 => he0 (by rw [h0, valueEqZero_2])
         have hjacImpl : (pointInProof_3 J z).val (ι' (matrixDet_2 P.aevalEqPolynomial (𝒰.u β))) = z.val (ι (P.matrixDet (𝒰.u β))) := by
-          rw [hvalImpl, hι', differentiableOnEqExp]
+          rw [hvalImpl, hι', argumentInProof_397]
         have hdetImpl : (pointInProof_3 J z).val (matrixDet_2 D₀ (ι' ∘ 𝒰.u β ∘ e)) = z.val (A ⟨(β, e), hNeInProof⟩).det := by
           rw [hvalImpl]
           exact congrArg z.val (RingHom.map_det J _)

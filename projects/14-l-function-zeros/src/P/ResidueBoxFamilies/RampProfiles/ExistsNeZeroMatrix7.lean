@@ -45,10 +45,10 @@ theorem existsNeZeroMatrix_19 (hH : NeZeroMeasurableConditionCondition) : ∃ (n
   obtain ⟨c, hc⟩ := hmainImpl ce hce
   refine ⟨c, ?_⟩
   intro Θ B x w sc h η n m r σ₀ _ _ N' eq eq₂ q₃ _ k₀ a b D R o ν e U δ δ₁ subringInProof_5 neZeroSubring em
-    h01Impl hAddSubgroupBound hAddNeZero_2 hBijectiveKerEqBy hLogEqBy_73 hHcases_3 sqrtInProof_31 hPowEqBy_34 hPowEqRpowNonneg_6 h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132 memComplSingletonIff_4 memComplSingletonIff_6 memComplSingletonIff
+    h01Impl hAddSubgroupBound argumentInProof_400 hBijectiveKerEqBy hLogEqBy_73 hHcases_3 sqrtInProof_31 hPowEqBy_34 hPowEqRpowNonneg_6 h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132 memComplSingletonIff_4 memComplSingletonIff_6 argumentInProof_436
     h21 memComplSingletonIff_2 h23 zModCastHom_3 memComplSingletonIff_5 memComplSingletonIff_7 memComplSingletonIff_3 pointsInProof_14 pointsInProof_17 hPowBound_74 h31 h32 famCondition_2 ltTransPolynomialIdentityLt dualCondition_5 pointsInProof_13 pointsInProof_16 coreCondition_54 pointsInProof_15
   obtain ⟨s⟩ := hc Θ B x w sc h η n m r σ₀ N' eq eq₂ q₃ k₀ a b D R o ν e U δ δ₁ subringInProof_5 neZeroSubring em
-    h01Impl hAddSubgroupBound hAddNeZero_2 hBijectiveKerEqBy hLogEqBy_73 hHcases_3 sqrtInProof_31 hPowEqBy_34 hPowEqRpowNonneg_6 h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132 memComplSingletonIff_4 memComplSingletonIff_6 memComplSingletonIff
+    h01Impl hAddSubgroupBound argumentInProof_400 hBijectiveKerEqBy hLogEqBy_73 hHcases_3 sqrtInProof_31 hPowEqBy_34 hPowEqRpowNonneg_6 h10Impl h11Impl h12 h13 depCondition_6 depInProof_131 expInProof_148 depInProof_132 memComplSingletonIff_4 memComplSingletonIff_6 argumentInProof_436
     h21 memComplSingletonIff_2 h23 zModCastHom_3 memComplSingletonIff_5 memComplSingletonIff_7 memComplSingletonIff_3 pointsInProof_14 pointsInProof_17 hPowBound_74 h31 h32 famCondition_2 ltTransPolynomialIdentityLt dualCondition_5 pointsInProof_13 pointsInProof_16 coreCondition_54 pointsInProof_15
   exact PiCongrLeftActTheory.subringGt_18 (PiCongrLeftActTheory.toFunInvFun_12 σ₀ N' r) s
 

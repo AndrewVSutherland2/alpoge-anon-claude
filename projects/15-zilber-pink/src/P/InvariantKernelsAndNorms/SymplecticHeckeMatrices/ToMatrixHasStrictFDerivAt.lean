@@ -159,7 +159,7 @@ theorem aevalIdentity_17 {e Δ : ℕ} [IsDomain (subringPadicAlgCl Y 1 z)] (hd :
   obtain ⟨-, n, n1, H, finsuppAntidiagIffDegree, natDegreeBound⟩ := aevalEquivEqMinpoly hd _ h.adjoinEqTop 1 (L a) (fun o => by rw [oneIdentity_77]; exact isHomogeneousInProof_11 a o) nn
   have pderivGt := subalgebraIffMul.1 ((natDegreeBound H).2 dvd_rfl)
   refine ⟨n, n1, H, by simpa only [oneIdentity_77, mul_one, IsHomogeneous] using finsuppAntidiagIffDegree.hom, pderivGt, fun h0 => ?_⟩
-  have finsuppStrictBound : polynomialMvPolynomial_6 Y 1 z (aeval (L a) (pderiv none H)) ≠ 0 := fun e0 => by
+  have argumentInProof_399 : polynomialMvPolynomial_6 Y 1 z (aeval (L a) (pderiv none H)) ≠ 0 := fun e0 => by
     have h1 := map_dvd (optionEquivLeft ℂ _) ((natDegreeBound _).1 e0)
     have h2 := (finsuppAntidiagIffDegree.deg ▸ finsuppAntidiagIffDegree.pos).ne'
     rw [optionEquivLeftIdentity] at h1
@@ -167,7 +167,7 @@ theorem aevalIdentity_17 {e Δ : ℕ} [IsDomain (subringPadicAlgCl Y 1 z)] (hd :
       (Polynomial.eq_zero_of_dvd_of_natDegree_lt h1 (Polynomial.natDegree_derivative_lt h2)))
   obtain ⟨F, subfieldInProof_4, b, hb⟩ : ∃ F ≠ 0, polynomialMvPolynomial_6 Y 1 z (aeval (L a) (pderiv none H)) ∣ aeval (mvPolynomialInProof_9 Y z a) F := by
     let _ := (aeval (mvPolynomialInProof_9 Y z a) : MvPolynomial _ ℂ →ₐ[ℂ] _).toRingHom.toAlgebra
-    exact (IsIntegral.isAlgebraic (nn.int _)).exists_nonzero_dvd (mem_nonZeroDivisors_of_ne_zero finsuppStrictBound)
+    exact (IsIntegral.isAlgebraic (nn.int _)).exists_nonzero_dvd (mem_nonZeroDivisors_of_ne_zero argumentInProof_399)
   obtain ⟨Ψ, hΨ⟩ := h.2
   obtain ⟨η, n0, hη⟩ := totalDegreeEqAeval_2 isClosedInProof_13 torsionPointsEq (inlGtInr a) (continuousInProof_63 a) (mulSumMulLeftCommEq_2 a) nn.aevalIff hu hΨ
   have c1 : ∀ᶠ x in 𝓝 x₀, dist (inlGtInr a x) (inlGtInr a x₀) < η / 2 := Metric.tendsto_nhds.1 (continuousInProof_63 a).continuousAt _ (half_pos n0)

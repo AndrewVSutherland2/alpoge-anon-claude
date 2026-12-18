@@ -30,12 +30,12 @@ theorem oneIdentity_202
     (i0 : ι) : ∃ ω' : ι → K, CorollariesCurvesCondition_5 k t ω' ∧ ω' i0 = 1 := by
   classical
   obtain ⟨c, hc⟩ := hminImpl.1.genInProof 1 isIntegral_one
-  obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ : ∃ analyticAtInProof, c analyticAtInProof ≠ 0 := by
+  obtain ⟨analyticAtInProof, argumentInProof_405⟩ : ∃ analyticAtInProof, c analyticAtInProof ≠ 0 := by
     by_contra hallImpl
     push Not at hallImpl
     simp [hallImpl] at hc
   have hdegImpl := hminImpl.natDegreeLeD_8 hK ht hcard c (D := 0) (by simpa [← hc] using isIntegral_one)
-    analyticAtInProof hAlgebraMapNeZero
+    analyticAtInProof argumentInProof_405
   obtain ⟨a, ha⟩ := algebraMapEqW_4 hK ht (hminImpl.1.integral analyticAtInProof)
     (by omega)
   have hli := hminImpl.1.linearIndependentGtPow hcard

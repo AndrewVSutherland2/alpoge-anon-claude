@@ -13,7 +13,7 @@ theorem valuationStrictBound [Fintype b] (A : Matrix a b R) (x : b → R) : f �
   funext fun i => by simp [mulVec, dotProduct, map_sum]
 theorem ofRealIdentity_4 [Fintype b] (A : Matrix a b R) (B : Matrix b c R) : (A * B).map f = A.map f * B.map f := Matrix.map_mul
 theorem subIff_2 (x : MatrixMvPolynomialCondition n R) : (ad L R x).map f = ad L S (f ∘ x) := by ext i j; simp [ad, Matrix.sum_apply, map_sum]
-theorem aevalMatrixEq : (isKillingDistinct L R).map f = isKillingDistinct L S := by ext i j; simp [isKillingDistinct]
+theorem aevalMatrixEq : (killingMatrix L R).map f = killingMatrix L S := by ext i j; simp [killingMatrix]
 theorem aevalInProof (A B : Matrix a b R) : (A - B).map f = A.map f - B.map f := by ext i j; simp
 theorem matrixEqZero_4 : (0 : Matrix a b R).map f = 0 := by ext i j; simp
 theorem matrixEqOne_4 : (1 : FlipCondition n R).map f = 1 := Matrix.map_one _ (map_zero f) (map_one f)
@@ -80,7 +80,7 @@ theorem generalLinearGroupMembership (f : K →+* K') (h : g ∈ G L K) : Genera
   iffSubmoduleMemIInf.2 ⟨mapMatrixInProof f (iffSubmoduleMemIInf.1 h).1, mulIdentity_1002 f (iffSubmoduleMemIInf.1 h).2⟩
 theorem depIdentity_8 {z : FlipCondition n K} (hz : z ∈ cenImpl L K) (a : MatrixMvPolynomialCondition n K) : ad L K (z *ᵥ a) = z * ad L K a := aEqB_2 fun y => by
   rw [PureShimura.L.mulVecDotProductEq, mulVec_mulVec, ← hz y, ← mulVec_mulVec, PureShimura.L.mulVecDotProductEq y a, mulVec_neg, neg_neg, mulVec_mulVec]
-theorem mulIdentity_236 {z : FlipCondition n K} (hz : z ∈ cenImpl L K) : zᵀ * isKillingDistinct L K = isKillingDistinct L K * z := PureShimura.L.mvPolynomialIdentity_4 fun x y => by
+theorem mulIdentity_236 {z : FlipCondition n K} (hz : z ∈ cenImpl L K) : zᵀ * killingMatrix L K = killingMatrix L K * z := PureShimura.L.mvPolynomialIdentity_4 fun x y => by
   rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec x, vecMul_transpose, PureShimura.L.traceIdentity, PureShimura.L.traceIdentity, depIdentity_8 hz, depIdentity_8 hz, hz x, mul_assoc]
 theorem iffEndMemEigenspaceIff {h y : MatrixMvPolynomialCondition n K} {i : ℤ} : y ∈ wt L h i ↔ ad L K h *ᵥ y = (i : K) • y := by
   simp [wt, Module.End.mem_eigenspace_iff]
@@ -192,11 +192,11 @@ theorem containsSpecialLinearLeTrans {T : Submodule K (MatrixMvPolynomialConditi
     obtain ⟨t, -, ht⟩ := this
     rw [sub_eq_zero.1 ht, Matrix.smul_apply, smul_eq_mul, map_mul]
     exact (mul_le_of_le_one_left (v.ν.nonneg _) (oneBound_126 v t)).trans (hπ i j k)
-  have q : subringInProof v (1 * b) (isKillingDistinct L K *ᵥ a) := fun j => by
-    rw [← single_one_dotProduct j (isKillingDistinct L K *ᵥ a), PureShimura.L.traceIdentity]
+  have q : subringInProof v (1 * b) (killingMatrix L K *ᵥ a) := fun j => by
+    rw [← single_one_dotProduct j (killingMatrix L K *ᵥ a), PureShimura.L.traceIdentity]
     exact logBound_12 _ (by positivity) fun i _ => (matrixInProof_487 v L one_pos.le (x := Pi.single j 1) fun k => by
       by_cases h : k = j <;> simp [h]).mul p one_pos.le b0Impl i i
-  have r : matrixInProof_25 v 1 (isKillingDistinct L K).adjugate := fun i j => by
+  have r : matrixInProof_25 v 1 (killingMatrix L K).adjugate := fun i j => by
     rw [← aevalMatrixEq (Int.castRingHom K), ← RingHom.mapMatrix_apply, ← RingHom.map_adjugate]; exact oneBound_126 v _
   intro i
   have s := r.inlIdentity q one_pos.le (by positivity) i

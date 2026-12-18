@@ -140,7 +140,7 @@ private theorem powBoundInProof_864 {t J e : ℝ} {b : ℕ} (ht : 20 ≤ t) (hb 
 private theorem filterLeMul_5 (S : Finset Nat.Primes) {f : Nat.Primes → ℝ}
     (hf : ∀ P, 0 ≤ f P) {T ε : ℝ} (h : ∑ P ∈ S, f P * Real.log (P : ℕ) ≤ T) :
     ((S.filter fun P => ε < f P).card : ℝ) * ε ≤ 2 * T := by
-  have differentiableOnEqExp : ∀ P : Nat.Primes, 0 ≤ Real.log (P : ℕ) := fun P => Real.log_natCast_nonneg _
+  have argumentInProof_397 : ∀ P : Nat.Primes, 0 ≤ Real.log (P : ℕ) := fun P => Real.log_natCast_nonneg _
   calc ((S.filter fun P => ε < f P).card : ℝ) * ε
       = 2 * ((S.filter fun P => ε < f P).card • (ε * (1 / 2))) := by rw [nsmul_eq_mul]; ring
     _ ≤ 2 * ∑ P ∈ S.filter (fun P => ε < f P), f P * Real.log (P : ℕ) := by
@@ -150,7 +150,7 @@ private theorem filterLeMul_5 (S : Finset Nat.Primes) {f : Nat.Primes → ℝ}
     _ ≤ 2 * T := by
         gcongr
         exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
-          fun P _ _ => mul_nonneg (hf P) (differentiableOnEqExp P)).trans h
+          fun P _ _ => mul_nonneg (hf P) (argumentInProof_397 P)).trans h
 
 private theorem powBoundInProof_425 {J : ℝ} {P : Nat.Primes}
     (hP : P ∈ primesInProof_5 J) : J ^ 10 ≤ ((P : ℕ) : ℝ) ∧ ((P : ℕ) : ℝ) ≤ 2 * J ^ 10 := by

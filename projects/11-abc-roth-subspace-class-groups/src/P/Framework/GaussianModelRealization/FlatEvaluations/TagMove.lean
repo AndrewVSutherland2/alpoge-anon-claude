@@ -70,7 +70,7 @@ private theorem TagMatrixCondition_4.aevalIffPos {ρ κ : Type} [Fintype ρ] [De
 
 theorem TagMatrixCondition_4.tendstoGtElimDistinct (hF : F.IsPositivelyHomogeneous) {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Nonempty ρ] [Fintype κ]
     (s : FilteredColumnSystem BinaryIndex ρ κ) (I : Finset BinaryIndex) (E : Finset ℝ) (hs : s.IsAdmissible (IsStepFiltration I E)) {L : ℝ} (hL : 0 < L) :
-    Tendsto (fun j => (polynomialGNonneg F.toTensorValuation (inlInr_8 E j L)).sSupInProof_2 (tendstoGtElimDistinct s I E j) (inlInProof_12 s I E j) - L * submoduleRatFunc I j) elimDistinct
+    Tendsto (fun j => (polynomialGNonneg F.toTensorValuation (inlInr_8 E j L)).sSupInProof_2 (tendstoGtElimDistinct s I E j) (inlInProof_12 s I E j) - L * logSampleCard I j) elimDistinct
       (𝓝 (L * Real.log (aevalIff_22 r s (1 / L)))) := by
   have hon (i) : TagCondition I (s.x i) := ⟨(hs.1 i).1, (hs.1 i).2.1⟩
   have hpos := h.aevalIffPos ⟨hon, hs.2⟩ (one_div_pos.2 hL).le
@@ -78,7 +78,7 @@ theorem TagMatrixCondition_4.tendstoGtElimDistinct (hF : F.IsPositivelyHomogeneo
   have hP : Tendsto (fun j => (ImageUnivEquivFactorsThroughTheory.adjoinIdentityCMFieldProperties s I j L fun i => singleIdentity_5 (s.x i)).ex F L) elimDistinct (𝓝 (aevalIff_22 r s (1 / L))) :=
     (h I (fun _ : ρ => ⟨PartitionPath.zero, 0⟩) (fun i => ⟨aevalIffEvalIff (s.x i) (1 / L), 1 / L * s.β i⟩) _ (fun _ => aevalIff_10 I)
       fun i => (hon i).aevalIffEvalIff _).congr fun j => (ImageUnivEquivFactorsThroughTheory.singleIdentityEqAdjoinIdentity I j F hL hF fun i => (hon i).1.1).symm
-  have hR : Tendsto (fun j => (∑ e ∈ E, e) * derivMemW j) elimDistinct (𝓝 0) := by
+  have hR : Tendsto (fun j => (∑ e ∈ E, e) * dyadicScale j) elimDistinct (𝓝 0) := by
     simpa using (FlatRecTheory.tendstoAtTop_2.const_mul (∑ e ∈ E, e)).mono_left Nat.hyperfilter_le_atTop
   have hupImpl := hP.mul ((hR.mul_const (7 * (Real.log (Fintype.card κ) + Real.log (Fintype.card ρ)) +
     Real.pi * Real.log (Fintype.card κ))).div_const L).rexp
@@ -90,7 +90,7 @@ theorem TagMatrixCondition_4.tendstoGtElimDistinct (hF : F.IsPositivelyHomogeneo
         mul_le_mul_of_nonneg_right (single_le_sum (fun e he => (hE e he).le) he) (FlatRecTheory.valuePos_10 j).le
   refine ((hW.log hpos.ne').const_mul L).congr' ?_
   filter_upwards [hW.eventually_const_lt hpos] with j hj
-  rw [kroneckerMapTraceEnd.expIdentity_20 F L fun h0 => hj.ne' (kroneckerMapTraceEnd.valueEqZero_147 F L h0), Real.log_exp, mul_div_cancel₀ _ hL.ne']
+  rw [WeightedLabelledTensor.expIdentity_20 F L fun h0 => hj.ne' (WeightedLabelledTensor.valueEqZero_147 F L h0), Real.log_exp, mul_div_cancel₀ _ hL.ne']
   rfl
 
 end ArithmeticProofFramework.FlatRealization

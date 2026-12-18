@@ -34,7 +34,7 @@ theorem hlengthValuationCondition : PointConditionGCondition := by
   intro isOfFinAddOrderInProof_5 hlength shiftInProof_6 G G' hJImpl hT hSubMemIdeal hTS hAevalNeZero_5 hPW hLogBound_47 schemeInProof_21 S g θ hA Ω _ _ _ _ _ _ P o ξ T Ψ F hFiniteDimensionalIdentity_6
       coreInProof_96
   classical
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   have hL : Lift G G' := hJImpl.lift
   have hΛ : ∀ b, S.ω.Λ b = ∅ := hA.2.1
   have hS : S.GenCardCondition g θ := hA.1
@@ -49,8 +49,8 @@ theorem hlengthValuationCondition : PointConditionGCondition := by
   have hHVdisjIdentity : ∀ t ∈ V₂, t ∈ O := fun t ht => hVdisj t (Finset.mem_union_right _ ht)
   set g₃ := G constInProof_2 ^ 2 with hmonoInProof_3
   have hByIdentity_409 : g ≤ g₃ := by
-    have h1 := hG.valuationStrictBound_2 g
-    have h2 := hG.valuationStrictBound_2 constInProof_2
+    have h1 := hG.lt_apply g
+    have h2 := hG.lt_apply constInProof_2
     have h3 : G constInProof_2 ≤ G constInProof_2 ^ 2 := Nat.le_self_pow two_ne_zero _
     omega
   have hPowEqPowLePowLeft_41 : p ^ 2 ≤ g₃ := Nat.pow_le_pow_left resInProof_17 2
@@ -98,9 +98,9 @@ theorem hlengthValuationCondition : PointConditionGCondition := by
     exact isOfFinAddOrder_iff_nsmul_eq_zero.2 ⟨m, Nat.pos_of_ne_zero hm, by
       rw [smul_sub, ← map_nsmul, mulRightInProof τ hτ, sub_self]⟩
   have hlev : G^[6] (G g₃) ≤ G' g := by
-    have h1 : constInProof_2 ≤ G^[2] g := hG.add_memInProof (i := 1) le_rfl le_rfl
-    have h2 : G g₃ ≤ G^[5] g := hG.powBoundInProof_4 (hG.derivIdealSheafIterate_pow_le (i := 3) (hG.powBoundInProof_4 h1)
-      ((hG.powBoundInProof_7 g).trans' (by norm_num) |>.trans (hG.powLeSize (by norm_num) le_rfl)))
+    have h1 : constInProof_2 ≤ G^[2] g := hG.add_le_iterate_succ (i := 1) le_rfl le_rfl
+    have h2 : G g₃ ≤ G^[5] g := hG.powBoundInProof_4 (hG.pow_le_iterate_succ (i := 3) (hG.powBoundInProof_4 h1)
+      ((hG.powBoundInProof_7 g).trans' (by norm_num) |>.trans (hG.iterate_mono (by norm_num) le_rfl)))
     exact hL.le (hG.powBoundInProof_32 6 h2) (by norm_num)
   have hsep : ∀ x ∈ A, ∀ x' ∈ A, ∀ u : S.G.Point S.E, p • u = 0 → x' - x - u ∈ Ψ.H → u ∈ Ψ.H := by
     rintro x ⟨w, hw, hgen, -⟩ x' ⟨w', hw', hgen', -⟩ u hpu hxu
@@ -116,10 +116,10 @@ theorem hlengthValuationCondition : PointConditionGCondition := by
     have hpg : p ≤ g₃ := (Nat.le_self_pow two_ne_zero p).trans hPowEqPowLePowLeft_41
     have hcVImpl := hMonoInProof_10 p u _ bbImpl hp.ne_zero hpg hpu hc hcb
     have hstab := PointConditionGCondition.uMembership_13 S hG hT hLogBound_47 hS
-      (hByIdentity_409.trans (hG.valuationStrictBound_2 g₃).le) Ψ.sized hw (hgen.mono hlev) hc (fun l => hV₃.2 _ (hcVImpl l)) hloc
+      (hByIdentity_409.trans (hG.lt_apply g₃).le) Ψ.sized hw (hgen.mono hlev) hc (fun l => hV₃.2 _ (hcVImpl l)) hloc
     obtain ⟨hn0Impl, hIndex_8, hIndex_9⟩ := Ψ.index
     have hcop : Nat.Coprime p Ψ.n := by
-      have := hG.valuationStrictBound_2 g
+      have := hG.lt_apply g
       exact (Nat.Prime.coprime_iff_not_dvd hp).2 (Nat.not_dvd_of_pos_of_lt hn0Impl (by omega))
     obtain ⟨a, c, hac⟩ := Nat.isCoprime_iff_coprime.2 hcop
     have key : u = a • (p • u) + c • (Ψ.n • u) := by
@@ -157,7 +157,7 @@ theorem hlengthValuationCondition : PointConditionGCondition := by
         (hlength S O hgood).1 subringIdentityColIdentity e he hMulNeMulNeZero_4 hOMembership_5 }
   let R : LiftCondition_5.ValuationSubringEtaleCoordinatesMv S O :=
     ⟨C, n, f, Ψ.H, ⊤, hn, hfe, fun l α => hHVdisjIdentity _ ((hFixingSubgroup_9 l).2 α), le_top, fun p' _ => hf p'⟩
-  have hnp : n < p := by have := hG.valuationStrictBound_2 g; omega
+  have hnp : n < p := by have := hG.lt_apply g; omega
   have hunit : O.valuation (R.n : S.E) = 1 :=
     PointConditionCondition_5.valuationIdentity_21 O hp hpvImpl (Nat.not_dvd_of_pos_of_lt
         (Nat.pos_of_ne_zero hn) hnp)
@@ -170,31 +170,31 @@ theorem hlengthValuationCondition : PointConditionGCondition := by
   have hFinrankEqMulLeMul : finrank S.k F₁ ≤ g * gVImpl ^ gVImpl := hIntermediateFieldAdjoin_5.trans (Nat.mul_le_mul coreInProof_96 hNatDegreeIdentity_7)
   have hdle : d ≤ g * (g * gVImpl ^ gVImpl) :=
     Nat.mul_le_mul (PointConditionGCondition.finrankLeG hS) hFinrankEqMulLeMul
-  have b1Impl : constInProof_2 ≤ G^[2] g := hG.add_memInProof (i := 1) le_rfl le_rfl
+  have b1Impl : constInProof_2 ≤ G^[2] g := hG.add_le_iterate_succ (i := 1) le_rfl le_rfl
   have b2Impl : G constInProof_2 ≤ G^[3] g := hG.powBoundInProof_4 b1Impl
-  have b3Impl : g₃ ≤ G^[4] g := hG.derivIdealSheafIterate_pow_le (i := 3) b2Impl
-    ((hG.powBoundInProof_7 g).trans' (by norm_num) |>.trans (hG.powLeSize (by norm_num) le_rfl))
+  have b3Impl : g₃ ≤ G^[4] g := hG.pow_le_iterate_succ (i := 3) b2Impl
+    ((hG.powBoundInProof_7 g).trans' (by norm_num) |>.trans (hG.iterate_mono (by norm_num) le_rfl))
   have b4Impl : G g₃ ≤ G^[5] g := hG.powBoundInProof_4 b3Impl
-  have pointSubmoduleLePow : g + constInProof_2 ≤ G^[5] g := hG.up (hG.add_memInProof (i := 2) (hG.bLePow 2 g) b1Impl) (by norm_num)
-  have phiInProof : gVImpl ≤ G^[6] g := hG.add_memInProof pointSubmoduleLePow b4Impl
-  have phiInProof_2 : gVImpl ^ gVImpl ≤ G^[7] g := hG.derivIdealSheafIterate_pow_le phiInProof phiInProof
-  have aclInProof : g * gVImpl ^ gVImpl ≤ G^[8] g := hG.mulLeMax (hG.up (hG.bLePow 7 g) le_rfl) phiInProof_2
-  have reindexFromBlocks : d ≤ G^[9] g := hdle.trans (hG.mulLeMax (hG.bLePow 8 g) aclInProof)
-  have hMulEqMulLeMul_2 : p ^ d ≤ G^[10] g := hG.derivIdealSheafIterate_pow_le (hG.up (resInProof_17.trans b2Impl) (by norm_num)) reindexFromBlocks
-  have argumentInProof_173 : G (g + p ^ d) ≤ G^[12] g := hG.powBoundInProof_4 (hG.add_memInProof (hG.bLePow 10 g) hMulEqMulLeMul_2)
+  have pointSubmoduleLePow : g + constInProof_2 ≤ G^[5] g := hG.up (hG.add_le_iterate_succ (i := 2) (hG.le_iterate 2 g) b1Impl) (by norm_num)
+  have phiInProof : gVImpl ≤ G^[6] g := hG.add_le_iterate_succ pointSubmoduleLePow b4Impl
+  have phiInProof_2 : gVImpl ^ gVImpl ≤ G^[7] g := hG.pow_le_iterate_succ phiInProof phiInProof
+  have aclInProof : g * gVImpl ^ gVImpl ≤ G^[8] g := hG.mul_le_iterate_succ (hG.up (hG.le_iterate 7 g) le_rfl) phiInProof_2
+  have reindexFromBlocks : d ≤ G^[9] g := hdle.trans (hG.mul_le_iterate_succ (hG.le_iterate 8 g) aclInProof)
+  have hMulEqMulLeMul_2 : p ^ d ≤ G^[10] g := hG.pow_le_iterate_succ (hG.up (resInProof_17.trans b2Impl) (by norm_num)) reindexFromBlocks
+  have argumentInProof_173 : G (g + p ^ d) ≤ G^[12] g := hG.powBoundInProof_4 (hG.add_le_iterate_succ (hG.le_iterate 10 g) hMulEqMulLeMul_2)
   have valueEqZero_94 : p ^ valuationCondition_94.toFinset.card ≤ G^[11] g := by
-    have h1 : 1 ≤ G^[9] g := by have := hG.addLeMax 9 g; omega
+    have h1 : 1 ≤ G^[9] g := by have := hG.add_le_iterate 9 g; omega
     exact (Nat.pow_le_pow_right hp.pos hKle).trans
-      (hG.derivIdealSheafIterate_pow_le (i := 10) (hG.up (resInProof_17.trans b2Impl) (by norm_num)) (hG.add_memInProof reindexFromBlocks h1))
+      (hG.pow_le_iterate_succ (i := 10) (hG.up (resInProof_17.trans b2Impl) (by norm_num)) (hG.add_le_iterate_succ reindexFromBlocks h1))
   have matrixInProof_154 : n * p ^ valuationCondition_94.toFinset.card ≤ G^[12] g :=
-    hG.mulLeMax (hG.up (show n ≤ G^[1] g from hng) (by norm_num)) (hG.up valueEqZero_94 (by norm_num))
+    hG.mul_le_iterate_succ (hG.up (show n ≤ G^[1] g from hng) (by norm_num)) (hG.up valueEqZero_94 (by norm_num))
   refine ⟨V, σ, (R.n * p ^ valuationCondition_94.toFinset.card) • Φ₀, hV.mono (hL.le phiInProof (by norm_num)),
     fun t ht => Finset.mem_union_left _ (Finset.mem_union_left _ ht), hFixingSubgroupIdentity hHcount, hFixingSubgroup σ hHcount, ?_,
         ?_, ?_⟩
   · exact PointConditionGCondition.polynomialCondition_11 hMonoInProof_14 (mul_ne_zero hn
       (pow_ne_zero _ hp.ne_zero))
   · exact PointConditionGCondition.polynomialNatDegreeSmulLe hMonoInProof_13 (hL.le argumentInProof_173 (by norm_num)) (hL.le
-      (hG.mulLeMax matrixInProof_154 argumentInProof_173) (by norm_num))
+      (hG.mul_le_iterate_succ matrixInProof_154 argumentInProof_173) (by norm_num))
   · intro x w m hxw hgen hm hfix τ hFixingSubgroupEqIntermediateField hCls_4
     have hx : x ∈ A := ⟨w, hxw, hgen, m, hm, hfix⟩
     have hMemUnionLeftIdentity_12 : ∀ t ∈ Ψ.V, τ t = t := fun t ht => hCls_4 t (Finset.mem_union_left _

@@ -162,7 +162,7 @@ theorem valuationIdentity_114 [Fintype γ] [Fintype Φ] [Fintype B] {g : ℕ} {�
     fun f i => boundedDegree_7 (by nlinarith) (boundedDegreeMvPolynomial_96 hM (hκ f) _ _ i),
     fun f => boundedDegree_7 (by nlinarith) (mvPolynomialFrame_3 hM (κ f) hl hD _ _)⟩
 
-theorem powLePowRightMulLeMulRightLe {G : ℕ → ℕ} (hG : ValuationCondition G) {g a b : ℕ} (ha : a ≤ g + 2) (hb : b ≤ g * (g * g + g)) :
+theorem powLePowRightMulLeMulRightLe {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g a b : ℕ} (ha : a ≤ g + 2) (hb : b ≤ g * (g * g + g)) :
     isUnitPowIff g a b ≤ G (G g) := by
   have h1 : (g + 2) ^ 2 ≤ G g := (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 g)
   have h2 := hG.2 (G g)

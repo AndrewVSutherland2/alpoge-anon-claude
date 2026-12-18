@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.LabelSpaceGeometry.FlatAndLiouvilleCertificate
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapIdentity31
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ExistsExtensionLeWeightedSum
 public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationSpec
 public import P.Framework.TensorValuations.LabelledTensors.MulLeAdd
 import P.Framework.TensorValuations.LabelSpaceGeometry.CenteredComap
@@ -154,8 +154,8 @@ theorem LiouvilleFlatCertificate.subBound_25 (C : LiouvilleFlatCertificate) (x :
       simp only [t, Set.setOf_forall]
       exact isClosed_iInter fun l => isClosed_iInter fun _ =>
         isClosed_le (Flat.continuousGt_2 l) continuous_const)
-    (Set.disjoint_left.2 fun G ⟨hG, hEvalNeZero⟩ hallImpl => by
-      have hAevalIdentity_72 : G.val x ≤ C.F.val x - ε := hEvalNeZero
+    (Set.disjoint_left.2 fun G ⟨hG, argumentInProof_412⟩ hallImpl => by
+      have hAevalIdentity_72 : G.val x ≤ C.F.val x - ε := argumentInProof_412
       rw [Set.mem_iInter] at hallImpl
       rw [C.minimal G hG (belowInProof_21 (C.homogeneous _ C.mem) (C.homogeneous _ hG) fun l hl =>
         le_of_forall_pos_le_add fun δ hδ =>

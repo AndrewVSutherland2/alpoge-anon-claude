@@ -28,7 +28,7 @@ theorem castIdentity_8 (h : SubgroupEquivSubmoduleCondition P Q g) (k : P * (M *
   rw [trace_mul_comm, e, trace_mul_comm, ← mul_assoc, ← mul_assoc Q, h.a, trace_mul_comm, mul_assoc g,
     nonsing_inv_mul_cancel_left _ _ h.u, k, trace_mul_comm]
 end
-theorem mulIdentity_319 (y : MatrixMvPolynomialCondition D.n ℝ) : (D.natDegreeNeEval_2 y)ᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * D.pm y := by
+theorem mulIdentity_319 (y : MatrixMvPolynomialCondition D.n ℝ) : (D.natDegreeNeEval_2 y)ᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * D.pm y := by
   have := congrArg transpose (N.AddEqOfEqSubTransposePowTheory.idealSpanEqMul_2 (comapIdentity y))
   rw [transpose_mul, transpose_mul, transpose_transpose, L.matrixCastEq] at this
   exact this.symm
@@ -38,11 +38,11 @@ theorem ad_preserves_eigenspace_I (hy : y ∈ D.X) (h : D.pm y *ᵥ Z = 0) : D.n
     exact congrArg _ (N.AddEqOfEqSubTransposePowTheory.idealSpanIdentity_26 (N.AddEqOfEqSubTransposePowTheory.expIdentity hy) h))
 theorem mulIdentity_31 (σ : ℂ →+* ℂ) (a : IsUnitCondition D G) (m : SubgroupEquivSubmoduleCondition ((D.natDegreeNeEval_2 y).map σ) (D.natDegreeNeEval_2 y') G) :
     (D.pm y).map σ * G⁻¹ * D.pm y' = (D.pm y).map σ * G⁻¹ ∧ D.pm y' * G * (D.pm y).map σ = D.pm y' * G := by
-  have s : (isKillingDistinct D.L ℂ).map σ = isKillingDistinct D.L ℂ := Matrix.ext fun _ _ => map_intCast σ _
-  have p : ((D.natDegreeNeEval_2 y).map σ)ᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * (D.pm y).map σ := by
+  have s : (killingMatrix D.L ℂ).map σ = killingMatrix D.L ℂ := Matrix.ext fun _ _ => map_intCast σ _
+  have p : ((D.natDegreeNeEval_2 y).map σ)ᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * (D.pm y).map σ := by
     rw [← s, ← Matrix.map_mul, ← mulIdentity_319, Matrix.map_mul]; rfl
   have u := mul_nonsing_inv _ a.1
-  have k : ∀ g g' : FlipCondition D.n ℂ, IsUnitCondition D g → g * g' = 1 → gᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * g' := fun g g' a e =>
+  have k : ∀ g g' : FlipCondition D.n ℂ, IsUnitCondition D g → g * g' = 1 → gᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * g' := fun g g' a e =>
     ((congrArg (· * g') (N.AddEqOfEqSubTransposePowTheory.mulIdentity_149 a)).symm.trans (by rw [mul_assoc, e, mul_one])).symm
   exact ⟨(evalIdentity_3 (L.detNeZero D.mem) p (mulIdentity_319 y') (k _ _ a u)).1 m.a,
     (evalIdentity_3 (L.detNeZero D.mem) (mulIdentity_319 y') p (k _ _ (mulEqLie a u) (nonsing_inv_mul _ a.1))).1 m.b⟩

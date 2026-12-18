@@ -230,7 +230,7 @@ def basicInProof (m1 : SubringSubalgebraCondition) (𝔥 : Lie (g + r)) (hp : �
 theorem matrixIdentity_25 {l m n : Type} [Fintype m] (A : Matrix l m ℝ) (B : Matrix m n ℝ) : matrixInProof_12 (A * B) = matrixInProof_12 A * matrixInProof_12 B :=
   Matrix.map_mul (f := ofRealHom)
 
-theorem matrixIdentity_332 (modelInProof : DetMatrixCondition) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) :
+theorem matrixIdentity_332 (modelInProof : DetMatrixCondition) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) :
     grImpl T * matrixInProof_37 T = I • matrixInProof_37 T ∧ matrixInProof_36 T * grImpl T = -I • matrixInProof_36 T ∧ grImpl T * grImpl T = -1 := by
   obtain ⟨d, k, -⟩ := modelInProof g r T h
   have u := mul_nonsing_inv _ d.isUnit
@@ -252,7 +252,7 @@ theorem matrixIdentity_332 (modelInProof : DetMatrixCondition) {T : Pt (g + r)} 
     linear_combination (norm := noncomm_ring) (vEqZero T * D) * u' * (D * (vEqZero T)⁻¹) + vEqZero T * this * (vEqZero T)⁻¹ - u
 
 theorem existsFiniteDimensionalFinrank (l1 : ComplexStructureFacts) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (𝔥 : Lie (g + r)) (hp : ∀ A ∈ 𝔥, LowLieCondition A) {T : Pt (g + r)}
-    (h : T ∈ detEqUniv g r) : ∃ x y, (basicInProof m1 𝔥 hp).SubfieldIntermediateFieldCondition (grImpl T) (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) x y := by
+    (h : T ∈ upperLeftSiegelDomain g r) : ∃ x y, (basicInProof m1 𝔥 hp).SubfieldIntermediateFieldCondition (grImpl T) (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) x y := by
   obtain ⟨k1Impl, k2Impl, -⟩ := (l1 g).1 (rankLeMinpoly T) h.2
   have sq : matrixInProof_12 (ofRealIdentity (rankLeMinpoly T)) * matrixInProof_12 (ofRealIdentity (rankLeMinpoly T)) = -1 := by
     rw [← matrixIdentity_25, k1Impl]
@@ -268,12 +268,12 @@ def toFunCoeffMembership (g r : ℕ) (R : Type) [Field R] : matrixSymplecticGrou
   map_smul' _ _ := rfl
 
 theorem integralBoundIff_9 (l1 : ComplexStructureFacts) (expLeNorm : SubmoduleFinrankCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (modelInProof_5 : LieSubmoduleSubmoduleCondition_4) (𝔥 : Lie (g + r)) (T₀ : Pt (g + r))
-    (h₀ : OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T₀) (T : Pt (g + r)) (hT : T ∈ detEqUniv g r) :
+    (h₀ : OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T₀) (T : Pt (g + r)) (hT : T ∈ upperLeftSiegelDomain g r) :
     OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T ↔ bMemV (OptimalSubvarieties.integralBound 𝔥) T ≤ bMemV (OptimalSubvarieties.integralBound 𝔥) T₀ ∧ rNeDistBound (OptimalSubvarieties.integralBound 𝔥) T ≤ rNeDistBound (OptimalSubvarieties.integralBound 𝔥) T₀ := by
   obtain ⟨a1, hp, a3⟩ := h₀
   obtain ⟨x₀, y₀, P₀⟩ := existsFiniteDimensionalFinrank l1 m1 modelInProof 𝔥 hp a1
   obtain ⟨x, y, P⟩ := existsFiniteDimensionalFinrank l1 m1 modelInProof 𝔥 hp hT
-  have finrankIdentity_2 : ∀ T ∈ detEqUniv g r, bMemV (OptimalSubvarieties.integralBound 𝔥) T + finrank ℂ ((basicInProof m1 𝔥 hp).submoduleMatrix_5 (grImpl T)) = finrank ℂ (OptimalSubvarieties.integralBound 𝔥) ∧
+  have finrankIdentity_2 : ∀ T ∈ upperLeftSiegelDomain g r, bMemV (OptimalSubvarieties.integralBound 𝔥) T + finrank ℂ ((basicInProof m1 𝔥 hp).submoduleMatrix_5 (grImpl T)) = finrank ℂ (OptimalSubvarieties.integralBound 𝔥) ∧
       rNeDistBound (OptimalSubvarieties.integralBound 𝔥) T + finrank ℂ ((basicInProof m1 𝔥 hp).submoduleMatrix_9 (grImpl T)) = finrank ℂ (OptimalSubvarieties.integralBound 𝔥) := fun T h => by
     obtain ⟨b1Impl, b2Impl, b3Impl⟩ := matrixIdentity_332 modelInProof h
     obtain ⟨c1, c2⟩ := linearMapIdentity_30 T _ b1Impl b2Impl b3Impl

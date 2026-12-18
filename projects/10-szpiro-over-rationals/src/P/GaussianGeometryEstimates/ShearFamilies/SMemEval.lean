@@ -176,10 +176,10 @@ theorem sMemEval {A : ArithmeticGaussianGeometry} {σ : Type} [Fintype σ] [Deci
       calc 4 * ((k : ℝ) * ρ) * F.supportLeUniv S * u ^ 40 ≤ 4 * ((k : ℝ) * ρ) * u ^ 30 * u ^ 40 := by gcongr
         _ ≤ 4 * u ^ 2 * u ^ 30 * u ^ 40 := by gcongr
         _ = 4 * u ^ 72 := by ring
-    have differentiableOnEqExp : Real.log ((H : ℝ) + 1) ≤ H := by
+    have argumentInProof_397 : Real.log ((H : ℝ) + 1) ≤ H := by
       have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < H + 1 by positivity); linarith only [this]
     have hT : ht s + Real.log ((H : ℝ) + 1) ≤ 2 * u ^ 30 := by
-      have := hIdealGtElim 1 30 (by norm_num); rw [pow_one] at this; linarith only [this, hts', differentiableOnEqExp, valuationAeval]
+      have := hIdealGtElim 1 30 (by norm_num); rw [pow_one] at this; linarith only [this, hts', argumentInProof_397, valuationAeval]
     have h2 : 2 * ((k : ℝ) + 1) * (ht s + Real.log ((H : ℝ) + 1)) ≤ 8 * u ^ 31 := by
       calc 2 * ((k : ℝ) + 1) * (ht s + Real.log ((H : ℝ) + 1)) ≤ 2 * ((k : ℝ) + 1) * (2 * u ^ 30) := by gcongr
         _ ≤ 2 * (u + u) * (2 * u ^ 30) := by gcongr

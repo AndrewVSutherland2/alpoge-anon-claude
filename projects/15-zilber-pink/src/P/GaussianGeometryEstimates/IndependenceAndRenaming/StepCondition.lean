@@ -45,7 +45,7 @@ private theorem iocIdentity_20 (hY : NumberFieldFinrankCondition_10.AntiAntitone
 
 end Order
 
-section OnePointZModCondition
+section SampleClassTuple
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {y y' : M.F} {ρ ρ' : ℕ}
 
 private theorem iocIdentity_25 (f : ℤ → ℝ) {a b c : ℤ} (h₁ : a ≤ b) (h₂ : b ≤ c) :
@@ -147,7 +147,7 @@ theorem ceilNonposCastOne (U : M.Sub Unit) : BinaryForms.IsIntegerStepWithin (L2
     rw [show (1 : ℝ) = ((1 : ℤ) : ℝ) by norm_num, Int.cast_le, Int.ceil_le]
   simp only [L2Filtration.stepEqBot_2, h0, h1]
 
-end OnePointZModCondition
+end SampleClassTuple
 
 section BoundCondition
 variable {L : Type*} [CompleteRankLattice L] {y y' w w' : L2Filtration L}
@@ -198,7 +198,7 @@ private theorem iocIdentity_5 (h : BinaryForms.IsIntegerStepWithin y ρ) :
     (supportMonomialIff.2 h).stepEqIoc one_pos d.deg d.degEqZero d.degEqZero_2 (r := ρ) (by simp)]
   simp
 
-theorem addBound_47 (xEqZero : A.IsFiniteStepGenerated y) (closeInProof : A.IsFiniteStepGenerated y') (h : BinaryForms.IsIntegerStepWithin y ρ) (h' : BinaryForms.IsIntegerStepWithin y' ρ')
+theorem addBound_47 (argumentInProof_444 : A.IsFiniteStepGenerated y) (closeInProof : A.IsFiniteStepGenerated y') (h : BinaryForms.IsIntegerStepWithin y ρ) (h' : BinaryForms.IsIntegerStepWithin y' ρ')
     (hc : StepCondition_4 y y') :
     d.D (y ⊞₂ y') = d.D y + d.D y' := by
   rw [iocIdentity_5 d (supportMonomial_23 h h'), iocIdentity_5 d h, iocIdentity_5 d h', iocIdentity_11 h h' hc d.deg]
@@ -255,7 +255,7 @@ theorem primesLogEqDeg {U U' : A.M.Sub Unit} (h : A.IsStepGenerated U) (h' : A.I
   simp only [ArakelovDegree.primesLog, hD, d.natAbsEqMul_2, d.degIdentity, hcol, mul_left_comm _ (t : ℝ), tsum_mul_left]
   ring
 
-theorem distBound_29 (xEqZero : A.IsFiniteStepGenerated y) (hy : BinaryForms.IsIntegerStepWithin y ρ) (a : ℝ≥0) : ∃ w, A.IsFiniteStepGenerated w ∧ d.D w ≤ d.D y ∧
+theorem distBound_29 (argumentInProof_444 : A.IsFiniteStepGenerated y) (hy : BinaryForms.IsIntegerStepWithin y ρ) (a : ℝ≥0) : ∃ w, A.IsFiniteStepGenerated w ∧ d.D w ≤ d.D y ∧
     dist w (y.truncate a).shiftByNegFirstMoment ≤ 2 ∧ BinaryForms.IsIntegerStepWithin w (2 * ⌈(a : ℝ)⌉₊) ∧ StepCondition_5 w y := by
   have hm := TransIsBigOCeilLtAddOneTheory.matrixIdentity_7 A
   set n := ⌈(a : ℝ)⌉₊
@@ -264,9 +264,9 @@ theorem distBound_29 (xEqZero : A.IsFiniteStepGenerated y) (hy : BinaryForms.IsI
   have hmn : |m| ≤ n := TransIsBigOCeilLtAddOneTheory.subZeroLattice hm hx.existsComputableEffectiveCase (Nat.cast_nonneg _)
   have k₁ : -m ≤ (⌈-m⌉ : ℤ) := Int.le_ceil _
   have k₂ : ((⌈-m⌉ : ℤ) : ℝ) < -m + 1 := Int.ceil_lt_add_one _
-  refine ⟨(y.truncate n).shift (⌈-m⌉ : ℤ), (xEqZero.inlConditionLeDist n).natAbsInProof _, ?_, ?_, ?_,
+  refine ⟨(y.truncate n).shift (⌈-m⌉ : ℤ), (argumentInProof_444.inlConditionLeDist n).natAbsInProof _, ?_, ?_, ?_,
     (stepCondition_21 y n).natAbsInProof _⟩
-  · rw [TransIsBigOCeilLtAddOneTheory.natAbsIdentity_5]; exact d.negLeNegIntegralMonoLe xEqZero n
+  · rw [TransIsBigOCeilLtAddOneTheory.natAbsIdentity_5]; exact d.negLeNegIntegralMonoLe argumentInProof_444 n
   · have e₁ : dist ((y.truncate n).shift (⌈-m⌉ : ℤ)) (y.truncate n).shiftByNegFirstMoment ≤ 1 := by
       rw [← L2Filtration.natAbsIdentity_6 hm (y.truncate n) (⌈-m⌉ : ℤ), TransIsBigOCeilLtAddOneTheory.distIdentity_7 hm]
       simp only [L2Filtration.natAbsEqAdd, hm, mul_one, ← hMEqAdd]

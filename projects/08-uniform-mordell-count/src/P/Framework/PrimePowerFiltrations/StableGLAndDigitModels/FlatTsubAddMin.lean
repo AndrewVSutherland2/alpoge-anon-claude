@@ -26,7 +26,7 @@ theorem zModEqSpan {E : MixedSampleSpace → Fin n → ZMod p} {u : ℕ → W.M.
 theorem zModIdentity_106 (hE : IsUniformLocal E) : zMod_59 D (fun _ => 1) E = entropyFiltration W E :=
   (spanRangeIdentity_2 (submoduleIndep hE _)).trans
     (leAntisymmSetoidBoundEq (fun _ _ e => congrArg (zMod_71 p n).symm e) fun _ _ e => (zMod_71 p n).symm.injective e)
-theorem zModMembership_5 (hE : IsUniformLocal E) : ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧
+theorem zModMembership_5 (hE : IsUniformLocal E) : ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧
     ∀ γ : ℕ → ℝ → ℝ≥0, (∀ i, IsBoundedWeight p (γ i)) → zMod_59 D γ E ∈ 𝒦 := by
   obtain ⟨𝒦, flat, mem, -⟩ := D.flat (E := fun α ω => E ω α) hE
   refine ⟨𝒦, flat, fun γ hγ => (smulBox flat).spanInProof fun i hi => ?_⟩

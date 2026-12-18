@@ -85,7 +85,7 @@ private lemma CastRingHomZModCondition.analyticAtEqEval (hT : WeierstrassCurveCo
   obtain ⟨Q, ⟨hQ, hψ⟩, hAddLeS⟩ := h₂
   obtain ⟨T, hT', hcol⟩ := hT ℤ W P Q hP hQ
   have hPowEqLeTrans_14 := coeffZeroEqConstantCoeffApplyCoeff (Int.castRingHom ℚ) hT'
-  have differentiableOnEqExp := hL ℚ _ _ _ _ φ ψ (coeffZeroEqConstantCoeffApplyCoeff _ hP) (coeffZeroEqConstantCoeffApplyCoeff _ hQ) hPowEqLeTrans_14
+  have argumentInProof_397 := hL ℚ _ _ _ _ φ ψ (coeffZeroEqConstantCoeffApplyCoeff _ hP) (coeffZeroEqConstantCoeffApplyCoeff _ hQ) hPowEqLeTrans_14
     (mapOfNatPowerSeries _ hcol) hφ hψ
   have ncardInProof_5 := coeffZeroEqConstantCoeffApplyCoeff (Int.castRingHom (ZMod p)) hT'
   obtain ⟨U, hU, -⟩ := (hE (ZMod p) K _ ι hι _ ncardInProof_5).1
@@ -94,7 +94,7 @@ private lemma CastRingHomZModCondition.analyticAtEqEval (hT : WeierstrassCurveCo
   have hU' : U = -R - S := by
     rw [← sub_eq_zero, ← hsum]
     abel
-  exact ⟨T, ⟨hT', differentiableOnEqExp⟩, hU' ▸ hU⟩
+  exact ⟨T, ⟨hT', argumentInProof_397⟩, hU' ▸ hU⟩
 
 private lemma CastRingHomZModCondition.existsCharZeroIsAlgClosed (hT : WeierstrassCurveCondition_2) (hL : WeierstrassCurveCondition_3) (hE : WeierstrassCurveInjectiveCondition_2)
     (hC : WeierstrassCurveInjectiveCondition) (hι : Function.Injective ι) {φ : ℚ⟦X⟧}

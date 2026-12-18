@@ -46,11 +46,11 @@ theorem FilterDistCondition.filterLeB (hC : ∀ i, (M i).mass ≤ C) {x : ∀ i,
   have h₂ : dist (x i) 0 ≤ dist (x i) ((x i).truncate A) + dist ((x i).truncate A) 0 := dist_triangle _ _ _
   exact h₂.trans (by unfold radius at h₁; linarith)
 private theorem aIdentity_73 (hC : ∀ i, (M i).mass ≤ C) {x : ∀ i, (M i).F} (hx : FilterDistCondition 𝒰 x) {y : M'.F}
-    (h : StepIciData U x y) : y = (U.subInProof_110 hC).mvPolynomialIffHyperfilter x :=
+    (h : StepIciData U x y) : y = (U.subInProof_110 hC).ultralimitFiltration x :=
   L2Filtration.ext (funext fun a => (stepIff_3.1 h a).trans ((U.subInProof_110 hC).stepEqIio hx a).symm)
 theorem FilterDistCondition.existsIntMeasurable (U : FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct 𝒰 M M') (hC : ∀ i, (M i).mass ≤ C) {x : ∀ i, (M i).F} (hx : FilterDistCondition 𝒰 x) :
     ∃ y, StepIciData U x y :=
-  ⟨(U.subInProof_110 hC).mvPolynomialIffHyperfilter x, stepIff_3.2 fun a => (U.subInProof_110 hC).stepEqIio hx a⟩
+  ⟨(U.subInProof_110 hC).ultralimitFiltration x, stepIff_3.2 fun a => (U.subInProof_110 hC).stepEqIio hx a⟩
 theorem StepIciData.tendstoGtLim (hC : ∀ i, (M i).mass ≤ C) {x x' : ∀ i, (M i).F} (hx : FilterDistCondition 𝒰 x) (hx' : FilterDistCondition 𝒰 x')
     {y y' : M'.F} (h : StepIciData U x y) (h' : StepIciData U x' y') :
     Tendsto (fun i => conePairing (x i) (x' i)) 𝒰 (𝓝 (conePairing y y')) := by

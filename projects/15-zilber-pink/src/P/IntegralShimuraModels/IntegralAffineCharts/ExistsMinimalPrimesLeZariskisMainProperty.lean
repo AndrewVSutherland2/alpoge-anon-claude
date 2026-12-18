@@ -6,7 +6,7 @@ namespace PureShimura.distLeAdd.T
 open Polynomial
 
 theorem zariskisMainProperty {O A : Type*} [CommRing O] [IsNoetherianRing O] [CommRing A] [IsDomain A] [Algebra O A]
-    [Algebra.FiniteType O A] {π : O} (hAlgebraMapNeZero_2 : algebraMap O A π ≠ 0) (m : Ideal A) [hm : m.IsMaximal] (hAlgebraMapMemM : algebraMap O A π ∈ m)
+    [Algebra.FiniteType O A] {π : O} (argumentInProof_406 : algebraMap O A π ≠ 0) (m : Ideal A) [hm : m.IsMaximal] (hAlgebraMapMemM : algebraMap O A π ∈ m)
     (H : ∀ P : Ideal A, P.IsPrime → P ≤ m → P ≠ ⊥ → algebraMap O A π ∈ P) : Algebra.ZariskisMainProperty O m := by
   classical
   have := Algebra.FiniteType.isNoetherianRing O A
@@ -29,7 +29,7 @@ theorem zariskisMainProperty {O A : Type*} [CommRing O] [IsNoetherianRing O] [Co
         have h := (Ideal.height_strict_mono_of_isPrime_of_isPrime lt).trans_le
           (Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes _ P hP)
         rw [Order.lt_one_iff, Ideal.height_eq_zero_iff, IsDomain.minimalPrimes_eq_singleton_bot] at h
-        exact (hAlgebraMapNeZero_2 ((h : Q = ⊥).le (hQ.1.2 (Ideal.mem_span_singleton_self _)))).elim
+        exact (argumentInProof_406 ((h : Q = ⊥).le (hQ.1.2 (Ideal.mem_span_singleton_self _)))).elim
     have hP := fin.mem_toFinset.mp hP
     exact (hm.eq_of_le hP.1.1.ne_top l : m = P) ▸ hP
   obtain ⟨f, hf, isHomogeneousIdentity⟩ : ∃ f ∈ (fin.toFinset.erase m).inf id, f ∉ m := Set.not_subset.mp fun l => by
@@ -125,16 +125,16 @@ theorem lift {A : Type*} [CommRing A] [Algebra O A] [Algebra.FiniteType O A] {π
   have hm' : (m.map (Ideal.Quotient.mk q)).IsMaximal :=
     (Ideal.map_eq_top_or_isMaximal_of_surjective _ Ideal.Quotient.mk_surjective hm).resolve_left fun e =>
       hm.ne_top (by rw [← cm, e, Ideal.comap_top])
-  have hAlgebraMapNeZero_2 : algebraMap O (A ⧸ q) π ≠ 0 := fun e => n (Ideal.Quotient.eq_zero_iff_mem.mp e)
+  have argumentInProof_406 : algebraMap O (A ⧸ q) π ≠ 0 := fun e => n (Ideal.Quotient.eq_zero_iff_mem.mp e)
   have hAlgebraMapEqIdeal_3 : algebraMap O (A ⧸ q) π ∈ m.map (Ideal.Quotient.mk q) := Ideal.mem_map_of_mem _ hAlgebraMapMemM
   have : FaithfulSMul O (A ⧸ q) := (faithfulSMul_iff_algebraMap_injective ..).mpr <| (injective_iff_map_eq_zero _).mpr
     fun a ha => by_contra fun a0 => by
       obtain ⟨j, u, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible a0 hπ
       rw [map_mul, map_pow] at ha
-      exact mul_ne_zero (u.isUnit.map _).ne_zero (pow_ne_zero j hAlgebraMapNeZero_2) ha
+      exact mul_ne_zero (u.isUnit.map _).ne_zero (pow_ne_zero j argumentInProof_406) ha
   obtain ⟨x, hx⟩ := isAlgebraicMembership_2 V hO hV (m.map (Ideal.Quotient.mk q))
     (Ring.DimensionLEOne.maximalOfPrime (fun e => hπ.ne_zero (e.le hAlgebraMapEqIdeal_3)) inferInstance)
-    (zariskisMainProperty hAlgebraMapNeZero_2 _ hAlgebraMapEqIdeal_3 fun P hP memOfValuationLeOne P0 => by_contra fun instProperSpaceMatrix => by
+    (zariskisMainProperty argumentInProof_406 _ hAlgebraMapEqIdeal_3 fun P hP memOfValuationLeOne P0 => by_contra fun instProperSpaceMatrix => by
       have lq : q ≤ P.comap (Ideal.Quotient.mk q) := fun a ha => by
         rw [Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr ha]; exact P.zero_mem
       refine valuationBound _ ⟨Ideal.comap_isPrime _ P, l'.trans lq, cm ▸ Ideal.comap_mono memOfValuationLeOne, instProperSpaceMatrix⟩ (lq.lt_of_ne fun e => P0 ?_)

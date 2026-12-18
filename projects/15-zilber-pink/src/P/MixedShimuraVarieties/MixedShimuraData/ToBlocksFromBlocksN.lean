@@ -177,7 +177,7 @@ theorem integralBoundBound_2 {G : ℕ} {𝔩 lieInProof_138 : Lie G} (h : 𝔩 �
 theorem minpolyIdentityBound {G : ℕ} {𝔩 lieInProof_138 : Lie G} (h : 𝔩 ≤ lieInProof_138) (T : Pt G) : minpolyIdentity 𝔩 T ≤ minpolyIdentity lieInProof_138 T :=
   Submodule.finrank_mono (Submodule.span_mono (Set.image_mono h))
 theorem submoduleSubmoduleInclusion {𝔩 lieInProof_138 : Lie (g + r)} (h : 𝔩 ≤ lieInProof_138) (T : Pt (g + r)) : submoduleSubmodule 𝔩 T ⊆ submoduleSubmodule lieInProof_138 T := fun _ a => ⟨a.1, integralBoundBound_2 h a.2⟩
-theorem yMemSubmoduleSubmodule (𝔩 : Lie (g + r)) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : T ∈ submoduleSubmodule 𝔩 T := ⟨h, by simp⟩
+theorem yMemSubmoduleSubmodule (𝔩 : Lie (g + r)) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) : T ∈ submoduleSubmodule 𝔩 T := ⟨h, by simp⟩
 theorem IntegralIdentityLogCondition.submoduleSubmoduleIff {𝔥 : Lie (g + r)} {T₀ T : Pt (g + r)} (h : IntegralIdentityLogCondition 𝔥 T₀) : T ∈ submoduleSubmodule 𝔥 T₀ ↔ IntegralIdentityLogCondition 𝔥 T :=
   ⟨fun a => ⟨a.1, h.2.1, by simpa using (integralBound 𝔥).add_mem a.2 h.2.2⟩, fun a => ⟨a.1, (integralBound 𝔥).sub_mem a.2.2 h.2.2⟩⟩
 theorem IntegralIdentityLogCondition.matrixIdentity_28 {𝔥 : Lie (g + r)} {T₀ T : Pt (g + r)} (h : IntegralIdentityLogCondition 𝔥 T₀) (h' : IntegralIdentityLogCondition 𝔥 T) : submoduleSubmodule 𝔥 T = submoduleSubmodule 𝔥 T₀ := by

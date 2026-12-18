@@ -21,9 +21,9 @@ end SupportMonomialSummableCondition
 
 open SupportMonomialSummableCondition in
 theorem goodStep (good : ConvIndexTheory.SubValuationConditionCondition) : SupportMonomialSummableCondition := by
-  intro A y z R i xEqZero subringInProof_8 hy hz
+  intro A y z R i argumentInProof_444 subringInProof_8 hy hz
   have hg := SubPrimesCondition.convValuationCondition good (r := R) (Y := fun j : ℤ => y.step (j : ℝ))
-    (Z := fun j : ℤ => z.step (j : ℝ)) (fun _ => ⟨xEqZero.2 _, subringInProof_8.2 _⟩) i
+    (Z := fun j : ℤ => z.step (j : ℝ)) (fun _ => ⟨argumentInProof_444.2 _, subringInProof_8.2 _⟩) i
   simp only [convIdentity_3 _ hy hz]
   exact ⟨hg.fin.comapAtTop, hg.fin.summableGtLog_4⟩
 

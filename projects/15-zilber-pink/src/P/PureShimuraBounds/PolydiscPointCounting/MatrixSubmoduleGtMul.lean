@@ -23,12 +23,12 @@ theorem continuousInProof_5 (a : ∀ i, submoduleResidueField s m e (x · i)) : 
     ((((FiniteDimensionalStarCondition.ackMembership l).add (continuousInProof_18 hn hc l a)).add (((continuousInProof_18 hn hc l a).mul (continuousInProof_18 hn hc l a) l hn).smImpl (c := 2⁻¹) (by norm_num))).mono le_rfl
       (by omega)).congr fun v _ => by rw [Dt.e2, sq]
   exact ⟨h _ fun i => (a i).mono le_rfl e.le_succ, h _ fun i => ((a i).smImpl (c := -1) (by norm_num)).congr fun v _ => (neg_one_mul _).symm⟩
-theorem addGt_130 : FiniteDimensionalStarCondition s m 3 (fun _ => isKillingDistinct D.L ℂ) ∧ FiniteDimensionalStarCondition s m (s.b + 6) fun _ => (isKillingDistinct D.L ℂ)⁻¹ := by
-  have a : FiniteDimensionalStarCondition s m 3 fun _ => isKillingDistinct D.L ℂ := fun i j => (submoduleResidueField.mprInProof Finset.univ l (hn.trans (submoduleResidueField.toLinearMapToAddMonoidHom _)) fun r =>
+theorem addGt_130 : FiniteDimensionalStarCondition s m 3 (fun _ => killingMatrix D.L ℂ) ∧ FiniteDimensionalStarCondition s m (s.b + 6) fun _ => (killingMatrix D.L ℂ)⁻¹ := by
+  have a : FiniteDimensionalStarCondition s m 3 fun _ => killingMatrix D.L ℂ := fun i j => (submoduleResidueField.mprInProof Finset.univ l (hn.trans (submoduleResidueField.toLinearMapToAddMonoidHom _)) fun r =>
     (FiniteDimensionalStarCondition.coeffEqF (M := (D.L.c i).map Int.cast) l (hc i)).mul (FiniteDimensionalStarCondition.coeffEqF (M := (D.L.c j).map Int.cast) l (hc j)) l hn r r).congr
-      fun v _ => by simp [isKillingDistinct, trace, Matrix.mul_apply]
-  refine ⟨a, (((a.countableLeIntermediateField l hn).smImpl (c := (isKillingDistinct D.L ℂ).det⁻¹) ?_).mono le_rfl (by omega)).congr fun _ _ => by rw [Matrix.inv_def, Ring.inverse_eq_inv']⟩
-  have d : (isKillingDistinct D.L ℂ).det = ((isKillingDistinct D.L ℤ).det : ℂ) := (Int.cast_det _).symm
+      fun v _ => by simp [killingMatrix, trace, Matrix.mul_apply]
+  refine ⟨a, (((a.countableLeIntermediateField l hn).smImpl (c := (killingMatrix D.L ℂ).det⁻¹) ?_).mono le_rfl (by omega)).congr fun _ _ => by rw [Matrix.inv_def, Ring.inverse_eq_inv']⟩
+  have d : (killingMatrix D.L ℂ).det = ((killingMatrix D.L ℤ).det : ℂ) := (Int.cast_det _).symm
   have n := detNeZero (R := ℂ) D.mem
   rw [d] at n ⊢
   rw [norm_inv, norm_intCast]
@@ -46,7 +46,7 @@ theorem matrixSubmoduleGtMul (K : GaloisActionOnPoints.HasDerivAtCondition D) {s
     (n' : K.N ≤ s.b) (hc : ∀ i j k, ‖(D.L.c i j k : ℂ)‖ ≤ s.b) (hA : ∀ i p, ‖K.A p i‖ ≤ s.b ∧ ‖K.B i p‖ ≤ s.b)
     (he : ∀ i j, ‖ε i j‖ ≤ s.b ∧ ‖Ψ i j‖ ≤ s.b) (co : ∀ p, submoduleResidueField s 3 0 (· p)) (ht : ∀ b, submoduleResidueField s 3 2 (t b))
     (hd : submoduleResidueField s 3 (4 * s.b) fun v => (arithmeticEqMvPolynomial t v).det⁻¹) : FiniteDimensionalStarCondition s 2 3 (arithmeticEqMvPolynomial t) ∧ FiniteDimensionalStarCondition s 0 (300 * s.b) (SubringSubtypeCondition K t ε) ∧ FiniteDimensionalStarCondition s 0 (300 * s.b) (matrixSubmodule_10 K t ε Ψ) ∧
-      (∀ r, FiniteDimensionalStarCondition s 0 (300 * s.b) fun v => submoduleInProof K t ε Ψ v r) ∧ FiniteDimensionalStarCondition s 0 (300 * s.b) fun v => (SubringSubtypeCondition K t ε v)ᵀ * isKillingDistinct D.L ℂ * SubringSubtypeCondition K t ε v := by
+      (∀ r, FiniteDimensionalStarCondition s 0 (300 * s.b) fun v => submoduleInProof K t ε Ψ v r) ∧ FiniteDimensionalStarCondition s 0 (300 * s.b) fun v => (SubringSubtypeCondition K t ε v)ᵀ * killingMatrix D.L ℂ * SubringSubtypeCondition K t ε v := by
   have hn : Fintype.card (Fin D.n) ≤ s.b := (Fintype.card_fin _).trans_le n
   have hN : Fintype.card (Fin K.N) ≤ s.b := (Fintype.card_fin _).trans_le n'
   have l : 1 ≤ 3 := by omega

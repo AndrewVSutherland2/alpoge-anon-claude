@@ -168,7 +168,7 @@ theorem HasFDerivAtFderivCondition.powBoundInProof_464 (h : K.AddBoundPowBoundLe
   change RealValuedLattice.val (T ⊔ T') - RealValuedLattice.val (T ⊓ T') ≤ _
   linarith [v₁.1, v₁.2, v₂.1, v₂.2]
 
-private theorem IterateClass.levelConditionGeDep (h : K.AddBoundPowBoundLevelLamLevelData) (V : a.IterateClass) {g : subgroupEquiv} {z : ι → ℤ}
+private theorem IterateClass.levelConditionGeDep (h : K.AddBoundPowBoundLevelLamLevelData) (V : a.IterateClass) {g : mixedRenamingGroup} {z : ι → ℤ}
     {s t : FamElimInrDepNilData dep → ℝ≥0} (hst : ∀ β, s β ≤ 1 ∧ t β ≤ 1)
     (hoff : ExplicitBoundsCondition (submoduleInProof_91 g a.frame) (G.finrankIdentity dep z a.frame) K.π) :
     K.LevelCondition (G.finrankIdentity dep z a.frame) (((1 : ℕ) : ℝ≥0) • G.wt dep s t) (g • V.rep s t)
@@ -178,7 +178,7 @@ private theorem IterateClass.levelConditionGeDep (h : K.AddBoundPowBoundLevelLam
   simpa using this
 
 private theorem IterateClass.repStep_2 (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDepData K dep τ)
-    (V : a.IterateClass) {g : subgroupEquiv} {z : ι → ℤ} {s t : FamElimInrDepNilData dep → ℝ≥0} (l : ℤ) (hw : DepCondition_13 s t)
+    (V : a.IterateClass) {g : mixedRenamingGroup} {z : ι → ℤ} {s t : FamElimInrDepNilData dep → ℝ≥0} (l : ℤ) (hw : DepCondition_13 s t)
     (hy : K.LevelCondition (G.finrankIdentity dep z a.frame) (((1 : ℕ) : ℝ≥0) • G.wt dep s t) (g • V.rep s t)
       ((1 : ℕ) * K.logFinrank_3 52) 90 1) :
     a.HasFDerivAtFderivCondition (PrimesStepTheory.subInProof_99 A g ((V.rep s t).step l)) (a.primesSubmoduleMatrix z s t l) (1 / (K.Q : ℝ)
@@ -187,7 +187,7 @@ private theorem IterateClass.repStep_2 (h : K.AddBoundPowBoundLevelLamLevelData)
     (by simp) le_rfl
 
 theorem IterateClass.repStep (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDepData K dep τ) (V : a.IterateClass)
-    (g : subgroupEquiv) (z : ι → ℤ) (s t : FamElimInrDepNilData dep → ℝ≥0) (l : ℤ) (hw : DepCondition_13 s t)
+    (g : mixedRenamingGroup) (z : ι → ℤ) (s t : FamElimInrDepNilData dep → ℝ≥0) (l : ℤ) (hw : DepCondition_13 s t)
     (hoff : ExplicitBoundsCondition (submoduleInProof_91 g a.frame) (G.finrankIdentity dep z a.frame) K.π) :
     a.HasFDerivAtFderivCondition (PrimesStepTheory.subInProof_99 A g ((V.rep s t).step l)) (a.primesSubmoduleMatrix z s t l) (1 / (K.Q : ℝ)
         ^ 32) 3 ∧

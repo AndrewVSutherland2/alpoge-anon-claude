@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.SubmoduleSystemSub
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.UltralimitFiltration
 import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.DistIdentity
 import P.Framework.SubmoduleSystems.FiniteMassSystems.UltrafilterLeAtTop
 

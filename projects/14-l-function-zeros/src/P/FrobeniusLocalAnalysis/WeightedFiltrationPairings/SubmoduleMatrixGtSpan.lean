@@ -64,7 +64,7 @@ theorem spanIdentity_75 {ν ν' : Type} [Fintype ν] [DecidableEq ν] [Fintype �
     | nil => simp
     | cons a l ih =>
       simp only [List.map_cons, List.foldr_cons, ih]
-      exact (RadialMetricAction.SmulBoxMatrixInfixlData.elimInProof hK (hIsIntegralIdentity a) (hmem l) hB).symm
+      exact (RadialMetricAction.IsPairingAdditiveCone.elimInProof hK (hIsIntegralIdentity a) (hmem l) hB).symm
   have permInProof_11 : (Finset.univ : Finset (ν ⊕ ν')).toList.Perm
       ((Finset.univ : Finset ν).toList.map Sum.inl ++ (Finset.univ : Finset ν').toList.map Sum.inr) := by
     refine (List.perm_ext_iff_of_nodup (Finset.nodup_toList _) ?_).mpr ?_

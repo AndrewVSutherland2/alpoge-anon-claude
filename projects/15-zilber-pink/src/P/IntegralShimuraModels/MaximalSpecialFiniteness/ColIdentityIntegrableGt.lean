@@ -14,7 +14,7 @@ theorem coeffEqConstantCoeff_8 {σ : Type} (b : σ) (F : MvPowerSeries σ ℂ) (
 theorem colIdentityIntegrableGt_2 (matrixMembership : FinrankValuationConditionCondition) (rangeGam : RationalPointAlgebraicNumbers) (ptr : SubmoduleValuationCondition_2) : CardRangeCondition := by
   intro T m V p G s g Φ x I τ A π s' θ Θ σ colIdentity mp x1 dt o le integrableGt pi pb fx isIntegralInProof algebraMapIdentity_5 mvPolynomialBound_2 hσ b
   obtain ⟨c, aevalMemSubmodule⟩ := colIdentity.isMaximalIffAlgebraMap
-  obtain ⟨lt, hAlgebraMapNeZero_2, isUnitInProof_122⟩ := valuationDistinct_7 G pi
+  obtain ⟨lt, argumentInProof_406, isUnitInProof_122⟩ := valuationDistinct_7 G pi
   have p0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.2 G.1.ne_zero
   have rNeEval := (rangeGam T m V p G x I τ c).1 aevalMemSubmodule
   have valuationSubringValuation : ∀ i, m.z i ∈ T.aevalEqU m.Γ := fun i => (m.full _).2 (Algebra.subset_adjoin ⟨i, rfl⟩)
@@ -55,7 +55,7 @@ theorem colIdentityIntegrableGt_2 (matrixMembership : FinrankValuationConditionC
     have a3 : T.ev (s' • θ • y) (m.z i) = _ := m.z1Impl i s' _
     have := ht i
     rw [a1, a2, map_mul, pow_one] at this
-    rw [hω, div_mul_cancel₀ _ hAlgebraMapNeZero_2, ← map_mul, hu, hu, mul_div_cancel₀ _ hAlgebraMapNeZero_2, mul_div_cancel₀ _ hAlgebraMapNeZero_2, map_sub, mvPolynomialBound_2, pb x, fx,
+    rw [hω, div_mul_cancel₀ _ argumentInProof_406, ← map_mul, hu, hu, mul_div_cancel₀ _ argumentInProof_406, mul_div_cancel₀ _ argumentInProof_406, map_sub, mvPolynomialBound_2, pb x, fx,
       add_sub_cancel, add_sub_cancel, this, pb, a3]
     ring
   have k2Impl := k1Impl (I 0)
@@ -71,7 +71,7 @@ theorem colIdentityIntegrableGt_2 (matrixMembership : FinrankValuationConditionC
       (mul_mem (sV (I b.succ)) (argumentInProof_280 (I 0))) (mul_mem (sV (I 0)) (argumentInProof_280 (I b.succ)))))))
   simp only [dotProduct, linearPartMatrix, of_apply, sub_mul _ _ (S _), Finset.sum_sub_distrib, mul_assoc (T.ev x _), ← Finset.mul_sum, ite_mul,
     zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
-  refine mul_left_cancel₀ (mul_ne_zero (mul_ne_zero ((map_ne_zero σ).2 t.ne_zero) s'.ne_zero) hAlgebraMapNeZero_2) ?_
+  refine mul_left_cancel₀ (mul_ne_zero (mul_ne_zero ((map_ne_zero σ).2 t.ne_zero) s'.ne_zero) argumentInProof_406) ?_
   rw [x1] at k2Impl
   linear_combination (T.ev x (m.z (I b.succ)) + π * u (Θ (m.z (I b.succ)))) * k2Impl - (1 + π * u (Θ (m.z (I 0)))) * k3
 

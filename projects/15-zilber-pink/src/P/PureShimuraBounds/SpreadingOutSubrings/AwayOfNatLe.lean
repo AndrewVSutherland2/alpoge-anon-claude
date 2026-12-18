@@ -32,8 +32,8 @@ theorem subringLinearMap (k : ℕ) [h : subringInProof c υ a j] (l : j ≤ k :=
 theorem existsArithmeticAbelianHeights [h : mulIdentity c (Fintype.card τ) k] (t : τ) : subringInProof c υ (υ t) k := ⟨h.le, X t, matrixMvPolynomial_2 (starIdentity (c.factorialBoundIdentity k)) t, (aeval_X _ _).symm⟩
 section
 variable [mulIdentity c (Fintype.card τ) k]
-instance int {z : ℤ} [h : mulIdentity c z.natAbs i] : subringInProof c υ (z : U) (max k i) := ⟨subgroupEquivEval c _ _, C z, matrixMvPolynomial_4 (subringInProof_14 (K := ℤ)
-  ((Int.natCast_natAbs z).ge.trans (Int.ofNat_le.2 (subgroupEquivEval c _ _))) (starIdentity (c.factorialBoundIdentity _))), by simp⟩
+instance int {z : ℤ} [h : mulIdentity c z.natAbs i] : subringInProof c υ (z : U) (max k i) := ⟨le_seq_of_le c _ _, C z, matrixMvPolynomial_4 (subringInProof_14 (K := ℤ)
+  ((Int.natCast_natAbs z).ge.trans (Int.ofNat_le.2 (le_seq_of_le c _ _))) (starIdentity (c.factorialBoundIdentity _))), by simp⟩
 instance contDiffAtEqFderiv_2 {n : ℕ} [h : mulIdentity c n i] : subringInProof c υ (n : U) (max k i) := Int.cast_natCast (R := U) n ▸ int (z := n) (h := h)
 instance aevalIff : subringInProof c υ (0 : U) (max k 0) := Nat.cast_zero (R := U) ▸ contDiffAtEqFderiv_2 (h := ⟨Nat.zero_le _⟩)
 instance ackMembership : subringInProof c υ (1 : U) (max k 0) := Nat.cast_one (R := U) ▸ contDiffAtEqFderiv_2 (h := ⟨starIdentity c.factorialBound⟩)
@@ -41,10 +41,10 @@ instance mapDomainEqDegree : subringInProof c υ (2 : U) (max k 0) := contDiffAt
 variable {t : Finset ι} {f : ι → U} [mulIdentity c t.card i]
 theorem mprInProof (h : ∀ x ∈ t, subringInProof c υ (f x) j) : subringInProof c υ (∑ x ∈ t, f x) (max k (max i j) + 1) := by
   choose! g p e using fun x q => ((h x q).up (j := max k (max i j))).h
-  exact ⟨subgroupEquivEval c _ _, ∑ x ∈ t, g x, matrixInProof_46 (matrixMonomial (subgroupEquivEval c _ _) p) (c.mulEqDiagonal _ 4), by rw [map_sum]; exact Finset.sum_congr rfl e⟩
+  exact ⟨le_seq_of_le c _ _, ∑ x ∈ t, g x, matrixInProof_46 (matrixMonomial (le_seq_of_le c _ _) p) (c.mulEqDiagonal _ 4), by rw [map_sum]; exact Finset.sum_congr rfl e⟩
 theorem inlMemInr (h : ∀ x ∈ t, subringInProof c υ (f x) j) : subringInProof c υ (∏ x ∈ t, f x) (max k (max i j) + 1) := by
   choose! g p e using fun x q => ((h x q).up (j := max k (max i j))).h
-  exact ⟨subgroupEquivEval c _ _, ∏ x ∈ t, g x, matrixInProof_46 (submoduleMemCard (subgroupEquivEval c _ _) (subgroupEquivEval c _ _) p) (c.mulEqDiagonal _ 8), by rw [map_prod]; exact Finset.prod_congr rfl e⟩
+  exact ⟨le_seq_of_le c _ _, ∏ x ∈ t, g x, matrixInProof_46 (submoduleMemCard (le_seq_of_le c _ _) (le_seq_of_le c _ _) p) (c.mulEqDiagonal _ 8), by rw [map_prod]; exact Finset.prod_congr rfl e⟩
 instance [h : ∀ x, subringInProof c υ (f x) j] : subringInProof c υ (∑ x ∈ t, f x) (max k (max i j) + 1) := mprInProof fun x _ => h x
 instance [h : ∀ x, subringInProof c υ (f x) j] : subringInProof c υ (∏ x ∈ t, f x) (max k (max i j) + 1) := inlMemInr fun x _ => h x
 end
@@ -86,7 +86,7 @@ include h h'
 theorem ev : subringInProof c υ (ψ a') (j + 1) := by
   obtain ⟨f, p, rfl⟩ := h.h
   choose g q e using fun t => (h' t).h
-  refine ⟨subgroupEquivEval c _ _, bind₁ g f, matrixInProof_46 (matrixBind n.le h.n (starIdentity (c.factorialBoundIdentity j)) q p) (c.mulEqDiagonal _ 28), ?_⟩
+  refine ⟨le_seq_of_le c _ _, bind₁ g f, matrixInProof_46 (matrixBind n.le h.n (starIdentity (c.factorialBoundIdentity j)) q p) (c.mulEqDiagonal _ 28), ?_⟩
   rw [aeval_bind₁, ← funext e]
   exact comp_aeval_apply x ψ.toIntAlgHom f
 theorem aevalEqPolynomial (d : Derivation ℤ U U) (hd : ∀ t, subringInProof c υ (d (ψ (x t))) j) : subringInProof c υ (d (ψ a')) (j + 4) := by
@@ -100,18 +100,18 @@ theorem aevalEqPolynomial (d : Derivation ℤ U U) (hd : ∀ t, subringInProof c
       simp only [map_mul, map_add, aeval_X, Derivation.leibniz, u, smul_eq_mul, add_mul, Finset.sum_add_distrib, Finset.mul_sum,
         mul_assoc, pderiv_X, Pi.single_apply]
       simp [apply_ite]
-  have (t : τ') : subringInProof c υ (ψ (aeval x (pderiv t f))) (j + 1 + 1) := ev ψ (n := ⟨subgroupEquivEval c _ _⟩) ⟨h.n.trans c.up, _,
+  have (t : τ') : subringInProof c υ (ψ (aeval x (pderiv t f))) (j + 1 + 1) := ev ψ (n := ⟨le_seq_of_le c _ _⟩) ⟨h.n.trans c.up, _,
     matrixInProof_46 (pullPosSemidef p (starIdentity (c.factorialBoundIdentity j)) t) (c.mulEqDiagonal _ 4), rfl⟩ fun t => (h' t).up
   have : mulIdentity c (Fintype.card τ') j := ⟨h.n⟩
   rw [e]
   exact up inferInstance
 omit n h h'
-theorem logHeightLeFinrank_2 [n : mulIdentity c (Fintype.card τ) j] [mulIdentity c R 0] {f : MvPolynomial τ ℤ} (h : TotalDegreeCondition R f) : subringInProof c υ (aeval υ f) j :=
-  ⟨n.le, f, ⟨h.1.trans (subgroupEquivEval c _ _), fun m => subringInProof_14 (K := ℤ) ((h.2 m).trans (Int.ofNat_le.2 (subgroupEquivEval c _ _))) (starIdentity (c.factorialBoundIdentity _))⟩, rfl⟩
+theorem logHeightLeFinrank_2 [n : mulIdentity c (Fintype.card τ) j] [mulIdentity c R 0] {f : MvPolynomial τ ℤ} (h : SizeAtMost R f) : subringInProof c υ (aeval υ f) j :=
+  ⟨n.le, f, ⟨h.1.trans (le_seq_of_le c _ _), fun m => subringInProof_14 (K := ℤ) ((h.2 m).trans (Int.ofNat_le.2 (le_seq_of_le c _ _))) (starIdentity (c.factorialBoundIdentity _))⟩, rfl⟩
 theorem analyticAtIdentity (h : subringInProof c υ a j) : AnalyticOnNhdBallMapsToKroneckerData (c.mvPolynomialInProof_3 (j + 1)) υ a := h.h.imp fun f q => ⟨⟨q.1.1.trans c.up, fun m => by
   have := (ForAllDataInProof.denIsIntegral _ _ (algebraMapIff_2 (Int.castRingHom ℂ) (q.1.2 m))).1
   rw [eq_intCast, Complex.norm_intCast] at this
-  exact le_trans (by exact_mod_cast this) (Int.ofNat_le.2 (subgroupEquivEval c (c.mvPolynomialInProof_3 j + 1) _))⟩, q.2⟩
+  exact le_trans (by exact_mod_cast this) (Int.ofNat_le.2 (le_seq_of_le c (c.mvPolynomialInProof_3 j + 1) _))⟩, q.2⟩
 theorem toC (h : subringInProof c υ a j) : ∃ f : MvPolynomial τ ℂ, matrixInProof_9 (c.mvPolynomialInProof_3 j) f ∧ ∀ ψ : U →+* ℂ, ψ a = eval (ψ ∘ υ) f := by
   obtain ⟨f, p, rfl⟩ := h.h
   exact ⟨f.map (Int.castRingHom ℂ), ⟨(Finset.sup_mono (support_map_subset _ _)).trans p.1, fun m => by

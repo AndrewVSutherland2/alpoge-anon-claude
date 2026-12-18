@@ -205,9 +205,9 @@ theorem isUnitIdentity_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
     have h2 : ∀ α, (θ : ℝ) * θ * H (fun o => X₀ o α) ≤ sc.T * sc.T * sc.T := by
       intro α
       rw [IsUniformLocal.H (hXIdentity_5 α), ZMod.card]
-      have hAlgebraMapNeZero : 0 ≤ Real.log (q α) := Real.log_natCast_nonneg _
+      have argumentInProof_405 : 0 ≤ Real.log (q α) := Real.log_natCast_nonneg _
       have expInProof_156 : (θ : ℝ) ≤ sc.T := hθ.trans hTleImpl
-      have := mul_le_mul (mul_le_mul expInProof_156 expInProof_156 θ.coe_nonneg hT0Impl.le) ((hlq α).trans hTleImpl) hAlgebraMapNeZero (by positivity)
+      have := mul_le_mul (mul_le_mul expInProof_156 expInProof_156 θ.coe_nonneg hT0Impl.le) ((hlq α).trans hTleImpl) argumentInProof_405 (by positivity)
       exact this
     have h3 : radius m₀ ^ 2 ≤ (sc.T ^ 2) ^ 2 := by
       rw [h1]
@@ -250,10 +250,10 @@ theorem isUnitIdentity_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
     · have : 1 / S₂ ≤ 1 := by rw [div_le_one (by linarith)]; linarith
       rw [hS₂] at this ⊢; linarith
     · have hl : Real.log S₂ ≤ S₂ := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
-      have hAlgebraMapNeZero : 0 ≤ Real.log S₂ := Real.log_nonneg (by linarith)
+      have argumentInProof_405 : 0 ≤ Real.log S₂ := Real.log_nonneg (by linarith)
       have k : 10 ^ 4 * (sc.T ^ 8 + sc.G + 1) * Real.log S₂ ≤ 10 ^ 4 * (2 * S₂) * S₂ := by
         have : sc.T ^ 8 + sc.G + 1 ≤ 2 * S₂ := by rw [hS₂]; linarith
-        exact mul_le_mul (mul_le_mul_of_nonneg_left this (by norm_num)) hl hAlgebraMapNeZero (by positivity)
+        exact mul_le_mul (mul_le_mul_of_nonneg_left this (by norm_num)) hl argumentInProof_405 (by positivity)
       rw [hS₂] at k ⊢; nlinarith
     · have : 1 / S₂ ≤ 1 / sc.T ^ 2 := by
         rw [div_le_div_iff₀ (by linarith) (by positivity)]; rw [hS₂]; linarith

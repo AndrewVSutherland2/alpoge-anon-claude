@@ -19,12 +19,12 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 open Arithmetic.E (submoduleInProof_16 subalgebraMvPolynomial submoduleInProof_21 ZModCondition)
 open Arithmetic.E.RuleSystemTransfer (eNNRealIdentity)
 
-private theorem isometryDistEqEq_3 {K : Type} [Field K] (W : GaussianGeometry K) (g : subgroupEquiv) (z : W.M.F) :
+private theorem isometryDistEqEq_3 {K : Type} [Field K] (W : GaussianGeometry K) (g : mixedRenamingGroup) (z : W.M.F) :
     radius (W.actFiltration g z).shiftByNegFirstMoment = radius z.shiftByNegFirstMoment := by
   have e : (W.actFiltration g z).shiftByNegFirstMoment = W.actFiltration g z.shiftByNegFirstMoment := by rw [L2Filtration.shiftByNegFirstMoment, W.subgroupEquivMatrixEq]; rfl
   rw [e, RadialMetricAction.radius, RadialMetricAction.radius, ← (W.isometryInProof_2 g).dist_eq z.shiftByNegFirstMoment 0, W.existsFilter]
 
-private theorem distLeMul_52 {K : Type} [Field K] (W : GaussianGeometry K) (g : subgroupEquiv) (z : W.M.F) :
+private theorem distLeMul_52 {K : Type} [Field K] (W : GaussianGeometry K) (g : mixedRenamingGroup) (z : W.M.F) :
     dist z (W.actFiltration g z) ≤ 2 * radius z.shiftByNegFirstMoment := by
   have e : dist z (W.actFiltration g z) = dist z.shiftByNegFirstMoment (W.actFiltration g z.shiftByNegFirstMoment) := by
     rw [← L2Filtration.distIdentity_17 z (W.actFiltration g z) (-z.firstMoment)]
@@ -203,17 +203,17 @@ theorem allInjEq {E₁ E₂ E₃ E₄ : MixedSampleSpace → Γ} (h : Indep (pai
       ((all a d c b).symm.trans (ResidueGeometry.ExportDependsOnTheory.propextSubmoduleEq fun ω => by tauto)))
   ring
 
-theorem eIdentity (g : subgroupEquiv) (E : MixedSampleSpace → Γ) : moveVar g⁻¹ (moveVar g E) = E :=
+theorem eIdentity (g : mixedRenamingGroup) (E : MixedSampleSpace → Γ) : moveVar g⁻¹ (moveVar g E) = E :=
   funext fun ω => congrArg E (g.1.symm_apply_apply ω)
 end SubmoduleLocCondition_4
 open SubmoduleLocCondition_4
 
 theorem locFix : HeightTransferCondition_19 := by
   intro K _ W Γ E x δ loc fix cardBound
-  have argumentInProof_159 : ∀ a b : subgroupEquiv, moveVar a E = moveVar b E → a • x = b • x := fun a b e => by
+  have argumentInProof_159 : ∀ a b : mixedRenamingGroup, moveVar a E = moveVar b E → a • x = b • x := fun a b e => by
     have := fix (b⁻¹ * a) ((congrArg (moveVar b⁻¹) e).trans (eIdentity b E))
     rwa [mul_smul, inv_smul_eq_iff] at this
-  have matrixInProof_15 : ∀ a b : subgroupEquiv, Indep (moveVar a E) (moveVar b E) → dist (b • x) (a • x) ≤ δ := fun a b h => by
+  have matrixInProof_15 : ∀ a b : mixedRenamingGroup, Indep (moveVar a E) (moveVar b E) → dist (b • x) (a • x) ≤ δ := fun a b h => by
     have h' := h.locInProof b⁻¹
     rw [eIdentity] at h'
     have := cardBound (b⁻¹ * a) h'
@@ -244,7 +244,7 @@ theorem locFix : HeightTransferCondition_19 := by
     have e₂ : γ • g • x = g • x := (mul_smul γ _ x).symm.trans
         (argumentInProof_159 _ _ (funext fun ω => congrArg (·.2.1) (congrFun hγ ω)))
     have e₁ : γ • x = g' • x := argumentInProof_159 _ _ (funext fun ω => congrArg (·.2.2) (congrFun hγ ω))
-    have box : ∀ (a : subgroupEquiv) (y z : W.M.F), a • (y ⊞₂ z) = a • y ⊞₂ a • z := W.subgroupEquivNatAbsEq_2
+    have box : ∀ (a : mixedRenamingGroup) (y z : W.M.F), a • (y ⊞₂ z) = a • y ⊞₂ a • z := W.subgroupEquivNatAbsEq_2
     have diag : dist (g' • x ⊞₂ g • x) (x ⊞₂ (g' * g) • x) =
         dist (x ⊞₂ g • x) (g' • x ⊞₂ (g' * g) • x) := by
       rw [← _root_.dist_smul γ (x ⊞₂ g • x), box, box, e₁, e₂, e₃, e₄]
@@ -276,7 +276,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 
 namespace RenamingInvSmulEqIffTheory
 
-theorem transLe_2 {A : SubmoduleMaskElimMaskData} {n : ℕ} (S : SubReadSurjReadData A n) {y : A.M.F} (hy : S.SubmoduleCondition y) (g : subgroupEquiv) :
+theorem transLe_2 {A : SubmoduleMaskElimMaskData} {n : ℕ} (S : SubReadSurjReadData A n) {y : A.M.F} (hy : S.SubmoduleCondition y) (g : mixedRenamingGroup) :
     S.SubmoduleCondition (g • y) :=
   ⟨hy.1.valuationStrictBound g, TransIsBigOCeilLtAddOneTheory.mapTopMapBot hy.2.1 g, (A.actNatAbsEq g hy.1).trans_le hy.2.2⟩
 
@@ -287,13 +287,13 @@ theorem subgroupEquivArithmetic : HeightTransferCondition_27 := by
   classical
   intro hM hT numInProof_5 A n S I y δ e m finrankLog_3 withTopInProof_4
   have hK := hM S
-  have algebraMapInProof_147 : ∀ (P : A.PrImpl) (k : subgroupEquiv), A.resInProof P (k • y) = k • A.resInProof P y := fun P k => A.resIdentity_5 P k y
+  have algebraMapInProof_147 : ∀ (P : A.PrImpl) (k : mixedRenamingGroup), A.resInProof P (k • y) = k • A.resInProof P y := fun P k => A.resIdentity_5 P k y
   refine ⟨?_, fun hAddLeFoldl h => ?_⟩
   · obtain ⟨B1Impl, hB1, h1⟩ := withTopInProof_4
     obtain ⟨N₀, hN₀⟩ := Arithmetic.E.UnivFilterCondition.filterInProof.TranscendentalAevalCondition.valuationIdentity_6 S.W (fun P J => P ∉ B1Impl →
         ∃ (Γ : Type) (V : MixedSampleSpace → Γ) (w : (A.finrankBound P).M.F), DependsOn V (J : Set MixedAlphabetIndex) ∧
         Indep V (ResidueGeometry.submoduleSize I) ∧
-        (∀ h : subgroupEquiv, moveVar h V = V → h • w = w) ∧ (∀ g : subgroupEquiv, Indep (moveVar g V) V → dist w (g • w) ≤ δ) ∧
+        (∀ h : mixedRenamingGroup, moveVar h V = V → h • w = w) ∧ (∀ g : mixedRenamingGroup, Indep (moveVar g V) V → dist w (g • w) ≤ δ) ∧
         dist (A.resInProof P y) w ≤ e)
       (fun P J J' hJImpl hq hP => by
         obtain ⟨Γ, V, w, hE, hrestImpl⟩ := hq hP
@@ -319,8 +319,8 @@ theorem subgroupEquivArithmetic : HeightTransferCondition_27 := by
     obtain ⟨-, -, hTr⟩ := hT S y (g • y) finrankLog_3 (transLe_2 S finrankLog_3 g)
     have hSubmoduleFinrankBound : S.EvalGtNcardCondition m fun P => ∃ (Γ : Type) (V : MixedSampleSpace → Γ) (w : (A.finrankBound P).M.F),
         DependsOn V (N₀ : Set MixedAlphabetIndex) ∧ Indep V (ResidueGeometry.submoduleSize I) ∧
-        (∀ h : subgroupEquiv, moveVar h V = V → h • w = w) ∧
-        (∀ g : subgroupEquiv, Indep (moveVar g V) V → dist w (g • w) ≤ δ) ∧ dist (A.resInProof P y) w ≤ e :=
+        (∀ h : mixedRenamingGroup, moveVar h V = V → h • w = w) ∧
+        (∀ g : mixedRenamingGroup, Indep (moveVar g V) V → dist w (g • w) ≤ δ) ∧ dist (A.resInProof P y) w ≤ e :=
       ⟨B1Impl, hB1, fun P hP logHeightInProof_8 => hN₀ P hP logHeightInProof_8⟩
     refine hK.mono (hK.and hSubmoduleFinrankBound hTr) le_rfl fun Q _ hQ => ?_
     obtain ⟨⟨Γ, V, w, primesInProof_23, overIndep_2, hfix, homogeneousComponentMemMove, hdist⟩, -, h2b, -⟩ := hQ
@@ -333,14 +333,14 @@ theorem subgroupEquivArithmetic : HeightTransferCondition_27 := by
     · have hA : moveVar h (moveVar g V) = moveVar g V := congrArg (fun F : MixedSampleSpace → Γ × Γ => fun ω => (F ω).1) hh
       have hB : moveVar h V = V := congrArg (fun F : MixedSampleSpace → Γ × Γ => fun ω => (F ω).2) hh
       have hw : h • w = w := hfix h hB
-      have hEvalEqZero : h • g • w = g • w := by
+      have argumentInProof_411 : h • g • w = g • w := by
         have hc := hfix (g⁻¹ * h * g) (by
           change moveVar g⁻¹ (moveVar h (moveVar g V)) = V
           rw [hA]; exact funext fun ω => congrArg V (g.1.symm_apply_apply ω))
         rw [mul_smul, mul_smul, inv_smul_eq_iff] at hc
         exact hc
       calc h • (w ⊞₂ g • w) = h • w ⊞₂ h • (g • w) := GaussianGeometry.subgroupEquivNatAbsEq_2 (A.finrankBound Q) h w (g • w)
-        _ = w ⊞₂ g • w := by rw [hw, hEvalEqZero]
+        _ = w ⊞₂ g • w := by rw [hw, argumentInProof_411]
     · have prodMulDistribHprod := RadialMetricAction.distBound (A.resInProof Q y) (g • A.resInProof Q y) w (g • w)
       have b1Impl := _root_.dist_smul g (A.resInProof Q y) w
       have triImpl := dist_triangle (A.resInProof Q (y ⊞₂ g • y)) (A.resInProof Q y ⊞₂ g • A.resInProof Q y) (w ⊞₂ g • w)
@@ -376,7 +376,7 @@ private theorem negAddRevEq {L : Type*} [CompleteRankLattice L] (u v : L2Filtrat
   rw [L2Filtration.shiftByNegFirstMoment, L2Filtration.shiftByNegFirstMoment, L2Filtration.shiftByNegFirstMoment, L2Filtration.natAbsIdentity_2, RadialMetricAction.boxMidIdentityEq, L2Filtration.natAbsIdentity_2, RadialMetricAction.boxMidIdentityEq,
     L2Filtration.natAbsIdentity, L2Filtration.addIdentity, neg_add_rev]
 
-private theorem mulBoundInProof_113 {A : SubmoduleMaskElimMaskData} (g : subgroupEquiv) (y : A.M.F) :
+private theorem mulBoundInProof_113 {A : SubmoduleMaskElimMaskData} (g : mixedRenamingGroup) (y : A.M.F) :
     RadialMetricAction.radius (y ⊞₂ g • y).shiftByNegFirstMoment ≤ 2 * RadialMetricAction.radius y.shiftByNegFirstMoment := by
   have hg : dist (g • y).shiftByNegFirstMoment 0 = dist y.shiftByNegFirstMoment 0 := by
     change dist (A.toMassActSubmoduleSystemChainData.actFiltration g y).shiftByNegFirstMoment 0 = _
@@ -413,10 +413,10 @@ theorem haBGt : HeightTransferCondition_20 := by
   induction j with
   | zero =>
     intro y ρ D δ e m hy hρ hD hsym hδ he hm
-    obtain ⟨xEqZero, ly, algebraMapIdentity_8⟩ := hy
+    obtain ⟨argumentInProof_444, ly, algebraMapIdentity_8⟩ := hy
     simp only [pow_zero, one_mul] at hρ hD
     push_cast at hm
-    have low : S.SubmoduleCondition y := ⟨xEqZero, ly.mono hρ, by linarith⟩
+    have low : S.SubmoduleCondition y := ⟨argumentInProof_444, ly.mono hρ, by linarith⟩
     have homogeneousComponentMemMove := (numInProof_5 S I y δ e m low hsym).2 (by linarith)
     have hε : 0 ≤ 2 * δ + 2 * e + S.algebraicIndependentEqZero := by linarith
     have hle := hΦ.le y _ low hε fun l => homogeneousComponentMemMove (h l)
@@ -426,8 +426,8 @@ theorem haBGt : HeightTransferCondition_20 := by
     linarith
   | succ j ih =>
     intro y ρ D δ e m hy hρ hD hsym hδ he hm
-    obtain ⟨xEqZero, ly, algebraMapIdentity_8⟩ := hy
-    have D0Impl : 0 ≤ A.D y := A.valueNonneg_4 xEqZero
+    obtain ⟨argumentInProof_444, ly, algebraMapIdentity_8⟩ := hy
+    have D0Impl : 0 ≤ A.D y := A.valueNonneg_4 argumentInProof_444
     have hRStrictBound : ρ ≤ S.ratFuncSubmodule := le_trans (Nat.le_mul_of_pos_left ρ (by positivity)) hρ
     have algebraMapInProof_151 : 2 ^ j * (2 * ρ) ≤ S.ratFuncSubmodule := by rw [← mul_assoc, ← pow_succ]; exact hρ
     have hpj : (1 : ℝ) ≤ 2 ^ j := one_le_pow₀ (by norm_num)
@@ -435,11 +435,11 @@ theorem haBGt : HeightTransferCondition_20 := by
       have e2 : (2 : ℝ) ^ j * ((2 * D + S.lamBinEntropy) + S.lamBinEntropy) = 2 ^ (j + 1) * (D + S.lamBinEntropy) := by ring
       rw [e2]; exact hD
     have hMaxBound_2 : D + S.lamBinEntropy ≤ S.TrdegOverCondition := by nlinarith
-    have low : S.SubmoduleCondition y := ⟨xEqZero, ly.mono hRStrictBound, by linarith⟩
+    have low : S.SubmoduleCondition y := ⟨argumentInProof_444, ly.mono hRStrictBound, by linarith⟩
     obtain ⟨⟨g, hoff, hIsSymmEqMatrix⟩, -⟩ := numInProof_5 S I y δ e m low hsym
-    have fg : A.RangeStepCondition (g • y) := xEqZero.valuationStrictBound g
+    have fg : A.RangeStepCondition (g • y) := argumentInProof_444.valuationStrictBound g
     have logLeNatAbs : BinaryForms.IsIntegerStepWithin (g • y) ρ := Ultralimits.TransIsBigOCeilLtAddOneTheory.mapTopMapBot ly g
-    have Dg : A.D (g • y) = A.D y := A.actNatAbsEq g xEqZero
+    have Dg : A.D (g • y) = A.D y := A.actNatAbsEq g argumentInProof_444
     have hMonoIdentity_8 : S.SubmoduleCondition (g • y) := ⟨fg, logLeNatAbs.mono hRStrictBound, by rw [Dg]; exact low.2.2⟩
     obtain ⟨hDz, -⟩ := hT S y (g • y) low hMonoIdentity_8
     have hb := hΦ.box y (g • y) low hMonoIdentity_8
@@ -451,7 +451,7 @@ theorem haBGt : HeightTransferCondition_20 := by
     push_cast at hm ⊢
     have hm' : m + S.lamBinEntropy_2 + ((j : ℝ) + 1) * S.lamBinEntropy_2 < S.card := by linarith
     have IH := ih (y ⊞₂ g • y) (2 * ρ) (2 * D + S.lamBinEntropy) (√2 * δ) (2 * e + S.algebraicIndependentEqZero) (m + S.lamBinEntropy_2)
-      ⟨xEqZero.box fg, mvPolynomialInProof_15, SizedSubringUnivDescPochhammerClass⟩ algebraMapInProof_151 hD2Impl hIsSymmEqMatrix hLe_2 heImpl hm'
+      ⟨argumentInProof_444.box fg, mvPolynomialInProof_15, SizedSubringUnivDescPochhammerClass⟩ algebraMapInProof_151 hD2Impl hIsSymmEqMatrix hLe_2 heImpl hm'
     rw [powIdentity_200] at IH
     set q := 2 * δ / √2 ^ (j + 1)
     set Y := RadialMetricAction.radius y.shiftByNegFirstMoment

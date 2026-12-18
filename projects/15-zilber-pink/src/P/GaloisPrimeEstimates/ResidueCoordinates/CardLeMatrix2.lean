@@ -22,10 +22,10 @@ theorem cardLeMatrix_6 (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS)
     (hσ : (Fintype.card σ : ℝ) ≤ sc.T) (hs : ∀ α, s α = 0 ∨ g.β / sc.T ≤ s α ∧ s α ≤ g.β * sc.T)
     {s₀ : ℝ≥0} (hs₀ : ∀ α, s α ≤ s₀) {z : ℝ} (hq : ∀ α, (Fintype.card w.D : ℝ) * Real.log (q α) ≤ z)
     (hz : z ≤ sc.T) (Y' : ∀ α, MixedSampleSpace → expIdentity w.D (ST.D α * ST.h ^ 2)) (hY' : ∀ α, IsUniformLocal (Y' α))
-    (W : MixedSampleSpace → ∀ α, expIdentity w.D (ST.h * ST.D α)) (B : FamElimInrDepNilData) (hB : B.Is W) :
+    (W : MixedSampleSpace → ∀ α, expIdentity w.D (ST.h * ST.D α)) (B : RenamedBlock) (hB : B.Is W) :
     -(∑ α, s α * rangeIoi_2 sc.n (rangeFinDet g (S α) (hi α) (s α) ((p.1.P : ℕ)) (s α) 1) +
         Fintype.card σ * s₀ * (400 * ST.scInProof.e * sc.T ^ 2)) ≤
-      conePairing (w.spanUniv_6 ST.MatrixSuccCondition (fun α => (s α).toNNReal) Y') (B.existsCharZeroIsAlgClosed w.W) := by
+      conePairing (w.spanUniv_6 ST.MatrixSuccCondition (fun α => (s α).toNNReal) Y') (B.smulNegCoordinateFiltration w.W) := by
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hs0 : ∀ α, 0 ≤ s α := fun α => (hs α).elim (fun h => h.ge)
     (fun h => le_trans (div_nonneg g.hValuePos.le (by linarith)) h.1)
@@ -40,9 +40,9 @@ theorem cardLeMatrix_6 (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS)
     have h1 : sc.T ^ 3 ≤ sc.T ^ 10 := pow_le_pow_right₀ (by linarith) (by norm_num)
     have h2 : sc.T ^ 10 ≤ (2 * sc.T) ^ 10 := pow_le_pow_left₀ (by linarith) (by linarith) 10
     linarith
-  have hk : Setoid.ker W = B.existsArithmeticAbelianHeights := hB
+  have hk : Setoid.ker W = B.movedCoordinatePartition := hB
   have htop : B.top w.W = entropyFiltration w.W W := by
-    rw [FamElimInrDepNilData.top, entropyFiltration, hk]
+    rw [RenamedBlock.top, entropyFiltration, hk]
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T ^ 3 * sc.T ^ 41 :=
     one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by linarith)) (one_le_pow₀ (by linarith))
   have hfac : ∀ α, (Fintype.card w.D : ℝ) * Real.log ((ST.h : ℝ) * ST.D α) ≤ sc.T := by
@@ -56,9 +56,9 @@ theorem cardLeMatrix_6 (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS)
         _ ≤ (ST.h * ST.D α) * (sc.T ^ 3 * sc.T ^ 41) := by gcongr
         _ = sc.T ^ 3 * ST.h * ST.D α * sc.T ^ 41 := by ring
         _ ≤ q α := ST.hPowBound_13 α
-    have differentiableOnEqExp := Real.log_le_log hpos hle
+    have argumentInProof_397 := Real.log_le_log hpos hle
     have hd : (0 : ℝ) ≤ Fintype.card w.D := Nat.cast_nonneg _
-    exact (mul_le_mul_of_nonneg_left differentiableOnEqExp hd).trans ((hq α).trans hz)
+    exact (mul_le_mul_of_nonneg_left argumentInProof_397 hd).trans ((hq α).trans hz)
   have hcard : Real.log (Fintype.card (∀ α, expIdentity w.D (ST.h * ST.D α))) ≤ Fintype.card σ * sc.T := by
     rw [Fintype.card_pi]
     simp only [Fintype.card_fun, ZMod.card, Nat.cast_prod, Nat.cast_pow, Nat.cast_mul]

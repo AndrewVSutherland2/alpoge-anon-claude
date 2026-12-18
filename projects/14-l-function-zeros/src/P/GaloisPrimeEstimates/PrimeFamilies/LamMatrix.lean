@@ -176,12 +176,12 @@ theorem expIdentityLePow {q : σ → ℕ} [∀ α, NeZero (q α)] {X : (α : σ)
 theorem lamMatrix {ω : TotalDegreeRegularCondition} {S : ℝ} (hS : 1 ≤ S) {n : ℕ} {a : Nat.Primes → σ → ℕ → ℝ → ℝ≥0}
     (hst : MeasurableConditionCardCondition ω S n a) {q : σ → ℕ} [∀ α, NeZero (q α)] (hq : MatrixPosCardBitsData ω S n q) {X : (α : σ) → MixedSampleSpace → ZMod (q α)}
     (hX : IsUniformLocal fun o α => X α o) : lamInProof ω S n a fun α => lieLeNorm (X α) := by
-  obtain ⟨hA, hcard, differentiableOnEqExp⟩ := hst
+  obtain ⟨hA, hcard, argumentInProof_397⟩ := hst
   obtain ⟨idealInProof_10, hIX⟩ := hX.1
   refine ⟨fun α => hX.1.of_isDeterminedBy (fun o o' h => by
     have h' : X α o = X α o' := congrFun h α
     simp only [lieLeNorm, h']), hcard,
-    fun P hP => ⟨(hA P hP).1, (hA P hP).2, differentiableOnEqExp P hP, ?_⟩⟩
+    fun P hP => ⟨(hA P hP).1, (hA P hP).2, argumentInProof_397 P hP, ?_⟩⟩
   have hP0 : (0 : ℝ) < ((P : ℕ) : ℝ) := Nat.cast_pos.2 P.2.pos
   have hValueNonneg_28 : (1 : ℝ) ≤ S ^ 20 := one_le_pow₀ hS
   have hmqImpl : ∀ α, (P : ℕ) ^ n ≤ q α := by

@@ -44,8 +44,8 @@ structure LevelUltraproduct (O : FamIsClosedIInterData K (eventuallyFixingGL p))
   zMod_5 : ∀ g ι [Fintype ι] (S : O.M.Sub ι),
     (U.valueNonnegPolynomialLe c).app ι ((O.a.hom g).app ι S) = (Ω.a.hom g).app ι ((U.valueNonnegPolynomialLe c).app ι S)
   hHyperfilterGt : ∀ g (x : ℕ → O.M.F), (L2Filtration.FilterDistCondition (hyperfilter ℕ) fun n => (c n).mapFiltration (x n) ⊞₂ V' n) →
-    Ω.a.smul g (U.mvPolynomialIffHyperfilter fun n => (c n).mapFiltration (x n) ⊞₂ V' n) =
-      U.mvPolynomialIffHyperfilter fun n => (c n).mapFiltration (O.a.smul g (x n)) ⊞₂ V' n
+    Ω.a.smul g (U.ultralimitFiltration fun n => (c n).mapFiltration (x n) ⊞₂ V' n) =
+      U.ultralimitFiltration fun n => (c n).mapFiltration (O.a.smul g (x n)) ⊞₂ V' n
 
 variable {O : FamIsClosedIInterData K (eventuallyFixingGL p)} {Q : SubDegLowFlagData O.a}
 private theorem signIdentity {s : ℕ → Prop} (h : ∀ᶠ n in atTop, s n) :
@@ -86,13 +86,13 @@ namespace LevelUltraproduct
 variable (T : LevelUltraproduct O Q)
 def d : ZModSubAppLeComapData O.a T.Ω.a := ⟨T.U.valueNonnegPolynomialLe T.c, T.zMod_5⟩
 def low (φ : FpDual p) (n : ℕ) : (T.N n).F := (T.c n).mapFiltration (supportLeUniv Q (A p n ⊓ LinearMap.ker φ)) ⊞₂ T.V' n
-def H (φ : FpDual p) : T.Ω.M.F := T.U.mvPolynomialIffHyperfilter (T.low φ)
-theorem appGtHyperfilterGt (x : O.M.F) : T.d.linearMapIff x = T.U.mvPolynomialIffHyperfilter fun n => (T.c n).mapFiltration x := T.U.appGt T.c x
+def H (φ : FpDual p) : T.Ω.M.F := T.U.ultralimitFiltration (T.low φ)
+theorem appGtHyperfilterGt (x : O.M.F) : T.d.linearMapIff x = T.U.ultralimitFiltration fun n => (T.c n).mapFiltration x := T.U.appGt T.c x
 private theorem hyperfilterGt (x : O.M.F) : L2Filtration.FilterDistCondition (hyperfilter ℕ) fun n => (T.c n).mapFiltration x :=
   FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct.ofForallGt T.c x
 private theorem matrixEqZero_123 {x y : ∀ n, (T.N n).F} (hx : L2Filtration.FilterDistCondition (hyperfilter ℕ) x)
     (hy : L2Filtration.FilterDistCondition (hyperfilter ℕ) y) (h : ∀ᶠ n in atTop, conePairing (x n) (y n) = 0) :
-    conePairing (T.U.mvPolynomialIffHyperfilter x) (T.U.mvPolynomialIffHyperfilter y) = 0 :=
+    conePairing (T.U.ultralimitFiltration x) (T.U.ultralimitFiltration y) = 0 :=
   tendsto_nhds_unique ((T.U.subInProof_35 Unit).tendstoGtLim hx hy)
     (tendsto_const_nhds.congr' ((signIdentity h).mono fun _ e => e.symm))
 variable (hQ : Q.AtTopHQCondition) {u v : FpSpace p} {φ ψ : FpDual p}
@@ -120,7 +120,7 @@ theorem matrixIdentity_283 (u0 : u ≠ 0) (h₀ : ψ u = 0) (h₁ : ψ v ≠ 0) 
     matrixEqZero_123 T (hyperfilterGt T _) (T.hyperfilterLow hQ hψ) (ev.mono fun _ h => h.2)⟩
 theorem matrixEqLinearMap_3 (hφ : φ u ≠ 0) (h₀ : ψ u = 0) (h₁ : ψ v ≠ 0) :
     conePairing (T.H φ) (T.H ψ) = 0 ∧ T.H φ ⊞₂ T.H ψ =
-      T.U.mvPolynomialIffHyperfilter fun n =>
+      T.U.ultralimitFiltration fun n =>
         (T.c n).mapFiltration (supportLeUniv Q (A p n ⊓ LinearMap.ker ψ ⊓ LinearMap.ker φ)) ⊞₂ T.V' n := by
   have hHyperfilter_2 : φ ≠ 0 := by rintro rfl; exact hφ rfl
   have hHyperfilter : ψ ≠ 0 := by rintro rfl; exact h₁ rfl

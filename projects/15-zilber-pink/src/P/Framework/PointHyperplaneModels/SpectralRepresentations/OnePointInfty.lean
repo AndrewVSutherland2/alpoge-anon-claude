@@ -51,8 +51,8 @@ theorem matrixIdentity_161 (h : Compatible X Y) {s t} (hst : s ≠ t) :
 theorem setoidEqPow (X : PointHyperplaneModel a) (s) : radius (X.pointFiltration s) ^ 2 = pairing X X / 2 := by
   rw [← matrixEqPow]
   exact matrixIdentity_193 X.topConstSmul s
-theorem setoidInProof_6 (h : Compatible X Y) {s t} (hst : s ≠ t) : IdealIndRenameBindData (Y.pointFiltration s) (Y.pointFiltration t) (X.pointFiltration s) := by
-  rw [IdealIndRenameBindData, matrixIdentity_193 h, matrixIdentity_161 h hst]
+theorem setoidInProof_6 (h : Compatible X Y) {s t} (hst : s ≠ t) : ConePairingsCancelAt (Y.pointFiltration s) (Y.pointFiltration t) (X.pointFiltration s) := by
+  rw [ConePairingsCancelAt, matrixIdentity_193 h, matrixIdentity_161 h hst]
   ring
 theorem distIdentity_57 (h : Compatible X Y) (s) :
     dist (X.pointFiltration s) (Y.pointFiltration s) ^ 2 = (pairing X X + pairing Y Y - 2 * pairing X Y) / 2 := by

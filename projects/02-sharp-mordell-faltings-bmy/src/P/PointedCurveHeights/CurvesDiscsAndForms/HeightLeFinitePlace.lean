@@ -10,7 +10,7 @@ namespace Arithmetic.MilnorWood
 open V.EffectiveForm
 
 theorem goodValuationCondition : ComputableCondition_102 := by
-  have good : ValuationCondition (nestedBound 22) := by
+  have good : IsGrowthFunction (nestedBound 22) := by
     rw [addEqJump 21, addEqJump 20]
     exact Cone.valuationConditionGtAck.jumpImpl.jumpImpl
   rw [ComputableCondition_102, addEqJump 22]

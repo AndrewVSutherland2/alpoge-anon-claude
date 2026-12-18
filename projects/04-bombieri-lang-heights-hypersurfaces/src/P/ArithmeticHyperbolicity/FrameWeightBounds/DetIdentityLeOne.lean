@@ -16,7 +16,7 @@ theorem detIdentityLeOne (hL : SpaceContDiffAtCondition) (hG : ClosedBallContDif
     obtain ⟨i, hi⟩ := Function.ne_iff.mp hy
     exact lt_of_lt_of_le (pow_pos (norm_pos_iff.mpr hi) 2)
       (Finset.single_le_sum (f := fun j => ‖y j‖ ^ 2) (fun j _ => sq_nonneg _) (Finset.mem_univ i))
-  have differentiableOnEqExp : ∀ y : Space N, y ≠ 0 → ContDiffAt ℝ 2 (fun w : Space N => Real.log (detIdentity w)) y := by
+  have argumentInProof_397 : ∀ y : Space N, y ≠ 0 → ContDiffAt ℝ 2 (fun w : Space N => Real.log (detIdentity w)) y := by
     intro y hy
     have hn : ContDiff ℝ 2 (detIdentity : Space N → ℝ) := by
       unfold detIdentity
@@ -24,11 +24,11 @@ theorem detIdentityLeOne (hL : SpaceContDiffAtCondition) (hG : ClosedBallContDif
     exact (Real.contDiffAt_log.mpr (hpos y hy).ne').comp y hn.contDiffAt
   have hu : ∀ z ∈ closedBall (0 : ℂ) 1, ContDiffAt ℝ 2 (fun t => Real.log (detIdentity (X t))) z := by
     intro z hz
-    exact (differentiableOnEqExp (X z) (h0 z hz)).comp z ((hX z hz).restrictScalars.contDiffAt)
+    exact (argumentInProof_397 (X z) (h0 z hz)).comp z ((hX z hz).restrictScalars.contDiffAt)
   have hBallMembership_4 : ∀ z ∈ ball (0 : ℂ) 1, 0 ≤ fderivInProof (fun t => Real.log (detIdentity (X t))) z 1 := by
     intro z hz
     have hz' := ball_subset_closedBall hz
-    have h := hL.2.1 ℂ (Space N) (fun w => Real.log (detIdentity w)) X z 1 (differentiableOnEqExp (X z) (h0 z hz')) (hX z hz')
+    have h := hL.2.1 ℂ (Space N) (fun w => Real.log (detIdentity w)) X z 1 (argumentInProof_397 (X z) (h0 z hz')) (hX z hz')
     rw [show (fun t => Real.log (detIdentity (X t))) = (fun w => Real.log (detIdentity w)) ∘ X from rfl, h]
     have hg := ((fderivInProof_19 N 0).2 (X z) (h0 z hz')).2 (fderiv ℂ X z 1)
     rw [hg.1]

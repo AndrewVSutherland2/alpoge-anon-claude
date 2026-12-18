@@ -56,7 +56,7 @@ private theorem abcStatementBound_13 {F : Type} [Field F] [NumberField F] (y : F
 theorem abcStatementBound_9 {F : Type} [Field F] [NumberField F] (X : F) (hX : X ≠ -1) :
     2 * AbcStatement.ht X - 5 ≤ AbcStatement.ht (explicitBounds_57 X) ∧ AbcStatement.ht (explicitBounds_57 X) ≤ 2 * AbcStatement.ht X + 5 := by
   have hX1 : 1 + X ≠ 0 := fun h => hX (eq_neg_of_add_eq_zero_right h)
-  have differentiableOnEqExp : 7 * Real.log 2 < 5 := by linarith [Real.log_two_lt_d9]
+  have argumentInProof_397 : 7 * Real.log 2 < 5 := by linarith [Real.log_two_lt_d9]
   set Y := 2 * (1 + X)⁻¹ - 1 with hAlgebraMapEqAeval
   have hXY : 2 * (1 + Y)⁻¹ - 1 = X := by
     rw [hAlgebraMapEqAeval, add_sub_cancel]

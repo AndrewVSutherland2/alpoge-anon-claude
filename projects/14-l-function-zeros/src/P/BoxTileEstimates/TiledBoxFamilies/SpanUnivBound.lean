@@ -133,7 +133,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g S hi q J P s cS)
     linarith
   have hLogNonneg : ∀ α, 0 ≤ Real.log (q α) + Real.log (ST.D α) := fun α =>
     add_nonneg (Real.log_nonneg (by exact_mod_cast NeZero.one_le)) (Real.log_nonneg (by exact_mod_cast NeZero.one_le))
-  have differentiableOnEqExp : ∀ α, Real.log (q α) + Real.log (ST.D α) ≤ 2 * sc.T := fun α => by
+  have argumentInProof_397 : ∀ α, Real.log (q α) + Real.log (ST.D α) ≤ 2 * sc.T := fun α => by
     have a := Real.log_le_log (hNNRealIdentity α) (hAdjoinMembership_3 α)
     linarith [hq α]
   have hφ : ∀ α, dist (entropyFiltration w.A.toGaussianGeometry (pairVariables (fun ω => X'' ω α) (subringMvPolynomial_2 α)))
@@ -156,7 +156,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g S hi q J P s cS)
     have hcd := distLeLog_11 w.A.toGaussianGeometry (hXIdentity_5 α) (C α) (Y' α) (hCf α) (hXInProof_6 α) ((hτ α).trans hτ2)
       (cf α) (cg α) (hcf α) (hcg α)
     refine hcd.trans (mul_le_mul_of_nonneg_left
-      (unfoldSqrtLeSqrtLe_2 (by positivity) (hτ α) hτ2 (hLogNonneg α) (differentiableOnEqExp α)) (by norm_num))
+      (unfoldSqrtLeSqrtLe_2 (by positivity) (hτ α) hτ2 (hLogNonneg α) (argumentInProof_397 α)) (by norm_num))
   have hSpanUnivIdentity_3 : w.spanUniv_2 ST.labOfApply (fun α ω => X ω α) = w.spanUniv_2 J (fun α ω => X ω α) := by
     simp only [PairMemDomUpperData.spanUniv_2, ST.sumIdentity_23]
   have hSpanUnivIdentity_5 : w.spanUniv_6 J (fun _ => 1) (fun α ω => X ω α) = w.spanUniv_2 J (fun α ω => X ω α) := by
@@ -178,7 +178,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g S hi q J P s cS)
       rw [ST.hMulIdentity.2.2.2.2]
       simp only [Fintype.card_prod, ZMod.card, Nat.cast_mul] at a1
       rw [Real.log_mul (hCastPosIdentity α).ne' (hNNRealIdentity α).ne'] at a1
-      linarith [differentiableOnEqExp α]
+      linarith [argumentInProof_397 α]
     have := w.cardLeMatrix_3 ST.labOfApply (fun α ω => X ω α) hHyx_2 (subringMvPolynomial_2 α) hLoc hH
     rw [hSpanUnivIdentity_3, ST.hMulIdentity.2.2.2.2] at this
     linarith

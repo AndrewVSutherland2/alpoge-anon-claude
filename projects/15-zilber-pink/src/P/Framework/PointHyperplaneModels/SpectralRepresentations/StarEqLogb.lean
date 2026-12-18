@@ -63,8 +63,8 @@ private theorem limTendstoGt (γ : BoundedWeight) {A : ℕ → Set ℝ} (hA : �
   obtain ⟨C, hC⟩ := γ.2.2
   have hI := tendsto_integral_of_dominated_convergence (f := 0) (fun _ => (C : ℝ) ^ 2)
     (fun n => (((γ.on (hA n)).2.1.coe_nnreal_real.sub γ.2.1.coe_nnreal_real).pow_const
-      2).aestronglyMeasurable) (integrable_const _) (fun n => B.aevalMemAdjoin_2.mono fun μ hμ => ?_)
-    (B.aevalMemAdjoin_2.mono fun μ hμ => ?_)
+      2).aestronglyMeasurable) (integrable_const _) (fun n => B.ae_mem_Ico.mono fun μ hμ => ?_)
+    (B.ae_mem_Ico.mono fun μ hμ => ?_)
   · have hs := hI.sqrt
     simp only [Pi.zero_apply, integral_zero, Real.sqrt_zero] at hs
     exact ⟨tendsto_iff_dist_tendsto_zero.2 (hs.congr fun n =>
@@ -89,51 +89,51 @@ theorem limIcc (γ : BoundedWeight)
     (eventually_ge_atTop n.natAbs).mono fun N hN =>
       Set.mem_iUnion₂.2 ⟨n, Finset.mem_Icc.2 ⟨by omega, by omega⟩, hn⟩
   exact IsStarExtremal.ecInProof hM (fun N => measurableSetBiUnionGt hM B γ _ _) hl.1 hl.2
-theorem limIccStar (γ : BoundedWeight) : (B.ofWeight γ.primeLogbPrime).IsStarExtremal :=
-  limIcc hM B γ.primeLogbPrime fun _ => γ.powIdentity_121
+theorem limIccStar (γ : BoundedWeight) : (B.ofWeight γ.roundUp).IsStarExtremal :=
+  limIcc hM B γ.roundUp fun _ => γ.powIdentity_121
 theorem starEqSmul (γ : BoundedWeight) (s) :
-    (B.ofWeight γ).star 1 (onePointEmbedding p s) = (B.ofWeight ((γ.logbPrimeSmul.add γ.smulLogbPrime).smul 2)).pointFiltration s := by
+    (B.ofWeight γ).star 1 (onePointEmbedding p s) = (B.ofWeight ((γ.roundingExcess.add γ.roundingDeficit).smul 2)).pointFiltration s := by
   have le : ∀ {δ δ' : BoundedWeight} {c : ℝ≥0}, (∀ μ ∈ Set.Ico (1 : ℝ) p, δ.1 μ ≤ c * δ'.1 μ) →
       Le (B.ofWeight δ) (c • B.ofWeight δ') := fun {δ δ' c} h =>
-    (B.logbPrimeBoxCondition (γ' := δ'.smul c) h).congr (eqvInProof_2 _) (B.eqvInProof_26 fun _ _ => rfl)
-  rw [(B.boxCondition_5 (γ := γ.smulLogbPrime.smul 2) (γ' := γ.logbPrimeSmul.smul 2) (bsInProof_2 := (γ.logbPrimeSmul.add γ.smulLogbPrime).smul 2)
+    (B.ofWeight_le_ofWeight (γ' := δ'.smul c) h).congr (eqvInProof_2 _) (B.eqvInProof_26 fun _ _ => rfl)
+  rw [(B.boxCondition_5 (γ := γ.roundingDeficit.smul 2) (γ' := γ.roundingExcess.smul 2) (bsInProof_2 := (γ.roundingExcess.add γ.roundingDeficit).smul 2)
     fun _ _ => (mul_add _ _ _).trans (add_comm _ _)).setoidInProof s]
-  refine starEqSetoid hM (limIccStar hM B γ) (B.logbPrimeBoxCondition fun _ => γ.nNRealCoeLeCoeLe)
+  refine starEqSetoid hM (limIccStar hM B γ) (B.ofWeight_le_ofWeight fun _ => γ.nNRealCoeLeCoeLe)
     (le fun _ => γ.lamBound_12) (le fun _ => γ.mulLeAdd_12) (le fun μ _ => γ.mulLeAdd_20 μ)
     (B.topBoxCondition _ _) ?_ (boxCondition_2 (B.add _ _ _ fun _ => rfl) (B.smul _ γ _ fun _ => rfl)
       (eqvInProof_2 _) (eqvInProof_2 _))
-    (boxCondition_2 (B.boxCondition_5 (γ := γ.primeLogbPrime.smul 2) (γ' := γ.smulLogbPrime.smul 2)
-      (bsInProof_2 := (γ.smul ((p : ℝ≥0) + 1)).add (γ.logbPrimeSmul.smul 2)) fun _ => γ.evalEqUniv_2)
+    (boxCondition_2 (B.boxCondition_5 (γ := γ.roundUp.smul 2) (γ' := γ.roundingDeficit.smul 2)
+      (bsInProof_2 := (γ.smul ((p : ℝ≥0) + 1)).add (γ.roundingExcess.smul 2)) fun _ => γ.evalEqUniv_2)
       (B.smul _ _ _ fun _ => rfl) (eqvInProof_2 _) (eqvInProof_2 _)) s
   rw [B.pairing_ofWeight_eq_integral, ← integral_zero ℝ ℝ]
   refine integral_congr_ae (.of_forall fun μ => ?_)
-  change ((2 * γ.smulLogbPrime.1 μ : ℝ≥0) : ℝ) * ((2 * γ.logbPrimeSmul.1 μ : ℝ≥0) : ℝ) = 0
+  change ((2 * γ.roundingDeficit.1 μ : ℝ≥0) : ℝ) * ((2 * γ.roundingExcess.1 μ : ℝ≥0) : ℝ) = 0
   rw [← NNReal.coe_mul, mul_mul_mul_comm, γ.mulEqZero_15, mul_zero, NNReal.coe_zero]
-theorem powIdentity_49 (γ : BoundedWeight) : (B.ofWeight γ).S ^ 2 = γ.measureLogbPrime B.m := by
+theorem powIdentity_49 (γ : BoundedWeight) : (B.ofWeight γ).S ^ 2 = γ.roundingDeviationSq B.m := by
   rw [PointHyperplaneModel.S, show (OnePoint.infty : OnePoint K) = onePointEmbedding p OnePoint.infty by simp [onePointEmbedding],
-    starEqSmul hM B, setoidEqPow, ← tendstoGtAtTop_9, B.pairing_ofWeight_eq_integral, BoundedWeight.measureLogbPrime, ← integral_div]
+    starEqSmul hM B, setoidEqPow, ← tendstoGtAtTop_9, B.pairing_ofWeight_eq_integral, BoundedWeight.roundingDeviationSq, ← integral_div]
   refine B.integralIdentity_9 fun μ hμ => ?_
   dsimp only [BoundedWeight.smul, BoundedWeight.add]
   push_cast
   linear_combination 2 * γ.powEqLogbPrime_2 hμ
 private theorem sqEqSqValueNonneg_2 {γ δ : BoundedWeight} (hδ : (B.ofWeight δ).IsStarExtremal) (h : ∀ μ ∈ Set.Ico (1 : ℝ) p,
-    ((p + 1) * γ.1 μ / 2 - δ.1 μ : ℝ) ^ 2 = ((p + 1) * γ.1 μ / 2 - BoundedWeight.logbPrime_2 p (γ.1 μ) μ) ^ 2) :
+    ((p + 1) * γ.1 μ / 2 - δ.1 μ : ℝ) ^ 2 = ((p + 1) * γ.1 μ / 2 - BoundedWeight.roundUpToScaledPow p (γ.1 μ) μ) ^ 2) :
     ExpSymCondition (B.ofWeight γ) (B.ofWeight δ) := by
   refine ⟨B.topBoxCondition γ δ, hδ, (sq_eq_sq₀ (valueNonneg _) dist_nonneg).1 ?_⟩
-  have hx : γ.measureLogbPrime B.m = (∫ μ, ((p + 1) * γ.1 μ - 2 * δ.1 μ : ℝ) ^ 2 ∂B.m) / 2 := by
-    rw [BoundedWeight.measureLogbPrime, ← integral_div]
+  have hx : γ.roundingDeviationSq B.m = (∫ μ, ((p + 1) * γ.1 μ - 2 * δ.1 μ : ℝ) ^ 2 ∂B.m) / 2 := by
+    rw [BoundedWeight.roundingDeviationSq, ← integral_div]
     exact B.integralIdentity_9 fun μ hμ => by rw [← h μ hμ]; ring
   change (B.ofWeight γ).S ^ 2 = completionIdentity (B.ofWeight γ) (B.ofWeight δ) ^ 2
   rw [powIdentity_49 hM B, hx, B.constMul, completionIdentityEqPow (B.topBoxCondition γ δ), ← tendstoGtAtTop_9, ← tendstoGtAtTop_9]
   ring
-theorem unusedSectionVarsSubMembership (γ : BoundedWeight) : ExpSymCondition (B.ofWeight γ) (B.ofWeight γ.primeLogbPrime) :=
+theorem unusedSectionVarsSubMembership (γ : BoundedWeight) : ExpSymCondition (B.ofWeight γ) (B.ofWeight γ.roundUp) :=
   sqEqSqValueNonneg_2 hM B (limIccStar hM B γ) fun μ hμ => by rw [γ.logbPrimeIdentity_3 hμ]
 set_option linter.unusedSectionVars false in
-theorem subMembershipIdentity_10 (γ : BoundedWeight) (i) : radius (B.subMembership γ.logbPrimeSmul γ.smulLogbPrime i) ^ 2 = γ.measureLogbPrime B.m / 2 := by
-  rw [B.subMembershipEqIntegral, BoundedWeight.measureLogbPrime, ← integral_div]
+theorem subMembershipIdentity_10 (γ : BoundedWeight) (i) : radius (B.pointHyperplaneBoxSum γ.roundingExcess γ.roundingDeficit i) ^ 2 = γ.roundingDeviationSq B.m / 2 := by
+  rw [B.subMembershipEqIntegral, BoundedWeight.roundingDeviationSq, ← integral_div]
   exact B.integralIdentity_9 fun μ hμ => by rw [← γ.subEqLogbPrime hμ]; ring
 theorem constInProof_7 {l l' : ℝ≥0} (h0 : 0 < l) (h : l < l') (h' : l' < p * l) :
-    ExpSymCondition (B.ofWeight (BoundedWeight.const l).primeLogbPrime) (B.ofWeight (BoundedWeight.const l').primeLogbPrime) := by
+    ExpSymCondition (B.ofWeight (BoundedWeight.const l).roundUp) (B.ofWeight (BoundedWeight.const l').roundUp) := by
   refine sqEqSqValueNonneg_2 hM B (limIccStar hM B _) fun μ hμ => ?_
   have hμ0 : (0 : ℝ) < μ := one_pos.trans_le hμ.1
   have hl : (0 : ℝ) < l := h0
@@ -146,8 +146,8 @@ theorem starEqLogb (l : ℝ≥0) (hl : 0 < l) : radius (X.star l OnePoint.infty)
     ∫ μ, 2 * ((p + 1) * l / 2 - μ * (p : ℝ) ^ ⌈Real.logb p (l / μ)⌉) ^ 2 ∂B.m := by
   rw [starIdentity_9 hM X l, ← (B.constEqv l).star hM]
   change (B.ofWeight (BoundedWeight.const l)).S ^ 2 = _
-  rw [powIdentity_49 hM B, BoundedWeight.measureLogbPrime]
+  rw [powIdentity_49 hM B, BoundedWeight.roundingDeviationSq]
   exact integral_congr_ae (.of_forall fun μ => by
-    dsimp only [BoundedWeight.const]; rw [BoundedWeight.logbPrime_2, ite_eq_right (by exact_mod_cast hl.ne')])
+    dsimp only [BoundedWeight.const]; rw [BoundedWeight.roundUpToScaledPow, ite_eq_right (by exact_mod_cast hl.ne')])
 end SpectralRepresentation
 end ArithmeticProofFramework.ResidueGeometry

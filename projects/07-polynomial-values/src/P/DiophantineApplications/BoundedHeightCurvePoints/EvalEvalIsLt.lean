@@ -428,16 +428,16 @@ theorem natAbsLeG {J : ℝ} {m : ℤ} (h : |(m : ℝ)| ≤ exp J) : m.natAbs ≤
 def rootAck (n : ℕ) : ℕ := (2 * n + 8) * (6 * n + 4) + 2 * n + 5
 
 theorem valueLePow_2 {G G' : ℕ → ℕ} (hG : Lift G G') (n : ℕ) : G ((n + 3) ^ 2) * (2 * rootAck n) ≤ G' n := by
-  have g1 : n + 3 ≤ G^[3] n := hG.1.addLeMax 3 n
+  have g1 : n + 3 ≤ G^[3] n := hG.1.add_le_iterate 3 n
   have g2 : (n + 3) ^ 2 ≤ G^[4] n := by
     rw [sq]
-    exact hG.1.mulLeMax g1 g1
+    exact hG.1.mul_le_iterate_succ g1 g1
   have continuousLinearMapInProof : G ((n + 3) ^ 2) ≤ G^[5] n := hG.1.powBoundInProof_4 g2
-  have subgroupInProof_2 : n + 12 ≤ G^[12] n := hG.1.addLeMax 12 n
-  have decayLog : (n + 12) * (n + 12) ≤ G^[13] n := hG.1.mulLeMax subgroupInProof_2 subgroupInProof_2
-  have liftExistsNatGe : (n + 12) * (n + 12) * (n + 12) ≤ G^[14] n := hG.1.mulLeMax decayLog (hG.1.up subgroupInProof_2 (by norm_num))
+  have subgroupInProof_2 : n + 12 ≤ G^[12] n := hG.1.add_le_iterate 12 n
+  have decayLog : (n + 12) * (n + 12) ≤ G^[13] n := hG.1.mul_le_iterate_succ subgroupInProof_2 subgroupInProof_2
+  have liftExistsNatGe : (n + 12) * (n + 12) * (n + 12) ≤ G^[14] n := hG.1.mul_le_iterate_succ decayLog (hG.1.up subgroupInProof_2 (by norm_num))
   have impLieMem : 2 * rootAck n ≤ G^[14] n := le_trans (by unfold rootAck; nlinarith) liftExistsNatGe
-  have subDep_3 : G ((n + 3) ^ 2) * (2 * rootAck n) ≤ G^[15] n := hG.1.mulLeMax (hG.1.up continuousLinearMapInProof (by norm_num)) impLieMem
+  have subDep_3 : G ((n + 3) ^ 2) * (2 * rootAck n) ≤ G^[15] n := hG.1.mul_le_iterate_succ (hG.1.up continuousLinearMapInProof (by norm_num)) impLieMem
   exact hG.le subDep_3 (by norm_num)
 
 theorem cardLePow (n K : ℕ) (hK : 1 ≤ K) :

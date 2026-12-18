@@ -104,7 +104,7 @@ theorem labGt_5 (hl : ∀ r j, lab r = some j → i₀ ≤ j.1 ∧ j.1 < i₀ + 
     ∑ u : zMod T → elimInProof_2 Q B R X submoduleSubmonoidEnd lab_2 Jb submoduleInProof_38 → F, submoduleMembership_2 cd lab σ σ₁ R₀ R₁ (fun g => Sum.elim (x g) (u g)) *
         both submoduleInProof_93 (submoduleInProof_98 E) (fun g => matrixAckMembership e (Sum.elim (x g) (u g))) =
       ∑ κ : zMod T × Q → R → F, adjoinEqTop (∀ j, ∑ q, logLeFinrank lab (κ q) j ≤ σ) * ∏ q, V (κ q) fun i => x q.1 (q.2, i) := by
-  have finsuppStrictBound : ∀ (lab_2 : Type) [Fintype lab_2], submoduleInProof_132 E (0 : lab_2 × submoduleInProof_38 → F) = 1 := fun lab_2 _ => prod_eq_one fun _ _ => hE
+  have argumentInProof_399 : ∀ (lab_2 : Type) [Fintype lab_2], submoduleInProof_132 E (0 : lab_2 × submoduleInProof_38 → F) = 1 := fun lab_2 _ => prod_eq_one fun _ _ => hE
   simp only [bothEqElimInr, stepEqIio_2, sumEquivEquivGt (X := zMod T) (S := B) (Λ := Jb × submoduleInProof_38)]
   refine sum_congr rfl fun κ _ => ?_
   have hp : ∀ u : zMod T → _ → F, fractionRingAlgebraMap submoduleZMod_9 (fun g => Sum.elim (x g) (Sum.elim (fun l => κ (g, l.1) l.2) (u g)) :
@@ -116,7 +116,7 @@ theorem labGt_5 (hl : ∀ r j, lab r = some j → i₀ ≤ j.1 ∧ j.1 < i₀ + 
   swap
   · simp only [valueEqZero_9 hκ, zero_mul]
   congr 1
-  refine (inlGtEqElim (distBoundLeN hl hσ hκ) hcd R₀ R₁ (finsuppStrictBound lab_2) (finsuppStrictBound Jb) (elimExtend_2 e) _).trans (prod_congr rfl fun q _ => ?_)
+  refine (inlGtEqElim (distBoundLeN hl hσ hκ) hcd R₀ R₁ (argumentInProof_399 lab_2) (argumentInProof_399 Jb) (elimExtend_2 e) _).trans (prod_congr rfl fun q _ => ?_)
   split_ifs with a
   exacts [(h₀ _ a _).symm, (h₁ ..).symm]
 
@@ -158,14 +158,14 @@ theorem cardSubmoduleMembership {w x s₀ s₁ : ℕ} (hl : ∀ r j, lab r = som
   have c2 : submoduleInProof_14 (card Q * (3000 * (card R + (k + 1) * (T + 1 + 1)) + (10 * card (lab_2 × submoduleInProof_38) + 10 * s₀)))
       fun z : elimInr Q B R X submoduleSubmonoidEnd lab_2 Jb submoduleInProof_38 → F => ∏ q, adjoinEqTop (z (elimInr_13 q (.inl true)) = 1 ↔
         ¬ ValuationCondition σ₁ lab fun r => z (submoduleZMod_9 q (.inl r))) *
-        submoduleInProof_46 R₀ (z (elimInr_13 q (.inl true))) (fun i => z (submoduleZMod_9 q i)) fun i => z (elimInr_29 q i) := submoduleGtProd fun q => by
+        zeroIndicatorOrRec R₀ (z (elimInr_13 q (.inl true))) (fun i => z (submoduleZMod_9 q i)) fun i => z (elimInr_29 q i) := submoduleGtProd fun q => by
     have : Nonempty (elimInr Q B R X submoduleSubmonoidEnd lab_2 Jb submoduleInProof_38) := ⟨elimInr_13 q (.inl true)⟩
     have : card R ≤ card Q * card R := Nat.le_mul_of_pos_left _ (Fintype.card_pos_iff.2 ⟨q⟩)
     exact (submoduleGtValuationCondition hl (by rw [pow_succ]; omega) (fun _ => CompCondition.existsArithmeticAbelianHeights _) (CompCondition.existsArithmeticAbelianHeights _)).mul
       (submoduleGt_21 h₀ (CompCondition.existsArithmeticAbelianHeights _) (fun _ => CompCondition.existsArithmeticAbelianHeights _) fun _ => CompCondition.existsArithmeticAbelianHeights _)
   have c3Impl : submoduleInProof_14 (card B * (10 * s₁ + 10 * (card (R ⊕ X) + card (Jb × submoduleInProof_38))))
       fun z : elimInr Q B R X submoduleSubmonoidEnd lab_2 Jb submoduleInProof_38 → F => ∏ b,
-        submoduleInProof_175 R₁ (z (elimInr_63 b (.inl true))) (fun i => z (elimInr_38 b i)) fun i => z (elimInr_56 b i) := submoduleGtProd fun b => by
+        recOrZeroIndicator R₁ (z (elimInr_63 b (.inl true))) (fun i => z (elimInr_38 b i)) fun i => z (elimInr_56 b i) := submoduleGtProd fun b => by
     have : Nonempty (elimInr Q B R X submoduleSubmonoidEnd lab_2 Jb submoduleInProof_38) := ⟨elimInr_63 b (.inl true)⟩
     exact submoduleGt_32 h₁ (CompCondition.existsArithmeticAbelianHeights _) (fun _ => CompCondition.existsArithmeticAbelianHeights _) fun _ => CompCondition.existsArithmeticAbelianHeights _
   refine ((StarCastGtCondition.subringLinearMap (labGt_3 (σ := σ) hl hR (κ := fun (z : elimInr Q B R X submoduleSubmonoidEnd lab_2 Jb submoduleInProof_38 → F) q r => z (submoduleZMod_9 q (.inl r)))

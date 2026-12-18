@@ -113,7 +113,7 @@ theorem idealIdentity_7 (h : γ ∈ D.subMembership M) : StarCastGtCondition D (
 theorem subringIdentity_14 (β : memPts D.n) (h : γ ∈ D.subMembership M) (hy : y ∈ D.X) : AutomorphicForms.idealInProof D γ k (AutomorphicForms.idealInProof D β k f) y = AutomorphicForms.idealInProof D (β * γ) k f y := by
   rw [subringEqIdeal, subringEqIdeal, subringEqIdeal, idealIdentity_13 cn _ (idealIdentity_7 cn h) hy, idealIdentityIdentity_2]
 
-theorem invMemNonunitsIff (h : StarCastGtCondition D (idealIdentity ℝ γ)) : ArithmeticActionCondition_2 D.L D.y₀ γ :=
+theorem invMemNonunitsIff (h : StarCastGtCondition D (idealIdentity ℝ γ)) : IsAut D.L D.y₀ γ :=
   have mp : ∀ y : MatrixMvPolynomialCondition D.n ℤ, (ad D.L ℤ y).map (Int.castRingHom ℝ) = ad D.L ℝ fun i => y i := fun y =>
     Matrix.ext fun _ _ => by simp [ad, Matrix.sum_apply, -zsmul_eq_mul]
   ⟨fun x => Matrix.map_injective (f := Int.castRingHom ℝ) Int.cast_injective (Matrix.map_mul.trans ((congrArg _ (mp x)).trans

@@ -29,18 +29,18 @@ namespace Arithmetic.MilnorWood.TupleHeightInequality
 open NumberField Height Module Polynomial Arithmetic.V.EffectiveForm
 open CoversAndRothBounds
 
-theorem bBound_51 (G : ℕ → ℕ) (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem bBound_51 (G : ℕ → ℕ) (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-theorem powBoundInProof_959 (G : ℕ → ℕ) (hG : ValuationCondition G) (b : ℕ) : 2 ^ b ≤ G b :=
+theorem powBoundInProof_959 (G : ℕ → ℕ) (hG : IsGrowthFunction G) (b : ℕ) : 2 ^ b ≤ G b :=
   ((Nat.pow_le_pow_left (by omega) b).trans (Nat.pow_le_pow_right (by omega) (by omega))).trans
     (hG.2 b)
 
-theorem mulBoundInProof_413 (G : ℕ → ℕ) (hG : ValuationCondition G) (b : ℕ) : b * b ≤ G b := by
+theorem mulBoundInProof_413 (G : ℕ → ℕ) (hG : IsGrowthFunction G) (b : ℕ) : b * b ≤ G b := by
   have h1 : b * b ≤ (b + 2) ^ 2 := by rw [sq]; exact Nat.mul_le_mul (by omega) (by omega)
   exact (h1.trans (Nat.pow_le_pow_right (by omega) (by omega))).trans (hG.2 b)
 
-theorem addLePow_141 (G : ℕ → ℕ) (hG : ValuationCondition G) (g d : ℕ) (torsionPoints : d ≤ g) (hd : 3 ≤ d) :
+theorem addLePow_141 (G : ℕ → ℕ) (hG : IsGrowthFunction G) (g d : ℕ) (torsionPoints : d ≤ g) (hd : 3 ≤ d) :
     2 * d * (g + 1) ≤ G g ∧ (d + 2) ^ 3 * (6 * d) ≤ G g := by
   have h5 : (g + 2) ^ 5 ≤ G g :=
     (Nat.pow_le_pow_right (by omega) (by omega : 5 ≤ g + 2)).trans (hG.2 g)
@@ -93,15 +93,15 @@ theorem expIdentity_317 (hsize : SizeDepthCondition) (hsizeInProof_3 : MvPolynom
     (hsizeInProof_4 : NatDegreeDiscrCondition_3 d e BtImpl) : MvPolynomialIsHomogeneousCondition_31 d ε (BtImpl * expIdentity d ^ (6 * d)) := by
   intro G L hG hsq hL x y H hxy hV0 hH
   set V := MvPolynomial.eval ![x, y] G with hVdef
-  obtain ⟨f, t, ht, rEqZero, hfd, hD0, hfsImpl, hfG⟩ := hsizeInProof_3 d G L hG hsq hL
+  obtain ⟨f, t, ht, argumentInProof_438, hfd, hD0, hfsImpl, hfG⟩ := hsizeInProof_3 d G L hG hsq hL
   have hcop : IsCoprime x (y - t * x) := by
     have := hxy.add_mul_left_right (-(t : ℤ))
     convert this using 1
     ring
   have hfVImpl : V = MvPolynomial.eval ![x, y - t * x] (f.homogenize d) := (hfG x y).symm
   have hT := hsizeInProof_4 f hfd hD0 x (y - t * x) V hcop hfVImpl hV0
-  obtain ⟨hDb, -, -, hVbImpl⟩ := hsize d f rEqZero hfd
-  have hS1 : 1 ≤ size f := oneLeSize f rEqZero
+  obtain ⟨hDb, -, -, hVbImpl⟩ := hsize d f argumentInProof_438 hfd
+  have hS1 : 1 ≤ size f := oneLeSize f argumentInProof_438
   set c := expIdentity d with hc
   clear_value c
   set S := size f

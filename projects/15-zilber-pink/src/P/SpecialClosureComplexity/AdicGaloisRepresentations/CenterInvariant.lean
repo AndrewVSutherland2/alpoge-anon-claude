@@ -125,7 +125,7 @@ theorem centerInvariant (m : s ∈ S ⊓ T) (h : ∀ i, e *ᵥ R.z i = R.z i →
       · rw [q, mulVec_zero]
   exact σ.aEqZero_2 m.1 (σ.mapsToIdentity s fun a p => valueEqZero_82 (by rw [← valuationLtOne_3.zModIff.1 p, mulVec_mulVec, this, zero_mulVec]))
 theorem matrixFactorial_2 {d : ℕ} (h : ∀ t ∈ S ⊓ T, MatrixPrimeCondition_3 v d (adjoin ℂ {ad L ℂ t})) :
-    matrixInProof_25 v 1 ((((n.factorial * (n * (n * n) + 1) ^ n).factorial * (isKillingDistinct L ℤ).det.natAbs * d ^ 2 : ℕ) : ℂ) • e) := by
+    matrixInProof_25 v 1 ((((n.factorial * (n * (n * n) + 1) ^ n).factorial * (killingMatrix L ℤ).det.natAbs * d ^ 2 : ℕ) : ℂ) • e) := by
   classical
   obtain ⟨s, m, ρ, r1, r2, addBound, zMod_4⟩ := matrixZMod R σ valuationLtOne_3 z
   obtain ⟨κ, a, a1, a2, a3⟩ := exists_linearIndependent' ℂ fun i : {i // e *ᵥ R.z i = R.z i} => R.c i
@@ -133,32 +133,32 @@ theorem matrixFactorial_2 {d : ℕ} (h : ∀ t ∈ S ⊓ T, MatrixPrimeCondition
   have cs : ∀ p, R.c (a p) ∈ S ⊓ T := fun p => ⟨valuationLtOne_3.zModIff.2 (valuationSubringEq R valuationLtOne_3.1 (homogeneousComponentEqBind σ valuationLtOne_3) (mulIdentity_860 R σ valuationLtOne_3 z) (a p).2), tMembership_8 R _⟩
   obtain ⟨G, g⟩ : ∃ G : Matrix κ κ ℤ, ∀ p q, G p q = ∑ j, R.A (a p) j * R.A (a q) j := ⟨of _, fun _ _ => rfl⟩
   obtain ⟨H, h1, h2⟩ : ∃ H : Matrix κ (Fin n) ℂ, (∀ u, Hᵀ *ᵥ u = ∑ p, u p • R.c (a p)) ∧
-      ∀ x p, ((H * isKillingDistinct L ℂ) *ᵥ x) p = lamNeZero_2 L (R.c (a p)) x := ⟨of fun p => R.c (a p), fun u => funext fun l => by
+      ∀ x p, ((H * killingMatrix L ℂ) *ᵥ x) p = lamNeZero_2 L (R.c (a p)) x := ⟨of fun p => R.c (a p), fun u => funext fun l => by
     simp [mulVec, dotProduct, mul_comm], fun x p => congrFun (mulVec_mulVec x _ _).symm p⟩
-  have h3 : ∀ u, (H * isKillingDistinct L ℂ) *ᵥ Hᵀ *ᵥ u = (Int.castRingHom ℂ).mapMatrix G *ᵥ u := fun u => funext fun p => by
+  have h3 : ∀ u, (H * killingMatrix L ℂ) *ᵥ Hᵀ *ᵥ u = (Int.castRingHom ℂ).mapMatrix G *ᵥ u := fun u => funext fun p => by
     simp only [h2, h1, lamNeZero_2, mulVec_sum, mulVec_smul, dotProduct_sum, dotProduct_smul, sumIdentity_569 R (cs _).2 (cs _).2, subEqIffEqAddEq_3]
     simp [mulVec, dotProduct, g, mul_comm]
   have h4 : ∀ u, Hᵀ *ᵥ u ∈ S ⊓ T := fun u => h1 u ▸ sum_mem fun p _ => Submodule.smul_mem _ _ (cs p)
-  have k : ∀ w ∈ S ⊓ T, (H * isKillingDistinct L ℂ) *ᵥ w = 0 → w = 0 := fun w p q => centerInvariant R σ valuationLtOne_3 z p fun i o =>
+  have k : ∀ w ∈ S ⊓ T, (H * killingMatrix L ℂ) *ᵥ w = 0 → w = 0 := fun w p q => centerInvariant R σ valuationLtOne_3 z p fun i o =>
     (Submodule.span_le (p := LinearMap.ker ((subalgebraInProof_15 L).flip w))).2 (Set.range_subset_iff.2 fun l => (h2 w l).symm.trans (congrFun q l))
       (a2.ge (Submodule.subset_span ⟨⟨i, o⟩, rfl⟩))
   have g0Impl : G.det ≠ 0 := fun q => by
     obtain ⟨u, u0, u1⟩ := exists_mulVec_eq_zero_iff.2 (((Int.castRingHom ℂ).map_det G).symm.trans (by rw [q, map_zero]))
     exact u0 (funext (Fintype.linearIndependent_iff.1 a3 u ((h1 u).symm.trans (k _ (h4 u) ((h3 u).trans u1)))))
-  have id : (G.det : ℂ) • e = (G.det : ℂ) • ρ + Hᵀ * ((Int.castRingHom ℂ).mapMatrix G.adjugate * (H * isKillingDistinct L ℂ)) := aEqB_20 R (fun t p => by
+  have id : (G.det : ℂ) • e = (G.det : ℂ) • ρ + Hᵀ * ((Int.castRingHom ℂ).mapMatrix G.adjugate * (H * killingMatrix L ℂ)) := aEqB_20 R (fun t p => by
     rw [add_mulVec, smul_mulVec, smul_mulVec, addBound t p, smul_zero, zero_add, ← mulVec_mulVec, ← sub_eq_zero]
     refine k _ (sub_mem (Submodule.smul_mem _ _ ⟨valuationLtOne_3.le t, tMembership_5 R (mulIdentity_860 R σ valuationLtOne_3 z) p⟩) (h4 _)) ?_
     rw [mulVec_sub, h3, mulVec_mulVec, ← Matrix.mul_assoc, ← map_mul, mul_adjugate, map_zsmul, map_one, ← Int.cast_smul_eq_zsmul ℂ,
       Matrix.smul_mul, Matrix.one_mul, smul_mulVec, mulVec_smul, sub_eq_zero]
     exact congrArg _ (funext fun q => by rw [h2, h2, ← valuationLtOne_3.2.1, valuationLtOne_3.zModIff.1 (cs q).1])) fun j => by
-      rw [add_mulVec, smul_mulVec, smul_mulVec, zMod_4, ← mulVec_mulVec, ← mulVec_mulVec, show (H * isKillingDistinct L ℂ) *ᵥ R.z j = 0 from
+      rw [add_mulVec, smul_mulVec, smul_mulVec, zMod_4, ← mulVec_mulVec, ← mulVec_mulVec, show (H * killingMatrix L ℂ) *ᵥ R.z j = 0 from
         funext fun q => (h2 _ q).trans (mul_left_cancel₀ two_ne_zero (by
           rw [← subEqIffEqAddEq R j, ← smul_eq_mul, lamNeZero_2, ← dotProduct_smul, ← mulVec_smul, ← ((R.mulEqDiagonal_2 _ (tMembership_8 R j)).2 j).1, ← neg_inj,
             ← vecMulTransposeDotProductMulVecEq, (R.mulEqDiagonal_2 _ (tMembership_8 R j)).1 _ (cs q).2]
           simp)), mulVec_zero, mulVec_zero, add_zero]
-  have y : matrixInProof_25 v 1 ((d : ℂ) • (H * isKillingDistinct L ℂ)) := fun p l => by
+  have y : matrixInProof_25 v 1 ((d : ℂ) • (H * killingMatrix L ℂ)) := fun p l => by
     simpa [← h2] using arithmeticActionIdentity_3 R (h _ (cs p)) l
-  obtain ⟨q, hq⟩ : G.det * (isKillingDistinct L ℤ).det ∣ ((n.factorial * (n * (n * n) + 1) ^ n).factorial * (isKillingDistinct L ℤ).det.natAbs : ℕ) := by
+  obtain ⟨q, hq⟩ : G.det * (killingMatrix L ℤ).det ∣ ((n.factorial * (n * (n * n) + 1) ^ n).factorial * (killingMatrix L ℤ).det.natAbs : ℕ) := by
     rw [Nat.cast_mul]
     refine mul_dvd_mul (Int.natAbs_dvd.1 (Int.natCast_dvd_natCast.2 (Nat.dvd_factorial (Int.natAbs_pos.2 g0Impl) ?_)))
       (Int.dvd_natAbs.2 dvd_rfl)
@@ -171,12 +171,12 @@ theorem matrixFactorial_2 {d : ℕ} (h : ∀ t ∈ S ⊓ T, MatrixPrimeCondition
       exact_mod_cast (Nat.mul_le_mul_right _ (natAbsLeSubgroup R)).trans (Nat.le_succ _)
     rw [AbsoluteValue.abs_apply, ← Int.natCast_natAbs, nsmul_eq_mul] at this
     exact le_trans (by exact_mod_cast this) (Nat.mul_le_mul (Nat.factorial_le c) (Nat.pow_le_pow_right (Nat.succ_pos _) c))
-  have u : (Int.castRingHom ℂ).mapMatrix (isKillingDistinct L ℤ).adjugate * (H * isKillingDistinct L ℂ)ᵀ = ((isKillingDistinct L ℤ).det : ℂ) • Hᵀ := by
-    rw [transpose_mul, show (isKillingDistinct L ℂ)ᵀ = (Int.castRingHom ℂ).mapMatrix (isKillingDistinct L ℤ) from mvPolynomialIdentity_4 fun a b => by
+  have u : (Int.castRingHom ℂ).mapMatrix (killingMatrix L ℤ).adjugate * (H * killingMatrix L ℂ)ᵀ = ((killingMatrix L ℤ).det : ℂ) • Hᵀ := by
+    rw [transpose_mul, show (killingMatrix L ℂ)ᵀ = (Int.castRingHom ℂ).mapMatrix (killingMatrix L ℤ) from mvPolynomialIdentity_4 fun a b => by
       rw [mulVec_transpose, dotProduct_comm, ← dotProduct_mulVec, traceIdentityTraceMulCommEq]; rfl, ← Matrix.mul_assoc, ← map_mul, adjugate_mul,
       map_zsmul, map_one, ← Int.cast_smul_eq_zsmul ℂ, Matrix.smul_mul, Matrix.one_mul]
-  convert mvPolynomialInProof_15 ((mvPolynomialInProof_15 (h s m ρ r1 r2) (G.det * (isKillingDistinct L ℤ).det * d)).add (valGt (valGt (A := (Int.castRingHom ℂ).mapMatrix (isKillingDistinct L ℤ).adjugate)
-    (B := ((d : ℂ) • (H * isKillingDistinct L ℂ))ᵀ) (fun _ _ => existsEqNegOfNatSmul _) fun i j => y j i) (valGt (A := (Int.castRingHom ℂ).mapMatrix G.adjugate)
+  convert mvPolynomialInProof_15 ((mvPolynomialInProof_15 (h s m ρ r1 r2) (G.det * (killingMatrix L ℤ).det * d)).add (valGt (valGt (A := (Int.castRingHom ℂ).mapMatrix (killingMatrix L ℤ).adjugate)
+    (B := ((d : ℂ) • (H * killingMatrix L ℂ))ᵀ) (fun _ _ => existsEqNegOfNatSmul _) fun i j => y j i) (valGt (A := (Int.castRingHom ℂ).mapMatrix G.adjugate)
       (fun _ _ => existsEqNegOfNatSmul _) y))) q using 1
   rw [Nat.cast_mul, ← Int.cast_natCast, hq, transpose_smul, Matrix.mul_smul, u, Matrix.mul_smul, Matrix.mul_smul, Matrix.smul_mul,
     Matrix.smul_mul, ← sub_eq_iff_eq_add'.2 id]
@@ -185,8 +185,8 @@ theorem matrixFactorial_2 {d : ℕ} (h : ∀ t ∈ S ⊓ T, MatrixPrimeCondition
 end
 
 theorem continuousLinearMapProj (dimInProof_2 : F.LieValuationPrimesCondition) : MatrixContainsSpecialLinearCondition := by
-  refine fun D => ⟨(D.n.factorial * (D.n * (D.n * D.n) + 1) ^ D.n).factorial * (isKillingDistinct D.L ℤ).det.natAbs, mul_pos (Nat.factorial_pos _)
-    (Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem ((Int.cast_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [z, Int.cast_zero]))),
+  refine fun D => ⟨(D.n.factorial * (D.n * (D.n * D.n) + 1) ^ D.n).factorial * (killingMatrix D.L ℤ).det.natAbs, mul_pos (Nat.factorial_pos _)
+    (Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem ((Int.cast_det (killingMatrix D.L ℤ)).symm.trans (by rw [z, Int.cast_zero]))),
     fun U y a v d N P tiImpl matrixInProof_6 coeffIffRange id p => ?_⟩
   obtain ⟨z1Impl, z2Impl⟩ := replaceMatrix dimInProof_2 D U y a tiImpl matrixInProof_6 coeffIffRange
   have σ := endIsSemisimpleOfSquarefreeAevalEq tiImpl.1 ((dimInProof_2 D _ y).2 tiImpl).2.1.ge
@@ -196,7 +196,7 @@ theorem continuousLinearMapProj (dimInProof_2 : F.LieValuationPrimesCondition) :
   have k := matrixFactorial_2 R σ valuationLtOne_3 (fun b h => sup_le_sup inf_le_left integralBoundIffColIdentity.le (z2Impl b fun s m => h s ⟨m.1, t2 (normalizerIffMul.2 fun t q =>
     Set.mem_of_eq_of_mem (z1Impl t (t1 t q).1 s m) T.zero_mem)⟩)) fun t m π q => id π (Algebra.adjoin_le
       (Set.singleton_subset_iff.2 (coeffIffRange.2.2 t m.1 (t1 t m.2).1)) q)
-  have q : ∀ a b, lamNeZero_2 D.L (linearMapCompLeft _ a) (linearMapCompLeft _ b) = (a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b : ℚ) := fun a b => by simp [linearMapCompLeft, isKillingDistinct, mulVec, dotProduct]
+  have q : ∀ a b, lamNeZero_2 D.L (linearMapCompLeft _ a) (linearMapCompLeft _ b) = (a ⬝ᵥ killingMatrix D.L ℚ *ᵥ b : ℚ) := fun a b => by simp [linearMapCompLeft, killingMatrix, mulVec, dotProduct]
   have : P.map (Int.cast : ℤ → ℂ) = (N : ℂ) • e := Matrix.ext fun i j => by
     obtain ⟨p1, p2⟩ := p.2 (Pi.single j 1)
     have := σ.aEqZero_2 (sub_mem (Submodule.smul_mem _ (N : ℂ) (valuationLtOne_3.le (linearMapCompLeft _ (zeroLocusGt (Pi.single j 1))))) (qParamIff p1))
@@ -211,9 +211,9 @@ theorem traceLeCard (B : FlipCondition n ℂ) (ψ : ℂ → ℂ) (h : ∀ μ, ψ
   obtain ⟨M, m, a⟩ := existsAdjoinCast B ψ
   have c := (commute_of_mem_adjoin_self m).symm
   obtain ⟨k, hk⟩ := aevalEqZero_9 (A := M - M ^ 2) fun μ t => by
-    obtain ⟨w, finsuppStrictBound, p, χ, q⟩ := vDistinct_2 (c.sub_left (c.pow_left 2)) t
+    obtain ⟨w, argumentInProof_399, p, χ, q⟩ := vDistinct_2 (c.sub_left (c.pow_left 2)) t
     rw [sub_mulVec, pow_two, ← mulVec_mulVec, a χ w q, mulVec_smul, a χ w q] at p
-    rcases h χ with r | r <;> simpa [r, finsuppStrictBound] using p.symm
+    rcases h χ with r | r <;> simpa [r, argumentInProof_399] using p.symm
   refine ⟨_, nMemAdjoin m (Polynomial.aeval_mem_adjoin_singleton ℂ (p := 1 - (1 - .X ^ (k + 1)) ^ (k + 1)) M), ?_, fun μ w q =>
     (polynomialIdentity_3 M _ _ w (a μ w q)).trans (by rcases h μ with r | r <;> simp [r])⟩
   simp only [map_sub, map_pow, map_one, Polynomial.aeval_X]

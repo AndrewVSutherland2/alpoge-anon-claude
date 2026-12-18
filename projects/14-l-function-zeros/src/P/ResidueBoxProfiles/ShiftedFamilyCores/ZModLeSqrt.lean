@@ -28,7 +28,7 @@ theorem zModLeSqrt {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamil
     (hst : ∀ α, MeasurableCondition sc.n (g α)) (hg : ∀ α m μ, g α m μ ≤ 1)
     (hQ : ∀ α β, 3 ^ r * (r + 1) * (Q' β : ℝ) * sc.T ^ 10 ≤ Q α)
     (hQ' : ∀ α, 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' α)
-    (differentiableOnEqExp : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
+    (argumentInProof_397 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
     (X : MixedSampleSpace → ∀ α, ZMod (Q' α)) (A₁ A₂ : MixedSampleSpace → ∀ α, ZMod (Q α)) (h₁ : IsUniformLocal (pairVariables X A₁))
     (h₂ : IsUniformLocal (pairVariables X A₂)) {I I₁ : Finset MixedAlphabetIndex} (hd : Disjoint I I₁)
@@ -38,11 +38,11 @@ theorem zModLeSqrt {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamil
         (∀ α, eventProbability (fun o => E o α ≠ submoduleInProof_2 _ (fun o' => ((X o' α).val : ℤ)) o) ≤ sc.τ / sc.T) →
         dist (zModLift v ρ₀ (famZMod_11 ρ₀ J) (pairVariables X A₁)) (zModLift v ρ₀ (famZMod_11 ρ₀ J) (pairVariables X A₂)) ≤
           Real.sqrt 2 * radius (coreInProof_27 (w := w) P ρ₀ A₁) + 4 * ResidueFamilyEstimates.oneInProof sc 3 := by
-  have hP1 := RpowSubLeMulInvIffTheory.zModBound_21 hscImpl v hvImpl ρ₀ hρ J hst hg hQ hQ' differentiableOnEqExp hnm X A₁ h₁
-  have hP2 := RpowSubLeMulInvIffTheory.zModBound_21 hscImpl v hvImpl ρ₀ hρ J hst hg hQ hQ' differentiableOnEqExp hnm X A₂ h₂
+  have hP1 := RpowSubLeMulInvIffTheory.zModBound_21 hscImpl v hvImpl ρ₀ hρ J hst hg hQ hQ' argumentInProof_397 hnm X A₁ h₁
+  have hP2 := RpowSubLeMulInvIffTheory.zModBound_21 hscImpl v hvImpl ρ₀ hρ J hst hg hQ hQ' argumentInProof_397 hnm X A₂ h₂
   have hT := DivLeDivIffNeZeroTheory.distGt_10 hscImpl
-    (DivLeDivIffNeZeroTheory.coefficientNormLtOfLtOfLe hscImpl v ρ₀ hρ J differentiableOnEqExp hnm X A₁ h₁)
-    (DivLeDivIffNeZeroTheory.coefficientNormLtOfLtOfLe hscImpl v ρ₀ hρ J differentiableOnEqExp hnm X A₂ h₂)
+    (DivLeDivIffNeZeroTheory.coefficientNormLtOfLtOfLe hscImpl v ρ₀ hρ J argumentInProof_397 hnm X A₁ h₁)
+    (DivLeDivIffNeZeroTheory.coefficientNormLtOfLtOfLe hscImpl v ρ₀ hρ J argumentInProof_397 hnm X A₂ h₂)
   have hSmoothHypersurfacesEqIdx : ResidueFamilyEstimates.oneInProof sc 5 / 8 + ResidueFamilyEstimates.oneInProof sc 5 / 8 + ResidueFamilyEstimates.oneInProof sc 5 / 4 ≤ ResidueFamilyEstimates.oneInProof sc 5 / 2 := by linarith
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω hP1 hP2) hT) hSmoothHypersurfacesEqIdx ?_
   rintro P - ⟨⟨h1, h2⟩, h3⟩ E hE hEX

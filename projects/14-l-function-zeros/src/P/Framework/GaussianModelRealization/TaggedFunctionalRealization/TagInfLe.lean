@@ -128,7 +128,7 @@ end Auxiliary
 def tagInProof_5 (C : Type) (c : ℝ) : Tag C →o Tag C :=
   ⟨Tag.up c, fun _ _ h => ⟨h.1, add_le_add_left h.2 c⟩⟩
 
-theorem tagNegAddEq {C : Type} (c : ℝ) (t : Tag C) : (t.up c).existsCharZeroIsAlgClosed = t.existsCharZeroIsAlgClosed.up (-c) :=
+theorem tagNegAddEq {C : Type} (c : ℝ) (t : Tag C) : (t.up c).neg = t.neg.up (-c) :=
   Tag.ext rfl (neg_add _ _)
 
 variable {C R : Type} {r : CardMonoCondition C R} (h : r.LocSubmoduleCondition_2) (ρ : PreorderSubMonotoneTagData r) {ι κ : Type} [Fintype ι]

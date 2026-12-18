@@ -170,8 +170,8 @@ private lemma logHbound [TopologicalSpace X] (orderInProof_5 : TopologicalSpaceS
     simp only [hρ, mul_pow, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← pow_mul, hw]
   have hValuePos_35 : ‖T.J x‖ ^ 2 ≤ Real.exp (κ x + hfholInProof_5) * ‖divNatInProof a isOfFinOrderInProof_8‖ ^ 2 := by
     have hpos : 0 < ‖T.J x / divNatInProof a isOfFinOrderInProof_8‖ ^ 2 := by positivity
-    have differentiableOnEqExp : Real.log (‖T.J x / divNatInProof a isOfFinOrderInProof_8‖ ^ 2) ≤ κ x + hfholInProof_5 := by linarith [(abs_le.1 hκ).1]
-    have h := (Real.log_le_iff_le_exp hpos).1 differentiableOnEqExp
+    have argumentInProof_397 : Real.log (‖T.J x / divNatInProof a isOfFinOrderInProof_8‖ ^ 2) ≤ κ x + hfholInProof_5 := by linarith [(abs_le.1 hκ).1]
+    have h := (Real.log_le_iff_le_exp hpos).1 argumentInProof_397
     rw [norm_div, div_pow, div_le_iff₀ (by positivity)] at h
     exact h
   have hW : 0 < ‖divNatInProof a isOfFinOrderInProof_8‖ ^ 2 := by positivity

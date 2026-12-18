@@ -174,7 +174,7 @@ private theorem aevalNeZero_36 {σ F : Type} [IsEmpty σ] [CommRing F] [CharZero
   exact hH ((isEmptyAlgEquiv ℤ σ).injective (h3.trans (map_zero _).symm))
 
 private theorem sizeBound {ι F : Type} [Fintype ι] [DecidableEq ι] [Field F] [CharZero F] {G : ℕ → ℕ}
-    (hG : ValuationCondition G) (x : ι → F) (left : ι → Prop) (Q : ℕ → Prop) (hQ : ∀ b b', b ≤ b' → Q b → Q b') (s : ℕ)
+    (hG : IsGrowthFunction G) (x : ι → F) (left : ι → Prop) (Q : ℕ → Prop) (hQ : ∀ b b', b ≤ b' → Q b → Q b') (s : ℕ)
     (step : ∀ s', s ≤ s' → ∀ (T : Finset ι) (ρ : ι → MvPolynomial ι ℤ), (∀ t ∈ T, left t) →
       (∀ i, Bounded s' (ρ i)) → AevalPderivCondition T ρ x → Exceptional (G s') (fun t : T => x t) ∨ Q (G s')) :
     ∀ (k : ℕ) (T : Finset ι) (ρ : ι → MvPolynomial ι ℤ) (b : ℕ), (∀ t ∈ T, left t) → T.card ≤ k → s ≤ b →
@@ -194,13 +194,13 @@ private theorem sizeBound {ι F : Type} [Fintype ι] [DecidableEq ι] [Field F] 
     · have hmapImpl : map (algebraMap ℤ F) H ≠ 0 := fun h =>
         hH0 (MvPolynomial.map_injective _ (algebraMap ℤ F).injective_int (h.trans (map_zero _).symm))
       obtain ⟨ℓ, j, hℓ, hx'⟩ := Arithmetic.V.EffectiveForm.PrimeCharPCondition.aevalEqRange ι ℤ F T ρ x H hx hmapImpl hH
-      have hb' : b ≤ G^[99] b := hG.bLePow 99 b
+      have hb' : b ≤ G^[99] b := hG.le_iterate 99 b
       have hnew : Bounded (G^[99] b) (rename Subtype.val (ℓ.foldr (fun i P => pderiv i P) H)) := by
         refine boundedDegreeRename _ (boundedDegree ?_ (foldrLeBoundedDegree boundedDegree_138 ℓ))
         have h1 : G b ≤ G^[1] b := le_rfl
         have h2 : 2 ^ ℓ.length ≤ G^[2] b :=
           (Nat.pow_le_pow_right two_pos (hℓ.trans boundedDegree_138.1)).trans (hG.powLeExp h1)
-        exact (hG.mulLeMax h2 (hG.up h1 (by norm_num))).trans (hG.powLeSize (by norm_num) le_rfl)
+        exact (hG.mul_le_iterate_succ h2 (hG.up h1 (by norm_num))).trans (hG.iterate_mono (by norm_num) le_rfl)
       have := ih (T.erase j) _ (G^[99] b) (fun t ht => hl t (Finset.mem_of_mem_erase ht))
         (by rw [Finset.card_erase_of_mem j.2]; omega) (hb.trans hb')
         (fun i => by
@@ -210,7 +210,7 @@ private theorem sizeBound {ι F : Type} [Fintype ι] [DecidableEq ι] [Field F] 
       rwa [Function.iterate_succ_apply]
     · refine hQ _ _ (hG.1 ?_) hQb
       rw [← Function.iterate_mul]
-      exact hG.bLePow _ b
+      exact hG.le_iterate _ b
 
 public theorem hstepHgood : PairConditionCondition := by
   intro G G' hJImpl hstepImpl s g n b 𝒞 𝓗 L L' _ _ _ _ _ y x a₀ E₀ heightLeFinrank hframesInProof hbnImpl hcol hgood
@@ -229,17 +229,17 @@ public theorem hstepHgood : PairConditionCondition := by
     (Nat.le_add_left _ _) (fun i => boundedDegree (Nat.le_add_right _ _) (hρ i)) hx
   refine hQ _ _ ?_ key
   have h0 : 2 ^ s * (3 * s + 1) + s ≤ G^[99] s := by
-    have a3 : s + 3 ≤ G^[3] s := hG.addLeMax 3 s
+    have a3 : s + 3 ≤ G^[3] s := hG.add_le_iterate 3 s
     have t3Impl : 3 ≤ G^[3] s := by omega
-    have modelInProof : 3 * (s + 3) ≤ G^[4] s := hG.mulLeMax t3Impl a3
+    have modelInProof : 3 * (s + 3) ≤ G^[4] s := hG.mul_le_iterate_succ t3Impl a3
     have p1 : 2 ^ s ≤ G^[1] s := hG.powLeExp (i := 0) le_rfl
     have primrecGt : 2 ^ s * (3 * s + 1) ≤ G^[5] s :=
       (Nat.mul_le_mul_left _ (by omega : 3 * s + 1 ≤ 3 * (s + 3))).trans
-        (hG.mulLeMax (hG.up p1 (by norm_num)) modelInProof)
-    exact hG.up (hG.add_memInProof primrecGt (hG.bLePow 5 s)) (by norm_num)
+        (hG.mul_le_iterate_succ (hG.up p1 (by norm_num)) modelInProof)
+    exact hG.up (hG.add_le_iterate_succ primrecGt (hG.le_iterate 5 s)) (by norm_num)
   have hrec := hG.powLeEffectiveForm (b := s) (n := Fintype.card (𝒞.θ ⊕ 𝒞.η))
-    (x := fun j => (G^[99])^[j] (2 ^ s * (3 * s + 1) + s)) (hcard.trans (hG.bLePow 97 s)) h0
+    (x := fun j => (G^[99])^[j] (2 ^ s * (3 * s + 1) + s)) (hcard.trans (hG.le_iterate 97 s)) h0
     (fun j _ => (Function.iterate_succ_apply' _ _ _).le)
-  exact (hG.powLeSize (i := 1) (j := 99) (by norm_num) le_rfl).trans (hrec.trans (hJImpl.2 s))
+  exact (hG.iterate_mono (i := 1) (j := 99) (by norm_num) le_rfl).trans (hrec.trans (hJImpl.2 s))
 
 end Arithmetic.AbelianHeights.ThetaNullHeight

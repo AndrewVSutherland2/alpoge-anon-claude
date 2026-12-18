@@ -8,7 +8,7 @@ open Complex Filter Topology Metric Asymptotics Bornology
 
 def E (u : ℂ) : ℂ := exp (4 * I * u)
 
-theorem valueEqZero_187 (u : ℂ) : E u ≠ 0 := exp_ne_zero _
+theorem E_ne_zero (u : ℂ) : E u ≠ 0 := exp_ne_zero _
 
 theorem expIdentity_94 (u : ℂ) : ‖E u‖⁻¹ = Real.exp (4 * u.im) := by
   rw [E, norm_exp, ← Real.exp_neg]
@@ -54,8 +54,8 @@ theorem lamGtAdd_3 (h : MvPolynomial d ℂ) (w z : d → ℂ) (G : ℂ → ℂ) 
       MvPolynomial.eval (w + G s • z) h ≠ 0 ∧ ‖MvPolynomial.eval (w + G s • z) h‖⁻¹ ≤ c * ‖s‖⁻¹ ^ n) :
     lamInProof h fun u => w + G (E u) • z := by
   refine ⟨fun u _ => analyticAt_const.add ((hG.analyticAt u).smul analyticAt_const),
-    fun u hu => (hb _ (valueEqZero_187 u) (normLtOne_31 hu)).2.1, ‖w‖ + |c| * ‖z‖ + |c| + 4 * n, fun u hu => ?_⟩
-  obtain ⟨h1, -, h2⟩ := hb _ (valueEqZero_187 u) (normLtOne_31 hu)
+    fun u hu => (hb _ (E_ne_zero u) (normLtOne_31 hu)).2.1, ‖w‖ + |c| * ‖z‖ + |c| + 4 * n, fun u hu => ?_⟩
+  obtain ⟨h1, -, h2⟩ := hb _ (E_ne_zero u) (normLtOne_31 hu)
   have hu0 : 0 < u.im := hu
   have a1 := norm_nonneg w
   have a2 : 0 ≤ |c| * ‖z‖ := by positivity
@@ -118,7 +118,7 @@ theorem lamPos_6 (h : MvPolynomial d ℂ) (w z : d → ℂ) (hw : MvPolynomial.e
       rw [Polynomial.eq_C_of_degree_le_zero (not_lt.1 hd)]
       simp
   refine ⟨R, hR, lamGtAdd_3 h w z (fun s => R * s⁻¹)
-    (Differentiable.const_mul (Differentiable.inv (by unfold E; fun_prop) valueEqZero_187) _) (R + c⁻¹) 1 fun s s0 s1 => ?_⟩
+    (Differentiable.const_mul (Differentiable.inv (by unfold E; fun_prop) E_ne_zero) _) (R + c⁻¹) 1 fun s s0 s1 => ?_⟩
   have h2 : 1 ≤ ‖s‖⁻¹ := (one_le_inv₀ (norm_pos_iff.2 s0)).2 s1.le
   have e1 : ‖(R : ℂ) * s⁻¹‖ = R * ‖s‖⁻¹ := by
     rw [norm_mul, norm_real, Real.norm_eq_abs, abs_of_pos hR, norm_inv]

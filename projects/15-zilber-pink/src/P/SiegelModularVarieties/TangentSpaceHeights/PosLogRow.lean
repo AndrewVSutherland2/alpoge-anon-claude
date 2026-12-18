@@ -131,14 +131,14 @@ theorem matrixNeLog_3 {k ν τ : Type} [Field k] [Fintype ν] [Fintype τ] {ρ a
       have a2 : Real.log (v (t x)) ≤ posLog (v (t x)) := le_max_right _ _
       linarith))
   have y0Impl := v.pos hy
-  have finsuppStrictBound : ∀ I : Fin ρ → ν, 0 < ∏ j, maxAbsoluteValue v logLeNatAbs ξ (I j) := fun I => Finset.prod_pos fun j _ => valuePos_27 _ _ _ _
+  have argumentInProof_399 : ∀ I : Fin ρ → ν, 0 < ∏ j, maxAbsoluteValue v logLeNatAbs ξ (I j) := fun I => Finset.prod_pos fun j _ => valuePos_27 _ _ _ _
   obtain ⟨I, hI, hm⟩ := Set.exists_max_image {I : Fin ρ → ν | ∀ j, I j ∈ Q}
     (fun I => v (Matrix.of fun j => castHomEqIffEq logLeNatAbs ξ d (I j)).det / ∏ j, maxAbsoluteValue v logLeNatAbs ξ (I j)) (Set.toFinite _) (by
       by_contra hn
       have := (h' 0 le_rfl fun I hI => absurd ⟨I, hI⟩ hn).2
       rw [zero_pow ha.ne', mul_zero] at this
       linarith)
-  have h1 := h' _ (div_nonneg (v.nonneg _) (finsuppStrictBound I).le) fun J hJImpl => (div_le_iff₀ (finsuppStrictBound J)).1 (hm J hJImpl)
+  have h1 := h' _ (div_nonneg (v.nonneg _) (argumentInProof_399 I).le) fun J hJImpl => (div_le_iff₀ (argumentInProof_399 J)).1 (hm J hJImpl)
   have e1 : (Matrix.of fun j => castHomEqIffEq logLeNatAbs ξ d (I j)).det =
       (∏ j, (if logLeNatAbs (I j) then ξ (I j) else 1)⁻¹) * (Matrix.of fun i j => d i (I j)).det := by
     rw [← Matrix.det_transpose]
@@ -155,8 +155,8 @@ theorem matrixNeLog_3 {k ν τ : Type} [Field k] [Fintype ν] [Fintype τ] {ρ a
   refine ⟨I, hI, d0, ?_⟩
   have n1 : ∏ j, v (if logLeNatAbs (I j) then ξ (I j) else 1)⁻¹ ≠ 0 := Finset.prod_ne_zero_iff.2 fun j _ => n0 j
   have h2 := Real.log_le_log (lt_max_of_lt_right y0Impl) (max_le h1.1 h1.2)
-  rw [map_mul, map_prod, Real.log_mul (by positivity) (pow_ne_zero _ (div_ne_zero (mul_ne_zero n1 (v.ne_zero d0)) (finsuppStrictBound I).ne')),
-    Real.log_pow, Real.log_pow, Real.log_exp, Real.log_div (mul_ne_zero n1 (v.ne_zero d0)) (finsuppStrictBound I).ne',
+  rw [map_mul, map_prod, Real.log_mul (by positivity) (pow_ne_zero _ (div_ne_zero (mul_ne_zero n1 (v.ne_zero d0)) (argumentInProof_399 I).ne')),
+    Real.log_pow, Real.log_pow, Real.log_exp, Real.log_div (mul_ne_zero n1 (v.ne_zero d0)) (argumentInProof_399 I).ne',
     Real.log_mul n1 (v.ne_zero d0), Real.log_prod fun j _ => n0 j, Real.log_prod fun j _ => (valuePos_27 _ _ _ _).ne'] at h2
   have e2 : ∑ j, (if logLeNatAbs (I j) then Real.log (v (ξ (I j))) else 2 * posLog (v (ξ (I j)))) =
       ∑ j, Real.log (maxAbsoluteValue v logLeNatAbs ξ (I j)) - ∑ j, Real.log (v (if logLeNatAbs (I j) then ξ (I j) else 1)⁻¹) := by

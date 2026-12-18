@@ -31,8 +31,8 @@ theorem expLeAddBound {Q : Type} [Fintype Q] (q : Q → EuclideanPlane) (hG : 0 
   gcongr
   linarith
 
-def recZModLab (P : subringInProof_5 H K') (Z : subringInProof_5 H K) (h s : ℝ) : kroneckerMapTraceEnd :=
-  ((cutOutInWeightGt H K ⊞ Z).recZMod h s).recInProof_3 .o fun x => (cardEqAlgebraMap P h (lab (cutOutInWeightGt H K) Z h s .o x)).zMod_7 F
+def recZModLab (P : subringInProof_5 H K') (Z : subringInProof_5 H K) (h s : ℝ) : WeightedLabelledTensor :=
+  ((cutOutInWeightGt H K ⊞ Z).recZMod h s).recInProof_3 .o fun x => (cardEqAlgebraMap P h (lab (cutOutInWeightGt H K) Z h s .o x)).flatValue F
 
 theorem nodeNeZero_2 {P : subringInProof_5 H K'} (hP : (P.recZMod h h).T ≠ 0) : ∀ m, (cardEqAlgebraMap P h m).T ≠ 0 := by
   rintro (_ | _)
@@ -40,11 +40,11 @@ theorem nodeNeZero_2 {P : subringInProof_5 H K'} (hP : (P.recZMod h h).T ≠ 0) 
 
 theorem symDistinctLeAddBound {P : subringInProof_5 H K'} (hP : (P.recZMod h h).T ≠ 0) (Z : subringInProof_5 H K) (hG : 0 < G) (hh : 0 ≤ h) (hR : 0 ≤ R)
     (hd : ∀ l, ‖H.d l‖ ≤ R) : (P.symDistinct K ⊞ Z).ex F h s G ≤ (recZModLab F P Z h s).ex F G * addBound_20 R G := by
-  have h1 := ((kroneckerMapTraceEnd.evalDistinct_6 ((P.symDistinct K ⊞ Z).recZMod h s) .o (lab (P.symDistinct K) Z h s .o) H.d).trans
+  have h1 := ((WeightedLabelledTensor.evalDistinct_6 ((P.symDistinct K ⊞ Z).recZMod h s) .o (lab (P.symDistinct K) Z h s .o) H.d).trans
     (zXConditionComapIdentity P Z h s).1).sumLeCard F hG
-  have h2 := kroneckerMapTraceEnd.zModBound_8 F ((cutOutInWeightGt H K ⊞ Z).recZMod h s) (aevalMembership H.L) (lab (cutOutInWeightGt H K) Z h s) (recZModAevalMembership _ _ h s) aevalMembershipMembership
+  have h2 := WeightedLabelledTensor.zModBound_8 F ((cutOutInWeightGt H K ⊞ Z).recZMod h s) (aevalMembership H.L) (lab (cutOutInWeightGt H K) Z h s) (recZModAevalMembership _ _ h s) aevalMembershipMembership
     (cardEqAlgebraMap P h) (nodeNeZero_2 hP) hG
-  refine h1.trans (h2.trans (mul_le_mul_of_nonneg_left (expLeAddBound _ hG hh hR ?_) (kroneckerMapTraceEnd.valueNonneg_16 F _ _)))
+  refine h1.trans (h2.trans (mul_le_mul_of_nonneg_left (expLeAddBound _ hG hh hR ?_) (WeightedLabelledTensor.valueNonneg_16 F _ _)))
   rintro ⟨_ | _, v⟩
   · exact v.elim
   · rcases v with _ | _ | _ | l
@@ -52,17 +52,17 @@ theorem symDistinctLeAddBound {P : subringInProof_5 H K'} (hP : (P.recZMod h h).
 
 theorem symDistinctBound {P : subringInProof_5 H K'} (hP : (P.recZMod h h).T ≠ 0) (Z : subringInProof_5 H K) (hG : 0 < G) (hh : 0 ≤ h) (hR : 0 ≤ R)
     (hd : ∀ l, ‖H.d l‖ ≤ R) : (recZModLab F P Z h s).ex F G ≤ (P.symDistinct K ⊞ Z).ex F h s G * addBound_20 R G := by
-  have h1 := kroneckerMapTraceEnd.zModBound_16 F ((cutOutInWeightGt H K ⊞ Z).recZMod h s) .o (lab (cutOutInWeightGt H K) Z h s .o) (cardEqAlgebraMap P h) (nodeNeZero_2 hP) hG
-  have h2 := kroneckerMapTraceEnd.expBound_16 F ((P.symDistinct K ⊞ Z).recZMod h s) (aevalMembership H.L) (lab (P.symDistinct K) Z h s) (recZModAevalMembership _ _ h s) aevalMembershipMembership H.d hG
+  have h1 := WeightedLabelledTensor.zModBound_16 F ((cutOutInWeightGt H K ⊞ Z).recZMod h s) .o (lab (cutOutInWeightGt H K) Z h s .o) (cardEqAlgebraMap P h) (nodeNeZero_2 hP) hG
+  have h2 := WeightedLabelledTensor.expBound_16 F ((P.symDistinct K ⊞ Z).recZMod h s) (aevalMembership H.L) (lab (P.symDistinct K) Z h s) (recZModAevalMembership _ _ h s) aevalMembershipMembership H.d hG
   exact h1.trans (((zXConditionComapIdentity P Z h s).2.sumLeCard F hG).trans (h2.trans
-    (mul_le_mul_of_nonneg_left (expLeAddBound _ hG hh hR fun l => .inl (hd l)) (kroneckerMapTraceEnd.valueNonneg_16 F _ _))))
+    (mul_le_mul_of_nonneg_left (expLeAddBound _ hG hh hR fun l => .inl (hd l)) (WeightedLabelledTensor.valueNonneg_16 F _ _))))
 
-theorem zXCondition_14 {P : subringInProof_5 H K'} {P' : subringInProof_5 H K''} (hvImpl : (P.recZMod h h).zMod_7 F ≤ (P'.recZMod h h).zMod_7 F) (Z : subringInProof_5 H K) :
+theorem zXCondition_14 {P : subringInProof_5 H K'} {P' : subringInProof_5 H K''} (hvImpl : (P.recZMod h h).flatValue F ≤ (P'.recZMod h h).flatValue F) (Z : subringInProof_5 H K) :
     (recZModLab F P Z h s).ZXCondition (recZModLab F P' Z h s) := by
   refine keyProdIteZero id (fun v _ _ e => e v rfl) (fun _ => rfl) fun x _ => ?_
   have e := fun g => addIdentity_138 ((cutOutInWeightGt H K ⊞ Z).recZMod h s) .o g x
   refine (e _).trans_le (le_of_le_of_eq (add_le_add le_rfl ?_) (e _).symm)
-  obtain ⟨a, b, k, x, rfl⟩ := weierstrassCurveSubmodule.pointsNeMvPolynomial x
+  obtain ⟨a, b, k, x, rfl⟩ := ExtendedLeg.pointsNeMvPolynomial x
   rcases a with a | a
   exacts [hvImpl, le_rfl]
 
@@ -70,9 +70,9 @@ theorem addBoundSymDistinct {P : subringInProof_5 H K'} {P' : subringInProof_5 H
     (hG : 0 < G) (hh : 0 < h) (hR : 0 ≤ R) (hd : ∀ l, ‖H.d l‖ ≤ R) :
     Le F h s G (addBound_20 R G ^ 2) (P.symDistinct K) (P'.symDistinct K) := by
   intro Z
-  have hP' : (P'.recZMod h h).T ≠ 0 := fun h0 => (kroneckerMapTraceEnd.valuePos_29 F h hP).not_ge (hvImpl.trans_eq (ite_eq_left h0))
-  have hv' : (P.recZMod h h).zMod_7 F ≤ (P'.recZMod h h).zMod_7 F := by
-    rwa [ex, ex, kroneckerMapTraceEnd.ex, kroneckerMapTraceEnd.ex, ite_eq_right hP, ite_eq_right hP', Real.exp_le_exp,
+  have hP' : (P'.recZMod h h).T ≠ 0 := fun h0 => (WeightedLabelledTensor.valuePos_29 F h hP).not_ge (hvImpl.trans_eq (ite_eq_left h0))
+  have hv' : (P.recZMod h h).flatValue F ≤ (P'.recZMod h h).flatValue F := by
+    rwa [ex, ex, WeightedLabelledTensor.ex, WeightedLabelledTensor.ex, ite_eq_right hP, ite_eq_right hP', Real.exp_le_exp,
       div_le_div_iff_of_pos_right hh] at hvImpl
   have h1 := symDistinctLeAddBound F (s := s) hP Z hG hh.le hR hd
   have h2 := ((zXCondition_14 F (s := s) hv' Z).sumLeCard F hG).trans (symDistinctBound F hP' Z hG hh.le hR hd)

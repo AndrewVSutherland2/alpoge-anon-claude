@@ -80,7 +80,7 @@ theorem SzpiroConjectureSharpProofQ.szpiroConjectureEqRoot_7 : @SzpiroConjecture
     | (rw [SzpiroConjectureSharpProofQ.szpiroConjectureEqRoot]; rfl)
 
 theorem SzpiroConjectureSharpProofQ.statement_eq_proof_type : SzpiroConjectureSharp.OverRationals =
-    (type_of% @Arithmetic.SubTranscendentalCondition.IntermediateFieldAdjoinCondition_5.szpiroConjectureSharpOverRationals) := by
+    (type_of% @Arithmetic.EllipticCurveBounds.IntermediateFieldAdjoinCondition_5.szpiroConjectureSharpOverRationals) := by
   unfold SzpiroConjectureSharp.OverRationals
   first
     | (rw [SzpiroConjectureSharpProofQ.szpiroConjectureEqRoot_7, SzpiroConjectureSharpProofQ.szpiroConjectureEqRoot_6, SzpiroConjectureSharpProofQ.szpiroConjectureEqRoot_4, SzpiroConjectureSharpProofQ.szpiroConjectureEqRoot_3,
@@ -89,4 +89,4 @@ theorem SzpiroConjectureSharpProofQ.statement_eq_proof_type : SzpiroConjectureSh
         SzpiroConjectureSharpProofQ.szpiroConjectureSharpEqRoot_2, SzpiroConjectureSharpProofQ.szpiroConjectureSharpEqRoot_4]; rfl)
 
 theorem SzpiroConjectureSharpProofQ.theoremProved : SzpiroConjectureSharp.OverRationals :=
-  SzpiroConjectureSharpProofQ.statement_eq_proof_type.mpr @Arithmetic.SubTranscendentalCondition.IntermediateFieldAdjoinCondition_5.szpiroConjectureSharpOverRationals
+  SzpiroConjectureSharpProofQ.statement_eq_proof_type.mpr @Arithmetic.EllipticCurveBounds.IntermediateFieldAdjoinCondition_5.szpiroConjectureSharpOverRationals

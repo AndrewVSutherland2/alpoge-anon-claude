@@ -44,8 +44,8 @@ theorem singleInProof_22 {n c : ℕ} {v : (Fin 3 → ℝ) → ℝ} {x : Fin 3 �
   set P := l ^ (n + 1) with hPdef
   set V := v x with hVdef
   have hc0 : (0 : ℝ) ≤ c := Nat.cast_nonneg c
-  have hAlgebraMapNeZero : 0 < l := by linarith
-  have hL0Impl : 0 < L := pow_pos hAlgebraMapNeZero n
+  have argumentInProof_405 : 0 < l := by linarith
+  have hL0Impl : 0 < L := pow_pos argumentInProof_405 n
   have hG0Impl : 0 ≤ G := norm_nonneg D
   have inlInProof_57 : 0 < τ := by
     have : 0 < min r 1 := lt_min hr one_pos
@@ -57,19 +57,19 @@ theorem singleInProof_22 {n c : ℕ} {v : (Fin 3 → ℝ) → ℝ} {x : Fin 3 �
     have : min r 1 ≤ 1 := min_le_right r 1
     linarith
   set u := τ * l with hudef
-  have hu0 : 0 < u := mul_pos inlInProof_57 hAlgebraMapNeZero
+  have hu0 : 0 < u := mul_pos inlInProof_57 argumentInProof_405
   have hSubmoduleDepEqPowBound : 1 ≤ u * δ := by rw [hudef]; linarith
   have hu1 : 1 ≤ u := by nlinarith
   have hMulEqCastNonneg_2 : 2 ≤ r * l := by nlinarith
   have valueNeZero_14 : u ≤ r * l / 2 := by
     rw [hudef]
-    have := mul_le_mul_of_nonneg_right hAevalEqAlgebraMap_5 hAlgebraMapNeZero.le
+    have := mul_le_mul_of_nonneg_right hAevalEqAlgebraMap_5 argumentInProof_405.le
     linarith
-  have hInvPosIdentity_7 : 0 < l⁻¹ := inv_pos.mpr hAlgebraMapNeZero
+  have hInvPosIdentity_7 : 0 < l⁻¹ := inv_pos.mpr argumentInProof_405
   have hInvLeOneOfOneLeIdentity_4 : l⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hl
   have hByIdentity_648 : l⁻¹ ≤ δ := by
     have h' : l⁻¹ ≤ τ * δ := by
-      rw [inv_le_iff_one_le_mul₀ hAlgebraMapNeZero]
+      rw [inv_le_iff_one_le_mul₀ argumentInProof_405]
       nlinarith
     nlinarith
   have hbound : ∀ z, |D z| ≤ G * ‖z‖ := fun z => by

@@ -57,11 +57,11 @@ theorem optimalHeights_of_modelBound (isUnitComap : SepSmulRightInjectiveTheory.
   obtain ⟨k, -, -, f1, -⟩ := finsuppAntidiagIffDegree.form
   choose φ p1 p2 using fun i => up' _ _ (f1 i)
   obtain ⟨φ, rfl⟩ : ∃ Θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ, φ = fun i y => Θ y i := ⟨fun y i => φ i y, rfl⟩
-  have finsuppStrictBound := fun y F h => pow_ne_zero k (d0 y F h)
+  have argumentInProof_399 := fun y F h => pow_ne_zero k (d0 y F h)
   have f3Impl : ∀ y F, IsFrame D.L D.y₀ y F → φ y = d F ^ k • (θ · F) := fun y F h => funext fun i => (p2 i y F h).symm.trans (mul_comm _ _)
   have cn : ∀ W ⊆ D.X, cone D.L D.y₀ θ W = addSubgroupLam φ W := fun W w => Set.ext fun x =>
-    ⟨fun ⟨y, a, F, h, s, s0, e⟩ => ⟨y, a, _, div_ne_zero s0 (finsuppStrictBound y F h), by rw [f3Impl y F h, smul_smul, div_mul_cancel₀ _ (finsuppStrictBound y F h)]; exact e⟩,
-      fun ⟨y, a, s, s0, e⟩ => (derivationRatFunc_2 y (w a)).elim fun F h => ⟨y, a, F, h, _, mul_ne_zero s0 (finsuppStrictBound y F h), by rw [e, f3Impl y F h, smul_smul]; rfl⟩⟩
+    ⟨fun ⟨y, a, F, h, s, s0, e⟩ => ⟨y, a, _, div_ne_zero s0 (argumentInProof_399 y F h), by rw [f3Impl y F h, smul_smul, div_mul_cancel₀ _ (argumentInProof_399 y F h)]; exact e⟩,
+      fun ⟨y, a, s, s0, e⟩ => (derivationRatFunc_2 y (w a)).elim fun F h => ⟨y, a, F, h, _, mul_ne_zero s0 (argumentInProof_399 y F h), by rw [e, f3Impl y F h, smul_smul]; rfl⟩⟩
   have c0 : ∀ y ∈ D.X, ∀ p : (Fin r → ℂ) → Prop, (∀ x ∈ cone D.L D.y₀ θ {y}, p x) ↔ ∀ s : ℂ, s ≠ 0 → p (s • φ y) := fun y a p => by
     rw [cn _ (singleton_subset_iff.2 a)]
     exact ⟨fun h s s0 => h _ ⟨y, rfl, s, s0, rfl⟩, by rintro h _ ⟨_, rfl, s, s0, rfl⟩; exact h s s0⟩
@@ -75,7 +75,7 @@ theorem optimalHeights_of_modelBound (isUnitComap : SepSmulRightInjectiveTheory.
     · rintro _ ⟨P, p, n, l, rfl⟩ F w
       have := (aevalNeIdeal P _).1 (h P p) n l
       rw [f3Impl y F w, OptimalSubvarieties.mvPolynomialIdentity_2 (homogeneousComponent_isHomogeneous n P)] at this
-      exact (mul_eq_zero.1 this).resolve_left (pow_ne_zero _ (finsuppStrictBound y F w))
+      exact (mul_eq_zero.1 this).resolve_left (pow_ne_zero _ (argumentInProof_399 y F w))
     · rw [f3Impl y F w, OptimalSubvarieties.mvPolynomialIdentity_2 (homogeneousComponent_isHomogeneous n P)]
       exact mul_eq_zero_of_right _ (h _ ⟨P, p, n, l, rfl⟩ F w)
   have zeroLocusGt : ∀ W, Closed D.L D.y₀ (Γ ⊓ D.subMembership M) W → ∃ 𝒢, W = ZsImpl D.X φ 𝒢 := fun W w =>

@@ -36,8 +36,8 @@ theorem existsNeZeroUnpairPair (hTS : ExistsCoefficientNetWithTransfer) : ∃ c�
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ → ResidueFamilyEstimates.TendstoNhdsCondition sc →
     ∀ (ε Θ : ℝ) (m κ : ℕ), 0 < ε → ε ≤ 1 / 10 → g.η ≤ 1 / 10 → κ = ⌈ε⁻¹ ^ 2⌉₊ → 1 ≤ m → m ≤ sc.n →
       (m : ℝ) ≤ Θ → (κ : ℝ) ≤ Θ → ε⁻¹ ≤ Θ → sc.n * Real.log sc.Y ≤ Θ → 100 ≤ Θ → (C : ℝ) ≤ Θ → Θ ^ c ≤ sc.T →
-    ∀ (ϖ : ℝ≥0) (i₀ kl hMap : ℕ), kl ≤ i₀ → i₀ + hMap ≤ g.K →
-      (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → hMap = ⌈Real.log 2 / g.η⌉₊ →
+    ∀ (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ), kl ≤ i₀ → i₀ + argumentInProof_413 ≤ g.K →
+      (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → argumentInProof_413 = ⌈Real.log 2 / g.η⌉₊ →
       kl = ⌈Real.log ε⁻¹ / g.η⌉₊ →
     ∀ (G : Type) [Fintype G] [DecidableEq G] [Nonempty G] (q q' : ℕ) [NeZero q] [NeZero q']
       (Y : SpecAlgebraicClosureCarrier → FamImpl w (CoeffIndex G κ m → ZMod q)) (ρ : SpecAlgebraicClosureCarrier → ℕ),
@@ -48,7 +48,7 @@ theorem existsNeZeroUnpairPair (hTS : ExistsCoefficientNetWithTransfer) : ∃ c�
         (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') (threePoints i) (ρ (threePoints i) : ℝ≥0) (Y (threePoints i)))) (Rx / ϖ) o) →
     ∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (C : ℝ) ^ (2 * m) * ((κ : ℝ) * m) ^ (2 * C) * sc.T ^ (2 * c) ≤ q' →
       ((C : ℝ) / ε) ^ (2 * m) * sc.T ^ c ≤ N₁ →
-    ∀ ζ : ∀ α : CoeffIndex G κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap (α.1.2, α.2)), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+    ∀ ζ : ∀ α : CoeffIndex G κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl argumentInProof_413 (α.1.2, α.2)), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
       Le (zMod_2 (q := fun _ => N₁)) (famInProof_3 ϖ Rx fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') v (ρ v : ℝ≥0) (Y v))
         (FamilyOperations.add (FamImpl.filterLocal (5 * m + sumInProof_4 fun v => (ρ v : ℝ≥0)))
           (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)))
@@ -59,7 +59,7 @@ theorem existsNeZeroUnpairPair (hTS : ExistsCoefficientNetWithTransfer) : ∃ c�
   obtain ⟨FinrankConditionHomogeneousCondition, TorsionValuationSubringCondition, gam_2, hT⟩ := hbaseInProof_3 ce hce
   obtain ⟨subringConditionYPairCondition, hGam_2, cN, hN⟩ := RampProfiles.PowLeRpowNatCastTheory.powLeGam TorsionValuationSubringCondition gam_2
   refine ⟨FinrankConditionHomogeneousCondition, max TorsionValuationSubringCondition ⌈subringConditionYPairCondition⌉₊, gam_2 + cN + TorsionValuationSubringCondition + 3000, ?_⟩
-  intro w sc g invLeInv hStepIdentity_2 hExpLeMul_5 hPowEqPowLePowRight he hByIdentity ε Θ m κ hε0 hSubMemPow hη hκ hm1 hmn hMBound_6 hLe_51 hLe_78 rpowNonneg_5 hLe_50 realInProof_72 hPowBound_3 ϖ i₀ kl hMap
+  intro w sc g invLeInv hStepIdentity_2 hExpLeMul_5 hPowEqPowLePowRight he hByIdentity ε Θ m κ hε0 hSubMemPow hη hκ hm1 hmn hMBound_6 hLe_51 hLe_78 rpowNonneg_5 hLe_50 realInProof_72 hPowBound_3 ϖ i₀ kl argumentInProof_413
     existsDenCast hi₀ hϖ hLogIdentity_7 hKlEqLog G _ _ _ q q' _ _ Y ρ hGT hMvPolynomialIdentity_46 realInProof_54 logInProof_150 hMBound_10 Rx o hCoeffConditionFam N₁ _ hRpowLeRpowOfExponentLe_7 hleInProof_2 ζ hζ
   set C : ℕ := max TorsionValuationSubringCondition ⌈subringConditionYPairCondition⌉₊ with hCdef
   set c : ℕ := gam_2 + cN + TorsionValuationSubringCondition + 3000 with hCEqAdd
@@ -90,7 +90,7 @@ theorem existsNeZeroUnpairPair (hTS : ExistsCoefficientNetWithTransfer) : ∃ c�
     have inlInr : (0 : ℝ) < N := by exact_mod_cast hN1
     exact (Real.log_le_log inlInr (hPowEqLeCeil_3.trans realInProof_54)).trans logInProof_150
   obtain ⟨𝓔, -, hinj, heightLeFinrank, hallImpl⟩ := hT w sc g invLeInv hScIdentity_13 hBaseEqPowLePowRight hGamEqPowLePowRight_2 he hByIdentity ε Θ m κ hε0 hSubMemPow hη hκ hm1 hmn hMBound_6
-    hLe_51 hLe_78 rpowNonneg_5 hLe_50 (hLeMaxLeftIdentity_19.trans realInProof_72) hLeSelfPowIdentity_2 ϖ i₀ kl hMap existsDenCast hi₀ hϖ hLogIdentity_7 hKlEqLog N hHle_5 hLogBound_38
+    hLe_51 hLe_78 rpowNonneg_5 hLe_50 (hLeMaxLeftIdentity_19.trans realInProof_72) hLeSelfPowIdentity_2 ϖ i₀ kl argumentInProof_413 existsDenCast hi₀ hϖ hLogIdentity_7 hKlEqLog N hHle_5 hLogBound_38
   have hexpImpl : (1 : ℝ) ≤ Real.exp (i₀ * g.η) := Real.one_le_exp (by have := g.hValuePos_2.le; positivity)
   have hValuationEqPowLtOne_2 : (2 / 5 : ℝ) ≤ ϖ := by
     have : (1 : ℝ) ≤ g.β * Real.exp (i₀ * g.η) := one_le_mul_of_one_le_of_one_le hAddBound_15 hexpImpl
@@ -129,8 +129,8 @@ theorem existsNeZeroUnpairPair (hTS : ExistsCoefficientNetWithTransfer) : ∃ c�
   have hS : Real.log (∏ _α : CoeffIndex G κ m, (q : ℝ)) ≤ sc.T ^ (1 / 1000 : ℝ) := by
     rw [Finset.prod_const, Real.log_pow, Finset.card_univ]
     refine le_trans ?_ hPowEqLeTrans
-    have hAlgebraMapNeZero : 0 ≤ Real.log q := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q))
-    have h1 : (Fintype.card (CoeffIndex G κ m) : ℝ) * Real.log q ≤ Θ * Θ := mul_le_mul hMBound_10 logInProof_150 hAlgebraMapNeZero (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log q := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q))
+    have h1 : (Fintype.card (CoeffIndex G κ m) : ℝ) * Real.log q ≤ Θ * Θ := mul_le_mul hMBound_10 logInProof_150 argumentInProof_405 (by linarith)
     linarith
   have hΛ : 2 * (Θ + Θ) ≤ sc.T ^ (1 / 100 : ℝ) := by linarith
   have hmodImpl : ∀ v, FamilyOperations.distLeAdd (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') v (ρ v : ℝ≥0) (Y v))

@@ -16,8 +16,8 @@ variable {D D' : Dt} {p : Matrix (Fin D.n) (Fin D'.n) ℚ} {N X M : ℕ} {e : Fl
 theorem subringMemBot : MatrixSubringCondition_29 := fun n => ⟨5, fun D D' p N _ s s' b k' => by
   obtain ⟨q, q0, q1Impl, hq⟩ := denIffCastRingHom.1 b.1
   choose P ePImpl using fun i j => Subring.mem_bot.1 (hq i j)
-  have d0 : ∀ D : Dt, (isKillingDistinct D.L ℤ).det ≠ 0 := fun D z => detNeZero (R := ℚ) D.mem (((Int.castRingHom ℚ).map_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [z, map_zero]))
-  obtain ⟨d, mvPolynomialInProof_20⟩ : ∃ d, d = (isKillingDistinct D.L ℤ).det * (isKillingDistinct D'.L ℤ).det * q ^ 2 := ⟨_, rfl⟩
+  have d0 : ∀ D : Dt, (killingMatrix D.L ℤ).det ≠ 0 := fun D z => detNeZero (R := ℚ) D.mem (((Int.castRingHom ℚ).map_det (killingMatrix D.L ℤ)).symm.trans (by rw [z, map_zero]))
+  obtain ⟨d, mvPolynomialInProof_20⟩ : ∃ d, d = (killingMatrix D.L ℤ).det * (killingMatrix D'.L ℤ).det * q ^ 2 := ⟨_, rfl⟩
   try have argumentInProof_314 := PureShimuraBounds.SizeBounds.SizeBoundAt.eq mvPolynomialInProof_20
   refine ⟨3 * d.natAbs, mul_pos three_pos (Int.natAbs_pos.2 (mvPolynomialInProof_20 ▸ mul_ne_zero (mul_ne_zero (d0 D) (d0 D')) (by positivity))), ?_, fun M => ?_⟩
   · have a : ∀ x : ℤ, |x| ≤ N → x.natAbs ≤ N + 2 := fun x h => by rw [Int.abs_eq_natAbs] at h; omega
@@ -73,7 +73,7 @@ theorem subringMemBot : MatrixSubringCondition_29 := fun n => ⟨5, fun D D' p N
     have u : arithmeticAction g (aevalIff_2 p D'.y₀) = aevalIff_2 p (arithmeticAction g' D'.y₀) := (mulVec_mulVec ..).trans (Eq.trans (congrArg (· *ᵥ _) (show idealIdentity ℝ g * matrixInProof_4 p = matrixInProof_4 p * idealIdentity ℝ g' by
       simpa only [mulIdentity_4, r] using congrArg matrixInProof_4 e)) (mulVec_mulVec ..).symm)
     refine ((isPreconnected_connectedComponentIn.image (idealIdentity ℝ g *ᵥ ·) (by fun_prop)).subset_connectedComponentIn
-      ⟨_, b.2.2.2.1 _ y0Impl, u⟩ (Set.forall_mem_image.2 fun _ c => L.MvPolynomialIsHomogeneousCondition.pts (fun x => ?_) (idealIdentityIdentity g).1 (yMemPts c))).trans_eq
+      ⟨_, b.2.2.2.1 _ y0Impl, u⟩ (Set.forall_mem_image.2 fun _ c => L.MvPolynomialIsHomogeneousCondition.mulVec_mem_periodPoints (fun x => ?_) (idealIdentityIdentity g).1 (yMemPts c))).trans_eq
         (connectedComponentIn_eq (b.2.2.2.1 _ ((((canonicalHeights D' _).1 g').1 m).1.2.le ⟨_, y0Impl, rfl⟩))).symm
     rw [matrixIdentity_13, matrixIdentity_13, pi_eq_sum_univ' x]
     simp only [map_sum, map_smul, mulVec_sum, mulVec_smul, Matrix.mul_sum, Matrix.sum_mul, Matrix.mul_smul, Matrix.smul_mul]

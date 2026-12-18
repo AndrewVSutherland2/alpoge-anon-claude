@@ -9,7 +9,7 @@ set_option maxSynthPendingDepth 3
 for every number field `F` of degree `≤ d` and all `a, b ∈ F` nonzero, if `n ≥ C(d) (1 + ht a + ht b)` then every
 solution of `a xⁿ + b yⁿ = 1` in `F` has `xy = 0` or both `x` and `y` roots of unity (`ht` is the absolute
 logarithmic height). Proved in the source as
-`Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.asymptoticFermat_coeff` (project 05). -/
+`Arithmetic.AckermannBounds.ExplicitConsequences.asymptoticFermat_coeff` (project 05). -/
 
 namespace AsymptoticFermatCoefficients
 

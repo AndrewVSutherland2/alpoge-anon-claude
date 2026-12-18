@@ -286,11 +286,11 @@ theorem factorialMulPos : MatrixMvPolynomialCondition_13 := by
       change eval (valuationIdentity_4 N τ a0) G' ≠ 0
       rw [ev]
       exact mul_ne_zero (pow_ne_zero _ (valueNeZero_7 _)) hz)
-  have hAlgebraMapNeZero := hl H (Finset.mem_singleton_self _)
-  rw [hPInProof_3, eval_rename] at hAlgebraMapNeZero
-  change eval (valuationIdentity_4 N τ (nNeValuation (N * k.factorial) (l 0))) G' ≠ 0 at hAlgebraMapNeZero
-  rw [ev, elimCexpIdentity_4, hvan, mul_zero] at hAlgebraMapNeZero
-  exact hAlgebraMapNeZero rfl
+  have argumentInProof_405 := hl H (Finset.mem_singleton_self _)
+  rw [hPInProof_3, eval_rename] at argumentInProof_405
+  change eval (valuationIdentity_4 N τ (nNeValuation (N * k.factorial) (l 0))) G' ≠ 0 at argumentInProof_405
+  rw [ev, elimCexpIdentity_4, hvan, mul_zero] at argumentInProof_405
+  exact argumentInProof_405 rfl
 
 end Arithmetic.AbelianHeights.HomBindEvenIffTwoDvdTheory
 

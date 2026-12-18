@@ -299,7 +299,7 @@ private theorem addGt_111 {J₀ : ℕ → ℕ → ℕ} {m s' : ℕ → ℕ} (hL 
       (fun l => by have := hc l; exact_mod_cast this) hzJ
     have hcard : (Fintype.card ι : ℝ) ≤ N := by exact_mod_cast hρ.1
     have hcs : (Fintype.card ι : ℝ) * s ≤ N * s := mul_le_mul_of_nonneg_right hcard hs0
-    have differentiableOnEqExp : Real.log (1 + Fintype.card ι * s) ≤ Fintype.card ι * s := by
+    have argumentInProof_397 : Real.log (1 + Fintype.card ι * s) ≤ Fintype.card ι * s := by
       have := Real.log_le_sub_one_of_pos
         (show (0 : ℝ) < 1 + Fintype.card ι * s by positivity)
       linarith
@@ -336,7 +336,7 @@ private theorem addGt_111 {J₀ : ℕ → ℕ → ℕ} {m s' : ℕ → ℕ} (hL 
       exact this
     have h0 : 0 ≤ ∑ m ∈ (V t).Δ.support, |(((V t).Δ.coeff m : ℤ) : ℝ)| :=
       Finset.sum_nonneg fun _ _ => abs_nonneg _
-    have differentiableOnEqExp : Real.log (1 + ∑ m ∈ (V t).Δ.support, |(((V t).Δ.coeff m : ℤ) : ℝ)|) ≤ A := by
+    have argumentInProof_397 : Real.log (1 + ∑ m ∈ (V t).Δ.support, |(((V t).Δ.coeff m : ℤ) : ℝ)|) ≤ A := by
       have := Real.log_le_sub_one_of_pos
         (show (0 : ℝ) < 1 + ∑ m ∈ (V t).Δ.support, |(((V t).Δ.coeff m : ℤ) : ℝ)| by linarith)
       linarith

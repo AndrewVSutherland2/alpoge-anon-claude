@@ -20,16 +20,16 @@ theorem matrixEqArithmeticAction (γ : memPts n) : (matrixInProof_4 (algebraMapI
   have : matrixInProof_4 (algebraMapIffMul γ) = idealIdentity ℝ γ := by ext i j; simp [matrixInProof_4, algebraMapIffMul]
   rw [this]; rfl
 theorem xInclusion (Γ : Subgroup (memPts n)) (S : Set (MatrixMvPolynomialCondition n ℝ)) : S ⊆ fixedFieldMemIcc Γ S := fun v h => ⟨1, Γ.one_mem, v, h, (arithmeticActionEqEval v).symm⟩
-theorem aevalMemO (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (hx : x ∈ D.X) : arithmeticAction γ x ∈ D.X := h.2.subset ⟨x, hx, rfl⟩
-theorem xMemPts (hx : x ∈ D.X) : x ∈ pts D.L := connectedComponentIn_subset _ _ hx
+theorem aevalMemO (h : IsAut D.L D.y₀ γ) (hx : x ∈ D.X) : arithmeticAction γ x ∈ D.X := h.2.subset ⟨x, hx, rfl⟩
+theorem xMemPts (hx : x ∈ D.X) : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ hx
 theorem matrixIdentity_113 {m : ℕ} (A : Matrix (Fin m) (Fin n) ℚ) (a : MatrixMvPolynomialCondition n ℚ) : isAdicCompleteIdeal (A *ᵥ a) = matrixInProof_4 A *ᵥ isAdicCompleteIdeal a := by
   funext i; simp [isAdicCompleteIdeal, matrixInProof_4, mulVec, dotProduct]
 theorem castInProof {m : ℕ} (A : Matrix (Fin m) (Fin n) ℤ) (a : MatrixMvPolynomialCondition n ℤ) : zeroLocusGt (A *ᵥ a) = A.map (Int.cast : ℤ → ℚ) *ᵥ zeroLocusGt a := by
   funext i; simp [zeroLocusGt, mulVec, dotProduct]
 theorem matrixIdentity_12 (a : MatrixMvPolynomialCondition D.n ℚ) : ad D.L ℝ (isAdicCompleteIdeal a) = matrixInProof_4 (ad D.L ℚ a) := by
   ext p q; simp [ad, isAdicCompleteIdeal, matrixInProof_4, Matrix.sum_apply]
-theorem mulVecDotProductEq_3 (a b : MatrixMvPolynomialCondition D.n ℚ) : isAdicCompleteIdeal a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal b = ((a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b : ℚ) : ℝ) := by
-  simp [isAdicCompleteIdeal, isKillingDistinct, mulVec, dotProduct]
+theorem mulVecDotProductEq_3 (a b : MatrixMvPolynomialCondition D.n ℚ) : isAdicCompleteIdeal a ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal b = ((a ⬝ᵥ killingMatrix D.L ℚ *ᵥ b : ℚ) : ℝ) := by
+  simp [isAdicCompleteIdeal, killingMatrix, mulVec, dotProduct]
 theorem toRMemSubmodule {V : CoeffConstantZeroCondition n} {a : MatrixMvPolynomialCondition n ℚ} (h : a ∈ V) : isAdicCompleteIdeal a ∈ submoduleInProof_2 V := Submodule.subset_span ⟨a, h, rfl⟩
 theorem submoduleBound {V V' : CoeffConstantZeroCondition n} (h : V ≤ V') : submoduleInProof_2 V ≤ submoduleInProof_2 V' := Submodule.span_mono (Set.image_mono h)
 theorem submoduleIdentity_3 {V : CoeffConstantZeroCondition n} {E : Type} [AddCommGroup E] [Module ℝ E] (f : MatrixMvPolynomialCondition n ℝ →ₗ[ℝ] E) (W : Submodule ℝ E)
@@ -52,18 +52,18 @@ theorem matrixIdentity_28 (h : x - y ∈ submoduleInProof_2 U) : D.submoduleSubm
   ⟨fun a => by simpa using add_mem a h, fun a => by simpa using sub_mem a h⟩
 theorem isClosedSubmoduleSubmodule (h : IsClosed D.X) : IsClosed (D.submoduleSubmodule U y) :=
   h.inter ((submoduleInProof_2 U).closed_of_finiteDimensional.preimage (continuous_id.sub continuous_const))
-theorem traceIdentity_2 (u v : MatrixMvPolynomialCondition D.n ℝ) : u ⬝ᵥ D.summableGtExp y *ᵥ v = -(u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ matrixInProof_21 D.L y *ᵥ v) := by
+theorem traceIdentity_2 (u v : MatrixMvPolynomialCondition D.n ℝ) : u ⬝ᵥ D.summableGtExp y *ᵥ v = -(u ⬝ᵥ killingMatrix D.L ℝ *ᵥ matrixInProof_21 D.L y *ᵥ v) := by
   rw [Dt.summableGtExp, neg_mulVec, dotProduct_neg, mulVec_mulVec]; rfl
 theorem posDefInProof (h : y ∈ D.X) : (D.summableGtExp y).PosDef := (xMemPts h).2
-theorem wEqZero (h : D.SubSubmoduleCondition U y) {w : MatrixMvPolynomialCondition D.n ℚ} (hw : w ∈ U) (o : ∀ a ∈ U, w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ a = 0) : w = 0 := by
+theorem wEqZero (h : D.SubSubmoduleCondition U y) {w : MatrixMvPolynomialCondition D.n ℚ} (hw : w ∈ U) (o : ∀ a ∈ U, w ⬝ᵥ killingMatrix D.L ℚ *ᵥ a = 0) : w = 0 := by
   by_contra ne
   have p := (posDefInProof h.1).dotProduct_mulVec_pos (x := isAdicCompleteIdeal w) fun e => ne (funext fun i => by simpa [isAdicCompleteIdeal] using congrFun e i)
-  have z := submoduleIdentity_3 (Matrix.toLinearMap₂' ℝ (isKillingDistinct D.L ℝ) (isAdicCompleteIdeal w)) ⊥ (fun a ha => by
+  have z := submoduleIdentity_3 (Matrix.toLinearMap₂' ℝ (killingMatrix D.L ℝ) (isAdicCompleteIdeal w)) ⊥ (fun a ha => by
     rw [Matrix.toLinearMap₂'_apply', mulVecDotProductEq_3, o a ha]; simp) (matrixMemSubmodule h (toRMemSubmodule hw))
   rw [Matrix.toLinearMap₂'_apply', Submodule.mem_bot] at z
   rw [star_trivial, traceIdentity_2, z, neg_zero] at p
   exact p.false
-theorem mulVecLinInProof (h : ArithmeticActionCondition_2 D.L D.y₀ γ) {N : ℕ} (d : D.MatrixSubmoduleCondition U N) : D.MatrixSubmoduleCondition (U.map (algebraMapIffMul γ).mulVecLin) N := by
+theorem mulVecLinInProof (h : IsAut D.L D.y₀ γ) {N : ℕ} (d : D.MatrixSubmoduleCondition U N) : D.MatrixSubmoduleCondition (U.map (algebraMapIffMul γ).mulVecLin) N := by
   refine ⟨d.1, fun a => ?_⟩
   obtain ⟨b, hb, o⟩ := d.2 (γ⁻¹.1 *ᵥ a)
   refine ⟨γ.1 *ᵥ b, ⟨_, hb, (castInProof _ _).symm⟩, ?_⟩
@@ -73,7 +73,7 @@ theorem mulVecLinInProof (h : ArithmeticActionCondition_2 D.L D.y₀ γ) {N : �
   rw [e, ← o v hvImpl, ← vecMul_transpose, ← dotProduct_mulVec]
   change _ ⬝ᵥ _ *ᵥ _ *ᵥ idealIdentity ℚ γ *ᵥ v = _
   rw [mulVec_mulVec, mulVec_mulVec, idealIdentityIdentity_4 h]
-theorem algebraicIndependentEqZero (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (o : D.SubSubmoduleCondition U y) :
+theorem algebraicIndependentEqZero (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (h : IsAut D.L D.y₀ γ) (o : D.SubSubmoduleCondition U y) :
     D.SubSubmoduleCondition (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) ∧ arithmeticAction γ '' D.submoduleSubmodule U y = D.submoduleSubmodule (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) ∧
       D.minpolyIdentity (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) = D.minpolyIdentity U y := by
   obtain ⟨a, b, c, -⟩ := mulVecLinArithmeticAction D D _ U y ((lv D 1).2 γ h) o
@@ -85,7 +85,7 @@ theorem arithmeticActionMemSubmodule {v : MatrixMvPolynomialCondition D.n ℝ} (
 
 theorem mulIdentityAndCongrRight (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (alg : CharZeroFamCondition) : F.LieArithmeticActionCondition := by
   rintro D _ κ _ θ 𝒯 m0 maxLeMaxRightMap b rfl
-  have mulIdentity_9 : ∀ U y, D.IntegralIdentityLogCondition U y → existsSurjectiveMapRingHom D.L D.y₀ U = D.submoduleSubmodule U y := fun U y a => Set.ext fun v => and_congr_right fun _ =>
+  have mulIdentity_9 : ∀ U y, D.IntegralIdentityLogCondition U y → domain D.L D.y₀ U = D.submoduleSubmodule U y := fun U y a => Set.ext fun v => and_congr_right fun _ =>
     ⟨fun h => sub_mem h a.2.2, fun h => by have := add_mem h a.2.2; rwa [sub_add_cancel] at this⟩
   have sp : ∀ S, D.subMembershipSubalgebra S ↔ ∃ U y, D.IntegralIdentityLogCondition U y ∧ S = fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U y) := fun S =>
     ⟨fun ⟨U, s, ⟨y, hy⟩, e⟩ => ⟨U, y, ⟨hy.1, s, hy.2⟩, by rw [← mulIdentity_9 U y ⟨hy.1, s, hy.2⟩]; exact e⟩,

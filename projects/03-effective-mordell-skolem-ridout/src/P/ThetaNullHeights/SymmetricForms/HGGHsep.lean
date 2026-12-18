@@ -29,38 +29,38 @@ theorem powLeAdd_39 {g n D : ℕ} (hD : D ≤ 2 * g ^ 3) :
   · nlinarith
   · nlinarith
 
-theorem factorialLePow_16 {G : ℕ → ℕ} (hG : ValuationCondition G) {g n M D : ℕ} (hD : D ≤ 2 * g ^ 3) :
+theorem factorialLePow_16 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g n M D : ℕ} (hD : D ≤ 2 * g ^ 3) :
     (2 * (n + 1) * (8 * g ^ 4 + 1) * D + 1) * G (g + arithmeticAbelianHeights_60 g n + M) +
       cardInProof g M D (2 * (n + 1) * (8 * g ^ 4 + 1)) ≤ G^[99] (g + n + M) := by
   set b := g + n + M with hb
   have hk : 1000 ≤ G^[2] b := hG.powBoundInProof_7 b
   have c : ∀ k, k ≤ 1000 → ∀ i, 2 ≤ i → k ≤ G^[i] b := fun k hk' i hi => hG.up (hk'.trans hk) hi
-  have hgb : g ≤ G^[2] b := le_trans (by omega) (hG.bLePow 2 b)
-  have hMb : M ≤ G^[2] b := le_trans (by omega) (hG.bLePow 2 b)
-  have hn1 : n + 1 ≤ G^[2] b := le_trans (by omega) (hG.addLeMax 2 b)
-  have subgroupInProof_2 : g ^ 4 ≤ G^[3] b := hG.derivIdealSheafIterate_pow_le hgb (c 4 (by norm_num) 2 le_rfl)
-  have continuousLinearMapInProof : g ^ 3 ≤ G^[3] b := hG.derivIdealSheafIterate_pow_le hgb (c 3 (by norm_num) 2 le_rfl)
-  have s4Impl : 4 * g ^ 4 ≤ G^[4] b := hG.mulLeMax (c 4 (by norm_num) 3 (by norm_num)) subgroupInProof_2
-  have submonoidCondition : D ≤ G^[4] b := hD.trans (hG.mulLeMax (c 2 (by norm_num) 3 (by norm_num)) continuousLinearMapInProof)
-  have MatrixSubringIdentityCondition : D + 1 ≤ G^[5] b := hG.add_memInProof submonoidCondition (c 1 (by norm_num) 4 (by norm_num))
-  have e8 : 8 * g ^ 4 ≤ G^[4] b := hG.mulLeMax (c 8 (by norm_num) 3 (by norm_num)) subgroupInProof_2
-  have intermediateFieldIndepConditionMap : 8 * g ^ 4 + 1 ≤ G^[5] b := hG.add_memInProof e8 (c 1 (by norm_num) 4 (by norm_num))
-  have toNNRealSubmodule : 2 * (n + 1) ≤ G^[3] b := hG.mulLeMax (c 2 (by norm_num) 2 le_rfl) hn1
-  have modelInProof_3 : 2 * (n + 1) * (8 * g ^ 4 + 1) ≤ G^[6] b := hG.mulLeMax (hG.up toNNRealSubmodule (by norm_num)) intermediateFieldIndepConditionMap
-  have hPowEqSubmonoidCondition : 2 * (n + 1) * (8 * g ^ 4 + 1) * D ≤ G^[7] b := hG.mulLeMax modelInProof_3 (hG.up submonoidCondition (by norm_num))
-  have hPowEqAddMem_14 : 2 * (n + 1) * (8 * g ^ 4 + 1) * D + 1 ≤ G^[8] b := hG.add_memInProof hPowEqSubmonoidCondition (c 1 (by norm_num) 7 (by norm_num))
-  have g1 : g + 1 ≤ G^[3] b := hG.add_memInProof hgb (c 1 (by norm_num) 2 le_rfl)
-  have subDep_3 : (g + 1) ^ 8 ≤ G^[4] b := hG.derivIdealSheafIterate_pow_le g1 (c 8 (by norm_num) 3 (by norm_num))
-  have hmarkedImpl : 100 * (g + 1) ^ 8 ≤ G^[5] b := hG.mulLeMax (c 100 (by norm_num) 4 (by norm_num)) subDep_3
-  have hn' : arithmeticAbelianHeights_60 g n ≤ G^[6] b := hG.mulLeMax hmarkedImpl (hG.up hn1 (by norm_num))
+  have hgb : g ≤ G^[2] b := le_trans (by omega) (hG.le_iterate 2 b)
+  have hMb : M ≤ G^[2] b := le_trans (by omega) (hG.le_iterate 2 b)
+  have hn1 : n + 1 ≤ G^[2] b := le_trans (by omega) (hG.add_le_iterate 2 b)
+  have subgroupInProof_2 : g ^ 4 ≤ G^[3] b := hG.pow_le_iterate_succ hgb (c 4 (by norm_num) 2 le_rfl)
+  have continuousLinearMapInProof : g ^ 3 ≤ G^[3] b := hG.pow_le_iterate_succ hgb (c 3 (by norm_num) 2 le_rfl)
+  have s4Impl : 4 * g ^ 4 ≤ G^[4] b := hG.mul_le_iterate_succ (c 4 (by norm_num) 3 (by norm_num)) subgroupInProof_2
+  have submonoidCondition : D ≤ G^[4] b := hD.trans (hG.mul_le_iterate_succ (c 2 (by norm_num) 3 (by norm_num)) continuousLinearMapInProof)
+  have MatrixSubringIdentityCondition : D + 1 ≤ G^[5] b := hG.add_le_iterate_succ submonoidCondition (c 1 (by norm_num) 4 (by norm_num))
+  have e8 : 8 * g ^ 4 ≤ G^[4] b := hG.mul_le_iterate_succ (c 8 (by norm_num) 3 (by norm_num)) subgroupInProof_2
+  have intermediateFieldIndepConditionMap : 8 * g ^ 4 + 1 ≤ G^[5] b := hG.add_le_iterate_succ e8 (c 1 (by norm_num) 4 (by norm_num))
+  have toNNRealSubmodule : 2 * (n + 1) ≤ G^[3] b := hG.mul_le_iterate_succ (c 2 (by norm_num) 2 le_rfl) hn1
+  have modelInProof_3 : 2 * (n + 1) * (8 * g ^ 4 + 1) ≤ G^[6] b := hG.mul_le_iterate_succ (hG.up toNNRealSubmodule (by norm_num)) intermediateFieldIndepConditionMap
+  have hPowEqSubmonoidCondition : 2 * (n + 1) * (8 * g ^ 4 + 1) * D ≤ G^[7] b := hG.mul_le_iterate_succ modelInProof_3 (hG.up submonoidCondition (by norm_num))
+  have hPowEqAddMem_14 : 2 * (n + 1) * (8 * g ^ 4 + 1) * D + 1 ≤ G^[8] b := hG.add_le_iterate_succ hPowEqSubmonoidCondition (c 1 (by norm_num) 7 (by norm_num))
+  have g1 : g + 1 ≤ G^[3] b := hG.add_le_iterate_succ hgb (c 1 (by norm_num) 2 le_rfl)
+  have subDep_3 : (g + 1) ^ 8 ≤ G^[4] b := hG.pow_le_iterate_succ g1 (c 8 (by norm_num) 3 (by norm_num))
+  have hmarkedImpl : 100 * (g + 1) ^ 8 ≤ G^[5] b := hG.mul_le_iterate_succ (c 100 (by norm_num) 4 (by norm_num)) subDep_3
+  have hn' : arithmeticAbelianHeights_60 g n ≤ G^[6] b := hG.mul_le_iterate_succ hmarkedImpl (hG.up hn1 (by norm_num))
   have hb' : g + arithmeticAbelianHeights_60 g n + M ≤ G^[8] b :=
-    hG.add_memInProof (hG.add_memInProof (hG.up hgb (by norm_num)) hn') (hG.up hMb (by norm_num))
+    hG.add_le_iterate_succ (hG.add_le_iterate_succ (hG.up hgb (by norm_num)) hn') (hG.up hMb (by norm_num))
   have t1 : (2 * (n + 1) * (8 * g ^ 4 + 1) * D + 1) * G (g + arithmeticAbelianHeights_60 g n + M) ≤ G^[10] b :=
-    hG.mulLeMax (hG.up hPowEqAddMem_14 (by norm_num)) (hG.powBoundInProof_4 hb')
+    hG.mul_le_iterate_succ (hG.up hPowEqAddMem_14 (by norm_num)) (hG.powBoundInProof_4 hb')
   have cardLeAdd_3 : ∀ {α β : Type} {i : ℕ}, Nat.card α ≤ G^[i] b → Nat.card β ≤ G^[i] b →
-      Nat.card (α × β) ≤ G^[i + 1] b := fun ha hb => (Nat.card_prod _ _).le.trans (hG.mulLeMax ha hb)
+      Nat.card (α × β) ≤ G^[i + 1] b := fun ha hb => (Nat.card_prod _ _).le.trans (hG.mul_le_iterate_succ ha hb)
   have addBound_67 : ∀ {α β : Type} [Finite α] {i : ℕ}, Nat.card α ≤ G^[i] b → Nat.card β ≤ G^[i] b →
-      Nat.card (α → β) ≤ G^[i + 1] b := fun ha hb => Nat.card_fun.le.trans (hG.derivIdealSheafIterate_pow_le hb ha)
+      Nat.card (α → β) ≤ G^[i + 1] b := fun ha hb => Nat.card_fun.le.trans (hG.pow_le_iterate_succ hb ha)
   have tSubsetS : ∀ {k i : ℕ}, k ≤ G^[i] b → Nat.card (Fin k) ≤ G^[i] b := fun h => by simpa using h
   have AbsNatAbsMaxNoIndexClass : Nat.card (Fin g → Fin M) ≤ G^[3] b := addBound_67 (tSubsetS hgb) (tSubsetS hMb)
   have HasDerivAtCondition : Nat.card (CharZeroDerivationRankGermData g M) ≤ G^[4] b := cardLeAdd_3 AbsNatAbsMaxNoIndexClass AbsNatAbsMaxNoIndexClass
@@ -77,7 +77,7 @@ theorem factorialLePow_16 {G : ℕ → ℕ} (hG : ValuationCondition G) {g n M D
       (cardLeAdd_3 (addBound_67 (tSubsetS (hG.up hgb (by norm_num))) hCardEqCardSubtypeLe_2) (tSubsetS (hG.up hgb (by norm_num)))))
   have hS : cardInProof g M D (2 * (n + 1) * (8 * g ^ 4 + 1)) ≤ G^[10] b :=
     cardLeAdd_3 (hG.up T1 (by norm_num)) (cardLeAdd_3 (hG.up T2Impl (by norm_num)) SpanBoundArithmeticActionCondition)
-  exact hG.up (hG.add_memInProof t1 hS) (by norm_num)
+  exact hG.up (hG.add_le_iterate_succ t1 hS) (by norm_num)
 
 theorem hGGHsep (hL : ThetaSeriesEvalIsLinear) (hS : MvPolynomialTotalDegreeCondition_38) (hP : MvPolynomialMvPolynomialCondition_4)
     (hC : MatrixMvPolynomialCondition_16) : LiftPositivityCondition := by
@@ -87,7 +87,7 @@ theorem hGGHsep (hL : ThetaSeriesEvalIsLinear) (hS : MvPolynomialTotalDegreeCond
   obtain ⟨hMinpolyIdentity_2, hNatDegreeEqComputeDegree⟩ := powLeAdd_39 (n := n) hD
   have hconst := factorialLePow_16 hGG'.1 hD (n := n) (M := M)
   set m := 2 * (n + 1) * (8 * g ^ 4 + 1) with hm
-  obtain ⟨hD0, hEvalEqZero⟩ := (hSphereMembership g (arithmeticAbelianHeights_60 g n) hg).2 M hM hdvd τ hτ L i y hy
+  obtain ⟨hD0, argumentInProof_411⟩ := (hSphereMembership g (arithmeticAbelianHeights_60 g n) hg).2 M hM hdvd τ hτ L i y hy
   have polynomialPadicAlgCl_2 := logHeightMatrix_2 hL hS hP hC (n' := arithmeticAbelianHeights_60 g n) (m := m) hτ i H Λ
     evalPderiv_4 hD0 Ψ hΨ hhom (by omega)
     (hsepImpl M hM hdvd τ hτ L i y hy)
@@ -95,7 +95,7 @@ theorem hGGHsep (hL : ThetaSeriesEvalIsLinear) (hS : MvPolynomialTotalDegreeCond
   have hprop : ArithmeticAbelianHeightsCondition i (fun E : Fin g → EvenCarrier g M =>
       matrixDet_5 M τ (Subtype.val ∘ E)) (fun E => (Matrix.of fun a l => H (E a) l).det) :=
     ⟨Λ.det, funext fun E => by simp [matrixDetEqDet i evalPderiv_4 E]⟩
-  have hlowImpl := hEvalEqZero _ hprop
+  have hlowImpl := argumentInProof_411 _ hprop
   have listHeightLog : 0 ≤ logHeight y := logHeight_nonneg _
   have algebraMapInProof_150 : (0 : ℝ) ≤ finrank ℚ L := Nat.cast_nonneg _
   have hm1 : (1 : ℝ) ≤ m := by

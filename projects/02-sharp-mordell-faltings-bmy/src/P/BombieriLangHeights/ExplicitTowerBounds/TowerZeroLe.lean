@@ -161,9 +161,9 @@ theorem towerZeroLe : TowerFactorials.TowerComparisonsOfMonotone := by
         _ ≤ tower 2 (m + 3) := mulLeTower (nLeTower       h4) h2 (by omega) (by omega)
     have hpowImpl : 2 ^ (10 ^ 4 * n ^ 3) ≤ tower 4 (m + 3) :=
       aLeTower (powLeTower toIntegerInProof) (by norm_num) le_rfl
-    have differentiableOnEqExp : sizeDepth_2 g + 1 ≤ tower 4 (m + 3) := addLeTower_2 (towerBoundInProof_28 hX) (by omega)
+    have argumentInProof_397 : sizeDepth_2 g + 1 ≤ tower 4 (m + 3) := addLeTower_2 (towerBoundInProof_28 hX) (by omega)
     have hA : 2 ^ (10 ^ 4 * n ^ 3) * (sizeDepth_2 g + 1) ≤ tower 4 (m + 4) :=
-      mulLeTower hpowImpl differentiableOnEqExp (by omega) (by omega)
+      mulLeTower hpowImpl argumentInProof_397 (by omega) (by omega)
     have himageInProof : tower 4 (2 ^ (10 ^ 4 * n ^ 3) * (sizeDepth_2 g + 1)) ≤ tower 8 (m + 12) :=
       aLeTower ((towerBoundInProof 4 hA).trans_eq (towerIdentity_4 4 (m + 4) 4)) (by norm_num) (by omega)
     have hc' : c ≤ tower 8 (m + 12) := aLeTower hc le_rfl (by omega)

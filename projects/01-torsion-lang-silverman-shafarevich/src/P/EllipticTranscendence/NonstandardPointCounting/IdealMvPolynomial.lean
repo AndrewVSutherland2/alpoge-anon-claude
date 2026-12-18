@@ -69,13 +69,13 @@ theorem finsuppUpdateApplyEq {ι : Type} [DecidableEq ι] (j : ι) {μ ν : ι �
 theorem mvPolynomialNeZero_20 {ι : Type} [DecidableEq ι] (j : ι) {G : MvPolynomial ι ℂ} (hG : G ≠ 0) :
     mvPolynomialInProof_290 j G ≠ 0 := by
   have hNeInProof : G.support.Nonempty := MvPolynomial.support_nonempty.2 hG
-  obtain ⟨valueNeZero_2, hμ0, hsup⟩ := Finset.exists_mem_eq_sup G.support hNeInProof (fun μ => μ j)
-  have hd : valueNeZero_2 j = G.degreeOf j := by rw [MvPolynomial.degreeOf_eq_sup, hsup]
-  have hmem : valueNeZero_2 ∈ G.support.filter (fun μ => μ j = G.degreeOf j) := Finset.mem_filter.2 ⟨hμ0, hd⟩
+  obtain ⟨argumentInProof_443, hμ0, hsup⟩ := Finset.exists_mem_eq_sup G.support hNeInProof (fun μ => μ j)
+  have hd : argumentInProof_443 j = G.degreeOf j := by rw [MvPolynomial.degreeOf_eq_sup, hsup]
+  have hmem : argumentInProof_443 ∈ G.support.filter (fun μ => μ j = G.degreeOf j) := Finset.mem_filter.2 ⟨hμ0, hd⟩
   intro h0
-  have hc := congrArg (fun p : MvPolynomial _ _ => p.coeff (Finsupp.update valueNeZero_2 j 0)) h0
+  have hc := congrArg (fun p : MvPolynomial _ _ => p.coeff (Finsupp.update argumentInProof_443 j 0)) h0
   unfold mvPolynomialInProof_290 at hc
-  rw [MvPolynomial.coeff_sum, Finset.sum_eq_single valueNeZero_2, MvPolynomial.coeff_monomial, if_pos rfl,
+  rw [MvPolynomial.coeff_sum, Finset.sum_eq_single argumentInProof_443, MvPolynomial.coeff_monomial, if_pos rfl,
     MvPolynomial.coeff_zero] at hc
   · exact (MvPolynomial.mem_support_iff.1 hμ0) hc
   · intro μ hμ hne'
@@ -1011,7 +1011,7 @@ theorem decayLogSubgroup : UnlikelyIntersections.ModelPointCounting.SubgroupMode
     intro v hvImpl submoduleZMod_125
     rw [varsX_2 _ (hRInProof hps hSumUnivSixIdentity) hpB] at hvImpl
     exact submoduleZMod_125 hvImpl
-  rcases hex with hw | ⟨hk1Impl, hrel⟩ | ⟨hAlgebraMapNeZero, hl1Impl, hclImpl⟩ | h4 | ⟨hk1Impl, h5⟩
+  rcases hex with hw | ⟨hk1Impl, hrel⟩ | ⟨argumentInProof_405, hl1Impl, hclImpl⟩ | h4 | ⟨hk1Impl, h5⟩
   ·
     obtain ⟨v, submoduleZMod_125, hvImpl⟩ := zetaInProof_9 M T CharZeroSubmoduleCondition g (UnlikelyIntersections.GL.Loc T mvPolynomialInProof_18) Pm frameInProof hT hF S' hs' hw
     exact (hmax v hvImpl submoduleZMod_125).elim
@@ -1020,7 +1020,7 @@ theorem decayLogSubgroup : UnlikelyIntersections.ModelPointCounting.SubgroupMode
     have h2 := zetaInProof_8 M T CharZeroSubmoduleCondition g (UnlikelyIntersections.GL.Loc T mvPolynomialInProof_18) Pm frameInProof hT hF J0Impl.card finiteIndexInProof_26 hJi S' hs' hrel
     rwa [hUnivIdentity_17] at h2
   ·
-    obtain ⟨v, submoduleZMod_125, hvImpl⟩ := zetaInProof_10 M T CharZeroSubmoduleCondition g (UnlikelyIntersections.GL.Loc T mvPolynomialInProof_18) Pm frameInProof hT hF hl1Impl.symm hAlgebraMapNeZero S' hs' hclImpl
+    obtain ⟨v, submoduleZMod_125, hvImpl⟩ := zetaInProof_10 M T CharZeroSubmoduleCondition g (UnlikelyIntersections.GL.Loc T mvPolynomialInProof_18) Pm frameInProof hT hF hl1Impl.symm argumentInProof_405 S' hs' hclImpl
     exact (hmax v hvImpl submoduleZMod_125).elim
   ·
     exact (zetaInProof_7 subgroupInProof_2 M T CharZeroSubmoduleCondition g (UnlikelyIntersections.GL.Loc T mvPolynomialInProof_18) Pm frameInProof J0Impl.card finiteIndexInProof_26 hT hDimEqAdd hF hUnivEqBy_4 S' hs' hB' h4).elim

@@ -192,9 +192,9 @@ theorem mulBoundInProof_96 : ∀ c' : ℕ, ∃ naturalInProof_34 C₀ : ℕ, ∃
       _ = Θ ^ 13 * Real.sqrt N / 10 := by ring
   have hSqrtEqMulNonneg_4 : 0 ≤ Θ ^ 13 * Real.sqrt N := mul_nonneg (pow_nonneg hFrameIdentity_4 _) hSumBoundNonneg
   have hSqrtEqBy_34 : 20 * (Θ ^ 3 * Real.sqrt N) ≤ Θ ^ 13 * Real.sqrt N := by
-    have memComplSingletonIff : (20 : ℝ) ≤ Θ ^ 10 := by
+    have argumentInProof_436 : (20 : ℝ) ≤ Θ ^ 10 := by
       have := hPowIdentity_43 1 10 (by norm_num); simp only [pow_one] at this; linarith
-    have := mul_le_mul_of_nonneg_right memComplSingletonIff (mul_nonneg (pow_nonneg hFrameIdentity_4 3) hSumBoundNonneg)
+    have := mul_le_mul_of_nonneg_right argumentInProof_436 (mul_nonneg (pow_nonneg hFrameIdentity_4 3) hSumBoundNonneg)
     linarith
   have hSqrtEqMulLeMul_2 : Θ ^ 13 * Real.sqrt N ≤ q * q ^ 25 := mul_le_mul (hPowIdentity_712 13 (by norm_num)) hSqrtEqBy_41 hSumBoundNonneg hq0Impl
   have hSubmoduleLeH : sc.T ^ 6 * Real.log (h * sc.T ^ 2) ≤ h := by
@@ -223,26 +223,26 @@ theorem mulBoundInProof_96 : ∀ c' : ℕ, ∃ naturalInProof_34 C₀ : ℕ, ∃
     exact hLogBound_45.trans (hPowEqPowLeOfLeOne_3 50 10000 (by norm_num))
   ·
     have hTT : Real.log sc.T ≤ Real.log (h * sc.T) := by rw [logInProof_166]; linarith
-    have differentiableOnEqExp : (c' : ℝ) * Real.log sc.T ≤ sc.n * 1 := by
+    have argumentInProof_397 : (c' : ℝ) * Real.log sc.T ≤ sc.n * 1 := by
       have : (c' : ℝ) ≤ 2 * c' + 1 := by linarith [(Nat.cast_nonneg c' : (0 : ℝ) ≤ c')]
       have := mul_le_mul this hTT hValueNonneg_49 (by positivity)
       linarith
     have isPreconnectedInProof_12 : sc.T ^ c' ≤ Real.exp 1 ^ sc.n := by
       rw [← Real.log_le_log_iff (pow_pos hLtOfLtOfLeIdentity _) (by positivity), Real.log_pow, Real.log_pow, Real.log_exp]
-      exact differentiableOnEqExp
+      exact argumentInProof_397
     have he1 : Real.exp 1 ≤ 32 / 5 := by linarith [Real.exp_one_lt_d9]
     push_cast
     calc (5 : ℝ) ^ sc.n * sc.T ^ c' ≤ 5 ^ sc.n * (32 / 5) ^ sc.n :=
           mul_le_mul_of_nonneg_left (isPreconnectedInProof_12.trans (pow_le_pow_left₀ (Real.exp_pos 1).le he1 _)) (by positivity)
       _ = 2 ^ (5 * sc.n) := by rw [← mul_pow, pow_mul]; norm_num
   ·
-    have differentiableOnEqExp : ((2 * c' : ℕ) : ℝ) * Real.log (h * sc.T) ≤ sc.n * 1 := by
+    have argumentInProof_397 : ((2 * c' : ℕ) : ℝ) * Real.log (h * sc.T) ≤ sc.n * 1 := by
       push_cast
       linarith
     have isPreconnectedInProof_12 : (h * sc.T) ^ (2 * c') ≤ Real.exp 1 ^ sc.n := by
       rw [← Real.log_le_log_iff (pow_pos (mul_pos listHeightLog hLtOfLtOfLeIdentity) _) (by positivity), Real.log_pow, Real.log_pow,
         Real.log_exp]
-      exact differentiableOnEqExp
+      exact argumentInProof_397
     have he1 : Real.exp 1 ≤ 4 := by linarith [Real.exp_one_lt_d9]
     push_cast
     calc (2 : ℝ) ^ (5 * sc.n) * (h * sc.T) ^ (2 * c') ≤ 2 ^ (5 * sc.n) * 4 ^ sc.n :=

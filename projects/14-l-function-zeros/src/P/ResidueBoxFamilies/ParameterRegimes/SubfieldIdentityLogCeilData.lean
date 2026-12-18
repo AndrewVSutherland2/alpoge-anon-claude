@@ -182,7 +182,7 @@ theorem lamGe_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hL 
       mulBoundInProof_18 := logBound.mulBoundInProof_18
       hValueNonneg_7 := logBound.hValueNonneg_7
       hPowEqLog_2 := logBound.hPowEqLog_2 }
-  have hAlgebraMapNeZero : 0 ≤ elimInrDep_3 η m f s := Finset.sum_nonneg fun ℓ _ => valueNonneg_26 _ hη _ _ _
+  have argumentInProof_405 : 0 ≤ elimInrDep_3 η m f s := Finset.sum_nonneg fun ℓ _ => valueNonneg_26 _ hη _ _ _
   have hl1Impl : 0 ≤ elimInrDep_3 η m f (s + 1) := Finset.sum_nonneg fun ℓ _ => valueNonneg_26 _ hη _ _ _
   have hsum : (∑ π : Λ, ((MatrixInProof.matrixInProof_42 (shiftedProfile m f ((toFunInl_4 m s hs Λ).up π))).wt η m 0 (logInProof_3 η) -
       (MatrixInProof.matrixInProof_42 (shiftedProfile m f ((toFunInl_4 m s hs Λ).lo π))).wt η m 0 (logInProof_3 η))) =
@@ -220,7 +220,7 @@ theorem lamGe_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hL 
   have hAb : (A : ℝ) * h * (elimInrDep_3 η m f (s + 1) - elimInrDep_3 η m f s) * Real.log 2 ≤
       h * elimInrDep_3 η m f (s + 1) * Real.log 2 := by
     have extraInProof : (A : ℝ) * (elimInrDep_3 η m f (s + 1) - elimInrDep_3 η m f s) ≤ elimInrDep_3 η m f (s + 1) := by
-      nlinarith [mul_nonneg (NNReal.coe_nonneg A) hAlgebraMapNeZero, mul_le_mul_of_nonneg_right hA hl1Impl]
+      nlinarith [mul_nonneg (NNReal.coe_nonneg A) argumentInProof_405, mul_le_mul_of_nonneg_right hA hl1Impl]
     have := mul_le_mul_of_nonneg_left extraInProof (mul_nonneg hh.le hl2Impl.le)
     nlinarith [this]
   have hCardLeR : R ≤ ceilInProof_4 := by

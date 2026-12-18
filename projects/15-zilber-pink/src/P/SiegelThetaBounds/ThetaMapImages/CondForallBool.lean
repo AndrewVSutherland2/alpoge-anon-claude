@@ -10,18 +10,18 @@ open SiegelModularVarieties.F (totalDegreeEqAeval)
 open SiegelModularVarieties.GaloisOrbitLemmas (SubringValuationCondition IsAlgebraicValuationCondition natDegreeNeEval_2)
 open scoped IntermediateField
 
-def PostCarrier (W : Finset ℕ → Prop) (n : ℕ) (b : ℝ) (𝒬 : Finset ℕ) : Prop :=
+def CoveredUpToLogMass (W : Finset ℕ → Prop) (n : ℕ) (b : ℝ) (𝒬 : Finset ℕ) : Prop :=
   ∃ ℱ : Finset (Finset ℕ), ℱ.card ≤ n ∧ ∑ p ∈ 𝒬 \ ℱ.sup id, Real.log p ≤ b ∧ ∀ s ∈ ℱ, W s
-namespace PostCarrier
+namespace CoveredUpToLogMass
 variable {W W' : Finset ℕ → Prop} {n n' : ℕ} {b b' : ℝ} {𝒬 : Finset ℕ}
-theorem ackMembership (h : W 𝒬) : PostCarrier W 1 0 𝒬 := ⟨{𝒬}, by simp, by simp, by simpa⟩
-theorem aevalIff (h : ∑ p ∈ 𝒬, Real.log p ≤ b) : PostCarrier W 0 b 𝒬 := ⟨∅, le_rfl, by simpa using h, by simp⟩
-theorem mono (h : PostCarrier W n b 𝒬) (w : ∀ s, W s → W' s) (e : n ≤ n') (f : b ≤ b') : PostCarrier W' n' b' 𝒬 :=
+theorem ackMembership (h : W 𝒬) : CoveredUpToLogMass W 1 0 𝒬 := ⟨{𝒬}, by simp, by simp, by simpa⟩
+theorem aevalIff (h : ∑ p ∈ 𝒬, Real.log p ≤ b) : CoveredUpToLogMass W 0 b 𝒬 := ⟨∅, le_rfl, by simpa using h, by simp⟩
+theorem mono (h : CoveredUpToLogMass W n b 𝒬) (w : ∀ s, W s → W' s) (e : n ≤ n') (f : b ≤ b') : CoveredUpToLogMass W' n' b' 𝒬 :=
   let ⟨F, x, y, z⟩ := h; ⟨F, x.trans e, y.trans f, fun s a => w s (z s a)⟩
 theorem mvPolynomialNeAeval_2 {ι : Type} [Fintype ι] (R : ι → ℕ → Prop) (n : ι → ℕ) (b : ι → ℝ) (b0Impl : ∀ i, 0 ≤ b i) (h : ∀ p ∈ 𝒬, ∃ i, R i p)
-    (o : ∀ i (s : Finset ℕ), s.Nonempty → (∀ p ∈ s, R i p) → PostCarrier W (n i) (b i) s) : PostCarrier W (∑ i, n i) (∑ i, b i) 𝒬 := by
+    (o : ∀ i (s : Finset ℕ), s.Nonempty → (∀ p ∈ s, R i p) → CoveredUpToLogMass W (n i) (b i) s) : CoveredUpToLogMass W (∑ i, n i) (∑ i, b i) 𝒬 := by
   classical
-  choose F x y z using fun i => show PostCarrier W (n i) (b i) (𝒬.filter (R i)) from (𝒬.filter (R i)).eq_empty_or_nonempty.elim
+  choose F x y z using fun i => show CoveredUpToLogMass W (n i) (b i) (𝒬.filter (R i)) from (𝒬.filter (R i)).eq_empty_or_nonempty.elim
     (fun e => (aevalIff (by simpa [e] using b0Impl i)).mono (fun _ => id) (Nat.zero_le _) le_rfl)
     fun e => o i _ e fun p a => (Finset.mem_filter.1 a).2
   refine ⟨Finset.univ.biUnion F, Finset.card_biUnion_le.trans (Finset.sum_le_sum fun i _ => x i),
@@ -31,14 +31,14 @@ theorem mvPolynomialNeAeval_2 {ι : Type} [Fintype ι] (R : ι → ℕ → Prop)
   exact (h p a).imp fun i d => Finset.mem_sdiff.2 ⟨Finset.mem_filter.2 ⟨a, d⟩,
     fun e => c (Finset.sup_mono (f := id) (Finset.subset_biUnion_of_mem F (Finset.mem_univ i)) e)⟩
 theorem cardInProof_36 {ι : Type} [Fintype ι] (R : ι → ℕ → Prop) (b0Impl : 0 ≤ b) (h : ∀ p ∈ 𝒬, ∃ i, R i p)
-    (o : ∀ i (s : Finset ℕ), s.Nonempty → (∀ p ∈ s, R i p) → PostCarrier W n b s) : PostCarrier W (Fintype.card ι * n) (Fintype.card ι * b) 𝒬 := by
+    (o : ∀ i (s : Finset ℕ), s.Nonempty → (∀ p ∈ s, R i p) → CoveredUpToLogMass W n b s) : CoveredUpToLogMass W (Fintype.card ι * n) (Fintype.card ι * b) 𝒬 := by
   simpa using mvPolynomialNeAeval_2 R (fun _ => n) (fun _ => b) (fun _ => b0Impl) h o
 theorem instLogDetMax_2 (R : ℕ → Prop) (b0Impl : 0 ≤ b) (b1Impl : 0 ≤ b') (o : ∀ s : Finset ℕ, (∀ p ∈ s, p ∈ 𝒬 ∧ R p) → ∑ p ∈ s, Real.log p ≤ b)
-    (o' : ∀ s : Finset ℕ, s.Nonempty → (∀ p ∈ s, p ∈ 𝒬 ∧ ¬ R p) → PostCarrier W n b' s) : PostCarrier W n (b + b') 𝒬 := by
+    (o' : ∀ s : Finset ℕ, s.Nonempty → (∀ p ∈ s, p ∈ 𝒬 ∧ ¬ R p) → CoveredUpToLogMass W n b' s) : CoveredUpToLogMass W n (b + b') 𝒬 := by
   simpa using mvPolynomialNeAeval_2 (W := W) (𝒬 := 𝒬) (fun (t : Bool) p => cond t (p ∈ 𝒬 ∧ R p) (p ∈ 𝒬 ∧ ¬ R p)) (cond · 0 n) (cond · b b')
     (Bool.forall_bool.2 ⟨b1Impl, b0Impl⟩) (fun p a => (em (R p)).elim (fun r => ⟨true, a, r⟩) fun r => ⟨false, a, r⟩)
     (Bool.forall_bool.2 ⟨o', fun s _ a => aevalIff (o s a)⟩)
-theorem infinitePlaceLeLogHeight (h : PostCarrier W n b 𝒬) {B : ℝ} (argumentInProof_141 : 0 ≤ B) (w : ∀ s, W s → ∑ p ∈ s, Real.log p ≤ B) :
+theorem infinitePlaceLeLogHeight (h : CoveredUpToLogMass W n b 𝒬) {B : ℝ} (argumentInProof_141 : 0 ≤ B) (w : ∀ s, W s → ∑ p ∈ s, Real.log p ≤ B) :
     ∑ p ∈ 𝒬, Real.log p ≤ b + n * B := by
   obtain ⟨F, x, y, z⟩ := h
   have l := fun {s t : Finset ℕ} (a : s ⊆ t) => Finset.sum_le_sum_of_subset_of_nonneg a fun p _ _ => Real.log_natCast_nonneg p
@@ -48,7 +48,7 @@ theorem infinitePlaceLeLogHeight (h : PostCarrier W n b 𝒬) {B : ℝ} (argumen
     (Option.forall.2 ⟨fun s a => (l a).trans y, fun t s a => (l a).trans (w _ (z _ t.2))⟩)
   simp only [Fintype.sum_option, Option.elim, Finset.sum_const, Finset.card_univ, Fintype.card_coe, nsmul_eq_mul] at this
   exact this.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right (Nat.cast_le.2 x) argumentInProof_141))
-end PostCarrier
+end CoveredUpToLogMass
 
 variable {D : Dt} (C : D.BaseBaseIsAlgebraicYData) (ζ : ℂ) (m₀ m c : ℕ)
 def submoduleResidueField (B : ℕ) (η : ℝ) (y : MatrixMvPolynomialCondition D.n ℝ) (v : FlipCondition D.n ℤ) (s : Finset ℕ) : Prop :=
@@ -73,13 +73,13 @@ theorem imLmEqReLm {E F : Type} [Zero F] (e : submoduleSubmoduleZMod (C.r 3) E �
     (∀ T, y ((elimCond e c₀ t).μ T) = μ T) ∧ (∀ a, y (e (.inr (.inr (.inr (.inr (.inr a)))))) = ε a) ∧ ∀ W : F → Prop, W 0 → W z → W ω →
       (∀ j, W (χ j)) → (∀ j c, W (u j c)) → (∀ c, W (ρ c)) → (∀ T, W (μ T)) → (∀ a, W (ε a)) → ∀ i, W (y i) := by
   have h := e.injective.extend_apply (Sum.elim (cond · z ω) (Sum.elim χ (Sum.elim (fun p => u p.1 p.2) (Sum.elim ρ (Sum.elim μ ε))))) 0
-  refine ⟨_, h _, h _, fun _ => h _, fun _ _ => h _, fun _ => h _, fun _ => h _, fun _ => h _, fun W finsuppStrictBound w1Impl w2Impl submoduleExpSym submoduleInProof_20 hValuationEqMax mvPolynomialEval valuationMapAddEqOfLtLeftEq i => ?_⟩
+  refine ⟨_, h _, h _, fun _ => h _, fun _ _ => h _, fun _ => h _, fun _ => h _, fun _ => h _, fun W argumentInProof_399 w1Impl w2Impl submoduleExpSym submoduleInProof_20 hValuationEqMax mvPolynomialEval valuationMapAddEqOfLtLeftEq i => ?_⟩
   by_cases c : ∃ j, e j = i
   · obtain ⟨j, rfl⟩ := c
     rw [h]
     rcases j with (_ | _) | j | j | j | j | j
     exacts [w2Impl, w1Impl, submoduleExpSym _, submoduleInProof_20 _ _, hValuationEqMax _, mvPolynomialEval _, valuationMapAddEqOfLtLeftEq _]
-  · rw [Function.extend_apply' _ _ _ c]; exact finsuppStrictBound
+  · rw [Function.extend_apply' _ _ _ c]; exact argumentInProof_399
 theorem existsMvPolynomialMonic {k y η} (h : C.DerivationMvPolynomialCondition k y η) {c₀} (n0 : C.θ 3 y c₀ ≠ 0) : ∃ s ∈ k, s ≠ 0 ∧ IsOpenAnalyticOnNhdCondition η s ∧ ∀ c, IsOpenAnalyticOnNhdCondition η (s * totalDegreeEqAeval (C.θ 3) c₀ y c) := by
   obtain ⟨-, s, s0, h⟩ := h
   exact ⟨_, (h c₀).1, mul_ne_zero s0 n0, (h c₀).2, fun c => by rw [totalDegreeEqAeval, mul_assoc, mul_div_cancel₀ _ n0]; exact (h c).2⟩
@@ -130,8 +130,8 @@ theorem addBoundCls_2 : IsConnectedCondition_2 := by
     have primrecGtUnpair : Q ≤ Q * Q * P := by rw [mul_assoc]; exact Nat.le_mul_of_pos_right Q (Nat.mul_pos IsNoetherianRingIsAlgebraicCondition (by omega))
     have hd' : (Q : ℝ) + 1 + Q * ((Q * Q * P : ℕ) : ℝ) ^ e t ≤ P ^ d t := by exact_mod_cast hd
     have valuationSubringInProof_4 : (1 : ℝ) ≤ Q := Nat.one_le_cast.2 IsNoetherianRingIsAlgebraicCondition
-    have finsuppStrictBound : (0 : ℝ) ≤ ((Q * Q * P : ℕ) : ℝ) ^ e t := by positivity
-    have := PostCarrier.infinitePlaceLeLogHeight (W := submoduleResidueField (S.C D) ζ m₀ (m t) (c t) Q η y v) o (B := Q * (η + 1) / (Q * Q * P : ℕ) + ((Q * Q * P : ℕ) : ℝ) ^ e t)
+    have argumentInProof_399 : (0 : ℝ) ≤ ((Q * Q * P : ℕ) : ℝ) ^ e t := by positivity
+    have := CoveredUpToLogMass.infinitePlaceLeLogHeight (W := submoduleResidueField (S.C D) ζ m₀ (m t) (c t) Q η y v) o (B := Q * (η + 1) / (Q * Q * P : ℕ) + ((Q * Q * P : ℕ) : ℝ) ^ e t)
       (by positivity) (by
         rintro r ⟨I, x, k', _, y', w, rfl, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow⟩
         refine ((he t I x k' y' U N _ v r w b1Impl (pointSubmoduleLePow _ primrecGtUnpair).1 b2Impl ⟨a1, a2⟩ pr (argumentInProof_136.trans u1) (b3Impl.trans primrecGtUnpair)

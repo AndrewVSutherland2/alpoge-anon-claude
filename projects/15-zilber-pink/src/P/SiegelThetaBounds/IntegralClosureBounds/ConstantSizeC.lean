@@ -135,14 +135,14 @@ theorem cardBound_265 {c R g M : ℕ} {G : ℕ → ℕ} (h : subgroupInProof c G
   have h1 : ∑ n ∈ Finset.range (finiteDimensionalLeDegree G g), G n * (3 * (G n).factorial) ≤ E 6 R := up (polynomialIdentity_2 (k := 4) hR (Le.mprInProof
     (Le.subInProof_2 (by rw [Finset.card_range]; exact up h0)) fun n hn => by
       have := h.up hR ((Finset.mem_range.1 hn).le.trans h0) (up hc)
-      repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound))
+      repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536))
   have h2 : finiteDimensionalLeDegree G g * (QExpansionSystems.systemInProof_2 (ExplicitAbelianVarieties.factorialInProof_20 g M (4 * (g + 1).factorial)) + 1) ≤ E 6 R :=
     (Nat.le_add_right _ _).trans (rangePolynomialIdentityLe h hR hg hM hc).1
   have h3 := cardLeMinpoly 6 hg
   have h4 := cardLeMinpoly 6 hM
   refine polynomialIdentity_2 (k := 6) hR ?_
   rw [thetaHeightConstant, Fintype.card_fun, Fintype.card_fin, Fintype.card_sum, Fintype.card_fin]
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 open SiegelOptimalBounds SiegelOptimalBounds.G in
 theorem cardNe (h0 : submoduleField) {R g M : ℕ} (hR : IsLarge R) (hg : g ≤ R) (hM : 0 < M) (hR' : M ≤ R) (hd : factorialBound_15 PosDefIsUnitTheory.size g ∣ M) :

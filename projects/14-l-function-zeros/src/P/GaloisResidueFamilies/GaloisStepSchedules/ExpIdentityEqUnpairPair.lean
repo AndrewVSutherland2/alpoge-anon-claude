@@ -37,7 +37,7 @@ theorem spanEqZero_12 {w : PairMemDomUpperData L} {σ : Type} (s : Finset σ) (u
       rw [L2Filtration.addIdentity, hl a List.mem_cons_self, ih fun i hi => hl i (List.mem_cons_of_mem _ hi), add_zero]
   exact key _ fun i hi => hu i (Finset.mem_toList.1 hi)
 
-theorem spanIdentity_137 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {K : Set X} (hK : SmulBoxMatrixInfixlData K)
+theorem spanIdentity_137 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {K : Set X} (hK : IsPairingAdditiveCone K)
     (n : ℕ) (u : ℕ → X) (hu : ∀ j < n, u j ∈ K) :
     (boxSum Finset.univ fun i : Fin n => u i) = boxSum (Finset.range n) u := by
   classical

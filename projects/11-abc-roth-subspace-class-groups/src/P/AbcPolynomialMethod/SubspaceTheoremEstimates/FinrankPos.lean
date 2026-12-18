@@ -113,7 +113,7 @@ theorem updateEqSum_3 {κ : Type*} [DecidableEq κ] [Fintype κ] (e : κ → ℕ
 
 theorem finrankPos_4 : NormalHeightOfNormalized := by
   classical
-  intro IsUnitSubmonoidCondition hR N q d t u hN K _ _ hd B hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc1 hw hvImpl hvol hJImpl ξ hξ hGt_13
+  intro IsUnitSubmonoidCondition hR N q d t u hN K _ _ hd B hB T infinitePlaceInProof_42 argumentInProof_439 y hy c a J hc1 hw hvImpl hvol hJImpl ξ hξ hGt_13
   have hd1Impl : 1 ≤ d := by rw [← hd]; exact Module.finrank_pos
   have hAInProof_4 : (1 : ℝ) ≤ d := by exact_mod_cast hd1Impl
   have hAInProof_5 : (2 : ℝ) ≤ N := by exact_mod_cast hN
@@ -275,8 +275,8 @@ theorem finrankPos_4 : NormalHeightOfNormalized := by
       by_contra h
       push_neg at h
       simp [h] at h2
-    obtain ⟨b, hb⟩ := hdegImpl (submoduleZMod_2 v) i
-    obtain ⟨sigInProof, hxo⟩ := existsRingOfIntegersCoeEqAlgebraMap B (submoduleZMod_2 v) i (y b)
+    obtain ⟨b, hb⟩ := hdegImpl (argumentInProof_439 v) i
+    obtain ⟨sigInProof, hxo⟩ := existsRingOfIntegersCoeEqAlgebraMap B (argumentInProof_439 v) i (y b)
     have hHo : sigInProof ≠ 0 := by
       rintro rfl
       exact hb (by rw [← hxo]; simp)
@@ -286,7 +286,7 @@ theorem finrankPos_4 : NormalHeightOfNormalized := by
       rw [hxo]
       exact (hvImpl v hvT i b).trans (inv_anti₀ hNpos (le_self_pow₀ (aevalInProof_81 v) hai))
     have h1 := oneLePow_8 sigInProof hHo hd (by linarith : (0 : ℝ) ≤ Q * Real.exp J)
-      (fun w' => by rw [hxo]; exact hconj w' (submoduleZMod_2 v) i b) v
+      (fun w' => by rw [hxo]; exact hconj w' (argumentInProof_439 v) i b) v
     have h3 : 1 ≤ Real.exp (((d : ℝ) + 1) * J) * (Ideal.absNorm v.maximalIdeal.asIdeal : ℝ)⁻¹ :=
       h1.trans (mul_le_mul hInsertNotMem hvx (apply_nonneg _ _) (Real.exp_pos _).le)
     have h4 : (Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ≤ Real.exp (((d : ℝ) + 1) * J) := by
@@ -343,7 +343,7 @@ theorem finrankPos_4 : NormalHeightOfNormalized := by
       rw [hInrIdentity_11]
       simp only [logIdeal_7, Finset.sum_empty]
       exact mul_nonneg (by positivity) hIdealEqBy.le
-  have hv' : ∀ v ∈ T', ∀ i b, v (matrixFormValue B (submoduleZMod_2 v) i fun j => ((y b j : 𝓞 K) : K)) ≤
+  have hv' : ∀ v ∈ T', ∀ i b, v (matrixFormValue B (argumentInProof_439 v) i fun j => ((y b j : 𝓞 K) : K)) ≤
       ((Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ^ a' v i)⁻¹ := by
     intro v hvm i b
     have hvT := ((hHTIff v).1 hvm).1
@@ -351,7 +351,7 @@ theorem finrankPos_4 : NormalHeightOfNormalized := by
       (inv_anti₀ (pow_pos (by linarith [aevalInProof_81 v]) _) (pow_le_pow_right₀ (aevalInProof_81 v) (hByIdentity_41 v i)))
   have hInfinitePlaceBound_3 : (∑ w : InfinitePlace K, ∑ i : Fin N, (w.mult : ℝ) * c w i) * J - logIdeal_3 T' a' ≤
       -((d : ℝ) * J / ((t : ℝ) + 1)) := by rw [hLogIdealIdentity]; exact hIntegralIdentityEqVleft
-  exact hR N q d t u hN K hd B hB T' infinitePlaceInProof_42 submoduleZMod_2 y hy c a' J hc1 hc2Impl hdegImpl
+  exact hR N q d t u hN K hd B hB T' infinitePlaceInProof_42 argumentInProof_439 y hy c a' J hc1 hc2Impl hdegImpl
     (fun v hvImpl => ((hHTIff v).1 hvImpl).2) hLogBound_38 horder hw hv' hInfinitePlaceBound_3 hLogDiscrEqBy_6 ξ hξ hGt_13
 
 end ExplicitBounds.SubspaceTheorem

@@ -3,7 +3,7 @@ module
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.GaussianGeometryIsDense
-public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
+public import P.Framework.GaussianModelRealization.PartitionPaths.RenamedBlock
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SubHI
 public import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
@@ -24,9 +24,9 @@ namespace ZeroFreeHalfPlane
 open ArithmeticProofFramework RadialMetricAction ResidueGeometry
 
 theorem resEq_2 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] (u : ℕ → X) :
-    ∀ N, ResidueGeometry.succBoxMem u N = RadialMetricAction.succBoxMem u N
+    ∀ N, ResidueGeometry.partialBoxSum u N = RadialMetricAction.partialBoxSum u N
   | 0 => rfl
-  | N + 1 => by rw [ResidueGeometry.succBoxMem, RadialMetricAction.succBoxMem, resEq_2 u N]
+  | N + 1 => by rw [ResidueGeometry.partialBoxSum, RadialMetricAction.partialBoxSum, resEq_2 u N]
 
 theorem matrixEqZero_152 {A : ArithmeticGaussianGeometry} {I I' : Finset MixedAlphabetIndex} {y : A.M.F} {x : PartitionPath MixedAlphabetIndex}
     (hy : RenamingDisjointCondition I y) (hx : x.IsFiltrationOn I') (hxp : x.IsFinitelySupportedFiltration) (hd : Disjoint I I') : conePairing y (A.F x) = 0 := by
@@ -62,8 +62,8 @@ theorem matrixNonpos_16 {A : ArithmeticGaussianGeometry} (P : Nat.Primes) {I I' 
   have hn := mulBoundInProof_63 (X := (A.res P).M.F) hc' (matrixCondition_6 (W := A.res P) hxp)
     (moveIdentity_13 (W := A.res P) hx) hN
   calc (N : ℝ) * conePairing ((A.res P).F x) (A.reduceFiltration P y)
-      ≤ conePairing (RadialMetricAction.succBoxMem (fun i => σ i • (A.res P).F x) N) (A.reduceFiltration P y) := hsum
-    _ ≤ radius (RadialMetricAction.succBoxMem (fun i => σ i • (A.res P).F x) N) * radius (A.reduceFiltration P y) := (le_abs_self _).trans (matrixLeMul _ _)
+      ≤ conePairing (RadialMetricAction.partialBoxSum (fun i => σ i • (A.res P).F x) N) (A.reduceFiltration P y) := hsum
+    _ ≤ radius (RadialMetricAction.partialBoxSum (fun i => σ i • (A.res P).F x) N) * radius (A.reduceFiltration P y) := (le_abs_self _).trans (matrixLeMul _ _)
     _ ≤ radius ((A.res P).F x) * √N * radius (A.reduceFiltration P y) := by
       rw [← resEq_2]
       exact mul_le_mul_of_nonneg_right hn (by unfold radius; exact dist_nonneg)

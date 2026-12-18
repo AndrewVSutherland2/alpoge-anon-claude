@@ -127,13 +127,13 @@ theorem subalgebraBound_15 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.Ne
       logInProof_24 subalgebraInProof.a₀ (R.S (.inl ν)) := by
     funext τ
     exact matrixEqLog_7 (by linarith) hx0 hη subalgebraInProof.valuationIdentityIdentity_5 (subalgebraInProof.powBoundInProof_61 ν) (fun j hj => subalgebraInProof.ψ_zero ν τ j hj)
-  have differentiableOnEqExp : 1 ≤ Real.log subalgebraInProof.x := by
+  have argumentInProof_397 : 1 ≤ Real.log subalgebraInProof.x := by
     rw [← Real.log_exp 1]
     exact Real.log_le_log (Real.exp_pos 1) (by linarith [Real.exp_one_lt_d9])
   have hm : subalgebraInProof.sc.n ≤ subalgebraInProof.mvPolynomialInProof_5 := by
     rw [subalgebraInProof.scales.n_eq]
     unfold QuantitativeNeZeroStartScData.mvPolynomialInProof_5
-    exact Nat.ceil_mono (le_mul_of_one_le_right hx0.le (one_le_pow₀ differentiableOnEqExp))
+    exact Nat.ceil_mono (le_mul_of_one_le_right hx0.le (one_le_pow₀ argumentInProof_397))
   have hd : (Fintype.card subalgebraInProof.w.D : ℝ) ≤ subalgebraInProof.sc.τ * R.sc'.lo := by
     rw [R.hScEqSubalgebra]
     have hD := subalgebraInProof.w.cardLeAlgebraMap

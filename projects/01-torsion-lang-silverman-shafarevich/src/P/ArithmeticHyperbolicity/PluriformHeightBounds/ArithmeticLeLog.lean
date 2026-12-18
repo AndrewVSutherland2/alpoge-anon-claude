@@ -32,7 +32,7 @@ theorem logBound_478 {F : Type} [Field F] [NumberField F] (w : FinitePlace F)
   have hN : (1 : ℝ) < Ideal.absNorm w.maximalIdeal.asIdeal := by
     exact_mod_cast HeightOneSpectrum.one_lt_absNorm w.maximalIdeal
   have hL : 0 < Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) := Real.log_pos hN
-  have differentiableOnEqExp : Real.log (w x) = k * Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) := by
+  have argumentInProof_397 : Real.log (w x) = k * Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) := by
     rw [hk, Real.log_zpow]
   have hle : Real.log (w x) ≤ log⁺ (w x) := by rw [Real.posLog_apply]; exact le_max_right _ _
   have hpos : 0 ≤ log⁺ (w x) := Real.posLog_nonneg
@@ -73,7 +73,7 @@ theorem logBound_532 {F ι ι' κ : Type} [Field F] [NumberField F] [Fintype κ]
           (if ∃ i', w (y' i') ≠ 1 then Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) else 0) +
         ∑ l, 2 * log⁺ (w (s l)) := by
   have hx' : x' ≠ 0 := left_ne_zero_of_mul (hx ▸ hx0)
-  have differentiableOnEqExp : Real.log (w x) = Real.log (w x') + ∑ l, Real.log (w (s l)) := by
+  have argumentInProof_397 : Real.log (w x) = Real.log (w x') + ∑ l, Real.log (w (s l)) := by
     rw [hx, map_mul, map_prod, Real.log_mul (FinitePlace.pos_iff.mpr hx').ne',
       Real.log_prod fun l _ => (FinitePlace.pos_iff.mpr (hs l)).ne']
     exact Finset.prod_ne_zero_iff.mpr fun l _ => (FinitePlace.pos_iff.mpr (hs l)).ne'
@@ -91,13 +91,13 @@ theorem multBound_7 {F κ : Type} [Field F] [Fintype κ] (v : InfinitePlace F)
     (v.mult : ℝ) * Real.log (v x) ≤
       v.mult * Real.log (v x') + ∑ l, (v.mult : ℝ) * log⁺ (v (s l)) := by
   have hx' : x' ≠ 0 := left_ne_zero_of_mul (hx ▸ hx0)
-  have differentiableOnEqExp : Real.log (v x) = Real.log (v x') + ∑ l, Real.log (v (s l)) := by
+  have argumentInProof_397 : Real.log (v x) = Real.log (v x') + ∑ l, Real.log (v (s l)) := by
     rw [hx, map_mul, map_prod, Real.log_mul (v.pos_iff.mpr hx').ne',
       Real.log_prod fun l _ => (v.pos_iff.mpr (hs l)).ne']
     exact Finset.prod_ne_zero_iff.mpr fun l _ => (v.pos_iff.mpr (hs l)).ne'
   have h : ∑ l, Real.log (v (s l)) ≤ ∑ l, log⁺ (v (s l)) := Finset.sum_le_sum fun l _ => by
     rw [Real.posLog_apply]; exact le_max_right _ _
-  rw [differentiableOnEqExp, ← Finset.mul_sum]
+  rw [argumentInProof_397, ← Finset.mul_sum]
   have : (0 : ℝ) ≤ v.mult := Nat.cast_nonneg _
   nlinarith
 

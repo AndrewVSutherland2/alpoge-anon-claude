@@ -54,7 +54,7 @@ theorem mulMemLinearMap {n : ℕ} (W : Submodule ℝ (MatrixMvPolynomialConditio
   rw [← toLin'_apply', toLin'_toMatrix', LinearMap.range_comp_of_range_eq_top _ ((LinearMap.range_eq_top (f := g)).2 fun x =>
     ⟨x, LinearMap.congr_fun e x⟩), W.range_subtype]
 theorem mulIdentity_1082 {b : ℝ} {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} {t P : FlipCondition D.n ℝ} : idealAddSubmonoid b D y t P ↔ ∀ B : FlipCondition D.n ℝ, (∃ u, B *ᵥ u ≠ 0) →
-    (∀ u, P *ᵥ B *ᵥ u = B *ᵥ u ∧ B *ᵥ u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ B *ᵥ u = 0) → ∃ v, (∃ w, ad D.L ℝ y *ᵥ w = v) ∧ t *ᵥ v = v ∧ instValuationSubringMax D y v ≤ 1 ∧
+    (∀ u, P *ᵥ B *ᵥ u = B *ᵥ u ∧ B *ᵥ u ⬝ᵥ killingMatrix D.L ℝ *ᵥ B *ᵥ u = 0) → ∃ v, (∃ w, ad D.L ℝ y *ᵥ w = v) ∧ t *ᵥ v = v ∧ instValuationSubringMax D y v ≤ 1 ∧
       ∃ u, instValuationSubringMax D y (B *ᵥ u) ≤ 1 ∧ ∀ u', 1 ≤ b * instValuationSubringMax D y (ad D.L ℝ v *ᵥ B *ᵥ u - B *ᵥ u') :=
   (Function.Surjective.forall mulMemLinearMap).trans (forall_congr' fun B => by simp [Submodule.ne_bot_iff, Dt.pp])
 set_option synthInstance.maxSize 9999 in
@@ -66,10 +66,10 @@ theorem vanishingIdealEqIdeal {F : ℕ → ℕ} (g : submoduleCompletion F) : Su
   have : CsImpl ℝ (sAImpl b) t 0 := ⟨ht⟩
   have : ∀ x, CsImpl ℝ (sAImpl b) ((D.L.c x).map (Int.cast : ℤ → ℝ)) 1 := fun x => ⟨fun z => (CsImpl.int (c := D.L.c x z.1 z.2.1) (h := ⟨Int.ofNat_le.1
     ((Int.natCast_natAbs _).trans_le (show _ ≤ (R : ℤ) by simpa [ad, Pi.single_apply] using l.2 x z.1 z.2.1))⟩)).al z.2.2⟩
-  have : CsImpl ℝ (sAImpl b) (isKillingDistinct D.L ℝ) 9 := ⟨(show of (fun x z => ((D.L.c x).map (Int.cast : ℤ → ℝ) * (D.L.c z).map (Int.cast : ℤ → ℝ)).trace) =
-    isKillingDistinct D.L ℝ from ext fun x z => by simp [isKillingDistinct, trace, mul_apply]) ▸ integralBound _ 9⟩
+  have : CsImpl ℝ (sAImpl b) (killingMatrix D.L ℝ) 9 := ⟨(show of (fun x z => ((D.L.c x).map (Int.cast : ℤ → ℝ) * (D.L.c z).map (Int.cast : ℤ → ℝ)).trace) =
+    killingMatrix D.L ℝ from ext fun x z => by simp [killingMatrix, trace, mul_apply]) ▸ integralBound _ 9⟩
   have : CsImpl ℝ (sAImpl b) (ad D.L ℝ y) 9 := ⟨integralBound (b := ∑ x, y x • (D.L.c x).map (Int.cast : ℤ → ℝ)) _ 9⟩
-  have : CsImpl ℝ (sAImpl b) (D.summableGtExp y) 19 := ⟨integralBound (b := -(isKillingDistinct D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2))) _ 19⟩
+  have : CsImpl ℝ (sAImpl b) (D.summableGtExp y) 19 := ⟨integralBound (b := -(killingMatrix D.L ℝ * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2))) _ 19⟩
   have a : valuationSubringInProof ℝ (sAImpl b) (ad D.L ℝ) 9 := (inferInstance : valuationSubringInProof ℝ (sAImpl b) (fun v : MatrixMvPolynomialCondition D.n ℝ => ∑ x, v x • (D.L.c x).map (Int.cast : ℤ → ℝ)) _).up
   have := a.comp
   have d : elimCard ((sAImpl b).mvPolynomialInProof_3 60) fun u : ℝ => ∃ P', idealMvPolynomial_6 D P' ∧ idealAddSubmonoid u D y t P' := by
@@ -78,7 +78,7 @@ theorem vanishingIdealEqIdeal {F : ℕ → ℕ} (g : submoduleCompletion F) : Su
   have p : (D.summableGtExp y).PosDef := (connectedComponentIn_subset _ _ m).2
   refine (ForAllDataInProof.mvPolynomialEqLam _ ((sAImpl b).factorialBoundIdentity 60)).1 _ d ((existsValuationSubringAlgebraMap (q := instValuationSubringMax D y) (by unfold instValuationSubringMax; fun_prop) (fun c u => by
       simp only [instValuationSubringMax, mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul]; ring) (fun u z => p.dotProduct_mulVec_pos z)
-    (C := {x | P *ᵥ x = x ∧ x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0}) (S := {v ∈ D.pp y | t *ᵥ v = v})
+    (C := {x | P *ᵥ x = x ∧ x ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0}) (S := {v ∈ D.pp y | t *ᵥ v = v})
     ((isClosed_eq (by fun_prop) (by fun_prop)).inter (isClosed_eq (by fun_prop) (by fun_prop)))
     (fun c v s => ⟨Submodule.smul_mem _ c s.1, by rw [mulVec_smul, s.2]⟩) (a := fun v => (ad D.L ℝ v).mulVecLin)
     (fun c v x => by simp [ad, mul_smul, ← Finset.smul_sum, smul_mulVec]) fun W w => h W fun x k =>

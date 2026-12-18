@@ -12,7 +12,7 @@ open PureShimura PureShimura.Dt Matrix MvPolynomial
 open SiegelOptimalBounds (MvPolynomialEvalCondition_5 SubfieldWittVectorCondition)
 open MixedSiegelBounds (MvPolynomialUnivCondition)
 
-def mvPowerSeries_3 (D : Dt) (R : ℕ) : Prop := IsLarge R ∧ MatrixDerivationCondition D.L R ∧ MvPolynomialMatrixCondition ℝ R D.y₀
+def mvPowerSeries_3 (D : Dt) (R : ℕ) : Prop := IsLarge R ∧ Small D.L R ∧ MvPolynomialMatrixCondition ℝ R D.y₀
 def subalgebraInProof_3 {σ τ : Type} (R : ℕ) (α : Matrix σ τ ℚ) : Prop := ∀ i j, IsAlgebraicSubringCondition R (α i j)
 def subringMvPolynomial {n : ℕ} (R : ℕ) (γ : memPts n) : Prop := ∀ i j, |γ.1 i j| ≤ R ∧ |γ⁻¹.1 i j| ≤ R
 def subringInProof (M R : ℕ) : Prop := 0 < M ∧ 3 ∣ M ∧ M ≤ R
@@ -60,7 +60,7 @@ structure ExplicitInequalitiesImpl : Prop where
   grImpl : ∀ D D' α z M M' R, mvPowerSeries_3 D R → mvPowerSeries_3 D' R → subringInProof M R → subringInProof M' R → subalgebraInProof_3 R α → MvPolynomialMatrixCondition ℝ R z → submoduleInProof_31 D D' α z →
     ElimCardValuationSubringCondition (F R) (MatrixCardCondition D.X ((S.C D).θ M) fun y => (S.C D').θ M' (matrixInProof_4 α *ᵥ y + z))
 def GeneralTypeCardCondition : Prop := ∃ S, ExplicitInequalitiesImpl F S
-def ContainsSpecialLinearPtsCondition : Prop := ∀ n (L : LieLattice n) R, IsLarge R → MatrixDerivationCondition L R → ∀ J ∈ pts L, ∃ J' ∈ hermitianDomain L J, MvPolynomialMatrixCondition ℝ (F R) J'
+def ContainsSpecialLinearPtsCondition : Prop := ∀ n (L : LieLattice n) R, IsLarge R → Small L R → ∀ J ∈ periodPoints L, ∃ J' ∈ hermitianDomain L J, MvPolynomialMatrixCondition ℝ (F R) J'
 def SubmoduleIsHomogeneousCondition : Prop := ∀ D R, mvPowerSeries_3 D R → SubMembershipArithmeticAction_5 D (F R) ∧ FlipConditionCondition D R (F R) ∧ ∀ M, 0 < M → M ≤ R → SubMembershipSubgroupCondition D M (F R)
 def ContainsSpecialLinearCondition : Prop := ∀ D R, mvPowerSeries_3 D R → SubalgebraSubIffCondition (S.C D) (F R)
 def AffineHeightInlIdentityCondition : Prop := ∀ D R, mvPowerSeries_3 D R → SubalgebraSubIffCondition_2 (S.C D) (F R)
@@ -86,9 +86,9 @@ structure polynomialInProof_3 {D : Dt} (C : D.BaseBaseIsAlgebraicYData) (M b : �
   grImpl : ∀ γ ∈ D.subMembership 1, ElimCardValuationSubringCondition b (MatrixCardCondition D.X (C.θ M) fun y => C.θ M (arithmeticAction γ y)) ∧ ElimCardValuationSubringCondition b (MatrixCardCondition D.X (C.θ M) (C.θ 3))
   gen : SubMembershipSubgroupCondition D M b
   ofRealIdentity : SubMembershipUnivCondition C b
-def PolynomialMonotoneCondition : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) M b c, polynomialInProof_3 C M b → (∀ e, Monotone (c · e)) → NormedAddCommGroupNormedSpace_2 D (C.θ 3) b c → ∀ J ∈ pts D.L, D.y₀ ∈ hermitianDomain D.L J →
+def PolynomialMonotoneCondition : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) M b c, polynomialInProof_3 C M b → (∀ e, Monotone (c · e)) → NormedAddCommGroupNormedSpace_2 D (C.θ 3) b c → ∀ J ∈ periodPoints D.L, D.y₀ ∈ hermitianDomain D.L J →
   ∃ (r : ℕ) (θ : Fin r → FrameMatrix D.L J → ℂ), ∃ ζ, ModelInProof D.L J θ M (A 30 b) ζ ∧
-    NumberFieldFinrankCondition_5 D.L J θ M ζ (fun δ e => iteratedTower 9 (c (iteratedTower 3 (δ + A 30 b)) (A 30 b * e) + δ + e + A 30 b)) (A 30 b)
+    OptimalBoundsOverFGFields D.L J θ M ζ (fun δ e => iteratedTower 9 (c (iteratedTower 3 (δ + A 30 b)) (A 30 b * e) + δ + e + A 30 b)) (A 30 b)
 def PolynomialMonotoneConditionCondition : Prop := ∀ (D : Dt) M, 0 < M → 3 ∣ M → ∃ (C : D.BaseBaseIsAlgebraicYData) (b : ℕ), polynomialInProof_3 C M b
 def MonotoneConditionUniformCondition : Prop := PolynomialMonotoneConditionCondition → PolynomialMonotoneCondition → (MonotoneCondition_8 → UniformImpl) ∧ (SubmoduleCardCondition_6 → ExplicitConstantsFormImpl)
 structure SubringLamCondition : Prop where
@@ -98,6 +98,6 @@ structure SubringLamCondition : Prop where
   red : SubmoduleIsHomogeneousCondition F
   ar : ContainsSpecialLinearCondition F S ∧ AffineHeightInlIdentityCondition F S ∧ ContainsSpecialLinearPderivCondition F S
   logLeFinrank : BinaryPolynomialTopCondition F S
-def HImageDisjointAckConditionCondition : Prop := ToRCondition → PolynomialMonotoneCondition → ∀ F S, SubringLamCondition F S → ComputableNumberFieldCondition
+def HImageDisjointAckConditionCondition : Prop := ToRCondition → PolynomialMonotoneCondition → ∀ F S, SubringLamCondition F S → BoundedModelAndOptimalBounds
 
 end PureShimuraBounds

@@ -40,6 +40,6 @@ def BijectiveFderivCondition : Prop := ∀ b, IsLarge b → ∃ ξ, (∀ z : ℂ
 def MeasurableSpaceMeasureCondition : Prop := ForAllData fun L J M s => ∀ Γ, Index L J Γ s → ∀ r (Θ : Fin r → FrameMatrix L J → ℂ) ζ, ProjectiveModel L J Θ (Γ ⊓ congruenceSubgroup L J M) s ζ →
   ∃ R < ackermannBound s, s ≤ R ∧ IsLarge R ∧ KeepKeepData L J Θ (Γ ⊓ congruenceSubgroup L J M) M R
 def MatrixConditionMulActionCondition : Prop := SubMembershipContainsSpecialLinear → mvPolynomialInProof_154 → IsOfFinAddOrderLinearIndependent → ContainsSpecialLinearSubMembership → SubMembershipRelIndexCondition_2 → SubmoduleSubalgebraCondition_4 → SubmonoidEndAnalyticOnNhdCondition → CardSubMembershipCondition_2 → ContainsSpecialLinearMatrixCondition → ContainsSpecialLinearCardCondition_35 → NumberFieldGeneralPositionCondition → BijectiveFderivCondition → ∀ F, ContainsSpecialLinearAckMinpolyData F → CanonicalModels.ModelSpecCondition_3 F → MeasurableSpaceMeasureCondition
-def MvPolynomialEvalCondition_4 : Prop := SubringContainsSpecialLinear → MeasurableSpaceMeasureCondition → CoeffCondition → AnyModelBoundsWithEqns
+def MvPolynomialEvalCondition_4 : Prop := SubringContainsSpecialLinear → MeasurableSpaceMeasureCondition → OptimalBoundsAndSpecialEquations → AnyModelBoundsWithEqns
 
 end PureShimuraBounds.RelIndexSepTheory

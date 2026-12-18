@@ -37,7 +37,7 @@ private lemma logBound_552 {z w : ℂ} (hzw : w * 108 ^ 3 = z ^ 3) :
       rw [hm', max_eq_right hw, div_pow, ← hn]
       field_simp
   have hmpos : 0 < m := lt_of_lt_of_le one_pos (le_max_left _ _)
-  have differentiableOnEqExp : Real.log (1 + ‖z‖) ≤ Real.log 109 + Real.log m := by
+  have argumentInProof_397 : Real.log (1 + ‖z‖) ≤ Real.log 109 + Real.log m := by
     rw [← Real.log_mul (by norm_num) hmpos.ne']
     exact Real.log_le_log (by positivity) h1
   have hlm : Real.log m = Real.log (max 1 ‖w‖) / 3 := by
@@ -185,7 +185,7 @@ theorem hEvalCardCondition : CorollariesCondition_177 := by
   refine ⟨?_, ?_, ?_⟩
   · nlinarith
   · have hpos : 0 < 1 + ‖Λ.g₂‖ := by positivity
-    have memComplSingletonIff : Real.log 20 ≤ 4 := by
+    have argumentInProof_436 : Real.log 20 ≤ 4 := by
       have h1 : Real.log 20 ≤ 5 * Real.log 2 := by
         calc Real.log 20 ≤ Real.log (2 ^ 5) := Real.log_le_log (by norm_num) (by norm_num)
           _ = 5 * Real.log 2 := by rw [Real.log_pow]; norm_num

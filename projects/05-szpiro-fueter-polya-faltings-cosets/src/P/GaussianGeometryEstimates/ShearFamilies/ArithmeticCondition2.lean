@@ -14,13 +14,13 @@ def SubmoduleInjectiveCondition : Prop :=
 def SubmoduleLocCondition_8 : Prop :=
   ∀ {A : ArithmeticGaussianGeometry} {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleInProof_16) (α γ : σ) (y : A.M.F) (ρ k H : ℕ)
     (N : Fin k → ℤ) (π' : ℝ),
-    (∀ δ, Loc (Z δ)) → 0 ≤ π' → (∀ v, fderivEqAdd (castGtNeSec Z) (castGtNeSec (submoduleInProof_42 Z α γ 1 (N v))) ≤ π') → Function.Injective N →
+    (∀ δ, Loc (Z δ)) → 0 ≤ π' → (∀ v, tvDist (castGtNeSec Z) (castGtNeSec (submoduleInProof_42 Z α γ 1 (N v))) ≤ π') → Function.Injective N →
     (∀ v, |N v| ≤ H) → 1 ≤ H → A.IsFiniteStepGenerated y → BinaryForms.IsIntegerStepWithin y ρ → Nonempty (BaseRedAlgebraMapOnFunData Z α γ y ρ k N H π')
 
 def SubmoduleDisjointCondition_3 : Prop :=
   ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleInProof_16) (α γ : σ) (I I' : Finset MixedAlphabetIndex) (x c π : ℝ) (χ : ℤ),
     α ≠ γ → DependsOnMeasureCondition (fun _ : Unit => Z α) (fun _ => x) I' → Disjoint I I' → (∀ δ, δ ≠ α → DependsOn (Z δ) (I : Set MixedAlphabetIndex)) →
-    eventProbability (fun ω => Real.exp c < |(Z γ ω : ℝ)|) ≤ π → fderivEqAdd (castGtNeSec Z) (castGtNeSec (submoduleInProof_42 Z α γ 1 χ)) ≤ π + 2 * |(χ : ℝ)| * Real.exp (c - x)
+    eventProbability (fun ω => Real.exp c < |(Z γ ω : ℝ)|) ≤ π → tvDist (castGtNeSec Z) (castGtNeSec (submoduleInProof_42 Z α γ 1 χ)) ≤ π + 2 * |(χ : ℝ)| * Real.exp (c - x)
 
 def SubmoduleCondition_14 : Prop :=
   ∀ {A : ArithmeticGaussianGeometry} {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → submoduleInProof_16} {α γ : σ} {y : A.M.F} {ρ k H : ℕ}

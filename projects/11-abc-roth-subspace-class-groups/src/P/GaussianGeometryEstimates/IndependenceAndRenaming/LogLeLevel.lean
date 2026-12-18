@@ -66,26 +66,26 @@ theorem degLogLeLog {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {C J
   have hRangeNotMem := mul_le_mul_of_nonneg_left hdist (valueNonneg V.shiftByNegFirstMoment)
   linarith
 
-private theorem explicitBoundsEq_5 {A : ArithmeticGaussianGeometry} (g : subgroupEquiv) (T : A.M.Sub Unit) :
+private theorem explicitBoundsEq_5 {A : ArithmeticGaussianGeometry} (g : mixedRenamingGroup) (T : A.M.Sub Unit) :
     A.toGaussianGeometry.actFiltration g (L2Filtration.ofLatticeElement T) = L2Filtration.ofLatticeElement (PrimesStepTheory.subInProof_99 A g T) := by
   refine L2Filtration.ext (funext fun a => ?_)
   rw [A.toGaussianGeometry.stepEqAct]
   simp only [L2Filtration.stepEqBot_2]
   split_ifs <;> simp [PrimesStepTheory.subInProof_99]
 
-private theorem natAbsEq_2 {A : ArithmeticGaussianGeometry} (g : subgroupEquiv) (y : A.M.F) :
+private theorem natAbsEq_2 {A : ArithmeticGaussianGeometry} (g : mixedRenamingGroup) (y : A.M.F) :
     A.toGaussianGeometry.actFiltration g y.shiftByNegFirstMoment = (A.toGaussianGeometry.actFiltration g y).shiftByNegFirstMoment := by
   change A.toGaussianGeometry.actFiltration g (y.shift (-y.firstMoment)) =
     (A.toGaussianGeometry.actFiltration g y).shift (-(A.toGaussianGeometry.actFiltration g y).firstMoment)
   rw [A.toGaussianGeometry.natAbsIdentity_3, A.toGaussianGeometry.subgroupEquivMatrixEq]
 
-private theorem sIdentity_38 {A : ArithmeticGaussianGeometry} (g : subgroupEquiv) (S : A.M.Sub Unit) :
+private theorem sIdentity_38 {A : ArithmeticGaussianGeometry} (g : mixedRenamingGroup) (S : A.M.Sub Unit) :
     PrimesStepTheory.subInProof_99 A g (PrimesStepTheory.subInProof_99 A g⁻¹ S) = S := by
   simp only [PrimesStepTheory.subInProof_99]
   rw [← A.act.mul g g⁻¹ Unit S, mul_inv_cancel, A.act.one]
 
 theorem logLeLevel {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {J c toFunFinsupp eL eg : ℝ} {q : Nat.Primes}
-    {Λ p : A.X q} {g : subgroupEquiv} {x x' : A.M.F} {S K : A.M.Sub Unit} (hS : A.IsStepGenerated S) (hK : A.IsStepGenerated K)
+    {Λ p : A.X q} {g : mixedRenamingGroup} {x x' : A.M.F} {S K : A.M.Sub Unit} (hS : A.IsStepGenerated S) (hK : A.IsStepGenerated K)
     (hp : (A.pl q).integralIdentity p = 0) (hJImpl : 0 ≤ J) (hSK : (S ⊔ K) ⊓ x.step c ≤ K) (hSLeStep : S ≤ x'.step 0)
     (hU : ∀ T, T = S ⊔ K ∨ T = S ⊓ K → PrimesStepTheory.degLog d q p T ≤ J * conePairing (L2Filtration.ofLatticeElement T).shiftByNegFirstMoment x.shiftByNegFirstMoment
         + toFunFinsupp)

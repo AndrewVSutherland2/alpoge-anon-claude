@@ -491,7 +491,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_3 : ArithmeticAbelianHeightsCondition
   have hn : ¬ l ∣ Module.finrank (O.comap (algebraMap F K)) (O.comap (algebraMap E K)) := by
     rw [hfr, ← hrank]
     exact hdegImpl
-  obtain ⟨h, ω, ϖ, w, π, e, hmonImpl, oneLeExpExp, hderImpl, hValueNeZero, he, heq, hw, hwA, htop⟩ :=
+  obtain ⟨h, ω, ϖ, w, π, e, hmonImpl, oneLeExpExp, hderImpl, argumentInProof_428, he, heq, hw, hwA, htop⟩ :=
     monicEqIsUnit (A := O.comap (algebraMap F K)) (B := O.comap (algebraMap E K)) l hl hlAImpl hn
   set ι : O.comap (algebraMap E K) →+* K :=
     (algebraMap E K).comp ((O.comap (algebraMap E K)).subtype) with hι
@@ -521,7 +521,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_3 : ArithmeticAbelianHeightsCondition
   · rw [hComapAlgebraMap, oneLeExpExp, map_zero]
   · rw [derivative_map, hComapAlgebraMap]; exact (hunit _ hderImpl).1
   · rw [derivative_map, hComapAlgebraMap]; exact (hunit _ hderImpl).2
-  · exact fun h0 => hValueNeZero (Subtype.val_injective h0)
+  · exact fun h0 => argumentInProof_428 (Subtype.val_injective h0)
   · rw [← map_pow, heq, map_mul]
     congr 1
   · exact (hunit _ hw).2

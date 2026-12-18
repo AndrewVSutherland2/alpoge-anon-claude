@@ -11,11 +11,11 @@ variable {g : ℕ}
 def boundedDegreeMvPolynomial_6 (v : idealMvPowerSeries_2 g → ℝ) : Fin g → ℂ := fun i => (v (.inl i) : ℂ)
 def ofRealIdentity_2 (v : idealMvPowerSeries_2 g → ℝ) : Fin g → ℂ := fun i => (v (.inr i) : ℂ)
 
-theorem matrixIdentity_381 (τ : Pt g) (v : idealMvPowerSeries_2 g → ℝ) : mapsToIdentity τ v = boundedDegreeMvPolynomial_6 v - τ *ᵥ ofRealIdentity_2 v := by
+theorem matrixIdentity_381 (τ : Pt g) (v : idealMvPowerSeries_2 g → ℝ) : fromRealCoords τ v = boundedDegreeMvPolynomial_6 v - τ *ᵥ ofRealIdentity_2 v := by
   funext i
-  simp [mapsToIdentity, boundedDegreeMvPolynomial_6, ofRealIdentity_2, mulVec, dotProduct, fromCols, Fintype.sum_sum_type, one_apply, sub_eq_add_neg]
+  simp [fromRealCoords, boundedDegreeMvPolynomial_6, ofRealIdentity_2, mulVec, dotProduct, fromCols, Fintype.sum_sum_type, one_apply, sub_eq_add_neg]
 
-theorem inrFIffIdentity_2 (τ : Pt g) (v : idealMvPowerSeries_2 g → ℝ) : inrFIff τ v = ofRealIdentity_2 v ⬝ᵥ mapsToIdentity τ v := rfl
+theorem inrFIffIdentity_2 (τ : Pt g) (v : idealMvPowerSeries_2 g → ℝ) : inrFIff τ v = ofRealIdentity_2 v ⬝ᵥ fromRealCoords τ v := rfl
 
 theorem mulVecDotProductGt_12 (τ : Pt g) (a : Fin g → ℝ) (i : Fin g) :
     ((τ *ᵥ fun j => (a j : ℂ)) i).re = (τ.map re *ᵥ a) i := by
@@ -28,7 +28,7 @@ theorem mulVecDotProductGt_10 (τ : Pt g) (a : Fin g → ℝ) (i : Fin g) :
 theorem isUnitDet_17 {τ : Pt g} (h : τ ∈ pNeEval g) : IsUnit (τ.map im).det :=
   isUnit_iff_ne_zero.2 h.2.det_pos.ne'
 
-theorem surjectiveInProof_47 {τ : Pt g} (h : τ ∈ pNeEval g) : Function.Surjective (mapsToIdentity τ) := by
+theorem surjectiveInProof_47 {τ : Pt g} (h : τ ∈ pNeEval g) : Function.Surjective (fromRealCoords τ) := by
   intro z
   let a : Fin g → ℝ := -((τ.map im)⁻¹ *ᵥ fun i => (z i).im)
   let b : Fin g → ℝ := fun i => (z i).re + (τ.map re *ᵥ a) i
@@ -107,8 +107,8 @@ theorem centerInvariant (h2 : TendstoFilterCondition) (γ : submoduleAddSubmonoi
   · rw [← q2Impl, ← Matrix.mul_assoc, nonsing_inv_mul _ hdt, Matrix.one_mul]; noncomm_ring
 
 theorem denSubgroupEqArithmeticAction (h2 : TendstoFilterCondition) (γ : submoduleAddSubmonoid g) {τ : Pt g} (h : τ ∈ pNeEval g) (v : idealMvPowerSeries_2 g → ℝ) :
-    denSubgroup γ.1 τ (mapsToIdentity τ v) = mapsToIdentity (arithmeticActionImpl γ.1 τ) (toR (derivationInProof γ.1) *ᵥ v) := by
-  rw [denSubgroup, mapsToIdentity, mapsToIdentity, mulVec_mulVec, centerInvariant h2 γ h, ← mulVec_mulVec, ← zModGt_8]
+    denInvTransposeMulVec γ.1 τ (fromRealCoords τ v) = fromRealCoords (arithmeticActionImpl γ.1 τ) (toR (derivationInProof γ.1) *ᵥ v) := by
+  rw [denInvTransposeMulVec, fromRealCoords, fromRealCoords, mulVec_mulVec, centerInvariant h2 γ h, ← mulVec_mulVec, ← zModGt_8]
 
 
 theorem singleIdentity_9 (x y : ℂ) : eeImpl (x + y) = eeImpl x * eeImpl y := by
@@ -123,12 +123,12 @@ theorem normEqExp_7 (w : ℂ) : ‖eeImpl w‖ = Real.exp (-2 * Real.pi * w.im) 
   rw [eeImpl, Complex.norm_exp]; congr 1; simp [mul_re]
 
 theorem eventuallyAllEventuallyAllFiniteGt (m : ℕ) (f : Pt g → (Fin g → ℂ) → ℂ) (τ : Pt g) (v : idealMvPowerSeries_2 g → ℝ) :
-    f τ (mapsToIdentity τ v) = fIff m f τ v * eeImpl (m * inrFIff τ v) := by
+    f τ (fromRealCoords τ v) = fIff m f τ v * eeImpl (m * inrFIff τ v) := by
   rw [fIff, mul_assoc, ← singleIdentity_9, neg_add_cancel, oneIdentity_19, mul_one]
 
 theorem inrFIffArithmeticAction (h2 : TendstoFilterCondition) (γ : submoduleAddSubmonoid g) {τ : Pt g} (h : τ ∈ pNeEval g) (v : idealMvPowerSeries_2 g → ℝ) :
     inrFIff (arithmeticActionImpl γ.1 τ) (toR (derivationInProof γ.1) *ᵥ v) =
-      mapsToIdentity τ v ⬝ᵥ ((den γ.1 τ)⁻¹ * (γ.1.map (Int.cast : ℤ → ℂ)).toBlocks₂₁) *ᵥ mapsToIdentity τ v + inrFIff τ v := by
+      fromRealCoords τ v ⬝ᵥ ((den γ.1 τ)⁻¹ * (γ.1.map (Int.cast : ℤ → ℂ)).toBlocks₂₁) *ᵥ fromRealCoords τ v + inrFIff τ v := by
   have hd := isUnitDen_4 h2 γ h
   obtain ⟨A, B, C, D, e⟩ : ∃ A B C D : Pt g, γ.1.map (Int.cast : ℤ → ℂ) = fromBlocks A B C D :=
     ⟨_, _, _, _, (fromBlocks_toBlocks _).symm⟩
@@ -139,11 +139,11 @@ theorem inrFIffArithmeticAction (h2 : TendstoFilterCondition) (γ : submoduleAdd
     have := congrFun (zModGt_8 γ.1 v) (.inr j)
     rw [ofRealIdentity_2, this, e, fromBlocks_mulVec]
     rfl
-  have hz : C *ᵥ boundedDegreeMvPolynomial_6 v + D *ᵥ ofRealIdentity_2 v = C *ᵥ mapsToIdentity τ v + den γ.1 τ *ᵥ ofRealIdentity_2 v := by
+  have hz : C *ᵥ boundedDegreeMvPolynomial_6 v + D *ᵥ ofRealIdentity_2 v = C *ᵥ fromRealCoords τ v + den γ.1 τ *ᵥ ofRealIdentity_2 v := by
     rw [matrixIdentity_381, hden, mulVec_sub, add_mulVec, ← mulVec_mulVec]; abel
-  rw [inrFIffIdentity_2, inrFIffIdentity_2, ← denSubgroupEqArithmeticAction h2 γ h, denSubgroup, hA, dotProduct_mulVec, vecMul_transpose, hz, mulVec_add,
+  rw [inrFIffIdentity_2, inrFIffIdentity_2, ← denSubgroupEqArithmeticAction h2 γ h, denInvTransposeMulVec, hA, dotProduct_mulVec, vecMul_transpose, hz, mulVec_add,
     mulVec_mulVec, mulVec_mulVec, nonsing_inv_mul _ hd, one_mulVec, add_dotProduct, e, toBlocks_fromBlocks₂₁,
-    dotProduct_comm (((den γ.1 τ)⁻¹ * C) *ᵥ mapsToIdentity τ v)]
+    dotProduct_comm (((den γ.1 τ)⁻¹ * C) *ᵥ fromRealCoords τ v)]
 
 theorem elimEqSub (v : idealMvPowerSeries_2 g → ℝ) (a₀ b₀ : Fin g → ℤ) :
     ofRealIdentity_2 (v + fun i => ((Sum.elim b₀ (-a₀) i : ℤ) : ℝ)) = ofRealIdentity_2 v - fun i => (a₀ i : ℂ) := by
@@ -154,8 +154,8 @@ theorem elimEqAdd_9 (v : idealMvPowerSeries_2 g → ℝ) (a₀ b₀ : Fin g → 
   funext i; simp [boundedDegreeMvPolynomial_6]
 
 theorem elimEqAdd (τ : Pt g) (v : idealMvPowerSeries_2 g → ℝ) (a₀ b₀ : Fin g → ℤ) :
-    mapsToIdentity τ (v + fun i => ((Sum.elim b₀ (-a₀) i : ℤ) : ℝ)) =
-      mapsToIdentity τ v + τ *ᵥ (fun i => (a₀ i : ℂ)) + fun i => (b₀ i : ℂ) := by
+    fromRealCoords τ (v + fun i => ((Sum.elim b₀ (-a₀) i : ℤ) : ℝ)) =
+      fromRealCoords τ v + τ *ᵥ (fun i => (a₀ i : ℂ)) + fun i => (b₀ i : ℂ) := by
   rw [matrixIdentity_381, matrixIdentity_381, elimEqSub, elimEqAdd_9, mulVec_sub]; abel
 
 theorem inlIdentity_109 (l v : idealMvPowerSeries_2 g → ℝ) : l ⬝ᵥ J (Fin g) ℝ *ᵥ v =
@@ -164,7 +164,7 @@ theorem inlIdentity_109 (l v : idealMvPowerSeries_2 g → ℝ) : l ⬝ᵥ J (Fin
   simp [dotProduct, Fintype.sum_sum_type, Function.comp_def, Finset.sum_neg_distrib, neg_mulVec, one_mulVec]
 
 theorem inrFIffEqElim {τ : Pt g} (hτ : τᵀ = τ) (m : ℕ) (v : idealMvPowerSeries_2 g → ℝ) (a₀ b₀ : Fin g → ℤ) :
-    -((m : ℂ) * ((fun i => (a₀ i : ℂ)) ⬝ᵥ (τ *ᵥ (fun i => (a₀ i : ℂ)) + (2 : ℂ) • mapsToIdentity τ v))) +
+    -((m : ℂ) * ((fun i => (a₀ i : ℂ)) ⬝ᵥ (τ *ᵥ (fun i => (a₀ i : ℂ)) + (2 : ℂ) • fromRealCoords τ v))) +
       -((m : ℂ) * inrFIff τ (v + fun i => ((Sum.elim b₀ (-a₀) i : ℤ) : ℝ))) =
     (m : ℂ) * (((fun i => ((Sum.elim b₀ (-a₀) i : ℤ) : ℝ)) ⬝ᵥ J (Fin g) ℝ *ᵥ v : ℝ) : ℂ) + -((m : ℂ) * inrFIff τ v) +
       ((m * ∑ i, a₀ i * b₀ i : ℤ) : ℂ) := by
@@ -196,16 +196,16 @@ theorem mulIdentity_1464 {P Q R S : ℂ} (F : ℂ) (n : ℤ) (h : P + -Q = R + -
   linear_combination F * this
 
 theorem inrIdentity_41 (τ : Pt g) (v : idealMvPowerSeries_2 g → ℝ) :
-    (fun i => (mapsToIdentity τ v i).im) = -(τ.map im *ᵥ fun j => v (.inr j)) := by
+    (fun i => (fromRealCoords τ v i).im) = -(τ.map im *ᵥ fun j => v (.inr j)) := by
   funext i
   rw [matrixIdentity_381, Pi.sub_apply, sub_im, show ofRealIdentity_2 v = fun j => ((v (.inr j) : ℝ) : ℂ) from rfl, mulVecDotProductGt_10]
   simp [boundedDegreeMvPolynomial_6]
 
-theorem inrFIffEqInr (τ : Pt g) (v : idealMvPowerSeries_2 g → ℝ) : (inrFIff τ v).im = (fun j => v (.inr j)) ⬝ᵥ fun i => (mapsToIdentity τ v i).im := by
+theorem inrFIffEqInr (τ : Pt g) (v : idealMvPowerSeries_2 g → ℝ) : (inrFIff τ v).im = (fun j => v (.inr j)) ⬝ᵥ fun i => (fromRealCoords τ v i).im := by
   simp [inrFIffIdentity_2, ofRealIdentity_2, dotProduct, Complex.im_sum]
 
 theorem inrFIffIdentity_4 {τ : Pt g} (h : τ ∈ pNeEval g) (v : idealMvPowerSeries_2 g → ℝ) :
-    (fun i => (mapsToIdentity τ v i).im) ⬝ᵥ (τ.map im)⁻¹ *ᵥ (fun i => (mapsToIdentity τ v i).im) = -(inrFIff τ v).im := by
+    (fun i => (fromRealCoords τ v i).im) ⬝ᵥ (τ.map im)⁻¹ *ᵥ (fun i => (fromRealCoords τ v i).im) = -(inrFIff τ v).im := by
   rw [inrFIffEqInr, inrIdentity_41, mulVec_neg, mulVec_mulVec, nonsing_inv_mul _ (isUnitDet_17 h), one_mulVec, neg_dotProduct,
     dotProduct_neg, neg_neg, dotProduct_neg, dotProduct_comm, neg_neg]
 
@@ -218,11 +218,11 @@ theorem arithmeticEqMvPolynomial (h2 : TendstoFilterCondition) (Γ : Subgroup (s
     · rw [fIff, fIff, ← denSubgroupEqArithmeticAction h2 γ h, hf.inv γ hγ τ h, inrFIffArithmeticAction h2 γ h v, addEqMul_83]
     · obtain ⟨a₀, b₀, rfl⟩ : ∃ a₀ b₀ : Fin g → ℤ, l = Sum.elim b₀ (-a₀) :=
         ⟨fun i => -l (.inr i), fun i => l (.inl i), by funext i; cases i <;> simp⟩
-      rw [fIff, fIff, elimEqAdd, hf.normLeN τ h (mapsToIdentity τ v) a₀ b₀]
+      rw [fIff, fIff, elimEqAdd, hf.elliptic τ h (fromRealCoords τ v) a₀ b₀]
       exact mulIdentity_1164 _ _ (inrFIffEqElim h.1 m v a₀ b₀)
     · obtain ⟨C, hC⟩ := hf.bdd γ c hc
       refine ⟨C, fun τ h hp v => ?_⟩
-      have hb := hC τ h hp (mapsToIdentity (arithmeticActionImpl γ.1 τ) v)
+      have hb := hC τ h hp (fromRealCoords (arithmeticActionImpl γ.1 τ) v)
       rw [inrFIffIdentity_4 (arithmeticActionMembership_17 h2 γ h)] at hb
       rw [fIff, norm_mul, normEqExp_7]
       have e1 : (-((m : ℂ) * inrFIff (arithmeticActionImpl γ.1 τ) v)).im = -(m * (inrFIff (arithmeticActionImpl γ.1 τ) v).im) := by simp

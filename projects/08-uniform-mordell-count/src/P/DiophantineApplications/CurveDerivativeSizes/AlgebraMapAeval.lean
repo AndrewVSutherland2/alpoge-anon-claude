@@ -55,7 +55,7 @@ private lemma injectiveNeZero {L ρ ι : Type*} [Field L] [Fintype ι]
     ∃ σ : ι → ρ, (M.submatrix σ id).det ≠ 0 := by
   have hspanImpl : Submodule.span L (Set.range fun r => M r) = ⊤ := by
     by_contra hNeInProof
-    obtain ⟨f, rEqZero, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
+    obtain ⟨f, argumentInProof_438, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hNeInProof)
     set y : ι → L := fun j => f fun j' => if j = j' then 1 else 0 with hy
     have hMulVecEqZero : Matrix.mulVec M y = 0 := by
       funext r
@@ -63,7 +63,7 @@ private lemma injectiveNeZero {L ρ ι : Type*} [Field L] [Fintype ι]
       rw [LinearMap.pi_apply_eq_sum_univ] at hr
       simpa [Matrix.mulVec, dotProduct, hy, smul_eq_mul] using hr
     have hy0 := h y hMulVecEqZero
-    apply rEqZero
+    apply argumentInProof_438
     refine LinearMap.ext fun w => ?_
     rw [LinearMap.pi_apply_eq_sum_univ]
     have : ∀ j, f (fun j' => if j = j' then (1 : L) else 0) = 0 := fun j => congrFun hy0 j

@@ -95,7 +95,7 @@ theorem iInfCongrConeEq {Δ Θ : Type} {Y : MixedSampleSpace → Δ} {Y' : Mixed
 end Products
 
 private theorem spanIdentity_130 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem K} {σ : Type} [Fintype σ]
-    {𝒦 : Set M.F} (h : SmulBoxMatrixInfixlData 𝒦) (s : Finset ℕ) {a : σ → ℕ → M.F} {F : ℕ → M.F}
+    {𝒦 : Set M.F} (h : IsPairingAdditiveCone 𝒦) (s : Finset ℕ) {a : σ → ℕ → M.F} {F : ℕ → M.F}
     (ha : ∀ α, ∀ i ∈ s, a α i ∈ 𝒦) (hF : ∀ i ∈ s, F i ∈ 𝒦) (ϱ : ℝ≥0) :
     ((boxSum Finset.univ fun α => boxSum s (a α)) ⊞₂ ((Fintype.card σ * ϱ : ℝ≥0) • boxSum s F)) =
       boxSum Finset.univ fun α => boxSum s fun i => a α i ⊞₂ ϱ • F i := by

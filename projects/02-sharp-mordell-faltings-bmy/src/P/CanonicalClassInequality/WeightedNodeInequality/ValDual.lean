@@ -48,12 +48,12 @@ theorem algebraicIndependentAlgebraic (o : CramerGeneratesSolutionsGlobalData) (
   obtain ⟨b₀⟩ := o.k.algebraMapIff_4 hB
   have hadm := (hG b₀).1.adm
   obtain ⟨ν, hν, hball⟩ := o.parInProof_16 L Ω t hB F ρ d hadm.base.1 hadm.base.2
-  have differentiableOnEqExp := o.parInProof_17 L Ω t hB ρ ν hν E.κ fun b => by
+  have argumentInProof_397 := o.parInProof_17 L Ω t hB ρ ν hν E.κ fun b => by
     obtain ⟨c, hc⟩ := (hG b).1.hTailGtLeOne
     exact ⟨c, fun v hvImpl => hc v ((hball b v).1 hvImpl)⟩
   obtain ⟨-, hls, hl⟩ := o.logInProof L Ω t hB ρ ν hν r E.Ξ
   obtain ⟨n', π, κ', ν', hν', hle, hκ', hFinrankIdentity_3, hst, hdegImpl⟩ :=
-    o.flags L Ω t hB ρ ν hν r E.Ξ E.κ (ε / 2 / χ) hκ differentiableOnEqExp (by positivity)
+    o.flags L Ω t hB ρ ν hν r E.Ξ E.κ (ε / 2 / χ) hκ argumentInProof_397 (by positivity)
   have s1 : SubmoduleColIdentityCondition ((N ^ 2 / 3 : ℝ) • y) := aevalEqZero.map₂ (fun u _ => (N ^ 2 / 3 : ℝ) * u) y y (by simp) hy hy
   have s2 : SubmoduleColIdentityCondition ((-χ * N ^ 2 / 3) • logInProof ν E.Ξ) :=
     aevalEqZero.map₂ (fun u _ => (-χ * N ^ 2 / 3) * u) _ _ (by simp) hls hls

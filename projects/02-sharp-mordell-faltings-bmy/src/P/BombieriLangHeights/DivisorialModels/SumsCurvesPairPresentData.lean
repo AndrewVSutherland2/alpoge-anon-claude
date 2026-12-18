@@ -68,14 +68,14 @@ structure SumsCurvesPairPresentData (G : ℕ → ℕ) : Prop where
   finitePlace_basics : CoversAndRothBounds.NumberFieldFinitePlaceCondition
   mvPolynomialNorm : CoversAndRothBounds.NumberFieldIsGaloisCondition_22
   curvesInProof : SuperellipticBounds.NumberFieldFinitePlaceCondition_19
-  pair : ChainLiftValidData G^[99 ^ 0] CompleteVarieties.IdealSheafHeights.PairAlgOfSizeCondition_2
-  regular : ChainLiftValidData G^[99 ^ 0] DivisorialModels.PairNumberFieldCondition_5
-  infinitePlaceMult : ChainLiftValidData G^[99 ^ 0] CompleteVarieties.ArithmeticCondition_139
+  pair : HoldsAbove G^[99 ^ 0] CompleteVarieties.IdealSheafHeights.PairAlgOfSizeCondition_2
+  regular : HoldsAbove G^[99 ^ 0] DivisorialModels.PairNumberFieldCondition_5
+  infinitePlaceMult : HoldsAbove G^[99 ^ 0] CompleteVarieties.ArithmeticCondition_139
 
 variable {G : ℕ → ℕ}
 
 theorem jumpInProof_7 (t : BallEtaleSizedIteratesData G) (e : TupleHeightInequality.BirationalData) (p : BirationalData) :
-    ChainLiftValidData (jump (jump (jump (jump G))))^[99 ^ 1] AlgOfSizeCondition_2 := by
+    HoldsAbove (jump (jump (jump (jump G))))^[99 ^ 1] AlgOfSizeCondition_2 := by
   have h₀ := t.good
   have h₁ := h₀.jumpImpl
   have h₂ := h₁.jumpImpl
@@ -107,9 +107,9 @@ theorem jumpInProof_7 (t : BallEtaleSizedIteratesData G) (e : TupleHeightInequal
     (((((cl.next h₀).next h₁).next h₂).next h₃).at h₄ 0) (((((sp.next h₀).next h₁).next h₂).next h₃).at h₄ 0)
     (al.at h₄ 0)
 
-theorem jumpInProof_16 (t : BallEtaleSizedIteratesData G) (p : BirationalData) {H : ℕ → ℕ} (h₀ : ValuationCondition H) (le : ∀ b, G b ≤ H b)
-    (q : SumsCurvesPairPresentData H) (small : ChainLiftValidData H^[99 ^ 1] AlgOfSizeCondition_2) : ChainLiftValidData (jump (jump H)) SystemCondition := by
-  have up : ∀ {P}, ChainLiftValidData G^[99 ^ 0] P → ChainLiftValidData H^[99 ^ 0] P := fun f _ h => f _ fun b => (le b).trans (h b)
+theorem jumpInProof_16 (t : BallEtaleSizedIteratesData G) (p : BirationalData) {H : ℕ → ℕ} (h₀ : IsGrowthFunction H) (le : ∀ b, G b ≤ H b)
+    (q : SumsCurvesPairPresentData H) (small : HoldsAbove H^[99 ^ 1] AlgOfSizeCondition_2) : HoldsAbove (jump (jump H)) SystemCondition := by
+  have up : ∀ {P}, HoldsAbove G^[99 ^ 0] P → HoldsAbove H^[99 ^ 0] P := fun f _ h => f _ fun b => (le b).trans (h b)
   have la := up t.bGt
   have ce := up t.hcardToFinset
   have ge := up t.generator

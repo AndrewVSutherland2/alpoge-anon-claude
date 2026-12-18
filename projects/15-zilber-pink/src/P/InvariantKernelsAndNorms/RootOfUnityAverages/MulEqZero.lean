@@ -48,7 +48,7 @@ theorem mulIdentity_700 (Q : FlipCondition D.n ℝ) (B : Matrix (Fin D.n) (Fin j
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← transpose_mul, ← Matrix.mul_assoc g, Matrix.mul_assoc _ g, i,
     Matrix.one_mul, Matrix.mul_one]
 include i'
-theorem mulIdentity_1020 : gᵀ * isKillingDistinct D.L ℝ * g = isKillingDistinct D₁.L ℝ := mvPolynomialIdentity_4 fun u v => by
+theorem mulIdentity_1020 : gᵀ * killingMatrix D.L ℝ * g = killingMatrix D₁.L ℝ := mvPolynomialIdentity_4 fun u v => by
   rw [← mulIdentity_605, traceIdentity, traceIdentity, mulIdentity_1312 a i v, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← a.2.2.1, trace_mul_comm, ← Matrix.mul_assoc,
     ← Matrix.mul_assoc, i', one_mul]
 theorem mulIdentity_779 (x) : gᵀ * D.summableGtExp (g *ᵥ x) * g = D₁.summableGtExp x := by
@@ -57,11 +57,11 @@ theorem mulIdentity_779 (x) : gᵀ * D.summableGtExp (g *ᵥ x) * g = D₁.summa
     ← Matrix.mul_assoc (ad _ _ _), ← a.2.2.1, Matrix.mul_assoc g, Matrix.one_mul, Matrix.mul_one]
 theorem subIff_2 (s : IsStarProjectionCondition D) (P0 : P ≠ 0) (pc : ∀ x, P * ad D₁.L ℝ x = ad D₁.L ℝ x * P) (w : g * P * g' ∈ Submodule.span ℝ (matrixInProof_6 '' TrdegOverCondition_2 D))
     {S : Set (FlipCondition D.n ℤ)} (hS : (Submodule.span ℚ (SubgroupZModCondition.isAlgebraicIff '' S) : Set (FlipCondition D.n ℚ)) = TrdegOverCondition_2 D) {y} {H : ℝ} (m : y ∈ D.X)
-    (b : ∀ ω ∈ S, ∀ v, instValuationSubringMax D y (ω.map Int.cast *ᵥ v) ≤ H * instValuationSubringMax D y v) (k : ∀ v w, (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ w) ^ 2 ≤ instValuationSubringMax D y v * instValuationSubringMax D y w)
+    (b : ∀ ω ∈ S, ∀ v, instValuationSubringMax D y (ω.map Int.cast *ᵥ v) ≤ H * instValuationSubringMax D y v) (k : ∀ v w, (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ w) ^ 2 ≤ instValuationSubringMax D y v * instValuationSubringMax D y w)
     {B : Matrix (Fin D.n) (Fin (j + 1)) ℤ} (r : (B.map (Int.cast : ℤ → ℝ)).rank = j + 1)
     (h : ∀ l, castIdentity (D.summableGtExp y) (Bᵀ l) < 1 ∧ ∀ w, castIdentity (D.summableGtExp y) w ≤ H * castIdentity (D.summableGtExp y) (Bᵀ l) → ∃ z, w = B *ᵥ z) :
     let B' := g' * B.map (Int.cast : ℤ → ℝ)
-    B'.rank = j + 1 ∧ B'ᵀ * isKillingDistinct D₁.L ℝ * B' = 0 ∧ (∃ A : FlipCondition (j + 1) ℝ, P * B' = B' * A) ∧ P * B' ≠ 0 := by
+    B'.rank = j + 1 ∧ B'ᵀ * killingMatrix D₁.L ℝ * B' = 0 ∧ (∃ A : FlipCondition (j + 1) ℝ, P * B' = B' * A) ∧ P * B' ≠ 0 := by
   have c : ∀ l, (B.map (Int.cast : ℤ → ℝ))ᵀ l = isAdicCompleteIdeal (zeroLocusGt (Bᵀ l)) := fun l => funext fun _ => (Rat.cast_intCast _).symm
   have e : P * g' = g' * (g * P * g') := by rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, i', one_mul]
   refine ⟨(rank_le_width _).antisymm ?_, ?_, ?_, fun z => P0 ?_⟩
@@ -70,10 +70,10 @@ theorem subIff_2 (s : IsStarProjectionCondition D) (P0 : P ≠ 0) (pc : ∀ x, P
   · rw [← mulIdentity_1020 a i i', mulIdentity_700 i]
     ext l l'
     have := (k _ _).trans_lt (mul_lt_one_of_nonneg_of_lt_one_left (valueNonneg_134 D m _) (h l).1 (h l').1.le)
-    refine (dotProduct_mulVec ((B.map Int.cast)ᵀ l) (isKillingDistinct D.L ℝ) ((B.map Int.cast)ᵀ l')).symm.trans ?_
+    refine (dotProduct_mulVec ((B.map Int.cast)ᵀ l) (killingMatrix D.L ℝ) ((B.map Int.cast)ᵀ l')).symm.trans ?_
     rw [c, c]
-    rw [show isAdicCompleteIdeal (zeroLocusGt (Bᵀ l)) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt (Bᵀ l')) = (Bᵀ l ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ Bᵀ l' : ℤ) by
-      simp [isAdicCompleteIdeal, zeroLocusGt, dotProduct, mulVec, isKillingDistinct]] at this ⊢
+    rw [show isAdicCompleteIdeal (zeroLocusGt (Bᵀ l)) ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt (Bᵀ l')) = (Bᵀ l ⬝ᵥ killingMatrix D.L ℤ *ᵥ Bᵀ l' : ℤ) by
+      simp [isAdicCompleteIdeal, zeroLocusGt, dotProduct, mulVec, killingMatrix]] at this ⊢
     exact Int.cast_eq_zero.2 (Int.abs_lt_one_iff.1 ((sq_lt_one_iff_abs_lt_one _).1 (by exact_mod_cast this)))
   · let V := (LinearMap.range (mulLeftLinearMap (Fin (j + 1)) ℝ (B.map (Int.cast : ℤ → ℝ)))).comap
       (mulRightLinearMap (Fin D.n) ℝ (B.map (Int.cast : ℤ → ℝ)))

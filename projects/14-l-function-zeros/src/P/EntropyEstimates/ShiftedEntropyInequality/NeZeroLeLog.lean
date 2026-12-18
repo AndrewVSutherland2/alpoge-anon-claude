@@ -27,23 +27,23 @@ private theorem iEqJ_23 (g : TendstoFinsetSumCondition) {i j : ℕ} {μ : ℝ} (
   · exact absurd (hi.2.trans (key i j h)) (not_le.mpr hj.1)
   · exact absurd (hj.2.trans (key j i h)) (not_le.mpr hi.1)
 
-private theorem measurableConditionLeOne_9 (g : TendstoFinsetSumCondition) (n m i₀ kl hMap : ℕ) (hmn : m ≤ n) (hK : i₀ + hMap ≤ g.K) :
-    MeasurableCondition n (Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1)) ∧
-      g.LamCondition (Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1)) ∧
-      ∀ d μ, Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1) d μ ≤ 1 := by
+private theorem measurableConditionLeOne_9 (g : TendstoFinsetSumCondition) (n m i₀ kl argumentInProof_413 : ℕ) (hmn : m ≤ n) (hK : i₀ + argumentInProof_413 ≤ g.K) :
+    MeasurableCondition n (Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1)) ∧
+      g.LamCondition (Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1)) ∧
+      ∀ d μ, Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1) d μ ≤ 1 := by
   classical
-  have hle : ∀ μ, (iocExp g i₀ kl hMap).indicator (1 : ℝ → ℝ≥0) μ ≤ 1 := fun μ =>
+  have hle : ∀ μ, (iocExp g i₀ kl argumentInProof_413).indicator (1 : ℝ → ℝ≥0) μ ≤ 1 := fun μ =>
     Set.indicator_apply_le' (fun _ => le_rfl) (fun _ => zero_le_one)
-  have hle' : ∀ d μ, Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1) d μ ≤ 1 := fun d μ => by
+  have hle' : ∀ d μ, Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1) d μ ≤ 1 := fun d μ => by
     simp only [Cone.coneInProof_2]
     split_ifs
     · exact hle μ
     · exact zero_le_one
-  have hmeas : MeasurableSet (iocExp g i₀ kl hMap) := by
+  have hmeas : MeasurableSet (iocExp g i₀ kl argumentInProof_413) := by
     unfold iocExp
     exact Finset.measurableSet_biUnion _ (fun i _ => by unfold TendstoFinsetSumCondition.tendstoGtElimDistinct; exact measurableSet_Ioc)
   have key : ∀ i ν, ν ∈ g.tendstoGtElimDistinct i →
-      (ν ∈ iocExp g i₀ kl hMap ↔ i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap)) := by
+      (ν ∈ iocExp g i₀ kl argumentInProof_413 ↔ i ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413)) := by
     intro i ν hν
     simp only [iocExp, Set.mem_iUnion, exists_prop]
     constructor
@@ -72,7 +72,7 @@ private theorem measurableConditionLeOne_9 (g : TendstoFinsetSumCondition) (n m 
     · rfl
   · simp only [Cone.coneInProof_2]
     split_ifs
-    · have hnot : μ ∉ iocExp g i₀ kl hMap := by
+    · have hnot : μ ∉ iocExp g i₀ kl argumentInProof_413 := by
         intro hb
         simp only [iocExp, Set.mem_iUnion, exists_prop, Finset.mem_Ico] at hb
         obtain ⟨j, ⟨_, hj⟩, hFinsuppIdentity⟩ := hb
@@ -148,19 +148,19 @@ private theorem aLeMul_10 {a b c : ℝ} (ha : 1 ≤ a) (hb : 1 ≤ b) (hc : 1 �
 
 set_option maxHeartbeats 800000 in
 theorem neZeroLeLog_2 (hH : NeZeroMeasurableConditionCondition) : ∀ c₁ : ℕ, ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap → sc.n * Real.log sc.Y ≤ sc.T ^ (1 / 1000 : ℝ) / 4 →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 → sc.n * Real.log sc.Y ≤ sc.T ^ (1 / 1000 : ℝ) / 4 →
       SubringOrderExponentTestData c sc g sc.e⁻¹ → (g.β * sc.e⁻¹) ^ c ≤ sc.G → sc.τ ≤ (sc.e⁻¹ ^ c)⁻¹ →
     ∀ qInProof : ℝ, Real.log qInProof ≤ Θ ^ 2 →
     ∃ (Q' : Fin (m + 1) → ℕ) (_ : ∀ i, NeZero (Q' i)),
       (∀ i, max 1 qInProof * (g.β * sc.T) ^ c₁ ≤ Q' i) ∧ (∀ i, sc.T ^ (1 / 2000 : ℝ) ≤ Real.log (Q' i)) ∧
       (∀ i, Real.log (Q' i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) ∧ UnivFilterCondition_2 ((g.β * sc.T) ^ c₁) Q' ∧
-      Nonempty (∀ i, w.AtTopMeasureCondition sc (Q' i) (Cone.coneInProof_2 m ((iocExp g i₀ kl hMap).indicator 1))) ∧
+      Nonempty (∀ i, w.AtTopMeasureCondition sc (Q' i) (Cone.coneInProof_2 m ((iocExp g i₀ kl argumentInProof_413).indicator 1))) ∧
       ∃ R' : ℕ, (ϖ : ℝ) * sc.G ^ 2 ≤ R' ∧ (R' : ℝ) ≤ sc.G ^ 4 := by
   intro c₁
   obtain ⟨cF, hF⟩ := existsNeZeroMeasurableCondition_2 hH
   refine ⟨0, 4000 * (c₁ + cF + 10), ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS logInProof_151 hW hG hτ qInProof matrixInProof_955
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS logInProof_151 hW hG hτ qInProof matrixInProof_955
   have hc : cF ≤ 4000 * (c₁ + cF + 10) := by omega
   have hT0Impl : (0 : ℝ) < sc.T := by linarith [sc.tEqLeSelfPowLe]
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
@@ -334,7 +334,7 @@ theorem neZeroLeLog_2 (hH : NeZeroMeasurableConditionCondition) : ∀ c₁ : ℕ
     intro i
     rw [← frameCondition_2]
     exact (hCone_30.trans hXB).trans (hIsCoprimeEqOfMulLeftRight i)
-  obtain ⟨hst, hon, hle⟩ := measurableConditionLeOne_9 g sc.n m i₀ kl hMap (hS.hMLeR.trans hS.r_le_n) hS.hAddBound_4
+  obtain ⟨hst, hon, hle⟩ := measurableConditionLeOne_9 g sc.n m i₀ kl argumentInProof_413 (hS.hMLeR.trans hS.r_le_n) hS.hAddBound_4
   have hNZ : ∀ i : Fin (m + 1), NeZero (B * M ^ (m - (i : ℕ))) := fun i =>
     NeZero.of_pos (Nat.mul_pos hB1 (pow_pos hM1 _))
   have hϖ : (ϖ : ℝ) ≤ sc.G := by

@@ -54,10 +54,10 @@ theorem idealInclusionLeMatrix (hH : GaloisPrimeEstimates.NeZeroMeasurableCondit
     exact ArtinLSeries.LocalResolutionData.IsGaloisTopTheory.matrixBound_97 E.S _ _
   have prodMulDistribHprod : ∑ i ∈ Finset.range K.G.n, conePairing (f i) y0Impl ≤ conePairing (spanRange_19 E.ℛ K.G K.C.coneAckMembershipNe) y0Impl :=
     ArtinLSeries.LocalResolutionData.SurjectiveEvalDistCommTheory.matrixBound_122 _ _ _
-  have rEqZero : rangeIoi_5 m (E.idealInclusion (F r)) (E.idealInclusion (F r)) - E.sc.e * E.sc.T ^ 2 ≤ conePairing (f 0) y0Impl := by
+  have argumentInProof_438 : rangeIoi_5 m (E.idealInclusion (F r)) (E.idealInclusion (F r)) - E.sc.e * E.sc.T ^ 2 ≤ conePairing (f 0) y0Impl := by
     have h := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.matrixLePow E.ℛ hc1 hc2Impl addBoundCls addBoundCls hMStrictBound hU0Impl
-    have hValueEqZero_26 : f 0 = y0Impl := by simp only [hf, hy0, hMulBound_31]
-    rw [hValueEqZero_26]
+    have argumentInProof_425 : f 0 = y0Impl := by simp only [hf, hy0, hMulBound_31]
+    rw [argumentInProof_425]
     linarith [(abs_le.1 h).1]
   have hfkImpl : ∀ i ∈ Finset.range (K.G.n - 1), -(E.sc.e * E.sc.T ^ 2) ≤ conePairing (f (i + 1)) y0Impl := by
     intro i hi
@@ -74,7 +74,7 @@ theorem idealInclusionLeMatrix (hH : GaloisPrimeEstimates.NeZeroMeasurableCondit
     have hs := Finset.sum_le_sum hAdm_5
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hs
     push_cast
-    nlinarith [rEqZero]
+    nlinarith [argumentInProof_438]
   set t := E.sc.T with ht
   have hr3Impl : (r : ℝ) ≤ t ^ 3 := realInProof_42.trans (pow_le_pow_left₀ (by linarith) hAdm_2 3)
   have he0 : 0 ≤ E.sc.e := E.sc.valuePos.le

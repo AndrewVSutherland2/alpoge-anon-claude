@@ -53,7 +53,7 @@ theorem arithmeticAbelianHeights_42 : Arithmetic.AbelianHeights.ThetaEmbeddingBo
   simp only [one_pow, pow_one] at hy
   clear y
   choose y hy using hy
-  have := C2Impl.detIdentityLeM K
+  have := C2Impl.isGalois_algebraicNumbers K
   have : IsScalarTower ℚ K L := .of_algebraMap_eq' (Subsingleton.elim _ _)
   have : Normal K ι.fieldRange := IntermediateField.normal_iff_forall_map_le'.2 fun δ => by
     rintro _ ⟨_, ⟨z, rfl⟩, rfl⟩

@@ -17,7 +17,7 @@ theorem valueEqZero_659 (sh : G → ℕ → ℝ) (K₀ : ℕ) (Z U : ℝ) {l L :
     iicPrime_2 sh K₀ Z U f g = 0 := by
   unfold iicPrime_2
   refine Finset.sum_eq_zero fun p _ => Finset.sum_eq_zero fun j _ => ?_
-  have differentiableOnEqExp : 0 ≤ (j : ℝ) * Real.log p := mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg p)
+  have argumentInProof_397 : 0 ≤ (j : ℝ) * Real.log p := mul_nonneg (Nat.cast_nonneg _) (Real.log_natCast_nonneg p)
   have hzeroImpl : ∀ c : G, ∀ τ : G,
       ∫ u in (0 : ℝ)..U, f τ (u - j * Real.log p) * g (c ^ j * τ) u * Real.exp (-u) = 0 := by
     intro c τ

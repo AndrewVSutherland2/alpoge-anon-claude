@@ -382,7 +382,7 @@ theorem coeffIdentity_110 (hP : 𝒞.IsWeightedHomogeneousExpBound p g e b P) {S
           Finset.sum_congr rfl fun f _ => by ring
       _ = (∑ f, (A f).coeff 0 * (aeval y (𝒞.W f)).coeff 0 ^ g) ^ p := (sum_pow_char _ _ _).symm
       _ = G.coeff 0 ^ (p * g) := by rw [h0, ← pow_mul']
-  have hConstantCoeffEqZero_3 : μ.coeff 0 ^ (p * g * 𝒞.k₁) *
+  have argumentInProof_409 : μ.coeff 0 ^ (p * g * 𝒞.k₁) *
       ∑ f, (A' f).coeff 0 ^ p * (aeval y (𝒞.W f)).coeff 0 ^ (p * g) = G'.coeff 0 ^ (p * g) := by
     calc μ.coeff 0 ^ (p * g * 𝒞.k₁) *
           ∑ f, (A' f).coeff 0 ^ p * (aeval y (𝒞.W f)).coeff 0 ^ (p * g)
@@ -407,7 +407,7 @@ theorem coeffIdentity_110 (hP : 𝒞.IsWeightedHomogeneousExpBound p g e b P) {S
       (∑ f, (A' f).coeff 0 ^ p * (μ.coeff 0 ^ (p * e + b) *
         ev (ResidueGeometry.PrimeFieldClosure p) 𝒞.depth y (P f))) * μ.coeff 0 ^ (p * g * 𝒞.k₁) =
       μ.coeff 0 ^ (p * e + b) * G'.coeff 0 ^ (p * g) * ev (ResidueGeometry.PrimeFieldClosure p) 𝒞.depth y (P f₀) := by
-    rw [← hConstantCoeffEqZero_3]
+    rw [← argumentInProof_409]
     simp only [Finset.mul_sum, Finset.sum_mul]
     exact Finset.sum_congr rfl fun f _ => by
       linear_combination (A' f).coeff 0 ^ p * μ.coeff 0 ^ (p * e + b) *

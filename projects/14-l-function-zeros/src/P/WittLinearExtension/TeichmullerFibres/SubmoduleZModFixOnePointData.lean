@@ -21,7 +21,7 @@ structure SubmoduleZModFixOnePointData (n : ℕ) (U : Set ℝ) (Z : MixedSampleS
   transNeENNReal : η.MatrixSubmonoidEndCondition
   fix : ∀ s, IsFixedByStabilizer Z (η.ringHomBound s)
   pos : ∀ u : W.M.F, SubmoduleMatrixSubmoduleSize u → 0 ≤ conePairing (submonoidEnd.coeffEqSupport _ u) η
-  neg : ∀ B : FamElimInrDepNilData, -coneInProof_9 p n (gam_2 c U) ≤ conePairing (submonoidEnd.coeffEqSupport _ (B.existsCharZeroIsAlgClosed W)) η
+  neg : ∀ B : RenamedBlock, -coneInProof_9 p n (gam_2 c U) ≤ conePairing (submonoidEnd.coeffEqSupport _ (B.smulNegCoordinateFiltration W)) η
   powEqFinrank : radius η ^ 2 = coneInProof_3 p n (gam_2 c U) (gam_2 c U)
   con : ∀ y, AntitoneCondition n y → CastSuccSuccCondition_2 p (gam U) (gam_2 y U) →
     coneInProof_3 p n (gam_2 y U) (gam_2 c U) ≤ submonoidEnd.isIntegralToSubring (SpecAlgebraicClosureCarrier.mvPolynomialEqAeval p (some v₀)) (coneAevalIdentity S n (gam_2 y U) Z v₀) η

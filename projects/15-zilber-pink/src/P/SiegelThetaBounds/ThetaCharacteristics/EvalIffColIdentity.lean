@@ -32,7 +32,7 @@ theorem valuationLeT (l : submoduleFrame) (hA : SubgroupCoreConditionCondition_2
     rw [Submonoid.coe_mul, coeffMembershipIdentity_15 (baseVarInProof_2 l h.1) fun j => ((matrixInProof_774 hA lw h' 1).2.2 j).1, map_mul, ThetaGaloisAction.subalgebraIffIdeal.1 h.2,
       ThetaGaloisAction.subalgebraIffIdeal.1 h'.2, ← map_mul, mul_one])⟩
 theorem mvPolynomialIdentity_610 (hA : SubgroupCoreConditionCondition_2) (lw : Lw g M) (c₀ : toLexInProof g M) {γ : submoduleAddSubmonoid (g + r)} (h : mvPolynomialInProof_2 M γ) {L : ℕ} (hL : 0 < L) : ∃ k : ℕ,
-    ∀ T ∈ detEqUniv g r, OptimalSubvarieties.co M T (none, c₀) ≠ 0 → ∀ a, mulNotMemNonunits L c₀ T a = ThetaGaloisOrbits.mvPolynomialInProof_7 M ^ k * mulNotMemNonunits L c₀ (arithmeticActionImpl γ.1 T) (γ.1 *ᵥ a) :=
+    ∀ T ∈ upperLeftSiegelDomain g r, OptimalSubvarieties.co M T (none, c₀) ≠ 0 → ∀ a, mulNotMemNonunits L c₀ T a = ThetaGaloisOrbits.mvPolynomialInProof_7 M ^ k * mulNotMemNonunits L c₀ (arithmeticActionImpl γ.1 T) (γ.1 *ᵥ a) :=
   let ⟨_, _, k, hk⟩ := hA g r M lw c₀ γ h.1 fun a b => dvd_trans (by norm_num) (h.2 a b)
   ⟨k, fun T h1 h2 => (hk T h1 h2 L hL).1⟩
 theorem tendstoGtAtTop_88 (b1Impl : B1Impl) {β : ℂ → Pt (g + r)} {b : Pt (g + r)} (h : TendstoAtTopCondition β b) {c₀ : toLexInProof g M}
@@ -125,8 +125,8 @@ theorem evalIffColIdentity (withReducibleInProof_5 : SequenceOfBlowupsCondition.
       one_pow, one_mul] at this
   · obtain ⟨Q, -, hQ⟩ := D.div
     have vAddRingChar : (s : ℂ) * ex u₀ = q.2 I.z * MvPolynomial.aeval q.2 Q := natDegreeBound Q hQ
-    have finsuppStrictBound : (s : ℂ) * ex u₀ ≠ 0 := valueNeZero_104 C hq
-    have z0 : q.2 I.z ≠ 0 := left_ne_zero_of_mul (vAddRingChar ▸ finsuppStrictBound)
+    have argumentInProof_399 : (s : ℂ) * ex u₀ ≠ 0 := valueNeZero_104 C hq
+    have z0 : q.2 I.z ≠ 0 := left_ne_zero_of_mul (vAddRingChar ▸ argumentInProof_399)
     have subringInProof_25 : AnalyticOnNhdPolynomialCondition s y fun u => (s : ℂ) * ex u := algebraicIndependentIffLinear.2 ⟨fun u _ => mulIdentity_9.analyticAt u, fun u _ => IntegralClosureBounds.aMembershipSubringMembershipMem (mvPolynomialEqLam s y u) none⟩
     have equivPerm : TendstoComapCondition (fun u => (s : ℂ) * ex u) 1 := ⟨s, ofReal_ne_zero.2 P.pos.ne', tendsto_const_nhds.congr fun u => by
       rw [Rat.cast_one, one_mul, mul_div_cancel_right₀ _ (OfAssociativeAlgebraOfAssociativeTheory.valueNeZero u)]⟩
@@ -134,7 +134,7 @@ theorem evalIffColIdentity (withReducibleInProof_5 : SequenceOfBlowupsCondition.
       rw [vAddRingChar, map_mul]
       exact mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2
         (IntegralClosureBounds.aevalMemAdjoin O (fun i => (O.valuation_le_one_iff _).1 (le i)) Q))
-    have g0Impl : 0 < O.valuation (s * ex u₀) := zero_lt_iff.2 ((map_ne_zero _).2 finsuppStrictBound)
+    have g0Impl : 0 < O.valuation (s * ex u₀) := zero_lt_iff.2 ((map_ne_zero _).2 argumentInProof_399)
     have g1 : O.valuation (s * ex u₀) ≠ 1 := (lt_of_le_of_lt wz evalIff_4).ne
     have az := analyticAtPiIffAnalyticAtSndGt D C B I.z
     obtain ⟨s₀, s0, sz⟩ := matrixCastPos _ s y _ az ⟨u₀, o.1, z0⟩
@@ -147,14 +147,14 @@ theorem evalIffColIdentity (withReducibleInProof_5 : SequenceOfBlowupsCondition.
       rw [e2 u a, ← Int.cast_zero, Rat.cast_intCast, OfAssociativeAlgebraOfAssociativeTheory.mulEqPow, one_mul]; rfl
     rw [add_zero] at hμ
     have mvPolynomialInProof_12 : mapsToIdentity i ≤ Y := by exact_mod_cast e1
-    have valueNeZero_2 : 0 < μ := by
+    have argumentInProof_443 : 0 < μ := by
       have : (0 : ℚ) < μ := hμ ▸ mul_pos s2 (by exact_mod_cast e0)
       exact_mod_cast this
     have μ1 : μ ≤ mapsToIdentity i := by
       have : (μ : ℚ) ≤ mapsToIdentity i := hμ ▸ mul_le_of_le_one_left (by positivity) s1
       exact_mod_cast this
     have c2 := isRelPrimeBind 2 two_pos (by omega)
-    have twoInProof : IsCoprime (-2 * μ) L := c2.neg_left.mul_left (isRelPrimeBind μ valueNeZero_2 (by omega))
+    have twoInProof : IsCoprime (-2 * μ) L := c2.neg_left.mul_left (isRelPrimeBind μ argumentInProof_443 (by omega))
     have eRImpl : ρ true (γ * R i * γ⁻¹) = ρ true γ * ρ true (R i) * (ρ true γ)⁻¹ := by rw [map_mul, map_mul, map_inv]
     obtain ⟨c3Impl, ofNatCond⟩ := SiegelModularVarieties.GaloisOrbitLemmas.R.mulIdentity_635 (ρ true γ) _ (P.aevalIdentity i true).1 (P.aevalIdentity i true).2
     rw [← eRImpl] at c3Impl ofNatCond
@@ -162,7 +162,7 @@ theorem evalIffColIdentity (withReducibleInProof_5 : SequenceOfBlowupsCondition.
         (O.valuation (mulNotMemNonunits L c₀ (tj true q.1) ((4 : ℤ) • a + (2 * L : ℤ) • inrGtEqMatrix η)) ^ D = O.valuation (q.2 I.z) ^ k ↔
           D * σ = k * s₀) ∧ (D * σ = k * s₀ → SymplecticFormCongruence L ((ρ true (γ * R i * γ⁻¹)).1 - 1) (-2 * μ) a D k) := fun a η ha h0 => by
       have algebraicIndependentElim := hIsLeftBound B' true _ _ (submoduleInProof_503 ha (2 * L) η) (.inr le_rfl)
-      obtain ⟨σ, hValueNonneg_29, mulBoundInProof⟩ := matrixCastPos _ s y _ algebraicIndependentElim ⟨u₀, o.1, mul_ne_zero (pow_ne_zero _ finsuppStrictBound) h0⟩
+      obtain ⟨σ, hValueNonneg_29, mulBoundInProof⟩ := matrixCastPos _ s y _ algebraicIndependentElim ⟨u₀, o.1, mul_ne_zero (pow_ne_zero _ argumentInProof_399) h0⟩
       have v : VoImpl (O.valuation (s * ex u₀)) (O.valuation (s * ex u₀) ^ e₀ r *
           O.valuation (mulNotMemNonunits L c₀ (tj true q.1) ((4 : ℤ) • a + (2 * L : ℤ) • inrGtEqMatrix η))) σ := by
         rw [← map_pow, ← map_mul]; exact valuationInProof_34 o subringInProof_25 equivPerm algebraicIndependentElim hValueNonneg_29 mulBoundInProof

@@ -12,7 +12,7 @@ theorem OptimalSubvarieties.PolynomialBounds.addIdentity_507 (l : OptimalSubvari
   obtain ⟨f, pf, hf⟩ := existsValuationSubring_2 l.extInProof_7 _ (subalgebraInProof_51 hB hg hr le_rfl) (𝔭 := 𝔭.toSubmodule) h
   have := hf ⊤ 0 ⟨∅, fun _ h => h.elim, fun x => ⟨fun _ _ h => h.elim, fun _ => trivial⟩⟩
   rw [top_inf_eq] at this
-  exact oneMulVecSubmodule (wordInProof this (le_trans (SiegelOptimalBounds.up (SiegelOptimalBounds.polynomialIdentity_2 hB (pf.val SiegelOptimalBounds.Le.ackBound).mono)) n))
+  exact oneMulVecSubmodule (wordInProof this (le_trans (SiegelOptimalBounds.up (SiegelOptimalBounds.polynomialIdentity_2 hB (pf.val SiegelOptimalBounds.Le.of_le_65536).mono)) n))
 namespace MixedShimuraBounds.EqFalseIffHqTheory
 open PureShimura MixedShimura MixedShimura.MatrixSpanBoundCondition MixedShimura.SubmoduleFinAttributeCandData Matrix
 open SiegelModularVarieties (IdealIndRenameBindData)

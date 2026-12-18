@@ -24,17 +24,17 @@ theorem allInjEq {E₁ E₂ E₃ E₄ : MixedSampleSpace → Γ} (h : Indep (pai
   refine (all a b c d).trans (Eq.trans ?_ ((all a d c b).symm.trans (ResidueGeometry.ExportDependsOnTheory.propextSubmoduleEq fun ω => by tauto)))
   ring
 
-theorem eIdentity (g : subgroupEquiv) (E : MixedSampleSpace → Γ) : moveVar g⁻¹ (moveVar g E) = E :=
+theorem eIdentity (g : mixedRenamingGroup) (E : MixedSampleSpace → Γ) : moveVar g⁻¹ (moveVar g E) = E :=
   funext fun ω => congrArg E (g.1.symm_apply_apply ω)
 end SubmoduleLocCondition_4
 open SubmoduleLocCondition_4
 
 theorem locFix : HeightTransferCondition_19 := by
   intro K _ W Γ E x δ loc fix cardBound
-  have argumentInProof_159 : ∀ a b : subgroupEquiv, moveVar a E = moveVar b E → a • x = b • x := fun a b e => by
+  have argumentInProof_159 : ∀ a b : mixedRenamingGroup, moveVar a E = moveVar b E → a • x = b • x := fun a b e => by
     have := fix (b⁻¹ * a) ((congrArg (moveVar b⁻¹) e).trans (eIdentity b E))
     rwa [mul_smul, inv_smul_eq_iff] at this
-  have matrixInProof_15 : ∀ a b : subgroupEquiv, Indep (moveVar a E) (moveVar b E) → dist (b • x) (a • x) ≤ δ := fun a b h => by
+  have matrixInProof_15 : ∀ a b : mixedRenamingGroup, Indep (moveVar a E) (moveVar b E) → dist (b • x) (a • x) ≤ δ := fun a b h => by
     have h' := h.locInProof b⁻¹
     rw [eIdentity] at h'
     have := cardBound (b⁻¹ * a) h'
@@ -61,7 +61,7 @@ theorem locFix : HeightTransferCondition_19 := by
       (mul_smul γ _ x).symm.trans (fix _ (funext fun ω => congrArg (·.1.2) (congrFun hγ ω)))
     have e₂ : γ • g • x = g • x := (mul_smul γ _ x).symm.trans (argumentInProof_159 _ _ (funext fun ω => congrArg (·.2.1) (congrFun hγ ω)))
     have e₁ : γ • x = g' • x := argumentInProof_159 _ _ (funext fun ω => congrArg (·.2.2) (congrFun hγ ω))
-    have box : ∀ (a : subgroupEquiv) (y z : W.M.F), a • (y ⊞₂ z) = a • y ⊞₂ a • z := W.subgroupEquivNatAbsEq_2
+    have box : ∀ (a : mixedRenamingGroup) (y z : W.M.F), a • (y ⊞₂ z) = a • y ⊞₂ a • z := W.subgroupEquivNatAbsEq_2
     have diag : dist (g' • x ⊞₂ g • x) (x ⊞₂ (g' * g) • x) = dist (x ⊞₂ g • x) (g' • x ⊞₂ (g' * g) • x) := by
       rw [← _root_.dist_smul γ (x ⊞₂ g • x), box, box, e₁, e₂, e₃, e₄]
     have left : ∀ z : W.M.F, dist (x ⊞₂ z) (g' • x ⊞₂ z) ≤ δ := fun z =>

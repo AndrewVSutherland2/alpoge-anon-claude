@@ -8,16 +8,16 @@ public import P.EffectiveVojtaInequality.WittTaylorExpansion.LiftCondition
 namespace Arithmetic.V.EffectiveForm
 variable {G : ℕ → ℕ} {P : (ℕ → ℕ) → Prop}
 
-theorem ChainLiftValidData.at {i : ℕ} (h : ChainLiftValidData G^[99 ^ i] P) (hG : ValuationCondition G) (j : ℕ) (hij : i ≤ j := by norm_num) : P G^[99 ^ j] :=
+theorem HoldsAbove.at {i : ℕ} (h : HoldsAbove G^[99 ^ i] P) (hG : IsGrowthFunction G) (j : ℕ) (hij : i ≤ j := by norm_num) : P G^[99 ^ j] :=
   h _ (hG.factorialBound_2 hij)
 
-theorem ChainLiftValidData.next {i : ℕ} (h : ChainLiftValidData G^[99 ^ i] P) (hG : ValuationCondition G) (hi : i ≤ 99 := by norm_num) :
-    ChainLiftValidData (jump G)^[99 ^ 0] P := fun _ h' => h _ fun b => (hG.powLeJump hi b).trans (h' b)
+theorem HoldsAbove.next {i : ℕ} (h : HoldsAbove G^[99 ^ i] P) (hG : IsGrowthFunction G) (hi : i ≤ 99 := by norm_num) :
+    HoldsAbove (jump G)^[99 ^ 0] P := fun _ h' => h _ fun b => (hG.powLeJump hi b).trans (h' b)
 
-theorem ValuationCondition.liftInProof_3 (hG : ValuationCondition G) (i : ℕ) (h : ∀ G', Lift G^[99 ^ i] G' → P G') : ChainLiftValidData G^[99 ^ (i + 1)] P :=
+theorem IsGrowthFunction.liftInProof_3 (hG : IsGrowthFunction G) (i : ℕ) (h : ∀ G', Lift G^[99 ^ i] G' → P G') : HoldsAbove G^[99 ^ (i + 1)] P :=
   fun _ h' => h _ (hG.liftInProof_6 i h')
 
-theorem ValuationCondition.effectiveFormJump (hG : ValuationCondition G) (h : ∀ G', ClosedConditionDimCondition 1 G^[99 ^ 0] G' → P G') : ChainLiftValidData (EffectiveForm.jump G)^[99 ^ 0] P :=
+theorem IsGrowthFunction.effectiveFormJump (hG : IsGrowthFunction G) (h : ∀ G', JumpLift 1 G^[99 ^ 0] G' → P G') : HoldsAbove (EffectiveForm.jump G)^[99 ^ 0] P :=
   fun _ h' => h _ ⟨hG, h'⟩
 
 open SizeCalculus in
@@ -117,7 +117,7 @@ theorem liftHeight_2 (dual : DualCondition_2) (mulIdentity_31 : DerivationCharZe
     (generator : LiftCondition_29) (exchange : LiftCondition_89) (tree : LiftCondition_74)
     (model : LiftCondition_61) (gate : LiftEffectiveFormCondition) (choice : LiftCondition_59) (root : LiftCondition_92)
     (contraction : LiftCondition_56) (relation : LiftEffectiveFormCondition_2) (step : EffectiveFormLiftCondition_4) : ModelConditionCondition_6 := by
-  intro G G' hG (la : ChainLiftValidData G^[99 ^ 0] _) (lamBinEntropy : ChainLiftValidData G^[99 ^ 0] _)
+  intro G G' hG (la : HoldsAbove G^[99 ^ 0] _) (lamBinEntropy : HoldsAbove G^[99 ^ 0] _)
   have h₀ := hG.1
   have he := h₀.liftInProof_3 0 fun _ h => height _ _ h
   have ta := h₀.liftInProof_3 0 fun _ h => tangent _ _ h
@@ -146,7 +146,7 @@ theorem liftHeight (dual : DualCondition_2) (ext : DerivationCharZeroTheory.Char
     (algebraicIndependentIdentity : LiftCondition_27) (algebraMapIff : LiftCondition_22) (integers : LiftCondition_94) (zero : LiftCondition_44)
     (formsImpl : LiftCondition_48) (hypersurfaceImpl : LiftCondition_28) (field : LiftDualConditionCondition_2)
     (normLeEval : LiftDualConditionCondition_3) (expansionInProof_3 : LiftDualConditionCondition) (impArithmeticGt : DualConditionCondition) : ModelConditionCondition_4 := by
-  intro G G' hG (la : ChainLiftValidData G^[99 ^ 0] _) (normedFieldEqNorm : ChainLiftValidData G^[99 ^ 0] _)
+  intro G G' hG (la : HoldsAbove G^[99 ^ 0] _) (normedFieldEqNorm : HoldsAbove G^[99 ^ 0] _)
   have h₀ := hG.1
   have he := h₀.liftInProof_3 0 fun _ h => height _ _ h
   have ta := h₀.liftInProof_3 0 fun _ h => tangent _ _ h

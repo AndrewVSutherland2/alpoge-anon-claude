@@ -293,7 +293,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeMul_30 {q qc Ω u v' : �
     exact Real.sqrt_sq (by positivity)
   have hAddIdentity_147 : 2 * S₁ + 2 * δ ≤ S' := by linarith
   have logInProof_152 : 1 ≤ 2 * S₁ / δ := by rw [le_div_iff₀ hValueNonneg]; linarith
-  have differentiableOnEqExp : Real.log (2 * S₁ / δ) ≤ 2 * S₁ / δ :=
+  have argumentInProof_397 : Real.log (2 * S₁ / δ) ≤ 2 * S₁ / δ :=
     (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   have hLogNonneg : 0 ≤ Real.log (2 * S₁ / δ) := Real.log_nonneg logInProof_152
   have hPowEqBy_261 : 2 * S₁ / δ ≤ 300 * X ^ 3 := by
@@ -302,7 +302,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeMul_30 {q qc Ω u v' : �
       _ = 300 * X ^ 3 := by ring
   have hB₁ : sc.G + 2000 * (√sc.T + 1) + 2000 * S₁ * Real.log (2 * S₁ / δ) ≤ 10 ^ 7 * X ^ 5 := by
     have : 2000 * S₁ * Real.log (2 * S₁ / δ) ≤ 2000 * (15 * X ^ 2) * (300 * X ^ 3) :=
-      mul_le_mul (mul_le_mul_of_nonneg_left hPowIdentity_264 (by norm_num)) (differentiableOnEqExp.trans hPowEqBy_261) hLogNonneg (by positivity)
+      mul_le_mul (mul_le_mul_of_nonneg_left hPowIdentity_264 (by norm_num)) (argumentInProof_397.trans hPowEqBy_261) hLogNonneg (by positivity)
     have h9Impl : 2000 * (15 * X ^ 2) * (300 * X ^ 3) = 9 * 10 ^ 6 * X ^ 5 := by ring
     linarith
   have hPowEqBy_171 : 2 * S' / δ ≤ 800 * X ^ 3 := by

@@ -39,31 +39,40 @@ the readable edition and the module it became in the first layout, made by
 [`tools/cluster_all.py`](../tools/cluster_all.py) and [`tools/relayout.py`](../tools/relayout.py). The 26 edited files
 in [`edits/base/`](../edits/base/) (step 3) are at their paths in this layout.
 
-**`renames.tsv`** (7,407 rows; steps 4 and 5, the final names). Columns `release_name` (the qualified name in the
+**`renames.tsv`** (8,067 rows; steps 4 and 5, the final names). Columns `release_name` (the qualified name in the
 release, which identifies the declaration, namespace or field), `kind`, `name` (the last component of its name in
 `projects/`), `qualified_name` (its qualified name there), `basis`, `confidence`, `differs_between_projects` and
 `description`. These are the names chosen or confirmed deliberately; every name not in the table keeps the
 dictionary's word. `basis` says where a name comes from. From step 4: `Read from the source`
-(1,157 rows), `Published statements` (504), `First review` (216), `Same word and statement`
+(1,154 rows), `Published statements` (504), `First review` (216), `Same word and statement`
 (138), `Changed after the second check` (65), `Second review` (62), `Follows the first framework version` (27),
 `Decided after review` (18), `Parallel definition` (6). From step 5, the review of inherited words:
-`Inherited word, renamed` (1,358: the dictionary's word had been written for another declaration, or is a
+`Inherited word, renamed` (1,355: the dictionary's word had been written for another declaration, or is a
 machine-made word naming a published result, and is not true of this one, which was named from its Lean code;
 113 of these were kept on 17 December and renamed on the second reading of 18 December), `Inherited word, kept`
-(931: the word was read against the declaration and is true of it; `name` is the dictionary's word),
-`Machine-made name, renamed` (1,351) and `Machine-made name, kept` (953: the names read on 18 December, each a
+(927: the word was read against the declaration and is true of it; `name` is the dictionary's word),
+`Machine-made name, renamed` (1,328) and `Machine-made name, kept` (902: the names read on 18 December, each a
 machine-made name that mentions a published result or one of the 480 identified words; it is kept only where the
-declaration is about what the name mentions), `Follows a renamed declaration` (605: a machine-made word built on a
-word that was replaced, changed to match; these were not read individually and have no confidence; three more
-such names still mentioned a reviewed word after the change, were read, and are among the 1,351 and the 953) and
-`Project 12: as in the other projects` (16: see `scoped.tsv` above). Four declarations and one namespace in files that no proof file
+declaration is about what the name mentions), `Follows a renamed declaration` (590: 570 machine-made words built
+on a word that was replaced, changed to match, and the 20 helper lemmas that the edits added beside a theorem
+which was renamed, `…_gen` and `…_e1`, each spelled as its theorem with a suffix; these were not read individually
+and have no confidence), and from the third reading `Third review, renamed` (735) and `Third review, kept` (40).
+The third reading read 944 declarations, fields and namespaces (README, step 5; every decision is in
+[`tools/inherited-words/third-pass.tsv`](../tools/inherited-words/third-pass.tsv)). A name that it replaced has the
+basis `Third review, renamed` whatever the row had before: 605 of these rows are new, and 130 had another basis (51
+`Machine-made name, kept`, 33 `Follows a renamed declaration`, 23 `Machine-made name, renamed`, 13 of the 16 rows
+`Project 12: as in the other projects`, 4 `Inherited word, kept`, 3 `Inherited word, renamed`, 3 `Read from the
+source`), so the counts above are those of the rows it left as they were. An item that it read and kept keeps the
+row of its earlier reading; `Third review, kept` marks the 35 that no one had read before and five that had only
+followed a rule (2 `Follows a renamed declaration` and the other 3 of project 12). Four declarations and one namespace in files that no proof file
 imports were renamed too; they are in no index, so they have no row here, and
 [`tools/inherited-words/unbuilt-renames.tsv`](../tools/inherited-words/unbuilt-renames.tsv) lists them.
 `confidence` is the confidence (`high`, `medium` or `low`) stated by the reader whose name the row has; for a name
-that is kept, that the word is true of the item. Of the rows of step 5, 86 have a name given by the second reading of
-18 December and carry that reading's confidence. `reviewed` stands where the name was set in review and no reader
-stated a confidence for it: in step 4 the names of the first review, in step 5 the 273 names that the second check, or
-the decision taken after it, put in place of the first reader's. The column is empty for names that follow a rule.
+that is kept, that the word is true of the item. A name given by the second reading of 18 December carries that
+reading's confidence, and a name of the third reading its first reader's. `reviewed` stands where the name was set in
+review and no reader stated a confidence for it: in step 4 the names of the first review, in step 5 the names that a
+second check, or the decision taken after it, put in place of the first reader's (273 in the passes of December,
+before the third reading replaced some of them, and 42 in the third reading). The column is empty for names that follow a rule.
 `differs_between_projects` is empty when the declaration reads the same in every project that has it; otherwise it
 gives the groups of projects that share one version (for example `14 projects | zeros`). The descriptions are
 editorial summaries, written and checked against the source by Claude readers; they are not the authors', and the
@@ -100,7 +109,7 @@ project's record keeps its module name and text. The function `apply` in
 [`tools/check_final.py`](../tools/check_final.py) applies a record. For example, in `project-12.jsonl.gz`,
 
 ```json
-["P.AbcPolynomialMethod.AffineHeights.AffineHeight2","P.AbcPolynomialMethod.WittGroupRepresentations.AffineHeight",{"1":[0,14,59,"P.AbcPolynomialMethod.WittCoordinatePolynomials.DepRestrictSupport"],"6":[0,10,54,"ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials"],"15":[0,4,16,"coordIndexWeight"],"60":[0,145,16,"coordIndexWeight",168,16,"coordIndexWeight"],"68":[0,4,54,"ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials"]}]
+["P.AbcPolynomialMethod.AffineHeights.AffineHeight2","P.AbcPolynomialMethod.WittGroupRepresentations.WittMonomialWeightsAndLifts",{"1":[0,14,59,"P.AbcPolynomialMethod.WittCoordinatePolynomials.DepRestrictSupport"],"6":[0,10,54,"ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials"],"15":[0,4,16,"coordIndexWeight"],"60":[0,145,16,"coordIndexWeight",168,16,"coordIndexWeight"],"68":[0,4,54,"ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials"]}]
 ```
 
 moves that file and replaces a module name in its second line, a namespace name in its 7th and 69th lines, and the

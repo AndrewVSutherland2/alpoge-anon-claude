@@ -163,7 +163,7 @@ theorem scGtLeRfl (sc sc₁ sc' : UltrafilterTendstoAtTopRepData) (g : TendstoFi
     (hc : w.algebraMapInProof ≤ sc.T) (hTT : sc.T ≤ sc'.T) (hScIdentity_4 : sc'.ω = sc.ω) (hn' : sc'.n = sc.n) (hScIdentity_5 : sc'.lo = sc.lo) (hY' : sc'.Y = sc.Y)
     (hτ' : sc'.τ ≤ sc.τ) (heImpl : 60 * (Fintype.card w.D : ℝ) * sc.e ≤ sc'.e)
     (cardInProof_134 : (Fintype.card w.D : ℝ) * sc.e + sc'.e / 2 ≤ 1 / 10)
-    (hG' : 50 * w.algebraMapInProof * ((Fintype.card w.D : ℝ) + 2) ^ 2 * sc'.T * sc.G ≤ sc'.G) (differentiableOnEqExp : Real.log (sc.G / sc.e) ≤ sc'.T)
+    (hG' : 50 * w.algebraMapInProof * ((Fintype.card w.D : ℝ) + 2) ^ 2 * sc'.T * sc.G ≤ sc'.G) (argumentInProof_397 : Real.log (sc.G / sc.e) ≤ sc'.T)
     (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : AntitoneWindowProfile g Lp) (iA tA : ℕ) (hIABound : iA ≤ tA) (htA : tA ≤ g.K) {adjoinMembership : ℕ} [NeZero adjoinMembership]
     (prodMulDistribHprod : 10 * (Fintype.card w.D : ℝ) * sc.Y ^ sc.n ≤ sc'.τ * adjoinMembership)
     (adjoinMembership_3 : w.AtTopMeasureCondition sc₁ 1 adjoinMembership (g.icoIndicator iA tA)) (adjoinMembership_35 : w.AtTopMeasureCondition sc σ adjoinMembership (finiteTypeEqSpec.rangeCardBound iA))
@@ -207,7 +207,7 @@ theorem scGtLeRfl (sc sc₁ sc' : UltrafilterTendstoAtTopRepData) (g : TendstoFi
   have hres := submoduleGt_100 w sc' σ
     (fun i : Unit × (L ≃ₐ[ℚ] L) => (leRfl_2 σ (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) i.2).of_applyInProof) K₁ K₂
     (fun P E hE => OrTrueTrueOrTheory.spanEqDerivation w P sc'.n g σ finiteTypeEqSpec iA tA hIABound htA hAn hNatDegreeLeN_3 E hE) hSubalgebraIdentity_6 sc.valuePos hLeRflIdentity_3
-    (by linarith [sc.tEqLeSelfPowLe, sc.maxBound]) differentiableOnEqExp hAlgebraMapEqBy_27 Y hYLePow
+    (by linarith [sc.tEqLeSelfPowLe, sc.maxBound]) argumentInProof_397 hAlgebraMapEqBy_27 Y hYLePow
   rw [hK₁, hK₂] at hres
   exact hres
 

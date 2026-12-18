@@ -7,7 +7,7 @@ noncomputable section
 namespace Arithmetic.V.EffectiveForm.SizeCalculus
 open MvPolynomial
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y b : ℕ} (hx : x ≤ b) (hy : y ≤ b) :
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x y b : ℕ} (hx : x ≤ b) (hy : y ≤ b) :
     x * y ≤ G b ∧ x ^ y ≤ G b ∧ x + y + 1 ≤ G b := by
   have h2 : (b + 2) ^ 2 ≤ G b := (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
   refine ⟨by nlinarith, ?_, by nlinarith⟩
@@ -15,10 +15,10 @@ private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y b 
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-private theorem bBound_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem bBound_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)).trans (hG.2 b)
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b :=
   Function.monotone_iterate_of_id_le (bBound_4 hG) h b
 
@@ -174,7 +174,7 @@ private theorem quotOfSizeCard_2 {K ι : Type} [Field K] [Fintype ι] (w : ι �
   · simp [Bounded, Nat.one_le_two_pow]
   · simp [aeval_monomial, Finsupp.prod_single_index]
 
-private theorem dLePow_5 {G : ℕ → ℕ} (hG : ValuationCondition G) {g k D : ℕ} (hk : k ≤ g)
+private theorem dLePow_5 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g k D : ℕ} (hk : k ≤ g)
     (hD : D ≤ G g ^ k) : D ≤ G^[2] g ∧ g ≤ G^[7] g ∧ k * (D ^ 2 * k + 1) ^ k ≤ G^[7] g := by
   have hi : ∀ i, k ≤ G^[i] g := fun i => hk.trans (powBoundInProof_6 hG (Nat.zero_le i) g)
   have h2 : D ≤ G^[2] g := hD.trans (mulLePow_3 hG le_rfl (hi 1)).2.1

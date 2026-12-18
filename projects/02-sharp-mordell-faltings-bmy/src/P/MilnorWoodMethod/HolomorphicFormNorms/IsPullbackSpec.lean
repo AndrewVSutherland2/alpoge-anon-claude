@@ -827,7 +827,7 @@ theorem indCoeffIdentityMap : ModelConditionCondition_41 := by
     by_contra h
     push Not at h
     exact Set.infinite_univ (α := ℂ) (hfin.subset fun z _ => h z)
-  obtain ⟨ξ, hξ, hValueEqZero_25, hm⟩ := hsecImpl L (fun _ => t0)
+  obtain ⟨ξ, hξ, argumentInProof_424, hm⟩ := hsecImpl L (fun _ => t0)
   choose c hc hCoeffMemSubring using hG
   set N : Fin k → ℤ := fun i => ⌊-(L * a i)⌋ - e i + 1 with hXIdentity_2
   have hN : ∀ i, L2RiemannRoch.ArithmeticCountCondition (fun s => ξ (σ i s)) (N i) := fun i =>
@@ -885,7 +885,7 @@ theorem indCoeffIdentityMap : ModelConditionCondition_41 := by
     have := valuationAlgebraMap_5 none (fun c h => absurd h (by simp)) T⁻¹ (inv_ne_zero hT0Impl) h1 h2
     rwa [hT', norm_inv, inv_zpow'] at this
   · show ∏ᶠ x ∈ C.detLogIff (fun _ => t0), ξ x ≠ 0
-    rw [finprod_mem_of_eqOn_one fun x hx => hValueEqZero_25 x hx]
+    rw [finprod_mem_of_eqOn_one fun x hx => argumentInProof_424 x hx]
     exact one_ne_zero
   have hsum : ∑ c ∈ Z, M c + Mi = ∑ i, N i := by
     have hmaps : ∀ i ∈ (Finset.univ : Finset (Fin k)), β i ∈ insert none (Z.image some) := by

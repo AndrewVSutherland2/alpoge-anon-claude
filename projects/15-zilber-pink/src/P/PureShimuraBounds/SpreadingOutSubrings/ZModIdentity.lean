@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.SpreadingOutSubrings.LiePlaceMaxCondition
-import P.PureShimuraBounds.SpreadingOutSubrings.SubgroupRingAut
+import P.PureShimuraBounds.SpreadingOutSubrings.ConnectionOp
 
 set_option autoImplicit false
 namespace PureShimuraBounds.C

@@ -135,7 +135,7 @@ theorem arithmeticActionIdentity_163 (γ₁ : matrixSymplecticGroup (g₁ + r₁
   simp only [surjectiveMapApplyEq _ Int.cast_zero, (toBlocksIdentity _ _).1, (toBlocksIdentity _ _).2.1, mulIdentity_441, addIdentity_231]
 
 theorem denNeZero_9 (hL2 : SiegelModularVarieties.TendstoFilterCondition) (h2 : CharZeroSymplecticGroupCondition) (h3 : MorGtIsSymmCondition) {g r : ℕ} (γ : submoduleAddSubmonoid (g + r)) (hγ : baseVarInProof γ)
-    (T : Pt (g + r)) (hT : T ∈ detEqUniv g r) : (den γ.1 T).det ≠ 0 := by
+    (T : Pt (g + r)) (hT : T ∈ upperLeftSiegelDomain g r) : (den γ.1 T).det ≠ 0 := by
   rw [(h3 g r).2.2.1 γ hγ T]
   obtain ⟨_, γ₀, b, c, h0, _⟩ := (h2 g r).2.2.1 γ hγ
   rw [← h0]
@@ -143,7 +143,7 @@ theorem denNeZero_9 (hL2 : SiegelModularVarieties.TendstoFilterCondition) (h2 : 
 
 theorem baseVarEqArithmeticAction_2 (hL2 : SiegelModularVarieties.TendstoFilterCondition) (h2 : CharZeroSymplecticGroupCondition) (h3 : MorGtIsSymmCondition) (γ₁ : submoduleAddSubmonoid (g₁ + r₁)) (γ : submoduleAddSubmonoid (g + r)) (h₁ : baseVarInProof γ₁) (h : baseVarInProof γ) :
     ∃ δ : submoduleAddSubmonoid ((g₁ + g) + (r₁ + r)), baseVarInProof δ ∧ δ.1 = rootMultiplicityEqD γ₁.1 γ.1 ∧
-      ∀ s ∈ detEqUniv g₁ r₁, ∀ T ∈ detEqUniv g r, arithmeticActionImpl δ.1 (boundedDegreeMembership s T) = boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl γ.1 T) := by
+      ∀ s ∈ upperLeftSiegelDomain g₁ r₁, ∀ T ∈ upperLeftSiegelDomain g r, arithmeticActionImpl δ.1 (boundedDegreeMembership s T) = boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl γ.1 T) := by
   refine ⟨⟨rootMultiplicityEqD γ₁.1 γ.1, symplecticGroupMembership_18 γ₁ γ⟩, fun j => lowIdentity_22 γ₁ γ h₁ h j, rfl, ?_⟩
   intro s hs T hT
   exact arithmeticActionIdentity_163 _ _ _ _ (denNeZero_9 hL2 h2 h3 γ₁ h₁ s hs) (denNeZero_9 hL2 h2 h3 γ h T hT)

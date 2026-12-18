@@ -18,7 +18,7 @@ variable {R : UltrafilterFilterAtTopUniformOnData} {S : IndepCondition R} {x x' 
 variable {w w' Θ : S.X}
 
 theorem matrixInProof_24.valueNonpos_14 (h : S.matrixInProof_24 T) (hz : S.valuationLePow_3.Top (P₀ R) z) : S.matrixPowerSeries z T ≤ 0 := by
-  unfold matrixPowerSeries indepCondition; linarith [hz (S.isAlgClosedIsLocalRing T), h.inlConditionTransEqLe]
+  unfold matrixPowerSeries indepCondition; linarith [hz (S.representedPointOrZero T), h.inlConditionTransEqLe]
 
 theorem valuationPrimes.valuationPrimesEqZero (hz : S.valuationLePow_3.Top (P₀ R) z) (h : S.valuationPrimes z T) (h' : S.valuationPrimes z T') :
     S.valuationPrimes z (T ⊔ T') ∧ S.valuationPrimes z (T ⊓ T') ∧ S.withZeroMultiplicative T T' = 0 := by
@@ -39,11 +39,11 @@ theorem relBound_45 (hw : S.valuationLePow_3.Top (P₀ R) w) (hD : S.D Θ = 0) (
     (hi' : (S.idealInclusion T ⊔ S.idealInclusion T') ⊓ (S.supIdentity Θ).step c₁ ≤ S.idealInclusion T') :
     S.withZeroMultiplicative T T' ≤ (c₁ - c₀) * rel (S.idealInclusion T) (S.idealInclusion T') := by
   obtain ⟨hok, hDepPos_3⟩ := valuationSubringEqOne (R := R)
-  have up : ∀ {V : S.subalgebraInProof_3}, S.matrixInProof_24 V → S.matrixPowerSeries (w ⊞ Θ) V ≤ MetricSpaceZeroMulActionCombClass.matrixInProof (S.isAlgClosedIsLocalRing V) Θ := fun {V} hV => by
-    unfold matrixPowerSeries indepCondition; linarith [ConeActMulActionDepthData.Top.logHeightLeFinrank_3 hok hDepPos_3 hw hD hi (S.isAlgClosedIsLocalRing V), hV.inlConditionTransEqLe]
+  have up : ∀ {V : S.subalgebraInProof_3}, S.matrixInProof_24 V → S.matrixPowerSeries (w ⊞ Θ) V ≤ MetricSpaceZeroMulActionCombClass.matrixInProof (S.representedPointOrZero V) Θ := fun {V} hV => by
+    unfold matrixPowerSeries indepCondition; linarith [ConeActMulActionDepthData.Top.logHeightLeFinrank_3 hok hDepPos_3 hw hD hi (S.representedPointOrZero V), hV.inlConditionTransEqLe]
   have totalDegreeIffEval : ∀ {z V}, S.valuationPrimes z V → S.valuationLePow_3.SubmoduleMatrixCondition_3 (P₀ R) z Θ →
-      MetricSpaceZeroMulActionCombClass.matrixInProof (S.isAlgClosedIsLocalRing V) Θ ≤ S.matrixPowerSeries (z ⊞ Θ) V := fun {z V} hV algebraMapEqSingle => by
-    have := hV.2; unfold matrixPowerSeries indepCondition at this ⊢; linarith [algebraMapEqSingle (S.isAlgClosedIsLocalRing V)]
+      MetricSpaceZeroMulActionCombClass.matrixInProof (S.representedPointOrZero V) Θ ≤ S.matrixPowerSeries (z ⊞ Θ) V := fun {z V} hV algebraMapEqSingle => by
+    have := hV.2; unfold matrixPowerSeries indepCondition at this ⊢; linarith [algebraMapEqSingle (S.representedPointOrZero V)]
   have locInProof_64 := totalDegreeIffEval h r'
   rw [e, h.1.matrixIdentity_370] at locInProof_64
   have hSizeIdentity_10 := totalDegreeIffEval h' r

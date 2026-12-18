@@ -294,8 +294,8 @@ theorem traceMemSpan (cn : BasisAevalIdentityCondition) (ch : MonodromyFramework
   have hFinSuccEquivIdentity : MvPolynomialIsHomogeneousCondition_14 (finiteDimensionalAdjoin D (D.subMembership M)) _ := mulEqZeroImp ir ⟨_, yMemSubmoduleSubmodule_2 m.1⟩
   obtain ⟨j, χ, c1, ⟨y₀, y0Impl, c3Impl⟩, ofNatCond⟩ := elimInProof_7 red submoduleInProof_37 arrGt dimInProof_3 boundedDegreePolynomial al n1
   obtain ⟨δ, -, le, -, -, last⟩ := submoduleSubmoduleDistinct dg ind addBound_3 E ⟨M0, M3Impl, le_rfl, subMembershipLePow M3Impl⟩ n1 dl
-  obtain ⟨-, -, -, finsuppStrictBound, wd⟩ := E.pos
-  refine fun k => sumDistinctLtSuccOfLe (existsEqAddOneOfNeZeroNe_3 (grImpl D _) (mulEqZeroImp (addBound_3 D V y n).2.2.2.2.2.2.2.1 ⟨_, yMemSubmoduleSubmodule_2 n.1⟩) finsuppStrictBound
+  obtain ⟨-, -, -, argumentInProof_399, wd⟩ := E.pos
+  refine fun k => sumDistinctLtSuccOfLe (existsEqAddOneOfNeZeroNe_3 (grImpl D _) (mulEqZeroImp (addBound_3 D V y n).2.2.2.2.2.2.2.1 ⟨_, yMemSubmoduleSubmodule_2 n.1⟩) argumentInProof_399
     (m := δ * (k + 1) ^ D.minpolyIdentity V y₁) fun f hf => ?_) subset_rfl subset_rfl (em ▸ Nat.mul_le_mul_right _ (le.trans
       (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by omega) (by omega)))))
   have existsNumberFieldFinrank := fun i => existsNumberFieldFinrank cn matrixInProof_30 isUnitComap injectiveIdentity c E M0 M3Impl n1 aevalMemSubmodule fx cm (hf i)

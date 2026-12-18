@@ -163,7 +163,7 @@ theorem neIffCastNeZero_2 : NumberFieldFormHeightCondition_9 := by
     have htwImpl : (totalWeight F : ℝ) = Module.finrank ℚ F := by
       exact_mod_cast totalWeight_eq_finrank F
     have h2B : (0 : ℝ) < 2 * intSupNorm y := by linarith
-    have differentiableOnEqExp : Real.log (mulHeight (Fin.cons 1 α' : Fin (m + 1) → F)) ≤
+    have argumentInProof_397 : Real.log (mulHeight (Fin.cons 1 α' : Fin (m + 1) → F)) ≤
         (Module.finrank ℚ F : ℝ) * Real.log (2 * intSupNorm y) + Real.log (mulHeight u) := by
       rw [← hmw, ← htwImpl, ← Real.log_pow, ← Real.log_mul (pow_pos h2B _).ne' (mulHeight_pos u).ne']
       exact Real.log_le_log (mulHeight_pos w) hle

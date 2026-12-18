@@ -48,11 +48,11 @@ theorem subNeZeroDivNeZero_2 : RelativeInequalityAtCondition_9 := by
   set δ := e₂ - e₁ with hδ
   have hValueNonneg : δ ≠ 0 := sub_ne_zero.mpr (Ne.symm he)
   set ξ := (x - e₁) / δ with hξ
-  have hValueNeZero_17 : ξ ≠ 0 := div_ne_zero (sub_ne_zero.mpr hx₁) hValueNonneg
+  have argumentInProof_430 : ξ ≠ 0 := div_ne_zero (sub_ne_zero.mpr hx₁) hValueNonneg
   have hSubIdentity_43 : ξ - 1 = (x - e₂) / δ := by
     rw [hξ, div_sub_one hValueNonneg, hδ]
     ring
-  have hValueEqZero_25 : ξ ≠ 1 := by
+  have argumentInProof_424 : ξ ≠ 1 := by
     intro h
     have : (x - e₂) / δ = 0 := by rw [← hSubIdentity_43, h, sub_self]
     exact div_ne_zero (sub_ne_zero.mpr hx₂) hValueNonneg this
@@ -79,7 +79,7 @@ theorem subNeZeroDivNeZero_2 : RelativeInequalityAtCondition_9 := by
   have hm0 : 0 < m := by omega
   set r : ℕ := ⌈ht ξ⌉₊ + 1 with hr
   have hr0 : 0 < r := Nat.succ_pos _
-  have hLogarithmicRadicalEqBy := logarithmicRadicalLeLogIdeal_2 hValueNeZero_17 hValueEqZero_25 T m m r hm0 hm0 hr0
+  have hLogarithmicRadicalEqBy := logarithmicRadicalLeLogIdeal_2 argumentInProof_430 argumentInProof_424 T m m r hm0 hm0 hr0
     (fun v hvImpl h => by
       rw [hValuationIdentity_32 v hvImpl] at h ⊢
       exact valuationLeWithZero_6 hp₁ (hST v hvImpl) h)
@@ -93,7 +93,7 @@ theorem subNeZeroDivNeZero_2 : RelativeInequalityAtCondition_9 := by
   have hValueNonnegIdentity_30 := valueNonneg_2 e₁
   have hValueNonnegIdentity_27 := valueNonneg_2 e₂
   have h0S := logIdealNonneg S
-  have hAlgebraMapNeZero : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have argumentInProof_405 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hl1Impl : Real.log 2 < 1 := by
     have := Real.log_two_lt_d9
     norm_num at this ⊢
@@ -112,7 +112,7 @@ theorem subNeZeroDivNeZero_2 : RelativeInequalityAtCondition_9 := by
   have hMinLeRightIdentity : ht δ ≤ ht e₂ + ht e₁ + Real.log 2 := subLeLog e₂ e₁
   have hTleImpl : logIdeal_2 T ≤ logIdeal_2 S + 2 * ht δ :=
     le_trans (logIdealBound _ _) (by linarith [logIdealLeMul δ])
-  have habc := hA F hd ξ hValueNeZero_17 hValueEqZero_25
+  have habc := hA F hd ξ argumentInProof_430 argumentInProof_424
   have hxh : ht x ≤ ht e₁ + ht ξ + ht δ + Real.log 2 := by
     rw [hXEqAdd]
     linarith [addLeLog_2 e₁ (ξ * δ), mulLeAdd_2 ξ δ]

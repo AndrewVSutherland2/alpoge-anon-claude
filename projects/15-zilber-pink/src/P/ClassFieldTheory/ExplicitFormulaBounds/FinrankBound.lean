@@ -39,7 +39,7 @@ private theorem finrankBound_118 (σ : Gal(L/K)) (n : ℕ) :
       · exact v.isPrime.ne_top (Ideal.absNorm_eq_one_iff.1 hvImpl)
     rw [h0]; simp only [Nat.cast_zero]
     split_ifs <;> nlinarith
-  · have differentiableOnEqExp : 0 < Real.log n := Real.log_pos (by exact_mod_cast hn)
+  · have argumentInProof_397 : 0 < Real.log n := Real.log_pos (by exact_mod_cast hn)
     have h1 := IicPrimeCardCondition.logBound_209 σ n
     have h2 := IicPrimeCardCondition.cardLeFinrank_9 σ n
     have hc0 : (0 : ℝ) ≤ IicPrimeCardCondition.idealAbsNorm_5 σ n := Nat.cast_nonneg _
@@ -53,7 +53,7 @@ private theorem finrankBound_118 (σ : Gal(L/K)) (n : ℕ) :
         have : (Nat.card Gal(L/K) : ℝ) * (IicPrimeCardCondition.idealAbsNorm_5 σ n : ℝ) * Real.log n ≤
             Module.finrank ℚ L * Real.log n := by
           nlinarith [mul_le_mul_of_nonneg_left hΛ hL]
-        exact le_of_mul_le_mul_right this differentiableOnEqExp
+        exact le_of_mul_le_mul_right this argumentInProof_397
       have h5 : (IicPrimeCardCondition.idealAbsNorm_5 σ n : ℝ) ≤ Module.finrank ℚ L / Nat.card Gal(L/K) := by
         rw [le_div_iff₀ hG]; linarith
       have h6Impl : Module.finrank ℚ L / (Nat.card Gal(L/K) : ℝ) ≤
@@ -72,7 +72,7 @@ private theorem finrankBound_118 (σ : Gal(L/K)) (n : ℕ) :
       have : (IicPrimeCardCondition.idealAbsNorm_5 σ n : ℝ) ≤ 0 := by
         by_contra hcon
         push Not at hcon
-        nlinarith [mul_pos hcon differentiableOnEqExp]
+        nlinarith [mul_pos hcon argumentInProof_397]
       simp only [mul_zero]
       exact this
 

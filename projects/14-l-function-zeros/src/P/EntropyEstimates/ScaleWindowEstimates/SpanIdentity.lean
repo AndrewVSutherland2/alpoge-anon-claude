@@ -142,7 +142,7 @@ variable {P : Nat.Primes} (h7 : 7 ≤ (P : ℕ))
 
 theorem sysMemMatrixCondition {κ m n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a)
     {E' : matrixInProof_2 κ m → MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hEImpl : IsUniformLocal fun o α => E' α o) :
-    ∃ 𝒦 : Set (w.core P).W'.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ α, spanRange (w.sys P h7) n a (E' α) ∈ 𝒦) ∧
+    ∃ 𝒦 : Set (w.core P).W'.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ α, spanRange (w.sys P h7) n a (E' α) ∈ 𝒦) ∧
       ∀ y ∈ 𝒦, IsPolarToInvariants y :=
   matrixConditionMembership (cardZModGt hEImpl) fun α =>
     ⟨(Cone.spanRange_4 (w.sys P h7) ha).isCentered _ (evalAddMonoidHomZMod hEImpl α),
@@ -151,7 +151,7 @@ theorem sysMemMatrixCondition {κ m n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha :
 theorem coreSys {κ m n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (b : ℤ)
     (E : matrixInProof_2 κ m → MixedSampleSpace → ZMod ((P : ℕ) ^ n))
     (hEImpl : IsUniformLocal fun o α => existsEquivPerm (κ := κ) (Q := fun _ : Fin (m + 1) => (P : ℕ) ^ n) b (fun β => E β o) α)
-    {𝒦 : Set (w.core P).W'.M.F} (hK : SmulBoxMatrixInfixlData 𝒦)
+    {𝒦 : Set (w.core P).W'.M.F} (hK : IsPairingAdditiveCone 𝒦)
     (hmem : ∀ α, spanRange (w.sys P h7) n a
       (fun o => existsEquivPerm (κ := κ) (Q := fun _ : Fin (m + 1) => (P : ℕ) ^ n) b (fun β => E β o) α) ∈ 𝒦) :
     (boxSum Finset.univ fun k : Fin κ =>
@@ -185,7 +185,7 @@ theorem coreSys {κ m n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCon
         exact hprodImpl.symm
 
 theorem spanIdentity_134 {κ m n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (E : matrixInProof_2 κ m → MixedSampleSpace → ZMod ((P : ℕ) ^ n))
-    (squarefreeInProof_10 : ∀ α, IsUniformLocal (E α)) {𝒦 : Set (w.core P).W'.M.F} (hK : SmulBoxMatrixInfixlData 𝒦)
+    (squarefreeInProof_10 : ∀ α, IsUniformLocal (E α)) {𝒦 : Set (w.core P).W'.M.F} (hK : IsPairingAdditiveCone 𝒦)
     (hmem : ∀ α : matrixInProof_2 κ m, spanRange (w.sys P h7) n a (E (α.1, Fin.rev α.2)) ∈ 𝒦) :
     (boxSum Finset.univ fun k : Fin κ =>
       coneRev (w.sys P h7) n (fun i : Fin (m + 1) => ((m : ℕ) - (i : ℕ)) • a) (fun o i => E (k, i) o) none) =

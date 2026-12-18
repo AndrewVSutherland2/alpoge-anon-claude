@@ -84,7 +84,7 @@ private lemma abcStatementLeLog_5 [NumberField K] {N : ℕ} (c : ℕ → K) {w :
     AbcStatement.ht w ≤ Real.log N + ∑ k ∈ Finset.range N, AbcStatement.ht (c k) := by
   have hN := nNeZero h
   have hd : (0 : ℝ) < Module.finrank ℚ K := by exact_mod_cast Module.finrank_pos
-  have differentiableOnEqExp : Height.logHeight₁ w ≤ Module.finrank ℚ K * Real.log N +
+  have argumentInProof_397 : Height.logHeight₁ w ≤ Module.finrank ℚ K * Real.log N +
       ∑ k ∈ Finset.range N, Height.logHeight₁ (c k) := by
     have hNpos : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
     rw [Height.logHeight₁_eq_log_mulHeight₁, ← NumberField.totalWeight_eq_finrank K]
@@ -165,7 +165,7 @@ theorem abcStatementLeSupportCoeff [NumberField F] {N : ℕ} {G : (subringInProo
         simp [this, D.hP])]
     exact Finset.sum_le_sum_of_subset_of_nonneg
       (fun k hk => Polynomial.mem_support_iff.mpr (Finset.mem_filter.mp hk).2) fun k _ _ => hP0 _
-  have differentiableOnEqExp : Real.log N ≤ N := Real.log_le_self (Nat.cast_nonneg N)
+  have argumentInProof_397 : Real.log N ≤ N := Real.log_le_self (Nat.cast_nonneg N)
   have inlInr : (0 : ℝ) ≤ N := Nat.cast_nonneg N
   have := abcStatementLeLog_5 c oneLeExpExp
   nlinarith

@@ -389,7 +389,7 @@ private lemma logBound_515 {N g e d C₀ c₀ : ℕ} (hg : g ≤ N) (he : e ≤ 
     (hd : d ≤ N) (hC₀ : C₀ ≤ N) :
     ((g * d * (d + 1) + e * d + d : ℕ) : ℝ) * |(C₀ : ℝ)| +
         ((2 * g * d + 1 : ℕ) : ℝ) * Real.log (c₀ + 1) ≤ arithmeticAbelianHeights_295 N c₀ := by
-  have differentiableOnEqExp : Real.log ((c₀ : ℝ) + 1) ≤ c₀ := by
+  have argumentInProof_397 : Real.log ((c₀ : ℝ) + 1) ≤ c₀ := by
     have := Real.log_le_sub_one_of_pos (x := (c₀ : ℝ) + 1) (by positivity)
     linarith
   have hLogNonneg : 0 ≤ Real.log ((c₀ : ℝ) + 1) :=
@@ -404,7 +404,7 @@ private lemma logBound_515 {N g e d C₀ c₀ : ℕ} (hg : g ≤ N) (he : e ≤ 
   unfold arithmeticAbelianHeights_295
   push_cast at hA' hB' ⊢
   have h1 := mul_le_mul hA' hC' (Nat.cast_nonneg _) (by positivity)
-  have h2 := mul_le_mul hB' differentiableOnEqExp hLogNonneg (by positivity)
+  have h2 := mul_le_mul hB' argumentInProof_397 hLogNonneg (by positivity)
   linarith
 
 theorem computableCondition_62 : ComputableCondition_108 := by

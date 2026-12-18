@@ -47,7 +47,7 @@ theorem _root_.Arithmetic.ScaleRegime.zLeLam {j a c : ℕ} (hj : j ≤ n) (h : A
   have hL := submoduleInProof_83 (J := s.J) (z := z) (by linarith) (by linarith) 0
   have one : (1 : ℝ) ≤ s.algebraMapIdentity n C₀ := le_trans (one_le_mul_of_one_le_of_one_le
     (one_le_pow₀ (by linarith [one_le_pow₀ (n := C₀) hJImpl])) (one_le_pow₀ hJImpl)) hbase
-  have size : Real.exp z ≤ s.logHeightLeFinrank_2 n C₀ (ex n j) :=
+  have size : Real.exp z ≤ s.powAddTwo n C₀ (ex n j) :=
     calc Real.exp z ≤ Real.exp ((30 : ℕ) * s.logSubIff n C₀) := Real.exp_le_exp.2 (by exact_mod_cast hz')
       _ = (s.algebraMapIdentity n C₀ : ℝ) ^ 30 := by rw [Real.exp_nat_mul, Sc.logSubIff, Real.exp_log (by linarith)]
       _ ≤ (s.algebraMapIdentity n C₀ : ℝ) ^ ex n j := pow_le_pow_right₀ one (by unfold ex; omega)

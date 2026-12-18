@@ -25,7 +25,7 @@ theorem isAlgebraicIntermediateField_7 {k K : Type} [Field k] [NumberField k] [F
 
 theorem existsRangeAlgebraicIndependent (hLF : IsLocalRingValuationSubringCondition) {k K : Type} [Field k] [NumberField k] [Field K] [Algebra k K] {p : ℕ}
     (τ : Fin p → K) (f : Fin (p + 1) → K) (hτ : AlgebraicIndependent k τ)
-    (hf : ∀ i, IsAlgebraic (IntermediateField.adjoin k (Set.range τ)) (f i)) (rEqZero : ∀ i, f i ≠ 0) :
+    (hf : ∀ i, IsAlgebraic (IntermediateField.adjoin k (Set.range τ)) (f i)) (argumentInProof_438 : ∀ i, f i ≠ 0) :
     ∃ P ι h τ₀ f₀, ElimInrCondition (k := k) τ f P ι h τ₀ f₀ := by
   classical
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap k K).injective
@@ -96,7 +96,7 @@ theorem existsRangeAlgebraicIndependent (hLF : IsLocalRingValuationSubringCondit
       rcases h1 with (⟨j, hj⟩ | ⟨j, hj⟩) | ⟨j, hj⟩ <;> rw [← hj] at h'
       · exact (bkImpl.ne_zero j) ((map_eq_zero_iff _ (algebraMap k K).injective).mp h')
       · exact hτ.ne_zero j h'
-      · exact rEqZero j h'
+      · exact argumentInProof_438 j h'
   let P : AbcStatement.Pair :=
     { K := F
       M := S.card

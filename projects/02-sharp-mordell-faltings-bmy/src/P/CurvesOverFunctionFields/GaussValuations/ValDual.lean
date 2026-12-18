@@ -7,7 +7,7 @@ open FunctionFieldCurves
 theorem valDual (h1 : ValuationConditionProCondition) (h2 : ValuationConditionCondition_5) (h3 : ValuationConditionProCondition_2) (h4 : ArithmeticValCondition_4) (h5 : ArithmeticConditionCondition_21) (h6Impl : ArithmeticConditionCondition_65)
     (h7 : ArithmeticConditionCondition_44) (h8Impl : CardConditionSchemeSettingCondition) (h9Impl : ArithmeticConditionCondition_37) (h10Impl : ArithmeticConditionCondition_32) (h11Impl : ValuationConditionCondition_22)
     (h12 : ArithmeticCondition_121) (h13 : ValuationConditionBelowCondition) (depCondition_6 : ValuationConditionBelowCondition_2) (depInProof_131 : CardConditionCondition_2) (expInProof_148 : ValuationConditionBelowCondition_4)
-    (depInProof_132 : ValuationConditionBelowCondition_3) (memComplSingletonIff_4 : ValuationConditionOrderOneCenters_2) (memComplSingletonIff_6 : ValuationConditionOrderOneCenters) (memComplSingletonIff : ValuationConditionOrderOneCenters_3) (h21 : OrderOneCentersIsolatedCondition)
+    (depInProof_132 : ValuationConditionBelowCondition_3) (memComplSingletonIff_4 : ValuationConditionOrderOneCenters_2) (memComplSingletonIff_6 : ValuationConditionOrderOneCenters) (argumentInProof_436 : ValuationConditionOrderOneCenters_3) (h21 : OrderOneCentersIsolatedCondition)
     (memComplSingletonIff_2 : OrderOneCentersIsolatedValuation) (h23 : NumberFieldMvPolynomialCondition_11) (zModCastHom_3 : ValuationConditionCondition_12) (memComplSingletonIff_5 : ValuationConditionCondition_36) (memComplSingletonIff_7 : ArithmeticValCondition_2) (memComplSingletonIff_3 : ArithmeticValCondition)
     (pointsInProof_14 : ArithmeticValCondition_5) (pointsInProof_17 : ArithmeticValCondition_3) (hPowBound_74 : ArithmeticValCondition_6) (h31 : ArithmeticValCondition_7) :
     CardInjectiveSupportMonomialPrimes → FrameDerivationCondition → NodalReduction.IsAlgebraicValuationCondition_2 → NodalReduction.FramePlaceCondition → ModelCondition := fun c p e d =>
@@ -30,7 +30,7 @@ theorem valDual (h1 : ValuationConditionProCondition) (h2 : ValuationConditionCo
   have below : BelowInProof := depInProof_132 valuationCondition_5 orderOfCard cardIffValuationIdentity mvPolynomialInProof_55
   have valInProof_5 : ValuationValuationSubringCondition_2 := memComplSingletonIff_4 valuationCondition_5
   have valuationInProof_16 : FrameConditionValuationCondition_4 := memComplSingletonIff_6 valuationCondition_5 orderOfCard cardIffValuationIdentity mvPolynomialInProof_55 valInProof_5
-  have updateMembership_2 : IsAlgClosedCharZeroCondition_13 := memComplSingletonIff valuationCondition_5
+  have updateMembership_2 : IsAlgClosedCharZeroCondition_13 := argumentInProof_436 valuationCondition_5
   have framesInProof_3 : OrderOneCentersIsolated := h21 valuationCondition_5
   have powEqOne_4 : IsAlgClosedCharZeroCondition_22 := memComplSingletonIff_2 updateMembership_2 framesInProof_3
   have powDvdIdeal : lamInProof := h23 c e valuationCondition_5 cardIffValuationIdentity powEqOne_4

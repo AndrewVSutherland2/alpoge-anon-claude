@@ -32,7 +32,7 @@ def PrimeSubgroupZModCondition_2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (m : ℕ
   (sumMvPolynomial g v) 0 = 0 ∧ (sumMvPolynomial g v).IsUnitRealZMODConditionCondition ∧ ((∀ l, v l ≠ 0 → g.1 (basisVec l) i = 0) → (sumMvPolynomial g v) i = 0) ∧
     ∀ c : WittVectorSubfieldCarrier p, sumMvPolynomial g (c • v) = c • sumMvPolynomial g v
 
-def PrimeNeZeroCondition_16 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (m : ℕ) (ι : ℕ ↪ ℕ) (h : subgroupEquiv) (L : Finset ℕ),
+def PrimeNeZeroCondition_16 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (m : ℕ) (ι : ℕ ↪ ℕ) (h : mixedRenamingGroup) (L : Finset ℕ),
   ∃ i ∉ L, moveVar h (isHomogeneousIdentity ι (basisVec i : VectorModPow p m)) = isHomogeneousIdentity ι (basisVec i) ∧ ∀ x : W.M.F, ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} x → h • x = x
 
 def PrimeNeZeroCondition_17 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) [W.IsDense] (D : PrimeDigitModel W) (S : PrimePowerFiltrationSystem D) (U : Set ℝ) (lam : ℝ≥0)
@@ -43,7 +43,7 @@ def PrimeNeZeroCondition_17 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W
 
 def PrimeNeZeroCondition_45 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) [W.IsDense] (D : PrimeDigitModel W) (S : PrimePowerFiltrationSystem D) (U : Set ℝ) (lam : ℝ≥0)
   (m : ℕ), IsOpen U → U ⊆ windowRange p → SubringLamCondition p (gam U) lam →
-  ∀ (ι : ℕ ↪ ℕ) (h : subgroupEquiv) (a a' : VectorModPow p m) (j : ℕ), SubgroupZModFinrankIdentityCondition a → SubgroupZModFinrankIdentityCondition a' → j ≤ m + 1 → moveVar h (isHomogeneousIdentity ι a) = isHomogeneousIdentity ι a' →
+  ∀ (ι : ℕ ↪ ℕ) (h : mixedRenamingGroup) (a a' : VectorModPow p m) (j : ℕ), SubgroupZModFinrankIdentityCondition a → SubgroupZModFinrankIdentityCondition a' → j ≤ m + 1 → moveVar h (isHomogeneousIdentity ι a) = isHomogeneousIdentity ι a' →
     h • S.wittVectorLow (gam U) lam ι (isHomogeneousMemAlgebraMap a j) = S.wittVectorLow (gam U) lam ι (isHomogeneousMemAlgebraMap a' j)
 
 def PrimeSubmoduleSubfieldCondition_3 : Prop := ∀ (p : ℕ) [Fact p.Prime] (m : ℕ) (w : IsUnitRealZMODConditionCarrier p),
@@ -56,7 +56,7 @@ def PrimeNeZeroCondition_30 : Prop := PrimeNeZeroCondition_4 → PrimeNeZeroCond
   (m : ℕ), IsOpen U → U ⊆ windowRange p → SubringLamCondition p (gam U) lam →
   ∀ (ι : ℕ ↪ ℕ) (Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)) (κ : ℝ) (X : SubfieldActSubgroupZModModulesData m Ω κ)
   (φ : Ω.toSubmoduleSystem.Hom W.M.toSubmoduleSystem) (hφ : FiniteMassSubmoduleSystem.SubAppCondition φ), (∀ N, ModulesCondition N → isHomogeneousInProof hφ (X.ζ N) = S.wittVectorLow (gam U) lam ι N) →
-  ∀ (h : subgroupEquiv) (g s : stableGLModPow p m) (i E : ℕ) (u : List (VectorModPow p m × PrimeFieldClosure p)), EquivSwapCondition s i → i ≠ 0 →
+  ∀ (h : mixedRenamingGroup) (g s : stableGLModPow p m) (i E : ℕ) (u : List (VectorModPow p m × PrimeFieldClosure p)), EquivSwapCondition s i → i ≠ 0 →
     (∀ l ∈ u, l.1 0 = 0 ∧ l.1 i = 0 ∧ g.1 l.1 0 = 0 ∧ g.1 l.1 i = 0 ∧ moveVar h (isHomogeneousIdentity ι l.1) = isHomogeneousIdentity ι (g.1 l.1)) →
     moveVar h (isHomogeneousIdentity ι (basisVec i : VectorModPow p m)) = isHomogeneousIdentity ι (basisVec i) → (∀ x : W.M.F, ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} x → h • x = x) →
     h • isHomogeneousInProof hφ (X.a s • X.finrankEqSubmodule E u) = isHomogeneousInProof hφ (X.a s • X.finrankEqSubmodule E (u.map fun l => (g.1 l.1, l.2)))
@@ -65,7 +65,7 @@ def PrimeNeZeroCondition_21 : Prop := PrimeSubfieldCondition_2 → PrimeSubmodul
   (m : ℕ), IsOpen U → U ⊆ windowRange p → SubringLamCondition p (gam U) lam →
   ∀ (ι : ℕ ↪ ℕ) (Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)) (κ : ℝ) (X : SubfieldActSubgroupZModModulesData m Ω κ)
   (φ : Ω.toSubmoduleSystem.Hom W.M.toSubmoduleSystem) (hφ : FiniteMassSubmoduleSystem.SubAppCondition φ), (∀ N, ModulesCondition N → isHomogeneousInProof hφ (X.ζ N) = S.wittVectorLow (gam U) lam ι N) →
-  ∀ (O : WordSubmoduleSubfieldSubfieldRule X) (h : subgroupEquiv) (g s : stableGLModPow p m) (i : ℕ) (w : IsUnitRealZMODConditionCarrier p), EquivSwapCondition s i → i ≠ 0 → w 0 = 0 → w i = 0 →
+  ∀ (O : WordSubmoduleSubfieldSubfieldRule X) (h : mixedRenamingGroup) (g s : stableGLModPow p m) (i : ℕ) (w : IsUnitRealZMODConditionCarrier p), EquivSwapCondition s i → i ≠ 0 → w 0 = 0 → w i = 0 →
     g.1 (basisVec 0) = basisVec 0 → valuationStrictBound g (hyp 1 0) = hyp 1 0 →
     (∀ l, w l ≠ 0 → g.1 (basisVec l) i = 0 ∧ moveVar h (isHomogeneousIdentity ι (basisVec l : VectorModPow p m)) = isHomogeneousIdentity ι (g.1 (basisVec l))) →
     moveVar h (isHomogeneousIdentity ι (basisVec i : VectorModPow p m)) = isHomogeneousIdentity ι (basisVec i) → (∀ x : W.M.F, ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} x → h • x = x) →
@@ -75,18 +75,18 @@ def PrimeNeZeroCondition_18 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W
   (m : ℕ), IsOpen U → U ⊆ windowRange p → SubringLamCondition p (gam U) lam →
   ∀ (ι : ℕ ↪ ℕ) (Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)) (κ : ℝ) (X : SubfieldActSubgroupZModModulesData m Ω κ)
   (φ : Ω.toSubmoduleSystem.Hom W.M.toSubmoduleSystem) (hφ : FiniteMassSubmoduleSystem.SubAppCondition φ), (∀ N, ModulesCondition N → isHomogeneousInProof hφ (X.ζ N) = S.wittVectorLow (gam U) lam ι N) →
-  ∀ (i : ℕ) (y : Ω.F) (n : MatrixZModCondition W.M), X.Over {N | FinrankIdentityCondition 1 i N} y → ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.up →
-    ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.totalDegreeIffEval → n.DifferentiableOnIccCondition (isHomogeneousInProof hφ y)
+  ∀ (i : ℕ) (y : Ω.F) (n : OppositeFiltrationPair W.M), X.Over {N | FinrankIdentityCondition 1 i N} y → ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.up →
+    ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.down → n.PairingsCancelOnSteps (isHomogeneousInProof hφ y)
 
-def PrimeNeZeroCondition_29 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (h : subgroupEquiv),
+def PrimeNeZeroCondition_29 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) (h : mixedRenamingGroup),
   (∀ x y : W.M.F, h • (x ⊞₂ y) = h • x ⊞₂ h • y) ∧
-    ∀ (n : MatrixZModCondition W.M) (x : W.M.F), h • n.up = n.up → h • n.totalDegreeIffEval = n.totalDegreeIffEval → n.DifferentiableOnIccCondition x → n.DifferentiableOnIccCondition (h • x)
+    ∀ (n : OppositeFiltrationPair W.M) (x : W.M.F), h • n.up = n.up → h • n.down = n.down → n.PairingsCancelOnSteps x → n.PairingsCancelOnSteps (h • x)
 
 def PrimeNeZeroCondition_27 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W : ResidueGaussianGeometry p) [W.IsDense] (D : PrimeDigitModel W) (S : PrimePowerFiltrationSystem D) (U : Set ℝ) (lam : ℝ≥0)
   (m : ℕ), IsOpen U → U ⊆ windowRange p → SubringLamCondition p (gam U) lam →
   ∀ (ι : ℕ ↪ ℕ) (i k : ℕ) (x y : W.M.F), k ≤ m + 1 →
-    (∀ n : MatrixZModCondition W.M, ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.up → ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.totalDegreeIffEval →
-      n.DifferentiableOnIccCondition x ∧ n.DifferentiableOnIccCondition y) →
+    (∀ n : OppositeFiltrationPair W.M, ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.up → ResidueGeometry.RenamingDisjointCondition {elimBind p m ι i} n.down →
+      n.PairingsCancelOnSteps x ∧ n.PairingsCancelOnSteps y) →
     (x ⊞₂ S.wittVectorLow (gam U) lam ι (isHomogeneousMemAlgebraMap (basisVec i : VectorModPow p m) k)) ⊞₂ S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec i : VectorModPow p m)) =
       (y ⊞₂ S.wittVectorLow (gam U) lam ι (isHomogeneousMemAlgebraMap (basisVec i : VectorModPow p m) k)) ⊞₂ S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec i : VectorModPow p m)) → x = y
 

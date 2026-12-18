@@ -318,13 +318,13 @@ theorem logIdeal_2 : NumberFieldPrimesCondition_4 := by
   intro F _ _ q a ha
   have hz : Algebra.norm ℤ a ≠ 0 := Algebra.norm_ne_zero_iff.mpr ha
   have hn : (Algebra.norm ℤ a).natAbs ≠ 0 := Int.natAbs_ne_zero.mpr hz
-  have differentiableOnEqExp : normFinrank a = ∑ ℓ ∈ Ultralimits.IndepCondition.valueEqZero_7 (Algebra.norm ℤ a).natAbs,
+  have argumentInProof_397 : normFinrank a = ∑ ℓ ∈ Ultralimits.IndepCondition.valueEqZero_7 (Algebra.norm ℤ a).natAbs,
       Real.log ℓ * ((padicValInt ℓ (Algebra.norm ℤ a) : ℝ) / Module.finrank ℚ F) := by
     rw [normFinrank, logIdentity_17 hz, logEqIndepCondition, Finset.sum_div]
     refine Finset.sum_congr rfl fun ℓ _ => ?_
     rw [padicValIntEqPadicValNat, mul_div_assoc]
-  refine ⟨differentiableOnEqExp, ?_⟩
-  rw [normFinrankPadicValInt, differentiableOnEqExp]
+  refine ⟨argumentInProof_397, ?_⟩
+  rw [normFinrankPadicValInt, argumentInProof_397]
   by_cases hq : q ∈ Ultralimits.IndepCondition.valueEqZero_7 (Algebra.norm ℤ a).natAbs
   · rw [Finset.sum_erase_eq_sub hq, mul_comm]
   · have hvImpl : padicValInt q (Algebra.norm ℤ a) = 0 := by

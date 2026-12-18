@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapIdentity40
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapIdentity31
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ExistsExtensionDistLeAddLeWeightedSum
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ExistsExtensionLeWeightedSum
 
 @[expose] public section
 
@@ -25,8 +25,8 @@ private theorem comapEqElim {Z Ω : Type} [Fintype Ω] {O : Option MemConstMaxMa
   obtain ⟨G, hG, errInProof_15, hle⟩ : ∃ G : TensorValuation (P ⊕ Z), G.DepthCondition O ∧ G.comap Sum.inl = F ∧
       ∀ x, G.val x ≤ ∑ ω, w ω * (F.comap (Sum.elim id (σ ω))).val x := by
     cases O with
-    | none => exact (F.comapIdentity_31 w hw hw1 σ).imp fun _ h => ⟨by simp [DepthCondition], h⟩
-    | some O => exact (F.comapIdentity_40 O (hF O rfl) w hw hw1 σ).imp fun _ h =>
+    | none => exact (F.exists_extension_le_weighted_sum w hw hw1 σ).imp fun _ h => ⟨by simp [DepthCondition], h⟩
+    | some O => exact (F.exists_extension_distLeAdd_le_weighted_sum O (hF O rfl) w hw hw1 σ).imp fun _ h =>
         ⟨fun _ e => by cases e; exact h.1, h.2⟩
   refine ⟨G, hG, errInProof_15, fun a b =>
     (div_le_div_of_nonneg_right (hle _) (Real.log_nonneg one_le_two)).trans_eq ?_⟩

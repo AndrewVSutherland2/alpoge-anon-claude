@@ -13,7 +13,7 @@ namespace PureShimura.MatrixLieAlgebras.subringInProof_7
 open Matrix Module PureShimura.L PureShimura.LT.A.K PureShimura.GaloisRepresentations.B Filter
 open Algebra (adjoin)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
-open E (snocLast canonicalHeights_3 EqvSymCondition)
+open E (snocLast canonicalHeights_3 ChebotarevBound)
 open SpecialClosureComplexity (mvPolynomialXCharpoly MvPolynomialCardCondition_2 adjugateMatrix MvPolynomialCharZeroCondition Ext)
 open AdicIndexBounds (matrixInProof_25 subIffIdeal)
 open GaloisRepresentations (PrimeMatrixLimTopData matrixInProof_61 SubmoduleFiniteDimensionalCondition NumberFieldMatrixCondition PrimeMatrixCondition_6 NumberFieldMvPolynomialCondition_2 MatrixPrimeCondition MatrixIsIntegralCondition CenLieCondition SubalgebraPrimeCondition_3)
@@ -36,7 +36,7 @@ namespace PureShimura.MatrixLieAlgebras.subringInProof_7
 open Matrix Module PureShimura.L PureShimura.LT.A.K PureShimura.GaloisRepresentations.B Filter
 open Algebra (adjoin)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
-open E (snocLast canonicalHeights_3 EqvSymCondition)
+open E (snocLast canonicalHeights_3 ChebotarevBound)
 open SpecialClosureComplexity (mvPolynomialXCharpoly MvPolynomialCardCondition_2 adjugateMatrix MvPolynomialCharZeroCondition Ext)
 open AdicIndexBounds (matrixInProof_25 subIffIdeal)
 open GaloisRepresentations (PrimeMatrixLimTopData matrixInProof_61 SubmoduleFiniteDimensionalCondition NumberFieldMatrixCondition PrimeMatrixCondition_6 NumberFieldMvPolynomialCondition_2 MatrixPrimeCondition MatrixIsIntegralCondition CenLieCondition SubalgebraPrimeCondition_3)
@@ -71,7 +71,7 @@ noncomputable section
 namespace PureShimura.GaloisRepresentations.B
 open Matrix NumberField Module L AdicIndexBounds.NormNatCastEqOneIffPadicTheory
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof)
-open E (snocLast PushLamCondition canonicalHeights_3 EqvSymCondition)
+open E (snocLast PushLamCondition canonicalHeights_3 ChebotarevBound)
 open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subIffIdeal)
 open InvariantKernel (matrixInProof_8)
@@ -296,14 +296,14 @@ namespace PureShimura.MatrixLieAlgebras.subringInProof_7
 open Matrix Module PureShimura.L PureShimura.LT.A.K PureShimura.GaloisRepresentations.B Filter
 open Algebra (adjoin)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
-open E (snocLast canonicalHeights_3 EqvSymCondition)
+open E (snocLast canonicalHeights_3 ChebotarevBound)
 open SpecialClosureComplexity (mvPolynomialXCharpoly MvPolynomialCardCondition_2 adjugateMatrix MvPolynomialCharZeroCondition Ext)
 open AdicIndexBounds (matrixInProof_25 subIffIdeal)
 open GaloisRepresentations (PrimeMatrixLimTopData matrixInProof_61 SubmoduleFiniteDimensionalCondition NumberFieldMatrixCondition PrimeMatrixCondition_6 NumberFieldMvPolynomialCondition_2 MatrixPrimeCondition MatrixIsIntegralCondition CenLieCondition SubalgebraPrimeCondition_3)
 open InvariantKernel (matrixInProof_8)
 variable {S : EvenAevalIdentityValuationData} (natDegreeBound : PrimeMatrixCondition_6) (ne : MvPolynomialCharZeroCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2)
 include natDegreeBound ne oneLtValuation
-variable (chartAtEqFderiv : EqvSymCondition → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (submoduleBound_3 : MatrixPrimeCondition) (x : Ext S)
+variable (chartAtEqFderiv : ChebotarevBound → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (submoduleBound_3 : MatrixPrimeCondition) (x : Ext S)
 include chartAtEqFderiv fullCondition_65 submoduleBound_3 x
 omit natDegreeBound ne oneLtValuation chartAtEqFderiv fullCondition_65 submoduleBound_3 x in
 theorem expPos (I K a b b' c c' n : ℕ) (_ : I ≤ R₀) (_ : K ≤ R₀) (_ : a ≤ R₀) (_ : b ≤ R₀) (_ : b' ≤ R₀) (_ : c ≤ R₀) (_ : c' ≤ R₀)
@@ -324,14 +324,14 @@ namespace PureShimura.MatrixLieAlgebras.subringInProof_7
 open Matrix Module PureShimura.L PureShimura.LT.A.K PureShimura.GaloisRepresentations.B Filter
 open Algebra (adjoin)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
-open E (snocLast canonicalHeights_3 EqvSymCondition)
+open E (snocLast canonicalHeights_3 ChebotarevBound)
 open SpecialClosureComplexity (mvPolynomialXCharpoly MvPolynomialCardCondition_2 adjugateMatrix MvPolynomialCharZeroCondition Ext)
 open AdicIndexBounds (matrixInProof_25 subIffIdeal)
 open GaloisRepresentations (PrimeMatrixLimTopData matrixInProof_61 SubmoduleFiniteDimensionalCondition NumberFieldMatrixCondition PrimeMatrixCondition_6 NumberFieldMvPolynomialCondition_2 MatrixPrimeCondition MatrixIsIntegralCondition CenLieCondition SubalgebraPrimeCondition_3)
 open InvariantKernel (matrixInProof_8)
 variable {S : EvenAevalIdentityValuationData} (natDegreeBound : PrimeMatrixCondition_6) (ne : MvPolynomialCharZeroCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2)
 include natDegreeBound ne oneLtValuation
-variable (chartAtEqFderiv : EqvSymCondition → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (submoduleBound_3 : MatrixPrimeCondition) (x : Ext S)
+variable (chartAtEqFderiv : ChebotarevBound → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (submoduleBound_3 : MatrixPrimeCondition) (x : Ext S)
 include chartAtEqFderiv fullCondition_65 submoduleBound_3 x
 theorem subsemiringDepEqCast (kf : PureShimuraBounds.K.ContainsSpecialLinearNcardCondition) (normedFieldEqNorm : PureShimuraBounds.ValInvImpTheory.AddBoundEvalGtCondition) (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (log : SpecialClosureComplexity.EncArrCondition) (fullCondition_66 : CenLieCondition) (powMemIdeal : MatrixIsIntegralCondition) (mk : SubalgebraPrimeCondition_3) (logLeNatAbs : EncArrCondition)
     (mvPolynomialIffValuation : ValuationSubringComapCondition) (injectiveIdentity : CastGtCardCondition) (addBoundLieClosure_2 : CanonicalHeightsLieCondition S) (gen : SubfieldSubringCondition S) {D : Dt} {U₀ : CoeffConstantZeroCondition D.n} (i₀ : PureShimuraBounds.ValInvImpTheory.SelMinpolyIdentityPrimeTopData S D U₀ R₀) (e₀ : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.SubalgebraCardCondition S D R₀) :

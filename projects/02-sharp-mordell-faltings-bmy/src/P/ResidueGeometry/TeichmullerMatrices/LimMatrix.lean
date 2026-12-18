@@ -12,7 +12,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (CondSuccCondition subgroupSub MatrixZModCondition)
+open ArithmeticProofFramework.PrimePowerModules (ShiftClose subgroupSub OppositeFiltrationPair)
 
 namespace SubmoduleZModCondition_14
 

@@ -19,12 +19,12 @@ theorem addIdentity_56 {Γ Δ : Type} [Fintype Γ] [AddCommGroup Γ] [Fintype Δ
   obtain ⟨subInProof_14, subalgebraInProof_21, hESubtypeRange⟩ := indepIff.1 hu
   have logMvPolynomial : Indep Q (pairVariables E L) := (indepInProof_12 hi.symm hESubtypeRange).mono (submoduleInjectiveSubmodule _) (by traceDivisibilityY)
   obtain ⟨uD, frameFrame⟩ := indepGt_6 subInProof_14 (indepInProof_3 hi (submoduleInjective _ _)) (submoduleInjectiveSubmodule L)
-  have xEqZero : IsFixedByStabilizer (pairVariables E L) (y fun ω => E ω - L ω) := (hy.aevalEqU uD).mono (by traceDivisibilityY)
+  have argumentInProof_444 : IsFixedByStabilizer (pairVariables E L) (y fun ω => E ω - L ω) := (hy.aevalEqU uD).mono (by traceDivisibilityY)
   have submoduleZMod : IsFixedByStabilizer (pairVariables E L) (l • entropyFiltration W E) := submoduleMatrix_33 eqvSubmodule subInProof_14 (submoduleInjective _ _) l
   have hMulLeQ := (matrixCondition (W := W) subalgebraInProof_21.1).smul l
   have mvPolynomialEval_2 : IsFixedByStabilizer Q (l • entropyFiltration W Q) := submoduleMatrix_7 (submoduleMatrix_3 subalgebraInProof_21.1) l
-  rw [(entropyFiltration_pair_and_orthogonal_of_indep hESubtypeRange).1, boxIdentity, boxMidIdentityEq (l • entropyFiltration W E), ← indepIndepGtEq logMvPolynomial hMulLeQ mvPolynomialEval_2 xEqZero submoduleZMod,
-    projectionToBaseCongrMatrixEq logMvPolynomial (submoduleInjective_2 _ _) hMulLeQ mvPolynomialEval_2 (submoduleMatrixGt xEqZero submoduleZMod), addIdentity_17 hy l (finTwoArrowEquivLinearIndependent hL uD frameFrame.symm)]
+  rw [(entropyFiltration_pair_and_orthogonal_of_indep hESubtypeRange).1, boxIdentity, boxMidIdentityEq (l • entropyFiltration W E), ← indepIndepGtEq logMvPolynomial hMulLeQ mvPolynomialEval_2 argumentInProof_444 submoduleZMod,
+    projectionToBaseCongrMatrixEq logMvPolynomial (submoduleInjective_2 _ _) hMulLeQ mvPolynomialEval_2 (submoduleMatrixGt argumentInProof_444 submoduleZMod), addIdentity_17 hy l (finTwoArrowEquivLinearIndependent hL uD frameFrame.symm)]
   simp
 
 include h
@@ -76,9 +76,9 @@ theorem maximalIdealIdentity_2 {T : DigitLevelRules W n s.lam s.subringMembershi
     simp only [Int.cast_add, Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul, add_zero, zModIdentity_13] at this
     rw [h₁.1, h₁.2, this, add_sub_cancel_right]
   have eqvRefl := T.hLtInProof_2 j hj
-  have dq := isOpenMemTarget h.powBoundLamLe h.logBound_27 eqvRefl.eqv (valuationIffComap.1 (T.diagonalLePow j hj)) eqvInProof_53 uD boundRange
+  have dq := dist_le_of_eventProbability_le h.powBoundLamLe h.logBound_27 eqvRefl.eqv (valuationIffComap.1 (T.diagonalLePow j hj)) eqvInProof_53 uD boundRange
   have natStarIdentityGt := zModIdentity_30 (W := W) h hq hValuationEqValuationIff.1 hESubtypeRange_2.1 (split.trans (by linarith))
-  have instLogDetMax := isOpenMemTarget h.powBoundLamLe h.logBound_27 (T.eqvReflSubmoduleMatrix (j + 1) hj).eqv (oneSmulGe (T.diffHj (j + 1) hj)) affineInProof hE.1
+  have instLogDetMax := dist_le_of_eventProbability_le h.powBoundLamLe h.logBound_27 (T.eqvReflSubmoduleMatrix (j + 1) hj).eqv (oneSmulGe (T.diffHj (j + 1) hj)) affineInProof hE.1
     ((addBound_5 idealInProof_5 hE.2 fun ω h₁ h₂ => not_not.2 ((not_not.1 h₁).trans (not_not.1 h₂).symm)).trans (by linarith))
   set u := ρ • T.q j E₀ ⊞₂ s.lamIdentity • entropyFiltration W (mvPolynomialPolynomial_2 X' V) with hu
   set u' := ρ • T.q j (fun ω => E'' ω - L ω) ⊞₂ s.lamIdentity • entropyFiltration W (pairVariables E'' Q) with hu'
@@ -131,7 +131,7 @@ theorem symDistinct {x x' : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} {X Y 
   rw [show isHomogeneousMemAlgebraMap (fun ω => L ω - (Q : ZMod (p ^ n)) * E' ω) E' Q = L from funext fun ω => by simp [isHomogeneousMemAlgebraMap], boxMidIdentityEq,
     projectionToBaseCongrMatrixEq iL.symm (submoduleInjective_2 _ _) (hx'.isCentered _ eInProof) (hx'.eqv.aevalEqU eInProof) ((hx.eqv.aevalEqU affineInProof).mono (submoduleInjective _ _))]
   have d₁ := distLeAdd_6 h.powBoundLamLe h.logBound_27 hx.eqv (oneSmulGe le) affineInProof hi.2.1 fVImpl idealInProof_5 (by linarith)
-  have d₂ := isOpenMemTarget h.powBoundLamLe h.logBound_27 hx.eqv (oneSmulGe le) affineInProof hE.1
+  have d₂ := dist_le_of_eventProbability_le h.powBoundLamLe h.logBound_27 hx.eqv (oneSmulGe le) affineInProof hE.1
     ((addBound_5 idealInProof_5 hE.2 fun ω h₁ h₂ => not_not.2 ((not_not.1 h₁).trans (not_not.1 h₂).symm)).trans (by linarith))
   simp only [NNReal.coe_one] at d₁ d₂
   linarith [dist_triangle_left (projFixedByStabilizer V (x L)) (x E) (x L)]

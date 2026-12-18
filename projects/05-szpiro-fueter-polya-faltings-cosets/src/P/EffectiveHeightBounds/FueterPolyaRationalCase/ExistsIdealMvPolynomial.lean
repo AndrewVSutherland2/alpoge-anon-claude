@@ -139,7 +139,7 @@ theorem powLeSub_2 {n W l l' : ℕ} (hn : 1 ≤ n) (hW : W ≤ n) (hl : l ∈ Fi
     (hl' : l' ∈ Finset.Icc n (n + W)) (hNeInProof : l ≠ l') :
     1 / (4 * (n : ℝ) ^ 2) ≤ |existsIdealMvPolynomial l - existsIdealMvPolynomial l'| := by
   rw [Finset.mem_Icc] at hl hl'
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (show 0 < l by omega)
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (show 0 < l by omega)
   have integerInProof_23 : (0 : ℝ) < l' := by exact_mod_cast (show 0 < l' by omega)
   have h1 : existsIdealMvPolynomial l - existsIdealMvPolynomial l' = ((l' : ℝ) - l) / ((l : ℝ) * l') := by
     unfold existsIdealMvPolynomial; field_simp
@@ -150,14 +150,14 @@ theorem powLeSub_2 {n W l l' : ℕ} (hn : 1 ≤ n) (hW : W ≤ n) (hl : l ∈ Fi
     have a1 : (l : ℝ) ≤ 2 * n := by exact_mod_cast (show l ≤ 2 * n by omega)
     have a2 : (l' : ℝ) ≤ 2 * n := by exact_mod_cast (show l' ≤ 2 * n by omega)
     nlinarith
-  rw [h1, abs_div, abs_of_pos (mul_pos hAlgebraMapNeZero integerInProof_23)]
-  exact div_le_div₀ (abs_nonneg _) h2 (mul_pos hAlgebraMapNeZero integerInProof_23) h3
+  rw [h1, abs_div, abs_of_pos (mul_pos argumentInProof_405 integerInProof_23)]
+  exact div_le_div₀ (abs_nonneg _) h2 (mul_pos argumentInProof_405 integerInProof_23) h3
 
 theorem inlEqMonomial {T : Finset ℕ} {e D l : ℕ} (hT : T.card = e + 2) (h0 : ∀ l ∈ T, l ≠ 0) (hl : l ∈ T)
     (hD : 0 < D) (m : ℝ) :
     m / (D * (l : ℝ) ^ e) / ∏ l' ∈ T.erase l, (existsIdealMvPolynomial l - existsIdealMvPolynomial l') =
       (∏ l' ∈ T, (l' : ℝ)) / D * (m / ∏ l' ∈ T.erase l, ((l' : ℝ) - l)) := by
-  have hAlgebraMapNeZero : (l : ℝ) ≠ 0 := by exact_mod_cast h0 l hl
+  have argumentInProof_405 : (l : ℝ) ≠ 0 := by exact_mod_cast h0 l hl
   have htermImpl : ∀ l' ∈ T.erase l, existsIdealMvPolynomial l - existsIdealMvPolynomial l' = ((l' : ℝ) - l) / ((l : ℝ) * l') := by
     intro l' hl'
     have : (l' : ℝ) ≠ 0 := by exact_mod_cast h0 l' (Finset.mem_of_mem_erase hl')

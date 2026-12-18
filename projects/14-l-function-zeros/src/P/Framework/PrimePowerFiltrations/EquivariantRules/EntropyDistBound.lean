@@ -17,7 +17,7 @@ theorem distBound_17 (x y y' : W.M.F) : dist (x ⊞₂ y) (x ⊞₂ y') ≤ dist
   simpa using distBound x y x y'
 theorem distBound_18 (x x' y : W.M.F) : dist (x ⊞₂ y) (x' ⊞₂ y) ≤ dist x x' := by
   simpa using distBound x y x' y
-theorem spanLeCard (x y : W.M.F) : radius (x ⊞₂ y) ≤ radius x + radius y := by
+theorem radius_box_le_add (x y : W.M.F) : radius (x ⊞₂ y) ≤ radius x + radius y := by
   simpa [radius] using distBound x y 0 0
 theorem mulActionFixedPoints_2 (Z : MixedSampleSpace → Γ) : IsCompleteCAT0.IsClosedConvexNonempty {y : W.M.F | IsFixedByStabilizer Z y} :=
   (submoduleMatrixIsClosed Z).1.projIdentitySmul (submoduleMatrixIsClosed Z).2
@@ -76,7 +76,7 @@ variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.
   {s : Sc} (hJImpl : 2 ≤ s.J) (hl : Real.log (Fintype.card Γ) ≤ s.J) {δ : ℝ} {x : (MixedSampleSpace → Γ) → W.M.F}
   (hx : Eqv x) {ϱ : ℝ≥0} (h : DistSubmoduleCondition δ x fun E => ϱ • entropyFiltration W E)
 include hJImpl hl hx h
-theorem isOpenMemTarget {E E' : MixedSampleSpace → Γ} (hE : IsUniformLocal E) (hEImpl : IsUniformLocal E')
+theorem dist_le_of_eventProbability_le {E E' : MixedSampleSpace → Γ} (hE : IsUniformLocal E) (hEImpl : IsUniformLocal E')
     (hpr : eventProbability (fun ω => E ω ≠ E' ω) ≤ s.J⁻¹ ^ 3) :
     dist (x E) (x E') ≤ 2 * δ + 4 * ϱ * entropyDistBound s := by
   refine (distLeBinEntropy hx h hE hEImpl hpr (powBoundInProof_430 hJImpl)).trans ?_
@@ -92,7 +92,7 @@ theorem distLeAdd_6 {E f : MixedSampleSpace → Γ} {V : MixedSampleSpace → Δ
     rw [← show moveVar g f = f from funext fun ω => hf _ _ (congrFun hg ω)]
     exact (locIdentity_2 g loc).le.trans hpr
   rw [hx g E hE]
-  exact isOpenMemTarget hJImpl hl hx h (hE.locInProof g) hE ((addBound_5 existsMatrixFull hpr fun ω h₁ h₂ h₃ =>
+  exact dist_le_of_eventProbability_le hJImpl hl hx h (hE.locInProof g) hE ((addBound_5 existsMatrixFull hpr fun ω h₁ h₂ h₃ =>
     h₃ ((not_not.1 h₁).trans (not_not.1 h₂).symm)).trans hτ)
 end Res
 

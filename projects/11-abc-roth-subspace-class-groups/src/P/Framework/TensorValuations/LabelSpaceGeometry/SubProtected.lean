@@ -62,13 +62,13 @@ theorem matrixBound_171 [Inhabited V] {S : (∀ v, X v) → ℚ} {T : (∀ v, Y 
     (h : ∀ F : TensorValuation V, F.val (labelledTensor S id) ≤ F.val (labelledTensor T id)) {φ : MulUnusedSectionVarsTheory.DerivationConstLinOrdCases ℚ V → ℝ} (hφ : MulUnusedSectionVarsTheory.submoduleAddSubmonoid φ) :
     φ (MulUnusedSectionVarsTheory.matrixInProof_26 (push id S)) ≤ φ (MulUnusedSectionVarsTheory.matrixInProof_26 (push id T)) := by
   obtain ⟨F, hF⟩ := TensorValuation.logIdentity_8 hφ
-  have differentiableOnEqExp := h F
-  rw [hF, hF] at differentiableOnEqExp
+  have argumentInProof_397 := h F
+  rw [hF, hF] at argumentInProof_397
   obtain ⟨t, ht⟩ := Function.ne_iff.1 (pushNeZero h0 (id : V → V))
   have hT := hφ.logBound_2 _ t ht
   rcases (hφ.valueNonneg_3 (MulUnusedSectionVarsTheory.matrixInProof_26 (push id S))).eq_or_lt with hS | hS
   · linarith
-  · exact (Real.log_le_log_iff hS (by linarith)).1 differentiableOnEqExp
+  · exact (Real.log_le_log_iff hS (by linarith)).1 argumentInProof_397
 
 theorem subLeRexp [Nonempty V] {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ} (h0 : T ≠ 0)
     (h : ∀ F : TensorValuation V, F.val (labelledTensor S id) ≤ F.val (labelledTensor T id)) (k : ℕ) :

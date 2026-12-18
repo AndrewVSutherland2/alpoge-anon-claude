@@ -30,7 +30,7 @@ theorem valuationConditionLtLog (I : Type) [Fintype I] [Nonempty I] (b : I → �
   show |s - cc (k, l)| < Real.log L
   have naturalInProof_42 := Real.exp_pos ((N k : ℝ) * s)
   have hNormLeMul := Real.exp_pos ((N l : ℝ) * s)
-  have existsDenCast := hk l
+  have argumentInProof_398 := hk l
   have hbl : 0 < b l := by
     rcases (hb l).lt_or_eq with h | h
     · exact h
@@ -41,11 +41,11 @@ theorem valuationConditionLtLog (I : Type) [Fintype I] [Nonempty I] (b : I → �
   have hbkImpl : 0 < b k := by
     by_contra hcon
     have h0 : b k = 0 := le_antisymm (not_lt.mp hcon) (hb k)
-    rw [h0, zero_mul] at existsDenCast
+    rw [h0, zero_mul] at argumentInProof_398
     have : 0 < b l * Real.exp ((N l : ℝ) * s) := mul_pos hbl hNormLeMul
     linarith
   have hClosedBallMembership : Real.log (b l) + (N l : ℝ) * s ≤ Real.log (b k) + (N k : ℝ) * s := by
-    have h := Real.log_le_log (mul_pos hbl hNormLeMul) existsDenCast
+    have h := Real.log_le_log (mul_pos hbl hNormLeMul) argumentInProof_398
     rwa [Real.log_mul hbl.ne' hNormLeMul.ne', Real.log_mul hbkImpl.ne' naturalInProof_42.ne', Real.log_exp,
       Real.log_exp] at h
   have hX1 : Real.log (b k) + (N k : ℝ) * s < Real.log L + Real.log (b l) + (N l : ℝ) * s := by

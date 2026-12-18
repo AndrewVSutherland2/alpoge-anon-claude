@@ -151,26 +151,26 @@ theorem distBound_31 (hA : NumberFieldAlgebraMapCondition d C) {y z : A.M.F} {R 
         ∑ P ∈ T, f P * Real.log (P : ℕ) ≤ B + B' + C * S * (2 * S / δ)) ∧
       ∀ P, dist (A.reduceFiltration P (y' ⊞₂ z')) (A.reduceFiltration P y' ⊞₂ A.reduceFiltration P z') ^ 2 ≤ 8 * S * f P ∧
         dist y' z' ^ 2 ≤ dist (A.reduceFiltration P y') (A.reduceFiltration P z') ^ 2 + 8 * S * f P := by
-  obtain ⟨y', xEqZero, my, algebraMapIdentity_8, valueEqZero_14, -⟩ := hy.inlBound hA hδ le_rfl
+  obtain ⟨y', argumentInProof_444, my, algebraMapIdentity_8, valueEqZero_14, -⟩ := hy.inlBound hA hδ le_rfl
   obtain ⟨z', subringInProof_8, idealMvPolynomial, SizedSubringUnivDescPochhammerClass, totalDegreeEqElim, -⟩ := hz.inlBound hA hδ le_rfl
   have hMonoIdentity_40 : StepLogCondition y' δ S := ⟨my.1, my.2.mono hR⟩
   have CardSubringCondition : StepLogCondition z' δ S := ⟨idealMvPolynomial.1, idealMvPolynomial.2.mono hR'⟩
   have hR0Impl := hy.range.sizeLePow (subEqOne A)
-  have box := hA.box y' z' δ S hδ (by linarith) xEqZero subringInProof_8 hMonoIdentity_40 CardSubringCondition
+  have box := hA.box y' z' δ S hδ (by linarith) argumentInProof_444 subringInProof_8 hMonoIdentity_40 CardSubringCondition
   have hS : 0 < 2 * S / δ := div_pos (by linarith) hδ
-  have differentiableOnEqExp := mul_le_mul_of_nonneg_left ((Real.log_le_sub_one_of_pos hS).trans
+  have argumentInProof_397 := mul_le_mul_of_nonneg_left ((Real.log_le_sub_one_of_pos hS).trans
     (sub_le_self _ one_pos.le)) (mul_nonneg hA.nonneg (by linarith : 0 ≤ S))
   have col := fun ℓ : Nat.Primes =>
     mul_nonneg (Real.log_natCast_nonneg ℓ) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg ℓ y' z')
-  have hT := fun T => (d.summableGtLog_2 hδ xEqZero subringInProof_8 hMonoIdentity_40 CardSubringCondition).sum_le_tsum T fun ℓ _ => col ℓ
+  have hT := fun T => (d.summableGtLog_2 hδ argumentInProof_444 subringInProof_8 hMonoIdentity_40 CardSubringCondition).sum_le_tsum T fun ℓ _ => col ℓ
   have h0 := hT ∅
   rw [Finset.sum_empty] at h0
   simp only [ArakelovDegree.primesLog] at box
-  refine ⟨y', z', fun P => A.localBoxSumDefect P y' z', valueEqZero_14, totalDegreeEqElim, xEqZero.box subringInProof_8, (my.2.box idealMvPolynomial.2).mono (by linarith),
+  refine ⟨y', z', fun P => A.localBoxSumDefect P y' z', valueEqZero_14, totalDegreeEqElim, argumentInProof_444.box subringInProof_8, (my.2.box idealMvPolynomial.2).mono (by linarith),
     by linarith, fun P => ArithmeticGaussianGeometry.localBoxSumDefectNonneg P _ _, fun T => ?_, fun P => ?_⟩
   · simp only [mul_comm (A.localBoxSumDefect _ y' z')]
-    linarith [hT T, d.valueNonneg_4 (xEqZero.box subringInProof_8)]
-  · obtain ⟨h₁, h₂⟩ := d.distLeLocalBoxSumDefect hδ xEqZero subringInProof_8 hMonoIdentity_40 CardSubringCondition P
+    linarith [hT T, d.valueNonneg_4 (argumentInProof_444.box subringInProof_8)]
+  · obtain ⟨h₁, h₂⟩ := d.distLeLocalBoxSumDefect hδ argumentInProof_444 subringInProof_8 hMonoIdentity_40 CardSubringCondition P
     refine ⟨h₁, ?_⟩
     rw [integrableOnEqIoi, integrableOnEqIoi, ArithmeticGaussianGeometry.resIdentity_3, ArithmeticGaussianGeometry.resIdentity_3]
     linarith

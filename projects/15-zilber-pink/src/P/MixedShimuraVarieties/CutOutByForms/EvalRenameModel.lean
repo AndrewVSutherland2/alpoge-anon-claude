@@ -126,7 +126,7 @@ theorem detIdentityContainsSpecialLinear (denIsIntegral : PureShimuraBounds.K.Is
     have D : ∀ {j}, Le j d d := Le.subInProof_2 le_rfl
     have := hf F (fun t ρ r1 r2 => (f1 t ρ r1 r2).trans (mul_le_mul (by
       exact_mod_cast ((rBound_3 Bd (Le.mul (Le.lamInProof_2 (cardBound_8 (c2.trans ((monotoneIterateOfIdLeLtAckRightLe_2 (by norm_num) b).trans l2Impl)) (g2.trans l2Impl))
-        (Le.pow (Le.add D Le.ackBound) (Le.add D Le.ackBound))) (Le.mul (Le.add D Le.ackBound) (Le.mul (Le.primrecGtFactorial D) D)))).trans expLeNorm).trans
+        (Le.pow (Le.add D Le.of_le_65536) (Le.add D Le.of_le_65536))) (Le.mul (Le.add D Le.of_le_65536) (Le.mul (Le.factorial D) D)))).trans expLeNorm).trans
         Nat.lt_two_pow_self.le) (pow_le_pow_right₀ r1 ((rBound_3 Bd (Le.add D D)).trans expLeNorm)) (by positivity) (by positivity)))
       (by rw [f2, g0Impl, mul_zero])
     rw [f2] at this

@@ -11,7 +11,7 @@ theorem etaleLamElim : IdealMvPolynomialCondition_9 := by
   have ht't : t' ∘ Sum.map id some = t := by
     funext l
     cases l <;> rfl
-  have hEvalDerivationEqZero : (𝒜.W.map (derivationInProof_2 c t)).eval ϑ = 0 := by
+  have argumentInProof_410 : (𝒜.W.map (derivationInProof_2 c t)).eval ϑ = 0 := by
     rw [eval_map]
     exact hW
   have hW' : (derivative (𝒜.W.map (derivationInProof_2 c t))).eval ϑ ≠ 0 := by
@@ -28,7 +28,7 @@ theorem etaleLamElim : IdealMvPolynomialCondition_9 := by
     have h := hℬ.ne_zero F c t'
     dsimp only at h
     rw [ht't] at h
-    refine h hDne hEvalDerivationEqZero hW' (fun f => ?_) (by rw [hτ1]; exact one_ne_zero)
+    refine h hDne argumentInProof_410 hW' (fun f => ?_) (by rw [hτ1]; exact one_ne_zero)
     rw [eval_map]
     exact hβ f
   have hvImpl := hℬ.values F c t' (isUnit_iff_ne_zero.2 hBD)
@@ -36,7 +36,7 @@ theorem etaleLamElim : IdealMvPolynomialCondition_9 := by
   rw [ht't] at hvImpl
   simp only [show t' (.inr none) = ϑ from rfl] at hvImpl
   obtain ⟨u, hu, -, hvImpl⟩ := hvImpl
-  have hη : (𝒜.W.map (derivationInProof_2 c t)).eval ϑ * u = 0 := by rw [hEvalDerivationEqZero, zero_mul]
+  have hη : (𝒜.W.map (derivationInProof_2 c t)).eval ϑ * u = 0 := by rw [argumentInProof_410, zero_mul]
   have hAD : derivationInProof_2 c t 𝒜.D ≠ 0 := hDne
   have hDerivativeIdentity_6 : ∀ f, evalDerivation c t' 0 (ℬ.β f) / derivationInProof_2 c t' ℬ.D = evalDerivation c t ϑ (𝒜.β f) / derivationInProof_2 c t 𝒜.D := by
     intro f

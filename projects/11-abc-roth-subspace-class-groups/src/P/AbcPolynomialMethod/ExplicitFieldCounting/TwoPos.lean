@@ -5,7 +5,7 @@ section
 namespace ExplicitBounds.CountingFieldsBounds.TowerConstants
 open Arithmetic _root_.AbcStatement Arithmetic.Variants.ExplicitInequalities.Torsion CountingFieldsBounds.IsAlgClosedCharZeroCondition_6
 
-namespace TowerFiveExponentialsConstant
+namespace FiveExponentialsConstantDominates
 
 theorem towerBoundInProof (h : ℕ) {y y' : ℕ} (hy : y ≤ y') : tower h y ≤ tower h y' := by
   induction h with
@@ -127,8 +127,8 @@ theorem rangeLeFiveExponentialsConstant (d l g : ℕ) : rangeInProof_29 fiveExpo
         rw [← Nat.mul_assoc, ← pow_add]
         exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right two_pos h₂)
 
-end TowerFiveExponentialsConstant
+end FiveExponentialsConstantDominates
 
-theorem twoPos_3 : TowerFiveExponentialsConstant := ⟨TowerFiveExponentialsConstant.fiveExponentialsConstantBound, TowerFiveExponentialsConstant.rangeLeFiveExponentialsConstant⟩
+theorem twoPos_3 : FiveExponentialsConstantDominates := ⟨FiveExponentialsConstantDominates.fiveExponentialsConstantBound, FiveExponentialsConstantDominates.rangeLeFiveExponentialsConstant⟩
 
 end ExplicitBounds.CountingFieldsBounds.TowerConstants

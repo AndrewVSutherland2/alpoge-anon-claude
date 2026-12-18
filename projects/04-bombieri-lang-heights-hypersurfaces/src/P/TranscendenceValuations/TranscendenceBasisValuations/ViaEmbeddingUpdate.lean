@@ -106,7 +106,7 @@ theorem fieldIdentity (ofNatCond : 4 ≤ Fintype.card Λ) (e : Option (Fin r) �
   have ms : ∀ a b, ∃ i, e i = update s a (e none) b := fun a b => by
     rw [update_apply]; split_ifs; exacts [⟨_, rfl⟩, ⟨_, rfl⟩]
   have s0 := ne s hs
-  have valueNeZero_2 := fun a => ne _ (hs' a)
+  have argumentInProof_443 := fun a => ne _ (hs' a)
   have hIntegralBoundEqSubmodule : ∀ a, bkImpl p (update s a (e none)) ∈ T := fun a => by
     rw [bkImpl, Matrix.det_apply']
     refine sum_mem fun σ _ => mul_mem (intCast_mem _ _) (prod_mem fun b _ => ?_)
@@ -116,22 +116,22 @@ theorem fieldIdentity (ofNatCond : 4 ≤ Fintype.card Λ) (e : Option (Fin r) �
   refine ⟨(Matrix.of fun a b => p (s a) b).transpose * Matrix.diagonal fun a => bkImpl p (update s a (e none)), ?_, fun a b => ?_,
     fun z => ?_⟩
   · rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_diagonal]
-    exact mul_ne_zero s0 (prod_ne_zero_iff.2 fun a _ => valueNeZero_2 a)
+    exact mul_ne_zero s0 (prod_ne_zero_iff.2 fun a _ => argumentInProof_443 a)
   · rw [Matrix.mul_diagonal]
     exact mul_mem (hT _ _) (hIntegralBoundEqSubmodule b)
   suffices ∃ w : L, w ≠ 0 ∧ ∀ a, bkImpl p (update s a z) * w / bkImpl p (update s a (e none)) ∈ F by
-    obtain ⟨w, finsuppStrictBound, h⟩ := this
+    obtain ⟨w, argumentInProof_399, h⟩ := this
     refine ⟨(bkImpl p s * w)⁻¹, _, h, funext fun b => ?_⟩
-    rw [Pi.smul_apply, smul_eq_mul, eq_inv_mul_iff_mul_eq₀ (mul_ne_zero s0 finsuppStrictBound), mul_right_comm, ← detEqUpdate, sum_mul]
+    rw [Pi.smul_apply, smul_eq_mul, eq_inv_mul_iff_mul_eq₀ (mul_ne_zero s0 argumentInProof_399), mul_right_comm, ← detEqUpdate, sum_mul]
     refine sum_congr rfl fun a _ => ?_
     simp only [Matrix.mul_diagonal, Matrix.transpose_apply, Matrix.of_apply]
-    rw [mul_assoc, mul_assoc, mul_div_cancel₀ _ (valueNeZero_2 a)]
+    rw [mul_assoc, mul_assoc, mul_div_cancel₀ _ (argumentInProof_443 a)]
   by_cases hz : ∃ i, e i = z
   · obtain ⟨_ | a₀, rfl⟩ := hz
-    · exact ⟨1, one_ne_zero, fun a => by rw [mul_one, div_self (valueNeZero_2 a)]; exact one_mem _⟩
-    · refine ⟨bkImpl p (update s a₀ (e none)) / bkImpl p s, div_ne_zero (valueNeZero_2 _) s0, fun a => ?_⟩
+    · exact ⟨1, one_ne_zero, fun a => by rw [mul_one, div_self (argumentInProof_443 a)]; exact one_mem _⟩
+    · refine ⟨bkImpl p (update s a₀ (e none)) / bkImpl p s, div_ne_zero (argumentInProof_443 _) s0, fun a => ?_⟩
       by_cases h : a = a₀
-      · rw [h, show update s a₀ (e (some a₀)) = s from update_eq_self _ _, mul_div_cancel₀ _ s0, div_self (valueNeZero_2 _)]
+      · rw [h, show update s a₀ (e (some a₀)) = s from update_eq_self _ _, mul_div_cancel₀ _ s0, div_self (argumentInProof_443 _)]
         exact one_mem _
       · rw [show bkImpl p (update s a (e (some a₀))) = 0 from Matrix.det_zero_of_row_eq h (funext fun b => by
           rw [Matrix.of_apply, Matrix.of_apply, update_self, update_of_ne (Ne.symm h)]), zero_mul, zero_div]

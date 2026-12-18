@@ -87,12 +87,12 @@ private lemma logBound_654 {p : ℕ} (h : 20 ≤ p) : (100 : ℝ) ≤ log p ^ 20
     _ ≤ log p ^ 20 := pow_le_pow_left₀ (by norm_num) h2 20
 
 private lemma zModIdentity_133 (symplecticGroupInProof_18 : PrimeZModCondition_6) (p n s k : ℕ) [Fact p.Prime]
-    (κ : (Fin 3 → ℤ) → ℤ) (ρ : SL(2, ZMod p) →* Matrix (ZMod p) (ZMod p) ℂ) (memComplSingletonIff : 20 ≤ p)
+    (κ : (Fin 3 → ℤ) → ℤ) (ρ : SL(2, ZMod p) →* Matrix (ZMod p) (ZMod p) ℂ) (argumentInProof_436 : 20 ≤ p)
     (placeInProof_30 : CorollariesCondition_3 p n s k) (hκ : ZMODIsCoprimeCondition n κ) (hρ : SubringZModCondition ρ) (τ : ℍ) :
     zMod_13 ρ (-1) (expInProof_4 κ τ) = expInProof_4 κ τ := by
   have hk : Even k := by
     rcases placeInProof_30.2.2 with ⟨-, -, rfl⟩ | ⟨-, -, rfl⟩ <;> decide
-  have hT := (symplecticGroupInProof_18 p n s k κ ρ memComplSingletonIff placeInProof_30 hκ hρ).1 (-1) τ
+  have hT := (symplecticGroupInProof_18 p n s k κ ρ argumentInProof_436 placeInProof_30 hκ hρ).1 (-1) τ
   have hmapImpl : SpecialLinearGroup.map (Int.castRingHom (ZMod p)) (-1 : SL(2, ℤ)) = -1 := by
     simp
   have hLe_65 : ModularForm.eta (τ : ℂ) ^ s ≠ 0 := pow_ne_zero _ (ModularForm.eta_ne_zero τ.im_pos)
@@ -118,7 +118,7 @@ theorem primeInProof_20 : CorollariesCondition_310 := by
   intro signThresholdEffective_3 finrankInProof_25 symplecticGroupInProof_18 hTypeInProof_20 sigmaInProof_5 hclosedInProof onePointData argumentInProof_10 hValueNonneg_34 hCompInProof_8 cardFinset_2 trivSqZeroExt_11 F _ _ W p T hΔ hp hFieldTermLeMul
     hd hordImpl hnot permInProof_11
   have : Fact p.Prime := ⟨hp⟩
-  have memComplSingletonIff : 20 ≤ p := pBound_11 hFieldTermLeMul
+  have argumentInProof_436 : 20 ≤ p := pBound_11 hFieldTermLeMul
   have h5 : 5 ≤ p := by omega
   obtain ⟨n, s, k, placeInProof_30, hk⟩ := existsEqOneOrSelfOfDvdDvdOfModEqZero p hp h5
   have hn := placeInProof_30.1
@@ -139,11 +139,11 @@ theorem primeInProof_20 : CorollariesCondition_310 := by
     intro φ
     obtain ⟨ι, hι⟩ := algebraMapDistinct φ
     obtain ⟨hNeInProof, hj⟩ := powNeJInv W φ hΔ
-    obtain ⟨τ, μ, hfd, hmodImpl, -, differentiableOnEqExp⟩ := hTypeInProof_20 (φ W.c₄) (φ W.c₆) hNeInProof
+    obtain ⟨τ, μ, hfd, hmodImpl, -, argumentInProof_397⟩ := hTypeInProof_20 (φ W.c₄) (φ W.c₆) hNeInProof
     have discriminantInProof_6 : ModularFormCondition (ι (algebraMap F _ W.c₄)) (ι (algebraMap F _ W.c₆)) τ μ := by
       rw [hι, hι]; exact hmodImpl
     obtain ⟨J, a, b, c, hc, ha, hb, haJ, hbJImpl, hra, depGt_2, hs0⟩ := hzeroImpl ι τ μ discriminantInProof_6
-    refine ⟨τ, μ, J, a, b, c, hfd, hmodImpl, by rw [hj]; exact differentiableOnEqExp, hc, ha, hb, haJ, hbJImpl, ?_, ?_, hs0⟩
+    refine ⟨τ, μ, J, a, b, c, hfd, hmodImpl, by rw [hj]; exact argumentInProof_397, hc, ha, hb, haJ, hbJImpl, ?_, ?_, hs0⟩
     · rw [← hι, hxy.1, map_add, hra, depGt_2]
     · rw [← hι, hxy.2, map_mul, hra, depGt_2]
   apply trivSqZeroExt_11 F W p T x y hΔ hp hFieldTermLeMul hPdimT hxy
@@ -153,7 +153,7 @@ theorem primeInProof_20 : CorollariesCondition_310 := by
     exact onePointData p n s k κ ρ J a b c F W φ τ μ x y w hFieldTermLeMul placeInProof_30 hκ hρ hΔ hc ha hb haJ hbJImpl hmodImpl hsx hsy
       hw hwp hx hy hs0
   · intro w hw hwp
-    exact argumentInProof_10 F W p T x y w hΔ hp memComplSingletonIff hd hPdimT hxy hw hwp
+    exact argumentInProof_10 F W p T x y w hΔ hp argumentInProof_436 hd hPdimT hxy hw hwp
   · intro φ r hr
     obtain ⟨τ, μ, J, a, b, c, hfd, hmodImpl, -, hc, ha, hb, -, -, hsx, hsy, -⟩ := place φ
     obtain ⟨hNeInProof, hj⟩ := powNeJInv W φ hΔ
@@ -163,7 +163,7 @@ theorem primeInProof_20 : CorollariesCondition_310 := by
     · exact cardFinset_2 p τ _ _ μ _ h5 hfd hmodImpl hNeInProof ha
     · exact cardFinset_2 p τ _ _ μ _ h5 hfd hmodImpl hNeInProof hb
   · intro φ
-    obtain ⟨τ, μ, J, a, b, c, hfd, hmodImpl, differentiableOnEqExp, hc, ha, hb, haJ, hbJImpl, hsx, hsy, hs0⟩ := place φ
+    obtain ⟨τ, μ, J, a, b, c, hfd, hmodImpl, argumentInProof_397, hc, ha, hb, haJ, hbJImpl, hsx, hsy, hs0⟩ := place φ
     obtain ⟨hNeInProof, hj⟩ := powNeJInv W φ hΔ
     by_cases hy : log p ^ 20 ≤ τ.im
     · right
@@ -181,10 +181,10 @@ theorem primeInProof_20 : CorollariesCondition_310 := by
         exact hCompInProof_8 p τ _ _ μ h5 hfd hmodImpl hNeInProof
       have hneg : ρ (-1) * ρ (-1) = 1 := by rw [← map_mul]; simp
       exact absurd hs0 (hValueNonneg_34 p n κ ρ J a b c τ hFieldTermLeMul hn hκ hρ hneg
-        (zModIdentity_133 symplecticGroupInProof_18 p n s k κ ρ memComplSingletonIff placeInProof_30 hκ hρ τ) hc ha hb haJ hbJImpl ha0 hb0Impl hfd hy)
+        (zModIdentity_133 symplecticGroupInProof_18 p n s k κ ρ argumentInProof_436 placeInProof_30 hκ hρ τ) hc ha hb haJ hbJImpl ha0 hb0Impl hfd hy)
     · left
       push Not at hy
-      have := logBound_654 memComplSingletonIff
+      have := logBound_654 argumentInProof_436
       linarith
 
 end Corollaries

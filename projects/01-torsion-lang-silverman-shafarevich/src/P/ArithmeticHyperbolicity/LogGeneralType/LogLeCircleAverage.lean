@@ -60,11 +60,11 @@ private theorem tMemClosedBall {u : ℂ} (hu : u ∈ closedBall (0 : ℂ) 1) :
     exact (mem_ball.1 hz).ne h
 
 theorem logLeCircleAverage {f : ℂ → ℂ} (hf : MeromorphicOn f (closedBall 0 1))
-    (rEqZero : AnalyticAt ℂ f 0) (hNeInProof : f 0 ≠ 0) (hbdd : ∃ K, ∀ z ∈ closedBall (0 : ℂ) 1, ‖f z‖ ≤ K) :
+    (argumentInProof_438 : AnalyticAt ℂ f 0) (hNeInProof : f 0 ≠ 0) (hbdd : ∃ K, ∀ z ∈ closedBall (0 : ℂ) 1, ‖f z‖ ≤ K) :
     Real.log ‖f 0‖ ≤ Real.circleAverage (fun z => Real.log ‖f z‖) 0 1 := by
   obtain ⟨K, hK⟩ := hbdd
   have hf' : MeromorphicOn f (closedBall 0 |(1 : ℝ)|) := by simpa using hf
-  rw [hf'.circleAverage_log_norm one_ne_zero, rEqZero.meromorphicTrailingCoeffAt_of_ne_zero hNeInProof]
+  rw [hf'.circleAverage_log_norm one_ne_zero, argumentInProof_438.meromorphicTrailingCoeffAt_of_ne_zero hNeInProof]
   simp only [Real.log_one, mul_zero, add_zero, one_mul, zero_sub, norm_neg]
   refine le_add_of_nonneg_left (finsum_nonneg fun u => ?_)
   by_cases hu : u ∈ closedBall (0 : ℂ) |(1 : ℝ)|

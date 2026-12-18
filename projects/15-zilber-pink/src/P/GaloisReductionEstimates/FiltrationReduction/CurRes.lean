@@ -122,9 +122,9 @@ theorem polynomialIdentityLeSubmonoidEnd (u : 𝓞 L) (hu : ∀ v', D.divisorsIm
     t * radius (w.resInProof p x) ^ 2 - t * (radius (w.resInProof p x) + 1) * sc.T ^ (-8 : ℤ) ≤ submonoidEnd.isIntegralToSubring (D.mvPolynomialEqAeval v) (t • w.resInProof p x) D.submonoidEndRes :=
   D.dataAlgebraicNumbers.polynomialIdentityLeSubmonoidEnd u hu hh v huv V₀ locInl hpr x hx t ht
 
-theorem powLeMatrix_4 (B : FamElimInrDepNilData) (hB : B.Is fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o, D.Y o)) :
+theorem powLeMatrix_4 (B : RenamedBlock) (hB : B.Is fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o, D.Y o)) :
     -(D.gMemIdeal + D.divisorsImageInr) - D.o / (g.β * sc.T ^ 2) ≤
-      conePairing D.submonoidEndRes (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (w.resInProof p (B.existsCharZeroIsAlgClosed w.W))) :=
+      conePairing D.submonoidEndRes (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (w.resInProof p (B.smulNegCoordinateFiltration w.W))) :=
   D.dataAlgebraicNumbers.powLeMatrix_4 B hB
 
 theorem curBound : D.submonoidEndRes.ringHomEqSupport ≤ (D.cur.k * D.divisorsImage.D₁ + D.cur.err) / (D.cur.k * D.divisorsImage.matrixInProof_19) := by

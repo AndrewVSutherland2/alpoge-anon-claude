@@ -51,7 +51,7 @@ structure BoxSupportMonomialScalarColumnData : Prop where
   ext : ∀ (y : A.A₀.M.F) (R : ℕ), A.A₀.IsFiniteStepGenerated y → BinaryForms.IsIntegerStepWithin y R → A.FamIsClosedIInterData R (A.d₀.D y) (A.B.derivationInProof_8 y)
 
 structure PrimesSubgroupEquivPolynomialData : Prop where
-  inv : ∀ (q : Nat.Primes) (g : subgroupEquiv) (n : A.X q),
+  inv : ∀ (q : Nat.Primes) (g : mixedRenamingGroup) (n : A.X q),
       (∀ T, A.SubGenBotBotMemCases T → A.polynomialInProof_2 q (g • n) (A.cardPos_2 g T) = A.polynomialInProof_2 q n T) ∧
     ∀ y, A.RangeStepCondition y → A.logInProof_2 q (g • n) (g • y) = A.logInProof_2 q n y
   evalBoundInProof : ∀ (q : Nat.Primes) (n n' : A.X q), (A.natDegreeNeEval_2 q).integralIdentity n = 0 → (A.natDegreeNeEval_2 q).integralIdentity n' = 0 →

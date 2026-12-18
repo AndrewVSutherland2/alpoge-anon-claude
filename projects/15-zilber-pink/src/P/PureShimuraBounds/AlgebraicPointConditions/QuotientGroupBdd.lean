@@ -42,7 +42,7 @@ theorem minpolyEqAevalIdentity {ι : Type} (s : Finset ι) {k : ι → ℕ} {f :
   induction s using Finset.cons_induction with
   | empty => exact isForm_6
   | cons i s n h => rw [Finset.sum_cons, Finset.prod_cons]; exact isForm (a i) h
-theorem isForm_7 (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (a : IsForm D.L D.y₀ Γ k f) (n : ∀ β ∈ Γ', γ * β * γ⁻¹ ∈ Γ) : IsForm D.L D.y₀ Γ' k (f ∘ valuationStrictBound γ) :=
+theorem isForm_7 (h : IsAut D.L D.y₀ γ) (a : IsForm D.L D.y₀ Γ k f) (n : ∀ β ∈ Γ', γ * β * γ⁻¹ ∈ Γ) : IsForm D.L D.y₀ Γ' k (f ∘ valuationStrictBound γ) :=
   ⟨a.holo.comp (fun F _ => ((subringInProof_2.const (idealIdentity ℂ γ)).mul (subringInProof_2.idImpl F)).analyticAt.analyticWithinAt) fun _ ⟨_, u⟩ => ⟨_, ofRealIdentity_11 h u⟩,
     fun _ B u g d => (congrArg (fun F => f F * g.det ^ k) (Matrix.mul_assoc (idealIdentity ℂ γ) (of B) g).symm).trans (a.wt _ _ (ofRealIdentity_11 h u) g d),
     fun β v _ B u => (congrArg f (show valuationStrictBound γ (valuationStrictBound β B) = valuationStrictBound (γ * β * γ⁻¹) (valuationStrictBound γ B) by
@@ -58,8 +58,8 @@ theorem tor (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) {x} (u : x 
     ∀ B, IsFrame D.L D.y₀ x B → f B = 0 := by
   obtain ⟨B, T, d, _, -, -, -, h⟩ := fr D
   refine ⟨_, (h x u).1, fun Γ k f a z F b => ?_⟩
-  obtain ⟨w, finsuppStrictBound, w1Impl, -⟩ := ((h x u).2.2.2.2.2 F b).2
-  exact (congrArg f w1Impl).trans ((mul_eq_zero_iff_right (pow_ne_zero k finsuppStrictBound)).1 ((a.wt _ _ (h x u).1 w finsuppStrictBound).trans z))
+  obtain ⟨w, argumentInProof_399, w1Impl, -⟩ := ((h x u).2.2.2.2.2 F b).2
+  exact (congrArg f w1Impl).trans ((mul_eq_zero_iff_right (pow_ne_zero k argumentInProof_399)).1 ((a.wt _ _ (h x u).1 w argumentInProof_399).trans z))
 
 open Polynomial in
 theorem primrecGtRange {Q : Type} [Fintype Q] (x : Q → ℂ) (h : ∀ j < Fintype.card Q, ∑ q, x q ^ (j + 1) = 0) (q₀ : Q) : x q₀ = 0 := by

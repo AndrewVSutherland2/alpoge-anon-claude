@@ -102,7 +102,7 @@ private theorem InlCondition.stepNonpos {u : ℕ → ℕ} (hu : (valuationSubrin
   have hL : 0 < Real.log (u i) := Real.log_pos (by exact_mod_cast h2)
   have hlam : (0 : ℝ) < S.lam i := by linarith
   have locInProof_62 : Real.log (u i) ≤ max C 0 * R.J i := by
-    have maxInProof_112 : (u i : ℝ) ≤ Real.exp (C * R.J i) := by simpa [valuationSubringInProof.u, coeffEqSupport] using indepInProof_40
+    have maxInProof_112 : (u i : ℝ) ≤ Real.exp (C * R.J i) := by simpa [valuationSubringInProof.u, castNatSeq] using indepInProof_40
     refine ((Real.log_le_iff_le_exp (by positivity)).2 maxInProof_112).trans ?_
     exact mul_le_mul_of_nonneg_right (le_max_left _ _) (by linarith)
   set d : Nat.Primes → ℝ := fun ℓ => dist ((S.A.pl ℓ).isUnitIffEval (((u i).factorization ℓ : ℝ≥0) • y i))

@@ -14,15 +14,15 @@ theorem subringMatrixIdentityEq {D : Dt} {h : FlipCondition D.n ℝ} (a : N.IsUn
   rw [instValuationSubringMax, AutomorphicForms.P.matrixIdentity_77 a, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, mulVec_mulVec,
     nonsing_inv_mul _ a.1, one_mulVec, instValuationSubringMax]
 theorem starIdentity {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ D.X) : ∃ μ S : ℝ, 0 < μ ∧ 0 < S ∧ ∀ v, μ * ‖v‖ ^ 2 ≤ instValuationSubringMax D y v ∧ instValuationSubringMax D y v ≤ S * ‖v‖ ^ 2 := by
-  obtain ⟨μ, valueNeZero_2, a⟩ := MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.normBoundInProof_7 (Q := D.summableGtExp y) (AutomorphicForms.P.mvPolynomialEqAeval h).2
+  obtain ⟨μ, argumentInProof_443, a⟩ := MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.normBoundInProof_7 (Q := D.summableGtExp y) (AutomorphicForms.P.mvPolynomialEqAeval h).2
   obtain ⟨S, S0, b⟩ := MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.singleIdentity_8 (toBilin' (D.summableGtExp y))
-  exact ⟨μ, S, valueNeZero_2, S0, fun v => ⟨a v, (toBilin'_apply' _ v v).ge.trans ((le_abs_self _).trans ((b v v).trans_eq (by ring)))⟩⟩
+  exact ⟨μ, S, argumentInProof_443, S0, fun v => ⟨a v, (toBilin'_apply' _ v v).ge.trans ((le_abs_self _).trans ((b v v).trans_eq (by ring)))⟩⟩
 theorem existsNeZeroInjective {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ D.X) : ∃ c : ℕ, ∀ (A : FlipCondition D.n ℝ) (k : ℝ), 0 < k →
     (∀ v, c * k ^ 2 * instValuationSubringMax D y (A *ᵥ v) ≤ instValuationSubringMax D y v) → ∀ i j, |A i j| ≤ 1 / k := by
-  obtain ⟨μ, S, valueNeZero_2, S0, a⟩ := starIdentity h
+  obtain ⟨μ, S, argumentInProof_443, S0, a⟩ := starIdentity h
   refine ⟨⌈S / μ⌉₊, fun A k mvPolynomialInProof b i j => (le_div_iff₀ mvPolynomialInProof).2 (abs_le_of_sq_le_sq' (le_of_mul_le_mul_left ?_ S0) zero_le_one).2⟩
   have k1Impl := (mul_le_mul (mul_le_mul_of_nonneg_right (Nat.le_ceil (S / μ)) (sq_nonneg k)) ((mul_le_mul_of_nonneg_left
-    (pow_le_pow_left₀ (norm_nonneg _) (norm_le_pi_norm _ i) 2) valueNeZero_2.le).trans (a _).1) (by positivity) (by positivity)).trans
+    (pow_le_pow_left₀ (norm_nonneg _) (norm_le_pi_norm _ i) 2) argumentInProof_443.le).trans (a _).1) (by positivity) (by positivity)).trans
       ((b (Pi.single j 1)).trans (a _).2)
   rw [Pi.norm_single, norm_one, mulVec_single_one] at k1Impl
   refine le_of_eq_of_le ?_ k1Impl
@@ -30,14 +30,14 @@ theorem existsNeZeroInjective {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ}
   field_simp
 theorem bBound_20 {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} (h : y ∈ D.X) (t : Fin 2 → FlipCondition D.n ℝ) {η : ℝ} (hValuePos_3 : 0 < η) : ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧
     ∀ u : FlipCondition D.n ℝ, (∀ i j, |(u - 1) i j| ≤ δ) → ∀ i v, instValuationSubringMax D y ((u * t i * u⁻¹ - t i) *ᵥ v) ≤ η * instValuationSubringMax D y v := by
-  obtain ⟨μ, S, valueNeZero_2, S0, a⟩ := starIdentity h
+  obtain ⟨μ, S, argumentInProof_443, S0, a⟩ := starIdentity h
   have c : ContinuousAt (fun u : submoduleInProof_4 D.n => (of u)⁻¹) (1 : FlipCondition D.n ℝ) := continuousAt_matrix_inv (1 : FlipCondition D.n ℝ) (by
     rw [det_one]; exact NormedRing.inverse_continuousAt (1 : ℝˣ))
   have : ∀ᶠ u : submoduleInProof_4 D.n in 𝓝 (1 : FlipCondition D.n ℝ), ∀ i p, S * (∑ q, |(of u * t i * (of u)⁻¹ - t i) p q|) ^ 2 < η * μ :=
     eventually_all.2 fun i => eventually_all.2 fun p => ContinuousAt.eventually_lt (continuousAt_const.mul ((tendsto_finset_sum _
       fun q _ => ((continuous_id.matrix_elem p q).continuousAt.comp ((((continuous_id.matrix_mul continuous_const).continuousAt).mul
         c).sub continuousAt_const)).abs).pow 2)) continuousAt_const (by
-          rw [show of (1 : FlipCondition D.n ℝ) = 1 from rfl, inv_one, one_mul, mul_one, sub_self]; simpa using mul_pos hValuePos_3 valueNeZero_2)
+          rw [show of (1 : FlipCondition D.n ℝ) = 1 from rfl, inv_one, one_mul, mul_one, sub_self]; simpa using mul_pos hValuePos_3 argumentInProof_443)
   obtain ⟨δ, δ0, b⟩ := Metric.eventually_nhds_iff.1 this
   refine ⟨min (δ / 2) 1, by positivity, min_le_right _ _, fun u m i v => ?_⟩
   replace b : ∀ p, S * (∑ q, |(u * t i * u⁻¹ - t i) p q|) ^ 2 < η * μ := b (y := u) ((dist_pi_lt_iff δ0).2 fun p =>

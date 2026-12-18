@@ -62,20 +62,20 @@ section Bounds
 
 variable {G : ℕ → ℕ}
 
-private theorem bBound_32 (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem bBound_32 (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)).trans (hG.2 b)
 
-private theorem powLePowLeftPowLePowRightLe_2 (hG : ValuationCondition G) (b : ℕ) : 4 ≤ G b := by
+private theorem powLePowLeftPowLePowRightLe_2 (hG : IsGrowthFunction G) (b : ℕ) : 4 ≤ G b := by
   have h : (2 : ℕ) ^ 2 ≤ (b + 2) ^ (b + 2) :=
     (Nat.pow_le_pow_left (by omega) 2).trans (Nat.pow_le_pow_right (by omega) (by omega))
   exact (by norm_num : 4 = 2 ^ 2) ▸ h.trans (hG.2 b)
 
-private theorem powBoundInProof_6 (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
+private theorem powBoundInProof_6 (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
   induction j, hij using Nat.le_induction with
   | base => exact le_rfl
   | succ j _ ih => exact ih.trans (by rw [Function.iterate_succ_apply']; exact bBound_32 hG _)
 
-private theorem mulBoundInProof_274 (hG : ValuationCondition G) {y : ℕ} (hy : 4 ≤ y) : 100 * y ≤ G y := by
+private theorem mulBoundInProof_274 (hG : IsGrowthFunction G) {y : ℕ} (hy : 4 ≤ y) : 100 * y ≤ G y := by
   have h1 : 6 ^ 3 ≤ (y + 2) ^ 3 := Nat.pow_le_pow_left (by omega) 3
   have h2 : (y + 2) ^ 4 ≤ (y + 2) ^ (y + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   calc 100 * y ≤ (y + 2) * (y + 2) ^ 3 := by nlinarith
@@ -83,7 +83,7 @@ private theorem mulBoundInProof_274 (hG : ValuationCondition G) {y : ℕ} (hy : 
     _ ≤ _ := h2
     _ ≤ G y := hG.2 y
 
-private theorem oneLePow_9 (hG : ValuationCondition G) {b a₁ a₂ a₃ a₄ : ℕ} (h₁ : a₁ ≤ G b) (h₂ : a₂ ≤ G b)
+private theorem oneLePow_9 (hG : IsGrowthFunction G) {b a₁ a₂ a₃ a₄ : ℕ} (h₁ : a₁ ≤ G b) (h₂ : a₂ ≤ G b)
     (h₃ : a₃ ≤ G b) (h₄ : a₄ ≤ G b) : 16 * a₁ + 16 * a₂ + a₃ + a₄ + 64 ≤ G^[2] b := by
   have h4 := powLePowLeftPowLePowRightLe_2 hG b
   have h := mulBoundInProof_274 hG h4

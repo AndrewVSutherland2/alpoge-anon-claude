@@ -77,15 +77,15 @@ theorem withZeroBound_9 {K : Type} [Field K] (v : Valuation K (WithZero (Multipl
     exact lt_irrefl _ h1
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   set φ := subfieldInProof_4 ^ (2 * (m + 1) ^ 2) with hDerivativeIdentity_4
-  have hConstantCoeffEqZero : φ ≠ 0 := pow_ne_zero _ hF0
+  have argumentInProof_407 : φ ≠ 0 := pow_ne_zero _ hF0
   set N := boundRangeBound_2 (m + 1) with hN
   set ϖ := p / φ with periodPair_41
   set γ := g / φ with gcdInProof_6
   set η := h / φ with antidiagonalTupleInProof_5
   set e : Fin 4 → Fin 7 → Fin 7 → K := fun i a j => E i a j / φ with hedef
-  have hγ : v γ ≤ 1 := oneBound_277 v _ _ hConstantCoeffEqZero hg
-  have hη : v η ≤ 1 := oneBound_277 v _ _ hConstantCoeffEqZero hh
-  have he : ∀ i a j, v (e i a j) ≤ 1 := fun i a j => oneBound_277 v _ _ hConstantCoeffEqZero (hE i a j)
+  have hγ : v γ ≤ 1 := oneBound_277 v _ _ argumentInProof_407 hg
+  have hη : v η ≤ 1 := oneBound_277 v _ _ argumentInProof_407 hh
+  have he : ∀ i a j, v (e i a j) ≤ 1 := fun i a j => oneBound_277 v _ _ argumentInProof_407 (hE i a j)
   have hPowEqSubfield_2 : ϖ ^ (m + 1) = subfieldInProof_4 * γ := by
     simp only [periodPair_41, gcdInProof_6, div_pow, r1, Nat.add_sub_cancel]
     field_simp
@@ -243,8 +243,8 @@ theorem valuationBound_116 {F : Type} [Field F] [NumberField F] (v : HeightOneSp
     exact mul_le_one' (hc j k) (pow_le_one' hx _)
   set p := MvPolynomial.eval ![x, y] P with hp
   set φ := Polynomial.aeval x f ^ (2 * n ^ 2) with hφ
-  have hConstantCoeffEqZero : φ ≠ 0 := pow_ne_zero _ hfx
-  have hpe : p = p / φ * φ := (div_mul_cancel₀ p hConstantCoeffEqZero).symm
+  have argumentInProof_407 : φ ≠ 0 := pow_ne_zero _ hfx
+  have hpe : p = p / φ * φ := (div_mul_cancel₀ p argumentInProof_407).symm
   set e := p / φ with he
   have key : φ ^ n * (e ^ n + ∑ j : Fin n, (r j).eval x * e ^ (j : ℕ)) = 0 := by
     rw [← h0, hpe, mul_add, Finset.mul_sum, mul_pow, mul_comm (φ ^ n)]
@@ -255,7 +255,7 @@ theorem valuationBound_116 {F : Type} [Field F] [NumberField F] (v : HeightOneSp
     ring
   have hee : v.valuation F e ≤ 1 := by
     rcases mul_eq_zero.mp key with h | h
-    · exact absurd (pow_eq_zero_iff (by omega) |>.mp h) hConstantCoeffEqZero
+    · exact absurd (pow_eq_zero_iff (by omega) |>.mp h) argumentInProof_407
     · exact oneBound_280 (v.valuation F) n hn e _ hrj h
   rw [hpe, map_mul]
   exact mul_le_of_le_one_left' hee
@@ -455,15 +455,15 @@ theorem valuationIdentity_225 {F : Type} [Field F] [NumberField F] (n : ℕ) (Ψ
           ∃ i, v.valuation F (natDegreeNeEval c 1 x y i) = 1 := by
   obtain ⟨⟨⟨hdegImpl, hcoefImpl⟩, -⟩, hirr, ⟨hnatImpl, hsep, -⟩, -, carrierInProof_18, ⟨-, -, hptImpl⟩⟩ := hF
   have hCardEqMulNonneg : 1 ≤ Ψ.totalDegree := oneLeTotalDegree_5 Ψ hirr
-  have hAlgebraMapNeZero : Ψ.coeff (Finsupp.single 1 Ψ.totalDegree) ≠ 0 := by
+  have argumentInProof_405 : Ψ.coeff (Finsupp.single 1 Ψ.totalDegree) ≠ 0 := by
     have hNeInProof : (top Ψ).leadingCoeff ≠ 0 := Polynomial.leadingCoeff_ne_zero.mpr hsep.ne_zero
     rw [Polynomial.leadingCoeff, hnatImpl, topEqCoeff] at hNeInProof
     exact_mod_cast hNeInProof
-  have hmem : Finsupp.single 1 Ψ.totalDegree ∈ Ψ.support := MvPolynomial.mem_support_iff.mpr hAlgebraMapNeZero
+  have hmem : Finsupp.single 1 Ψ.totalDegree ∈ Ψ.support := MvPolynomial.mem_support_iff.mpr argumentInProof_405
   have hCoeffIdentity_61 : (Ψ.coeff (Finsupp.single 1 Ψ.totalDegree)).natAbs ≤ 2 ^ n :=
     le_trans (Finset.single_le_sum (f := fun m => (Ψ.coeff m).natAbs)
       (fun _ _ => Nat.zero_le _) hmem) hcoefImpl
-  refine ⟨le_trans hCardEqMulNonneg hdegImpl, Ψ.coeff (Finsupp.single 1 Ψ.totalDegree), hAlgebraMapNeZero, ?_, ?_⟩
+  refine ⟨le_trans hCardEqMulNonneg hdegImpl, Ψ.coeff (Finsupp.single 1 Ψ.totalDegree), argumentInProof_405, ?_, ?_⟩
   · rw [Int.abs_eq_natAbs]; exact_mod_cast hCoeffIdentity_61
   intro v hx hl
   have hy : v.valuation F y ≤ 1 := valuationLeOne_60 v Ψ x y hptImpl hx hl
@@ -858,7 +858,7 @@ theorem boundRangeBound_5 {F : Type} [Field F] [NumberField F] (n J : ℕ) (r : 
     rwa [div_le_iff₀ hN] at h
   have hm := mulHeightLeRange_2 r hr x hy
   rw [Finset.card_range, NumberField.totalWeight_eq_finrank] at hm
-  have differentiableOnEqExp : logHeight₁ x ≤ finrank ℚ F * Real.log r.natDegree +
+  have argumentInProof_397 : logHeight₁ x ≤ finrank ℚ F * Real.log r.natDegree +
       ∑ i ∈ Finset.range r.natDegree, logHeight₁ (r.coeff i) := by
     have hpd : (0 : ℝ) < r.natDegree := by exact_mod_cast hd0Impl
     rw [Height.logHeight₁_eq_log_mulHeight₁]
@@ -1505,7 +1505,7 @@ theorem logHeightLeTotalDegree {F : Type} [Field F] [NumberField F] (n : ℕ) (�
     have h := heightBound_21 (K := F) mulHeightInProof_2 hMulHeight_4
     rwa [htwImpl] at h
   have hpos : ∀ t : F, 0 < Height.mulHeight₁ t := Height.mulHeight₁_pos
-  have differentiableOnEqExp : logHeight₁ (eval ![x, y] A) ≤ d * Real.log C + (k * logHeight₁ x +
+  have argumentInProof_397 : logHeight₁ (eval ![x, y] A) ≤ d * Real.log C + (k * logHeight₁ x +
       (k * Real.log (Height.mulHeight₁ (mulHeightInProof_2 : F)) +
         ∑ m ∈ A.support, logHeight₁ (A.coeff m))) := by
     have hCPos : 0 < C := by positivity

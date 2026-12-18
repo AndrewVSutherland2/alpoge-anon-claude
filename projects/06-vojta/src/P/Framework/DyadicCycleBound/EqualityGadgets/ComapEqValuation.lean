@@ -80,20 +80,20 @@ lemma sumEqElim_2 {n : ℕ} (t : addMonoidAlgebra) (f : Fin n → submoduleInPro
 
 section
 variable {sd : Λ → Bool} {b : ℝ}
-lemma cutOutInWeightGtSum [Fintype A] {T : (A → F) → (Λ → F) → submoduleInProof_3} (h : ∀ u, SplitRankLe sd b (T u)) :
-    SplitRankLe sd (b + card A) fun x => ∑ u, T u x := SplitRankLe.algebraMapIff (by simp) h
+lemma cutOutInWeightGtSum [Fintype A] {T : (A → F) → (Λ → F) → submoduleInProof_3} (h : ∀ u, SplitRankLeTwoPow sd b (T u)) :
+    SplitRankLeTwoPow sd (b + card A) fun x => ∑ u, T u x := SplitRankLeTwoPow.algebraMapIff (by simp) h
 lemma cutOutInWeightGt_4 (r : A → Λ) (p : Bool) (hr : ∀ a, sd (r a) = p) (T : (A → F) → submoduleInProof_3) :
-    SplitRankLe sd 0 fun x => T fun a => x (r a) := .detLog p fun _ _ h => congrArg T (funext fun a => h _ (hr a))
+    SplitRankLeTwoPow sd 0 fun x => T fun a => x (r a) := .detLog p fun _ _ h => congrArg T (funext fun a => h _ (hr a))
 lemma cutOutInWeightGt_3 {A' : Type} (r : A → Λ) (r' : A' → Λ) (p : Bool) (hr : ∀ a, sd (r a) = p) (hr' : ∀ a, sd (r' a) = p)
-    (T : (A → F) → (A' → F) → submoduleInProof_3) : SplitRankLe sd 0 fun x => T (fun a => x (r a)) fun a => x (r' a) :=
+    (T : (A → F) → (A' → F) → submoduleInProof_3) : SplitRankLeTwoPow sd 0 fun x => T (fun a => x (r a)) fun a => x (r' a) :=
   .detLog p fun _ _ h => congrArg₂ T (funext fun a => h _ (hr a)) (funext fun a => h _ (hr' a))
 lemma cutOutInWeightGtR {A' A'' : Type} (r : A → Λ) (r' : A' → Λ) (r'' : A'' → Λ) (p : Bool) (hr : ∀ a, sd (r a) = p)
     (hr' : ∀ a, sd (r' a) = p) (rInProof_3 : ∀ a, sd (r'' a) = p) (T : (A → F) → (A' → F) → (A'' → F) → submoduleInProof_3) :
-    SplitRankLe sd 0 fun x => T (fun a => x (r a)) (fun a => x (r' a)) fun a => x (r'' a) :=
+    SplitRankLeTwoPow sd 0 fun x => T (fun a => x (r a)) (fun a => x (r' a)) fun a => x (r'' a) :=
   .detLog p fun _ _ h => congr (congrArg₂ T (funext fun a => h _ (hr a)) (funext fun a => h _ (hr' a)))
     (funext fun a => h _ (rInProof_3 a))
 lemma cutOutInWeightGt_2 [Fintype A] (r : A → Λ) (p : Bool) (hr : ∀ a, sd (r a) = p) {T : (A → F) → (Λ → F) → submoduleInProof_3}
-    (h : ∀ u, SplitRankLe sd 0 (T u)) : SplitRankLe sd (card A) fun x => T (fun a => x (r a)) x :=
+    (h : ∀ u, SplitRankLeTwoPow sd 0 (T u)) : SplitRankLeTwoPow sd (card A) fun x => T (fun a => x (r a)) x :=
   ((cutOutInWeightGtSum fun u => (cutOutInWeightGt_4 r p hr fun v => adjoinEqTop (u = v)).mul (h u)).mono (by simp)).congr fun x =>
     (sumIdentity_4 _ (T · x)).symm
 end

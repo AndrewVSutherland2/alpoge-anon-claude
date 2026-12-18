@@ -19,7 +19,7 @@ private theorem yEqZ_2 {L V : Type} [Field L] [AddCommGroup V] [Module L V] {M :
   have := Fintype.linearIndependent_iff.mp hβ (y - z) (by simp [sub_smul, Finset.sum_sub_distrib, h])
   exact funext fun j => sub_eq_zero.mp (this j)
 
-private theorem sizeMaxEqSum_2 (hG : ValuationCondition G) (hα : Nat.card α ≤ G^[i] b) (hm : m ≤ G^[i] b) {M : ℕ}
+private theorem sizeMaxEqSum_2 (hG : IsGrowthFunction G) (hα : Nat.card α ≤ G^[i] b) (hm : m ≤ G^[i] b) {M : ℕ}
     {β : Fin M → K} {T : (Fin m → α) → Fin M → F} (hT : ∀ τ j, ht (T τ j) ≤ J)
     (hTe : ∀ τ, ∏ l, e (τ l) = ∑ j, T τ j • β j) {w : K} (hw : SizeCondition_2 F J e m (G^[i] b) w) :
     ∃ y : Fin M → F, (∀ j, (sizeMax F J).size (y j) ≤ G^[i + 3] b) ∧ w = ∑ j, y j • β j := by
@@ -34,7 +34,7 @@ private theorem sizeMaxEqSum_2 (hG : ValuationCondition G) (hα : Nat.card α �
   · simp only [hTe, Finset.smul_sum, Finset.sum_smul, smul_smul]
     exact Finset.sum_comm
 
-theorem AbelianVarietyCondition.sizeMaxEqSum (hG : ValuationCondition G) (he : AbelianVarietyCondition F m e J) (hα : Nat.card α ≤ G^[i] b)
+theorem AbelianVarietyCondition.sizeMaxEqSum (hG : IsGrowthFunction G) (he : AbelianVarietyCondition F m e J) (hα : Nat.card α ≤ G^[i] b)
     (hm : m ≤ G^[i] b) {ι : Type*} [Fintype ι] (hι : Nat.card ι ≤ G^[i] b) {u : ι → K} {w : K}
     (hu : ∀ a, SizeCondition_2 F J e m (G^[i] b) (u a)) (hw : SizeCondition_2 F J e m (G^[i] b) w)
     (h : w ∈ Submodule.span F (Set.range u)) :

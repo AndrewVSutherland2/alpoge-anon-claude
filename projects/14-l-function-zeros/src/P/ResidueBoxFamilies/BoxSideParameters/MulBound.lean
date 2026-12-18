@@ -108,10 +108,10 @@ theorem expConditionGt_2 {cp η : ℝ} {m r : ℕ} {Λ : Type} {f : Λ → ℤ �
     have := α.1.2.isLt
     omega
   · simp only [shiftedProfile] at hNeInProof
-    have rEqZero : f α.1.1 k ≠ 0 := by
+    have argumentInProof_438 : f α.1.1 k ≠ 0 := by
       have := α.1.2.isLt
       omega
-    exact hP.2 _ _ rEqZero
+    exact hP.2 _ _ argumentInProof_438
 
 theorem mulBoundInProof_206 {cp η β : ℝ} {m : ℕ} {Λ : Type} {f : Λ → ℤ → ℕ} (hcp : 0 < cp) (hη : 0 < η)
     (hOneBound_22 : η ≤ 1 / 10000) (hβ : 0 < β) (hAddBound_15 : β ≤ 1 / 500) (hP : ExpCondition_14 cp m η f) :

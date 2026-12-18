@@ -153,14 +153,14 @@ theorem TotalDegreeSupportCondition.mul (hs : (finrank ℚ F : ℝ) ≤ s) (hp :
           rw [adicAbvAddLeMax_2, Finset.sum_product, coeffHeight, coeffHeight, Finset.mul_sum, Finset.mul_sum]
           simp only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul]
           simp [Finset.mul_sum]
-  have differentiableOnEqExp : (finrank ℚ F : ℝ) * Real.log t.card ≤ s * (C * C') :=
+  have argumentInProof_397 : (finrank ℚ F : ℝ) * Real.log t.card ≤ s * (C * C') :=
     mul_le_mul hs ((logBound_73 _).trans hN) (Real.log_natCast_nonneg _) hs0
   have hH : coeffHeight (p * q) ≤ ((C * C') ^ 2 + 2 * (C * C') : ℕ) * s := by
     have h1 := coeffHeightLeSupport t fun x => monomial (x.1 + x.2) (p.coeff x.1 * q.coeff x.2)
     rw [← mulEqSupport] at h1
     have h2 : (∑ x ∈ t, ((monomial (x.1 + x.2) (p.coeff x.1 * q.coeff x.2)).support.card : ℝ)) *
         (finrank ℚ F * Real.log t.card) ≤ (C * C') * (s * (C * C')) :=
-      mul_le_mul (hMonomialEqBy.trans hN) differentiableOnEqExp (mul_nonneg hw0 (Real.log_natCast_nonneg _)) (by positivity)
+      mul_le_mul (hMonomialEqBy.trans hN) argumentInProof_397 (mul_nonneg hw0 (Real.log_natCast_nonneg _)) (by positivity)
     have hp' : (q.support.card : ℝ) * coeffHeight p ≤ C' * (C * s) :=
       mul_le_mul (by exact_mod_cast hq2Impl) hp3 (coeffHeightNonneg p) (by positivity)
     have hq' : (p.support.card : ℝ) * coeffHeight q ≤ C * (C' * s) :=
@@ -190,10 +190,10 @@ theorem TotalDegreeSupportCondition.mprInProof {ι : Type} (hs : (finrank ℚ F 
   have hMonomialEqBy : ∑ j ∈ t, ((f j).support.card : ℝ) ≤ t.card * C := by exact_mod_cast hcs
   have hH : ∑ j ∈ t, coeffHeight (f j) ≤ t.card * (C * s) :=
     (Finset.sum_le_sum fun j hj => (h j hj).2.2).trans (by simp)
-  have differentiableOnEqExp : (finrank ℚ F : ℝ) * Real.log t.card ≤ s * t.card :=
+  have argumentInProof_397 : (finrank ℚ F : ℝ) * Real.log t.card ≤ s * t.card :=
     mul_le_mul hs (logBound_73 _) (Real.log_natCast_nonneg _) hs0
   have h2 : (∑ j ∈ t, ((f j).support.card : ℝ)) * (finrank ℚ F * Real.log t.card) ≤ (t.card * C) * (s * t.card) :=
-    mul_le_mul hMonomialEqBy differentiableOnEqExp (mul_nonneg hw0 (Real.log_natCast_nonneg _)) (by positivity)
+    mul_le_mul hMonomialEqBy argumentInProof_397 (mul_nonneg hw0 (Real.log_natCast_nonneg _)) (by positivity)
   have hsq : t.card ≤ 2 * (t.card + 1) ^ 2 := by nlinarith
   refine ⟨hdegImpl.trans (Nat.le_mul_of_pos_left _ (by positivity)), hcard.trans ?_, ?_⟩
   · exact Nat.mul_le_mul_right _ hsq
@@ -304,11 +304,11 @@ theorem TotalDegreeSupportCondition.wittVector_3 {r : ℕ} (hs : (finrank ℚ F 
   have hmonImpl : ∑ α ∈ p.support, coeffHeight (f α) ≤ coeffHeight p :=
     Finset.sum_le_sum fun α _ => coeffHeightLeLogHeight _ _
   have hMonomialEqBy : ∑ α ∈ p.support, ((f α).support.card : ℝ) ≤ C := by exact_mod_cast hcs.trans h2
-  have differentiableOnEqExp : (finrank ℚ F : ℝ) * Real.log p.support.card ≤ s * C :=
+  have argumentInProof_397 : (finrank ℚ F : ℝ) * Real.log p.support.card ≤ s * C :=
     mul_le_mul hs ((logBound_73 _).trans (by exact_mod_cast h2)) (Real.log_natCast_nonneg _) hs0
   have hm : (∑ α ∈ p.support, ((f α).support.card : ℝ)) * (finrank ℚ F * Real.log p.support.card) ≤
       C * (s * C) :=
-    mul_le_mul hMonomialEqBy differentiableOnEqExp (mul_nonneg hw0 (Real.log_natCast_nonneg _)) (Nat.cast_nonneg _)
+    mul_le_mul hMonomialEqBy argumentInProof_397 (mul_nonneg hw0 (Real.log_natCast_nonneg _)) (Nat.cast_nonneg _)
   refine ⟨(wittVectorLeTotalDegree p).trans (h1.trans (by nlinarith)), hcard.trans (by nlinarith), ?_⟩
   push_cast
   nlinarith

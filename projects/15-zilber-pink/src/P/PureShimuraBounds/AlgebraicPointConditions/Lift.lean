@@ -87,7 +87,7 @@ theorem aevalIffEval_4 (denIsIntegral : IsIntegralFactorialCondition) (detIdenti
   have D : ∀ {j}, Le j d d := Le.subInProof_2 le_rfl
   refine ⟨F, forall_eq.2 ⟨fun t ρ r1 r2 => (f1 t ρ r1 r2).trans (mul_le_mul (by
     exact_mod_cast (ToFiniteDimensionalCoeffRenameNeTheory.rBound_3 Bd (Le.mul (Le.lamInProof_2 (AckLeAckLtAckRightTheory.cardBound_8 (c.trans l2Impl) (g2.trans l2Impl))
-      (Le.pow (Le.add D Le.ackBound) (Le.add D Le.ackBound))) (Le.mul (Le.add D Le.ackBound) (Le.mul (Le.primrecGtFactorial D) D)))).trans
+      (Le.pow (Le.add D Le.of_le_65536) (Le.add D Le.of_le_65536))) (Le.mul (Le.add D Le.of_le_65536) (Le.mul (Le.factorial D) D)))).trans
       Nat.lt_two_pow_self.le) (pow_le_pow_right₀ r1 (ToFiniteDimensionalCoeffRenameNeTheory.rBound_3 Bd (Le.add D D))) (by positivity) (by positivity)), k, pairIdentity⟩, fun w => ?_⟩
   rw [f2, mul_eq_zero, or_iff_right (Nat.cast_ne_zero.2 d.factorial_ne_zero)]
 theorem matrixEqEval_2 (p1 : SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring) {r : ℕ} {𝒢 : Set (MvPolynomial (Fin 0 ⊕ κ) ℤ)} (h : MatrixAttributeFromColsData r 𝒢) (l : 2 ^ r ≤ R) :

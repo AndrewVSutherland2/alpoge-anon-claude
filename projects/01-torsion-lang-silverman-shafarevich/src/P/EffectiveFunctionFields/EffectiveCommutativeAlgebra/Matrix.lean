@@ -33,7 +33,7 @@ theorem leRflAddMem : LiftRegularCondition_3 := by
   have hg₀ : G (g + g * g) ≤ G' g := by
     have h0 : g ≤ G^[0] g := le_rfl
     have h1 : g ≤ G^[1] g := hG.up h0 (by norm_num)
-    have h2 : g + g * g ≤ G^[2] g := hG.add_memInProof h1 (hG.mulLeMax h0 h0)
+    have h2 : g + g * g ≤ G^[2] g := hG.add_le_iterate_succ h1 (hG.mul_le_iterate_succ h0 h0)
     exact hL.le (hG.powBoundInProof_4 h2) (by norm_num)
   have hμ : card μ ≤ g := by have := hA.1; omega
   have finsuppSingle_53 : MatrixDerivationCondition (g + g * g) (matrixInProof_811 A f) := by

@@ -14,7 +14,7 @@ theorem addLeExp_6 {F : Type} [Field F] [NumberField F] {j : ℕ}
     (hj : j ≤ Module.finrank ℚ F) : 2 * ((j : ℝ) + 1) ≤ Real.exp (2 * cfInProof_2 F) := by
   have hd1Impl : (1 : ℝ) ≤ Module.finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hjR : (j : ℝ) ≤ Module.finrank ℚ F := by exact_mod_cast hj
-  have differentiableOnEqExp := Real.log_nonneg hd1Impl
+  have argumentInProof_397 := Real.log_nonneg hd1Impl
   have hr := AllDegreesForm.valueNonneg_11 F
   have he1 : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
   have he2Impl : (4 : ℝ) ≤ Real.exp 2 := by

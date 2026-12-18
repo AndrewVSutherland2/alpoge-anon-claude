@@ -33,9 +33,9 @@ theorem polynomialInProof_4.evalGt_2 (h : polynomialInProof_4 (mvPolynomialInPro
   | neg _ h => rw [map_neg]; exact h.neg
   | add _ _ h k => rw [map_add]; exact (h.add k).mono
   | mul p q h k => rw [pderiv_mul]; exact (h.mul q.mono).add (.mul p.mono k)
-theorem sumIffAeval {j : ℕ} (h : n ≤ A j R) : 2 ^ 2 ^ (n + 5) ≤ A (j + 1) R := (N.factorialBound n).trans (ValInvImpTheory.addEqAck ▸ ack_mono_right 6 h)
+theorem two_pow_two_pow_le_A_succ {j : ℕ} (h : n ≤ A j R) : 2 ^ 2 ^ (n + 5) ≤ A (j + 1) R := (N.factorialBound n).trans (ValInvImpTheory.addEqAck ▸ ack_mono_right 6 h)
 theorem linearIndependentIff {j k : ℕ} (h : n ≤ A j R) (l : k ≤ 32 * 2 ^ n) : k ≤ A (j + 1) R ∧ 2 ^ k ≤ A (j + 1) R :=
-  have := (Nat.pow_le_pow_right two_pos (show k ≤ 2 ^ (n + 5) by rw [pow_add]; omega)).trans (sumIffAeval h)
+  have := (Nat.pow_le_pow_right two_pos (show k ≤ 2 ^ (n + 5) by rw [pow_add]; omega)).trans (two_pow_two_pow_le_A_succ h)
   ⟨k.lt_two_pow_self.le.trans this, this⟩
 variable (L : SubmoduleCompletionMvPolynomialData ζ F)
 include L

@@ -122,10 +122,10 @@ theorem existsNeZeroLeRfl_4 (hH : NeZeroMeasurableConditionCondition L) : ∃ ct
   have hSDivisibility : s₀ ∣ ω := by
     simp only [hs₀, hω, findInProof_4]
     exact dvd_mul_right _ _
-  have hValueNeZero_18 : ω ≠ 0 := by
+  have argumentInProof_431 : ω ≠ 0 := by
     simp only [hω, findInProof_4, findInProof_2]
     positivity
-  haveI : NeZero ω := ⟨hValueNeZero_18⟩
+  haveI : NeZero ω := ⟨argumentInProof_431⟩
   obtain ⟨W, hW⟩ := PiCongrLeftPiEquivPiSubtypeProdTheory.finsuppIdentity U ω
   have evalInProof_31 : IsUniformLocal (fun o γ => U.lv.hExpIdentityIdentity γ o) := PiCongrLeftPiEquivPiSubtypeProdTheory.letIInProof_12 U
   have hcnImpl := hNormLtOne c (by omega) w sc g σ κ iA tA S q J Θ X V Ps s hyp U

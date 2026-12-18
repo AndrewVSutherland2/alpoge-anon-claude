@@ -394,10 +394,10 @@ theorem matrixSubring_13 {RangeStepCondition_2 C : ℕ} (hg : SubringAdjoinCondi
     exact matrixInProof_382 ((hk1Impl.mul hMatrixIdentity_171 zero_le_one (by positivity)).mul hMatrixEqZeroLeOne (by positivity) (by positivity))
       (le_of_eq (by ring))
   · intro y hy hy1
-    have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
-    have hr1 : |((l : ℝ) ^ a)⁻¹| ≤ ((l : ℝ) ^ a)⁻¹ := le_of_eq (abs_of_pos (inv_pos.2 (pow_pos hAlgebraMapNeZero _)))
+    have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+    have hr1 : |((l : ℝ) ^ a)⁻¹| ≤ ((l : ℝ) ^ a)⁻¹ := le_of_eq (abs_of_pos (inv_pos.2 (pow_pos argumentInProof_405 _)))
     have hr2Impl : |((l : ℝ) ^ (a + C * β))⁻¹| ≤ ((l : ℝ) ^ a)⁻¹ := by
-      rw [abs_of_pos (inv_pos.2 (pow_pos hAlgebraMapNeZero _))]; exact inv_anti₀ (pow_pos hAlgebraMapNeZero _) (pow_le_pow_right₀ lBound_9 (by omega))
+      rw [abs_of_pos (inv_pos.2 (pow_pos argumentInProof_405 _))]; exact inv_anti₀ (pow_pos argumentInProof_405 _) (pow_le_pow_right₀ lBound_9 (by omega))
     have hw0 : ∀ u : MatrixMvPolynomialCondition n ℚ_[l], d.e₁ *ᵥ u ∈ lo L d.h' 0 := fun u =>
       yMembership_14 le_rfl (by rw [iffEndMemEigenspaceIff_4, mulVec_mulVec, mulEqZero_49 d, zero_mulVec]; simp)
     have hz0Impl : (1 - d.e₁) *ᵥ y ∈ lo L d.h' 0 := by

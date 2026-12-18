@@ -143,7 +143,7 @@ theorem HasDerivAtCondition.ht {z : ι → k} (h : HasDerivAtCondition X Z z I P
     ht z ≤ iteratedTower 12 X * (OptimalSubvarieties.ThetaGaloisOrbits.ht (z ∘ I) + 1) := by
   have t0 := ht0Impl (z ∘ I)
   obtain ⟨K, hK⟩ : ∃ K, K = (X + 1) ^ Fintype.card σ * (2 ^ X + 1 + X) := ⟨_, rfl⟩
-  have b : Fintype.card ι * (X + X * (2 * K)) ≤ iteratedTower 12 X := (show Le 12 X _ by rw [hK]; with_reducible_and_instances repeat' first | exact .subInProof_2 le_rfl | exact .subInProof_2 ‹_› | apply Le.add | apply Le.mul | apply Le.pow | exact .mvPolynomialOfNat (by omega)) hX
+  have b : Fintype.card ι * (X + X * (2 * K)) ≤ iteratedTower 12 X := (show Le 12 X _ by rw [hK]; with_reducible_and_instances repeat' first | exact .subInProof_2 le_rfl | exact .subInProof_2 ‹_› | apply Le.add | apply Le.mul | apply Le.pow | exact .of_le_65536' (by omega)) hX
   refine le_trans ?_ (mul_le_mul_of_nonneg_right (Nat.cast_le.2 b) (by linarith))
   rw [logIdentity_2, Nat.cast_mul, mul_assoc, ← nsmul_eq_mul]
   refine Finset.sum_le_card_nsmul _ _ _ fun j _ => ?_
@@ -179,9 +179,9 @@ theorem HasDerivAtCondition.ht {z : ι → k} (h : HasDerivAtCondition X Z z I P
 theorem mvPolynomialInProof_2.ht [Fintype γ] {z : ι → k} (h : mvPolynomialInProof_2 X Y z) (c : γ → ι) (h0 : ∀ v ∈ submoduleInProof_186 Y z, v ∘ c = 0 → v = 0) :
     ht z ≤ iteratedTower 16 X * (OptimalSubvarieties.ThetaGaloisOrbits.ht (z ∘ c) + 1) := by
   obtain ⟨ρ, n, J, I, P, Q, a, b, e⟩ := h.valuationConditionIff c
-  have one : 1 ≤ iteratedTower 40 Y := le_trans (by norm_num) (((h.factorialBound.mapDomainEqDegree 4).mono h.le).mapDomainEqDegree 40)
+  have one : 1 ≤ iteratedTower 40 Y := le_trans (by norm_num) (((h.factorialBound.iteratedTower 4).mono h.le).iteratedTower 40)
   have m := h.card.trans (SiegelOptimalBounds.xBound 4 X)
-  have := a.ht (h.factorialBound.mapDomainEqDegree 4) m ((Fintype.card_le_of_injective _ (injectiveInProof_55 a.ind one)).trans m)
+  have := a.ht (h.factorialBound.iteratedTower 4) m ((Fintype.card_le_of_injective _ (injectiveInProof_55 a.ind one)).trans m)
   obtain ⟨v, h1, h2⟩ := e (Sum.elim 1 0)
   rw [h0 v h1 (b.toPIdentity (submoduleMembership_36 (submoduleBound_17 h.le h1) c) (funext fun s => congrFun h2 (.inr s)))] at h2
   have em : IsEmpty (Fin ρ) := ⟨fun i => zero_ne_one (congrFun h2 (.inl i))⟩

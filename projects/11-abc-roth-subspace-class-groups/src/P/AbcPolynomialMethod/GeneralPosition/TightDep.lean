@@ -28,7 +28,7 @@ def wt {n : ℕ} (s t : FamElimInrDepNilData dep → ℝ≥0) : matrixInProof_2 
   if (q.2 : ℕ) = FamElimInrDepNilData.matrixDep q.1.1 then (if q.1.2 then t q.1.1 else s q.1.1) else 0
 
 open Classical in
-def subgroupEquivEval [Fintype ι] (T : Finset ι) : ℕ := (Finset.univ.filter fun β : FamElimInrDepNilData dep => FamElimInrDepNilData.submatrixIdentity β ∈ T).card
+def coordIndexCountOver [Fintype ι] (T : Finset ι) : ℕ := (Finset.univ.filter fun β : FamElimInrDepNilData dep => FamElimInrDepNilData.submatrixIdentity β ∈ T).card
 
 structure DepTightData (V : Type) where
   y : V
@@ -57,7 +57,7 @@ def integralIdentity (β : FamElimInrDepNilData dep) (α : ℝ) : DepTightData d
 def aevalEqRange (ω : ι → ℝ≥0) (γ : ℝ) : DepTightData dep V := ⟨0, 0, fun β => ω (FamElimInrDepNilData.submatrixIdentity β), γ * s.N⟩
 
 def isOpenMemTarget (z : V) (T : Finset ι) (θ : ℝ) : DepTightData dep V :=
-  ⟨z, fun β => if FamElimInrDepNilData.submatrixIdentity β ∈ T then 1 else 0, 0, subgroupEquivEval dep T * s.A - θ * s.N⟩
+  ⟨z, fun β => if FamElimInrDepNilData.submatrixIdentity β ∈ T then 1 else 0, 0, coordIndexCountOver dep T * s.A - θ * s.N⟩
 
 def depInProof_7 (β : FamElimInrDepNilData dep) : submoduleInProof_6 (DepTightData dep V) := .atom (integralIdentity dep β s.A) ⊓ .atom ⟨0, 0, Pi.single β 1, 0⟩
 

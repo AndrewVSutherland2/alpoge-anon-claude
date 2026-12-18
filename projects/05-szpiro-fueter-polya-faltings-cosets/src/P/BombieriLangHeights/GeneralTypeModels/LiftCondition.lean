@@ -12,7 +12,7 @@ open MvPolynomial NumberField Module Arithmetic.V.EffectiveForm AbcStatement Map
 
 private theorem exceptionalLeFinrank_2 {k K : Type} [Field k] [NumberField k] [Field K]
     [CharZero K] [Algebra k K] (hVolumeBound : NumberFieldCharZeroCondition_2) (hS : NumberFieldCharZeroCondition_8)
-    (hR : CharZeroSubalgebraCondition) (flatAlgebraMap : SubalgebraPrimeSpectrumCondition) {G : ℕ → ℕ} (hG : ValuationCondition G)
+    (hR : CharZeroSubalgebraCondition) (flatAlgebraMap : SubalgebraPrimeSpectrumCondition) {G : ℕ → ℕ} (hG : IsGrowthFunction G)
     (hLogLeZ : SizeCalculus.ModelCondition G) (hclosedInProof_4 : CharZeroCardCondition_3 G) (hBoundaryEqCanonicalHeights : ExplicitHeights.RegularCondition G) {ι : Type}
     [Fintype ι] (w : ι → K) (hgen : gen w = ⊤) {n m g : ℕ} (T : Fin n → ι)
     (ht : AlgebraicIndependent ℚ fun l => w (T l))

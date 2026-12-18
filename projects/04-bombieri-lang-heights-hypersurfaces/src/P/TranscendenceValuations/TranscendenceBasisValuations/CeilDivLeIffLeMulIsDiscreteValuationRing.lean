@@ -144,10 +144,10 @@ theorem rangeEqIdeal (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : Bo
   · obtain ⟨e, π, π₀, e0, u, u₀, he⟩ := ex O d
     have l : max 1 (sInf (E (O.comap (algebraMap K N)))) ≤ e := max_le e0 (Nat.sInf_le ⟨e0, O, π, π₀, rfl, d, u, u₀, he⟩)
     have a := h _ (comapAlgebraMap d) π₀ u₀
-    have valueNeZero_2 : 0 < max 1 (sInf (E (O.comap (algebraMap K N)))) := lt_max_of_lt_left one_pos
+    have argumentInProof_443 : 0 < max 1 (sInf (E (O.comap (algebraMap K N)))) := lt_max_of_lt_left one_pos
     beta_reduce at a
-    generalize max 1 (sInf (E (O.comap (algebraMap K N)))) = μ at l a valueNeZero_2
-    obtain ⟨r, hr⟩ := Nat.exists_eq_add_of_le (Nat.sub_le_sub_left ((ceilDiv_le_iff_le_mul e0).2 (((ceilDiv_le_iff_le_mul valueNeZero_2).1 le_rfl).trans (Nat.mul_le_mul_right (m ⌈/⌉ μ) l))) m)
+    generalize max 1 (sInf (E (O.comap (algebraMap K N)))) = μ at l a argumentInProof_443
+    obtain ⟨r, hr⟩ := Nat.exists_eq_add_of_le (Nat.sub_le_sub_left ((ceilDiv_le_iff_le_mul e0).2 (((ceilDiv_le_iff_le_mul argumentInProof_443).1 le_rfl).trans (Nat.mul_le_mul_right (m ⌈/⌉ μ) l))) m)
     refine (lc rfl d u u₀ e0 he).2 ?_
     rw [hr, pow_add, ← mul_assoc, mul_comm]
     exact a.smul (mul_le_of_le_one_left' (by rw [map_pow]; exact pow_le_one' u₀.2.1.le r))

@@ -50,7 +50,7 @@ theorem icoEqTop {ε : ℝ} (hε : 0 < ε) : ∃ j₀ realInProof_75, ∀ j ≥ 
     finsuppEqAdd := hF.finsuppEqAdd.trans (by linarith) }, rfl, fun Z hZImpl => ?_, fun Y hY => ?_,
     fun N φ hφ n n' hn hk => ?_⟩
   · simpa using hF.aIdentity hZImpl
-  · linarith [hF.existsArithmeticAbelianHeights hY, le_mul_of_one_le_right hε.le
+  · linarith [hF.radius_sq_le_of_isBalancedAt hY, le_mul_of_one_le_right hε.le
       (one_le_pow₀ (le_add_of_nonneg_right (valueNonneg _)) : 1 ≤ (1 + radius (Y.f 0 ⊞₂ X.h 0)) ^ 2)]
   · simpa using appCone_5 X j θ ϱ φ (hφ Unit) hn hk
 

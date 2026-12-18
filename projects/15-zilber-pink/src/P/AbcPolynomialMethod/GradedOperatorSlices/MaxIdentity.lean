@@ -28,7 +28,7 @@ private theorem subIdentity_214 (hE : MeasurableSet E) : 1 - X.e E = X.e Eᶜ :=
 theorem subEqCell (hE : MeasurableSet E) : integrableGtNorm (1 - X.e E) = X.C.cell Eᶜ := by
   rw [X.subIdentity_214 hE, X.cellIdentity_16 hE.compl]
 
-theorem commuteInProof_16 (hE : MeasurableSet E) {φ : mvPolynomialMatrix Ω} (h : Stab φ (X.C.cell E))
+theorem commuteInProof_16 (hE : MeasurableSet E) {φ : systemEndAlgebra Ω} (h : Stab φ (X.C.cell E))
     (h' : Stab φ (X.C.cell Eᶜ)) :
     Commute φ (X.e E) :=
   commuteInProof_8 (X.mulIdentity_393 hE) (by rwa [X.cellIdentity_16 hE]) (by rwa [X.subEqCell hE])
@@ -61,14 +61,14 @@ theorem funPropMemGt (β : B) : SubMeasurableMemCellData X.C fun ω => (ω β).1
   exact ((memLp_id_gaussianReal 2).comp_measurePreserving measurePreserving_fst)
     |>.comp_measurePreserving (measurePreserving_eval _ β)
 
-theorem maxIdentity_11 {N : B → MatrixZModCondition Ω} (up : ∀ β a, X.C.cell {ω | a ≤ (ω β).1} = (N β).up.step a)
-    (totalDegreeIffEval : ∀ β a, X.C.cell {ω | a ≤ -(ω β).1} = (N β).totalDegreeIffEval.step a) (D : ℕ) (k : B → ℤ) :
+theorem maxIdentity_11 {N : B → OppositeFiltrationPair Ω} (up : ∀ β a, X.C.cell {ω | a ≤ (ω β).1} = (N β).up.step a)
+    (totalDegreeIffEval : ∀ β a, X.C.cell {ω | a ≤ -(ω β).1} = (N β).down.step a) (D : ℕ) (k : B → ℤ) :
     X.e (maxIdentity (p := p) D k) = univToList fun β => (N β).degreeOfEqMinpoly p D (k β) := by
   have hf : Measurable (coeffFinsuppMeasurableId p D) := (measurable_id.mul_const _).floor
   have hF : ∀ β, MeasurableSet {ω : subringInProof B | coeffFinsuppMeasurableId p D (ω β).1 = k β} :=
     fun β => (hf.comp (measurable_pi_apply β).fst) (measurableSet_singleton _)
   have pr : ∀ β, (N β).degreeOfEqMinpoly p D (k β) = X.e {ω | coeffFinsuppMeasurableId p D (ω β).1 = k β} := fun β => by
-    rw [← nIdentity_8 (X.funPropMemGt β) (up β) (totalDegreeIffEval β), MatrixZModCondition.degreeOfEqMinpoly,
+    rw [← nIdentity_8 (X.funPropMemGt β) (up β) (totalDegreeIffEval β), OppositeFiltrationPair.degreeOfEqMinpoly,
       mapCellEq _ (.indicatorInProof (measurableSet_eq_fun hf measurable_const)), X.indicatorIdentity_25 (hF β)]
     rfl
   simp only [univToList, pr, ← X.prodIdentity_57 hF]

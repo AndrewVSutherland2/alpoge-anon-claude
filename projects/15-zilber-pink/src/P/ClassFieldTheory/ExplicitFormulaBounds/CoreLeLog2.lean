@@ -35,9 +35,9 @@ theorem coreLeLog_4 (x y : ℝ) (hx : 2 ≤ x) (hxy : x ≤ y) :
       _ = x - y := by field_simp
   have hl2Impl : Real.log 2 ≤ Real.log x := Real.log_le_log (by norm_num) hx
   have hLogEqLogNonneg : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have argumentInProof_405 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hd : 0 ≤ y - x := sub_nonneg.2 hxy
-  have m1 : 0 ≤ (y - x) * Real.log 2 := mul_nonneg hd hAlgebraMapNeZero
+  have m1 : 0 ≤ (y - x) * Real.log 2 := mul_nonneg hd argumentInProof_405
   have prodEqMul : 0 ≤ (y - x) * (Real.log x + 1 - 2 * Real.log 2) := mul_nonneg hd (by linarith)
   rw [abs_of_nonneg]
   · nlinarith

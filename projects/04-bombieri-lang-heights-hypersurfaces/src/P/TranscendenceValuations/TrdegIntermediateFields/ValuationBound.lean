@@ -145,7 +145,7 @@ theorem valuationBound_36 (vEqZero : MatrixIsHomogeneousCondition) (uniformBound
   have subalgebraInProof_4 : ∀ j ≠ i, E i (u j) = 0 := fun j n => by simpa [n, n.symm] using submoduleZMod.dual i j
   have sp : ∀ a ∈ O, ∃ b ∈ O, δ a - δ π * b ∈ O := fun y m => ⟨E i y, mvPolynomialIff _ (E1Impl ▸ one_mem O) (fun j n => subalgebraInProof_4 j n ▸ zero_mem O) y m,
     mvPolynomialIff (δ - δ π • E i) (by simp [E1Impl, O.zero_mem]) (fun j n => by simpa [subalgebraInProof_4 j n] using injectiveIdentity j n) y m⟩
-  have logLeNatAbs : ∀ (w : K) (e : ℕ), w ≠ 0 → δ (w * π ^ e) / (w * π ^ e) = δ w / w + e * (δ π / π) := fun w e finsuppStrictBound => by
+  have logLeNatAbs : ∀ (w : K) (e : ℕ), w ≠ 0 → δ (w * π ^ e) / (w * π ^ e) = δ w / w + e * (δ π / π) := fun w e argumentInProof_399 => by
     have := un.1
     rcases e with _ | e
     · simp
@@ -159,7 +159,7 @@ theorem valuationBound_36 (vEqZero : MatrixIsHomogeneousCondition) (uniformBound
     fun β b0Impl b1Impl hb c => ?_⟩
   · simpa only [Algebra.adjoin_eq] using IntermediateField.mem_adjoin_iff_div.1 (top.ge (show π ∈ (⊤ : IntermediateField k K) from trivial))
   obtain ⟨e, w, w1Impl, rfl⟩ := fac β ((O.valuation_le_one_iff _).1 b1Impl.le) b0Impl
-  obtain ⟨finsuppStrictBound, hOMembership_4, wi⟩ := rangeIdentity_18 w1Impl
+  obtain ⟨argumentInProof_399, hOMembership_4, wi⟩ := rangeIdentity_18 w1Impl
   have e0 : e ≠ 0 := by
     rintro rfl
     simp [w1Impl] at b1Impl
@@ -171,7 +171,7 @@ theorem valuationBound_36 (vEqZero : MatrixIsHomogeneousCondition) (uniformBound
   have valuationSubringInProof_12 : δ π / π ∈ O := by
     have := un.1
     have t0 := (rangeIdentity_18 t).1
-    rw [logLeNatAbs w e finsuppStrictBound] at hb
+    rw [logLeNatAbs w e argumentInProof_399] at hb
     convert mul_mem (sub_mem hb (mul_mem q wi)) (rangeIdentity_18 t).2.2 using 1
     rw [eq_mul_inv_iff_mul_eq₀ t0]
     field_simp

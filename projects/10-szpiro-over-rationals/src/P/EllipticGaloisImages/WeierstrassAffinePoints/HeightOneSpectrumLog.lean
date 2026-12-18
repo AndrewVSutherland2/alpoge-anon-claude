@@ -49,7 +49,7 @@ private lemma oneLtValuation_13 (v : HeightOneSpectrum (𝓞 F)) (W : Weierstras
   have hdivImpl : DivAt v (C • W).Δ 1 := by
     by_contra hnd
     exact hminImpl (Nat.sInf_eq_zero.2 (Or.inl ⟨C • W, ⟨⟨C, rfl⟩, hint⟩, by simpa using hnd⟩))
-  have hValueNeZero_15 : (C • W).Δ ≠ 0 := by
+  have argumentInProof_429 : (C • W).Δ ≠ 0 := by
     rw [variableChange_Δ]
     exact mul_ne_zero (by simp) hΔ
   have hj : jInv W = (C • W).c₄ ^ 3 / (C • W).Δ := by
@@ -57,7 +57,7 @@ private lemma oneLtValuation_13 (v : HeightOneSpectrum (𝓞 F)) (W : Weierstras
     field_simp
   have hc : 1 ≤ v.valuation F (C • W).c₄ :=
     oneLeX_2 (by simpa [DivAt] using hc₄)
-  rw [hj, map_div₀, map_pow, lt_div_iff₀ ((Valuation.pos_iff _).2 hValueNeZero_15), one_mul]
+  rw [hj, map_div₀, map_pow, lt_div_iff₀ ((Valuation.pos_iff _).2 argumentInProof_429), one_mul]
   calc v.valuation F (C • W).Δ ≤ WithZero.exp (-1) := by simpa [DivAt] using hdivImpl
     _ < 1 := by simp
     _ ≤ v.valuation F (C • W).c₄ ^ 3 := one_le_pow₀ hc

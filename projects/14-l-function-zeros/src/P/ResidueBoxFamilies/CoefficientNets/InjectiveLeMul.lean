@@ -18,7 +18,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 theorem injectiveLeMul_2 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C → c₁ ≤ c →
     ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {ε Θ : ℝ} {κ m k N submoduleInProof_18 q' : ℕ} [NeZero N] [NeZero submoduleInProof_18] [NeZero q']
-      {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {matrixInProof_962 : Finset (matrixInProof_2 κ k → ℤ)} {ϖ : ℝ≥0} {R i₀ kl hMap : ℕ} {δ : ℝ},
+      {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {matrixInProof_962 : Finset (matrixInProof_2 κ k → ℤ)} {ϖ : ℝ≥0} {R i₀ kl argumentInProof_413 : ℕ} {δ : ℝ},
     ParWidthFactorialBoundTestData c sc g → ResidueFamilyEstimates.TendstoNhdsCondition sc → 0 < ε → κ = ⌈ε⁻¹ ^ 2⌉₊ → (m : ℝ) ≤ Θ → (κ : ℝ) ≤ Θ → 100 ≤ Θ →
     (C : ℝ) ≤ Θ → Θ ^ c ≤ sc.T → (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → (ϖ : ℝ) * Θ ^ C ≤ R →
     (R : ℝ) ≤ ϖ * sc.T → Function.Injective (matrixInProof_47 𝓔 N) →
@@ -28,7 +28,7 @@ theorem injectiveLeMul_2 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C → c�
     (submoduleInProof_18 : ℝ) * (C : ℝ) ^ k * ((κ : ℝ) * k) ^ C * sc.T ^ 4 ≤ N → (q' : ℝ) * sc.T ^ c ≤ submoduleInProof_18 →
     FamilyOperations.distLeAdd (mulNotMemNonunits (w := w) 𝓔 N ϖ R) (Θ ^ C) (100 * m) (ResidueFamilyEstimates.oneInProof sc 7) →
     FamilyOperations.CondSuccCondition (MvPolynomialIsHomogeneousCondition (w := w) matrixInProof_962 submoduleInProof_18 ϖ R) (FamilyOperations.distDistBound (5 * k : ℝ≥0) id (mulNotMemNonunits matrixInProof_962 submoduleInProof_18 ϖ R)) (ResidueFamilyEstimates.oneInProof sc 6) → 0 ≤ δ →
-    ∀ ζ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl hMap β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ β)) →
+    ∀ ζ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl argumentInProof_413 β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ β)) →
     Le (zMod_15 (𝓔 := matrixInProof_962) (N₁ := q')) (mulNotMemNonunits (w := w) matrixInProof_962 submoduleInProof_18 ϖ R)
       (FamImpl.smul (5 * k : ℝ≥0) (FamImpl.pi fun β => (ζ β).toFamImpl)) δ →
     Le (matrixZMod_8 (k := k) 𝓔 N (N₁ := q')) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
@@ -36,7 +36,7 @@ theorem injectiveLeMul_2 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C → c�
       (C₁ * (δ + (m + 1) * ResidueFamilyEstimates.oneInProof sc 7)) := by
   obtain ⟨Co, honeImpl⟩ := CoefficientNets.existsSubmoduleNeZero
   refine ⟨3 * Co + 108, 12, ?_⟩
-  intro C c hC hc w sc g ε Θ κ m k N submoduleInProof_18 q' _ _ _ 𝓔 matrixInProof_962 ϖ R i₀ kl hMap δ invLeInv hByIdentity hε hκ hMBound_6 hLe_51 hΘ realInProof_72 hPowLeT hϖ
+  intro C c hC hc w sc g ε Θ κ m k N submoduleInProof_18 q' _ _ _ 𝓔 matrixInProof_962 ϖ R i₀ kl argumentInProof_413 δ invLeInv hByIdentity hε hκ hMBound_6 hLe_51 hΘ realInProof_72 hPowLeT hϖ
     hRpowNonneg hTBound_8 hinj hbdImpl hLogBound_38 hPowIdentity_204 hPowBound_3 hk1Impl injRingHom injectiveMatrix_36 hNeInProof hqInProof_4 integerInProof_15 hq' hmodImpl valuationAlgebraMap_5 hδ ζ hζ hle
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -237,7 +237,7 @@ theorem injectiveLeMul_2 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C → c�
   have hτ1 : τ ≤ 1 := hPowEqBy_495.trans (inv_le_one_of_one_le₀ (one_le_pow₀ coefficientNormInProof))
   have hNNRealIdentity_11 : 0 < ϖ := NNReal.coe_pos.mp hValueNeZero_16
   have key := honeImpl (w := w) (sc := sc) (g := g) (κ := κ) (m := m) (k := k) (N := N) (submoduleInProof_18 := submoduleInProof_18) (N₁ := q')
-    (𝓔 := 𝓔) (matrixInProof_962 := matrixInProof_962) (ϖ := ϖ) (R := R) (R₀ := ⌈(ϖ : ℝ) * Θ ^ 8⌉₊) (i₀ := i₀) (kl := kl) (hMap := hMap)
+    (𝓔 := 𝓔) (matrixInProof_962 := matrixInProof_962) (ϖ := ϖ) (R := R) (R₀ := ⌈(ϖ : ℝ) * Θ ^ 8⌉₊) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413)
     (δ := δ) (δ' := ResidueFamilyEstimates.oneInProof sc 7) (o := ResidueFamilyEstimates.oneInProof sc 6) (e := ResidueFamilyEstimates.oneInProof sc 7) (S := Θ ^ C) (τ := τ)
     hByIdentity injRingHom hNNRealIdentity_11 hmarkedImpl hMatrixZModEqZMod hinj injectiveMatrix_36 hNeInProof hCoeffConditionEqBy hCardEqBy_81 hCoeffConditionEqBy_8 hMonoIdentity_14 hδ hMonoIdentity_14 hCardEqBy hmodImpl inlInProof_57 hτ1 hAlgebraMapMemIdentity hCoeffConditionEqBy_3 valuationAlgebraMap_5 ζ hζ hle
   refine FamilyOperations.actInProof key ?_

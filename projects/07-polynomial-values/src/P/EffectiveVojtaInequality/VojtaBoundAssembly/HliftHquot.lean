@@ -53,9 +53,9 @@ theorem hliftHquot : RootHeightLeParamHeight := by
   have hx' := (BoundedDegreeImpl.logHeightLeTotalWeight hc oneLeExpExp).trans
     (add_le_add ((BoundedDegreeImpl.heightBound_2 _).trans hsum) le_rfl)
   have hK : ((g + 1) * G g + 1 : ℝ) ≤ G' g := by exact_mod_cast addBound_713 hG g
-  have differentiableOnEqExp : Real.log 2 ≤ 1 + S := by linarith [Real.log_two_lt_d9]
+  have argumentInProof_397 : Real.log 2 ≤ 1 + S := by linarith [Real.log_two_lt_d9]
   rw [ht, div_le_iff₀ hd]
   nlinarith [mul_le_mul_of_nonneg_right hK (mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + S) hd.le),
-    mul_le_mul_of_nonneg_left differentiableOnEqExp hd.le]
+    mul_le_mul_of_nonneg_left argumentInProof_397 hd.le]
 
 end Arithmetic.V.EffectiveForm.PairHeightBounds

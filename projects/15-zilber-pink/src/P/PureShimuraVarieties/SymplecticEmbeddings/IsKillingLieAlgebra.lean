@@ -50,7 +50,7 @@ def subalgebraInProof (a : MatrixMvPolynomialCondition n K) : Prop := ∀ i, a i
 def DiagonalMvPolynomialCondition {ι : Type} (A : Matrix ι ι K) : Prop := ∀ i j, A i j ∈ O
 def CommuteIsHomogeneousCondition (a : MatrixMvPolynomialCondition n K) (V : subringInProof_5 n K) : Prop := ∀ b ∈ V, colIdentity L K a b = 0
 def SubColIdentityCondition (V : subringInProof_5 n K) : Prop := Sub L V ∧ ∀ I ≤ V, (∀ a ∈ V, ∀ b ∈ I, colIdentity L K a b ∈ I) → (∀ a ∈ I, CommuteIsHomogeneousCondition L a I) → I = ⊥
-def submonoidInProof_5 (β : K) (V : subringInProof_5 n K) : Prop := ∀ x ∈ V, (∀ a ∈ V, subalgebraInProof O a → x ⬝ᵥ isKillingDistinct L K *ᵥ a ∈ O) → subalgebraInProof O (β • x)
+def submonoidInProof_5 (β : K) (V : subringInProof_5 n K) : Prop := ∀ x ∈ V, (∀ a ∈ V, subalgebraInProof O a → x ⬝ᵥ killingMatrix L K *ᵥ a ∈ O) → subalgebraInProof O (β • x)
 def DimFinrankCondition (β : K) (Z 𝔰 : subringInProof_5 n K) (e : Fin n → FlipCondition n K) : Prop := CompleteOrthogonalIdempotents e ∧ (∀ χ, DiagonalMvPolynomialCondition O (β • e χ)) ∧
   ∃ 𝔱 ≤ 𝔰, (∀ x ∈ 𝔰, CommuteIsHomogeneousCondition L x 𝔱 → x ∈ 𝔱) ∧ ∀ s ∈ 𝔱 ⊔ Z, ad L K s ∈ Submodule.span K (Set.range e)
 structure SubringIntSubmoduleIsKillingData (c : ℕ) (Z 𝔢 U 𝔰 : subringInProof_5 n K) : Prop where
@@ -61,10 +61,10 @@ structure SubringIntSubmoduleIsKillingData (c : ℕ) (Z 𝔢 U 𝔰 : subringInP
 end
 def CharZeroIsAlgClosedCondition_99 (P : ∀ (K : Type) [Field K], ValuationSubring K → Prop) : Prop :=
   ∀ (K : Type) [Field K] [CharZero K] [IsAlgClosed K] (O : ValuationSubring K), P K O
-def SubMembershipValuationCondition : Prop := ∀ n (L : LieLattice n), (pts L).Nonempty → CharZeroIsAlgClosedCondition_99 fun K _ O => (∀ q : ℚ, (q : K) ∈ O) → ∀ Z U 𝔰 : subringInProof_5 n K,
+def SubMembershipValuationCondition : Prop := ∀ n (L : LieLattice n), (periodPoints L).Nonempty → CharZeroIsAlgClosedCondition_99 fun K _ O => (∀ q : ℚ, (q : K) ∈ O) → ∀ Z U 𝔰 : subringInProof_5 n K,
   SubColIdentityCondition L 𝔰 → submonoidInProof_5 L O 1 𝔰 → SubColIdentityCondition L U → 𝔰 ≤ U → (∀ a ∈ Z, CommuteIsHomogeneousCondition L a (Z ⊔ U)) →
   Z ≤ Submodule.span K {z ∈ Z | subalgebraInProof O z ∧ ∃ c, Zd c (ad L K z)} → (∀ a, CommuteIsHomogeneousCondition L a (Z ⊔ 𝔰) → CommuteIsHomogeneousCondition L a U) → submonoidInProof_5 L O 1 U
-def IsCompactSpanBoundCondition : Prop := ∀ n (L : LieLattice n) (ι : Type) [Fintype ι] [DecidableEq ι] (c₀ : ℕ), (pts L).Nonempty → ∃ c : ℕ,
+def IsCompactSpanBoundCondition : Prop := ∀ n (L : LieLattice n) (ι : Type) [Fintype ι] [DecidableEq ι] (c₀ : ℕ), (periodPoints L).Nonempty → ∃ c : ℕ,
   CharZeroIsAlgClosedCondition_99 fun K _ O => ∀ β ∈ O, ∀ (Z 𝔢 U 𝔰 : subringInProof_5 n K) e (ρ : MatrixMvPolynomialCondition n K →ₗ[K] Matrix ι ι K) (Γ : Subgroup (GL (Fin n) K × GL ι K)),
   SubringIntSubmoduleIsKillingData L c₀ Z 𝔢 U 𝔰 → DimFinrankCondition L O β Z 𝔰 e → submonoidInProof_5 L O β 𝔢 → Set.InjOn ρ U →
   (∀ x ∈ U, (∀ x' ∈ U, ρ (colIdentity L K x x') = ⁅ρ x, ρ x'⁆) ∧ (subalgebraInProof O x → DiagonalMvPolynomialCondition O (β • ρ x)) ∧

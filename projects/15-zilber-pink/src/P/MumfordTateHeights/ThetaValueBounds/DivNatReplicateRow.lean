@@ -13,18 +13,18 @@ def MulIdentityMvPolynomialCondition (j R : ℕ) (f : ℕ → ℕ) : Prop := ∃
 namespace MulIdentityMvPolynomialCondition
 variable {j k R a : ℕ} {f h : ℕ → ℕ}
 theorem const (x : Le j R a) : MulIdentityMvPolynomialCondition j R fun _ => a := ⟨a, x, MonoPowLePowRightCondition.const a⟩
-theorem idImpl : MulIdentityMvPolynomialCondition j R fun x => x := ⟨1, Le.ackBound, MonoPowLePowRightCondition.idImpl⟩
+theorem idImpl : MulIdentityMvPolynomialCondition j R fun x => x := ⟨1, Le.of_le_65536, MonoPowLePowRightCondition.idImpl⟩
 theorem mul (x : MulIdentityMvPolynomialCondition j R f) (y : MulIdentityMvPolynomialCondition j R h) : MulIdentityMvPolynomialCondition (j + 1) R fun N => f N * h N :=
   let ⟨_, a, b⟩ := x; let ⟨_, c, d⟩ := y; ⟨_, a.add c, b.mul d⟩
 theorem add (x : MulIdentityMvPolynomialCondition j R f) (y : MulIdentityMvPolynomialCondition j R h) : MulIdentityMvPolynomialCondition (j + 2) R fun N => f N + h N :=
-  let ⟨_, a, b⟩ := x; let ⟨_, c, d⟩ := y; ⟨_, (a.add c).add Le.ackBound, b.add d⟩
+  let ⟨_, a, b⟩ := x; let ⟨_, c, d⟩ := y; ⟨_, (a.add c).add Le.of_le_65536, b.add d⟩
 theorem pow (x : MulIdentityMvPolynomialCondition j R f) (y : Le j R a) : MulIdentityMvPolynomialCondition (j + 1) R fun N => f N ^ a :=
   let ⟨_, b, c⟩ := x; ⟨_, b.mul y, c.pow a⟩
 theorem matrixAckMembership (hR : IsLarge R) (x : MulIdentityMvPolynomialCondition 99 (E k R) f) : ∃ c, c ≤ E (k + 1) R ∧ ∀ N, f N ≤ (N + 2) ^ c :=
   let ⟨c, a, b⟩ := x; ⟨c, polynomialIdentity_2 hR a, b⟩
 theorem isNonarchimedeanIff (hR : IsLarge R) (x : MulIdentityMvPolynomialCondition 98 (E k R) f) : ∃ c, c ≤ E (k + 1) R ∧ ∀ X : ℝ, 0 ≤ X → (f ⌈X⌉₊ : ℝ) ≤ (X + 2) ^ c := by
   obtain ⟨c, a, h⟩ := x
-  refine ⟨2 * c, polynomialIdentity_2 hR (Le.mul Le.ackBound a), fun X xNeZeroIsHomogeneousXNotMem => (show _ ≤ ((⌈X⌉₊ : ℝ) + 2) ^ c by exact_mod_cast h _).trans ?_⟩
+  refine ⟨2 * c, polynomialIdentity_2 hR (Le.mul Le.of_le_65536 a), fun X xNeZeroIsHomogeneousXNotMem => (show _ ≤ ((⌈X⌉₊ : ℝ) + 2) ^ c by exact_mod_cast h _).trans ?_⟩
   rw [pow_mul]
   exact pow_le_pow_left₀ (by positivity) (by nlinarith [Nat.ceil_lt_add_one xNeZeroIsHomogeneousXNotMem]) c
 end MulIdentityMvPolynomialCondition

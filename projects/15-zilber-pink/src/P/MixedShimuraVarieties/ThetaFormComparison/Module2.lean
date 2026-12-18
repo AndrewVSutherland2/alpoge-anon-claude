@@ -108,7 +108,7 @@ theorem valuationBound_44 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCan
     exact SiegelOptimalBounds.integralBoundEqMin b (.add (.mul (.add (.subInProof_2 matrixGeneralLinearGroup_2) (.subInProof_2 matrixGeneralLinearGroup_2)) (.add (.subInProof_2 matrixGeneralLinearGroup_2) (.subInProof_2 matrixGeneralLinearGroup_2))) (.subInProof_2 valuationSubringInProof_125))⟩
   have hMvPolynomialAeval : ∀ ν, SymplecticEmbedding.N.TotalDegreeCondition ν (E 1 R) (Φ e) := fun ν => .mvPolynomialIffEval (fun p k => VecInjInvEqSymplecticInvTheory.castHomToIntAlgHom denIsIntegral (subalgebraInProof_270 k) ν p.1 p.2) (VecInjInvEqSymplecticInvTheory.castHomToIntAlgHom denIsIntegral sα ν)
   obtain ⟨C, hC, intermediateFieldSubmatrix⟩ := (hMvPolynomialAeval 0).cardEqA
-  have hd : (E 1 (E 1 R)).factorial ≤ E 2 (E 1 R) := SiegelOptimalBounds.polynomialIdentity_2 factorialBoundIdentity.1 (Le.primrecGtFactorial (.subInProof_2 le_rfl))
+  have hd : (E 1 (E 1 R)).factorial ≤ E 2 (E 1 R) := SiegelOptimalBounds.polynomialIdentity_2 factorialBoundIdentity.1 (Le.factorial (.subInProof_2 le_rfl))
   have d0 := (E 1 (E 1 R)).factorial_pos
   have hSubalgebraEqDen : subalgebraInProof ((E 1 (E 1 R)).factorial : ℚ)⁻¹ (Φ e) := fun p k => den (hMvPolynomialAeval 1 p k)
   have iC : subalgebraInProof ((E 1 (E 1 R)).factorial : ℚ)⁻¹ C := fun p k => den (intermediateFieldSubmatrix p k)

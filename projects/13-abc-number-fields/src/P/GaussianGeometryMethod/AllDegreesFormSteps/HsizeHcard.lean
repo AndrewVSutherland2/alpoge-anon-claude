@@ -101,13 +101,13 @@ private theorem mulGt_69 (basic : BaseLiftCondition) (basicInProof_2 : MatrixCon
 
 private theorem mulGt_47 (basic : BaseLiftCondition) (basicInProof_2 : MatrixConditionCondition_2) (hU : L.FieldIdentitySubmatrixCondition)
     (hB : L.Base (3 * L.x)) (hN : 1 ≤ L.N) (m : ℕ) (hm : m ≤ n) (δ : A.idealMvPowerSeries) (hδ : δ ≠ 0)
-    (differentiableOnEqExp : normFinrank δ ≤ L.J) :
+    (argumentInProof_397 : normFinrank δ ≤ L.J) :
     L.CosSinDistCondition (fun _ : Unit => 3 * L.x) (fun _ _ : Unit => δ) (fun _ => m) 0 2 := by
   have h := mulGt_69 basic basicInProof_2 hU hB m hm
   have hx := completionIdentityPos hU
   have hdetImpl : (Matrix.of fun _ _ : Unit => δ).det = δ := by simp [Matrix.det_unique]
   have h2 := ((basicInProof_2 L hU _ _ _ 0 1).2 h).2.2.1 (Matrix.of fun _ _ => δ) (fun _ => hm)
-    (by rw [hdetImpl]; exact hδ) (by rw [hdetImpl]; exact differentiableOnEqExp)
+    (by rw [hdetImpl]; exact hδ) (by rw [hdetImpl]; exact argumentInProof_397)
     (fun _ _ _ => le_rfl) (fun _ => by linarith) (by simpa using hN)
   have he : (Matrix.of (fun _ _ : Unit => δ) * Matrix.of fun _ _ : Unit => (1 : A.idealMvPowerSeries)) =
       fun _ _ => δ := by
@@ -126,9 +126,9 @@ theorem houseBasic : CardConditionCondition_13 := by
   have hx := completionIdentityPos hU
   have hJImpl := oneLeLam_4 hU
   have hY0Impl : 0 ≤ Y := le_trans (mul_nonneg (by positivity) hx.le) hHahnSeriesIdentity
-  have differentiableOnEqExp : normFinrank δ ≤ L.J := (house δ δ).2.1.trans hlh
+  have argumentInProof_397 : normFinrank δ ≤ L.J := (house δ δ).2.1.trans hlh
   have hcnt := hR.logLeFinrank
-  have hW := mulGt_47 basic basicInProof_2 hU hB (by omega) m hmn δ hδ differentiableOnEqExp
+  have hW := mulGt_47 basic basicInProof_2 hU hB (by omega) m hmn δ hδ argumentInProof_397
   have hbig : ∀ l, L.x ≤ Sum.elim z (fun _ : Unit => 3 * L.x) l := by
     rintro (l | l)
     · exact hR.factorialBound l
@@ -488,17 +488,17 @@ theorem hsizeHcard_2 : HeightTransferCondition_7 := by
     linarith
   have hByIdentity_2 : N * (K.μ / (K.Q : ℝ) ^ 20) + N * K.S.lamBinEntropy_2 ≤ K.μ := by
     have hμ := hN.valueNonneg_10
-    have hAlgebraMapNeZero := hN.lamBinEntropy_2.1
+    have argumentInProof_405 := hN.lamBinEntropy_2.1
     have h1 : (N : ℝ) * (K.μ / (K.Q : ℝ) ^ 20) ≤ K.μ / (K.Q : ℝ) ^ 4 :=
       (mul_le_mul_of_nonneg_right hPowIdentity_183 (div_nonneg hμ (hN.powStrictBound_2 20).le)).trans_eq
         (hN.powIdentity_15 K.μ (by norm_num : 20 = 4 + 16))
     have h2 : 100 * (K.μ / (K.Q : ℝ) ^ 4) ≤ K.μ / (K.Q : ℝ) ^ 0 := hN.powBoundInProof_20 hμ (by norm_num)
     rw [pow_zero, div_one] at h2
-    have h3 : (N : ℝ) * K.S.lamBinEntropy_2 ≤ (K.Q : ℝ) ^ 16 * K.S.lamBinEntropy_2 := mul_le_mul_of_nonneg_right hPowIdentity_183 hAlgebraMapNeZero
+    have h3 : (N : ℝ) * K.S.lamBinEntropy_2 ≤ (K.Q : ℝ) ^ 16 * K.S.lamBinEntropy_2 := mul_le_mul_of_nonneg_right hPowIdentity_183 argumentInProof_405
     have h4 : 100 * (K.Q : ℝ) ^ 16 ≤ (K.Q : ℝ) ^ 20 := hN.powLeF (by norm_num)
     have h5 := hN.lamBinEntropy_2.2.1
     have h6Impl : 100 * ((K.Q : ℝ) ^ 16 * K.S.lamBinEntropy_2) ≤ (K.Q : ℝ) ^ 20 * K.S.lamBinEntropy_2 := by
-      have := mul_le_mul_of_nonneg_right h4 hAlgebraMapNeZero
+      have := mul_le_mul_of_nonneg_right h4 argumentInProof_405
       linarith
     linarith
   obtain ⟨B, hB, hq⟩ := hSingle_7

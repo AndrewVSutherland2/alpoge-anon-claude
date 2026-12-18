@@ -57,7 +57,7 @@ structure SizedSubringUnivDescPochhammerClass : Prop where
   existsLeNatAbs : IsUltrametricDistFderivIdentity R (submoduleCondition_38 D)
 def CardSubringCondition : Prop := (S.C D).r 3 ≤ R ∧ ∃ k ≤ R, mvPolynomialInProof_2.submoduleInProof_3 D 3 ((S.C D).θ 3) k
 def CardConditionSpanBoundCondition : Prop := ∃ c ≤ R, ∃ r z, minimalInProof_2 S D n c r z
-abbrev detBound : ℕ := (isKillingDistinct D.L ℤ).det.natAbs
+abbrev detBound : ℕ := (killingMatrix D.L ℤ).det.natAbs
 def submoduleInProof_61 : Prop := ∃ c ≤ R, ∃ r z, minimalInProof S D n c r z ∧ ∀ Q : ℕ, ∃ Ξ, W.SubringLamCondition_2 D 3 Q Ξ ∧ ∀ y ∈ Ξ,
   W.submoduleAddSubmonoid D ((detBound D + Q + 5) ^ c) y ∧ W.CardCondition ((detBound D + Q + 5) ^ c : ℕ) (z D 3 y)
 def TrueCondition {r : ℕ} (z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ) : Prop := ∀ w, W.RankMatrixCondition D 3 w z a →

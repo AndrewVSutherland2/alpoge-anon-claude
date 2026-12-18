@@ -213,10 +213,10 @@ theorem sideIdentity (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSerie
   have hSideIdentity := hSide_28 (C' * Θ ^ 7) B x w sc h η m r G κ g ε₁ (2 ^ side) (2 ^ eq) (2 ^ e₁) unpairPair D R o ε U δ
     (hHcIdentity_5 c₄ hc₄) (stepsInProof c₄ (by omega)) hr hrm hmn hg hη existsCongr hG hε₁ hMulNonnegIdentity_14 (le_trans hqHbalanced_2 hPowEqBy_450) hκ hq2Impl hlq hPowBound_155
     hPowEqBy_347 hPowEqBy_787 (hrc C₄ hByIdentity_214 hSide_12).1 (hrc C₄ hByIdentity_214 hSide_12).2 hD0 hbalanced hR1 hONonneg_2 ho hδ hUT S
-  have hPowBound_82 : submoduleInProof_46 S.st.y ≤ (ε + Real.sqrt (m + 1)) * Real.sqrt (Fintype.card (G × Fin κ)) :=
+  have hPowBound_82 : uniformRadius S.st.y ≤ (ε + Real.sqrt (m + 1)) * Real.sqrt (Fintype.card (G × Fin κ)) :=
     submoduleLeSqrt_2 hη (by linarith) coefficientNormInProof hg hε0 S
-  have realInProof_32 : 0 ≤ submoduleInProof_46 S.st.y := by
-    unfold submoduleInProof_46
+  have realInProof_32 : 0 ≤ uniformRadius S.st.y := by
+    unfold uniformRadius
     split_ifs
     · exact dist_nonneg
     · exact le_refl 0
@@ -283,7 +283,7 @@ theorem sideIdentity (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSerie
       rw [Real.sqrt_mul (by positivity), Real.sqrt_mul (by positivity)]
     rw [e2]
     have hsr : Real.sqrt (r : ℝ) ≤ Real.sqrt ((r : ℝ) + 1) := Real.sqrt_le_sqrt (by linarith)
-    have b1Impl : Real.sqrt (r : ℝ) * (submoduleInProof_46 S.st.y + 1) ≤
+    have b1Impl : Real.sqrt (r : ℝ) * (uniformRadius S.st.y + 1) ≤
         Real.sqrt ((r : ℝ) + 1) * (3 * Real.sqrt ((m : ℝ) + 1) * Real.sqrt (Fintype.card (G × Fin κ))) :=
       mul_le_mul hsr a1 (by linarith) (Real.sqrt_nonneg _)
     have b2Impl := mul_le_mul_of_nonneg_left b1Impl (by linarith : (0 : ℝ) ≤ C₂)

@@ -31,7 +31,7 @@ theorem submoduleSubring_3 (g : PureShimuraBounds.submoduleCompletion Φ) {ι : 
     ⟨⟨u, b.mono (PureShimuraBounds.ComplexityBounds.up g submoduleInProof_30 0 2)⟩, ⟨u.1, u.2.1, u.2.2.1, u.2.2.2.1, fun x => PureShimuraBounds.ComplexityBounds.mulMemNonunits g (PureShimuraBounds.ComplexityBounds.factorialBoundIdentity g h.1.1) (h.2.2.2.1.trans (l _)) (k'.mono (l _))
       (PureShimuraBounds.ComplexityBounds.mulMemNonunits g h.1.1 h.2.2.2.1 (h.2.2.2.2 x) k)⟩, (PureShimuraBounds.ComplexityBounds.mulMemNonunits g h.1.1 h.2.2.2.1 k' b).mono (l _)⟩ i
 theorem denLeNum (g : PureShimuraBounds.submoduleCompletion Φ) {D : Dt} (a : IsStarProjectionCondition D) {J m} (x : J ∈ D.X) {ϱ : Fin D.n → FlipCondition m ℚ} {q : ℚ} (s : PureShimuraBounds.mvPowerSeries_3 D submoduleInProof_30) (j : PureShimuraBounds.ComplexityBounds.submoduleInProof_32 submoduleInProof_30 J)
-    (l : m ≤ submoduleInProof_30) (r : ∀ k, PureShimuraBounds.subalgebraInProof_3 submoduleInProof_30 (ϱ k)) (h : ((∑ k, J k • matrixInProof_6 (ϱ k)) ^ 2).trace = q * (J ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ J)) {N N' : ℕ} (u : N ≤ submoduleInProof_30)
+    (l : m ≤ submoduleInProof_30) (r : ∀ k, PureShimuraBounds.subalgebraInProof_3 submoduleInProof_30 (ϱ k)) (h : ((∑ k, J k • matrixInProof_6 (ϱ k)) ^ 2).trace = q * (J ⬝ᵥ killingMatrix D.L ℝ *ᵥ J)) {N N' : ℕ} (u : N ≤ submoduleInProof_30)
     (v : N' ≤ submoduleInProof_30) : PureShimuraBounds.IsAlgebraicSubringCondition (Φ^[8] submoduleInProof_30) (q * N / N') := by
   have b := PureShimuraBounds.ComplexityBounds.containsSpecialLinear_2 g s.1
   have w := fun j => PureShimuraBounds.ComplexityBounds.up g submoduleInProof_30 0 j
@@ -145,7 +145,7 @@ theorem submoduleSum (ge : PureShimuraBounds.ComplexityBounds.WithTopCondition �
     (matrixEqMul_51 hq J) ((ho 0).2.ge.trans ((card_filter_le _ _).trans (sc 6 (by decide)))) ((card_filter_le s fun m => wt A ϖ m o = 1).trans (sc 6 (by decide)))
   generalize #{m ∈ s | wt A ϖ m o = 1} = N' at p1 submoduleMatrix sq
   have pr : 0 < q * N₀ / N' ∧ ∀ i, ∀ y ∈ D.X, aevalIff_2 (τ i) y = y → ∀ v ∈ D.pp y, aevalIff_2 (τ i) v = v →
-      ((∑ k, v k • matrixInProof_6 (ϱ k)) ^ 2 * matrixInProof_6 (e i)).trace = (q * N₀ / N' : ℚ) * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) := ⟨by positivity, fun i y u1 primrecGtUnpair v wittVector u4 => by
+      ((∑ k, v k • matrixInProof_6 (ϱ k)) ^ 2 * matrixInProof_6 (e i)).trace = (q * N₀ / N' : ℚ) * (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) := ⟨by positivity, fun i y u1 primrecGtUnpair v wittVector u4 => by
     rw [eq_div_of_mul_eq (by positivity) (((p1 i).2.2 y u1 primrecGtUnpair).2 v wittVector u4), matrixEqMul_51 hq]
     push_cast
     ring⟩

@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.WronskianConditions.ValDual
 import P.ArithmeticMiyaokaYau.WronskianConditions.MeanIsAlgClosed
 import P.ArithmeticMiyaokaYau.WronskianConditions.LocFill3
 import P.ArithmeticMiyaokaYau.WronskianConditions.AlgebraMapAdjoin
-import P.ArithmeticMiyaokaYau.WronskianConditions.DerivIdealSheafIteratePowLe
+import P.ArithmeticMiyaokaYau.WronskianConditions.ScaledWronskianSpanMembership
 import P.ArithmeticMiyaokaYau.WronskianConditions.PreIdealIdentity
 import P.ArithmeticMiyaokaYau.WronskianConditions.ZeroLeTransLt
 import P.ArithmeticMiyaokaYau.WronskianConditions.HMRangeBound

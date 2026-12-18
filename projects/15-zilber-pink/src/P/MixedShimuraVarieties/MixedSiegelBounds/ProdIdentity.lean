@@ -32,11 +32,11 @@ lemma aevalIff_7 {A : matrixSymplecticGroup (g + r) ℚ} : A ∈ LieSubalgebra.l
 lemma aevalIffLieSubalgebraMem {𝔩 𝔨 : Lie (g + r)} (a : ∀ A ∈ 𝔩, LowLieCondition A) (b : ∀ A ∈ 𝔨, LowLieCondition A) : ∀ A ∈ 𝔩 ⊔ 𝔨, LowLieCondition A := fun _ h =>
   (aevalIff_7 l).1 ((show 𝔩 ⊔ 𝔨 ≤ LieSubalgebra.lieSpan ℚ _ _ from
     sup_le (fun A x => (aevalIff_7 l).2 (a A x)) fun A x => (aevalIff_7 l).2 (b A x)) h)
-lemma lieBound {𝔲 : Sub r} (hu : IsSymmSubCondition 𝔲) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) : OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership 𝔲 T) T ∧ lieInProof_2 𝔲 T ≤ closedBallMembership 𝔲 T :=
+lemma lieBound {𝔲 : Sub r} (hu : IsSymmSubCondition 𝔲) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) : OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership 𝔲 T) T ∧ lieInProof_2 𝔲 T ≤ closedBallMembership 𝔲 T :=
   have a := (((l.extInProof_3 g r).2.2 T hT).2.2.2.2.2 𝔲 hu).1
   have le : lieInProof_2 𝔲 T ≤ closedBallMembership 𝔲 T := le_inf (LieSubalgebra.le_normalizer _) fun A x => (aevalIff_7 l).2 (a.2.1 A x)
   ⟨a.up le fun _ x => (aevalIff_7 l).1 x.2, le⟩
-lemma submoduleSubmoduleInclusion_7 {𝔲 : Sub r} (hu : IsSymmSubCondition 𝔲) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) : OptimalSubvarieties.submoduleSubmodule (closedBallMembership 𝔲 T) T ⊆ OptimalSubvarieties.submoduleSubmodule (lieInProof_2 𝔲 T) T := by
+lemma submoduleSubmoduleInclusion_7 {𝔲 : Sub r} (hu : IsSymmSubCondition 𝔲) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) : OptimalSubvarieties.submoduleSubmodule (closedBallMembership 𝔲 T) T ⊆ OptimalSubvarieties.submoduleSubmodule (lieInProof_2 𝔲 T) T := by
   have a := (((l.extInProof_3 g r).2.2 T hT).2.2.2.2.2 𝔲 hu).1
   obtain ⟨b, le⟩ := lieBound l hu hT
   refine ((l.extInProof_12 g r _ T (b.inlEqMvPolynomial l)).2.2.2.1 _ (a.inlEqMvPolynomial l)).2.2.2.1.2 ?_
@@ -88,7 +88,7 @@ lemma finrankLtMinpolyIdentity {𝔲 : Sub r} (hu : IsSymmSubCondition 𝔲) {T 
   have := ((l.extInProof_12 g r _ T h).2.2.2.1 _ n).2.2.2.1.not.1 c
   rw [inf_comm] at this
   omega
-lemma submoduleSubmoduleIdentity_7 {𝔲 : Sub r} (hu : IsSymmSubCondition 𝔲) {p T : Pt (g + r)} (hp : p ∈ detEqUniv g r) (h : T ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p) :
+lemma submoduleSubmoduleIdentity_7 {𝔲 : Sub r} (hu : IsSymmSubCondition 𝔲) {p T : Pt (g + r)} (hp : p ∈ upperLeftSiegelDomain g r) (h : T ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p) :
     OptimalSubvarieties.submoduleSubmodule (lieInProof_2 𝔲 T) T = OptimalSubvarieties.submoduleSubmodule (lieInProof_2 𝔲 p) p := by
   have a := (((l.extInProof_3 g r).2.2 p hp).2.2.2.2.2 𝔲 hu).1
   have b := (((l.extInProof_3 g r).2.2 T h.1).2.2.2.2.2 𝔲 hu).1

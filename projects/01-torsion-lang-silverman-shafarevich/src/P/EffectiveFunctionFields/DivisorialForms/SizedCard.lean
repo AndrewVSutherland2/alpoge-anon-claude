@@ -56,10 +56,10 @@ public theorem sizedCard_2 : LiftSizedConditionCondition_2 := by
     have h1 := Nat.div_le_self (g * (g + 1)) 2
     have h2 : g * (g + 1) ≤ s * s + s := by nlinarith
     linarith
-  have h1 : s ≤ G^[2] s := h.bLePow 2 s
+  have h1 : s ≤ G^[2] s := h.le_iterate 2 s
   have hsG : s ≤ G' s := hG.le h1 (by norm_num)
-  have hsq : (s + 3) * (s + 3) ≤ G' s := hG.le (h.mulLeMax (h.addLeMax 3 s) (h.addLeMax 3 s)) (by norm_num)
-  have hss : s + s * s ≤ G' s := hG.le (h.add_memInProof (h.up h1 (by norm_num)) (h.mulLeMax h1 h1)) (by norm_num)
+  have hsq : (s + 3) * (s + 3) ≤ G' s := hG.le (h.mul_le_iterate_succ (h.add_le_iterate 3 s) (h.add_le_iterate 3 s)) (by norm_num)
+  have hss : s + s * s ≤ G' s := hG.le (h.add_le_iterate_succ (h.up h1 (by norm_num)) (h.mul_le_iterate_succ h1 h1)) (by norm_num)
   have mono : ∀ {σ : Type} {P : MvPolynomial σ ℤ} {t : ℕ}, t ≤ G' s → Bounded t P → Bounded (G' s) P :=
     fun {σ} {P} {t} ht hP => (boundedDegree_2 σ σ t (G' s) P 0).1 ht hP
   refine ⟨?_, ⟨fun f => mono hsG (hT.formsImpl.1 f), fun E => mono hsG (hT.formsImpl.2.1 _), fun a e e' c => ?_,

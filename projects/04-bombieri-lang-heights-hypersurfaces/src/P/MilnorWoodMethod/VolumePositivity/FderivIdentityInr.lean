@@ -19,8 +19,8 @@ private theorem qEqZero_25 {n : ℕ} (Q : MvPolynomial (Fin n) ℂ) (mvPolynomia
     (fun i => (Finset.range N).image fun k : ℕ => mvPolynomialInProof_1018 i + (k : ℂ) * (δ : ℂ)) (fun i => ?_) (fun x hx => h x ?_)
   · rw [Finset.card_image_of_injective, Finset.card_range]
     · exact Nat.lt_succ_of_le (MvPolynomial.degreeOf_le_totalDegree Q i)
-    · intro k l existsDenCast
-      have hKlEqLog : (k : ℂ) * δ = l * δ := add_left_cancel existsDenCast
+    · intro k l argumentInProof_398
+      have hKlEqLog : (k : ℂ) * δ = l * δ := add_left_cancel argumentInProof_398
       exact_mod_cast mul_right_cancel₀ hLe_2 hKlEqLog
   · rw [mem_ball, dist_eq_norm]
     refine (pi_norm_lt_iff hε).2 fun i => ?_

@@ -243,7 +243,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeAdd_3 {q q' : ℕ} [NeZe
     calc sc.τ ≤ (sc.e / sc.T) ^ 4 := sc.hPowBound_2
       _ ≤ (sc.e / sc.T) ^ 1 := pow_le_pow_of_le_one h0 (by linarith) (by norm_num)
       _ ≤ 1 / 100 := by simpa using h1
-  have rEqZero : 0 ≤ binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := Real.sqrt_nonneg _
+  have argumentInProof_438 : 0 ≤ binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := Real.sqrt_nonneg _
   have hcone : ∀ P ∈ sc.ω.S, ∀ E E' : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.DigitsCondition P sc.n (sc.τ / 10) E (w.submoduleInProof_5 β X) →
       w.DigitsCondition P sc.n (sc.τ / 10) E' (w.submoduleInProof_5 β X') →
         dist (w.derivationInProof.localDigitFiltration P sc.n a E) (w.derivationInProof.localDigitFiltration P sc.n a E') ≤ 20 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := by

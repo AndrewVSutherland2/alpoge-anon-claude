@@ -104,7 +104,7 @@ theorem ht_div_le_or_exists_chart_root [NumberField F] {N : ℕ} {G : MvPolynomi
   have hPolynomialDvdG : 0 ≤ supportCoeff_3 (existsMatrixFull G (u : F) (v : F)) := supportCoeffNonneg_4 _
   have hu' : AbcStatement.ht (u : F) ≤ N := abcStatementLeN hu
   have hv' : AbcStatement.ht (v : F) ≤ N := abcStatementLeN hvImpl
-  have differentiableOnEqExp := logLeOne
+  have argumentInProof_397 := logLeOne
   have inlInr : (0 : ℝ) ≤ N := Nat.cast_nonneg N
   have hvalImpl : ∀ a b d : F, valueImpl (existsMatrixFull G (u : F) (v : F)) a b d =
       (MvPolynomial.eval ![(u : F), 1, (v : F)] G)⁻¹ * MvPolynomial.eval ![a + u * b, b, d + v * b] G := by
@@ -153,8 +153,8 @@ theorem ht_div_le_or_exists_chart_root [NumberField F] {N : ℕ} {G : MvPolynomi
         · simp [abcStatementEqZero_2]
         · simpa using h2
       · have hsq : 2 * (N : ℝ) + 1 ≤ (N + 1) ^ 2 := by nlinarith
-        intro k l existsDenCast
-        fin_cases k <;> fin_cases l <;> simp at existsDenCast ⊢ <;> nlinarith
+        intro k l argumentInProof_398
+        fin_cases k <;> fin_cases l <;> simp at argumentInProof_398 ⊢ <;> nlinarith
   ·
     right
     have hN : N ≠ 0 := by
@@ -210,7 +210,7 @@ theorem ht_div_le_or_exists_chart_root [NumberField F] {N : ℕ} {G : MvPolynomi
       · simpa using h0
       · exact le_rfl
       · simpa using h2
-    · intro k l existsDenCast
-      fin_cases k <;> fin_cases l <;> simp at existsDenCast ⊢ <;> nlinarith
+    · intro k l argumentInProof_398
+      fin_cases k <;> fin_cases l <;> simp at argumentInProof_398 ⊢ <;> nlinarith
 
 end Arithmetic.EffectiveCurveHeights.SmoothEtaleChart

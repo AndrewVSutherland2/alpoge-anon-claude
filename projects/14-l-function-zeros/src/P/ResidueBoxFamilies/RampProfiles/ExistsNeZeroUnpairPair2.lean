@@ -106,16 +106,16 @@ theorem existsNeZeroUnpairPair (hH : NeZeroMeasurableConditionCondition) (hT : A
   have hLogBound_38 : Real.log N ≤ max Θ TorsionValuationSubringCondition := by
     have inlInr : (0 : ℝ) < N := by exact_mod_cast hN1
     exact (Real.log_le_log inlInr (hPowEqLeCeil_3.trans realInProof_54)).trans (logInProof_150.trans (le_max_left _ _))
-  set kl : ℕ := ⌈Real.log ε₁⁻¹ / η⌉₊ with existsDenCast
-  set hMap : ℕ := ⌈Real.log 2 / η⌉₊ with hLogIdentity_7
+  set kl : ℕ := ⌈Real.log ε₁⁻¹ / η⌉₊ with argumentInProof_398
+  set argumentInProof_413 : ℕ := ⌈Real.log 2 / η⌉₊ with hLogIdentity_7
   have hToNNRealEqCoeToNNReal_9 : ((Real.toNNReal (2 / 5 * h) : ℝ≥0) : ℝ) = 2 / 5 * h := Real.coe_toNNReal _ (by positivity)
   obtain ⟨𝓔, -, hinj, heightLeFinrank, hallImpl⟩ := hQInProof_3 w sc grImpl invLeInv hStepIdentity_2 liftInProof_38 hPowEqPowLePowRight hS.fderivEqElim hByIdentity ε₁ (max Θ TorsionValuationSubringCondition) r κ hε0 hSubMemPow
     (by rw [hEqInProof_45]; linarith) hκ hr1 (hrm.trans (by exact_mod_cast hmn)) realInProof_61 hLe_51 hCarrierIdentity_2 (hSt.oneLeMulOfOneLeOfOneLe.trans (le_max_left _ _)) hmarkedImpl realInProof_72 hPowBound_3
-    (Real.toNNReal (2 / 5 * h)) kl kl hMap le_rfl (by rw [hToNatIdentity]) (by rw [hToNNRealEqCoeToNNReal_9, hEqInProof_45, hHIdentity]) (by rw [hEqInProof_45])
+    (Real.toNNReal (2 / 5 * h)) kl kl argumentInProof_413 le_rfl (by rw [hToNatIdentity]) (by rw [hToNNRealEqCoeToNNReal_9, hEqInProof_45, hHIdentity]) (by rw [hEqInProof_45])
     (by rw [hEqInProof_45]) N hN2 hLogBound_38
   obtain ⟨-, -, -, hupImpl⟩ := hallImpl R₀ (by rw [hToNNRealEqCoeToNNReal_9]; exact hOneBound_53) (by rw [hToNNRealEqCoeToNNReal_9]; exact hAddEqBy_16)
   have hF : (fun α : (G × Fin κ) × Fin (r + 1) => (matrixInProof_139 r η ⌊Real.log ε₁ / η⌋ α.2).of_applyInProof h η) =
-      fun α => CoefficientNets.icoIndicator_3 grImpl kl kl hMap (α.1.2, α.2) :=
+      fun α => CoefficientNets.icoIndicator_3 grImpl kl kl argumentInProof_413 (α.1.2, α.2) :=
     funext fun α => PowLeRpowNatCastTheory.logIdentity_71 grImpl h η ε₁ r κ hr1 hEqInProof_45 hε0 hSubMemPow hHIdentity α.1.2 α.2
   obtain ⟨ζ, hcellInProof, hClosureIdentity⟩ := PowLeRpowNatCastTheory.existsToNNReal hF ζ₁ hζ₁
   have hsq1 : (1 : ℝ) ≤ √(Fintype.card ((G × Fin κ) × Fin (r + 1)) : ℝ) := by

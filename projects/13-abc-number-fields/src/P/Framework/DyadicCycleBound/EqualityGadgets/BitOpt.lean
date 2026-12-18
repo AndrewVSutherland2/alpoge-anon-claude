@@ -23,8 +23,8 @@ section data
 variable {z : ℕ} [Fact (2 ≤ z)] (n) (bit : (TwoFamGenSymData D IsSymmSubCondition × X) × Fin z → Bool ⊕ Unit → R) (o : X) (ω : R → F) (g : TwoFamGenSymData D IsSymmSubCondition)
 def submoduleCard_2 (j : Fin z) : dualNumber := fun b => ω (bit ((g, o), j) b)
 def evalGtIdentity : submoduleInProof_69 :=
-  (injectiveInjective (n · · ω) o g, fun row => subgroupEquivEval (RowSubmoduleCondition row (toAffinePoint (injectiveInjective (n · · ω) o g)) fun j => encodeBound_2 (submoduleCard_2 bit o ω g j)))
-def inlInProof_11 : ℕ := subgroupEquivEval fun j : Fin z => j < toAffinePoint (injectiveInjective (n · · ω) o g) ∧ (encodeBound_2 (submoduleCard_2 bit o ω g j)).isRight
+  (injectiveInjective (n · · ω) o g, fun row => countSatisfying (RowSubmoduleCondition row (toAffinePoint (injectiveInjective (n · · ω) o g)) fun j => encodeBound_2 (submoduleCard_2 bit o ω g j)))
+def inlInProof_11 : ℕ := countSatisfying fun j : Fin z => j < toAffinePoint (injectiveInjective (n · · ω) o g) ∧ (encodeBound_2 (submoduleCard_2 bit o ω g j)).isRight
 
 variable {n} {Γ : RealDepData (Fin z) z}
 lemma monoConditionCard (hn : ∀ k o, MonoCondition Γ c (n k o)) :
@@ -126,19 +126,19 @@ section good
 variable {U : Type} [Fintype U] {lab : R → Option (ℕ × Bool)} {i σ : ℕ} {ω : R ⊕ U × (Bool ⊕ Unit) → F}
 lemma valuationConditionGtInl (h : ValuationCondition σ (lab' lab i) ω) : ValuationCondition σ lab fun r => ω (.inl r) := fun j =>
   le_trans (card_le_card_of_injOn Sum.inl (fun r hr => by simpa using hr) Sum.inl_injective.injOn) (h j)
-lemma inrBound_4 (h : ValuationCondition σ (lab' lab i) ω) (b : Bool) : subgroupEquivEval (fun u => ω (.inr (u, .inl b)) = 1) ≤ σ :=
+lemma inrBound_4 (h : ValuationCondition σ (lab' lab i) ω) (b : Bool) : countSatisfying (fun u => ω (.inr (u, .inl b)) = 1) ≤ σ :=
   le_trans (card_le_card_of_injOn (fun u => .inr (u, .inl b)) (fun r hr => by simpa using hr)
     fun _ _ _ _ e => by simpa using e) (h (i, b))
 end good
 
-lemma inlLeCard {σ : ℕ} {ω : R → F} (h : ∀ b, subgroupEquivEval (fun u => ω (bit u (.inl b)) = 1) ≤ σ) :
+lemma inlLeCard {σ : ℕ} {ω : R → F} (h : ∀ b, countSatisfying (fun u => ω (bit u (.inl b)) = 1) ≤ σ) :
     ∑ o, ∑ g, inlInProof_11 n bit o ω g ^ 2 ≤ 2 * (𝒜.z * σ) := by
-  have one : ∀ o g, inlInProof_11 n bit o ω g ≤ ∑ b, subgroupEquivEval fun j => ω (bit ((g, o), j) (.inl b)) = 1 := fun o g => by
+  have one : ∀ o g, inlInProof_11 n bit o ω g ≤ ∑ b, countSatisfying fun j => ω (bit ((g, o), j) (.inl b)) = 1 := fun o g => by
     simp only [inlInProof_11, sumIdentity_17, Fintype.sum_bool, ← sum_add_distrib]
     refine sum_le_sum fun j _ => ?_
     split_ifs with h0 h1 h2 <;> first | omega | exact absurd (inlIdentity_33 h0.2) (by simp [submoduleCard_2, *])
   have all : ∑ o, ∑ g, inlInProof_11 n bit o ω g ≤ 2 * σ := calc
-    _ ≤ ∑ b, subgroupEquivEval fun u => ω (bit u (.inl b)) = 1 := by
+    _ ≤ ∑ b, countSatisfying fun u => ω (bit u (.inl b)) = 1 := by
       simp only [sumIdentity_30 (α := TwoFamGenSymData D IsSymmSubCondition × X), Fintype.sum_prod_type (α₂ := X)]
       rw [sum_comm, sum_comm (γ := Bool)]
       exact sum_le_sum fun g _ => by rw [sum_comm]; exact sum_le_sum fun o _ => one o g
@@ -148,7 +148,7 @@ lemma inlLeCard {σ : ℕ} {ω : R → F} (h : ∀ b, subgroupEquivEval (fun u =
     _ ≤ _ := by simp only [← mul_sum]; nlinarith
 
 lemma bitLeCard {δ Ψ : ℝ} (hδ : 0 < δ) {σ : ℕ} {ω : R → F} (hn : ∀ k o, n k o ω ≤ 𝒜.z)
-    (h : ∀ b, subgroupEquivEval (fun u => ω (bit u (.inl b)) = 1) ≤ σ) (hΨ : ∑ k, ∑ o, (n k o ω : ℝ) ^ 2 ≤ Ψ) :
+    (h : ∀ b, countSatisfying (fun u => ω (bit u (.inl b)) = 1) ≤ σ) (hΨ : ∑ k, ∑ o, (n k o ω : ℝ) ^ 2 ≤ Ψ) :
     ∑ q, ∑ o, (∑ p, ((valuationLePow π cl (n · · ω) (evalGtIdentity n bit · ω) (fun o => opt (evalGtIdentity n bit o ω)) q p o).valuationInProof_2 : ℝ)) ^ 2 / finInf q ≤
       (1 + δ) * (Ψ / 640 + card (TwoFamGenSymData D IsSymmSubCondition) * card X) + (1 + δ⁻¹) * (2 * (𝒜.z * σ)) := by
   have node : ∀ o, ∑ q, (∑ p, ((valuationLePow π cl (n · · ω) (evalGtIdentity n bit · ω) (fun o => opt (evalGtIdentity n bit o ω)) q p o).valuationInProof_2 : ℝ)) ^ 2 /

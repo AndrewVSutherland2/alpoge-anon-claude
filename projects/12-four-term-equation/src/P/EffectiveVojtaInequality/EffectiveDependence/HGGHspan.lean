@@ -8,7 +8,7 @@ noncomputable section
 namespace Arithmetic.V.EffectiveForm.SizeCalculus
 open MvPolynomial
 
-private lemma addBound_579 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 1 ≤ G b := by
+private lemma addBound_579 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 1 ≤ G b := by
   have h1 : b + 1 ≤ (b + 2) ^ (b + 2) :=
     calc b + 1 ≤ b + 2 := by omega
       _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
@@ -273,7 +273,7 @@ private lemma evalEqZero_188 {K : Type} [Field K] [Algebra A K] (z : ι → K) (
 
 end Relation
 
-private theorem monicEqZero_18 {G : ℕ → ℕ} (hG : ValuationCondition G) (algebraMapInProof_159 : MvPolynomialAlgebraicIndependent_2) (hR : AlgOfSizeQuotOfSizeCondition G)
+private theorem monicEqZero_18 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (algebraMapInProof_159 : MvPolynomialAlgebraicIndependent_2) (hR : AlgOfSizeQuotOfSizeCondition G)
     (hMem_2 : FamAlgebraicIndependentCondition_2 G) (hS : Span G) (hN : FamAlgebraicIndependentCondition G) (E : FieldCharZeroCharZeroQuotData) (g : ℕ) (γ ι : Type) [Fintype γ]
     [Fintype ι] (c : γ → E.K) (z : ι → E.K) (x : E.K) (hc : E.FamImpl g c) (hz : E.FamImpl g z)
     (hx : AlgOfSize g E.y x) (hxi : IsIntegral (Algebra.adjoin (gen c) (Set.range z)) x) :

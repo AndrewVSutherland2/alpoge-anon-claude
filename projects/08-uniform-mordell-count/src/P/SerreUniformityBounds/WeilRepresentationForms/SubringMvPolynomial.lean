@@ -311,8 +311,8 @@ theorem corollariesLeTrans : ArithmeticConditionCondition_80 := by
   intro symplecticGroupInProof_18 discriminantInProof_7 hIV qExpansionInProof_3 absoluteValueInProof_13 qExpansionInProof_4 p n s k _ κ ρ J F _ _ φ j τ w hp hT hS hW hJImpl hj hw hwp hsum
   have hPBound_4 : 20 ≤ p := by
     have h := Corollaries.CorollariesCondition_36.powLeP hp
-    have memComplSingletonIff : (20 : ℝ) ≤ p := le_trans (by norm_num) h
-    exact_mod_cast memComplSingletonIff
+    have argumentInProof_436 : (20 : ℝ) ≤ p := le_trans (by norm_num) h
+    exact_mod_cast argumentInProof_436
   have hp2 : 2 < p := by omega
   obtain ⟨m, rfl⟩ : ∃ m, k = 2 * m := by
     rcases hT.2.2 with ⟨-, -, rfl⟩ | ⟨-, -, rfl⟩

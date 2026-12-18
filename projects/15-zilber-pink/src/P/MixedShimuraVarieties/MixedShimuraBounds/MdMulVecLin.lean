@@ -144,7 +144,7 @@ theorem yMemTarget (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalH
   obtain ⟨specCommRingCat_9, auImpl, -, t1, t2⟩ := (tr g r B).1 γ₀ i₀ 1 (one_mem _)
   obtain ⟨l', c, e, -, t2⟩ := t2 l
   obtain ⟨n', addLtR, w', md', -⟩ := t2 x n
-  have hInjectiveIffKerEqBot : PureShimura.ArithmeticActionCondition_2 B.E.L B.E.y₀ specCommRingCat_9⁻¹ :=
+  have hInjectiveIffKerEqBot : PureShimura.IsAut B.E.L B.E.y₀ specCommRingCat_9⁻¹ :=
     (((y.lv B.E 1).1 _).1 (inv_mem (((y.lv B.E 1).1 _).2 ⟨auImpl, fun i j => by simp⟩))).1
   obtain ⟨f1, f2, -⟩ := filterEqY a d n'
   have fx : ∀ z ∈ B.X r, arithmeticAction specCommRingCat_9⁻¹ (B.filterInProof_4 (valuationStrictBound γ₀ 1 z)) = B.filterInProof_4 z := fun z u => by rw [(t1 z u).2, RefFderivCompTheory.algebraicIndependentElim]

@@ -6,7 +6,7 @@ namespace MixedShimuraBounds.commuteInProof
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S MvPolynomial
 open MixedShimura hiding toLexInProof
 open SiegelModularVarieties (Pt toLexInProof idealMvPowerSeries_2 pNeEval spanBound MatrixZModCondition univFilter_2)
-open OptimalSubvarieties (co detEqUniv ssImpl rankLeMinpoly elimAddCases Ox)
+open OptimalSubvarieties (co upperLeftSiegelDomain ssImpl rankLeMinpoly elimAddCases Ox)
 open SiegelOptimalBounds (E Le IsLarge polynomialIdentity_2 integralBoundEqMin cardLeMinpoly)
 open PureShimuraBounds.B
 variable {g M R : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))}
@@ -23,11 +23,11 @@ theorem computableGt (a : SubmoduleFrameSubalgebraEmbGraphData) (go : MixedSiege
   have g1 : g ≤ R := le_self_add.trans finiteTypeEqSpec.2
   have r1 : r ≤ R := le_add_self.trans finiteTypeEqSpec.2
   have M0 := lv.1
-  have d0 : ∀ T ∈ detEqUniv g r, 0 < detLaw T := fun T t => t.2.2.det_pos
+  have d0 : ∀ T ∈ upperLeftSiegelDomain g r, 0 < detLaw T := fun T t => t.2.2.det_pos
   refine ⟨_, integralBoundEqMin hAckBound (cardFactorial_2 g1 m).mono, ⟨by positivity, fun β h => ?_⟩, ?_, fun T₁ t₁ => ?_, fun T₁ t₁ => ?_⟩
   · obtain ⟨matrixInProof, p⟩ := (submoduleInProof_8.mem β).1 h
     obtain ⟨γ₀, b, c, d⟩ := H.mulEqSubring matrixInProof
-    have k : ∀ T ∈ detEqUniv g r, ∀ s : ℂ, co M (SiegelModularVarieties.arithmeticActionImpl β.1 T) = s • co M T → spanBound M (SiegelModularVarieties.arithmeticActionImpl γ₀.1 (rankLeMinpoly T)) = s • spanBound M (rankLeMinpoly T) :=
+    have k : ∀ T ∈ upperLeftSiegelDomain g r, ∀ s : ℂ, co M (SiegelModularVarieties.arithmeticActionImpl β.1 T) = s • co M T → spanBound M (SiegelModularVarieties.arithmeticActionImpl γ₀.1 (rankLeMinpoly T)) = s • spanBound M (rankLeMinpoly T) :=
       fun T t s hs => funext fun x => by rw [← H.actIdentity_3 d t, ← c0 _ (H.aevalMemO matrixInProof t), hs, Pi.smul_apply, c0 T t]; rfl
     refine ⟨matrixInProof, fun T t => (p T t).imp fun s u => ⟨u.2, ?_⟩⟩
     rw [(H.maxLeMaxRightMap g r).2.2.1 β matrixInProof, H.coeffMembershipEqToBlocks d]
@@ -46,8 +46,8 @@ theorem computableGt (a : SubmoduleFrameSubalgebraEmbGraphData) (go : MixedSiege
     have cd := G.good.base.card U hU
     obtain ⟨inlInr_2, submoduleMatrix⟩ := ackBoundUnfoldNe g1 finiteTypeEqSpec.1
     generalize OptimalSubvarieties.MonoidSymTheory.matrixValuationSubring g (E 95 M) = N at grImpl inlInr_2 submoduleMatrix
-    refine ⟨(4 ^ g + Fintype.card (Ox r)) * N, integralBoundEqMin hAckBound (.mul (.add (.pow .ackBound (.subInProof_2 g1)) (.lamInProof_2 (b := r * r + 1) ?_
-      (.add (.mul (.subInProof_2 r1) (.subInProof_2 r1)) .ackBound))) submoduleMatrix.mono), ((∏ x ∈ U, X (none, x)) * ∏ o, X (o, c o)) ^ N, .pow (.mul ?_ ?_) N, ?_,
+    refine ⟨(4 ^ g + Fintype.card (Ox r)) * N, integralBoundEqMin hAckBound (.mul (.add (.pow .of_le_65536 (.subInProof_2 g1)) (.lamInProof_2 (b := r * r + 1) ?_
+      (.add (.mul (.subInProof_2 r1) (.subInProof_2 r1)) .of_le_65536))) submoduleMatrix.mono), ((∏ x ∈ U, X (none, x)) * ∏ o, X (o, c o)) ^ N, .pow (.mul ?_ ?_) N, ?_,
       2 ^ N, fun T t i j => ?_⟩
     · rw [Fintype.card_option]
       exact Nat.succ_le_succ ((Fintype.card_subtype_le _).trans_eq (by simp))
@@ -82,7 +82,7 @@ theorem computableGt (a : SubmoduleFrameSubalgebraEmbGraphData) (go : MixedSiege
         mul_assoc, Finset.card_univ]
   · obtain ⟨⟨U, hU, u⟩, -⟩ := submoduleInProof_8.off T₁ t₁
     have cd := G.good.base.card U hU
-    refine ⟨U, cd.trans_le (integralBoundEqMin hAckBound (.pow .ackBound (.subInProof_2 g1))), u, fun k A => ?_⟩
+    refine ⟨U, cd.trans_le (integralBoundEqMin hAckBound (.pow .of_le_65536 (.subInProof_2 g1))), u, fun k A => ?_⟩
     obtain ⟨K, hK⟩ := spanBoundLeK l hU k
     choose C C0 hC using fun x => (OptimalSubvarieties.JacobiForms.valuationSubringGt H a.b.hB1 G.good submoduleInProof_8 x).valuationLePow
     obtain ⟨K', mvPolynomialInProof, k1Impl⟩ : ∃ K' : ℝ, 0 ≤ K' ∧ ∀ x, C x * Real.exp (2 * Real.pi * (∑ i, ∑ j, |(OptimalSubvarieties.JacobiForms.evalGtIdentity x.1 i j : ℝ)|) * A) ≤ K' :=

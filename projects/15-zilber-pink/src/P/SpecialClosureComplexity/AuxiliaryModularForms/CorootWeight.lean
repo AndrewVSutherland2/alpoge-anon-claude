@@ -150,11 +150,11 @@ theorem castEqTrace (i j : Fin n) :
   simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.map_apply]
   push_cast; rfl
 
-theorem detNeZero_41 (hp : (pts L).Nonempty) : (isKillingDistinct L K).det ≠ 0 := by
+theorem detNeZero_41 (hp : (periodPoints L).Nonempty) : (killingMatrix L K).det ≠ 0 := by
   obtain ⟨J, hJImpl⟩ := hp
   let hSetoidIdentity : FlipCondition n ℤ := Matrix.of fun i j => (L.c i * L.c j).trace
-  have hk : ∀ (R : Type) [CommRing R], isKillingDistinct L R = (Int.castRingHom R).mapMatrix hSetoidIdentity := by
-    intro R _; ext i j; simp [isKillingDistinct, hSetoidIdentity]
+  have hk : ∀ (R : Type) [CommRing R], killingMatrix L R = (Int.castRingHom R).mapMatrix hSetoidIdentity := by
+    intro R _; ext i j; simp [killingMatrix, hSetoidIdentity]
   have h1 := hJImpl.2.det_pos.ne'
   rw [Matrix.det_neg, Matrix.det_mul, hk ℝ, ← RingHom.map_det] at h1
   have hZImpl : hSetoidIdentity.det ≠ 0 := by
@@ -162,15 +162,15 @@ theorem detNeZero_41 (hp : (pts L).Nonempty) : (isKillingDistinct L K).det ≠ 0
   rw [hk K, ← RingHom.map_det, eq_intCast]
   exact_mod_cast hZImpl
 
-theorem lieAlgebraIsKilling_9 (hp : (pts L).Nonempty) : LieAlgebra.IsKilling K (CorootCarrier L K) := by
+theorem lieAlgebraIsKilling_9 (hp : (periodPoints L).Nonempty) : LieAlgebra.IsKilling K (CorootCarrier L K) := by
   refine ⟨(LieSubmodule.eq_bot_iff _).mpr fun x hx => ?_⟩
   rw [LieIdeal.mem_killingCompl] at hx
-  have hvImpl : isKillingDistinct L K *ᵥ x = 0 := by
+  have hvImpl : killingMatrix L K *ᵥ x = 0 := by
     ext i
     have := hx (show CorootCarrier L K from Pi.single i 1) (LieSubmodule.mem_top _)
     erw [killingFormEqTrace, castInProof_41, Matrix.trace_sum] at this
     simp only [Matrix.trace_sum, Matrix.trace_smul, castEqTrace, Pi.single_apply, smul_eq_mul] at this
-    simp only [Matrix.mulVec, dotProduct, isKillingDistinct, Matrix.of_apply, Pi.zero_apply]
+    simp only [Matrix.mulVec, dotProduct, killingMatrix, Matrix.of_apply, Pi.zero_apply]
     rw [← this]
     simp [ite_mul, Finset.sum_ite_eq', mul_comm]
   exact Matrix.eq_zero_of_mulVec_eq_zero (detNeZero_41 L K hp) hvImpl
@@ -450,7 +450,7 @@ theorem submoduleMembership_138 {I : adjoinFiniteDimensional n K} (hI : inlEqMvP
     exact sub_mem hy (extInProof hy1)
   have hz : ∀ χ : Weight K H (CorootCarrier L K), χ y2 = 0 := by
     intro χ
-    by_cases hValueEqZero_20 : χ.IsNonZero
+    by_cases argumentInProof_422 : χ.IsNonZero
     · by_cases hTrivSqZeroExt : χ ∈ weightInProof_3 H I
       · have argumentInProof_197 : U2Impl ≤ LinearMap.ker (Weight.toLinear K H (CorootCarrier L K) χ) := by
           refine Submodule.span_le.mpr ?_
@@ -461,8 +461,8 @@ theorem submoduleMembership_138 {I : adjoinFiniteDimensional n K} (hI : inlEqMvP
         have := argumentInProof_197 hy2
         rwa [LinearMap.mem_ker, Weight.toLinear_apply] at this
       · by_contra h
-        exact hTrivSqZeroExt (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hValueEqZero_20, iMembership_8 hI hByIdentity_669 h⟩)
-    · exact valueEqZero_1463 hValueEqZero_20 y2
+        exact hTrivSqZeroExt (Finset.mem_filter.mpr ⟨Finset.mem_univ _, argumentInProof_422, iMembership_8 hI hByIdentity_669 h⟩)
+    · exact valueEqZero_1463 argumentInProof_422 y2
   have polynomialIff_12 : y2 = 0 := by
     have hm : y2 ∈ ⨅ χ : Weight K H (CorootCarrier L K), χ.ker := by
       refine Submodule.mem_iInf _ |>.mpr fun χ => ?_
@@ -495,10 +495,10 @@ theorem corootEqZero_3 {I : adjoinFiniteDimensional n K} (hI : inlEqMvPolynomial
   have hS := minpolyMembership_5 hyeImpl hy0
   by_cases hWeightCorootEqZero : χ (weightCoroot H I t) = 0
   · have hEvalSubringEqZero : χ (coroot α) = 0 := by
-      by_cases hValueEqZero_20 : χ.IsNonZero
+      by_cases argumentInProof_422 : χ.IsNonZero
       · by_contra h
-        exact hreg χ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hValueEqZero_20, iMembership_8 hI (corootMemI hI hα) h⟩) hWeightCorootEqZero
-      · exact valueEqZero_1463 hValueEqZero_20 _
+        exact hreg χ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, argumentInProof_422, iMembership_8 hI (corootMemI hI hα) h⟩) hWeightCorootEqZero
+      · exact valueEqZero_1463 argumentInProof_422 _
     rw [Matrix.mulVec_smul, lieEqSmulOfMemRootSpaceLieEq H _ hy, hEvalSubringEqZero, zero_smul, smul_zero]
   · rw [lagrangeBasisEqZero_2 _ (Ne.symm hWeightCorootEqZero) hS, zero_smul, Matrix.mulVec_zero]
 

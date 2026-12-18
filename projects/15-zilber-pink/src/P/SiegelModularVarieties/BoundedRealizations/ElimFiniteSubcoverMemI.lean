@@ -27,30 +27,30 @@ private lemma continuousAtGtElim {g : MatrixMvPolynomialMatrixZeroLocus} {m e : 
   | inr k => exact (continuous_apply k).continuousAt.comp continuousAt_snd
 
 private lemma existsContinuousOnBall_2 {g : MatrixMvPolynomialMatrixZeroLocus} {m d e : Type} [Fintype m] [Fintype d] [Fintype e]
-    (hA : SubmoduleCharZeroCondition_2) (U : IooCarrierCondition g m) (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (finsuppStrictBound : d → ℂ)
-    (hw0 : MvPolynomial.eval finsuppStrictBound Q.h ≠ 0) (q : ZModTailDistSigData g e) (hq : q.1 ∈ U.Ω) :
-    ∃ N ∈ 𝓝 finsuppStrictBound, ∃ O : Set (ZModTailDistSigData g e), IsOpen O ∧ q ∈ O ∧ ∃ σ : (d → ℂ) → ZModTailDistSigData g e,
-      AnalyticOnNhd ℂ σ N ∧ ∀ w ∈ N, (σ w).1 ∈ U.Ω ∧ ∀ q' ∈ O, SubMatrixRelEqCases U Q w q' → q' = σ w := by
-  by_cases hs : SubMatrixRelEqCases U Q finsuppStrictBound q
-  · obtain ⟨σ, hσ, algebraMapInProof_146, hloc⟩ := hA g m d e U Q finsuppStrictBound q hs
+    (hA : SubmoduleCharZeroCondition_2) (U : IooCarrierCondition g m) (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (argumentInProof_399 : d → ℂ)
+    (hw0 : MvPolynomial.eval argumentInProof_399 Q.h ≠ 0) (q : ZModTailDistSigData g e) (hq : q.1 ∈ U.Ω) :
+    ∃ N ∈ 𝓝 argumentInProof_399, ∃ O : Set (ZModTailDistSigData g e), IsOpen O ∧ q ∈ O ∧ ∃ σ : (d → ℂ) → ZModTailDistSigData g e,
+      AnalyticOnNhd ℂ σ N ∧ ∀ w ∈ N, (σ w).1 ∈ U.Ω ∧ ∀ q' ∈ O, IsSolutionAt U Q w q' → q' = σ w := by
+  by_cases hs : IsSolutionAt U Q argumentInProof_399 q
+  · obtain ⟨σ, hσ, algebraMapInProof_146, hloc⟩ := hA g m d e U Q argumentInProof_399 q hs
     rw [nhds_prod_eq, Filter.eventually_prod_iff] at hloc
     obtain ⟨pa, hpa, pb, hpb, hp⟩ := hloc
     obtain ⟨O, hO, hOo, hPolynomialIdentity_4⟩ := _root_.eventually_nhds_iff.1 hpb
-    have mvPowerSeriesPderiv : ∀ᶠ w in 𝓝 finsuppStrictBound, (σ w).1 ∈ U.Ω := by
-      have hc : ContinuousAt (fun w => (σ w).1) finsuppStrictBound := continuousAt_fst.comp hσ.continuousAt
+    have mvPowerSeriesPderiv : ∀ᶠ w in 𝓝 argumentInProof_399, (σ w).1 ∈ U.Ω := by
+      have hc : ContinuousAt (fun w => (σ w).1) argumentInProof_399 := continuousAt_fst.comp hσ.continuousAt
       exact hc.preimage_mem_nhds (by rw [algebraMapInProof_146]; exact U.isOpen.mem_nhds hq)
     exact ⟨{w | pa w ∧ AnalyticAt ℂ σ w ∧ (σ w).1 ∈ U.Ω}, hpa.and (hσ.eventually_analyticAt.and mvPowerSeriesPderiv),
       O, hOo, hPolynomialIdentity_4, σ, fun w hw => hw.2.1,
       fun w hw => ⟨hw.2.2, fun q' hq' aevalElim_16 => hp hw.1 (hO q' hq') aevalElim_16⟩⟩
-  · obtain ⟨j, hj⟩ : ∃ j, subInProof_4 (Q.P j) finsuppStrictBound (Sum.elim (U.x q.1) q.2 j) ≠ 0 := by
+  · obtain ⟨j, hj⟩ : ∃ j, subInProof_4 (Q.P j) argumentInProof_399 (Sum.elim (U.x q.1) q.2 j) ≠ 0 := by
       by_contra h
       push Not at h
       exact hs ⟨hw0, hq, h⟩
-    have hcoImpl : ContinuousAt (fun p : (d → ℂ) × ZModTailDistSigData g e => Sum.elim (U.x p.2.1) p.2.2 j) (finsuppStrictBound, q) :=
+    have hcoImpl : ContinuousAt (fun p : (d → ℂ) × ZModTailDistSigData g e => Sum.elim (U.x p.2.1) p.2.2 j) (argumentInProof_399, q) :=
       ContinuousAt.comp (g := fun q' : ZModTailDistSigData g e => Sum.elim (U.x q'.1) q'.2 j) (f := Prod.snd)
         (continuousAtGtElim U hq j) continuousAt_snd
     have hc : ContinuousAt
-        (fun p : (d → ℂ) × ZModTailDistSigData g e => subInProof_4 (Q.P j) p.1 (Sum.elim (U.x p.2.1) p.2.2 j)) (finsuppStrictBound, q) :=
+        (fun p : (d → ℂ) × ZModTailDistSigData g e => subInProof_4 (Q.P j) p.1 (Sum.elim (U.x p.2.1) p.2.2 j)) (argumentInProof_399, q) :=
       (continuousInProof_51 (Q.P j)).continuousAt.comp (f := fun p : (d → ℂ) × ZModTailDistSigData g e =>
         (p.1, Sum.elim (U.x p.2.1) p.2.2 j))
         (continuousAt_fst.prodMk hcoImpl)
@@ -62,21 +62,21 @@ private lemma existsContinuousOnBall_2 {g : MatrixMvPolynomialMatrixZeroLocus} {
       fun w hw => ⟨hq, fun q' hq' aevalElim_16 => (hp hw (hO q' hq') (aevalElim_16.2.2 j)).elim⟩⟩
 
 theorem elimFiniteSubcoverMemI : ZeroLocusCondition := by
-  intro hA hB g m d e _ _ _ U Q finsuppStrictBound hw0
-  obtain ⟨K, hK, hKInclusion_2, logHeightLeFinrank⟩ := hB g m d e U Q finsuppStrictBound hw0
+  intro hA hB g m d e _ _ _ U Q argumentInProof_399 hw0
+  obtain ⟨K, hK, hKInclusion_2, logHeightLeFinrank⟩ := hB g m d e U Q argumentInProof_399 hw0
   choose N hN O hO hPolynomialIdentity_4 σ hσ hMem_42 using
-    fun q : K => existsContinuousOnBall_2 hA U Q finsuppStrictBound hw0 q.1 (hKInclusion_2 q.1 q.2)
+    fun q : K => existsContinuousOnBall_2 hA U Q argumentInProof_399 hw0 q.1 (hKInclusion_2 q.1 q.2)
   obtain ⟨t, ht⟩ := hK.elim_finite_subcover (fun i : K => O i) (fun i => hO i)
     (fun q hq => Set.mem_iUnion.2 ⟨⟨q, hq⟩, hPolynomialIdentity_4 ⟨q, hq⟩⟩)
-  have hallImpl : ∀ᶠ w in 𝓝 finsuppStrictBound, MvPolynomial.eval w Q.h ≠ 0 ∧
-      (∀ q, SubMatrixRelEqCases U Q w q → ∃ γ ∈ U.Γ, inrIdentity γ q ∈ K) ∧ ∀ i ∈ t, w ∈ N i :=
+  have hallImpl : ∀ᶠ w in 𝓝 argumentInProof_399, MvPolynomial.eval w Q.h ≠ 0 ∧
+      (∀ q, IsSolutionAt U Q w q → ∃ γ ∈ U.Γ, inrIdentity γ q ∈ K) ∧ ∀ i ∈ t, w ∈ N i :=
     ((MvPolynomial.continuous_eval Q.h).continuousAt.eventually_ne hw0).and
       (logHeightLeFinrank.and ((Filter.eventually_all_finset t).2 fun i _ => hN i))
   obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff_ball.1 hallImpl
   refine ⟨r, hr, (fun i : K => (σ i, O i)) '' (t : Set K), t.finite_toSet.image _,
     fun w hw => (hball w hw).1, ?_, ?_⟩
   · rintro b ⟨i, hi, rfl⟩
-    have hsub : ball finsuppStrictBound r ⊆ N i := fun w hw => (hball w hw).2.2 i hi
+    have hsub : ball argumentInProof_399 r ⊆ N i := fun w hw => (hball w hw).2.2 i hi
     exact ⟨(hσ i).mono hsub, hO i, fun w hw => hMem_42 i w (hsub hw)⟩
   · intro w hw q hq
     obtain ⟨γ, hγ, hToSubfieldIdentity⟩ := (hball w hw).2.1 q hq

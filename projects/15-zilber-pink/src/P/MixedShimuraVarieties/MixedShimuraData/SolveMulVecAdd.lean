@@ -10,7 +10,7 @@ namespace MixedShimura.ComapIdentityIsGaloisCondition
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S MixedShimura.ModelSequenceOfBlowupsCondition
 open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup Pt SubringIsHomogeneousOneData pNeEval ofRealIdentity ComplexStructureFacts matrixInProof_36 matrixInProof_37)
 open SiegelModularVarieties.SequenceOfBlowupsCondition (isTranscendenceBasisEqTrdeg sym)
-open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition matrixInProof_12 rankLeMinpoly morGt ssImpl detEqUniv subringInProof_9 subalgebraInProof_3 e3Impl)
+open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition matrixInProof_12 rankLeMinpoly morGt ssImpl upperLeftSiegelDomain subringInProof_9 subalgebraInProof_3 e3Impl)
 section
 variable {ι a b : Type} {R : Subalgebra ℂ (ι → ℂ)} {F : ι → Matrix a b ℂ}
 theorem valuationBound (h : ConstAlgebraMapMemCondition R F) : PrimrecConstCondition R F := fun i j => h (entryLinearMap ℂ ℂ i j)
@@ -27,11 +27,11 @@ theorem convRhsPiEqSumUnivEq (x : MatrixMvPolynomialCondition n ℚ) : toPArithm
   simp [toPArithmeticAction, Fintype.linearCombination_apply, mvPolynomialEqA]
 theorem linearCombinationApplyMatrixEq (f : R →+ R') (x : MatrixMvPolynomialCondition n R) : (toPArithmeticAction e R x).map f = toPArithmeticAction e R' (f ∘ x) := by
   ext; simp [toPArithmeticAction, Fintype.linearCombination_apply, Matrix.sum_apply, mvPolynomialInProof_5, mul_comm (x _), ← Rat.smul_def, mul_comm (f _), map_rat_smul]
-theorem mvPolynomialIdentity_400 (x : MatrixMvPolynomialCondition n ℚ) : toPArithmeticAction e R (ofRealIdentity_3 R x) = mvPolynomialInProof_5 R (e.ρ x) := convRhsPiEqSumUnivEq e x ▸ (linearCombinationApplyMatrixEq e (Rat.castHom R).toAddMonoidHom x).symm
+theorem mvPolynomialIdentity_400 (x : MatrixMvPolynomialCondition n ℚ) : toPArithmeticAction e R (cast R x) = mvPolynomialInProof_5 R (e.ρ x) := convRhsPiEqSumUnivEq e x ▸ (linearCombinationApplyMatrixEq e (Rat.castHom R).toAddMonoidHom x).symm
 theorem mulIdentity_775 (x y : MatrixMvPolynomialCondition n R) : toPArithmeticAction e R (ad D.L R x *ᵥ y) = toPArithmeticAction e R x * toPArithmeticAction e R y - toPArithmeticAction e R y * toPArithmeticAction e R x := sumIdentity_20 _ (fun i j => by
   rw [← mvPolynomialIdentity_15, ← mvPolynomialIdentity_15, ← show ∀ P Q : matrixSymplecticGroup (g + r) ℚ, mvPolynomialInProof_5 R (P - Q) = mvPolynomialInProof_5 R P - mvPolynomialInProof_5 R Q from map_sub (Rat.castHom R).mapMatrix,
     ← (e.colIdentity _).2.2, ← mvPolynomialIdentity_400]
-  exact congrArg (toPArithmeticAction e R) (funext fun k => by simp [ofRealIdentity_3, ad, Pi.single_apply])) x y
+  exact congrArg (toPArithmeticAction e R) (funext fun k => by simp [cast, ad, Pi.single_apply])) x y
 theorem mulVecMulVecColIdentityEq (x y : MatrixMvPolynomialCondition n R) : mvPolynomialInProof_5 R e.α *ᵥ ad D.L R x *ᵥ y = ad B.D.L R (mvPolynomialInProof_5 R e.α *ᵥ x) *ᵥ mvPolynomialInProof_5 R e.α *ᵥ y := by
   rw [mulVec_mulVec, mulVec_mulVec, show mvPolynomialInProof_5 R e.α * ad D.L R x = ad B.D.L R (mvPolynomialInProof_5 R e.α *ᵥ x) * mvPolynomialInProof_5 R e.α from
     mEqN fun φ => by rw [algebraMapEqMul_2, algebraMapEqMul_3, S.matrixIdentityMapNegEq, S.matrixIdentityMapNegEq, castHomIdentity_2, (e.colIdentity _).2.1]]
@@ -50,7 +50,7 @@ theorem hm2Impl (h : s ∈ G D ℂ 2) : MvPolynomialIsHomogeneousCondition D.L (
   refine ⟨fun x => ?_, by rw [matrixMapNegEq, add_mul, mul_add, mul_add, mul_neg (ad D.L ℂ s), z s h]; simp⟩
   rw [add_mulVec, one_mulVec, addIdentity_2, add_mul (ad D.L ℂ x), mul_add (ad D.L ℂ (_ *ᵥ _)), z _ (top h x), mulIdentity_3]
   noncomm_ring
-theorem hmcImpl {a : FlipCondition n ℝ} (h : ArithmeticActionCondition_2 D μ₀ a) : MvPolynomialIsHomogeneousCondition D.L (matrixInProof_12 a) ∧ matrixInProof_12 a * matrixInProof_12 a⁻¹ = 1 := by
+theorem hmcImpl {a : FlipCondition n ℝ} (h : IsAut D μ₀ a) : MvPolynomialIsHomogeneousCondition D.L (matrixInProof_12 a) ∧ matrixInProof_12 a * matrixInProof_12 a⁻¹ = 1 := by
   refine ⟨fun x => ?_, by rw [← zMod_10, mul_nonsing_inv _ h.1.isUnit]; exact Matrix.map_one _ ofReal_zero ofReal_one⟩
   have k : ∀ u, matrixInProof_12 a * ad D.L ℂ (comapIdentity u) = ad D.L ℂ (matrixInProof_12 a *ᵥ comapIdentity u) * matrixInProof_12 a := fun u => by
     rw [matrixInProof_12, ← comapIdentityEqOfReal, comapIdentityEqOfRealHom, comapIdentityEqOfRealHom]; exact (zMod_10 _ _).symm.trans ((congrArg matrixInProof_12 (h.2.1 u)).trans (zMod_10 _ _))
@@ -61,9 +61,9 @@ theorem finrankIdentity {a a' : FlipCondition n ℂ} (h : MvPolynomialIsHomogene
   refine ⟨m, ?_, (rank_mul_eq_right_of_isUnit_det _ _ (det_transpose a ▸ isUnit_det_of_right_inverse h.2)).trans f.2.2⟩
   change _ * (aᵀ * of F) = -(aᵀ * of F)
   rw [← Matrix.mul_assoc, ← transpose_mul, h.1, mulVec_mulVec, h.2, one_mulVec, transpose_mul, Matrix.mul_assoc, f.2.1, Matrix.mul_neg]
-theorem mvPolynomialEqAeval (m : μ ∈ hermitianDomain D μ₀) : (e.σ μ).1 ∈ detEqUniv g r ∧ (e.σ μ).2 ∈ B.D.X ∧ comapIdentity (e.σ μ).2 = I • mvPolynomialInProof_5 ℂ e.α *ᵥ μ ∧
+theorem mvPolynomialEqAeval (m : μ ∈ hermitianDomain D μ₀) : (e.σ μ).1 ∈ upperLeftSiegelDomain g r ∧ (e.σ μ).2 ∈ B.D.X ∧ comapIdentity (e.σ μ).2 = I • mvPolynomialInProof_5 ℂ e.α *ᵥ μ ∧
     OptimalSubvarieties.grImpl (e.σ μ).1 = (2 * I) • toPArithmeticAction e ℂ μ := have := (e.pt μ _).1 ⟨m, rfl⟩; ⟨this.1.1, this.1.2, this.2⟩
-variable (l : ComplexStructureFacts) (M : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) (auImpl : SubfieldCountableCondition) (h₀ : μ₀ ∈ pts D)
+variable (l : ComplexStructureFacts) (M : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) (auImpl : SubfieldCountableCondition) (h₀ : μ₀ ∈ periodPoints D)
 include auImpl h₀ in
 theorem cardEqLinearMap (f : IsFrame D μ₀ μ F) {x} (h : (of F)ᵀ *ᵥ x = 0) : ∃ z, x = ad D.L ℂ μ *ᵥ z + z := by
   obtain ⟨a, s, ha, hs, q⟩ := ((auImpl n D μ₀ h₀).2.1 μ f.1).2.1
@@ -87,7 +87,7 @@ theorem cardEqLinearMap (f : IsFrame D μ₀ μ F) {x} (h : (of F)ᵀ *ᵥ x = 0
       omega)).ge h
   exact ⟨z, by rw [← e, mulVecLin_apply, add_mulVec, one_mulVec]⟩
 include l M NumberFieldValuationCondition
-theorem matrixIdentity_139 {a} (ha : ArithmeticActionCondition_2 D μ₀ a) (m : μ ∈ hermitianDomain D μ₀) : (ssImpl (e.σ (matrixInProof_12 a *ᵥ μ)).1).map im = (ssImpl (e.σ μ).1).map im := by
+theorem matrixIdentity_139 {a} (ha : IsAut D μ₀ a) (m : μ ∈ hermitianDomain D μ₀) : (ssImpl (e.σ (matrixInProof_12 a *ᵥ μ)).1).map im = (ssImpl (e.σ μ).1).map im := by
   have k : ∀ μ ∈ hermitianDomain D μ₀, toPArithmeticAction e ℝ (ad D.L ℝ (im ∘ ((2 * I) • μ)) *ᵥ (re ∘ ((2 * I) • μ))) = analyticAtIdentity 0 0 0 ((4 : ℝ) • (ssImpl (e.σ μ).1).map im) :=
     fun μ m => by
       rw [← mulIdentity_238 l M NumberFieldValuationCondition (mvPolynomialEqAeval e m).1, (mvPolynomialEqAeval e m).2.2.2, ← map_smul, mulIdentity_775]

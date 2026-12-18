@@ -15,7 +15,7 @@ namespace Arithmetic.AbelianHeights.ExplicitInequalitiesImpl
 
 open Arithmetic.V.EffectiveForm Arithmetic.EffectiveAlgebra
 
-theorem hclearHunit_3 {G G' : ℕ → ℕ} (lamTop : ClosedConditionDimCondition 1 G G')
+theorem hclearHunit_3 {G G' : ℕ → ℕ} (lamTop : JumpLift 1 G G')
     (existsSmall_2 : MatrixMvPolynomialCondition_14 G) (hR : SpecialLinearGroupData G) : LinearOrderFamCondition_2 G' :=
   hmonoLeRfl
     (hclearHunit_2 mvPolynomialInductionOn_9 ringHomKer_17)
@@ -23,7 +23,7 @@ theorem hclearHunit_3 {G G' : ℕ → ℕ} (lamTop : ClosedConditionDimCondition
     (specialiseMvPolynomial mvPolynomialInductionOn_7) hstepHstepMat
     lamTop existsSmall_2 hR
 
-theorem hclearHunit (G G' : ℕ → ℕ) (lamTop : ClosedConditionDimCondition 1 G G')
+theorem hclearHunit (G G' : ℕ → ℕ) (lamTop : JumpLift 1 G G')
     (h : PairFilterLogUpdateCommData G ∧ CharZeroIntermediateFieldCondition_2 G ∧ CharZeroDerivationCondition G) : LinearOrderFamCondition_2 G' :=
   hclearHunit_3 lamTop h.2.1.2.2.2.2.2.1 h.2.2.1
 

@@ -341,7 +341,7 @@ theorem monotoneIterateOfIdLeLtAckRight {F : ℕ → ℕ} (g : submoduleCompleti
   have hr : r ≤ AckLeAckLtAckRightTheory.finrankEqSubmodule R := by
     have h1 : r ≤ (univImage_24 m.κ d).card := by
       simpa using Fintype.card_le_of_injective σ hσ
-    exact h1.trans ((univImageLeCard_2 d).trans (AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (by omega) (by omega)))
+    exact h1.trans ((univImageLeCard_2 d).trans (AckLeAckLtAckRightTheory.pow_le_of_le_add_two (by omega) (by omega)))
   have hAlgebraMapEqBy_49 : IsAlgebraicSubringCondition (AckLeAckLtAckRightTheory.finrankEqSubmodule^[20] R) (M.map (algebraMap AlgebraicNumbersImpl ℂ)).det := by
     refine detInProof_20 hB hr _ fun i j => ?_
     rw [Matrix.map_apply, hMatrixDistinct]

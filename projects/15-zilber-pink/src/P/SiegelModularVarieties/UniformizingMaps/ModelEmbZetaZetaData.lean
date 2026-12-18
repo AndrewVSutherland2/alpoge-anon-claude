@@ -116,7 +116,7 @@ theorem monSpanBound : SubmoduleConditionSubmoduleCondition_4 := by
     hn.normal _ ⟨p, hp, rfl⟩ _ (Submodule.subset_span ⟨A, hA, rfl⟩)⟩
   have hSymIdentity_3 : ∀ p ∈ S, ∀ q ∈ S, sym (Z.pr q.2.1) ∈ SiegelModularVarieties.submoduleSubmodule 𝔫 (sym (Z.pr p.2.1)) := fun p hp q hq =>
     ⟨(Z.analyticAtGtPolynomial q hq).2, hn.diff _ ⟨q, hq, rfl⟩ _ ⟨p, hp, rfl⟩⟩
-  have hc : ∀ p ∈ S, TotalDegreeValuationSubringCondition Z p.2.1 ∈ detEqUniv g r ∧ rankLeMinpoly (TotalDegreeValuationSubringCondition Z p.2.1) = sym (Z.pr p.2.1) ∧ morGt (TotalDegreeValuationSubringCondition Z p.2.1) = Z.v p.2.1 ∧
+  have hc : ∀ p ∈ S, TotalDegreeValuationSubringCondition Z p.2.1 ∈ upperLeftSiegelDomain g r ∧ rankLeMinpoly (TotalDegreeValuationSubringCondition Z p.2.1) = sym (Z.pr p.2.1) ∧ morGt (TotalDegreeValuationSubringCondition Z p.2.1) = Z.v p.2.1 ∧
       ssImpl (TotalDegreeValuationSubringCondition Z p.2.1) = matrixInProof_12 (Z.s₁ p.2.1) + I • matrixInProof_12 (Z.s₂ p.2.1) := fun p hp => by
     obtain ⟨a, b, c, d, -⟩ := (connInProof_3 g r).2.1 _ (Z.analyticAtGtPolynomial p hp).2 (Z.v p.2.1) _ (matrixIsSymm_12 Z hp)
     exact ⟨a, b, c, d⟩

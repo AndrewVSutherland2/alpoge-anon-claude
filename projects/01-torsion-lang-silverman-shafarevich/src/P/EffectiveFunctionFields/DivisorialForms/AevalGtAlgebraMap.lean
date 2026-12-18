@@ -12,12 +12,12 @@ open scoped Nat
 
 variable {g M : ℕ}
 
-private theorem bStrictBound {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b :=
+private theorem bStrictBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b :=
   calc b < b + 2 := by omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G b := hG.2 b
 
-private theorem powLePowLeftPowLePowRightLe_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 4 ≤ G b :=
+private theorem powLePowLeftPowLePowRightLe_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 4 ≤ G b :=
   calc 4 = 2 ^ 2 := rfl
     _ ≤ (b + 2) ^ 2 := Nat.pow_le_pow_left (by omega) 2
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
@@ -75,7 +75,7 @@ private theorem aevalGtAlgebraMap_5 {K σ ι : Type} [Field K] [CharZero K] (v :
       (RingHom.etale_algebraMap.2 hEt)
   exact (aevalIffNatAbs v e t I hI (N : ℤ) hN' hu).2 hθ
 
-theorem aevalGtAlgebraMap {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M}
+theorem aevalGtAlgebraMap {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : ArithmeticAbelianHeightsCondition_8 G) {P : GenRootAlgebraMapWeightedData g M}
     {s B : ℕ} (hP : LevelSizedElimConeData P s) (hsB : s ≤ B) (hgood : ArithmeticAbelianHeightsCondition_13 g M)
     {c : ℕ} (hc : 0 < c) (W : Frame g M → MvPolynomial P.CardCarrier ℤ)
     (hW : ∀ f, aeval P.cardCarrier (W f) = c * algebraMap (subalgebraOpens g) (FractionRingSubalgebraOpensCarrier g) (subalgebraOpens_3 M f))

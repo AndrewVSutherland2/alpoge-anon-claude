@@ -159,7 +159,7 @@ theorem logLeSqrt_10 {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) :
   have hle1 : Real.sqrt x ≤ 1 := by
     have := Real.sqrt_le_sqrt h1
     rwa [Real.sqrt_one] at this
-  have differentiableOnEqExp : Real.log (Real.sqrt x) = Real.log x / 2 := Real.log_sqrt h0
+  have argumentInProof_397 : Real.log (Real.sqrt x) = Real.log x / 2 := Real.log_sqrt h0
   have hkeyImpl : Real.sqrt x * (-Real.log (Real.sqrt x)) ≤ 1 := by
     have h := Real.log_le_sub_one_of_pos (inv_pos.mpr hsq)
     rw [Real.log_inv] at h
@@ -167,7 +167,7 @@ theorem logLeSqrt_10 {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) :
     nlinarith
   have hneg : -(x * Real.log x) ≤ 2 * Real.sqrt x := by
     have e : -(x * Real.log x) = 2 * Real.sqrt x * (Real.sqrt x * (-Real.log (Real.sqrt x))) := by
-      rw [differentiableOnEqExp]
+      rw [argumentInProof_397]
       calc -(x * Real.log x) = -((Real.sqrt x * Real.sqrt x) * Real.log x) := by rw [hss]
         _ = _ := by ring
     rw [e]

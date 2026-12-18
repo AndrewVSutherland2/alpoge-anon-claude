@@ -9,7 +9,7 @@ open Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 open AbcStatement (ht)
 open Arithmetic.WittVectorMethod.Core (ModelInProof)
 open Arithmetic.V.DegreeOneTransfer (specialize SubmoduleDenCondition MvPolynomialDenCondition MvPolynomialIsHomogeneousCondition_5)
-open Arithmetic.V.EffectiveForm (Bounded NumberFieldQuotOfSizeCondition ChainLiftValidData)
+open Arithmetic.V.EffectiveForm (Bounded NumberFieldQuotOfSizeCondition HoldsAbove)
 open Fintype (card)
 
 variable (a : ℕ) (G : ℕ → ℕ)
@@ -102,7 +102,7 @@ theorem bGtLtSuccSelf (s : MaxFieldWideLeafData) (maxInProof_9 : ArithmeticRelat
     (numBoundInProof : IntermediateFieldSubmoduleMatrixData EffectiveForm.ModelProximityRelations.PrimeCharPCondition_23) (matrixCard : IntermediateFieldSubmoduleMatrixData EffectiveForm.ModelProximityRelations.NatDegreeCardCondition) (input : IntermediateFieldSubmoduleMatrixData DenCofCondition_2)
     (weights : IntermediateFieldSubmoduleMatrixData EffectiveForm.ModelProximityRelations.MvPolynomialBoundedDegreeCondition_5) (base : IntermediateFieldSubmoduleMatrixData EffectiveForm.ModelProximityRelations.MvPolynomialNatDegreeCondition) (cover : IntermediateFieldSubmoduleMatrixData ModelPrimeCondition)
     (descendsImpl : IdealMvPolynomialCondition_31 a (existsLogCard a 5)) (family : ModelIsAdmissibleCondition_3 a (existsLogCard a 6)) :
-    ChainLiftValidData (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) := by
+    HoldsAbove (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) := by
   have up : ∀ i, MatrixTranslateIsSymmPhaseCases a (existsLogCard a i) (existsLogCard a (i + 1)) := fun _ => bGtPowLePowRight bGt (Nat.lt_succ_self _)
   have leaf : ∀ {P}, IntermediateFieldSubmoduleMatrixData P → ∀ j, P (existsLogCard a (j + 1)) := fun h j => h a _ _ (bGtPowLePowRight bGt j.succ_pos)
   have matrixEqFinitePlace : ∀ b Q, existsLogCard a 2 (b + Q) ≤ (Q + 2) ^ existsLogCard a 2 b := fun b Q => by

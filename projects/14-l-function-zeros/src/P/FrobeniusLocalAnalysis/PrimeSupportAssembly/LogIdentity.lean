@@ -61,7 +61,7 @@ theorem logIdentity_6 (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElementCons
   have expInProof_150 : (subalgebraInProof.K : ℝ) * subalgebraInProof.η = Real.log subalgebraInProof.x := subalgebraInProof.valuationIdentityIdentity_5
   have hLe_71 : subalgebraInProof.η ≤ 1 / 50 := subalgebraInProof.hLe_3
   have hLogHeightEqBy : 0 < subalgebraInProof.x ^ 6 := by positivity
-  have differentiableOnEqExp : Real.log subalgebraInProof.x + 1 ≤ subalgebraInProof.x := by linarith [Real.log_le_sub_one_of_pos hx0]
+  have argumentInProof_397 : Real.log subalgebraInProof.x + 1 ≤ subalgebraInProof.x := by linarith [Real.log_le_sub_one_of_pos hx0]
   have h3 : (subalgebraInProof.sc.n : ℝ) * R.valuationBound_2 * (((subalgebraInProof.K + 2 : ℕ) : ℝ) + 4) ≤ 1 := by
     push_cast
     have hScInProof_4 : 0 ≤ (subalgebraInProof.K : ℝ) + 2 + 4 := by positivity

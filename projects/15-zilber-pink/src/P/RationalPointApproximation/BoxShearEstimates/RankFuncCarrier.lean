@@ -104,7 +104,7 @@ theorem injectiveBound (hA : NumberFieldAlgebraMapCondition d C) (h₀ : 10 ≤ 
   filter_upwards [mulLeLam_2 h₀, sumLeData hA h₀ 21, lamBound_2, cLeLam (4 * C), antitoneStrictBound,
     lamBound 1 16] with s hs hSLeUniv hp hCardIdentity_35 hti hJImpl
   intro r z₀ g σ fin cellInProof hr hD hinj
-  obtain ⟨hLamEqBy_5, differentiableOnEqExp, -, -⟩ := hs r hr
+  obtain ⟨hLamEqBy_5, argumentInProof_397, -, -⟩ := hs r hr
   have hl : 0 < s.lam := by linarith
   have intermediateFieldAdjoin_53 := lamIdentity_5 hl.le 16
   have hT : s.tiImpl 16 * s.lam ^ 16 = 1 := by simpa [Sc.tiImpl] using lamIdentity_8 hl 0 16
@@ -115,7 +115,7 @@ theorem injectiveBound (hA : NumberFieldAlgebraMapCondition d C) (h₀ : 10 ≤ 
   refine ⟨hfin, hDl.trans ?_, ?_⟩
   · have h₁ : C * (2 * r) ^ 2 * Real.log (2 * (s.boxSubmoduleZMod C₀ + 1) * (2 * r)) ≤
         C * (2 * s.lam ^ 20) ^ 2 * s.lam :=
-      (mul_le_mul_of_nonneg_left differentiableOnEqExp (mul_nonneg hA.nonneg (sq_nonneg _))).trans
+      (mul_le_mul_of_nonneg_left argumentInProof_397 (mul_nonneg hA.nonneg (sq_nonneg _))).trans
         (by have := hA.nonneg; gcongr)
     rw [intermediateFieldAdjoin_53]
     nlinarith [mul_le_mul_of_nonneg_left h₁ hT0Impl, congrArg (4 * C * s.lam ^ 25 * ·) hT,
@@ -128,7 +128,7 @@ theorem injectiveBound (hA : NumberFieldAlgebraMapCondition d C) (h₀ : 10 ≤ 
   · rw [hCardLeR]; push_cast
     nlinarith [mul_le_mul_of_nonneg_right (by linarith : 2 ≤ s.lam) (pow_pos hl 20).le,
       pow_succ s.lam 20]
-  · rw [hCardLeR, hH]; push_cast; exact differentiableOnEqExp.trans (le_self_pow₀ (by linarith) (by norm_num))
+  · rw [hCardLeR, hH]; push_cast; exact argumentInProof_397.trans (le_self_pow₀ (by linarith) (by norm_num))
   · have e : ∑ v, d.D (E.z v) = s.lam ^ 16 * d.D z₀ := by
       rw [← hsum, ← mul_assoc, show s.lam ^ 16 * (s.polynomialMvPolynomial 16 : ℝ) = 1 by rw [intermediateFieldAdjoin_53, mul_comm, hT],
         one_mul]; simp only [hE, dataInProof_2]

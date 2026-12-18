@@ -46,8 +46,8 @@ end PlaceImpl
 
 variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {k : ℕ} (E : SupportMonomialDataMatrixDegData A k) (ℓ : Nat.Primes) {u : ℤ} {z : A.M.F} {R : ℕ}
 
-theorem truncBound_2 (e n : ℕ) : rationalImage (trunc ℤ n e) (E.sections e) ≤ (E.saturatedHull e).supportMemIdeal 1 n := by
-  unfold rationalImage BinaryForms.SaturatedFamily.supportMemIdeal
+theorem truncBound_2 (e n : ℕ) : rationalImage (trunc ℤ n e) (E.sections e) ≤ (E.saturatedHull e).truncComap 1 n := by
+  unfold rationalImage BinaryForms.SaturatedFamily.truncComap
   rw [truncIdentity_2]
   refine le_trans ?_ (le_iSup _ e)
   rw [BinaryForms.matrixEqOne_3, SubmoduleSystem.Sub.comapIffValuation_4]
@@ -74,7 +74,7 @@ theorem padicValIntLeEvalDistinct (h₀ : E.subalgebraMvPolynomial (0, 1)) (hu :
   have hUnfoldIdentity : A.localImageDefectENNReal ℓ (ev 0 e) (E.sections e) ≠ ∞ :=
     ArithmeticGaussianGeometry.matrixDistinct ℓ (d.summable _ _ (ArithmeticGaussianGeometry.finInProof E.toData E.fin e))
   have hfin := ENNReal.add_ne_top.2 ⟨ENNReal.mul_ne_top (ENNReal.natCast_ne_top (2 * R)) hUnfoldIdentity,
-    ENNReal.ofReal_ne_top (r := padicValInt ℓ u * FiniteMassSubmoduleSystem.rank ((E.saturatedHull e).supportMemIdeal 1 (2 * R)))⟩
+    ENNReal.ofReal_ne_top (r := padicValInt ℓ u * FiniteMassSubmoduleSystem.rank ((E.saturatedHull e).truncComap 1 (2 * R)))⟩
   have hRealEqTrue := ENNReal.toReal_mono hfin key
   rw [ENNReal.toReal_add (ne_top_of_le_ne_top hfin (le_self_add.trans key)) ENNReal.ofReal_ne_top,
     ENNReal.toReal_add (ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) hUnfoldIdentity) ENNReal.ofReal_ne_top,

@@ -30,10 +30,10 @@ theorem logBound_260 (wr : CharZeroCastCondition) (auImpl : SpecialPointFrobeniu
   obtain ⟨c, hc⟩ := idealSpanIdentity_18 wr D
   obtain ⟨e, he⟩ := valuationBound_5
   obtain ⟨cH, ch⟩ := ch
-  have submoduleInProof_24 : 0 < (2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs := mul_pos (Nat.factorial_pos _) (Int.natAbs_pos.2 fun z =>
-    detNeZero (R := ℚ) D.mem ((Int.cast_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [z, Int.cast_zero])))
+  have submoduleInProof_24 : 0 < (2 * c).factorial * (killingMatrix D.L ℤ).det.natAbs := mul_pos (Nat.factorial_pos _) (Int.natAbs_pos.2 fun z =>
+    detNeZero (R := ℚ) D.mem ((Int.cast_det (killingMatrix D.L ℤ)).symm.trans (by rw [z, Int.cast_zero])))
   have := PureShimuraBounds.Y.SizeBoundAt.differentiableOnGtEval (show Fintype.card (I c) ≤ 2 * c + 1 by rw [Fintype.card_coe, Int.card_Icc]; omega)
-  refine ⟨c, (nLePow_14 (Fintype.card (I c → I c)) e D.n ((2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs) cH).instMaxInProof
+  refine ⟨c, (nLePow_14 (Fintype.card (I c → I c)) e D.n ((2 * c).factorial * (killingMatrix D.L ℤ).det.natAbs) cH).instMaxInProof
     fun K hK 𝔱 x δ N j mt i f inlInr_2 g totalDegreeIffEval => ?_⟩
   obtain ⟨π, R, ν, pj, intermediateFieldFrame, subalgebraInProof_9, t⟩ := proj auImpl mt i f inlInr_2 g
   obtain ⟨h, E, H, e0⟩ := hc 𝔱 x π mt pj
@@ -59,8 +59,8 @@ theorem logBound_260 (wr : CharZeroCastCondition) (auImpl : SpecialPointFrobeniu
   have R1Impl := Int.natAbs_pos.2 intermediateFieldFrame
   have valuationLtOne := fun (F Γ : Type) [Field F] [CharZero F] [LinearOrderedCommGroupWithZero Γ] (v : Valuation F Γ) h E
     (H : CastCharZeroIntegerData D.L c h E) e => algebIdentity v H e totalDegreeIffEval t
-  have lt : log (N * R.natAbs * ((2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs) : ℕ) ≤ (D.n + 1 : ℕ) * log N + D.n +
-      ((2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs : ℕ) := by
+  have lt : log (N * R.natAbs * ((2 * c).factorial * (killingMatrix D.L ℤ).det.natAbs) : ℕ) ≤ (D.n + 1 : ℕ) * log N + D.n +
+      ((2 * c).factorial * (killingMatrix D.L ℤ).det.natAbs : ℕ) := by
     have := log_le_log (Nat.cast_pos.2 R1Impl) (Nat.cast_le.2 subalgebraInProof_9)
     have l2Impl := mul_le_mul_of_nonneg_left (log_le_sub_one_of_pos two_pos) (D.n.cast_nonneg (α := ℝ))
     generalize (2 * c).factorial * _ = W at submoduleInProof_24

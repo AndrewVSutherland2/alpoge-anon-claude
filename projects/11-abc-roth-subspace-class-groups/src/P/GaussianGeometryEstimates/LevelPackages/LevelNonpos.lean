@@ -20,11 +20,11 @@ private theorem mulIdentity_918 (N : ℕ) (y : A.M.F) :
     d.D ((N : ℝ≥0) • y) = N * d.D y := by
   simpa using d.natAbsEqMul_2 (N : ℝ≥0) 0 y
 
-private theorem degBoundInProof_13 {y : A.M.F} {R : ℕ} (xEqZero : A.IsFiniteStepGenerated y) (hy : BinaryForms.IsIntegerStepWithin y R)
+private theorem degBoundInProof_13 {y : A.M.F} {R : ℕ} (argumentInProof_444 : A.IsFiniteStepGenerated y) (hy : BinaryForms.IsIntegerStepWithin y R)
     (l : ℤ) : -d.deg (y.step l) ≤ d.D y := by
-  have hsum := d.iocIdentity_2 (ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv A) xEqZero hy
+  have hsum := d.iocIdentity_2 (ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv A) argumentInProof_444 hy
   simp only [d.trivIdentity, d.trivEqDeg] at hsum
-  have nonneg : ∀ i : ℤ, 0 ≤ -d.deg (y.step i) := fun i => neg_nonneg.2 (d.nonpos _ (xEqZero.2 _))
+  have nonneg : ∀ i : ℤ, 0 ≤ -d.deg (y.step i) := fun i => neg_nonneg.2 (d.nonpos _ (argumentInProof_444.2 _))
   rw [hsum, ← Finset.sum_neg_distrib]
   by_cases hl : l ∈ Finset.Ioc (-(R : ℤ)) R
   · exact Finset.single_le_sum (fun i _ => nonneg i) hl
@@ -41,10 +41,10 @@ private theorem degBoundInProof_13 {y : A.M.F} {R : ℕ} (xEqZero : A.IsFiniteSt
       rw [mono, d.degEqZero, neg_zero]
 
 private theorem logBound_705 {C : ℝ} (hC : d.LogPrimesLogCondition C) {y z : A.M.F} {R : ℕ}
-    (hR : 1 ≤ R) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : BinaryForms.IsIntegerStepWithin y R) (hz : BinaryForms.IsIntegerStepWithin z R) :
+    (hR : 1 ≤ R) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : BinaryForms.IsIntegerStepWithin y R) (hz : BinaryForms.IsIntegerStepWithin z R) :
     d.D (y ⊞₂ z) ≤ d.D y + d.D z + C * R * Real.log (2 * R / 1) := by
   simpa only [d.trivIdentity] using d.logBound_30 (ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv A) hC one_pos
-    (by exact_mod_cast hR) xEqZero subringInProof_8 (supportMonomialIff.2 hy) (supportMonomialIff.2 hz)
+    (by exact_mod_cast hR) argumentInProof_444 subringInProof_8 (supportMonomialIff.2 hy) (supportMonomialIff.2 hz)
 
 end
 
@@ -106,36 +106,36 @@ theorem SupportMonomialCondition_6.mono (h : K.AddBoundPowBoundLevelLamLevelData
   ⟨hy.1, hy.2.1.mono (Nat.mul_le_mul_right _ hc),
     hy.2.2.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hc) h.valuePos_12.le)⟩
 
-theorem levelEq_3 (g : subgroupEquiv) {y : A.M.F} (hy : A.IsFiniteStepGenerated y) : d.D (g • y) = d.D y :=
+theorem levelEq_3 (g : mixedRenamingGroup) {y : A.M.F} (hy : A.IsFiniteStepGenerated y) : d.D (g • y) = d.D y :=
   d.actNatAbsEq g hy
 
-theorem levelEq_2 (g : subgroupEquiv) {y : A.M.F} (hy : A.IsFiniteStepGenerated y) : radius (g • y).shiftByNegFirstMoment = radius y.shiftByNegFirstMoment :=
+theorem levelEq_2 (g : mixedRenamingGroup) {y : A.M.F} (hy : A.IsFiniteStepGenerated y) : radius (g • y).shiftByNegFirstMoment = radius y.shiftByNegFirstMoment :=
   CastRingHomSeparableCondition.isometryDistEqEq_3 g y
 
-theorem SupportMonomialCondition_6.smul (h : K.AddBoundPowBoundLevelLamLevelData) (g : subgroupEquiv) {c : ℕ} {y : A.M.F} (hy : K.SupportMonomialCondition_6 c y) :
+theorem SupportMonomialCondition_6.smul (h : K.AddBoundPowBoundLevelLamLevelData) (g : mixedRenamingGroup) {c : ℕ} {y : A.M.F} (hy : K.SupportMonomialCondition_6 c y) :
     K.SupportMonomialCondition_6 c (g • y) :=
   ⟨hy.1.valuationStrictBound g, TransIsBigOCeilLtAddOneTheory.mapTopMapBot hy.2.1 g, (d.actNatAbsEq g hy.1).trans_le hy.2.2⟩
 
-theorem SupportMonomialCondition_5.smul (h : K.AddBoundPowBoundLevelLamLevelData) (g : subgroupEquiv) {y : A.M.F} (hf : A.IsFiniteStepGenerated y) (hy : K.SupportMonomialCondition_5 y) :
+theorem SupportMonomialCondition_5.smul (h : K.AddBoundPowBoundLevelLamLevelData) (g : mixedRenamingGroup) {y : A.M.F} (hf : A.IsFiniteStepGenerated y) (hy : K.SupportMonomialCondition_5 y) :
     K.SupportMonomialCondition_5 (g • y) :=
   ⟨TransIsBigOCeilLtAddOneTheory.mapTopMapBot hy.1 g, (d.actNatAbsEq g hf).trans_le hy.2⟩
 
-theorem ArithmeticHyperbolicCondition_9.smul (h : K.AddBoundPowBoundLevelLamLevelData) (g : subgroupEquiv) {y : A.M.F} (hy : K.ArithmeticHyperbolicCondition_9 y) :
+theorem ArithmeticHyperbolicCondition_9.smul (h : K.AddBoundPowBoundLevelLamLevelData) (g : mixedRenamingGroup) {y : A.M.F} (hy : K.ArithmeticHyperbolicCondition_9 y) :
     K.ArithmeticHyperbolicCondition_9 (g • y) :=
   ⟨hy.1.valuationStrictBound g, TransIsBigOCeilLtAddOneTheory.mapTopMapBot hy.2.1 g, (d.actNatAbsEq g hy.1).trans_le hy.2.2⟩
 
 theorem SupportMonomialCondition_6.succBoxMem (h : K.AddBoundPowBoundLevelLamLevelData) {c c' : ℕ} {y y' : A.M.F} (hy : K.SupportMonomialCondition_6 c y)
     (hy' : K.SupportMonomialCondition_6 c' y') (hc : c + c' ≤ K.Q ^ 60) : K.SupportMonomialCondition_6 (c + c' + 1) (y ⊞₂ y') := by
-  obtain ⟨xEqZero, hI, hD⟩ := hy
+  obtain ⟨argumentInProof_444, hI, hD⟩ := hy
   obtain ⟨closeInProof, hI', hD'⟩ := hy'
-  have hB := logBound_705 K.level.finrankFinrankPos_2.box K.level.hOneLeDimCondition xEqZero closeInProof
+  have hB := logBound_705 K.level.finrankFinrankPos_2.box K.level.hOneLeDimCondition argumentInProof_444 closeInProof
     (h.supportMonomialLevel hI ((Nat.le_add_right _ _).trans hc))
     (h.supportMonomialLevel hI' ((Nat.le_add_left _ _).trans hc))
   have lamBinEntropy := h.levelBound
   have hR : c * K.ρ + c' * K.ρ ≤ (c + c' + 1) * K.ρ := by
     rw [← add_mul]
     exact Nat.mul_le_mul_right _ (Nat.le_succ _)
-  refine ⟨xEqZero.box closeInProof, (hI.box hI').mono hR, ?_⟩
+  refine ⟨argumentInProof_444.box closeInProof, (hI.box hI').mono hR, ?_⟩
   push_cast
   linarith
 

@@ -49,7 +49,7 @@ theorem mulBoundInProof_461 {D : Dt} {C : ℕ} (h : PureShimuraBounds.ValInvImpT
   rw [ad, Matrix.sum_apply]
   exact valuationLePow b fun l => (Int.natCast_natAbs _).symm.trans_le (Int.ofNat_le.2 (h.2 l i j))
 theorem castBound {C : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge C) {D : Dt} (s : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D C) : ∃ c ≤ PureShimuraBounds.A 3 C, ∀ U X y, SubmoduleSpanCondition U X → D.SubSubmoduleCondition U y →
-    ∃ N ≤ (D.n * (X * C) + 2) ^ c * (isKillingDistinct D.L ℤ).det.natAbs ^ 2, D.MatrixSubmoduleCondition U N := by
+    ∃ N ≤ (D.n * (X * C) + 2) ^ c * (killingMatrix D.L ℤ).det.natAbs ^ 2, D.MatrixSubmoduleCondition U N := by
   have hC := mulBoundInProof_461 s
   obtain ⟨c, c1, H⟩ := ThetaFunctions.Z.submoduleExistsFunFinFinrankSpanEq (Fin D.n) C factorialBoundIdentity (by simpa using s.1)
   refine ⟨c, PureShimuraBounds.MatrixNatCastNatAbsTheory.submoduleSubfield_2 factorialBoundIdentity c1, fun U X y h o => ?_⟩
@@ -57,18 +57,18 @@ theorem castBound {C : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge 
     (adjoinEqTop h fun a m b => Submodule.subset_span ⟨⟨_, m, rfl⟩, _, matrixSumApplyEq a, fun i j => by exact_mod_cast hC a X b i j⟩))).2 (by
       rintro _ ⟨w, m, rfl⟩ k
       rw [TorCondition.wEqZero o m fun a q => (traceIdentity _ _).trans (k _ ⟨a, q, rfl⟩), map_zero])
-  have mvPolynomialInProof : ((isKillingDistinct D.L ℤ).det : ℚ) ≠ 0 := (Int.cast_det _).trans_ne (detNeZero (R := ℚ) D.mem)
+  have mvPolynomialInProof : ((killingMatrix D.L ℤ).det : ℚ) ≠ 0 := (Int.cast_det _).trans_ne (detNeZero (R := ℚ) D.mem)
   refine ⟨N * _, Nat.mul_le_mul_right _ (by exact_mod_cast b),
     mul_pos inlInr_2 (pow_pos (Int.natAbs_pos.2 (Int.cast_ne_zero.1 mvPolynomialInProof)) 2), fun a => ?_⟩
   obtain ⟨B, ⟨w, m, e⟩, k⟩ := d (ad D.L ℤ a)
-  have e1 : zeroLocusGt (fun i => (ad D.L ℤ (Pi.single i 1) * B).trace) = isAlgebraicIff (isKillingDistinct D.L ℤ) *ᵥ w := funext fun i => by
+  have e1 : zeroLocusGt (fun i => (ad D.L ℤ (Pi.single i 1) * B).trace) = isAlgebraicIff (killingMatrix D.L ℤ) *ᵥ w := funext fun i => by
     have := traceIdentity (L := D.L) (zeroLocusGt (Pi.single i 1)) w
     rw [matrixSumApplyEq, matrixIdentity_13 w, e, ThetaFunctions.Z.traceIdentity_16, show zeroLocusGt (Pi.single i 1) = Pi.single i 1 from funext fun j => by
       simp [zeroLocusGt, Pi.single_apply], single_one_dotProduct] at this
     exact this.symm
-  have e2 : zeroLocusGt (((isKillingDistinct D.L ℤ).det • (isKillingDistinct D.L ℤ).adjugate) *ᵥ fun i => (ad D.L ℤ (Pi.single i 1) * B).trace) =
-      ((isKillingDistinct D.L ℤ).det : ℚ) ^ 2 • w := by
-    have := congrArg (Int.castRingHom ℚ).mapMatrix (smul_mul_assoc (isKillingDistinct D.L ℤ).det (isKillingDistinct D.L ℤ).adjugate (isKillingDistinct D.L ℤ))
+  have e2 : zeroLocusGt (((killingMatrix D.L ℤ).det • (killingMatrix D.L ℤ).adjugate) *ᵥ fun i => (ad D.L ℤ (Pi.single i 1) * B).trace) =
+      ((killingMatrix D.L ℤ).det : ℚ) ^ 2 • w := by
+    have := congrArg (Int.castRingHom ℚ).mapMatrix (smul_mul_assoc (killingMatrix D.L ℤ).det (killingMatrix D.L ℤ).adjugate (killingMatrix D.L ℤ))
     rw [adjugate_mul, map_mul, map_zsmul _ _ (_ • 1), map_zsmul _ _ 1, map_one] at this
     rw [castInProof, e1, mulVec_mulVec]
     refine (congrArg (· *ᵥ w) this).trans ?_
@@ -86,7 +86,7 @@ theorem mulBoundCastBound : PureShimuraBounds.MatrixNatCastNatAbsTheory.Contains
   have := s.1
   have := PureShimuraBounds.ValInvImpTheory.detBound_2 factorialBoundIdentity s
   have : e ≤ e := le_rfl
-  have H : ∀ X, (D.n * (X * e) + 2) ^ g * (isKillingDistinct D.L ℤ).det.natAbs ^ 2 + ((X + 2) ^ b + 2) ^ a +
+  have H : ∀ X, (D.n * (X * e) + 2) ^ g * (killingMatrix D.L ℤ).det.natAbs ^ 2 + ((X + 2) ^ b + 2) ^ a +
     (D.n * ((X + 2) ^ b * (D.n * (X * e))) + 2) ^ a ≤ (X + 2) ^ PureShimuraBounds.A 30 e := fun X => by repeat' first | exact PureShimuraBounds.MatrixNatCastNatAbsTheory.xLePow_13 factorialBoundIdentity | exact PureShimuraBounds.MatrixNatCastNatAbsTheory.idealEqFinrank (PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_›) | exact PureShimuraBounds.MatrixNatCastNatAbsTheory.idealEqFinrank (PureShimuraBounds.ValInvImpTheory.up ‹_›) | exact PureShimuraBounds.MatrixNatCastNatAbsTheory.idealEqFinrank (PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide)) | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.MatrixNatCastNatAbsTheory.matrixInProof_10 factorialBoundIdentity | apply PureShimuraBounds.MatrixNatCastNatAbsTheory.idealSpan_2 factorialBoundIdentity | apply PureShimuraBounds.MatrixNatCastNatAbsTheory.evalEqFderivGt factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity
   refine ⟨_, le_rfl, fun U X h => ⟨fun y o => (hd U X y h o).imp fun N k => ⟨by have := H X; omega, k.2⟩, fun V h' => ?_⟩⟩
   obtain ⟨S, s1, s2⟩ := hb U X h
@@ -186,7 +186,7 @@ theorem submoduleInProof_299 {submoduleInProof_30 : ℕ} (factorialBoundIdentity
   obtain ⟨-, v', hSubringEqIdealSpan, b1Impl⟩ := h2 _ _ X r' o' (TorCondition.mulVecLinInProof g d)
   have p' := mulVecLinArithmeticAction_2 g pi
   have b2Impl := h4 _ _ _ _ (Y + 1 : ℕ) r' r' (equivPerm_3 (polynomialNeEval p')) (by positivity) (by
-    have : (γ.1 *ᵥ t) ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ γ.1 *ᵥ t = lamNeZero_2 D t t := by
+    have : (γ.1 *ᵥ t) ⬝ᵥ killingMatrix D.L ℤ *ᵥ γ.1 *ᵥ t = lamNeZero_2 D t t := by
       conv_rhs => rw [lamNeZero_2, ← idealIdentityIdentity_4 g, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
       rfl
     rw [neg_mul, trace_neg, ← traceIdentity, this]

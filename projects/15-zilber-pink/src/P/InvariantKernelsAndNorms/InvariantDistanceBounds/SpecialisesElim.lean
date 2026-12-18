@@ -68,18 +68,18 @@ theorem ackBound {C B : ℝ} {e n k : ℕ} (h : 2 ^ 49 ≤ C) (he : e ≤ C) (hn
   clear hExpEqBy_5 e3Impl hk b hB
   generalize (E ^ 3).exp = V, (4 * (n + 1) * C ^ 9) ^ (n ^ 2 + 1) = N at *
   have ContainsSpecialLinearCardCondition_9 : 4 ≤ V := by linarith
-  have valueEqZero_27 : 0 < V := by linarith
-  have mvPolynomialInProof : (0 : ℝ) < k := (pow_pos valueEqZero_27 _).trans_le kV
+  have argumentInProof_442 : 0 < V := by linarith
+  have mvPolynomialInProof : (0 : ℝ) < k := (pow_pos argumentInProof_442 _).trans_le kV
   obtain ⟨σ, s0, s1⟩ : ∃ σ > 0, V ^ 10 * σ = 1 * V ^ 2 := ⟨(V ^ 8)⁻¹, by positivity, by field_simp⟩
-  replace s1 : V ^ 8 * σ = 1 := mul_right_cancel₀ (pow_pos valueEqZero_27 2).ne' (by linarith)
+  replace s1 : V ^ 8 * σ = 1 := mul_right_cancel₀ (pow_pos argumentInProof_442 2).ne' (by linarith)
   obtain ⟨τ, t0, t1⟩ : ∃ τ > 0, (k : ℝ) * τ ^ 2 = 1 :=
     ⟨(√k)⁻¹, by positivity, by rw [inv_pow, Real.sq_sqrt mvPolynomialInProof.le, mul_inv_cancel₀ mvPolynomialInProof.ne']⟩
   have t2 : V ^ 17 * τ ≤ 1 := (abs_le_of_sq_le_sq' (by linarith [mul_le_mul_of_nonneg_right kV (sq_nonneg τ)]) zero_le_one).2
   have d1 : C ^ 8 * σ * B ≤ V * σ * V := by gcongr; exact a 8 (by omega)
   have d0 : 0 < C ^ 8 * σ * B := by positivity
   refine ⟨σ, _, τ, V, s0, rfl, ?_, t0, le_of_mul_le_mul_left (a := V ^ 16) ?_ (by positivity), hV, t1, ?_⟩
-  · linarith [mul_le_mul (a 9 (by omega)) d1 d0.le valueEqZero_27.le, finrankEqSubmodule ContainsSpecialLinearCardCondition_9 s0.le (show 3 < 8 by omega)]
-  · linarith [mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hExpEqLeTrans t0.le) (pow_pos valueEqZero_27 16).le, congrArg (· ^ 2) s1]
+  · linarith [mul_le_mul (a 9 (by omega)) d1 d0.le argumentInProof_442.le, finrankEqSubmodule ContainsSpecialLinearCardCondition_9 s0.le (show 3 < 8 by omega)]
+  · linarith [mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hExpEqLeTrans t0.le) (pow_pos argumentInProof_442 16).le, congrArg (· ^ 2) s1]
   refine le_trans (b := V * (2 * V * V * (V * σ * V)) + (V + V) * ((8 * V + 8 * V) * (2 * (V * (V * σ * V)))) * V) (by
     have := a 9 (by omega)
     gcongr <;> linarith) ?_

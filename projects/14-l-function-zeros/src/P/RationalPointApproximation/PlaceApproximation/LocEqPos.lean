@@ -90,7 +90,7 @@ theorem locEqPos : ∃ c₀ : ℝ, 1 ≤ c₀ ∧ ∀ (h : SubmoduleMaskElimMask
     · obtain ⟨hMap_8, I₀, hrec⟩ := isRatLeAlgebraMap_2 hL ℓ (R := R₁) (B := Bp) (o := o) hR₁ hValuationEqZeroLtIff hMinLeLeftIdentity_3
         (fun i => ⟨(logHeightLeNum i).1.mono (le_max_left _ _) (le_max_left _ _),
           (logHeightLeNum i).2.mono (le_max_left _ _) (le_max_left _ _)⟩) hpr
-      have differentiableOnEqExp : algebraMapInProof * R₁ * Real.log (2 * R₁ / δ) ≤ R' * Real.log (2 * R' * (1 + w * matrixInProof_25) / naturalInProof_38) := by
+      have argumentInProof_397 : algebraMapInProof * R₁ * Real.log (2 * R₁ / δ) ≤ R' * Real.log (2 * R' * (1 + w * matrixInProof_25) / naturalInProof_38) := by
         apply mul_le_mul_of_nonneg_left _ (by linarith)
         apply Real.log_le_log (div_pos (by linarith) hValuationEqZeroLtIff)
         rw [hδ, div_div_eq_mul_div]
@@ -100,7 +100,7 @@ theorem locEqPos : ∃ c₀ : ℝ, 1 ≤ c₀ ∧ ∀ (h : SubmoduleMaskElimMask
       refine ⟨hMap_8, I₀, (algebraMapInProof + 2) * o, mul_pos (by linarith only [hAlgebraMapLeT]) ho, by linarith only [hgood, hcoImpl, ho],
         by linarith only [hcoImpl, ho], fun i => ?_⟩
       obtain ⟨hlv, ⟨hr1, hr2Impl⟩, ⟨hd1Impl, hd2Impl⟩, ⟨hp1, hp2⟩⟩ := hrec i
-      have hB1 : Bp + algebraMapInProof * R₁ * Real.log (2 * R₁ / δ) ≤ mvPolynomialInProof_1023 := by rw [coeffInProof_57]; linarith only [differentiableOnEqExp]
+      have hB1 : Bp + algebraMapInProof * R₁ * Real.log (2 * R₁ / δ) ≤ mvPolynomialInProof_1023 := by rw [coeffInProof_57]; linarith only [argumentInProof_397]
       have hCardLeR : algebraMapInProof * R₁ ≤ R' := le_of_eq resCoeff.symm
       refine ⟨hlv, ⟨hr1.mono hCardLeR hB1, hr2Impl.mono hCardLeR hB1⟩,
         ⟨by linarith only [hd1Impl, hPrimrecSuccEqZero_13], by linarith only [hd2Impl, hPrimrecSuccEqZero_13]⟩, ⟨?_, ?_⟩, ⟨hp1, hp2⟩⟩
@@ -110,14 +110,14 @@ theorem locEqPos : ∃ c₀ : ℝ, 1 ≤ c₀ ∧ ∀ (h : SubmoduleMaskElimMask
         linarith only [this, hd2Impl, (hℓ i).2, hPrimrecSuccEqZero_13, hgood, ho, hcoImpl]
     · push_neg at hgood
       have h0 : h.IsRat (0 : h.W.M.F) R' mvPolynomialInProof_1023 := Ext.IsRat.aevalIff.mono (by linarith only [hR']) hByIdentity_342
-      have hAlgebraMapNeZero : RenamingDisjointCondition (∅ : Finset MixedAlphabetIndex) (0 : h.W.M.F) := fun g _ _ _ => h.W.existsFilter g
+      have argumentInProof_405 : RenamingDisjointCondition (∅ : Finset MixedAlphabetIndex) (0 : h.W.M.F) := fun g _ _ _ => h.W.existsFilter g
       have hSubIdentity_8 : o ≤ ρ / 2 := by
         have : ρ⁻¹ ≤ ρ / 2 := by linarith only [algebraMapInProof_151, hρ]
         linarith only [this, hOBound_4]
       refine ⟨fun _ => (0, 0), ∅, o + ρ / 2, by linarith only [ho, hρ], by linarith only [hSubIdentity_8],
         by linarith only [hgood, hcoImpl, ho], fun i => ?_⟩
       have hd : ∀ y : h.W.M.F, dist 0 y = radius y := fun y => dist_comm 0 y
-      refine ⟨⟨hAlgebraMapNeZero, hAlgebraMapNeZero⟩, ⟨h0, h0⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
+      refine ⟨⟨argumentInProof_405, argumentInProof_405⟩, ⟨h0, h0⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
       · simp only [hd]; linarith only [(hℓ i).1]
       · simp only [hd]; linarith only [(hℓ i).2]
       · simp only [valueEqZero_8]; linarith only [hρ]

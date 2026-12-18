@@ -11,8 +11,8 @@ theorem polynomialBound_10 (t2 : T2Impl) {A : ArithmeticGaussianGeometry} (d : A
     (hp : (A.pl q).integralIdentity p = 0) {T T' : A.M.Sub Unit} (hdegImpl : d.deg T' = d.deg T) :
     polynomialInProof_2 d q p T - Real.log (q : ℕ) * (√(RealValuedLattice.rankDistance T T') * dist p L2Point.o) ≤ polynomialInProof_2 d q p T' := by
   have h := (t2 A d q p p hp hp).2.2.1 T T'
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
-  have hb := mul_le_mul_of_nonneg_left (abs_le.1 h).2 differentiableOnEqExp
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
+  have hb := mul_le_mul_of_nonneg_left (abs_le.1 h).2 argumentInProof_397
   rw [mul_sub] at hb
   simp only [polynomialInProof_2, hdegImpl]
   linarith
@@ -26,7 +26,7 @@ theorem logLeMul_7 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : 
     refine Real.sqrt_le_iff.2 ⟨by positivity, ?_⟩
     rw [div_pow, one_pow, ← pow_mul]
     exact hδ
-  have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_nonneg (Nat.one_le_cast.mpr q.2.one_lt.le)
   have hJImpl := hN.valuePos_3
   have hl := hN.lamStrictBound
   have h8Impl : (K.Q : ℝ) ^ 15 = (K.Q : ℝ) ^ 8 * (K.Q : ℝ) ^ 7 := by rw [← pow_add]
@@ -34,7 +34,7 @@ theorem logLeMul_7 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : 
   have hMulLeMulOfNonnegLeftIdentity := (hN.powStrictBound_2 7).ne'
   calc Real.log (q : ℕ) * (√δ * r) = √δ * (Real.log (q : ℕ) * r) := by ring
     _ ≤ 1 / (K.Q : ℝ) ^ 15 * ((K.Q : ℝ) ^ 8 * K.lam * K.J) :=
-        mul_le_mul hs hr (mul_nonneg differentiableOnEqExp hr0) (by positivity)
+        mul_le_mul hs hr (mul_nonneg argumentInProof_397 hr0) (by positivity)
     _ = K.erImpl 7 * K.J := by
         rw [RealDepData.erImpl, RealDepData.lam, h8Impl]
         field_simp
@@ -84,10 +84,10 @@ theorem varArithmeticDep_5 : DepConditionLiouvilleCondition_3 := by
   have injectiveWord : A.IsStepGenerated T₀ := by
     have := (hv1 (a.mv 0) 0 x.s x.t l hW (a.submoduleMatrixDep 0 hadm0)).1.1
     rwa [honeImpl] at this
-  have hinv : ∀ g : subgroupEquiv, polynomialInProof_2 d a.q (g • a.Λ) (cardPos_2 A g T₀) = polynomialInProof_2 d a.q a.Λ T₀ :=
+  have hinv : ∀ g : mixedRenamingGroup, polynomialInProof_2 d a.q (g • a.Λ) (cardPos_2 A g T₀) = polynomialInProof_2 d a.q a.Λ T₀ :=
     fun g => (varArithmetic.exact.t1 A d a.q g a.Λ).2.1 T₀ injectiveWord
-  have hdegImpl : ∀ g : subgroupEquiv, d.deg (cardPos_2 A g T₀) = d.deg T₀ := fun g => d.act g T₀ injectiveWord
-  have hvol : ∀ g : subgroupEquiv, (A.pl a.q).integralIdentity (g • a.Λ) = 0 := fun g => (A.integralIdentityIdentity_3 a.q g a.Λ).1.trans a.integralIdentity
+  have hdegImpl : ∀ g : mixedRenamingGroup, d.deg (cardPos_2 A g T₀) = d.deg T₀ := fun g => d.act g T₀ injectiveWord
+  have hvol : ∀ g : mixedRenamingGroup, (A.pl a.q).integralIdentity (g • a.Λ) = 0 := fun g => (A.integralIdentityIdentity_3 a.q g a.Λ).1.trans a.integralIdentity
   have hsum := addLeMul_7 hN
   have hJImpl := hN.valuePos_3
   have hValueNonneg_56 := hN.valuePos_4 7

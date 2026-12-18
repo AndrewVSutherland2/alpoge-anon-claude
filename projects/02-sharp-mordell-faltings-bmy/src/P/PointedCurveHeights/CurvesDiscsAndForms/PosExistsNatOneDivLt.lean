@@ -34,9 +34,9 @@ theorem posSums (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlac
   refine ⟨logBoundSums_2 argumentInProof_160 (h s g n pos le) le_rfl le_rfl (Nat.cast_le.2 (hL.le (i := 1) le_rfl (by norm_num))), ?_⟩
   have a : s ≤ s * n.factorial := Nat.le_mul_of_pos_right s n.factorial_pos
   have b : s * n.factorial ≤ G^[2] s :=
-    hG.mulLeMax (hG.bLePow 1 s) (hG.factorialLeExp (i := 0) (le_trans (Nat.le_add_left n g) le))
+    hG.mul_le_iterate_succ (hG.le_iterate 1 s) (hG.factorial_le_iterate_succ (i := 0) (le_trans (Nat.le_add_left n g) le))
   have c : G (s * n.factorial) + (s * n.factorial + s * n.factorial) ≤ G' s :=
-    hL.le (hG.add_memInProof (hG.powBoundInProof_4 b) (hG.add_memInProof b b)) (by norm_num)
+    hL.le (hG.add_le_iterate_succ (hG.powBoundInProof_4 b) (hG.add_le_iterate_succ b b)) (by norm_num)
   refine logBoundSums argumentInProof_160 (descendsImpl g n s _ _ pos (by positivity) (div_le_one_of_le₀ (by simp) (by positivity))
     (Nat.cast_nonneg _) (logBoundSums_2 argumentInProof_160 (h _ g n pos (le.trans a)) le_rfl (ε' := 1 / (s + 1)) (by gcongr) le_rfl))
     le_rfl le_rfl ?_

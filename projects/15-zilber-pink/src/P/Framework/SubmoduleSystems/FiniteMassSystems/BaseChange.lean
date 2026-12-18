@@ -138,7 +138,7 @@ theorem appIdentity_46 (B' : BaseChange M' N') (ψ : M.toSubmoduleSystem.Hom M'.
       P ι C C' → P κ' (C.map s) (C'.map s) := by
     rintro ⟨κ, _, A, t, rfl, rfl⟩
     exact ⟨κ, inferInstance, A, s * t, SubmoduleSystem.Sub.hIdentity _ _ _, SubmoduleSystem.Sub.hIdentity _ _ _⟩
-  have hdenseImpl (ι : Type) [Fintype ι] (C : N.Sub ι) : C ∈ RealValuedLattice.isAlgClosedIsLocalRing {D | ∃ D', P ι D D'} := by
+  have hdenseImpl (ι : Type) [Fintype ι] (C : N.Sub ι) : C ∈ RealValuedLattice.rankClosure {D | ∃ D', P ι D D'} := by
     intro ε hε
     obtain ⟨κ, _, A, t, hd⟩ := B.dense ι C ε hε
     exact ⟨(B.app κ A).map t, ⟨_, κ, inferInstance, A, t, rfl, rfl⟩, hd⟩

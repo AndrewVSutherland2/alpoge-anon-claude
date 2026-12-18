@@ -14,7 +14,7 @@ theorem prodLeDegree {g r N N' : ℕ} {𝔥 : Lie (g + r)} (h : TotalDegreeCondi
   ⟨γ, a, b.trans (Submodule.span_mono fun _ ⟨a, B, b, c⟩ => ⟨a, B, fun i j => (b i j).trans (Nat.cast_le.2 l), c⟩)⟩
 
 def SubringCharZeroCondition_3 : Prop := ∀ g M, subringInProof 9 g M → IsLarge M ∧ subringInProof 7 g M ∧ ∀ r 𝔲 (D : distLeAdd g r M 𝔲),
-  F.Spec (detEqUniv g r) D.θ D.subMembershipSubalgebra D.aevalIdentity_2 D.EncArrTopEncData (mvPolynomialInProof_7 M) ∧ ∀ R, repEqTop g r M R → D.EncArrTopEncData (detEqUniv g r) (E 9 R)
+  F.Spec (upperLeftSiegelDomain g r) D.θ D.subMembershipSubalgebra D.aevalIdentity_2 D.EncArrTopEncData (mvPolynomialInProof_7 M) ∧ ∀ R, repEqTop g r M R → D.EncArrTopEncData (upperLeftSiegelDomain g r) (E 9 R)
 
 theorem containsSpecialLinearMono (memSupportIffCoeffSum : LieSubmoduleSubmoduleCondition_2) (mvPolynomialEqAeval_2 : SubringCharZeroCondition_3) (pt : SubringConditionAevalIdentity) (dg : SubringConditionNcardCondition) (all : ModelSpecCondition_3) : SubringConditionCondition := by
   intro g M lv r 𝔲 D R finiteTypeEqSpec

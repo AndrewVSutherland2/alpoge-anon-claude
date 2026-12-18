@@ -26,7 +26,7 @@ private theorem valueNeCoeff {F : Type} [Field F] [NumberField F] (W : Weierstra
     (w : HeightOneSpectrum (𝓞 F)) :
     vAdd w y + ((p : ℤ) - 2) * max 0 (-vAdd w (jInv W)) ≤
       24 * p * vAdd w ((6 : ℕ) : F) + vAdd w (p : F) := by
-  obtain ⟨P, e, he, hMvPolynomialEqZero_2⟩ := valuationIdentity_36 (L := L) w
+  obtain ⟨P, e, he, argumentInProof_415⟩ := valuationIdentity_36 (L := L) w
   have hy0 : y ≠ 0 := by
     intro h
     rw [h, map_zero] at hy
@@ -39,10 +39,10 @@ private theorem valueNeCoeff {F : Type} [Field F] [NumberField F] (W : Weierstra
   set a := vAdd P (r 0) with ha
   set b := vAdd P (r 1) with hb
   have hab : (e : ℤ) * vAdd w y = a + b := by
-    rw [← (hMvPolynomialEqZero_2 y).2, hy, vAddIdentity_2 P (hr 0) (hr 1)]
-  have hValuationEqBy_3 : vAdd P (algebraMap F L (jInv W)) = e * O := (hMvPolynomialEqZero_2 _).2
+    rw [← (argumentInProof_415 y).2, hy, vAddIdentity_2 P (hr 0) (hr 1)]
+  have hValuationEqBy_3 : vAdd P (algebraMap F L (jInv W)) = e * O := (argumentInProof_415 _).2
   have hVAddIdentity_9 : vAdd P (6 : L) = e * vAdd w ((6 : ℕ) : F) := by
-    rw [← (hMvPolynomialEqZero_2 _).2, map_natCast]
+    rw [← (argumentInProof_415 _).2, map_natCast]
     norm_num
   rcases le_or_gt 0 O with hSqrtEqMulNonneg_3 | hSqrtEqMulNonneg_3
   · have hj0 : 0 ≤ vAdd P (algebraMap F L (jInv W)) := by rw [hValuationEqBy_3]; positivity
@@ -76,7 +76,7 @@ private theorem valueNeCoeff {F : Type} [Field F] [NumberField F] (W : Weierstra
       refine ⟨?_, ?_⟩
       · have hxv : P.valuation L (algebraMap F L x) < 1 := by
           rw [hx]; exact Valuation.map_add_lt _ v0 v1
-        rw [(hMvPolynomialEqZero_2 x).1] at hxv
+        rw [(argumentInProof_415 x).1] at hxv
         exact (pow_lt_one_iff he.ne').mp hxv
       · have : 0 < vAdd w y := by
           have : 0 < (e : ℤ) * vAdd w y := by rw [hab]; linarith

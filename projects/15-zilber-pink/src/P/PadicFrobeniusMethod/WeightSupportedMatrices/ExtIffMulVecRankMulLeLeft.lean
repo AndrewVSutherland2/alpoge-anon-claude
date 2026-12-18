@@ -21,8 +21,8 @@ theorem matrixIdentity_497 : MvPolynomialValuationCondition s.H.L (coeffEqF s) �
   simp only [noncommRing, noncommRing_2, arithmeticInProof_3, matrixInProof_40, diagonal_neg, diagonal_mul_diagonal, diagonal_sub, diagonal_add, ← diagonal_smul]
   refine ⟨?_, ?_, ?_⟩ <;> refine congrArg diagonal (funext fun i => ?_) <;> rcases t i with h | h | h <;>
     norm_num [h, dotProduct_neg]
-theorem countableLeIntermediateField {n : ℕ} (L : LieLattice n) (c : MatrixMvPolynomialCondition n ℂ) : (noncommRing (homogeneousComponentEqBind L c))ᵀ * isKillingDistinct L ℂ = isKillingDistinct L ℂ * noncommRing_2 (homogeneousComponentEqBind L c) := by
-  have a : (homogeneousComponentEqBind L c)ᵀ * isKillingDistinct L ℂ = -(isKillingDistinct L ℂ * homogeneousComponentEqBind L c) := by
+theorem countableLeIntermediateField {n : ℕ} (L : LieLattice n) (c : MatrixMvPolynomialCondition n ℂ) : (noncommRing (homogeneousComponentEqBind L c))ᵀ * killingMatrix L ℂ = killingMatrix L ℂ * noncommRing_2 (homogeneousComponentEqBind L c) := by
+  have a : (homogeneousComponentEqBind L c)ᵀ * killingMatrix L ℂ = -(killingMatrix L ℂ * homogeneousComponentEqBind L c) := by
     rw [homogeneousComponentEqBind, transpose_smul, smul_mul_assoc, mulIdentity_13, mul_smul_comm, smul_neg]
   rw [noncommRing, noncommRing_2, transpose_smul, smul_mul_assoc, mul_smul_comm, transpose_sub, transpose_mul]
   exact congrArg _ (by linear_combination (norm := noncomm_ring) (homogeneousComponentEqBind L c)ᵀ * a - a * homogeneousComponentEqBind L c - a)
@@ -84,12 +84,12 @@ structure mvPowerSeries_2 : Prop where
   singleIdentity : ∀ a v, E *ᵥ ad D.L ℂ a *ᵥ v = ad s.H.L ℂ (E *ᵥ a) *ᵥ E *ᵥ v
   as : ∀ a z, ad D.L ℂ a *ᵥ S *ᵥ z = S *ᵥ ad s.H.L ℂ (E *ᵥ a) *ᵥ z
   ker : ∀ v, E *ᵥ v = 0 ↔ ∀ y ∈ D.X, D.ofRealIdentity_2 y *ᵥ v = 0
-theorem vEqZero_5 {v : MatrixMvPolynomialCondition D.n ℂ} (k : ∀ z, z ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ v = 0) : v = 0 := eq_zero_of_mulVec_eq_zero (detNeZero D.mem)
+theorem vEqZero_5 {v : MatrixMvPolynomialCondition D.n ℂ} (k : ∀ z, z ⬝ᵥ killingMatrix D.L ℂ *ᵥ v = 0) : v = 0 := eq_zero_of_mulVec_eq_zero (detNeZero D.mem)
   (funext fun i => (single_one_dotProduct i _).symm.trans (k _))
 theorem existsMatrixMulVecMulVec (u : Function.Surjective E.mulVec) (singleIdentity : ∀ a v, E *ᵥ ad D.L ℂ a *ᵥ v = ad s.H.L ℂ (E *ᵥ a) *ᵥ E *ᵥ v)
     (ker : ∀ v, E *ᵥ v = 0 ↔ ∀ y ∈ D.X, D.ofRealIdentity_2 y *ᵥ v = 0) : ∃ S, mvPowerSeries_2 E S := by
-  obtain ⟨T, t⟩ : ∃ T : Matrix (Fin D.n) (Fin s.s.N) ℂ, ∀ v z, v ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ T *ᵥ z = (E *ᵥ v) ⬝ᵥ isKillingDistinct s.H.L ℂ *ᵥ z :=
-    ⟨(isKillingDistinct D.L ℂ)⁻¹ * (Eᵀ * isKillingDistinct s.H.L ℂ), fun v z => by
+  obtain ⟨T, t⟩ : ∃ T : Matrix (Fin D.n) (Fin s.s.N) ℂ, ∀ v z, v ⬝ᵥ killingMatrix D.L ℂ *ᵥ T *ᵥ z = (E *ᵥ v) ⬝ᵥ killingMatrix s.H.L ℂ *ᵥ z :=
+    ⟨(killingMatrix D.L ℂ)⁻¹ * (Eᵀ * killingMatrix s.H.L ℂ), fun v z => by
       rw [mulVec_mulVec, mul_nonsing_inv_cancel_left _ _ (detNeZero D.mem).isUnit, ← mulVec_mulVec, dotProduct_mulVec v,
         vecMul_transpose]⟩
   have as : ∀ a z, ad D.L ℂ a *ᵥ T *ᵥ z = T *ᵥ ad s.H.L ℂ (E *ᵥ a) *ᵥ z := fun a z => sub_eq_zero.1 (vEqZero_5 fun v => by
@@ -142,7 +142,7 @@ end mvPowerSeries_2
 theorem matrixIffMvPolynomial (m : y ∈ D.X) : matrixInProof_3.Frame s.s y E ↔ (∃ S, mvPowerSeries_2 E S) ∧ mvPolynomialInProof_6 s.H.L (coeffEqF s) (coeffEqF s - E *ᵥ comapIdentity y) := by
   have w2Impl : ∀ a, s.H.wt a ⬝ᵥ -s.μ = -1 ↔ s.s.w a = 2 := fun a => by
     have := s.hH.2.2 a; rw [dotProduct_neg, Fin.ext_iff, Fin.val_two]; omega
-  have finsuppStrictBound : ∀ a, s.H.wt a ⬝ᵥ s.μ = -1 ↔ s.s.w a = 0 := fun a => by
+  have argumentInProof_399 : ∀ a, s.H.wt a ⬝ᵥ s.μ = -1 ↔ s.s.w a = 0 := fun a => by
     have := s.hH.2.2 a; rw [Fin.ext_iff, Fin.val_zero]; omega
   have k : ∀ S, mvPowerSeries_2 E S → (mvPolynomialInProof_6 s.H.L (coeffEqF s) (coeffEqF s - E *ᵥ comapIdentity y) ↔
       ∀ a, (s.s.w a ≠ 2 → E a ᵥ* D.natDegreeNeEval_2 y = 0) ∧ (s.s.w a = 0 → E a ᵥ* D.pm y = E a)) := fun S h => by
@@ -150,7 +150,7 @@ theorem matrixIffMvPolynomial (m : y ∈ D.X) : matrixInProof_3.Frame s.s y E �
       rw [← h.mvPolynomialSubring z, mulVec_mulVec (S *ᵥ z), e, mulVec_mulVec (S *ᵥ z)], fun e => by rw [e]⟩
     rw [lamIff (h.cbImpl m), ← c (_ * noncommRing _), ← c (_ * noncommRing_2 _), Matrix.mul_assoc, Matrix.mul_assoc, (h.comapIdentityIdentity_46 y).1, (h.comapIdentityIdentity_46 y).2,
       forall_and]
-    refine and_congr ?_ ?_ <;> simp only [← Matrix.ext_iff, matrixInProof_40, diagonal_mul, w2Impl, finsuppStrictBound] <;>
+    refine and_congr ?_ ?_ <;> simp only [← Matrix.ext_iff, matrixInProof_40, diagonal_mul, w2Impl, argumentInProof_399] <;>
       refine forall_congr' fun a => ?_ <;> split_ifs with b <;> simp [b, funext_iff, mul_apply', vecMul, eq_comm]
   rw [matrixInProof_3.Frame, ← s.hH.2.1]
   refine ⟨fun ⟨a, b, c, _, d⟩ => ?_, fun ⟨⟨S, h⟩, u⟩ => ?_⟩
@@ -166,7 +166,7 @@ theorem matrixIffMvPolynomial (m : y ∈ D.X) : matrixInProof_3.Frame s.s y E �
   rw [← (h.comapIdentityIdentity_46 y).1, r, ((congrArg rank a.symm).trans_le (rank_mul_le_left _ _)).antisymm
       ((congrArg rank b.symm).trans_le (rank_mul_le_left _ _)), ← rank_transpose,
     ← rank_mul_eq_left_of_isUnit_det _ _ (valuationLtOne s).k, matrixIdentity_273, rank_mul_eq_right_of_isUnit_det _ _ (valuationLtOne s).k, matrixInProof_40, rank_diagonal]
-  exact (Fintype.card_congr (s.s.low.trans (Equiv.subtypeEquivRight fun a => by simp [finsuppStrictBound])).symm).trans (Fintype.card_fin _)
+  exact (Fintype.card_congr (s.s.low.trans (Equiv.subtypeEquivRight fun a => by simp [argumentInProof_399])).symm).trans (Fintype.card_fin _)
 
 variable (E S) in
 def lift (q : FlipCondition s.s.N ℂ) : FlipCondition D.n ℂ := S * q * E + (1 - S * E)

@@ -342,13 +342,13 @@ theorem hxnotIsAlgebraic : IdealIsPrimeCondition_2 := by
     all_goals first
       | exact zNeZero_6 h
       | (subst h; assumption)
-  have rEqZero := mvPolynomialInProof_943 (A := MvPolynomialCarrier_4 n ⧸ ℘) hS
+  have argumentInProof_438 := mvPolynomialInProof_943 (A := MvPolynomialCarrier_4 n ⧸ ℘) hS
   obtain ⟨f, hf⟩ := Ideal.Quotient.mk_surjective (mvPolynomialInProof_80 (A := MvPolynomialCarrier_4 n ⧸ ℘) S)
-  refine ⟨f, fun hGt_42 => rEqZero ?_, ?_⟩
+  refine ⟨f, fun hGt_42 => argumentInProof_438 ?_, ?_⟩
   · rw [← hf]
     exact Ideal.Quotient.eq_zero_iff_mem.mpr hGt_42
   have hIsUnitEqBy_8 : IsUnit (algebraMap (MvPolynomialCarrier_4 n ⧸ ℘) (AlgebraicClosureFractionRingCarrier ℘) (mvPolynomialInProof_80 S)) :=
-    ((map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr rEqZero).isUnit
+    ((map_ne_zero_iff _ (IsFractionRing.injective _ _)).mpr argumentInProof_438).isUnit
   have hInjectiveEqIsFractionRing := injectiveGtCommute S hS (Localization.Away (mvPolynomialInProof_80 (A := MvPolynomialCarrier_4 n ⧸ ℘) S)) hIsUnitEqBy_8
   have hrange := fun {z : AlgebraicClosureFractionRingCarrier ℘} (hz : z ∈ S) =>
     isUnitEqZ S (Localization.Away (mvPolynomialInProof_80 (A := MvPolynomialCarrier_4 n ⧸ ℘) S)) hIsUnitEqBy_8 hz

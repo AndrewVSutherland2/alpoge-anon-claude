@@ -180,7 +180,7 @@ theorem matrixNeZero_3 (extInProof_5 : CardInjectiveSupportMonomialPrimes) (hSub
   have hHahnSeries_7 : ∀ b, ω (morMvPolynomialGt b) = 0 := fun b => by
     have := congrFun hcM b
     simpa [Matrix.vecMul, dotProduct, hω] using this
-  have hValueNeZero_18 : ∀ l, ω l = 0 := by
+  have argumentInProof_431 : ∀ l, ω l = 0 := by
     intro l
     by_cases hl : l ∈ E.cardLeDistBound
     · rw [hG] at hl
@@ -202,7 +202,7 @@ theorem matrixNeZero_3 (extInProof_5 : CardInjectiveSupportMonomialPrimes) (hSub
   funext a'
   have hMatrixBound : aIdentity C' a' ∈ C'.cardLeDistBound := by
     rw [(univIdentity_36 hSubmoduleLeM C' hC').1]; simp
-  have := hValueNeZero_18 (aIdentity C' a')
+  have := argumentInProof_431 (aIdentity C' a')
   simp only [hω, existsNeZeroInjective, hC'.zero _ hMatrixBound, HahnSeries.coeff_zero, sub_zero] at this
   have hinjImpl := (univIdentity_36 hSubmoduleLeM C' hC').2
   simpa [hinjImpl.eq_iff, eq_comm] using this
@@ -257,7 +257,7 @@ theorem valuationIdentity_4 (extInProof_5 : CardInjectiveSupportMonomialPrimes) 
     have hk0Impl : k ∉ subalgebraInProof_4.cardLeDistBound := hOrderDistinct ▸ hk
     set x : Fin g → ℂ := fun b => (subalgebraInProof_4.f k).coeff (-(aIdentity C b : ℤ)) with hx
     set u : Fin g → ℂ := fun a => existsNeZeroInjective C' (aIdentity C' a) k with hu
-    have hAevalEqZero : M *ᵥ x = -u := by
+    have argumentInProof_403 : M *ᵥ x = -u := by
       funext a
       have := coeffEqZero_33 extInProof_5 subalgebraInProof_4 C' hSubalgebraHIspan hSubalgebraHIspan_2 isAdmissibleInProof_14 hring (aIdentity C) hG hinj k hk0Impl (aIdentity C' a)
       simp only [Matrix.mulVec, dotProduct, hMdefImpl, Matrix.of_apply, Pi.neg_apply, hx, hu]
@@ -266,7 +266,7 @@ theorem valuationIdentity_4 (extInProof_5 : CardInjectiveSupportMonomialPrimes) 
       congr 1
       exact Finset.sum_congr rfl fun b _ => mul_comm _ _
     have hdx : M.det • x = -(M.adjugate *ᵥ u) := by
-      rw [← Matrix.mulVec_neg, ← hAevalEqZero, Matrix.mulVec_mulVec, Matrix.adjugate_mul,
+      rw [← Matrix.mulVec_neg, ← argumentInProof_403, Matrix.mulVec_mulVec, Matrix.adjugate_mul,
         Matrix.smul_mulVec, Matrix.one_mulVec]
     rw [hscImpl.2, MvPolynomialPolynomialConstBallData.c, coeffIdentity_203 extInProof_5 subalgebraInProof_4 C' hSubalgebraHIspan hSubalgebraHIspan_2 isAdmissibleInProof_14 hring (aIdentity C) hG hinj k hk0Impl]
     rw [Units.val_zpow_eq_zpow_val, zpow_natCast, Units.val_mk0]

@@ -331,7 +331,7 @@ private lemma primrecGtCheck : Primrec fun x : SearchProcedureCarrier_2 × ℕ �
       (primrecGtAllContains.comp (pair (pa.comp fst) (pair (snd.comp snd) (snd.comp (fst.comp snd))))))
       (primrecGtAll (snd.comp (fst.comp snd)) (primrecGtAny (snd.comp snd)
         (nat_le.decide.comp (pa.comp (fst.comp (fst.comp fst))) snd).to₂).to₂)).to₂
-  have valueEqZero_18 : Primrec fun x : SearchProcedureCarrier_2 × ℕ × ℕ => x.1.2.2.2.2.length == x.1.searchProcedure_2.length :=
+  have argumentInProof_441 : Primrec fun x : SearchProcedureCarrier_2 × ℕ × ℕ => x.1.2.2.2.2.length == x.1.searchProcedure_2.length :=
     primrecIdentity_2.comp (list_length.comp hPowEqDvdPowSelf) (list_length.comp lieInProof_7)
   have hPrimrecGtZip : Primrec fun x : SearchProcedureCarrier_2 × ℕ × ℕ => (x.1.2.2.2.2.zip x.1.searchProcedure_2).all fun q =>
       q.1.1.allContainsSearchProcedure x.2.2 &&
@@ -342,7 +342,7 @@ private lemma primrecGtCheck : Primrec fun x : SearchProcedureCarrier_2 × ℕ �
         (snd.comp snd)) (primrecGtZipWith.comp (snd.comp (fst.comp snd))
           (primrecGtEquations.comp (pair (fst.comp fst) (filterIdentity.comp fst))))))).to₂
   exact (Primrec.and.comp (Primrec.and.comp (Primrec.and.comp (Primrec.and.comp
-    (Primrec.and.comp (Primrec.and.comp d1 d2) d3) mulLePow) valuationIdentity_8) valueEqZero_18) hPrimrecGtZip).of_eq fun _ => rfl
+    (Primrec.and.comp (Primrec.and.comp d1 d2) d3) mulLePow) valuationIdentity_8) argumentInProof_441) hPrimrecGtZip).of_eq fun _ => rfl
 
 private lemma primrecInProof_74 : Primrec₂ searchProcedureFoldr := by
   have p1 : Primrec fun x : (ℕ × ℕ × List SearchProcedure) × List SearchProcedureCarrier_2 => x.1.1 := fst.comp fst

@@ -128,13 +128,13 @@ theorem lamPre_2 : DimConditionCountConditionCondition_3 := by
       b.1 (τ * E.κ (io β) / w (io β)) ≤ 1 ∧ b.1 ω ≤ 1 := fun β h => by
     have e : M.v (S.topInProof β).1 (M.par β) = b.1 (w (io β)) := by
       rw [← pre.ext (S.topInProof β).1, ← hA.width β h, map_mul, parEqOne pre, mul_one]
-    have finsuppStrictBound : b.1 (w (io β)) ≠ 0 := by
+    have argumentInProof_399 : b.1 (w (io β)) ≠ 0 := by
       rw [← e]
       simpa [matrixLog, h] using x0 β
     have p := (hk.pow β h).2
-    refine ⟨by simpa using finsuppStrictBound, (algebraMap Ω F).injective ?_, e ▸ p, ?_, ?_⟩
+    refine ⟨by simpa using argumentInProof_399, (algebraMap Ω F).injective ?_, e ▸ p, ?_, ?_⟩
     · rw [← hl.node β h, hA.width β h, map_mul, Algebra.smul_def]
-    · rw [map_div₀, div_le_one₀ (zero_lt_iff.2 finsuppStrictBound), ← e]
+    · rw [map_div₀, div_le_one₀ (zero_lt_iff.2 argumentInProof_399), ← e]
       exact l1 β h
     · rw [← pow_le_one_iff_of_nonneg zero_le hN.ne', p]
       exact pow_le_one₀ zero_le (pre.par β).1.2.2

@@ -185,7 +185,7 @@ private lemma logBound_21 {a : ℕ} {G G' : ℕ → ℕ} (hGG' : MatrixTranslate
   have hB : 1 ≤ (2 : ℝ) ^ g * Real.exp L ^ g :=
     one_le_mul_of_one_le_of_one_le (one_le_pow₀ one_le_two)
       (one_le_pow₀ (Real.one_le_exp (by linarith)))
-  have differentiableOnEqExp : Real.log ((2 : ℝ) ^ g * Real.exp L ^ g) = g * Real.log 2 + g * L := by
+  have argumentInProof_397 : Real.log ((2 : ℝ) ^ g * Real.exp L ^ g) = g * Real.log 2 + g * L := by
     rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow, Real.log_exp]
   have h2 : Real.log 2 ≤ 1 := by
     have := Real.log_le_sub_one_of_pos (x := 2) two_pos
@@ -193,7 +193,7 @@ private lemma logBound_21 {a : ℕ} {G G' : ℕ → ℕ} (hGG' : MatrixTranslate
   have hG : (2 * g : ℝ) ≤ G' g := by exact_mod_cast mulBoundInProof_117 hGG' g
   calc varLocalHeight y ≤ Real.log ((2 : ℝ) ^ g * Real.exp L ^ g) :=
         Real.log_le_log (lt_max_of_lt_left one_pos) (max_le hB h)
-    _ = g * Real.log 2 + g * L := differentiableOnEqExp
+    _ = g * Real.log 2 + g * L := argumentInProof_397
     _ ≤ 2 * g * L := by nlinarith [(Nat.cast_nonneg g : (0 : ℝ) ≤ g)]
     _ ≤ G' g * L := mul_le_mul_of_nonneg_right hG (by linarith)
 

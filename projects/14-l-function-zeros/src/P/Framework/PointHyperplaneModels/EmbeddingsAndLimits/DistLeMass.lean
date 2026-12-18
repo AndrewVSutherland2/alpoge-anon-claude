@@ -28,7 +28,7 @@ include hM
 omit [IsAlgClosed K]
 
 theorem coneZMod_3 (h : s ≠ s') (c : ℝ≥0) (x : OneCoordFiltration M) :
-    IdealIndRenameBindData (c • normLeN M s) (c • normLeN M s') (mapFiltration (zMod_33 M) zModApp x) :=
+    ConePairingsCancelAt (c • normLeN M s) (c • normLeN M s') (mapFiltration (zMod_33 M) zModApp x) :=
   ((valBotOneIdentity hM h).iffStepAddComm.1 (zMod_98 hM s s' x)).stepCondition c
 
 theorem coneZMod_2 (h : s ≠ s') (o : L2Filtration.IsOpposite (L s) (L s')) : L2Filtration.IsOpposite (coneZMod_4 L c s) (coneZMod_4 L c s') :=
@@ -39,7 +39,7 @@ theorem coneZModCone (h : s ≠ s') (o : L2Filtration.IsOpposite (L s) (L s')) {
   refine (coneZMod_2 hM h o).iffStepAddComm.2 ((matrixIdentityHnEq ((valBotOneIdentity hM h).smul c) (coneInProof_5 _ _ o)
     (coneZMod_3 hM h c _) (coneZMod_3 hM h c _)).2 _ (coneZMod_3 hM h c _) ?_)
   have e := o.iffStepAddComm.1 k
-  rwa [IdealIndRenameBindData, matrixIdentity_43, matrixIdentity_43]
+  rwa [ConePairingsCancelAt, matrixIdentity_43, matrixIdentity_43]
 
 theorem coneZModEqMul (hc : c ≠ 0) (s : OnePoint K) : (coneZMod_4 L c s).rankMeasure = (L s).rankMeasure ∗ measureInProof_8 (c * (1 / 2)) := by
   have e : (normLeN M s).rankMeasure = measureInProof_8 (1 / 2) := subEqStep (L := (finsuppEqAdd M).Sub Unit) (oneIdentity_43 hM) (flatSubEq hM s)
@@ -143,7 +143,7 @@ def MetricSpaceCountablePolynomialDep.succImpl [SFinite ν] (S : MetricSpaceCoun
     obtain ⟨s', hs⟩ := sDistinct_10 s
     refine ⟨mapFiltration (zMod_33 S.N) zModApp y ⊞₂ ((p : ℝ≥0) ^ i)⁻¹ • normLeN S.N s,
       (LowStepFtopData.box (LowStepFtopData.isometryOfDistEq _ _ _ hy) ((lowIteEqLeft_2 _).smul _)).mono (by linarith), ?_⟩
-    rw [coneZMod_4, IdealIndRenameBindData.distBound ((valBotOneIdentity S.mass hs).smul _) (coneZMod_3 S.mass hs _ _) (coneZMod_3 S.mass hs _ _),
+    rw [coneZMod_4, ConePairingsCancelAt.distBound ((valBotOneIdentity S.mass hs).smul _) (coneZMod_3 S.mass hs _ _) (coneZMod_3 S.mass hs _ _),
       (isometryCone _ _).dist_eq]
     exact hd
   law s := by

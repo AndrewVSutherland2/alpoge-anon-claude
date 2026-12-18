@@ -60,7 +60,7 @@ theorem distLeMul_16 (F : SubmoduleZModLamOnePointData IsSymmSubCondition n subm
     ∃ y : W.M.F, SubmoduleMatrixSubmoduleSize y ∧ dist (toNNRealInProof_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136 t e I₀ G (Lv ∘ ν) θ)
       (t.toNNReal • (((spanRange IsSymmSubCondition n (towerConstants om n)
           (fun o => submoduleZMod_135 o + ((sl (ν θ.1) : ℤ) : ZMod (p ^ n)) * submoduleZMod_136 o) ⊞₂ spanRange IsSymmSubCondition n om submoduleZMod_136) ⊞₂ y) ⊞₂
-        (SpaceIsCompactCondition.polynomialMvPolynomial e).toNNReal • (⟨(θ.2 : mixedRenamingGroup), I₀⟩ : FamElimInrDepNilData).existsCharZeroIsAlgClosed W)) ≤ t * η := by
+        (SpaceIsCompactCondition.polynomialMvPolynomial e).toNNReal • (⟨(θ.2 : mixedRenamingGroup), I₀⟩ : RenamedBlock).smulNegCoordinateFiltration W)) ≤ t * η := by
   have hom : MeasurableCondition n om := by
     refine Cone.CoeMaxCoeMinTheory.measurableCondition_4 F.hyps.of_applyInProof ?_
     have h1 := F.hyps.hNBound

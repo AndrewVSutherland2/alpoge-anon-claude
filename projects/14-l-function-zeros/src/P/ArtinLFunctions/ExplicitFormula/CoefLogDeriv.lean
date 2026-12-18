@@ -86,10 +86,10 @@ theorem differentiableOnStrictBound_3 {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) :
     fun_prop (disch := exact hz1Impl)
   exact (h1.sub h2).differentiableWithinAt
 
-theorem dslopeBound {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) : ∃ intermediateFieldInProof_6 : ℝ, 0 ≤ intermediateFieldInProof_6 ∧
+theorem dslopeBound {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) : ∃ argumentInProof_435 : ℝ, 0 ≤ argumentInProof_435 ∧
     ∀ s : ℂ, 3 / 5 ≤ s.re → s.re ≤ 2 →
       ‖dslope (fun z => rampWeightMellin ξ h z - rampWeightMellin ξ h 1 * (2 / (z + 1))) 1 s‖ ≤
-        intermediateFieldInProof_6 / (1 + |s.im|) ^ 2 := by
+        argumentInProof_435 / (1 + |s.im|) ^ 2 := by
   have hd := differentiableOnStrictBound_3 hξ hh
   have irrationalInProof : (Set.Icc (3 / 5 : ℝ) 2 ×ℂ Set.Icc (-2 : ℝ) 2) ⊆ {z : ℂ | 0 < z.re} := by
     intro z hz
@@ -184,22 +184,22 @@ theorem normBoundInProof_233 (D : MatrixInProof_3 sh) (σ : G) {ξ h : ℝ} (hξ
       ‖coefLogDeriv D σ ξ h s‖ ≤ K * (1 + |s.im|) ^ (-(3 / 2 : ℝ)) := by
   classical
   obtain ⟨IsDomainHenselianLocalRingCondition, -, extInProof_5⟩ := D.finitePlaceLeLog
-  obtain ⟨intermediateFieldInProof_6, hIntermediateFieldDslopeBound, hIntermediateFieldNonneg⟩ := dslopeBound hξ hh
+  obtain ⟨argumentInProof_435, hIntermediateFieldDslopeBound, hIntermediateFieldNonneg⟩ := dslopeBound hξ hh
   obtain ⟨submoduleSubmonoidEnd, hAevalGt_2⟩ : ∃ submoduleSubmonoidEnd : ℝ, submoduleSubmonoidEnd = 40 * (1 + ξ + h) ^ (3 : ℝ) / (3 * h) := ⟨_, rfl⟩
   obtain ⟨Cc, hCc⟩ : ∃ Cc : ℝ, Cc = ∑ k, ‖D.coef σ k‖ := ⟨_, rfl⟩
   have hSumNonnegIdentity_4 : 0 ≤ Cc := by rw [hCc]; exact Finset.sum_nonneg fun k _ => norm_nonneg _
-  refine ⟨Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd + intermediateFieldInProof_6, fun s h0 h1 => ?_⟩
+  refine ⟨Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd + argumentInProof_435, fun s h0 h1 => ?_⟩
   have hy0 := abs_nonneg s.im
   have hu0 : (0 : ℝ) < 1 + |s.im| := by positivity
   have hLogNonneg : 0 ≤ Real.log (2 + |s.im|) := Real.log_nonneg (by linarith)
-  have differentiableOnEqExp := logLeAdd_39 s.im
+  have argumentInProof_397 := logLeAdd_39 s.im
   have hLdNonneg : ∀ k, ‖logDeriv (D.fn k) s‖ ≤ 40 * |IsDomainHenselianLocalRingCondition| * √(1 + |s.im|) := by
     intro k
     have hk := extInProof_5 k (1 / 10) s (by norm_num) (by norm_num) (by linarith) (by linarith)
     have e : IsDomainHenselianLocalRingCondition * Real.log (2 + |s.im|) / (1 / 10) = 10 * (IsDomainHenselianLocalRingCondition * Real.log (2 + |s.im|)) := by ring
     rw [e] at hk
     nlinarith [mul_nonneg (sub_nonneg.2 (le_abs_self IsDomainHenselianLocalRingCondition)) hLogNonneg,
-      mul_nonneg (abs_nonneg IsDomainHenselianLocalRingCondition) (sub_nonneg.2 differentiableOnEqExp)]
+      mul_nonneg (abs_nonneg IsDomainHenselianLocalRingCondition) (sub_nonneg.2 argumentInProof_397)]
   have hsum : ‖∑ k, D.coef σ k * logDeriv (D.fn k) s‖ ≤ Cc * (40 * |IsDomainHenselianLocalRingCondition| * √(1 + |s.im|)) := by
     refine (norm_sum_le _ _).trans ?_
     rw [hCc, Finset.sum_mul]
@@ -225,19 +225,19 @@ theorem normBoundInProof_233 (D : MatrixInProof_3 sh) (σ : G) {ξ h : ℝ} (hξ
   have hPowIdentity_866 : √(1 + |s.im|) / (1 + |s.im|) ^ 2 = (1 + |s.im|) ^ (-(3 / 2 : ℝ)) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_two, ← Real.rpow_sub hu0]
     norm_num
-  have hIntermediateFieldEqBy_12 : intermediateFieldInProof_6 / (1 + |s.im|) ^ 2 ≤ intermediateFieldInProof_6 * (√(1 + |s.im|) / (1 + |s.im|) ^ 2) := by
+  have hIntermediateFieldEqBy_12 : argumentInProof_435 / (1 + |s.im|) ^ 2 ≤ argumentInProof_435 * (√(1 + |s.im|) / (1 + |s.im|) ^ 2) := by
     rw [mul_div_assoc']
     exact div_le_div_of_nonneg_right (le_mul_of_one_le_right hIntermediateFieldDslopeBound hsq1) (by positivity)
   calc ‖coefLogDeriv D σ ξ h s‖
       ≤ ‖-(∑ k, D.coef σ k * logDeriv (D.fn k) s) * rampWeightMellin ξ h s‖ +
           ‖dslope (fun z => rampWeightMellin ξ h z - rampWeightMellin ξ h 1 * (2 / (z + 1))) 1 s /
             (Fintype.card G : ℂ)‖ := norm_add_le _ _
-    _ ≤ Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd * (√(1 + |s.im|) / (1 + |s.im|) ^ 2) + intermediateFieldInProof_6 / (1 + |s.im|) ^ 2 :=
+    _ ≤ Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd * (√(1 + |s.im|) / (1 + |s.im|) ^ 2) + argumentInProof_435 / (1 + |s.im|) ^ 2 :=
         add_le_add hCoefBound (hcard.trans (hIntermediateFieldNonneg s h0 h1))
-    _ ≤ (Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd + intermediateFieldInProof_6) * (√(1 + |s.im|) / (1 + |s.im|) ^ 2) := by
+    _ ≤ (Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd + argumentInProof_435) * (√(1 + |s.im|) / (1 + |s.im|) ^ 2) := by
         rw [add_mul]
         linarith
-    _ = (Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd + intermediateFieldInProof_6) * (1 + |s.im|) ^ (-(3 / 2 : ℝ)) := by rw [hPowIdentity_866]
+    _ = (Cc * 40 * |IsDomainHenselianLocalRingCondition| * submoduleSubmonoidEnd + argumentInProof_435) * (1 + |s.im|) ^ (-(3 / 2 : ℝ)) := by rw [hPowIdentity_866]
 
 theorem integrableEqIntegral (D : MatrixInProof_3 sh) (σ : G) {ξ h : ℝ} (hξ : 0 < ξ) (hh : 0 < h) :
     Integrable (fun t : ℝ => coefLogDeriv D σ ξ h (2 + t * I)) ∧

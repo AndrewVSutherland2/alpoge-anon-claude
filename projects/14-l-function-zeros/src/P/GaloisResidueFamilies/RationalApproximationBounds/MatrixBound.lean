@@ -33,14 +33,14 @@ theorem matrixBound_156 {d algebraMapInProof submoduleInProof_30 BbImpl e₁ e G
     calc 2 * S₀ * e₁⁻¹ ≤ (2 * (3 * M ^ 2)) * M ^ 3 :=
           mul_le_mul (by linarith) hPowEqBy_552 (inv_nonneg.2 he₁.le) (by positivity)
       _ = 6 * M ^ 5 := by ring
-  have differentiableOnEqExp : Real.log (2 * S₀ / e₁) ≤ 6 * M ^ 5 := by
+  have argumentInProof_397 : Real.log (2 * S₀ / e₁) ≤ 6 * M ^ 5 := by
     have := Real.log_le_sub_one_of_pos hq0Impl; linarith
   have hMatrixIdentity_11 : 0 ≤ matrixInProof_38 := by rw [hHt]; positivity
   have hMatrixEqBy_31 : matrixInProof_38 ≤ 19 * M ^ 9 := by
     rw [hHt]
     have h1 : d * BbImpl ≤ M * M := mul_le_mul hMulBound_28 hMBound_8 hB0 hM0Impl.le
     have h2 : algebraMapInProof * d * S₀ * Real.log (2 * S₀ / e₁) ≤ M * M * (3 * M ^ 2) * (6 * M ^ 5) :=
-      mul_le_mul (mul_le_mul (mul_le_mul hcM hMulBound_28 hd0Impl hM0Impl.le) hPowIdentity_449 hByIdentity_35.le (by positivity)) differentiableOnEqExp hLogNonneg
+      mul_le_mul (mul_le_mul (mul_le_mul hcM hMulBound_28 hd0Impl hM0Impl.le) hPowIdentity_449 hByIdentity_35.le (by positivity)) argumentInProof_397 hLogNonneg
         (by positivity)
     have h3 : M * M ≤ M ^ 9 := by
       rw [← pow_two]; exact pow_le_pow_right₀ hM1 (by norm_num)

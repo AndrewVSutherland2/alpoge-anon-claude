@@ -133,13 +133,13 @@ theorem submoduleCut (cn : AutomorphicForms.BasisAevalIdentityCondition) (ch : M
     PureShimuraBounds.NumberFieldFullCondition.subalgebraInProof_28 S := by
   rintro D n submoduleInProof_30 cr factorialBoundIdentity submoduleInProof_703 _ ⟨c₁, _, ta⟩ ⟨c₂, _, r, z, polynomialMvPolynomial⟩
   have siImpl : W.IsStarProjectionCondition D := let ⟨_, _, _, _, _, _, _, _, d⟩ := cr; d.cut.existsMvPolynomialIdeal.1
-  obtain ⟨w₀, E₀, -⟩ := (polynomialMvPolynomial D 1 ((isKillingDistinct D.L ℤ).det.natAbs + 3) 3 siImpl (by omega) ⟨⟨1, one_pos, by omega, fun i j => by
+  obtain ⟨w₀, E₀, -⟩ := (polynomialMvPolynomial D 1 ((killingMatrix D.L ℤ).det.natAbs + 3) 3 siImpl (by omega) ⟨⟨1, one_pos, by omega, fun i j => by
     rw [one_apply]; split_ifs <;> rfl⟩, rank_one.trans (Fintype.card_fin _), fun x => by simp, fun y m => Set.mem_of_eq_of_mem (nIdentity_2 y) m, by
     push_cast; omega, fun v _ => Submodule.subset_span ⟨1, v, fun _ => by simp, by simp⟩⟩ three_pos dvd_rfl (by omega)).1
-  have hDetEqBy_3 : ((isKillingDistinct D.L ℤ).det.natAbs + 3 + 2) ^ c₂ ≤ PureShimuraBounds.A 9 submoduleInProof_30 := by
+  have hDetEqBy_3 : ((killingMatrix D.L ℤ).det.natAbs + 3 + 2) ^ c₂ ≤ PureShimuraBounds.A 9 submoduleInProof_30 := by
     have := PureShimuraBounds.ValInvImpTheory.detBound_2 factorialBoundIdentity submoduleInProof_703
     exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity
-  generalize ((isKillingDistinct D.L ℤ).det.natAbs + 3 + 2) ^ c₂ = Δ at E₀ hDetEqBy_3
+  generalize ((killingMatrix D.L ℤ).det.natAbs + 3 + 2) ^ c₂ = Δ at E₀ hDetEqBy_3
   refine ⟨Δ + (3 + c₁ * 2) * D.n ^ 2 + (2 * n * w₀ + (c₁ + 3) * c₂) * W.existsFderivContDiff D ^ 2, by
     have := (le_self_add.trans E₀.pos.2.2.2.2).trans hDetEqBy_3
     have := submoduleInProof_703.1
@@ -185,7 +185,7 @@ theorem submoduleCut (cn : AutomorphicForms.BasisAevalIdentityCondition) (ch : M
   rw [show fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule ⊤ D.y₀) = D.X from Set.Subset.antisymm (by rintro _ ⟨γ, g, y, n, rfl⟩; exact addSubgroupMembership g n.1)
     fun y n => xMembership ⟨n, L.yMemSubmodule⟩] at t1 t2
   replace t2 : SiegelModularVarieties.F.dim D.X (isHomogeneousIdentity θ) D.X = W.existsFderivContDiff D := by rw [t2, Dt.minpolyIdentity, inf_eq_right.2 fun _ _ => L.yMemSubmodule]; rfl
-  obtain ⟨-, -, -, finsuppStrictBound, wd⟩ := E.pos
+  obtain ⟨-, -, -, argumentInProof_399, wd⟩ := E.pos
   refine fun k => sumDistinctLtSuccOfLe (elimInProof_5 _ _ _ θ 𝒯 _ K G _ _ (e * (w + w)) w₀ (Δ * M ^ D.n ^ 2) _ t1 (fun k f a => by_contra fun n => ?_)
     (Set.image_subset_iff.2 fun f q => re _ (subMembershipLePow M3Impl) _ (subMembershipLePow M3Impl) (ex M M0 M3Impl) _ f (u q)) (by positivity) E₀.pos.2.2.2.1
     (fun y n => ?_) k) (baseSubMembershipSubset (subMembershipLePow ⟨_, hM.trans (mul_comm _ _)⟩)) (fun x m => ⟨_, ⟨(A _ _ (L.submoduleSpanInduction a)).2,

@@ -147,11 +147,11 @@ theorem polynomialIdentity_17 {R : Type} [CommRing R] {d : ℕ} (c : Fin d → R
     · simp
     · intro l _ hl
       rw [ite_eq_right_iff]
-      intro existsDenCast
-      exact absurd (Fin.ext existsDenCast.symm) hl
+      intro argumentInProof_398
+      exact absurd (Fin.ext argumentInProof_398.symm) hl
     · simp
   · rw [dif_neg h, Finset.sum_eq_zero fun l _ => by
-      rw [ite_eq_right_iff]; intro existsDenCast; exact absurd (existsDenCast ▸ l.2) h, add_zero]
+      rw [ite_eq_right_iff]; intro argumentInProof_398; exact absurd (argumentInProof_398 ▸ l.2) h, add_zero]
 
 theorem monicEqD_3 {R : Type} [CommRing R] [Nontrivial R] {d : ℕ} (c : Fin d → R) :
     (X ^ d + ∑ l : Fin d, C (c l) * X ^ (l : ℕ)).Monic ∧

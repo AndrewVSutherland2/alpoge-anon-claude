@@ -140,7 +140,7 @@ theorem updateBound_2 (w : PairMemDomUpperData L) (p : valuationSubringInProof L
       (Z' := fun o (γ : (Finset.univ.erase x : Finset ν)) => X γ o) (by simp)
       (fun o o' h => hsub _ x (by simp) h) (fun o o' h => h))
   have htop : B.top w.W = entropyFiltration w.W (X x) := by
-    show w.W.F (PartitionPath.F B.existsArithmeticAbelianHeights) = w.W.F (PartitionPath.F (Setoid.ker (X x)))
+    show w.W.F (PartitionPath.F B.movedCoordinatePartition) = w.W.F (PartitionPath.F (Setoid.ker (X x)))
     rw [hB]
   have hTopIdentity_13 : normLeBoundedContinuousFunction w.W Z' s = s α₀ • B.top w.W := by
     rw [htop]
@@ -194,15 +194,15 @@ theorem updateBound_2 (w : PairMemDomUpperData L) (p : valuationSubringInProof L
     intro γ hγ
     refine ⟨(hXLeExp γ).1, le_trans hByIdentity_3.2 (setoidBound_2 ?_)⟩
     exact fun o o' h => hsub _ γ (by simp [hγ]) h
-  have hDivisorsImageNeCur : ∀ γ, γ ≠ x → B.subalgebraMvPolynomial w.W (entropyFiltration w.W (submoduleInProof_48 p (X γ))) := by
+  have hDivisorsImageNeCur : ∀ γ, γ ≠ x → B.InvSmulStepsMemDisjointStepClosure w.W (entropyFiltration w.W (submoduleInProof_48 p (X γ))) := by
     intro γ hγ
     have hf : IsDeterminedBy (submoduleInProof_48 p (X γ)) (X γ) := fun o o' h => submoduleUnfoldEq p _ h
     have hl : Loc (submoduleInProof_48 p (X γ)) := locInProof_25 (hXLeExp γ).1 hf
     exact IsFixedByStabilizer.existsMvPolynomialAeval (submoduleMatrix_3 hl) ⟨hl, le_trans (hByIdentity_199 γ hγ).2 (setoidBound_2 hf)⟩
-  have hcone : SmulBoxSpanDisjointUnionRightData {u : w.W.M.F | B.subalgebraMvPolynomial w.W u} := (FamElimInrDepNilData.isClosedInProof_4 B).1
-  have hkx : L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) (normLeBoundedContinuousFunction w.W Z₂ s) := by
-    refine FamElimInrDepNilData.lamInProof_4 ?_
-    show boxSum Finset.univ (fun j => s j • entropyFiltration w.W (Z₂ j)) ∈ {u : w.W.M.F | B.subalgebraMvPolynomial w.W u}
+  have hcone : SmulBoxSpanDisjointUnionRightData {u : w.W.M.F | B.InvSmulStepsMemDisjointStepClosure w.W u} := (RenamedBlock.isClosedInProof_4 B).1
+  have hkx : L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) (normLeBoundedContinuousFunction w.W Z₂ s) := by
+    refine RenamedBlock.lamInProof_4 ?_
+    show boxSum Finset.univ (fun j => s j • entropyFiltration w.W (Z₂ j)) ∈ {u : w.W.M.F | B.InvSmulStepsMemDisjointStepClosure w.W u}
     refine hcone.spanInProof fun j _ => hcone.smul _ _ ?_
     by_cases hj : j = α₀
     · subst hj
@@ -210,14 +210,14 @@ theorem updateBound_2 (w : PairMemDomUpperData L) (p : valuationSubringInProof L
       exact hDivisorsImageNeCur y (Ne.symm hxy)
     · simp only [hZNotMemLattice, Function.update_of_ne hj]
       exact hDivisorsImageNeCur (pos j) (hpx j hj)
-  have hkp : ∀ γ, L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) (Λ.part γ (X γ)) := by
+  have hkp : ∀ γ, L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) (Λ.part γ (X γ)) := by
     intro γ
     by_cases hγ : γ = x
     · subst hγ
-      exact FamElimInrDepNilData.topInProof_3 (subringInProof_29 hB (Λ.fix _ _ (hXLeExp _)))
-    · exact FamElimInrDepNilData.lamInProof_4 (IsFixedByStabilizer.existsMvPolynomialAeval (Λ.fix γ (X γ) (hXLeExp γ)) (hByIdentity_199 γ hγ))
-  have hTInProof : L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) (Λ.mvPolynomialEqAeval X) := by
-    have mvPolynomialInProof : L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) (0 : w.W.M.F) := FamElimInrDepNilData.lamInProof_4 hcone.zero
+      exact RenamedBlock.topInProof_3 (subringInProof_29 hB (Λ.fix _ _ (hXLeExp _)))
+    · exact RenamedBlock.lamInProof_4 (IsFixedByStabilizer.existsMvPolynomialAeval (Λ.fix γ (X γ) (hXLeExp γ)) (hByIdentity_199 γ hγ))
+  have hTInProof : L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) (Λ.mvPolynomialEqAeval X) := by
+    have mvPolynomialInProof : L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) (0 : w.W.M.F) := RenamedBlock.lamInProof_4 hcone.zero
     show L2Filtration.PairingsCancelOnSteps _ _ (boxSum Finset.univ fun γ => Λ.part γ (X γ))
     unfold boxSum
     generalize (Finset.univ : Finset ν).toList = l
@@ -236,7 +236,7 @@ theorem updateBound_2 (w : PairMemDomUpperData L) (p : valuationSubringInProof L
   have hT : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition w.toSubmoduleMaskElimMaskData (s α₀ • B.top w.W) := by
     rw [htop]
     exact (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.setoidKer_2 (hXLeExp x).1).smul _
-  have hT' : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition w.toSubmoduleMaskElimMaskData (s α₀ • B.existsCharZeroIsAlgClosed w.W) := (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.renamingConditionSubmodule B).smul _
+  have hT' : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition w.toSubmoduleMaskElimMaskData (s α₀ • B.smulNegCoordinateFiltration w.W) := (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.renamingConditionSubmodule B).smul _
   exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.hxHTLe p hx hx' hT hT' ihInProof_2 he hTopInProof_48 hTopIdentity_21 hValueNonneg_23
 
 end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.EqSelfIffTrueSubRightInjTheory

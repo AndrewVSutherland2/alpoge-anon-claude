@@ -17,7 +17,7 @@ variable {D : Dt} {g m R : ℕ} (c : UniformlyEncardCondition D.L D.y₀ g m) {y
 section
 variable (K : Type) [Field K] [CharZero K]
 def aevalMemSubmodule_2 : FlipCondition D.n K := of fun i j => ((c.ρ i * c.ρ j).trace : ℚ)
-def subringIdentity : FlipCondition D.n K := (isKillingDistinct D.L K)⁻¹ * aevalMemSubmodule_2 c K
+def subringIdentity : FlipCondition D.n K := (killingMatrix D.L K)⁻¹ * aevalMemSubmodule_2 c K
 variable {K}
 theorem coeffIdentity_73 (x x' : MatrixMvPolynomialCondition D.n K) : x ⬝ᵥ aevalMemSubmodule_2 c K *ᵥ x' = (continuousLinearMapProj_2 K c x * continuousLinearMapProj_2 K c x').trace := by
   rw [SymplecticEmbeddingZilberPink.B.castInProof_3, SymplecticEmbeddingZilberPink.B.castInProof_3, Finset.sum_mul_sum]
@@ -32,8 +32,8 @@ theorem matrixCastEq_2 : (aevalMemSubmodule_2 c K)ᵀ = aevalMemSubmodule_2 c K 
 theorem addEqZero_5 (x : MatrixMvPolynomialCondition D.n K) : (ad D.L K x)ᵀ * aevalMemSubmodule_2 c K = -(aevalMemSubmodule_2 c K * ad D.L K x) := mvPolynomialIdentity_4 fun u v => by
   rw [← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose, neg_mulVec, dotProduct_neg, ← mulVec_mulVec, coeffIdentity_73, coeffIdentity_73, mulIdentity_146, mulIdentity_146,
     sub_mul, mul_sub, trace_sub, trace_sub, neg_sub, ← mul_assoc, ← mul_assoc, trace_mul_cycle (continuousLinearMapProj_2 K c u) (continuousLinearMapProj_2 K c v)]
-theorem subringIdentityIdentity_29 : isKillingDistinct D.L K * subringIdentity c K = aevalMemSubmodule_2 c K := mul_nonsing_inv_cancel_left _ _ (detNeZero D.mem).isUnit
-theorem aEqB_125 {A B : FlipCondition D.n K} (h : isKillingDistinct D.L K * A = isKillingDistinct D.L K * B) : A = B :=
+theorem subringIdentityIdentity_29 : killingMatrix D.L K * subringIdentity c K = aevalMemSubmodule_2 c K := mul_nonsing_inv_cancel_left _ _ (detNeZero D.mem).isUnit
+theorem aEqB_125 {A B : FlipCondition D.n K} (h : killingMatrix D.L K * A = killingMatrix D.L K * B) : A = B :=
   ((isUnit_iff_isUnit_det _).2 (detNeZero D.mem).isUnit).mul_left_cancel h
 theorem subringIdentityIdentity_27 (x : MatrixMvPolynomialCondition D.n K) : subringIdentity c K * ad D.L K x = ad D.L K x * subringIdentity c K := aEqB_125 (by
   linear_combination (norm := noncomm_ring) subringIdentityIdentity_29 (K := K) c * ad D.L K x + addEqZero_5 c x - mulIdentity_13 (L := D.L) x * subringIdentity c K +
@@ -42,15 +42,15 @@ theorem mulIdentity_622 {e : FlipCondition D.n K} (h : ∀ x, e * ad D.L K x = a
   mulVec_injective (funext fun z => by
     change _ *ᵥ z = _ *ᵥ z
     rw [mulVecDotProductEq, mulVec_mulVec, ← h, ← mulVec_mulVec, ← mulVec_mulVec, mulVecDotProductEq z, mulVec_neg, neg_neg])
-theorem mulIdentity_603 {e : FlipCondition D.n K} (h : ∀ x, e * ad D.L K x = ad D.L K x * e) : eᵀ * isKillingDistinct D.L K = isKillingDistinct D.L K * e := mvPolynomialIdentity_4 fun u v => by
+theorem mulIdentity_603 {e : FlipCondition D.n K} (h : ∀ x, e * ad D.L K x = ad D.L K x * e) : eᵀ * killingMatrix D.L K = killingMatrix D.L K * e := mvPolynomialIdentity_4 fun u v => by
   rw [← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose, ← mulVec_mulVec, traceIdentity, traceIdentity, mulIdentity_622 h, mulIdentity_622 h, h, mul_assoc]
 end
 theorem matrixEqSubringIdentity : matrixInProof_4 (subringIdentity c ℚ) = subringIdentity c ℝ := aEqB_125 (by
-  rw [subringIdentityIdentity_29, show isKillingDistinct D.L ℝ = matrixInProof_4 (isKillingDistinct D.L ℚ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, ← mulIdentity_4, subringIdentityIdentity_29]; rfl)
+  rw [subringIdentityIdentity_29, show killingMatrix D.L ℝ = matrixInProof_4 (killingMatrix D.L ℚ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, ← mulIdentity_4, subringIdentityIdentity_29]; rfl)
 theorem subringIdentityEqMatrix_2 (y : MatrixMvPolynomialCondition D.n ℝ) : (subringIdentity c ℝ)ᵀ * matrixInProof_17 D.L y = matrixInProof_17 D.L y * subringIdentity c ℝ := by
   rw [matrixInProof_17, matrixInProof_21]
   linear_combination (norm := ((try simp only [mul_add, add_mul, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, mul_assoc, mul_one, one_mul, mul_neg, neg_mul, mul_zero, zero_mul, pow_succ, pow_zero]); module)) -mulIdentity_603 (subringIdentityIdentity_27 (K := ℝ) c) * (1 + (2 : ℝ) • ad D.L ℝ y ^ 2) -
-    (2 : ℝ) • (isKillingDistinct D.L ℝ * (subringIdentityIdentity_27 c y * ad D.L ℝ y + ad D.L ℝ y * subringIdentityIdentity_27 c y))
+    (2 : ℝ) • (killingMatrix D.L ℝ * (subringIdentityIdentity_27 c y * ad D.L ℝ y + ad D.L ℝ y * subringIdentityIdentity_27 c y))
 theorem matrixIdentity_931 (h : y ∈ D.X) (v : MatrixMvPolynomialCondition D.n ℝ) : v ⬝ᵥ (matrixInProof_17 D.L y * subringIdentity c ℝ) *ᵥ v = -(continuousLinearMapProj_2 ℝ c (matrixInProof_21 D.L y *ᵥ v) * continuousLinearMapProj_2 ℝ c v).trace := by
   rw [matrixInProof_17, ← matrixIdentity_114 (yMemPts h), neg_mul, mul_assoc, subringIdentityIdentity_29, neg_mulVec, dotProduct_neg, ← mulVec_mulVec, dotProduct_mulVec v,
     vecMul_transpose, coeffIdentity_73]
@@ -77,9 +77,9 @@ theorem subringIdentity_20 (lin : CardCondition_2) (n : CondSuccCondition D R) (
   obtain ⟨b, ⟨n1, n2Impl⟩, -⟩ := n
   have l : Fintype.card (Fin D.n) ≤ R := by simpa using n1
   have k : ∀ i, ProjectiveVarietiesCondition_4 0 R ((D.L.c i).map (Int.cast : ℤ → ℚ)) := fun i x y => .subInProof_2 (mulHeightLeFinrank (n2Impl i x y) (lt_of_lt_of_le (by norm_num) b)) le_rfl
-  obtain ⟨G, g1, g2⟩ := lin _ _ (E 1 R) (isKillingDistinct D.L ℚ) (b.E 1) (SiegelOptimalBounds.cardLeMinpoly 1 l) (SiegelOptimalBounds.cardLeMinpoly 1 l) fun i j => by
+  obtain ⟨G, g1, g2⟩ := lin _ _ (E 1 R) (killingMatrix D.L ℚ) (b.E 1) (SiegelOptimalBounds.cardLeMinpoly 1 l) (SiegelOptimalBounds.cardLeMinpoly 1 l) fun i j => by
     convert subgroupInProof_24.polynomialIdentity_2 (k := 0) b (((k i).mul b l (k j)).algebraicIndependentEqZero b l) using 1
-    simp [isKillingDistinct, trace, mul_apply]
+    simp [killingMatrix, trace, mul_apply]
   have u := (detNeZero (R := ℚ) D.mem).isUnit
   rw [SiegelOptimalBounds.addIdentity_3] at g2
   rw [subringIdentity, inv_eq_left_inv (B := G) (aEqB_125 (by rw [← mul_assoc, g1, mul_one]))]

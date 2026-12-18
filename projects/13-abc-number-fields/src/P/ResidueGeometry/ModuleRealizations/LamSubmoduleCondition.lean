@@ -19,14 +19,14 @@ def submoduleZMod_20 (Z X : MixedSampleSpace → ZMod (p ^ n)) (z : ZMod (p ^ n)
   fun b ω => if b then X ω else Z ω + z * X ω
 
 def ZModTorCondition (ξ : SubmoduleZModCarrier W n) (V : Bool → MixedSampleSpace → ZMod (p ^ n))
-    (L : ZMod (p ^ n) → MatrixZModCondition W.M) : Prop :=
+    (L : ZMod (p ^ n) → OppositeFiltrationPair W.M) : Prop :=
   ∀ (z : ZMod (p ^ n)) (t : (PrimeFieldClosure p)ˣ) (y : WittVectorSubfieldCarrier p) (a : Unit × Fin n → ℝ≥0),
     AtTopCondition_2 p (fun D => subgroupSub ((L z).tor p D (adjoinRoot D t)) • ξ V (matrixFinrank y) a)
       (ξ V (matrixFinrank ((z.val : WittVectorSubfieldCarrier p) + WittVector.teichmuller p ((t⁻¹ : (PrimeFieldClosure p)ˣ) : PrimeFieldClosure p) *
           (y - (z.val : WittVectorSubfieldCarrier p)))) a)
 
 def ZModMatrixFinrankCondition (ξ : SubmoduleZModCarrier W n) (V : Bool → MixedSampleSpace → ZMod (p ^ n))
-    (L : ZMod (p ^ n) → MatrixZModCondition W.M) : Prop :=
+    (L : ZMod (p ^ n) → OppositeFiltrationPair W.M) : Prop :=
   ∀ (w : ZMod (p ^ n)) (t : PrimeFieldClosure p) (y : WittVectorSubfieldCarrier p) (a : Unit × Fin n → ℝ≥0),
     AtTopCondition_2 p (fun D => subgroupSub (torUnits L D w (subfieldInProof_7 D t)) • ξ V (matrixFinrank y) a)
       (ξ V (matrixFinrank (y + WittVector.teichmuller p t * (w.val : WittVectorSubfieldCarrier p))) a)
@@ -38,7 +38,7 @@ def GamLamCondition {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) (
     (∀ N, ModulesCondition N → FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.ζ N) = S.wittVectorLow (gam U) lam ι N) → ∀ z : WittVectorSubfieldCarrier p, ∃ c : ℝ,
         ∀ᶠ D in atTop,
       ∀ x : WittVectorSubfieldCarrier p, (WittVector.frobenius)^[D + o] x = z →
-        CondSuccCondition (subgroupSub (ofFnTorUnits (fun y => (X.finsuppEqAdd y).map hφ) D x) • ((X.finsuppEqAdd 0).map hφ).up)
+        ShiftClose (subgroupSub (ofFnTorUnits (fun y => (X.finsuppEqAdd y).map hφ) D x) • ((X.finsuppEqAdd 0).map hφ).up)
           (ξ (submoduleZMod_20 (isHomogeneousIdentity ι (basisVec 0 : VectorModPow p o)) (isHomogeneousIdentity ι (basisVec 1 : VectorModPow p o)) 0) (matrixFinrank z)
               (Pi.single ((), Fin.last o) 1))
           (c / (p : ℝ) ^ D)
@@ -70,15 +70,15 @@ def LamSubmoduleCondition_9 : Prop := PrimeNeZeroCondition_3 fun {p} _ _ {W} _ S
 
 def LamSubfieldCondition_4 : Prop := PrimeNeZeroCondition_3 fun {p} _ _ {W} _ S U lam m =>
   ∀ (o : ℕ), o < m + 1 → ∀ (ι : ℕ ↪ ℕ) (c : ℕ) (t : (PrimeFieldClosure p)ˣ) (Za : MixedSampleSpace → ZMod (p ^ (m + 1)))
-      (N N' : MatrixZModCondition W.M), c ≤ o →
+      (N N' : OppositeFiltrationPair W.M), c ≤ o →
     (fun ω => ResidueGeometry.lowDigits p (o + 1) (Za ω)) = isHomogeneousIdentity ι (basisVec 0 : VectorModPow p o) →
     IsUniformLocal (fun ω b => submoduleZMod_20 Za (isHomogeneousIdentity ι (basisVec 1 : VectorModPow p m)) 0 b ω) →
-    N.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 1 : VectorModPow p m)) → N.totalDegreeIffEval =
+    N.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 1 : VectorModPow p m)) → N.down =
         S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p m) 1) →
-    N'.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 0 : VectorModPow p o)) → N'.totalDegreeIffEval =
+    N'.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 0 : VectorModPow p o)) → N'.down =
         S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p o) 0) →
     ∃ C : ℝ, ∀ᶠ D in atTop,
-      CondSuccCondition (subgroupSub (N'.tor p D (adjoinRoot D t⁻¹)) •
+      ShiftClose (subgroupSub (N'.tor p D (adjoinRoot D t⁻¹)) •
           S.G (gam U) (o + 1) (o + 1) (fun ω =>
               ResidueGeometry.lowDigits p (o + 1) (Za ω + (p : ZMod (p ^ (m + 1))) ^ c *
             isHomogeneousIdentity ι (basisVec 1 : VectorModPow p m) ω)))
@@ -157,13 +157,13 @@ def LamSubmoduleCondition_14 : Prop := PrimeNeZeroCondition_3 fun {p} _ _ {W} _ 
     (fun ω => ResidueGeometry.lowDigits p (o + 1) (Za ω)) = isHomogeneousIdentity ι (basisVec 0 : VectorModPow p o) →
     (∃ I : Finset MixedAlphabetIndex, elimBind p m ι 1 ∉ I ∧ DependsOn Za (I : Set MixedAlphabetIndex)) →
     IsUniformLocal (fun ω b => submoduleZMod_20 Za (isHomogeneousIdentity ι (basisVec 1 : VectorModPow p m)) 0 b ω) →
-    (∃ N : MatrixZModCondition W.M, MatrixSubfieldCondition (S.gramEqDet (gam U) (m + 1)) ξ
+    (∃ N : OppositeFiltrationPair W.M, MatrixSubfieldCondition (S.gramEqDet (gam U) (m + 1)) ξ
         (submoduleZMod_20 Za (isHomogeneousIdentity ι (basisVec 1 : VectorModPow p m)) 0) true N ∧
-      N.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 1 : VectorModPow p m)) ∧ N.totalDegreeIffEval =
+      N.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 1 : VectorModPow p m)) ∧ N.down =
           S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p m) 1)) ∧
-    ∃ N' : MatrixZModCondition W.M, MatrixSubfieldCondition (S.gramEqDet (gam U) (o + 1)) finiteIndexInProof
+    ∃ N' : OppositeFiltrationPair W.M, MatrixSubfieldCondition (S.gramEqDet (gam U) (o + 1)) finiteIndexInProof
         (fun b ω => ResidueGeometry.lowDigits p (o + 1) (submoduleZMod_20 Za (isHomogeneousIdentity ι (basisVec 1 : VectorModPow p m)) 0 b ω)) false N' ∧
-      N'.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 0 : VectorModPow p o)) ∧ N'.totalDegreeIffEval =
+      N'.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 0 : VectorModPow p o)) ∧ N'.down =
           S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p o) 0)
 
 def ArithmeticAllDegreesFormCondition_53 : Prop := PrimeNeZeroCondition_7 → PrimeNeZeroCondition_4 → LamSubmoduleCondition_14
@@ -203,33 +203,33 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow stableGLModPow basisVec ResidueGaussianGeometry PrimeDigitModel Core)
 
 def LamGamCondition_3 : Prop := PrimeNeZeroCondition_3 fun {p} _ _ {W} _ S U lam m =>
-  ∀ (o : ℕ), o < m + 1 → ∀ (ι : ℕ ↪ ℕ) (N N' : MatrixZModCondition W.M),
-    N.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 1 : VectorModPow p m)) → N.totalDegreeIffEval =
+  ∀ (o : ℕ), o < m + 1 → ∀ (ι : ℕ ↪ ℕ) (N N' : OppositeFiltrationPair W.M),
+    N.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 1 : VectorModPow p m)) → N.down =
         S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p m) 1) →
-    N'.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 0 : VectorModPow p o)) → N'.totalDegreeIffEval =
+    N'.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 0 : VectorModPow p o)) → N'.down =
         S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p o) 0) →
-    L2Filtration.TopComapBoundConstData (fun b : Bool => if b then N.up else N'.up) (fun b => if b then N.totalDegreeIffEval else N'.totalDegreeIffEval)
+    L2Filtration.TopComapBoundConstData (fun b : Bool => if b then N.up else N'.up) (fun b => if b then N.down else N'.down)
 
 def LamSubmoduleCondition_12 : Prop := PrimeNeZeroCondition_3 fun {p} _ _ {W} _ S U lam m =>
   ∀ (o : ℕ), o < m + 1 → ∀ (ι : ℕ ↪ ℕ) (c : ℕ) (Za : MixedSampleSpace → ZMod (p ^ (m + 1)))
-      (N N' : MatrixZModCondition W.M), c ≤ o →
+      (N N' : OppositeFiltrationPair W.M), c ≤ o →
     (fun ω => ResidueGeometry.lowDigits p (o + 1) (Za ω)) = isHomogeneousIdentity ι (basisVec 0 : VectorModPow p o) →
     IsUniformLocal (fun ω b => submoduleZMod_20 Za (isHomogeneousIdentity ι (basisVec 1 : VectorModPow p m)) 0 b ω) →
-    N.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 1 : VectorModPow p m)) → N.totalDegreeIffEval =
+    N.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 1 : VectorModPow p m)) → N.down =
         S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p m) 1) →
-    N'.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 0 : VectorModPow p o)) → N'.totalDegreeIffEval =
+    N'.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 0 : VectorModPow p o)) → N'.down =
         S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p o) 0) →
-    L2Filtration.PairingsCancelOnSteps (N'.up ⊞₂ N.up) (N'.totalDegreeIffEval ⊞₂ N.totalDegreeIffEval)
+    L2Filtration.PairingsCancelOnSteps (N'.up ⊞₂ N.up) (N'.down ⊞₂ N.down)
       (S.G (gam U) (o + 1) (o + 1) (fun ω =>
           ResidueGeometry.lowDigits p (o + 1) (Za ω + (p : ZMod (p ^ (m + 1))) ^ c *
         isHomogeneousIdentity ι (basisVec 1 : VectorModPow p m) ω)))
 
 def LamSubmoduleCondition_11 : Prop := PrimeNeZeroCondition_3 fun {p} _ _ {W} _ S U lam m =>
   ∀ (o : ℕ), o < m + 1 → ∀ (ι : ℕ ↪ ℕ) (c : ℕ) (Za : MixedSampleSpace → ZMod (p ^ (m + 1)))
-      (N' : MatrixZModCondition W.M), c ≤ o →
+      (N' : OppositeFiltrationPair W.M), c ≤ o →
     (fun ω => ResidueGeometry.lowDigits p (o + 1) (Za ω)) = isHomogeneousIdentity ι (basisVec 0 : VectorModPow p o) →
     IsUniformLocal (fun ω b => submoduleZMod_20 Za (isHomogeneousIdentity ι (basisVec 1 : VectorModPow p m)) 0 b ω) →
-    N'.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 0 : VectorModPow p o)) → N'.totalDegreeIffEval =
+    N'.up = S.wittVectorLow (gam U) lam ι (aevalIdentity_2 (basisVec 0 : VectorModPow p o)) → N'.down =
         S.wittVectorLow (gam U) lam ι (hyp (1 : stableGLModPow p o) 0) →
     ∃ c' : ℝ, ∀ᶠ D in atTop, N'.TorCondition p D c'
       (S.G (gam U) (o + 1) (o + 1) (fun ω =>
@@ -253,12 +253,12 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 namespace ToLpAddSubAddEqSubSubTheory
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 
-theorem torInProof_5 {p D : ℕ} (hp : p ≠ 0) {N₁ N₂ : MatrixZModCondition M}
+theorem torInProof_5 {p D : ℕ} (hp : p ≠ 0) {N₁ N₂ : OppositeFiltrationPair M}
     (hC : L2Filtration.TopComapBoundConstData (fun b : Bool => if b then N₂.up else N₁.up)
-        (fun b => if b then N₂.totalDegreeIffEval else N₁.totalDegreeIffEval))
-    {y : M.F} (hk : L2Filtration.PairingsCancelOnSteps (N₁.up ⊞₂ N₂.up) (N₁.totalDegreeIffEval ⊞₂ N₂.totalDegreeIffEval) y) {c : ℝ} (hF : N₁.TorCondition p D c y)
+        (fun b => if b then N₂.down else N₁.down))
+    {y : M.F} (hk : L2Filtration.PairingsCancelOnSteps (N₁.up ⊞₂ N₂.up) (N₁.down ⊞₂ N₂.down) y) {c : ℝ} (hF : N₁.TorCondition p D c y)
     (t : Kˣ) :
-    CondSuccCondition (subgroupSub (N₁.tor p D t⁻¹) • y) (subgroupSub (N₂.tor p D t) • y) ((c + c) / (p : ℝ) ^ D) := by
+    ShiftClose (subgroupSub (N₁.tor p D t⁻¹) • y) (subgroupSub (N₂.tor p D t) • y) ((c + c) / (p : ℝ) ^ D) := by
   obtain ⟨C, coord, -⟩ := hC.cellIff
   have H₁ : SubMeasurableMemCellData C fun q => q false :=
     ⟨measurable_pi_apply _, MeasurableSetIciMeasureRealComplTheory.memLpInProof_3 C (measurable_pi_apply _) fun a =>
@@ -275,16 +275,16 @@ theorem torInProof_5 {p D : ℕ} (hp : p ≠ 0) {N₁ N₂ : MatrixZModCondition
     show C.subMembership _ = C.subMembership _ ⊞₂ C.subMembership _
     rw [← C.subMembershipIdentity]
     exact congrArg C.subMembership eL
-  have totalDegreeIffEval : (subMembershipMem (H₁.add H₂)).totalDegreeIffEval = N₁.totalDegreeIffEval ⊞₂ N₂.totalDegreeIffEval := by
+  have totalDegreeIffEval : (subMembershipMem (H₁.add H₂)).down = N₁.down ⊞₂ N₂.down := by
     rw [← e₁, ← e₂]
     show C.subMembership _ = C.subMembership _ ⊞₂ C.subMembership _
     rw [← C.subMembershipIdentity, ← neg_add]
     exact congrArg (fun f => C.subMembership (-f)) eL
-  have comapBound : (subMembershipMem (H₁.add H₂)).DifferentiableOnIccCondition y := by
+  have comapBound : (subMembershipMem (H₁.add H₂)).PairingsCancelOnSteps y := by
     show L2Filtration.PairingsCancelOnSteps _ _ y
     rw [up, totalDegreeIffEval]
     exact hk
-  have F₀ : (subMembershipMem (H₁.add H₂)).TorCondition p D 0 y := MatrixZModCondition.TorCondition.zeroDivStab comapBound
+  have F₀ : (subMembershipMem (H₁.add H₂)).TorCondition p D 0 y := OppositeFiltrationPair.TorCondition.zeroDivStab comapBound
   have F₁ : (subMembershipMem H₁).TorCondition p D c y := e₁ ▸ hF
   have F₂ : (subMembershipMem H₂).TorCondition p D c y := by
     intro f hf hper
@@ -300,7 +300,7 @@ theorem torInProof_5 {p D : ℕ} (hp : p ≠ 0) {N₁ N₂ : MatrixZModCondition
     funext q
     simp
   have fix : subgroupSub ((subMembershipMem (H₁.add H₂)).tor p D t) • y = y :=
-    subgroupSubEqX fun a => by rw [MatrixZModCondition.torEqPow]; exact MatrixZModCondition.stabInProof (comapBound a) _
+    subgroupSubEqX fun a => by rw [OppositeFiltrationPair.torEqPow]; exact OppositeFiltrationPair.stabInProof (comapBound a) _
   have isOpenMemTarget := torInProof H₁ H₂ hp F₁ F₂ t
   rw [fix, e₁, e₂, map_mul, mul_smul] at isOpenMemTarget
   have := isOpenMemTarget.symm.smul (subgroupSub (N₁.tor p D t))⁻¹

@@ -65,10 +65,10 @@ theorem logExpEqZero_2 {g : TendstoFinsetSumCondition} {L m : ℕ} {ℓ wd : ℝ
     rw [div_inv_eq_mul, div_inv_eq_mul, Real.log_div hμ0.ne' hb.ne', Real.log_div hM.ne' hb.ne',
       Real.log_div hμ0.ne' hM.ne']
     ring
-  have differentiableOnEqExp : Real.log 2 < Real.log (μ / ((m : ℝ) * wd)) :=
+  have argumentInProof_397 : Real.log 2 < Real.log (μ / ((m : ℝ) * wd)) :=
     Real.log_lt_log (by norm_num) (by rw [lt_div_iff₀ hM]; linarith)
   have hl2Impl := Real.log_two_gt_d9
-  have hprodImpl := mul_lt_mul_of_pos_right (lt_trans hl2Impl differentiableOnEqExp) hP
+  have hprodImpl := mul_lt_mul_of_pos_right (lt_trans hl2Impl argumentInProof_397) hP
   have hρ : (icc_2 (1 / 20) ((m : ℝ) ^ 40)⁻¹ : ℝ) < (m : ℝ) ^ 40 / 20 + 1 := by
     unfold icc_2
     have := Nat.ceil_lt_add_one (show (0 : ℝ) ≤ 1 / 20 / ((m : ℝ) ^ 40)⁻¹ by positivity)

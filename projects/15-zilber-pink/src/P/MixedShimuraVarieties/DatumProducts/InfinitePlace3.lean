@@ -68,7 +68,7 @@ theorem infinitePlaceInProof_6 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : L
       Set.Subset.antisymm (fun p u => xMembership ((((L2 _ _).1 (A _ m)).2 p).2 (A p u))) (hImageMonoIdentity (A _ m))⟩
   · rintro _ ⟨l, q, h, u, rfl⟩
     obtain ⟨N, hN⟩ := degreeEqN 𝒟
-    have cc : ∀ k, ContinuousOn (fun T => OptimalSubvarieties.co M T k) (OptimalSubvarieties.detEqUniv g r) := fun k T v =>
+    have cc : ∀ k, ContinuousOn (fun T => OptimalSubvarieties.co M T k) (OptimalSubvarieties.upperLeftSiegelDomain g r) := fun k T v =>
       (((a.b.hB1 g r).1 T v).2.2.1 _).continuousAt.continuousWithinAt
     refine ⟨(al l q (no h) u).1, algebraicNumbers_5 a.G.f.subgroupInProof_21 (fun i => ContinuousOn.mul (continuousOn_finset_prod _ fun k _ =>
       ((cc k).comp continuousOn_fst fun p v => (hImageMonoIdentity h v).1).pow _)
@@ -94,12 +94,12 @@ theorem infinitePlaceInProof_6 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : L
     rw [(a.b.conjInProof_29 g r σ _ _ u 𝔲 m 𝒟.symm).1, (a.G.conj g σ _ _ _ m.pure).1, (cjImpl S B.E σ _ _ w n).1, ← k1Impl] at k2Impl
     exact ⟨_, c0, Nat.add_right_cancel ((al _ _ (no (L1 _ c0.2.1).1) le_sup_right).2.trans ((Nat.add_right_cancel k2Impl).trans
       (al _ p (no (L1 p hp).1) le_sup_right).2.symm))⟩
-  · obtain ⟨c', F, c0, submoduleZMod_2, fractionRingAlgebraMap⟩ := fractionRingAlgebraMap g r B
+  · obtain ⟨c', F, c0, argumentInProof_439, fractionRingAlgebraMap⟩ := fractionRingAlgebraMap g r B
     choose 𝒩 memPts_5 subringInProof_503 using fun p : memPts B.E.n × B.D.IsCompactIndLinearIndependentYData => (fx g r B).2 p.1 p.2 c' N c0
     obtain ⟨s, hs⟩ := b.fin
     have singleMembership := ((x.idx B.D).1 M M0).2
     refine ((s.finite_toSet.prod ((Set.finite_range fun k : _ ⧸ (B.D.subMembership M).subgroupOf (B.D.subMembership 1) => k.out.1).prod
-      (submoduleZMod_2.biUnion fun p _ => memPts_5 p))).image fun k => SubmoduleFinAttributeCandData.fixedFieldMemIcc M (valuationStrictBound k.1⁻¹ k.2.1⁻¹ '' {z | IntegralIdentityLogCondition k.2.2 z})).subset ?_
+      (argumentInProof_439.biUnion fun p _ => memPts_5 p))).image fun k => SubmoduleFinAttributeCandData.fixedFieldMemIcc M (valuationStrictBound k.1⁻¹ k.2.1⁻¹ '' {z | IntegralIdentityLogCondition k.2.2 z})).subset ?_
     rintro _ ⟨-, l, q, h, sz, rfl⟩
     obtain ⟨γ, g1, δ, g2, k, k1Impl, k2Impl⟩ := fractionRingAlgebraMap q (hFibIdentity h ((L2 _ _).2 (no h)).1)
     obtain ⟨η, -, -, -, t2⟩ := (t g r B).1 γ g1 δ g2

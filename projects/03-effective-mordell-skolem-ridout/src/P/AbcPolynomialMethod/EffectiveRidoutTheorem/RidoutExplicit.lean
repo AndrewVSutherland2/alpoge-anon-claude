@@ -20,7 +20,7 @@ theorem ridoutWith_3 {C C' : ℕ → ℕ → ℕ} (h : ∀ d t, 2 ≤ d → C d 
     linarith)) hY
 
 theorem explicitConstantsFormPoly (d t : ℕ) : D.ExplicitConstantsFormImpl.Poly (d + t) 30 (auxParamE (logInProof_29 (d + 2) t) (d + 2) (twelveFoldIndex t) + 1) := by
-  have differentiableOnEqExp : Nat.log 2 (d + 2) < d + 2 := Nat.lt_two_pow_self.trans_le (Nat.pow_log_le_self 2 (by omega))
+  have argumentInProof_397 : Nat.log 2 (d + 2) < d + 2 := Nat.lt_two_pow_self.trans_le (Nat.pow_log_le_self 2 (by omega))
   have hd : D.ExplicitConstantsFormImpl.Poly (d + t) 1 d := by rw [D.ExplicitConstantsFormImpl.Poly, pow_one]; omega
   have ht : D.ExplicitConstantsFormImpl.Poly (d + t) 1 t := by rw [D.ExplicitConstantsFormImpl.Poly, pow_one]; omega
   have hl : D.ExplicitConstantsFormImpl.Poly (d + t) 1 (Nat.log 2 (d + 2)) := by rw [D.ExplicitConstantsFormImpl.Poly, pow_one]; omega
@@ -56,7 +56,7 @@ theorem explicitConstantsFormPoly_2 (d t : ℕ) : D.ExplicitConstantsFormImpl.Po
     (Nat.pow_le_pow_left (by omega) _)
 
 theorem ridoutExplicitBound (d t : ℕ) : logInProof_48 (factorialInProof_72 DepZMODTheory.sizeMvPolynomial) d t ≤ ridoutExplicit d t := by
-  have differentiableOnEqExp : Nat.log 2 (d + 2) < d + 2 := Nat.lt_two_pow_self.trans_le (Nat.pow_log_le_self 2 (by omega))
+  have argumentInProof_397 : Nat.log 2 (d + 2) < d + 2 := Nat.lt_two_pow_self.trans_le (Nat.pow_log_le_self 2 (by omega))
   have hz : d + t + 2 ≤ (d + t + 2) ^ (2 * d + 4) ^ (24 * (t + 1) ^ 2 + 2) :=
     (pow_one (d + t + 2)).symm.le.trans (Nat.pow_le_pow_right (by omega) (Nat.one_le_iff_ne_zero.2 (pow_ne_zero _ (by omega))))
   have hOneIdentity_13 := explicitConstantsFormPoly_2 d t

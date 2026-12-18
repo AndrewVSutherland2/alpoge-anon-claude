@@ -67,11 +67,11 @@ private theorem sizeBound (m0 : modelInProof_2) (maxLeMaxRightMap : M3Impl) (mod
 
 private theorem instConjActToConjAct {w s h C : ℝ} (w1Impl : 1 ≤ w) (hs : 0 ≤ s) (hC : 1 ≤ C) (a : h ≤ w * (s / w ^ 1000)) :
     w ^ 413 * w ^ 9 * h ≤ 2 * C * s := by
-  have finsuppStrictBound : 0 < w := by linarith
-  have a' : s / w ^ 1000 ≤ s / w ^ 423 := div_le_div_of_nonneg_left hs (pow_pos finsuppStrictBound _) (pow_le_pow_right₀ w1Impl (by norm_num))
-  have a'' := (le_div_iff₀' (pow_pos finsuppStrictBound _)).1 a'
+  have argumentInProof_399 : 0 < w := by linarith
+  have a' : s / w ^ 1000 ≤ s / w ^ 423 := div_le_div_of_nonneg_left hs (pow_pos argumentInProof_399 _) (pow_le_pow_right₀ w1Impl (by norm_num))
+  have a'' := (le_div_iff₀' (pow_pos argumentInProof_399 _)).1 a'
   rw [← pow_add]
-  refine (mul_le_mul_of_nonneg_left a (pow_pos finsuppStrictBound _).le).trans ?_
+  refine (mul_le_mul_of_nonneg_left a (pow_pos argumentInProof_399 _).le).trans ?_
   rw [← mul_assoc, ← pow_succ]
   exact a''.trans (le_mul_of_one_le_left hs (by linarith))
 

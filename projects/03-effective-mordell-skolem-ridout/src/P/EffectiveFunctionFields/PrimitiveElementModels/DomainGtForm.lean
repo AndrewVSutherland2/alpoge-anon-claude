@@ -238,12 +238,12 @@ theorem hcardEqn (hW : ValuationSubringNeZeroUnitGermData) (hI : ValuationCondit
   obtain ⟨j, hj⟩ : ∃ j, w (v j) ≠ 0 := by
     by_contra h; exact hvImpl (funext fun j => not_not.mp fun hNeInProof => h ⟨j, hNeInProof⟩)
   obtain ⟨D₃, p, hMulIdentity_15, hpb, hValueNonnegIdentity, hAevalEqMemInsertSelf, hp⟩ := hV hW G hG hT E s (G^[2000] s) ρ n ι α β L w θ u X hw hcard
-    (hG.bLePow _ _) hX C D₂ num hb₂ hnb hPowBound_75 hh₂ hAddBound_20 hnum (u i) (v j) hi hj
-  have hle : ∀ {a b : ℕ}, a ≤ b → G^[a] s ≤ G^[b] s := fun h => hG.powLeSize h le_rfl
+    (hG.le_iterate _ _) hX C D₂ num hb₂ hnb hPowBound_75 hh₂ hAddBound_20 hnum (u i) (v j) hi hj
+  have hle : ∀ {a b : ℕ}, a ≤ b → G^[a] s ≤ G^[b] s := fun h => hG.iterate_mono h le_rfl
   have hs2Impl : G^[2000] (G^[2000] s) = G^[4000] s := by rw [← Function.iterate_add_apply]
   rw [hs2Impl] at hMulIdentity_15 hpb
   have hS : ∀ {x : ℕ}, x ≤ G^[4007] s → x ≤ G^[99 ^ 2] s := fun h => hG.up h (by norm_num)
-  have hsB : s ≤ G^[4000] s := hG.bLePow _ _
+  have hsB : s ≤ G^[4000] s := hG.le_iterate _ _
   have hBBound_9 : ρ ≤ G^[4000] s := le_trans (by omega) hsB
   have realInProof_99 : card α ≤ G^[4000] s := le_trans (by omega) hsB
   have expInProof_153 : card β ≤ G^[4000] s := le_trans (by omega) hsB
@@ -251,16 +251,16 @@ theorem hcardEqn (hW : ValuationSubringNeZeroUnitGermData) (hI : ValuationCondit
   have h1B : G^[2000] s ≤ G^[4000] s := hle (by norm_num)
   have hs1 : G^[2000] s ≤ G^[4007] s := hle (by norm_num)
   have h2B : G^[2000] s + G^[4000] s + G^[2000] s ≤ G^[4002] s :=
-    hG.add_memInProof (hG.up (hG.add_memInProof h1B le_rfl) le_rfl) (hG.up h1B (by norm_num))
+    hG.add_le_iterate_succ (hG.up (hG.add_le_iterate_succ h1B le_rfl) le_rfl) (hG.up h1B (by norm_num))
   have boundedDegree_143 : G^[2000] s + G^[2000] s + G^[4000] s ≤ G^[4002] s :=
-    hG.add_memInProof (hG.up (hG.add_memInProof h1B h1B) le_rfl) (hG.up le_rfl (by norm_num))
+    hG.add_le_iterate_succ (hG.up (hG.add_le_iterate_succ h1B h1B) le_rfl) (hG.up le_rfl (by norm_num))
   have hc : (Finset.univ : Finset (β × α × α)).card ≤ G^[4002] s := by
     rw [Finset.card_univ, Fintype.card_prod, Fintype.card_prod]
-    exact hG.mulLeMax (hG.up expInProof_153 (by norm_num)) (hG.mulLeMax realInProof_99 realInProof_99)
+    exact hG.mul_le_iterate_succ (hG.up expInProof_153 (by norm_num)) (hG.mul_le_iterate_succ realInProof_99 realInProof_99)
   have argumentInProof_140 : s + (1 + 1 + ρ * 1 + 1) + (Finset.univ : Finset (β × α × α)).card ≤ G^[4003] s := by
-    have e : s + ρ + 3 ≤ G^[4002] s := hG.add_memInProof (hG.add_memInProof hsB hBBound_9) h3
+    have e : s + ρ + 3 ≤ G^[4002] s := hG.add_le_iterate_succ (hG.add_le_iterate_succ hsB hBBound_9) h3
     have e' : s + (1 + 1 + ρ * 1 + 1) ≤ G^[4002] s := by omega
-    exact hG.add_memInProof e' hc
+    exact hG.add_le_iterate_succ e' hc
   set Δ := D₁ * D₂ * D₃ with hΔ
   set t := formsEncodeBound C with ht
   have hValueNonneg_26 : Δ ≠ 0 := mul_ne_zero (mul_ne_zero hPowBound_73 hPowBound_75) hValueNonnegIdentity
@@ -289,15 +289,15 @@ theorem hcardEqn (hW : ValuationSubringNeZeroUnitGermData) (hI : ValuationCondit
       (boundedDegree_3 (boundedDegree_3 hSizeEqBy.1 hb₂) hMulIdentity_15) _ (boundedDegreeUniv C.ℓ ρ θ u C.size.2.2.1))
   have hDen : s + ((G^[2000] s + G^[2000] s + G^[4000] s) + (G^[2000] s + G^[2000] s + G^[4000] s) *
       (s + (1 + 1 + ρ * 1 + 1) + (Finset.univ : Finset (β × α × α)).card)) ≤ G^[4007] s := by
-    have e1 := hG.mulLeMax (hG.up boundedDegree_143 (by norm_num)) argumentInProof_140
-    have e2 := hG.add_memInProof (hG.up boundedDegree_143 (by norm_num)) e1
-    have e3Impl := hG.add_memInProof (hG.up hsB (by norm_num)) e2
+    have e1 := hG.mul_le_iterate_succ (hG.up boundedDegree_143 (by norm_num)) argumentInProof_140
+    have e2 := hG.add_le_iterate_succ (hG.up boundedDegree_143 (by norm_num)) e1
+    have e3Impl := hG.add_le_iterate_succ (hG.up hsB (by norm_num)) e2
     exact hG.up e3Impl (by norm_num)
   refine ⟨⟨C.wt, C.F, Δ, fun o => Polynomial.C (D₁ * D₃) * num o, C.ℓ, C.lead, N,
     fun k => Polynomial.C (D₂ * D₃) * rangeEqTop k, eqn, base, product, rel, mvPolynomialInProof_396 C.ℓ ρ θ u C.den Δ, C.y,
     ?_, ⟨C.ne_zero.1, C.ne_zero.2.1, hValueNonneg_26, aevalNeZero_70 C hValueNonneg_26 hIsHomogeneousIdentity_3⟩, ⟨C.monic, hConeMemRange⟩, ?_, ?_, C.indep,
     C.minimal, hDerivationEqAeval, ?_, ?_, ?_, ?_, ?_, fun L' _ x hx hoff => aevalNeEval_3 hX C Δ _ hDerivationEqAeval L' x hx hoff⟩⟩
-  · have hsS : s ≤ G^[99 ^ 2] s := hG.bLePow _ _
+  · have hsS : s ≤ G^[99 ^ 2] s := hG.le_iterate _ _
     refine ⟨C.size.1.trans hsS, boundedDegree_29 hsS C.size.2.1,
       boundedDegree_8 (hS (boundedDegree_143.trans (hle (by norm_num)))) (boundedDegree_3 (boundedDegree_3 hSizeEqBy.1 hb₂) hMulIdentity_15),
       fun o => boundedDegree_29 (hS (h2B.trans (hle (by norm_num))))

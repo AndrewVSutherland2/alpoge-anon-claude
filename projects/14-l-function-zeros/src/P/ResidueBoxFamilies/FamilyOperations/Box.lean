@@ -26,7 +26,7 @@ def lo (π : Pl) : σ := e (Sum.inl (π, 1))
 
 def BoxCondition_3 (α : σ) : Prop := ∃ π, e.lo π = α
 
-def LimitsPullbackCondition (α : σ) : Prop := ∃ π, e.up π = α
+def IsUpperCoordinate (α : σ) : Prop := ∃ π, e.up π = α
 
 variable {q : σ → ℕ}
 
@@ -63,13 +63,13 @@ theorem boxEqX_2 (v : ℤ) (X : Box q) : e.boxInProof_10 v (e.boxInProof_10 (-v)
   have h := e.boxEqX_3 (-v) X
   rwa [neg_neg] at h
 
-def mvPolynomialDvdAeval (v : ℤ) : Box q ≃ Box q where
+def boxShearEquiv (v : ℤ) : Box q ≃ Box q where
   toFun := e.boxInProof_10 v
   invFun := e.boxInProof_10 (-v)
   left_inv := e.boxEqX_3 v
   right_inv := e.boxEqX_2 v
 
-theorem boxSurjectiveEq (v : ℤ) (X : Box q) (α : σ) (hα : ¬ e.LimitsPullbackCondition α) : e.mvPolynomialDvdAeval v X α = X α := by
+theorem boxSurjectiveEq (v : ℤ) (X : Box q) (α : σ) (hα : ¬ e.IsUpperCoordinate α) : e.boxShearEquiv v X α = X α := by
   show e.boxInProof_10 v X α = X α
   obtain ⟨x, rfl⟩ := e.surjective α
   rcases x with ⟨π, i⟩ | j
@@ -79,11 +79,11 @@ theorem boxSurjectiveEq (v : ℤ) (X : Box q) (α : σ) (hα : ¬ e.LimitsPullba
   · exact e.boxEqInr v X j
 
 theorem zModIdentity_23 (v : ℤ) (X : Box q) (π : Pl) :
-    e.mvPolynomialDvdAeval v X (e.up π) = X (e.up π) + (((v * ((X (e.lo π)).val : ℤ) : ℤ)) : ZMod (q (e.up π))) :=
+    e.boxShearEquiv v X (e.up π) = X (e.up π) + (((v * ((X (e.lo π)).val : ℤ) : ℤ)) : ZMod (q (e.up π))) :=
   e.boxEqZMod v X π
 
 theorem submoduleCondition_3 [Fintype σ] [DecidableEq σ] [∀ α, NeZero (q α)] (v : ℤ) :
-    SubmoduleCondition_3 (e.mvPolynomialDvdAeval (q := q) v) :=
+    SubmoduleCondition_3 (e.boxShearEquiv (q := q) v) :=
   uniqueApplySymmApply _
 
 end InjectiveElimCondition

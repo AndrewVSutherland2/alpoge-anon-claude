@@ -70,7 +70,7 @@ theorem rowIdentity {e : ℕ} (t : 2 ≤ T) (c : Fintype.card ι ≤ T) (c' : e 
     convert h.addBound_2.mul t c (ProjectiveVarietiesCondition_4.up t (M := matrixInProof_49 (Pᵀ * (K * P))) fun i j => hint _ (k i j)) using 1
     rw [map_mul, map_mul, ← Matrix.mul_assoc, SiegelModularVarieties.ThetaGaloisAction.matrixIdentity_75, ← matrixIdentity_426, ← conjTranspose_mul, matrixEqM p, Matrix.mul_assoc]))
 end
-theorem matrixIdentity_479 : matrixInProof_49 (isKillingDistinct D.L ℤ) = isKillingDistinct D.L ℂ := rfl
+theorem matrixIdentity_479 : matrixInProof_49 (killingMatrix D.L ℤ) = killingMatrix D.L ℂ := rfl
 theorem subInProof_38 (h : σ ∈ pNeEval g) (δ : SiegelModularVarieties.submoduleAddSubmonoid g) (b : ∀ i j, |ofRealIdentity (SiegelModularVarieties.arithmeticActionImpl δ.1 σ) i j| ≤ T) (i : idealMvPowerSeries_2 g) :
     |(matrixInProof_33 δ⁻¹.1)ᵀ i ⬝ᵥ (J (Fin g) ℝ * ofRealIdentity σ) *ᵥ (matrixInProof_33 δ⁻¹.1)ᵀ i| ≤ T ∧ ∀ s, |s ⬝ᵥ (J (Fin g) ℝ * ofRealIdentity σ) *ᵥ s| ≤ T →
       |s ⬝ᵥ J (Fin g) ℝ *ᵥ (matrixInProof_33 δ⁻¹.1)ᵀ i| ≤ T := by
@@ -177,8 +177,8 @@ theorem inlIdentity_10 (k : ModelClosedConditionCondition) (fractionRingAlgebraM
   obtain ⟨P', δ', k', s1', s2'⟩ := (sc Z _ le_rfl).2 x hx mvPolynomialBound_2
   obtain ⟨U', hHuIdentity, ofRealInv_2, hDivisors⟩ := vEqZero (starIdentityDistinct hB hx.1).1 ((comapIdentityIdentity_2 D x).symm.trans (starIdentityDistinct hB hx.1).2) s1' P'.mul_inv
   obtain ⟨W', hNormIdentity_3, hSuccIdentity, hConstMulIdentity⟩ := vEqZero (g2 x hx) (matrixIdentity_253 (mvPolynomialPolynomial_3 h hx)) s2' (SiegelModularVarieties.MumfordTateBounds.T.mulInvRoot δ')
-  have c0 : ∀ y ∈ subgroupRingAut D (matrixInProof_6 l), ∀ {u w : ℂ}, u ≠ 0 → w ≠ 0 → 𝒥 y * w ^ b / u ^ p ≠ 0 := fun y hy u w u0 finsuppStrictBound => by
-    simp [(P.2 y hy).1, u0, finsuppStrictBound]
+  have c0 : ∀ y ∈ subgroupRingAut D (matrixInProof_6 l), ∀ {u w : ℂ}, u ≠ 0 → w ≠ 0 → 𝒥 y * w ^ b / u ^ p ≠ 0 := fun y hy u w u0 argumentInProof_399 => by
+    simp [(P.2 y hy).1, u0, argumentInProof_399]
   refine ⟨(𝒥 x * W'.det ^ b / U'.det ^ p)⁻¹, inv_ne_zero (c0 x hx hHuIdentity hNormIdentity_3), fun T₀ y f s T₁ l1 => ?_⟩
   have hy : y ∈ subgroupRingAut D (matrixInProof_6 l) := ⟨s.1.1, f⟩
   have l2Impl : ((B : ℝ) + Z + 2) ^ c₁ ≤ T₁ := by
@@ -192,7 +192,7 @@ theorem inlIdentity_10 (k : ModelClosedConditionCondition) (fractionRingAlgebraM
   obtain ⟨⟨t, t2, t3Impl⟩, sc⟩ := sc T₀ T₁ (by exact_mod_cast (Nat.pow_le_pow_right (by omega) e2).trans l1)
   obtain ⟨P₁, δ, k₁, s1, s2⟩ := sc y hy s
   obtain ⟨U, u0, u1, primrecGtUnpair⟩ := vEqZero (starIdentityDistinct hB hy.1).1 ((comapIdentityIdentity_2 D y).symm.trans (starIdentityDistinct hB hy.1).2) s1 P₁.mul_inv
-  obtain ⟨W, finsuppStrictBound, w1Impl, w2Impl⟩ := vEqZero (g2 y hy) (matrixIdentity_253 (mvPolynomialPolynomial_3 h hy)) s2 (SiegelModularVarieties.MumfordTateBounds.T.mulInvRoot δ)
+  obtain ⟨W, argumentInProof_399, w1Impl, w2Impl⟩ := vEqZero (g2 y hy) (matrixIdentity_253 (mvPolynomialPolynomial_3 h hy)) s2 (SiegelModularVarieties.MumfordTateBounds.T.mulInvRoot δ)
   have d1 := expLeNorm (Fintype.card (Fin D.n)) (by simp; omega)
   have d2 := expLeNorm (Fintype.card (idealMvPowerSeries_2 g)) (by simp; omega)
   have d3 := expLeNorm (complexDimension D.L D.y₀) ((Nat.div_le_self _ _).trans ((rank_le_width _).trans (by omega)))
@@ -206,7 +206,7 @@ theorem inlIdentity_10 (k : ModelClosedConditionCondition) (fractionRingAlgebraM
     PureShimura.W.ConsInjectiveIffLinearIndependentTheory.mono (b3Impl i j) (by rwa [pow_one, pow_one])⟩⟩ t (expLeNorm _ (by omega)) t2 t3Impl
   have subringInProof_22 : ∀ x ∈ subgroupRingAut D (matrixInProof_6 l), ∀ y ∈ subgroupRingAut D (matrixInProof_6 l), ∀ ξ, prodIdentity_3 l *ᵥ ξ = ξ ∧ D.pm x *ᵥ ξ = ξ → ∀ (U : FlipCondition (complexDimension D.L D.y₀) ℂ) (W : Pt g)
       (U' : FlipCondition (complexDimension D.L D.y₀) ℂ) (W' : Pt g), U.det ≠ 0 → U'.det ≠ 0 → 𝒥 x * W'.det ^ b / U'.det ^ p * star (𝒥 y * W.det ^ b / U.det ^ p) *
-        ((starIdentity_3 D B₀ y * U)ᴴ * matrixInProof_49 (isKillingDistinct D.L ℤ) * (D.e2 ξ * (starIdentity_3 D B₀ x * U'))).det ^ p =
+        ((starIdentity_3 D B₀ y * U)ᴴ * matrixInProof_49 (killingMatrix D.L ℤ) * (D.e2 ξ * (starIdentity_3 D B₀ x * U'))).det ^ p =
       C * ((matrixInProof_37 (τ y) * W)ᴴ * matrixInProof_49 (J (Fin g) ℤ) * ((1 + zMod_7 r ξ) * (matrixInProof_37 (τ x) * W'))).det ^ b := fun x hx y hy ξ f U W U' W' u u' => by
     have := star_ne_zero.2 u
     rw [detEqStar, detEqStar, matrixIdentity_305, matrixIdentity_479, (inlInr_3 (mvPolynomialPolynomial_3 h hy).1).1, star_div₀, star_mul', star_pow, star_pow, mul_pow, mul_pow]
@@ -224,7 +224,7 @@ theorem inlIdentity_10 (k : ModelClosedConditionCondition) (fractionRingAlgebraM
     exact this ▸ mul_ne_zero (mul_ne_zero (star_ne_zero.2 b) a) c
   have topEquivFin : ∀ x ∈ subgroupRingAut D (matrixInProof_6 l), ∀ y ∈ subgroupRingAut D (matrixInProof_6 l), ((matrixInProof_37 (τ y))ᴴ * matrixInProof_49 (J (Fin g) ℤ) * matrixInProof_37 (τ x)).det ≠ 0 := fun x hx y hy => by
     rw [matrixIdentity_305, (inlInr_3 (mvPolynomialPolynomial_3 h hy).1).1, matrixEqZero_34]; exact grpOverNeZero h hx hy
-  have cardFactorial : ∀ y ∈ D.X, ∀ u v, instValuationSubringMax D y (cardIdentity_2 u) ≤ T₁ → instValuationSubringMax D y (cardIdentity_2 v) ≤ T₁ → |((u ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ v : ℤ) : ℝ)| ≤ T₁ ^ 1 := fun y hy u v a b =>
+  have cardFactorial : ∀ y ∈ D.X, ∀ u v, instValuationSubringMax D y (cardIdentity_2 u) ≤ T₁ → instValuationSubringMax D y (cardIdentity_2 v) ≤ T₁ → |((u ⬝ᵥ killingMatrix D.L ℤ *ᵥ v : ℤ) : ℝ)| ≤ T₁ ^ 1 := fun y hy u v a b =>
     powBoundInProof_85 t ((cardIdentityIdentity_3 u v ▸ ((nu D n1 y hy y hy).2.2.2.2.2.2.2 _ _).2 :).trans (mulLePow_12 t (a.trans_eq (pow_one _).symm)
       (b.trans_eq (pow_one _).symm) (submoduleCardGtLe hy _)))
   have finValuation : ∀ δ : SiegelModularVarieties.submoduleAddSubmonoid g, ∀ i j, |((δ.1ᵀ * (J (Fin g) ℤ * δ.1)) i j : ℝ)| ≤ T₁ ^ 1 := fun δ i j => by
@@ -236,7 +236,7 @@ theorem inlIdentity_10 (k : ModelClosedConditionCondition) (fractionRingAlgebraM
     rw [show Ξ *ᵥ a = ∑ k, a k • Ξᵀ k from funext fun i => by simp [mulVec, dotProduct, mul_comm], map_sum, Matrix.add_mul,
       Matrix.one_mul, Matrix.mul_add, Matrix.sum_mul, Matrix.mul_sum]
     simp only [Matrix.mul_assoc, matrixEqM (SiegelModularVarieties.MumfordTateBounds.T.mulInvRoot δ'), map_smul, Matrix.smul_mul, Matrix.mul_smul]
-  obtain ⟨d, d0, valuationIdentity_8, valueEqZero_18⟩ := matrixIdentity_53 t (expLeNorm _ (by simp; omega)) (k := 15) (x := detLeVecCons (matrixInProof_49 δ'.1 * (matrixInProof_37 (τ y) * W)))
+  obtain ⟨d, d0, valuationIdentity_8, argumentInProof_441⟩ := matrixIdentity_53 t (expLeNorm _ (by simp; omega)) (k := 15) (x := detLeVecCons (matrixInProof_49 δ'.1 * (matrixInProof_37 (τ y) * W)))
     (v := fun a : Fin D.n → Fin (Fintype.card (Fin g) + 1) => detLeVecCons (matrixInProof_49 δ'.1 * ((1 + zMod_7 r (Ξ *ᵥ fun i => (a i : ℕ))) * (matrixInProof_37 (τ x) * W'))))
     (fun a I => ProjectiveVarietiesCondition_4.det t mulLePow fun i j => by
       rw [← singleIdentity, submatrix_apply, Matrix.add_apply, Matrix.sum_apply]
@@ -251,7 +251,7 @@ theorem inlIdentity_10 (k : ModelClosedConditionCondition) (fractionRingAlgebraM
       exact Submodule.smul_mem _ _ (normLePow _ _ _))
     fun I => ContinuousDifferentiableCondition.det (S := isIntegrallyClosedMvPolynomial) fun i j => (matrixInProof_284 _ _).mul (w2Impl.isIntegrallyClosedMvPolynomial (SiegelModularVarieties.MumfordTateBounds.T.mulInvRoot δ)) _ _
   obtain ⟨E, subalgebraInProof_4, E1Impl, E2⟩ := matrixIdentity_3 t (expLeNorm p (by omega)) (expLeNorm b (by omega)) (0 : Fin D.n → Fin (Fintype.card (Fin g) + 1))
-    (c0 y hy u0 finsuppStrictBound) (c0 x hx hHuIdentity hNormIdentity_3)
+    (c0 y hy u0 argumentInProof_399) (c0 x hx hHuIdentity hNormIdentity_3)
     ⟨rowIdentity t d1 d3 P₁.mul_inv primrecGtUnpair fun i j => cardFactorial y hy.1 _ _ (k₁.hP i) (k₁.hP j), castAddNeNatAdd_2 (starIdentityDistinct hB hy.1).1 u0 u0, zeroLeInr _ u1 u1⟩
     ⟨rowIdentity t d2 mulLePow (SiegelModularVarieties.MumfordTateBounds.T.mulInvRoot δ) w2Impl (finValuation _), zeroLeInr _ w1Impl w1Impl⟩
     (rowIdentity t d1 d3 P'.mul_inv hDivisors fun i j => cardFactorial x hx.1 _ _ (k'.hP i) (k'.hP j))
@@ -259,22 +259,22 @@ theorem inlIdentity_10 (k : ModelClosedConditionCondition) (fractionRingAlgebraM
     (fun a => ⟨subringInProof_22 x hx y hy (Ξ *ᵥ fun i => (a i : ℕ)) ((x1 _).2 ⟨_, rfl⟩) U W U' W' u0 hHuIdentity, ContinuousDifferentiableCondition.det (S := isIntegrallyClosedMvPolynomial) ((ContinuousDifferentiableCondition.mul (fun i j =>
       IsIntegral.map (starRingEnd ℂ).toIntAlgHom (primrecGtUnpair.isIntegrallyClosedMvPolynomial P₁.mul_inv j i)) (matrixInProof_284 _ _)).mul ((x2Impl _).mul (hDivisors.isIntegrallyClosedMvPolynomial P'.mul_inv)))⟩) (by
       simp only [Pi.zero_apply, Fin.val_zero, Nat.cast_zero, ← Pi.zero_def, mulVec_zero, e0, map_zero, add_zero, Matrix.one_mul]
-      exact ⟨zeroLeInr _ u1 ofRealInv_2, zeroLeInr _ w1Impl hSuccIdentity, castAddNeNatAdd_2 (topEquivFin x hx y hy) finsuppStrictBound hNormIdentity_3⟩) fun s hs => by
-      have := valueEqZero_18 (s • fun I => ∏ j, ((matrixInProof_37 (τ y) * W)ᴴ * matrixInProof_49 (J (Fin g) ℤ) * matrixInProof_49 δ'⁻¹.1) j (I j))
+      exact ⟨zeroLeInr _ u1 ofRealInv_2, zeroLeInr _ w1Impl hSuccIdentity, castAddNeNatAdd_2 (topEquivFin x hx y hy) argumentInProof_399 hNormIdentity_3⟩) fun s hs => by
+      have := argumentInProof_441 (s • fun I => ∏ j, ((matrixInProof_37 (τ y) * W)ᴴ * matrixInProof_49 (J (Fin g) ℤ) * matrixInProof_49 δ'⁻¹.1) j (I j))
       simp only [smul_dotProduct, ← prodGt_15, Matrix.mul_assoc _ (matrixInProof_49 δ'⁻¹.1), matrixEqM (SiegelModularVarieties.MumfordTateBounds.T.mulInvRoot δ'), smul_eq_mul] at this
       exact mul_left_comm d s _ ▸ this hs
   obtain ⟨I, hI⟩ := submatrixNeZero_3 (τ y) δ
   have fin : (T₁ : ℝ) ^ 23 ≤ (T₁ + 2) ^ c := (pow_le_pow_left₀ (by positivity) (by linarith) _).trans (idealBound (by linarith) (by omega))
   refine ⟨Function.ne_iff.2 ⟨.inr ⟨_, fun j => (subInProof_38 (mvPolynomialPolynomial_3 h hy) δ k₁.hJImpl (I j)).1⟩, pow_ne_zero b hI⟩, E * W.det ^ b,
-    mul_ne_zero subalgebraInProof_4 (pow_ne_zero _ finsuppStrictBound), ?_⟩
+    mul_ne_zero subalgebraInProof_4 (pow_ne_zero _ argumentInProof_399), ?_⟩
   rintro (S | S) <;> refine PureShimura.W.ConsInjectiveIffLinearIndependentTheory.mono ?_ fin
-  · convert houseBound_3 t E2 (hupImpl t (hpowImpl t (expLeNorm p (by omega)) (evalEqZero t d1 d3 P₁.mul_inv primrecGtUnpair (M := (S.1.map (Int.cast : ℤ → ℂ))ᵀ * isKillingDistinct D.L ℂ)
+  · convert houseBound_3 t E2 (hupImpl t (hpowImpl t (expLeNorm p (by omega)) (evalEqZero t d1 d3 P₁.mul_inv primrecGtUnpair (M := (S.1.map (Int.cast : ℤ → ℂ))ᵀ * killingMatrix D.L ℂ)
       fun i j => hupImpl t (k := 1) ?_))) using 1
     · rw [Sum.elim_inl, mulIdentity_5, ← Matrix.mul_assoc, det_mul _ U, mul_pow]
       field_simp
     · convert hint _ (cardFactorial y hy.1 _ _ (S.2 i) (k₁.hP j)) using 1
       rw [Matrix.mul_assoc]
-      simp [mul_apply, dotProduct, mulVec, isKillingDistinct, SiegelModularVarieties.ThetaGaloisAction.matrixIdentity_70]
+      simp [mul_apply, dotProduct, mulVec, killingMatrix, SiegelModularVarieties.ThetaGaloisAction.matrixIdentity_70]
   · convert houseBound_3 t E1Impl (hupImpl t (hpowImpl t (expLeNorm b (by omega)) (evalEqZero t d2 mulLePow (SiegelModularVarieties.MumfordTateBounds.T.mulInvRoot δ) w2Impl
       (M := (S.1.map (Int.cast : ℤ → ℂ))ᵀ * (J (Fin g) ℂ)ᵀ) fun i j => hupImpl t (k := 1) ?_))) using 1
     · rw [Sum.elim_inr, psImpl, ← Matrix.mul_assoc, det_mul _ W, ← (inlInr_3 (mvPolynomialPolynomial_3 h hy).1).2, ← det_transpose (_ * _ * _), transpose_mul,

@@ -145,11 +145,11 @@ theorem rangeEqIdeal (sl : AddSubmonoidCoeffCondition) (arrGt : AddSubmonoidIsFo
         rw [norm_eq_sqrt_re_inner (𝕜 := ℂ), hm.invariant _ η η γ (h2 _ b) h3 h3, ← norm_eq_sqrt_re_inner]
       have u0 : 0 ≤ x * ‖a‖ := mul_nonneg x0 a0
       have u1 : x * ‖a‖ < 1 := (le x x1.le).trans_lt a1
-      have finsuppStrictBound : 0 < 1 - (x * ‖a‖) ^ 2 := by nlinarith
+      have argumentInProof_399 : 0 < 1 - (x * ‖a‖) ^ 2 := by nlinarith
       have sc : ‖θ (Φ (x * a)) η‖ ≤ √(2 / c) / (1 - (x * ‖a‖) ^ 2) := by
         have := hm.normLePow_2 Φ η 0 _ 1 h1 h2 b v
-        rw [sub_zero, nm x x0, one_pow, mul_one, le_div_iff₀ (pow_pos finsuppStrictBound 2)] at this
-        rw [le_div_iff₀ finsuppStrictBound]
+        rw [sub_zero, nm x x0, one_pow, mul_one, le_div_iff₀ (pow_pos argumentInProof_399 2)] at this
+        rw [le_div_iff₀ argumentInProof_399]
         refine Real.le_sqrt_of_sq_le ?_
         rw [le_div_iff₀ hm.pos, mul_pow]
         linarith
@@ -160,7 +160,7 @@ theorem rangeEqIdeal (sl : AddSubmonoidCoeffCondition) (arrGt : AddSubmonoidIsFo
       have matrixInProof_113 : x * ‖a‖ ≤ y * ‖a‖ := mul_le_mul_of_nonneg_right idealQuotient.le a0
       have q1Impl := mul_le_mul_of_nonneg_left (powBoundInProof_1311 u0 matrixInProof_113 ((le y y1Impl).trans_lt a1)) (by linarith : 0 ≤ C)
       rw [lieLeNorm] at hY
-      have q2Impl : (1 : ℝ) ≤ 1 / (1 - (x * ‖a‖) ^ 2) := by rw [le_div_iff₀ finsuppStrictBound]; nlinarith
+      have q2Impl : (1 : ℝ) ≤ 1 / (1 - (x * ‖a‖) ^ 2) := by rw [le_div_iff₀ argumentInProof_399]; nlinarith
       have q3Impl := mul_le_mul_of_nonneg_left (add_le_add (hY.trans (mul_le_mul_of_nonneg_left sc C0)) q2Impl) (sub_nonneg.2 matrixInProof_113)
       have q4Impl : (y * ‖a‖ - x * ‖a‖) * (C₁ * (√(2 / c) / (1 - (x * ‖a‖) ^ 2)) + 1 / (1 - (x * ‖a‖) ^ 2)) =
           C * ((y * ‖a‖ - x * ‖a‖) / (1 - (x * ‖a‖) ^ 2)) := by rw [hC]; ring

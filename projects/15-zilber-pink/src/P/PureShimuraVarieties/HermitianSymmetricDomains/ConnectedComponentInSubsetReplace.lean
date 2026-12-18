@@ -10,21 +10,21 @@ open Complex Filter Topology
 variable {D : Dt} {U : CoeffConstantZeroCondition D.n} {x y b : MatrixMvPolynomialCondition D.n ℝ}
 
 theorem subEqZero_6 {n : ℕ} {L : LieLattice n} {R : Type} [Field R] (V : Submodule R (MatrixMvPolynomialCondition n R))
-    (h : ∀ w ∈ V, (∀ x ∈ V, w ⬝ᵥ isKillingDistinct L R *ᵥ x = 0) → w = 0) (z : MatrixMvPolynomialCondition n R) :
-    ∃ b ∈ V, ∀ x ∈ V, (z - b) ⬝ᵥ isKillingDistinct L R *ᵥ x = 0 := by
+    (h : ∀ w ∈ V, (∀ x ∈ V, w ⬝ᵥ killingMatrix L R *ᵥ x = 0) → w = 0) (z : MatrixMvPolynomialCondition n R) :
+    ∃ b ∈ V, ∀ x ∈ V, (z - b) ⬝ᵥ killingMatrix L R *ᵥ x = 0 := by
   obtain ⟨b, e⟩ := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank Subspace.dual_finrank_eq.symm
-    (f := (toBilin' (isKillingDistinct L R)).restrict V)).1 ((injective_iff_map_eq_zero _).2 fun w e => Subtype.ext (h w w.2 fun x a =>
-      (toBilin'_apply' _ _ _).symm.trans (LinearMap.congr_fun e ⟨x, a⟩))) (toBilin' (isKillingDistinct L R) z ∘ₗ V.subtype)
+    (f := (toBilin' (killingMatrix L R)).restrict V)).1 ((injective_iff_map_eq_zero _).2 fun w e => Subtype.ext (h w w.2 fun x a =>
+      (toBilin'_apply' _ _ _).symm.trans (LinearMap.congr_fun e ⟨x, a⟩))) (toBilin' (killingMatrix L R) z ∘ₗ V.subtype)
   refine ⟨b, b.2, fun x a => ?_⟩
   rw [sub_dotProduct, sub_eq_zero, ← toBilin'_apply', ← toBilin'_apply']
   exact (LinearMap.congr_fun e ⟨x, a⟩).symm
-theorem wEqZero_2 (h : D.SubSubmoduleCondition U y) : ∀ w ∈ submoduleInProof_2 U, (∀ x ∈ submoduleInProof_2 U, w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0) → w = 0 :=
-  fun w a k => by_contra fun finsuppStrictBound => (addNegInProof h.1 finsuppStrictBound).ne
+theorem wEqZero_2 (h : D.SubSubmoduleCondition U y) : ∀ w ∈ submoduleInProof_2 U, (∀ x ∈ submoduleInProof_2 U, w ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0) → w = 0 :=
+  fun w a k => by_contra fun argumentInProof_399 => (addNegInProof h.1 argumentInProof_399).ne
     (k _ (add_mem a ((submoduleInProof_2 U).smul_mem _ (wMembership h.2.2 _ (wMembership h.2.2 w a)))))
-theorem valueEqZero_60 {w : MatrixMvPolynomialCondition D.n ℚ} (h : ∀ x ∈ U, w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0) : ∀ x ∈ submoduleInProof_2 U, isAdicCompleteIdeal w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 :=
-  fun x a => (toBilin'_apply' _ _ _).symm.trans ((submoduleIff (W := LinearMap.ker (toBilin' (isKillingDistinct D.L ℝ) (isAdicCompleteIdeal w)))).2 (fun z c =>
+theorem valueEqZero_60 {w : MatrixMvPolynomialCondition D.n ℚ} (h : ∀ x ∈ U, w ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0) : ∀ x ∈ submoduleInProof_2 U, isAdicCompleteIdeal w ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0 :=
+  fun x a => (toBilin'_apply' _ _ _).symm.trans ((submoduleIff (W := LinearMap.ker (toBilin' (killingMatrix D.L ℝ) (isAdicCompleteIdeal w)))).2 (fun z c =>
     (toBilin'_apply' _ _ _).trans (by
-      simpa [isAdicCompleteIdeal, isKillingDistinct, mulVec, dotProduct] using congrArg (Rat.cast : ℚ → ℝ) (h z c))) a)
+      simpa [isAdicCompleteIdeal, killingMatrix, mulVec, dotProduct] using congrArg (Rat.cast : ℚ → ℝ) (h z c))) a)
 theorem subEqZero_22 {n : ℕ} {K : Type} [Field K] (ι : ℤ →+* K) (v : FlipCondition n ℤ) (N : K) (V : Submodule K (MatrixMvPolynomialCondition n K))
     (κ : FlipCondition n K) (h : ∀ i, (fun j => ι (v j i)) ∈ V ∧ ∀ x ∈ V, (N • Pi.single i (1 : K) - fun j => ι (v j i)) ⬝ᵥ κ *ᵥ x = 0)
     (z : MatrixMvPolynomialCondition n K) : v.map ι *ᵥ z ∈ V ∧ ∀ x ∈ V, (N • z - v.map ι *ᵥ z) ⬝ᵥ κ *ᵥ x = 0 := by
@@ -35,9 +35,9 @@ theorem subEqZero_22 {n : ℕ} {K : Type} [Field K] (ι : ℤ →+* K) (v : Flip
 theorem singleIdentity_25 {n : ℕ} (i : Fin n) : zeroLocusGt (Pi.single i 1) = Pi.single i 1 :=
   funext fun j => by simp [zeroLocusGt, Pi.single_apply]
 theorem inlInrCastRingHom_2 {N : ℕ} (inlInr_2 : 0 < N) (v : Fin D.n → MatrixMvPolynomialCondition D.n ℤ)
-    (h : ∀ i, zeroLocusGt (v i) ∈ U ∧ ∀ x ∈ U, ((N : ℚ) • Pi.single i (1 : ℚ) - zeroLocusGt (v i)) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0) :
+    (h : ∀ i, zeroLocusGt (v i) ∈ U ∧ ∀ x ∈ U, ((N : ℚ) • Pi.single i (1 : ℚ) - zeroLocusGt (v i)) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0) :
     D.AddSubmonoidFormIsHomogeneousData U N (of v)ᵀ :=
-  ⟨inlInr_2, fun a => (congrArg (fun b => b ∈ U ∧ ∀ x ∈ U, ((N : ℚ) • zeroLocusGt a - b) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0) (funext fun i =>
+  ⟨inlInr_2, fun a => (congrArg (fun b => b ∈ U ∧ ∀ x ∈ U, ((N : ℚ) • zeroLocusGt a - b) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0) (funext fun i =>
     (Int.castRingHom ℚ).map_mulVec _ a i)).mpr (subEqZero_22 (Int.castRingHom ℚ) (of v)ᵀ N U _ h (zeroLocusGt a))⟩
 theorem existsCastEqZeroSubmoduleMembership (h : D.SubSubmoduleCondition U y) : ∃ N v, D.AddSubmonoidFormIsHomogeneousData U N v := by
   choose b b1Impl b2Impl using fun i => subEqZero_6 U (fun w a k => funext fun j => Rat.cast_eq_zero.1
@@ -54,7 +54,7 @@ theorem mulIdentity_159 (h : y ∈ D.X) : D.pm y * D.pm y = D.pm y ∧ D.natDegr
   exact linearMapIff (comapIdentity_5 (connectedComponentIn_subset _ _ h)) (by rw [sub_self, sub_self])
 theorem iffCast_3 (auImpl : N.SubfieldCountableCondition) (h : D.SubSubmoduleCondition U y) {N v} (p : D.AddSubmonoidFormIsHomogeneousData U N v) (a : x ∈ D.X) :
     D.DifferentiableOnIccCondition (v.map (Int.cast : ℤ → ℂ)) x ↔ D.SubSubmoduleCondition U x := by
-  have k := subEqZero_22 (Int.castRingHom ℝ) v N (submoduleInProof_2 U) (isKillingDistinct D.L ℝ) fun i => by
+  have k := subEqZero_22 (Int.castRingHom ℝ) v N (submoduleInProof_2 U) (killingMatrix D.L ℝ) fun i => by
     obtain ⟨p1, p2⟩ := p.2 (Pi.single i 1)
     exact ⟨(congrArg (· ∈ submoduleInProof_2 U) (funext fun j => by simp [isAdicCompleteIdeal, zeroLocusGt])).mp (submoduleMembership p1), fun z c => (congrArg (· ⬝ᵥ _)
       (funext fun j => by simp [isAdicCompleteIdeal, zeroLocusGt, Pi.single_apply, apply_ite (Rat.cast : ℚ → ℝ)])).trans (valueEqZero_60 p2 z c)⟩

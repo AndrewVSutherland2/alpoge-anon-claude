@@ -36,7 +36,7 @@ private lemma oneBound_388 (K : ℕ → ℕ → ℕ → ℕ) (e H n : ℕ) : 1 �
 
 private lemma natDegreeLeSub_7 {K : ℕ → ℕ → ℕ → ℕ} (h : CastRingHomSeparableCondition_3 K) {α : ℝ} {f : ℤ[X]}
     (hsep : (f.map (Int.castRingHom ℚ)).Separable) (oneLeExpExp : ∀ q : ℚ, (f.map (Int.castRingHom ℚ)).eval q ≠ 0)
-    (hα : (f.map (Int.castRingHom ℝ)).eval α = 0) (rEqZero : f ≠ 0) (hf2 : 2 ≤ f.natDegree) {H n : ℕ}
+    (hα : (f.map (Int.castRingHom ℝ)).eval α = 0) (argumentInProof_438 : f ≠ 0) (hf2 : 2 ≤ f.natDegree) {H n : ℕ}
     (hH : ∀ i, |f.coeff i| ≤ (H : ℤ)) {a b : ℤ} (hab : IsCoprime a b) (hb : 0 < b) :
     1 / ((corollariesInProof_142 K f.natDegree H n : ℝ) * (b : ℝ) ^ (2 + 1 / ((n : ℝ) + 1))) ≤ |α - a / b| := by
   set s : ℝ := 1 / ((n : ℝ) + 1) with hs
@@ -73,7 +73,7 @@ private lemma natDegreeLeSub_7 {K : ℕ → ℕ → ℕ → ℕ} (h : CastRingHo
           exact_mod_cast h
       _ = (b : ℝ) * |(rangeNatDegree f a b : ℝ)| := by
           rw [Nat.cast_natAbs, Int.cast_abs, Int.cast_mul, abs_mul, abs_of_pos hNormEqLtOfLeOfLt_2]
-  have hL := castRingHomEval_2 rEqZero le_rfl hH hα (x := (a : ℝ) / b)
+  have hL := castRingHomEval_2 argumentInProof_438 le_rfl hH hα (x := (a : ℝ) / b)
     (by rw [abs_sub_comm]; exact ht.le)
   set M : ℝ := (((f.natDegree + 1) ^ 2 * (H + 3) ^ (f.natDegree + 1) : ℕ) : ℝ) with hM
   have hF : |(rangeNatDegree f a b : ℝ)| ≤ (b : ℝ) ^ f.natDegree * (M * |α - a / b|) := by
@@ -112,7 +112,7 @@ private lemma natDegreeLeSub_7 {K : ℕ → ℕ → ℕ → ℕ} (h : CastRingHo
 theorem notSeparableZeroCastRingHom {K : ℕ → ℕ → ℕ → ℕ} (h : CastRingHomSeparableCondition_3 K) :
     CastRingHomSeparableCondition_62 (corollariesInProof_142 K) := by
   intro α f hsep oneLeExpExp hα H n hH a b hb
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact not_separable_zero (by simpa using hsep)
   have hCastRingHomNeNotSeparableZero : f.map (Int.castRingHom ℚ) ≠ 0 := fun h0 => not_separable_zero (h0 ▸ hsep)
@@ -123,7 +123,7 @@ theorem notSeparableZeroCastRingHom {K : ℕ → ℕ → ℕ → ℕ} (h : CastR
     rcases Nat.lt_succ_iff.mp hlt |>.lt_or_eq with h0 | h1
     · have hfd : f.natDegree = 0 := by omega
       rw [eq_C_of_natDegree_eq_zero hfd, Polynomial.map_C, eval_C] at hα
-      apply rEqZero
+      apply argumentInProof_438
       rw [eq_C_of_natDegree_eq_zero hfd]
       simpa using hα
     · have h1Impl : (f.map (Int.castRingHom ℚ)).degree = 1 := by
@@ -156,7 +156,7 @@ theorem notSeparableZeroCastRingHom {K : ℕ → ℕ → ℕ → ℕ} (h : CastR
         ≤ 1 / ((corollariesInProof_142 K f.natDegree H n : ℝ) * (b' : ℝ) ^ (2 + 1 / ((n : ℝ) + 1))) :=
         one_div_le_one_div_of_le (mul_pos hC (Real.rpow_pos_of_pos hHbIdentity_2 _))
           (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hHbIdentity_2.le hle (by positivity)) hC.le)
-    _ ≤ |α - a' / b'| := natDegreeLeSub_7 h hsep oneLeExpExp hα rEqZero hf2 hH
+    _ ≤ |α - a' / b'| := natDegreeLeSub_7 h hsep oneLeExpExp hα argumentInProof_438 hf2 hH
           (Int.isCoprime_iff_gcd_eq_one.mpr hcop) hCoeffEqPosOfNeZero_2
     _ = |α - a / b| := by rw [hab]
 

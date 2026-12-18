@@ -70,6 +70,6 @@ theorem SubalgebraEndIdemSupportIdentityData_3.submonoidEndIdentity_5 {F : Subal
     {X : SaturatedFamily M} (hX : X.HasFiniteDegree) (hw : ∀ k, 0 ≤ w k ∧ w k < (p ^ i : ℕ)) {c : BinaryForms.TopIntSmulSubData M}
     (hc : F.InlCondition c fun k => (p ^ i : ℕ) * x k + w k) :
     submonoidEnd_2.submonoidEndSub (f + i) (0 : K) c (submonoidEnd_2.gen (Frobenius.ofPerfectRing K p) f X hX) =
-      F.grImpl (-x) (F.grImpl w (F.subInProof_91 x R (X.supportMemIdeal (toZeroMatrix (0 : K)) _))) := by
+      F.grImpl (-x) (F.grImpl w (F.subInProof_91 x R (X.truncComap (toZeroMatrix (0 : K)) _))) := by
   rw [submonoidEndEqPull, SubalgebraEndIdemSupportIdentityData_3.pullIdentity_4 hx X (powPosOut_4 K p i) (0 : K) hw hc, onePointIterateMapZeroEq]
 end ArithmeticProofFramework.ResidueGeometry.OpensIsAffineOpenCondition

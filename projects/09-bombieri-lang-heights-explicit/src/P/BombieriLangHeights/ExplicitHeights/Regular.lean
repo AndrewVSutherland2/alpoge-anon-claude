@@ -85,7 +85,7 @@ def LiftLangCondition_2 : Prop := ∀ G G', Lift G G' → PairHeightBounds.PairA
 def LiftSchemeSettingCondition : Prop := PairRegularCondition → ∀ G G', Lift G G' → RegularCondition G → NumberFieldIdealCondition_3 G'
 def ModelConditionCondition_2 : Prop := ∀ G G', Lift G G' → TopologicalSpaceDimCondition G'
 def LiftRegularConditionCondition : Prop := ∀ G G', Lift G G' → TopologicalSpaceDimCondition G → RegularCondition G → NumberFieldIdealCondition_3 G → PairAlgebraicIndependentCondition_8 G'
-def PairConditionValuationCondition : Prop := PairLiftCondition → ∀ G, (RegularConditionCondition G → PairCondition_4) ∧ (ValuationCondition G → PairMvPolynomialCondition G → PairCondition_3) ∧
+def PairConditionValuationCondition : Prop := PairLiftCondition → ∀ G, (RegularConditionCondition G → PairCondition_4) ∧ (IsGrowthFunction G → PairMvPolynomialCondition G → PairCondition_3) ∧
   (RegularCondition G → PairAlgebraicIndependentCondition_3)
 
 def ArithmeticCondition_14 : Prop := Computable jumpAckBound13 ∧ RegularConditionCondition jumpAckBound13 ∧ RegularCondition jumpAckBound13 ∧

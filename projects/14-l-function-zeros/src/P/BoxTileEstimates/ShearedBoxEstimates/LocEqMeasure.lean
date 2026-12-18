@@ -120,11 +120,11 @@ theorem rangeIoiLeCard {c : ℕ} (hc : 1 ≤ c) {sc : UltrafilterTendstoAtTopRep
         _ = (q₀ : ℝ) ^ m * sc.T ^ c * sc.T ^ c := by ring
         _ ≤ (N α : ℝ) * sc.T ^ c := mul_le_mul_of_nonneg_right hN (by positivity)
         _ ≤ Q α := hQ'
-    have differentiableOnEqExp := Real.log_le_log (by positivity) hQ
+    have argumentInProof_397 := Real.log_le_log (by positivity) hQ
     rw [Real.log_mul (by positivity) (by norm_num), Real.log_pow,
-      show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow] at differentiableOnEqExp
+      show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow] at argumentInProof_397
     have := Real.log_two_gt_d9
-    push_cast at differentiableOnEqExp
+    push_cast at argumentInProof_397
     linarith
 
 theorem powEqLog_3 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {σ : Type} [Fintype σ] [DecidableEq σ] {Q N : σ → ℕ} [∀ α, NeZero (Q α)]

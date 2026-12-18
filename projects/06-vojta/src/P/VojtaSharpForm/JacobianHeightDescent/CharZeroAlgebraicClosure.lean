@@ -137,7 +137,7 @@ private theorem valuationIdentity_28 (hz : EffectiveLogDerivatives.SubmonoidEtal
     refine lt_of_le_of_ne ((O.valuation_le_one_iff _).2 hmem) fun h1 => ?_
     have hu : IsUnit (((algebraMap K L).comp (subringInProof_445 z w hw).subtype).codRestrict
         O.toSubring hO ⟨f, hf, h.le⟩) := (O.valuation_eq_one_iff ⟨_, hmem⟩).2 h1
-    obtain ⟨⟨g, hgA, hEvalEqZero⟩, hfg⟩ := (hloc.map_nonunit _ hu).exists_right_inv
+    obtain ⟨⟨g, hgA, argumentInProof_411⟩, hfg⟩ := (hloc.map_nonunit _ hu).exists_right_inv
     have hfg' : f * g = 1 := congrArg Subtype.val hfg
     have h2 : w (z.val (f * g)) = w (z.val 1) := by rw [hfg']
     rw [algebraMapInProof_2 z hf hgA, valuationEqOne, map_mul, w.map_one] at h2
@@ -281,13 +281,13 @@ theorem charZeroAlgebraicClosure : CharZeroPointCondition_6 := by
     intro f hf hlt hmem
     have h0 : z.val f ≠ 0 := by
       intro h; rw [h, w.map_zero] at hlt; linarith
-    have rEqZero : f ≠ 0 := by rintro rfl; exact h0 (valueEqZero_2 z)
+    have argumentInProof_438 : f ≠ 0 := by rintro rfl; exact h0 (valueEqZero_2 z)
     obtain ⟨hi, hvImpl⟩ := algebraMapMulInvCancelMem z hz hf h0
     have hlt' : O.valuation (algebraMap K (AlgebraicClosure K) f⁻¹) < 1 :=
       (hO _ hi).2.1 (by rw [hvImpl, map_inv₀]; exact inv_lt_one_of_one_lt₀ hlt)
     have h1 : O.valuation (algebraMap K (AlgebraicClosure K) f) *
         O.valuation (algebraMap K (AlgebraicClosure K) f⁻¹) = 1 := by
-      rw [← map_mul, ← map_mul, mul_inv_cancel₀ rEqZero, map_one, map_one]
+      rw [← map_mul, ← map_mul, mul_inv_cancel₀ argumentInProof_438, map_one, map_one]
     have hle := (O.valuation_le_one_iff _).2 hmem
     have h2 : O.valuation (algebraMap K (AlgebraicClosure K) f) *
         O.valuation (algebraMap K (AlgebraicClosure K) f⁻¹) ≤

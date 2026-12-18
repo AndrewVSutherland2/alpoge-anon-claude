@@ -14,7 +14,7 @@ theorem cardInProof_14 [Fintype α] [Fintype β] {x : Fintype (α ⊕ β)} (h : 
 theorem cardInProof_16 [Fintype α] [Fintype β] {x : Fintype (α × β)} (h : Le j R (Fintype.card α)) (h' : Le j R (Fintype.card β)) :
     Le (j + 1) R (@Fintype.card (α × β) x) := (h.mul h').lamInProof_2 (by convert (Fintype.card_prod α β).le)
 theorem cardInProof_17 [Fintype α] {x : Fintype (Option α)} (h : Le j R (Fintype.card α)) :
-    Le (j + 1) R (@Fintype.card (Option α) x) := (h.add (b := 1) ackBound).lamInProof_2 (by convert Fintype.card_option.le)
+    Le (j + 1) R (@Fintype.card (Option α) x) := (h.add (b := 1) of_le_65536).lamInProof_2 (by convert Fintype.card_option.le)
 theorem cardInProof_15 [Fintype α] {p : α → Prop} {x : Fintype {y // p y}} (h : Le j R (Fintype.card α)) :
     Le j R (@Fintype.card {y // p y} x) := h.lamInProof_2 (Fintype.card_subtype_le p)
 theorem cardInProof_12 [Fintype α] [Fintype β] {x : Fintype (α → β)} (h : Le j R (Fintype.card α)) (h' : Le j R (Fintype.card β)) :

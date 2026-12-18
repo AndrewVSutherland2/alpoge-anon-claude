@@ -230,7 +230,7 @@ private theorem aLeB_36 {a b C : ℝ} (hC : 0 ≤ C) (h : ∀ δ : ℝ, 0 < δ �
 private theorem sMemEval (hW : ZeroFreeHalfPlane.IooCondition) (N : Finset (OnePoint (ZMod p)))
     (ω c : OnePoint (ZMod p) → ℝ → ℝ≥0) (hω : ∀ v, MeasurableCondition_4 (ω v)) (hc : ∀ v, MeasurableCondition_4 (c v))
     (ι : ℕ ↪ ℕ) (ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier) (hℓ : ∀ v, (ℓ v).idealInclusion p = v)
-    {Δ : Type} {Z' : MixedSampleSpace → Δ} (hZ' : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).LocSetoidCondition Z')
+    {Δ : Type} {Z' : MixedSampleSpace → Δ} (hZ' : (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).LocSetoidCondition Z')
     {y : OnePoint (ZMod p) → W.M.F} (hy : ∀ v ∈ N, IsFixedByStabilizer Z' (y v)) (s : OnePoint (ZMod p)) :
     radius (fibZMod p N (fun v => coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)))
             (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v) s) ^ 2 ≤
@@ -284,7 +284,7 @@ private theorem sMemEval (hW : ZeroFreeHalfPlane.IooCondition) (N : Finset (OneP
 theorem coneRevLeBound (hW : ZeroFreeHalfPlane.IooCondition) (N : Finset (OnePoint (ZMod p)))
     (ω c : OnePoint (ZMod p) → ℝ → ℝ≥0) (hω : ∀ v, IsBoundedWeight p (ω v)) (hc : ∀ v, IsBoundedWeight p (c v))
     (ι : ℕ ↪ ℕ) (ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier) (hℓ : ∀ v, (ℓ v).idealInclusion p = v)
-    {Δ : Type} {Z' : MixedSampleSpace → Δ} (hZ' : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).LocSetoidCondition Z')
+    {Δ : Type} {Z' : MixedSampleSpace → Δ} (hZ' : (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).LocSetoidCondition Z')
     {y : OnePoint (ZMod p) → W.M.F} (hy : ∀ v ∈ N, IsFixedByStabilizer Z' (y v)) (s : OnePoint (ZMod p)) :
     radius (fibZMod p N (fun v => coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (ω v)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (c v)))
             (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v) s) ^ 2 ≤

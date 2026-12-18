@@ -172,7 +172,7 @@ theorem expLeLog_2 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
       _ ≤ 2 ^ eq₁ := pow_le_pow_right₀ (by norm_num) (by omega)
   have hGrpOverIdentity_8 : ((2 ^ e₂ : ℕ) : ℝ) * sc.T ^ 20 ≤ ((2 ^ e' : ℕ) : ℝ) := by
     rw [hPowIdentity_788, hPowIdentity_788]
-    have memComplSingletonIff := b.powBoundInProof_662 hC2Nonneg
+    have argumentInProof_436 := b.powBoundInProof_662 hC2Nonneg
     calc (2 : ℝ) ^ e₂ * sc.T ^ 20 ≤ 2 ^ e₂ * 2 ^ (2 * sc.n) := by gcongr
       _ = 2 ^ (e₂ + 2 * sc.n) := by rw [pow_add]
       _ ≤ 2 ^ e' := pow_le_pow_right₀ (by norm_num) (by omega)

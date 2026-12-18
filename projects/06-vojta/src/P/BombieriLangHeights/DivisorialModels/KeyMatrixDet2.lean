@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 import P.BombieriLangHeights.DivisorialModels.AlgOfSize
 import P.BombieriLangHeights.DivisorialModels.KeyMatrixDet
 import P.BombieriLangHeights.DivisorialModels.HPdimTHcard

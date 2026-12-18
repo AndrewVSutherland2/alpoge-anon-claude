@@ -14,7 +14,7 @@ variable {D : Dt} {Γ Γ' : Subgroup (memPts D.n)} {γ : memPts D.n} {y : Matrix
   {z : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ}
 theorem arithmeticActionIff : mvPowerSeries_2 D Γ 1 k f ↔ f ∈ D.castGtDet ∧ ∀ γ ∈ Γ, ∀ y ∈ D.X, f (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * f y := by
   exact J.arithmeticActionIff
-theorem subgroupEquiv_2 (h : γ ∈ D.subMembership 3) : ArithmeticActionCondition_2 D.L D.y₀ γ := by
+theorem subgroupEquiv_2 (h : γ ∈ D.subMembership 3) : IsAut D.L D.y₀ γ := by
   exact (((canonicalHeights D 3).1 γ).1 h).1
 theorem arithmeticActionInProof (h : γ ∈ D.subMembership 3) (m : submoduleAddSubmonoid D k y) : submoduleAddSubmonoid D k (arithmeticAction γ y) := by
   have e : aevalIff_2 (isAlgebraicIff γ) y = arithmeticAction γ y := congrArg (· *ᵥ y) (Matrix.ext fun _ _ => Rat.cast_intCast _)
@@ -270,13 +270,13 @@ theorem cardIdentity (lv : SiegelModularVarieties.EtaleCoordinatesIsOpenConditio
       exact eq γ (L.1 a.1) δ (cg _ (2 * (M * (3 * d)) ^ 2) (by ring)) (by simp) d2 y m⟩
   have hz : ∀ T y, submoduleAddSubmonoid D T y → fderivEqAdd D τ M b 𝒥 y ≠ 0 ∧ CardCondition ((((B + T + 2) ^ c₁ + 3 * d + 2) ^ addBound_2 : ℕ)) (SiegelModularVarieties.spanBound (M * (3 * d)) (τ y)) :=
     fun T y x => by
-    obtain ⟨n0, w, finsuppStrictBound, w1Impl⟩ := fr 1 (one_mem _) T y x
+    obtain ⟨n0, w, argumentInProof_399, w1Impl⟩ := fr 1 (one_mem _) T y x
     rw [AutomorphicForms.P.arithmeticActionEqEval] at n0 w1Impl
     have n1 : fderivEqAdd D τ M b 𝒥 y ≠ 0 := fun z => n0 (by rw [z, smul_zero]; exact Sum.elim_zero_zero)
     obtain ⟨v, hvImpl⟩ := IsAlgClosed.exists_pow_nat_eq (w * 𝒥 y) h.n0
     refine ⟨n1, ?_⟩
     have := (polynomialMvPolynomial _ (sg y x.1.1).1 _ (3 * d) (by positivity) d0 ⟨fun z => n1 (funext fun i => by simp [fderivEqAdd, z, b0Impl.ne']), v,
-      fun z => mul_ne_zero finsuppStrictBound (h.j0Impl y x.1.1) (by rw [← hvImpl, z, zero_pow h.n0.ne']), fun i => natAbsInProof_3 (β := (B + T + 2) ^ c₁)
+      fun z => mul_ne_zero argumentInProof_399 (h.j0Impl y x.1.1) (by rw [← hvImpl, z, zero_pow h.n0.ne']), fun i => natAbsInProof_3 (β := (B + T + 2) ^ c₁)
         (by rw [mul_pow, hvImpl, mul_assoc]; exact w1Impl (.inl i)) h.n0 (by positivity)⟩).1
     exact_mod_cast this
   have tendstoGtAtTop_2 : ∀ y i, fderivEqAdd D τ M b 𝒥 y i = 𝒥 y * SiegelModularVarieties.spanBound (M * (3 * d)) (τ y) (j i) ^ (2 * b) := fun y i => by rw [hj, fderivEqAdd]
@@ -326,9 +326,9 @@ theorem cardIdentity (lv : SiegelModularVarieties.EtaleCoordinatesIsOpenConditio
     (hz T y x).1 fun γ a => ⟨(hz T _ (arithmeticActionInProof (L.1 a) x)).1, ?_, fr γ a T y x⟩) (show ((W ^ a₁ : ℕ) + (W ^ a₁ : ℕ) * ((W ^ a₀ : ℕ) +
       (2 * b : ℕ) * (k + δ) * (((B + T + 2) ^ c₁ + 3 * d + 2) ^ addBound_2 : ℕ) + k * (B + T + 2) ^ c₁) : ℝ) ≤ _ from ?_)⟩
   · have x' := arithmeticActionInProof (L.1 a) x
-    obtain ⟨-, w, finsuppStrictBound, w1Impl⟩ := addBound _ x'.1.1 _ (hz T _ x').2
+    obtain ⟨-, w, argumentInProof_399, w1Impl⟩ := addBound _ x'.1.1 _ (hz T _ x').2
     obtain ⟨i, hi⟩ := Function.ne_iff.1 (hz T _ x').1
-    refine ⟨fun e => pow_ne_zero k hi (congrFun e (.inl i)), w, finsuppStrictBound, ?_⟩
+    refine ⟨fun e => pow_ne_zero k hi (congrFun e (.inl i)), w, argumentInProof_399, ?_⟩
     rintro (i | i)
     exacts [by rw [Sum.elim_inl, tendstoGtAtTop_2]; exact w1Impl (.inl (j i)), w1Impl (.inr i)]
   · have Vleft : W ≤ B + T + k + 2 := by omega

@@ -18,10 +18,10 @@ structure _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData (s : Sc) (n 
   powBoundInProof_15 : (Arithmetic.ScaleRegime.sumIffAeval s) ≤ s.lam
   sq_le : (Arithmetic.ScaleRegime.sumIffAeval s) ^ 2 ≤ s.J
   powLePowRightLeTransLe : 16 * s.lam ^ 2 * entropyDistBound s ≤ 1
-  hLogBound_14 : ∀ k ≤ 2 * n + 51, Real.log (s.logHeightLeFinrank_2 n C₀ k) ≤ s.J
+  hLogBound_14 : ∀ k ≤ 2 * n + 51, Real.log (s.powAddTwo n C₀ k) ≤ s.J
   hLogLePow : Real.log (p ^ n : ℕ) ≤ (Arithmetic.ScaleRegime.sumIffAeval s) ^ 2
-  ratio : ∀ k, 2 * (s.logHeightLeFinrank_2 n C₀ k : ℝ) * s.J ^ 5 ≤ s.logHeightLeFinrank_2 n C₀ (k + 1)
-  toSubmoduleBound : ∀ k, 2 * (p : ℝ) ^ (n + 1) * s.J ^ 5 ≤ s.logHeightLeFinrank_2 n C₀ (k + 1)
+  ratio : ∀ k, 2 * (s.powAddTwo n C₀ k : ℝ) * s.J ^ 5 ≤ s.powAddTwo n C₀ (k + 1)
+  toSubmoduleBound : ∀ k, 2 * (p : ℝ) ^ (n + 1) * s.J ^ 5 ≤ s.powAddTwo n C₀ (k + 1)
   hOneLeP : 1 ≤ p
 theorem _root_.Arithmetic.ScaleRegime.lamBound_11 (c : ℕ)
     (hAddLeArithmetic : 4 * c + 1 ≤ Arithmetic.ScaleRegime.subringInProof.be) : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, s.lam ^ c * entropyDistBound s ≤ s.tiImpl c := by
@@ -58,7 +58,7 @@ theorem _root_.Arithmetic.ScaleRegime.subIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 1
           gcongr <;> nlinarith
       _ = A ^ (n + 3) * s.J ^ 20 := by ring
       _ ≤ b := hbase
-  have heightLeFinrank : ∀ k, (s.logHeightLeFinrank_2 n C₀ k : ℝ) = b ^ k + 2 := fun k => by simp [Sc.logHeightLeFinrank_2, hb]
+  have heightLeFinrank : ∀ k, (s.powAddTwo n C₀ k : ℝ) = b ^ k + 2 := fun k => by simp [Sc.powAddTwo, hb]
   have hbkImpl : ∀ k : ℕ, 1 ≤ b ^ k := fun k => one_le_pow₀ (by linarith)
   refine ⟨hJImpl, ht, hn, htlImpl, by linarith, ?_, fun k hk => ?_, ?_, fun k => ?_, fun k => ?_, hp1⟩
   · have hti : s.tiImpl 3 ≤ 1 := pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ (by linarith))
@@ -66,7 +66,7 @@ theorem _root_.Arithmetic.ScaleRegime.subIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 1
       _ = s.lam ^ 3 * entropyDistBound s := by ring
       _ ≤ 1 := hκ.trans hti
   · have hk' : (k : ℝ) + 1 ≤ 2 * n + 52 := by exact_mod_cast (by omega : k + 1 ≤ 2 * n + 52)
-    calc Real.log (s.logHeightLeFinrank_2 n C₀ k) ≤ Real.log (b ^ (k + 1)) :=
+    calc Real.log (s.powAddTwo n C₀ k) ≤ Real.log (b ^ (k + 1)) :=
           Real.log_le_log (by rw [heightLeFinrank]; positivity) (by rw [heightLeFinrank, pow_succ]; nlinarith [hbkImpl k])
       _ = (k + 1) * s.logSubIff n C₀ := by rw [Real.log_pow, Sc.logSubIff]; push_cast; rfl
       _ ≤ (2 * n + 52) * (((n + 4) * C₀ + 21) * (Arithmetic.ScaleRegime.sumIffAeval s)) := by
@@ -112,7 +112,7 @@ theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.mulLeOne_3 {ϱ
 theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.logBound_27 [NeZero p] : Real.log (Fintype.card (ZMod (p ^ n))) ≤ s.J := by
   rw [ZMod.card]
   exact h.hLogLePow.trans h.sq_le
-theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.logBound_75 {k : ℕ} (hk : k ≤ 2 * n + 51) : Real.log (Fintype.card (ZMod (s.logHeightLeFinrank_2 n C₀ k))) ≤ s.J := by
+theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.logBound_75 {k : ℕ} (hk : k ≤ 2 * n + 51) : Real.log (Fintype.card (ZMod (s.powAddTwo n C₀ k))) ≤ s.J := by
   rw [ZMod.card]
   exact h.hLogBound_14 k hk
 theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.addBound_22 {m q : ℝ} (hq : 0 < q) (hm : m * s.J ^ 5 ≤ q) : m / q ≤ s.J⁻¹ ^ 5 := by
@@ -124,9 +124,9 @@ theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.ncardCard (a :
   rw [pow_succ, mul_left_comm]
   exact mul_le_of_le_one_right (by positivity) (by rw [← div_eq_mul_inv, div_le_one hJImpl]; exact h.powBoundInProof_9)
 theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.powBoundInProof_87 : (p : ℝ) ^ n ≤ (p : ℝ) ^ (n + 1) := pow_le_pow_right₀ (by exact_mod_cast h.hOneLeP) (by omega)
-theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.powLeAdd_5 (k : ℕ) : 2 * (p : ℝ) ^ (n + 1) ≤ s.logHeightLeFinrank_2 n C₀ (k + 1) :=
+theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.powLeAdd_5 (k : ℕ) : 2 * (p : ℝ) ^ (n + 1) ≤ s.powAddTwo n C₀ (k + 1) :=
   (le_mul_of_one_le_right (by positivity) (one_le_pow₀ (by linarith [h.powBoundInProof_9]))).trans (h.toSubmoduleBound k)
-theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.powBoundInProof_144 (k : ℕ) : (p : ℝ) ^ n / s.logHeightLeFinrank_2 n C₀ (k + 1) ≤ s.J⁻¹ ^ 5 := by
+theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.powBoundInProof_144 (k : ℕ) : (p : ℝ) ^ n / s.powAddTwo n C₀ (k + 1) ≤ s.J⁻¹ ^ 5 := by
   refine h.addBound_22 (by exact_mod_cast NeZero.pos _) (le_trans ?_ (h.toSubmoduleBound k))
   have := h.powBoundInProof_87
   have : 0 < s.J := by linarith [h.powBoundInProof_9]

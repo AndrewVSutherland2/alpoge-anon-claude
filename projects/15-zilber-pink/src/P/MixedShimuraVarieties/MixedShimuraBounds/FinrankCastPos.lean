@@ -6,7 +6,7 @@ import P.PureShimuraVarieties.RootsAndWeights.OutParamNoIndex
 set_option autoImplicit false
 namespace MixedShimuraBounds.H.MapBindKerTheory
 open MvPolynomial PureShimuraBounds PureShimuraBounds.AckLeAckLtAckRightTheory
-open PureShimuraBounds.K (sAImpl subgroupEquivEval)
+open PureShimuraBounds.K (sAImpl le_seq_of_le)
 
 theorem isHomogeneousDvdCastRingHom {κ : Type} [Fintype κ] {R : ℕ} (b : 1 ≤ R) {q : Ideal (MvPolynomial κ ℂ)} (k : q = Ideal.span {f ∈ q | matrixInProof_9 R f}) :
     ElimCardValuationSubringCondition R fun x : κ → ℂ => ∀ f ∈ q, eval x f = 0 := fun _ x _ x' u h => by
@@ -32,8 +32,8 @@ theorem finrankCastPos_6 {ι : Type} [Fintype ι] {x : ι → ℂ} {R : ℕ} (b 
   obtain ⟨n, n0, a, P, p0, p1, p2, p3Impl⟩ := small (x := y i) l ((Finset.single_le_sum (fun j _ => Height.zero_le_logHeight₁ (y j))
     (Finset.mem_univ i)).trans (((div_le_iff₀ p).1 t).trans (mul_le_mul_of_nonneg_left (Nat.cast_le.2 l) R.cast_nonneg)))
   have g : IsLarge (A 8 R) := b.trans (rBound_3 8 R)
-  have u : IsAlgebraicSubringCondition (A 8 R) ((n : k) * y i) := ⟨P, p0, p1.trans (rBound_3 8 R), fun j => (p2 j).trans (Int.ofNat_le.2 (subgroupEquivEval (sAImpl b) _ 8)), p3Impl⟩
-  have v : IsAlgebraicSubringCondition (A 8 R) ((n : ℤ) : k) := subringInProof_14 ((Nat.abs_cast n).trans_le (Int.ofNat_le.2 (a.trans (subgroupEquivEval (sAImpl b) _ 8)))) (le_trans (by decide) g)
+  have u : IsAlgebraicSubringCondition (A 8 R) ((n : k) * y i) := ⟨P, p0, p1.trans (rBound_3 8 R), fun j => (p2 j).trans (Int.ofNat_le.2 (le_seq_of_le (sAImpl b) _ 8)), p3Impl⟩
+  have v : IsAlgebraicSubringCondition (A 8 R) ((n : ℤ) : k) := subringInProof_14 ((Nat.abs_cast n).trans_le (Int.ofNat_le.2 (a.trans (le_seq_of_le (sAImpl b) _ 8)))) (le_trans (by decide) g)
   have w := subringMono (subringCard_2 (subringFderivIdentity v) u (le_trans (by decide) g)) ((powBoundUnfold g).trans_eq (addIdentity_4 1 8 R))
   rw [Int.cast_natCast, inv_mul_cancel_left₀ (Nat.cast_ne_zero.2 n0)] at w
   exact e i ▸ K.P.algebraMapIff_2 (algebraMap k ℂ) w

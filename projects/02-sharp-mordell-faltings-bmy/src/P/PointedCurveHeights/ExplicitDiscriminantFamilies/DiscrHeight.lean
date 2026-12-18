@@ -33,7 +33,7 @@ theorem discrHeight : HeightBelowElimConditionCondition := by
   have hjuImpl : (2 : ℝ) ^ j ≤ u := by exact_mod_cast Nat.le_add_right _ _
   have hBuImpl : B ≤ u := ((le_max_left _ _).trans hj.le).trans hjuImpl
   have hu0 : (0 : ℝ) < u := by linarith
-  have differentiableOnEqExp : M + B ≤ Real.log u := (Real.le_log_iff_exp_le hu0).mpr (((le_max_right _ _).trans hj.le).trans hjuImpl)
+  have argumentInProof_397 : M + B ≤ Real.log u := (Real.le_log_iff_exp_le hu0).mpr (((le_max_right _ _).trans hj.le).trans hjuImpl)
   have hLogNonneg : 0 ≤ Real.log u := Real.log_natCast_nonneg u
   have hdiff : (u : ℚ) ^ (n + 1) - (n + 1) ^ (n + 1) = s * 2 ^ j := by
     rw [sub_eq_iff_eq_add]

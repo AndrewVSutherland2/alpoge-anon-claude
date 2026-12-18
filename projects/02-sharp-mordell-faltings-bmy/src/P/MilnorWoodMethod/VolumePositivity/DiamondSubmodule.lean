@@ -33,10 +33,10 @@ private lemma eNNRealBound_44 (k : ℕ) (hk : 0 < k) (m : ℕ) (s A t u v : ℝ)
   · rw [ENNReal.ofReal_rpow_of_pos hs', ← ENNReal.ofReal_mul (Real.rpow_nonneg hs'.le _),
       ← ENNReal.ofReal_mul (Real.rpow_nonneg hA.le _)]
     refine ENNReal.ofReal_le_ofReal ?_
-    have differentiableOnEqExp : Real.log s ≤ Real.log A + k * t := by
+    have argumentInProof_397 : Real.log s ≤ Real.log A + k * t := by
       have := Real.log_le_log hs' hs
       rwa [Real.log_mul hA.ne' (Real.exp_pos _).ne', Real.log_exp] at this
-    have hdivImpl := mul_le_mul_of_nonneg_right differentiableOnEqExp (inv_nonneg.2 hk'.le)
+    have hdivImpl := mul_le_mul_of_nonneg_right argumentInProof_397 (inv_nonneg.2 hk'.le)
     rw [add_mul, mul_comm (k : ℝ) t, mul_assoc, mul_inv_cancel₀ hk'.ne', mul_one] at hdivImpl
     rw [Real.rpow_def_of_pos hA, Real.rpow_def_of_pos hs', ← Real.exp_nat_mul, ← Real.exp_neg, ← Real.exp_add,
       ← Real.exp_add, hvImpl]
@@ -134,13 +134,13 @@ theorem diamondSubmodule : ArithmeticCondition_35 := by
     have h3 : c * (k : ℝ) ^ (n + 1) ≤
         (n + 1).factorial * (dim (U.isBoundedAtImInftyGtModularForm ((k : ℝ) • (ψ + (1 : ℝ) • U.α))) : ℝ) := by exact_mod_cast realInProof_40
     have hd0Impl : (0 : ℝ) ≤ d := Nat.cast_nonneg d
-    have rEqZero : (0 : ℝ) ≤ (n + 1).factorial := Nat.cast_nonneg _
+    have argumentInProof_438 : (0 : ℝ) ≤ (n + 1).factorial := Nat.cast_nonneg _
     refine le_of_mul_le_mul_right ?_ hkInProof
     calc (d : ℝ) * c * (k : ℝ) ^ (n + 1) = d * (c * (k : ℝ) ^ (n + 1)) := by ring
       _ ≤ d * ((n + 1).factorial * (dim (U.isBoundedAtImInftyGtModularForm ((k : ℝ) • (ψ + (1 : ℝ) • U.α))) : ℝ)) :=
           mul_le_mul_of_nonneg_left h3 hd0Impl
       _ = (n + 1).factorial * (d * dim (U.isBoundedAtImInftyGtModularForm ((k : ℝ) • (ψ + (1 : ℝ) • U.α)))) := by ring
-      _ ≤ (n + 1).factorial * ((k : ℝ) ^ (n + 1) * s) := mul_le_mul_of_nonneg_left h1 rEqZero
+      _ ≤ (n + 1).factorial * ((k : ℝ) ^ (n + 1) * s) := mul_le_mul_of_nonneg_left h1 argumentInProof_438
       _ ≤ (n + 1).factorial * ((k : ℝ) ^ (n + 1) * dim ((U.pull π).countableLeIntermediateField (φ ∘ π))) := by gcongr
       _ = (n + 1).factorial * dim ((U.pull π).countableLeIntermediateField (φ ∘ π)) * (k : ℝ) ^ (n + 1) := by ring
   by_contra hlt

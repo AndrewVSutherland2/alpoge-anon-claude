@@ -193,7 +193,7 @@ theorem cardLePow {a : ℕ} {G G' : ℕ → ℕ} (h : MatrixTranslateIsSymmPhase
   have h1 := powBoundInProof_295 h.1 (G g)
   have h2 : G (G g) ≤ G' g := powBoundInProof_1902 h (i := 2) (by norm_num) g
   have hG := powBoundInProof_7 h.1 g
-  have charZeroSubEqZero : m + r + 1 ≤ a := le_trans (Nat.le_self_pow (by omega) _) ha
+  have argumentInProof_395 : m + r + 1 ≤ a := le_trans (Nat.le_self_pow (by omega) _) ha
   set u := a + G g + 2 with hudef
   have hOneDivIdentity_2 : u ^ 5 ≤ u ^ 100 := Nat.pow_le_pow_right (by omega) (by norm_num)
   constructor
@@ -329,7 +329,7 @@ theorem hstepHcoordHcoordHspan : HeightTransferCondition_4 := by
     have : (1 : ℝ) ≤ (eSImpl : ℝ) ^ 3 := one_le_pow₀ (by exact_mod_cast triMapIntCastEq)
     have : 0 ≤ ∑ j, ht (c j) := Finset.sum_nonneg fun j _ => valueNonneg_2 (c j)
     nlinarith
-  obtain ⟨z', m₀, m₁, h0, h1Impl, differentiableOnEqExp, hH1, hIdealEqBot, hzHspan_2⟩ := schemeInProof_21 γ σ E 𝓛.s r (G (G g)) N 𝒮 ρ c h
+  obtain ⟨z', m₀, m₁, h0, h1Impl, argumentInProof_397, hH1, hIdealEqBot, hzHspan_2⟩ := schemeInProof_21 γ σ E 𝓛.s r (G (G g)) N 𝒮 ρ c h
     (Finset.univ.image normBoundInProof) z q t₀ germInProof_16 hw (hdegImpl.trans (by simp only [N]; omega)) ((Finset.card_image_le).trans (by
       simp only [Finset.card_univ, N]; omega)) (by simp only [N]; omega) hh
     (by simpa using fun l => hNormBound_7 l) (fun b k => by simpa using hzy b k)
@@ -380,7 +380,7 @@ theorem hstepHcoordHcoordHspan : HeightTransferCondition_4 := by
     · convert hq using 2
       funext k
       rcases k with k | j <;> rfl
-  · exact valuationIdentityGt_4 𝓛 x V A isIntegralInProof_181 ρ hρ 𝒮 c ϑ hcoord hstepHcoord_2 z' m₀ m₁ h0 h1Impl _ (differentiableOnEqExp.trans hΛ) hspanImpl
+  · exact valuationIdentityGt_4 𝓛 x V A isIntegralInProof_181 ρ hρ 𝒮 c ϑ hcoord hstepHcoord_2 z' m₀ m₁ h0 h1Impl _ (argumentInProof_397.trans hΛ) hspanImpl
       (hzHspan_2 t ϑ hreg)
 
 end Arithmetic.V.GrowthSteps

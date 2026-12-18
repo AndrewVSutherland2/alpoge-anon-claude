@@ -50,7 +50,7 @@ private lemma logLePosLog_2 {y : F} (hy : y ≠ 0) {m : ℕ}
         ((((Ideal.absNorm v.asIdeal : NNReal)) ^ (-(m : ℤ)) : NNReal) : ℝ) := by
       exact_mod_cast h
     simpa using h'
-  have differentiableOnEqExp : log (FinitePlace.mk v y) ≤ -(m : ℝ) * log (Ideal.absNorm v.asIdeal) := by
+  have argumentInProof_397 : log (FinitePlace.mk v y) ≤ -(m : ℝ) * log (Ideal.absNorm v.asIdeal) := by
     calc log (FinitePlace.mk v y) ≤ log ((Ideal.absNorm v.asIdeal : ℝ) ^ (-(m : ℤ))) :=
           log_le_log hpos hle
       _ = -(m : ℝ) * log (Ideal.absNorm v.asIdeal) := by rw [Real.log_zpow]; push_cast; ring
@@ -155,9 +155,9 @@ theorem factorialRangeFinrank (F : Type) [Field F] [NumberField F] {C : ℕ → 
   have hSeparableEqBy_4 : (P.map φ).Separable := by
     rw [hMvPolynomialIdentity_39]
     exact separable_prod' (fun i _ j _ hij ↦ hcop hij) fun i _ ↦ hsep i
-  have rEqZero : ∀ i, (f i).map φ ≠ 0 := fun i ↦ (hsep i).ne_zero
+  have argumentInProof_438 : ∀ i, (f i).map φ ≠ 0 := fun i ↦ (hsep i).ne_zero
   have hNatDegreeIdentity_37 : P.natDegree = ∑ i, (f i).natDegree := by
-    rw [← hTotalDegreeIdentity_5, hMvPolynomialIdentity_39, natDegree_prod _ _ fun i _ ↦ rEqZero i]
+    rw [← hTotalDegreeIdentity_5, hMvPolynomialIdentity_39, natDegree_prod _ _ fun i _ ↦ argumentInProof_438 i]
     simp only [hTotalDegreeIdentity_5]
     exact hNatDegreeIdentity_19
   have hPdeg : ((P.map φ).natDegree : ℝ) = ∑ i, ((f i).natDegree : ℝ) := by

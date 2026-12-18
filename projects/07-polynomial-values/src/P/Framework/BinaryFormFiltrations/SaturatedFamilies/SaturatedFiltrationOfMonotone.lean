@@ -61,7 +61,7 @@ theorem distLeAdd_34 {y : submonoidEnd Λ M} (fin : (range y.step).Finite) (hy :
   have hc : L2Filtration.LowStepFtopData (c.submonoidEnd_3 Λ f) R :=
     ⟨fun a ha => (submonoidEndIdentity_8 ((congrArg F (hR.low a ha)).trans top) (c.deg a)).trans submonoidEnd_2.subEqTop_4,
       fun a ha => (submonoidEndIdentity_8 ((congrArg F (hR.high a ha)).trans bot) (c.deg a)).trans submonoidEnd_2.subEqBot_7⟩
-  have isOpenMemTarget : ∀ a, rankDistance (y.step a) ((c.submonoidEnd_3 Λ f).step a) ≤ δ := fun a => (good _ (mem a)).isOpenMemTarget
+  have isOpenMemTarget : ∀ a, rankDistance (y.step a) ((c.submonoidEnd_3 Λ f).step a) ≤ δ := fun a => (good _ (mem a)).rankDistance_le
   refine ⟨c, (L2Filtration.distBound_35 R.coe_nonneg hR hc (fun a => (relBound_10 _ _).trans (isOpenMemTarget a))
     fun a => (relBound_10 _ _).trans ((supCommInfCommEq _ _).trans_le (isOpenMemTarget a))).trans (Real.sqrt_le_iff.2 ⟨hε.le, δ₁⟩), ?_⟩
   have integralIdentityCoeffIdentity : ∫ a, ((c.step a).degree / Λ.Q f - (y.step a).ringHomEqSupport.toReal) ≤ 2 * R * δ :=

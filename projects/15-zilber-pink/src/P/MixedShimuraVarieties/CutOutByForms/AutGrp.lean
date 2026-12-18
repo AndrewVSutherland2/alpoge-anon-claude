@@ -28,7 +28,7 @@ theorem setHasMaximalIffNoetherianIs {A κ : Type} [Fintype κ] (X : Set A) (θ 
   obtain ⟨_, ⟨_, P, -, -, rfl⟩, p, q⟩ := (closedIffMvPolynomial.1 (cl Y y)).2 x ((closedIffMvPolynomial.1 (cl W w)).1 u) z
   refine m _ ⟨Y, y, rfl⟩ (lt_of_le_not_ge (biInf_mono l) fun e => p ?_)
   exact (e.trans (biInf_le _ u)) (by simpa only [Submodule.mem_iInf, RingHom.mem_ker] using q)
-def FormsEmbCondition : Prop := ValuationSubringIsTranscendenc fun _ D μ₀ => ∀ Γ, DimCondition D μ₀ Γ → ClosedMinimalCondition (hermitianDomain D μ₀) (forms D μ₀ Γ)
+def FormsEmbCondition : Prop := ValuationSubringIsTranscendenc fun _ D μ₀ => ∀ Γ, Arithmetic D μ₀ Γ → ClosedMinimalCondition (hermitianDomain D μ₀) (forms D μ₀ Γ)
 theorem embSubMembership (mu : OptimalSubvarieties.SubIsSymmCondition_2) (boundedDegreePolynomial : SubringBaseCondition) (emb : MinpolyIdentityFinrankCondition) (grp : AddSubgroupMatrixCondition) (evalGt : InfinitePlaceClosedCondition) (aut : SubfieldCountableCondition) (psImpl : ClosedFormsCondition) : FormsEmbCondition := fun n D μ₀ p Γ a => by
   obtain ⟨g, r, B, 𝔲, ⟨e⟩⟩ := emb n D μ₀ p
   obtain ⟨M, M0, h⟩ := subMembership (subMembership (grp n D μ₀ p g r B 𝔲 e) (evalGt g)) (mu g)
@@ -49,9 +49,9 @@ variable (D μ₀ Γ δ) in
 def K : Set (MatrixMvPolynomialCondition n ℂ) → Prop := SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (submoduleZMod_8 D μ₀ Γ δ)
 theorem mulEqZero (q : ℚ) : (q.num.natAbs : ℚ) = |q| * q.den := by
   rw [Nat.cast_natAbs, Int.cast_abs, ← Rat.mul_den_eq_num, abs_mul, Nat.abs_cast]
-theorem factorialInProof_109 (h : MixedShimuraBounds.matrixInProof_38 δ χ) : CoeffWeightedHomogeneousComponent δ.factorial δ χ := fun i => ⟨Nat.dvd_factorial (χ i).den_pos (h i).2,
+theorem factorialInProof_109 (h : MixedShimuraBounds.HeightAtMost δ χ) : CoeffWeightedHomogeneousComponent δ.factorial δ χ := fun i => ⟨Nat.dvd_factorial (χ i).den_pos (h i).2,
   ((le_mul_of_one_le_right (abs_nonneg _) (Nat.one_le_cast.2 (χ i).den_pos)).trans_eq (mulEqZero _).symm).trans (Nat.cast_le.2 (h i).1)⟩
-theorem CoeffWeightedHomogeneousComponent.ht (h : CoeffWeightedHomogeneousComponent δ.factorial δ χ) (l : (δ + 1).factorial ≤ δ') : MixedShimuraBounds.matrixInProof_38 δ' χ := fun i =>
+theorem CoeffWeightedHomogeneousComponent.ht (h : CoeffWeightedHomogeneousComponent δ.factorial δ χ) (l : (δ + 1).factorial ≤ δ') : MixedShimuraBounds.HeightAtMost δ' χ := fun i =>
   have d := Nat.le_of_dvd δ.factorial_pos (h i).1
   ⟨(Nat.cast_le (α := ℚ).1 ((mulEqZero _).trans_le ((mul_le_mul (h i).2 (Nat.cast_le.2 d) (Nat.cast_nonneg _) (Nat.cast_nonneg _)).trans_eq
     (Nat.cast_mul _ _).symm))).trans ((Nat.mul_le_mul_right _ δ.le_succ).trans l), d.trans ((Nat.factorial_le δ.le_succ).trans l)⟩
@@ -131,9 +131,9 @@ theorem invMemSubgroupEq (h : IsForm D μ₀ Γ k χ f) (u : γ ∈ Γ) (v : IsF
 variable (c : EncArrTopEncData D μ₀)
 def H : Subgroup (memPts n) where
   carrier := {γ | valuationSubringArithmeticAction D μ₀ γ}
-  mul_mem' := fun {γ β} u v => show ArithmeticActionCondition_2 D μ₀ _ by rw [idealIdentityIdentity_2]; exact (c.grp _ _ u v).1
-  one_mem' := show ArithmeticActionCondition_2 D μ₀ _ by rw [idealIdentityEqOne]; exact ⟨by simp, by simp, by simp, by simp⟩
-  inv_mem' := fun {γ} u => show ArithmeticActionCondition_2 D μ₀ _ by rw [← inv_eq_right_inv (idealIdentityIdentity γ).1]; exact (c.grp _ _ u u).2
+  mul_mem' := fun {γ β} u v => show IsAut D μ₀ _ by rw [idealIdentityIdentity_2]; exact (c.grp _ _ u v).1
+  one_mem' := show IsAut D μ₀ _ by rw [idealIdentityEqOne]; exact ⟨by simp, by simp, by simp, by simp⟩
+  inv_mem' := fun {γ} u => show IsAut D μ₀ _ by rw [← inv_eq_right_inv (idealIdentityIdentity γ).1]; exact (c.grp _ _ u u).2
 variable {c}
 theorem finrankIdentity (h : γ ∈ H c) (v : IsFrame D μ₀ μ B) : IsFrame D μ₀ (ac γ μ) (valuationStrictBound γ B) := valuationSubringArithmeticAction.finrankIdentity (inv_mem h :) v
 theorem isForm_7 (h : γ ∈ H c) (m : ∀ β ∈ Γ', γ * β * γ⁻¹ ∈ Γ) (a : IsForm D μ₀ Γ k χ f) : IsForm D μ₀ Γ' k χ (f ∘ valuationStrictBound γ) :=
@@ -162,10 +162,10 @@ theorem valueEqZero_1310 : K D μ₀ Γ δ V ↔ V ⊆ hermitianDomain D μ₀ �
   obtain ⟨w, d, rfl⟩ := c.two μ B' B u' u
   rw [e, ← Finset.sum_congr rfl fun χ v => (x χ v).2.1.wt μ B' u' w d, ← Finset.sum_mul]
   exact mul_eq_zero_of_left ((e _).symm.trans z) _
-theorem fderivIdentity (a : DimCondition D μ₀ Γ) (h : SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ) V) : inrBound ac Γ V ⊆ V :=
+theorem fderivIdentity (a : Arithmetic D μ₀ Γ) (h : SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ) V) : inrBound ac Γ V ⊆ V :=
   fun _ ⟨_, u, x, v, e⟩ => (c.isGaloisLeFinrank a h).le ⟨x, v, e ▸ comapAlgebraMap_2 u x⟩
 omit c in
-theorem isIntegralDistinct (h : MixedShimuraBounds.Index D μ₀ Γ i) : DimCondition D μ₀ Γ := ⟨h.1, h.2.elim fun T k => ⟨T, T.finite_toSet, k.2⟩⟩
+theorem isIntegralDistinct (h : MixedShimuraBounds.Index D μ₀ Γ i) : Arithmetic D μ₀ Γ := ⟨h.1, h.2.elim fun T k => ⟨T, T.finite_toSet, k.2⟩⟩
 variable (nm : ∀ γ ∈ H c, ∀ β ∈ N, γ * β * γ⁻¹ ∈ N)
 include nm
 theorem forallMemImageFinrankIdentity (h : γ ∈ H c) (v : K D μ₀ N δ V) : K D μ₀ N δ (ac γ '' V) := by
@@ -216,7 +216,7 @@ omit c nm in
   one_smul := continuousIdentity_3
   mul_smul := mulIdentity_233
 attribute [local instance] measureInProof_2
-theorem cardLeIntermediateField (aut : SubfieldCountableCondition) (sp : ClosedConditionFormsCondition) (supportEqUpdate : FormsEmbCondition) (p : μ₀ ∈ pts D) (h : MixedShimuraBounds.Index D μ₀ N i) (h' : MixedShimuraBounds.Index D μ₀ Γ R) (l : N ≤ Γ) :
+theorem cardLeIntermediateField (aut : SubfieldCountableCondition) (sp : ClosedConditionFormsCondition) (supportEqUpdate : FormsEmbCondition) (p : μ₀ ∈ periodPoints D) (h : MixedShimuraBounds.Index D μ₀ N i) (h' : MixedShimuraBounds.Index D μ₀ Γ R) (l : N ≤ Γ) :
     ∃ T : Finset (memPts n), T.card ≤ i ∧ intermediateFieldInProof_8 Γ T (i ^ 2) (SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ N)) (SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ))
       (Special D μ₀ N) (Special D μ₀ Γ) (K D μ₀ N) (K D μ₀ Γ) := by
   classical
@@ -265,12 +265,12 @@ theorem factorialBoundMatrix (aut : SubfieldCountableCondition) (sp : ClosedCond
     (fun x => x.le_succ.trans (Nat.self_le_factorial _)) (u.up (pow_pos (Nat.factorial_pos _) 2) (q.transitionMapImpl (elimLeRfl (K := CutOutInWeight D μ₀ Λ) id
       (fun x => (x + 1).factorial) (fun _ _ _ l ⟨T, t, e⟩ => ⟨T, t.trans (eqEmptyOrNonemptyElimSubset.trans (monoFactorialDvdFactorialSubset l)), e⟩)
       (fun _ _ ⟨T, t, e⟩ => ⟨T, t.trans (leSuccSelfLeFactorialSubset le_rfl), e⟩) (fun _ => le_rfl) h fun _ => le_rfl))) fun δ => ?_
-  have f : ∀ {j x}, Le (j + 3) (x + R) (R * R).factorial := ((Le.subInProof_2 (Nat.le_add_left _ _)).mul (Le.subInProof_2 (Nat.le_add_left _ _))).primrecGtFactorial
+  have f : ∀ {j x}, Le (j + 3) (x + R) (R * R).factorial := ((Le.subInProof_2 (Nat.le_add_left _ _)).mul (Le.subInProof_2 (Nat.le_add_left _ _))).factorial
   have s : ∀ {x a}, Le 99 (x + R) a → a ≤ PureShimuraBounds.A 1 (x + R) := fun l =>
     have : 65536 ≤ R := factorialBound
     (integralBoundEqMin (IsLarge.mono factorialBound (Nat.le_add_left _ _)) l).trans (ackBound_13 (by omega) (by omega))
-  exact s (((f.pow Le.ackBound).mul ((Le.pow Le.ackBound (Le.lamInProof_2 q1Impl f)).mul ((Le.lamInProof_2 q1Impl f).mul (Le.subInProof_2 ((finsuppAntidiagIffDegree
-    (s (((f.pow Le.ackBound).mul (Le.subInProof_2 (Nat.le_add_right _ _))).add Le.ackBound).primrecGtFactorial)).trans (Nat.le_add_right _ _)))))).add Le.ackBound).primrecGtFactorial
+  exact s (((f.pow Le.of_le_65536).mul ((Le.pow Le.of_le_65536 (Le.lamInProof_2 q1Impl f)).mul ((Le.lamInProof_2 q1Impl f).mul (Le.subInProof_2 ((finsuppAntidiagIffDegree
+    (s (((f.pow Le.of_le_65536).mul (Le.subInProof_2 (Nat.le_add_right _ _))).add Le.of_le_65536).factorial)).trans (Nat.le_add_right _ _)))))).add Le.of_le_65536).factorial
 theorem comapDistinct (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (emb : MinpolyIdentityFinrankCondition) (grp : AddSubgroupMatrixCondition) (evalGt : InfinitePlaceClosedCondition) (aut : SubfieldCountableCondition) (psImpl : ClosedFormsCondition) (sp : ClosedConditionFormsCondition) : OneCardCondition :=
   factorialBoundMatrix aut sp (embSubMembership a.b.conjInProof_8 x.base emb grp evalGt aut psImpl)
 end MixedShimuraBounds

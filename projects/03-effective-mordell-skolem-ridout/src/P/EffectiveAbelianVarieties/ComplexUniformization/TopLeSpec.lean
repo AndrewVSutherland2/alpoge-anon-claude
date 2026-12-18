@@ -63,11 +63,11 @@ theorem topLeSpec {T : Over (Spec (.of k))} (π : Fin 2 → (T ⟶ X))
     obtain ⟨u, u0, hu⟩ := ht Q hQ'
     obtain ⟨w, hw⟩ := p3Impl (θ (Q ≫ π 0), θ (Q ≫ π 1))
     simp only [rangeMeasure, hu] at hw
-    have finsuppStrictBound : w ≠ 0 := fun z => mul_ne_zero u0 ((basicOpenIffIsUnit_2 hQ' _).1 hQ).ne_zero (by
+    have argumentInProof_399 : w ≠ 0 := fun z => mul_ne_zero u0 ((basicOpenIffIsUnit_2 hQ' _).1 hQ).ne_zero (by
       simpa [z] using congrFun hw i₀)
     have a := h₁ (θ.symm (θ (Q ≫ π 0) - θ (Q ≫ π 1)))
     rw [Equiv.apply_symm_apply] at a
-    refine a.smul.2 ⟨Units.mk0 (w / u) (div_ne_zero finsuppStrictBound u0), funext fun i => ?_⟩
+    refine a.smul.2 ⟨Units.mk0 (w / u) (div_ne_zero argumentInProof_399 u0), funext fun i => ?_⟩
     rw [(appLEIdentity hQ (𝟙 _) hle _).2, Category.comp_id]
     have := congrFun hw i
     simp only [Pi.smul_apply, smul_eq_mul, Units.smul_mk0] at this ⊢

@@ -35,12 +35,12 @@ theorem logLeFinrank_11 :
     Nat.pos_of_ne_zero (by
       rw [Ne, Ideal.absNorm_eq_zero_iff]
       exact fun h => (differentIdeal_ne_bot (A := ℤ) (B := 𝓞 F)) (le_bot_iff.1 (h ▸ Ideal.le_radical)))
-  have differentiableOnEqExp : Real.log (Ideal.absNorm (differentIdeal ℤ (𝓞 F))) = finrank ℚ F * cfInProof F := by
+  have argumentInProof_397 : Real.log (Ideal.absNorm (differentIdeal ℤ (𝓞 F))) = finrank ℚ F * cfInProof F := by
     rw [cfInProof, hDn, Nat.cast_natAbs, Int.cast_abs, mul_div_cancel₀ _ hd.ne']
   unfold idealInProof_15
-  rw [map_mul, Nat.cast_mul, Real.log_mul (by exact_mod_cast hNNRealIdentity.ne') (by exact_mod_cast hIdealEqPosOfNeZero.ne'), differentiableOnEqExp]
+  rw [map_mul, Nat.cast_mul, Real.log_mul (by exact_mod_cast hNNRealIdentity.ne') (by exact_mod_cast hIdealEqPosOfNeZero.ne'), argumentInProof_397]
   have : Real.log (Ideal.absNorm (differentIdeal ℤ (𝓞 F)).radical) ≤ finrank ℚ F * cfInProof F := by
-    rw [← differentiableOnEqExp]
+    rw [← argumentInProof_397]
     exact Real.log_le_log (by exact_mod_cast hIdealEqPosOfNeZero) (by exact_mod_cast hR)
   linarith
 

@@ -64,12 +64,12 @@ theorem localBoxSumDefectLeDist {y y' : ℕ → S.A.M.F} {ρ : ℕ → ℕ}
   have hc := S.hA.nonneg
   have hTendstoFilterIdentity := (UltrafilterFilterAtTopUniformOnData.tendstoFilter (R := R)).eventually_ge_atTop (8 + 2 * S.c₀)
   refine ((R.powBoundInProof_58 _ (.of_forall fun i P => ArithmeticGaussianGeometry.localBoxSumDefectNonneg P (y i) (y' i))
-    ((h.and hTendstoFilterIdentity).mono fun i ⟨⟨xEqZero, closeInProof, hy, hy', h1, hρ, hD, hD'⟩, hJImpl⟩ s => ?_)).and
+    ((h.and hTendstoFilterIdentity).mono fun i ⟨⟨argumentInProof_444, closeInProof, hy, hy', h1, hρ, hD, hD'⟩, hJImpl⟩ s => ?_)).and
     (R.tendstoFilterPrimes.eventually (h.and hTendstoFilterIdentity))).mono
-      fun p ⟨hp, ⟨xEqZero, closeInProof, hy, hy', _, hρ, _⟩, hJImpl⟩ => ⟨hp, ?_⟩
-  · have box := S.hA.box _ _ 1 _ one_pos (by exact_mod_cast h1) xEqZero closeInProof (supportMonomialIff.2 hy)
+      fun p ⟨hp, ⟨argumentInProof_444, closeInProof, hy, hy', _, hρ, _⟩, hJImpl⟩ => ⟨hp, ?_⟩
+  · have box := S.hA.box _ _ 1 _ one_pos (by exact_mod_cast h1) argumentInProof_444 closeInProof (supportMonomialIff.2 hy)
       (supportMonomialIff.2 hy')
-    have := (S.d.summableGtLog_2 one_pos xEqZero closeInProof (supportMonomialIff.2 hy)
+    have := (S.d.summableGtLog_2 one_pos argumentInProof_444 closeInProof (supportMonomialIff.2 hy)
       (supportMonomialIff.2 hy')).sum_le_tsum s fun P _ =>
         mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg P _ _)
     have := mul_le_mul_of_nonneg_left (Real.log_le_self (x := 2 * ρ i / 1) (by positivity))
@@ -78,10 +78,10 @@ theorem localBoxSumDefectLeDist {y y' : ℕ → S.A.M.F} {ρ : ℕ → ℕ}
     simp only [ArakelovDegree.primesLog] at box
     beta_reduce
     simp only [mul_comm (S.A.localBoxSumDefect _ _ _)]
-    linarith [S.d.valueNonneg_4 (xEqZero.box closeInProof), mul_le_mul_of_nonneg_left (pow_le_pow_left₀
+    linarith [S.d.valueNonneg_4 (argumentInProof_444.box closeInProof), mul_le_mul_of_nonneg_left (pow_le_pow_left₀
       (Nat.cast_nonneg _) hρ 2) hc, mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith :
       1 ≤ R.J i) (by norm_num : 2 ≤ 3)) hc, mul_le_mul_of_nonneg_right hJImpl h3]
-  · refine (sq_le_one_iff₀ dist_nonneg).1 ((S.d.distLeLocalBoxSumDefect one_pos xEqZero closeInProof (supportMonomialIff.2 hy)
+  · refine (sq_le_one_iff₀ dist_nonneg).1 ((S.d.distLeLocalBoxSumDefect one_pos argumentInProof_444 closeInProof (supportMonomialIff.2 hy)
       (supportMonomialIff.2 hy') p.2).1.trans ?_)
     have hcol := ArithmeticGaussianGeometry.localBoxSumDefectNonneg p.2 (y p.1) (y' p.1)
     beta_reduce at hp

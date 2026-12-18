@@ -64,11 +64,11 @@ theorem powIdentity_459 {F : Type} [Field F] [Algebra AlgebraicClosureCarrier F]
     {π : AlgebraicClosureCarrier} (hvImpl : ∀ c, v (algebraMap AlgebraicClosureCarrier F c) = s.v c) (hK : CharZeroCondition_2 s v K π) {N : ℕ} (hN : 0 < N)
     (hN1 : s.v (N : AlgebraicClosureCarrier) = 1) {y : F} (hy : y ^ N = 1) :
     ∀ x ∈ (adjoin K {y}).toSubfield, x ≠ 0 → ∃ n : ℤ, v x = s.v π ^ n := by
-  obtain ⟨hK0Membership, hValueNeZero, primrecSuccPolynomial, hdisc⟩ := hK
+  obtain ⟨hK0Membership, argumentInProof_428, primrecSuccPolynomial, hdisc⟩ := hK
   have hvy : v y = 1 := by
     have h : v y ^ N = 1 := by rw [← map_pow, hy, map_one]
     exact (pow_eq_one_iff_of_nonneg zero_le hN.ne').1 h
-  have hr0 : 0 < s.v π := (Valuation.pos_iff _).2 hValueNeZero
+  have hr0 : 0 < s.v π := (Valuation.pos_iff _).2 argumentInProof_428
   have key : ∀ r : K[X], aeval y r ≠ 0 → ∃ n : ℤ, v (aeval y r) = s.v π ^ n := by
     intro r hr
     have hf : aeval y (X ^ N - 1 : F[X]) = 0 := by simp [hy]

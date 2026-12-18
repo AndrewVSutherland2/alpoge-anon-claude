@@ -39,7 +39,7 @@ theorem hCompComputableGt (placeInProof_32 : CharZeroInjectiveCondition_2)
     (hRootInProof_15 : ZerosPeriodicFromOfSteps) (dualInProof_77 : LastRecSeqCondition) (hRootInProof_6 : SkolemZerosPeriodicSkolemPeriod)
     (frameInProof_98 : SkolemZerosPeriodicSkolemBound) (hComp : ComputableSkolemPeriodCondition) : ComputableSkolemBoundOfSteps := by
   rintro ⟨A, hasCompactSupportInProof_5, hA⟩ ⟨C, hCc, hC⟩
-  exact ⟨skolemPeriodInProof (fun n e d => A (n, e, d)) (fun n d => C (n, d)),
+  exact ⟨skolemBoundWithConstants (fun n e d => A (n, e, d)) (fun n d => C (n, d)),
     (hComp (fun n e d => A (n, e, d)) (fun n d => C (n, d))
       (computableGt_165 hasCompactSupportInProof_5) (computableGt_177 hCc)).2.2,
     hRootInProof placeInProof_32 hRootInProof_13 cardFinset_3 hRoot hRootInProof_17 hMulDistinct_3 hRootInProof_14 hRootInProof_5 hRootInProof_3

@@ -101,7 +101,7 @@ private lemma normFinrankBound (χ : 𝓞 𝔽 → ℝ) (c C : ℝ) (hc : 0 ≤ 
   have hN : 1 ≤ N := normBoundInProof_11 ha
   set M := minkowskiBoundToReal 𝔽
   have hM : 1 ≤ M := oneBound_144
-  have differentiableOnEqExp : normFinrank a = Real.log N / d := by
+  have argumentInProof_397 : normFinrank a = Real.log N / d := by
     rw [normFinrank, logIdentity_20 hN]
   set K : ℝ := c * Real.log M / d + C
   have key : ∀ k : ℕ, (k : ℝ) * (χ a - c * (Real.log N / d)) ≤ K := by
@@ -129,7 +129,7 @@ private lemma normFinrankBound (χ : 𝓞 𝔽 → ℝ) (c C : ℝ) (hc : 0 ≤ 
     have : c * ((Real.log M + k * Real.log N) / d) = c * Real.log M / d + k * (c * (Real.log N / d)) := by
       field_simp
     nlinarith
-  rw [differentiableOnEqExp]
+  rw [argumentInProof_397]
   by_contra hlt
   push Not at hlt
   set ε := χ a - c * (Real.log N / d)

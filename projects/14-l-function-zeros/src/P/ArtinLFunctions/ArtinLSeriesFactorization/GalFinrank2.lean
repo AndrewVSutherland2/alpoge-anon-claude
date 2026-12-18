@@ -243,12 +243,12 @@ theorem galFinrank [IsGalois F E] (v : HeightOneSpectrum (𝓞 F)) (j : ℕ) (hj
     have hg0 : (v.asIdeal.primesOver (𝓞 E)).ncard ≠ 0 := fun h => hd0Impl (by rw [← hIdealIdentity_16, h, zero_mul])
     have he0 : v.asIdeal.ramificationIdxIn (𝓞 E) ≠ 0 := fun h =>
       hd0Impl (by rw [← hIdealIdentity_16, h, zero_mul, mul_zero])
-    have rEqZero : v.asIdeal.inertiaDegIn (𝓞 E) ≠ 0 := fun h =>
+    have argumentInProof_438 : v.asIdeal.inertiaDegIn (𝓞 E) ≠ 0 := fun h =>
       hd0Impl (by rw [← hIdealIdentity_16, h, mul_zero, mul_zero])
     have ht0Impl : t ≠ 0 := by
       rintro rfl
       simp at hj
-    rw [Nat.mul_div_cancel_left t (Nat.pos_of_ne_zero rEqZero)]
+    rw [Nat.mul_div_cancel_left t (Nat.pos_of_ne_zero argumentInProof_438)]
     push_cast
     field_simp
   · simp

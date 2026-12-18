@@ -13,7 +13,7 @@ theorem existsSubalgebraSingle (l1 : SiegelModularVarieties.ComplexStructureFact
   obtain ⟨y, m, π, t⟩ := arithmeticActionSubring.existsRangeInclusion l1 logLeMul pt on h
   have : mulIdentity (sAImpl s) k 0 := ⟨l⟩
   obtain ⟨T, t0, t1, t2, t3Impl, univPiFinset⟩ : ∃ T, IsLarge T ∧ (k + k) * (k + k) ≤ T ∧ 2 * (k + k) ^ 4 ≤ T ∧ k + k ≤ T ∧ A 65 T ≤ A 74 R :=
-    ⟨(sAImpl s).mvPolynomialInProof_3 9, (sAImpl s).factorialBoundIdentity 9, subgroupEquivEval (sAImpl s) _ 9, subgroupEquivEval (sAImpl s) _ 9, subgroupEquivEval (sAImpl s) _ 9, (Function.iterate_add_apply (ack 6) 65 9 R).ge⟩
+    ⟨(sAImpl s).mvPolynomialInProof_3 9, (sAImpl s).factorialBoundIdentity 9, le_seq_of_le (sAImpl s) _ 9, le_seq_of_le (sAImpl s) _ 9, le_seq_of_le (sAImpl s) _ 9, (Function.iterate_add_apply (ack 6) 65 9 R).ge⟩
   have c : ∀ {x : ℤ} {Z : ℕ}, x.natAbs ≤ Z → |x| ≤ Z := fun h => (Int.natCast_natAbs _).ge.trans (Int.ofNat_le.2 h)
   obtain ⟨z, o, a⟩ := SiegelSetBounds.OfNatLeMemConnectedComponentInTheory.existsForAllDataSubmodule ⟨n, L, y, m⟩ t0 ⟨n1.trans t1, fun i j l => c ((c1 i j l).trans t2)⟩
   replace a := subringMonoMatrix a univPiFinset

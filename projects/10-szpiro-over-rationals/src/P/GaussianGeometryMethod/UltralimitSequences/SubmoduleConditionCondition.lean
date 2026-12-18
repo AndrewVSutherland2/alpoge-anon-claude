@@ -6,23 +6,23 @@ namespace Arithmetic.E.UnivFilterCondition
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.E.InlCondition
 
 def SubmoduleSubgroupEquivCondition_4 : Prop :=
-  ∀ {Γ : Type} (E : MixedSampleSpace → Γ) (I K K' : Finset MixedAlphabetIndex) (g : subgroupEquiv), Disjoint I (K ∪ K') → Disjoint K' K →
+  ∀ {Γ : Type} (E : MixedSampleSpace → Γ) (I K K' : Finset MixedAlphabetIndex) (g : mixedRenamingGroup), Disjoint I (K ∪ K') → Disjoint K' K →
     DependsOn E ((I ∪ K : Finset MixedAlphabetIndex) : Set MixedAlphabetIndex) → ResidueGeometry.EquivPermCondition g K K' → Indep E (ResidueGeometry.submoduleSize I) →
     Indep (moveVar g E) E ∧ Indep (ResidueGeometry.pairVariables (moveVar g E) E) (ResidueGeometry.submoduleSize I)
 
 def MetricSpaceMulActionCondition : Prop :=
-  ∀ {X : Type} [MetricSpace X] [MulAction subgroupEquiv X] [IsIsometricSMul subgroupEquiv X] {Γ : Type} (E : MixedSampleSpace → Γ) (w : X) (g g' : subgroupEquiv),
-    (∀ h : subgroupEquiv, moveVar h E = E → h • w = w) → Indep (moveVar g E) E → Indep (moveVar g' E) E → dist w (g • w) = dist w (g' • w)
+  ∀ {X : Type} [MetricSpace X] [MulAction mixedRenamingGroup X] [IsIsometricSMul mixedRenamingGroup X] {Γ : Type} (E : MixedSampleSpace → Γ) (w : X) (g g' : mixedRenamingGroup),
+    (∀ h : mixedRenamingGroup, moveVar h E = E → h • w = w) → Indep (moveVar g E) E → Indep (moveVar g' E) E → dist w (g • w) = dist w (g' • w)
 
 def SubgroupEquivDisjointCondition : Prop :=
-  ∀ {A : ArithmeticGaussianGeometry} (y : A.M.F), A.IsFiniteStepGenerated y → ∀ N : Finset MixedAlphabetIndex, ∃ (g : subgroupEquiv) (N' : Finset MixedAlphabetIndex), Disjoint N N' ∧
+  ∀ {A : ArithmeticGaussianGeometry} (y : A.M.F), A.IsFiniteStepGenerated y → ∀ N : Finset MixedAlphabetIndex, ∃ (g : mixedRenamingGroup) (N' : Finset MixedAlphabetIndex), Disjoint N N' ∧
     dist y (g • y) ^ 2 = 2 * radius y.shiftByNegFirstMoment ^ 2 ∧
     ∀ {Γ : Type} (E : MixedSampleSpace → Γ), DependsOn E (N : Set MixedAlphabetIndex) → DependsOn (moveVar g E) (N' : Set MixedAlphabetIndex)
 
 def SubgroupEquivCardCondition : Prop :=
   ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (S : PrimesPminLogPminData d n) (I : Finset MixedAlphabetIndex) (y : A.M.F) (e m : ℝ),
     S.SubmoduleCondition y → SubmoduleFinrankBoundCondition_2 S I y e m → 0 ≤ e → m + 2 * S.lamBinEntropy_2 < S.W.card →
-    ∃ g : subgroupEquiv, DisjointRenamingCondition I g ∧ radius (y ⊞₂ g • y).shiftByNegFirstMoment ≤ Real.sqrt 2 * radius y.shiftByNegFirstMoment + (4 * e + S.algebraicIndependentEqZero) ∧
+    ∃ g : mixedRenamingGroup, DisjointRenamingCondition I g ∧ radius (y ⊞₂ g • y).shiftByNegFirstMoment ≤ Real.sqrt 2 * radius y.shiftByNegFirstMoment + (4 * e + S.algebraicIndependentEqZero) ∧
       SubmoduleFinrankBoundCondition_2 S I (y ⊞₂ g • y) (2 * e + S.algebraicIndependentEqZero) (m + S.lamBinEntropy_2)
 
 def SubgroupEquivCondition : Prop :=
@@ -43,7 +43,7 @@ def NeZeroSubmoduleCondition_3 : Prop :=
 
 def SubmoduleSubgroupEquivCondition_7 : Prop :=
   ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (S : PrimesPminLogPminData d n) {σ : Type} [Fintype σ] [DecidableEq σ] (I : Finset MixedAlphabetIndex) (F : σ → submoduleInProof_16)
-    (g : subgroupEquiv) (y : A.M.F) (e p m m' : ℝ), NatDegreeBoundedDegreeCondition_2 S F y e p m → LeadInlCarrier S I F g p m' → SubmoduleFinrankBoundCondition_2 S I (g⁻¹ • y) e (m + m')
+    (g : mixedRenamingGroup) (y : A.M.F) (e p m m' : ℝ), NatDegreeBoundedDegreeCondition_2 S F y e p m → LeadInlCarrier S I F g p m' → SubmoduleFinrankBoundCondition_2 S I (g⁻¹ • y) e (m + m')
 
 def SubmodulePrimesCondition_5 : Prop :=
   ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (S : PrimesPminLogPminData d n) {σ : Type} [Fintype σ] [DecidableEq σ] {τ : Type} [Fintype τ] [DecidableEq τ]

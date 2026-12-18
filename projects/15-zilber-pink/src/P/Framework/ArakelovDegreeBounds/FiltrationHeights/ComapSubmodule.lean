@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.PowLeAdd
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GraphMatrix
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubBound
 import P.Framework.SubmoduleSystems.L2Filtrations.AEqTop
 
@@ -112,10 +112,10 @@ theorem comapSubmodule (t : Matrix ι κ ℤ) (h : SubResPrimesWordData d S X ε
       (β + logInProof (Fintype.card κ + Fintype.card ι) (Fintype.card ι) N +
         logInProof (Fintype.card κ + Fintype.card ι) (Fintype.card κ) 1) := by
   classical
-  have h2 := ((h.subGtRes κ).cardEqLinearMap (RedDisjointEmptyLeftTheory.evalDistinctElim t) hN (by
+  have h2 := ((h.subGtRes κ).cardEqLinearMap (RedDisjointEmptyLeftTheory.graphMatrix t) hN (by
     rintro k (i | j)
-    · simpa [RedDisjointEmptyLeftTheory.evalDistinctElim] using ht k i
-    · simp [RedDisjointEmptyLeftTheory.evalDistinctElim, Matrix.one_apply]
+    · simpa [RedDisjointEmptyLeftTheory.graphMatrix] using ht k i
+    · simp [RedDisjointEmptyLeftTheory.graphMatrix, Matrix.one_apply]
       split_ifs <;> simp [hN, zero_le_one.trans hN])).evalDistinct (fromCols (1 : Matrix κ κ ℤ) 0) le_rfl (by
     rintro k (j | j) <;> simp [Matrix.one_apply]
     split_ifs <;> simp)

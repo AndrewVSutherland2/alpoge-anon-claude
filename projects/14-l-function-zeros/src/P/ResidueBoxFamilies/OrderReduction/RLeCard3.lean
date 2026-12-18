@@ -29,12 +29,12 @@ private theorem matrixEqOfApply_5 {f : ℝ≥0 → ℝ≥0} (hf : f 0 = 0) (P : 
 
 private theorem matrixInProof_564 {f : ℝ≥0 → ℝ≥0} (hf : MonotoneCondition_7 f) {P : MatrixInProof} {m : ℕ} {k₀ k₁ : ℤ}
     (hP : P.SubringLamCondition m k₀ k₁) : (matrixInProof_652 f P).SubringLamCondition m k₀ k₁ := by
-  obtain ⟨rEqZero, hfm, hf1⟩ := hf
+  obtain ⟨argumentInProof_438, hfm, hf1⟩ := hf
   obtain ⟨ha, hl, hz, hs⟩ := hP
   refine ⟨fun k => hfm.comp_antitone (ha k), fun j k => hf1 _ (hl j k), fun j k hj => ?_,
     fun j k hNeInProof => hs j k fun h0 => hNeInProof ?_⟩
-  · simp [matrixInProof_652, hz j k hj, rEqZero]
-  · simp [matrixInProof_652, h0, rEqZero]
+  · simp [matrixInProof_652, hz j k hj, argumentInProof_438]
+  · simp [matrixInProof_652, h0, argumentInProof_438]
 
 private theorem monotoneConditionGtMin (θ : ℝ≥0) : MonotoneCondition_7 fun x => min x θ :=
   ⟨by simp, fun _ _ h => min_le_min_right θ h, fun x hx => (min_le_left x θ).trans hx⟩

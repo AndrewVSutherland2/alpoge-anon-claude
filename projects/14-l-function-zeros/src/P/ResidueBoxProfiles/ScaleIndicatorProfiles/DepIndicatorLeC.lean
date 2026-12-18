@@ -138,7 +138,7 @@ theorem depIndicatorLeSqrt (L : PolynomialAPosMeasurableCondition p n) {B : Set 
       linarith
     have hc0 : (0 : ℝ) ≤ L.c j μ := NNReal.coe_nonneg _
     have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg _
-    have existsDenCast : ∀ i : Fin (r + 1), (depIndicator r L.a L.c L.polynomialInProof_4 B e i j μ : ℝ) = A + g * matrixZMod r i := by
+    have argumentInProof_398 : ∀ i : Fin (r + 1), (depIndicator r L.a L.c L.polynomialInProof_4 B e i j μ : ℝ) = A + g * matrixZMod r i := by
       intro i
       simp only [depIndicator, Set.indicator_of_mem hUnitsIdentity_2, if_pos hj]
       rw [Real.coe_toNNReal]
@@ -180,7 +180,7 @@ theorem depIndicatorLeSqrt (L : PolynomialAPosMeasurableCondition p n) {B : Set 
       push_cast
       ring
     rw [iccIdentity_9]
-    simp only [hEquivPerm, existsDenCast]
+    simp only [hEquivPerm, argumentInProof_398]
     have hδ : (δ : ℝ) * ∑ i : Fin (r + 1), 2 * matrixZMod r i * ((A + g * matrixZMod r i) * μ) =
         (2 * δ * μ) * ∑ i : Fin (r + 1), matrixZMod r i * (A + g * matrixZMod r i) := by
       rw [Finset.mul_sum, Finset.mul_sum]

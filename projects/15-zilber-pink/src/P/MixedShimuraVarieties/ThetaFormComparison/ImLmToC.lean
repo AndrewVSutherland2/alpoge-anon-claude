@@ -18,8 +18,8 @@ theorem logBoundEqOne {G : ℕ} (β : submoduleAddSubmonoid G) : derivationInPro
 theorem hmqImpl {L : LieLattice n} {G : FlipCondition n ℚ} : MvPolynomialIsHomogeneousCondition L G ↔ MvPolynomialIsHomogeneousCondition L (mvPolynomialInProof_5 ℝ G) :=
   ⟨fun h x => mEqN fun φ => by rw [algebraMapEqMul_2, algebraMapEqMul_3, S.matrixIdentityMapNegEq, S.matrixIdentityMapNegEq, castHomIdentity_2, h], fun h x => aEqB_29 (R := ℝ) (by
     rw [mvPolynomialIdentity_15, mvPolynomialIdentity_15, show mvPolynomialInProof_5 ℝ (ad L ℚ x) = _ from algebraMapIdentity_2 (Rat.castHom ℝ) x, show mvPolynomialInProof_5 ℝ (ad L ℚ _) = _ from algebraMapIdentity_2 (Rat.castHom ℝ) _, h,
-      show (Rat.castHom ℝ ∘ x) = ofRealIdentity_3 ℝ x from rfl, mvPolynomialIdentity_34]; rfl)⟩
-theorem charZeroSubEqZero {E : Dt} {δ : memPts E.n} (h : PureShimura.ArithmeticActionCondition_2 E.L E.y₀ δ) : MvPolynomialIsHomogeneousCondition E.L (algebraMapIffMul δ) := idealIdentityIdentity_3 h
+      show (Rat.castHom ℝ ∘ x) = cast ℝ x from rfl, mvPolynomialIdentity_34]; rfl)⟩
+theorem charZeroSubEqZero {E : Dt} {δ : memPts E.n} (h : PureShimura.IsAut E.L E.y₀ δ) : MvPolynomialIsHomogeneousCondition E.L (algebraMapIffMul δ) := idealIdentityIdentity_3 h
 theorem charZeroSubEqZeroMem {R : Type} [Field R] [CharZero R] {s : MatrixMvPolynomialCondition n R} (h : s ∈ G D R 2) (φ : R →ₗ[ℚ] ℚ) : φ ∘ s ∈ G D ℚ 2 := by
   rw [← (mulEqE h).2.2, ← mvPolynomialEqBinaryPolynomial, castHomIdentity_2]; exact prodEqMul _
 theorem xEqY_38 {R a : Type} [Field R] [CharZero R] {x y : a → R} (h : ∀ φ : R →ₗ[ℚ] ℚ, φ ∘ x = φ ∘ y) : x = y :=
@@ -86,9 +86,9 @@ theorem cjImpl {γ₀ : matrixSymplecticGroup g ℚ} (s : γ₀ ∈ symplecticGr
       (S + bkImpl b (γ₀ * v) - (2 : ℚ)⁻¹ • bkImpl b (γ₀ * A * γ₀⁻¹ * b) + (2 * t) • c) * mulMembership γ₀ b c :=
   (((a.l.extInProof_10 g r).1 ℚ).2.2 γ₀ s b c).2.2 t A v S h
 section
-variable {e} {β : submoduleAddSubmonoid (g + r)} {δ : memPts B.D.n} (p : baseVarInProof β) (q : PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ)
+variable {e} {β : submoduleAddSubmonoid (g + r)} {δ : memPts B.D.n} (p : baseVarInProof β) (q : PureShimura.IsAut B.D.L B.D.y₀ δ)
 include p
-theorem arithmeticActionEqMvPolynomial {T} (m : T ∈ OptimalSubvarieties.detEqUniv g r) : SiegelModularVarieties.arithmeticActionImpl β.1 T ∈ OptimalSubvarieties.detEqUniv g r ∧ OptimalSubvarieties.grImpl (SiegelModularVarieties.arithmeticActionImpl β.1 T) * mvPolynomialInProof_5 ℂ (derivationInProof β.1) = mvPolynomialInProof_5 ℂ (derivationInProof β.1) * OptimalSubvarieties.grImpl T := by
+theorem arithmeticActionEqMvPolynomial {T} (m : T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r) : SiegelModularVarieties.arithmeticActionImpl β.1 T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r ∧ OptimalSubvarieties.grImpl (SiegelModularVarieties.arithmeticActionImpl β.1 T) * mvPolynomialInProof_5 ℂ (derivationInProof β.1) = mvPolynomialInProof_5 ℂ (derivationInProof β.1) * OptimalSubvarieties.grImpl T := by
   obtain ⟨u, v, -⟩ := (a.l.extInProof_9 g r T m).2.2.2 _ ((a.l.extInProof_10 g r).2.2.1 β p).1
   rw [(a.G.f.coeffX _).1, v, mul_assoc, show (OptimalSubvarieties.toC _)⁻¹ * mvPolynomialInProof_5 ℂ (derivationInProof β.1) = 1 from nonsing_inv_mul _
     (isUnit_det_of_right_inverse (B := mvPolynomialInProof_5 ℂ (derivationInProof β⁻¹.1)) ((mvPolynomialIdentity_15 _ _).symm.trans (by rw [(logBoundEqOne β).1, mvPolynomialEqOne]))), mul_one]
@@ -102,8 +102,8 @@ theorem ValuationSubmonoidCondition.matrixEqExp {γ} (h : ValuationSubmonoidCond
   · rw [← mulVec_smul, mulVec_mulVec, ← mvPolynomialIdentity_15, h.1, mvPolynomialIdentity_15, ← mulVec_mulVec, ← u, arithmeticAction, comapIdentityEqOfReal, ← mvPolynomialEqCast, ← mapMatrixEqMvPolynomial ofRealHom]; rfl
   · rw [← mul_one (OptimalSubvarieties.grImpl _), ← mul_one (ex _ _ _), ← mvPolynomialEqOne, ← (logBoundEqOne β).1, mvPolynomialIdentity_15, ← mul_assoc, ← mul_assoc, z, v, ← mulVec_smul]
     exact congrArg (· * _) (mEqN fun φ => by rw [algebraMapEqMul_2, algebraMapEqMul_3, piEqSumUnivMapSumEq, piEqSumUnivMapSumEq, castHomIdentity_2, h.2])
-theorem ValuationSubmonoidCondition.subgroupEquiv_2 {γ : memPts n} (h : ValuationSubmonoidCondition e (derivationInProof β.1) (algebraMapIffMul δ) (algebraMapIffMul γ)) (p' : baseVarInProof β⁻¹) (q' : PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ⁻¹) :
-    ArithmeticActionCondition_2 D μ₀ (γ.1.map Int.cast) := by
+theorem ValuationSubmonoidCondition.subgroupEquiv_2 {γ : memPts n} (h : ValuationSubmonoidCondition e (derivationInProof β.1) (algebraMapIffMul δ) (algebraMapIffMul γ)) (p' : baseVarInProof β⁻¹) (q' : PureShimura.IsAut B.D.L B.D.y₀ δ⁻¹) :
+    IsAut D μ₀ (γ.1.map Int.cast) := by
   rw [← mvPolynomialEqCast]
   refine ⟨(isUnit_det_of_right_inverse (B := mvPolynomialInProof_5 ℝ (algebraMapIffMul γ⁻¹)) (by rw [← mvPolynomialIdentity_15, (invEqRightInvMemPtsEq γ).1, mvPolynomialEqOne])).ne_zero,
     hmqImpl.1 (h.mvPolynomialIsHomogeneous_2 (logBoundEqOne β).1 (charZeroSubEqZero q)), fun s m => xEqY_38 fun φ => ?_, ?_⟩
@@ -147,7 +147,7 @@ theorem mvPolynomialEqMul : ∃ φ : ℂ →ₗ[ℚ] ℚ, ∀ μ ∈ hermitianDo
   · rw [subgroupEquivIdentity, mulVec_neg, subringInProof_25, hx, ← castHomIdentity_2, mul_smul, mulVec_smul, ← (vMembership_4 e m).2.1]
     exact funext fun i => by simp [comapIdentity]
 include e in
-theorem addIdentity_295 (h₀ : μ₀ ∈ pts D) {s} (h : s ∈ G D ℂ 2) : (1 + ad D.L ℂ s) *ᵥ μ = μ + s := by
+theorem addIdentity_295 (h₀ : μ₀ ∈ periodPoints D) {s} (h : s ∈ G D ℂ 2) : (1 + ad D.L ℂ s) *ᵥ μ = μ + s := by
   rw [add_mulVec, one_mulVec, mulVecDotProductEq, mulIdentity_77 (idealSpanBinaryPolynomial h₀) μ h]
   by_cases o : r = 0
   · subst o

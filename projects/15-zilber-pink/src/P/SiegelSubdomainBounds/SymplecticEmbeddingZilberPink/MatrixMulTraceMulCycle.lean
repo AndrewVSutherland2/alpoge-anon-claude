@@ -5,7 +5,7 @@ noncomputable section
 namespace SymplecticEmbeddingZilberPink.SmulOfPreconnectedSpaceTheory
 open Matrix SubdomainZilberPink SymplecticEmbeddingZilberPink.B
 open SiegelModularVarieties (Pt matrixSymplecticGroup pNeEval ofRealIdentity submoduleInProof_2 SubringIsHomogeneousOneData ComplexStructureFacts ModelSequenceOfBlowupsCondition)
-open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain)
+open PureShimura (LieLattice ad killingMatrix periodPoints hermitianDomain)
 
 lemma coneImpl {X V : Type} [TopologicalSpace X] [NormedAddCommGroup V] [NormedSpace ℝ V] [ProperSpace V]
     {E : Set (X × V)} (cl : IsClosed E) (smImpl : ∀ x v (s : ℝ), (x, v) ∈ E → (x, s • v) ∈ E) {x₀ : X}
@@ -164,16 +164,16 @@ lemma evalNeZero_6 {Y : matrixSymplecticGroup g ℝ} (h1 : Y * Y = -1) (h : (-(J
     eq_sub_of_add_eq a, sub_mul, neg_mul, one_mul, mul_nonsing_inv_cancel_right _ _ u]
   congr 1; abel
 
-lemma aMemSubmodule_10 (h : J₀ ∈ pts L) (φ : (Fin n → ℝ) →ₗ[ℝ] ℝ) (e : ∀ x y, φ (ad L ℝ x *ᵥ y) = 0) (u : Fin n → ℝ) :
+lemma aMemSubmodule_10 (h : J₀ ∈ periodPoints L) (φ : (Fin n → ℝ) →ₗ[ℝ] ℝ) (e : ∀ x y, φ (ad L ℝ x *ᵥ y) = 0) (u : Fin n → ℝ) :
     φ u = 0 := by
-  obtain ⟨v, hvImpl⟩ : ∃ v, ∀ u, φ u = u ⬝ᵥ isKillingDistinct L ℝ *ᵥ v := ⟨(isKillingDistinct L ℝ)⁻¹ *ᵥ fun i => φ (Pi.single i 1), fun u => by
+  obtain ⟨v, hvImpl⟩ : ∃ v, ∀ u, φ u = u ⬝ᵥ killingMatrix L ℝ *ᵥ v := ⟨(killingMatrix L ℝ)⁻¹ *ᵥ fun i => φ (Pi.single i 1), fun u => by
     rw [mulVec_mulVec, mul_nonsing_inv _ (detNeZero h).isUnit, one_mulVec]
     conv_lhs => rw [pi_eq_sum_univ' u, map_sum]
     exact Finset.sum_congr rfl fun i _ => map_smul _ _ _⟩
   have : v = 0 := xEqZero_2 h (mvPolynomialIdentity_4 fun w y => congrArg _ (by
     rw [mulVecDotProductEq, zero_mulVec, neg_eq_zero]
     refine eq_zero_of_mulVec_eq_zero (detNeZero (R := ℝ) h) (dotProduct_self_eq_zero.1 ?_)
-    generalize hx : isKillingDistinct L ℝ *ᵥ ad L ℝ y *ᵥ v = x
+    generalize hx : killingMatrix L ℝ *ᵥ ad L ℝ y *ᵥ v = x
     conv_lhs => rw [dotProduct_comm]; congr; rfl; rw [← hx]
     have := e x y
     rw [hvImpl, traceIdentity, mulIdentity_3, sub_mul, trace_sub, trace_mul_cycle (ad L ℝ y), trace_mul_cycle (ad L ℝ v)] at this

@@ -45,13 +45,13 @@ private lemma powDivisibility_7 [Finite F] (V : WeierstrassCurve F) (h2 : (2 : F
       have hWeierstrassCurve_2 : (216 : F) ≠ 0 := by
         rw [show (216 : F) = 12 * 2 * 3 * 3 by norm_num]
         exact mul_ne_zero (mul_ne_zero (mul_ne_zero h12 h2) h3) h3
-      have hValueNeZero_19 : -V.b₂ ^ 3 + 36 * V.b₂ * V.b₄ - 216 * V.b₆ = 0 := by
+      have argumentInProof_432 : -V.b₂ ^ 3 + 36 * V.b₂ * V.b₄ - 216 * V.b₆ = 0 := by
         have h := V.c_relation
         rw [hΔ, show V.c₄ = V.b₂ ^ 2 - 24 * V.b₄ from rfl, hc] at h
         exact pow_eq_zero_iff two_ne_zero |>.mp (show V.c₆ ^ 2 = 0 by linear_combination h)
       obtain ⟨x, hx⟩ : ∃ x : F, 12 * x = -V.b₂ := ⟨-V.b₂ / 12, mul_div_cancel₀ _ h12⟩
       refine ⟨x, (mul_eq_zero.mp ?_).resolve_left hWeierstrassCurve_2, (mul_eq_zero.mp ?_).resolve_left h12⟩
-      · linear_combination (72 * x ^ 2 + 12 * V.b₂ * x - V.b₂ ^ 2 + 36 * V.b₄) * hx - hValueNeZero_19
+      · linear_combination (72 * x ^ 2 + 12 * V.b₂ * x - V.b₂ ^ 2 + 36 * V.b₄) * hx - argumentInProof_432
       · linear_combination (12 * x + V.b₂) * hx - hc
   · obtain ⟨x, hx⟩ : ∃ x : F, x * (V.b₂ ^ 2 - 24 * V.b₄) = 18 * V.b₆ - V.b₂ * V.b₄ :=
       ⟨_, div_mul_cancel₀ _ hc⟩

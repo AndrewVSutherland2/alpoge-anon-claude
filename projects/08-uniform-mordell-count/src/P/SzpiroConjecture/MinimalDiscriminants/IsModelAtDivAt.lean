@@ -77,14 +77,14 @@ private lemma vAddNonneg_3 : 0 ≤ vAdd v (1728 : F) ∧ vAdd v (1728 : F) ≤ 6
 private lemma flatLeCard (W : WeierstrassCurve F) (hΔ : W.Δ ≠ 0) :
     ∃ n : ℕ, ∃ W', IsModelAt v W W' ∧ ¬ DivAt v W'.Δ (n + 1) := by
   obtain ⟨π, hπ⟩ := v.valuation_exists_uniformizer F
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     intro h
     rw [h, map_zero] at hπ
     exact WithZero.exp_ne_zero hπ.symm
   have primrecSuccPolynomial : vAdd v π = 1 := by simp [vAdd, hπ]
   set N : ℕ := (vAdd v W.a₁).natAbs + (vAdd v W.a₂).natAbs + (vAdd v W.a₃).natAbs +
     (vAdd v W.a₄).natAbs + (vAdd v W.a₆).natAbs with hN
-  have hc : π ^ N ≠ 0 := pow_ne_zero _ hValueNeZero
+  have hc : π ^ N ≠ 0 := pow_ne_zero _ argumentInProof_428
   have key : ∀ (k : ℕ) (y : F), 1 ≤ k → -(N : ℤ) ≤ vAdd v y → DivAt v ((π ^ N) ^ k * y) 0 := by
     intro k y hk hy
     by_cases hy0 : y = 0
@@ -108,20 +108,20 @@ private lemma flatLeCard (W : WeierstrassCurve F) (hΔ : W.Δ ≠ 0) :
       simpa [WeierstrassCurve.variableChange_a₄, hCuImpl, C] using this
     · have := key 6 W.a₆ (by norm_num) (by omega)
       simpa [WeierstrassCurve.variableChange_a₆, hCuImpl, C] using this
-  · have hValueNeZero_15 : (C • W).Δ ≠ 0 := by
+  · have argumentInProof_429 : (C • W).Δ ≠ 0 := by
       rw [WeierstrassCurve.variableChange_Δ]
       exact mul_ne_zero (pow_ne_zero _ (Units.ne_zero _)) hΔ
-    rw [divAtIffVAdd v hValueNeZero_15]
+    rw [divAtIffVAdd v argumentInProof_429]
     omega
 
 private lemma vAddEqMinDiscOrd {W W' : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (hc₄ : W.c₄ ≠ 0)
-    (hValueNeZero_19 : W.c₆ ≠ 0) (hW' : IsModelAt v W W') (hminImpl : ¬ DivAt v W'.Δ (minDiscOrd v W + 1)) :
+    (argumentInProof_432 : W.c₆ ≠ 0) (hW' : IsModelAt v W W') (hminImpl : ¬ DivAt v W'.Δ (minDiscOrd v W + 1)) :
     vAdd v W.Δ = minDiscOrd v W + 12 * vAddMinDiscOrd v W ∧
       vAdd v W'.c₄ = vAdd_2 v W ∧ vAdd v W'.c₆ = vAdd_3 v W ∧
       0 ≤ vAdd_2 v W ∧ 0 ≤ vAdd_3 v W := by
   obtain ⟨⟨C, rfl⟩, hint⟩ := hW'
   have hu : ((C.u⁻¹ : Fˣ) : F) ≠ 0 := Units.ne_zero _
-  have hValueNeZero_15 : (C • W).Δ ≠ 0 := by
+  have argumentInProof_429 : (C • W).Δ ≠ 0 := by
     rw [WeierstrassCurve.variableChange_Δ]
     exact mul_ne_zero (pow_ne_zero _ hu) hΔ
   have hMaxIdentity_2 : (C • W).c₄ ≠ 0 := by
@@ -129,20 +129,20 @@ private lemma vAddEqMinDiscOrd {W W' : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (h
     exact mul_ne_zero (pow_ne_zero _ hu) hc₄
   have hValuationEqBy_8 : (C • W).c₆ ≠ 0 := by
     rw [WeierstrassCurve.variableChange_c₆]
-    exact mul_ne_zero (pow_ne_zero _ hu) hValueNeZero_19
+    exact mul_ne_zero (pow_ne_zero _ hu) argumentInProof_432
   obtain ⟨i₄, i₆, hDivAt⟩ := divAt v hint
   have hVariableChangeA := vAddNonneg_2 v hMaxIdentity_2 i₄
   have hVariableChangeA_3 := vAddNonneg_2 v hValuationEqBy_8 i₆
-  have hVariableChangeA_2 := vAddNonneg_2 v hValueNeZero_15 hDivAt
+  have hVariableChangeA_2 := vAddNonneg_2 v argumentInProof_429 hDivAt
   have hle : vAdd v (C • W).Δ ≤ minDiscOrd v W := by
-    rw [divAtIffVAdd v hValueNeZero_15] at hminImpl
+    rw [divAtIffVAdd v argumentInProof_429] at hminImpl
     push_cast at hminImpl
     omega
   have hgeImpl : (minDiscOrd v W : ℤ) ≤ vAdd v (C • W).Δ := by
     have hmem : (vAdd v (C • W).Δ).toNat ∈
         {n : ℕ | ∃ W', IsModelAt v W W' ∧ ¬ DivAt v W'.Δ (n + 1)} := by
       refine ⟨C • W, ⟨⟨C, rfl⟩, hint⟩, ?_⟩
-      rw [divAtIffVAdd v hValueNeZero_15]
+      rw [divAtIffVAdd v argumentInProof_429]
       omega
     have := Nat.sInf_le hmem
     rw [← minDiscOrd] at this
@@ -152,7 +152,7 @@ private lemma vAddEqMinDiscOrd {W W' : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (h
   have e₆ := congrArg (vAdd v) (WeierstrassCurve.variableChange_c₆ W C)
   rw [vAddIdentity_2 v (pow_ne_zero _ hu) hΔ, vAddIdentity_3] at hEvalEqAeval
   rw [vAddIdentity_2 v (pow_ne_zero _ hu) hc₄, vAddIdentity_3] at e₄
-  rw [vAddIdentity_2 v (pow_ne_zero _ hu) hValueNeZero_19, vAddIdentity_3] at e₆
+  rw [vAddIdentity_2 v (pow_ne_zero _ hu) argumentInProof_432, vAddIdentity_3] at e₆
   push_cast at hEvalEqAeval e₄ e₆
   have hs : vAddMinDiscOrd v W = -vAdd v ((C.u : F))⁻¹ := by
     unfold vAddMinDiscOrd
@@ -163,10 +163,10 @@ private lemma vAddEqMinDiscOrd {W W' : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (h
 end Local
 
 theorem isModelAtDivAt : CorollariesCondition_21 := by
-  intro evalEqNatDegree F _ _ v W hΔ hc₄ hValueNeZero_19
+  intro evalEqNatDegree F _ _ v W hΔ hc₄ argumentInProof_432
   obtain ⟨W₀, monicInProof_36, hminImpl⟩ : ∃ W', IsModelAt v W W' ∧ ¬ DivAt v W'.Δ (minDiscOrd v W + 1) :=
     Nat.sInf_mem (flatLeCard v W hΔ)
-  obtain ⟨hshift, ha, hb, ha0, hb0Impl⟩ := vAddEqMinDiscOrd v hΔ hc₄ hValueNeZero_19 monicInProof_36 hminImpl
+  obtain ⟨hshift, ha, hb, ha0, hb0Impl⟩ := vAddEqMinDiscOrd v hΔ hc₄ argumentInProof_432 monicInProof_36 hminImpl
   have h6Impl : (6 : F) ≠ 0 := by norm_num
   have powDivisibility_2 : 0 ≤ vAdd v (6 : F) := by exact_mod_cast vAddNonneg v 6 (by exact_mod_cast h6Impl)
   obtain ⟨analyticAtInProof, addLePow_2⟩ := vAddNonneg_3 v
@@ -182,7 +182,7 @@ theorem isModelAtDivAt : CorollariesCondition_21 := by
     split_ifs with h0 h1
     · exact Or.inl ⟨h0, rfl⟩
     · obtain ⟨W₁, hW₁, hm₁, hc⟩ := h1
-      obtain ⟨-, ha₁, -, hEvalDistinct_5, -⟩ := vAddEqMinDiscOrd v hΔ hc₄ hValueNeZero_19 hW₁ hm₁
+      obtain ⟨-, ha₁, -, hEvalDistinct_5, -⟩ := vAddEqMinDiscOrd v hΔ hc₄ argumentInProof_432 hW₁ hm₁
       have hDivAtDistinct : W₁.c₄ ≠ 0 := fun h => by simp [h, DivAt] at hc
       rw [divAtIffVAdd v hDivAtDistinct] at hc
       push_cast at hc
@@ -201,7 +201,7 @@ theorem isModelAtDivAt : CorollariesCondition_21 := by
     exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ hc₄) (inv_ne_zero hΔ)) (inv_ne_zero h1728)
   have hInrDistinct_3 : jInv W / 1728 - 1 ≠ 0 := by
     rw [hx1]
-    exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ hValueNeZero_19) (inv_ne_zero hΔ)) (inv_ne_zero h1728)
+    exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ argumentInProof_432) (inv_ne_zero hΔ)) (inv_ne_zero h1728)
   have hSubringIdentity_2 : vAdd v (jInv W / 1728) = 3 * vAdd v W.c₄ - vAdd v W.Δ - vAdd v (1728 : F) := by
     rw [hx, vAddIdentity_2 v (mul_ne_zero (pow_ne_zero _ hc₄) (inv_ne_zero hΔ)) (inv_ne_zero h1728),
       vAddIdentity_2 v (pow_ne_zero _ hc₄) (inv_ne_zero hΔ), vAddIdentity_3, vAddIdentity_4, vAddIdentity_4]
@@ -209,8 +209,8 @@ theorem isModelAtDivAt : CorollariesCondition_21 := by
     ring
   have hVAddIdentity_2 : vAdd v (jInv W / 1728 - 1) =
       2 * vAdd v W.c₆ - vAdd v W.Δ - vAdd v (1728 : F) := by
-    rw [hx1, vAddIdentity_2 v (mul_ne_zero (pow_ne_zero _ hValueNeZero_19) (inv_ne_zero hΔ)) (inv_ne_zero h1728),
-      vAddIdentity_2 v (pow_ne_zero _ hValueNeZero_19) (inv_ne_zero hΔ), vAddIdentity_3, vAddIdentity_4, vAddIdentity_4]
+    rw [hx1, vAddIdentity_2 v (mul_ne_zero (pow_ne_zero _ argumentInProof_432) (inv_ne_zero hΔ)) (inv_ne_zero h1728),
+      vAddIdentity_2 v (pow_ne_zero _ argumentInProof_432) (inv_ne_zero hΔ), vAddIdentity_3, vAddIdentity_4, vAddIdentity_4]
     push_cast
     ring
   obtain ⟨t, ht⟩ := Int.eq_ofNat_of_zero_le

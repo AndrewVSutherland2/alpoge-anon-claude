@@ -118,7 +118,7 @@ theorem monicEqAlgebraMap [CharZero k] [Fintype σ] {κ d : ℕ} (x : σ → L) 
   obtain ⟨v, u1, primrecGtUnpair⟩ := normLePow addBound ((aevalLeTotalDegree_9 (fun r => totalDegree_C (algebraMap k L r)) mvPolynomialInProof_44 _).trans ((finrankPos _).trans r1))
   obtain ⟨f, g0Impl, g1, g2⟩ : ∃ f : Option (σ ⊕ Fin κ) → MvPolynomial (Fin (κ + 1)) k, f none = X 0 ∧ (∀ j, f (some (.inl j)) = C (v j : k)) ∧
       ∀ j, f (some (.inr j)) = X j.succ := ⟨fun o => o.elim (X 0) (Sum.elim (fun j => C (v j : k)) fun j => X j.succ), rfl, fun _ => rfl, fun _ => rfl⟩
-  obtain ⟨w, finsuppStrictBound, w1Impl⟩ : ∃ w : Fin (κ + 1) → L, w 0 = ∑ j, v j * x j ∧ ∀ j : Fin κ, w j.succ = y j := ⟨Fin.cons _ y, rfl, fun _ => rfl⟩
+  obtain ⟨w, argumentInProof_399, w1Impl⟩ : ∃ w : Fin (κ + 1) → L, w 0 = ∑ j, v j * x j ∧ ∀ j : Fin κ, w j.succ = y j := ⟨Fin.cons _ y, rfl, fun _ => rfl⟩
   have differentiableOnGtEval : ∀ o, (f o).totalDegree ≤ 1 := fun o => by
     rcases o with _ | j | j
     · rw [g0Impl, totalDegree_X]
@@ -131,13 +131,13 @@ theorem monicEqAlgebraMap [CharZero k] [Fintype σ] {κ d : ℕ} (x : σ → L) 
     | add p q a b => simp only [map_add, a, b]
     | mul_X p o a =>
       rw [map_mul, map_mul, a, map_mul, map_mul, aeval_X, aeval_X]
-      rcases o with _ | j | j <;> simp [g0Impl, g1, g2, v0, v1, v2, finsuppStrictBound, w1Impl]
+      rcases o with _ | j | j <;> simp [g0Impl, g1, g2, v0, v1, v2, argumentInProof_399, w1Impl]
   have f3Impl : aeval f R ≠ 0 := fun z => primrecGtUnpair (by
     have := aevalIdentity_795 (pderiv 0) (x := f) none none 1 0 (fun o => by rcases o with _ | j | j <;> simp [g0Impl, g1, g2]) R
     rw [z, map_zero, one_mul, zero_mul, add_zero] at this
     rw [← f2, ← this, map_zero])
   obtain ⟨χ, c1, c2, c3Impl⟩ := vanishingIdealEqIdeal f3Impl ((f2 R).trans (by rw [r2, map_zero]))
-  refine ⟨v, χ, fun j => -aeval f (pderiv (some (.inl j)) R), _, w, ⟨finsuppStrictBound, w1Impl⟩, u1, c1, (totalDegree_le_of_dvd_of_isDomain c2 f3Impl).trans
+  refine ⟨v, χ, fun j => -aeval f (pderiv (some (.inl j)) R), _, w, ⟨argumentInProof_399, w1Impl⟩, u1, c1, (totalDegree_le_of_dvd_of_isDomain c2 f3Impl).trans
     ((f1 R).trans r1), c3Impl, primrecGtUnpair, fun j => ⟨(totalDegree_neg _).trans_le ((f1 _).trans ((finrankPos _).trans r1)), ?_⟩⟩
   have := aevalIdentity_795 ((pderiv j : Derivation L (MvPolynomial σ L) _).restrictScalars k) (x := V) none (some (.inl j)) (C (x j)) 1 (fun o => by
     show pderiv j (V o) = _

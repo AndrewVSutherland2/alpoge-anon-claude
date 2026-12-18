@@ -8,7 +8,7 @@ set_option maxSynthPendingDepth 3
 iff there are Büchi sequences u, v, w of length L for x + y, x and y with u(0) = v(0) + w(0) + 2z; here
 M = valueRunBound polyValueAbcConstant is an explicit tower-type function
 (M(r) = G^[99^5](r), G(b) = (b+2)^(b+2) + (b+1)·Σ_{e,H,d,n ≤ b} polyValueAbcConstant e H d n).
-Proved in the source as `Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.mul_buchiDefinable` (project 05). -/
+Proved in the source as `Arithmetic.AckermannBounds.ExplicitConsequences.mul_buchiDefinable` (project 05). -/
 
 noncomputable section
 

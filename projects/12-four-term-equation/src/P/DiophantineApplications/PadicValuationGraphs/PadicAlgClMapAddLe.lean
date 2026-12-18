@@ -132,16 +132,16 @@ theorem NormedFieldValuationMaxPadicAlgCl.differentialEqAevalAeval (h : NormedFi
     have hfaImpl : f.coeff a = 0 := by simpa using ha
     have argInProof_12 : ∀ m, ‖f.coeff m‖ ≤ 1 := by
       intro m
-      by_cases charZeroSubEqZero : m = a
-      · subst charZeroSubEqZero; simp [hfaImpl]
+      by_cases argumentInProof_395 : m = a
+      · subst argumentInProof_395; simp [hfaImpl]
       · have := hA m
-        rwa [MvPolynomial.coeff_add, MvPolynomial.coeff_monomial, if_neg (Ne.symm charZeroSubEqZero),
+        rwa [MvPolynomial.coeff_add, MvPolynomial.coeff_monomial, if_neg (Ne.symm argumentInProof_395),
           zero_add] at this
     have isCoprimeAlgebraMap_2 : ∀ m, ‖(MvPolynomial.monomial a b).coeff m‖ ≤ 1 := by
       intro m
       rw [MvPolynomial.coeff_monomial]
-      split_ifs with charZeroSubEqZero
-      · subst charZeroSubEqZero
+      split_ifs with argumentInProof_395
+      · subst argumentInProof_395
         have := hA a
         rwa [MvPolynomial.coeff_add, MvPolynomial.coeff_monomial, if_pos rfl, hfaImpl,
           add_zero] at this

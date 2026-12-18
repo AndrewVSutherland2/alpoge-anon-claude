@@ -24,7 +24,7 @@ theorem stepStrictBound_4 (x : L2Filtration L) {D : Set ℝ} (hD : Dense D) (a :
   rw [subIdentity_3 (x.anti h₂.le)]
   linarith
 
-theorem isClosedMembership {S : Set L} (hS : isAlgClosedIsLocalRing S ⊆ S) : IsClosed {x : L2Filtration L | ∀ a, x.step a ∈ S} := by
+theorem isClosedMembership {S : Set L} (hS : rankClosure S ⊆ S) : IsClosed {x : L2Filtration L | ∀ a, x.step a ∈ S} := by
   refine IsSeqClosed.isClosed fun x y hx lim a => ?_
   obtain ⟨k, -, conv⟩ := strictMonoGtStep lim
   have mem : ∀ᵐ b, y.step b ∈ S := by

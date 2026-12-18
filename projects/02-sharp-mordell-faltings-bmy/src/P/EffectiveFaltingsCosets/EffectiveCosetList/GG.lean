@@ -81,7 +81,7 @@ private theorem aevalEqZero_149 {E Ω n : Type} [Field E] [Field Ω] [Algebra E 
   rw [← h3, h1, map_zero]
 
 set_option maxHeartbeats 1000000 in
-theorem gBound_10 {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (hJ' : ClosedConditionDimCondition 1 G' G'') (hT : BallEtaleSizedIteratesData G)
+theorem gBound_10 {G G' G'' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (hJ' : JumpLift 1 G' G'') (hT : BallEtaleSizedIteratesData G)
     (logMax_19 : CharZeroCardCondition_2 G G') (hBallMembership_3 : PointCondition_2 G) (mDifferentiableAt : CharZeroIsAlgClosedCondition_31 G) (hFPImpl : CharZeroIsAlgClosedCondition_30 G)
     (hTSubsetIcc : PointSupportMatrixCondition G) (hSW : NumberFieldFinrankCondition_48 G) (hTsubH : CharZeroLamCondition G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) (K : Type) [Field K] [Algebra S.k K] (o₁ : Fin (S.r + 1)) (ζ : Fin (S.r + 1) → K)
@@ -94,7 +94,7 @@ theorem gBound_10 {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition
         (∀ b ∈ H, (Q + b).subringInProof_3 σ) ∧ finrank F F' ≤ G'' g ∧
         logHeight y ≤ G'' g * S.ω.heightOneSpectrumValuation_2 z + atSum G'' g (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|) := by
   classical
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   obtain ⟨hlt, -, -, hiterImpl, hsum, -⟩ := iterateSuccPos G hG
   obtain ⟨o, hΛ, ho⟩ := hP.interiorInProof
   have hzo : z o ≠ 0 := fun h => ho (by simp [h])
@@ -407,12 +407,12 @@ theorem gBound_10 {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition
         aeval_algebraMap_apply, hq, map_zero]
     have h := aevalEqZero_149 A φ (fun l => algebraMap C Ω (η l)) algebraMapInProof_165 _ hAevalIdentity_12
     rwa [aeval_map_algebraMap] at h
-  have hMulEqZero_10 : e o = 1 := by
+  have argumentInProof_414 : e o = 1 := by
     have h := hAevalIdentity_86 (X o - 1) (by simp [hη.2.1])
     simpa [sub_eq_zero] using h
   obtain ⟨Q, hQ⟩ : ∃ Q : S.G.Point S.E, Q.SrcCompatAevalIffTgtData e :=
     LogForms.Point.existsPoint (ω := S.ω) S.homogeneous (fun i => hAevalIdentity_86 _ (hη.2.2 i))
-      ⟨o, hη.1, by rw [hMulEqZero_10]; exact one_ne_zero⟩
+      ⟨o, hη.1, by rw [argumentInProof_414]; exact one_ne_zero⟩
   have hAevalIdentity_13 : P.SrcCompatAevalIffTgtData fun l => φ ⟨ξ l, hAMembership (some l)⟩ := by
     have e2 : (fun l => φ ⟨ξ l, hAMembership (some l)⟩) = x := funext fun l => hEqInProof_52 (some l)
     rw [e2]

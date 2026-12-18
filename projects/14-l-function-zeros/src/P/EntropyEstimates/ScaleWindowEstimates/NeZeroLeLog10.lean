@@ -137,23 +137,23 @@ theorem famSubmodule_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ m N : ℕ
 
 theorem neZeroLeLog_7 (hH : NeZeroMeasurableConditionCondition) : ∃ C₀ c₀ : ℕ, ∀ C c : ℕ, C₀ ≤ C → c₀ ≤ c →
     ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)], (∀ i, qInProof * sc.T ^ c ≤ Q i) →
       (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
     ∀ (Q' : Fin (m + 1) → ℕ) [∀ i, NeZero (Q' i)], (∀ i, qInProof * sc.T ^ c ≤ Q' i) →
       (∀ i, Real.log (Q' i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q' α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q' α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
       FamilyOperations.CondSuccCondition (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
         (arithmeticSearchHeights (N := N) 𝓔 fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ResidueFamilyEstimates.oneInProof sc 4) := by
   classical
   obtain ⟨C₁, c₁, hHsnIdentity⟩ := PowLeOfLeOneInvAntiTheory.neZeroLeLog_5 hH 3
   obtain ⟨C₂, c₂, toMultilinearMapInProof⟩ := PowLeOfLeOneInvAntiTheory.polynomialNeNum hH 3
   refine ⟨max C₁ C₂, max (max c₁ c₂) 3, ?_⟩
-  intro C c hC hc w sc g hMaxEqBy_2 ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q _ hQ hLogLePow_11 J Q' _ hQ' hLogLePow_19 J' X
+  intro C c hC hc w sc g hMaxEqBy_2 ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q _ hQ hLogLePow_11 J Q' _ hQ' hLogLePow_19 J' X
     hX
   have hC₁ : C₁ ≤ C := le_trans (le_max_left _ _) hC
   have hC₂ : C₂ ≤ C := le_trans (le_max_right _ _) hC
@@ -182,7 +182,7 @@ theorem neZeroLeLog_7 (hH : NeZeroMeasurableConditionCondition) : ∃ C₀ c₀ 
     have h2 : H B₀ ≤ sc.T ^ 2 := h.trans (by nlinarith)
     calc Real.sqrt (H B₀) ≤ Real.sqrt (sc.T ^ 2) := Real.sqrt_le_sqrt h2
       _ = sc.T := Real.sqrt_sq (by linarith)
-  obtain ⟨Q₂, hQ₂, K, hK⟩ := toMultilinearMapInProof C c hC₂ hc₂ w sc g hMaxEqBy_2 ε Θ r κ m N ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15
+  obtain ⟨Q₂, hQ₂, K, hK⟩ := toMultilinearMapInProof C c hC₂ hc₂ w sc g hMaxEqBy_2 ε Θ r κ m N ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15
     (fun i => max (Q i) (Q' i)) (fun i => by
       show Real.log ((max (Q i) (Q' i) : ℕ) : ℝ) ≤ _
       rcases le_total (Q i) (Q' i) with h | h
@@ -202,10 +202,10 @@ theorem neZeroLeLog_7 (hH : NeZeroMeasurableConditionCondition) : ∃ C₀ c₀ 
     exact ⟨h.1, h.2.2⟩)
   have hs₁ := famSubmodule_2 (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.pi K) hIndepIffIdentity_6 hOneIdentity_15 hIndepIdentity_126
     (hK Q hQ (fun i => le_max_left _ _) J B X)
-    (hHsnIdentity C c hC₁ hc₁ w sc g hMaxEqBy_2 ε Θ r κ m N ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q hQ hLogLePow_11 J B X hIndepIffIdentity_6)
+    (hHsnIdentity C c hC₁ hc₁ w sc g hMaxEqBy_2 ε Θ r κ m N ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q hQ hLogLePow_11 J B X hIndepIffIdentity_6)
   have hs₂ := famSubmodule_2 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.pi K) hIndepIffIdentity_15 hOneIdentity_15 hIndepEqMono_34
     (hK Q' hQ' (fun i => le_max_right _ _) J' B' X)
-    (hHsnIdentity C c hC₁ hc₁ w sc g hMaxEqBy_2 ε Θ r κ m N ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q' hQ' hLogLePow_19 J' B' X hIndepIffIdentity_15)
+    (hHsnIdentity C c hC₁ hc₁ w sc g hMaxEqBy_2 ε Θ r κ m N ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q' hQ' hLogLePow_19 J' B' X hIndepIffIdentity_15)
   rw [submoduleFam 𝓔 _ B X hIndepIffIdentity_6, submoduleFam 𝓔 _ B' X hIndepIffIdentity_15]
   refine (dist_triangle_right _ _ (projFixedByStabilizer X ((FamImpl.pi K).Y (fun o => zMod_19 1 (V o) (X o)) ⊞₂
     entropyFiltration w.A.toGaussianGeometry V))).trans ?_

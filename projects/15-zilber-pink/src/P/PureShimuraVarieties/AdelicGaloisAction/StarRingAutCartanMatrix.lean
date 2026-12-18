@@ -80,7 +80,7 @@ theorem mulVecAddAbel (h : TwoNegCondition A μ ν) (h' : TwoNegCondition A ν �
   | s w i _ a =>
     convert SingleLieSubalgebraCases.s _ i a using 1
     rw [add_assoc, add_vecMul, vecMul_transpose A v, sub_sub]
-theorem box {U} (P : IntermediateFieldMatrixSubmoduleData L J E A U) (a : J ∈ pts L) (σ) : P.μ σ ∈ Set.Icc (-1 : Fin r → ℤ) 1 := by
+theorem box {U} (P : IntermediateFieldMatrixSubmoduleData L J E A U) (a : J ∈ periodPoints L) (σ) : P.μ σ ∈ Set.Icc (-1 : Fin r → ℤ) 1 := by
   have : ∀ i, -1 ≤ P.μ σ i ∧ P.μ σ i ≤ 1 := fun i => by
     have e : ad L ℂ (comapIdentity J) *ᵥ _ = _ := P.torsionPoints σ i
     have c := congrArg (· *ᵥ (σ ∘ P.e i)) (comapIdentityIdentity a)
@@ -94,7 +94,7 @@ theorem box {U} (P : IntermediateFieldMatrixSubmoduleData L J E A U) (a : J ∈ 
     simp only [mul_eq_zero] at this
     omega
   exact ⟨fun i => (this i).1, fun i => (this i).2⟩
-theorem existsFull (mv : IsAlgClosedCharZeroCondition_3) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (j : J ∈ pts L) (cm : FiniteDimensionalStarCondition E) (F : P.ConjugatesCommute) {a : ℂ} (ha : a ∈ E)
+theorem existsFull (mv : IsAlgClosedCharZeroCondition_3) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (j : J ∈ periodPoints L) (cm : FiniteDimensionalStarCondition E) (F : P.ConjugatesCommute) {a : ℂ} (ha : a ∈ E)
     (a0 : ∀ σ : ℂ ≃+* ℂ, (σ a).im ≠ 0) (t : (ℂ ≃+* ℂ) → Fin r → ℤ) (ht : ∀ σ σ', (∀ a ∈ E, σ a = σ' a) → t σ = t σ') :
     ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.ConjugatesCommute ∧ ∀ σ, TwoNegCondition A (P.μ σ) (P'.μ σ) ∧
       (0 < (σ a).im → TwoNegCondition A (P.μ σ) (t σ) → P'.μ σ = t σ) := by
@@ -119,7 +119,7 @@ theorem existsFull (mv : IsAlgClosedCharZeroCondition_3) (P : IntermediateFieldM
       exact w2Impl _ _ h
   exact ⟨J', b, P', f, fun σ => e ▸ ⟨q σ, fun x y => by simp only [w, if_pos x, if_pos y]⟩⟩
 theorem existsMatrixPts (mv : IsAlgClosedCharZeroCondition_3) (r : ℕ) : ∃ k : ℕ, ∀ {n} {L : LieLattice n} {J E E'} {A : Matrix (Fin r) (Fin r) ℤ} (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤),
-    J ∈ pts L → FiniteDimensionalStarCondition E' → FiniteDimensionalStarCondition E → E' ≤ E → k * finrank ℚ E' ≤ finrank ℚ E → P.ConjugatesCommute →
+    J ∈ periodPoints L → FiniteDimensionalStarCondition E' → FiniteDimensionalStarCondition E → E' ≤ E → k * finrank ℚ E' ≤ finrank ℚ E → P.ConjugatesCommute →
     (∀ σ σ' : ℂ ≃+* ℂ, (∀ a ∈ E', σ a = σ' a) → P.μ σ = P.μ σ') → ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.ConjugatesCommute ∧
       ∀ σ, TwoNegCondition A (P.μ σ) (P'.μ σ) ∧ ∀ ν, TwoNegCondition A (P.μ σ) ν → ∃ σ', P'.μ σ' = ν := by
   obtain ⟨k, f, -, hf⟩ := (Set.finite_Icc (-1 : Fin r → ℤ) 1).fin_param

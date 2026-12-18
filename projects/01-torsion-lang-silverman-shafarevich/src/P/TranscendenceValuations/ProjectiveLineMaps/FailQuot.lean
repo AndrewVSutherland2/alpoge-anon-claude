@@ -168,7 +168,7 @@ theorem e8 : colIdentityMemValuationSubring → distIdentityEqFilter → evalDis
       have hE : 0 < S.P.E := lt_of_lt_of_le (by positivity) S.P.hE
       exact_mod_cast Nat.succ_le_of_lt (Nat.mul_pos hE hs₀)
     nlinarith [S.A.nonneg (S.s x)]
-  have differentiableOnEqExp : ∑ w ∈ S.Λ.S, ∑ x ∈ Y, ∑ x' ∈ Y, |Real.log (w (S.s x - S.s x'))| ≤ (Y.card : ℝ) ^ 2 * (10 * S.U) := by
+  have argumentInProof_397 : ∑ w ∈ S.Λ.S, ∑ x ∈ Y, ∑ x' ∈ Y, |Real.log (w (S.s x - S.s x'))| ≤ (Y.card : ℝ) ^ 2 * (10 * S.U) := by
     rw [sum_comm]
     calc _ ≤ ∑ _x ∈ Y, ∑ hHbasis_16 ∈ Y, 10 * S.U := sum_le_sum fun x hx => by
           rw [sum_comm]

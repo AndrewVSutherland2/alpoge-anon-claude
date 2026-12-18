@@ -45,19 +45,19 @@ def CondSideRowCondition {W : Type} (row : Bool) (c len : ℕ) (cl : Fin 4 → �
 
 variable {row : Bool} {c : ℕ} {st : Fin z → Bool ⊕ Bool}
 
-lemma rowEqElimRow : subgroupEquivEval (RowSubmoduleCondition row c st) = ∑ j : Fin z, if j < c then elimRow row (st j) else 0 := by
+lemma rowEqElimRow : countSatisfying (RowSubmoduleCondition row c st) = ∑ j : Fin z, if j < c then elimRow row (st j) else 0 := by
   rw [sumIdentity_30]
   exact sum_congr rfl fun j _ => by
     split_ifs with h <;> simp [RowSubmoduleCondition, h, depIdentity_3, Fin.card_filter_val_lt, elimRowBound]
 lemma sumEqMul_4 (hc : c ≤ z) (m : ℕ) : (∑ j : Fin z, if j < c then m else 0) = m * c := by
   rw [← sum_filter, sum_const, smul_eq_mul, mul_comm, Fin.card_filter_val_lt, min_eq_right hc]
-lemma rowLeMul (hc : c ≤ z) : subgroupEquivEval (RowSubmoduleCondition row c st) ≤ 8 * c := by
+lemma rowLeMul (hc : c ≤ z) : countSatisfying (RowSubmoduleCondition row c st) ≤ 8 * c := by
   rw [rowEqElimRow, ← sumEqMul_4 hc]
   exact sum_le_sum fun j _ => by split_ifs; exacts [elimRowBound .., le_rfl]
 lemma addEqIsRight (hc : c ≤ z) (st : Fin z → Bool ⊕ Bool) :
-    ∃ J : ℕ, J ≤ c ∧ subgroupEquivEval (RowSubmoduleCondition true c st) + J = 8 * c ∧
-    subgroupEquivEval (RowSubmoduleCondition false c st) = 3 * c + 5 * J + 5 * subgroupEquivEval fun j : Fin z => j < c ∧ (st j).isRight := by
-  refine ⟨subgroupEquivEval fun j : Fin z => j < c ∧ st j = .inl true,
+    ∃ J : ℕ, J ≤ c ∧ countSatisfying (RowSubmoduleCondition true c st) + J = 8 * c ∧
+    countSatisfying (RowSubmoduleCondition false c st) = 3 * c + 5 * J + 5 * countSatisfying fun j : Fin z => j < c ∧ (st j).isRight := by
+  refine ⟨countSatisfying fun j : Fin z => j < c ∧ st j = .inl true,
     (candLe fun j h => h.1).trans (by rw [depIdentity_3, Fin.card_filter_val_lt]; omega), ?_, ?_⟩ <;>
   rw [rowEqElimRow] <;> simp only [sumIdentity_17, mul_sum, ← sumEqMul_4 hc 8, ← sumEqMul_4 hc 3,
     ← sum_add_distrib] <;>
@@ -68,8 +68,8 @@ variable (row c st) in
 abbrev ValuationSubringEquivPermToLexData := Σ j : {j : Fin z // j < c}, Fin (elimRow row (st j))
 def evalEqUniv (t : ValuationSubringEquivPermToLexData row c st) : Fin z := .ofNat z (finrankLeMinpoly (RowSubmoduleCondition row c st) (t.1, t.2.castLE (elimRowBound ..)))
 lemma rowIdentity_6 (hc : 8 * c ≤ z) (t : ValuationSubringEquivPermToLexData row c st) :
-    evalEqUniv t = finrankLeMinpoly (RowSubmoduleCondition row c st) (t.1, t.2.castLE (elimRowBound ..)) ∧ evalEqUniv t < subgroupEquivEval (RowSubmoduleCondition row c st) := by
-  have h : finrankLeMinpoly (RowSubmoduleCondition row c st) (t.1, t.2.castLE (elimRowBound ..)) < subgroupEquivEval (RowSubmoduleCondition row c st) :=
+    evalEqUniv t = finrankLeMinpoly (RowSubmoduleCondition row c st) (t.1, t.2.castLE (elimRowBound ..)) ∧ evalEqUniv t < countSatisfying (RowSubmoduleCondition row c st) := by
+  have h : finrankLeMinpoly (RowSubmoduleCondition row c st) (t.1, t.2.castLE (elimRowBound ..)) < countSatisfying (RowSubmoduleCondition row c st) :=
     cardLtCardEquivFinLt ⟨t.1.2, t.2.2⟩
   have e := Nat.mod_eq_of_lt (h.trans_le ((rowLeMul (by omega)).trans hc))
   exact ⟨e, e.trans_lt h⟩
@@ -80,7 +80,7 @@ lemma rowInjective (hc : 8 * c ≤ z) : (evalEqUniv : ValuationSubringEquivPermT
   cases Fin.castLE_injective _ h
   rfl
 lemma rowIff (hc : 8 * c ≤ z) (p : Fin z) :
-    (∃ t : ValuationSubringEquivPermToLexData row c st, evalEqUniv t = p) ↔ p < subgroupEquivEval (RowSubmoduleCondition row c st) := by
+    (∃ t : ValuationSubringEquivPermToLexData row c st, evalEqUniv t = p) ↔ p < countSatisfying (RowSubmoduleCondition row c st) := by
   refine ⟨fun ⟨t, e⟩ => e ▸ (rowIdentity_6 hc t).2, fun h => ?_⟩
   obtain ⟨⟨j, i⟩, hs, e⟩ := nIdentity_5 h
   exact ⟨⟨⟨j, hs.1⟩, i, hs.2⟩, Fin.ext ((rowIdentity_6 hc _).1.trans e)⟩
@@ -96,7 +96,7 @@ lemma rowInjective_2 (hc : 8 * c ≤ z) : (inlMemCone cl x : (ValuationSubringEq
   exact fun θ θ' e => funext fun t => by
     simpa [inlMemCone, (rowInjective hc).extend_apply] using congrFun (congrFun e 0) (true, evalEqUniv t)
 lemma valueEqZero_536 (hc : 8 * c ≤ z) (θ : ValuationSubringEquivPermToLexData row c st → 𝓦.W) (v u)
-    (h : ¬ CondLenCondition c (subgroupEquivEval (RowSubmoduleCondition row c st)) v u) :
+    (h : ¬ CondLenCondition c (countSatisfying (RowSubmoduleCondition row c st)) v u) :
     inlMemCone cl x θ v u = 0 := by
   unfold inlMemCone
   by_cases hvImpl : v = 0 ∨ v = 2
@@ -107,19 +107,19 @@ lemma valueEqZero_536 (hc : 8 * c ≤ z) (θ : ValuationSubringEquivPermToLexDat
     · exact Function.extend_apply' _ _ _ fun hp => h ⟨hvImpl, (rowIff hc p).1 hp⟩
   · exact if_neg hvImpl
 lemma rowGtElim (θ : ValuationSubringEquivPermToLexData row c st → 𝓦.W) :
-    CondSideRowCondition row c (subgroupEquivEval (RowSubmoduleCondition row c st)) cl fun v => Sum.elim (x v) (inlMemCone cl x θ v) := by
+    CondSideRowCondition row c (countSatisfying (RowSubmoduleCondition row c st)) cl fun v => Sum.elim (x v) (inlMemCone cl x θ v) := by
   exact ⟨fun s p hp => by cases s <;> simp [inlMemCone, condSide, hp], fun p _ => by simp [inlMemCone]⟩
 lemma expIdentityGtMatrix (hc : 8 * c ≤ z) {y : Fin 4 → Bool × Fin z → 𝓦.W}
-    (matrixLePow_4 : ∀ v u, ¬ CondLenCondition c (subgroupEquivEval (RowSubmoduleCondition row c st)) v u → y v u = 0)
-    (mulGeSt : CondSideRowCondition row c (subgroupEquivEval (RowSubmoduleCondition row c st)) cl fun v => Sum.elim (x v) (y v)) :
+    (matrixLePow_4 : ∀ v u, ¬ CondLenCondition c (countSatisfying (RowSubmoduleCondition row c st)) v u → y v u = 0)
+    (mulGeSt : CondSideRowCondition row c (countSatisfying (RowSubmoduleCondition row c st)) cl fun v => Sum.elim (x v) (y v)) :
     ∃ θ : ValuationSubringEquivPermToLexData row c st → 𝓦.W, inlMemCone cl x θ = y := by
   refine ⟨fun t => y 0 (true, evalEqUniv t), funext fun v => funext fun u => ?_⟩
-  by_cases hl : CondLenCondition c (subgroupEquivEval (RowSubmoduleCondition row c st)) v u
+  by_cases hl : CondLenCondition c (countSatisfying (RowSubmoduleCondition row c st)) v u
   · obtain ⟨_ | _, p⟩ := u
     · obtain ⟨rfl | rfl, hp : (p : ℕ) < c * 4⟩ := hl
       · simpa [inlMemCone, condSide, hp] using (mulGeSt.1 false p hp).symm
       · simpa [inlMemCone, condSide, hp] using (mulGeSt.1 true p hp).symm
-    · obtain ⟨rfl | rfl, hp : (p : ℕ) < subgroupEquivEval (RowSubmoduleCondition row c st)⟩ := hl <;>
+    · obtain ⟨rfl | rfl, hp : (p : ℕ) < countSatisfying (RowSubmoduleCondition row c st)⟩ := hl <;>
         obtain ⟨t, rfl⟩ := (rowIff hc p).2 hp
       · simp [inlMemCone, (rowInjective hc).extend_apply]
       · simpa [inlMemCone, (rowInjective hc).extend_apply] using mulGeSt.2 _ hp
@@ -155,9 +155,9 @@ def submoduleInProof_256 (A : IsCompactIsOpenCondition 𝓦.W) (row : Bool) (c :
 lemma submoduleIdentity_111 (h : ∀ s x, ψ s x =
       ∑ θ, ∏ side, A row s side (Sum.elim (fun p => x (condSide row side p.1) p.2) θ))
     (hc : 8 * c ≤ z) (ok : Prop) : mulIdentity_50 ψ c cl st ok x = ∑ y : Fin 4 → Bool × Fin z → 𝓦.W,
-      (∏ v, adjoinEqTop (∀ u, ¬ CondLenCondition c (subgroupEquivEval (RowSubmoduleCondition row c st)) v u → y v u = 0) *
+      (∏ v, adjoinEqTop (∀ u, ¬ CondLenCondition c (countSatisfying (RowSubmoduleCondition row c st)) v u → y v u = 0) *
         ∏ j, submoduleInProof_256 A row c cl st ok v j (Sum.elim (x v) (y v))) *
-      adjoinEqTop (CondSideRowCondition row c (subgroupEquivEval (RowSubmoduleCondition row c st)) cl fun v => Sum.elim (x v) (y v)) := by
+      adjoinEqTop (CondSideRowCondition row c (countSatisfying (RowSubmoduleCondition row c st)) cl fun v => Sum.elim (x v) (y v)) := by
   by_cases hok : ok
   · rw [mulIdentity_50, ArithmeticProofFramework.DyadicCycleBound.oneIdentity_2 hok, one_mul, ← prod_filter,
       prod_subtype (p := fun j : Fin z => (j : ℕ) < c) _ fun _ => by simp]
@@ -180,8 +180,8 @@ lemma submoduleIdentity_111 (h : ∀ s x, ψ s x =
 lemma mulIdentityRow (hA : ∀ s side, 𝓦.Mem _ (A row s side))
     (h : ∀ s x, ψ s x = ∑ θ, ∏ side, A row s side (Sum.elim (fun p => x (condSide row side p.1) p.2) θ))
     (hc : 8 * c ≤ z) (cl : Fin 4 → ℕ → Λ) (st : Fin z → Bool ⊕ Bool) (ok : Prop) :
-    SumProductWithConstraint (U := Bool × Fin z) (52 * c + 4) (mulIdentity_50 ψ c cl st ok) (CondSideRowCondition row c (subgroupEquivEval (RowSubmoduleCondition row c st)) cl)
-      (CondLenCondition c (subgroupEquivEval (RowSubmoduleCondition row c st))) (submoduleInProof_256 A row c cl st ok) := by
+    SumProductWithConstraint (U := Bool × Fin z) (52 * c + 4) (mulIdentity_50 ψ c cl st ok) (CondSideRowCondition row c (countSatisfying (RowSubmoduleCondition row c st)) cl)
+      (CondLenCondition c (countSatisfying (RowSubmoduleCondition row c st))) (submoduleInProof_256 A row c cl st ok) := by
   refine ⟨fun v j => ?_, (sum_le_card_nsmul _ _ (13 * c + 1) fun v _ => ?_).trans (by simp; omega),
     fun x => submoduleIdentity_111 h hc ok⟩
   · rcases j with _ | j
@@ -193,13 +193,13 @@ lemma mulIdentityRow (hA : ∀ s side, 𝓦.Mem _ (A row s side))
         exact TensorClass.comp (hA _ _) _
       · simp only [Option.elim_some, if_neg hq]
         exact 𝓦.coeffEqSupport 1 (.inr rfl)
-  · have h1 : subgroupEquivEval (CondLenCondition (z := z) c (subgroupEquivEval (RowSubmoduleCondition row c st)) v) ≤ 12 * c := by
+  · have h1 : countSatisfying (CondLenCondition (z := z) c (countSatisfying (RowSubmoduleCondition row c st)) v) ≤ 12 * c := by
       rw [sumIdentity_30, Fintype.sum_bool]
       refine (add_le_add (candLe fun p h => h.2) (candLe fun p h => h.2)).trans ?_
       have := rowLeMul (row := row) (st := st) (by omega : c ≤ z)
       simp only [Bool.cond_true, Bool.cond_false, depIdentity_3, Fin.card_filter_val_lt] at this ⊢
       omega
-    have h2 : subgroupEquivEval (fun j => submoduleInProof_256 A row c cl st ok v j ≠ 1) ≤ c + 1 := by
+    have h2 : countSatisfying (fun j => submoduleInProof_256 A row c cl st ok v j ≠ 1) ≤ c + 1 := by
       rw [sumIdentity_17, Fintype.sum_option]
       refine (add_le_add (by split_ifs <;> simp : _ ≤ 1) ((sum_le_sum fun j _ => ?_).trans
         (sumEqMul_4 (by omega : c ≤ z) 1).le)).trans (by omega)

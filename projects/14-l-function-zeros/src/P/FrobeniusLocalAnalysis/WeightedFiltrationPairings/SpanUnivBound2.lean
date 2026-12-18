@@ -243,7 +243,7 @@ theorem spanUnivBound_2 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCond
   obtain ⟨hHst_10, hCwImpl⟩ := valuationPrimesEqPow (L := L) κ
   obtain ⟨hHst_12, hSubalgebraIdentity_5⟩ := residueIdentityLeTop (L := L)
   obtain ⟨countablePolynomial, hP⟩ := SumMapToListFoldrConsTheory_2.matrixBound_200 hH κ (3 * (κ' + κ + 1) + 2 * k + 12)
-  obtain ⟨hDistBound_28, hAevalEqZero⟩ := distBound_223 hH (2 * (κ' + κ + 1) + k + 6) (3 * (κ' + κ + 1) + 2 * k + 12)
+  obtain ⟨hDistBound_28, argumentInProof_403⟩ := distBound_223 hH (2 * (κ' + κ + 1) + k + 6) (3 * (κ' + κ + 1) + 2 * k + 12)
   obtain ⟨hHst_4, hSt⟩ := wLeMatrix_3 hH κ (3 * (κ' + κ + 1) + 2 * k + 12)
   obtain ⟨hMatrixBound_29, hPY⟩ := matrixBound_123 hH κ (3 * (κ' + κ + 1) + 2 * k + 12)
   obtain ⟨cUImpl, hU⟩ := matrixBound_114 (L := L) κ' (k + 2)
@@ -270,7 +270,7 @@ theorem spanUnivBound_2 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCond
   obtain ⟨tt, httImpl⟩ : ∃ tt : ℝ≥0, (tt : ℝ) = E.Z ^ a := ⟨⟨E.Z ^ a, by positivity⟩, rfl⟩
   have hNNRealIdentity_17 : 1 ≤ tt := by rw [← NNReal.coe_le_coe, NNReal.coe_one, httImpl]; exact one_le_pow₀ hZ1
   have hMLtA : (F.M : ℝ) ≤ E.Z ^ a := hM.trans (pow_le_pow_right₀ hZ1 (by omega))
-  obtain ⟨hmxImpl, hHst_5, hHst_6⟩ := hAevalEqZero E (epInProof_3 hDistBound_28 (by omega)) F hMLtA tt hNNRealIdentity_17 httImpl.le
+  obtain ⟨hmxImpl, hHst_5, hHst_6⟩ := argumentInProof_403 E (epInProof_3 hDistBound_28 (by omega)) F hMLtA tt hNNRealIdentity_17 httImpl.le
   have hu1 : tt / (1 + tt) ≤ 1 := by rw [div_le_one (by positivity)]; exact le_add_self
   have hSubringIdentity_55 : MeasurableBddAboveCarrier.subringInProof_3 E.g F.m ((tt / (1 + tt)) • F.polynomialMvPolynomial) := singleSumEqSingleEq hHst_7 hu1
   have hUS : ∀ τ j μ, ((tt / (1 + tt)) • F.polynomialMvPolynomial) τ j μ ≤ F.s τ j μ := by

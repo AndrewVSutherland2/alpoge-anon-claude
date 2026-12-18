@@ -33,7 +33,7 @@ private theorem valuationIdentity_178 (P : Pair) (O : ValuationSubring P.K) (b i
 
 theorem leRflExistsMax : PairRegularCondition := by
   intro P m k N f hf
-  obtain ⟨⟨j, hj⟩, differentiableOnEqExp⟩ := hf
+  obtain ⟨⟨j, hj⟩, argumentInProof_397⟩ := hf
   refine ⟨2 * (P.M + 1) ^ 2, le_rfl, equivRefl_5 P, quotOfSizeEquivRefl P, ?_⟩
   intro O b hQ hx
   obtain ⟨q, hq⟩ := aevalEqMvPolynomial P O b hQ hx
@@ -51,7 +51,7 @@ theorem leRflExistsMax : PairRegularCondition := by
   have hdu : ∀ i j, P.aevalEqPolynomial j ((equivRefl_5 P ∘ I) i) = P.aevalEqPolynomial j (P.x (σ₀ i) / P.x b) :=
     fun i => (he i).2
   refine ⟨I, matrixDetNeZero_2 P O b σ₀ h₀ _ hu hdu, fun i => ?_, fun _ => hu⟩
-  obtain ⟨t, c, w, hc, hw, heq⟩ := differentiableOnEqExp i b q
+  obtain ⟨t, c, w, hc, hw, heq⟩ := argumentInProof_397 i b q
   rw [← div_div, heq, sumIdentity_220]
   refine sum_mem fun a _ =>
     mul_mem (yMemO_2 P O b hQ hx q hq (hc a)) (prod_mem fun l _ => ?_)

@@ -14,7 +14,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry Arithmeti
 section Flat
 variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {𝒦 : Set X}
 
-theorem spanMemK (h : SmulBoxMatrixInfixlData 𝒦) {σ : Type} {s : Finset σ} {u : σ → X} (hu : ∀ i ∈ s, u i ∈ 𝒦) :
+theorem spanMemK (h : IsPairingAdditiveCone 𝒦) {σ : Type} {s : Finset σ} {u : σ → X} (hu : ∀ i ∈ s, u i ∈ 𝒦) :
     boxSum s u ∈ 𝒦 := by
   have key : ∀ l : List σ, (∀ i ∈ l, u i ∈ 𝒦) → (l.map u).foldr (· ⊞₂ ·) 0 ∈ 𝒦 := by
     intro l
@@ -25,7 +25,7 @@ theorem spanMemK (h : SmulBoxMatrixInfixlData 𝒦) {σ : Type} {s : Finset σ} 
       exact h.box _ (hl x (List.mem_cons_self ..)) _ (ih fun i hi => hl i (List.mem_cons_of_mem _ hi))
   exact key s.toList fun i hi => hu i (Finset.mem_toList.1 hi)
 
-theorem spanIdentity_25 (h : SmulBoxMatrixInfixlData 𝒦) {g : ℕ → X} (n : ℕ) (hg : ∀ i, i ≤ n → g i ∈ 𝒦) :
+theorem spanIdentity_25 (h : IsPairingAdditiveCone 𝒦) {g : ℕ → X} (n : ℕ) (hg : ∀ i, i ≤ n → g i ∈ 𝒦) :
     boxSum (Finset.range (n + 1)) g = g 0 ⊞₂ boxSum (Finset.range n) fun m => g (m + 1) := by
   induction n with
   | zero => simp [boxSum]
@@ -39,7 +39,7 @@ theorem spanIdentity_25 (h : SmulBoxMatrixInfixlData 𝒦) {g : ℕ → X} (n : 
       spanIdentity_4 h (by simp) fun i hi => hg _ (by simp at hi; omega), ← h.elimInProof hn h0 hB, boxMidIdentityEq (g (n + 1)) (g 0),
       h.elimInProof h0 hn hB]
 
-theorem spanIdentity_48 (h : SmulBoxMatrixInfixlData 𝒦) {ι κ : Type} [DecidableEq ι] (s : Finset ι) (t : Finset κ)
+theorem spanIdentity_48 (h : IsPairingAdditiveCone 𝒦) {ι κ : Type} [DecidableEq ι] (s : Finset ι) (t : Finset κ)
     {f : ι → κ → X} (hf : ∀ i ∈ s, ∀ j ∈ t, f i j ∈ 𝒦) :
     (boxSum s fun i => boxSum t (f i)) = boxSum t fun j => boxSum s fun i => f i j := by
   induction s using Finset.induction_on with
@@ -58,7 +58,7 @@ end Flat
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
 
 theorem xMembership_7 {A B : MixedSampleSpace → ZMod (p ^ n)} (h : IsUniformLocal (pairVariables A B)) :
-    ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧ (∀ x, Cone (S.rangeEqTop n A) x → x ∈ ℒ) ∧ ∀ x, Cone (S.rangeEqTop n B) x → x ∈ ℒ := by
+    ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧ (∀ x, Cone (S.rangeEqTop n A) x → x ∈ ℒ) ∧ ∀ x, Cone (S.rangeEqTop n B) x → x ∈ ℒ := by
   obtain ⟨ℒ, coneInProof_45, hmem, -⟩ := S.matrixEqZero_5 (IsUniformLocal.finTwoArrowEquivFinCasesGt h)
   exact ⟨ℒ, coneInProof_45, fun x hx => hmem 0 x hx, fun x hx => hmem 1 x hx⟩
 

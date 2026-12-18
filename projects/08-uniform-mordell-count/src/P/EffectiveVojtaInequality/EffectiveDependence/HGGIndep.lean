@@ -66,12 +66,12 @@ private theorem boundedDegreeMvPolynomial_2 {σ : Type} (g : ℕ) : Bounded g (1
   rw [supportCoeffEqOne]
   exact Nat.one_le_two_pow
 
-private theorem bStrictBound {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b :=
+private theorem bStrictBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b :=
   calc b < b + 2 := by omega
     _ < (b + 2) ^ (b + 2) := Nat.lt_pow_self (by omega)
     _ ≤ G b := hG.2 b
 
-private theorem coeffLeCard {G : ℕ → ℕ} (hG : ValuationCondition G) {x y b : ℕ} (hx : x ≤ b) (hy : y ≤ b) :
+private theorem coeffLeCard {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x y b : ℕ} (hx : x ≤ b) (hy : y ≤ b) :
     x * y + x ^ y + x + y ≤ G b := by
   refine le_trans ?_ (hG.2 b)
   have h1 : x ^ y ≤ (b + 2) ^ b :=

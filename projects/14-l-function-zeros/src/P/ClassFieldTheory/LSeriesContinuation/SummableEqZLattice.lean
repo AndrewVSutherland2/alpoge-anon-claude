@@ -91,7 +91,7 @@ theorem summableEqZLattice (M : FractionalIdeal (𝓞 K)⁰ K) (hM : M ≠ 0)
         ∑' b : ClassFieldTheory.LSeriesContinuation.hspanLinearMap (M : Set K), expConjIdentity K g (mixedEmbedding K b) *
           exp (((2 * Real.pi * ((Algebra.trace ℚ K (r * b) : ℚ) : ℝ) : ℝ) : ℂ) * I) := by
   set J : (FractionalIdeal (𝓞 K)⁰ K)ˣ := Units.mk0 M hM with hJImpl
-  set wittVector_5 := basisOfFractionalIdeal K J with hValueEqZero_18
+  set wittVector_5 := basisOfFractionalIdeal K J with argumentInProof_421
   set e := fractionalIdealLatticeBasis K J with he
   set cd := wittVector_5.traceDual with hcd
   have heImpl : ∀ i, e i = mixedEmbedding K (wittVector_5 i) := fun i ↦ fractionalIdealLatticeBasis_apply K J i

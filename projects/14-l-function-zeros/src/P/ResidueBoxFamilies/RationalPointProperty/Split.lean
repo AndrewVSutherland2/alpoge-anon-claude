@@ -82,8 +82,8 @@ theorem actInProof_8 {Γ Δ : Type} [Fintype Γ] [Fintype Δ] {act : Γ → Δ �
   rw [hξ A hA, hξ _ hB, hy X hX]
   exact h.2 A X modInProof
 
-theorem submoduleNonneg_2 {Γ : Type} [Fintype Γ] (y : FamImpl w Γ) : 0 ≤ submoduleInProof_46 y := by
-  unfold submoduleInProof_46
+theorem submoduleNonneg_2 {Γ : Type} [Fintype Γ] (y : FamImpl w Γ) : 0 ≤ uniformRadius y := by
+  unfold uniformRadius
   split_ifs
   · exact dist_nonneg
   · exact le_rfl
@@ -138,11 +138,11 @@ theorem NeZeroMatrixToNNRealData.existsMatrixDiagonal {sc : UltrafilterTendstoAt
     · obtain ⟨X, hX⟩ := hX
       rw [submoduleIdentity_5 _ X hX]
       have hZImpl : IsUniformLocal fun o => boxFrame (Γ := fun _ => ZMod q) (X o) := comapGt hbx X hX
-      have h0 : CondSuccCondition I.y (FamilyOperations.aevalIff : FamImpl w (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q)) (submoduleInProof_46 I.y) := by
+      have h0 : CondSuccCondition I.y (FamilyOperations.aevalIff : FamImpl w (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q)) (uniformRadius I.y) := by
         intro Z hZ'
         rw [submoduleIdentity_5 I.y Z hZ']
         exact le_of_eq rfl
-      have h2 := CondSuccCondition.pi (F := fun _ : Fin N => I.y) (F' := fun _ => FamilyOperations.aevalIff) (e := fun _ => submoduleInProof_46 I.y)
+      have h2 := CondSuccCondition.pi (F := fun _ : Fin N => I.y) (F' := fun _ => FamilyOperations.aevalIff) (e := fun _ => uniformRadius I.y)
         (fun _ => h0) _ hZImpl
       have hz : (FamImpl.pi fun _ : Fin N => (FamilyOperations.aevalIff : FamImpl w (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q))).Y
           (fun o => boxFrame (Γ := fun _ => ZMod q) (X o)) = 0 :=
@@ -150,9 +150,9 @@ theorem NeZeroMatrixToNNRealData.existsMatrixDiagonal {sc : UltrafilterTendstoAt
       rw [hz, sqrtIdentity_16 N (submoduleNonneg_2 I.y)] at h2
       calc radius (y'.Y X) = dist ((FamImpl.pi fun _ : Fin N => I.y).Y fun o => boxFrame (Γ := fun _ => ZMod q) (X o)) 0 :=
             rfl
-        _ ≤ Real.sqrt N * submoduleInProof_46 I.y := h2
+        _ ≤ Real.sqrt N * uniformRadius I.y := h2
         _ ≤ Real.sqrt N * ν := mul_le_mul_of_nonneg_left I.filterLeB (Real.sqrt_nonneg _)
-    · rw [submoduleInProof_46, dif_neg hX]
+    · rw [uniformRadius, dif_neg hX]
       exact mul_nonneg (Real.sqrt_nonneg _) (le_trans (submoduleNonneg_2 I.y) I.filterLeB)
   ·
     intro Q _ hQ hlo J

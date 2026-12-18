@@ -359,16 +359,16 @@ theorem integralBoundEqMatrix {V : CoeffConstantZeroCondition n} (h : ∀ x ∈ 
 
 variable {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n}
 theorem disjointCen (t : D.valuationPrimes U y) : Disjoint (D.cenImpl U) U := Submodule.disjoint_def.2 fun z a b => by
-  have := t.2 (U ⊓ (⊥ : CoeffConstantZeroCondition 1).comap (of fun _ => z ᵥ* isKillingDistinct D.L ℚ).mulVecLin) (fun x p x' p' => ⟨t.1.2.1 x p.1 x' p'.1,
-    funext fun _ => (dotProduct_mulVec z (isKillingDistinct D.L ℚ) (ad D.L ℚ x *ᵥ x')).symm.trans (neg_eq_zero (a := (_ : ℚ)).1 (by
+  have := t.2 (U ⊓ (⊥ : CoeffConstantZeroCondition 1).comap (of fun _ => z ᵥ* killingMatrix D.L ℚ).mulVecLin) (fun x p x' p' => ⟨t.1.2.1 x p.1 x' p'.1,
+    funext fun _ => (dotProduct_mulVec z (killingMatrix D.L ℚ) (ad D.L ℚ x *ᵥ x')).symm.trans (neg_eq_zero (a := (_ : ℚ)).1 (by
       rw [← vecMulTransposeDotProductMulVecEq, cenIff.1 a x p.1, zero_dotProduct]))⟩) fun p m => by
     rw [submoduleIdentity_4]
     refine ⟨m.1, submoduleIffMatrix.2 (Set.mem_of_eq_of_mem (funext fun _ => ?_) (zero_mem _))⟩
-    have : isAdicCompleteIdeal z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ p = 0 := by
+    have : isAdicCompleteIdeal z ⬝ᵥ killingMatrix D.L ℝ *ᵥ p = 0 := by
       rw [← neg_neg p, ← mulVecLinApplyMulVecMulVecEq t.1.1 m.2, ← mulVecDotProductEq, ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq,
         submoduleIff_4.1 (submoduleMembership a) _ (wMembership t.1.2.2 p m.1), zero_dotProduct]
     rw [dotProduct_mulVec] at this
-    simpa [matrixInProof_4, isAdicCompleteIdeal, mulVec, vecMul, dotProduct, isKillingDistinct] using this
+    simpa [matrixInProof_4, isAdicCompleteIdeal, mulVec, vecMul, dotProduct, killingMatrix] using this
   exact funext fun j => Rat.cast_eq_zero.1 (congrFun (wEqZero_2 t.1 _ (submoduleMembership b) (valueEqZero_60 fun x m =>
     (dotProduct_mulVec _ _ _).trans (congrFun (this m).2 0))) j)
 

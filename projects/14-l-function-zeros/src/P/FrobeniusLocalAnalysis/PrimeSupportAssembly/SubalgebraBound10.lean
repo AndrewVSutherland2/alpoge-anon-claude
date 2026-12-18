@@ -27,7 +27,7 @@ theorem logLePow_110 (C : ℝ) (hC : 0 ≤ C) :
   have hx0 : 0 ≤ x := by linarith
   have hs0 : 0 ≤ Real.sqrt x := Real.sqrt_nonneg x
   have hss : Real.sqrt x * Real.sqrt x = x := Real.mul_self_sqrt hx0
-  have differentiableOnEqExp : Real.log x ≤ 2 * Real.sqrt x := by
+  have argumentInProof_397 : Real.log x ≤ 2 * Real.sqrt x := by
     have h1 : Real.log (Real.sqrt x) ≤ Real.sqrt x - 1 :=
       Real.log_le_sub_one_of_pos (Real.sqrt_pos.2 (by linarith))
     rw [Real.log_sqrt hx0] at h1
@@ -36,7 +36,7 @@ theorem logLePow_110 (C : ℝ) (hC : 0 ≤ C) :
     calc 4 * C = Real.sqrt ((4 * C) ^ 2) := (Real.sqrt_sq (by linarith)).symm
       _ ≤ Real.sqrt x := Real.sqrt_le_sqrt ((le_max_right _ _).trans hx)
   calc (x + 2) * (C * Real.log x) ≤ (2 * x) * (C * (2 * Real.sqrt x)) :=
-        mul_le_mul (by linarith) (mul_le_mul_of_nonneg_left differentiableOnEqExp hC)
+        mul_le_mul (by linarith) (mul_le_mul_of_nonneg_left argumentInProof_397 hC)
           (mul_nonneg hC (Real.log_nonneg (by linarith))) (by linarith)
     _ = 4 * C * Real.sqrt x * x := by ring
     _ ≤ Real.sqrt x * Real.sqrt x * x :=

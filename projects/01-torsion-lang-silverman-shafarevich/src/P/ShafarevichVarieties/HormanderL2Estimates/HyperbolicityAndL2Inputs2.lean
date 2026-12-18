@@ -1,7 +1,7 @@
 import P.ShafarevichVarieties.HormanderL2Estimates.ToLexIdentity
 import P.ShafarevichVarieties.AffinePatches.ValuationSubringMatrixCondition
 import P.ShafarevichVarieties.HormanderL2Estimates.SmoothProjectiveModel
-import P.ShafarevichVarieties.HormanderL2Estimates.HyperbolicityAndL2InputsSmooth
+import P.ShafarevichVarieties.HormanderL2Estimates.ExistsChartsLogDerivDetUnit
 import P.ShafarevichVarieties.HormanderL2Estimates.ViscosityLeviFormBound
 import P.ShafarevichVarieties.HormanderL2Estimates.SubMeanValueOffHypersurface
 import P.ShafarevichVarieties.HormanderL2Estimates.DbarEstimateOnCover
@@ -19,7 +19,7 @@ namespace ProjectiveVarieties
 
 theorem resolveProjectiveVarieties_2 : ResolveHyperbolicityAndL2InputsData where
   resolve := exists_smooth_affine_charts
-  projectiveVarieties_6 := hyperbolicityAndL2InputsSmooth
+  projectiveVarieties_6 := exists_charts_logDeriv_det_unit
   le_leviForm_of_isLocalMax_sub := le_leviForm_of_isLocalMax_sub
   sub_mean_value_le_integral := sub_mean_value_le_integral
   weighted_L2_dbar_estimate := weighted_L2_dbar_estimate

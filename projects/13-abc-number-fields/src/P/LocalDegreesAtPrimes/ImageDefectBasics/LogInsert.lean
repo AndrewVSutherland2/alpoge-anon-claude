@@ -98,13 +98,13 @@ theorem subNeZeroLog : ArithmeticAllDegreesFormCondition_74 := by
   have hz : ∀ v, BinaryForms.IsIntegerStepWithin (z v) R := fun v => by
     have := C.E.int v
     rwa [C.lab v, C.range v] at this
-  have differentiableOnEqExp : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ =>
+  have argumentInProof_397 : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ =>
     Real.log_nonneg (Nat.one_le_cast.2 ℓ.2.one_lt.le)
   obtain ⟨-, hint, -, existsSmall, -⟩ := cardCondition A C s Q hNeInProof hQ
   have hz : ∀ v, BinaryForms.IsIntegerStepWithin (z v) R := fun v => by
     have := C.E.int v
     rwa [C.lab v, C.range v] at this
-  have differentiableOnEqExp : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ =>
+  have argumentInProof_397 : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ =>
     Real.log_nonneg (Nat.one_le_cast.2 ℓ.2.one_lt.le)
   have key : ∀ j ∈ Finset.range (2 * (k * R)), ∀ ℓ ∈ 𝔓,
       ∑ v, (padicValInt ℓ (Algebra.norm ℤ (a ℓ v)) / A.dim * ∑ i ∈ Finset.range (2 * R),
@@ -133,7 +133,7 @@ theorem subNeZeroLog : ArithmeticAllDegreesFormCondition_74 := by
     exact this
   have hx0 : ∀ v, 0 ≤ ∑ ℓ ∈ 𝔓, Real.log ℓ *
       (padicValInt ℓ (Algebra.norm ℤ (a ℓ v)) / Module.finrank ℚ A.F : ℝ) :=
-    fun v => Finset.sum_nonneg fun ℓ _ => mul_nonneg (differentiableOnEqExp ℓ) (by positivity)
+    fun v => Finset.sum_nonneg fun ℓ _ => mul_nonneg (argumentInProof_397 ℓ) (by positivity)
   have last : ∑ j ∈ Finset.range (2 * (k * R)), ∑ ℓ ∈ 𝔓, Real.log ℓ *
       ∑ v, (padicValInt ℓ (Algebra.norm ℤ (a ℓ v)) / A.dim * ∑ i ∈ Finset.range (2 * R),
         max (FiniteMassSubmoduleSystem.rank ((arithmeticAllDegreesForm_2 C s Q).step ((k * R : ℕ) - (j : ℝ))) - FiniteMassSubmoduleSystem.rank
@@ -141,7 +141,7 @@ theorem subNeZeroLog : ArithmeticAllDegreesFormCondition_74 := by
       ∑ j ∈ Finset.range (2 * (k * R)), ∑ ℓ ∈ 𝔓,
         Real.log ℓ * (A.B.relGrpOver_4 ℓ (BinaryForms.monomialRow (s, (Q : A.idealMvPowerSeries)) (j + 1)) (C.E.sections (j + 1))).toReal :=
     Finset.sum_le_sum fun j hj => Finset.sum_le_sum fun ℓ hℓ =>
-        mul_le_mul_of_nonneg_left (key j hj ℓ hℓ) (differentiableOnEqExp ℓ)
+        mul_le_mul_of_nonneg_left (key j hj ℓ hℓ) (argumentInProof_397 ℓ)
   beta_reduce
   refine le_trans (Finset.sum_le_sum (ι := Fin k) (N := ℝ) fun v _ =>
       mul_le_mul_of_nonneg_left (comon v) (hx0 v))

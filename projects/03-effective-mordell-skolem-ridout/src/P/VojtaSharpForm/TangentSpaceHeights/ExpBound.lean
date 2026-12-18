@@ -110,7 +110,7 @@ theorem expLePow_10 {X : ℕ} (hX : 2 ≤ X) (S g D : ℕ) (H : ℝ) (hH : H ≤
   set l := Real.log (X : ℝ) with hl
   have hl2Impl : Real.log 2 ≤ l := Real.log_le_log (by norm_num) hX'
   have hl1Impl : (1 : ℝ) ≤ 2 * l := by linarith [Real.log_two_gt_d9]
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := by linarith
+  have argumentInProof_405 : (0 : ℝ) ≤ l := by linarith
   have hg : (0 : ℝ) ≤ g := Nat.cast_nonneg g
   have hD : (0 : ℝ) ≤ D := Nat.cast_nonneg D
   have hkeyImpl : H + 1 ≤ ((g : ℝ) + 1) * ((D : ℝ) + 2) * l := by

@@ -11,13 +11,13 @@ open SiegelOptimalBounds hiding matrixInProof_46
 open SiegelModularVarieties.IntegralClosureBounds hiding PbImpl mvPolynomialInProof_87 mvPolynomialIdentity_57 mvPolynomialMemA
 
 theorem monoLam_3 {j X a : ℕ} (h : Le j X a) : Le (j + 5) X (rtImpl a) :=
-  (Le.pow (j := j + 3) ((h.add (Le.mvPolynomialOfNat (a := 2) (by decide))).mono (by omega)) (Le.mvPolynomialOfNat (a := 3) (by decide))).lamInProof_2 (by
+  (Le.pow (j := j + 3) ((h.add (Le.of_le_65536' (a := 2) (by decide))).mono (by omega)) (Le.of_le_65536' (a := 3) (by decide))).lamInProof_2 (by
     unfold rtImpl; nlinarith [Nat.zero_le a, Nat.zero_le (a * a)])
 theorem expIdentity_5 {X a : ℕ} (hX : SiegelOptimalBounds.IsLarge X) (h : Le 99 X a := by
     repeat' first
-      | exact SiegelOptimalBounds.Le.subInProof_2 le_rfl | exact SiegelOptimalBounds.Le.subInProof_2 (by assumption) | exact SiegelOptimalBounds.Le.mvPolynomialOfNat (by decide)
+      | exact SiegelOptimalBounds.Le.subInProof_2 le_rfl | exact SiegelOptimalBounds.Le.subInProof_2 (by assumption) | exact SiegelOptimalBounds.Le.of_le_65536' (by decide)
       | with_reducible apply PureShimuraBounds.IdealMvPolynomialCondition_6.monoLam_3 | with_reducible apply SiegelOptimalBounds.Le.pow | with_reducible apply SiegelOptimalBounds.Le.mul
-      | with_reducible apply SiegelOptimalBounds.Le.add | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial | exact SiegelOptimalBounds.Le.subInProof_2 (by omega)) : a ≤ E 1 X :=
+      | with_reducible apply SiegelOptimalBounds.Le.add | with_reducible apply SiegelOptimalBounds.Le.factorial | exact SiegelOptimalBounds.Le.subInProof_2 (by omega)) : a ≤ E 1 X :=
   integralBoundEqMin hX h
 theorem singleIdentity : ContainsSpecialLinearCharZero := fun j R _ h => (ackBound_12 (lt_ack_right 5 R).le j).trans (ack_le_ack (Nat.le_succ 5) (h.trans
   ((ackBound_12 (lt_ack_right 5 R).le 1).trans ((ack_succ_right_le_ack_succ_left 5 (R + 1)).trans (ack_mono_right 6 (lt_ack_right 6 R))))))
@@ -29,16 +29,16 @@ def valuationSubringInProof (j X : ℕ) (f : ℕ → ℕ) : Prop := ∃ c, Le j 
 namespace valuationSubringInProof
 variable {j j' X a : ℕ} {f f' : ℕ → ℕ}
 theorem const (a : ℕ) (h : a ≤ X := by omega) : valuationSubringInProof 0 X fun _ => a := ⟨a, .subInProof_2 h, .const a⟩
-theorem idImpl : valuationSubringInProof 0 X fun P => P := ⟨1, .ackBound, .idImpl⟩
+theorem idImpl : valuationSubringInProof 0 X fun P => P := ⟨1, .of_le_65536, .idImpl⟩
 theorem mul (h : valuationSubringInProof j X f) (h' : valuationSubringInProof j' X f') : valuationSubringInProof (max j j' + 1) X fun P => f P * f' P :=
   let ⟨_, a, b⟩ := h; let ⟨_, c, d⟩ := h'; ⟨_, (a.mono (le_max_left _ _)).add (c.mono (le_max_right _ _)), b.mul d⟩
 theorem add (h : valuationSubringInProof j X f) (h' : valuationSubringInProof j' X f') : valuationSubringInProof (max j j' + 1) X fun P => f P + f' P :=
-  let ⟨_, a, b⟩ := h; let ⟨_, c, d⟩ := h'; ⟨_, ((a.mono (le_max_left _ _)).max (c.mono (le_max_right _ _))).add .ackBound, b.add d⟩
+  let ⟨_, a, b⟩ := h; let ⟨_, c, d⟩ := h'; ⟨_, ((a.mono (le_max_left _ _)).max (c.mono (le_max_right _ _))).add .of_le_65536, b.add d⟩
 theorem pow (h : valuationSubringInProof j X f) (n : ℕ) (l : n ≤ X := by omega) : valuationSubringInProof (j + 1) X fun P => f P ^ n :=
   let ⟨_, a, b⟩ := h; ⟨_, a.mul (.subInProof_2 l), b.pow n⟩
 theorem rtImpl (h : valuationSubringInProof j X f) : valuationSubringInProof (j + 2) X fun P => hMap_9.rtImpl (f P) :=
   let ⟨_, a, b⟩ := h
-  ⟨_, ((a.max (.mvPolynomialOfNat (a := 2) (by decide))).add .ackBound).mul (.mvPolynomialOfNat (a := 3) (by decide)), fun P l => le_trans
+  ⟨_, ((a.max (.of_le_65536' (a := 2) (by decide))).add .of_le_65536).mul (.of_le_65536' (a := 3) (by decide)), fun P l => le_trans
     (by unfold hMap_9.rtImpl; nlinarith [Nat.zero_le (f P), Nat.zero_le (f P * f P)]) (((b.add (.const 2)).pow 3) P l)⟩
 theorem ex (h : valuationSubringInProof j X f) (hX : SiegelOptimalBounds.IsLarge X) (l : j ≤ 99 := by decide) : ∀ P, 2 ≤ P → f P ≤ P ^ E 1 X := fun P p =>
   let ⟨_, a, b⟩ := h; (b P p).trans (Nat.pow_le_pow_right (by omega) (integralBoundEqMin hX (a.mono l)))

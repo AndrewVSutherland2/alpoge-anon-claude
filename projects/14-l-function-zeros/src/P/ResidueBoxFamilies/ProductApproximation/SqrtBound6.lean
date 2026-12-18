@@ -30,12 +30,12 @@ theorem sqrtBound_40 {Θ T : ℝ} {K N₃ N₄ : ℕ} (hΘ : 10 ^ 4 ≤ Θ) (hT 
     rw [← Real.rpow_natCast, ← Real.rpow_mul hT0Impl.le]
     congr 1
     norm_num
-  have memComplSingletonIff : T ^ (1 / 20 : ℝ) = (T ^ (1 / 10 ^ 5 : ℝ)) ^ (5000 : ℕ) := by
+  have argumentInProof_436 : T ^ (1 / 20 : ℝ) = (T ^ (1 / 10 ^ 5 : ℝ)) ^ (5000 : ℕ) := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hT0Impl.le]
     congr 1
     norm_num
   have hX : Θ ^ 1260301 ≤ T ^ (1 / 20 : ℝ) := by
-    rw [memComplSingletonIff]
+    rw [argumentInProof_436]
     exact le_trans (pow_le_pow_right₀ hOneStrictBound_2 (by omega)) (hpowImpl 5000)
   have ha0 : (0 : ℝ) ≤ T ^ (-(13 / 20 : ℝ)) := Real.rpow_nonneg hT0Impl.le _
   have hb0Impl : (0 : ℝ) ≤ T ^ (-(9 / 10 : ℝ)) := Real.rpow_nonneg hT0Impl.le _

@@ -7,7 +7,7 @@ open scoped ENNReal NNReal
 open hdHD
 theorem hdHD : MvPolynomialCardCarrierCondition_2 := by
   intro hB hG hU E K _ _ _ _ hK d t m ht d1 hd hm L K' _ _ _ _ _ _ _ _ _ d' ha hd' hD' h hV n s γ γ' hs h1 h2 h3
-  obtain ⟨⟨hK', ht'⟩, differentiableOnEqExp, hupImpl⟩ := hU E K hK d t m ht d1 hd hm L K' d' ha hd' hD'
+  obtain ⟨⟨hK', ht'⟩, argumentInProof_397, hupImpl⟩ := hU E K hK d t m ht d1 hd hm L K' d' ha hd' hD'
   have hAlgebraMapEqHd : d' (algebraMap K K' t) = 1 := by rw [hd', d1, map_one]
   obtain ⟨f, hf, hsum⟩ := finitePlaceEqFinrank hB E L
   obtain ⟨hfin, hsum⟩ := hsum _ h3
@@ -19,7 +19,7 @@ theorem hdHD : MvPolynomialCardCarrierCondition_2 := by
       rw [← hτ, InfinitePlace.comap_mk]⟩)
     (fun w => ⟨by rw [matrixEqAeval_4]; exact (_root_.map_ne_zero _).2 (h2 _).1, fun i => by
       simp only [Matrix.map_apply, algebraMapIdentity_56]
-      exact differentiableOnEqExp _ _ (hf w ▸ (h2 _).2 i)⟩) (by simpa only [matrixEqAeval_4] using hfin)
+      exact argumentInProof_397 _ _ (hf w ▸ (h2 _).2 i)⟩) (by simpa only [matrixEqAeval_4] using hfin)
   simp only [matrixEqAeval_4] at key
   have e := PluricanonicalDegree.mulSumSimpRw E L fun v => Real.log (v (γ v).det)
   have : FiniteDimensional E L := Module.Finite.of_restrictScalars_finite ℚ E L

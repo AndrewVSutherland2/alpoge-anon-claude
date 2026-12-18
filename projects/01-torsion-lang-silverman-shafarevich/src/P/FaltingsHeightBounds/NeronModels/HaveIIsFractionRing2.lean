@@ -61,13 +61,13 @@ public theorem haveIIsFractionRing_3 : IsDomainIsFractionRingCondition := by
     IsLocalization.surj (Algebra.algebraMapSubmonoid Γ(𝒩.left, U) (nonZeroDivisors R)) a
   obtain ⟨⟨b0Impl, submoduleInProof_8⟩, hb⟩ :=
     IsLocalization.surj (Algebra.algebraMapSubmonoid Γ(𝒩.left, U) (nonZeroDivisors R)) (b : Γ(A.toOver.left, V))
-  obtain ⟨aevalMemSubmodule, hra, charZeroSubEqZero⟩ := Submonoid.mem_map.mp measureInProof_2.2
+  obtain ⟨aevalMemSubmodule, hra, argumentInProof_395⟩ := Submonoid.mem_map.mp measureInProof_2.2
   obtain ⟨normLeC, depGt_2, hmb⟩ := Submonoid.mem_map.mp submoduleInProof_8.2
   have ha' : j a0 = a * j measureInProof_2 := ha.symm
   have hb' : j b0Impl = b * j submoduleInProof_8 := hb.symm
   have hb0Impl : ι (b : Γ(A.toOver.left, V)) ≠ 0 := IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors b.2
   refine ⟨𝒩.left.presheaf.germ U z hzUImpl (a0 * submoduleInProof_8), 𝒩.left.presheaf.germ U z hzUImpl (b0Impl * measureInProof_2), ?_, ?_⟩
-  · rw [hψ, map_mul, hb', map_mul, map_mul, ← charZeroSubEqZero, ← hmb]
+  · rw [hψ, map_mul, hb', map_mul, map_mul, ← argumentInProof_395, ← hmb]
     exact mul_ne_zero (mul_ne_zero hb0Impl (hunit normLeC depGt_2)) (hunit aevalMemSubmodule hra)
   · rw [hψ, hψ]
     simp only [map_mul]

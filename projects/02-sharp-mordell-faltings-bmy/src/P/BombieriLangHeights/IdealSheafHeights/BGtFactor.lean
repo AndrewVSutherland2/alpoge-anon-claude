@@ -8,10 +8,10 @@ noncomputable section
 namespace Arithmetic.CharZeroIntermediateFieldCondition_4
 open MvPolynomial Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 
-private theorem bStrictBound {G : ℕ → ℕ} (h : ValuationCondition G) (b : ℕ) : b < G b :=
+private theorem bStrictBound {G : ℕ → ℕ} (h : IsGrowthFunction G) (b : ℕ) : b < G b :=
   lt_of_lt_of_le (Nat.lt_of_lt_of_le (by omega : b < b + 2) (Nat.le_self_pow (by omega) _)) (h.2 b)
 
-private theorem powBoundInProof_132 {G : ℕ → ℕ} (h : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_132 {G : ℕ → ℕ} (h : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b :=
   h.1.monotone_iterate_of_le_map (bStrictBound h b).le hij
 
@@ -176,13 +176,13 @@ theorem bGtFactor : LiftCondition_70 := by
       exact (AevalIsDomainCondition b hb).add (ComapIdentityIsGaloisCondition b hb)
   have key : ∀ f ∈ gen c, AlgOfSize g E.y f → IsIntegral R' (D f / f) := by
     intro f hf hfsImpl
-    by_cases rEqZero : f = 0
-    · rw [rEqZero, div_zero]
+    by_cases argumentInProof_438 : f = 0
+    · rw [argumentInProof_438, div_zero]
       exact isIntegral_zero
-    obtain ⟨a, ValuationSubringOverCondition, n, hfeq, valuationCondition_94, hasImpl, hHrootsFactor, hroots⟩ := factor E g γ c f hfam hf rEqZero hfsImpl
+    obtain ⟨a, ValuationSubringOverCondition, n, hfeq, valuationCondition_94, hasImpl, hHrootsFactor, hroots⟩ := factor E g γ c f hfam hf argumentInProof_438 hfsImpl
     have ha0 : a ≠ 0 := by
       rintro rfl
-      exact rEqZero (by rw [hfeq, zero_mul])
+      exact argumentInProof_438 (by rw [hfeq, zero_mul])
     have hprodImpl : ∀ s ⊆ ValuationSubringOverCondition, (∏ b ∈ s, (c none - b) ^ n b) ≠ 0 ∧
         IsIntegral R' (D (∏ b ∈ s, (c none - b) ^ n b) / ∏ b ∈ s, (c none - b) ^ n b) := by
       intro s

@@ -35,7 +35,7 @@ theorem valueNonnegLog : NumberFieldNatDegreeCondition_2 := by
   intro F _ _ P n b x hP hb
   have hx := valueNonneg_2 x
   have hb₀ : 0 ≤ b := (valueNonneg_2 _).trans (hb 0)
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by linarith [Real.log_two_lt_d9]
   have hn : (0 : ℝ) ≤ n := n.cast_nonneg
   have h := coeffLeLog_2 b x n P hP hb
   nlinarith

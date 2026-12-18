@@ -8,10 +8,10 @@ variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
 theorem withLpIdentity {w : Valuation F Γ} {a b : F} (h : w (a + b) < w a) : w b = w a := by
   rw [← w.map_neg a] at h ⊢; exact w.map_eq_of_sub_lt (by rwa [sub_neg_eq_add, add_comm])
 
-theorem SubMatrixRelEqCases.castAddEqV {u : Fin 4 → F} (s : SubMatrixRelEqCases D u) : u 0 + u 1 + u 2 + u 3 = 0 := by
+theorem FourTermSolution.castAddEqV {u : Fin 4 → F} (s : FourTermSolution D u) : u 0 + u 1 + u 2 + u 3 = 0 := by
   simpa [Fin.sum_univ_four] using s.eq
 
-theorem maxIdentityTransEqLt {u : Fin 4 → F} (s : SubMatrixRelEqCases D u) {w : Valuation F Γ} (h : w (u 0 + u 1) < maxCoordinateValuation w u) :
+theorem maxIdentityTransEqLt {u : Fin 4 → F} (s : FourTermSolution D u) {w : Valuation F Γ} (h : w (u 0 + u 1) < maxCoordinateValuation w u) :
     (w (u 0) = maxCoordinateValuation w u ∧ w (u 1) = maxCoordinateValuation w u) ∨
       (w (u 0) < maxCoordinateValuation w u ∧ w (u 1) < maxCoordinateValuation w u ∧ w (u 2) = maxCoordinateValuation w u ∧ w (u 3) = maxCoordinateValuation w u) := by
   obtain ⟨n, hn⟩ := existsExistsMemEqSupUniv_2 w u
@@ -29,7 +29,7 @@ theorem maxIdentityTransEqLt {u : Fin 4 → F} (s : SubMatrixRelEqCases D u) {w 
   · exact ⟨(withLpIdentity (by rw [add_comm]; exact h.trans_eq hn.symm)).trans hn, hn⟩
 
 def subringAlgebraicNumbers (w : Valuation F Γ) (v : Fin 4 → F) : Prop := w (v 0) < w (v 3) ∧ w (v 1) < w (v 3)
-theorem subringAlgebraicNumbers.mvPolynomialIdentity {v : Fin 4 → F} (s : SubMatrixRelEqCases D v) {w : Valuation F Γ} (h : subringAlgebraicNumbers w v) :
+theorem subringAlgebraicNumbers.mvPolynomialIdentity {v : Fin 4 → F} (s : FourTermSolution D v) {w : Valuation F Γ} (h : subringAlgebraicNumbers w v) :
     w (v 2) = w (v 3) ∧ w (v 3) = maxCoordinateValuation w v := by
   have e : w (v 2) = w (v 3) := withLpIdentity (by
     rw [show v 3 + v 2 = -(v 0 + v 1) by linear_combination s.castAddEqV, w.map_neg]; exact w.map_add_lt h.1 h.2)
@@ -38,9 +38,9 @@ theorem subringAlgebraicNumbers.mvPolynomialIdentity {v : Fin 4 → F} (s : SubM
   exacts [h.1.le, h.2.le, e.le, le_rfl]
 
 theorem subringIdentityStrictBound [IsAlgClosed K] [CharZero K] (hA : LocValCondition) (hB : LocValCondition_2) (hC : LocValCondition_3) (hD : SubmonoidEndNonnegativeCondition) (hL : Loc)
-    {v : Fin 4 → F} (s : SubMatrixRelEqCases D v) {w : Valuation F Γ} {δ q : F → F} (h2 : w 2 < 1) (ap : IsHomogeneousSubalgebraCondition 2 w δ)
+    {v : Fin 4 → F} (s : FourTermSolution D v) {w : Valuation F Γ} {δ q : F → F} (h2 : w 2 < 1) (ap : IsApproximateDerivation 2 w δ)
     (fr : BoundMaxOfFnData w δ q) (r : ∀ k, SubmoduleGenCondition D w δ q v k ↔ k = 0 ∨ k = 1) :
-    (subringAlgebraicNumbers w v → (w (analyticAtIdentity D v 0 1 3) * w (analyticAtIdentity D v 1 3 3)) ^ 7 = dEqAdd D w δ v ∧ w (analyticAtIdentity D v 0 3 3) = w (analyticAtIdentity D v 1 3 3)) ∧
+    (subringAlgebraicNumbers w v → (w (analyticAtIdentity D v 0 1 3) * w (analyticAtIdentity D v 1 3 3)) ^ 7 = wronskianThreshold D w δ v ∧ w (analyticAtIdentity D v 0 3 3) = w (analyticAtIdentity D v 1 3 3)) ∧
     (¬ subringAlgebraicNumbers w v → w (v 0) = maxCoordinateValuation w v ∧ w (v 1) = maxCoordinateValuation w v ∧
       (w (v 2) = maxCoordinateValuation w v → w (v 3) = maxCoordinateValuation w v → w (subringIdentity D (v 0 / v 1)) < w (subringIdentity D (v 0 / v 3)))) := by
   have subIsSymm := hL.2.1 K F D v s w δ q h2 ap fr
@@ -68,7 +68,7 @@ theorem subringIdentityStrictBound [IsAlgClosed K] [CharZero K] (hA : LocValCond
   · exact hC hL K F D v s w δ q h2 ap fr z ((r 0).2 (.inl rfl)) ((r 1).2 (.inr rfl)) (by rw [r]; decide)
       (by rw [r]; decide)
   obtain ⟨i, z⟩ := z
-  rw [toFunInvFun, pairedWronskianRatio, unfoldValuationEq, unfoldValuationEq] at z
+  rw [pairSwapped, pairedWronskianRatio, unfoldValuationEq, unfoldValuationEq] at z
   fin_cases i
   · obtain ⟨d1, d2⟩ := hD K F D v s w z
     rcases maxIdentityTransEqLt s d1 with p | p
@@ -82,19 +82,19 @@ theorem subringIdentityStrictBound [IsAlgClosed K] [CharZero K] (hA : LocValCond
     · exact absurd ((kill 1 2 0 3 (by decide) (by rw [max_comm, unfoldSubringIdentityEq w s.ne 1 2]; exact z)).1 k2Impl.2 (.inr rfl))
         (by decide)
 
-theorem DualNumberInProof.algebraMapIdentity_26 (S : DualNumberInProof 2 K F D) (d : S.Dir) (c : K) : S.w d (algebraMap K F c) = S.finsuppStrictBound (algebraMap K F c) := by
+theorem DualNumberInProof.algebraMapIdentity_26 (S : DirectionalSystem 2 K F D) (d : S.Dir) (c : K) : S.w d (algebraMap K F c) = S.baseValuation (algebraMap K F c) := by
   rcases eq_or_ne (algebraMap K F c) 0 with z | n
   · simp [z]
-  exact aEqB_8 (by simpa using n) (by simpa using n) (S.size _ _) (by rw [S.const, S.hPrimrecSuccEqZero])
+  exact aEqB_8 (by simpa using n) (by simpa using n) (S.size _ _) (by rw [S.const, S.ord_baseValuation_eq_zero])
 
-theorem ofRealEqZero [CharZero K] (S : DualNumberInProof 2 K F D) (d : S.Dir) {η e : F} (he : ∀ d, S.w d e = 1) (h1 : S.w d η < 1)
-    (h2 : ¬ S.finsuppStrictBound η < 1) : S.finsuppStrictBound η = 1 ∧ S.w d (1 - η) = 1 ∧ S.w d η ^ 2 ≤ S.w d (1 - e * (1 - η) ^ 6) ∧
+theorem ofRealEqZero [CharZero K] (S : DirectionalSystem 2 K F D) (d : S.Dir) {η e : F} (he : ∀ d, S.w d e = 1) (h1 : S.w d η < 1)
+    (h2 : ¬ S.baseValuation η < 1) : S.baseValuation η = 1 ∧ S.w d (1 - η) = 1 ∧ S.w d η ^ 2 ≤ S.w d (1 - e * (1 - η) ^ 6) ∧
       S.w d (1 - e * (1 - η) ^ 6) ≤ 1 := by
   have p1 := (S.w d).map_one_sub_of_lt h1
-  have e0 : S.finsuppStrictBound η = 1 := le_antisymm (by simpa using DualNumberInProof.notLtAbsurdLe S d (h := 1) (by simpa using h1.le)) (not_lt.1 h2)
+  have e0 : S.baseValuation η = 1 := le_antisymm (by simpa using DualNumberInProof.notLtAbsurdLe S d (h := 1) (by simpa using h1.le)) (not_lt.1 h2)
   refine ⟨e0, p1, ?_, (S.w d).map_sub_le (by simp) (by simp [he, p1])⟩
   obtain ⟨c, hc⟩ := S.regular e fun d => (he d).le
-  have smImpl : ∀ g, S.finsuppStrictBound g < 1 → S.w d g < S.w d η ^ 2 := fun g hg => by
+  have smImpl : ∀ g, S.baseValuation g < 1 → S.w d g < S.w d η ^ 2 := fun g hg => by
     rw [← map_pow]; exact DualNumberInProof.eqOrNeZeroLtIffLt S d (by simpa [e0] using hg)
   have s1 : S.w d η ^ 2 < 1 := pow_lt_one₀ zero_le' h1 (by norm_num)
   have c1 : S.w d (algebraMap K F c) = 1 := by
@@ -109,7 +109,7 @@ theorem ofRealEqZero [CharZero K] (S : DualNumberInProof 2 K F D) (d : S.Dir) {�
   have t : S.w d ((e - algebraMap K F c) * (1 - η) ^ 6) < S.w d η ^ 2 := by simpa [p1] using smImpl _ hc
   have eq : 1 - e * (1 - η) ^ 6 = algebraMap K F (1 - c) - M - (e - algebraMap K F c) * (1 - η) ^ 6 := by
     simp only [M, map_sub, map_one]; ring
-  by_cases k : S.finsuppStrictBound (algebraMap K F (1 - c)) < 1
+  by_cases k : S.baseValuation (algebraMap K F (1 - c)) < 1
   · refine (m.symm.trans (((S.w d).map_neg M).symm.trans ((S.w d).map_eq_of_sub_lt ?_).symm)).le
     rw [Valuation.map_neg, m]
     convert (S.w d).map_sub_lt (smImpl _ k) t using 2

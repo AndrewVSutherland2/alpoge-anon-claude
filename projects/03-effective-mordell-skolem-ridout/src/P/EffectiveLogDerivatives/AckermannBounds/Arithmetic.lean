@@ -21,7 +21,7 @@ structure SectionsConesFramesSeparatesData (M₁ : ℕ → ℕ) (M₂ M₃ : ℕ
   submoduleInProof_202 : EvenCarrierMatrixDetCondition M₃ G
 
 structure BirationalData : Prop where
-  bGt : ValuationConditionJumpCondition
+  bGt : GrowthIterationLaws
   diagonal : ThetaConstDiagonalProduct
   invertible : CharZeroMatrixCondition_3
   volume : LiftBelowConditionCondition_2
@@ -64,14 +64,14 @@ def arithmeticInProof_12 (M₁ : ℕ → ℕ) (M₂ M₃ : ℕ → ℕ → ℕ) 
   let N := powLeAdd (max g 2) n
   M₁ (max g 2) * (M₂ (max g 2) N * M₃ (max g 2) N * M₃ (max g 2) (arithmeticAbelianHeights_60 (max g 2) N))
 
-theorem jumpGt_3 (S : BirationalData) {M₁ : ℕ → ℕ} {M₂ M₃ : ℕ → ℕ → ℕ} {G : ℕ → ℕ} (hG : ValuationCondition G)
-    (h : ChainLiftValidData G (SectionsConesFramesSeparatesData M₁ M₂ M₃)) :
+theorem jumpGt_3 (S : BirationalData) {M₁ : ℕ → ℕ} {M₂ M₃ : ℕ → ℕ → ℕ} {G : ℕ → ℕ} (hG : IsGrowthFunction G)
+    (h : HoldsAbove G (SectionsConesFramesSeparatesData M₁ M₂ M₃)) :
     HalfDimBoundWith (arithmeticInProof_12 M₁ M₂ M₃) fun g n M d => jump^[6] G (g + n + M + d) := by
-  have good : ∀ i, ValuationCondition (jump^[i] G) := fun i => by
+  have good : ∀ i, IsGrowthFunction (jump^[i] G) := fun i => by
     induction i with
     | zero => exact hG
     | succ i ih => rw [Function.iterate_succ_apply']; exact (S.bGt _ ih).2.2.1
-  have J : ∀ i j, ClosedConditionDimCondition 1 (jump^[i] G) (jump^[1 + j + i] G) := fun i j => by
+  have J : ∀ i j, JumpLift 1 (jump^[i] G) (jump^[1 + j + i] G) := fun i j => by
     rw [Function.iterate_add_apply]; exact (S.bGt _ (good i)).2.2.2.2.2.2.2.2.2.1 1 j
   have L : ∀ i j, Lift (jump^[i] G) (jump^[1 + j + i] G) := fun i j =>
     ((S.bGt _ (good i)).2.2.2.2.2.2.2.2.2.2 0 _ (J i j)).1

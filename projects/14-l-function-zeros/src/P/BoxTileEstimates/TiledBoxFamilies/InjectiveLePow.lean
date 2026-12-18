@@ -132,12 +132,12 @@ theorem injectiveLePow_5 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
     linarith
   have hdn : dist X Y * radius (entropyFiltration (w.A.res P) B') ≤
       ((sc.T ^ c₁)⁻¹ + 40 / σ') * √(∑ α, Real.log (Q α)) := by
-    have memComplSingletonIff : (sc.T ^ c₁)⁻¹ + 20 / (σ' : ℝ) ≤ (sc.T ^ c₁)⁻¹ + 40 / σ' := by
+    have argumentInProof_436 : (sc.T ^ c₁)⁻¹ + 20 / (σ' : ℝ) ≤ (sc.T ^ c₁)⁻¹ + 40 / σ' := by
       gcongr
       norm_num
     calc dist X Y * radius (entropyFiltration (w.A.res P) B') ≤ ((sc.T ^ c₁)⁻¹ + 20 / (σ' : ℝ)) * √(∑ α, Real.log (Q α)) :=
           mul_le_mul hd sqrtLog_7 (valueNonneg _) (by positivity)
-      _ ≤ _ := mul_le_mul_of_nonneg_right memComplSingletonIff (Real.sqrt_nonneg _)
+      _ ≤ _ := mul_le_mul_of_nonneg_right argumentInProof_436 (Real.sqrt_nonneg _)
   linarith
 
 end ArtinLSeries.BoxTileEstimates.BoxDepthTheory

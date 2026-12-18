@@ -44,13 +44,13 @@ private theorem integralIdentityEqNatAbs {x x' : PartitionPath MixedAlphabetInde
 
 private theorem stepBoundInProof_43 {x x' : PartitionPath MixedAlphabetIndex} (hx : x.IsFinitelySupportedFiltration) (hx' : x'.IsFinitelySupportedFiltration) (b b' t : ℝ) :
     D.grpOverPrimes_2.grpOver ((Z.F x).step b ⊔ (Z.F x').step b') ≤ D.R.subInProof_76 x b t ⊔ D.R.subInProof_76 x' b' t := by
-  obtain ⟨ξ, hValueNeZero_17⟩ : ∃ ξ : ℝ≥0, (ξ : ℝ) = Real.exp t := ⟨⟨_, (Real.exp_pos t).le⟩, rfl⟩
+  obtain ⟨ξ, argumentInProof_430⟩ : ∃ ξ : ℝ≥0, (ξ : ℝ) = Real.exp t := ⟨⟨_, (Real.exp_pos t).le⟩, rfl⟩
   have hξ : ξ ≠ 0 := by
-    rw [← NNReal.coe_ne_zero, hValueNeZero_17]
+    rw [← NNReal.coe_ne_zero, argumentInProof_430]
     positivity
   have step_eq : ∀ {z : PartitionPath MixedAlphabetIndex}, z.IsFinitelySupportedFiltration → ∀ c,
       (Z.F (z.dilate (Real.exp t))).step (Real.exp t * c) = (Z.F z).step c := fun hz c => by
-    rw [← hValueNeZero_17, Z.rep.evalIffEqScaleRoots aevalIffImpMap Z.model hz hξ, L2Filtration.stepBoundInProof hξ,
+    rw [← argumentInProof_430, Z.rep.evalIffEqScaleRoots aevalIffImpMap Z.model hz hξ, L2Filtration.stepBoundInProof hξ,
       mul_div_cancel_left₀ _ (NNReal.coe_ne_zero.2 hξ)]
   have hX := aevalIffImpMap.scale hx (Real.exp_pos t)
   have hX' := aevalIffImpMap.scale hx' (Real.exp_pos t)

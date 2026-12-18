@@ -105,16 +105,16 @@ def ForAllDataZModCondition_2 : Prop := ForAllDataInProof fun _ _ e n _ Z v => �
 def ForAllDataPlaceCondition : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ q W, Z.NormalizedAt v q W → ∀ p ∈ zMod_104 e n,
   Z.size v W p ≤ q ∨ ∃ m : ℕ, Z.FinInfCondition v q m ∧ ∀ a ∈ p.2, a + m ∉ p.2
 
-def AddSubmonoidIsFormCondition : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ q W S, Z.NormalizedAt v q W → GenusBoxCondition e n S →
+def AddSubmonoidIsFormCondition : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ q W S, Z.NormalizedAt v q W → IsAdmissibleSubset e n S →
   W ^ n * v (Z.aevalIdentity_4 S) ≤ q ^ n ∧ (∀ m, Z.FinInfCondition v q m → W ^ n * v (Z.aevalIdentity_4 S) ≤ q ^ (n + 1)) ∧
   ∀ k, W ^ n * v (Z.aevalIdentity_4 S) * v (Z.x k) ≤ 1
 
 def SmallSizeOfNonintegralPoint : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ q W k, Z.NormalizedAt v q W → 1 < v (Z.x k) →
   ∃ p ∈ zMod_104 e n, Z.size v W p ≤ q ^ 2
 
-def RegularImpl : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ q W S k, Z.NormalizedAt v q W → GenusBoxCondition e n S →
+def RegularImpl : Prop := ForAllDataInProof fun _ _ e n _ Z v => ∀ q W S k, Z.NormalizedAt v q W → IsAdmissibleSubset e n S →
   (W ^ expBound e n * v (Z.existsMatrixTrace S)) ^ (expBound e n + 1) * max 1 (v (Z.x k)) ≤ q ^ (expBound e n * (expBound e n + 1))
 
-def NeZeroCondition : Prop := ∀ (e n : ℕ) [NeZero n], 2 ≤ e → e + 3 ≤ n → ∃ S, GenusBoxCondition e n S
+def NeZeroCondition : Prop := ∀ (e n : ℕ) [NeZero n], 2 ≤ e → e + 3 ≤ n → ∃ S, IsAdmissibleSubset e n S
 
 end Arithmetic.MinimalPeriodExistsTheory

@@ -82,6 +82,6 @@ def SubringContainsSpecialLinear : Prop := ∀ n (L : LieLattice n) J r (θ : Fi
   ∃ (δ D : ℕ) (K : IntermediateField ℚ ℂ), FinitelyGeneratedOfDegree D K ∧ ζ ∈ K ∧ CutOutOverField L J θ K δ V
 def MvPolynomialSubgroupCondition_8 : Prop := ForAllData fun L J M s => ∀ Γ, Index L J Γ s → Pair L J (Γ ⊓ congruenceSubgroup L J M) M (ackermannBound s)
 def LamSurjectiveCondition_2 : Prop := SubMembershipContainsSpecialLinear → SubMembershipRelIndexCondition → SubmoduleAevalConditionCondition → mvPolynomialInProof_154 → IsOfFinAddOrderLinearIndependent → ContainsSpecialLinearSubMembership → ∀ F, ContainsSpecialLinearAckMinpolyData F → CanonicalModels.ModelSpecCondition_3 F → MvPolynomialSubgroupCondition_8
-def MvPolynomialEvalCondition_4 : Prop := SubringContainsSpecialLinear → MvPolynomialSubgroupCondition_8 → CoeffCondition → ForAllDataCardCarrierCondition
+def MvPolynomialEvalCondition_4 : Prop := SubringContainsSpecialLinear → MvPolynomialSubgroupCondition_8 → OptimalBoundsAndSpecialEquations → ForAllDataCardCarrierCondition
 
 end PureShimuraBounds.SepSmulRightInjectiveTheory

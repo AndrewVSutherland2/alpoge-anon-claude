@@ -56,7 +56,7 @@ theorem mulGt_76 (B : IsLarge R) (l : Fintype.card σ + Fintype.card τ ≤ R) (
 end
 
 theorem coneImpl (polynomialInProof : MatrixIsCompactCondition) (cardIdentity_2 : ContainsSpecialLinearCardCondition_13) (F : ℕ → ℕ) (g : submoduleCompletion F) : BasisAevalIdentityCondition F := fun D R Q B hB M w r θ l s bs v => by
-  obtain ⟨⟨𝒯, b, one⟩, finsuppStrictBound, pairIdentity, -, full⟩ := bs
+  obtain ⟨⟨𝒯, b, one⟩, argumentInProof_399, pairIdentity, -, full⟩ := bs
   have argumentInProof_141 : IsLarge B := le_trans Q.sd.1 hB
   have n1 : D.n ≤ B := Q.sd.2.1.1.trans hB
   have L := memPtsCastLe (maxIdentity (D := D) l.1 l.2.1) (relIntermediateField g (ValInvImpTheory.finrankEqSubmodule (j := 1) argumentInProof_141 (ValInvImpTheory.powIdentity_2 l.2.2) (ValInvImpTheory.finrankEqSubmodule (j := 0) argumentInProof_141 (ValInvImpTheory.powIdentity_2 n1) (ValInvImpTheory.coeffEqSupport argumentInProof_141 (by decide)))))
@@ -72,7 +72,7 @@ theorem coneImpl (polynomialInProof : MatrixIsCompactCondition) (cardIdentity_2 
   have Z := matrixCommuteEq (cardIdentity_2 D (D.subMembership M) w (Fin r) θ (F (F B)) _ (F (F (F (F (F B))))) {y | subgroupEquiv_3 D (F (F (F (F B)))) y} (fun y h => h.1.1)
     (le_trans B2Impl ((u _).trans hNLeT_2)) ((Fintype.card_fin r).le.trans (le_trans (by omega) (primrecGtUnpair.trans ((u _).trans hNLeT_2))))
     ((relIntermediateField g mulLePow).trans hNLeT_2) le_rfl (fun i => arithmeticActionIff.2 (pairIdentity i)) (fun k n f => Q.dim (F B) (hB.le.trans (u _)) _ k n f L)
-    (polynomialInProof D M w (Fin r) θ l.1 l.2.1 finsuppStrictBound ⟨pairIdentity, fun k f h => by
+    (polynomialInProof D M w (Fin r) θ l.1 l.2.1 argumentInProof_399 ⟨pairIdentity, fun k f h => by
       obtain ⟨P, p, e⟩ := full k f h
       exact (hb p).imp fun C c y m => e y m ▸ c _⟩).2.1
     (fun y h => v _ (primrecGtUnpair.trans ((u _).trans (u _))) y h) fun j hj f sf h => Q.subringEqOne (F (F (F B))) (hB.le.trans (primrecGtUnpair.trans (u _))) _ _
@@ -89,7 +89,7 @@ theorem bsIdealSpan (lv : PureShimura.F.MemCongruenceSubgroupIff) (ho : mvPolyno
   fun ld cn D D' α z M' R sd flagInProof_2 l' sα sz mp M w w' r r' θ θ' Q l s bs bs' v v' => by
   obtain ⟨Γ, q, k, hLiftIdentity_2, q0, idealSpan_3, G⟩ := ld D D' α z M' R sd flagInProof_2 l' sα sz mp
   have C := cn D R Q R le_rfl M w r θ l (by omega) bs v
-  obtain ⟨⟨𝒯, b, -⟩, finsuppStrictBound, pairIdentity, -, full⟩ := bs
+  obtain ⟨⟨𝒯, b, -⟩, argumentInProof_399, pairIdentity, -, full⟩ := bs
   obtain ⟨⟨finiteSet, b', -⟩, -, hValueEqZero_32, -, -⟩ := bs'
   have valueEqZero_22 := maxIdentity (D := D) l.1 l.2.1
   have singleMembership : Γ.relIndex (D.subMembership M) ≠ 0 := fun e => hLiftIdentity_2.2.1.ne' (Subgroup.relIndex_eq_zero_of_le_right valueEqZero_22.1 e)
@@ -136,7 +136,7 @@ theorem bsIdealSpan (lv : PureShimura.F.MemCongruenceSubgroupIff) (ho : mvPolyno
       rw [mul_eq_zero, map_pow, or_iff_right (pow_ne_zero _ (g1 y (Finset.mem_singleton_self y)))] at this
       exact (congrArg (eval · P) (funext fun i => mul_mul_mul_comm _ _ _ _)).trans
         ((OptimalSubvarieties.mvPolynomialIdentity_2 hP (c * c') _).trans (mul_eq_zero_of_right _ ((pow_eq_zero_iff q0.ne').1 this)))⟩
-  obtain ⟨γ, hγ, s', s0, rfl⟩ := pNeNatDegree_2 lv ho nu (t := fun y => θ' (matrixInProof_4 α *ᵥ y + z)) (k := k * w') singleMembership finsuppStrictBound q0
+  obtain ⟨γ, hγ, s', s0, rfl⟩ := pNeNatDegree_2 lv ho nu (t := fun y => θ' (matrixInProof_4 α *ᵥ y + z)) (k := k * w') singleMembership argumentInProof_399 q0
     (fun y m => b'.model.ne _ (mp.mem y m)) full (fun Ξ a => (G Ξ a).elim fun G h => ⟨fun y => G y ^ w', fun y m =>
       pow_ne_zero _ (h.2.1 y m), fun P p => arithmeticActionIff.1 (h.2.2 w' _ (subringGtMvPolynomial hValueEqZero_32 p (mul_comm _ _)))⟩) hx
     (smul_ne_zero t0 (b.model.ne x hx)) (u := p₂) (Function.ne_iff.2 n) fun P p a => h _ hd P p fun y m => a y m.1.1

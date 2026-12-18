@@ -219,14 +219,14 @@ theorem mulEqZero_51 {K : Type} [Field K] (M : Matrix (Fin 2) (Fin 2) K)
     M 0 0 * (v 0 * w 1 - v 1 * w 0) = 0)).resolve_right hD
   have hPermIdentity : M 0 1 = 0 := (mul_eq_zero.mp (by linear_combination v 0 * hw0 - w 0 * hv0Impl :
     M 0 1 * (v 0 * w 1 - v 1 * w 0) = 0)).resolve_right hD
-  have subNeZero : M 1 0 = 0 := (mul_eq_zero.mp (by linear_combination w 1 * hv1 - v 1 * hw1 :
+  have argumentInProof_440 : M 1 0 = 0 := (mul_eq_zero.mp (by linear_combination w 1 * hv1 - v 1 * hw1 :
     M 1 0 * (v 0 * w 1 - v 1 * w 0) = 0)).resolve_right hD
   have e11 : M 1 1 = 0 := (mul_eq_zero.mp (by linear_combination v 0 * hw1 - w 0 * hv1 :
     M 1 1 * (v 0 * w 1 - v 1 * w 0) = 0)).resolve_right hD
   apply hM
   ext i j
   fin_cases i <;> fin_cases j
-  exacts [mulIdentity_22, hPermIdentity, subNeZero, e11]
+  exacts [mulIdentity_22, hPermIdentity, argumentInProof_440, e11]
 
 theorem wIdentity_57 {K : Type} [Field K] (v w : Fin 2 → K) (hvImpl : v ≠ 0)
     (hD : v 0 * w 1 - v 1 * w 0 = 0) : ∃ c : K, w = c • v := by

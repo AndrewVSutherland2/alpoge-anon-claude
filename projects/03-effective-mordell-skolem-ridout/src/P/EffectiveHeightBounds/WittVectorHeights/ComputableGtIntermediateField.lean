@@ -209,7 +209,7 @@ private lemma logHeightLeFinrank_19 {L : Type} [Field L] [NumberField L] {θ : L
       ((minpoly.natDegree_le θ).trans hd))
   have hw : (0 : ℝ) ≤ finrank ℚ L := Nat.cast_nonneg _
   have hd0Impl : (0 : ℝ) ≤ d := Nat.cast_nonneg d
-  have differentiableOnEqExp : 0 ≤ Real.log ((d : ℝ) + 1) := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log ((d : ℝ) + 1) := Real.log_nonneg (by linarith)
   refine (logHeightLeFinrank_7 p θ).trans ?_
   have hN' : (p.natDegree : ℝ) ≤ d := by exact_mod_cast hN
   have htermImpl : ∀ i ∈ Finset.range (p.natDegree + 1),
@@ -356,7 +356,7 @@ private lemma logBound_251 {σ : Type} [Fintype σ] (P : MvPolynomial σ ℤ) {N
 theorem computableGtIntermediateField : ComputableConditionCondition_12 := by
   rintro ⟨G, hCoeffMemSubring, hCLeH_2⟩
   refine ⟨fun N => arithmeticAbelianHeights_254 (G N) N, computableGt_259 hCoeffMemSubring, ?_⟩
-  intro 𝒞 N g d intermediateFieldInProof_6 C₀ a₀ α hsize hCoeffLeN hDLeN hKN hgood_5
+  intro 𝒞 N g d argumentInProof_435 C₀ a₀ α hsize hCoeffLeN hDLeN hKN hgood_5
   obtain ⟨-, -, -, -, -, -, hNBound_7, hNBound_9, hNatDegreeEqLtSuccSelf, -, -, -, hWDvdN, -, -⟩ := hsize
   have carrierInProof_16 := hCLeH_2 N d hDLeN
   set P : ℝ := (N : ℝ) with hPdef

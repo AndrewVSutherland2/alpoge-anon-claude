@@ -46,7 +46,7 @@ private theorem detIdentity_92 {K : Type} [Field K] [CharZero K] {r : ℕ} (A : 
   rw [sumIdentity_429, Matrix.inv_def, ← Matrix.cramer_apply, Matrix.cramer_eq_adjugate_mulVec]
   simp [Matrix.mulVec, dotProduct, Matrix.smul_apply, Ring.inverse_eq_inv', Finset.mul_sum, mul_assoc]
 
-private theorem algOfSize_85 {G : ℕ → ℕ} (hS : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) (E : FieldCharZeroCharZeroQuotData) {r h : ℕ}
+private theorem algOfSize_85 {G : ℕ → ℕ} (hS : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) (E : FieldCharZeroCharZeroQuotData) {r h : ℕ}
     (A : Matrix (Fin r) (Fin r) E.K) (v : Fin r → Derivation ℚ E.K E.K) (b : Fin r) (x : E.K) (hr : r ≤ h)
     (hA : ∀ c d, AlgOfSize h E.y (A c d)) (hx : ∀ c, AlgOfSize h E.y (v c x)) :
     AlgOfSize (G^[3] h) E.y (sumEqRange A⁻¹ v b x) := by
@@ -62,14 +62,14 @@ private theorem algOfSize_85 {G : ℕ → ℕ} (hS : SizeCalculus.ModelCondition
     · exact hA c d
   have hinv : AlgOfSize (G (G h)) E.y (A.det)⁻¹ := (hS.1 E (G h) _ _ hdetImpl hdetImpl).2.2.2.1
   have hAlgOfSizeIdentity_58 : AlgOfSize (G (G h)) E.y (A.updateCol b fun c => v c x).det :=
-    algOfSize (hG.valuationStrictBound_2 (G h)).le hupd
+    algOfSize (hG.lt_apply (G h)).le hupd
   exact (hS.1 E (G (G h)) _ _ hinv hAlgOfSizeIdentity_58).2.1
 
 theorem expansionValuationCondition : LiftProCondition := by
   intro expansion G G' hL hS hV hD X r g e v J hgeImpl hR hvImpl
   classical
   obtain ⟨⟨hκ, hli, heightLeFinrank⟩, hbrImpl⟩ := hvImpl
-  have filterInProof_55 : ValuationCondition G := hL.1
+  have filterInProof_55 : IsGrowthFunction G := hL.1
   have hXs : X.CardNatAbsCondition g := hR.1
   have hElimEqZMod : SizedImpl g X.toFieldCharZeroCharZeroContractionData X.y X.c X.w := hXs
   let E : FieldCharZeroCharZeroQuotData := indepInProof_26 X hElimEqZMod.indep
@@ -147,12 +147,12 @@ theorem expansionValuationCondition : LiftProCondition := by
     have logSc : ∀ x, AlgOfSize (G^[6] e) X.y x → x ∈ X.z.A := fun x hx =>
       hgen x (algOfSize (hL.le (i := 6) le_rfl (by norm_num)) hx)
     have hAlgebraMapEqBy_11 : ∀ c d, A c d ∈ X.z.A := fun c d =>
-      logSc _ (algOfSize (hgeImpl.trans (filterInProof_55.bLePow 6 e)) (hAlgOfSizeIdentity_7 c d))
+      logSc _ (algOfSize (hgeImpl.trans (filterInProof_55.le_iterate 6 e)) (hAlgOfSizeIdentity_7 c d))
     have hAlgOfSizeIdentity_16 : AlgOfSize (G g) X.y A.det :=
       (hS.2.1 E g (Fin r)).2 A (by simpa using hr) hAlgOfSizeIdentity_7
     have hRLeG : X.IntermediateFieldValMaskMaskData (G g) (G (G g)) J :=
-      leTransCastNonneg X (filterInProof_55.valuationStrictBound_2 g).le (hL.le (x := G (G g)) (i := 2) (b := e)
-        (filterInProof_55.powLeSize (i := 2) (j := 2) le_rfl hgeImpl) (by norm_num)) hR
+      leTransCastNonneg X (filterInProof_55.lt_apply g).le (hL.le (x := G (G g)) (i := 2) (b := e)
+        (filterInProof_55.iterate_mono (i := 2) (j := 2) le_rfl hgeImpl) (by norm_num)) hR
     have hDetDistinct : X.z.val A.det ≠ 0 := ((hV X (G g) J).2 hRLeG A.det hAlgOfSizeIdentity_16).1 hA.ne_zero
     have hXe : X.CardNatAbsCondition e := hXSized X hgeImpl hXs
     have transcendentalAlgebraMap_9 : X.LinearIndependentCondition e v := ⟨hκ, hli, fun a i => algOfSize hgeImpl (heightLeFinrank a i)⟩
@@ -160,13 +160,13 @@ theorem expansionValuationCondition : LiftProCondition := by
       intro x hx b
       have hxe : AlgOfSize e X.y x := hΦ.1.2 x hx
       have hvx : ∀ c, AlgOfSize (G e) X.y (v c x) := fun c => (hD X e (Fin r) v hXe transcendentalAlgebraMap_9).2.1 c x hxe
-      have hle : e ≤ G e := (filterInProof_55.valuationStrictBound_2 e).le
+      have hle : e ≤ G e := (filterInProof_55.lt_apply e).le
       have h3 : AlgOfSize (G^[3] (G e)) X.y (v' b x) :=
         algOfSize_85 hS filterInProof_55 E A v b x (hr.trans (hgeImpl.trans hle))
           (fun c d => algOfSize (hgeImpl.trans hle) (hAlgOfSizeIdentity_7 c d)) hvx
-      have h4 : e ≤ G^[3] (G e) := filterInProof_55.bLePow 4 e
+      have h4 : e ≤ G^[3] (G e) := filterInProof_55.le_iterate 4 e
       have levelInProof_20 := (hS.1 E (G^[3] (G e)) _ _ (algOfSize h4 hxe) (algOfSize h4 hxe)).2.2.2.1
-      have h3Impl := algOfSize (filterInProof_55.valuationStrictBound_2 _).le h3
+      have h3Impl := algOfSize (filterInProof_55.lt_apply _).le h3
       have h6Impl := (hS.1 E (G (G^[3] (G e))) _ _ h3Impl levelInProof_20).2.1
       rw [div_eq_mul_inv]
       refine logSc _ (algOfSize ?_ h6Impl)

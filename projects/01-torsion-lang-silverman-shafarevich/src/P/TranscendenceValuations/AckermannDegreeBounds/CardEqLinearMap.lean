@@ -43,7 +43,7 @@ theorem cardEqLinearMap (al : CharZeroFamCondition) (aLePow : RangeAdjoinConditi
     exact ⟨Q, q0, dq.trans (dg.trans (by omega)), e'⟩
   have D : ∀ f : Fin r → ι, aeval (fun p : Fin r × ι => ψ p.1 (v (α p.1) p.2)) (of fun j j' => (X (j, f j') : MvPolynomial _ k)).det =
       (of fun j j' => ψ j (v (α j) (f j'))).det := fun f => (AlgHom.map_det _ _).trans (congrArg det (Matrix.ext fun _ _ => aeval_X _ _))
-  have g1 : g ≤ T 8 (g + g * g + 1) := cardLeMinpoly 8
+  have g1 : g ≤ T 8 (g + g * g + 1) := le_T_of_le 8
   have Q : ∀ l, SubringMonomialIsOfFinAdCondition k (T 20 (T 8 (g + g * g + 1))) b (x l) := fun l => by
     obtain ⟨P, p, dg, e⟩ := (al k _ _ _ _ _ _ F).1 (.C (of fun j j' => X (j, c j')).det * .X +
       .C (of fun j j' => X (j, Function.update c l i j')).det) (algebraMap Ω _ (x l)) (Polynomial.natDegree_linear_le.trans (by omega))
@@ -61,9 +61,9 @@ theorem cardEqLinearMap (al : CharZeroFamCondition) (aLePow : RangeAdjoinConditi
       rw [addApplySumApplyEq m]
       split_ifs <;> simp
   have a : ∀ j, Le j (T 0 g) g := fun _ => .subInProof_2 (xBound_2 0 g)
-  have g2 : T 20 (T 8 (g + g * g + 1)) ≤ T 33 g := addBound_16 (k := 12) (addBound_16 (k := 3) (cMFieldProperties 3 0 (((a 1).add ((a 0).mul (a 0))).add .ackBound)))
+  have g2 : T 20 (T 8 (g + g * g + 1)) ≤ T 33 g := addBound_16 (k := 12) (addBound_16 (k := 3) (le_T_of_tower_bound 3 0 (((a 1).add ((a 0).mul (a 0))).add .of_le_65536)))
   refine ⟨s • U c i x, by rw [map_smul]; exact smul_ne_zero s0 n, fun a => ?_, fun l => (P l).imp fun _ h => ⟨h.1.trans
-    (cMFieldProperties 2 33 ((Le.subInProof_2 g2).add ((Le.subInProof_2 (cardLeMinpoly 33)).mul (.subInProof_2 g2)))), h.2⟩⟩
+    (le_T_of_tower_bound 2 33 ((Le.subInProof_2 g2).add ((Le.subInProof_2 (le_T_of_le 33)).mul (.subInProof_2 g2)))), h.2⟩⟩
   simp only [Pi.smul_apply, smul_assoc, ← Finset.smul_sum, k1Impl, smul_zero]
 
 end SmallPointsDescent.CardLeOfEmbeddingProdUnivOneTheory

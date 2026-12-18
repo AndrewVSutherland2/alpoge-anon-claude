@@ -13,7 +13,7 @@ open scoped Polynomial.Bivariate
 
 namespace Arithmetic.CurveReduction
 
-variable {F : Type} [Field F] [NumberField F] {J : ℝ} {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ}
+variable {F : Type} [Field F] [NumberField F] {J : ℝ} {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ}
 include hG
 
 theorem sizeMaxLePow_4 {p : F[X]} {r : ℕ} (hr : r ≤ G^[i] b) (hp : (sizeMax F J).starRingEndEqPadicAlgCl.size p ≤ G^[i] b) :
@@ -25,7 +25,7 @@ theorem sizeMaxLePow_4 {p : F[X]} {r : ℕ} (hr : r ≤ G^[i] b) (hp : (sizeMax 
   have h1 : (sizeMax F J).starRingEndEqPadicAlgCl.size (p * C p.leadingCoeff⁻¹) ≤ G^[i + 2] b :=
     (sizeMax F J).starRingEndEqPadicAlgCl.mulLeMax hG (hG.up hp (by omega)) ((sizeMax F J).sizeLePow_2 hG hc)
   have h2 : (sizeMax F J).starRingEndEqPadicAlgCl.size ((X : F[X]) ^ (r - p.natDegree)) ≤ G^[i + 2] b :=
-    (sizeMax F J).starRingEndEqPadicAlgCl.derivIdealSheafIterate_pow_le hG ((sizeMax F J).sizeLePow_4 hG)
+    (sizeMax F J).starRingEndEqPadicAlgCl.size_pow_le_iterate_succ hG ((sizeMax F J).sizeLePow_4 hG)
       (hG.up ((Nat.sub_le _ _).trans hr) (by omega))
   exact hG.up ((sizeMax F J).starRingEndEqPadicAlgCl.mulLeMax hG h2 h1) (by omega)
 

@@ -16,7 +16,7 @@ private theorem isUnitZMod_3 {q P : Nat.Primes} (h : P ≠ q) (k : ℕ) :
     ((Nat.coprime_primes q.2 P.2).2 fun e => h (Subtype.ext e.symm)).pow_right k
 
 theorem levelFieldIdentity (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDepData K dep τ)
-    (R : DepSubmoduleDisjointSpanDepData K dep τ) (q : Nat.Primes) (m : ℕ) (g : subgroupEquiv)
+    (R : DepSubmoduleDisjointSpanDepData K dep τ) (q : Nat.Primes) (m : ℕ) (g : mixedRenamingGroup)
     (hoff : ExplicitBoundsCondition (submoduleInProof_91 g R.Z) (submoduleInProof_211 (univInProof K dep τ (((q : ℕ) : ℤ) ^ m)) R.Z) (K.π
         / 4)) :
     DependsOnRenamingTheory.SubmoduleZModCondition_30 K.level R.I R.fieldIdentity g⁻¹ (10 * K.π) 1 := by
@@ -140,7 +140,7 @@ private theorem expDep (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDe
 theorem bounds_and_exists_shear_renaming (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDepData K dep τ) (hg : ValuationCondition_4 R q m) :
     (∀ l, τ l * K.J ≤ (m * depInProof_29 K τ l : ℕ) * Real.log (q : ℕ) ∧
         (m * depInProof_29 K τ l : ℕ) * Real.log (q : ℕ) ≤ 2 * K.J) ∧
-      ∃ mv : (ι → ℤ) → subgroupEquiv, mv 0 = 1 ∧
+      ∃ mv : (ι → ℤ) → mixedRenamingGroup, mv 0 = 1 ∧
         ∀ z, ExpCondition_31 K q (fun l => m * depInProof_29 K τ l) z →
           ExplicitBoundsCondition (submoduleInProof_91 (mv z) R.Z) (submoduleInProof_211 (depInProof_52 K dep τ z) R.Z) K.π ∧
             ExplicitBoundsCondition (submoduleInProof_91 (mv z) R.fieldIdentity) (G.finrankIdentity dep z R.fieldIdentity) K.π := by
@@ -149,7 +149,7 @@ theorem bounds_and_exists_shear_renaming (h : K.AddBoundPowBoundLevelLamLevelDat
       fun β => (.inr (β, true) : DepCarrierDepCarrier K dep) :=
     ⟨fun β β' e => (Prod.mk.inj (injectiveDep hs e)).1,
       fun β β' e => Bool.false_ne_true (Prod.mk.inj (injectiveDep hs e)).2⟩
-  have hex : ∀ z, ∃ g : subgroupEquiv, ExpCondition_31 K q (fun l => m * depInProof_29 K τ l) z →
+  have hex : ∀ z, ∃ g : mixedRenamingGroup, ExpCondition_31 K q (fun l => m * depInProof_29 K τ l) z →
       ExplicitBoundsCondition (submoduleInProof_91 g R.Z) (submoduleInProof_211 (depInProof_52 K dep τ z) R.Z) K.π := fun z => by
     by_cases hz : ExpCondition_31 K q (fun l => m * depInProof_29 K τ l) z
     · obtain ⟨g, hg'⟩ := h.existsSubgroupEquivTopBot (fun β => z (G.FamElimInrDepNilData.submatrixIdentity β)) hsep hs.hCardBound_10

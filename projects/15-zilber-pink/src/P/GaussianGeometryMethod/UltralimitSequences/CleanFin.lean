@@ -17,25 +17,25 @@ variable {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthDat
 def elimInProof_117 [DecidableEq σ] {n : ℕ} (o : Fin n) (t : ℝ≥0) (α : σ) (p : σ × Fin n) : ℝ≥0 :=
   if p.1 = α then elimInProof_7 o t p.2 else 0
 
-theorem elimIdentity_58 [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) (t : ℝ≥0) (α : σ) :
+theorem elimIdentity_58 [DecidableEq σ] {Z : σ → IntVariableSeq} (h : FamImpl R Z) (t : ℝ≥0) (α : σ) :
     W.K Z (elimInProof_117 o t α) = W.elimInProof_26 o t (Z α) :=
   W.iteEqRightIteEqLeftGt h α (elimInProof_7 o t)
 
-theorem matrixEqZero_108 {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) {α γ : σ} (hNeInProof : α ≠ γ) (s t : ℝ≥0) :
+theorem matrixEqZero_108 {Z : σ → IntVariableSeq} (h : FamImpl R Z) {α γ : σ} (hNeInProof : α ≠ γ) (s t : ℝ≥0) :
     matrixInProof (W.elimInProof_26 o s (Z α)) (W.elimInProof_26 o t (Z γ)) = 0 := by
   classical
   rw [← elimIdentity_58 W o h s α, ← elimIdentity_58 W o h t γ, W.matrixEqMin h]
   refine Finset.sum_eq_zero fun δ _ => ?_
   by_cases hδ : δ = α <;> simp [elimInProof_117, hδ, hNeInProof]
 
-theorem elimIdentity_75 {X Y : submoduleProjectiveVarieties} (h : FamImpl R ![X, Y]) (t : ℝ≥0) :
+theorem elimIdentity_75 {X Y : IntVariableSeq} (h : FamImpl R ![X, Y]) (t : ℝ≥0) :
     W.K ![X, Y] (fun p => elimInProof_7 o t p.2) = W.elimInProof_26 o t X ⊞ W.elimInProof_26 o t Y :=
   W.finCasesConvLhsGt h _
 
-theorem elimIdentity_60 {X V : submoduleProjectiveVarieties} (h : FamImpl R ![X, V]) {z}
-    (hs : R.MeasureUniformOnCondition (V + (1 : uniformOnInProof) • X) z) (t : ℝ≥0) :
-    (W.elimInProof_26 o t (V + (1 : uniformOnInProof) • X) ⊞ W.elimInProof_26 o t V : W.X) = W.elimInProof_26 o t X ⊞ W.elimInProof_26 o t V := by
-  have h1 : ∀ᶠ i in (R.U : Filter ℕ), (1 : uniformOnInProof) i ≠ 0 := .of_forall fun _ => one_ne_zero
+theorem elimIdentity_60 {X V : IntVariableSeq} (h : FamImpl R ![X, V]) {z}
+    (hs : R.MeasureUniformOnCondition (V + (1 : IntSeq) • X) z) (t : ℝ≥0) :
+    (W.elimInProof_26 o t (V + (1 : IntSeq) • X) ⊞ W.elimInProof_26 o t V : W.X) = W.elimInProof_26 o t X ⊞ W.elimInProof_26 o t V := by
+  have h1 : ∀ᶠ i in (R.U : Filter ℕ), (1 : IntSeq) i ≠ 0 := .of_forall fun _ => one_ne_zero
   rw [← elimIdentity_75 W o h, ← elimIdentity_75 W o (famInProof_17 h (β := 1) (cGt 1) h1 hs),
     ← updateEqAdd]
   exact W.updateIdentity_2 _ 0 1 1 1 _ zero_ne_one h.1 h.2 (cGt 1) (cGt 1) h1
@@ -44,27 +44,27 @@ theorem elimIdentity_60 {X V : submoduleProjectiveVarieties} (h : FamImpl R ![X,
 theorem valueNonneg_79 : 0 ≤ W.z2Impl :=
   mul_nonneg (Nat.cast_nonneg _) W.hValuePos_7.le
 
-variable {𝔭 : valuationSubringInProof} {𝔖 : Set (ℕ → ℝ)} {r : ℕ} {z : ℕ → ℕ → ℝ} {X L Y V : submoduleProjectiveVarieties} {realInProof_2 lowOnePoint : ℕ → ℝ}
+variable {𝔭 : valuationSubringInProof} {𝔖 : Set (ℕ → ℝ)} {r : ℕ} {z : ℕ → ℕ → ℝ} {X L Y V : IntVariableSeq} {realInProof_2 lowOnePoint : ℕ → ℝ}
 
 theorem distLePow_54 (d : ValuationSubringLocLocXData R 𝔭 r z X L Y realInProof_2 lowOnePoint 1) (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (hc : W.RangeValuationSubringCondition 𝔭 𝔖)
     (hl : W.DepLamCondition 𝔭 𝔖 r z) (hV : R.MeasureUniformOnCondition V (z 0)) (hi : R.ProdRealCondition V ![X, L, Y])
-    (hcd : W.contDiffAtEqFderiv 𝔭 (W.elimInProof_26 o r V) (W.elimInProof_26 o r (V + (1 : uniformOnInProof) • X)) = 0) :
+    (hcd : W.contDiffAtEqFderiv 𝔭 (W.elimInProof_26 o r V) (W.elimInProof_26 o r (V + (1 : IntSeq) • X)) = 0) :
     dist (W.ν 𝔭 (W.elimInProof_26 o r X ⊞ W.elimInProof_26 o r V)) (W.ν 𝔭 (W.elimInProof_26 o r L ⊞ W.elimInProof_26 o r V)) ^ 2 ≤
       (32 * R.n * r + 64 * R.n ^ 2) * W.z2Impl := by
   obtain ⟨hW, hi'⟩ := d.detLogBelow hV hi
   have hsum := d.sizeBound_5 W hl hV hi
   have hLocEqAdd : ∀ i, Loc ((V + L) i) := fun i =>
     ((hV.1 () i).evalEqZero (d.xInProof_7.1 () i)).comp fun c => c.1 + c.2
-  have hVMemL : R.MeasureUniformOnCondition (V + (1 : uniformOnInProof) • L) (z 0) := by
+  have hVMemL : R.MeasureUniformOnCondition (V + (1 : IntSeq) • L) (z 0) := by
     rw [one_smul]
     exact measureRealNonneg_2 hsum hLocEqAdd (d.realConditionFinInf V).symm
   have xMembership_2 : FamImpl R ![X, V] := .famInProof_2 (finCasesInProof (measureRealNonneg hV d.detLog hi 0 d.realInProof_15))
   have fL : FamImpl R ![L, V] := .famInProof_2 (finCasesInProof (measureRealNonneg hV d.detLog hi 1 d.xInProof_7))
   have hloc := W.distLeMul_23 (o := o) hWeightedHomogeneousComponent hc hl hW d.locInProof_4
     (expGt_4 (hW.1 ()) d.detLog hi' 2) d.below
-  have e : W.elimInProof_26 o r (V + (1 : uniformOnInProof) • X + (𝔭.finInf ^ r) • Y) = W.elimInProof_26 o r (V + L) :=
+  have e : W.elimInProof_26 o r (V + (1 : IntSeq) • X + (𝔭.finInf ^ r) • Y) = W.elimInProof_26 o r (V + L) :=
     W.impLocEq _ _ _ (fun _ => ⟨_, hsum⟩) (fun _ => hLocEqAdd) fun _ => (d.realConditionFinInf V).symm
-  rw [e, ← one_smul uniformOnInProof L] at hloc
+  rw [e, ← one_smul IntSeq L] at hloc
   have key := distLePow_3 W hWeightedHomogeneousComponent
     ((matrixEqZero_108 W o (famInProof_17 xMembership_2 d.exp d.ne hW) zero_ne_one r r).trans
     (matrixEqZero_108 W o (famInProof_17 fL (β := 1) (cGt 1) (.of_forall fun _ => one_ne_zero) hVMemL)
@@ -145,7 +145,7 @@ theorem expBound_49 (z : ℕ → ℝ) {k : ℕ} (hk : 1 ≤ k) :
   gcongr
   exact h2.trans (le_self_pow₀ (oneLePow_5 hJImpl) (by omega))
 
-theorem finGtPow {P : ℕ → ℕ} {x} {X₂ : submoduleProjectiveVarieties} (h : R.MeasureUniformOnCondition X x)
+theorem finGtPow {P : ℕ → ℕ} {x} {X₂ : IntVariableSeq} (h : R.MeasureUniformOnCondition X x)
     (h₂ : R.MeasureUniformOnCondition X₂ x) (hc : R.RealZMODCondition (fun i => P i ^ r) X X₂) :
     ValuationSubringLocLocXData R (.fin P) r (fun α i => x i + (r + 1 - α : ℕ) * zModGtSub R i) X X₂
       (adjoinRootMaximalIdeal (fun i => P i ^ r) X X₂) x x 1 := by
@@ -166,7 +166,7 @@ theorem finGtPow {P : ℕ → ℕ} {x} {X₂ : submoduleProjectiveVarieties} (h 
     linarith
 
 theorem distLePow_19 {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i)
-    (hg : W.ValuationCondition 𝔖 P) {x} (hx : StepShiftsMem R 𝔖 x) {X₂ : submoduleProjectiveVarieties} (h : R.MeasureUniformOnCondition X x)
+    (hg : W.ValuationCondition 𝔖 P) {x} (hx : StepShiftsMem R 𝔖 x) {X₂ : IntVariableSeq} (h : R.MeasureUniformOnCondition X x)
     (h₂ : R.MeasureUniformOnCondition X₂ x) (r : ℕ) (hc : R.RealZMODCondition (fun i => P i ^ r) X X₂) :
     dist (W.ν (.fin P) (W.elimInProof_26 o r X)) (W.ν (.fin P) (W.elimInProof_26 o r X₂)) ^ 2 ≤
       (32 * R.n * r + 64 * R.n ^ 2) * W.z2Impl := by
@@ -177,7 +177,7 @@ theorem distLePow_19 {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i
   refine (Real.le_sqrt dist_nonneg h0).1 <| distLeE_6 W o (finInProof_4 hP) hg.1 h h₂
     (zMembership_3 hx) (zMembership_3 hx) d.locInProof_4 hUnfoldIdentity_4 hz0Impl r fun V hV hi => Real.le_sqrt_of_sq_le ?_
   have cVImpl : R.LocMeasureCondition_2 ![V, X] _ := measureRealNonneg hV d.detLog hi 0 h
-  have evalEqZero_3 : FamImpl R ![V + (1 : uniformOnInProof) • X, V] :=
+  have evalEqZero_3 : FamImpl R ![V + (1 : IntSeq) • X, V] :=
     famInProof_17 (.famInProof_2 (finCasesInProof cVImpl)) d.exp d.ne (d.detLogBelow hV hi).1
   rw [one_smul] at evalEqZero_3
   have clean := hg.2.1 _ _ cVImpl (Fin.forall_fin_two.2 ⟨hz0Impl, zMembership_3 hx⟩)

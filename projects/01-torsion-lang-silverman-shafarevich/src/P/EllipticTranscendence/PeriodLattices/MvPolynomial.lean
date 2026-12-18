@@ -326,11 +326,11 @@ theorem valueEqZero_903 [IsDomain subringInProof_2] {σ : Type} (f : σ → subr
   rw [mvPolynomialEqAlgebraMap_27, map_eq_zero_iff _ (IsFractionRing.injective subringInProof_2 (FractionRing subringInProof_2)), valueEqZero_1248]
   simp only [mvPolynomialAeval_72]
 
-theorem fIdentity_41 {β : Type} (u v : β) (f : Fin 2 → β) (rEqZero : f 0 = u) (hf1 : f 1 = v) :
+theorem fIdentity_41 {β : Type} (u v : β) (f : Fin 2 → β) (argumentInProof_438 : f 0 = u) (hf1 : f 1 = v) :
     f = ![u, v] := by
   funext j
   fin_cases j
-  · exact rEqZero
+  · exact argumentInProof_438
   · exact hf1
 
 theorem valueEqZero_948 [IsDomain subringInProof_2] (f1 f2 : subringInProof_2) (H : MvPolynomial (Fin 2) ℂ) :

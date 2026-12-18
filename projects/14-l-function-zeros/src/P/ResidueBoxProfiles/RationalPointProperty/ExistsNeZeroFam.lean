@@ -30,7 +30,7 @@ private theorem logLeMul_36 {S S₁ δ : ℝ} (hr : FamilyOperations.ElimBoundHR
     push_cast
     rw [show (8 : ℝ) * (Real.log S / 8) = Real.log S by ring, Real.exp_log hS]
   have ht0Impl : 0 ≤ Real.exp (Real.log S / 8) := (Real.exp_pos _).le
-  have differentiableOnEqExp : Real.log S ≤ 8 * Real.exp (Real.log S / 8) := by
+  have argumentInProof_397 : Real.log S ≤ 8 * Real.exp (Real.log S / 8) := by
     have := Real.add_one_le_exp (Real.log S / 8)
     linarith
   have hExpEqBy_92 : S₁ ≤ Real.exp (Real.log S / 8) := by
@@ -38,7 +38,7 @@ private theorem logLeMul_36 {S S₁ δ : ℝ} (hr : FamilyOperations.ElimBoundHR
     exact (pow_le_pow_iff_left₀ hS₁ ht0Impl (by norm_num)).1 h8Impl
   have hLogNonneg : 0 ≤ Real.log S := Real.log_nonneg (by linarith [hr.hPowLeS])
   calc S₁ ^ 7 * Real.log S ≤ Real.exp (Real.log S / 8) ^ 7 * (8 * Real.exp (Real.log S / 8)) :=
-        mul_le_mul (pow_le_pow_left₀ hS₁ hExpEqBy_92 7) differentiableOnEqExp hLogNonneg (by positivity)
+        mul_le_mul (pow_le_pow_left₀ hS₁ hExpEqBy_92 7) argumentInProof_397 hLogNonneg (by positivity)
     _ = 8 * Real.exp (Real.log S / 8) ^ 8 := by ring
     _ = 8 * S := by rw [hExpIdentity_15]
 

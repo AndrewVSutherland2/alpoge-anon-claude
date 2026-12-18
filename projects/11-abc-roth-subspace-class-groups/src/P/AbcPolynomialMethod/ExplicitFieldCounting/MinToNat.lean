@@ -246,7 +246,7 @@ theorem hcountLeTrans : ExpConditionCondition_8 := by
     have : ((C * N : ℕ) : ℝ) = C * (4 * ((A + 1) * ρ) + 1) := by rw [hN, hR]; push_cast; ring
     rw [this]
     linarith
-  obtain ⟨x, x', hNeInProof, hcol, hbdImpl, differentiableOnEqExp⟩ :=
+  obtain ⟨x, x', hNeInProof, hcol, hbdImpl, argumentInProof_397⟩ :=
       numInProof_5 s {o // aeval (elimInProof_77 (2 ^ n) y) (mvPolynomialInProof_765 ξ o) ≠ 0}
       (fun o => aeval (elimInProof_77 (2 ^ n) y) (mvPolynomialInProof_765 ξ o.1))
       (fun o => filterAeval (elimInProof_77 (2 ^ n) y) v (mvPolynomialInProof_765 ξ o.1)) (2 * J) M ρ
@@ -289,7 +289,7 @@ theorem hcountLeTrans : ExpConditionCondition_8 := by
       padicNorm q ((x - x') ⬝ᵥ filterAeval (elimInProof_77 (2 ^ n) y) v (mvPolynomialInProof_765 ξ o)) ≤
         ((if q ∣ M ∨ padicNorm q (aeval (elimInProof_77 (2 ^ n) y) (mvPolynomialInProof_765 ξ o)) =
             1 then 1 else q : ℕ) : ℚ) :=
-    fun o ho q hq => differentiableOnEqExp ⟨o, ho⟩ q hq
+    fun o ho q hq => argumentInProof_397 ⟨o, ho⟩ q hq
   have hzeroImpl : ∀ o, aeval (elimInProof_77 (2 ^ n) y) (mvPolynomialInProof_765 ξ o) = 2 ^ n →
       |2 * ((x - x') ⬝ᵥ filterAeval (elimInProof_77 (2 ^ n) y) v (mvPolynomialInProof_765 ξ o))| < 1 →
       (x - x') ⬝ᵥ filterAeval (elimInProof_77 (2 ^ n) y) v (mvPolynomialInProof_765 ξ o) = 0 := by

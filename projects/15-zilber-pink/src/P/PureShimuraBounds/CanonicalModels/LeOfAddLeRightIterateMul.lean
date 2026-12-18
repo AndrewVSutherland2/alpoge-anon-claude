@@ -155,15 +155,15 @@ theorem injectiveIdentityMvPolynomial (lv : PureShimura.F.MemCongruenceSubgroupI
     (((Rat.castHom ℝ).map_det α).symm.trans ((congrArg _ z).trans (map_zero _))))
   have : mulIdentity s N 0 := ⟨L.2.2.trans (b 0)⟩
   have L' : subringInProof (N * ((s.mvPolynomialInProof_3 (3 + 1)).factorial * (s.mvPolynomialInProof_3 (3 + 1)).factorial)) (s.mvPolynomialInProof_3 7) :=
-    ⟨mul_pos L.1 (by positivity), L.2.1.mul_right _, subgroupEquivEval s _ _⟩
-  obtain ⟨w, r, η, wd, sz, ⟨bs, -⟩, v⟩ := H _ (b' 7) _ _ L' (s.mvPolynomialInProof_3 1).factorial_pos (subgroupEquivEval s _ _)
+    ⟨mul_pos L.1 (by positivity), L.2.1.mul_right _, le_seq_of_le s _ _⟩
+  obtain ⟨w, r, η, wd, sz, ⟨bs, -⟩, v⟩ := H _ (b' 7) _ _ L' (s.mvPolynomialInProof_3 1).factorial_pos (le_seq_of_le s _ _)
   replace sz := sz.trans_eq (injectiveIdentity 1 7)
   have pyImpl : ∀ {k a t} {u : _ → Fin t → ℂ}, w = k * a → t ≤ F B → (∀ i, D.subringInProof_4 _ k (u · i)) → TrdegOverCondition D k u → Val F^[2] D (s.mvPolynomialInProof_3 11) u →
       TotalDegreeMatrixCondition D (fun z => σ z = z) 1 η (aevalIdentity_18 D a u) := fun {k a t u} singleIdentity l isHomogeneousIdentity argumentInProof_167 v' =>
     have : mulIdentity s (w + r) 8 := ⟨sz⟩
     have : mulIdentity s t 1 := ⟨l.trans (e 1).ge⟩
     have : mulIdentity s a 8 := ⟨((Nat.le_mul_of_pos_left a argumentInProof_167.1).trans singleIdentity.ge).trans (le_of_add_le_left sz)⟩
-    (fderivEqAdd g tiImpl Q (b' 11) (subringInProof_92 L' s.up) singleIdentity (subgroupEquivEval s _ _) bs (v.mono le_rfl s.up) isHomogeneousIdentity argumentInProof_167 v').mono fun z h =>
+    (fderivEqAdd g tiImpl Q (b' 11) (subringInProof_92 L' s.up) singleIdentity (le_seq_of_le s _ _) bs (v.mono le_rfl s.up) isHomogeneousIdentity argumentInProof_167 v').mono fun z h =>
       f _ (by omega) z (impOfNatLe h (injectiveIdentity 27 11).le)
   have lm : ∀ M, 3 ∣ M → M ∣ N → subringInProof M B := fun M m n => ⟨Nat.pos_of_dvd_of_pos n L.1, m, (Nat.le_of_dvd L.1 n).trans L.2.2⟩
   have pm : ∀ M, 3 ∣ M → M ∣ N → ∃ a, w = Y.w M * a ∧ TotalDegreeMatrixCondition D (fun z => σ z = z) 1 η (aevalIdentity_18 D a (Y.η M)) := fun M m n =>

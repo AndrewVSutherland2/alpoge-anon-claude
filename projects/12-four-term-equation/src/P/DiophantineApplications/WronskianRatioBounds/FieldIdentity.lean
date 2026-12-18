@@ -22,7 +22,7 @@ theorem vMemValuation {t : F} {w v : Valuation F Γ} (hw : w ∈ valuationInProo
 
 variable {D : Derivation K F F} {base : Set F} {algebraMapIff : (F → F) → Set F}
 
-def ValuationCondition_21 (C : Complex 2 K F D base algebraMapIff) (t : F) (x : C.V) : Prop := (C.S x).finsuppStrictBound ∈ valuationInProof K t
+def ValuationCondition_21 (C : Complex 2 K F D base algebraMapIff) (t : F) (x : C.V) : Prop := (C.S x).baseValuation ∈ valuationInProof K t
 
 inductive MatrixTranslateIsSymmPhaseCases (C : Complex 2 K F D base algebraMapIff) (t : F) : (Σ x, (C.S x).Dir) → (Σ x, (C.S x).Dir) → Prop
   | edge {e e'} : C.Edge e e' → MatrixTranslateIsSymmPhaseCases C t e e'
@@ -63,13 +63,13 @@ theorem relationGt (x0 : {x // ValuationCondition_21 C t x}) (z : C.V)
       · exact Or.inr ⟨hz, v, r, natDegreeBound, fun d => ((p e1).tail (MatrixTranslateIsSymmPhaseCases.edge he)).tail (MatrixTranslateIsSymmPhaseCases.toFunInvFun e2 d hz)⟩
 
 variable {C t}
-def fieldIdentity (hc : ∀ x, LevelSeven.PrimrecSuccBaseCondition (C.S x) ∅) (hcov : ∀ w ∈ valuationInProof K t, ∃ x, (C.S x).finsuppStrictBound.IsEquiv w)
+def fieldIdentity (hc : ∀ x, LevelSeven.PrimrecSuccBaseCondition (C.S x) ∅) (hcov : ∀ w ∈ valuationInProof K t, ∃ x, (C.S x).baseValuation.IsEquiv w)
     (x0 : {x // ValuationCondition_21 C t x}) : Frame D t where
   V := {x // ValuationCondition_21 C t x}
   finite := by haveI := C.finite; infer_instance
   root := x0
   S x := C.S x.1
-  algebraicIndependentIdentity x := x.2
+  mem_gaussValuations x := x.2
   gEqInl w hw := by
     obtain ⟨x, hx⟩ := hcov w hw
     exact ⟨⟨x, vMemValuation hw hx⟩, hx⟩
@@ -80,7 +80,7 @@ def fieldIdentity (hc : ∀ x, LevelSeven.PrimrecSuccBaseCondition (C.S x) ∅) 
     · exact r
     · exact absurd x.2 h
 
-section algebraicIndependentIdentity
+section mem_gaussValuations
 variable [IsUltrametricDist K] [IsAlgClosed K]
 
 theorem normedFieldEqNorm (x : K) : NormedField.toAbsoluteValue K x = ‖x‖ := rfl
@@ -109,7 +109,7 @@ theorem polynomialEqMax (r : K) :
       (p := Polynomial.X - Polynomial.C r) (hc := zero_le_one) (i := 0)
     rwa [c0, normedFieldEqNorm, norm_neg, pow_zero, mul_one] at this
 
-theorem normEqMax (w : Valuation F Γ) (hN : InfDetFinDimData K w) {t : F} (h1 : w t = 1) (hs : ∀ c : K, ¬ w (t - ι c) < 1)
+theorem normEqMax (w : Valuation F Γ) (hN : IsNormCompatible K w) {t : F} (h1 : w t = 1) (hs : ∀ c : K, ¬ w (t - ι c) < 1)
     (r : K) : ∃ m : K, ‖m‖ = max 1 ‖r‖ ∧ w (t - ι r) = w (ι m) := by
   by_cases hr : ‖r‖ ≤ 1
   · refine ⟨1, by simp [max_eq_left hr], ?_⟩
@@ -122,7 +122,7 @@ theorem normEqMax (w : Valuation F Γ) (hN : InfDetFinDimData K w) {t : F} (h1 :
     have : ¬ w (ι r) ≤ w (ι 1) := fun h => (not_le.2 hr) (by simpa using (hN r 1).1 h)
     simpa using lt_of_not_ge this
 
-theorem normEqGaussNorm (w : Valuation F Γ) (hN : InfDetFinDimData K w) {t : F} (h1 : w t = 1)
+theorem normEqGaussNorm (w : Valuation F Γ) (hN : IsNormCompatible K w) {t : F} (h1 : w t = 1)
     (hs : ∀ c : K, ¬ w (t - ι c) < 1) (P : Polynomial K) :
     ∃ m : K, ‖m‖ = P.gaussNorm (NormedField.toAbsoluteValue K) 1 ∧ w (Polynomial.aeval t P) = w (ι m) := by
   have hna : IsNonarchimedean (NormedField.toAbsoluteValue K) := IsUltrametricDist.isNonarchimedean_norm
@@ -154,7 +154,7 @@ theorem normEqGaussNorm (w : Valuation F Γ) (hN : InfDetFinDimData K w) {t : F}
     simp only [map_mul, Polynomial.aeval_C]
     rw [h2']
 
-theorem valuationInProof_8 (w : Valuation F Γ) (hN : InfDetFinDimData K w) {t : F} (h1 : w t = 1)
+theorem valuationInProof_8 (w : Valuation F Γ) (hN : IsNormCompatible K w) {t : F} (h1 : w t = 1)
     (hs : ∀ c : K, ¬ w (t - ι c) < 1) : w ∈ valuationInProof K t := by
   refine ⟨hN, fun P => ?_⟩
   obtain ⟨m, hm, e⟩ := normEqGaussNorm w hN h1 hs P
@@ -172,39 +172,39 @@ theorem valuationInProof_8 (w : Valuation F Γ) (hN : InfDetFinDimData K w) {t :
   · have := Polynomial.le_gaussNorm (v := NormedField.toAbsoluteValue K) (c := 1) (p := P) (hc := zero_le_one) (i := n)
     rw [normedFieldEqNorm, one_pow, mul_one] at this
     rw [hm]; exact this
-end algebraicIndependentIdentity
+end mem_gaussValuations
 
-theorem oneBound_237 {S : DualNumberInProof 2 K F D} (d : S.Dir) {g : F} (h : S.finsuppStrictBound g ≤ 1) (ho : primrecSucc (S.w d g) = 0) :
+theorem oneBound_237 {S : DirectionalSystem 2 K F D} (d : S.Dir) {g : F} (h : S.baseValuation g ≤ 1) (ho : ord (S.w d g) = 0) :
     S.w d g ≤ 1 := by
   by_cases g0Impl : g = 0
   · simp [g0Impl]
   have hx : S.w d g ≠ 0 := (Valuation.ne_zero_iff _).2 g0Impl
-  have hx0 : S.finsuppStrictBound g ≠ 0 := (Valuation.ne_zero_iff _).2 g0Impl
+  have hx0 : S.baseValuation g ≠ 0 := (Valuation.ne_zero_iff _).2 g0Impl
   rw [multiplicativeIff hx0 one_ne_zero] at h
   rw [multiplicativeIff hx one_ne_zero, S.size d g, ho]
   rcases h with h | ⟨h, h'⟩
   · exact Or.inl h
-  · exact Or.inr ⟨h, by rwa [S.hPrimrecSuccEqZero g] at h'⟩
+  · exact Or.inr ⟨h, by rwa [S.ord_baseValuation_eq_zero g] at h'⟩
 
-theorem iccBound (S : DualNumberInProof 2 K F D) {t : F} (hspImpl : ¬ (S.finsuppStrictBound t = 1 ∧ ∀ c : K, ¬ S.finsuppStrictBound (t - ι c) < 1)) :
+theorem iccBound (S : DirectionalSystem 2 K F D) {t : F} (hspImpl : ¬ (S.baseValuation t = 1 ∧ ∀ c : K, ¬ S.baseValuation (t - ι c) < 1)) :
     (∀ d, S.w d t ≤ 1) ∨ ∀ d, 1 < S.w d t := by
-  rcases lt_trichotomy (S.finsuppStrictBound t) 1 with h | h | h
+  rcases lt_trichotomy (S.baseValuation t) 1 with h | h | h
   · exact Or.inl fun d => (oneStrictBound_2 (S := S) d h).le
   · push_neg at hspImpl
     obtain ⟨c, hc⟩ := hspImpl h
     left; intro d
-    have hc1 : S.finsuppStrictBound (ι c) ≤ 1 := by
-      have := S.finsuppStrictBound.map_sub t (t - ι c)
+    have hc1 : S.baseValuation (ι c) ≤ 1 := by
+      have := S.baseValuation.map_sub t (t - ι c)
       rw [sub_sub_cancel, h] at this
       exact this.trans (max_le le_rfl hc.le)
     have := (S.w d).map_add (t - ι c) (ι c)
     rw [sub_add_cancel] at this
     exact this.trans (max_le (oneStrictBound_2 (S := S) d hc).le (oneBound_237 d hc1 (S.const d c)))
-  · exact Or.inr fun d => by simpa using ltOfNotGeNotGeLt (S := S) d (show S.finsuppStrictBound 1 < S.finsuppStrictBound t by simpa using h)
+  · exact Or.inr fun d => by simpa using ltOfNotGeNotGeLt (S := S) d (show S.baseValuation 1 < S.baseValuation t by simpa using h)
 
 theorem formallySmoothIsLocalRing (C : Complex 2 K F D base algebraMapIff) (core : Core C) {t : F} (h1 : (1 : F) ∈ base) (htbImpl : t ∈ base)
     (hT : ∀ δ, t ∈ algebraMapIff δ) (hD : D t ≠ 0) :
-    ∃ x, (C.S x).finsuppStrictBound t = 1 ∧ ∀ c : K, ¬ (C.S x).finsuppStrictBound (t - ι c) < 1 := by
+    ∃ x, (C.S x).baseValuation t = 1 ∧ ∀ c : K, ¬ (C.S x).baseValuation (t - ι c) < 1 := by
   by_contra hno
   push_neg at hno
   have sg : ∀ x, (∀ d, (C.S x).w d t ≤ 1) ∨ ∀ d, 1 < (C.S x).w d t := fun x =>
@@ -230,7 +230,7 @@ theorem formallySmoothIsLocalRing (C : Complex 2 K F D base algebraMapIff) (core
   exact not_lt.2 (key x' (relationGtEdge C _ _) d') hx'
 
 theorem existsValuationCondition_2 [IsUltrametricDist K] [IsAlgClosed K] (C : Complex 2 K F D base algebraMapIff) (core : Core C)
-    (hN : ∀ x, InfDetFinDimData K (C.S x).finsuppStrictBound) {t : F} (h1 : (1 : F) ∈ base) (htbImpl : t ∈ base) (hT : ∀ δ, t ∈ algebraMapIff δ)
+    (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) {t : F} (h1 : (1 : F) ∈ base) (htbImpl : t ∈ base) (hT : ∀ δ, t ∈ algebraMapIff δ)
     (hD : D t ≠ 0) : ∃ x, ValuationCondition_21 C t x := by
   obtain ⟨x, a, b⟩ := formallySmoothIsLocalRing C core h1 htbImpl hT hD
   exact ⟨x, valuationInProof_8 _ (hN x) a b⟩

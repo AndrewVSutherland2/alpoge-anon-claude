@@ -503,8 +503,8 @@ theorem gIdentity_46 (L : LieLattice n) (𝔥 : adjoinFiniteDimensional n ℚ_[l
       (Finset.single_le_sum (f := fun j => ‖(boundedDegreeMvPolynomial_6 j : MatrixMvPolynomialCondition n ℚ_[l])‖) (fun j _ => norm_nonneg _) (Finset.mem_univ i))
   have impCastHomEq : 0 < sumAddTsumNatAdd l ^ 2 := pow_pos valuePos_161 2
   set μ := min (sumAddTsumNatAdd l ^ 2) (min r (sumAddTsumNatAdd l ^ 2 / K))
-  have valueNeZero_2 : 0 < μ := lt_min impCastHomEq (lt_min tendstoGtAtTop (div_pos impCastHomEq K0))
-  obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (div_pos valueNeZero_2 (by linarith : (0 : ℝ) < B + 1)) (oneStrictBound_20 (l := l))
+  have argumentInProof_443 : 0 < μ := lt_min impCastHomEq (lt_min tendstoGtAtTop (div_pos impCastHomEq K0))
+  obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (div_pos argumentInProof_443 (by linarith : (0 : ℝ) < B + 1)) (oneStrictBound_20 (l := l))
   set R := sumAddTsumNatAdd l ^ k * B
   have hR : R < μ := by
     have mulIdentity_5 : 0 ≤ sumAddTsumNatAdd l ^ k := pow_nonneg valuePos_161.le k
@@ -619,7 +619,7 @@ theorem gIdentity_46 (L : LieLattice n) (𝔥 : adjoinFiniteDimensional n ℚ_[l
 
 end sumAddTsumNatAdd_3
 
-def ForAllDataValuationSubringCondition_3 : Prop := ∀ n (L : LieLattice n) (l : ℕ) [Fact l.Prime] (𝔥 : adjoinFiniteDimensional n ℚ_[l]) (T : FlipCondition n ℚ_[l]), (pts L).Nonempty →
+def ForAllDataValuationSubringCondition_3 : Prop := ∀ n (L : LieLattice n) (l : ℕ) [Fact l.Prime] (𝔥 : adjoinFiniteDimensional n ℚ_[l]) (T : FlipCondition n ℚ_[l]), (periodPoints L).Nonempty →
   PureShimura.Lie.IsUnitCondition L T → IsOfFinOrder T → 𝔥.map T.mulVecLin = 𝔥 → (∃ a, T *ᵥ a - a ∉ inlEqMvPolynomial L 𝔥) → ∃ c : ℕ, ∀ m,
     ∃ s : Finset (FlipCondition n ℚ_[l]), s.card ≤ c * l ^ (m * (Module.finrank ℚ_[l] (MatrixMvPolynomialCondition n ℚ_[l] ⧸ inlEqMvPolynomial L 𝔥) - 1)) ∧
       ∀ g, adjugateMatrix L g → g * T = T * g → ∃ g' ∈ s, adjugateMatrix L g' ∧ matrixInProof_40 𝔥 m (g'⁻¹ * g)

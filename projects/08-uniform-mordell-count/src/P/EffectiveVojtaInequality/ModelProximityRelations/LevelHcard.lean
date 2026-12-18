@@ -9,17 +9,17 @@ open AbcStatement NumberField Height MvPolynomial Module
 
 variable {G : ℕ → ℕ}
 
-private lemma addBound_462 (hG : ValuationCondition G) (b : ℕ) : 3 * b + 3 ≤ G b :=
+private lemma addBound_462 (hG : IsGrowthFunction G) (b : ℕ) : 3 * b + 3 ≤ G b :=
   calc 3 * b + 3 ≤ (b + 2) ^ 2 := by nlinarith
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-private lemma powBoundInProof_6 (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private lemma powBoundInProof_6 (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b :=
   Function.monotone_iterate_of_id_le
     (fun b ↦ show b ≤ G b by have := addBound_462 hG b; omega) h b
 
-private lemma addLePow_100 (hG : ValuationCondition G) {x y n b : ℕ} (hx : x ≤ G^[n] b)
+private lemma addLePow_100 (hG : IsGrowthFunction G) {x y n b : ℕ} (hx : x ≤ G^[n] b)
     (hy : y ≤ G^[n] b) : x + y ≤ G^[n + 1] b := by
   rw [Function.iterate_succ_apply']
   have := addBound_462 hG (G^[n] b)
@@ -29,7 +29,7 @@ private def logDiscr_16 (G : ℕ → ℕ) (E d : ℕ) : ℕ → ℕ
   | 0 => 1
   | s + 1 => G (E + d + logDiscr_16 G E d s)
 
-private lemma logDiscrPos (hG : ValuationCondition G) (E d s : ℕ) : 0 < logDiscr_16 G E d s := by
+private lemma logDiscrPos (hG : IsGrowthFunction G) (E d s : ℕ) : 0 < logDiscr_16 G E d s := by
   cases s with
   | zero => exact Nat.one_pos
   | succ s =>
@@ -37,12 +37,12 @@ private lemma logDiscrPos (hG : ValuationCondition G) (E d s : ℕ) : 0 < logDis
     have := addBound_462 hG (E + d + logDiscr_16 G E d s)
     omega
 
-private lemma monotoneLogDiscr (hG : ValuationCondition G) (E d : ℕ) : Monotone (logDiscr_16 G E d) :=
+private lemma monotoneLogDiscr (hG : IsGrowthFunction G) (E d : ℕ) : Monotone (logDiscr_16 G E d) :=
   monotone_nat_of_le_succ fun s ↦ show logDiscr_16 G E d s ≤ G (E + d + logDiscr_16 G E d s) by
     have := addBound_462 hG (E + d + logDiscr_16 G E d s)
     omega
 
-private lemma logDiscrLePow (hG : ValuationCondition G) {E d B N : ℕ} (hE : E + d + 1 ≤ G^[N] B) (s : ℕ) :
+private lemma logDiscrLePow (hG : IsGrowthFunction G) {E d B N : ℕ} (hE : E + d + 1 ≤ G^[N] B) (s : ℕ) :
     E + d + logDiscr_16 G E d s ≤ G^[N + 2 * s] B := by
   induction s with
   | zero => simpa [logDiscr_16] using hE
@@ -55,7 +55,7 @@ private lemma logDiscrLePow (hG : ValuationCondition G) {E d B N : ℕ} (hE : E 
     rw [show N + 2 * (s + 1) = N + 2 * s + 1 + 1 by ring]
     exact addLePow_100 hG h₂ h₁
 
-private lemma logDiscrLeAdd {G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') {K g d : ℕ} (hK : K ≤ g) :
+private lemma logDiscrLeAdd {G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') {K g d : ℕ} (hK : K ≤ g) :
     logDiscr_16 G (G^[K + 1] g) d (K + 1) ≤ G' (g + d) := by
   have hG := hJImpl.1
   have h₀ := addBound_462 hG (g + d)
@@ -119,7 +119,7 @@ theorem levelHcard : LiftConditionLiftCondition := by
     have h₂ : G g ≤ G^[99] g := powBoundInProof_6 hG (by norm_num : 1 ≤ 99) g
     rw [← hE]
     exact (powBoundInProof_6 hG (by omega : K + 1 ≤ G^[99] g) g).trans (hJImpl.2 g)
-  have differentiableOnEqExp : 0 ≤ 1 + Real.log |(discr F : ℝ)| := by
+  have argumentInProof_397 : 0 ≤ 1 + Real.log |(discr F : ℝ)| := by
     have : (1 : ℝ) ≤ |(discr F : ℝ)| := by
       rw [← Int.cast_abs]
       exact_mod_cast Int.one_le_abs (discr_ne_zero F)
@@ -146,7 +146,7 @@ theorem levelHcard : LiftConditionLiftCondition := by
       exact_mod_cast Nat.le_add_left _ _
     have hdisc : (G (E + finrank ℚ F + m s) : ℝ) * (1 + Real.log |(discr F : ℝ)|) ≤
         ∑ l, ht (x l) := by
-      refine (mul_le_mul_of_nonneg_right ?_ differentiableOnEqExp).trans hbig
+      refine (mul_le_mul_of_nonneg_right ?_ argumentInProof_397).trans hbig
       rw [← hsucc]
       exact_mod_cast (hmono (by omega : s + 1 ≤ K + 1)).trans htop
     rcases level a σ ν ρ S (by omega) (fun i ↦ boundedDegree (hρ i) hga) hS F

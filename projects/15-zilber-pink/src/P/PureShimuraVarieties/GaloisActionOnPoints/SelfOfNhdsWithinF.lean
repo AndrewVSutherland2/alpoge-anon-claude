@@ -154,7 +154,7 @@ theorem submoduleInProof_146.cjImpl (i : submoduleInProof_146 K k θ d.y 1) (j :
     simpa [mulIdentity_237, Prod.ext_iff, funext_iff] using this
   obtain ⟨u, rfl⟩ := LinearMap.injective_iff_surjective.1 ((injective_iff_map_eq_zero L).2 fun u e => a u fun _ => by rw [e, map_zero]) u
   rw [a u e, map_zero]
-theorem subgroupEquivEval {U : Set (MatrixMvPolynomialCondition D.n ℝ)} (hy : y ∈ D.X) (u : U ∈ 𝓝[D.X] y) : ∃ S ⊆ U, submoduleInProof_28 D S ∧ IsPreconnected S ∧ y ∈ S :=
+theorem exists_preconnected_subset {U : Set (MatrixMvPolynomialCondition D.n ℝ)} (hy : y ∈ D.X) (u : U ∈ 𝓝[D.X] y) : ∃ S ⊆ U, submoduleInProof_28 D S ∧ IsPreconnected S ∧ y ∈ S :=
   let ⟨ρ, _, a, _, b, _⟩ := (H.boundedDegreePolynomial D y hy).2.2.2 U u
   ⟨_, b, (H.b2Impl D y hy ρ).1, Set.inter_self (fromBlocksIdentity D y ρ) ▸ (H.boundedDegreePolynomial D y hy).2.2.1 y hy ρ, ((H.b2Impl D y hy ρ).2.1 a).1⟩
 theorem evalInProof_2 {k' r' a : ℕ} {realInProof_3 : _ → Fin r' → ℂ} (B₀ : BsImpl (D := D) 3 k' realInProof_3) (e : k = k' * a) (M0 : 0 < M) (M3Impl : 3 ∣ M) (B : BsImpl M k θ)

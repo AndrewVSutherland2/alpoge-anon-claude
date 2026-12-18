@@ -27,9 +27,9 @@ theorem fIdentityHmult (dim : GermCardCondition) (coord : GermInjectiveCondition
   obtain ⟨I₀, hI⟩ := he s I
   have hM : 2 ≤ X ^ size (L + dimInProof (arithmeticExplicitInequalities_2 a β) 1 + dimInProof (arithmeticExplicitInequalities_2 a β) 6) :=
     hX.trans (Nat.le_self_pow (by unfold size; positivity) X)
-  obtain ⟨N', hN', differentiableOnEqExp, valuationWithZero_4⟩ := rangeMemNonunits hpr F 𝒢' (σ ⊕ Fin r) 𝒢.s N (arithmeticExplicitInequalities_2 a β) _ _ ξ _ (𝒢'.D ∘ ε.e) _ _ e₀ hM
+  obtain ⟨N', hN', argumentInProof_397, valuationWithZero_4⟩ := rangeMemNonunits hpr F 𝒢' (σ ⊕ Fin r) 𝒢.s N (arithmeticExplicitInequalities_2 a β) _ _ ξ _ (𝒢'.D ∘ ε.e) _ _ e₀ hM
     hlifts (fun l => ⟨(hlevel.1.2 l).2, hvalImpl l⟩) hrows hball s I₀
-  refine ⟨N', hN', differentiableOnEqExp.trans hLogBound_38, ?_⟩
+  refine ⟨N', hN', argumentInProof_397.trans hLogBound_38, ?_⟩
   rw [hI]
   exact mono F s (σ ⊕ Fin r) N' _ _ _ _ hΛ valuationWithZero_4
 

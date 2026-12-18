@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.MonodromyBounds.Ab
 open PureShimuraBounds.H PureShimuraBounds.H.G
-open PureShimuraBounds.K (Sc mulIdentity subgroupEquivEval)
+open PureShimuraBounds.K (Sc mulIdentity le_seq_of_le)
 variable {s : Sc} {D : Dt} {c c₁ c₂ i j : ℕ}
 open Matrix PureShimura.Dt PureShimura.H
 open PureShimura.L hiding arithmeticActionEqEval arithmeticActionIdentity

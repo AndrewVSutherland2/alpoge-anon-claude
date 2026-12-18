@@ -115,14 +115,14 @@ theorem logStrictBound (G : ℝ) (ϱ : ℕ) {η : ℝ} (hη : 0 < η) :
   have hk3 : 2 ≤ (k : ℝ) * η := (div_le_iff₀ hη).1 (Nat.ceil_le.1 h3)
   have hLamBound_3 : (0 : ℝ) ≤ ϱ := ϱ.cast_nonneg
   have hLogNonneg : 0 ≤ Real.log (k * ϱ + 1) := Real.log_nonneg (by nlinarith)
-  have differentiableOnEqExp : Real.log (k * ϱ + 1) ≤ δ * k := by
+  have argumentInProof_397 : Real.log (k * ϱ + 1) ≤ δ * k := by
     rw [← Real.log_exp (δ * k)]
     exact Real.log_le_log (by positivity) (by nlinarith)
   have hGδ : |G| * δ ≤ η / 2 := by
     rw [hδ, mul_div_assoc', div_le_div_iff₀ (by positivity) two_pos]
     nlinarith [abs_nonneg G]
   nlinarith [mul_le_mul_of_nonneg_right (le_abs_self G) hLogNonneg,
-    mul_le_mul_of_nonneg_left differentiableOnEqExp (abs_nonneg G),
+    mul_le_mul_of_nonneg_left argumentInProof_397 (abs_nonneg G),
     mul_le_mul_of_nonneg_right hGδ (by linarith : (0 : ℝ) ≤ k)]
 
 end IntegralPushTheory

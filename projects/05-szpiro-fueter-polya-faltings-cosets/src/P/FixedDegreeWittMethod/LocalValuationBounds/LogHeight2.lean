@@ -115,13 +115,13 @@ theorem valuationBound_61 {w : PrImpl L} {q : ℕ} (hq : Over w q) {y : L} (hy :
   set u := w.valuation L (q : L)
   have hu0 : u ≠ 0 := valuationNeZero_2 hq
   have hy0 : w.valuation L y ≠ 0 := (Valuation.ne_zero_iff _).2 hy
-  have differentiableOnEqExp : WithZero.log u < 0 := by
+  have argumentInProof_397 : WithZero.log u < 0 := by
     have := valuationLtOne_27 hq
     rw [← WithZero.log_one]
     exact (WithZero.log_lt_log hu0 one_ne_zero).2 this
   have hOrderBound_2 : (0 : ℝ) < (valuationIdentity w (q : L) : ℝ) := by
     unfold valuationIdentity
-    exact_mod_cast neg_pos.2 differentiableOnEqExp
+    exact_mod_cast neg_pos.2 argumentInProof_397
   have hfl : (⌊pMemIdeal w q y⌋ : ℝ) * (valuationIdentity w (q : L) : ℝ) ≤ (valuationIdentity w y : ℝ) := by
     have := Int.floor_le (pMemIdeal w q y)
     unfold pMemIdeal at this
@@ -201,12 +201,12 @@ theorem nBound_14 {w : PrImpl L} {q : ℕ} (hq : Over w q) {N : ℤ} {y : L} (hy
   rw [valuationIff_3] at h
   have hu0 : w.valuation L (q : L) ≠ 0 := valuationNeZero_2 hq
   have hy0 : w.valuation L y ≠ 0 := (Valuation.ne_zero_iff _).2 hy
-  have differentiableOnEqExp : WithZero.log (w.valuation L (q : L)) < 0 := by
+  have argumentInProof_397 : WithZero.log (w.valuation L (q : L)) < 0 := by
     rw [← WithZero.log_one]
     exact (WithZero.log_lt_log hu0 one_ne_zero).2 (valuationLtOne_27 hq)
   have hOrderBound_2 : (0 : ℝ) < (valuationIdentity w (q : L) : ℝ) := by
     unfold valuationIdentity
-    exact_mod_cast neg_pos.2 differentiableOnEqExp
+    exact_mod_cast neg_pos.2 argumentInProof_397
   rw [← WithZero.log_le_log hy0 (zpow_ne_zero _ hu0), WithZero.log_zpow, smul_eq_mul] at h
   have hint : N * valuationIdentity w (q : L) ≤ valuationIdentity w y := by
     unfold valuationIdentity
@@ -378,7 +378,7 @@ theorem cardNeValuation_2 (iSupConstZero : NumberFieldIsGaloisCondition_19) (psu
   let f : Fin (Fintype.card P) → addSubgroupInProof_67 Φ w q →+ L := fun j => addSubgroupInProof_75 Φ w q (e.symm j).1.1 (e.symm j).1.2
   have hf : ∀ (j : Fin (Fintype.card P)) (g : addSubgroupInProof_67 Φ w q),
       f j g = aeval (Φ.ρ (e.symm j).1.1) (g : ℚ[X]) - aeval (Φ.ρ (e.symm j).1.2) (g : ℚ[X]) := fun _ _ => rfl
-  have rEqZero : ∀ j g, WithTopCondition w q 0 (f j g) := fun j g => by rw [hf]; exact (g.2.2 _).intermediateFieldGt (g.2.2 _)
+  have argumentInProof_438 : ∀ j g, WithTopCondition w q 0 (f j g) := fun j g => by rw [hf]; exact (g.2.2 _).intermediateFieldGt (g.2.2 _)
   have hfC : ∀ j, ∃ g, ¬ WithTopCondition w q ((2 * B + 1 : ℕ) : ℤ) (f j g) := by
     intro j
     have hNeInProof : (e.symm j).1.1 ≠ (e.symm j).1.2 := (e.symm j).2
@@ -405,7 +405,7 @@ theorem cardNeValuation_2 (iSupConstZero : NumberFieldIsGaloisCondition_19) (psu
     have h2 := powStrictBound_10 hu0 hu1 (show ((2 * B : ℕ) : ℤ) < ((2 * B + 1 : ℕ) : ℤ) by omega)
     exact absurd (hgeImpl.trans_lt h2) (not_lt.2 h1)
   obtain ⟨g, hg⟩ := psumInProof L (addSubgroupInProof_67 Φ w q) w q (2 * B + 1) (Fintype.card P) f ⟨a₀, hPadicValRat, hPadicValRat_2⟩ (C + 1)
-    hq rEqZero hfC
+    hq argumentInProof_438 hfC
   let x : addSubgroupInProof_67 Φ w q := ⟨a₀, hPadicValRat, hPadicValRat_2⟩ + (q ^ (C + 1)) • g
   have hxv : ∀ y : L, aeval y (x : ℚ[X]) = aeval y a₀ + (q : L) ^ (C + 1) * aeval y (g : ℚ[X]) := by
     intro y

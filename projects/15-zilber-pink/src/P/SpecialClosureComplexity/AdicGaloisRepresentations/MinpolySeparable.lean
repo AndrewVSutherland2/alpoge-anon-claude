@@ -109,7 +109,7 @@ theorem yMemSubmodule_4 {D : Dt} {U : CoeffConstantZeroCondition D.n} {y : Matri
   have := h t u
   rw [mvPolynomialIdentity_24] at this
   exact (congrArg (φ ∘ ·) this).trans (funext fun _ => φ.map_zero)
-variable {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L)
+variable {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L)
 include hJImpl
 theorem continuousLinearMapProj (h : inlEqMvPolynomial L N = ⊤) : ∃ ε ∈ prodGt L K, ε * ε = ε ∧ LinearMap.range ε.mulVecLin = N := by
   letI := LT.mulMemToSubmodule L K; letI := LT.la L K
@@ -156,7 +156,7 @@ theorem vEqTop (h : ∀ ε ∈ prodGt L K, ε * ε = ε → IsComplToBilinCondit
   exact absurd (eq_bot_iff.2 fun x u => ((linearMapIff_2 i).1 (r.ge (this u))).symm.trans (l u)) m.1.1
 omit hJImpl
 open Polynomial in
-theorem endIsSemisimple_8 {D : Dt} {x : MatrixMvPolynomialCondition D.n ℝ} (p : x ∈ pts D.L) {t : MatrixMvPolynomialCondition D.n ℚ} (h : ad D.L ℝ x *ᵥ isAdicCompleteIdeal t = 0) :
+theorem endIsSemisimple_8 {D : Dt} {x : MatrixMvPolynomialCondition D.n ℝ} (p : x ∈ periodPoints D.L) {t : MatrixMvPolynomialCondition D.n ℚ} (h : ad D.L ℝ x *ᵥ isAdicCompleteIdeal t = 0) :
     End.IsSemisimple (toLinAlgEquiv' (ad D.L K (subIffIdeal K t))) := by
   have z : minpoly ℚ (ad D.L ℚ t) ≠ 0 := minpoly.ne_zero (Algebra.IsIntegral.isIntegral _)
   obtain ⟨P, s, k, d⟩ : ∃ P : ℚ[X], Squarefree P ∧ ∃ k, minpoly ℚ (ad D.L ℚ t) ∣ P ^ k := by

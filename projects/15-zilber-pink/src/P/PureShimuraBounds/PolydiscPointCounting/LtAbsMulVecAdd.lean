@@ -129,7 +129,7 @@ theorem mulVecMulVecNegSmul (t : ad D.L K e ^ 3 = 0) (s : (ad D.L K e * ad D.L K
   refine ⟨t, uIdentity_24 (fun v => eq_sub_of_add_eq (padicIntDistinct w v).symm) rfl (by rw [valueEqZero_5, sub_self, zero_smul]), w, ?_⟩
   rw [mulEqW (mulVecAddMulVecSub (c3Impl t) (cbImpl rfl) (padicIntDistinct w) (by rw [mulVec_add, mulVec_smul, ← padicIntDistinct w, valueEqZero_5])) (by decide)]
   push_cast; module
-theorem submoduleLog (t : SpanBoundArithmeticActionCondition e h f) (o : ∀ l : ℤ, -1 ≤ l → ∀ w, ad D.L K h *ᵥ w = (l : K) • w → w ⬝ᵥ isKillingDistinct D.L K *ᵥ x = 0) :
+theorem submoduleLog (t : SpanBoundArithmeticActionCondition e h f) (o : ∀ l : ℤ, -1 ≤ l → ∀ w, ad D.L K h *ᵥ w = (l : K) • w → w ⬝ᵥ killingMatrix D.L K *ᵥ x = 0) :
     ad D.L K h *ᵥ x = (2 : K) • x := by
   refine sub_eq_zero.1 (ChevalleyGroups.Jm.mulEqZero (detNeZero D.mem) fun v => ?_)
   refine vMemW_6 (ad D.L K h) (W := LinearMap.ker ((dotProductBilin K K).flip _)) fun l b => ?_
@@ -202,13 +202,13 @@ theorem linearIndependentMemSubmodule {n : ℕ} {T : Set (MatrixMvPolynomialCond
 def submoduleInProof_32 (R j : ℕ) (v : MatrixMvPolynomialCondition D.n ℚ) : Prop := ∀ i, matrixInProof_38 (E j R) (v i)
 theorem submoduleInProof_32.mono (h : submoduleInProof_32 R j v) (l : j ≤ k) : submoduleInProof_32 R k v := fun i => logHeightBound_2 (h i) (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe l R)
 theorem submoduleInProof_32.FinrankIdentityCondition_2 (h : submoduleInProof_32 R j v) (k i) : subgroupInProof_24 k (E j R) (v i) := .subInProof_2 (h i) le_rfl
-theorem aevalIdentity_26 {c : ℤ} (b : |c| ≤ 99) : subgroupInProof_24 j Q c := ⟨99, mulHeightLeFinrank b (by decide), .ackBound⟩
+theorem aevalIdentity_26 {c : ℤ} (b : |c| ≤ 99) : subgroupInProof_24 j Q c := ⟨99, mulHeightLeFinrank b (by decide), .of_le_65536⟩
 theorem hvImpl (g : IsLarge Q) (l : D.n ≤ Q) {M : FlipCondition D.n ℚ} (m : ProjectiveVarietiesCondition_4 j Q M) (b : ∀ i, subgroupInProof_24 j Q (v i)) (i) : subgroupInProof_24 (j + 4) Q ((M *ᵥ v) i) :=
   subgroupInProof_24.mprInProof g (.subInProof_2 ((Fintype.card_fin _).trans_le l)) fun i' => (m i i').mul (b i')
 theorem prodMemF (g : IsLarge Q) (l : D.n ≤ Q) {M : FlipCondition D.n ℚ} (m : ProjectiveVarietiesCondition_4 4 Q M) (b : ∀ i, subgroupInProof_24 0 Q (v i)) {c : ℤ} (d : |c| ≤ 99)
     (p : ∀ i, subgroupInProof_24 j Q (w i)) (i) : subgroupInProof_24 (j + 10) Q (mvPowerSeriesDvdDiagonal M c v w i) :=
   (hvImpl (j := j + 4) g l m.mono (fun i => (p i).mono) i).add ((aevalIdentity_26 d).mul (b i)).mono
-variable (g : IsLarge R) (s : MatrixDerivationCondition D.L R)
+variable (g : IsLarge R) (s : Small D.L R)
 include g
 theorem dNeAdd (h : submoduleInProof_32 R j v) : ∃ (d : ℚ) (w : MatrixMvPolynomialCondition D.n ℤ), d ≠ 0 ∧ zeroLocusGt w = d • v ∧ ∀ i, |w i| ≤ E (j + 1) R := by
   have p := (E j R).factorial_pos
@@ -217,7 +217,7 @@ theorem dNeAdd (h : submoduleInProof_32 R j v) : ∃ (d : ℚ) (w : MatrixMvPoly
     refine Rat.coe_int_num_of_den_eq_one ?_
     rw [e, Nat.cast_mul, mul_right_comm, Rat.den_mul_eq_num, ← Int.cast_natCast, ← Int.cast_mul, Rat.den_intCast]
   · rw [Int.abs_eq_natAbs]
-    exact Int.ofNat_le.2 ((subgroupInProof_24.mul ⟨_, ⟨by simp, p⟩, (SiegelOptimalBounds.Le.subInProof_2 (j := 0) le_rfl).primrecGtFactorial⟩ (h.FinrankIdentityCondition_2 2 i)).polynomialIdentity_2 g).1
+    exact Int.ofNat_le.2 ((subgroupInProof_24.mul ⟨_, ⟨by simp, p⟩, (SiegelOptimalBounds.Le.subInProof_2 (j := 0) le_rfl).factorial⟩ (h.FinrankIdentityCondition_2 2 i)).polynomialIdentity_2 g).1
 include s
 theorem subringInProof_156 (h : submoduleInProof_32 R j x) : ProjectiveVarietiesCondition_4 4 (E j R) (ad D.L ℚ x) := cardFinTransLe s (SiegelOptimalBounds.IsLarge.E g j) (SiegelOptimalBounds.rBound j R) (h.FinrankIdentityCondition_2 0)
 theorem submoduleInProof_258 (h : submoduleInProof_32 R j x) (b : submoduleInProof_32 R j v) : submoduleInProof_32 R (j + 1) (ad D.L ℚ x *ᵥ v) := fun i =>

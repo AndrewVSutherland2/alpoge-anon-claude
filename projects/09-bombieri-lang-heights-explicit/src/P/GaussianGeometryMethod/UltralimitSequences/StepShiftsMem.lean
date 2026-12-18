@@ -30,9 +30,9 @@ variable {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthDat
 
 private theorem valueNonneg_79 : 0 ≤ W.z2Impl := mul_nonneg R.n.cast_nonneg W.hValuePos_7.le
 
-theorem distLePow_36 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {𝔖} (hc : W.RangeValuationSubringCondition 𝔭 𝔖) {r z} (hl : W.DepLamCondition 𝔭 𝔖 r z) {X L Y V : submoduleProjectiveVarieties}
+theorem distLePow_36 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {𝔖} (hc : W.RangeValuationSubringCondition 𝔭 𝔖) {r z} (hl : W.DepLamCondition 𝔭 𝔖 r z) {X L Y V : IntVariableSeq}
     {realInProof_2 lowOnePoint} (hX : R.MeasureUniformOnCondition X realInProof_2) (hL : R.MeasureUniformOnCondition L lowOnePoint) (hX' : realInProof_2 ∈ 𝔖) (hL' : lowOnePoint ∈ 𝔖) (hY : ∀ i, Loc (Y i))
-    {β : uniformOnInProof} (hβ : R.FilterExpCondition_2 β) (filterInProof_54 : ∀ᶠ i in (R.U : Filter ℕ), β i ≠ 0)
+    {β : IntSeq} (hβ : R.FilterExpCondition_2 β) (filterInProof_54 : ∀ᶠ i in (R.U : Filter ℕ), β i ≠ 0)
     (hLe : R.RealCondition_2 L (β • X + (𝔭.finInf ^ r) • Y)) (hb : R.BelowInProof Y fun i => Real.exp (z r i) / R.J i)
     (hbig : ∀ᶠ i in (R.U : Filter ℕ), R.J i * |β i| * Real.exp (realInProof_2 i) ≤ Real.exp (z 0 i))
     (hV : R.MeasureUniformOnCondition V (z 0)) (hi : ∀ i, ProbabilityTheory.IndepFun (V i) (fun ω => (X i ω, L i ω, Y i ω)) productUniformMeasure) :
@@ -90,7 +90,7 @@ private theorem expBound_49 (z : ℕ → ℝ) {k : ℕ} (hk : 1 ≤ k) :
       exacts [le_self_pow₀ hJImpl two_ne_zero, oneLePowLeCeilLe hJImpl]
 
 theorem distLeMul_64 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) (hg : W.ValuationCondition 𝔖 P) {z}
-    (hz : StepShiftsMem R 𝔖 z) {X X₂ : submoduleProjectiveVarieties} (h : R.MeasureUniformOnCondition X z) (h₂ : R.MeasureUniformOnCondition X₂ z) {r : ℕ} (hr : 0 < r)
+    (hz : StepShiftsMem R 𝔖 z) {X X₂ : IntVariableSeq} (h : R.MeasureUniformOnCondition X z) (h₂ : R.MeasureUniformOnCondition X₂ z) {r : ℕ} (hr : 0 < r)
     (hc : R.RealZMODCondition (fun i => P i ^ r) X X₂) :
     dist (W.ν (.fin P) (W.ζ r X)) (W.ν (.fin P) (W.ζ r X₂)) ≤ inlEqOne R.n r * r * √W.z2Impl := by
   have hl := W.finGtAdd hP hg hz (h.2.1 ()) r
@@ -105,7 +105,7 @@ theorem distLeMul_64 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter �
     linarith [mul_pos hJImpl (Real.exp_pos (z i))]
   have d : ValuationSubringLocLocXData R (.fin P) r (fun α i => z i + (r + 1 - α : ℕ) * zModGtSub R i) X X₂ (adjoinRootMaximalIdeal Q X X₂) z z 1 := by
     refine ⟨h, h₂, naturalInProof_2, cGt 1, Eventually.of_forall fun _ => one_ne_zero, ?_, belowInProof_6 Q h h₂ ?_, ?_⟩
-    · have e : (valuationSubringInProof.fin P).finInf ^ r = coeffEqSupport Q := funext fun i => by simp [valuationSubringInProof.finInf, Q]
+    · have e : (valuationSubringInProof.fin P).finInf ^ r = castNatSeq Q := funext fun i => by simp [valuationSubringInProof.finInf, Q]
       rw [one_smul, e]
       exact realCondition hc
     · filter_upwards [expBound_49 (R := R) z (k := r + 1 - r) (by omega), IndexOfDiscreteTheory.valuePos_18] with i hi hJImpl
@@ -116,7 +116,7 @@ theorem distLeMul_64 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter �
     (hi i).comp (ψ := fun x : Fin 3 → ℤ => (x 0, x 1, x 2)) measurable_id Measurable.of_discrete
   have hi' : R.ProdRealCondition V ![X, X₂, adjoinRootMaximalIdeal Q X X₂] := zeroGtCongr (hV.1 ()) l hi
   have cVImpl : R.LocMeasureCondition_2 ![V, X] _ := measureRealNonneg hV l hi' 0 h
-  have evalEqZero_3 : FamImpl R ![V + (1 : uniformOnInProof) • X, V] :=
+  have evalEqZero_3 : FamImpl R ![V + (1 : IntSeq) • X, V] :=
     famInProof_17 (.famInProof_2 (finCasesInProof cVImpl)) d.exp d.ne (d.detLogBelow hV hi').1
   rw [one_smul] at evalEqZero_3 h6Impl
   have clean : W.IsClean (.fin P) (Set.range (W.K ![V + X, V])) :=
@@ -127,7 +127,7 @@ theorem distLeMul_64 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter �
     (mul_nonneg (mul_nonneg (valueNonneg_78 _ _) r.cast_nonneg) (Real.sqrt_nonneg _)) two_ne_zero).1 h6Impl
 
 private theorem distLePow_44 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) (hg : W.ValuationCondition 𝔖 P) {x y}
-    (hx : StepShiftsMem R 𝔖 x) (hy : StepShiftsMem R 𝔖 y) {X X' Y : submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y])
+    (hx : StepShiftsMem R 𝔖 x) (hy : StepShiftsMem R 𝔖 y) {X X' Y : IntVariableSeq} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y])
     (h' : R.LocMeasureCondition_2 ![X', Y] ![x, y]) {r : ℕ} (hr : 0 < r) (hc : R.RealZMODCondition (fun i => P i ^ r) X X') :
     dist (W.ν (.fin P) (W.ζ r X ⊞ W.ζ r Y)) (W.ν (.fin P) (W.ζ r X' ⊞ W.ζ r Y)) ≤
       √(8 * inlEqOne R.n r + 4 * inlEqOne R.n r ^ 2) * r * √W.z2Impl := by
@@ -144,7 +144,7 @@ private theorem distLePow_44 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : F
   ring
 
 private theorem distLeMul_71 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) (hg : W.ValuationCondition 𝔖 P) {x y}
-    (hx : StepShiftsMem R 𝔖 x) (hy : StepShiftsMem R 𝔖 y) {X Y X₂ Y₂ : submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y])
+    (hx : StepShiftsMem R 𝔖 x) (hy : StepShiftsMem R 𝔖 y) {X Y X₂ Y₂ : IntVariableSeq} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y])
     (h₂ : R.LocMeasureCondition_2 ![X₂, Y₂] ![x, y]) {r : ℕ} (hr : 0 < r) (hX : R.RealZMODCondition (fun i => P i ^ r) X X₂)
     (hY : R.RealZMODCondition (fun i => P i ^ r) Y Y₂) :
     dist (W.ν (.fin P) (W.ζ r X ⊞ W.ζ r Y)) (W.ν (.fin P) (W.ζ r X₂ ⊞ W.ζ r Y₂)) ≤ depthInProof_6 R.n r * r * √W.z2Impl := by
@@ -158,12 +158,12 @@ private theorem distLeMul_71 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : F
   ring
 
 theorem distLeMul_41 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) (hg : W.ValuationCondition 𝔖 P) {σ : Type}
-    [Fintype σ] (hσ : Fintype.card σ ≤ 2) {z : σ → ℕ → ℝ} (hz : ∀ α, StepShiftsMem R 𝔖 (z α) ∧ 0 < R.logHeightLeFinrank_2 (z α))
-    {Z Z₂ : σ → submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 Z z) (h₂ : R.LocMeasureCondition_2 Z₂ z) {r : ℕ} (hr : 0 < r)
+    [Fintype σ] (hσ : Fintype.card σ ≤ 2) {z : σ → ℕ → ℝ} (hz : ∀ α, StepShiftsMem R 𝔖 (z α) ∧ 0 < R.scaledUltralimit (z α))
+    {Z Z₂ : σ → IntVariableSeq} (h : R.LocMeasureCondition_2 Z z) (h₂ : R.LocMeasureCondition_2 Z₂ z) {r : ℕ} (hr : 0 < r)
     (hc : ∀ α, R.RealZMODCondition (fun i => P i ^ r) (Z α) (Z₂ α)) :
     dist (W.ν (.fin P) ((r : ℝ≥0) • W.K Z fun p => top R.n 1 p.2))
       (W.ν (.fin P) ((r : ℝ≥0) • W.K Z₂ fun p => top R.n 1 p.2)) ≤ depthInProof_6 R.n r * r * √W.z2Impl := by
-  have scale : ∀ {Z : σ → submoduleProjectiveVarieties}, FamImpl R Z →
+  have scale : ∀ {Z : σ → IntVariableSeq}, FamImpl R Z →
       (r : ℝ≥0) • W.K Z (fun p => top R.n 1 p.2) = W.K Z fun p => top R.n r p.2 := fun hZImpl => by
     rw [← W.combIdentityFamEq hZImpl]
     exact congrArg (W.K _) (funext fun p => by simp [top])

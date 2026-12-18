@@ -330,8 +330,8 @@ theorem hglueHzero : SystemConditionCondition_3 := by
       push Not at H
       exact hNeInProof (funext H)
     exact ⟨φ, by_contra fun h' => hφ (hzeroImpl φ h'), hφ⟩
-  obtain ⟨f, rEqZero, hf⟩ := hRealEqTrue.descendsImpl h hPowEqBy_141 hAlgebraMapDistinct
-  refine ⟨f, rEqZero, fun O b hO B hB frameInProof_8 l p => ?_⟩
+  obtain ⟨f, argumentInProof_438, hf⟩ := hRealEqTrue.descendsImpl h hPowEqBy_141 hAlgebraMapDistinct
+  refine ⟨f, argumentInProof_438, fun O b hO B hB frameInProof_8 l p => ?_⟩
   have hdom := hf (Fin A.N × Fin P.len × Fin (P.len + 1))
     (fun q => V q.1 ^ M * (P.w 1 q.2.1 ^ j * W q.2.2 ^ r)) (P.w 0 l ^ j * P.w 4 p ^ e * A.σ b ^ (c * M))
     (hGrowth ^ (c * M) * (max C 0 * (((Fintype.card (Fin A.N) : ℝ) ^ M) * (((Fintype.card (Fin P.len) : ℝ) ^ j) *

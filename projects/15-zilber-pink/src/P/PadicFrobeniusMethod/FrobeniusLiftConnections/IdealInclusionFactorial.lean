@@ -1,6 +1,6 @@
 import P.PureShimuraBounds.EffectiveWitnesses.SubringConditionMvPolynomial
 import P.PureShimuraBounds.PolydiscPointCounting.AckAckThree
-import P.PadicFrobeniusMethod.FrobeniusLiftConnections.OfForallMap
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.NormalizedMonomialMatrix
 
 set_option autoImplicit false
 noncomputable section
@@ -16,7 +16,7 @@ theorem idealInclusion (topEquivFin : IntegralBoundCenCondition) {n l : ℕ} {H 
   have u : ∀ c : ℕ, IsUnit (c.factorial : ℂ) := fun c => (Nat.cast_ne_zero.2 c.factorial_ne_zero).isUnit
   obtain ⟨γ, δ⟩ := h1 c1 le_rfl ℂ (u _)
   have a : ∀ g : FlipCondition n ℂ, ∃ f : Fin n → Fin n, IsUnitCondition H.L g → ∃ (w : Decompositions.diagonalFMembershipDiagonal l) (s s' : FlipCondition n ℂ), (∀ b, H.wt (f b) = w (H.wt b)) ∧
-      SubMatrixRelEqCases H w s s' ∧ s' * g ∈ G H ⊤ ⊤ := fun g => by
+      NormalizedMonomialMatrix H w s s' ∧ s' * g ∈ G H ⊤ ⊤ := fun g => by
     refine (em (IsUnitCondition H.L g)).elim (fun h => ?_) fun h => ⟨id, fun a => (h a).elim⟩
     obtain ⟨g', e⟩ := h.1.exists_right_inv
     obtain ⟨w, w1Impl, s, s', s1, s2⟩ := γ.subalgebraEndStep δ (h2 c2 le_rfl ℂ (u _)) h.2 e
@@ -27,7 +27,7 @@ theorem idealInclusion (topEquivFin : IntegralBoundCenCondition) {n l : ℕ} {H 
   obtain ⟨w, s, s', p, q, r⟩ := hf g h
   obtain ⟨v, t, t', p', q', r'⟩ := hf g' h'
   obtain rfl : w = v := σ.wIdentity_14 fun b => (p b).symm.trans (e ▸ p' b)
-  obtain ⟨rfl, rfl⟩ := SubMatrixRelEqCases.toPIdentity δ (fun b => ⟨_, p b⟩) q q'
+  obtain ⟨rfl, rfl⟩ := NormalizedMonomialMatrix.toPIdentity δ (fun b => ⟨_, p b⟩) q q'
   obtain ⟨k, b1Impl, b2Impl, -⟩ := γ.mulEqOne r'
   have := (nb s ⟨IsUnit.of_mul_eq_one _ q.inv, q.hm⟩).2 _ (mul_mem r b1Impl)
   rwa [inv_eq_right_inv q.inv, ← mul_assoc, ← mul_assoc, q.inv, one_mul, mul_assoc,

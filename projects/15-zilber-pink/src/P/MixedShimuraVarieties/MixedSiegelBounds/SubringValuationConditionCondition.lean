@@ -80,7 +80,7 @@ theorem valuationConditionConn (l1 : ComplexStructureFacts) (l2Impl : TendstoFil
     (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) : SubringValuationConditionCondition_2 := fun _ _ h => valuationCondition_54 l1 l2Impl j2Impl coreInProof_16 t3Impl conn powBoundInProof_184 p1 (h.mono (by norm_num) le_rfl)
 
 theorem wittVectorIdentity_23 {g M : ℕ} (τ : Pt g) (c : toLexInProof g M) (z : Fin g → ℂ) :
-    OptimalSubvarieties.ThetaGaloisOrbits.tendstoGtAtTop_2 M τ c z = OptimalSubvarieties.B.wittVector_6 τ (fun i => ((c i : ℕ) : ℝ) / M) z := by
+    OptimalSubvarieties.ThetaGaloisOrbits.tendstoGtAtTop_2 M τ c z = OptimalSubvarieties.B.thetaSeriesWithCharacteristics τ (fun i => ((c i : ℕ) : ℝ) / M) z := by
   refine tsum_congr fun n => ?_
   have ha : (fun j => -((((c (.inr j) : ℕ) : ℚ) / M : ℚ) : ℂ)) = -OptimalSubvarieties.B.coeffIdentity_3 fun i => ((c i : ℕ) : ℝ) / M := by
     funext j; simp [OptimalSubvarieties.B.coeffIdentity_3]
@@ -90,7 +90,7 @@ theorem wittVectorIdentity_23 {g M : ℕ} (τ : Pt g) (c : toLexInProof g M) (z 
       OptimalSubvarieties.B.ofRealEqOne n - OptimalSubvarieties.B.coeffIdentity_3 fun i => ((c i : ℕ) : ℝ) / M := by
     funext j; simp [OptimalSubvarieties.B.coeffIdentity_3, OptimalSubvarieties.B.ofRealEqOne, sub_eq_add_neg]
   simp only []
-  rw [hu, ha, hb, OptimalSubvarieties.B.coeffIdentityWittVector, neg_dotProduct]
+  rw [hu, ha, hb, OptimalSubvarieties.B.thetaSummandWithCharacteristics, neg_dotProduct]
   congr 1; ring
 
 open SiegelModularVarieties.ThetaCharacteristicMaps Arithmetic.AbelianHeights MvPolynomial in
@@ -114,7 +114,7 @@ theorem aevalEqZero_176 {g M : ℕ} (hM : 0 < M) (hd : dualRel g ∣ M) (f : Opt
 theorem expBound_110 {R g D : ℕ} (hR : IsLarge R) (hg : g ≤ R) (hD : D ≤ R) : HMFractAddFloorTheory.expInProof_95 g D ≤ E 1 R ∧ HMFractAddFloorTheory.expInProof_88 g D ≤ E 1 R := by
   unfold HMFractAddFloorTheory.expInProof_95 HMFractAddFloorTheory.expInProof_88
   refine ⟨integralBoundEqMin hR ?_, integralBoundEqMin hR ?_⟩
-  all_goals repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+  all_goals repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 theorem leAddRightValuationCondition (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (coreInProof_16 : SequenceOfBlowupsCondition.LieSubalgebraSubmoduleCondition) (t3Impl : SequenceOfBlowupsCondition.SpanBoundArithmeticActionCondition) (conn : SequenceOfBlowupsCondition.ClosureIsPreconnectedCondition) (powBoundInProof_184 : SequenceOfBlowupsCondition.SubmoduleSubmonoidMatrixCondition_9)
     (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) (hq : ∀ g M, 0 < M → ∀ T, T ∈ univFilter_2 g M ↔ GaloisOrbitLemmas.CardSubalgebraCondition T) (evalMemMul : ValuationConditionSubringCondition_2) (eqn : ValuationConditionSubringCondition) (ht : SubringValuationConditionCondition) : SubringSubCondition_2 := by

@@ -106,11 +106,11 @@ open UbRbTheory
 theorem haHb_3 (_h : ValuationData_8) : GenusSubmoduleCondition := by
   intro K L _ _ _ n₁ n₂ n₃ n₄ k k' N A B A' B' a b a' b' O hO ha hb ha' hb' l₁ l₂ H
   have o : Over K O := hO.1
-  obtain ⟨μ, valueNeZero_2, aevalMemSubmodule, _, arithmeticActionDistBound⟩ := valuationEqOne_122 o ha
+  obtain ⟨μ, argumentInProof_443, aevalMemSubmodule, _, arithmeticActionDistBound⟩ := valuationEqOne_122 o ha
   obtain ⟨ν, hValuePos_28, normLeC, _, ub⟩ := valuationEqOne_122 o hb
   obtain ⟨μ', hRaHa, ra', _, hRaHa_2⟩ := valuationEqOne_122 o ha'
   obtain ⟨ν', hRbUb, rb', _, ub'⟩ := valuationEqOne_122 o hb'
-  have v₁ := zModIff (evalIff (ν := ν) (μ' := μ') l₁ valueNeZero_2 hRbUb) arithmeticActionDistBound ub' (fun j => (normLeC j).le o) fun j => (ra' j).le o
+  have v₁ := zModIff (evalIff (ν := ν) (μ' := μ') l₁ argumentInProof_443 hRbUb) arithmeticActionDistBound ub' (fun j => (normLeC j).le o) fun j => (ra' j).le o
   have v₂ := zModIff (evalIff (ν := ν') (μ' := μ) l₂ hRaHa hValuePos_28) hRaHa_2 ub (fun j => (rb' j).le o) fun j => (aevalMemSubmodule j).le o
   obtain ⟨l, pderivGt⟩ := hO.2 _ ((O.valuation_le_one_iff _).1 v₁)
   refine ⟨l, fun z => ?_, fun β hβ => ?_⟩
@@ -119,7 +119,7 @@ theorem haHb_3 (_h : ValuationData_8) : GenusSubmoduleCondition := by
     rw [← map_mul, show ν' ^ k * μ ^ k' / (μ' ^ k * ν ^ k') * (ν ^ k' * μ' ^ k / (μ ^ k' * ν' ^ k)) = 1 by
       field_simp, map_one] at this
     exact lt_irrefl _ this
-  obtain ⟨j, i', e⟩ := evalIff (ν := ν) (μ' := μ') (H _ (expLen hO hβ)) valueNeZero_2 hRbUb
+  obtain ⟨j, i', e⟩ := evalIff (ν := ν) (μ' := μ') (H _ (expLen hO hβ)) argumentInProof_443 hRbUb
   refine ⟨j, i', fun i j' => ?_⟩
   obtain ⟨G, ⟨c, m, r⟩, e⟩ := e i j'
   have r₁ := R.mul o pderivGt (((aevalMemSubmodule i).pow o k').mul o ((rb' j').pow o k))

@@ -36,17 +36,17 @@ theorem distLeAdd_31 (x y x' y' : ℝ) : dist (!₂[x, y] : EuclideanPlane) !₂
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Real.dist_eq]
   linarith
 
-private theorem distLeMul_39 {l θ δ : ℝ} (hθ : θ ∈ Set.Ioo 0 Real.pi) (hAlgebraMapNeZero : 0 < l) (hl : |l - 8| ≤ 3 * δ)
+private theorem distLeMul_39 {l θ δ : ℝ} (hθ : θ ∈ Set.Ioo 0 Real.pi) (argumentInProof_405 : 0 < l) (hl : |l - 8| ≤ 3 * δ)
     (hX : |l * Real.cos θ| ≤ 7 * δ) : dist (l • !₂[Real.cos θ, Real.sin θ] : EuclideanPlane) !₂[0, 8] ≤ 17 * δ := by
   have hs := (Real.sin_pos_of_mem_Ioo hθ).le
   have h1 : 1 ≤ |Real.cos θ| + Real.sin θ := by
     have hc := abs_nonneg (Real.cos θ)
     refine (one_le_sq_iff₀ (add_nonneg hc hs)).1 ?_
     nlinarith [Real.cos_sq_add_sin_sq θ, sq_abs (Real.cos θ), mul_nonneg hc hs]
-  have h2 := mul_le_mul_of_nonneg_left h1 hAlgebraMapNeZero.le
-  have h3 := mul_le_mul_of_nonneg_left (Real.sin_le_one θ) hAlgebraMapNeZero.le
+  have h2 := mul_le_mul_of_nonneg_left h1 argumentInProof_405.le
+  have h3 := mul_le_mul_of_nonneg_left (Real.sin_le_one θ) argumentInProof_405.le
   have h4 : |l * Real.sin θ - 8| ≤ 10 * δ := by
-    rw [abs_mul, abs_of_pos hAlgebraMapNeZero] at hX
+    rw [abs_mul, abs_of_pos argumentInProof_405] at hX
     rw [abs_le] at hl ⊢
     constructor <;> linarith [hl.1, hl.2]
   rw [show (l • !₂[Real.cos θ, Real.sin θ] : EuclideanPlane) = !₂[l * Real.cos θ, l * Real.sin θ] by
@@ -93,16 +93,16 @@ theorem mulBoundInProof_90 (a b q q' : P) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ �
   have htriImpl := G.addBound_12 q (G.aMemIntermediateField a b r) q'
   rw [G.orCommEq (G.aMemIntermediateField a b r) q'] at htriImpl
   have hlowImpl : 8 - 3 * δ ≤ G.d q (G.aMemIntermediateField a b r) := by linarith [(abs_le.1 hvImpl).1]
-  have hAlgebraMapNeZero : 0 < G.d q (G.aMemIntermediateField a b r) := by linarith
+  have argumentInProof_405 : 0 < G.d q (G.aMemIntermediateField a b r) := by linarith
   obtain ⟨k, hk⟩ := valueNeZero_24 G hab hd
   obtain ⟨h1, h2⟩ := powBoundInProof_326 G a b q hIooIdentity_2 hk
   have hX : |G.d q (G.aMemIntermediateField a b r) * k| ≤ 7 * δ :=
     abs_le.2 ⟨neg_le.1 (xLeMul hδ.le hδ1 hlowImpl hβ' (by linarith)), xLeMul hδ.le hδ1 hlowImpl hα' (by linarith)⟩
   have hk1Impl : |k| < 1 := by
-    rw [abs_mul, abs_of_pos hAlgebraMapNeZero] at hX
-    exact lt_of_mul_lt_mul_left (by linarith) hAlgebraMapNeZero.le
+    rw [abs_mul, abs_of_pos argumentInProof_405] at hX
+    exact lt_of_mul_lt_mul_left (by linarith) argumentInProof_405.le
   obtain ⟨θ, hθ, rfl⟩ := cosEqK hk1Impl
-  refine ⟨r, hIooIdentity_2, θ, hθ, hab, hAlgebraMapNeZero, hk, fun i => ?_⟩
+  refine ⟨r, hIooIdentity_2, θ, hθ, hab, argumentInProof_405, hk, fun i => ?_⟩
   fin_cases i
   · refine (distLeAdd_31 ..).trans ?_
     rw [sub_zero, abs_zero, ← abs_neg, show -(-(r * G.d a b) - -8) = r * G.d a b - 8 by ring]
@@ -110,7 +110,7 @@ theorem mulBoundInProof_90 (a b q q' : P) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ �
   · refine (distLeAdd_31 ..).trans ?_
     rw [sub_zero, abs_zero]
     linarith
-  · exact distLeMul_39 hθ hAlgebraMapNeZero (abs_le.2 ⟨by linarith, by linarith⟩) hX
+  · exact distLeMul_39 hθ argumentInProof_405 (abs_le.2 ⟨by linarith, by linarith⟩) hX
 
 theorem distBound_150 {ι : Type} [Fintype ι] {l : ι → ℝ} (hl : ∀ i, 0 ≤ l i) (hl1Impl : ∑ i, l i = 1) {A B : ι → EuclideanPlane}
     {η : ℝ} (h : ∀ i, dist (A i) (B i) ≤ η) : dist (∑ i, l i • A i) (∑ i, l i • B i) ≤ η := by

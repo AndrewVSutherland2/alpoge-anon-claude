@@ -144,15 +144,15 @@ theorem logBound_333 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
   have hT0Impl : (0 : ℝ) ≤ sc.T := by linarith
   have ht0Impl : 0 ≤ lo := by linarith
   have mulIdentity_19 : 4 * lo ≤ k * σ' := by linarith
-  have hn1 : radius (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_36 e v Z)) ≤ sc.T := linkInProof_3 (fun (z : Box N) π => e.mvPolynomialDvdAeval v z (e.up π))
-  have hn2 : radius (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_36 e v B')) ≤ sc.T := hAevalEqDerivation (fun (z : Box Q) π => e.mvPolynomialDvdAeval v z (e.up π))
+  have hn1 : radius (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_36 e v Z)) ≤ sc.T := linkInProof_3 (fun (z : Box N) π => e.boxShearEquiv v z (e.up π))
+  have hn2 : radius (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_36 e v B')) ≤ sc.T := hAevalEqDerivation (fun (z : Box Q) π => e.boxShearEquiv v z (e.up π))
   have lastInProof_6 : ((lo.toNNReal : ℝ≥0) : ℝ) * (2 * (20 * sc.T * (1 + Real.log (sc.T / (sc.T ^ (c₁ + 3))⁻¹)))) ≤ R := by
     rw [Real.coe_toNNReal _ ht0Impl]
     have hG0Impl : 0 ≤ sc.G := by linarith [sc.maxBound]
     have e1 := mul_le_mul_of_nonneg_left hGBound_2 ht0Impl
     have e2 : lo * sc.G ≤ (σ' + hi) * sc.G := mul_le_mul_of_nonneg_right (by linarith) hG0Impl
     linarith
-  have hlast := BoxDistCommTheory.distLeAdd_46 (SumUnivCastSuccCastSuccTheory.locGt_4 hZImpl.1 (fun (z : Box N) π => e.mvPolynomialDvdAeval v z (e.up π))) (SumUnivCastSuccCastSuccTheory.locGt_4 hB.1 (fun (z : Box Q) π => e.mvPolynomialDvdAeval v z (e.up π)))
+  have hlast := BoxDistCommTheory.distLeAdd_46 (SumUnivCastSuccCastSuccTheory.locGt_4 hZImpl.1 (fun (z : Box N) π => e.boxShearEquiv v z (e.up π))) (SumUnivCastSuccCastSuccTheory.locGt_4 hB.1 (fun (z : Box Q) π => e.boxShearEquiv v z (e.up π)))
     (by linarith) hε0 hSubMemPow hn1 hn2 lo.toNNReal lastInProof_6
   obtain ⟨ν', hCoeffEqAlgebraMap_3, hCastSuccLast⟩ : ∃ ν' : Fin (k + 1) → ℤ, (∀ u : Fin k, ν' u.castSucc = ν u) ∧ ν' (Fin.last k) = v :=
     ⟨Fin.lastCases (motive := fun _ => ℤ) v ν, fun u => Fin.lastCases_castSucc u, Fin.lastCases_last⟩
@@ -198,12 +198,12 @@ theorem logBound_333 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
   have hP : ∀ u, IsFixedByStabilizer Z (P u) := by
     intro u
     induction u using Fin.lastCases with
-    | last => rw [hPl]; exact SumUnivCastSuccCastSuccTheory.submoduleMatrixGt_8 hZImpl.1 (fun (z : Box N) π => e.mvPolynomialDvdAeval v z (e.up π)) _
+    | last => rw [hPl]; exact SumUnivCastSuccCastSuccTheory.submoduleMatrixGt_8 hZImpl.1 (fun (z : Box N) π => e.boxShearEquiv v z (e.up π)) _
     | cast j => rw [hPc j]; exact (submoduleMatrixIsClosed Z).1.smul σ' _ ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν j) N).fix Z hZImpl)
   have hQ : ∀ u, IsFixedByStabilizer B' (matrixInProof_56 u) := by
     intro u
     induction u using Fin.lastCases with
-    | last => rw [hQl]; exact SumUnivCastSuccCastSuccTheory.submoduleMatrixGt_8 hB.1 (fun (z : Box Q) π => e.mvPolynomialDvdAeval v z (e.up π)) _
+    | last => rw [hQl]; exact SumUnivCastSuccCastSuccTheory.submoduleMatrixGt_8 hB.1 (fun (z : Box Q) π => e.boxShearEquiv v z (e.up π)) _
     | cast j => rw [hToNat j]; exact hQc
   have h0 : ∀ u, dist (D.z u) (P u) ≤ e₀ := by
     intro u

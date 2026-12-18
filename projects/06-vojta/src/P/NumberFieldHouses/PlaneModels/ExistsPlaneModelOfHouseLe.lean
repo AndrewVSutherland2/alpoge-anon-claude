@@ -7,7 +7,7 @@ import P.NumberFieldHouses.PlaneModels.PolynomialNeNatDegree
 import P.NumberFieldHouses.PlaneModels.AlgebraMapDivisibility
 import P.NumberFieldHouses.PlaneModels.AlgebraMapEqWithZero
 import P.NumberFieldHouses.PlaneModels.AevalToRingHom
-import P.NumberFieldHouses.PlaneModels.AbcStatementBound
+import P.NumberFieldHouses.PlaneModels.PlaneCurveCoordinateHeightBounds
 
 noncomputable section
 namespace Arithmetic.PlaneModel

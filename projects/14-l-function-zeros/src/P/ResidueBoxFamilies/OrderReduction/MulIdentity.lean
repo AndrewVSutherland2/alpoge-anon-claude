@@ -25,8 +25,8 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 theorem mulIdentity_818 (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCardCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition),
     padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ R : ℕ, (ϖ : ℝ) * Θ ^ C ≤ R → (R : ℝ) ≤ ϖ * sc.T →
@@ -47,7 +47,7 @@ theorem mulIdentity_818 (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCa
         (FamImpl.filterLocal (5 * m : ℝ≥0)) (MvPolynomialIsHomogeneousCondition (w := w) 𝓔 N ϖ R) (δ₀ + Θ ^ C * sc.T ^ (-(1 / 81 : ℝ))) := by
   obtain ⟨MvPolynomialTotalDegreeCondition, addBound_2, hTop⟩ := zModGt_42 hH hR
   refine ⟨MvPolynomialTotalDegreeCondition + 10, addBound_2 + 3000, ?_⟩
-  intro w sc g hE ε Θ r κ m N reflInProof_9 ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 R hR1 hR2Impl sc' g' hn' hEImpl hω hT' hG hβ
+  intro w sc g hE ε Θ r κ m N reflInProof_9 ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 R hR1 hR2Impl sc' g' hn' hEImpl hω hT' hG hβ
     he1 he2Impl k dirInProof_10 scInProof_16 hValueEqZero_15 hknImpl hKeyIdentity topInProof_65 J δ₀ hle
   obtain ⟨⟨-, -⟩, -, -, hPowBound_72, -⟩ := hEImpl.logBound
   obtain ⟨hPowEqBy, -, -⟩ := hEImpl.subfieldIdentity_2

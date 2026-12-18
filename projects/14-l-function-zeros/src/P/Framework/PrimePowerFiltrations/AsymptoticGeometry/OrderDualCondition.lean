@@ -37,14 +37,14 @@ theorem foldrMemK {K : Set X} (h0 : (0 : X) ∈ K) (hb : ∀ x ∈ K, ∀ y ∈ 
   induction l with
   | nil => exact h0
   | cons a t ih => exact hb a (hl a (by simp)) _ (ih fun x hx => hl x (by simp [hx]))
-private theorem foldrEqMatrix_2 {K : Set X} (h : SmulBoxMatrixInfixlData K) {z : X} (hz : z ∈ K) :
+private theorem foldrEqMatrix_2 {K : Set X} (h : IsPairingAdditiveCone K) {z : X} (hz : z ∈ K) :
     ∀ {l : List X}, (∀ x ∈ l, x ∈ K) → conePairing z (l.foldr (· ⊞₂ ·) 0) = (l.map (conePairing z)).sum
   | [], _ => by simp
   | a :: t, hl => by
     have ht : ∀ x ∈ t, x ∈ K := fun x hx => hl x (by simp [hx])
     rw [List.foldr_cons, h.add _ (hl a (by simp)) _ (foldrMemK h.zero h.box ht) _ hz,
       foldrEqMatrix_2 h hz ht, List.map_cons, List.sum_cons]
-theorem foldrIdentity {K : Set X} (h : SmulBoxMatrixInfixlData K) {l l' : List X} (e : l.Perm l')
+theorem foldrIdentity {K : Set X} (h : IsPairingAdditiveCone K) {l l' : List X} (e : l.Perm l')
     (hl : ∀ x ∈ l, x ∈ K) : l.foldr (· ⊞₂ ·) 0 = l'.foldr (· ⊞₂ ·) 0 := by
   have hl' : ∀ x ∈ l', x ∈ K := fun x hx => hl x (e.mem_iff.2 hx)
   set a := l.foldr (· ⊞₂ ·) 0; set b := l'.foldr (· ⊞₂ ·) 0
@@ -72,15 +72,15 @@ variable [Nonempty X]
 private abbrev rangeMatrixIdentity (N : ℕ) (y : ℕ → X) : X :=
   distBoundInter (Finset.range (N + 1)) (fun _ => 1 / (N + 1 : ℝ)) y
 private theorem OrderDualCondition.matrixIdentity_156 (h : OrderDualCondition x p) (hr : ∀ i, radius (x i) ≤ r) (N : ℕ) {i : ℕ} (hi : i ≤ N)
-    (finsuppStrictBound : ∀ j ∈ Finset.range (N + 1), (0 : ℝ) ≤ 1 / (N + 1 : ℝ))
+    (argumentInProof_399 : ∀ j ∈ Finset.range (N + 1), (0 : ℝ) ≤ 1 / (N + 1 : ℝ))
     (w1Impl : ∑ _j ∈ Finset.range (N + 1), 1 / (N + 1 : ℝ) = 1) :
     conePairing (x i) (rangeMatrixIdentity N x) ≤ conePairing p (rangeMatrixIdentity N x) + r ^ 2 / (N + 1) := by
   obtain ⟨K, hK, hs, hmem, e⟩ := h N i
-  have hy := kMembership_3 _ _ (Function.update x i p) finsuppStrictBound w1Impl hK fun j hj => by
+  have hy := kMembership_3 _ _ (Function.update x i p) argumentInProof_399 w1Impl hK fun j hj => by
     by_cases hji : j = i
     · subst hji; simpa [← e] using projMembership hK (x j)
     · simpa [hji] using hmem j (by simp at hj; omega) hji
-  have hd := distBound_58 _ _ x finsuppStrictBound w1Impl (Function.update x i p)
+  have hd := distBound_58 _ _ x argumentInProof_399 w1Impl (Function.update x i p)
   rw [Finset.sum_eq_single i (fun j _ hj => by simp [hj]) (by simp; omega),
     Function.update_self] at hd
   have hpi := e ▸ (projIdentity_6 hK hs (x i)).2 _ hy
@@ -91,14 +91,14 @@ private theorem OrderDualCondition.matrixIdentity_156 (h : OrderDualCondition x 
 theorem OrderDualCondition.distLePow_31 (h : OrderDualCondition x p) (hr : ∀ i, radius (x i) ≤ r) (N : ℕ) :
     dist (distBoundInter (Finset.range (N + 1)) (fun _ => 1 / (N + 1 : ℝ)) x) p ^ 2 ≤
       2 * r ^ 2 / (N + 1) := by
-  have finsuppStrictBound : ∀ j ∈ Finset.range (N + 1), (0 : ℝ) ≤ 1 / (N + 1 : ℝ) := fun _ _ => by positivity
+  have argumentInProof_399 : ∀ j ∈ Finset.range (N + 1), (0 : ℝ) ≤ 1 / (N + 1 : ℝ) := fun _ _ => by positivity
   have w1Impl : ∑ _j ∈ Finset.range (N + 1), 1 / (N + 1 : ℝ) = 1 := by simp; field_simp
-  obtain ⟨lo, hb⟩ := sumEqPow _ _ x finsuppStrictBound w1Impl
+  obtain ⟨lo, hb⟩ := sumEqPow _ _ x argumentInProof_399 w1Impl
   set β := distBoundInter (Finset.range (N + 1)) (fun _ => 1 / (N + 1 : ℝ)) x
   have avg : ∀ c : ℝ, ∑ _i ∈ Finset.range (N + 1), 1 / (N + 1 : ℝ) * c = c := fun c => by
     rw [← Finset.sum_mul, w1Impl, one_mul]
   have up : radius β ^ 2 ≤ conePairing p β + r ^ 2 / (N + 1) := hb ▸ avg (conePairing p β + _) ▸ Finset.sum_le_sum
-    fun i hi => mul_le_mul_of_nonneg_left (h.matrixIdentity_156 hr N (by simp at hi; omega) finsuppStrictBound w1Impl) (finsuppStrictBound i hi)
+    fun i hi => mul_le_mul_of_nonneg_left (h.matrixIdentity_156 hr N (by simp at hi; omega) argumentInProof_399 w1Impl) (argumentInProof_399 i hi)
   have down : radius p ^ 2 ≤ conePairing β p := le_trans (le_of_eq (avg (radius p ^ 2) ▸ Finset.sum_congr rfl
     fun i _ => by obtain ⟨K, hK, hs, -, e⟩ := h N i; rw [← e, (projIdentity_6 hK hs (x i)).1])) (lo p)
   have hr2Impl : 0 ≤ r ^ 2 / (N + 1) := by positivity

@@ -107,7 +107,7 @@ def ArithmeticAbelianHeightsCondition_130 (M₁ : ℕ → ℕ) : Prop := ∀ g, 
 
 def arithmeticAbelianHeights_60 (g n : ℕ) : ℕ := 100 * (g + 1) ^ 8 * (n + 1)
 
-def LiftPositivityCondition_3 : Prop := MvPolynomialTotalDegreeCondition_20 M₀ ∧ ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldAlgebraMapCondition_8 M₀ G' ∧ EvenCarrierMatrixDetCondition M₀ G'
+def LiftPositivityCondition_3 : Prop := MvPolynomialTotalDegreeCondition_20 M₀ ∧ ∀ G G', JumpLift 1 G G' → NumberFieldAlgebraMapCondition_8 M₀ G' ∧ EvenCarrierMatrixDetCondition M₀ G'
 def LiftPositivityCondition : Prop := ∀ M₁ G G', Lift G G' → MvPolynomialTotalDegreeCondition_20 M₁ → NumberFieldAlgebraMapCondition_8 M₁ G → EvenCarrierMatrixDetCondition M₁ G →
   FormHeightLowerBound (fun g n => M₁ g (arithmeticAbelianHeights_60 g n)) G'
 def LiftSizedConditionCondition_3 : Prop := ∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_321 G'

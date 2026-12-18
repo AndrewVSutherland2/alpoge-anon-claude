@@ -62,7 +62,7 @@ theorem existsMatrixNeZero : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
     lo + (c + 30) * Real.log sc.T ≤ U → zc ≤ lo → U + 30 * Real.log sc.T ≤ sc.T ^ (1 / 1000 : ℝ) →
     1 ≤ N → (N : ℝ) ≤ S₁ → N * D ≤ S / 10 ^ 10 → R ^ 2 ≤ N → 1 ≤ ν + o → 1 ≤ Fintype.card σ →
     ∀ s : mvPolynomialInProof_2 w sc h η P q D R o ε,
-      submoduleInProof_46 s.y ≤ ν →
+      uniformRadius s.y ≤ ν →
       ∃ s' : mvPolynomialInProof_2 w sc h η (fun p : Fin N × σ => P p.2) (fun p : Fin N × σ => q p.2)
           (N * D + S₁ ^ 5 * Real.log S) (10 * Real.sqrt N * (ν + o + 1) * Real.log S₁)
           (Real.sqrt N * o + 1 / S₁) (ε + o₁ sc),

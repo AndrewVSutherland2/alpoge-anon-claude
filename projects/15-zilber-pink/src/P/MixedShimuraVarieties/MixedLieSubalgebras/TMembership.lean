@@ -43,7 +43,7 @@ theorem baseVarMemSubgroup (X : RealDepData) (hM : 0 < M) (h2 : 2 ∣ M) : ∃ G
 open MvPolynomial in
 theorem isHomogeneousIffEval (X : RealDepData) (hM : 0 < M) (h2 : 2 ∣ M) {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) {n : ℕ} {P : MvPolynomial (elimAddCases g r M) ℂ}
     (hP : P.IsHomogeneous n) : ∃ P' : MvPolynomial (elimAddCases g r M) ℂ, P'.IsHomogeneous n ∧
-      ∀ T ∈ detEqUniv g r, eval (co M T) P' = 0 ↔ eval (co M (arithmeticActionImpl γ.1 T)) P = 0 := by
+      ∀ T ∈ upperLeftSiegelDomain g r, eval (co M T) P' = 0 ↔ eval (co M (arithmeticActionImpl γ.1 T)) P = 0 := by
   obtain ⟨π, m, H⟩ := X.arithmeticActionDistinct_3 hM h2 h
   refine ⟨bind₁ (fun k => C (ex (m (k.1, π.symm k.2) / (4 * M))) * MvPolynomial.X (k.1, π.symm k.2)) P,
     by simpa using! hP.aeval _ fun k => isHomogeneous_C_mul_X (ex (m (k.1, π.symm k.2) / (4 * M))) (k.1, π.symm k.2),
@@ -58,7 +58,7 @@ theorem isHomogeneousIffEval (X : RealDepData) (hM : 0 < M) (h2 : 2 ∣ M) {γ :
 end OptimalSubvarieties.B.RealDepData
 
 namespace OptimalSubvarieties.PolynomialBounds
-theorem mvPolynomialEqAlgebraMap_4 (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (finrankIdentity_2 : N.ArithmeticActionPolynomialIdentity) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+theorem mvPolynomialEqAlgebraMap_4 (l2Impl : TendstoFilterCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (finrankIdentity_2 : N.ArithmeticActionPolynomialIdentity) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
     ∃ δ : submoduleAddSubmonoid (g + r), baseVarInProof δ ∧ MixedSiegelBounds.MorGtSubringCondition (arithmeticActionImpl δ.1 T) := by
   obtain ⟨γ, hc⟩ := (finrankIdentity_2 g).1 (rankLeMinpoly T) hT.2
   obtain ⟨a1, a2, -, comapIffValuation, cs, -⟩ := maxLeMaxRightMap g r
@@ -90,7 +90,7 @@ end OptimalSubvarieties.PolynomialBounds
 
 namespace OptimalSubvarieties.C
 theorem tMembership_3 {𝔲 : Sub r} (subIsSymm : ∀ S ∈ 𝔲, S.IsSymm) (c : Ox r → toLexInProof g M) : ∃ Z : mvPowerSeries_2 g r M 𝔲, (∀ i, (Z.β' i).degree = 1) ∧
-    ∀ T ∈ detEqUniv g r, (∀ o, co M T (o, c o) ≠ 0) → T ∈ Z.idealMvPowerSeries := by
+    ∀ T ∈ upperLeftSiegelDomain g r, (∀ o, co M T (o, c o) ≠ 0) → T ∈ Z.idealMvPowerSeries := by
   obtain ⟨κ, a, a1, a2, a3⟩ := exists_linearIndependent' ℚ
     fun o : Ox r => (LinearMap.proj o ∘ₗ subalgebraInProof_163 r ∘ₗ 𝔲.subtype : Module.Dual ℚ 𝔲)
   have := Fintype.ofInjective a a1

@@ -105,7 +105,7 @@ theorem logInProof_135 (D t : ℕ) : SqrtCondition (logInProof_29 D t) D (2 + 2 
 
 theorem neZeroPolynomial_6 (hF : PolynomialNatDegreeCondition_10) (hP : PrimeLogCondition_3) : SqrtConditionRidoutWithCondition := by
   intro C hC d t hd f hfd hirr α hα S hS x y hx hy hxy hFieldTermLeMul
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hirr.ne_zero (Polynomial.map_zero _)
   have hY : (0 : ℝ) < y := by exact_mod_cast hy
@@ -174,7 +174,7 @@ theorem neZeroPolynomial_6 (hF : PolynomialNatDegreeCondition_10) (hP : PrimeLog
   have hCastRingHomIdentity_3 : (f.map (Int.castRingHom ℝ)).eval α = 0 := by
     rw [Polynomial.eval_map, ← algebraMap_int_eq, ← Polynomial.aeval_def]
     exact hα
-  have eNNRealOfReal_10 : |α| ≤ coefficientNorm f := coefficientNormBound hfd (by omega) rEqZero hL1Impl hCastRingHomIdentity_3
+  have eNNRealOfReal_10 : |α| ≤ coefficientNorm f := coefficientNormBound hfd (by omega) argumentInProof_438 hL1Impl hCastRingHomIdentity_3
   have hvImpl := mvPolynomialEqCastRingHom_2 (K := ℝ) hfd.le x y hY.ne'
   have hA0Impl : 0 < |α - x / y| := by
     refine abs_pos.mpr (sub_ne_zero.mpr fun heq => hF0 ?_)

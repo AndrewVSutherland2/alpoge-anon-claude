@@ -74,20 +74,20 @@ theorem mulMemOfReal {f : A → ℂ} (h : SubmoduleMvPolynomialCondition X B w' 
       (fun x => d ^ (v + v') * d' ^ (w + w') * f x ^ (w * v)) c :=
   generalPositionDominates (coeffMulHouseSumLeSumHouse (addGtPow (ρ := 1) (d := d') h (fun i => generalPositionDominates (h' i) le_rfl fun _ _ => by simp only [one_smul]) v0 v1)
     (W.ConsInjectiveIffLinearIndependentTheory.mul (W.ConsInjectiveIffLinearIndependentTheory.pow z v') (W.ConsInjectiveIffLinearIndependentTheory.pow z' w))) (le_of_eq (by push_cast; ring)) fun _ _ => by ring
-theorem mulCommLeOfEq (h : KeepKeepData X B d w w' a b) (h' : KeepKeepData X B d' v v' b c) (z : PowLePowRightOneLeTwoCondition B d) (z' : PowLePowRightOneLeTwoCondition B d') (finsuppStrictBound : 0 < w) (w1Impl : 0 < w')
+theorem mulCommLeOfEq (h : KeepKeepData X B d w w' a b) (h' : KeepKeepData X B d' v v' b c) (z : PowLePowRightOneLeTwoCondition B d) (z' : PowLePowRightOneLeTwoCondition B d') (argumentInProof_399 : 0 < w) (w1Impl : 0 < w')
     (v0 : 0 < v) (v1 : 0 < v') :
     KeepKeepData X ((v + v' : ℕ) * B + (w + w' : ℕ) * B) (d ^ (v + v') * d' ^ (w + w')) (w * v) (w' * v') a c :=
-  ⟨fun i => mulMemOfReal (h.1 i) h'.1 z z' v0 v1, fun i => mul_comm v w ▸ generalPositionDominates (mulMemOfReal (h'.2 i) h.2 z' z w1Impl finsuppStrictBound)
+  ⟨fun i => mulMemOfReal (h.1 i) h'.1 z z' v0 v1, fun i => mul_comm v w ▸ generalPositionDominates (mulMemOfReal (h'.2 i) h.2 z' z w1Impl argumentInProof_399)
     (le_of_eq (by push_cast; ring)) fun _ _ => by ring⟩
-theorem cardCondition_20 (h : KeepKeepData X B d w w' a b) (d0 : d ≠ 0) (finsuppStrictBound : 0 < w) (argumentInProof_141 : 0 ≤ B + w' * B') {x : A} (m : x ∈ X) (p : CardCondition B' (b x)) :
+theorem cardCondition_20 (h : KeepKeepData X B d w w' a b) (d0 : d ≠ 0) (argumentInProof_399 : 0 < w) (argumentInProof_141 : 0 ≤ B + w' * B') {x : A} (m : x ∈ X) (p : CardCondition B' (b x)) :
     CardCondition (B + w' * B') (a x) := by
   obtain ⟨n, s, s0, p⟩ := p
-  obtain ⟨t, e⟩ := IsAlgClosed.exists_pow_nat_eq (s ^ w' * d) finsuppStrictBound
-  refine ⟨fun o => ?_, t, ne_zero_pow finsuppStrictBound.ne' (e.trans_ne (mul_ne_zero (pow_ne_zero _ s0) d0)), fun i => natAbsInProof_3 finsuppStrictBound argumentInProof_141 (by
+  obtain ⟨t, e⟩ := IsAlgClosed.exists_pow_nat_eq (s ^ w' * d) argumentInProof_399
+  refine ⟨fun o => ?_, t, ne_zero_pow argumentInProof_399.ne' (e.trans_ne (mul_ne_zero (pow_ne_zero _ s0) d0)), fun i => natAbsInProof_3 argumentInProof_399 argumentInProof_141 (by
     rw [mul_pow, e, mul_assoc]; exact actSmulExpAdd (valueNonposIsIntegral (h.1 i) m) p)⟩
   obtain ⟨i, n⟩ := Function.ne_iff.1 n
   have := (valueNonposIsIntegral (h.2 i) m).2 (.refl ℂ)
-  rw [o, show (RingEquiv.refl ℂ) ∘ (0 : κ → ℂ) = 0 from rfl, norm_zero, zero_pow finsuppStrictBound.ne', mul_zero] at this
+  rw [o, show (RingEquiv.refl ℂ) ∘ (0 : κ → ℂ) = 0 from rfl, norm_zero, zero_pow argumentInProof_399.ne', mul_zero] at this
   exact mul_ne_zero d0 (pow_ne_zero _ n) (norm_le_zero_iff.1 this)
 omit [Fintype κ]
 theorem cardCondition_29 {z : κ → ℂ} (h : CardCondition B (d • z)) : CardCondition B z := let ⟨n, s, s0, p⟩ := h
@@ -113,7 +113,7 @@ theorem denIdentityRankMulLeRight {ι : Matrix (Fin D.n) (Fin D₀.n) ℚ} {p : 
     show ω *ᵥ p *ᵥ ω' *ᵥ ι *ᵥ x = _
     rw [mulVec_mulVec _ p, e]
     simp only [mulVec_mulVec, Matrix.mul_assoc]
-theorem sumProdMatrix {α : FlipCondition D.n ℚ} (h : D.subsemiringDep D α) (d : DenMatrixCondition N α) (k : |(isKillingDistinct D.L ℤ).det| ≤ X) : PrimeMatrixCondition D D α N X :=
+theorem sumProdMatrix {α : FlipCondition D.n ℚ} (h : D.subsemiringDep D α) (d : DenMatrixCondition N α) (k : |(killingMatrix D.L ℤ).det| ≤ X) : PrimeMatrixCondition D D α N X :=
   let ⟨_, p, _, e⟩ := d; ⟨d, h.1, h.2.2.1, h.2.2.2, k, (detNatAbs_2 h p e).2.2.2.2.2⟩
 theorem sumProd {a b c : ℕ} {α : Matrix (Fin a) (Fin b) ℚ} {β : Matrix (Fin b) (Fin c) ℚ} (p : 0 < N) (p' : 0 < N')
     (h : ∀ i j, (α i j).den ∣ N) (h' : ∀ i j, (β i j).den ∣ N') (i j) : ((α * β) i j).den ∣ N * N' := (denIffCastRingHom (mul_pos p p')).2 (by
@@ -127,7 +127,7 @@ theorem padicAlgClEquiv {η : Matrix (Fin D.n) (Fin E.n) ℚ} {a : FlipCondition
 def subringInProof_3 (D : Dt) (t : Fin 2 → FlipCondition D.n ℚ) (B : ℕ) (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := ∃ l, KInProof D B (t 0) l ∧ aevalIff_2 l y = y ∧ submoduleAddSubmonoid D B y
 theorem subringInProof_3.mono {y} (h : subringInProof_3 D t B y) (l : B ≤ B') : subringInProof_3 D t B' y :=
   h.imp fun _ a => ⟨a.1.imp fun _ b => ⟨⟨b.1.1, b.1.2.1, impDenIdentity b.1.2.2 l⟩, b.2⟩, a.2.1, impGcongrSubset a.2.2 l⟩
-theorem subringInProof_3.valuationStrictBound {y a} (h : subringInProof_3 D t B y) (i : submonoidInProof_4 D N a) (k : |(isKillingDistinct D.L ℤ).det| ≤ X) (l : N * B ≤ B') (l' : B * (X * N) ^ 2 * N ≤ B') :
+theorem subringInProof_3.valuationStrictBound {y a} (h : subringInProof_3 D t B y) (i : submonoidInProof_4 D N a) (k : |(killingMatrix D.L ℤ).det| ≤ X) (l : N * B ≤ B') (l' : B * (X * N) ^ 2 * N ≤ B') :
     subringInProof_3 D t B' (aevalIff_2 a y) := by
   obtain ⟨f, ⟨α, b, e⟩, e', s⟩ := h
   have u := Z.subringInProof.isUnitDet_4 i.1

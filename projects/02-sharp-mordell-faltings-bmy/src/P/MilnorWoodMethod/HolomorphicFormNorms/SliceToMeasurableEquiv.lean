@@ -347,7 +347,7 @@ lemma polynomialIdentity_2 (x : EtaleCoordinatesCoordConstPrimesData) {n : ℕ} 
       EqOn F f (U.slice (Pi.single 0 t)).Ω ∧
       U.eNNRealLeMetric (fun x => ENNReal.ofReal (‖F x‖ ^ 2 * derivMemW δ (U.p x))) ≤ K := by
   obtain ⟨C, hC⟩ := x n
-  obtain ⟨hfh, rEqZero, hfm⟩ := hf
+  obtain ⟨hfh, argumentInProof_438, hfm⟩ := hf
   have hSliceEqBy : (U.slice (Pi.single 0 t)).eNNRealLeMetric (fun x => ‖f x‖ₑ ^ 2) < ⊤ := by
     simpa using hfm
   refine ⟨C * ENNReal.ofReal (1 + detIdentity (Pi.single 0 t : Space (n + 1))) *
@@ -361,7 +361,7 @@ lemma polynomialIdentity_2 (x : EtaleCoordinatesCoordConstPrimesData) {n : ℕ} 
   have hmem : f ∈ ((idealMemAdjoin U (ddImpl n δ)).slice (Pi.single 0 t)).specialisesLeLogHeight
       (((idealMemAdjoin U (ddImpl n δ)).slice (Pi.single 0 t)).charpolyIdentity (fun i : Empty => i.elim) 0 1) := by
     refine ⟨preimageDifferentiable _ _ hd' (sliceIdentity_17 U t δ) (sliceIdentity_7 U t δ) hfh, ?_, ?_⟩
-    · intro x hx; exact rEqZero x (by rwa [sliceIdentity_17] at hx)
+    · intro x hx; exact argumentInProof_438 x (by rwa [sliceIdentity_17] at hx)
     · rw [eNNRealIdentity_28 (U.slice (Pi.single 0 t)) _ hd' (sliceIdentity_17 U t δ) (sliceIdentity_7 U t δ)]
       refine ENNReal.mul_lt_top ENNReal.ofReal_lt_top
         (lt_of_le_of_lt (sumLeSumOfSubsetOfNonnegLogNonnegLe _ fun x _ => ?_) hSliceEqBy)
@@ -436,7 +436,7 @@ lemma rangeEqIdeal : ModelConditionCondition_39 := by
   have hEquivFunIdentity : ∀ c, G c ∈ U.countableLeIntermediateField φ := fun c => branchInProof_26 c ▸ hByIdentity_467 _ (B.equivFun.symm c).2
   have hContinuousOnEqBy_2 : ∀ c, ContinuousOn (G c) U.Ω := fun c =>
     (l.fderivIdentity_2 _ X U hU).2.2.2.2.2.1 _ (hEquivFunIdentity c).1
-  have hEvalNeZero : ∀ x, Continuous fun c => G c x := fun x =>
+  have argumentInProof_412 : ∀ x, Continuous fun c => G c x := fun x =>
     continuous_finsetSum _ fun i _ => (continuous_apply i).mul continuous_const
   have hContinuousOnIdentity_12 : ∀ c δ, ContinuousOn (fun x => ENNReal.ofReal (‖G c x‖ ^ 2 * derivMemW δ (U.p x))) U.Ω :=
     fun c δ => ENNReal.continuous_ofReal.comp_continuousOn (((hContinuousOnEqBy_2 c).norm.pow 2).mul (hContinuousOnIdentity_15 δ))
@@ -476,7 +476,7 @@ lemma rangeEqIdeal : ModelConditionCondition_39 := by
     have hENNRealEqBy := liminfBound_2 l hU (fun j x => ENNReal.ofReal (‖G (u (ψ j)) x‖ ^ 2 * derivMemW 1 (U.p x)))
       (fun j => hContinuousOnIdentity_12 _ 1) (fun x => ENNReal.ofReal (‖G u0 x‖ ^ 2 * derivMemW 1 (U.p x)))
       (fun x _ => ENNReal.tendsto_ofReal
-        (((((hEvalNeZero x).tendsto u0).comp hlim).norm.pow 2).mul_const _))
+        (((((argumentInProof_412 x).tendsto u0).comp hlim).norm.pow 2).mul_const _))
     have hz : maxInProof_2 u0 = 0 := by
       refine le_antisymm ?_ bot_le
       refine ge_of_tendsto' (f := fun J : ℕ => ENNReal.ofReal (1 / ((J : ℝ) + 1)))
@@ -523,7 +523,7 @@ lemma rangeEqIdeal : ModelConditionCondition_39 := by
       (fun j x => ENNReal.ofReal (‖G (cF (ψ j)) x‖ ^ 2 * derivMemW (1 / ((ψ j : ℝ) + 1)) (U.p x)))
       (fun j => hContinuousOnIdentity_12 _ _) (fun x => ENNReal.ofReal (‖G c0 x‖ ^ 2 * derivMemW 0 (U.p x)))
       (fun x _ => ENNReal.tendsto_ofReal
-        (((((hEvalNeZero x).tendsto c0).comp hlim).norm.pow 2).mul (hTendstoGtAtTop_3 (U.p x))))
+        (((((argumentInProof_412 x).tendsto c0).comp hlim).norm.pow 2).mul (hTendstoGtAtTop_3 (U.p x))))
     have hle : U.eNNRealLeMetric (fun x => ENNReal.ofReal (‖G c0 x‖ ^ 2 * derivMemW 0 (U.p x))) ≤ K :=
       hENNRealEqBy.trans (Filter.liminf_le_of_frequently_le' (Filter.Frequently.of_forall fun j => by
         simp only [errInProof_15]; exact monicInProof_34 (ψ j)))
@@ -533,7 +533,7 @@ lemma rangeEqIdeal : ModelConditionCondition_39 := by
     rw [ofFnZeroEq, ← eNNRealIdentity_8, expEqPow_16 (by positivity)]
   · intro x hx
     have h1 : Tendsto (fun j => G (cF (ψ j)) x) atTop (𝓝 (G c0 x)) :=
-      ((hEvalNeZero x).tendsto c0).comp hlim
+      ((argumentInProof_412 x).tendsto c0).comp hlim
     have h2 : (fun j => G (cF (ψ j)) x) = fun _ => f x := funext fun j => by
       rw [errInProof_15]; exact hFeqImpl _ hx
     rw [h2] at h1

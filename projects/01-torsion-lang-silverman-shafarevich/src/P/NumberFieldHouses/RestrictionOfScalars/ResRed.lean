@@ -5,14 +5,14 @@ namespace Arithmetic.AllDegreesForm
 open ArithmeticProofFramework
 
 theorem existsMatrixSub_3 (A : ArithmeticGaussianGeometry) (P : Nat.Primes) :
-    ∃ r : NumberFieldFinrankCondition A.toGaussianGeometry (A.grpOverPrimes_2 P) (AlgebraicClosureZMod P), ∀ {ι κ : Type} [Fintype ι] [Fintype κ]
+    ∃ r : GaussianGeometryReduction A.toGaussianGeometry (A.grpOverPrimes_2 P) (AlgebraicClosureZMod P), ∀ {ι κ : Type} [Fintype ι] [Fintype κ]
       (t : Matrix κ ι (AlgebraicClosureZMod P)) (S : A.M.Sub ι),
       FiniteMassSubmoduleSystem.rank (M := r.res.M) ((r.red S).map (t.map fun x => x ^ (P : ℕ))) = FiniteMassSubmoduleSystem.rank (M := r.res.M) ((r.red S).map t) := by
   have : Fact (P : ℕ).Prime := ⟨P.2⟩
   obtain ⟨r, hr⟩ := existsMatrixSub_2 (K' := AlgebraicClosureZMod P) (resResMonotone (ZMod P) (resRed_3 A P))
   exact ⟨r, fun t S => by simpa only [ZMod.card] using hr t S⟩
 
-noncomputable def arithmeticAllDegreesForm_60 (A : ArithmeticGaussianGeometry) (P : Nat.Primes) : NumberFieldFinrankCondition A.toGaussianGeometry (A.grpOverPrimes_2 P) (AlgebraicClosureZMod P) :=
+noncomputable def arithmeticAllDegreesForm_60 (A : ArithmeticGaussianGeometry) (P : Nat.Primes) : GaussianGeometryReduction A.toGaussianGeometry (A.grpOverPrimes_2 P) (AlgebraicClosureZMod P) :=
   (existsMatrixSub_3 A P).choose
 
 noncomputable def _root_.ArithmeticProofFramework.ArithmeticGaussianGeometry.resRed_7 (A : ArithmeticGaussianGeometry) : ArithmeticGaussianGeometry :=

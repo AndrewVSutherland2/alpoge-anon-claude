@@ -113,7 +113,7 @@ theorem mulLeLog {x : ℝ} (hx : 1 ≤ x) :
   set p := Nat.log 2 ⌊x⌋₊
   have hp : (2 : ℝ) ^ p ≤ x := (by exact_mod_cast Nat.pow_log_le_self 2 (Nat.floor_pos.2 hx).ne' :
     (2 : ℝ) ^ p ≤ ⌊x⌋₊).trans (Nat.floor_le (by linarith))
-  have differentiableOnEqExp : ((p : ℝ) + 1) * Real.log 2 ≤ Real.log (2 * x) := by
+  have argumentInProof_397 : ((p : ℝ) + 1) * Real.log 2 ≤ Real.log (2 * x) := by
     have := Real.log_le_log (by positivity)
       (show (2 : ℝ) ^ (p + 1) ≤ 2 * x by rw [pow_succ]; linarith)
     rwa [Real.log_pow, Nat.cast_succ] at this

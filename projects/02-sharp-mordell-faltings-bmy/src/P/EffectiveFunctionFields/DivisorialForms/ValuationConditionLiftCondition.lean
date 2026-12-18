@@ -26,10 +26,10 @@ def ConeAnalyticOnNhdCondition : Prop := ∀ (F : Type) [Field F] [NumberField F
     finitePlace y' = finitePlace y ∧ diffHeight y ≤ logHeight y' + finrank ℚ F
 
 def TupleSpecialisationOfSteps : Prop := CharZeroMvPolynomialCondition_5 → MvPolynomialSpecialisesCondition → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3 →
-  ∀ G, ValuationCondition G → SizeCalculus.ModelCondition G → PrimeCharPCondition G (jump G)
-def ValuationConditionLiftCondition_2 : Prop := NumberFieldFinitePlaceCondition → ConeAnalyticOnNhdCondition → ∀ G G₁ G', ValuationCondition G → Lift G₁ G' → PrimeCharPCondition G G₁ →
+  ∀ G, IsGrowthFunction G → SizeCalculus.ModelCondition G → PrimeCharPCondition G (jump G)
+def ValuationConditionLiftCondition_2 : Prop := NumberFieldFinitePlaceCondition → ConeAnalyticOnNhdCondition → ∀ G G₁ G', IsGrowthFunction G → Lift G₁ G' → PrimeCharPCondition G G₁ →
   ArithmeticCondition_195 G → ArithmeticCondition_3 NumberFieldFinrankCondition_157 G'
-def ValuationConditionLiftCondition : Prop := NumberFieldFinitePlaceCondition → ConeAnalyticOnNhdCondition → ∀ G G₁ G', ValuationCondition G → Lift G₁ G' → PrimeCharPCondition G G₁ →
+def ValuationConditionLiftCondition : Prop := NumberFieldFinitePlaceCondition → ConeAnalyticOnNhdCondition → ∀ G G₁ G', IsGrowthFunction G → Lift G₁ G' → PrimeCharPCondition G G₁ →
   LogCondition_32 G → ArithmeticCondition_3 (fun d _ => NumberFieldInjectiveCondition_5 d) G'
 
 end Arithmetic.MilnorWood.TupleHeightInequality

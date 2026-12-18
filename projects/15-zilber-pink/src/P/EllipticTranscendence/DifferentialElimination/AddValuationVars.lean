@@ -568,11 +568,11 @@ namespace IsogenyEstimates.E
 open MvPolynomial
 
 theorem lamHu_5 (h5 : CharZeroMvPolynomialCondition_29) : CharZeroLamCondition_2 := by
-  intro F _ _ FractionRingMvPolynomialCarrier _ _ z δ ξ lam mu m η w hw hδ hL hT hG hu nu π hP φ hφ hConstantCoeffEqZero
+  intro F _ _ FractionRingMvPolynomialCarrier _ _ z δ ξ lam mu m η w hw hδ hL hT hG hu nu π hP φ hφ argumentInProof_407
   obtain ⟨G, differentiableAtInProof_33, rfl⟩ := hφ
   have hδ1 : 1 ≤ δ := by omega
   have hu' : aeval η (CountPosIffAevalEquivApplyCoeTheory.mvPolynomialInProof_6 z lam m) ≠ 0 := by rwa [← CountPosIffAevalEquivApplyCoeTheory.lamEqAeval_2]
-  have ha0 : aeval η G ≠ 0 := by intro h; apply hConstantCoeffEqZero; rw [h, zero_div]
+  have ha0 : aeval η G ≠ 0 := by intro h; apply argumentInProof_407; rw [h, zero_div]
   obtain ⟨b, hb0Impl, memPts, encodeInProof_11, hMemPts⟩ := CountPosIffAevalEquivApplyCoeTheory.bNeMvPolynomial_3 G
   have hAevalIdentity_232 : aeval η memPts = (b : FractionRingMvPolynomialCarrier) * aeval η G := by
     rw [← CountPosIffAevalEquivApplyCoeTheory.aevalIdentity_633, encodeInProof_11, map_mul, aeval_C]; simp

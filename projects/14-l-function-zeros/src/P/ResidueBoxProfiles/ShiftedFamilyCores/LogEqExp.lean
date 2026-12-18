@@ -53,7 +53,7 @@ theorem logBound_212 {a G K r : ℝ} (ha : 10 ^ 5 ≤ a) (hG : a ^ 1000 ≤ G) (
   have hG0Impl : 0 < G := lt_of_lt_of_le one_pos hG1Impl
   have h10Impl : 1 ≤ a ^ 10 := one_le_pow₀ ha1Impl
   constructor
-  · have differentiableOnEqExp : Real.log (a / (a ^ 10)⁻¹) ≤ 11 * a := by
+  · have argumentInProof_397 : Real.log (a / (a ^ 10)⁻¹) ≤ 11 * a := by
       rw [div_inv_eq_mul, ← pow_succ', Real.log_pow]
       have := Real.log_le_sub_one_of_pos ha0
       push_cast

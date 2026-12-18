@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AbcOverRationals.RationalAbcTheorem
 import P.DiophantineApplications.SuperellipticHeights.LogBound
 import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 
-namespace Arithmetic.SubTranscendentalCondition.AddSubmonoidTendstoCondition
+namespace Arithmetic.EllipticCurveBounds.AddSubmonoidTendstoCondition
 
 open AbcStatement NumberField Module IntermediateField IsDedekindDomain
 
@@ -52,4 +52,4 @@ theorem affineHeightLeFinrank {D : ℕ} (hF : finrank ℚ F ≤ D) (t : F) (h0 :
   have h4 := mul_le_mul_of_nonneg_right hA hN
   linarith
 
-end Arithmetic.SubTranscendentalCondition.AddSubmonoidTendstoCondition
+end Arithmetic.EllipticCurveBounds.AddSubmonoidTendstoCondition

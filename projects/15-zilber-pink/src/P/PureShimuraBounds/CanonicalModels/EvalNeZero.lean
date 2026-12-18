@@ -21,14 +21,14 @@ theorem maxIdentity {M : ℕ} (p : 0 < M) (d : 3 ∣ M) : MatrixZModCondition D 
     fun _ _ h => Subtype.ext (Units.ext h)).trans_eq ?_⟩
   simp [← pow_mul, pow_two]
 theorem evalNeZero_5 : AevalIffDetCondition := fun evalIdentityGen factorialBound_4 D₀ y₀ t₀ C n => by
-  obtain ⟨c₁, ⟨w₀, η⟩, ⟨finsuppStrictBound, hValuePos_3⟩, h1⟩ := evalIdentityGen D₀ y₀ t₀ C n
+  obtain ⟨c₁, ⟨w₀, η⟩, ⟨argumentInProof_399, hValuePos_3⟩, h1⟩ := evalIdentityGen D₀ y₀ t₀ C n
   obtain ⟨_, _, _, _, _, _, C'⟩ := C
   obtain ⟨c₂, _, -, h2⟩ := factorialBound_4 η hValuePos_3 D₀ y₀ t₀ C'.cut n
   obtain ⟨a₁, p1⟩ : PbImpl fun W => W + (W + W ^ n ^ 2) ^ c₂ := by pb
   obtain ⟨a₂, p2⟩ : PbImpl fun W => (W ^ a₁ + (W + W ^ a₁ + (W ^ a₁) ^ c₂) ^ c₁ + 2) ^ c₂ := by pb
   beta_reduce at p1 p2
-  refine ⟨a₁ + a₂, w₀, finsuppStrictBound, fun D ι X t s hn b E M w B m0 maxLeMaxRightMap ⟨k, hk⟩ => ?_⟩
-  have k1Impl : k ≤ w := hk ▸ Nat.le_mul_of_pos_left k finsuppStrictBound
+  refine ⟨a₁ + a₂, w₀, argumentInProof_399, fun D ι X t s hn b E M w B m0 maxLeMaxRightMap ⟨k, hk⟩ => ?_⟩
+  have k1Impl : k ≤ w := hk ▸ Nat.le_mul_of_pos_left k argumentInProof_399
   have q : ∀ W, X + M + w + 2 ≤ W → W + (X + M ^ D.n ^ 2 + w + 2) ^ c₂ ≤ W ^ a₁ := fun W l => le_trans (by
     have : M ^ D.n ^ 2 ≤ W ^ n ^ 2 := by gcongr <;> omega
     exact Nat.add_le_add_left (Nat.pow_le_pow_left (by omega) _) _) (p1 W (by omega))

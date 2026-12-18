@@ -97,7 +97,7 @@ theorem tendstoGtProj {K : ι → Set X} (h : ∀ n, IsClosedConvexNonempty (K n
 
 theorem closureInProof {K : ι → Set X} (h : ∀ n, IsClosedConvexNonempty (K n)) (hK : Monotone K) :
     IsClosedConvexNonempty (closure (⋃ n, K n)) := by
-  refine ⟨isClosed_closure, IsGeodesicallyConvex.existsCharZeroIsAlgClosed_2 fun y hy z hz t ht => ?_, Set.Nonempty.closure ?_⟩
+  refine ⟨isClosed_closure, IsGeodesicallyConvex.closure fun y hy z hz t ht => ?_, Set.Nonempty.closure ?_⟩
   · obtain ⟨n, hn⟩ := Set.mem_iUnion.1 hy
     obtain ⟨k, hk⟩ := Set.mem_iUnion.1 hz
     exact Set.mem_iUnion.2 ⟨n ⊔ k, (h _).convex y (hK le_sup_left hn) z (hK le_sup_right hk) t ht⟩

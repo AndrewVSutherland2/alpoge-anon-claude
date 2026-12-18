@@ -10,20 +10,20 @@ namespace SiegelModularVarieties.SequenceOfBlowupsCondition
 theorem mvPolynomialEval_12 : MvPolynomialSubgroupCondition_27 := by
   intro g d e _ _ h S Γ hS g' X φ c hφ hinv hcov
   classical
-  obtain ⟨finsuppStrictBound, hw0⟩ : ∃ finsuppStrictBound : d → ℂ, MvPolynomial.eval finsuppStrictBound h ≠ 0 := by
+  obtain ⟨argumentInProof_399, hw0⟩ : ∃ argumentInProof_399 : d → ℂ, MvPolynomial.eval argumentInProof_399 h ≠ 0 := by
     by_contra hallImpl
     push Not at hallImpl
     exact hS.ne (MvPolynomial.funext fun x => by simp [hallImpl x])
-  obtain ⟨r, hr, 𝓑, hfin, hsecImpl, hcover⟩ := hS.loc finsuppStrictBound hw0
+  obtain ⟨r, hr, 𝓑, hfin, hsecImpl, hcover⟩ := hS.loc argumentInProof_399 hw0
   have hopen : IsOpen {w : d → ℂ | MvPolynomial.eval w h ≠ 0} :=
     isOpen_ne_fun (MvPolynomial.continuous_eval h) continuous_const
-  obtain ⟨ε, hε, hMetricIsOpenIff⟩ := Metric.isOpen_iff.1 hopen finsuppStrictBound hw0
-  set B : Set (d → ℂ) := ball finsuppStrictBound (min r ε)
-  have hbasisInr : B ⊆ ball finsuppStrictBound r := ball_subset_ball (min_le_left _ _)
+  obtain ⟨ε, hε, hMetricIsOpenIff⟩ := Metric.isOpen_iff.1 hopen argumentInProof_399 hw0
+  set B : Set (d → ℂ) := ball argumentInProof_399 (min r ε)
+  have hbasisInr : B ⊆ ball argumentInProof_399 r := ball_subset_ball (min_le_left _ _)
   have coeffInProof_57 : ∀ w ∈ B, MvPolynomial.eval w h ≠ 0 := fun w hw =>
     hMetricIsOpenIff (ball_subset_ball (min_le_right _ _) hw)
   have isOpenInProof_33 : IsOpen B := isOpen_ball
-  have hBDistinct : B.Nonempty := ⟨finsuppStrictBound, mem_ball_self (lt_min hr hε)⟩
+  have hBDistinct : B.Nonempty := ⟨argumentInProof_399, mem_ball_self (lt_min hr hε)⟩
   have hcont : ∀ σ ∈ 𝓑, ∀ w ∈ B, ContinuousAt (fun y => φ (X.pr (σ y).1)) w := by
     intro σ hσ w hw
     have hp : (w, σ w) ∈ S := (hsecImpl σ hσ).2 w (hbasisInr hw)

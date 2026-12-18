@@ -15,23 +15,23 @@ structure SubalgebraAddBoundMatrixIdentityData : Prop extends SubfieldExplicitIn
   bs : ∀ m, u m ∈ B ∧ subalgebraInProof_6 E (algebraMapMemV m u) ∈ B
   addBound_2 : ∀ i, (∃ c, θ i = ι c) ∧ ∃ c, η i = ι c
   tm : ∀ e m, ∀ x ∈ tendstoGtCoeff E (algebraMapMemV m u) (algebraMapMemV m θ) (algebraMapMemV m η) (matrixIdentity_10 C e), ∀ y ∈ tendstoGtCoeff E (algebraMapMemV m u) (algebraMapMemV m θ) (algebraMapMemV m η) (matrixIdentity_10 C e), x / y ∈ matrixInProof_24 C e
-  two : ∀ x, (C.S x).finsuppStrictBound 2 = t
-  subfieldIdentity_3 : ∀ x i j, i ≠ j → (C.S x).finsuppStrictBound (θ i - θ j) = 1
-  pp : ∀ x i j, (C.S x).finsuppStrictBound (u i) = maxCoordinateValuation (C.S x).finsuppStrictBound u → (C.S x).finsuppStrictBound (u j) = maxCoordinateValuation (C.S x).finsuppStrictBound u →
-    (C.S x).finsuppStrictBound (psImpl E u θ i j) ≤ (C.S x).finsuppStrictBound 2
+  two : ∀ x, (C.S x).baseValuation 2 = t
+  subfieldIdentity_3 : ∀ x i j, i ≠ j → (C.S x).baseValuation (θ i - θ j) = 1
+  pp : ∀ x i j, (C.S x).baseValuation (u i) = maxCoordinateValuation (C.S x).baseValuation u → (C.S x).baseValuation (u j) = maxCoordinateValuation (C.S x).baseValuation u →
+    (C.S x).baseValuation (psImpl E u θ i j) ≤ (C.S x).baseValuation 2
   hs : ∀ x i j, ∃ (s : F) (k : K), ∀ d, s * s = θ i - θ j ∧ 2 * s * (C.S x).δ d s = η i - η j + 2 * ι k ∧
-    ι k ∈ (C.S x).finsuppStrictBound.valuationSubring
-  hH : ∀ x, subfieldInProof_2 u (C.S x).finsuppStrictBound → ∀ d i j k, i ≠ j → i ≠ k → j ≠ k →
-    (C.S x).finsuppStrictBound (natDegreeIdentity E ((C.S x).δ d) (C.q x d) (-u i / u k) (-u j / u k)) < 1
+    ι k ∈ (C.S x).baseValuation.valuationSubring
+  hH : ∀ x, subfieldInProof_2 u (C.S x).baseValuation → ∀ d i j k, i ≠ j → i ≠ k → j ≠ k →
+    (C.S x).baseValuation (natDegreeIdentity E ((C.S x).δ d) (C.q x d) (-u i / u k) (-u j / u k)) < 1
 variable (C E u θ η m) in
 structure IsHomogeneousCondition (e : KillKillData C) (v : Valuation F Γ) (z : F) (n : ℕ) : Prop where
   pl : PlaceImpl K v
-  ht : primrecSucc (v z) = 1
+  ht : ord (v z) = 1
   reg : CoeffEvalCondition E (algebraMapMemV m u) (algebraMapMemV m θ) (algebraMapMemV m η) (matrixIdentity_10 C e) v.valuationSubring
   hd : ∀ g, v (matrixIdentity_10 C e g) ≤ v g
-  hm : primrecSucc (v (germFilter (algebraMapMemV m u) 0)) = n
+  hm : ord (v (germFilter (algebraMapMemV m u) 0)) = n
   or : n = 0 ∨ 7 ≤ n
-  tm : ∀ g ∈ matrixInProof_24 C e, primrecSucc (W C e g) = primrecSucc (v g) ∧ (W C e g ≤ 1 → v g ≤ 1)
+  tm : ∀ g ∈ matrixInProof_24 C e, ord (W C e g) = ord (v g) ∧ (W C e g ≤ 1 → v g ≤ 1)
   ok : SubringLamCondition u m v
   ord : valuationIdentity v u m = n
 namespace SubalgebraAddBoundMatrixIdentityData
@@ -61,7 +61,7 @@ theorem mvPolynomialInProof_20 {e : KillKillData C} (a : SubringLamCondition u m
     omega
 theorem fin {e : KillKillData C} (a : SubringLamCondition u m (W C e)) {f : F} (hf : f ∈ matrixInProof_24 C e)
     (hR : ∀ R : Subalgebra K F, CoeffEvalCondition E (algebraMapMemV m u) (algebraMapMemV m θ) (algebraMapMemV m η) (matrixIdentity_10 C e) R → germFilter (algebraMapMemV m u) 0 ∈ R ∧ (germFilter (algebraMapMemV m u) 0)⁻¹ ∈ R → (subalgebraInProof_6 E (algebraMapMemV m u))⁻¹ ∈ R → f ∈ R)
-    (hvImpl : ∀ v z n, IsHomogeneousCondition E u θ η C m e v z n → v f ≤ 1) : (∃ e', C.Edge e e') ∨ 0 ≤ primrecSucc (W C e f) := by
+    (hvImpl : ∀ v z n, IsHomogeneousCondition E u θ η C m e v z n → v f ≤ 1) : (∃ e', C.Edge e e') ∨ 0 ≤ ord (W C e f) := by
   refine (C.kinds e.1 e.2).imp_right fun b => ?_
   rcases b with ⟨R, r1, r2⟩ | ⟨v, b⟩
   · have g : ∀ i, germFilter (algebraMapMemV m u) i ∈ R ∧ (germFilter (algebraMapMemV m u) i)⁻¹ ∈ R := fun i => by
@@ -76,26 +76,26 @@ theorem fin {e : KillKillData C} (a : SubringLamCondition u m (W C e)) {f : F} (
       rwa [map_inv₀, map_ofNat] at this
   · obtain ⟨z, n, c⟩ := h.mvPolynomialInProof_20 a b
     rw [(c.tm f hf).1]; exact (primrecSuccIff_2 c.pl).1 (hvImpl v z n c)
-theorem evalEqSuccAbove (x : C.V) (n : ℕ) : (C.S x).finsuppStrictBound (2 ^ n) = t ^ n := by rw [map_pow, h.two]
-theorem tod (n : ℕ) : primrecSucc (t ^ n) = 0 := by rw [← h.evalEqSuccAbove C.root, (C.S _).hPrimrecSuccEqZero]
+theorem evalEqSuccAbove (x : C.V) (n : ℕ) : (C.S x).baseValuation (2 ^ n) = t ^ n := by rw [map_pow, h.two]
+theorem tod (n : ℕ) : ord (t ^ n) = 0 := by rw [← h.evalEqSuccAbove C.root, (C.S _).ord_baseValuation_eq_zero]
 theorem linearIndependentIff : t < 1 := (h.two C.root).symm.trans_lt TwoAdicEighthPowers.normBoundInProof_5
 theorem mapDomainEqDegree (e : KillKillData C) : W C e 2 = t := by
   have := algebraMapIdentity_66 _ e.2 2
   rwa [map_ofNat, h.two] at this
-theorem mulIdentity_5 {x : C.V} (a : SubringLamCondition u m (C.S x).finsuppStrictBound) {i : Fin 4} (hi : i ≠ 0) : (C.S x).finsuppStrictBound (psImpl E (algebraMapMemV m u) (algebraMapMemV m θ) i 3) ≤ (C.S x).finsuppStrictBound 2 := by
+theorem mulIdentity_5 {x : C.V} (a : SubringLamCondition u m (C.S x).baseValuation) {i : Fin 4} (hi : i ≠ 0) : (C.S x).baseValuation (psImpl E (algebraMapMemV m u) (algebraMapMemV m θ) i 3) ≤ (C.S x).baseValuation 2 := by
   rw [dualNumberDirEq_2]; exact h.pp x _ _ (a _ (mDistinct_3 hi)) (a _ (mDistinct_3 (by decide)))
-theorem normBoundPowLeOneIffOfNonneg {x : C.V} (a : SubringLamCondition u m (C.S x).finsuppStrictBound) {y : F} (e : (C.S x).finsuppStrictBound (germFilter (algebraMapMemV m u) 0) = (C.S x).finsuppStrictBound (y ^ 28))
-    (b : (C.S x).finsuppStrictBound (y ^ 4 * adjugateEqDet E (algebraMapMemV m u)) ≤ (C.S x).finsuppStrictBound 2) : Pt E (algebraMapMemV m u) (algebraMapMemV m θ) (algebraMapMemV m η) (C.S x).finsuppStrictBound y :=
-  ⟨h.dt.algebraMapMemV m, TwoAdicEighthPowers.normBoundInProof_5, (pow_le_one_iff_of_nonneg (a := (C.S x).finsuppStrictBound y) zero_le' (by norm_num : 28 ≠ 0)).1
+theorem normBoundPowLeOneIffOfNonneg {x : C.V} (a : SubringLamCondition u m (C.S x).baseValuation) {y : F} (e : (C.S x).baseValuation (germFilter (algebraMapMemV m u) 0) = (C.S x).baseValuation (y ^ 28))
+    (b : (C.S x).baseValuation (y ^ 4 * adjugateEqDet E (algebraMapMemV m u)) ≤ (C.S x).baseValuation 2) : Pt E (algebraMapMemV m u) (algebraMapMemV m θ) (algebraMapMemV m η) (C.S x).baseValuation y :=
+  ⟨h.dt.algebraMapMemV m, TwoAdicEighthPowers.normBoundInProof_5, (pow_le_one_iff_of_nonneg (a := (C.S x).baseValuation y) zero_le' (by norm_num : 28 ≠ 0)).1
     (((map_pow _ _ _).symm.trans e.symm).trans_le (a.g0Impl h.ne).1), e, a.cartanMatrixIdentity h.ne (by decide), a.cartanMatrixIdentity h.ne (by decide),
     fun i j c => by rw [finCasesEq θ m i, finCasesEq θ m j]; exact h.subfieldIdentity_3 x _ _ (finCasesFinCasNe m i j c), h.mulIdentity_5 a (by decide),
     h.mulIdentity_5 a (by decide), b⟩
-theorem vMembership_4 {x : C.V} (a : subfieldInProof_2 u (C.S x).finsuppStrictBound) (m : Fin 4) : Pt E (algebraMapMemV m u) (algebraMapMemV m θ) (algebraMapMemV m η) (C.S x).finsuppStrictBound 1 :=
+theorem vMembership_4 {x : C.V} (a : subfieldInProof_2 u (C.S x).baseValuation) (m : Fin 4) : Pt E (algebraMapMemV m u) (algebraMapMemV m θ) (algebraMapMemV m η) (C.S x).baseValuation 1 :=
   h.normBoundPowLeOneIffOfNonneg (a.subalgebraSubring m) (by rw [a.g0Impl h.ne, one_pow, map_one]) (by
-    have b : (C.S x).finsuppStrictBound (psImpl E (algebraMapMemV m u) (algebraMapMemV m θ) 0 3) ≤ (C.S x).finsuppStrictBound 2 := by rw [dualNumberDirEq_2]; exact h.pp x _ _ (a _) (a _)
-    exact (congrArg (C.S x).finsuppStrictBound (by linear_combination -(h.dt.algebraMapMemV m).addIdentity_62)).trans_le ((C.S x).finsuppStrictBound.map_add_le
-      ((C.S x).finsuppStrictBound.map_sub_le b (h.mulIdentity_5 (a.subalgebraSubring m) (i := 1) (by decide))) (h.mulIdentity_5 (a.subalgebraSubring m) (i := 2) (by decide))))
-theorem oneIdentity_25 (e : KillKillData C) {i j : Fin 4} (c : i ≠ j) (a : (C.S e.1).finsuppStrictBound (psImpl E (algebraMapMemV m u) (algebraMapMemV m θ) i j) ≤ (C.S e.1).finsuppStrictBound 2) :
+    have b : (C.S x).baseValuation (psImpl E (algebraMapMemV m u) (algebraMapMemV m θ) 0 3) ≤ (C.S x).baseValuation 2 := by rw [dualNumberDirEq_2]; exact h.pp x _ _ (a _) (a _)
+    exact (congrArg (C.S x).baseValuation (by linear_combination -(h.dt.algebraMapMemV m).addIdentity_62)).trans_le ((C.S x).baseValuation.map_add_le
+      ((C.S x).baseValuation.map_sub_le b (h.mulIdentity_5 (a.subalgebraSubring m) (i := 1) (by decide))) (h.mulIdentity_5 (a.subalgebraSubring m) (i := 2) (by decide))))
+theorem oneIdentity_25 (e : KillKillData C) {i j : Fin 4} (c : i ≠ j) (a : (C.S e.1).baseValuation (psImpl E (algebraMapMemV m u) (algebraMapMemV m θ) i j) ≤ (C.S e.1).baseValuation 2) :
     W C e (subringIdentityColIdentity E (algebraMapMemV m u) i j) = 1 := by
   have b := h.subfieldIdentity_3 e.1 _ _ (finCasesFinCasNe m i j c)
   obtain ⟨⟨c1, e1⟩, -⟩ := h.addBound_2 (algebraMapMemV m id i)
@@ -104,8 +104,8 @@ theorem oneIdentity_25 (e : KillKillData C) {i j : Fin 4} (c : i ≠ j) (a : (C.
   rw [e1, e2, ← map_sub] at a b
   exact (isOpenMemTarget _ e.2 ((a.trans_lt TwoAdicEighthPowers.normBoundInProof_5).trans_eq b.symm)).trans ((algebraMapIdentity_66 _ _ _).trans b)
 variable [CharZero F]
-theorem tendstoAtTop : 0 < t := (valuationPos (C.S C.root).finsuppStrictBound two_ne_zero).trans_eq (h.two _)
-theorem mvPolynomialEqAeval [IsAlgClosed K] {x : C.V} (a : SubringLamCondition u m (C.S x).finsuppStrictBound) : ∃ y, Pt E (algebraMapMemV m u) (algebraMapMemV m θ) (algebraMapMemV m η) (C.S x).finsuppStrictBound y := by
+theorem tendstoAtTop : 0 < t := (valuationPos (C.S C.root).baseValuation two_ne_zero).trans_eq (h.two _)
+theorem mvPolynomialEqAeval [IsAlgClosed K] {x : C.V} (a : SubringLamCondition u m (C.S x).baseValuation) : ∃ y, Pt E (algebraMapMemV m u) (algebraMapMemV m θ) (algebraMapMemV m η) (C.S x).baseValuation y := by
   rcases SubfieldExplicitInequalities.subfieldSubring_2 a with b | b
   · exact ⟨1, h.vMembership_4 b m⟩
   obtain ⟨d⟩ := h.toSubfieldExplicitInequalities.differentiableOnGtFderiv x
@@ -125,7 +125,7 @@ theorem mvPolynomialEqAeval [IsAlgClosed K] {x : C.V} (a : SubringLamCondition u
   refine ⟨_, h.normBoundPowLeOneIffOfNonneg a hc (le_of_pow_le_pow_left₀ (by norm_num : 7 ≠ 0) zero_le' ?_)⟩
   rw [map_mul, hc, ← map_mul] at k
   rw [h.two, ← map_pow]
-  exact (congrArg (C.S x).finsuppStrictBound (by ring)).trans_le k
+  exact (congrArg (C.S x).baseValuation (by ring)).trans_le k
 omit h in
 theorem nIdentity_41 {e : KillKillData C} {v : Valuation F Γ} {z : F} {n : ℕ} (c : IsHomogeneousCondition E u θ η C m e v z n) (hu : ∀ i, u i ≠ 0) :
     v (inrEqPow (algebraMapMemV m u) * ZcImpl E (algebraMapMemV m u) (algebraMapMemV m θ) ^ 4) ≤ 1 ∧ (n ≠ 0 → v (inrEqPow (algebraMapMemV m u) * ZcImpl E (algebraMapMemV m u) (algebraMapMemV m θ) ^ 4) = 1 → n = 8) := by
@@ -140,7 +140,7 @@ theorem germFilterMemValuationSubring {e : KillKillData C} {v : Valuation F Γ} 
   have b := subfieldInProof_2.g0Impl (w := v) (fun i => mapDivDivLeOneEq h.ne (fun i j => (c.tm _ (h.rtImpl e i j)).2) (a i)) h.ne m
   ⟨b.le, subsemiringDepEqMul b⟩
 theorem withBotRecBotCoe : ((∀ e m, subringInProof_5 u m (W C e) → W C e (inrEqPow (algebraMapMemV m u) * ZcImpl E (algebraMapMemV m u) (algebraMapMemV m θ) ^ 4) ≤ t ^ 12) ∧
-    ∀ x m, SubringLamCondition u m (C.S x).finsuppStrictBound → (C.S x).finsuppStrictBound (inrEqPow (algebraMapMemV m u) * ZcImpl E (algebraMapMemV m u) (algebraMapMemV m θ) ^ 4) ≤ t ^ 12) ∨
+    ∀ x m, SubringLamCondition u m (C.S x).baseValuation → (C.S x).baseValuation (inrEqPow (algebraMapMemV m u) * ZcImpl E (algebraMapMemV m u) (algebraMapMemV m θ) ^ 4) ≤ t ^ 12) ∨
     ∀ e m, subringInProof_5 u m (W C e) → ∀ v z n, IsHomogeneousCondition E u θ η C m e v z n → n = 0 ∨ n = 8 := by
   refine (h.toSubfieldExplicitInequalities.iteratedPreimage (fun m => inrEqPow (algebraMapMemV m u) * ZcImpl E (algebraMapMemV m u) (algebraMapMemV m θ) ^ 4) (inrEqPow (algebraMapMemV 0 u) * colIdentity_3 E (algebraMapMemV 0 u) ^ 4) (pow_pos h.tendstoAtTop 12).ne' (h.tod 12)
     (fun e m => ⟨h.xMemMatrix e m (by simp [tendstoGtCoeff]), h.xMemMatrix e 0 (by simp [tendstoGtCoeff])⟩) (fun x m a b => ?_)
@@ -151,16 +151,16 @@ theorem withBotRecBotCoe : ((∀ e m, subringInProof_5 u m (W C e) → W C e (in
   · have p := h.vMembership_4 a m
     obtain ⟨s, hs, mvPolynomialSubring⟩ := polynomialDvdP p.valuationBound_7
     have := p.valuationSubringMembership; have := subsemiringDepEqMul p.g2
-    have : subringIdentityColIdentity E (algebraMapMemV m u) 1 3 ∈ (C.S x).finsuppStrictBound.valuationSubring := p.hasDerivAtGtAeval.le
-    have : germFilter (algebraMapMemV m u) 0 ∈ (C.S x).finsuppStrictBound.valuationSubring := (a.g0Impl h.ne m).le
-    have : germFilter (algebraMapMemV m u) 1 ∈ (C.S x).finsuppStrictBound.valuationSubring := p.g1.le
+    have : subringIdentityColIdentity E (algebraMapMemV m u) 1 3 ∈ (C.S x).baseValuation.valuationSubring := p.hasDerivAtGtAeval.le
+    have : germFilter (algebraMapMemV m u) 0 ∈ (C.S x).baseValuation.valuationSubring := (a.g0Impl h.ne m).le
+    have : germFilter (algebraMapMemV m u) 1 ∈ (C.S x).baseValuation.valuationSubring := p.g1.le
     rw [one_pow, one_mul] at mvPolynomialSubring
-    have k : (C.S x).finsuppStrictBound (inrEqPow (algebraMapMemV m u) * (ZcImpl E (algebraMapMemV m u) (algebraMapMemV m θ) - colIdentity_3 E (algebraMapMemV m u)) ^ 4) ≤ t ^ 12 := (xLeY
+    have k : (C.S x).baseValuation (inrEqPow (algebraMapMemV m u) * (ZcImpl E (algebraMapMemV m u) (algebraMapMemV m θ) - colIdentity_3 E (algebraMapMemV m u)) ^ 4) ≤ t ^ 12 := (xLeY
       (r := germFilter (algebraMapMemV m u) 0 * germFilter (algebraMapMemV m u) 1 * (germFilter (algebraMapMemV m u) 2)⁻¹ ^ 3 * (3 * 7⁻¹ * subringIdentityColIdentity E (algebraMapMemV m u) 1 3 * s ^ 2) ^ 4) (by vr)
       (by rw [ZcImpl, mvPolynomialSubring, inrEqPow]; ring)).trans_eq (h.evalEqSuccAbove x 12)
     rw [h.dt.colIdentityIdentity_5 0, ← h.dt.colIdentityIdentity_5 m] at b ⊢
-    refine powStrictBound_9 _ (k.trans_lt (b.elim (fun c => c.trans_eq ((C.S x).finsuppStrictBound.map_eq_of_sub_lt (powStrictBound_9 _ ?_)).symm) id))
-    exact ((congrArg (C.S x).finsuppStrictBound (by ring)).trans_le k).trans_lt c
+    refine powStrictBound_9 _ (k.trans_lt (b.elim (fun c => c.trans_eq ((C.S x).baseValuation.map_eq_of_sub_lt (powStrictBound_9 _ ?_)).symm) id))
+    exact ((congrArg (C.S x).baseValuation (by ring)).trans_le k).trans_lt c
   · exact (Classical.em _).imp_right fun n0 => (nIdentity_41 c h.ne).2 n0
       (oneIdentity_34 c.pl (a e m b).1 ((c.tm _ (h.xMemMatrix e m (by simp [tendstoGtCoeff]))).1.symm.trans (a e m b).2))
 end SubalgebraAddBoundMatrixIdentityData

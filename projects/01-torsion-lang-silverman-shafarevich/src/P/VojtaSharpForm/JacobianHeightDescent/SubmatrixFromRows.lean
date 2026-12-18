@@ -256,11 +256,11 @@ theorem hGHo : SubmoduleConditionCondition_34 := by
   refine ⟨fun w => o w + o' w - logInProof μ β w, (hIsOpenIdentity.union hPowLeJ_5).subset (Function.support_sub _ _), ?_, ?_⟩
   · rw [finsum_sub_distrib hIsOpenIdentity hPowLeJ_5, finsum_add_distrib ho ho',
       finsum_eq_single (logInProof μ β) none fun w hw => by cases w with | none => exact absurd rfl hw | some q => rfl]
-    have differentiableOnEqExp : Real.log ((card β : ℝ) + 1) ≤ card β := by
+    have argumentInProof_397 : Real.log ((card β : ℝ) + 1) ≤ card β := by
       have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < (card β : ℝ) + 1 by positivity)
       linarith
     have hμ : (card μ : ℝ) * Real.log ((card β : ℝ) + 1) ≤ card μ * card β :=
-      mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)
+      mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)
     simp only [logInProof, Option.elim]
     push_cast
     have h0 : (0 : ℝ) ≤ card κ := Nat.cast_nonneg _

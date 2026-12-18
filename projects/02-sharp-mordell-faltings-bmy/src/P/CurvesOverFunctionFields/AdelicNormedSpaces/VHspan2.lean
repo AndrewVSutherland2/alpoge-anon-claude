@@ -69,10 +69,10 @@ theorem vEqZero_16 {r : ℕ} (U : Submodule Ω (Fin r → Ω)) :
   have sumApply : ∀ k l, u k (p l) = if k = l then 1 else 0 := by
     intro k l
     rw [hupImpl k (p l) (P.equivFin.symm l).2, Pi.single_apply]
-    by_cases existsDenCast : k = l
-    · simp [existsDenCast]
-    · have hp : p l ≠ p k := fun h => existsDenCast (hInjectiveEqEquivFin h).symm
-      simp [existsDenCast, hp]
+    by_cases argumentInProof_398 : k = l
+    · simp [argumentInProof_398]
+    · have hp : p l ≠ p k := fun h => argumentInProof_398 (hInjectiveEqEquivFin h).symm
+      simp [argumentInProof_398, hp]
   refine ⟨P.card, u, p, hu, fun x hx => ?_, sumApply⟩
   have hy : x - ∑ k, x (p k) • u k ∈ U :=
     U.sub_mem hx (U.sum_mem fun k _ => U.smul_mem _ (hu k))

@@ -11,7 +11,7 @@ theorem hzCastNonneg : ErrPrimesCondition := by
   have hB := W.containsSpecialLinearLog
   have e : W.t = Real.log W.J := rfl
   rw [e] at hz
-  have memComplSingletonIff : (20 : ℝ) ≤ Real.log W.J := by
+  have argumentInProof_436 : (20 : ℝ) ≤ Real.log W.J := by
     have := hB.hLe_6.2.1
     have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     linarith

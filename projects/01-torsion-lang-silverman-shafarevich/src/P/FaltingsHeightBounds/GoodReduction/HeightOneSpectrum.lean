@@ -104,7 +104,7 @@ theorem haveIOfRestrictScalarsFinite : NumberFieldFractionalIdealCondition_6 := 
   set T := (Filter.eventually_cofinite.1 (finite_factors (K := L') I)).toFinset with hTdef
   have hT : ∀ v, count L' v I ≠ 0 → v ∈ T := fun v h => by simpa [T] using h
   set U := T.image (heightOneSpectrum_30 (L := L))
-  have differentiableOnEqExp : ∀ w q, fractionalIdealCount w (heightOneSpectrum_26 w q) I = ratio w q * Real.log (Ideal.absNorm w.asIdeal) := by
+  have argumentInProof_397 : ∀ w q, fractionalIdealCount w (heightOneSpectrum_26 w q) I = ratio w q * Real.log (Ideal.absNorm w.asIdeal) := by
     intro w q
     have he : (0 : ℝ) < q.1.ramificationIdx (𝓞 L) := by
       haveI := q.2.1
@@ -117,7 +117,7 @@ theorem haveIOfRestrictScalarsFinite : NumberFieldFractionalIdealCondition_6 := 
     field_simp
   have hzeroImpl : ∀ w, w ∉ U → fractionalIdealCount w (heightOneSpectrum_26 w (selImpl w)) I = 0 := by
     intro w hw
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     have h0 : count L' (heightOneSpectrum_26 w (selImpl w)) I = 0 := by
       by_contra h
       exact hw (Finset.mem_image.2 ⟨_, hT _ h, wIdentity_42 w _⟩)
@@ -167,7 +167,7 @@ theorem haveIOfRestrictScalarsFinite : NumberFieldFractionalIdealCondition_6 := 
         Finset.sum_le_sum fun q _ => mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_right ((hInrIdentity w).2 q (Finset.mem_univ _)) hLogBound_38) (Nat.cast_nonneg _)
       _ = _ := by rw [← Finset.sum_mul, ← Nat.cast_sum, hsum]
-  rw [hinner, differentiableOnEqExp, hd, Nat.cast_mul]
+  rw [hinner, argumentInProof_397, hd, Nat.cast_mul]
   rw [show (finrank ℚ L : ℝ) / (finrank ℚ L * finrank L L') = 1 / finrank L L' by field_simp,
     div_mul_eq_mul_div, one_mul, div_le_iff₀ hDPos]
   linarith

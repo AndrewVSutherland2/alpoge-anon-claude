@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.TowerConstants.HzHunit
 import P.AbcPolynomialMethod.TowerConstants.TransLeHBGt
 import P.AbcPolynomialMethod.TowerConstants.UnfoldLeRfl
 import P.AbcPolynomialMethod.TowerConstants.FinrankLeLog
-import P.AbcPolynomialMethod.TowerConstants.MulLeAbcStatement
+import P.AbcPolynomialMethod.TowerConstants.LogarithmicRadicalLowerBounds
 import P.AbcPolynomialMethod.TowerConstants.SquarefreeMvPolynomial
 import P.NumberFieldHouses.HouseAndTraceBounds.HnormValuePos
 import P.NumberFieldHouses.HouseAndTraceBounds.HuFractionalIdeal

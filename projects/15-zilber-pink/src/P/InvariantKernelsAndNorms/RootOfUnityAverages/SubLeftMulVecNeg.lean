@@ -14,20 +14,20 @@ theorem comapIdentityIdentity_55 (e : ad L ℝ u *ᵥ v = w) : ad L ℂ (comapId
 theorem comapIdentityIdentity_51 (e : ad L ℝ u *ᵥ v = -w) : ad L ℂ (comapIdentity u) * ad L ℂ (comapIdentity v) - ad L ℂ (comapIdentity v) * ad L ℂ (comapIdentity u) = -ad L ℂ (comapIdentity w) := by
   rw [comapIdentityIdentity_55 e, ← matrixMapNegEq]; exact congrArg _ (funext fun _ => ofReal_neg _)
 theorem commuteComapIdentity (e : ad L ℝ u *ᵥ v = 0) : Commute (ad L ℂ (comapIdentity u)) (ad L ℂ (comapIdentity v)) := sub_eq_zero.1 ((comapIdentityIdentity_55 e).trans valueEqZero)
-theorem traceEqZero_23 (h : y ∈ pts L) (a b : Fin n → ℂ) : (ad L ℂ a * (ad L ℂ a * ad L ℂ b)).trace = 0 := by
+theorem traceEqZero_23 (h : y ∈ periodPoints L) (a b : Fin n → ℂ) : (ad L ℂ a * (ad L ℂ a * ad L ℂ b)).trace = 0 := by
   have i := (detNeZero (R := ℂ) h).isUnit
-  have e : (ad L ℂ a * (ad L ℂ a * ad L ℂ b))ᵀ * isKillingDistinct L ℂ = -(isKillingDistinct L ℂ * (ad L ℂ b * ad L ℂ a * ad L ℂ a)) := by
+  have e : (ad L ℂ a * (ad L ℂ a * ad L ℂ b))ᵀ * killingMatrix L ℂ = -(killingMatrix L ℂ * (ad L ℂ b * ad L ℂ a * ad L ℂ a)) := by
     rw [transpose_mul, transpose_mul]
     linear_combination (norm := noncomm_ring) (ad L ℂ b)ᵀ * (ad L ℂ a)ᵀ * addEqZero a - (ad L ℂ b)ᵀ * addEqZero a * ad L ℂ a +
       addEqZero b * ad L ℂ a * ad L ℂ a
-  have := congrArg (fun M => (M * (isKillingDistinct L ℂ)⁻¹).trace) e
+  have := congrArg (fun M => (M * (killingMatrix L ℂ)⁻¹).trace) e
   simp only [mul_nonsing_inv_cancel_right _ _ i, trace_transpose, neg_mul, trace_neg] at this
-  rw [trace_mul_comm _ (isKillingDistinct L ℂ)⁻¹, nonsing_inv_mul_cancel_left _ _ i, mul_assoc, trace_mul_comm (ad L ℂ b), mul_assoc] at this
+  rw [trace_mul_comm _ (killingMatrix L ℂ)⁻¹, nonsing_inv_mul_cancel_left _ _ i, mul_assoc, trace_mul_comm (ad L ℂ b), mul_assoc] at this
   exact CharZero.eq_neg_self_iff.1 this
 theorem mulIdentity_1276 {X Y K : Matrix (Fin n) (Fin n) ℂ} (e : Yᴴ * K = -(K * X)) : (toFunInvFun_2 Y)ᴴ * K = K * toFunInvFun_2 (-X) := by
   simp only [toFunInvFun_2, pow_two, conjTranspose_add, conjTranspose_one, conjTranspose_smul, conjTranspose_mul, star_inv₀, star_ofNat]
   linear_combination (norm := (simp only [noncommRing_2, noncommRing, mul_add, add_mul, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, mul_assoc, mul_one, one_mul, mul_neg, neg_mul, mul_zero, zero_mul, pow_succ, pow_zero]; module)) e + (2 : ℂ)⁻¹ • (Yᴴ * e - e * X)
-theorem comapIdentityIdentity_48 (u : Fin n → ℝ) : (ad L ℂ (comapIdentity u))ᴴ * isKillingDistinct L ℂ = -(isKillingDistinct L ℂ * ad L ℂ (comapIdentity u)) := by
+theorem comapIdentityIdentity_48 (u : Fin n → ℝ) : (ad L ℂ (comapIdentity u))ᴴ * killingMatrix L ℂ = -(killingMatrix L ℂ * ad L ℂ (comapIdentity u)) := by
   rw [← mulIdentity_13, comapIdentityEqOfRealHom]
   exact congrArg (· * _) (Matrix.ext fun _ _ => conj_ofReal _)
 
@@ -45,7 +45,7 @@ theorem lieInProof_13 : Lie.PtsTailGtCondition := by
   have mulEqAdd : ∀ a, ad L ℝ (ad L ℝ (c a) *ᵥ ad L ℝ y *ᵥ c a) *ᵥ ad L ℝ y *ᵥ c a = c a := fun a => by
     rw [arithmeticEqMvPolynomial, toSubringInProof, mulVecDotProductEq _ y, arithmeticEqMvPolynomial y (c a), valueEqZero_5, mulVec_neg, jjImpl, mulVec_neg, valueEqZero_5]
     simp [valueEqZero]
-  have tr : ∀ a, (ad L ℂ (comapIdentity y) * ad L ℂ (comapIdentity (ad L ℝ (c a) *ᵥ ad L ℝ y *ᵥ c a))).trace = (c a ⬝ᵥ isKillingDistinct L ℝ *ᵥ c a : ℝ) := fun a => by
+  have tr : ∀ a, (ad L ℂ (comapIdentity y) * ad L ℂ (comapIdentity (ad L ℝ (c a) *ᵥ ad L ℝ y *ᵥ c a))).trace = (c a ⬝ᵥ killingMatrix L ℝ *ᵥ c a : ℝ) := fun a => by
     have k1Impl := vecMulTransposeDotProductMulVecEq (L := L) (c a) y (ad L ℝ y *ᵥ c a)
     rw [mulVecDotProductEq (c a) y, neg_dotProduct, neg_inj, vecMulTransposeDotProductMulVecEq, jjImpl, mulVec_neg, dotProduct_neg, neg_neg, traceIdentity y] at k1Impl
     rw [k1Impl]
@@ -78,7 +78,7 @@ theorem lieInProof_13 : Lie.PtsTailGtCondition := by
       have q4Impl := ((commuteComapIdentity (j2Impl a b d)).smul_left I).smul_right I
       exact ⟨(q1Impl.sub_left q3Impl).sub_right (q2Impl.sub_left q4Impl), (q1Impl.add_left q3Impl).add_right (q2Impl.add_left q4Impl),
         (q1Impl.sub_left q3Impl).add_right (q2Impl.sub_left q4Impl)⟩
-  have k3 : ∀ a, c a ⬝ᵥ isKillingDistinct L ℝ *ᵥ c a = k a := fun a => ofReal_injective (by
+  have k3 : ∀ a, c a ⬝ᵥ killingMatrix L ℝ *ᵥ c a = k a := fun a => ofReal_injective (by
     rw [ofReal_natCast, ← k1Impl, ← tr]
     simp only [noncommRing, homogeneousComponentEqBind, sub_mul, smul_mul_assoc, mul_smul_comm, mul_assoc, trace_smul, trace_sub, traceEqZero_23 h, smul_eq_mul]
     linear_combination (ad L ℂ (comapIdentity y) * ad L ℂ (comapIdentity (ad L ℝ (c a) *ᵥ ad L ℝ y *ᵥ c a))).trace * I_mul_I)

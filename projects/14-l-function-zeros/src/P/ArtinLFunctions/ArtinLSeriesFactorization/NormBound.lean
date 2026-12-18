@@ -32,7 +32,7 @@ private theorem hIdentity_13 {M : Type} [Field M] [NumberField M] [IsGalois ℚ 
 private theorem valueEqZero_1015 {K : Type} [Field K] [NumberField K] (c : NumberFieldToFunIdealModulusData K) {ξ f : ℂ → ℂ}
     (differentiableInProof_28 : Differentiable ℂ ξ)
     (hMulIdentity_24 : ∀ s : ℂ, 1 < s.re → ξ s = s * (s - 1) * c.gammaNrRealPlaces s * c.lSeriesCoeff s)
-    (hValueEqZero_25 : ξ 1 = 0) (hfd : Differentiable ℂ f)
+    (argumentInProof_424 : ξ 1 = 0) (hfd : Differentiable ℂ f)
     (hfeq : ∀ s : ℂ, 1 < s.re → f s = (s - 1) * c.lSeriesCoeff s) :
     f 1 = 0 := by
   have hGinv : Differentiable ℂ fun s => (c.gammaNrRealPlaces s)⁻¹ := by
@@ -81,7 +81,7 @@ private theorem valueEqZero_1015 {K : Type} [Field K] [NumberField K] (c : Numbe
       = (s * s⁻¹) * (c.gammaNrRealPlaces s * (c.gammaNrRealPlaces s)⁻¹) * ((s - 1) * c.lSeriesCoeff s) by ring,
       mul_inv_cancel₀ hs0, mul_inv_cancel₀ hΓ, one_mul, one_mul]
   rw [hfg (show (1 : ℂ) ∈ U by simp [hU])]
-  simp only [hg, hValueEqZero_25, zero_mul]
+  simp only [hg, argumentInProof_424, zero_mul]
 
 private theorem normBoundInProof_190 {f L : ℂ → ℂ} (hfd : Differentiable ℂ f) (hf1 : f 1 = 0)
     (hfeq : ∀ s : ℂ, 1 < s.re → f s = (s - 1) * L s) {C B : ℝ}
@@ -130,7 +130,7 @@ variable {M : Type} [Field M] [NumberField M] [IsGalois ℚ M]
 theorem normBoundInProof_25 (hH : NumberFieldDifferentiableCondition) (hR : NumberFieldIsGaloisCondition) (H : Subgroup Gal(M/ℚ))
     (ψ : H →* ℂˣ) :
     ∃ F : ℂ → ℂ, Differentiable ℂ F ∧
-      (∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator ψ * Complex.exp (artinLSeries_6 (inducedLinearCharacter H ψ) s)) ∧
+      (∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator ψ * Complex.exp (logArtinLSeries (inducedLinearCharacter H ψ) s)) ∧
       ∃ C B : ℝ, ∀ s : ℂ, -1 / 2 ≤ s.re → ‖F s‖ ≤ C * (1 + ‖s‖) ^ B := by
   classical
   obtain ⟨subfieldInProof_4, rfl⟩ := hIdentity_13 H
@@ -148,11 +148,11 @@ theorem normBoundInProof_25 (hH : NumberFieldDifferentiableCondition) (hR : Numb
   obtain ⟨c, hc, -⟩ := hR subfieldInProof_4 M ψ'
   have hrc : IdealIsMaximalCondition_2 ψ' c := hc
   have hL : ∀ s : ℂ, 1 < s.re →
-      Complex.exp (artinLSeries_6 (inducedLinearCharacter (subgroupGal subfieldInProof_4 M) ψ) s) = c.lSeriesCoeff s := by
+      Complex.exp (logArtinLSeries (inducedLinearCharacter (subgroupGal subfieldInProof_4 M) ψ) s) = c.lSeriesCoeff s := by
     intro s hs
     rw [hind, LogEulerProduct.keyHeightOneSpectrum (fun g => (ψ' g : ℂ)) hs]
     exact LogEulerProduct.expIdentity_72 ψ' c hrc hs
-  obtain ⟨⟨ξ, differentiableInProof_28, hMulIdentity_24, hValueNeZero_17⟩, f, hfd, hfeq, C, B, hfb⟩ := hH subfieldInProof_4 c
+  obtain ⟨⟨ξ, differentiableInProof_28, hMulIdentity_24, argumentInProof_430⟩, f, hfd, hfeq, C, B, hfb⟩ := hH subfieldInProof_4 c
   by_cases hψ : ψ = 1
   · refine ⟨f, hfd, fun s hs => ?_, C, B, hfb⟩
     rw [hfeq s hs, hL s hs, trivialCharIndicator, if_pos hψ, pow_one]
@@ -164,7 +164,7 @@ theorem normBoundInProof_25 (hH : NumberFieldDifferentiableCondition) (hR : Numb
       have h2 : ψ' (galInProof_4 h) = 1 := by rw [h1]; rfl
       rw [MonoidHom.one_apply, ← he h]
       exact h2
-    have hf1 := valueEqZero_1015 c differentiableInProof_28 hMulIdentity_24 (hValueNeZero_17 hnp).1 hfd hfeq
+    have hf1 := valueEqZero_1015 c differentiableInProof_28 hMulIdentity_24 (argumentInProof_430 hnp).1 hfd hfeq
     obtain ⟨F, finiteDimensionalInProof_43, hFeqImpl, C', B', modelInProof_49⟩ := normBoundInProof_190 hfd hf1 hfeq hfb
     refine ⟨F, finiteDimensionalInProof_43, fun s hs => ?_, C', B', modelInProof_49⟩
     rw [hFeqImpl s hs, hL s hs, trivialCharIndicator, if_neg hψ, pow_zero, one_mul]

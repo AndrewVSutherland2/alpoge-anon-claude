@@ -44,13 +44,13 @@ lemma elimCoeffIdentity_4 {K : Type} [One K] (G J : ℕ) (f : Fin J → ℕ) (hf
       omega
     · rw [Nat.add_comm, mul_assoc, Nat.add_mul_mod_self_left]
       omega
-  obtain ⟨h01Impl, hAddSubgroupBound, hAddNeZero_2⟩ := hd 0 (by norm_num)
+  obtain ⟨h01Impl, hAddSubgroupBound, argumentInProof_400⟩ := hd 0 (by norm_num)
   obtain ⟨h11Impl, h12, h13⟩ := hd 1 (by norm_num)
-  rw [Nat.add_zero] at h01Impl hAddSubgroupBound hAddNeZero_2
+  rw [Nat.add_zero] at h01Impl hAddSubgroupBound argumentInProof_400
   rw [← Nat.add_assoc] at h11Impl h12 h13
   constructor
   · rw [elimCoeffIdentity_3 G J f v _ j j.2 k k.2 h01Impl hAddSubgroupBound]
-    simp [hAddNeZero_2]
+    simp [argumentInProof_400]
   · rw [elimCoeffIdentity_3 G J f v _ j j.2 k k.2 h11Impl h12]
     simp [h13]
 

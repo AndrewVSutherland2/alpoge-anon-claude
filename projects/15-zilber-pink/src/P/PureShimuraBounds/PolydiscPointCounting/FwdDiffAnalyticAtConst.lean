@@ -94,24 +94,24 @@ open AckLeAckLtAckRightTheory in
 theorem ackBound (b : IsLarge R) (h : a ≤ R) : ∃ X L : ℕ, R ≤ X ∧ iteratedTower 3 (3 + 2 * R + 9) ≤ X ∧ (R ^ 5) ^ a ≤ X ∧ 3 ^ (8 * R ^ 2) ≤ X ∧
     X ^ (a + 13) * (9 * (L + 1)) ^ a ≤ 2 ^ L ∧ a * L * R + a * (R * R) + a * ((3 * (2 * R + 2) + 1 + 3) * R) ≤ A 1 R := by
   have b' : 65536 ≤ R := b
-  have t : ∀ {x y}, x ≤ y → 2 ^ x ≤ finrankEqSubmodule y := fun l => derivIdealSheafIterate_pow_le (by omega) (by omega)
+  have t : ∀ {x y}, x ≤ y → 2 ^ x ≤ finrankEqSubmodule y := fun l => pow_le_of_le_add_two (by omega) (by omega)
   have s := idealLeValuationBound R
-  have addBound : R ^ 3 ≤ finrankEqSubmodule R := derivIdealSheafIterate_pow_le (by omega) (by omega)
-  have hboundaryEq : R ^ 5 ≤ finrankEqSubmodule R := derivIdealSheafIterate_pow_le (by omega) (by omega)
+  have addBound : R ^ 3 ≤ finrankEqSubmodule R := pow_le_of_le_add_two (by omega) (by omega)
+  have hboundaryEq : R ^ 5 ≤ finrankEqSubmodule R := pow_le_of_le_add_two (by omega) (by omega)
   have x2Impl : finrankEqSubmodule (finrankEqSubmodule R) ≤ finrankEqSubmodule^[4] R := powBoundInProof_27 (k := 2) (by decide) R
   have x1 : finrankEqSubmodule R ≤ finrankEqSubmodule^[4] R := powBoundInProof_27 (k := 1) (by decide) R
   have x0 := bLePow_2 R
   have powBoundInProof_43 : finrankEqSubmodule^[4] (finrankEqSubmodule^[4] R) ≤ A 1 R := powBoundUnfold (k := 8) b
   have k : iteratedTower 3 (3 + 2 * R + 9) ≤ finrankEqSubmodule^[4] R := t (t (t (show 3 + 2 * R + 9 ≤ finrankEqSubmodule R by nlinarith)))
   generalize finrankEqSubmodule^[4] R = X at x1 x2Impl powBoundInProof_43 k
-  have z : X ^ (a + 13) ≤ finrankEqSubmodule X := derivIdealSheafIterate_pow_le (by omega) (by nlinarith)
-  refine ⟨X, (finrankEqSubmodule X + R) ^ 2, x0.trans x1, k, (derivIdealSheafIterate_pow_le (by omega) (by omega)).trans x2Impl, (derivIdealSheafIterate_pow_le (by omega) (by nlinarith)).trans x2Impl, ?_, le_trans ?_ powBoundInProof_43⟩
+  have z : X ^ (a + 13) ≤ finrankEqSubmodule X := pow_le_of_le_add_two (by omega) (by nlinarith)
+  refine ⟨X, (finrankEqSubmodule X + R) ^ 2, x0.trans x1, k, (pow_le_of_le_add_two (by omega) (by omega)).trans x2Impl, (pow_le_of_le_add_two (by omega) (by nlinarith)).trans x2Impl, ?_, le_trans ?_ powBoundInProof_43⟩
   · refine (Nat.mul_le_mul (z.trans Nat.lt_two_pow_self.le) (Nat.pow_le_pow_left (subringInProof_211 (by omega)) a)).trans ?_
     rw [← pow_mul, ← pow_add]
     exact Nat.pow_le_pow_right two_pos (by nlinarith [Nat.mul_le_mul_left (finrankEqSubmodule X + R) h])
   · have y1Impl := bLePow_2 X
     have y2 : finrankEqSubmodule X + R ≤ finrankEqSubmodule (finrankEqSubmodule X) := by nlinarith [idealLeValuationBound (finrankEqSubmodule X)]
-    have hRLeY : (finrankEqSubmodule X + R) ^ 2 ≤ finrankEqSubmodule (finrankEqSubmodule (finrankEqSubmodule X)) := derivIdealSheafIterate_pow_le (by omega) (by omega)
+    have hRLeY : (finrankEqSubmodule X + R) ^ 2 ≤ finrankEqSubmodule (finrankEqSubmodule (finrankEqSubmodule X)) := pow_le_of_le_add_two (by omega) (by omega)
     have maxInProof : 7 * R ≤ finrankEqSubmodule (finrankEqSubmodule (finrankEqSubmodule X)) := le_trans (by nlinarith) hRLeY
     show _ ≤ finrankEqSubmodule (finrankEqSubmodule (finrankEqSubmodule (finrankEqSubmodule X)))
     generalize (finrankEqSubmodule X + R) ^ 2 = L at hRLeY
@@ -119,6 +119,6 @@ theorem ackBound (b : IsLarge R) (h : a ≤ R) : ∃ X L : ℕ, R ≤ X ∧ iter
     calc _ ≤ W * W * W + W * (W * W) + W * (W * W) := by gcongr <;> omega
       _ = 3 * W ^ 3 := by ring
       _ ≤ W * W ^ 3 := Nat.mul_le_mul_right _ (by omega)
-      _ ≤ _ := (pow_succ' W 3).ge.trans (derivIdealSheafIterate_pow_le (by omega) (by omega))
+      _ ≤ _ := (pow_succ' W 3).ge.trans (pow_le_of_le_add_two (by omega) (by omega))
 
 end PureShimuraBounds.PolydiscPointCounting.MvPolynomialCardCondition_2

@@ -23,8 +23,8 @@ private theorem valuationStrictBound_13 {A B : ValuationSubring K} (hAB : ¬ A �
   · rw [map_mul, map_inv₀]
     exact lt_of_le_of_lt (mul_le_of_le_one_left' hValuationEqValuationLeOneIff_3) (inv_lt_one_of_one_lt₀ hValuationEqLtOfNotGe)
   · rw [map_mul, map_inv₀]
-    have hConstantCoeffEqZero_2 : B.valuation q ≠ 0 := (Valuation.ne_zero_iff _).2 hq0Impl
-    exact lt_of_lt_of_le hValuationEqLtOfNotGe_2 (le_mul_of_one_le_right' (one_le_inv₀ (zero_lt_iff.2 hConstantCoeffEqZero_2) |>.2 hValuationEqValuationLeOneIff_2))
+    have argumentInProof_408 : B.valuation q ≠ 0 := (Valuation.ne_zero_iff _).2 hq0Impl
+    exact lt_of_lt_of_le hValuationEqLtOfNotGe_2 (le_mul_of_one_le_right' (one_le_inv₀ (zero_lt_iff.2 argumentInProof_408) |>.2 hValuationEqValuationLeOneIff_2))
 
 private theorem mEqN_7 {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     {v : Valuation K Γ₀} {z w : K} (h : 1 < v z ∨ 1 < v w) {m n : ℕ} (hm : v (z + w ^ m) ≤ 1)

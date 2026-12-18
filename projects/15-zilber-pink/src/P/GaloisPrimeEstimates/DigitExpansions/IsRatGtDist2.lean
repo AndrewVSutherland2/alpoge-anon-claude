@@ -41,13 +41,13 @@ private theorem logNonneg_30 {S : ℝ} (hS : 100 ≤ S) :
   have hS0 : 0 < S := by linarith
   have he : S / S⁻¹ ^ 10 = S ^ 11 := by field_simp
   have hl : Real.log (S / S⁻¹ ^ 10) = 11 * Real.log S := by rw [he, Real.log_pow]; norm_num
-  have hAlgebraMapNeZero : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
+  have argumentInProof_405 : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
   have hl1Impl : Real.log S ≤ S := by linarith [Real.log_le_sub_one_of_pos hS0]
   rw [hl]
   refine ⟨by positivity, ?_, by positivity, by nlinarith⟩
   have : 1 + 11 * Real.log S ≤ 12 * S := by linarith
-  have memComplSingletonIff : 0 ≤ 20 * S * S := by positivity
-  nlinarith [mul_le_mul_of_nonneg_left this memComplSingletonIff]
+  have argumentInProof_436 : 0 ≤ 20 * S * S := by positivity
+  nlinarith [mul_le_mul_of_nonneg_left this argumentInProof_436]
 
 private theorem isRatLeMul (w : PairMemDomUpperData) {a : w.A.M.F} {R mvPolynomialInProof_1023 S δ : ℝ} (ha : IsRat w.d a R mvPolynomialInProof_1023) (hR : 0 ≤ R)
     (coeffInProof_57 : 0 ≤ mvPolynomialInProof_1023) {v : ∀ P : Nat.Primes, (w.A.res P).M.F} (hvImpl : ∀ P, dist (w.A.reduceFiltration P a) (v P) ≤ δ)
@@ -90,7 +90,7 @@ private theorem topNonneg {S L δ B R H k : ℝ} (hS : 100 ≤ S) (hL0Impl : 0 �
   nlinarith
 
 private theorem isRatGtDist_4 (w : PairMemDomUpperData) (ω : TotalDegreeRegularCondition) {S G B k : ℝ} (hS : 100 ≤ S) (frameInProof_17 : S ^ 9 ≤ G)
-    (hB : B ≤ 3 * G) (differentiableOnEqExp : Real.log G ≤ S) (hΛ : G ^ 1000 ≤ ω.Λ) (hk3 : k ≤ 3) {c b : w.A.M.F}
+    (hB : B ≤ 3 * G) (argumentInProof_397 : Real.log G ≤ S) (hΛ : G ^ 1000 ≤ ω.Λ) (hk3 : k ≤ 3) {c b : w.A.M.F}
     (hc : IsRat w.d c ((1 + 250 * k) * S ^ 3) (B + k * 10 ^ 8 * S ^ 4))
     (hb : IsRat w.d b (240 * S ^ 3) (4000 * S ^ 2)) {t u : ∀ P : Nat.Primes, (w.A.res P).M.F} {ε e e' : ℝ}
     (hct : ω.EvalGtNcardCondition ε fun P => dist (w.A.reduceFiltration P c) (t P) ≤ e) (hbu : ∀ P, dist (w.A.reduceFiltration P b) (u P) ≤ e') :

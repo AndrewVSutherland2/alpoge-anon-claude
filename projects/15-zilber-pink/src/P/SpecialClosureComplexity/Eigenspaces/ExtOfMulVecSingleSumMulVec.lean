@@ -54,7 +54,7 @@ structure IsSymmSubCondition : Prop where
   mulEqDiagonal_2 : ∀ k ∈ S, ad L ℂ h * π k = (k : ℂ) • π k ∧ π k * e = π k ∧ e * π k = π k ∧ ∀ l ∈ S, k ≠ l → π k * π l = 0
 variable (S π f) in
 def matrixDep_2 : FlipCondition n ℂ := ∑ k ∈ S, f k • π k
-theorem isPrimitiveRootIdentity (wf : ArithmeticBoundConditionCondition) (d : (isKillingDistinct L ℂ).det ≠ 0) (s : subringInProof_5 L e) (c : TwoNegPosLieSubalgebraData L e 𝔰) (w : ω ∈ rangeFilter L e 𝔰) : ∃ (m : ℕ) (ζ : ℂ) (h : _) (S : _) (π : _),
+theorem isPrimitiveRootIdentity (wf : ArithmeticBoundConditionCondition) (d : (killingMatrix L ℂ).det ≠ 0) (s : subringInProof_5 L e) (c : TwoNegPosLieSubalgebraData L e 𝔰) (w : ω ∈ rangeFilter L e 𝔰) : ∃ (m : ℕ) (ζ : ℂ) (h : _) (S : _) (π : _),
     0 < m ∧ IsPrimitiveRoot ζ m ∧ IsSymmSubCondition L e h S π ∧ ∀ b ∈ 𝔰, matrixDep_2 S π (ζ ^ ·) *ᵥ b = ω *ᵥ b := by
   obtain ⟨𝔤, _, _, _, _, j, p, p1, p2, p3Impl⟩ := existsLieRingLieAlgebra s
   have argInProof : ∀ x, e *ᵥ j x = j x := fun x => by rw [← p2, p1]

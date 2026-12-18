@@ -40,14 +40,14 @@ theorem laurentSeriesNonneg_2 {F : Type} [Field F] (f : F⸨X⸩) (hf : 0 ≤ f.
 theorem laurentSeriesDistinct_2 {F : Type} [Field F] [CharZero F] (f : F⸨X⸩)
     (hf : f.order = 1) : LaurentSeries.derivative F f ≠ 0 ∧
       (LaurentSeries.derivative F f).order = 0 := by
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hf
   have hc : (LaurentSeries.derivative F f).coeff 0 ≠ 0 := by
     rw [laurentSeriesEqCoeff]
     have h1 : f.coeff 1 ≠ 0 := by
       rw [← hf]
-      exact mt HahnSeries.coeff_order_eq_zero.mp rEqZero
+      exact mt HahnSeries.coeff_order_eq_zero.mp argumentInProof_438
     simpa using h1
   refine ⟨HahnSeries.ne_zero_of_coeff_ne_zero hc, le_antisymm
     (HahnSeries.order_le_of_coeff_ne_zero hc) (laurentSeriesNonneg_2 f (by rw [hf]; norm_num))⟩
@@ -96,7 +96,7 @@ theorem submoduleOver : ArithmeticSmoothCurveCondition_26 := by
     replace hneg := lt_of_not_ge hneg
     have hm' : (0 : ℤ) < m := by exact_mod_cast hm
     nlinarith
-  obtain ⟨hValueNeZero, hValuationIdentityIdentity_5⟩ := submoduleOver.laurentSeriesDistinct_2 (j π) hπ
+  obtain ⟨argumentInProof_428, hValuationIdentityIdentity_5⟩ := submoduleOver.laurentSeriesDistinct_2 (j π) hπ
   have hTraceIdentity_5 := (hch.2 π e).1 he.symm
   have hz0Impl : (LaurentSeries.derivative F (j z)).order = 0 := by
     have hznImpl : 0 ≤ (LaurentSeries.derivative F (j z)).order :=
@@ -105,7 +105,7 @@ theorem submoduleOver : ArithmeticSmoothCurveCondition_26 := by
     have hje : j e ≠ 0 := by
       intro h0
       rw [h0, zero_mul] at hTraceIdentity_5
-      exact hValueNeZero hTraceIdentity_5
+      exact argumentInProof_428 hTraceIdentity_5
     rw [hTraceIdentity_5, HahnSeries.order_mul hje hch.1] at hValuationIdentityIdentity_5
     omega
   have htzImpl := (hch.2 t d).1 hd.symm

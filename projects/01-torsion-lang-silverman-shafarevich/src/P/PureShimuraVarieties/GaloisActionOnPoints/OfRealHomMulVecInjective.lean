@@ -26,7 +26,7 @@ theorem memConnectedComponentInMemMem : D.y₀ ∈ D.X := mem_connectedComponent
 theorem mvPolynomialIffMatrix {g g' : FlipCondition D.n ℝ} (a : MvPolynomialIsHomogeneousCondition D.L g) (i : g * g' = 1) (h : u ∈ D.X) (k : g *ᵥ u ∈ D.X) (hvImpl : v ∈ D.X) : g *ᵥ v ∈ D.X :=
   (connectedComponentInEqPtsEq k).le ((isPreconnected_connectedComponentIn.image (g *ᵥ ·)
     (continuous_const.matrix_mulVec continuous_id).continuousOn).subset_connectedComponentIn ⟨u, h, rfl⟩
-      (by rintro _ ⟨w, m, rfl⟩; exact a.pts i (yMemPts m)) ⟨v, hvImpl, rfl⟩)
+      (by rintro _ ⟨w, m, rfl⟩; exact a.mulVec_mem_periodPoints i (yMemPts m)) ⟨v, hvImpl, rfl⟩)
 theorem idealIdentity_3 (Z : MatrixMvPolynomialCondition D.n ℝ) (h : v ∈ mvPolynomialIdentity_8 D) : ad D.L ℝ Z *ᵥ v ∈ mvPolynomialIdentity_8 D :=
   (Submodule.span_le (p := (mvPolynomialIdentity_8 D).comap (ad D.L ℝ Z).mulVecLin)).2 (fun y hy =>
     (Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff (mvPolynomialIdentity_8 D) _).1 fun l hl => (derivationRatFunc_2 _ y l).unique
@@ -38,7 +38,7 @@ theorem ElimZeroCondition.mvPolynomialIdentity_8 (h : ElimZeroCondition D v) (hu
     (fun y hy => show ad D.L ℝ v *ᵥ y = 0 by rw [mulVecDotProductEq, h y hy, neg_zero]) hu
 theorem ElimZeroCondition.colIdentity (h : ElimZeroCondition D v) (Z : MatrixMvPolynomialCondition D.n ℝ) : ElimZeroCondition D (ad D.L ℝ Z *ᵥ v) := fun y hy => by
   rw [arithmeticEqMvPolynomial, h y hy, mulVec_zero, add_zero, mulVecDotProductEq, h.mvPolynomialIdentity_8 (negMemIdealIdentityMem Z (Submodule.subset_span hy)), neg_zero]
-theorem ElimZeroCondition.aevalIff (h : ElimZeroCondition D v) (k : v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v = 0) : v = 0 := by_contra fun z =>
+theorem ElimZeroCondition.aevalIff (h : ElimZeroCondition D v) (k : v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v = 0) : v = 0 := by_contra fun z =>
   ((matrixPosDef D.mem).dotProduct_mulVec_pos z).ne' (by
     rw [matrixInProof_17, neg_mulVec, ← mulVec_mulVec, matrixInProof_21, add_mulVec, one_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec, h _ memConnectedComponentInMemMem,
       mulVec_zero, smul_zero, add_zero, dotProduct_neg, star_trivial, k, neg_zero])
@@ -46,11 +46,11 @@ theorem eq_zero_of_centralizes_of_mem_span (h : ElimZeroCondition D v) (k : v �
   rw [traceIdentity, show ad D.L ℝ v * ad D.L ℝ v = 0 from mulVec_injective (funext fun z => by
     rw [← mulVec_mulVec, h.mvPolynomialIdentity_8 (negMemIdealIdentityMem z k), zero_mulVec]), trace_zero])
 theorem ex (D : Dt) : ∃ e, SubmoduleSpanCondition_4 D e := by
-  have o : ∀ w ∈ (toBilin' (isKillingDistinct D.L ℝ)).orthogonal (mvPolynomialIdentity_8 D), ElimZeroCondition D w := fun w h y hy =>
+  have o : ∀ w ∈ (toBilin' (killingMatrix D.L ℝ)).orthogonal (mvPolynomialIdentity_8 D), ElimZeroCondition D w := fun w h y hy =>
     eq_zero_of_mulVec_eq_zero (detNeZero D.mem) (dotProduct_eq_zero_iff.1 fun z => by
       rw [dotProduct_comm, ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, ← toBilin'_apply']
       exact h _ (negMemIdealIdentityMem z (Submodule.subset_span hy)))
-  have c := (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint (B := toBilin' (isKillingDistinct D.L ℝ)) (W := mvPolynomialIdentity_8 D) fun a b h => by
+  have c := (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint (B := toBilin' (killingMatrix D.L ℝ)) (W := mvPolynomialIdentity_8 D) fun a b h => by
     rwa [toBilin'_apply', traceIdentityTraceMulCommEq, ← toBilin'_apply']).2 (Submodule.disjoint_def.2 fun v a b => eq_zero_of_centralizes_of_mem_span (o v b) a)
   refine ⟨LinearMap.toMatrix' (LinearMap.ofIsCompl c (mvPolynomialIdentity_8 D).subtype 0), fun y hy => (LinearMap.toMatrix'_mulVec _ _).trans
     (LinearMap.ofIsCompl_apply_left c ⟨y, Submodule.subset_span hy⟩), fun v => ?_⟩
@@ -66,7 +66,7 @@ theorem subalgebraMatrix.ad (b : subalgebraMatrix D T) (x : MatrixMvPolynomialCo
   rw [mulVecDotProductEq, mulVec_mulVec, b, ← mulVec_mulVec, mulVecDotProductEq z, mulVec_neg, neg_neg, mulVec_mulVec])
 theorem subalgebraMatrix.specIdentity_2 (a : subalgebraMatrix D S) (b : subalgebraMatrix D T) : S * T = T * S := mulVec_injective (funext fun x => injectiveLieAlgebra D.mem (by
   rw [← mulVec_mulVec, ← mulVec_mulVec, a.ad (T *ᵥ x), b.ad (S *ᵥ x), a.ad, ← a (T *ᵥ x), b.ad, mul_assoc, a]))
-theorem subalgebraMatrix.isKillingDistinct (b : subalgebraMatrix D T) : Tᵀ * isKillingDistinct D.L R = isKillingDistinct D.L R * T := mvPolynomialIdentity_4 fun p q => by
+theorem subalgebraMatrix.isKillingDistinct (b : subalgebraMatrix D T) : Tᵀ * killingMatrix D.L R = killingMatrix D.L R * T := mvPolynomialIdentity_4 fun p q => by
   rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec p, vecMul_transpose, traceIdentity, traceIdentity, b.ad, b.ad, ← mul_assoc, b]
 theorem subalgebraMatrix.map (b : subalgebraMatrix D T) {R' : Type} [Field R'] (φ : R →+* R') : subalgebraMatrix D (T.map φ) := fun x => by
   have c : ∀ i, (D.L.c i).map (Int.cast : ℤ → R') * T.map φ = T.map φ * (D.L.c i).map (Int.cast : ℤ → R') := fun i => by
@@ -123,10 +123,10 @@ theorem aevalMemSubmodule {g : FlipCondition D.n ℝ} (a : AutomorphicForms.Star
   rwa [k _ (mvPolynomialIffMatrix (MvPolynomialIsHomogeneousCondition.fderivIdentity a.1.2 i) (mul_eq_one_comm.1 i) (a.2 _ hy) (by
     rwa [mulVec_mulVec, mul_eq_one_comm.1 i, one_mulVec]) hy), mulVec_zero, mulVec_mulVec y, i, one_mulVec, eq_comm] at this
 theorem valuationPrimesMulVecLin {U : CoeffConstantZeroCondition D.n} (t : D.valuationPrimes U D.y₀) {x : MatrixMvPolynomialCondition D.n ℚ} (m : x ∈ U) (z : e *ᵥ isAdicCompleteIdeal x = 0) : x = 0 := by
-  have k : ∀ c, isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal c = isAdicCompleteIdeal (isKillingDistinct D.L ℚ *ᵥ c) := fun c => funext fun i => by simp [isAdicCompleteIdeal, isKillingDistinct, mulVec, dotProduct]
+  have k : ∀ c, killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal c = isAdicCompleteIdeal (killingMatrix D.L ℚ *ᵥ c) := fun c => funext fun i => by simp [isAdicCompleteIdeal, killingMatrix, mulVec, dotProduct]
   have ofRealIdentity : ElimZeroCondition D (isAdicCompleteIdeal x) := fun y hy => by simpa only [z, sub_zero] using (h.2 (isAdicCompleteIdeal x)).2 y hy
   let V : CoeffConstantZeroCondition D.n :=
-    { carrier := {a | ∀ c, ElimZeroCondition D (isAdicCompleteIdeal c) → a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ c = 0}
+    { carrier := {a | ∀ c, ElimZeroCondition D (isAdicCompleteIdeal c) → a ⬝ᵥ killingMatrix D.L ℚ *ᵥ c = 0}
       add_mem' := fun a b c p => by rw [add_dotProduct, a c p, b c p, add_zero]
       zero_mem' := fun c _ => zero_dotProduct _
       smul_mem' := fun r a b c p => by rw [smul_dotProduct, b c p, smul_zero] }
@@ -150,7 +150,7 @@ theorem mulEqZero {a : FlipCondition D.n ℝ} (m : a ∈ Algebra.adjoin ℝ (ad 
         (Algebra.adjoin ℝ (ad D.L ℝ '' D.X))).comap (matrixInProof_14 D.L ℝ))).2 (fun y hy => Algebra.subset_adjoin ⟨y, hy, rfl⟩) ?_), ?_⟩
       · rw [matrixInProof_21, add_mulVec, one_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec]
         exact add_mem (Submodule.subset_span hy) (Submodule.smul_mem _ _ (negMemIdealIdentityMem _ (Submodule.subset_span memConnectedComponentInMemMem)))
-      · rw [matrixInProof_17, neg_mul_neg, mul_assoc, matrixInProof_71 D.mem.1, sumIffAeval D.mem, mul_neg, ← mul_assoc, mulIdentity_13, neg_mul, neg_neg, mul_assoc]
+      · rw [matrixInProof_17, neg_mul_neg, mul_assoc, matrixInProof_71 D.mem.1, mulVec_mulVec_eq_self D.mem, mul_neg, ← mul_assoc, mulIdentity_13, neg_mul, neg_neg, mul_assoc]
     | algebraMap r => exact ⟨_, Subalgebra.algebraMap_mem _ r, by simp [Algebra.algebraMap_eq_smul_one]⟩
     | add _ _ _ _ p q => exact p.elim fun b p => q.elim fun c q => ⟨b + c, add_mem p.1 q.1, by
         rw [transpose_add, add_mul, mul_add, p.2, q.2]⟩

@@ -99,7 +99,7 @@ theorem primesEqLog_4 {n : ℤ} (hn : n ≠ 0) :
     by_cases hp : p.Prime
     · simp [hp]
     · simp [hp, hF, Nat.factorization_eq_zero_of_not_prime _ hp]
-  have differentiableOnEqExp : Real.log (n.natAbs : ℝ) = ∑ᶠ p : ℕ, F p := by
+  have argumentInProof_397 : Real.log (n.natAbs : ℝ) = ∑ᶠ p : ℕ, F p := by
     rw [Real.log_nat_eq_sum_factorization, Finsupp.sum,
       finsum_eq_sum_of_support_subset _ (s := n.natAbs.factorization.support)]
     intro p hp
@@ -107,7 +107,7 @@ theorem primesEqLog_4 {n : ℤ} (hn : n ≠ 0) :
     simp only [Finset.mem_coe, Finsupp.mem_support_iff]
     intro h
     exact hp (by simp [h])
-  rw [hprimes, ← differentiableOnEqExp, Nat.cast_natAbs, Int.cast_abs]
+  rw [hprimes, ← argumentInProof_397, Nat.cast_natAbs, Int.cast_abs]
 
 theorem logBound_584 (x : Fin 3 → ℤ) (c : Fin 3) (m : ℕ) (hm : 0 < m) (hnorm : arithmeticInProof_14 x = m)
     (hmax : ∀ i, |x i| ≤ |x c|) (hc : x c ≠ 0) : Real.log m / 2 - 1 ≤ Real.log |(x c : ℝ)| := by
@@ -121,12 +121,12 @@ theorem logBound_584 (x : Fin 3 → ℤ) (c : Fin 3) (m : ℕ) (hm : 0 < m) (hno
     rw [sq_abs]
     exact_mod_cast hsq
   have habs : 0 < |(x c : ℝ)| := abs_pos.mpr (by exact_mod_cast hc)
-  have differentiableOnEqExp := Real.log_le_log (by exact_mod_cast hm) hPowIdentity_327
-  rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (by exact_mod_cast hm) hPowIdentity_327
+  rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow] at argumentInProof_397
   have h3 : Real.log 3 ≤ 2 := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 3 by norm_num)
     linarith
-  push_cast at differentiableOnEqExp
+  push_cast at argumentInProof_397
   linarith
 
 
@@ -147,15 +147,15 @@ theorem matrixDetNeLog {c : Fin 3} {x x₀ : Fin 3 → ℤ} {ρ : ℝ} (hρ : 1 
       · rw [inrEqSub_3]; exact_mod_cast h
       · rw [inrEqSub_3, Rat.cast_intCast]; exact aevalInProof_80 i
   obtain ⟨p, hp, hp0, hPrimeDivisibilityPull⟩ := entry i
-  obtain ⟨p', hp', hConstantCoeffEqZero_3, hHpEntry⟩ := entry j
+  obtain ⟨p', hp', argumentInProof_409, hHpEntry⟩ := entry j
   refine ⟨![p, p'], ?_, ?_⟩
   · rw [matrixDetEqMul_2 _ _ p p' d i j hp hp']
-    refine div_ne_zero ?_ (mul_ne_zero hp0 hConstantCoeffEqZero_3)
+    refine div_ne_zero ?_ (mul_ne_zero hp0 argumentInProof_409)
     rcases hD with h | h <;> rw [h] <;> norm_num
   · rw [matrixDetEqMul_2 _ _ p p' d i j hp hp', Rat.cast_div, Rat.cast_mul, abs_div, abs_mul]
     have hm : |((adjugateEqPerm d i j : ℚ) : ℝ)| = 1 := by rcases hD with h | h <;> rw [h] <;> norm_num
     have ha : 0 < |((elimMemMap c x x₀ p : ℚ) : ℝ)| := abs_pos.mpr (by exact_mod_cast hp0)
-    have hb : 0 < |((elimMemMap c x x₀ p' : ℚ) : ℝ)| := abs_pos.mpr (by exact_mod_cast hConstantCoeffEqZero_3)
+    have hb : 0 < |((elimMemMap c x x₀ p' : ℚ) : ℝ)| := abs_pos.mpr (by exact_mod_cast argumentInProof_409)
     rw [hm, one_div, Real.log_inv, neg_le_neg_iff]
     calc Real.log (|((elimMemMap c x x₀ p : ℚ) : ℝ)| * |((elimMemMap c x x₀ p' : ℚ) : ℝ)|)
         ≤ Real.log (ρ * ρ) := Real.log_le_log (mul_pos ha hb) (mul_le_mul hPrimeDivisibilityPull hHpEntry hb.le (by linarith))

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageEqMatrix
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageConstEqMapSmulOne
 public import P.Framework.GaussianModels.StepRankIntegrals.GaussianRealSub
 import P.Framework.GaussianModels.StepRankIntegrals.MatrixZMod
 import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound

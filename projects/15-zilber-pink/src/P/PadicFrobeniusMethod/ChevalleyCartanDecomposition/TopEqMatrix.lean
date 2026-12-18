@@ -70,7 +70,7 @@ theorem toFinsetCoeffs (b : IsLarge R) {Ψ : MvPolynomial (Option (Fin l)) (MvPo
   refine ⟨p.trans (c.trans (powBoundInProof_27 (by omega) R)), fun k => (em (k ∈ (Ψ.coeff m).support)).elim (fun z => ?_) fun z => by simp [notMem_support_iff.1 z]⟩
   have := q k z
   rw [coeff_map, eq_intCast, Complex.norm_intCast] at this
-  exact le_trans (b := (((R ^ 5) ^ S.card : ℕ) : ℤ)) (by exact_mod_cast this) (Nat.cast_le.2 ((derivIdealSheafIterate_pow_le (((derivIdealSheafIterate_pow_le (a := R) (b := 5) le_self_add (by omega)).trans (powBoundInProof_11 1)).trans
+  exact le_trans (b := (((R ^ 5) ^ S.card : ℕ) : ℤ)) (by exact_mod_cast this) (Nat.cast_le.2 ((pow_le_of_le_add_two (((pow_le_of_le_add_two (a := R) (b := 5) le_self_add (by omega)).trans (powBoundInProof_11 1)).trans
     le_self_add) (c.trans le_self_add)).trans (submoduleIdentity_83 2).le))
 theorem topEqMatrix_2 (h : 99 ≤ R) : ∃ S : Finset (FlipCondition n ℚ), (∀ δ ∈ S, ∀ i j, IsAlgebraicSubringCondition (submoduleInProof_12 R 6) (δ i j)) ∧
     ∀ g, Lie.IsUnitCondition H.L g → ∃ δ ∈ S, ∃ k ∈ G H ⊤ ⊤, g = k * matrixInProof_3.idealEqFinrank δ := by

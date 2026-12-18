@@ -128,7 +128,7 @@ private theorem powBoundInProof_50 {a : ℕ} {G : ℕ → ℕ} (hG : MonotoneCon
     _ ≤ (a + b + 2) ^ (a + 10) ^ 2 := Nat.pow_le_pow_right (by omega) h2
 
 theorem hquotAlgebraMap : ArithmeticVariantsCondition_9 := by
-  intro _ a G hG hinv hquot F γ _ _ _ s g W f c H K _ _ T Θ t ϑ hγ maximalIdealValuation_2 hW hf hH hc hT hMonic hminImpl hquotInProof_3 hEvalDerivationEqZero
+  intro _ a G hG hinv hquot F γ _ _ _ s g W f c H K _ _ T Θ t ϑ hγ maximalIdealValuation_2 hW hf hH hc hT hMonic hminImpl hquotInProof_3 argumentInProof_410
   obtain ⟨q, b', hq, -, hq0Impl, hqb⟩ := hinv g K γ (Fin s) (algebraMap F K ∘ c) T Θ W f maximalIdealValuation_2 hW hf hMonic hminImpl hquotInProof_3
   by_cases hEvalDerivationEqZero_2 : evalDerivation c t ϑ f = 0
   swap
@@ -149,8 +149,8 @@ theorem hquotAlgebraMap : ArithmeticVariantsCondition_9 := by
   have hqt : derivationInProof_2 c t q = 0 := by
     have hEvalDerivationIdentity : evalDerivation c t ϑ R = 0 := by
       rw [← hmodImpl]
-      simp only [evalDerivation, Polynomial.eval₂_add, Polynomial.eval₂_mul] at hEvalDerivationIdentity_2 hEvalDerivationEqZero ⊢
-      rw [hEvalDerivationIdentity_2, hEvalDerivationEqZero, zero_mul, add_zero]
+      simp only [evalDerivation, Polynomial.eval₂_add, Polynomial.eval₂_mul] at hEvalDerivationIdentity_2 argumentInProof_410 ⊢
+      rw [hEvalDerivationIdentity_2, argumentInProof_410, zero_mul, add_zero]
     simp only [evalDerivation, hR, Polynomial.eval₂_sub, Polynomial.eval₂_C, Polynomial.eval₂_mul] at hEvalDerivationIdentity hEvalDerivationEqZero_2
     rwa [hEvalDerivationEqZero_2, mul_zero, sub_zero] at hEvalDerivationIdentity
   have hself : ∀ b, b ≤ G b := fun b => le_trans (Nat.le_mul_of_pos_right b (by omega)) (powBoundInProof_50 hG b)

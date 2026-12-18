@@ -54,11 +54,11 @@ variable {ν : ProjectiveVarietiesCondition_2 R} {π : R →+* A} {φ : R →+* 
 
 theorem mono {s s' : ℕ} (h : UnivSupCondition_2 ν s π φ) (hs : s' ≤ s) : UnivSupCondition_2 ν s' π φ := fun r hr => h r (hr.trans hs)
 
-variable {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b n : ℕ}
+variable {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b n : ℕ}
 include hG
 
 theorem transitionMapImpl (h : UnivSupCondition_2 ν (G^[j] b) π φ) (hij : i ≤ j) : UnivSupCondition_2 ν (G^[i] b) π φ :=
-  h.mono (hG.powLeSize hij le_rfl)
+  h.mono (hG.iterate_mono hij le_rfl)
 
 theorem eq (h : UnivSupCondition_2 ν (G^[i + 1] b) π φ) {x y : R} (hx : ν.size x ≤ G^[i] b) (hy : ν.size y ≤ G^[i] b)
     (hxy : φ x = φ y) : π x = π y := by

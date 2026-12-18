@@ -8,7 +8,7 @@ namespace Arithmetic.SmoothCurve.NodalFamilyLemmas
 
 theorem arithmeticSmoothCurve_8 : ArithmeticSmoothCurveCondition_38 := by
   intro _ _ hV X _ n n' c s r k _ hP E _ p a b m ha hb
-  obtain ⟨φ, hφ, hConstantCoeffEqZero⟩ := (hV X E p).1
+  obtain ⟨φ, hφ, argumentInProof_407⟩ := (hV X E p).1
   obtain ⟨u0, ⟨hs0, i0, hi0Impl⟩, ⟨hr0, j0Impl, hj0⟩⟩ := hP (comapAlgebraMap p)
   obtain ⟨ha0, u, hu⟩ := ha
   obtain ⟨hb0Impl, v, hvImpl⟩ := hb
@@ -19,7 +19,7 @@ theorem arithmeticSmoothCurve_8 : ArithmeticSmoothCurveCondition_38 := by
   have subfieldMatrix : ∀ f z, Value p f z → z ≠ 0 → IsUnitAt (comapAlgebraMap p) f := by
     intro f z hf hz
     obtain ⟨h, rfl⟩ := (hφ f z).1 hf
-    exact (hConstantCoeffEqZero ⟨f, h⟩).1 hz
+    exact (argumentInProof_407 ⟨f, h⟩).1 hz
   have hLocalRingIdentity_3 : ∀ f z, Value p f z → f ∈ localRing (comapAlgebraMap p) := fun f z hf => ((hφ f z).1 hf).1
   have U1Impl := subfieldMatrix _ _ (hu i1Impl) hi1
   have Vleft := subfieldMatrix _ _ (hvImpl j1Impl) hj1
@@ -43,7 +43,7 @@ theorem arithmeticSmoothCurve_8 : ArithmeticSmoothCurveCondition_38 := by
     rw [hw2Impl]
     exact mul_mem (mul_mem (mul_mem (hLocalRingIdentity_3 _ _ (hvImpl j0Impl)) hj0.2.2) (hs0 i1Impl)) U1Impl.2.2
   have hwUImpl : IsUnitAt (comapAlgebraMap p) w := ⟨div_ne_zero (mul_ne_zero hunImpl hTotalDegreeLePow) submoduleZMod_125, hLogLeR, hwI⟩
-  have hω : φ ⟨w, hLogLeR⟩ ≠ 0 := (hConstantCoeffEqZero ⟨w, hLogLeR⟩).2 hwUImpl
+  have hω : φ ⟨w, hLogLeR⟩ ≠ 0 := (argumentInProof_407 ⟨w, hLogLeR⟩).2 hwUImpl
   refine ⟨(φ ⟨w, hLogLeR⟩ ^ m)⁻¹, inv_ne_zero (pow_ne_zero _ hω), ?_⟩
   intro η G α G' i j hrel hG hα
   obtain ⟨emptyInProof_10, rfl⟩ := (hφ _ _).1 hG

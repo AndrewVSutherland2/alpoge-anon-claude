@@ -30,20 +30,20 @@ theorem logIdentity_71 (g : TendstoFinsetSumCondition) (h η ε₁ : ℝ) (r κ 
   have hpos : 0 ≤ Real.log ε₁⁻¹ / η :=
     div_nonneg (Real.log_nonneg ((one_le_inv₀ hε).mpr (by linarith))) hValueNonneg_21.le
   have hfl : ⌊Real.log ε₁ / η⌋ = -((⌈Real.log ε₁⁻¹ / η⌉₊ : ℕ) : ℤ) := by
-    have differentiableOnEqExp : Real.log ε₁ / η = -(Real.log ε₁⁻¹ / η) := by rw [Real.log_inv]; ring
-    rw [differentiableOnEqExp, Int.floor_neg, Int.natCast_ceil_eq_ceil hpos]
+    have argumentInProof_397 : Real.log ε₁ / η = -(Real.log ε₁⁻¹ / η) := by rw [Real.log_inv]; ring
+    rw [argumentInProof_397, Int.floor_neg, Int.natCast_ceil_eq_ceil hpos]
   have hce : ⌈Real.log 2 / η⌉ = ((⌈Real.log 2 / η⌉₊ : ℕ) : ℤ) :=
     (Int.natCast_ceil_eq_ceil (div_nonneg (Real.log_nonneg (by norm_num)) hValueNonneg_21.le)).symm
-  generalize existsDenCast : ⌈Real.log ε₁⁻¹ / η⌉₊ = kl at hβ hfl ⊢
-  generalize hLogIdentity_7 : ⌈Real.log 2 / η⌉₊ = hMap at hce ⊢
+  generalize argumentInProof_398 : ⌈Real.log ε₁⁻¹ / η⌉₊ = kl at hβ hfl ⊢
+  generalize hLogIdentity_7 : ⌈Real.log 2 / η⌉₊ = argumentInProof_413 at hce ⊢
   have hβ' : g.β = h * Real.exp (-((kl : ℝ) * η)) := by
     rw [← hβ, mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one]
-  have hnt : icoIndicator_3 g kl kl hMap ((k, l) : matrixInProof_2 κ r) =
-      icoIndicator_3 (Base.expMulPos h η hh hValueNonneg_21 hOneBound_22 kl hMap) kl kl hMap ((k, l) : matrixInProof_2 κ r) := by
+  have hnt : icoIndicator_3 g kl kl argumentInProof_413 ((k, l) : matrixInProof_2 κ r) =
+      icoIndicator_3 (Base.expMulPos h η hh hValueNonneg_21 hOneBound_22 kl argumentInProof_413) kl kl argumentInProof_413 ((k, l) : matrixInProof_2 κ r) := by
     unfold icoIndicator_3 TendstoFinsetSumCondition.tendstoGtElimDistinct
     rw [hβ', hη]
     rfl
-  rw [hnt, Base.icoIndicatorEqMatrix hh hValueNonneg_21 hOneBound_22 kl hMap]
+  rw [hnt, Base.icoIndicatorEqMatrix hh hValueNonneg_21 hOneBound_22 kl argumentInProof_413]
   congr 1
   funext j k'
   simp only [matrixInProof_139, Base.matrixInProof_223, hfl, hce, Nat.sub_sub]

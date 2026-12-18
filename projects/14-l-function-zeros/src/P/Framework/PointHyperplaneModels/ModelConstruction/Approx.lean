@@ -56,7 +56,7 @@ private theorem prodMonoEq {x y} (e : ∀ᶠ n in atTop, O.a.smul (approx p ι n
   have hy : conePairing (i.linearMapIff y) (i.linearMapIff y) = conePairing y y := matrixIdentity_20 _ _ y y
   simp only [conePairing, dist_self] at hx hy hxy
   exact dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (by linarith))
-private theorem eqvFinrankBound_2 (X : PointHyperplaneModel O.a) : (X.topNullCondition j).Eqv ((X.topNullCondition i).finrankBound ι) := by
+private theorem eqvFinrankBound_2 (X : PointHyperplaneModel O.a) : (X.topNullCondition j).Eqv ((X.topNullCondition i).reindex ι) := by
   refine ⟨prodMonoEq i j h ?_, prodMonoEq i j h ?_⟩ <;> unfold approx
   · filter_upwards [(tendstoIdentity ι).choose_spec.1 (e p 0)] with n hn
     rw [X.smul_F _ _ (valueNeZero_3 0), hn]
@@ -70,9 +70,9 @@ private theorem matrixIdentity_552 {M : FiniteMassSubmoduleSystem.{0} K} (a : Ac
   exact matrixIdentity_20 _ _ x _
 namespace ArithmeticCondition_19
 variable {ι : ℕ ↪ ℕ} {S T : MetricSpaceCountablePolynomialDep K (eventuallyFixingGL p)} (σ : ArithmeticCondition_19 ι S T)
-theorem comapAlgebraMap_2 (X : PointHyperplaneModel S.src.a) : (X.topNullCondition σ.E'.i).Eqv ((X.topNullCondition σ.E.i).finrankBound ι) :=
+theorem comapAlgebraMap_2 (X : PointHyperplaneModel S.src.a) : (X.topNullCondition σ.E'.i).Eqv ((X.topNullCondition σ.E.i).reindex ι) :=
   eqvFinrankBound_2 σ.E.i σ.E'.i σ.hMatrixEqT X
-theorem eqvFinrankBound (X : PointHyperplaneModel S.tgt.a) : (X.topNullCondition σ.E'.i').Eqv ((X.topNullCondition σ.E.i').finrankBound ι) :=
+theorem eqvFinrankBound (X : PointHyperplaneModel S.tgt.a) : (X.topNullCondition σ.E'.i').Eqv ((X.topNullCondition σ.E.i').reindex ι) :=
   eqvFinrankBound_2 σ.E.i' σ.E'.i' σ.hMatrixEqT_2 X
 theorem appInProof_2 (X : PointHyperplaneModel S.src.a) (n : ℕ) (A : S.src.M.Sub Unit)
     (h : ∀ v ψ, coordFunctional p n v = 0 → IsNonzeroFinitelySupported p ψ → ψ v ≠ 0 → L2Filtration.PairingsCancelAt (X.F v) (X.H ψ) A) (v ψ)

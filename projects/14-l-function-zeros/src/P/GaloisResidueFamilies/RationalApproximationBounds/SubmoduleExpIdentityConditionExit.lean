@@ -55,12 +55,12 @@ theorem SubmoduleExpIdentityCondition.exit {w : PairMemDomUpperData L} {sc : Ult
     exact pow_le_one₀ hInvNonnegIdentity_9 (by linarith)
   have hτ1 : sc.τ ≤ 1 := hLe_101.trans hByIdentity_27
   have hd1Impl : (1 : ℝ) ≤ Fintype.card w.D := by exact_mod_cast w.oneLeCard
-  obtain ⟨y, f, hy, rEqZero, hfm, hfy⟩ := h X (by convert hX)
+  obtain ⟨y, f, hy, argumentInProof_438, hfm, hfy⟩ := h X (by convert hX)
   have hy' : w.IsRat (c₀⁻¹ • y) (S ^ 3 / c₀) (B / c₀) := by
     have h1 := hy.smul c₀⁻¹
     rw [NNReal.coe_inv] at h1
     rwa [div_eq_inv_mul, div_eq_inv_mul]
-  obtain ⟨x', hx', hSubEqValuation, hAevalEqZero⟩ := PowLePowOfLeOneAddLeAddThreeTheory.zModBound_29 hreg hc hST hPowBound_106 hLe_101 J ballInProof_13 X hX
+  obtain ⟨x', hx', hSubEqValuation, argumentInProof_403⟩ := PowLePowOfLeOneAddLeAddThreeTheory.zModBound_29 hreg hc hST hPowBound_106 hLe_101 J ballInProof_13 X hX
   set CoeffConstantZeroCondition : ℝ := max (sc.G ^ 2 * S ^ 20) (G ^ 2) with hSb
   have hPowEqLeMaxRight : G ^ 2 ≤ CoeffConstantZeroCondition := le_max_right _ _
   have hmarkedImpl : (100 : ℝ) ≤ CoeffConstantZeroCondition := by linarith
@@ -115,10 +115,10 @@ theorem SubmoduleExpIdentityCondition.exit {w : PairMemDomUpperData L} {sc : Ult
     rcases max_choice (sc.G ^ 2 * S ^ 20) (G ^ 2) with hm | hm <;> rw [hSb, hm] <;> assumption
   obtain ⟨v, -, -, hMb⟩ := isRatLeDist w sc.ω hIn hmarkedImpl hAlgebraMapEqBy_41 hPowEqBy_356 (by linarith) natAddInProof_5 castAddInProof_7 hBy castAddInProof_7 hΛ hy' hx'
   have hK : 0 < 3 * e + c₀ / 8 := by linarith
-  have hMf := TotalDegreeRegularCondition.unfoldLeDivIffLe sc.ω rEqZero (K := 3 * e + c₀ / 8) hK hfm
+  have hMf := TotalDegreeRegularCondition.unfoldLeDivIffLe sc.ω argumentInProof_438 (K := 3 * e + c₀ / 8) hK hfm
   have mvPolynomialOptionEquivPolynomial : e / (3 * e + c₀ / 8) ≤ 1 / 3 := by rw [div_le_iff₀ hK]; linarith
   obtain ⟨P, hP, ⟨hfP, hBNotMemRoots⟩, hxP⟩ :=
-    TotalDegreeRegularCondition.EvalGtNcardCondition.exists sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω hMf hMb) hAevalEqZero) (by linarith)
+    TotalDegreeRegularCondition.EvalGtNcardCondition.exists sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω hMf hMb) argumentInProof_403) (by linarith)
   have hSp : P ∈ w.submoduleAddSubmonoid := hIn (Finset.mem_coe.mpr hP)
   have h7 : 7 ≤ (P : ℕ) := sc.ω.naturalInProof P hP
   have hPY : (P : ℝ) ≤ sc.Y := (sc.existsComputableEffectiveCase P hP).2

@@ -50,7 +50,7 @@ theorem spanIdentity_166 (F : E.LocalLogConditionRLeTopLeData) {m : ℕ} (C : Mi
     (hU : IsUniformLocal (fun ω => ((fun j : Fin F.S.r => F.X.H j ω), C ω)))
     (hC : IsDeterminedBy C (fun ω => (F.X.V ω, F.X.A ω)))
     (hAlgebraMapMemA : IsDeterminedBy (fun ω => (F.X.V ω, F.X.A ω)) (fun ω => ((fun j : Fin F.S.r => F.X.H j ω), C ω))) :
-    ∃ 𝒦 : Set E.w.W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ i < F.S.r, entropyFiltration E.w.W (F.X.δ i) ∈ 𝒦) ∧
+    ∃ 𝒦 : Set E.w.W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ i < F.S.r, entropyFiltration E.w.W (F.X.δ i) ∈ 𝒦) ∧
       (∀ i < F.S.r, entropyFiltration E.w.W (F.X.H i) ∈ 𝒦) ∧ entropyFiltration E.w.W C ∈ 𝒦 ∧
       (∀ j < F.S.r, entropyFiltration E.w.W (fun ω => (F.X.δ j ω, F.X.H j ω)) = entropyFiltration E.w.W (F.X.δ j) ⊞₂ entropyFiltration E.w.W (F.X.H j)) ∧
       ∀ j < F.S.r, entropyFiltration E.w.W (deltaPrefixHC F C j) = boxSum (Finset.range (j + 1)) (fun i => entropyFiltration E.w.W (F.X.δ i)) ⊞₂
@@ -101,7 +101,7 @@ theorem spanUnivEqSpan_2 (F : E.LocalLogConditionRLeTopLeData) {m : ℕ} (C : Mi
     exact IndepIsDenseTheory.spanIdentity fun i hi => by simp only [e, Finset.mem_range.1 hi, ↓reduceIte]
 
 theorem finrankBoundIdentity_58 (F : E.LocalLogConditionRLeTopLeData) :
-    ∃ 𝒦 : Set E.w.W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ j < F.S.r, entropyFiltration E.w.W (E.finrankBound (j + 1) F.X.submoduleExpIdentity_2) ∈ 𝒦) ∧
+    ∃ 𝒦 : Set E.w.W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ j < F.S.r, entropyFiltration E.w.W (E.finrankBound (j + 1) F.X.submoduleExpIdentity_2) ∈ 𝒦) ∧
       entropyFiltration E.w.W F.X.V ∈ 𝒦 ∧ entropyFiltration E.w.W F.X.A ∈ 𝒦 ∧
       ∀ j < F.S.r, entropyFiltration E.w.W (finrankBound_103 F j) = entropyFiltration E.w.W (E.finrankBound (j + 1) F.X.submoduleExpIdentity_2) ⊞₂ (entropyFiltration E.w.W F.X.V ⊞₂ entropyFiltration E.w.W F.X.A) := by
   obtain ⟨𝒦, h, hr, hvImpl, ha⟩ := ModOneModMulRightDivSelfTheory.finrankBoundMembership F

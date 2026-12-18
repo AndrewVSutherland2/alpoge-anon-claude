@@ -1,6 +1,6 @@
 module
 public import P.GaloisGeometryBaseChange.RestrictionOfScalars.EvalIdentityEqRes
-public import P.GaloisGeometryBaseChange.RestrictionOfScalars.ColumnImageLeAdd
+public import P.GaloisGeometryBaseChange.RestrictionOfScalars.ColumnImageLe
 public import P.GaloisGeometryBaseChange.RestrictionOfScalars.RedBound
 public import P.GaloisGeometryBaseChange.RestrictionOfScalars.EvalIdentityIdentity
 

@@ -142,13 +142,13 @@ theorem existsContContinuous (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
   have hq := valueNonneg_6 fun ω => Y ω ≠ Z ω
   have hf := existsCongr (x := degreeOfEqMinpoly fun ω => Y ω ≠ Z ω) (by rw [Real.dist_eq, sub_zero, abs_of_nonneg hq]; linarith)
   simp only [Real.binEntropy_zero, zero_mul, add_zero, Real.dist_eq, sub_zero] at hf
-  have differentiableOnEqExp : Real.log #s ≤ Real.log n := by
+  have argumentInProof_397 : Real.log #s ≤ Real.log n := by
     rcases Nat.eq_zero_or_pos #s with h0 | h0
     · rw [h0, Nat.cast_zero, Real.log_zero]; exact Real.log_natCast_nonneg n
     · exact Real.log_le_log (Nat.cast_pos.2 h0) (Nat.cast_le.2 hs)
   have h := binEntropyBound_4 Y Z id s hY
   simp only [id] at h
   nlinarith [le_abs_self (Real.binEntropy (degreeOfEqMinpoly fun ω => Y ω ≠ Z ω) + (degreeOfEqMinpoly fun ω => Y ω ≠ Z ω) * Real.log n),
-    mul_le_mul_of_nonneg_left differentiableOnEqExp hq]
+    mul_le_mul_of_nonneg_left argumentInProof_397 hq]
 
 end ArithmeticProofFramework.ClassDefReducibilityWarnTheory

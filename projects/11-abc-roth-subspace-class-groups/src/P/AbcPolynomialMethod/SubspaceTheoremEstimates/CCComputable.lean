@@ -89,7 +89,7 @@ theorem normLePadicAlgCl : NumberFieldFinrankCondition_32 (kappa35 kappa34) := l
 section
 
 theorem hcArithmetic_4 : PrimeWittVectorCondition_12 :=
-  inlInr_52 hcArithmetic_5 infinitePlaceHaveI halfKappa22_bounds elimInrHsupp
+  inlInr_52 hcArithmetic_5 binaryFormEliminationModPrime halfKappa22_bounds elimInrHsupp
 
 theorem blockSizeCardCondition : NumberFieldFinrankCondition_25 explicitBounds_103 :=
   blockSizeInProof_3 cardCondition_19 DiscrNeZeroZsmulEqMulTheory.arithmeticInProof_72
@@ -156,13 +156,13 @@ theorem computableCondition_127 : ComputableCondition_6 (kappa39 explicitBounds_
 
 theorem computableCondition_107 : ComputableCondition_41 := fun n d t hn => ⟨_, computableCondition_127 n d t hn⟩
 
-theorem computableCondition_115 : ManyTermAbcWith (kappa40 (kappa39 explicitBounds_103 kappa34 (kappa33
+theorem manyTermAbcWith_kappa40 : ManyTermAbcWith (kappa40 (kappa39 explicitBounds_103 kappa34 (kappa33
     kappa32) (kappa35 kappa34) kappa36)) :=
   computableCondition_5 (computableCondition_127) singletonNonemptyCard
       haveISucc listHeightUnfold
     iSupNonnegUnfold
 
-theorem computableCondition_114 : ManyTermAbcExists := fun n d t hn => ⟨_, computableCondition_115 n d t hn⟩
+theorem manyTermAbc_exists : ManyTermAbcExists := fun n d t hn => ⟨_, manyTermAbcWith_kappa40 n d t hn⟩
 
 theorem computableConditionMax_6 : ComputableCondition_7 (maxInProof_32 (maxInProof_89) factorialInProof_108) :=
   castNonnegMatrixIdentity (computableConditionMax_3) factorialInProof_102 unfoldDivNonneg
@@ -317,7 +317,7 @@ theorem manyTermAbc_computable : ManyTermAbcComputable :=
         (Computable.fst.comp Computable.snd)
         (coeffMemW (coeffIdentity (Computable.snd.comp Computable.snd) (computableGtC 1)) (coeffIdentity computableGt_106 (computableGtC 1))))
       (coeffMemW (coeffMemW (computableGtC 2) Computable.fst) Computable.fst),
-    computableCondition_115⟩
+    manyTermAbcWith_kappa40⟩
 
 set_option maxHeartbeats 2000000 in
 theorem computableMax {C_c : ℕ → ℕ → ℕ} (hP : NumberFieldFinitePlaceCondition_9 C_c) (hc : Computable fun p : ℕ × ℕ => C_c p.1

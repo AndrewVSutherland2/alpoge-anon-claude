@@ -45,7 +45,7 @@ theorem existsValuationSubringAlgebraic_8 (hH : NeZeroMeasurableConditionConditi
       (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
       (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
       ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W →
-    ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : FamElimInrDepNilData), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
+    ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : RenamedBlock), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
       TrdegSubmoduleCondition.Is (fun o α => X (pos α) o) → BallEvalCondition.Is (fun o α => W α o) → BallEvalCondition.LocSetoidCondition (fun o γ => X γ o) →
       TrdegSubmoduleCondition.LocSetoidCondition (fun o => ((fun γ : {γ // γ ∉ Set.range pos} => X γ.1 o), fun α => W α o)) →
       ∀ C, ExpIdentitySpanCondition w p W C → 0 ≤ conePairing (w.resInProof p (Λ.mvPolynomialEqAeval X)) C := by
@@ -62,7 +62,7 @@ theorem existsValuationSubringAlgebraic_8 (hH : NeZeroMeasurableConditionConditi
   have nonnegativeGt : ResidueGeometry.IsFixedByStabilizer submoduleZModEqCol y := by
     rw [hy]; unfold ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.FamImpl.mvPolynomialEqAeval
     exact submoduleMatrixSpan_6 w _ fun γ _ => (Λ.fix γ (X γ) (hU γ)).mono (fun o o' h => congrFun h γ)
-  have hLocIdentity : Loc submoduleInProof_3 := FamElimInrDepNilData.Is.detLog hBMemW
+  have hLocIdentity : Loc submoduleInProof_3 := RenamedBlock.Is.detLog hBMemW
   have htermImpl : ∀ i, 0 ≤ conePairing (w.resInProof p y) (entropyFiltration (w.A.res p.1.P) fun o => f i (submoduleInProof_3 o)) := by
     intro i
     have hI : Indep submoduleZModEqCol (fun o => f i (submoduleInProof_3 o)) :=

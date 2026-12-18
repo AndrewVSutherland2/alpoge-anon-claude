@@ -138,8 +138,8 @@ theorem cardLeDual : LogCardCondition_2 := by
     intro f hf
     simp only [Φ, Finset.mem_union, Finset.mem_filter, Finset.mem_image, Finset.mem_univ,
       true_and] at hf
-    rcases hf with ⟨-, rEqZero⟩ | ((⟨i, rfl⟩ | ⟨i, rfl⟩) | ⟨i, rfl⟩)
-    · exact rEqZero
+    rcases hf with ⟨-, argumentInProof_438⟩ | ((⟨i, rfl⟩ | ⟨i, rfl⟩) | ⟨i, rfl⟩)
+    · exact argumentInProof_438
     · exact (hT i).1
     · intro h
       exact (hT i).2 (eq_neg_of_add_eq_zero_right h)
@@ -147,8 +147,8 @@ theorem cardLeDual : LogCardCondition_2 := by
       apply (hT i).2
       have h' : (X.T i)⁻¹ = -1 := eq_neg_of_add_eq_zero_right h
       rw [← inv_inv (X.T i), h', inv_neg, inv_one]
-  refine ⟨Φ, ⟨⟨hcard, hsize⟩, hNeInProof, fun i => ?_⟩, fun f hf rEqZero => ?_⟩
+  refine ⟨Φ, ⟨⟨hcard, hsize⟩, hNeInProof, fun i => ?_⟩, fun f hf argumentInProof_438 => ?_⟩
   · simp [Φ]
-  · simp [Φ, hf, rEqZero]
+  · simp [Φ, hf, argumentInProof_438]
 
 end Arithmetic.V.EffectiveLogDerivatives.PlaceDeterminants

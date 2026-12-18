@@ -19,7 +19,7 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D
   {σ : Type} [Fintype σ] [DecidableEq σ]
 
 theorem distLeMatrix_16 (hW : ZeroFreeHalfPlane.IooCondition) {b : σ → ℕ → ℝ → ℝ≥0} (hb : ∀ α, ZeroFreeHalfPlane.MeasurableCondition n (b α))
-    {K : ℝ≥0} (hValueEqZero_18 : ∀ α i, ∀ μ ∈ windowRange p, b α i μ ≤ K) {h : (MixedSampleSpace → σ → ZMod (p ^ n)) → W.M.F} (hh : Eqv h)
+    {K : ℝ≥0} (argumentInProof_421 : ∀ α i, ∀ μ ∈ windowRange p, b α i μ ≤ K) {h : (MixedSampleSpace → σ → ZMod (p ^ n)) → W.M.F} (hh : Eqv h)
     {δ : ℝ} (hδ : 0 ≤ δ) (hl₁ : DistSubmoduleCondition δ (ZeroFreeHalfPlane.Cone.lNeCard S n b) h) (hl₂ : DistSubmoduleCondition δ h fun E => K • entropyFiltration W E)
     (h₀ : ∀ E : MixedSampleSpace → σ → ZMod (p ^ n), IsUniformLocal E → radius (polynomialIff (h E)) ≤ δ)
     {E : MixedSampleSpace → σ → ZMod (p ^ n)} (hE : IsUniformLocal E) :
@@ -29,9 +29,9 @@ theorem distLeMatrix_16 (hW : ZeroFreeHalfPlane.IooCondition) {b : σ → ℕ �
   have hfix : IsFixedByStabilizer E (h E) := fun g hg => by rw [hh g E hE, hg]
   have finrankLog_3 : radius (ZeroFreeHalfPlane.Cone.lNeCard S n b E) ^ 2 - δ * radius (ZeroFreeHalfPlane.Cone.lNeCard S n b E) ≤
       conePairing (ZeroFreeHalfPlane.Cone.lNeCard S n b E) (h E) :=
-    powLeMatrix (ZeroFreeHalfPlane.Cone.spanIdentityEqv S hb) (ZeroFreeHalfPlane.Cone.hEAddMonoidHomGt S hb fun α μ hμ => hValueEqZero_18 α 0 μ hμ) hE.1
+    powLeMatrix (ZeroFreeHalfPlane.Cone.spanIdentityEqv S hb) (ZeroFreeHalfPlane.Cone.hEAddMonoidHomGt S hb fun α μ hμ => argumentInProof_421 α 0 μ hμ) hE.1
       (f := id) hE hfix ((iffHEIndepIff.mp hl₁) E hE)
-  have hUp := DepSurjSurjectiveDepData.matrixBound_208 S hW hb hValueEqZero_18 hh hδ hl₁ hl₂ h₀ hE
+  have hUp := DepSurjSurjectiveDepData.matrixBound_208 S hW hb argumentInProof_421 hh hδ hl₁ hl₂ h₀ hE
   have h1 := valueNonneg (ZeroFreeHalfPlane.Cone.lNeCard S n b E)
   have h2 := valueNonneg (h E)
   have h3 := valueNonneg (entropyFiltration W E)

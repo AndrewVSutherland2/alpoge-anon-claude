@@ -16,7 +16,7 @@ variable [K : subringInProof] {A : ArithmeticGaussianGeometry} {d : ArakelovDegr
 theorem isRatGt (num : DenseGeometryEstimates.SubringSubmoduleCondition) (zero : DenseGeometryEstimates.SubringArithmeticCondition) (succ : DenseGeometryEstimates.SubringArithmeticCondition_3)
     (small : DenseGeometryEstimates.SubringArithmeticCondition_2) (𝒮 : Arithmetic.ScaleRegime.FamImpl A n 10 s) (hA : d.NumberFieldAlgebraMapCondition C) (adm : NatAbsMinCondition n 6 s)
     (hMem_30 : ∀ p, CoeffConditionCondition_2 (𝒮 p)) {j : ℕ} (hj : j ≤ n) (V : MixedSampleSpace → ℤ) (hV : MatrixPosCardBitsData s n 10 V)
-    (sz : ∀ ω, |(V ω : ℝ)| ≤ s.logHeightLeFinrank_2 n 10 (ex n j)) :
+    (sz : ∀ ω, |(V ω : ℝ)| ≤ s.powAddTwo n 10 (ex n j)) :
     ∃ y, IsRat d y (sumIffAeval s + 1) (s.lam ^ 256) ∧ Arithmetic.ScaleRegime.RedAlgebraMapMapAlgebraMapOnFunData 𝒮 (erImpl s 6) (erImpl s 6) y (fun p => (𝒮 p).T.G j) V := by
   have pos := Arithmetic.ScaleRegime.iffSubIffSubring.1 Arithmetic.ScaleRegime.lamBound_2 s adm.ok
   have e : ((s.lamIdentity : ℝ≥0) : ℝ) = s.lam := Real.coe_toNNReal _ (by linarith [pos.1, pos.2.1])
@@ -45,7 +45,7 @@ theorem numSucc : ArithmeticCondition_91 := by
   have hL := submoduleInProof_83 (J := s.J) (z := z) (by linarith) (by linarith) 0
   have one : (1 : ℝ) ≤ s.algebraMapIdentity n 10 := le_trans (one_le_mul_of_one_le_of_one_le
     (one_le_pow₀ (by linarith [one_le_pow₀ (n := 10) hJImpl])) (one_le_pow₀ hJImpl)) hbase
-  have size : Real.exp z ≤ s.logHeightLeFinrank_2 n 10 (ex n j) :=
+  have size : Real.exp z ≤ s.powAddTwo n 10 (ex n j) :=
     calc Real.exp z ≤ Real.exp ((30 : ℕ) * s.logSubIff n 10) := Real.exp_le_exp.2 (by exact_mod_cast hz')
       _ = (s.algebraMapIdentity n 10 : ℝ) ^ 30 := by rw [Real.exp_nat_mul, Sc.logSubIff, Real.exp_log (by linarith)]
       _ ≤ (s.algebraMapIdentity n 10 : ℝ) ^ ex n j := pow_le_pow_right₀ one (by unfold ex; omega)

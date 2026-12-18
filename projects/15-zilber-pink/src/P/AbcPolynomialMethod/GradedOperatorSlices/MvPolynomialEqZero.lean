@@ -32,7 +32,7 @@ theorem subLeS : X.e Set.univ = 1 ∧
     (∀ E F, MeasurableSet E → MeasurableSet F → Disjoint E F → X.e (E ∪ F) = X.e E + X.e F) ∧
     (∀ E, MeasurableSet E → Sub.subInProof_3 (X.e E) ⊤ = X.C.cell E) ∧
     ∀ S, X.C.MeasurableSetCellCondition S ↔ ∀ E, MeasurableSet E → Sub.subInProof_3 (X.e E) S ≤ S :=
-  (submoduleSystemLeS X.C).choose_spec
+  (exists_cellEndomorphisms X.C).choose_spec
 theorem diffSdiffSubsetLe (P : IdealIndRenameBindData) : X.submoduleMatrix_5 P ≤ X.M P :=
   X.C.cellBound ((measurableSetSubring_8 P).diff (measurableSetSubring_9 P)) (measurableSetSubring_8 P) Set.diff_subset.eventuallyLE
 abbrev FlipCondition (P : IdealIndRenameBindData) : FiniteMassSubmoduleSystem.{0} (intermediateFieldAlgebraicClosure p) := Ω.relDistinctSubmoduleSystem (X.submoduleMatrix_5 P) (X.M P) (X.diffSdiffSubsetLe P)

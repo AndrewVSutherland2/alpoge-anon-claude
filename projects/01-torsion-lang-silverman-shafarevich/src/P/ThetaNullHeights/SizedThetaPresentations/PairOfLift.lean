@@ -38,7 +38,7 @@ private theorem htermInProof {g M : ℕ} {η : Type} [DecidablePred (ArithmeticA
 theorem pair_of_lift : LiftPairCondition_4 := by
   classical
   intro G G' hL hT g M s P hg hP
-  have filterInProof_55 : ValuationCondition G := hL.1
+  have filterInProof_55 : IsGrowthFunction G := hL.1
   obtain ⟨σ₀, n₂, pairInProof_27⟩ := hg.2.2.2.2.2.2.2.2 P
   obtain ⟨f, hf, hgen⟩ := hP.mvPolynomialMemIdealIdentity hT
   have hspanImpl : ∀ F ∈ P.idealIdentity_3, ∃ n : ℕ, 0 < n ∧ n • F ∈ Ideal.span (Set.range f) := fun F hF => by
@@ -52,16 +52,16 @@ theorem pair_of_lift : LiftPairCondition_4 := by
   let ν := {σ : CharZeroDerivationRankGermData g 2 → CharZeroDerivationRankGermData g M // ArithmeticAbelianHeightsCondition_9 σ}
   have hν : card ν ≤ G^[2] s := (Fintype.card_subtype_le _).trans (cardInProof_80 filterInProof_55 (hP.level))
   have h4 : 4 ^ g ≤ G s := cardBound_59 filterInProof_55 (by have := hP.level; omega)
-  have hs1 : s ≤ G^[2] s := filterInProof_55.bLePow 2 s
+  have hs1 : s ≤ G^[2] s := filterInProof_55.le_iterate 2 s
   have hs2Impl : G s + 1 ≤ G^[2] s := by
     have := filterInProof_55.addBound_4 (G s)
     simp only [Function.iterate_succ, Function.comp_apply, Function.iterate_zero, id_eq]
     omega
   have hsum : card P.CardCarrier + card (Option (Fin (G s))) + card ν ≤ G^[4] s := by
     rw [Fintype.card_option, Fintype.card_fin]
-    have h3 : card P.CardCarrier + (G s + 1) ≤ G^[3] s := filterInProof_55.add_memInProof (hidx.trans hs1) hs2Impl
+    have h3 : card P.CardCarrier + (G s + 1) ≤ G^[3] s := filterInProof_55.add_le_iterate_succ (hidx.trans hs1) hs2Impl
     have h3Impl : card ν ≤ G^[3] s := filterInProof_55.up hν (by norm_num)
-    exact filterInProof_55.add_memInProof h3 h3Impl
+    exact filterInProof_55.add_le_iterate_succ h3 h3Impl
   have hMvPolynomialEqZero : G s ≤ G^[4] s := filterInProof_55.up (x := G s) (i := 1) (by simp) (by norm_num)
   let mvPolynomialEval_2 : Option (Fin (G s)) → MvPolynomial P.CardCarrier ℚ := fun o =>
     o.elim (mvPolynomialInProof_39 ℚ (mvPolynomialInProof_216 (η := P.η) σ₀)) fun j => mvPolynomialInProof_39 ℚ (f j)

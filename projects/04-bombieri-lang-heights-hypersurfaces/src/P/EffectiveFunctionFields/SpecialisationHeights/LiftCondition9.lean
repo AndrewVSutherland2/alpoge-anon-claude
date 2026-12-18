@@ -7,7 +7,7 @@ theorem liftCondition_120 : LiftCondition_209 := by
   intro present maximalIdealEqLog G G' hL bGt values pair regular s n m X b E _ _ z w hs hm hz
   have hG := hL.1
   obtain ⟨r, x, T, h₀, hx, top, hT, hfam⟩ := present.existsIsIntegralFunctionField X hs
-  have h₁ : s ≤ G^[2] s := hG.bLePow 2 s
+  have h₁ : s ≤ G^[2] s := hG.le_iterate 2 s
   have h₂ : 2 * s + 2 ≤ G^[2] s := addBound_129 hG s
   have h₃ : G (G^[2] s) ≤ G' s := hL.le (hG.powBoundInProof_4 le_rfl) (by norm_num)
   obtain ⟨hP, hD⟩ := submoduleInProof_4.topInProof_27 h₀ hx top hT (s := G^[2] s) ⟨hfam.1.trans h₂, fun b => algOfSize h₂ (hfam.2 b)⟩
@@ -25,11 +25,11 @@ theorem liftCondition_120 : LiftCondition_209 := by
     have a := (bound w (factorial (G (G^[2] s))) c).1
     rw [hc, (bound w _ c).2.1]
     exact Real.log_le_log (zero_lt_one.trans_le a) (le_mul_of_one_le_right (zero_le_one.trans a) (bound w c c).1)
-  refine ⟨fun ⟨hb, hsize, k, t, ht, hw, differentiableOnEqExp⟩ => ?_, fun ⟨hb, hsize, k, t, ht, hw, hreg⟩ => ?_⟩ <;>
+  refine ⟨fun ⟨hb, hsize, k, t, ht, hw, argumentInProof_397⟩ => ?_, fun ⟨hb, hsize, k, t, ht, hw, hreg⟩ => ?_⟩ <;>
     obtain ⟨hvImpl, hinv⟩ := val hb (algOfSize h₁ hsize)
   · obtain ⟨u, i, hu, hJImpl, h⟩ := pair _ (X.abcStatementPair x h₀ hx top) T k 1 m t (fun _ => b⁻¹) hP hD (ht.1.trans h₁) (by omega)
       (hm.trans h₁) (fun j => hT ▸ algOfSize h₁ (ht.2 j)) (fun _ => inv hsize) ⟨0, inv_ne_zero hb⟩
-      (fun O hO hHt'sIdentity => (differentiableOnEqExp O hO hHt'sIdentity).imp fun u hu => ⟨0, by rw [submoduleInProof_4.topEqENNReal]; exact le O u hb hu⟩)
+      (fun O hO hHt'sIdentity => (argumentInProof_397 O hO hHt'sIdentity).imp fun u hu => ⟨0, by rw [submoduleInProof_4.topEqENNReal]; exact le O u hb hu⟩)
       E ⟨z.A, z.φ⟩ w gen fun j => by simpa only [lamIdentity_9, distIdentity_53, aevalEqC] using (hw j).trans (bound w _ 1).1
     simp only [submoduleInProof_4.topEqENNReal, lamIdentity_9, distIdentity_53, aevalEqC, arithmeticConeEq] at hJImpl h
     refine ⟨u, ⟨fun l => algOfSize h₃ (hT ▸ hu l), hJImpl⟩, ?_⟩

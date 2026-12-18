@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.LabelSpaceGeometry.FlatAndLiouvilleCertificate
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapIdentity31
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ExistsExtensionLeWeightedSum
 
 @[expose] public section
 
@@ -21,7 +21,7 @@ theorem comapIdentity_87 {s : ℝ} (hs : 0 < s) (x : LabelledTensor EuclideanPla
   rw [existsBetweenMulPos, TensorValuation.evalIffEqMul_2, abs_of_pos hs]
   rfl
 
-theorem evalIffComap {O : MemConstMaxMaxData} (h : G.distLeAdd O) (s : ℝ) : (existsBetweenMulPos G ι c s).distLeAdd O :=
+theorem distLeAdd_rescaled_centeredComap {O : MemConstMaxMaxData} (h : G.distLeAdd O) (s : ℝ) : (existsBetweenMulPos G ι c s).distLeAdd O :=
   TensorValuation.distLeAdd.evalIff (TensorValuation.distLeAdd.comap (TensorValuation.distLeAdd.comap h _) _) _ _
 
 theorem polynomialEqMul_2 {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (x : LabelledTensor EuclideanPlane) :
@@ -91,7 +91,7 @@ theorem exists_homogeneous_flat_le (hH : Convex ℝ H) (hc : H ∈ 𝓝 c) (hι 
   have hDistIdentity_13 : ∀ p q, F.d p q = dist p q := fun p q =>
     tendsto_nhds_unique (TensorValuation.tendstoGt_3 hf p q)
       (tendsto_const_nhds.congr' ((distIdentity_142 G hc hι p q).mono fun _ h => h.symm))
-  refine ⟨⟨F, hDistIdentity_13⟩, eqOrLtZeroMul G _ hf, fun O hO => hmodImpl O (.of_forall (evalIffComap G ι c hO)),
+  refine ⟨⟨F, hDistIdentity_13⟩, eqOrLtZeroMul G _ hf, fun O hO => hmodImpl O (.of_forall (distLeAdd_rescaled_centeredComap G ι c hO)),
     fun x hx => le_of_tendsto (hf x) ?_⟩
   filter_upwards [Ioc_mem_nhdsGT zero_lt_one] with s hs
   exact rescaled_val_le_val G hH (mem_of_mem_nhds hc) hι x hx hs

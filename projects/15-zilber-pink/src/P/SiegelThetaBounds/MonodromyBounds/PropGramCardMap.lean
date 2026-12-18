@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.MonodromyBounds.Ab
 open PureShimuraBounds.H PureShimuraBounds.H.G
-open PureShimuraBounds.K (Sc mulIdentity subgroupEquivEval)
+open PureShimuraBounds.K (Sc mulIdentity le_seq_of_le)
 variable {s : Sc} {D : Dt} {c c₁ c₂ i j : ℕ}
 open Matrix Complex PureShimura.L PureShimura.Dt PureShimura.H Metric
 open PureShimura.MonodromyFramework (MatrixMvPolynomialMatrixZeroLocus submoduleInProof_9)
@@ -26,10 +26,10 @@ theorem expPos (c₀ n K : ℕ) [mulIdentity s c₀ 0] [mulIdentity s n 1] [mulI
   have argumentInProof_167 : (d + 6 : ℝ) ≤ 2 ^ m := by
     have : d + 6 ≤ 2 ^ m := le_trans (le_of_eq (by rw [hd, hp]; ring)) hm
     exact_mod_cast this
-  have : mulIdentity s p 55 := ⟨hp ▸ subgroupEquivEval s _ _⟩
-  have : mulIdentity s d 60 := ⟨hd ▸ subgroupEquivEval s _ _⟩
+  have : mulIdentity s p 55 := ⟨hp ▸ le_seq_of_le s _ _⟩
+  have : mulIdentity s d 60 := ⟨hd ▸ le_seq_of_le s _ _⟩
   obtain ⟨c, _, hc⟩ := existsIsUnitFactorial_2 s ((d + 6) ^ c₀) ((d + 6) ^ c₀) c₀
-  refine ⟨p, c, ⟨subgroupEquivEval s _ _⟩, by omega, fun Y R hY hR => ?_⟩
+  refine ⟨p, c, ⟨le_seq_of_le s _ _⟩, by omega, fun Y R hY hR => ?_⟩
   have e0 := Real.add_one_le_exp Y
   have e1 : 1 ≤ R * Real.exp Y := (by rw [← Real.exp_add, neg_add_cancel, Real.exp_zero] : Real.exp (-Y) * Real.exp Y = 1).ge.trans
     (mul_le_mul_of_nonneg_right hR (Real.exp_pos Y).le)
@@ -64,8 +64,8 @@ theorem expPos (c₀ n K : ℕ) [mulIdentity s c₀ 0] [mulIdentity s n 1] [mulI
 theorem propGramCardMap (addBound_3 : F.LieSubmoduleCondition) (algebraMapIdentity_3 : SiegelModularVarieties.GaloisOrbitLemmas.DifferentiableOnBallCondition_2) {c₀ subalgebraMatrixOfReal cH countablePolynomial cF : ℕ} [mulIdentity s D.n 0] [mulIdentity s c₀ 0] [mulIdentity s subalgebraMatrixOfReal 15] [mulIdentity s cH 0] [mulIdentity s countablePolynomial 15] [mulIdentity s cF 25]
     [mulIdentity s c₂ 25] (hE : subgroupSubalgebra_4 D subalgebraMatrixOfReal) (hH : subgroupSubalgebraSubmonoid D cH) (hP : mulIdentity_169 D countablePolynomial) (hF : mulIdentityMatrix D cF) (h₂ : mulIdentityMatrix_2 D c₂) : matrixInProof_7 s 70 (submonoidSubgroupSubalgebra D c₀) := by
   obtain ⟨K, hK⟩ : ∃ K, K = (cH + 1) * (2 * c₂ + 2) := ⟨_, rfl⟩
-  have : mulIdentity s (K * (subalgebraMatrixOfReal + 1) * (countablePolynomial + 1) + (2 * cF + 1 + c₂)) 40 := ⟨hK ▸ subgroupEquivEval s _ _⟩
-  have : mulIdentity s (Fintype.card (Fin D.n) * Fintype.card (Fin D.n)) 1 := ⟨subgroupEquivEval s _ _⟩
+  have : mulIdentity s (K * (subalgebraMatrixOfReal + 1) * (countablePolynomial + 1) + (2 * cF + 1 + c₂)) 40 := ⟨hK ▸ le_seq_of_le s _ _⟩
+  have : mulIdentity s (Fintype.card (Fin D.n) * Fintype.card (Fin D.n)) 1 := ⟨le_seq_of_le s _ _⟩
   obtain ⟨p, c, lc, hp, hn⟩ := expPos (s := s) c₀ (Fintype.card (Fin D.n) * Fintype.card (Fin D.n)) (K * (subalgebraMatrixOfReal + 1) * (countablePolynomial + 1) + (2 * cF + 1 + c₂))
   refine ⟨c, lc, fun g R Γ 𝒯 A a Y ⟨hY, F, gen, ⟨ok, c0, hR, mem⟩, ⟨k, hk, hch⟩, evalMemMul⟩ hb => ?_⟩
   obtain ⟨J, Q, LatticeSubmoduleCondition, hjj_2, n1, n2Impl, toNNRealSubmodule, powBoundInProof_3⟩ := hn Y a.R hY hR

@@ -43,11 +43,11 @@ def LiftCondition_236 : Prop := ∀ G G', Lift G G' → PairAlgebraicIndependent
 def ArithmeticEffectiveFormCondition_16 : Prop := ∀ e C, PairAlgebraicIndependentCondition_4 e C → IsCMConditionCurvesCondition
 
 theorem jumpInProof_24 (size : CardConditionCondition_4) (height : LiftCardConditionCondition_2) (point : Field.LiftCondition_33) (root : RootHeightLeParamHeight)
-    (sections : HeightBoundByFormValues) {G : ℕ → ℕ} (h : ValuationCondition G) : ChainLiftValidData (jump (jump^[3] G)) PairAlgebraicIndependentCondition_2 := by
-  have la : ChainLiftValidData (jump^[3] G) SizeCalculus.ModelCondition := fun _ h' => size _ _ ⟨h, h'⟩
+    (sections : HeightBoundByFormValues) {G : ℕ → ℕ} (h : IsGrowthFunction G) : HoldsAbove (jump (jump^[3] G)) PairAlgebraicIndependentCondition_2 := by
+  have la : HoldsAbove (jump^[3] G) SizeCalculus.ModelCondition := fun _ h' => size _ _ ⟨h, h'⟩
   have h₃ := h.valuationConditionEffectiveForm 3
   generalize jump^[3] G = H at la h₃
-  replace la : ChainLiftValidData H^[99 ^ 0] SizeCalculus.ModelCondition := la
+  replace la : HoldsAbove H^[99 ^ 0] SizeCalculus.ModelCondition := la
   have he := h₃.liftInProof_3 0 fun _ h' => height _ _ h'
   have evalIdentity_4 := h₃.liftInProof_3 0 fun _ h' => point _ _ h' (la.at h₃ 0)
   have toPArithmeticAction := h₃.liftInProof_3 1 fun _ h' => root _ _ h' (he.at h₃ 1)

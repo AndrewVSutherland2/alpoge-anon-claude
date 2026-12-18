@@ -118,11 +118,11 @@ theorem depWide_2 : ComparisonConstantDiagonalCondition := by
     (by linarith) (by linarith)).trans (encardBoundDep dep S _ θ' hτ)
   have low := ProbabilityTheoryMeasureRealMonoTheory.zModLeAnalyticAt h hτ θ'
   have high := encardBound_2 dep C₀ S t h _ θ θ' hτ (by linarith)
-  have split : maxInProof_22 (subgroupEquivEval dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P = maxInProof_28 (subgroupEquivEval dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P +
-      20 * (Fintype.card (WittCoordinatePolynomials.elimInr dep) : ℝ) * S.P.ε * S.X.analyticAtInProof S.P + maxInProof_26 (subgroupEquivEval dep) * S.P.ε * S.X.analyticAtInProof S.P +
-      maxInProof_35 (subgroupEquivEval dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P + 2 * (2 * |C₀| * S.P.ε * S.X.analyticAtInProof S.P) := by
-    simp only [maxInProof_22, Arithmetic.E.ConstantFamily.subgroupEquivEval]; ring
-  show _ ≤ maxInProof_22 (subgroupEquivEval dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P
+  have split : maxInProof_22 (coordIndexCount dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P = maxInProof_28 (coordIndexCount dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P +
+      20 * (Fintype.card (WittCoordinatePolynomials.elimInr dep) : ℝ) * S.P.ε * S.X.analyticAtInProof S.P + maxInProof_26 (coordIndexCount dep) * S.P.ε * S.X.analyticAtInProof S.P +
+      maxInProof_35 (coordIndexCount dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P + 2 * (2 * |C₀| * S.P.ε * S.X.analyticAtInProof S.P) := by
+    simp only [maxInProof_22, Arithmetic.E.ConstantFamily.coordIndexCount]; ring
+  show _ ≤ maxInProof_22 (coordIndexCount dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P
   rw [split]
   linarith
 

@@ -31,22 +31,22 @@ open CoversAndRothBounds
 
 namespace torsionPointsHdisc_2
 
-theorem bBound_14 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+theorem bBound_14 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   calc b ≤ b + 2 := by omega
     _ ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G b := hG.2 b
 
-theorem mulBoundInProof_293 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b * b ≤ G b :=
+theorem mulBoundInProof_293 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b * b ≤ G b :=
   calc b * b ≤ (b + 2) ^ 2 := by nlinarith
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-theorem powBoundInProof_981 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 ^ b ≤ G b :=
+theorem powBoundInProof_981 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 ^ b ≤ G b :=
   calc 2 ^ b ≤ (b + 2) ^ b := Nat.pow_le_pow_left (by omega) b
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-theorem powLeMul_15 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b :=
+theorem powLeMul_15 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b :=
   Monotone.monotone_iterate_of_le_map hG.1 (bBound_14 hG b) h
 
 theorem powBoundInProof_1484 (d : ℕ) :
@@ -63,7 +63,7 @@ theorem powBoundInProof_1484 (d : ℕ) :
   gcongr
   norm_num
 
-theorem logBound_5 {G G' : ℕ → ℕ} (hG : ValuationCondition G) (hL : ∀ b, G^[99] b ≤ G' b) (d g : ℕ)
+theorem logBound_5 {G G' : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : ∀ b, G^[99] b ≤ G' b) (d g : ℕ)
     (torsionPoints : d ≤ g) :
     2 * G ((3 * d + 1) * (g + 1)) * ((2 ^ (d + 2) ^ 3) ^ 2 * (3 * 2 ^ (d + 2) ^ 3) ^ d) ≤
       G' g := by
@@ -113,7 +113,7 @@ theorem logBound_5 {G G' : ℕ → ℕ} (hG : ValuationCondition G) (hL : ∀ b,
     _ ≤ G^[99] g := powLeMul_15 hG (by norm_num) g
     _ ≤ G' g := hL g
 
-theorem expIdentityBound_10 {G G' : ℕ → ℕ} (hG : ValuationCondition G) (hL : ∀ b, G^[99] b ≤ G' b) (d g : ℕ)
+theorem expIdentityBound_10 {G G' : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : ∀ b, G^[99] b ≤ G' b) (d g : ℕ)
     (torsionPoints : d ≤ g) :
     2 * (G ((3 * d + 1) * (g + 1)) : ℝ) * (expIdentity d ^ 2 * (3 * expIdentity d) ^ d) ≤ (G' g : ℝ) := by
   have h := logBound_5 hG hL d g torsionPoints

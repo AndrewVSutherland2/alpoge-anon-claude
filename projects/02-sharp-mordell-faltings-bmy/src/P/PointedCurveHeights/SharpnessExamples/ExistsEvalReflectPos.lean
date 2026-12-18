@@ -10,7 +10,7 @@ theorem coreInProof_3 : DegreeMvPolynomialCondition :=
   ⟨s.closure, p, s.dimensionInProof_3 s.closure p, s.cardLeDistBound PointedCurveNormalForms.NormalForms.framePre s.closure p (s.dimensionInProof_3 s.closure p),
     Field.placeDistinct, Field.LaurentSeriesOrderTheory.degreeLeGenus⟩
 
-theorem cardEqGenus : Field.LaurentSeriesOrderTheory.SubgroupEquivBoxPminData ∧ Field.LaurentSeriesOrderTheory.SubalgebraIdealCondition_3 :=
+theorem slope_and_riemannRoch : Field.LaurentSeriesOrderTheory.SubgroupEquivBoxPminData ∧ Field.LaurentSeriesOrderTheory.SubalgebraIdealCondition_3 :=
   ⟨Field.LaurentSeriesOrderTheory.filterInProof_2.slope Field.filterInProof_2.closure, Field.LaurentSeriesOrderTheory.filterInProof_2.orderInProof_3 PointedCurveNormalForms.NormalForms.framePre⟩
 
 theorem existsEvalReflectPos (s g : ℕ) (pos : 0 < g) (le : g ≤ s) :

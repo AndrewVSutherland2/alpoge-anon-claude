@@ -129,7 +129,7 @@ theorem powDvdIdeal {O : ValuationSubring ℂ} {σ : ℂ ≃+* ℂ} (h : IsAlgeb
   obtain ⟨μ, hμ⟩ : ∃ μ, σ r = μ * r := ⟨σ r / r, (div_mul_cancel₀ _ tendstoGtAtTop).symm⟩
   have m1 : μ ^ l ^ e = ω ^ i := mul_right_cancel₀ t0 (by rw [← ht, map_pow, hμ, mul_pow])
   have prodEqMul : μ ^ l ^ (e + 1) = 1 := by rw [pow_succ, pow_mul, m1, ← pow_mul, mul_comm, pow_mul, hω, one_pow]
-  have valueNeZero_2 : μ ≠ 0 := by rintro rfl; simp [lp.ne_zero] at prodEqMul
+  have argumentInProof_443 : μ ≠ 0 := by rintro rfl; simp [lp.ne_zero] at prodEqMul
   have matrixInProof_91 : O.valuation ((l ^ (e + 1) : ℕ) : ℂ) = 1 := by rw [Nat.cast_pow, map_pow, polynomialMvPolynomial_3, one_pow]
   have v1 : O.valuation (U ^ s / r ^ c) = 1 := by
     rw [map_div₀, div_eq_one_iff_eq (by simp [tendstoGtAtTop]), ← pow_left_inj₀ zero_le' zero_le' valuationLtOne_3.ne', map_pow, map_pow,
@@ -148,10 +148,10 @@ theorem powDvdIdeal {O : ValuationSubring ℂ} {σ : ℂ ≃+* ℂ} (h : IsAlgeb
     rw [div_pow, pow_right_comm (μ ^ n), pow_right_comm μ, prodEqMul, pow_right_comm (ω ^ q), ← zpow_natCast (ω ^ q),
       ← _root_.zpow_mul, mul_comm, _root_.zpow_mul, zpow_natCast, pow_succ' l, pow_mul, hω]
     simp) i1Impl
-  rw [div_eq_one_iff_eq (by simp [valueNeZero_2])] at i2Impl
+  rw [div_eq_one_iff_eq (by simp [argumentInProof_443])] at i2Impl
   have pr : IsPrimitiveRoot μ (l ^ (e + 1)) := orderOf_eq_prime_pow (m1 ▸ hi) prodEqMul ▸ IsPrimitiveRoot.orderOf μ
   obtain ⟨b, hb⟩ := (pr.zpow_eq_one_iff_dvd (i * n * c - (l ^ e * s : ℕ) * q)).1 (by
-    rw [zpow_sub₀ valueNeZero_2, div_eq_one_iff_eq (zpow_ne_zero _ valueNeZero_2), Nat.cast_mul, mul_assoc ((l ^ e : ℕ) : ℤ),
+    rw [zpow_sub₀ argumentInProof_443, div_eq_one_iff_eq (zpow_ne_zero _ argumentInProof_443), Nat.cast_mul, mul_assoc ((l ^ e : ℕ) : ℤ),
       _root_.zpow_mul _ ((l ^ e : ℕ) : ℤ), zpow_natCast, m1, mul_assoc, mul_comm, _root_.zpow_mul, _root_.zpow_mul, zpow_natCast,
       zpow_natCast, zpow_natCast, ← i2Impl]
     simp only [← zpow_natCast, ← _root_.zpow_mul]

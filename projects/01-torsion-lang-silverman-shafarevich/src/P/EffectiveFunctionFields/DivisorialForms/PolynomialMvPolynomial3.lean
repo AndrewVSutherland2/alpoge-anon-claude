@@ -148,7 +148,7 @@ private theorem powBoundInProof_1476 {s B C D : ℕ} (hsB : s ≤ B) (hC : (B + 
       _ = 2 ^ (B * s + B + C * B) := by rw [← pow_mul, ← pow_add, ← pow_add, add_assoc]
       _ ≤ 2 ^ D := Nat.pow_le_pow_right (by norm_num) h2
 
-theorem polynomialMvPolynomial_51 {G : ℕ → ℕ} (hS : PairFilterLogUpdateCommData G) (hG : ValuationCondition G) (E : FieldCharZeroCharZeroQuotData) (ψ : FractionRingSubalgebraOpensCarrier g →+* E.K) {s : ℕ}
+theorem polynomialMvPolynomial_51 {G : ℕ → ℕ} (hS : PairFilterLogUpdateCommData G) (hG : IsGrowthFunction G) (E : FieldCharZeroCharZeroQuotData) (ψ : FractionRingSubalgebraOpensCarrier g →+* E.K) {s : ℕ}
     (hθ : E.FamImpl s fun a => ψ (algebraMapExp M a)) {x : FractionRingSubalgebraOpensCarrier g} (hxs : AlgOfSize s E.y (ψ x))
     (hint : IsIntegral (Algebra.adjoin ℚ (Set.range (algebraMapExp (g := g) M))) x) :
     ∃ n : ℕ, 0 < n ∧ n ≤ G^[3] s ∧ ∃ q : Polynomial (MvPolynomial (CharZeroDerivationRankGermData g M) ℤ), q.Monic ∧

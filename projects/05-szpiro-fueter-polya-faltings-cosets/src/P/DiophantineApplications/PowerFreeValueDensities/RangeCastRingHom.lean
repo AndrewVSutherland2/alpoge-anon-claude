@@ -331,11 +331,11 @@ theorem rangeCastRingHom : CorollariesUpdateConditionCondition_8 := by
   set C₀ : ℝ := ((FrameElimCondition J (J ^ J) s 0 : ℕ) : ℝ) with matrixInProof_986
   suffices key : (#I : ℝ) * log P / s ≤
       3 * ht x + J * log (2 * J) + log |(discr K : ℝ)| / s + (C₀ + J * J * log 2) by
-    have differentiableOnEqExp : log 2 ≤ 1 := by
+    have argumentInProof_397 : log 2 ≤ 1 := by
       have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
       linarith
     have hJJ : (J : ℝ) * J * log 2 ≤ J * J :=
-      mul_le_of_le_one_right (by positivity) differentiableOnEqExp
+      mul_le_of_le_one_right (by positivity) argumentInProof_397
     unfold corollariesUpdateCondition_14
     push_cast
     linarith

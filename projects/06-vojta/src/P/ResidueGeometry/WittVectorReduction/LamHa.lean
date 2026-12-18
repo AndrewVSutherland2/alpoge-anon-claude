@@ -7,7 +7,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow stableGLModPow basisVec ResidueGaussianGeometry PrimeDigitModel Core)
 
 private theorem gamIdentity_26 {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D)
-    {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (ok : SubringLamCondition p (gam U) lam) (ι : ℕ ↪ ℕ) (h : subgroupEquiv) {a : VectorModPow p m} (ha : SubgroupZModFinrankIdentityCondition a)
+    {U : Set ℝ} {lam : ℝ≥0} {m : ℕ} (ok : SubringLamCondition p (gam U) lam) (ι : ℕ ↪ ℕ) (h : mixedRenamingGroup) {a : VectorModPow p m} (ha : SubgroupZModFinrankIdentityCondition a)
     {j : ℕ} (hj : j ≤ m + 1) :
     h • S.wittVectorLow (gam U) lam ι (isHomogeneousMemAlgebraMap a j) = S.G (gam U) (m + 1) j (moveVar h (isHomogeneousIdentity ι a)) := by
   rw [S.lamEqWittVector (submoduleFgSpanSingleton a j), S.wittVectorEqAdd ok.pf ha hj, (S.eqvReflSubmoduleMatrix ok.pf hj).eqv h _ (lowDependsOn ha)]

@@ -99,7 +99,7 @@ theorem idealLeOrder (hE : SubalgebraOrderCondition) (C : MvPolynomialPolynomial
   have hn : ∀ r : Fin a, n r % a = r ∧ ∃ f ∈ C.ring, f ≠ 0 ∧ f.order = -(n r : ℤ) := fun r => Nat.find_spec (hex r)
   have hminImpl : ∀ (r : Fin a) (m : ℕ), m % a = r → (∃ f ∈ C.ring, f ≠ 0 ∧ f.order = -(m : ℤ)) → n r ≤ m :=
     fun r m h1 h2 => Nat.find_min' (hex r) ⟨h1, h2⟩
-  choose f hfA rEqZero hfo using fun r => (hn r).2
+  choose f hfA argumentInProof_438 hfo using fun r => (hn r).2
   let z : Fin a → C.ring := fun r => ⟨f r, hfA r⟩
   refine idealLeA x z ?_
   set V := Submodule.span L (Set.range z) ⊔ (Ideal.span {x}).restrictScalars L
@@ -114,9 +114,9 @@ theorem idealLeOrder (hE : SubalgebraOrderCondition) (C : MvPolynomialPolynomial
     have hp : p = n r + a * k := by rw [← hk]; omega
     set w' : C.ring := x ^ k * z r
     have hValuationIdentityEqPlace : w'.1 = x.1 ^ k * f r := rfl
-    have hMulNeZeroDistinct_11 : w'.1 ≠ 0 := by rw [hValuationIdentityEqPlace]; exact mul_ne_zero (pow_ne_zero k hx1) (rEqZero r)
+    have hMulNeZeroDistinct_11 : w'.1 ≠ 0 := by rw [hValuationIdentityEqPlace]; exact mul_ne_zero (pow_ne_zero k hx1) (argumentInProof_438 r)
     have hOrderIdentity_5 : w'.1.order = -(p : ℤ) := by
-      rw [hValuationIdentityEqPlace, HahnSeries.order_mul (pow_ne_zero k hx1) (rEqZero r), HahnSeries.order_pow, hxa, hfo r, hp,
+      rw [hValuationIdentityEqPlace, HahnSeries.order_mul (pow_ne_zero k hx1) (argumentInProof_438 r), HahnSeries.order_pow, hxa, hfo r, hp,
         nsmul_eq_mul]
       push_cast; ring
     have hHwIdentity_2 : w' ∈ V := by

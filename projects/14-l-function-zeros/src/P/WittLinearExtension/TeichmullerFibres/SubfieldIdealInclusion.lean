@@ -38,7 +38,7 @@ theorem subfieldIdealInclusion (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤
   refine le_of_forall_pos_le_add fun ε hε => ?_
   set E : ℝ := ∑ v ∈ N, ((e v : ℝ) + 1) with hE
   have hE0 : 0 ≤ E := Finset.sum_nonneg fun v _ => by positivity
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ (maxNatDegree f g : ℝ) := by positivity
+  have argumentInProof_405 : (0 : ℝ) ≤ (maxNatDegree f g : ℝ) := by positivity
   have hK : 0 < E + (maxNatDegree f g : ℝ) + radius hh + 1 := by
     have := valueNonneg hh; linarith
   set δ : ℝ := ε / (E + (maxNatDegree f g : ℝ) + radius hh + 1) with hAddIdentity_8
@@ -146,7 +146,7 @@ theorem subfieldIdealInclusion (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤
     have insertInProof_7 : ∑ v ∈ N, ((e v : ℝ) + 1) * δ = E * δ := by rw [hE, Finset.sum_mul]
     rw [Finset.sum_sub_distrib, insertInProof_7] at hsum
     have torsionPoints : η.ringHomEqSupport ≤ (maxNatDegree f g : ℝ) * (matrixZModRange p n σ + δ) :=
-      le_trans hSubmoduleIdentity_158 (mul_le_mul_of_nonneg_left c.curBound hAlgebraMapNeZero)
+      le_trans hSubmoduleIdentity_158 (mul_le_mul_of_nonneg_left c.curBound argumentInProof_405)
     rw [mul_add] at torsionPoints
     rw [hDe, hL]
     linarith

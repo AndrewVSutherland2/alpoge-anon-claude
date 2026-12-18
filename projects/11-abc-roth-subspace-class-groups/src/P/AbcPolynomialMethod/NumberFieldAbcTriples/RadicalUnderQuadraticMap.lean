@@ -125,7 +125,7 @@ theorem abcStatementBound_12 {F : Type} [Field F] [NumberField F] (X : F) (hClos
     have h1 := Height.logHeight₁_add_le (1 : F) X
     rw [one_add_one_eq_two] at h2
     simp only [Height.logHeight₁_one, totalWeight_eq_finrank] at h2 h1
-    have differentiableOnEqExp : finrank ℚ F * Real.log 2 ≤ finrank ℚ F :=
+    have argumentInProof_397 : finrank ℚ F * Real.log 2 ≤ finrank ℚ F :=
       mul_le_of_le_one_right hd.le (Real.log_two_lt_d9.trans (by norm_num)).le
     linarith [Height.logHeight₁_mul_le (2 : F) (1 + X)]
   unfold AbcStatement.logarithmicRadical AbcStatement.ht

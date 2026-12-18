@@ -227,7 +227,7 @@ theorem indicatorEqStep (hp : 3 ≤ p) {I : Set ℝ} (hI : MeasurableSet I) :
     rw [hMulEqBy_33 _ MeasurableSet.univ, Set.indicator_univ]
     exact stepIdentity_59 D hβ hE a
   rw [← hMulEqBy_33 I hI, PrimeDigitModel.measureIdentity_2 D hp]
-  have differentiableOnEqExp : 0 < Real.log p := Real.log_pos (by exact_mod_cast (by omega : 1 < p))
+  have argumentInProof_397 : 0 < Real.log p := Real.log_pos (by exact_mod_cast (by omega : 1 < p))
   rcases eq_or_ne s 0 with h0 | h0
   · rw [h0, zero_mul] at huniv ⊢
     exact le_antisymm (huniv ▸ measureReal_mono (Set.subset_univ I)) measureReal_nonneg
@@ -301,9 +301,9 @@ theorem stepIdentity_17 (hp : 3 ≤ p) (hγ : IsBoundedWeight p γ) :
   have hs : 0 ≤ s := by
     have h1 := stepIdentity_59 D hβ hE a
     have h2 : 0 ≤ D.univIciIndicatorIdentity β E a 1 := L2Filtration.univIciNonneg _ _ _
-    have differentiableOnEqExp : 0 < Real.log p := Real.log_pos (by exact_mod_cast (by omega : 1 < p))
+    have argumentInProof_397 : 0 < Real.log p := Real.log_pos (by exact_mod_cast (by omega : 1 < p))
     rw [h1] at h2
-    exact nonneg_of_mul_nonneg_left h2 differentiableOnEqExp
+    exact nonneg_of_mul_nonneg_left h2 argumentInProof_397
   obtain ⟨f, hf⟩ := IsBoundedWeight.simpleFuncGeTendsto hγ
     (PrimeDigitModel.icoEqZero D)
   set b := D.weightedFiltration γ (E none)

@@ -14,21 +14,21 @@ open scoped Polynomial.Bivariate
 
 namespace Arithmetic.CurveReduction
 
-private theorem powBoundInProof_1687 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b m n D B : ℕ} (hm : m ≤ G^[i] b) (hn : n ≤ G^[i] b)
+private theorem powBoundInProof_1687 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b m n D B : ℕ} (hm : m ≤ G^[i] b) (hn : n ≤ G^[i] b)
     (hB : B ≤ G^[i] b) (hnDImpl : n * D ≤ B) : factorialRangeLagrange m n D B ≤ G^[i + 25] b := by
   unfold factorialRangeLagrange
   have hn1 : n + 1 ≤ G^[i + 1] b := hG.succLeCastSucc hn
-  have h2 : n.factorial ^ (n + 1) ≤ G^[i + 2] b := hG.derivIdealSheafIterate_pow_le (hG.factorialLeExp hn) hn1
+  have h2 : n.factorial ^ (n + 1) ≤ G^[i + 2] b := hG.pow_le_iterate_succ (hG.factorial_le_iterate_succ hn) hn1
   have hc : ⌈rangeLagrange B⌉₊ + 1 ≤ G^[i + 11] b := hG.succLeCastSucc (hG.lamBound_12 (rangeLagrangeLePow hG hB))
   have h3 : (m + 1) * (⌈rangeLagrange B⌉₊ + 1) * (n + 1) ≤ G^[i + 13] b :=
-    hG.mulLeMax (hG.mulLeMax (hG.up (hG.succLeCastSucc hm) (by omega)) hc) (hG.up hn1 (by omega))
-  have hsq : n ^ 2 ≤ G^[i + 1] b := by rw [sq]; exact hG.mulLeMax hn hn
+    hG.mul_le_iterate_succ (hG.mul_le_iterate_succ (hG.up (hG.succLeCastSucc hm) (by omega)) hc) (hG.up hn1 (by omega))
+  have hsq : n ^ 2 ≤ G^[i + 1] b := by rw [sq]; exact hG.mul_le_iterate_succ hn hn
   have h4 : n ^ 2 * 2 ^ n * (n * D + 1) + 1 ≤ G^[i + 4] b :=
-    hG.succLeCastSucc (hG.mulLeMax (hG.mulLeMax hsq (hG.powLeExp hn)) (hG.up (hG.succLeCastSucc (hnDImpl.trans hB)) (by omega)))
-  have h5 : (n ^ 2 * 2 ^ n * (n * D + 1) + 1) ^ (n + 1) ≤ G^[i + 5] b := hG.derivIdealSheafIterate_pow_le h4 (hG.up hn1 (by omega))
-  exact hG.up (hG.mulLeMax (hG.up h2 (by omega)) (hG.mulLeMax h3 (hG.up h5 (by omega)))) (by omega)
+    hG.succLeCastSucc (hG.mul_le_iterate_succ (hG.mul_le_iterate_succ hsq (hG.powLeExp hn)) (hG.up (hG.succLeCastSucc (hnDImpl.trans hB)) (by omega)))
+  have h5 : (n ^ 2 * 2 ^ n * (n * D + 1) + 1) ^ (n + 1) ≤ G^[i + 5] b := hG.pow_le_iterate_succ h4 (hG.up hn1 (by omega))
+  exact hG.up (hG.mul_le_iterate_succ (hG.up h2 (by omega)) (hG.mul_le_iterate_succ h3 (hG.up h5 (by omega)))) (by omega)
 
-theorem FrameFrameHeightOneSpectrumTrivData.logLeMax_4 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {F K : Type} [Field F] [NumberField F]
+theorem FrameFrameHeightOneSpectrumTrivData.logLeMax_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {F K : Type} [Field F] [NumberField F]
     [Field K] [Algebra F K] {Φ : Type} [Finite Φ] {J : ℝ} {S : FrameFrameHeightOneSpectrumTrivData F K Φ} {E : Submodule F K}
     {k m n D B : ℕ} {u : Fin m → K} (hΦ : Nat.card Φ ≤ G^[i] b) (hm : m ≤ G^[i] b) (hn : n ≤ G^[i] b)
     (hB : B ≤ G^[i] b) (hd : finrank ℚ F ≤ G^[i] b) (hnDImpl : n * D ≤ B) (hE : S.SubmoduleDegreeLeFrameTrivData E k n D)
@@ -69,7 +69,7 @@ theorem FrameFrameHeightOneSpectrumTrivData.logLeMax_4 {G : ℕ → ℕ} (hG : V
   refine ⟨factorialRangeLagrange m n D B * N₁ ^ (n + 1) * N₂, ?_, normInProof hnDImpl hE hu hspanImpl hγ hx hN₁ hN₂
     (fun l c a j i hj => ?_) (fun v c a j i hj => ?_) (fun l c a r => hval₂ l (c, a, r)) fun v c a r => hLogPos_2 v (c, a, r)⟩
   · have hT : G^[i + 25] b + (n + 1) * G^[i + 4 + 5] b + G^[i + 5 + 5] b ≤ G^[i + 40] b :=
-      hG.up (hG.add_memInProof (hG.add_memInProof le_rfl (hG.up (hG.mulLeMax (hG.up (hG.succLeCastSucc hn) (by omega)) le_rfl) (by omega)))
+      hG.up (hG.add_le_iterate_succ (hG.add_le_iterate_succ le_rfl (hG.up (hG.mul_le_iterate_succ (hG.up (hG.succLeCastSucc hn) (by omega)) le_rfl) (by omega)))
         (hG.up le_rfl (by omega))) (by omega)
     have hT' : ((G^[i + 25] b : ℕ) : ℝ) + (n + 1) * (G^[i + 4 + 5] b : ℕ) + (G^[i + 5 + 5] b : ℕ) ≤
         (G^[i + 40] b : ℕ) := by exact_mod_cast hT

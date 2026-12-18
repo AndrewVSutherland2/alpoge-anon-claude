@@ -94,7 +94,7 @@ private theorem algOfSizeAeval {τ K : Type} [CommRing K] {g : ℕ} (y : τ → 
   rw [map_sub, aeval_X, aeval_rename]
   simp [Function.comp_def]
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   calc b ≤ (b + 2) ^ (b + 2) := (Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)
     _ ≤ G b := hG.2 b
 

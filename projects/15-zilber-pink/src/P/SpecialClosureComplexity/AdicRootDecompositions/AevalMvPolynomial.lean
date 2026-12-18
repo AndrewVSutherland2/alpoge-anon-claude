@@ -165,14 +165,14 @@ end
 theorem aevalMvPolynomial_2 : UltrafilterDerivationCondition_2 := by
   intro D g π π₀ θ x hx hg hθ hπ
   dsimp only
-  obtain ⟨h3, hpd⟩ : x ∈ pts D.L := connectedComponentIn_subset _ _ hx
-  obtain ⟨argumentInProof_141, a0, hS⟩ : ∃ S : FlipCondition D.n ℝ, Sᵀ = S ∧ S * S = -(isKillingDistinct D.L ℝ * PureShimura.L.matrixInProof_21 D.L x) :=
+  obtain ⟨h3, hpd⟩ : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ hx
+  obtain ⟨argumentInProof_141, a0, hS⟩ : ∃ S : FlipCondition D.n ℝ, Sᵀ = S ∧ S * S = -(killingMatrix D.L ℝ * PureShimura.L.matrixInProof_21 D.L x) :=
     ⟨CFC.sqrt _, (CFC.sqrt_nonneg _).posSemidef.1, CFC.sqrt_mul_sqrt_self _ hpd.posSemidef.nonneg⟩
   obtain ⟨intermediateFieldFrame, tendstoGtAtTop⟩ := (isUnit_of_mul_isUnit_left (x := argumentInProof_141) (y := argumentInProof_141) (by rw [hS]; exact hpd.isUnit)).exists_right_inv
   have submoduleSubsetSpan := mul_eq_one_comm.1 tendstoGtAtTop
-  have hMulDistinct_2 : (isKillingDistinct D.L ℝ).map ((↑) : ℝ → ℂ) = isKillingDistinct D.L ℂ := by ext i j; simp [isKillingDistinct]
-  have hKQ : (isKillingDistinct D.L ℚ).map ((↑) : ℚ → ℂ) = isKillingDistinct D.L ℂ := by ext i j; simp [isKillingDistinct]
-  have htKImpl : (PureShimura.L.matrixInProof_21 D.L x)ᵀ * isKillingDistinct D.L ℝ = isKillingDistinct D.L ℝ * PureShimura.L.matrixInProof_21 D.L x := by
+  have hMulDistinct_2 : (killingMatrix D.L ℝ).map ((↑) : ℝ → ℂ) = killingMatrix D.L ℂ := by ext i j; simp [killingMatrix]
+  have hKQ : (killingMatrix D.L ℚ).map ((↑) : ℚ → ℂ) = killingMatrix D.L ℂ := by ext i j; simp [killingMatrix]
+  have htKImpl : (PureShimura.L.matrixInProof_21 D.L x)ᵀ * killingMatrix D.L ℝ = killingMatrix D.L ℝ * PureShimura.L.matrixInProof_21 D.L x := by
     have e := PureShimura.L.mulIdentity_13 (L := D.L) x
     simp only [PureShimura.L.matrixInProof_21, pow_two, transpose_add, transpose_one, transpose_smul, transpose_mul, two_smul]
     linear_combination (norm := noncomm_ring) (ad D.L ℝ x)ᵀ * e + (ad D.L ℝ x)ᵀ * e - e * ad D.L ℝ x - e * ad D.L ℝ x
@@ -182,18 +182,18 @@ theorem aevalMvPolynomial_2 : UltrafilterDerivationCondition_2 := by
     simp only [InvariantKernel.matrixInProof_8]
     rw [← mulIdentity_871, hgg]
     exact Matrix.map_one _ (by simp) (by simp)
-  have hMvPolynomialAeval_2 : (InvariantKernel.matrixInProof_8 g.1)ᴴ * isKillingDistinct D.L ℂ * InvariantKernel.matrixInProof_8 g.1 = isKillingDistinct D.L ℂ := by
+  have hMvPolynomialAeval_2 : (InvariantKernel.matrixInProof_8 g.1)ᴴ * killingMatrix D.L ℂ * InvariantKernel.matrixInProof_8 g.1 = killingMatrix D.L ℂ := by
     simp only [InvariantKernel.matrixInProof_8]
     rw [conjTransposeApplyEq_2, ← hKQ, ← mulIdentity_871, ← mulIdentity_871, hgk]
-  have hGK : (InvariantKernel.matrixInProof_8 g.1)ᴴ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * InvariantKernel.matrixInProof_8 g⁻¹.1 := by
-    linear_combination (norm := noncomm_ring) -((InvariantKernel.matrixInProof_8 g.1)ᴴ * isKillingDistinct D.L ℂ) * liftInProof_38 + hMvPolynomialAeval_2 * InvariantKernel.matrixInProof_8 g⁻¹.1
+  have hGK : (InvariantKernel.matrixInProof_8 g.1)ᴴ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * InvariantKernel.matrixInProof_8 g⁻¹.1 := by
+    linear_combination (norm := noncomm_ring) -((InvariantKernel.matrixInProof_8 g.1)ᴴ * killingMatrix D.L ℂ) * liftInProof_38 + hMvPolynomialAeval_2 * InvariantKernel.matrixInProof_8 g⁻¹.1
   have hMulEqOne_7 : θ * θ = 1 := by
     rw [hθ, ← mulIdentity_1284, PureShimura.L.matrixEqOne_6 h3]
     exact Matrix.map_one _ (by simp) (by simp)
-  have hMulIdentity_20 : θᴴ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * θ := by
+  have hMulIdentity_20 : θᴴ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * θ := by
     rw [hθ, conjTransposeApplyEq_3, ← hMulDistinct_2, ← mulIdentity_1284, ← mulIdentity_1284, htKImpl]
-  have hB0' : -(isKillingDistinct D.L ℝ * PureShimura.L.matrixInProof_21 D.L x) = argumentInProof_141ᵀ * argumentInProof_141 := by rw [a0, hS]
-  have hB : (argumentInProof_141.map ((↑) : ℝ → ℂ))ᴴ * argumentInProof_141.map (↑) = -(isKillingDistinct D.L ℂ * θ) := by
+  have hB0' : -(killingMatrix D.L ℝ * PureShimura.L.matrixInProof_21 D.L x) = argumentInProof_141ᵀ * argumentInProof_141 := by rw [a0, hS]
+  have hB : (argumentInProof_141.map ((↑) : ℝ → ℂ))ᴴ * argumentInProof_141.map (↑) = -(killingMatrix D.L ℂ * θ) := by
     rw [conjTransposeApplyEq_3, ← mulIdentity_1284, ← hB0', hθ, ← hMulDistinct_2, ← mulIdentity_1284]
     ext i j
     simp

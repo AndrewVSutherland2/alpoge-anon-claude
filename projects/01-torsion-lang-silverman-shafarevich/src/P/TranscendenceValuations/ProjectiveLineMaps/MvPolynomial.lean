@@ -7,7 +7,7 @@ import P.TranscendenceValuations.ProjectiveLineMaps.RowForallFinTwo
 import P.TranscendenceValuations.ProjectiveLineMaps.MaxLeMaxRightMap
 import P.TranscendenceValuations.ProjectiveLineMaps.EvalEqZero
 import P.TranscendenceValuations.ProjectiveLineMaps.MvPolynomial2
-import P.TranscendenceValuations.ProjectiveLineMaps.SubMatrixRelEqCases
+import P.TranscendenceValuations.ProjectiveLineMaps.EndomorphismDescentByValues
 import P.TranscendenceValuations.ProjectiveLineMaps.PairEqInt
 import P.TranscendenceValuations.ProjectiveLineMaps.PowBoundCardGtMap
 import P.TranscendenceValuations.ProjectiveLineMaps.CenterInvariantModel

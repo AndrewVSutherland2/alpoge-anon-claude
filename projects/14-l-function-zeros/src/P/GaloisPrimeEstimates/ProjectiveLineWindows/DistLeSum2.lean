@@ -70,14 +70,14 @@ theorem topBound_4 {L l R : ℝ} {c₀ : ℕ} (hL : 2 ≤ L) (hl : 2 ≤ l) (hLo
     (l⁻¹.toNNReal : ℝ) * (∑ _v : Fin 3, l * (l * L ^ c₀) +
       4000 * (((3 : ℕ) : ℝ) * (l * R + 3)) ^ 2 * Real.log (2 * ((6 : ℕ) : ℝ) * (((3 : ℕ) : ℝ) * (l * R + 3)))) ≤
       l * L ^ (c₀ + 40) := by
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have hL0Impl : 0 < L := by linarith
-  rw [Real.coe_toNNReal _ (inv_nonneg.mpr hAlgebraMapNeZero.le), inv_mul_le_iff₀ hAlgebraMapNeZero]
+  rw [Real.coe_toNNReal _ (inv_nonneg.mpr argumentInProof_405.le), inv_mul_le_iff₀ argumentInProof_405]
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat]
   set T : ℝ := l * R + 3 with hT
-  have coefficientNormMvPolynomial : 3 ≤ T := by have : 0 ≤ l * R := mul_nonneg hAlgebraMapNeZero.le hR0Impl; linarith
+  have coefficientNormMvPolynomial : 3 ≤ T := by have : 0 ≤ l * R := mul_nonneg argumentInProof_405.le hR0Impl; linarith
   have hTleImpl : T ≤ 42 * (l * L) := by
-    have h1 : l * R ≤ l * (41 * L) := mul_le_mul_of_nonneg_left hR hAlgebraMapNeZero.le
+    have h1 : l * R ≤ l * (41 * L) := mul_le_mul_of_nonneg_left hR argumentInProof_405.le
     have h2 : 4 ≤ l * L := by nlinarith
     linarith
   have frameInProof_16 : (1512 : ℝ) ≤ L ^ 11 := by
@@ -88,15 +88,15 @@ theorem topBound_4 {L l R : ℝ} {c₀ : ℕ} (hL : 2 ≤ L) (hl : 2 ≤ l) (hLo
     have h1 : 2 * 6 * (3 * T) ≤ 1512 * (l * L) := by linarith
     have h2 : 1512 * (l * L) ≤ L ^ 11 * (l * L) := mul_le_mul_of_nonneg_right frameInProof_16 (by positivity)
     linarith
-  have differentiableOnEqExp : Real.log (2 * 6 * (3 * T)) ≤ 13 * L := by
+  have argumentInProof_397 : Real.log (2 * 6 * (3 * T)) ≤ 13 * L := by
     have h1 := Real.log_le_log (by positivity) hargImpl
-    rw [Real.log_mul (by positivity) hL0Impl.ne', Real.log_mul (by positivity) hAlgebraMapNeZero.ne', Real.log_pow] at h1
+    rw [Real.log_mul (by positivity) hL0Impl.ne', Real.log_mul (by positivity) argumentInProof_405.ne', Real.log_pow] at h1
     push_cast at h1
     linarith
   have hLogNonneg : 0 ≤ Real.log (2 * 6 * (3 * T)) := Real.log_nonneg (by linarith)
   have hsq : (3 * T) ^ 2 ≤ (126 * (l * L)) ^ 2 := pow_le_pow_left₀ (by linarith) (by linarith) 2
   have hX : 4000 * (3 * T) ^ 2 * Real.log (2 * 6 * (3 * T)) ≤ 4000 * (126 * (l * L)) ^ 2 * (13 * L) := by
-    have := mul_le_mul hsq differentiableOnEqExp hLogNonneg (by positivity)
+    have := mul_le_mul hsq argumentInProof_397 hLogNonneg (by positivity)
     nlinarith
   set M : ℝ := L ^ c₀ with hM
   have hM1 : 1 ≤ M := one_le_pow₀ (by linarith)
@@ -121,8 +121,8 @@ theorem topBound_4 {L l R : ℝ} {c₀ : ℕ} (hL : 2 ≤ L) (hl : 2 ≤ l) (hLo
 
 theorem toNNRealLePow_4 {S L l R : ℝ} (hS : 100 ≤ S) (hBallMembership : L ≤ S) (hl : 1 ≤ l) (hR : R ≤ 41 * L) :
     (l⁻¹.toNNReal : ℝ) * (((3 : ℕ) : ℝ) * (l * R + 3) + 2 * ((3 : ℕ) : ℝ)) ≤ S ^ 7 := by
-  have hAlgebraMapNeZero : 0 < l := by linarith
-  rw [Real.coe_toNNReal _ (inv_nonneg.mpr hAlgebraMapNeZero.le), inv_mul_le_iff₀ hAlgebraMapNeZero]
+  have argumentInProof_405 : 0 < l := by linarith
+  rw [Real.coe_toNNReal _ (inv_nonneg.mpr argumentInProof_405.le), inv_mul_le_iff₀ argumentInProof_405]
   push_cast
   have hPowBound_77 : 138 ≤ S ^ 6 := by
     have : (100 : ℝ) ^ 6 ≤ S ^ 6 := pow_le_pow_left₀ (by norm_num) hS 6
@@ -130,8 +130,8 @@ theorem toNNRealLePow_4 {S L l R : ℝ} (hS : 100 ≤ S) (hBallMembership : L �
   have hsnInProof : 138 * S ≤ S ^ 7 := by
     have : S ^ 7 = S ^ 6 * S := by ring
     rw [this]; nlinarith
-  have h1 : l * R ≤ l * (41 * S) := mul_le_mul_of_nonneg_left (by linarith) hAlgebraMapNeZero.le
-  have h2 : l * (138 * S) ≤ l * S ^ 7 := mul_le_mul_of_nonneg_left hsnInProof hAlgebraMapNeZero.le
+  have h1 : l * R ≤ l * (41 * S) := mul_le_mul_of_nonneg_left (by linarith) argumentInProof_405.le
+  have h2 : l * (138 * S) ≤ l * S ^ 7 := mul_le_mul_of_nonneg_left hsnInProof argumentInProof_405.le
   nlinarith
 
 open Classical in
@@ -157,7 +157,7 @@ theorem distLeSum_2 (w : PairMemDomUpperData) {P : Nat.Primes} (naturalInProof_3
           (Sum.elim (fun (_ : Unit) => E₆) (fun (_ : Unit) ω => E₆ ω - 4 * E' ω))) ≤
       ∑ v, d v + (6 + δ) / l := by
   have : Fact (P : ℕ).Prime := ⟨P.2⟩
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   set χ : ZMod ((P : ℕ) ^ 1) ≃+* ZMod (P : ℕ) := ZMod.ringEquivCongr (pow_one (P : ℕ)) with hχ
   have hcongInProof_3 : ∀ x : ZMod ((P : ℕ) ^ 1), digitAt (P : ℕ) 0 x = χ x := by
     intro x
@@ -255,8 +255,8 @@ theorem distLeSum_2 (w : PairMemDomUpperData) {P : Nat.Primes} (naturalInProof_3
     refine Finset.sum_le_sum fun v _ => ?_
     rw [hzvImpl]
     simp only [hlab]
-    rw [← algebraMapInProof_147 v, ArithmeticGaussianGeometry.resIdentity, RadialMetricAction.distIdentity, Real.coe_toNNReal _ hAlgebraMapNeZero.le]
-    exact mul_le_mul_of_nonneg_left (hy v) hAlgebraMapNeZero.le
+    rw [← algebraMapInProof_147 v, ArithmeticGaussianGeometry.resIdentity, RadialMetricAction.distIdentity, Real.coe_toNNReal _ argumentInProof_405.le]
+    exact mul_le_mul_of_nonneg_left (hy v) argumentInProof_405.le
   have spanUniv_33 : ∑ v, (z (nd v)).firstMoment = 0 := by
     refine Finset.sum_eq_zero fun v _ => ?_
     rw [hzvImpl]
@@ -265,19 +265,19 @@ theorem distLeSum_2 (w : PairMemDomUpperData) {P : Nat.Primes} (naturalInProof_3
       w.valueEqZero_71 P naturalInProof_35 (fun _ => measurableCondition measurableSetInProof_34 ⟨1, extInProof⟩) (PrimesRightInvTheory.singleSumEqSingleGt (hMulEqBy_34 _)), mul_zero]
   rw [spanUniv_33, abs_zero, add_zero] at modelInProof_49
   have hinv : l⁻¹.toNNReal * l.toNNReal = 1 := by
-    rw [← Real.toNNReal_mul (inv_nonneg.mpr hAlgebraMapNeZero.le), inv_mul_cancel₀ hAlgebraMapNeZero.ne', Real.toNNReal_one]
+    rw [← Real.toNNReal_mul (inv_nonneg.mpr argumentInProof_405.le), inv_mul_cancel₀ argumentInProof_405.ne', Real.toNNReal_one]
   have hback : w.indicatorIdentity P f (fun ω => e₁ ω + 6 * e₂ ω) ⊞₂ w.indicatorIdentity P g (fun ω => e₁ ω + 2 * e₂ ω) =
       l⁻¹.toNNReal • (l.toNNReal • (w.indicatorIdentity P f (fun ω => e₁ ω + 6 * e₂ ω) ⊞₂
         w.indicatorIdentity P g (fun ω => e₁ ω + 2 * e₂ ω))) := by
     rw [smul_smul, hinv, one_smul]
   rw [hT, hback, ArithmeticGaussianGeometry.resIdentity, RadialMetricAction.distIdentity, Real.toNNReal_inv, NNReal.coe_inv,
-    Real.coe_toNNReal _ hAlgebraMapNeZero.le]
+    Real.coe_toNNReal _ argumentInProof_405.le]
   have key : dist (w.A.reduceFiltration P arithmeticSearchHeights) (l.toNNReal • (w.indicatorIdentity P f (fun ω => e₁ ω + 6 * e₂ ω) ⊞₂
       w.indicatorIdentity P g (fun ω => e₁ ω + 2 * e₂ ω))) ≤ l * ∑ v, d v + (6 + δ) := by
     have h6Impl : (2 : ℝ) * ((3 : ℕ) : ℝ) = 6 := by norm_num
     linarith
   calc l⁻¹ * dist (w.A.reduceFiltration P arithmeticSearchHeights) _ ≤ l⁻¹ * (l * ∑ v, d v + (6 + δ)) :=
-        mul_le_mul_of_nonneg_left key (inv_nonneg.mpr hAlgebraMapNeZero.le)
+        mul_le_mul_of_nonneg_left key (inv_nonneg.mpr argumentInProof_405.le)
     _ = ∑ v, d v + (6 + δ) / l := by field_simp
 
 end ToNNRealInvRingEquivCongrTheory

@@ -90,8 +90,8 @@ theorem logIdealIdentity_4 (ε : ℕ → 𝓞 L) (hε : IdealSpanCondition_2 p.1
   rw [h.logIdealEqGrpOver_2 p logIdeal_4 hε hu, logIdeal_4.powMemMul_3 1 _ (ClosedSubmoduleSystem.hSSIdentityMem (T := logIdeal_4.T') (ι := κ)), logIdeal_4.carrierInProof_7,
     AbsNormNeZeroIffExistsPrimeAddTheory.relEqENNReal_25 h p logIdeal_4 ε hε hSubMemPow hε0 hu hu' hcard S,
     ENNReal.ofReal_mul (Nat.cast_nonneg f), ENNReal.ofReal_natCast] at hrel
-  have rEqZero : (f : ℝ≥0∞) ≠ 0 := by exact_mod_cast hf
-  have hY' := (ENNReal.mul_right_inj rEqZero (ENNReal.natCast_ne_top f)).1 hrel
+  have argumentInProof_438 : (f : ℝ≥0∞) ≠ 0 := by exact_mod_cast hf
+  have hY' := (ENNReal.mul_right_inj argumentInProof_438 (ENNReal.natCast_ne_top f)).1 hrel
   show (logIdeal_4.T'.rel (h.logIdealSub p logIdeal_4 S) (logIdeal_4.T'.scale 1 (logIdeal_4.T'.o.pow κ))).toReal = FiniteMassSubmoduleSystem.rank S
   rw [← hY', ENNReal.toReal_ofReal hlg]
 

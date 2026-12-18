@@ -13,15 +13,15 @@ open Fintype (card)
 section Bounds
 variable {G G' : ℕ → ℕ}
 
-private theorem bStrictBound (hG : ValuationCondition G) (b : ℕ) : b < G b := by
+private theorem bStrictBound (hG : IsGrowthFunction G) (b : ℕ) : b < G b := by
   have h1 : b + 2 < (b + 2) ^ (b + 2) := Nat.lt_pow_self (by omega)
   have := hG.2 b
   omega
 
-private theorem powBoundInProof_49 (hG : ValuationCondition G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
+private theorem powBoundInProof_49 (hG : IsGrowthFunction G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
 
-private theorem powBoundInProof_6 (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_6 (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   refine monotone_nat_of_le_succ (f := fun n => G^[n] b) (fun n => ?_) h
   rw [Function.iterate_succ_apply']
@@ -33,7 +33,7 @@ private theorem powBoundHGGLe_2 (hGG' : Lift G G') (b : ℕ) : G (G (G b)) ≤ G
 private theorem powBoundHGGLe (hGG' : Lift G G') (b : ℕ) : G (G b) ≤ G' b :=
   (powBoundInProof_6 hGG'.1 (by norm_num : 2 ≤ 99) b).trans (hGG'.2 b)
 
-private theorem addBound_721 (hG : ValuationCondition G) {a b : ℕ} (h : a ≤ b) : G (G a + b) ≤ G (G (G b)) := by
+private theorem addBound_721 (hG : IsGrowthFunction G) {a b : ℕ} (h : a ≤ b) : G (G a + b) ≤ G (G (G b)) := by
   apply hG.1
   have h1 := powBoundInProof_49 hG (G b)
   have h2 := hG.1 h

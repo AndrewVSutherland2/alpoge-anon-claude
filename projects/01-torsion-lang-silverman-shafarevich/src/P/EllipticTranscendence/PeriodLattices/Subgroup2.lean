@@ -16,10 +16,10 @@ open WeierstrassCurve.Affine IsogenyEstimates.TranscendenceMethod.U
 
 noncomputable section
 
-theorem submoduleCondition_24 (τ : ℂ) (hτ : τ ∈ HsInProof) (l : ℂ) (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1)
+theorem submoduleCondition_24 (τ : ℂ) (hτ : τ ∈ HsInProof) (l : ℂ) (argumentInProof_405 : l ≠ 0) (hl1Impl : l ≠ 1)
     (hjl : (IsogenyEstimates.weierstrassCurveSubmodule l).c₄ ^ 3 / (IsogenyEstimates.weierstrassCurveSubmodule l).Δ = upperHalfPlaneOfComplex τ) :
     ∃ (s : ℂ) (hs : s ≠ 0), IsogenyEstimates.TranscendenceMethod.lIdentity (periodPair_19 (LtImpl τ hτ) s hs) (IsogenyEstimates.arrIdentity l) = IsogenyEstimates.f l := by
-  obtain ⟨hLNonneg, -, hPeriodPair_2⟩ := IsogenyEstimates.TranscendenceMethod.periodPair_12 l hAlgebraMapNeZero hl1Impl
+  obtain ⟨hLNonneg, -, hPeriodPair_2⟩ := IsogenyEstimates.TranscendenceMethod.periodPair_12 l argumentInProof_405 hl1Impl
   obtain ⟨hJ1, hJ2, idealCondition⟩ := JInvariantUnlikelyIntersections.J.idealCondition_4.2.1
   have hMInProof : JInvariantUnlikelyIntersections.P.germInProof (LtImpl τ hτ) = JInvariantUnlikelyIntersections.P.germInProof hLNonneg := by
     rw [hJ2 hLNonneg l hPeriodPair_2, hjl, hJ1 (LtImpl τ hτ) (by show 0 < (τ / 1).im; simpa using (show 0 < τ.im from hτ))]
@@ -66,8 +66,8 @@ theorem d1LeFinrank (A : ℝ) (B : ℕ) (hA : 1 ≤ A) (hU : IsogenyEstimates.Nu
     · have e' : mvPowerSeriesConstantCoeff_5 = (-r - b) * ((2 : ℤ) : ℂ)⁻¹ := by push_cast; linear_combination e / 2
       rw [e']
       exact mul_mem (sub_mem (neg_mem hRMemSubfield) (intCast_mem subfieldInProof_4 b)) h2
-  obtain ⟨l, hAlgebraMapNeZero, hl1Impl, hjl, hcoordEach, hHcoordEachAlgebraMap_2, hLFDistinct, hF1Impl, hMinpolyIdentity_2⟩ := algebraMapInProof_24 subfieldInProof_4 hF0 (upperHalfPlaneOfComplex mvPowerSeriesConstantCoeff_5) hj0
-  obtain ⟨s, hs, hPolynomialIdentity_6⟩ := submoduleCondition_24 mvPowerSeriesConstantCoeff_5 inlInProof_57 l hAlgebraMapNeZero hl1Impl hjl
+  obtain ⟨l, argumentInProof_405, hl1Impl, hjl, hcoordEach, hHcoordEachAlgebraMap_2, hLFDistinct, hF1Impl, hMinpolyIdentity_2⟩ := algebraMapInProof_24 subfieldInProof_4 hF0 (upperHalfPlaneOfComplex mvPowerSeriesConstantCoeff_5) hj0
+  obtain ⟨s, hs, hPolynomialIdentity_6⟩ := submoduleCondition_24 mvPowerSeriesConstantCoeff_5 inlInProof_57 l argumentInProof_405 hl1Impl hjl
   set L := periodPair_19 (LtImpl mvPowerSeriesConstantCoeff_5 inlInProof_57) s hs with hL
   set κ : ℤ := (3 - b) / 2 with hLogIdentity_6
   have hκ : 2 * κ + b = 2 ∨ 2 * κ + b = 3 := by omega
@@ -142,14 +142,14 @@ theorem d1LeFinrank (A : ℝ) (B : ℕ) (hA : 1 ≤ A) (hU : IsogenyEstimates.Nu
   have hEvalEqMatrix : (N : ℤ) = g.det := Int.natAbs_of_nonneg hGPos.le
   set lF : hcoordEach := ⟨l, hLFDistinct⟩ with hOutDistinct
   have hst : IsogenyEstimates.AddOrderOfAlgebraicClosureCondition (IsogenyEstimates.weierstrassCurveSubmodule lF) N :=
-    JInvariantUnlikelyIntersections.G.nonsingularInProof hcoordEach hF1Impl lF hAlgebraMapNeZero hl1Impl (toAffinePoint_19 L l w) N hN1 hao (fun σ hσ => hcyc σ hσ)
+    JInvariantUnlikelyIntersections.G.nonsingularInProof hcoordEach hF1Impl lF argumentInProof_405 hl1Impl (toAffinePoint_19 L l w) N hN1 hao (fun σ hσ => hcyc σ hσ)
   have : NumberField hcoordEach := {}
   have hΔ : (IsogenyEstimates.weierstrassCurveSubmodule lF).Δ ≠ 0 := by
     intro h
     have e := congrArg (algebraMap hcoordEach ℂ) h
     rw [map_zero, ← WeierstrassCurve.map_Δ, JInvariantUnlikelyIntersections.G.MaxSynthPendingDepthMapTheory.analyticAtEqAlgebraMap, (JInvariantUnlikelyIntersections.G.MaxSynthPendingDepthMapTheory.powIdentity_169 _).2] at e
     have : l - 1 ≠ 0 := sub_ne_zero.2 hl1Impl
-    exact mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ hAlgebraMapNeZero)) (pow_ne_zero _ this) e
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ argumentInProof_405)) (pow_ne_zero _ this) e
   have : (IsogenyEstimates.weierstrassCurveSubmodule lF).IsElliptic := ⟨isUnit_iff_ne_zero.mpr hΔ⟩
   have htop := IsogenyEstimates.EffectiveCaseTorsionCondition.maxSynthPendingDepthInProof_12 A B hA hU hcoordEach (IsogenyEstimates.weierstrassCurveSubmodule lF) N hst
   have hDBound_2 : b ^ 2 - 4 * 1 * c = b ^ 2 - 4 * c := by ring
@@ -177,7 +177,7 @@ theorem d1LeFinrank (A : ℝ) (B : ℕ) (hA : 1 ≤ A) (hU : IsogenyEstimates.Nu
 
 theorem xLePow_30 (X y C1 P Z C : ℝ) (hy : 0 < y) (isCoprimeInProof_29 : X = 4 * y ^ 2) (hX1 : 1 ≤ X)
     (hP : 0 ≤ P) (hAddLeZ : 8 * P + C ≤ Z) (hC : C1 + 1 ≤ C) (hcomapImpl : 1 ≤ C)
-    (differentiableOnEqExp : 2 * Real.pi * y - C1 ≤ 8 * P * X ^ ((1 : ℝ) / 4)) : X ≤ Z ^ 4 := by
+    (argumentInProof_397 : 2 * Real.pi * y - C1 ≤ 8 * P * X ^ ((1 : ℝ) / 4)) : X ≤ Z ^ 4 := by
   set t : ℝ := X ^ ((1 : ℝ) / 4) with ht
   have ht0Impl : 0 ≤ t := Real.rpow_nonneg (by linarith) _
   have idealMembershipAddBound : t ^ 4 = X := by
@@ -242,7 +242,7 @@ theorem subfieldFinrank : SubfieldIntermediateFieldCondition_2 := by
     ring
   set X : ℝ := ((|b ^ 2 - 4 * c| : ℤ) : ℝ) with hX
   by_cases hY : ContainsSpecialLinearPtsCondition ≤ mvPowerSeriesConstantCoeff_5.im
-  · have differentiableOnEqExp := (hJImpl mvPowerSeriesConstantCoeff_5 hY).2
+  · have argumentInProof_397 := (hJImpl mvPowerSeriesConstantCoeff_5 hY).2
     obtain ⟨d1, N, hd1Impl, hN1, hNX, hXN, hcaseImpl⟩ :=
       d1LeFinrank A B hA hU subfieldInProof_4 hF0 mvPowerSeriesConstantCoeff_5 b c inlInProof_57 hq hj0 r hRMemSubfield hr2Impl
     have hLattice_3 : (N : ℝ) ≤ X := by rw [hX]; exact_mod_cast hNX
@@ -270,7 +270,7 @@ theorem subfieldFinrank : SubfieldIntermediateFieldCondition_2 := by
         exact mul_le_mul_of_nonneg_left (le_trans hLogBound_38 hq4) hPowEqMulNonneg_11
       have hFinrankIdentity_3 : 2 * Real.pi * mvPowerSeriesConstantCoeff_5.im - C1 ≤
           8 * ((d1 : ℝ) * (IsogenyEstimates.CutOutInWeightContainsSpecial A B d1 : ℝ) ^ IsogenyEstimates.k1Impl) * X ^ ((1 : ℝ) / 4) := by
-        have := le_trans (le_trans differentiableOnEqExp hc2Impl) h2
+        have := le_trans (le_trans argumentInProof_397 hc2Impl) h2
         linarith
       have hAddLeZ : 8 * ((d1 : ℝ) * (IsogenyEstimates.CutOutInWeightContainsSpecial A B d1 : ℝ) ^ IsogenyEstimates.k1Impl) + C ≤ Z := by
         rw [hZImpl]

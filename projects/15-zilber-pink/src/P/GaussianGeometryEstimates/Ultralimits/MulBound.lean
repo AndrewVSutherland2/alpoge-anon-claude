@@ -15,7 +15,7 @@ open RadialMetricAction IsBigOReflAsymptoticsTheory
 namespace IndepCondition
 variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R)
 variable {σ τ : Type} [Fintype σ] [Fintype τ]
-theorem bothLamGt [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} {E E'} (h : R.FilterPrimesPrimesCondition Z E) (h' : R.FilterPrimesPrimesCondition Z E') (a) :
+theorem bothLamGt [DecidableEq σ] {Z : σ → IntVariableSeq} {E E'} (h : R.FilterPrimesPrimesCondition Z E) (h' : R.FilterPrimesPrimesCondition Z E') (a) :
     S.CondSuccCondition (fun p => S.ζ p (E p) a) fun p => S.ζ p (E' p) a := by
   induction a using Pi.single_induction with
   | zero =>
@@ -34,7 +34,7 @@ theorem bothLamGt [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} {E 
     · filter_upwards [S.lamInProof_3, h.1] with p hz hu using IsBigOReflAsymptoticsTheory.singleIdentity_23 hz hu q t
     · filter_upwards [S.lamInProof_3, h'.1] with p hz hu using (IsBigOReflAsymptoticsTheory.singleIdentity_23 hz hu q t).symm
 
-theorem singleGt_2 {Z : submoduleProjectiveVarieties} {z} (h : R.MeasureUniformOnCondition Z z) (j : Fin R.n) : ∃ x : S.X, S.D x ≤ (j + 1) * S.κ * R.logHeightLeFinrank_2 z ∧
+theorem singleGt_2 {Z : IntVariableSeq} {z} (h : R.MeasureUniformOnCondition Z z) (j : Fin R.n) : ∃ x : S.X, S.D x ≤ (j + 1) * S.κ * R.scaledUltralimit z ∧
     ∀ E, R.FilterPrimesPrimesCondition (fun _ : Unit => Z) E → S.KillingFormToSubmoduleCondition x fun p => S.ζ p (E p) (Pi.single ((), j) 1) := by
   obtain ⟨L, y, E₀, hL, adm, hD, distInProof_12, isOpenMemTarget⟩ := S.lift z (h.2.1 ()) j
   obtain ⟨x, hx⟩ := IsBigOReflAsymptoticsTheory.filterIdentity_2 adm distInProof_12.1 isOpenMemTarget
@@ -46,9 +46,9 @@ theorem singleGt_2 {Z : submoduleProjectiveVarieties} {z} (h : R.MeasureUniformO
     (IsBigOReflAsymptoticsTheory.rootFilterPrimesGt hgEImpl hE _)
   filter_upwards [S.lamInProof_3, distInProof_12.1] with p hz hu using hz.zMod_5 _ _ _ hu
 
-private theorem overIdentity [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} {z : σ → ℕ → ℝ}
+private theorem overIdentity [DecidableEq σ] {Z : σ → IntVariableSeq} {z : σ → ℕ → ℝ}
     (h : ∀ α, R.MeasureUniformOnCondition (Z α) (z α)) {E} (hE : R.FilterPrimesPrimesCondition Z E) (a : σ × Fin R.n → ℝ≥0) :
-    ∃ x : S.X, S.D x ≤ ∑ q, a q * ((q.2 + 1) * S.κ * R.logHeightLeFinrank_2 (z q.1)) ∧ S.KillingFormToSubmoduleCondition x fun p => S.ζ p (E p) a := by
+    ∃ x : S.X, S.D x ≤ ∑ q, a q * ((q.2 + 1) * S.κ * R.scaledUltralimit (z q.1)) ∧ S.KillingFormToSubmoduleCondition x fun p => S.ζ p (E p) a := by
   induction a using Pi.single_induction with
   | zero =>
     have D0Impl : S.D 0 = 0 := by simpa [MetricSpaceZeroMulActionCombClass.zero_smul'] using S.natAbsEqMul_2 0 0
@@ -75,10 +75,10 @@ private theorem overIdentity [DecidableEq σ] {Z : σ → submoduleProjectiveVar
       simp [Pi.single_apply]
 
 omit [Fintype σ] in
-private theorem locInProof_43 {Z : σ → submoduleProjectiveVarieties} (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) (α : σ) (i : ℕ) : Loc (Z α i) :=
+private theorem locInProof_43 {Z : σ → IntVariableSeq} (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) (α : σ) (i : ℕ) : Loc (Z α i) :=
   (h α).elim fun _ hz => hz.1 () i
 
-private theorem unfoldHEGt [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} (l : ∀ α i, Loc (Z α i)) {E} (hE : R.FilterPrimesPrimesCondition Z E) {a}
+private theorem unfoldHEGt [DecidableEq σ] {Z : σ → IntVariableSeq} (l : ∀ α i, Loc (Z α i)) {E} (hE : R.FilterPrimesPrimesCondition Z E) {a}
     {x : S.X} (hx : S.KillingFormToSubmoduleCondition x fun p => S.ζ p (E p) a) : S.KillingFormToSubmoduleCondition (S.K Z a) fun p => S.ζ p (E p) a := by
   unfold K
   split_ifs with hc
@@ -86,7 +86,7 @@ private theorem unfoldHEGt [DecidableEq σ] {Z : σ → submoduleProjectiveVarie
     exact hx'.congr (S.bothLamGt (IsBigOReflAsymptoticsTheory.subsingletonElimInProof_3 _ _ hEImpl) hE a)
   · exact absurd ⟨l, x, E, IsBigOReflAsymptoticsTheory.subsingletonElimInProof_3 _ _ hE, hx⟩ hc
 
-private theorem aEqZero_7 {Z : σ → submoduleProjectiveVarieties} (hi : ¬ R.MeasureUniformOnCondition_2 Z) (a) : S.K Z a = 0 := by
+private theorem aEqZero_7 {Z : σ → IntVariableSeq} (hi : ¬ R.MeasureUniformOnCondition_2 Z) (a) : S.K Z a = 0 := by
   classical
   unfold K
   split_ifs with hc
@@ -98,13 +98,13 @@ private theorem valueEqZero_4 (g : RenamingSeq) : g • (0 : S.X) = 0 := by
   have e : g • ((0 : ℝ≥0) • (0 : S.X)) = (0 : ℝ≥0) • (g • 0) := Subtype.ext (S.filterIdentity_7 g 0 _)
   rwa [MetricSpaceZeroMulActionCombClass.zero_smul', MetricSpaceZeroMulActionCombClass.zero_smul'] at e
 
-theorem overIdentityUnfoldGt [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) {E} (hE : R.FilterPrimesPrimesCondition Z E) (a) :
+theorem overIdentityUnfoldGt [DecidableEq σ] {Z : σ → IntVariableSeq} (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) {E} (hE : R.FilterPrimesPrimesCondition Z E) (a) :
     S.KillingFormToSubmoduleCondition (S.K Z a) fun p => S.ζ p (E p) a := by
   choose z hz using h
   obtain ⟨x, -, hx⟩ := S.overIdentity hz hE a
   exact S.unfoldHEGt (fun α i => (hz α).1 () i) hE hx
 
-theorem combIdentity_2 [DecidableEq σ] (Z : σ → submoduleProjectiveVarieties) (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) (hi : R.MeasureUniformOnCondition_2 Z) :
+theorem combIdentity_2 [DecidableEq σ] (Z : σ → IntVariableSeq) (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) (hi : R.MeasureUniformOnCondition_2 Z) :
     ∃ c : CombAddIdentityMatrixCombData S.X (σ × Fin R.n) (cardEqT σ R.n S.κ), c.comb = S.K Z := by
   obtain ⟨E, hE⟩ := UltrafilterFilterAtTopUniformOnData.zModLePow (locInProof_43 h) hi
   have red := fun a => S.overIdentityUnfoldGt h hE a
@@ -115,7 +115,7 @@ theorem combIdentity_2 [DecidableEq σ] (Z : σ → submoduleProjectiveVarieties
     filter_upwards [S.lamInProof_3, hE.1] with p hz hu using (hz.smul _ t a hu).symm
   · exact tendsto_nhds_unique ((red a).tendstoGtLim (red b)) (IsBigOReflAsymptoticsTheory.tendstoGtMatrix_12 hE.1 a b)
 
-theorem locLamGt (Z : σ → submoduleProjectiveVarieties) (e : τ ↪ σ) (a : σ × Fin R.n → ℝ≥0) (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z)
+theorem locLamGt (Z : σ → IntVariableSeq) (e : τ ↪ σ) (a : σ × Fin R.n → ℝ≥0) (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z)
     (hi : R.MeasureUniformOnCondition_2 Z) (ha : ∀ p, p.1 ∉ Set.range e → a p = 0) :
     S.K Z a = S.K (Z ∘ e) fun p => a (e p.1, p.2) := by
   classical
@@ -124,7 +124,7 @@ theorem locLamGt (Z : σ → submoduleProjectiveVarieties) (e : τ ↪ σ) (a : 
     ((S.overIdentityUnfoldGt (fun β => h (e β)) (hE.comp e) _).congr (isLittleOZeroMono ?_))
   filter_upwards [S.lamInProof_3, hE.1] with p hz hu using (hz.sub _ e a hu ha).symm
 
-theorem impSmulGt (Z : σ → submoduleProjectiveVarieties) (g : RenamingSeq) (a) (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) :
+theorem impSmulGt (Z : σ → IntVariableSeq) (g : RenamingSeq) (a) (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) :
     g • S.K Z a = S.K (fun α => g • Z α) a := by
   classical
   have l := locInProof_43 h
@@ -139,7 +139,7 @@ theorem impSmulGt (Z : σ → submoduleProjectiveVarieties) (g : RenamingSeq) (a
       hi (h'.monoValueNonneg_2 (fun α i => (l α i).locInProof (g i)) l (UltrafilterFilterAtTopUniformOnData.zeroGtCongrGt l g))
     rw [S.aEqZero_7 hi, S.aEqZero_7 hi', S.valueEqZero_4]
 
-theorem impLocEq (Z Z' : σ → submoduleProjectiveVarieties) (a) (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) (l : ∀ α i, Loc (Z' α i))
+theorem impLocEq (Z Z' : σ → IntVariableSeq) (a) (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) (l : ∀ α i, Loc (Z' α i))
     (e : ∀ α, R.RealCondition_2 (Z α) (Z' α)) : S.K Z a = S.K Z' a := by
   classical
   by_cases hi : R.MeasureUniformOnCondition_2 Z
@@ -149,7 +149,7 @@ theorem impLocEq (Z Z' : σ → submoduleProjectiveVarieties) (a) (h : ∀ α, �
       (UltrafilterFilterAtTopUniformOnData.monoValueNonneg_3 l (locInProof_43 h) fun α => (e α).symm))
     rw [S.aEqZero_7 hi, S.aEqZero_7 hi']
 
-theorem updateIdentity_2 [DecidableEq σ] (Z : σ → submoduleProjectiveVarieties) (α γ : σ) (β χ : uniformOnInProof) (a) (hNeInProof : α ≠ γ)
+theorem updateIdentity_2 [DecidableEq σ] (Z : σ → IntVariableSeq) (α γ : σ) (β χ : IntSeq) (a) (hNeInProof : α ≠ γ)
     (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) (hi : R.MeasureUniformOnCondition_2 Z) (hβ : R.FilterExpCondition_2 β) (bothInProof_3 : R.FilterExpCondition_2 χ)
     (h0 : ∀ᶠ i in (R.U : Filter ℕ), β i ≠ 0) (hs : ∃ z, R.MeasureUniformOnCondition (β • Z α + χ • Z γ) z)
     (hl : ∀ l, subMembership (fun j => a (α, j)) l ≤ subMembership (fun j => a (γ, j)) l) :
@@ -167,8 +167,8 @@ theorem updateIdentity_2 [DecidableEq σ] (Z : σ → submoduleProjectiveVarieti
   · filter_upwards [S.lamInProof_3, hE.1, IndexOfDiscreteTheory.filterPrimesIsUnit hβ h0] with p hz hu hb
     exact (hz.mvPolynomialDvdAeval _ a α γ _ _ hNeInProof hb hu hl).symm
 
-theorem mulBoundInProof_50 (Z : submoduleProjectiveVarieties) (z) (a : Fin R.n → ℝ≥0) (h : R.MeasureUniformOnCondition Z z) :
-    S.D (S.K (fun _ : Unit => Z) fun p => a p.2) ≤ eNNRealLeMetric R.n S.κ a * R.logHeightLeFinrank_2 z := by
+theorem mulBoundInProof_50 (Z : IntVariableSeq) (z) (a : Fin R.n → ℝ≥0) (h : R.MeasureUniformOnCondition Z z) :
+    S.D (S.K (fun _ : Unit => Z) fun p => a p.2) ≤ eNNRealLeMetric R.n S.κ a * R.scaledUltralimit z := by
   obtain ⟨E, hE⟩ := UltrafilterFilterAtTopUniformOnData.zModLePow h.1 (UltrafilterFilterAtTopUniformOnData.LocMeasureCondition_2.cardCompTendsto h)
   obtain ⟨x, hD, hx⟩ := S.overIdentity (z := fun _ => z) (fun _ => h) hE fun p => a p.2
   rw [(S.overIdentityUnfoldGt (fun _ => ⟨z, h⟩) hE _).unique hx]

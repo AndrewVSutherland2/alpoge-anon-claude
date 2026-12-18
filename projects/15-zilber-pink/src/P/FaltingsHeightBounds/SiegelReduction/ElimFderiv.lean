@@ -299,7 +299,7 @@ lemma fderivEqExp_2 {M : ℕ} (hM : 0 < M) {τ : Matrix (Fin g) (Fin g) ℂ}
       (by positivity)).comp_injective (injectiveGt_25 hM c.1)
   have hHsumIdentity := hSummableGtExp.mul_left (2 * Real.pi)
   have hz : z ∈ Metric.ball z 1 := Metric.mem_ball_self one_pos
-  have rEqZero : Summable fun n => expInProof_22 τ (U n) (z + s) :=
+  have argumentInProof_438 : Summable fun n => expInProof_22 τ (U n) (z + s) :=
     Summable.of_norm_bounded hSummableGtExp fun n =>
       expBound_224 hq (by linarith) (U n) (z + s) (hball z hz)
   have hθ : (fun w => expInProof_2 M τ w c) = fun w => ∑' n, expInProof_22 τ (U n) (w + s) := by
@@ -307,7 +307,7 @@ lemma fderivEqExp_2 {M : ℕ} (hM : 0 < M) {τ : Matrix (Fin g) (Fin g) ℂ}
     exact expIdentity_290 hM τ w c
   have hD := hasFDerivAt_tsum_of_isPreconnected hHsumIdentity Metric.isOpen_ball
     (convex_ball z 1).isPreconnected (fun n x _ => hasFDerivAtGtExp_3 τ (U n) s x)
-    (fun n x hx => expBound_200 hq (U n) (x + s) (hball x hx)) hz rEqZero hz
+    (fun n x hx => expBound_200 hq (U n) (x + s) (hball x hx)) hz argumentInProof_438 hz
   rw [← hθ] at hD
   have hSLeMul_2 : Summable fun n =>
       expInProof_22 τ (U n) (z + s) • ((2 * Real.pi * I) • continuousLinearMapProj_8 (U n)) :=
@@ -332,7 +332,7 @@ lemma fderivEqExp_2 {M : ℕ} (hM : 0 < M) {τ : Matrix (Fin g) (Fin g) ℂ}
   rw [expIdentity_290 hM τ z c]
   simp_rw [hderiv, ← tsum_mul_left]
   rw [← Summable.tsum_finsetSum fun j _ => (hSumMemUniv j).mul_left _,
-    ← Summable.tsum_add (rEqZero.mul_left _) (summable_sum fun j _ => (hSumMemUniv j).mul_left _)]
+    ← Summable.tsum_add (argumentInProof_438.mul_left _) (summable_sum fun j _ => (hSumMemUniv j).mul_left _)]
   refine tsum_congr fun n => ?_
   simp only [hU, hs]
   rw [expInProof_84, mul_assoc (arithmeticAbelianHeights_222 _ _), ← expIdentity_251 hM, arithmeticAbelianHeights_222,
@@ -379,7 +379,7 @@ lemma fderivDistinct {M : ℕ} {τ : Matrix (Fin g) (Fin g) ℂ}
     ∃ l : Option (Fin g) → ℂ, l ≠ 0 ∧ ∀ c : CharZeroDerivationRankGermData g M,
       l none * expInProof_2 M τ z c +
         ∑ j, l (some j) * fderiv ℂ (fun w => expInProof_2 M τ w c) z (Pi.single j 1) = 0 := by
-  obtain ⟨f, rEqZero, hle⟩ :=
+  obtain ⟨f, argumentInProof_438, hle⟩ :=
     Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 (submoduleNeTop h))
   have hsingle : ∀ t : Option (Fin g),
       (fun j => if t = j then (1 : ℂ) else 0) = Pi.single t 1 := by
@@ -390,7 +390,7 @@ lemma fderivDistinct {M : ℕ} {τ : Matrix (Fin g) (Fin g) ℂ}
     intro x
     rw [LinearMap.pi_apply_eq_sum_univ f x]
     simp [hsingle]
-  refine ⟨fun t => f (Pi.single t 1), fun hl => rEqZero ?_, fun c => ?_⟩
+  refine ⟨fun t => f (Pi.single t 1), fun hl => argumentInProof_438 ?_, fun c => ?_⟩
   · refine LinearMap.ext fun x => ?_
     rw [hf x]
     simp [fun t => congrFun hl t]

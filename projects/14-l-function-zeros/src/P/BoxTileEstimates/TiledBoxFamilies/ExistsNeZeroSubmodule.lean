@@ -79,7 +79,7 @@ theorem existsNeZeroSubmodule_4 (hS : NeZeroMeasurableConditionCondition) (c₁ 
       _ = Fintype.card σ * (sc.T / 100) := by simp
       _ ≤ sc.T * (sc.T / 100) := by gcongr
       _ ≤ sc.T ^ 2 := by nlinarith
-  have rEqZero : 0 ≤ radius F := valueNonneg F
+  have argumentInProof_438 : 0 ≤ radius F := valueNonneg F
   have hAlgebraMapEqAeval_2 : radius F ≤ sc.T := by nlinarith
   have transvectionInProof_6 : ∀ α, rangeIoi sc.n (st α) (st α) ≤ 5 * sc.T := by
     intro α
@@ -119,7 +119,7 @@ theorem existsNeZeroSubmodule_4 (hS : NeZeroMeasurableConditionCondition) (c₁ 
   have hip : |conePairing h F| ≤ radius F * o := by
     have h1 := matrixLeDist_2 F (h ⊞₂ F) (cc ⊞₂ F)
     rw [hMatrixIdentity_188, hEvalIdentityEqIsLt] at h1
-    have h2 : radius F * dist (h ⊞₂ F) (cc ⊞₂ F) ≤ radius F * o := mul_le_mul_of_nonneg_left hd rEqZero
+    have h2 : radius F * dist (h ⊞₂ F) (cc ⊞₂ F) ≤ radius F * o := mul_le_mul_of_nonneg_left hd argumentInProof_438
     simp only [add_sub_cancel_left] at h1
     exact h1.trans h2
   have hab : |radius (h ⊞₂ F) - radius (cc ⊞₂ F)| ≤ o :=

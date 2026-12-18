@@ -81,13 +81,13 @@ theorem wordsField_3 : GenusConditionCondition_20 := by
   have hWordsIdentity := hB.words' F P.C
   have hgen : AlgebraMapRangeCondition F P.C.field P.C.genus := hWordsIdentity.2.2.1
   have ht : ∃ t, (j t).order = 1 := hj.1
-  have hConstantCoeffEqZero : (φ : P.C.field) ≠ 0 := by
+  have argumentInProof_407 : (φ : P.C.field) ≠ 0 := by
     intro h; rw [h, map_zero, HahnSeries.order_zero] at hordImpl; exact lt_irrefl _ hordImpl
   obtain ⟨n, hn⟩ : ∃ n : ℕ, (j φ).order = -(n : ℤ) := ⟨(-(j φ).order).toNat, by omega⟩
   obtain ⟨htrImpl, -, hFieldGenus⟩ := numInProof_5 F P.C.field P.C.genus j hgen ht φ n hoff hn (by omega)
-  obtain ⟨G⟩ := hB.dimensionInProof_9 (↥O) P.C.field φ hConstantCoeffEqZero
+  obtain ⟨G⟩ := hB.dimensionInProof_9 (↥O) P.C.field φ argumentInProof_407
   have mulIdentity_8 := derivationInProof_134 F P.C.field P.C.genus w O j hO hgen ht V φ edgeInProof_6
-  obtain ⟨hpr, hsmImpl⟩ := hB.dimensionInProof_10 (↥O) P.C.field φ G hConstantCoeffEqZero
+  obtain ⟨hpr, hsmImpl⟩ := hB.dimensionInProof_10 (↥O) P.C.field φ G argumentInProof_407
   have hProperIdentity := hpr fun ψ h => (mulIdentity_8 ψ h).2
   have smoothModel := hsmImpl fun ψ h => (mulIdentity_8 ψ h).1
   obtain ⟨i, hpb, hgi⟩ := hGLeMul F P.C O φ G htrImpl
@@ -129,12 +129,12 @@ theorem wordsField_3 : GenusConditionCondition_20 := by
     intro b hb
     have h0 : (j (φ : P.C.field)⁻¹).coeff 0 = 0 := by
       apply HahnSeries.coeff_eq_zero_of_lt_order
-      rw [orderIdentity_9 j hConstantCoeffEqZero]
+      rw [orderIdentity_9 j argumentInProof_407]
       omega
     apply Subtype.ext
     rw [(hs b).2, hb, h0]
     rfl
-  obtain ⟨Z, z, hz, hzt, hZImpl⟩ := hGE O P.C.field φ G J s hConstantCoeffEqZero hfin het hs0
+  obtain ⟨Z, z, hz, hzt, hZImpl⟩ := hGE O P.C.field φ G J s argumentInProof_407 hfin het hs0
   refine ⟨G.X, Z, G.t, i, z, smoothModel, hProperIdentity, hpb, hz, hzt, ?_⟩
   set K := P.C.field with hLogIdentity_4
   have hx : ∀ f, f ∈ (e P.x.valuationLtOne_4).1 ↔ 0 ≤ (j f).order := fun f =>
@@ -232,12 +232,12 @@ theorem wordsField_3 : GenusConditionCondition_20 := by
       by_contra hNeInProof
       have hb : (φ : K)⁻¹ ∈ existsCharZeroIsAlgClosed_2 O (φ : K)⁻¹ := qMemIdealDep _
       have h1 := (hpW ⟨_, hb⟩).mp (hspImpl (hs0 ⟨_, hb⟩ rfl))
-      rw [valuationIffMaximalIdeal _ (inv_ne_zero hConstantCoeffEqZero), inv_inv] at h1
+      rw [valuationIffMaximalIdeal _ (inv_ne_zero argumentInProof_407), inv_inv] at h1
       exact h1 (hContDiffAtIdentity_3 y hNeInProof)
   · rintro (rfl | hy)
     · right
       have hinv : (φ : K)⁻¹ ∈ (e P.x.valuationLtOne_4).1 := by
-        rw [hx, orderIdentity_9 j hConstantCoeffEqZero]; omega
+        rw [hx, orderIdentity_9 j argumentInProof_407]; omega
       obtain ⟨p, hp⟩ := asIdealIffValuation_2 _ _ (fun f hf => subfieldBound_3 _ (hAlgebraMapIffValuation_2 _) hinv hf)
       refine ⟨p, ?_, (hgp.2 p).mpr ⟨hinv, hp⟩⟩
       intro b hb

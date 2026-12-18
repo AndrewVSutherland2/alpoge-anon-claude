@@ -26,7 +26,7 @@ private lemma powBoundInProof_1479 {p D d : ℕ} {h : ℝ} (hp : 1 ≤ p) (hd : 
     norm_num
   have logInProof_150 : Real.log q ≤ q - 1 := Real.log_le_sub_one_of_pos (by linarith)
   have hLogNonneg : 0 ≤ Real.log p := Real.log_nonneg hp1
-  have differentiableOnEqExp : 1 + Real.log p ≤ 60 * q := by linarith
+  have argumentInProof_397 : 1 + Real.log p ≤ 60 * q := by linarith
   have hD' : (D : ℝ) ≤ 4320 * d := by exact_mod_cast hD
   have hD0 : (0 : ℝ) ≤ D := Nat.cast_nonneg _
   have hdx : (d : ℝ) * (h + 1) ≤ x ^ 2 := by nlinarith
@@ -45,7 +45,7 @@ private lemma powBoundInProof_1479 {p D d : ℕ} {h : ℝ} (hp : 1 ≤ p) (hd : 
       mul_le_mul_of_nonneg_right (by linarith) hint
     have h2 : (d : ℝ) * (h + Real.log p + 1) ≤ x ^ 2 * (1 + Real.log p) := by nlinarith
     have h3 : x ^ 2 * (1 + Real.log p) ≤ x ^ 2 * (60 * q) :=
-      mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+      mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
     nlinarith
   set B : ℝ := 10 ^ 10 * x ^ 2 with hB
   have hB0 : 0 ≤ B := by positivity

@@ -189,7 +189,7 @@ theorem factorialInProof_172 (cn : BasisAevalIdentityCondition) (ch : MonodromyF
   classical
   obtain ⟨c, -⟩ := ch D
   have M3Impl := (dvd_mul_right 3 _).trans natDegreeBound
-  obtain ⟨-, -, -, finsuppStrictBound, wd⟩ := E.pos
+  obtain ⟨-, -, -, argumentInProof_399, wd⟩ := E.pos
   obtain ⟨_, θ, 𝒯, b⟩ := boundedDegreePolynomial D M M0 M3Impl
   obtain ⟨K, G⟩ := existsSubMembership b
   have I := fun i j => subsemiringDep_7 ((h i).2 j).2.1.2.1.isUnit ((h i).2 j).1.1 ((h i).2 j).1.2
@@ -211,7 +211,7 @@ theorem factorialInProof_172 (cn : BasisAevalIdentityCondition) (ch : MonodromyF
       e (Δ * M ^ D.n ^ 2 * ((w + w) * w + 1) ^ D.minpolyIdentity ⊤ D.y₀ ^ 2) := fun i e => by
     obtain ⟨T, u, v⟩ := existsSubMembership_3 (I i) (l i) cn c E M3Impl
     rw [← v, ← t2]
-    refine elimInProof_5 _ _ _ θ 𝒯 _ K G _ T _ w _ e t1 (fun k f a => by_contra fun n => ?_) u (by omega) finsuppStrictBound fun y n => ?_
+    refine elimInProof_5 _ _ _ θ 𝒯 _ K G _ T _ w _ e t1 (fun k f a => by_contra fun n => ?_) u (by omega) argumentInProof_399 fun y n => ?_
     · refine (E.dim M k _ f M0 a (Fintype.linearIndependent_iff.2 fun t e => congrFun (by_contra fun t0 => n ⟨t, t0, fun y m =>
         (Finset.sum_apply (⟨y, m⟩ : D.X) Finset.univ fun i => t i • fun y : D.X => f i y).symm.trans (congrFun e _)⟩))).not_gt ?_
       rw [t2, de]

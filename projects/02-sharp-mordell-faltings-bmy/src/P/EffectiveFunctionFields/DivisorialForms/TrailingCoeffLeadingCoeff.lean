@@ -97,12 +97,12 @@ theorem xMemO_19 {n : ℕ} {O : ValuationSubring K} {τ : Fin n → K} (hO : Ari
     (hl : O.valuation (aeval τ Q.leadingCoeff) = 1) : x ∈ O := by
   have hA : ∀ q : MvPolynomial (Fin n) ℤ, aeval τ q ∈ O :=
     fun q => aevalMemAdjoin (subalgebraInProof_179 O hO.1) τ (fun i => hO.2 i) q
-  have hAlgebraMapNeZero : (aeval τ).toRingHom Q.leadingCoeff ≠ 0 := by
+  have argumentInProof_405 : (aeval τ).toRingHom Q.leadingCoeff ≠ 0 := by
     intro h0; change aeval τ Q.leadingCoeff = 0 at h0
     rw [h0, map_zero] at hl; exact zero_ne_one hl
   refine oMembership_5 (Q.map (aeval τ).toRingHom) (fun k => ?_) ?_ (by rwa [Polynomial.eval_map])
   · rw [Polynomial.coeff_map]; exact hA _
-  · rw [Polynomial.leadingCoeff_map_of_leadingCoeff_ne_zero _ hAlgebraMapNeZero]; exact hl
+  · rw [Polynomial.leadingCoeff_map_of_leadingCoeff_ne_zero _ argumentInProof_405]; exact hl
 
 theorem oMembership_49 {n : ℕ} {O : ValuationSubring K} {τ : Fin n → K} (hO : ArithmeticCondition_2 O τ)
     (Q : Polynomial (MvPolynomial (Fin n) ℤ)) {x : K} (hx0 : x ≠ 0)
@@ -204,9 +204,9 @@ theorem liftCondition_180 : LiftCondition_204 := by
     intro a b
     have h1 := phiInProof_4 E g (X.y b) (X.y a) (hy.2 b) (hy.2 a)
     have h2 := phiInProof_4 E (G g) (X.y a) (-X.y b) (liftCondition_180.algOfSize
-      (hG.bLePow 1 g) (hy.2 a)) h1.2.2.1
+      (hG.le_iterate 1 g) (hy.2 a)) h1.2.2.1
     rw [sub_eq_add_neg]
-    exact liftCondition_180.algOfSize (hG.powLeSize (i := 2) (by norm_num) le_rfl) h2.1
+    exact liftCondition_180.algOfSize (hG.iterate_mono (i := 2) (by norm_num) le_rfl) h2.1
   set c := subalgebraMetric X.τ θ W.derivative with hCEqAdd
   set P : MvPolynomial (Option (Fin X.n)) ℤ :=
     (optionEquivLeft ℤ (Fin X.n)).symm (Polynomial.derivative W) with hPdef
@@ -214,9 +214,9 @@ theorem liftCondition_180 : LiftCondition_204 := by
     rw [liftCondition_180.aevalEqPolynomial_6, hPdef, AlgEquiv.apply_symm_apply]; rfl
   have hPowEqLeTrans_52 : 2 ≤ G^[1] g := le_trans (by omega) (hG.addBound_4 g)
   have h4 : 2 * (2 * G g) + 1 ≤ G^[4] g := by
-    have a1 : 2 * G g ≤ G^[2] g := hG.mulLeMax hPowEqLeTrans_52 le_rfl
-    have a2 : 2 * (2 * G g) ≤ G^[3] g := hG.mulLeMax (hG.up hPowEqLeTrans_52 (by norm_num)) a1
-    exact hG.add_memInProof a2 (hG.up (le_trans (by norm_num) hPowEqLeTrans_52) (by norm_num))
+    have a1 : 2 * G g ≤ G^[2] g := hG.mul_le_iterate_succ hPowEqLeTrans_52 le_rfl
+    have a2 : 2 * (2 * G g) ≤ G^[3] g := hG.mul_le_iterate_succ (hG.up hPowEqLeTrans_52 (by norm_num)) a1
+    exact hG.add_le_iterate_succ a2 (hG.up (le_trans (by norm_num) hPowEqLeTrans_52) (by norm_num))
   have hPb : Bounded (G^[4] g) P :=
     (boundedDegree_2 (Option (Fin X.n)) (Option (Fin X.n)) _ _ P P).1 h4
       (liftCondition_180.boundedDegreeOptionEquivLeft_6 hsizeInProof_2)
@@ -224,9 +224,9 @@ theorem liftCondition_180 : LiftCondition_204 := by
     intro l
     cases l with
     | none =>
-      exact liftCondition_180.algOfSize (hG.powLeSize (i := 1) (by norm_num) le_rfl) hθ
+      exact liftCondition_180.algOfSize (hG.iterate_mono (i := 1) (by norm_num) le_rfl) hθ
     | some i =>
-      exact liftCondition_180.algOfSize (hG.powLeSize (i := 2) (by norm_num) le_rfl)
+      exact liftCondition_180.algOfSize (hG.iterate_mono (i := 2) (by norm_num) le_rfl)
         ((phiInProof_4 E (G g) θ θ hθ hθ).2.2.2.2.1 i)
   have hcs : AlgOfSize (G^[5] g) X.τ c := by
     have h1 : Bounded (G^[4] g) (1 : MvPolynomial (Option (Fin X.n)) ℤ) := by
@@ -254,12 +254,12 @@ theorem liftCondition_180 : LiftCondition_204 := by
       (fun o => (Q o).leadingCoeff * (Q o).trailingCoeff) hf).2
     refine (boundedDegree_2 (Fin X.n) (Fin X.n) _ _ _ (0 : MvPolynomial (Fin X.n) ℤ)).1 ?_ hp
     simp only [Finset.card_univ, Fintype.card_option, Fintype.card_prod, Fintype.card_fin]
-    have pointSubmoduleLePow : d + 2 ≤ G^[5] g := hy.1.trans (hG.bLePow 5 g)
-    have phiInProof : (d + 2) * (d + 2) ≤ G^[6] g := hG.mulLeMax pointSubmoduleLePow pointSubmoduleLePow
+    have pointSubmoduleLePow : d + 2 ≤ G^[5] g := hy.1.trans (hG.le_iterate 5 g)
+    have phiInProof : (d + 2) * (d + 2) ≤ G^[6] g := hG.mul_le_iterate_succ pointSubmoduleLePow pointSubmoduleLePow
     have phiInProof_2 : (d + 2) * (d + 2) + 1 ≤ G^[7] g :=
-      hG.add_memInProof phiInProof (hG.up (le_trans (by norm_num) hPowEqLeTrans_52) (by norm_num))
-    have dvdRflMk : G^[5] g + G^[5] g ≤ G^[7] g := hG.up (hG.add_memInProof le_rfl le_rfl) (by norm_num)
-    exact hL.le (hG.mulLeMax phiInProof_2 dvdRflMk) (by norm_num)
+      hG.add_le_iterate_succ phiInProof (hG.up (le_trans (by norm_num) hPowEqLeTrans_52) (by norm_num))
+    have dvdRflMk : G^[5] g + G^[5] g ≤ G^[7] g := hG.up (hG.add_le_iterate_succ le_rfl le_rfl) (by norm_num)
+    exact hL.le (hG.mul_le_iterate_succ phiInProof_2 dvdRflMk) (by norm_num)
   intro O hO hH
   have hA : ∀ q : MvPolynomial (Fin X.n) ℤ, aeval X.τ q ∈ O :=
     fun q => liftCondition_180.aevalMemAdjoin (liftCondition_180.subalgebraInProof_179 O hO.1) X.τ (fun i => hO.2 i) q

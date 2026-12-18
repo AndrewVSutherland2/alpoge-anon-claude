@@ -60,8 +60,8 @@ theorem polynomialIdentity_2 [Fintype ι] (fb : CharZeroAlgebraicClosureConditio
   obtain ⟨fa, R, _, _, x, g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := pxImpl
   obtain ⟨pt, -, -, up⟩ := o.effectiveInProof N D E R (Fin q) _ x fa.1 g1
   obtain ⟨⟨R', _, _, j, valuationEqMatrix⟩, up⟩ := up (AlgebraicClosure E) (algebraMap E _)
-  obtain ⟨p, m, τ, π, ind, hAlgebraMapNeZero_2, differentiableOnGtEval, fr⟩ := fb N n D E R R' (Fin q) _ y _ x j top fa pt g2 continuousLinearMapInProof subgroupInProof_2 valuationEqMatrix
-  refine .inr ⟨p, τ, lo E _ s p y ψ τ top (evalEqSuccAbove E _ s p m y ψ τ π top ind hAlgebraMapNeZero_2 fun O v => ?_), fun u₀ w hw => ?_⟩
+  obtain ⟨p, m, τ, π, ind, argumentInProof_406, differentiableOnGtEval, fr⟩ := fb N n D E R R' (Fin q) _ y _ x j top fa pt g2 continuousLinearMapInProof subgroupInProof_2 valuationEqMatrix
+  refine .inr ⟨p, τ, lo E _ s p y ψ τ top (evalEqSuccAbove E _ s p m y ψ τ π top ind argumentInProof_406 fun O v => ?_), fun u₀ w hw => ?_⟩
   · have t : ((∀ i, y i ∈ O) ∧ SubtypeCondition (N - (n + 1)) O (ringHomBound U y)) ↔
         (∀ i, y i ∈ O) ∧ ∃ l, O.valuation (aeval y (ψ l)) = 1 :=
       ⟨fun h => (ha O).2 h.2, fun h => ⟨h.1, (ha O).1 h⟩⟩

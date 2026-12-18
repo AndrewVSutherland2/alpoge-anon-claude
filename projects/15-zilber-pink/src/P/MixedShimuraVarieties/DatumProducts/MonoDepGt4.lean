@@ -8,7 +8,7 @@ namespace MixedShimura.T
 open Matrix PureShimura PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition SubmoduleFinAttributeCandData
 open SiegelModularVarieties (Pt IdealIndRenameBindData)
 open SiegelModularVarieties.F (ClosedImpl isHomogeneousIdentity AlgebraicNumbersImpl)
-open OptimalSubvarieties (boundedDegreeMembership detEqUniv co detNeAlgebraMap)
+open OptimalSubvarieties (boundedDegreeMembership upperLeftSiegelDomain co detNeAlgebraMap)
 open OptimalSubvarieties.C (invNeZeroSmulSmul)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r M : ℕ}

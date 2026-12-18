@@ -114,7 +114,7 @@ structure DenMinpolyCondition (g n : ℕ) (S₀ : Finset ℕ) (Q : System) (co :
   discr : ∀ (R : Type) [CommRing R] (D : CellData R g n) S, IsUnit (small g : R) → D.IsAdmissibleImpl → D.SubMatrixLowRelEqCases → D.cardLeDistBound = cell S →
     D.IsAlgClosedCondition fun l => aeval (D.evalIdentity_2 ∘ co) (Q.δ S l)
 
-def PrimeCharPCondition_20 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → ∀ (g n : ℕ) (S₀ : Finset ℕ), 0 < g → CardCondition_8 g S₀ →
+def PrimeCharPCondition_20 : Prop := ∀ G G', JumpLift 1 G G' → ∀ (g n : ℕ) (S₀ : Finset ℕ), 0 < g → CardCondition_8 g S₀ →
   ∃ Q co cell, DenMinpolyCondition g n S₀ Q co cell ∧ Q.CardNatAbsCondition (G' (g + n))
 
 def CellCondition (P : System → Prop) : Prop := ∀ g n S₀ Q co cell, 0 < g → DenMinpolyCondition g n S₀ Q co cell → P Q
@@ -139,7 +139,7 @@ def CellSmallCondition : Prop := ∀ (g n r : ℕ) (ε B : ℝ), 0 < g →
 def CellConditionSystemCondition : Prop := CellCondition System.ModelCondition → SystemCharZeroCondition_2 → CellFiniteTypeCondition → IsDomainCharZeroCondition_2 → TopologicalSpaceEvalIdentity →
   CellCondition System.CharZeroIsPointCondition
 
-def ValuationConditionJumpCondition_3 : Prop := ∀ G, ValuationCondition G → SystemCondition G → ∀ s g n : ℕ, 0 < g → g + n ≤ s →
+def ValuationConditionJumpCondition_3 : Prop := ∀ G, IsGrowthFunction G → SystemCondition G → ∀ s g n : ℕ, 0 < g → g + n ≤ s →
   MarkedHeightAt g n s (1 / (s + 1)) (jump (jump G) s)
 
 def CellConditionSystemCondition_3 : Prop := PrimeCharPCondition_20 → CellCondition System.ModelCondition → CellCondition System.SubgroupCoreConditionCondition → CellSmallCondition → ValuationConditionJumpCondition_3

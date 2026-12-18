@@ -239,8 +239,8 @@ theorem hglueHzero_2 : ContainsSpecialLinearMatrixCondition_10 := by
       push Not at H
       exact hNeInProof (funext H)
     exact ⟨φ, by_contra fun h' => hφ (hzeroImpl φ h'), hφ⟩
-  obtain ⟨f, rEqZero, hf⟩ := hRealEqTrue.descendsImpl h hPowEqBy_141 hAlgebraMapDistinct
-  refine ⟨f, rEqZero, fun O b hO a => ?_⟩
+  obtain ⟨f, argumentInProof_438, hf⟩ := hRealEqTrue.descendsImpl h hPowEqBy_141 hAlgebraMapDistinct
+  refine ⟨f, argumentInProof_438, fun O b hO a => ?_⟩
   have hdom := hf (Fin A.N) (fun b' => (A.σ b' ^ c * A.integralIdentity_3 b') ^ m) (y a ^ j * A.σ b ^ (c * m))
     (hGrowth ^ (c * m) * (max C 0 * (A.N : ℝ) ^ m))
     (fun b' => R.pow_mem (hS b').1 _) (R.mul_mem (R.pow_mem (hyR a) _) (R.pow_mem (hσ b) _)) (fun φ hφ => ?_)

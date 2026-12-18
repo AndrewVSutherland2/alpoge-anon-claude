@@ -58,18 +58,18 @@ def UpdateFielCondition : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) 
     ∃ β ∈ HsImpl D j M k, logHeightLeFinrank_2 C v κ f (matrixInProof_3.algebraicIndependentEqZero β y) ^ n ≤ p ^ ((a + 1) * κ * n) * logHeightLeFinrank_2 C v (n * κ) Ψ y
 def PowerSeriesCondition_3 : Prop := MvPolynomialTotalDegreeCondition_11 → MatrixSubMembershipCondition → ValuationSubringIsHomogeneous_4
 
-def SubMatrixRelEqCases (s : submoduleInProof_7) {m : ℕ} {R A : Type} [CommRing R] [CommRing A] (t : Fin m → R) (B : Fin m → MatrixMvPolynomialCondition s.s.N R)
+def HasFundamentalSolution (s : submoduleInProof_7) {m : ℕ} {R A : Type} [CommRing R] [CommRing A] (t : Fin m → R) (B : Fin m → MatrixMvPolynomialCondition s.s.N R)
     (ψ : R →+* PowerSeries A) (Z : MatrixMvPolynomialCondition s.s.N A) : Prop := ∃ Y : FlipCondition s.s.N (PowerSeries A),
   Y.map PowerSeries.constantCoeff = 1 ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ (Y * ex s.H fun i => .X * .C (Z i)) ∧
     Y.map PowerSeries.derivativeFun = ad s.H.L _ (∑ j, (ψ (t j)).derivativeFun • fun c => ψ (B j c)) * Y
 def SubmoduleMatrixCondition_12 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) (s : submoduleInProof_7) K N (g : matrixInProof_3.DomIsDomainIsUnitSubringData C s.s K N) (ψ ψ' : g.R →+* PowerSeries ℂ) Z,
-  (∀ r, (ψ r).constantCoeff = (ψ' r).constantCoeff) → (∀ a, ψ (g.o a) = ψ' (g.o a)) → SubMatrixRelEqCases s g.t g.A ψ Z → SubMatrixRelEqCases s g.t g.A ψ' Z → ψ = ψ'
+  (∀ r, (ψ r).constantCoeff = (ψ' r).constantCoeff) → (∀ a, ψ (g.o a) = ψ' (g.o a)) → HasFundamentalSolution s g.t g.A ψ Z → HasFundamentalSolution s g.t g.A ψ' Z → ψ = ψ'
 def SubmoduleMatrixCondition_11 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) (s : submoduleInProof_7) K N (g : matrixInProof_3.DomIsDomainIsUnitSubringData C s.s K N) x y E Z w, g.subringInProof_3 x y E → addSubgroupInProof s E Z w →
-  ∃ ψ : g.R →+* PowerSeries ℂ, (∀ r, (ψ r).constantCoeff = x r) ∧ (∀ a, ψ (g.o a) = .C (x (g.o a))) ∧ SubMatrixRelEqCases s g.t g.A ψ Z ∧
+  ∃ ψ : g.R →+* PowerSeries ℂ, (∀ r, (ψ r).constantCoeff = x r) ∧ (∀ a, ψ (g.o a) = .C (x (g.o a))) ∧ HasFundamentalSolution s g.t g.A ψ Z ∧
     ∀ j, SubringDerivationMvPowerSeriesData (fun z => SiegelModularVarieties.F.totalDegreeEqAeval (C.θ 3) g.i (w z) j) (ψ (g.f j))
 def PowerSeriesConstantCoeffCondition_3 : Prop := CharZeroCondition_3 fun {p} e _ => ∀ (R : Type) [CommRing R] (a : HasDerivAtCondition e.s.N e.s.m R) (x : R →+* e.w.V) (Z : MatrixMvPolynomialCondition e.s.N e.w.V),
   a.SubringLamCondition p e.H e.μ ⊤ → ad e.H.L _ Z ^ 3 = 0 → ∃ ψ : R →+* PowerSeries e.w.V, PowerSeries.constantCoeff.comp ψ = x ∧
-    (∀ c, (∀ i, a.d i c = 0) → ψ c = .C (x c)) ∧ SubMatrixRelEqCases e.tosubmoduleInProof_7 a.t a.A ψ ((p : e.w.V) • Z) ∧
+    (∀ c, (∀ i, a.d i c = 0) → ψ c = .C (x c)) ∧ HasFundamentalSolution e.tosubmoduleInProof_7 a.t a.A ψ ((p : e.w.V) • Z) ∧
     ∀ ev : PowerSeries e.w.V →ₐ[e.w.V] e.w.V, ∃ Y, PrimrecPrimrecRelCondition e.H a (Ideal.span {(p : e.w.V)}) x (ev.toRingHom.comp ψ) Y ∧
       AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (Y * ex e.H ((ev .X * p) • Z))
 def LocMvPowerSeriesCondition : Prop := ∀ p (e : Loc p) (m : ℕ), (∀ τ : Fin m → e.w.V, (∀ i, e.v.ν (τ i).1 < 1) →

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PartitionPaths.PutCardEquiv
+public import P.Framework.GaussianModelRealization.PartitionPaths.IsBalancedMap
 
 @[expose] public section
 
@@ -11,13 +11,13 @@ namespace ArithmeticProofFramework.FlatRealization.EqOfMulEqMulRightCardSubtypeT
 variable {K A B : Type*} [Fintype K] [DecidableEq K] [Fintype A] [DecidableEq A] [DecidableEq B]
   {k m : ℕ}
 
-instance : DecidablePred (AbelianVarietyMatrixPointsIntCast k : (K → A) → Prop) := fun _ => Fintype.decidableForallFintype
+instance : DecidablePred (IsBalancedMap k : (K → A) → Prop) := fun _ => Fintype.decidableForallFintype
 
 def balancedMaps (K A : Type*) [Fintype K] [DecidableEq K] [Fintype A] [DecidableEq A] (k : ℕ) :
     Finset (K → A) :=
-  {ω | AbelianVarietyMatrixPointsIntCast k ω}
+  {ω | IsBalancedMap k ω}
 
-theorem iffStirling {ω : K → A} : ω ∈ balancedMaps K A k ↔ AbelianVarietyMatrixPointsIntCast k ω := by
+theorem mem_balancedMaps {ω : K → A} : ω ∈ balancedMaps K A k ↔ IsBalancedMap k ω := by
   simp [balancedMaps]
 
 theorem logBound_38 (hm : m ≠ 0) : Real.log m ! ≤ m * Real.log m - m + (1 + Real.log m) := by
@@ -40,8 +40,8 @@ theorem cardBound_178 (hk : Fintype.card K = m * Fintype.card A) :
     exact Nat.eq_of_mul_eq_mul_right (Fintype.card_pos_iff.2 ⟨a⟩) (hk ▸ hω a)
   rw [← Fintype.card_perm, ← card_univ]
   refine card_le_mul_card_image_of_maps_to (f := fun g i => ω (g i))
-    (fun g _ => iffStirling.2 (hω.putGt g)) _ fun ω' hScIdentity_4 => le_of_eq ?_
-  obtain ⟨σ, hσ⟩ := hω.atTopIdentity_2 (iffStirling.1 hScIdentity_4)
+    (fun g _ => mem_balancedMaps.2 (hω.putGt g)) _ fun ω' hScIdentity_4 => le_of_eq ?_
+  obtain ⟨σ, hσ⟩ := hω.atTopIdentity_2 (mem_balancedMaps.1 hScIdentity_4)
   rw [← Fintype.card_subtype, ← (by simp [DomMulAct.stabilizer_card ω, hSLeUniv] :
     Fintype.card {g : Equiv.Perm K // ω ∘ g = ω} = m ! ^ Fintype.card A)]
   refine Fintype.card_congr ((Equiv.mulRight σ⁻¹).subtypeEquiv fun g => ?_)
@@ -53,7 +53,7 @@ theorem cardLeLog_2 [Nonempty A] (hm : m ≠ 0) (hk : Fintype.card K = m * Finty
       Real.log #(balancedMaps K A (Fintype.card K)) := by
   have hA : (0 : ℝ) < Fintype.card A := by exact_mod_cast Fintype.card_pos
   have hW : (0 : ℝ) < #(balancedMaps K A (Fintype.card K)) :=
-    Nat.cast_pos.2 (card_pos.2 ⟨_, iffStirling.2 (existsCard hk).choose_spec⟩)
+    Nat.cast_pos.2 (card_pos.2 ⟨_, mem_balancedMaps.2 (existsCard hk).choose_spec⟩)
   have h1 := Real.log_le_log (by positivity) (Nat.cast_le (α := ℝ).2 (cardBound_178 hk))
   push_cast at h1
   rw [Real.log_mul (by positivity) hW.ne', Real.log_pow] at h1
@@ -67,40 +67,40 @@ theorem cardLeLog_2 [Nonempty A] (hm : m ≠ 0) (hk : Fintype.card K = m * Finty
   rw [hValueEqZero_15]
   linarith
 
-theorem prodIdentity_60 (c : A → B) {ω ω' : K → A} (h : AbelianVarietyMatrixPointsIntCast k ω) (h' : AbelianVarietyMatrixPointsIntCast k ω') :
+theorem prodIdentity_60 (c : A → B) {ω ω' : K → A} (h : IsBalancedMap k ω) (h' : IsBalancedMap k ω') :
     #{η : K → A | c ∘ η = c ∘ ω'} = ∏ i, #{b | c b = c (ω i)} := by
   obtain ⟨σ, hσ⟩ := h.atTopIdentity_2 h'
   rw [show ({η : K → A | c ∘ η = c ∘ ω'} : Finset _) =
     Fintype.piFinset fun i => {b | c b = c (ω' i)} by ext; simp [funext_iff], Fintype.card_piFinset]
   simp_rw [← hσ]; exact Equiv.prod_comp σ fun i => #{b | c b = c (ω i)}
 
-theorem cardBound_89 (c : A → B) {ω : K → A} (h : AbelianVarietyMatrixPointsIntCast k ω) :
+theorem cardBound_89 (c : A → B) {ω : K → A} (h : IsBalancedMap k ω) :
     #(balancedMaps K A k) ≤ (∏ i, #{b | c b = c (ω i)}) * #((balancedMaps K A k).image (c ∘ ·)) := by
   refine card_le_mul_card_image _ _ fun l hl => ?_
   obtain ⟨ω', hScIdentity_4, rfl⟩ := mem_image.1 hl
   exact (card_le_card (filter_subset_filter _ (subset_univ _))).trans_eq
-    (prodIdentity_60 c h (iffStirling.1 hScIdentity_4))
+    (prodIdentity_60 c h (mem_balancedMaps.1 hScIdentity_4))
 
-theorem imageLeCard (c : A → B) {ω : K → A} (h : AbelianVarietyMatrixPointsIntCast k ω) :
+theorem imageLeCard (c : A → B) {ω : K → A} (h : IsBalancedMap k ω) :
     (∏ i, #{b | c b = c (ω i)}) * #((balancedMaps K A k).image (c ∘ ·)) ≤
       Fintype.card A ^ Fintype.card K := by
   calc _ = ∑ l ∈ (balancedMaps K A k).image (c ∘ ·), #{η : K → A | c ∘ η = l} := by
         rw [mul_comm, ← smul_eq_mul, ← sum_const]
         refine sum_congr rfl fun l hl => ?_
         obtain ⟨ω', hScIdentity_4, rfl⟩ := mem_image.1 hl
-        exact (prodIdentity_60 c h (iffStirling.1 hScIdentity_4)).symm
+        exact (prodIdentity_60 c h (mem_balancedMaps.1 hScIdentity_4)).symm
     _ ≤ ∑ l ∈ univ.image (c ∘ ·), #{η ∈ univ | c ∘ η = l} :=
         sum_le_sum_of_subset (image_subset_image (subset_univ _))
     _ = Fintype.card A ^ Fintype.card K := by
         rw [← card_eq_sum_card_image, card_univ, Fintype.card_fun]
 
 omit [DecidableEq K] in
-theorem logIdentity_107 [Nonempty A] (c : A → B) {ω : K → A} (h : AbelianVarietyMatrixPointsIntCast k ω) :
+theorem logIdentity_107 [Nonempty A] (c : A → B) {ω : K → A} (h : IsBalancedMap k ω) :
     Real.log (∏ i, #{b | c b = c (ω i)} : ℕ) =
       k * (Real.log (Fintype.card A) - 𝔼 a, -Real.log (dens {b | c b = c a} : ℝ)) := by
   have hA : (0 : ℝ) < Fintype.card A := by exact_mod_cast Fintype.card_pos
   have hpos (a : A) : (0 : ℝ) < #{b | c b = c a} := by exact_mod_cast card_pos.2 ⟨a, by simp⟩
-  have hs := h.sumEqMatrix fun a => Real.log (#{b | c b = c a} : ℝ)
+  have hs := h.sum_comp_mul_card fun a => Real.log (#{b | c b = c a} : ℝ)
   rw [Nat.cast_prod, Real.log_prod fun i _ => (hpos _).ne']
   have hl (a : A) : Real.log ((#{b | c b = c a} : ℝ) / Fintype.card A) =
       Real.log #{b | c b = c a} - Real.log (Fintype.card A) := Real.log_div (hpos a).ne' hA.ne'
@@ -117,12 +117,12 @@ theorem logCard_11 [Nonempty A] (hm : m ≠ 0) (hk : Fintype.card K = m * Fintyp
   obtain ⟨ω, hω⟩ := existsCard hk
   have hW := cardBound_89 c hω
   have hS := imageLeCard c hω
-  have hn : (balancedMaps K A (Fintype.card K)).Nonempty := ⟨ω, iffStirling.2 hω⟩
+  have hn : (balancedMaps K A (Fintype.card K)).Nonempty := ⟨ω, mem_balancedMaps.2 hω⟩
   have hs0 := (hn.image (c ∘ ·)).card_pos
-  have rEqZero := Nat.pos_of_mul_pos_right (hn.card_pos.trans_le hW)
+  have argumentInProof_438 := Nat.pos_of_mul_pos_right (hn.card_pos.trans_le hW)
   have h1 := Real.log_le_log (by positivity) (Nat.cast_le (α := ℝ).2 hW)
-  have h2 := Real.log_le_log (Nat.cast_pos.2 (Nat.mul_pos rEqZero hs0)) (Nat.cast_le (α := ℝ).2 hS)
-  rw [Nat.cast_mul, Real.log_mul (Nat.cast_ne_zero.2 rEqZero.ne') (Nat.cast_ne_zero.2 hs0.ne')] at h1 h2
+  have h2 := Real.log_le_log (Nat.cast_pos.2 (Nat.mul_pos argumentInProof_438 hs0)) (Nat.cast_le (α := ℝ).2 hS)
+  rw [Nat.cast_mul, Real.log_mul (Nat.cast_ne_zero.2 argumentInProof_438.ne') (Nat.cast_ne_zero.2 hs0.ne')] at h1 h2
   rw [Nat.cast_pow, Real.log_pow] at h2
   have h3 : 0 ≤ (Fintype.card A : ℝ) * (1 + Real.log m) :=
     mul_nonneg (Nat.cast_nonneg _) (by linarith [Real.log_natCast_nonneg m])

@@ -50,7 +50,7 @@ theorem logBound_324 (δ : ℝ) (hδ : 0 < δ) (x : ℕ) (hx : 1 ≤ x) :
   have hl2Impl : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hpowImpl : ((2 ^ Nat.log 2 x : ℕ) : ℝ) ≤ x := by
     exact_mod_cast Nat.pow_log_le_self 2 (by omega)
-  have differentiableOnEqExp : (Nat.log 2 x : ℝ) * Real.log 2 ≤ Real.log x := by
+  have argumentInProof_397 : (Nat.log 2 x : ℝ) * Real.log 2 ≤ Real.log x := by
     have := Real.log_le_log (by positivity) hpowImpl
     rwa [Nat.cast_pow, Real.log_pow, Nat.cast_ofNat] at this
   have hle : Real.log x ≤ (x : ℝ) ^ δ / δ := Real.log_le_rpow_div (by positivity) hδ
@@ -126,7 +126,7 @@ theorem logSqNonneg : QualitativeNaturalAbcCondition_14 := by
         Nat.pos_of_ne_zero hb, isIntegralAdjoin_72, Nat.pos_of_ne_zero hd, hDLeN⟩)
   have hPrimeConditionBound : (({n : ℕ | 1 ≤ n ∧ n ≤ x ∧ PrimeCondition_6 n ∧ PrimeCondition_6 (n + 1)}.ncard : ℕ) : ℝ) ≤
       (N : ℝ) * N * ((Nat.log 2 x : ℕ) + 1) := by exact_mod_cast hcountImpl
-  have differentiableOnEqExp := logBound_324 δ hδ x hx
+  have argumentInProof_397 := logBound_324 δ hδ x hx
   have hSubalgebraEqLeTrans_2 : ((x : ℝ) ^ δ) ^ 5 = (x : ℝ) ^ ε := by
     rw [← Real.rpow_mul_natCast (by positivity)]
     congr 1
@@ -140,7 +140,7 @@ theorem logSqNonneg : QualitativeNaturalAbcCondition_14 := by
   have hL0Impl : (0 : ℝ) ≤ (Nat.log 2 x : ℕ) + 1 := by positivity
   calc _ ≤ (N : ℝ) * N * ((Nat.log 2 x : ℕ) + 1) := hPrimeConditionBound
     _ ≤ M * M * ((1 / (δ * Real.log 2) + 1) * (x : ℝ) ^ δ) := by
-      apply mul_le_mul (mul_le_mul hNM hNM inlInr hM0Impl) differentiableOnEqExp hL0Impl (mul_nonneg hM0Impl hM0Impl)
+      apply mul_le_mul (mul_le_mul hNM hNM inlInr hM0Impl) argumentInProof_397 hL0Impl (mul_nonneg hM0Impl hM0Impl)
     _ = K ^ 4 * (2 ^ δ) ^ 4 * (1 / (δ * Real.log 2) + 1) * ((x : ℝ) ^ δ) ^ 5 := by
       rw [hENNRealIdentity]; ring
     _ = K ^ 4 * (2 ^ δ) ^ 4 * (1 / (δ * Real.log 2) + 1) * (x : ℝ) ^ ε := by rw [hSubalgebraEqLeTrans_2]

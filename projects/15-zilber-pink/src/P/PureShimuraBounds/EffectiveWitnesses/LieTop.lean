@@ -21,7 +21,7 @@ section
 variable (R : ℕ) {n : ℕ}
 def submoduleInProof_32 {σ K : Type} [CommRing K] (x : σ → K) : Prop := ∀ i, IsAlgebraicSubringCondition R (x i)
 def subringInProof_5 {σ τ K : Type} [CommRing K] (M : Matrix σ τ K) : Prop := ∀ i j, IsAlgebraicSubringCondition R (M i j)
-def submoduleInProof_25 (L : LieLattice n) : Prop := IsLarge R ∧ MatrixDerivationCondition L R
+def submoduleInProof_25 (L : LieLattice n) : Prop := IsLarge R ∧ Small L R
 def SubringCoeffCondition (U : CoeffConstantZeroCondition n) : Prop := U ≤ Submodule.span ℚ {x ∈ U | submoduleInProof_32 R x}
 def SubringMonoCondition (E : dualNumber) : Prop := E ≤ IntermediateField.adjoin ℚ {z ∈ E | IsAlgebraicSubringCondition R z}
 def submoduleAddSubmonoid {L : LieLattice n} {J E r U} {A : ElimZeroCondition r} (P : IntermediateFieldMatrixSubmoduleData L J E A U) : Prop := SubringMonoCondition R E ∧ ∀ i, submoduleInProof_32 R (P.e i) ∧ submoduleInProof_32 R (P.f i)
@@ -119,7 +119,7 @@ def MatrixSubmoduleCondition_3 : Prop := ∀ (D : Dt) R, mvPowerSeries_3 D R →
 def LiePtsConditionCondition : Prop := ∀ F, submoduleCompletion F → MvPolynomialMulIdentityCondition F → ValuationSubringTranscendental F → PtsCondition F → IsAlgClosedCharZeroCondition_3 F → PtsMatrixCondition F → LieFullCondition F → GeneralTypeIsAlgebraicCondition F → MatrixLieCondition F → UpdateFielCondition F → NumberFieldFinrankCondition_2 F → MatrixSubmoduleCondition_3 (casesZero F)
 def PtsFullCondition : Prop := ∀ (D : Dt) R, IsStarProjectionCondition D → InvariantKernel.HasNonscalarCommutant D → MatrixLieCondition_3 R D → ∃ y t m ϱ ψ a z e, SubalgebraSubringLieData (D := D) (m := m) (F R) ϱ ψ a y z t e ∧
   (matrixInProof_6 ψ * NormedSpace.exp ((Real.pi / 2) • MinusculeWeights.padicAlgCl_2 ϱ z y)).PosDef ∧ ∃ q : ℚ, 0 < q ∧ IsAlgebraicSubringCondition (F R) q ∧ ∀ i, ∀ y ∈ D.X, aevalIff_2 (t i) y = y →
-    ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v → ((∑ k, v k • matrixInProof_6 (ϱ k)) ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v)
+    ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v → ((∑ k, v k • matrixInProof_6 (ϱ k)) ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v)
 def MatrixLinearMapCondition : Prop := ∀ (D₁ : Dt) R, mvPowerSeries_3 D₁ R → IsStarProjectionCondition D₁ → (¬ ∃ g m, Nonempty (SymplecticEmbeddingZilberPink.UniformlyEncardCondition D₁.L D₁.y₀ g m)) →
   ∃ (D : Dt) (ι : Matrix (Fin D.n) (Fin D₁.n) ℚ), ∃ X ≤ F R, SubmoduleForAllDataCondition (F R) D (LinearMap.range ι.mulVecLin) ∧ PlaceValuationIdentityCondition (F R) D ∧ PrimeMatrixCondition D₁ D ι 1 X ∧ subalgebraInProof_3 (F R) ι
 def SubmoduleCompletionPtsCondition : Prop := ∀ F, submoduleCompletion F → PtsCondition F → IsAlgClosedCharZeroCondition_3 F → PtsMatrixCondition F → NumberFieldFinrankCondition_2 F → PtsFullCondition F → MatrixLinearMapCondition (casesZero F)

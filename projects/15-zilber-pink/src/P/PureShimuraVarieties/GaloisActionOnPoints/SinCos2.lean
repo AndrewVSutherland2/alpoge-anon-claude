@@ -41,7 +41,7 @@ theorem matrixInProof_19.natDegreeNeEval [FiniteDimensional ℝ E] (A : Matrix �
 end
 
 variable {D : Dt} {c : MatrixMvPolynomialCondition D.n ℝ}
-theorem isOpenMemTarget (h : c ∈ D.X) : ∀ᶠ y in 𝓝 c, y ∈ pts D.L → y ∈ D.X := by
+theorem isOpenMemTarget (h : c ∈ D.X) : ∀ᶠ y in 𝓝 c, y ∈ periodPoints D.L → y ∈ D.X := by
   have h0 := yMemPts h
   have cp : Continuous (addSubmonoidOneBound D.L c) := by unfold addSubmonoidOneBound matrixInProof_21; fun_prop
   have ce := (N.AddMonoidHomLeftExpContinuousTheory.isNilpotentIdentity.2 D).1
@@ -150,7 +150,7 @@ theorem aevalEqU : CharZeroIsAlgClosedCondition := fun D c h t z => by
   filter_upwards [u1, s1.eventually (primrecGtUnpair.and (b1Impl.and ((tendsto_nhdsWithin_iff.2
     ⟨a1.continuousAt.tendsto.mono_right (congrArg 𝓝 e1).le, b1Impl.mono gMemIdeal⟩).eventually o)))] with g k1Impl k2Impl a
   obtain ⟨v1, v2, v3⟩ := wittVector k1Impl k2Impl.1
-  refine ⟨_, k2Impl.2.2, (mvPolynomialBound_3 _ (v3 (MvPolynomialIsHomogeneousCondition.pts a.2 (mul_nonsing_inv g a.1) (yMemPts (gMemIdeal _ k2Impl.2.1)))) v2).symm.trans
+  refine ⟨_, k2Impl.2.2, (mvPolynomialBound_3 _ (v3 (MvPolynomialIsHomogeneousCondition.mulVec_mem_periodPoints a.2 (mul_nonsing_inv g a.1) (yMemPts (gMemIdeal _ k2Impl.2.1)))) v2).symm.trans
     (congrArg (fun v => primrecGtUnpair_2 D.L c (π v)) (sub_eq_zero.1 (v1.2 rfl))), fun q m e => (mvPolynomialBound_3 q m.1 m.2.1).symm.trans
     (congrArg (fun v => primrecGtUnpair_2 D.L c (π v)) ((wittVector k1Impl m.2.2).1.1 (sub_eq_zero.2 ?_)).symm)⟩
   exact congrArg (equivPerm_2 c) ((congrArg (g *ᵥ ·) (mvPolynomialBound_3 q m.1 m.2.1)).trans e)

@@ -60,10 +60,10 @@ theorem distLeAdd_29 (hT : TendstoNhdsCondition sc) {Q : ℕ} [NeZero Q] (hLogLe
         simp only [submoduleInProof_2, hf]
         rw [← Int.cast_sub, hκ o]
       · linarith [hE.2, hEImpl.2]
-    have hValueNeZero : 0 ≤ eventProbability (fun o => E o - E' o ≠ f (β o)) := ExportDependsOnTheory.valueNonneg_6 _
+    have argumentInProof_428 : 0 ≤ eventProbability (fun o => E o - E' o ≠ f (β o)) := ExportDependsOnTheory.valueNonneg_6 _
     have hNormLeX := binEntropyBound_5 hD hβ f
     have hb : Real.binEntropy (eventProbability fun o => E o - E' o ≠ f (β o)) ≤ Real.binEntropy (sc.τ / 5) :=
-      Real.binEntropy_strictMonoOn.monotoneOn ⟨hValueNeZero, by linarith⟩ ⟨by positivity, by linarith⟩ hpr
+      Real.binEntropy_strictMonoOn.monotoneOn ⟨argumentInProof_428, by linarith⟩ ⟨by positivity, by linarith⟩ hpr
     have hLogNonneg : 0 ≤ (sc.n : ℝ) * Real.log P :=
       mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by exact_mod_cast P.2.one_lt.le))
     have hmul : (eventProbability fun o => E o - E' o ≠ f (β o)) * Real.log (Fintype.card (ZMod ((P : ℕ) ^ sc.n))) ≤
@@ -74,7 +74,7 @@ theorem distLeAdd_29 (hT : TendstoNhdsCondition sc) {Q : ℕ} [NeZero Q] (hLogLe
       have := Real.binEntropy_nonneg (p := sc.τ / 5) (by positivity) (by linarith)
       rw [Real.sq_sqrt (by positivity)]
     have hTotalDegreeEqBy : H (fun o => E o - E' o) ≤ H β + binEntropyBound (sc.τ / 5) sc.T ^ 2 := by rw [hPowEqBinEntropy]; linarith
-    have rEqZero : 0 ≤ binEntropyBound (sc.τ / 5) sc.T := Real.sqrt_nonneg _
+    have argumentInProof_438 : 0 ≤ binEntropyBound (sc.τ / 5) sc.T := Real.sqrt_nonneg _
     have hsq : √(H fun o => E o - E' o) ≤ √(H β) + binEntropyBound (sc.τ / 5) sc.T := by
       calc √(H fun o => E o - E' o) ≤ √((√(H β) + binEntropyBound (sc.τ / 5) sc.T) ^ 2) := by
             apply Real.sqrt_le_sqrt
@@ -252,7 +252,7 @@ theorem famGtCard (hT : TendstoNhdsCondition sc) {σ : Type} [Fintype σ] [Decid
     have hD : Loc fun o => (fun α => E α o) - fun α => E' α o :=
       (squarefreeInProof_10.1.evalEqZero hInfinitePlaceIdentity.1).comp fun x : (σ → ZMod ((P : ℕ) ^ sc.n)) × (σ → ZMod ((P : ℕ) ^ sc.n)) => x.1 - x.2
     have hNormLeX := binEntropyBound_5 hD hβ f
-    have hValueNeZero := ExportDependsOnTheory.valueNonneg_6 fun o => ((fun α => E α o) - fun α => E' α o) ≠ f (β o)
+    have argumentInProof_428 := ExportDependsOnTheory.valueNonneg_6 fun o => ((fun α => E α o) - fun α => E' α o) ≠ f (β o)
     have hP0 : (0 : ℝ) < P := by exact_mod_cast P.2.pos
     have hnPImpl : sc.n * Real.log P ≤ sc.T :=
       (mul_le_mul_of_nonneg_left (Real.log_le_log hP0 (sc.existsComputableEffectiveCase P hP).2) (Nat.cast_nonneg _)).trans sc.hLogLeT
@@ -277,7 +277,7 @@ theorem famGtCard (hT : TendstoNhdsCondition sc) {σ : Type} [Fintype σ] [Decid
         have : 0 ≤ sc.τ * sc.T * (N * N) := by positivity
         rw [e1, e2]; linarith
       linarith
-    have finsuppSingle_53 := HinnerInvEqOneDivTheory.binEntropyLePow_2 (sc := sc) hValueNeZero (hπ.trans hNormEqPadicAlgCl) hSpanEqBy
+    have finsuppSingle_53 := HinnerInvEqOneDivTheory.binEntropyLePow_2 (sc := sc) argumentInProof_428 (hπ.trans hNormEqPadicAlgCl) hSpanEqBy
     have hH0 : 0 ≤ H β := valueNonneg_20 β
     have hsq : √(H fun o => (fun α => E α o) - fun α => E' α o) ≤ 2 * toFunToLex τ S + 2 * sc.e := by
       calc √(H fun o => (fun α => E α o) - fun α => E' α o) ≤ √((√(H β) + 2 * sc.e) ^ 2) := by

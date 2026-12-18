@@ -45,7 +45,7 @@ theorem detNonneg (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition)
     (fun x => by rw [aevalIdentityIdentity_37 l2Impl γ τ hτ, one_pow, one_mul]) 1 le_rfl
   rwa [one_mul, mul_one] at this
 
-theorem derivationEqMulMembership_2 (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+theorem derivationEqMulMembership_2 (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
     ∃ (γ₀ : submoduleAddSubmonoid g) (b : OptimalSubvarieties.subringInProof_9 g r ℚ) (c : subalgebraInProof_3 r ℚ), derivationInProof γ.1 = mulMembership (derivationInProof γ₀.1) b c ∧ rankLeMinpoly (arithmeticActionImpl γ.1 T) = arithmeticActionImpl γ₀.1 (rankLeMinpoly T) ∧
       matrixInProof_4 b = morGt (arithmeticActionImpl γ.1 T) - castMatrix ℝ γ₀ * morGt T ∧
       matrixInProof_4 c = (ssImpl (arithmeticActionImpl γ.1 T)).map re - (ssImpl T).map re - (2 : ℝ)⁻¹ • bkImpl (matrixInProof_4 b) (castMatrix ℝ γ₀ * morGt T) := by
@@ -71,7 +71,7 @@ theorem derivationEqMulMembership_2 (l2Impl : TendstoFilterCondition) (prodEqMul
 theorem detNonnegBaseVar (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (s4Impl : mvPolynomialInProof_18) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) : BaseVarArithmeticActionCondition := by
   intro g r c hc
   obtain ⟨K, hK, H⟩ := detNonneg l1 l2Impl s4Impl g hc
-  let ι := {x : Pt (g + r) × submoduleAddSubmonoid (g + r) × ℝ // x.1 ∈ detEqUniv g r ∧ 2 ≤ x.2.2 ∧ MatrixDetCondition x.2.2 x.1 ∧ baseVarInProof x.2.1 ∧
+  let ι := {x : Pt (g + r) × submoduleAddSubmonoid (g + r) × ℝ // x.1 ∈ upperLeftSiegelDomain g r ∧ 2 ≤ x.2.2 ∧ MatrixDetCondition x.2.2 x.1 ∧ baseVarInProof x.2.1 ∧
     MorGtSubmoduleCondition c (arithmeticActionImpl x.2.1.1 x.1)}
   let B : ι → ℝ := fun i => i.1.2.2
   have hB : ∀ i, 2 ≤ B i := fun i => i.2.2.1

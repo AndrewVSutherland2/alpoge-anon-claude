@@ -27,7 +27,7 @@ theorem pNeNatDegree (V : Valuation L Γ) {x : L} (x0 : x ≠ 0) (h : IsAlgebrai
   obtain ⟨n, measurableGtMvPolynomial⟩ := Finset.mem_erase.1 measurableGtMvPolynomial
   exact (hi j measurableGtMvPolynomial).lt_of_ne fun o => c (n.lt_or_gt.elim (fun l => two j measurableGtMvPolynomial i auxTerm l o) fun l => two i auxTerm j measurableGtMvPolynomial l o.symm)
 
-theorem isNonarchimedeanIff (V : Valuation L Γ) {t : L} (t0 : t ≠ 0) (t1 : V t < 1) (h : ∀ x, x ≠ 0 → ∃ n : ℕ, 0 < n ∧ ∃ z : ℤ, V x ^ n = V t ^ z) {w : ℝ} (finsuppStrictBound : 0 < w) :
+theorem isNonarchimedeanIff (V : Valuation L Γ) {t : L} (t0 : t ≠ 0) (t1 : V t < 1) (h : ∀ x, x ≠ 0 → ∃ n : ℕ, 0 < n ∧ ∃ z : ℤ, V x ^ n = V t ^ z) {w : ℝ} (argumentInProof_399 : 0 < w) :
     ∃ v : AbsoluteValue L ℝ, IsNonarchimedean v ∧ v t = Real.exp (-w) ∧ ∀ a b, v a ≤ v b ↔ V a ≤ V b := by
   classical
   have p0 := V.pos_iff.2 t0
@@ -48,7 +48,7 @@ theorem isNonarchimedeanIff (V : Valuation L Γ) {t : L} (t0 : t ≠ 0) (t1 : V 
     · exact iff_of_true (pairIdentity.trans_le (nn b)) (V.map_zero.trans_le zero_le)
     rcases eq_or_ne b 0 with rfl | q
     · exact iff_of_false (pairIdentity.trans_lt (psImpl a p)).not_ge (V.map_zero.trans_lt (V.pos_iff.2 p)).not_ge
-    rw [f1 a p, f1 b q, Real.exp_le_exp, le (n0 a p) (n0 b q) (e a p) (e b q), neg_mul, neg_mul, neg_le_neg_iff, mul_le_mul_iff_right₀ finsuppStrictBound]
+    rw [f1 a p, f1 b q, Real.exp_le_exp, le (n0 a p) (n0 b q) (e a p) (e b q), neg_mul, neg_mul, neg_le_neg_iff, mul_le_mul_iff_right₀ argumentInProof_399]
   have sumLeMul : IsNonarchimedean f := fun a b => le_max_iff.2 ((le_max_iff.1 (V.map_add a b)).imp (iff _ _).2 (iff _ _).2)
   refine ⟨{ toFun := f, map_mul' := fun a b => ?_, nonneg' := nn, eq_zero' := fun x => ⟨fun a => by_contra fun c => (psImpl x c).ne' a, fun a => a ▸ pairIdentity⟩
             add_le' := fun a b => (sumLeMul a b).trans (max_le_add_of_nonneg (nn a) (nn b)) }, sumLeMul, ?_, iff⟩
@@ -68,7 +68,7 @@ end MvPolynomialIdealCondition
 
 open MvPolynomialIdealCondition in
 theorem smoothHypersurfacesComapMap : SmoothHypersurfacesProjectiveData → IsAlgebraicValuationSubringCondition_2 := by
-  intro _ E L _ _ _ _ O π w d u finsuppStrictBound
+  intro _ E L _ _ _ _ O π w d u argumentInProof_399
   obtain ⟨V, rfl⟩ := SmoothHypersurfaces.MvPowerSeriesSliceCondition.ext (L := L) O
   have q : (V.comap (algebraMap E L)).valuation.IsEquiv (V.valuation.comap (algebraMap E L)) := (Valuation.isEquiv_iff_val_le_one).2 fun {x} => by
     rw [ValuationSubring.valuation_le_one_iff, Valuation.comap_apply, ValuationSubring.valuation_le_one_iff]; rfl
@@ -84,7 +84,7 @@ theorem smoothHypersurfacesComapMap : SmoothHypersurfacesProjectiveData → IsAl
     rw [← map_zpow₀ V.valuation, ← map_zpow₀ (algebraMap E L)]
     refine q.eq_iff.1 ?_
     rw [Units.smul_def, Algebra.smul_def, map_mul]
-    exact (congrArg (· * _) (O.valuation_unit c)).trans (one_mul _)) finsuppStrictBound
+    exact (congrArg (· * _) (O.valuation_unit c)).trans (one_mul _)) argumentInProof_399
   exact ⟨v, sumLeMul, e, fun a b => (h _ _).trans (q a b).symm⟩
 
 end ProjectiveVarieties.K

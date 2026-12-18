@@ -119,13 +119,13 @@ private theorem coeffNatDegree (g : ℤ[X]) (S : ℕ)
 theorem hboundsNeZero : CorollariesUpdateConditionCondition_25 := by
   intro hbounds hboundsInProof_2 K hradImpl f hf H hH J m P hP hnz
   classical
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hf.ne_zero (Polynomial.map_zero _)
   set l := corollariesUpdateCondition_8 H with computableGt_294
   set g : ℤ[X] := rangeInProof_28 f J l with finitePlaceLog_9
   have hg : (g.map (Int.castRingHom ℚ)).Separable := hboundsInProof_2 f H J hf hH
-  obtain ⟨hdegImpl, hsum⟩ := hbounds f H J l rEqZero hH
+  obtain ⟨hdegImpl, hsum⟩ := hbounds f H J l argumentInProof_438 hH
   set subringMvPolynomial : ℕ := corollariesUpdateCondition_12 f.natDegree H J l with natDegreeInProof_35
   set D := g.natDegree with discrInProof_5
   set S := ∑ i ∈ range (D + 1), |(g.coeff i : ℝ)| with consInProof_35

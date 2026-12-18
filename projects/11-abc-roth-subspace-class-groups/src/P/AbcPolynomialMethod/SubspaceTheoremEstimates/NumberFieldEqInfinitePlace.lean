@@ -19,7 +19,7 @@ theorem numberFieldEqInfinitePlace : NumberFieldFinrankCondition_73 := by
   have hD : (1 : ℝ) ≤ |(discr F : ℝ)| := by
     rw [← Int.cast_abs]
     exact_mod_cast Int.one_le_abs (discr_ne_zero F)
-  have differentiableOnEqExp : 0 ≤ 1 + Real.log |(discr F : ℝ)| := by
+  have argumentInProof_397 : 0 ≤ 1 + Real.log |(discr F : ℝ)| := by
     have := Real.log_nonneg hD
     linarith
   have hC : (kappa32 d : ℝ) ≤ kappa3 d := by exact_mod_cast unfoldLe_8 d
@@ -29,6 +29,6 @@ theorem numberFieldEqInfinitePlace : NumberFieldFinrankCondition_73 := by
     _ ≤ Real.exp (kappa32 d * (1 + Real.log |(discr F : ℝ)|)) := aevalInProof_80 w
     _ ≤ Real.exp (logDiscr_4 F d) := by
         rw [Real.exp_le_exp, logDiscr_4]
-        exact mul_le_mul_of_nonneg_right hC differentiableOnEqExp
+        exact mul_le_mul_of_nonneg_right hC argumentInProof_397
 
 end ExplicitBounds.SubspaceTheorem

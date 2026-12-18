@@ -168,13 +168,13 @@ theorem rangeEqIdeal (tor : TorsionPointsIsOfFinAddOrder) (adjoinMembership_2 : 
     rw [eval_intCast_map, z, sub_zero] at e
     exact ⟨ρ * u, ρ.2.mul (isIntegral_intCast u), by
       rw [← Int.cast_natCast, hu, Int.cast_mul, ← mul_assoc, hπ]; exact congrArg (· * _) (congrArg Subtype.val e)⟩
-  have hAlgebraMapNeZero_2 : π ≠ 0 := left_ne_zero_of_mul (primrecGtPair ▸ Nat.cast_ne_zero.2 (Int.natAbs_ne_zero.2 a2))
+  have argumentInProof_406 : π ≠ 0 := left_ne_zero_of_mul (primrecGtPair ▸ Nat.cast_ne_zero.2 (Int.natAbs_ne_zero.2 a2))
   have cjImpl : ∀ (σ' : ℂ ≃+* ℂ) (τ' : K ≃ₐ[ℚ] K), (∀ a : K, σ' a = τ' a) → σ' π = a - (τ' * (τ⁻¹ * τ₀)) θ := fun σ' τ' h => by
     rw [hπ, map_sub, map_intCast, h]; rfl
   have cc' : ∀ a b (σ σ' : ℂ ≃+* ℂ), Commute ((evalGtIdentity D y a).map σ) ((evalGtIdentity D y b).map σ') := fun a b σ σ' =>
     (congrArg (Commute · _) (Matrix.ext fun i j => σ'.apply_symm_apply _)).mp
       ((cm (σ.trans σ'.symm) a b).map σ'.mapMatrix)
-  have lieLeNorm := mvPolynomialEqRange (cc' π π⁻¹) fun σ => (map_mul σ.mapMatrix _ _).symm.trans (by rw [(powIdentityCharZero c.1 hAlgebraMapNeZero_2).2, map_one])
+  have lieLeNorm := mvPolynomialEqRange (cc' π π⁻¹) fun σ => (map_mul σ.mapMatrix _ _).symm.trans (by rw [(powIdentityCharZero c.1 argumentInProof_406).2, map_one])
   have grpOverEqSpan : ∀ b, b = π ∨ b = π⁻¹ → ∃ g, SubalgebraEndFilterRelData D ((N₁ * (f.eval a).natAbs) ^ s.length) g ∧ valuationStrictBound D g y = y ∧
       idealEqFinrank g = (s.map fun σ : ℂ ≃+* ℂ => (evalGtIdentity D y b).map σ).prod ∧ ∀ H, H = ((s.eraseIdx i₀).map fun σ : ℂ ≃+* ℂ =>
         (evalGtIdentity D y b).map σ).prod → H ∈ algebraMapLeMul _ O.toSubring ∧ idealEqFinrank g = (evalGtIdentity D y b).map σ * H := fun b hb => by
@@ -182,9 +182,9 @@ theorem rangeEqIdeal (tor : TorsionPointsIsOfFinAddOrder) (adjoinMembership_2 : 
       obtain rfl | rfl := hb
       exacts [⟨p, q⟩, ⟨q, (inv_inv π).symm ▸ p⟩]
     have wittVector_5 := subIsSymm (· ∈ K) p1 (inv_mem p1)
-    obtain ⟨g, g1, g2, continuousLinearMapInProof⟩ := k3 b wittVector_5.1 (subIsSymm (· ≠ 0) hAlgebraMapNeZero_2 (inv_ne_zero hAlgebraMapNeZero_2)).1
+    obtain ⟨g, g1, g2, continuousLinearMapInProof⟩ := k3 b wittVector_5.1 (subIsSymm (· ≠ 0) argumentInProof_406 (inv_ne_zero argumentInProof_406)).1
     have m1 : ((N₁ * (f.eval a).natAbs : ℕ) : ℂ) • evalGtIdentity D y b ∈ algebraMapLeMul _ (integralClosure ℤ ℂ).toSubring := by
-      have u := subIsSymm (fun b => IsIntegral ℤ (π * ρ * b)) ((p2.mul p3Impl).mul p2) (by rwa [mul_right_comm, mul_inv_cancel₀ hAlgebraMapNeZero_2, one_mul])
+      have u := subIsSymm (fun b => IsIntegral ℤ (π * ρ * b)) ((p2.mul p3Impl).mul p2) (by rwa [mul_right_comm, mul_inv_cancel₀ argumentInProof_406, one_mul])
       have w : ∀ t, (N₁ : ℂ) • cond t (D.natDegreeNeEval_2 y) (D.pm y) ∈ algebraMapLeMul _ (integralClosure ℤ ℂ).toSubring :=
         fun t => iffSubringMulMem.2 fun i j => h2 (.inr (t, i, j))
       rw [Nat.cast_mul, primrecGtPair]
@@ -228,7 +228,7 @@ theorem rangeEqIdeal (tor : TorsionPointsIsOfFinAddOrder) (adjoinMembership_2 : 
   obtain rfl : g⁻¹ = g' := inv_eq_right_inv (map_injective (Rat.cast_injective (α := ℂ)) (((map_mul
     (Rat.castHom ℂ).mapMatrix g g').trans ((congrArg₂ _ continuousLinearMapInProof f3Impl).trans (lieLeNorm s))).trans (map_one (Rat.castHom ℂ).mapMatrix).symm))
   refine ⟨g, ⟨g1, f1, fun t h => funext fun i => Rat.cast_injective (α := ℂ) (((Rat.castHom ℂ).map_mulVec g t i).trans
-    (congrFun (?_ : idealEqFinrank g *ᵥ _ = Rat.castHom ℂ ∘ t) i))⟩, g2, ?_, π, _, (subgroupInProof_2 _ rfl).1, _, (f4 _ rfl).1, hAlgebraMapNeZero_2, by
+    (congrFun (?_ : idealEqFinrank g *ᵥ _ = Rat.castHom ℂ ∘ t) i))⟩, g2, ?_, π, _, (subgroupInProof_2 _ rfl).1, _, (f4 _ rfl).1, argumentInProof_406, by
       rwa [cjImpl σ τ hτ, mul_inv_cancel_left], lieLeNorm _, (subgroupInProof_2 _ rfl).2.trans (Commute.list_prod_right _ _
         (List.forall_mem_map.2 fun σ' _ => cc' π π σ σ')).eq, (f4 _ rfl).2, iffSubringMulMem.2 fun i j => (iffSubringMulMem.1 (psImpl σ).1 i j :),
           iffSubringMulMem.2 fun i j => (iffSubringMulMem.1 (psImpl σ).2 i j :)⟩
@@ -274,8 +274,8 @@ theorem mulIdentityCard (tor : TorsionPointsIsOfFinAddOrder) (adjoinMembership_2
 theorem torAdjoinMembership (tor : TorsionPointsIsOfFinAddOrder) (adjoinMembership_2 : PolynomialMonicCondition_5) : SubsemiringDepEndCondition := fun D y c => by
   obtain ⟨_, h⟩ := (rangeEqIdeal tor adjoinMembership_2 c).2 1 one_pos
   obtain ⟨-, q, O, -, -, -, -, -, -, -, -, h⟩ := h 2 1 le_rfl one_pos (by norm_num)
-  obtain ⟨g, g1, g2, s, π, H, h1, H', h2, hAlgebraMapNeZero_2, p1 : O.valuation π < 1, i, e : _ = H * evalGtIdentity D y π, -⟩ := h (.refl ℂ)
-  have p0 := O.valuation.pos_iff.2 hAlgebraMapNeZero_2
+  obtain ⟨g, g1, g2, s, π, H, h1, H', h2, argumentInProof_406, p1 : O.valuation π < 1, i, e : _ = H * evalGtIdentity D y π, -⟩ := h (.refl ℂ)
+  have p0 := O.valuation.pos_iff.2 argumentInProof_406
   refine ⟨g, g1.1.1, g2, s.iSup_eigenspace_eq_top, O, (O.valuation π)⁻¹, (one_lt_inv₀ p0).2 p1, fun v μ v0 a b => ?_⟩
   have : Nonempty (Fin D.n) := (Function.ne_iff.1 v0).nonempty
   obtain ⟨j, hj⟩ := Finite.exists_max fun j => O.valuation (v j)
@@ -286,7 +286,7 @@ theorem torAdjoinMembership (tor : TorsionPointsIsOfFinAddOrder) (adjoinMembersh
       ((O.valuation_le_one_iff _).2 (iffSubringMulMem.1 m j i))).trans (hj i))
   have e1 : H *ᵥ v = (π * μ) • v := by
     rw [mul_smul, ← b, e, ← mulVec_mulVec, ← congrArg (evalGtIdentity D y π *ᵥ ·) a, mulVec_mulVec v (evalGtIdentity D y π), (mulEqAdd_51 c.1 π).2.1,
-      smul_mulVec, a, mulVec_smul, smul_inv_smul₀ hAlgebraMapNeZero_2]
+      smul_mulVec, a, mulVec_smul, smul_inv_smul₀ argumentInProof_406]
   have e2 : v = (π * μ) • H' *ᵥ v := by rw [← mulVec_smul, ← e1, mulVec_mulVec, mul_eq_one_comm.1 i, one_mulVec]
   have k1Impl := k H h1
   rw [e1, Pi.smul_apply, smul_eq_mul, map_mul, mul_le_iff_le_one_left j0Impl] at k1Impl

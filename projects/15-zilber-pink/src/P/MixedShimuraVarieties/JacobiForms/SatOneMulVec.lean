@@ -25,7 +25,7 @@ theorem satOneMulVec (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonica
   obtain ⟨m1, prodEqMul, -⟩ := a.l.lieCondition g r g r
   obtain ⟨β, b1Impl, -, b2Impl⟩ := prodEqMul 1 γ (fun _ => one_mulVec _) hγ
   obtain ⟨lieInProof_140, cjImpl⟩ := OptimalSubvarieties.existsDerivation a.G β 𝔥
-  have k : ∀ s, ∀ T ∈ OptimalSubvarieties.detEqUniv g r, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 (OptimalSubvarieties.boundedDegreeMembership s T) ↔ OptimalSubvarieties.IntegralIdentityLogCondition lieInProof_140 (OptimalSubvarieties.boundedDegreeMembership s (SiegelModularVarieties.arithmeticActionImpl γ.1 T)) := fun s T hT => by
+  have k : ∀ s, ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 (OptimalSubvarieties.boundedDegreeMembership s T) ↔ OptimalSubvarieties.IntegralIdentityLogCondition lieInProof_140 (OptimalSubvarieties.boundedDegreeMembership s (SiegelModularVarieties.arithmeticActionImpl γ.1 T)) := fun s T hT => by
     refine ⟨fun h => ?_, fun h => ?_⟩
     · have := ((OptimalSubvarieties.traceDivisibility a.G a.l b1Impl cjImpl).2.2 _ h.1).2.1 h
       rwa [b2Impl s ((m1 _ _).1.1 h.1).1 T hT, OptimalSubvarieties.arithmeticActionEqEval] at this
@@ -35,7 +35,7 @@ theorem satOneMulVec (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonica
       have := ((OptimalSubvarieties.traceDivisibility a.G a.l (OptimalSubvarieties.baseVarInProof_3 a.l b1Impl) (OptimalSubvarieties.derivationInProof_5 β cjImpl)).2.2 _ h.1).2.1 h
       rwa [← e, OptimalSubvarieties.arithmeticActionIdentity_2 a.G a.l b1Impl ((m1 _ _).1.2 ⟨s0, hT⟩)] at this
   have i := OptimalSubvarieties.baseVarInProof_3 a.l hγ
-  have k' : ∀ s, ∀ T ∈ OptimalSubvarieties.detEqUniv g r, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 (OptimalSubvarieties.boundedDegreeMembership s (SiegelModularVarieties.arithmeticActionImpl γ⁻¹.1 T)) ↔ OptimalSubvarieties.IntegralIdentityLogCondition lieInProof_140 (OptimalSubvarieties.boundedDegreeMembership s T) := fun s T hT => by
+  have k' : ∀ s, ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 (OptimalSubvarieties.boundedDegreeMembership s (SiegelModularVarieties.arithmeticActionImpl γ⁻¹.1 T)) ↔ OptimalSubvarieties.IntegralIdentityLogCondition lieInProof_140 (OptimalSubvarieties.boundedDegreeMembership s T) := fun s T hT => by
     have := OptimalSubvarieties.arithmeticActionIdentity_2 a.G a.l i hT
     rw [inv_inv] at this
     rw [k s _ (OptimalSubvarieties.arithmeticActionMembership a.G a.l i hT), this]

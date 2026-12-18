@@ -139,8 +139,8 @@ variable (h : AnalyticAtFderivCondition_2 p y)
 include h
 theorem nz : p y ≠ 0 := fun z => one_ne_zero (h.2 1 0 (by rw [z, smul_zero, map_zero, add_zero])).1
 theorem pderivEqTotalDegree : (finiteDimensionalAdjoin p y).PosDef := by
-  refine posDef_iff_dotProduct_mulVec.2 ⟨Matrix.ext fun i j => starEqMatrix_3 _ _ _, fun w finsuppStrictBound => ?_⟩
-  have := aIdentity (nz h) (u := fderiv ℂ p y (star w)) fun a z => finsuppStrictBound (star_eq_zero.1 (h.2 a _ z).2)
+  refine posDef_iff_dotProduct_mulVec.2 ⟨Matrix.ext fun i j => starEqMatrix_3 _ _ _, fun w argumentInProof_399 => ?_⟩
+  have := aIdentity (nz h) (u := fderiv ℂ p y (star w)) fun a z => argumentInProof_399 (star_eq_zero.1 (h.2 a _ z).2)
   rwa [centerInvariant, star_star] at this
 theorem vandermondeGtDet : (finiteDimensionalAdjoin p y).det ≠ 0 := ((isUnit_iff_isUnit_det _).1 (pderivEqTotalDegree h).isUnit).ne_zero
 theorem contDiffAtInProof_15 (i j : Fin n) : ContDiffAt ℝ ∞ (finiteDimensionalAdjoin p · i j) y := contDiffAtGtMatrix_6 h.1 (nz h) (contDiffAtInProof_7 (analyticAtInProof_15 h.1 i)) j
@@ -148,9 +148,9 @@ theorem ev : ∀ᶠ z in 𝓝 y, AnalyticAtFderivCondition_2 p z := by
   filter_upwards [h.1.eventually_analyticAt, h.1.continuousAt.eventually_ne (nz h), (contDiffAtGtDet (contDiffAtInProof_15 h)).continuousAt.eventually_ne (vandermondeGtDet h)] with z a b c
   refine ⟨a, fun t w e => ?_⟩
   have : (0 : E n) = w ᵥ* finiteDimensionalAdjoin p z := funext fun l => (map_zero _).symm.trans ((congrArg (subringInProof_4 (p z) (p z) (natAbsEqFactorial p z l)) e).symm.trans (subringIdentity_22 (matrixPos_6 b).ne' _ _ t w))
-  have finsuppStrictBound : w = 0 := ((zModMatrix c 0 w).2 this).symm.trans (zero_vecMul _)
-  rw [finsuppStrictBound, map_zero, add_zero] at e
-  exact ⟨(smul_eq_zero.1 e).resolve_right b, finsuppStrictBound⟩
+  have argumentInProof_399 : w = 0 := ((zModMatrix c 0 w).2 this).symm.trans (zero_vecMul _)
+  rw [argumentInProof_399, map_zero, add_zero] at e
+  exact ⟨(smul_eq_zero.1 e).resolve_right b, argumentInProof_399⟩
 theorem degreeEqValuation (Y : E n → E N) (w : E n) : evalEqZero_12 p Y y = w ↔ ∀ u, matrixInProof_140 (p y) (Y y - fderiv ℂ p y w) (fderiv ℂ p y u) = 0 := by
   have e : ∀ l, matrixInProof_140 (p y) (Y y - fderiv ℂ p y w) (natAbsEqFactorial p y l) = matrixInProof_140 (p y) (Y y) (natAbsEqFactorial p y l) - (w ᵥ* finiteDimensionalAdjoin p y) l := fun l =>
     (map_sub (subringInProof_4 (p y) (p y) (natAbsEqFactorial p y l)) _ _).trans (congrArg (matrixInProof_140 (p y) (Y y) (natAbsEqFactorial p y l) - ·) (subringIdentity_43 _ _ _ _ w))

@@ -101,17 +101,17 @@ theorem boxFamily_rat_bound : NeZeroMatrixCondition_5 := by
     (fun v => by fin_cases v <;> simp [onePointZMod_3]) (fun v => by fin_cases v <;> simp [onePointZMod_3])
   obtain ⟨M, hMdefImpl⟩ : ∃ M : ℝ, M = centerScale h * (interpDenominator β r : ℝ) * (Real.sqrt ((stepCount β r : ℝ) + 1) * ν +
       (Real.sqrt ((stepCount β r : ℝ) + 1) * o + realInProof_39 + 6 * realInProof_39)) + 4 := ⟨_, rfl⟩
-  have realInProof_32 : 0 ≤ ν := le_trans (by unfold submoduleInProof_46; split_ifs; exacts [dist_nonneg, le_rfl]) s.filterLeB
+  have realInProof_32 : 0 ≤ ν := le_trans (by unfold uniformRadius; split_ifs; exacts [dist_nonneg, le_rfl]) s.filterLeB
   have hnz : ∀ v, dist (mvPolynomialInProof_7 v) 0 ≤ M := by
     intro v
     have h1 : dist (mvPolynomialInProof_7 v) (_ • (setoidInProof (β := β) (some (onePointZMod_3 v)) q' (valuationSubringInProof_9 (β := β) s.y)).Y X₀) ≤ _ := hdist v
     rw [htc] at h1
-    have hY := RadialMetricAction.dist_smul_smul_eq_abs_sub (Real.toNNReal (centerScale h * (interpDenominator β r : ℝ))) 0
+    have hY := RadialMetricAction.dist_smul_smul_eq_abs_sub_mul (Real.toNNReal (centerScale h * (interpDenominator β r : ℝ))) 0
       ((setoidInProof (β := β) (some (onePointZMod_3 v)) q' (valuationSubringInProof_9 (β := β) s.y)).Y X₀)
     rw [RadialMetricAction.zero_smul', NNReal.coe_zero, sub_zero, htc, abs_of_nonneg hnn] at hY
-    have h6Impl : submoduleInProof_46 (setoidInProof (β := β) (some (onePointZMod_3 v)) q' (valuationSubringInProof_9 (β := β) s.y)) =
+    have h6Impl : uniformRadius (setoidInProof (β := β) (some (onePointZMod_3 v)) q' (valuationSubringInProof_9 (β := β) s.y)) =
         dist ((setoidInProof (β := β) (some (onePointZMod_3 v)) q' (valuationSubringInProof_9 (β := β) s.y)).Y X₀) 0 := submoduleIdentity_5 _ X₀ hValuationIdentity_3
-    have h3 : submoduleInProof_46 (setoidInProof (β := β) (some (onePointZMod_3 v)) q' (valuationSubringInProof_9 (β := β) s.y)) ≤ Real.sqrt ((stepCount β r : ℝ) + 1) * ν :=
+    have h3 : uniformRadius (setoidInProof (β := β) (some (onePointZMod_3 v)) q' (valuationSubringInProof_9 (β := β) s.y)) ≤ Real.sqrt ((stepCount β r : ℝ) + 1) * ν :=
       (MulSelfLeMulSelfLogSqrtTheory.submoduleSetoid hr1 _ q' _).trans ((CoeUnionCoeImageTheory.submoduleValuationSubring_3 (β := β) s.y).trans
         (mul_le_mul_of_nonneg_left s.filterLeB (Real.sqrt_nonneg _)))
     have h4 := dist_triangle (mvPolynomialInProof_7 v)

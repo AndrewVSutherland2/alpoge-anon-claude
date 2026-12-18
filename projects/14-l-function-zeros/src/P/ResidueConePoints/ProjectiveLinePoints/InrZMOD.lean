@@ -138,7 +138,7 @@ theorem inrZMOD (hW : IooCondition) (hT : 1 ≤ T) (hn : n * Real.log p ≤ T)
     simp only [Int.cast_natCast]
     rfl
   have hkInProof : (0 : ℝ) < N.card := by exact_mod_cast hk0Impl
-  have differentiableOnEqExp : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le)
   refine ⟨hper, fun s => ?_, fun r => ?_, fun s => ?_⟩
   · rw [hxs, ← ArithmeticProofFramework.RadialMetricAction.matrixEqPow, Cone.matrixEqSum S hb hb (hU _)]
     rfl

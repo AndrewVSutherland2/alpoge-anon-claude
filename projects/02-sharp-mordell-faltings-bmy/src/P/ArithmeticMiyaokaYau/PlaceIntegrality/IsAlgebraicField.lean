@@ -33,9 +33,9 @@ theorem isAlgebraicField : SchemeTowerConstantsCondition := by
   obtain ⟨t, ht, hfin⟩ := (hS.fieldInProof_4 F C).1
   have : Algebra.IsAlgebraic F⟮t⟯ C.field := Algebra.IsAlgebraic.of_finite _ _
   obtain ⟨a, hTop⟩ := Field.exists_primitive_element F⟮t⟯ C.field
-  obtain ⟨G, hG0Impl, hPolynomialEqZero_2⟩ := isAlgebraicField.coeffNeBinaryPolynomial (F := F) t a
+  obtain ⟨G, hG0Impl, argumentInProof_417⟩ := isAlgebraicField.coeffNeBinaryPolynomial (F := F) t a
     (Algebra.IsAlgebraic.isAlgebraic a)
-  refine ⟨G.totalDegree, ![t, a], G, ?_, hG0Impl, hPolynomialEqZero_2, le_rfl⟩
+  refine ⟨G.totalDegree, ![t, a], G, ?_, hG0Impl, argumentInProof_417, le_rfl⟩
   have hadj := adjoin_adjoin_left F {t} {a}
   rw [hTop, restrictScalars_top] at hadj
   have hr : Set.range ![t, a] = {t} ∪ {a} := by

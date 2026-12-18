@@ -45,7 +45,7 @@ def CoeffEvalCondition (γ : ℕ → FlipCondition D.n ℤ) (t : MatrixMvPolynom
   ad D.L ℤ t *ᵥ b = 0 → (∀ i, (3 : ℤ) ^ (j + m) ∣ (γ (3 ^ (j + m)) *ᵥ a - a) i ∧ (3 : ℤ) ^ (j + m) ∣ (γ (3 ^ (j + m)) *ᵥ b - b) i) →
     ∀ i, (3 : ℤ) ^ j ∣ (ad D.L ℤ a *ᵥ b) i
 def TrdegOverCondition_2 (p E : ℕ) (γ : ℕ → FlipCondition D.n ℤ) (w : ℕ → memPts D.n) (δ : FlipCondition D.n ℚ) : Prop :=
-  (NumberFieldDifferentiableOnCondition → ∃ η ∈ Algebra.adjoin ℚ {δ}, δ ∈ Algebra.adjoin ℚ {η} ∧ D.Hom D η ∧ (∃ N ≤ E, ∃ j, MvPolynomialIsHomogeneousCondition_2 (N * p ^ j) η) ∧
+  (UniformZeroFreeStrip → ∃ η ∈ Algebra.adjoin ℚ {δ}, δ ∈ Algebra.adjoin ℚ {η} ∧ D.Hom D η ∧ (∃ N ≤ E, ∃ j, MvPolynomialIsHomogeneousCondition_2 (N * p ^ j) η) ∧
     ∃ N ≤ E, 0 < N ∧ IsIntegral ℤ ((N : ℚ) • η)) ∧
   ∀ (N : ℕ) (g : FlipCondition D.n ℚ), subringInProof p N → D.Hom D g → MvPolynomialIsHomogeneousCondition_2 N g → (∃ A, isAlgebraicIff (γ (N ^ 2)) * g = g * isAlgebraicIff A) →
     Set.encard {Λ : Set (FlipCondition D.n ℚ) | ∃ s ∈ Algebra.adjoin ℚ {δ}, ∃ d : ℕ, D.Hom D s ∧ d.Coprime N ∧ MvPolynomialIsHomogeneousCondition_2 d s ∧
@@ -54,7 +54,7 @@ def natDegreeBound (c p : ℕ) : ℕ := c * p ^ c * ∏ i ∈ Finset.Icc 1 c, (p
 def PrimeTopCondition (P : Dt → Prop) (S : EvenAevalIdentityValuationData) : Prop := ∀ D, P D → ∃ (c : ℕ) (ζ : ℂ), 0 < c ∧ IsAlgebraic ℚ ζ ∧
   ∀ p (v : MatrixSubmoduleArithmeticAction p) y γ, c < p → v.σ ζ = ζ → ValuationCondition (S.C D) v y → (S.C D).SrcTgtCoreConditionToRData v.σ y y γ →
     ∃ E e x w 𝔱 δ₀ δ, SubmoduleParSubalgebraMatrixBindData (S.C D) v y γ c E e x w 𝔱 δ₀ δ ∧ e ∣ natDegreeBound c p ∧ TrdegOverCondition_2 p (p ^ c) γ w δ
-def BoxSubmoduleCondition (P : Dt → Prop) (S : EvenAevalIdentityValuationData) : Prop := NumberFieldDifferentiableOnCondition → ∀ D, P D → ∃ c : ℕ, 0 < c ∧ ∀ y k η U (t : MatrixMvPolynomialCondition D.n ℤ) (B : ℕ), (S.C D).subalgebraInProof k y →
+def BoxSubmoduleCondition (P : Dt → Prop) (S : EvenAevalIdentityValuationData) : Prop := UniformZeroFreeStrip → ∀ D, P D → ∃ c : ℕ, 0 < c ∧ ∀ y k η U (t : MatrixMvPolynomialCondition D.n ℤ) (B : ℕ), (S.C D).subalgebraInProof k y →
   (S.C D).DerivationMvPolynomialCondition k y η → D.IntegralIdentityLogCondition U y → D.MatrixSubmoduleCondition U B → (∀ i, |t i| ≤ B) → zeroLocusGt t ∈ U → (∀ a ∈ U, ad D.L ℚ (zeroLocusGt t) *ᵥ a = 0) →
   (∃ a ∈ U, ∀ b, ad D.L ℚ a *ᵥ b = 0 → b ∈ U) → let X : ℝ := Module.finrank ℚ k + η + B + 2
   ∃ (r : ℕ) (k₁ : IntermediateField ℚ ℂ) (_ : NumberField k₁), 0 < r ∧ Real.log r ≤ X ^ c ∧ Module.finrank ℚ k₁ ≤ c ∧
@@ -83,7 +83,7 @@ def SingleSubmoduleSpanCoprimeData.K (A : Subring R) : Submonoid (FlipCondition 
 def SingleSubmoduleSpanCoprimeData.AddMonoidAlgebraCondition (A : Subring R) (μ : Fin l → ℤ) (ϖ : Rˣ) (b : FlipCondition n R) : Prop :=
   ∃ k ∈ H.K A, ∃ k' ∈ H.K A, b = k * H.finrankEqSubmodule μ ϖ * k'
 def MvPolynomialSubgroupCondition_8 : Prop := ∀ n l (H : SingleSubmoduleSpanCoprimeData n l) (μ : Fin l → ℤ), (∀ i, |H.wt i ⬝ᵥ μ| ≤ 1) → (∀ i, ad H.L ℤ (Pi.single i 1) ^ 3 = 0 ∨
-    H.wt i = 0) → (isKillingDistinct H.L ℚ).det ≠ 0 → ∃ c : ℕ, ∀ (F : Type) [Field F] (O : ValuationSubring F) (ϖ : Fˣ) (hϖ : ϖ.1 ∈ O),
+    H.wt i = 0) → (killingMatrix H.L ℚ).det ≠ 0 → ∃ c : ℕ, ∀ (F : Type) [Field F] (O : ValuationSubring F) (ϖ : Fˣ) (hϖ : ϖ.1 ∈ O),
   IsLocalRing.maximalIdeal O = Ideal.span {⟨ϖ.1, hϖ⟩} → IsNoetherianRing O → IsUnit (c.factorial : O) →
   ∀ lam b, H.AddMonoidAlgebraCondition O.toSubring μ ϖ b → H.AddMonoidAlgebraCondition O.toSubring μ ϖ (H.finrankEqSubmodule (-lam) ϖ * b * H.finrankEqSubmodule lam ϖ) →
     ∃ B : FlipCondition n (Polynomial F), (∀ i j, (B i j).natDegree ≤ c) ∧ B.map (Polynomial.eval 0) = b ∧

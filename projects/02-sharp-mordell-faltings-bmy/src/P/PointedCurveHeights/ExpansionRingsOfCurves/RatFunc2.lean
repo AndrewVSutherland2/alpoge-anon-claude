@@ -83,7 +83,7 @@ theorem separableIdentity_2 {F : Type} [Field F] [PerfectField F] (hPW : Perfect
     rw [Ideal.mem_span_singleton, hf, Ideal.mem_comap, hI (aeval u p) (e p) (he p).symm]
   have hmapImpl : I = (Ideal.span {f}).map e := by
     rw [hspanImpl, Ideal.map_comap_of_surjective _ e.surjective]
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     apply hI0
     rw [hmapImpl, Ideal.span_singleton_eq_bot.mpr rfl, Ideal.map_bot]
@@ -91,7 +91,7 @@ theorem separableIdentity_2 {F : Type} [Field F] [PerfectField F] (hPW : Perfect
   have hIsRadicalEqIdeal : IsRadical f := fun n y hy => Ideal.mem_span_singleton.mp
     (hJImpl (Ideal.mem_radical_iff.mpr ⟨n, Ideal.mem_span_singleton.mpr hy⟩))
   refine ⟨PerfectField.separable_iff_squarefree.mpr
-    ((isRadical_iff_squarefree_of_ne_zero rEqZero).mp hIsRadicalEqIdeal), ?_⟩
+    ((isRadical_iff_squarefree_of_ne_zero argumentInProof_438).mp hIsRadicalEqIdeal), ?_⟩
   rw [← finrank_quotient_span_eq_natDegree, ← hdegImpl]
   exact (Ideal.quotientEquivAlg _ I e hmapImpl).toLinearEquiv.finrank_eq
 

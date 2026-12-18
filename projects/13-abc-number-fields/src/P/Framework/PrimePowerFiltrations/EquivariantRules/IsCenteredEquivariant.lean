@@ -48,17 +48,17 @@ theorem distBound_140 {I I' : Finset MixedAlphabetIndex} (hd : Disjoint I I') {Z
       2 * dist x (projFixedByStabilizer Z x) * radius (polynomialIff (projFixedByStabilizer Z' y)) := by
   obtain ⟨cone, closed⟩ := submoduleMatrixIsClosed (X := W.M.F) (pairVariables Z Z')
   obtain ⟨fx, mvPolynomialBound_2, -⟩ := projIdentity (submoduleMatrixIsClosed Z).1 (submoduleMatrixIsClosed Z).2 x
-  obtain ⟨xEqZero, subIsSymm, -⟩ := projIdentity (submoduleMatrixIsClosed Z').1 (submoduleMatrixIsClosed Z').2 y
+  obtain ⟨argumentInProof_444, subIsSymm, -⟩ := projIdentity (submoduleMatrixIsClosed Z').1 (submoduleMatrixIsClosed Z').2 y
   have pxImpl := powEqProj (submoduleMatrixIsClosed Z).1 (submoduleMatrixIsClosed Z).2 x
   change IsFixedByStabilizer Z (projFixedByStabilizer Z x) at fx
-  change IsFixedByStabilizer Z' (projFixedByStabilizer Z' y) at xEqZero
+  change IsFixedByStabilizer Z' (projFixedByStabilizer Z' y) at argumentInProof_444
   change conePairing x (projFixedByStabilizer Z x) = radius (projFixedByStabilizer Z x) ^ 2 at mvPolynomialBound_2
   change conePairing y (projFixedByStabilizer Z' y) = radius (projFixedByStabilizer Z' y) ^ 2 at subIsSymm
   change _ = radius (projFixedByStabilizer Z x) ^ 2 + dist x (projFixedByStabilizer Z x) ^ 2 at pxImpl
   generalize hx₀ : projFixedByStabilizer Z x = x₀ at *
   generalize hy₀ : projFixedByStabilizer Z' y = y₀ at *
   have hRenamingZIdentityIdentity := fx.renamingZIdentity hZImpl
-  have subringInProof_81 := xEqZero.renamingZIdentity hZ'
+  have subringInProof_81 := argumentInProof_444.renamingZIdentity hZ'
   have step₁ : radius (projFixedByStabilizer (pairVariables Z Z') (x ⊞₂ y)) ≤ radius (projFixedByStabilizer (pairVariables Z Z') (x ⊞₂ y₀)) :=
     projBound cone closed fun u hu => hy₀ ▸ matrixBound_100 hd hZ' hN hx hy fun g J hg r hJImpl =>
       hu g (funext fun ω => Prod.ext (congrFun (Renaming.zIdentity_2 r hJImpl hZImpl) ω) (congrFun hg ω))
@@ -81,7 +81,7 @@ theorem distBound_140 {I I' : Finset MixedAlphabetIndex} (hd : Disjoint I I') {Z
     rw [matrixIdentity y₀, matrixIdentity y₀, matrixIdentity y₀, matrixEqZero_6 hd hN hx subringInProof_81] at h₃
     linarith
   have mem : x₀ ⊞₂ y₀ ∈ {v : W.M.F | IsFixedByStabilizer (pairVariables Z Z') v} :=
-    cone.box _ (fx.mono (submoduleInjective Z Z')) _ (xEqZero.mono (submoduleInjective_2 Z Z'))
+    cone.box _ (fx.mono (submoduleInjective Z Z')) _ (argumentInProof_444.mono (submoduleInjective_2 Z Z'))
   have isOpenMemTarget := (projIdentity cone closed (x ⊞₂ y)).2.2.2.2 _ mem
   rw [powEqMatrix, matrixEqZero_6 hd hN₀ hRenamingZIdentityIdentity subringInProof_81, dist_comm] at isOpenMemTarget
   have sq := pow_le_pow_left₀ (valueNonneg _) step₁ 2
@@ -232,9 +232,9 @@ private theorem monoSubmoduleInjectiveEq {x y : (MixedSampleSpace → Γ) → W.
   have fx := (hx.aevalEqU t.indAInProof).mono (submoduleInjective A Z)
   have subringInProof_8 := hz.mono (submoduleInjective_2 A Z)
   have n := hy.isCentered D t.indAInProof_2
-  have xEqZero := hy.eqv.aevalEqU t.indAInProof_2
-  exact ⟨by rw [(distIdentity_3 t.indepInProof_8 n xEqZero fx subringInProof_8).2, boxMidIdentityEq (y D)],
-    by rw [boxMidIdentityEq (x A), (distIdentity_3 t.indepInProof_8 n xEqZero subringInProof_8 fx).2]⟩
+  have argumentInProof_444 := hy.eqv.aevalEqU t.indAInProof_2
+  exact ⟨by rw [(distIdentity_3 t.indepInProof_8 n argumentInProof_444 fx subringInProof_8).2, boxMidIdentityEq (y D)],
+    by rw [boxMidIdentityEq (x A), (distIdentity_3 t.indepInProof_8 n argumentInProof_444 subringInProof_8 fx).2]⟩
 set_option linter.unusedVariables false in
 theorem subringInProof_7 {x y : (MixedSampleSpace → Γ) → W.M.F} (hx : Eqv x) (hy : IsCenteredEquivariant y) (h : Le x y) {Z : MixedSampleSpace → Δ} (hZImpl : Loc Z) {f : Δ → Γ}
     {z : W.M.F} (hz : IsFixedByStabilizer Z z) (h' : IndepDistCondition 0 y Z f z) : IndepDistCondition 0 x Z f z := by
@@ -314,11 +314,11 @@ theorem powLeMatrix {δ : ℝ} {q : (MixedSampleSpace → Γ) → W.M.F} (hq : I
   rw [matrixEqPow, supportIdentity, norm] at low
   rw [norm] at evalBoundInProof
   have up := matrixBound (q E ⊞₂ y) s (ϱ • entropyFiltration W E)
-  have off : ∀ v : W.M.F, IsFixedByStabilizer Z v → IdealIndRenameBindData (B.top W) (B.existsCharZeroIsAlgClosed W) v := fun v hvImpl =>
-    (B.topInProof.sEqStep v).1 (FamElimInrDepNilData.lamInProof_4 (hvImpl.existsMvPolynomialAeval hB'))
-  have comapBoundZeroLeOneLe : IdealIndRenameBindData (B.top W) (B.existsCharZeroIsAlgClosed W) (q E ⊞₂ y) :=
-    IdealIndRenameBindData.box B.topInProof ((B.topInProof.sEqStep _).1 (FamElimInrDepNilData.topInProof_3 ((hq.eqv.aevalEqU hE).on hB.ge))) (off y hy)
-  rw [flat, ← hB.top, IdealIndRenameBindData.matrixBound (valueEqZero_12 B.topInProof ϱ) ((off _ algebraMapIdentity_5).stepCondition ϱ) (comapBoundZeroLeOneLe.stepCondition ϱ),
+  have off : ∀ v : W.M.F, IsFixedByStabilizer Z v → ConePairingsCancelAt (B.top W) (B.smulNegCoordinateFiltration W) v := fun v hvImpl =>
+    (B.topInProof.sEqStep v).1 (RenamedBlock.lamInProof_4 (hvImpl.existsMvPolynomialAeval hB'))
+  have comapBoundZeroLeOneLe : ConePairingsCancelAt (B.top W) (B.smulNegCoordinateFiltration W) (q E ⊞₂ y) :=
+    ConePairingsCancelAt.box B.topInProof ((B.topInProof.sEqStep _).1 (RenamedBlock.topInProof_3 ((hq.eqv.aevalEqU hE).on hB.ge))) (off y hy)
+  rw [flat, ← hB.top, ConePairingsCancelAt.matrixBound (valueEqZero_12 B.topInProof ϱ) ((off _ algebraMapIdentity_5).stepCondition ϱ) (comapBoundZeroLeOneLe.stepCondition ϱ),
     matrixIdentity_167 ind (hq.isCentered E hE) (hq.eqv.aevalEqU hE) hy algebraMapIdentity_5, matrixIdentity _ s, matrixIdentity y] at up
   linarith
 theorem polynomialIffBound {δ : ℝ} {y q : (MixedSampleSpace → Γ) → W.M.F} (hy : Eqv y) (hq : IsCenteredEquivariant q) (h : DistSubmoduleCondition δ y q) {E : MixedSampleSpace → Γ} (hE : IsUniformLocal E) :

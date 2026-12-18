@@ -112,7 +112,7 @@ theorem logLePow_23 {k D c : ℕ} (hk : 2 ≤ k) {N p : ℝ} (hN : 0 < N) (trans
     · rw [Nat.cast_zero, zero_pow (by omega)] at transcendentalZMod
       exact absurd transcendentalZMod hN.not_ge
     · exact Nat.cast_pos.2 h
-  have differentiableOnEqExp : Real.log (2 * N) ≤ k * (D + 1) := by
+  have argumentInProof_397 : Real.log (2 * N) ≤ k * (D + 1) := by
     have h₁ : Real.log N ≤ k * Real.log D := (Real.log_le_log hN transcendentalZMod).trans_eq (Real.log_pow _ _)
     have h₂ : Real.log D ≤ D := (Real.log_le_sub_one_of_pos hD).trans (by linarith)
     have h₃ : Real.log 2 ≤ 1 := (Real.log_le_sub_one_of_pos two_pos).trans (by norm_num)
@@ -122,7 +122,7 @@ theorem logLePow_23 {k D c : ℕ} (hk : 2 ≤ k) {N p : ℝ} (hN : 0 < N) (trans
     exact_mod_cast (Nat.lt_two_pow_self (n := D)).trans_le (Nat.pow_le_pow_left hk D)
   calc 4 * Real.log (2 * N) ≤ k ^ 2 * (k * k ^ D) * 1 := by
         rw [mul_one]
-        exact (mul_le_mul_of_nonneg_left (differentiableOnEqExp.trans (by gcongr)) (by norm_num)).trans (by gcongr; nlinarith)
+        exact (mul_le_mul_of_nonneg_left (argumentInProof_397.trans (by gcongr)) (by norm_num)).trans (by gcongr; nlinarith)
     _ ≤ k ^ 2 * (k * k ^ D) * (k ^ c * p) := by gcongr
     _ = _ := by
         push_cast

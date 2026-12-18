@@ -242,15 +242,15 @@ theorem valueEqEval_5 {δ : ℕ} {Δ : MvPolynomial (Fin 3 →₀ ℕ) ℤ} (hδ
   have hdetImpl := evalNeZero_32 i hδ2
   change evalIdentity_27 i δ (i + 1) (i + 1) * evalIdentity_27 i δ (i + 2) (i + 2) -
     evalIdentity_27 i δ (i + 1) (i + 2) * evalIdentity_27 i δ (i + 2) (i + 1) ≠ 0 at hdetImpl
-  have subNeZero := first 1 0
+  have argumentInProof_440 := first 1 0
   have hPermIdentity := first 0 1
-  push_cast at subNeZero hPermIdentity
+  push_cast at argumentInProof_440 hPermIdentity
   have hb1 : matrixInProof_137 i δ (b (i + 1)) = 0 := by
     refine (mul_eq_zero.mp ?_).resolve_left hdetImpl
-    linear_combination evalIdentity_27 i δ (i + 2) (i + 2) * subNeZero - evalIdentity_27 i δ (i + 1) (i + 2) * hPermIdentity
+    linear_combination evalIdentity_27 i δ (i + 2) (i + 2) * argumentInProof_440 - evalIdentity_27 i δ (i + 1) (i + 2) * hPermIdentity
   have hb2 : matrixInProof_137 i δ (b (i + 2)) = 0 := by
     refine (mul_eq_zero.mp ?_).resolve_left hdetImpl
-    linear_combination evalIdentity_27 i δ (i + 1) (i + 1) * hPermIdentity - evalIdentity_27 i δ (i + 2) (i + 1) * subNeZero
+    linear_combination evalIdentity_27 i δ (i + 1) (i + 1) * hPermIdentity - evalIdentity_27 i δ (i + 2) (i + 1) * argumentInProof_440
   have hm1 : b (i + 1) ∈ idealMvPolynomial_22 i δ := by
     have h := matrixMembership_36 i δ (b (i + 1)); rwa [hb1, sub_zero] at h
   have hm2Impl : b (i + 2) ∈ idealMvPolynomial_22 i δ := by

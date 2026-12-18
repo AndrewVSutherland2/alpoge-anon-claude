@@ -4,8 +4,8 @@ import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.ArtinReciprocity.RelNormPrimes
 import P.ClassFieldTheory.ArtinReciprocity.HasSumGtIdeal
 import P.ClassFieldTheory.ArtinReciprocity.PrimeIdealZetaSumBound
-import P.ClassFieldTheory.ArtinReciprocity.DedekindZetaIdentity
-import P.ClassFieldTheory.IdealLSeries.DedekindZetaEqLog
+import P.ClassFieldTheory.ArtinReciprocity.DedekindZetaOfRealIm
+import P.ClassFieldTheory.IdealLSeries.LogDedekindZetaLePrimeIdealZetaSum
 import P.ClassFieldTheory.ArtinReciprocity.PrimeIdealZetaSumNonPrimeNormLe
 import P.ClassFieldTheory.ArtinReciprocity.PrimeUnder
 import P.ClassFieldTheory.ArtinReciprocity.OneLeCardIdeal
@@ -140,8 +140,8 @@ theorem existsNhdsWithinIoi {K F : Type} [Field K] [NumberField K] [Field F] [Nu
       |(Module.finrank K F : ℝ) * (AlgebraMapCondition_5.relNormPrimes K F m).primeIdealZetaSum s -
         Real.log (1 / (s - 1))| ≤ C := by
   classical
-  obtain ⟨C1, h1⟩ := AlgebraMapCondition_5.dedekindZetaIdentity F
-  obtain ⟨C2Impl, h2⟩ := AlgebraMapCondition_5.dedekindZetaEqLog F
+  obtain ⟨C1, h1⟩ := AlgebraMapCondition_5.abs_log_dedekindZeta_sub_le F
+  obtain ⟨C2Impl, h2⟩ := AlgebraMapCondition_5.log_dedekindZeta_le_primeIdealZetaSum F
   obtain ⟨fEqFinrank, h3⟩ := AlgebraMapCondition_5.primeIdealZetaSum_nonPrimeNorm_le F
   obtain ⟨logHeightDistinct, h4⟩ := AlgebraMapCondition_5.primeIdealZetaSum_primeNorm_le (K := K) (M := F) hm
   obtain ⟨matrixLeSubmodule, h5⟩ := SepUnivSummableNatRpowInvTheory.univStrictBound_3 F

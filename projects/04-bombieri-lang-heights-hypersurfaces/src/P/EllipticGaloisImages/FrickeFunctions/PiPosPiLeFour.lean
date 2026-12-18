@@ -86,7 +86,7 @@ theorem piPosPiLeFour : ModularGroupLogCondition := by
     · nlinarith
     · have hlowImpl := expLeNorm_12 τ h2
       have hjposImpl : 0 < ‖modularFormDiscriminant τ‖ := lt_of_lt_of_le (Real.exp_pos _) hlowImpl
-      have differentiableOnEqExp : 2 * π * τ.im - 100 ≤ Real.log ‖modularFormDiscriminant τ‖ := by
+      have argumentInProof_397 : 2 * π * τ.im - 100 ≤ Real.log ‖modularFormDiscriminant τ‖ := by
         rw [← Real.log_exp (2 * π * τ.im - 100)]
         exact Real.log_le_log (Real.exp_pos _) hlowImpl
       have : Real.log ‖modularFormDiscriminant τ‖ ≤ log⁺ ‖modularFormDiscriminant τ‖ := by
@@ -94,14 +94,14 @@ theorem piPosPiLeFour : ModularGroupLogCondition := by
       linarith
   ·
     have hupImpl := normLeExp_33 τ hy
-    have differentiableOnEqExp : Real.log ‖modularFormDiscriminant τ‖ ≤ 2 * π * τ.im + 100 := by
+    have argumentInProof_397 : Real.log ‖modularFormDiscriminant τ‖ ≤ 2 * π * τ.im + 100 := by
       rcases (norm_nonneg (modularFormDiscriminant τ)).eq_or_lt with h0 | h0
       · rw [← h0, Real.log_zero]; nlinarith
       · rw [← Real.log_exp (2 * π * τ.im + 100)]
         exact Real.log_le_log h0 hupImpl
     have : log⁺ ‖modularFormDiscriminant τ‖ ≤ 2 * π * τ.im + 100 := by
       rw [Real.posLog_apply]
-      exact max_le (by nlinarith) differentiableOnEqExp
+      exact max_le (by nlinarith) argumentInProof_397
     linarith
 
 end Corollaries

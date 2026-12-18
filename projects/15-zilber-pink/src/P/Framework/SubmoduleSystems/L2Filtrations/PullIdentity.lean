@@ -56,10 +56,10 @@ private theorem arithmeticActionIdentity_83 {q r e : ℕ} (x : Fin e → M.W) (j
   simp [comapEqValuation, h]
 
 private theorem addMembership_25 (hg : g.det ≠ 0) (𝔟 : SaturatedFamily M) {q : ℕ} (hq : 0 < q) {R : ℕ}
-    {x : Fin (2 * (q * R) + 1) → M.W} (hx : x ∈ (GradedFamily.pull q (𝔟.supportMemIdeal g) _).1)
+    {x : Fin (2 * (q * R) + 1) → M.W} (hx : x ∈ (GradedFamily.pull q (𝔟.truncComap g) _).1)
     (f : Fin (2 * R + 1) → Fin (2 * (q * R) + 1)) (hf : ∀ i, (f i : ℕ) = q * i) :
-    (fun i => x (f i)) ∈ (𝔟.supportMemIdeal g (2 * R + 1)).1 := by
-  have hy := (iInf_le _ ⟨0, hq⟩ : GradedFamily.pull q (𝔟.supportMemIdeal g) _ ≤ _) hx
+    (fun i => x (f i)) ∈ (𝔟.truncComap g (2 * R + 1)).1 := by
+  have hy := (iInf_le _ ⟨0, hq⟩ : GradedFamily.pull q (𝔟.truncComap g) _ ≤ _) hx
   have hn : 2 * R + 1 ≤ (2 * (q * R) + 1 + q - 1 - 0) / q := by
     rw [Nat.le_div_iff_mul_le hq]
     ring_nf

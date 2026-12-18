@@ -35,7 +35,7 @@ private theorem aevalEqRename_2 {τ σ F : Type} [Field F] (f : τ → σ) (m : 
   rw [aeval_monomial, map_one, one_mul, rename_monomial, monomial_eq, Finsupp.prod_mapDomain_index
     (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)]
 
-private theorem isEtalePointEqCard {σ F : Type} [Fintype σ] [Field F] [CharZero F]
+private theorem exists_isEtalePoint_card_lt {σ F : Type} [Fintype σ] [Field F] [CharZero F]
     (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F) (t : σ → F) {g b : ℕ} (hb : g + 2 * (g * g) ≤ b)
     (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.IsEtalePoint c t) (hE : Exceptional g (S.vEqAlgebraicIndependent c t)) :
     ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition b ∧ S'.IsEtalePoint c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
@@ -59,21 +59,21 @@ private theorem isEtalePointEqCard {σ F : Type} [Fintype σ] [Field F] [CharZer
       ((totalDegreeBound_22 h).trans hK.1)) _) (boundedDegreeMvPolynomial_43 hK hK.1 ℓ)
   by_cases hμ : (aeval (Sum.elim (fun j => C (c j)) X) K : MvPolynomial σ F) = 0
   ·
-    obtain ⟨ℓ, hConstantCoeffEqZero_2, hLogLePow_13⟩ := mvPolynomialNePderiv hK0
+    obtain ⟨ℓ, argumentInProof_408, hLogLePow_13⟩ := mvPolynomialNePderiv hK0
     have hVarsSubsetUniv : ((mvPolynomialInProof_99 (ℓ.map Sum.inr) K).vars : Set (S.γ ⊕ σ)) ⊆ Set.range Sum.inl := by
       rintro (u | s) hvImpl
       · exact ⟨u, rfl⟩
       · exact absurd (hLogLePow_13 s) (pderivNeZero_3 (Finset.mem_coe.1 hvImpl))
     obtain ⟨q, hq⟩ := exists_rename_eq_of_vars_subset_range _ Sum.inl Sum.inl_injective hVarsSubsetUniv
     have hqb : Bounded (g + g * g) q :=
-      (boundedDegreeIff Sum.inl_injective).1 (hq ▸ hBoundedDegreeIdentity_11 _ hConstantCoeffEqZero_2)
+      (boundedDegreeIff Sum.inl_injective).1 (hq ▸ hBoundedDegreeIdentity_11 _ argumentInProof_408)
     have hPolynomialIntegral : q.totalDegree ≤ g := by
       rw [← renameEqTotalDegree_2 Sum.inl_injective, hq]
       exact (mvPolynomialLeTotalDegree_16 _ _).trans hK.1
     have hq0Impl : q ≠ 0 := by
       rintro rfl
       rw [map_zero] at hq
-      exact hConstantCoeffEqZero_2 hq.symm
+      exact argumentInProof_408 hq.symm
     have hLogLeU : ∀ u ∉ S.U, pderiv u q = 0 := fun u hu => rename_injective _ Sum.inl_injective (by
       rw [← pderiv_rename Sum.inl_injective, hq, pderivEqMvPolynomial_5, hKU u hu, mvPolynomialEqZero_63,
         map_zero])
@@ -237,7 +237,7 @@ theorem cutUniv : LiftCardConditionCondition := by
   have h1 : (g + 2) ^ 2 ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h2 : (g + 1) ^ g ≤ (g + 2) ^ (g + 2) :=
     (Nat.pow_le_pow_left (by omega) g).trans (Nat.pow_le_pow_right (by omega) (by omega))
-  exact ⟨fun hE => isEtalePointEqCard S c t (by nlinarith) hS isIntegralInProof_181 hE,
+  exact ⟨fun hE => exists_isEtalePoint_card_lt S c t (by nlinarith) hS isIntegralInProof_181 hE,
     fun r hr => isEtalePointLtCard S c t (by nlinarith) hσ hS isIntegralInProof_181 hr⟩
 
 end Arithmetic.V.EffectiveForm

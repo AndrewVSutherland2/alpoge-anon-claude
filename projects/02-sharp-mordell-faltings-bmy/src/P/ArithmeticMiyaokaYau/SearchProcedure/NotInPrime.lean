@@ -47,9 +47,9 @@ theorem searchProcedureGtSubalgebra (T : BallEtaleSizedIteratesData) : MvPolynom
 
 abbrev RingExpCharProveClosedDistance : Type := List SearchProcedure × List SearchProcedure × List SearchProcedure × SearchProcedure × ℕ
 
-abbrev PostCarrier : Type := List SearchProcedure × SearchProcedure
+abbrev LocallyClosedCode : Type := List SearchProcedure × SearchProcedure
 
-abbrev MonicCondition : Type := List RingExpCharProveClosedDistance × List PostCarrier
+abbrev MonicCondition : Type := List RingExpCharProveClosedDistance × List LocallyClosedCode
 
 theorem computableGt_115 : Computable fun p : RingExpCharProveClosedDistance => p.1 := Computable.fst
 theorem computableGt_43 : Computable fun p : RingExpCharProveClosedDistance => p.2.1 := Computable.fst.comp Computable.snd

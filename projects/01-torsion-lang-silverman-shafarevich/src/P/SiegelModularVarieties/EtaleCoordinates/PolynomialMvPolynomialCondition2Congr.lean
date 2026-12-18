@@ -139,12 +139,12 @@ theorem fullSwap : SubmoduleMatrixSubmoduleCondition_3 := by
 theorem fillHnorm : IdealMvPolynomialCondition_27 := by
   intro fill f2 g m _ U n P i h S Γ hP hind halg hΓ hcov ⟨p0, hp0⟩ hS z hz h0
   obtain ⟨hnorm, hDepPos_3⟩ := f2 m n P i hP hind halg
-  have hloc : ∀ finsuppStrictBound, MvPolynomial.eval finsuppStrictBound h ≠ 0 → ∃ r > 0, ∃ 𝓑 : Set ((Fin n → ℂ) → m → ℂ), 𝓑.Finite ∧
-      (∀ φ ∈ 𝓑, AnalyticOnNhd ℂ φ (ball finsuppStrictBound r) ∧
-        ∀ w ∈ ball finsuppStrictBound r, φ w ∈ (fun p : inrIdentitySubmodule g (Fin n) Empty => U.x p.2.1) '' S ∧ φ w ∘ i = w) ∧
-      ∀ y ∈ (fun p : inrIdentitySubmodule g (Fin n) Empty => U.x p.2.1) '' S, y ∘ i ∈ ball finsuppStrictBound r → ∃ φ ∈ 𝓑, φ (y ∘ i) = y := by
-    intro finsuppStrictBound hw0
-    obtain ⟨r, hr, 𝓑, hfin, hB, hc⟩ := hcov.loc finsuppStrictBound hw0
+  have hloc : ∀ argumentInProof_399, MvPolynomial.eval argumentInProof_399 h ≠ 0 → ∃ r > 0, ∃ 𝓑 : Set ((Fin n → ℂ) → m → ℂ), 𝓑.Finite ∧
+      (∀ φ ∈ 𝓑, AnalyticOnNhd ℂ φ (ball argumentInProof_399 r) ∧
+        ∀ w ∈ ball argumentInProof_399 r, φ w ∈ (fun p : inrIdentitySubmodule g (Fin n) Empty => U.x p.2.1) '' S ∧ φ w ∘ i = w) ∧
+      ∀ y ∈ (fun p : inrIdentitySubmodule g (Fin n) Empty => U.x p.2.1) '' S, y ∘ i ∈ ball argumentInProof_399 r → ∃ φ ∈ 𝓑, φ (y ∘ i) = y := by
+    intro argumentInProof_399 hw0
+    obtain ⟨r, hr, 𝓑, hfin, hB, hc⟩ := hcov.loc argumentInProof_399 hw0
     refine ⟨r, hr, (fun σ w => U.x (σ w).1) '' 𝓑, hfin.image _, ?_, ?_⟩
     · rintro _ ⟨σ, hσ, rfl⟩
       obtain ⟨h1, h2⟩ := hB σ hσ

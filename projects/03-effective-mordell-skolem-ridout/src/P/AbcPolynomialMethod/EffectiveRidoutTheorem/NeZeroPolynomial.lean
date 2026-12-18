@@ -37,7 +37,7 @@ theorem evalEqZero_177 {i : Fin 2} {v : Fin 2 → ℚ} (hvImpl : v i = 0) {p : M
 
 theorem coeffNeZero_22 {d : ℕ} {f : Polynomial ℤ} (hd : f.natDegree = d) (hd2Impl : 2 ≤ d)
     (hirr : Irreducible (f.map (Int.castRingHom ℚ))) : f.coeff 0 ≠ 0 := by
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hirr.ne_zero (Polynomial.map_zero _)
   intro h0
@@ -45,19 +45,19 @@ theorem coeffNeZero_22 {d : ℕ} {f : Polynomial ℤ} (hd : f.natDegree = d) (hd
     rw [Polynomial.X_dvd_iff, Polynomial.coeff_map, h0, map_zero]
   have hdegImpl := Polynomial.degree_eq_degree_of_associated (Polynomial.irreducible_X.associated_of_dvd hirr hX)
   rw [Polynomial.degree_X, Polynomial.degree_map_eq_of_injective (RingHom.injective_int _),
-    Polynomial.degree_eq_natDegree rEqZero, hd] at hdegImpl
+    Polynomial.degree_eq_natDegree argumentInProof_438, hd] at hdegImpl
   have h1 : d = 1 := by exact_mod_cast hdegImpl.symm
   omega
 
 theorem neZeroPolynomial_3 : PolynomialNatDegreeCondition_10 := by
   intro d f hd hd2Impl hirr
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hirr.ne_zero (Polynomial.map_zero _)
   have hlead : (f.coeff d : ℚ) ≠ 0 := by
     have : f.coeff d ≠ 0 := by
       rw [← hd]
-      exact Polynomial.leadingCoeff_ne_zero.mpr rEqZero
+      exact Polynomial.leadingCoeff_ne_zero.mpr argumentInProof_438
     exact_mod_cast this
   have hc0 : (f.coeff 0 : ℚ) ≠ 0 := by exact_mod_cast coeffNeZero_22 hd hd2Impl hirr
   refine ⟨⟨?_, ?_⟩, ?_⟩

@@ -145,7 +145,7 @@ theorem iffSubmoduleSpan_2 {X : ℕ} (L : LieSubalgebra ℚ (Matrix ι ι ℚ)) 
     obtain ⟨N, hN, a, ha⟩ := valuationEqSubring q
     have hALeL : a.map (Int.cast : ℤ → ℚ) = (N : ℚ) • q := by
       ext i j; simp [ha]
-    obtain ⟨m, hm, charZeroSubEqZero⟩ := h2 a (by
+    obtain ⟨m, hm, argumentInProof_395⟩ := h2 a (by
       show a.map (Int.cast : ℤ → ℚ) ∈ L
       rw [hALeL]; exact L.smul_mem _ hq)
     have hclImpl : ∀ z ∈ AddSubgroup.closure (Set.range fun k => encodeBound_2 X (c k)), z.map (Int.cast : ℤ → ℚ) ∈
@@ -157,7 +157,7 @@ theorem iffSubmoduleSpan_2 {X : ℕ} (L : LieSubalgebra ℚ (Matrix ι ι ℚ)) 
       · simp
       · intro x y _ _ hx hy; rw [Matrix.map_add _ Int.cast_add]; exact Submodule.add_mem _ hx hy
       · intro x _ hx; rw [Matrix.map_neg _ Int.cast_neg]; exact Submodule.neg_mem _ hx
-    have h3 := hclImpl _ charZeroSubEqZero
+    have h3 := hclImpl _ argumentInProof_395
     have h4 : (m • a).map (Int.cast : ℤ → ℚ) = ((m * N : ℕ) : ℚ) • q := by
       ext i j
       rw [Matrix.map_apply, Matrix.smul_apply, Matrix.smul_apply]
@@ -202,9 +202,9 @@ theorem logHeightBound (R X n : ℕ) (hR : SiegelOptimalBounds.IsLarge R) (hn : 
     apply SiegelOptimalBounds.integralBoundEqMin hR
     have a : SiegelOptimalBounds.Le 0 R n := SiegelOptimalBounds.Le.subInProof_2 hn
     have b : SiegelOptimalBounds.Le 1 R (n * n) := a.mul a
-    have c : SiegelOptimalBounds.Le 2 R (n * n + 1) := b.add SiegelOptimalBounds.Le.ackBound
+    have c : SiegelOptimalBounds.Le 2 R (n * n + 1) := b.add SiegelOptimalBounds.Le.of_le_65536
     have d : SiegelOptimalBounds.Le 3 R (n * n * (n * n + 1)) := (b.mono (k := 2)).mul c
-    exact ((SiegelOptimalBounds.Le.ackBound : SiegelOptimalBounds.Le 3 R 2).mul d).mono (k := 99)
+    exact ((SiegelOptimalBounds.Le.of_le_65536 : SiegelOptimalBounds.Le 3 R 2).mul d).mono (k := 99)
   unfold finrankEqSubmodule
   calc (2 * X + 1) ^ (n * n * (n * n + 1)) ≤ ((X + 2) ^ 2) ^ (n * n * (n * n + 1)) :=
         Nat.pow_le_pow_left (by nlinarith) _

@@ -14,8 +14,8 @@ theorem torsionPoints_26 : PointConditionCondition := by
   classical
   obtain ⟨Ω, _, _, _, _, Z, Φ, ζ, n, N, f, V, hZImpl, hIdealIdentity_8, hZu, hn, hAddSubgroupDistinct, hV, hVfImpl, hfh, hfe, hCoeffIdentity_2, hclImpl, hinv⟩ :=
     mvPolynomialEqSupportMatrix hJImpl.1 hT errInProof_16 hSW torsionPoints_3 S hA hδ hH he h0
-  have memComplSingletonIff : G^[5] g + 15 ≤ G^[20] g := by
-    have := hJImpl.1.addLeMax 15 (G^[5] g)
+  have argumentInProof_436 : G^[5] g + 15 ≤ G^[20] g := by
+    have := hJImpl.1.add_le_iterate 15 (G^[5] g)
     rwa [← Function.iterate_add_apply] at this
   have hbound : 3 * n + 30 ≤ G^[99] g := by
     have := powBoundInProof_507 hJImpl.1 g

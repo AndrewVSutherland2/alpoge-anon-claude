@@ -97,10 +97,10 @@ theorem sqrtLePow_4 {S : ℝ} (hS : 100 ≤ S) {N : ℕ} (hN : S ^ 20 ≤ N) {k 
     linarith
   linarith
 
-theorem algebraMapLePow {S G : ℝ} (hS : 100 ≤ S) (hG : 1 ≤ G) (differentiableOnEqExp : Real.log G ≤ S) {N : ℕ}
+theorem algebraMapLePow {S G : ℝ} (hS : 100 ≤ S) (hG : 1 ≤ G) (argumentInProof_397 : Real.log G ≤ S) {N : ℕ}
     (hN : (N : ℝ) ≤ 2 * S ^ 20) : 4 * 10 ^ 5 * (N : ℝ) * (S ^ 3 + 1) * Real.log (G ^ 2) ≤ S ^ 30 := by
   have hS0 : 0 < S := by linarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log G := Real.log_nonneg hG
+  have argumentInProof_405 : 0 ≤ Real.log G := Real.log_nonneg hG
   have hl : Real.log (G ^ 2) ≤ 2 * S := by rw [Real.log_pow]; push_cast; linarith
   have hl2Impl : 0 ≤ Real.log (G ^ 2) := by rw [Real.log_pow]; positivity
   have h3 : S ^ 3 + 1 ≤ 2 * S ^ 3 := by nlinarith [pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1) (show (1:ℝ) ≤ S by linarith) 3]

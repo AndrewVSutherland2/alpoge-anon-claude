@@ -8,7 +8,7 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {g r : ℕ}
 
 def DifferentiableOnMatrixCondition_3 (f : Pt (g + r) → ℂ) : Prop :=
-  DifferentiableOn ℂ (fun T : Fin (g + r) → Fin (g + r) → ℂ => f (Matrix.of T)) {T | Matrix.of T ∈ detEqUniv g r}
+  DifferentiableOn ℂ (fun T : Fin (g + r) → Fin (g + r) → ℂ => f (Matrix.of T)) {T | Matrix.of T ∈ upperLeftSiegelDomain g r}
 def charPIsLocalRing (μ : subalgebraInProof_3 r ℚ) (S : Pt r) : ℂ := eeImpl (μ.map (Rat.cast : ℚ → ℂ) * S).trace
 theorem addEqMul_19 (μ : subalgebraInProof_3 r ℚ) (S S' : Pt r) : charPIsLocalRing μ (S + S') = charPIsLocalRing μ S * charPIsLocalRing μ S' := by
   rw [charPIsLocalRing, Matrix.mul_add, trace_add]; exact colIdentityMemValuationSubring.addEqMul _ _
@@ -30,8 +30,8 @@ theorem normLeExp_14 (μ : subalgebraInProof_3 r ℚ) (S : Pt r) {b : ℝ} (h : 
 
 structure valuationSubringInProof_5 (M k : ℕ) (μ : subalgebraInProof_3 r ℚ) (f : Pt (g + r) → ℂ) : Prop where
   differentiableAtGtTop : DifferentiableOnMatrixCondition_3 f
-  idx : ∀ T ∈ detEqUniv g r, ∀ S : Pt r, S.IsSymm → f (T + distBound_6 g S) = charPIsLocalRing μ S * f T
-  valuationLePow : ∃ C : ℝ, 0 ≤ C ∧ ∀ T ∈ detEqUniv g r, ‖f T‖ ≤ C * ‖spanBound M (rankLeMinpoly T)‖ ^ k * ‖charPIsLocalRing μ (ssImpl T)‖
+  idx : ∀ T ∈ upperLeftSiegelDomain g r, ∀ S : Pt r, S.IsSymm → f (T + lowerRightBlock g S) = charPIsLocalRing μ S * f T
+  valuationLePow : ∃ C : ℝ, 0 ≤ C ∧ ∀ T ∈ upperLeftSiegelDomain g r, ‖f T‖ ≤ C * ‖spanBound M (rankLeMinpoly T)‖ ^ k * ‖charPIsLocalRing μ (ssImpl T)‖
 variable {M k k' : ℕ} {μ μ' : subalgebraInProof_3 r ℚ} {f f' : Pt (g + r) → ℂ} {Q Q' Q'' : Set (subalgebraInProof_3 r ℚ)}
 theorem valuationSubringInProof_5.add (h : valuationSubringInProof_5 M k μ f) (h' : valuationSubringInProof_5 M k μ f') : valuationSubringInProof_5 M k μ (f + f') := by
   obtain ⟨C, p, b⟩ := h.valuationLePow
@@ -139,7 +139,7 @@ theorem normDFunLikeEq (h : μ.IsSymm) (h' : μ'.IsSymm) (e : aevalIdentity_3 μ
   exact_mod_cast (by nlinarith : (μ i j : ℝ) = μ' i j)
 
 def IsAlgebraicInlIdentityCondition (Γ : Subgroup (submoduleAddSubmonoid (g + r))) (k : ℕ) (f : Pt (g + r) → ℂ) : Prop :=
-  ∀ γ ∈ Γ, ∀ T ∈ detEqUniv g r, f (arithmeticActionImpl γ.1 T) = (den γ.1 T).det ^ k * f T
+  ∀ γ ∈ Γ, ∀ T ∈ upperLeftSiegelDomain g r, f (arithmeticActionImpl γ.1 T) = (den γ.1 T).det ^ k * f T
 theorem split (H : LstSubgroupCondition) {Γ : Subgroup (submoduleAddSubmonoid (g + r))} (hΓ : ∀ γ ∈ Γ, baseVarInProof γ) (h : f ∈ submoduleInProof_61 g M k' Q) (q : ∀ μ ∈ Q, μ.IsSymm)
     (i : IsAlgebraicInlIdentityCondition Γ k f) : ∃ (s : Finset (subalgebraInProof_3 r ℚ)) (c : subalgebraInProof_3 r ℚ → Pt (g + r) → ℂ),
       (∀ μ ∈ s, μ ∈ Q ∧ valuationSubringInProof_5 M k' μ (c μ) ∧ IsAlgebraicInlIdentityCondition Γ k (c μ)) ∧ f = ∑ μ ∈ s, c μ := by
@@ -183,7 +183,7 @@ theorem expIdentity_10 (H : LstSubgroupCondition) {𝒯} (l : MatrixZModConditio
     (singleMembership : ∃ G : Set (submoduleAddSubmonoid (g + r)), G.Finite ∧ ∀ γ ∈ Γ, ∃ γ' ∈ G, γ' ∈ Γ ∧ γ'⁻¹ * γ ∈ Γ₁)
     {𝒬 : ℕ → Set (subalgebraInProof_3 r ℚ)} (q : SubalgebraEndIdemSupportIdentityData 𝒬) {d : ℕ} (h : f ∈ submoduleInProof_61 g M (2 * k) (𝒬 d)) (i : IsAlgebraicInlIdentityCondition Γ₁ k f) :
     ∃ n, ∃ F ∈ submoduleInProof_61 g M (2 * (n * k)) (𝒬 (n * d)), IsAlgebraicInlIdentityCondition Γ (n * k) F ∧
-      ∀ T ∈ detEqUniv g r, F T = 0 ↔ ∃ γ ∈ Γ, f (arithmeticActionImpl γ.1 T) = 0 := by
+      ∀ T ∈ upperLeftSiegelDomain g r, F T = 0 ↔ ∃ γ ∈ Γ, f (arithmeticActionImpl γ.1 T) = 0 := by
   obtain ⟨G, subgroupInProof_16, singleMembership⟩ := singleMembership
   have : Finite (Γ ⧸ Γ₁.subgroupOf Γ) := Set.finite_univ_iff.1
     (((subgroupInProof_16.preimage Subtype.val_injective.injOn).image QuotientGroup.mk).subset fun x _ => by
@@ -191,12 +191,12 @@ theorem expIdentity_10 (H : LstSubgroupCondition) {𝒯} (l : MatrixZModConditio
       obtain ⟨γ', a, b, c⟩ := singleMembership γ γ.2
       exact ⟨⟨γ', b⟩, a, QuotientGroup.eq.2 c⟩)
   have := Fintype.ofFinite (Γ ⧸ Γ₁.subgroupOf Γ)
-  have k1Impl : ∀ γ ∈ Γ, ∀ δ ∈ Γ, ∀ T ∈ detEqUniv g r, idealInProof k δ f (arithmeticActionImpl γ.1 T) = (den γ.1 T).det ^ k * idealInProof k (δ * γ) f T :=
+  have k1Impl : ∀ γ ∈ Γ, ∀ δ ∈ Γ, ∀ T ∈ upperLeftSiegelDomain g r, idealInProof k δ f (arithmeticActionImpl γ.1 T) = (den γ.1 T).det ^ k * idealInProof k (δ * γ) f T :=
     fun γ a δ b T t => by
       change f _ / _ = _ * (f _ / _)
       have := H.matrixNeZero_3 (hΓ γ a) t
       rw [H.addMemIsUnitNonsingInvIff (hΓ γ a) (hΓ δ b) t, H.denIdentity_3 (hΓ γ a) (hΓ δ b) t, mul_pow]; field_simp
-  have k2Impl : ∀ γ : Γ, ∀ T ∈ detEqUniv g r,
+  have k2Impl : ∀ γ : Γ, ∀ T ∈ upperLeftSiegelDomain g r,
       idealInProof k ((QuotientGroup.mk γ : Γ ⧸ Γ₁.subgroupOf Γ).out : Γ).1⁻¹ f T = idealInProof k γ.1⁻¹ f T := fun γ T t => by
     obtain ⟨η, e⟩ := QuotientGroup.mk_out_eq_mul (Γ₁.subgroupOf Γ) γ
     have a := hΓ _ (Γ.inv_mem γ.2)

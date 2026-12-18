@@ -94,7 +94,7 @@ theorem subalgebraLeCard_3 (R : SubalgebraGamPrimitiveElementData subalgebraInPr
     _ = _ := by ring
 
 theorem powLeSqrt_9 (G e x n a₀ valueEqZero_22 : ℝ) (hG : 0 ≤ G) (he : 0 ≤ e) (hx : 2 ≤ x)
-    (hxC : 6912 * G ^ 2 * (1 + e) ^ 2 ≤ x) (hn0Impl : 0 ≤ n) (hn : n ≤ 2 * x) (hAlgebraMapNeZero : 0 ≤ valueEqZero_22)
+    (hxC : 6912 * G ^ 2 * (1 + e) ^ 2 ≤ x) (hn0Impl : 0 ≤ n) (hn : n ≤ 2 * x) (argumentInProof_405 : 0 ≤ valueEqZero_22)
     (hl : valueEqZero_22 ≤ 2 * (1 + e) * x) (ha : 0 ≤ a₀) :
     G * valueEqZero_22 * (1 + valueEqZero_22) * (96 * G * n ^ 2 * a₀ * (x ^ 27)⁻¹) ≤ a₀ / (3 * Real.sqrt x) := by
   have hx0 : 0 < x := by linarith
@@ -110,7 +110,7 @@ theorem powLeSqrt_9 (G e x n a₀ valueEqZero_22 : ℝ) (hG : 0 ≤ G) (he : 0 �
     calc G * valueEqZero_22 * (1 + valueEqZero_22) = G * (valueEqZero_22 * (1 + valueEqZero_22)) := by ring
       _ ≤ G * ((2 * (1 + e) * x) * (3 * (1 + e) * x)) :=                    mul_le_mul_of_nonneg_left this hG
       _ = 6 * G * (1 + e) ^ 2 * x ^ 2 := by ring
-  have hA0Impl : 0 ≤ G * valueEqZero_22 * (1 + valueEqZero_22) := mul_nonneg (mul_nonneg hG hAlgebraMapNeZero) (by linarith)
+  have hA0Impl : 0 ≤ G * valueEqZero_22 * (1 + valueEqZero_22) := mul_nonneg (mul_nonneg hG argumentInProof_405) (by linarith)
   have hB : n ^ 2 ≤ 4 * x ^ 2 := by nlinarith
   have hR0Impl : 0 ≤ 6 * G * (1 + e) ^ 2 * x ^ 2 :=
     mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hG) (sq_nonneg _)) (sq_nonneg _)

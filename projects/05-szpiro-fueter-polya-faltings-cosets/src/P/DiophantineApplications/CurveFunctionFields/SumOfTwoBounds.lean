@@ -39,6 +39,6 @@ theorem sumOfTwoBoundsEqAdd (A : ℕ → ℕ → ℕ → ℕ) : sumOfTwoBounds A
 def termsConst : ℕ := sumOfTwoBounds subspaceConstant
 
 theorem algebraMapIff : UnivGcdCondition termsConst :=
-  Eq.mpr (congrArg UnivGcdCondition (sumOfTwoBoundsEqAdd subspaceConstant)) (unfoldLeSelfPow subspaceConstant Arithmetic.Roth.Subspace.computableCondition_74)
+  Eq.mpr (congrArg UnivGcdCondition (sumOfTwoBoundsEqAdd subspaceConstant)) (unfoldLeSelfPow subspaceConstant Arithmetic.Roth.Subspace.manyTermAbcWith_kappa40)
 
 end Arithmetic.Deduction.RationalValues

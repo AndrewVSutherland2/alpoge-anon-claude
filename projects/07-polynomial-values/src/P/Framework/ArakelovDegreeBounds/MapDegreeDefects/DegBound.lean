@@ -70,7 +70,7 @@ theorem matrixLeCard_2 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.S
     rw [arithmeticActionIdentity_8, sub_eq_zero] at this
     rw [this]
   have scale := d.huSubmoduleSystemEq hK agree
-  have plus := d.matrixEqSubmoduleSystem h₀ hU t (q • 1) (ht ▸ le_top)
+  have plus := d.rationalMapDegreeDefect_fromCols h₀ hU t (q • 1) (ht ▸ le_top)
   rw [d.addIdentity_31 hK _ (neg_ne_zero.2 hq.ne'), snd, Rat.cast_neg, abs_neg, abs_of_pos hq'] at scale
   rw [Real.log_one, mul_zero, add_zero, Fintype.card_sum, Fintype.card_unit] at up down
   rw [← add_assoc, ← two_mul] at up

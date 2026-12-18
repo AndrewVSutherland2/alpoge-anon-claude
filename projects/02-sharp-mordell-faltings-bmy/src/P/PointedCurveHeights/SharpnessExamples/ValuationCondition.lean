@@ -128,10 +128,10 @@ lemma isOpenMemMetric (Φ Ψ : ℂ[X][X]) (hΨ : ∀ i, Ψ.coeff i = derivative 
     filter_upwards [hUo.mem_nhds hz] with x hx
     exact Set.piecewise_eq_of_mem _ _ _ hx
   have hgzImpl : U.piecewise ψ 0 z = ψ z := Set.piecewise_eq_of_mem _ _ _ hz
-  obtain ⟨rEqZero, hcd, hV'⟩ := ht hz.1.1
+  obtain ⟨argumentInProof_438, hcd, hV'⟩ := ht hz.1.1
   have pairInProof_27 := hUV (Set.mk_mem_prod hz.1.2 hV')
   simp only [Set.mem_ofPred_eq] at pairInProof_27
-  refine ⟨hgzImpl ▸ hV', hgzImpl ▸ rEqZero, ?_, hgzImpl ▸ pairInProof_27.2.1, hgzImpl ▸ pairInProof_27.2.2, ?_⟩
+  refine ⟨hgzImpl ▸ hV', hgzImpl ▸ argumentInProof_438, ?_, hgzImpl ▸ pairInProof_27.2.1, hgzImpl ▸ pairInProof_27.2.2, ?_⟩
   · intro T hT hT0Impl
     rw [hgzImpl]
     exact ((hUV (Set.mk_mem_prod hz.1.2 hT)).1.1 hT0Impl).symm

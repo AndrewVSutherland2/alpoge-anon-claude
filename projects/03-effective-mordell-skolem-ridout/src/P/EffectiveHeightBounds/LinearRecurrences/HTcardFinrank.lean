@@ -175,7 +175,7 @@ theorem hTcardFinrank : NumberFieldFinrankCondition_86 := by
         have : 1 ≤ d * N := Nat.one_le_iff_ne_zero.mpr (Nat.mul_ne_zero hDPos.ne' hNpos.ne')
         nlinarith
       exact_mod_cast this
-    have differentiableOnEqExp : logHeight₁ (x ^ j) < Real.log 2 := by
+    have argumentInProof_397 : logHeight₁ (x ^ j) < Real.log 2 := by
       rw [logHeight₁_pow]
       have h1 : (j : ℝ) * L ≤ 2 * d * N * L := mul_le_mul_of_nonneg_right hjR hL0Impl
       have h2 : 2 * d * N * L < 1 / 2 := by nlinarith
@@ -183,8 +183,8 @@ theorem hTcardFinrank : NumberFieldFinrankCondition_86 := by
         have := Real.log_two_gt_d9
         linarith
       linarith
-    rw [logHeight₁_eq_log_mulHeight₁] at differentiableOnEqExp
-    exact (Real.log_lt_log_iff (mulHeight₁_pos _) two_pos).mp differentiableOnEqExp
+    rw [logHeight₁_eq_log_mulHeight₁] at argumentInProof_397
+    exact (Real.log_lt_log_iff (mulHeight₁_pos _) two_pos).mp argumentInProof_397
   have hcard : T.card < (Finset.Icc 1 J).card := by
     rw [Nat.card_Icc]
     omega

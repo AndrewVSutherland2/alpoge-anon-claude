@@ -185,10 +185,10 @@ theorem valInProof_18 : Val A x (1 : T.F) 1 :=
 theorem valInProof_20 {a : T.F} {c : ℂ} (h : Val A x a c) (hc0 : c ≠ 0) : Val A x a⁻¹ c⁻¹ := by
   obtain ⟨j, f, hf, g, hg, hdfImpl, torsionPoints, hx, ha, hc⟩ := h
   have hfx : T.ev x f ≠ 0 := by rw [← hc]; exact mul_ne_zero hc0 hx
-  have rEqZero : T.ι f ≠ 0 := by
+  have argumentInProof_438 : T.ι f ≠ 0 := by
     intro h0; apply hfx
     rw [(IsFractionRing.injective T.R T.Ω (h0.trans (map_zero _).symm)), map_zero]
-  have hφ : T.φ a ≠ 0 := by intro h0; apply rEqZero; rw [← ha, h0, zero_mul]
+  have hφ : T.φ a ≠ 0 := by intro h0; apply argumentInProof_438; rw [← ha, h0, zero_mul]
   refine ⟨j, g, hg, f, hf, torsionPoints, hdfImpl, hfx, ?_, ?_⟩
   · rw [map_inv₀, ← ha]; field_simp
   · rw [← hc]; field_simp
@@ -621,9 +621,9 @@ theorem hxSucc : SubgroupSubalgebraCondition_2 := by
   have hS' : ∀ f ∈ S, ∃ (j : ℕ) (F G : T.R), F ∈ T.aevalEqU m.Γ ∧ G ∈ T.aevalEqU m.Γ ∧ T.matrixInProof_16 j F ∧ T.matrixInProof_16 j G ∧
       T.ev x G ≠ 0 ∧ T.φ f * T.ι G = T.ι F := by
     intro f hf
-    obtain ⟨z, j, F, hF, G, hG, hHcoordEachIdentity, hDLeCard, hEvalNeZero, he, -⟩ := hS f hf
-    exact ⟨j, F, G, hF, hG, hHcoordEachIdentity, hDLeCard, hEvalNeZero, he⟩
-  choose! castGt DetIdentityAlgAlgebraicNumbersToData SubringMvPolynomialCondition hFf hGf hHcoordEachIdentity hDLeCard hEvalNeZero hfe using hS'
+    obtain ⟨z, j, F, hF, G, hG, hHcoordEachIdentity, hDLeCard, argumentInProof_412, he, -⟩ := hS f hf
+    exact ⟨j, F, G, hF, hG, hHcoordEachIdentity, hDLeCard, argumentInProof_412, he⟩
+  choose! castGt DetIdentityAlgAlgebraicNumbersToData SubringMvPolynomialCondition hFf hGf hHcoordEachIdentity hDLeCard argumentInProof_412 hfe using hS'
   have hMvPolynomialIdentity_40 : ∀ f ∈ S, ∃ P : MvPolynomial m.κ AlgebraicNumbersImpl, P.IsHomogeneous (castGt f) ∧ MvPolynomial.aeval m.z P = DetIdentityAlgAlgebraicNumbersToData f :=
     fun f hf => isHomogeneousEqF m (hFf f hf) (hHcoordEachIdentity f hf)
   choose! submoduleSubmodule_2 submoduleSubmodule_19 overInProof_24 using hMvPolynomialIdentity_40
@@ -651,7 +651,7 @@ theorem hxSucc : SubgroupSubalgebraCondition_2 := by
     rw [Finsupp.prod, map_prod]
     exact Finset.prod_ne_zero_iff.2 fun i hi => by rw [map_pow]; exact pow_ne_zero _ (hLtMinIdentity_5 i hi)
   have hAInProof_14 : T.ι (m.optionEquivLeftEqZero c') ≠ 0 := valueNeZero_625 hAInProof_12
-  have hSumIdentity_15 : ∀ f ∈ S, T.ι (SubringMvPolynomialCondition f) ≠ 0 := fun f hf => valueNeZero_625 (hEvalNeZero f hf)
+  have hSumIdentity_15 : ∀ f ∈ S, T.ι (SubringMvPolynomialCondition f) ≠ 0 := fun f hf => valueNeZero_625 (argumentInProof_412 f hf)
   let Ps : Finset (MvPolynomial m.κ AlgebraicNumbersImpl) := ((S.image submoduleSubmodule_2 ∪ S.image AddSubmonoidAevalCondition) ∪ Finset.univ.image PrImpl) ∪
     {MvPolynomialMulIdentityCondition, MvPolynomial.monomial c' 1, MvPolynomial.X (I 0)}
   let cs : Finset AlgebraicNumbersImpl := Ps.biUnion algebraicNumbers_19
@@ -674,7 +674,7 @@ theorem hxSucc : SubgroupSubalgebraCondition_2 := by
     matrixInProof_449 (matrixInProof_449 (matrixInProof_449 (m.z1Impl _) hMapZeroIdentity_2) hMatrixIdentity_150) (matrixMemProd S castGt SubringMvPolynomialCondition hDLeCard)
   have tendstoAtTop_26 : T.ev x u ≠ 0 := by
     simp only [u, u', map_mul, map_prod]
-    exact mul_ne_zero (mul_ne_zero (mul_ne_zero hz0Impl hJx) hAInProof_12) (Finset.prod_ne_zero_iff.2 fun f hf => hEvalNeZero f hf)
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero hz0Impl hJx) hAInProof_12) (Finset.prod_ne_zero_iff.2 fun f hf => argumentInProof_412 f hf)
   have hSymmetric : T.ι u ≠ 0 := valueNeZero_625 tendstoAtTop_26
   have hUEqTwo : T.ι u = T.ι (m.z (I 0)) * T.ι (m.J I) * T.ι (m.optionEquivLeftEqZero c') * ∏ f ∈ S, T.ι (SubringMvPolynomialCondition f) := by
     simp only [u, u', map_mul, map_prod]

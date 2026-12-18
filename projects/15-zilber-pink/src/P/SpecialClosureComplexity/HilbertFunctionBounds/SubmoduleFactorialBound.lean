@@ -56,13 +56,13 @@ open SubgroupZModCondition (isAlgebraicIff)
 theorem mvPolynomialEqAlgebraMap_4 {submoduleInProof_30 : ℕ} {D : Dt} (totalDegreeEqElim : PureShimuraBounds.NumberFieldFullCondition.SizedSubringUnivDescPochhammerClass D submoduleInProof_30) (kroneckerMapEqTrace : PureShimuraBounds.NumberFieldFullCondition.FinrankSubringCondition) {C : ℝ} (_ : ⌈C⌉₊ ≤ submoduleInProof_30) (c : ℝ) : ∃ b ≤ PureShimuraBounds.A 30 submoduleInProof_30, ∀ P,
     PureShimuraBounds.NumberFieldFullCondition.B.subgroupZModPolynomialIdentity D P P c C → ∀ x (δ δ' : FlipCondition D.n ℚ) (N : ℕ) A B, D.KillingFormToSubmoduleCondition P c x →
     x ∈ D.X → D.Hom D δ → δ * δ' = 1 → 0 < N → isAlgebraicIff A = (N : ℚ) • δ → isAlgebraicIff B = (N : ℚ) • δ' → (∀ y ∈ D.X, matrixInProof_4 δ *ᵥ y = y ↔ y = x) →
-    ∃ t : MatrixMvPolynomialCondition D.n ℤ, E.IntermediateFieldMatrixSubmoduleData D ⊤ t x ∧ |t ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ t| ≤ (((N + 2) ^ b : ℕ) : ℤ) := by
+    ∃ t : MatrixMvPolynomialCondition D.n ℤ, E.IntermediateFieldMatrixSubmoduleData D ⊤ t x ∧ |t ⬝ᵥ killingMatrix D.L ℤ *ᵥ t| ≤ (((N + 2) ^ b : ℕ) : ℤ) := by
   have factorialBoundIdentity := totalDegreeEqElim.factorialBound
   have := totalDegreeEqElim.sz.1
   obtain ⟨c₁, _, h₁⟩ := kroneckerMapEqTrace D.n submoduleInProof_30 factorialBoundIdentity this
   obtain ⟨c₂, _, h₂⟩ := totalDegreeEqElim.subgroupZModEqSingle
   replace h₂ := subgroupZModLePow_2 D h₂
-  obtain ⟨b, fromBlocksIdentity, hb⟩ := PureShimuraBounds.NumberFieldFullCondition.B.evalLePow_3 (f := fun q => (∑ i, ∑ j, (isKillingDistinct D.L ℤ i j).natAbs) *
+  obtain ⟨b, fromBlocksIdentity, hb⟩ := PureShimuraBounds.NumberFieldFullCondition.B.evalLePow_3 (f := fun q => (∑ i, ∑ j, (killingMatrix D.L ℤ i j).natAbs) *
     (((⌈C⌉₊ * (q * q * (D.n + 1)) + q + 2) ^ c₁ + rangeTotalDegree D + 2) ^ c₂) ^ 2) (by repeat' first | exact .idImpl | exact .coeffEqSupport _ | apply MaxStepsIsLeTheory.HFCondition.add | apply MaxStepsIsLeTheory.HFCondition.mul | apply MaxStepsIsLeTheory.HFCondition.pow)
   refine ⟨b, fromBlocksIdentity.trans (by
     have := PureShimuraBounds.NumberFieldFullCondition.B.natAbsBound_14 factorialBoundIdentity totalDegreeEqElim.sz
@@ -70,7 +70,7 @@ theorem mvPolynomialEqAlgebraMap_4 {submoduleInProof_30 : ℕ} {D : Dt} (totalDe
     beta_reduce; exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity), fun P hC x δ δ' N A B r m h i inlInr_2 a a' f => ?_⟩
   have i' : matrixInProof_4 δ * matrixInProof_4 δ' = 1 := by rw [← mulIdentity_4, i]; exact Matrix.map_one _ Rat.cast_zero Rat.cast_one
   have measurableGtMvPolynomial : (matrixInProof_4 δ)ᵀ * D.summableGtExp (matrixInProof_4 δ *ᵥ x) = D.summableGtExp x * matrixInProof_4 δ' := by
-    change _ * -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L _) = -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L x) * _
+    change _ * -(killingMatrix D.L ℝ * matrixInProof_21 D.L _) = -(killingMatrix D.L ℝ * matrixInProof_21 D.L x) * _
     rw [MvPolynomialIsHomogeneousCondition.matrixInProof_21 (matrixIdentity_14 h) i', mul_neg, neg_mul, ← mul_assoc, ← mul_assoc, ← mul_assoc, MvPolynomialIsHomogeneousCondition.isKillingDistinct (matrixIdentity_14 h) i']
   rw [(f x m).2 rfl] at measurableGtMvPolynomial
   have boundedDegreePolynomial : B * A = (N * N : ℤ) • 1 := Matrix.ext fun p q => Int.cast_injective (α := ℚ) (by

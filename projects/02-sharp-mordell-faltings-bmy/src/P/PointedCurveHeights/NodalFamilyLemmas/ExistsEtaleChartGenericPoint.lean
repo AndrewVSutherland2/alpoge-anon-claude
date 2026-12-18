@@ -108,12 +108,12 @@ theorem existsEtaleChartGenericPoint : ArithmeticSmoothCurveCondition_78 := by
   have hD : ∀ b, KaehlerDifferential.D E φ.C.field (ρ b) = ρ (χ.δ b) • ω := fun b => by
     rw [hω, smul_comm, ← IsAlgClosedSubfieldCondition.matrixIdentity_53 hCr t ρ leMaxRight.1 χ.functionFieldInProof_3 a₀ b, smul_smul,
       inv_mul_cancel₀ hδ₀, one_smul]
-  have hValueNeZero_18 : ω ≠ 0 := by
+  have argumentInProof_431 : ω ≠ 0 := by
     intro h0
     obtain ⟨x, hx⟩ := IsAlgClosedSubfieldCondition.fieldNeZero G φ.C
     exact hx (IsAlgClosedSubfieldCondition.evalEqZero_6 ρ leMaxRight.2 (fun b => by rw [hD, h0, smul_zero]) x)
   set u' := ψ ⟨χ.e / Φ.c (comapAlgebraMap φ.q), hu.2.1⟩ with presheafInProof_5
-  refine ⟨u'⁻¹ • ω, smul_ne_zero (inv_ne_zero hu') hValueNeZero_18, ?_⟩
+  refine ⟨u'⁻¹ • ω, smul_ne_zero (inv_ne_zero hu') argumentInProof_431, ?_⟩
   intro f e f' e' hS hf he
   obtain ⟨hfm, hMapZeroIdentity⟩ := hvalImpl f f' hf
   obtain ⟨hem, hLamMembership_2⟩ := hvalImpl e e' he

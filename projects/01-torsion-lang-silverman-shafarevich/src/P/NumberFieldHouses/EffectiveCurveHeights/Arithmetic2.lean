@@ -113,7 +113,7 @@ theorem hstrictPullbackRangeConst_2 (hb : MapRingHomDerivativeCondition) (hs : N
     by_contra hni
     rw [hSubringSubfieldIdentity.monic.irreducible_iff_natDegree] at hni
     push Not at hni
-    obtain ⟨f, g, hf, hg, hfg, rEqZero, hg0⟩ := hni fun h1 => by
+    obtain ⟨f, g, hf, hg, hfg, argumentInProof_438, hg0⟩ := hni fun h1 => by
       have := hSubringSubfieldIdentity.deg; rw [h1, natDegree_one] at this; omega
     have hfac : aevalNeZero (subringSubfield σ matrixSubmoduleZMod) = aevalNeZero f * aevalNeZero g := by rw [← hfg]; exact Polynomial.map_mul _
     obtain ⟨hDivNeZeroDistinct, hcaseImpl⟩ := hp hw (PrimeFieldClosure p) p a N _ (aevalNeZero f) (aevalNeZero g) hfac (hf.map _) (hg.map _)

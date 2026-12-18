@@ -125,13 +125,13 @@ theorem iicLog_4 {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ) (c : ι �
   set ψ := ∑ n ∈ Finset.Iic ⌊x⌋₊, bbImpl n with hDerivativeEqPow
   have hZImpl : 0 ≤ Z := valueNonneg_313 l A M _ hl hA hMaxEqMaxLe (by linarith)
   have hs2Impl : √x ≤ √(x + √x) := Real.sqrt_le_sqrt (by linarith)
-  have differentiableOnEqExp : Real.log x ≤ Real.log (x + √x) := Real.log_le_log (by linarith) (by linarith)
+  have argumentInProof_397 : Real.log x ≤ Real.log (x + √x) := Real.log_le_log (by linarith) (by linarith)
   set Bp := √(x + √x) * Z + 4 * (l + 3 * A + 3 * M) + M * (Real.log (x + √x) + 1) +
     A * (Real.log (x + √x) + 3 / 2) with hBLtP
   have hMatrixBound_2 : √x * Z + 4 * (l + 3 * A + 3 * M) + M * (Real.log x + 1) +
       A * (Real.log x + 3 / 2) ≤ Bp := by
-    nlinarith [mul_le_mul_of_nonneg_right hs2Impl hZImpl, mul_le_mul_of_nonneg_left differentiableOnEqExp hMaxEqMaxLe,
-      mul_le_mul_of_nonneg_left differentiableOnEqExp hA]
+    nlinarith [mul_le_mul_of_nonneg_right hs2Impl hZImpl, mul_le_mul_of_nonneg_left argumentInProof_397 hMaxEqMaxLe,
+      mul_le_mul_of_nonneg_left argumentInProof_397 hA]
   have hMulEqMulLeMulOfNonnegLeft_8 := mul_le_mul_of_nonneg_left hMatrixBound_2 hω
   have k1Impl := abs_le.mp key
   have k2Impl := abs_le.mp key2Impl

@@ -24,8 +24,8 @@ theorem submoduleSubmoduleDistinct (dg : BinaryPolynomialIsAlgClosedCondition) (
     ∀ k j (g : Fin (δ * (k + 1) ^ D.minpolyIdentity U x + 1) → MatrixMvPolynomialCondition D.n ℝ → ℂ), ∀ h ∈ finiteDimensionalAdjoin D Γ j, (∃ y ∈ D.submoduleSubmodule U x, h y ≠ 0) →
       (∀ i, g i ∈ finiteDimensionalAdjoin D Γ (j + w * k) ∧ ∃ P : Polynomial (MvPolynomial (Fin r) ℂ), P.Monic ∧ ∀ y ∈ D.submoduleSubmodule U x, ∀ t : ℂ, h y ≠ 0 →
         P.eval₂ (eval (t • z y)) (t ^ k * g i y / h y) = 0) → ∃ a : _ → ℂ, a ≠ 0 ∧ ∀ y ∈ D.submoduleSubmodule U x, ∑ i, a i * g i y = 0 := by
-  obtain ⟨-, -, -, finsuppStrictBound, wd⟩ := E.pos
-  obtain ⟨δ, C, -, a, c⟩ := dg _ _ (finiteDimensionalAdjoin D Γ) _ z w _ δ₀ C₀ (grImpl D Γ) (mulEqZeroImp (addBound_3 D U x h).2.2.2.2.2.2.2.1 ⟨x, yMemSubmoduleSubmodule_2 h.1⟩) finsuppStrictBound
+  obtain ⟨-, -, -, argumentInProof_399, wd⟩ := E.pos
+  obtain ⟨δ, C, -, a, c⟩ := dg _ _ (finiteDimensionalAdjoin D Γ) _ z w _ δ₀ C₀ (grImpl D Γ) (mulEqZeroImp (addBound_3 D U x h).2.2.2.2.2.2.2.1 ⟨x, yMemSubmoduleSubmodule_2 h.1⟩) argumentInProof_399
     (fun i => baseSubMembershipSubset L.2.2.2 (E.isHomogeneousIdentity i)) (fun k f a => (E.int M k f L.1 (baseSubMembershipSubset L.2.2.1 a)).imp fun P p =>
       ⟨p.1, fun m => (p.2.1 m).1, fun y m => p.2.2 y m.1⟩) (ind D 3 w r z Δ U x E h) b
   have k : ∀ t ≤ Δ + D.n, t ^ D.minpolyIdentity U x ≤ (Δ + D.n) ^ D.n := fun t a =>
@@ -193,7 +193,7 @@ theorem toRingEquivIdentity (cn : BasisAevalIdentityCondition) (ch : MonodromyFr
   classical
   obtain ⟨c, -⟩ := ch D
   have M3Impl := (dvd_mul_right 3 _).trans natDegreeBound
-  obtain ⟨-, -, -, finsuppStrictBound, wd⟩ := E.pos
+  obtain ⟨-, -, -, argumentInProof_399, wd⟩ := E.pos
   obtain ⟨_, θ, 𝒯, b⟩ := boundedDegreePolynomial D M M0 M3Impl
   obtain ⟨K, G⟩ := existsSubMembership b
   have I := fun i j => subsemiringDep_7 ((h i).2 j).2.1.2.1.isUnit ((h i).2 j).1.1 ((h i).2 j).1.2
@@ -215,7 +215,7 @@ theorem toRingEquivIdentity (cn : BasisAevalIdentityCondition) (ch : MonodromyFr
       e (Δ * M ^ D.n ^ 2 * ((w + w) * w + 1) ^ D.minpolyIdentity ⊤ D.y₀ ^ 2) := fun i e => by
     obtain ⟨T, u, v⟩ := existsSubMembership_3 (I i) (l i) cn c E M3Impl
     rw [← v, ← t2]
-    refine elimInProof_5 _ _ _ θ 𝒯 _ K G _ T _ w _ e t1 (fun k f a => by_contra fun n => ?_) u (by omega) finsuppStrictBound fun y n => ?_
+    refine elimInProof_5 _ _ _ θ 𝒯 _ K G _ T _ w _ e t1 (fun k f a => by_contra fun n => ?_) u (by omega) argumentInProof_399 fun y n => ?_
     · refine (E.dim M k _ f M0 a (Fintype.linearIndependent_iff.2 fun t e => congrFun (by_contra fun t0 => n ⟨t, t0, fun y m =>
         (Finset.sum_apply (⟨y, m⟩ : D.X) Finset.univ fun i => t i • fun y : D.X => f i y).symm.trans (congrFun e _)⟩))).not_gt ?_
       rw [t2, de]

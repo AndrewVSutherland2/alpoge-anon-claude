@@ -14,7 +14,7 @@ variable {g r M : ℕ} {𝔲 : Sub r}
 
 abbrev rangeNatDegree_2 (n : ℕ) := (idealMvPowerSeries_2 n × idealMvPowerSeries_2 n) × idealMvPowerSeries_2 n × idealMvPowerSeries_2 n
 def box (n Y : ℕ) : Finset (rangeNatDegree_2 n → ℤ) := Fintype.piFinset fun _ => Finset.Icc (-Y) Y
-def mvPolynomialEqAdjoin (H : rangeNatDegree_2 (g + r) → ℤ) : Set (Pt (g + r)) := {T ∈ detEqUniv g r | grImpl T ∈ existsMvPolynomialIdeal fun x => (H x : ℂ)}
+def mvPolynomialEqAdjoin (H : rangeNatDegree_2 (g + r) → ℤ) : Set (Pt (g + r)) := {T ∈ upperLeftSiegelDomain g r | grImpl T ∈ existsMvPolynomialIdeal fun x => (H x : ℂ)}
 def LieSubringCondition_3 (g r e : ℕ) : Prop := ∀ (𝔥 : Lie (g + r)) T N, MorGtSubringCondition T → IntegralIdentityLogCondition 𝔥 T → TotalDegreeCondition 𝔥 N →
   ∃ h : idealMvPowerSeries_2 (g + r) × idealMvPowerSeries_2 (g + r) → matrixSymplecticGroup (g + r) ℤ, (∀ k i j, |h k i j| ≤ (N + 2) ^ e) ∧
     integralBound 𝔥 = Submodule.span ℂ (Set.range fun k => toC (derivationInProof (h k)))
@@ -32,7 +32,7 @@ def starIdentity_3 : Set (Pt (g + r)) := {T ∈ Z.idealMvPowerSeries ∩ Z.Z | D
 variable (d1 : ∀ i, (D.α i).degree ≤ δ) (d2 : ∀ i, (Z.β' i).degree ≤ δ)
 include d1 d2
 theorem reindexEqFromCols : ∃ (β β' : Type) (_ : Finite β') (f : β → MvPolynomial (elimAddCases g r M) ℂ) (u : β' → MvPolynomial (elimAddCases g r M) ℂ),
-    (∀ k, ∃ n ≤ δ, (f k).IsHomogeneous n) ∧ (∀ k, ∃ n, (u k).IsHomogeneous n) ∧ ∀ T ∈ detEqUniv g r,
+    (∀ k, ∃ n ≤ δ, (f k).IsHomogeneous n) ∧ (∀ k, ∃ n, (u k).IsHomogeneous n) ∧ ∀ T ∈ upperLeftSiegelDomain g r,
       ((∀ k, eval (co M T) (f k) = 0) ∧ ∀ k, eval (co M T) (u k) ≠ 0) ↔ T ∈ starIdentity_3 D c₀ j s Z := by
   refine ⟨_, _, inferInstance, Sum.elim (fun i => monomial (D.α (j i)) 1 - C (s i) * monomial (D.α c₀) 1)
     fun i => monomial (Z.β i) 1 - monomial (Z.β' i) 1, Sum.elim (fun _ : Unit => monomial (D.α c₀) 1)
@@ -47,7 +47,7 @@ theorem reindexEqFromCols : ∃ (β β' : Type) (_ : Finite β') (f : β → MvP
       congrFun a2.2⟩, fun _ => a3, fun i => (a1.2 i).1, fun i => (a1.2 i).2⟩⟩
 theorem mvPolynomialIffArithmeticAction_2 (X : OptimalSubvarieties.B.RealDepData) (hM : 0 < M) (h2 : 2 ∣ M) {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) :
     ∃ (β β' : Type) (_ : Finite β') (f : β → MvPolynomial (elimAddCases g r M) ℂ) (u : β' → MvPolynomial (elimAddCases g r M) ℂ),
-    (∀ k, ∃ n ≤ δ, (f k).IsHomogeneous n) ∧ ∀ T ∈ detEqUniv g r,
+    (∀ k, ∃ n ≤ δ, (f k).IsHomogeneous n) ∧ ∀ T ∈ upperLeftSiegelDomain g r,
       ((∀ k, eval (co M T) (f k) = 0) ∧ ∀ k, eval (co M T) (u k) ≠ 0) ↔ arithmeticActionImpl γ.1 T ∈ starIdentity_3 D c₀ j s Z := by
   obtain ⟨β, β', i, f, u, a1, a2, a3⟩ := reindexEqFromCols D c₀ j s Z d1 d2
   choose n n1 n2Impl using a1
@@ -57,7 +57,7 @@ theorem mvPolynomialIffArithmeticAction_2 (X : OptimalSubvarieties.B.RealDepData
   exact ⟨β, β', i, f', u', fun k => ⟨_, n1 k, b1Impl k⟩, fun T hT => (and_congr (forall_congr' fun k => b2Impl k T hT)
     (forall_congr' fun k => (b3Impl k T hT).not)).trans (a3 _ (X.arithmeticActionMembership h hT))⟩
 variable {D c₀ j s Z}
-theorem starIdentityMembership {T T' : Pt (g + r)} (h : T ∈ starIdentity_3 D c₀ j s Z) (h' : T' ∈ detEqUniv g r) (p : IdealIndRenameBindData (co M T) (co M T')) :
+theorem starIdentityMembership {T T' : Pt (g + r)} (h : T ∈ starIdentity_3 D c₀ j s Z) (h' : T' ∈ upperLeftSiegelDomain g r) (p : IdealIndRenameBindData (co M T) (co M T')) :
     T' ∈ starIdentity_3 D c₀ j s Z := by
   obtain ⟨β, β', i, f, u, a1, a2, a3⟩ := reindexEqFromCols D c₀ j s Z d1 d2
   obtain ⟨b1Impl, b2Impl⟩ := (a3 T h.1.1.1).2 h
@@ -125,7 +125,7 @@ theorem ncardLeCard (N : ℕ) : {S | D.subMembershipSubalgebra S ∧ D.EncArrTop
   exact Finset.mem_image.2 ⟨(δ, H), Finset.mem_product.2 ⟨a1, a2⟩, a3.symm⟩
 
 theorem cardBox {δ K w : ℕ} (logLeFinrank : MvPolynomialEmptyCondition g r M δ K) (d1 : ∀ i, (D.α i).degree ≤ δ) (d3 : (4 * ((g + r) * (g + r)) + 1) * 2 ≤ δ)
-    {S : Set (Pt (g + r))} (cl : F.ClosedImpl (detEqUniv g r) D.isHomogeneousIdentity S) (h : D.EncArrTopEncData S N) (c₀ : Fin D.n) (j : Fin w → Fin D.n)
+    {S : Set (Pt (g + r))} (cl : F.ClosedImpl (upperLeftSiegelDomain g r) D.isHomogeneousIdentity S) (h : D.EncArrTopEncData S N) (c₀ : Fin D.n) (j : Fin w → Fin D.n)
     (s : Fin w → ℂ) (hc : (F.totalDegreeEqAeval D.θ c₀ '' {τ ∈ S | D.θ τ c₀ ≠ 0 ∧ F.totalDegreeEqAeval D.θ c₀ τ ∘ j = s}).Countable)
     (Q : Finset (Pt (g + r))) (h1 : ∀ p ∈ Q, p ∈ S ∧ D.θ p c₀ ≠ 0 ∧ F.totalDegreeEqAeval D.θ c₀ p ∘ j = s)
     (h2 : ∀ p ∈ Q, ∀ q ∈ Q, IdealIndRenameBindData (D.θ p) (D.θ q) → p = q) :

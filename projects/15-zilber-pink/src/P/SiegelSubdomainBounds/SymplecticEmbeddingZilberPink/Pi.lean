@@ -6,7 +6,7 @@ namespace SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory
 open Matrix Complex SubdomainZilberPink SymplecticEmbeddingZilberPink.B
 open scoped ComplexOrder
 open SiegelModularVarieties (Pt matrixSymplecticGroup idealMvPowerSeries_2 existsSurjectiveMapRingHom pNeEval ofRealIdentity ComplexStructureFacts matrixInProof_17)
-open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension FrameMatrix IsFrame)
+open PureShimura (LieLattice ad killingMatrix periodPoints hermitianDomain complexDimension FrameMatrix IsFrame)
 
 section
 variable {ι X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
@@ -144,16 +144,16 @@ end
 
 variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ}
 
-theorem matrixIdentity_1162 : matrixInProof_8 (isKillingDistinct L ℝ) = isKillingDistinct L ℂ := Matrix.ext fun _ _ => ofReal_intCast _
-theorem matrixIdentityEquivPermEq : (isKillingDistinct L ℂ)ᴴ = isKillingDistinct L ℂ := by rw [← matrixIdentity_1162, matrixIdentity_993, matrixCastEq]
-theorem equivPerm_3 (x : Fin n → ℝ) : (matrixInProof_8 (ad L ℝ x))ᴴ * isKillingDistinct L ℂ + isKillingDistinct L ℂ * matrixInProof_8 (ad L ℝ x) = 0 := by
+theorem matrixIdentity_1162 : matrixInProof_8 (killingMatrix L ℝ) = killingMatrix L ℂ := Matrix.ext fun _ _ => ofReal_intCast _
+theorem matrixIdentityEquivPermEq : (killingMatrix L ℂ)ᴴ = killingMatrix L ℂ := by rw [← matrixIdentity_1162, matrixIdentity_993, matrixCastEq]
+theorem equivPerm_3 (x : Fin n → ℝ) : (matrixInProof_8 (ad L ℝ x))ᴴ * killingMatrix L ℂ + killingMatrix L ℂ * matrixInProof_8 (ad L ℝ x) = 0 := by
   rw [matrixIdentity_993, ← matrixIdentity_1162, ← map_mul, ← map_mul, ← map_add, addEqZero, map_zero]
-theorem expIdentity {x : Fin n → ℝ} (h : x ∈ pts L) : matrixInProof_8 (ad L ℝ x) ^ 3 = -matrixInProof_8 (ad L ℝ x) := by rw [← map_pow, h.1, map_neg]
+theorem expIdentity {x : Fin n → ℝ} (h : x ∈ periodPoints L) : matrixInProof_8 (ad L ℝ x) ^ 3 = -matrixInProof_8 (ad L ℝ x) := by rw [← map_pow, h.1, map_neg]
 
-theorem cardEqT {x : Fin n → ℝ} {B : FrameMatrix L J₀} (h : IsFrame L J₀ x B) : ((of B)ᴴ * isKillingDistinct L ℂ * of B).det ≠ 0 := by
+theorem cardEqT {x : Fin n → ℝ} {B : FrameMatrix L J₀} (h : IsFrame L J₀ x B) : ((of B)ᴴ * killingMatrix L ℂ * of B).det ≠ 0 := by
   obtain ⟨R, r, e⟩ := pderivEqTotalDegree (connectedComponentIn_subset _ _ h.1).2
   have h2 : matrixInProof_8 (ad L ℝ x) * of B = I • of B := h.2.1
-  have : isKillingDistinct L ℂ * of B = Rᴴ * R * of B := by
+  have : killingMatrix L ℂ * of B = Rᴴ * R * of B := by
     rw [← e, map_neg, map_mul, matrixIdentity_1162, two_smul, map_add, map_add, map_one, map_pow, sq, Matrix.neg_mul, Matrix.mul_assoc,
       ← Matrix.mul_neg]
     congr 1
@@ -165,7 +165,7 @@ theorem cardEqT {x : Fin n → ℝ} {B : FrameMatrix L J₀} (h : IsFrame L J₀
     rank_conjTranspose_mul_self, rank_mul_eq_right_of_isUnit_det _ _ r, h.2.2, Fintype.card_fin]
 
 theorem addSubgroupPos {B : FrameMatrix L J₀} (h : IsFrame L J₀ J₀ B) :
-    degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ J₀)) = of B * (((of B)ᴴ * isKillingDistinct L ℂ * of B)⁻¹ * ((of B)ᴴ * isKillingDistinct L ℂ)) := by
+    degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ J₀)) = of B * (((of B)ᴴ * killingMatrix L ℂ * of B)⁻¹ * ((of B)ᴴ * killingMatrix L ℂ)) := by
   have p := connectedComponentIn_subset _ _ h.1
   have a := mulEqInter (D := matrixInProof_8 _) h.2.1
   have b := mulIdentity_182 (equivPerm_3 J₀) h.2.1
@@ -178,8 +178,8 @@ theorem addSubgroupPos {B : FrameMatrix L J₀} (h : IsFrame L J₀ J₀ B) :
   have evalEqSuccAbove : (degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ J₀))).trace.re = 2⁻¹ * (-(ad L ℝ J₀ * ad L ℝ J₀)).trace := by
     rw [degreeOfEqMinpoly, ← map_mul, ← map_neg]
     simp [trace, Finset.mul_sum]
-  generalize ((of B)ᴴ * isKillingDistinct L ℂ * of B)⁻¹ = H at *
-  generalize (of B)ᴴ * isKillingDistinct L ℂ = E at *
+  generalize ((of B)ᴴ * killingMatrix L ℂ * of B)⁻¹ = H at *
+  generalize (of B)ᴴ * killingMatrix L ℂ = E at *
   have u := congrArg re (finrankEqA_2 (e := degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ J₀)) - of B * (H * E)) (by
     rw [mul_sub, sub_mul, sub_mul, c, ← Matrix.mul_assoc (degreeOfEqMinpoly _), a, Matrix.mul_assoc, Matrix.mul_assoc, b,
       Matrix.mul_assoc, ← Matrix.mul_assoc (H * E), i, Matrix.one_mul, sub_self, sub_zero]))
@@ -244,7 +244,7 @@ theorem oneLeTrace (τ : Pt g) : 1 ≤ sumIffAeval τ ∧ ∀ p q, |ofRealIdenti
 variable {c} {τ : Pt g} {x : Fin n → ℝ} {B₀ B : FrameMatrix L J₀}
 
 theorem inj (l1 : ComplexStructureFacts) (f : IsFrame L J₀ J₀ B₀) (h : c.subringMvPolynomial_3 τ x) {W : Matrix (Fin n) (Fin n) ℂ}
-    (e : matrixInProof_8 (ad L ℝ x) * W = I • W) (z : (of B₀)ᴴ * isKillingDistinct L ℂ * W = 0) : W = 0 := mvPolynomialIdentity_4 fun u v => by
+    (e : matrixInProof_8 (ad L ℝ x) * W = I • W) (z : (of B₀)ᴴ * killingMatrix L ℂ * W = 0) : W = 0 := mvPolynomialIdentity_4 fun u v => by
   obtain ⟨a₀, b₀, -⟩ := matrixIdentity_897 l1 c.mem
   have k := centerInvariant c l1 h (w := W *ᵥ v) (by rw [mulVec_mulVec, e, smul_mulVec])
   rw [mulVec_mulVec, addSubgroupPos f, Matrix.mul_assoc (of B₀), Matrix.mul_assoc _ _ W, z, Matrix.mul_zero, Matrix.mul_zero,
@@ -252,20 +252,20 @@ theorem inj (l1 : ComplexStructureFacts) (f : IsFrame L J₀ J₀ B₀) (h : c.s
   rw [zero_mulVec, injectiveInProof_30 c ((not_not.1 fun a => k.not_gt ((rangeIdentityPos a₀ b₀ _).2 a)).trans (map_zero _).symm)]
 
 theorem starIdentity (l1 : ComplexStructureFacts) (f₀ : IsFrame L J₀ J₀ B₀) (h : c.subringMvPolynomial_3 τ x) (f : IsFrame L J₀ x B)
-    (e : (of B₀)ᴴ * isKillingDistinct L ℂ * of B = (of B₀)ᴴ * isKillingDistinct L ℂ * of B₀) :
-    ((of B)ᴴ * isKillingDistinct L ℂ * of B).det • degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ x)) =
-      of B * (adjugate ((of B)ᴴ * isKillingDistinct L ℂ * of B) * ((of B)ᴴ * isKillingDistinct L ℂ)) ∧
-    ‖((of B)ᴴ * isKillingDistinct L ℂ * of B).det‖ * ‖(((of B₀)ᴴ * isKillingDistinct L ℂ * of B₀)⁻¹ * ((of B₀)ᴴ * isKillingDistinct L ℂ * degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ x))) *
-      of B₀).det‖ = ‖((of B₀)ᴴ * isKillingDistinct L ℂ * of B₀).det‖ := by
+    (e : (of B₀)ᴴ * killingMatrix L ℂ * of B = (of B₀)ᴴ * killingMatrix L ℂ * of B₀) :
+    ((of B)ᴴ * killingMatrix L ℂ * of B).det • degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ x)) =
+      of B * (adjugate ((of B)ᴴ * killingMatrix L ℂ * of B) * ((of B)ᴴ * killingMatrix L ℂ)) ∧
+    ‖((of B)ᴴ * killingMatrix L ℂ * of B).det‖ * ‖(((of B₀)ᴴ * killingMatrix L ℂ * of B₀)⁻¹ * ((of B₀)ᴴ * killingMatrix L ℂ * degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ x))) *
+      of B₀).det‖ = ‖((of B₀)ᴴ * killingMatrix L ℂ * of B₀).det‖ := by
   have h2 : matrixInProof_8 (ad L ℝ x) * of B = I • of B := f.2.1
-  have a := sub_eq_zero.1 (inj l1 f₀ h (W := degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ x)) - of B * (((of B₀)ᴴ * isKillingDistinct L ℂ * of B₀)⁻¹ *
-    ((of B₀)ᴴ * isKillingDistinct L ℂ * degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ x)))))
+  have a := sub_eq_zero.1 (inj l1 f₀ h (W := degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ x)) - of B * (((of B₀)ᴴ * killingMatrix L ℂ * of B₀)⁻¹ *
+    ((of B₀)ᴴ * killingMatrix L ℂ * degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ x)))))
     (by rw [mul_sub, mulIdentity_502 (expIdentity (connectedComponentIn_subset _ _ f.1)), ← Matrix.mul_assoc, h2, Matrix.smul_mul, smul_sub])
     (by rw [Matrix.mul_sub, ← Matrix.mul_assoc _ (of B), e, mul_nonsing_inv_cancel_left _ _ (cardEqT f₀).isUnit, sub_self]))
-  generalize ((of B₀)ᴴ * isKillingDistinct L ℂ * of B₀)⁻¹ * ((of B₀)ᴴ * isKillingDistinct L ℂ * degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ x))) = U at a ⊢
-  have b : (of B)ᴴ * isKillingDistinct L ℂ * of B * U = (of B)ᴴ * isKillingDistinct L ℂ := by rw [Matrix.mul_assoc, ← a, mulIdentity_182 (equivPerm_3 x) h2]
+  generalize ((of B₀)ᴴ * killingMatrix L ℂ * of B₀)⁻¹ * ((of B₀)ᴴ * killingMatrix L ℂ * degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ x))) = U at a ⊢
+  have b : (of B)ᴴ * killingMatrix L ℂ * of B * U = (of B)ᴴ * killingMatrix L ℂ := by rw [Matrix.mul_assoc, ← a, mulIdentity_182 (equivPerm_3 x) h2]
   refine ⟨?_, ?_⟩
-  · generalize (of B)ᴴ * isKillingDistinct L ℂ * of B = G at b ⊢
+  · generalize (of B)ᴴ * killingMatrix L ℂ * of B = G at b ⊢
     rw [← b, ← Matrix.mul_assoc G.adjugate, adjugate_mul, Matrix.smul_mul, Matrix.one_mul, Matrix.mul_smul, a]
   · rw [← norm_mul, ← det_mul, ← Matrix.mul_assoc, b, ← e, ← norm_star, ← det_conjTranspose, conjTranspose_mul,
       conjTranspose_mul, conjTranspose_conjTranspose, matrixIdentityEquivPermEq, Matrix.mul_assoc]
@@ -274,7 +274,7 @@ variable (c) in
 abbrev toLexInProof := {p : Pt g × (Fin n → ℝ) // c.subringMvPolynomial_3 p.1 p.2}
 
 theorem frames (l1 : ComplexStructureFacts) (pairIdentity : IsFrame L J₀ J₀ B₀) {F : toLexInProof c → FrameMatrix L J₀} (hB : ∀ i, IsFrame L J₀ i.1.2 (F i) ∧
-    (of B₀)ᴴ * isKillingDistinct L ℂ * of (F i) = (of B₀)ᴴ * isKillingDistinct L ℂ * of B₀) : affineHeightIdeal fun i => of (F i) := affineHeightIdeal.pi fun p => affineHeightIdeal.pi fun q => by
+    (of B₀)ᴴ * killingMatrix L ℂ * of (F i) = (of B₀)ᴴ * killingMatrix L ℂ * of B₀) : affineHeightIdeal fun i => of (F i) := affineHeightIdeal.pi fun p => affineHeightIdeal.pi fun q => by
   obtain ⟨a₀, b₀, -⟩ := matrixIdentity_897 l1 c.mem
   obtain ⟨C, e⟩ := normLeC_20 (continuousLinearMapProj_2 ℂ c) (injectiveInProof_30 c) a₀ b₀
     (matrixInProof_8 (J _ ℝ) * (4 : ℂ) • continuousLinearMapProj_2 ℂ c (of B₀ *ᵥ Pi.single q 1) * matrixInProof_8 (J _ ℝ))
@@ -284,7 +284,7 @@ theorem frames (l1 : ComplexStructureFacts) (pairIdentity : IsFrame L J₀ J₀ 
   rwa [mulVec_mulVec, addSubgroupPos pairIdentity, Matrix.mul_assoc (of B₀), Matrix.mul_assoc _ _ (of (F i)), (hB i).2,
     nonsing_inv_mul _ (cardEqT pairIdentity).isUnit, Matrix.mul_one] at k
 
-theorem logHeightLeFinrank_3 (h : J₀ ∈ pts L) {z : toLexInProof c → ℂ} (zeroLocusGt : affineHeightIdeal z) (countablePolynomial : affineHeightIdeal fun i => z i • degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ i.1.2))) (k : ℕ) :
+theorem logHeightLeFinrank_3 (h : J₀ ∈ periodPoints L) {z : toLexInProof c → ℂ} (zeroLocusGt : affineHeightIdeal z) (countablePolynomial : affineHeightIdeal fun i => z i • degreeOfEqMinpoly (matrixInProof_8 (ad L ℝ i.1.2))) (k : ℕ) :
     ∃ C, ∀ i, ‖z i‖ ^ (k + 2) * sumIffAeval i.1.1 ≤ C := by
   have c1 := affineHeightIdeal.existsLeftInverseOfInjectiveLinear (matrixInProof_14 L ℝ) ((injective_iff_map_eq_zero _).2 fun _ => xEqZero_2 h) (f := fun i => ‖z i‖ • i.1.2)
     (affineHeightIdeal.pi fun p => affineHeightIdeal.pi fun q => by
@@ -348,13 +348,13 @@ theorem isUnitIffEval (l1 : ComplexStructureFacts) (hp : FamIsAlgClosedCondition
   have γ := norm_pos_iff.2 (cardEqT pairIdentity)
   have t2 := fun i : toLexInProof c => starIdentity l1 pairIdentity i.2 (hB _ _ i.2).1 (hB _ _ i.2).2
   have cBImpl := frames l1 pairIdentity fun i : toLexInProof c => hB _ _ i.2
-  have subalgebraMatrixOfReal : Continuous fun F : Matrix (Fin n) (Fin (complexDimension L J₀)) ℂ => Fᴴ * isKillingDistinct L ℂ :=
+  have subalgebraMatrixOfReal : Continuous fun F : Matrix (Fin n) (Fin (complexDimension L J₀)) ℂ => Fᴴ * killingMatrix L ℂ :=
     continuous_id.matrix_conjTranspose.matrix_mul continuous_const
   have cG := subalgebraMatrixOfReal.matrix_mul continuous_id'
   obtain ⟨C₁, e₁⟩ := logHeightLeFinrank_3 h (cBImpl.map cG.matrix_det fun _ => rfl)
     (cBImpl.map (continuous_id'.matrix_mul (cG.matrix_adjugate.matrix_mul subalgebraMatrixOfReal)) fun i => (t2 i).1) (2 * complexDimension L J₀)
-  obtain ⟨C₂, e₂⟩ := finitePlaceLeInfinitePlace (c := c) ((of (B c.τ₀))ᴴ * isKillingDistinct L ℂ * of (B c.τ₀))⁻¹ ((of (B c.τ₀))ᴴ * isKillingDistinct L ℂ) (of (B c.τ₀))
-  refine ⟨max C₁ (C₂ / ‖((of (B c.τ₀))ᴴ * isKillingDistinct L ℂ * of (B c.τ₀)).det‖), 2 * complexDimension L J₀ + 2, by omega, fun τ hτ => ?_⟩
+  obtain ⟨C₂, e₂⟩ := finitePlaceLeInfinitePlace (c := c) ((of (B c.τ₀))ᴴ * killingMatrix L ℂ * of (B c.τ₀))⁻¹ ((of (B c.τ₀))ᴴ * killingMatrix L ℂ) (of (B c.τ₀))
+  refine ⟨max C₁ (C₂ / ‖((of (B c.τ₀))ᴴ * killingMatrix L ℂ * of (B c.τ₀)).det‖), 2 * complexDimension L J₀ + 2, by omega, fun τ hτ => ?_⟩
   obtain ⟨x, -, o⟩ := hp g n m L J₀ c h τ hτ
   have p := norm_pos_iff.2 (cardEqT (hB _ _ o).1)
   have q := pow_pos (evalEqSuccAbove τ) (2 * complexDimension L J₀ + 2)

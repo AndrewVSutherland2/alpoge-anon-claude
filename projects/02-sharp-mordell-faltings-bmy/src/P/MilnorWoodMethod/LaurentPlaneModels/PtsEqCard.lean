@@ -18,7 +18,7 @@ theorem MvPolynomialPosIndexPosIndexPosData.isIntegralDistinct_3 (hE : MvPolynom
     (hM : TopologicalSpaceMvPolynomial) (i : ι) : ∃ y, Tendsto (fun s => x (σ i s) y) (𝓝[≠] 0) (𝓝 1) ∧
       ∀ j ≠ i, Tendsto (fun s => x (σ j s) y) (𝓝[≠] 0) (𝓝 0) := by
   classical
-  choose G hG hEvalNeZero using fun j a => hE.analyticAtIdentity_4 H j (b a)
+  choose G hG argumentInProof_412 using fun j a => hE.analyticAtIdentity_4 H j (b a)
   let J : (Fin k → ℂ) →ₗ[ℂ] ((Σ j, Fin (e j)) → ℂ) :=
     Matrix.mulVecLin (Matrix.of fun p a => iteratedDeriv p.2 (G p.1 a) 0)
   have hJImpl : ∀ c p, J c p = iteratedDeriv p.2 (fun s => ∑ a, c a * G p.1 a s) 0 := fun c p => by
@@ -28,7 +28,7 @@ theorem MvPolynomialPosIndexPosIndexPosData.isIntegralDistinct_3 (hE : MvPolynom
     Finset.analyticAt_fun_sum _ fun a _ => analyticAt_const.mul (hG j a)
   have heq : ∀ (c : Fin k → ℂ) j, (fun s => ∑ a, c a * G j a s) =ᶠ[𝓝[≠] 0]
       fun s => ∑ a, c a * x (σ j s) (b a) := fun c j => by
-    filter_upwards [eventually_all.2 (hEvalNeZero j)] with s hs
+    filter_upwards [eventually_all.2 (argumentInProof_412 j)] with s hs
     simp only [hs]
   have hinj : Function.Injective J := (injective_iff_map_eq_zero J).2 fun c hc =>
     hE.aEqZero H hM fun j => countInProof_11 (han c j) (heq c j) fun m hm => by
@@ -70,11 +70,11 @@ theorem MvPolynomialPosIndexPosIndexPosData.ptsEqCard (hE : MvPolynomialPosIndex
     refine (range_subset_iff.2 hp).antisymm fun q hq => by_contra fun hNeInProof => ?_
     obtain ⟨y, h1, h0⟩ := existsInductionOnEmpty (finite_range p) hNeInProof
     obtain ⟨y', hy'⟩ := hE.dEqNatDegree H hM (y := y ^ k) fun i => by
-      obtain ⟨G, hG, hEvalNeZero⟩ := hE.analyticAtIdentity_4 H i y
+      obtain ⟨G, hG, argumentInProof_412⟩ := hE.analyticAtIdentity_4 H i y
       have hG0Impl : G 0 = 0 := (tendsto_nhds_unique
-        ((hG.continuousAt.tendsto.mono_left nhdsWithin_le_nhds).congr' hEvalNeZero) (hlim i y)).trans (h0 _ ⟨i, rfl⟩)
+        ((hG.continuousAt.tendsto.mono_left nhdsWithin_le_nhds).congr' argumentInProof_412) (hlim i y)).trans (h0 _ ⟨i, rfl⟩)
       simp only [map_pow]
-      exact countGtPow (countInProof_11 hG hEvalNeZero (n := 1) fun m hm => by
+      exact countGtPow (countInProof_11 hG argumentInProof_412 (n := 1) fun m hm => by
         rwa [Nat.lt_one_iff.1 hm, iteratedDeriv_zero])
         (hE.sum ▸ Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i))
     have := congrArg q hy'

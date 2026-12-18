@@ -21,7 +21,7 @@ theorem indepCardLeOfInjective_2 : LiftCondition_138 := by
     show Fintype.card (Fin P.n) ≤ g + 1
     rw [Fintype.card_fin]; omega
   obtain ⟨hfin, hNcardEqBy⟩ := hC E (g + 1) hcard
-  have h1 : g + 1 ≤ G^[1] g := hG.valuationStrictBound_2 g
+  have h1 : g + 1 ≤ G^[1] g := hG.lt_apply g
   have h2 : G (g + 1) ≤ G^[2] g := hG.powBoundInProof_4 h1
   have h3 : G (G (g + 1)) ≤ G^[3] g := hG.powBoundInProof_4 h2
   have h4 : G (G (G (g + 1))) ≤ G^[4] g := hG.powBoundInProof_4 h3

@@ -15,9 +15,9 @@ def NumberFieldSubmoduleCondition_2 : Prop :=
 def NumberFieldFinrankCondition_261 (A : ℕ → ℕ → ℕ → ℕ → ℕ) : Prop :=
   ∀ n R d t : ℕ, 2 ≤ n → ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K = d →
     ∀ (L : Fin R → Fin n → K) (T : Finset (FinitePlace K))
-      (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (submoduleZMod_2 : FinitePlace K → Fin n → Fin R), Frames L T infinitePlaceInProof_42 submoduleZMod_2 →
+      (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (argumentInProof_439 : FinitePlace K → Fin n → Fin R), Frames L T infinitePlaceInProof_42 argumentInProof_439 →
     ∀ x : Fin n → K, x ≠ 0 →
-      lhs L T infinitePlaceInProof_42 submoduleZMod_2 x ≤ relativeLogHeight x ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1))) → (A n R d t : ℝ) * prodMemF L T < affineHeight x →
+      lhs L T infinitePlaceInProof_42 argumentInProof_439 x ≤ relativeLogHeight x ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1))) → (A n R d t : ℝ) * subspaceDataSize L T < affineHeight x →
       (∃ r, L r ≠ 0 ∧ L r ⬝ᵥ x = 0) ∨ ∃ U : Submodule K (Fin n → K), ProjectiveVarietiesGeneralTypeCase L U ∧ x ∈ U
 
 def SubspaceDichotomyOfSteps : Prop :=
@@ -30,7 +30,7 @@ def hyperplaneHeightFactor (n : ℕ) : ℕ := 4 ^ n * (n + 1) ^ 2
 theorem listHeightUnfold_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} (hE : NumberFieldFinrankCondition_261 A)
     (nhdsInProof : NumberFieldSubmoduleCondition_2) (hN : NumberFieldSubmoduleCondition_3) (hunitInProof_7 : NumberFieldAffineHeightCondition_2) :
     SubspaceSmallHyperplaneWith A hyperplaneHeightFactor := by
-  intro n R d t hn K _ _ hd L T infinitePlaceInProof_42 submoduleZMod_2 hF x hx hl hA
+  intro n R d t hn K _ _ hd L T infinitePlaceInProof_42 argumentInProof_439 hF x hx hl hA
   have h7 : 0 ≤ listHeight L := (hunitInProof_7.2.2.2.2.2.2.1 K n R L T).2.2.1
   have hB : (hyperplaneHeightFactor n : ℝ) = 4 ^ n * ((n : ℝ) + 1) ^ 2 := by
     unfold hyperplaneHeightFactor
@@ -38,7 +38,7 @@ theorem listHeightUnfold_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} (hE : Numbe
     ring
   have degreeOfInProof_2 : (1 : ℝ) ≤ 4 ^ n := one_le_pow₀ (by norm_num)
   have hn0Impl : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-  rcases hE n R d t hn K hd L T infinitePlaceInProof_42 submoduleZMod_2 hF x hx hl hA with ⟨r, hr0, hr⟩ | ⟨U, hU, hxU⟩
+  rcases hE n R d t hn K hd L T infinitePlaceInProof_42 argumentInProof_439 hF x hx hl hA with ⟨r, hr0, hr⟩ | ⟨U, hU, hxU⟩
   · refine ⟨L r, hr0, hr, ?_⟩
     obtain ⟨h1, h2⟩ := hunitInProof_7.2.2.2.2.2.1 K n R L r hr0
     rw [hB]

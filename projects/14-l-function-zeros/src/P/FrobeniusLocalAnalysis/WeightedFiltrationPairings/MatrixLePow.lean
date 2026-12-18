@@ -71,8 +71,8 @@ theorem matrixHsupp {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc
   apply MulSelfLtMulSelfPropDecidableTheory.matrixHsupp R <;> assumption
 
 theorem powLeMatrix_3 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 1 ≤ c) (ha : lamInProof w sc c B m a) (hq : IntegralIdentityLogCondition w sc m q)
-    {X : MixedSampleSpace → expIdentity w.D q} (hX : IsUniformLocal X) (evalFinrankIdentity : FamElimInrDepNilData) (hB : radius (evalFinrankIdentity.top w.W) ^ 2 ≤ sc.T ^ 2) :
-    -rangeIoi_6 m a - sc.e * sc.T ^ 2 ≤ conePairing (R.fractionRingAlgebraMap a q X) (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) := by
+    {X : MixedSampleSpace → expIdentity w.D q} (hX : IsUniformLocal X) (evalFinrankIdentity : RenamedBlock) (hB : radius (evalFinrankIdentity.top w.W) ^ 2 ≤ sc.T ^ 2) :
+    -rangeIoi_6 m a - sc.e * sc.T ^ 2 ≤ conePairing (R.fractionRingAlgebraMap a q X) (evalFinrankIdentity.smulNegCoordinateFiltration w.W) := by
   apply IsGaloisDistTriangleTheory.powLeMatrix_3 R <;> assumption
 
 theorem matrixLePow_22 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 1 ≤ c) (ha : lamInProof w sc c B m a) (hq : IntegralIdentityLogCondition w sc m q)

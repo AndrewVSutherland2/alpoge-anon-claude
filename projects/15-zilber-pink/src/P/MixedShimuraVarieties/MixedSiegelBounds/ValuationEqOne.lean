@@ -10,7 +10,7 @@ variable {g₁ r₁ g r : ℕ}
 
 theorem lieDefMulIdentityEq (A A' : matrixSymplecticGroup (g₁ + r₁) ℚ) (B B' : matrixSymplecticGroup (g + r) ℚ) : ⁅rootMultiplicityEqD A B, rootMultiplicityEqD A' B'⁆ = rootMultiplicityEqD ⁅A, A'⁆ ⁅B, B'⁆ := by
   rw [Ring.lie_def, mulIdentity_100, mulIdentity_100, subIdentity_20]; rfl
-theorem subDep_9 (h4 : DetMatrixCondition) {s : Pt (g₁ + r₁)} {T : Pt (g + r)} (h : boundedDegreeMembership s T ∈ detEqUniv _ _)
+theorem subDep_9 (h4 : DetMatrixCondition) {s : Pt (g₁ + r₁)} {T : Pt (g + r)} (h : boundedDegreeMembership s T ∈ upperLeftSiegelDomain _ _)
     (P : matrixSymplecticGroup (g₁ + r₁) ℚ → matrixSymplecticGroup (g + r) ℚ → Prop) (p0 : P 0 0)
     (pa : ∀ A B A' B', P A B → P A' B' → P (A + A') (B + B') ∧ P ⁅A, A'⁆ ⁅B, B'⁆)
     (psImpl : ∀ (c : ℚ) A B, P A B → P (c • A) (c • B)) (subringInProof_22 : ∀ f : ℂ →ₗ[ℚ] ℚ, P ((grImpl s).map f) ((grImpl T).map f)) :

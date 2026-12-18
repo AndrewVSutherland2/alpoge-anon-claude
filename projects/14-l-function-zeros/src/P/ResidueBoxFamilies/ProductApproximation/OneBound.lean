@@ -135,7 +135,7 @@ theorem oneBound_137 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
         100 * Real.sqrt (N * Fintype.card (Λ × Fin (m + 1)) * z) * Real.log S₁ ≤
       ρ * Real.sqrt (N * Fintype.card (Λ × Fin (m + 1))) →
     Real.sqrt N * o + 1 / S₁ + 5 * realInProof_39 ≤ o' → ε + 2 * o₁ sc ≤ ε' →
-    ∀ s : mvPolynomialInProof_2 w sc h η (matrixInProof_106 m f) (fun _ => qs) D R o ε, submoduleInProof_46 s.y ≤ ν →
+    ∀ s : mvPolynomialInProof_2 w sc h η (matrixInProof_106 m f) (fun _ => qs) D R o ε, uniformRadius s.y ≤ ν →
       ∃ S' : MvPolynomialMatrixCarrier_2 w sc h η m (Λ := Fin N × Λ) (fun α => f α.2) e E ρ o' ε',
         ∀ δ : ℝ, ResidueFamilyEstimates.AlgebraMapCondition_2 sc (matrixOfApply_3 h η m f) s.y lo U δ →
           ResidueFamilyEstimates.AlgebraMapCondition_2 sc (matrixOfApply_3 h η m (Λ := Fin N × Λ) fun α => f α.2) S'.y lo (U - 20 * Real.log sc.T)

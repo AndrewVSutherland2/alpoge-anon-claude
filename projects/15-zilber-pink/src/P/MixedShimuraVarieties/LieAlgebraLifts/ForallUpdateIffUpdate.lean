@@ -7,7 +7,7 @@ noncomputable section
 namespace MixedShimuraBounds.B
 open Matrix PureShimura PureShimura.L PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.arithmeticActionSubring MixedShimura MixedShimura.L MixedShimura.SubmoduleFinAttributeCandData
 open SiegelModularVarieties (matrixSymplecticGroup Pt)
-open OptimalSubvarieties (detEqUniv)
+open OptimalSubvarieties (upperLeftSiegelDomain)
 variable {g r j : ℕ} {B : SubmoduleFinAttributeCandData g} {B' : SubmoduleFinAttributeCandData (g * j)} {e : Fin j × Fin B.D.n ≃ Fin B'.D.n}
   {b : Fin B.DsImpl.n → matrixSymplecticGroup g ℤ} {b' : Fin B'.DsImpl.n → matrixSymplecticGroup (g * j) ℤ}
 
@@ -61,7 +61,7 @@ theorem existsSubalgebra : ∃ t : (Fin j → MatrixMvPolynomialCondition B.E.n 
     exact congrArg _ (funext fun i => (map_smul (rangeInclusion R b) c (x i ∘ _)).symm)
 end
 theorem lamEqS (a : SubmoduleFrameSubalgebraEmbGraphData) (p : PureShimuraBounds.U.submoduleInProof_12 e) : ∃ q t, submoduleRatFunc (E := B.E) (F := B'.E) q t ∧
-    ∀ x : Fin j → B.P r, (∀ i, (x i).1 ∈ detEqUniv g r) → B'.filterInProof_4 (MixedShimuraBounds.fromBlocksIdentity e x) = t fun i => B.filterInProof_4 (x i) := by
+    ∀ x : Fin j → B.P r, (∀ i, (x i).1 ∈ upperLeftSiegelDomain g r) → B'.filterInProof_4 (MixedShimuraBounds.fromBlocksIdentity e x) = t fun i => B.filterInProof_4 (x i) := by
   obtain ⟨b, -, m⟩ := rangeInclusionIdentity B.singleIdentity_6
   obtain ⟨b', -, m'⟩ := rangeInclusionIdentity B'.singleIdentity_6
   obtain ⟨q, hq⟩ := existsSubalgebra e ℚ m m'

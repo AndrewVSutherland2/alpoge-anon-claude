@@ -53,13 +53,13 @@ theorem SaturatedFiltration.addBound_8 (z z' : M.F) {r : ℝ}
   rw [SaturatedFiltration.botValBotGt, distDistIdentityGt, matrixIdentity, matrixIdentity (subInProof_25 z q)]
   linarith [c.mulLeMatrix_5 hg hr q]
 set_option linter.unusedSectionVars false in
-theorem SaturatedFiltration.matrixBound_3 (z : M.F) : c.isIntegralToSubring g z ≤ conePairing z (c.fiber (onePointMatrix g)) := by
-  have hp : onePointMatrix g ≠ 0 := fun h => hg (by
-    rw [onePointMatrix, Prod.mk_eq_zero, neg_eq_zero] at h
+theorem SaturatedFiltration.matrixBound_3 (z : M.F) : c.isIntegralToSubring g z ≤ conePairing z (c.fiber (firstRowKernelVector g)) := by
+  have hp : firstRowKernelVector g ≠ 0 := fun h => hg (by
+    rw [firstRowKernelVector, Prod.mk_eq_zero, neg_eq_zero] at h
     rw [Matrix.det_fin_two, h.1, h.2, zero_mul, zero_mul, sub_zero])
-  have const : ∀ S, (SaturatedFamily.const S).isIntegralToSubring g z = conePairing (L2Filtration.ofLatticeElement ((SaturatedFamily.const S).fiber (onePointMatrix g))) z := fun S => by
+  have const : ∀ S, (SaturatedFamily.const S).isIntegralToSubring g z = conePairing (L2Filtration.ofLatticeElement ((SaturatedFamily.const S).fiber (firstRowKernelVector g))) z := fun S => by
     rw [SaturatedFamily.constEqMatrix_2 hg, SaturatedFamily.constEqS]
-  have bot : conePairing (L2Filtration.ofLatticeElement ((SaturatedFamily.const ⊥).fiber (onePointMatrix g))) z = 0 := by rw [SaturatedFamily.constEqS, L2Filtration.botEqZero, matrixEqZero_2]
+  have bot : conePairing (L2Filtration.ofLatticeElement ((SaturatedFamily.const ⊥).fiber (firstRowKernelVector g))) z = 0 := by rw [SaturatedFamily.constEqS, L2Filtration.botEqZero, matrixEqZero_2]
   rw [c.integralCongrAeFilterUpwardsEq (by rw [SaturatedFamily.constEqMatrix_2 hg, L2Filtration.topIdentity_3]), matrixIdentity,
     (oneMulGt hp).matrixIdentity_270 (c := c) (fun _ => rfl)]
   exact c.integralMonoTopLe ((const _).trans bot) bot (const _) fun a => (c.step a).matrixBound_3 hg z
@@ -104,7 +104,7 @@ theorem SaturatedFamily.subLeMatrix (h : 𝔟.HasFiniteDegree) (h' : limInProof_
     𝔟.isIntegralToSubring g z - limInProof_3.isIntegralToSubring g z ≤ radius z * √(𝔟.rank + limInProof_3.rank - 2 * (𝔟.degreeOfLeN limInProof_3).rank) := by
   refine rangeStep_10.aLeB_12 (u := fun q => 𝔟.matrixInProof_209 g z q - limInProof_3.matrixInProof_209 g z q) ?_ (rangeStep_10.tendstoGtAtTop_17 _) fun q => ?_
   · simpa only [sub_div] using (𝔟.tendstoGtMatrix_3 hg z).sub (limInProof_3.tendstoGtMatrix_3 hg z)
-  have isOpenMemTarget : dist (L2Filtration.ofLatticeElement (𝔟.supportMemIdeal g q)) (L2Filtration.ofLatticeElement (limInProof_3.supportMemIdeal g q)) ≤ √q * √(𝔟.rank + limInProof_3.rank - 2 * (𝔟.degreeOfLeN limInProof_3).rank) := by
+  have isOpenMemTarget : dist (L2Filtration.ofLatticeElement (𝔟.truncComap g q)) (L2Filtration.ofLatticeElement (limInProof_3.truncComap g q)) ≤ √q * √(𝔟.rank + limInProof_3.rank - 2 * (𝔟.degreeOfLeN limInProof_3).rank) := by
     rw [← Real.sqrt_mul q.cast_nonneg]
     refine Real.le_sqrt_of_sq_le ?_
     rw [integrableOnEqIoi, L2Filtration.powIdentity_5, L2Filtration.powIdentity_5, L2Filtration.matrixIdentity_29, (constIdentityMulIdentityGt hg q).val_eq,

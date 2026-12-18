@@ -26,7 +26,7 @@ theorem evalIdentityEqTri (hM : M.mass = 1) (x y z : M.F) (s : OnePoint K) :
     RadialMetricAction.radius (evalIdentity_7 p (onePoint_2 K) ![x, y, z] s) = RadialMetricAction.radius (triImpl p x y z) := by
   rw [triEqEvalIdentity, evalIdentityIdentity_10 hM p injectiveOnePoint _ s]
 
-theorem triIdentity_2 (W : GaussianGeometry K) (g : subgroupEquiv) (x y z : W.M.F) : g • triImpl p x y z = triImpl p (g • x) (g • y) (g • z) := by
+theorem triIdentity_2 (W : GaussianGeometry K) (g : mixedRenamingGroup) (x y z : W.M.F) : g • triImpl p x y z = triImpl p (g • x) (g • y) (g • z) := by
   rw [triEqEvalIdentity, triEqEvalIdentity, evalIdentityIdentity_7 p W g injectiveOnePoint]
   congr 1
   funext v

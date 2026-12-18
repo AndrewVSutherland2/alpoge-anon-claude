@@ -38,7 +38,7 @@ theorem algebraMapInProof_78 : JInvariantUnlikelyIntersections.G.IntermediateFie
   obtain ⟨l, hl⟩ := IsAlgClosed.exists_root Q hNatDegreeLeN_2
   have hl' : 256 * (l ^ 2 - l + 1) ^ 3 - x * (l ^ 4 - 2 * l ^ 3 + l ^ 2) = 0 := by
     simpa [hQ, IsRoot] using hl
-  have hAlgebraMapNeZero : l ≠ 0 := by
+  have argumentInProof_405 : l ≠ 0 := by
     rintro rfl; norm_num at hl'
   have hl1Impl : l ≠ 1 := by
     rintro rfl; norm_num at hl'
@@ -60,12 +60,12 @@ theorem algebraMapInProof_78 : JInvariantUnlikelyIntersections.G.IntermediateFie
       Module.finrank ℚ F * Module.finrank F (IntermediateField.adjoin F {l}) := by
     rw [Module.finrank_mul_finrank ℚ F (IntermediateField.adjoin F {l})]
     rfl
-  refine ⟨l, hAlgebraMapNeZero, hl1Impl, ?_, (IntermediateField.adjoin F {l}).restrictScalars ℚ, ?_, ?_, ?_, ?_⟩
+  refine ⟨l, argumentInProof_405, hl1Impl, ?_, (IntermediateField.adjoin F {l}).restrictScalars ℚ, ?_, ?_, ?_, ?_⟩
   · obtain ⟨h4, hD⟩ := powIdentity_169 l
     rw [h4, hD]
     have hNeInProof : 16 * l ^ 2 * (l - 1) ^ 2 ≠ 0 := by
       have : l - 1 ≠ 0 := sub_ne_zero.2 hl1Impl
-      exact mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ hAlgebraMapNeZero)) (pow_ne_zero _ this)
+      exact mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ argumentInProof_405)) (pow_ne_zero _ this)
     rw [div_eq_iff hNeInProof]
     linear_combination 16 * hl'
   · intro y hy

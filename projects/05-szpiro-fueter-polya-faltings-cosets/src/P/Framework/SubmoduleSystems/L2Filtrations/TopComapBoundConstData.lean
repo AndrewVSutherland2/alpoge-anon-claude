@@ -29,7 +29,7 @@ instance : RadialMetricAction (L2Filtration L) where
   mul_smul := evalIffIdentity_2
   zero_smul' := evalIffEqConst
   dist_smul_eq_mul := distIdentity_72
-  dist_smul_smul_eq_abs_sub := distIdentity_77
+  dist_smul_smul_eq_abs_sub_mul := distIdentity_77
 theorem constIdentity_2 : (0 : L2Filtration L) = const 0 := rfl
 theorem arithmeticActionLeftMulMatrix (t : ℝ≥0) (x : L2Filtration L) : t • x = dilate t x := rfl
 theorem stepEqBot (a : ℝ) : (0 : L2Filtration L).step a = if a ≤ 0 then ⊤ else ⊥ := rfl

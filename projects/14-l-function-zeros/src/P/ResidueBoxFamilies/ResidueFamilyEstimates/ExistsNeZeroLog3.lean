@@ -160,27 +160,27 @@ theorem existsNeZeroLog_15 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
   obtain ⟨B, hB⟩ := IndepIsDenseTheory.existsIndRangeIdentity hX
   have hfw : IsFixedByStabilizer X (aevalEqRange w.A.toGaussianGeometry θ (hMinGt_3.Y X)) := submoduleMatrix_35 hX.1 hfX θ
   have hSubmoduleMatrixIdentity_37 : SubmoduleMatrixSubmoduleSize (aevalEqRange w.A.toGaussianGeometry θ (hMinGt_3.Y X)) := IsFixedByStabilizer.impMono hfw hX.1
-  have hpc := projIdentity (submoduleMatrixIsClosed X).1 (submoduleMatrixIsClosed X).2 (hMinGt_3.Y X ⊞₂ θ • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)
-  have hw2Impl : conePairing (hMinGt_3.Y X ⊞₂ θ • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (aevalEqRange w.A.toGaussianGeometry θ (hMinGt_3.Y X)) =
+  have hpc := projIdentity (submoduleMatrixIsClosed X).1 (submoduleMatrixIsClosed X).2 (hMinGt_3.Y X ⊞₂ θ • B.smulNegCoordinateFiltration w.A.toGaussianGeometry)
+  have hw2Impl : conePairing (hMinGt_3.Y X ⊞₂ θ • B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (aevalEqRange w.A.toGaussianGeometry θ (hMinGt_3.Y X)) =
       radius (aevalEqRange w.A.toGaussianGeometry θ (hMinGt_3.Y X)) ^ 2 := by
     rw [iocIdentity hB hfX θ]
     exact hpc.2.1
-  have hopImpl : B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry ⊞₂ B.top w.A.toGaussianGeometry = 0 := by
+  have hopImpl : B.smulNegCoordinateFiltration w.A.toGaussianGeometry ⊞₂ B.top w.A.toGaussianGeometry = 0 := by
     rw [boxMidIdentityEq]
-    exact FamElimInrDepNilData.topInProof B
-  have hp : IdealIndRenameBindData (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (B.top w.A.toGaussianGeometry) (hMinGt_3.Y X) := by
+    exact RenamedBlock.topInProof B
+  have hp : ConePairingsCancelAt (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (B.top w.A.toGaussianGeometry) (hMinGt_3.Y X) := by
     have h := LevelLift.topInProof_4 (W := w.A.toGaussianGeometry) (LevelLift.subringInProof_29 hB hfX)
     show _ + _ = 0
     exact (add_comm _ _).trans h
-  have hsplit := (IdealIndRenameBindData.addIdentity_25 hopImpl hp 0 θ).2
+  have hsplit := (ConePairingsCancelAt.addIdentity_25 hopImpl hp 0 θ).2
   rw [zero_add, RadialMetricAction.valueEqZero_3, RadialMetricAction.boxEqTop] at hsplit
   have hValueNonneg_100 : 0 ≤ conePairing (entropyFiltration w.A.toGaussianGeometry X) (aevalEqRange w.A.toGaussianGeometry θ (hMinGt_3.Y X)) :=
     matrixNonneg submoduleInProof_64 submoduleInProof_68 hX hSubmoduleMatrixIdentity_37
   have h3 : radius (aevalEqRange w.A.toGaussianGeometry θ (hMinGt_3.Y X)) ^ 2 ≤ conePairing (hMinGt_3.Y X) (aevalEqRange w.A.toGaussianGeometry θ (hMinGt_3.Y X)) := by
-    have hb := matrixBound (aevalEqRange w.A.toGaussianGeometry θ (hMinGt_3.Y X)) (hMinGt_3.Y X ⊞₂ θ • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)
+    have hb := matrixBound (aevalEqRange w.A.toGaussianGeometry θ (hMinGt_3.Y X)) (hMinGt_3.Y X ⊞₂ θ • B.smulNegCoordinateFiltration w.A.toGaussianGeometry)
       (θ • B.top w.A.toGaussianGeometry)
-    rw [hsplit, matrixIdentity _ (hMinGt_3.Y X ⊞₂ θ • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry), hw2Impl, matrixIdentity _ (θ • B.top w.A.toGaussianGeometry),
-      matrixIdentity_4, FamElimInrDepNilData.Is.top (W := w.A.toGaussianGeometry) hB, matrixIdentity _ (hMinGt_3.Y X)] at hb
+    rw [hsplit, matrixIdentity _ (hMinGt_3.Y X ⊞₂ θ • B.smulNegCoordinateFiltration w.A.toGaussianGeometry), hw2Impl, matrixIdentity _ (θ • B.top w.A.toGaussianGeometry),
+      matrixIdentity_4, RenamedBlock.Is.top (W := w.A.toGaussianGeometry) hB, matrixIdentity _ (hMinGt_3.Y X)] at hb
     nlinarith [mul_nonneg θ.coe_nonneg hValueNonneg_100]
   have hq3 := matrixLeDist_3 (hMinGt_3.Y X) 0 (aevalEqRange w.A.toGaussianGeometry θ (hMinGt_3.Y X)) (aevalEqRange w.A.toGaussianGeometry θ (hMinGt_3.Y Z))
   rw [matrixEqZero_2, matrixEqZero_2] at hq3

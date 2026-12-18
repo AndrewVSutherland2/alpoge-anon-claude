@@ -75,7 +75,7 @@ theorem spanIdentityMatrix (go : MixedSiegelBounds.SubringSubCondition_2) (lv : 
   obtain ⟨⟨valuationLtOne, -⟩, hT⟩ := (go g M (argumentInProof_5.mono (by decide) le_rfl)).pure
   have valueEqZero_22 : subringInProof M R := ⟨argumentInProof_5.1, argumentInProof_5.aDvdM (by norm_num) (SiegelOptimalBounds.cardLeMinpoly 8 (by omega)), valuationLtOne.le.1.trans eRImpl⟩
   obtain ⟨Λ, k, m, H, t, hZLattice, km, ht, H0, wbImpl⟩ := lamIdentitySubring g D ρ π s M _ R valuationLtOne.maxIdentity valueEqZero_22.2.1 sd.1 matrixGeneralLinearGroup_2 valueEqZero_22.2.2 sd.2.1.1
-  obtain ⟨rr, ⟨w, w1Impl, ⟨𝒯, b, -⟩, finsuppStrictBound, pairIdentity, -, full⟩, -⟩ := nm.nm D M R sd valueEqZero_22
+  obtain ⟨rr, ⟨w, w1Impl, ⟨𝒯, b, -⟩, argumentInProof_399, pairIdentity, -, full⟩, -⟩ := nm.nm D M R sd valueEqZero_22
   obtain ⟨e, e1, polynomialMvPolynomial⟩ := containsSpecialLinearFactorial g M _ valuationLtOne hT
   replace val : CanonicalModels.Val F D R ((S.C D).θ M) := val D M R sd valueEqZero_22
   generalize (S.C D).θ M = θ at *
@@ -116,7 +116,7 @@ theorem spanIdentityMatrix (go : MixedSiegelBounds.SubringSubCondition_2) (lv : 
     rw [← mul_assoc, div_mul_cancel₀ _ (H0 _ x), ht τ o, ← Fin.prod_const, ← Finset.prod_mul_distrib]; rfl
   simp only [v]
   refine ⟨fun h => ?_, fun ⟨γ, i, _, q, e⟩ j l P hP z => ?_⟩
-  · obtain ⟨γ, i, r, tendstoGtAtTop, e⟩ := pNeNatDegree_2 lv ho nu singleMembership finsuppStrictBound one_pos n0 full (fun _ _ => ⟨1, fun _ _ => one_ne_zero, fun P q => by
+  · obtain ⟨γ, i, r, tendstoGtAtTop, e⟩ := pNeNatDegree_2 lv ho nu singleMembership argumentInProof_399 one_pos n0 full (fun _ _ => ⟨1, fun _ _ => one_ne_zero, fun P q => by
       simpa using evalMemMul_3 wbImpl.isHomogeneousIdentity.2.2.2.2 q⟩) p (smul_ne_zero c0 (b.model.ne y p)) (smul_ne_zero a1 (n0 _ x))
         fun P q z => h _ hd.le P q fun y c => z y c.1.1
     obtain ⟨δ, j, _, rfl, e'⟩ := wbImpl.sep _ x _ (mvPolynomialInProof_2.arithmeticActionMembership lv i p) ⟨r⁻¹ * _, mul_ne_zero (inv_ne_zero tendstoGtAtTop) a1, by

@@ -31,7 +31,7 @@ theorem hNeBoundedDegree {K : Type} [Field K] [CharZero K] (f : BinaryPolynomial
   have hEvalIdentity_30 : ∀ c : ℚ, aevalAeval (p 0) (p 1) (f - C (C c)) = aevalAeval (p 0) (p 1) f - c := by
     intro c
     simp
-  set ValuationMvPolynomialCondition : BinaryPolynomialImpl := f - C (C a) with hPolynomialEqZero_2
+  set ValuationMvPolynomialCondition : BinaryPolynomialImpl := f - C (C a) with argumentInProof_417
   set MatrixAevalIffCondition : BinaryPolynomialImpl := f - C (C b) with hBaseMembership
   have hAevalAevalDistinct_3 : aevalAeval (p 0) (p 1) MatrixAevalIffCondition ≠ 0 := by
     intro h

@@ -32,7 +32,7 @@ theorem computableCurves (hcardToFinset : HeightTransferImpl.LiftCondition_25) (
 theorem pairCondition_9 (h : ArithmeticCondition_14) : PairCondition_4 ∧ PairAlgebraicIndependentCondition_3 :=
   ⟨(pairCondition_2 existsElim jumpAckBound13).1 h.2.1, (pairCondition_2 existsElim jumpAckBound13).2.2 h.2.2.1⟩
 
-theorem framesAmbient (good : ValuationCondition effectiveFormJump_3) (h : CosSinDistCondition) : PairCondition_3 :=
+theorem framesAmbient (good : IsGrowthFunction effectiveFormJump_3) (h : CosSinDistCondition) : PairCondition_3 :=
   (pairCondition_2 existsElim effectiveFormJump_3).2.1 good h.2.1
 
 theorem namedBound (named : TangentFormHeights.ExplicitInequalitiesImpl) (bound : TangentFormHeights.UnivCondition_4)

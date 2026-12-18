@@ -8,7 +8,7 @@ set_option maxSynthPendingDepth 3
 with all coefficients of absolute value at most `H`, let `k ≥ 2`, and suppose that for every prime `p` some
 integer `m` has `p ^ k ∤ f(m)`. Then for every `N ≥ N₀(deg f, H, k)` there is an integer `m ∈ (N, 2N]` with
 `f(m)` nonzero and `k`-free; `N₀ = powerFreeDyadicThreshold arithmeticInProof_131` is an explicit tower-type bound.
-Proved in the source as `Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.exists_powerFreeValue_Ioc_two_mul`
+Proved in the source as `Arithmetic.AckermannBounds.PolynomialValueApplications.exists_powerFreeValue_Ioc_two_mul`
 (project 05). -/
 
 noncomputable section

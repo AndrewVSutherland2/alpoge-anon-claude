@@ -9,7 +9,7 @@ open Matrix Complex PureShimura PureShimura.MonodromyFramework.AlgImpl PureShimu
 open scoped ComplexOrder MatrixOrder
 variable {D : Dt} {y y₁ : MatrixMvPolynomialCondition D.n ℝ} {u v : MatrixMvPolynomialCondition D.n ℂ} {s t : ℂ}
 
-theorem detBound (u v : MatrixMvPolynomialCondition D.n ℂ) : lamNeZero_2 D u v = u ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ v := toBilin'_apply' _ _ _
+theorem detBound (u v : MatrixMvPolynomialCondition D.n ℂ) : lamNeZero_2 D u v = u ⬝ᵥ killingMatrix D.L ℂ *ᵥ v := toBilin'_apply' _ _ _
 theorem flipCondition (u v : MatrixMvPolynomialCondition D.n ℂ) : lamNeZero_2 D u v = lamNeZero_2 D v u := by rw [detBound, detBound, L.traceIdentityTraceMulCommEq]
 theorem mvPolynomialInProof (h : ∀ u, lamNeZero_2 D u v = 0) : v = 0 := eq_zero_of_mulVec_eq_zero (L.detNeZero D.mem) (funext fun i => by
   simpa [detBound] using h (Pi.single i 1))
@@ -17,14 +17,14 @@ theorem mulBoundInProof (a x : MatrixMvPolynomialCondition D.n ℂ) : star (ad D
   simp [ad, mulVec, dotProduct, Matrix.sum_apply]
 theorem aevalEqPolynomial_2 (y : MatrixMvPolynomialCondition D.n ℝ) : star (comapIdentity y) = comapIdentity y := funext fun _ => conj_ofReal _
 theorem starIdentity_4 (u v : MatrixMvPolynomialCondition D.n ℂ) : (lamNeZero_2 D (star u) (star v)).re = (lamNeZero_2 D u v).re := by
-  rw [← conj_re (lamNeZero_2 D u v)]; simp [detBound, isKillingDistinct, mulVec, dotProduct]
+  rw [← conj_re (lamNeZero_2 D u v)]; simp [detBound, killingMatrix, mulVec, dotProduct]
 theorem starIdentity_2 (h : D.ofRealIdentity_2 y *ᵥ u = s • u) : D.ofRealIdentity_2 y *ᵥ star u = star s • star u := by
   rw [← star_smul, ← h, Dt.ofRealIdentity_2, mulBoundInProof, aevalEqPolynomial_2]
 theorem supportIdentity (h : D.ofRealIdentity_2 y *ᵥ u = s • u) (k : D.ofRealIdentity_2 y *ᵥ v = t • v) (n : s + t ≠ 0) : lamNeZero_2 D u v = 0 := by
   have := mulIdentityOneMulVecEq (D := D) (comapIdentity y) u v
   rw [show ad D.L ℂ _ *ᵥ u = _ from h, show ad D.L ℂ _ *ᵥ v = _ from k, map_smul, map_smul, LinearMap.smul_apply, smul_eq_mul, smul_eq_mul] at this
   exact (mul_eq_zero.1 (by linear_combination this)).resolve_left n
-theorem matrixInProof_8 (y : MatrixMvPolynomialCondition D.n ℝ) : (D.summableGtExp y).map ofReal = -(isKillingDistinct D.L ℂ * (1 + (D.ofRealIdentity_2 y * D.ofRealIdentity_2 y + D.ofRealIdentity_2 y * D.ofRealIdentity_2 y))) := by
+theorem matrixInProof_8 (y : MatrixMvPolynomialCondition D.n ℝ) : (D.summableGtExp y).map ofReal = -(killingMatrix D.L ℂ * (1 + (D.ofRealIdentity_2 y * D.ofRealIdentity_2 y + D.ofRealIdentity_2 y * D.ofRealIdentity_2 y))) := by
   rw [Dt.summableGtExp, two_smul, L.ofRealIdentity_10, Dt.ofRealIdentity_2, comapIdentityEqOfRealHom_2, sq]
   show ofRealHom.mapMatrix _ = _
   simp only [map_neg, map_mul, map_add, map_one]
@@ -162,14 +162,14 @@ theorem mid (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (epsil
     sub_eq_zero.1 ((L.mulIdentity_3 _ x).symm.trans ((congrArg _ h).trans L.valueEqZero))
   have a1 := caImpl x j0Impl
   have a2 := caImpl (star x) (by rw [Dt.ofRealIdentity_2, ← aevalEqPolynomial_2, ← mulBoundInProof, ← Dt.ofRealIdentity_2, j0Impl, star_zero])
-  have h0 : ∀ a, (ad D.L ℂ a)ᴴ * isKillingDistinct D.L ℂ = -(isKillingDistinct D.L ℂ * ad D.L ℂ (star a)) := fun a =>
+  have h0 : ∀ a, (ad D.L ℂ a)ᴴ * killingMatrix D.L ℂ = -(killingMatrix D.L ℂ * ad D.L ℂ (star a)) := fun a =>
     (congrArg (· * _) (by ext p q; simp [ad, Matrix.sum_apply])).trans (L.mulIdentity_13 _)
-  have h1 : (D.ofRealIdentity_2 D.y₀)ᴴ * isKillingDistinct D.L ℂ = -(isKillingDistinct D.L ℂ * D.ofRealIdentity_2 D.y₀) := by rw [Dt.ofRealIdentity_2, h0, aevalEqPolynomial_2]
-  have h2 : (D.pm D.y₀ + (1 - E))ᴴ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * (D.pm D.y₀ + (1 - E)) := by
-    have : Eᵀ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * E := L.mvPolynomialIdentity_4 fun u v => by
+  have h1 : (D.ofRealIdentity_2 D.y₀)ᴴ * killingMatrix D.L ℂ = -(killingMatrix D.L ℂ * D.ofRealIdentity_2 D.y₀) := by rw [Dt.ofRealIdentity_2, h0, aevalEqPolynomial_2]
+  have h2 : (D.pm D.y₀ + (1 - E))ᴴ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * (D.pm D.y₀ + (1 - E)) := by
+    have : Eᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * E := L.mvPolynomialIdentity_4 fun u v => by
       rw [← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, ← mulVec_mulVec, L.traceIdentity, L.traceIdentity, ← (e2 u).2, ← (e2 v).1, mul_assoc]
     simp only [Dt.pm, sq, conjTranspose_add, conjTranspose_sub, conjTranspose_smul, conjTranspose_mul, conjTranspose_one, e4, add_mul, sub_mul,
-      mul_add, mul_sub, smul_mul_assoc, mul_smul_comm, mul_assoc, h1, this, mul_neg, ← mul_assoc _ (isKillingDistinct D.L ℂ), neg_mul, neg_neg]
+      mul_add, mul_sub, smul_mul_assoc, mul_smul_comm, mul_assoc, h1, this, mul_neg, ← mul_assoc _ (killingMatrix D.L ℂ), neg_mul, neg_neg]
     simp
   have epImpl : E * D.pm D.y₀ = D.pm D.y₀ := by simp only [Dt.pm, sq, mul_smul_comm, mul_sub, ← mul_assoc, finiteIndexInProof_19]
   have valuationLtOne_3 := (cp E subringInProof_20.symm).trans epImpl
@@ -185,7 +185,7 @@ theorem mid (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (epsil
     refine tendstoGtAtTop_2 (L.ofRealPosDef (M := D.summableGtExp D.y₀) D.mem.2) ?_ ((trace_neg _).trans (neg_eq_zero.2 tr))
     have isPrimeInProof_24 := cp _ rfl
     rw [matrixInProof_8, conjTranspose_mul]
-    generalize ad D.L ℂ x = A, ad D.L ℂ (star x) = A', D.ofRealIdentity_2 D.y₀ = J, D.pm D.y₀ = P, isKillingDistinct D.L ℂ = K at *
+    generalize ad D.L ℂ x = A, ad D.L ℂ (star x) = A', D.ofRealIdentity_2 D.y₀ = J, D.pm D.y₀ = P, killingMatrix D.L ℂ = K at *
     have c1 : Commute (P + (1 - E)) (A' * (1 + (J * J + J * J)) * A) := by
       have : ∀ X, P * X = X * P → E * X = X * E → Commute (P + (1 - E)) X := fun X (a : Commute _ _) (b : Commute _ _) =>
         a.add_left ((Commute.one_left X).sub_left b)

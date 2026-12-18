@@ -6,7 +6,7 @@ namespace UniformPoints.AdjoinXAddOneMulTheory.C
 open UniformPoints.C UniformBounds
 
 theorem uniformPoints_56 (integralIdentity : UniformPoints.C.ValuationSubringContainsSpecial) (chartAtEqFderiv : UniformPoints.C.SubmoduleFiniteDimensionalCondition) (one : UniformPoints.C.SubringPullCondition_2) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) : UniformPoints.C.MonotoneCardConditionCondition := by
-  rintro n b finsuppAntidiagIffDegree b0Impl ih k K _ _ _ _ fg σ _ _ z D isHomogeneousIdentity _ μ l' fkImpl aMemIntermediateField rfl valueNeZero_2 singleMembership lw'
+  rintro n b finsuppAntidiagIffDegree b0Impl ih k K _ _ _ _ fg σ _ _ z D isHomogeneousIdentity _ μ l' fkImpl aMemIntermediateField rfl argumentInProof_443 singleMembership lw'
   classical
   obtain ⟨l, lw, least⟩ : ∃ l, Lw D μ l ∧ ∀ m, Lw D μ m → l ≤ m := ⟨_, Nat.find_spec (⟨l', lw'⟩ : ∃ l, Lw D μ l), fun m => Nat.find_min' _⟩
   obtain ⟨β, s0, s1⟩ : ∃ β : ℕ → ℕ, β 0 = 1 ∧ ∀ d, β (d + 1) = b d := ⟨fun d => d.casesOn 1 b, rfl, fun _ => rfl⟩
@@ -36,7 +36,7 @@ theorem uniformPoints_56 (integralIdentity : UniformPoints.C.ValuationSubringCon
   · exact Nat.zero_le _
   obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero j0Impl.ne'
   obtain ⟨ι, i1Impl, i2Impl, t, D', τ, ω, γ, a1, a2, s, ⟨r, u, c, a3, a4Impl⟩, ackBound_2⟩ := powBoundCastInjective
-  obtain ⟨m, le, q⟩ := one k K (RatFunc K) σ z D RatFunc.X E isHomogeneousIdentity RatFunc.adjoin_X submoduleZMod μ l F fkImpl (aMemIntermediateField trivial) valueNeZero_2 singleMembership lw d (β d) ((j + 1) * (2 * l * J) / N + 1) ((j + 1) * (2 * l * J)) N equivFinInProof tr
+  obtain ⟨m, le, q⟩ := one k K (RatFunc K) σ z D RatFunc.X E isHomogeneousIdentity RatFunc.adjoin_X submoduleZMod μ l F fkImpl (aMemIntermediateField trivial) argumentInProof_443 singleMembership lw d (β d) ((j + 1) * (2 * l * J) / N + 1) ((j + 1) * (2 * l * J)) N equivFinInProof tr
     (Nat.le_of_lt_succ lt) (hValuePos_27 d) (by rintro d' rfl; rw [s1]; exact ih d' (Nat.lt_of_succ_lt_succ lt)) (mul_pos j0Impl (mul_pos (mul_pos two_pos lw.1) J0Impl))
     ((Nat.lt_mul_div_succ _ inlInr_2).le.trans_eq (mul_comm _ _)) ⟨ι, i1Impl, i2Impl, t, D', τ, ω, γ, a1, a2, s, ⟨r, u, c, a3.trans (finrankEqSubmodule _ j), a4Impl⟩, ackBound_2⟩
   exact matrixIdentity_3 ((Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left _ (boundedDegreeRename_2 (Nat.le_of_lt_succ lt)))).trans_lt factorialBound) ((least m q).trans le)

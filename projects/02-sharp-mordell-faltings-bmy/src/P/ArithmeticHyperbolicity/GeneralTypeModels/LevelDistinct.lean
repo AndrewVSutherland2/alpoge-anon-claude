@@ -134,7 +134,7 @@ theorem valueNeZero_383 {X : Model L K} (Δ : ModelCountSizeEqnData X) {b : Fin 
     obtain ⟨c, hc, h⟩ := h
     exact ⟨c 0, hc 0, by simpa using h⟩
   obtain ⟨l1, hl1Impl⟩ := Δ.proper j
-  obtain ⟨analyticAtInProof, -, hAlgebraMapNeZero⟩ := Finset.exists_max_image Finset.univ
+  obtain ⟨analyticAtInProof, -, argumentInProof_405⟩ := Finset.exists_max_image Finset.univ
     (fun l => O.valuation (kerEqIdeal Δ b j l)) ⟨l1, Finset.mem_univ _⟩
   have hxb : X.x b ^ Δ.deg j ≠ 0 := pow_ne_zero _ (X.x_ne b)
   have hle : O.valuation (z i) ≤ O.valuation (kerEqIdeal Δ b j analyticAtInProof) := by
@@ -145,7 +145,7 @@ theorem valueNeZero_383 {X : Model L K} (Δ : ModelCountSizeEqnData X) {b : Fin 
     rw [Valuation.map_mul]
     calc _ ≤ 1 * O.valuation (kerEqIdeal Δ b j l) :=
           mul_le_mul_left ((O.valuation_le_one_iff _).mpr (hO (hc l))) _
-      _ ≤ _ := by rw [one_mul]; exact hAlgebraMapNeZero l (Finset.mem_univ _)
+      _ ≤ _ := by rw [one_mul]; exact argumentInProof_405 l (Finset.mem_univ _)
   have hgeImpl : O.valuation (kerEqIdeal Δ b j analyticAtInProof) ≤ O.valuation (z i) := by
     obtain ⟨r, hr, h⟩ := heq analyticAtInProof
     rw [h, Valuation.map_mul]
@@ -158,7 +158,7 @@ theorem valueNeZero_383 {X : Model L K} (Δ : ModelCountSizeEqnData X) {b : Fin 
   refine ⟨⟨b, analyticAtInProof, fun i' => hO (aMemLocalRing q (chartMembership_2 X b i')),
     le_antisymm hle hgeImpl, fun l' => ?_⟩, ?_⟩
   · rw [e1, e1, Valuation.map_mul, Valuation.map_mul]
-    exact mul_le_mul_left (hAlgebraMapNeZero l' (Finset.mem_univ _)) _
+    exact mul_le_mul_left (argumentInProof_405 l' (Finset.mem_univ _)) _
   · intro h0
     obtain ⟨r, -, h⟩ := heq l1
     apply hl1Impl

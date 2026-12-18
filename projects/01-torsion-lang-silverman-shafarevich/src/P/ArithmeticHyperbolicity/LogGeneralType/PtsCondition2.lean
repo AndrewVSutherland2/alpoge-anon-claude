@@ -373,8 +373,8 @@ private lemma ptsMembership (hG : DepLamAllDepData) (hC : ConeIsCompactCondition
 
 private lemma ptsConditionGtA (hG : DepLamAllDepData) (hC : ConeIsCompactCondition) (hP : PairPtsCondition) (hF : SpaceContinuousOnCondition)
     {C : ConeSpaceToConeEqnData N n} (δ : ℝ) (hn : 0 < n) : ∃ a : ℝ, C.PtsCondition_2 δ fun _ => a := by
-  have hConstantCoeffEqZero : ContDiffOnCondition (fun _ : Space N => (0 : ℝ)) := ⟨contDiffOn_const, fun _ _ _ => rfl⟩
-  obtain ⟨m, hm, hallImpl⟩ := ptsMembership hG hC hF (C := C) (δ := δ) hConstantCoeffEqZero
+  have argumentInProof_407 : ContDiffOnCondition (fun _ : Space N => (0 : ℝ)) := ⟨contDiffOn_const, fun _ _ _ => rfl⟩
+  obtain ⟨m, hm, hallImpl⟩ := ptsMembership hG hC hF (C := C) (δ := δ) argumentInProof_407
     (O := fun η => {x | x.1 < n ∧ η < x.2.2.1})
     (fun η => by
       have h1 : IsOpen {x : ℝ × ℝ × ℝ × ℝ | x.1 < n} := isOpen_lt (by fun_prop) continuous_const
@@ -390,7 +390,7 @@ private lemma ptsConditionGtA (hG : DepLamAllDepData) (hC : ConeIsCompactConditi
       have hs : 0 < s := Real.sqrt_pos.mpr (by positivity)
       have hb : sumEqRange C.value y (c j) = ∑ i, (Pi.single j.succ (1 : ℂ) : Fin (n + 1) → ℂ) i • C.finrankEqLogHeight y c i := by
         simp [Pi.single_apply, Pair.finrankEqLogHeight]
-      obtain ⟨hc', transvectionInProof_6, hsum⟩ := updateEqSucc hG hF hConstantCoeffEqZero hc j (c j) _ hb (by simp) hs hs
+      obtain ⟨hc', transvectionInProof_6, hsum⟩ := updateEqSucc hG hF argumentInProof_407 hc j (c j) _ hb (by simp) hs hs
       rw [Function.update_eq_self j (fun i => (s : ℂ) • c i)] at hc' transvectionInProof_6 hsum
       have hK : C.natDegreeIdentity δ (fun _ => 0) y (sumEqRange C.field y (c j)) +
           ∑ i ∈ Finset.univ \ {j}, C.natDegreeIdentity δ (fun _ => 0) y (sumEqRange C.field y (c i)) = K := by

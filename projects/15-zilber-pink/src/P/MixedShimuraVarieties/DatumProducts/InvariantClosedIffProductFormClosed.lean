@@ -118,7 +118,7 @@ end
 theorem finrankEqSubmodule (D : Dt) (j : ℕ) : ∃ (E : Dt) (e : Fin j × Fin D.n ≃ Fin E.n), submoduleInProof_12 e := by
   induction j with
   | zero =>
-    have m : (0 : MatrixMvPolynomialCondition 0 ℝ) ∈ pts ⟨Fin.elim0, (·.elim0), (·.elim0)⟩ := ⟨Subsingleton.elim _ _, by convert PosDef.one (n := Fin 0) (R := ℝ); exact Subsingleton.elim _ _⟩
+    have m : (0 : MatrixMvPolynomialCondition 0 ℝ) ∈ periodPoints ⟨Fin.elim0, (·.elim0), (·.elim0)⟩ := ⟨Subsingleton.elim _ _, by convert PosDef.one (n := Fin 0) (R := ℝ); exact Subsingleton.elim _ _⟩
     exact ⟨⟨0, _, 0, m⟩, Equiv.equivOfIsEmpty _ (Fin 0), fun _ _ _ _ => funext (·.elim0),
       fun p => ⟨fun _ => (·.elim0), fun _ => Set.mem_of_eq_of_mem (funext (·.elim0)) (mem_connectedComponentIn m)⟩, funext (·.elim0)⟩
   | succ j ih =>

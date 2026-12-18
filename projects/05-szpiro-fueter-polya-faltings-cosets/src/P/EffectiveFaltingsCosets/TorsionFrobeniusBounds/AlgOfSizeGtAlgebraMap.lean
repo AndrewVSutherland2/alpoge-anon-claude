@@ -19,7 +19,7 @@ private theorem algOfSizeGtElim {E L τ : Type} [CommRing E] [CommRing L] [Algeb
         algebraMap E L ∘ fun _ => e := rfl
     rw [this, aeval_algebraMap_apply, hz, map_zero]
 
-theorem algOfSizeGtAlgebraMap_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (hRS : PolynomialCardCondition G) {S : UltrafilterTendstoTendstoCharZero} {g : ℕ} {θ : S.k}
+theorem algOfSizeGtAlgebraMap_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (hRS : PolynomialCardCondition G) {S : UltrafilterTendstoTendstoCharZero} {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) {Ω C : Type} [Field Ω] [CharZero Ω] [Algebra S.k Ω] [Algebra S.E Ω]
     [IsScalarTower S.k S.E Ω] [Field C] [Algebra C Ω] {P : S.G.Point Ω} {o : Fin (S.r + 1)}
     {ξ : Fin (S.r + 1) → Ω} (Γ : S.CharZeroPointLamGData g θ P o ξ C) {s : S.G.Point S.E} {spanUniv_3 : Fin (S.r + 1) → S.E}
@@ -36,8 +36,8 @@ theorem algOfSizeGtAlgebraMap_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (h
   have hvImpl : AlgebraicIndependent ℚ v := Γ.basis.1
   have hcard := Γ.card
   have hTcard : Γ.T.card ≤ S.r + 1 := by simpa using Finset.card_le_univ Γ.T
-  have hmono : ∀ i j, i ≤ j → G^[i] g ≤ G^[j] g := fun i j hij => hG.powLeSize hij le_rfl
-  have hg : ∀ i, g ≤ G^[i] g := fun i => hG.bLePow i g
+  have hmono : ∀ i j, i ≤ j → G^[i] g ≤ G^[j] g := fun i j hij => hG.iterate_mono hij le_rfl
+  have hg : ∀ i, g ≤ G^[i] g := fun i => hG.le_iterate i g
   have insertInProof_7 := S.G.pointGtHIdentityGt S.homogeneous (IsScalarTower.toAlgHom S.k S.E Ω) hs
   obtain ⟨-, w, -, hw, hws⟩ := S.existsAevalConditionAlgOfSize_4 logHeightLeNum (hg 4) hS hvImpl Γ.hasImpl insertInProof_7
     (fun l => (Γ.size l).mono (hg 4)) fun l => by

@@ -108,17 +108,17 @@ lemma finitePlaceLeLog (a : Space (n + 1)) {O : Set (Space (n + 1))} (hO : IsOpe
     have hmem := fun t (ht : t ∈ ball (0 : ℂ) (ρ / 2)) => coneInProof_12 a z ξ hNormStrictBound hDistStrictBound ht
     have hHasDerivAtEqDifferentiableAt : DifferentiableOn ℂ φ (ball 0 (ρ / 2)) :=
       (hd.mono (fun w hw => (hball w hw).1)).comp (differentiableGtSpace a z).differentiableOn hmem
-    have hConstantCoeffEqZero : φ 0 = 0 := by
+    have argumentInProof_407 : φ 0 = 0 := by
       apply hz _ (hball _ (hmem 0 (mem_ball_self (by positivity)))).1
       exact addEqT_2 a z 0
     have hmaps : MapsTo φ (ball 0 (ρ / 2)) (closedBall (φ 0) 1) := by
       intro t ht
-      rw [mem_closedBall, hConstantCoeffEqZero, dist_zero_right]
+      rw [mem_closedBall, argumentInProof_407, dist_zero_right]
       exact (hball _ (hmem t ht)).2
     have hinImpl : natDegreeNeEval a z ∈ ball (0 : ℂ) (ρ / 2) := by
       rw [mem_ball, dist_zero_right]; linarith
     have key := Complex.norm_dslope_le_div_of_mapsTo_ball hHasDerivAtEqDifferentiableAt hmaps hinImpl
-    rw [dslope_of_ne _ hz'.2.2, slope_def_module, hConstantCoeffEqZero, sub_zero, sub_zero] at key
+    rw [dslope_of_ne _ hz'.2.2, slope_def_module, argumentInProof_407, sub_zero, sub_zero] at key
     have expInProof_152 : φ (natDegreeNeEval a z) = h z := by simp [hφ]
     rw [expInProof_152, smul_eq_mul, inv_mul_eq_div] at key
     exact key

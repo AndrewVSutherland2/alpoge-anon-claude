@@ -182,7 +182,7 @@ theorem algebraMapMemV {k : Fin ρ.r × Fin 3} (h : k.1 ∉ Set.range ρ.J) : in
   exact (congrArg (· *ᵥ _) this).trans (zero_mulVec _)
 theorem instNoIndexOfNat {g g' : FlipCondition D.n ℂ} (a : MvPolynomialIsHomogeneousCondition D.L g) (e : g * g' = 1) {σ} {l l' : ℂ} (h : g *ᵥ ρ.e (σ, 0) = l • ρ.e (σ, 0))
     (h' : g *ᵥ ρ.e (σ, 2) = l' • ρ.e (σ, 2)) : l * l' = 1 := by
-  have z : ρ.e (σ, 0) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ ρ.e (σ, 2) ≠ 0 := fun z => ρ.e.ne_zero (σ, 0) ((nondegenerate_of_det_ne_zero
+  have z : ρ.e (σ, 0) ⬝ᵥ killingMatrix D.L ℂ *ᵥ ρ.e (σ, 2) ≠ 0 := fun z => ρ.e.ne_zero (σ, 0) ((nondegenerate_of_det_ne_zero
     (detNeZero (R := ℂ) D.mem)).eq_zero_of_ortho fun w => (toLinearMap₂'_apply' _ _ w).symm.trans (LinearMap.congr_fun (ρ.e.ext
       (f₂ := 0) fun ⟨τ, t⟩ => by
       have := vecMulTransposeDotProductMulVecEq (L := D.L) (ρ.e (σ, 1)) (ρ.e (σ, 0)) (ρ.e (τ, t))

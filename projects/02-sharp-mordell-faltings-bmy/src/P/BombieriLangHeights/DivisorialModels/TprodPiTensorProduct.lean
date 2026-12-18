@@ -308,7 +308,7 @@ theorem derivationIdentity {k K : Type} [Field k] [NumberField k] [Field K] [Cha
     obtain ⟨q, rfl⟩ := hc
     simpa [eq_ratCast] using hO q
   obtain ⟨j, hj⟩ := hA O hgy
-  have hValueNeZero_18 := hf.1.1
+  have argumentInProof_431 := hf.1.1
   have hjtImpl : mvPolynomialInProof_210 aevalEqPolynomial t ≠ 0 := mvPolynomialNeZero_17 aevalEqPolynomial t htbImpl
   have hNeInProof : ∀ z : K, O.valuation z = 1 → z ≠ 0 := fun z hz h => by
     rw [h, map_zero] at hz; exact zero_ne_one hz
@@ -326,7 +326,7 @@ theorem derivationIdentity {k K : Type} [Field k] [NumberField k] [Field K] [Cha
         congrArg _ (Subsingleton.elim _ _)
       rw [← hW] at he
       have hPolynomialGtAlgebraMap : (PiTensorProduct.tprod K fun _ : Fin 0 => wedgeD k n t : PluriForm k K n 0) ≠ 0 :=
-        fun h0 => hValueNeZero_18 (by simp only [h0, smul_zero])
+        fun h0 => argumentInProof_431 (by simp only [h0, smul_zero])
       have hfi : f i = h := by
         rw [← sub_eq_zero, ← sub_smul, smul_eq_zero] at he
         exact sub_eq_zero.1 (he.resolve_right hPolynomialGtAlgebraMap)
@@ -341,7 +341,7 @@ theorem derivationIdentity {k K : Type} [Field k] [NumberField k] [Field K] [Cha
     have hframe : fieldIdentity A t ∘ (fun l => .inl (j, l, c l)) = fun l => if c l then 1 + u l else u l := by
       funext l; simp [fieldIdentity, hu]
     obtain ⟨h0, -, he0⟩ := piTensorProductIdentity_2 hS hR hF hn y (A j) t f hf O hk hj 0
-    have hjuImpl : mvPolynomialInProof_210 aevalEqPolynomial u ≠ 0 := mvPolynomialNeZero_72 hE hm aevalEqPolynomial (by rw [← he0]; exact hValueNeZero_18)
+    have hjuImpl : mvPolynomialInProof_210 aevalEqPolynomial u ≠ 0 := mvPolynomialNeZero_72 hE hm aevalEqPolynomial (by rw [← he0]; exact argumentInProof_431)
     refine ⟨fun l => .inl (j, l, c l), ?_, fun l => ?_, fun i => ?_⟩
     · rw [hframe, mvPolynomialIdentity_250]; exact hjuImpl
     · have := congrFun hframe l
@@ -367,10 +367,10 @@ theorem derivationIdentity {k K : Type} [Field k] [NumberField k] [Field K] [Cha
 theorem algebraicIndependentGtSucc {k K : Type} [Field k] [NumberField k] [Field K] [CharZero K]
     [Algebra k K] {n m : ℕ} {t : Fin n → K} {f : Fin (n + 1) → K} (hf : BigDivisorial k m t f)
     {c : K} (hc : c ≠ 0) : AlgebraicIndependent ℚ fun i : Fin n => f i.succ * c / (f 0 * c) := by
-  obtain ⟨⟨hValueNeZero_18, gg, hgi, hgr⟩, -⟩ := hf
+  obtain ⟨⟨argumentInProof_431, gg, hgi, hgr⟩, -⟩ := hf
   have hPolynomialGtAlgebraMap : (PiTensorProduct.tprod K fun _ : Fin m => wedgeD k n t : PluriForm k K n m) ≠ 0 :=
-    fun h0 => hValueNeZero_18 (by simp only [h0, smul_zero])
-  have rEqZero : f 0 ≠ 0 := fun h0 => hValueNeZero_18 (by simp only [h0, zero_smul])
+    fun h0 => argumentInProof_431 (by simp only [h0, smul_zero])
+  have argumentInProof_438 : f 0 ≠ 0 := fun h0 => argumentInProof_431 (by simp only [h0, zero_smul])
   have hfsImpl : ∀ i, f i.succ = gg i * f 0 := by
     intro i
     have h := hgr i
@@ -436,7 +436,7 @@ theorem mvPolynomialGt_18 {k K : Type} [Field k] [NumberField k] [Field K] [Char
 theorem powIdentity_113 {K : Type} [Field K] {m : ℕ} {a J p : K} (hJImpl : J ≠ 0) : a * J ^ m / (J / p) ^ m = a * p ^ m := by
   rw [div_pow, div_div_eq_mul_div, mul_right_comm, mul_div_cancel_right₀ _ (pow_ne_zero _ hJImpl)]
 
-theorem cardBound_136 {G : ℕ → ℕ} (hG : ValuationCondition G) {J n c : ℕ} (hJImpl : J ≤ c)
+theorem cardBound_136 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {J n c : ℕ} (hJImpl : J ≤ c)
     (hn : 2 * n + 3 ≤ c) :
     Fintype.card ((Fin J × Fin n × Bool) ⊕ (Fin n × Fin 3)) ≤ G (G c) := by
   have h1 := addBound_40 hG (a := J) (b := n * 2) (c := c) hJImpl (by omega)
@@ -445,7 +445,7 @@ theorem cardBound_136 {G : ℕ → ℕ} (hG : ValuationCondition G) {J n c : ℕ
   simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Fintype.card_bool]
   omega
 
-theorem addBound_28 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+theorem addBound_28 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   (Nat.le_self_pow (by omega) _).trans (hG.2 b)
 
 

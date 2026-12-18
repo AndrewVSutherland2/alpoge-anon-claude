@@ -58,16 +58,16 @@ theorem equivPermAevalIdentity {L : ℕ} (hL : 0 < L) (h2 : IsCoprime (2 : ℤ) 
 
 theorem mPosDvd (hA : SubgroupCoreConditionCondition_2) (H : MatrixCoreConditionCondition) (lw : Lw g M) {c₀ : toLexInProof g M} {τ : ℂ → Pt (g + r)} {R : submoduleAddSubmonoid (g + r)} {e L : ℕ}
     (hR : mvPolynomialInProof_2 M R) (sq : (R.1 - 1) * (R.1 - 1) = 0) (analyticAtInProof : 0 < L) (countableMvPolynomial : IsCoprime (2 * M : ℤ) L)
-    (hu : ∀ u ∈ HsInProof, τ u ∈ detEqUniv g r ∧ OptimalSubvarieties.co M (τ u) (none, c₀) ≠ 0 ∧ τ (u + e) = arithmeticActionImpl R.1 (τ u)) {s₀ ρ : ℚ} {μ k : ℤ} {D : ℕ}
+    (hu : ∀ u ∈ HsInProof, τ u ∈ upperLeftSiegelDomain g r ∧ OptimalSubvarieties.co M (τ u) (none, c₀) ≠ 0 ∧ τ (u + e) = arithmeticActionImpl R.1 (τ u)) {s₀ ρ : ℚ} {μ k : ℤ} {D : ℕ}
     (hm : s₀ * e = μ) {a : LtImpl (g + r)} {η : LtImpl g} (hGt_34 : TendstoComapCondition (fun u => mulNotMemNonunits L c₀ (τ u) ((4 : ℤ) • a + (2 * L : ℤ) • inrGtEqMatrix η)) ρ)
     (e1 : D * ρ = k * s₀) : SymplecticFormCongruence L (R.1 - 1) (-2 * μ) a D k := by
   have M0 := mPos lw
   obtain ⟨q, hq⟩ : 4 ∣ M := Dvd.dvd.trans (by norm_num) lw.1
   obtain ⟨-, pm, κ, hκ⟩ := hA g r M lw c₀ R hR.1 fun a b => dvd_trans (by norm_num) (hR.2 a b)
-  have finsuppStrictBound : ∀ x, wt ((R.1 - 1) *ᵥ x) = 0 := fun x => funext fun j => by
+  have argumentInProof_399 : ∀ x, wt ((R.1 - 1) *ᵥ x) = 0 := fun x => funext fun j => by
     rw [sub_mulVec, one_mulVec]; exact sub_eq_zero.2 (inrIdentity_36 (pm L) x j)
   obtain ⟨ν, hν⟩ : ∃ ν, R.1 = 1 + ν := ⟨R.1 - 1, by abel⟩
-  rw [hν, add_sub_cancel_left] at sq finsuppStrictBound ⊢
+  rw [hν, add_sub_cancel_left] at sq argumentInProof_399 ⊢
   have up : ∀ n : ℕ, ∀ u ∈ HsInProof, u + n ∈ HsInProof := fun n u a => by
     change 0 < (u + n).im
     rw [add_im, natCast_im, add_zero]; exact a
@@ -89,7 +89,7 @@ theorem mPosDvd (hA : SubgroupCoreConditionCondition_2) (H : MatrixCoreCondition
     obtain ⟨b1Impl, b2Impl, -⟩ := hu _ (up (8 * M ^ 2 * L * e) u a)
     rw [it (8 * M ^ 2 * L) x u a, pow_right_comm, pow_mul, z1Impl, one_pow, one_pow, one_mul,
       (OptimalSubvarieties.hPowIdentity_8.subringMatrix_6 H analyticAtInProof.ne' b1Impl b2Impl).1.centerInvariant x (((M : ℤ) ^ 2) • pp (ν *ᵥ x)) (by rw [map_smul]; push_cast; module)
-        (by rw [map_smul, finsuppStrictBound, smul_zero]), SiegelModularVarieties.hPowIdentity_8.aevalIdentityIdentity_9, matrixInProof_49]
+        (by rw [map_smul, argumentInProof_399, smul_zero]), SiegelModularVarieties.hPowIdentity_8.aevalIdentityIdentity_9, matrixInProof_49]
     congr 2
     rw [hq]; push_cast; field_simp; ring
   have e3Impl : 8 * M ^ 2 * μ * L ^ 2 * k = D * (L * c - 4 * q ^ 2 * aevalIdentity_2 (ν *ᵥ x) x) := by

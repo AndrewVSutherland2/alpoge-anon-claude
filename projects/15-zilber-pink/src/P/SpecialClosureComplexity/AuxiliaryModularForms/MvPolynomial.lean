@@ -72,8 +72,8 @@ theorem valueNeZero_665 {e : MatrixMvPolynomialCondition n ℚ} (h : e ≠ 0) : 
   have := congrFun h0 i; simpa [isAdicCompleteIdeal] using this)
 
 theorem dotProductMatrixEq_2 (L : LieLattice n) (e v : MatrixMvPolynomialCondition n ℚ) :
-    isAdicCompleteIdeal e ⬝ᵥ isKillingDistinct L ℝ *ᵥ isAdicCompleteIdeal v = ((e ⬝ᵥ isKillingDistinct L ℚ *ᵥ v : ℚ) : ℝ) := by
-  simp [isAdicCompleteIdeal, dotProduct, Matrix.mulVec, isKillingDistinct]
+    isAdicCompleteIdeal e ⬝ᵥ killingMatrix L ℝ *ᵥ isAdicCompleteIdeal v = ((e ⬝ᵥ killingMatrix L ℚ *ᵥ v : ℚ) : ℝ) := by
+  simp [isAdicCompleteIdeal, dotProduct, Matrix.mulVec, killingMatrix]
 
 theorem existsDenNum (v : MatrixMvPolynomialCondition n ℚ) : ∃ (d : ℕ) (a : MatrixMvPolynomialCondition n ℤ), 0 < d ∧ zeroLocusGt a = (d : ℚ) • v := by
   classical
@@ -217,12 +217,12 @@ end chooseBasisIndex_6
 section chooseBasisIndex_4
 variable {D : Dt}
 
-theorem eEqZero_8 {V : CoeffConstantZeroCondition D.n} {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ pts D.L)
+theorem eEqZero_8 {V : CoeffConstantZeroCondition D.n} {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ periodPoints D.L)
     (hOneIdentity_21 : ∀ z ∈ submoduleInProof_2 V, ad D.L ℝ y *ᵥ z ∈ submoduleInProof_2 V) (e : MatrixMvPolynomialCondition D.n ℚ) (he : e ∈ V)
-    (h : ∀ v ∈ V, e ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ v = 0) : e = 0 := by
+    (h : ∀ v ∈ V, e ⬝ᵥ killingMatrix D.L ℚ *ᵥ v = 0) : e = 0 := by
   by_contra h0
-  let φ : MatrixMvPolynomialCondition D.n ℝ →ₗ[ℝ] ℝ := Matrix.toBilin' (isKillingDistinct D.L ℝ) (isAdicCompleteIdeal e)
-  have hφ : ∀ z, φ z = isAdicCompleteIdeal e ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z := fun z => Matrix.toBilin'_apply' _ _ _
+  let φ : MatrixMvPolynomialCondition D.n ℝ →ₗ[ℝ] ℝ := Matrix.toBilin' (killingMatrix D.L ℝ) (isAdicCompleteIdeal e)
+  have hφ : ∀ z, φ z = isAdicCompleteIdeal e ⬝ᵥ killingMatrix D.L ℝ *ᵥ z := fun z => Matrix.toBilin'_apply' _ _ _
   have hkerImpl : submoduleInProof_2 V ≤ LinearMap.ker φ := Submodule.span_le.2 (by
     rintro _ ⟨v, hvImpl, rfl⟩
     simp only [SetLike.mem_coe, LinearMap.mem_ker, hφ, dotProductMatrixEq_2, h v hvImpl, Rat.cast_zero])
@@ -238,11 +238,11 @@ theorem eEqZero_8 {V : CoeffConstantZeroCondition D.n} {y : MatrixMvPolynomialCo
   rw [hs, Matrix.neg_mulVec, dotProduct_neg, ← Matrix.mulVec_mulVec, h3, neg_zero] at hpos
   exact lt_irrefl _ hpos
 
-theorem wMemV_2 {V : CoeffConstantZeroCondition D.n} (hS : D.Sub V) {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ pts D.L)
+theorem wMemV_2 {V : CoeffConstantZeroCondition D.n} (hS : D.Sub V) {y : MatrixMvPolynomialCondition D.n ℝ} (hy : y ∈ periodPoints D.L)
     (hOneIdentity_21 : ∀ z ∈ submoduleInProof_2 V, ad D.L ℝ y *ᵥ z ∈ submoduleInProof_2 V) {a : MatrixMvPolynomialCondition D.n ℚ} (ha : a ∈ V)
     (hz : ∀ b, ad D.L ℚ a *ᵥ b = 0 → b ∈ V) (w : MatrixMvPolynomialCondition D.n ℚ) (hw : ad D.L ℚ a *ᵥ w ∈ V) : w ∈ V := by
-  let B : LinearMap.BilinForm ℚ (MatrixMvPolynomialCondition D.n ℚ) := Matrix.toBilin' (isKillingDistinct D.L ℚ)
-  have hB : ∀ u v, B u v = u ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ v := fun u v => Matrix.toBilin'_apply' _ u v
+  let B : LinearMap.BilinForm ℚ (MatrixMvPolynomialCondition D.n ℚ) := Matrix.toBilin' (killingMatrix D.L ℚ)
+  have hB : ∀ u v, B u v = u ⬝ᵥ killingMatrix D.L ℚ *ᵥ v := fun u v => Matrix.toBilin'_apply' _ u v
   have refl : B.IsRefl := fun u v h => by rw [hB] at h ⊢; rwa [PureShimura.L.traceIdentityTraceMulCommEq]
   have hRestrictEqBy : (B.restrict V).Nondegenerate := by
     refine ⟨fun x hx => Subtype.ext (eEqZero_8 hy hOneIdentity_21 x x.2 fun v hvImpl => ?_),
@@ -256,7 +256,7 @@ theorem wMemV_2 {V : CoeffConstantZeroCondition D.n} (hS : D.Sub V) {y : MatrixM
   have hc := LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate refl hRestrictEqBy
   have hw' : w ∈ V ⊔ B.orthogonal V := hc.sup_eq_top ▸ Submodule.mem_top
   obtain ⟨v, hvImpl, u, hu, rfl⟩ := Submodule.mem_sup.1 hw'
-  have hu' : ∀ e ∈ V, e ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ u = 0 := fun e he => by
+  have hu' : ∀ e ∈ V, e ⬝ᵥ killingMatrix D.L ℚ *ᵥ u = 0 := fun e he => by
     rw [← hB]; exact (LinearMap.BilinForm.mem_orthogonal_iff).1 hu e he
   have h1 : ad D.L ℚ a *ᵥ u ∈ V := by
     have e : ad D.L ℚ a *ᵥ u = ad D.L ℚ a *ᵥ (v + u) - ad D.L ℚ a *ᵥ v := by
@@ -292,7 +292,7 @@ theorem hadmissibleSub : ValuationConditionLieCondition := by
       rintro _ ⟨v, hvImpl, rfl⟩; exact hSubmoduleIdentity_82 v hvImpl)
     exact this hz
   have hNV : D.SubSubmoduleCondition (comapMulVecLin D U) y := ⟨distInProof_15, hadmissible, hSubmoduleIdentity_82⟩
-  have hPtsEqConnectedComponentInSubset_2 : y ∈ pts D.L := connectedComponentIn_subset _ _ distInProof_15
+  have hPtsEqConnectedComponentInSubset_2 : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ distInProof_15
   have hChooseBasisIndex : a₀ ∈ comapMulVecLin D U := hUV hChooseBasisIndex_6
   have hz₀ : ∀ b, ad D.L ℚ a₀ *ᵥ b = 0 → b ∈ comapMulVecLin D U := fun b hb =>
     sup_le hUV (cenBound_3 D U) (ha₀ b hb)

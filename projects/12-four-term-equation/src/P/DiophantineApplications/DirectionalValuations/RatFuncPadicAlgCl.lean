@@ -14,16 +14,16 @@ def mk (r : ℝ) (k : ℤ) : Γ :=
 
 lemma valueNeZero_93 (r : ℝ) (k : ℤ) : mk r k ≠ 0 := WithZero.coe_ne_zero
 
-lemma multiplicativeEqR (r : ℝ) (k : ℤ) : logLeNatAbs (mk r k) = r := by
-  simp [logLeNatAbs, mk]
+lemma multiplicativeEqR (r : ℝ) (k : ℤ) : logSize (mk r k) = r := by
+  simp [logSize, mk]
 
-lemma primrecSuccIdentity_3 (r : ℝ) (k : ℤ) : primrecSucc (mk r k) = -k := by
-  simp [primrecSucc, mk]
+lemma primrecSuccIdentity_3 (r : ℝ) (k : ℤ) : ValuationComplexes.ord (mk r k) = -k := by
+  simp [ValuationComplexes.ord, mk]
 
 
-lemma multiplicativeIdentity {γ : Γ} (h : γ ≠ 0) : γ = mk (logLeNatAbs γ) (-primrecSucc γ) := by
+lemma multiplicativeIdentity {γ : Γ} (h : γ ≠ 0) : γ = mk (logSize γ) (-ValuationComplexes.ord γ) := by
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.mp h
-  simp only [logLeNatAbs, primrecSucc, mk, h, ↓reduceDIte, neg_neg, WithZero.unzero_coe]
+  simp only [logSize, ValuationComplexes.ord, mk, h, ↓reduceDIte, neg_neg, WithZero.unzero_coe]
   congr 1
 
 lemma mulEqAdd_5 (r r' : ℝ) (k k' : ℤ) : mk r k * mk r' k' = mk (r + r') (k + k') := by
@@ -32,37 +32,37 @@ lemma mulEqAdd_5 (r r' : ℝ) (k k' : ℤ) : mk r k * mk r' k' = mk (r + r') (k 
 
 lemma oneIdentity_85 : mk 0 0 = 1 := rfl
 
-lemma normRightCongrRight : primrecSucc (1 : Γ) = 0 := by rw [← oneIdentity_85, primrecSuccIdentity_3]; rfl
+lemma normRightCongrRight : ValuationComplexes.ord (1 : Γ) = 0 := by rw [← oneIdentity_85, primrecSuccIdentity_3]; rfl
 
-lemma valueEqZero_15 : logLeNatAbs (1 : Γ) = 0 := by rw [← oneIdentity_85, multiplicativeEqR]
+lemma valueEqZero_15 : logSize (1 : Γ) = 0 := by rw [← oneIdentity_85, multiplicativeEqR]
 
 lemma iffWithZeroCoeLeCoe (r r' : ℝ) (k k' : ℤ) : mk r k ≤ mk r' k' ↔ r < r' ∨ r = r' ∧ k ≤ k' := by
   simp only [mk, WithZero.coe_le_coe, Multiplicative.ofAdd_le]
   exact Prod.Lex.toLex_le_toLex
 
-lemma primrecSuccIdentity {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) : primrecSucc (a * b) = primrecSucc a + primrecSucc b := by
+lemma primrecSuccIdentity {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) : ValuationComplexes.ord (a * b) = ValuationComplexes.ord a + ValuationComplexes.ord b := by
   rw [multiplicativeIdentity ha, multiplicativeIdentity hb, mulEqAdd_5, primrecSuccIdentity_3, primrecSuccIdentity_3, primrecSuccIdentity_3]; ring
 
-lemma mulBoundInProof_5 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) : logLeNatAbs (a * b) = logLeNatAbs a + logLeNatAbs b := by
+lemma mulBoundInProof_5 {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) : logSize (a * b) = logSize a + logSize b := by
   rw [multiplicativeIdentity ha, multiplicativeIdentity hb, mulEqAdd_5, multiplicativeEqR, multiplicativeEqR, multiplicativeEqR]
 
-lemma primrecSuccIdentity_2 {a : Γ} (ha : a ≠ 0) (n : ℕ) : primrecSucc (a ^ n) = n * primrecSucc a := by
+lemma primrecSuccIdentity_2 {a : Γ} (ha : a ≠ 0) (n : ℕ) : ValuationComplexes.ord (a ^ n) = n * ValuationComplexes.ord a := by
   induction n with
   | zero => simp [normRightCongrRight]
   | succ n ih => rw [pow_succ, primrecSuccIdentity (pow_ne_zero _ ha) ha, ih]; push_cast; ring
 
-lemma subEqCard_2 {a : Γ} (ha : a ≠ 0) (n : ℕ) : logLeNatAbs (a ^ n) = n * logLeNatAbs a := by
+lemma subEqCard_2 {a : Γ} (ha : a ≠ 0) (n : ℕ) : logSize (a ^ n) = n * logSize a := by
   induction n with
   | zero => simp [valueEqZero_15]
   | succ n ih => rw [pow_succ, mulBoundInProof_5 (pow_ne_zero _ ha) ha, ih]; push_cast; ring
 
-lemma primrecSuccIdentity_4 {a : Γ} (ha : a ≠ 0) : primrecSucc a⁻¹ = -primrecSucc a := by
+lemma primrecSuccIdentity_4 {a : Γ} (ha : a ≠ 0) : ValuationComplexes.ord a⁻¹ = -ValuationComplexes.ord a := by
   have h := primrecSuccIdentity (inv_ne_zero ha) ha
   rw [inv_mul_cancel₀ ha] at h
   rw [normRightCongrRight] at h
   omega
 
-lemma maximalIdealIff_4 {a : Γ} (ha : a ≠ 0) (hl : logLeNatAbs a = 0) : a ≤ 1 ↔ 0 ≤ primrecSucc a := by
+lemma maximalIdealIff_4 {a : Γ} (ha : a ≠ 0) (hl : logSize a = 0) : a ≤ 1 ↔ 0 ≤ ValuationComplexes.ord a := by
   have e := multiplicativeIdentity ha
   rw [hl] at e
   rw [e, ← oneIdentity_85, iffWithZeroCoeLeCoe, primrecSuccIdentity_3]
@@ -72,7 +72,7 @@ lemma maximalIdealIff_4 {a : Γ} (ha : a ≠ 0) (hl : logLeNatAbs a = 0) : a ≤
     · omega
   · intro h; right; exact ⟨rfl, by omega⟩
 
-lemma valuationIffMaximalIdeal {a : Γ} (ha : a ≠ 0) (hl : logLeNatAbs a = 0) : a < 1 ↔ 0 < primrecSucc a := by
+lemma valuationIffMaximalIdeal {a : Γ} (ha : a ≠ 0) (hl : logSize a = 0) : a < 1 ↔ 0 < ValuationComplexes.ord a := by
   have e := multiplicativeIdentity ha
   rw [hl] at e
   rw [← not_le, e, ← oneIdentity_85, iffWithZeroCoeLeCoe, primrecSuccIdentity_3]
@@ -82,12 +82,12 @@ lemma valuationIffMaximalIdeal {a : Γ} (ha : a ≠ 0) (hl : logLeNatAbs a = 0) 
     · exact absurd h' (lt_irrefl _)
     · omega
 
-lemma xLtOne {a : Γ} (ha : a ≠ 0) (hl : logLeNatAbs a < 0) : a < 1 := by
+lemma xLtOne {a : Γ} (ha : a ≠ 0) (hl : logSize a < 0) : a < 1 := by
   have e := multiplicativeIdentity ha
   rw [← not_le, e, ← oneIdentity_85, iffWithZeroCoeLeCoe]
   rintro (h | ⟨h, -⟩) <;> linarith
 
-lemma valueNeg {a : Γ} (ha : a ≠ 0) (h : a < 1) (ho : primrecSucc a = 0) : logLeNatAbs a < 0 := by
+lemma valueNeg {a : Γ} (ha : a ≠ 0) (h : a < 1) (ho : ValuationComplexes.ord a = 0) : logSize a < 0 := by
   have e := multiplicativeIdentity ha
   rw [ho] at e
   rw [e, ← oneIdentity_85, ← not_le, iffWithZeroCoeLeCoe] at h
@@ -97,7 +97,7 @@ lemma valueNeg {a : Γ} (ha : a ≠ 0) (h : a < 1) (ho : primrecSucc a = 0) : lo
   · exact h (Or.inr ⟨h'', le_refl _⟩)
   · exact h (Or.inl h'')
 
-lemma dEqOne {a : Γ} (ha : a ≠ 0) (hl : logLeNatAbs a = 0) (ho : primrecSucc a = 0) : a = 1 := by
+lemma dEqOne {a : Γ} (ha : a ≠ 0) (hl : logSize a = 0) (ho : ValuationComplexes.ord a = 0) : a = 1 := by
   rw [multiplicativeIdentity ha, hl, ho]; rfl
 
 end pushNotInProof_20
@@ -177,7 +177,7 @@ lemma algebraMapEqRatFunc_4 {v : Valuation (RatFunc K) Γ} (hvImpl : PlaceImpl K
     exact pow_pos (lt_trans zero_lt_one hX) _
 
 lemma primrecSuccEqNatDegree_4 {v : Valuation (RatFunc K) Γ} (hvImpl : PlaceImpl K v) (hX : 1 < v RatFunc.X) {p : K[X]}
-    (hp : p ≠ 0) : primrecSucc (v (algebraMap K[X] (RatFunc K) p)) = p.natDegree * primrecSucc (v RatFunc.X) := by
+    (hp : p ≠ 0) : ValuationComplexes.ord (v (algebraMap K[X] (RatFunc K) p)) = p.natDegree * ValuationComplexes.ord (v RatFunc.X) := by
   rw [algebraMapEqRatFunc_4 hvImpl hX hp, primrecSuccIdentity_2 (v.ne_zero_iff.2 RatFunc.X_ne_zero)]
 
 variable (D : Derivation K (RatFunc K) (RatFunc K))
@@ -236,10 +236,10 @@ variable {K : Type} [Field K] (D : Derivation K (RatFunc K) (RatFunc K))
 
 lemma primrecSuccBound_18 (hD : D RatFunc.X = 1) {v : Valuation (RatFunc K) Γ} (hvImpl : PlaceImpl K v)
     (hX : 1 < v RatFunc.X) (g : RatFunc K) (hg : D g ≠ 0) :
-    (0 ≤ primrecSucc (v g) → 2 * -primrecSucc (v RatFunc.X) ≤ primrecSucc (v (D g))) ∧
-      -primrecSucc (v RatFunc.X) ≤ primrecSucc (v (D g)) - primrecSucc (v g) := by
+    (0 ≤ ValuationComplexes.ord (v g) → 2 * -ValuationComplexes.ord (v RatFunc.X) ≤ ValuationComplexes.ord (v (D g))) ∧
+      -ValuationComplexes.ord (v RatFunc.X) ≤ ValuationComplexes.ord (v (D g)) - ValuationComplexes.ord (v g) := by
   have hClosedBallMembership : v RatFunc.X ≠ 0 := v.ne_zero_iff.2 RatFunc.X_ne_zero
-  have ho : primrecSucc (v RatFunc.X) < 0 := by
+  have ho : ValuationComplexes.ord (v RatFunc.X) < 0 := by
     have := mt (maximalIdealIff_4 hClosedBallMembership (hvImpl.1 _)).2 (not_le.2 hX); omega
   have hinj := RatFunc.algebraMap_injective K
   obtain ⟨p, q, hq, rfl⟩ : ∃ p q : K[X], q ≠ 0 ∧
@@ -256,19 +256,19 @@ lemma primrecSuccBound_18 (hD : D RatFunc.X = 1) {v : Valuation (RatFunc K) Γ} 
   have hAlgebraMapDistinct_14 : v (D (algebraMap K[X] (RatFunc K) p / algebraMap K[X] (RatFunc K) q)) ≠ 0 :=
     v.ne_zero_iff.2 hg
   have polynomialAeval_26 : v (algebraMap K[X] (RatFunc K) q) ≠ 0 := v.ne_zero_iff.2 realInProof_31
-  have e1 := congrArg (fun z => primrecSucc (v z)) hCastSuccIdentity
+  have e1 := congrArg (fun z => ValuationComplexes.ord (v z)) hCastSuccIdentity
   simp only [map_mul, map_pow] at e1
   rw [primrecSuccIdentity hAlgebraMapDistinct_14 (pow_ne_zero _ polynomialAeval_26), primrecSuccIdentity_2 polynomialAeval_26, primrecSuccEqNatDegree_4 hvImpl hX hq, primrecSuccEqNatDegree_4 hvImpl hX hr0] at e1
   have hValuationIdentity_4 : v (algebraMap K[X] (RatFunc K) p / algebraMap K[X] (RatFunc K) q) ≠ 0 :=
     v.ne_zero_iff.2 (div_ne_zero ((map_ne_zero_iff _ hinj).2 hp) realInProof_31)
-  have e2 : primrecSucc (v (algebraMap K[X] (RatFunc K) p / algebraMap K[X] (RatFunc K) q)) +
-      primrecSucc (v (algebraMap K[X] (RatFunc K) q)) = primrecSucc (v (algebraMap K[X] (RatFunc K) p)) := by
+  have e2 : ValuationComplexes.ord (v (algebraMap K[X] (RatFunc K) p / algebraMap K[X] (RatFunc K) q)) +
+      ValuationComplexes.ord (v (algebraMap K[X] (RatFunc K) q)) = ValuationComplexes.ord (v (algebraMap K[X] (RatFunc K) p)) := by
     rw [← primrecSuccIdentity hValuationIdentity_4 polynomialAeval_26, ← map_mul, div_mul_cancel₀ _ realInProof_31]
   rw [primrecSuccEqNatDegree_4 hvImpl hX hq, primrecSuccEqNatDegree_4 hvImpl hX hp] at e2
   have hw : r = derivative p * q - p * derivative q := by rw [hr]; ring
   have hdr := derivativeLeNatDegree_4 p q (hw ▸ hr0)
   rw [← hw] at hdr
-  set o := primrecSucc (v RatFunc.X)
+  set o := ValuationComplexes.ord (v RatFunc.X)
   constructor
   · intro hg0
     have hpq : p.natDegree ≤ q.natDegree := by
@@ -335,7 +335,7 @@ end pushNotInProof_20
 
 namespace pushNotInProof_20
 
-lemma univImage_7 {F : Type} [Field F] (N : ℕ) (L : List F) : (univImage N L).Finite := by
+lemma univImage_7 {F : Type} [Field F] (N : ℕ) (L : List F) : (boundedLaurentMonomials N L).Finite := by
   refine ((Set.Finite.pi (t := fun _ : Fin L.length => Set.Icc (-(N : ℤ)) N)
     (fun _ => Set.finite_Icc _ _)).image (fun e => ∏ i, L.get i ^ e i)).subset ?_
   rintro g ⟨e, he, rfl⟩
@@ -366,8 +366,8 @@ lemma root_slope_not_pos {K F : Type} [Field K] [Field F] [Algebra K F] {p : ℕ
         linarith
       · exact h3 x d he
     obtain ⟨f, hfin, hsfImpl, hsum⟩ := h1 x
-    have rEqZero : ∀ d, 0 ≤ f d := fun d => (hnn d).trans (hsfImpl d)
-    have := single_le_finsum d hfin rEqZero
+    have argumentInProof_438 : ∀ d, 0 ≤ f d := fun d => (hnn d).trans (hsfImpl d)
+    have := single_le_finsum d hfin argumentInProof_438
     have := hnn d
     have := hsfImpl d
     omega
@@ -392,7 +392,7 @@ variable {K : Type} [Field K] [IsAlgClosed K] [CharZero K]
 
 lemma primrecSuccNonneg_7 (D : Derivation K (RatFunc K) (RatFunc K)) (hD : D RatFunc.X = 1)
     (schemeInProof_22 : SubmonoidEndPlaceCondition) (u : Fin 4 → K[X]) (m : K[X]) (d r : ℕ)
-    (aevalElim_16 : Arithmetic.LevelSeven.SubMatrixRelEqCases D (fun i => algebraMap K[X] (RatFunc K) (u i)))
+    (aevalElim_16 : Arithmetic.LevelSeven.FourTermSolution D (fun i => algebraMap K[X] (RatFunc K) (u i)))
     (hNeInProof : ∀ i, u i ≠ 0) (hcop : ∀ π, Irreducible π → ∃ i, ¬ π ∣ u i)
     (hdegImpl : ∃ i, (u i).natDegree = d)
     (coeffInProof_54 : ∀ i, (u i).natDegree = d ∨ ((u i).natDegree < d ∧ (u i).natDegree + 7 ≤ d + r))
@@ -400,29 +400,29 @@ lemma primrecSuccNonneg_7 (D : Derivation K (RatFunc K) (RatFunc K)) (hD : D Rat
     (hlt : m.natDegree + r < 14)
     (w : Valuation (RatFunc K) Γ) (δ : RatFunc K → RatFunc K) (v : Valuation (RatFunc K) Γ)
     (n : ℤ) (hn : 0 ≤ n) (hvImpl : PlaceImpl K v)
-    (hDv : ∀ g, D g ≠ 0 → (0 ≤ primrecSucc (v g) → n ≤ primrecSucc (v (D g))) ∧ n - 1 ≤ primrecSucc (v (D g)) - primrecSucc (v g))
+    (hDv : ∀ g, D g ≠ 0 → (0 ≤ ValuationComplexes.ord (v g) → n ≤ ValuationComplexes.ord (v (D g))) ∧ n - 1 ≤ ValuationComplexes.ord (v (D g)) - ValuationComplexes.ord (v g))
     (hδ : ∀ g, v (δ g) ≤ v g)
-    (hT : ∀ g ∈ Arithmetic.LevelSeven.algebraMapIff D δ (fun i => algebraMap K[X] (RatFunc K) (u i)) ∪
-      {algebraMap K[X] (RatFunc K) m}, primrecSucc (w g) = primrecSucc (v g) ∧ (w g ≤ 1 → v g ≤ 1)) :
-    0 ≤ primrecSucc (Arithmetic.LevelSeven.dEqAdd D w δ (fun i => algebraMap K[X] (RatFunc K) (u i))) +
-        14 * primrecSucc (w (algebraMap K[X] (RatFunc K) m)) ∧
-      (primrecSucc (v RatFunc.X) < 0 →
-        0 < primrecSucc (Arithmetic.LevelSeven.dEqAdd D w δ (fun i => algebraMap K[X] (RatFunc K) (u i))) +
-          14 * primrecSucc (w (algebraMap K[X] (RatFunc K) m))) := by
+    (hT : ∀ g ∈ Arithmetic.LevelSeven.boundedTestProducts D δ (fun i => algebraMap K[X] (RatFunc K) (u i)) ∪
+      {algebraMap K[X] (RatFunc K) m}, ValuationComplexes.ord (w g) = ValuationComplexes.ord (v g) ∧ (w g ≤ 1 → v g ≤ 1)) :
+    0 ≤ ValuationComplexes.ord (Arithmetic.LevelSeven.wronskianThreshold D w δ (fun i => algebraMap K[X] (RatFunc K) (u i))) +
+        14 * ValuationComplexes.ord (w (algebraMap K[X] (RatFunc K) m)) ∧
+      (ValuationComplexes.ord (v RatFunc.X) < 0 →
+        0 < ValuationComplexes.ord (Arithmetic.LevelSeven.wronskianThreshold D w δ (fun i => algebraMap K[X] (RatFunc K) (u i))) +
+          14 * ValuationComplexes.ord (w (algebraMap K[X] (RatFunc K) m))) := by
   set U : Fin 4 → RatFunc K := fun i => algebraMap K[X] (RatFunc K) (u i) with hU
   set M := algebraMap K[X] (RatFunc K) m with hM
   have hinj := RatFunc.algebraMap_injective K
-  have tendstoFilter_6 : ∀ g ∈ Arithmetic.LevelSeven.algebraMapIff D δ U, primrecSucc (w g) = primrecSucc (v g) ∧ (w g ≤ 1 → v g ≤ 1) :=
+  have tendstoFilter_6 : ∀ g ∈ Arithmetic.LevelSeven.boundedTestProducts D δ U, ValuationComplexes.ord (w g) = ValuationComplexes.ord (v g) ∧ (w g ≤ 1 → v g ≤ 1) :=
     fun g hg => hT g (Or.inl hg)
   rw [(hT M (Or.inr rfl)).1]
   have hClosedBallMembership : v RatFunc.X ≠ 0 := v.ne_zero_iff.2 RatFunc.X_ne_zero
   have hvU : ∀ i, v (U i) ≠ 0 := fun i => v.ne_zero_iff.2 ((map_ne_zero_iff _ hinj).2 (hNeInProof i))
   have hExpIdentity_5 : v M ≠ 0 := v.ne_zero_iff.2 ((map_ne_zero_iff _ hinj).2 hm)
-  by_cases hX : primrecSucc (v RatFunc.X) < 0
+  by_cases hX : ValuationComplexes.ord (v RatFunc.X) < 0
   ·
     have hX1 : 1 < v RatFunc.X := by
       rw [← not_le, maximalIdealIff_4 hClosedBallMembership (hvImpl.1 _)]; omega
-    set k := -primrecSucc (v RatFunc.X) with hk
+    set k := -ValuationComplexes.ord (v RatFunc.X) with hk
     have hk0Impl : 0 < k := by omega
     obtain ⟨i0, hi0Impl⟩ := hdegImpl
     have hnA : maxCoordinateValuation v U = v RatFunc.X ^ d := by
@@ -454,7 +454,7 @@ lemma primrecSuccNonneg_7 (D : Derivation K (RatFunc K) (RatFunc K)) (hD : D Rat
         exact ⟨fun h => by have := a1 h; omega, by omega⟩) hδ hordImpl tendstoFilter_6
     have h7 : 0 ≤ 7 - t := by omega
     rw [max_eq_left (by nlinarith)] at hE
-    have hmo : primrecSucc (v M) = -(k * m.natDegree) := by
+    have hmo : ValuationComplexes.ord (v M) = -(k * m.natDegree) := by
       rw [hM, primrecSuccEqNatDegree_4 hvImpl hX1 hm, hk]; ring
     rw [hmo]
     have h13 : 7 - t + m.natDegree ≤ 13 := by omega
@@ -463,7 +463,7 @@ lemma primrecSuccNonneg_7 (D : Derivation K (RatFunc K) (RatFunc K)) (hD : D Rat
   ·
     push Not at hX
     have hX1 : v RatFunc.X ≤ 1 := (maximalIdealIff_4 hClosedBallMembership (hvImpl.1 _)).2 hX
-    have hpos : ∀ p : K[X], p ≠ 0 → 0 ≤ primrecSucc (v (algebraMap K[X] (RatFunc K) p)) := fun p hp =>
+    have hpos : ∀ p : K[X], p ≠ 0 → 0 ≤ ValuationComplexes.ord (v (algebraMap K[X] (RatFunc K) p)) := fun p hp =>
       (maximalIdealIff_4 (v.ne_zero_iff.2 ((map_ne_zero_iff _ hinj).2 hp)) (hvImpl.1 _)).1
         (algebraMapLeOne_38 hvImpl hX1 p)
     have hunit : ∃ j, v (U j) = 1 := by
@@ -478,11 +478,11 @@ lemma primrecSuccNonneg_7 (D : Derivation K (RatFunc K) (RatFunc K)) (hD : D Rat
     have hnA : maxCoordinateValuation v U = 1 :=
       le_antisymm (Finset.sup_le fun i _ => algebraMapLeOne_38 hvImpl hX1 _)
         (hj ▸ Finset.le_sup (f := fun i => v (U i)) (Finset.mem_univ j))
-    set μ := primrecSucc (v M) with hμ
+    set μ := ValuationComplexes.ord (v M) with hμ
     have hμ0 : 0 ≤ μ := hpos m hm
     have hordImpl : ∀ i, valuationIdentity v U i = 0 ∨ max (7 - μ) 0 ≤ valuationIdentity v U i := by
       intro i
-      have e : valuationIdentity v U i = primrecSucc (v (U i)) := by simp only [valuationIdentity, hnA, normRightCongrRight, sub_zero]
+      have e : valuationIdentity v U i = ValuationComplexes.ord (v (U i)) := by simp only [valuationIdentity, hnA, normRightCongrRight, sub_zero]
       rw [e]
       have h0 := hpos (u i) (hNeInProof i)
       rcases eq_or_lt_of_le h0 with h | h
@@ -498,15 +498,15 @@ lemma primrecSuccNonneg_7 (D : Derivation K (RatFunc K) (RatFunc K)) (hD : D Rat
         have hb1 : v (RatFunc.X - algebraMap K (RatFunc K) b) ≠ 0 :=
           v.ne_zero_iff.2 (by rw [eqnsInProof_3]; exact (map_ne_zero_iff _ hinj).2 (X_sub_C_ne_zero b))
         have hbo := (valuationIffMaximalIdeal hb1 (hvImpl.1 _)).1 hb
-        have e2 := congrArg (fun z => primrecSucc (v (algebraMap K[X] (RatFunc K) z))) hs
+        have e2 := congrArg (fun z => ValuationComplexes.ord (v (algebraMap K[X] (RatFunc K) z))) hs
         simp only [map_mul, map_pow, ← eqnsInProof_3] at e2
         rw [primrecSuccIdentity (hvU i) hExpIdentity_5, primrecSuccIdentity (pow_ne_zero _ hb1) (v.ne_zero_iff.2
           ((map_ne_zero_iff _ hinj).2 hs0)), primrecSuccIdentity_2 hb1] at e2
         have := hpos s hs0
         push_cast at e2
-        have e3Impl : primrecSucc (v (U i)) + μ = 7 * primrecSucc (v (RatFunc.X - algebraMap K (RatFunc K) b)) +
-          primrecSucc (v (algebraMap K[X] (RatFunc K) s)) := e2
-        have h' : 0 < primrecSucc (v (U i)) := h
+        have e3Impl : ValuationComplexes.ord (v (U i)) + μ = 7 * ValuationComplexes.ord (v (RatFunc.X - algebraMap K (RatFunc K) b)) +
+          ValuationComplexes.ord (v (algebraMap K[X] (RatFunc K) s)) := e2
+        have h' : 0 < ValuationComplexes.ord (v (U i)) := h
         omega
     have hE := schemeInProof_22 K (RatFunc K) D U aevalElim_16 w δ v n 1 (max (7 - μ) 0) hvImpl zero_le_one
       (le_max_right _ _) (fun g hg => by simpa using hDv g hg) hδ hordImpl tendstoFilter_6
@@ -527,15 +527,15 @@ theorem pushNotInProof_20 : FourTermDegreeBoundPadicCase := by
   set U : Fin 4 → RatFunc (PadicAlgCl 2) :=
     fun i => algebraMap (PadicAlgCl 2)[X] (RatFunc (PadicAlgCl 2)) (u i) with hU
   set M := algebraMap (PadicAlgCl 2)[X] (RatFunc (PadicAlgCl 2)) m with hM
-  have aevalElim_16 : Arithmetic.LevelSeven.SubMatrixRelEqCases D U := by
+  have aevalElim_16 : Arithmetic.LevelSeven.FourTermSolution D U := by
     refine ⟨?_, fun i => (map_ne_zero_iff _ hinj).2 (hNeInProof i), fun i j hij => ?_, ?_⟩
     · simp only [hU]; rw [← map_sum, hsum, map_zero]
     · simp only [hU]; rw [← map_add]; exact (map_ne_zero_iff _ hinj).2 (hoff i j hij)
     · obtain ⟨i0, hi0Impl⟩ := hdegImpl
       exact pushNotInProof_20.atTopAlgebraMap D hDX u hNeInProof hcop (i0 := i0) (hi0Impl ▸ hd)
-  set B : Set (RatFunc (PadicAlgCl 2)) := Arithmetic.LevelSeven.algebraMapIdentity U ∪ {M} with hB
+  set B : Set (RatFunc (PadicAlgCl 2)) := Arithmetic.LevelSeven.baseSet U ∪ {M} with hB
   set T : (RatFunc (PadicAlgCl 2) → RatFunc (PadicAlgCl 2)) → Set (RatFunc (PadicAlgCl 2)) :=
-    fun δ => Arithmetic.LevelSeven.algebraMapIff D δ U ∪ {M} with hT
+    fun δ => Arithmetic.LevelSeven.boundedTestProducts D δ U ∪ {M} with hT
   have hBf : B.Finite := by
     refine Set.Finite.union (((Set.finite_range U).union (Set.finite_range
       (fun ijImpl : Fin 4 × Fin 4 => U ijImpl.1 + U ijImpl.2))).subset ?_) (Set.finite_singleton _)
@@ -545,20 +545,20 @@ theorem pushNotInProof_20 : FourTermDegreeBoundPadicCase := by
   have supportInProof_11 : ∀ δ, (T δ).Finite := fun δ =>
     (pushNotInProof_20.univImage_7 _ _).union (Set.finite_singleton _)
   obtain ⟨C, ⟨hdisc⟩⟩ := hC B T hBf supportInProof_11
-  have h2 : ∀ x, (C.S x).finsuppStrictBound 2 < 1 := fun x => by simpa using (C.S x).small
+  have h2 : ∀ x, (C.S x).baseValuation 2 < 1 := fun x => by simpa using (C.S x).small
   have h2InProof_3 : ∀ x ddImpl, (C.S x).w ddImpl 2 < 1 := by
     intro x ddImpl
-    have h0 : (C.S x).finsuppStrictBound 2 ≠ 0 := ((C.S x).finsuppStrictBound).ne_zero_iff.2 two_ne_zero
+    have h0 : (C.S x).baseValuation 2 ≠ 0 := ((C.S x).baseValuation).ne_zero_iff.2 two_ne_zero
     have hd0Impl : (C.S x).w ddImpl 2 ≠ 0 := ((C.S x).w ddImpl).ne_zero_iff.2 two_ne_zero
     exact pushNotInProof_20.xLtOne hd0Impl
-      (by rw [(C.S x).size ddImpl 2]; exact pushNotInProof_20.valueNeg h0 (h2 x) ((C.S x).hPrimrecSuccEqZero 2))
+      (by rw [(C.S x).size ddImpl 2]; exact pushNotInProof_20.valueNeg h0 (h2 x) ((C.S x).ord_baseValuation_eq_zero 2))
   have hstar : ∀ x, ∃ q0 : RatFunc (PadicAlgCl 2) → RatFunc (PadicAlgCl 2),
       ∃ q : (C.S x).Dir → RatFunc (PadicAlgCl 2) → RatFunc (PadicAlgCl 2),
-      (∃ t, FieldCharZeroCharZeroQuotData (C.S x) t) ∧ BoundMaxOfFnData (C.S x).finsuppStrictBound (C.S x).δ0 q0 ∧
+      (∃ t, FieldCharZeroCharZeroQuotData (C.S x) t) ∧ BoundMaxOfFnData (C.S x).baseValuation (C.S x).δ0 q0 ∧
         ∀ ddImpl, BoundMaxOfFnData ((C.S x).w ddImpl) ((C.S x).δ ddImpl) (q ddImpl) := by
     intro x
-    obtain ⟨⟨t, ht⟩, hdir⟩ := hSqImpl (PadicAlgCl 2) D (C.S x) hDX (hdisc.mvPolynomialDistinct x)
-    obtain ⟨q0, hq0Impl⟩ := argumentInProof_42 (PadicAlgCl 2) _ D U aevalElim_16 _ _ t (h2 x) (C.S x).subgroupEquivIdentity ht.1
+    obtain ⟨⟨t, ht⟩, hdir⟩ := hSqImpl (PadicAlgCl 2) D (C.S x) hDX (hdisc.hasGaussApproximation x)
+    obtain ⟨q0, hq0Impl⟩ := argumentInProof_42 (PadicAlgCl 2) _ D U aevalElim_16 _ _ t (h2 x) (C.S x).base_isApproximateDerivation ht.1
     have hq : ∀ ddImpl, ∃ q, BoundMaxOfFnData ((C.S x).w ddImpl) ((C.S x).δ ddImpl) q := fun ddImpl => by
       obtain ⟨t', ht'⟩ := hdir ddImpl
       exact argumentInProof_42 (PadicAlgCl 2) _ D U aevalElim_16 _ _ t' (h2InProof_3 x ddImpl) ((C.S x).ap ddImpl) ht'
@@ -568,13 +568,13 @@ theorem pushNotInProof_20 : FourTermDegreeBoundPadicCase := by
   have hcont := fun x =>
     symplecticGroupInProof_19 (PadicAlgCl 2) _ D U aevalElim_16 (C.S x) (q0 x) (q x) (hstar_3 x) (hq0Impl x) (hq x)
   let s : (Σ x, (C.S x).Dir) → ℤ := fun e =>
-    primrecSucc (Arithmetic.LevelSeven.dEqAdd D ((C.S e.1).w e.2) ((C.S e.1).δ e.2) U) + 14 * primrecSucc ((C.S e.1).w e.2 M)
+    ValuationComplexes.ord (Arithmetic.LevelSeven.wronskianThreshold D ((C.S e.1).w e.2) ((C.S e.1).δ e.2) U) + 14 * ValuationComplexes.ord ((C.S e.1).w e.2 M)
   let L : C.V → ℝ := fun x =>
-    logLeNatAbs (Arithmetic.LevelSeven.dEqAdd D (C.S x).finsuppStrictBound (C.S x).δ0 U) + 14 * logLeNatAbs ((C.S x).finsuppStrictBound M)
-  have hL : ∀ x ddImpl, L x = logLeNatAbs (Arithmetic.LevelSeven.dEqAdd D ((C.S x).w ddImpl) ((C.S x).δ ddImpl) U) +
-      14 * logLeNatAbs ((C.S x).w ddImpl M) := by
+    logSize (Arithmetic.LevelSeven.wronskianThreshold D (C.S x).baseValuation (C.S x).δ0 U) + 14 * logSize ((C.S x).baseValuation M)
+  have hL : ∀ x ddImpl, L x = logSize (Arithmetic.LevelSeven.wronskianThreshold D ((C.S x).w ddImpl) ((C.S x).δ ddImpl) U) +
+      14 * logSize ((C.S x).w ddImpl M) := by
     intro x ddImpl; simp only [L]; rw [hcont x ddImpl, (C.S x).size ddImpl M]
-  have shrinkInProof : ∀ x ddImpl (n : ℤ), 0 ≤ n → (C.S x).AddSubgroupRealCondition (T ((C.S x).δ ddImpl)) n ddImpl →
+  have shrinkInProof : ∀ x ddImpl (n : ℤ), 0 ≤ n → (C.S x).HasComparisonValuation (T ((C.S x).δ ddImpl)) n ddImpl →
       0 ≤ s ⟨x, ddImpl⟩ ∧ (n = 2 → 0 < s ⟨x, ddImpl⟩) := by
     rintro x ddImpl n hn ⟨v, hlg, hc, hDv, hδ, hTvImpl⟩
     have hb := pushNotInProof_20.primrecSuccNonneg_7 D hDX schemeInProof_22 u m d r aevalElim_16 hNeInProof hcop hdegImpl coeffInProof_54 hm hdivImpl hlt
@@ -591,10 +591,10 @@ theorem pushNotInProof_20 : FourTermDegreeBoundPadicCase := by
     obtain ⟨f, hf, hsfImpl, hsum'⟩ :=
       hRatFunc_14 (PadicAlgCl 2) _ D U aevalElim_16 (C.S x) (q0 x) (q x) (hstar_3 x) (hq0Impl x) (hq x)
     have hfin := (C.S x).fin M
-    have hsupp : (Function.support fun ddImpl => 14 * primrecSucc ((C.S x).w ddImpl M)).Finite :=
+    have hsupp : (Function.support fun ddImpl => 14 * ValuationComplexes.ord ((C.S x).w ddImpl M)).Finite :=
       hfin.subset (fun ddImpl hdd => by
         simp only [Function.mem_support, ne_eq, mul_eq_zero, not_or] at hdd; exact hdd.2)
-    refine ⟨fun ddImpl => f ddImpl + 14 * primrecSucc ((C.S x).w ddImpl M), ?_, fun ddImpl => ?_, ?_⟩
+    refine ⟨fun ddImpl => f ddImpl + 14 * ValuationComplexes.ord ((C.S x).w ddImpl M), ?_, fun ddImpl => ?_, ?_⟩
     · refine (hf.union hsupp).subset ?_
       intro ddImpl hdd
       by_contra hn
@@ -604,7 +604,7 @@ theorem pushNotInProof_20 : FourTermDegreeBoundPadicCase := by
       simp only [valuationIdentity_5] at this
       simp only [s]
       omega
-    · rw [finsum_add_distrib hf hsupp, ← mul_finsum (fun ddImpl => primrecSucc ((C.S x).w ddImpl M)) 14,
+    · rw [finsum_add_distrib hf hsupp, ← mul_finsum (fun ddImpl => ValuationComplexes.ord ((C.S x).w ddImpl M)) 14,
         (C.S x).sum M]
       simpa using hsum'
   have h2' : ∀ e e', C.Edge e e' → ∃ len : ℝ, 0 < len ∧ L e'.1 = L e.1 - len * s e := by

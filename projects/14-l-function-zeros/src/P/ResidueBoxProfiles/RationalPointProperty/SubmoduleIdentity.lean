@@ -14,8 +14,8 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fintype Γ]
 
-theorem submoduleIdentity_65 (c : ℝ≥0) (y : FamImpl w Γ) : submoduleInProof_46 (y.smul c) = c * submoduleInProof_46 y := by
-  unfold submoduleInProof_46
+theorem submoduleIdentity_65 (c : ℝ≥0) (y : FamImpl w Γ) : uniformRadius (y.smul c) = c * uniformRadius y := by
+  unfold uniformRadius
   split_ifs with h
   · exact RadialMetricAction.valuationIdentity_3 c (y.Y h.choose)
   · simp

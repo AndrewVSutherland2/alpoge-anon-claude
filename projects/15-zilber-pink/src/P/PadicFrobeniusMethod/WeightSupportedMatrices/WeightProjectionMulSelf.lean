@@ -100,20 +100,20 @@ theorem gIdentity_2 {c : A} (r : IsRegular c) (e : c • g = c • g') : g = g' 
 
 variable (H μ A) in
 structure TwoFamGenSymData : Prop where
-  k : IsUnit (isKillingDistinct H.L A).det
+  k : IsUnit (killingMatrix H.L A).det
   powEqDet : IsUnit (6 : A)
   w : ∀ i, |H.wt i ⬝ᵥ μ| ≤ 1
-theorem mapMatrixIdentity_6 (τ : A →+* B) : (isKillingDistinct H.L A).map τ = isKillingDistinct H.L B := Matrix.ext fun _ _ => map_intCast τ _
+theorem mapMatrixIdentity_6 (τ : A →+* B) : (killingMatrix H.L A).map τ = killingMatrix H.L B := Matrix.ext fun _ _ => map_intCast τ _
 theorem algebIdentity (s : ChevalleyGroups.Std H) : ∃ c, 0 < c ∧ ∀ (p : ℕ) μ, p.Prime → c < p → (∀ i, |H.wt i ⬝ᵥ μ| ≤ 1) → 3 < p ∧
     ∀ (A : Type) [CommRing A] (I : Ideal A), IsAdicComplete I A → (p : A) ∈ I → TwoFamGenSymData H μ A := by
-  refine ⟨(isKillingDistinct H.L ℤ).det.natAbs + 6, by omega, fun p μ hp c w => ⟨by omega, fun A _ I _ m => ?_⟩⟩
+  refine ⟨(killingMatrix H.L ℤ).det.natAbs + 6, by omega, fun p μ hp c w => ⟨by omega, fun A _ I _ m => ?_⟩⟩
   have u : ∀ z : ℤ, z ≠ 0 → z.natAbs < p → IsUnit (z : A) := fun z z0 h => by
     obtain ⟨a, b, e⟩ := (Nat.prime_iff_prime_int.1 hp).irreducible.coprime_iff_not_dvd.2 fun d =>
       z0 (Int.eq_zero_of_dvd_of_natAbs_lt_natAbs d h)
     have := Ideal.mem_jacobson_bot.1 (IsAdicComplete.le_jacobson_bot I m) (-a)
     have e' : (a * p + b * z : A) = 1 := by exact_mod_cast congrArg (Int.cast : ℤ → A) e
     exact isUnit_of_mul_isUnit_right (x := (b : A)) (by convert this using 1; linear_combination e')
-  have d : ∀ (A : Type) [CommRing A], (isKillingDistinct H.L A).det = (isKillingDistinct H.L ℤ).det := fun A _ =>
+  have d : ∀ (A : Type) [CommRing A], (killingMatrix H.L A).det = (killingMatrix H.L ℤ).det := fun A _ =>
     (((Int.castRingHom A).map_det _).trans (congrArg det (mapMatrixIdentity_6 _))).symm
   exact ⟨d A ▸ u _ (fun z => s.isKillingDistinct (by rw [d, z, Int.cast_zero])) (by omega), by simpa using u 6 (by norm_num) (by omega), w⟩
 variable (H μ) in
@@ -131,10 +131,10 @@ theorem matrixMembership (a b c : Fin n → A) (h : ∀ q i j, H.wt i ⬝ᵥ μ 
   by_cases z : H.L.c q i j = 0
   · simp [z]
   · rw [mulVec_diagonal, h q i j (by rw [H.grImpl q j i z, add_dotProduct])]; ring
-theorem matrixIdentity_273 : (matrixInProof_40 H (-μ) A)ᵀ * isKillingDistinct H.L A = isKillingDistinct H.L A * matrixInProof_40 H μ A := Matrix.ext fun i j => by
+theorem matrixIdentity_273 : (matrixInProof_40 H (-μ) A)ᵀ * killingMatrix H.L A = killingMatrix H.L A * matrixInProof_40 H μ A := Matrix.ext fun i j => by
   rw [matrixInProof_40, matrixInProof_40, diagonal_transpose, diagonal_mul, mul_diagonal, mul_comm]
   by_cases z : (H.L.c i * H.L.c j).trace = 0
-  · simp [isKillingDistinct, z]
+  · simp [killingMatrix, z]
   obtain ⟨a, -, z⟩ := Finset.exists_ne_zero_of_sum_ne_zero (show ∑ a, ∑ b, H.L.c i a b * H.L.c j b a ≠ 0 from z)
   obtain ⟨b, -, z⟩ := Finset.exists_ne_zero_of_sum_ne_zero z
   have e := congrArg (· ⬝ᵥ μ) ((H.grImpl i b a (left_ne_zero_of_mul z)).trans (congrArg _ (H.grImpl j a b (right_ne_zero_of_mul z))))
@@ -144,12 +144,12 @@ theorem matrixIdentity_273 : (matrixInProof_40 H (-μ) A)ᵀ * isKillingDistinct
 namespace TwoFamGenSymData
 variable (G : TwoFamGenSymData H μ A)
 include G
-theorem map (τ : A →+* B) : TwoFamGenSymData H μ B := ⟨(τ.map_det (isKillingDistinct H.L A)).trans (congrArg det (mapMatrixIdentity_6 τ)) ▸ G.k.map τ, map_ofNat τ 6 ▸ G.powEqDet.map τ, G.w⟩
+theorem map (τ : A →+* B) : TwoFamGenSymData H μ B := ⟨(τ.map_det (killingMatrix H.L A)).trans (congrArg det (mapMatrixIdentity_6 τ)) ▸ G.k.map τ, map_ofNat τ 6 ▸ G.powEqDet.map τ, G.w⟩
 theorem existsCharZeroIsAlgClosed : TwoFamGenSymData H (-μ) A := ⟨G.k, G.powEqDet, fun i => by rw [dotProduct_neg, abs_neg]; exact G.w i⟩
 theorem starIdentity : Ring.inverse (2 : A) * 2 = 1 :=
   Ring.inverse_mul_cancel _ (isUnit_of_mul_isUnit_left (y := 3) (by norm_num; exact G.powEqDet))
-theorem matrixInProof_78 (h : ∀ y, y ⬝ᵥ isKillingDistinct H.L A *ᵥ x = 0) : x = 0 := by
-  rw [← one_mulVec x, ← nonsing_inv_mul _ G.k, ← mulVec_mulVec, show isKillingDistinct H.L A *ᵥ x = 0 from
+theorem matrixInProof_78 (h : ∀ y, y ⬝ᵥ killingMatrix H.L A *ᵥ x = 0) : x = 0 := by
+  rw [← one_mulVec x, ← nonsing_inv_mul _ G.k, ← mulVec_mulVec, show killingMatrix H.L A *ᵥ x = 0 from
     funext fun i => (single_one_dotProduct i _).symm.trans (h _), mulVec_zero]
 theorem inj (e : ad H.L A x = ad H.L A y) : x = y := sub_eq_zero.1 (G.matrixInProof_78 fun z => by
   rw [L.traceIdentity, L.subIdentity, e, sub_self, mul_zero, trace_zero])
@@ -167,8 +167,8 @@ theorem mvPolynomialInProof_9 (a : submoduleAddSubmonoid H S (ad H.L A x)) : sub
         (by_contra fun z => m (a i j (Ne.symm z))))
   exact fun i e => by_contra fun q => e (by rw [← this]; simp [q])
 theorem valueNeZero_15 : ∃ h, ad H.L A h = arithmeticInProof_3 H μ A := by
-  obtain ⟨h, e⟩ : ∃ h, isKillingDistinct H.L A *ᵥ h = fun i => (ad H.L A (Pi.single i 1) * arithmeticInProof_3 H μ A).trace :=
-    ⟨(isKillingDistinct H.L A)⁻¹ *ᵥ _, by rw [mulVec_mulVec, mul_nonsing_inv _ G.k, one_mulVec]⟩
+  obtain ⟨h, e⟩ : ∃ h, killingMatrix H.L A *ᵥ h = fun i => (ad H.L A (Pi.single i 1) * arithmeticInProof_3 H μ A).trace :=
+    ⟨(killingMatrix H.L A)⁻¹ *ᵥ _, by rw [mulVec_mulVec, mul_nonsing_inv _ G.k, one_mulVec]⟩
   have t : ∀ x, (ad H.L A x * (ad H.L A h - arithmeticInProof_3 H μ A)).trace = 0 := fun x => by
     rw [mul_sub, trace_sub, ← L.traceIdentity, e, sub_eq_zero]
     conv_rhs => rw [pi_eq_sum_univ' x]

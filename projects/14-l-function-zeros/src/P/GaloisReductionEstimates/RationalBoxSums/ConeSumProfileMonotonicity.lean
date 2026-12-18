@@ -153,8 +153,8 @@ private theorem matrixBound_231 {σ : Type} [Fintype σ] [DecidableEq σ] {n : �
       lNeCard S n B E ⊞₂ (lNeCard S n A C ⊞₂ ρ • entropyFiltration W C) :=
     (ENNRealIsDenseTheory.indepIndepGtEq hIndepIdentity_10 hMatrixConditionEqTop hSubmoduleMatrixEqEqv_2 hfC hclosureImpl).symm
   have onePointZMod_41 : entropyFiltration W C = entropyFiltration W (submoduleSize J) :=
-    (FamElimInrDepNilData.Is.top hMulEqMulLeMulOfNonnegRight).symm.trans
-      (FamElimInrDepNilData.Is.top ((ExportDependsOnTheory.setoidIff).2 (setoidIdentity J)))
+    (RenamedBlock.Is.top hMulEqMulLeMulOfNonnegRight).symm.trans
+      (RenamedBlock.Is.top ((ExportDependsOnTheory.setoidIff).2 (setoidIdentity J)))
   have hX : IsPolarToInvariants (lNeCard S n A C ⊞₂ ρ • entropyFiltration W C) := by
     have hk := RenamingDisjointCondition.comapBound (W := W) (hfC.renamingZIdentity hDependsOnEqMemUniv)
     have hSubmoduleSizeIdentity : SubmoduleMatrixSubmoduleSize_2 (entropyFiltration W (submoduleSize J)) :=
@@ -218,7 +218,7 @@ private theorem spanUnivEqCone {n : ℕ} {Z : MixedSampleSpace → Fin κ → Fi
   classical
   obtain ⟨ℒ, coneInProof_45, hmem, -, -⟩ := S.matrixEqZero_5 (E := fun q ω => submoduleZMod_121 u Z ω q) (submoduleZMod_117 hZImpl u)
   unfold ZeroFreeHalfPlane.Cone.lNeCard
-  rw [SmulBoxMatrixInfixlData.spanIdentity_15 coneInProof_45 fun q => hmem q _ (ZeroFreeHalfPlane.Cone.coneSpanRange S (measurableConditionMatrix ht u q))]
+  rw [IsPairingAdditiveCone.spanIdentity_15 coneInProof_45 fun q => hmem q _ (ZeroFreeHalfPlane.Cone.coneSpanRange S (measurableConditionMatrix ht u q))]
   cases u <;> rfl
 
 theorem measurableConditionCone {m n : ℕ} (hmn : m ≤ n) {U : Set ℝ} (hU : MeasurableSet U) :

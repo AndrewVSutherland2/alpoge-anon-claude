@@ -69,7 +69,7 @@ theorem cardEmpty (l : D.n ≤ n) {T : ℝ} (t : 2 ≤ T) : ∃ s : Finset (Flip
     exact k (2, i, i)
   · have argumentInProof_141 : (0 : ℝ) < B := Nat.cast_pos.2 (q0.trans_le q1Impl)
     rw [← idealIdentityEqElim (P := P), idealIdentityMulVecMulVecEq r.1, one_div, inv_pow, le_inv_mul_iff₀ (pow_pos argumentInProof_141 2), ← pow_mul]
-    exact (forallFinTwoSignIdentityMap t (powBoundInProof_67 t argumentInProof_141.le (b.trans_eq (pow_one T).symm)) (subgroupEquivEval l t ((addBound_2 s.1).valueNonneg_12 _) (s.ackMembership i))
+    exact (forallFinTwoSignIdentityMap t (powBoundInProof_67 t argumentInProof_141.le (b.trans_eq (pow_one T).symm)) (sq_mul_le_pow l t ((addBound_2 s.1).valueNonneg_12 _) (s.ackMembership i))
       (mul_nonneg (sq_nonneg _) ((addBound_2 s.1).valueNonneg_12 _))).trans (idealBound t (by omega))
 
 theorem logLeFinrank (w : MemPtsSubMembershipCondition) : BinaryPolynomialTopCondition := fun n => by

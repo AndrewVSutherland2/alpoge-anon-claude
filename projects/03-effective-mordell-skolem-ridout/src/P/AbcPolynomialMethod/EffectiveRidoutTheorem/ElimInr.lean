@@ -40,7 +40,7 @@ theorem submoduleMemInf_4 : PrimeMvPolynomialCondition_50 := by
   intro p _ n d k R F Q E hd _ naturalInProof_42 hQ
   obtain ⟨hE, hg⟩ := Submodule.mem_inf.1 hQ
   have hd' : (1 : ℝ) ≤ d := by exact_mod_cast hd
-  have hEvalEqZero : ∀ l, weightNone l ≤ weightDNoneTwo d l := fun l => by
+  have argumentInProof_411 : ∀ l, weightNone l ≤ weightDNoneTwo d l := fun l => by
     unfold weightNone weightDNoneTwo; split_ifs <;> linarith
   have hw1 : ∀ l, (1 : Option (Fin 3) → ℝ) l ≤ weightDNoneTwo d l := fun l => by
     unfold weightDNoneTwo; split_ifs <;> simp [hd']
@@ -61,7 +61,7 @@ theorem submoduleMemInf_4 : PrimeMvPolynomialCondition_50 := by
   have hElimMonoEqDegreeNonneg : 0 ≤ asIdealEqP p (weightDNoneTwo d) elimMono := degreeNonneg hw0 elimMono
   have hElimMonoEqBy : asIdealEqP p weightNone elimMono ≤ k := by
     rw [filterIdentity_62]
-    exact (supportIdentitySumLeSumLe hEvalEqZero a).trans (haE.trans_le naturalInProof_42)
+    exact (supportIdentitySumLeSumLe argumentInProof_411 a).trans (haE.trans_le naturalInProof_42)
   have hByIdentity_813 : asIdealEqP p 1 maximalSubsetQ ≤ k := by
     refine (supportIdentitySumLeSumLe hw1 maximalSubsetQ).trans ?_
     linarith

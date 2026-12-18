@@ -18,7 +18,7 @@ open NumberField IsDedekindDomain
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
 def DifferentiableExpCondition_5 (φ : (L ≃ₐ[K] L) → ℂ) (m : ℕ) (f : ℂ → ℂ) : Prop :=
-  Differentiable ℂ f ∧ ∀ s : ℂ, 1 < s.re → f s = Complex.exp (artinLSeries_6 φ s) * (s - 1) ^ m
+  Differentiable ℂ f ∧ ∀ s : ℂ, 1 < s.re → f s = Complex.exp (logArtinLSeries φ s) * (s - 1) ^ m
 
 abbrev FiniteDimensionalRepresentation (G : Type) [Group G] : Type 1 :=
   ∀ (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V], Representation ℂ G V → ℕ

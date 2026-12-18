@@ -132,10 +132,10 @@ private theorem valuationCondition_21 {S : Finset (HeightOneSpectrum (𝓞 L))} 
   intro v hvImpl
   obtain ⟨t, ht⟩ := h v hvImpl
   obtain ⟨π, hπ⟩ := v.valuation_exists_uniformizer L
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     exact absurd hπ.symm (by simp)
-  refine ⟨π ^ (-t), zpow_ne_zero _ hValueNeZero, ?_⟩
+  refine ⟨π ^ (-t), zpow_ne_zero _ argumentInProof_428, ?_⟩
   rw [map_div₀, map_pow, map_zpow₀, hπ, ht, ← exp_zsmul, ← exp_nsmul, div_eq_one_iff_eq
     (by simp)]
   congr 1
@@ -277,20 +277,20 @@ private theorem logLeRange_4 {c : ℕ → ℕ} (hc : MaxCondition_8 c) {k H : �
     Real.log (max |(x : ℝ)| 1) ≤
       (((∑ j ∈ Finset.range (k ^ 2 + 1), c j) * rootMultiplicityInProof k H : ℕ) : ℝ) := by
   classical
-  have rEqZero : f ≠ 0 := by rintro rfl; simp at hf
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; simp at hf
   obtain ⟨z₁, z₂, hz₁, hz₂, hNeInProof⟩ := (Set.one_lt_ncard_iff (rootSet_finite f ℂ)).1 hf
   rw [mem_rootSet] at hz₁ hz₂
-  have ha0 : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 rEqZero
+  have ha0 : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 argumentInProof_438
   have haHImpl : |f.leadingCoeff| ≤ (H : ℤ) := hH _
   have hn1 : 1 ≤ f.natDegree :=
-    natDegree_pos_of_aeval_root rEqZero hz₁.2 (fun t ht => by simpa using ht)
+    natDegree_pos_of_aeval_root argumentInProof_438 hz₁.2 (fun t ht => by simpa using ht)
   have hk1Impl : 1 ≤ k := hn1.trans hk
   obtain ⟨g, hg⟩ : ∃ g, g = integralNormalization f := ⟨_, rfl⟩
-  have hgm : g.Monic := hg ▸ monic_integralNormalization rEqZero
+  have hgm : g.Monic := hg ▸ monic_integralNormalization argumentInProof_438
   have hNatDegreeMapOfLeadingCoeffNeZero : g.natDegree = f.natDegree := hg ▸ natDegree_eq_of_degree_eq degree_integralNormalization
   obtain ⟨N, hN⟩ : ∃ N, N = H ^ (k + 1) := ⟨_, rfl⟩
   have hCoeffLeN : ∀ i, |g.coeff i| ≤ (N : ℤ) := fun i => by
-    rw [hg, hN]; exact integralNormalizationCoeff rEqZero hk hH i
+    rw [hg, hN]; exact integralNormalizationCoeff argumentInProof_438 hk hH i
   have hw : ∀ z : ℂ, aeval z f = 0 → aeval ((f.leadingCoeff : ℂ) * z) g = 0 := fun z hz => by
     rw [hg]; simpa using integralNormalization_aeval_eq_zero hz (fun t ht => by simpa using ht)
   have hAlgebraMapIdentity_230 : (g.map (algebraMap ℤ ℚ)).Monic := hgm.map _
@@ -493,11 +493,11 @@ theorem rangeInProof_77 {c : ℕ → ℕ} (hc : MaxCondition_8 c) :
     k * ((∑ j ∈ Finset.range (k ^ 2 + 1), c j) * rootMultiplicityInProof k H))
   rcases lt_or_ge m (3 * k ^ 2) with hm | hm
   · omega
-  have differentiableOnEqExp := logLeRange_4 hc hk hH hf hm hy hxy
+  have argumentInProof_397 := logLeRange_4 hc hk hH hf hm hy hxy
   set W := (∑ j ∈ Finset.range (k ^ 2 + 1), c j) * rootMultiplicityInProof k H
-  have rEqZero : f ≠ 0 := by rintro rfl; simp at hf
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; simp at hf
   have expInProof_149 : (1 : ℝ) ≤ H := by
-    exact_mod_cast (Int.one_le_abs (leadingCoeff_ne_zero.2 rEqZero)).trans (hH _)
+    exact_mod_cast (Int.one_le_abs (leadingCoeff_ne_zero.2 argumentInProof_438)).trans (hH _)
   set X := max |(x : ℝ)| 1
   have hX1 : 1 ≤ X := le_max_right _ _
   have hfx : |((f.eval x : ℤ) : ℝ)| ≤ (k + 1) * H * X ^ k := by
@@ -531,7 +531,7 @@ theorem rangeInProof_77 {c : ℕ → ℕ} (hc : MaxCondition_8 c) :
     exact Real.log_le_log (by positivity) ((hMulLtN.trans hfx).trans_eq (by ring))
   have hl1Impl : Real.log ((k + 1) * H) ≤ (k + 1) * H :=
     (Real.log_le_sub_one_of_pos hpos).trans (by linarith)
-  have hl2Impl : (k : ℝ) * Real.log X ≤ k * W := mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)
+  have hl2Impl : (k : ℝ) * Real.log X ≤ k * W := mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)
   have hExpBound_9 : (m : ℝ) * (1 / 2) ≤ m * Real.log 2 :=
     mul_le_mul_of_nonneg_left (by linarith [Real.log_two_gt_d9]) (Nat.cast_nonneg _)
   have : (m : ℝ) ≤ ((3 * k ^ 2 + 2 * ((k + 1) * H + k * W) : ℕ) : ℝ) := by

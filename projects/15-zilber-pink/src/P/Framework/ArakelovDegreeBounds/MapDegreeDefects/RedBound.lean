@@ -1,6 +1,6 @@
 module
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SubHI
-import P.GaloisGaussianGeometry.BaseGeometryExistence.ComapEqBot9
+import P.GaloisGaussianGeometry.BaseGeometryExistence.InfComapSmulOneBotEqBot
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.HasSumLogMulPadicValInt
 
 @[expose] public section
@@ -43,7 +43,7 @@ private theorem equivIdentity_4 {K : Type} [Field K] {M : FiniteMassSubmoduleSys
   rfl
 private theorem subEqUniv {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {J : Type} [Fintype J] (X : J → M.Sub ι) :
     SubmoduleSystem.Sub.pi X = Finset.univ.inf fun j => (X j).comap (intMatrixCast K (matrixInProof_76 ℤ fun i : ι => (i, j))) := by
-  rw [productSubmodulesEqUniv X]
+  rw [pi_eq_inf_comap_columns X]
   simp only [intMatrixCast, ← Int.coe_castRingHom, matrixIdentity_112]
 private theorem matrixLeUniv_3 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} [DecidableEq ι] (U : ι → M.Sub Unit)
     (j : ι) :
@@ -80,7 +80,7 @@ theorem submoduleSystemIdentity_4 (t : Matrix κ ι ℤ) (S : A.M.Sub ι) : A.re
 theorem grpOverEqSubmoduleSystem {J : Type} [Fintype J] (S : J → A.M.Sub ι) :
     A.realize ℓ (SubmoduleSystem.Sub.pi S : A.M.Sub (ι × J)) = SubmoduleSystem.Sub.pi fun j => A.realize ℓ (S j) := by
   classical
-  rw [subEqUniv, grpOverEqInf, productSubmodulesEqUniv]
+  rw [subEqUniv, grpOverEqInf, pi_eq_inf_comap_columns]
   refine inf_eq_right.2 fun x hx => aevalMemSubmodule_3.2 fun p => ?_
   have hj := comapIff_4.mp ((infIff.mp hx) p.2 (Finset.mem_univ _))
   exact aevalMemSubmodule_3.1 ((A.isPure_and_localRank_eq_rank ℓ (S p.2)).1.2.1 hj) p.1

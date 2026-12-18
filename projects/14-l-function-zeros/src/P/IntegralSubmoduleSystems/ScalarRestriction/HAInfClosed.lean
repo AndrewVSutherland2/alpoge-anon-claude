@@ -29,11 +29,11 @@ theorem comapEqSub_6 {R : Type} [CommRing R] {M : SubmoduleSystem.{0} R} {ι κ 
 
 theorem ClosedBasisSubPureData.relDistinct_20 {T : ClosedSubmoduleSystem} {ω : Module.Basis D ℤ O} {f : ℕ} (B : ClosedBasisSubPureData T ω f) {κ : Type}
     [Fintype κ] {X : T.Sub (κ × D)} (h : B.subalgebraInProof X) : T.rel X (B.u κ) ≠ ∞ := by
-  obtain ⟨φ, hφ, hConstantCoeffEqZero⟩ := ((h.eventually (gt_mem_nhds zero_lt_one)).and (eventually_ge_atTop (0 : ℝ))).exists
+  obtain ⟨φ, hφ, argumentInProof_407⟩ := ((h.eventually (gt_mem_nhds zero_lt_one)).and (eventually_ge_atTop (0 : ℝ))).exists
   have h2 : T.rel (T.scale (-φ) (B.u κ)) (B.u κ) ≠ ∞ := by
     have e := ClosedSubmoduleSystem.relEqENNReal φ (T.scale_mem_C (-φ) _ (B.subringClosure (κ := κ))) (B.subringClosure (κ := κ))
     rw [← ClosedSubmoduleSystem.singleEqMul _ _ B.subringClosure, add_neg_cancel, ClosedSubmoduleSystem.sIdentity B.subringClosure] at e
-    rw [← e, (B.pure κ).relEqENNReal hConstantCoeffEqZero]
+    rw [← e, (B.pure κ).relEqENNReal argumentInProof_407]
     exact ENNReal.ofReal_ne_top
   exact ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨ne_top_of_lt hφ, h2⟩) (T.relBound_2 _ _ _)
 

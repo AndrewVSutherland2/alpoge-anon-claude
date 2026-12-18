@@ -9,12 +9,12 @@ open Finset
 namespace ArithmeticProofFramework
 
 namespace GridTensorNetworks.AlgImpl
-variable {k : ℕ} {Q : Type} (L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ)
+variable {k : ℕ} {Q : Type} (L : Fin 3 → (CellLeg → Q) → ℚ)
 
-def matrixNeNatAbs (w : Fin k → Fin 3) (z : weierstrassCurveSubmodule → Fin k → Q) : ℚ := ∏ i, L (w i) fun l => z l i
+def matrixNeNatAbs (w : Fin k → Fin 3) (z : CellLeg → Fin k → Q) : ℚ := ∏ i, L (w i) fun l => z l i
 
 theorem expIntegral_2 (τ : Fin 3 → ℕ) :
-    expIntegral L k τ = ∑ w : Fin k → Fin 3, if ∀ c, #{i | w i = c} = τ c then matrixNeNatAbs L w else 0 := by
+    tensorTermByCounts L k τ = ∑ w : Fin k → Fin 3, if ∀ c, #{i | w i = c} = τ c then matrixNeNatAbs L w else 0 := by
   funext z
   rw [Finset.sum_apply]
   refine sum_congr rfl fun w _ => ?_
@@ -61,7 +61,7 @@ theorem UnivFilterCondition_4.eq_of_card_eq {w : Fin k → Fin 3} {M M' : Finset
   exact lt_asymm (h'.2 a ha' (h.1 a ha) b hb) (h.2 b hb' (h'.1 b hb) a ha)
 
 theorem powersetCardIdentity (τ : Fin 3 → ℕ) {μ : ℕ} (hμ : μ ≤ τ 0) (z) :
-    expIntegral L k τ z = ∑ M ∈ powersetCard μ univ, (∏ i ∈ M, L 0 fun l => z l i) * sumMemSubmodule_2 L k τ M z := by
+    tensorTermByCounts L k τ z = ∑ M ∈ powersetCard μ univ, (∏ i ∈ M, L 0 fun l => z l i) * sumMemSubmodule_2 L k τ M z := by
   simp only [sumMemSubmodule_2, mul_sum]
   rw [sum_comm]
   refine sum_congr rfl fun w _ => ?_
@@ -74,7 +74,7 @@ theorem powersetCardIdentity (τ : Fin 3 → ℕ) {μ : ℕ} (hμ : μ ≤ τ 0)
         mul_zero]
   · exact (sum_eq_zero fun M _ => by rw [ite_eq_right fun H => hw H.1, mul_zero]).symm
 
-theorem algEq (τ : Fin 3 → ℕ) (M : Finset (Fin k)) {z z' : weierstrassCurveSubmodule → Fin k → Q}
+theorem algEq (τ : Fin 3 → ℕ) (M : Finset (Fin k)) {z z' : CellLeg → Fin k → Q}
     (h : ∀ l, ∀ i ∉ M, z l i = z' l i) : sumMemSubmodule_2 L k τ M z = sumMemSubmodule_2 L k τ M z' := by
   refine sum_congr rfl fun w _ => if_congr Iff.rfl (prod_congr rfl fun i hi => ?_) rfl
   rw [funext fun l => h l i (mem_compl.1 hi)]

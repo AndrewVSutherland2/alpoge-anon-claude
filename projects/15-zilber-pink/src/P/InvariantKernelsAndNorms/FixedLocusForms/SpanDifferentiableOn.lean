@@ -86,26 +86,26 @@ def AddSubgroupSubgroupCondition : Prop := ∀ D₀ y₀ t₀, addSubgroupInProo
         KInProof H B' (s j) l' → ∃ d ≤ (X + B + B' + 2) ^ c,
           SubmoduleLiftCondition D l (τ i l) D.subMembership ((fun x => aevalIff_2 φ x + aevalIff_2 (α i l * ι) (W.c i)) '' subgroupRingAut H (matrixInProof_6 l')) d
 def DetSubmonoidEndCondition : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ n q p b c₁, ∃ c : ℕ, ∀ (D : Dt) l l' r r' τ τ' B B₀ 𝒥 zetaInProof_4 γ φ y, D.n ≤ n → IsStarProjectionCondition D →
-  |(isKillingDistinct D.L ℤ).det| ≤ (B : ℕ) → IsFrame D.L D.y₀ D.y₀ B₀ → submonoidEnd_2 (g := g) D l r τ B q → submonoidEnd_2 D l' r' τ' B q → γ ∈ D.subMembership 3 → aevalIff_2 l y = y →
+  |(killingMatrix D.L ℤ).det| ≤ (B : ℕ) → IsFrame D.L D.y₀ D.y₀ B₀ → submonoidEnd_2 (g := g) D l r τ B q → submonoidEnd_2 D l' r' τ' B q → γ ∈ D.subMembership 3 → aevalIff_2 l y = y →
   aevalIff_2 l' (arithmeticAction γ y) = arithmeticAction γ y → submoduleAddSubmonoid D B y → DetToRCondition B (τ y) (τ' (arithmeticAction γ y)) φ → 𝒥 y ≠ 0 → zetaInProof_4 (arithmeticAction γ y) ≠ 0 → (∀ T ≥ (B + 2) ^ c₁,
     BtImpl D τ B₀ p b 𝒥 y T ((T + 2) ^ c₁) ∧ BtImpl D τ' B₀ p b zetaInProof_4 (arithmeticAction γ y) T ((T + 2) ^ c₁)) →
   CardCondition ((B + 2) ^ c) (Sum.elim (fderivEqAdd D τ' M b zetaInProof_4 (arithmeticAction γ y)) (D.castGt (adjoinEqA D γ) y ^ p • fderivEqAdd D τ M b 𝒥 y))
 def MatrixSubsemiringDepCondition_2 : Prop := MemPtsSubMembershipCondition → MatrixInjOnCondition → CastTraceCondition → ContainsSpecialLinearCardCondition_2 → DetSubmonoidEndCondition
 def MatrixSubsemiringDepCondition : Prop := ∀ q' : ℚ, ElimInrCondition_3 fun c q D g l r τ B => ∀ l' (H : Dt) φ z, subgroupRingAut D (matrixInProof_6 l') ⊆ subgroupRingAut D (matrixInProof_6 l) → D.subsemiringDep D l' → l' * l' = 1 →
-  DenMatrixCondition B l' → MatrixRankEvalDistinctSpanData D l' H φ z → DenMatrixCondition 1 φ → φᵀ * isKillingDistinct D.L ℚ * φ = q' • isKillingDistinct H.L ℚ →
+  DenMatrixCondition B l' → MatrixRankEvalDistinctSpanData D l' H φ z → DenMatrixCondition 1 φ → φᵀ * killingMatrix D.L ℚ * φ = q' • killingMatrix H.L ℚ →
     submonoidEnd_2 (g := g) H 1 (fun k => ∑ i, φ i k • r i) (fun x => τ (aevalIff_2 φ x + z)) ((B + 2) ^ c) (q * q')
 def SubmonoidEndMatrixCondition : Prop := ∀ n g, ∃ N > 0, ∀ (D : Dt) l r τ B q (p b : ℕ) 𝒥 (C : ℝ), D.n ≤ n → IsStarProjectionCondition D → submonoidEnd_2 (g := g) D l r τ B q → D.OpensDifferentiableAtToMulData 𝒥 →
   (∃ H φ z, MatrixRankEvalDistinctSpanData D l H φ z) → 0 < C → (∀ y ∈ subgroupRingAut D (matrixInProof_6 l), ‖𝒥 y‖ ^ 2 * cardEqT D y ^ p = C * ((τ y).map im).det ^ b) → intermediateFieldInProof D l τ (N * p) (N * b) (𝒥 ^ N)
 def SubsemiringDepMatrixCondition_5 : Prop := ∀ D₀ t₀ H₀ φ₀ c₀, IsStarProjectionCondition D₀ → D₀.subsemiringDep D₀ t₀ → t₀ * t₀ = 1 → MatrixRankEvalDistinctSpanData D₀ t₀ H₀ φ₀ c₀ → ∀ n, ∃ (c : ℕ) (q' : ℚ),
   ∀ D ι X t B α l, IsStarProjectionCondition D → D.n ≤ n → PrimeMatrixCondition D₀ D ι X X → matrixInProof_7 D ι (fun _ => t₀) (fun _ => t) → submonoidInProof_4 D B α → l * α = α * t → ∃ H φ ι',
     MatrixRankEvalDistinctSpanData D l H φ (aevalIff_2 (α * ι) c₀) ∧ DenMatrixCondition 1 φ ∧ φ * ι' = α * ι * φ₀ ∧ PrimeMatrixCondition H₀ H ι' ((X + B + 2) ^ c) ((X + B + 2) ^ c) ∧
-    φᵀ * isKillingDistinct D.L ℚ * φ = q' • isKillingDistinct H.L ℚ ∧ D.subsemiringDep D l ∧ l * l = 1 ∧ DenMatrixCondition ((X + B + 2) ^ c) l ∧
+    φᵀ * killingMatrix D.L ℚ * φ = q' • killingMatrix H.L ℚ ∧ D.subsemiringDep D l ∧ l * l = 1 ∧ DenMatrixCondition ((X + B + 2) ^ c) l ∧
     (∀ Γ Y, MatrixZModCondition D Γ Y → ∃ Γ', MatrixZModCondition H Γ' ((X + Y + B + 2) ^ c) ∧ (∀ γ ∈ Γ, isAlgebraicIff γ * l = l * isAlgebraicIff γ → ∃ γ', isAlgebraicIff γ * φ = φ * isAlgebraicIff γ' ∧
       arithmeticAction γ (aevalIff_2 (α * ι) c₀) = aevalIff_2 (α * ι) c₀) ∧ ∀ γ', γ' ∈ Γ' ↔ ∃ γ ∈ Γ, isAlgebraicIff γ * φ = φ * isAlgebraicIff γ' ∧ isAlgebraicIff γ * l = l * isAlgebraicIff γ) ∧
     ∀ y ∈ H.X, ∀ T, (submoduleAddSubmonoid H T y → submoduleAddSubmonoid D ((X + B + T + 2) ^ c) (aevalIff_2 φ y + aevalIff_2 (α * ι) c₀)) ∧
       (submoduleAddSubmonoid D T (aevalIff_2 φ y + aevalIff_2 (α * ι) c₀) → submoduleAddSubmonoid H ((X + B + T + 2) ^ c) y)
 def SubsemiringDepAevalIffCondition_3 : Prop := ∀ n (q' : ℚ), ∃ p q : ℕ, 0 < p ∧ 0 < q ∧ ∀ (D H : Dt) l φ z, D.n ≤ n → IsStarProjectionCondition D → D.subsemiringDep D l → l * l = 1 →
-  MatrixRankEvalDistinctSpanData D l H φ z → φᵀ * isKillingDistinct D.L ℚ * φ = q' • isKillingDistinct H.L ℚ → (∀ f', H.OpensDifferentiableAtToMulData f' ↔ ∃ f, D.OpensDifferentiableAtToMulData f ∧ ∀ y ∈ H.X, f' y = f (aevalIff_2 φ y + z)) ∧
+  MatrixRankEvalDistinctSpanData D l H φ z → φᵀ * killingMatrix D.L ℚ * φ = q' • killingMatrix H.L ℚ → (∀ f', H.OpensDifferentiableAtToMulData f' ↔ ∃ f, D.OpensDifferentiableAtToMulData f ∧ ∀ y ∈ H.X, f' y = f (aevalIff_2 φ y + z)) ∧
     ∃ j ∈ H.castGtDet, (fun y => (j y)⁻¹) ∈ H.castGtDet ∧ ∀ y ∈ H.X, ‖j y‖ ^ 2 * cardEqT H y ^ q = cardEqT D (aevalIff_2 φ y + z) ^ p ∧
       ∀ γ ∈ D.subMembership 3, ∀ γ', isAlgebraicIff γ * φ = φ * isAlgebraicIff γ' → isAlgebraicIff γ * l = l * isAlgebraicIff γ →
         j (arithmeticAction γ' y) * D.castGt (adjoinEqA D γ) (aevalIff_2 φ y + z) ^ p = H.castGt (adjoinEqA H γ') y ^ q * j y
@@ -119,7 +119,7 @@ def AddSubgroupLinearIndependent : Prop := IsAlgClosedIsTranscendenceBasis addSu
       CardCondition ((X + M + w + B + 2) ^ c) (z y)
 def AevalIffDetCondition : Prop := AddSubgroupFamCondition → NumberFieldGeneralPositionCondition → AddSubgroupLinearIndependent
 def IsNoetherianRingSubmoduleCondition : Prop := FinrankConditionDimCondition fun c D X y₀ _ => ∀ Γ Y k v, MatrixZModCondition D Γ Y → rootsInProof D Γ k v → ∃ α, submonoidInProof_4 D ((X + Y + k + 2) ^ c) α ∧ v (aevalIff_2 α y₀) ≠ 0
-def EvalInlCondition : Prop := ∀ n, ∃ c : ℕ, ∀ (D D' : Dt) p (N : ℕ), D.n ≤ n → IsStarProjectionCondition D → IsStarProjectionCondition D' → PrimeMatrixCondition D' D p N N → |(isKillingDistinct D'.L ℤ).det| ≤ N →
+def EvalInlCondition : Prop := ∀ n, ∃ c : ℕ, ∀ (D D' : Dt) p (N : ℕ), D.n ≤ n → IsStarProjectionCondition D → IsStarProjectionCondition D' → PrimeMatrixCondition D' D p N N → |(killingMatrix D'.L ℤ).det| ≤ N →
   ∃ (q : ℕ) (j : MatrixMvPolynomialCondition D'.n ℝ → ℂ), 0 < q ∧ q ≤ (N + 2) ^ c ∧ D'.OpensDifferentiableAtToMulData j ∧ (∀ y ∈ D'.X, j y ≠ 0) ∧ (∀ M w f, D.subringInProof_4 M w f →
     D'.subringInProof_4 (M * q) (D.n / D'.n * w) fun y => j y ^ w * f (aevalIff_2 p y)) ∧ ∀ M w r (z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ) Δ M' k f, RankMatrixCondition D M w z Δ →
       0 < M' → D'.subringInProof_4 M' (D.n / D'.n * w * k) f → Int D'.X Set.univ k f fun y => j y ^ w • z (aevalIff_2 p y)

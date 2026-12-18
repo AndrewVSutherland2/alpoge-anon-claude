@@ -14,25 +14,25 @@ open W (aevalIff_2)
 section
 variable {n m : ℕ} {L : LieLattice n} {L₁ : LieLattice m} {T : Submodule ℂ (MatrixMvPolynomialCondition n ℂ)} (R : MemLineSpanInclData L T) {e ε π : FlipCondition n ℂ}
   {J : Matrix (Fin m) (Fin n) ℂ} {J' : Matrix (Fin n) (Fin m) ℂ} (p : MatrixCenDecData L L₁ J J' ε) {Y : MatrixMvPolynomialCondition m ℂ} {u : MatrixMvPolynomialCondition n ℂ}
-def xiImpl (L : LieLattice n) (π : FlipCondition n ℂ) (u : MatrixMvPolynomialCondition n ℂ) : ℂ := u ⬝ᵥ isKillingDistinct L ℂ *ᵥ π *ᵥ u
-theorem dotProductMulVecEq_2 (σ : ℂ ≃+* ℂ) : σ (xiImpl L π u) = xiImpl L (π.map σ) (σ ∘ u) := by simp [xiImpl, dotProduct, mulVec, isKillingDistinct, map_sum]
-theorem mulIdentity_5 (k : Fin R.m) (a b : MatrixMvPolynomialCondition n ℂ) : (R.π (R.valuationSubringInProof_2 k) *ᵥ a) ⬝ᵥ isKillingDistinct L ℂ *ᵥ b = a ⬝ᵥ isKillingDistinct L ℂ *ᵥ R.π k *ᵥ b := by
+def xiImpl (L : LieLattice n) (π : FlipCondition n ℂ) (u : MatrixMvPolynomialCondition n ℂ) : ℂ := u ⬝ᵥ killingMatrix L ℂ *ᵥ π *ᵥ u
+theorem dotProductMulVecEq_2 (σ : ℂ ≃+* ℂ) : σ (xiImpl L π u) = xiImpl L (π.map σ) (σ ∘ u) := by simp [xiImpl, dotProduct, mulVec, killingMatrix, map_sum]
+theorem mulIdentity_5 (k : Fin R.m) (a b : MatrixMvPolynomialCondition n ℂ) : (R.π (R.valuationSubringInProof_2 k) *ᵥ a) ⬝ᵥ killingMatrix L ℂ *ᵥ b = a ⬝ᵥ killingMatrix L ℂ *ᵥ R.π k *ᵥ b := by
   rw [mulVec_mulVec, ← valuationSubringEqMul, ← mulVec_mulVec, dotProduct_mulVec a, vecMul_transpose]
 theorem mulBoundInProof_278 (polynomialIdentityLog : MatrixSubalgebraCondition) (v : Val ℂ) {b r : ℝ} (b0Impl : 0 ≤ b) (tendstoGtAtTop : 0 ≤ r) (h : matrixInProof_25 v b π) (q : subringInProof v r u) :
     v.ν (xiImpl L π u) ≤ r * (1 * (b * r)) := logBound_12 Finset.univ (by positivity) fun i _ => (map_mul v.ν _ _).trans_le (mul_le_mul (q i)
-  (matrixInProof_25.inlIdentity (A := isKillingDistinct L ℂ) (fun _ _ => (polynomialIdentityLog 2).2.1 v _ (isIntegral_intCast _)) (h.inlIdentity q b0Impl tendstoGtAtTop) one_pos.le (by positivity) i) (v.ν.nonneg _) tendstoGtAtTop)
-theorem commuteGtMul (d : (isKillingDistinct L ℂ).det ≠ 0) {x : MatrixMvPolynomialCondition n ℂ} (t : x - e *ᵥ x ∈ T) (k : Fin R.m) (h : ∀ j, R.π j *ᵥ u ≠ 0 → ad L ℂ (R.z j) * e = 0)
+  (matrixInProof_25.inlIdentity (A := killingMatrix L ℂ) (fun _ _ => (polynomialIdentityLog 2).2.1 v _ (isIntegral_intCast _)) (h.inlIdentity q b0Impl tendstoGtAtTop) one_pos.le (by positivity) i) (v.ν.nonneg _) tendstoGtAtTop)
+theorem commuteGtMul (d : (killingMatrix L ℂ).det ≠ 0) {x : MatrixMvPolynomialCondition n ℂ} (t : x - e *ᵥ x ∈ T) (k : Fin R.m) (h : ∀ j, R.π j *ᵥ u ≠ 0 → ad L ℂ (R.z j) * e = 0)
     (o : xiImpl L (R.π k) u ≠ 0) : ad L ℂ x * R.π k = R.π k * ad L ℂ x := by
   have a : ∀ j, R.π j *ᵥ u ≠ 0 → ad L ℂ (e *ᵥ x) * R.π j = 0 := fun j w => aEqB_2 fun y => by
     obtain ⟨c, q⟩ := existsSubmoduleMemSpanSingleton R j y
     rw [← mulVec_mulVec, ← q, mulVec_smul, mulVecDotProductEq, mulVec_mulVec, h j w, zero_mulVec, neg_zero, smul_zero, zero_mulVec]
   have b : R.π k * ad L ℂ (e *ᵥ x) = 0 := ((isUnit_iff_isUnit_det _).2 d.isUnit).mul_right_eq_zero.1 (by
-    rw [← mul_assoc, ← valuationSubringEqMul, mul_assoc, ← neg_neg (isKillingDistinct L ℂ * _), ← mulIdentity_13, mul_neg, ← mul_assoc, ← transpose_mul,
+    rw [← mul_assoc, ← valuationSubringEqMul, mul_assoc, ← neg_neg (killingMatrix L ℂ * _), ← mulIdentity_13, mul_neg, ← mul_assoc, ← transpose_mul,
       a _ fun w => o (by rw [xiImpl, ← mulIdentity_5, w, zero_dotProduct]), transpose_zero, zero_mul, neg_zero])
   rw [← sub_add_cancel x (e *ᵥ x), addIdentity_2, add_mul, mul_add, b, sumIdentity_85 R k t, sumIdentityMulVecSumEq R k t,
     a k fun w => o (by rw [xiImpl, w, mulVec_zero, dotProduct_zero])]
 include p
-theorem mulIdentityMatrixEq_5 : xiImpl L π (J' *ᵥ Y) = Y ⬝ᵥ isKillingDistinct L₁ ℂ *ᵥ J *ᵥ π *ᵥ J' *ᵥ Y := by rw [traceIdentityTraceMulCommEq, matrixIdentityEqToP p, traceIdentityTraceMulCommEq, xiImpl]
+theorem mulIdentityMatrixEq_5 : xiImpl L π (J' *ᵥ Y) = Y ⬝ᵥ killingMatrix L₁ ℂ *ᵥ J *ᵥ π *ᵥ J' *ᵥ Y := by rw [traceIdentityTraceMulCommEq, matrixIdentityEqToP p, traceIdentityTraceMulCommEq, xiImpl]
 theorem mulIdentity_23 {ι : Matrix (Fin m) (Fin n) ℂ} (h : J * J' * ι = J) : J' * ι = ε := by
   rw [← p.c, ← p.a, Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_assoc J, h]
 theorem mulVecMulVecSymEq {x : MatrixMvPolynomialCondition m ℂ} {t : GL (Fin m) ℂ} (h : MvPolynomialIsHomogeneousCondition L₁ t.1) (c : ∀ M, M * ad L₁ ℂ x = ad L₁ ℂ x * M → M * t.1 = t.1 * M)
@@ -41,10 +41,10 @@ theorem mulVecMulVecSymEq {x : MatrixMvPolynomialCondition m ℂ} {t : GL (Fin m
     simp only [← mulVec_mulVec]; rw [symInProof p, mvPolynomialInProof_22 p, mulVec_mulVec _ π, ← q, ← mulVec_mulVec]))
   simp only [← mulVec_mulVec] at this
   rw [mulIdentityMatrixEq_5 p, mulIdentityMatrixEq_5 p, this, ← vecMul_transpose t.1 Y, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, h.isKillingDistinct t.mul_inv]
-theorem nil' (h : IsNilpotent (ad L₁ ℂ Y)) {w : MatrixMvPolynomialCondition n ℂ} {c : ℂ} (finsuppStrictBound : w ≠ 0) (q : ad L ℂ (J' *ᵥ Y) *ᵥ w = c • w) : c = 0 := by
+theorem nil' (h : IsNilpotent (ad L₁ ℂ Y)) {w : MatrixMvPolynomialCondition n ℂ} {c : ℂ} (argumentInProof_399 : w ≠ 0) (q : ad L ℂ (J' *ᵥ Y) *ᵥ w = c • w) : c = 0 := by
   by_cases z : J *ᵥ w = 0
   · rw [mulVecDotProductEq, ← symMulVecMulVecEq p, z, valueEqZero, zero_mulVec, mulVec_zero, neg_zero, eq_comm, smul_eq_zero] at q
-    exact q.resolve_right finsuppStrictBound
+    exact q.resolve_right argumentInProof_399
   · exact aevalEqZero_2 h z (by rw [mvPolynomialInProof_22 p, q, mulVec_smul])
 theorem xEqZero_4 (z : SubmoduleSubalgebraMonoConditionData R e) (h : IsNilpotent (ad L₁ ℂ Y))
     (q : ∀ j, ad L ℂ (R.z j) * e ≠ 0 → ∀ a ∈ T, (R.π j * J' * ad L₁ ℂ Y * J) *ᵥ a = 0) :
@@ -67,24 +67,24 @@ theorem xEqZero_4 (z : SubmoduleSubalgebraMonoConditionData R e) (h : IsNilpoten
   have := congrArg (· *ᵥ R.z k) b
   simp only [← mulVec_mulVec, w] at this
   rw [nil' p h (R.continuousLinearMapProj k).1 (this.symm.trans ((R.mulEqDiagonal_2 _ t).2 k).1), zero_smul]
-theorem valuationBound_14 {x r : MatrixMvPolynomialCondition m ℝ} (hx : x ∈ pts L₁) (t : J' *ᵥ comapIdentity x ∈ T) (a : J.map cjImpl = J) (a' : J'.map cjImpl = J') (k : Fin R.m)
-    (c : (R.π k).map cjImpl = R.π (R.valuationSubringInProof_2 k)) : ‖xiImpl L (R.π k) (J' *ᵥ comapIdentity r)‖ ≤ r ⬝ᵥ (-(isKillingDistinct L₁ ℝ * matrixInProof_21 L₁ x)) *ᵥ r ∧
+theorem valuationBound_14 {x r : MatrixMvPolynomialCondition m ℝ} (hx : x ∈ periodPoints L₁) (t : J' *ᵥ comapIdentity x ∈ T) (a : J.map cjImpl = J) (a' : J'.map cjImpl = J') (k : Fin R.m)
+    (c : (R.π k).map cjImpl = R.π (R.valuationSubringInProof_2 k)) : ‖xiImpl L (R.π k) (J' *ᵥ comapIdentity r)‖ ≤ r ⬝ᵥ (-(killingMatrix L₁ ℝ * matrixInProof_21 L₁ x)) *ᵥ r ∧
       (xiImpl L (R.π k) (J' *ᵥ comapIdentity r) = 0 → R.π k *ᵥ J' *ᵥ comapIdentity r = 0) := by
   have s : star (comapIdentity r) = comapIdentity r := funext fun i => Complex.conj_ofReal _
   have i : R.π k *ᵥ J' *ᵥ J *ᵥ R.π k *ᵥ J' *ᵥ comapIdentity r = R.π k *ᵥ J' *ᵥ comapIdentity r := by
     rw [mulVec_mulVec _ J' J, p.a, mulVec_mulVec, mulVec_mulVec, mulIdentity_293 R k p.e, ← mulVec_mulVec, mulVec_mulVec _ ε, p.c]
-  have M : (-(isKillingDistinct L₁ ℝ * matrixInProof_21 L₁ x)).map Complex.ofReal = -(isKillingDistinct L₁ ℂ * matrixInProof_21 L₁ (comapIdentity x)) := by
+  have M : (-(killingMatrix L₁ ℝ * matrixInProof_21 L₁ x)).map Complex.ofReal = -(killingMatrix L₁ ℂ * matrixInProof_21 L₁ (comapIdentity x)) := by
     change Complex.ofRealHom.mapMatrix _ = _
     rw [matrixInProof_21, matrixInProof_21, two_smul, two_smul, map_neg, map_mul, map_add, map_add, map_one, map_pow, PureShimura.L.ofRealIdentity_10, PureShimura.L.comapIdentityEqOfRealHom]; rfl
   rw [mulIdentityMatrixEq_5 p]
   have b := mvPolynomialInProof_22 p (comapIdentity x) (R.π k *ᵥ J' *ᵥ comapIdentity r)
-  have o : star (comapIdentity r - J *ᵥ R.π k *ᵥ J' *ᵥ comapIdentity r) ⬝ᵥ isKillingDistinct L₁ ℂ *ᵥ J *ᵥ R.π k *ᵥ J' *ᵥ comapIdentity r = 0 := by
+  have o : star (comapIdentity r - J *ᵥ R.π k *ᵥ J' *ᵥ comapIdentity r) ⬝ᵥ killingMatrix L₁ ℂ *ᵥ J *ᵥ R.π k *ᵥ J' *ᵥ comapIdentity r = 0 := by
     rw [star_sub, show star (J *ᵥ _) = _ from mulVecDotProductEq_7 cjImpl _ _, mulVecDotProductEq_7, mulVecDotProductEq_7, show cjImpl ∘ comapIdentity r = _ from s, s, a, a', c, sub_dotProduct,
       matrixIdentityEqToP p, mulIdentity_5, i, ← mulIdentityMatrixEq_5 p, xiImpl, sub_self]
   rw [mulVec_mulVec _ (ad L ℂ _), sumIdentity_85 R k t, smul_mulVec, mulVec_smul] at b
   obtain ⟨w, hw⟩ : ∃ w, w = J *ᵥ R.π k *ᵥ J' *ᵥ comapIdentity r := ⟨_, rfl⟩
   rw [← hw] at b o i ⊢
-  obtain ⟨μ, q, u⟩ : ∃ μ : ℂ, isKillingDistinct L₁ ℂ *ᵥ w = μ • (-(isKillingDistinct L₁ ℂ * matrixInProof_21 L₁ (comapIdentity x))) *ᵥ w ∧ ‖μ‖ = 1 := by
+  obtain ⟨μ, q, u⟩ : ∃ μ : ℂ, killingMatrix L₁ ℂ *ᵥ w = μ • (-(killingMatrix L₁ ℂ * matrixInProof_21 L₁ (comapIdentity x))) *ᵥ w ∧ ‖μ‖ = 1 := by
     obtain rfl | finsuppStrictBound := eq_or_ne w 0
     · exact ⟨1, by simp, norm_one⟩
     obtain ⟨μ, q⟩ : ∃ μ : ℂ, matrixInProof_21 L₁ (comapIdentity x) *ᵥ w = μ • w := ⟨1 + 2 * R.α k (J' *ᵥ comapIdentity x) * R.α k (J' *ᵥ comapIdentity x), by
@@ -94,7 +94,7 @@ theorem valuationBound_14 {x r : MatrixMvPolynomialCondition m ℝ} (hx : x ∈ 
       rw [mul_smul, ← q, ← mulVec_smul, ← q, mulVec_mulVec, PureShimura.L.matrixEqOne_6 (PureShimura.L.comapIdentityIdentity hx), one_mulVec, one_smul])
     exact ⟨-μ, by rw [neg_mulVec, neg_smul_neg, ← mulVec_mulVec, q, mulVec_smul, smul_smul, h, one_smul], by
       rw [norm_neg]; exact (mul_self_eq_one_iff.1 h).elim (· ▸ norm_one) (· ▸ (norm_neg _).trans norm_one)⟩
-  have := wIdentity_2 (r := r ⬝ᵥ (-(isKillingDistinct L₁ ℝ * matrixInProof_21 L₁ x)) *ᵥ r) (PureShimura.L.ofRealPosDef hx.2) (q.trans (congrArg (μ • · *ᵥ w) M.symm)) u o (by
+  have := wIdentity_2 (r := r ⬝ᵥ (-(killingMatrix L₁ ℝ * matrixInProof_21 L₁ x)) *ᵥ r) (PureShimura.L.ofRealPosDef hx.2) (q.trans (congrArg (μ • · *ᵥ w) M.symm)) u o (by
     rw [s, ← PureShimura.L.comapIdentityEqOfReal]; simp only [dotProduct, comapIdentity, Complex.ofReal_sum, Complex.ofReal_mul]; rfl)
   rw [s] at this
   exact ⟨this.1, fun z => by rw [← i, this.2 z, mulVec_zero, mulVec_zero]⟩
@@ -194,7 +194,7 @@ theorem aevalEqPolynomial_2 (oneLtLog : MvPolynomialSubgroupCondition) (normBoun
       fderivIdentity (fun a b => le_sup_right (a := s.L ⊔ s.L') (κ.b.rat.2.1 a b)) fun k => SubfieldClass.ratCast_mem _ (y' k)
     let η : ↥(s.L ⊔ s.L' ⊔ i.F) := ⟨q₁ ^ (2 * E + 3) * q₂ ^ 2 * xiImpl D.L (s.R'.π j) (κ.b.J' *ᵥ comapIdentity (isAdicCompleteIdeal y')),
       mul_mem (mul_mem (pow_mem (natCast_mem _ _) _) (pow_mem (natCast_mem _ _) _)) (sum_mem (t := Finset.univ) fun k _ => mul_mem (inlInr_6 k)
-        (fderivIdentity (A := isKillingDistinct D.L ℂ) (fun _ _ => intCast_mem _ _) (fderivIdentity (fun a b => (le_sup_right.trans le_sup_left : s.L' ≤ s.L ⊔ s.L' ⊔ i.F)
+        (fderivIdentity (A := killingMatrix D.L ℂ) (fun _ _ => intCast_mem _ _) (fderivIdentity (fun a b => (le_sup_right.trans le_sup_left : s.L' ≤ s.L ⊔ s.L' ⊔ i.F)
           ((s.rtImpl.2.1.pr j).2.2.1 a b)) inlInr_6) k))⟩
     have f : ∀ φ : ↥(s.L ⊔ s.L' ⊔ i.F) →+* ℂ, ∃ (σ : ℂ ≃+* ℂ) (k : _),
         φ η = q₁ ^ (2 * E + 3) * q₂ ^ 2 * xiImpl D.L (s.R'.π k) (κ.b.J'.map σ *ᵥ comapIdentity (isAdicCompleteIdeal y')) := fun φ => by

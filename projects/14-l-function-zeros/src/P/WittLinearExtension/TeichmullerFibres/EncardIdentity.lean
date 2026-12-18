@@ -117,7 +117,7 @@ theorem encardIdentity (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : Subring
   have edgeInProof_6 := TsubMulSingleMemSupportedTheory.gamEncodeBound_2 S ι hφ hU hUI ok hX hy
   have hY0Impl : (powBoundFinsuppSingle hφ (X := X) r).up ⊞₂ coneAevalIdentity S (m + 1) (gam_2 y U + (fun i : Fin (r + 1) => (i : ℕ) • ZeroFreeHalfPlane.Cone.coneInProof_2 (m + 1) (gam U))) (fun ω α => encodeBound (m := m) ι r α ω) 0 =
       coneAevalIdentity S (m + 1) (gam_2 y U) (fun ω α => encodeBound (m := m) ι r α ω) 0 := by
-    have hcan := (powBoundFinsuppSingle hφ (X := X) r).topInProof.symm.xIdentity_4 edgeInProof_6.symm
+    have hcan := (powBoundFinsuppSingle hφ (X := X) r).isOpposite.symm.xIdentity_4 edgeInProof_6.symm
     rw [hGamGtEncodeBound, ← hTotalDegreeIdentity_7, boxMidIdentityEq]
     exact hcan
   have hSubfieldDistinct_2 : ∀ s : (PrimeFieldClosure p)ˣ, (s : PrimeFieldClosure p) ≠ 1 →
@@ -134,7 +134,7 @@ theorem encardIdentity (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : Subring
     filterCofinite_3 hSubfieldDistinct_2
   have hMatrixIdentity_19 : conePairing (submonoidEnd.coeffEqSupport _ (coneAevalIdentity S (m + 1) (gam_2 y U + (fun i : Fin (r + 1) => (i : ℕ) • ZeroFreeHalfPlane.Cone.coneInProof_2 (m + 1) (gam U))) (fun ω α => encodeBound (m := m) ι r α ω) 0)) η = coneInProof_3 p (m + 1) (gam_2 y U + (fun i : Fin (r + 1) => (i : ℕ) • ZeroFreeHalfPlane.Cone.coneInProof_2 (m + 1) (gam U))) (gam_2 c U) :=
     tendsto_nhds_unique hlim (tendsto_const_nhds.congr' (logHeightLeFinrank.mono fun s h => h.symm))
-  have hdn : conePairing (powBoundFinsuppSingle hφ (X := X) r).totalDegreeIffEval (gamEncodeBound (U := U) (m := m) S ι c) = coneInProof_3 p (m + 1) (fun i : Fin (r + 1) => (i : ℕ) • ZeroFreeHalfPlane.Cone.coneInProof_2 (m + 1) (gam U)) (gam_2 c U) := by
+  have hdn : conePairing (powBoundFinsuppSingle hφ (X := X) r).down (gamEncodeBound (U := U) (m := m) S ι c) = coneInProof_3 p (m + 1) (fun i : Fin (r + 1) => (i : ℕ) • ZeroFreeHalfPlane.Cone.coneInProof_2 (m + 1) (gam U)) (gam_2 c U) := by
     rw [hTotalDegreeIdentity_7, gamEncodeBound, ← unfoldAevalIdentityEq S hTi (addGtCone (m + 1) U) hZImpl 1]
     exact matrixIdentity_32 S hTi isPreconnectedInProof_12 hZImpl (some 1)
   have hAddIdentity_116 := coneIdentity_73 (p := p) isPreconnectedInProof_12 submoduleMatrix_214 hTi

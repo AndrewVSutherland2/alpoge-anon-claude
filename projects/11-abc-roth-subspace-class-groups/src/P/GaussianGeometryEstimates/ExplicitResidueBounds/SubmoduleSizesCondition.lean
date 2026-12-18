@@ -15,7 +15,7 @@ namespace ExplicitBounds.SubalgebraDifferentiableOnCondition
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction
 
 def SubgroupEquivSupportMonomial_2 : Prop :=
-  ∀ {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) (y : A.M.F) (R : ℕ) (g : subgroupEquiv), A.IsFiniteStepGenerated y → BinaryForms.IsIntegerStepWithin y R →
+  ∀ {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) (y : A.M.F) (R : ℕ) (g : mixedRenamingGroup), A.IsFiniteStepGenerated y → BinaryForms.IsIntegerStepWithin y R →
     A.IsFiniteStepGenerated (g • y) ∧ BinaryForms.IsIntegerStepWithin (g • y) R ∧ d.D (g • y) = d.D y
 
 theorem explicitBounds_78 : SubgroupEquivSupportMonomial_2 := fun d _ _ g hF hI =>
@@ -46,8 +46,8 @@ theorem hZNonnegLiftSpec : SubmoduleSizesCondition_4 := by
   intro A d n S σ _ _ Z z π p α j ξ hz hZImpl hp
   obtain ⟨g, hg⟩ := analyticAtLoc (Z α) (z α) π hZImpl (S.hZNonneg _ hz)
   obtain ⟨fL, lL, matrixIdentityToLieHom, hL⟩ := S.lift_spec (z α) hz j
-  obtain ⟨y, xEqZero, valueEqZero_14, ny, ly⟩ := TransIsBigOCeilLtAddOneTheory.existsAlgebraMapRange d (fL.valuationStrictBound g) ξ
-  refine ⟨y, xEqZero, ly _ (TransIsBigOCeilLtAddOneTheory.mapTopMapBot lL g), ?_, fun P hP E hE => ?_⟩
+  obtain ⟨y, argumentInProof_444, valueEqZero_14, ny, ly⟩ := TransIsBigOCeilLtAddOneTheory.existsAlgebraMapRange d (fL.valuationStrictBound g) ξ
+  refine ⟨y, argumentInProof_444, ly _ (TransIsBigOCeilLtAddOneTheory.mapTopMapBot lL g), ?_, fun P hP E hE => ?_⟩
   · rw [d.actNatAbsEq g fL] at valueEqZero_14
     exact valueEqZero_14.trans (mul_le_mul_of_nonneg_left matrixIdentityToLieHom ξ.coe_nonneg)
   have hζ := S.lamInProof_16 P hP
@@ -101,9 +101,9 @@ def SubmoduleSizesCondition_3 : Prop :=
 
 theorem hcardErr : SubmoduleSizesCondition_3 := by
   intro A d n S σ _ _ Z z π p a r hZImpl hr hcard hπ
-  choose y xEqZero ly algebraMapIdentity_8 ry using fun x : σ × Fin n =>
+  choose y argumentInProof_444 ly algebraMapIdentity_8 ry using fun x : σ × Fin n =>
     hZNonnegLiftSpec S Z z π p x.1 x.2 (a x) (hZImpl x.1).1 (hZImpl x.1).2 hπ
-  obtain ⟨Y, err, coreInProof_14, hY⟩ := BoundedDegreeCondition.existsErrSupportMonomial d y S.finrankFinrankPos_2 (r := r) S.hOneLeDimCondition xEqZero
+  obtain ⟨Y, err, coreInProof_14, hY⟩ := BoundedDegreeCondition.existsErrSupportMonomial d y S.finrankFinrankPos_2 (r := r) S.hOneLeDimCondition argumentInProof_444
     (fun x => (ly x).lamInProof_2 (hr x)) Finset.univ (by rwa [Finset.card_univ])
   rw [Finset.card_univ] at coreInProof_14
   have hD : ∑ x, d.D (y x) + Fintype.card (σ × Fin n) * (2 * S.rootAck * (S.dimCondition : ℝ) ^

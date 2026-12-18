@@ -10,7 +10,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoo
   Arithmetic.V.EffectiveForm.ModelProximityRelations.TruncFiltrationTheory
 open Arithmetic.WittVectorMethod.Core (ModelInProof rowInProof)
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)).trans (hG.2 b)
 
 private theorem mulLeAdd_56 {G G' : ℕ → ℕ} (h : Lift G G') {g n t N : ℕ} (hN : N ≤ G g) :

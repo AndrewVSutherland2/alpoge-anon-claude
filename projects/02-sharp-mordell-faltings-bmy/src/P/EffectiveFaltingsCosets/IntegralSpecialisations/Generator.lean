@@ -10,20 +10,20 @@ open MvPolynomial Module AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm
 
 namespace HframesCardLeOneTheory
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-private theorem bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (k b : ℕ) : b ≤ G^[k] b := by
+private theorem bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (k b : ℕ) : b ≤ G^[k] b := by
   induction k with
   | zero => exact le_rfl
   | succ k ih => rw [Function.iterate_succ_apply']; exact ih.trans (mulLePow_3 hG _)
 
-private theorem powLeSize {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
+private theorem powLeSize {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (hij : i ≤ j) (b : ℕ) : G^[i] b ≤ G^[j] b := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [Function.iterate_add_apply]
   exact hG.1.iterate i (bLePow hG k b)
 
-private theorem finsuppLeCard {G : ℕ → ℕ} (hG : ValuationCondition G) {m a : ℕ} (hm : 2 ≤ m)
+private theorem finsuppLeCard {G : ℕ → ℕ} (hG : IsGrowthFunction G) {m a : ℕ} (hm : 2 ≤ m)
     (ha : a ≤ 5 * m ^ 3 + (m ^ 3) ^ m) : a ≤ G^[2] m := by
   show a ≤ G (G m)
   have hX : (m + 2) ^ (m + 2) ≤ G m := hG.2 m
@@ -60,7 +60,7 @@ private theorem imageIff_5 {α β : Type} {_ : DecidableEq β} {s : Finset α} {
 private theorem unionIff_2 {α : Type} {_ : DecidableEq α} {s t : Finset α} {a : α} : a ∈ s ∪ t ↔ a ∈ s ∨ a ∈ t :=
   Finset.mem_union
 
-private theorem addBound_114 {G : ℕ → ℕ} (hG : ValuationCondition G) (m : ℕ) : 2 * m + 1 ≤ G m := by
+private theorem addBound_114 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (m : ℕ) : 2 * m + 1 ≤ G m := by
   have h : (m + 2) ^ 2 ≤ (m + 2) ^ (m + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   nlinarith [hG.2 m]
 
@@ -131,7 +131,7 @@ private def indepInProof_4 (W : ι → C) (T₀ : Finset ι) (hind : AlgebraicIn
   y := genInProof_10 W T₀
   indep := algebraicIndependentGen W T₀ hind
 
-private theorem algOfSizeGen {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) (W : ι → C) (T₀ : Finset ι)
+private theorem algOfSizeGen {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) (W : ι → C) (T₀ : Finset ι)
     (hind : AlgebraicIndependent ℚ fun t : T₀ => W t)
     (aevalEqPolynomial : Basis (Fin T₀.card) (gen W) (Derivation ℚ (gen W) (gen W)))
     (hSpanGtWithLp : HeightBounds.ArithmeticEffectiveFormCondition (pairOfGenerators W aevalEqPolynomial) (cardInProof_19 T₀)) {m : ℕ} (hm : Fintype.card ι + 2 ≤ m)
@@ -212,7 +212,7 @@ private theorem quotOfSizeFinsuppMembership (j : Fin N) (b l : Fin (S.r + 1)) (�
       simp only [sizeZMod, algebraMap_int_eq, eq_intCast, Int.cast_natCast]
       field_simp
 
-private theorem algOfSizeGen_3 {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G)
+private theorem algOfSizeGen_3 {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G)
     (T₀ : Finset (Option ((Fin p × Fin S.ω.g) ⊕ (Fin N × Fin (S.r + 1)))))
     (hind : AlgebraicIndependent ℚ fun t : T₀ => finsuppMembership θ lam y t) {m : ℕ}
     (heightLeFinrank : ∀ i, AlgOfSize m (fun t : T₀ => finsuppMembership θ lam y t) (finsuppMembership θ lam y i)) (j : Fin N) (b l : Fin (S.r + 1)) :
@@ -224,7 +224,7 @@ private theorem algOfSizeGen_3 {G : ℕ → ℕ} (hL : SizeCalculus.ModelConditi
   rw [div_eq_mul_inv]
   exact algOfSize_41 (k := 1) (hL.1 (indepInProof_4 _ T₀ hind) (G m) _ _ (algOfSize (hptImpl l) (mulLePow_3 hG m)) hinv).2.1
 
-private theorem algOfSizeGen_5 {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G)
+private theorem algOfSizeGen_5 {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G)
     (T₀ : Finset (Option ((Fin p × Fin S.ω.g) ⊕ (Fin N × Fin (S.r + 1)))))
     (hind : AlgebraicIndependent ℚ fun t : T₀ => finsuppMembership θ lam y t) {m : ℕ}
     (heightLeFinrank : ∀ i, AlgOfSize m (fun t : T₀ => finsuppMembership θ lam y t) (finsuppMembership θ lam y i)) (j : Fin N) (b l : Fin (S.r + 1))
@@ -239,7 +239,7 @@ private theorem algOfSizeGen_5 {G : ℕ → ℕ} (hL : SizeCalculus.ModelConditi
   rw [Int.cast_natCast] at h
   exact h
 
-private theorem algOfSizeGen_4 {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) {g : ℕ} (hS : S.GenCardCondition g θ)
+private theorem algOfSizeGen_4 {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) {g : ℕ} (hS : S.GenCardCondition g θ)
     (hθ : IntermediateField.adjoin ℚ {θ} = ⊤)
     (T₀ : Finset (Option ((Fin p × Fin S.ω.g) ⊕ (Fin N × Fin (S.r + 1)))))
     (hind : AlgebraicIndependent ℚ fun t : T₀ => finsuppMembership θ lam y t) {m : ℕ} (hgm : g ≤ m)
@@ -272,7 +272,7 @@ private theorem algOfSizeGen_4 {G : ℕ → ℕ} (hL : SizeCalculus.ModelConditi
     · exact algOfSizeGen_2 _ T₀ hm2Impl (some (.inl (i, a))) (heightLeFinrank _)
     · exact algOfSizeGen_2 _ T₀ hm2Impl none (heightLeFinrank _)
     · exact algOfSizeGen_3 S θ lam y hL hG T₀ hind heightLeFinrank j b l'
-  have hMvPolynomialEqZero_2 : aeval w P = genFinsuppMembership_3 S θ lam y hθ j b i l := by
+  have argumentInProof_415 : aeval w P = genFinsuppMembership_3 S θ lam y hθ j b i l := by
     apply Subtype.ext
     rw [mvPolynomialIdentity_3]
     simp only [P, map_sum, map_mul, aeval_X, aeval_rename]
@@ -281,12 +281,12 @@ private theorem algOfSizeGen_4 {G : ℕ → ℕ} (hL : SizeCalculus.ModelConditi
     rw [← hqe a, aevalIdentity_37]
     refine congrArg₂ (· * ·) rfl (congrArg (fun f => aeval f (q a)) (funext fun o => ?_))
     cases o <;> simp [w, genFinsuppMembership_4, valuationIdentity_4]
-  exact algOfSize_41 ((hL.2.1 (indepInProof_4 _ T₀ hind) (G^[2] m) κ).1 w _ hw ⟨P, 1, hP, honeImpl, by simp, by rw [map_one]; exact (one_mul _).trans hMvPolynomialEqZero_2.symm⟩)
+  exact algOfSize_41 ((hL.2.1 (indepInProof_4 _ T₀ hind) (G^[2] m) κ).1 w _ hw ⟨P, 1, hP, honeImpl, by simp, by rw [map_one]; exact (one_mul _).trans argumentInProof_415.symm⟩)
 
 end HframesCardLeOneTheory
 
 open Classical HframesCardLeOneTheory in
-theorem framesBound {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) (S : UltrafilterTendstoTendstoCharZero) (g : ℕ) (θ : S.k)
+theorem framesBound {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) (S : UltrafilterTendstoTendstoCharZero) (g : ℕ) (θ : S.k)
     (hS : S.GenCardCondition g θ) (hθ : IntermediateField.adjoin ℚ {θ} = ⊤) (C : Type) [Field C] [CharZero C]
     [Algebra S.k C] [Algebra S.E C] [IsScalarTower S.k S.E C] (N p : ℕ) (n : Fin N → ℕ)
     (o : Fin N → Fin (S.r + 1)) (y : Fin N × Fin (S.r + 1) → C) (lam : Fin p × Fin S.ω.g → S.E)
@@ -324,7 +324,7 @@ theorem framesBound {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG :
     refine (Finset.card_filter_le _ _).trans ?_
     rw [Fintype.card_piFinset, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
     exact (Nat.pow_le_pow_left hEncodeBoundEqBy _).trans (Nat.pow_le_pow_right (by positivity) hT)
-  have memComplSingletonIff : ∀ k ≤ 20, G^[k] m ≤ G^[20] m := fun k hk => powLeSize hG hk m
+  have argumentInProof_436 : ∀ k ≤ 20, G^[k] m ≤ G^[20] m := fun k hk => powLeSize hG hk m
   have hx : (pairOfGenerators (finsuppMembership θ lam y) aevalEqPolynomial).x ∘ cardInProof_19 T₀ = genInProof_10 (finsuppMembership θ lam y) T₀ :=
     funext (genIdentity_24 _ T₀ fun t => hind.ne_zero t)
   have hmem : ∀ β ∈ frames S θ lam y aevalEqPolynomial, ∀ i, ∃ j b l ε, sizeZMod S θ lam y j b l ε = β i := by
@@ -334,11 +334,11 @@ theorem framesBound {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG :
     unfold encodeBound at h
     obtain ⟨q, -, hq⟩ := imageIff_5.1 h
     exact ⟨_, _, _, _, hq⟩
-  refine ⟨(finsuppLeCard hG hm (by linarith [hframes])).trans (memComplSingletonIff 2 (by norm_num)), fun β hβ i => ?_, ?_, ?_⟩
+  refine ⟨(finsuppLeCard hG hm (by linarith [hframes])).trans (argumentInProof_436 2 (by norm_num)), fun β hβ i => ?_, ?_, ?_⟩
   · obtain ⟨j, b, l, ε, h⟩ := hmem β hβ i
     rw [← h]
     exact quotOfSizeFinsuppMembership S θ lam y j b l ε
-  · refine (finsuppLeCard hG hm ?_).trans (memComplSingletonIff 2 (by norm_num))
+  · refine (finsuppLeCard hG hm ?_).trans (argumentInProof_436 2 (by norm_num))
     unfold finrankEqLogHeight
     refine (cardBound_257 _ _ _ _ _ _).trans (le_trans (b := m ^ 3 + m ^ 3 + m + 1 + m + (m ^ 3) ^ m) ?_ ?_)
     · refine Nat.add_le_add (Nat.add_le_add (Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add hEncodeBoundEqBy ?_)
@@ -368,7 +368,7 @@ theorem framesBound {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG :
     rcases unionIff_2.1 hvImpl with hvImpl | hvImpl
     swap
     · obtain ⟨β, hβ, rfl⟩ := imageIff_5.1 hvImpl
-      refine algOfSize (algOfSizeGen hL hG _ T₀ hind aevalEqPolynomial hSpanGtWithLp hcard β fun i => ?_) (memComplSingletonIff 7 (by norm_num))
+      refine algOfSize (algOfSizeGen hL hG _ T₀ hind aevalEqPolynomial hSpanGtWithLp hcard β fun i => ?_) (argumentInProof_436 7 (by norm_num))
       obtain ⟨j, b, l, ε, h⟩ := hmem β hβ i
       rw [← h]
       exact algOfSizeGen_5 S θ lam y hL hG T₀ hind heightLeFinrank j b l ε
@@ -390,12 +390,12 @@ theorem framesBound {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG :
           exact ((hy j).2.1.trans hgm).trans (Nat.lt_two_pow_self (n := m)).le))
       have h := algOfSize_41 (k := 1) (hL.1 (indepInProof_4 _ T₀ hind) (G^[1] m) _ _ hn hn).2.2.2.1
       rw [Int.cast_natCast] at h
-      exact algOfSize h (memComplSingletonIff 2 (by norm_num))
+      exact algOfSize h (argumentInProof_436 2 (by norm_num))
     rcases unionIff_2.1 hvImpl with hvImpl | hvImpl
     · unfold encodeBound at hvImpl
       obtain ⟨q, -, rfl⟩ := imageIff_5.1 hvImpl
-      exact algOfSize (algOfSizeGen_5 S θ lam y hL hG T₀ hind heightLeFinrank _ _ _ _) (memComplSingletonIff 4 (by norm_num))
+      exact algOfSize (algOfSizeGen_5 S θ lam y hL hG T₀ hind heightLeFinrank _ _ _ _) (argumentInProof_436 4 (by norm_num))
     · obtain ⟨q, -, rfl⟩ := imageIff_5.1 hvImpl
-      exact algOfSize (algOfSizeGen_4 S θ lam y hL hG hS hθ T₀ hind hgm heightLeFinrank _ _ _ _) (memComplSingletonIff 3 (by norm_num))
+      exact algOfSize (algOfSizeGen_4 S θ lam y hL hG hS hθ T₀ hind hgm heightLeFinrank _ _ _ _) (argumentInProof_436 3 (by norm_num))
 
 end Corollaries.LogCotangent.GPointConditionCondition

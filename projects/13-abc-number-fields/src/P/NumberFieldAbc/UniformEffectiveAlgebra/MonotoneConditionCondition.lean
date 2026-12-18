@@ -55,14 +55,14 @@ theorem boundedDegreeCard_3 {g : ℕ} {τ : Type} [Fintype τ] [DecidableEq τ]
 variable {γ ι K : Type} [Field K]
 
 theorem natDegreeNeZero {c : γ → K} {t : ι → K} {ϑ : K} {W : Polynomial (MvPolynomial (γ ⊕ ι) ℤ)}
-    (hW : W.Monic) (hEvalDerivationEqZero : evalDerivation c t ϑ W = 0) : W.natDegree ≠ 0 := by
+    (hW : W.Monic) (argumentInProof_410 : evalDerivation c t ϑ W = 0) : W.natDegree ≠ 0 := by
   intro h
-  rw [eq_one_of_monic_natDegree_zero hW h] at hEvalDerivationEqZero
-  simp [evalDerivation] at hEvalDerivationEqZero
+  rw [eq_one_of_monic_natDegree_zero hW h] at argumentInProof_410
+  simp [evalDerivation] at argumentInProof_410
 
 theorem resultantNeZero {c : γ → K} {t : ι → K} {ϑ : K}
     {W b : Polynomial (MvPolynomial (γ ⊕ ι) ℤ)}
-    (hW : W.Monic) (hEvalDerivationEqZero : evalDerivation c t ϑ W = 0) (hminImpl : DegreeEvalDerivationCondition c t ϑ W)
+    (hW : W.Monic) (argumentInProof_410 : evalDerivation c t ϑ W = 0) (hminImpl : DegreeEvalDerivationCondition c t ϑ W)
     (hb : evalDerivation c t ϑ b ≠ 0) :
     derivationInProof_2 c t (resultant W b W.natDegree b.natDegree) ≠ 0 := by
   set N := W.natDegree
@@ -101,7 +101,7 @@ theorem resultantNeZero {c : γ → K} {t : ι → K} {ϑ : K}
   simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_map, hCardEqMulLeMulLeft, eval_add, eval_mul,
       eval_map,
     Polynomial.map_zero, eval_zero] at logHeightLeFinrank
-  have hEvalIdentity_28 : W.eval₂ φ ϑ = 0 := hEvalDerivationEqZero
+  have hEvalIdentity_28 : W.eval₂ φ ϑ = 0 := argumentInProof_410
   have hb' : b.eval₂ φ ϑ ≠ 0 := hb
   rw [hEvalIdentity_28, zero_mul, zero_add] at logHeightLeFinrank
   have hr : ((Y.1 : Polynomial φ.range).map s).eval ϑ = 0 := by
@@ -209,8 +209,8 @@ end PolynomialMvPolynomialCondition_3
 
 open PolynomialMvPolynomialCondition_3 in
 theorem hstepNatDegree : ArithmeticVariantsCondition_14 := by
-  intro a G G' hstepImpl g K γ ι _ c t ϑ W b hW hTotalDegreeLeG hbg hEvalDerivationEqZero hminImpl hb
-  have hN := natDegreeNeZero hW hEvalDerivationEqZero
+  intro a G G' hstepImpl g K γ ι _ c t ϑ W b hW hTotalDegreeLeG hbg argumentInProof_410 hminImpl hb
+  have hN := natDegreeNeZero hW argumentInProof_410
   obtain ⟨p, r, hr, hrc, hidImpl⟩ := natDegreeEqResultant hN hTotalDegreeLeG.2 hbg.2
   have hs : W.natDegree + b.natDegree ≤ 2 * g := by
     have := hTotalDegreeLeG.1
@@ -224,7 +224,7 @@ theorem hstepNatDegree : ArithmeticVariantsCondition_14 := by
     have h2 : 2 * g * (g + 2 * g) + 2 * g + 2 * g ≤ (g + 2) ^ 3 := by ring_nf; nlinarith
     omega
   refine ⟨resultant W b W.natDegree b.natDegree, r, ?_, ⟨?_, fun k => boundedDegree hsize (hrc k)⟩,
-    resultantNeZero hW hEvalDerivationEqZero hminImpl hb, ?_⟩
+    resultantNeZero hW argumentInProof_410 hminImpl hb, ?_⟩
   · refine boundedDegree (le_trans (by omega : s * (g + s) ≤ s * (g + s) + s + s) hsize) ?_
     unfold resultant
     simpa [s] using boundedDegreeCard _ (boundedDegreeSylvester (m := W.natDegree)
@@ -234,8 +234,8 @@ theorem hstepNatDegree : ArithmeticVariantsCondition_14 := by
     omega
   · have h := congrArg (eval₂ (derivationInProof_2 c t) ϑ) hidImpl
     simp only [eval₂_add, eval₂_mul, eval₂_C] at h
-    unfold evalDerivation at hEvalDerivationEqZero ⊢
-    rw [hEvalDerivationEqZero, zero_mul, zero_add] at h
+    unfold evalDerivation at argumentInProof_410 ⊢
+    rw [argumentInProof_410, zero_mul, zero_add] at h
     rw [← h, mul_comm]
 
 end Arithmetic.Variants.Toolkit.UniformEffectiveAlgebra

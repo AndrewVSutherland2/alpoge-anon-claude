@@ -57,7 +57,7 @@ theorem ZilberPinkHolds.ackInProof_3 (h : ZilberPinkHolds X 𝓕 subMembershipSu
   obtain ⟨⟨h0, hc, h1, hb, h2⟩, h3, -⟩ := h
   refine fun V S hV hS => ⟨_, (h3 V hV).subset (fun _ a => a.1 : {W | Optimal X 𝓕 subMembershipSubalgebra V W ∧ W ≠ V} ⊆ _),
     fun Q a => ⟨a.1.1, a.1.2.1.ssubset_of_ne a.2⟩, fun T a b p hp => ?_⟩
-  have sub : ∀ W, Closed X 𝓕 W → p ∈ W → isGaloisLeFinrank R {p} ⊆ W := fun W x y q ⟨p', z1Impl, z2Impl⟩ => hc W x ▸ ⟨p', z1Impl ▸ y, z2Impl⟩
+  have sub : ∀ W, Closed X 𝓕 W → p ∈ W → hull R {p} ⊆ W := fun W x y q ⟨p', z1Impl, z2Impl⟩ => hc W x ▸ ⟨p', z1Impl ▸ y, z2Impl⟩
   have hP := h0 p (hV.1.intermediateFieldGt hp.1)
   obtain ⟨W, w1Impl, w2Impl, submoduleExpSym⟩ := existsBddAboveDim (subMembershipSubalgebra := subMembershipSubalgebra) hb hP (sub V hV.1 hp.1)
   obtain ⟨T', hT⟩ := h2 _ hP

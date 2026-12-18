@@ -26,13 +26,13 @@ theorem existsNumberFieldIsGalois {K L : Type} [Field K] [NumberField K] [Field 
   have : Fact Q.Prime := ⟨hQ⟩
   have : NeZero Q := ⟨hAevalGtElim⟩
   obtain ⟨f, hSeparableEqBy, hIsGaloisIsSeparableSplittingField⟩ := IsGalois.is_separable_splitting_field K L
-  have rEqZero : f ≠ 0 := hSeparableEqBy.ne_zero
+  have argumentInProof_438 : f ≠ 0 := hSeparableEqBy.ne_zero
   have listHeightLog : (cyclotomic Q K) ≠ 0 := cyclotomic_ne_zero Q K
   let L' := SplittingField ((cyclotomic Q K).map (algebraMap K L))
   have : FiniteDimensional K L' := Module.Finite.trans L L'
   have : NumberField L' := NumberField.of_module_finite L L'
   have : IsSplittingField K L' (f * cyclotomic Q K) :=
-    IsSplittingField.mul (F := K) (K := L) (L := L') f (cyclotomic Q K) rEqZero listHeightLog
+    IsSplittingField.mul (F := K) (K := L) (L := L') f (cyclotomic Q K) argumentInProof_438 listHeightLog
   have : Normal K L' := Normal.of_isSplittingField (f * cyclotomic Q K)
   have schemeInProof_20 : IsGalois K L' := { to_normal := inferInstance }
   have : NeZero (Q : L') := ⟨Nat.cast_ne_zero.mpr hAevalGtElim⟩

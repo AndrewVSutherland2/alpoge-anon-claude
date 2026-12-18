@@ -56,14 +56,14 @@ private theorem aevalNeZero_36 {K : Type} [Field K] [CharZero K] (x : Fin 0 → 
 theorem zeroLeLeRfl : GermSizeCondition := by
   refine ⟨fun F₀ F _ _ _ 𝒢 𝒢' ε X L f h => injectiveMapInjective_2 ε h, germInProof_11, rfl, fun a L L' J ha hL hJImpl => ?_⟩
   refine ⟨Nat.zero_le a, ha, hL, le_rfl, 0, ?_, fun H hH _ => aevalNeZero_36 _ hH⟩
-  have differentiableOnEqExp : Real.log ((2 : ℕ) : ℝ) ≤ 1 := by
+  have argumentInProof_397 : Real.log ((2 : ℕ) : ℝ) ≤ 1 := by
     have := Real.log_two_lt_d9
     push_cast
     linarith
   have hpos : (0 : ℝ) ≤ ((2 ^ size L' : ℕ) : ℝ) := Nat.cast_nonneg _
   simp only [zero_add]
   calc ((2 ^ size L' : ℕ) : ℝ) * Real.log ((2 : ℕ) : ℝ) ≤ ((2 ^ size L' : ℕ) : ℝ) * 1 :=
-        mul_le_mul_of_nonneg_left differentiableOnEqExp hpos
+        mul_le_mul_of_nonneg_left argumentInProof_397 hpos
     _ ≤ J := by rw [mul_one]; exact hJImpl
 
 end Arithmetic.V.SharpForm

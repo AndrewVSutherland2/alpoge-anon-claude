@@ -9,12 +9,12 @@ noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.PropDecidableFlatTheory
 open Flat (Vleft)
 
-variable {S : Type} [Fintype S] {μ : S → ℚ} {a b : kroneckerMapTraceEnd} {φ : S → ∀ v, a.X v} {ψ : S → ∀ v, b.X v}
+variable {S : Type} [Fintype S] {μ : S → ℚ} {a b : WeightedLabelledTensor} {φ : S → ∀ v, a.X v} {ψ : S → ∀ v, b.X v}
 
-def HaveIPropDecidableCondition (a : kroneckerMapTraceEnd) (μ : S → ℚ) (φ : S → ∀ v, a.X v) : Prop :=
+def HaveIPropDecidableCondition (a : WeightedLabelledTensor) (μ : S → ℚ) (φ : S → ∀ v, a.X v) : Prop :=
   ∀ x, a.T x = ∑ s, haveI := Classical.propDecidable (x = φ s); if x = φ s then μ s else 0
 
-def LabCondition (a : kroneckerMapTraceEnd) (φ : S → ∀ v, a.X v) (p : EuclideanPlane) {M : Type} (lab : S → M) : Prop :=
+def LabCondition (a : WeightedLabelledTensor) (φ : S → ∀ v, a.X v) (p : EuclideanPlane) {M : Type} (lab : S → M) : Prop :=
   ∀ s s', (∀ v, a.y v = p → φ s v = φ s' v) → lab s = lab s'
 
 theorem HaveIPropDecidableCondition.submatrixIdentity_5 (h : HaveIPropDecidableCondition a μ φ) {x} (hx : a.T x ≠ 0) : ∃ s, x = φ s := by
@@ -43,13 +43,13 @@ theorem HaveIPropDecidableCondition.restrictImpl {S' : Type} [Fintype S'] (h : H
 
 theorem HaveIPropDecidableCondition.valueEqZero_414 [IsEmpty S] (h : HaveIPropDecidableCondition a μ φ) (F : Flat) (G : ℝ) : a.ex F G = 0 := by
   have : a.T = 0 := funext fun x => by rw [h x]; simp
-  simp [kroneckerMapTraceEnd.ex, this]
+  simp [WeightedLabelledTensor.ex, this]
 
-theorem addIdentity_55 (a : kroneckerMapTraceEnd) (c : ℝ) (x) : (a.up c).supportLeUniv x = a.supportLeUniv x + c :=
+theorem addIdentity_55 (a : WeightedLabelledTensor) (c : ℝ) (x) : (a.up c).totalWeight x = a.totalWeight x + c :=
   (add_assoc _ _ _).symm
 
 open Classical in
-def univImage_10 (a b : kroneckerMapTraceEnd) (φ : S → ∀ v, a.X v) (ψ : S → ∀ v, b.X v) : ZModPlaceHpRecData ℚ a.X b.X a.y b.y where
+def univImage_10 (a b : WeightedLabelledTensor) (φ : S → ∀ v, a.X v) (ψ : S → ∀ v, b.X v) : ZModPlaceHpRecData ℚ a.X b.X a.y b.y where
   Z := (univ.image a.y ∪ univ.image b.y : Finset EuclideanPlane)
   place z := z
   p v := ⟨a.y v, by simp⟩
@@ -79,9 +79,9 @@ theorem univImageIdentity (hk : ∀ v, LabCondition b ψ (a.y v) fun s => φ s v
     exact hx (xIdentity_129 hk fun z => prod_ne_zero_iff.1 hNeInProof z (mem_univ z))
 
 theorem HaveIPropDecidableCondition.evalDistinct (ha : HaveIPropDecidableCondition a μ φ) (hb : HaveIPropDecidableCondition b μ ψ) (hk : ∀ v, LabCondition b ψ (a.y v) fun s => φ s v)
-    (hw : ∀ s, a.supportLeUniv (φ s) ≤ b.supportLeUniv (ψ s)) : a.ZXCondition b := by
+    (hw : ∀ s, a.totalWeight (φ s) ≤ b.totalWeight (ψ s)) : a.ZXCondition b := by
   classical
-  refine kroneckerMapTraceEnd.MatrixTranslateIsSymmPhaseCases.evalDistinct ⟨univImage_10 a b φ ψ, fun x => ?_, fun x x' hx' hA => ?_⟩
+  refine WeightedLabelledTensor.MatrixTranslateIsSymmPhaseCases.evalDistinct ⟨univImage_10 a b φ ψ, fun x => ?_, fun x x' hx' hA => ?_⟩
   · simp only [hb _, mul_sum]
     rw [ha x, sum_comm]
     refine sum_congr rfl fun s _ => ?_
@@ -93,12 +93,12 @@ theorem HaveIPropDecidableCondition.evalDistinct (ha : HaveIPropDecidableConditi
     exact hw s
 
 theorem HaveIPropDecidableCondition.sumLeCard (ha : HaveIPropDecidableCondition a μ φ) (hb : HaveIPropDecidableCondition b μ ψ) (hk : ∀ v, LabCondition b ψ (a.y v) fun s => φ s v) {c : ℝ}
-    (hw : ∀ s, a.supportLeUniv (φ s) ≤ b.supportLeUniv (ψ s) + c) (F : Flat) {G : ℝ} (hG : 0 < G) :
+    (hw : ∀ s, a.totalWeight (φ s) ≤ b.totalWeight (ψ s) + c) (F : Flat) {G : ℝ} (hG : 0 < G) :
     a.ex F G ≤ Real.exp (c / G) * b.ex F G := by
-  rw [← kroneckerMapTraceEnd.expIdentity_8]
+  rw [← WeightedLabelledTensor.expIdentity_8]
   exact (ha.evalDistinct (hb.up c) hk fun s => (hw s).trans_eq (addIdentity_55 b c _).symm).sumLeCard F hG
 
-def recInProof_8 {S' : Type} (a b : kroneckerMapTraceEnd) (φ : S → ∀ v, a.X v) (ψ : S' → ∀ v, b.X v) (s : S × S') : ∀ v, (a.mul b).X v :=
+def recInProof_8 {S' : Type} (a b : WeightedLabelledTensor) (φ : S → ∀ v, a.X v) (ψ : S' → ∀ v, b.X v) (s : S × S') : ∀ v, (a.mul b).X v :=
   Sum.rec (φ s.1) (ψ s.2)
 
 theorem HaveIPropDecidableCondition.mul {S' : Type} [Fintype S'] {ν : S' → ℚ} {ψ : S' → ∀ v, b.X v} (ha : HaveIPropDecidableCondition a μ φ)
@@ -117,7 +117,7 @@ theorem HaveIPropDecidableCondition.mul {S' : Type} [Fintype S'] {ν : S' → �
     exacts [congrFun (not_not.1 fun h => h1 (ite_eq_right h)) v, congrFun (not_not.1 fun h => h2 (ite_eq_right h)) v]
 
 theorem mGt {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (M : Type) [Fintype M] (y : V → EuclideanPlane) :
-    HaveIPropDecidableCondition (kroneckerMapTraceEnd.mvPolynomialIdentity M y) (fun _ : M => 1) fun m _ => m := by
+    HaveIPropDecidableCondition (WeightedLabelledTensor.mvPolynomialIdentity M y) (fun _ : M => 1) fun m _ => m := by
   obtain ⟨v₀⟩ := ‹Nonempty V›
   refine sumEqSingleIteEqRight (fun _ _ h => congrFun h v₀) (fun _ => ite_eq_left fun _ _ => rfl) fun x hx => ?_
   refine ⟨x v₀, funext fun v => ?_⟩
@@ -127,24 +127,24 @@ theorem mGt {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (M : Type) [Fint
 variable {M Q : Type} [Fintype M] [Fintype Q] [DecidableEq Q]
 
 open Classical in
-def ext (a : kroneckerMapTraceEnd) (μ : S → ℚ) (φ : S → ∀ v, a.X v) (lab : S → M) (q : Q → EuclideanPlane) : kroneckerMapTraceEnd where
+def ext (a : WeightedLabelledTensor) (μ : S → ℚ) (φ : S → ∀ v, a.X v) (lab : S → M) (q : Q → EuclideanPlane) : WeightedLabelledTensor where
   V := a.V ⊕ Q
   X := Sum.rec a.X fun _ => M
-  hFinitePlaceIdentity := Sum.rec a.hFinitePlaceIdentity fun _ => inferInstance
+  fintypeX := Sum.rec a.fintypeX fun _ => inferInstance
   T x := ∑ s, haveI := Classical.propDecidable (x = Sum.rec (φ s) fun _ => lab s)
     if x = Sum.rec (φ s) (fun _ => lab s) then μ s else 0
   y := Sum.elim a.y q
   wt := Sum.rec a.wt fun _ _ => 0
-  finsuppStrictBound := a.finsuppStrictBound
+  weightOffset := a.weightOffset
 
-def lab_6 (a : kroneckerMapTraceEnd) (μ : S → ℚ) (φ : S → ∀ v, a.X v) (lab : S → M) (q : Q → EuclideanPlane) (s : S) :
+def lab_6 (a : WeightedLabelledTensor) (μ : S → ℚ) (φ : S → ∀ v, a.X v) (lab : S → M) (q : Q → EuclideanPlane) (s : S) :
     ∀ v, (ext a μ φ lab q).X v := Sum.rec (φ s) fun _ => lab s
 
 theorem lab_4 (lab : S → M) (q : Q → EuclideanPlane) : HaveIPropDecidableCondition (ext a μ φ lab q) μ (lab_6 a μ φ lab q) := fun _ => rfl
 
 theorem labIdentity_6 (lab : S → M) (q : Q → EuclideanPlane) (s : S) :
-    (ext a μ φ lab q).supportLeUniv (lab_6 a μ φ lab q s) = a.supportLeUniv (φ s) :=
-  congrArg (· + a.finsuppStrictBound) <| (Fintype.sum_sum_type _).trans <| (congrArg (_ + ·) sum_const_zero).trans (add_zero _)
+    (ext a μ φ lab q).totalWeight (lab_6 a μ φ lab q s) = a.totalWeight (φ s) :=
+  congrArg (· + a.weightOffset) <| (Fintype.sum_sum_type _).trans <| (congrArg (_ + ·) sum_const_zero).trans (add_zero _)
 
 theorem LabCondition.ext {p : EuclideanPlane} {N : Type} {l : S → N} (h : LabCondition a φ p l) (lab : S → M) (q : Q → EuclideanPlane) :
     LabCondition (ext a μ φ lab q) (lab_6 a μ φ lab q) p l :=
@@ -161,13 +161,13 @@ omit [Fintype S] in
 theorem LabCondition.mono {p : EuclideanPlane} {N N' : Type} {l : S → N} {l' : S → N'} (h : LabCondition a φ p l)
     (hl : ∀ s s', l s = l s' → l' s = l' s') : LabCondition a φ p l' := fun s s' hs => hl s s' (h s s' hs)
 
-def recGt_8 (a : kroneckerMapTraceEnd) (φ : S → ∀ v, a.X v) (v₀ : a.V) (c : a.X v₀ → M) (q : Q → EuclideanPlane) (s : S) :
+def recGt_8 (a : WeightedLabelledTensor) (φ : S → ∀ v, a.X v) (v₀ : a.V) (c : a.X v₀ → M) (q : Q → EuclideanPlane) (s : S) :
     ∀ v, (a.recGt v₀ c q).X v := Sum.rec (φ s) fun _ => c (φ s v₀)
 
 theorem HaveIPropDecidableCondition.recGt (h : HaveIPropDecidableCondition a μ φ) (v₀ : a.V) (c : a.X v₀ → M) (q : Q → EuclideanPlane) :
     HaveIPropDecidableCondition (a.recGt v₀ c q) μ (recGt_8 a φ v₀ c q) := fun x => by
   classical
-  simp only [kroneckerMapTraceEnd.recGt]
+  simp only [WeightedLabelledTensor.recGt]
   split_ifs with hx
   · refine (h _).trans <| sum_congr rfl fun s _ => if_congr ⟨fun h => funext ?_, fun h => ?_⟩ rfl rfl
     · rintro (v | p)
@@ -178,7 +178,7 @@ theorem HaveIPropDecidableCondition.recGt (h : HaveIPropDecidableCondition a μ 
 
 omit [Fintype S] in
 theorem inlIdentity_6 (v₀ : a.V) (c : a.X v₀ → M) (q : Q → EuclideanPlane) (s : S) :
-    (a.recGt v₀ c q).supportLeUniv (recGt_8 a φ v₀ c q s) = a.supportLeUniv (φ s) :=
-  congrArg (· + a.finsuppStrictBound) <| (Fintype.sum_sum_type _).trans <| (congrArg (_ + ·) sum_const_zero).trans (add_zero _)
+    (a.recGt v₀ c q).totalWeight (recGt_8 a φ v₀ c q s) = a.totalWeight (φ s) :=
+  congrArg (· + a.weightOffset) <| (Fintype.sum_sum_type _).trans <| (congrArg (_ + ·) sum_const_zero).trans (add_zero _)
 
 end ArithmeticProofFramework.FlatRealization.PropDecidableFlatTheory

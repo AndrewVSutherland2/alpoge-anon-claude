@@ -17,19 +17,19 @@ private lemma algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g' 
   obtain ⟨H, hH, hb, hz⟩ := hx
   exact ⟨H, hH, boundedDegree h hb, hz⟩
 
-private lemma mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private lemma mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)).trans (hG.2 b)
 
-private lemma powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j)
+private lemma powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j)
     (hb : b ≤ b') : G^[i] b ≤ G^[j] b' :=
   (Function.monotone_iterate_of_id_le (mulLePow_3 hG) hij b).trans (hG.1.iterate j hb)
 
-private lemma powBoundInProof_321 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : (b + 1) * (b + 2) ≤ G b := by
+private lemma powBoundInProof_321 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : (b + 1) * (b + 2) ≤ G b := by
   refine le_trans ?_ (hG.2 b)
   calc (b + 1) * (b + 2) ≤ (b + 2) ^ 2 := by nlinarith
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private lemma coeffInjective {G : ℕ → ℕ} (hG : ValuationCondition G) {a b d M : ℕ} (ha : a ≤ b * M) (hb : b ≤ M)
+private lemma coeffInjective {G : ℕ → ℕ} (hG : IsGrowthFunction G) {a b d M : ℕ} (ha : a ≤ b * M) (hb : b ≤ M)
     (hd : d ≤ M) : a + b + b + d + 2 ≤ G M := by
   have := powBoundInProof_321 hG M
   have : b * M ≤ M * M := Nat.mul_le_mul_right _ hb
@@ -151,7 +151,7 @@ private lemma logBound_52 {K F β : Type} [Field K] [Field F] [Finite β] (z : P
   · rw [hvalImpl]; exact mul_le_mul_of_nonneg_right hb (v.nonneg _)
   · rw [hvalImpl]; exact mul_le_mul_of_nonneg_right (hb' hna) (v.nonneg _)
 
-private lemma algOfSize_20 {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G) (ofSymmApply : DerivationSizedCondition G)
+private lemma algOfSize_20 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G) (ofSymmApply : DerivationSizedCondition G)
     {g : ℕ} {X : FieldCharZeroCharZeroContractionData} {τ γ μ : Type} [Fintype τ] [Fintype γ] [Fintype μ] {y : τ → X.K}
     {c : γ → X.K} {w : μ → X.K} (hX : SizedImpl g X y c w) {m : ℕ} (j : Fin m → γ)
     (hbasis : IsTranscendenceBasis ℚ (Sum.elim (c ∘ j) X.T)) {x₀ : X.K} (hx₀ : AlgOfSize g y x₀)

@@ -90,12 +90,12 @@ theorem distBound_172 (hlam : lam ≤ 1) (hT : ResidueFamilyEstimates.TendstoNhd
   have hErrBound : ∀ k : ℕ, 0 ≤ ResidueFamilyEstimates.oneInProof sc k := fun k => Real.rpow_nonneg hTn _
   have h23 : ResidueFamilyEstimates.oneInProof sc 2 ≤ ResidueFamilyEstimates.oneInProof sc 3 := Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   set hf : ℝ≥0 := 1 / 2 with hhf
-  have rEqZero : 0 < hf := by norm_num [hhf]
+  have argumentInProof_438 : 0 < hf := by norm_num [hhf]
   have hfr : (hf : ℝ) = 1 / 2 := by norm_num [hhf]
   have hExpBound_9 : ∀ {y y' : FamImpl w (ZMod q × ZMod q')} {e : ℝ}, CondSuccCondition (toExtLeMatrix 2 Prod.fst Prod.snd y) y' e →
       CondSuccCondition (toExtLeMatrix 1 Prod.fst Prod.snd (y.smul hf)) (y'.smul hf) ((hf : ℝ) * e) := by
     intro y y' e h W hW
-    have hs := smulIdentity_6 2 hf rEqZero Prod.fst Prod.snd y W hW
+    have hs := smulIdentity_6 2 hf argumentInProof_438 Prod.fst Prod.snd y W hW
     rw [show hf * 2 = 1 by norm_num [hhf]] at hs
     rw [hs]
     show dist (hf • _) (hf • y'.Y W) ≤ _

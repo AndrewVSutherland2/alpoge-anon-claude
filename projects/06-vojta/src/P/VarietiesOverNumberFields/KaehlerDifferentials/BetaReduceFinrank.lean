@@ -470,11 +470,11 @@ theorem betaReduceFinrank : PairLogFinrankCondition_2 := by
   obtain ⟨L, injectiveAlgebraMap_25⟩ := existsHcoefMvPolynomial d hNsmulMemIdentity
   constructor
   · have h1 := finrankBound_44 d hR0Impl injectiveAlgebraMap_25 y hH hy
-    have differentiableOnEqExp : Real.log R ≤ G g :=
+    have argumentInProof_397 : Real.log R ≤ G g :=
       (Real.log_le_self (Nat.cast_nonneg _)).trans (by exact_mod_cast factorialInProof_189)
     have hLogNonneg : 0 ≤ Real.log R := Real.log_natCast_nonneg R
     have h2 : (finrank ℚ k : ℝ) * Real.log R ≤ g * G g :=
-      mul_le_mul coeffInProof_54 differentiableOnEqExp hLogNonneg (Nat.cast_nonneg _)
+      mul_le_mul coeffInProof_54 argumentInProof_397 hLogNonneg (Nat.cast_nonneg _)
     linarith
   · have h1 := logHeightBound_55 d.θ V.M y hy
     have hs0 : 0 ≤ ∑ v : InfinitePlace k, Real.posLog (v (d.θ : k)) :=

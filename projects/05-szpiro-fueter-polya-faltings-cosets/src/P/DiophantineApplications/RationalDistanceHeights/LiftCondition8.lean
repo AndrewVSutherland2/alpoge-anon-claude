@@ -76,10 +76,10 @@ private theorem valuationEvalNonneg (τ : F ≃ₐ[ℚ] F) {M : ℕ} (p : Fin M 
 
 private theorem powBoundInProof_614 {G G' : ℕ → ℕ} (hG : Lift G G') (g : ℕ) :
     2 * (4 * g ^ 2 + 4 * g + 2) * (2 * g + 1) ≤ G' g := by
-  have h₁ : g + 1000 ≤ G^[2 + 1] g := hG.1.add_memInProof (hG.1.bLePow 2 g) (hG.1.powBoundInProof_7 g)
+  have h₁ : g + 1000 ≤ G^[2 + 1] g := hG.1.add_le_iterate_succ (hG.1.le_iterate 2 g) (hG.1.powBoundInProof_7 g)
   have h₂ : 4 ≤ G^[2 + 1] g := hG.1.up ((by norm_num : 4 ≤ 1000).trans (hG.1.powBoundInProof_7 g))
     (by norm_num)
-  refine hG.le (le_trans ?_ (hG.1.derivIdealSheafIterate_pow_le h₁ h₂)) (by norm_num)
+  refine hG.le (le_trans ?_ (hG.1.pow_le_iterate_succ h₁ h₂)) (by norm_num)
   ring_nf
   nlinarith [Nat.zero_le g, Nat.zero_le (g ^ 2), Nat.zero_le (g ^ 3), Nat.zero_le (g ^ 4)]
 
@@ -112,7 +112,7 @@ theorem liftCondition_134 : LiftCondition_157 := by
               (hC A))) (hC B))
       _ = 4 * g ^ 2 + 4 * g + 2 := by ring
   have hByIdentity_65 : ∀ y ∈ Y, ht y ≤ 2 * g + 1 := by
-    have differentiableOnEqExp : Real.log 2 < 1 := by linarith [Real.log_two_lt_d9]
+    have argumentInProof_397 : Real.log 2 < 1 := by linarith [Real.log_two_lt_d9]
     intro y hy
     rcases Finset.mem_union.1 hy with hy | hy
     · rcases Finset.mem_union.1 hy with hy | hy

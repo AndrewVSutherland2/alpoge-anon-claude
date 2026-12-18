@@ -143,8 +143,8 @@ private lemma tLeLog_3 {ε A δ t : ℝ} (hε : 0 < ε) (hδ : 0 < δ)
     by_contra hA
     have hA' := not_lt.1 hA
     nlinarith
-  have differentiableOnEqExp := Real.log_lt_log hε h
-  rw [Real.log_mul hA.ne' hexpImpl.ne', Real.log_exp] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_lt_log hε h
+  rw [Real.log_mul hA.ne' hexpImpl.ne', Real.log_exp] at argumentInProof_397
   rw [le_div_iff₀ hδ]
   linarith
 
@@ -207,14 +207,14 @@ private lemma xMembership_45 (hA : MatrixSymplecticGroupCondition) (hJImpl : Sym
   have hTendstoGtInl : Tendsto (fun k => ∏ c ∈ T, u k (Sum.inl c)) atTop
       (𝓝 (∏ c ∈ T, x (Sum.inl c))) :=
     tendsto_finsetProd T fun c _ => ((continuous_apply (Sum.inl c)).tendsto x).comp hMemClosureIffSeqLimit_2
-  have hValueEqZero_20 : 0 < ‖∏ c ∈ T, x (Sum.inl c)‖ := norm_pos_iff.2 (by simpa [hContinuousApplyApply] using hχ)
+  have argumentInProof_422 : 0 < ‖∏ c ∈ T, x (Sum.inl c)‖ := norm_pos_iff.2 (by simpa [hContinuousApplyApply] using hχ)
   set ε := ‖∏ c ∈ T, x (Sum.inl c)‖ / 2
   have logHeightLeFinrank : ∀ᶠ k in atTop, ε < ‖∏ c ∈ T, u k (Sum.inl c)‖ :=
-    ((continuous_norm.tendsto _).comp hTendstoGtInl).eventually (lt_mem_nhds (half_lt_self hValueEqZero_20))
+    ((continuous_norm.tendsto _).comp hTendstoGtInl).eventually (lt_mem_nhds (half_lt_self argumentInProof_422))
   set R := (Real.log ((B / δ) ^ T.card * C) - Real.log ε) / δ
   have htrImpl : ∀ k, ε < ‖∏ c ∈ T, u k (Sum.inl c)‖ → ∑ i, (τ' k i i).im ≤ R := by
     intro k hk
-    apply tLeLog_3 (half_pos hValueEqZero_20) hδ
+    apply tLeLog_3 (half_pos argumentInProof_422) hδ
     have hprodImpl : ∏ c ∈ T, u k (Sum.inl c) = (a k * h k) ^ T.card * (∏ c ∈ T, ζ k c) *
         eval (expInProof_4 M (τ' k)) (mvPolynomialInProof_24 (T.map (σ k).toEmbedding)) := by
       rw [hContinuousApplyApply, Finset.prod_map]

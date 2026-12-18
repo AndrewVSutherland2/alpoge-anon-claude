@@ -51,9 +51,9 @@ theorem primeOneLt : ValuationFinrankCondition_2 := by
     intro h
     rw [h, map_zero] at hvb
     exact hw0 hvb.symm
-  set submoduleZMod_2 : F := algebraMap E F f with hFMemIntermediateField
-  have hvf : v submoduleZMod_2 = 1 := by
-    have h : v (submoduleZMod_2 - 1) < 1 := lt_of_le_of_lt hf (pow_lt_one₀ zero_le hw1 (by omega))
+  set argumentInProof_439 : F := algebraMap E F f with hFMemIntermediateField
+  have hvf : v argumentInProof_439 = 1 := by
+    have h : v (argumentInProof_439 - 1) < 1 := lt_of_le_of_lt hf (pow_lt_one₀ zero_le hw1 (by omega))
     simpa using v.map_one_add_of_lt h
   have hValuationEqOne_3 : v z = 1 := by
     have h : v z ^ s.p = 1 ^ s.p := by rw [← map_pow, hzf, hvf, one_pow]
@@ -63,7 +63,7 @@ theorem primeOneLt : ValuationFinrankCondition_2 := by
     rw [measurableEquivPiFinSuccAbove, ← IsScalarTower.algebraMap_apply, map_inv₀]
   set y : F := (z - 1) / b with cardInProof_146
   set P : E[X] := (X + C e) ^ s.p - C (f * e ^ s.p) with lmulCharpoly_5
-  have hMvPolynomialIdentity_39 : P.map (algebraMap E F) = (X + C b⁻¹) ^ s.p - C (submoduleZMod_2 * b⁻¹ ^ s.p) := by
+  have hMvPolynomialIdentity_39 : P.map (algebraMap E F) = (X + C b⁻¹) ^ s.p - C (argumentInProof_439 * b⁻¹ ^ s.p) := by
     rw [lmulCharpoly_5, hFMemIntermediateField, Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_add, Polynomial.map_X, Polynomial.map_C,
       Polynomial.map_C, map_mul, map_pow, heF]
   have hyb : y + b⁻¹ = z * b⁻¹ := by
@@ -103,9 +103,9 @@ theorem primeOneLt : ValuationFinrankCondition_2 := by
     rw [hminImpl, ← coeff_map, hMvPolynomialIdentity_39, coeff_sub, coeff_X_add_C_pow, coeff_C]
     rcases Nat.eq_zero_or_pos i with rfl | hi
     · simp only [Nat.choose_zero_right, Nat.cast_one, mul_one, Nat.sub_zero, ↓reduceIte]
-      rw [show b⁻¹ ^ s.p - submoduleZMod_2 * b⁻¹ ^ s.p = b⁻¹ ^ s.p * (1 - submoduleZMod_2) by ring, map_mul, map_pow, map_inv₀, hvb,
+      rw [show b⁻¹ ^ s.p - argumentInProof_439 * b⁻¹ ^ s.p = b⁻¹ ^ s.p * (1 - argumentInProof_439) by ring, map_mul, map_pow, map_inv₀, hvb,
         v.map_sub_swap]
-      calc w⁻¹ ^ s.p * v (submoduleZMod_2 - 1) ≤ w⁻¹ ^ s.p * w ^ s.p := mul_le_mul_of_nonneg_left hf zero_le
+      calc w⁻¹ ^ s.p * v (argumentInProof_439 - 1) ≤ w⁻¹ ^ s.p * w ^ s.p := mul_le_mul_of_nonneg_left hf zero_le
         _ = 1 := by rw [← mul_pow, inv_mul_cancel₀ hw0, one_pow]
     · rw [if_neg hi.ne', sub_zero, map_mul, map_pow, map_inv₀, hvb,
         ← map_natCast (algebraMap AlgebraicClosureCarrier F) (s.p.choose i), hvImpl]

@@ -53,14 +53,14 @@ private theorem arithmeticActionIdentity_83 {q r e : ℕ} (x : Fin e → M.W) (j
   rw [comapEqValuation, ite_eq_right fun e => hi (Fin.ext (e.trans h.symm)), zero_smul]
 
 private theorem addMembership_25 (hg : g.det ≠ 0) (𝔟 : SaturatedFamily M) {q : ℕ} (hq : 0 < q) {R : ℕ}
-    {x : Fin (2 * (q * R) + 1) → M.W} (hx : x ∈ (GradedFamily.pull q (𝔟.supportMemIdeal g) _).1)
+    {x : Fin (2 * (q * R) + 1) → M.W} (hx : x ∈ (GradedFamily.pull q (𝔟.truncComap g) _).1)
     (f : Fin (2 * R + 1) → Fin (2 * (q * R) + 1)) (hf : ∀ i, (f i : ℕ) = q * i) :
-    (fun i => x (f i)) ∈ (𝔟.supportMemIdeal g (2 * R + 1)).1 := by
+    (fun i => x (f i)) ∈ (𝔟.truncComap g (2 * R + 1)).1 := by
   have le : 2 * R + 1 ≤ (2 * (q * R) + 1 + q - 1 - 0) / q := by
     rw [Nat.le_div_iff_mul_le hq]
     exact le_of_eq (by simp only [add_mul, Nat.sub_zero, Nat.add_right_comm _ 1 q, Nat.add_sub_cancel]; ring)
   rw [← 𝔟.truncIdentity hg le]
-  refine ⟨_, iInf_le (fun r : Fin q => (𝔟.supportMemIdeal g _).comap (comapEqValuation K q r (2 * (q * R) + 1))) ⟨0, hq⟩ hx, ?_⟩
+  refine ⟨_, iInf_le (fun r : Fin q => (𝔟.truncComap g _).comap (comapEqValuation K q r (2 * (q * R) + 1))) ⟨0, hq⟩ hx, ?_⟩
   rw [arithmeticActionEqCastLE le]
   exact funext fun i => arithmeticActionIdentity_83 x _ _ (hf i)
 

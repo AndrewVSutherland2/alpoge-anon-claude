@@ -57,7 +57,7 @@ theorem isIntegralIsAlgebraic : AvoidsCentersCondition_4 := by
   have hupImpl : up x = c := AdjoinSimple.algebraMap_gen F c
   obtain ⟨M, hM0Impl, hMle, hIsIntegralEqBy_11⟩ := NumberField.exists_nat_le_mulHeight₁ x
   have hMPos : (0 : ℝ) < M := by exact_mod_cast Nat.pos_of_ne_zero hM0Impl
-  have differentiableOnEqExp : Real.log M ≤ Height.logHeight₁ x := Real.log_le_log hMPos hMle
+  have argumentInProof_397 : Real.log M ≤ Height.logHeight₁ x := Real.log_le_log hMPos hMle
   have nonnegativeLeMax := hP.part.2 F⟮c⟯ (Fin 1) ![x] 0
   have hfunImpl : (fun i => up (![x] i)) = ![c] := by
     funext i
@@ -70,7 +70,7 @@ theorem isIntegralIsAlgebraic : AvoidsCentersCondition_4 := by
   · have hle : (finrank ℚ F⟮c⟯ : ℝ) ≤ p.natDegree * finrank ℚ F := by
       rw [htower, mul_comm]
       exact_mod_cast Nat.mul_le_mul_right _ hdegImpl
-    calc Real.log M ≤ Height.logHeight₁ x := differentiableOnEqExp
+    calc Real.log M ≤ Height.logHeight₁ x := argumentInProof_397
       _ ≤ finrank ℚ F⟮c⟯ * ht ![c] := by simpa using nonnegativeLeMax
       _ ≤ p.natDegree * finrank ℚ F * ht ![c] := mul_le_mul_of_nonneg_right hle h0
   · intro v hvImpl

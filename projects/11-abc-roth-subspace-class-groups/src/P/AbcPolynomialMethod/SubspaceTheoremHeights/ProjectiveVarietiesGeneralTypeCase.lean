@@ -14,10 +14,10 @@ structure EvenAevalIdentityValuationData (K : Type) [Field K] [NumberField K] (n
   fin : FinitePlace K → Matrix (Fin n) (Fin n) K
 
 def EvenAevalIdentityValuationData.infMatrix {R : ℕ} (L : Fin R → Fin n → K) (T : Finset (FinitePlace K))
-    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (submoduleZMod_2 : FinitePlace K → Fin n → Fin R) : EvenAevalIdentityValuationData K n where
+    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (argumentInProof_439 : FinitePlace K → Fin n → Fin R) : EvenAevalIdentityValuationData K n where
   T := T
   inf w := Matrix.of fun i j => L (infinitePlaceInProof_42 w i) j
-  fin v := Matrix.of fun i j => L (submoduleZMod_2 v i) j
+  fin v := Matrix.of fun i j => L (argumentInProof_439 v i) j
 
 def IsIntegralHouseCondition {R : ℕ} (L : Fin R → Fin n → K) (h₁ : ℝ) : Prop :=
   ∀ r j, IsIntegral ℤ (L r j) ∧ house (L r j) ≤ Real.exp h₁

@@ -12,7 +12,7 @@ open PureShimura.MonodromyFramework (MatrixIsOpenConvexIsConnectedData)
 
 def BaseCondition_4 (P : ∀ (D : Dt) (κ : Type) [Fintype κ], (MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) → Finset (Finset κ) → ℕ → Prop) : Prop :=
   ∀ (D : Dt) (κ : Type) [Fintype κ] θ 𝒯 k, D.Base 3 θ 𝒯 → (∀ i, D.subringInProof_4 3 k fun y => θ y i) → P D κ θ 𝒯 k
-def MatrixSubmoduleCondition_2 : Prop := ∀ (D : Dt) (a : D.IsCompactIndLinearIndependentYData), ∃ C : ℝ, ∀ y ∈ D.X, ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → arithmeticAction γ y ∈ a.set →
+def MatrixSubmoduleCondition_2 : Prop := ∀ (D : Dt) (a : D.IsCompactIndLinearIndependentYData), ∃ C : ℝ, ∀ y ∈ D.X, ∀ γ, IsAut D.L D.y₀ γ → arithmeticAction γ y ∈ a.set →
   ‖arithmeticAction γ y‖ ≤ C * (1 + ‖y‖)
 def SubringSubCondition_3 : Prop := ∀ (D : Dt) (M : ℕ) (ι : Type) [Fintype ι] (k : ι → ℕ) (f : ι → MatrixMvPolynomialCondition D.n ℝ → ℂ) (a : D.IsCompactIndLinearIndependentYData), 0 < M →
   (∀ i, D.subringInProof_4 M (k i) (f i)) → (∀ y ∈ D.X, ∃ i, f i y ≠ 0) → ∃ C : ℝ, ∀ y ∈ a.set, Real.exp (-(C * (1 + ‖y‖))) ≤ ∑ i, ‖f i y‖

@@ -153,7 +153,7 @@ theorem smul (hx : StepIciData U x z) {t : I → ℝ≥0} {τ : ℝ≥0} (ht : T
     exact hx.comp (mulGt_9 τ) (by fun_prop)
   refine h1.evalBoundInProof_4 ?_
   have e : ∀ i, dist (τ • x i) (t i • x i) = |(τ : ℝ) - t i| * radius (x i) :=
-    fun i => RadialMetricAction.dist_smul_smul_eq_abs_sub _ _ _
+    fun i => RadialMetricAction.dist_smul_smul_eq_abs_sub_mul _ _ _
   simp only [e]
   simpa using
     ((tendsto_const_nhds (x := (τ : ℝ))).sub (NNReal.tendsto_coe.2 ht)).abs.mul hx.tendstoGtLam

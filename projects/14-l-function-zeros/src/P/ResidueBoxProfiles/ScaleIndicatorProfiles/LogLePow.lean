@@ -19,7 +19,7 @@ theorem logBound_294 {T : ℝ} (hT : (10 : ℝ) ^ 5000 ≤ T) : (5000 : ℝ) ≤
     push_cast; exact mul_le_mul_of_nonneg_left h10Impl (by norm_num)
   linarith
 
-theorem powBoundInProof_127 {T : ℝ} (hT : 0 < T) (differentiableOnEqExp : 0 ≤ Real.log T) {a n N : ℕ}
+theorem powBoundInProof_127 {T : ℝ} (hT : 0 < T) (argumentInProof_397 : 0 ≤ Real.log T) {a n N : ℕ}
     (h : ((2 * a : ℕ) : ℝ) * Real.log T ≤ n) (hN : n ≤ N) : T ^ a ≤ (2 : ℝ) ^ N := by
   have hl2Impl : (1 / 2 : ℝ) ≤ Real.log 2 := by have := Real.log_two_gt_d9; linarith
   have e1 : T ^ a = Real.exp (a * Real.log T) := by
@@ -125,7 +125,7 @@ theorem expBound_107 {h T τ η : ℝ} {k₀ : ℤ} (hh : 0 < h) (hτ : T * h⁻
     _ = T * h⁻¹ := mul_comm _ _
     _ ≤ τ := hτ
 
-theorem logBound_282 {U Θ T t : ℝ} (hU : U ≤ t / 2) (htT : t ^ 2 ≤ T) (ht : 400 ≤ t) (differentiableOnEqExp : Real.log T ≤ t)
+theorem logBound_282 {U Θ T t : ℝ} (hU : U ≤ t / 2) (htT : t ^ 2 ≤ T) (ht : 400 ≤ t) (argumentInProof_397 : Real.log T ≤ t)
     (hΘ : 0 ≤ Θ) : U - 3 * Θ ^ 2 + 30 * Real.log T ≤ T / 4 := by
   nlinarith
 
@@ -175,7 +175,7 @@ theorem logBoundLePow {a b U Θ : ℝ} (ha : a ≤ 3 * Θ) (hb : b ≤ 3 * Θ) (
     (h8Impl : 10 ^ 6 * Θ ^ 2 ≤ Θ ^ 8) (h2 : 100 * Θ ≤ Θ ^ 2) : a + b ≤ U - 3 * Θ ^ 2 := by
   nlinarith
 
-theorem logLeT_5 {U Θ T t : ℝ} (hU : U ≤ t / 2) (differentiableOnEqExp : Real.log T ≤ Θ) (ht : 60 * Θ ≤ t) (hΘ : 0 ≤ Θ) :
+theorem logLeT_5 {U Θ T t : ℝ} (hU : U ≤ t / 2) (argumentInProof_397 : Real.log T ≤ Θ) (ht : 60 * Θ ≤ t) (hΘ : 0 ≤ Θ) :
     U - 3 * Θ ^ 2 + 30 * Real.log T ≤ t := by
   nlinarith
 
@@ -202,7 +202,7 @@ theorem finrankBound_10 {W E : ℕ} {Θ : ℝ} (hW : (W : ℝ) ≤ Θ ^ 2) (hE :
     nlinarith
 
 theorem sqrtBound_4 {θ s T Θ : ℝ} (hValuePos_26 : 0 ≤ θ) (hθ : θ ≤ 1) (hs1 : 1 ≤ s) (hs : s ≤ Θ ^ 4) (hT : 1 ≤ T)
-    (differentiableOnEqExp : Real.log T ≤ Θ) (hΘ : 100 ≤ Θ) :
+    (argumentInProof_397 : Real.log T ≤ Θ) (hΘ : 100 ≤ Θ) :
     (Θ ^ 2) ^ 6 + 20 * (θ + 1) * s * (1 + Real.log (s / T⁻¹)) + 3 ≤ Θ ^ 13 := by
   have logInProof_155 : Real.log (s / T⁻¹) ≤ s - 1 + Θ := by
     rw [div_inv_eq_mul, Real.log_mul (by linarith) (by linarith : (0 : ℝ) < T).ne']
@@ -215,7 +215,7 @@ theorem sqrtBound_4 {θ s T Θ : ℝ} (hValuePos_26 : 0 ≤ θ) (hθ : θ ≤ 1)
     have := Real.log_nonneg (show (1 : ℝ) ≤ s / T⁻¹ by
       rw [div_inv_eq_mul]; exact one_le_mul_of_one_le_of_one_le hs1 hT)
     linarith
-  have memComplSingletonIff : 20 * (θ + 1) * s * (1 + Real.log (s / T⁻¹)) ≤ 40 * Θ ^ 4 * (2 * Θ ^ 4) := by
+  have argumentInProof_436 : 20 * (θ + 1) * s * (1 + Real.log (s / T⁻¹)) ≤ 40 * Θ ^ 4 * (2 * Θ ^ 4) := by
     have e1 : 20 * (θ + 1) * s ≤ 40 * Θ ^ 4 := by nlinarith
     exact mul_le_mul e1 hb hb0Impl (by positivity)
   have h8Impl : Θ ^ 8 ≤ Θ ^ 12 := pow_le_pow_right₀ hOneStrictBound_2 (by norm_num)
@@ -227,9 +227,9 @@ theorem sqrtBound_4 {θ s T Θ : ℝ} (hValuePos_26 : 0 ≤ θ) (hθ : θ ≤ 1)
   nlinarith
 
 theorem logLePow_52 {θ s T Θ : ℝ} (hValuePos_26 : 0 ≤ θ) (hθ : θ ≤ 1) (hs1 : 1 ≤ s) (hs : s ≤ Θ ^ 4) (hT : 1 ≤ T)
-    (differentiableOnEqExp : Real.log T ≤ Θ) (hΘ : 100 ≤ Θ) :
+    (argumentInProof_397 : Real.log T ≤ Θ) (hΘ : 100 ≤ Θ) :
     (Θ ^ 2) ^ 6 + 20 * θ * s * (1 + Real.log (s / T⁻¹)) + 1 ≤ Θ ^ 13 := by
-  have hr := sqrtBound_4 hValuePos_26 hθ hs1 hs hT differentiableOnEqExp hΘ
+  have hr := sqrtBound_4 hValuePos_26 hθ hs1 hs hT argumentInProof_397 hΘ
   have hb0Impl : 0 ≤ 1 + Real.log (s / T⁻¹) := by
     have := Real.log_nonneg (show (1 : ℝ) ≤ s / T⁻¹ by
       rw [div_inv_eq_mul]; exact one_le_mul_of_one_le_of_one_le hs1 hT)
@@ -272,9 +272,9 @@ theorem cLePow_3 {C Θ : ℝ} (hΘ : 2 ≤ Θ) : C ≤ Θ ^ ⌈C⌉₊ := by
   linarith
 
 theorem logLePow_56 {R o θ s T Θ : ℝ} (hR : R ≤ (Θ ^ 2) ^ 6) (ho : o ≤ Θ ^ 2 + 1) (hValuePos_26 : 0 ≤ θ) (hθ : θ ≤ 1)
-    (hs1 : 1 ≤ s) (hs : s ≤ Θ ^ 4) (hT : 1 ≤ T) (differentiableOnEqExp : Real.log T ≤ Θ) (hΘ : 100 ≤ Θ) (hPowLeT_6 : Θ ^ 28 ≤ T) :
+    (hs1 : 1 ≤ s) (hs : s ≤ Θ ^ 4) (hT : 1 ≤ T) (argumentInProof_397 : Real.log T ≤ Θ) (hΘ : 100 ≤ Θ) (hPowLeT_6 : Θ ^ 28 ≤ T) :
     R + 20 * θ * s * (1 + Real.log (s / T⁻¹)) + 1 + (o + (2 * θ + 3) * T⁻¹) ≤ T ^ (1 / 2 : ℝ) := by
-  have hr := sqrtBound_4 hValuePos_26 hθ hs1 hs hT differentiableOnEqExp hΘ
+  have hr := sqrtBound_4 hValuePos_26 hθ hs1 hs hT argumentInProof_397 hΘ
   have hb0Impl : 0 ≤ 1 + Real.log (s / T⁻¹) := by
     have := Real.log_nonneg (show (1 : ℝ) ≤ s / T⁻¹ by
       rw [div_inv_eq_mul]; exact one_le_mul_of_one_le_of_one_le hs1 hT)

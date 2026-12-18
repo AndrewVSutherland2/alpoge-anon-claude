@@ -25,7 +25,7 @@ theorem SubmoduleMvPolynomialCondition.fderivEqMul (h : SubmoduleMvPolynomialCon
     mul_one, add_sub_cancel_right]
   refine w.map_sum_lt (w.ne_zero_iff.2 (mul_ne_zero e0 (bNeZero (h 0)))) fun i _ => ?_
   rw [mul_comm ε (eval z g), pow_succ]
-  refine (mulLeMax le_rfl (mulLeMax (derivIdealSheafIterate_pow_le (hu.trans (mulBoundInProof_55 e1 s)) i) hu)).trans_lt ?_
+  refine (mulLeMax le_rfl (mulLeMax (valuation_pow_le_valuation_pow (hu.trans (mulBoundInProof_55 e1 s)) i) hu)).trans_lt ?_
   convert (valuationLtOne_16 e0).2 (h i) using 2
   ring
 
@@ -37,7 +37,7 @@ theorem SubmoduleMvPolynomialCondition.shift (h : SubmoduleMvPolynomialCondition
     Finset.sum_mul]
   refine w.map_sum_lt (w.ne_zero_iff.2 (bNeZero (h 0))) fun j _ => ?_
   rw [hasseDeriv_coeff, mul_assoc, mul_assoc]
-  refine ((mulBoundInProof_55 (oneBound_30 _ _) _).trans (mulLeMax le_rfl (mulLeMax (derivIdealSheafIterate_pow_le hu j) le_rfl))).trans_lt ?_
+  refine ((mulBoundInProof_55 (oneBound_30 _ _) _).trans (mulLeMax le_rfl (mulLeMax (valuation_pow_le_valuation_pow hu j) le_rfl))).trans_lt ?_
   rw [← pow_add]
   exact h (j + i)
 
@@ -75,7 +75,7 @@ theorem NestShrinkNestData.evalLtTaylor {s : L → L} (hn : NestShrinkNestData w
     have h8Impl := h3.trans (mulBoundInProof_55 (oneBound_30 _ _) _)
     rw [hm, Nat.cast_mul, mul_comm _ (m : L), mul_assoc] at h3
     rw [pow_succ]
-    refine (mulLeMax le_rfl (mulLeMax (derivIdealSheafIterate_pow_le h8Impl i) (h3.trans (mulBoundInProof_55 (oneBound_30 _ _) _)))).trans ?_
+    refine (mulLeMax le_rfl (mulLeMax (valuation_pow_le_valuation_pow h8Impl i) (h3.trans (mulBoundInProof_55 (oneBound_30 _ _) _)))).trans ?_
     convert h7.le using 2
     push_cast; ring
   refine ⟨?_, h6Impl⟩

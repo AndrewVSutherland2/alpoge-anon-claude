@@ -81,7 +81,7 @@ theorem existsLabValuationSubring (L : Type) [Field L] [NumberField L] [IsGalois
         ((w.surjectiveIffValuation p).isUnitIffEval ((g.β * sc.T).toNNReal • x Finset.univ)) ≤ Fintype.card σ * (g.β / sc.T) := by
   refine ⟨Exists.choose hS, ?_⟩
   set c := Exists.choose hS
-  intro w sc g hR lab p hP π hπ _ _ _ σ _ _ hσ S hi hSb hf s hs hLogBound_2 qYImpl _ _ hPowBound_79 hLogLeU hAevalEqMapSub differentiableOnEqExp U Yv hUY
+  intro w sc g hR lab p hP π hπ _ _ _ σ _ _ hσ S hi hSb hf s hs hLogBound_2 qYImpl _ _ hPowBound_79 hLogLeU hAevalEqMapSub argumentInProof_397 U Yv hUY
     V hVl hVr hE x hx
   have hβ := g.hValuePos
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
@@ -180,7 +180,7 @@ theorem existsLabValuationSubring (L : Type) [Field L] [NumberField L] [IsGalois
         refine Finset.prod_congr rfl fun j _ => ?_
         rw [Fintype.card_prod, Nat.cast_mul, toIntegerInProof, toIntegerInProof, Real.exp_add]
       rw [Fintype.card_pi, Nat.cast_prod, heq]
-      refine Real.exp_le_exp.2 (le_trans ?_ differentiableOnEqExp)
+      refine Real.exp_le_exp.2 (le_trans ?_ argumentInProof_397)
       refine ((Finset.sum_subtype (Finset.univ.erase α) (p := fun β => β ≠ α) (fun β => by simp)
         (fun β => (Fintype.card w.D : ℝ) * Real.log (hLogBound_2 β) +
           (Fintype.card w.D : ℝ) * Real.log (qYImpl β))).symm.le).trans ?_
@@ -263,7 +263,7 @@ theorem existsLabValuationSubring (L : Type) [Field L] [NumberField L] [IsGalois
       rw [hV1]; exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.zModBound_4 w lab hHouse_4 π (hAevalEqMapSub α)
     have hu0 : p.1.ι (lab • (0 : 𝓞 L)) = 0 := by rw [_root_.smul_zero, map_zero]
     have hu1 : p.1.ι (lab • (lab⁻¹ • (-π))) = 0 := by rw [_root_.smul_inv_smul, map_neg, hπ, neg_zero]
-    have hAlgebraMapNeZero : Real.log (1 + NumberField.house ((0 : 𝓞 L) : L)) ≤ sc.T := by
+    have argumentInProof_405 : Real.log (1 + NumberField.house ((0 : 𝓞 L) : L)) ≤ sc.T := by
       have h0 : (0 : ℝ) ≤ sc.T := by linarith
       simpa [MeasurableZeroPropDecidableTheory.numberFieldEqZero_2] using h0
     have hl1Impl : Real.log (1 + NumberField.house ((lab⁻¹ • (-π) : 𝓞 L) : L)) ≤ sc.T := by
@@ -332,7 +332,7 @@ theorem existsLabValuationSubring (L : Type) [Field L] [NumberField L] [IsGalois
       simp only [divisorsImage, MeasurableZeroPropDecidableTheory.houseEq] at hd
       exact (hdiff m μ hd).1
     exact (Exists.choose_spec hS) w sc g hR _ Unit _ _ (hLogBound_2 α) _ divisorsImage p hP lo hi' hlo hLoLeHi_2 hhi infinitePlaceInProof_41 sizesInProof_7 0 (lab⁻¹ • (-π)) hu0 hu1
-      hAlgebraMapNeZero hl1Impl (V A (.inl α)) (V (insert α A) (.inl α)) hLocEqBy_4 hLocEqBy hp0 hp1 (x A) (x (insert α A)) hx0 hx1
+      argumentInProof_405 hl1Impl (V A (.inl α)) (V (insert α A) (.inl α)) hLocEqBy_4 hLocEqBy hp0 hp1 (x A) (x (insert α A)) hx0 hx1
   have chain : ∀ B : Finset σ, dist ((w.surjectiveIffValuation p).isUnitIffEval ((g.β * sc.T).toNNReal • x ∅))
       ((w.surjectiveIffValuation p).isUnitIffEval ((g.β * sc.T).toNNReal • x B)) ≤ B.card * (g.β / sc.T) := by
     intro B

@@ -13,7 +13,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-namespace mvPowerSeries_6
+namespace MaskGadgets
 
 @[reducible] def ackMembership {a : ℕ} (i : ℕ) (φ : (Fin a → F) → SignType × ℤ) : Val :=
   { a := a, matrixInProof_55 := Unit, var := fun _ => i, φ := fun _ => φ }
@@ -46,14 +46,14 @@ lemma submoduleLePow_15 {x w D s : ℕ} {A : Fin (x + 1) → Fin 4 → (Fin w �
   refine key.trans_eq ?_
   congr 1; ring
 
-theorem subalgebraEmbedding [V : Val] {E intermediateFieldInProof_6 Y Bl subalgebraInProof_5 : Type} [Fintype E] [Fintype Bl] [Fintype intermediateFieldInProof_6] [Fintype subalgebraInProof_5]
-    {S : MaskedFourVertexModel (subalgebraInProof_5 → F) E intermediateFieldInProof_6 Y} {x w N i D a σ Z s s' : ℕ} {p : AddMonoidAlgebraData} {φ : (Fin a → F) → SignType × ℤ}
+theorem subalgebraEmbedding [V : Val] {E argumentInProof_435 Y Bl subalgebraInProof_5 : Type} [Fintype E] [Fintype Bl] [Fintype argumentInProof_435] [Fintype subalgebraInProof_5]
+    {S : MaskedFourVertexModel (subalgebraInProof_5 → F) E argumentInProof_435 Y} {x w N i D a σ Z s s' : ℕ} {p : AddMonoidAlgebraData} {φ : (Fin a → F) → SignType × ℤ}
     (hφ : V.SrcCompatAevalIffTgtData i φ) (hD : ∀ y, |(φ y).2| ≤ D) (hS : ∀ V i, V.SrcCompatAevalIffTgtData i φ → S.IntermediateFieldValMaskMaskData V i)
-    (Q : addMonoidAlgebra → intermediateFieldInProof_6 → ℕ → Prop) (e : Bl × Y → addSubgroupInProof x w) (hw : 0 < w) (hq : card Bl * card subalgebraInProof_5 + N ≤ w)
+    (Q : addMonoidAlgebra → argumentInProof_435 → ℕ → Prop) (e : Bl × Y → addSubgroupInProof x w) (hw : 0 < w) (hq : card Bl * card subalgebraInProof_5 + N ≤ w)
     (hm : ∀ cd : Bl → subalgebraInProof_5 → F, wt (S.maskSubmodule cd (some false)) + wt (S.maskSubmodule cd (some true)) ≤ x * w)
-    (hN : ∀ cd : Bl → subalgebraInProof_5 → F, S.IsAlgebraicSubringCondition (Q none) cd → wt (S.maskSubmodule cd none) ≤ N)
+    (hN : ∀ cd : Bl → subalgebraInProof_5 → F, S.SatisfiesFlagWeights (Q none) cd → wt (S.maskSubmodule cd none) ≤ N)
     (h1 : card Bl + 1 ≤ Z) (h2 : w ≤ Z) (h3 : card (Bl × E) + (x + 1) * w ≤ Z) (h4 : card (Bl × E) + N ≤ Z)
-    (hσ : Z ≤ 2 ^ σ) (hs : 10 ^ 6 * (card intermediateFieldInProof_6 + 1) * Z * (σ + 2) ^ 3 ≤ s) (hs' : s ≤ s')
+    (hσ : Z ≤ 2 ^ σ) (hs : 10 ^ 6 * (card argumentInProof_435 + 1) * Z * (σ + 2) ^ 3 ≤ s) (hs' : s ≤ s')
     (hp : x + w + 4 * ((x + 1) * w) + 8 * s ≤ p.m)
     (triImpl : ∀ X : Fin 4 × addSubgroupInProof x w → F, (∀ t, idealEqLog D (S.matrixNeNatAbs i (Q t) fun b v r => X (v, e (b, r))) ≤ 2 ^ p.m) →
       ConstVarSaturationData D i p ((∀ j, X (0, j) = X (2, j)) ∧ ∀ j, X (1, j) = X (3, j))
@@ -73,8 +73,8 @@ theorem subalgebraEmbedding [V : Val] {E intermediateFieldInProof_6 Y Bl subalge
     refine submoduleInProof_27 (V₀ := ackMembership i φ) (@submoduleGtElim_2 (ackMembership i φ) _ _ _ _ h fun _ => 0) ?_
     simp only [Fintype.card_prod] at h3 ⊢
     have hP : 1 ≤ (σ + 2) ^ 3 := Nat.one_le_pow _ _ (by omega)
-    have a1 : 10 ^ 6 * (card intermediateFieldInProof_6 + 1) * Z * 1 ≤ 10 ^ 6 * (card intermediateFieldInProof_6 + 1) * Z * (σ + 2) ^ 3 := Nat.mul_le_mul_left _ hP
-    have a2 : (card intermediateFieldInProof_6 + 2) * (card Bl + 1) ≤ (card intermediateFieldInProof_6 + 2) * Z := Nat.mul_le_mul_left _ h1
+    have a1 : 10 ^ 6 * (card argumentInProof_435 + 1) * Z * 1 ≤ 10 ^ 6 * (card argumentInProof_435 + 1) * Z * (σ + 2) ^ 3 := Nat.mul_le_mul_left _ hP
+    have a2 : (card argumentInProof_435 + 2) * (card Bl + 1) ≤ (card argumentInProof_435 + 2) * Z := Nat.mul_le_mul_left _ h1
     have a3 : card Bl * card subalgebraInProof_5 ≤ Z := le_trans (le_trans (Nat.le_add_right _ _) hq) h2
     nlinarith
   refine ⟨fun c v => S.ring i (Q none) q e c v, fun b X => S.matrixNeNatAbs i (Q (some b)) fun fromBlocksIdentity v r => X (v, e (fromBlocksIdentity, r)),
@@ -193,7 +193,7 @@ theorem specHC {x C C' β n b J K : ℕ} {B : FamElimInrDepNilData (Fin 4 → Fi
   case hN =>
     intro cd halImpl
     have hA : CharZeroCondition_4 κ none fun b => Function.invFun enc (cd b) :=
-      (elimInrIff_2 κ none _).1 fun k => by simpa [MaskedFourVertexModel.IsAlgebraicSubringCondition, MaskedFourVertexModel.encodeBound_2, hfl] using halImpl k
+      (elimInrIff_2 κ none _).1 fun k => by simpa [MaskedFourVertexModel.SatisfiesFlagWeights, MaskedFourVertexModel.encodeBound_2, hfl] using halImpl k
     rw [MaskedFourVertexModel.maskSubmoduleEqMask]
     calc _ ≤ ∑ b, if (Function.invFun enc (cd b)).isRight then 4 * n else 0 := Finset.sum_le_sum fun b _ => hnone _
       _ = 4 * n * #{b | (Function.invFun enc (cd b)).isRight} := by
@@ -204,13 +204,13 @@ theorem specHC {x C C' β n b J K : ℕ} {B : FamElimInrDepNilData (Fin 4 → Fi
     intro X hX
     have hW : ∀ t, (S.encodeBound_2 enc (Function.invFun enc)).matrixNeNatAbs i (ElimCondCondition κ t) (fun b v r => X (v, e (b, r))) =
         B.matrixNeNatAbs ((C + β) * n) (C' * n) i κ (fun y => y 0 = y 2 ∧ y 1 = y 3)
-          (fun b v => existsNumberFieldFinrank n fun r => X (v, e (b, r))) t := by
+          (fun b v => binaryWordEquivFin n fun r => X (v, e (b, r))) t := by
       intro t
       rw [S.encodeBoundIdentity hde]
       unfold MaskedFourVertexModel.matrixNeNatAbs FamElimInrDepNilData.matrixNeNatAbs
       refine Finset.sum_congr rfl fun st _ => ?_
-      have halImpl : S.IsAlgebraicSubringCondition (ElimCondCondition κ t) st ↔ CharZeroCondition_4 κ t st := by
-        rw [← elimInrIff_2]; simp only [MaskedFourVertexModel.IsAlgebraicSubringCondition, hfl]
+      have halImpl : S.SatisfiesFlagWeights (ElimCondCondition κ t) st ↔ CharZeroCondition_4 κ t st := by
+        rw [← elimInrIff_2]; simp only [MaskedFourVertexModel.SatisfiesFlagWeights, hfl]
       simp only [halImpl]
       congr 1
       exact Finset.prod_congr rfl fun b _ => htermImpl _ _ _
@@ -220,15 +220,15 @@ theorem specHC {x C C' β n b J K : ℕ} {B : FamElimInrDepNilData (Fin 4 → Fi
       (by simp only [valInProof_7, Fintype.card_fin]; rw [show C * n * κ = C * (n * κ) by ring]; exact hSumMemPowerset.1)
       (by simpa [valInProof_7] using hxm)
       (by simp only [valInProof_7, Fintype.card_fin]; rw [show C' * n * κ = C' * (n * κ) by ring]; exact hSumMemPowerset.2)
-      (fun b v => existsNumberFieldFinrank n fun r => X (v, e (b, r))) hX
+      (fun b v => binaryWordEquivFin n fun r => X (v, e (b, r))) hX
     convert h using 1
-    simp only [(existsNumberFieldFinrank n).apply_eq_iff_eq, funext_iff]
+    simp only [(binaryWordEquivFin n).apply_eq_iff_eq, funext_iff]
     constructor
     · rintro ⟨hAddSubgroupBound, h13⟩ b
       exact ⟨fun r => hAddSubgroupBound _, fun r => h13 _⟩
     · intro h
       exact ⟨e.surjective.forall.2 fun colIdentity => (h colIdentity.1).1 colIdentity.2, e.surjective.forall.2 fun colIdentity => (h colIdentity.1).2 colIdentity.2⟩
 
-end mvPowerSeries_6
+end MaskGadgets
 end
 end ArithmeticProofFramework.DyadicCycleBound

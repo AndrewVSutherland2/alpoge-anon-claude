@@ -72,7 +72,7 @@ theorem existsSubmodule_27 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   obtain ⟨Δ, hMultiEqMatrix, cl⟩ := argumentInProof_154 D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval ch dl finrankIdentity_2
   obtain ⟨q, q0, span⟩ := span D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval ch dl finrankIdentity_2
   replace abs := abs D Γ M w Ξ Y s 𝔇 β h totalDegreeIffEval ch fixInProof_5 sub d differentiableOnIdentity
-  obtain ⟨finsuppStrictBound, w1Impl, d1, hz, nz⟩ := logHeightLeFinrank_2 ch
+  obtain ⟨argumentInProof_399, w1Impl, d1, hz, nz⟩ := logHeightLeFinrank_2 ch
   obtain ⟨lv, valueEqZero_22, y2, mvPolynomialBound_2, al⟩ := ch.subMembership
   obtain ⟨x', δ', hSymbol_58, hSingleIdentityEmb⟩ := singleIdentity_5 D _ M w Ξ Y s 𝔇 β h ⟨ch.emb, ch.analyticAtLeTrans, ⟨lv.1, lv.2.1, lv.2.2.1.trans lv.2.2.2, le_rfl⟩, valueEqZero_22, y2, mvPolynomialBound_2, al⟩
   obtain rfl : x = x' := funext fun i => Subtype.ext ((dl i).1.trans (hSymbol_58 i).1.symm)
@@ -141,7 +141,7 @@ theorem existsSubmodule_27 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
     (span k (hk ▸ (hj ▸ dvd_mul_right q _).mul_left _)) (fun r a z b u => (primrecSucc r b _).2 (hΛ r a z _ (Finset.mem_subtype.1 u))) fun i => by
       obtain ⟨-, hyInProof_2, a1, a2, a3⟩ := (degreeEqSum_2 _).1 (𝒯.equivFin.symm i).2
       obtain ⟨f, p1, p2⟩ := signIdentityMatrix D Γ M Z hyInProof_2 totalDegreeIffEval lv a2 j₀ (w * k) (le_trans (by
-        rw [hk, mul_comm 2, mul_assoc]; exact Nat.mul_le_mul_left _ (by omega)) (Nat.le_mul_of_pos_left k finsuppStrictBound))
+        rw [hk, mul_comm 2, mul_assoc]; exact Nat.mul_le_mul_left _ (by omega)) (Nat.le_mul_of_pos_left k argumentInProof_399))
       choose r r1 r2 using fun i => mk lv (p1 i)
       have li : LinearIndependent ℂ ((E (𝒯.equivFin.symm i)).mkQ ∘ r) := Fintype.linearIndependent_iff.2 fun a z =>
         congrFun (p2 a fun b hb => by

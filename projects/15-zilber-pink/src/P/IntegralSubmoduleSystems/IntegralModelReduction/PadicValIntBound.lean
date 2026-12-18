@@ -67,7 +67,7 @@ theorem padicValIntBound_3 {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree)
   have hIntegrableOnEqBy : I ≤ T.o.pow Unit := hpure.1.2.1
   have hg : (toF (matrixInProof_31 u) : Matrix (Fin 2) (Fin 2) 𝔽).det ≠ 0 := by
     simp [matrixInProof_31, Matrix.det_fin_two]
-  set hTermAevalIdentity : M.Sub (Fin n) := 𝔟.supportMemIdeal (toF (matrixInProof_31 u)) n with hLogIdentity_41
+  set hTermAevalIdentity : M.Sub (Fin n) := 𝔟.truncComap (toF (matrixInProof_31 u)) n with hLogIdentity_41
   have hN : hTermAevalIdentity.map (BinaryForms.polyMulMatrix (Polynomial.X : 𝔽[X]) n n) ≤ hTermAevalIdentity := SaturatedFamily.chartMatrixLe 𝔟 hg Polynomial.X n
   have hMulIdentityIdentity_2 : FiniteMassSubmoduleSystem.rank hTermAevalIdentity = n * 𝔟.rank := SaturatedFamily.mulIdentity_17 𝔟 hg n
   have hfin : (Set.range z.step).Finite := rangeStep_8 hz

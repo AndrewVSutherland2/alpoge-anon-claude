@@ -8,10 +8,10 @@ theorem subtypeCodRestrictMap : MatrixArithmeticActionCondition → ValuationSub
   intro al smImpl Ω ι Λ _ _ _ _ m d n κ x hn hull K _ φ O l powerSeriesCoeff_15 b z
   obtain ⟨k, k', c, bkImpl, hEqvLam, u, u', rfl⟩ := smImpl K ι Λ O κ l b
   obtain ⟨φ', hφ⟩ : ∃ φ' : Ω →+* O, φ ∘ x = O.subtype ∘ φ' ∘ x := ⟨φ.codRestrict O powerSeriesCoeff_15, rfl⟩
-  obtain ⟨w, finsuppStrictBound, s, e⟩ := hull _ ((IsLocalRing.residue O).comp φ') (k'.map (IsLocalRing.residue O))
+  obtain ⟨w, argumentInProof_399, s, e⟩ := hull _ ((IsLocalRing.residue O).comp φ') (k'.map (IsLocalRing.residue O))
     (fun i j h => (congrArg (IsLocalRing.residue O) (hEqvLam i j h)).trans (map_zero _))
     (((IsLocalRing.residue O).map_det k').symm.trans_ne (u'.map (IsLocalRing.residue O)).ne_zero)
-  obtain ⟨J, hJImpl⟩ := Function.ne_iff.1 finsuppStrictBound
+  obtain ⟨J, hJImpl⟩ := Function.ne_iff.1 argumentInProof_399
   obtain ⟨I, -, l⟩ := Finset.univ.exists_max_image (fun I => O.valuation (tensorPowerMulVec (k.map O.subtype * diagonal c * k'.map O.subtype) (φ ∘ x) I))
     ⟨J, Finset.mem_univ J⟩
   refine ⟨I, ?_⟩

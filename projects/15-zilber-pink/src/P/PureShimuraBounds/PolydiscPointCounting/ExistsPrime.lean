@@ -14,14 +14,14 @@ theorem _root_.PureShimuraBounds.W.existsTriAevalIff (h : MatrixLieCondition_3 D
   have isSymmInProof_35 : ∀ i j, A i j = A j i := fun i j => congrFun₂ subIsSymm j i
   obtain ⟨i, j, d, a⟩ : ∃ i j, i ≠ j ∧ A i j = -1 := by
     by_contra! n
-    obtain ⟨w, finsuppStrictBound, p⟩ := P.aevalIff_3.1.pos
+    obtain ⟨w, argumentInProof_399, p⟩ := P.aevalIff_3.1.pos
     refine absurd ((P.aevalIff_3.1.con {⟨0, by omega⟩} ⟨_, rfl⟩ fun i a j b => (by_contra fun d : i ≠ j => ?_ : i = j) ▸ a).ge
       (Set.mem_univ ⟨1, r2⟩)) (by simp)
     have := p.dotProduct_mulVec_pos (x := Pi.single i 1 + Pi.single j 1) fun e => by simpa [d] using congrFun e i
     simp only [star_trivial, mulVec_add, add_dotProduct, single_dotProduct, one_mul, Pi.add_apply, mulVec_single_one, col_apply,
       mul_diagonal, t.two, isSymmInProof_35 j i] at this
     have : A i j ≤ -2 := by have := P.aevalIff_3.1.neg i j d; have := n i j d; omega
-    nlinarith [finsuppStrictBound i, finsuppStrictBound j]
+    nlinarith [argumentInProof_399 i, argumentInProof_399 j]
   obtain ⟨θ, hEMembership_2, -, hStarIdentity, pl, T, T1, T2Impl⟩ := mvPolynomialIffValuation cm
   obtain ⟨Φ, hΦ⟩ : ∃ Φ : MatrixMvPolynomialCondition D.n ℂ →+ MatrixMvPolynomialCondition D.n ℂ, ∀ x, Φ x = ∑ σ ∈ T, S σ x :=
     ⟨.mk' (fun x => ∑ σ ∈ T, S σ x) fun _ _ => by simp only [map_add, Finset.sum_add_distrib], fun _ => rfl⟩
@@ -73,7 +73,7 @@ theorem existsPrime (coeffEqSign : SubringAddSubmonoidCondition) (wi : ContainsS
     (h : InvariantKernel.MatrixLieCondition_3 D) : ∃ r ≤ A 74 R, ∃ _ : Fact r.Prime, 16 ≤ r ∧ ∃ Z, SpanBoundArithmeticActionCondition D (K := ℚ_[r]) Z ∧ ∀ i j, ‖Z i j‖ ≤ 1 := by
   obtain ⟨Z, h⟩ := existsTriAevalIff h
   have : mulIdentity (sAImpl b) D.n 0 := ⟨l⟩
-  have c : contDiffAtEqFderiv ℂ (Fin 3 → Fin 3 → Fin D.n → ℂ) ≤ A 40 R := subgroupEquivEval (sAImpl b) _ 40
+  have c : contDiffAtEqFderiv ℂ (Fin 3 → Fin 3 → Fin D.n → ℂ) ≤ A 40 R := le_seq_of_le (sAImpl b) _ 40
   have c0 : ∀ x, contDiffAtEqFderiv ℂ Unit ≤ x := fun x => Fintype.card_empty.trans_le x.zero_le
   have b1Impl : IsLarge (A 40 R) := b.trans (P.rBound_3 _ _)
   obtain ⟨Z, h, u⟩ := (wi _ _ _ b1Impl (c0 _) c _ (mulIdentityCastGt coeffEqSign b l hc) () () Z h).1

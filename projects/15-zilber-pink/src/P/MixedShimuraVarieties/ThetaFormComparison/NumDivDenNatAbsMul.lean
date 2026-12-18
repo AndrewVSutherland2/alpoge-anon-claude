@@ -54,8 +54,8 @@ theorem existsCharZeroIsAlgClosed (h : subgroupInProof_24 j R q) : subgroupInPro
 theorem intermediateFieldGt (h : subgroupInProof_24 j R p) (h' : subgroupInProof_24 j R q) : subgroupInProof_24 (j + 2) R (p - q) := sub_eq_add_neg p q ▸ h.add h'.existsCharZeroIsAlgClosed
 theorem computableGt_2 (c : Prop) [Decidable c] (h : subgroupInProof_24 j R p) : subgroupInProof_24 j R (if c then p else 0) := by
   split_ifs
-  exacts [h, ⟨1, ⟨by simp, by simp⟩, .ackBound⟩]
-theorem ackMembership : subgroupInProof_24 j R 1 := ⟨1, ⟨by simp, by simp⟩, .ackBound⟩
+  exacts [h, ⟨1, ⟨by simp, by simp⟩, .of_le_65536⟩]
+theorem ackMembership : subgroupInProof_24 j R 1 := ⟨1, ⟨by simp, by simp⟩, .of_le_65536⟩
 theorem mprInProof {ι : Type} [Fintype ι] {f : ι → ℚ} (b : IsLarge R) (c : Le j R (Fintype.card ι)) (h : ∀ i, subgroupInProof_24 j R (f i)) :
     subgroupInProof_24 (j + 3) R (∑ i, f i) := ⟨_, elimEqAdd_3 _ fun i => (h i).matrixAckMembership b, (Le.add (fun _ => le_rfl) fun _ => le_rfl).pow (c.mono (by omega))⟩
 end subgroupInProof_24

@@ -103,13 +103,13 @@ theorem ackBound_31 (g n : ℕ) : factorialInProof_156 g n ≤ ack 6 (g + n + 5)
   refine (xLeAck (c := 100) le_rfl ?_ (by omega)).trans (ackBound_8 5 5 _)
   generalize (ack 4)^[5] = H at h
   have h₁ := powBoundInProof_882 h g n
-  have h₂ := (factorialLePow_8 h g).trans (h.powLeSize le_rfl (Nat.le_add_right g n))
+  have h₂ := (factorialLePow_8 h g).trans (h.iterate_mono le_rfl (Nat.le_add_right g n))
   have hg : g ≤ H^[0] (g + n) := Nat.le_add_right g n
   have hn : n ≤ H^[0] (g + n) := Nat.le_add_left n g
   unfold factorialInProof_156 factorialInProof_114
   repeat' with_reducible first
-    | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply factorialLePow_10 h | apply h.add_memInProof
-    | apply h.mulLeMax | apply h.derivIdealSheafIterate_pow_le | apply h.factorialLeExp
+    | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply factorialLePow_10 h | apply h.add_le_iterate_succ
+    | apply h.mul_le_iterate_succ | apply h.pow_le_iterate_succ | apply h.factorial_le_iterate_succ
 
 theorem ackGt_13 : HalfDimBoundWith (arithmeticDual_2 factorialInProof_156) fun g n M d => ack 23 (g + n + M + d + 5) :=
   ackGt_9 bGtDiagonal analyticAtInProof_7

@@ -18,7 +18,7 @@ def stepDegreeBound (d κ : ℕ) (G : ℕ → ℕ) : ℕ → ℕ
   | 1 => d * κ
   | j + 2 => stepDegreeBound d κ G (j + 1) + κ + (d - 1) * G (j + 2)
 
-def PrimeInfinitePlaceCondition : Prop :=
+def BinaryFormEliminationModPrime : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (ι κ : Type) [Fintype ι] [Fintype κ] [DecidableEq ι] (d m k kkImpl infinitePlaceInProof kY : ℕ)
     (r : Pt p (κ × Fin d) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : ι × Fin d => m + 1)) (mvPolynomialIffValuation : ℕ → ι) (τ : ι → ℝ)
     (γ : ℕ → ℝ) (g G : ℕ → ℕ) (a cc s₀ t₀ : ι) (M₀ : ℤ) (Y : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : ι × Fin d => m + 1)

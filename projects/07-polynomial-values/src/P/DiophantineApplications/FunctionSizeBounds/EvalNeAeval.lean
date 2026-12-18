@@ -316,7 +316,7 @@ private theorem aevalEqTop {P₀ : F[X][X]} {t₀ y₀ : K} (hP₀ : IsModel P�
     have h' := div_mem hz hα'
     rwa [← hy] at h'
 
-private theorem addLePow_238 (G : ℕ → ℕ) (hG : ValuationCondition G) (g : ℕ) :
+private theorem addLePow_238 (G : ℕ → ℕ) (hG : IsGrowthFunction G) (g : ℕ) :
     (g + g) * (g * g) ≤ G^[2] g := by
   have h3 : (g + g) * (g * g) ≤ (g + 2) ^ (g + 2) := by
     rcases Nat.lt_or_ge g 2 with hg | hg
@@ -330,7 +330,7 @@ private theorem addLePow_238 (G : ℕ → ℕ) (hG : ValuationCondition G) (g : 
   have h2 : G g ≤ G (G g) := hG.1 h1
   exact h3.trans ((hG.2 g).trans h2)
 
-theorem evalNeAeval (G : ℕ → ℕ) (hG : ValuationCondition G) {P₀ : F[X][X]} {t₀ y₀ : K} {g : ℕ}
+theorem evalNeAeval (G : ℕ → ℕ) (hG : IsGrowthFunction G) {P₀ : F[X][X]} {t₀ y₀ : K} {g : ℕ}
     (hP₀ : IsModel P₀ t₀ y₀) (hdegImpl : DegreeLe P₀ g) :
     ∃ e : ℕ, e ≤ G^[2] g ∧ ∀ f : K, IsIntegral (Algebra.adjoin F {t₀ - algebraMap F K e}) f →
       ∃ (q : F[X]) (c : ℕ → F[X]), q.eval 0 ≠ 0 ∧ aeval (t₀ - algebraMap F K e) q * f =

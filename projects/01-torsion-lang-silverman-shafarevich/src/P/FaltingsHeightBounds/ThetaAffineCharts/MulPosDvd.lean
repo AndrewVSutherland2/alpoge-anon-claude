@@ -345,7 +345,7 @@ theorem mulPosDvd_3 : RegularAtPointOfAnalyticDivisibility := by
     change aeval (chartDomain_2 M τ b) Ps _ * _ = aeval (chartDomain_2 M τ b) Pt _ * _
       at this
     simpa only [aevalEqEval_27] using this
-  have hValueEqZero_27 : eval (expInProof_109 M τ b z₀) ComapIdentityIsGaloisCondition ≠ 0 := by
+  have argumentInProof_426 : eval (expInProof_109 M τ b z₀) ComapIdentityIsGaloisCondition ≠ 0 := by
     have := hu0
     rw [hAsIdealIff, aevalEqEval_27] at this
     exact this
@@ -419,7 +419,7 @@ theorem mulPosDvd_3 : RegularAtPointOfAnalyticDivisibility := by
       mul_zero, Finset.sum_const_zero, add_zero, map_monomial, map_one]
     rw [Finset.sum_coe_sort ComapIdentityIsGaloisCondition.support (fun d => ComapIdentityIsGaloisCondition.coeff d *
       eval (expInProof_109 M τ b z₀) (monomial d 1)), ← evalEqSupport_5]
-    exact hValueEqZero_27
+    exact argumentInProof_426
   obtain ⟨v', hu', huv'⟩ := huv'
   refine ⟨v', u', hu', mul_left_cancel₀ elimInProof_170 ?_⟩
   have h := congrArg Subtype.val huv'

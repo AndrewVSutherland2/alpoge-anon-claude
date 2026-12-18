@@ -17,7 +17,7 @@ abbrev primesSubmodule_2 (A : ArithmeticGaussianGeometry) (n : ℕ) (σ : Type) 
   ∀ P : Nat.Primes, (σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) → (A.res P).M.F
 
 def SubgroupEquivLocCondition_2 (S : RootAckPrimesLogSizesData d n) (w : primesSubmodule_2 A n σ) : Prop :=
-  ∀ P ∈ S.idealNeZero, ∀ E (g : subgroupEquiv), IsUniformLocal (fun ω α => E α ω) → g • w P E = w P fun α => moveVar g (E α)
+  ∀ P ∈ S.idealNeZero, ∀ E (g : mixedRenamingGroup), IsUniformLocal (fun ω α => E α ω) → g • w P E = w P fun α => moveVar g (E α)
 
 def HasFDerivAtFderivCondition (S : RootAckPrimesLogSizesData d n) (Z : σ → submoduleInProof_63) (w : primesSubmodule_2 A n σ) (y : A.M.F) (e p m : ℝ) :
     Prop :=

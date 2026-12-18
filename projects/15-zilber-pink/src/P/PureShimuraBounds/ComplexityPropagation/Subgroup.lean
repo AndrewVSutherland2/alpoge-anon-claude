@@ -82,7 +82,7 @@ theorem injectiveMemN {π : MatrixMvPolynomialCondition m ℂ →ₗ[ℂ] Matrix
     simpa only [LinearMap.smul_apply, LinearMap.id_apply, mulVecLin_apply] using c2 _ (d j))
   exact ⟨L, Θ, φ, Ω, z, a, c, hφ, mvPowerSeriesPderiv, fun N e j => le N e _ (d j)⟩
 open scoped Classical in
-theorem existsMatrixMatrix_2 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (h : J ∈ pts L') (P : IntermediateFieldMatrixSubmoduleData L' J E' A ⊤) (cm : FiniteDimensionalStarCondition E) (t : ConstVarSaturationData L' E A P.e P.f P.c) {π : MatrixMvPolynomialCondition m ℂ →ₗ[ℂ] MatrixMvPolynomialCondition m ℂ}
+theorem existsMatrixMatrix_2 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (h : J ∈ periodPoints L') (P : IntermediateFieldMatrixSubmoduleData L' J E' A ⊤) (cm : FiniteDimensionalStarCondition E) (t : ConstVarSaturationData L' E A P.e P.f P.c) {π : MatrixMvPolynomialCondition m ℂ →ₗ[ℂ] MatrixMvPolynomialCondition m ℂ}
     (p1 : ∀ x, π x ∈ submoduleInProof_24 L' P.e P.f) (p2 : ∀ w ∈ submoduleInProof_24 L' P.e P.f, π w = w) (p3Impl : ∀ x y, B L' (π x) (π y) = B L' x (π y))
     (primrecGtPair : ∀ x y, π (B L' x y) = B L' (π x) (π y)) (primrecGt : ∀ σ, valuationSubringInProof E σ (.refl ℂ) → ∀ x, π (S σ x) = S σ (π x)) {θ : ℂ} (hEMembership_2 : θ ∈ E)
     (valueNeZero_6 : IsIntegral ℤ θ) (hStarIdentity : star θ = θ) (valuationSubringInProof_117 : ∀ σ ρ : valuationSubringArithmeticAction, σ θ = ρ θ → valuationSubringInProof E σ ρ) {T : Finset valuationSubringArithmeticAction} (T1 : ∀ ρ : valuationSubringArithmeticAction, ∃ σ ∈ T, σ θ = ρ θ)
@@ -91,7 +91,7 @@ theorem existsMatrixMatrix_2 (a2 : SiegelModularVarieties.F.SubfieldCountableCon
     ∃ (L : LieLattice n) (φ : Matrix (Fin n) (Fin m) ℤ) (Θ : Matrix (Fin m) (Fin n) ℂ) (ι : MatrixMvPolynomialCondition m ℂ → MatrixMvPolynomialCondition n ℂ), ((∀ i j, Θ i j = (β j).1 i) ∧
       (∀ v, (∀ σ, Θ *ᵥ S σ v = 0) → v = 0) ∧ (∀ σ x y, Θ *ᵥ S σ (B L x y) = B L' (Θ *ᵥ S σ x) (Θ *ᵥ S σ y)) ∧
       (∀ σ x, Θ *ᵥ S σ (matrixInProof_49 φ *ᵥ x) = π (S σ x)) ∧ ∀ (σ : valuationSubringArithmeticAction) x, Θ *ᵥ S σ (ι x) = if σ θ = θ then π (S σ x) else 0) ∧
-    RankMatrixCondition L L' φ ∧ matrixInProof_65 φ *ᵥ J ∈ pts L ∧ (⊤ ≤ Submodule.span ℚ {v | ∃ (ω : FlipCondition n ℚ) (x : MatrixMvPolynomialCondition m ℚ), (∀ z, ω * ad L ℚ z = ad L ℚ z * ω) ∧
+    RankMatrixCondition L L' φ ∧ matrixInProof_65 φ *ᵥ J ∈ periodPoints L ∧ (⊤ ≤ Submodule.span ℚ {v | ∃ (ω : FlipCondition n ℚ) (x : MatrixMvPolynomialCondition m ℚ), (∀ z, ω * ad L ℚ z = ad L ℚ z * ω) ∧
       v = ω *ᵥ φ.map (Int.cast : ℤ → ℚ) *ᵥ x}) ∧
     ∃ P' : IntermediateFieldMatrixSubmoduleData L (matrixInProof_65 φ *ᵥ J) E A ⊤, P'.ConjugatesCommute ∧ P'.μ = P.μ ∧ P'.e = ι ∘ P.e ∧ P'.f = ι ∘ P.f := by
   obtain ⟨L, Θ, φ, Ω, hβ, inj, hm, hφ, mvPowerSeriesPderiv, ind⟩ := injectiveMemN primrecGtPair valueNeZero_6 l β
@@ -180,7 +180,7 @@ theorem existsMatrixMatrix_2 (a2 : SiegelModularVarieties.F.SubfieldCountableCon
     have d : (σ.trans ρ) θ = θ := ρ.eq_symm_apply.1 c
     rw [map_sum, mulVec_sum, Finset.sum_eq_single_of_mem σ b fun τ u w => by
       rw [symmApplyApplyApplySymmApplyEq, ι2, if_neg fun e => w (T2Impl τ u σ b (ρ.injective (e.trans d.symm)))], symmApplyApplyApplySymmApplyEq, ι2, if_pos d, fx' _ d, hFinitePlaceIdentity_8, ← symmApplyApplyApplySymmApplyEq, xIdentity_8]
-theorem elimIff (h : J ∈ pts L') {e f : Fin r → MatrixMvPolynomialCondition m ℂ} {π : MatrixMvPolynomialCondition m ℂ →ₗ[ℂ] MatrixMvPolynomialCondition m ℂ} (p1 : ∀ x, π x ∈ submoduleInProof_24 L' e f) (p2 : ∀ w ∈ submoduleInProof_24 L' e f, π w = w)
+theorem elimIff (h : J ∈ periodPoints L') {e f : Fin r → MatrixMvPolynomialCondition m ℂ} {π : MatrixMvPolynomialCondition m ℂ →ₗ[ℂ] MatrixMvPolynomialCondition m ℂ} (p1 : ∀ x, π x ∈ submoduleInProof_24 L' e f) (p2 : ∀ w ∈ submoduleInProof_24 L' e f, π w = w)
     (p3Impl : ∀ x y, B L' (π x) (π y) = B L' x (π y)) : (∀ x y, B L' x (π y) = B L' (π x) y) ∧
       ∀ y, (∀ i, B L' (Sum.elim e f i) y = 0) ↔ π y = 0 := by
   have a : ∀ x y, B L' x (π y) = B L' (π x) y := fun x y => by rw [← p3Impl, evalEqCoeff_2, p3Impl, ← evalEqCoeff_2]

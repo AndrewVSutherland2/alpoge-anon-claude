@@ -61,8 +61,8 @@ theorem matrixBound_58 (hM : M.mass = 1) (u : M.F) : ConeClosedIsClosedConeData 
     exact hz w hw
 set_option linter.unusedVariables false in
 theorem coneSmul (hM : M.mass = 1) {n n' : M.F} (h : L2Filtration.IsOpposite n n') : ConeClosedIsClosedConeData {x | L2Filtration.PairingsCancelOnSteps n n' x} where
-  cone := ⟨(h.sEqStep _).2 (evalIff_2 n n'), fun c x hx => (h.sEqStep _).2 (IdealIndRenameBindData.smul ((h.sEqStep x).1 hx) c),
-    fun x hx y hy => (h.sEqStep _).2 (IdealIndRenameBindData.box h ((h.sEqStep x).1 hx) ((h.sEqStep y).1 hy))⟩
+  cone := ⟨(h.sEqStep _).2 (evalIff_2 n n'), fun c x hx => (h.sEqStep _).2 (ConePairingsCancelAt.smul ((h.sEqStep x).1 hx) c),
+    fun x hx y hy => (h.sEqStep _).2 (ConePairingsCancelAt.box h ((h.sEqStep x).1 hx) ((h.sEqStep y).1 hy))⟩
   closed := (smulStepCondition_2 h).closed
   fib N z s hz := onePointLab p _ _ _ h fun v hvImpl => by
     obtain ⟨w, hw, rfl⟩ := Finset.mem_map.1 hvImpl
@@ -175,7 +175,7 @@ theorem monoIcoEq (h : γ =ᵐ[B.m] γ') {d} (hd : d ≠ 0) : B.F γ d = B.F γ'
   rw [B.diteEqLeftConstEq_2 hγ, B.diteEqLeftConstEq_2 hγ', (B.B.eqvInProof_24 (γ := hγ.coneInProof_30) (γ' := hγ'.coneInProof_30) h).F hd]
 omit hγ hγ'
 theorem flatIdentity {σ : Type} [Fintype σ] [DecidableEq σ] (d : σ → FpSpace p) (φ : σ → FpDual p)
-    (hφ : ∀ α, IsNonzeroFinitelySupported p (φ α)) (h : ∀ α β, φ α (d β) = if α = β then 1 else 0) : ∃ 𝒦 : Set M.F, SmulBoxMatrixInfixlData 𝒦 ∧
+    (hφ : ∀ α, IsNonzeroFinitelySupported p (φ α)) (h : ∀ α β, φ α (d β) = if α = β then 1 else 0) : ∃ 𝒦 : Set M.F, IsPairingAdditiveCone 𝒦 ∧
       (∀ γ α, IsBoundedWeight p γ → B.F γ (d α) ∈ 𝒦 ∧ B.H γ (φ α) ∈ 𝒦) ∧
       ∀ γ α, IsBoundedWeight p γ → ∀ x ∈ 𝒦, L2Filtration.PairingsCancelOnSteps (B.F γ (d α)) (B.H γ (φ α)) x := by
   have hd : ∀ α, φ α (d α) ≠ 0 := fun α => by simp [h]

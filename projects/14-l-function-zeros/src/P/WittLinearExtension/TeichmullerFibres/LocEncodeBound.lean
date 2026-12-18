@@ -100,7 +100,7 @@ theorem locEncodeBound (hic : CastSuccSuccCondition p (gam_2 c U)) (hU : IsOpen 
       matrixIdentity_673, matrixIdentity_46]
     exact matrixIdentity_349 S hU hUI ok hξ hc hic hunif (wittVectorIdentity_104 s v)
   haveI : Infinite (OnePoint (PrimeFieldClosure p)) := Infinite.of_injective _ OnePoint.coe_injective
-  set hAlgebraMapEqIsLocalization := submonoidEnd.hom (W.act.hom g) (W.rank_act g Unit) η with hValueEqZero_25
+  set hAlgebraMapEqIsLocalization := submonoidEnd.hom (W.act.hom g) (W.rank_act g Unit) η with argumentInProof_424
   set finiteIndexInProof_36 := submonoidEnd.algebraMapInProof_7 (subfieldInProof_39 (v : PrimeFieldClosure p)) η with coreInProof_98
   have logHeightLeFinrank : ∀ᶠ s in Filter.cofinite, hAlgebraMapEqIsLocalization.ringHomBound s = finiteIndexInProof_36.ringHomBound s := by
     rw [Filter.eventually_cofinite]

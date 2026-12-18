@@ -2,9 +2,9 @@ import P.EllipticGaloisImages.NonSplitCartan.DegreeBound
 import P.EllipticTranscendence.AuxiliaryFunctionBounds.IsEllipticIsUnit
 import P.EllipticTranscendence.AuxiliaryFunctionBounds.FinrankBound
 
-namespace Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+namespace Arithmetic.EllipticCurveBounds.GaloisImageBounds
 
-open Corollaries Corollaries.LargeModPImage Arithmetic.SubTranscendentalCondition.AddSubmonoidTendstoCondition Module
+open Corollaries Corollaries.LargeModPImage Arithmetic.EllipticCurveBounds.AddSubmonoidTendstoCondition Module
 
 theorem arithmeticInProof_274 {D D' : ℕ} (h : D ≤ D') : IsogenyEstimates.NumberFieldFinrankCondition_143 D (arithmeticInProof_91 D') 1 :=
   fun _ _ _ hF t h0 h1 => affineHeightLeFinrank (hF.trans h) t h0 h1
@@ -26,8 +26,8 @@ theorem nLeFinrank_3 (K : Type) [Field K] [NumberField K] (W : WeierstrassCurve 
   generalize IsogenyEstimates.k1Impl + 2 = k at h1 ⊢
   exact_mod_cast h1
 
-end Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+end Arithmetic.EllipticCurveBounds.GaloisImageBounds
 
 theorem serreUniformityQuestionStrongUniformity : StrongUniformity :=
-  Arithmetic.SubTranscendentalCondition.ToBlocksCondition.strongUniformity
-    (Arithmetic.SubTranscendentalCondition.ToBlocksCondition.degreeBoundInProof_6 _ Arithmetic.SubTranscendentalCondition.ToBlocksCondition.finrankBoundMulLeMulLeft)
+  Arithmetic.EllipticCurveBounds.GaloisImageBounds.strongUniformity
+    (Arithmetic.EllipticCurveBounds.GaloisImageBounds.degreeBoundInProof_6 _ Arithmetic.EllipticCurveBounds.GaloisImageBounds.finrankBoundMulLeMulLeft)

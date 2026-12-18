@@ -63,7 +63,7 @@ theorem logDetEqMax {s : PureShimuraBounds.K.Sc} {α σ : Type} [LstSubgroupCond
     logDet intermediateFieldInProof_2 s (fun _ a => ∀ P ∈ 𝒢, aeval (f a) P = 0) (max i (max j k) + 20) := by
   classical
   have : mulIdentity s (contDiffAtEqFderiv ℂ α) i := ⟨h.p.c⟩
-  refine ⟨subgroupEquivEval s _ _, fun _ a _ a' e u P m => ?_⟩
+  refine ⟨le_seq_of_le s _ _, fun _ a _ a' e u P m => ?_⟩
   have q : logDet intermediateFieldInProof_2 s _ (max i (max j k) + 20) := (logDet.rel (T := intermediateFieldInProof_2) (h := valuationSubringInProof.aevalEqEval (s := s) (submoduleSupport (g P m)) α f i) (g := fun _ => 0)).up
   exact (MixedSiegelBounds.P.evalEqAeval_4 _ _).symm.trans (q.h _ _ _ _ e ((MixedSiegelBounds.P.evalEqAeval_4 _ _).trans (u P m)))
 theorem supportEqUpdate {κ μ : Type} [Fintype κ] [Fintype μ] (b : IsLarge R) (n : card κ ≤ R) (m : card μ ≤ R) {ζ : ℂ} (a : IsAlgebraicSubringCondition R ζ) {ρ : μ → ℂ}
@@ -78,10 +78,10 @@ theorem supportEqUpdate {κ μ : Type} [Fintype κ] [Fintype μ] (b : IsLarge R)
   have : CsImpl ℂ (cardGt b) ρ 0 := ⟨fun x => a' x.1⟩
   have p : ∀ o : Option κ, MvPolynomialCarrier_3 ℂ (cardGt b) (fun p : (κ → ℂ) × ℂ => (o.elim ζ (p.2 • p.1) : ℂ)) 9 := fun o => by
     rcases o with _ | k
-    exacts [⟨⟨subgroupEquivEval _ _ _, natDegreeNeEval_2 _ _ (f := fun _ : (κ → ℂ) × ℂ => ζ)⟩⟩, ⟨⟨subgroupEquivEval _ _ _, natDegreeNeEval_2 _ _ (f := fun p : (κ → ℂ) × ℂ => p.2 * p.1 k)⟩⟩]
+    exacts [⟨⟨le_seq_of_le _ _ _, natDegreeNeEval_2 _ _ (f := fun _ : (κ → ℂ) × ℂ => ζ)⟩⟩, ⟨⟨le_seq_of_le _ _ _, natDegreeNeEval_2 _ _ (f := fun p : (κ → ℂ) × ℂ => p.2 * p.1 k)⟩⟩]
   have h1 := logDetEqMax (s := cardGt b) (fun (p : (κ → ℂ) × ℂ) (o : Option κ) => o.elim ζ (p.2 • p.1)) (h := MvPolynomialCarrier_3.pi (h := p)) e
   have h2 := logDetEqMax (s := cardGt b) (fun p : (κ → ℂ) × ℂ => Sum.elim ρ p.1) g
-  have h3 : logDet intermediateFieldInProof_2 (cardGt b) (fun _ (p : (κ → ℂ) × ℂ) => ∀ k ∈ N, p.2 * p.1 k ≠ 0) 20 := ⟨subgroupEquivEval _ _ _, aMembership_2 _ _⟩
+  have h3 : logDet intermediateFieldInProof_2 (cardGt b) (fun _ (p : (κ → ℂ) × ℂ) => ∀ k ∈ N, p.2 * p.1 k ≠ 0) 20 := ⟨le_seq_of_le _ _ _, aMembership_2 _ _⟩
   exact addSubmonoidImp b (h := logDet.ex (h := logDet.depGt (h := h1) (h' := logDet.depGt (h := h2) (h' := h3))))
 theorem oneNeZeroIsHomogeneousOne {g r M : ℕ} {𝒯} {x y : OptimalSubvarieties.elimAddCases g r M → ℂ} (h : ∀ k, x k ≠ 0 → y k ≠ 0) (o : OptimalSubvarieties.subalgebraMvPolynomial 𝒯 x) : OptimalSubvarieties.subalgebraMvPolynomial 𝒯 y :=
   ⟨o.1.imp fun _ u => ⟨u.1, Finset.prod_ne_zero_iff.2 fun c m => h _ (Finset.prod_ne_zero_iff.1 u.2 c m)⟩, fun i => (o.2 i).imp fun _ => h _⟩

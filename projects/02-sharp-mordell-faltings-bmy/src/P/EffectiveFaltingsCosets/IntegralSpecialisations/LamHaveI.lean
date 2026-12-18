@@ -122,9 +122,9 @@ theorem lamHaveI_2 : CorollariesLogCotangentCondition_12 := by
   letI : Algebra R S := (Subalgebra.inclusion hRS).toRingHom.toAlgebra
   haveI : IsScalarTower E R S := IsScalarTower.of_algebraMap_eq fun _ => rfl
   haveI : Algebra.FiniteType R S := Algebra.FiniteType.of_restrictScalars_finiteType E R S
-  obtain ⟨f, rEqZero, hf⟩ := sumElimInProof_5 R S (Subalgebra.inclusion_injective hRS)
+  obtain ⟨f, argumentInProof_438, hf⟩ := sumElimInProof_5 R S (Subalgebra.inclusion_injective hRS)
   obtain ⟨F, hF⟩ := f.2
-  have hF0 : aeval (Sum.elim t fun l => i (ζ l)) F ≠ 0 := fun h => rEqZero (Subtype.ext (hF.symm.trans h))
+  have hF0 : aeval (Sum.elim t fun l => i (ζ l)) F ≠ 0 := fun h => argumentInProof_438 (Subtype.ext (hF.symm.trans h))
   obtain ⟨c, hc⟩ := CorollariesLogCotangentCondition_12.aevalNeZero_8 i t ζ F hF0
   refine ⟨aeval (Sum.elim (fun s => C (c s)) X) F, by rwa [CorollariesLogCotangentCondition_12.aevalIdentity_872], ?_⟩
   intro L _ _ _ _ _ x hx evalDerivative_2

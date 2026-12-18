@@ -9,21 +9,21 @@ noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.CastSuccLtLastIntegrableOnConstTheory
 variable {A B : Type}
 
-structure ImpCongrRightData (e : mvPolynomialMatrix A) (φ : A → ∀ l, e.X l) : Prop where
+structure ImpCongrRightData (e : PlanarTensorFamily A) (φ : A → ∀ l, e.X l) : Prop where
   one : ∀ ω, e.T ω (φ ω) = 1
   zero : ∀ ω z, z ≠ φ ω → e.T ω z = 0
   wt : ∀ l x, e.wt l x = 0
 
 namespace ImpCongrRightData
-variable {e e' : mvPolynomialMatrix A} {f : mvPolynomialMatrix B} {φ : A → ∀ l, e.X l} {φ' : A → ∀ l, e'.X l} {ψ : B → ∀ l, f.X l}
+variable {e e' : PlanarTensorFamily A} {f : PlanarTensorFamily B} {φ : A → ∀ l, e.X l} {φ' : A → ∀ l, e'.X l} {ψ : B → ∀ l, f.X l}
 
-theorem supportLeUniv (h : ImpCongrRightData e φ) (x) : e.supportLeUniv x = e.finsuppStrictBound := by simp [mvPolynomialMatrix.supportLeUniv, h.wt]
+theorem supportLeUniv (h : ImpCongrRightData e φ) (x) : e.totalWeight x = e.weightOffset := by simp [PlanarTensorFamily.totalWeight, h.wt]
 
 theorem xIdentity_48 (h : ImpCongrRightData e φ) {ω x} (hx : e.T ω x ≠ 0) : x = φ ω := by
   by_contra hn
   exact hx (h.zero ω x hn)
 
-theorem evalDistinct (h : ImpCongrRightData e φ) (h' : ImpCongrRightData e' φ') (hd : ∀ l, e.d l = 0 ∨ ∃ l', e'.d l' = e.d l) (hw : e.finsuppStrictBound ≤ e'.finsuppStrictBound)
+theorem evalDistinct (h : ImpCongrRightData e φ) (h' : ImpCongrRightData e' φ') (hd : ∀ l, e.d l = 0 ∨ ∃ l', e'.d l' = e.d l) (hw : e.weightOffset ≤ e'.weightOffset)
     (hφ : ∀ l ω ω', (∀ l', e'.d l' = e.d l → φ' ω l' = φ' ω' l') → φ ω l = φ ω' l) : e.ZXCondition e' := by
   classical
   let P : Finset EuclideanPlane := univ.image e.d ∪ univ.image e'.d
@@ -74,7 +74,7 @@ theorem labGtRec [Fintype A] (h : ImpCongrRightData e φ) {Q : Type} [Fintype Q]
   one ω := (ite_eq_left fun _ => rfl).trans (h.one ω)
   zero ω z hz := by
     by_contra hn
-    simp only [mvPolynomialMatrix.labGtRec, ite_eq_right_iff, Classical.not_imp] at hn
+    simp only [PlanarTensorFamily.labGtRec, ite_eq_right_iff, Classical.not_imp] at hn
     refine hz (funext fun l => ?_)
     rcases l with l | p
     · exact congrFun (h.xIdentity_48 hn.2) l
@@ -86,7 +86,7 @@ theorem labGtRec [Fintype A] (h : ImpCongrRightData e φ) {Q : Type} [Fintype Q]
 end ImpCongrRightData
 
 theorem recGt_2 (I : Finset BinaryIndex) (j : ℕ) (x : PartitionPath BinaryIndex) (E : Finset ℝ) :
-    ImpCongrRightData (cMFieldProperties_3 I j x E) fun ω => Option.rec ω fun e => ω.lab (x e) where
+    ImpCongrRightData (sampleFamilyAtLevels I j x E) fun ω => Option.rec ω fun e => ω.lab (x e) where
   one _ := ite_eq_left ⟨rfl, fun _ => rfl⟩
   zero ω z hz := ite_eq_right fun h => hz (funext fun l => by
     rcases l with _ | e
@@ -101,16 +101,16 @@ theorem recGt_5 {q : ℕ} (n : Fin q → ℕ) (j : ℕ) (ξ : Fin q → ℝ) :
     exacts [h.1, h.2 i])
   wt _ _ := rfl
 
-def ReadCondition [Fintype A] (e e' : mvPolynomialMatrix A) : Prop := e.LabConvexHullCondition e' ∧ e'.LabConvexHullCondition e
+def ReadCondition [Fintype A] (e e' : PlanarTensorFamily A) : Prop := e.LabConvexHullCondition e' ∧ e'.LabConvexHullCondition e
 
-theorem ReadCondition.up [Fintype A] {e e' : mvPolynomialMatrix A} (h : ReadCondition e e') (c : ℝ) : ReadCondition (e.up c) (e'.up c) :=
+theorem ReadCondition.up [Fintype A] {e e' : PlanarTensorFamily A} (h : ReadCondition e e') (c : ℝ) : ReadCondition (e.up c) (e'.up c) :=
   ⟨h.1.up c, h.2.up c⟩
 
-theorem ReadCondition.mul [Fintype A] [Fintype B] {e e' : mvPolynomialMatrix A} {f f' : mvPolynomialMatrix B} (h : ReadCondition e e') (h' : ReadCondition f f') :
+theorem ReadCondition.mul [Fintype A] [Fintype B] {e e' : PlanarTensorFamily A} {f f' : PlanarTensorFamily B} (h : ReadCondition e e') (h' : ReadCondition f f') :
     ReadCondition (e.mul f) (e'.mul f') := ⟨h.1.mul h'.1, h.2.mul h'.2⟩
 
 theorem adjoinIdentityIdentity_4 [Fintype A] {ι κ : Type} [Fintype ι] [Fintype κ] (F : Flat) {s G : ℝ} (hG : 0 < G)
-    {b b' : κ → mvPolynomialMatrix A} {a a' : ι → mvPolynomialMatrix A} (hb : ∀ k, ReadCondition (b k) (b' k)) (ha : ∀ i, ReadCondition (a i) (a' i))
+    {b b' : κ → PlanarTensorFamily A} {a a' : ι → PlanarTensorFamily A} (hb : ∀ k, ReadCondition (b k) (b' k)) (ha : ∀ i, ReadCondition (a i) (a' i))
     (m : Matrix κ ι ℚ) : (adjoinIdentity s b a m).ex F G = (adjoinIdentity s b' a' m).ex F G :=
   le_antisymm (expIdentityMulLeMulOfNonnegLeftLe F hG (fun k => (hb k).1) (fun i => (ha i).1) m)
     (expIdentityMulLeMulOfNonnegLeftLe F hG (fun k => (hb k).2) (fun i => (ha i).2) m)

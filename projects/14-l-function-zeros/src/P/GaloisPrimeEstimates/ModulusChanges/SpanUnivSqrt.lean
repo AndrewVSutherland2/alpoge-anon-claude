@@ -61,9 +61,9 @@ theorem spanUnivSqrt {sc : UltrafilterTendstoAtTopRepData} {β : L ≃ₐ[ℚ] L
   have hc0 : 0 ≤ w.algebraMapInProof := by linarith
   have hHyx_2 : ∀ α, IsUniformLocal (X α) := fun α => (iffCardSubmoduleIndep.mp hX).1 α
   have hIn : w.subalgebraInProof sc.ω := (J (Classical.arbitrary σ)).subalgebraInProof_10
-  obtain ⟨y, f, hy, rEqZero, hfm, hfy⟩ := unitInProof_2 X hX
+  obtain ⟨y, f, hy, argumentInProof_438, hfm, hfy⟩ := unitInProof_2 X hX
   have he'0 : 0 ≤ e' :=
-    le_trans (Finset.sum_nonneg fun P _ => mul_nonneg (sc.ω.nonneg P) (rEqZero P)) hfm
+    le_trans (Finset.sum_nonneg fun P _ => mul_nonneg (sc.ω.nonneg P) (argumentInProof_438 P)) hfm
   set I : ℝ := N * sc.G + w.algebraMapInProof * N * (N * (sc.G + 2)) * Real.log (2 * (N * (sc.G + 2)) / sc.e) with hIdef
   have hI : sc.e * I ≤ sc.G ^ 7 := AbsLeSqrtNegAbsLeTheory.exceptionalLeLogHeight hG he0 he1 hN1 hMulBound_25 hc0 rangeConst
   have hI0 : 0 ≤ I := by
@@ -85,14 +85,14 @@ theorem spanUnivSqrt {sc : UltrafilterTendstoAtTopRepData} {β : L ≃ₐ[ℚ] L
     exact zero_ne_one this
   have hz1Impl : 1 ≤ z := by
     have h7 : (7 : ℝ) ≤ (P₀ : ℕ) := by exact_mod_cast sc.ω.naturalInProof P₀ hP₀
-    have differentiableOnEqExp : 1 ≤ Real.log (P₀ : ℕ) := by
+    have argumentInProof_397 : 1 ≤ Real.log (P₀ : ℕ) := by
       rw [Real.le_log_iff_exp_le (by linarith)]
       linarith [Real.exp_one_lt_d9]
     have hn : (1 : ℝ) ≤ sc.n := by exact_mod_cast sc.nBound
     nlinarith [hz P₀ hP₀]
   set r₁ := min r (Real.sqrt (N * z)) with hr₁
   set η := (2 * e' + sc.e) + r₁ + N * sc.e + (20 * N * sc.e + sc.e / 4) with hη
-  have hM1 := TotalDegreeRegularCondition.unfoldLeDivIffLe sc.ω rEqZero (K := 2 * e' + sc.e) (by linarith) hfm
+  have hM1 := TotalDegreeRegularCondition.unfoldLeDivIffLe sc.ω argumentInProof_438 (K := 2 * e' + sc.e) (by linarith) hfm
   have hM2 := TotalDegreeRegularCondition.inductionOnEmptyMem sc.ω Finset.univ (fun _ => sc.e) _
     (fun α _ => (J α).names (X α) (hHyx_2 α))
   have parInProof_21 : sc.ω.EvalGtNcardCondition (e' / (2 * e' + sc.e) + ∑ _α : σ, sc.e + sc.e / 4)

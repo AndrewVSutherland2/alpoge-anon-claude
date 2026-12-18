@@ -11,7 +11,7 @@ import Mathlib
   into a `def … : Prop` (named hypotheses of `sub_two` turned into `→`). Formal Conjectures commit dafc97c4.
   Adjustment: in `FC.Erdos978` the name `Powerfree` resolves to the copy `FC.Powerfree`; no other change.
 * `PowerFreeValuesDyadic`: the standalone statement of
-  `Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.exists_powerFreeValue_Ioc_two_mul` (project 05), copied
+  `Arithmetic.AckermannBounds.PolynomialValueApplications.exists_powerFreeValue_Ioc_two_mul` (project 05), copied
   from further/statements/PowerFreeValuesDyadic.lean (the copy carries the file's sha256).
 
 All three Formal Conjectures statements are marked `research solved` there. The bridge: an irreducible `f ∈ ℤ[X]` of
@@ -60,7 +60,7 @@ end FC
 
 section StatementCopy
 
--- Copy of further/statements/PowerFreeValuesDyadic.lean of the repository (sha256 3cb34dfe951de2fee8e0c34e20cc37b9b22ada6a8e9c2857c84b5d742c65b83f), without its import line.
+-- Copy of further/statements/PowerFreeValuesDyadic.lean of the repository (sha256 d0287e9b6c13a4e000377018683ab604fb0f3ff2c105c69d064f144847dd8de1), without its import line.
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxSynthPendingDepth 3
@@ -69,7 +69,7 @@ set_option maxSynthPendingDepth 3
 with all coefficients of absolute value at most `H`, let `k ≥ 2`, and suppose that for every prime `p` some
 integer `m` has `p ^ k ∤ f(m)`. Then for every `N ≥ N₀(deg f, H, k)` there is an integer `m ∈ (N, 2N]` with
 `f(m)` nonzero and `k`-free; `N₀ = powerFreeDyadicThreshold arithmeticInProof_131` is an explicit tower-type bound.
-Proved in the source as `Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.exists_powerFreeValue_Ioc_two_mul`
+Proved in the source as `Arithmetic.AckermannBounds.PolynomialValueApplications.exists_powerFreeValue_Ioc_two_mul`
 (project 05). -/
 
 noncomputable section

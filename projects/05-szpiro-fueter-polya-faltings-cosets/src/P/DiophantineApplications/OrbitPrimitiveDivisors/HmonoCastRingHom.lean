@@ -150,8 +150,8 @@ private theorem ht_intCast_le_of_abs_le (hR : NumberFieldCondition_16) {g : ℕ}
   simpa using (hR ℚ n g).1 hb
 
 private theorem formConditionNatDegree (hR : NumberFieldCondition_16) {g : ℕ} {f : ℤ[X]}
-    (hf : NatDegreeCoeffCondition_3 g f) (rEqZero : (f.map (Int.castRingHom ℚ)).natDegree ≠ 0) :
-    FormCondition_2 g (natDegreeInProof_22 _ rEqZero) := by
+    (hf : NatDegreeCoeffCondition_3 g f) (argumentInProof_438 : (f.map (Int.castRingHom ℚ)).natDegree ≠ 0) :
+    FormCondition_2 g (natDegreeInProof_22 _ argumentInProof_438) := by
   have hdegImpl : (f.map (Int.castRingHom ℚ)).natDegree ≤ g :=
     (natDegree_map_le).trans hf.1
   have hg : 1 ≤ g := by omega

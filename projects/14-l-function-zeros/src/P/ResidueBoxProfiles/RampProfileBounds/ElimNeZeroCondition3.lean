@@ -213,7 +213,7 @@ theorem maxElim_2 : ElimNeZeroCondition_8 := by
   have hC : C' * Real.log sc.T ≤ u := by
     have hcCImpl : C' ≤ ((max 16000 ⌈C'⌉₊ : ℕ) : ℝ) :=
       le_trans (Nat.le_ceil C') (by exact_mod_cast le_max_right _ _)
-    have differentiableOnEqExp : ((max 16000 ⌈C'⌉₊ : ℕ) : ℝ) * Real.log sc.T ≤ Real.log h := by
+    have argumentInProof_397 : ((max 16000 ⌈C'⌉₊ : ℕ) : ℝ) * Real.log sc.T ≤ Real.log h := by
       rw [← Real.log_pow]
       exact Real.log_le_log (by positivity) hR.env.maxBound
     have hL0Impl : 0 ≤ Real.log sc.T := by linarith

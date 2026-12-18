@@ -127,10 +127,10 @@ theorem indepGtZMod {q n : ℕ} [NeZero q] [NeZero n] {x : MixedSampleSpace → 
     rw [ZMod.natCast_eq_natCast_iff']
     exact h4
 
-theorem spanIdentity_63 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦)
+theorem spanIdentity_63 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦)
     {κ : Type} [Fintype κ] (p : κ → Prop) [DecidablePred p] {u : κ → X} (hu : ∀ k, p k → u k ∈ 𝒦) :
     boxSum (Finset.univ.filter p) u = boxSum Finset.univ fun k => if p k then u k else 0 := by
-  refine SmulBoxMatrixInfixlData.spanIdentity_28 h (fun i hi => hu i (Finset.mem_filter.1 hi).2) (fun i _ => ?_) fun z _ => ?_
+  refine IsPairingAdditiveCone.spanIdentity_28 h (fun i hi => hu i (Finset.mem_filter.1 hi).2) (fun i _ => ?_) fun z _ => ?_
   · split_ifs with hp
     · exact hu i hp
     · exact h.zero

@@ -49,28 +49,28 @@ theorem iccEqPrimes (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (c₀ 
   have hPowEqBy_11 : ∀ P ∈ ω.S, 100 * (P : ℝ) * S ^ 60 ≤ q₁ := by
     intro P hP'
     have h1 := hNormEqBy_5 P hP'
-    have memComplSingletonIff : (0 : ℝ) ≤ S ^ 20 := by positivity
+    have argumentInProof_436 : (0 : ℝ) ≤ S ^ 20 := by positivity
     calc 100 * (P : ℝ) * S ^ 60 = 100 * (P : ℝ) * S ^ 40 * S ^ 20 := by ring
-      _ ≤ q * S ^ 20 := mul_le_mul_of_nonneg_right h1 memComplSingletonIff
+      _ ≤ q * S ^ 20 := mul_le_mul_of_nonneg_right h1 argumentInProof_436
       _ ≤ q₁ := hqqImpl
   obtain ⟨f, hfm, hfb, hf, hOneNeZeroIdentity⟩ := hc₁ w ω β S G Ls l η q₁ U hreg hAlgebraMapLeT hL hSLImpl hPL hPowEqLeTrans_41 hBallMembership toBlocksInProof_2 hPowLeG_3 hPInProof_5 hPInProof_4
     hη hLe_61 hLBound_2 hl hP hPowEqBy_11 measurableSetInProof_34 extInProof hIccMembership h
   have hSBound_7 : 1 / η ≤ S := hLBound_2.trans hLipschitzOnWithIdentity
-  have differentiableOnEqExp : ∀ P ∈ ω.S, Real.log P ≤ S := fun P hP' => (hPL P hP').trans hLipschitzOnWithIdentity
+  have argumentInProof_397 : ∀ P ∈ ω.S, Real.log P ≤ S := fun P hP' => (hPL P hP').trans hLipschitzOnWithIdentity
   have unitInProof_3 : w.MatrixPosCardBitsData ω S 1 (fun _ : Unit => q₁) := by
     intro _
     refine ⟨hPInProof_4, fun P hP' => ?_⟩
     have := hPowEqBy_11 P hP'
     have hP0 : (0 : ℝ) ≤ P := Nat.cast_nonneg _
-    have memComplSingletonIff : S ^ 20 ≤ S ^ 60 := pow_le_pow_right₀ (by linarith) (by norm_num)
+    have argumentInProof_436 : S ^ 20 ≤ S ^ 60 := pow_le_pow_right₀ (by linarith) (by norm_num)
     simp only [pow_one]
     nlinarith
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := by linarith
+  have argumentInProof_405 : (0 : ℝ) ≤ l := by linarith
   have hS2 : S + 1 ≤ l := by
     have : S ^ 2 ≤ S ^ 60 := pow_le_pow_right₀ (by linarith) (by norm_num)
     nlinarith
-  have hll : l * (S + 1) ≤ l * l := mul_le_mul_of_nonneg_left hS2 hAlgebraMapNeZero
-  have hLogBound_44 : l * Ls ^ c₁ ≤ l * S := mul_le_mul_of_nonneg_left hPowEqLeTrans_41 hAlgebraMapNeZero
+  have hll : l * (S + 1) ≤ l * l := mul_le_mul_of_nonneg_left hS2 argumentInProof_405
+  have hLogBound_44 : l * Ls ^ c₁ ≤ l * S := mul_le_mul_of_nonneg_left hPowEqLeTrans_41 argumentInProof_405
   have hB : l * Ls ^ c₁ ≤ G := by nlinarith
   have hB' : l * Ls ^ c₁ + 2 * S ^ 30 ≤ G := by nlinarith
   have hlength : Ls ≤ Ls ^ 2 := by nlinarith
@@ -85,7 +85,7 @@ theorem iccEqPrimes (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (c₀ 
     have h2 : Ls * (702 / S) ≤ 1 := by
       rw [mul_div_assoc', div_le_one hS0]; linarith
     linarith
-  have key := PairMemDomUpperData.primesGtToNNReal_3 (l := l) hreg hη hLe_61 hSBound_7 differentiableOnEqExp elimSym_2 unitInProof_3 hqqImpl hfm hfb hf hB hB' he heImpl
+  have key := PairMemDomUpperData.primesGtToNNReal_3 (l := l) hreg hη hLe_61 hSBound_7 argumentInProof_397 elimSym_2 unitInProof_3 hqqImpl hfm hfb hf hB hB' he heImpl
     hce hOneNeZeroIdentity
   have hptImpl : (fun (_ : Nat.Primes) (_ : Unit) => digitsInProof fun μ => (maxMin_5 η (μ / l)).toNNReal) =
       fun (_ : Nat.Primes) (_ : Unit) => digitsInProof fun μ => (maxMin_2 η (μ / l)).toNNReal := rfl
@@ -93,7 +93,7 @@ theorem iccEqPrimes (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (c₀ 
   refine key.mono' ?_ ?_
   · have hL2 : (2 : ℝ) ≤ Ls ^ 2 := by nlinarith
     have hClosedBallMembership : (0 : ℝ) ≤ l * Ls ^ c₁ := by positivity
-    have h1 : 2 * S ^ 30 ≤ l * Ls ^ c₁ := le_trans hPowLeA (le_mul_of_one_le_right hAlgebraMapNeZero hPowEqOneLePow_23)
+    have h1 : 2 * S ^ 30 ≤ l * Ls ^ c₁ := le_trans hPowLeA (le_mul_of_one_le_right argumentInProof_405 hPowEqOneLePow_23)
     have h2 : l * Ls ^ c₁ * 2 ≤ l * Ls ^ c₁ * Ls ^ 2 := mul_le_mul_of_nonneg_left hL2 hClosedBallMembership
     have h3 : l * Ls ^ c₁ + 2 * S ^ 30 ≤ l * Ls ^ (c₁ + 2) := by
       rw [pow_add, ← mul_assoc]

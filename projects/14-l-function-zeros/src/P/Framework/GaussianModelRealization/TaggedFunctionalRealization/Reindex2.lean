@@ -60,7 +60,7 @@ theorem ackMembershipBound (b : κ → R) (a : ι → C) (m : Matrix κ ι ℚ) 
         exact_mod_cast (infinitePlaceLeLogHeight r _ b a _).trans (sum_le_sum fun k _ => infinitePlaceLeLogHeight r _ b a _)
     _ ≤ _ := sum_le_sum fun k _ => sum_le_sum fun i _ => matrixLeAckMembership r b a k i _
 
-section ultralimit
+section tendstoGt
 variable {S : Type} (𝒰 : Ultrafilter S) (r : S → PreorderMatrixColTagData C R)
   (h : ∀ b a, ∃ B : ℝ, ∀ᶠ σ in (𝒰 : Filter S), (r σ).ackMembership b a ≤ B)
 include h
@@ -98,6 +98,6 @@ theorem existsTendstoFilter : ∃ r' : PreorderMatrixColTagData C R, ∀ {ι κ 
                 ((hN b a t).add (hN b' a' t')),
               le_of_tendsto_of_tendsto' ((hN b a t).add (hN b' a' t')) (hN _ _ _)
                 fun σ => ((r σ).block b b' a a' t t' w).2⟩ }, hN⟩
-end ultralimit
+end tendstoGt
 
 end ArithmeticProofFramework.FlatRealization.InfMonoPreorderTheory

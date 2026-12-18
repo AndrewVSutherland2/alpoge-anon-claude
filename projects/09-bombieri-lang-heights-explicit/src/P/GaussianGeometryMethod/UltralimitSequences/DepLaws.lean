@@ -102,7 +102,7 @@ def DepMatrixCondition_5 (wittVector_4 : matrixInProof_2 dep → ℝ) : Prop := 
   K.subsemiringMvPolynomial F ((N : ℝ≥0) • G.wt dep s t) y (N * K.erImpl 50) 10 (K.Q ^ 10) →
   N * (K.depthWeightedSum wittVector_4 (G.wt dep s t) - K.erImpl 9 * K.lam * K.J) ≤ Real.log (q : ℕ) * (A.pl q).b y Λ
 def SubgroupEquivLogCondition : Prop := ∀ z, ExpLogCondition_2 K q PrimrecConstCondition z →
-  ∃ h : subgroupEquiv, Real.log (q : ℕ) * dist (h • Λ) Λ ≤ K.erImpl 10 * K.J ∧ subalgebraMvPolynomial (submoduleInProof_21 h F) (G.finrankIdentity dep z F) K.π
+  ∃ h : mixedRenamingGroup, Real.log (q : ℕ) * dist (h • Λ) Λ ≤ K.erImpl 10 * K.J ∧ subalgebraMvPolynomial (submoduleInProof_21 h F) (G.finrankIdentity dep z F) K.π
 def MatrixDepCondition (ω : ι → ℝ≥0) (p : A.X q) : Prop := ∀ x : A.M.F,
   K.subsemiringMvPolynomial F (G.wt dep 0 fun β => ω (G.FamElimInrDepNilData.submatrixIdentity β)) x (K.erImpl 50) 10 (K.Q ^ 10) →
   Real.log (q : ℕ) * dist p Λ ≤ K.J * (radius x.shiftByNegFirstMoment + K.erImpl 10) ∧ ∀ v : A.M.F,
@@ -115,7 +115,7 @@ structure DepPrimesMatrixDepData (K : RealDepData d n) (dep : ι → ℕ) (τ : 
   F : matrixInProof_2 dep → submoduleInProof_16
   wittVector_4 : matrixInProof_2 dep → ℝ
   PrimrecConstCondition : ι → ℕ
-  mv : (ι → ℤ) → subgroupEquiv
+  mv : (ι → ℤ) → mixedRenamingGroup
   mem : q ∈ K.S.W
   integralIdentity : (A.pl q).integralIdentity Λ = 0
   hElimGt : LocMeasureCondition F wittVector_4 0
@@ -148,7 +148,7 @@ def submoduleInProof_47 (T : A.M.Sub Unit) (U : matrixDep_5 A n (matrixInProof_2
   A.IsStepGenerated T ∧ -d.deg T + 4 ≤ c * K.D₀ ∧ K.S.EvalGtNcardCondition (c * K.μ) fun P => P ≠ a.q ∧
     ∀ E, ZModCondition ((P : ℕ) ^ n) a.F E (90 * K.π) → RealValuedLattice.rankDistance (A.red P T) (U P E) ≤ ϱ
 def SubgroupEquivLocCondition (U : matrixDep_5 A n (matrixInProof_2 dep)) : Prop := ∀ P ∈ K.S.W, P ≠ a.q → ∀ E, IsUniformLocal (fun ω α => E α ω) →
-  ∀ h : subgroupEquiv, (∀ α, moveVar h (E α) = E α) → ((A.res P).act.hom h).app Unit (U P E) = U P E
+  ∀ h : mixedRenamingGroup, (∀ α, moveVar h (E α) = E α) → ((A.res P).act.hom h).app Unit (U P E) = U P E
 structure DepSubMembershipFinDepData where
   x : (FamElimInrDepNilData dep → ℝ≥0) → (FamElimInrDepNilData dep → ℝ≥0) → A.M.F
   subMembership : (FamElimInrDepNilData dep → ℝ≥0) → (FamElimInrDepNilData dep → ℝ≥0) → ℝ → ℤ

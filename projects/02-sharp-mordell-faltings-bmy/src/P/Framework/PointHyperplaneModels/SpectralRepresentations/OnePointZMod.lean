@@ -40,19 +40,19 @@ theorem smulIdentity_4 (c : ℝ≥0) (γ γ' : BoundedWeight) (s t) : B.onePoint
   rw [onePointZMod_31, smulEqSetoid, smulEqSetoid, ← boxIdentity, onePointZMod_31]
 theorem setoidIdentitySetoidEq (h : s ≠ t) (γ γ' δ δ' : BoundedWeight) :
     B.onePointZMod_31 (γ.add δ) (γ'.add δ') s t = B.onePointZMod_31 γ γ' s t ⊞₂ B.onePointZMod_31 δ δ' s t := by
-  rw [onePointZMod_31, setoidIdentity_25, setoidIdentity_25, IdealIndRenameBindData.elimBoxEq_2 ((B.ofWeight δ).setoidInProof_4 h) ((B.ofWeight δ').setoidInProof_4 h.symm)
+  rw [onePointZMod_31, setoidIdentity_25, setoidIdentity_25, ConePairingsCancelAt.elimBoxEq_2 ((B.ofWeight δ).setoidInProof_4 h) ((B.ofWeight δ').setoidInProof_4 h.symm)
     (setoidInProof_6 (B.topBoxCondition _ _) h) (setoidInProof_10 (B.topBoxCondition _ _) h) (setoidInProof_10 (B.topBoxCondition _ _) h.symm)
     (setoidInProof_6 (B.topBoxCondition _ _) h.symm) (setoidInProof_10 (B.topBoxCondition _ _) h.symm), onePointZMod_31, onePointZMod_31]
 private theorem setoidIdentity_23 (h : s ≠ t) (γ γ' δ' : BoundedWeight) :
     B.onePointZMod_31 γ γ' s t ⊞₂ ((B.ofWeight δ').pointFiltration s ⊞₂ (B.ofWeight γ').pointFiltration s) = (B.ofWeight (γ.add δ')).pointFiltration s := by
-  rw [onePointZMod_31, setoidIdentity_25, IdealIndRenameBindData.hnEq ((B.ofWeight γ').setoidInProof_4 h.symm) (setoidInProof_10 (B.topBoxCondition _ _) h.symm)
+  rw [onePointZMod_31, setoidIdentity_25, ConePairingsCancelAt.hnEq ((B.ofWeight γ').setoidInProof_4 h.symm) (setoidInProof_10 (B.topBoxCondition _ _) h.symm)
     (setoidInProof_10 (B.topBoxCondition _ _) h.symm)]
 theorem distEqIntegral_4 (h : s ≠ t) (γ γ' δ δ' : BoundedWeight) : dist (B.onePointZMod_31 γ γ' s t) (B.onePointZMod_31 δ δ' s t) ^ 2 =
     (∫ μ, ((γ.1 μ - γ'.1 μ : ℝ) - (δ.1 μ - δ'.1 μ : ℝ)) ^ 2 ∂B.m) / 2 := by
   have topInProof := (B.ofWeight (δ'.add γ')).setoidInProof_4 h
-  have par : ∀ η η', IdealIndRenameBindData ((B.ofWeight (δ'.add γ')).pointFiltration s) ((B.ofWeight (δ'.add γ')).pointFiltration t) (B.onePointZMod_31 η η' s t) :=
-    fun η η' => IdealIndRenameBindData.box topInProof (setoidInProof_6 (B.topBoxCondition _ _) h) (setoidInProof_10 (B.topBoxCondition _ _) h)
-  rw [← IdealIndRenameBindData.distBound topInProof (par γ γ') (par δ δ'), setoidIdentity_25, B.setoidIdentity_23 h, boxMidIdentityEq ((B.ofWeight δ').pointFiltration s),
+  have par : ∀ η η', ConePairingsCancelAt ((B.ofWeight (δ'.add γ')).pointFiltration s) ((B.ofWeight (δ'.add γ')).pointFiltration t) (B.onePointZMod_31 η η' s t) :=
+    fun η η' => ConePairingsCancelAt.box topInProof (setoidInProof_6 (B.topBoxCondition _ _) h) (setoidInProof_10 (B.topBoxCondition _ _) h)
+  rw [← ConePairingsCancelAt.distBound topInProof (par γ γ') (par δ δ'), setoidIdentity_25, B.setoidIdentity_23 h, boxMidIdentityEq ((B.ofWeight δ').pointFiltration s),
     B.setoidIdentity_23 h, (B.topBoxCondition _ _).distIdentity_57, (B.distEqSubmodule _ _).1]
   congr 2 with μ
   simp only [BoundedWeight.add, NNReal.coe_add]
@@ -75,19 +75,19 @@ theorem powEqZeroIffTwoNeZeroEq (h : s ≠ t) {γ γ' δ δ' : BoundedWeight} (e
   simp only [zero, integral_zero, zero_div] at this
   exact dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 this)
 theorem logbPrimeIdentity_6 (hst : s ≠ t) (hsuImpl : s ≠ u) (htu : t ≠ u) (γ γ' : BoundedWeight) :
-    B.onePointZMod_31 γ γ' s t ⊞₂ B.onePointZMod_31 γ γ' s u = (2 : ℝ≥0) • (B.ofWeight (γ.logbPrime γ')).pointFiltration s := by
-  have diff : ∀ μ, γ.1 μ + (γ'.logbPrime γ).1 μ = (γ.logbPrime γ').1 μ + γ'.1 μ := fun μ => by
+    B.onePointZMod_31 γ γ' s t ⊞₂ B.onePointZMod_31 γ γ' s u = (2 : ℝ≥0) • (B.ofWeight (γ.sub γ')).pointFiltration s := by
+  have diff : ∀ μ, γ.1 μ + (γ'.sub γ).1 μ = (γ.sub γ').1 μ + γ'.1 μ := fun μ => by
     change γ.1 μ + (γ'.1 μ - γ.1 μ) = γ.1 μ - γ'.1 μ + γ'.1 μ
     rw [add_tsub_eq_max, tsub_add_eq_max]
-  have supportIdentity : pairing (B.ofWeight (γ.logbPrime γ')) (B.ofWeight (γ'.logbPrime γ)) = 0 := by
+  have supportIdentity : pairing (B.ofWeight (γ.sub γ')) (B.ofWeight (γ'.sub γ)) = 0 := by
     rw [B.pairing_ofWeight_eq_integral]
     refine integral_eq_zero_of_ae (.of_forall fun μ => ?_)
     change ((γ.1 μ - γ'.1 μ : ℝ≥0) : ℝ) * (γ'.1 μ - γ.1 μ : ℝ≥0) = 0
     rcases le_total (γ.1 μ) (γ'.1 μ) with le | le <;> simp [tsub_eq_zero_of_le le]
-  have par : IdealIndRenameBindData ((B.ofWeight (γ'.logbPrime γ)).pointFiltration t) ((B.ofWeight (γ'.logbPrime γ)).pointFiltration u) ((B.ofWeight (γ.logbPrime γ')).pointFiltration s) := by
-    rw [IdealIndRenameBindData, (B.topBoxCondition _ _).matrixEqZero_12 supportIdentity, (B.topBoxCondition _ _).matrixEqZero_12 supportIdentity, add_zero]
+  have par : ConePairingsCancelAt ((B.ofWeight (γ'.sub γ)).pointFiltration t) ((B.ofWeight (γ'.sub γ)).pointFiltration u) ((B.ofWeight (γ.sub γ')).pointFiltration s) := by
+    rw [ConePairingsCancelAt, (B.topBoxCondition _ _).matrixEqZero_12 supportIdentity, (B.topBoxCondition _ _).matrixEqZero_12 supportIdentity, add_zero]
   rw [B.powEqZeroIffTwoNeZeroEq hst diff, B.powEqZeroIffTwoNeZeroEq hsuImpl diff, onePointZMod_31, onePointZMod_31,
-    IdealIndRenameBindData.hnEq ((B.ofWeight _).setoidInProof_4 htu) par par, ← one_add_one_eq_two, ← addIdentity_5, _root_.one_smul]
+    ConePairingsCancelAt.hnEq ((B.ofWeight _).setoidInProof_4 htu) par par, ← one_add_one_eq_two, ← addIdentity_5, _root_.one_smul]
 end SpectralRepresentation
 
 end ArithmeticProofFramework.ResidueGeometry

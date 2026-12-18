@@ -264,21 +264,21 @@ theorem hstrictErr : TowerSizeCondition_2 := by
     (fun i O hO l => (hHstrictIdentity_2.2 i ⟨P.pt, hP i⟩).2 A m (a i) (σ l) (ha i).1 (hA.2.2.1 l) O hO) b N₁
     hbest
   rw [← hzvImpl]
-  have hConstantCoeffEqZero : φ ≠ 0 := by
+  have argumentInProof_407 : φ ≠ 0 := by
     rintro rfl
     exact hK.1 (zero_smul _ _)
   have hValueNonneg_22 : ∀ i, κ i ≠ 0 := fun i => fNeZero ⟨P.pt, hP i⟩ (hκ i).1
-  have hvne : ∀ f : V.K, AlgOfSize g 𝒜.τ f → f ≠ 0 → z.val f ≠ 0 := fun f hf rEqZero =>
-    ((injectiveAlgebraMap_25 F 𝒢 (g + 1) 2 (g + 1)).2.2.2.2.1 f (hR0Impl 0 (by norm_num)) (hreg f hf)).1 rEqZero
+  have hvne : ∀ f : V.K, AlgOfSize g 𝒜.τ f → f ≠ 0 → z.val f ≠ 0 := fun f hf argumentInProof_438 =>
+    ((injectiveAlgebraMap_25 F 𝒢 (g + 1) 2 (g + 1)).2.2.2.2.1 f (hR0Impl 0 (by norm_num)) (hreg f hf)).1 argumentInProof_438
   set x : T → ℝ := fun w => -(c w : ℝ) * Real.log (⨆ i, w.1.norm (z.val (h w i))) +
     Real.log (⨆ i, w.1.norm (z.val (j w i))) - w.1.logNorm with hxdef
   obtain ⟨hfin, hSupportIdentity⟩ := logNormEqPlace hPL (fun i => z.val (κ i)) (fun i => hvne _ (hκ i).2 (hValueNonneg_22 i))
-    (z.val φ) (hvne _ hφ hConstantCoeffEqZero) b T x
+    (z.val φ) (hvne _ hφ argumentInProof_407) b T x
   have key := hgf (logInProof N₁ (size (a₂ + dimInProof a₂ 4)) *
       (N₁ ^ (g + 1) * logInProof N₁ (size (a₂ + dimInProof a₂ 5))))
     (logNormInProof_3 (fun i => z.val (κ i)) (z.val φ) b T x) hfin (fun w => by
       refine arithmeticErrCondition (Φ := Φ) (fun u hu => hcen.1.mem_toFinset.2 hu) ?_
-      obtain ⟨hq, hqv, -⟩ := hdivImpl (κ (b w)) φ (hreg _ (hκ _).2) (hreg _ hφ) hConstantCoeffEqZero
+      obtain ⟨hq, hqv, -⟩ := hdivImpl (κ (b w)) φ (hreg _ (hκ _).2) (hreg _ hφ) argumentInProof_407
       by_cases hw : w ∈ T
       · have hDw := hD ⟨w, hw⟩
         have hpf := hCF k V q s 𝒜 aevalEqPolynomial K φ (κ (b w)) (b w) (Y ⟨w, hw⟩) (W ⟨w, hw⟩) (c ⟨w, hw⟩) (h ⟨w, hw⟩)

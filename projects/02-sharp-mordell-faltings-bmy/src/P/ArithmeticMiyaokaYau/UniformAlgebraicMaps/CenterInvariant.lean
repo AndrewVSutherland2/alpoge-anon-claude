@@ -79,7 +79,7 @@ theorem oneBoundBoundedDegree : HeightTransferCondition := by
       (fun _ _ ρ hLamIdentity_20 i => A.pull (ρ := fun p => ⟨(ρ p).1, i p⟩) hS.2 (hLamIdentity_20.matrixGt_2.lamGt_5 _))
       (fun _ _ ρ hLamIdentity_20 i => A.pull (ρ := fun p => ⟨(ρ p).1, i p⟩) hT.2 (hLamIdentity_20.matrixGt_2.lamGt_5 _))⟩
   obtain ⟨c, algebraMapIdentity_3, hc⟩ := hA P V κ a R keyInProof_5 inrGt thin _ _ hQ
-  obtain ⟨C, submoduleMembership_4, hC⟩ := hLe P I J _ (fun π => c π * ⌈(ε π)⁻¹⌉₊) hS.1 hT.1 (inrInlGt D subringInProof_7 inrGt hQ) (algebraMapIdentity_3.mul gamSubring.primeLogbPrime)
+  obtain ⟨C, submoduleMembership_4, hC⟩ := hLe P I J _ (fun π => c π * ⌈(ε π)⁻¹⌉₊) hS.1 hT.1 (inrInlGt D subringInProof_7 inrGt hQ) (algebraMapIdentity_3.mul gamSubring.natCeil)
   refine ⟨fun π => c π + |C π|, algebraMapIdentity_3.ofRealIdentity_3.lamGtAdd submoduleMembership_4.mulIdentityNatAbs, fun π hε hm σ y hy E _ _ _ X hE => ?_⟩
   have hn : (0 : ℝ) < n π + 1 := by positivity
   have efImpl : ∀ {k : Type} [Field k] (x : V π → k) (v v' : AbsoluteValue k ℝ), (n π + 1) * f π ⟨k, x, v⟩ =

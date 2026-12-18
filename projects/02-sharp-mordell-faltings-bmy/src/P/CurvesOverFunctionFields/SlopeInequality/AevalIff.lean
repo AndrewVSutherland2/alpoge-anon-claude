@@ -29,12 +29,12 @@ theorem aevalIff_45 : InterCondition_10 := by
     | _ m ih =>
     intro hm
     obtain ⟨q, hq, hq0Impl, ho⟩ : ∃ q ∈ V, q ≠ 0 ∧ P.valuationIdentity q = m := by
-      obtain ⟨f, hf, rEqZero, ho⟩ := (evalEqPow (E - .single P (m : ℤ))).2.2.2.2.1 (by rw [aevalLeTotalDegree, finsuppEqMul]; omega) P
+      obtain ⟨f, hf, argumentInProof_438, ho⟩ := (evalEqPow (E - .single P (m : ℤ))).2.2.2.2.1 (by rw [aevalLeTotalDegree, finsuppEqMul]; omega) P
       have h1 : P.valuationIdentity (z ^ E P * f) = m := by
-        rw [cl.unfoldVAdd k F P _ _ (zpow_ne_zero _ hz0Impl) rEqZero, P.valuationIdentityIdentity cl.unfoldVAdd hz0Impl, hz]
+        rw [cl.unfoldVAdd k F P _ _ (zpow_ne_zero _ hz0Impl) argumentInProof_438, P.valuationIdentityIdentity cl.unfoldVAdd hz0Impl, hz]
         simp only [Finsupp.sub_apply, Finsupp.single_eq_same] at ho
         omega
-      refine ⟨_, ⟨?_, (hloc _ _ _).2 (Or.inr (by omega))⟩, mul_ne_zero (zpow_ne_zero _ hz0Impl) rEqZero, h1⟩
+      refine ⟨_, ⟨?_, (hloc _ _ _).2 (Or.inr (by omega))⟩, mul_ne_zero (zpow_ne_zero _ hz0Impl) argumentInProof_438, h1⟩
       have := withZeroExpLeExpLe cl.placeCondition (sub_le_self E (Finsupp.single_nonneg.2 (by positivity))) hf
       simpa [zpow_ne_zero _ hz0Impl] using this
     obtain ⟨q1Impl, q2Impl⟩ := aevalEqPolynomial q (Or.inr (by omega))

@@ -178,13 +178,13 @@ end
 
 variable {D : Dt} {x y w w' : MatrixMvPolynomialCondition D.n ℝ}
 theorem adjoinEqA {z : ℤ} (h : |z| ≤ X) : |(z : ℝ)| ≤ (X : ℝ) ^ 1 := by rw [pow_one]; exact_mod_cast h
-theorem castLeSubmodule_2 {Y : ℕ} (s : MatrixDerivationCondition D.L X) (u : X ≤ Y) : MatrixDerivationCondition D.L Y := ⟨s.1.trans u, fun i j k => (s.2 i j k).trans (Nat.cast_le.2 u)⟩
-theorem supportLeLog (s : MatrixDerivationCondition D.L X) (h : ElimInlCondition X k w) : Bd X (k + 1 + 1) (ad D.L ℝ w) := fun i j => by
+theorem castLeSubmodule_2 {Y : ℕ} (s : Small D.L X) (u : X ≤ Y) : Small D.L Y := ⟨s.1.trans u, fun i j k => (s.2 i j k).trans (Nat.cast_le.2 u)⟩
+theorem supportLeLog (s : Small D.L X) (h : ElimInlCondition X k w) : Bd X (k + 1 + 1) (ad D.L ℝ w) := fun i j => by
   rw [ad, Matrix.sum_apply]
   exact inlIdentity_2 s.1 h (v' := fun r => D.L.c r i j) fun r => adjoinEqA (s.2 r i j)
-theorem matrixTrace (s : MatrixDerivationCondition D.L X) : Bd X 4 (isKillingDistinct D.L ℝ) := fun i j => by
+theorem matrixTrace (s : Small D.L X) : Bd X 4 (killingMatrix D.L ℝ) := fun i j => by
   have c : ∀ i, Bd X 1 (SiegelModularVarieties.matrixInProof_33 (D.L.c i)) := fun i j r => adjoinEqA (s.2 i j r)
-  simpa [isKillingDistinct, trace, SiegelModularVarieties.matrixInProof_33, dotProduct, mul_apply] using
+  simpa [killingMatrix, trace, SiegelModularVarieties.matrixInProof_33, dotProduct, mul_apply] using
     inlIdentity_2 s.1 (k' := 0) (v' := 1) (fun r => (c i).mul s.1 (c j) r r) fun r => by simp
 
 variable (X) (N h : Fin a → MatrixMvPolynomialCondition D.n ℝ) (p p' : FlipCondition D.n ℝ) (l : Fin D.n → Fin a → ℤ) (ℓ : Fin a → ℝ)
@@ -199,12 +199,12 @@ def E (i : Fin D.n) : ℝ := Real.exp (∑ m, ℓ m * l i m)
 def mvPolynomialInProof_6 (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := ∀ i, q p y i i ≤ X * E l ℓ i ^ 2
 structure BsImpl : Prop where
   b : IsLarge X
-  sl : MatrixDerivationCondition D.L X
+  sl : Small D.L X
   e : p * p' = 1
   matrixInProof_104 : ∀ m i, submoduleInProof_3 (h m) (l i m) (pᵀ i)
   dom : ∀ i k j, 0 < l i k → 0 ≤ l i j
   two : ∀ k, ∀ j ≤ k, submoduleInProof_3 (h k) 2 (N j)
-  sz : Bd X 1 p ∧ Bd X 1 p' ∧ Bd X 1 (isKillingDistinct D.L ℝ)⁻¹ ∧ ∀ k, ‖h k‖ ≤ X
+  sz : Bd X 1 p ∧ Bd X 1 p' ∧ Bd X 1 (killingMatrix D.L ℝ)⁻¹ ∧ ∀ k, ‖h k‖ ≤ X
   fl : ∀ x ∈ D.X, ∀ r, (0 ≤ r → ∃ y, ComapIdentitySubmoduleCondition_2 N r x y) ∧ ∀ y, ComapIdentitySubmoduleCondition_2 N r x y → ∀ r' y', ComapIdentitySubmoduleCondition_2 N r' y y' ↔ ComapIdentitySubmoduleCondition_2 N (r' + r) x y'
   flipCondition : ∀ Y, X ≤ Y → ∀ k, ∀ x ∈ D.X, Bd Y 5 (D.summableGtExp x) → ∀ t, 0 ≤ t → ∀ y, ComapIdentitySubmoduleCondition_2 N (t • subMemSubmodule k) x y → ∀ i, q p y i i * (1 + t) ^ l i k ≤ iteratedTower 6 Y
   hg : ∀ k, ∀ x ∈ D.X, ∃ w₁ w₂, submoduleInProof_3 (h k) 1 w₁ ∧ submoduleInProof_3 (h k) 2 w₂ ∧ ∀ u y, submoduleInProof_3 (h k) 2 u → D.subringInProof_7 (I • comapIdentity u) x y → PpImpl D.L y (h k + w₁ + w₂)
@@ -304,8 +304,8 @@ theorem low (hy : y ∈ D.X) (u : mvPolynomialInProof_6 X p l ℓ y) (c : Matrix
   have n := s.sl.1
   have κ := s.sz.2.2.1
   have B := s.sz.2.1.mul n (((κ.mul n (s.mvPolynomialEqAeval hy u)).mul n κ).mul n s.sz.2.1.algebraicIndependentEqZero) i i
-  have d : IsUnit (isKillingDistinct D.L ℝ).det := (detNeZero D.mem).isUnit
-  have := integralBoundEqZero_5 (v := diagonal (E l ℓ) *ᵥ c) (pullPosSemidef (p := p) z) (M := p' * ((isKillingDistinct D.L ℝ)⁻¹ * D.summableGtExp (existsCastSubmatrix h ℓ *ᵥ y) * (isKillingDistinct D.L ℝ)⁻¹ * p'ᵀ)) (by
+  have d : IsUnit (killingMatrix D.L ℝ).det := (detNeZero D.mem).isUnit
+  have := integralBoundEqZero_5 (v := diagonal (E l ℓ) *ᵥ c) (pullPosSemidef (p := p) z) (M := p' * ((killingMatrix D.L ℝ)⁻¹ * D.summableGtExp (existsCastSubmatrix h ℓ *ᵥ y) * (killingMatrix D.L ℝ)⁻¹ * p'ᵀ)) (by
     show _ * -(_ * matrixInProof_21 D.L _) * _ * (_ * (_ * -(_ * matrixInProof_21 D.L _) * _ * _)) = _
     simp only [mul_neg, neg_mul, neg_neg, Matrix.mul_assoc, nonsing_inv_mul_cancel_left _ _ d]
     rw [← Matrix.mul_assoc p, s.e, Matrix.one_mul, ← Matrix.mul_assoc (matrixInProof_21 _ _), matrixEqOne_6 (yMemPts z).1, Matrix.one_mul,

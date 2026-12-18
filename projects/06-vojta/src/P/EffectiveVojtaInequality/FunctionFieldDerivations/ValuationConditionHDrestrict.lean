@@ -6,7 +6,7 @@ namespace Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl
 open ArithmeticProofFramework NumberField Module AbcStatement Height Arithmetic.V
 open Arithmetic.WittVectorMethod.Core (ModelInProof)
 open Arithmetic.V.FinitePlaceCoreTheory (FrameTopSideSideData PrimeWittVectorCondition_4)
-open Arithmetic.V.EffectiveForm (ValuationCondition Bounded CardBoundedDegreeCondition)
+open Arithmetic.V.EffectiveForm (IsGrowthFunction Bounded CardBoundedDegreeCondition)
 
 private def arithmeticAllDegreesForm_62 (g D c s m : ℕ) : ℕ := g * ((D + c + s + 3) * m * g + 2)
 
@@ -20,49 +20,49 @@ private theorem mvPolynomialBoundedDegree_2 {γ Φ B : Type} [Fintype γ] [Finty
     fun f => ⟨(h.2.2.2.1 f).1.trans hg, fun k => boundedDegree ((h.2.2.2.1 f).2 k) hg⟩,
     fun β => boundedDegree (h.2.2.2.2 β) hg⟩
 
-private theorem xLePow_4 {G : ℕ → ℕ} (hG : ValuationCondition G) {b x : ℕ} (hx : x ≤ b) (i : ℕ) : x ≤ G^[i] b :=
-  hx.trans (hG.bLePow i b)
+private theorem xLePow_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b x : ℕ} (hx : x ≤ b) (i : ℕ) : x ≤ G^[i] b :=
+  hx.trans (hG.le_iterate i b)
 
-private theorem powBoundInProof_457 {G : ℕ → ℕ} (hG : ValuationCondition G) (i b : ℕ) : 2 ≤ G^[i + 1] b := by
+private theorem powBoundInProof_457 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (i b : ℕ) : 2 ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   have := hG.addBound_4 (G^[i] b)
   omega
 
-private theorem addLePow_125 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b)
+private theorem addLePow_125 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b)
     (hji : j ≤ i) : x + y ≤ G^[i + 1] b :=
-  hG.add_memInProof hx (hG.up hy hji)
+  hG.add_le_iterate_succ hx (hG.up hy hji)
 
-private theorem addLePow_147 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b x y : ℕ} (hx : x ≤ G^[j] b) (hy : y ≤ G^[i] b)
+private theorem addLePow_147 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b x y : ℕ} (hx : x ≤ G^[j] b) (hy : y ≤ G^[i] b)
     (hji : j ≤ i) : x + y ≤ G^[i + 1] b :=
-  hG.add_memInProof (hG.up hx hji) hy
+  hG.add_le_iterate_succ (hG.up hx hji) hy
 
-private theorem powBoundInProof_958 {G : ℕ → ℕ} (hG : ValuationCondition G) {g D c s m b : ℕ} (hg : g ≤ b) (hDrestrict : D + c ≤ G g)
+private theorem powBoundInProof_958 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g D c s m b : ℕ} (hg : g ≤ b) (hDrestrict : D + c ≤ G g)
     (hs : s ≤ b) (hm : m ≤ b) : arithmeticAllDegreesForm_62 g D c s m ≤ G^[7] b := by
   have h1 : D + c ≤ G^[1] b := by
     rw [Function.iterate_one]; exact hDrestrict.trans (hG.1 hg)
   have h2 : D + c + s ≤ G^[2] b := addLePow_125 hG h1 (xLePow_4 hG hs 0) (by norm_num)
-  have h3 : D + c + s + 3 ≤ G^[3] b := hG.add_memInProof h2 ((by norm_num : 3 ≤ 1000).trans (hG.powBoundInProof_7 b))
-  have h4 : (D + c + s + 3) * m ≤ G^[4] b := hG.mulLeMax h3 (xLePow_4 hG hm 3)
-  have h5 : (D + c + s + 3) * m * g ≤ G^[5] b := hG.mulLeMax h4 (xLePow_4 hG hg 4)
-  have h6Impl : (D + c + s + 3) * m * g + 2 ≤ G^[6] b := hG.add_memInProof h5 (powBoundInProof_457 hG 4 b)
-  exact hG.mulLeMax (xLePow_4 hG hg 6) h6Impl
+  have h3 : D + c + s + 3 ≤ G^[3] b := hG.add_le_iterate_succ h2 ((by norm_num : 3 ≤ 1000).trans (hG.powBoundInProof_7 b))
+  have h4 : (D + c + s + 3) * m ≤ G^[4] b := hG.mul_le_iterate_succ h3 (xLePow_4 hG hm 3)
+  have h5 : (D + c + s + 3) * m * g ≤ G^[5] b := hG.mul_le_iterate_succ h4 (xLePow_4 hG hg 4)
+  have h6Impl : (D + c + s + 3) * m * g + 2 ≤ G^[6] b := hG.add_le_iterate_succ h5 (powBoundInProof_457 hG 4 b)
+  exact hG.mul_le_iterate_succ (xLePow_4 hG hg 6) h6Impl
 
-private theorem addLePow_140 {G : ℕ → ℕ} (hG : ValuationCondition G) {g l b : ℕ} (hg : g ≤ b) (hl : l ≤ G^[7] b) :
+private theorem addLePow_140 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g l b : ℕ} (hg : g ≤ b) (hl : l ≤ G^[7] b) :
     G (g + l) ≤ G^[9] b ∧ g + G (g + l) ≤ G^[10] b ∧ G (g + G (g + l)) ≤ G^[11] b := by
   have h8Impl : g + l ≤ G^[8] b := addLePow_147 hG (xLePow_4 hG hg 0) hl (by norm_num)
   have h9Impl : G (g + l) ≤ G^[9] b := hG.powBoundInProof_4 h8Impl
   have h10Impl : g + G (g + l) ≤ G^[10] b := addLePow_147 hG (xLePow_4 hG hg 0) h9Impl (by norm_num)
   exact ⟨h9Impl, h10Impl, hG.powBoundInProof_4 h10Impl⟩
 
-private theorem addLePow_159 {G : ℕ → ℕ} (hG : ValuationCondition G) {g m b : ℕ} (hg : g ≤ b) (hm : m ≤ b) :
+private theorem addLePow_159 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g m b : ℕ} (hg : g ≤ b) (hm : m ≤ b) :
     3 * m * g + 4 ≤ G^[5] b := by
   have h2 : 3 * m ≤ G^[3] b :=
-    hG.mulLeMax ((by norm_num : 3 ≤ 1000).trans (hG.powBoundInProof_7 b)) (xLePow_4 hG hm 2)
-  have h3 : 3 * m * g ≤ G^[4] b := hG.mulLeMax h2 (xLePow_4 hG hg 3)
+    hG.mul_le_iterate_succ ((by norm_num : 3 ≤ 1000).trans (hG.powBoundInProof_7 b)) (xLePow_4 hG hm 2)
+  have h3 : 3 * m * g ≤ G^[4] b := hG.mul_le_iterate_succ h2 (xLePow_4 hG hg 3)
   have h4 : 4 ≤ G^[4] b := hG.up ((by norm_num : 4 ≤ 1000).trans (hG.powBoundInProof_7 b)) (by norm_num)
-  exact hG.add_memInProof h3 h4
+  exact hG.add_le_iterate_succ h3 h4
 
-private theorem addLePow_133 {G : ℕ → ℕ} (hG : ValuationCondition G) {g g' m D l k W A C₁ : ℕ} (hg : g ≤ g') (hm : m ≤ g')
+private theorem addLePow_133 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g g' m D l k W A C₁ : ℕ} (hg : g ≤ g') (hm : m ≤ g')
     (hD : D ≤ G g) (hl : l ≤ G^[7] g') (hAddIdentity_12 : k + W ≤ G (g + l)) (hA : A = W + 1) (hC₁ : C₁ = 3 * m * g + 4) :
     G (g' + (g + G (g + l)) + l + D + (k + A) + C₁ + W + 1) ≤ G^[19] g' := by
   obtain ⟨h9Impl, h10Impl, -⟩ := addLePow_140 hG hg hl
@@ -70,7 +70,7 @@ private theorem addLePow_133 {G : ℕ → ℕ} (hG : ValuationCondition G) {g g'
   have hW : W ≤ G^[9] g' := le_trans (by omega) h9Impl
   have hA' : A ≤ G^[10] g' := by
     rw [hA]
-    exact hG.add_memInProof hW ((by norm_num : 1 ≤ 2).trans (powBoundInProof_457 hG 8 g'))
+    exact hG.add_le_iterate_succ hW ((by norm_num : 1 ≤ 2).trans (powBoundInProof_457 hG 8 g'))
   have hD' : D ≤ G^[1] g' := by rw [Function.iterate_one]; exact hD.trans (hG.1 hg)
   have hC' : C₁ ≤ G^[5] g' := hC₁ ▸ addLePow_159 hG hg hm
   have s1 : g' + (g + G (g + l)) ≤ G^[11] g' := addLePow_147 hG (xLePow_4 hG le_rfl 0) h10Impl (by norm_num)
@@ -81,17 +81,17 @@ private theorem addLePow_133 {G : ℕ → ℕ} (hG : ValuationCondition G) {g g'
   have cardGt : g' + (g + G (g + l)) + l + D + (k + A) + C₁ ≤ G^[15] g' := addLePow_125 hG s4Impl hC' (by norm_num)
   have synthInstanceCheckSynthOrder : g' + (g + G (g + l)) + l + D + (k + A) + C₁ + W ≤ G^[16] g' := addLePow_125 hG cardGt hW (by norm_num)
   have valuationSubringMembership : g' + (g + G (g + l)) + l + D + (k + A) + C₁ + W + 1 ≤ G^[17] g' :=
-    hG.add_memInProof synthInstanceCheckSynthOrder ((by norm_num : 1 ≤ 2).trans (powBoundInProof_457 hG 15 g'))
+    hG.add_le_iterate_succ synthInstanceCheckSynthOrder ((by norm_num : 1 ≤ 2).trans (powBoundInProof_457 hG 15 g'))
   exact hG.up (hG.powBoundInProof_4 valuationSubringMembership) (by norm_num)
 
-private theorem addBound_272 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 3 * b + 1 ≤ G b := by
+private theorem addBound_272 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 3 * b + 1 ≤ G b := by
   have h1 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h2 : 3 * b + 1 ≤ (b + 2) ^ 2 := by nlinarith
   exact h2.trans (h1.trans (hG.2 b))
 
 theorem valuationConditionHDrestrict : EffectiveFormLiftCondition_9 := by
   intro gInProof_3 hGG G G' hG hRootInProof_4 argumentInProof_44 γ Φ B _ _ _ s 𝓜 I g δ C hs logHeightInProof_19 logHeightInProof_23 extInProof_2 hδ hC
-  have differentiableAtInProof_33 : ValuationCondition G := hG.1
+  have differentiableAtInProof_33 : IsGrowthFunction G := hG.1
   obtain ⟨D, c₀, hDrestrict, hHDrestrict⟩ := hRootInProof_4 γ Φ B s 𝓜 g hs extInProof_2
   have hsg : s ≤ g := by have := extInProof_2.1; omega
   have quotInProof_5 : Fintype.card Φ ≤ g := by have := extInProof_2.1; omega
@@ -148,7 +148,7 @@ theorem valuationConditionHDrestrict : EffectiveFormLiftCondition_9 := by
     have := addBound_272 differentiableAtInProof_33 g₂
     exact_mod_cast (show 3 * W + 1 ≤ G' g' by omega)
   have liftInProof_38 : (G g₂ : ℝ) ≤ G' g' := by exact_mod_cast hG₂
-  have hOneBound_40 : 1 ≤ G' g' := by have := differentiableAtInProof_33.valuationStrictBound_2 g₂; omega
+  have hOneBound_40 : 1 ≤ G' g' := by have := differentiableAtInProof_33.lt_apply g₂; omega
   refine ⟨min ρ' (1 / (3 * W + 1 : ℝ)), ?_, ?_⟩
   · rcases min_cases ρ' (1 / (3 * W + 1 : ℝ)) with ⟨h, _⟩ | ⟨h, _⟩ <;> rw [h]
     · have := mul_le_mul_of_nonneg_right liftInProof_38 hValuePos_38.le

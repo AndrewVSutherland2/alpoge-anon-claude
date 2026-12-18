@@ -188,7 +188,7 @@ theorem hEInd : PrimeNeZeroCondition_52 := by
   have traceEqZero : IsFixedByStabilizer S (l • entropyFiltration W S) := (submoduleMatrixIsClosed S).1.smul l _ (submoduleMatrix_3 uS.1)
   have mvPolynomialEval_2 : IsFixedByStabilizer L' Q := (submoduleMatrixIsClosed L').1.smul ρ _ (hq.eqv.aevalEqU hIndepIffIdentity_5)
   have hLamEqLamSubmodule : IsPolarToInvariants F' := (matrixCondition hIndepIffAddGt.1).smul l
-  have submoduleZMod_2 : IsFixedByStabilizer (fun ω => E ω + E' ω) F' := (submoduleMatrixIsClosed _).1.smul l _ (submoduleMatrix_3 hIndepIffAddGt.1)
+  have argumentInProof_439 : IsFixedByStabilizer (fun ω => E ω + E' ω) F' := (submoduleMatrixIsClosed _).1.smul l _ (submoduleMatrix_3 hIndepIffAddGt.1)
   have isBigOInProof : IsDeterminedBy N' E' := fun _ _ e => congrArg (digitAt p 0) e
   have hPre : IsDeterminedBy L' E' := fun _ _ e => congrArg (down p j) e
   have hSubmoduleMatrixEqSmul_5 : ∀ c : ℝ≥0, IsFixedByStabilizer N' (c • a) := fun c => (submoduleMatrixIsClosed N').1.smul c _ fa
@@ -214,7 +214,7 @@ theorem hEInd : PrimeNeZeroCondition_52 := by
       (traceEqZero.mono (DependsOnIndATheory.submoduleInjective_2 _ _)) (mvPolynomialEval_2.mono (DependsOnIndATheory.submoduleInjective _ _))).2.2
     rw [pre, boxIdentity, smul_smul, boxMidIdentityEq _ Q, ← hs, ← ZeroSmulMetricSpaceTheory.addIdentity_100,
       boxMidIdentityEq (Q ⊞₂ s • a ⊞₂ l • a) F', boxMidIdentityEq (Q ⊞₂ s • a) (l • a),
-      ← hyEq hFilterIdentity_5 hLamEqLamSubmodule submoduleZMod_2 ((hSubmoduleMatrixEqSmul_5 l).mono isBigOInProof) submoduleZMod_11, boxMidIdentityEq F' (l • a), split,
+      ← hyEq hFilterIdentity_5 hLamEqLamSubmodule argumentInProof_439 ((hSubmoduleMatrixEqSmul_5 l).mono isBigOInProof) submoduleZMod_11, boxMidIdentityEq F' (l • a), split,
       hyEq iA nb fb (traceEqZero.mono o₁) ((hSubmoduleMatrixEqSmul_5 l).mono o₂), hyEq iA nb fb hSubmoduleMatrixEqBox_2 hSubmoduleMatrixEqBox,
           boxMidIdentityEq (l • entropyFiltration W S) (l • a),
       boxMidIdentityEq Q (s • a), prod, addIdentity_5, add_comm l s, boxMidIdentityEq (l • entropyFiltration W S) Q]

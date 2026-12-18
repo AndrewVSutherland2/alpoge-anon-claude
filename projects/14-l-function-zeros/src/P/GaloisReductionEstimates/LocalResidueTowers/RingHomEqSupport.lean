@@ -78,7 +78,7 @@ theorem powIff_44 (F : E.LocalLogConditionRLeTopLeData) (i : Fin F.S.r) (ω ω' 
   rw [ZMod.natCast_eq_natCast_iff', powIdentity_1220 _ i.isLt, powIdentity_1220 _ i.isLt]
 
 theorem finrankBoundMembership (F : E.LocalLogConditionRLeTopLeData) :
-    ∃ 𝒦 : Set E.w.W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ j < F.S.r, entropyFiltration E.w.W (F.X.finrankBound (j + 1)) ∈ 𝒦) ∧
+    ∃ 𝒦 : Set E.w.W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ j < F.S.r, entropyFiltration E.w.W (F.X.finrankBound (j + 1)) ∈ 𝒦) ∧
       entropyFiltration E.w.W F.X.V ∈ 𝒦 ∧ entropyFiltration E.w.W F.X.A ∈ 𝒦 := by
   classical
   have hP : 0 < F.S.P := Nat.pos_of_ne_zero (NeZero.ne _)

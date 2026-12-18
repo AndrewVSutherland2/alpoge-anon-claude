@@ -110,7 +110,7 @@ theorem mulMemTop_6 (ssImpl : ChevalleyGroups.SSImpl) (F : Subfield ℂ) {κ : T
   exacts [(continuousLinearMapInProof i (sub_eq_zero.1 s)).1, (continuousLinearMapInProof i (sub_eq_zero.1 s)).2 _ (Finset.mem_univ _)]
 omit σ
 theorem metricStrictBound {p : ℕ} (e : Loc p) (w : IsNoetherianRingMaximalIdeal e.W e.ϖ) (a : e.K) (q : e.v.ν a < 1) : e.v.ν a ≤ (p : ℝ)⁻¹ := by
-  obtain ⟨-, finsuppStrictBound, w1Impl⟩ := w
+  obtain ⟨-, argumentInProof_399, w1Impl⟩ := w
   have m : ∀ a : e.K, a ∈ e.W ↔ e.v.ν a ≤ 1 := fun a => e.valuationLePow_2 a
   obtain ⟨u, hu⟩ := Ideal.mem_span_singleton'.1 (w1Impl.le ((IsLocalRing.mem_maximalIdeal ⟨a, (m a).2 q.le⟩).2 fun z => by
     obtain ⟨u, hu⟩ := z.exists_left_inv

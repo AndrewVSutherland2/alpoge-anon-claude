@@ -22,8 +22,8 @@ namespace ArtinLSeries.Base.SubringMatrixCondition_2
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ResidueFamilyEstimates ArtinLSeries.RampProfiles ArtinLSeries.Filter
 
 theorem valueNonneg_233 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C₀ c₀ : ℕ, ∀ C c : ℕ, C₀ ≤ C → c₀ ≤ c →
-    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N],
-    InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R →
+    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ) [NeZero N],
+    InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R →
     ∀ (W q q₁ : ℕ) [NeZero W] [NeZero q] [NeZero q₁], (W : ℝ) * sc.T ^ 10 ≤ N → (q : ℝ) * sc.T ^ 10 ≤ W →
       (q₁ : ℝ) * sc.T ^ 10 ≤ q → (16 / ε) ^ m * sc.T ^ c ≤ q₁ →
     ∀ (y : FamImpl w (BoxShearEstimates.Box fun _ : matrixInProof_2 κ m => N)) (R' D o U δ e₁ Λ e : ℝ),
@@ -31,11 +31,11 @@ theorem valueNonneg_233 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
       0 ≤ Λ → Λ ≤ sc.T ^ (1 / 100 : ℝ) → sc.T ^ (1 / 1000 : ℝ) / 20 ≤ U → U ≤ 9 / 20 * sc.T ^ (1 / 1000 : ℝ) →
       RationalPointInProof y R' D o → distLeAdd y (sc.T ^ (1 / 1000 : ℝ)) Λ e →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_128 η m α.2).of_applyInProof h η) y (3 * sc.n * Real.log sc.Y) U δ →
-      (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
+      (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((rampMatrix m η (-(kl : ℤ)) α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
         Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl) e₁) →
       RationalPointInProof (restrictImpl 1 (fun _ : matrixInProof_2 κ m => q) y) (R' + Θ ^ C) (D + sc.T ^ c) (o + sc.T ^ (-(49 / 50 : ℝ))) := by
   refine ⟨0, fun ce _ => ⟨4, 280, ?_⟩⟩
-  intro C c hC hc B x w sc h η ε Θ m κ kl hMap N R _ hS W q q₁ _ _ _ hWDvdN hqW hLeTransIdentity_10 hq₁ y R' D o U δ e₁ Λ e hMapInjectiveDistinct hD0
+  intro C c hC hc B x w sc h η ε Θ m κ kl argumentInProof_413 N R _ hS W q q₁ _ _ _ hWDvdN hqW hLeTransIdentity_10 hq₁ y R' D o U δ e₁ Λ e hMapInjectiveDistinct hD0
     isHomogeneousTotalDegree_4 ho hElimGtFlag hδ he₁ he hΛ hPowBound_91 extInProof hU2Impl logHeightLeNum hmodImpl hAlgebraMapIffValuation hupImpl
   have hT : (10 : ℝ) ^ 5000 ≤ sc.T := hS.subfieldIdentity_2.1
   have hT0Impl : 0 < sc.T := lt_of_lt_of_le (by positivity) hT

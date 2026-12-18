@@ -77,8 +77,8 @@ theorem MatrixCenDecData.mulIdentity_250 (y : MatrixMvPolynomialCondition m K) :
   have := congrArg (J' * ·) (p.f (J' *ᵥ y))
   simp only [mulVec_mulVec, depIdentity_8 p.d, ← Matrix.mul_assoc, p.a, p.c] at this
   rwa [p.e, Matrix.mul_assoc, p.c] at this
-theorem MatrixCenDecData.isKillingDistinct : Jᵀ * isKillingDistinct L₁ K = isKillingDistinct L K * J' := aEqB_2 fun y => funext fun k => by
-  have : ∀ a, a ⬝ᵥ (Jᵀ * PureShimura.isKillingDistinct L₁ K) *ᵥ y = a ⬝ᵥ (PureShimura.isKillingDistinct L K * J') *ᵥ y := fun a => by
+theorem MatrixCenDecData.isKillingDistinct : Jᵀ * killingMatrix L₁ K = killingMatrix L K * J' := aEqB_2 fun y => funext fun k => by
+  have : ∀ a, a ⬝ᵥ (Jᵀ * PureShimura.killingMatrix L₁ K) *ᵥ y = a ⬝ᵥ (PureShimura.killingMatrix L K * J') *ᵥ y := fun a => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, traceIdentity, traceIdentity, p.f, Matrix.mul_assoc, p.mulIdentity_250,
       Matrix.mul_assoc, trace_mul_comm, Matrix.mul_assoc, Matrix.mul_assoc, p.a, ← p.e, ← depIdentity_8 p.e, mulVec_mulVec, p.c]
   simpa using this (Pi.single k 1)
@@ -139,9 +139,9 @@ theorem aevalElim {A : Matrix ι (Fin n) K} (p : ∀ a ∈ T, A * ad L K a = R.�
       have := q a m (R.z j)
       rw [((R.mulEqDiagonal_2 a m).2 j).1, mulVec_smul, ← sub_eq_zero, ← sub_smul, smul_eq_zero] at this
       rw [← mulVec_mulVec, (R.continuousLinearMapProj j).2.2.1 k e, mulVec_zero, this.resolve_left w]
-theorem valuationSubringEqMul : (R.π (R.valuationSubringInProof_2 k))ᵀ * isKillingDistinct L K = isKillingDistinct L K * R.π k := by
-  have p : ∀ k, (R.π (R.valuationSubringInProof_2 k))ᵀ * isKillingDistinct L K = (R.π (R.valuationSubringInProof_2 k))ᵀ * isKillingDistinct L K * R.π k := fun k => aevalElim R k fun a m => by
-    rw [Matrix.mul_assoc, ← neg_neg (isKillingDistinct L K * _), ← mulIdentity_13, mul_neg, ← Matrix.mul_assoc, ← transpose_mul, sumIdentity_85 R _ m,
+theorem valuationSubringEqMul : (R.π (R.valuationSubringInProof_2 k))ᵀ * killingMatrix L K = killingMatrix L K * R.π k := by
+  have p : ∀ k, (R.π (R.valuationSubringInProof_2 k))ᵀ * killingMatrix L K = (R.π (R.valuationSubringInProof_2 k))ᵀ * killingMatrix L K * R.π k := fun k => aevalElim R k fun a m => by
+    rw [Matrix.mul_assoc, ← neg_neg (killingMatrix L K * _), ← mulIdentity_13, mul_neg, ← Matrix.mul_assoc, ← transpose_mul, sumIdentity_85 R _ m,
       ((R.mulEqDiagonal_2 a m).2 k).2, transpose_smul, smul_mul_assoc, neg_smul, neg_neg]
   have := congrArg transpose (p (R.valuationSubringInProof_2 k))
   simp only [valuationSubringEqK, transpose_mul, transpose_transpose, matrixCastEq] at this

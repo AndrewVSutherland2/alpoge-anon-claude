@@ -142,7 +142,7 @@ theorem index (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
     refine Finset.sum_congr rfl fun V hV => ?_
     simp only [σ', if_pos hV]
   rw [hENNRealGt_2] at hENNRealGt
-  obtain ⟨hc1, hc2Impl, hAlgebraMapNeZero, hl1Impl⟩ := E.cardBound_146 (ι := ι) κ hcard
+  obtain ⟨hc1, hc2Impl, argumentInProof_405, hl1Impl⟩ := E.cardBound_146 (ι := ι) κ hcard
   have key : ∀ (y : ℝ) (κ' j : ℕ), 0 ≤ y → y ≤ E.Z ^ κ' → y * (E.Z ^ (j + κ'))⁻¹ ≤ (E.Z ^ j)⁻¹ := by
     intro y κ' j hy0 hy
     rw [pow_add, mul_inv]

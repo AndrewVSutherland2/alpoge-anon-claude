@@ -40,7 +40,7 @@ theorem univIdentity_28 {K ι : Type} [Fintype ι] (g : K → ℝ) (c : ι → K
   ext t
   simp
 
-theorem derivIdealSheafIterate_pow_le {K : Type} [Field K] (β : Valuation K ℝ≥0) {S : Finset K} {c : ℝ≥0} (h : ∀ s ∈ S, β s ≤ c) (a : ℕ) :
+theorem valuation_le_pow_of_mem_pow {K : Type} [Field K] (β : Valuation K ℝ≥0) {S : Finset K} {c : ℝ≥0} (h : ∀ s ∈ S, β s ≤ c) (a : ℕ) :
     ∀ t ∈ S ^ a, β t ≤ c ^ a := by
   induction a with
   | zero => intro t ht; rw [pow_zero, Finset.mem_one] at ht; simp [ht]
@@ -127,7 +127,7 @@ theorem orIffNotImpRightNotNot : IntegralDataCondition := by
         obtain ⟨s, hs, s', hs', rfl⟩ := Finset.mem_mul.1 ht
         rw [map_div₀, map_mul β (_ ^ _), map_pow β (y (2 * i)), map_pow β (logGtRec 1 y j), div_le_one₀ (by positivity)]
         rw [map_mul β s] at le
-        exact le.trans (mul_le_mul' (derivIdealSheafIterate_pow_le β hS _ s hs) (derivIdealSheafIterate_pow_le β hH _ s' hs'))
+        exact le.trans (mul_le_mul' (valuation_le_pow_of_mem_pow β hS _ s hs) (valuation_le_pow_of_mem_pow β hH _ s' hs'))
     rw [Set.Finite.coe_toFinset] at this
     obtain ⟨N, hN⟩ := (hC.ex _ _).1 this
     exact ⟨N, .inr hN⟩

@@ -11,8 +11,8 @@ namespace hSGamIdentity
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
 
-theorem equivSumComp {u : Fin 4 → F} (h : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (σ : Equiv.Perm (Fin 4)) :
-    Arithmetic.LevelSeven.SubMatrixRelEqCases D (u ∘ σ) where
+theorem equivSumComp {u : Fin 4 → F} (h : Arithmetic.LevelSeven.FourTermSolution D u) (σ : Equiv.Perm (Fin 4)) :
+    Arithmetic.LevelSeven.FourTermSolution D (u ∘ σ) where
   eq := by simpa [Function.comp] using (Equiv.sum_comp σ u).trans h.eq
   ne i := h.ne (σ i)
   off i j hij := h.off (σ i) (σ j) (fun e => hij (σ.injective e))
@@ -44,10 +44,10 @@ theorem prodEqVolume (w : Valuation F Γ) (v : Fin 4 → F) (E E' : F)
   rw [key, key, hE]
 
 theorem hcompEquivEq {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (w : Valuation F Γ)
-    (δ q : F → F) (h2 : w 2 < 1) (hA : IsHomogeneousSubalgebraCondition 2 w δ) (hF : BoundMaxOfFnData w δ q) (hN : HeightOneSpectrumValuationCondition) (hS : EquivPermCondition_2)
+    (D : Derivation K F F) (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.FourTermSolution D u) (w : Valuation F Γ)
+    (δ q : F → F) (h2 : w 2 < 1) (hA : IsApproximateDerivation 2 w δ) (hF : BoundMaxOfFnData w δ q) (hN : HeightOneSpectrumValuationCondition) (hS : EquivPermCondition_2)
     (k : Fin 4) (hr : SubmoduleGenCondition D w δ q u k) (σ : Equiv.Perm (Fin 4)) (E : F) (hσ : σ 0 = k)
-    (hE : GamEquivCondition D w δ q (u ∘ σ) E) : isUnitIffEval w (u ∘ σ) E = dEqAdd D w δ u := by
+    (hE : GamEquivCondition D w δ q (u ∘ σ) E) : isUnitIffEval w (u ∘ σ) E = wronskianThreshold D w δ u := by
   obtain ⟨τ, subalgebraInProof_4, hτ, hE0, hnuImpl⟩ := hr
   have hvImpl := equivSumComp hu τ
   obtain ⟨-, hN2⟩ := hN K F D (u ∘ τ) hvImpl w δ q h2 hA hF
@@ -59,12 +59,12 @@ theorem hcompEquivEq {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field 
     simp [Equiv.Perm.mul_apply, hσ, ← hτ]
   have hle := (hN2 subalgebraInProof_4 hE0).2 (τ⁻¹ * σ) E h0 (by rwa [hcomp])
   rw [hnnInProof τ] at hle
-  have hIdealEqPosOfNeZero : 0 < dEqAdd D w δ u := zero_lt_iff.2 hR0Impl
-  have hsmImpl : w 2 ^ 49 * dEqAdd D w δ u < dEqAdd D w δ u :=
+  have hIdealEqPosOfNeZero : 0 < wronskianThreshold D w δ u := zero_lt_iff.2 hR0Impl
+  have hsmImpl : w 2 ^ 49 * wronskianThreshold D w δ u < wronskianThreshold D w δ u :=
     mul_lt_of_lt_one_left hIdealEqPosOfNeZero (pow_lt_one₀ zero_le h2 (by norm_num))
   have heq := prodEqVolume w (u ∘ τ) subalgebraInProof_4 E (lt_of_le_of_lt hle (by rw [hnuImpl]; exact hsmImpl))
   calc isUnitIffEval w (u ∘ σ) E = isUnitIffEval w (u ∘ τ) E := by rw [prodIdentity_189, prodIdentity_189, hσ, hτ]
-    _ = dEqAdd D w δ u := heq.trans hnuImpl
+    _ = wronskianThreshold D w δ u := heq.trans hnuImpl
 
 theorem subringIdentityEqSub {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) : subringIdentity D (a / b) = D a / a - D b / b := by
@@ -112,7 +112,7 @@ theorem lamGtLeMax {F : Type} [Field F] (w : Valuation F Γ) {N : Γ} (hN : N �
     (by rw [mul_comm (w lamGt) (w generalPositionGt)]; exact powBoundInProof_1245 hi hb)
 
 theorem addStrictBound_18 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (w : Valuation F Γ)
+    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.FourTermSolution D u) (w : Valuation F Γ)
     (hn : Arithmetic.LevelSeven.pairedWronskianRatio D w u < Arithmetic.LevelSeven.maxWronskianRatio D w u) (h0 : w (u 0) = maxCoordinateValuation w u) :
     w (u 0 + u 1) < maxCoordinateValuation w u := by
   by_contra hc
@@ -161,7 +161,7 @@ theorem addStrictBound_18 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
     have := lamGtLeMax w hN hPowEqLinearCombination hc (hW 0) (hW 2) (hW 1) (hW 3)
     rw [Valuation.map_sub_swap w (x 1) (x 0), Valuation.map_sub_swap w (x 3) (x 2)] at this
     simpa only [hT] using this
-  have hAddNeZero_2 : T 0 3 ≤ max (T 0 1) (T 2 3) := by
+  have argumentInProof_400 : T 0 3 ≤ max (T 0 1) (T 2 3) := by
     have := lamGtLeMax w hN hMulIdentity_32 hc (hW 0) (hW 3) (hW 1) (hW 2)
     rw [Valuation.map_sub_swap w (x 1) (x 0), mul_comm (w (u 3)) (w (u 2))] at this
     simpa only [hT] using this
@@ -174,11 +174,11 @@ theorem addStrictBound_18 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
       | exact hd _
       | exact le_max_left _ _
       | exact le_max_right _ _
-      | exact h12 | exact h13 | exact hAddSubgroupBound | exact hAddNeZero_2
+      | exact h12 | exact h13 | exact hAddSubgroupBound | exact argumentInProof_400
       | (rw [hTs 0 1]; exact le_max_left _ _)
       | (rw [hTs 2 3]; exact le_max_right _ _)
       | (rw [hTs 1 2]; exact h12) | (rw [hTs 1 3]; exact h13)
-      | (rw [hTs 0 2]; exact hAddSubgroupBound) | (rw [hTs 0 3]; exact hAddNeZero_2)
+      | (rw [hTs 0 2]; exact hAddSubgroupBound) | (rw [hTs 0 3]; exact argumentInProof_400)
   have hdivImpl : ∀ a b : Γ, a ≤ b → a / maxCoordinateValuation w u ^ 2 ≤ b / maxCoordinateValuation w u ^ 2 := fun a b h => by
     rw [div_eq_mul_inv, div_eq_mul_inv]
     exact mul_le_mul_left h _
@@ -244,19 +244,19 @@ theorem notValuationMapAddEqOfLtLeft {K F : Type} [Field K] [Field F] [Algebra K
 
 theorem finCasesEquiv_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (w : Valuation F Γ) (v : Fin 4 → F) (hN : ¬ CondSuccCondition D w v) (h2 : w (v 2) < w (v 0))
-    (h3 : w (v 3) < w (v 0)) : ∀ i, ¬ CondSuccCondition D w (toFunInvFun i v) := by
+    (h3 : w (v 3) < w (v 0)) : ∀ i, ¬ CondSuccCondition D w (pairSwapped i v) := by
   intro i
   have hi : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> decide
   rcases hi with rfl | rfl | rfl
-  · have e : toFunInvFun 0 v = v := by
+  · have e : pairSwapped 0 v = v := by
       funext k
-      simp [toFunInvFun]
+      simp [pairSwapped]
     rwa [e]
-  · exact notValuationMapAddEqOfLtLeft D w _ (by simpa [toFunInvFun, Equiv.swap_apply_of_ne_of_ne] using h2)
-  · exact notValuationMapAddEqOfLtLeft D w _ (by simpa [toFunInvFun, Equiv.swap_apply_of_ne_of_ne] using h3)
+  · exact notValuationMapAddEqOfLtLeft D w _ (by simpa [pairSwapped, Equiv.swap_apply_of_ne_of_ne] using h2)
+  · exact notValuationMapAddEqOfLtLeft D w _ (by simpa [pairSwapped, Equiv.swap_apply_of_ne_of_ne] using h3)
 
 theorem gamIdentity_44 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (w : Valuation F Γ)
+    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.FourTermSolution D u) (w : Valuation F Γ)
     (hn : Arithmetic.LevelSeven.pairedWronskianRatio D w u < Arithmetic.LevelSeven.maxWronskianRatio D w u) (h0 : w (u 0) = maxCoordinateValuation w u)
     (h01Impl : w (u 0 + u 1) < maxCoordinateValuation w u) (δ q : F → F) :
     w (u 1) = maxCoordinateValuation w u ∧
@@ -342,19 +342,19 @@ theorem yBound_9 {F : Type} [Field F] (w : Valuation F Γ) (x : F) (y : Γ)
     exact h
 
 theorem valueEqZero_1122 {F : Type} [Field F] {w : Valuation F Γ} {δ : F → F}
-    (hA : IsHomogeneousSubalgebraCondition 2 w δ) : δ 0 = 0 := by
+    (hA : IsApproximateDerivation 2 w δ) : δ 0 = 0 := by
   have h := hA.add 0 0
   simp only [add_zero, map_zero, max_self, mul_zero, sub_self, zero_sub, Valuation.map_neg] at h
   exact (Valuation.zero_iff w).1 (le_antisymm h zero_le)
 
 theorem mulOneOneMulLe_4 {F : Type} [Field F] {w : Valuation F Γ} {δ : F → F}
-    (hA : IsHomogeneousSubalgebraCondition 2 w δ) : w (δ 1) ≤ w 2 := by
+    (hA : IsApproximateDerivation 2 w δ) : w (δ 1) ≤ w 2 := by
   have h := hA.mul 1 1
   simp only [mul_one, one_mul, sub_self, zero_sub, Valuation.map_neg, map_one, Nat.cast_ofNat] at h
   exact h
 
 theorem addNegCancelValuationLe_2 {F : Type} [Field F] {w : Valuation F Γ} {δ : F → F}
-    (hA : IsHomogeneousSubalgebraCondition 2 w δ) : w (δ (-1)) ≤ w 2 := by
+    (hA : IsApproximateDerivation 2 w δ) : w (δ (-1)) ≤ w 2 := by
   have h := hA.add 1 (-1)
   simp only [add_neg_cancel, valueEqZero_1122 hA, Valuation.map_neg, map_one, max_self,
     mul_one, Nat.cast_ofNat] at h
@@ -368,7 +368,7 @@ theorem symbolEqSubringIdentity_7 {K F : Type} [Field K] [Field F] [Algebra K F]
   ring
 
 theorem mulLeMax_18 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (δ : F → F) (hA : IsHomogeneousSubalgebraCondition 2 w δ) :
+    (w : Valuation F Γ) (δ : F → F) (hA : IsApproximateDerivation 2 w δ) :
     (∀ g g' h : F, g ≠ 0 → g' ≠ 0 → h ≠ 0 →
       w (jjImpl D δ (g * g') h - jjImpl D δ g h - jjImpl D δ g' h) ≤ w (subringIdentity D h)) ∧
     (∀ g h : F, jjImpl D δ g h = -jjImpl D δ h g) ∧
@@ -480,8 +480,8 @@ theorem subringIdentityLeArithmetic {K F : Type} [Field K] [Field F] [Algebra K 
 theorem subringIdentityLtArithmetic_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (u : Fin 4 → F) (w : Valuation F Γ) (δ : F → F)
     (hn : Arithmetic.LevelSeven.pairedWronskianRatio D w u < Arithmetic.LevelSeven.maxWronskianRatio D w u) (h0 : w (u 0) = maxCoordinateValuation w u)
-    (hZImpl : Arithmetic.LevelSeven.dEqAdd D w δ u = Arithmetic.LevelSeven.maxNonnegative_2 D w δ u) (hR : Arithmetic.LevelSeven.dEqAdd D w δ u ≠ 0) :
-    isUnitIffEval w u (subringIdentity D (u 2 / u 3) ^ 2 / u 0) < Arithmetic.LevelSeven.dEqAdd D w δ u := by
+    (hZImpl : Arithmetic.LevelSeven.wronskianThreshold D w δ u = Arithmetic.LevelSeven.maxNonnegative_2 D w δ u) (hR : Arithmetic.LevelSeven.wronskianThreshold D w δ u ≠ 0) :
+    isUnitIffEval w u (subringIdentity D (u 2 / u 3) ^ 2 / u 0) < Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
   have hle := subringIdentityLeArithmetic D u w h0
   rw [hZImpl] at hR ⊢
   by_cases hn0Impl : Arithmetic.LevelSeven.pairedWronskianRatio D w u = 0
@@ -534,8 +534,8 @@ theorem subringIdentityIdentity_91 {K F : Type} [Field K] [Field F] [Algebra K F
 
 
 theorem gamLeMax {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (w : Valuation F Γ)
-    (δ q : F → F) (h2 : w 2 < 1) (hA : IsHomogeneousSubalgebraCondition 2 w δ) (hF : BoundMaxOfFnData w δ q) (hL : ModelCondition)
+    (D : Derivation K F F) (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.FourTermSolution D u) (w : Valuation F Γ)
+    (δ q : F → F) (h2 : w 2 < 1) (hA : IsApproximateDerivation 2 w δ) (hF : BoundMaxOfFnData w δ q) (hL : ModelCondition)
     (hN : CondSuccCondition D w u) (h0 : w (u 0) = maxCoordinateValuation w u) (h1 : w (u 1) = maxCoordinateValuation w u)
     (b U h : F) (hb : b = (u 0 + u 1) / u 3) (hU : U = -u 1 / u 3) (hH : h = -(u 0 + u 1) / u 1) :
     w (gam_3 D δ q (u ∘ swap 0 1) - gam_3 D δ q u - subringIdentity D (u 2 / u 3) ^ 2
@@ -643,7 +643,7 @@ theorem prodIdentity_159 (w : Valuation F Γ) (u : Fin 4 → F) (X : F) :
   ring
 
 theorem maxBound_165 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (δ : F → F) (hA : IsHomogeneousSubalgebraCondition 2 w δ) (g b h : F) (hg : g ≠ 0) (hb : b ≠ 0)
+    (w : Valuation F Γ) (δ : F → F) (hA : IsApproximateDerivation 2 w δ) (g b h : F) (hg : g ≠ 0) (hb : b ≠ 0)
     (hh : h ≠ 0) (e : g * h = -1 * b) :
     w (jjImpl D δ b h) ≤ max (w (jjImpl D δ g b)) (w (subringIdentity D b)) := by
   obtain ⟨C1, C2Impl, fEqFinrank, -, -⟩ := mulLeMax_18 D w δ hA
@@ -670,12 +670,12 @@ theorem maxBound_165 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivat
     exact zero_le
 
 theorem powLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (w : Valuation F Γ) (δ : F → F)
-    (hA : IsHomogeneousSubalgebraCondition 2 w δ) (hN : CondSuccCondition D w u) (h0 : w (u 0) = maxCoordinateValuation w u) (h1 : w (u 1) = maxCoordinateValuation w u)
-    (hZImpl : Arithmetic.LevelSeven.dEqAdd D w δ u = Arithmetic.LevelSeven.maxNonnegative_2 D w δ u) (hR : Arithmetic.LevelSeven.dEqAdd D w δ u ≠ 0)
+    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.FourTermSolution D u) (w : Valuation F Γ) (δ : F → F)
+    (hA : IsApproximateDerivation 2 w δ) (hN : CondSuccCondition D w u) (h0 : w (u 0) = maxCoordinateValuation w u) (h1 : w (u 1) = maxCoordinateValuation w u)
+    (hZImpl : Arithmetic.LevelSeven.wronskianThreshold D w δ u = Arithmetic.LevelSeven.maxNonnegative_2 D w δ u) (hR : Arithmetic.LevelSeven.wronskianThreshold D w δ u ≠ 0)
     (b U h : F) (hb : b = (u 0 + u 1) / u 3) (hU : U = -u 1 / u 3) (hH : h = -(u 0 + u 1) / u 1) :
     isUnitIffEval w u (b ^ 2 * h ^ 2 * jjImpl D δ b h ^ 2 / ((1 + h) ^ 2 * (1 + b) ^ 2) / u 0) <
-      Arithmetic.LevelSeven.dEqAdd D w δ u := by
+      Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
   obtain ⟨hn, hl1Impl, realInProof_36⟩ := hN
   have argumentInProof_6 : CondSuccCondition D w u := ⟨hn, hl1Impl, realInProof_36⟩
   have hu0 := hu.ne 0
@@ -742,7 +742,7 @@ theorem powLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
     have ht : w ((u 0 + u 1) / u 0) < 1 := by
       rw [map_div₀, div_lt_one₀ (zero_lt_iff.2 hw0), h0, ← h1]
       exact hl1Impl
-    have hArithmeticEqBy_12 : Arithmetic.LevelSeven.maxNonnegative D w δ u ^ 14 ≤ Arithmetic.LevelSeven.dEqAdd D w δ u := by
+    have hArithmeticEqBy_12 : Arithmetic.LevelSeven.maxNonnegative D w δ u ^ 14 ≤ Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
       rw [hZImpl]
       unfold Arithmetic.LevelSeven.maxNonnegative_2
       exact le_max_of_le_right (le_max_right _ _)
@@ -835,13 +835,13 @@ theorem powBoundInProof_1444 (w : Valuation F Γ) (q : F → F) (hq : ∀ g, w (
   exact mul_le_mul' (pow_le_pow_left' (hq g) 7) le_rfl
 
 theorem subringIdentityLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (w : Valuation F Γ) (δ q : F → F)
+    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.FourTermSolution D u) (w : Valuation F Γ) (δ q : F → F)
     (hF : BoundMaxOfFnData w δ q) (hN : CondSuccCondition D w u) (h0 : w (u 0) = maxCoordinateValuation w u) (h1 : w (u 1) = maxCoordinateValuation w u)
-    (hZImpl : Arithmetic.LevelSeven.dEqAdd D w δ u = Arithmetic.LevelSeven.maxNonnegative_2 D w δ u) (hR : Arithmetic.LevelSeven.dEqAdd D w δ u ≠ 0)
+    (hZImpl : Arithmetic.LevelSeven.wronskianThreshold D w δ u = Arithmetic.LevelSeven.maxNonnegative_2 D w δ u) (hR : Arithmetic.LevelSeven.wronskianThreshold D w δ u ≠ 0)
     (b U h : F) (hb : b = (u 0 + u 1) / u 3) (hU : U = -u 1 / u 3) (hH : h = -(u 0 + u 1) / u 1) :
     isUnitIffEval w u ((b * subringIdentity D (u 0 / u 1) * (subringIdentity D b - 2 * subringIdentity D U - subringIdentity D (u 0 / u 1))
           + b ^ 2 * (h ^ 2 * (natDegreeIdentity D δ q b h - jjImpl D δ b h ^ 2) + h * subringIdentity D b * (subringIdentity D h - subringIdentity D b))
-            / (1 + h) ^ 2) / (1 + b) ^ 2 / u 0) < Arithmetic.LevelSeven.dEqAdd D w δ u := by
+            / (1 + h) ^ 2) / (1 + b) ^ 2 / u 0) < Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
   have n0 := hu.ne 0
   have n1 := hu.ne 1
   have n2Impl := hu.ne 2
@@ -955,9 +955,9 @@ theorem subringIdentityLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K 
       (Finset.mem_univ (1, 3))
   have hTransLtIdentity_6 := hMulNeZeroIffIdentity.trans_lt hNonnegativeEqSqLe
   have hTransLtIdentity_5 := argumentInProof_364.trans_lt hNonnegativeEqSqLe
-  have hValueNeZero_27 : 0 < Arithmetic.LevelSeven.maxWronskianRatio D w u := lt_of_le_of_lt zero_le hNonnegativeEqSqLe
-  have hz1Impl : (Arithmetic.LevelSeven.pairedWronskianRatio D w u * Arithmetic.LevelSeven.pairedWronskianRatio D w u) ^ 7 < Arithmetic.LevelSeven.dEqAdd D w δ u := by
-    have hle : (Arithmetic.LevelSeven.maxWronskianRatio D w u * Arithmetic.LevelSeven.pairedWronskianRatio D w u) ^ 7 ≤ Arithmetic.LevelSeven.dEqAdd D w δ u := by
+  have argumentInProof_433 : 0 < Arithmetic.LevelSeven.maxWronskianRatio D w u := lt_of_le_of_lt zero_le hNonnegativeEqSqLe
+  have hz1Impl : (Arithmetic.LevelSeven.pairedWronskianRatio D w u * Arithmetic.LevelSeven.pairedWronskianRatio D w u) ^ 7 < Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
+    have hle : (Arithmetic.LevelSeven.maxWronskianRatio D w u * Arithmetic.LevelSeven.pairedWronskianRatio D w u) ^ 7 ≤ Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
       rw [hZImpl]
       exact le_max_of_le_left (le_max_left _ _)
     rcases eq_or_ne (Arithmetic.LevelSeven.pairedWronskianRatio D w u) 0 with e | e
@@ -969,9 +969,9 @@ theorem subringIdentityLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K 
     unfold smallerPairValuationRatio
     rw [h1, ← h0, max_self, hPowLePowLeft_2, max_self, min_eq_right hValuationEqValuationLeOne]
   obtain ⟨subalgebraInProof_37, hKq⟩ : ∃ subalgebraInProof_37 : F, subalgebraInProof_37 = ((u 0 + u 1) / u 0) ^ 7 / (u 3 / u 0) ^ 5 := ⟨_, rfl⟩
-  have hz2 : (Arithmetic.LevelSeven.maxWronskianRatio D w u * Arithmetic.LevelSeven.maxWronskianRatio D w u * w subalgebraInProof_37) ^ 7 ≤ Arithmetic.LevelSeven.dEqAdd D w δ u := by
+  have hz2 : (Arithmetic.LevelSeven.maxWronskianRatio D w u * Arithmetic.LevelSeven.maxWronskianRatio D w u * w subalgebraInProof_37) ^ 7 ≤ Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
     have hle : ((w (u 0 + u 1) / maxCoordinateValuation w u) ^ 7 * Arithmetic.LevelSeven.maxWronskianRatio D w u ^ 2 / smallerPairValuationRatio w u ^ 5) ^ 7 ≤
-        Arithmetic.LevelSeven.dEqAdd D w δ u := by
+        Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
       rw [hZImpl]
       exact le_max_of_le_left (le_max_right _ _)
     have e : (w (u 0 + u 1) / maxCoordinateValuation w u) ^ 7 * Arithmetic.LevelSeven.maxWronskianRatio D w u ^ 2 / smallerPairValuationRatio w u ^ 5 =
@@ -997,7 +997,7 @@ theorem subringIdentityLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K 
       + b * h * (u 2 / u 3) * (u 0 / u 1) * subringIdentity D (u 2 / u 3) * subringIdentity D (u 0 / u 1) * (1 + h)⁻¹ ^ 2
         * (1 + b)⁻¹ ^ 2
       + b * h * (u 2 / u 3) * subringIdentity D (u 2 / u 3) * subringIdentity D (u 1 / u 3) * (1 + h)⁻¹ ^ 2
-        * (1 + b)⁻¹ ^ 2) / u 0) < Arithmetic.LevelSeven.dEqAdd D w δ u by
+        * (1 + b)⁻¹ ^ 2) / u 0) < Arithmetic.LevelSeven.wronskianThreshold D w δ u by
     convert hS using 3
     field_simp
     ring
@@ -1026,7 +1026,7 @@ theorem subringIdentityLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K 
     · simp only [Valuation.map_neg, map_mul, map_pow, hMapDivIdentity_14, hAddEqNegDiv, one_pow, mul_one]
       exact mul_le_one' (pow_le_one₀ zero_le w2Impl) hByIdentity_863
     · rw [map_mul]
-      exact lt_of_le_of_lt (mul_le_mul' le_rfl hSubringIdentityEqBy_7) (mul_lt_mul_of_pos_right hTransLtIdentity_6 hValueNeZero_27)
+      exact lt_of_le_of_lt (mul_le_mul' le_rfl hSubringIdentityEqBy_7) (mul_lt_mul_of_pos_right hTransLtIdentity_6 argumentInProof_433)
   · refine rStrictBound_4 w u _ _ _ (mulStrictBound_42 w _
       (-(cbImpl ^ 14 * (u 2 / u 3) ^ 2 * (u 3 / u 0) ^ 2))
       (u 0 * u 1 * hAddNeOff ^ 7 / u 0 ^ 2 * (u 0 * u 1 * hAddNeOff ^ 7 / u 0 ^ 2)) subalgebraInProof_37 _ ?_ ?_ ?_ hK0) hz2
@@ -1035,7 +1035,7 @@ theorem subringIdentityLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K 
     · simp only [Valuation.map_neg, map_mul, map_pow, hMapDivIdentity_14, hAddEqNegDiv, one_pow, one_mul, mul_one]
       exact pow_le_one₀ zero_le hByIdentity_863
     · rw [map_mul]
-      exact lt_of_le_of_lt (mul_le_mul' le_rfl hTransLtIdentity_6.le) (mul_lt_mul_of_pos_right hTransLtIdentity_6 hValueNeZero_27)
+      exact lt_of_le_of_lt (mul_le_mul' le_rfl hTransLtIdentity_6.le) (mul_lt_mul_of_pos_right hTransLtIdentity_6 argumentInProof_433)
   · refine rStrictBound_4 w u _ _ _ (lt_of_le_of_lt (powBoundInProof_1444 w q hF.bound _ ((u 0 + u 1) / u 3)
       ((u 0 / u 1) ^ 14 * hAddNeOff ^ 14 * ch ^ 14 * cbImpl ^ 14 * (u 0 * u 1 * u 2 * u 3) ^ 2 / u 0 ^ 8) ?_)
       (mulStrictBound_42 w _ ((u 0 / u 1) ^ 14 * ch ^ 14 * cbImpl ^ 14 * (u 2 / u 3) ^ 2 * subalgebraInProof_37)
@@ -1046,7 +1046,7 @@ theorem subringIdentityLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K 
     · simp only [map_mul, map_pow, hMapDivIdentity_15, hMapDivIdentity_14, hAddEqNegDiv, hAddEqMapInv, one_pow, one_mul]
       exact hK1
     · rw [map_mul]
-      exact lt_of_le_of_lt (mul_le_mul' le_rfl hTransLtIdentity_6.le) (mul_lt_mul_of_pos_right hTransLtIdentity_6 hValueNeZero_27)
+      exact lt_of_le_of_lt (mul_le_mul' le_rfl hTransLtIdentity_6.le) (mul_lt_mul_of_pos_right hTransLtIdentity_6 argumentInProof_433)
   · refine rStrictBound_5 w u _ _ _ (le_trans (powBoundInProof_1444 w q hF.bound _ (-(u 0 + u 1) / u 1)
       ((u 2 / u 3) ^ 14 * hSubringIdentityEqBy ^ 14 * ch ^ 14 * cbImpl ^ 14 * (u 0 * u 1 * u 2 * u 3) ^ 2 / u 0 ^ 8) ?_)
       (cBound_29 w _ ((u 2 / u 3) ^ 14 * ch ^ 14 * cbImpl ^ 14 * ((u 0 + u 1) / u 0) ^ 14
@@ -1076,7 +1076,7 @@ theorem subringIdentityLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K 
     · simp only [Valuation.map_neg, map_mul, map_pow, hMapDivIdentity_15, hMapDivIdentity_14, hAddEqNegDiv, hAddEqMapInv, one_pow, one_mul]
       exact mul_le_one' hAddEqBy_209.le (pow_le_one₀ zero_le wbb.le)
     · rw [map_mul]
-      exact lt_of_le_of_lt (mul_le_mul' le_rfl hSubringIdentityEqBy_7) (mul_lt_mul_of_pos_right hTransLtIdentity_5 hValueNeZero_27)
+      exact lt_of_le_of_lt (mul_le_mul' le_rfl hSubringIdentityEqBy_7) (mul_lt_mul_of_pos_right hTransLtIdentity_5 argumentInProof_433)
 
 theorem powLtR_2 {F : Type} [Field F] (w : Valuation F Γ) (h2 : w 2 < 1) (c x R : Γ)
     (hR : R ≠ 0) (hx : (c * x ^ 14) ^ 7 ≤ R) : (c * (w 2 * x ^ 2) ^ 7) ^ 7 < R := by
@@ -1099,15 +1099,15 @@ theorem mapMulMapPowEq_2 {F : Type} [Field F] (w : Valuation F Γ) (X Y Z : F) (
   rw [e, map_mul, map_pow, hZImpl, one_pow, mul_one]
 
 theorem maxLtArithmetic_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (w : Valuation F Γ) (δ : F → F)
-    (h2 : w 2 < 1) (hA : IsHomogeneousSubalgebraCondition 2 w δ) (hN : CondSuccCondition D w u) (h0 : w (u 0) = maxCoordinateValuation w u)
+    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.FourTermSolution D u) (w : Valuation F Γ) (δ : F → F)
+    (h2 : w 2 < 1) (hA : IsApproximateDerivation 2 w δ) (hN : CondSuccCondition D w u) (h0 : w (u 0) = maxCoordinateValuation w u)
     (h1 : w (u 1) = maxCoordinateValuation w u)
-    (hZImpl : Arithmetic.LevelSeven.dEqAdd D w δ u = Arithmetic.LevelSeven.maxNonnegative_2 D w δ u) (hR : Arithmetic.LevelSeven.dEqAdd D w δ u ≠ 0)
+    (hZImpl : Arithmetic.LevelSeven.wronskianThreshold D w δ u = Arithmetic.LevelSeven.maxNonnegative_2 D w δ u) (hR : Arithmetic.LevelSeven.wronskianThreshold D w δ u ≠ 0)
     (b U h : F) (hb : b = (u 0 + u 1) / u 3) (hU : U = -u 1 / u 3) (hH : h = -(u 0 + u 1) / u 1) :
     (w ((∏ i, u i) ^ 2 / u 0 ^ 8) *
       (w 2 * w b ^ 2 * max (max (size D w δ U b) (size D w δ (u 0 / u 1) b))
         (max (size D w δ (-1) b) (max (w (jjImpl D δ b (1 + h))) (w (subringIdentity D b)))) ^ 2) ^ 7) ^ 7 <
-      Arithmetic.LevelSeven.dEqAdd D w δ u := by
+      Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
   obtain ⟨hmul, hanti, honeImpl, hshift, -⟩ := mulLeMax_18 D w δ hA
   have hN' := hN
   obtain ⟨hnn, hDir_41, hDir_42⟩ := hN'
@@ -1229,7 +1229,7 @@ theorem maxLtArithmetic_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
   have hpn : ∀ i k, Arithmetic.LevelSeven.pp D w u i k ≤ Arithmetic.LevelSeven.maxWronskianRatio D w u := fun i k =>
     Finset.le_sup (f := fun c : Fin 4 × Fin 4 => Arithmetic.LevelSeven.pp D w u c.1 c.2)
       (Finset.mem_univ (i, k))
-  have hA' : (c * w (b * j) ^ 14) ^ 7 ≤ Arithmetic.LevelSeven.dEqAdd D w δ u := by
+  have hA' : (c * w (b * j) ^ 14) ^ 7 ≤ Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
     have hjs : Arithmetic.LevelSeven.maxNonnegative D w δ u =
         w ((∏ i, u i) * Arithmetic.LevelSeven.nonnegativeMaxNonnegative D δ u ^ 7 * u 0 ^ 3) := by
       rw [Arithmetic.LevelSeven.maxNonnegative, ite_cond_eq_true _ _ (eq_true hN), ← h0]
@@ -1242,7 +1242,7 @@ theorem maxLtArithmetic_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
       try ring
     rw [e, ← pow_mul, hZImpl, Arithmetic.LevelSeven.maxNonnegative_2]
     exact le_max_of_le_right (le_max_right _ _)
-  have hB' : (c * w (subringIdentity D (u 2 / u 3)) ^ 14) ^ 7 ≤ Arithmetic.LevelSeven.dEqAdd D w δ u := by
+  have hB' : (c * w (subringIdentity D (u 2 / u 3)) ^ 14) ^ 7 ≤ Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
     have e : c * w (subringIdentity D (u 2 / u 3)) ^ 14 = Arithmetic.LevelSeven.pp D w u 2 3 ^ 2 := by
       rw [hpp, hc, ← map_pow, ← map_mul, ← map_pow]
       refine mapMulMapPowEq_2 w _ _ (u 1 / u 0) 2 h10Impl ?_
@@ -1255,7 +1255,7 @@ theorem maxLtArithmetic_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
       exact mul_le_mul' (h1Impl.trans hnn.le) h1Impl
     rw [e, hZImpl, Arithmetic.LevelSeven.maxNonnegative_2]
     exact le_max_of_le_left (le_max_of_le_left (pow_le_pow_left' hp 7))
-  have hD' : (c * w (subringIdentity D (u 0 / u 1)) ^ 14) ^ 7 ≤ Arithmetic.LevelSeven.dEqAdd D w δ u := by
+  have hD' : (c * w (subringIdentity D (u 0 / u 1)) ^ 14) ^ 7 ≤ Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
     have e : c * w (subringIdentity D (u 0 / u 1)) ^ 14 ≤ Arithmetic.LevelSeven.pp D w u 0 1 ^ 2 := by
       rw [hpp, hc, ← map_pow, ← map_mul, ← map_pow]
       have e' : (∏ i, u i) ^ 2 / u 0 ^ 8 * subringIdentity D (u 0 / u 1) ^ 14 =
@@ -1278,7 +1278,7 @@ theorem maxLtArithmetic_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
     have hmax : max (w (u 0)) (w (u 1)) = maxCoordinateValuation w u := by rw [h0, h1, max_self]
     have hPowEqExp : w (u 3) ≤ maxCoordinateValuation w u := Finset.le_sup (f := fun i => w (u i)) (Finset.mem_univ 3)
     rw [Arithmetic.ValuationComplexes.smallerPairValuationRatio, hmax, h23, max_self, min_eq_right hPowEqExp, map_div₀, h0]
-  have hC' : (c * w (b * subringIdentity D U) ^ 14) ^ 7 ≤ Arithmetic.LevelSeven.dEqAdd D w δ u := by
+  have hC' : (c * w (b * subringIdentity D U) ^ 14) ^ 7 ≤ Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
     have hSubringIdentityEqLeMaxOfLeRight : subringIdentity D U = subringIdentity D (u 1 / u 3) := by
       rw [hU, neg_div]
       unfold Arithmetic.LevelSeven.subringIdentity
@@ -1305,9 +1305,9 @@ theorem maxLtArithmetic_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
       exact mul_le_mul_left (mul_le_mul_right (pow_le_pow_left' (hpn 1 3) 2) _) _
     rw [hZImpl, Arithmetic.LevelSeven.maxNonnegative_2]
     exact le_max_of_le_left (le_max_of_le_right (pow_le_pow_left' (e1.trans e2) 7))
-  have hlt : ∀ x y : Γ, (c * (w 2 * x ^ 2) ^ 7) ^ 7 < Arithmetic.LevelSeven.dEqAdd D w δ u →
-      (c * (w 2 * y ^ 2) ^ 7) ^ 7 < Arithmetic.LevelSeven.dEqAdd D w δ u →
-      (c * (w 2 * max x y ^ 2) ^ 7) ^ 7 < Arithmetic.LevelSeven.dEqAdd D w δ u := by
+  have hlt : ∀ x y : Γ, (c * (w 2 * x ^ 2) ^ 7) ^ 7 < Arithmetic.LevelSeven.wronskianThreshold D w δ u →
+      (c * (w 2 * y ^ 2) ^ 7) ^ 7 < Arithmetic.LevelSeven.wronskianThreshold D w δ u →
+      (c * (w 2 * max x y ^ 2) ^ 7) ^ 7 < Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
     intro x y hx hy
     rcases le_total x y with hxy | hxy
     · rw [max_eq_right hxy]; exact hy
@@ -1317,7 +1317,7 @@ theorem maxLtArithmetic_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
     _ ≤ (c * (w 2 * Y ^ 2) ^ 7) ^ 7 :=
         pow_le_pow_left' (mul_le_mul_right (pow_le_pow_left'
           (mul_le_mul_right (pow_le_pow_left' hM 2) _) 7) _) 7
-    _ < Arithmetic.LevelSeven.dEqAdd D w δ u := by
+    _ < Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
       rw [hY]
       exact hlt _ _ (hlt _ _ (powLtR_2 w h2 c _ _ hR hA') (powLtR_2 w h2 c _ _ hR hB'))
         (hlt _ _ (powLtR_2 w h2 c _ _ hR hC') (powLtR_2 w h2 c _ _ hR hD'))
@@ -1337,8 +1337,8 @@ theorem unfoldSymbolEq_9 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Der
   rw [show jjImpl D δ g h = -jjImpl D δ h g by unfold jjImpl symbol; ring, Valuation.map_neg]
 
 theorem swapLeMax_2 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (w : Valuation F Γ)
-    (δ q : F → F) (h2 : w 2 < 1) (hA : IsHomogeneousSubalgebraCondition 2 w δ) (hF : BoundMaxOfFnData w δ q) (hL : ModelCondition)
+    (D : Derivation K F F) (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.FourTermSolution D u) (w : Valuation F Γ)
+    (δ q : F → F) (h2 : w 2 < 1) (hA : IsApproximateDerivation 2 w δ) (hF : BoundMaxOfFnData w δ q) (hL : ModelCondition)
     (h0 : w (u 0) = maxCoordinateValuation w u) (h1 : w (u 1) = maxCoordinateValuation w u) (h01Impl : w (u 0 + u 1) < maxCoordinateValuation w u)
     (U B h : F) (hU : U = -u 1 / u 3) (hB : B = -u 2 / u 3) (hH : h = -(u 0 + u 1) / u 1) :
     w (prodMemF D δ q (u ∘ swap 0 1) - prodMemF D δ q u - subringIdentity D (u 2 / u 3) ^ 2
@@ -1431,7 +1431,7 @@ theorem oneBound_333 {F : Type} [Field F] (w : Valuation F Γ) (x y : F) (hy : y
   exact absurd h (not_le.2 this)
 
 theorem mulLeMax_16 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (δ : F → F) (hA : IsHomogeneousSubalgebraCondition 2 w δ) (a b c : F) (ha : a ≠ 0) (hb : b ≠ 0)
+    (w : Valuation F Γ) (δ : F → F) (hA : IsApproximateDerivation 2 w δ) (a b c : F) (ha : a ≠ 0) (hb : b ≠ 0)
     (hc : c ≠ 0) (hbc : b + c ≠ 0) (hB1 : w (-b / c - 1) = max (w (-b / c)) 1) :
     w (jjImpl D δ (-b / c) ((-b / c - 1) * (-a / c)⁻¹)) ≤
       max (w (jjImpl D δ (a / c) (b / c))) (max (w (subringIdentity D (a / c))) (w (subringIdentity D (b / c)))) := by
@@ -1505,13 +1505,13 @@ theorem mulLeMax_16 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivati
 
 
 theorem powLtArithmetic_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (w : Valuation F Γ) (δ : F → F)
-    (hA : IsHomogeneousSubalgebraCondition 2 w δ) (hn : Arithmetic.LevelSeven.pairedWronskianRatio D w u < Arithmetic.LevelSeven.maxWronskianRatio D w u) (hN : ¬ CondSuccCondition D w u)
+    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.FourTermSolution D u) (w : Valuation F Γ) (δ : F → F)
+    (hA : IsApproximateDerivation 2 w δ) (hn : Arithmetic.LevelSeven.pairedWronskianRatio D w u < Arithmetic.LevelSeven.maxWronskianRatio D w u) (hN : ¬ CondSuccCondition D w u)
     (h0 : w (u 0) = maxCoordinateValuation w u) (h1 : w (u 1) = maxCoordinateValuation w u) (h2' : w (u 2) < maxCoordinateValuation w u)
     (h3Impl : w (u 3) < maxCoordinateValuation w u) (hscImpl : w (u 0 + u 1) = smallerPairValuationRatio w u * maxCoordinateValuation w u)
-    (hZImpl : Arithmetic.LevelSeven.dEqAdd D w δ u = Arithmetic.LevelSeven.maxNonnegative_2 D w δ u) (hR : Arithmetic.LevelSeven.dEqAdd D w δ u ≠ 0)
+    (hZImpl : Arithmetic.LevelSeven.wronskianThreshold D w δ u = Arithmetic.LevelSeven.maxNonnegative_2 D w δ u) (hR : Arithmetic.LevelSeven.wronskianThreshold D w δ u ≠ 0)
     (U B h : F) (hU : U = -u 1 / u 3) (hB : B = -u 2 / u 3) (hH : h = -(u 0 + u 1) / u 1) :
-    isUnitIffEval w u (h ^ 2 * jjImpl D δ B h ^ 2 / (1 + h) ^ 2 / u 0) < Arithmetic.LevelSeven.dEqAdd D w δ u := by
+    isUnitIffEval w u (h ^ 2 * jjImpl D δ B h ^ 2 / (1 + h) ^ 2 / u 0) < Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
   have hu0 := hu.ne 0
   have hu1 := hu.ne 1
   have hu2 := hu.ne 2
@@ -1625,7 +1625,7 @@ theorem powLtArithmetic_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
     have hpe : Arithmetic.LevelSeven.pp D w u 1 3 ≤ Arithmetic.LevelSeven.maxWronskianRatio D w u :=
       Finset.le_sup (f := fun c : Fin 4 × Fin 4 => Arithmetic.LevelSeven.pp D w u c.1 c.2)
         (Finset.mem_univ (1, 3))
-    have memComplSingletonIff : w (u 2 / u 0) ≤ 1 := oneBound_333 w _ _ hu0 (by rw [h0]; exact h2'.le)
+    have argumentInProof_436 : w (u 2 / u 0) ≤ 1 := oneBound_333 w _ _ hu0 (by rw [h0]; exact h2'.le)
     refine powLtZ _ (w h ^ 2 * Arithmetic.LevelSeven.maxWronskianRatio D w u ^ 2) (w h ^ 12) _ ?_
       (pow_lt_one₀ zero_le hs1 (by norm_num)) hz2 hz0Impl
     rw [show (u 0 * u 1 * u 2 * u 3) ^ 2 / u 0 ^ 8 * (h ^ 2 * subringIdentity D (u 1 / u 3) ^ 2) ^ 7 =
@@ -1635,7 +1635,7 @@ theorem powLtArithmetic_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
     rw [← hp]
     calc w (u 2 / u 0) ^ 2 * w h ^ 12 * (w h ^ 2 * Arithmetic.LevelSeven.pp D w u 1 3 ^ 2)
         ≤ 1 * w h ^ 12 * (w h ^ 2 * Arithmetic.LevelSeven.maxWronskianRatio D w u ^ 2) :=
-          mul_le_mul' (mul_le_mul' (pow_le_one₀ zero_le memComplSingletonIff) le_rfl)
+          mul_le_mul' (mul_le_mul' (pow_le_one₀ zero_le argumentInProof_436) le_rfl)
             (mul_le_mul' le_rfl (pow_le_pow_left' hpe 2))
       _ = w h ^ 12 * (w h ^ 2 * Arithmetic.LevelSeven.maxWronskianRatio D w u ^ 2) := by rw [one_mul]
   have h23 : (w ((u 0 * u 1 * u 2 * u 3) ^ 2 / u 0 ^ 8) *
@@ -1681,14 +1681,14 @@ theorem mulLePow_91 {F : Type} [Field F] (w : Valuation F Γ) (c x y : F) (m : �
     _ = m ^ 2 := by rw [one_mul, sq]
 
 theorem subringIdentityLtArithmetic_3 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (w : Valuation F Γ) (δ q : F → F)
+    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.FourTermSolution D u) (w : Valuation F Γ) (δ q : F → F)
     (hF : BoundMaxOfFnData w δ q) (hn : Arithmetic.LevelSeven.pairedWronskianRatio D w u < Arithmetic.LevelSeven.maxWronskianRatio D w u) (hN : ¬ CondSuccCondition D w u)
     (h0 : w (u 0) = maxCoordinateValuation w u) (h1 : w (u 1) = maxCoordinateValuation w u) (h2' : w (u 2) < maxCoordinateValuation w u)
     (h3Impl : w (u 3) < maxCoordinateValuation w u) (hscImpl : w (u 0 + u 1) = smallerPairValuationRatio w u * maxCoordinateValuation w u)
-    (hZImpl : Arithmetic.LevelSeven.dEqAdd D w δ u = Arithmetic.LevelSeven.maxNonnegative_2 D w δ u) (hR : Arithmetic.LevelSeven.dEqAdd D w δ u ≠ 0)
+    (hZImpl : Arithmetic.LevelSeven.wronskianThreshold D w δ u = Arithmetic.LevelSeven.maxNonnegative_2 D w δ u) (hR : Arithmetic.LevelSeven.wronskianThreshold D w δ u ≠ 0)
     (U B h : F) (hU : U = -u 1 / u 3) (hB : B = -u 2 / u 3) (hH : h = -(u 0 + u 1) / u 1) :
     isUnitIffEval w u ((h ^ 2 * (natDegreeIdentity D δ q B h - jjImpl D δ B h ^ 2) + h * subringIdentity D B * (subringIdentity D h - subringIdentity D B))
-      / (1 + h) ^ 2 / u 0) < Arithmetic.LevelSeven.dEqAdd D w δ u := by
+      / (1 + h) ^ 2 / u 0) < Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
   have hNeInProof := hu.ne
   have hu0 := hNeInProof 0
   have hu1 := hNeInProof 1
@@ -1779,7 +1779,7 @@ theorem subringIdentityLtArithmetic_3 {K F : Type} [Field K] [Field F] [Algebra 
           = Arithmetic.LevelSeven.pp D w u 2 3 ^ 2 := by
             rw [hEquivIdentity_12, mul_pow, ← pow_mul, ← pow_mul]
         _ ≤ Arithmetic.LevelSeven.pairedWronskianRatio D w u ^ 2 := pow_le_pow_left' hMaxEqBy_31 2
-  have hz : (Arithmetic.LevelSeven.maxWronskianRatio D w u * Arithmetic.LevelSeven.pairedWronskianRatio D w u) ^ 7 ≤ Arithmetic.LevelSeven.dEqAdd D w δ u := by
+  have hz : (Arithmetic.LevelSeven.maxWronskianRatio D w u * Arithmetic.LevelSeven.pairedWronskianRatio D w u) ^ 7 ≤ Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
     rw [hZImpl]; unfold Arithmetic.LevelSeven.maxNonnegative_2; exact le_trans (le_max_left _ _) (le_max_left _ _)
   unfold isUnitIffEval
   refine lt_of_le_of_lt (pow_le_pow_left' hY 7) ?_
@@ -1791,7 +1791,7 @@ theorem subringIdentityLtArithmetic_3 {K F : Type} [Field K] [Field F] [Algebra 
     exact lt_of_lt_of_le (pow_lt_pow_left₀ hlt zero_le (by norm_num)) hz
 
 theorem maxBound_144 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (w : Valuation F Γ) (δ : F → F) (hA : IsHomogeneousSubalgebraCondition 2 w δ) (x y : F) (hx : x ≠ 0) (hy : y ≠ 0) :
+    (w : Valuation F Γ) (δ : F → F) (hA : IsApproximateDerivation 2 w δ) (x y : F) (hx : x ≠ 0) (hy : y ≠ 0) :
     w (jjImpl D δ (-x) y) ≤ max (w (jjImpl D δ x y)) (w (subringIdentity D y)) := by
   obtain ⟨c1, c2, c3Impl, -, -⟩ := mulLeMax_18 D w δ hA
   have e1 := c1 (-1) x y (by norm_num) hx hy
@@ -1813,8 +1813,8 @@ theorem subringIdentityIdentity_248 {K F : Type} [Field K] [Field F] [Algebra K 
   rw [map_neg, neg_div_neg_eq]
 
 theorem maxBound_193 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (w : Valuation F Γ) (δ : F → F)
-    (hA : IsHomogeneousSubalgebraCondition 2 w δ) (h0 : w (u 0) = maxCoordinateValuation w u) (h1 : w (u 1) = maxCoordinateValuation w u)
+    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.FourTermSolution D u) (w : Valuation F Γ) (δ : F → F)
+    (hA : IsApproximateDerivation 2 w δ) (h0 : w (u 0) = maxCoordinateValuation w u) (h1 : w (u 1) = maxCoordinateValuation w u)
     (h2' : w (u 2) < maxCoordinateValuation w u) (h3Impl : w (u 3) < maxCoordinateValuation w u) (hscImpl : w (u 0 + u 1) = smallerPairValuationRatio w u * maxCoordinateValuation w u)
     (U B h : F) (hU : U = -u 1 / u 3) (hB : B = -u 2 / u 3) (hH : h = -(u 0 + u 1) / u 1) :
     max (max (size D w δ U B) (size D w δ (u 0 / u 1) B))
@@ -1955,16 +1955,16 @@ theorem powLtR_3 (c x T t R : Γ) (ht : t < 1) (hR : R ≠ 0) (hT : c * x ^ 14 �
     exact lt_of_lt_of_le (pow_lt_pow_left₀ hlt zero_le (by norm_num)) hTR
 
 theorem maxLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
-    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (w : Valuation F Γ) (δ : F → F)
-    (h2 : w 2 < 1) (hA : IsHomogeneousSubalgebraCondition 2 w δ) (hn : Arithmetic.LevelSeven.pairedWronskianRatio D w u < Arithmetic.LevelSeven.maxWronskianRatio D w u)
+    (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.FourTermSolution D u) (w : Valuation F Γ) (δ : F → F)
+    (h2 : w 2 < 1) (hA : IsApproximateDerivation 2 w δ) (hn : Arithmetic.LevelSeven.pairedWronskianRatio D w u < Arithmetic.LevelSeven.maxWronskianRatio D w u)
     (hN : ¬ CondSuccCondition D w u) (h0 : w (u 0) = maxCoordinateValuation w u) (h1 : w (u 1) = maxCoordinateValuation w u)
     (h2' : w (u 2) < maxCoordinateValuation w u) (h3Impl : w (u 3) < maxCoordinateValuation w u) (hscImpl : w (u 0 + u 1) = smallerPairValuationRatio w u * maxCoordinateValuation w u)
-    (hZImpl : Arithmetic.LevelSeven.dEqAdd D w δ u = Arithmetic.LevelSeven.maxNonnegative_2 D w δ u) (hR : Arithmetic.LevelSeven.dEqAdd D w δ u ≠ 0)
+    (hZImpl : Arithmetic.LevelSeven.wronskianThreshold D w δ u = Arithmetic.LevelSeven.maxNonnegative_2 D w δ u) (hR : Arithmetic.LevelSeven.wronskianThreshold D w δ u ≠ 0)
     (U B h : F) (hU : U = -u 1 / u 3) (hB : B = -u 2 / u 3) (hH : h = -(u 0 + u 1) / u 1) :
     (w ((∏ i, u i) ^ 2 / u 0 ^ 8) *
       (w 2 * max (max (size D w δ U B) (size D w δ (u 0 / u 1) B))
         (max (size D w δ (-1) B) (max (w (jjImpl D δ B (1 + h))) (w (subringIdentity D B)))) ^ 2) ^ 7) ^ 7 <
-      Arithmetic.LevelSeven.dEqAdd D w δ u := by
+      Arithmetic.LevelSeven.wronskianThreshold D w δ u := by
   have n0 := hu.ne 0
   have n1 := hu.ne 1
   have n2Impl := hu.ne 2
@@ -1993,7 +1993,7 @@ theorem maxLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
     (mul_le_mul_right (pow_le_pow_left₀ zero_le hb 2) _) 7) _) 7) ?_
   have fin : ∀ X T : Γ, w ((∏ i, u i) ^ 2 / u 0 ^ 8) * X ^ 14 ≤ T →
       T ^ 7 ≤ Arithmetic.LevelSeven.maxNonnegative_2 D w δ u →
-      (w ((∏ i, u i) ^ 2 / u 0 ^ 8) * (w 2 * X ^ 2) ^ 7) ^ 7 < Arithmetic.LevelSeven.dEqAdd D w δ u :=
+      (w ((∏ i, u i) ^ 2 / u 0 ^ 8) * (w 2 * X ^ 2) ^ 7) ^ 7 < Arithmetic.LevelSeven.wronskianThreshold D w δ u :=
     fun X T hT hTR => powLtR_3 _ X T _ _ h2 hR hT (by rw [hZImpl]; exact hTR)
   have rangeInProof_5 : w ((∏ i, u i) ^ 2 / u 0 ^ 8) * w (jjImpl D δ (u 1 / u 3) (u 2 / u 3)) ^ 14 ≤
       Arithmetic.LevelSeven.maxNonnegative D w δ u ^ 2 := by
@@ -2103,12 +2103,12 @@ theorem sumLtOne_4 (w : Valuation F Γ) (u : Fin 4 → F) (Δ a X J : F) (x R : 
     (rStrictBound_6 w u _ x R hE hx)
 
 theorem arithmeticLevelSeven_30 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.SubMatrixRelEqCases D u) (w : Valuation F Γ)
-    (δ q : F → F) (h2 : w 2 < 1) (hA : IsHomogeneousSubalgebraCondition 2 w δ) (hF : BoundMaxOfFnData w δ q) (hN : HeightOneSpectrumValuationCondition) (hS : EquivPermCondition_2)
+    (D : Derivation K F F) (u : Fin 4 → F) (hu : Arithmetic.LevelSeven.FourTermSolution D u) (w : Valuation F Γ)
+    (δ q : F → F) (h2 : w 2 < 1) (hA : IsApproximateDerivation 2 w δ) (hF : BoundMaxOfFnData w δ q) (hN : HeightOneSpectrumValuationCondition) (hS : EquivPermCondition_2)
     (hr : SubmoduleGenCondition D w δ q u 0) (H0 H1 : F) (h01Impl : w (u 0) = w (u 1))
     (hE0 : GamEquivCondition D w δ q u (H0 / u 0)) (hE1 : GamEquivCondition D w δ q (u ∘ swap 0 1) (H1 / u 1))
-    (hlt : isUnitIffEval w u ((H1 - H0) / u 0) < Arithmetic.LevelSeven.dEqAdd D w δ u) : SubmoduleGenCondition D w δ q u 1 := by
-  have hR0Impl : isUnitIffEval w u (H0 / u 0) = Arithmetic.LevelSeven.dEqAdd D w δ u :=
+    (hlt : isUnitIffEval w u ((H1 - H0) / u 0) < Arithmetic.LevelSeven.wronskianThreshold D w δ u) : SubmoduleGenCondition D w δ q u 1 := by
+  have hR0Impl : isUnitIffEval w u (H0 / u 0) = Arithmetic.LevelSeven.wronskianThreshold D w δ u :=
     hcompEquivEq D u hu w δ q h2 hA hF hN hS 0 hr (Equiv.refl _) (H0 / u 0) rfl hE0
   have hneg : isUnitIffEval w u (H0 / u 0 - H1 / u 0) = isUnitIffEval w u ((H1 - H0) / u 0) := by
     rw [show H0 / u 0 - H1 / u 0 = -((H1 - H0) / u 0) by ring]

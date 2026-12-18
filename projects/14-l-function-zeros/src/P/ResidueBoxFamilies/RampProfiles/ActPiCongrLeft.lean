@@ -102,12 +102,12 @@ theorem subringGt_18 {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ σ' 
     rw [Fintype.card_congr d]
   have hb : SubmoduleCondition_3 (boxInProof_23 d q) := FamilyOperations.uniqueApplySymmApply _
   refine ⟨⟨comap (boxInProof_23 d q) hb s.y, rationalPointComap hb s.rat, ?_, ?_, ?_, ?_, distLeAdd_comap hb s.mod⟩⟩
-  · have h0 : 0 ≤ submoduleInProof_46 s.y := by
-      unfold submoduleInProof_46
+  · have h0 : 0 ≤ uniformRadius s.y := by
+      unfold uniformRadius
       split_ifs
       · exact dist_nonneg
       · exact le_rfl
-    unfold submoduleInProof_46
+    unfold uniformRadius
     split_ifs with hx
     · exact (submoduleIdentity_5 s.y _ (comapGt hb _ hx.choose_spec)).symm.le.trans s.filterLeB
     · exact h0.trans s.filterLeB
@@ -127,11 +127,11 @@ theorem subringGt_18 {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ σ' 
           rw [h2]
           try rfl
       _ ≤ _ := h1
-  · intro Q' _ hQ differentiableOnEqExp J'
+  · intro Q' _ hQ argumentInProof_397 J'
     let J : ∀ k : σ, w.AtTopMeasureCondition sc (Q' (d.symm k)) ((a k).of_applyInProof h η) := fun k =>
       cast (congrArg (fun u => w.AtTopMeasureCondition sc (Q' (d.symm k)) ((a u).of_applyInProof h η)) (d.apply_symm_apply k))
         (J' (d.symm k))
-    have hL := s.abv (fun k => Q' (d.symm k)) (fun k => hQ (d.symm k)) (fun k => differentiableOnEqExp (d.symm k)) J
+    have hL := s.abv (fun k => Q' (d.symm k)) (fun k => hQ (d.symm k)) (fun k => argumentInProof_397 (d.symm k)) J
     have hL2 := actComap_2 (Equiv.piCongrLeft' (fun α => ZMod (Q' α)) d) (boxInProof_23 d q)
       (act' := zMod_2) (fun _ _ => rfl) hL
     rw [hcard]

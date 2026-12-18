@@ -32,12 +32,12 @@ private theorem inductionOnEmptyEq_2 (d : CardSubMembershipCondition ζ κ j E) 
       ih fun β' hβ' => h β' (Finset.mem_insert_of_mem hβ')]
 
 private theorem prodIdentity_115 (d : CardSubMembershipCondition ζ κ j E) (β β' : σ) (h : β ≠ β') (w w') :
-    (d.prodIdentity_5 β w).DifferentiableOnIccCondition (d.prodIdentity_5 β' w').up ∧ (d.prodIdentity_5 β w).DifferentiableOnIccCondition (d.prodIdentity_5 β' w').totalDegreeIffEval := d.prodIdentity_15 h w w'
+    (d.prodIdentity_5 β w).PairingsCancelOnSteps (d.prodIdentity_5 β' w').up ∧ (d.prodIdentity_5 β w).PairingsCancelOnSteps (d.prodIdentity_5 β' w').down := d.prodIdentity_15 h w w'
 
 section Product
 variable {d : CardSubMembershipCondition ζ κ j E} {D : ℕ} {c : ℝ} (u : ∀ β, PrimeZModWittVectorStabData (d.prodIdentity_5 β) D c)
 
-private def overInProof_22 (ξ : WittCoordinatePolynomials.Pt p σ (intermediateFieldAlgebraicClosure p)) : (mvPolynomialMatrix W.M)ˣ :=
+private def overInProof_22 (ξ : WittCoordinatePolynomials.Pt p σ (intermediateFieldAlgebraicClosure p)) : (systemEndAlgebra W.M)ˣ :=
   valInvMulIdentity (prodIdentity_115 d) (fun β => (u β).U (ξ β)) fun β => (u β).over (ξ β)
 
 private theorem overIdentity_7 (ξ : WittCoordinatePolynomials.Pt p σ (intermediateFieldAlgebraicClosure p)) :
@@ -49,7 +49,7 @@ private theorem overIdentity_9 (ξ : WittCoordinatePolynomials.Pt p σ (intermed
 private theorem overEqOne_2 : overInProof_22 u 0 = 1 :=
   Units.ext (by simp only [overIdentity_7, Pi.zero_apply, PrimeZModWittVectorStabData.U_zero]; exact oneIdentity_48)
 
-private theorem cellOverGt {f : σ → WittVector p (intermediateFieldAlgebraicClosure p) → mvPolynomialMatrix W.M} {co : ∀ β, (Fin (j β + 1) →₀ ℕ) → mvPolynomialMatrix W.M}
+private theorem cellOverGt {f : σ → WittVector p (intermediateFieldAlgebraicClosure p) → systemEndAlgebra W.M} {co : ∀ β, (Fin (j β + 1) →₀ ℕ) → systemEndAlgebra W.M}
     (hf : ∀ β ξ, Over (d.prodIdentity_5 β) (f β ξ)) (grImpl : ∀ β, IsLocalRingIdealCondition (d.prodIdentity_5 β 0) D (f β) (co β)) :
     d.aMemIntermediateField.SubalgebraEndSupportCondition D fun ξ => univToList fun β => f β (ξ β) := fun k k' => by
   have cell := d.aMemIntermediateField.maxIdentity_11 d.cellIff_2.hCellEqProdIdentity d.cellIff_2.hCellEqProdIdentity_2 D

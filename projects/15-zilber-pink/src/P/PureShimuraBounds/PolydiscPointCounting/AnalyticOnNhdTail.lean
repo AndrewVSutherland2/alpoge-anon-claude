@@ -14,11 +14,11 @@ def subalgebraInProof (a : ℕ) : Set (V a) := {x | ∀ j, x j ≠ 0 ∧ ‖x j�
 section
 variable {s a m r : ℕ} (ζ : V s) (R : ℕ)
 def MvPolynomialAevalCondition_8 {κ : Type} (Q : MvPolynomial κ ℂ) : Prop :=
-  ∃ P : MvPolynomial (Fin s ⊕ κ) ℤ, TotalDegreeCondition R P ∧ Q = aeval (Sum.elim (fun i => C (ζ i)) X) P
+  ∃ P : MvPolynomial (Fin s ⊕ κ) ℤ, SizeAtMost R P ∧ Q = aeval (Sum.elim (fun i => C (ζ i)) X) P
 structure SubmoduleCompletionMvPolynomialData (F : ℕ → ℕ) : Prop where
   grImpl : submoduleCompletion F
   up : s ≤ F 0 ∧ ∀ i, ‖ζ i‖ ≤ F 0
-  lo : ∀ R (P : MvPolynomial (Fin s) ℤ), TotalDegreeCondition R P → aeval ζ P ≠ 0 → 1 ≤ F R * ‖aeval ζ P‖
+  lo : ∀ R (P : MvPolynomial (Fin s) ℤ), SizeAtMost R P → aeval ζ P ≠ 0 → 1 ≤ F R * ‖aeval ζ P‖
 def ValuationAlgebraMapCondition (S : Set (V a)) (f : V a → ℂ) : Prop :=
   ∃ Q : MvPolynomial (Option (Fin a)) ℂ, MvPolynomialAevalCondition_8 ζ R Q ∧ Q ≠ 0 ∧ ∀ x ∈ S, eval (fun o => o.elim (f x) x) Q = 0
 def valuationSubringInProof (S : Set (V a)) (f : V a → V m) (g : V a → ℂ) : Prop :=

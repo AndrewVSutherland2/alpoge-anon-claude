@@ -226,7 +226,7 @@ theorem coeffMulAddLeAdd {r s : F[X]} {D x a b : ℕ} {H : ℝ} (hH : 0 ≤ H) (
     refine (add_le_add le_rfl (Finset.sum_le_sum fun p _ =>
       (mulLeAdd_2 _ _).trans (add_le_add (hr _) (hs _)))).trans ?_
     rw [Finset.sum_const, Finset.Nat.card_antidiagonal, nsmul_eq_mul]
-    have differentiableOnEqExp : Real.log ((j + 1 : ℕ) : ℝ) ≤ (j + 1) * (1 + H) := by
+    have argumentInProof_397 : Real.log ((j + 1 : ℕ) : ℝ) ≤ (j + 1) * (1 + H) := by
       have := Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < ((j + 1 : ℕ) : ℝ))
       push_cast at this ⊢
       nlinarith
@@ -243,9 +243,9 @@ theorem coeffMulAddLeAdd {r s : F[X]} {D x a b : ℕ} {H : ℝ} (hH : 0 ≤ H) (
     have hCardBound_21 : ((j + 1 : ℕ) : ℝ) * ((x : ℝ) ^ a + (x : ℝ) ^ b + 1) ≤ (x : ℝ) ^ (a + b + 2) := by
       exact_mod_cast hnatImpl
     have hMemFilterIdentity : 0 ≤ 1 + H := by linarith
-    push_cast at hCardBound_21 differentiableOnEqExp ⊢
+    push_cast at hCardBound_21 argumentInProof_397 ⊢
     have hm := mul_le_mul_of_nonneg_right hCardBound_21 hMemFilterIdentity
-    linarith [differentiableOnEqExp, hm]
+    linarith [argumentInProof_397, hm]
   · rw [coeff_eq_zero_of_natDegree_lt ((natDegree_mul_le).trans_lt (by omega)), valueEqZero_19]
     exact hpos
 
@@ -304,7 +304,7 @@ theorem sumMemRange_16 {m x a : ℕ} {H : ℝ} (hH : 0 ≤ H) (hx : 2 ≤ x) (hm
   have hMemFilterIdentity : 0 ≤ 1 + H := by linarith
   have hx' : (2 : ℝ) ≤ x := by exact_mod_cast hx
   have hm' : (m : ℝ) ≤ x := by exact_mod_cast hm
-  have differentiableOnEqExp : Real.log m ≤ m := by
+  have argumentInProof_397 : Real.log m ≤ m := by
     rcases Nat.eq_zero_or_pos m with h | h
     · simp [h]
     · linarith [Real.log_le_sub_one_of_pos (by exact_mod_cast h : (0 : ℝ) < m)]

@@ -20,7 +20,7 @@ theorem node_count_le (s : NumberFieldSmoothCurveCondition_13) (h : SzpiroImpl) 
 theorem maximalIdealIdentity (s : NumberFieldSmoothCurveCondition_13) (h : LogDiscrCondition_2) : LogDiscrCondition_3 :=
   fun g d ε a b => (h g d ε a b).imp fun _ h F _ _ C S N c d e f => le s (h F C S N c d e f)
 
-theorem existsSubalgebraDistCondition {F : Type} [Field F] {C : SmoothCurve F} {O : ValuationSubring F} {m : ℕ} (hm : 0 < m)
+theorem exists_nodeCount {F : Type} [Field F] {C : SmoothCurve F} {O : ValuationSubring F} {m : ℕ} (hm : 0 < m)
     (h : SchemeIsIntegralCondition_6 C O m) : ∃ ν : ℕ, SchemeIsIntegralCondition C O (ν / m) ∧ SchemeIsIntegralCondition_4 C O (ν * m) := by
   classical
   obtain ⟨ν, 𝒳, _, t, i, U, ω, c, hM, hA, h⟩ := h
@@ -43,7 +43,7 @@ theorem existsSubalgebraDistCondition {F : Type} [Field F] {C : SmoothCurve F} {
 
 theorem adjoinIntegralClosure (s : NumberFieldSmoothCurveCondition_13) (h : NumberFieldSmoothCurveCondition_28) : NumberFieldSmoothCurveCondition_33 := fun F _ _ g m hg hm =>
   (h F g m hg hm).imp fun _ h => h.imp fun _ h C hC H => h C hC fun l hl =>
-    (existsSubalgebraDistCondition (Nat.pos_of_ne_zero fun e => by simp [e] at hm) (H l hl)).imp fun _ h =>
+    (exists_nodeCount (Nat.pos_of_ne_zero fun e => by simp [e] at hm) (H l hl)).imp fun _ h =>
       ⟨h.1, s F C _ _ (ConeFintypeDecEqLabelData.maximalIdealInProof.comapAtTop _) h.2⟩
 
 end Arithmetic.Parshin.DerivationIntermediateFieldCondition

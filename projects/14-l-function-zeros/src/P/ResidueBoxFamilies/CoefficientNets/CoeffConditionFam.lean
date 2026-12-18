@@ -129,14 +129,14 @@ theorem coeffConditionFam_7 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ul
   have algebraMapInProof_146 : 0 < σ := by rw [hRoots_5]; positivity
   have hσ : 1 ≤ σ := by rw [hRoots_5]; nlinarith
   have hPowIdentity_13 : (κ : ℝ) * (m + 1) * Real.log (3 * qInProof) ≤ σ ^ 2 := by
-    have hAlgebraMapNeZero : 0 ≤ Real.log (3 * qInProof) := Real.log_nonneg (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log (3 * qInProof) := Real.log_nonneg (by linarith)
     have k1Impl : (κ : ℝ) * (m + 1) ≤ Θ * (Θ + 1) := mul_le_mul hLe_51 (by linarith) (by positivity) (by positivity)
     have k2Impl : Real.log (3 * qInProof) ≤ 3 * Θ ^ 2 := by
       have q1Impl : 3 * Θ * Real.log Θ ≤ 3 * Θ * (Θ - 1) := mul_le_mul_of_nonneg_left hLogBound_55 (by positivity)
       have q2Impl : 3 * Θ * (Θ - 1) = 3 * Θ ^ 2 - 3 * Θ := by ring
       linarith
     have k3 : (κ : ℝ) * (m + 1) * Real.log (3 * qInProof) ≤ Θ * (Θ + 1) * (3 * Θ ^ 2) :=
-      mul_le_mul k1Impl k2Impl hAlgebraMapNeZero (by positivity)
+      mul_le_mul k1Impl k2Impl argumentInProof_405 (by positivity)
     have k4 : Θ * (Θ + 1) * (3 * Θ ^ 2) ≤ σ ^ 2 := by
       have q1Impl : 3 * Θ ^ 3 ≤ Θ * Θ ^ 3 := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
       have q2Impl : Θ * (Θ + 1) * (3 * Θ ^ 2) = 3 * Θ ^ 4 + 3 * Θ ^ 3 := by ring

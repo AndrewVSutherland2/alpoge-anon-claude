@@ -19,7 +19,7 @@ private theorem depIdentity_6 {ι : Type} {dep : ι → ℕ} (z : ι → ℤ) (E
     G.finrankIdentity dep z E = fun α ω => G.finrankIdentity dep z (fun α' => E α' ω) α :=
   funext fun α => funext fun ω => finrankIdentityIdentity_14 z E α ω
 
-private theorem submoduleEqFinrankIdentity {ι : Type} {dep : ι → ℕ} (g : subgroupEquiv) (z : ι → ℤ) (E : matrixInProof_2 dep → submoduleInProof_16) :
+private theorem submoduleEqFinrankIdentity {ι : Type} {dep : ι → ℕ} (g : mixedRenamingGroup) (z : ι → ℤ) (E : matrixInProof_2 dep → submoduleInProof_16) :
     submoduleInProof_21 g (G.finrankIdentity dep z E) = G.finrankIdentity dep z (submoduleInProof_21 g E) := by
   funext α
   rcases α with ⟨β, _ | _⟩ <;> rfl
@@ -65,7 +65,7 @@ theorem depHComp : DepConditionCondition_2 := by
             dist (R.mvPolynomialEqAeval q m) (continuousLinearMapProj_3 • R.mvPolynomialEqAeval q m) := dist_triangle4 _ _ _ _
         _ = 2 * dist (continuousLinearMapProj_3 • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) + dist (subalgebraEqTop • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) := by
             rw [_root_.dist_smul, dist_comm (R.mvPolynomialEqAeval q m)]; ring
-    have differentiableOnEqExp : 0 ≤ Real.log ((q : ℕ) : ℝ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
+    have argumentInProof_397 : 0 ≤ Real.log ((q : ℕ) : ℝ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)
     have hLogBound_54 : (m : ℝ) * Real.log ((q : ℕ) : ℝ) ≤ K.L := hG.hi.trans (by linarith [hN.logDetEqMax.1])
     have hJImpl := hN.valuePos_3
     have e11 : K.L * ((K.Q : ℝ) ^ 2 * K.lam) = K.erImpl 11 * K.J := by
@@ -83,7 +83,7 @@ theorem depHComp : DepConditionCondition_2 := by
         (mul_nonneg (by norm_num) (hN.valuePos_4 60).le)
     calc Real.log ((q : ℕ) : ℝ) * dist ((continuousLinearMapProj_3⁻¹ * subalgebraEqTop * continuousLinearMapProj_3) • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m)
         ≤ Real.log ((q : ℕ) : ℝ) * (2 * (m * (2 * (K.Q : ℝ) ^ 2 * K.lam)) + m * (3 * K.erImpl 60)) :=
-          mul_le_mul_of_nonneg_left (hdist.trans (by linarith)) differentiableOnEqExp
+          mul_le_mul_of_nonneg_left (hdist.trans (by linarith)) argumentInProof_397
       _ = ((m : ℝ) * Real.log ((q : ℕ) : ℝ)) * (4 * ((K.Q : ℝ) ^ 2 * K.lam) + 3 * K.erImpl 60) := by ring
       _ ≤ K.L * (4 * ((K.Q : ℝ) ^ 2 * K.lam) + 3 * K.erImpl 60) := mul_le_mul_of_nonneg_right hLogBound_54 hB
       _ = (4 * K.erImpl 11 + 3 * K.erImpl 73) * K.J := by

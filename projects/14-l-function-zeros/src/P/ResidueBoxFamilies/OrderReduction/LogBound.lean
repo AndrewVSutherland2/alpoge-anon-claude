@@ -39,7 +39,7 @@ theorem sqrtLeLog {S₁ δ θ u : ℝ} (hS₁ : 10 ^ 9 ≤ S₁) (hδ : 1 / S₁
     rw [Real.le_sqrt (by norm_num) (by norm_num)]; norm_num
   have hsuImpl : 0 < Real.sqrt 2 * u := by positivity
   have hSd : 1 ≤ S₁ * δ := by rw [div_le_iff₀ hS0] at hδ; linarith
-  have differentiableOnEqExp : Real.log (Real.sqrt 2 * u / δ) ≤ 2 * Real.log S₁ := by
+  have argumentInProof_397 : Real.log (Real.sqrt 2 * u / δ) ≤ 2 * Real.log S₁ := by
     have h1 : Real.sqrt 2 * u / δ ≤ S₁ * S₁ := by
       rw [div_le_iff₀ hValueNonneg]
       nlinarith

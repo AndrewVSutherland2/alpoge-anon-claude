@@ -127,9 +127,9 @@ theorem mulNonnegValueNonneg (hS : MatrixCastAddCondition) (hO : ArithmeticCondi
   rw [← unfoldSumCongrGt]
   refine hS 4 n _ _ a ?_ ?_
   · intro p hp q hq
-    refine ncardLeK hK fun ⟨_, _, _, _, hAlgebraMapNeZero⟩ => ?_
+    refine ncardLeK hK fun ⟨_, _, _, _, argumentInProof_405⟩ => ?_
     refine ncardLePow_4 hP hε hn (fun submoduleInProof_2 => p + submoduleInProof_2.1) ?_ (univGcd_2 (p - q)) (p + q)
-      ((hL 4 (p - q) 0).2.2.1 hAlgebraMapNeZero.1).2
+      ((hL 4 (p - q) 0).2.2.1 argumentInProof_405.1).2
       (((hL 4 (p - q) 0).2.2.2.2.2.2).trans (subLeAdd_33 hp hq).1) (subLeAdd_33 hp hq).2 ?_
     · rintro ⟨a1, a2⟩ ⟨-, -, ha, -⟩ ⟨b1Impl, b2Impl⟩ ⟨-, -, hb, -⟩ hab
       have h1 : a1 = b1Impl := add_left_cancel hab
@@ -138,9 +138,9 @@ theorem mulNonnegValueNonneg (hS : MatrixCastAddCondition) (hO : ArithmeticCondi
     · rintro ⟨x₂, x₃⟩ ⟨h₂, h₃, h, hl⟩
       exact addMembership_49 hO hL hp h₂ h₃ hq h hl
   · intro r hr s hs
-    refine ncardLeK hK fun ⟨_, _, _, h0, hAlgebraMapNeZero⟩ => ?_
+    refine ncardLeK hK fun ⟨_, _, _, h0, argumentInProof_405⟩ => ?_
     have hsr : s - r ≠ 0 := by
-      rw [← sub_eq_sub_iff_add_eq_add.2 h0]; exact hAlgebraMapNeZero.1
+      rw [← sub_eq_sub_iff_add_eq_add.2 h0]; exact argumentInProof_405.1
     refine ncardLePow_4 hP hε hn (fun natDegreeEqEval => natDegreeEqEval.1 + r) ?_ (univGcd_2 (s - r)) (r + s)
       ((hL 4 (s - r) 0).2.2.1 hsr).2
       (((hL 4 (s - r) 0).2.2.2.2.2.2).trans (subLeAdd_33 hs hr).1)

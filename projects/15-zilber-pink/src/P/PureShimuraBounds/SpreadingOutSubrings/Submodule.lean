@@ -75,7 +75,7 @@ theorem submoduleInProof_317 (el : AdelicGaloisAction.NumberFieldSubfieldConditi
   have : CharZero μ.M := charZero_of_injective_algebraMap (algebraMap ℂ μ.M).injective
   have : CharZero a.A := (ψ.comp a.A.subtype).charZero
   refine ⟨⟨a, P, ⟨ok, dt.hasImpl, fs s l H ν 𝒬 a.A P sh ok fun ε => ?_⟩, fun y => 𝓔.map (μ.val y), fun x ε h => ⟨iso x ε h,
-    fun g gi => ((f x ε h).2.2 g gi).imp_right fun q => (q evalIff_6).1, fun γ p => ?_, fun elimMono z hd => ?_⟩, fun x w u subringInProof_25 finsuppStrictBound => ?_⟩,
+    fun g gi => ((f x ε h).2.2 g gi).imp_right fun q => (q evalIff_6).1, fun γ p => ?_, fun elimMono z hd => ?_⟩, fun x w u subringInProof_25 argumentInProof_399 => ?_⟩,
     dt, rfl, hW⟩
   · obtain ⟨σ, x, h⟩ := al (fun z => mulEqOneCommIsNilpotent (by rw [z, map_zero])) ε
     obtain ⟨g, g1, g2⟩ := iso x _ h
@@ -127,7 +127,7 @@ theorem submoduleInProof_317 (el : AdelicGaloisAction.NumberFieldSubfieldConditi
     rw [gi.2.1, mulVec_mulVec, Matrix.mul_assoc, ← lm, Matrix.mul_assoc, Matrix.mul_assoc, ← finrankEqSubmodule, ← a3]
     exact congrArg (fun M : FlipCondition D.n ℂ => g * (V * M)) (algebraMapIdentity_2 (Rat.castHom ℂ) z).symm
   · have mapDomainEqDegree : Tendsto w (𝓝 0) (𝓝[D.X] o.pr x) := let ⟨d, e⟩ := differentiableAtIdentity_4 K subringInProof_25 (Metric.mem_ball_self one_pos)
-      finsuppStrictBound ▸ ((GaloisActionOnPoints.Ab.tendstoInProof K.toMatrixIsOpenConvexIsConnectedData (subringInProof_25.2.1 0 (Metric.mem_ball_self one_pos))).comp d.continuousAt).congr' (e.mono fun _ => Eq.symm)
+      argumentInProof_399 ▸ ((GaloisActionOnPoints.Ab.tendstoInProof K.toMatrixIsOpenConvexIsConnectedData (subringInProof_25.2.1 0 (Metric.mem_ball_self one_pos))).comp d.continuousAt).congr' (e.mono fun _ => Eq.symm)
     obtain ⟨r, hr⟩ := (o.im.2 _ _).1 (o.sc _ (subalgebraLeftNeZeroOfMulMem o x)).1.symm
     have : Nonempty (a.A →+* ℂ) := (ex x u).nonempty
     choose! ε hε using ex

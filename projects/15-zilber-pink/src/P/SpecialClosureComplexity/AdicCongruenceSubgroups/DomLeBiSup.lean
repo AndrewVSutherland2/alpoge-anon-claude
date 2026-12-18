@@ -43,9 +43,9 @@ theorem subringInProof_148 (p : 0 ≤ r) (m : g ∈ mvPolynomialInProof_23 L v r
 def subgroupInProof_42 (L : LieLattice n) (V : Submodule K (MatrixMvPolynomialCondition n K)) : Subgroup (GL (Fin n) K) := G L K ⊓ Submonoid.units ⟨⟨{g | ∀ y ∈ V, g *ᵥ y ∈ V},
   fun a b y m => by rw [← mulVec_mulVec]; exact a _ (b y m)⟩, fun y m => by rwa [one_mulVec]⟩
 variable [CharZero K]
-theorem b1Impl (ok : SubringLamCondition L v c b) : 1 ≤ b ∧ (isKillingDistinct L K).det ≠ 0 ∧ ∀ k, SubringLamCondition L v c (b ^ (k + 1)) := by
-  have p := v.ν.nonneg ((2 * c).factorial * (isKillingDistinct L K).det)
-  have : v.ν ((2 * c).factorial * (isKillingDistinct L K).det) ≤ 1 := WeilRestrictionEmbeddings.natAbsIsNonarchimedean ((isIntegral_natCast _).mul
+theorem b1Impl (ok : SubringLamCondition L v c b) : 1 ≤ b ∧ (killingMatrix L K).det ≠ 0 ∧ ∀ k, SubringLamCondition L v c (b ^ (k + 1)) := by
+  have p := v.ν.nonneg ((2 * c).factorial * (killingMatrix L K).det)
+  have : v.ν ((2 * c).factorial * (killingMatrix L K).det) ≤ 1 := WeilRestrictionEmbeddings.natAbsIsNonarchimedean ((isIntegral_natCast _).mul
     (IsIntegral.det fun _ _ => isIntegral_intCast _))
   have o : 1 ≤ b := ok.2.trans (mul_le_of_le_one_right (le_of_not_gt fun w => by nlinarith [ok.2]) this)
   exact ⟨o, fun z => by have := ok.2; rw [z, mul_zero, map_zero, mul_zero] at this; exact this.not_gt one_pos, fun k =>
@@ -79,7 +79,7 @@ theorem grpOverEqSpan (argumentInProof_167 : ∀ y ∈ V, y ∈ lo L a (-1) → 
     exact argumentInProof_167 _ (s.2.2 y p) q
   rw [evalGtIdentity, ← iffComapBoundInvMem (y := y) s.1]
   exact ⟨fun w => by simpa only [lieLeNorm] using prodInductionUnitsMem p' q _ w, prodInductionUnitsMem p q _⟩
-theorem rel (fin : SubringCondition_3) (d : (isKillingDistinct L K).det ≠ 0) (tendstoGtAtTop : 0 < r) (z : Zd L c h) (hV : h ∈ V) (ha : h ∈ wt L a 0)
+theorem rel (fin : SubringCondition_3) (d : (killingMatrix L K).det ≠ 0) (tendstoGtAtTop : 0 < r) (z : Zd L c h) (hV : h ∈ V) (ha : h ∈ wt L a 0)
     (argumentInProof_167 : ∀ y ∈ V, y ∈ wt L a 0 → y ∈ wt L h 0) {𝒜 : Subgroup (GL (Fin n) K)} (is : 𝒜 ≤ mvPolynomialInProof_23 L v 1) (sV : 𝒜 ≤ subgroupInProof_42 L V)
     (Q : ∀ g : 𝒜, ∃ u u', MvPolynomialSubgroupCondition_13 L v a h r V u u' ∧ g.1.1 *ᵥ a = (u * u').1 *ᵥ a) :
     (intermediateFieldAlgebraicClosure L v h r).relIndex 𝒜 ≠ 0 ∧ (intermediateFieldAlgebraicClosure L v h r).relIndex 𝒜 ≤ (2 * c + 1) ^ n := by

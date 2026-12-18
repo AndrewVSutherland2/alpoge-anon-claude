@@ -74,14 +74,14 @@ theorem algebraicClosureAlgebraMapMap : ModelConditionCondition_18 := by
   have hMPos : (0 : ℝ) < M := lt_of_lt_of_le (Real.exp_pos _) hM1
   have hMem_22 : ∀ w : InfinitePlace F, A w ≤ N * Real.log M - Real.log (w β) := by
     intro w
-    have differentiableOnEqExp : ∀ i, ValuationSubringAlgebraMapCondition_2 w.1 x (((M : F)⁻¹ • e (a i)) ᵥ* Matrix.of v) := by
+    have argumentInProof_397 : ∀ i, ValuationSubringAlgebraMapCondition_2 w.1 x (((M : F)⁻¹ • e (a i)) ᵥ* Matrix.of v) := by
       intro i l
       show w _ ≤ 1
       rw [Matrix.smul_vecMul, hMatrixIdentity_177, Pi.smul_apply, smul_eq_mul, mul_div_assoc, map_mul, map_inv₀,
         w.map_natCast]
       rw [inv_mul_le_iff₀ hMPos, mul_one]
       exact (finsuppSingle_53.1 w (a i) l).trans hM1
-    have h := hA w _ differentiableOnEqExp
+    have h := hA w _ argumentInProof_397
     rw [MultilinearMap.map_smul_univ, smul_eq_mul, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
       map_mul, map_pow, map_inv₀, w.map_natCast] at h
     have hValuationIdentity_13 : 0 < w β := w.pos_iff.2 hβ

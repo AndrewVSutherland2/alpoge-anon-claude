@@ -112,7 +112,7 @@ theorem polynomialEqTransitionMap {d m : ℕ} {ε B : ℝ} (hd : 3 ≤ d) (hm : 
   refine hmainImpl.trans (le_of_eq ?_)
   ring
 
-theorem bLePow {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) : ∀ n b, b ≤ G^[n] b := by
+theorem bLePow {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) : ∀ n b, b ≤ G^[n] b := by
   have hlt : ∀ b, b ≤ G b := fun b =>
     (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b))
   intro n
@@ -123,7 +123,7 @@ theorem bLePow {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.ValuationCondi
     rw [Function.iterate_succ_apply]
     exact (hlt b).trans (ih (G b))
 
-theorem mulLeMax_2 {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.ValuationCondition G) (g : ℕ) :
+theorem mulLeMax_2 {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (g : ℕ) :
     G g * (g + 1) ≤ G^[99] g := by
   have hg : g + 1 ≤ G g := (Nat.succ_le_succ (Nat.le_succ g)).trans
     ((Nat.le_self_pow (by omega) (g + 2)).trans (hG.2 g))

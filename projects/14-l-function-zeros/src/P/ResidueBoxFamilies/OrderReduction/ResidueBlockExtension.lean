@@ -121,7 +121,7 @@ theorem rationalPointFamZMod_6 {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ
   obtain ⟨h1, hDetFinThree, hS, hValueNonneg, hinv, hl1Impl, -⟩ := hro.logEqExp
   have hδ := hr.hLe_9
   have hδ1 := hr.hOneBound
-  have differentiableOnEqExp := hro.logBound_7
+  have argumentInProof_397 := hro.logBound_7
   have h4 := hro.logBound_207
   have hS₁ := hr.hPowBound_6
   have hsh := comapGt (OneDivLeOneDivOfLeCoeNonnegTheory.zModGt_19 (q := q) q') V hV
@@ -211,9 +211,9 @@ theorem comapGtRec (A : ∀ α, FamImpl w (ZMod (q α))) (B : ∀ α, FamImpl w 
         fun o => X o s) =
       boxSum Finset.univ (fun α => (A α).Y fun o => X o (Sum.inl α)) ⊞₂
         boxSum Finset.univ (fun α => (B α).Y fun o => X o (Sum.inr α))
-    rw [huniv, RadialMetricAction.SmulBoxMatrixInfixlData.spanIdentity_29 spanInProof_19 (Finset.disjoint_map_inl_map_inr _ _) (fun i _ => hmem i),
-      RadialMetricAction.SmulBoxMatrixInfixlData.spanIdentity_7 spanInProof_19 _ (fun i _ => hmem (Function.Embedding.inl i)),
-      RadialMetricAction.SmulBoxMatrixInfixlData.spanIdentity_7 spanInProof_19 _ (fun i _ => hmem (Function.Embedding.inr i))]
+    rw [huniv, RadialMetricAction.IsPairingAdditiveCone.spanIdentity_29 spanInProof_19 (Finset.disjoint_map_inl_map_inr _ _) (fun i _ => hmem i),
+      RadialMetricAction.IsPairingAdditiveCone.spanIdentity_7 spanInProof_19 _ (fun i _ => hmem (Function.Embedding.inl i)),
+      RadialMetricAction.IsPairingAdditiveCone.spanIdentity_7 spanInProof_19 _ (fun i _ => hmem (Function.Embedding.inr i))]
     rfl
   rw [← key, dist_self]
 

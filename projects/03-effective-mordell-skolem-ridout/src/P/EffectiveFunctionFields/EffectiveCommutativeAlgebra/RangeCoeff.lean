@@ -50,13 +50,13 @@ theorem hcardAddBound : ArithmeticCondition_56 := by
   set β := degreeBoundImpl (card (Option σ)) (g + 2) with hAddIdentity_9
   have hβ : β ≤ G^[2] g := (lKCondition _ _ (by simp only [card_option]; omega)).trans hG2Impl
   have hβ' : β ≤ G' g := hL.le hβ (by norm_num)
-  have h1 : 1 ≤ G' g := hL.le (i := 1) (x := 1) (by have := hL.1.valuationStrictBound_2 g; simp only [Function.iterate_one]; omega)
+  have h1 : 1 ≤ G' g := hL.le (i := 1) (x := 1) (by have := hL.1.lt_apply g; simp only [Function.iterate_one]; omega)
     (by norm_num)
   have hprodImpl : (β + 1) * (g + 1) ≤ G' g := by
-    have h2 := hL.1.addLeMax 2 g
-    have h3 := hL.1.addLeMax 3 g
-    have hb1 : β + 1 ≤ G^[3] g := hL.1.add_memInProof (i := 2) hβ (by omega)
-    exact hL.le (hL.1.mulLeMax (i := 3) hb1 (by omega)) (by norm_num)
+    have h2 := hL.1.add_le_iterate 2 g
+    have h3 := hL.1.add_le_iterate 3 g
+    have hb1 : β + 1 ≤ G^[3] g := hL.1.add_le_iterate_succ (i := 2) hβ (by omega)
+    exact hL.le (hL.1.mul_le_iterate_succ (i := 3) hb1 (by omega)) (by norm_num)
   by_cases listHeightLog : h = 0
   · refine ⟨1, by omega, 0, by simp [listHeightLog], fun j => by simp⟩
   obtain ⟨c₀, hc₀⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp ha₀

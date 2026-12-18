@@ -13,12 +13,12 @@ open Fintype (card)
 private def elimInProof_143 {E : FieldCharZeroCharZeroQuotData} {γ : Type} (c : γ → E.K) (s : Finset E.τ) : γ ⊕ s → E.K :=
   Sum.elim c fun i => E.y i
 
-private theorem bStrictBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : x < G x :=
+private theorem bStrictBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : x < G x :=
   calc x < x + 2 := by omega
     _ ≤ (x + 2) ^ (x + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G x := hG.2 x
 
-private theorem addBound_129 {G : ℕ → ℕ} (hG : ValuationCondition G) (x : ℕ) : 2 * x + 2 ≤ G x :=
+private theorem addBound_129 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (x : ℕ) : 2 * x + 2 ≤ G x :=
   calc 2 * x + 2 ≤ (x + 2) ^ 2 := by nlinarith
     _ ≤ (x + 2) ^ (x + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G x := hG.2 x
@@ -110,7 +110,7 @@ private theorem isAlgebraicIntermediateField {E : FieldCharZeroCharZeroQuotData}
 theorem strictValuationCondition : LiftProCondition_2 := by
   intro G G' hJImpl hA hS E _ O g γ _ c hq hF strict D hB
   classical
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   have hlt : ∀ x, x < G x := bStrictBound_2 hG
   have key : ∀ s : Finset E.τ, ∀ ℓ, 2 * g + 1 ≤ ℓ → G^[2 * s.card] ℓ ≤ G' g →
       ∃ D₁ : Derivation ℚ E.K E.K, (∀ x ∈ gen c, D₁ x = D x) ∧

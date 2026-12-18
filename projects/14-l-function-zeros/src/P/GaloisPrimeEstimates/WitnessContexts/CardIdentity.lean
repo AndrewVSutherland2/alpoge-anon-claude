@@ -19,10 +19,10 @@ theorem cardIdentity_39 (p : valuationSubringInProof L) (h : ∀ a : 𝓞 L, p.1
   haveI : Fact (P : ℕ).Prime := ⟨P.2⟩
   rw [Nat.card_congr (RingHom.quotientKerEquivRange ι).toEquiv]
   set f : Polynomial (AlgebraicClosureZMod P) := Polynomial.X ^ (P : ℕ) - Polynomial.X with hf
-  have rEqZero : f ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero (AlgebraicClosureZMod P) P.2.one_lt
+  have argumentInProof_438 : f ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero (AlgebraicClosureZMod P) P.2.one_lt
   have hsub : (ι.range : Set (AlgebraicClosureZMod P)) ⊆ (f.roots.toFinset : Set (AlgebraicClosureZMod P)) := by
     rintro _ ⟨a, rfl⟩
-    rw [Finset.mem_coe, Multiset.mem_toFinset, Polynomial.mem_roots rEqZero, Polynomial.IsRoot.def, hf]
+    rw [Finset.mem_coe, Multiset.mem_toFinset, Polynomial.mem_roots argumentInProof_438, Polynomial.IsRoot.def, hf]
     simp only [Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X, sub_eq_zero]
     exact (h a).symm
   have hfin : (ι.range : Set (AlgebraicClosureZMod P)).Finite := (Finset.finite_toSet _).subset hsub

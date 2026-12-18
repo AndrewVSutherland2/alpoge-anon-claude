@@ -51,10 +51,10 @@ private theorem hstalkAlgebraMapDvd (W : WeierstrassCurve ℤ_[p]) {x y : ℚ_[p
     push_cast
     exact hstalk
   by_contra hΔ
-  have hValueNeZero_15 : (W.map PadicInt.toZMod).Δ ≠ 0 := by
+  have argumentInProof_429 : (W.map PadicInt.toZMod).Δ ≠ 0 := by
     rw [map_Δ, Ne, padicIntIff_2, PadicInt.norm_lt_one_iff_dvd]
     exact hΔ
-  have hns := ((W.map PadicInt.toZMod).toAffine.equation_iff_nonsingular_of_Δ_ne_zero hValueNeZero_15).1
+  have hns := ((W.map PadicInt.toZMod).toAffine.equation_iff_nonsingular_of_Δ_ne_zero argumentInProof_429).1
     (h.map PadicInt.toZMod)
   rw [Affine.nonsingular_iff'] at hns
   simp only [map_a₁, map_a₂, map_a₃, map_a₄] at hns

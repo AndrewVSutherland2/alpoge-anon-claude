@@ -23,7 +23,7 @@ theorem pMembership_19 {Y κ : Type} {X : Set Y} {s : Y → κ → ℂ} {p : κ 
   simpa only [Polynomial.finset_sum_coeff, Polynomial.coeff_monomial, Finset.sum_ite_eq', hj, if_true, Polynomial.coeff_zero] using this
 
 variable {D : Dt} {M w : ℕ} {σ : Type} [Fintype σ] {u : MatrixMvPolynomialCondition D.n ℝ → σ → ℂ} {β : Fin (existsFderivContDiff D) → MatrixMvPolynomialCondition D.n ℂ} {cd : MatrixMvPolynomialCondition D.n ℝ → Fin (existsFderivContDiff D) → ℂ}
-theorem evalIdentity_39 (finsuppStrictBound : 0 < w) {e : ℕ} {L : Matrix (Fin e) σ ℂ} (it : ∀ k f, D.subringInProof_4 M (w * k) f → Int D.X Set.univ k f fun y => L *ᵥ u y)
+theorem evalIdentity_39 (argumentInProof_399 : 0 < w) {e : ℕ} {L : Matrix (Fin e) σ ℂ} (it : ∀ k f, D.subringInProof_4 M (w * k) f → Int D.X Set.univ k f fun y => L *ᵥ u y)
     {κ : Type} {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {k : ℕ} (subringInProof_505 : ∀ i, D.subringInProof_4 M (k * 1) (θ · i)) {v : σ → ℂ} (hvImpl : v ∈ ZcImpl D.X 1 u) :
     ∃ v' ∈ ZcImpl D.X (Sum.elim (fun _ => w * 1) fun _ => k) fun y => Sum.elim (u y) (θ y), ∀ o, eval v' (X (.inl o)) = v o := by
   have := up (Y := D.X) (w := Sum.elim (fun _ => w * 1) fun _ : κ => k) (u := fun y => Sum.elim (u y) (θ y))
@@ -32,7 +32,7 @@ theorem evalIdentity_39 (finsuppStrictBound : 0 < w) {e : ℕ} {L : Matrix (Fin 
   · cases o with
     | inl o => exact hs o
     | inr i =>
-      refine subringIdentity_3 hT finsuppStrictBound ?_
+      refine subringIdentity_3 hT argumentInProof_399 ?_
       rw [← map_pow (polynomialMvPolynomial_6 D.X _ _)]
       refine tMembership_2 (a := w) (k := k) (g := fun j : Fin e => ∑ o, L j o • (X (Sum.inl o) : MvPolynomial (σ ⊕ κ) ℂ)) (fun j => ?_) ?_ ?_ hT
         fun j => ?_
@@ -47,11 +47,11 @@ theorem evalIdentity_39 (finsuppStrictBound : 0 < w) {e : ℕ} {L : Matrix (Fin 
       · rw [map_sum]
         exact T.sum_mem fun o _ => (map_smul (polynomialMvPolynomial_6 D.X _ _) _ _).symm ▸ T.smul_mem (hs o) _
   · rintro _ ⟨y, hy, l, rfl⟩
-    obtain ⟨l, rfl⟩ := IsAlgClosed.exists_pow_nat_eq l finsuppStrictBound
+    obtain ⟨l, rfl⟩ := IsAlgClosed.exists_pow_nat_eq l argumentInProof_399
     have := evalIff_5.1 hF _ ⟨y, hy, l, rfl⟩
     rw [evalIdentity_19] at this
     simpa only [eval_X, Sum.elim_inl, pow_mul, Pi.one_apply] using this
-theorem evalDistinct (c : subalgebraInProof_5 D β cd) (totalDegreeIffEval : IdealMvPolynomialCondition_14) {r' : ℕ} {θ : MatrixMvPolynomialCondition D.n ℝ → Fin r' → ℂ} {𝒯} (b : D.Base M θ 𝒯) (finsuppStrictBound : 0 < w) (isHomogeneousIdentity : ∀ o, D.subringInProof_4 M w (u · o))
+theorem evalDistinct (c : subalgebraInProof_5 D β cd) (totalDegreeIffEval : IdealMvPolynomialCondition_14) {r' : ℕ} {θ : MatrixMvPolynomialCondition D.n ℝ → Fin r' → ℂ} {𝒯} (b : D.Base M θ 𝒯) (argumentInProof_399 : 0 < w) (isHomogeneousIdentity : ∀ o, D.subringInProof_4 M w (u · o))
     {e : ℕ} {L : Matrix (Fin e) σ ℂ} (it : ∀ k f, D.subringInProof_4 M (w * k) f → Int D.X Set.univ k f fun y => L *ᵥ u y) (n0 : u D.y₀ ≠ 0) :
     ZcImpl D.X 1 u ⊆ closure (addSubgroupLam D.X 1 u) := by
   classical
@@ -67,7 +67,7 @@ theorem evalDistinct (c : subalgebraInProof_5 D β cd) (totalDegreeIffEval : Ide
     cases o
     · rw [one_mul]; exact S.isHomogeneousIdentity _
     · rw [mul_comm]; exact subringInProof_505 _
-  obtain ⟨v', v1, v2⟩ := evalIdentity_39 finsuppStrictBound it subringInProof_505 hvImpl
+  obtain ⟨v', v1, v2⟩ := evalIdentity_39 argumentInProof_399 it subringInProof_505 hvImpl
   obtain ⟨j, hj⟩ := Function.ne_iff.1 (b.model.ne _ AutomorphicForms.P.mvPolynomialEqSum)
   obtain ⟨T, t1, t2⟩ := b.model.aevalIdentity_3 _ AutomorphicForms.P.mvPolynomialEqSum
   have h1 := totalDegreeIffEval _ _ (RingHom.ker_isPrime (polynomialMvPolynomial_6 D.X w' u')) (X (.inl i) * X (.inr j) * ∏ i ∈ T, X (.inr i)) (fun h => by
@@ -81,7 +81,7 @@ theorem evalDistinct (c : subalgebraInProof_5 D β cd) (totalDegreeIffEval : Ide
   exact subringIdentityDistinct S b.model (fun j f => (hk j f).1) (fun P hP => hx.1 P (evalIff_5.2 hP)) (i := 0) (left_ne_zero_of_mul (left_ne_zero_of_mul h2) :)
     (fun e => right_ne_zero_of_mul (left_ne_zero_of_mul h2) (congrFun e j)) ⟨T, t1, right_ne_zero_of_mul h2⟩
 
-theorem comapIdentity_2 : IsHomogeneousCondition_7 := fun bs totalDegreeIffEval colIdentity f1 D M w κ _ s M0 d3 finsuppStrictBound ⟨isHomogeneousIdentity, argumentInProof_167⟩ => by
+theorem comapIdentity_2 : IsHomogeneousCondition_7 := fun bs totalDegreeIffEval colIdentity f1 D M w κ _ s M0 d3 argumentInProof_399 ⟨isHomogeneousIdentity, argumentInProof_167⟩ => by
   obtain ⟨r', θ, 𝒯, b⟩ := bs D M M0 d3
   obtain ⟨β, hβ⟩ := (colIdentity D).1
   obtain ⟨cd, c⟩ := ex colIdentity hβ
@@ -93,7 +93,7 @@ theorem comapIdentity_2 : IsHomogeneousCondition_7 := fun bs totalDegreeIffEval 
     rw [e, norm_zero, zero_pow mvPolynomialInProof.ne', mul_zero, norm_le_zero_iff] at this
     exact pow_ne_zero w hj this
   let e := Fintype.equivFin κ
-  obtain ⟨L, l1, l2Impl⟩ := f1 D M w _ (fun y => s y ∘ e.symm) M0 d3 finsuppStrictBound (fun _ => isHomogeneousIdentity _) fun k f h => (argumentInProof_167 k f h).imp fun C h y hy => by
+  obtain ⟨L, l1, l2Impl⟩ := f1 D M w _ (fun y => s y ∘ e.symm) M0 d3 argumentInProof_399 (fun _ => isHomogeneousIdentity _) fun k f h => (argumentInProof_167 k f h).imp fun C h y hy => by
     rw [e.symm.surjective.pi_norm_comp]; exact h y hy
   have eL : (fun y => L *ᵥ (s y ∘ e.symm)) = fun y => L.submatrix id e *ᵥ s y := funext fun y => (submatrix_mulVec_equiv L (s y) id e).symm
   rw [eL] at l1 l2Impl
@@ -116,7 +116,7 @@ theorem comapIdentity_2 : IsHomogeneousCondition_7 := fun bs totalDegreeIffEval 
     rw [norm_smul] at a2
     exact ⟨(x, _), ⟨hx, mem_closedBall_zero_iff.2 ((le_div_iff₀ δ0).2 ((mul_le_mul_of_nonneg_left (hδ x hx)
       (norm_nonneg _)).trans a2.le))⟩, rfl⟩) (hO.inter_closure ⟨⟨e0, lt_add_one _⟩,
-        evalDistinct c totalDegreeIffEval b finsuppStrictBound isHomogeneousIdentity (fun k f h => l2Impl _ _ k f (FixedLocusForms.ModCastBetaReduceTheory.maxIdentity M0 d3) (FixedLocusForms.ModCastBetaReduceTheory.arithmeticActionIff.2 h)) (nz _ AutomorphicForms.P.mvPolynomialEqSum) (pMembership_19 hp)⟩)
+        evalDistinct c totalDegreeIffEval b argumentInProof_399 isHomogeneousIdentity (fun k f h => l2Impl _ _ k f (FixedLocusForms.ModCastBetaReduceTheory.maxIdentity M0 d3) (FixedLocusForms.ModCastBetaReduceTheory.arithmeticActionIff.2 h)) (nz _ AutomorphicForms.P.mvPolynomialEqSum) (pMembership_19 hp)⟩)
   refine ⟨q.1, hq.1, q.2, fun z => ?_, eq.symm⟩
   rw [← eq] at e0
   simp [z] at e0

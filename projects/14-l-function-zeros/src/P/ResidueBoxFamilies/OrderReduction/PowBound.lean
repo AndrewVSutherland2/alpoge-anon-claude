@@ -38,10 +38,10 @@ theorem powBoundInProof_745 {c c' : ℕ} (hc : 2 * c' + 10 ≤ c) {Θ : ℝ} {sc
       have realInProof_81 : (3 : ℝ) ≤ sc.T :=
         le_trans (le_trans (by norm_num : (3 : ℝ) ≤ 10) (le_self_pow₀ (by norm_num) (by norm_num))) hT
       exact le_of_lt (lt_of_lt_of_le (he.trans (by norm_num)) realInProof_81)
-    have differentiableOnEqExp : (1 : ℝ) ≤ Real.log sc.T :=
+    have argumentInProof_397 : (1 : ℝ) ≤ Real.log sc.T :=
       calc (1 : ℝ) = Real.log (Real.exp 1) := (Real.log_exp 1).symm
         _ ≤ Real.log sc.T := Real.log_le_log (Real.exp_pos 1) h3
-    exact differentiableOnEqExp.trans hE.logBound_22
+    exact argumentInProof_397.trans hE.logBound_22
   have hPowEqInvAnti_5 : (sc.T ^ c)⁻¹ ≤ (sc.T ^ c')⁻¹ := inv_anti₀ (by positivity) isPreconnectedInProof_12
   have hcR : -(c : ℝ) ≤ -(c' : ℝ) := by
     have : (c' : ℝ) ≤ c := by exact_mod_cast hcc

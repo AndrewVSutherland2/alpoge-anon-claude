@@ -4,8 +4,8 @@ import P.TranscendenceValuations.SmoothHypersurfaceCharts.IteratedPreimage
 namespace ProjectiveVarieties.K
 
 theorem submonoidConditionMap : SmoothHypersurfacesProjectiveData → SubringMatrixCondition_2 := by
-  intro o k Ω E _ _ _ _ _ _ _ _ n r m z D y D' μ w π hz hy hAlgebraMapNeZero_2 h
-  obtain ⟨m', π', p, q⟩ := SubmonoidCondition_6.rangeEqIdeal o.vEqZero hz hy.tb hAlgebraMapNeZero_2
+  intro o k Ω E _ _ _ _ _ _ _ _ n r m z D y D' μ w π hz hy argumentInProof_406 h
+  obtain ⟨m', π', p, q⟩ := SubmonoidCondition_6.rangeEqIdeal o.vEqZero hz hy.tb argumentInProof_406
   refine ⟨m', π', p, fun O u i D₁ d un f I => ?_⟩
   obtain ⟨u', i', D₂, d', e, f', a⟩ := q O u i D₁ d f
   obtain ⟨J, b, c⟩ := a I

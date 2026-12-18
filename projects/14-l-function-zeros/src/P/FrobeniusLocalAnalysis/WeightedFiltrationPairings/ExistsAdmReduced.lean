@@ -74,8 +74,8 @@ theorem exists_adm_reduced : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.Subri
         have h4 : a * (4 * u) ≤ a * u ^     3 := mul_le_mul_of_nonneg_left h2 ha.le
         nlinarith
   · have hCastPosIdentity_4 : (0 : ℝ) < F.q₁ := by exact_mod_cast hOneLeIffNeZeroIdentity_6
-    have differentiableOnEqExp : Real.log F.q₁ ≤ Real.log F.q := Real.log_le_log hCastPosIdentity_4 (by exact_mod_cast hLeTransIdentity_10)
-    exact le_trans (mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)) hadm2
+    have argumentInProof_397 : Real.log F.q₁ ≤ Real.log F.q := Real.log_le_log hCastPosIdentity_4 (by exact_mod_cast hLeTransIdentity_10)
+    exact le_trans (mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)) hadm2
 
 end ArtinLSeries.LocalResolutionData.MLeNIsGaloisTheory.IsGaloisMeasureTheoryTheory
 

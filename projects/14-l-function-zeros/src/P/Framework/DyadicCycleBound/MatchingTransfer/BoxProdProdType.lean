@@ -35,7 +35,7 @@ lemma sumLeCard_25 {ValuationSubringValuationCondition : Type} [Fintype Valuatio
   have hLogIdentity_126 : ∑ t, (fl t : ℝ) ≤ 4 * σ := by exact_mod_cast hfl
   have hσ' : (8 * (x + 2) * σ : ℝ) ≤ PrimrecPredEncCondition := by exact_mod_cast hσ
   have hCardIdentity_112 : (card ValuationSubringValuationCondition * N : ℝ) ≤ PrimrecPredEncCondition := by exact_mod_cast hCardBound_14
-  have hValueNeZero_15 : (Δ : ℝ) ≤ PrimrecPredEncCondition * w := by exact_mod_cast hΔ
+  have argumentInProof_429 : (Δ : ℝ) ≤ PrimrecPredEncCondition * w := by exact_mod_cast hΔ
   have hν' : (ν : ℝ) ≤ PrimrecPredEncCondition * w := by exact_mod_cast hν
   have hw : (0 : ℝ) ≤ w := by positivity
   have e : ∑ t, (2 * S + 9 * N * w - act t * w / 4 + 2 * (x + 2) * w * fl t : ℝ) =

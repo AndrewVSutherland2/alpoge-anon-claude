@@ -109,13 +109,13 @@ theorem existsNeZeroInjective_2 (hS : NeZeroMeasurableConditionCondition) (c₁ 
   have algebraMapInProof_146 : (0 : ℝ) < σ' := by
     have : (1 : ℝ) ≤ σ' := by exact_mod_cast hσ
     linarith
-  have differentiableOnEqExp : ∀ α, 0 ≤ Real.log (Q α) := fun α =>
+  have argumentInProof_397 : ∀ α, 0 ≤ Real.log (Q α) := fun α =>
     Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne (Q α)))
   set θ := √(∑ α, Real.log (Q α)) with eNNRealOfReal_14
   have hθπ : ∀ π, √(∑ i, Real.log (Q (BoxDepthTheory.inlInProof_15 e π i))) ≤ θ := fun π => by
     apply Real.sqrt_le_sqrt
     have h := Finset.sum_le_sum_of_subset_of_nonneg (f := fun α => Real.log (Q α))
-      (Finset.subset_univ (Finset.univ.map ⟨_, BoxDepthTheory.injectiveInl_3 e π⟩)) fun α _ _ => differentiableOnEqExp α
+      (Finset.subset_univ (Finset.univ.map ⟨_, BoxDepthTheory.injectiveInl_3 e π⟩)) fun α _ _ => argumentInProof_397 α
     rw [Finset.sum_map] at h
     simpa using h
   have hsum : ∑ π, ((sc.T ^ (c₁ + 1))⁻¹ + 50 * √(∑ i, Real.log (Q (BoxDepthTheory.inlInProof_15 e π i))) / (σ' : ℝ)) ≤

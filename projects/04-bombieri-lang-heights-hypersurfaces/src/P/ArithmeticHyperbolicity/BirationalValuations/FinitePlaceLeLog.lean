@@ -41,7 +41,7 @@ theorem finitePlaceLeLog {F : Type} [Field F] [NumberField F] [Algebra k F] (z :
     (c : SpacePtsConditionCondition Δ P) (u : Fin P.n → P.K) (hc : IsAdmissibleImpl Δ P c) (hu : fieldIdentity Δ P c = some u)
     (hk : ∀ a : k, z.val (algebraMap k K a) = algebraMap k F a)
     (hA : ∀ a ∈ isAdmissibleUnitUniv Δ P ι m f c, a ∈ z.A ∧ w (z.val a) ≤ 1)
-    (hB : ∀ b ∈ subringSubringExt Δ P c, b ∈ z.A ∧ w (z.val b) < 1) (hf : ∀ i, f i ∈ z.A) (rEqZero : z.val (f 0) ≠ 0)
+    (hB : ∀ b ∈ subringSubringExt Δ P c, b ∈ z.A ∧ w (z.val b) < 1) (hf : ∀ i, f i ∈ z.A) (argumentInProof_438 : z.val (f 0) ≠ 0)
     (hJImpl : ι (P.matrixDet u) ∈ z.A) (hJ' : (ι (P.matrixDet u))⁻¹ ∈ z.A)
     (hx : ∀ i, Y.x i ∈ z.A) (hx' : ∀ i, (Y.x i)⁻¹ ∈ z.A) (hE : ∀ j l, aevalEqn Δ j l ∈ z.A) :
     Real.log (⨆ i, w (z.val (f i))) ≤
@@ -62,7 +62,7 @@ theorem finitePlaceLeLog {F : Type} [Field F] [NumberField F] [Algebra k F] (z :
         if ∃ i, w (z.val (ι (u i))) ≠ 1 then Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) else 0) +
       m * (if Δ.AevalEqnCondition (fun i => z.val (Y.x i)) w then Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) else 0) := by
     intro h
-    have hS := logBound_116 w (fun i => z.val (f i)) hL rEqZero (mul_pos (pow_pos hwJ m) (pow_pos hNpos m)).le h
+    have hS := logBound_116 w (fun i => z.val (f i)) hL argumentInProof_438 (mul_pos (pow_pos hwJ m) (pow_pos hNpos m)).le h
     rw [Real.log_mul (pow_pos hwJ m).ne' (pow_pos hNpos m).ne', Real.log_pow, Real.log_pow, Real.log_inv] at hS
     split_ifs <;> nlinarith
   have hLevelBound_2 : (∀ i, w (z.val (f i)) ^ Δ.level ≤ (w (z.val (ι (P.matrixDet u))) ^ m) ^ Δ.level) →
@@ -73,7 +73,7 @@ theorem finitePlaceLeLog {F : Type} [Field F] [NumberField F] [Algebra k F] (z :
         if ∃ i, w (z.val (ι (u i))) ≠ 1 then Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) else 0) +
       m * (if Δ.AevalEqnCondition (fun i => z.val (Y.x i)) w then Real.log (Ideal.absNorm w.maximalIdeal.asIdeal) else 0) := by
     intro h hle
-    have hS := logBound_116 w (fun i => z.val (f i)) hL rEqZero (pow_pos hwJ m).le h
+    have hS := logBound_116 w (fun i => z.val (f i)) hL argumentInProof_438 (pow_pos hwJ m).le h
     rw [Real.log_pow] at hS
     nlinarith [mul_le_mul_of_nonneg_left hle hm]
   have hA' : ∀ a ∈ unitUniv Δ P ι m f c, a ∈ z.A ∧ w (z.val a) ≤ 1 := fun a ha =>

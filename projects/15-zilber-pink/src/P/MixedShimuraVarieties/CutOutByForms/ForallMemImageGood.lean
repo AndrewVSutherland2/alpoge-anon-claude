@@ -11,7 +11,7 @@ open SiegelModularVarieties MvPolynomial Finset MixedSiegelBounds SiegelOptimalB
 theorem morSubalgebraEndGt {A κ : Type} {θ : A → κ → ℂ} {w ω : ℕ} {W : Set A} (h : subringMvPowerSeries θ w ω W) : MvPolynomialUnivCondition θ w ω W := fun c =>
   let ⟨_, P, p1, p2, ⟨⟨k, k1Impl, k2Impl⟩, p3Impl⟩, primrecGtPair⟩ := h c; ⟨P, p2, ⟨⟨k, k1Impl.trans (Nat.cast_le.1 p1), k2Impl⟩, p3Impl⟩, primrecGtPair⟩
 
-theorem top (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (l : submoduleFrame) (g r M : ℕ) (lm : matrixInProof_25 g M) : submoduleInProof_32 M (detEqUniv g r) := by
+theorem top (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (l : submoduleFrame) (g r M : ℕ) (lm : matrixInProof_25 g M) : submoduleInProof_32 M (upperLeftSiegelDomain g r) := by
   obtain ⟨τ, hτ⟩ := (l1 g).2.2.2
   obtain ⟨𝔭, -, h⟩ := (l.extInProof_3 g r).2.1
   obtain ⟨a, b, -⟩ := h _ ((l.extInProof_8 g r).2.1 τ hτ 0 0 Matrix.isSymm_zero).1
@@ -19,23 +19,23 @@ theorem top (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (l : 
   rw [b] at s
   obtain ⟨T, -, e⟩ := s.1
   exact (Set.Subset.antisymm (fun _ m => (e.le m).1) fun p m => ⟨1, one_mem _, p, m, (hAddIdentity_13.arithmeticActionEqLinearMap l2Impl p).symm⟩ :
-    fixedFieldMemIcc (subgroupInProof_5 g r M) (detEqUniv g r) = detEqUniv g r) ▸ s
+    fixedFieldMemIcc (subgroupInProof_5 g r M) (upperLeftSiegelDomain g r) = upperLeftSiegelDomain g r) ▸ s
 
 theorem traceIdentity_3 (fx : subgroupRingAut) (l1 : ComplexStructureFacts) (l : submoduleFrame) (minpolyIdentity : OptimalSubvarieties.CharZeroCardCondition) : SubringContainsSpecialLinear_4 := by
   rintro g r M b f lv hb hn hd f1 pairIdentity mulIdentity_5 δ V ⟨𝒢, g1, hV⟩
   obtain ⟨⟨𝒯, hM⟩, -⟩ := minpolyIdentity g r M _ _ lv.good
   have hE := A.cardInProof_33 fx hM (top l1 fx.coeffX l g r M lv) (Nat.add_le_add_right hn 2) (A.MvPolynomialUnivCondition.mono hd (Nat.le_add_right b 2))
-  have b1Impl : (b + 2) ^ A.kkImpl (Fintype.card (elimAddCases g r M)) + 1 ≤ E 1 b := integralBoundEqMin hb (Le.add (Le.pow (Le.add (.subInProof_2 le_rfl) .ackBound)
-    (Le.mul (Le.pow .ackBound (Le.mul (Le.add (.subInProof_2 hn) .ackBound) (Le.add (.subInProof_2 hn) .ackBound))) (Le.pow (Le.add (.subInProof_2 hn) .ackBound) .ackBound))) .ackBound)
+  have b1Impl : (b + 2) ^ A.kkImpl (Fintype.card (elimAddCases g r M)) + 1 ≤ E 1 b := integralBoundEqMin hb (Le.add (Le.pow (Le.add (.subInProof_2 le_rfl) .of_le_65536)
+    (Le.mul (Le.pow .of_le_65536 (Le.mul (Le.add (.subInProof_2 hn) .of_le_65536) (Le.add (.subInProof_2 hn) .of_le_65536))) (Le.pow (Le.add (.subInProof_2 hn) .of_le_65536) .of_le_65536))) .of_le_65536)
   generalize (b + 2) ^ A.kkImpl (Fintype.card (elimAddCases g r M)) = b₀ at hE b1Impl
   have e := Fintype.equivFin (elimAddCases g r M)
   generalize Fintype.card (elimAddCases g r M) = n at e hn
   have hLogEqLogNatCastNonneg_3 : Monotone fun e => f (E 1 e) := fun _ _ h => f1 (stepIffWIdentityLe 1 h)
   have f2 : ∀ x, x ≤ f (E 1 x) := fun x => (rBound 1 x).trans (pairIdentity _)
   have b2Impl := rBound 1 b
-  have u := ackBound hb hn hLogEqLogNatCastNonneg_3 f2 (b2Impl.trans (Nat.le_add_left _ δ))
+  have u := iterate_pow_le_iterate_E_one hb hn hLogEqLogNatCastNonneg_3 f2 (b2Impl.trans (Nat.le_add_left _ δ))
   have b0Impl : 65536 ≤ b := hb
-  have sY : ∀ W, NcardUnivCondition M V W → W ⊆ detEqUniv g r := fun W h τ t => (hV.le (h.2.1 t)).1
+  have sY : ∀ W, NcardUnivCondition M V W → W ⊆ upperLeftSiegelDomain g r := fun W h τ t => (hV.le (h.2.1 t)).1
   choose! q q1Impl q2Impl q3Impl using fun W (h : NcardUnivCondition M V W) => exists_isPrime_vanishingIdeal fx hM e h.1
   have one : ∀ {d p} G, G ∉ p → G.totalDegree ≤ f (E 1 d) → 1 ≤ d → (∀ W, NcardUnivCondition M V W → p < q W → G ∈ q W) →
       ∃ Fs : Finset (MvPolynomial (Fin n) ℂ), Fs.card ≤ f (E 1 d) ∧ (∀ F ∈ Fs, ModularOptimalSubvarieties.subringInProof_3 ((⊤ : IntermediateField ℚ ℂ) : Set ℂ) (f (E 1 d))
@@ -132,10 +132,10 @@ theorem box (σ : Type) [Fintype σ] (Z : ℕ) : ∃ s : Finset (MvPolynomial σ
 theorem powBoundInProof_1328 {R w : ℕ} (hAckBound : IsLarge R) (hw : w ≤ R) :
     (R + R * (w + 2)) * (2 ^ R + 1 + 2 ^ R) ^ (R + 1) ^ (w + 2) ≤ E 1 R := by
   have a : ∀ i, Le i R R := fun _ => Le.subInProof_2 le_rfl
-  have c : ∀ i, Le (i + 1) R (w + 2) := fun _ => Le.add (.subInProof_2 hw) .ackBound
-  have d : ∀ i, Le (i + 2) R (2 ^ R) := fun i => Le.pow .ackBound (a i)
+  have c : ∀ i, Le (i + 1) R (w + 2) := fun _ => Le.add (.subInProof_2 hw) .of_le_65536
+  have d : ∀ i, Le (i + 2) R (2 ^ R) := fun i => Le.pow .of_le_65536 (a i)
   have h : Le 7 R _ := ((a 5).add ((a 4).mul (c 3))).mul
-    ((((d 0).add (Le.ackBound (a := 1))).add (d 1)).pow (((a 1).add (Le.ackBound (a := 1))).pow (c 1)))
+    ((((d 0).add (Le.of_le_65536 (a := 1))).add (d 1)).pow (((a 1).add (Le.of_le_65536 (a := 1))).pow (c 1)))
   exact integralBoundEqMin hAckBound h.mono
 
 theorem subringInProof_8 (l : submoduleFrame) (b : MvPolynomialSubringCondition_2) (p2 : IntegralClosureBounds.GrowthBoundOfCoeffBound) : IdealMvPolynomialCondition := by
@@ -168,7 +168,7 @@ theorem subringInProof_8 (l : submoduleFrame) (b : MvPolynomialSubringCondition_
       rw [← IsHomogeneous.prod s (fun f => f) k hk h₀, Finsupp.weight_apply, Finsupp.weight_apply,
         Finsupp.sum_mapDomain_index (by simp) fun _ _ _ => add_smul _ _ _]
       rfl
-  have eZ : ∀ a, ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a = subringDepGt g r M w R := fun a => Set.ext fun T => and_congr_right fun _ => by
+  have eZ : ∀ a, ZModTailDistSigData (upperLeftSiegelDomain g r) D.θ 𝒢 a = subringDepGt g r M w R := fun a => Set.ext fun T => and_congr_right fun _ => by
     refine Set.forall_mem_range.trans (forall_congr' fun c => ?_)
     rw [aeval_rename, map_prod, prod_eq_zero_iff, show Sum.elim a (D.θ T) ∘ Sum.inr ∘ e.symm ∘ c = co M T ∘ c from
       _root_.funext fun i => by simp [d2]]
@@ -179,7 +179,7 @@ theorem subringInProof_8 (l : submoduleFrame) (b : MvPolynomialSubringCondition_
   rw [eZ, show F.isHomogeneousIdentity D.θ = F.isHomogeneousIdentity (co M) from formsEqEvalIff e d2 _] at a2 a3 a4Impl
   rw [addIdentity_3] at a1
   have h : ω ≤ E (700 * ((g + r) ^ 2 + 3)) R := by
-    refine le_trans ?_ ((polynomialIdentity_2 hAckBound (Le.pow (Le.ackBound (a := 3)) (Le.subInProof_2 (le_refl (E (600 * ((g + r) ^ 2 + 3) + 1) R))))).trans
+    refine le_trans ?_ ((polynomialIdentity_2 hAckBound (Le.pow (Le.of_le_65536 (a := 3)) (Le.subInProof_2 (le_refl (E (600 * ((g + r) ^ 2 + 3) + 1) R))))).trans
       (monotoneNatOfLeSuccXBoundLe (by omega) R))
     generalize E (600 * ((g + r) ^ 2 + 3) + 1) R = c at a1
     norm_num at a1

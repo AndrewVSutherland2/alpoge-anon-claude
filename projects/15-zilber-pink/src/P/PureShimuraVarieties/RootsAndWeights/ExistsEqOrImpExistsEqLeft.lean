@@ -183,7 +183,7 @@ theorem oneBound_332 {p : κ → Prop} {k : κ} (h : p k) : 1 ≤ logLeFinrank p
 omit s E
 def Pt (J : Finset (ι → ℤ)) (y u : ι → ℤ) : Prop := ∀ y' ∈ J, u ⬝ᵥ y' = if y = y' then 2 else 1
 variable (ω T Ψ g) in
-structure PostCarrier (μ : ι → ℤ) (J : Finset (ι → ℤ)) : Prop where
+structure SpanningFamilyWitness (μ : ι → ℤ) (J : Finset (ι → ℤ)) : Prop where
   mem : μ ∈ T ∧ IntermediateFieldBaseSubmoduleSum ω μ ∧ μ ≠ 0
   psi : ∀ y ∈ J, ∃ v, Ψ v y ∧ Pt J y v
   aevalEqSpan : ∀ u, (∀ y ∈ J, u ⬝ᵥ y = 0) → ∀ x ∈ T, u ⬝ᵥ x = 0
@@ -191,7 +191,7 @@ structure PostCarrier (μ : ι → ℤ) (J : Finset (ι → ℤ)) : Prop where
   num : ∃ y ∈ J, ∑ y ∈ J, logLeFinrank (fun k => Pt J y (ω k)) + max (logLeFinrank (fun k => Pt J y (ω k)) - 2) 3 <
     logLeFinrank fun k => ∀ y ∈ J, ω k ⬝ᵥ y = 0
 include s E
-theorem matrixInProof_7.rangeEqIdeal (h : CoeffConstantZeroCondition ω T Ψ) (m : x ∈ T ∧ IntermediateFieldBaseSubmoduleSum ω x ∧ x ≠ 0) (a : Ψ v y) (e : Q ω y y ≠ 2 * g) : ∃ μ J, PostCarrier ω T Ψ g μ J := by
+theorem matrixInProof_7.rangeEqIdeal (h : CoeffConstantZeroCondition ω T Ψ) (m : x ∈ T ∧ IntermediateFieldBaseSubmoduleSum ω x ∧ x ≠ 0) (a : Ψ v y) (e : Q ω y y ≠ 2 * g) : ∃ μ J, SpanningFamilyWitness ω T Ψ g μ J := by
   have al : ∀ v y, Ψ v y → ∃ μ, (μ ∈ T ∧ IntermediateFieldBaseSubmoduleSum ω μ ∧ μ ≠ 0) ∧ v ⬝ᵥ μ = 1 := fun v y a => by
     by_contra! c
     have := h.vanishingIdealEqIdeal {μ | μ ∈ T ∧ IntermediateFieldBaseSubmoduleSum ω μ ∧ μ ≠ 0} (fun _ a => a.1) ⟨x, m, m.2.2⟩ (fun v y a x m => E.valuationIdentity_11 h m a) v (fun μ m => by

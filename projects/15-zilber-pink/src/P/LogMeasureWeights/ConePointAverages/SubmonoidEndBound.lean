@@ -92,16 +92,16 @@ theorem submonoidEndBound_8 {N : ℕ} (hN : 1 ≤ N) {Γ Γ' : Type} [Fintype Γ
   obtain ⟨e', heImpl⟩ : ∃ f : ℕ → W.M.F, ∀ k (h : k < N), f k = σ ⟨k, h⟩ • e Y :=
     ⟨fun k => if h : k < N then σ ⟨k, h⟩ • e Y else 0, fun k h => by simp [h]⟩
   have key : ∀ k, k ≤ N →
-      IsFixedByStabilizer (pairVariables Y argumentInProof_131) (RadialMetricAction.succBoxMem e' k) ∧
-      IsFixedByStabilizer (fun ω (j : {j : Fin N // (j : ℕ) < k}) => Y ω + argumentInProof_131 ω j.1) (RadialMetricAction.succBoxMem e' k) ∧
-      radius (RadialMetricAction.succBoxMem e' k) ^ 2 = k * radius (e Y) ^ 2 ∧
-      conePairing (entropyFiltration W (pairVariables Y argumentInProof_131)) (RadialMetricAction.succBoxMem e' k) = k * conePairing (entropyFiltration W Y) (e Y) ∧
-      RadialMetricAction.succBoxMem (fun i => z ⊞₂ e' i) k = (k : ℝ≥0) • z ⊞₂ RadialMetricAction.succBoxMem e' k := by
+      IsFixedByStabilizer (pairVariables Y argumentInProof_131) (RadialMetricAction.partialBoxSum e' k) ∧
+      IsFixedByStabilizer (fun ω (j : {j : Fin N // (j : ℕ) < k}) => Y ω + argumentInProof_131 ω j.1) (RadialMetricAction.partialBoxSum e' k) ∧
+      radius (RadialMetricAction.partialBoxSum e' k) ^ 2 = k * radius (e Y) ^ 2 ∧
+      conePairing (entropyFiltration W (pairVariables Y argumentInProof_131)) (RadialMetricAction.partialBoxSum e' k) = k * conePairing (entropyFiltration W Y) (e Y) ∧
+      RadialMetricAction.partialBoxSum (fun i => z ⊞₂ e' i) k = (k : ℝ≥0) • z ⊞₂ RadialMetricAction.partialBoxSum e' k := by
     intro k
     induction k with
     | zero =>
       intro _
-      simp only [RadialMetricAction.succBoxMem, Nat.cast_zero, zero_mul, RadialMetricAction.valueEqZero_8, RadialMetricAction.matrixEqZero, RadialMetricAction.valueEqZero_3,
+      simp only [RadialMetricAction.partialBoxSum, Nat.cast_zero, zero_mul, RadialMetricAction.valueEqZero_8, RadialMetricAction.matrixEqZero, RadialMetricAction.valueEqZero_3,
         RadialMetricAction.boxEqTop]
       exact ⟨hSubmoduleMatrixIdentity_42 _, hSubmoduleMatrixIdentity_42 _, by norm_num, trivial, trivial⟩
     | succ k ih =>
@@ -110,17 +110,17 @@ theorem submonoidEndBound_8 {N : ℕ} (hN : 1 ≤ N) {Γ Γ' : Type} [Fintype Γ
       obtain ⟨i1Impl, i2Impl, i3Impl, i4Impl, powBoundInProof_12⟩ := ih h.le
       have mvPolynomialOptionEquivPolynomial : e' k = σ ⟨k, h⟩ • e Y := heImpl k h
       have hSubmoduleMatrixEqMono : IsFixedByStabilizer (pairVariables Y argumentInProof_131) (e' k) := mvPolynomialOptionEquivPolynomial ▸ (hSubmoduleMatrixIdentity_38 _).mono (hTotalDegreeLePow _)
-      show IsFixedByStabilizer (pairVariables Y argumentInProof_131) (RadialMetricAction.succBoxMem e' k ⊞₂ e' k) ∧
-        IsFixedByStabilizer (fun ω (j : {j : Fin N // (j : ℕ) < k + 1}) => Y ω + argumentInProof_131 ω j.1) (RadialMetricAction.succBoxMem e' k ⊞₂ e' k) ∧
-        radius (RadialMetricAction.succBoxMem e' k ⊞₂ e' k) ^ 2 = ((k + 1 : ℕ) : ℝ) * radius (e Y) ^ 2 ∧
-        conePairing (entropyFiltration W (pairVariables Y argumentInProof_131)) (RadialMetricAction.succBoxMem e' k ⊞₂ e' k) = ((k + 1 : ℕ) : ℝ) * conePairing (entropyFiltration W Y) (e Y) ∧
-        RadialMetricAction.succBoxMem (fun i => z ⊞₂ e' i) k ⊞₂ (z ⊞₂ e' k) = ((k + 1 : ℕ) : ℝ≥0) • z ⊞₂ (RadialMetricAction.succBoxMem e' k ⊞₂ e' k)
+      show IsFixedByStabilizer (pairVariables Y argumentInProof_131) (RadialMetricAction.partialBoxSum e' k ⊞₂ e' k) ∧
+        IsFixedByStabilizer (fun ω (j : {j : Fin N // (j : ℕ) < k + 1}) => Y ω + argumentInProof_131 ω j.1) (RadialMetricAction.partialBoxSum e' k ⊞₂ e' k) ∧
+        radius (RadialMetricAction.partialBoxSum e' k ⊞₂ e' k) ^ 2 = ((k + 1 : ℕ) : ℝ) * radius (e Y) ^ 2 ∧
+        conePairing (entropyFiltration W (pairVariables Y argumentInProof_131)) (RadialMetricAction.partialBoxSum e' k ⊞₂ e' k) = ((k + 1 : ℕ) : ℝ) * conePairing (entropyFiltration W Y) (e Y) ∧
+        RadialMetricAction.partialBoxSum (fun i => z ⊞₂ e' i) k ⊞₂ (z ⊞₂ e' k) = ((k + 1 : ℕ) : ℝ≥0) • z ⊞₂ (RadialMetricAction.partialBoxSum e' k ⊞₂ e' k)
       refine ⟨(submoduleMatrixIsClosed _).1.box _ i1Impl _ hSubmoduleMatrixEqMono, ?_, ?_, ?_, ?_⟩
       · refine (submoduleMatrixIsClosed _).1.box _ (i2Impl.mono fun ω ω' h' => funext fun j => ?_) _ ?_
         · exact congrFun h' ⟨j.1, Nat.lt_succ_of_lt j.2⟩
         · rw [mvPolynomialOptionEquivPolynomial]
           exact (hSubmoduleMatrixIdentity_38 _).mono fun ω ω' h' => congrFun h' ⟨⟨k, h⟩, Nat.lt_succ_self k⟩
-      · have h0 : conePairing (RadialMetricAction.succBoxMem e' k) (e' k) = 0 := by
+      · have h0 : conePairing (RadialMetricAction.partialBoxSum e' k) (e' k) = 0 := by
           rw [RadialMetricAction.matrixIdentity, mvPolynomialOptionEquivPolynomial]
           exact matrixEqZero_3 (hU k h) (hMatrixConditionIdentity_10 _) (hSubmoduleMatrixIdentity_38 _) i2Impl
         rw [RadialMetricAction.powEqMatrix, i3Impl, h0, mvPolynomialOptionEquivPolynomial, hIndep_4]
@@ -136,11 +136,11 @@ theorem submonoidEndBound_8 {N : ℕ} (hN : 1 ≤ N) {Γ Γ' : Type} [Fintype Γ
   obtain ⟨hSfLeMul, -, hSn, hValuationIdentity_2, hbx⟩ := key N le_rfl
   have inlInr : (N : ℝ≥0) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
   have hLogBound : (N : ℝ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
-  have hm : distLimUnder (fun k => z ⊞₂ e' k) (N - 1) = z ⊞₂ (N : ℝ≥0)⁻¹ • RadialMetricAction.succBoxMem e' N := by
+  have hm : distLimUnder (fun k => z ⊞₂ e' k) (N - 1) = z ⊞₂ (N : ℝ≥0)⁻¹ • RadialMetricAction.partialBoxSum e' N := by
     rw [RadialMetricAction.addIdentity_52, show ((N - 1 : ℕ) : ℝ≥0) + 1 = N by
       rw [← Nat.cast_succ, Nat.succ_eq_add_one, Nat.sub_add_cancel hN],
       Nat.sub_add_cancel hN, hbx, RadialMetricAction.boxIdentity, smul_smul, inv_mul_cancel₀ inlInr, one_smul]
-  have hcon : submonoidEnd.isIntegralToSubring s (z ⊞₂ e Y) η ≤ submonoidEnd.isIntegralToSubring s (z ⊞₂ (N : ℝ≥0)⁻¹ • RadialMetricAction.succBoxMem e' N) η := by
+  have hcon : submonoidEnd.isIntegralToSubring s (z ⊞₂ e Y) η ≤ submonoidEnd.isIntegralToSubring s (z ⊞₂ (N : ℝ≥0)⁻¹ • RadialMetricAction.partialBoxSum e' N) η := by
     rw [← hm]
     have hK : IsGeodesicallyConvex {w : W.M.F | submonoidEnd.isIntegralToSubring s (z ⊞₂ e Y) η ≤ submonoidEnd.isIntegralToSubring s w η} := by
       intro a ha b hb t ht
@@ -154,15 +154,15 @@ theorem submonoidEndBound_8 {N : ℕ} (hN : 1 ≤ N) {Γ Γ' : Type} [Fintype Γ
     show submonoidEnd.isIntegralToSubring s (z ⊞₂ e Y) η ≤ submonoidEnd.isIntegralToSubring s (z ⊞₂ e' i) η
     have hx : z ⊞₂ e' i = σ ⟨i, hi'⟩ • (z ⊞₂ e Y) := by rw [isometrySmulLipschitzWithEq, hIntermediateFieldMembership _ (hMatrixZModEqAdd _), heImpl i hi']
     rw [hx, submonoidEndIdentity_3 η s (hMulIdentity_22 _)]
-  have hSubmoduleMatrixEqSmul_4 : IsFixedByStabilizer (pairVariables Y argumentInProof_131) ((N : ℝ≥0)⁻¹ • RadialMetricAction.succBoxMem e' N) := (submoduleMatrixIsClosed _).1.smul _ _ hSfLeMul
+  have hSubmoduleMatrixEqSmul_4 : IsFixedByStabilizer (pairVariables Y argumentInProof_131) ((N : ℝ≥0)⁻¹ • RadialMetricAction.partialBoxSum e' N) := (submoduleMatrixIsClosed _).1.smul _ _ hSfLeMul
   have hFW : IsFixedByStabilizer (pairVariables Y argumentInProof_131) (entropyFiltration W argumentInProof_131) := (submoduleMatrix_3 hLocIdentity_22).mono (submoduleInjective_2 Y argumentInProof_131)
-  have hdist : dist (z ⊞₂ (N : ℝ≥0)⁻¹ • RadialMetricAction.succBoxMem e' N) z = radius (e Y) / √(N : ℝ) := by
+  have hdist : dist (z ⊞₂ (N : ℝ≥0)⁻¹ • RadialMetricAction.partialBoxSum e' N) z = radius (e Y) / √(N : ℝ) := by
     have h1 := (distIdentity_3 isIntegralInProof_182 hz hIntermediateFieldMembership hSubmoduleMatrixEqSmul_4 (hSubmoduleMatrixIdentity_42 _)).1
     rw [RadialMetricAction.boxEqTop] at h1
     rw [h1]
-    show radius ((N : ℝ≥0)⁻¹ • RadialMetricAction.succBoxMem e' N) = _
-    have hs : radius (RadialMetricAction.succBoxMem e' N) = √(N : ℝ) * radius (e Y) := by
-      rw [← Real.sqrt_sq (RadialMetricAction.valueNonneg (RadialMetricAction.succBoxMem e' N)), hSn, Real.sqrt_mul (Nat.cast_nonneg _),
+    show radius ((N : ℝ≥0)⁻¹ • RadialMetricAction.partialBoxSum e' N) = _
+    have hs : radius (RadialMetricAction.partialBoxSum e' N) = √(N : ℝ) * radius (e Y) := by
+      rw [← Real.sqrt_sq (RadialMetricAction.valueNonneg (RadialMetricAction.partialBoxSum e' N)), hSn, Real.sqrt_mul (Nat.cast_nonneg _),
         Real.sqrt_sq (RadialMetricAction.valueNonneg _)]
     have hrrImpl : √(N : ℝ) * √(N : ℝ) = N := Real.mul_self_sqrt (Nat.cast_nonneg _)
     have hr0 : √(N : ℝ) ≠ 0 := fun h0 => hLogBound (by rw [← hrrImpl, h0, zero_mul])
@@ -171,25 +171,25 @@ theorem submonoidEndBound_8 {N : ℕ} (hN : 1 ≤ N) {Γ Γ' : Type} [Fintype Γ
     rw [← hrrImpl]
     field_simp
   have hPolynomialGtAlgebraMap : conePairing z (entropyFiltration W argumentInProof_131) = 0 := matrixEqZero_3 isIntegralInProof_182 hz hIntermediateFieldMembership hFW
-  have hMatrixIdentity_83 : conePairing (z ⊞₂ (N : ℝ≥0)⁻¹ • RadialMetricAction.succBoxMem e' N) (entropyFiltration W argumentInProof_131) = conePairing ((N : ℝ≥0)⁻¹ • RadialMetricAction.succBoxMem e' N) (entropyFiltration W argumentInProof_131) := by
+  have hMatrixIdentity_83 : conePairing (z ⊞₂ (N : ℝ≥0)⁻¹ • RadialMetricAction.partialBoxSum e' N) (entropyFiltration W argumentInProof_131) = conePairing ((N : ℝ≥0)⁻¹ • RadialMetricAction.partialBoxSum e' N) (entropyFiltration W argumentInProof_131) := by
     have hp := (distIdentity_2 isIntegralInProof_182 hz hLtOfLeOfLtIdentity_2 (by rwa [RadialMetricAction.boxEqTop]) hIntermediateFieldMembership (hSubmoduleMatrixIdentity_42 _) hSubmoduleMatrixEqSmul_4 hFW).2.1
     rwa [RadialMetricAction.xIdentity, RadialMetricAction.matrixEqZero, zero_add] at hp
-  have hMatrixEqBy_22 : 0 ≤ conePairing (entropyFiltration W Y) (RadialMetricAction.succBoxMem e' N) := by
+  have hMatrixEqBy_22 : 0 ≤ conePairing (entropyFiltration W Y) (RadialMetricAction.partialBoxSum e' N) := by
     refine le_trans (le_of_eq ?_) (RadialMetricAction.rangeLeMatrix (entropyFiltration W Y) e' N)
     refine (Finset.sum_eq_zero fun i hi => ?_).symm
     have hi' := Finset.mem_range.1 hi
     rw [heImpl i hi', RadialMetricAction.matrixIdentity]
     exact matrixEqZero_3 (hIndepIdentity_88 _) (hMatrixConditionIdentity_10 _) (hSubmoduleMatrixIdentity_38 _) (submoduleMatrix_3 hLocEqDec)
-  have spanUniv_33 : conePairing ((N : ℝ≥0)⁻¹ • RadialMetricAction.succBoxMem e' N) (entropyFiltration W argumentInProof_131) ≤ conePairing (entropyFiltration W Y) (e Y) := by
-    have hb := RadialMetricAction.matrixBound ((N : ℝ≥0)⁻¹ • RadialMetricAction.succBoxMem e' N) (entropyFiltration W Y) (entropyFiltration W argumentInProof_131)
+  have spanUniv_33 : conePairing ((N : ℝ≥0)⁻¹ • RadialMetricAction.partialBoxSum e' N) (entropyFiltration W argumentInProof_131) ≤ conePairing (entropyFiltration W Y) (e Y) := by
+    have hb := RadialMetricAction.matrixBound ((N : ℝ≥0)⁻¹ • RadialMetricAction.partialBoxSum e' N) (entropyFiltration W Y) (entropyFiltration W argumentInProof_131)
     rw [← (entropyFiltration_pair_and_orthogonal_of_indep (W := W) hIndepIff_28).1, RadialMetricAction.matrixIdentity _ (entropyFiltration W (pairVariables Y argumentInProof_131)), RadialMetricAction.matrixIdentity _ (entropyFiltration W Y),
       RadialMetricAction.matrixIdentity_2, RadialMetricAction.matrixIdentity_2, hValuationIdentity_2, NNReal.coe_inv, NNReal.coe_natCast,
       inv_mul_cancel_left₀ hLogBound] at hb
-    have : 0 ≤ (N : ℝ)⁻¹ * conePairing (entropyFiltration W Y) (RadialMetricAction.succBoxMem e' N) := mul_nonneg (inv_nonneg.2 (Nat.cast_nonneg _)) hMatrixEqBy_22
+    have : 0 ≤ (N : ℝ)⁻¹ * conePairing (entropyFiltration W Y) (RadialMetricAction.partialBoxSum e' N) := mul_nonneg (inv_nonneg.2 (Nat.cast_nonneg _)) hMatrixEqBy_22
     linarith
-  have hq := submonoidEnd.subLeDist_7 η (submonoidEnd.coeffEqSupport _ (c • entropyFiltration W argumentInProof_131)) s (z ⊞₂ (N : ℝ≥0)⁻¹ • RadialMetricAction.succBoxMem e' N) z
+  have hq := submonoidEnd.subLeDist_7 η (submonoidEnd.coeffEqSupport _ (c • entropyFiltration W argumentInProof_131)) s (z ⊞₂ (N : ℝ≥0)⁻¹ • RadialMetricAction.partialBoxSum e' N) z
   rw [submonoidEnd.matrixIdentity_50, submonoidEnd.matrixIdentity_50, RadialMetricAction.matrixIdentity_2, RadialMetricAction.matrixIdentity_2, hMatrixIdentity_83, hPolynomialGtAlgebraMap, hdist] at hq
-  have hc : (c : ℝ) * conePairing ((N : ℝ≥0)⁻¹ • RadialMetricAction.succBoxMem e' N) (entropyFiltration W argumentInProof_131) ≤ c * conePairing (entropyFiltration W Y) (e Y) :=
+  have hc : (c : ℝ) * conePairing ((N : ℝ≥0)⁻¹ • RadialMetricAction.partialBoxSum e' N) (entropyFiltration W argumentInProof_131) ≤ c * conePairing (entropyFiltration W Y) (e Y) :=
     mul_le_mul_of_nonneg_left spanUniv_33 c.coe_nonneg
   have hr : radius (e Y) / √(N : ℝ) * dist η (submonoidEnd.coeffEqSupport _ (c • entropyFiltration W argumentInProof_131)) =
       radius (e Y) * dist η (submonoidEnd.coeffEqSupport _ (c • entropyFiltration W argumentInProof_131)) / √(N : ℝ) := by ring

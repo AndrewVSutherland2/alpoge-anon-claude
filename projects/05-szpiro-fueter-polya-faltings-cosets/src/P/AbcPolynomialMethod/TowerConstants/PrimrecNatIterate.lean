@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.TowerConstants.ComputableAbcStatementCondition
+public import P.AbcPolynomialMethod.TowerConstants.ComputableTower
 
 @[expose] public section
 

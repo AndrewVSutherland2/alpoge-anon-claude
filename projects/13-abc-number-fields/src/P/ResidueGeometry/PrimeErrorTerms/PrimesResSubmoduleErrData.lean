@@ -18,7 +18,7 @@ open RadialMetricAction
 
 theorem locInProof_9 (z : ℝ) : Loc (ResidueGeometry.submoduleInProof_60 z 0) := ⟨_, ResidueGeometry.dependsOnSubmodule z 0⟩
 
-theorem measureNonpos {z : ℝ} (hz : 0 ≤ z) : fderivEqAdd (productUniformMeasure.map (ResidueGeometry.submoduleInProof_60 z 0)) (measureInProof_4 z) ≤ 0 := by
+theorem measureNonpos {z : ℝ} (hz : 0 ≤ z) : tvDist (productUniformMeasure.map (ResidueGeometry.submoduleInProof_60 z 0)) (measureInProof_4 z) ≤ 0 := by
   classical
   obtain ⟨I, hI, h⟩ := ResidueGeometry.submoduleInProof_83 (J := 0) le_rfl hz 0
   refine ciSup_le fun S => ?_

@@ -119,7 +119,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
   obtain ⟨h0, -, hT, -, -, -, -, ArithmeticActionSpanBoundCondition⟩ := un.height
   obtain ⟨-, -, -, x1, hLeTransIdentity_7⟩ := un.range
   have hObj := un.lamBinEntropy_2.2.2.1
-  have hAlgebraMapNeZero_2 := hN.arithmeticOrder.1
+  have argumentInProof_406 := hN.arithmeticOrder.1
   have hMulLeftCancelIdentity := un.placeForm.1
   have U : (100 : ℝ) ≤ L.U := by exact_mod_cast hN.arithmeticAllDegreesFormLe.1
   have hAddEqAddMul : c * L.ε ≤ L.U * L.ε := mul_le_mul_of_nonneg_right (Nat.cast_le.2 cUImpl) (by linarith)
@@ -134,7 +134,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
   have int := (house (0 : A.idealMvPowerSeries) 0).2.2.2.2.2.2.1
   have scale : ∀ (N : ℕ) (x : A.M.F), A.D ((N : ℝ≥0) • x) = N * A.D x := fun N x => by
     rw [← A.natAbsIdentity_5 _ 0, A.natAbsEqMul_2, NNReal.coe_natCast]
-  have existsMatrixFull : ∀ a : subgroupEquiv, A.D (a • y) = A.D y := fun a => A.actNatAbsEq a obj.1
+  have existsMatrixFull : ∀ a : mixedRenamingGroup, A.D (a • y) = A.D y := fun a => A.actNatAbsEq a obj.1
   have steps : ∀ i, ∃ f : Nat.Primes → ℝ, PrimePadicValNatCondition f ((L.U : ℝ) ^ 13 * L.top + logInProof_6 L.S.c₀ (L.U ^ 13) L.ρ (L.U ^ 13)) ∧
       ∀ (q : Nat.Primes) (m : ℕ), 0 < m → f q ≤ 1 → |(t i : ℝ)| * ((q : ℕ) : ℝ) ^ m ≤ Real.exp Y → dist
         ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • g (t i * (q : ℕ) ^ m) • y)) ≤ m * (5 * (L.U * L.ε)) := fun i => by
@@ -164,7 +164,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
         ((mul_le_mul_of_nonneg_left (by
           rw [← Int.cast_abs, abs_neg, abs_of_nonneg (by omega)]
           exact_mod_cast v.2) (abs_nonneg _)).trans (ht i).2)⟩)
-    have close : ∀ (N : ℕ) (a : subgroupEquiv), (N : ℝ) ≤ Real.exp Y → L.S.SubmoduleFinrankBoundCondition Z (matrixInProof_31 top bot (fun _ => (N : A.idealMvPowerSeries)) (submoduleIdentityCard u w))
+    have close : ∀ (N : ℕ) (a : mixedRenamingGroup), (N : ℝ) ≤ Real.exp Y → L.S.SubmoduleFinrankBoundCondition Z (matrixInProof_31 top bot (fun _ => (N : A.idealMvPowerSeries)) (submoduleIdentityCard u w))
         (cardIffValuationIdentity o) (a • y) (c * L.ε) (95 * L.π) (c * L.μ₁ + 2 * (2 * L.J)) → ∀ (q : Nat.Primes) (m : ℕ),
         dist ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • ((L.U ^ 13 : ℕ) : ℝ≥0)⁻¹ • C.ringHomBound N)) ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • a • y)) ≤
           m * (2 * (L.U * L.ε) + 2 * L.ε) := fun N a hN' r q m => by

@@ -167,8 +167,8 @@ theorem finrankCastPos_7 : NumberFieldAbcStatementCondition_3 := by
     rw [e]
     linarith
   have hAevalNeRightNeZeroOfMul_2 := logHeight₁_mul_le (2 : F) (1 + X)
-  have differentiableOnEqExp : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
-  have hdl : (finrank ℚ F : ℝ) * Real.log 2 ≤ finrank ℚ F := mul_le_of_le_one_right hd.le differentiableOnEqExp.le
+  have argumentInProof_397 : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
+  have hdl : (finrank ℚ F : ℝ) * Real.log 2 ≤ finrank ℚ F := mul_le_of_le_one_right hd.le argumentInProof_397.le
   have hg : ∀ v : HeightOneSpectrum (𝓞 F), 0 ≤ Real.log (Ideal.absNorm v.asIdeal : ℝ) :=
     fun v => Real.log_natCast_nonneg _
   have key : ∑ᶠ v ∈ {v : HeightOneSpectrum (𝓞 F) | v.valuation F (maxLeRange X) ≠ 1 ∨ v.valuation F (maxLeRange X - 1) ≠ 1},

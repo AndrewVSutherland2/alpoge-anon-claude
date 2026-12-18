@@ -18,10 +18,10 @@ private lemma mulBoundInProof_419 (hvImpl : IsNonarchimedean v) (n : ℕ) (x : K
   exact mul_le_of_le_one_left (v.nonneg x) (oneBound_109 hvImpl n)
 
 private lemma existsVariableChange [IsAlgClosed K] {W W' : WeierstrassCurve K}
-    (hΔ : W.Δ ≠ 0) (hValueNeZero_15 : W'.Δ ≠ 0) (hj : jInv W = jInv W') :
+    (hΔ : W.Δ ≠ 0) (argumentInProof_429 : W'.Δ ≠ 0) (hj : jInv W = jInv W') :
     ∃ C : VariableChange K, C • W = W' := by
   have : W.IsElliptic := ⟨hΔ.isUnit⟩
-  have : W'.IsElliptic := ⟨hValueNeZero_15.isUnit⟩
+  have : W'.IsElliptic := ⟨argumentInProof_429.isUnit⟩
   refine exists_variableChange_of_j_eq W W' ?_
   rwa [j_eq, j_eq, inv_mul_eq_div, inv_mul_eq_div]
 
@@ -131,16 +131,16 @@ theorem isAlgClosedExistsPowNatEq : CorollariesCondition_304 := by
     have ha : (W.c₄ / u ^ 4) ^ 3 = jInv W := by rw [jInv, div_pow, h4]
     have hab : (W.c₄ / u ^ 4) ^ 3 - (W.c₆ / u ^ 6) ^ 2 = 1728 := by
       rw [div_pow, div_pow, h4, h6Impl, div_sub_div_same, ← W.c_relation, mul_div_cancel_right₀ _ hΔ]
-    obtain ⟨W', hValueNeZero_15, hj', hb₂, hNormLtOne, hNormLtOne_2, hNormLtOne_3⟩ := jInvIdentity_10 hvImpl hab (by rwa [ha])
+    obtain ⟨W', argumentInProof_429, hj', hb₂, hNormLtOne, hNormLtOne_2, hNormLtOne_3⟩ := jInvIdentity_10 hvImpl hab (by rwa [ha])
     have hMapZeroDistinct_4 : W'.Δ ≠ 0 := by
-      rw [hValueNeZero_15]
+      rw [argumentInProof_429]
       exact pow_ne_zero _ (by norm_num)
     obtain ⟨C, rfl⟩ := existsVariableChange hΔ hMapZeroDistinct_4 (hj'.trans ha).symm
     obtain ⟨T', hT', hR⟩ := addOrderOfIdentity_3 hV W C hp T hT
-    calc v 6 ^ (12 * (p - 1)) = v (C • W).Δ ^ (p - 1) := by rw [hValueNeZero_15, map_pow, ← pow_mul]
+    calc v 6 ^ (12 * (p - 1)) = v (C • W).Δ ^ (p - 1) := by rw [argumentInProof_429, map_pow, ← pow_mul]
       _ ≤ v (icoTwoCubic W p T) := hR ▸ hI K v (C • W) hvImpl hMapZeroDistinct_4 hb₂ hNormLtOne hNormLtOne_2 hNormLtOne_3 p T' hp hp3 hT'
-  · obtain ⟨W', hValueNeZero_15, hj', hN', hNormLtOne_3⟩ := jInvDistinct_5 hvImpl hj
-    obtain ⟨C, rfl⟩ := existsVariableChange hΔ hValueNeZero_15 hj'.symm
+  · obtain ⟨W', argumentInProof_429, hj', hN', hNormLtOne_3⟩ := jInvDistinct_5 hvImpl hj
+    obtain ⟨C, rfl⟩ := existsVariableChange hΔ argumentInProof_429 hj'.symm
     obtain ⟨T', hT', hR⟩ := addOrderOfIdentity_3 hV W C hp T hT
     have hj0 : 0 < v (jInv W) ^ (p - 1) := pow_pos (by linarith) _
     rw [hR]

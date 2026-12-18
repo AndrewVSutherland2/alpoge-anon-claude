@@ -110,16 +110,16 @@ theorem ncardEqAlgebraMap (hρ : Corollaries.LogCotangent.Homogeneous ρ) (hirr 
   let f : MvPolynomial (Fin (r + 1)) k →ₐ[k] FractionRing Q :=
     (IsScalarTower.toAlgHom k Q (FractionRing Q)).comp (Ideal.Quotient.mkₐ k _)
   have hf : ∀ p, aeval (fun l => f (X l)) p = f p := fun p => (DFunLike.congr_fun (aeval_unique f) p).symm
-  have rEqZero : ∀ p, f p = 0 ↔ p ∈ idealMvPolynomial_47 ρ E o := by
+  have argumentInProof_438 : ∀ p, f p = 0 ↔ p ∈ idealMvPolynomial_47 ρ E o := by
     intro p
     simp only [f, AlgHom.comp_apply, IsScalarTower.toAlgHom_apply, Ideal.Quotient.mkₐ_eq_mk]
     rw [map_eq_zero_iff _ (IsFractionRing.injective Q (FractionRing Q))]
     exact Ideal.Quotient.eq_zero_iff_mem
   refine ⟨FractionRing Q, inferInstance, inferInstance, o, fun l => f (X l), ?_, ?_, ?_, ?_⟩
-  · rw [← sub_eq_zero, ← map_one f, ← map_sub, rEqZero]
+  · rw [← sub_eq_zero, ← map_one f, ← map_sub, argumentInProof_438]
     exact fun y _ h1 => by simp [h1]
   · intro i
-    rw [hf, rEqZero]
+    rw [hf, argumentInProof_438]
     exact fun y hy _ => hy.2 i
   · rw [eq_top_iff]
     intro z _
@@ -140,14 +140,14 @@ theorem ncardEqAlgebraMap (hρ : Corollaries.LogCotangent.Homogeneous ρ) (hirr 
     have eqnsInProof_3 : ∃ y : Fin (r + 1) → E, AevalCondition_5 ρ y ∧ aeval y (X b : MvPolynomial (Fin (r + 1)) k) ≠ 0 := by
       by_contra hcon
       push_neg at hcon
-      exact hb ((rEqZero _).2 fun y hy _ => hcon y hy)
+      exact hb ((argumentInProof_438 _).2 fun y hy _ => hcon y hy)
     have h1 : aeval (fun l => f (X l) / f (X b)) a = (f (X b))⁻¹ ^ a.totalDegree * f a' := by
       rw [← hxa (FractionRing Q) _ (div_self hb), ← hf a']
       have : (fun l => f (X l) / f (X b)) = (f (X b))⁻¹ • fun l => f (X l) := by
         funext l
         simp [div_eq_inv_mul]
       rw [this, aevalEqAlgebraMap_2 ha']
-    rw [h1, mul_eq_zero, or_iff_right (pow_ne_zero _ (inv_ne_zero hb)), rEqZero, hTLeH a' a' _ ha' fun _ _ => rfl,
+    rw [h1, mul_eq_zero, or_iff_right (pow_ne_zero _ (inv_ne_zero hb)), argumentInProof_438, hTLeH a' a' _ ha' fun _ _ => rfl,
       ← aevalEqZero_160 hirr ha' (isHomogeneous_X k b) eqnsInProof_3, ← aevalEqZero_55 hρ ha' b]
     exact forall_congr' fun y => imp_congr_right fun _ => forall_congr' fun h1 => by rw [hxa E y h1]
 

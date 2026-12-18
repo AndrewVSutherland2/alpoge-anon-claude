@@ -185,7 +185,7 @@ theorem haveICharP_5 : PrimeWittVectorCondition_19 := by
       ring
     rw [← mul_pow, hu i, hu k, ← WittVector.mul_coeff_zero, hW, WittVector.mul_coeff_zero, mul_pow]
     exact Ideal.mul_mem_right _ _ (by simpa using coeffMemIdeal (n := n) (∏ i, l i) hn0Impl (p ^ (n - 1)))
-  have hAlgebraMapNeZero : ∀ i, (l i).coeff 0 =
+  have argumentInProof_405 : ∀ i, (l i).coeff 0 =
       algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) ((α i).coeff 0) * X ⟨((0 : Fin 2), 0), hn0Impl⟩ +
         algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) ((β i).coeff 0) * X ⟨((1 : Fin 2), 0), hn0Impl⟩ := by
     intro i
@@ -211,7 +211,7 @@ theorem haveICharP_5 : PrimeWittVectorCondition_19 := by
         algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)) ((β k).coeff 0) * X ⟨((1 : Fin 2), 0), hn0Impl⟩)) = u := by
     funext i
     rw [hu i, hU i, coeffIdentity_53]
-    exact Finset.prod_congr rfl fun k _ => (hAlgebraMapNeZero k).symm
+    exact Finset.prod_congr rfl fun k _ => (argumentInProof_405 k).symm
   rw [hgen] at hbasis
   obtain ⟨r, hr⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp hbasis
   have hy : grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ (d - 1) = ∑ i, r i ^ p ^ (n - 1) * u i ^ p ^ (n - 1) := by

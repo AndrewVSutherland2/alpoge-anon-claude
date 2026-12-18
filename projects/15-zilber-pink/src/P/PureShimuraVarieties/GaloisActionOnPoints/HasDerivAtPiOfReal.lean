@@ -12,13 +12,13 @@ variable {D : Dt} {e : FlipCondition D.n ℝ} {y : MatrixMvPolynomialCondition D
 
 theorem spanIff (a w : MatrixMvPolynomialCondition D.n ℂ) : (ad D.L ℂ a * ad D.L ℂ a * ad D.L ℂ w).trace = 0 := by
   have u := (detNeZero (R := ℂ) D.mem).isUnit
-  have := congrArg (fun M => (M * (isKillingDistinct D.L ℂ)⁻¹).trace) (show (ad D.L ℂ a * ad D.L ℂ a * ad D.L ℂ w)ᵀ * isKillingDistinct D.L ℂ =
-      isKillingDistinct D.L ℂ * -(ad D.L ℂ w * (ad D.L ℂ a * ad D.L ℂ a)) by
+  have := congrArg (fun M => (M * (killingMatrix D.L ℂ)⁻¹).trace) (show (ad D.L ℂ a * ad D.L ℂ a * ad D.L ℂ w)ᵀ * killingMatrix D.L ℂ =
+      killingMatrix D.L ℂ * -(ad D.L ℂ w * (ad D.L ℂ a * ad D.L ℂ a)) by
     rw [transpose_mul, transpose_mul]
     linear_combination (norm := noncomm_ring) (ad D.L ℂ w)ᵀ * (ad D.L ℂ a)ᵀ * mulIdentity_13 (L := D.L) a -
       (ad D.L ℂ w)ᵀ * mulIdentity_13 (L := D.L) a * ad D.L ℂ a + mulIdentity_13 (L := D.L) w * ad D.L ℂ a * ad D.L ℂ a)
   simp only [mul_nonsing_inv_cancel_right _ _ u, trace_transpose] at this
-  rw [trace_mul_cycle (isKillingDistinct D.L ℂ), nonsing_inv_mul _ u, one_mul, trace_neg, trace_mul_comm (ad D.L ℂ w)] at this
+  rw [trace_mul_cycle (killingMatrix D.L ℂ), nonsing_inv_mul _ u, one_mul, trace_neg, trace_mul_comm (ad D.L ℂ w)] at this
   linear_combination this / 2
 theorem singleEqComapIdentity {n : ℕ} (i : Fin n) : (Pi.single i 1 : MatrixMvPolynomialCondition n ℂ) = comapIdentity (Pi.single i 1) := funext fun j => by
   simp [comapIdentity, Pi.single_apply, apply_ite ofReal]
@@ -76,7 +76,7 @@ theorem subalgebraMatrixOfReal : subalgebraMatrix D (e.map ofReal) := (ofRealIde
 theorem colLeSpan (hy : y ∈ D.X) {s : ℂ} (s0 : s ≠ 0) {W : Set (MatrixMvPolynomialCondition D.n ℂ)} (c : ∀ Z, ∀ w ∈ W, ad D.L ℂ (comapIdentity Z) *ᵥ w ∈ W)
     (k : ∀ w ∈ W, s • ad D.L ℂ (comapIdentity y) *ᵥ w + ad D.L ℂ (comapIdentity y) *ᵥ ad D.L ℂ (comapIdentity y) *ᵥ w = 0) : ∀ w ∈ W, e.map ofReal *ᵥ w = 0 := by
   let S : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ) :=
-    { carrier := {v | ∀ w ∈ W, ofRealAmToLinearMap _ v ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ w = 0}
+    { carrier := {v | ∀ w ∈ W, ofRealAmToLinearMap _ v ⬝ᵥ killingMatrix D.L ℂ *ᵥ w = 0}
       add_mem' := fun a b w p => by rw [map_add, add_dotProduct, a w p, b w p, add_zero]
       zero_mem' := fun w _ => by rw [map_zero, zero_dotProduct]
       smul_mem' := fun r a b w p => by rw [map_smul, smul_dotProduct, b w p, smul_zero] }
@@ -145,7 +145,7 @@ theorem epsilonMulVecMulVec : OfRealCondition := fun D e h => ⟨sNeMass h, fun 
     have z : e.map ofReal * g = e.map ofReal := ext_of_mulVec_single fun i => by
       rw [← mulVec_mulVec, ← sub_eq_zero, ← mulVec_sub, singleEqComapIdentity]
       exact colLeSpan h hy (neg_ne_zero.2 I_ne_zero) comapIdentityMembership_2 (fun w m => m.self_of_nhdsWithin hy) _ (comapIdentityMembership_4 a k _)
-    refine ((isUnit_iff_isUnit_det (gᵀ * isKillingDistinct D.L ℂ)).2 (by
+    refine ((isUnit_iff_isUnit_det (gᵀ * killingMatrix D.L ℂ)).2 (by
       rw [det_mul, det_transpose]; exact a.1.mul (detNeZero D.mem).isUnit)).mul_left_cancel ?_
     rw [← mul_assoc, MvPolynomialIsHomogeneousCondition.isKillingDistinct a.2 (mul_nonsing_inv g a.1), mul_assoc, ← (subalgebraMatrixOfReal h).isKillingDistinct, ← mul_assoc, ← transpose_mul, z]⟩⟩
 

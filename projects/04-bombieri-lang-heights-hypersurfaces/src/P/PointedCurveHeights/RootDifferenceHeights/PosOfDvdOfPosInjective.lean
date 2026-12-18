@@ -28,20 +28,20 @@ theorem posOfDvdOfPosInjective : ArithmeticCurvesCondition_4 := by
   have hInjectiveEqAlgebraMap_4 : Function.Injective (algebraMap F E) := (algebraMap F E).injective
   have hfm : f.Monic := Polynomial.monic_of_injective hInjectiveEqAlgebraMap_4 (by
     rw [hf]; exact monic_prod_of_monic _ _ fun i _ => monic_X_sub_C (α i))
-  have rEqZero : f ≠ 0 := hfm.ne_zero
+  have argumentInProof_438 : f ≠ 0 := hfm.ne_zero
   have hroots : AlgebraMapLeadingCoeffCondition f α := by
     unfold AlgebraMapLeadingCoeffCondition; rw [hfm.leadingCoeff, map_one, C_1, one_mul]; exact hf
   have hP : ∀ β : Fin d → E, Function.Injective β →
       (∏ i, ∏ j ∈ Finset.Ioi i, (β i - β j) ^ 2) ≠ 0 :=
     fun β hβ => Finset.prod_ne_zero_iff.mpr fun i _ => Finset.prod_ne_zero_iff.mpr fun j hj =>
       pow_ne_zero _ (sub_ne_zero.mpr (hβ.ne (Finset.mem_Ioi.mp hj).ne))
-  obtain ⟨hdegImpl, hdisc⟩ := polynomialInProof_117 F E f d α rEqZero hroots
+  obtain ⟨hdegImpl, hdisc⟩ := polynomialInProof_117 F E f d α argumentInProof_438 hroots
   have hDiscrDistinct : f.discr ≠ 0 := by
     intro h
     rw [h, map_zero, hfm.leadingCoeff, map_one, one_pow, one_mul] at hdisc
     exact hP α hinj hdisc.symm
   obtain ⟨hCardinalIdentity, hgood⟩ := phiInProof_4 F m f hfm (hdegImpl ▸ hmdImpl) hDiscrDistinct
-  obtain ⟨hFinrankIdentity_6, -⟩ := emptyInProof_10 F E d f α rEqZero hroots hinj
+  obtain ⟨hFinrankIdentity_6, -⟩ := emptyInProof_10 F E d f α argumentInProof_438 hroots hinj
   have hLogHeight_2 := hCB E d α hd hinj
   have htrImpl := (errInProof_14.2.2.1 F E).2.2
   have hkeyImpl : ∀ w ∈ {w | ¬ MvPolynomialSubtypeCondition f w} \ {w | ¬ MvPolynomialAevalCondition_14 m f w}, ∃ t : F, t ≠ 0 ∧ w t < 1 ∧

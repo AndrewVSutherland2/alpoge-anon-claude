@@ -55,15 +55,15 @@ def SubmoduleFinrankBoundCondition (Z : 𝒜 → submoduleInProof_16) (w : σ �
   S.EvalGtNcardCondition m fun P => S.MatrixConditionZModCondition P Z w a y e p
 def SubmoduleFinrankBoundCondition_2 (I : Finset MixedAlphabetIndex) (y : A.M.F) (δ e m : ℝ) : Prop :=
   S.EvalGtNcardCondition m fun P => ∃ (Γ : Type) (E : MixedSampleSpace → Γ) (x : (A.finrankBound P).M.F), Indep E (ResidueGeometry.submoduleSize I) ∧
-    (∀ h : subgroupEquiv, moveVar h E = E → h • x = x) ∧ (∀ g : subgroupEquiv, Indep (moveVar g E) E → dist x (g • x) ≤ δ) ∧ dist (A.resInProof P y) x ≤ e
+    (∀ h : mixedRenamingGroup, moveVar h E = E → h • x = x) ∧ (∀ g : mixedRenamingGroup, Indep (moveVar g E) E → dist x (g • x) ≤ δ) ∧ dist (A.resInProof P y) x ≤ e
 def NatDegreeBoundedDegreeCondition_2 (F : 𝒜 → submoduleInProof_16) (y : A.M.F) (e p m : ℝ) : Prop :=
   S.EvalGtNcardCondition m fun P => ∀ E : FilterPrimesPrimesCondition A n P 𝒜, ZModCondition ((P.1 : ℕ) ^ n) F E p →
-    ∃ x : (A.finrankBound P).M.F, (∀ h : subgroupEquiv, (∀ α, moveVar h (E α) = E α) → h • x = x) ∧ dist (A.resInProof P y) x ≤ e
-def LeadInlCarrier (I : Finset MixedAlphabetIndex) (F : 𝒜 → submoduleInProof_16) (g : subgroupEquiv) (p m : ℝ) : Prop :=
+    ∃ x : (A.finrankBound P).M.F, (∀ h : mixedRenamingGroup, (∀ α, moveVar h (E α) = E α) → h • x = x) ∧ dist (A.resInProof P y) x ≤ e
+def LeadInlCarrier (I : Finset MixedAlphabetIndex) (F : 𝒜 → submoduleInProof_16) (g : mixedRenamingGroup) (p m : ℝ) : Prop :=
   S.EvalGtNcardCondition m fun P => ∃ E : FilterPrimesPrimesCondition A n P 𝒜, ZModCondition ((P.1 : ℕ) ^ n) F E p ∧ Indep (fun ω α => moveVar g (E α) ω) (ResidueGeometry.submoduleSize I)
-structure SubgroupEquivBoxPminData (I : Finset MixedAlphabetIndex) (Φ : A.M.F → ℝ) {j : ℕ} (h : Fin j → subgroupEquiv) (a₀ a₁ a' μ : ℝ) : Prop where
+structure SubgroupEquivBoxPminData (I : Finset MixedAlphabetIndex) (Φ : A.M.F → ℝ) {j : ℕ} (h : Fin j → mixedRenamingGroup) (a₀ a₁ a' μ : ℝ) : Prop where
   box : ∀ y z : A.M.F, S.SubmoduleCondition y → S.SubmoduleCondition z → Φ y + Φ z - μ ≤ Φ (y ⊞₂ z)
-  inv : ∀ (g : subgroupEquiv) (y : A.M.F), E.UnivFilterCondition.DisjointRenamingCondition I g → S.SubmoduleCondition y → Φ y - a' * radius y.shiftByNegFirstMoment ≤ Φ (g • y)
+  inv : ∀ (g : mixedRenamingGroup) (y : A.M.F), E.UnivFilterCondition.DisjointRenamingCondition I g → S.SubmoduleCondition y → Φ y - a' * radius y.shiftByNegFirstMoment ≤ Φ (g • y)
   le : ∀ (y : A.M.F) (ε : ℝ), S.SubmoduleCondition y → 0 ≤ ε → (∀ l, dist y (h l • y) ≤ ε) → Φ y ≤ a₀ * radius y.shiftByNegFirstMoment + a₁ * ε
 end SubReadSurjReadData
 

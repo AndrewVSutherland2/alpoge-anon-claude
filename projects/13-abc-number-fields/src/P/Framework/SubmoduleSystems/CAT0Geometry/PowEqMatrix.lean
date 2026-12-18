@@ -42,7 +42,7 @@ theorem continuousGe : Continuous fun p : ℝ≥0 × X => p.1 • p.2 := by
   refine continuous_iff_continuousAt.2 fun p => tendsto_iff_dist_tendsto_zero.2 ?_
   have hle : ∀ q : ℝ≥0 × X, dist (q.1 • q.2) (p.1 • p.2) ≤ q.1 * dist q.2 p.2 + |(q.1 : ℝ) - p.1| * dist p.2 0 :=
     fun q => by
-      rw [← dist_smul_eq_mul, ← dist_smul_smul_eq_abs_sub]
+      rw [← dist_smul_eq_mul, ← dist_smul_smul_eq_abs_sub_mul]
       exact dist_triangle _ _ _
   refine squeeze_zero (fun _ => dist_nonneg) hle ?_
   have hc : Continuous fun q : ℝ≥0 × X => q.1 * dist q.2 p.2 + |(q.1 : ℝ) - p.1| * dist p.2 0 := by fun_prop
@@ -65,9 +65,9 @@ theorem pIdentityLeOfEqEq (x : X) {a b c : ℝ≥0} {t : ℝ} (ht : t ∈ Set.Ic
     geodesicPoint (a • x) (b • x) t = c • x := by
   refine (pIdentity ht (le_of_eq ?_) (le_of_eq ?_)).symm
   · have : (a : ℝ) - c = t * (a - b) := by rw [hc]; ring
-    rw [dist_smul_smul_eq_abs_sub, dist_smul_smul_eq_abs_sub, this, abs_mul, abs_of_nonneg ht.1, mul_assoc]
+    rw [dist_smul_smul_eq_abs_sub_mul, dist_smul_smul_eq_abs_sub_mul, this, abs_mul, abs_of_nonneg ht.1, mul_assoc]
   · have : (c : ℝ) - b = (1 - t) * (a - b) := by rw [hc]; ring
-    rw [dist_smul_smul_eq_abs_sub, dist_smul_smul_eq_abs_sub, this, abs_mul, abs_of_nonneg (sub_nonneg.2 ht.2), mul_assoc]
+    rw [dist_smul_smul_eq_abs_sub_mul, dist_smul_smul_eq_abs_sub_mul, this, abs_mul, abs_of_nonneg (sub_nonneg.2 ht.2), mul_assoc]
 
 theorem zeroSmulOneSmulEq (x : X) {t : ℝ≥0} (ht : t ≤ 1) : geodesicPoint 0 x t = t • x := by
   have := pIdentityLeOfEqEq x (a := 0) (b := 1) (c := t) (t := t) ⟨t.2, ht⟩ (by simp)

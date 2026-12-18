@@ -50,20 +50,20 @@ theorem KillingFormToSubmoduleCondition.isOpenMemTarget (h : S.KillingFormToSubm
 theorem KillingFormToSubmoduleCondition.congr (h : S.KillingFormToSubmoduleCondition x w) (e : S.CondSuccCondition w w') : S.KillingFormToSubmoduleCondition x w' :=
   h.imp fun _ hy => ⟨hy.1, CondSuccCondition.trans hy.2 e⟩
 
-private theorem rangeLeLogDet {y y' : S.A.M.F} {ρ : ℕ} (xEqZero : S.A.IsFiniteStepGenerated y) (closeInProof : S.A.IsFiniteStepGenerated y') (hy : BinaryForms.IsIntegerStepWithin y ρ)
+private theorem rangeLeLogDet {y y' : S.A.M.F} {ρ : ℕ} (argumentInProof_444 : S.A.IsFiniteStepGenerated y) (closeInProof : S.A.IsFiniteStepGenerated y') (hy : BinaryForms.IsIntegerStepWithin y ρ)
     (hy' : BinaryForms.IsIntegerStepWithin y' ρ) (hρ : 1 ≤ ρ) (s : Finset Nat.Primes) :
     ∑ P ∈ s, S.A.localBoxSumDefect P y y' * Real.log P ≤ S.d.D y + S.d.D y' + 2 * S.c₀ * (ρ : ℝ) ^ 2 := by
   have one : (1 : ℝ) ≤ ρ := by exact_mod_cast hρ
   have cellInProof := supportMonomialIff.2 hy
   have hHyIdentity_7 := supportMonomialIff.2 hy'
-  have box := S.hA.box y y' 1 ρ one_pos one xEqZero closeInProof cellInProof hHyIdentity_7
-  have part := (S.d.summableGtLog_2 one_pos xEqZero closeInProof cellInProof hHyIdentity_7).sum_le_tsum s fun ℓ _ =>
+  have box := S.hA.box y y' 1 ρ one_pos one argumentInProof_444 closeInProof cellInProof hHyIdentity_7
+  have part := (S.d.summableGtLog_2 one_pos argumentInProof_444 closeInProof cellInProof hHyIdentity_7).sum_le_tsum s fun ℓ _ =>
     mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg ℓ y y')
   have log : Real.log (2 * ρ) ≤ 2 * ρ := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   have powLeAdd := mul_le_mul_of_nonneg_left log (mul_nonneg S.hA.nonneg (by linarith : (0 : ℝ) ≤ ρ))
   simp only [ArakelovDegree.primesLog, div_one] at box
   simp only [mul_comm _ (Real.log _)]
-  linarith [S.d.valueNonneg_4 (xEqZero.box closeInProof)]
+  linarith [S.d.valueNonneg_4 (argumentInProof_444.box closeInProof)]
 theorem localBoxSumDefectLeDist {y y' : ℕ → S.A.M.F} {ρ : ℕ → ℕ}
     (h : ∀ᶠ i in (R.U : Filter ℕ), S.A.IsFiniteStepGenerated (y i) ∧ S.A.IsFiniteStepGenerated (y' i) ∧ BinaryForms.IsIntegerStepWithin (y i) (ρ i) ∧ BinaryForms.IsIntegerStepWithin (y' i) (ρ i) ∧
       1 ≤ ρ i ∧ (ρ i : ℝ) ≤ R.J i ∧ S.d.D (y i) ≤ R.J i ^ 3 ∧ S.d.D (y' i) ≤ R.J i ^ 3) :

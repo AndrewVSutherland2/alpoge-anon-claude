@@ -97,7 +97,7 @@ theorem cardMembership (g : WithTopCondition F G) (r : SubmoduleCenCondition_2 F
     refine (Set.encard_le_encard_of_injOn (f := fun U => {j | β j ∈ integralBound U}) (Set.mapsTo_univ _ _) fun U u U' u' q =>
       (k U U' u u' q).antisymm (k U' U u' u q.symm)).trans ?_
     rw [Set.encard_univ, ENat.card_eq_coe_fintype_card, Fintype.card_set, ← Module.finrank_eq_card_basis β, Module.finrank_fin_fun]
-    exact Nat.cast_le.2 ((AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (Nat.le_add_left _ _) (sl.2.1.trans (Nat.le_add_right _ _))).trans
+    exact Nat.cast_le.2 ((AckLeAckLtAckRightTheory.pow_le_of_le_add_two (Nat.le_add_left _ _) (sl.2.1.trans (Nat.le_add_right _ _))).trans
       ((submoduleCompletionMonotoneIterate (k := 1) g.1 sl.1).trans (g.valuationBound_10 R 1)))
 
 theorem cardMembershipENat (g : WithTopCondition F G) (r : SubmoduleCenCondition_2 F) (ssImpl : SSImpl F) : MatrixEncardCondition_2 G := by

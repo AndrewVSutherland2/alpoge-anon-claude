@@ -20,7 +20,7 @@ theorem powEqOrderOf {p k : ℕ} (hp : p.Prime) (coprimeCard : ¬ p ∣ N)
   have hcard := heightOneSpectrumEqTotient (K := K) hp coprimeCard
   set f := orderOf (p : ZMod N) with hf
   have coeffInProof_52 : 0 < N.totient := Nat.totient_pos.mpr (NeZero.pos N)
-  have rEqZero : 0 < f := by
+  have argumentInProof_438 : 0 < f := by
     rcases Nat.eq_zero_or_pos f with h | h
     · rw [h, mul_zero] at hcard; omega
     · exact h
@@ -52,14 +52,14 @@ theorem powEqOrderOf {p k : ℕ} (hp : p.Prime) (coprimeCard : ¬ p ∣ N)
         · intro j _ hj
           rw [if_neg]
           intro h
-          exact hj (Nat.eq_of_mul_eq_mul_left rEqZero h)
+          exact hj (Nat.eq_of_mul_eq_mul_left argumentInProof_438 h)
         · intro hm'
           exfalso
           apply hm'
           rw [Finset.mem_Icc]
           refine ⟨hm, ?_⟩
           calc m ≤ p ^ m := (Nat.lt_pow_self hp.one_lt).le
-            _ ≤ p ^ (f * m) := Nat.pow_le_pow_right hp.pos (Nat.le_mul_of_pos_left m rEqZero)
+            _ ≤ p ^ (f * m) := Nat.pow_le_pow_right hp.pos (Nat.le_mul_of_pos_left m argumentInProof_438)
       · apply Finset.sum_eq_zero
         intro j _
         rw [if_neg]

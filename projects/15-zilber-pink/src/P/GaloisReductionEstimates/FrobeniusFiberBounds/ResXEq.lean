@@ -47,11 +47,11 @@ structure NeZeroAlgebraicNumbersResData (w : PairMemDomUpperData L) (sc : Ultraf
   realInProof : ℝ
   hRealBound : 100 ≤ realInProof
   T_eq : sc.T = realInProof ^ 30
-  B : FamElimInrDepNilData
+  B : RenamedBlock
   hB : B.Is fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o, D.Y o)
-  TrdegSubmoduleCondition : FamElimInrDepNilData
+  TrdegSubmoduleCondition : RenamedBlock
   hBX : TrdegSubmoduleCondition.Is D.divisorsImage.X
-  matrixInProof_129 : FamElimInrDepNilData
+  matrixInProof_129 : RenamedBlock
   matrixInProof_88 : matrixInProof_129.Is D.Y
   xs : C → w.W.M.F
   toExtInProof_3 : ∀ v, D.CondSuccCondition (D.ul v) (xs v)
@@ -73,13 +73,13 @@ structure NeZeroAlgebraicNumbersResData (w : PairMemDomUpperData L) (sc : Ultraf
   addLeRes : E.gMemIdeal + E.divisorsImageInr ≤ radius (w.resInProof p (us D.c₀)) ^ 2 + bindInProof
   matrixLePow_3 : conePairing (w.resInProof p (xs D.c₀)) (D.repEqZero D.divisorsImage.X) ≤ D.rangeIoiDivisorsImage + bindInProof
   matrixLePow_2 : conePairing (w.resInProof p u') (D.repEqZero D.Y) ≤ E.rangeIoiDivisorsImage + bindInProof
-  hBindLeMatrix : -bindInProof ≤ conePairing (w.resInProof p u') (w.resInProof p (TrdegSubmoduleCondition.existsCharZeroIsAlgClosed w.W))
-  negY : -(D.divisorsImageInr + bindInProof) ≤ conePairing (w.resInProof p (xs D.c₀)) (w.resInProof p (matrixInProof_129.existsCharZeroIsAlgClosed w.W))
-  resTop_2 : L2Filtration.IsOpposite (w.resInProof p (B.top w.W)) (w.resInProof p (B.existsCharZeroIsAlgClosed w.W))
-  resTop_3 : L2Filtration.IsOpposite (w.resInProof p (TrdegSubmoduleCondition.top w.W)) (w.resInProof p (TrdegSubmoduleCondition.existsCharZeroIsAlgClosed w.W))
-  resMatrix_2 : L2Filtration.IsOpposite (w.resInProof p (matrixInProof_129.top w.W)) (w.resInProof p (matrixInProof_129.existsCharZeroIsAlgClosed w.W))
-  topInProof_13 : L2Filtration.PairingsCancelOnSteps (w.resInProof p (matrixInProof_129.top w.W)) (w.resInProof p (matrixInProof_129.existsCharZeroIsAlgClosed w.W)) (w.resInProof p u')
-  topInProof_12 : L2Filtration.PairingsCancelOnSteps (w.resInProof p (TrdegSubmoduleCondition.top w.W)) (w.resInProof p (TrdegSubmoduleCondition.existsCharZeroIsAlgClosed w.W)) (w.resInProof p (xs D.c₀))
+  hBindLeMatrix : -bindInProof ≤ conePairing (w.resInProof p u') (w.resInProof p (TrdegSubmoduleCondition.smulNegCoordinateFiltration w.W))
+  negY : -(D.divisorsImageInr + bindInProof) ≤ conePairing (w.resInProof p (xs D.c₀)) (w.resInProof p (matrixInProof_129.smulNegCoordinateFiltration w.W))
+  resTop_2 : L2Filtration.IsOpposite (w.resInProof p (B.top w.W)) (w.resInProof p (B.smulNegCoordinateFiltration w.W))
+  resTop_3 : L2Filtration.IsOpposite (w.resInProof p (TrdegSubmoduleCondition.top w.W)) (w.resInProof p (TrdegSubmoduleCondition.smulNegCoordinateFiltration w.W))
+  resMatrix_2 : L2Filtration.IsOpposite (w.resInProof p (matrixInProof_129.top w.W)) (w.resInProof p (matrixInProof_129.smulNegCoordinateFiltration w.W))
+  topInProof_13 : L2Filtration.PairingsCancelOnSteps (w.resInProof p (matrixInProof_129.top w.W)) (w.resInProof p (matrixInProof_129.smulNegCoordinateFiltration w.W)) (w.resInProof p u')
+  topInProof_12 : L2Filtration.PairingsCancelOnSteps (w.resInProof p (TrdegSubmoduleCondition.top w.W)) (w.resInProof p (TrdegSubmoduleCondition.smulNegCoordinateFiltration w.W)) (w.resInProof p (xs D.c₀))
   realBound_4 : E.rangeIoiDivisorsImage ≤ realInProof
   divisorsImageBound : radius (D.repEqZero D.divisorsImage.X) ^ 2 ≤ realInProof
   powBoundInProof_118 : radius (D.repEqZero D.Y) ^ 2 ≤ realInProof
@@ -110,7 +110,7 @@ def SubmonoidEndOnePointCondition_2 (ζ : submonoidEnd (haveIPrime_2 p.1.P) (w.A
   (HI : ℝ) * divisorsImageInr - S.resInProof_5 ≤ submonoidEnd.isIntegralToSubring OnePoint.infty (HI • S.E.repEqZero S.E.Y) ζ - ζ.ringHomEqSupport ∧
   (∀ v, (IntermediateFieldFiniteDimensional_2 : ℝ) * gMemIdeal - S.resInProof_5 ≤ submonoidEnd.isIntegralToSubring (S.E.mvPolynomialEqAeval v) (IntermediateFieldFiniteDimensional_2 • S.E.repEqZero fun o => (S.E.submoduleZMod_4 v o, S.E.divisorsImage.T₀ o)) ζ) ∧
   (∀ v, ((S.δ * IntermediateFieldFiniteDimensional_2 : ℝ≥0) : ℝ) * S.resInProof_6 - S.resInProof_5 ≤ submonoidEnd.isIntegralToSubring (S.E.mvPolynomialEqAeval v) ((S.δ * IntermediateFieldFiniteDimensional_2) • S.Φ v) ζ) ∧
-  -(HI : ℝ) * (gMemIdeal + divisorsImageInr) - S.resInProof_5 ≤ HI * conePairing ζ (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (w.resInProof p (S.B.existsCharZeroIsAlgClosed w.W)))
+  -(HI : ℝ) * (gMemIdeal + divisorsImageInr) - S.resInProof_5 ≤ HI * conePairing ζ (submonoidEnd.coeffEqSupport (haveIPrime_2 p.1.P) (w.resInProof p (S.B.smulNegCoordinateFiltration w.W)))
 
 end NeZeroAlgebraicNumbersResData
 

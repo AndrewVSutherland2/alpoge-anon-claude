@@ -154,7 +154,7 @@ structure EmbeddingDimAddSubgroupToOverData : Prop where
   withLpEqStar : ∀ d : End ℂ E, (∀ x, B (d x) = d * B x - B x * d) → ∃ h, B h = d
   hV : ∀ x ∈ V, ∀ c, Cc B M c → B x c = 0
   key : ∀ h, ⨆ t : ℝ, End.eigenspace (B h) t = ⊤ → V ≤ submoduleInProof_35 (B h) → ∀ a ∈ M, a ∈ submoduleInProof_35 (B h) ∧ (a ∈ submoduleInProof_35 (B (-h)) → B h a = 0)
-def PostCarrier : Prop := (∀ c, (∀ x ∈ V, B x c = 0) → Cc B M c) ∧ ∀ W : Submodule ℂ E, (∀ x ∈ V, ∀ w ∈ W, B x w ∈ W) →
+def CentralizerLeAndCompletelyReducible : Prop := (∀ c, (∀ x ∈ V, B x c = 0) → Cc B M c) ∧ ∀ W : Submodule ℂ E, (∀ x ∈ V, ∀ w ∈ W, B x w ∈ W) →
   ∃ W', IsCompl W W' ∧ ∀ x ∈ V, ∀ w ∈ W', B x w ∈ W'
 def subgroupInProof_52 (g : End ℂ E) : Prop := (∀ x y, g (B x y) = B (g x) (g y)) ∧ ∀ c, Cc B M c → g c = c
 def PpImpl (σ : E →ₛₗ[starRingEnd ℂ] E) : Submodule ℝ E where
@@ -298,7 +298,7 @@ theorem aevalEqZero {J : Type} [Fintype J] (x : J → E) (hx : Submodule.span �
   · rw [zero_smul, map_zero, xNeZeroIsHomogeneousXNotMem, End.one_apply, y, End.mul_apply]
   · rw [y, End.mul_apply, End.mul_apply]
 
-theorem sMemEval : PostCarrier B M V := by
+theorem sMemEval : CentralizerLeAndCompletelyReducible B M V := by
   obtain ⟨m, x, hx⟩ := Submodule.fg_iff_exists_fin_generating_family.1 (IsNoetherian.noetherian V)
   obtain ⟨g, g', i1Impl, i2Impl, G, H⟩ := aevalEqZero s adj hM x hx
   have xV : ∀ j, x j ∈ V := fun j => hx ▸ Submodule.subset_span ⟨j, rfl⟩
@@ -359,7 +359,7 @@ theorem sMemEval : PostCarrier B M V := by
 omit s adj hM in
 theorem adjoinIdentity_8 {E : Type} [AddCommGroup E] [Module ℂ E] [Module.Finite ℂ E] (c : InnerProductSpace.Core ℂ E) {B : E →ₗ[ℂ] End ℂ E}
     {M V : Submodule ℂ E} {σ : E →ₛₗ[starRingEnd ℂ] E} (s : EmbeddingDimAddSubgroupToOverData B M V) (adj : ∀ a u v, c.inner (B (σ a) u) v = c.inner u (B a v))
-    (hM : ∀ a ∈ M, σ a ∈ M) : PostCarrier B M V := by
+    (hM : ∀ a ∈ M, σ a ∈ M) : CentralizerLeAndCompletelyReducible B M V := by
   let _ : NormedAddCommGroup E := c.toNormedAddCommGroup
   let _ : InnerProductSpace ℂ E := .ofCore c.toCore
   exact sMemEval s (fun a => (LinearMap.eq_adjoint_iff _ _).2 (adj a)) hM

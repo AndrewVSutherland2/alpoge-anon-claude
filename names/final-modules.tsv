@@ -172,7 +172,7 @@ P.M00521	P/ExplicitAbelianVarieties/ThetaConstants/TwoDvdEven.lean	2
 P.M00524	P/EffectiveFaltingsCosets/HypersurfaceApproximation/JLeRingHom.lean	2	
 P.M00525	P/EffectiveAbelianVarieties/ThetaCharacteristics/Matrix.lean	1	
 P.M00535	P/AbcPolynomialMethod/NullSpaceVanishing/ElimTraceEnd.lean	4	
-P.M00536	P/IntegralShimuraModels/FrobeniusCongruences/SubgroupEquivEval.lean	1	
+P.M00536	P/IntegralShimuraModels/FrobeniusCongruences/RhoHCosetCoverAndConjMem.lean	1	
 P.M00539	P/GaloisPrimeEstimates/ResidueCoordinates/ZModGt.lean	2	
 P.M00541	P/ArtinLFunctions/BrauerInduction/IndexSubgroup.lean	1	
 P.M00542	P/ArithmeticHyperbolicity/LogGeneralType/CircleAverageLeM.lean	3	
@@ -259,7 +259,7 @@ P.M00748	P/ThetaNullHeights/SymmetricForms/FactsHprodMvPolynomial.lean	2
 P.M00756	P/NumberFieldAbc/NumberFieldGaussianGeometry/PrimesMatrix.lean	1	
 P.M00757	P/GaloisPrimeEstimates/ResidueCoordinates/PowBound.lean	2	
 P.M00759	P/AbcRelativeForms/GrowthFunctionSizes/HstepLogBound.lean	5	
-P.M00764	P/ArtinLFunctions/GaloisRepresentations/ArtinLSeriesUniv.lean	1	
+P.M00764	P/ArtinLFunctions/GaloisRepresentations/RegularizedArtinLSeriesAdd.lean	1	
 P.M00765	P/BoxTileEstimates/SaturatedSystems/PadicIntDistinctLeFour.lean	1	
 P.M00768	P/ArithmeticHyperbolicity/HolomorphicPeakFunctions/ExpGt.lean	3	
 P.M00770	P/PointedCurveHeights/MarkedCurveCells/CoreValues.lean	1	
@@ -435,7 +435,7 @@ P.M01236	P/EffectiveLogDerivatives/IteratedJumpBounds/RootHeightAtEighthJump.lea
 P.M01237	P/FrobeniusLocalAnalysis/FrobeniusResidues/LocalResolutionDataStar.lean	1	
 P.M01239	P/ClassFieldTheory/ExplicitFormulaBounds/IntegralBound.lean	1	
 P.M01244	P/NumberFieldHouses/RestrictionOfScalars/PowerAct2.lean	4	
-P.M01249	P/SiegelThetaBounds/IntegralClosureBounds/DerivIdealSheafIteratePowLe.lean	2	
+P.M01249	P/SiegelThetaBounds/IntegralClosureBounds/DerivationValuationBounds.lean	2	
 P.M01250	P/PureShimuraVarieties/GaloisActionOnPoints/CoeEqGerm.lean	1	
 P.M01255	P/DiophantineApplications/BinaryPolynomialValues/ElimEqMatrix.lean	1	
 P.M01256	P/EffectiveHeightBounds/ExplicitConeBounds/UnfoldHgood.lean	2	
@@ -508,7 +508,7 @@ P.M01451	P/GaussianGeometryEstimates/LevelPackages/RuleUnfold.lean	1
 P.M01453	P/PointedCurveHeights/SharpnessExamples/KeyCastRingHom.lean	1	
 P.M01454	P/MixedShimuraVarieties/ThetaFormComparison/AevalEqRange.lean	1	
 P.M01456	P/ClassFieldTheory/ExplicitFormulaBounds/CardValuationSubringCondition.lean	1	
-P.M01460	P/GaussianGeometryEstimates/Ultralimits/IsCoprimeOneRightUpper.lean	13	
+P.M01460	P/GaussianGeometryEstimates/Ultralimits/FinitePlaceUpdateInvariance.lean	13	
 P.M01462	P/EffectiveAbelianVarieties/RationalPeriodLattices/MvPolynomial.lean	1	
 P.M01468	P/EffectiveFaltingsCosets/HypersurfaceApproximation/ExistsEtaleChart.lean	2	
 P.M01480	P/Framework/PointHyperplaneModels/SL2Representations/AddLeMax.lean	15	yes
@@ -546,7 +546,7 @@ P.M01579	P/SiegelModularVarieties/AnalyticGerms/OnePosMvPolynomial.lean	2
 P.M01580	P/TranscendenceValuations/ProjectiveEndomorphisms/ArithmeticAction.lean	2	
 P.M01581	P/ArithmeticHyperbolicity/LogGeneralType/ValueEqZero.lean	2	
 P.M01585	P/ClassFieldTheory/IdealLSeries/FiniteUnivEqCard2.lean	1	
-P.M01588	P/ShafarevichVarieties/JacobianCriterion/DerivIdealSheafIteratePowLe.lean	1	
+P.M01588	P/ShafarevichVarieties/JacobianCriterion/HenselLiftAndLocalPrime.lean	1	
 P.M01594	P/FixedDegreeWittMethod/WittCoordinateIdeals/ArithmeticFixedDegreeCondition.lean	1	
 P.M01596	P/EffectiveAbelianVarieties/EtaleCoordinates/ExistsGrpObjGrp.lean	2	
 P.M01599	P/PrimeDigitModels/DigitModelConstruction/UnivIciIndicatorIdentity.lean	1	
@@ -752,7 +752,7 @@ P.M02182	P/PadicFrobeniusMethod/EffectiveSizeLevels/SubalgebraAut.lean	1
 P.M02184	P/ResidueBoxFamilies/RampProfiles/LogLeSqrt.lean	1	
 P.M02187	P/FaltingsHeightBounds/HeightBaseChange/HcoordHcoeff3.lean	2	
 P.M02191	P/GaloisReductionEstimates/LiftingModels/TopEqZero.lean	2	
-P.M02194	P/Framework/PrimePowerFiltrations/GoodRuleTowers/ProjectiveVarieties.lean	15	yes
+P.M02194	P/Framework/PrimePowerFiltrations/GoodRuleTowers/IntegerVariablesAndPrimeFilters.lean	15	yes
 P.M02196	P/ShafarevichVarieties/HypersurfaceFiniteness/TopCharZero.lean	1	
 P.M02207	P/ArithmeticMiyaokaYau/NodalCharts/StarRingEndEqPadicAlgCl.lean	1	
 P.M02208	P/EffectiveAbelianVarieties/AlgebraicTorsionValues/Fin.lean	1	
@@ -873,7 +873,7 @@ P.M02511	P/EffectiveAbelianVarieties/RiemannForms/ComputableMatrixCondition.lean
 P.M02518	P/MixedShimuraVarieties/DatumProducts/FromBlocksIdentity.lean	1	
 P.M02523	P/SiegelThetaBounds/ThetaCharacteristics/EvenFromBlocksMulVec.lean	2	
 P.M02527	P/EffectiveFaltingsCosets/GenericPointSpecialisation/Specialise.lean	2	
-P.M02530	P/ResidueBoxFamilies/OrderReduction/RIsCoprimeIffGcdEqOne.lean	1	
+P.M02530	P/ResidueBoxFamilies/OrderReduction/BoxTransformationErrorBound.lean	1	
 P.M02534	P/GaloisResidueFamilies/RationalApproximationBounds/DistLeCard.lean	1	
 P.M02536	P/EllipticTranscendence/MultiplicityEstimates/KeyLattice.lean	3	
 P.M02538	P/Framework/GaussianModels/StepRankIntegrals/AppEqRel.lean	15	yes
@@ -986,7 +986,7 @@ P.M02833	P/SiegelThetaBounds/ThetaCharacteristics/Clear.lean	2
 P.M02834	P/EffectiveFunctionFields/DivisorialForms/SystemValuation.lean	2	
 P.M02837	P/EllipticGaloisImages/WeierstrassAffinePoints/CastNeZeroNeZero2.lean	5	
 P.M02838	P/EffectiveAbelianVarieties/DerivationValuationBounds/HzAlgebraicIndependent.lean	1	
-P.M02841	P/Framework/DyadicCycleBound/SumProductFormulas/SplitRankLe.lean	15	yes
+P.M02841	P/Framework/DyadicCycleBound/SumProductFormulas/SplitRankLeTwoPow.lean	15	yes
 P.M02847	P/EffectiveFunctionFields/IntegralPointCorollaries/CorollariesIntegral.lean	3	
 P.M02850	P/FaltingsHeightBounds/SemiabelianReduction/GroupScheme.lean	1	
 P.M02853	P/FaltingsHeightBounds/NeronModels/CoeEval.lean	2	
@@ -1338,7 +1338,7 @@ P.M03835	P/FixedDegreeWittMethod/InfinitePlaceShapes/NeZeroUnfold.lean	1
 P.M03840	P/CurvesOverFunctionFields/SlopeInequality/PlaceBox.lean	1	
 P.M03842	P/Framework/GaussianModelRealization/PlanarTensorFamilies/AckMembershipIdentity.lean	15	yes
 P.M03844	P/EffectiveFaltingsCosets/GaloisActionOnPoints/AlgebraicIndependentLeCard.lean	2	
-P.M03846	P/VojtaSharpForm/GermDepthBounds/JumpGtAck.lean	1	
+P.M03846	P/VojtaSharpForm/GermDepthBounds/JumpIterateLeAck.lean	1	
 P.M03856	P/Framework/GaussianModelRealization/PlanarTensorFamilies/CardLeSubmodule.lean	15	yes
 P.M03857	P/ShafarevichVarieties/DerivationsAtValuations/Trans.lean	1	
 P.M03858	P/GaussianGeometryMethod/DependencyLiftSteps/RepLoc.lean	4	
@@ -1493,7 +1493,7 @@ P.M04327	P/GaloisPrimeEstimates/ScaleParameters/PowLeAdd.lean	2
 P.M04329	P/ResidueGeometry/WittLinearExtensions/LamCondition.lean	4	
 P.M04330	P/AbcPolynomialMethod/AllDegreesAbc/KeyRelativeLogHeight.lean	3	
 P.M04335	P/EffectiveFunctionFields/IntegralPointCorollaries/ExistsComputable.lean	3	
-P.M04336	P/ClassFieldTheory/RiemannHypothesisReductions/DedekindZetaEqDirichletCharacter.lean	1	
+P.M04336	P/ClassFieldTheory/RiemannHypothesisReductions/DedekindZetaMulEqProdLFunction.lean	1	
 P.M04338	P/AbcPolynomialMethod/Specialization/ArithmeticCondition.lean	1	
 P.M04341	P/ShafarevichVarieties/EffectiveDefinability/ValuationConditionAevalIdentity.lean	1	
 P.M04343	P/ArithmeticMiyaokaYau/BranchFrames/CastMax.lean	1	
@@ -1663,7 +1663,7 @@ P.M04798	P/Framework/SubmoduleSystems/FiniteMassSystems/GenXIdentity.lean	15	yes
 P.M04800	P/MilnorWoodMethod/FiberDiscriminants/CofiniteSeparable.lean	1	
 P.M04801	P/ShafarevichVarieties/DerivationsAtValuations/TrdegQuotient.lean	1	
 P.M04806	P/AbcPolynomialMethod/DerivativeIdealElimination/EvalGtLow.lean	11	
-P.M04808	P/PureShimuraVarieties/ChebotarevInputs/LtOfLeOfNeSubAddCancel.lean	1	
+P.M04808	P/PureShimuraVarieties/ChebotarevInputs/ZilberPinkMixed.lean	1	
 P.M04814	P/DiophantineApplications/PowerFreeValueDensities/HprodMvPolynomial.lean	1	
 P.M04815	P/ClassFieldTheory/KummerIndexBounds/NDivisibility.lean	1	
 P.M04824	P/SzpiroConjecture/ExplicitConstants/SzpiroOverRationals.lean	1	
@@ -1813,7 +1813,7 @@ P.M05239	P/ResidueBoxFamilies/FamilyOperations/ClosenessFamZModPi.lean	1
 P.M05240	P/CurvesOverFunctionFields/AutomorphismAge/SignIdentityPrim.lean	1	
 P.M05241	P/ResidueBoxFamilies/RationalPointProperty/ExistsLogExp.lean	1	
 P.M05246	P/TranscendenceValuations/ProjectiveLineMaps/CoeffEqSupport.lean	2	
-P.M05257	P/MixedShimuraVarieties/JacobiForms/WittVectorSubmodule.lean	1	
+P.M05257	P/MixedShimuraVarieties/JacobiForms/TranslatedSpecialIsSubvariety.lean	1	
 P.M05258	P/AbcPolynomialMethod/FinalStage/ArithmeticRelativeFormCondition.lean	1	
 P.M05259	P/MilnorWoodMethod/GoodReductionHeights/Target.lean	2	
 P.M05261	P/SiegelSubdomainBounds/SymplecticEmbeddingZilberPink/Pi.lean	1	
@@ -1847,7 +1847,7 @@ P.M05337	P/FixedDegreeWittMethod/BlowupSubstitution/AlgIcc.lean	2
 P.M05338	P/SpecialClosureComplexity/AlgebraicDependenceBounds/ExistsSubmodule.lean	1	
 P.M05341	P/ResidueBoxFamilies/RationalPointProperty/ZModRpowNonneg.lean	1	
 P.M05344	P/EllipticTranscendence/DifferentialElimination/IsAlgebraicAlgebraMap.lean	3	
-P.M05345	P/ResidueBoxFamilies/CoefficientNets/NumberFieldFinrankCondition.lean	1	
+P.M05345	P/ResidueBoxFamilies/CoefficientNets/WindowProfilesHaveCells.lean	1	
 P.M05346	P/EllipticTranscendence/UnlikelyIntersections/Base.lean	2	
 P.M05351	P/GaloisPrimeEstimates/ExponentialGrids/AddIdentity.lean	2	
 P.M05352	P/EllipticGaloisImages/FrickeFunctions/SpectralNormIdentity.lean	3	
@@ -2234,7 +2234,7 @@ P.M06384	P/EllipticGaloisImages/QExpansionPrinciple/DistLeCard.lean	3
 P.M06390	P/EffectiveFunctionFields/PlaceDeterminants/DualDualCondition.lean	2	
 P.M06392	P/CurvesOverFunctionFields/AdelicNormedSpaces/ExpExpPos.lean	1	
 P.M06394	P/AbcPolynomialMethod/NumberFieldPlaces/Restrict.lean	1	
-P.M06395	P/ArithmeticMiyaokaYau/WronskianConditions/DerivIdealSheafIteratePowLe.lean	1	
+P.M06395	P/ArithmeticMiyaokaYau/WronskianConditions/ScaledWronskianSpanMembership.lean	1	
 P.M06398	P/GaloisPrimeEstimates/TowerConstants/TopLeMGe.lean	2	
 P.M06401	P/FunctionFieldValuations/GaussValuationExtensions/EvalSubtypeCondition.lean	1	
 P.M06402	P/EllipticGaloisImages/JInvariantRadicals/NumberFieldLogIdealCondition.lean	3	
@@ -3844,7 +3844,7 @@ P.M11021	P/EffectiveFunctionFields/PlaceDeterminants/Matrix.lean	7
 P.M11025	P/RationalPointApproximation/FamilyResidueBounds/NatDegreeIdentity.lean	1	
 P.M11029	P/SerreUniformityBounds/WeierstrassPFunction/WeierstrassPIdentity.lean	1	
 P.M11033	P/CellFunctionalCalculus/CellStabilisers/Closed.lean	15	
-P.M11038	P/PureShimuraBounds/PolydiscPointCounting/GeneratorsCondition.lean	1	
+P.M11038	P/PureShimuraBounds/PolydiscPointCounting/MaximalSpecialAndExceptionalBounds.lean	1	
 P.M11039	P/MilnorWoodMethod/GenericSimpleBranching/SepPoints.lean	1	
 P.M11041	P/GaussianGeometryEstimates/Ultralimits/LamIdentity.lean	14	
 P.M11042	P/VarietiesOverNumberFields/SpecialisationAtPlaces/FamGtAlgOfSize.lean	3	
@@ -4785,7 +4785,7 @@ P.M13684	P/FaltingsHeightBounds/ThetaAffineCharts/ThetaNotIdenticallyZero.lean	4
 P.M13686	P/ClassFieldTheory/HerbrandQuotients/RangeTorsion.lean	2	
 P.M13694	P/SerreUniformityBounds/PeriodLatticeEstimates/NormBound.lean	2	
 P.M13695	P/ThetaIntegralModels/JacobianMinorPatches/IsReducedRankCondition.lean	2	
-P.M13696	P/RationalPointApproximation/BoxShearEstimates/NotLimitsPullbackConditionLo.lean	1	
+P.M13696	P/RationalPointApproximation/BoxShearEstimates/NotIsUpperCoordinateLo.lean	1	
 P.M13701	P/PadicFrobeniusMethod/EffectiveSizeLevels/OnePosBase.lean	1	
 P.M13703	P/EffectiveHeightBounds/WittVectorHeights/HPdimT.lean	2	
 P.M13706	P/AbcPolynomialMethod/SubspaceTheoremEstimates/FinrankPosDiscr.lean	1	
@@ -4793,7 +4793,7 @@ P.M13713	P/TranscendenceValuations/ProjectiveEndomorphisms/TrivSqZeroExtProp.lea
 P.M13715	P/ThetaIntegralModels/ThetaConstants/NormGtExp.lean	4	
 P.M13717	P/EffectiveVojtaInequality/SumProductEstimates/MatrixCondition.lean	1	
 P.M13718	P/CanonicalClassInequality/NodeLengthInequality/UnivSup.lean	1	
-P.M13720	P/PureShimuraBounds/SpreadingOutSubrings/SubgroupRingAut.lean	1	
+P.M13720	P/PureShimuraBounds/SpreadingOutSubrings/ConnectionOp.lean	1	
 P.M13721	P/VarietiesOverNumberFields/KaehlerDifferentials/MvPolynomialUniqueAlgEquiv2.lean	1	
 P.M13727	P/NumberFieldHouses/PlaneModels/FoldlRange.lean	3	
 P.M13728	P/GaloisReductionEstimates/PrimeDigitCones/ValueEqZero.lean	2	
@@ -5388,7 +5388,7 @@ P.M15433	P/GaloisPrimeEstimates/ArithmeticDegree/Ideal.lean	2
 P.M15436	P/IntegralShimuraModels/MaximalSpecialFiniteness/MvPolynomialAlgebraicNumbers.lean	1	
 P.M15438	P/FixedDegreeWittMethod/BlowupSubstitution/SubmoduleMvPolynomial.lean	10	
 P.M15439	P/PureShimuraVarieties/RootsAndWeights/StarExpSeriesHasSumExp.lean	1	
-P.M15442	P/Framework/GaussianModelRealization/FlatEvaluations/PathEquivComapProduct.lean	15	yes
+P.M15442	P/Framework/GaussianModelRealization/FlatEvaluations/DyadicSampleProductCoordinates.lean	15	yes
 P.M15446	P/EllipticGaloisImages/LargeImageFrames/PowBound.lean	1	
 P.M15452	P/CurvesOverFunctionFields/RiemannRoch/FinrankIntermediateField.lean	1	
 P.M15453	P/VarietiesOverNumberFields/PlacesAndVarieties/ExistsAdjoinRangeEqRangeAevalTotal.lean	6	
@@ -5603,10 +5603,10 @@ P.M16052	P/FixedDegreeWittMethod/CharacteristicPElimination/DenNum2.lean	12
 P.M16053	P/SerreUniformityBounds/PeriodLatticeEstimates/WeierstrassCurveMax.lean	2	
 P.M16056	P/DiophantineApplications/LocalHeightEstimates/ArithmeticFrameCondition.lean	3	
 P.M16058	P/PrimeDigitModels/DigitModelConstruction/SubmoduleSystemSub.lean	1	
-P.M16059	P/EllipticTranscendence/UnlikelyIntersections/DerivIdealSheafIteratePowLe.lean	2	
+P.M16059	P/EllipticTranscendence/UnlikelyIntersections/IteratedTowerBounds.lean	2	
 P.M16063	P/EffectiveFunctionFields/BirationalPresentations/MvPolynomial.lean	2	
 P.M16071	P/EllipticGaloisImages/FrickeFunctions/NormLeExp.lean	3	
-P.M16072	P/PureShimuraVarieties/ChebotarevInputs/CardEqGenus.lean	1	
+P.M16072	P/PureShimuraVarieties/ChebotarevInputs/BoundsFromAnalyticInputs.lean	1	
 P.M16073	P/ArithmeticMiyaokaYau/NodalCharts/BeforeRow.lean	1	
 P.M16074	P/GaloisPrimeEstimates/WitnessUpdates/PrimeIdealSmallWitnesses.lean	2	
 P.M16081	P/Framework/GaussianModelRealization/TaggedFunctionalRealization/Split.lean	15	yes
@@ -5804,7 +5804,7 @@ P.M16622	P/ResidueBoxFamilies/CoefficientNets/RangeBound.lean	1
 P.M16624	P/NumberFieldHouses/CandidateOrderBounds/ComputableRangeCondition.lean	4	
 P.M16625	P/CurvesOverFunctionFields/RiemannRoch/HFFIdentity.lean	1	
 P.M16635	P/EllipticTranscendence/NonstandardPointCounting/SubgroupCondition.lean	2	
-P.M16638	P/SmallPlaneModels/ChartEquations/DerivIdealSheafIteratePowLe.lean	2	
+P.M16638	P/SmallPlaneModels/ChartEquations/RingAndMatrixSizeBounds.lean	2	
 P.M16641	P/ArithmeticHyperbolicity/AnalyticStepProofs/ValueNonnegAddIdentity.lean	3	
 P.M16642	P/ResidueBoxProfiles/SqrtDistanceBounds/AddLeMatrix.lean	2	
 P.M16643	P/ResidueBoxFamilies/OrderReduction/RLeCard.lean	1	
@@ -6055,7 +6055,7 @@ P.M17392	P/SpecialClosureComplexity/AuxiliaryModularForms/FinProdFinEquivEnd.lea
 P.M17393	P/EllipticGaloisImages/LatticeIsogenies/AlgebraMapIdentity.lean	3	
 P.M17395	P/ArithmeticVariants/ChartSizes/Transfer2.lean	4	
 P.M17399	P/SzpiroConjecture/NewformLevels/HCPowDivisibility.lean	1	
-P.M17400	P/Framework/PointHyperplaneModels/ProjectiveLineConfigurations/FinitePlaceLeInfinitePlace.lean	15	yes
+P.M17400	P/Framework/PointHyperplaneModels/ProjectiveLineConfigurations/EventuallyLeRankE.lean	15	yes
 P.M17403	P/ResidueBoxFamilies/CoefficientNets/LogLeQ.lean	1	
 P.M17405	P/RationalPointApproximation/TruncationBounds/MatrixBound.lean	2	
 P.M17407	P/AbcPolynomialMethod/AuxiliaryPolynomialHouses/ChartHcomapEq.lean	1	
@@ -6253,7 +6253,7 @@ P.M17961	P/ThetaIntegralModels/UniformCechExactness/ArithmeticAbelianHeightsCond
 P.M17967	P/CanonicalClassInequality/NodeLengthInequality/IsUnitEqFinsupp.lean	1	
 P.M17969	P/InvariantKernelsAndNorms/WeightFiltrations/DenFactorial.lean	1	
 P.M17970	P/PureShimuraVarieties/HermitianSymmetricDomains/ExistsMapEqOfSubsetOfFinrankLe.lean	1	
-P.M17972	P/Framework/SubmoduleSystems/FiniteMassSystems/SubmoduleSystemSub.lean	15	yes
+P.M17972	P/Framework/SubmoduleSystems/FiniteMassSystems/UltralimitFiltration.lean	15	yes
 P.M17975	P/EffectiveHeightBounds/KappaConstants/Unfold.lean	2	
 P.M17976	P/MumfordTateHeights/SymplecticBlockEmbeddings/Matrix.lean	1	
 P.M17987	P/EffectiveAbelianVarieties/AlgebraicNumberEmbeddings/ExistsActionQuotientOfLifts.lean	1	
@@ -6523,7 +6523,7 @@ P.M18753	P/TranscendenceValuations/CurveOrbitPoints/AddIdentity.lean	1
 P.M18762	P/EffectiveVojtaInequality/UltrafilterFrames/AdjoinRange.lean	5	
 P.M18764	P/Framework/BinaryFormFiltrations/SaturatedFamilies/SubSat.lean	15	yes
 P.M18766	P/RationalPointApproximation/TruncationBounds/ResIdentity.lean	2	
-P.M18767	P/GaloisGeometryBaseChange/MatrixProductPolynomials/ComapEqSub5.lean	2	
+P.M18767	P/GaloisGeometryBaseChange/MatrixProductPolynomials/RankComapEqSub.lean	2	
 P.M18769	P/FaltingsHeightBounds/RelativeFaltingsHeight/AlgebraMapSmul.lean	2	
 P.M18772	P/MilnorWoodMethod/FiberDiscriminants/CofiniteEqEval.lean	1	
 P.M18774	P/SiegelModularVarieties/EtaleCoordinates/ToFunOfReal.lean	2	
@@ -6691,7 +6691,7 @@ P.M19262	P/CurvesOverFunctionFields/PlacesAndReductionData/NodeCondition.lean	1
 P.M19263	P/EffectiveFaltingsCosets/IntegralSpecialisations/PointRange.lean	2	
 P.M19264	P/SiegelModularVarieties/UniformizingMaps/Htriv.lean	1	
 P.M19267	P/DiophantineApplications/PowerFreeValueDensities/RangeFilter.lean	1	
-P.M19270	P/Framework/TensorValuations/LabelSpaceGeometry/ComapIdentity31.lean	15	yes
+P.M19270	P/Framework/TensorValuations/LabelSpaceGeometry/ExistsExtensionLeWeightedSum.lean	15	yes
 P.M19271	P/ResidueBoxFamilies/FamilyClosenessBounds/XIdentity.lean	1	
 P.M19279	P/EffectiveHeightBounds/KappaConstants/FinrankPos.lean	2	
 P.M19281	P/ShafarevichVarieties/GeneralTypeCase/AddBoundArrGtMap.lean	1	
@@ -7098,7 +7098,7 @@ P.M20428	P/MilnorWoodMethod/BoundedCocycles/HboundCharZero.lean	2
 P.M20431	P/EffectiveAbelianVarieties/ThetaValueHeights/ToFunAdditive.lean	1	
 P.M20432	P/SzpiroConjecture/SzpiroFromAbc/KeyNumberField.lean	2	
 P.M20434	P/SmallPlaneModels/BranchClasses/ProdGt.lean	2	
-P.M20435	P/CanonicalClassInequality/LatticeChernInequality/ClosedWittVector.lean	1	
+P.M20435	P/CanonicalClassInequality/LatticeChernInequality/ReducedDivisorDegreeDrop.lean	1	
 P.M20442	P/EffectiveFaltingsCosets/FiniteRankCosets/HaveIOfFinite.lean	2	
 P.M20444	P/DiophantineApplications/DirectionalValuations/CastOfNatSmall.lean	1	
 P.M20448	P/EllipticGaloisImages/FrickeFunctions/MonicEqZero.lean	3	
@@ -7690,7 +7690,7 @@ P.M22120	P/ShafarevichVarieties/ComputableHeightBounds/HomogeneousComponentOfMem
 P.M22121	P/FaltingsHeightBounds/ThetaUniformization/ArithmeticAbelianHeightsCondition.lean	4	
 P.M22124	P/EffectiveAbelianVarieties/ComputableAlgebraicNumbers/SubalgebraMatrixField.lean	1	
 P.M22125	P/GaussianGeometryMethod/DependencyMatrices/VarArithmeticDep4.lean	12	
-P.M22128	P/ResidueGeometry/ScaleRegimes/DerivIdealSheafIteratePowLe.lean	15	
+P.M22128	P/ResidueGeometry/ScaleRegimes/ScaleInequalitiesAndSampling.lean	15	
 P.M22129	P/GaloisReductionEstimates/UniformModularVariables/LastHlast.lean	2	
 P.M22133	P/SiegelModularVarieties/ThetaSeriesAnalysis/SymMulLePow.lean	1	
 P.M22134	P/Framework/DyadicCycleBound/EqualityGadgets/ComapEqValuation.lean	15	yes
@@ -7898,7 +7898,7 @@ P.M22722	P/EffectiveFaltingsCosets/TorsionFrobeniusBounds/IntermediateField.lean
 P.M22724	P/MixedShimuraVarieties/AlgebraicSpecialization/RedFinrankIdentity.lean	1	
 P.M22726	P/EffectiveFaltingsCosets/SubvarietyHeightBounds/CorollariesLogCotangentCondition.lean	2	
 P.M22727	P/EffectiveVojtaInequality/VojtaBoundAssembly/HunitPrimeSpectrum.lean	10	
-P.M22735	P/DiophantineApplications/PadicValuationGraphs/Nonnegative.lean	1	
+P.M22735	P/DiophantineApplications/PadicValuationGraphs/FourTermSolution.lean	1	
 P.M22736	P/CurvesOverFunctionFields/LieDerivativeTraces/MatrixIdentityArrGt2.lean	1	
 P.M22742	P/ShafarevichVarieties/JacobianCriterion/ProjectiveVarieties.lean	1	
 P.M22744	P/TranscendenceValuations/CurvePlaces/IdealMvPolynomial.lean	2	
@@ -7988,7 +7988,7 @@ P.M22994	P/FrobeniusLocalAnalysis/LowDigitEstimates/IndicatorBelow.lean	1
 P.M22998	P/SiegelSubdomainBounds/SubdomainZilberPink/Pair.lean	1	
 P.M23002	P/FunctionFieldValuations/IntegralClosures/StalkMapGermEqGermAppLE.lean	1	
 P.M23004	P/FixedDegreeWittMethod/BlowupSubstitution/MvPolynomial2.lean	12	
-P.M23005	P/MumfordTateHeights/EffectiveLieBounds/WittVector.lean	1	
+P.M23005	P/MumfordTateHeights/EffectiveLieBounds/ThetaSeriesWithCharacteristics.lean	1	
 P.M23011	P/ResidueBoxFamilies/OrderReduction/ExistsLamOrderReductionHypotheses.lean	1	
 P.M23012	P/BoxTileEstimates/SaturatedSystems/PowLeLog.lean	1	
 P.M23013	P/EllipticGaloisImages/TateParameters/ValuationLeOne.lean	3	
@@ -8005,7 +8005,7 @@ P.M23037	P/SiegelModularVarieties/NoetherianClosedSets/NIdentity.lean	1
 P.M23038	P/ArtinLFunctions/GaloisRepresentations/FNeZero.lean	1	
 P.M23041	P/FixedDegreeWittMethod/CharacteristicPElimination/MonicEqZero.lean	1	
 P.M23045	P/EllipticGaloisImages/FrobeniusAtPrimes/PrimeJInv.lean	2	
-P.M23047	P/EffectiveVojtaInequality/ModelProximityRelations/LiftCondition2.lean	8	
+P.M23047	P/EffectiveVojtaInequality/ModelProximityRelations/IterateMono.lean	8	
 P.M23048	P/NumberFieldAbc/HasseDerivatives/IsReduced.lean	1	
 P.M23050	P/ResidueBoxFamilies/FamilyClosenessBounds/IndepCondition.lean	1	
 P.M23058	P/AbcPolynomialMethod/Specialization/Proj.lean	1	
@@ -8081,7 +8081,7 @@ P.M23256	P/NumberFieldHouses/SlopeTwoReduction/HmonoFinrank.lean	3
 P.M23266	P/EffectiveFunctionFields/DivisorialForms/Indep2.lean	2	
 P.M23267	P/EffectiveVojtaInequality/SumProductEstimates/CorollariesSumProduct.lean	1	
 P.M23269	P/AbcPolynomialMethod/FieldCountingCorollaries/UnramifiedOutsideWith.lean	1	
-P.M23272	P/NumberFieldAbc/FixedDegreeInequality/MulLeMax.lean	1	
+P.M23272	P/NumberFieldAbc/FixedDegreeInequality/MulLeIterateSucc.lean	1	
 P.M23275	P/DiophantineApplications/PolynomialValueRadicals/ISupNonnegOfNonnegHomClassArchAbsVal.lean	1	
 P.M23278	P/ArtinLFunctions/ExplicitFormula/ExistsExpBoundAnalyticOrderNatAt.lean	1	
 P.M23280	P/GaloisPrimeEstimates/WitnessPrimePowers/ExistsNeZeroLeRfl.lean	2	
@@ -8213,7 +8213,7 @@ P.M23600	P/BoxTileEstimates/ModulusFrames/AddLeLog.lean	1
 P.M23605	P/ShafarevichVarieties/AlternantForms/MatrixDiagonalMap.lean	1	
 P.M23606	P/FunctionFieldValuations/GaussValuationExtensions/BasicSmoothHypersurfaces.lean	1	
 P.M23608	P/TranscendenceValuations/AckermannDegreeBounds/Rel.lean	1	
-P.M23617	P/Framework/GaussianModelRealization/PlanarTensorFamilies/MulConstIdentity59.lean	15	yes
+P.M23617	P/Framework/GaussianModelRealization/PlanarTensorFamilies/KernelPairingComapEquiv.lean	15	yes
 P.M23618	P/Framework/PointHyperplaneModels/ModelConstruction/TEqZero.lean	15	yes
 P.M23619	P/ArithmeticHyperbolicity/PluriformHeightBounds/AlgebraicClosure.lean	3	
 P.M23622	P/RationalPointApproximation/BoxShearEstimates/SupportMonomialIdentity.lean	1	
@@ -8228,7 +8228,7 @@ P.M23642	P/NumberFieldHouses/RestrictionOfScalars/CardLePadicValInt.lean	4
 P.M23646	P/PureShimuraVarieties/GaloisActionOnPoints/CenterInvariant2.lean	1	
 P.M23648	P/AbcPolynomialMethod/NullSpaceVanishing/MemMapLengthMap2.lean	3	
 P.M23651	P/PureShimuraBounds/ZariskiClosureBounds/Comap.lean	1	
-P.M23661	P/PureShimuraBounds/ModelsAndOptimalHeights/ElimCondition.lean	1	
+P.M23661	P/PureShimuraBounds/ModelsAndOptimalHeights/CompatibleSeparatingForms.lean	1	
 P.M23667	P/FaltingsHeightBounds/ThetaTransformationFormula/HliftAlgHom.lean	3	
 P.M23670	P/TranscendenceValuations/TrdegIntermediateFields/LinearIndependent.lean	1	
 P.M23677	P/ResidueBoxFamilies/RampProfiles/LogIdentity.lean	1	
@@ -8336,7 +8336,7 @@ P.M23987	P/RationalPointApproximation/TruncationBounds/DistLeMul.lean	2
 P.M23989	P/ArithmeticHyperbolicity/PluriformHeightBounds/IdealSubring.lean	3	
 P.M23990	P/PointedCurveHeights/NodalFamilyLemmas/SmulNeZeroMulZero.lean	1	
 P.M23993	P/MilnorWoodMethod/RootMonodromy/FactorialHgood.lean	1	
-P.M23997	P/PureShimuraBounds/EffectiveWitnesses/PostCarrier.lean	1	
+P.M23997	P/PureShimuraBounds/EffectiveWitnesses/BoundedWitnessConstantsOfInputs.lean	1	
 P.M24001	P/ClassFieldTheory/IdealLSeries/GalEqInfinitePlace.lean	1	
 P.M24009	P/TranscendenceValuations/ComputableDegreeBounds/PairBlock.lean	1	
 P.M24014	P/NumberFieldHouses/PlaneModels/OverModel.lean	5	
@@ -8775,7 +8775,7 @@ P.M25251	P/CurvesOverFunctionFields/FieldOfModuli/Done.lean	1
 P.M25258	P/PadicFrobeniusMethod/LocalFrobeniusData/MvPolynomialTopCondition3.lean	1	
 P.M25259	P/SmallPlaneModels/BranchClasses/AddEqBase.lean	2	
 P.M25262	P/PointedCurveHeights/FamilyHeightBounds/PowersChain.lean	1	
-P.M25263	P/PadicFrobeniusMethod/FrobeniusEigenvalues/PostCarrier.lean	1	
+P.M25263	P/PadicFrobeniusMethod/FrobeniusEigenvalues/BoundedWitnessConstants.lean	1	
 P.M25264	P/ArithmeticMiyaokaYau/FrameNormalForms/MulLePow.lean	1	
 P.M25271	P/MixedShimuraVarieties/MixedShimuraBounds/MatrixConsSubring.lean	1	
 P.M25273	P/Framework/DyadicCycleBound/SumProductFormulas/ArgComp.lean	15	yes
@@ -9122,7 +9122,7 @@ P.M26297	P/GaloisPrimeEstimates/TruncatedTowers/ZModIntermediateField.lean	2
 P.M26299	P/EffectiveHeightBounds/DiscriminantHeightBounds/LogBoundCard.lean	2	
 P.M26306	P/DiophantineApplications/CrossRatioHeights/SupportCoeff.lean	1	
 P.M26307	P/PadicFrobeniusMethod/EffectiveSizeLevels/MvPolynomialTopCondition.lean	1	
-P.M26311	P/Framework/DyadicCycleBound/SortingByKeys/PostCarrier.lean	15	yes
+P.M26311	P/Framework/DyadicCycleBound/SortingByKeys/ShiftedSortRouting.lean	15	yes
 P.M26312	P/CurvesOverFunctionFields/RiemannRoch/NontrivialTensorProduct.lean	1	
 P.M26316	P/PointedCurveHeights/PointedCurveNormalForms/IsAdmissibleIdeal.lean	1	
 P.M26318	P/DiophantineApplications/WronskianRatioBounds/SubgroupEquiv.lean	1	
@@ -9172,7 +9172,7 @@ P.M26454	P/EffectiveVojtaInequality/ModelProximityRelations/LeadGcongr.lean	10
 P.M26455	P/EffectiveVojtaInequality/RestrictionOfScalars/IsIntegralRingOfIntegers.lean	12	
 P.M26467	P/EffectiveAbelianVarieties/TraceHeightBounds/NatAbsComputableCondition.lean	1	
 P.M26471	P/PadicFrobeniusMethod/ChevalleyCartanDecomposition/DetLeSubgroup.lean	1	
-P.M26472	P/MixedShimuraVarieties/CutOutByForms/CutOutInWeight.lean	1	
+P.M26472	P/MixedShimuraVarieties/CutOutByForms/HeightAtMost.lean	1	
 P.M26480	P/PureShimuraVarieties/PolydiscPointCounting/Subalgebra.lean	1	
 P.M26483	P/SiegelThetaBounds/ThetaMapImages/CanonicalHeights.lean	1	
 P.M26485	P/PointedCurveHeights/FamilyHeightBounds/IsLocallyNoetherianLocallyOfFinite.lean	1	
@@ -9373,7 +9373,7 @@ P.M27051	P/MilnorWoodMethod/HolomorphicFormNorms/CellsCell.lean	1
 P.M27052	P/EffectiveFaltingsCosets/GeneratedCotangentHeights/AlgebraMapGt2.lean	2	
 P.M27053	P/PureShimuraVarieties/SymplecticEmbeddings/FderivIdentityTgt.lean	2	
 P.M27055	P/AbcPolynomialMethod/AllDegreesAbc/GramSchmidtLeIcc.lean	4	
-P.M27058	P/Framework/GaussianModelRealization/PartitionPaths/Coord.lean	15	yes
+P.M27058	P/Framework/GaussianModelRealization/PartitionPaths/RenamedBlock.lean	15	yes
 P.M27061	P/GaussianGeometryMethod/DependencyLiftSteps/MeanMass.lean	4	
 P.M27062	P/Framework/PointHyperplaneModels/SL2Representations/MonicMonicProdOfMonic.lean	15	yes
 P.M27063	P/FaltingsHeightBounds/ThetaTransformationFormula/LamBound2.lean	3	
@@ -9590,7 +9590,7 @@ P.M27646	P/PureShimuraVarieties/SymplecticEmbeddings/TraceMulCommTrace.lean	1
 P.M27647	P/EffectiveHeightBounds/EffectiveElimination/AevalEqZero.lean	2	
 P.M27648	P/ThetaIntegralModels/SiegelModularForms/AIdentity.lean	3	
 P.M27650	P/TranscendenceValuations/FunctionFieldHeights/MaxSynthPendingDepthEq.lean	2	
-P.M27654	P/Framework/ArakelovDegreeBounds/FiltrationHeights/WeierstrassPIdentity.lean	15	yes
+P.M27654	P/Framework/ArakelovDegreeBounds/FiltrationHeights/ScaledRealization.lean	15	yes
 P.M27656	P/CurvesOverFunctionFields/LieDerivativeTraces/MatrixIdentityPderivGt.lean	1	
 P.M27662	P/AbcPolynomialMethod/AbcOverRationals/LtOfLtOfLeHxpos.lean	9	
 P.M27666	P/GaussianGeometryEstimates/IndependenceAndRenaming/DepMatrix2.lean	5	
@@ -9676,7 +9676,7 @@ P.M27880	P/ThetaIntegralModels/KrullDimension/HquotExistsFiniteInjAlgHomOfFg.lea
 P.M27881	P/WittLinearExtension/WittFrames/CombAddIdentityMatrixCombData.lean	15	
 P.M27885	P/EffectiveAbelianVarieties/RiemannForms/MatrixFromCols.lean	2	
 P.M27887	P/TranscendenceValuations/CartierOperators/IsIntegralIdeal.lean	2	
-P.M27888	P/Framework/DyadicCycleBound/EqualityGadgets/Guard.lean	15	yes
+P.M27888	P/Framework/DyadicCycleBound/EqualityGadgets/Offset.lean	15	yes
 P.M27890	P/GaloisPrimeEstimates/ResidueMeasureConditions/ZModLeSubmodule.lean	2	
 P.M27893	P/TranscendenceValuations/CurvePlaces/Uniformly.lean	1	
 P.M27896	P/EffectiveAbelianVarieties/AbelianVarietyEnumeration/CoversMulIdentity.lean	1	
@@ -9772,7 +9772,7 @@ P.M28156	P/GaloisPrimeEstimates/ExponentialGrids/IcoLeExp2.lean	2
 P.M28157	P/PointedCurveHeights/SmoothPlaneCurves/FactorialConditionMonicCondition.lean	1	
 P.M28158	P/DiophantineApplications/CrossRatioHeights/FormCoeffCMul.lean	1	
 P.M28162	P/SiegelModularVarieties/AnalyticGerms/TendstoPiNhdsGerm.lean	2	
-P.M28172	P/EffectiveHeightBounds/SkolemAndPositivity/SkolemPeriodFactorialPos.lean	1	
+P.M28172	P/EffectiveHeightBounds/SkolemAndPositivity/ExpPolySumEqZeroOfLateZero.lean	1	
 P.M28178	P/SzpiroConjecture/DiscriminantVolumes/MaxOneLeMulOfOneLeOfOneLe.lean	1	
 P.M28179	P/NumberFieldAbc/WittAuxiliaryPolynomials/ArithmeticCondition.lean	1	
 P.M28180	P/PrimeDigitModels/WeightApproximation/SubmoduleMatrixCondition.lean	1	
@@ -10674,7 +10674,7 @@ P.M30710	P/InvariantKernelsAndNorms/PolynomialGrowthBounds/SubmatrixMulEquivAddO
 P.M30712	P/DiophantineApplications/FourTermFunctionFields/HaveICharZero.lean	1	
 P.M30714	P/FaltingsHeightBounds/SiegelReductionConstants/Factorial.lean	2	
 P.M30728	P/PadicFrobeniusMethod/WeightSupportedMatrices/EqOfUnipotentMulEqMulUnipotent.lean	1	
-P.M30729	P/PadicFrobeniusMethod/SenTheory/DerivIdealSheafIteratePowLe.lean	1	
+P.M30729	P/PadicFrobeniusMethod/SenTheory/UltrametricCyclotomicNorms.lean	1	
 P.M30731	P/EllipticGaloisImages/AuxiliaryFunctionBounds/MetricIdentity2.lean	3	
 P.M30732	P/ArithmeticMiyaokaYau/SmoothCurveCharts/TransLe.lean	1	
 P.M30734	P/Framework/PrimePowerFiltrations/EquivariantRules/IsUniformEncoding.lean	15	yes
@@ -10826,7 +10826,7 @@ P.M31164	P/DiophantineApplications/BoundedHeightCurvePoints/ToAffineEquation.lea
 P.M31168	P/EffectiveHeightBounds/WittVectorHeights/CardMax.lean	2	
 P.M31174	P/AbcPolynomialMethod/GeneralPosition/DepDepth.lean	12	
 P.M31180	P/PadicFrobeniusMethod/FrobeniusEigenvalues/CenterInvariant.lean	1	
-P.M31184	P/FaltingsHeightBounds/ThetaMapInjectivity/SiegelEqZeroOrPos.lean	3	
+P.M31184	P/FaltingsHeightBounds/ThetaMapInjectivity/ExistsSiegelStabilizerPmOne.lean	3	
 P.M31186	P/ShafarevichVarieties/JacobianCriterion/Push.lean	1	
 P.M31198	P/PointedCurveHeights/CellHeightBounds/MaximalCells.lean	1	
 P.M31201	P/ShafarevichVarieties/SystemsOfHodgeBundles/SubGtBoundMap.lean	1	
@@ -10871,7 +10871,7 @@ P.M31310	P/ThetaIntegralModels/GenericSmoothness/MvPolynomial.lean	3
 P.M31315	P/DiophantineApplications/SphereLatticePoints/ValueNonnegOneIdentity.lean	1	
 P.M31319	P/EffectiveVojtaInequality/EffectiveDependence/MvPolynomialAeval.lean	4	
 P.M31320	P/EffectiveAbelianVarieties/TraceHeightBounds/ValuationLeMul.lean	3	
-P.M31322	P/LocalDegreesAtPrimes/WordMatrices/SignIdentityWittVectorCondition.lean	15	
+P.M31322	P/LocalDegreesAtPrimes/WordMatrices/ScaleGrowth.lean	15	
 P.M31325	P/DiophantineApplications/TwoAdicResidueFields/Term.lean	1	
 P.M31327	P/FunctionFieldValuations/IntegralClosures/Clear.lean	1	
 P.M31330	P/Framework/GaussianModelRealization/TaggedFunctionalRealization/EtaleCoordinates.lean	15	yes
@@ -10881,7 +10881,7 @@ P.M31339	P/EffectiveFaltingsCosets/IntegralSpecialisations/ValuationLtOne.lean	2
 P.M31342	P/AbcPolynomialMethod/DerivativeIdealElimination/MvPolynomialMvPolynomial.lean	12	
 P.M31343	P/GaloisGaussianGeometry/PartitionStepFunctions/FoundationsLemmas.lean	15	
 P.M31344	P/CurvesOverFunctionFields/SemistableReduction/WittVectorPlace.lean	1	
-P.M31345	P/AbcPolynomialMethod/TowerConstants/MulLeAbcStatement.lean	4	
+P.M31345	P/AbcPolynomialMethod/TowerConstants/LogarithmicRadicalLowerBounds.lean	4	
 P.M31347	P/EffectiveAbelianVarieties/UniformTorsionBounds/MapsToIdentity.lean	1	
 P.M31350	P/EffectiveAbelianVarieties/LatticePeriodicFunctions/EqOfMemOfMem.lean	1	
 P.M31355	P/EllipticGaloisImages/NonSplitCartan/DiscrNatAbs.lean	1	
@@ -11196,7 +11196,7 @@ P.M32229	P/EffectiveAbelianVarieties/AbelianVarietyEncoding/KeyIntermediateField
 P.M32231	P/FaltingsHeightBounds/TopFormNormBounds/CharZeroIntermediateField.lean	2	
 P.M32233	P/EffectiveFaltingsCosets/GenericPointSpecialisation/IsAlgebraic.lean	2	
 P.M32236	P/FrobeniusLocalAnalysis/IntegralBasisDigits/ZModCardPi.lean	1	
-P.M32237	P/NumberFieldHouses/BinaryFormHouses/FinrankAbcStatement.lean	1	
+P.M32237	P/NumberFieldHouses/BinaryFormHouses/EncodedEntriesHouseBound.lean	1	
 P.M32238	P/Framework/ArakelovDegreeBounds/FiltrationHeights/MaxLeRange.lean	15	yes
 P.M32240	P/PadicFrobeniusMethod/FormalEtaleness/PadFiniteTypeAlgebraMap.lean	1	
 P.M32256	P/BombieriLangHeights/HeightTransferSites/RestrictDegreeDegreeOf.lean	1	
@@ -11602,7 +11602,7 @@ P.M33308	P/EffectiveVojtaInequality/VojtaBoundAssembly/NumberFieldMvPolynomialCo
 P.M33314	P/SiegelModularVarieties/PureShimuraAssembly/ExistsDetNatAbs.lean	1	
 P.M33318	P/ShafarevichVarieties/EffectiveDefinability/Top.lean	1	
 P.M33319	P/ExplicitAbelianVarieties/ThetaHeightBounds/AddSubgroup2.lean	2	
-P.M33321	P/TranscendenceValuations/ProjectiveLineMaps/SubMatrixRelEqCases.lean	2	
+P.M33321	P/TranscendenceValuations/ProjectiveLineMaps/EndomorphismDescentByValues.lean	2	
 P.M33326	P/ExplicitAbelianVarieties/Polarizations/NumberFieldExpCondition3Mono.lean	2	
 P.M33330	P/BombieriLangHeights/GeneralTypeModels/MvPolynomial3.lean	1	
 P.M33337	P/EllipticTranscendence/NonstandardPointCounting/HcoefHzero.lean	2	
@@ -11614,7 +11614,7 @@ P.M33352	P/AbcPolynomialMethod/SubspaceAuxiliaryPolynomial/Arithmetic.lean	13
 P.M33355	P/EllipticGaloisImages/WithoutComplexMultiplication/SubmoduleAddSubmonoid.lean	1	
 P.M33357	P/EllipticGaloisImages/ModularPolynomials/QExpansionEqZ.lean	4	
 P.M33360	P/ShafarevichVarieties/GeneralTypeCase/AddBoundRangeIdentityMap.lean	1	
-P.M33361	P/DiophantineApplications/CurveDerivativeSizes/DegreeBound.lean	1	
+P.M33361	P/DiophantineApplications/CurveDerivativeSizes/UniformPointAndDistanceBounds.lean	1	
 P.M33362	P/ResidueGeometry/ModuleRealizations/PrimeSubfieldCondition.lean	1	
 P.M33366	P/PureShimuraVarieties/HermitianSymmetricDomains/OfRealIdentity.lean	1	
 P.M33369	P/EffectiveAbelianVarieties/QExpansionSystems/FactorialComputable.lean	3	
@@ -11744,7 +11744,7 @@ P.M33746	P/MixedShimuraVarieties/LieAlgebraLifts/PhiLinearMap.lean	1
 P.M33747	P/Framework/PointHyperplaneModels/ModelConstruction/CombBoxConstraint.lean	15	yes
 P.M33750	P/BombieriLangHeights/ExplicitHeights/ComputableCondition.lean	4	
 P.M33752	P/SmallPlaneModels/AdmissibleFamilies/Subring.lean	2	
-P.M33755	P/Framework/SubmoduleSystems/FiniteMassSystems/MvPolynomialIffHyperfilter.lean	15	yes
+P.M33755	P/Framework/SubmoduleSystems/FiniteMassSystems/UltralimitL2Filtration.lean	15	yes
 P.M33764	P/EffectiveFaltingsCosets/EffectiveSpecialisation/AevalNeZero2.lean	2	
 P.M33771	P/GaloisReductionEstimates/LocalResidueTowers/CoordEqAlgebraMap.lean	1	
 P.M33784	P/FaltingsHeightBounds/SmoothPlaceValuations/SubfieldCondition2.lean	2	
@@ -11918,7 +11918,7 @@ P.M34217	P/AbcPolynomialMethod/NullSpaceVanishing/ConstantSizeCUnfold.lean	11
 P.M34218	P/AbcPolynomialMethod/AtomRules/ModFibreTransportBotDataCongr.lean	4	
 P.M34219	P/NumberFieldAbc/CharPElimination/AlgebIdentityHQ.lean	1	
 P.M34223	P/BombieriLangHeights/HeightTransferSites/IntegralIdentity.lean	1	
-P.M34229	P/PureShimuraBounds/AlgebraicPointConditions/DetIdentityLeM.lean	1	
+P.M34229	P/PureShimuraBounds/AlgebraicPointConditions/EffectiveAndModelBounds.lean	1	
 P.M34234	P/GaloisReductionEstimates/FiltrationReduction/DistLeCur2.lean	1	
 P.M34237	P/ThetaIntegralModels/SiegelModularForms/FNeSubalgebraOpens.lean	3	
 P.M34240	P/LogMeasureWeights/LatticeResidueCounting/ReprLeCard.lean	2	
@@ -12258,7 +12258,7 @@ P.M35209	P/PointedCurveHeights/CurvesDiscsAndForms/HspanMaximalIdeal.lean	1
 P.M35214	P/EllipticGaloisImages/LargeImageFrames/LatticeIdentity.lean	4	
 P.M35222	P/ExplicitAbcCorollaries/SquarefreeValueDensities/StrongInductionOnEqZeroOrPos.lean	1	
 P.M35224	P/GaloisPrimeEstimates/TowerConstants/PowLeAdd.lean	2	
-P.M35230	P/ArtinLFunctions/ArtinHolomorphy/ArtinLSeriesClosed.lean	1	
+P.M35230	P/ArtinLFunctions/ArtinHolomorphy/AnalyticOrderAtEqFinrankInvariants.lean	1	
 P.M35231	P/EffectiveAbelianVarieties/UniformTorsionBounds/ToGrp.lean	1	
 P.M35233	P/TranscendenceValuations/RelativeDerivations/Primrec.lean	1	
 P.M35235	P/FrobeniusLocalAnalysis/LogScaleStepFunctions/ExpLog.lean	1	
@@ -12553,7 +12553,7 @@ P.M36082	P/ArithmeticHyperbolicity/SpecializationHeights/ArithmeticCondition.lea
 P.M36086	P/SerreUniformityBounds/ThetaSeriesBounds/LeLengthAppendOfLengthEqZero.lean	1	
 P.M36091	P/AbcPolynomialMethod/WeightedBinaryForms/PderivIdentityPowSucc.lean	1	
 P.M36096	P/EffectiveVojtaInequality/SizeArithmetic/InjectiveEqAlgebraMap.lean	5	
-P.M36100	P/AbcPolynomialMethod/TowerConstants/ComputableAbcStatementCondition.lean	1	
+P.M36100	P/AbcPolynomialMethod/TowerConstants/ComputableTower.lean	1	
 P.M36101	P/EffectiveVojtaInequality/WittTaylorExpansion/LiftCondition4.lean	8	
 P.M36104	P/NumberFieldAbc/RingOfIntegersGenerators/IndicatorIdentityFinrank.lean	1	
 P.M36105	P/ThetaNullHeights/SizedThetaPresentations/MvPolynomialEqCoord.lean	2	
@@ -12775,7 +12775,7 @@ P.M36718	P/ClassFieldTheory/IdealLSeries/HeightOneSpectrumIdentity2.lean	1
 P.M36721	P/SiegelModularVarieties/ThetaSeriesAnalysis/All.lean	2	
 P.M36722	P/GaloisPrimeEstimates/ProfileRealization/IsRatGtDist2.lean	2	
 P.M36727	P/ClassFieldTheory/KummerIndexBounds/IdealEqSubgroupOf.lean	2	
-P.M36728	P/Framework/GaussianModelRealization/FlatEvaluations/SignIdentityWittVectorCondition.lean	15	yes
+P.M36728	P/Framework/GaussianModelRealization/FlatEvaluations/TaggedPairJumpsWithin.lean	15	yes
 P.M36729	P/PureShimuraVarieties/RootsAndWeights/Submatrix.lean	1	
 P.M36730	P/DiophantineApplications/PlaneModelHeights/LiftCondition4.lean	3	
 P.M36737	P/PadicFrobeniusMethod/EffectiveSizeLevels/OnePosMatrix.lean	1	
@@ -13117,7 +13117,7 @@ P.M37730	P/FaltingsHeightBounds/SemiabelianReduction/FailMemNonunitsIffExistsMem
 P.M37733	P/ArithmeticMiyaokaYau/FrameNormalForms/IsIntegralIsAlgebraic.lean	1	
 P.M37736	P/EffectiveLogDerivatives/IteratedJumpBounds/HGJump.lean	4	
 P.M37745	P/EffectiveAbelianVarieties/AnalyticCones/YEqZero.lean	1	
-P.M37746	P/PadicFrobeniusMethod/FrobeniusLiftConnections/OfForallMap.lean	1	
+P.M37746	P/PadicFrobeniusMethod/FrobeniusLiftConnections/NormalizedMonomialMatrix.lean	1	
 P.M37747	P/EllipticGaloisImages/WeilRepresentationForms/SwapOnePos.lean	1	
 P.M37748	P/ArithmeticHyperbolicity/FrameWeightBounds/MulVecNeZero.lean	3	
 P.M37750	P/EffectiveLogDerivatives/TangentVectorBounds/RangeEqIdeal.lean	1	
@@ -13669,7 +13669,7 @@ P.M39348	P/PointedCurveHeights/DiscFormComparison/BirationalData.lean	1
 P.M39350	P/GaussianGeometryMethod/DependencyMatrices/DepBGt.lean	12	
 P.M39352	P/FixedDegreeWittMethod/BlowupSubstitution/OutPrime.lean	5	
 P.M39358	P/PureShimuraVarieties/GaloisActionOnPoints/TransposeMulApplyEqMulVec.lean	1	
-P.M39365	P/CellFunctionalCalculus/CellStabilisers/CellStab.lean	15	
+P.M39365	P/CellFunctionalCalculus/CellStabilisers/OppositeFiltrationPair.lean	15	
 P.M39369	P/ArithmeticHyperbolicity/HyperbolicCones/Value.lean	1	
 P.M39371	P/EffectiveFunctionFields/SpecialisationHeights/ValuationConditionCondition.lean	2	
 P.M39382	P/MixedShimuraVarieties/MixedShimuraData/CastHomSumMulVec.lean	1	
@@ -13976,7 +13976,7 @@ P.M40260	P/NumberFieldAbc/DenominatorBounds/LogDenominator.lean	2
 P.M40264	P/LogMeasureWeights/LatticeResidueCounting/ExistsSubmoduleZMod.lean	2	
 P.M40265	P/CurvesOverFunctionFields/PluriformReduction/Isomorphic.lean	1	
 P.M40267	P/EffectiveFunctionFields/IntegralPointCorollaries/TwoNeZeroDivNeZero.lean	3	
-P.M40268	P/ShafarevichVarieties/HormanderL2Estimates/HyperbolicityAndL2InputsSmooth.lean	1	
+P.M40268	P/ShafarevichVarieties/HormanderL2Estimates/ExistsChartsLogDerivDetUnit.lean	1	
 P.M40270	P/ResidueBoxFamilies/BoxSideParameters/ToFunInvFun.lean	1	
 P.M40271	P/EffectiveAbelianVarieties/AbelianVarietyEncoding/TableInt.lean	1	
 P.M40274	P/DiophantineApplications/SuperellipticHeights/AdjoinSimple.lean	1	
@@ -14063,7 +14063,7 @@ P.M40514	P/FaltingsHeightBounds/GoodReduction/HeightOneSpectrum.lean	2
 P.M40515	P/AbcPolynomialMethod/EtaleChartSizes/ComapDomainSumElim.lean	1	
 P.M40516	P/EllipticTranscendence/NonstandardPointCounting/AnalyticAtBase.lean	2	
 P.M40517	P/ArtinLFunctions/GaloisRepresentations/AlgEquivRestrictNormalHom.lean	1	
-P.M40518	P/Framework/ArakelovDegreeBounds/FiltrationHeights/GeneralTypeAdjoin.lean	15	yes
+P.M40518	P/Framework/ArakelovDegreeBounds/FiltrationHeights/SectionsGraphMatrix.lean	15	yes
 P.M40524	P/BombieriLangHeights/GeneralTypeModels/Birational.lean	1	
 P.M40525	P/EffectiveHeightBounds/PrimrecPolynomials/ComputableCondition2.lean	2	
 P.M40526	P/DiophantineApplications/PowerFreeValueDensities/ComputableCondition.lean	1	
@@ -14107,7 +14107,7 @@ P.M40615	P/BinaryFormInterpolation/InterpolationDegreeBounds/SubIdentity.lean	1
 P.M40616	P/ArithmeticMiyaokaYau/ResidueFieldModels/EvalDistinct.lean	1	
 P.M40619	P/DiophantineApplications/RationalDistanceSets/HspanHconst.lean	2	
 P.M40620	P/Framework/GaussianModelRealization/FlatEvaluations/Restrict.lean	15	yes
-P.M40621	P/Framework/GaussianModelRealization/PlanarTensorFamilies/MvPolynomialMatrixLoc.lean	15	yes
+P.M40621	P/Framework/GaussianModelRealization/PlanarTensorFamilies/PlanarTensorFamilyLoc.lean	15	yes
 P.M40625	P/DiophantineApplications/SuperellipticHeights/HcardCard.lean	3	
 P.M40626	P/ResidueGeometry/UnipotentAveraging/Injective.lean	15	
 P.M40629	P/TranscendenceValuations/DescentDegreeBounds/DPosBind.lean	1	
@@ -14335,7 +14335,7 @@ P.M41253	P/NumberFieldHouses/SlopeTwoReduction/IntValuationEqExpNegMultiplicity.
 P.M41256	P/EffectiveAbelianVarieties/RiemannForms/Factorial3.lean	1	
 P.M41258	P/NumberFieldHouses/IntegralPointsAllDegrees/Model.lean	1	
 P.M41261	P/AbcRelativeForms/TaylorHenselLifting/ArithmeticVariantsCondition.lean	5	
-P.M41265	P/Framework/GaussianModelRealization/PlanarTensorFamilies/MvPolynomialMatrixShift.lean	15	yes
+P.M41265	P/Framework/GaussianModelRealization/PlanarTensorFamilies/PlanarTensorFamilyShift.lean	15	yes
 P.M41266	P/FixedDegreeWittMethod/BlowupSubstitution/Specialises.lean	2	
 P.M41267	P/NumberFieldAbc/RingOfIntegersGenerators/ElimIdentity.lean	1	
 P.M41269	P/Framework/BinaryFormFiltrations/SaturatedFamilies/ContinuousGt.lean	15	yes
@@ -14606,12 +14606,12 @@ P.M42013	P/IntegralSubmoduleSystems/IntegralModelReduction/FamRes.lean	2
 P.M42014	P/FrobeniusLocalAnalysis/MixedRadixResidues/FinrankBoundIdentity.lean	1	
 P.M42015	P/DiophantineApplications/FunctionSizeBounds/LiftCondition2.lean	3	
 P.M42016	P/EffectiveHeightBounds/LinearRecurrences/Matrix.lean	1	
-P.M42019	P/EffectiveFaltingsCosets/EffectiveSpecialisation/DerivIdealSheafIteratePowLe.lean	2	
+P.M42019	P/EffectiveFaltingsCosets/EffectiveSpecialisation/PolynomialCoefficientSizeBounds.lean	2	
 P.M42020	P/GaloisPrimeEstimates/ResidueVariableParts/PartGram.lean	2	
 P.M42033	P/PureShimuraVarieties/RootsAndWeights/MulEqPow.lean	1	
 P.M42036	P/FrobeniusLocalAnalysis/WeightedFiltrationPairings/MatrixLePow.lean	1	
 P.M42038	P/ExplicitAbcCorollaries/PrimrecConstants/PrimeLtOfLeOfNe.lean	1	
-P.M42047	P/SerreUniformityBounds/ThetaSeriesBounds/Corollaries2.lean	1	
+P.M42047	P/SerreUniformityBounds/ThetaSeriesBounds/HermitianInner.lean	1	
 P.M42048	P/SerreUniformityBounds/JInvariantValuations/XRepCenter.lean	1	
 P.M42051	P/FaltingsHeightBounds/CyclotomicThetaRelations/HcompHuniq.lean	3	
 P.M42052	P/InvariantKernelsAndNorms/InvariantDistanceBounds/SpecialisesElim2.lean	1	
@@ -14767,7 +14767,7 @@ P.M42488	P/Framework/SubmoduleSystems/MeasuredSystems/PreorderMatrixRowFromRowsD
 P.M42491	P/DiophantineApplications/LocalHeightEstimates/MatrixCardCarrier.lean	3	
 P.M42495	P/EffectiveAbelianVarieties/AbelianVarietyEncoding/DetNeIsForm.lean	1	
 P.M42497	P/EffectiveHeightBounds/KappaConstants/HdiscFinrank.lean	2	
-P.M42501	P/Framework/SubmoduleSystems/CAT0Geometry/PolynomialMvPolynomial.lean	15	yes
+P.M42501	P/Framework/SubmoduleSystems/CAT0Geometry/IsSupportingFiltration.lean	15	yes
 P.M42503	P/PointedCurveHeights/FamilyHeightBounds/SlopeMax.lean	1	
 P.M42504	P/AbcPolynomialMethod/BinaryFormAbc/NumberFieldMvPolynomialCondition.lean	1	
 P.M42506	P/SpecialClosureComplexity/AuxiliaryModularForms/CompContinuousWithinAtContinuousWithinAt.lean	1	
@@ -15230,7 +15230,7 @@ P.M43808	P/NumberFieldHouses/BinaryFormHouses/HBHcoef.lean	4
 P.M43809	P/EffectiveVojtaInequality/RestrictionOfScalars/SubmoduleMemInf.lean	12	
 P.M43828	P/EffectiveHeightBounds/SkolemAndPositivity/ExpPolySumVanishing.lean	1	
 P.M43830	P/SzpiroConjecture/NewformLevels/NormLeExp.lean	1	
-P.M43833	P/EllipticTranscendence/UnlikelyIntersections/DerivIdealSheafIteratePowLe2.lean	2	
+P.M43833	P/EllipticTranscendence/UnlikelyIntersections/IteratedDegreeTowerBound.lean	2	
 P.M43834	P/NumberFieldHouses/IntegralPointsAllDegrees/LogLeAdd.lean	1	
 P.M43835	P/PadicFrobeniusMethod/FrobeniusLiftConnections/BaseCondition.lean	1	
 P.M43836	P/ExplicitAbcCorollaries/PowerFreeValueCounts/IocCondition.lean	1	
@@ -15350,7 +15350,7 @@ P.M44134	P/BoxTileEstimates/SaturatedSystems/CoefficientNormLeTrans.lean	1
 P.M44138	P/MilnorWoodMethod/HurwitzSystems/HopenHanti.lean	1	
 P.M44141	P/EntropyEstimates/ScaleWindowEstimates/Injective.lean	1	
 P.M44142	P/EffectiveAbelianVarieties/InterpolationDeterminants/Chart.lean	1	
-P.M44144	P/TranscendenceValuations/UncountableBaseFields/RootIff.lean	1	
+P.M44144	P/TranscendenceValuations/UncountableBaseFields/AdjoinRegularRatiosEqTop.lean	1	
 P.M44147	P/MixedShimuraVarieties/LieAlgebraLifts/CommuteMembership.lean	1	
 P.M44149	P/FixedDegreeWittMethod/LocalValuationBounds/AddSubgroup.lean	2	
 P.M44150	P/EffectiveVojtaInequality/SumProductEstimates/Matrix.lean	1	
@@ -15670,7 +15670,7 @@ P.M45081	P/EllipticTranscendence/IsogenyEstimates/SubmoduleToAffineCondition.lea
 P.M45083	P/EffectiveHeightBounds/FormHeights/AlgebraMapFinrank.lean	1	
 P.M45088	P/PointedCurveHeights/PointedCurveNormalForms/MvPolynomialEqTop.lean	1	
 P.M45090	P/PureShimuraVarieties/SymplecticEmbeddings/AddSubgroup.lean	1	
-P.M45092	P/VojtaSharpForm/JacobianHeightDescent/OneDim.lean	4	
+P.M45092	P/VojtaSharpForm/JacobianHeightDescent/ExplicitBoundsOfLogLe.lean	4	
 P.M45097	P/MixedShimuraVarieties/MixedShimuraBounds/Subring.lean	1	
 P.M45098	P/ClassFieldTheory/HerbrandQuotients/FEqZero.lean	2	
 P.M45100	P/AbcPolynomialMethod/NullSpaceVanishing/HcongSupIdentity.lean	10	
@@ -15703,7 +15703,7 @@ P.M45174	P/EllipticTranscendence/PeriodLattices/ExistsMatrixTrace.lean	3
 P.M45176	P/ShafarevichVarieties/HermiteMinkowskiFiniteness/ConCharZeroMap.lean	1	
 P.M45178	P/ShafarevichVarieties/ReductionOfIdeals/SmoothHypersurfacesValuationMap.lean	1	
 P.M45184	P/EffectiveFunctionFields/BirationalPresentations/HkHsize.lean	2	
-P.M45190	P/PureShimuraVarieties/ChebotarevInputs/H2NegNeZero.lean	1	
+P.M45190	P/PureShimuraVarieties/ChebotarevInputs/AbsNormSpanNatCastEqPow.lean	1	
 P.M45192	P/ThetaIntegralModels/GenericSmoothness/GenRootAlgebraMapWeightedDataZeta.lean	3	
 P.M45193	P/EllipticGaloisImages/FrobeniusAtPrimes/PowLeFinrank.lean	2	
 P.M45195	P/FaltingsHeightBounds/GaussValuationResidues/Points.lean	2	
@@ -15799,7 +15799,7 @@ P.M45432	P/AbcPolynomialMethod/GradedOperatorSlices/SubRel.lean	10
 P.M45434	P/MilnorWoodMethod/BoundedCocycles/SwapIdentitySwap.lean	2	
 P.M45441	P/Framework/ArakelovDegreeBounds/FiltrationHeights/MvPolynomialLog.lean	15	yes
 P.M45443	P/FaltingsHeightBounds/GoodReduction/LogLeNormalizedLogAbs.lean	2	
-P.M45448	P/PureShimuraBounds/AlgebraicPointConditions/CardEqGenus.lean	1	
+P.M45448	P/PureShimuraBounds/AlgebraicPointConditions/MaximalSpecialAndExceptionalBounds.lean	1	
 P.M45463	P/NumberFieldHouses/WeightedWittVectors/ValuationEqAlgebraMap.lean	4	
 P.M45464	P/EllipticGaloisImages/AuxiliaryFunctions/DetEqMvPowerSeries.lean	3	
 P.M45467	P/ResidueBoxFamilies/RampProfiles/PushEqZero.lean	1	
@@ -16923,7 +16923,7 @@ P.M48589	P/ResidueBoxFamilies/RationalPointProperty/ForallGoodCellsOfEq.lean	1
 P.M48591	P/BombieriLangHeights/ExplicitHeights/AbcStatementPairCondition.lean	3	
 P.M48592	P/GaloisPrimeEstimates/GaloisConjugateShifts/Restrict.lean	1	
 P.M48601	P/FixedDegreeWittMethod/WittCoordinateIdeals/HxFilter.lean	1	
-P.M48605	P/Framework/GaussianModels/StepRankIntegrals/NumberFieldFinrankCondition.lean	15	yes
+P.M48605	P/Framework/GaussianModels/StepRankIntegrals/GaussianGeometryReduction.lean	15	yes
 P.M48607	P/EffectiveFaltingsCosets/FiniteRankCosets/AddSubgroupOfSub.lean	2	
 P.M48609	P/NumberFieldHouses/EffectiveCurveHeights/NatAdd.lean	7	
 P.M48610	P/ResidueBoxFamilies/OrderReduction/ZModIdentity.lean	1	
@@ -17136,7 +17136,7 @@ P.M49170	P/EffectiveFaltingsCosets/GroupSchemeLogForms/MatrixIdentitySpan2.lean	
 P.M49176	P/ArithmeticMiyaokaYau/GaloisStablePoints/CardMap.lean	1	
 P.M49177	P/EffectiveFaltingsCosets/GeneratedCotangentCharts/InfinitePlaceLeSum.lean	2	
 P.M49180	P/EffectiveFaltingsCosets/IntegralSpecialisations/MvPolynomialEqAlgebraMap.lean	2	
-P.M49191	P/ResidueBoxFamilies/GaloisShiftParameters/NumberFieldLogHeightCondition.lean	1	
+P.M49191	P/ResidueBoxFamilies/GaloisShiftParameters/ShiftParameterBounds.lean	1	
 P.M49194	P/EllipticGaloisImages/TorsionQExpansions/MEqMul.lean	3	
 P.M49195	P/EffectiveAbelianVarieties/UniformTorsionBounds/AMemSubmodule.lean	1	
 P.M49199	P/FixedDegreeWittMethod/WittVectorFiltrations/MulIdentityHaMap.lean	1	
@@ -17193,7 +17193,7 @@ P.M49347	P/GaloisGaussianGeometry/GaloisExtensionGeometry/SingleIdentityEqCard.l
 P.M49350	P/ShafarevichVarieties/AlternantForms/MvPolynomialEqCoeff.lean	1	
 P.M49355	P/AbcPolynomialMethod/AllDegreesAbc/HsuppSupport.lean	3	
 P.M49364	P/PadicFrobeniusMethod/EffectiveSizeLevels/SubalgebraBound2.lean	1	
-P.M49365	P/TranscendenceValuations/ComputableDegreeBounds/CardEqGenus.lean	1	
+P.M49365	P/TranscendenceValuations/ComputableDegreeBounds/SubfieldAndEmbeddingCountBounds.lean	1	
 P.M49371	P/AbcPolynomialMethod/EtaleChartSizes/HgmemSym.lean	1	
 P.M49372	P/EffectiveFaltingsCosets/TorsionFrobeniusBounds/CardEqValue.lean	2	
 P.M49378	P/AbcPolynomialMethod/TowerConstants/UnfoldMonicCondition.lean	1	
@@ -17255,7 +17255,7 @@ P.M49523	P/EllipticGaloisImages/LatticeIsogenies/MulMemLattice.lean	3
 P.M49525	P/ShafarevichVarieties/HermiteMinkowskiFiniteness/SmoothSmoothBijContDiffOnData.lean	1	
 P.M49527	P/DiophantineApplications/PowerFreeValueDensities/HprodHprim.lean	1	
 P.M49532	P/EffectiveFaltingsCosets/TorsionFrobeniusBounds/Factorial.lean	2	
-P.M49539	P/BombieriLangHeights/HeightTransferSites/DerivIdealSheafIteratePowLe.lean	1	
+P.M49539	P/BombieriLangHeights/HeightTransferSites/SectionBoundsByRescaling.lean	1	
 P.M49540	P/ThetaIntegralModels/SiegelModularForms/DifferentiableOnEqMetric.lean	3	
 P.M49542	P/BombieriLangHeights/GeneralTypeModels/AevalDistinctMvPolynomial.lean	1	
 P.M49544	P/AbcPolynomialMethod/EffectiveRidoutTheorem/Poly.lean	3	
@@ -17581,7 +17581,7 @@ P.M50447	P/MixedShimuraVarieties/AlgebraicSpecialization/PowerSeries.lean	1
 P.M50448	P/NumberFieldAbc/RelativeForm/BelowFinitePlace.lean	1	
 P.M50454	P/MilnorWoodMethod/L2RiemannRoch/SaturationPointCount.lean	2	
 P.M50459	P/SpecialClosureComplexity/HilbertFunctionBounds/AevalTowerXAevalTowerC.lean	1	
-P.M50461	P/PureShimuraVarieties/ChebotarevInputs/KeepCondition.lean	1	
+P.M50461	P/PureShimuraVarieties/ChebotarevInputs/AnalyticInputs.lean	1	
 P.M50462	P/EffectiveVojtaInequality/DegreeOneCharPStep/DenNum.lean	5	
 P.M50463	P/GaussianGeometryMethod/TransferHypothesisProofs/HQPowLePowLeft.lean	4	
 P.M50468	P/PureShimuraVarieties/SymplecticEmbeddings/RulesMatrix.lean	1	
@@ -17652,7 +17652,7 @@ P.M50667	P/ArtinLFunctions/ExplicitFormula/IicExpEqExp.lean	1
 P.M50668	P/BombieriLangHeights/SearchProcedures/Transfer.lean	1	
 P.M50669	P/InvariantKernelsAndNorms/TraceFormEmbeddings/RangeIdentity.lean	1	
 P.M50670	P/PadicFrobeniusMethod/LocalFrobeniusData/MvPolynomialTopCondition5.lean	1	
-P.M50673	P/GaloisGaussianGeometry/BaseGeometryExistence/ComapEqBot9.lean	15	
+P.M50673	P/GaloisGaussianGeometry/BaseGeometryExistence/InfComapSmulOneBotEqBot.lean	15	
 P.M50676	P/DiophantineApplications/RationalDistanceSets/EncardCollinear.lean	2	
 P.M50677	P/MilnorWoodMethod/TowerVolumeBounds/MvPolynomialEvalCondition.lean	2	
 P.M50679	P/CanonicalClassInequality/LatticeChernInequality/ClosedBasisFun.lean	1	
@@ -17861,7 +17861,7 @@ P.M51266	P/MilnorWoodMethod/HolomorphicFormNorms/Filter.lean	1
 P.M51269	P/GaloisReductionEstimates/LocalResidueTowers/MvPolynomialEqAeval2.lean	1	
 P.M51270	P/TranscendenceValuations/ValuationHeightBounds/Princ.lean	2	
 P.M51275	P/PointedCurveHeights/ExplicitDiscriminantFamilies/PowLeProd.lean	1	
-P.M51276	P/DiophantineApplications/DirectionalValuations/FiniteTypeSubalgebra.lean	1	
+P.M51276	P/DiophantineApplications/DirectionalValuations/EqOfAddToLex.lean	1	
 P.M51278	P/SzpiroConjecture/ManinConstantBounds/PowLeLog.lean	1	
 P.M51281	P/InvariantKernelsAndNorms/FundamentalDomains/MaximalIdealIdentity.lean	1	
 P.M51282	P/EffectiveFaltingsCosets/GenericPointSpecialisation/CardSubmoduleCondition.lean	2	
@@ -18072,7 +18072,7 @@ P.M51831	P/GaloisResidueFamilies/AdmissibleParameters/MeasurableConditionLeOne.l
 P.M51836	P/LogMeasureWeights/ConePointApproximation/SubringBound.lean	2	
 P.M51838	P/EffectiveFaltingsCosets/EffectiveSpecialisation/InlInr.lean	2	
 P.M51844	P/AbcRelativeForms/GrowthFunctionSizes/HstepAeval.lean	5	
-P.M51845	P/TranscendenceValuations/ProjectiveEndomorphisms/ContainsSpecialLinear2.lean	2	
+P.M51845	P/TranscendenceValuations/ProjectiveEndomorphisms/IteratedSquare.lean	2	
 P.M51849	P/LogMeasureWeights/LatticeResidueCounting/SizeCarrier.lean	2	
 P.M51850	P/ResidueBoxFamilies/FamilyClosenessBounds/DistLeCard.lean	1	
 P.M51851	P/DiophantineApplications/BoundedHeightCurvePoints/SubNeZeroValuation.lean	1	
@@ -18135,7 +18135,7 @@ P.M52006	P/Framework/PrimePowerFiltrations/GoodRuleTowers/LogEqExp.lean	15	yes
 P.M52009	P/ShafarevichVarieties/GoodReductionOfForms/DescPairIdentityMap.lean	1	
 P.M52014	P/MilnorWoodMethod/FiberDiscriminants/IntegralEqTop.lean	1	
 P.M52016	P/ShafarevichVarieties/SmoothVarietyCounts/SmoothHypersurfacesBGt.lean	1	
-P.M52018	P/SiegelModularVarieties/UniformOptimalBounds/DetIdentityLeM.lean	2	
+P.M52018	P/SiegelModularVarieties/UniformOptimalBounds/LeastSpecialLieHullBound.lean	2	
 P.M52020	P/SiegelModularVarieties/EtaleCoordinates/IdealConditionHopen.lean	2	
 P.M52021	P/EffectiveFaltingsCosets/GenericPointSpecialisation/AevalNeConst.lean	2	
 P.M52027	P/EffectiveFaltingsCosets/SubvarietyHeightBounds/ExistsNumberFieldSubalgebra.lean	2	
@@ -18373,7 +18373,7 @@ P.M52667	P/PureShimuraBounds/AlgebraicPointConditions/UniformOptimalBounds.lean	
 P.M52671	P/AbcPolynomialMethod/VanishingRuleSystems/SubalgebraMvPolynomial.lean	14	
 P.M52677	P/ExplicitAbelianVarieties/ThetaFunctions/MatrixLinearIndependentConditionConst.lean	2	
 P.M52679	P/FaltingsHeightBounds/ThetaMapInjectivity/ToAlgebraAlgebraMap.lean	3	
-P.M52680	P/InvariantKernelsAndNorms/InvariantDistanceBounds/TrySizeBoundAt.lean	1	
+P.M52680	P/InvariantKernelsAndNorms/InvariantDistanceBounds/BoundedIntegralEigenspaceGenerators.lean	1	
 P.M52681	P/GaloisGeometryBaseChange/MatrixMoveHeightBounds/Derivation.lean	2	
 P.M52682	P/ExplicitAbelianVarieties/SearchProcedure/MvPowerSeriesIdentity.lean	2	
 P.M52687	P/CanonicalClassInequality/LatticeChernInequality/InterN.lean	1	
@@ -18493,7 +18493,7 @@ P.M53048	P/ArithmeticVariants/GrowthSteps/HcoordHspan.lean	3
 P.M53050	P/SzpiroConjecture/NewformLevels/CorollariesCondition3.lean	1	
 P.M53051	P/AbcPolynomialMethod/SubspaceAuxiliaryPolynomial/InrInl3.lean	2	
 P.M53053	P/ClassFieldTheory/ExplicitFormulaBounds/DiscrAbsDiscrGtTwo.lean	1	
-P.M53059	P/TranscendenceValuations/ProjectiveEndomorphisms/Small.lean	1	
+P.M53059	P/TranscendenceValuations/ProjectiveEndomorphisms/BoundedPolynomialClosure2.lean	1	
 P.M53060	P/AbcPolynomialMethod/NullSpaceVanishing/DepOut.lean	4	
 P.M53062	P/LocalDegreesAtPrimes/ImageDefectSums/SubBound2.lean	1	
 P.M53064	P/EllipticTranscendence/IsogenyEstimates/PowIdentity.lean	3	
@@ -18550,7 +18550,7 @@ P.M53202	P/AbcPolynomialMethod/IntegerPointAtomBounds/Subfield.lean	1
 P.M53203	P/AbcPolynomialMethod/EtaleChartSizes/IntermediateFieldInheritCramerData.lean	1	
 P.M53215	P/SiegelThetaBounds/ThetaCharacteristics/PowBoundOneBound.lean	2	
 P.M53216	P/SpecialClosureComplexity/AdicCongruenceSubgroups/FractionRingMvPolynomialCarrier.lean	1	
-P.M53218	P/DiophantineApplications/PolynomialValueRadicals/NumberFieldBoxConditionCondition.lean	1	
+P.M53218	P/DiophantineApplications/PolynomialValueRadicals/FourTermHeightAlternative.lean	1	
 P.M53220	P/CurvesOverFunctionFields/RiemannRoch/TranscendentalIsAlgClosed.lean	1	
 P.M53222	P/PointedCurveHeights/MarkedCurveCells/AlgebraMapInjective.lean	1	
 P.M53224	P/GaussianGeometryMethod/UltralimitSequences/EventuallyLeConstBound.lean	14	
@@ -18811,7 +18811,7 @@ P.M53904	P/AbcPolynomialMethod/AuxiliaryBinaryForms/Chart.lean	11
 P.M53906	P/AbcPolynomialMethod/WittTaylorShifts/UnivCoeffIdentity.lean	1	
 P.M53909	P/Framework/BinaryFormFiltrations/SaturatedFamilies/NatAbsLeStep.lean	15	yes
 P.M53915	P/CurvesOverFunctionFields/LieDerivativeTraces/CoeffEqOne.lean	1	
-P.M53917	P/PureShimuraVarieties/ChebotarevInputs/KeepCondition2.lean	1	
+P.M53917	P/PureShimuraVarieties/ChebotarevInputs/AnalyticInputs2.lean	1	
 P.M53921	P/NumberFieldAbc/FixedDegreeInequality/Submodule.lean	1	
 P.M53927	P/GaussianGeometryMethod/DependencyLiftSteps/DepMatrixDep.lean	4	
 P.M53931	P/NumberFieldHouses/RestrictionOfScalars/CardLeFinrank.lean	4	
@@ -18905,7 +18905,7 @@ P.M54183	P/InvariantKernelsAndNorms/RootOfUnityAverages/Submodule.lean	1
 P.M54188	P/SpecialClosureComplexity/HilbertFunctionBounds/SubmoduleConditionCondition.lean	1	
 P.M54190	P/DiophantineApplications/PowerFreeValueDensities/NatDegreeHTdef.lean	1	
 P.M54191	P/AbcPolynomialMethod/WeightedBinaryForms/InductionOnEmpty.lean	1	
-P.M54193	P/EffectiveVojtaInequality/DegreeOneCharPStep/DerivIdealSheafIteratePowLe.lean	11	
+P.M54193	P/EffectiveVojtaInequality/DegreeOneCharPStep/IterateAndPolynomialSizeBounds.lean	11	
 P.M54198	P/SiegelSubdomainBounds/SiegelReductionTheory/CoefficientNormHsDef.lean	2	
 P.M54200	P/BombieriLangHeights/DivisorialModels/UpdateIdentity.lean	4	
 P.M54203	P/ResidueBoxProfiles/ShiftedFamilyCores/CoreSys.lean	1	
@@ -19872,7 +19872,7 @@ P.M57083	P/Framework/PrimePowerFiltrations/StableGLAndDigitModels/SubmoduleSyste
 P.M57086	P/AbcPolynomialMethod/SubspaceTheoremEstimates/HaAffineHeight.lean	1	
 P.M57088	P/DiophantineApplications/CrossRatioHeights/UnfoldLiftCondition2.lean	1	
 P.M57092	P/NumberFieldAbc/HasseDerivatives/PolynomialLocalization.lean	1	
-P.M57097	P/DiophantineApplications/PadicValuationGraphs/SeventhPowerValuationData.lean	1	
+P.M57097	P/DiophantineApplications/PadicValuationGraphs/SeventhPowerSolution.lean	1	
 P.M57100	P/ShafarevichVarieties/HolomorphicMaps/Nonnegative.lean	1	
 P.M57101	P/SerreUniformityBounds/NonarchimedeanTorsion/CorollariesCondition2.lean	1	
 P.M57108	P/GaloisReductionEstimates/FiltrationReduction/DivisorsImageIdentity.lean	2	
@@ -20067,7 +20067,7 @@ P.M57667	P/DiophantineApplications/FunctionSizeBounds/InlMemRange.lean	3
 P.M57668	P/IntegralSubmoduleSystems/ScalarRestriction/ExistsSublatticeSub.lean	2	
 P.M57671	P/ShafarevichVarieties/ModuliHyperbolicity/NormInnerLeNormNormSubLeOfLe.lean	1	
 P.M57672	P/DiophantineApplications/SectorPacking/NcardCondition.lean	1	
-P.M57673	P/EffectiveAbelianVarieties/ThetaCharacteristics/ComputableFinFunctionFinEquiv.lean	1	
+P.M57673	P/EffectiveAbelianVarieties/ThetaCharacteristics/BaseDigit.lean	1	
 P.M57676	P/PrimeDigitModels/GoodRuleTowers/SpanGenerator2.lean	1	
 P.M57678	P/GaussianGeometryMethod/RandomIntegerVariables/AnalyticAtLoc.lean	13	
 P.M57681	P/DiophantineApplications/PowerFreeValueDensities/HasDegreeCoeffBound.lean	1	
@@ -20384,7 +20384,7 @@ P.M58553	P/LocalDegreesAtPrimes/PrimeWeightedDegrees/HpSumLeSum2.lean	1
 P.M58555	P/FrobeniusLocalAnalysis/MixedRadixResidues/MulLeTop2.lean	1	
 P.M58566	P/EllipticGaloisImages/TateParameters/Range.lean	3	
 P.M58567	P/AbcPolynomialMethod/FieldCountingCorollaries/Subfields3.lean	1	
-P.M58569	P/DiophantineApplications/PadicValuationGraphs/EighthPowerValuationData.lean	1	
+P.M58569	P/DiophantineApplications/PadicValuationGraphs/EighthPowerSolution.lean	1	
 P.M58570	P/PadicFrobeniusMethod/ChevalleyCartanDecomposition/TakeStd.lean	1	
 P.M58571	P/ExplicitAbcCorollaries/IntegerCorollaries/NthSquarefree.lean	1	
 P.M58573	P/Framework/GaussianModels/CentralLimitModels/MassRep.lean	15	yes
@@ -20503,7 +20503,7 @@ P.M58902	P/ArtinLFunctions/BrauerInduction/HaveISubgroup2.lean	1
 P.M58905	P/SpecialClosureComplexity/AdicRootDecompositions/SubtypeEqIdeal.lean	1	
 P.M58906	P/SerreUniformityBounds/PeriodLatticeEstimates/AdjoinRootMaximalIdeal.lean	2	
 P.M58916	P/AbcPolynomialMethod/GeneralPosition/HzeroDepDepHcont.lean	5	
-P.M58920	P/ArtinLFunctions/ArtinLSeriesFactorization/DedekindZetaEqIdeal.lean	2	
+P.M58920	P/ArtinLFunctions/ArtinLSeriesFactorization/DedekindZetaEqTsumAbsNormCpowNeg.lean	2	
 P.M58921	P/AbcPolynomialMethod/ExplicitBoundsAssembly/SizeValue.lean	1	
 P.M58923	P/GaloisPrimeEstimates/ArithmeticDegree/AllRegularizedZetaZeroFreeOfGaloisBounds.lean	2	
 P.M58924	P/EffectiveAbelianVarieties/TowerConstants/Factorial.lean	2	
@@ -20690,7 +20690,7 @@ P.M59409	P/GaloisReductionEstimates/FiltrationReduction/ToFLeSubmonoidEnd.lean	2
 P.M59412	P/GaloisGaussianGeometry/BaseGeometryExistence/FullCardIdentity.lean	1	
 P.M59413	P/VarietiesOverNumberFields/SpecialisationAtPlaces/EvalIff.lean	3	
 P.M59421	P/EllipticTranscendence/ModularGroupAction/Count.lean	2	
-P.M59422	P/PureShimuraVarieties/ChebotarevInputs/ToLexIdentity.lean	1	
+P.M59422	P/PureShimuraVarieties/ChebotarevInputs/ToExistentialExponent.lean	1	
 P.M59423	P/PureShimuraBounds/ZariskiClosureBounds/Hflat.lean	1	
 P.M59426	P/ArithmeticMiyaokaYau/SmoothCurveCharts/SigmaMkInjectiveAsIdeal.lean	1	
 P.M59428	P/GaloisPrimeEstimates/ExponentialGrids/HhOneSubInvLeLogOfPos.lean	2	
@@ -20842,7 +20842,7 @@ P.M59825	P/PointedCurveHeights/FunctionFieldModels/RegularConstants.lean	3
 P.M59828	P/ArithmeticDynamics/UniformPreperiodicity/ProjectiveLine.lean	1	
 P.M59830	P/WittLinearExtension/TeichmullerFibres/GamConeRev.lean	1	
 P.M59837	P/ResidueGeometry/ScaleRegimes/SubIffFamCondition2.lean	12	
-P.M59839	P/EffectiveHeightBounds/FormHeights/SkolemPeriodAlgebraMap.lean	1	
+P.M59839	P/EffectiveHeightBounds/FormHeights/SpecializedSkolemBound.lean	1	
 P.M59842	P/SzpiroConjecture/NewformLevels/DenomUniqueEq.lean	1	
 P.M59844	P/CurvesOverFunctionFields/AutomorphismAge/LamTopIdentity3.lean	1	
 P.M59845	P/MumfordTateHeights/ThetaFunctions/SubmoduleMatrix4.lean	2	
@@ -20852,7 +20852,7 @@ P.M59848	P/EllipticGaloisImages/LargeImageFrames/IsAlgebraicPeriodPair.lean	1
 P.M59850	P/PureShimuraBounds/ComplexityPropagation/BaseThreePos.lean	1	
 P.M59853	P/FaltingsHeightBounds/HeightBaseChange/SumFiberwiseUniv.lean	2	
 P.M59854	P/PureShimuraVarieties/SymplecticEmbeddings/MatrixDet.lean	1	
-P.M59858	P/GaussianGeometryEstimates/Ultralimits/ProjectiveVarietiesRealConditionData.lean	14	
+P.M59858	P/GaussianGeometryEstimates/Ultralimits/ShearWitness.lean	14	
 P.M59863	P/CurvesOverFunctionFields/NodalModelStabilization/InjectiveInj.lean	1	
 P.M59866	P/ResidueGeometry/WittVectorReduction/SumSingleMapFinsuppSum.lean	4	
 P.M59870	P/InvariantKernelsAndNorms/WeightFiltrations/CastRingHomIdentity.lean	1	
@@ -21011,7 +21011,7 @@ P.M60333	P/VarietiesOverNumberFields/LogWronskianCovers/Model.lean	13
 P.M60335	P/ThetaIntegralModels/JacobianMinorPatches/ArithmeticAbelianHeights.lean	2	
 P.M60338	P/SzpiroConjecture/MinimalDiscriminants/MaxLeMaxOfLeLeft.lean	7	
 P.M60342	P/GaussianGeometryEstimates/PrimeResidueTransfer/ArithmeticInlCondition4.lean	13	
-P.M60344	P/ClassFieldTheory/IdealLSeries/DifferentiableDedekindZetaCondition.lean	1	
+P.M60344	P/ClassFieldTheory/IdealLSeries/LSeriesDividesDedekindZeta.lean	1	
 P.M60352	P/ResidueBoxFamilies/OrderReduction/ExistsNeZeroLog.lean	1	
 P.M60355	P/VarietiesOverNumberFields/KaehlerDifferentials/ExteriorPowerAlternatingMapLinear.lean	6	
 P.M60356	P/ResidueGeometry/ModuleRealizations/ArithmeticAllDegreesFormCondition5.lean	1	
@@ -21284,7 +21284,7 @@ P.M61146	P/DiophantineApplications/CrossRatioHeights/NumberFieldLiftConditionCon
 P.M61148	P/TranscendenceValuations/TaylorEmbeddings/EmbDomainBox.lean	2	
 P.M61149	P/ResidueBoxFamilies/OrderReduction/SqrtBound2.lean	1	
 P.M61159	P/ClassFieldTheory/IdealLSeries/FinrankBound.lean	2	
-P.M61164	P/InvariantKernelsAndNorms/SymplecticHeckeMatrices/PostCarrier.lean	1	
+P.M61164	P/InvariantKernelsAndNorms/SymplecticHeckeMatrices/BoundedBlockIntertwiner.lean	1	
 P.M61165	P/DiophantineApplications/SuperellipticHeights/LogCastRingHom.lean	1	
 P.M61166	P/AbcPolynomialMethod/AbcOverRationals/HradNotLt.lean	9	
 P.M61171	P/EllipticTranscendence/PfaffianZeroCounting/Matrix.lean	2	
@@ -21604,7 +21604,7 @@ P.M62055	P/EntropyEstimates/ScaleWindowEstimates/Split.lean	1
 P.M62057	P/EllipticGaloisImages/AuxiliaryFunctionBounds/LogLeCircleAverage2.lean	3	
 P.M62061	P/EffectiveAbelianVarieties/ThetaCharacteristics/SumEqSubmodule.lean	1	
 P.M62066	P/ResidueBoxFamilies/FamilyOperations/BoxMatrixEq.lean	1	
-P.M62067	P/Framework/GaussianModelRealization/PlanarTensorFamilies/ExEvalEqZeroPi.lean	15	yes
+P.M62067	P/Framework/GaussianModelRealization/PlanarTensorFamilies/ExNormalizedDiagPairingPi.lean	15	yes
 P.M62070	P/FixedDegreeWittMethod/WittCoordinateIdeals/HTsubCUniformPoints.lean	1	
 P.M62071	P/MixedShimuraVarieties/JacobiForms/SubringFderivGtMap.lean	1	
 P.M62072	P/ArithmeticMiyaokaYau/ResidueFieldModels/NonunitsGalRestrict.lean	1	
@@ -21742,7 +21742,7 @@ P.M62478	P/EffectiveVojtaInequality/RestrictionOfScalars/BlockSize2.lean	12
 P.M62479	P/Framework/BinaryFormFiltrations/LocalConditionsAtPoints/Point.lean	15	yes
 P.M62488	P/EffectiveAbelianVarieties/QExpansionSystems/DominatesInr.lean	2	
 P.M62493	P/SpecialClosureComplexity/Eigenspaces/AdjoinLeSubmodule.lean	1	
-P.M62496	P/AbcPolynomialMethod/WittGroupRepresentations/AffineHeight.lean	14	
+P.M62496	P/AbcPolynomialMethod/WittGroupRepresentations/WittMonomialWeightsAndLifts.lean	14	
 P.M62501	P/CanonicalClassInequality/LatticeChernInequality/HasLeadingCoordDivisor.lean	1	
 P.M62502	P/BinaryFormInterpolation/BinaryFormHeights/EvalNeZero.lean	1	
 P.M62503	P/PointedCurveHeights/FamilyHeightBounds/InjectivePointHcardModule.lean	1	
@@ -22443,7 +22443,7 @@ P.M64505	P/LocalDegreesAtPrimes/PadicLogBounds/LowGam.lean	2
 P.M64508	P/SpecialClosureComplexity/AdicGaloisRepresentations/DetBound.lean	1	
 P.M64515	P/ShafarevichVarieties/ComputableSearch/MorPderiv.lean	1	
 P.M64522	P/PureShimuraBounds/ZariskiClosureBounds/EvalMapAlgebraMap.lean	1	
-P.M64527	P/Framework/TensorValuations/LabelSpaceGeometry/ComapIdentity40.lean	15	yes
+P.M64527	P/Framework/TensorValuations/LabelSpaceGeometry/ExistsExtensionDistLeAddLeWeightedSum.lean	15	yes
 P.M64528	P/AbcPolynomialMethod/EffectiveRidoutTheorem/FinsuppSingle.lean	1	
 P.M64530	P/GaloisPrimeEstimates/BumpProfiles/NonemptyOfIsPushforward.lean	2	
 P.M64539	P/DiophantineApplications/SphereLatticePoints/Cases.lean	1	
@@ -22763,7 +22763,7 @@ P.M65479	P/PureShimuraBounds/PolydiscPointCounting/Over.lean	2
 P.M65480	P/PureShimuraBounds/AlgebraicPointConditions/CutClosed.lean	1	
 P.M65481	P/ResidueBoxProfiles/RampProfileBounds/UnivGtIdealInclusion.lean	1	
 P.M65484	P/BombieriLangHeights/ExplicitHeights/PairAlgebraicIndependentCondition.lean	5	
-P.M65485	P/ShafarevichVarieties/HarmonicForms/CompletionCompletion4.lean	1	
+P.M65485	P/ShafarevichVarieties/HarmonicForms/NormCompletionApplyLe.lean	1	
 P.M65487	P/PointedCurveHeights/FunctionFieldModels/RegularCondition4.lean	1	
 P.M65488	P/ResidueGeometry/UnipotentAveraging/Iterate.lean	15	
 P.M65490	P/SmallPlaneModels/SectionLatticeNorms/RangeLagrangeLePow.lean	2	
@@ -22880,7 +22880,7 @@ P.M65877	P/SerreUniformityBounds/NonarchimedeanTorsion/HcoefCard.lean	1
 P.M65878	P/ArithmeticVariants/ExplicitTowerBounds/HcalcTopNonneg.lean	3	
 P.M65882	P/FixedDegreeWittMethod/CharacteristicPElimination/PowZeroPowOne.lean	1	
 P.M65883	P/MilnorWoodMethod/GoodReductionHeights/ArithmeticCone.lean	2	
-P.M65889	P/Framework/ArakelovDegreeBounds/MapDegreeDefects/EvalDistinctElim.lean	15	yes
+P.M65889	P/Framework/ArakelovDegreeBounds/MapDegreeDefects/StepGeneratedClosure.lean	15	yes
 P.M65890	P/EffectiveAbelianVarieties/ThetaValueIntegrality/QuotientAddGroupSym.lean	2	
 P.M65892	P/NumberFieldHouses/GaussianGeometryEstimates/HUInsert.lean	4	
 P.M65894	P/InvariantKernelsAndNorms/RootOfUnityAverages/WEqCast.lean	1	
@@ -23122,7 +23122,7 @@ P.M66627	P/Framework/ArakelovDegreeBounds/MapDegreeDefects/LogSum.lean	15	yes
 P.M66628	P/NumberFieldAbc/FixedDegreeInequality/InfiniteNorm.lean	1	
 P.M66629	P/ShafarevichVarieties/SmallHeightTwists/Lift.lean	1	
 P.M66634	P/ExplicitAbcCorollaries/SquarefreeValueDensities/CoeffEqCOfNatDegreeEqZero.lean	1	
-P.M66637	P/PureShimuraVarieties/AdicGaloisImages/ArithmeticActionToGrpCondition.lean	1	
+P.M66637	P/PureShimuraVarieties/AdicGaloisImages/AdicInvariantsAndSemisimplicity.lean	1	
 P.M66640	P/ArithmeticHyperbolicity/ModelsAndBlowups/MvPolynomial3.lean	3	
 P.M66641	P/PureShimuraBounds/PolydiscPointCounting/AckMembershipForAllData.lean	1	
 P.M66642	P/EllipticTranscendence/IsogenyEstimates/NumberFieldWeierstrassCurveCondition.lean	3	
@@ -23139,7 +23139,7 @@ P.M66671	P/ArithmeticHyperbolicity/BirationalValuations/Point.lean	3
 P.M66674	P/FaltingsHeightBounds/ThetaAffineCharts/ArithmeticAbelianHeightsCondition3.lean	2	
 P.M66675	P/NumberFieldHouses/IntegralPointsAllDegrees/Factorial.lean	1	
 P.M66676	P/EffectiveAbelianVarieties/EtaleCoordinates/ExistsSpecIdentityProper.lean	1	
-P.M66684	P/Framework/ArakelovDegreeBounds/FiltrationHeights/PowLeAdd.lean	15	yes
+P.M66684	P/Framework/ArakelovDegreeBounds/FiltrationHeights/GraphMatrix.lean	15	yes
 P.M66687	P/EffectiveAbelianVarieties/CanonicalHeightBasics/ArithmeticAbelianHeightsDualData.lean	1	
 P.M66688	P/TranscendenceValuations/CurveOrbitPoints/CardBound.lean	1	
 P.M66689	P/EllipticGaloisImages/QExpansionPrinciple/CardEqNullCondition.lean	3	
@@ -23234,7 +23234,7 @@ P.M66928	P/SzpiroConjecture/LSeriesBounds/SizeRoot.lean	1
 P.M66930	P/ArithmeticVariants/ExplicitTowerBounds/FinrankLinearMap.lean	3	
 P.M66931	P/BombieriLangHeights/DivisorialModels/LiftSchemeSettingCondition.lean	4	
 P.M66939	P/LogMeasureWeights/WeightFamilyBounds/CutOutInWeightGtSubmodule.lean	2	
-P.M66940	P/PointedCurveHeights/DiscFormComparison/AvoidsCenters2.lean	1	
+P.M66940	P/PointedCurveHeights/DiscFormComparison/PolarFormBoundSteps.lean	1	
 P.M66946	P/EffectiveHeightBounds/FormHeights/ConsRoundSucc.lean	1	
 P.M66949	P/CanonicalClassInequality/NodeLengthInequality/FiniteDimensionalHspan.lean	1	
 P.M66952	P/ShafarevichVarieties/HermiteMinkowskiFiniteness/AckMembershipStarIdentityMap.lean	1	
@@ -23565,7 +23565,7 @@ P.M67817	P/EffectiveFunctionFields/EffectiveCommutativeAlgebra/Bound.lean	2
 P.M67818	P/PadicFrobeniusMethod/WeightSupportedMatrices/IsNilpotentExpEqSum.lean	1	
 P.M67824	P/AbcPolynomialMethod/AllDegreesAbc/ValuationIdentity.lean	3	
 P.M67825	P/EffectiveFunctionFields/PlaceDeterminants/PadicNormDen.lean	7	
-P.M67830	P/PureShimuraBounds/ModelsAndOptimalHeights/SubgroupIffMatrix.lean	1	
+P.M67830	P/PureShimuraBounds/ModelsAndOptimalHeights/OptimalBoundsAndSpecialEquations.lean	1	
 P.M67832	P/Framework/PointHyperplaneModels/ProjectiveLineConfigurations/OneCoordSub.lean	15	yes
 P.M67834	P/GaloisResidueFamilies/DepthFamilyDistances/PowGtDist.lean	1	
 P.M67836	P/ArithmeticMiyaokaYau/WronskianConditions/LocSkel2.lean	1	
@@ -23577,7 +23577,7 @@ P.M67846	P/FrobeniusLocalAnalysis/WeightedFiltrationPairings/Order.lean	1
 P.M67847	P/AbcPolynomialMethod/AbcOverRationals/HomOfLE.lean	9	
 P.M67848	P/CurvesOverFunctionFields/GaussValuations/ResHuHcard.lean	1	
 P.M67849	P/MilnorWoodMethod/GoodReductionHeights/UnivImage.lean	2	
-P.M67850	P/DiophantineApplications/PadicValuationGraphs/Complex.lean	2	
+P.M67850	P/DiophantineApplications/PadicValuationGraphs/IsApproximateDerivation.lean	2	
 P.M67852	P/ArithmeticMiyaokaYau/FrameNormalForms/PullAlgGt.lean	1	
 P.M67855	P/Framework/PrimePowerFiltrations/StableGLAndDigitModels/NamedOther.lean	15	yes
 P.M67856	P/Framework/DyadicCycleBound/EqualityGadgets/EquivGt.lean	15	yes
@@ -23637,7 +23637,7 @@ P.M67993	P/PureShimuraVarieties/HermitianSymmetricDomains/IffOfSubMem.lean	2
 P.M67999	P/AbcPolynomialMethod/EffectiveAlgebraBounds/AevalElim.lean	1	
 P.M68002	P/MilnorWoodMethod/BranchedCoverFunctions/RLeMatrixIdentity.lean	2	
 P.M68006	P/GaloisPrimeEstimates/WitnessUpdates/LoUpdate.lean	2	
-P.M68011	P/Framework/SubmoduleSystems/MeasuredSystems/WittVector.lean	15	yes
+P.M68011	P/Framework/SubmoduleSystems/MeasuredSystems/EnnrealUltralimit.lean	15	yes
 P.M68012	P/SiegelThetaBounds/ThetaCharacteristics/AlgAnalyticAt.lean	2	
 P.M68013	P/CurvesOverFunctionFields/NodalModelStabilization/GroundCondition3.lean	1	
 P.M68014	P/CurvesOverFunctionFields/AdelicNormedSpaces/Frame.lean	1	
@@ -24024,7 +24024,7 @@ P.M69055	P/ResidueConePoints/ProjectiveLinePoints/DivisorsImageBound.lean	2
 P.M69058	P/GaloisPrimeEstimates/ChebyshevLaplaceTransforms/RiemannZetaNeZero2.lean	2	
 P.M69060	P/PureShimuraVarieties/LieLattices/LieIMulI.lean	1	
 P.M69065	P/ThetaIntegralModels/ThetaFunctionCharts/DerivationFractionRing.lean	4	
-P.M69071	P/NumberFieldHouses/PlaneModels/AbcStatementBound.lean	3	
+P.M69071	P/NumberFieldHouses/PlaneModels/PlaneCurveCoordinateHeightBounds.lean	3	
 P.M69072	P/ResidueBoxProfiles/RampProfileBounds/CoreMembership.lean	1	
 P.M69077	P/DiophantineApplications/RationalDistanceSets/HsmoothHdisc.lean	2	
 P.M69078	P/NumberFieldHouses/IntegralPointsAllDegrees/SupportHouse.lean	7	
@@ -24270,7 +24270,7 @@ P.M69743	P/GaloisPrimeEstimates/ResidueCoordinates/SpanUnivBound.lean	2
 P.M69745	P/BombieriLangHeights/IdealSheafHeights/DualPole2.lean	2	
 P.M69746	P/AbcPolynomialMethod/ExplicitRoth/MvPolynomial2.lean	1	
 P.M69752	P/ShafarevichVarieties/DerivationsAtValuations/IsIntegrallyClosedOfSmooth.lean	1	
-P.M69753	P/Framework/DyadicCycleBound/EqualityGadgets/DerivIdealSheafIteratePowLe.lean	15	yes
+P.M69753	P/Framework/DyadicCycleBound/EqualityGadgets/IteratedLevelReduction.lean	15	yes
 P.M69756	P/PureShimuraBounds/AlgebraicPointConditions/EvalEqZero.lean	1	
 P.M69768	P/ResidueConePoints/ProfileSpans/IsUniformLocalMapSurjective.lean	1	
 P.M69771	P/PadicFrobeniusMethod/EffectiveInputBounds/NatIdealIdentity2.lean	1	
@@ -24436,7 +24436,7 @@ P.M70215	P/AbcPolynomialMethod/MultiPrimeLifting/ExplicitBoundsCondition3.lean	1
 P.M70216	P/SzpiroConjecture/CanonicalHeightBounds/Corollaries3.lean	1	
 P.M70218	P/EffectiveVojtaInequality/DegreeOneCharPStep/WittVector.lean	12	
 P.M70224	P/EffectiveVojtaInequality/FunctionFieldDerivations/DualLoc.lean	12	
-P.M70239	P/GaloisGeometryBaseChange/RestrictionOfScalars/ColumnImageLeAdd.lean	2	
+P.M70239	P/GaloisGeometryBaseChange/RestrictionOfScalars/ColumnImageLe.lean	2	
 P.M70241	P/PureShimuraVarieties/AdelicGaloisAction/ExtIffMulVecCancelLeft.lean	1	
 P.M70242	P/EntropyEstimates/ScaleWindowEstimates/UnivLeExp.lean	1	
 P.M70243	P/ThetaNullHeights/SizedThetaPresentations/EvenCarrierEvenCondition.lean	2	
@@ -24504,7 +24504,7 @@ P.M70436	P/Framework/SubmoduleSystems/CAT0Geometry/RadialMetricAction.lean	15	ye
 P.M70438	P/GaloisPrimeEstimates/TowerConstants/TowerConstantsEqLog.lean	2	
 P.M70440	P/CurvesOverFunctionFields/NodalModelStabilization/GroundCondition4.lean	1	
 P.M70441	P/ShafarevichVarieties/RegularPluriforms/ProjectiveVarietiesMap2.lean	1	
-P.M70442	P/SpecialClosureComplexity/AdicCongruenceSubgroups/DerivIdealSheafIteratePowLe.lean	1	
+P.M70442	P/SpecialClosureComplexity/AdicCongruenceSubgroups/PowLePowMulOfLe.lean	1	
 P.M70444	P/NumberFieldHouses/HouseAndTraceBounds/FinrankFinrankPos2.lean	4	
 P.M70446	P/Framework/PrimePowerFiltrations/StableGLAndDigitModels/ExpAddCircle.lean	15	yes
 P.M70452	P/CurvesOverFunctionFields/LieDerivativeTraces/HliftMulIdentity.lean	1	
@@ -24544,7 +24544,7 @@ P.M70537	P/ArithmeticMiyaokaYau/SlopeInequalities/CoreCondition3.lean	1
 P.M70540	P/TranscendenceValuations/DerivativeValuationBounds/AevalEqPolynomial.lean	2	
 P.M70542	P/PadicFrobeniusMethod/ChevalleyCartanDecomposition/InjEqOfEvalEqZeroOfNotIsUnitSub.lean	1	
 P.M70543	P/EffectiveAbelianVarieties/QExpansionSystems/DomainGtForm2.lean	2	
-P.M70545	P/Framework/GaussianModelRealization/PartitionPaths/UniformDyadicSamples.lean	15	yes
+P.M70545	P/Framework/GaussianModelRealization/PartitionPaths/SymbolAssignment.lean	15	yes
 P.M70547	P/EllipticGaloisImages/FrameGaloisAction/TwoZModEq.lean	1	
 P.M70548	P/AbcPolynomialMethod/AbcNullCertificates/ConstantZero.lean	12	
 P.M70549	P/EffectiveLogDerivatives/TangentVectorBounds/GenIntermediateField.lean	6	
@@ -24607,7 +24607,7 @@ P.M70699	P/SmallPlaneModels/ReducedLatticeBases/HbHlift.lean	2
 P.M70704	P/IntegralShimuraModels/EtaleCompletions/CenterInvariant.lean	1	
 P.M70707	P/TranscendenceValuations/MordellLangCurves/TwoLePrime.lean	2	
 P.M70710	P/TranscendenceValuations/BoundedComplexityLifts/AevalRenameCardEqFintypeCard.lean	1	
-P.M70712	P/ExplicitAbcCorollaries/SquarefreeValueDensities/HbAbcStatement.lean	1	
+P.M70712	P/ExplicitAbcCorollaries/SquarefreeValueDensities/HeightOfReducedFraction.lean	1	
 P.M70714	P/SerreUniformityBounds/NonarchimedeanTorsion/FractionRingSubring.lean	1	
 P.M70719	P/DiophantineApplications/TwoAdicOcticApproximation/HaveIComapIdentity2.lean	1	
 P.M70722	P/BoxTileEstimates/RationalApproximation/DistGt.lean	1	
@@ -24758,7 +24758,7 @@ P.M71110	P/NumberFieldHouses/HouseAndTraceBounds/FinrankFinrankPos3.lean	4
 P.M71112	P/AbcPolynomialMethod/SubspaceTheoremEstimates/FinrankPosMax.lean	1	
 P.M71115	P/NumberFieldHouses/RestrictionOfScalars/MapSupOrderIso.lean	4	
 P.M71116	P/AbcPolynomialMethod/WittExtensionAxioms/OfFnTorUnits.lean	15	
-P.M71121	P/Framework/PointHyperplaneModels/ProjectiveLineConfigurations/LogHeightLeFinrank.lean	15	yes
+P.M71121	P/Framework/PointHyperplaneModels/ProjectiveLineConfigurations/EventuallyRankELe.lean	15	yes
 P.M71124	P/Framework/DyadicCycleBound/ParameterChoices/LeMulOfPosLeft.lean	15	yes
 P.M71127	P/DiophantineApplications/PowerFreeValueDensities/HsizeHprim2.lean	1	
 P.M71128	P/ArithmeticMiyaokaYau/FunctionDegrees/RankLeAdjoin.lean	1	
@@ -24785,7 +24785,7 @@ P.M71192	P/ArithmeticMiyaokaYau/SlopeInequalities/ValCondition5.lean	1
 P.M71193	P/EffectiveFaltingsCosets/GroupSchemeLogForms/CorollariesLogCotangent.lean	2	
 P.M71195	P/EllipticTranscendence/PeriodLattices/IdealConditionHyNPos.lean	2	
 P.M71200	P/SiegelModularVarieties/TangentSpaceHeights/Mono.lean	1	
-P.M71202	P/DiophantineApplications/OrbitPrimitiveDivisors/FinCasesAbcStatement.lean	1	
+P.M71202	P/DiophantineApplications/OrbitPrimitiveDivisors/ProjectiveHeightOfQuotient.lean	1	
 P.M71203	P/CurvesOverFunctionFields/RiemannRoch/AlgebraMapIsField.lean	1	
 P.M71204	P/EffectiveVojtaInequality/EffectiveDependence/SupportCoeff.lean	4	
 P.M71205	P/NumberFieldHouses/RestrictionOfScalars/UpperLower.lean	4	
@@ -24961,7 +24961,7 @@ P.M71725	P/PureShimuraBounds/CanonicalModels/DotProductBilinSubgroupOf.lean	1
 P.M71731	P/PureShimuraVarieties/AdelicGaloisAction/VecMulVecPadicInt.lean	1	
 P.M71733	P/MilnorWoodMethod/BranchedCoverFunctions/MeromorphicAt.lean	2	
 P.M71736	P/ResidueConePoints/ProfileSpans/MulEqDiagonal.lean	1	
-P.M71738	P/SerreUniformityBounds/WeilRepresentationForms/ZModStar.lean	1	
+P.M71738	P/SerreUniformityBounds/WeilRepresentationForms/ThetaSeriesActionBounds.lean	1	
 P.M71742	P/GaloisReductionEstimates/LiftingModels/FinrankIdentityEqZero.lean	1	
 P.M71743	P/ArtinLFunctions/GaloisRepresentations/ProdInvariants.lean	1	
 P.M71744	P/NumberFieldAbc/NumberFieldGaussianGeometry/SubFromBlocks.lean	1	
@@ -25366,7 +25366,7 @@ P.M72822	P/MilnorWoodMethod/BoundedCocycles/IsOpenHasSum.lean	2
 P.M72826	P/TranscendenceValuations/AlgebraicIndependenceCount/DegreeOfProdPowMemGraded.lean	1	
 P.M72827	P/FaltingsHeightBounds/ThetaAffineCharts/ChartDomain.lean	2	
 P.M72830	P/TranscendenceValuations/AckermannDegreeBounds/DomDeg.lean	1	
-P.M72833	P/SerreUniformityBounds/ThetaSeriesBounds/DualNumber.lean	1	
+P.M72833	P/SerreUniformityBounds/ThetaSeriesBounds/ThetaPairingAndNormBounds.lean	1	
 P.M72834	P/SerreUniformityBounds/IsogenySeriesCoefficients/HNsubHHmono.lean	1	
 P.M72836	P/DiophantineApplications/BoundedHeightCurvePoints/MvPolynomialTotalDegreeFinsetSum.lean	1	
 P.M72837	P/PointedCurveHeights/RootDifferenceHeights/AlgebraMapUnder.lean	4	
@@ -25461,7 +25461,7 @@ P.M73078	P/AbcPolynomialMethod/IntegerPointAtomBounds/Subfield2.lean	1
 P.M73080	P/GaloisReductionEstimates/RationalPointHeights/UnionEqNumberField.lean	2	
 P.M73081	P/FrobeniusLocalAnalysis/WeightedFiltrationPairings/MatrixBound4.lean	1	
 P.M73083	P/PointedCurveHeights/MarkedCurveCells/CoeffConditionEqValue.lean	1	
-P.M73084	P/SmallPlaneModels/PlaneModelReduction/AbcStatementBound.lean	1	
+P.M73084	P/SmallPlaneModels/PlaneModelReduction/PlaneCurveCoordinateHeightBounds.lean	1	
 P.M73086	P/AbcPolynomialMethod/NumberFieldAbcTriples/ArithmeticLeFinrank.lean	1	
 P.M73088	P/ShafarevichVarieties/ModuliHyperbolicity/SmoothHypersurfaces2.lean	1	
 P.M73091	P/AbcPolynomialMethod/TangentProximityBounds/ArithmeticCondition.lean	1	
@@ -25606,7 +25606,7 @@ P.M73519	P/Framework/FlatPrimeFunctionals/PadicTensorValuations/DetGtFromBlocks.
 P.M73521	P/ShafarevichVarieties/RegularPluriforms/EqOnAdjoinOff.lean	1	
 P.M73526	P/GaloisPrimeEstimates/PrimeFamilies/SqSqrt.lean	1	
 P.M73529	P/GaloisReductionEstimates/LiftingModels/MulBound.lean	2	
-P.M73530	P/SerreUniformityBounds/WeilRepresentationForms/HzeroLog.lean	1	
+P.M73530	P/SerreUniformityBounds/WeilRepresentationForms/SumActionThetaSeriesNeZero.lean	1	
 P.M73533	P/EffectiveVojtaInequality/IteratedDerivatives/Lift.lean	3	
 P.M73535	P/MilnorWoodMethod/GenericSimpleBranching/ResultantMvPolynomial.lean	1	
 P.M73537	P/WittLinearExtension/DenseCores/SpanRangeSubgroupZMod.lean	1	
@@ -25734,7 +25734,7 @@ P.M73849	P/PureShimuraVarieties/RootsAndWeights/StarOneStar.lean	1
 P.M73855	P/EffectiveAbelianVarieties/AlgebraicNumberEmbeddings/ProdIdentity.lean	2	
 P.M73860	P/EffectiveVojtaInequality/SizedFunctionFields/LiftCondition6.lean	8	
 P.M73863	P/SiegelModularVarieties/ThetaValueFields/Monotone.lean	2	
-P.M73864	P/EllipticGaloisImages/WithoutComplexMultiplication/Coord.lean	1	
+P.M73864	P/EllipticGaloisImages/WithoutComplexMultiplication/ConjugateFrameConclusion.lean	1	
 P.M73865	P/AbcRelativeForms/TowerExponentBounds/PowerSeriesDualNumber.lean	5	
 P.M73874	P/BombieriLangHeights/IdealSheafHeights/HOGermToFunctionField.lean	4	
 P.M73876	P/ArithmeticHyperbolicity/FrameWeightBounds/Finrank.lean	2	
@@ -26195,7 +26195,7 @@ P.M75150	P/SiegelModularVarieties/NoetherianClosedSets/OrderReductionHypotheses.
 P.M75157	P/MixedShimuraVarieties/CutOutByForms/AckAlg.lean	1	
 P.M75159	P/NumberFieldHouses/SlopeTwoReduction/BirationalData2.lean	1	
 P.M75164	P/PureShimuraVarieties/LieLattices/UY.lean	2	
-P.M75166	P/TranscendenceValuations/ProjectiveEndomorphisms/ContainsSpecialLinear.lean	2	
+P.M75166	P/TranscendenceValuations/ProjectiveEndomorphisms/TowerLevelBounds.lean	2	
 P.M75167	P/ArithmeticMiyaokaYau/NodalCharts/Done.lean	1	
 P.M75168	P/MilnorWoodMethod/LaurentPlaneModels/RankEqCardinal.lean	1	
 P.M75169	P/ArithmeticVariants/GrowthSteps/Subst.lean	5	
@@ -26521,7 +26521,7 @@ P.M76082	P/DiophantineApplications/SectorPacking/Subst.lean	1
 P.M76083	P/AbcPolynomialMethod/GradedOperatorSlices/DepMvPolynomial.lean	10	
 P.M76085	P/SmallPlaneModels/AdmissibleFamilies/HeightOneSpectrumMonicPolynomialData.lean	2	
 P.M76086	P/ExplicitAbcCorollaries/PowerFreeValueCounts/PolynomialMvPolynomial.lean	1	
-P.M76089	P/Framework/DyadicCycleBound/EqualityGadgets/MaskRightNeZeroOfMul.lean	15	yes
+P.M76089	P/Framework/DyadicCycleBound/EqualityGadgets/IsMaskedCompression.lean	15	yes
 P.M76091	P/EffectiveFaltingsCosets/RegularPowerSeries/PointSubmoduleEqSum.lean	2	
 P.M76093	P/EffectiveFunctionFields/BirationalPresentations/LiftCondition4.lean	2	
 P.M76094	P/Framework/DyadicCycleBound/SparseCompaction/SumFinEqSumRangeExtendInjective.lean	15	yes
@@ -26541,7 +26541,7 @@ P.M76119	P/NumberFieldHouses/HouseAndTraceBounds/ArithmeticAllDegreesForm11.lean
 P.M76120	P/PureShimuraVarieties/SiegelSets/ProdSingletonOneLeDiv.lean	1	
 P.M76122	P/EffectiveAbelianVarieties/UniformTorsionBounds/PNeNatDegree.lean	1	
 P.M76126	P/EffectiveAbelianVarieties/ComputableAlgebraicNumbers/SatOfEq.lean	1	
-P.M76127	P/EffectiveAbelianVarieties/TraceHeightBounds/MonotoneFactorial.lean	1	
+P.M76127	P/EffectiveAbelianVarieties/TraceHeightBounds/IsGrowthFunction.lean	1	
 P.M76138	P/FaltingsHeightBounds/HeightBaseChange/ArithmeticAbelianHeightsCondition2.lean	4	
 P.M76140	P/CurvesOverFunctionFields/AdelicNormedSpaces/EvalIdentityTwo.lean	1	
 P.M76143	P/FaltingsHeightBounds/ThetaCongruenceSubgroups/Matrix2.lean	3	
@@ -26586,7 +26586,7 @@ P.M76258	P/ExplicitAbcCorollaries/IntegerCorollaries/OneLePowMulLeMul.lean	1
 P.M76260	P/SmallPlaneModels/ReducedLatticeBases/BiUnionRepr.lean	2	
 P.M76261	P/PadicFrobeniusMethod/FrobeniusEigenvalues/TendstoGtCoeff.lean	1	
 P.M76262	P/FixedDegreeWittMethod/CharacteristicPElimination/RenameElimInr.lean	12	
-P.M76263	P/ClassFieldTheory/IdealLSeries/DedekindZetaEqLog.lean	2	
+P.M76263	P/ClassFieldTheory/IdealLSeries/LogDedekindZetaLePrimeIdealZetaSum.lean	2	
 P.M76267	P/MixedShimuraVarieties/ThetaFormComparison/SSupInsert.lean	1	
 P.M76269	P/EffectiveVojtaInequality/FunctionFieldDerivations/UnfoldHunitFiniteGenerator.lean	5	
 P.M76271	P/Framework/BinaryFormFiltrations/SaturatedFamilies/MonoMonotoneTopValEqData.lean	15	yes
@@ -26639,7 +26639,7 @@ P.M76410	P/ArithmeticHyperbolicity/GeneralTypeModels/MvPolynomialTotalDegree.lea
 P.M76412	P/SmallPlaneModels/PlaneModelReduction/JLeCard.lean	1	
 P.M76413	P/Framework/BinaryFormFiltrations/LocalConditionsAtPoints/OnePointSumComp.lean	15	yes
 P.M76414	P/BoxTileEstimates/TiledBoxFamilies/NcardCard.lean	1	
-P.M76417	P/PointedCurveHeights/CurvesAndFunctionFields/DerivIdealSheafIteratePowLe.lean	3	
+P.M76417	P/PointedCurveHeights/CurvesAndFunctionFields/LocalizationAwayAndOpenImmersions.lean	3	
 P.M76418	P/ResidueBoxFamilies/RampProfiles/MatrixLog.lean	1	
 P.M76420	P/SiegelSubdomainBounds/SymplecticEmbeddingZilberPink/OneFinThreeSumUnivThree.lean	1	
 P.M76421	P/TranscendenceValuations/SmoothHypersurfaceCharts/TransitionMap2.lean	1	
@@ -26657,7 +26657,7 @@ P.M76445	P/ShafarevichVarieties/EffectiveVarietyCounts/MkEqNatIffIsPrime.lean	1
 P.M76457	P/PadicFrobeniusMethod/SenTheory/Ext.lean	1	
 P.M76459	P/SpecialClosureComplexity/AlgebraicDependenceBounds/GeneralPosition.lean	1	
 P.M76460	P/CanonicalClassInequality/NodeLengthInequality/ArithmeticFixedDegreeCondition.lean	1	
-P.M76466	P/PureShimuraVarieties/ProjectiveEmbeddings/CardEqGenus.lean	1	
+P.M76466	P/PureShimuraVarieties/ProjectiveEmbeddings/MaximalSpecialBoundsOfUniformOptimalBounds.lean	1	
 P.M76469	P/SiegelThetaBounds/WronskianDivisibility/SMemEval.lean	1	
 P.M76473	P/PointedCurveHeights/ExpansionRingsOfCurves/ArithmeticSmoothCurveCondition.lean	1	
 P.M76474	P/ArithmeticHyperbolicity/BirationalValuations/MonicCondition.lean	3	
@@ -26727,7 +26727,7 @@ P.M76655	P/RationalPointApproximation/FamilyResidueBounds/OnePointLeMax.lean	2
 P.M76658	P/PureShimuraVarieties/PolydiscPointCounting/AppendCastAddNatAddSynthInstance.lean	1	
 P.M76659	P/EffectiveAbelianVarieties/SiegelThetaSeriesBounds/QEqZero.lean	2	
 P.M76665	P/TranscendenceValuations/SmoothHypersurfaceCharts/IteratedPreimage.lean	1	
-P.M76666	P/GaloisPrimeEstimates/ChebyshevLaplaceTransforms/RiemannZeta.lean	2	
+P.M76666	P/GaloisPrimeEstimates/ChebyshevLaplaceTransforms/RegularizedNegLogDerivZeta.lean	2	
 P.M76668	P/SpecialClosureComplexity/AuxiliaryModularForms/ZeroMemClassCondition.lean	1	
 P.M76670	P/CanonicalClassInequality/IntersectionPairing/RangeLow.lean	1	
 P.M76671	P/TranscendenceValuations/UltraproductPlaces/IrreducibleIsAlgClosedCondition.lean	2	
@@ -27097,7 +27097,7 @@ P.M77777	P/ArithmeticVariants/ParameterDependence/ComputableGtEncodable.lean	5
 P.M77778	P/EffectiveHeightBounds/EffectiveElimination/HcertCore.lean	2	
 P.M77779	P/CurvesOverFunctionFields/NodalModelStabilization/GroundCondition7.lean	1	
 P.M77781	P/FunctionFieldValuations/ProperModelCharts/FiniteRangeExistsNotMem.lean	1	
-P.M77786	P/Framework/GaussianModelRealization/PartitionPaths/PutCardEquiv.lean	15	yes
+P.M77786	P/Framework/GaussianModelRealization/PartitionPaths/IsBalancedMap.lean	15	yes
 P.M77787	P/SpecialClosureComplexity/Eigenspaces/LagrangePadicInt.lean	1	
 P.M77788	P/VarietiesOverNumberFields/LocalHeightSums/NormLeBound.lean	6	
 P.M77791	P/EffectiveFaltingsCosets/TorsionFrobeniusBounds/ComputableArithmetic.lean	2	
@@ -27229,7 +27229,7 @@ P.M78178	P/ResidueGeometry/ModuleRealizations/IsTransvectionFamily.lean	1
 P.M78181	P/SpecialClosureComplexity/AdicRootDecompositions/ToFunMapOne.lean	1	
 P.M78183	P/SiegelModularVarieties/TangentSpaceHeights/SymCond.lean	1	
 P.M78184	P/ShafarevichVarieties/LocalTrivialisations/SubmoduleZModCanonicalMap2.lean	1	
-P.M78186	P/EllipticTranscendence/IsogenyEstimates/DerivIdealSheafIteratePowLe.lean	3	
+P.M78186	P/EllipticTranscendence/IsogenyEstimates/LegendreTorsionIntegrality.lean	3	
 P.M78190	P/NumberFieldHouses/GaussianGeometryEstimates/GoodStep.lean	4	
 P.M78191	P/ArithmeticHyperbolicity/AnalyticStepProofs/SphereContinuousOn.lean	3	
 P.M78193	P/GaloisPrimeEstimates/ProfileRealization/QNeLog.lean	2	
@@ -28375,7 +28375,7 @@ P.M81477	P/ArtinLFunctions/ArtinLSeriesFactorization/PowIff.lean	1
 P.M81484	P/Framework/PointHyperplaneModels/SpectralRepresentations/ExistsEqv.lean	15	yes
 P.M81488	P/ArithmeticMiyaokaYau/FunctionDegrees/LinearIndependentGtPow.lean	1	
 P.M81490	P/AbcPolynomialMethod/ArtinHasseExponentials/Isomorphic.lean	14	
-P.M81492	P/AbcPolynomialMethod/AllDegreesAbcConstants/SigDiff.lean	14	
+P.M81492	P/AbcPolynomialMethod/AllDegreesAbcConstants/DegreeZeroApprox.lean	14	
 P.M81494	P/ShafarevichVarieties/EffectiveSzpiroAndCount/FinitePlaceOpt.lean	1	
 P.M81496	P/ArithmeticHyperbolicity/AnalyticStepProofs/MaxHdiff.lean	3	
 P.M81498	P/BombieriLangHeights/HeightTransferSites/Submonoid.lean	2	
@@ -28502,7 +28502,7 @@ P.M81852	P/DiophantineApplications/ProgressionPerfectPowers/MulLtPow.lean	1
 P.M81853	P/BombieriLangHeights/SearchProcedures/AlgebraicIndependentGtDetIdentity.lean	1	
 P.M81860	P/GaussianGeometryEstimates/ShearFamilies/FormMonic.lean	13	
 P.M81862	P/RationalPointApproximation/FamilyResidueBounds/OnePoint.lean	2	
-P.M81871	P/AbcPolynomialMethod/WittGroupRepresentations/AevalEqPolynomial.lean	14	
+P.M81871	P/AbcPolynomialMethod/WittGroupRepresentations/CoeffDMonomial.lean	14	
 P.M81872	P/SmallPlaneModels/DifferentialsAndResidues/CoeffEvalEval.lean	2	
 P.M81874	P/AbcPolynomialMethod/PowerBasisCoordinates/MonicEqPolynomial.lean	1	
 P.M81878	P/TranscendenceValuations/ComputableDegreeBounds/UniformPoints15.lean	1	
@@ -28530,7 +28530,7 @@ P.M81935	P/EffectiveLogDerivatives/IteratedJumpBounds/MonoValues.lean	6
 P.M81945	P/MilnorWoodMethod/NormalCrossingCharts/RootMultiplicityBall.lean	2	
 P.M81947	P/DiophantineApplications/BinaryPolynomialValues/MvPolynomialDvdAeval2.lean	1	
 P.M81948	P/ResidueBoxProfiles/ShiftedFamilyCores/LogEqExp.lean	1	
-P.M81951	P/TranscendenceValuations/UltraproductPlaces/Isomorphic.lean	2	
+P.M81951	P/TranscendenceValuations/UltraproductPlaces/FiberLinearRelations.lean	2	
 P.M81953	P/EffectiveVojtaInequality/SumProductEstimates/HCCastNonneg.lean	1	
 P.M81962	P/LocalDegreesAtPrimes/ImageDefectSums/HSClosed.lean	1	
 P.M81963	P/DiophantineApplications/ConsecutiveSquareValues/IsLocalizationIntegerNormalization.lean	1	
@@ -28775,7 +28775,7 @@ P.M82569	P/BinaryFormInterpolation/NodeTaylorMatrices/RevPerm.lean	1
 P.M82571	P/PureShimuraVarieties/RootsAndWeights/SubmoduleCenCondition.lean	1	
 P.M82572	P/PointedCurveHeights/NodalFamilyLemmas/SubmonoidMap.lean	1	
 P.M82573	P/SiegelModularVarieties/PureShimuraAssembly/MulOneMapOne.lean	1	
-P.M82579	P/PureShimuraVarieties/ChebotarevInputs/SumIffAeval.lean	1	
+P.M82579	P/PureShimuraVarieties/ChebotarevInputs/AdicInvariantsAndSemisimplicity.lean	1	
 P.M82583	P/GaloisPrimeEstimates/FrobeniusPrimeSums/AtTopLeRexp.lean	2	
 P.M82585	P/EffectiveVojtaInequality/TangentFormHeights/ArithmeticCondition3.lean	2	
 P.M82588	P/SiegelModularVarieties/UniformizingMaps/MaxIdentityConn.lean	2	
@@ -29008,7 +29008,7 @@ P.M83255	P/NumberFieldHouses/IdealNormBounds/FinrankIdeal.lean	12
 P.M83263	P/ResidueGeometry/GroupActionModules/AevalIdentitySubmoduleSubfield.lean	15	
 P.M83268	P/IntegralShimuraModels/FrobeniusCongruences/MulInvRevCoprimeOneLeft.lean	1	
 P.M83276	P/PureShimuraVarieties/HermitianSymmetricDomains/MinpolyDvdCharpolyLagrange.lean	1	
-P.M83277	P/NumberFieldHouses/BinaryFormHouses/AbcStatementInfinitePlace.lean	1	
+P.M83277	P/NumberFieldHouses/BinaryFormHouses/InfinitePlaceLowerBound.lean	1	
 P.M83278	P/AbcPolynomialMethod/AllDegreesAbcConstants/PowPosCastPos.lean	1	
 P.M83284	P/LogMeasureWeights/ConePointApproximation/MeasurePrimeLeElim2.lean	2	
 P.M83286	P/MixedShimuraVarieties/MixedShimuraData/ToMatrixApplySmulEqZero.lean	1	
@@ -29477,7 +29477,7 @@ P.M84631	P/PointedCurveHeights/SmoothPlaneCurves/MulMemAdjoin.lean	1
 P.M84634	P/MilnorWoodMethod/L2RiemannRoch/Filter.lean	2	
 P.M84638	P/SzpiroConjecture/ConductorCounting/FinsuppProd2.lean	1	
 P.M84639	P/ArithmeticMiyaokaYau/EffectiveFormEncoding/MonoUnfold.lean	1	
-P.M84640	P/DiophantineApplications/PlaneOcticHeights/MixedExponentBounds.lean	1	
+P.M84640	P/DiophantineApplications/PlaneOcticHeights/DoubleJumpBound.lean	1	
 P.M84643	P/AbcPolynomialMethod/AuxiliaryPolynomialHouses/HdAddNonneg.lean	1	
 P.M84647	P/DiophantineApplications/TwoAdicOcticApproximation/MvPowerSeries2TermT.lean	1	
 P.M84649	P/EllipticGaloisImages/FrickeFunctions/CardIdentity3.lean	3	
@@ -29730,7 +29730,7 @@ P.M85424	P/EffectiveVojtaInequality/HeightBounds/SizeTwoPos.lean	2
 P.M85427	P/PadicFrobeniusMethod/EffectiveSizeLevels/GamTraceEnd.lean	1	
 P.M85428	P/AbcPolynomialMethod/BinaryFormAbc/BetaWittVector2.lean	1	
 P.M85434	P/SiegelModularVarieties/ThetaCharacteristicMaps/MkIffHT.lean	1	
-P.M85440	P/DiophantineApplications/PlaneOcticHeights/ArithmeticCondition.lean	1	
+P.M85440	P/DiophantineApplications/PlaneOcticHeights/NondegeneratePowerSumHeightBound.lean	1	
 P.M85444	P/AbcPolynomialMethod/SubspaceTheoremEstimates/FinitePlaceMaximalIdeal.lean	1	
 P.M85446	P/NumberFieldHouses/HomogeneousProjections/UnfoldHmonoSubmoduleMono.lean	1	
 P.M85447	P/ResidueBoxProfiles/ShiftedFamilyCores/DistCore.lean	1	
@@ -29795,7 +29795,7 @@ P.M85583	P/EffectiveFaltingsCosets/AdditionLawLogForms/Const.lean	2
 P.M85602	P/GaloisReductionEstimates/AlgebraicWitnessBounds/EquivPiSplitAt.lean	2	
 P.M85606	P/FrobeniusLocalAnalysis/FrameWeightProfiles/MatrixIdentity.lean	1	
 P.M85610	P/ShafarevichVarieties/HolomorphicMaps/FinrankEqSubmodule.lean	1	
-P.M85612	P/Framework/GaussianModelRealization/PlanarTensorFamilies/DetEqFromColsMul.lean	15	yes
+P.M85612	P/Framework/GaussianModelRealization/PlanarTensorFamilies/GlueMul.lean	15	yes
 P.M85613	P/EllipticGaloisImages/AuxiliaryFunctionBounds/PrimeIsAlgebraic.lean	3	
 P.M85615	P/Framework/FlatPrimeFunctionals/ConvexHullPerimeters/ExistsFlat.lean	15	yes
 P.M85616	P/ThetaIntegralModels/JacobianMinorPatches/FractionRingRedCondition.lean	2	
@@ -29995,7 +29995,7 @@ P.M86212	P/Framework/TensorValuations/DyadicCycleApproximation/FinCases.lean	15	
 P.M86213	P/SiegelModularVarieties/PureShimuraAssembly/ProdEqOne.lean	1	
 P.M86215	P/AbcPolynomialMethod/DerivativeIdealElimination/PrimeMaxCondition.lean	1	
 P.M86218	P/PureShimuraBounds/ModelsAndOptimalHeights/RelIndexBack.lean	1	
-P.M86219	P/AbcPolynomialMethod/NumberFieldAbcTriples/DerivIdealSheafIteratePowLe.lean	1	
+P.M86219	P/AbcPolynomialMethod/NumberFieldAbcTriples/IterateAndCoefficientBounds.lean	1	
 P.M86220	P/Framework/PointHyperplaneModels/ProjectiveLineConfigurations/Frame.lean	15	yes
 P.M86224	P/PointedCurveHeights/CellHeightBounds/CoeffConditionGePow.lean	1	
 P.M86228	P/EffectiveFunctionFields/DivisorialForms/IntermediateFieldIdentity.lean	6	
@@ -30012,7 +30012,7 @@ P.M86260	P/FrobeniusLocalAnalysis/FrobeniusResidues/OtherIndices.lean	1
 P.M86263	P/TranscendenceValuations/ValuationLemmas/DivNeZeroIffNofun.lean	1	
 P.M86264	P/TranscendenceValuations/TrdegIntermediateFields/Shift.lean	2	
 P.M86268	P/ArithmeticMiyaokaYau/FunctionDegrees/TopUnfold.lean	1	
-P.M86270	P/EffectiveFaltingsCosets/ExplicitCosetBounds/BirationalData.lean	2	
+P.M86270	P/EffectiveFaltingsCosets/ExplicitCosetBounds/TorsionAndRetractionInputs.lean	2	
 P.M86273	P/BoxTileEstimates/TiledBoxFamilies/ExistsNeZeroLo.lean	1	
 P.M86277	P/FrobeniusLocalAnalysis/PrimeSupportAssembly/IteCondEqFalseIteCondEqTrue.lean	1	
 P.M86280	P/FaltingsHeightBounds/ThetaUniformization/AbelianVariety.lean	2	
@@ -30191,7 +30191,7 @@ P.M86769	P/InvariantKernelsAndNorms/WeightFiltrations/PowerSeriesEqTeichmuller.l
 P.M86772	P/ShafarevichVarieties/EffectiveDefinability/UnpairPrimrec3.lean	1	
 P.M86775	P/BoxTileEstimates/ShearedBoxEstimates/FactorialLeExp.lean	1	
 P.M86776	P/ThetaIntegralModels/SiegelModularForms/FinsuppEquivFunOnFinite.lean	3	
-P.M86778	P/EffectiveVojtaInequality/HeightBounds/AdjugateEqPerm.lean	12	
+P.M86778	P/EffectiveVojtaInequality/HeightBounds/SelectedColumnDet.lean	12	
 P.M86779	P/DiophantineApplications/CurveDerivativeSizes/FoundationsLemmas.lean	3	
 P.M86784	P/GaloisReductionEstimates/AlgebraicWitnessBounds/ExpIdentity.lean	1	
 P.M86787	P/TranscendenceValuations/ValuationIntegrality/DegreeEqValuation.lean	2	
@@ -30542,7 +30542,7 @@ P.M87767	P/ResidueBoxProfiles/RampProfileBounds/DistLeE.lean	1
 P.M87768	P/IntegralShimuraModels/IntegralAffineCharts/TransitionMap2.lean	1	
 P.M87772	P/SiegelModularVarieties/AnalyticDiscs/IsOpenMemTarget.lean	2	
 P.M87775	P/CurvesOverFunctionFields/RepartitionDuality/AlgebraMapIdentity.lean	1	
-P.M87777	P/LocalDegreesAtPrimes/LipschitzStepBounds/PostCarrier.lean	13	
+P.M87777	P/LocalDegreesAtPrimes/LipschitzStepBounds/LocalPlaceFacts.lean	13	
 P.M87778	P/GaussianGeometryEstimates/ExplicitResidueBounds/SubmoduleRootAckCondition2.lean	1	
 P.M87779	P/PadicFrobeniusMethod/EffectiveSizeLevels/OnePosRange.lean	1	
 P.M87780	P/ShafarevichVarieties/SystemsOfHodgeBundles/Sized.lean	1	
@@ -30823,7 +30823,7 @@ P.M88527	P/DiophantineApplications/DirectionalValuations/EtaleCoordinates.lean	1
 P.M88529	P/TranscendenceValuations/DualDerivationBases/RecOneLeInvMul.lean	1	
 P.M88530	P/SiegelModularVarieties/ThetaCharacteristicMaps/NontrivialTensorProduct.lean	2	
 P.M88534	P/FrobeniusLocalAnalysis/LowDigitEstimates/ZModGt.lean	1	
-P.M88537	P/ResidueGeometry/ScaleRegimes/DerivIdealSheafIteratePowLe2.lean	12	
+P.M88537	P/ResidueGeometry/ScaleRegimes/ScaleRegimeInequalities.lean	12	
 P.M88540	P/LogMeasureWeights/ConePointAverages/MeasurePrimeIdentity2.lean	2	
 P.M88542	P/SerreUniformityBounds/WeilRepresentationForms/FieldSimp.lean	1	
 P.M88544	P/SiegelThetaBounds/IntegralClosureBounds/XDvdSubCOver.lean	2	
@@ -30871,7 +30871,7 @@ P.M88645	P/FixedDegreeWittMethod/InfinitePlaceShapes/HmonoMatrix.lean	1
 P.M88647	P/TranscendenceValuations/TrdegIntermediateFields/AddLeCard.lean	1	
 P.M88650	P/FaltingsHeightBounds/SemiabelianReduction/CardRange.lean	1	
 P.M88652	P/ExplicitAbcCorollaries/SquarefreeGaps/NaturalRadicalIocCondition.lean	1	
-P.M88653	P/AbcPolynomialMethod/ExplicitFieldCounting/CardOnePoint.lean	1	
+P.M88653	P/AbcPolynomialMethod/ExplicitFieldCounting/DimLogIterate.lean	1	
 P.M88661	P/GaloisPrimeEstimates/FrobeniusPrimeSums/PowLeLog.lean	2	
 P.M88665	P/GaloisPrimeEstimates/BumpProfiles/IndicatorIdentityLeSqrt2.lean	2	
 P.M88666	P/EllipticTranscendence/IsogenyEstimates/NLePow.lean	3	
@@ -30944,7 +30944,7 @@ P.M88864	P/NumberFieldAbc/FixedDegreeInequality/FinrankFinrankPos.lean	1
 P.M88866	P/MixedShimuraVarieties/MixedShimuraData/TransitionMap.lean	1	
 P.M88872	P/TranscendenceValuations/BoundedComplexityLifts/RatFuncAdjoinX.lean	1	
 P.M88876	P/ArtinLFunctions/ArtinLSeriesFactorization/PrimeDiscrIdentity.lean	1	
-P.M88879	P/ClassFieldTheory/ArtinReciprocity/DedekindZetaIdentity.lean	2	
+P.M88879	P/ClassFieldTheory/ArtinReciprocity/DedekindZetaOfRealIm.lean	2	
 P.M88880	P/ResidueConePoints/CoordinateUpdates/EBound.lean	2	
 P.M88884	P/EffectiveFaltingsCosets/GenericPointSpecialisation/Specialise2.lean	2	
 P.M88889	P/DiophantineApplications/TwoAdicOcticApproximation/ChoiceOne.lean	1	
@@ -31243,7 +31243,7 @@ P.M89742	P/CanonicalClassInequality/LatticeChernInequality/SubmoduleSubfieldZMod
 P.M89746	P/NumberFieldHouses/HomogeneousProjections/HdiffHidealHH.lean	7	
 P.M89748	P/EffectiveLogDerivatives/TangentVectorBounds/BasisBGt2.lean	1	
 P.M89749	P/EffectiveHeightBounds/KappaConstants/SqrtDiscr2.lean	2	
-P.M89751	P/BombieriLangHeights/ExplicitTowerBounds/DerivIdealSheafIteratePowLe.lean	2	
+P.M89751	P/BombieriLangHeights/ExplicitTowerBounds/IterateComparisonBounds.lean	2	
 P.M89754	P/SzpiroConjecture/CanonicalHeightBounds/CorollariesCondition2.lean	1	
 P.M89760	P/EffectiveFaltingsCosets/SubvarietyHeightBounds/CardEqValue.lean	2	
 P.M89768	P/FaltingsHeightBounds/SiegelReduction/MaxDvdTrans2.lean	3	
@@ -31600,7 +31600,7 @@ P.M90715	P/EffectiveAbelianVarieties/SiegelThetaSeriesBounds/SNeFractionalIdeal.
 P.M90716	P/SerreUniformityBounds/WeilRepresentationForms/HmarkedModularGroup.lean	1	
 P.M90720	P/SerreUniformityBounds/PeriodLatticeEstimates/ZModNatCastEqZeroIff.lean	2	
 P.M90723	P/ThetaNullHeights/PDerivationLifts/EvalRed.lean	2	
-P.M90727	P/SpecialClosureComplexity/AuxiliaryModularForms/WithReducibleLie.lean	1	
+P.M90727	P/SpecialClosureComplexity/AuxiliaryModularForms/CollectedInputs.lean	1	
 P.M90731	P/PadicFrobeniusMethod/FrobeniusEigenvalues/NormIntCastLtOneIffIsUltrametricDist.lean	1	
 P.M90735	P/AbcPolynomialMethod/AbcStatements/ManyFoldWith.lean	1	
 P.M90736	P/Framework/PointHyperplaneModels/EmbeddingsAndLimits/SupUnivEqISupInfUnivEqIInf.lean	15	yes
@@ -31690,13 +31690,13 @@ P.M90950	P/PadicFrobeniusMethod/SenTheory/UResidue.lean	1
 P.M90953	P/AbcRelativeForms/TowerExponentBounds/MvPolynomialFactorial.lean	3	
 P.M90956	P/Framework/SubmoduleSystems/LatticeSystemsAndDegrees/GeneralPosition.lean	15	yes
 P.M90958	P/CurvesOverFunctionFields/SlopeInequality/PlaceConditionFinsupp.lean	1	
-P.M90961	P/TranscendenceValuations/ProjectiveEndomorphisms/UNeFinrank.lean	1	
+P.M90961	P/TranscendenceValuations/ProjectiveEndomorphisms/BoundedPolynomialClosure.lean	1	
 P.M90966	P/ShafarevichVarieties/JacobianCriterion/AevalIdentity.lean	1	
 P.M90969	P/FaltingsHeightBounds/NeronModels/HstabRMembership.lean	2	
 P.M90974	P/GaloisReductionEstimates/FrobeniusFiberBounds/MatrixBound.lean	2	
 P.M90978	P/BombieriLangHeights/IdealSheafHeights/IntermediateFieldGen.lean	4	
 P.M90984	P/FaltingsHeightBounds/GoodReduction/HindepHspan.lean	2	
-P.M90985	P/ClassFieldTheory/IdealLSeries/DedekindZetaEqSubmonoidDep.lean	2	
+P.M90985	P/ClassFieldTheory/IdealLSeries/DedekindZetaEqProdLSeries.lean	2	
 P.M90990	P/PointedCurveHeights/SmoothPlaneCurves/MvPowerSeries2.lean	1	
 P.M90997	P/NumberFieldHouses/EffectiveCurveHeights/LamData.lean	7	
 P.M91000	P/PadicFrobeniusMethod/WeightSupportedMatrices/AlgebIdentity.lean	1	
@@ -31738,7 +31738,7 @@ P.M91103	P/ResidueGeometry/ModuleRealizations/LamCondition.lean	1
 P.M91104	P/EffectiveVojtaInequality/SizeArithmetic/EraseFinsupp.lean	8	
 P.M91105	P/ArithmeticMiyaokaYau/SearchProcedure/Congr.lean	1	
 P.M91107	P/EffectiveAbelianVarieties/LevelThetaRelations/MvPowerSeriesIdentity2.lean	1	
-P.M91108	P/CurvesOverFunctionFields/HeightDuality/DerivIdealSheafIteratePowLe.lean	1	
+P.M91108	P/CurvesOverFunctionFields/HeightDuality/AddOnePowSuccLe.lean	1	
 P.M91110	P/CurvesOverFunctionFields/RepartitionDuality/DerivationConditionPlaceCondition.lean	1	
 P.M91111	P/TranscendenceValuations/ValuationIntegrality/IsIntegralToSubring.lean	2	
 P.M91112	P/TranscendenceValuations/SmoothHypersurfaceCharts/RationalPoint.lean	1	
@@ -32117,7 +32117,7 @@ P.M92151	P/SpecialClosureComplexity/AuxiliaryModularForms/MatrixMatrixIdentity.l
 P.M92152	P/ThetaIntegralModels/ThetaFunctionCharts/Chart.lean	4	
 P.M92155	P/EffectiveHeightBounds/KappaConstants/HhhListHeight.lean	2	
 P.M92156	P/IntegralShimuraModels/MaximalSpecialFiniteness/Tower2.lean	1	
-P.M92157	P/Framework/GaussianModelRealization/PlanarTensorFamilies/Pi3.lean	15	yes
+P.M92157	P/Framework/GaussianModelRealization/PlanarTensorFamilies/PlanarTensorFamily.lean	15	yes
 P.M92160	P/AbcRelativeForms/TowerExponentBounds/ArithmeticRelativeForm2.lean	3	
 P.M92161	P/AbcPolynomialMethod/PrimitiveElementConstants/FractionalIdealMulHeight.lean	1	
 P.M92166	P/EllipticGaloisImages/NonSurjectiveHeightBounds/RootsBiUnion.lean	2	
@@ -32185,7 +32185,7 @@ P.M92329	P/EffectiveAbelianVarieties/DerivationValuationBounds/IsAlgebraic.lean	
 P.M92332	P/EffectiveVojtaInequality/UltrafilterFrames/StrictValuation.lean	9	
 P.M92333	P/PureShimuraVarieties/HermitianSymmetricDomains/CardGtPts.lean	1	
 P.M92337	P/ClassFieldTheory/IdealLSeries/IffDeduction.lean	1	
-P.M92338	P/EffectiveAbelianVarieties/AlgebraicNumberEmbeddings/Invariant.lean	2	
+P.M92338	P/EffectiveAbelianVarieties/AlgebraicNumberEmbeddings/IsGaloisAlgebraicNumbers.lean	2	
 P.M92347	P/ShafarevichVarieties/EffectiveVarietyCounts/FinAlgebraMapMap.lean	1	
 P.M92348	P/FaltingsHeightBounds/SmoothModels/CubicMvPolynomial.lean	2	
 P.M92350	P/MilnorWoodMethod/BranchedCoverFunctions/Slice.lean	2	
@@ -32301,7 +32301,7 @@ P.M92681	P/GaussianGeometryEstimates/BoundedFiltrationIntegrals/DegLog4.lean	1
 P.M92683	P/FaltingsHeightBounds/RelativeFaltingsHeight/ExistsBasisCoord.lean	2	
 P.M92685	P/ResidueConePoints/ProjectiveLinePoints/AlgebraicNumbersLePow.lean	2	
 P.M92688	P/RationalPointApproximation/FamilyOperations/DistLeDisjoint.lean	1	
-P.M92690	P/DiophantineApplications/CurveAndDistanceBounds/UniformBounds.lean	1	
+P.M92690	P/DiophantineApplications/CurveAndDistanceBounds/UniformPointAndDistanceBounds.lean	1	
 P.M92695	P/AbcPolynomialMethod/AllDegreesAbc/EvalDistinct.lean	12	
 P.M92700	P/ResidueGeometry/SplittingSteps/Split2.lean	12	
 P.M92706	P/ShafarevichVarieties/DerivationsAtValuations/AevalEquivFieldAevalEquiv.lean	1	
@@ -32665,7 +32665,7 @@ P.M93719	P/AbcPolynomialMethod/IntegerPointAtomBounds/ValueEqZero.lean	1
 P.M93732	P/EffectiveHeightBounds/EffectiveElimination/MvPolynomialCastRingHom.lean	2	
 P.M93734	P/ResidueGeometry/DenseGeometryEstimates/PreHx.lean	11	
 P.M93737	P/CurvesOverFunctionFields/PlacesAndReductionData/Place.lean	1	
-P.M93738	P/TranscendenceValuations/AckermannDegreeBounds/DerivIdealSheafIteratePowLe.lean	1	
+P.M93738	P/TranscendenceValuations/AckermannDegreeBounds/RelationDegreeAndPrimeCount.lean	1	
 P.M93742	P/BombieriLangHeights/IdealSheafHeights/ParametersValueIdentity.lean	3	
 P.M93743	P/SerreUniformityBounds/WeilRepresentationForms/ModularForm2.lean	4	
 P.M93746	P/NumberFieldAbc/FixedDegreeInequality/CoeffCard.lean	1	
@@ -32741,7 +32741,7 @@ P.M93940	P/TranscendenceValuations/CurvePlaces/QuantitativeGeneralPosition.lean	
 P.M93944	P/ResidueConePoints/ProjectiveLinePoints/MatrixLeMatrixCard.lean	2	
 P.M93946	P/PointedCurveHeights/FamilyHeightBounds/TopAlgebraicClosure.lean	1	
 P.M93947	P/LocalDegreesAtPrimes/ImageDefectEstimates/SubStep.lean	4	
-P.M93949	P/SiegelThetaBounds/ThetaMapImages/LogHeightValuation.lean	1	
+P.M93949	P/SiegelThetaBounds/ThetaMapImages/CoveredUpToLogMass.lean	1	
 P.M93951	P/IntegralSubmoduleSystems/IntegralModelReduction/OneBound2.lean	2	
 P.M93953	P/ExplicitAbcCorollaries/MultivariatePowerFreeValues/HRootHc.lean	1	
 P.M93955	P/InvariantKernelsAndNorms/WeightFiltrations/CanonicalHeights.lean	1	
@@ -32883,7 +32883,7 @@ P.M94297	P/ClassFieldTheory/HerbrandQuotients/AddMonoidEqN.lean	2
 P.M94300	P/ResidueGeometry/DenseGeometryEstimates/ZModLoc3.lean	11	
 P.M94302	P/ResidueBoxFamilies/BoxSideParameters/SideBound11.lean	1	
 P.M94310	P/LocalDegreesAtPrimes/LipschitzStepBounds/HUUnfold.lean	13	
-P.M94311	P/CellFunctionalCalculus/CellStabilisers/OrderIsoSymmApplyLe.lean	15	
+P.M94311	P/CellFunctionalCalculus/CellStabilisers/SystemEndAlgebra.lean	15	
 P.M94312	P/ThetaIntegralModels/SiegelModularForms/HeightBound.lean	3	
 P.M94314	P/PointedCurveHeights/NodalFamilyLemmas/FinAddFlip.lean	1	
 P.M94315	P/PrimeDigitModels/StableGLModPrimePower/AlgebIdentity.lean	1	
@@ -32973,7 +32973,7 @@ P.M94547	P/InvariantKernelsAndNorms/RootOfUnityAverages/NormSubLeNormSubAddNormS
 P.M94548	P/ExplicitAbelianVarieties/GoodReduction/LeOfNsmulLeNsmulRightAdjoint.lean	2	
 P.M94549	P/ShafarevichVarieties/AlternantForms/Solve.lean	1	
 P.M94554	P/EffectiveAbelianVarieties/ComplexUniformization/ProdGt.lean	2	
-P.M94557	P/EllipticTranscendence/PfaffianZeroCounting/DerivIdealSheafIteratePowLe.lean	2	
+P.M94557	P/EllipticTranscendence/PfaffianZeroCounting/WNilPowLeSpanMonomials.lean	2	
 P.M94560	P/PureShimuraVarieties/SymplecticEmbeddings/MuTendstoPiNhds.lean	1	
 P.M94561	P/MilnorWoodMethod/BranchedCoverFunctions/LogLeC.lean	2	
 P.M94563	P/SiegelModularVarieties/ThetaSeriesAnalysis/ExtFderiv.lean	2	
@@ -33019,7 +33019,7 @@ P.M94676	P/BoxTileEstimates/ModulusFrames/SubmoduleMemCoprime.lean	1
 P.M94679	P/ShafarevichVarieties/HermiteMinkowskiFiniteness/StarIdentity.lean	1	
 P.M94681	P/SerreUniformityBounds/WeilRepresentationForms/ZModAbsOfPos.lean	1	
 P.M94682	P/ArithmeticMiyaokaYau/EffectiveFormEncoding/HeightTransfer.lean	1	
-P.M94683	P/Framework/ArakelovDegreeBounds/FiltrationHeights/EvalIff.lean	15	yes
+P.M94683	P/Framework/ArakelovDegreeBounds/FiltrationHeights/BinomialAntidiagonal.lean	15	yes
 P.M94684	P/SiegelModularVarieties/EtaleCoordinates/CoordsSubalgebra.lean	2	
 P.M94686	P/SiegelModularVarieties/SiegelSpaceAction/ConnectedComponentInSubsetMem.lean	2	
 P.M94691	P/BombieriLangHeights/DivisorialModels/TrailingCoeffUpdateApply.lean	4	
@@ -33818,7 +33818,7 @@ P.M97051	P/SiegelModularVarieties/PureShimuraAssembly/Shift.lean	1
 P.M97056	P/EffectiveVojtaInequality/ModelProximityRelations/FinrankFinrankPos.lean	12	
 P.M97057	P/EntropyEstimates/ScaleWindowEstimates/LogLeNeZero.lean	1	
 P.M97058	P/GaloisPrimeEstimates/WitnessContexts/NeZeroLeRfl2.lean	2	
-P.M97063	P/Framework/GaussianModels/StepRankIntegrals/ColumnImageEqMatrix.lean	15	yes
+P.M97063	P/Framework/GaussianModels/StepRankIntegrals/ColumnImageConstEqMapSmulOne.lean	15	yes
 P.M97067	P/EffectiveVojtaInequality/TangentFormHeights/DualCondition.lean	2	
 P.M97068	P/EllipticGaloisImages/WeierstrassPFunction/LatticeToAddSubgroup.lean	5	
 P.M97077	P/EllipticGaloisImages/LargeImageFrames/ContinuousAtMemRingHom.lean	1	
@@ -34375,7 +34375,7 @@ P.M98664	P/FaltingsHeightBounds/SmoothPlaceValuations/HaBasisValuationCondition.
 P.M98665	P/EffectiveFunctionFields/DivisorialForms/Filter.lean	2	
 P.M98669	P/TranscendenceValuations/ProjectiveLineMaps/Mono.lean	2	
 P.M98670	P/ArtinLFunctions/ExplicitFormula/Matrix.lean	1	
-P.M98672	P/InvariantKernelsAndNorms/WeightFiltrations/TrdegGeneralTypeCondition.lean	1	
+P.M98672	P/InvariantKernelsAndNorms/WeightFiltrations/ComplexifiedQuadraticValue.lean	1	
 P.M98673	P/ArithmeticMiyaokaYau/BranchFrames/ValCondition.lean	1	
 P.M98675	P/ShafarevichVarieties/EffectiveDefinability/DenumerableEncode.lean	1	
 P.M98676	P/FaltingsHeightBounds/NeronModels/MvPowerSeriesCoeffMul.lean	2	
@@ -34397,7 +34397,7 @@ P.M98720	P/EffectiveAbelianVarieties/QExpansionSystems/TwoTwoNeZero.lean	2
 P.M98724	P/GaloisReductionEstimates/LiftingModels/HuMove.lean	2	
 P.M98726	P/AbcPolynomialMethod/AbcStatements/NumberFieldIdealSheafDataCondition.lean	1	
 P.M98729	P/BombieriLangHeights/GeneralTypeModels/HsmoothHcharts.lean	1	
-P.M98730	P/FrobeniusLocalAnalysis/PrimeSupportAssembly/CardEqGenus.lean	1	
+P.M98730	P/FrobeniusLocalAnalysis/PrimeSupportAssembly/CardLeZ.lean	1	
 P.M98733	P/BombieriLangHeights/SearchProcedures/CardPrimrecCard.lean	1	
 P.M98736	P/EffectiveVojtaInequality/FunctionFieldDerivations/AddBoundInr.lean	1	
 P.M98738	P/GaussianGeometryEstimates/ExplicitResidueBounds/ExplicitBoundsCondition2.lean	1	
@@ -34742,7 +34742,7 @@ P.M99656	P/EffectiveFaltingsCosets/GroupSchemeLogForms/AevalToRingHomConditionGr
 P.M99660	P/SiegelSubdomainBounds/SiegelReductionTheory/Split.lean	2	
 P.M99664	P/TranscendenceValuations/ConstructibleSets/BoundedDegree.lean	1	
 P.M99665	P/FixedDegreeWittMethod/BlowupSubstitution/HZtopHtail.lean	5	
-P.M99666	P/AbcPolynomialMethod/ArtinHasseExponentials/SubmonoidDep.lean	14	
+P.M99666	P/AbcPolynomialMethod/ArtinHasseExponentials/MkCoordIndex.lean	14	
 P.M99667	P/FrobeniusLocalAnalysis/IntegralBasisDigits/FinrankBoundBound.lean	1	
 P.M99673	P/ResidueBoxProfiles/RationalPointProperty/MulLeLog.lean	1	
 P.M99682	P/EffectiveAbelianVarieties/LevelThetaRelations/EvalIff2.lean	2	

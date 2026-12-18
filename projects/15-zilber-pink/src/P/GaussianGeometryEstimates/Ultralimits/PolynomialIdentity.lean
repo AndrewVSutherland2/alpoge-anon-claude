@@ -26,7 +26,7 @@ theorem subLeDist_28 {v : S.MetricSpaceBotGtMulActionRepData} (h : v.ModelCondit
   rw [zero, zero, sub_zero, sub_zero] at evalBoundInProof
   exact evalBoundInProof.trans (mul_le_mul_of_nonneg_left (h.hDistBound z z') dist_nonneg)
 
-variable {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} {z : σ → ℕ →
+variable {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → IntVariableSeq} {z : σ → ℕ →
     ℝ} {α γ : σ} {w : σ × Fin R.n → ℝ≥0}
 
 theorem polynomialIdentity_2 (hn : 0 < R.n) {𝔭 : valuationSubringInProof} (hNeInProof : α ≠ γ) (hZImpl : R.LocMeasureCondition_2 Z z)

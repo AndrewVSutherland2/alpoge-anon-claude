@@ -173,7 +173,7 @@ theorem neIffCastNeZero : NumberFieldFinitePlaceCondition_3 := by
     · have hN : 0 ≤ normFinrank w := Real.log_natCast_nonneg _
       have hR1 := submoduleLeOne w R
       have hIsWeightedHomogeneousGtOne : 0 < w (R : F) := FinitePlace.pos_iff.mpr hR0Impl
-      have differentiableOnEqExp : 0 ≤ -log (w (R : F)) := by
+      have argumentInProof_397 : 0 ≤ -log (w (R : F)) := by
         have := Real.log_nonpos hIsWeightedHomogeneousGtOne.le hR1
         linarith
       have key : (∃ i, w (U (finitePlace_19 l w) i) ≠ 1) → ¬ supportLeLog w → normFinrank w ≤ -log (w (R : F)) := by

@@ -26,7 +26,7 @@ private theorem powIdentity_626 {a : K} (ha : a ∈ z.A) (e : ℕ) : z.val (a ^ 
 end Helpers
 variable {G : ℕ → ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)}
 
-theorem matrixDetDistinct_5 (hG : ValuationCondition G) (hNormLeT_2 : HeightTransferImpl.FamValuationSubringCondition G)
+theorem matrixDetDistinct_5 (hG : IsGrowthFunction G) (hNormLeT_2 : HeightTransferImpl.FamValuationSubringCondition G)
     (hind : AlgebraicIndependent ℚ (P.x ∘ T)) {g₁ m k t N : ℕ} {u : Fin t → P.K} {f : Fin N → P.K}
     (hF : EqnCondition_2 P m k u f) (heightLeFinrank : SizedImpl P T g₁ m k u f) {F : Type} [Field F] [NumberField F]
     (z : PointImpl P.K F) (hz : AlgOfSizeCondition (G g₁) (P.x ∘ T) z) (w : FinitePlace F)
@@ -119,7 +119,7 @@ theorem matrixDetDistinct_5 (hG : ValuationCondition G) (hNormLeT_2 : HeightTran
         P.matrixDet (u ∘ I') / P.matrixDet (u ∘ I) ∈ valuationSubringRatFunc_4 := fun I' h _ =>
       (hm _).2 (ha (Sum.inr (Sum.inr ⟨I', h⟩)))
     rcases matrixDetDistinct_2 hF valuationSubringRatFunc_4 inrInProof_38 b hb₀ j hj0 hMulLeAdd U I hI0 hI₀ i with
-      h | ⟨l, hLLeU, hAlgebraMapNeZero, hl1Impl, hl2Impl⟩
+      h | ⟨l, hLLeU, argumentInProof_405, hl1Impl, hl2Impl⟩
     · refine ⟨none, oneLeValuation_2 O ((map_ne_zero _).2 (div_ne_zero
         (mul_ne_zero (pow_ne_zero _ (P.x_ne b)) (pow_ne_zero _ hI0)) hfi)) ?_⟩
       change (algebraMap P.K _ (P.x b ^ k * P.matrixDet (u ∘ I) ^ m / f i))⁻¹ ∈ O
@@ -128,10 +128,10 @@ theorem matrixDetDistinct_5 (hG : ValuationCondition G) (hNormLeT_2 : HeightTran
     · refine ⟨some ⟨l, hLLeU⟩, ?_⟩
       change 1 ≤ O.valuation (algebraMap P.K _ (if w (z.val (u l)) < 1 then u l else (u l)⁻¹))
       split_ifs
-      · refine (valuationEqOne_44 O ((map_ne_zero _).2 hAlgebraMapNeZero) ((hm _).1 hl1Impl) ?_).ge
+      · refine (valuationEqOne_44 O ((map_ne_zero _).2 argumentInProof_405) ((hm _).1 hl1Impl) ?_).ge
         rw [← map_inv₀]
         exact (hm _).1 hl2Impl
-      · refine (valuationEqOne_44 O ((map_ne_zero _).2 (inv_ne_zero hAlgebraMapNeZero))
+      · refine (valuationEqOne_44 O ((map_ne_zero _).2 (inv_ne_zero argumentInProof_405))
           ((hm _).1 hl2Impl) ?_).ge
         rw [← map_inv₀, inv_inv]
         exact (hm _).1 hl1Impl
@@ -158,11 +158,11 @@ theorem matrixDetDistinct_5 (hG : ValuationCondition G) (hNormLeT_2 : HeightTran
     split_ifs at h1 with hlt
     · linarith
     · have hgt : 1 < w (z.val (u l.1)) := lt_of_le_of_ne (not_lt.1 hlt) (Ne.symm hl)
-      have hAlgebraMapNeZero : u l.1 ≠ 0 := by
+      have argumentInProof_405 : u l.1 ≠ 0 := by
         intro h0
         rw [h0, valueEqZero_890, map_zero] at hgt
         linarith
-      rw [(cMembershipNe z hG hz (heightLeFinrank.unit l.1).1 (heightLeFinrank.unit l.1).2 hAlgebraMapNeZero).1, map_inv₀] at h1
+      rw [(cMembershipNe z hG hz (heightLeFinrank.unit l.1).1 (heightLeFinrank.unit l.1).2 argumentInProof_405).1, map_inv₀] at h1
       linarith [inv_lt_one_of_one_lt₀ hgt]
 
 end Arithmetic.ExplicitHeights.LiftHeightTransferCondition

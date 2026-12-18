@@ -57,8 +57,8 @@ theorem submoduleNatAbs : PureShimuraBounds.NumberFieldFullCondition.topInProof_
     · rw [← aevalIdentity_25, ← q1Impl]
       exact ⟨(I u w n).2.1, aeval_mem_adjoin_singleton ℚ _, (I u w n).2.2.2⟩
   obtain ⟨P, q, m, z₀, u⟩ := E (D.n * (B + 1)) fun μ v e z => (normLeAdd_3 (t := B) (matrixPosDef (yMemPts hx)) (starIdentity_4 hx H) (by
-    rw [← traceIdentity, show isAdicCompleteIdeal (zeroLocusGt a) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt a) = (a ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ a : ℤ) by
-      simp [isAdicCompleteIdeal, zeroLocusGt, isKillingDistinct, mulVec, dotProduct]]
+    rw [← traceIdentity, show isAdicCompleteIdeal (zeroLocusGt a) ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt a) = (a ⬝ᵥ killingMatrix D.L ℤ *ᵥ a : ℤ) by
+      simp [isAdicCompleteIdeal, zeroLocusGt, killingMatrix, mulVec, dotProduct]]
     exact_mod_cast k) (by
       rw [matrixIdentity_12, ← e, ← hA]
       exact congrArg (· *ᵥ v) (Matrix.ext fun _ _ => Complex.ofReal_ratCast _)) z).trans_eq (by push_cast; rfl)
@@ -107,8 +107,8 @@ theorem existsSubmodule_53 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
       obtain rfl | ⟨v, z, e | e⟩ := m
       exacts [by simp, k μ v e z, norm_neg μ ▸ k _ v (by rw [neg_smul, ← e, neg_mulVec, neg_neg]) z], (s3Impl μ m).2⟩
   obtain ⟨P, q, m, z₀, u⟩ := E (D.n * (B + 1)) fun μ v e z => (normLeAdd_3 (t := B) (matrixPosDef (yMemPts hx)) (starIdentity_4 hx H) (by
-    rw [← traceIdentity, show isAdicCompleteIdeal (zeroLocusGt a) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt a) = (a ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ a : ℤ) by
-      simp [isAdicCompleteIdeal, zeroLocusGt, isKillingDistinct, mulVec, dotProduct]]
+    rw [← traceIdentity, show isAdicCompleteIdeal (zeroLocusGt a) ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt a) = (a ⬝ᵥ killingMatrix D.L ℤ *ᵥ a : ℤ) by
+      simp [isAdicCompleteIdeal, zeroLocusGt, killingMatrix, mulVec, dotProduct]]
     exact_mod_cast k) (by
       rw [matrixIdentity_12, ← e, ← hA]
       exact congrArg (· *ᵥ v) (Matrix.ext fun _ _ => Complex.ofReal_ratCast _)) z).trans_eq (by push_cast; rfl)

@@ -54,18 +54,18 @@ theorem mulMembership_72 {n N : ℕ} {B : submoduleInProof_4 n} (C : EtaleCoordi
   obtain ⟨q, rfl⟩ := hf
   exact ⟨q, by simpa using (sumIdentity_197 C y e q 1).symm⟩
 
-theorem sqrtBound {G : ℕ → ℕ} (hG : ValuationCondition G) (hML : SubmoduleENNRealCondition) (hS : SizeCalculus.ModelCondition G) {s n N : ℕ}
+theorem sqrtBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hML : SubmoduleENNRealCondition) (hS : SizeCalculus.ModelCondition G) {s n N : ℕ}
     {P : SubmoduleLogEtaleCoordinatesRegData n} {e : Fin N → P.B.K} (hP : P.CardNatAbsCondition s) (he : P.B.FamImpl s e) :
     ∀ C ∈ P.log, ∀ i j, AlgOfSize (G^[2] s) C.Y.τ (C.a * C.ι (P.y i * e j)) := by
   intro C hC i j
-  have hs : s ≤ G s := (hG.valuationStrictBound_2 s).le
+  have hs : s ≤ G s := (hG.lt_apply s).le
   have h1 : AlgOfSize (G s) P.B.τ (P.y i * e j) :=
     (hS.1 (indepInProof_4 P.B) s _ _ (hP.2.1.2 i) (he.2 j)).2.1
   have h2 : AlgOfSize (G s) C.Y.τ (C.ι (P.y i * e j)) :=
     (((hML n C.Y).1 P.B C.ι C.map).2.2.1 (G s) _).2 h1
   exact (hS.1 (indepInProof_4 C.Y) (G s) _ _ (algOfSize (hP.2.2.2 C hC).2.2 hs) h2).2.1
 
-theorem cardNeOne {G : ℕ → ℕ} (hG : ValuationCondition G) (hML : SubmoduleENNRealCondition) (hS : SizeCalculus.ModelCondition G)
+theorem cardNeOne {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hML : SubmoduleENNRealCondition) (hS : SizeCalculus.ModelCondition G)
     (hBallMembership : SubmoduleFamCondition_5 G) (hRS : SubmoduleValuationSubringCondition_5 G) {s n L N : ℕ} {P : SubmoduleLogEtaleCoordinatesRegData n}
     {e : Fin N → P.B.K} (hP : P.CardNatAbsCondition s) (he : P.B.FamImpl s e) (hL : L ≤ s) {l : Fin N}
     (hl : ¬ P.CharZeroIsHomogeneousCondition L (e l)) :
@@ -78,12 +78,12 @@ theorem cardNeOne {G : ℕ → ℕ} (hG : ValuationCondition G) (hML : Submodule
   have h3 : G (G^[2] s) ≤ G^[3] s := hG.powBoundInProof_4 le_rfl
   have hw := sqrtBound hG hML hS hP he
   obtain ⟨i, hi⟩ := not_forall.mp hl
-  by_cases differentiableOnEqExp : ∀ C ∈ P.log, C.Y.ValuationSubringAlgebraMapCondition_2 C.t P.m (C.a * C.ι (P.y i * e l))
+  by_cases argumentInProof_397 : ∀ C ∈ P.log, C.Y.ValuationSubringAlgebraMapCondition_2 C.t P.m (C.a * C.ι (P.y i * e l))
   · have hUnivGtGood : ∃ C ∈ P.reg, ∃ O, ArithmeticCondition_2 O C.t ∧
         ¬ C.Y.ValuationENNRealCondition O L P.m (C.a * C.ι (P.y i * e l)) := by
       by_contra h
       push Not at h
-      exact hi ⟨differentiableOnEqExp, h⟩
+      exact hi ⟨argumentInProof_397, h⟩
     obtain ⟨C, hC, O, hO, hnot⟩ := hUnivGtGood
     have hCs := hP.2.2.2 C (P.sub hC)
     rcases hRS (G^[2] s) n L P.m C.r C.Y C.t _ O (huInProof_2 hCs.1 h2) (famInProof_5 hCs.2.1 h2)
@@ -93,8 +93,8 @@ theorem cardNeOne {G : ℕ → ℕ} (hG : ValuationCondition G) (hML : Submodule
     refine ⟨C, P.sub hC, i, O', l', unfoldInProof_7 hsmImpl h3, algOfSize hl' h3, hout, ?_⟩
     intro f _ aevalElim_16
     exact hinImpl _ (by simpa using (aevalElim_16 i).2 C hC)
-  · push Not at differentiableOnEqExp
-    obtain ⟨C, hC, hnot⟩ := differentiableOnEqExp
+  · push Not at argumentInProof_397
+    obtain ⟨C, hC, hnot⟩ := argumentInProof_397
     have hCs := hP.2.2.2 C hC
     obtain ⟨O', l', hsmImpl, hl', hout, hinImpl⟩ := hBallMembership (G^[2] s) n P.m N C.r C.Y
       (fun j => C.a * C.ι (P.y i * e j)) C.t _ (huInProof_2 hCs.1 h2)

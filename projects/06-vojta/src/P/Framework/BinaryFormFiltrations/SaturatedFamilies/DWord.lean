@@ -102,7 +102,7 @@ theorem finInfLeD (d d' n n' : ℕ) :
   rw [addEqComap D rfl rfl, addEqComap D' rfl rfl,
     addEqComap D'' (m := min d (2 * D.sumR) + min d' (2 * D'.sumR)) (N := n + 2 * D.sumR + (n' + 2 * D'.sumR)) (by omega)
       (by omega), comapIff, comapEqV, h.dEqMul, ← finInfIdentity_2 (natDegreeLtAdd D n) (natDegreeLtAdd D' n'), ← comapEqV]
-  exact (comapLeSingleIdentity ..).trans (monotoneSetoid _ (comapIff.1 (h.singleIdentityLeD_2 (by omega) (by omega))))
+  exact (rectProd_comap_le_comap_kronecker ..).trans (monotoneSetoid _ (comapIff.1 (h.singleIdentityLeD_2 (by omega) (by omega))))
 
 theorem ringHomBound {p : K × K} (hp : p ≠ 0) (d d' : ℕ) :
     (D.saturatedHull (d + 1)).fiber p ⊓ (D'.saturatedHull (d' + 1)).fiber p ≤ (D''.saturatedHull (d + d' + 1)).fiber p := by

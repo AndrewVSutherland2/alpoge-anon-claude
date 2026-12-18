@@ -9,7 +9,7 @@ set_option maxSynthPendingDepth 3
 `y² = x³ + Ax + B` with `A, B ∈ ℤ`, `4A³ + 27B² ≠ 0` and `IsScalingMinimal A B`, every non-torsion rational
 point `P`, every finite set `S` of naturals and every `n ∈ ℤ` such that `nP` is `S`-integral (every prime factor
 of the denominator of `x(nP)` lies in `S`; `nP ≠ 0`), `n² ≤ C (1 + (∑_{p ∈ S} log p) / logCurveHeight A B)`.
-Proved in the source as `Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.sIntegralMultiples_sq_le`
+Proved in the source as `Arithmetic.AckermannBounds.ExplicitConsequences.sIntegralMultiples_sq_le`
 (project 05). -/
 
 namespace SIntegralMultiples

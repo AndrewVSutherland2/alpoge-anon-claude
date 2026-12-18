@@ -45,7 +45,7 @@ theorem matrixNeZero_3 (L L' : PeriodPair) (M : Matrix (Fin 2) (Fin 2) ℤ)
   rw [hd] at a1 a2
   push_cast at a1 a2
   obtain ⟨e11, hPermIdentity⟩ := mIdentity_9 L (M 1 1) (-(M 0 1)) (by push_cast; linear_combination -a1)
-  obtain ⟨subNeZero, mulIdentity_22⟩ := mIdentity_9 L (-(M 1 0)) (M 0 0) (by push_cast; linear_combination -a2)
+  obtain ⟨argumentInProof_440, mulIdentity_22⟩ := mIdentity_9 L (-(M 1 0)) (M 0 0) (by push_cast; linear_combination -a2)
   have : L.ω₁ = 0 := by
     have ha : M 0 0 = 0 := mulIdentity_22
     have hb : M 0 1 = 0 := by omega

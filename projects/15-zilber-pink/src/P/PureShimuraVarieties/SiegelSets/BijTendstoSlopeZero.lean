@@ -289,7 +289,7 @@ theorem arithmeticEqMvPolynomial (minpolyIdentity : MonodromyFramework.CharZeroC
   have : K.mulIdentity (K.monoMvPolynomial g B) c.N 0 := ⟨le_trans (by
     simpa using LinearMap.finrank_le_finrank_of_injective (f := c.B.mulVecLin) c.op.2.2.2.1) sd.2.1.1⟩
   obtain ⟨m, m1, prodEqMul, maxLeMaxRightMap, modelInProof, sizeInProof⟩ : ∃ m : ℕ, 2 ^ (S.C D).r 3 ≤ m ∧ c.N.factorial ≤ m ∧ 4 * m * m ≤ b ∧ A 1 (A 40 (F R)) ≤ m ∧
-      ∀ y ∈ D.X, ‖c.cd y‖ ≤ m := ⟨(K.monoMvPolynomial g B).mvPolynomialInProof_3 7, K.subgroupEquivEval _ _ 7, K.subgroupEquivEval _ _ 7, (K.subgroupEquivEval (K.monoMvPolynomial g B) _ 9).trans (powBoundInProof_31 g l),
+      ∀ y ∈ D.X, ‖c.cd y‖ ≤ m := ⟨(K.monoMvPolynomial g B).mvPolynomialInProof_3 7, K.le_seq_of_le _ _ 7, K.le_seq_of_le _ _ 7, (K.le_seq_of_le (K.monoMvPolynomial g B) _ 9).trans (powBoundInProof_31 g l),
     (addEqAck 40 _).ge.trans (powBoundInProof_22 g R (i := 1) (k := 7)), fun y a => (((subringInProof_26.at g sd 0 7).2 c hc).2.2 y a).1⟩
   have m0 : 1 ≤ m := Nat.one_le_two_pow.trans m1
   have modelInProof_3 : (1 : ℝ) ≤ m := Nat.one_le_cast.2 m0

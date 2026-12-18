@@ -15,7 +15,7 @@ private theorem matrixInclusion {g : ℕ} :
   rw [hT, Matrix.map_add _ Complex.add_im]
   exact hτ.2.add hτ.2
 
-private theorem siegelGt_4 (g : ℕ) :
+private theorem siegel_diagonal_I (g : ℕ) :
     SiegelImpl (Matrix.diagonal fun _ : Fin g => Complex.I) := by
   refine ⟨Matrix.isSymm_diagonal _, ?_⟩
   rw [Matrix.diagonal_map (by simp)]
@@ -85,7 +85,7 @@ private theorem isPrimeInProof_20 (emptyInProof_11 : MatrixContinuousOnCondition
   refine ⟨?_, fun {P Q} hPQ => ?_⟩
   · intro htop
     have h1 : (1 : MvPolynomial σ ℚ) ∈ idealMvPolynomial_25 F := htop ▸ Submodule.mem_top
-    have := (aevalEqZero_203 F 1).1 h1 _ (siegelGt_4 g)
+    have := (aevalEqZero_203 F 1).1 h1 _ (siegel_diagonal_I g)
     simp at this
   · by_contra hcon
     push Not at hcon

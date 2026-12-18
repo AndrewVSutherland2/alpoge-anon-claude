@@ -315,8 +315,8 @@ theorem logBound_357 (s : 𝓞 F) (e : ℕ) (k i : Fin e) :
     rw [hNormLeX]
     refine (houseBound_32 s _ _ _).trans ?_
     exact mul_le_mul hch hpowImpl (pow_nonneg (house_nonneg _) _) (by positivity)
-  have differentiableOnEqExp := Real.log_le_log (by positivity) hle
-  rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (by positivity) hle
+  rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow] at argumentInProof_397
   unfold varLocalHeight
   rw [← hm]
   linarith
@@ -360,7 +360,7 @@ end MatrixSubCondition_5
 open MatrixSubCondition_5 in
 theorem deg_graph_le_deg_comap : MatrixSubCondition_5 := by
   intro A ι κ _ _ _ _ t Λ hΛ
-  set X := RedDisjointEmptyLeftTheory.evalDistinctEqComap (intMatrixCast A.F t) Λ
+  set X := RedDisjointEmptyLeftTheory.restrictedGraph (intMatrixCast A.F t) Λ
   have hX : A.B.toGaussianGeometry.IsStepGenerated X :=
     SubmoduleSystem.GeneratedBy.inf (SubmoduleSystem.GeneratedBy.directSumSubmodules (SubmoduleSystem.GeneratedBy.top ι) hΛ) (SubmoduleSystem.GeneratedBy.comap _ (SubmoduleSystem.GeneratedBy.bot κ))
   have cut := A.dg.cut X hX

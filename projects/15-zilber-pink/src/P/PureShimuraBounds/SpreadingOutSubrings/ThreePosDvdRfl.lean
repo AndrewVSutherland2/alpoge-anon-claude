@@ -8,15 +8,15 @@ namespace PureShimuraBounds.C.ColApplySingleOneDotProductTheory
 open Matrix Finset PureShimura PureShimura.L PureShimura.IntegralLieConnections PureShimura.IntegralLieConnections.P
 open matrixInProof_3 (idealEqFinrank)
 
-theorem cardEqT {F : Type} [Field F] {n N : ℕ} {L : LieLattice n} (u : IsUnit (isKillingDistinct L F).det) {s : Fin N → FlipCondition N F}
+theorem cardEqT {F : Type} [Field F] {n N : ℕ} {L : LieLattice n} (u : IsUnit (killingMatrix L F).det) {s : Fin N → FlipCondition N F}
     {E : Matrix (Fin N) (Fin n) F} {Y : Matrix (Fin n) (Fin N) F} (e : E * Y = 1) (h : ∀ x, E * ad L F x = continuousInProof_2 s (E *ᵥ x) * E) :
-    E * (isKillingDistinct L F)⁻¹ * Eᵀ * (of fun i j => (s i * s j).trace) = 1 := by
-  have mulLeCast : ∀ v w, w ⬝ᵥ isKillingDistinct L F *ᵥ ((isKillingDistinct L F)⁻¹ * Eᵀ) *ᵥ v = (E *ᵥ w) ⬝ᵥ v := fun v w => by
+    E * (killingMatrix L F)⁻¹ * Eᵀ * (of fun i j => (s i * s j).trace) = 1 := by
+  have mulLeCast : ∀ v w, w ⬝ᵥ killingMatrix L F *ᵥ ((killingMatrix L F)⁻¹ * Eᵀ) *ᵥ v = (E *ᵥ w) ⬝ᵥ v := fun v w => by
     rw [mulVec_mulVec, Matrix.mul_nonsing_inv_cancel_left _ _ u, dotProduct_mulVec, vecMul_transpose]
-  have az : ∀ v, ad L F (((isKillingDistinct L F)⁻¹ * Eᵀ) *ᵥ v) * (Y * E) = ad L F (((isKillingDistinct L F)⁻¹ * Eᵀ) *ᵥ v) := fun v => by
-    have k : ∀ x, E *ᵥ x = 0 → ad L F (((isKillingDistinct L F)⁻¹ * Eᵀ) *ᵥ v) *ᵥ x = 0 := fun x hx =>
+  have az : ∀ v, ad L F (((killingMatrix L F)⁻¹ * Eᵀ) *ᵥ v) * (Y * E) = ad L F (((killingMatrix L F)⁻¹ * Eᵀ) *ᵥ v) := fun v => by
+    have k : ∀ x, E *ᵥ x = 0 → ad L F (((killingMatrix L F)⁻¹ * Eᵀ) *ᵥ v) *ᵥ x = 0 := fun x hx =>
       eq_zero_of_mulVec_eq_zero u.ne_zero (funext fun i => by
-        have := vecMulTransposeDotProductMulVecEq (L := L) x (Pi.single i 1) (((isKillingDistinct L F)⁻¹ * Eᵀ) *ᵥ v)
+        have := vecMulTransposeDotProductMulVecEq (L := L) x (Pi.single i 1) (((killingMatrix L F)⁻¹ * Eᵀ) *ᵥ v)
         rw [mulLeCast, mulVec_mulVec, h, hx, continuousIdentity_4, map_zero, Matrix.zero_mul, zero_mulVec, zero_dotProduct, mulVecDotProductEq, mulVec_neg,
           dotProduct_neg, neg_neg, single_one_dotProduct] at this
         exact this.symm)

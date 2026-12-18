@@ -132,9 +132,9 @@ theorem swapElim_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] [
     have h0 : q₀ ≤ (q + 2) ^ e₁     := by
       rw [hq₀, h₁, pow_add, pow_add]
       exact Nat.mul_le_mul (Nat.mul_le_mul (by rw [pow_one]; omega) (addBound_15 IsOpenConvexCondition _)) (hqb.trans (Nat.pow_le_pow_left (by omega) _))
-    refine hq₁ ▸ (derivIdealSheafIterate_pow_le (a :=     e₁ + (e₁ + 1 + 1) * Cb) ?_ _).trans (Nat.pow_le_pow_right (by omega) (by omega))
+    refine hq₁ ▸ (pow_le_pow_mul_of_le (a :=     e₁ + (e₁ + 1 + 1) * Cb) ?_ _).trans (Nat.pow_le_pow_right (by omega) (by omega))
     rw [pow_add]
-    exact Nat.mul_le_mul h0 (hm.trans (derivIdealSheafIterate_pow_le (addLePow_3 IsOpenConvexCondition h0 (IsOpenConvexCondition.trans_eq (pow_one _).symm)) _))
+    exact Nat.mul_le_mul h0 (hm.trans (pow_le_pow_mul_of_le (addLePow_3 IsOpenConvexCondition h0 (IsOpenConvexCondition.trans_eq (pow_one _).symm)) _))
   · rw [periodPair_4.N, ← prod_filter_not_mul_prod_filter τ.𝓛 fun l => τ.r l * l.1 ^ (τ.a l + 2 * C * q₁.factorization l) < l.1]
     exact Nat.mul_le_mul_right _ (Nat.le_of_dvd (pow_pos q1Impl _) (prodMemAsIdeal _ _ fun l m => pd l _ _
       ((om l (mem_filter.1 m).1 (mem_filter.1 m).2).trans (Nat.mul_le_mul_right _ (by omega)))))

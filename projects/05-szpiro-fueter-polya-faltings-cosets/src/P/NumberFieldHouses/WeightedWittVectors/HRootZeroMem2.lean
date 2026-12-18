@@ -76,7 +76,7 @@ theorem mulMemAdd_5 {I : Submodule K (idealMvPowerSeries K (arithmeticInProof_2 
 
 end Misc
 
-section NumberFieldLogHeightCondition
+section ShiftParameterBounds
 
 theorem mulBoundInProof_58 {q s l m : ℕ} (hl : 5 * s + 2 ≤ l) : q * submoduleMaxBeta_4 s l m ≤ submoduleMaxBeta q s l m := by
   unfold submoduleMaxBeta_4 totalDegreeNatDegree submoduleMaxBeta submoduleMaxBeta_2 submoduleInProof_77
@@ -124,7 +124,7 @@ theorem addBound_237 {q r s l m κ : ℕ} (hr : 2 ≤ r) :
     _ = 100 * 1 * q * r ^ 4 * (submoduleMaxBeta_2 q m + submoduleMaxBeta_4 s l m + submoduleMaxBeta q s l m + submoduleMaxBeta_3 1 q s l m κ (1 + 1)) := by
       ring
 
-end NumberFieldLogHeightCondition
+end ShiftParameterBounds
 
 section GenLogCondition
 
@@ -134,7 +134,7 @@ theorem disjointUnionBound {q r s l m κ : ℕ} (hq : 1 ≤ q) (hr : 2 ≤ r) :
         ((submoduleMaxBeta q s l m - (q - 1) * submoduleMaxBeta_4 s l m : ℕ) : ℝ) * maxBeta q r 1 ≤ cardInProof_10 q r s l m κ ∧
       (submoduleMaxBeta q s l m + totalDegreeNatDegree s l m : ℝ) * maxBeta q r 1 ≤ cardInProof_10 q r s l m κ := by
   have hχ : maxBeta q r 1 ≤ r + 1 := addBound_226 hq
-  have hValueEqZero_20 : 0 ≤ maxBeta q r 1 := maxBetaNonneg fun _ => zero_le_one
+  have argumentInProof_422 : 0 ≤ maxBeta q r 1 := maxBetaNonneg fun _ => zero_le_one
   have hcap : ((3 * q * (r + 1) * (submoduleMaxBeta_4 s l m + submoduleMaxBeta q s l m) : ℕ) : ℝ) ≤ cardInProof_10 q r s l m κ := by
     exact_mod_cast addBound_237 hr
   have hK : ((submoduleMaxBeta q s l m - (q - 1) * submoduleMaxBeta_4 s l m : ℕ) : ℝ) ≤ submoduleMaxBeta q s l m := by
@@ -153,14 +153,14 @@ theorem disjointUnionBound {q r s l m κ : ℕ} (hq : 1 ≤ q) (hr : 2 ≤ r) :
   have hX : (0 : ℝ) ≤ (m + 1) * q * (r + 1) := by positivity
   have e1 : ((m + 1) * ((q : ℝ) - 1) + 1) * maxBeta q r 1 ≤ (m + 1) * q * (r + 1) := by
     have h : (m + 1) * ((q : ℝ) - 1) + 1 ≤ (m + 1) * q := by nlinarith
-    calc _ ≤ ((m + 1) * q) * maxBeta q r 1 := mul_le_mul_of_nonneg_right h hValueEqZero_20
+    calc _ ≤ ((m + 1) * q) * maxBeta q r 1 := mul_le_mul_of_nonneg_right h argumentInProof_422
       _ ≤ (m + 1) * q * (r + 1) := mul_le_mul_of_nonneg_left hχ (by positivity)
   have e2 : m * (((q : ℝ) - 1) * maxBeta q r 1) ≤ (m + 1) * q * (r + 1) := by
     have h : ((q : ℝ) - 1) * maxBeta q r 1 ≤ q * (r + 1) := by nlinarith
     nlinarith
   have e3Impl : ((m : ℝ) + 1) * q ≤ (m + 1) * q * (r + 1) := by nlinarith
   have e4 : ((submoduleMaxBeta q s l m - (q - 1) * submoduleMaxBeta_4 s l m : ℕ) : ℝ) * maxBeta q r 1 ≤ submoduleMaxBeta q s l m * (r + 1) :=
-    mul_le_mul hK hχ hValueEqZero_20 hK0
+    mul_le_mul hK hχ argumentInProof_422 hK0
   constructor
   · calc _ ≤ (3 * ((m + 1) * q * (r + 1))) * (totalDegreeNatDegree s l m : ℝ) + submoduleMaxBeta q s l m * (r + 1) :=
           add_le_add (mul_le_mul_of_nonneg_right (by linarith) hD0) e4
@@ -210,7 +210,7 @@ theorem hRootZeroMem : PrimeCharPCondition_22 := by
     have h := (Submodule.mem_inf.1 hP).2
     simp only [Submodule.mem_iInf] at h
     exact h v r (by omega) (by nlinarith)
-  obtain ⟨hMvPolynomialEqZero_2, hdInProof⟩ := powBoundInProof_138 hhom
+  obtain ⟨argumentInProof_415, hdInProof⟩ := powBoundInProof_138 hhom
   have hN : N₀ ≤ p ^ m * totalDegreeNatDegree s l m := hdInProof _ hP0 hPdeg
   obtain ⟨c', hc'⟩ : ∃ c' : WittVector p K, c' * s₀ ^ r = 1 :=
     ⟨(↑hs₀.unit⁻¹ : WittVector p K) ^ r, by rw [← mul_pow, IsUnit.val_inv_mul, one_pow]⟩
@@ -263,7 +263,7 @@ theorem hRootZeroMem : PrimeCharPCondition_22 := by
     have hdegImpl := coeffMemSubmoduleDep hW betaInProof_4 hτ hq (θ v) hy
       (hw2Impl v τ _ (mul_nonneg hq1Impl (maxBetaNonneg hτ)) hτ hy)
       (hCardEqBy_4 τ hτ) (maxBetaWittVector_2 hW hτ hq (submoduleMaxBeta_2 q m) c' g₀ θ s₀ n₀ M)
-      P N₀ (totalDegreeNatDegree s l m) hMvPolynomialEqZero_2 hN
+      P N₀ (totalDegreeNatDegree s l m) argumentInProof_415 hN
     refine hRootInProof_24 p K r m IhCases.beta (submoduleInProof_99 r s l m) _ _ τ _ ?_ hdegImpl
     rw [hR v]
     ring

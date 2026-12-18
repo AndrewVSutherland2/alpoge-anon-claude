@@ -15,7 +15,7 @@ theorem powLePowRightTwoPos_4 {g M s s' : ℕ} (hs : s ≤ s') (h : BoundedTheta
     fun f c => hb (h.2.2.2 f c)⟩
 
 theorem valuationConditionGtRange (hT : BallEtaleSizedIteratesData) (R : ℕ → ℕ) :
-    ValuationCondition fun b => jumpInProof_3 b + ∑ j ∈ Finset.range (b + 1), R j := by
+    IsGrowthFunction fun b => jumpInProof_3 b + ∑ j ∈ Finset.range (b + 1), R j := by
   refine ⟨fun a b hab => Nat.add_le_add (hT.2.1.1 hab) ?_, fun b => (hT.2.1.2 b).trans (Nat.le_add_right _ _)⟩
   exact Finset.sum_le_sum_of_subset (Finset.range_mono (by omega))
 
@@ -50,8 +50,8 @@ theorem rangeSingleLeSum (hT : BallEtaleSizedIteratesData) (hJImpl : ComputableJ
   generalize (fun b => jumpInProof_3 b + ∑ i ∈ Finset.range (b + 1), R i) = G₀ at h₀ hR₀ hT₀ ⊢
   have hH := h₀.jumpImpl
   have tendstoGtCoeff : ∀ G', (∀ b, G₀ b ≤ G' b) → ArithmeticAbelianHeightsCondition_8 G' := fun G' h => hT.2.2.2.2 G' fun b => (hT₀ b).trans (h b)
-  have tt : ChainLiftValidData (jump G₀)^[99 ^ 0] ArithmeticAbelianHeightsCondition_8 := fun G' h => tendstoGtCoeff G' fun b => (h₀.xLeJump b).trans (by simpa using h b)
-  have va : ChainLiftValidData (jump G₀)^[99 ^ 0] LinearOrderFamCondition :=
+  have tt : HoldsAbove (jump G₀)^[99 ^ 0] ArithmeticAbelianHeightsCondition_8 := fun G' h => tendstoGtCoeff G' fun b => (h₀.xLeJump b).trans (by simpa using h b)
+  have va : HoldsAbove (jump G₀)^[99 ^ 0] LinearOrderFamCondition :=
     fun G' h => hvan _ G' ⟨h₀, fun b => by simpa using h b⟩ (tendstoGtCoeff _ fun _ => le_rfl)
   have fa := hH.liftInProof_3 0 fun _ h => hfam _ _ h (tt.at hH 0) (va.at hH 0)
   have pa := hH.liftInProof_3 0 fun _ h => pairInProof_27 _ _ h (tt.at hH 0)
@@ -60,14 +60,14 @@ theorem rangeSingleLeSum (hT : BallEtaleSizedIteratesData) (hJImpl : ComputableJ
   have co := hH.liftInProof_3 1 fun _ h => hcone _ _ h (tt.at hH 1) (pa.at hH 1)
   have starIdentity_2 := hH.liftInProof_3 1 fun _ h => hsecImpl _ _ h (tt.at hH 1) (fa.at hH 1)
   have hle : ∀ b, G₀ b ≤ (jump G₀)^[99 ^ 2] b := fun b => by
-    have h := hH.powLeSize (i := 1) (j := 99 ^ 2) (b := b) (b' := b) (by norm_num) le_rfl
+    have h := hH.iterate_mono (i := 1) (j := 99 ^ 2) (b := b) (b' := b) (by norm_num) le_rfl
     rw [Function.iterate_one] at h
     exact (h₀.xLeJump b).trans h
   have re : ArithmeticAbelianHeightsCondition_68 M₂ (jump G₀)^[99 ^ 2] := fun g =>
     ⟨(hR g).1, fun M hM hd => powLePowRightTwoPos_4 ((hR₀ _).trans (hle _)) ((hR g).2 M hM hd)⟩
   have li : Lift (jump G₀)^[99 ^ 2] (jump^[3] G₀) := hH.liftInProof_6 2 fun b =>
     (hH.powLeJump (i := 3) (by norm_num) b).trans
-      (by simpa only [Function.iterate_succ_apply', Function.iterate_zero_apply] using h₀.jumpLeRoot 2 1 b)
+      (by simpa only [Function.iterate_succ_apply', Function.iterate_zero_apply] using h₀.jump_iterate_le_add 2 1 b)
   exact hbelow computableInProof_145 M₁ M₂ _ _ li hL re (fn.at hH 2) (pr.at hH 2) (co.at hH 2) (starIdentity_2.at hH 2)
 
 end Arithmetic.AbelianHeights.SizedThetaPresentations

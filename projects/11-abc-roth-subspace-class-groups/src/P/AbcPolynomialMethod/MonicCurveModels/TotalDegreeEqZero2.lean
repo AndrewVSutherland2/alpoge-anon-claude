@@ -74,7 +74,7 @@ private theorem natDegreeNeZero_2 [CharZero F] {f : F[X]} (hf : Squarefree f) {n
     (hw : π ∣ MvPolynomial.pderiv 0 (subringInProof_110 f n) +
       MvPolynomial.C β * MvPolynomial.pderiv 1 (subringInProof_110 f n)) : False := by
   have hdn : f.natDegree ≤ n := by omega
-  have rEqZero : f ≠ 0 := hf.ne_zero
+  have argumentInProof_438 : f ≠ 0 := hf.ne_zero
   have hAevalIdentity_22 : mvPolynomialPolynomial_5 (subringInProof_110 f n) = f := subringEqF hdn
   have hAevalIdentity_28 := congrArg mvPolynomialPolynomial_5 (subringIsHomogeneous f n).sum_X_mul_pderiv
   have hClosedBallMembership : mvPolynomialPolynomial_5 (MvPolynomial.X 0 : subringInProof_4 F) = 1 := by simp [mvPolynomialPolynomial_5]
@@ -104,8 +104,8 @@ private theorem natDegreeNeZero_2 [CharZero F] {f : F[X]} (hf : Squarefree f) {n
       rw [nsmul_eq_mul]
       exact dvd_mul_of_dvd_right h1 _
     exact (hlinImpl.mul_right hsep).isUnit_of_dvd' h1 h3
-  have hValueNeZero : π ≠ 0 := hπ.ne_zero
-  have hg0 : MvPolynomial.eval ![0, 1] (subringInProof_110 f f.natDegree) ≠ 0 := mvPolynomialNeZero_32 rEqZero
+  have argumentInProof_428 : π ≠ 0 := hπ.ne_zero
+  have hg0 : MvPolynomial.eval ![0, 1] (subringInProof_110 f f.natDegree) ≠ 0 := mvPolynomialNeZero_32 argumentInProof_438
   have hsplit : subringInProof_110 f n = MvPolynomial.X 0 ^ (n - f.natDegree) * subringInProof_110 f f.natDegree :=
     subringEqMvPolynomial_5 hdn
   have eqvInProof_57 : MvPolynomial.X 0 ∣ π := by
@@ -118,15 +118,15 @@ private theorem natDegreeNeZero_2 [CharZero F] {f : F[X]} (hf : Squarefree f) {n
         rw [h0, mul_zero] at hq
         exact MvPolynomial.X_ne_zero _ hq
       have htd := congrArg MvPolynomial.totalDegree hq
-      rw [MvPolynomial.totalDegree_mul_of_isDomain hValueNeZero hq0Impl, MvPolynomial.totalDegree_X] at htd
+      rw [MvPolynomial.totalDegree_mul_of_isDomain argumentInProof_428 hq0Impl, MvPolynomial.totalDegree_X] at htd
       have hdegImpl : π.totalDegree ≠ 0 := fun h0 =>
-          hπ.not_isUnit (isUnitInProof_29 hValueNeZero h0)
+          hπ.not_isUnit (isUnitInProof_29 argumentInProof_428 h0)
       have hLogBound_46 : IsUnit q := isUnitInProof_29 hq0Impl (by omega)
       exact hLogBound_46.dvd_mul_right.mp (dvd_of_eq hq)
     · exfalso
       have := totalDegreeLeNatDegree (subringIsHomogeneous f _) hg0 h
       rw [natDegree_eq_zero_of_isUnit hunit] at this
-      exact hπ.not_isUnit (isUnitInProof_29 hValueNeZero (by omega))
+      exact hπ.not_isUnit (isUnitInProof_29 argumentInProof_428 (by omega))
   have heval : ∀ P : subringInProof_4 F, MvPolynomial.X 0 ∣ P → MvPolynomial.eval ![0, 1] P = 0 := by
     rintro P ⟨q, rfl⟩
     simp
@@ -178,8 +178,8 @@ theorem totalDegreeEqZero_5 {F : Type} [Field F] [CharZero F] {f : F[X]}
     rw [finrankBound, hfDImpl, AdjoinRoot.mk_C, hnorm]
   rw [hMetricIdentity] at h1
   rw [hrestrict] at h2
-  have rEqZero : f ≠ 0 := hf.ne_zero
-  have hg0 : subringInProof_110 f n ≠ 0 := subringNeZero rEqZero (by omega)
+  have argumentInProof_438 : f ≠ 0 := hf.ne_zero
+  have hg0 : subringInProof_110 f n ≠ 0 := subringNeZero argumentInProof_438 (by omega)
   have hr0 : Algebra.norm (subringInProof_4 F) (AdjoinRoot.root (subringInProof_82 f n N)) ≠ 0 := by
     intro h0
     apply pow_ne_zero N hg0

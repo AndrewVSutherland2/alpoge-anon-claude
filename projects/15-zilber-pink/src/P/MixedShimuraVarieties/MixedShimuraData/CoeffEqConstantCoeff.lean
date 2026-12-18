@@ -6,11 +6,11 @@ noncomputable section
 namespace MixedShimura.SiegelModel
 open Matrix Complex PureShimura
 open SiegelModularVarieties (matrixSymplecticGroup Pt submoduleAddSubmonoid derivationInProof matrixInProof_36 matrixInProof_37 SubringIsHomogeneousOneData arithmeticActionImpl den)
-open OptimalSubvarieties (detEqUniv ssImpl rankLeMinpoly low analyticAtIdentity distBound_6 LieIntegralBoundCondition)
+open OptimalSubvarieties (upperLeftSiegelDomain ssImpl rankLeMinpoly low analyticAtIdentity lowerRightBlock LieIntegralBoundCondition)
 open OptimalSubvarieties.JacobiForms
 variable {g r M : ℕ} {c : ℝ} {𝒯 : Finset (Finset (SiegelModularVarieties.toLexInProof g M))}
 
-theorem denIdentity_16 (H : LstSubgroupCondition) {γ : submoduleAddSubmonoid (g + r)} (a : OptimalSubvarieties.baseVarInProof γ) {T : Pt (g + r)} (t : T ∈ detEqUniv g r) :
+theorem denIdentity_16 (H : LstSubgroupCondition) {γ : submoduleAddSubmonoid (g + r)} (a : OptimalSubvarieties.baseVarInProof γ) {T : Pt (g + r)} (t : T ∈ upperLeftSiegelDomain g r) :
     atTopElim T = ‖(den γ.1 T).det‖ ^ 2 * atTopElim (arithmeticActionImpl γ.1 T) := by
   refine detIdentity_46 t.1 (H.aevalMemO a t).1 (by ext; simp) ?_ (fun j => funext fun k => ?_) (fromRowsEqOne (H.matrixNeZero_3 a t))
   · have := congrArg (Int.castRingHom ℂ).mapMatrix (SymplecticGroup.mem_iff'.1 γ.2)
@@ -20,8 +20,8 @@ theorem denIdentity_16 (H : LstSubgroupCondition) {γ : submoduleAddSubmonoid (g
   · have := congrArg (Int.cast : ℤ → ℂ) (congrFun (a j) k)
     simpa [low, Pi.single_apply, apply_ite (Int.cast : ℤ → ℂ)] using this
 theorem spanBoundNonneg (H : LstSubgroupCondition) (G : OptimalSubvarieties.ValuationCondition g M c 𝒯) {f : Pt (g + r) → ℂ} {m : OptimalSubvarieties.subalgebraInProof_3 r ℚ} {e : ℕ} {K : ℝ} (K0 : 0 ≤ K)
-    (h : ∀ T ∈ detEqUniv g r, ‖f T‖ ^ 2 * atTopElim T ^ e ≤ K * ‖charPIsLocalRing m (ssImpl T)‖ ^ 2) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ T ∈ detEqUniv g r, ‖f T‖ ≤ C * ‖SiegelModularVarieties.spanBound M (rankLeMinpoly T)‖ ^ (2 * e) * ‖charPIsLocalRing m (ssImpl T)‖ := by
+    (h : ∀ T ∈ upperLeftSiegelDomain g r, ‖f T‖ ^ 2 * atTopElim T ^ e ≤ K * ‖charPIsLocalRing m (ssImpl T)‖ ^ 2) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ T ∈ upperLeftSiegelDomain g r, ‖f T‖ ≤ C * ‖SiegelModularVarieties.spanBound M (rankLeMinpoly T)‖ ^ (2 * e) * ‖charPIsLocalRing m (ssImpl T)‖ := by
   have c0 := G.red.1
   refine cBound_13 H G (C := √(K / ((c ^ 2) ^ g) ^ e)) (Real.sqrt_nonneg _) fun γ a T t => ?_
   have x := h _ (H.aevalMemO a t.1)
@@ -49,7 +49,7 @@ theorem coeffEqConstantCoeff (H : LstSubgroupCondition) (sizeInProof : LieIntegr
     rw [← this, mul_left_comm, ← mul_pow, mul_inv_cancel₀ y0Impl, one_pow, mul_one]
   have valuationSubringInProof_3 : ∀ χ ∈ s, ∃ m, valuationSubringInProof_5 M (2 * ((g + r + 1) * k)) m fun T => f χ (B T) := fun χ x => by
     obtain ⟨m, e⟩ := P.comapDistinct toAffinePoint H.m1 χ
-    have ixImpl : ∀ T ∈ detEqUniv g r, ∀ S : Pt r, S.IsSymm → f χ (B (T + distBound_6 g S)) = charPIsLocalRing m S * f χ (B T) := fun T u S y => by
+    have ixImpl : ∀ T ∈ upperLeftSiegelDomain g r, ∀ S : Pt r, S.IsSymm → f χ (B (T + lowerRightBlock g S)) = charPIsLocalRing m S * f χ (B T) := fun T u S y => by
       obtain ⟨μ, h⟩ := P.existsComplexStructureMatches_3 sizeInProof u
       obtain ⟨v, v2, q⟩ := P.expBound_7 toAffinePoint y
       obtain ⟨A, w⟩ := P.arithmeticActionIdentity_3 toAffinePoint H.m1 H.maxLeMaxRightMap H.modelInProof y q
@@ -70,7 +70,7 @@ theorem coeffEqConstantCoeff (H : LstSubgroupCondition) (sizeInProof : LieIntegr
     have q1Impl := detIdentity_46 u1.1 h₀.1.1 (by ext; simp) (SymplecticGroup.mem_iff'.1 A'.1) A'.2.1 d1
     rw [atTopElim, primrecGtUnpair, ← atTopElim] at q1Impl
     have b := pow_le_pow_left₀ (norm_nonneg _) ((congrArg norm (d3 χ x)).symm.trans_le (hC a (t1 p a A))) 2
-    have i : f χ (B T) = charPIsLocalRing m (-ssImpl T₀) * charPIsLocalRing m (ssImpl T) * f χ (B (T + distBound_6 g (ssImpl T₀ - ssImpl T))) := by
+    have i : f χ (B T) = charPIsLocalRing m (-ssImpl T₀) * charPIsLocalRing m (ssImpl T) * f χ (B (T + lowerRightBlock g (ssImpl T₀ - ssImpl T))) := by
       rw [ixImpl T u _ y, ← mul_assoc, ← addEqMul_19, ← addEqMul_19, show -ssImpl T₀ + ssImpl T + (ssImpl T₀ - ssImpl T) = 0 by abel, oneIdentity_112, one_mul]
     rw [norm_mul, mul_pow, norm_pow, ← pow_mul, mul_comm k, pow_mul, ← norm_pow, d2, norm_pow, ← pow_mul, mul_assoc 2] at b
     rw [i, q1Impl, norm_mul, norm_mul, mul_pow, mul_pow, mul_pow, ← pow_mul ‖d.det‖]

@@ -55,7 +55,7 @@ theorem small (h : mvPowerSeries_3 D R) : ∃ c : MatrixIsOpenConvexIsConnectedD
   have := ForAllDataInProof.intermediateFieldSubalgebraGt.sAImpl h.1
   have : Dd (sAImpl h.1) D 0 := ⟨h⟩
   have : mulIdentity (sAImpl h.1) c.N 0 := ⟨(dim c).trans h.2.1.1⟩
-  obtain ⟨B, m, a⟩ := (ncardBound (ValInvImpTheory.factorialBound h.1 (j := 100)) (subgroupEquivEval (sAImpl h.1) _ 100)
+  obtain ⟨B, m, a⟩ := (ncardBound (ValInvImpTheory.factorialBound h.1 (j := 100)) (le_seq_of_le (sAImpl h.1) _ 100)
     (S := fun B : Matrix (Fin D.n) (Fin c.N) ℂ => ∀ y ∈ D.X, ∃ v, B *ᵥ v = D.co D.y₀ y) (aMembership_2 (sAImpl h.1) 100)
     fun y m => ⟨_, (c.bij.2 y m).2.2⟩).1
   obtain ⟨g, g', e, rfl⟩ := differentiableAtEqToP c B m

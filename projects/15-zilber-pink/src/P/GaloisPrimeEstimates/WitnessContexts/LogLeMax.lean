@@ -73,12 +73,12 @@ theorem logLeMax : ∀ c₂ cF : ℕ, 10 ≤ c₂ → ∃ c₀ : ℕ, ∀ c : �
     intro m
     rw [zpow_neg, zpow_natCast, ← pow_mul, hAEqAdd_2, inv_pow]
   have intermediateFieldIndepConditionMap : U.sc₂.T ^ (-9 : ℤ) = a ^ 270 := by rw [hT2Impl]; exact hz 9
-  have subNeZero : U.sc₂.T ^ (-10 : ℤ) = a ^ 300 := by rw [hT2Impl]; exact hz 10
+  have argumentInProof_440 : U.sc₂.T ^ (-10 : ℤ) = a ^ 300 := by rw [hT2Impl]; exact hz 10
   have e4 : U.sc₂.T ^ (-4 : ℤ) = a ^ 120 := by rw [hT2Impl]; exact hz 4
   have hAddEqAddComm : (T ^ 30)⁻¹ = a ^ 30 := by rw [hAEqAdd_2, inv_pow]
   have eRImpl : T ^ (-10 : ℤ) = a ^ 10 := by
     rw [show (-10 : ℤ) = -((10 : ℕ) : ℤ) by norm_num, zpow_neg, zpow_natCast, hAEqAdd_2, inv_pow]
-  rw [intermediateFieldIndepConditionMap, subNeZero, e4, hAddEqAddComm, eRImpl]
+  rw [intermediateFieldIndepConditionMap, argumentInProof_440, e4, hAddEqAddComm, eRImpl]
   have hle : ∀ i j : ℕ, i ≤ j → a ^ j ≤ a ^ i := fun i j hij => pow_le_pow_of_le_one ha0.le hOneBound_43 hij
   have h1 : ((sc.n : ℝ) + 1) * k * a ^ 30 ≤ 2 * a ^ 28 := by
     calc ((sc.n : ℝ) + 1) * k * a ^ 30 ≤ (2 * T) * T * a ^ 30 := by

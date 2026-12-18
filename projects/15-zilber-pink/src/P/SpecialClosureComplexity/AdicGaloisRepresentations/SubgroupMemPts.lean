@@ -254,7 +254,7 @@ variable {n : ℕ} {L : LieLattice n} {S : Submodule ℂ (MatrixMvPolynomialCond
 theorem matrixMulVecMulVecEq_3 (hH : PureShimura.L.MvPolynomialIsHomogeneousCondition L G) (h : G * G' = 1) (x y : MatrixMvPolynomialCondition n ℂ) :
     PureShimura.SpecialClosureComplexity.R.lamNeZero_2 L (G *ᵥ x) (G *ᵥ y) = PureShimura.SpecialClosureComplexity.R.lamNeZero_2 L x y := by
   have k := hH.isKillingDistinct h
-  calc PureShimura.SpecialClosureComplexity.R.lamNeZero_2 L (G *ᵥ x) (G *ᵥ y) = x ⬝ᵥ (Gᵀ * isKillingDistinct L ℂ * G) *ᵥ y := by
+  calc PureShimura.SpecialClosureComplexity.R.lamNeZero_2 L (G *ᵥ x) (G *ᵥ y) = x ⬝ᵥ (Gᵀ * killingMatrix L ℂ * G) *ᵥ y := by
         rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec x, Matrix.vecMul_transpose]
     _ = PureShimura.SpecialClosureComplexity.R.lamNeZero_2 L x y := by rw [k]
 

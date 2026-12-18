@@ -32,11 +32,11 @@ theorem comapGtFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafil
     (inrInProof_38 : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q₀ α) (logInProof_167 : ∀ α, Real.log (Q₀ α) ≤ sc.T ^ (1 / 1000 : ℝ))
     {st : σ → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) (st α)) (y : FamImpl w (Box q)) {d : ℝ}
     (h : Le zMod_2 (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y d) :
-    Le zMod_2 (comap (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+    Le zMod_2 (comap (e.boxShearEquiv v) (e.submoduleCondition_3 v) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
       (e.famBox_2 v y) (d + ResidueFamilyEstimates.oneInProof sc 2 * Real.sqrt (Fintype.card σ)) := by
   classical
   set P : FamImpl w (Box q) := distDistBound 1 (e.boxInProof_7 v) aevalIff with hP
-  set u : FamImpl w (Box q) := comap (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) y with hu
+  set u : FamImpl w (Box q) := comap (e.boxShearEquiv v) (e.submoduleCondition_3 v) y with hu
   have hL1Impl : e.famBox_2 v y = add u P := yIdentity_10 fun X => by
     change u.Y X ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => e.boxInProof_7 v (X o)) =
       u.Y X ⊞₂ ((0 : w.A.M.F) ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => e.boxInProof_7 v (X o)))
@@ -44,19 +44,19 @@ theorem comapGtFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafil
   have hL2 : e.famBox_2 v y = add P u := by
     rw [hL1Impl]
     exact yIdentity_10 fun X => boxMidIdentityEq _ _
-  have h1 := actInProof_6 (actGt (actGt_3 h (e.mvPolynomialDvdAeval (q := Q₀) v)) (e.submoduleCondition_3 (q := q) v)) P
+  have h1 := actInProof_6 (actGt (actGt_3 h (e.boxShearEquiv (q := Q₀) v)) (e.submoduleCondition_3 (q := q) v)) P
   rw [← hL1Impl] at h1
-  have h2 := actInProof_6 (actGt_3 (famGt_8 e hvImpl polynomialAeval_26 inrInProof_38 J) (e.mvPolynomialDvdAeval (q := Q₀) v)) u
+  have h2 := actInProof_6 (actGt_3 (famGt_8 e hvImpl polynomialAeval_26 inrInProof_38 J) (e.boxShearEquiv (q := Q₀) v)) u
   rw [← hL2] at h2
   have h3 := actGt_4 h1 h2
   set τ' : ℝ := ∑ π, (q (e.lo π) : ℝ) / Q₀ (e.lo π) with hτ'
   have hcard : ((Finset.univ.filter fun p : Box Q₀ × Box q => zMod_2 p.1 p.2 ≠
-      (e.mvPolynomialDvdAeval v).symm (boxInProof_20 e v (e.mvPolynomialDvdAeval v ((e.mvPolynomialDvdAeval v).symm
-        (zMod_2 (e.mvPolynomialDvdAeval v p.1) (e.mvPolynomialDvdAeval v p.2)))) p.2)).card : ℝ) ≤
+      (e.boxShearEquiv v).symm (boxInProof_20 e v (e.boxShearEquiv v ((e.boxShearEquiv v).symm
+        (zMod_2 (e.boxShearEquiv v p.1) (e.boxShearEquiv v p.2)))) p.2)).card : ℝ) ≤
       τ' * (Fintype.card (Box Q₀) * Fintype.card (Box q)) := by
     have hsub : (Finset.univ.filter fun p : Box Q₀ × Box q => zMod_2 p.1 p.2 ≠
-        (e.mvPolynomialDvdAeval v).symm (boxInProof_20 e v (e.mvPolynomialDvdAeval v ((e.mvPolynomialDvdAeval v).symm
-          (zMod_2 (e.mvPolynomialDvdAeval v p.1) (e.mvPolynomialDvdAeval v p.2)))) p.2)) ⊆
+        (e.boxShearEquiv v).symm (boxInProof_20 e v (e.boxShearEquiv v ((e.boxShearEquiv v).symm
+          (zMod_2 (e.boxShearEquiv v p.1) (e.boxShearEquiv v p.2)))) p.2)) ⊆
         Finset.univ.biUnion fun π => Finset.univ.filter fun p : Box Q₀ × Box q =>
           Q₀ (e.lo π) ≤ (p.1 (e.lo π)).val + (p.2 (e.lo π)).val := by
       intro p hp
@@ -66,8 +66,8 @@ theorem comapGtFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafil
       apply hp
       rw [Equiv.apply_symm_apply, ← zModEqBox e v p.1 p.2 hno, Equiv.symm_apply_apply]
     calc ((Finset.univ.filter fun p : Box Q₀ × Box q => zMod_2 p.1 p.2 ≠
-        (e.mvPolynomialDvdAeval v).symm (boxInProof_20 e v (e.mvPolynomialDvdAeval v ((e.mvPolynomialDvdAeval v).symm
-          (zMod_2 (e.mvPolynomialDvdAeval v p.1) (e.mvPolynomialDvdAeval v p.2)))) p.2)).card : ℝ)
+        (e.boxShearEquiv v).symm (boxInProof_20 e v (e.boxShearEquiv v ((e.boxShearEquiv v).symm
+          (zMod_2 (e.boxShearEquiv v p.1) (e.boxShearEquiv v p.2)))) p.2)).card : ℝ)
         ≤ ∑ π, ((Finset.univ.filter fun p : Box Q₀ × Box q =>
             Q₀ (e.lo π) ≤ (p.1 (e.lo π)).val + (p.2 (e.lo π)).val).card : ℝ) := by
           exact_mod_cast (Finset.card_le_card hsub).trans Finset.card_biUnion_le

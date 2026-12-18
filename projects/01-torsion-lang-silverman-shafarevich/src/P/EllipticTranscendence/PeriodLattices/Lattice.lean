@@ -35,8 +35,8 @@ theorem eqZeroOrPosExfalso_2 : JInvariantUnlikelyIntersections.G.MvPolynomialIde
       simp at h1
     · exact h
   have hNBound_5 : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
-  obtain ⟨l, hAlgebraMapNeZero, hl1Impl, hlj, F', hFinrankIdentity_7, hHFInProof_6, hAlgebraMapDiscriminant, hMvPolynomialEqBy_2⟩ := JInvariantUnlikelyIntersections.G.algebraMapInProof_24 F hF (discriminantInProof τ) hx
-  obtain ⟨L, -, hc⟩ := IsogenyEstimates.TranscendenceMethod.periodPair_12 l hAlgebraMapNeZero hl1Impl
+  obtain ⟨l, argumentInProof_405, hl1Impl, hlj, F', hFinrankIdentity_7, hHFInProof_6, hAlgebraMapDiscriminant, hMvPolynomialEqBy_2⟩ := JInvariantUnlikelyIntersections.G.algebraMapInProof_24 F hF (discriminantInProof τ) hx
+  obtain ⟨L, -, hc⟩ := IsogenyEstimates.TranscendenceMethod.periodPair_12 l argumentInProof_405 hl1Impl
   have hτ : 0 < ((τ : ℂ) / 1).im := by simpa using τ.im_pos
   have hj0 : JInvariantUnlikelyIntersections.P.germInProof (IsogenyEstimates.TranscendenceMethod.Bernoulli'OneBernoulli'ThreeTheory.periodPair_15 1 τ hτ) = discriminantInProof τ := by
     rw [JInvariantUnlikelyIntersections.G.FiniteZmultiplesMapZmultiplesTheory.periodPairIdentity_5, div_one, JInvariantUnlikelyIntersections.unfoldUpperHalfPlaneEq]
@@ -115,7 +115,7 @@ theorem eqZeroOrPosExfalso_2 : JInvariantUnlikelyIntersections.G.MvPolynomialIde
     exact absurd (hminImpl m hm0 ((JInvariantUnlikelyIntersections.G.FiniteZmultiplesMapZmultiplesTheory.latticeIff_4 l L hc _ m).2 h)) (not_le.2 hm)
   set lF : F' := ⟨l, hHFInProof_6⟩
   have hst : IsogenyEstimates.AddOrderOfAlgebraicClosureCondition (IsogenyEstimates.weierstrassCurveSubmodule lF) N :=
-    JInvariantUnlikelyIntersections.G.nonsingularInProof F' hAlgebraMapDiscriminant lF hAlgebraMapNeZero hl1Impl (toAffinePoint_19 L l (s / N)) N hN hao (fun σ hσ => hstab σ hσ)
+    JInvariantUnlikelyIntersections.G.nonsingularInProof F' hAlgebraMapDiscriminant lF argumentInProof_405 hl1Impl (toAffinePoint_19 L l (s / N)) N hN hao (fun σ hσ => hstab σ hσ)
   have hAlgebraMapIdentity_12 : (IsogenyEstimates.weierstrassCurveSubmodule (lF : ℂ)).c₄ ^ 3 / (IsogenyEstimates.weierstrassCurveSubmodule (lF : ℂ)).Δ = discriminantInProof τ := hlj
   have hno : AlgebraicClosurePeriodPairCondition (IsogenyEstimates.weierstrassCurveSubmodule lF) := JInvariantUnlikelyIntersections.G.addGt_110 F' hAlgebraMapDiscriminant lF (by rw [hAlgebraMapIdentity_12]; exact isCM_5)
   have : NumberField F' := {}
@@ -124,7 +124,7 @@ theorem eqZeroOrPosExfalso_2 : JInvariantUnlikelyIntersections.G.MvPolynomialIde
     have e := congrArg (algebraMap F' ℂ) h
     rw [map_zero, ← WeierstrassCurve.map_Δ, JInvariantUnlikelyIntersections.G.MaxSynthPendingDepthMapTheory.analyticAtEqAlgebraMap, (powIdentity_169 _).2] at e
     have : l - 1 ≠ 0 := sub_ne_zero.2 hl1Impl
-    exact mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ hAlgebraMapNeZero)) (pow_ne_zero _ this) e
+    exact mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ argumentInProof_405)) (pow_ne_zero _ this) e
   have : (IsogenyEstimates.weierstrassCurveSubmodule lF).IsElliptic := ⟨isUnit_iff_ne_zero.mpr hΔ⟩
   have htop := JInvariantUnlikelyIntersections.G.weierstrassCurve_14 A B hA hU F' (IsogenyEstimates.weierstrassCurveSubmodule lF) N hno hst
   refine htop.trans ?_

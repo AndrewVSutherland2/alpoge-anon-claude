@@ -108,7 +108,7 @@ theorem expOneLeExp (h₁ : NumberFieldExpCondition_5) (h₂ : NumberFieldHouseC
     rw [← Real.exp_log (by positivity : (0 : ℝ) < 3 * finrankExp_3 F)]
     exact Real.exp_le_exp.mpr hOneIdentity_14
   have hPowEqPowSucc_5 : 3 * finrankExp_3 F * Real.exp (normFinrank v) ≤ 9 * finrankExp_3 F ^ 2 := by nlinarith
-  have differentiableOnEqExp : Real.log (3 * finrankExp_3 F) ≤ Real.log (9 * finrankExp_3 F) :=
+  have argumentInProof_397 : Real.log (3 * finrankExp_3 F) ≤ Real.log (9 * finrankExp_3 F) :=
     Real.log_le_log (by positivity) (by linarith)
   refine ⟨u * v, V, v * V, by ring, mul_ne_zero hvImpl hV, hUbImpl, ?_, ?_, ?_, ?_, ?_⟩
   ·

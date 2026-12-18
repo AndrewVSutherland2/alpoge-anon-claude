@@ -7,11 +7,11 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.submoduleInProof_47.LeLogOneAddOfNonnegMapSmulEqMulTheory
 open Matrix Complex Metric PureShimura PureShimura.L PureShimura.InvariantKernel PureShimura.SupportMonomialDegCondition
-variable {n j : ℕ} {L : LieLattice n} {x y b : MatrixMvPolynomialCondition n ℝ} {N : Seminorm ℝ (MatrixMvPolynomialCondition n ℝ)} (m : matrixInProof_2 L y N) (h : y ∈ pts L)
+variable {n j : ℕ} {L : LieLattice n} {x y b : MatrixMvPolynomialCondition n ℝ} {N : Seminorm ℝ (MatrixMvPolynomialCondition n ℝ)} (m : matrixInProof_2 L y N) (h : y ∈ periodPoints L)
 include m h
 theorem toNNRealInProof (k : b ∈ fromBlocksIdentity L y) {r : ℝ} (l : N (primrecGtUnpair_2 L y b - y) ≤ r) (l' : N b ≤ r) {u : MatrixMvPolynomialCondition n ℝ} (o : N u ≤ 1) :
     N ((matrixInProof_21 L y * matrixInProof_21 L (primrecGtUnpair_2 L y b)) *ᵥ u - u + (4 : ℝ) • ad L ℝ b *ᵥ u) ≤ 6 * r ^ 2 := by
-  have oneLtValuation : ∀ w, N (matrixInProof_21 L y *ᵥ w) ≤ N w := fun w => absLeOfSqLeSqPts (by rw [m.sq, m.sq, idealIdentity_4, idealIdentity_4, sumIffAeval h, traceIdentityTraceMulCommEq])
+  have oneLtValuation : ∀ w, N (matrixInProof_21 L y *ᵥ w) ≤ N w := fun w => absLeOfSqLeSqPts (by rw [m.sq, m.sq, idealIdentity_4, idealIdentity_4, mulVec_mulVec_eq_self h, traceIdentityTraceMulCommEq])
   have e := eq_add_of_sub_eq (subIdentity_50 k)
   obtain ⟨d, hd⟩ : ∃ d, primrecGtUnpair_2 L y b = y + d := ⟨primrecGtUnpair_2 L y b - y, by simp⟩
   rw [hd, add_sub_cancel_left] at e l
@@ -28,7 +28,7 @@ theorem toNNRealInProof (k : b ∈ fromBlocksIdentity L y) {r : ℝ} (l : N (pri
     simp only [matrixInProof_21, addIdentity_2, pow_two, add_mulVec, one_mulVec, smul_mulVec, neg_mulVec, ← mulVec_mulVec, mulVec_add, mulVec_smul,
       mulVec_sub] at analyticAtGtPolynomial h1 ⊢
     linear_combination (norm := module) (2 : ℝ) • h1 + (2 : ℝ) • h2 + (2 : ℝ) • analyticAtGtPolynomial
-  rw [hd, ← mulVec_mulVec, e1, mulVec_add, mulVec_sub, mulVec_smul, sumIffAeval h, sumIffAeval h, show ∀ a b c : MatrixMvPolynomialCondition n ℝ, a - b + c - a + b = c from
+  rw [hd, ← mulVec_mulVec, e1, mulVec_add, mulVec_sub, mulVec_smul, mulVec_mulVec_eq_self h, mulVec_mulVec_eq_self h, show ∀ a b c : MatrixMvPolynomialCondition n ℝ, a - b + c - a + b = c from
     fun a b c => by abel]
   refine (oneLtValuation _).trans ?_
   have p : ∀ {v w : MatrixMvPolynomialCondition n ℝ} {s t : ℝ}, N v ≤ s → N w ≤ t → N (ad L ℝ v *ᵥ w) ≤ s * t := fun a c =>
@@ -36,12 +36,12 @@ theorem toNNRealInProof (k : b ∈ fromBlocksIdentity L y) {r : ℝ} (l : N (pri
   rw [map_smul_eq_mul, Real.norm_two]
   linarith [(map_add_le_add N _ _).trans (add_le_add ((map_add_le_add N _ _).trans (add_le_add ((m.J _).trans (p e0 o))
     (p e0 ((m.J u).trans o)))) (p l (p l o)))]
-theorem pullPosSemidef (hx : x ∈ pts L) (l : N (x - y) ≤ 1) : ((16 : ℝ) • matrixInProof_17 L y - matrixInProof_17 L x).PosSemidef :=
+theorem pullPosSemidef (hx : x ∈ periodPoints L) (l : N (x - y) ≤ 1) : ((16 : ℝ) • matrixInProof_17 L y - matrixInProof_17 L x).PosSemidef :=
   .of_dotProduct_mulVec_nonneg (((matrixPosDef h).smul (by norm_num : (0 : ℝ) < 16)).1.sub (matrixPosDef hx).1) fun z => by
     rw [sub_mulVec, smul_mulVec, dotProduct_sub, dotProduct_smul, sub_nonneg, star_trivial, ← m.sq]
     exact (m.aevalIdentity_5 x z).trans (mul_le_mul_of_nonneg_right ((pow_le_pow_left₀ (by positivity) (by linarith : _ ≤ (2 : ℝ)) 4).trans
       (by norm_num)) (sq_nonneg _))
-theorem matrixBound_229 (algebraMapIffMul : MatrixPosDefCondition_12) (hx : x ∈ pts L) (l : N (x - y) ≤ 1) {B : Matrix (Fin n) (Fin j) ℝ} (r : B.rank = j) {δ : ℝ} {u : MatrixMvPolynomialCondition j ℝ}
+theorem matrixBound_229 (algebraMapIffMul : MatrixPosDefCondition_12) (hx : x ∈ periodPoints L) (l : N (x - y) ≤ 1) {B : Matrix (Fin n) (Fin j) ℝ} (r : B.rank = j) {δ : ℝ} {u : MatrixMvPolynomialCondition j ℝ}
     (o : N (B *ᵥ u) ≤ 1) (d0 : 0 ≤ δ) (k : ∀ z, 16 ^ 2 * δ ≤ N ((matrixInProof_21 L y * matrixInProof_21 L x) *ᵥ B *ᵥ u - B *ᵥ z) ^ 2) :
     (1 + δ) * valuationLtOne (matrixInProof_17 L y) B ^ 2 ≤ valuationLtOne (matrixInProof_17 L x) B * valuationLtOne (matrixInProof_17 L (matrixInProof_21 L y *ᵥ x)) B := by
   have i : (matrixInProof_21 L y * matrixInProof_21 L x)⁻¹ = matrixInProof_21 L x * matrixInProof_21 L y := inv_eq_right_inv (by

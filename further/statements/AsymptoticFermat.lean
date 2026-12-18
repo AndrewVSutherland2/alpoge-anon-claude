@@ -8,7 +8,7 @@ set_option maxSynthPendingDepth 3
 `d`, every `n ≥ C(d)` and every number field of degree `≤ d`, `xⁿ + yⁿ = 1` implies `xy = 0` or both
 `x` and `y` are roots of unity, where
 `C = fermatExponentBound lamIdentity_11 arithmeticExplicitInequalities_9 (rangeInProof_21 corollariesInProof_41)`.
-Proved in the source as `Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.asymptoticFermat` (project 05). -/
+Proved in the source as `Arithmetic.AckermannBounds.ExplicitConsequences.asymptoticFermat` (project 05). -/
 
 namespace AsymptoticFermat
 

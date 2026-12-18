@@ -156,7 +156,7 @@ open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
 
-theorem powLtMul [CharZero F] (w : Valuation F Γ) (δ : F → F) {b : Fin 4 → F} (s : FourTermEighthPowers.SubMatrixRelEqCases D b)
+theorem powLtMul [CharZero F] (w : Valuation F Γ) (δ : F → F) {b : Fin 4 → F} (s : FourTermEighthPowers.EighthPowerSolution D b)
     {X : Γ} (hem : FourTermEighthPowers.firstPairValuationRatio w b < 1) (h1 : (FourTermEighthPowers.firstPairValuationRatio w b * maxWronskianRatio D w b) ^ 2 ≤ X)
     (h2 : FourTermEighthPowers.firstWronskianRatio D w b * maxWronskianRatio D w b ≤ X) (h3 : FourTermEighthPowers.univSup_4 D w δ b < X) :
     FourTermEighthPowers.scaledMinorValuationRatio D w δ b 2 ^ 2 < X ∧ FourTermEighthPowers.firstWronskianRatio D w b * maxWronskianRatio D w b < X := by
@@ -169,7 +169,7 @@ theorem powLtMul [CharZero F] (w : Valuation F Γ) (δ : F → F) {b : Fin 4 →
   have hNLeP : ∀ n : ℕ, 0 < N ^ n := fun n => zero_lt_iff.2 (pow_ne_zero n hN)
   have hpreimageSub : ∀ i j, w (coordinateWronskian D b i j) ≤ E := fun i j => by
     rw [← hOneLeMul_5]; exact Finset.le_sup (f := fun q : Fin 4 × Fin 4 => w (coordinateWronskian D b q.1 q.2)) (Finset.mem_univ (i, j))
-  have hPowBound_94 : w (coordinateWronskian D b 0 1) ≠ 0 := (Valuation.ne_zero_iff w).2 (s.atTopAlgebraMap 0 1 (by decide))
+  have hPowBound_94 : w (coordinateWronskian D b 0 1) ≠ 0 := (Valuation.ne_zero_iff w).2 (s.coordinateWronskian_ne_zero 0 1 (by decide))
   have hE : E ≠ 0 := ne_of_gt (lt_of_lt_of_le (zero_lt_iff.2 hPowBound_94) (hpreimageSub 0 1))
   have hX : X ≠ 0 := ne_of_gt (lt_of_le_of_lt zero_le' h3)
   have hb0Impl : w (b 0) ≤ M := by rw [← hMatrixDistinct]; exact le_max_left _ _
@@ -263,7 +263,7 @@ theorem powLtMul [CharZero F] (w : Valuation F Γ) (δ : F → F) {b : Fin 4 →
     have h0 : w (FourTermEighthPowers.equivPermLam 2 b 0) = maxCoordinateValuation w (FourTermEighthPowers.equivPermLam 2 b) := by rw [hA]; exact hw2Impl
     unfold FourTermEighthPowers.derivativeInProof_2 at h
     rw [if_pos h0, hA] at h
-    have e : FourTermEighthPowers.equivPerm_6 D δ (FourTermEighthPowers.equivPermLam 2 b) = (FourTermEighthPowers.scaledDifferentialMinor D δ (FourTermEighthPowers.equivPermLam 2 b) 0 ^ 2 +
+    have e : FourTermEighthPowers.minorWronskianQuotientAtZero D δ (FourTermEighthPowers.equivPermLam 2 b) = (FourTermEighthPowers.scaledDifferentialMinor D δ (FourTermEighthPowers.equivPermLam 2 b) 0 ^ 2 +
         b 3 * b 0 * coordinateWronskian D b 3 1 * coordinateWronskian D b 0 1) / b 2 ^ 7 := rfl
     rw [e, map_div₀, map_pow, hw2Impl] at h
     have h' := yLtPow hN 6 h
@@ -293,7 +293,7 @@ theorem powLtMul [CharZero F] (w : Valuation F Γ) (δ : F → F) {b : Fin 4 →
     have h0 : w (FourTermEighthPowers.equivPermLam 3 b 0) = maxCoordinateValuation w (FourTermEighthPowers.equivPermLam 3 b) := by rw [hA]; exact hPowIdentity_11
     unfold FourTermEighthPowers.derivativeInProof_2 at h
     rw [if_pos h0, hA] at h
-    have e : FourTermEighthPowers.equivPerm_6 D δ (FourTermEighthPowers.equivPermLam 3 b) = (FourTermEighthPowers.scaledDifferentialMinor D δ (FourTermEighthPowers.equivPermLam 3 b) 0 ^ 2 +
+    have e : FourTermEighthPowers.minorWronskianQuotientAtZero D δ (FourTermEighthPowers.equivPermLam 3 b) = (FourTermEighthPowers.scaledDifferentialMinor D δ (FourTermEighthPowers.equivPermLam 3 b) 0 ^ 2 +
         b 2 * b 1 * coordinateWronskian D b 2 0 * coordinateWronskian D b 1 0) / b 3 ^ 7 := rfl
     rw [e, map_div₀, map_pow, hPowIdentity_11] at h
     have h' := yLtPow hN 6 h
@@ -320,7 +320,7 @@ theorem powLtMul [CharZero F] (w : Valuation F Γ) (δ : F → F) {b : Fin 4 →
     have hc2Impl : w (FourTermEighthPowers.equivPermLam 0 b 2) = maxCoordinateValuation w (FourTermEighthPowers.equivPermLam 0 b) := by rw [hA]; exact hw2Impl
     unfold FourTermEighthPowers.derivativeInProof_2 at h
     rw [if_neg hn0Impl, if_pos hc2Impl, hA] at h
-    have e : FourTermEighthPowers.equivPerm_8 D δ (FourTermEighthPowers.equivPermLam 0 b) = (b 0 ^ 7 * FourTermEighthPowers.scaledDifferentialMinor D δ b 2 ^ 2 + coordinateWronskian D b 1 3 *
+    have e : FourTermEighthPowers.minorWronskianQuotientAtTwo D δ (FourTermEighthPowers.equivPermLam 0 b) = (b 0 ^ 7 * FourTermEighthPowers.scaledDifferentialMinor D δ b 2 ^ 2 + coordinateWronskian D b 1 3 *
         (b 2 ^ 8 * b 3 * coordinateWronskian D b 0 1 + (b 0 ^ 8 - b 1 ^ 8) * b 0 * coordinateWronskian D b 1 3)) / b 2 ^ 14 := rfl
     rw [e, map_div₀, map_pow, hw2Impl] at h
     have h' := yLtPow hN 13 h
@@ -361,7 +361,7 @@ theorem powLtMul [CharZero F] (w : Valuation F Γ) (δ : F → F) {b : Fin 4 →
     have hc2Impl : w (FourTermEighthPowers.equivPermLam 1 b 2) = maxCoordinateValuation w (FourTermEighthPowers.equivPermLam 1 b) := by rw [hA]; exact hPowIdentity_11
     unfold FourTermEighthPowers.derivativeInProof_2 at h
     rw [if_neg hn0Impl, if_pos hc2Impl, hA] at h
-    have e : FourTermEighthPowers.equivPerm_8 D δ (FourTermEighthPowers.equivPermLam 1 b) = (b 1 ^ 7 * FourTermEighthPowers.scaledDifferentialMinor D δ (FourTermEighthPowers.equivPermLam 1 b) 2 ^ 2 + coordinateWronskian D b 0 2 *
+    have e : FourTermEighthPowers.minorWronskianQuotientAtTwo D δ (FourTermEighthPowers.equivPermLam 1 b) = (b 1 ^ 7 * FourTermEighthPowers.scaledDifferentialMinor D δ (FourTermEighthPowers.equivPermLam 1 b) 2 ^ 2 + coordinateWronskian D b 0 2 *
         (b 3 ^ 8 * b 2 * coordinateWronskian D b 1 0 + (b 1 ^ 8 - b 0 ^ 8) * b 1 * coordinateWronskian D b 0 2)) / b 3 ^ 14 := rfl
     rw [e, arithmeticEq_25 D δ b, map_div₀, map_pow, hPowIdentity_11] at h
     have h' := yLtPow hN 13 h

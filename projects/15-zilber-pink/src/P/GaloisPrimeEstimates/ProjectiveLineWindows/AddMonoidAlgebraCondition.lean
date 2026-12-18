@@ -124,7 +124,7 @@ theorem lamNonneg : ∀ᶠ s : Sc in subIff_2, 0 ≤ (1 + 3 / √s.t) * lo s.sub
   have h3 : s.t⁻¹ ≤ 3⁻¹ := inv_anti₀ (by norm_num) ht
   have he : s.subringMembership ≤ 1 / 9 := show s.t⁻¹ ^ 2 ≤ 1 / 9 by nlinarith [inv_pos.2 (by linarith : 0 < s.t)]
   have hl : 0 ≤ s.lam := by linarith [w.mulBoundInProof_2, w.lo_le]
-  have hAlgebraMapNeZero : 0 ≤ lo s.subringMembership s.lam := by linarith [w.mulBoundInProof_2]
+  have argumentInProof_405 : 0 ≤ lo s.subringMembership s.lam := by linarith [w.mulBoundInProof_2]
   have hw0 : 0 ≤ windowMass s.subringMembership := by linarith [w.hLe_7, w.pos]
   refine ⟨by positivity, ?_⟩
   calc (1 + 3 / √s.t) * lo s.subringMembership s.lam * windowMass s.subringMembership ≤ 4 * s.lam * s.subringMembership := by

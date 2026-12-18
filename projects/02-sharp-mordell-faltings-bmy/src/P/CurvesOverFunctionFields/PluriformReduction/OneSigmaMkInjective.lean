@@ -24,18 +24,18 @@ theorem FieldPointAbsoluteValueStrictData.continuousLeReal (hB : ElimInrConditio
   rw [div_lt_iff₀ hlr] at hq1Impl
   rw [lt_div_iff₀ hlr] at hq2Impl
   obtain ⟨ξ, hξ⟩ := hB.sIdentity_4 (c0 ^ q.num) q.den_pos
-  have hValueNeZero_17 : ξ ≠ 0 := by
+  have argumentInProof_430 : ξ ≠ 0 := by
     rintro rfl
     rw [zero_pow q.den_pos.ne'] at hξ
     exact zpow_ne_zero _ hc0 hξ.symm
-  have hv0Impl : b.1 ξ ≠ 0 := (Valuation.ne_zero_iff _).mpr hValueNeZero_17
+  have hv0Impl : b.1 ξ ≠ 0 := (Valuation.ne_zero_iff _).mpr argumentInProof_430
   have key : logLeNatAbs (b.1 ξ) = q * logLeNatAbs (b.1 c0) := by
     have e := congrArg (fun y => logLeNatAbs (b.1 y)) hξ
     simp only [map_pow, map_zpow₀, subEqCard_2, powEqMul_6] at e
     have hd : (0 : ℝ) < q.den := by exact_mod_cast q.den_pos
     rw [Rat.cast_def, div_mul_eq_mul_div, eq_div_iff hd.ne']
     linarith
-  refine ⟨ξ, hValueNeZero_17, ?_, ?_⟩
+  refine ⟨ξ, argumentInProof_430, ?_, ?_⟩
   · refine lt_of_le_of_lt (le_max_left s (s' / 2)) ?_
     by_contra hh
     push_neg at hh

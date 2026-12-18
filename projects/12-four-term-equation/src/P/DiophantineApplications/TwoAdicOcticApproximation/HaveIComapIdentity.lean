@@ -12,7 +12,7 @@ theorem haveIComapIdentity_3 : ProConditionAvoidsCentersCondition_2 := by
   have mvPolynomialInProof_10 := C.mvPolynomialInProof_10
   have existsIsUnitFactorial := C.existsIsUnitFactorial
   obtain ⟨m, cm, hm⟩ := (addSubgroupLam.contDiffAtEqFderiv_2 2 : addSubgroupLam (2 : subringInProof_32 K (a 1))).pNeNatDegree four_pos
-  have nm : mvPolynomialInProof_3 (1 / 4) = subringNorm m := (pow_left_inj₀ (mPos_2 _).le (isOfFinOrderLeSpan _) four_ne_zero).1 (by
+  have nm : twoPowNeg (1 / 4) = subringNorm m := (pow_left_inj₀ (mPos_2 _).le (isOfFinOrderLeSpan _) four_ne_zero).1 (by
     rw [mvPolynomialEqPow_2 _ 4 1 (by norm_num), ← primrecSuccNonneg_2, hm, C.n2Impl, pow_one])
   obtain ⟨k, algebraMapIdentity_6, mulIdentity_16⟩ := cm.val
   rw [nm, mulIdentity_16, siImpl, ← hz] at d1

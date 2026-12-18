@@ -188,7 +188,7 @@ private theorem subMembershipStep {z : L2Filtration L} (h : ∀ a, C.MeasurableS
     C.MeasurableSetCellCondition ((z ⊞₂ C.subMembership f).step a) :=
   (C.sEqStep_2 _).2 fun k =>
     (C.subMembership_10 k).stepInProof (fun b => (C.sEqStep_2 _).1 (h b) k) (C.subMembership_11 k f) a
-section MeasureProdCondition
+section GridEdge
 variable {z : L2Filtration L} {μ : Measure (Ω × ℝ)} [IsFiniteMeasure μ]
   (measurableSetReal : ∀ E a, MeasurableSet E → μ.real (E ×ˢ Set.Ici a) = val (C.cell E ⊓ z.step a))
   (g : Lp ℝ 2 C.ν) {g' : Ω → ℝ} (hg : Measurable g') (eg : g =ᵐ[C.ν] g')
@@ -233,7 +233,7 @@ private theorem realEqCell_2 (h : ∀ a, C.MeasurableSetCellCondition (z.step a)
     inf_comm _ (C.cell Eᶜ)] at parts
   rw [Set.sdiff_eq, Set.inter_comm, Set.inter_comm _ (_ᶜ)] at split
   exact le_antisymm inside (le_of_add_le_add_right (parts.trans (split.ge.trans (add_le_add le_rfl heightOneSpectrumValuation_9))))
-end MeasureProdCondition
+end GridEdge
 theorem realEqCell {z : L2Filtration L} (h : ∀ a, C.MeasurableSetCellCondition (z.step a)) : ∃ μ : Measure (Ω × ℝ), IsFiniteMeasure μ ∧
     μ.map Prod.fst = C.ν ∧ μ.map Prod.snd = z.rankMeasure ∧
     (∀ E a, MeasurableSet E → μ.real (E ×ˢ Set.Ici a) = val (C.cell E ⊓ z.step a)) ∧

@@ -10,7 +10,7 @@ open Arithmetic.V.EffectiveForm Arithmetic.V.valuationInProof Arithmetic.V.valua
 
 namespace SystemLeadCondition
 
-theorem powBoundInProof_278 {G : ℕ → ℕ} (hG : ValuationCondition G) (b k : ℕ) : G b ≤ G^[k + 1] b := by
+theorem powBoundInProof_278 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b k : ℕ) : G b ≤ G^[k + 1] b := by
   have hb : b ≤ G b := (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
   induction k with
   | zero => simp

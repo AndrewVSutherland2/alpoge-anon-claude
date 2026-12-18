@@ -21,7 +21,7 @@ theorem existsIsUnitFactorial_3 (σ : Std H) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀
   obtain ⟨c1, h1⟩ := Finite.exists_le fun p => (m p).natAbs
   obtain ⟨c2, h2⟩ := Finite.exists_le fun p : Fin n × Fin n × Fin l => (H.wt p.1 p.2.2 - H.wt p.2.1 p.2.2).natAbs
   obtain ⟨c3Impl, h3⟩ := Finite.exists_le fun p : Fin n × Fin n × Fin n => (H.L.c p.1 p.2.1 p.2.2).natAbs
-  exact ⟨(PureShimura.isKillingDistinct H.L ℤ).det.natAbs + 3 + c1 + c2 + c3Impl, fun c hk R _ h => ⟨σ.valuationLtOne (by omega) h, σ,
+  exact ⟨(PureShimura.killingMatrix H.L ℤ).det.natAbs + 3 + c1 + c2 + c3Impl, fun c hk R _ h => ⟨σ.valuationLtOne (by omega) h, σ,
     fun i j a b => ⟨_, _, hc ⟨(i, j), a, b⟩, isUnitIdentity h (hc _).ne ((h1 _).trans (by omega))⟩,
     fun a b k e => isUnitIdentity h e ((h2 (a, b, k)).trans (by omega)), fun i a b e => isUnitIdentity h e ((h3 (i, a, b)).trans (by omega))⟩⟩
 theorem StdIsUnitSepKaData.map (γ : StdIsUnitSepKaData H R) {R' : Type} [CommRing R'] (φ : R →+* R') : StdIsUnitSepKaData H R' := by
@@ -588,7 +588,7 @@ theorem inverseMemSubring {Λ : LtImpl l} (L : List (Fin n)) (hL : ∀ i ∈ L, 
   obtain ⟨j, hj, rfl⟩ := List.mem_map.1 hg
   exact leSupRightMvPolynomialMem (hL j hj).1 (hL j hj).2 (Subring.mem_top _)
 
-theorem valueEqZero_1311 {j k : Fin n} (h : H.wt j + H.wt k ≠ 0) : PureShimura.isKillingDistinct H.L O j k = 0 := by
+theorem valueEqZero_1311 {j k : Fin n} (h : H.wt j + H.wt k ≠ 0) : PureShimura.killingMatrix H.L O j k = 0 := by
   have : (H.L.c j * H.L.c k).trace = 0 := by
     refine Finset.sum_eq_zero fun a _ => ?_
     rw [Matrix.diag_apply, Matrix.mul_apply]
@@ -601,9 +601,9 @@ theorem valueEqZero_1311 {j k : Fin n} (h : H.wt j + H.wt k ≠ 0) : PureShimura
       have e2 := congrFun h2 t
       simp only [Pi.add_apply, Pi.zero_apply] at e1 e2 ⊢
       omega)
-  simp [PureShimura.isKillingDistinct, this]
+  simp [PureShimura.killingMatrix, this]
 
-theorem singleIdentity_148 (j k : Fin n) : (ad H.L O (Pi.single j 1) * ad H.L O (Pi.single k 1)).trace = PureShimura.isKillingDistinct H.L O j k := by
+theorem singleIdentity_148 (j k : Fin n) : (ad H.L O (Pi.single j 1) * ad H.L O (Pi.single k 1)).trace = PureShimura.killingMatrix H.L O j k := by
   rw [← traceIdentity, single_one_dotProduct, mulVec_single_one]; rfl
 
 theorem diagonalEqZero_4 {k : Fin n} (hk : H.wt k ≠ 0) (v : Fin n → O) : (diagonal v * ad H.L O (Pi.single k 1)).trace = 0 := by
@@ -625,10 +625,10 @@ theorem traceMemJ {J : Ideal O} {M : FlipCondition n O} (h : IdealCondition_9 J 
 theorem existsIdealCondition (γ : TwoFamGenSymData H O) {J J' : Ideal O} {Y : FlipCondition n O} (hY : IdealCondition_9 J Y)
     (hd : ∀ j, IdealCondition_9 J' (ad H.L O (Y *ᵥ Pi.single j 1) - (Y * ad H.L O (Pi.single j 1) - ad H.L O (Pi.single j 1) * Y))) :
     ∃ w : MatrixMvPolynomialCondition n O, SubalgebraCondition_18 J w ∧ IdealCondition_9 J' (Y - ad H.L O w) := by
-  have hdetImpl : IsUnit (PureShimura.isKillingDistinct H.L O).det := γ.isKillingDistinct
+  have hdetImpl : IsUnit (PureShimura.killingMatrix H.L O).det := γ.isKillingDistinct
   set v : MatrixMvPolynomialCondition n O := fun j => (ad H.L O (Pi.single j 1) * Y).trace
-  set y := (PureShimura.isKillingDistinct H.L O)⁻¹ *ᵥ v
-  have hy : PureShimura.isKillingDistinct H.L O *ᵥ y = v := by rw [mulVec_mulVec, mul_nonsing_inv _ hdetImpl, one_mulVec]
+  set y := (PureShimura.killingMatrix H.L O)⁻¹ *ᵥ v
+  have hy : PureShimura.killingMatrix H.L O *ᵥ y = v := by rw [mulVec_mulVec, mul_nonsing_inv _ hdetImpl, one_mulVec]
   have hSubmoduleIdentity_5 : SubalgebraCondition_18 J v := fun j => traceMemJ (idealCondition_32 hY)
   refine ⟨y, mulVecDotProduct_5 hSubmoduleIdentity_5 _, ?_⟩
   have h1 : ∀ w, (ad H.L O w * (Y - ad H.L O y)).trace = 0 := fun w => by
@@ -636,7 +636,7 @@ theorem existsIdealCondition (γ : TwoFamGenSymData H O) {J J' : Ideal O} {Y : F
     exact Finset.sum_congr rfl fun j _ => by rw [smul_mul_assoc, trace_smul, smul_eq_mul]
   set D := Y - ad H.L O y
   intro a i
-  have hcol : SubalgebraCondition_18 J' (PureShimura.isKillingDistinct H.L O *ᵥ (D *ᵥ Pi.single i 1)) := fun j => by
+  have hcol : SubalgebraCondition_18 J' (PureShimura.killingMatrix H.L O *ᵥ (D *ᵥ Pi.single i 1)) := fun j => by
     have key : (ad H.L O (Pi.single j 1) * (D * ad H.L O (Pi.single i 1) - ad H.L O (Pi.single i 1) * D)).trace = 0 := by
       have := h1 (ad H.L O (Pi.single i 1) *ᵥ Pi.single j 1)
       rw [mulIdentity_3] at this
@@ -650,9 +650,9 @@ theorem existsIdealCondition (γ : TwoFamGenSymData H O) {J J' : Ideal O} {Y : F
       simp only [D, sub_mulVec, subIdentity, mulIdentity_3]; noncomm_ring
     rw [← single_one_dotProduct j (_ *ᵥ _), traceIdentity, e2, mul_add, trace_add, key, add_zero]
     exact traceMemJ (idealCondition_32 (hd i))
-  have : D *ᵥ Pi.single i 1 = (PureShimura.isKillingDistinct H.L O)⁻¹ *ᵥ (PureShimura.isKillingDistinct H.L O *ᵥ (D *ᵥ Pi.single i 1)) := by
+  have : D *ᵥ Pi.single i 1 = (PureShimura.killingMatrix H.L O)⁻¹ *ᵥ (PureShimura.killingMatrix H.L O *ᵥ (D *ᵥ Pi.single i 1)) := by
     rw [mulVec_mulVec, nonsing_inv_mul _ hdetImpl, one_mulVec]
-  have h2 := mulVecDotProduct_5 hcol (PureShimura.isKillingDistinct H.L O)⁻¹ a
+  have h2 := mulVecDotProduct_5 hcol (PureShimura.killingMatrix H.L O)⁻¹ a
   rw [← this, mulVec_single_one] at h2
   exact h2
 end kaInProof_3
@@ -672,7 +672,7 @@ variable (u₀ : Fin l → Oˣ) (g : FlipCondition n O) (op : Fin n → Fin n)
 def inverseUnivFilter (a : Fin n → O) : FlipCondition n O :=
   singleProdProd H (Ring.inverse 2) (univFilter_71 H Λ) a * g * singleProdProd H (Ring.inverse 2) (univFilter_71 H Λ).reverse (-a)
 def inverseLogBound (M : FlipCondition n O) (i : Fin n) : O :=
-  Ring.inverse (PureShimura.isKillingDistinct H.L O i (op i)) * ((logBound_4 H u₀⁻¹ * M - 1) * ad H.L O (Pi.single (op i) 1)).trace
+  Ring.inverse (PureShimura.killingMatrix H.L O i (op i)) * ((logBound_4 H u₀⁻¹ * M - 1) * ad H.L O (Pi.single (op i) 1)).trace
 open Classical in
 def inverseInProof_3 (a : Fin n → O) : Fin n → O := fun i =>
   if H.wt i ≠ 0 ∧ H.wt i ∈ Λ then
@@ -743,14 +743,14 @@ theorem logBoundEqMul (hopImpl : ∀ i, H.wt i + H.wt (op i) = 0) {i : Fin n}
     (d : Fin n → O) (hiL : i ∈ univFilter_71 H Λ) :
     ((logBound_4 H u₀⁻¹ * (((univFilter_71 H Λ).map fun j => d j • ad H.L O (Pi.single j 1)).sum * logBound_4 H u₀ -
       logBound_4 H u₀ * ((univFilter_71 H Λ).map fun j => d j • ad H.L O (Pi.single j 1)).sum)) * ad H.L O (Pi.single (op i) 1)).trace =
-      d i * ((((subMemSubmodule u₀⁻¹ (H.wt i) : Oˣ) : O) - 1) * PureShimura.isKillingDistinct H.L O i (op i)) := by
+      d i * ((((subMemSubmodule u₀⁻¹ (H.wt i) : Oˣ) : O) - 1) * PureShimura.killingMatrix H.L O i (op i)) := by
   classical
   have hi0Impl : H.wt i ≠ 0 := ((univFilterIff_2 H Λ i).1 hiL).1
   have e1 : ∀ j, logBound_4 H u₀⁻¹ * (ad H.L O (Pi.single j 1) * logBound_4 H u₀) = ((subMemSubmodule u₀⁻¹ (H.wt j) : Oˣ) : O) • ad H.L O (Pi.single j 1) := by
     intro j
     rw [← mul_assoc, logBoundEqSingle, smul_mul_assoc, mul_assoc, logBoundEqOne_2, mul_one]
   have e2 : ∀ j, ((logBound_4 H u₀⁻¹ * (ad H.L O (Pi.single j 1) * logBound_4 H u₀ - logBound_4 H u₀ * ad H.L O (Pi.single j 1))) *
-      ad H.L O (Pi.single (op i) 1)).trace = (((subMemSubmodule u₀⁻¹ (H.wt j) : Oˣ) : O) - 1) * PureShimura.isKillingDistinct H.L O j (op i) := by
+      ad H.L O (Pi.single (op i) 1)).trace = (((subMemSubmodule u₀⁻¹ (H.wt j) : Oˣ) : O) - 1) * PureShimura.killingMatrix H.L O j (op i) := by
     intro j
     rw [mul_sub, e1, ← mul_assoc, logBoundEqOne_2, one_mul, sub_mul, trace_sub, smul_mul_assoc, trace_smul, singleIdentity_148,
       smul_eq_mul]
@@ -774,7 +774,7 @@ open PureShimura.L PureShimura.ChevalleyGroups.SumReverseKaTheory
 variable {H : SingleSubmoduleSpanCoprimeData n l} {Λ : LtImpl l} {u₀ : Fin l → Oˣ} {g : FlipCondition n O} {op : Fin n → Fin n} {I : Ideal O}
 
 theorem univFilterEqZero [IsAdicComplete I O] (hopImpl : ∀ i, H.wt i + H.wt (op i) = 0)
-    (hκ : ∀ i, H.wt i ≠ 0 → IsUnit (PureShimura.isKillingDistinct H.L O i (op i)))
+    (hκ : ∀ i, H.wt i ≠ 0 → IsUnit (PureShimura.killingMatrix H.L O i (op i)))
     (hχ : ∀ i, H.wt i ≠ 0 → H.wt i ∈ Λ → IsUnit (((subMemSubmodule u₀⁻¹ (H.wt i) : Oˣ) : O) - 1))
     (hg : IdealCondition_9 I (g - logBound_4 H u₀)) :
     ∃ L : Fin n → O, (∀ i, L i ∈ I) ∧ ∀ i ∈ univFilter_71 H Λ,
@@ -799,7 +799,7 @@ theorem univFilterEqZero [IsAdicComplete I O] (hopImpl : ∀ i, H.wt i + H.wt (o
       beta_reduce at hlinImpl
       have hr := traceMemJ (idealCondition_29 (N := ad H.L O (Pi.single (op i) 1)) (idealCondition_32 (M := logBound_4 H u₀⁻¹) hR))
       set χ := ((subMemSubmodule u₀⁻¹ (H.wt i) : Oˣ) : O)
-      set κ := PureShimura.isKillingDistinct H.L O i (op i)
+      set κ := PureShimura.killingMatrix H.L O i (op i)
       have key : inverseLogBound H u₀ op (inverseUnivFilter H Λ g a) i - inverseLogBound H u₀ op (inverseUnivFilter H Λ g b) i = Ring.inverse κ *
           (((logBound_4 H u₀⁻¹ * (inverseUnivFilter H Λ g a - inverseUnivFilter H Λ g b - (((univFilter_71 H Λ).map fun j => (a j - b j) • ad H.L O (Pi.single j 1)).sum * logBound_4 H u₀ -
             logBound_4 H u₀ * ((univFilter_71 H Λ).map fun j => (a j - b j) • ad H.L O (Pi.single j 1)).sum))) * ad H.L O (Pi.single (op i) 1)).trace +
@@ -825,7 +825,7 @@ theorem univFilterEqZero [IsAdicComplete I O] (hopImpl : ∀ i, H.wt i + H.wt (o
   have h1 : inverseLogBound H u₀ op (inverseUnivFilter H Λ g L) i = 0 := by
     have := congrArg ((((subMemSubmodule u₀⁻¹ (H.wt i) : Oˣ) : O) - 1) * ·) h0
     simpa only [mul_zero, ← mul_assoc, Ring.mul_inverse_cancel _ (hχ i hi'.1 hi'.2), one_mul] using this
-  have h2 := congrArg (PureShimura.isKillingDistinct H.L O i (op i) * ·) h1
+  have h2 := congrArg (PureShimura.killingMatrix H.L O i (op i) * ·) h1
   simpa only [inverseLogBound, mul_zero, ← mul_assoc, Ring.mul_inverse_cancel _ (hκ i hi'.1), one_mul] using h2
 end kaInProof
 
@@ -890,7 +890,7 @@ theorem logBoundEqDiagonal (v : Fin l → Oˣ) : logBound_4 H v - 1 = diagonal f
   rw [logBound_4, ← diagonal_one, diagonal_sub]
 
 theorem singleEqMul_9 {op : Fin n → Fin n} (hopImpl : ∀ i, H.wt i + H.wt (op i) = 0) {i : Fin n} (hi : H.wt i ≠ 0) (w : MatrixMvPolynomialCondition n O) :
-    (ad H.L O w * ad H.L O (Pi.single (op i) 1)).trace = w i * PureShimura.isKillingDistinct H.L O i (op i) := by
+    (ad H.L O w * ad H.L O (Pi.single (op i) 1)).trace = w i * PureShimura.killingMatrix H.L O i (op i) := by
   classical
   rw [singleIdentity_3, Finset.sum_mul, trace_sum, Finset.sum_eq_single i]
   · rw [smul_mul_assoc, trace_smul, singleIdentity_148, smul_eq_mul]
@@ -899,7 +899,7 @@ theorem singleEqMul_9 {op : Fin n → Fin n} (hopImpl : ∀ i, H.wt i + H.wt (op
   · simp
 
 theorem existsLamSubmoduleIdealCondition [IsAdicComplete I O] (γ : StdIsUnitSepKaData H O) {op : Fin n → Fin n} (hopImpl : ∀ i, H.wt i + H.wt (op i) = 0)
-    (hκ : ∀ i, H.wt i ≠ 0 → IsUnit (PureShimura.isKillingDistinct H.L O i (op i))) {u₀ : Fin l → Oˣ} {M : FlipCondition n O}
+    (hκ : ∀ i, H.wt i ≠ 0 → IsUnit (PureShimura.killingMatrix H.L O i (op i))) {u₀ : Fin l → Oˣ} {M : FlipCondition n O}
     (hM : M ∈ G H Λ (⊤ : Subring O))
     (htrImpl : ∀ i ∈ univFilter_71 H Λ, ((logBound_4 H u₀⁻¹ * M - 1) * ad H.L O (Pi.single (op i) 1)).trace = 0)
     {m : ℕ} {u₁ : Fin l → Oˣ} (h1 : IdealCondition_9 I (logBound_4 H u₁ - logBound_4 H u₀)) (h2 : IdealCondition_9 (I ^ (m + 1)) (M - logBound_4 H u₁)) :
@@ -941,13 +941,13 @@ theorem existsLamSubmoduleIdealCondition [IsAdicComplete I O] (γ : StdIsUnitSep
       rw [e1, add_mul, add_mul, add_mul, trace_add, trace_add, trace_add, singleEqMul_9 hopImpl hi] at h0
       rw [logBoundEqDiagonal (H := H) (u₀⁻¹ * u₁), diagonalEqZero_4 hRev_3, zero_add] at h0
       rw [← logBoundEqDiagonal (H := H) (u₀⁻¹ * u₁)] at h0
-      have hx : w i * PureShimura.isKillingDistinct H.L O i (op i) ∈ I ^ (m + 1 + 1) := by
-        rw [show w i * PureShimura.isKillingDistinct H.L O i (op i) = -(((logBound_4 H (u₀⁻¹ * u₁) - 1) * Y * E).trace + ((Y - ad H.L O w) * E).trace) by
+      have hx : w i * PureShimura.killingMatrix H.L O i (op i) ∈ I ^ (m + 1 + 1) := by
+        rw [show w i * PureShimura.killingMatrix H.L O i (op i) = -(((logBound_4 H (u₀⁻¹ * u₁) - 1) * Y * E).trace + ((Y - ad H.L O w) * E).trace) by
           linear_combination h0]
         refine neg_mem (add_mem ?_ (traceMemJ (idealCondition_29 hIdealConditionIdentity_2)))
         rw [show m + 1 + 1 = 1 + (m + 1) by omega, pow_add, pow_one]
         exact traceMemJ (idealCondition_29 (idealCondition_44 hd1Impl hY))
-      rw [show w i = w i * PureShimura.isKillingDistinct H.L O i (op i) * Ring.inverse (PureShimura.isKillingDistinct H.L O i (op i)) by
+      rw [show w i = w i * PureShimura.killingMatrix H.L O i (op i) * Ring.inverse (PureShimura.killingMatrix H.L O i (op i)) by
         rw [mul_assoc, Ring.mul_inverse_cancel _ (hκ i hi), mul_one]]
       exact Ideal.mul_mem_right _ _ hx
     · obtain ⟨mm, ν, cr⟩ := γ.hasFDerivAtIdentity.arithmeticActionIdentity_3 hi (hopImpl i)
@@ -1024,7 +1024,7 @@ open PureShimura.L PureShimura.ChevalleyGroups.SumReverseKaTheory
 variable {H : SingleSubmoduleSpanCoprimeData n l} {Λ : LtImpl l} {I : Ideal O}
 
 theorem subringEqMul_7 [IsAdicComplete I O] (γ : StdIsUnitSepKaData H O) {op : Fin n → Fin n} (hopImpl : ∀ i, H.wt i + H.wt (op i) = 0)
-    (hκ : ∀ i, H.wt i ≠ 0 → IsUnit (PureShimura.isKillingDistinct H.L O i (op i))) (t₀ : FlipCondition n O) (ht₀ : t₀ ∈ T H (⊤ : Subring O))
+    (hκ : ∀ i, H.wt i ≠ 0 → IsUnit (PureShimura.killingMatrix H.L O i (op i))) (t₀ : FlipCondition n O) (ht₀ : t₀ ∈ T H (⊤ : Subring O))
     (hreg : ∀ i, H.wt i ≠ 0 → H.wt i ∈ Λ → IsUnit (t₀ i i - 1)) (g : FlipCondition n O) (hDerivativeIdentity_2 : g ∈ G H Λ (⊤ : Subring O))
     (hcg : ForAllDataStdCondition I g t₀) : ∃ k ∈ G H Λ (⊤ : Subring O), ∃ t ∈ T H (⊤ : Subring O), ForAllDataStdCondition I k 1 ∧ k * g = t * k := by
   classical
@@ -1084,15 +1084,15 @@ theorem topCastZero : IsOfFinAddOrderLinearIndependent := by
   intro n l H σ
   obtain ⟨c₀, hc₀⟩ := existsIsUnitFactorial_3 σ
   choose op hopImpl hValueEqZero_15 using σ.topInProof
-  have hRingHomIdentity_3 : ∀ i, PureShimura.isKillingDistinct H.L ℤ i (op i) ≠ 0 := fun i h => hValueEqZero_15 i (by
-    have : PureShimura.isKillingDistinct H.L ℝ i (op i) = ((PureShimura.isKillingDistinct H.L ℤ i (op i) : ℤ) : ℝ) := by simp [PureShimura.isKillingDistinct]
+  have hRingHomIdentity_3 : ∀ i, PureShimura.killingMatrix H.L ℤ i (op i) ≠ 0 := fun i h => hValueEqZero_15 i (by
+    have : PureShimura.killingMatrix H.L ℝ i (op i) = ((PureShimura.killingMatrix H.L ℤ i (op i) : ℤ) : ℝ) := by simp [PureShimura.killingMatrix]
     rw [this, h, Int.cast_zero])
-  obtain ⟨c1, hc1⟩ := Finite.exists_le fun i : Fin n => (PureShimura.isKillingDistinct H.L ℤ i (op i)).natAbs
+  obtain ⟨c1, hc1⟩ := Finite.exists_le fun i : Fin n => (PureShimura.killingMatrix H.L ℤ i (op i)).natAbs
   refine ⟨c₀ + c1 + 2, by omega, fun Λ O _ I _ _ ok => ?_⟩
   have hu : IsUnit (((c₀ + c1 + 2).factorial : ℕ) : O) := ok.unit'
   have γ : StdIsUnitSepKaData H O := hc₀ _ (by omega) O hu
-  have hκ : ∀ i, H.wt i ≠ 0 → IsUnit (PureShimura.isKillingDistinct H.L O i (op i)) := fun i _ => by
-    have : PureShimura.isKillingDistinct H.L O i (op i) = ((PureShimura.isKillingDistinct H.L ℤ i (op i) : ℤ) : O) := by simp [PureShimura.isKillingDistinct]
+  have hκ : ∀ i, H.wt i ≠ 0 → IsUnit (PureShimura.killingMatrix H.L O i (op i)) := fun i _ => by
+    have : PureShimura.killingMatrix H.L O i (op i) = ((PureShimura.killingMatrix H.L ℤ i (op i) : ℤ) : O) := by simp [PureShimura.killingMatrix]
     rw [this]
     exact isUnitIdentity hu (hRingHomIdentity_3 i) ((hc1 i).trans (by omega))
   refine ⟨fun t₀ ht₀ hreg g hg hcg => subringEqMul_7 γ hopImpl hκ t₀ ht₀ hreg g hg hcg, fun y₀ y hy0 hu' hy => ?_⟩

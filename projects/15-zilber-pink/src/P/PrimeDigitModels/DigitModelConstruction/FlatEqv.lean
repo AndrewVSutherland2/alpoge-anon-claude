@@ -120,7 +120,7 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {n : ℕ}
 def zMod_30 (p : ℕ) [Fact p.Prime] (n : ℕ) : ZMod (p ^ n) ≃ (Fin n → ZMod p) :=
   Equiv.ofBijective _ (bijectiveGtZMod n)
 
-def natDegreeNeEval_2 (c c' : ZMod p) (L L' : MixedSampleSpace → ZMod (p ^ n)) : MixedSampleSpace → ZMod (p ^ n) := fun ω =>
+def digitwiseLinearCombination (c c' : ZMod p) (L L' : MixedSampleSpace → ZMod (p ^ n)) : MixedSampleSpace → ZMod (p ^ n) := fun ω =>
   (zMod_30 p n).symm (c • zMod_30 p n (L ω) + c' • zMod_30 p n (L' ω))
 
 theorem zModIdentity_33 (v : Fin n → ZMod p) {i : ℕ} (hi : i < n) :
@@ -128,11 +128,11 @@ theorem zModIdentity_33 (v : Fin n → ZMod p) {i : ℕ} (hi : i < n) :
   congrFun ((zMod_30 p n).apply_symm_apply v) ⟨i, hi⟩
 
 theorem zModIdentity_14 (c c' : ZMod p) (L L' : MixedSampleSpace → ZMod (p ^ n)) {i : ℕ} (hi : i < n) :
-    digitAt p i ∘ natDegreeNeEval_2 c c' L L' = fun ω => c * digitAt p i (L ω) + c' * digitAt p i (L' ω) := funext fun ω => by
-  simp only [Function.comp_apply, natDegreeNeEval_2, zModIdentity_33 _ hi, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; rfl
+    digitAt p i ∘ digitwiseLinearCombination c c' L L' = fun ω => c * digitAt p i (L ω) + c' * digitAt p i (L' ω) := funext fun ω => by
+  simp only [Function.comp_apply, digitwiseLinearCombination, zModIdentity_33 _ hi, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; rfl
 
 theorem zModInjectiveIffBijective {c : ZMod p} (hc : c ≠ 0) (c' : ZMod p) {L L' : MixedSampleSpace → ZMod (p ^ n)}
-    (h : IsUniformLocal (pairVariables L L')) : IsUniformLocal (pairVariables (natDegreeNeEval_2 c c' L L') L') := by
+    (h : IsUniformLocal (pairVariables L L')) : IsUniformLocal (pairVariables (digitwiseLinearCombination c c' L L') L') := by
   refine equivOfBijective (f := fun x => ((zMod_30 p n).symm (c • zMod_30 p n x.1 + c' • zMod_30 p n x.2), x.2))
     h (Finite.injective_iff_bijective.1 ?_)
   rintro ⟨a, b⟩ ⟨a', b'⟩ e
@@ -161,7 +161,7 @@ variable [W.IsDense] (D : PrimeDigitModel W) {γ γ' δ δ' : ℕ → ℝ → �
   {L L' : MixedSampleSpace → ZMod (p ^ n)}
 
 private theorem indicatorIdentityMembership (D : PrimeDigitModel W) {L L' : MixedSampleSpace → ZMod (p ^ n)} (h : IsUniformLocal (pairVariables L L')) :
-    ∃ K : Set W.M.F, SmulBoxMatrixInfixlData K ∧ (∀ γ, IsBoundedWeight p γ → ∀ i < n,
+    ∃ K : Set W.M.F, IsPairingAdditiveCone K ∧ (∀ γ, IsBoundedWeight p γ → ∀ i < n,
       D.weightedFiltration γ (digitAt p i ∘ L) ∈ K ∧ D.weightedFiltration γ (digitAt p i ∘ L') ∈ K) ∧ ∀ x ∈ K, IsPolarToInvariants x := by
   obtain ⟨K, flat, mem, topInProof_2, -⟩ := D.flat (E := fun (α : Fin n ⊕ Fin n) ω =>
     Sum.elim (fun i : Fin n => digitAt p i (L ω)) (fun i : Fin n => digitAt p i (L' ω)) α) (equivOfBijective h
@@ -191,7 +191,7 @@ theorem spanIdentity_92 (hγ : ∀ i, IsBoundedWeight p (γ i)) (hγ' : ∀ i, I
 theorem spanIdentityMemRangeEq_2 (hγ : ∀ i, IsBoundedWeight p (γ i)) (hγ' : ∀ i, IsBoundedWeight p (γ' i))
     (hle : ∀ i, ∀ μ ∈ Set.Ico (1 : ℝ) p, γ i μ ≤ γ' i μ) (h : IsUniformLocal (pairVariables L L')) {c : ZMod p}
     (hc : c ≠ 0) (c' : ZMod p) :
-    digitFiltration D n γ (natDegreeNeEval_2 c c' L L') ⊞₂ digitFiltration D n γ' L' = digitFiltration D n γ L ⊞₂ digitFiltration D n γ' L' := by
+    digitFiltration D n γ (digitwiseLinearCombination c c' L L') ⊞₂ digitFiltration D n γ' L' = digitFiltration D n γ L ⊞₂ digitFiltration D n γ' L' := by
   rw [spanIdentity_92 D hγ hγ' (zModInjectiveIffBijective hc c' h), spanIdentity_92 D hγ hγ' h]
   refine spanIdentity fun i hi => ?_
   rw [zModIdentity_14 c c' L L' (Finset.mem_range.1 hi)]
@@ -270,7 +270,7 @@ theorem zMod_64 (hγ : ∀ i, IsBoundedWeight p (γ i)) (θ : ℝ≥0) :
       hE.comp (uniqueApplySymmApply ((zMod_30 p n).symm.prodCongr (zMod_30 p n).symm))
     simp only [zMod_16]
     rw [show (zMod_30 p n).symm ∘ (fun ω => E ω + E' ω) =
-        natDegreeNeEval_2 1 1 ((zMod_30 p n).symm ∘ E) ((zMod_30 p n).symm ∘ E') from funext fun ω => by simp [natDegreeNeEval_2],
+        digitwiseLinearCombination 1 1 ((zMod_30 p n).symm ∘ E) ((zMod_30 p n).symm ∘ E') from funext fun ω => by simp [digitwiseLinearCombination],
       subringInProof_8, ← constGt_2 D θ (indepIff.1 hL).2.1]
     exact spanIdentityMemRangeEq_2 D hM (fun _ => IsBoundedWeight.const θ) (fun i μ _ => inf_le_right) hL one_ne_zero 1
   · refine spanIdentity fun i hi => ?_

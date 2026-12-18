@@ -125,7 +125,7 @@ theorem univStrictBound_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} {C : ℕ →
     intro i
     have h := oneBoundNormEmbeddingEq K 1 ((B : ℝ) + 1) ![α i] hB1 fun j => by
       fin_cases j; simpa using realInProof_99 i
-    have differentiableOnEqExp := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < (B : ℝ) + 1)
+    have argumentInProof_397 := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < (B : ℝ) + 1)
     unfold formHeightInProof
     push_cast
     linarith
@@ -230,10 +230,10 @@ theorem univStrictBound_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} {C : ℕ →
     rw [hMulLeAdd, hi₀, hs] at hOneLeMul_4
     refine lt_of_lt_of_le ?_ hOneLeMul_4
     have hq : 1 / (((2 * G * (B + 1) : ℕ) : ℝ) + 1) * Real.log ((B : ℝ) + 1) ≤ 1 / (2 * G) := by
-      have differentiableOnEqExp := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < (B : ℝ) + 1)
+      have argumentInProof_397 := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < (B : ℝ) + 1)
       rw [div_mul_eq_mul_div, one_mul, div_le_div_iff₀ (by positivity) (by positivity)]
       push_cast
-      nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity : (0 : ℝ) ≤ 2 * G)]
+      nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity : (0 : ℝ) ≤ 2 * G)]
     have hRingOfIntegersIdentity : Real.exp (-(m / (2 * G))) ≤
         Real.exp (-(1 / (((2 * G * (B + 1) : ℕ) : ℝ) + 1)) * m * Real.log ((B : ℝ) + 1)) := by
       refine Real.exp_le_exp.mpr ?_

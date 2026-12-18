@@ -345,7 +345,7 @@ private lemma aLeLog {A δ D S lintegralAddRight : ℝ} (hδ : 0 < δ) (hNormLeD
   have hHidealIdentity : R ≤ 8 * D :=
     (pow_le_pow_iff_left₀ hR.le (by positivity) (by norm_num : (6 : ℕ) ≠ 0)).1 (hDimEqAdd.trans_le hSLeMul)
   have hL : 0 ≤ log (S / lintegralAddRight) := log_nonneg ((one_le_div hValuePos_39).2 hSBound_10)
-  have differentiableOnEqExp : log (D / δ) ≤ 5 * log 2 + log (S / lintegralAddRight) / 2 := by
+  have argumentInProof_397 : log (D / δ) ≤ 5 * log 2 + log (S / lintegralAddRight) / 2 := by
     have hq : (D / δ) ^ 2 ≤ 2 ^ 10 * (S / lintegralAddRight) := by
       rw [div_pow, mul_div_assoc', div_le_div_iff₀ (by positivity) hValuePos_39]
       have := mul_le_mul_of_nonneg_left hPowBound_105 (sq_nonneg D)
@@ -522,10 +522,10 @@ private lemma twoCubicEqAdd {W : WeierstrassCurve ℂ} {e₁ e₂ e₃ : ℂ}
     twoCubic W x =
       4 * (x - (-W.b₂ / 12 + e₁)) * (x - (-W.b₂ / 12 + e₂)) * (x - (-W.b₂ / 12 + e₃)) := by
   have mulLePow : W.c₄ = W.b₂ ^ 2 - 24 * W.b₄ := rfl
-  have valueEqZero_18 : W.c₆ = -W.b₂ ^ 3 + 36 * W.b₂ * W.b₄ - 216 * W.b₆ := rfl
+  have argumentInProof_441 : W.c₆ = -W.b₂ ^ 3 + 36 * W.b₂ * W.b₄ - 216 * W.b₆ := rfl
   simp only [twoCubic]
   linear_combination (4 * (x + W.b₂ / 12) ^ 2) * hsum + (-4 * (x + W.b₂ / 12)) * h2 + 4 * h3 +
-    ((x + W.b₂ / 12) / 12) * mulLePow + (1 / 216 : ℂ) * valueEqZero_18
+    ((x + W.b₂ / 12) / 12) * mulLePow + (1 / 216 : ℂ) * argumentInProof_441
 
 theorem addIdentityLinearCombination : WeierstrassCurveCurveAreaCondition := by
   refine ⟨1152 * π, fun W hΔ ↦ ?_⟩

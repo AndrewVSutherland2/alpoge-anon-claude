@@ -265,7 +265,7 @@ theorem SiegelModularVarieties.F.hboundRangeMap : SiegelModularVarieties.F.IsDom
   intro enumInProof_2 s
   obtain ⟨r, e, b, hb, hbound⟩ := finiteDimensionalLeMul s
   refine ⟨e, ?_⟩
-  intro κ _ x c₀ d G hx1 hdegImpl hG hEvalNeZero
+  intro κ _ x c₀ d G hx1 hdegImpl hG argumentInProof_412
   obtain ⟨L, hFiniteDimensionalEqIntermediate, hDifferentiableOnStrictBound, hL⟩ := hdegImpl
   have hxL : Set.range x ⊆ L := by
     rintro _ ⟨c, rfl⟩
@@ -308,7 +308,7 @@ theorem SiegelModularVarieties.F.hboundRangeMap : SiegelModularVarieties.F.IsDom
     intro h0
     have h1 := congrArg (fun y : R => (y : ℂ)) h0
     simp only [Subalgebra.coe_mul, ZeroMemClass.coe_zero, hvalImpl] at h1
-    exact mul_ne_zero hEvalNeZero hAevalGtElim h1
+    exact mul_ne_zero argumentInProof_412 hAevalGtElim h1
   obtain ⟨D, hD0, hD⟩ := enumInProof_2 (MvPolynomial (Fin r) AlgebraicNumbersImpl) R hinj _ hh
   obtain ⟨q, hq⟩ := evalNeZero_19 (map (algebraMap AlgebraicNumbersImpl ℂ) D)
     (by simpa using (MvPolynomial.map_injective _ (algebraMap AlgebraicNumbersImpl ℂ).injective).ne hD0)

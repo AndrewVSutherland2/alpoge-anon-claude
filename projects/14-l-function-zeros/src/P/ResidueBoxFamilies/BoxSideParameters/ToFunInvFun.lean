@@ -42,11 +42,11 @@ theorem hcardSqrtGt {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ σ' :
           rw [h2]
           try rfl
       _ ≤ _ := h1
-  · intro Q' _ hQ differentiableOnEqExp J'
+  · intro Q' _ hQ argumentInProof_397 J'
     let J : ∀ k : σ, w.AtTopMeasureCondition sc (Q' (e.symm k)) ((MatrixInProof.matrixInProof_42 (g k)).of_applyInProof h η) := fun k =>
       cast (congrArg (fun u => w.AtTopMeasureCondition sc (Q' (e.symm k)) ((MatrixInProof.matrixInProof_42 (g u)).of_applyInProof h η)) (e.apply_symm_apply k))
         (J' (e.symm k))
-    have hL := S.abv (fun k => Q' (e.symm k)) (fun k => hQ (e.symm k)) (fun k => differentiableOnEqExp (e.symm k)) J
+    have hL := S.abv (fun k => Q' (e.symm k)) (fun k => hQ (e.symm k)) (fun k => argumentInProof_397 (e.symm k)) J
     have hL2 := PiCongrLeftActTheory.actComap_2 (Equiv.piCongrLeft' (fun α => ZMod (Q' α)) e) (PiCongrLeftActTheory.boxInProof_23 e q)
       (act' := zMod_2) (fun _ _ => rfl) hL
     rw [← hcard] at hL2
@@ -79,21 +79,21 @@ theorem ofApplyGtFam {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : 
     fun α j k hk => I.hValueEqZero_3 (e α.1, α.2) j k hk, fun α j k hk => I.hSubringIdentityIdentity (e α.1, α.2) j k hk,
     comap (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q) hb I.y, rationalPointComap hb I.rat, ?_, ?_, ?_, distLeAdd_comap hb I.mod,
     I.hPowLeQ⟩, ?_⟩
-  · have h0 : 0 ≤ submoduleInProof_46 I.y := by
-      unfold submoduleInProof_46
+  · have h0 : 0 ≤ uniformRadius I.y := by
+      unfold uniformRadius
       split_ifs
       · exact dist_nonneg
       · exact le_rfl
-    unfold submoduleInProof_46
+    unfold uniformRadius
     split_ifs with hx
     · exact (submoduleIdentity_5 I.y _ (comapGt hb _ hx.choose_spec)).symm.le.trans I.filterLeB
     · exact h0.trans I.filterLeB
-  · intro Q' _ hQ differentiableOnEqExp J'
+  · intro Q' _ hQ argumentInProof_397 J'
     let J : ∀ k : Φ × Fin (r + 1), w.AtTopMeasureCondition sc (Q' ((toFunInvFun_26 e r).symm k)) ((finiteIndexInProof_18 k).of_applyInProof h η) := fun k =>
       cast (congrArg (fun u => w.AtTopMeasureCondition sc (Q' ((toFunInvFun_26 e r).symm k)) ((finiteIndexInProof_18 u).of_applyInProof h η))
         ((toFunInvFun_26 e r).apply_symm_apply k)) (J' ((toFunInvFun_26 e r).symm k))
     have hL := I.abv (fun k => Q' ((toFunInvFun_26 e r).symm k)) (fun k => hQ ((toFunInvFun_26 e r).symm k))
-      (fun k => differentiableOnEqExp ((toFunInvFun_26 e r).symm k)) J
+      (fun k => argumentInProof_397 ((toFunInvFun_26 e r).symm k)) J
     have hL2 := PiCongrLeftActTheory.actComap_2 (Equiv.piCongrLeft' (fun α => ZMod (Q' α)) (toFunInvFun_26 e r))
       (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q) (act' := zMod_2) (fun _ _ => rfl) hL
     rw [← hcard] at hL2

@@ -91,13 +91,13 @@ theorem primesPadicValRat : PrimesPadicValRatCondition := by
       _ ≤ ∑ q ∈ hfin.toFinset, ∑ l, ((|padicValRat q (x l)| : ℤ) : ℝ) * Real.log (q : ℕ) := by
           refine Finset.sum_le_sum fun q hq => ?_
           obtain ⟨l, hl⟩ := (Set.Finite.mem_toFinset _).mp hq
-          have differentiableOnEqExp : 0 ≤ Real.log (q : ℕ) := Real.log_natCast_nonneg _
+          have argumentInProof_397 : 0 ≤ Real.log (q : ℕ) := Real.log_natCast_nonneg _
           have hR : (R : ℝ) ≤ ((|padicValRat q (x l)| : ℤ) : ℝ) := by exact_mod_cast hl.le
           calc (R : ℝ) * Real.log (q : ℕ) ≤ ((|padicValRat q (x l)| : ℤ) : ℝ) * Real.log (q : ℕ) :=
-                mul_le_mul_of_nonneg_right hR differentiableOnEqExp
+                mul_le_mul_of_nonneg_right hR argumentInProof_397
             _ ≤ ∑ l, ((|padicValRat q (x l)| : ℤ) : ℝ) * Real.log (q : ℕ) :=
                 Finset.single_le_sum (f := fun l => ((|padicValRat q (x l)| : ℤ) : ℝ) * Real.log (q : ℕ))
-                  (fun _ _ => mul_nonneg (by positivity) differentiableOnEqExp) (Finset.mem_univ l)
+                  (fun _ _ => mul_nonneg (by positivity) argumentInProof_397) (Finset.mem_univ l)
       _ = ∑ l, ∑ q ∈ hfin.toFinset, ((|padicValRat q (x l)| : ℤ) : ℝ) * Real.log (q : ℕ) := Finset.sum_comm
       _ ≤ ∑ l, 2 * Height.logHeight₁ (x l) :=
           Finset.sum_le_sum fun l _ => padicValRatLeHeight _ (x l)

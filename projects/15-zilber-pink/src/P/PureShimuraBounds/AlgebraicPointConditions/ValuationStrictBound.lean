@@ -47,7 +47,7 @@ theorem iffCardForm : ProjectiveModel L J θ Λ R ζ ↔ MvPolynomialIsHomogeneo
 theorem subMembershipIffModel : ProjectiveModel L J θ (congruenceSubgroup L J M) R ζ ↔ ModelInProof L J θ M R ζ :=
   ⟨fun h => ⟨h.1, h.2, h.3, h.4, h.5, h.6⟩, fun h => ⟨h.1, h.2, h.3, h.4, h.5, h.6⟩⟩
 theorem mvPolynomialCastLe (h : ProjectiveModel L J θ Λ R ζ) (l : R ≤ R') : ProjectiveModel L J θ Λ R' ζ :=
-  have s : ∀ {σ} {P : MvPolynomial σ ℤ}, TotalDegreeCondition R P → TotalDegreeCondition R' P := fun u => ⟨u.1.trans l, fun m => (u.2 m).trans (Nat.cast_le.2 l)⟩
+  have s : ∀ {σ} {P : MvPolynomial σ ℤ}, SizeAtMost R P → SizeAtMost R' P := fun u => ⟨u.1.trans l, fun m => (u.2 m).trans (Nat.cast_le.2 l)⟩
   ⟨h.card.trans l, h.form.imp fun _ u => ⟨u.1, u.2.1.trans l, u.2.2⟩, h.ne, h.sep, h.alg.imp fun _ u => ⟨u.1, s u.2.1, u.2.2⟩,
     h.eqn.imp fun _ u => u.imp fun _ u => ⟨fun P m => s (u.1 P m), u.2⟩⟩
 theorem coneIdentity_46 (m : J ∈ hermitianDomain L J') (h : ProjectiveModel L J θ Λ R ζ) : ∃ θ', ProjectiveModel L J' θ' Λ R ζ ∧ cone L J' θ' = cone L J θ := by

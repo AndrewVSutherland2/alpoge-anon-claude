@@ -78,8 +78,8 @@ theorem topLeRangeIoi {c' : ℕ} (hc' : 1 ≤ c') (hc : 2000 * (c' + 100) ≤ c)
     {D : BinaryForms.Data w.W.M k} {R B : ℝ}
     (hI : MatrixLabSubmoduleSomeData w sc.ω sc.n sc.T (g.β * sc.T ^ 2) sc.lo (sc.τ / 4) (sc.T ^ 900)⁻¹ (sc.T ^ 190)⁻¹
       (g.β * (sc.T ^ 190)⁻¹) R B divisorsImage.j divisorsImage.τ divisorsImage.b k divisorsImage.V cN D) :
-    ∀ evalFinrankIdentity : FamElimInrDepNilData, radius (evalFinrankIdentity.top w.W) ^ 2 ≤ 3 * sc.T →
-      -(k * rangeIoi_3 sc.n divisorsImage.b) - g.β ^ 2 * sc.T ^ 30 / (g.β * sc.T ^ 2) ≤ ∑ v, conePairing (D.z v) (evalFinrankIdentity.existsCharZeroIsAlgClosed w.W) := by
+    ∀ evalFinrankIdentity : RenamedBlock, radius (evalFinrankIdentity.top w.W) ^ 2 ≤ 3 * sc.T →
+      -(k * rangeIoi_3 sc.n divisorsImage.b) - g.β ^ 2 * sc.T ^ 30 / (g.β * sc.T ^ 2) ≤ ∑ v, conePairing (D.z v) (evalFinrankIdentity.smulNegCoordinateFiltration w.W) := by
   intro evalFinrankIdentity topInProof_63
   have h1 := addLeMatrix_4 hI evalFinrankIdentity topInProof_63
   have hsum := Finset.sum_le_sum fun v (_ : v ∈ (Finset.univ : Finset (Fin k))) => h1 v

@@ -39,15 +39,15 @@ theorem aevalIdentityLeCard {h : SubmoduleMaskElimMaskData L} {c : ExtSpecSubgro
   calc ∑ p ∈ s, h.logCard p * (S p).len ≤ ∑ _p ∈ s, Real.log M * ℓ := by
         refine Finset.sum_le_sum fun p hp => ?_
         have hP0 : (0 : ℝ) < ((p.1.P : ℕ) : ℝ) := by exact_mod_cast p.1.P.2.pos
-        have hAlgebraMapNeZero : 0 ≤ Real.log ((p.1.P : ℕ) : ℝ) := Real.log_natCast_nonneg _
-        have hw0 : 0 ≤ h.logCard p := div_nonneg hAlgebraMapNeZero (Nat.cast_nonneg _)
+        have argumentInProof_405 : 0 ≤ Real.log ((p.1.P : ℕ) : ℝ) := Real.log_natCast_nonneg _
+        have hw0 : 0 ≤ h.logCard p := div_nonneg argumentInProof_405 (Nat.cast_nonneg _)
         have hw : h.logCard p ≤ Real.log M := by
           have hMDivisibility_2 : Real.log ((p.1.P : ℕ) : ℝ) ≤ Real.log M := Real.log_le_log hP0 (hP p hp)
           refine le_trans ?_ hMDivisibility_2
           unfold Ext.logCard
           rcases Nat.eq_zero_or_pos (Fintype.card h.D) with h0 | h0
-          · rw [h0, Nat.cast_zero, div_zero]; exact hAlgebraMapNeZero
-          · exact div_le_self hAlgebraMapNeZero (by exact_mod_cast h0)
+          · rw [h0, Nat.cast_zero, div_zero]; exact argumentInProof_405
+          · exact div_le_self argumentInProof_405 (by exact_mod_cast h0)
         calc h.logCard p * (S p).len ≤ h.logCard p * ℓ := mul_le_mul_of_nonneg_left (hlen p hp) hw0
           _ ≤ Real.log M * ℓ := mul_le_mul_of_nonneg_right hw hℓ
     _ = s.card * (Real.log M * ℓ) := by rw [Finset.sum_const, nsmul_eq_mul]

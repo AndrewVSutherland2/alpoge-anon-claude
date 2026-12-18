@@ -67,19 +67,19 @@ theorem polynomialIdentityIdentity_40 {V : OrderEmbOfFinCondition L W} (hV : V �
 theorem tNeAlgebraMap_2 (hf : Transcendental K f) {ι : Type} [_root_.Finite ι] {a : ι → L} (ha : ∀ i, a i ∈ K⟮f⟯)
     (hNeInProof : ∃ i, a i ≠ 0) : ∃ t : K, t ≠ 0 ∧ (∀ i, ∀ V ∈ isReducedCompleteOrthogonal W f, a i / algebraMap K L t ∈ V.V) ∧
       ∃ i0, a i0 ≠ 0 ∧ ∀ V ∈ isReducedCompleteOrthogonal W f, V.V.valuation (a i0 / algebraMap K L t) = 1 := by
-  obtain ⟨valueEqZero_27, hV0⟩ := (h.closure K L W hW f hf).2.1
-  choose c hc using fun i => valuationBound_9 h hW valueEqZero_27 (a i)
+  obtain ⟨argumentInProof_442, hV0⟩ := (h.closure K L W hW f hf).2.1
+  choose c hc using fun i => valuationBound_9 h hW argumentInProof_442 (a i)
   obtain ⟨i0, hi0Impl, hmax⟩ := Set.exists_max_image {i | a i ≠ 0} (fun i => W.valuation (c i)) (Set.toFinite _) hNeInProof
   have c0 : ∀ i, a i ≠ 0 → c i ≠ 0 := fun i hi z => by
     have := hc i; simp only [z, map_zero, Valuation.zero_iff] at this; exact hi this
   have toPNeZero := (_root_.map_ne_zero (algebraMap K L)).2 (c0 i0 hi0Impl)
-  have mvPolynomialEqSum : ∀ i, a i / algebraMap K L (c i0) ∈ valueEqZero_27.V := fun i => by
+  have mvPolynomialEqSum : ∀ i, a i / algebraMap K L (c i0) ∈ argumentInProof_442.V := fun i => by
     by_cases hi : a i = 0
     · simp [hi]
-    rw [← valueEqZero_27.V.valuation_le_one_iff, map_div₀, hc i, ← map_div₀, ← map_div₀, valueEqZero_27.V.valuation_le_one_iff,
+    rw [← argumentInProof_442.V.valuation_le_one_iff, map_div₀, hc i, ← map_div₀, ← map_div₀, argumentInProof_442.V.valuation_le_one_iff,
       algebraMapMembership, ← comapIffValuation_17 W (c0 i0 hi0Impl)]
     exact hmax i hi
-  have normLeDeriv : valueEqZero_27.V.valuation (a i0 / algebraMap K L (c i0)) = 1 := by
+  have normLeDeriv : argumentInProof_442.V.valuation (a i0 / algebraMap K L (c i0)) = 1 := by
     rw [map_div₀, hc i0, div_self ((Valuation.ne_zero_iff _).2 toPNeZero)]
   have hF : ∀ i, a i / algebraMap K L (c i0) ∈ K⟮f⟯ := fun i =>
     div_mem (ha i) (IntermediateField.algebraMap_mem _ _)

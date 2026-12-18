@@ -226,14 +226,14 @@ end MeasurableSpaceMeasureCondition_4
 
 open MeasurableSpaceMeasureCondition_4 in
 theorem sumBoundClosed : ArithmeticCondition_265 := by
-  intro evalEqPow prodEqZero hG L Ω K _ _ _ _ _ t x hL hx A A' hD r n κ ν P G ι _ s IsOpenIsConnectedCondition MatrixPderivGtNotAndCases hs depInProof_133 π κ' ν' sumBound hle hκ differentiableOnEqExp
+  intro evalEqPow prodEqZero hG L Ω K _ _ _ _ _ t x hL hx A A' hD r n κ ν P G ι _ s IsOpenIsConnectedCondition MatrixPderivGtNotAndCases hs depInProof_133 π κ' ν' sumBound hle hκ argumentInProof_397
   have := hx.closed
   have ht : t ≠ 0 := fun h => hL.trans (h ▸ isAlgebraic_zero)
   have htc : ∀ c : L, t - algebraMap L Ω c ≠ 0 := fun c h =>
     hL.trans (sub_eq_zero.1 h ▸ isAlgebraic_algebraMap c)
   obtain ⟨k₀, hk⟩ := prodEqZero.redInProof_6 L Ω t hL (Fin n → Ω) ν' ⊤ sumBound
   obtain ⟨B, hB⟩ := hk k₀ le_rfl
-  obtain ⟨Z, hZImpl⟩ := differentiableOnEqExp
+  obtain ⟨Z, hZImpl⟩ := argumentInProof_397
   obtain ⟨Ψ, hΨ⟩ := depInProof_133.log
   have hU := fun V : ValuationSubring K => prodEqZero.under L Ω t hL K V
   refine ⟨P.image (π *ᵥ ·), G.image (inlInr_50 π) ∪ G.image (fun g => algebraMap Ω K t ^ k₀ • inlInr_50 π g) ∪

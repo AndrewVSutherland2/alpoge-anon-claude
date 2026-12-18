@@ -6,9 +6,9 @@ public import P.CellFunctionalCalculus.CellStabilisers.TorCell
 public import P.Framework.PointHyperplaneModels.ModelAxioms.MatrixBound
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.TendstoNhdsUniqueLeAntisymm
 public import P.Framework.SubmoduleSystems.CAT0Geometry.RadialMetricAction
-public import P.CellFunctionalCalculus.CellStabilisers.CellStab
+public import P.CellFunctionalCalculus.CellStabilisers.OppositeFiltrationPair
 public import P.ResidueGeometry.GroupActionModules.GroupWithZeroEqZeroOrUnit
-public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
+public import P.CellFunctionalCalculus.CellStabilisers.SystemEndAlgebra
 
 @[expose] public section
 
@@ -36,26 +36,26 @@ private theorem powIdentity_206 (D e : ℕ) (a : ℝ) :
   push_cast
   field_simp
 
-private def ArithmeticAllDegreesFormCondition_85 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} (N : MatrixZModCondition M) (p D : ℕ) (u : (mvPolynomialMatrix M)ˣ) : Prop :=
+private def ArithmeticAllDegreesFormCondition_85 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} (N : OppositeFiltrationPair M) (p D : ℕ) (u : (systemEndAlgebra M)ˣ) : Prop :=
   ∃ φ : ℝ → Kˣ, MeasurableSetRangeCountableCellData φ ∧ PderivGtCondition p D φ ∧ u.1 = N.instMulIdentityCard fun a => (φ a : K)
 
 section Periodic
-variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {N : MatrixZModCondition M} {D : ℕ}
+variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {N : OppositeFiltrationPair M} {D : ℕ}
 
 omit [Fact p.Prime] in
-private theorem ArithmeticAllDegreesFormCondition_85.fderivIdentity {u : (mvPolynomialMatrix M)ˣ} (h : ArithmeticAllDegreesFormCondition_85 N p D u) : ArithmeticAllDegreesFormCondition_85 N p D u⁻¹ := by
+private theorem ArithmeticAllDegreesFormCondition_85.fderivIdentity {u : (systemEndAlgebra M)ˣ} (h : ArithmeticAllDegreesFormCondition_85 N p D u) : ArithmeticAllDegreesFormCondition_85 N p D u⁻¹ := by
   obtain ⟨φ, hs, hper, hu⟩ := h
   refine ⟨fun a => (φ a)⁻¹, hs.map _, fun a => by simp only [hper a], Units.inv_eq_of_mul_eq_one_right ?_⟩
   beta_reduce
-  rw [hu, MatrixZModCondition.instMulIdentityCard, MatrixZModCondition.instMulIdentityCard, ← addIdentityIdentity (hs.map Units.val) (hs.map fun x : Kˣ => ((x⁻¹ : Kˣ) : K)),
+  rw [hu, OppositeFiltrationPair.instMulIdentityCard, OppositeFiltrationPair.instMulIdentityCard, ← addIdentityIdentity (hs.map Units.val) (hs.map fun x : Kˣ => ((x⁻¹ : Kˣ) : K)),
     ← addIdentityEqOne (C := N.framePre)]
   congr 1
   funext a
   simp
 
 omit [Fact p.Prime] in
-private theorem ArithmeticAllDegreesFormCondition_85.isOpenMemTarget {u : (mvPolynomialMatrix M)ˣ} (h : ArithmeticAllDegreesFormCondition_85 N p D u) {c : ℝ} {y : M.F} (hy : N.TorCondition p D c y) :
-    CondSuccCondition (subgroupSub u • y) y (c / (p : ℝ) ^ D) := by
+private theorem ArithmeticAllDegreesFormCondition_85.isOpenMemTarget {u : (systemEndAlgebra M)ˣ} (h : ArithmeticAllDegreesFormCondition_85 N p D u) {c : ℝ} {y : M.F} (hy : N.TorCondition p D c y) :
+    ShiftClose (subgroupSub u • y) y (c / (p : ℝ) ^ D) := by
   obtain ⟨φ, hs, hper, hu⟩ := h
   obtain ⟨ψ, hs', hLogEmbeddingIdentity, hu'⟩ := ArithmeticAllDegreesFormCondition_85.fderivIdentity ⟨φ, hs, hper, hu⟩
   refine subgroupSubIff.2 ⟨?_, ?_⟩
@@ -79,7 +79,7 @@ private theorem torInProof_6 (D e : ℕ) (s : (PrimeFieldClosure p)ˣ) :
     rw [powIdentity_206, h0]
     congr 1
     ring
-  · rw [Units.val_mul, ← map_inv, MatrixZModCondition.torEqPow, MatrixZModCondition.torEqPow, MatrixZModCondition.instMulIdentityCard, MatrixZModCondition.instMulIdentityCard, ← addIdentityIdentity]
+  · rw [Units.val_mul, ← map_inv, OppositeFiltrationPair.torEqPow, OppositeFiltrationPair.torEqPow, OppositeFiltrationPair.instMulIdentityCard, OppositeFiltrationPair.instMulIdentityCard, ← addIdentityIdentity]
     · congr 1
       funext a
       simp only [Pi.mul_apply]
@@ -92,7 +92,7 @@ private theorem torInProof_6 (D e : ℕ) (s : (PrimeFieldClosure p)ˣ) :
     · exact (MeasurableSetRangeCountableCellData.coeffFinsupp (measurable_id.mul_const _).floor).map _
     · exact (MeasurableSetRangeCountableCellData.coeffFinsupp (measurable_id.mul_const _).floor).map _
 
-private theorem gamEqSubgroupSub (D e : ℕ) (w : VectorModPow p m) (t : PrimeFieldClosure p) : ∃ u : (mvPolynomialMatrix Ω)ˣ, ArithmeticAllDegreesFormCondition_85 (X.nlImpl 0) p D u ∧
+private theorem gamEqSubgroupSub (D e : ℕ) (w : VectorModPow p m) (t : PrimeFieldClosure p) : ∃ u : (systemEndAlgebra Ω)ˣ, ArithmeticAllDegreesFormCondition_85 (X.nlImpl 0) p D u ∧
     X.gam 0 w (D + e) (subfieldInProof_7 (D + e) t) = subgroupSub u⁻¹ * X.gam 0 w D (subfieldInProof_7 D t) * subgroupSub u := by
   by_cases ht : subfieldInProof_7 (D + e) t = 0
   · have ht' : subfieldInProof_7 D t = 0 := by rw [← subfieldIdentity_11 D e, ht, zero_pow (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)]
@@ -129,7 +129,7 @@ private theorem nilEventually_2 : SubmoduleSubfieldSubfieldCondition_3 X := by
   | nil =>
     refine ⟨0, Eventually.of_forall fun D D' _ => ?_⟩
     rw [zero_div]
-    exact CondSuccCondition.reflImpl _ le_rfl
+    exact ShiftClose.reflImpl _ le_rfl
   | cons l u ih =>
     obtain ⟨C, hC⟩ := ih
     obtain ⟨c₁, h₁⟩ := existsAtTop_3 X u
@@ -142,7 +142,7 @@ private theorem nilEventually_2 : SubmoduleSubfieldSubfieldCondition_3 X := by
     rw [gamIdentity_30, hg, mul_smul, mul_smul]
     have hxy := hC (D + e) hD'
     have n₁ := (hvImpl.isOpenMemTarget (h₁.isOpenMemTarget hxy)).trans hxy.symm
-    have n₃ : CondSuccCondition (X.gam 0 l.1 D (subfieldInProof_7 D l.2) • subgroupSub v • X.finrankEqSubmodule (D + e) (submoduleSubfieldSubfield (D + e) u))
+    have n₃ : ShiftClose (X.gam 0 l.1 D (subfieldInProof_7 D l.2) • subgroupSub v • X.finrankEqSubmodule (D + e) (submoduleSubfieldSubfield (D + e) u))
         (X.gam 0 l.1 D (subfieldInProof_7 D l.2) • X.finrankEqSubmodule D (submoduleSubfieldSubfield D u)) ((c₁ + 3 * C) / (p : ℝ) ^ D) :=
       (n₁.smul _).mono (le_of_eq (by ring))
     have n₄ := hvImpl.fderivIdentity.isOpenMemTarget (h₂.isOpenMemTarget n₃.symm)

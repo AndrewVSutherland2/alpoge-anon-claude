@@ -383,7 +383,7 @@ theorem satDiv : ModelConditionCondition_62 := by
     ring
   have idealInProof_2 : ∀ k : ℕ, U.ContinuousOnClosedBallCondition (B + ((m + k : ℕ) : ℝ) • U.α) := fun k =>
     satDiv.submoduleAddMem l U hU hBf _
-  obtain ⟨P, e, hP0, houseInProof_7, hMvPolynomialEqZero_2⟩ := sat (X → ℂ) (Option (Fin (n + 1))) (satDiv.TwoNegCondition U)
+  obtain ⟨P, e, hP0, houseInProof_7, argumentInProof_415⟩ := sat (X → ℂ) (Option (Fin (n + 1))) (satDiv.TwoNegCondition U)
     (satDiv.submoduleInProof_517 U) (Submodule.span ℂ (U.isBoundedAtImInftyGtModularForm χ))
     (fun k => Submodule.span ℂ (U.countableLeIntermediateField (B + ((m + k : ℕ) : ℝ) • U.α)))
     (fun i g hg => ⟨satDiv.hfMulApply U (satDiv.cGt_7 l U hU i) hg.1,
@@ -510,7 +510,7 @@ theorem satDiv : ModelConditionCondition_62 := by
           exact (monicInProof_34.2.1 x hx).symm
       have hIndicatorIdentity : U.Ω.indicator g ∈ U.isBoundedAtImInftyGtModularForm χ :=
         hQuotOfSizeGtAlgebraMap a _ hg' (fun x hx => Set.indicator_of_notMem hx g) (by rw [hFeqImpl]; exact monicInProof_34)
-      have hg0 := hMvPolynomialEqZero_2 (satDiv.wt a) hPa _ (Submodule.subset_span hIndicatorIdentity)
+      have hg0 := argumentInProof_415 (satDiv.wt a) hPa _ (Submodule.subset_span hIndicatorIdentity)
         (by rw [satDiv.matrixEqRange_3, hFeqImpl]; exact F.2)
       refine ⟨⟨U.Ω.indicator g, hg0⟩, ?_⟩
       apply Subtype.ext

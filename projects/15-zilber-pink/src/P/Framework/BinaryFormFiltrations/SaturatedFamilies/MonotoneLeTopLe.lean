@@ -55,7 +55,7 @@ theorem matrixBound_94 (hConstBound : limInProof_3 ≤ 𝔟) {z z' : M.F} (h : �
     limInProof_3.matrixInProof_209 g z' q - limInProof_3.matrixInProof_209 g z q ≤ 𝔟.matrixInProof_209 g z' q - 𝔟.matrixInProof_209 g z q := by
   rw [matrixEqStep, matrixEqStep]
   exact integral_mono (integrableGtStep_11 ..) (integrableGtStep_11 ..) fun a =>
-    subBound_83 (SaturatedFamily.supportMemIdeal_mono hConstBound g q) (subTopUniqueLe fun _ => h _)
+    subBound_83 (SaturatedFamily.truncComap_mono hConstBound g q) (subTopUniqueLe fun _ => h _)
 
 theorem matrixIdentity_298 {g' : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (hg' : g'.det ≠ 0) {a : K}
     (h : g' 0 = a • g 0) (z : M.F) (q : ℕ) : 𝔟.matrixInProof_209 g' z q = 𝔟.matrixInProof_209 g z q := by
@@ -108,7 +108,7 @@ theorem addIdentity_260 {N : FiniteMassSubmoduleSystem.{0} K} {𝔠 : SaturatedF
 
 theorem monotoneLeTopLe : 𝔟.rank ≤ M.mass := by
   simpa [FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass, 𝔟.mulIdentity_17 (g := (1 : Matrix (Fin 2) (Fin 2) K)) (by simp)] using
-    FiniteMassSubmoduleSystem.strictMono_rank.monotone (le_top : 𝔟.supportMemIdeal 1 1 ≤ ⊤)
+    FiniteMassSubmoduleSystem.strictMono_rank.monotone (le_top : 𝔟.truncComap 1 1 ≤ ⊤)
 
 end SaturatedFamily
 end BinaryForms

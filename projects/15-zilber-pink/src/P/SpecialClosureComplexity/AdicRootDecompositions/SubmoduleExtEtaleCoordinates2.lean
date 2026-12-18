@@ -11,23 +11,23 @@ open L (MvPolynomialIsHomogeneousCondition)
 section sigmaInProof_10
 variable {n : ℕ} {L : LieLattice n} {K : Type} [Field K]
 
-theorem mEqZero_9 (hk : (isKillingDistinct L K).det ≠ 0) {M : FlipCondition n K} (hM : ∀ x y, M *ᵥ (ad L K x *ᵥ y) = 0) : M = 0 := by
+theorem mEqZero_9 (hk : (killingMatrix L K).det ≠ 0) {M : FlipCondition n K} (hM : ∀ x y, M *ᵥ (ad L K x *ᵥ y) = 0) : M = 0 := by
   let D : Submodule K (MatrixMvPolynomialCondition n K) := Submodule.span K (Set.range fun p : MatrixMvPolynomialCondition n K × MatrixMvPolynomialCondition n K => ad L K p.1 *ᵥ p.2)
   have hD : D = ⊤ := by
     by_contra hNeInProof
-    obtain ⟨f, rEqZero, hfDImpl⟩ := D.exists_le_ker_of_lt_top (lt_top_iff_ne_top.2 hNeInProof)
+    obtain ⟨f, argumentInProof_438, hfDImpl⟩ := D.exists_le_ker_of_lt_top (lt_top_iff_ne_top.2 hNeInProof)
     let w : MatrixMvPolynomialCondition n K := fun i => f (Pi.single i 1)
     have hfw : ∀ v, f v = w ⬝ᵥ v := fun v => by
       conv_lhs => rw [pi_eq_sum_univ' v]
       simp only [map_sum, map_smul, smul_eq_mul, dotProduct, w]
       exact Finset.sum_congr rfl fun i _ => mul_comm _ _
     have hu := (Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 hk)
-    let a : MatrixMvPolynomialCondition n K := (isKillingDistinct L K)⁻¹ *ᵥ w
-    have hka : isKillingDistinct L K *ᵥ a = w := by
+    let a : MatrixMvPolynomialCondition n K := (killingMatrix L K)⁻¹ *ᵥ w
+    have hka : killingMatrix L K *ᵥ a = w := by
       simp only [a]; rw [mulVec_mulVec, Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.2 hk), one_mulVec]
-    have haf : ∀ v, a ⬝ᵥ isKillingDistinct L K *ᵥ v = f v := fun v => by
+    have haf : ∀ v, a ⬝ᵥ killingMatrix L K *ᵥ v = f v := fun v => by
       rw [PureShimura.L.traceIdentityTraceMulCommEq, hfw, dotProduct_comm, hka]
-    have hYIdentity_2 : ∀ x y, a ⬝ᵥ isKillingDistinct L K *ᵥ (ad L K x *ᵥ y) = 0 := fun x y => by
+    have hYIdentity_2 : ∀ x y, a ⬝ᵥ killingMatrix L K *ᵥ (ad L K x *ᵥ y) = 0 := fun x y => by
       rw [haf]; exact hfDImpl (Submodule.subset_span ⟨(x, y), rfl⟩)
     have hxa : ∀ x, ad L K x *ᵥ a = 0 := fun x => by
       apply eq_zero_of_mulVec_eq_zero hk
@@ -42,7 +42,7 @@ theorem mEqZero_9 (hk : (isKillingDistinct L K).det ≠ 0) {M : FlipCondition n 
       have := PureShimura.L.traceIdentity (L := L) (Pi.single i 1) a
       rw [hNegZeroIdentity, mul_zero, trace_zero, single_dotProduct, one_mul] at this
       simpa using this
-    apply rEqZero
+    apply argumentInProof_438
     refine LinearMap.ext fun v => ?_
     rw [← haf, ha0, zero_dotProduct]; rfl
   have hle : D ≤ LinearMap.ker M.mulVecLin := Submodule.span_le.2 fun _ ⟨p, hp⟩ => by
@@ -52,7 +52,7 @@ theorem mEqZero_9 (hk : (isKillingDistinct L K).det ≠ 0) {M : FlipCondition n 
   have : y ∈ LinearMap.ker M.mulVecLin := hle (hD ▸ Submodule.mem_top)
   simpa using this
 
-theorem mulIdentity_892 (hk : (isKillingDistinct L K).det ≠ 0) {z z' : FlipCondition n K} (hz : z ∈ cenImpl L K) (hz' : z' ∈ cenImpl L K) :
+theorem mulIdentity_892 (hk : (killingMatrix L K).det ≠ 0) {z z' : FlipCondition n K} (hz : z ∈ cenImpl L K) (hz' : z' ∈ cenImpl L K) :
     z * z' = z' * z := by
   have hzcImpl : ∀ x, z * ad L K x = ad L K x * z := hz
   have hZModEqSpan : ∀ x, z' * ad L K x = ad L K x * z' := hz'
@@ -273,7 +273,7 @@ variable {n : ℕ} {L : LieLattice n} {l : ℕ} [Fact l.Prime] {c a β : ℕ} {B
   (d : subInProof_13 L l c a β B δ w t)
 
 include d in
-theorem detNeZero_59 : (isKillingDistinct L ℚ_[l]).det ≠ 0 := by
+theorem detNeZero_59 : (killingMatrix L ℚ_[l]).det ≠ 0 := by
   intro h0
   have := d.ok.1.2
   rw [h0, mul_zero, AbsoluteValue.map_zero, mul_zero] at this
@@ -285,13 +285,13 @@ theorem lDistinct (h0 : β = 0) : l ≠ 3 := by
   have h := d.ok.1.2
   have hc : n + 2 ≤ c := d.ok.1.1
   rw [h0, pow_zero, one_mul] at h
-  have e : (isKillingDistinct L ℚ_[3]).det = (((isKillingDistinct L ℤ).det : ℤ) : ℚ_[3]) := (Int.cast_det (isKillingDistinct L ℤ)).symm
-  have e2 : ((2 * c).factorial : ℚ_[3]) * (isKillingDistinct L ℚ_[3]).det = ((((2 * c).factorial : ℤ) * (isKillingDistinct L ℤ).det : ℤ) : ℚ_[3]) := by
+  have e : (killingMatrix L ℚ_[3]).det = (((killingMatrix L ℤ).det : ℤ) : ℚ_[3]) := (Int.cast_det (killingMatrix L ℤ)).symm
+  have e2 : ((2 * c).factorial : ℚ_[3]) * (killingMatrix L ℚ_[3]).det = ((((2 * c).factorial : ℤ) * (killingMatrix L ℤ).det : ℤ) : ℚ_[3]) := by
     rw [e]; push_cast; ring
-  have hd : ((3 : ℕ) : ℤ) ∣ ((2 * c).factorial : ℤ) * (isKillingDistinct L ℤ).det :=
+  have hd : ((3 : ℕ) : ℤ) ∣ ((2 * c).factorial : ℤ) * (killingMatrix L ℤ).det :=
     Dvd.dvd.mul_right (Int.natCast_dvd_natCast.2 (Nat.dvd_factorial (by norm_num) (by omega))) _
   have hlt := (Padic.norm_intCast_lt_one_iff (p := 3)).2 hd
-  change (1 : ℝ) ≤ ‖((2 * c).factorial : ℚ_[3]) * (isKillingDistinct L ℚ_[3]).det‖ at h
+  change (1 : ℝ) ≤ ‖((2 * c).factorial : ℚ_[3]) * (killingMatrix L ℚ_[3]).det‖ at h
   rw [e2] at h
   linarith
 
@@ -313,7 +313,7 @@ theorem normBoundInProof_95 : (l : ℝ)⁻¹ ≤ ‖(3 : ℚ_[l])‖ ∧ ‖(3 :
 
 include d in
 theorem powLeNorm_2 (D C : ℕ) (hC : D + 1 ≤ C) : ((l : ℝ) ^ β) ^ D / (l : ℝ) ^ (C * β) ≤ ‖(3 : ℚ_[l])‖ := by
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
   rcases Nat.eq_zero_or_pos β with h0 | hβ
   · subst h0
     have : ‖(3 : ℚ_[l])‖ = 1 := by
@@ -327,7 +327,7 @@ theorem powLeNorm_2 (D C : ℕ) (hC : D + 1 ≤ C) : ((l : ℝ) ^ β) ^ D / (l :
       · exact e h
     simp [this]
   · refine le_trans ?_ (normBoundInProof_95 (l := l)).1
-    rw [div_le_iff₀ (pow_pos hAlgebraMapNeZero _), le_inv_mul_iff₀ hAlgebraMapNeZero]
+    rw [div_le_iff₀ (pow_pos argumentInProof_405 _), le_inv_mul_iff₀ argumentInProof_405]
     calc (l : ℝ) * ((l : ℝ) ^ β) ^ D ≤ (l : ℝ) ^ β * ((l : ℝ) ^ β) ^ D := by
           gcongr; exact le_self_pow₀ lBound_9 (by omega)
       _ = (l : ℝ) ^ ((D + 1) * β) := by ring
@@ -469,8 +469,8 @@ theorem mulMembership_23 {RangeStepCondition_2 etaleCoordinates submoduleExt C :
     {q : SubsemiringDepSubringCondition n l} {y : MatrixMvPolynomialCondition n ℚ_[l]} (hyV : y ∈ LinearMap.range d.e.mulVecLin) (uniformPoints_2 : y ∈ lo L (-d.h) (-1))
     (hy : subringInProof (subIffIdeal l) (((l : ℝ) ^ β) ^ submoduleExt * ((l : ℝ) ^ (a + C * β))⁻¹) y) (hq : matrixInProof_7 L y q) :
     t⁻¹ * q * t ∈ d.K' := by
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
-  have integerInProof_23 : (l : ℝ) ≠ 0 := hAlgebraMapNeZero.ne'
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+  have integerInProof_23 : (l : ℝ) ≠ 0 := argumentInProof_405.ne'
   have hb0Impl : (0 : ℝ) ≤ (l : ℝ) ^ β := by positivity
   obtain ⟨realInProof_49, intermediateFieldAdjoin_53⟩ := subgroupMemInfMem d
   obtain ⟨⟨hHt, hCenIdentity_3⟩, -, -⟩ := cenIdentity_3 realInProof_49
@@ -486,7 +486,7 @@ theorem mulMembership_23 {RangeStepCondition_2 etaleCoordinates submoduleExt C :
     rw [pow_add (l : ℝ) a]; field_simp; ring
   have hz : subringInProof (subIffIdeal l) (((l : ℝ) ^ β) ^ (RangeStepCondition_2 + submoduleExt + 1) / (l : ℝ) ^ (C * β)) (t⁻¹.1 *ᵥ y) := e1 ▸ hz0Impl
   have boundedDegree_142 : ((l : ℝ) ^ β) ^ (RangeStepCondition_2 + submoduleExt + 1) / (l : ℝ) ^ (C * β) ≤ (l : ℝ) ^ β := by
-    rw [div_le_iff₀ (pow_pos hAlgebraMapNeZero _)]
+    rw [div_le_iff₀ (pow_pos argumentInProof_405 _)]
     calc ((l : ℝ) ^ β) ^ (RangeStepCondition_2 + submoduleExt + 1) = (l : ℝ) ^ β * (l : ℝ) ^ ((RangeStepCondition_2 + submoduleExt) * β) := by ring
       _ ≤ (l : ℝ) ^ β * (l : ℝ) ^ (C * β) :=
           mul_le_mul_of_nonneg_left (pow_le_pow_right₀ lBound_9 (by nlinarith)) hb0Impl
@@ -580,18 +580,18 @@ theorem matrixSubring_16 {C : ℕ} (hC : 4 ≤ C) {κ Y : SubsemiringDepSubringC
     matrixInProof_25 (subIffIdeal l) 1 Y.1 ∧ matrixInProof_25 (subIffIdeal l) |‖(3 : ℚ_[l])‖| (Y.1 - 1) ∧
     ∀ i, ∀ x ∈ lo L d.h' i, ∀ s, 0 ≤ s → subringInProof (subIffIdeal l) s x → ∃ y ∈ lo L d.h' i, subringInProof (subIffIdeal l) s y ∧
       subringInProof (subIffIdeal l) (|((l : ℝ) ^ a)⁻¹| * s) (Y.1 *ᵥ x - y) := by
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
   have hb1 := powBoundInProof_255 (l := l) β
   have hb0Impl : (0 : ℝ) ≤ (l : ℝ) ^ β := by positivity
   have hm := d.valuationLePow.2.2.2.1
   have hmi := d.valuationLePow.2.2.2.2
   have hEb : matrixInProof_25 (subIffIdeal l) ((l : ℝ) ^ β) (1 - d.e₁) := matrixInProof_581 (matrixInProof_382 matrixMatrix_2 hb1) d.valuationLePow.2.2.1
-  have hFinrankEqIsIntegralClosure : |((l : ℝ) ^ (C * β))⁻¹| = ((l : ℝ) ^ (C * β))⁻¹ := abs_of_pos (inv_pos.2 (pow_pos hAlgebraMapNeZero _))
+  have hFinrankEqIsIntegralClosure : |((l : ℝ) ^ (C * β))⁻¹| = ((l : ℝ) ^ (C * β))⁻¹ := abs_of_pos (inv_pos.2 (pow_pos argumentInProof_405 _))
   have hHahnSeriesIdentity : Y.1 - 1 = (d.t₀⁻¹ * t)⁻¹.1 * ((1 - d.e₁) * (κ.1 - 1)) * (d.t₀⁻¹ * t).1 := by
     rw [hY, show d.e₁ + (1 - d.e₁) * κ.1 = 1 + (1 - d.e₁) * (κ.1 - 1) by noncomm_ring, mul_add, add_mul, mul_one,
       Units.inv_mul, add_sub_cancel_left]
   have coeffInProof_53 : ((l : ℝ) ^ β) ^ 3 * ((l : ℝ) ^ (C * β))⁻¹ ≤ 1 := by
-    rw [mul_inv_le_iff₀ (pow_pos hAlgebraMapNeZero _), one_mul, ← pow_mul]
+    rw [mul_inv_le_iff₀ (pow_pos argumentInProof_405 _), one_mul, ← pow_mul]
     exact pow_le_pow_right₀ lBound_9 (by nlinarith)
   have hbnd : matrixInProof_25 (subIffIdeal l) ((l : ℝ) ^ β * ((l : ℝ) ^ β * |((l : ℝ) ^ (C * β))⁻¹|) * (l : ℝ) ^ β) (Y.1 - 1) := by
     rw [hHahnSeriesIdentity]; exact (hmi.mul (hEb.mul hOneStrictBound_3 hb0Impl (abs_nonneg _)) hb0Impl (by positivity)).mul hm (by positivity) hb0Impl
@@ -615,9 +615,9 @@ theorem matrixSubring_16 {C : ℕ} (hC : 4 ≤ C) {κ Y : SubsemiringDepSubringC
     rw [hY]; simp only [← mulVec_mulVec, add_mulVec, mulVec_sub, mulVec_add]; abel
   have hMulEqJ := hmi.inlIdentity (hEb.inlIdentity hHeq_2 hb0Impl (mul_nonneg (abs_nonneg _) (mul_nonneg hb0Impl hs))) hb0Impl
     (mul_nonneg hb0Impl (mul_nonneg (abs_nonneg _) (mul_nonneg hb0Impl hs)))
-  have hra : |((l : ℝ) ^ a)⁻¹| = ((l : ℝ) ^ a)⁻¹ := abs_of_pos (inv_pos.2 (pow_pos hAlgebraMapNeZero _))
+  have hra : |((l : ℝ) ^ a)⁻¹| = ((l : ℝ) ^ a)⁻¹ := abs_of_pos (inv_pos.2 (pow_pos argumentInProof_405 _))
   have isAlgebraicInProof_152 : |((l : ℝ) ^ (a + C * β))⁻¹| = ((l : ℝ) ^ a)⁻¹ * ((l : ℝ) ^ (C * β))⁻¹ := by
-    rw [abs_of_pos (inv_pos.2 (pow_pos hAlgebraMapNeZero _)), pow_add, mul_inv]
+    rw [abs_of_pos (inv_pos.2 (pow_pos argumentInProof_405 _)), pow_add, mul_inv]
   have hfin : (l : ℝ) ^ β * ((l : ℝ) ^ β * (|((l : ℝ) ^ (a + C * β))⁻¹| * ((l : ℝ) ^ β * s))) ≤
       |((l : ℝ) ^ a)⁻¹| * s := by
     rw [isAlgebraicInProof_152, hra]
@@ -634,7 +634,7 @@ section valMul_8
 variable {n : ℕ} {L : LieLattice n} {l : ℕ} [Fact l.Prime] {c a β : ℕ} {B : Prop} {δ w t : SubsemiringDepSubringCondition n l}
   (d : subInProof_13 L l c a β B δ w t)
 
-theorem subgroupEqAdd {g : SubsemiringDepSubringCondition n l} (hDerivativeIdentity_2 : g ∈ G L ℚ_[l]) (hgh : g.1 *ᵥ d.h = d.h) (hEvalEqZero : w * g = g * w) {ε : ℝ}
+theorem subgroupEqAdd {g : SubsemiringDepSubringCondition n l} (hDerivativeIdentity_2 : g ∈ G L ℚ_[l]) (hgh : g.1 *ᵥ d.h = d.h) (argumentInProof_411 : w * g = g * w) {ε : ℝ}
     (hε0 : 0 ≤ ε) (h1 : matrixInProof_25 (subIffIdeal l) ε (g.1 - 1)) (h2 : matrixInProof_25 (subIffIdeal l) ε (g⁻¹.1 - 1))
     (hε : ε * (l : ℝ) ^ β ≤ ‖(3 : ℚ_[l])‖) :
     ∃ m₁ : SubsemiringDepSubringCondition n l, m₁ ∈ subgroupInProof_7 L l ⊓ comapIffValuation_2 {δ.1, w.1} ∧ m₁⁻¹.1 = g⁻¹.1 * d.e₁ + (1 - d.e₁) := by
@@ -683,9 +683,9 @@ theorem subgroupEqAdd {g : SubsemiringDepSubringCondition n l} (hDerivativeIdent
   have hδ : m₁ ∈ comapIffValuation_2 {δ.1} := (d.ww.2.2 m₁ realInProof_59).1 hAlgebraMapBound_7 hfx
   have hwG := (cenIdentity_3 d.ww.1).2
   have hwe : w.1 * d.e₁ = d.e₁ * w.1 := (hwG.1 _ d.cut.1).symm
-  have hMem_25 : w.1 * g.1 = g.1 * w.1 := by rw [← Units.val_mul, hEvalEqZero, Units.val_mul]
+  have hMem_25 : w.1 * g.1 = g.1 * w.1 := by rw [← Units.val_mul, argumentInProof_411, Units.val_mul]
   have hMulIdentity_394 : w.1 * g⁻¹.1 = g⁻¹.1 * w.1 := by
-    have : w * g⁻¹ = g⁻¹ * w := by rw [mul_inv_eq_iff_eq_mul, mul_assoc, hEvalEqZero, inv_mul_cancel_left]
+    have : w * g⁻¹ = g⁻¹ * w := by rw [mul_inv_eq_iff_eq_mul, mul_assoc, argumentInProof_411, inv_mul_cancel_left]
     rw [← Units.val_mul, this, Units.val_mul]
   have hw1 : w.1 * m₁.1 = m₁.1 * w.1 := addIdentity_926 hMem_25 hwe
   have hw2Impl : w.1 * m₁⁻¹.1 = m₁⁻¹.1 * w.1 := addIdentity_926 hMulIdentity_394 hwe
@@ -715,11 +715,11 @@ theorem submoduleExtEtaleCoordinates (distCone : MvPolynomialSubringCondition_2)
   have hEImpl := hCE n L ℚ_[l] (subIffIdeal l) _ d.ok.1
   have hg : SubringAdjoinCondition L l β RangeStepCondition_2 c := inclInProof_2 n L ℚ_[l] (subIffIdeal l) _ d.ok.1
   intro k hk
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).pos
   have hLogEqLogNonneg_7 : (1 : ℝ) < l := by exact_mod_cast (Fact.out : l.Prime).one_lt
   have hb1 : (1 : ℝ) ≤ (l : ℝ) ^ β := powBoundInProof_255 β
   have hb0Impl : (0 : ℝ) ≤ (l : ℝ) ^ β := by positivity
-  have hUnderIdentity : (0 : ℝ) < (l : ℝ) ^ (C * β) := pow_pos hAlgebraMapNeZero _
+  have hUnderIdentity : (0 : ℝ) < (l : ℝ) ^ (C * β) := pow_pos argumentInProof_405 _
   obtain ⟨hMulNonneg, hMemUnitsIff_3, -, hValMul, hValMul_5⟩ := kMemMvPolynomial d hk
   obtain ⟨hKMembership_2, hk1Impl, hki⟩ := gMemMatrix hMulNonneg
   obtain ⟨hPowEqBy_40, hMatrix_36⟩ := matrixInProof_668 hMulNonneg
@@ -746,7 +746,7 @@ theorem submoduleExtEtaleCoordinates (distCone : MvPolynomialSubringCondition_2)
   have hSubmoduleExtEqBy : ((l : ℝ) ^ β) ^ submoduleExt ≤ (l : ℝ) ^ (C * β) := by
     rw [← pow_mul]; exact pow_le_pow_right₀ lBound_9 (by rw [mul_comm C β]; exact Nat.mul_le_mul_left β (by omega))
   have hbrImpl : ((l : ℝ) ^ β) ^ submoduleExt * ((l : ℝ) ^ (a + C * β))⁻¹ < 1 := by
-    rw [mul_inv_lt_iff₀ (pow_pos hAlgebraMapNeZero _), one_mul]
+    rw [mul_inv_lt_iff₀ (pow_pos argumentInProof_405 _), one_mul]
     exact hSubmoduleExtEqBy.trans_lt (pow_lt_pow_right₀ hLogEqLogNonneg_7 (by have := d.ok.2; omega))
   have argumentInProof_6 : ∀ i, CondSuccCondition (subIffIdeal l) ((l : ℝ) ^ (a + C * β))⁻¹
       (LinearMap.range d.e.mulVecLin ⊓ lo L (k⁻¹.1 *ᵥ d.h) i) (lo L d.h i) ∧
@@ -793,7 +793,7 @@ theorem submoduleExtEtaleCoordinates (distCone : MvPolynomialSubringCondition_2)
     rw [show w * (k * u * u') = (w * k) * u * u' by group, hwk]; group
   have e2 : k * (w * u) * u' = k * u * (w * u') := by rw [mulIdentity_518 d hEImpl.2.1 hu]; group
   have e3Impl : k * u * (w * u') = k * u * u' * w := by rw [mulIdentity_518 d hEImpl.2.1 hu']; group
-  have hEvalEqZero : w * (k * u * u') = (k * u * u') * w := e1.trans (e2.trans e3Impl)
+  have argumentInProof_411 : w * (k * u * u') = (k * u * u') * w := e1.trans (e2.trans e3Impl)
   have hPowStrictBound_2 : ((l : ℝ) ^ β) ^ (prodMapInProof + submoduleExt + 1) * ((l : ℝ) ^ (C * β))⁻¹ * (l : ℝ) ^ β ≤ ‖(3 : ℚ_[l])‖ := by
     have := powLeNorm_2 d (prodMapInProof + submoduleExt + 2) C (by omega)
     rw [div_eq_mul_inv] at this
@@ -831,7 +831,7 @@ theorem submoduleExtEtaleCoordinates (distCone : MvPolynomialSubringCondition_2)
   have hDir_3 : matrixInProof_25 (subIffIdeal l) (((l : ℝ) ^ β) ^ (prodMapInProof + submoduleExt + 1) * ((l : ℝ) ^ (C * β))⁻¹) ((k * u * u')⁻¹.1 - 1) := by
     rw [show (k * u * u')⁻¹ = (u'⁻¹ * u⁻¹) * k⁻¹ by group, Units.val_mul]
     simpa using matrixMax (matrixInProof_667 hvu hIsCoprimeIffSupEq) hOneIdentity_14 hvu hε0 hε0
-  obtain ⟨m₁, hm₁, hValMul_6⟩ := subgroupEqAdd d hDerivativeIdentity_2 hgh hEvalEqZero hε0 hg1 hDir_3 hPowStrictBound_2
+  obtain ⟨m₁, hm₁, hValMul_6⟩ := subgroupEqAdd d hDerivativeIdentity_2 hgh argumentInProof_411 hε0 hg1 hDir_3 hPowStrictBound_2
   have hSubmoduleExtEqBy_2 : ((l : ℝ) ^ β) ^ submoduleExt * (((l : ℝ) ^ (C * β))⁻¹ * (l : ℝ) ^ β) ≤ ((l : ℝ) ^ (C / 2 * β))⁻¹ := by
     have hh : C / 2 + (submoduleExt + 1) ≤ C := by omega
     have key : (l : ℝ) ^ (C / 2 * β) * ((l : ℝ) ^ β) ^ (submoduleExt + 1) ≤ (l : ℝ) ^ (C * β) := by
@@ -840,7 +840,7 @@ theorem submoduleExtEtaleCoordinates (distCone : MvPolynomialSubringCondition_2)
         calc C / 2 * β + β * (submoduleExt + 1) = (C / 2 + (submoduleExt + 1)) * β := by ring
           _ ≤ C * β := Nat.mul_le_mul_right β hh)
     calc _ = ((l : ℝ) ^ β) ^ (submoduleExt + 1) * ((l : ℝ) ^ (C * β))⁻¹ := by ring
-      _ ≤ _ := by rw [mul_inv_le_iff₀ hUnderIdentity, le_inv_mul_iff₀ (pow_pos hAlgebraMapNeZero _)]; exact key
+      _ ≤ _ := by rw [mul_inv_le_iff₀ hUnderIdentity, le_inv_mul_iff₀ (pow_pos argumentInProof_405 _)]; exact key
   have hUn := subfieldInProof_90 hHUIdentity_2.2.2.1 hSubmoduleExtEqBy_2
 
   obtain ⟨realInProof_49, -⟩ := subgroupMemInfMem d

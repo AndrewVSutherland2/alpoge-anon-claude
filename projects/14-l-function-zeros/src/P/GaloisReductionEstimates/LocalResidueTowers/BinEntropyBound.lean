@@ -223,7 +223,7 @@ theorem binEntropyBound (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCond
     intro j
     rw [Real.coe_toNNReal']
     exact max_le (F.hMulBound j) (mul_pos hβ hZ0).le
-  have rEqZero : 0 ≤ 2 * ZeroFreeHalfPlane.binEntropyBound ((E.Z ^ (k + 5)) ^ 40)⁻¹ ((E.Z ^ (k + 5)) ^ 20) :=
+  have argumentInProof_438 : 0 ≤ 2 * ZeroFreeHalfPlane.binEntropyBound ((E.Z ^ (k + 5)) ^ 40)⁻¹ ((E.Z ^ (k + 5)) ^ 20) :=
     mul_nonneg (by norm_num) (Real.sqrt_nonneg _)
   have hD1 : dist F.spanUniv_14 (spanUniv_19 F) ≤ ∑ j : Fin F.S.r,
       ((F.σ j).toNNReal : ℝ) * (2 * ZeroFreeHalfPlane.binEntropyBound ((E.Z ^ (k + 5)) ^ 40)⁻¹ ((E.Z ^ (k + 5)) ^ 20)) := by
@@ -234,7 +234,7 @@ theorem binEntropyBound (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCond
   have hD2Impl : ∑ j : Fin F.S.r,
       ((F.σ j).toNNReal : ℝ) * (2 * ZeroFreeHalfPlane.binEntropyBound ((E.Z ^ (k + 5)) ^ 40)⁻¹ ((E.Z ^ (k + 5)) ^ 20)) ≤
       ∑ _j : Fin F.S.r, E.g.β * E.Z * (2 * (2 * ((E.Z ^ (k + 5)) ^ 10)⁻¹)) :=
-    Finset.sum_le_sum fun j _ => mul_le_mul (hσ j) (by linarith) rEqZero (mul_pos hβ hZ0).le
+    Finset.sum_le_sum fun j _ => mul_le_mul (hσ j) (by linarith) argumentInProof_438 (mul_pos hβ hZ0).le
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hD2Impl
   have hr : (F.S.r : ℝ) ≤ E.Z := by
     rw [F.r_eq]

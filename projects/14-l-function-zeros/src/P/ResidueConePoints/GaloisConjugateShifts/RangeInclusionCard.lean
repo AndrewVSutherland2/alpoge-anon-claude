@@ -200,8 +200,8 @@ theorem isRat_approximable_of_uniformLocal (w : PairMemDomUpperData L) (sc : Ult
     le_trans (mul_le_mul_of_nonneg_left (Real.log_le_log (by linarith) hBasicOpenEqBy) (by linarith)) hScInProof_12
   have hPowEqOneLePow_33 : 4 * S ^ 20 ≤ S ^ 80 := by
     have : (4 : ℝ) ≤ S ^ 60 := le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hSBound_3 60)
-    have memComplSingletonIff : 0 ≤ S ^ 20 := by positivity
-    calc 4 * S ^ 20 ≤ S ^ 60 * S ^ 20 := mul_le_mul_of_nonneg_right this memComplSingletonIff
+    have argumentInProof_436 : 0 ≤ S ^ 20 := by positivity
+    calc 4 * S ^ 20 ≤ S ^ 60 * S ^ 20 := mul_le_mul_of_nonneg_right this argumentInProof_436
       _ = S ^ 80 := by ring
   have hCardEqBy_97 : PrimePowersLe sc.ω S sc.n (baseModulus q g S) := fun P hP => le_trans (hr.factorialBound P hP) argumentInProof_252
   have hNonnegativeEqBy_4 : ∀ P ∈ sc.ω.S, 4 * ((P : ℕ) : ℝ) ^ sc.n * S ^ 20 ≤ boxModulus q g S m := by

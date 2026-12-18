@@ -200,14 +200,14 @@ theorem distLePow_58 {q₀ realInProof_178 Q₀ : ℕ} [NeZero q₀] [NeZero rea
     push_cast
     rfl
   have hq0Impl : (0 : ℝ) < q₀ := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q₀)
-  have hConstantCoeffEqZero_2 : (0 : ℝ) < realInProof_178 := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne realInProof_178)
+  have argumentInProof_408 : (0 : ℝ) < realInProof_178 := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne realInProof_178)
   have hcoordEach_2 : (1 : ℝ) ≤ sc.T ^ 4 := one_le_pow₀ (by linarith)
   have hExpBound_10 : (1 : ℝ) ≤ sc.T ^ 10 := one_le_pow₀ (by linarith)
-  have hqqImpl : (realInProof_178 : ℝ) ≤ q₀ := le_trans (le_mul_of_one_le_right hConstantCoeffEqZero_2.le hcoordEach_2) hq
+  have hqqImpl : (realInProof_178 : ℝ) ≤ q₀ := le_trans (le_mul_of_one_le_right argumentInProof_408.le hcoordEach_2) hq
   have hqQ : (q₀ : ℝ) ≤ Q₀ := le_trans (le_mul_of_one_le_right hq0Impl.le hExpBound_10) hQ
   have l1 : Real.log q₀ ≤ sc.T ^ (1 / 1000 : ℝ) := (Real.log_le_log hq0Impl hqQ).trans hLogLePow_11
-  have l2Impl : Real.log realInProof_178 ≤ Real.log q₀ := Real.log_le_log hConstantCoeffEqZero_2 hqqImpl
-  rw [Real.log_mul hq0Impl.ne' hConstantCoeffEqZero_2.ne'] at hLamEqLamSubmodule
+  have l2Impl : Real.log realInProof_178 ≤ Real.log q₀ := Real.log_le_log argumentInProof_408 hqqImpl
+  rw [Real.log_mul hq0Impl.ne' argumentInProof_408.ne'] at hLamEqLamSubmodule
   have hd : dist (θ • entropyFiltration w.A.toGaussianGeometry (fun o => (Z o, X o))) (hXInProof_21.Y X) ≤
       radius (θ • entropyFiltration w.A.toGaussianGeometry (fun o => (Z o, X o))) + radius (hXInProof_21.Y X) := by
     have := dist_triangle (θ • entropyFiltration w.A.toGaussianGeometry (fun o => (Z o, X o))) 0 (hXInProof_21.Y X)

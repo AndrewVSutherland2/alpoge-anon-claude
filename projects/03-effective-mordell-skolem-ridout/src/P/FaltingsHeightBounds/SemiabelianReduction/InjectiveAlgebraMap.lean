@@ -20,7 +20,7 @@ theorem injectiveAlgebraMap_7 : IsFractionRingEssFiniteTypeCondition := by
   have hAlgebraicIndependentEqOfComp_2 : AlgebraicIndependent k x := hind.of_comp g
   rw [injective_iff_map_eq_zero]
   intro f hf
-  by_contra rEqZero
+  by_contra argumentInProof_438
   have htrImpl : Transcendental (Algebra.adjoin k (Set.range x)) f := by
     rintro ⟨p, hp, hpf⟩
     obtain ⟨q, hpq, hq⟩ :=
@@ -28,7 +28,7 @@ theorem injectiveAlgebraMap_7 : IsFractionRingEssFiniteTypeCondition := by
     rw [map_zero, sub_zero, Polynomial.X_dvd_iff] at hq
     have hqf : Polynomial.aeval f q = 0 := by
       rw [hpq, map_zero, sub_zero, map_mul, map_pow, Polynomial.aeval_X] at hpf
-      exact (mul_eq_zero.mp hpf).resolve_left (pow_ne_zero _ rEqZero)
+      exact (mul_eq_zero.mp hpf).resolve_left (pow_ne_zero _ argumentInProof_438)
     obtain ⟨r, hr⟩ := Polynomial.X_dvd_sub_C (p := q)
     have hq' : q = Polynomial.X * r + Polynomial.C (q.coeff 0) := by rw [← hr]; ring
     rw [hq', map_add, map_mul, Polynomial.aeval_X, Polynomial.aeval_C] at hqf

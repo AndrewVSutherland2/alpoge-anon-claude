@@ -56,9 +56,9 @@ theorem mvPolynomialAlgebraMap_13 : NatDegreeCastRingHomCondition_2 := by
   have hf : ψ Φ = g.map (Int.castRingHom ℚ) := mvPolynomialEqCastRingHom_7 g
   have hfdegImpl : (g.map (Int.castRingHom ℚ)).natDegree = g.natDegree :=
     Polynomial.natDegree_map_eq_of_injective (RingHom.injective_int _) g
-  have rEqZero : g.map (Int.castRingHom ℚ) ≠ 0 := by
+  have argumentInProof_438 : g.map (Int.castRingHom ℚ) ≠ 0 := by
     intro h; rw [h, Polynomial.natDegree_zero] at hfdegImpl; omega
-  have mvPowerSeriesConstantCoeff_4 : Φ ≠ 0 := by intro h; rw [h, map_zero] at hf; exact rEqZero hf.symm
+  have mvPowerSeriesConstantCoeff_4 : Φ ≠ 0 := by intro h; rw [h, map_zero] at hf; exact argumentInProof_438 hf.symm
   have hy0 : y ≠ 0 := by rintro rfl; simp at hz; exact mvPowerSeriesConstantCoeff_4 hz
   have hz0Impl : z ≠ 0 := by rintro rfl; simp at hz; exact mvPowerSeriesConstantCoeff_4 hz
   have himgImpl : ψ y * ψ y * ψ z = g.map (Int.castRingHom ℚ) := by rw [← hf, hz, map_mul, map_mul]

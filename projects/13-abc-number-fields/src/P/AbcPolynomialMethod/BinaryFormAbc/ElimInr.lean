@@ -35,7 +35,7 @@ private theorem wittVectorMemSubmoduleDep (r m q : ℕ) (g₀ : WittVector p K)
   exact div_le_div_of_nonneg_right hcard hpmImpl.le
 
 theorem wittVectorCoeff (hP : PrimeWittVectorCondition_14) (hH : PrimeMvPolynomialCondition_4) : PrimeWittVectorCondition_3 := by
-  intro p _ K _ r m k q g₀ θ v ρ j₀ c' Y w P N₀ D Λ Γ hw hG hMvPolynomialEqZero_2 hN hValueEqZero_19 hΛ hΓ hx0 hx1 hNatDegreeIdentity_11
+  intro p _ K _ r m k q g₀ θ v ρ j₀ c' Y w P N₀ D Λ Γ hw hG argumentInProof_415 hN hValueEqZero_19 hΛ hΓ hx0 hx1 hNatDegreeIdentity_11
   set y := wittVector_14 p K r m g₀ θ v with hy
   set c := y.coeff 0 ^ (m + 1) with hc
   set x : Pt p (Fin 2) (idealMvPowerSeries K (arithmeticInProof_2 r m)) :=
@@ -45,7 +45,7 @@ theorem wittVectorCoeff (hP : PrimeWittVectorCondition_14) (hH : PrimeMvPolynomi
   set e : Pt p (Fin 2) (idealMvPowerSeries K (arithmeticInProof_2 r m)) :=
       ![0, WittVector.map C c' * aevalAevalIdentity p K r m ρ j₀ * w] with he
   have evalEqNatDegree : c ^ N₀ * ev K _ (aevalIdentity_29 p K r m) P = ev K _ (x + e) P := by
-    rw [← depAevalIdentity_2 p K (depInProof 2 (m + 1)) _ (aevalIdentity_29 p K r m) c N₀ P hMvPolynomialEqZero_2]
+    rw [← depAevalIdentity_2 p K (depInProof 2 (m + 1)) _ (aevalIdentity_29 p K r m) c N₀ P argumentInProof_415]
     refine congrArg (fun f => f P) (evalIdentity_5 (K := K) (dep := depInProof 2 (m + 1))
       (z := fun l => WittVector.teichmuller p c * aevalIdentity_29 p K r m l) (z' := x + e) ?_)
     refine Fin.forall_fin_two.2 ⟨?_, ?_⟩
@@ -59,7 +59,7 @@ theorem wittVectorCoeff (hP : PrimeWittVectorCondition_14) (hH : PrimeMvPolynomi
     rw [← pow_add, Nat.sub_add_cancel hN, hc, ← pow_mul]
     ring_nf
   have hAddBound_17 := hH p K r m k ρ j₀ c' P x w D Λ Γ
-    (Arithmetic.BinaryForms.WittVectorWeights.PrimeWittVectorCondition_3.pMemSubmoduleDep_3 hMvPolynomialEqZero_2 hN) hValueEqZero_19 hΛ hΓ
+    (Arithmetic.BinaryForms.WittVectorWeights.PrimeWittVectorCondition_3.pMemSubmoduleDep_3 argumentInProof_415 hN) hValueEqZero_19 hΛ hΓ
     (by intro i; fin_cases i; exacts [hx0, hx1]) hNatDegreeIdentity_11
   have hFinrankIntermediateField : c ^ (p ^ m * D - N₀) ∈ submoduleDep p (arithmeticInProof_2 r m) K 1 ((m + 1) * q * D) := by
     have h1 := powMemDep (powMemDep (wittVectorMemSubmoduleDep r m q g₀ θ v) (m + 1)) (p ^ m * D - N₀)

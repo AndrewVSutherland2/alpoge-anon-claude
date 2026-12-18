@@ -7,7 +7,7 @@ import P.EffectiveAbelianVarieties.ComplexUniformization.EvalEqProd
 import P.EffectiveAbelianVarieties.ComplexUniformization.ProdGt
 import P.EffectiveAbelianVarieties.ComplexTori.HomExtOfCompEq
 import P.EffectiveAbelianVarieties.ComplexUniformization.GradedAlgebraGtHomogeneous
-import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.Invariant
+import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.IsGaloisAlgebraicNumbers
 
 namespace ChartsAndUniformization
 
@@ -29,7 +29,7 @@ theorem toUnitEqZero_2 (h0 : x 0 ≠ 0)
     ∃ z : 𝟙_ (Over (Spec (.of k))) ⟶ X, θ (toUnit _ ≫ z) = 0 := by
   obtain ⟨j, hj⟩ := Function.ne_iff.1 h0
   have m : ∀ i, x 0 i / x 0 j ∈ k := fun i => by
-    have := C2Impl.detIdentityLeM ℚ
+    have := C2Impl.isGalois_algebraicNumbers ℚ
     rw [← InfiniteGalois.fixedField_fixingSubgroup k, IntermediateField.mem_fixedField_iff]
     intro γ hγ
     obtain ⟨u, u0, hu⟩ := smImpl ⟨γ.toRingEquiv, (IntermediateField.mem_fixingSubgroup_iff _ _).1 hγ⟩

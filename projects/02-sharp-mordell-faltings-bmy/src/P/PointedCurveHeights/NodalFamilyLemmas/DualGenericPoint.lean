@@ -216,13 +216,13 @@ theorem dualGenericPoint : TangentProCondition := by
     ⟨fun a b hab => hinj (congrArg Subtype.val hab), subalgebraInProof_8.hom.rangeRestrict_surjective⟩
   let incl : Wa →+* subalgebraInProof_8.hom.range :=
     Wa.val.toRingHom.codRestrict _ fun w => RingHom.mem_range.2 (hsub w.1 w.2)
-  let valueNeZero_2 : Wa →+* R := d.hom.comp (e.symm.toRingHom.comp incl)
+  let argumentInProof_443 : Wa →+* R := d.hom.comp (e.symm.toRingHom.comp incl)
   have he : ∀ a (w : Wa), subalgebraInProof_8 a = w → e.symm (incl w) = a := by
     intro a w haw
     rw [RingEquiv.symm_apply_eq]
     apply Subtype.ext
     exact haw.symm
-  refine ⟨{ valueNeZero_2 with commutes' := fun c => ?_ }, fun a => ?_⟩
+  refine ⟨{ argumentInProof_443 with commutes' := fun c => ?_ }, fun a => ?_⟩
   · show d (e.symm (incl (algebraMap E Wa c))) = algebraMap E R c
     rw [he _ (algebraMap E Wa c) (countInProof c).symm]
     have := congrArg (fun m => m.hom ((Scheme.ΓSpecIso (.of E)).inv c)) (hpo.inr_desc commRingCatOfHom specCommRingCat_10 hAppLEIdentity)

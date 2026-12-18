@@ -48,11 +48,11 @@ private lemma withZeroIdentity_15 {τ : L ≃+* L}
   have ht0Impl : t ≠ 0 := fun h => WithZero.exp_ne_zero (by rw [← ht, h, map_zero])
   set m := WithZero.log (w.valuation L x)
   have hy : x * t ^ m ≠ 0 := mul_ne_zero hx (zpow_ne_zero _ ht0Impl)
-  have differentiableOnEqExp : WithZero.log (w.valuation L (x * t ^ m)) = 0 := by
+  have argumentInProof_397 : WithZero.log (w.valuation L (x * t ^ m)) = 0 := by
     rw [withZeroIdentity_12 hx (zpow_ne_zero _ ht0Impl), withZeroIdentity_14, ht, WithZero.log_exp]
     ring
   have hYIdentity_3 := withZeroIff_4 hτ hy
-  rw [differentiableOnEqExp] at hYIdentity_3
+  rw [argumentInProof_397] at hYIdentity_3
   have h0 : WithZero.log (w.valuation L (τ (x * t ^ m))) = 0 :=
     le_antisymm (hYIdentity_3.1.mpr le_rfl) (hYIdentity_3.2.mpr le_rfl)
   have hInlEqBy : τ x ≠ 0 := by simpa using hx

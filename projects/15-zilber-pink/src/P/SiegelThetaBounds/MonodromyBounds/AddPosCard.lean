@@ -158,7 +158,7 @@ theorem sMemEval (modInProof : CharZeroIsAlgClosedCondition_10) (hST : CharZeroI
       fun σ h1 h2 => hAlgebraMapIdentity_18 _ (hB σ h1 (hE _ (fun i => ?_) h2 fun ht => hex ht σ h1))
     simpa [mvPolynomialInProof_8] using (overInProof_2 pMemIdeal σ (MvPolynomial.X i)).1
   have l2Impl : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
-  have differentiableOnEqExp : Real.log (2 ^ E * 2 ^ (X * D)) ≤ (E + X * D : ℕ) := by
+  have argumentInProof_397 : Real.log (2 ^ E * 2 ^ (X * D)) ≤ (E + X * D : ℕ) := by
     rw [← pow_add, Real.log_pow]
     exact mul_le_of_le_one_right (Nat.cast_nonneg _) l2Impl
   have a1 : (1 : ℝ) ≤ (X * D : ℕ) := Nat.one_le_cast.2 hMulEqMulPos
@@ -245,13 +245,13 @@ theorem addPosCard : PowerSeriesSubIffCondition := by
     have hd' : (Q : ℝ) + 1 + Q ^ 2 * ((Q ^ 3 * P : ℕ) : ℝ) ^ e t ≤ P ^ d t := by exact_mod_cast hd
     have valuationSubringInProof_4 : (1 : ℝ) ≤ Q := Nat.one_le_cast.2 IsNoetherianRingIsAlgebraicCondition
     have MatrixIntermediateFieldCondition_4 : (1 : ℝ) ≤ Q ^ 2 := one_le_pow₀ valuationSubringInProof_4
-    have finsuppStrictBound : (0 : ℝ) ≤ ((Q ^ 3 * P : ℕ) : ℝ) ^ e t := by positivity
+    have argumentInProof_399 : (0 : ℝ) ≤ ((Q ^ 3 * P : ℕ) : ℝ) ^ e t := by positivity
     have o := (hW k).1 valuationSubringInProof ℱ (fun q => q) (fun _ => Q * (Q * (ht ξ + 1) / (Q ^ 3 * P : ℕ) + ((Q ^ 3 * P : ℕ) : ℝ) ^ e t))
       (fun O => ∃ q ∈ ℱ, q O) (fun q hq => by
         obtain ⟨I, x, k', _, η, le, rfl, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow⟩ := f3Impl q hq
         refine ((hW k).2.2.2 k' q _ Q le).2 b3Impl (prodLeProdPowLePowLeftLe ((he t I x k' η _ q b1Impl (pointSubmoduleLePow _ primrecGtUnpair).1 b2Impl (argumentInProof_136.trans u1)
           (pointSubmoduleLePow _ primrecGtUnpair).2).resolve_left fun h => evalEqOne (natDegreeScaleRoots h ?_)) (fun _ h => h) (by gcongr))
-        rw [pow_succ A]; nlinarith [top t, mul_le_mul_of_nonneg_right MatrixIntermediateFieldCondition_4 finsuppStrictBound]) fun _ _ h => h
+        rw [pow_succ A]; nlinarith [top t, mul_le_mul_of_nonneg_right MatrixIntermediateFieldCondition_4 argumentInProof_399]) fun _ _ h => h
     refine prodLeProdPowLePowLeftLe (submoduleInProof_114 hW o f2 fun O _ a b => ⟨a.1, a.2, fun q hq h => b ⟨q, hq, h⟩⟩) (fun _ h => h) ?_
     rw [Finset.sum_const, nsmul_eq_mul]
     have e0 := mul_le_mul_of_nonneg_right (Nat.cast_le (α := ℝ).2 f1)

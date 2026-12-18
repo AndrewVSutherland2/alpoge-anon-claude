@@ -31,20 +31,20 @@ theorem BaseClassesClassesData.finInfStrictBound (hΓ : MvPolynomialCardConditio
     (u : InfinitePlace F → φ) (w : FinitePlace F → φ) (hD : logDiscr F ≤ J / jump^[3] Γ b)
     (hw : ∀ l, ∀ z ∈ t.cardLeN c (w l), l z ≤ 1) (hu : ∀ v, ∀ z ∈ t.cardLeN c (u v), v z ≤ Real.exp (J / jump^[3] Γ b)) :
     infinitePlaceMult_2 (t.finInf c) u w < J / b := by
-  have hG : ValuationCondition Γ := hΓ.1
+  have hG : IsGrowthFunction Γ := hΓ.1
   have lamTop : (jump Γ b : ℝ) ≤ (jump^[3] Γ b : ℕ) :=
     Nat.cast_le.2 (hG.xLeEffectiveForm_2 (k := 1) le_rfl (by norm_num))
-  have hpos : (0 : ℝ) < jump Γ b := Nat.cast_pos.2 ((Nat.zero_le b).trans_lt (hG.jumpImpl.valuationStrictBound_2 b))
+  have hpos : (0 : ℝ) < jump Γ b := Nat.cast_pos.2 ((Nat.zero_le b).trans_lt (hG.jumpImpl.lt_apply b))
   have hJb : J / (jump^[3] Γ b : ℕ) ≤ J / jump Γ b := div_le_div_of_nonneg_left (by linarith) hpos lamTop
   obtain ⟨W, hW, hreach⟩ := hdegImpl.encardEqPow hG (i := 0) hs hφ
   refine insertRangeLt hΓ (i := 100) hb (hG.lamInProof_2 100 hd) hJImpl (hG.lamInProof_2 100 hφ)
-    (hW.trans (by exact_mod_cast hG.powLeSize (by norm_num) le_rfl))
-    (fun f => (hdegImpl.encardLePow_6 hG (i := 0) hs c f).trans (by exact_mod_cast hG.powLeSize (by norm_num) le_rfl))
+    (hW.trans (by exact_mod_cast hG.iterate_mono (by norm_num) le_rfl))
+    (fun f => (hdegImpl.encardLePow_6 hG (i := 0) hs c f).trans (by exact_mod_cast hG.iterate_mono (by norm_num) le_rfl))
     (fun f z hz => hG.lamInProof_2 100 (infInProof_4 f z hz)) (fun f => hG.lamInProof_2 100 (hmult f))
     (fun f => (ht.isUnitFinInf f).ne_zero) (fun R _ ν ρ hR => ?_) u w (hD.trans hJb) (by norm_num) hw
     fun v z hz => (hu v z hz).trans (Real.exp_le_exp.2 hJb)
   obtain ⟨t₀, heq, ht₀⟩ := hreach R ν ρ hR
-  have hPowEqMono_16 : t₀.SizePolyCentreClassesData ν (Γ^[5] b) := ht₀.mono (hG.powLeSize (by omega) le_rfl)
+  have hPowEqMono_16 : t₀.SizePolyCentreClassesData ν (Γ^[5] b) := ht₀.mono (hG.iterate_mono (by omega) le_rfl)
   have hPowEqMono_15 : s.SizePolyCentreClassesData (Γ^[5] b) := hs.mono (hG.lamInProof_2 5 le_rfl)
   have hAddIdentity_14 : c.SizePolyCentreClassesData (Γ^[5] b) := hc.mono (hG.lamInProof_2 5 le_rfl)
   refine ⟨t₀.cardLeN c, t₀.finInf c, fun f => by rw [← heq, BaseClassesClassesData.monicCoreEq],
@@ -53,7 +53,7 @@ theorem BaseClassesClassesData.finInfStrictBound (hΓ : MvPolynomialCardConditio
   have hcert : (t₀.toFunAdditive π).LeadingDenominatorCondition c :=
     UnivSupCondition_2.keySize_2 hG (i := 5) (hK.transitionMapImpl hG (by omega)) hPowEqMono_15 hAddIdentity_14 hPowEqMono_16 (heq ▸ ht)
   have idealSpan_48 := (hcert.finInf_4 hG (i := 5) hPowEqMono_15 hAddIdentity_14 (hPowEqMono_16.eqnTrace π)).mono
-    (hG.powLeSize (j := 100) (by omega) le_rfl)
+    (hG.iterate_mono (j := 100) (by omega) le_rfl)
   have e₁ : (t₀.toFunAdditive π).cardLeN c = fun f => π '' t₀.cardLeN c f := funext fun f => by rw [BaseClassesClassesData.monicCoreEq]
   have e₂ : (t₀.toFunAdditive π).finInf c = fun f => π (t₀.finInf c f) := funext fun f => by rw [BaseClassesClassesData.finInfIdentity_3]
   rwa [e₁, e₂] at idealSpan_48
@@ -65,20 +65,20 @@ theorem BaseClassesPairLcInvData.finInfStrictBound (hΓ : MvPolynomialCardCondit
     (u : InfinitePlace F → ψ ⊕ φ) (w : FinitePlace F → ψ ⊕ φ) (hD : logDiscr F ≤ J / jump^[3] Γ b)
     (hw : ∀ l, ∀ z ∈ t.cardLeN c (w l), l z ≤ 1) (hu : ∀ v, ∀ z ∈ t.cardLeN c (u v), v z ≤ Real.exp (J / jump^[3] Γ b)) :
     infinitePlaceMult_2 (t.finInf c) u w < J / b := by
-  have hG : ValuationCondition Γ := hΓ.1
+  have hG : IsGrowthFunction Γ := hΓ.1
   have lamTop : (jump Γ b : ℝ) ≤ (jump^[3] Γ b : ℕ) :=
     Nat.cast_le.2 (hG.xLeEffectiveForm_2 (k := 1) le_rfl (by norm_num))
-  have hpos : (0 : ℝ) < jump Γ b := Nat.cast_pos.2 ((Nat.zero_le b).trans_lt (hG.jumpImpl.valuationStrictBound_2 b))
+  have hpos : (0 : ℝ) < jump Γ b := Nat.cast_pos.2 ((Nat.zero_le b).trans_lt (hG.jumpImpl.lt_apply b))
   have hJb : J / (jump^[3] Γ b : ℕ) ≤ J / jump Γ b := div_le_div_of_nonneg_left (by linarith) hpos lamTop
   obtain ⟨W, hW, hreach⟩ := hdegImpl.encardEqPow hG (i := 0) hs hψ hφ
   refine insertRangeLt hΓ (i := 100) hb (hG.lamInProof_2 100 hd) hJImpl (hG.up (hG.cardLePow_16 (i := 0) hψ hφ) (by omega))
-    (hW.trans (by exact_mod_cast hG.powLeSize (by norm_num) le_rfl))
-    (fun f => (hdegImpl.encardLePow_6 hG (i := 0) hs hc f).trans (by exact_mod_cast hG.powLeSize (by norm_num) le_rfl))
+    (hW.trans (by exact_mod_cast hG.iterate_mono (by norm_num) le_rfl))
+    (fun f => (hdegImpl.encardLePow_6 hG (i := 0) hs hc f).trans (by exact_mod_cast hG.iterate_mono (by norm_num) le_rfl))
     (fun f z hz => hG.lamInProof_2 100 (infInProof_4 f z hz)) (fun f => hG.lamInProof_2 100 (hmult f))
     (fun f => (ht.isUnitFinInf f).ne_zero) (fun R _ ν ρ hR => ?_) u w (hD.trans hJb) (by norm_num) hw
     fun v z hz => (hu v z hz).trans (Real.exp_le_exp.2 hJb)
   obtain ⟨t₀, heq, ht₀⟩ := hreach R ν ρ hR
-  have hPowEqMono_16 : t₀.SizePolyCentreClassesData ν (Γ^[5] b) := ht₀.mono (hG.powLeSize (by omega) le_rfl)
+  have hPowEqMono_16 : t₀.SizePolyCentreClassesData ν (Γ^[5] b) := ht₀.mono (hG.iterate_mono (by omega) le_rfl)
   have hPowEqMono_15 : s.SizePolyCentreClassesData (Γ^[5] b) := hs.mono (hG.lamInProof_2 5 le_rfl)
   have hAddIdentity_14 : c.SizePolyCentreClassesData (Γ^[5] b) := hc.mono (hG.lamInProof_2 5 le_rfl)
   refine ⟨t₀.cardLeN c, t₀.finInf c, fun f => by rw [← heq, BaseClassesPairLcInvData.monicCoreEq],
@@ -87,7 +87,7 @@ theorem BaseClassesPairLcInvData.finInfStrictBound (hΓ : MvPolynomialCardCondit
   have hcert : (t₀.toFunAdditive π).LeadingDenominatorCondition c :=
     UnivSupCondition_2.keySize hG (i := 5) (hK.transitionMapImpl hG (by omega)) hPowEqMono_15 hAddIdentity_14 hPowEqMono_16 (heq ▸ ht)
   have idealSpan_48 := (hcert.finInf_4 hG (i := 5) hT hPowEqMono_15 hAddIdentity_14 (hPowEqMono_16.eqnTrace π)).mono
-    (hG.powLeSize (j := 100) (by omega) le_rfl)
+    (hG.iterate_mono (j := 100) (by omega) le_rfl)
   have e₁ : (t₀.toFunAdditive π).cardLeN c = fun f => π '' t₀.cardLeN c f := funext fun f => by rw [BaseClassesPairLcInvData.monicCoreEq]
   have e₂ : (t₀.toFunAdditive π).finInf c = fun f => π (t₀.finInf c f) := funext fun f => by rw [BaseClassesPairLcInvData.finInfIdentity_3]
   rwa [e₁, e₂] at idealSpan_48

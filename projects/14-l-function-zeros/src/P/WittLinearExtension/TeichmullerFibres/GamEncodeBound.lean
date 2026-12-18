@@ -57,15 +57,15 @@ private theorem submoduleSubfield_7 (m : ℕ) (a : ℕ) : SubgroupZModFinrankIde
   have h1 := congrArg (fun b => b a) h
   simp [reduceModP, basisVec, digitAt] at h1
 
-private theorem spanInProof_16 {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} (N : MatrixZModCondition M) {σ : Type} (s : Finset σ) (u : σ → M.F)
-    (hu : ∀ α ∈ s, N.DifferentiableOnIccCondition (u α)) : N.DifferentiableOnIccCondition (boxSum s u) := by
-  have key : ∀ l : List σ, (∀ α ∈ l, N.DifferentiableOnIccCondition (u α)) → N.DifferentiableOnIccCondition ((l.map u).foldr (· ⊞₂ ·) 0) := by
+private theorem spanInProof_16 {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} (N : OppositeFiltrationPair M) {σ : Type} (s : Finset σ) (u : σ → M.F)
+    (hu : ∀ α ∈ s, N.PairingsCancelOnSteps (u α)) : N.PairingsCancelOnSteps (boxSum s u) := by
+  have key : ∀ l : List σ, (∀ α ∈ l, N.PairingsCancelOnSteps (u α)) → N.PairingsCancelOnSteps ((l.map u).foldr (· ⊞₂ ·) 0) := by
     intro l
     induction l with
-    | nil => exact fun _ => by simpa using N.topInProof.smulStep N.topInProof.constSmul 0
+    | nil => exact fun _ => by simpa using N.isOpposite.smulStep N.isOpposite.constSmul 0
     | cons a l ih =>
       intro hl
-      exact N.topInProof.stepInProof (hl a (List.mem_cons_self ..)) (ih fun b hb => hl b (List.mem_cons_of_mem _ hb))
+      exact N.isOpposite.stepInProof (hl a (List.mem_cons_self ..)) (ih fun b hb => hl b (List.mem_cons_of_mem _ hb))
   exact key _ fun α hα => hu α (Finset.mem_toList.1 hα)
 
 private theorem coneEqSpan_6 {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {φ : Ω.toSubmoduleSystem.Hom M.toSubmoduleSystem} (hφ : FiniteMassSubmoduleSystem.SubAppCondition φ) {σ : Type}
@@ -96,14 +96,14 @@ variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.
 theorem gamEncodeBound_2 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : SubringLamCondition p (gam U) lam)
     (hX : ∀ N, ModulesCondition N → FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.ζ N) = S.wittVectorLow (gam U) lam ι N)
     {y : Fin (r + 1) → ℕ → ℝ≥0} (hy : AntitoneCondition (m + 1) y) :
-    L2Filtration.PairingsCancelOnSteps (powBoundFinsuppSingle hφ (X := X) r).up (powBoundFinsuppSingle hφ (X := X) r).totalDegreeIffEval
+    L2Filtration.PairingsCancelOnSteps (powBoundFinsuppSingle hφ (X := X) r).up (powBoundFinsuppSingle hφ (X := X) r).down
       (coneAevalIdentity S (m + 1) (gam_2 y U) (fun ω α => encodeBound ι r α ω) 0) := by
   classical
   have hγ : IsWindowRangeWeight p (gam U) := filterGam hU.measurableSet hUI
-  have edgeInProof_6 : (X.powBoundInProof_16 (-finsuppSingle_19 r)).DifferentiableOnIccCondition (boxSum Finset.univ fun α : Fin (r + 1) =>
+  have edgeInProof_6 : (X.powBoundInProof_16 (-finsuppSingle_19 r)).PairingsCancelOnSteps (boxSum Finset.univ fun α : Fin (r + 1) =>
       boxSum (Finset.range (m + 1)) fun j => (y α j - y α (j + 1)) • X.ζ (isHomogeneousMemAlgebraMap (basisVec (α : ℕ) : VectorModPow p m) (j + 1))) :=
     spanInProof_16 _ _ _ fun α _ => spanInProof_16 _ _ _ fun j _ =>
-      (X.powBoundInProof_16 _).topInProof.smulStep (X.powBoundInProof_24 (.inl (submoduleFgSpanSingleton _ _)) (submoduleSubfield_50 r m α (j + 1))) _
+      (X.powBoundInProof_16 _).isOpposite.smulStep (X.powBoundInProof_24 (.inl (submoduleFgSpanSingleton _ _)) (submoduleSubfield_50 r m α (j + 1))) _
   have himgImpl : FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (boxSum Finset.univ fun α : Fin (r + 1) =>
       boxSum (Finset.range (m + 1)) fun j => (y α j - y α (j + 1)) • X.ζ (isHomogeneousMemAlgebraMap (basisVec (α : ℕ) : VectorModPow p m) (j + 1))) =
       coneAevalIdentity S (m + 1) (gam_2 y U) (fun ω α => encodeBound ι r α ω) 0 := by

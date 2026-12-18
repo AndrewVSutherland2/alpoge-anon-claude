@@ -17,7 +17,7 @@ private theorem distBound_95 (q : Nat.Primes) (m : ℕ) (y y' : A.M.F) :
   rw [L2Filtration.eqOrNeFieldSimpEq, L2Filtration.eqOrNeFieldSimpEq, RadialMetricAction.distIdentity, NNReal.coe_natCast]
   exact mul_le_mul_of_nonneg_left (L2Filtration.distBound_2 (A.pl q).totalRank_eq_one y y') (Nat.cast_nonneg m)
 
-private theorem distBound_99 (q : Nat.Primes) (g : subgroupEquiv) (m : ℕ) (y : A.M.F) :
+private theorem distBound_99 (q : Nat.Primes) (g : mixedRenamingGroup) (m : ℕ) (y : A.M.F) :
     dist (g • (A.pl q).isUnitIffEval ((m : ℝ≥0) • y)) ((A.pl q).isUnitIffEval ((m : ℝ≥0) • y)) ≤
       m * dist (g • y) y := by
   rw [← (A.placeEq q g _ y ((A.pl q).isUnitIffEval y)).1, A.toGaussianGeometry.subgroupEquivNatAbsEq]
@@ -25,7 +25,7 @@ private theorem distBound_99 (q : Nat.Primes) (g : subgroupEquiv) (m : ℕ) (y :
 
 private theorem logLePow_20 {c : ℝ} (hc : 0 ≤ c) {R : ℕ} (hR : 1 ≤ R) :
     c * R * Real.log (2 * R) ≤ 2 * c * (R : ℝ) ^ 2 := by
-  have differentiableOnEqExp : Real.log (2 * R) ≤ 2 * R :=
+  have argumentInProof_397 : Real.log (2 * R) ≤ 2 * R :=
     (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
   calc c * R * Real.log (2 * R) ≤ c * R * (2 * R) := by gcongr
     _ = 2 * c * (R : ℝ) ^ 2 := by ring
@@ -74,7 +74,7 @@ theorem locCastNonneg (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDep
   nlinarith [mul_le_mul_of_nonneg_left hunit hm]
 
 theorem distLeLogFinrank (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDepData K dep τ)
-    (hg : ValuationCondition_4 R q m) (g : subgroupEquiv) (hoff : ExplicitBoundsCondition (submoduleInProof_91 g (R.Z ∘ Sum.inl)) (R.Z ∘
+    (hg : ValuationCondition_4 R q m) (g : mixedRenamingGroup) (hoff : ExplicitBoundsCondition (submoduleInProof_91 g (R.Z ∘ Sum.inl)) (R.Z ∘
         Sum.inl) K.π) :
     dist (g • R.iffLinearIndependentSubmodule q m) (R.iffLinearIndependentSubmodule q m) ≤ m * (3 * K.logFinrank_3 60) := by
   have elimInProof_171 : LocMeasureCondition_4 (R.Z ∘ Sum.inl) (depInProof_35 K dep ∘ Sum.inl) 0 :=

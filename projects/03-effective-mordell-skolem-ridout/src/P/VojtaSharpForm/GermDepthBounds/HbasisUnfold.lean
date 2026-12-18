@@ -274,7 +274,7 @@ theorem hbasisUnfold : GermCondition_13 := by
       rw [← (hO _ hgA).2.1, hgvImpl, map_mul]
       calc w q * w (subringInProof_25 l - ρ * e) ≤ w q * 1 := by gcongr
         _ < 1 := by simpa using hwq
-    have rEqZero : ι' (f l) ≠ 0 := by
+    have argumentInProof_438 : ι' (f l) ≠ 0 := by
       rw [map_ne_zero]
       intro h; apply hfv l; rw [h, valueEqZero_2]
     convert hlt using 2

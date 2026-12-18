@@ -1,6 +1,6 @@
 module
 public import P.Framework.GaussianModels.StepRankIntegrals.AevalIffMonotone
-public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageEqMatrix
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageConstEqMapSmulOne
 
 @[expose] public section
 

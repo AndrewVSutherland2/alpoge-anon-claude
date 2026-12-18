@@ -36,16 +36,16 @@ theorem submoduleMatrixSumIdentity {ι Γ : Type} (Z : MixedSampleSpace → Γ) 
   ArtinLSeries.CeilSubIntCastAntiTheory.submoduleMatrixFoldr Z p l hp
 
 theorem valuationBoundEq {Γ Δ : Type} {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} (h : Indep Z Z') {x x' y y' : w.A.M.F}
-    (hx : x.firstMoment = 0) (hx' : x'.firstMoment = 0) (fx : IsFixedByStabilizer Z x) (fx' : IsFixedByStabilizer Z x') (xEqZero : IsFixedByStabilizer Z' y) (closeInProof : IsFixedByStabilizer Z' y') :
+    (hx : x.firstMoment = 0) (hx' : x'.firstMoment = 0) (fx : IsFixedByStabilizer Z x) (fx' : IsFixedByStabilizer Z x') (argumentInProof_444 : IsFixedByStabilizer Z' y) (closeInProof : IsFixedByStabilizer Z' y') :
     (x ⊞₂ y) ⊞₂ (x' ⊞₂ y') = (x ⊞₂ x') ⊞₂ (y ⊞₂ y') :=
   (distIdentity_2 (W := w.A.toGaussianGeometry) h (matrixCondition_2 hx) (matrixCondition_2 hx')
-    (matrixCondition_2 (by rw [L2Filtration.addIdentity, hx, hx', add_zero])) fx fx' xEqZero closeInProof).2.2
+    (matrixCondition_2 (by rw [L2Filtration.addIdentity, hx, hx', add_zero])) fx fx' argumentInProof_444 closeInProof).2.2
 
 theorem powIdentity_573 {Γ Δ : Type} {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} (h : Indep Z Z') {x y : w.A.M.F}
-    (hx : x.firstMoment = 0) (fx : IsFixedByStabilizer Z x) (xEqZero : IsFixedByStabilizer Z' y) : radius (x ⊞₂ y) ^ 2 = radius x ^ 2 + radius y ^ 2 := by
+    (hx : x.firstMoment = 0) (fx : IsFixedByStabilizer Z x) (argumentInProof_444 : IsFixedByStabilizer Z' y) : radius (x ⊞₂ y) ^ 2 = radius x ^ 2 + radius y ^ 2 := by
   have h0 : (0 : w.A.M.F).firstMoment = 0 := L2Filtration.valueEqZero_6
   have h1 := (distIdentity_2 (W := w.A.toGaussianGeometry) h (matrixCondition_2 hx) (matrixCondition_2 h0)
-    (matrixCondition_2 (by rw [L2Filtration.addIdentity, hx, h0, add_zero])) fx (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 Z) xEqZero (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 Z')).1
+    (matrixCondition_2 (by rw [L2Filtration.addIdentity, hx, h0, add_zero])) fx (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 Z) argumentInProof_444 (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 Z')).1
   rw [boxEqTop] at h1
   simpa [radius] using h1
 

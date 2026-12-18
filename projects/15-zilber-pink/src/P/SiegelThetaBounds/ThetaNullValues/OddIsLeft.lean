@@ -20,22 +20,22 @@ structure PureEvenAevalIdentityOddData {F : Type} [CommRing F] (h : ℤ) (ζ : �
     ζ (2 * h * aevalIdentity_2 y (inrGtEqMatrix (relIndexIdentity e))) * (u (a + y + h • inrGtEqMatrix (relIndexIdentity e)) * u (b + y + h • inrGtEqMatrix (relIndexIdentity e)) * u (c + y + h • inrGtEqMatrix (relIndexIdentity e)) *
       u (d + y + h • inrGtEqMatrix (relIndexIdentity e)))
   nz : ∀ a, ∃ e, u (a + h • inrGtEqMatrix e) ≠ 0
-def MatrixCoreConditionCondition : Prop := ∀ g r (h : ℕ), 0 < h → ∀ T ∈ detEqUniv g r, PureEvenAevalIdentityOddData h (matrixInProof_49 h) fun a => linearIndependentEqInl T fun i => (a i : ℚ) / (2 * h)
+def MatrixCoreConditionCondition : Prop := ∀ g r (h : ℕ), 0 < h → ∀ T ∈ upperLeftSiegelDomain g r, PureEvenAevalIdentityOddData h (matrixInProof_49 h) fun a => linearIndependentEqInl T fun i => (a i : ℚ) / (2 * h)
 def matrixInProof_40 (L : ℕ) (a : matrixSymplecticGroup (g + r) ℤ) : Prop := CoreCondition 32 (coeffMembership a) 1 ∧
   CoreCondition (32 * L ^ 2) (aᵀ * J (Fin (g + r)) ℤ * a) (J (Fin (g + r)) ℤ) ∧
   ∀ j, a (.inr (Fin.natAdd g j)) = Pi.single (.inr (Fin.natAdd g j)) 1 ∧ ∀ i, (16 : ℤ) ∣ a (e3Impl g r (.inl i)) (.inr (Fin.natAdd g j))
 def TwoFamGenSymData (c₀ : toLexInProof g M) (T : Pt (g + r)) (O : ValuationSubring ℂ) : Prop := (∀ c, F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T c ∈ O) ∧
   ∃ U : Finset (elimAddCases g r M), ExpConditionInlCondition U ∧ ∀ c ∈ U, O.valuation (F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T c) = 1
-def OddValuationSubringCondition : Prop := ∀ g r M (L : ℕ) (c₀ : toLexInProof g M), 64 ∣ M → Odd L → ∀ T ∈ detEqUniv g r, ∀ (κ : ℂ) (O : ValuationSubring ℂ)
+def OddValuationSubringCondition : Prop := ∀ g r M (L : ℕ) (c₀ : toLexInProof g M), 64 ∣ M → Odd L → ∀ T ∈ upperLeftSiegelDomain g r, ∀ (κ : ℂ) (O : ValuationSubring ℂ)
   (a b : matrixSymplecticGroup (g + r) ℤ), O.valuation (M * L : ℂ) = 1 → O.valuation κ = 1 → TwoFamGenSymData c₀ T O → matrixInProof_40 L a → matrixInProof_40 L b →
   (∀ x, submoduleInProof_39 L x → O.valuation (mulNotMemNonunits L c₀ T (a *ᵥ x) - κ * mulNotMemNonunits L c₀ T (b *ᵥ x)) < 1) → CoreCondition L a b ∧
     ((∃ e : ℕ, κ ^ (M * L) ^ e = 1) → ∀ x, submoduleInProof_39 L x → mulNotMemNonunits L c₀ T (a *ᵥ x) = κ * mulNotMemNonunits L c₀ T (b *ᵥ x))
-def MvPolynomialCondition_4 : Prop := ∀ g r M, Lw g M → ∀ (σ : ℂ ≃+* ℂ) (c₀ : toLexInProof g M), ∀ T ∈ detEqUniv g r, ∀ T' ∈ detEqUniv g r,
+def MvPolynomialCondition_4 : Prop := ∀ g r M, Lw g M → ∀ (σ : ℂ ≃+* ℂ) (c₀ : toLexInProof g M), ∀ T ∈ upperLeftSiegelDomain g r, ∀ T' ∈ upperLeftSiegelDomain g r,
   OptimalSubvarieties.co M T (none, c₀) ≠ 0 → σ (ThetaGaloisOrbits.mvPolynomialInProof_7 M) = ThetaGaloisOrbits.mvPolynomialInProof_7 M → (∀ c, σ (F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T c) = F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T' c) →
   ∃ u, SrcTgtPureClsData σ T T' u ∧ ∃ k : ℕ, ∀ L N : ℕ, 0 < N → 32 * L ^ 2 ∣ N → (σ (matrixInProof_49 (2 * L) 1) = matrixInProof_49 (2 * L) 1 → matrixInProof_40 L (u N)) ∧
     ∀ a, σ (mulNotMemNonunits L c₀ T a) = ThetaGaloisOrbits.mvPolynomialInProof_7 M ^ k * mulNotMemNonunits L c₀ T' (u N *ᵥ a)
 def SubgroupCoreConditionCondition_2 : Prop := ∀ g r M, Lw g M → ∀ (c₀ : toLexInProof g M) (γ : submoduleAddSubmonoid (g + r)), γ ∈ subgroupInProof_5 g r M → CoreCondition 4 (coeffMembership γ.1) 1 → mvPolynomialInProof_2 M γ ∧
-  (∀ L, matrixInProof_40 L γ.1) ∧ ∃ k : ℕ, ∀ T ∈ detEqUniv g r, OptimalSubvarieties.co M T (none, c₀) ≠ 0 → ∀ L : ℕ, 0 < L →
+  (∀ L, matrixInProof_40 L γ.1) ∧ ∃ k : ℕ, ∀ T ∈ upperLeftSiegelDomain g r, OptimalSubvarieties.co M T (none, c₀) ≠ 0 → ∀ L : ℕ, 0 < L →
     (∀ a, mulNotMemNonunits L c₀ T a = ThetaGaloisOrbits.mvPolynomialInProof_7 M ^ k * mulNotMemNonunits L c₀ (arithmeticActionImpl γ.1 T) (γ.1 *ᵥ a)) ∧
     (CoreCondition (32 * L ^ 2 * M ^ 2) γ.1 1 → mulNotMemNonunits L c₀ (arithmeticActionImpl γ.1 T) = mulNotMemNonunits L c₀ T)
 def ValuationSubringRelativeInequality_2 : Prop := ∀ g r M m, Lw g M → ∀ (I : submoduleSubmoduleZMod g r M m) c₀ a T T' (S : Fin m → ℂ) C X 𝔲 (L : ℕ) (O : ValuationSubring ℂ) σ,
@@ -120,7 +120,7 @@ def CharZeroIsAlgClosedCondition_36 : Prop := ∀ g r M m n, Lw g M → ∀ (�
   (t.isLeft → SubmonoidSubmoduleCondition L (ξ I.ζ) (G.U L) (G.U' L) O M) → ThetaSymplecticWitness L 𝓗 (ξ I.ζ) (ξ I.z) (G.U L) (G.U' L) O t
 def CharZeroIsAlgClosedCondition_61 : Prop := ∀ g r M m n, Lw g M → ∃ C c : ℕ, ∀ X : ℕ, ∃ B : ℕ, ∀ (𝕃 : Type) [Field 𝕃] [CharZero 𝕃] [IsAlgClosed 𝕃] (I : submoduleSubmoduleZMod g r M m) c₀ t T₁ T₂ S Z
   (T : Fin (n + 1) → 𝕃) ξ ev N 𝔲 (K : ℕ), Dt I C t S X Z T ξ ev N → EncodesThetaRatios I c₀ T₁ T₂ S → X ^ c ≤ Z → IsSymmSubCondition 𝔲 →
-  Module.finrank ℚ (closedBallMembership 𝔲 T₁) = Module.finrank ℚ (closedBallMembership 𝔲 T₂) → PostCarrier 𝔲 (X ^ c) B T₁ T₂ t ∨
+  Module.finrank ℚ (closedBallMembership 𝔲 T₁) = Module.finrank ℚ (closedBallMembership 𝔲 T₂) → ThetaCaseWitness 𝔲 (X ^ c) B T₁ T₂ t ∨
   ∃ (J : MvPolynomial (Fin (n + 1)) ℤ) (mulIdentity : ℕ), ¬ MvPolynomial.X 0 ∣ J ∧ J.totalDegree ≤ X ^ c ∧ 0 < mulIdentity ∧
     mulIdentity ≤ 2 ^ (X + K) ^ c ∧ ∀ l : ℕ, l.Prime → ¬ l ∣ mulIdentity → X ^ c < l → ∃ (n₀ e : ℕ) (G : subgroupInProof_3 g r 𝕃) (evalEqZero_5 : subringInProof_12 T →+* ℂ)
       (O : ValuationSubring 𝕃) (𝓑 : Finset (G.K l T ξ →ₐ[submoduleMatrix_5 T] 𝕃)), 0 < n₀ ∧ Dt I C t S X Z T ξ evalEqZero_5 N ∧ G.SubringLamCondition I c₀ ξ ∧

@@ -66,7 +66,7 @@ private theorem inlConditionAeval_3 {t t₀ y₀ : K} {e : F} {a : F[X]} {g b : 
   · rw [logHeightLeFinrank, eval₂_X]
     ring
 
-private theorem heightLeRangeCoeff (G : ℕ → ℕ) (hG : ValuationCondition G) {P₀ : F[X][X]} {g e : ℕ}
+private theorem heightLeRangeCoeff (G : ℕ → ℕ) (hG : IsGrowthFunction G) {P₀ : F[X][X]} {g e : ℕ}
     {H : ℝ} (hg : 1 ≤ g) (hdegImpl : DegreeLe P₀ g) (hH : height P₀ ≤ H) (he : e ≤ G^[2] g) :
     height (natDegreeRange_2 P₀ g (e : F)) ≤ G^[3] g * (1 + H) ∧
       ∀ j, ht ((rangeCoeff_6 g (e : F) P₀.leadingCoeff).coeff j) ≤ G^[3] g * (1 + H) := by

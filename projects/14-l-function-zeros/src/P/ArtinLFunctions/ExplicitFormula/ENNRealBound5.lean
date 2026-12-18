@@ -26,7 +26,7 @@ theorem MatrixInProof_3.eNNRealBound_18 (D : MatrixInProof_3 sh) (h0 : ∑ σ : 
   obtain ⟨C1, hAddNonneg_4, hcomapImpl⟩ := AnalyticOrderNatAtDivTheory.eNNRealBound_14 D γ hψ
   refine ⟨ψ, hψ, Real.pi * padicAlgCl_21, mul_pos Real.pi_pos hValueNonneg_22, |Real.pi * C0| + C1, 1,
     fun T u0 _ hu0 hMulEqBy_43 => ?_⟩
-  have hValueEqZero_27 : 0 < u0 := by linarith
+  have argumentInProof_426 : 0 < u0 := by linarith
   have hT0Impl : 0 ≤ T := by linarith
   obtain ⟨hZImpl, hS⟩ := hcomapImpl T u0 hu0 hMulEqBy_43
   have hB0 : 0 ≤ logInProof_27 u0 T :=
@@ -43,7 +43,7 @@ theorem MatrixInProof_3.eNNRealBound_18 (D : MatrixInProof_3 sh) (h0 : ∑ σ : 
     simp only [target, if_pos (And.intro hu.1 hu.2)]
   · obtain ⟨δ0, hValueNonneg, hδ⟩ := hZImpl
     refine ⟨δ0, hValueNonneg, fun δ h1 h2 => (hδ δ h1 h2).trans ?_⟩
-    have hp := mul_le_mul_of_nonneg_left (carrierInProof_25 u0 T hValueEqZero_27 hT0Impl) Real.pi_pos.le
+    have hp := mul_le_mul_of_nonneg_left (carrierInProof_25 u0 T argumentInProof_426 hT0Impl) Real.pi_pos.le
     have f1 : Real.pi * C0 * (logInProof_27 u0 T + 1) ≤ |Real.pi * C0| * (logInProof_27 u0 T + 1) :=
       mul_le_mul_of_nonneg_right (le_abs_self _) (by linarith)
     have f2 : (|Real.pi * C0| + C1) * (logInProof_27 u0 T + 1) ≤

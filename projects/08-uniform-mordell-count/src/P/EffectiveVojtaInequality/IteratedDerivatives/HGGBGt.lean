@@ -56,7 +56,7 @@ private def indepInProof_4 (X : EtaleCoordinates) {g : ℕ} (hX : X.CardNatAbsCo
   y := X.y
   indep := hX.indep
 
-private theorem algOfSizeMatrixDet_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) (aevalEqPolynomial : EtaleCoordinatesDerivationCondition G)
+private theorem algOfSizeMatrixDet_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) (aevalEqPolynomial : EtaleCoordinatesDerivationCondition G)
     {X : EtaleCoordinates} {g n : ℕ} (hX : X.CardNatAbsCondition g) (u : Fin n → Derivation ℚ X.K X.K) (hu : X.LinearIndependentCondition g u)
     (f : Fin n → X.K) (hn : n ≤ g) (hf : ∀ i, AlgOfSize g X.y (f i)) :
     AlgOfSize (G (G (G g))) X.y (matrixDet_2 u f) := by
@@ -70,7 +70,7 @@ private theorem algOfSizeMatrixDet_2 {G : ℕ → ℕ} (hG : ValuationCondition 
     exact (hmul (G g) (u a (f i)) (f i)⁻¹ h1 h2).2.1
   have hcard : Fintype.card (Fin n) ≤ G (G g) := by
     rw [Fintype.card_fin]
-    exact hn.trans (hG.bLePow 2 g)
+    exact hn.trans (hG.le_iterate 2 g)
   exact (bGt.2.1 (indepInProof_4 X hX) (G (G g)) (Fin n)).2 (Matrix.of fun a i => u a (f i) / f i) hcard
     fun a i => hentry a i
 
@@ -141,11 +141,11 @@ theorem hGGBGt_2 : LiftHeightTransferCondition_5 := by
   classical
   intro G G' hGG' bGt values aevalEqPolynomial volume mulIdentity_31 split residueNeEval X E Φ b r g t D v J pNat_3 hΦ hbrImpl ht
     cidxInProof_2 hD hLawsIdentity hdmemInProof_3 hvt
-  have hG : ValuationCondition G := hGG'.1
-  have hle : ∀ k ≤ 99, G^[k] g ≤ G' g := fun k hk => (hG.powLeSize hk le_rfl).trans (hGG'.2 g)
+  have hG : IsGrowthFunction G := hGG'.1
+  have hle : ∀ k ≤ 99, G^[k] g ≤ G' g := fun k hk => (hG.iterate_mono hk le_rfl).trans (hGG'.2 g)
   have hX : X.CardNatAbsCondition g := pNat_3.1
-  have hDerivativeIdentity_2 : g ≤ G g := hG.bLePow 1 g
-  have hg2 : g ≤ G (G g) := hG.bLePow 2 g
+  have hDerivativeIdentity_2 : g ≤ G g := hG.le_iterate 1 g
+  have hg2 : g ≤ G (G g) := hG.le_iterate 2 g
   have hLeRflIdentity_16 : X.IntermediateFieldValMaskMaskData (G g) (G (G g)) J := sizeDim hDerivativeIdentity_2 (hle 2 (by norm_num)) pNat_3
   have hs : X.s ≤ g := (Nat.le_add_left _ _).trans hX.card_le
   have hb : b ≤ g := by omega
@@ -213,7 +213,7 @@ theorem hGGBGt_2 : LiftHeightTransferCondition_5 := by
   have hLogIdentity_410 : Real.log (G (G g) : ℝ) ≤ G (G g) :=
     (Real.log_le_sub_one_of_pos hHdmem).trans (by linarith)
   have hAddEqBy_188 : (G (G g) : ℝ) + G (G g) ≤ G' g := by
-    exact_mod_cast (hG.add_memInProof (i := 2) (b := g) le_rfl le_rfl).trans (hle 3 (by norm_num))
+    exact_mod_cast (hG.add_le_iterate_succ (i := 2) (b := g) le_rfl le_rfl).trans (hle 3 (by norm_num))
   unfold logElim
   rcases w with _ | q
   · simp only [Option.elim]

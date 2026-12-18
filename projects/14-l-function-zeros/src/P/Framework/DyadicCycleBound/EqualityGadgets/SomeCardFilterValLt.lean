@@ -65,7 +65,7 @@ lemma submoduleEqInl {o : submoduleInProof_23} (h : ∃! p : X × Λ, st p.1 p.2
 
 variable [Fintype D] [Fintype X] [Fintype Λ] [Fintype C]
 lemma equivPermLeSum :
-    ∑ v, subgroupEquivEval (fun i : D × Bool × Fin z => i.2.2 < m i.1 (equivPerm_11 π i.1 i.2.1 v)) ≤
+    ∑ v, countSatisfying (fun i : D × Bool × Fin z => i.2.2 < m i.1 (equivPerm_11 π i.1 i.2.1 v)) ≤
       2 * ∑ k, ∑ o, m k o := by
   simp only [sumIdentity_30]
   simp only [depIdentity_3, Fin.card_filter_val_lt]
@@ -79,20 +79,20 @@ lemma equivPermLeSum :
 private lemma cardFiniteDimensional {A : Type} [Fintype A] {p : X × (A ⊕ D × Bool × Fin z) → Prop} {q : X → A → Prop}
     (h1 : ∀ v a, p (v, .inl a) → q v a)
     (h2 : ∀ v i, p (v, .inr i) → i.2.2 < m i.1 (equivPerm_11 π i.1 i.2.1 v)) :
-    subgroupEquivEval p ≤ ∑ v, subgroupEquivEval (q v) + 2 * ∑ k, ∑ o, m k o :=
+    countSatisfying p ≤ ∑ v, countSatisfying (q v) + 2 * ∑ k, ∑ o, m k o :=
   (sumIdentity_30 p).trans_le ((sum_le_sum fun v _ => (inlIdentity_13 _).trans_le
     (add_le_add (candLe (h1 v)) (candLe (h2 v)))).trans
       (by rw [sum_add_distrib]; exact Nat.add_le_add_left (equivPermLeSum π m) _))
 
-lemma finsuppLeCard : subgroupEquivEval (fun p : X × _ => submoduleInProof_242 (z := z) π m st p.1 p.2 ≠ none) +
-    subgroupEquivEval (fun p : X × _ => submoduleInProof_274 π cl m op p.1 p.2 ≠ 1) ≤
-      ∑ v, (subgroupEquivEval (st v · ≠ none) + subgroupEquivEval (op v · ≠ 1)) + 4 * ∑ k, ∑ o, m k o := by
+lemma finsuppLeCard : countSatisfying (fun p : X × _ => submoduleInProof_242 (z := z) π m st p.1 p.2 ≠ none) +
+    countSatisfying (fun p : X × _ => submoduleInProof_274 π cl m op p.1 p.2 ≠ 1) ≤
+      ∑ v, (countSatisfying (st v · ≠ none) + countSatisfying (op v · ≠ 1)) + 4 * ∑ k, ∑ o, m k o := by
   refine le_trans (add_le_add (cardFiniteDimensional π m (q := fun v => (st v · ≠ none)) ?_ ?_)
     (cardFiniteDimensional π m (q := fun v => (op v · ≠ 1)) ?_ ?_)) (by rw [sum_add_distrib]; omega)
   all_goals (intro v a h; contrapose h; simp_all [submoduleInProof_242, submoduleInProof_274, submoduleInProof_250, submoduleInProof_278, funext_iff])
 
 lemma submoduleGt_26 :
-    subgroupEquivEval (fun p : X × _ => ∃ t, submoduleInProof_242 (z := z) π m st p.1 p.2 = some (some (.inr t))) ≤
+    countSatisfying (fun p : X × _ => ∃ t, submoduleInProof_242 (z := z) π m st p.1 p.2 = some (some (.inr t))) ≤
     2 * ∑ k, ∑ o, m k o := by
   refine le_trans (cardFiniteDimensional π m (q := fun _ (_ : Λ) => False) ?_ ?_) (by simp)
   all_goals (rintro v a ⟨t, h⟩; by_contra h'; simp_all [submoduleInProof_242, submoduleInProof_250])

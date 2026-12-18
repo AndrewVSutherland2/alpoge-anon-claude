@@ -234,9 +234,9 @@ variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 
 private theorem matrixBound_256 (𝔟 : SaturatedFamily M) {F G powDivisibility_110 : K[X]} {e R : ℕ} (hw : X ^ e ∣ G * powDivisibility_110)
     (hinv : X ^ (2 * (e * R)) ∣ powDivisibility_110 * F - 1) (r : Fin e) :
-    (𝔟.supportMemIdeal (toZeroMatrix ((0 : K) : OnePoint K)) (2 * R)).map (matrixInProof_707 (G * powDivisibility_110) e R r) ≤
-      (genFam F G (maxNatDegree F G) 𝔟).supportMemIdeal (toZeroMatrix ((0 : K) : OnePoint K)) (2 * (e * R)) := by
-  simp only [SaturatedFamily.supportMemIdeal, matrixEqOne_144, matrixEqOne_3, SubmoduleSystem.Sub.comapIffValuation_4]
+    (𝔟.truncComap (toZeroMatrix ((0 : K) : OnePoint K)) (2 * R)).map (matrixInProof_707 (G * powDivisibility_110) e R r) ≤
+      (genFam F G (maxNatDegree F G) 𝔟).truncComap (toZeroMatrix ((0 : K) : OnePoint K)) (2 * (e * R)) := by
+  simp only [SaturatedFamily.truncComap, matrixEqOne_144, matrixEqOne_3, SubmoduleSystem.Sub.comapIffValuation_4]
   rw [FiniteMassSubmoduleSystem.submoduleSystemEqSub]
   refine iSup_le fun n => ?_
   rw [SubmoduleSystem.Sub.hIdentity]
@@ -312,8 +312,8 @@ theorem matrixOnePoint (hFG : IsCoprime F G) (hδ : 1 ≤ maxNatDegree F G) (hψ
     {e : ℕ} (he : vAdd ((0 : K) : OnePoint K) (maxNatDegree F G) (elimVAdd (onePoint_4 F G ((0 : K) : OnePoint K)) F G) = e) (R : ℕ) (v : Fin e → M.F) (u : M.F)
     (hvu : ∀ j : ℕ, j < 2 * R → ∀ r : Fin e, ∀ k : ℕ, k < 2 * (e * R) → e * j + (r : ℕ) ≤ k →
       (v r).step ((R : ℝ) - (j : ℝ)) ≤ u.step (((e * R : ℕ) : ℝ) - (k : ℝ))) :
-    ∑ r : Fin e, FiniteMassSubmoduleSystem.rank (M := M) (𝔟.supportMemIdeal (toZeroMatrix ((0 : K) : OnePoint K)) (2 * R) ⊓ mulEqPrime (v r) R) ≤
-      FiniteMassSubmoduleSystem.rank (M := M) ((genFam F G (maxNatDegree F G) 𝔟).supportMemIdeal (toZeroMatrix ((0 : K) : OnePoint K)) (2 * (e * R)) ⊓ mulEqPrime u (e * R)) := by
+    ∑ r : Fin e, FiniteMassSubmoduleSystem.rank (M := M) (𝔟.truncComap (toZeroMatrix ((0 : K) : OnePoint K)) (2 * R) ⊓ mulEqPrime (v r) R) ≤
+      FiniteMassSubmoduleSystem.rank (M := M) ((genFam F G (maxNatDegree F G) 𝔟).truncComap (toZeroMatrix ((0 : K) : OnePoint K)) (2 * (e * R)) ⊓ mulEqPrime u (e * R)) := by
   rcases Nat.eq_zero_or_pos e with rfl | he0
   · simp only [Finset.univ_eq_empty, Finset.sum_empty]
     exact ENNReal.toReal_nonneg
@@ -330,13 +330,13 @@ theorem matrixOnePoint (hFG : IsCoprime F G) (hδ : 1 ≤ maxNatDegree F G) (hψ
     rw [ofComplexInProof_10, Polynomial.mul_coeff_zero]
     exact mul_ne_zero hMulZeroDistinct hCoeffDistinct_10
   obtain ⟨Ψ, hΨ⟩ := exists_mul_coeffMatrix_eq_one w₀ hw₀ e R
-  set A : Fin e → M.Sub (Fin (2 * R)) := fun r => 𝔟.supportMemIdeal (toZeroMatrix ((0 : K) : OnePoint K)) (2 * R) ⊓ mulEqPrime (v r) R
+  set A : Fin e → M.Sub (Fin (2 * R)) := fun r => 𝔟.truncComap (toZeroMatrix ((0 : K) : OnePoint K)) (2 * R) ⊓ mulEqPrime (v r) R
     with hA
   set Φ := matrixInProof_926 (X ^ e * w₀) e R (2 * (e * R)) with hΦ
   have submoduleSpanInProof_52 : (SubmoduleSystem.Sub.pi A).map Φ ≤ mulEqPrime u (e * R) :=
     submoduleSystemLeMul (dvd_mul_right _ _) v u hvu A fun r => inf_le_right
   have matrixInProof_954 : (SubmoduleSystem.Sub.pi A).map Φ ≤
-      (genFam F G (maxNatDegree F G) 𝔟).supportMemIdeal (toZeroMatrix ((0 : K) : OnePoint K)) (2 * (e * R)) := by
+      (genFam F G (maxNatDegree F G) 𝔟).truncComap (toZeroMatrix ((0 : K) : OnePoint K)) (2 * (e * R)) := by
     refine (submoduleSystemLeUniv _ A).trans (Finset.sup_le fun r _ => ?_)
     refine (SubmoduleSystem.Sub.monoIdentity _ inf_le_left).trans ?_
     have := matrixBound_256 𝔟 (powDivisibility_110 := powDivisibility_110) (by rw [hw]; exact dvd_mul_right _ _) hinv' r

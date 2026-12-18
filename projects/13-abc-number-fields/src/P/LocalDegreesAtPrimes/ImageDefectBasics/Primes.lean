@@ -228,7 +228,7 @@ theorem logMulNonneg : MatrixConditionCondition_9 := by
   rw [Fintype.card_fin] at hlg
   have hValueNonneg_53 := FiniteMassSubmoduleSystem.valueNonneg_5 S
   have hσ : 0 ≤ logFinrank_6 A.F := by unfold logFinrank_6; positivity
-  have differentiableOnEqExp := Real.log_nonneg hQ1Impl
+  have argumentInProof_397 := Real.log_nonneg hQ1Impl
   have hmid : FiniteMassSubmoduleSystem.rank S * Real.log Q ≤ e * Real.log Q * FiniteMassSubmoduleSystem.rank S - FiniteMassSubmoduleSystem.rank S *
       (((e - 1 : ℕ) : ℝ) * Real.log Q) := by
     rcases e with _ | e

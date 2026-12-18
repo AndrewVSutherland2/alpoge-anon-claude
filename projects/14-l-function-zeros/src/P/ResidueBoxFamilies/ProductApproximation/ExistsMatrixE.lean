@@ -178,7 +178,7 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
     push_cast; rw [Real.log_pow]
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast hMulEqBy_100) (Real.log_nonneg (by norm_num))
   have hLogEqLogNonneg_6 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have existsDenCast : 12 * Θ ≤ (⌈12 * Θ / Real.log 2⌉₊ : ℝ) * Real.log 2 := by
+  have argumentInProof_398 : 12 * Θ ≤ (⌈12 * Θ / Real.log 2⌉₊ : ℝ) * Real.log 2 := by
     have := Nat.le_ceil (12 * Θ / Real.log 2); rwa [div_le_iff₀ hLogEqLogNonneg_6] at this
   have hku : (⌈12 * Θ / Real.log 2⌉₊ : ℝ) * Real.log 2 ≤ 12 * Θ + 1 := by
     have := mul_lt_mul_of_pos_right (Nat.ceil_lt_add_one (by positivity : 0 ≤ 12 * Θ / Real.log 2)) hLogEqLogNonneg_6
@@ -228,7 +228,7 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
   have hLogEqBy_234 : 0 ≤ Real.log (s / sc.T⁻¹) := by
     rw [div_inv_eq_mul]; exact Real.log_nonneg (one_le_mul_of_one_le_of_one_le hs1 coefficientNormInProof)
   have hLogEqBy_41 : R + 20 * s * (1 + Real.log (s / sc.T⁻¹)) + 2 ≤ Θ ^ 3 := by
-    have memComplSingletonIff : s * (1 + Real.log (s / sc.T⁻¹)) ≤ (2 * Θ) * (1 + 2 * Θ) :=
+    have argumentInProof_436 : s * (1 + Real.log (s / sc.T⁻¹)) ≤ (2 * Θ) * (1 + 2 * Θ) :=
       mul_le_mul hSupportEqMemCoe (by linarith) (by linarith) (by positivity)
     linarith [mul_le_mul_of_nonneg_left hLe_50 (sq_nonneg Θ), mul_le_mul_of_nonneg_left hLe_50 hFrameIdentity_4.le]
   have hPowEqPowLePowLeft_32 : Θ ^ 3 ≤ sc.T := (pow_le_pow_left₀ hFrameIdentity_4.le hPowIdentity_42 3).trans (hHmonoIdentity_9.trans htT)

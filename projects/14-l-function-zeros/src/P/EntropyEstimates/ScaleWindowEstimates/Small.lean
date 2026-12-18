@@ -21,23 +21,23 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 set_option maxHeartbeats 800000 in
 theorem small (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)], (∀ i, qInProof * sc.T ^ c ≤ Q i) →
       (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
     (∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * sc.T ^ 10 ≤ N →
       ∀ (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N) (D : MixedSampleSpace → (matrixInProof_2 κ m → ZMod N₁)), IsUniformLocal (fun o => (X o, D o)) →
         dist ((FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X)
           ((FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y fun o => zMod_15 (X o) (D o)) ≤
           ResidueFamilyEstimates.oneInProof sc 3) →
-      FamilyOperations.submoduleInProof_46 (FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) ≤ ResidueFamilyEstimates.oneInProof sc 5 := by
+      FamilyOperations.uniformRadius (FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) ≤ ResidueFamilyEstimates.oneInProof sc 5 := by
   obtain ⟨C₁, c₁, hO⟩ := OneLeRpowHQTheory.supportIdentity hH
   obtain ⟨C₃, c₃, hMatrixBound_9⟩ := PowRpowInvNatCastRLeTheory.existsNeZeroMatrix_9
   refine ⟨C₁ + C₃ + 1, c₁ + c₃ + 20, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15 Q _ hQ1Impl hQ2Impl J hyp
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15 Q _ hQ1Impl hQ2Impl J hyp
   classical
   have h10Impl : (10 : ℝ) ≤ 10 ^ (5000 : ℕ) := le_self_pow₀ (by norm_num) (by norm_num)
   have hEquivIdentity_4 : (2 : ℝ) ≤ sc.T := le_trans (by norm_num) (h10Impl.trans hE.subfieldIdentity_2.1)
@@ -46,7 +46,7 @@ theorem small (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w 
   have hExpIdentity_6 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 5 := Real.rpow_nonneg hT0Impl.le _
   by_cases hX : ∃ X : MixedSampleSpace → CoeffEvalCondition 𝓔 N, IsUniformLocal X
   swap
-  · simp only [FamilyOperations.submoduleInProof_46, dif_neg hX]
+  · simp only [FamilyOperations.uniformRadius, dif_neg hX]
     exact hExpIdentity_6
   obtain ⟨X₀, hValuationIdentity_3⟩ := hX
   have hValueNonneg_48 : (1 : ℝ) ≤ ((C₁ + C₃ + 1 : ℕ) : ℝ) / ε := by
@@ -99,10 +99,10 @@ theorem small (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w 
   have hu0 : ((FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X₀).firstMoment = 0 := (FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).mean X₀ hValuationIdentity_3
   have hSubmoduleMatrixEqFix_2 : IsFixedByStabilizer X₀ ((FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X₀) := (FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).fix X₀ hValuationIdentity_3
   have hYIdentity_2 : conePairing ((arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_15 (X₀ o) (D o))) ((FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X₀) ≤ ResidueFamilyEstimates.oneInProof sc 4 * radius ((FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X₀) :=
-    hO w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl hMap (hS.mono (by omega) (by omega)) 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15
+    hO w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl argumentInProof_413 (hS.mono (by omega) (by omega)) 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15
       Q (fun i => powLeQ_2 sc (Nat.cast_nonneg _) (by omega) (hQ1Impl i)) hQ2Impl J N₁ hPowEqBy_652 hPowEqBy_368 X₀ D hXD _ hu0 hSubmoduleMatrixEqFix_2
   have hnx : radius ((arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_15 (X₀ o) (D o))) ≤ sc.T ^ (1 / 1000 : ℝ) :=
-    hMatrixBound_9 w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl hMap (hS.mono (by omega) (by omega)) 𝓔 Q hQ2Impl J _ hXLeExp
+    hMatrixBound_9 w sc g (hE.mono (by omega)) ε Θ r κ m N ϖ i₀ kl argumentInProof_413 (hS.mono (by omega) (by omega)) 𝓔 Q hQ2Impl J _ hXLeExp
   have hsq : radius ((FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (fun o => zMod_15 (X₀ o) (D o))) ^ 2 ≤ conePairing ((arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_15 (X₀ o) (D o))) ((FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (fun o => zMod_15 (X₀ o) (D o))) := CardNeZeroArbitraryTheory.univCardLeMatrix (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) _ hXLeExp
   have hnuImpl : radius ((FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X₀) = radius ((FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (fun o => zMod_15 (X₀ o) (D o))) := by
     rw [← FamilyOperations.submoduleIdentity_5 (FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) X₀ hValuationIdentity_3, ← FamilyOperations.submoduleIdentity_5 (FamilyOperations.univCard 1 (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (fun o => zMod_15 (X₀ o) (D o)) hXLeExp]

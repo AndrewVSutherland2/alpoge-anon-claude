@@ -61,15 +61,15 @@ theorem logBound_199 {ce c c₀ : ℕ} {B x h η logBound_714 realInProof_101 M 
   have hL2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hLogHeightIdentity_3 : Real.log 2 < 7 / 10 := by have := Real.log_two_lt_d9; linarith
   have hLogEqLogNonneg_67 : 0 ≤ Real.log x := by linarith
-  set kl : ℕ := ⌈logBound_714 / η⌉₊ with existsDenCast
-  set hMap : ℕ := ⌈Real.log 2 / η⌉₊ with hLogIdentity_7
+  set kl : ℕ := ⌈logBound_714 / η⌉₊ with argumentInProof_398
+  set argumentInProof_413 : ℕ := ⌈Real.log 2 / η⌉₊ with hLogIdentity_7
   have hAddEqCeilLtAddOne_5 : (kl : ℝ) ≤ logBound_714 / η + 1 := (Nat.ceil_lt_add_one (div_nonneg hValueNonneg_159 hη.le)).le
-  have hLogEqCeilLtAddOne_4 : (hMap : ℝ) ≤ Real.log 2 / η + 1 := (Nat.ceil_lt_add_one (div_nonneg hL2.le hη.le)).le
+  have hLogEqCeilLtAddOne_4 : (argumentInProof_413 : ℝ) ≤ Real.log 2 / η + 1 := (Nat.ceil_lt_add_one (div_nonneg hL2.le hη.le)).le
   have hLogEqBy_137 : (kl : ℝ) * η ≤ realInProof_101 * Real.log x + 1 / 50 := by
     have h2 := mul_le_mul_of_nonneg_right hAddEqCeilLtAddOne_5 hη.le
     rw [add_mul, div_mul_cancel₀ _ hη.ne', one_mul] at h2
     linarith
-  have hLogEqBy_69 : (hMap : ℝ) * η ≤ Real.log 2 + 1 / 50 := by
+  have hLogEqBy_69 : (argumentInProof_413 : ℝ) * η ≤ Real.log 2 + 1 / 50 := by
     have h2 := mul_le_mul_of_nonneg_right hLogEqCeilLtAddOne_4 hη.le
     rw [add_mul, div_mul_cancel₀ _ hη.ne', one_mul] at h2
     linarith
@@ -102,7 +102,7 @@ theorem logBound_199 {ce c c₀ : ℕ} {B x h η logBound_714 realInProof_101 M 
     exact h2
   have logInProof_149 : (h * Real.exp (-(kl * η)) * sc.T) ^ c₀ ≤ (h * sc.T) ^ c₀ :=
     pow_le_pow_left₀ (mul_pos filterInProof_54 hT0Impl).le (mul_le_mul_of_nonneg_right hValuationIdentity_6 hT0Impl.le) _
-  have hOneLeMul_2 : (((kl + hMap : ℕ) : ℝ)) ≤ sc.T := by
+  have hOneLeMul_2 : (((kl + argumentInProof_413 : ℕ) : ℝ)) ≤ sc.T := by
     have h3 : logBound_714 / η ≤ realInProof_101 * Real.log x * x ^ |a| := by
       rw [div_eq_mul_inv]
       exact mul_le_mul hLogBound_69 hPowBound_98 (inv_nonneg.2 hη.le) (mul_nonneg hValueNonneg_48.le hLogEqLogNonneg_67)
@@ -119,7 +119,7 @@ theorem logBound_199 {ce c c₀ : ℕ} {B x h η logBound_714 realInProof_101 M 
     have h7 : (M * Real.log x + 3) * x ^ |a| ≤ x * x ^ |a| := mul_le_mul_of_nonneg_right e5 (by linarith)
     push_cast
     linarith
-  have expInProof_150 : Real.exp (((kl + hMap : ℕ) : ℝ) * η) ≤ sc.T := (hexpImpl _ (by push_cast; linarith)).trans hPowIdentity_409
+  have expInProof_150 : Real.exp (((kl + argumentInProof_413 : ℕ) : ℝ) * η) ≤ sc.T := (hexpImpl _ (by push_cast; linarith)).trans hPowIdentity_409
   have hArithmeticActionMemSubmodule : (h * Real.exp (-(kl * η)))⁻¹ ≤ sc.τ := by
     rw [mul_inv, Real.exp_neg, inv_inv]
     calc h⁻¹ * Real.exp (kl * η) ≤ h⁻¹ * sc.T :=

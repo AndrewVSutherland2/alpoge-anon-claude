@@ -123,14 +123,14 @@ theorem ofNatCond_2 (de : SubmoduleAnalyticOnNhdCondition) (ez : IsNoetherianRin
   have inj := ((cl p _ _ _ Fact.out δ.grImpl).2 _ ι h.cp).1
   refine ⟨_, _, ((mulBoundInProof D C s K W l H N A p v V M R δ a ι h).2.2.1 (fun l => ⟨_, A.setoidBoundLeRflMem_2 l⟩) fun _ => rfl).1, ⟨ι.range, fun _ => ⟨_, rfl⟩,
     fun j => ⟨⟨_, (h.t j).1.symm⟩, fun c => ⟨_, (congrFun (b.hasImpl h j).1 c).symm⟩⟩, fun r => (h.cp.2.2.1 r).elim fun r₀ u =>
-      ⟨_, ⟨r₀, rfl⟩, u⟩, fun x y E w o ar finsuppStrictBound => ?_⟩, fun g u => ?_⟩
+      ⟨_, ⟨r₀, rfl⟩, u⟩, fun x y E w o ar argumentInProof_399 => ?_⟩, fun g u => ?_⟩
   · obtain ⟨t, rfl⟩ := (h.on _ _ _).1 o
-    obtain ⟨ε, e⟩ := A.constantCoeffEqAlgebraMap δ.j y _ w (t.finrankBound δ.mulMemToSubmodule.le) ar finsuppStrictBound
-    obtain ⟨ξ, x0, e'⟩ := im _ _ δ.φ ε (comapIffValuation_3 v (x.comp ι)) (CardSubMembershipCondition.etaleLam ez A δ).1 ((t.finrankBound δ.mulMemToSubmodule.le).toPIdentity (finsuppStrictBound ▸ e.self_of_nhds.1))
+    obtain ⟨ε, e⟩ := A.constantCoeffEqAlgebraMap δ.j y _ w (t.finrankBound δ.mulMemToSubmodule.le) ar argumentInProof_399
+    obtain ⟨ξ, x0, e'⟩ := im _ _ δ.φ ε (comapIffValuation_3 v (x.comp ι)) (CardSubMembershipCondition.etaleLam ez A δ).1 ((t.finrankBound δ.mulMemToSubmodule.le).toPIdentity (argumentInProof_399 ▸ e.self_of_nhds.1))
       (e.mono fun _ q => q.2.1)
     have k : ∀ z r, Function.extend ι (ξ z) (comapIffValuation_3 v x) (ι r) = ξ z r := fun z => inj.extend_apply _ _
     refine ⟨fun z => Function.extend ι (ξ z) (comapIffValuation_3 v x), fun z => δ.g.map (ξ z) * W.E δ.j (w z), fun r => ?_, by
-      beta_reduce; rw [x0, finsuppStrictBound], ?_⟩
+      beta_reduce; rw [x0, argumentInProof_399], ?_⟩
     · by_cases m : ∃ r₀, ι r₀ = r
       · obtain ⟨r₀, rfl⟩ := m
         exact (k 0 r₀).trans (DFunLike.congr_fun x0 r₀)

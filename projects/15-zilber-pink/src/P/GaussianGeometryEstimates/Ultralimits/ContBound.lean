@@ -30,7 +30,7 @@ private theorem pairwiseEqValuationBound (τ : S.valuationLePow_3.CharZeroInject
         S.mvPolynomialEqAeval (τ.u k) (n k) = τ.pt k ∧ ∀ i, ∀ ℓ ∈ valueEqZero_7 (τ.u k i), ∀ h ∈ adjoinLeSubmodule (coordinatePartition (I k i)),
           (g i * h * (g i)⁻¹) • n k i ℓ = n k i ℓ := by
   obtain ⟨H, ⟨g, I, hI, hH⟩, fix⟩ := τ.fixed
-  let Γ : Fin τ.m → ℕ → Subgroup subgroupEquiv := fun k i =>
+  let Γ : Fin τ.m → ℕ → Subgroup mixedRenamingGroup := fun k i =>
     (adjoinLeSubmodule (coordinatePartition (I k i))).map (MulAut.conj (g i)).toMonoidHom
   choose n valuationLePow hptImpl hn using fun k => S.existsLinkFin (τ.ok k) (Γ k) (τ.pt k) fun h hh => by
     refine fix k h ?_
@@ -45,8 +45,8 @@ private theorem pairwiseEqValuationBound (τ : S.valuationLePow_3.CharZeroInject
   exact ⟨g, I, n, hI, fun k => ⟨valuationLePow k, hptImpl k,
     fun i ℓ hℓ h hh => hn k i ℓ hℓ _ (Subgroup.mem_map.2 ⟨h, hh, rfl⟩)⟩⟩
 
-private theorem monoLeTrans {a c : ℕ → ℕ} (hc : R.FilterExpCondition_2 (coeffEqSupport c)) (h : ∀ i, a i ≤ c i) :
-    R.FilterExpCondition_2 (coeffEqSupport a) := by
+private theorem monoLeTrans {a c : ℕ → ℕ} (hc : R.FilterExpCondition_2 (castNatSeq c)) (h : ∀ i, a i ≤ c i) :
+    R.FilterExpCondition_2 (castNatSeq a) := by
   obtain ⟨C, hC⟩ := hc
   exact ⟨C, hC.mono fun i hi => le_trans (by simpa using h i) hi⟩
 
@@ -157,7 +157,7 @@ theorem filterLeBound (τ : S.valuationLePow_3.CharZeroInjectiveCondition) : ∃
 theorem ssImpl (τ : S.valuationLePow_3.CharZeroInjectiveCondition) (x : S.X) : -S.D x + τ.mvPolynomialInProof_4 x ≤ τ.bound * idealEqLog x := by
   obtain ⟨ν, -, lim, le⟩ := S.filterLeBound τ
   have hb := boundNonneg S τ
-  have bdd : ∀ (A : ℝ≥0) (x : S.X), x ∈ S.isBoundedAtImInftyGtModularForm A → -S.D x + τ.mvPolynomialInProof_4 x ≤ τ.bound * idealEqLog x := by
+  have bdd : ∀ (A : ℝ≥0) (x : S.X), x ∈ S.integerStepWithin A → -S.D x + τ.mvPolynomialInProof_4 x ≤ τ.bound * idealEqLog x := by
     intro A x hx
     obtain ⟨y, rep, ht, lab⟩ := S.inlConditionEqSupportMonomial hx
     refine le_of_forall_pos_le_add fun η hη => ?_
@@ -194,7 +194,7 @@ theorem ssImpl (τ : S.valuationLePow_3.CharZeroInjectiveCondition) (x : S.X) : 
     constructor <;> linarith
   have key : ∀ a : ℝ≥0, -S.D x + τ.mvPolynomialInProof_4 x ≤
       τ.bound * idealEqLog x + (τ.mvPolynomialInProof_4 x - τ.mvPolynomialInProof_4 (S.inlConditionLeDist a x)) := fun a => by
-    have := bdd _ _ (show S.inlConditionLeDist a x ∈ S.isBoundedAtImInftyGtModularForm (2 * a) from S.filterMemLam a x.1 x.2)
+    have := bdd _ _ (show S.inlConditionLeDist a x ∈ S.integerStepWithin (2 * a) from S.filterMemLam a x.1 x.2)
     nlinarith [S.repLeastLe a x, mul_le_mul_of_nonneg_left (S.shortLipschitzWithLe a x) hb]
   have addBound_87 : Tendsto (fun a : ℝ≥0 => τ.bound * idealEqLog x + (τ.mvPolynomialInProof_4 x - τ.mvPolynomialInProof_4 (S.inlConditionLeDist a x))) atTop
       (𝓝 (τ.bound * idealEqLog x)) := by
@@ -205,16 +205,16 @@ theorem ssImpl (τ : S.valuationLePow_3.CharZeroInjectiveCondition) (x : S.X) : 
   exact ge_of_tendsto addBound_87 (.of_forall key)
 
 theorem mvPolynomialLeValuationSubring {a b c : ℕ → ℕ} (h : ∀ i, 0 < a i ∧ a i ≤ b i ∧ a i + b i = c i ∧ Nat.Coprime (a i) (b i))
-    (hc : R.FilterExpCondition_2 (coeffEqSupport c)) : ∀ (τ : S.valuationLePow_3.CharZeroInjectiveCondition) (A₀ A₁ : ℝ≥0) (z₀ z₁ existsEqNegOfNatSmul y : S.X),
+    (hc : R.FilterExpCondition_2 (castNatSeq c)) : ∀ (τ : S.valuationLePow_3.CharZeroInjectiveCondition) (A₀ A₁ : ℝ≥0) (z₀ z₁ existsEqNegOfNatSmul y : S.X),
     (∀ k, ∀ᶠ i in (R.U : Filter ℕ), Nat.Coprime (τ.u k i) (a i * b i * c i * (a i + c i))) →
-    z₀ ∈ S.isBoundedAtImInftyGtModularForm A₀ → z₁ ∈ S.isBoundedAtImInftyGtModularForm A₀ → existsEqNegOfNatSmul ∈ S.isBoundedAtImInftyGtModularForm A₀ → y ∈ S.isBoundedAtImInftyGtModularForm A₁ →
+    z₀ ∈ S.integerStepWithin A₀ → z₁ ∈ S.integerStepWithin A₀ → existsEqNegOfNatSmul ∈ S.integerStepWithin A₀ → y ∈ S.integerStepWithin A₁ →
     -S.D y + τ.mvPolynomialInProof_4 y + S.tendstoGtMvPolynomial a y z₀ + S.tendstoGtMvPolynomial b y z₁ + S.tendstoGtMvPolynomial c y existsEqNegOfNatSmul + S.infLog a c y z₀ ≤
       (valuationSubringInProof.fin c).depth R * (idealEqLog y * (S.SSImpl z₀ z₁ existsEqNegOfNatSmul + idealEqLog y) + 9 * A₁ ^ 2) +
       ((S.D z₀ - τ.mvPolynomialInProof_4 z₀) + (S.D z₁ - τ.mvPolynomialInProof_4 z₁) + (S.D existsEqNegOfNatSmul - τ.mvPolynomialInProof_4 existsEqNegOfNatSmul)) + 2 * (3 * A₀ + A₁) * τ.bound := by
   intro τ A₀ A₁ z₀ z₁ existsEqNegOfNatSmul y hcop h₀ h₁ hi hy
   have hac : ∀ i, 0 < a i ∧ a i ≤ c i := fun i => ⟨(h i).1, (h i).2.2.1 ▸ Nat.le_add_right _ _⟩
-  have ha : R.FilterExpCondition_2 (coeffEqSupport a) := monoLeTrans hc fun i => (hac i).2
-  have hb : R.FilterExpCondition_2 (coeffEqSupport b) := monoLeTrans hc fun i => (h i).2.2.1 ▸ Nat.le_add_left _ _
+  have ha : R.FilterExpCondition_2 (castNatSeq a) := monoLeTrans hc fun i => (hac i).2
+  have hb : R.FilterExpCondition_2 (castNatSeq b) := monoLeTrans hc fun i => (h i).2.2.1 ▸ Nat.le_add_left _ _
   have hbdImpl := boundNonneg S τ
   obtain ⟨ν, hsupp, lim, le⟩ := S.filterLeBound τ
   obtain ⟨w₀, r₀, e₀, l₀⟩ := S.inlConditionEqSupportMonomial h₀

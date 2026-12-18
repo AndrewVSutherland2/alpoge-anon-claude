@@ -49,7 +49,7 @@ private theorem expBound_179 {N : ℕ} {u : Fin N → w.A.M.F} {R D c s : ℝ} (
 
 set_option maxHeartbeats 800000 in
 theorem rationalPointGtSqrt {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ) {y : FamImpl w Γ} {R D o ν : ℝ} {N : ℕ}
-    (hR : R ≤ S₁) (hN₁ : (N : ℝ) ≤ S₁) (hD : N * D ≤ S / 10 ^ 9) (h : RationalPointInProof y R D o) (hν : submoduleInProof_46 y ≤ ν)
+    (hR : R ≤ S₁) (hN₁ : (N : ℝ) ≤ S₁) (hD : N * D ≤ S / 10 ^ 9) (h : RationalPointInProof y R D o) (hν : uniformRadius y ≤ ν)
     (hN : R ^ 2 ≤ N) (h1 : 1 ≤ ν + o) :
     RationalPointInProof (FamImpl.pi fun _ : Fin N => y) (10 * Real.sqrt N * (ν + o + 1) * Real.log S₁)
       (N * D + S₁ ^ 5 * Real.log S) (Real.sqrt N * o + 1 / S₁) := by

@@ -133,7 +133,7 @@ theorem setoidMembership : ElimNeZeroCondition_13 := by
   have hLogLeS : Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q' : ℝ)) ≤ Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q : ℝ)) :=
     Real.log_le_log (by simp only [Finset.prod_const]; positivity)
       (by simp only [Finset.prod_const]; exact pow_le_pow_left₀ hCastPosIdentity_2.le realInProof_54 _)
-  have differentiableOnEqExp := addLePow_92 hT hLogLeS hLogEqBy_53
+  have argumentInProof_397 := addLePow_92 hT hLogLeS hLogEqBy_53
   have logInProof_150 : Real.log q ≤ sc.T := by linarith [isLtInProof_6.mulLeDim]
   have hLogEqLeTrans_7 : Real.log q₁' ≤ sc.T := le_trans (Real.log_le_log hCastPosIdentity_9 hLeTransIdentity_101) logInProof_150
   have hMod := valuationSubringInProof_50 (β := β) isLtInProof_6.hValueNonneg_13 isLtInProof_6.eNonneg s.mod
@@ -145,7 +145,7 @@ theorem setoidMembership : ElimNeZeroCondition_13 := by
       (setoidInProof (β := β) (some (onePointZMod_3 i)) elimInProof_9 (FamImpl.pi fun x => (sideMatrix x).toFamImpl))
       (ε + ((stepCount β r : ℝ) + 1) * e + ((stepCount β r : ℝ) + 1) * Λ * ZeroFreeHalfPlane.toFunToLex (sc.T ^ (-3 : ℝ)) S +
         ResidueFamilyEstimates.oneInProof sc 5) := fun i =>
-    zModSetoid hT hN.hOneLeR realInProof_71 _ _ hε hMod hSqImpl hQMembership_3 hq3 differentiableOnEqExp env.hCardLePow _ (hvImpl i)
+    zModSetoid hT hN.hOneLeR realInProof_71 _ _ hε hMod hSqImpl hQMembership_3 hq3 argumentInProof_397 env.hCardLePow _ (hvImpl i)
   have hEnv_5 : IsDomainHenselianLocalRingCondition ≤ C := by linarith
   have hONonneg_2 := isLtInProof_6.hONonneg
   have hMulNonnegIdentity : (0 : ℝ) ≤ S₁ := by linarith [hCardLeR.hPowBound_6]

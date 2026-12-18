@@ -31,7 +31,7 @@ structure FamImpl where
   arrGt : ∀ i, MatrixPderivGtNotAndCases Γ k (u i)
 attribute [instance] FamImpl.fin
 def FamImpl.FamMaxIdentityCondition (F : FamImpl Γ) : Prop := ∀ y ∈ D.X, ∃ i, F.u i y ≠ 0
-theorem vEqAlgebraicIndependent (v : padicAlgCl) (s : OneCardCondition_2) (ar : DimCondition D.L D.y₀ Γ) : ∃ F : FamImpl Γ, F.FamMaxIdentityCondition := by
+theorem vEqAlgebraicIndependent (v : padicAlgCl) (s : OneCardCondition_2) (ar : Arithmetic D.L D.y₀ Γ) : ∃ F : FamImpl Γ, F.FamMaxIdentityCondition := by
   have h := maxIdentity v ar
   obtain ⟨_, ⟨F, rfl⟩, m⟩ := h.n.wf (range fun F : FamImpl Γ => {x ∈ D.X | ∀ f ∈ range F.u, f x = 0})
     ⟨_, ⟨1, Empty, Empty.elim, one_pos, fun i => i.elim⟩, rfl⟩ (by

@@ -57,7 +57,7 @@ theorem subringLeMatrixZMod (withLpEqStar : FixedLocusForms.SubsemiringDepCoprim
   have expLeNorm : Fintype.card (Fin d × (Fin N → Fin D.n)) ≤ ν * ν := by
     rw [Fintype.card_prod, Fintype.card_fin]
     exact Nat.mul_le_mul w1Impl l2Impl
-  have pt : ∀ u ∈ D.X, ∀ (F : FlipCondition D.n ℝ) (Q : memPts D.n) L ℓ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → (∀ j, 𝐐[D, u] (F *ᵥ Pi.single j 1) (F *ᵥ Pi.single j 1) = 1) →
+  have pt : ∀ u ∈ D.X, ∀ (F : FlipCondition D.n ℝ) (Q : memPts D.n) L ℓ γ, IsAut D.L D.y₀ γ → (∀ j, 𝐐[D, u] (F *ᵥ Pi.single j 1) (F *ᵥ Pi.single j 1) = 1) →
       MvPolynomialCardCondition_2 L ℓ → 0 ≤ ℓ → (W * matrixZMod (Fin N) γ.1).map (Int.castRingHom ℝ) * (matrixZMod (Fin N) F * L) =
         (W * matrixZMod (Fin N) γ.1).map (Int.castRingHom ℝ) * matrixZMod (Fin N) (idealIdentity ℝ Q) →
       T ≤ T ^ a * ℓ ^ 2 / cardEqT D u * ‖D.castGt (g * adjoinEqA D γ) u‖ ^ 2 ∧ MvPolynomialCardCondition_2 ((W * matrixZMod (Fin N) γ.1 * matrixZMod (Fin N) Q.1).map (Int.castRingHom ℝ))

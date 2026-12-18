@@ -32,9 +32,9 @@ private theorem existsIco {g : TendstoFinsetSumCondition} {μ : ℝ} (hμ : g.β
     rw [Nat.cast_sub hn, Nat.cast_one]
   have hlt : (⌈x⌉₊ : ℝ) - 1 < x := by linarith [Nat.ceil_lt_add_one hpos.le]
   have hle : x ≤ (⌈x⌉₊ : ℝ) := Nat.le_ceil x
-  have differentiableOnEqExp : Real.log (μ / g.β) = x * g.η := by rw [hx]; field_simp [g.hValuePos_2.ne']
+  have argumentInProof_397 : Real.log (μ / g.β) = x * g.η := by rw [hx]; field_simp [g.hValuePos_2.ne']
   have hSingleEqFinsupp : μ = g.β * Real.exp (x * g.η) := by
-    rw [← differentiableOnEqExp, Real.exp_log (div_pos (g.hValuePos.trans hμ) g.hValuePos)]; field_simp [g.hValuePos.ne']
+    rw [← argumentInProof_397, Real.exp_log (div_pos (g.hValuePos.trans hμ) g.hValuePos)]; field_simp [g.hValuePos.ne']
   simp only [TendstoFinsetSumCondition.tendstoGtElimDistinct, Set.mem_Ioc, hcast]
   constructor
   · rw [hSingleEqFinsupp]

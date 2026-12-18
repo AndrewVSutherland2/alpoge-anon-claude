@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.CoefficientNets.SubmoduleNeZeroCondition
 public import P.ResidueBoxFamilies.CoefficientNets.LogLeMatrix
 public import P.ResidueBoxFamilies.CoefficientNets.PowBound4
 public import P.ResidueBoxFamilies.CoefficientNets.PowBound2
-public import P.ResidueBoxFamilies.CoefficientNets.NumberFieldFinrankCondition
+public import P.ResidueBoxFamilies.CoefficientNets.WindowProfilesHaveCells
 
 @[expose] public section
 
@@ -23,8 +23,8 @@ def ExistsCoefficientNet : Prop :=
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ → ResidueFamilyEstimates.TendstoNhdsCondition sc →
     ∀ (ε Θ : ℝ) (m κ : ℕ), 0 < ε → ε ≤ 1 / 10 → g.η ≤ 1 / 10 → κ = ⌈ε⁻¹ ^ 2⌉₊ → 1 ≤ m → m ≤ sc.n →
       (m : ℝ) ≤ Θ → (κ : ℝ) ≤ Θ → ε⁻¹ ≤ Θ → sc.n * Real.log sc.Y ≤ Θ → 100 ≤ Θ → (C : ℝ) ≤ Θ → Θ ^ c ≤ sc.T →
-    ∀ (ϖ : ℝ≥0) (i₀ kl hMap : ℕ), kl ≤ i₀ → i₀ + hMap ≤ g.K →
-      (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → hMap = ⌈Real.log 2 / g.η⌉₊ →
+    ∀ (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ), kl ≤ i₀ → i₀ + argumentInProof_413 ≤ g.K →
+      (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → argumentInProof_413 = ⌈Real.log 2 / g.η⌉₊ →
       kl = ⌈Real.log ε⁻¹ / g.η⌉₊ →
     ∀ (N : ℕ) [NeZero N], ((C : ℝ) / ε) ^ (2 * m) * ((κ : ℝ) * m) ^ C * sc.T ^ c ≤ N → Real.log N ≤ Θ →
     ∃ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), 𝓔.Nonempty ∧ Function.Injective (matrixInProof_47 𝓔 N) ∧
@@ -34,7 +34,7 @@ def ExistsCoefficientNet : Prop :=
         FamilyOperations.distLeAdd (mulNotMemNonunits (w := w) 𝓔 N ϖ R) (Θ ^ C) (100 * m) (ResidueFamilyEstimates.oneInProof sc 7) ∧
         (∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (C : ℝ) ^ m * ((κ : ℝ) * m) ^ C * sc.T ^ c ≤ N →
           ((C : ℝ) / ε) ^ m * sc.T ^ c ≤ N₁ →
-          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl argumentInProof_413 α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
             Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
               (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl))
               (C * m ^ 3 * √(ε * κ) + ResidueFamilyEstimates.oneInProof sc 7))
@@ -56,7 +56,7 @@ theorem submoduleExtMatrix (hF : LogCondition_11) (hH : ZeroFreeHalfPlane.NeZero
   obtain ⟨c₂, hsup⟩ := hHsz_7 ce (by omega)
   obtain ⟨c, hc⟩ : ∃ c : ℕ, c = K + c₂ := ⟨_, rfl⟩
   refine ⟨C, c, by omega, by omega, ?_⟩
-  intro w sc g hR0Impl hWEqPolynomial hG hPowEqPowLePowRight he hT ε Θ m κ hε hSubMemPow hη hκ hm hmn hMBound_6 hLe_51 hLe_78 hY hΘ realInProof_72 hPowBound_3 ϖ i₀ kl hMap existsDenCast hLogIdentity_7 hϖ
+  intro w sc g hR0Impl hWEqPolynomial hG hPowEqPowLePowRight he hT ε Θ m κ hε hSubMemPow hη hκ hm hmn hMBound_6 hLe_51 hLe_78 hY hΘ realInProof_72 hPowBound_3 ϖ i₀ kl argumentInProof_413 argumentInProof_398 hLogIdentity_7 hϖ
     hLogIdentity_39 hKlEqLog N _ hN hLogBound_38
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -125,7 +125,7 @@ theorem submoduleExtMatrix (hF : LogCondition_11) (hH : ZeroFreeHalfPlane.NeZero
             _ ≤ _ := le_mul_of_one_le_right (by positivity) hPowEqOneLePow_40
       _ ≤ N := hN
   obtain ⟨𝓔, toNatInProof_18, hinj, heightLeFinrank, hallImpl⟩ := hFs w sc g (invLeInv cF (by omega)) (hGj cF (by omega)) (hPowEqPowLePowRight_144 cF (by omega)) hT
-    ε Θ m κ hε hSubMemPow hη hκ hmn hMBound_6 hLe_51 hLe_78 hHahnSeriesIdentity hΘ (hIntegrableGtMul submoduleExt (by omega)) (hMvPolynomialEqPowLePowRight cF (by omega)) ϖ i₀ kl hMap existsDenCast hLogIdentity_7 hϖ hLogIdentity_39 hKlEqLog
+    ε Θ m κ hε hSubMemPow hη hκ hmn hMBound_6 hLe_51 hLe_78 hHahnSeriesIdentity hΘ (hIntegrableGtMul submoduleExt (by omega)) (hMvPolynomialEqPowLePowRight cF (by omega)) ϖ i₀ kl argumentInProof_413 argumentInProof_398 hLogIdentity_7 hϖ hLogIdentity_39 hKlEqLog
     N (hNF submoduleExt (by omega) cF m (by omega) le_rfl) hLogBound_38 m hm le_rfl
   have hsz' : ∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ N * (C : ℝ) ^ m * ((κ : ℝ) * m) ^ C := by
     intro x α
@@ -208,27 +208,27 @@ theorem submoduleExtMatrix (hF : LogCondition_11) (hH : ZeroFreeHalfPlane.NeZero
     exact h
   have hLogIdentity_194 : Real.log N₁ ≤ sc.T / 4 :=
     (Real.log_le_log (NeZeroMeasureTheoryTheory_2.nStrictBound_4 N₁) hHsz_3).trans (by linarith only [hLogLePow_12, hPowEqPowPos_2])
-  have hSMemQ : NeZeroMeasureTheoryTheory_2.NumberFieldFinrankCondition_9 w sc g i₀ kl hMap m Q :=
-    hsup c (by omega) w sc g (invLeInv hHjj_6 (by omega)) hWEqPolynomial hG he hT Θ ε i₀ kl hMap m hΘ hPowBound_3 hY hε hSubMemPow hLe_78 hη existsDenCast hLogIdentity_7 hLogIdentity_39
+  have hSMemQ : NeZeroMeasureTheoryTheory_2.WindowProfilesHaveCells w sc g i₀ kl argumentInProof_413 m Q :=
+    hsup c (by omega) w sc g (invLeInv hHjj_6 (by omega)) hWEqPolynomial hG he hT Θ ε i₀ kl argumentInProof_413 m hΘ hPowBound_3 hY hε hSubMemPow hLe_78 hη argumentInProof_398 hLogIdentity_7 hLogIdentity_39
       hKlEqLog hmn Q (hPowEqLeTrans_10.trans hHsz_3) (by linarith only [hLogLePow_12, hPowEqPowPos_2])
-  have hsq : NeZeroMeasureTheoryTheory_2.NumberFieldFinrankCondition_9 w sc g i₀ kl hMap m N₁ :=
-    hsup c (by omega) w sc g (invLeInv hHjj_6 (by omega)) hWEqPolynomial hG he hT Θ ε i₀ kl hMap m hΘ hPowBound_3 hY hε hSubMemPow hLe_78 hη existsDenCast hLogIdentity_7 hLogIdentity_39
+  have hsq : NeZeroMeasureTheoryTheory_2.WindowProfilesHaveCells w sc g i₀ kl argumentInProof_413 m N₁ :=
+    hsup c (by omega) w sc g (invLeInv hHjj_6 (by omega)) hWEqPolynomial hG he hT Θ ε i₀ kl argumentInProof_413 m hΘ hPowBound_3 hY hε hSubMemPow hLe_78 hη argumentInProof_398 hLogIdentity_7 hLogIdentity_39
       hKlEqLog hmn N₁ hPowEqLeTrans_10 hLogIdentity_194
-  have h0 : ∀ naturalInProof_46 : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoIndicator_2 g i₀ kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (naturalInProof_46 α)) →
+  have h0 : ∀ naturalInProof_46 : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoIndicator_2 g i₀ kl argumentInProof_413 α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (naturalInProof_46 α)) →
       Le (zMod_15 (𝓔 := 𝓔) (N₁ := Q)) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
         (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (naturalInProof_46 α).toFamImpl)) ((submoduleExt : ℝ) * (m : ℝ) ^ 2 * √(ε * κ)) :=
     fun naturalInProof_46 hValueNonneg_2 => hsupp Q polynomialCondition_12 ((submoduleExt_15 submoduleExt (by omega) cF m (by omega) le_rfl).trans hHsz_3)
       (fun α Q₀ _ h₁ h₂ => NeZeroMeasureTheoryTheory_2.rowExistsIco hLogIdentity_7 le_rfl hSMemQ α Q₀ h₁ h₂) naturalInProof_46 hValueNonneg_2
   have hValueNonneg_56 := NeZeroMeasureTheoryTheory_2.valuePos_127 sc 7
   have hbase : 0 ≤ (submoduleExt : ℝ) * (m : ℝ) ^ 2 * √(ε * κ) := by positivity
-  have hk : ∀ k, k < m → ∀ ζ₂ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc N₁ (icoIndicator_2 g i₀ kl hMap β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₂ β)) →
+  have hk : ∀ k, k < m → ∀ ζ₂ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc N₁ (icoIndicator_2 g i₀ kl argumentInProof_413 β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₂ β)) →
       Le (matrixZMod_8 (k := k) 𝓔 N (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
         (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.pi fun β => (ζ₂ β).toFamImpl)))
         (((InrInlCondition : ℝ) + DifferentiableCondition_2) * ((submoduleExt : ℝ) * (m : ℝ) ^ 2 * √(ε * κ) + (m + 1) * ResidueFamilyEstimates.oneInProof sc 7)) := by
     intro k injRingHom ζ₂ hζ₂
     have hPowEqPowLtPowLeft : 0 ≤ ((m : ℝ) + 1) * ResidueFamilyEstimates.oneInProof sc 7 := by have := hValueNonneg_56.1; positivity
     rcases Nat.eq_zero_or_pos k with rfl | hk1Impl
-    · have h := hMatrixPowBound C K₀ (by omega) (by omega) (w := w) (𝓔 := 𝓔) (kl := kl) (hMap := hMap) (invLeInv K₀ (by omega)) hT hε hκ
+    · have h := hMatrixPowBound C K₀ (by omega) (by omega) (w := w) (𝓔 := 𝓔) (kl := kl) (argumentInProof_413 := argumentInProof_413) (invLeInv K₀ (by omega)) hT hε hκ
         hMBound_6 hLe_51 hΘ realInProof_72 (hMvPolynomialEqPowLePowRight K₀ (by omega)) hϖ hR1 hR2Impl hinj hsz' hLogBound_38 (hTj K₀ (by omega)) rowInProof_10 hm
         (hPowEqOneLePow_59 K₀ (by omega)) hHsz_5 ζ₂ hζ₂
       refine FamilyOperations.actInProof h ?_
@@ -237,12 +237,12 @@ theorem submoduleExtMatrix (hF : LogCondition_11) (hH : ZeroFreeHalfPlane.NeZero
     · have hHpost : (k : ℝ) ≤ m := by exact_mod_cast injRingHom.le
       have h := NeZeroMeasureTheoryTheory_2.neZeroSubmoduleExt         hFs hrank (c := c) (K₀ := K₀) (by omega) (by omega) (by omega) (by omega)
         (by omega) (by omega) hcomapImpl (invLeInv K₀ (by omega)) (hGj cF (by omega)) (hPowEqPowLePowRight_144 cF (by omega)) hT hε hSubMemPow hη hκ hOneStrictBound_3 hmn
-        hMBound_6 hLe_51 hLe_78 hHahnSeriesIdentity hΘ realInProof_72 (hMvPolynomialEqPowLePowRight K₀ (by omega)) rowInProof_10 existsDenCast hLogIdentity_7 hϖ hLogIdentity_39 hKlEqLog hinj hsz' hLogBound_38 (hTj K₀ (by omega)) hR1 hR2Impl
+        hMBound_6 hLe_51 hLe_78 hHahnSeriesIdentity hΘ realInProof_72 (hMvPolynomialEqPowLePowRight K₀ (by omega)) rowInProof_10 argumentInProof_398 hLogIdentity_7 hϖ hLogIdentity_39 hKlEqLog hinj hsz' hLogBound_38 (hTj K₀ (by omega)) hR1 hR2Impl
         hHsz_5 hN₁ (submoduleExt_15 submoduleExt (by omega) cF k (by omega) injRingHom.le) hsq hk1Impl injRingHom ζ₂ hζ₂
       refine FamilyOperations.actInProof h ?_
       have subfieldInvFun : (InrInlCondition : ℝ) ≤ (InrInlCondition : ℝ) + DifferentiableCondition_2 := le_add_of_nonneg_right (Nat.cast_nonneg DifferentiableCondition_2)
       exact mul_le_mul subfieldInvFun (by gcongr) (by positivity) (by positivity)
-  obtain ⟨ζ₁, hζ₁⟩ : ∃ ζ₁ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (NeZeroMeasureTheoryTheory_2.icoRow g i₀ kl hMap m m α.2), ∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α) := by
+  obtain ⟨ζ₁, hζ₁⟩ : ∃ ζ₁ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (NeZeroMeasureTheoryTheory_2.icoRow g i₀ kl argumentInProof_413 m m α.2), ∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α) := by
     choose ζ₁ hζ₁ using fun α : matrixInProof_2 κ m => NeZeroMeasureTheoryTheory_2.existsRow (kl := kl) hLogIdentity_7 hSMemQ m α.2
     exact ⟨ζ₁, hζ₁⟩
   have hrunImpl := NeZeroMeasureTheoryTheory_2.famSmul_3 hmn hLogIdentity_7 hT hAddLeFoldl hcard hSMemQ hsq (hPosOfNeZeroIdentity 10 (by omega)) logInProof_152 hHsz_5 isSymmInProof_32 hτ₁ hAlgebraMapIdentity_16

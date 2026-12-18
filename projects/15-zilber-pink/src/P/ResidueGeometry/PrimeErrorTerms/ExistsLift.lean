@@ -135,8 +135,8 @@ theorem fIdentity_30 {ι : Type} {l : Filter ι} {J f : ι → ℝ} (hJImpl : Te
     (h : ∀ᶠ x in l, |f x| ≤ 10 * (Real.log (J x))⁻¹ * Real.log (J x) ^ b) :
     f =o[l] fun x => (leCeilPrimes b (J x) : ℝ) := by
   refine isLittleO_iff.2 fun c hc => ?_
-  have differentiableOnEqExp := Real.tendsto_log_atTop.comp hJImpl
-  filter_upwards [h, differentiableOnEqExp.eventually_gt_atTop 0, differentiableOnEqExp.eventually_ge_atTop (10 / c)] with x hx h0 h1
+  have argumentInProof_397 := Real.tendsto_log_atTop.comp hJImpl
+  filter_upwards [h, argumentInProof_397.eventually_gt_atTop 0, argumentInProof_397.eventually_ge_atTop (10 / c)] with x hx h0 h1
   simp only [Function.comp] at h0 h1
   rw [Real.norm_of_nonneg (Nat.cast_nonneg _)]
   have small : 10 * (Real.log (J x))⁻¹ ≤ c := by
@@ -169,7 +169,7 @@ theorem powBoundInProof_856 {t e : ℝ} (ht : 3 ≤ t) (hb : 3 ≤ b) (he : e �
     _ ≤ 10 * t⁻¹ * t ^ b := by nlinarith
 
 section Lift
-variable {c : ℝ} {j : Fin R.n} {z : ℕ → ℝ} {L : submoduleProjectiveVarieties} {y : ℕ → A.M.F} {supportLeLog : ℕ →
+variable {c : ℝ} {j : Fin R.n} {z : ℕ → ℝ} {L : IntVariableSeq} {y : ℕ → A.M.F} {supportLeLog : ℕ →
     Finset ℕ} {err : ℕ → Nat.Primes → ℝ}
 
 theorem matrixIdentity_54 {ι β : Type*} {l : Filter ι} {p q : ι → β → Prop} (elimEtaleLam : ∀ i, ∃ x, p i x)
@@ -219,7 +219,7 @@ theorem exceptionalLeLogHeight (hc : 0 ≤ c) (hκ : Tendsto (fun J => windowSec
     (hz : R.FilterLogCondition z) (h : ∀ᶠ i in (R.U : Filter ℕ),
         PrimesResSubmoduleErrData d c b C (R.J i) (windowSecondMoment (R.J i) (Λ (R.J i))) (ζ (R.J i)) j
       (z i) (L i) (y i) (supportLeLog i) (err i)) :
-    ∃ g : ℕ → ℝ, Tendsto g (R.U : Filter ℕ) (𝓝 ((j + 1) * κ * R.logHeightLeFinrank_2 z)) ∧ ∀ᶠ i in (R.U : Filter ℕ),
+    ∃ g : ℕ → ℝ, Tendsto g (R.U : Filter ℕ) (𝓝 ((j + 1) * κ * R.scaledUltralimit z)) ∧ ∀ᶠ i in (R.U : Filter ℕ),
       ∀ T : Finset Nat.Primes,
         d.D (y i) + ∑ P ∈ T, err i P * Real.log P ≤ g i * ((leCeilPrimes b (R.J i) : ℝ) ^ 2 * R.J i) := by
   have fromRowsEqMul : Tendsto R.J (R.U : Filter ℕ) atTop := R.hJImpl.mono_left R.hU
@@ -228,7 +228,7 @@ theorem exceptionalLeLogHeight (hc : 0 ≤ c) (hκ : Tendsto (fun J => windowSec
     have := ((tendsto_inv_atTop_zero.comp (Real.tendsto_sqrt_atTop.comp hTendstoLogAtTopIdentity)).const_mul
         3).const_add 1
     simpa [div_eq_mul_inv] using this
-  have tendstoGtAtTop_2 : Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 (R.logHeightLeFinrank_2 z)) := by
+  have tendstoGtAtTop_2 : Tendsto (fun i => z i / R.J i) (R.U : Filter ℕ) (𝓝 (R.scaledUltralimit z)) := by
     obtain ⟨hminImpl, c', hc', hmax⟩ := hz
     have box : ∀ᶠ i in (R.U : Filter ℕ), z i / R.J i ∈ Set.Icc (0 : ℝ) 2 := by
       filter_upwards [hminImpl, hmax, filterInProof_3 (eventually_gt_atTop 0)] with i h1 h2 hJImpl
@@ -310,8 +310,8 @@ theorem exists_liftImpl (hA : d.NumberFieldAlgebraMapCondition c) (hb : 3 ≤ b)
     PrimesResLargeErrData d b C J (Λ J) (ζ J))
     (hκ : Tendsto (fun J => windowSecondMoment J (Λ J) / (leCeilPrimes b J : ℝ) ^ 2) atTop (𝓝 κ)) (hz : R.FilterLogCondition z) (j :
         Fin R.n) :
-    ∃ (L : submoduleProjectiveVarieties) (y : ℕ → A.M.F) (E : _), R.MeasureUniformOnCondition L z ∧ IntegralIdentityLogCondition d R (fun i => leCeilPrimes b (R.J i)) y ∧
-      ultralimit R.U (fun i => d.D (y i) / ((leCeilPrimes b (R.J i) : ℝ) ^ 2 * R.J i)) ≤ (j + 1) * κ * R.logHeightLeFinrank_2 z ∧
+    ∃ (L : IntVariableSeq) (y : ℕ → A.M.F) (E : _), R.MeasureUniformOnCondition L z ∧ IntegralIdentityLogCondition d R (fun i => leCeilPrimes b (R.J i)) y ∧
+      ultralimit R.U (fun i => d.D (y i) / ((leCeilPrimes b (R.J i) : ℝ) ^ 2 * R.J i)) ≤ (j + 1) * κ * R.scaledUltralimit z ∧
       R.FilterPrimesPrimesCondition (fun _ : Unit => L) E ∧
       (fun p => dist (A.reduceFiltration p.2 (y p.1)) (ζ (R.J p.1) p.2 (E p) (Pi.single ((), j) 1))) =o[R.filterPrimes]
         fun p => (leCeilPrimes b (R.J p.1) : ℝ) := by
@@ -319,10 +319,10 @@ theorem exists_liftImpl (hA : d.NumberFieldAlgebraMapCondition c) (hb : 3 ≤ b)
   obtain ⟨g, hg, hle⟩ := exceptionalLeLogHeight hA.nonneg hκ hz hs
   obtain ⟨E, valuationIdentity_2, hat⟩ := zModLePow_3 hz
   have fromRowsEqMul : Tendsto R.J (R.U : Filter ℕ) atTop := R.hJImpl.mono_left R.hU
-  set M := |((j : ℝ) + 1) * κ * R.logHeightLeFinrank_2 z| + 1
+  set M := |((j : ℝ) + 1) * κ * R.scaledUltralimit z| + 1
   have hM : 1 ≤ M := le_add_of_nonneg_left (abs_nonneg _)
   have gb : ∀ᶠ i in (R.U : Filter ℕ), g i ≤ M :=
-    hg.eventually_le_const (by simp only [M]; linarith [le_abs_self (((j : ℝ) + 1) * κ * R.logHeightLeFinrank_2 z)])
+    hg.eventually_le_const (by simp only [M]; linarith [le_abs_self (((j : ℝ) + 1) * κ * R.scaledUltralimit z)])
   have hValueNonnegIdentity_13 : ∀ i, 0 ≤ d.D (y i) := fun i => d.valueNonneg_4 (hy i).1
   have base : ∀ᶠ i in (R.U : Filter ℕ), 0 < (leCeilPrimes b (R.J i) : ℝ) ^ 2 * R.J i ∧
       d.D (y i) ≤ M * ((leCeilPrimes b (R.J i) : ℝ) ^ 2 * R.J i) ∧ ∀ T : Finset Nat.Primes,

@@ -192,11 +192,11 @@ private theorem maximalIdealEqIsAdmissible (hS : NormedAddCommGroupInnerProduct_
   obtain ⟨π, hIrreducibleEqBy⟩ := IsDiscreteValuationRing.exists_irreducible O'
   have hIsLocalRingIdentity_2 : maximalIdeal O' = Ideal.span {π} :=
     (IsDiscreteValuationRing.irreducible_iff_uniformizer π).1 hIrreducibleEqBy
-  have hValueNeZero : algebraMap O' K' π ≠ 0 := by
+  have argumentInProof_428 : algebraMap O' K' π ≠ 0 := by
     rw [Ne, IsFractionRing.to_map_eq_zero_iff]
     exact hIrreducibleEqBy.ne_zero
-  set ν : K'ˣ := (Units.mk0 _ hValueNeZero)⁻¹ with hν
-  have hAlgebraMapIdentity_85 : algebraMap O' K' π * ν = 1 := by simp [hν, hValueNeZero]
+  set ν : K'ˣ := (Units.mk0 _ argumentInProof_428)⁻¹ with hν
+  have hAlgebraMapIdentity_85 : algebraMap O' K' π * ν = 1 := by simp [hν, argumentInProof_428]
   have hL := hS.genusInProof_2
   obtain ⟨toAffinePoint_50, hMulLeLam, hCInProof_15⟩ := (((hL O).2 1).2 Ψ hΨ).2.2.1 K' σ
   rw [map_one] at hMulLeLam

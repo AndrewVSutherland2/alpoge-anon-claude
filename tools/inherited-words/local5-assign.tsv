@@ -1,0 +1,51 @@
+word	local_name	local_only	places_listed	why
+charZeroSubEqZero	argumentInProof_395	no	3	the word states the opposite of the hypothesis it names
+coeffEqZero	argumentInProof_396	no	1	the word states the opposite of the hypothesis it names
+differentiableOnEqExp	argumentInProof_397	no	1	the word is false of what it names there
+existsDenCast	argumentInProof_398	no	1	the word is false of what it names there
+finsuppStrictBound	argumentInProof_399	no	1	the word is false of what it names there
+hAddNeZero_2	argumentInProof_400	yes	1	the word states the opposite of the hypothesis it names
+hAddNeZero_3	argumentInProof_401	yes	1	the word states the opposite of the hypothesis it names
+hAevalEqScaleRootsAevalEqZero	argumentInProof_402	yes	1	the word states the opposite of the hypothesis it names
+hAevalEqZero	argumentInProof_403	yes	2	the word states the opposite of the hypothesis it names
+hAlgebraMapNeSubNeZero	argumentInProof_404	yes	1	the word states the opposite of the hypothesis it names
+hAlgebraMapNeZero	argumentInProof_405	yes	3	the word states the opposite of the hypothesis it names
+hAlgebraMapNeZero_2	argumentInProof_406	yes	1	the word states the opposite of the hypothesis it names
+hConstantCoeffEqZero	argumentInProof_407	yes	34	the word states the opposite of the hypothesis it names
+hConstantCoeffEqZero_2	argumentInProof_408	yes	6	the word states the opposite of the hypothesis it names
+hConstantCoeffEqZero_3	argumentInProof_409	yes	3	the word states the opposite of the hypothesis it names
+hEvalDerivationEqZero	argumentInProof_410	yes	5	the word states the opposite of the hypothesis it names
+hEvalEqZero	argumentInProof_411	yes	2	the word states the opposite of the hypothesis it names
+hEvalNeZero	argumentInProof_412	yes	3	the word states the opposite of the hypothesis it names
+hMap	argumentInProof_413	no	182	the word names a map; the name is a natural number, the right width of an interval
+hMulEqZero_10	argumentInProof_414	yes	1	the word states the opposite of the hypothesis it names
+hMvPolynomialEqZero_2	argumentInProof_415	yes	1	the word states the opposite of the hypothesis it names
+hMvPolynomialNeZero_3	argumentInProof_416	yes	1	the word states the opposite of the hypothesis it names
+hPolynomialEqZero_2	argumentInProof_417	yes	2	the word states the opposite of the hypothesis it names
+hPrimrecSuccEqZero_8	argumentInProof_418	yes	2	the word states the opposite of the hypothesis it names
+hPrimrecSuccEqZero_9	argumentInProof_419	yes	1	the word states the opposite of the hypothesis it names
+hSubNeNegNeZero	argumentInProof_420	yes	1	the word states the opposite of the hypothesis it names
+hValueEqZero_18	argumentInProof_421	yes	3	the word states the opposite of the hypothesis it names
+hValueEqZero_20	argumentInProof_422	yes	8	the word states the opposite of the hypothesis it names
+hValueEqZero_22	argumentInProof_423	yes	4	the word states the opposite of the hypothesis it names
+hValueEqZero_25	argumentInProof_424	yes	2	the word states the opposite of the hypothesis it names
+hValueEqZero_26	argumentInProof_425	yes	4	the word states the opposite of the hypothesis it names
+hValueEqZero_27	argumentInProof_426	yes	3	the word states the opposite of the hypothesis it names
+hValueEqZero_30	argumentInProof_427	yes	1	the word states the opposite of the hypothesis it names
+hValueNeZero	argumentInProof_428	no	5	the word states the opposite of the hypothesis it names
+hValueNeZero_15	argumentInProof_429	yes	1	the word states the opposite of the hypothesis it names
+hValueNeZero_17	argumentInProof_430	yes	3	the word states the opposite of the hypothesis it names
+hValueNeZero_18	argumentInProof_431	yes	1	the word states the opposite of the hypothesis it names
+hValueNeZero_19	argumentInProof_432	yes	4	the word states the opposite of the hypothesis it names
+hValueNeZero_27	argumentInProof_433	yes	1	the word states the opposite of the hypothesis it names
+hValueNeZero_38	argumentInProof_434	yes	1	the word states the opposite of the hypothesis it names
+intermediateFieldInProof_6	argumentInProof_435	no	1	the word is false of what it names there
+memComplSingletonIff	argumentInProof_436	yes	1	the word is false of what it names there
+pEqZero_2	argumentInProof_437	no	3	the word states the opposite of the hypothesis it names
+rEqZero	argumentInProof_438	no	223	the word states the opposite of the hypothesis it names
+submoduleZMod_2	argumentInProof_439	no	4	the word is false of what it names there
+subNeZero	argumentInProof_440	no	5	the word states the opposite of the hypothesis it names
+valueEqZero_18	argumentInProof_441	no	2	the word states the opposite of the hypothesis it names
+valueEqZero_27	argumentInProof_442	no	1	the word states the opposite of the hypothesis it names
+valueNeZero_2	argumentInProof_443	no	2	the word states the opposite of the hypothesis it names
+xEqZero	argumentInProof_444	no	1	the word states the opposite of the hypothesis it names

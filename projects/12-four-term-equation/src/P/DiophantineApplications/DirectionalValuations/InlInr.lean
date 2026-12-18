@@ -18,7 +18,7 @@ variable {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F
 
 abbrev IsRelPrimeEncardCondition (P : ∀ j : J, cardCharZero A base T j) : Type := A.V ⊕ Σ j : J, (P j).V
 
-def submoduleInProof_152 (P : ∀ j : J, cardCharZero A base T j) : IsRelPrimeEncardCondition P → DualNumberInProof p (PadicAlgCl p) F D
+def submoduleInProof_152 (P : ∀ j : J, cardCharZero A base T j) : IsRelPrimeEncardCondition P → DirectionalSystem p (PadicAlgCl p) F D
   | Sum.inl x => A.S x
   | Sum.inr y => (P y.1).S y.2
 
@@ -61,9 +61,9 @@ theorem linearIndependentIdentity (P : ∀ j : J, cardCharZero A base T j) (hJIm
     (transcendentalAlgebraMap_9 : ∀ e : Σ x, (A.S x).Dir, (A.polynomialInProof e).1 ∉ J →
       A.HyperbolicNumberFieldCondition base ((A.polynomialInProof e).1, 0) ((A.S e.1).w e.2))
     (hLamEqZero : ∀ j, A.c j ≠ 0 → j ∈ J)
-    (hmarkImpl : ∀ j a, subalgebraInProof (A.c j) a → (∃ g ∈ base, primrecSucc ((A.H j).u a g) ≠ 0) → j ∈ J)
-    (hzeroImpl : ∀ g h, D (g / h) ≠ 0 → ∃ i a, subalgebraInProof (A.c i) a ∧ 0 < primrecSucc ((A.H i).u a (g / h)) ∧
-      (primrecSucc ((A.H i).u a g) ≠ 0 ∨ primrecSucc ((A.H i).u a h) ≠ 0)) :
+    (hmarkImpl : ∀ j a, subalgebraInProof (A.c j) a → (∃ g ∈ base, ord ((A.H j).u a g) ≠ 0) → j ∈ J)
+    (hzeroImpl : ∀ g h, D (g / h) ≠ 0 → ∃ i a, subalgebraInProof (A.c i) a ∧ 0 < ord ((A.H i).u a (g / h)) ∧
+      (ord ((A.H i).u a g) ≠ 0 ∨ ord ((A.H i).u a h) ≠ 0)) :
     Nonempty (InjInjectiveCatData A base T) := by
   classical
   have := A.finite
@@ -221,7 +221,7 @@ end MaxCandidateOrderCondition
 theorem baseSubalgebra_2 : OverBaseCondition := by
   intro p _ F _ _ D l A hF base T hb hT
   classical
-  let J : Set A.I := {j | A.c j ≠ 0 ∨ ∃ a, subalgebraInProof (A.c j) a ∧ ∃ g ∈ base, primrecSucc ((A.H j).u a g) ≠ 0}
+  let J : Set A.I := {j | A.c j ≠ 0 ∨ ∃ a, subalgebraInProof (A.c j) a ∧ ∃ g ∈ base, ord ((A.H j).u a g) ≠ 0}
   have hP : ∀ j : J, Nonempty (cardCharZero A base T j) := fun j => baseInProof_19 A hF base T hb hT j
   refine linearIndependentIdentity (J := J) (fun j => Classical.choice (hP j)) (subalgebraDistinct_5 A base hb)
     (fun e => dropIdentity A _ _ _ (A.germ e).1) (fun e hc => polynomialGerm A e hc) ?_
@@ -230,7 +230,7 @@ theorem baseSubalgebra_2 : OverBaseCondition := by
   have hc : A.c (A.polynomialInProof e).1 = 0 := by
     by_contra h
     exact he (Or.inl h)
-  have hz : ∀ a, subalgebraInProof (A.c (A.polynomialInProof e).1) a → ∀ g ∈ base, primrecSucc ((A.H (A.polynomialInProof e).1).u a g) = 0 := by
+  have hz : ∀ a, subalgebraInProof (A.c (A.polynomialInProof e).1) a → ∀ g ∈ base, ord ((A.H (A.polynomialInProof e).1).u a g) = 0 := by
     intro a ha g hg
     by_contra h
     exact he (Or.inr ⟨a, ha, g, hg, h⟩)

@@ -168,7 +168,7 @@ theorem cardNeZero_2 {ω : TotalDegreeRegularCondition} (hω : w.subalgebraInPro
     push Not at hUnivGtGood
     obtain ⟨hP, h0⟩ := hUnivGtGood
     exact Int.natCast_dvd.1 (w.normDivisibility hP ((w.iffNeZeroPowNeZero hP a).1 h0))
-  have differentiableOnEqExp := CastHomCompZsmulZeroTheory.logBound_117 T inlInr hdvd
+  have argumentInProof_397 := CastHomCompZsmulZeroTheory.logBound_117 T inlInr hdvd
   have hcard : Fintype.card w.D = Module.finrank ℚ L := by
     rw [← Module.finrank_eq_card_basis w.ω, NumberField.RingOfIntegers.rank]
   have hpos : (0 : ℝ) < ((Algebra.norm ℤ a).natAbs : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero inlInr
@@ -180,7 +180,7 @@ theorem cardNeZero_2 {ω : TotalDegreeRegularCondition} (hω : w.subalgebraInPro
     _ = (∑ P ∈ T, Real.log (P : ℕ)) / ω.Λ := by rw [Finset.sum_div]
     _ ≤ (Fintype.card w.D : ℝ) * Real.log Hn / ω.Λ := by
       apply div_le_div_of_nonneg_right _ ω.hValuePos_5.le
-      exact differentiableOnEqExp.trans hLogBound_38
+      exact argumentInProof_397.trans hLogBound_38
 
 end PairMemDomUpperData
 

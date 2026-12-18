@@ -84,7 +84,7 @@ lemma ElimRowCondition.inlGt (h : ElimRowCondition D j s row M ψ) :
   obtain ⟨B, h1, h2⟩ := h
   have side := fun sd => (h1 sd).comp (κ := Fin 4 × Fin 4 ⊕ M)
     (t := fun y => Sum.elim (fun p => y (.inl (condSide row sd p.1, p.2))) fun m => y (.inr m))
-    (by rintro (p | m) <;> exact ElimCondition_6.existsArithmeticAbelianHeights _)
+    (by rintro (p | m) <;> exact ElimCondition_6.proj _)
   exact ((GateCondition.inlMemInr side).mprInProof.mono (by simp)).congr fun a => h2 _
 
 lemma ElimRowCondition.rowInProof_3 (h : GateCondition D j s fun a : Fin 4 × Fin 4 → submoduleInProof_6 l => ψ fun v t => a (v, t)) (hM : card M = 8) :
@@ -94,7 +94,7 @@ lemma ElimRowCondition.rowInProof_3 (h : GateCondition D j s fun a : Fin 4 × Fi
     rowCoordinates row (fun b => Sum.inl (b, t)) (fun b => Sum.inr (q (b, t))) v
   refine ⟨fun sd w => cond sd (adjoinEqTop (∀ m, w (.inr m) = w (.inl (q.symm m)))) (ψ fun v t => w (z v t)), ?_, fun x => ?_⟩
   · rintro (_ | _)
-    · exact (h.comp (t := fun w p => w (z p.1 p.2)) fun _ => ElimCondition_6.existsArithmeticAbelianHeights _).mono (by omega)
+    · exact (h.comp (t := fun w p => w (z p.1 p.2)) fun _ => ElimCondition_6.proj _).mono (by omega)
     · exact (GateCondition.eq Sum.inr fun m => Sum.inl (q.symm m)).mono (by rw [hM]; omega)
   · simp only [Fintype.prod_bool, Bool.cond_true, Bool.cond_false, Sum.elim_inl, Sum.elim_inr, ← funext_iff, sumIdentity_4]
     congr 1; funext v t
@@ -130,9 +130,9 @@ lemma rowGt_3 (hB : ∀ v, GateCondition D j s (B v)) (fractionRingAlgebraMap : 
         else fun q => (fractionRingAlgebraMap (some (b == sd, q))).elim 0 fun m => y (.inl (.inr m))) (by
       rintro (_ | t | ⟨c, q⟩)
       · exact ElimCondition_6.opt _ _
-      · exact ElimCondition_6.existsArithmeticAbelianHeights _
+      · exact ElimCondition_6.proj _
       · by_cases e : c = row <;> simp only [idealSpan, e, Option.elim_some, Sum.elim_inr, ite_true, ite_false]
-        exacts [ElimCondition_6.existsArithmeticAbelianHeights _, ElimCondition_6.opt _ _])
+        exacts [ElimCondition_6.proj _, ElimCondition_6.opt _ _])
   exact ((GateCondition.inlMemInr filterLocal).mprInProof.mono (by simp)).congr fun a => rfl
 
 omit [Val] in

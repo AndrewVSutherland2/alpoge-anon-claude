@@ -67,7 +67,7 @@ private theorem dLeN {σ K : Type*} [Field K] {w : σ → ℕ} {P g : MvPolynomi
   · exact absurd rfl hd
 
 theorem inductionOnEmpty_5 : PrimeIsWeightedHomogeneousCondition := by
-  intro p _ a b w r f h δ m _ _ rEqZero hf hh hrel
+  intro p _ a b w r f h δ m _ _ argumentInProof_438 hf hh hrel
   classical
   have hdivImpl : ∀ S : Finset (Fin r), ∏ s ∈ S, h s ^ m s ∣ f := by
     intro S
@@ -86,7 +86,7 @@ theorem inductionOnEmpty_5 : PrimeIsWeightedHomogeneousCondition := by
     IsWeightedHomogeneous.prod Finset.univ (fun s => h s ^ m s) (fun s => δ s * m s) (fun s _ => by
       have := ((hh s).1).pow (m s)
       rwa [smul_eq_mul, mul_comm] at this)
-  rw [hg] at hf rEqZero
-  exact dLeN hP hf rEqZero
+  rw [hg] at hf argumentInProof_438
+  exact dLeN hP hf argumentInProof_438
 
 end Arithmetic.Roth.WittDerivationOperator

@@ -57,13 +57,13 @@ theorem valuePos_19 (h : x ∈ D.X) : 0 < cardEqT D x := AutomorphicForms.P.valu
 theorem oneBound_33 (h : x ∈ D.X) : cardEqT D x ≤ 1 := let ⟨_, _, c, _⟩ := (distBound_5 D).2.2.2.2; (c x h).2.1
 theorem valueNeZero_244 (hx : x ∈ D.X) (hy : y ∈ D.X) : D.castGt (kroneckerMapEqTrace D x) y ≠ 0 := fun c => (mul_pos (valuePos_19 hx) (valuePos_19 hy)).ne' (by
   rw [← AutomorphicForms.P.cardEqLinearMap subMemSubmodule auImpl hx hy, c, norm_zero, zero_pow two_ne_zero, mul_zero])
-theorem canonicalHeightsMulNonneg {M : ℕ} (h : γ ∈ D.subMembership M) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((L.canonicalHeights D M).1 γ).1 h).1
+theorem canonicalHeightsMulNonneg {M : ℕ} (h : γ ∈ D.subMembership M) : IsAut D.L D.y₀ γ := (((L.canonicalHeights D M).1 γ).1 h).1
 theorem valueNonneg_88 : 0 ≤ idealEqLog D k f y := mul_nonneg (norm_nonneg _) (Real.sqrt_nonneg _)
 theorem powEqFinrank : idealEqLog D k f y ^ 2 = ‖f y‖ ^ 2 * cardEqT D y ^ k := by
   rw [idealEqLog, mul_pow, Real.sq_sqrt (x := cardEqT D y ^ k) (pow_nonneg (norm_nonneg _) _)]
 theorem filterLeB (h : y ∈ D.X) : idealEqLog D k f y ≤ ‖f y‖ :=
   mul_le_of_le_one_right (norm_nonneg _) (Real.sqrt_le_one.2 (pow_le_one₀ (valuePos_19 h).le (oneBound_33 h)))
-theorem arithmeticActionIdentity_17 (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (hy : y ∈ D.X) (e : ‖f (arithmeticAction γ y)‖ = ‖D.castGt (adjoinEqA D γ) y‖ ^ k * ‖f y‖) :
+theorem arithmeticActionIdentity_17 (h : IsAut D.L D.y₀ γ) (hy : y ∈ D.X) (e : ‖f (arithmeticAction γ y)‖ = ‖D.castGt (adjoinEqA D γ) y‖ ^ k * ‖f y‖) :
     idealEqLog D k f (arithmeticAction γ y) = idealEqLog D k f y := (sq_eq_sq₀ valueNonneg_88 valueNonneg_88).1 (by
   rw [powEqFinrank, powEqFinrank, e, ← (valuationSubringValuation distBound_5 h hy).2.2]; ring)
 theorem ofRealIdentity_4 {n : ℕ} (A B : FlipCondition n ℝ) : (A * B).map ofReal = A.map ofReal * B.map ofReal := Matrix.map_mul (f := ofRealHom)
@@ -162,7 +162,7 @@ theorem normEqPow_4 : ‖TopIsAlgebraicCondition a c k f x ζ‖ ^ 2 * ‖Matrix
   have := norm_ne_zero_iff.2 (cardConditionCardNe hx t)
   rw [← c3Impl hx t, TopIsAlgebraicCondition, trdegIdentity auImpl hx (lieInProof_4 a c ζ) t, powEqFinrank, norm_div, norm_pow, mul_pow, div_pow, pow_right_comm _ 2 k]
   field_simp
-theorem addIdentity_280 (h : ArithmeticActionCondition_2 D.L D.y₀ γ) {p : ℂ} (e : adjoinEqA D γ = G a c p) (l : f (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * f y) :
+theorem addIdentity_280 (h : IsAut D.L D.y₀ γ) {p : ℂ} (e : adjoinEqA D γ = G a c p) (l : f (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * f y) :
     TopIsAlgebraicCondition a c k f x (ζ + p) = TopIsAlgebraicCondition a c k f x ζ := by
   have := (mulIdentity_6 auImpl hx (lieInProof_4 a c ζ) t (mulEqArithmeticAction h).1).1 ((mulEqArithmeticAction h).2.2 y t.1)
   rw [TopIsAlgebraicCondition, TopIsAlgebraicCondition, add_comm, addIdentity_39, ← e, trdegIdentity auImpl hx (N.AddEqOfEqSubTransposePowTheory.mulAssocMulNonsingInvCancelLeft (mulEqArithmeticAction h).1 (lieInProof_4 a c ζ)) this, trdegIdentity auImpl hx (lieInProof_4 a c ζ) t,

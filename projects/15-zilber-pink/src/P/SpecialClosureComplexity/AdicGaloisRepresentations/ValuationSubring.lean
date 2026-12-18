@@ -34,11 +34,11 @@ theorem subMemO_2 {L : ℂ} (hL0Impl : L ≠ 0) (hL : L ∈ O) (hni : ∀ c ∈ 
   have e2 : (x⁻¹ - 1) / L = -((x - 1) / L * x⁻¹) := by field_simp; ring
   rw [e2, xiImpl]; exact neg_mem (mul_mem hx w.2)
 
-theorem xEqOne_8 (l : ℕ) (hAlgebraMapNeZero : (l : ℂ) ≠ 0) (hl : (l : ℂ) ∈ O) (hni : ∀ c ∈ O, (l : ℂ) * c ≠ 1)
+theorem xEqOne_8 (l : ℕ) (argumentInProof_405 : (l : ℂ) ≠ 0) (hl : (l : ℂ) ∈ O) (hni : ∀ c ∈ O, (l : ℂ) * c ≠ 1)
     (hq : ∀ q : ℕ, q.Prime → q ≠ l → (q : ℂ)⁻¹ ∈ O) {x : ℂ} (hx : (x - 1) / (l : ℂ) ^ 2 ∈ O)
     (q : ℕ) (qp : q.Prime) (h : x ^ q = 1) : x = 1 := by
   by_contra hNeInProof
-  have hL0Impl : (l : ℂ) ^ 2 ≠ 0 := pow_ne_zero 2 hAlgebraMapNeZero
+  have hL0Impl : (l : ℂ) ^ 2 ≠ 0 := pow_ne_zero 2 argumentInProof_405
   set a := (x - 1) / (l : ℂ) ^ 2 with ha
   have hxa : x = 1 + (l : ℂ) ^ 2 * a := by rw [ha]; field_simp; ring
   have hXMemValuationSubring : x ∈ O := by rw [hxa]; exact add_mem (one_mem _) (mul_mem (pow_mem hl 2) hx)
@@ -59,7 +59,7 @@ theorem xEqOne_8 (l : ℕ) (hAlgebraMapNeZero : (l : ℂ) ≠ 0) (hl : (l : ℂ)
   by_cases algebraMapInProof_162 : q = l
   · subst algebraMapInProof_162
     have h1 : (q : ℂ) * (1 + q * a * S) = 0 := by linear_combination matrixEqMul_6
-    have h2 : 1 + (q : ℂ) * a * S = 0 := (mul_eq_zero.1 h1).resolve_left hAlgebraMapNeZero
+    have h2 : 1 + (q : ℂ) * a * S = 0 := (mul_eq_zero.1 h1).resolve_left argumentInProof_405
     exact hni (-(a * S)) (neg_mem (mul_mem hx hSumMemIdentity_2)) (by linear_combination (-1 : ℂ) * h2)
   · have q0 : (q : ℂ) ≠ 0 := by exact_mod_cast qp.ne_zero
     have hq1Impl : (q : ℂ) * (q : ℂ)⁻¹ = 1 := mul_inv_cancel₀ q0
@@ -90,10 +90,10 @@ theorem subMemO {n : ℕ} (L : ℂ) (hL0Impl : L ≠ 0) (G : FlipCondition n ℂ
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.1 hi
   rw [← hy]; exact y.2
 
-theorem powNeZeroPowMem {n : ℕ} (l : ℕ) (hAlgebraMapNeZero : (l : ℂ) ≠ 0) (hl : (l : ℂ) ∈ O) (hni : ∀ c ∈ O, (l : ℂ) * c ≠ 1)
+theorem powNeZeroPowMem {n : ℕ} (l : ℕ) (argumentInProof_405 : (l : ℂ) ≠ 0) (hl : (l : ℂ) ∈ O) (hni : ∀ c ∈ O, (l : ℂ) * c ≠ 1)
     (hq : ∀ q : ℕ, q.Prime → q ≠ l → (q : ℂ)⁻¹ ∈ O) (G : FlipCondition n ℂ)
     (hG : ∀ i j, (G - 1) i j / (l : ℂ) ^ 2 ∈ O) : CharZeroModelCondition_2 G := by
-  have hL0Impl : (l : ℂ) ^ 2 ≠ 0 := pow_ne_zero 2 hAlgebraMapNeZero
+  have hL0Impl : (l : ℂ) ^ 2 ≠ 0 := pow_ne_zero 2 argumentInProof_405
   have hL : (l : ℂ) ^ 2 ∈ O := pow_mem hl 2
   have hPowDistinct_10 : ∀ c ∈ O, (l : ℂ) ^ 2 * c ≠ 1 := fun c hc e =>
     hni ((l : ℂ) * c) (mul_mem hl hc) (by rw [← e]; ring)
@@ -118,7 +118,7 @@ theorem powNeZeroPowMem {n : ℕ} (l : ℕ) (hAlgebraMapNeZero : (l : ℂ) ≠ 0
   have wo : orderOf w = q := by rw [hw]; exact orderOf_pow_orderOf_div starIdentitySubEqAddNeg hNatDegreeStrictBound
   have expIdentity_19 : w ∈ H := by rw [hw]; exact H.pow_mem mkCardIdentity _
   have mvPolynomialEqEval_3 : w ^ q = 1 := wo ▸ pow_orderOf_eq_one w
-  have w1Impl : (w : ℂ) = 1 := xEqOne_8 O l hAlgebraMapNeZero hl hni hq expIdentity_19.1 q qp
+  have w1Impl : (w : ℂ) = 1 := xEqOne_8 O l argumentInProof_405 hl hni hq expIdentity_19.1 q qp
     (by rw [← Units.val_pow_eq_pow_val, mvPolynomialEqEval_3, Units.val_one])
   have : w = 1 := Units.ext w1Impl
   rw [this, orderOf_one] at wo
@@ -130,7 +130,7 @@ theorem primeOut_15 {n : ℕ} (l : ℕ) [Fact l.Prime] (i : ℚ_[l] →+* ℂ) (
   have lp : l.Prime := Fact.out
   let f : ℤ_[l] →+* ℂ := i.comp PadicInt.Coe.ringHom
   obtain ⟨O, hO, hloc⟩ := IsLocalRing.exists_factor_valuationRing f
-  have hAlgebraMapNeZero : (l : ℂ) ≠ 0 := by exact_mod_cast lp.ne_zero
+  have argumentInProof_405 : (l : ℂ) ≠ 0 := by exact_mod_cast lp.ne_zero
   have fl : ∀ m : ℕ, f m = (m : ℂ) := fun m => map_natCast f m
   have subInProof_41 : ∀ m : ℕ, IsUnit (m : ℤ_[l]) → (m : ℂ)⁻¹ ∈ O := by
     intro m hm
@@ -139,7 +139,7 @@ theorem primeOut_15 {n : ℕ} (l : ℕ) [Fact l.Prime] (i : ℚ_[l] →+* ℂ) (
     rw [fl] at e
     rw [(eq_inv_of_mul_eq_one_right e).symm]
     exact w.2
-  refine powNeZeroPowMem O l hAlgebraMapNeZero (fl l ▸ hO l) ?_ ?_ _ ?_
+  refine powNeZeroPowMem O l argumentInProof_405 (fl l ▸ hO l) ?_ ?_ _ ?_
   · intro c hc e
     have hu : IsUnit (f.codRestrict O.toSubring hO (l : ℤ_[l])) := by
       refine IsUnit.of_mul_eq_one (⟨c, hc⟩ : O.toSubring) ?_
@@ -193,8 +193,8 @@ theorem primeOut_14 {n : ℕ} (l : ℕ) [Fact l.Prime] (v : AdicIndexBounds.valu
     exact Padic.norm_natCast_eq_one_iff.2 ((Nat.Prime.coprime_iff_not_dvd lp).2 h)
   have hLogEqLogPos_2 : (0 : ℝ) < (l : ℝ)⁻¹ := inv_pos.2 (by exact_mod_cast lp.pos)
   have hInvLtOneOfOneLtIdentity_2 : (l : ℝ)⁻¹ < 1 := inv_lt_one_of_one_lt₀ (by exact_mod_cast lp.one_lt)
-  have hAlgebraMapNeZero : (l : ℂ) ≠ 0 := by exact_mod_cast lp.ne_zero
-  refine powNeZeroPowMem (valuationSubringInProof_114 v.ν v.sumLeMul) l hAlgebraMapNeZero ?_ ?_ ?_ g ?_
+  have argumentInProof_405 : (l : ℂ) ≠ 0 := by exact_mod_cast lp.ne_zero
+  refine powNeZeroPowMem (valuationSubringInProof_114 v.ν v.sumLeMul) l argumentInProof_405 ?_ ?_ ?_ g ?_
   · show v.ν (l : ℂ) ≤ 1; rw [nlImpl]; exact hInvLtOneOfOneLtIdentity_2.le
   · intro c (hc : v.ν c ≤ 1) e
     have h1 := congrArg v.ν e

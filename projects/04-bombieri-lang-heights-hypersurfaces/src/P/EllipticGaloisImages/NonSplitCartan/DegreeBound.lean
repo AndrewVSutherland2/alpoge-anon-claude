@@ -9,7 +9,7 @@ import P.EllipticGaloisImages.NonSplitCartan.HjXIdentity
 import P.EllipticGaloisImages.LargeImageFrames.HcompGPrime
 import P.EllipticGaloisImages.NonSplitCartan.HltFinrank
 
-namespace Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+namespace Arithmetic.EllipticCurveBounds.GaloisImageBounds
 
 open Corollaries.LargeModPImage
 
@@ -18,4 +18,4 @@ theorem degreeBoundInProof_6 (B : ℕ → ℕ) (hB : NumberFieldWeierstrassCurve
     hlengthDet detDistinctZMod fieldIdentity_7 hjXIdentity hdiscValuationExistsUniformizer
     hcompGPrime B hB
 
-end Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+end Arithmetic.EllipticCurveBounds.GaloisImageBounds

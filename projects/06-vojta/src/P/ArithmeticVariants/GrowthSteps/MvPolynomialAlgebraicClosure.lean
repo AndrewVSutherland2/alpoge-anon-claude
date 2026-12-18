@@ -16,7 +16,7 @@ private theorem gDvdNatDegree {L : Type*} [Field L] [IsAlgClosed L] {g f : L[X]}
     _ ∣ f ^ g.natDegree := pow_dvd_pow f (card_roots' g)
 
 theorem mvPolynomialAlgebraicClosure : PolynomialMvPolynomialCondition_22 := by
-  intro κ _ s W f hW hf S _ _ t ϑ hEvalDerivationEqZero
+  intro κ _ s W f hW hf S _ _ t ϑ argumentInProof_410
   let φ : MvPolynomial (Fin s) κ →+* AlgebraicClosure (FractionRing (MvPolynomial (Fin s) κ)) := algebraMap _ _
   have hφ : Function.Injective φ := by
     change Function.Injective (algebraMap _ _)
@@ -34,5 +34,5 @@ theorem mvPolynomialAlgebraicClosure : PolynomialMvPolynomialCondition_22 := by
     exact hdvd
   obtain ⟨q, hq⟩ := (modByMonic_eq_zero_iff_dvd hW).mp hmodImpl
   have h := congrArg (Polynomial.eval₂ (MvPolynomial.aeval t).toRingHom ϑ) hq
-  rw [eval₂_pow, eval₂_mul, hEvalDerivationEqZero, zero_mul] at h
+  rw [eval₂_pow, eval₂_mul, argumentInProof_410, zero_mul] at h
   exact eq_zero_of_pow_eq_zero h

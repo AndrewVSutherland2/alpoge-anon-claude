@@ -26,7 +26,7 @@ theorem mulMemIcc {A : Set ℝ} (hA : MeasurableSet A) (γ δ : BoundedWeight (p
 theorem piecewiseEqOfNotMemSmul {A : Set ℝ} (hA : MeasurableSet A) (γ δ : BoundedWeight (p := p)) {μ} (h : μ ∉ A) :
     (normLeBoundedContinuousFunction hA γ δ).1 μ = δ.1 μ := by classical exact piecewise_eq_of_notMem _ _ _ h
 theorem mulIdentity_129 (t : ℝ≥0) (γ : BoundedWeight (p := p)) (μ) : (γ.smul t).1 μ = t * γ.1 μ := rfl
-theorem icoMeasurable (γ δ : BoundedWeight (p := p)) (μ) : (γ.logbPrime δ).1 μ = γ.1 μ - δ.1 μ := rfl
+theorem icoMeasurable (γ δ : BoundedWeight (p := p)) (μ) : (γ.sub δ).1 μ = γ.1 μ - δ.1 μ := rfl
 theorem ptsLeEval (γ : BoundedWeight (p := p)) : ∃ R : ℝ≥0, ∀ μ ∈ Ico (1 : ℝ) p, γ.1 μ ≤ R :=
   let ⟨R, hR⟩ := γ.2.2; ⟨R, fun μ hμ => hR ⟨μ, hμ, rfl⟩⟩
 theorem measurableGtENNReal (γ : BoundedWeight (p := p)) : Measurable fun μ => (γ.1 μ : ℝ) := γ.2.1.coe_nnreal_real
@@ -127,7 +127,7 @@ theorem existsIcoLinearIndependent : ∃ D : ℝ, ∀ (n : ℕ) (ψ : BoundedWei
         calc (n + 1) * c.1 μ + p * c.1 μ = n * (1 * c.1 μ) + (p * c.1 μ + c.1 μ) := by ring
           _ ≤ n * (p * c.1 μ) + (p * c.1 μ + c.1 μ) := by gcongr
           _ = _ := by ring
-    have h := (ih (ψ.logbPrime (normLeBoundedContinuousFunction hA (c.smul p) c)) fun μ hμ =>
+    have h := (ih (ψ.sub (normLeBoundedContinuousFunction hA (c.smul p) c)) fun μ hμ =>
       ⟨le_tsub_of_add_le_right (key μ hμ).1, tsub_le_iff_right.2 (key μ hμ).2⟩).add (smulLinearIndependent hM hz hc hA)
       (icoBoxCondition B (ψ := ψ) fun μ hμ => (tsub_add_cancel_of_le (le_add_self.trans (key μ hμ).1)).symm)
     convert h using 1

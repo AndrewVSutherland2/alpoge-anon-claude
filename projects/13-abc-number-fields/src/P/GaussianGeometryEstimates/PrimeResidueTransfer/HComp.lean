@@ -14,8 +14,8 @@ theorem hCompInProof (hV : SubmoduleConditionZSubmodule) (hZN : SubmodulePrimesC
   have hz0Impl : 0 ≤ z α := S.hZNonneg _ hz
   obtain ⟨g, hg⟩ := hHComp_3 (Z α) (z α) π hZImpl hz0Impl
   obtain ⟨fL, lL, matrixIdentityToLieHom, hL⟩ := S.sizesLift (z α) hz j
-  obtain ⟨y, xEqZero, valueEqZero_14, ny, ly⟩ := TransIsBigOCeilLtAddOneTheory.existsAlgebraMapRange d (fL.valuationStrictBound g) ξ
-  refine ⟨y, xEqZero, ly _ (TransIsBigOCeilLtAddOneTheory.mapTopMapBot lL g), ?_, ?_⟩
+  obtain ⟨y, argumentInProof_444, valueEqZero_14, ny, ly⟩ := TransIsBigOCeilLtAddOneTheory.existsAlgebraMapRange d (fL.valuationStrictBound g) ξ
+  refine ⟨y, argumentInProof_444, ly _ (TransIsBigOCeilLtAddOneTheory.mapTopMapBot lL g), ?_, ?_⟩
   · rw [d.actNatAbsEq g fL] at valueEqZero_14
     exact valueEqZero_14.trans (mul_le_mul_of_nonneg_left matrixIdentityToLieHom ξ.coe_nonneg)
   intro P hP E hE

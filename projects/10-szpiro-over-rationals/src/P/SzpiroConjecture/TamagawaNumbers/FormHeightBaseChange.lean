@@ -39,7 +39,7 @@ private lemma isModelOfBaseChange (W : WeierstrassCurve ℤ) (C : VariableChange
 theorem formHeightBaseChange : CorollariesCondition_419 := by
   intro baseChangeInProof_7 formHeightImpl hAdd W p _ hΔ hminImpl f hf
   obtain ⟨C, κ, hu, hκ⟩ := formHeightImpl W p hΔ hminImpl
-  have hValueNeZero_15 : (C • W.baseChange ℤ_[p]).Δ = W.Δ := by
+  have argumentInProof_429 : (C • W.baseChange ℤ_[p]).Δ = W.Δ := by
     simp [variableChange_Δ, hu, baseChange, map_Δ]
   have hMaxIdentity_2 : (C • W.baseChange ℤ_[p]).c₄ = W.c₄ := by
     simp [variableChange_c₄, hu, baseChange, map_c₄]
@@ -48,7 +48,7 @@ theorem formHeightBaseChange : CorollariesCondition_419 := by
   have hBaseChange_9 := baseChangeInProof_7 p _ hE _ κ (isModelOfBaseChange W C) hκ
   rw [← hf] at hBaseChange_9
   have hMvPolynomialIdentity_20 : (p : ℤ_[p]) ∣ (C • W.baseChange ℤ_[p]).Δ ↔ (p : ℤ) ∣ W.Δ := by
-    rw [hValueNeZero_15, iffPadicIntNormLtOneIffDvd]
+    rw [argumentInProof_429, iffPadicIntNormLtOneIffDvd]
   have hBaseChangeIff : (p : ℤ_[p]) ∣ (C • W.baseChange ℤ_[p]).c₄ ↔ (p : ℤ) ∣ W.c₄ := by
     rw [hMaxIdentity_2, iffPadicIntNormLtOneIffDvd]
   by_cases hI : ∃ n, κ = .typeI n
@@ -64,7 +64,7 @@ theorem formHeightBaseChange : CorollariesCondition_419 := by
       exact ⟨fun h ↦ absurd integerInProof_22 h, fun _ _ ↦ by omega, fun _ h ↦ absurd h hpc⟩
   · push Not at hI
     have hBaseChangeDistinct_3 : (C • W.baseChange ℤ_[p]).Δ ≠ 0 := by
-      rw [hValueNeZero_15]
+      rw [argumentInProof_429]
       exact_mod_cast hΔ
     obtain ⟨hc, hlo, hhi⟩ := hAdd p _ κ hBaseChangeDistinct_3 hκ hI
     have integerInProof_22 : (p : ℤ) ∣ W.Δ := hMvPolynomialIdentity_20.1 (xDivisibility_5 hBaseChangeDistinct_3 (by omega))

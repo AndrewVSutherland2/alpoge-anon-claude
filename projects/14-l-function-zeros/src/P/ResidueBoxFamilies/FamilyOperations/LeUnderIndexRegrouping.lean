@@ -20,12 +20,12 @@ namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory.SumUniqueHITheor
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
-private theorem spanIdentity_150 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ : ℕ} {K : Set w.A.M.F} (hK : SmulBoxMatrixInfixlData K) (u : Fin κ → w.A.M.F)
+private theorem spanIdentity_150 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ : ℕ} {K : Set w.A.M.F} (hK : IsPairingAdditiveCone K) (u : Fin κ → w.A.M.F)
     (hu : ∀ j, u j ∈ K) : boxSum Finset.univ u = boxSum Finset.univ fun φ : Unit × Fin κ => u φ.2 := by
   refine hK.spanIdentity_28 (fun j _ => hu j) (fun φ _ => hu φ.2) fun z _ => ?_
   simp only [Fintype.sum_prod_type, Fintype.sum_unique] <;> rfl
 
-private theorem spanIdentity_69 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ m : ℕ} {K : Set w.A.M.F} (hK : SmulBoxMatrixInfixlData K)
+private theorem spanIdentity_69 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ m : ℕ} {K : Set w.A.M.F} (hK : IsPairingAdditiveCone K)
     (u : (Unit × Fin κ) × Fin (m + 1) → w.A.M.F) (hu : ∀ α, u α ∈ K) :
     boxSum Finset.univ u =
       boxSum Finset.univ fun j : Fin κ => boxSum Finset.univ fun β : Unit × Fin (m + 1) => u (((), j), β.2) := by

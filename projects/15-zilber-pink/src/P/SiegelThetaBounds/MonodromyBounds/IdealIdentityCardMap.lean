@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.MonodromyBounds.PbImpl
 open Matrix Complex PureShimura.Dt PureShimura.H Filter Topology Metric PureShimuraBounds.H PureShimuraBounds.H.G
-open PureShimuraBounds.K (Sc mulIdentity subgroupEquivEval)
+open PureShimuraBounds.K (Sc mulIdentity le_seq_of_le)
 open SiegelModularVarieties.GaloisOrbitLemmas (Bd BoundCondition SubGenBotBotMemCases boundConditionIff boundConditionIff_2 boundConditionIff_3)
 open PureShimura.MonodromyFramework (MatrixMvPolynomialMatrixZeroLocus inrIdentitySubmodule ZModTailDistSigData MvPolynomialSubgroupMemZeroLocusData inrIdentity submoduleInProof_13 submoduleAddSubmonoid submoduleInProof_9)
 open PureShimura.N (IsUnitCondition)
@@ -55,7 +55,7 @@ end PureShimura.MonodromyBounds.PbImpl
 
 namespace PureShimura.MonodromyBounds.Ab
 open Matrix PureShimura.L PureShimura.Dt PureShimura.AdelicGaloisAction.LeAddOneMapMonoTheory Filter PureShimuraBounds.H.G
-open PureShimuraBounds.K (Sc mulIdentity subgroupEquivEval)
+open PureShimuraBounds.K (Sc mulIdentity le_seq_of_le)
 open PureShimura.TorCondition (castInProof)
 open SiegelModularVarieties (matrixInProof_33)
 open SiegelModularVarieties.GaloisOrbitLemmas (Bd Dv)
@@ -64,7 +64,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas.G (xLePow cardInProof_3 powBoundIn
 variable {s : Sc} {D : Dt}
 theorem idealIdentityCardMap (zzImpl : Z s D) : matrixInProof_7 s 15 (mulIdentity_491 D) := by
   have := zzImpl.n_le
-  let W := (isKillingDistinct D.L ℤ).det • (isKillingDistinct D.L ℤ).adjugate
+  let W := (killingMatrix D.L ℤ).det • (killingMatrix D.L ℤ).adjugate
   have he := ((((MvPolynomialSubmatrixIdentity.existsArithmeticAbelianHeights (s := s) (w := fun (p : FlipCondition D.n ℝ × FlipCondition D.n ℝ) B => Bd B p.1 ∧ Bd B p.2) fun _ _ => And.left).submatrixIdentity
     (.const (C := spanInsert W) zzImpl.w)).submatrixIdentity (MvPolynomialSubmatrixIdentity.existsArithmeticAbelianHeights fun _ _ => And.right).algebraicIndependentEqZero).submatrixIdentity (.const zzImpl.kroneckerMapEqTrace.1)).up 3
   unfold MvPolynomialSubmatrixIdentity PureShimuraBounds.H.ExpLieCondition at he
@@ -72,25 +72,25 @@ theorem idealIdentityCardMap (zzImpl : Z s D) : matrixInProof_7 s 15 (mulIdentit
   generalize s.mvPolynomialInProof_3 3 = e at *
   obtain ⟨c, _, hc⟩ := existsIsUnitFactorial_2 s ((D.n * D.n : ℕ) * ((D.n * D.n).factorial * ((D.n : ℝ) + 1) ^ (D.n * D.n)))
     (D.n * D.n * ((D.n * D.n).factorial * (D.n + 1) ^ (D.n * D.n))) (2 + e * (D.n * D.n))
-  have δ0 : 0 < ((isKillingDistinct D.L ℤ).det : ℝ) ^ 2 := sq_pos_iff.2 ((Int.cast_det _).trans_ne (detNeZero (R := ℝ) D.mem))
-  have eW : spanInsert W * isKillingDistinct D.L ℝ = ((isKillingDistinct D.L ℤ).det : ℝ) ^ 2 • 1 := (spanInsertIdentity W (isKillingDistinct D.L ℤ)).symm.trans (by
+  have δ0 : 0 < ((killingMatrix D.L ℤ).det : ℝ) ^ 2 := sq_pos_iff.2 ((Int.cast_det _).trans_ne (detNeZero (R := ℝ) D.mem))
+  have eW : spanInsert W * killingMatrix D.L ℝ = ((killingMatrix D.L ℤ).det : ℝ) ^ 2 • 1 := (spanInsertIdentity W (killingMatrix D.L ℤ)).symm.trans (by
     rw [smul_mul_assoc, adjugate_mul, sq, mul_smul, Int.cast_smul_eq_zsmul, Int.cast_smul_eq_zsmul, ← spanInsertEqOne]
     exact (map_zsmul (Int.castRingHom ℝ).mapMatrix _ _).trans (congrArg _ (map_zsmul (Int.castRingHom ℝ).mapMatrix _ _)))
-  have toAffinePoint : ∀ a b, ((a * W * bᵀ * isKillingDistinct D.L ℤ).trace : ℤ) = fromBlocksIdentity (spanInsert W) (isKillingDistinct D.L ℝ) (spanInsert a) (spanInsert b) := fun a b => by
+  have toAffinePoint : ∀ a b, ((a * W * bᵀ * killingMatrix D.L ℤ).trace : ℤ) = fromBlocksIdentity (spanInsert W) (killingMatrix D.L ℝ) (spanInsert a) (spanInsert b) := fun a b => by
     rw [← matrixEqTrace_2]
     change (spanInsert _).trace = _
     rw [spanInsertIdentity, spanInsertIdentity, spanInsertIdentity]
     rfl
-  refine ⟨c, ⟨subgroupEquivEval s _ _⟩, fun U y N v n x B o p hB hN hx li st => ?_⟩
+  refine ⟨c, ⟨le_seq_of_le s _ _⟩, fun U y N v n x B o p hB hN hx li st => ?_⟩
   have hH := TorCondition.posDefInProof o.1
   have q1Impl := natDegreeIdentity eW o.1
   have c0 : Commute (ad D.L ℝ y) (spanInsert v) := sub_eq_zero.1 ((spanInsertIffSubmodule p o y).2 o.2.2)
   have c1 : matrixInProof_21 D.L y * spanInsert v = spanInsert v * matrixInProof_21 D.L y := (Commute.one_left _).add_left ((c0.pow_left 2).smul_left (2 : ℝ))
   let φ : Module.End ℝ (FlipCondition D.n ℝ) := LinearMap.mulRight ℝ (spanInsert v) - LinearMap.mulLeft ℝ (spanInsert v)
   have hφ : ∀ z, φ (spanInsert z) = spanInsert (z * v - v * z) := fun z => by rw [spanInsertIdentity_3, spanInsertIdentity, spanInsertIdentity]; rfl
-  let ContainsSpecialLinearPrimeCondition : Matrix (Fin n) (Fin n) ℤ := of fun i j => (x i * W * (x j)ᵀ * isKillingDistinct D.L ℤ).trace
-  let matrixInProof_960 : Matrix (Fin n) (Fin n) ℤ := of fun i j => ((x i * v - v * x i) * W * (x j * v - v * x j)ᵀ * isKillingDistinct D.L ℤ).trace
-  have := SiegelModularVarieties.GaloisOrbitLemmas.idealIdentity_2 _ (fromBlocksIdentity (spanInsert W) (isKillingDistinct D.L ℝ)) (LinearMap.mulRight ℝ (matrixInProof_21 D.L y) ∘ₗ LinearMap.mulLeft ℝ (matrixInProof_21 D.L y)) φ n
+  let ContainsSpecialLinearPrimeCondition : Matrix (Fin n) (Fin n) ℤ := of fun i j => (x i * W * (x j)ᵀ * killingMatrix D.L ℤ).trace
+  let matrixInProof_960 : Matrix (Fin n) (Fin n) ℤ := of fun i j => ((x i * v - v * x i) * W * (x j * v - v * x j)ᵀ * killingMatrix D.L ℤ).trace
+  have := SiegelModularVarieties.GaloisOrbitLemmas.idealIdentity_2 _ (fromBlocksIdentity (spanInsert W) (killingMatrix D.L ℝ)) (LinearMap.mulRight ℝ (matrixInProof_21 D.L y) ∘ₗ LinearMap.mulLeft ℝ (matrixInProof_21 D.L y)) φ n
     (fun i => spanInsert (x i)) (N ^ 2) ((Int.castRingHom ℝ).mapMatrix ContainsSpecialLinearPrimeCondition) ((Int.castRingHom ℝ).mapMatrix matrixInProof_960)
     (fun u w => (q1Impl u w).trans ((congrArg _ (traceIdentity_15 (hIdentity_3 hH.inv.posSemidef) (subIsSymm o.1) _ _)).trans (q1Impl w u).symm))
     (fun u hu => (mul_pos δ0 (tracePos hH.inv hH hu)).trans_eq (q1Impl u u).symm)
@@ -128,5 +128,5 @@ theorem idealIdentityCardMap (zzImpl : Z s D) : matrixInProof_7 s 15 (mulIdentit
       _ = _ := by rw [mul_pow, ← pow_mul, pow_add]; ring
   · have t : ∀ {m} {A : FlipCondition m ℤ}, Dv l A → (l : ℤ) ∣ A.trace := fun h => Finset.dvd_sum fun q _ => h q q
     exact Int.natCast_dvd.1 (t (matrixMulApply_2 _ fun i j =>
-      t (matrixMulApply (matrixMulApply (matrixMulApply (zModIntCastZmodEqZeroIffDvd (hl i)) W) (x j * v - v * x j)ᵀ) (isKillingDistinct D.L ℤ))))
+      t (matrixMulApply (matrixMulApply (matrixMulApply (zModIntCastZmodEqZeroIffDvd (hl i)) W) (x j * v - v * x j)ᵀ) (killingMatrix D.L ℤ))))
 end PureShimura.MonodromyBounds.Ab

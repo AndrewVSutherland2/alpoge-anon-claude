@@ -84,8 +84,8 @@ theorem hGGAbsurd : LiftCondition_134 := by
   have hb : g * G (g * g) ≤ G' g := by
     have h := hGG'.1
     refine hGG'.le (i := 3) ?_ (by norm_num)
-    exact h.mulLeMax (h.bLePow 2 g)
-      (h.powBoundInProof_4 (h.up (h.mulLeMax (h.bLePow 0 g) (h.bLePow 0 g)) (by norm_num)))
+    exact h.mul_le_iterate_succ (h.le_iterate 2 g)
+      (h.powBoundInProof_4 (h.up (h.mul_le_iterate_succ (h.le_iterate 0 g) (h.le_iterate 0 g)) (by norm_num)))
   fin_cases i
   · exact (distCondition_6 hOU (h0 ▸ key.1 : RationalDistHeightLE _ (φ z) (φ (u 0))) hr).mono hb
   · exact (distCondition_6 hOU (h1 ▸ key.2 : RationalDistHeightLE _ (φ z) (φ (u 1))) hr).mono hb

@@ -353,16 +353,16 @@ private theorem expEqPow_8 {M : ℕ} (hM : 0 < M) (m : ℕ) :
 private theorem powLeAdd_36 {G G' : ℕ → ℕ} (hG : Lift G G') (g M : ℕ) :
     8 * M * M + 3 + 2 * 2 * (2 ^ g * 2 ^ g) ≤ G' (g + M) := by
   have h := hG.1
-  have hM1 : M ≤ G^[1] (g + M) := (Nat.le_add_left M g).trans (h.bLePow 1 _)
-  have hg1 : g ≤ G^[1] (g + M) := (Nat.le_add_right g M).trans (h.bLePow 1 _)
+  have hM1 : M ≤ G^[1] (g + M) := (Nat.le_add_left M g).trans (h.le_iterate 1 _)
+  have hg1 : g ≤ G^[1] (g + M) := (Nat.le_add_right g M).trans (h.le_iterate 1 _)
   have hk : ∀ k ≤ 1000, k ≤ G^[2] (g + M) := fun k hk => hk.trans (h.powBoundInProof_7 _)
-  have hPowIdentity_164 : 8 * M ≤ G^[3] (g + M) := h.mulLeMax (hk 8 (by norm_num)) (h.up hM1 (by norm_num))
-  have hPowIdentity_746 : 8 * M * M ≤ G^[4] (g + M) := h.mulLeMax hPowIdentity_164 (h.up hM1 (by norm_num))
+  have hPowIdentity_164 : 8 * M ≤ G^[3] (g + M) := h.mul_le_iterate_succ (hk 8 (by norm_num)) (h.up hM1 (by norm_num))
+  have hPowIdentity_746 : 8 * M * M ≤ G^[4] (g + M) := h.mul_le_iterate_succ hPowIdentity_164 (h.up hM1 (by norm_num))
   have h2g : 2 ^ g ≤ G^[2] (g + M) := h.powLeExp hg1
-  have hAckIdentity_2 : 2 ^ g * 2 ^ g ≤ G^[3] (g + M) := h.mulLeMax h2g h2g
-  have expInProof_148 : 2 * 2 * (2 ^ g * 2 ^ g) ≤ G^[4] (g + M) := h.mulLeMax (h.up (hk 4 (by norm_num)) (by norm_num)) hAckIdentity_2
-  have hA : 8 * M * M + 3 ≤ G^[5] (g + M) := h.add_memInProof hPowIdentity_746 (h.up (hk 3 (by norm_num)) (by norm_num))
-  exact hG.le (h.add_memInProof hA (h.up expInProof_148 (by norm_num))) (by norm_num)
+  have hAckIdentity_2 : 2 ^ g * 2 ^ g ≤ G^[3] (g + M) := h.mul_le_iterate_succ h2g h2g
+  have expInProof_148 : 2 * 2 * (2 ^ g * 2 ^ g) ≤ G^[4] (g + M) := h.mul_le_iterate_succ (h.up (hk 4 (by norm_num)) (by norm_num)) hAckIdentity_2
+  have hA : 8 * M * M + 3 ≤ G^[5] (g + M) := h.add_le_iterate_succ hPowIdentity_746 (h.up (hk 3 (by norm_num)) (by norm_num))
+  exact hG.le (h.add_le_iterate_succ hA (h.up expInProof_148 (by norm_num))) (by norm_num)
 
 private theorem aevalEqExp_3 {M : ℕ} (hM : 0 < M) (τ : Matrix (Fin g) (Fin g) ℂ) (u : ℤ) (m : ℕ)
     (x y z : CharZeroDerivationRankGermData g M) :

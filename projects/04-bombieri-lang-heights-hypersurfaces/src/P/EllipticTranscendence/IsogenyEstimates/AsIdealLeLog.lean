@@ -26,15 +26,15 @@ theorem coreEqOne_2 {F : Type} [Field F] [NumberField F] (w : HeightOneSpectrum 
   exact ((hMap_10 p hp hAevalEqPow).2 m).mp ((frameInProof_4 m).2.mpr hlt)
 
 theorem asIdealMembership_3 {E F : Type} [Field E] [Field F] [NumberField E] [NumberField F] (φ : E →+* F)
-    (w : HeightOneSpectrum (𝓞 F)) (finsuppStrictBound : HeightOneSpectrum (𝓞 E)) (c : ℕ) (_hc : 0 < c)
-    (hwc : ∀ x : E, Core.numberFieldHeightOneSpectrum w (φ x) = Core.numberFieldHeightOneSpectrum finsuppStrictBound x ^ c) (p : ℕ) (hAevalEqPow : (p : 𝓞 F) ∈ w.asIdeal) :
-    (p : 𝓞 E) ∈ finsuppStrictBound.asIdeal := by
+    (w : HeightOneSpectrum (𝓞 F)) (argumentInProof_399 : HeightOneSpectrum (𝓞 E)) (c : ℕ) (_hc : 0 < c)
+    (hwc : ∀ x : E, Core.numberFieldHeightOneSpectrum w (φ x) = Core.numberFieldHeightOneSpectrum argumentInProof_399 x ^ c) (p : ℕ) (hAevalEqPow : (p : 𝓞 F) ∈ w.asIdeal) :
+    (p : 𝓞 E) ∈ argumentInProof_399.asIdeal := by
   obtain ⟨_, _, _, frameInProof_4, _, _⟩ := IsogenyEstimates.G.idealBound_9 F w
-  obtain ⟨_, _, _, frameInProof_8, _, _⟩ := IsogenyEstimates.G.idealBound_9 E finsuppStrictBound
+  obtain ⟨_, _, _, frameInProof_8, _, _⟩ := IsogenyEstimates.G.idealBound_9 E argumentInProof_399
   have h1 : Core.numberFieldHeightOneSpectrum w (p : F) < 1 := by
     have := ((frameInProof_4 (p : ℤ)).2).mp (by simpa using hAevalEqPow)
     simpa using this
-  have h2 : Core.numberFieldHeightOneSpectrum finsuppStrictBound (p : E) < 1 := by
+  have h2 : Core.numberFieldHeightOneSpectrum argumentInProof_399 (p : E) < 1 := by
     have h3 := hwc (p : E)
     rw [map_natCast] at h3
     rw [h3] at h1
@@ -51,11 +51,11 @@ theorem asIdealLeLog_2 (hdInProof : G.ValuationNumberFieldCondition)
     (p : ℕ) (hp : p.Prime) (hMulDivisibility : ¬ p ∣ 6 * N) (intermediateFieldMatrix : ℕ) (hMp : intermediateFieldMatrix < p)
     (s : L ≃+* L) (hs : s lL ≠ lL) (w : HeightOneSpectrum (𝓞 L)) (hAevalEqPow : (p : 𝓞 L) ∈ w.asIdeal)
     (hcong : CoreCondition w lL (s lL)) (hinImpl : ∀ a : L, Core.numberFieldHeightOneSpectrum w a ≤ 1 → Core.numberFieldHeightOneSpectrum w (s a - a) < 1) :
-    ∃ finsuppStrictBound : HeightOneSpectrum (𝓞 (LtImpl ι ((s : L →+* L).comp ι))),
-      (p : 𝓞 (LtImpl ι ((s : L →+* L).comp ι))) ∈ finsuppStrictBound.asIdeal ∧
-      Real.log p ≤ Real.log (Core.numberFieldHeightOneSpectrum finsuppStrictBound (LtImpl.right ι ((s : L →+* L).comp ι) (y0Impl 0) -
+    ∃ argumentInProof_399 : HeightOneSpectrum (𝓞 (LtImpl ι ((s : L →+* L).comp ι))),
+      (p : 𝓞 (LtImpl ι ((s : L →+* L).comp ι))) ∈ argumentInProof_399.asIdeal ∧
+      Real.log p ≤ Real.log (Core.numberFieldHeightOneSpectrum argumentInProof_399 (LtImpl.right ι ((s : L →+* L).comp ι) (y0Impl 0) -
         LtImpl.left ι ((s : L →+* L).comp ι) (y0Impl 0)))⁻¹ ∧
-      ∀ k ≤ intermediateFieldMatrix, Core.TaylorExpansionImpl finsuppStrictBound (fun i => LtImpl.left ι ((s : L →+* L).comp ι) (y0Impl i))
+      ∀ k ≤ intermediateFieldMatrix, Core.TaylorExpansionImpl argumentInProof_399 (fun i => LtImpl.left ι ((s : L →+* L).comp ι) (y0Impl i))
         (fun i => LtImpl.right ι ((s : L →+* L).comp ι) (y0Impl i)) k := by
   set φ : L →+* L := (s : L →+* L) with hφ
   have hs' : φ lL ≠ lL := hs
@@ -109,7 +109,7 @@ theorem asIdealLeLog_2 (hdInProof : G.ValuationNumberFieldCondition)
       (elimGt (φ lL) (AddSubgroup.zmultiples (Point.some (φ x1) (φ y1Impl) h'))) k := fun k hk =>
     IsogenyEstimates.L.zmultiplesInProof L w N k lL x1 y1Impl (φ lL) (φ x1) (φ y1Impl) h h' hN hordImpl hordS coreInProof_93 h3 (hfac k hk)
       hl h1l hslImpl hCoreIdentity_39 (hinImpl x1 hx1) (hinImpl y1Impl hy1) hs'
-  obtain ⟨finsuppStrictBound, c, hc, hwc⟩ := hdInProof (LtImpl ι τ) L (algebraMap (LtImpl ι τ) L) w
+  obtain ⟨argumentInProof_399, c, hc, hwc⟩ := hdInProof (LtImpl ι τ) L (algebraMap (LtImpl ι τ) L) w
   have nonnegativeGt : (fun i => algebraMap (LtImpl ι τ) L (LtImpl.left ι τ (y0Impl i))) =
       elimGt lL (AddSubgroup.zmultiples (Point.some x1 y1Impl h)) := funext hy
   have hCardIdentity_5 : (fun i => algebraMap (LtImpl ι τ) L (LtImpl.right ι τ (y0Impl i))) =
@@ -117,13 +117,13 @@ theorem asIdealLeLog_2 (hdInProof : G.ValuationNumberFieldCondition)
     funext i
     rw [hvs i, ← hy i]
     rfl
-  have hT0Impl : ∀ k ≤ intermediateFieldMatrix, Core.TaylorExpansionImpl finsuppStrictBound (fun i => LtImpl.left ι τ (y0Impl i)) (fun i => LtImpl.right ι τ (y0Impl i)) k :=
-    fun k hk => IsogenyEstimates.G.neCore (LtImpl ι τ) L (algebraMap (LtImpl ι τ) L) w finsuppStrictBound c hc hwc _ _ k
+  have hT0Impl : ∀ k ≤ intermediateFieldMatrix, Core.TaylorExpansionImpl argumentInProof_399 (fun i => LtImpl.left ι τ (y0Impl i)) (fun i => LtImpl.right ι τ (y0Impl i)) k :=
+    fun k hk => IsogenyEstimates.G.neCore (LtImpl ι τ) L (algebraMap (LtImpl ι τ) L) w argumentInProof_399 c hc hwc _ _ k
       (by rw [nonnegativeGt, hCardIdentity_5]; exact wittVector_119 k hk)
-  have hmem := asIdealMembership_3 (algebraMap (LtImpl ι τ) L) w finsuppStrictBound c hc hwc p hAevalEqPow
-  refine ⟨finsuppStrictBound, hmem, ?_, hT0Impl⟩
+  have hmem := asIdealMembership_3 (algebraMap (LtImpl ι τ) L) w argumentInProof_399 c hc hwc p hAevalEqPow
+  refine ⟨argumentInProof_399, hmem, ?_, hT0Impl⟩
   set t := LtImpl.right ι τ (y0Impl 0) - LtImpl.left ι τ (y0Impl 0) with ht
-  have hlt : Core.numberFieldHeightOneSpectrum finsuppStrictBound t < 1 := (hT0Impl 0 (Nat.zero_le _)).2.2.1
+  have hlt : Core.numberFieldHeightOneSpectrum argumentInProof_399 t < 1 := (hT0Impl 0 (Nat.zero_le _)).2.2.1
   have hZeroMulDistinct : ι (y0Impl 0) = lL := by rw [hy 0]; rfl
   have ht0Impl : t ≠ 0 := by
     intro h0
@@ -135,12 +135,12 @@ theorem asIdealLeLog_2 (hdInProof : G.ValuationNumberFieldCondition)
     have e2 : algebraMap (LtImpl ι τ) L (LtImpl.left ι τ (y0Impl 0)) = lL := hZeroMulDistinct
     rw [e1, e2] at this
     exact this
-  obtain ⟨_, _, frameInProof_3, _, hMap_12, _⟩ := IsogenyEstimates.G.idealBound_9 (LtImpl ι τ) finsuppStrictBound
+  obtain ⟨_, _, frameInProof_3, _, hMap_12, _⟩ := IsogenyEstimates.G.idealBound_9 (LtImpl ι τ) argumentInProof_399
   have coprimeCard := (hMap_12 p hp hmem).1
   have hNormEqLtOfLeOfLt := frameInProof_3 t hlt
-  have hpos : 0 < Core.numberFieldHeightOneSpectrum finsuppStrictBound t := AbsoluteValue.pos _ ht0Impl
+  have hpos : 0 < Core.numberFieldHeightOneSpectrum argumentInProof_399 t := AbsoluteValue.pos _ ht0Impl
   have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.pos
-  have hNt : (Ideal.absNorm finsuppStrictBound.asIdeal : ℝ) ≤ (Core.numberFieldHeightOneSpectrum finsuppStrictBound t)⁻¹ := by
+  have hNt : (Ideal.absNorm argumentInProof_399.asIdeal : ℝ) ≤ (Core.numberFieldHeightOneSpectrum argumentInProof_399 t)⁻¹ := by
     rw [le_inv_comm₀ (by linarith) hpos]
     exact hNormEqLtOfLeOfLt
   exact Real.log_le_log hp0 (coprimeCard.trans hNt)

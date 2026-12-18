@@ -201,8 +201,8 @@ theorem sizesEqSubringMembership (sizesInProof_7 : PrimesCardCondition_4) (isInt
     pmin := ⌈W.J ^ 10⌉₊
     memOfValuationLeOne := 11 * W.t
     hP := fun P hP => by
-      obtain ⟨-, -, hceil, differentiableOnEqExp⟩ := hIcoInclusion P (hsub hP)
-      exact ⟨hceil, differentiableOnEqExp.trans (by linarith [hB.logBound_7])⟩
+      obtain ⟨-, -, hceil, argumentInProof_397⟩ := hIcoInclusion P (hsub hP)
+      exact ⟨hceil, argumentInProof_397.trans (by linarith [hB.logBound_7])⟩
     lam := (leCeilPrimes W.b W.t : ℝ≥0)
     κ := LeFloorIffPrimesTheory.windowSecondMoment W.t W.Λ
     κ₁ := LeFloorIffPrimesTheory.subringMembership_3 W.t W.Λ

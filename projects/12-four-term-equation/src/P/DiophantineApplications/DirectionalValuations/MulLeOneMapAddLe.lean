@@ -18,7 +18,7 @@ theorem algebraMapEqOne_2 {u : Valuation F Γ} (hu : PlaceImpl K u) {c : K} (hc 
   have ho := hu.2 c
   obtain ⟨g, hg⟩ := WithZero.ne_zero_iff_exists.mp h0
   rw [← hg] at hl ho ⊢
-  simp only [logLeNatAbs, primrecSucc, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at hl ho
+  simp only [logSize, ord, WithZero.coe_ne_zero, dite_false, WithZero.unzero_coe] at hl ho
   rw [← WithZero.coe_one, WithZero.coe_inj]
   have h2 : ofLex (Multiplicative.toAdd g) = 0 := Prod.ext hl (by simpa using ho)
   have h3 : Multiplicative.toAdd g = 0 := by simpa using congrArg toLex h2

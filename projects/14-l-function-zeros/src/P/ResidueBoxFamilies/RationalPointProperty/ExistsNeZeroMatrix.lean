@@ -44,7 +44,7 @@ theorem actInProof_33 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ Δ Θ : Ty
   simpa using actInProof_2 (actInProof_3 h1 hn) hn'
 
 theorem existsNeZeroMatrix_11 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∀ CsImpl cs : ℕ, ∃ C c : ℕ, ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData)
-    (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N], ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R,
+    (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ) [NeZero N], ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R,
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), InjectiveMatrixCondition CsImpl 𝓔 N →
     ∀ (U δ e₁ S Λ e R' D o : ℝ),
       (N : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * (h * sc.T) ^ c ≤ Real.exp (3 * sc.n * Real.log sc.Y) → sc.T ^ (1 / 1000 : ℝ) / 10 ≤ U → U ≤ 9 / 20 * sc.T ^ (1 / 1000 : ℝ) →
@@ -57,15 +57,15 @@ theorem existsNeZeroMatrix_11 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
             (δ * Real.sqrt (Fintype.card (matrixInProof_2 κ m)))) →
       (∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * sc.T ^ cs ≤ N →
           ((CsImpl : ℝ) / ε) ^ m * sc.T ^ cs ≤ N₁ →
-          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl argumentInProof_413 α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
           Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)) e₁) →
       distLeAdd (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) S Λ e → RationalPointInProof (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) R' D o →
       (∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * sc.T ^ cs ≤ N →
           ((CsImpl : ℝ) / ε) ^ m * sc.T ^ cs ≤ N₁ →
-          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl argumentInProof_413 α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
             Le zMod_2 (famMatrix (w := w) 𝓔 N (toNNRealInProof_12 h) R) (FamImpl.pi fun α => (ζ α).toFamImpl) (e₁ + ResidueFamilyEstimates.oneInProof sc 9)) := by
   refine ⟨0, fun ce _ CsImpl cs => ⟨0, 0, ?_⟩⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ hS 𝓔 actInProof_41 U δ e₁ S Λ e R' D o
+  intro B x w sc h η ε Θ m κ kl argumentInProof_413 N R _ hS 𝓔 actInProof_41 U δ e₁ S Λ e R' D o
     _ _ _ _ _ _ _ _ _ _ _ _ he₁ _ _ _ hupImpl _ _ N₁ _ hN hN₁ ζ hζ
   have hm : (1 : ℝ≥0) ≤ (m : ℝ≥0) := by exact_mod_cast hS.m_pos
   have hc1 : (1 : ℝ≥0) ≤ (5 * m : ℝ≥0) := le_trans hm (le_mul_of_one_le_left (by positivity) (by norm_num))

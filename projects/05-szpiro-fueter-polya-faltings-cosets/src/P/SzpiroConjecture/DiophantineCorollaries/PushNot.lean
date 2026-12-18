@@ -159,8 +159,8 @@ theorem pushNotInProof_27 : CorollariesCondition_237 := by
     have hdvd := Nat.dvd_of_mem_primeFactors hl
     have hupImpl := (abs_le.mp (hC₁ A B hd ((n / l) • P))).1
     rw [powIdentity_796 hH.2.1 hd, Nat.cast_div hdvd (by exact_mod_cast hl'.ne_zero)] at hupImpl
-    have differentiableOnEqExp := logLeNaiveHeight ((n / l) • P)
-    have hAlgebraMapNeZero : (l : ℝ) ≠ 0 := by exact_mod_cast hl'.ne_zero
+    have argumentInProof_397 := logLeNaiveHeight ((n / l) • P)
+    have argumentInProof_405 : (l : ℝ) ≠ 0 := by exact_mod_cast hl'.ne_zero
     have heq : ((n : ℝ) / l) ^ 2 * filterLimUnder P =
         (n : ℝ) ^ 2 * filterLimUnder P * (1 / (l : ℝ) ^ 2) := by
       field_simp

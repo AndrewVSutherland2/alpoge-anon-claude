@@ -139,9 +139,9 @@ theorem subgroupInProof_4.isOpenMemTarget (l : Q ≤ range e.mulVecLin) (a : ∀
   · have := b y y.2 _ powerSeriesIdentity_21 subringInProof_302
     rw [show _ *ᵥ y.1 = 0 from congrArg Subtype.val z, sub_zero] at this
     exact (mul_lt_of_lt_one_left (valuePos_17 o) r).not_ge (logBound_23 this (mul_nonneg (sq_nonneg _) powerSeriesIdentity_21))
-theorem subgroupInProof_4.overEqLift (m : k ∈ U v R ψ S) (a : x ∈ P v R e ψ S) : (∀ y ∈ P v R e ψ S, aaImpl v R ψ S ⬝ᵥ isKillingDistinct L K *ᵥ ad L K x *ᵥ y = 0) ∧
-    ∀ g ∈ subgroupInProof_42 L (range e.mulVecLin), g ∈ subgroupInProof_42 L (P v R e ψ S) → aaImpl v R ψ S ⬝ᵥ isKillingDistinct L K *ᵥ g.1 *ᵥ x = aaImpl v R ψ S ⬝ᵥ isKillingDistinct L K *ᵥ x := by
-  have t : ∀ y, aaImpl v R ψ S ⬝ᵥ isKillingDistinct L K *ᵥ y = kkImpl R k * ((ad L K y * e).trace - (ad L K y * (e - ∑ β ∈ U v R ψ S, R.π β)).trace) :=
+theorem subgroupInProof_4.overEqLift (m : k ∈ U v R ψ S) (a : x ∈ P v R e ψ S) : (∀ y ∈ P v R e ψ S, aaImpl v R ψ S ⬝ᵥ killingMatrix L K *ᵥ ad L K x *ᵥ y = 0) ∧
+    ∀ g ∈ subgroupInProof_42 L (range e.mulVecLin), g ∈ subgroupInProof_42 L (P v R e ψ S) → aaImpl v R ψ S ⬝ᵥ killingMatrix L K *ᵥ g.1 *ᵥ x = aaImpl v R ψ S ⬝ᵥ killingMatrix L K *ᵥ x := by
+  have t : ∀ y, aaImpl v R ψ S ⬝ᵥ killingMatrix L K *ᵥ y = kkImpl R k * ((ad L K y * e).trace - (ad L K y * (e - ∑ β ∈ U v R ψ S, R.π β)).trace) :=
     fun y => by
       rw [mul_sub (ad L K y), trace_sub, sub_sub_cancel, Finset.mul_sum, trace_sum, Finset.mul_sum, aaImpl, sum_dotProduct]
       exact sum_congr rfl fun β w => by rw [traceIdentity_35, h.hy.kkImpl (h.mulEqSubmonoid.1 β w) (h.mulEqSubmonoid.1 k m)]
@@ -149,12 +149,12 @@ theorem subgroupInProof_4.overEqLift (m : k ∈ U v R ψ S) (a : x ∈ P v R e �
   have b := rangeMembership_22 h.hy.smImpl a
   exact ⟨fun y w => by rw [t, j.colIdentity b.1 (rangeMembership_22 h.hy.smImpl w).1, h.inlGtInr.colIdentity b.2 (rangeMembership_22 h.hy.smImpl w).2, sub_self, mul_zero],
     fun g p q => by rw [t, t, j.cjImpl p b.1, h.inlGtInr.cjImpl q b.2]⟩
-theorem subgroupInProof_4.mvPolynomialIffAeval (d : (isKillingDistinct L K).det ≠ 0) (m : y ∈ range e.mulVecLin) (a : ∀ x ∈ P v R e ψ S, y ⬝ᵥ isKillingDistinct L K *ᵥ x = 0) :
+theorem subgroupInProof_4.mvPolynomialIffAeval (d : (killingMatrix L K).det ≠ 0) (m : y ∈ range e.mulVecLin) (a : ∀ x ∈ P v R e ψ S, y ⬝ᵥ killingMatrix L K *ᵥ x = 0) :
     y ∈ lo L (- -aaImpl v R ψ S) (-1) := (neg_neg (aaImpl v R ψ S)).symm ▸ matrixInProof_78 d tMembership avImpl fun x w => by
   rw [← (rangeIff_2 h.hy.smImpl).1 m, mulVec_mulVec, ← h.hy.smImpl.2.1, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, traceIdentityTraceMulCommEq]
   exact a _ ⟨⟨x, rfl⟩, comapBound_2 (h.hy.smImpl.2.2.1 _ h.aevalEqSupport).symm w⟩
-theorem subgroupInProof_4.evalEqSuccAbove (m : y ∈ range e.mulVecLin) (a : ∀ x ∈ P v R e ψ S, ∀ w ∈ P v R e ψ S, y ⬝ᵥ isKillingDistinct L K *ᵥ ad L K x *ᵥ w = 0) :
-    ∑ k, R.π k *ᵥ y ∈ range e.mulVecLin ∧ ∀ x ∈ P v R e ψ S, (∑ k, R.π k *ᵥ y) ⬝ᵥ isKillingDistinct L K *ᵥ x = 0 := by
+theorem subgroupInProof_4.evalEqSuccAbove (m : y ∈ range e.mulVecLin) (a : ∀ x ∈ P v R e ψ S, ∀ w ∈ P v R e ψ S, y ⬝ᵥ killingMatrix L K *ᵥ ad L K x *ᵥ w = 0) :
+    ∑ k, R.π k *ᵥ y ∈ range e.mulVecLin ∧ ∀ x ∈ P v R e ψ S, (∑ k, R.π k *ᵥ y) ⬝ᵥ killingMatrix L K *ᵥ x = 0 := by
   refine ⟨sum_mem fun k _ => ?_, fun x w => ?_⟩
   · obtain ⟨c, q⟩ := existsSubmoduleMemSpanSingleton R k y
     by_cases o : R.π k *ᵥ y = 0
@@ -251,7 +251,7 @@ theorem aevalLeEval (idealSpan_3 : ContinuousFderivCondition) (genIdentity : Exp
   have key : ∀ Q ≤ range e.mulVecLin, (∀ x ∈ Q, ∀ y ∈ Q, ad L K x *ᵥ y ∈ Q) → (∀ y ∈ Q, ∀ s, 0 ≤ s → subringInProof v s y →
       subringInProof v (S * (B * s)) (ψ *ᵥ y)) → Module.finrank K (P v R e ψ S) ≤ Module.finrank K Q →
       ∃ u ∈ subgroupInProof_42 L (range e.mulVecLin), (P v R e ψ S).map u.1.mulVecLin = Q ∧ subringInProof v B (u.1 *ᵥ aaImpl v R ψ S) ∧
-        ∀ a' ∈ range e.mulVecLin, subringInProof v (B * B) a' → (∀ y ∈ Q, (u.1 *ᵥ aaImpl v R ψ S - a') ⬝ᵥ isKillingDistinct L K *ᵥ y = 0) →
+        ∀ a' ∈ range e.mulVecLin, subringInProof v (B * B) a' → (∀ y ∈ Q, (u.1 *ᵥ aaImpl v R ψ S - a') ⬝ᵥ killingMatrix L K *ᵥ y = 0) →
         ∃ u u', subfieldInProof_2 L v c (range e.mulVecLin) (aaImpl v R ψ S) S⁻¹ u ∧ subfieldInProof_2 L v c (range e.mulVecLin) (-aaImpl v R ψ S)
           (B ^ ((C₁ + 2 * C₂ + 2) * 3 ^ (n + n + 1))) u' ∧ a' = (u * u').1 *ᵥ aaImpl v R ψ S := fun Q a1 a2 a3 a4Impl => by
     obtain ⟨u, p, q⟩ := fa Q fun i z => by obtain rfl : i = 0 := z; exact ⟨a1, a2, (h.isOpenMemTarget a1 a3).1, a4Impl⟩

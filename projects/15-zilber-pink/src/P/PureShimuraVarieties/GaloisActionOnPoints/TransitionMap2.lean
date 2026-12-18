@@ -51,8 +51,8 @@ theorem existsMemPtsSubMembership (addBound_3 : F.LieSubmoduleCondition) (valuat
   obtain ⟨⟨b, b0Impl⟩, hb⟩ := IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors ℤ)
     (Sum.elim (fun p : Σ i, Fin (n i) => c p.1 p.2) fun p : Fin D.n × Fin D.n => π p.1 p.2)
   choose z hz using hb
-  have mvPolynomialInProof : (isKillingDistinct D.L ℤ).det ≠ 0 := fun k => detNeZero (R := ℚ) D.mem (by
-    rw [show isKillingDistinct D.L ℚ = isAlgebraicIff ℚ (isKillingDistinct D.L ℤ) from rfl, ← RingHom.map_det, k, map_zero])
+  have mvPolynomialInProof : (killingMatrix D.L ℤ).det ≠ 0 := fun k => detNeZero (R := ℚ) D.mem (by
+    rw [show killingMatrix D.L ℚ = isAlgebraicIff ℚ (killingMatrix D.L ℤ) from rfl, ← RingHom.map_det, k, map_zero])
   have inlInr_2 := Int.natAbs_pos.2 (mul_ne_zero mvPolynomialInProof (nonZeroDivisors.ne_zero b0Impl))
   refine ⟨_, Σ i, Fin (n i), inferInstance, fun p => γ p.1 p.2, inlInr_2, fun p => gcdInProof_2 _ _, fun M u v hu hvImpl H l i => ?_⟩
   obtain ⟨a, ha⟩ : ∃ a : MatrixMvPolynomialCondition D.n ℤ, Int.castRingHom ℚ ∘ a = b • π *ᵥ Pi.single i 1 :=
@@ -72,13 +72,13 @@ theorem existsMemPtsSubMembership (addBound_3 : F.LieSubmoduleCondition) (valuat
       mul_one, h.epImpl, sub_self, zero_mulVec], sub_zero] at this
   refine Int.dvd_of_mul_dvd_mul_left (Nat.cast_ne_zero.2 inlInr_2.ne') ?_
   rw [← Nat.cast_mul, Int.natCast_natAbs, ← abs_dvd_abs, abs_mul, abs_abs, ← abs_mul, abs_dvd_abs, ← ZMod.intCast_zmod_eq_zero_iff_dvd]
-  generalize ((isKillingDistinct D.L ℤ).det * b).natAbs * M = N at *
+  generalize ((killingMatrix D.L ℤ).det * b).natAbs * M = N at *
   have w := hvImpl.fderivIdentity.mul hu
-  have finsuppStrictBound := mul_nonsing_inv_cancel_left _ (isAlgebraicIff (ZMod N) u) hvImpl.1.1
+  have argumentInProof_399 := mul_nonsing_inv_cancel_left _ (isAlgebraicIff (ZMod N) u) hvImpl.1.1
   have w1Impl : ∀ j, (isAlgebraicIff (ZMod N) v)⁻¹ * isAlgebraicIff (ZMod N) u * isAlgebraicIff (ZMod N) (γ i j).1 = isAlgebraicIff (ZMod N) (γ i j).1 * ((isAlgebraicIff (ZMod N) v)⁻¹ * isAlgebraicIff (ZMod N) u) := fun j =>
     (isUnitInProof_9 hvImpl.1).mul_left_cancel (by
       obtain ⟨c, c1, c2⟩ := H ⟨i, j⟩
-      rw [← mul_assoc, finsuppStrictBound, ← mul_assoc, c1, c2, mul_assoc, finsuppStrictBound])
+      rw [← mul_assoc, argumentInProof_399, ← mul_assoc, c1, c2, mul_assoc, argumentInProof_399])
   generalize (isAlgebraicIff (ZMod N) v)⁻¹ * isAlgebraicIff (ZMod N) u = x at *
   have w2Impl : ad D.L (ZMod N) ((x - 1) *ᵥ (Int.castRingHom _ ∘ a)) = 0 := by
     rw [sub_mulVec, one_mulVec, subIdentity, sub_eq_zero]
@@ -91,12 +91,12 @@ theorem existsMemPtsSubMembership (addBound_3 : F.LieSubmoduleCondition) (valuat
     rw [show Int.castRingHom (ZMod N) ∘ (b • Pi.single i 1 - a) = b • Pi.single i 1 - Int.castRingHom _ ∘ a from by
       rw [← singleIdentity_18 (Int.castRingHom (ZMod N))]; exact funext fun k => by simp, mulVec_sub, sub_eq_sub_iff_sub_eq_sub] at this
     rw [← mulVec_smul, sub_mulVec, sub_mulVec, one_mulVec, one_mulVec, this]
-  have submoduleInProof_20 := congrArg (fun t => (isAlgebraicIff (ZMod N) v *ᵥ (isKillingDistinct D.L (ZMod N)).adjugate *ᵥ t) l)
-    (show isKillingDistinct D.L (ZMod N) *ᵥ (b • (x - 1) *ᵥ Pi.single i 1) = 0 from funext fun k => by
+  have submoduleInProof_20 := congrArg (fun t => (isAlgebraicIff (ZMod N) v *ᵥ (killingMatrix D.L (ZMod N)).adjugate *ᵥ t) l)
+    (show killingMatrix D.L (ZMod N) *ᵥ (b • (x - 1) *ᵥ Pi.single i 1) = 0 from funext fun k => by
       rw [← single_one_dotProduct k (_ *ᵥ _), traceIdentity, ← submoduleExpSym, w2Impl, mul_zero, trace_zero]; rfl)
   simp only [mulVec_zero] at submoduleInProof_20
-  rw [mulVec_mulVec _ (adjugate _), adjugate_mul, smul_mulVec, one_mulVec, mulVec_smul, mulVec_smul, mulVec_mulVec, mul_sub, finsuppStrictBound,
-    mul_one, ← map_sub, mulVec_single_one, show isKillingDistinct D.L (ZMod N) = isAlgebraicIff (ZMod N) (isKillingDistinct D.L ℤ) from rfl, ← RingHom.map_det] at submoduleInProof_20
+  rw [mulVec_mulVec _ (adjugate _), adjugate_mul, smul_mulVec, one_mulVec, mulVec_smul, mulVec_smul, mulVec_mulVec, mul_sub, argumentInProof_399,
+    mul_one, ← map_sub, mulVec_single_one, show killingMatrix D.L (ZMod N) = isAlgebraicIff (ZMod N) (killingMatrix D.L ℤ) from rfl, ← RingHom.map_det] at submoduleInProof_20
   simpa [mul_assoc] using submoduleInProof_20
 
 theorem monicEqAlgebraMap (T : Set ℂ) (f : T.Finite) (h : ∀ z ∈ T, IsAlgebraic ℚ z) :

@@ -45,7 +45,7 @@ private theorem algOfSize_2 {τ K : Type} [CommRing K] (y : τ → K) {b : ℕ} 
     ((boundedDegree_2 (Option τ) (Option τ) 1 b (X none) (X none)).2.2.1 none), by simp⟩
 
 open scoped Classical in
-theorem mvPolynomialEqAlgebraMap_21 {G : ℕ → ℕ} (hG : ValuationCondition G) (hA : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ} {T : ConeConeFrameData g M}
+theorem mvPolynomialEqAlgebraMap_21 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hA : ArithmeticAbelianHeightsCondition_8 G) {s : ℕ} {T : ConeConeFrameData g M}
     (hs : LevelCardFrameConeData T s) (k : Fin T.r) (r : CharZeroDerivationRankGermData g M) :
     ∃ (N' : ℕ) (U : CharZeroDerivationRankGermData g M → MvPolynomial (T.cone.θ ⊕ T.cone.η) ℤ), 0 < N' ∧ N' ≤ G^[2] s ∧
       (∀ c, Bounded (G^[2] s) (U c)) ∧
@@ -54,8 +54,8 @@ theorem mvPolynomialEqAlgebraMap_21 {G : ℕ → ℕ} (hG : ValuationCondition G
           (if ArithmeticAbelianHeightsCondition_16 c r then subalgebraOpens_7 g (expInProof_5 M c) else 0) := by
   classical
   obtain ⟨τ, _, y, hy, hfam⟩ := hs.sized
-  have hs1 : s ≤ G s := (ValuationCondition.valuationStrictBound_2 hG s).le
-  have hG1Impl : 1 ≤ G s := by have := ValuationCondition.addBound_4 hG s; omega
+  have hs1 : s ≤ G s := (IsGrowthFunction.lt_apply hG s).le
+  have hG1Impl : 1 ≤ G s := by have := IsGrowthFunction.addBound_4 hG s; omega
   set w : (T.cone.θ ⊕ T.cone.η) → SubalgebraOpensCarrier g := fun l => encodeBound T (Sum.inl l) with algebraMapInProof_188
   have hcard1 : card (T.cone.θ ⊕ T.cone.η) ≤ s := by
     have h := hfam.2.1

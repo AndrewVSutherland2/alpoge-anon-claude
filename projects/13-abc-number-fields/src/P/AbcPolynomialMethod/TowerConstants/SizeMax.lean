@@ -37,7 +37,7 @@ import P.NumberFieldHouses.IdealNormBounds.Split
 import P.AbcPolynomialMethod.SubspaceAuxiliaryPolynomial.Arithmetic
 import P.AbcPolynomialMethod.AbcNullCertificates.PrimeSubfieldCondition
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.ElimInrDep
-import P.AbcPolynomialMethod.AllDegreesAbcConstants.SigDiff
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.DegreeZeroApprox
 import P.AbcPolynomialMethod.AbcNullCertificates.AlgebraMapIdentity
 import P.AbcPolynomialMethod.AbcNullCertificates.SubmoduleSpan
 import P.AbcPolynomialMethod.AllDegreesAbcConstants.MvPolynomial

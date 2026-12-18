@@ -31,7 +31,7 @@ theorem belowMaxSubmodule {a : ℕ} (ha : a ≤ 2 ^ y) : BelowInProof 0 y 6 (200
     calc 200 * maxSubmodule 2000 a ^ 2 ≤ 2 ^ 8 * (2 ^ (12 * a + 48)) ^ 2 := 
         Nat.mul_le_mul (by norm_num) (Nat.pow_le_pow_left (maxSubmoduleLePow a) 2)
       _ = 2 ^ (24 * a + 104) := by ring
-  have memComplSingletonIff : 2 ^ 20 ≤ 2 ^ y := Nat.pow_le_pow_right two_pos hy
+  have argumentInProof_436 : 2 ^ 20 ≤ 2 ^ y := Nat.pow_le_pow_right two_pos hy
   have e : 2 ^ (y + 6) = 64 * 2 ^ y := by ring
   have h2 : 24 * a + 104 ≤ 2 ^ (y + 6) := by omega
   exact h1.trans (Nat.pow_le_pow_right two_pos h2)
@@ -39,7 +39,7 @@ theorem belowMaxSubmodule {a : ℕ} (ha : a ≤ 2 ^ y) : BelowInProof 0 y 6 (200
 theorem belowInProof_50 {a : ℕ} (ha : a ^ 2 ≤ 2 ^ y) : BelowInProof 0 y 3 (3 ^ (a ^ 2 + a + 8)) := by
   have h1 : 3 ^ (a ^ 2 + a + 8) ≤ 2 ^ (2 * (a ^ 2 + a + 8)) := by
     rw [pow_mul]; exact Nat.pow_le_pow_left (by norm_num) _
-  have memComplSingletonIff : 2 ^ 20 ≤ 2 ^ y := Nat.pow_le_pow_right two_pos hy
+  have argumentInProof_436 : 2 ^ 20 ≤ 2 ^ y := Nat.pow_le_pow_right two_pos hy
   have e : 2 ^ (y + 3) = 8 * 2 ^ y := by ring
   have haaImpl : a ≤ a ^ 2 := by nlinarith
   have h2 : 2 * (a ^ 2 + a + 8) ≤ 2 ^ (y + 3) := by omega
@@ -99,7 +99,7 @@ theorem belowInProof_12 {a k : ℕ} (ha : a ^ 4 ≤ 2 ^ y) (hk : BelowInProof 1 
   have h6Impl : (6 * a ^ 2) ^ 2 ≤ 2 ^ (y + 10) := by
     have e : (6 * a ^ 2) ^ 2 = 36 * (a ^ 2 * a ^ 2) := by ring
     have e4 : a ^ 4 = a ^ 2 * a ^ 2 := by ring
-    have memComplSingletonIff : 2 ^ 20 ≤ 2 ^ y := Nat.pow_le_pow_right two_pos hy
+    have argumentInProof_436 : 2 ^ 20 ≤ 2 ^ y := Nat.pow_le_pow_right two_pos hy
     have e' : 2 ^ (y + 10) = 1024 * 2 ^ y := by ring
     rw [e, e']
     rw [e4] at ha

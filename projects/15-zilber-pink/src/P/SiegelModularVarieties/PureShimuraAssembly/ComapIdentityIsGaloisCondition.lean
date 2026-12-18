@@ -202,7 +202,7 @@ theorem appIdentity_4 (h : y ∈ D.X) {O : ValuationSubring ℂ} {G H H' : FlipC
     (b : G *ᵥ v = μ • v) : ComapIdentityIsGaloisCondition D y v := by
   have c : _ * _ * _ = _ := comapIdentity_5 (connectedComponentIn_subset _ _ h)
   have k : ∀ s κ w, subMemSubmodule a s = κ → κ ≠ 0 → homogeneousComponentEqBind D.L (comapIdentity y) *ᵥ w = s • w → G *ᵥ w = μ • w → w = 0 ∨ O.valuation μ = O.valuation κ :=
-    fun s κ w u z p q => or_iff_not_imp_left.2 fun finsuppStrictBound => polynomialMvPolynomial_3 h1 h2 i finsuppStrictBound z (u ▸ addMulVecSubMulVecEq a p) (e ▸ q)
+    fun s κ w u z p q => or_iff_not_imp_left.2 fun argumentInProof_399 => polynomialMvPolynomial_3 h1 h2 i argumentInProof_399 z (u ▸ addMulVecSubMulVecEq a p) (e ▸ q)
   have g : ∀ w, G *ᵥ w = μ • w → G *ᵥ homogeneousComponentEqBind D.L (comapIdentity y) *ᵥ w = μ • homogeneousComponentEqBind D.L (comapIdentity y) *ᵥ w := fun w q => by
     rw [mulVec_mulVec, (show Commute G (homogeneousComponentEqBind D.L (comapIdentity y)) from cm.smul_right I).eq, ← mulVec_mulVec, q, mulVec_smul]
   unfold ComapIdentityIsGaloisCondition

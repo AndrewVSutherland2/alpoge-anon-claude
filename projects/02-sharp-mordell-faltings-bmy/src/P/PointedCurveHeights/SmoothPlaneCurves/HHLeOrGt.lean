@@ -28,11 +28,11 @@ private theorem aevalEqEval_42 {k : ℕ} (P : MvPolynomial (Fin k) ℂ) {W : Fin
     Algebra.algebraMap_self]
   rfl
 
-private theorem derivationNeZero_3 {f : ℂ⸨X⸩} (hf : f ∈ subalgebraInProof_44) (rEqZero : f ≠ 0) :
+private theorem derivationNeZero_3 {f : ℂ⸨X⸩} (hf : f ∈ subalgebraInProof_44) (argumentInProof_438 : f ≠ 0) :
     ∀ᶠ s in 𝓝[≠] (0 : ℂ), derivationInProof_2 f s ≠ 0 := by
   have ht := StepProofs.IsHomogeneousIsSmoothFormCondition.DerivZpowDifferentiableAtZpowTheory.tendstoGtCoeff_2 hf f.order
     (fun n hn => HahnSeries.coeff_eq_zero_of_lt_order hn)
-  have hNeInProof : f.coeff f.order ≠ 0 := fun h => rEqZero (HahnSeries.coeff_order_eq_zero.mp h)
+  have hNeInProof : f.coeff f.order ≠ 0 := fun h => argumentInProof_438 (HahnSeries.coeff_order_eq_zero.mp h)
   filter_upwards [ht.eventually_ne hNeInProof] with s hs h0
   exact hs (by simp only [derivationInProof_2] at h0; rw [h0, zero_mul])
 

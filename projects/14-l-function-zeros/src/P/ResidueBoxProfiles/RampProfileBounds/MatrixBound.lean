@@ -154,7 +154,7 @@ theorem matrixBound_112 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUppe
       have h7 : (1 : ℝ) ≤ (4 : ℝ) ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 :=
         one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le h4 h5) h6Impl
       nlinarith
-    have differentiableOnEqExp : Real.log FixMemMvPolynomialSymplecticGroup + Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) := by
+    have argumentInProof_397 : Real.log FixMemMvPolynomialSymplecticGroup + Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) := by
       have hQPos : (0 : ℝ) < Q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne Q)
       have := Real.log_le_log hQPos hAddBound_19
       linarith [hS.2.2.2.1]
@@ -165,7 +165,7 @@ theorem matrixBound_112 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUppe
     exact ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4
       (ShiftedCoefficientFamilies.coeffConditionFam (Q := fun _ : Unit × Fin (stepCount β r + 1) => FixMemMvPolynomialSymplecticGroup)
         (Q' := fun _ : Unit × Fin (stepCount β r + 1) => Q) hscImpl (some (onePointZMod_3 v)) hvImpl (2 * r : ℝ≥0)
-        ((interpDenominator β r : ℝ≥0)⁻¹) hρ (fun b => labOfApply (α, b.2)) (fun _ => hQ') (fun _ => differentiableOnEqExp) hnm) hGK
+        ((interpDenominator β r : ℝ≥0)⁻¹) hρ (fun b => labOfApply (α, b.2)) (fun _ => hQ') (fun _ => argumentInProof_397) hnm) hGK
   have hValueNeZero_21 : ∀ i : Fin 3, CondSuccCondition (setoidInProof (Φ := Φ) (β := β) (r := r) (some (onePointZMod_3 i)) Q
       (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl))
       (comap (boxInProof_5 β r Φ Q) (FamilyOperations.uniqueApplySymmApply _) (FamImpl.pi fun α =>

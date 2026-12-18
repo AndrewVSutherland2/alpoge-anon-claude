@@ -8,6 +8,6 @@ theorem uniform_of_abcBound {a e b : ℕ} (h : GaloisImages.ExplicitBoundsImpl (
     (h₃ : a + e + 36 ≤ b) : GaloisImages.UniformImpl (2 ^ 2 ^ b) := mono (liftIdentity_5 _ _ h) (logBound_5 h₁ h₂ h₃)
 
 theorem uniform : GaloisImages.UniformImpl (2 ^ 2 ^ 2 ^ 20) :=
-  uniform_of_abcBound (logHeightLeCount (Arithmetic.AllDegreesForm.BoundedDegree.AddCommElimTheory.inequalityFixedDegree 10)) (by norm_num) (by norm_num) (by norm_num)
+  uniform_of_abcBound (logHeightLeCount (Arithmetic.AllDegreesForm.BoundedDegree.FixedDegreeProof.inequalityFixedDegree 10)) (by norm_num) (by norm_num) (by norm_num)
 
 end LargeGaloisImage

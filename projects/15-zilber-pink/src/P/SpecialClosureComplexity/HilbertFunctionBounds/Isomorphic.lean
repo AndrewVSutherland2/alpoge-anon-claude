@@ -63,7 +63,7 @@ theorem PrImpl.valuationLeCard_2 (h : PrImpl ι ω e P) (isHomogeneousIdentity :
   let ρ := P.mulVecLin.restrictScalars ℚ ∘ₗ (Algebra.linearMap ℚ F).compLeft (Fin D.n)
   have toPArithmeticAction : ∀ b x, ρ (ω b *ᵥ x) = b • ρ x := fun b x => show P *ᵥ subIffIdeal F _ = b • P *ᵥ subIffIdeal F x by
     rw [← mvPolynomialIdentity_22, mulVec_mulVec, h.om, smul_mulVec]
-  have pr : ∀ b, ∃ c : E, ∀ u ∈ U, ∀ x ∈ U, (ω c *ᵥ u) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = (ω b *ᵥ u) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x := fun b => by
+  have pr : ∀ b, ∃ c : E, ∀ u ∈ U, ∀ x ∈ U, (ω c *ᵥ u) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = (ω b *ᵥ u) ⬝ᵥ killingMatrix D.L ℚ *ᵥ x := fun b => by
     choose p p1 p2 using subEqZero_6 U fun w u => TorCondition.wEqZero n u
     simp only [sub_dotProduct, sub_eq_zero] at p2
     have q : ∀ x ∈ U, ∀ z, p (ω b *ᵥ ad D.L ℚ x *ᵥ z) = ad D.L ℚ x *ᵥ p (ω b *ᵥ z) := fun x u z => sub_eq_zero.1 (TorCondition.wEqZero n

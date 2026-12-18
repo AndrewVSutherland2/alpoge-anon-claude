@@ -21,7 +21,7 @@ theorem tendstoBound_8 (F : Flat) {q : ℕ} (n : ℕ → Fin q → ℕ) (e : Fin
           (𝓝 (r.N (Tag.map (fun ξ => WithLp.toLp 2 fun i => ξ i * √(e i)) ∘ b)
             (Tag.map (fun ξ => WithLp.toLp 2 fun i => ξ i * √(e i)) ∘ a) m)) := by
   have hhy : (elimDistinct : Filter ℕ) ≤ atTop := Nat.hyperfilter_le_atTop
-  have hElimDistinctEqMonoLeft : TendstoIdealMembershipCondition (elimDistinct : Filter ℕ) (PropDecidableFlatTheory.logCard_13 n e) := fun ξ => (PropDecidableFlatTheory.atTopLogCard n e ξ).mono_left hhy
+  have hElimDistinctEqMonoLeft : LabelRadiusTendstoZero (elimDistinct : Filter ℕ) (PropDecidableFlatTheory.logCard_13 n e) := fun ξ => (PropDecidableFlatTheory.atTopLogCard n e ξ).mono_left hhy
   have pairInProof_27 := fun ξ ζ => (PropDecidableFlatTheory.tendstoGtLogCard F he hn ξ ζ).mono_left hhy
   obtain ⟨r, hr, hshift⟩ := existsDataAtToNNReal F elimDistinct one_pos (PropDecidableFlatTheory.logCard_13 n e) (PropDecidableFlatTheory.logCard_13 n e) hElimDistinctEqMonoLeft hElimDistinctEqMonoLeft
     fun ξ ζ => ⟨_, (pairInProof_27 ξ ζ).eventually_le_const (lt_add_one _)⟩

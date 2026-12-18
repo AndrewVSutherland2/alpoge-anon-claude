@@ -82,7 +82,7 @@ private theorem existsFinDual {K : Type} [Field K] {W : GaussianGeometry K} [W.I
     {E : MixedSampleSpace → Φ × Fin (r + 1) → ZMod m} {A : MixedSampleSpace → ∀ α, ZMod (Q α)} (h : IsUniformLocal (pairVariables E A))
     (x y : Φ × Fin (r + 1) → W.M.F) (hx : ∀ α, IsPolarToInvariants (x α) ∧ IsFixedByStabilizer (fun o => E o α) (x α))
     (hy : ∀ α, IsPolarToInvariants (y α) ∧ IsFixedByStabilizer (fun o => A o α) (y α)) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ α, x α ∈ 𝒦) ∧ ∀ α, y α ∈ 𝒦 := by
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ α, x α ∈ 𝒦) ∧ ∀ α, y α ∈ 𝒦 := by
   classical
   let Γ : (Φ × Fin (r + 1)) ⊕ (Φ × Fin (r + 1)) → Type := Sum.elim (fun _ => ZMod m) fun α => ZMod (Q α)
   let _ : ∀ s, Fintype (Γ s) := fun s => Sum.rec (motive := fun s => Fintype (Γ s))

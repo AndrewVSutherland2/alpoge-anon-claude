@@ -12,9 +12,9 @@ import P.EffectiveVojtaInequality.RestrictionOfScalars.BlockSize2
 namespace Arithmetic.Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory
 open Arithmetic.E Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives
 
-theorem jumpInProof_38 {G : ℕ → ℕ} {P : (ℕ → ℕ) → Prop} (hG : ValuationCondition G) {k n : ℕ} (hk : k ≤ n)
-    (h : ChainLiftValidData (jump^[k] G) P) : ChainLiftValidData (jump^[n] G) P := fun G' h' => h G' fun b => by
-  have := hG.jumpLeRoot k (n - k) b
+theorem jumpInProof_38 {G : ℕ → ℕ} {P : (ℕ → ℕ) → Prop} (hG : IsGrowthFunction G) {k n : ℕ} (hk : k ≤ n)
+    (h : HoldsAbove (jump^[k] G) P) : HoldsAbove (jump^[n] G) P := fun G' h' => h G' fun b => by
+  have := hG.jump_iterate_le_add k (n - k) b
   rw [Nat.add_sub_cancel' hk] at this
   exact this.trans (h' b)
 
@@ -54,7 +54,7 @@ theorem hconstJump (base : AckCondition_8) (computablePredGtPrime : ComputableCo
   intro G hG
   have hJumpCondition : ∀ {k : ℕ} {P : (ℕ → ℕ) → Prop}, JumpCondition k P → k ≤ 10 → P G := fun hP hk =>
     jumpInProof_38 hA.1 hk (hP A hA) G hG
-  have quotientCarrier : ∀ {P : (ℕ → ℕ) → Prop}, ChainLiftValidData A P → P G := fun hP =>
+  have quotientCarrier : ∀ {P : (ℕ → ℕ) → Prop}, HoldsAbove A P → P G := fun hP =>
     jumpInProof_38 (k := 0) hA.1 (Nat.zero_le 10) hP G hG
   exact ⟨quotientCarrier hA.2.1, quotientCarrier hA.2.2.1, hJumpCondition adjoin (by norm_num), quotientCarrier hA.2.2.2, hJumpCondition pole (by norm_num),
     hJumpCondition argumentInProof_163 (by norm_num), hJumpCondition all (by norm_num), hJumpCondition quot le_rfl, hJumpCondition field le_rfl, hJumpCondition algebraicIndependentIdentity le_rfl,

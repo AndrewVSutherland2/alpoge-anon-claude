@@ -475,9 +475,9 @@ theorem matrixGt_40 (hL : ModelCondition) (hE : DegreeMvPolynomialCondition) (hF
         Polynomial.aeval_subalgebra_coe, Polynomial.aeval_subalgebra_coe, he,
         Polynomial.aeval_algHom_apply]
       ring
-    have hConstantCoeffEqZero : (φ : ℂ⸨X⸩) ≠ 0 := fun h0 => by
+    have argumentInProof_407 : (φ : ℂ⸨X⸩) ≠ 0 := fun h0 => by
       rw [h0, HahnSeries.order_zero] at hordImpl; exact lt_irrefl _ hordImpl
-    have hValuationIdentityIdentity : (e φ : ℂ⸨X⸩).order < 0 := by rw [he, orderIdentity_24 hIso.1 hConstantCoeffEqZero]; exact hordImpl
+    have hValuationIdentityIdentity : (e φ : ℂ⸨X⸩).order < 0 := by rw [he, orderIdentity_24 hIso.1 argumentInProof_407]; exact hordImpl
     have h2 := hG'.2 (M.mulVec c) (e φ) (e (∑ i, c i • a i)) D hValuationIdentityIdentity hFibreIdentity
     rw [unfoldPtsEq, h1] at h2
     rw [(ENNReal.ofReal_eq_ofReal_iff (hnn H hG.1 c) (hnn H' hG'.1 _)).1 h2]

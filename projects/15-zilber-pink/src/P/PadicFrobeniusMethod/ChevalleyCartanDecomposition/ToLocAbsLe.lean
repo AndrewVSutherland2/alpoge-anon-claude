@@ -190,7 +190,7 @@ theorem existsMvPolynomialAeval (z : ∀ x, (∀ y ∈ D.X, D.ofRealIdentity_2 y
       rwa [← mul_assoc, ← map_mul, Units.inv_mul, map_one, one_mul] at this⟩
   · rw [b, mul_zero]
 end mvPolynomialInProof_2
-theorem sIdentity_78 {n N} {L : LieLattice n} (k : (isKillingDistinct L ℂ).det ≠ 0) {Q : Matrix (Fin N) (Fin n) ℂ} {S S' : Matrix (Fin n) (Fin N) ℂ} (a : Q * S = 1)
+theorem sIdentity_78 {n N} {L : LieLattice n} (k : (killingMatrix L ℂ).det ≠ 0) {Q : Matrix (Fin N) (Fin n) ℂ} {S S' : Matrix (Fin n) (Fin N) ℂ} (a : Q * S = 1)
     (a' : Q * S' = 1) (c : subalgebraInProof_5 L (S * Q)) (c' : subalgebraInProof_5 L (S' * Q)) : S = S' := by
   have := subalgebraInProof_5.aevalIff k (fun y => (c y).sub_left (c' y)) (by
     simp only [mul_sub, sub_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Q, a, a', Matrix.one_mul, sub_self])

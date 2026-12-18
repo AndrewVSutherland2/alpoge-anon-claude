@@ -48,9 +48,9 @@ private theorem isIntegrallyClosedInProof_15 {L K : Type} [Field L] [Field K] [A
   have hφ : ∀ r : A, φ (algebraMap A (FractionRing A) r) = r := fun r => by simp [φ]
   obtain ⟨⟨a, b⟩, hab⟩ := IsLocalization.surj (nonZeroDivisors A) x
   have hb : (b : A) ≠ 0 := nonZeroDivisors.ne_zero b.2
-  have hValueEqZero_18 : ((b : A) : K) ≠ 0 := fun h0 => hb (Subtype.ext h0)
+  have argumentInProof_421 : ((b : A) : K) ≠ 0 := fun h0 => hb (Subtype.ext h0)
   have hx' : φ x = (a : K) / ((b : A) : K) := by
-    rw [eq_div_iff hValueEqZero_18]
+    rw [eq_div_iff argumentInProof_421]
     have := congrArg φ hab
     rwa [map_mul, hφ, hφ] at this
   have hint : IsIntegral A (φ x) := (isIntegral_algHom_iff φ φ.toRingHom.injective).2 hx

@@ -19,7 +19,7 @@ theorem termIdentity_5 (T : Pt (g + r)) (y : idealMvPowerSeries_2 (g + r) → �
   congr 1
   generalize zeroLocusGt (rankIdentity r n) - _ = w
   simp [dotProduct, sub_eq_add_neg, neg_div]
-theorem summableGtTerm_3 (hT : T ∈ detEqUniv g r) (y : idealMvPowerSeries_2 (g + r) → ℂ) : Summable fun n => ‖ThetaGaloisAction.term T y (rankIdentity r n)‖ := by
+theorem summableGtTerm_3 (hT : T ∈ upperLeftSiegelDomain g r) (y : idealMvPowerSeries_2 (g + r) → ℂ) : Summable fun n => ‖ThetaGaloisAction.term T y (rankIdentity r n)‖ := by
   have : ∀ z n, ThetaGaloisAction.inrIdentityIntermediateField T z (rankIdentity r n) = ThetaGaloisAction.inrIdentityIntermediateField (rankLeMinpoly T) (z ∘ Fin.castAdd r) n := fun z n => by
     simp [ThetaGaloisAction.inrIdentityIntermediateField, dotProduct, mulVec, Fin.sum_univ_add, rankIdentity, rankLeMinpoly, ThetaGaloisAction.matrixMatrixEq]
   simp only [ThetaGaloisAction.inlEqMonomial hT.1, norm_mul, this]; exact (ThetaGaloisAction.summableGtNorm_4 hT.2 _).mul_left _
@@ -33,7 +33,7 @@ theorem inlIdentity_85 (i) : EEImpl g₁ r₁ g r (.inl (.inl i)) = .inl (elimBo
 theorem inlEqInr_9 (i) : EEImpl g₁ r₁ g r (.inl (.inr i)) = .inr (elimBoxEq g₁ r₁ g r (.inl i)) := rfl
 theorem inrEqInl_7 (i) : EEImpl g₁ r₁ g r (.inr (.inl i)) = .inl (elimBoxEq g₁ r₁ g r (.inr i)) := rfl
 theorem inrIdentity_57 (i) : EEImpl g₁ r₁ g r (.inr (.inr i)) = .inr (elimBoxEq g₁ r₁ g r (.inr i)) := rfl
-theorem inlIdentity_71 {s : Pt (g₁ + r₁)} (hs : s ∈ detEqUniv g₁ r₁) (hT : T ∈ detEqUniv g r) (y : idealMvPowerSeries_2 ((g₁ + g) + (r₁ + r)) → ℚ) :
+theorem inlIdentity_71 {s : Pt (g₁ + r₁)} (hs : s ∈ upperLeftSiegelDomain g₁ r₁) (hT : T ∈ upperLeftSiegelDomain g r) (y : idealMvPowerSeries_2 ((g₁ + g) + (r₁ + r)) → ℚ) :
     linearIndependentEqInl (boundedDegreeMembership s T) y = linearIndependentEqInl s (fun i => y (EEImpl g₁ r₁ g r (.inl i))) * linearIndependentEqInl T fun i => y (EEImpl g₁ r₁ g r (.inr i)) := by
   rw [termIdentity_5, termIdentity_5, termIdentity_5, tsum_mul_tsum_of_summable_norm (summableGtTerm_3 hs _) (summableGtTerm_3 hT _),
     ← (Fin.appendEquiv g₁ g).tsum_eq]

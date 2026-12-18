@@ -67,7 +67,7 @@ theorem valInProof (F S) : isFractionRingIsAlgebraicIff F S := fun g nm D M R sd
   have : mulIdentity (sAImpl B) ((S.C D).r M) 0 := ⟨r⟩
   have := (logDet.subringLinearMap (s := sAImpl B) d).comp
   have e : ElimCardValuationSubringCondition (A 9 (F b)) fun x : V _ => x i = 1 ∧ ∃ a, MatrixCardCondition D.X θ (fun _ => θ y) (a, x) := aMembership_2 (sAImpl B) 9
-  refine ⟨n, _, inv_ne_zero i0, fun j => AckLeAckLtAckRightTheory.subringMono (((SiegelSetBounds.ncardBound_3 (ValInvImpTheory.factorialBound B) (subgroupEquivEval (sAImpl B) _ 9) e (x := (θ y i)⁻¹ • θ y)
+  refine ⟨n, _, inv_ne_zero i0, fun j => AckLeAckLtAckRightTheory.subringMono (((SiegelSetBounds.ncardBound_3 (ValInvImpTheory.factorialBound B) (le_seq_of_le (sAImpl B) _ 9) e (x := (θ y i)⁻¹ • θ y)
     ⟨inv_mul_cancel₀ i0, _, y, cm.1, 1, _, one_ne_zero, inv_ne_zero i0, rfl⟩).2 ((Set.countable_singleton ((θ y i)⁻¹ • θ y)).mono ?_)).1 (j, ()))
     (ValInvImpTheory.addIdentity_4.trans_le (ValInvImpTheory.leRflSuccLe g (by decide)))⟩
   rintro _ ⟨u, _, _, -, _, t, -, -, ⟨⟩⟩

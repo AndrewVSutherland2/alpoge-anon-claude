@@ -8,7 +8,7 @@ open scoped NNReal Classical Pointwise
 
 theorem isAlgebraicBox : ArithmeticValuationCondition_9 := by
   intro hC interCondition_5 arithmeticSubmoduleMatrix_87 hK extInProof_4 hMem_2 hSU numInProof_5 k F _ _ _ _ X hg Q Δ hΔ a b a' b' i i' hb hdegImpl hLinearIndependentGt hSp
-  have hMvPolynomialNeZero_3 : Q.Y.K Δ = 0 := ((hK k F X hg Q).2 Δ hΔ.1).1
+  have argumentInProof_416 : Q.Y.K Δ = 0 := ((hK k F X hg Q).2 Δ hΔ.1).1
   have hinj := (extInProof_4 k F X hg Q).1
   have isAlgebraicInProof_2 : ∀ (n : ℤ) (i0 : ℕ) s, s ∈ box ⊤ (X.R n 0) → s ∈ valuationBound_4 X.D i0 →
       Q.ι s ∈ pImpl Q.Φ (n • Q.Y.K + -Finsupp.single Δ (i0 : ℤ)) := by
@@ -18,7 +18,7 @@ theorem isAlgebraicBox : ArithmeticValuationCondition_9 := by
     refine (hC.placeCondition Q.Φ Q.G _ _).2 fun P' => ?_
     by_cases hP : P' = Δ
     · rw [hP]
-      simpa [hMvPolynomialNeZero_3] using h2
+      simpa [argumentInProof_416] using h2
     · have := h1 P'
       simpa [Finsupp.single_apply, Ne.symm hP] using this
   have hAddEqBy_114 : ∀ (n n' : ℤ) (f f' : F), f ∈ X.R n 0 → f' ∈ X.R n' 0 → f * f' ∈ X.R (n' + n) 0 := by

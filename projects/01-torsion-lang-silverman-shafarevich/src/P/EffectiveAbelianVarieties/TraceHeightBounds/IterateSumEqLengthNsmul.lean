@@ -1,4 +1,4 @@
-import P.EffectiveAbelianVarieties.TraceHeightBounds.MonotoneFactorial
+import P.EffectiveAbelianVarieties.TraceHeightBounds.IsGrowthFunction
 
 namespace ExplicitAbelianVarieties.IterateBounds
 
@@ -6,14 +6,14 @@ open Finset
 
 variable {H : ℕ → ℕ} {s x y z u v w i j k l m n : ℕ}
 
-theorem ValuationCondition.le (h : ValuationCondition H) (b : ℕ) : b ≤ H b :=
+theorem IsGrowthFunction.le (h : IsGrowthFunction H) (b : ℕ) : b ≤ H b :=
   ((Nat.le_add_right b 2).trans (Nat.le_self_pow (by omega) _)).trans (h.2 b)
 
-theorem ValuationCondition.powLeSize (h : ValuationCondition H) (o : i ≤ j) (b : ℕ) : H^[i] b ≤ H^[j] b :=
+theorem IsGrowthFunction.powLeSize (h : IsGrowthFunction H) (o : i ≤ j) (b : ℕ) : H^[i] b ≤ H^[j] b :=
   Function.monotone_iterate_of_id_le h.le o b
 
 class GenElimCondition (H : ℕ → ℕ) (s x : ℕ) (i : outParam ℕ) : Prop where
-  le : ValuationCondition H → x ≤ H^[i] s
+  le : IsGrowthFunction H → x ≤ H^[i] s
 
 structure BelowInProof (H : ℕ → ℕ) (s i : ℕ) where
   val : ℕ
@@ -125,13 +125,13 @@ theorem maxInProof_67 (h : ∀ t [GenElimCondition H t x 0] [GenElimCondition H 
 
 end GenElimCondition
 
-theorem GenElimCondition.xLeJump (g : ValuationCondition H) (h : GenElimCondition H s x i) (o : GenElimCondition H s i j) (p : j ≤ 99) : x ≤ jump H s :=
+theorem GenElimCondition.xLeJump (g : IsGrowthFunction H) (h : GenElimCondition H s x i) (o : GenElimCondition H s i j) (p : j ≤ 99) : x ≤ jump H s :=
   (h.le g).trans (g.powLeSize ((o.lamInProof_2 p).le g) s)
 
-theorem ValuationCondition.xLeJump (g : ValuationCondition H) (b : ℕ) : H b ≤ jump H b :=
+theorem IsGrowthFunction.xLeJump (g : IsGrowthFunction H) (b : ℕ) : H b ≤ jump H b :=
   GenElimCondition.xLeJump (i := 1) g ⟨fun _ => le_rfl⟩ inferInstance (by decide)
 
-theorem ValuationCondition.jumpImpl (g : ValuationCondition H) : ValuationCondition (jump H) :=
+theorem IsGrowthFunction.jumpImpl (g : IsGrowthFunction H) : IsGrowthFunction (jump H) :=
   ⟨fun _ _ o => (g.1.iterate _ o).trans (g.powLeSize (g.1.iterate 99 o) _), fun b => (g.2 b).trans (g.xLeJump b)⟩
 
 theorem GenElimCondition.iterate {A : Type} {F : A → A} {P : ℕ → A → Prop} {a : A} (c : ℕ) (zero : P i a)
@@ -169,7 +169,7 @@ theorem sumEqPow_5 (b k : ℕ) : ((flatMapComputableGt b k).map List.length).sum
       simp [o.2 l hl]
   rw [List.sum_eq_length_nsmul _ k (List.forall_mem_map.2 this.2), List.length_map, this.1, smul_eq_mul]
 
-theorem IterateClass.bound {e : ℕ → ℕ → ℕ} [IterateClass H e] (g : ValuationCondition H) : BoundCondition (jump H) e :=
+theorem IterateClass.bound {e : ℕ → ℕ → ℕ} [IterateClass H e] (g : IsGrowthFunction H) : BoundCondition (jump H) e :=
   ⟨fun k n => by
     have a : GenElimCondition H (k + n) n 0 := .algebraMapIdentity le_add_self
     refine (GenElimCondition.iterate (P := fun j b => GenElimCondition H (k + n) b j) 16 a (fun j b _ _ => ?_) (n + 1)).xLeJump g

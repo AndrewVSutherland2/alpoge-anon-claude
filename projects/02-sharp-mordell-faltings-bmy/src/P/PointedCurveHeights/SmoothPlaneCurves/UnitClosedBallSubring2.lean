@@ -203,7 +203,7 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
     have h2 := oneBound_61 w k
     push_cast
     nlinarith [apply_nonneg w (((δ + 2).factorial : ℕ) : F), apply_nonneg w (k : F)]
-  obtain ⟨M, c, X₁, hAevalEqZero, argumentInProof_299⟩ := position δ (unitClosedBallSubring w) G₁ x₁ isWeightedHomogeneousExpBound (isSmoothForm_4 hΔ isWeightedHomogeneousExpBound hu)
+  obtain ⟨M, c, X₁, argumentInProof_403, argumentInProof_299⟩ := position δ (unitClosedBallSubring w) G₁ x₁ isWeightedHomogeneousExpBound (isSmoothForm_4 hΔ isWeightedHomogeneousExpBound hu)
     heval ⟨i, hunit⟩ hfac
   obtain ⟨D, hDv, hDd, hDr⟩ := aevalEqAlgebraMap argumentInProof_299
   obtain ⟨ρ₁, hb₁⟩ := argumentInProof_299.2.2.2.2.2
@@ -240,7 +240,7 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
   have isIntegralInProof_183 : N.1 *ᵥ ((unitClosedBallSubring w).subtype ∘ ![0, 1, 0]) = x := by
     funext k
     have h1 := RingHom.map_mulVec (unitClosedBallSubring w).subtype (M : Matrix (Fin 3) (Fin 3) (unitClosedBallSubring w)) ![0, 1, 0] k
-    rw [hAevalEqZero] at h1
+    rw [argumentInProof_403] at h1
     have h2 : N.1 = (x i) • M'.1 := rfl
     rw [h2, smul_mulVec, Pi.smul_apply, smul_eq_mul]
     have h3 : M'.1 = (M : Matrix (Fin 3) (Fin 3) (unitClosedBallSubring w)).map (unitClosedBallSubring w).subtype := rfl

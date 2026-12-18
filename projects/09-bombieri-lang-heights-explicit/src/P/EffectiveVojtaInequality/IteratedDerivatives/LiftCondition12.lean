@@ -157,7 +157,7 @@ private theorem algebraicIndependentMemRange (X : EtaleCoordinates) {r k : ℕ} 
   exact congrArg Subtype.val (congrFun h0 l)
 
 
-private theorem algOfSizeHxdef {G : ℕ → ℕ} (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) (findInProof_7 : EtaleCoordinatesDerivationCondition_5 G)
+private theorem algOfSizeHxdef {G : ℕ → ℕ} (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) (findInProof_7 : EtaleCoordinatesDerivationCondition_5 G)
     (short : CharZeroDerivationCondition_24) (X : EtaleCoordinates) {r g k : ℕ} {v : Fin r → Derivation ℚ X.K X.K}
     (hX : X.CardNatAbsCondition g) (hvImpl : X.LinearIndependentCondition g v) (hk : k ≤ g) (hrs : r ≤ X.s) (i : Fin (r + 1) → Fin X.s)
     (hi : ¬ ArithmeticCondition_75 v (existsSubalgebraAlgebraicIndependent (k := k) (X.T ∘ i))) :
@@ -253,7 +253,7 @@ private theorem algOfSizeHxdef {G : ℕ → ℕ} (hG : ValuationCondition G) (bG
   have maxIdentity : ∀ n, G (G^[n] g) = G^[n + 1] g := fun n => (Function.iterate_succ_apply' G n g).symm
   have up : ∀ {n n' : ℕ} {z : X.K}, AlgOfSize (G^[n] g) X.y z → n ≤ n' →
       AlgOfSize (G^[n'] g) X.y z :=
-    fun h hn => algOfSize h (hG.powLeSize hn le_rfl)
+    fun h hn => algOfSize h (hG.iterate_mono hn le_rfl)
   have hsg : X.s ≤ g := le_trans (Nat.le_add_left _ _) hXs.card_le
   have hCardinalEqCard : Fintype.card (Fin (r + 1) → Fin k) ≤ G g := by
     rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin]
@@ -268,7 +268,7 @@ private theorem algOfSizeHxdef {G : ℕ → ℕ} (hG : ValuationCondition G) (bG
         rw [← pow_two]; exact Nat.pow_le_pow_right (by omega) (by omega)
       _ ≤ G g := hG.2 g
   have hT : ∀ j, AlgOfSize (G^[1] g) X.y (X.T j) :=
-    fun j => algOfSize (hXs.size.2.2 j) (hG.bLePow 1 g)
+    fun j => algOfSize (hXs.size.2.2 j) (hG.le_iterate 1 g)
   have hx : ∀ l, AlgOfSize (G^[2] g) X.y (x l) := by
     intro l
     rw [← maxIdentity 1]
@@ -289,15 +289,15 @@ private theorem algOfSizeHxdef {G : ℕ → ℕ} (hG : ValuationCondition G) (bG
       AlgOfSize (G^[3] g) X.y (matrixNeNatAbs (v ∘ a b) (x l)) := by
     intro b l
     rw [← maxIdentity 2]
-    refine findInProof_7 X (G^[2] g) (m b) (v ∘ a b) (x l) (sizeBound_2 hX (hG.bLePow 2 g)) ?_ ?_ (hx l)
-    · exact ((hm b).le.trans hCardIdentity_97).trans (hG.powLeSize (i := 1) (by norm_num) le_rfl)
-    · exact fun j => ⟨hvImpl.1 _, fun t => algOfSize (hvImpl.2.2 _ t) (hG.bLePow 2 g)⟩
+    refine findInProof_7 X (G^[2] g) (m b) (v ∘ a b) (x l) (sizeBound_2 hX (hG.le_iterate 2 g)) ?_ ?_ (hx l)
+    · exact ((hm b).le.trans hCardIdentity_97).trans (hG.iterate_mono (i := 1) (by norm_num) le_rfl)
+    · exact fun j => ⟨hvImpl.1 _, fun t => algOfSize (hvImpl.2.2 _ t) (hG.le_iterate 2 g)⟩
   have hneg : ∀ b, AlgOfSize (G^[4] g) X.y ((-u) b) := by
     intro b
     rw [← maxIdentity 3]
     exact (bGt.1 E (G^[3] g) _ _ (injectiveWord b l₀) (injectiveWord b l₀)).2.2.1
   have hcard4 : Fintype.card {l // p l} ≤ G^[4] g :=
-    hCardIdentity_97.trans (hG.powLeSize (i := 1) (by norm_num) le_rfl)
+    hCardIdentity_97.trans (hG.iterate_mono (i := 1) (by norm_num) le_rfl)
   have hMatrixGt_4 : AlgOfSize (G^[5] g) X.y W.det := by
     rw [← maxIdentity 4]
     exact (bGt.2.1 E (G^[4] g) {l // p l}).2 W hcard4 fun b l =>

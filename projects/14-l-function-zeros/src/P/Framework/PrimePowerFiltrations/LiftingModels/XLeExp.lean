@@ -83,7 +83,7 @@ theorem rLeMatrix_2 (g : stableGLModPow p j) (i : ℕ) {u : W.M.F} {r : ℝ}
   rw [matrixIdentity, lowRange]
   exact O.T.rLeMatrix (rangeRenamingGtRange h hG g i) u hu
 theorem finrankIdentityEqZero (g : stableGLModPow p j) (i : ℕ) : L2Filtration.IsOpposite (O.G' (column g i)) (O.lowRange g i) ∧
-    ∀ u, (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W u →
+    ∀ u, (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W u →
       L2Filtration.PairingsCancelOnSteps (O.G' (column g i)) (O.lowRange g i) (O.embed u) ∧ conePairing (O.G' (column g i)) (O.embed u) = 0 := by
   have topInProof := O.finrankIdentityLowRange_2 h hG g i
   refine ⟨topInProof, fun u hu => ?_⟩

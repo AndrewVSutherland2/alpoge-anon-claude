@@ -16,7 +16,7 @@ theorem labBound_3 {κ : Type*} [Fintype κ] (sh : G → ℕ → ℝ) (K0 : ℕ)
     (T η : ℝ) (φ : G → ℕ → ℕ → ℕ → ℝ) (lab : κ → G) (num : κ → ℕ) (S : κ → Finset ℕ)
     (w : κ → ℕ → ℝ) (a : κ → ℝ) (err : κ → ℕ → ℝ) (R : ℝ)
     (hw0 : ∀ i s, 0 ≤ w i s) (hw1 : ∀ i, ∑ s ∈ S i, w i s ≤ 1)
-    (hConstantCoeffEqZero : ∀ τ b n k, 0 ≤ φ τ b n k)
+    (argumentInProof_407 : ∀ τ b n k, 0 ≤ φ τ b n k)
     (hsupp : ∀ i, ∀ s ∈ S i, ∀ u, polyInProof η (φ (lab i) ⌊(s : ℝ) * η⌋₊ (num i)) s u ≠ 0 →
       a i ≤ u ∧ u < a i + 1 / 2)
     (hQ : ∀ (J : Finset κ) (st : κ → ℕ), (∀ i ∈ J, st i ∈ S i) →
@@ -80,7 +80,7 @@ theorem labBound_3 {κ : Type*} [Fintype κ] (sh : G → ℕ → ℝ) (K0 : ℕ)
       rw [hXs]
       unfold polyInProof_14
       split_ifs
-      · exact polyNonneg (fun k => hConstantCoeffEqZero _ _ _ k) _ _
+      · exact polyNonneg (fun k => argumentInProof_407 _ _ _ k) _ _
       · exact le_rfl
   have hMulIdentity_498 : ∀ i o τ, ∃ C : ℝ, ∀ u ≤ |T|, |p i o * X i o τ u| ≤ C := fun i o τ => by
     obtain ⟨D, hD⟩ := eqnsInProof_3 i o τ
@@ -116,7 +116,7 @@ theorem labBound_3 {κ : Type*} [Fintype κ] (sh : G → ℕ → ℝ) (K0 : ℕ)
         have ha1Impl := (hsupp i s hs (u - d) h1).1
         have hb2 := (hsupp i s' hs' u h2).2
         linarith
-  have differentiableOnEqExp : ∀ q : ℕ, q.Prime → ∀ j : ℕ, 1 ≤ j → 1 / 2 < (j : ℝ) * Real.log q := by
+  have argumentInProof_397 : ∀ q : ℕ, q.Prime → ∀ j : ℕ, 1 ≤ j → 1 / 2 < (j : ℝ) * Real.log q := by
     intro q hq j hj
     have h2 : Real.log 2 ≤ Real.log q :=
       Real.log_le_log (by norm_num) (by exact_mod_cast hq.two_le)
@@ -188,7 +188,7 @@ theorem labBound_3 {κ : Type*} [Fintype κ] (sh : G → ℕ → ℝ) (K0 : ℕ)
     conv_lhs => rw [sumIdentity_366]
     refine Finset.sum_congr rfl fun j hj => ?_
     have hd : 1 / 2 < (j : ℝ) * Real.log q :=
-      differentiableOnEqExp q (Finset.mem_filter.mp hq).2.1 j (Finset.mem_Icc.mp hj).1
+      argumentInProof_397 q (Finset.mem_filter.mp hq).2.1 j (Finset.mem_Icc.mp hj).1
     have hd0Impl : 0 ≤ (j : ℝ) * Real.log q := by linarith
     conv_lhs => rw [sumIdentity_374]
     congr 1

@@ -20,7 +20,7 @@ theorem mulEqNorm_4 (r : ValuationSubmonoidCondition D.L π π') (mk : lieInProo
       CharZeroDetCondition D.L (idealEqFinrank ℚ_[l] π) (idealEqFinrank ℚ_[l] π') w ∧ ‖w - 1‖ < ε ∧ idealEqFinrank ℚ_[l] τ = v * s ^ j * v' * w := by
   have pderivGt := r.map ℚ_[l]
   obtain ⟨b, b1Impl, dec⟩ := computablePredGtPrime_3 (pderivGt.lieSub a measureInProof_2) fun x m => (h x m).1
-  have polynomialMvPolynomial : ∀ (K : Type) [Field K] (P P' : FlipCondition D.n K), ValuationSubmonoidCondition D.L P P' → (isKillingDistinct D.L K).det ≠ 0 → ∀ x,
+  have polynomialMvPolynomial : ∀ (K : Type) [Field K] (P P' : FlipCondition D.n K), ValuationSubmonoidCondition D.L P P' → (killingMatrix D.L K).det ≠ 0 → ∀ x,
       ad D.L K ((P + P' * (1 - P)) *ᵥ x) * P = P * ad D.L K ((P + P' * (1 - P)) *ᵥ x) := fun K _ P P' r u x => by
     rw [add_mulVec, ← mulVec_mulVec, addIdentity_2, add_mul, mul_add, r.sub, (r.notBallCountable u _).1, (r.notBallCountable u _).2]
   let V : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ) := (nonUnitalSubalgebra (idealEqFinrank ℝ π) 0).toSubmodule.comap (matrixInProof_14 D.L ℝ)

@@ -68,8 +68,8 @@ theorem powerSeries_8 : PureShimuraBounds.H.PowerSeriesSubIffCondition := by
     have primrecGtUnpair : Q ≤ Q * Q * P := by rw [mul_assoc]; exact Nat.le_mul_of_pos_right Q (Nat.mul_pos IsNoetherianRingIsAlgebraicCondition (by omega))
     have hd' : (Q : ℝ) + 1 + Q * ((Q * Q * P : ℕ) : ℝ) ^ e t ≤ P ^ d t := by exact_mod_cast hd
     have valuationSubringInProof_4 : (1 : ℝ) ≤ Q := Nat.one_le_cast.2 IsNoetherianRingIsAlgebraicCondition
-    have finsuppStrictBound : (0 : ℝ) ≤ ((Q * Q * P : ℕ) : ℝ) ^ e t := by positivity
-    have := PostCarrier.infinitePlaceLeLogHeight (W := submoduleResidueField (S.C D) ζ m₀ (m t) (c t) Q η y v) o (B := Q * (η + 1) / (Q * Q * P : ℕ) + ((Q * Q * P : ℕ) : ℝ) ^ e t)
+    have argumentInProof_399 : (0 : ℝ) ≤ ((Q * Q * P : ℕ) : ℝ) ^ e t := by positivity
+    have := CoveredUpToLogMass.infinitePlaceLeLogHeight (W := submoduleResidueField (S.C D) ζ m₀ (m t) (c t) Q η y v) o (B := Q * (η + 1) / (Q * Q * P : ℕ) + ((Q * Q * P : ℕ) : ℝ) ^ e t)
       (by positivity) (by
         rintro r ⟨I, x, k', _, y', w, rfl, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow⟩
         refine ((he t I x k' y' U N _ v r w b1Impl (pointSubmoduleLePow _ primrecGtUnpair).1 b2Impl ⟨a1, a2⟩ pr (argumentInProof_136.trans u1) (b3Impl.trans primrecGtUnpair)

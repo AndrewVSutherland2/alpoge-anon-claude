@@ -102,7 +102,7 @@ theorem evalEqPow [CharZero k] (vEqZero : MatrixIsHomogeneousCondition) (aevalEq
     split_ifs
     exacts [O.one_mem, O.zero_mem]
 theorem addGtCard [CharZero k] (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : BoundedByJacobianPowValuation) (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) {ι : Type} [Fintype ι] {z y u : σ → K} (f : subringInProof_4 z D) {x : ι → K} {b : ι} (b0Impl : x b ≠ 0) {i : σ}
-    (hy : ∀ j, y j ∈ range fun l => x l / x b) (hu : ∀ j ≠ i, u j ∈ range fun l => x l / x b) (finsuppStrictBound : evalInProof D y ≠ 0) {m c : ℕ} {g : K} (valuationLtOne : TwoFamGenSymData D m (fun O => ht x O ^ c) g) :
+    (hy : ∀ j, y j ∈ range fun l => x l / x b) (hu : ∀ j ≠ i, u j ∈ range fun l => x l / x b) (argumentInProof_399 : evalInProof D y ≠ 0) {m c : ℕ} {g : K} (valuationLtOne : TwoFamGenSymData D m (fun O => ht x O ^ c) g) :
     TwoFamGenSymData D (m + 2) (fun O => ht x O ^ (c + 4 * Fintype.card σ)) (g * (x b ^ (2 * Fintype.card σ) * evalInProof D y) ^ 2) ∧ TwoFamGenSymData D (m + 2) (fun O => ht x O ^ (c + 4 * Fintype.card σ))
       (x b ^ (c + 4 * Fintype.card σ) * evalInProof D y ^ (m + 1) * evalInProof D (Function.update u i (g / (x b ^ c * evalInProof D y ^ m)))) := by
   refine forall_and.1 fun O => imp_and.1 fun o => ?_
@@ -130,7 +130,7 @@ theorem addGtCard [CharZero k] (vEqZero : MatrixIsHomogeneousCondition) (valuati
   rw [Finset.prod_const, Finset.card_univ, ← pow_mul] at hMulEqOneLeMulOfOneLeOfOneLe_3
   have idealMvPowerSeries_4 := (key _ _ _).1 (valuationLtOne O o)
   have submoduleInProof_41 : x b = η * X := by rw [hη, div_mul_cancel₀ _ xNeZeroIsHomogeneousXNotMem]
-  have j0Impl : evalInProof D' y ≠ 0 := right_ne_zero_of_mul (ch y ▸ finsuppStrictBound)
+  have j0Impl : evalInProof D' y ≠ 0 := right_ne_zero_of_mul (ch y ▸ argumentInProof_399)
   have e : g / (x b ^ c * evalInProof D y ^ m) = g / (X ^ c * evalInProof D v ^ m) * (η ^ (2 * Fintype.card σ * m) * (η ^ c * (η ^ (2 * Fintype.card σ) * evalInProof D' y) ^ m)⁻¹) := by
     rw [submoduleInProof_41, ch y, pow_mul η _ m]
     simp only [mul_pow]

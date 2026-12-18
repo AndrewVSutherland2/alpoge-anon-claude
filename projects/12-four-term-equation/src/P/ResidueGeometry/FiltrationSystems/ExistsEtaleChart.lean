@@ -87,10 +87,10 @@ theorem flatLeCard (hQ : ∀ b, 2 ≤ Q b) (hc : Pairwise fun b b' => Nat.Coprim
 
 theorem exists_etaleChart {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z α)) (hQ : ∀ b, 2 ≤ Q b)
     (hc : Pairwise fun b b' => Nat.Coprime (Q b) (Q b')) (idx : κ × σ ↪ ℕ) :
-    ∃ g : subgroupEquiv, ∀ b α, detEqFromCols α = c b → ∀ h : subgroupEquiv,
-      (∀ ω, (g⁻¹ * h * g : subgroupEquiv).1 ω (coordIndex (Q b) (idx (b, α))) = ω (coordIndex (Q b) (idx (b, α)))) →
+    ∃ g : mixedRenamingGroup, ∀ b α, detEqFromCols α = c b → ∀ h : mixedRenamingGroup,
+      (∀ ω, (g⁻¹ * h * g : mixedRenamingGroup).1 ω (coordIndex (Q b) (idx (b, α))) = ω (coordIndex (Q b) (idx (b, α)))) →
       productUniformMeasure.real {ω | ¬ Z α ω ≡ moveVar h (Z α) ω [ZMOD Q b]} ≤
-        2 * fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (∏ b with c b = detEqFromCols α, Q b : ℕ))
+        2 * tvDist (productUniformMeasure.map fun ω α => Z α ω % (∏ b with c b = detEqFromCols α, Q b : ℕ))
           (Measure.pi fun α => measureInProof_6 (∏ b with c b = detEqFromCols α, Q b : ℕ)) := by
   obtain ⟨F, lF, hF, hres⟩ := flatLeCard detEqFromCols c hQ hc idx
   have locInProof_68 : Loc fun ω α => Z α ω % (∏ b with c b = detEqFromCols α, Q b : ℕ) :=

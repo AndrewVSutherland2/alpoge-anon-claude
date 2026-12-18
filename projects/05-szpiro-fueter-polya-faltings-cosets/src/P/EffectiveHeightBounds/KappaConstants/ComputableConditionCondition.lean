@@ -15,11 +15,11 @@ def NumberFieldFinrankCondition_142 (G : ℕ → ℕ → ℕ → ℕ → ℕ →
   ∀ (n R d s u : ℕ), 2 ≤ n → ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K = d →
     ∀ (L : Fin R → Fin n → K) (h₁ : ℝ), IsIntegralHouseCondition L h₁ → 0 ≤ h₁ →
     ∀ (T : Finset (FinitePlace K)) (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R)
-      (submoduleZMod_2 : FinitePlace K → Fin n → Fin R), Frames L T infinitePlaceInProof_42 submoduleZMod_2 →
+      (argumentInProof_439 : FinitePlace K → Fin n → Fin R), Frames L T infinitePlaceInProof_42 argumentInProof_439 →
     ∀ (a : FinitePlace K → Fin n → ℕ) (b : InfinitePlace K → Fin n → ℝ)
-      (x : Fin n → Fin n → K) (lam : Fin n → ℝ), LinearIndependentLamCondition (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2) a b x lam →
+      (x : Fin n → Fin n → K) (lam : Fin n → ℝ), LinearIndependentLamCondition (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439) a b x lam →
     ∀ (h S₀ : ℝ), 0 ≤ S₀ → (∀ w i, b w i ≤ h + S₀) →
-      -infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2) a b ≤ (d : ℝ) * ((R : ℝ) * h + S₀) →
+      -infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439) a b ≤ (d : ℝ) * ((R : ℝ) * h + S₀) →
     ∀ (k : ℕ) (hk : k < n), 1 ≤ k →
       Real.log (idealAbsNorm T) / d + h / ((s : ℝ) + 1) ≤ Real.log (lam ⟨k, hk⟩ / lam ⟨k - 1, by omega⟩) →
       (G n R d s u : ℝ) * (logDiscr_5 K h₁ + S₀) ≤ h →

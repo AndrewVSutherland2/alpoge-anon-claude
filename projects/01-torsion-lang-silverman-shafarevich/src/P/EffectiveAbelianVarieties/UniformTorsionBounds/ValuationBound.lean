@@ -119,8 +119,8 @@ theorem rangeEqIdeal (h R x : ℕ) (τ : Pt h) (U : Submodule ℚ (matrixSymplec
   rw [Fintype.card_fin] at g1
   have hm' := hm.trans (rBound 2 R)
   refine cardDistinct (V := U ⊓ LinearMap.ker l) ε (PureShimura.ProjectiveEmbedding.MapBindKerTheory.intermediateFieldGt toSubringInProof _ A G x _ a1 g1 (fun v hvImpl => (a3 v).1 hvImpl.1) fun s => ?_) ((ackBound _ m c x).trans
-    (Nat.pow_le_pow_right (by omega) (up (polynomialIdentity_2 (k := 2) factorialBound (.add (.mul (.subInProof_2 hm') (.subInProof_2 hm')) (.add (.mul (.add (.mul (.pow (.add .ackBound (.subInProof_2 hm'))
-      (.mul (.mul (.subInProof_2 hm') (.subInProof_2 hm')) (.subInProof_2 hm'))) (.pow (.subInProof_2 hm') .ackBound)) .ackBound) (.subInProof_2 lc)) .ackBound))))))
+    (Nat.pow_le_pow_right (by omega) (up (polynomialIdentity_2 (k := 2) factorialBound (.add (.mul (.subInProof_2 hm') (.subInProof_2 hm')) (.add (.mul (.add (.mul (.pow (.add .of_le_65536 (.subInProof_2 hm'))
+      (.mul (.mul (.subInProof_2 hm') (.subInProof_2 hm')) (.subInProof_2 hm'))) (.pow (.subInProof_2 hm') .of_le_65536)) .of_le_65536) (.subInProof_2 lc)) .of_le_65536))))))
   rw [← g2]
   have : ∑ j, s j • ∑ k, t j k = Complex.I / 2 * (l (valuationBound ε (s ᵥ* ThetaFunctions.isAlgebraicIff A)) : ℝ) := by
     simp only [zModMatrix, map_sum, map_smul, q4Impl, Rat.smul_def]

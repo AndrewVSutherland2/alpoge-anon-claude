@@ -104,8 +104,8 @@ theorem UniformlyEncardCondition.gen (n1 : submoduleMatrix) (n : EmptyClosedUnio
   exact ⟨Z, hZImpl, (c.strict n.wf (i Z hZImpl) v inter_subset_left
     ((wInclusion c.act (wSubsetX v.1)).trans b)).trans inter_subset_right⟩
 theorem UniformlyEncardCondition.opt (n1 : submoduleMatrix) (n : EmptyClosedUnionDimData X 𝓕) {subMembershipSubalgebra setInProof_3 : Set A → Prop} (s1 : ∀ S, subMembershipSubalgebra S → ∀ γ ∈ (⊤ : Subgroup G), subMembershipSubalgebra (a γ '' S))
-    (s2 : ∀ S', setInProof_3 S' ↔ ∃ S, subMembershipSubalgebra S ∧ S' = SiegelModularVarieties.F.inrBound a ⊤ S) (s3Impl : ClosedConditionIsLeastCondition X 𝓕 subMembershipSubalgebra) (h : ClosedConditionCondition_2 X 𝓕' setInProof_3) :
-    ClosedConditionCondition_2 X 𝓕 subMembershipSubalgebra := fun V₀ v₀ => by
+    (s2 : ∀ S', setInProof_3 S' ↔ ∃ S, subMembershipSubalgebra S ∧ S' = SiegelModularVarieties.F.inrBound a ⊤ S) (s3Impl : ClosedConditionIsLeastCondition X 𝓕 subMembershipSubalgebra) (h : OptFinite X 𝓕' setInProof_3) :
+    OptFinite X 𝓕 subMembershipSubalgebra := fun V₀ v₀ => by
   by_contra supportLeLog
   obtain ⟨V, ⟨v, hV⟩, m⟩ := n.wf {V | Subvariety X 𝓕 V ∧ ¬ {W | Optimal X 𝓕 subMembershipSubalgebra V W}.Finite} ⟨V₀, v₀, supportLeLog⟩ fun _ u => u.1.1
   obtain ⟨i, cp, un, -⟩ := n1 A X 𝓕 n

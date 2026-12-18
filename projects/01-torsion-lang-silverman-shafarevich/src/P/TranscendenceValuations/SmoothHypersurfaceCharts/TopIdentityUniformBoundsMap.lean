@@ -8,9 +8,9 @@ open DynamicalSetting (AlgebraicClosureCarrier)
 
 namespace ProjectiveVarieties.K.hGBound_4
 
-theorem aevalEqRange {Γ : Type} [LinearOrderedCommGroupWithZero Γ] {s w b J x p : Γ} {j m : ℕ} (finsuppStrictBound : 0 < w) (w1Impl : w ≤ 1) (l : j ≤ m)
+theorem aevalEqRange {Γ : Type} [LinearOrderedCommGroupWithZero Γ] {s w b J x p : Γ} {j m : ℕ} (argumentInProof_399 : 0 < w) (w1Impl : w ≤ 1) (l : j ≤ m)
     (q : s * w ^ j ≤ b * (J * x) ^ m) (h : x * p ≤ w) : s * p ^ m ≤ b * J ^ m := by
-  refine le_of_mul_le_mul_right ?_ (pow_pos finsuppStrictBound m)
+  refine le_of_mul_le_mul_right ?_ (pow_pos argumentInProof_399 m)
   calc s * p ^ m * w ^ m ≤ s * p ^ m * w ^ j := mul_le_mul' le_rfl (pow_le_pow_right_of_le_one' w1Impl l)
     _ = s * w ^ j * p ^ m := mul_right_comm _ _ _
     _ ≤ b * (J * x) ^ m * p ^ m := mul_le_mul' q le_rfl

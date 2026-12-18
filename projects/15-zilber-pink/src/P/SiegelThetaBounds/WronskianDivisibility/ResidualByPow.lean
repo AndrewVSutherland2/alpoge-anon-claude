@@ -37,7 +37,7 @@ end
 
 variable {D : Dt} {T : ExpSymYData D} {σ : ℂ ≃+* ℂ} {x x' y y' : MatrixMvPolynomialCondition D.n ℝ} {u v : ℕ → FlipCondition D.n ℤ} {M N : ℕ} {γ : memPts D.n}
   {U V : CoeffConstantZeroCondition D.n} {B W : Set (MatrixMvPolynomialCondition D.n ℝ)}
-theorem subgroupEquiv_2 (h : γ ∈ D.subMembership M) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((canonicalHeights D M).1 γ).1 h).1
+theorem subgroupEquiv_2 (h : γ ∈ D.subMembership M) : IsAut D.L D.y₀ γ := (((canonicalHeights D M).1 γ).1 h).1
 theorem subMembershipLePow (d : M ∣ N) : D.subMembership N ≤ D.subMembership M := Subgroup.closure_mono fun _ h => ⟨h.1, expSym_4 d h.2⟩
 theorem expSymIsSymm (m : T.SrcTgtCoreConditionToRData σ y y' u) (k : T.CoreConditionGeneralPosition σ v N x x') : T.CoreConditionGeneralPosition σ u 3 x x' :=
   let ⟨w, k, _⟩ := k; ⟨w, k, expSym_2 (T.wf _ _ _ _ k).2.2.1 (isSymmInProof (T.wf _ _ _ _ m).2.2.1)⟩
@@ -169,13 +169,13 @@ theorem dvdRflAlg (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2
   replace tr := tr D 3 _ θ 𝒯 three_pos dvd_rfl b T
   have submoduleInProof_90 := (tr _ _ _ _ co m' _ (alg U y₀ ht.1).1.1).2.2.1 (alg U y₀ ht.1).1
   rw [← fl 3 three_pos] at submoduleInProof_90
-  obtain ⟨B, h, U', hB, hh, ⟨w, hw, finsuppStrictBound⟩, evalEqFderiv, vanishingIdealEqIdeal, tiImpl, mono⟩ := fpImpl D 3 _ θ 𝒯 three_pos dvd_rfl b _ submoduleInProof_90
+  obtain ⟨B, h, U', hB, hh, ⟨w, hw, argumentInProof_399⟩, evalEqFderiv, vanishingIdealEqIdeal, tiImpl, mono⟩ := fpImpl D 3 _ θ 𝒯 three_pos dvd_rfl b _ submoduleInProof_90
   obtain ⟨c, e, -⟩ := tr _ _ _ _ co m _ (powZeroTransLeMem hh)
   obtain ⟨⟨S, s1, s2⟩, s3Impl⟩ := (evalGt D 3 _ θ 𝒯 three_pos dvd_rfl b _).1 c
   obtain ⟨f, f1, z, z1Impl, z2Impl⟩ : ∃ f ∈ S, ∃ z ∈ D.submoduleSubmodule U y₀, f z ≠ 0 := by
     by_contra! k
     obtain ⟨t, a, r⟩ := hw
-    exact finsuppStrictBound ((e w t r).2 (s3Impl.subset (lieSubset (fun z a => s2.symm.subset ⟨a.1, fun f l => k f l z a⟩) a))).2
+    exact argumentInProof_399 ((e w t r).2 (s3Impl.subset (lieSubset (fun z a => s2.symm.subset ⟨a.1, fun f l => k f l z a⟩) a))).2
   obtain ⟨O, oneMemPow, powBoundInProof⟩ := continuousOn_iff'.1 ((hx D).2.1 f (s1 f1).1).1 {0}ᶜ isOpen_compl_singleton
   obtain ⟨x, x1, hg⟩ := arrGt D U y₀ O ht.1 oneMemPow ⟨z, (powBoundInProof.subset ⟨z2Impl, z1Impl.1⟩).1, z1Impl⟩
   obtain ⟨x'', r⟩ := gEqInl m0 m three_pos dvd_rfl hg.1.1
@@ -190,6 +190,6 @@ theorem dvdRflAlg (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2
   rw [arithmeticActionEqX_2 (hg.2 δ⁻¹ (inv_mem a') (by rwa [← t2, inlEqOne_2])), ← matrixIdentity_28 hg.1.2] at finrankBound_4
   exact ⟨U', x', x, _, (tiImpl x' hx').1, hg, m₂, ofNatCond_2 D T σ x' x _ U U' B m₂ (((dimInProof_2 D U y₀).2 ht).1 x hg.1) (matrixIdentity_28 hg.1.2 ▸ hg :)
     hx' finrankBound_4 (tiImpl x' hx').1 mono, (submoduleInProof_90.2.2 _ _ (alg U' x' (tiImpl x' hx').1.1).1.1 (powZeroTransLeMem hh) fun t a => (em (h t = 0)).elim
-      (fun z => .inr ⟨wSubsetX_2 submoduleInProof_90.1 a, z⟩) fun z => .inl (lieSubset (tiImpl x' hx').2 (evalEqFderiv t a z))).resolve_right fun s => finsuppStrictBound (s hw).2⟩
+      (fun z => .inr ⟨wSubsetX_2 submoduleInProof_90.1 a, z⟩) fun z => .inl (lieSubset (tiImpl x' hx').2 (evalEqFderiv t a z))).resolve_right fun s => argumentInProof_399 (s hw).2⟩
 
 end PureShimura.AdelicGaloisAction.MvPolynomialBallCondition

@@ -204,9 +204,9 @@ theorem ambientValues : ArithmeticCondition_551 := by
     (eventually_all_finset S).2 fun c hc =>
       (((X.mem_iff c).1 (by rw [← hκ]; exact hS c hc)) ε' hε').and
         ((hj (X.ι c)).mono fun i hi => by rw [← hi, hAlgebraMapIdentity_210])
-  have subNeZero : ∀ᶠ i in V.U, M₀ ≤ V.J i := V.tendsto.eventually_ge_atTop M₀
+  have argumentInProof_440 : ∀ᶠ i in V.U, M₀ ≤ V.J i := V.tendsto.eventually_ge_atTop M₀
   obtain ⟨i, ⟨z, hz⟩, ⟨a, b, expInProof_151⟩, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, h10Impl⟩ :=
-    (e0.and (V.largeImpl.and (e2.and (e3Impl.and (e4.and (e5.and (valuationWithZero_4.and (e7Impl.and (e8.and (intermediateFieldIndepConditionMap.and subNeZero)))))))))).exists
+    (e0.and (V.largeImpl.and (e2.and (e3Impl.and (e4.and (e5.and (valuationWithZero_4.and (e7Impl.and (e8.and (intermediateFieldIndepConditionMap.and argumentInProof_440)))))))))).exists
   have hG : ∀ g ∈ univImage_41, z.val g = V.𝔸.val i (ι₁ g) := fun g hg => (hz g hg).2
   have hfVImpl : infinitePlaceMult (fun β => V.𝔸.val i (V.ι (P.matrixDet (𝒰.u β))))
       (fun β k => V.𝔸.val i (V.ι (𝒰.u β k))) a b =

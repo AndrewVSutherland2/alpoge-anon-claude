@@ -10,10 +10,10 @@ open AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.Effective
 
 variable {G : ℕ → ℕ}
 
-theorem powBoundInProof_6 (hG : ValuationCondition G) (b : ℕ) {i j : ℕ} (h : i ≤ j) : G^[i] b ≤ G^[j] b := by
+theorem powBoundInProof_6 (hG : IsGrowthFunction G) (b : ℕ) {i j : ℕ} (h : i ≤ j) : G^[i] b ≤ G^[j] b := by
   induction j, h using Nat.le_induction with
   | base => exact le_rfl
-  | succ j _ ih => rw [Function.iterate_succ_apply']; exact ih.trans (hG.valuationStrictBound_2 _).le
+  | succ j _ ih => rw [Function.iterate_succ_apply']; exact ih.trans (hG.lt_apply _).le
 
 def arithmeticInProof_169 (P : Pair) (T : Fin P.n → Fin (P.M + 1)) (h : AlgebraicIndependent ℚ (P.x ∘ T)) :
     FieldCharZeroCharZeroQuotData :=
@@ -29,10 +29,10 @@ theorem dimBound {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)} (hP : Alge
   simp only [Fintype.card_fin] at this
   exact ⟨by omega, hM⟩
 
-theorem algOfSizeAeval_2 (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) (E : FieldCharZeroCharZeroQuotData) {g : ℕ} {a b : E.K}
+theorem algOfSizeAeval_2 (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) (E : FieldCharZeroCharZeroQuotData) {g : ℕ} {a b : E.K}
     (ha : AlgOfSize g E.y a) (hb : AlgOfSize g E.y b) : AlgOfSize (G (G g)) E.y (a / b) := by
   have hb' := (bGt.1 E g b b hb hb).2.2.2.1
-  have ha' := CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize ha (hG.valuationStrictBound_2 g).le
+  have ha' := CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize ha (hG.lt_apply g).le
   rw [div_eq_mul_inv]
   exact (bGt.1 E (G g) a b⁻¹ ha' hb').2.1
 
@@ -48,7 +48,7 @@ theorem algOfSize_23 (bGt : SizeCalculus.ModelCondition G) {g : ℕ} {P : Pair} 
     (bGt.1 E g (P.x 0) (P.x 0) (hP.2.2.1 0) (hP.2.2.1 0)).2.2.2.2.1 c
   exact ⟨h, algOfSize_7 bGt E h⟩
 
-theorem algOfSize_15 (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) {g : ℕ} {P : Pair}
+theorem algOfSize_15 (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) {g : ℕ} {P : Pair}
     {T : Fin P.n → Fin (P.M + 1)} (hP : AlgebraicIndependentAlgOfSize g P T) {e : ℕ} (he : e ≤ g) {a : P.K}
     (ha : AlgOfSize g (P.x ∘ T) a) :
     AlgOfSize (G (G (G g))) (P.x ∘ T) (a * (∏ c, (P.x (T c))⁻¹) ^ e) := by
@@ -58,9 +58,9 @@ theorem algOfSize_15 (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondit
   have hdetImpl : (Matrix.diagonal d).det = a * (∏ c, (P.x (T c))⁻¹) ^ e := by
     rw [Matrix.det_diagonal, Fintype.prod_option, Fintype.prod_prod_type, ← Finset.prod_pow]
     simp [d]
-  have hg₁ : g ≤ G g := (hG.valuationStrictBound_2 g).le
+  have hg₁ : g ≤ G g := (hG.lt_apply g).le
   have ha₁ : AlgOfSize (G g) E.y a := CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize ha hg₁
-  have ha₂ : AlgOfSize (G (G g)) E.y a := CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize ha₁ (hG.valuationStrictBound_2 _).le
+  have ha₂ : AlgOfSize (G (G g)) E.y a := CharZeroIntermediateFieldCondition_4.TagMatrixIccData.algOfSize ha₁ (hG.lt_apply _).le
   have hzeroImpl : AlgOfSize (G (G g)) E.y 0 := by
     simpa using (bGt.1 E (G g) a a ha₁ ha₁).2.2.2.2.2 0 (by simp)
   have hentry : ∀ i j, AlgOfSize (G (G g)) E.y (Matrix.diagonal d i j) := by
@@ -77,7 +77,7 @@ theorem algOfSize_15 (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondit
     simp only [Fintype.card_option, Fintype.card_prod, Fintype.card_fin]
     have h₁ : P.n * e + 1 ≤ (g + 2) ^ 2 := by nlinarith
     have h₂ : (g + 2) ^ 2 ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
-    exact h₁.trans (h₂.trans ((hG.2 g).trans (hG.valuationStrictBound_2 _).le))
+    exact h₁.trans (h₂.trans ((hG.2 g).trans (hG.lt_apply _).le))
   rw [← hdetImpl]
   exact (bGt.2.1 E (G (G g)) _).2 (Matrix.diagonal d) hcard hentry
 

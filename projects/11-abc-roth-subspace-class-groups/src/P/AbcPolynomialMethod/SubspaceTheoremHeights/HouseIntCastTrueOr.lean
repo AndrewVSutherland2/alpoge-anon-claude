@@ -52,12 +52,12 @@ private theorem succGt_5 :
     exact zero_le_one
 
 theorem succInProof_2 : ComputableConditionCondition_2 := by
-  intro G C₃ C₇ naturalInProof_49 hMin hMk dualNumber_36 hSP argumentInProof_4 hSub n d t hn K _ _ hd x hs hValuationLeOne hA T infinitePlaceInProof_42 submoduleZMod_2 hF
+  intro G C₃ C₇ naturalInProof_49 hMin hMk dualNumber_36 hSP argumentInProof_4 hSub n d t hn K _ _ hd x hs hValuationLeOne hA T infinitePlaceInProof_42 argumentInProof_439 hF
   have hy : (fun j : Fin n => x j.succ) ≠ 0 := fun h =>
     valueNeZero_238 hn hValuationLeOne (Fin.succ ⟨0, by omega⟩) (congrFun h ⟨0, by omega⟩)
   rcases affineHeightBound_7 G C₃ C₇ (fun _ _ _ => 0) naturalInProof_49 hMin hMk dualNumber_36 hSP argumentInProof_4 hn hd
       (succInProof n) (fun _ => 1) (fun _ => Nat.one_pos) succGt_5 (fun _ => by simp)
-      T infinitePlaceInProof_42 submoduleZMod_2 hF hy hA with ⟨r, -, hr⟩ | ⟨U, hU, hyU⟩ | h
+      T infinitePlaceInProof_42 argumentInProof_439 hF hy hA with ⟨r, -, hr⟩ | ⟨U, hU, hyU⟩ | h
   · exact absurd hr (succNeZero_3 hn hs hValuationLeOne r)
   · exact absurd hValuationLeOne (hSub n K U hU x hs hyU)
   · exact h

@@ -15,9 +15,9 @@ abbrev DualNumberFilterCondition_2 (F F' : Flat) (I I' : Finset BinaryIndex) (r 
     (fun k z => (evalEqZero_3 F I k.1 z).mul (evalEqZero_3 F I' k.2 z)) r
 
 theorem maxIdentityMaxSelfGt {S C C' : Type} {𝒰 : Filter S} {𝒜 ℬ : S → Type} [∀ σ, Fintype (𝒜 σ)] [∀ σ, Fintype (ℬ σ)]
-    {u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)} {u' : C' → ∀ σ, mvPolynomialMatrix (ℬ σ)} (h : TendstoIdealMembershipCondition 𝒰 u) (h' : TendstoIdealMembershipCondition 𝒰 u') :
-    TendstoIdealMembershipCondition 𝒰 fun (c : C × C') σ => (u c.1 σ).mul (u' c.2 σ) := fun c => by
-  simpa only [mvPolynomialMatrix.maxIdentity_4, max_self] using (h c.1).max (h' c.2)
+    {u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)} {u' : C' → ∀ σ, PlanarTensorFamily (ℬ σ)} (h : LabelRadiusTendstoZero 𝒰 u) (h' : LabelRadiusTendstoZero 𝒰 u') :
+    LabelRadiusTendstoZero 𝒰 fun (c : C × C') σ => (u c.1 σ).mul (u' c.2 σ) := fun c => by
+  simpa only [PlanarTensorFamily.maxIdentity_4, max_self] using (h c.1).max (h' c.2)
 
 theorem existsDualNumberOnePos_2 (hm : ExpMulCondition F F') (hF : F.IsPositivelyHomogeneous) (hF' : F'.IsPositivelyHomogeneous) (I I' : Finset BinaryIndex) :
     ∃ r, DualNumberFilterCondition_2 F F' I I' r ∧ r.LocSubmoduleCondition_2 := by
@@ -28,11 +28,11 @@ theorem existsDualNumberOnePos_2 (hm : ExpMulCondition F F') (hF : F.IsPositivel
   refine ⟨B * B', ?_⟩
   filter_upwards [hB, hB'] with z hB hB'
   rw [mulIdentity_69]
-  exact mul_le_mul hB hB' (kroneckerMapTraceEnd.valueNonneg_16 F 1 _) ((kroneckerMapTraceEnd.valueNonneg_16 F 1 _).trans hB)
+  exact mul_le_mul hB hB' (WeightedLabelledTensor.valueNonneg_16 F 1 _) ((WeightedLabelledTensor.valueNonneg_16 F 1 _).trans hB)
 
 theorem DualNumberFilterCondition_2.matrixGeneralLinearGroup (hm : ExpMulCondition F F') (h : DualNumberFilterCondition_2 F F' I I' r) : DualNumberFilterCondition_2 F' F I I' r.matrixGeneralLinearGroup := by
-  have h' : TagMatrixCondition_3 F' (dualNumber_2 : Filter (ℕ × ValuationBoundUltrafilterCarrier)) 1 (fun k z => ((evalEqZero_3 F I k.1 z).mul (evalEqZero_3 F I' k.2 z)).matrixGeneralLinearGroup)
-      (fun c z => ((cMFieldProperties_4 F' I c.1 z).mul (cMFieldProperties_4 F' I' c.2 z)).matrixGeneralLinearGroup) r.matrixGeneralLinearGroup := TagMatrixCondition_3.matrixGeneralLinearGroup hm @h
+  have h' : TagMatrixCondition_3 F' (dualNumber_2 : Filter (ℕ × ValuationBoundUltrafilterCarrier)) 1 (fun k z => ((evalEqZero_3 F I k.1 z).mul (evalEqZero_3 F I' k.2 z)).reflectLabels)
+      (fun c z => ((cMFieldProperties_4 F' I c.1 z).mul (cMFieldProperties_4 F' I' c.2 z)).reflectLabels) r.matrixGeneralLinearGroup := TagMatrixCondition_3.matrixGeneralLinearGroup hm @h
   simp only [eqvEq_2, eIdentityEq] at h'
   exact @h'
 
@@ -63,13 +63,13 @@ variable {ι κ : Type} [Fintype ι] [Fintype κ] {b : κ → Tag (PartitionPath
 
 def adjoinIdentity_11 (F : Flat) (I I' : Finset BinaryIndex) (b : κ → Tag (PartitionPath BinaryIndex × PartitionPath BinaryIndex)) (a : ι → Tag (PartitionPath BinaryIndex × PartitionPath BinaryIndex))
     (m : Matrix κ ι ℚ) (j : ℕ) : ℝ :=
-  (adjoinIdentity 1 (fun k => (cMFieldProperties_2 (I ∪ I') j ((b k).c.1.add (b k).c.2)).up (-(b k).h))
-    (fun i => (cMFieldProperties_2 (I ∪ I') j ((a i).c.1.add (a i).c.2)).up (a i).h) m).ex F 1
+  (adjoinIdentity 1 (fun k => (sampleFamily (I ∪ I') j ((b k).c.1.add (b k).c.2)).up (-(b k).h))
+    (fun i => (sampleFamily (I ∪ I') j ((a i).c.1.add (a i).c.2)).up (a i).h) m).ex F 1
 
 def adjoinIdentity_13 (F : Flat) (I I' : Finset BinaryIndex) (b : κ → Tag (PartitionPath BinaryIndex × PartitionPath BinaryIndex)) (a : ι → Tag (PartitionPath BinaryIndex × PartitionPath BinaryIndex))
     (m : Matrix κ ι ℚ) (j : ℕ) : ℝ :=
-  (adjoinIdentity 1 (fun k => ((cMFieldProperties_2 I j (b k).c.1).mul (cMFieldProperties_2 I' j (b k).c.2)).up (-(b k).h))
-    (fun i => ((cMFieldProperties_2 I j (a i).c.1).mul (cMFieldProperties_2 I' j (a i).c.2)).up (a i).h) m).ex F 1
+  (adjoinIdentity 1 (fun k => ((sampleFamily I j (b k).c.1).mul (sampleFamily I' j (b k).c.2)).up (-(b k).h))
+    (fun i => ((sampleFamily I j (a i).c.1).mul (sampleFamily I' j (a i).c.2)).up (a i).h) m).ex F 1
 
 variable (m : Matrix κ ι ℚ) (hb : ∀ k, TagCondition I (b k).c.1 ∧ TagCondition I' (b k).c.2)
   (ha : ∀ i, TagCondition I (a i).c.1 ∧ TagCondition I' (a i).c.2)

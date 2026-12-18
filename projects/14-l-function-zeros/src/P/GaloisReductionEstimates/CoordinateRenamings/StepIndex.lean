@@ -146,10 +146,10 @@ theorem appEqAct_2 (hd : SubCondition_6 W) :
       ∀ (g : renamingGroup MixedAlphabetIndex) {κ : Type} [Fintype κ] (S : W.M.Sub κ),
         cp.app κ ((W.act.hom g).app κ S) = (W.act.hom (supIdentity g)).app κ (cp.app κ S) := by
   have hgen : ∀ (ι : Type) [Fintype ι],
-      RealValuedLattice.isAlgClosedIsLocalRing (L := W.M.Sub ι) {A | SubmoduleSystem.GeneratedBy (Set.range (subInProof_40 W)) ι A} = Set.univ := by
+      RealValuedLattice.rankClosure (L := W.M.Sub ι) {A | SubmoduleSystem.GeneratedBy (Set.range (subInProof_40 W)) ι A} = Set.univ := by
     intro ι _
     refine Set.eq_univ_of_forall fun S => ?_
-    simp only [RealValuedLattice.isAlgClosedIsLocalRing, Set.mem_setOf_eq]
+    simp only [RealValuedLattice.rankClosure, Set.mem_setOf_eq]
     intro ε hε
     obtain ⟨S', hS', hd'⟩ := hd ι S ε hε
     refine ⟨S', memRestrictTotalDegree ?_ hS', hd'⟩

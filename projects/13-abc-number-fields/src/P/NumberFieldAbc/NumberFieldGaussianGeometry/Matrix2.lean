@@ -81,7 +81,7 @@ theorem equivIdentity_11 {A : ArithmeticGaussianGeometry} {ι κ n : Type} [Fint
   rw [← h]
   exact WordSumSumSumCommTheory.submatrixIdentity_10 _ _ _ _
 
-section NumberFieldLogHeightCondition
+section ShiftParameterBounds
 variable {ι κ n : Type} [Fintype ι] [Fintype κ] [Fintype n] [DecidableEq n]
 
 theorem leAntisymmSupLeEq_3 [Nonempty n] (g : Matrix κ ι ℤ) : maxEntryNatAbs (matrixInProof_109 n g) = maxEntryNatAbs g := by
@@ -127,7 +127,7 @@ theorem cardIdentity_50 (g : Matrix κ ι ℤ) : logRowSupportCost (matrixInProo
   rw [Fintype.sum_prod_type, Finset.mul_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   simp only [hc, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-end NumberFieldLogHeightCondition
+end ShiftParameterBounds
 
 section LamInsertRangeParData
 variable {A : ArithmeticGaussianGeometry} {𝔽 : Type} [Field 𝔽] [NumberField 𝔽] {ω : Basis (Fin (finrank ℚ 𝔽)) ℤ (𝓞 𝔽)}

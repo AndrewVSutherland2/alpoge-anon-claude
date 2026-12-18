@@ -15,7 +15,7 @@ def valuationLePow {X : Prop} {α : Type} {P : α → Prop} (_ : X → ∃ a, P 
 def toLinearMapToAddMonoidHom {X : Prop} {P : ℕ → Prop} (_ : X → SiegelModularVarieties.PrimesPminLogPminData P) := P
 def sizedSubring {X : Prop} {P : ℕ → ℕ → Prop} (_ : X → SiegelModularVarieties.PrimesPminLogPminData fun M => ∃ c, P M c) := P
 instance instSized_2 (n : ℕ) : SizedImpl (LieLattice n) := ⟨fun L => (subringInProof_5 n).depGt (subringInProof_5 L.c)⟩
-instance instSized : SizedImpl Dt := ⟨fun D => .subringLinearMap fun R => IsLarge R ∧ MatrixDerivationCondition D.L R ∧ MvPolynomialMatrixCondition ℝ R D.y₀⟩
+instance instSized : SizedImpl Dt := ⟨fun D => .subringLinearMap fun R => IsLarge R ∧ Small D.L R ∧ MvPolynomialMatrixCondition ℝ R D.y₀⟩
 def Za {σ K : Type} [CommRing K] (x : σ → K) : EncArrTopEncData := ⟨fun R => ∀ i, IsAlgebraicSubringCondition R (x i), fun h l i =>
   let ⟨P, a, b, c, d⟩ := h i; ⟨P, a, b.trans l, fun j => (c j).trans (by exact_mod_cast l), d⟩⟩
 def matrixLie (D : Dt) : EncArrTopEncData := .subringLinearMap fun R => ∃ J ∈ D.X, ∃ (E : _) (r : ℕ) (A : Matrix (Fin r) (Fin r) ℤ) (P : Lie.IntermediateFieldMatrixSubmoduleData D.L J E A ⊤),

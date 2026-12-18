@@ -186,9 +186,9 @@ theorem evalIdentityIdentity_16 (X : PointHyperplaneModel a) : X.evalIdentity_3.
   obtain ⟨γ, hγ⟩ := evalIdentityEqSetoid (K := K) (p := p)
   rw [matrixIdentity_178, matrixIdentity_178, show X.evalIdentity_3.pointFiltration = fun s => X.pointFiltration (γ • s) from funext (hγ X), matrixIdentity_216]
 
-theorem finrankBoundIdentity_9 (X : PointHyperplaneModel a) (ι) : (X.finrankBound ι).S = X.S := by
+theorem finrankBoundIdentity_9 (X : PointHyperplaneModel a) (ι) : (X.reindex ι).S = X.S := by
   obtain ⟨g, hg⟩ := finrankBoundEqSetoid (a := a) ι
-  rw [matrixIdentity_178, matrixIdentity_178, show (X.finrankBound ι).pointFiltration = fun s => a.smul g (X.pointFiltration s) from funext (hg X)]
+  rw [matrixIdentity_178, matrixIdentity_178, show (X.reindex ι).pointFiltration = fun s => a.smul g (X.pointFiltration s) from funext (hg X)]
   exact appOnePoint _ _ _
 
 theorem matrixIdentitySetoidLe {d : ZModSubAppLeComapData a b} {X' : PointHyperplaneModel b} (h : d.NullCondition X X') : X.S ≤ X'.S := by
@@ -336,7 +336,7 @@ theorem IsStarExtremal.evalIdentity_3 (h : X.IsStarExtremal) : X.evalIdentity_3.
   rw [setoidIff_3, evalIdentityIdentity_16 hM, hγ, X.setoidIdentity_4 (γ • OnePoint.infty) OnePoint.infty]
   exact h
 
-theorem IsStarExtremal.finrankBound (h : X.IsStarExtremal) (ι) : (X.finrankBound ι).IsStarExtremal := by
+theorem IsStarExtremal.reindex (h : X.IsStarExtremal) (ι) : (X.reindex ι).IsStarExtremal := by
   obtain ⟨g, hg⟩ := finrankBoundEqSetoid (a := a) ι
   rw [setoidIff_3, finrankBoundIdentity_9 hM, hg, Action.smul, coneIdentity_4 (a.hom g) (a.rank_hom_app g Unit)]
   exact h

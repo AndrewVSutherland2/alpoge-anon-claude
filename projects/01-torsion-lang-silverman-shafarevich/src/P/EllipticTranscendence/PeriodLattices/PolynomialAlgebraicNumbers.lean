@@ -274,9 +274,9 @@ theorem polynomialNotMemP {n k : ℕ} (p : Ideal (MvPolynomialAlgebraicNumbersCa
     obtain ⟨r, -, rfl⟩ := Multiset.mem_map.1 hq
     exact hv' r (by simpa using hqQ)
 
-def polynomialAlgebraicNumbers_2 (finsuppStrictBound : Polynomial JInvariantUnlikelyIntersections.AlgebraicNumbersImpl) (EvalEvalCondition : Polynomial (Polynomial JInvariantUnlikelyIntersections.AlgebraicNumbersImpl)) :
+def polynomialAlgebraicNumbers_2 (argumentInProof_399 : Polynomial JInvariantUnlikelyIntersections.AlgebraicNumbersImpl) (EvalEvalCondition : Polynomial (Polynomial JInvariantUnlikelyIntersections.AlgebraicNumbersImpl)) :
     Polynomial (Polynomial JInvariantUnlikelyIntersections.AlgebraicNumbersImpl) :=
-  Polynomial.C finsuppStrictBound - Polynomial.X * EvalEvalCondition
+  Polynomial.C argumentInProof_399 - Polynomial.X * EvalEvalCondition
 
 theorem affineHeightBound_17 (evalEvalInProof_14 : TorsionValuationSubringCondition) (logHeightInProof_10 : IdealMvPolynomialCondition) (h5 : PolynomialIsAlgebraicCondition) {n k : ℕ} (p : Ideal (MvPolynomialAlgebraicNumbersCarrier n k)) (hp : IsPrimeRingKrullDimCondition p)
     (v : Fin n ⊕ Fin k) (hvImpl : v ∈ setoidSmul p) (w : Fin n ⊕ Fin k) :
@@ -290,9 +290,9 @@ theorem affineHeightBound_17 (evalEvalInProof_14 : TorsionValuationSubringCondit
       simpa using this
     rw [h0]
     simp
-  · obtain ⟨finsuppStrictBound, EvalEvalCondition, hw0, hG⟩ := evalEvalInProof_14 n k p hp v hvImpl (MvPolynomial.X w) hw
+  · obtain ⟨argumentInProof_399, EvalEvalCondition, hw0, hG⟩ := evalEvalInProof_14 n k p hp v hvImpl (MvPolynomial.X w) hw
     let H : Polynomial (Polynomial ℂ) :=
-      (polynomialAlgebraicNumbers_2 finsuppStrictBound EvalEvalCondition).map (Polynomial.mapRingHom (algebraMap JInvariantUnlikelyIntersections.AlgebraicNumbersImpl ℂ))
+      (polynomialAlgebraicNumbers_2 argumentInProof_399 EvalEvalCondition).map (Polynomial.mapRingHom (algebraMap JInvariantUnlikelyIntersections.AlgebraicNumbersImpl ℂ))
     let δ := H.support.sup fun i => (H.coeff i).natDegree
     have halg : ∀ i j : ℕ, IsAlgebraic ℚ ((H.coeff i).coeff j) := by
       intro i j
@@ -305,12 +305,12 @@ theorem affineHeightBound_17 (evalEvalInProof_14 : TorsionValuationSubringCondit
       · rw [Polynomial.notMem_support_iff.mp hi]
         simp
     obtain ⟨C, hC⟩ := h5 H δ halg hdegImpl
-    have hF := polynomialNotMemP p hp.1 v hvImpl finsuppStrictBound hw0
+    have hF := polynomialNotMemP p hp.1 v hvImpl argumentInProof_399 hw0
     refine ⟨δ, C, {P | P ∈ mvPolynomialAeval_5 p ∧ MvPolynomial.aeval P
-      (Polynomial.aeval (MvPolynomial.X v : MvPolynomialAlgebraicNumbersCarrier n k) finsuppStrictBound) = 0}, (logHeightInProof_10 n k p hp _ hF).1, ?_⟩
+      (Polynomial.aeval (MvPolynomial.X v : MvPolynomialAlgebraicNumbersCarrier n k) argumentInProof_399) = 0}, (logHeightInProof_10 n k p hp _ hF).1, ?_⟩
     intro P hP hpreimageSub
     have hPG := pMembership_32 p P hP
-    have hwv : Polynomial.aeval (P v) finsuppStrictBound ≠ 0 := by
+    have hwv : Polynomial.aeval (P v) argumentInProof_399 ≠ 0 := by
       intro h0
       apply hpreimageSub
       refine ⟨hPG, ?_⟩
@@ -344,8 +344,8 @@ theorem sumNonnegAddNonneg (evalEvalInProof_14 : TorsionValuationSubringConditio
     Finset.sum_nonneg fun w _ => add_nonneg (Nat.cast_nonneg _) (abs_nonneg _)
   refine ⟨∑ w, ((δ w : ℝ) + |C w|) + 1, ⋃ w, E w, by linarith, Set.finite_iUnion hE, ?_⟩
   intro P hP hpreimageSub w
-  have hMvPolynomialEqZero_2 : P ∉ E w := fun h => hpreimageSub (Set.mem_iUnion.mpr ⟨w, h⟩)
-  have h1 := hb w P hP hMvPolynomialEqZero_2
+  have argumentInProof_415 : P ∉ E w := fun h => hpreimageSub (Set.mem_iUnion.mpr ⟨w, h⟩)
+  have h1 := hb w P hP argumentInProof_415
   have h0 : 0 ≤ IsogenyEstimates.absoluteLogHeight (P v) := UnlikelyIntersections.HeightInequalities.ISupNonnegNonemptySubtypeTheory.affineHeightNonneg _ (isAlgebraicInProof_126 p P hP v)
   have hle : (δ w : ℝ) + |C w| ≤ ∑ w, ((δ w : ℝ) + |C w|) :=
     Finset.single_le_sum (f := fun w => (δ w : ℝ) + |C w|)
@@ -866,26 +866,26 @@ theorem irreducibleDistinct {n k : ℕ} (p : Ideal (MvPolynomialAlgebraicNumbers
   have eqnsInProof_3 : (MvPolynomial.X b : MvPolynomialAlgebraicNumbersCarrier n k) ∉ p := by
     have hb' : ∀ c : JInvariantUnlikelyIntersections.AlgebraicNumbersImpl, (MvPolynomial.X b - MvPolynomial.C c : MvPolynomialAlgebraicNumbersCarrier n k) ∉ p := hb
     simpa using hb' 0
-  obtain ⟨finsuppStrictBound, EvalEvalCondition, hw0, hG⟩ := UnlikelyIntersections.HeightInequalities.KrullDimLEOneIffOfNoZeroDivisorsTheory.polynomialEval_12 n k p hp a ha (MvPolynomial.X b) eqnsInProof_3
-  have logHeightLeFinrank : polynomialAlgebraicNumbers a b (polynomialAlgebraicNumbers_2 finsuppStrictBound EvalEvalCondition) = Polynomial.aeval (MvPolynomial.X a : MvPolynomialAlgebraicNumbersCarrier n k) finsuppStrictBound -
+  obtain ⟨argumentInProof_399, EvalEvalCondition, hw0, hG⟩ := UnlikelyIntersections.HeightInequalities.KrullDimLEOneIffOfNoZeroDivisorsTheory.polynomialEval_12 n k p hp a ha (MvPolynomial.X b) eqnsInProof_3
+  have logHeightLeFinrank : polynomialAlgebraicNumbers a b (polynomialAlgebraicNumbers_2 argumentInProof_399 EvalEvalCondition) = Polynomial.aeval (MvPolynomial.X a : MvPolynomialAlgebraicNumbersCarrier n k) argumentInProof_399 -
       MvPolynomial.X b * evalEval (MvPolynomial.X a) (MvPolynomial.X b)
         (EvalEvalCondition.map (Polynomial.mapRingHom (algebraMap JInvariantUnlikelyIntersections.AlgebraicNumbersImpl (MvPolynomialAlgebraicNumbersCarrier n k)))) := by
     rw [UnlikelyIntersections.HeightInequalities.KrullDimLEOneIffOfNoZeroDivisorsTheory.polynomialEqEval_15]
     simp [polynomialAlgebraicNumbers, polynomialAlgebraicNumbers_2, Polynomial.aeval_def]
-  have hrel : polynomialAlgebraicNumbers_2 finsuppStrictBound EvalEvalCondition ∈ Ideal.comap (polynomialAlgebraicNumbers a b) p := by
+  have hrel : polynomialAlgebraicNumbers_2 argumentInProof_399 EvalEvalCondition ∈ Ideal.comap (polynomialAlgebraicNumbers a b) p := by
     rw [Ideal.mem_comap, logHeightLeFinrank]
     exact hG
-  have hNeInProof : polynomialAlgebraicNumbers_2 finsuppStrictBound EvalEvalCondition ≠ 0 := by
+  have hNeInProof : polynomialAlgebraicNumbers_2 argumentInProof_399 EvalEvalCondition ≠ 0 := by
     intro h0
     have h1 := congrArg (fun q => q.coeff 0) h0
     simp only [polynomialAlgebraicNumbers_2, Polynomial.coeff_sub, Polynomial.coeff_C_zero,
       Polynomial.coeff_X_mul_zero, sub_zero, Polynomial.coeff_zero] at h1
     exact hw0 h1
   obtain ⟨u, hu⟩ := UniqueFactorizationMonoid.factors_prod hNeInProof
-  have hprodImpl : (UniqueFactorizationMonoid.factors (polynomialAlgebraicNumbers_2 finsuppStrictBound EvalEvalCondition)).prod ∈
+  have hprodImpl : (UniqueFactorizationMonoid.factors (polynomialAlgebraicNumbers_2 argumentInProof_399 EvalEvalCondition)).prod ∈
       Ideal.comap (polynomialAlgebraicNumbers a b) p := by
-    have e : (UniqueFactorizationMonoid.factors (polynomialAlgebraicNumbers_2 finsuppStrictBound EvalEvalCondition)).prod =
-        polynomialAlgebraicNumbers_2 finsuppStrictBound EvalEvalCondition * ↑u⁻¹ := (Units.eq_mul_inv_iff_mul_eq u).mpr hu
+    have e : (UniqueFactorizationMonoid.factors (polynomialAlgebraicNumbers_2 argumentInProof_399 EvalEvalCondition)).prod =
+        polynomialAlgebraicNumbers_2 argumentInProof_399 EvalEvalCondition * ↑u⁻¹ := (Units.eq_mul_inv_iff_mul_eq u).mpr hu
     rw [e]
     exact Ideal.mul_mem_right _ _ hrel
   obtain ⟨q, hq, evalRenameInProof⟩ := (hI.multiset_prod_mem_iff_exists_mem _).1 hprodImpl
@@ -982,7 +982,7 @@ theorem oneLeN {N : ℕ} {x y : ℂ} (h : JInvariantUnlikelyIntersections.Discri
 theorem logLePow_123 (N : ℕ) (hN : 1 ≤ N) (h0 : ℝ) (listHeightLog : 0 ≤ h0) :
     h0 + Real.log (N : ℝ) + 1 ≤ (h0 + 2) * (N : ℝ) ^ 40 := by
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
-  have differentiableOnEqExp : Real.log (N : ℝ) ≤ N := by
+  have argumentInProof_397 : Real.log (N : ℝ) ≤ N := by
     have := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < N)
     linarith
   have hNN : (N : ℝ) ≤ (N : ℝ) ^ 40 := le_self_pow₀ hN1 (by norm_num)

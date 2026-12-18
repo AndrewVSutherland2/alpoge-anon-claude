@@ -14,8 +14,8 @@ open W (IsStarProjectionCondition TrdegOverCondition_2)
 variable {D : Dt}
 
 theorem detIdentity_2 (s : IsStarProjectionCondition D) : ∃ (K : Type) (_ : Field K) (_ : NumberField K) (_ : IsTotallyReal K) (ρ : K →+* FlipCondition D.n ℚ),
-    Set.range ρ = TrdegOverCondition_2 D ∧ finrank ℚ K ≤ D.n ∧ (discr K).natAbs ≤ (isKillingDistinct D.L ℤ).det.natAbs ^ finrank ℚ K ∧ (isKillingDistinct D.L ℤ).det ≠ 0 ∧
-      ∀ b, IsIntegral ℤ b → ∃ A : FlipCondition D.n ℤ, A.map (Int.cast : ℤ → ℚ) = ρ ((isKillingDistinct D.L ℤ).det • b) := by
+    Set.range ρ = TrdegOverCondition_2 D ∧ finrank ℚ K ≤ D.n ∧ (discr K).natAbs ≤ (killingMatrix D.L ℤ).det.natAbs ^ finrank ℚ K ∧ (killingMatrix D.L ℤ).det ≠ 0 ∧
+      ∀ b, IsIntegral ℤ b → ∃ A : FlipCondition D.n ℤ, A.map (Int.cast : ℤ → ℚ) = ρ ((killingMatrix D.L ℤ).det • b) := by
   have : Nonempty (Fin D.n) := (Function.ne_iff.1 s.1).nonempty
   have f : IsField (prodGt D.L ℚ) := ⟨exists_pair_ne _, fun x y => Subtype.ext (mulIdentity_40 D.mem x.2 y.2), fun {a} h =>
     let ⟨b, m, e⟩ := detEqMatrix_2 s a.2 fun z => h (Subtype.ext z)
@@ -29,10 +29,10 @@ theorem detIdentity_2 (s : IsStarProjectionCondition D) : ∃ (K : Type) (_ : Fi
   have m : ∀ x, ρ x ∈ prodGt D.L ℚ := fun x => (h _).2 ⟨x, rfl⟩
   let z : FlipCondition D.n ℤ →+* FlipCondition D.n ℚ := (Int.castRingHom ℚ).mapMatrix
   have existsEqNegOfNatSmul : ∀ A, IsIntegral ℤ (z A) := fun A => (Matrix.isIntegral A).map z.toIntAlgHom
-  have mulLeCast : z (isKillingDistinct D.L ℤ) = isKillingDistinct D.L ℚ := Matrix.ext fun _ _ => rfl
-  have d0 : (isKillingDistinct D.L ℤ).det ≠ 0 := fun q => detNeZero (R := ℚ) D.mem (by rw [← mulLeCast, ← RingHom.map_det, q, map_zero])
-  have k : ∀ ξ : K, (∀ t, IsIntegral ℤ t → ∃ z : ℤ, Algebra.trace ℚ K (ξ * t) = z) → ∃ A, z A = ρ ((isKillingDistinct D.L ℤ).det • ξ) := fun ξ a => by
-    have : ∀ i j, ∃ u : ℤ, (isKillingDistinct D.L ℚ * ρ ξ) i j = u := fun i j => by
+  have mulLeCast : z (killingMatrix D.L ℤ) = killingMatrix D.L ℚ := Matrix.ext fun _ _ => rfl
+  have d0 : (killingMatrix D.L ℤ).det ≠ 0 := fun q => detNeZero (R := ℚ) D.mem (by rw [← mulLeCast, ← RingHom.map_det, q, map_zero])
+  have k : ∀ ξ : K, (∀ t, IsIntegral ℤ t → ∃ z : ℤ, Algebra.trace ℚ K (ξ * t) = z) → ∃ A, z A = ρ ((killingMatrix D.L ℤ).det • ξ) := fun ξ a => by
+    have : ∀ i j, ∃ u : ℤ, (killingMatrix D.L ℚ * ρ ξ) i j = u := fun i j => by
       have c : ∀ i, ad D.L ℚ (Pi.single i 1) = z (D.L.c i) := fun i => by simp [ad, Pi.single_apply, z]
       obtain ⟨t, t1, t2⟩ := isIntegralEqTrace ρ (existsEqNegOfNatSmul (D.L.c i * D.L.c j)) fun x => by
         rw [map_mul, ← c, ← c, ← mul_assoc, mvPolynomialIff_2.1 (m x), mul_assoc, mvPolynomialIff_2.1 (m x), mul_assoc]
@@ -40,8 +40,8 @@ theorem detIdentity_2 (s : IsStarProjectionCondition D) : ∃ (K : Type) (_ : Fi
       rw [map_mul, ← c, ← c, ← mul_assoc, mvPolynomialIff_2.1 (m ξ), mul_assoc, ← polynomialEqCastHom (m ξ), ← traceIdentity, mulVec_mulVec]
       simp
     choose u hu using this
-    refine ⟨(isKillingDistinct D.L ℤ).adjugate * of u, ?_⟩
-    rw [map_mul, show z (of u) = z (isKillingDistinct D.L ℤ) * ρ ξ from Matrix.ext fun i j => (hu i j).symm, ← mul_assoc, ← map_mul, adjugate_mul,
+    refine ⟨(killingMatrix D.L ℤ).adjugate * of u, ?_⟩
+    rw [map_mul, show z (of u) = z (killingMatrix D.L ℤ) * ρ ξ from Matrix.ext fun i j => (hu i j).symm, ← mul_assoc, ← map_mul, adjugate_mul,
       map_zsmul, map_one, map_zsmul, smul_mul_assoc, one_mul]
   have natDegreeBound := Int.natAbs_le_of_dvd_ne_zero (discrDvdFinrank _ fun ξ a => (k ξ a).elim fun A q =>
     (isIntegral_algHom_iff ρ.toIntAlgHom ρ.injective).1 (q ▸ existsEqNegOfNatSmul A :)) (pow_ne_zero _ d0)

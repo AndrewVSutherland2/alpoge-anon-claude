@@ -1,5 +1,5 @@
 import P.DiophantineApplications.PlaneOcticHeights.ExpInjWithZero
-import P.DiophantineApplications.PlaneOcticHeights.ArithmeticCondition
+import P.DiophantineApplications.PlaneOcticHeights.NondegeneratePowerSumHeightBound
 
 noncomputable section
 
@@ -354,7 +354,7 @@ lemma irreducibleInProof_20 (regularCondition_11 : PlaneOcticParametrization) (s
   · have := hu.map (MvPolynomial.eval (0 : Fin 3 → K))
     rw [mvPolynomialEqAdd_3] at this
     simp [planeOctic, octicQuartic] at this
-  · have rEqZero : f ≠ 0 := by
+  · have argumentInProof_438 : f ≠ 0 := by
       rintro rfl
       rw [zero_mul] at hfg
       exact hNeInProof hfg
@@ -363,7 +363,7 @@ lemma irreducibleInProof_20 (regularCondition_11 : PlaneOcticParametrization) (s
       rw [mul_zero] at hfg
       exact hNeInProof hfg
     have coeffInProof_52 : f.totalDegree + g.totalDegree ≤ 8 := by
-      rw [← MvPolynomial.totalDegree_mul_of_isDomain rEqZero hg0, ← hfg]
+      rw [← MvPolynomial.totalDegree_mul_of_isDomain argumentInProof_438 hg0, ← hfg]
       exact isHomogeneousInProof_65.totalDegree_le
     have isUnitIdentity : ∀ h : MvPolynomial (Fin 3) K, h ≠ 0 → h.totalDegree = 0 → IsUnit h := by
       intro h h0 hd
@@ -375,7 +375,7 @@ lemma irreducibleInProof_20 (regularCondition_11 : PlaneOcticParametrization) (s
     · have := eight_le_totalDegree_of_vanishing regularCondition_11 hfg h
       exact Or.inr (isUnitIdentity g hg0 (by omega))
     · have := eight_le_totalDegree_of_vanishing regularCondition_11 (hfg.trans (mul_comm f g)) h
-      exact Or.inl (isUnitIdentity f rEqZero (by omega))
+      exact Or.inl (isUnitIdentity f argumentInProof_438 (by omega))
 
 lemma sumEqConjIdentity [CharZero K] : Function.Injective fun j : Fin 3 =>
     {u : Fin 4 → K | ∑ i, u i = 0 ∧ planeOctic (u ∘ pairSwap j) = 0} := by

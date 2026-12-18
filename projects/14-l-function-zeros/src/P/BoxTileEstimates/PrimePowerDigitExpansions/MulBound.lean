@@ -55,7 +55,7 @@ theorem mulBoundInProof_124 {T T' N β α κ n F X D hMulBound_35 hIntegralBound
       _ = 400 * T ^ 15 := by ring
       _ ≤ T ^ 2 * T ^ 15 := by gcongr
       _ = T ^ 17 := by ring
-  have differentiableOnEqExp : Real.log (100 * N * (T + 1) / ((T ^ 3)⁻¹) ^ 2) ≤ 17 * T := by
+  have argumentInProof_397 : Real.log (100 * N * (T + 1) / ((T ^ 3)⁻¹) ^ 2) ≤ 17 * T := by
     have hpos : 0 < 100 * N * (T + 1) / ((T ^ 3)⁻¹) ^ 2 := by positivity
     calc Real.log (100 * N * (T + 1) / ((T ^ 3)⁻¹) ^ 2) ≤ Real.log (T ^ 17) := Real.log_le_log hpos hPowEqBy_283
       _ = 17 * Real.log T := by rw [Real.log_pow]; norm_num

@@ -65,7 +65,7 @@ private theorem valueEqZero_1008 (hC : ConeIsCompactCondition) {N n : ℕ} (C : 
   obtain ⟨evalEqNatDegree, ⟨V₀, hframe⟩, hspanImpl, hparImpl, -⟩ := (hC N n C).2.2 z hz
   obtain ⟨L, hL, basisInProof_18⟩ := EvalContinuousLinearMapHasStrictTheory.evalGt_7 P z
   obtain ⟨χ, hχ, matrixInProof_954, logHeightLeFinrank⟩ := hparImpl V₀ hframe
-  have hValueEqZero_20 : χ 0 = z := by simpa [spaceInProof] using congrFun matrixInProof_954 0
+  have argumentInProof_422 : χ 0 = z := by simpa [spaceInProof] using congrFun matrixInProof_954 0
   have hkerImpl : ∀ a, L ((Fin.cons z V₀ : Fin (n + 1) → Space N) a) = 0 := by
     intro a
     refine Fin.cases ?_ (fun j => ?_) a
@@ -83,7 +83,7 @@ private theorem valueEqZero_1008 (hC : ConeIsCompactCondition) {N n : ℕ} (C : 
       have h2 : HasDerivAt (fun s : ℂ => χ (s • tendstoGtAtTop_3 j)) (fderiv ℂ χ 0 (tendstoGtAtTop_3 j)) 0 :=
         hχ.differentiableAt.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℂ) h1 (by simp)
       have hd : HasDerivAt (fun s : ℂ => eval (χ (s    • tendstoGtAtTop_3 j)) P) (L (fderiv ℂ χ 0 (tendstoGtAtTop_3 j))) 0 :=
-        hL.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℂ)   h2 (by simp [hValueEqZero_20])
+        hL.hasFDerivAt.comp_hasDerivAt_of_eq (0 : ℂ)   h2 (by simp [argumentInProof_422])
       have ht : Tendsto (fun s : ℂ => s • (tendstoGtAtTop_3 j : Space n)) (𝓝 0) (𝓝 0) := by
         have hc : Continuous fun s : ℂ => s • (tendstoGtAtTop_3 j : Space n) := continuous_id.smul continuous_const
         simpa using hc.tendsto 0

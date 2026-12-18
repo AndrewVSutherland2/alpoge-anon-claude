@@ -71,7 +71,7 @@ theorem relBound_29 (encodeInProof_9 : Scheme.NumberFieldSmoothCurveCondition_5)
   obtain ⟨cc, algebraMapIdentity_3, linkInProof_4⟩ := linkInProof_4
   obtain ⟨subringInProof_20, fromRowsEqMul, finiteIndexInProof_19⟩ : ∃ c : ℕ × ℕ × ℕ × AbsInvData → ℕ, lamInProof c ∧ ∀ p,
       c p = ⌈(2 * p.1 - 2 + 3 * ((2 * 2 - 1) * (p.1 - 1) : ℕ) : ℝ) / p.2.2.2.val⌉₊ :=
-    ⟨_, (lamInProof.lamGt_10 (by fun_prop) (by fun_prop)).primeLogbPrime, fun _ => rfl⟩
+    ⟨_, (lamInProof.lamGt_10 (by fun_prop) (by fun_prop)).natCeil, fun _ => rfl⟩
   obtain ⟨c1, t1, e1⟩ : ∃ c : ℕ × ℕ × ℕ × AbsInvData → AbsInvData, lamInProof c ∧ ∀ p,
       c p = inlEqOne (p.2.2.2.val / (4 * (|caImpl (p.1, p.2.1)| + 1))) :=
     ⟨_, lamInProof.lamGt_6 (by fun_prop) (by fun_prop) fun p => by linarith [abs_nonneg (caImpl (p.1, p.2.1))], fun _ => rfl⟩

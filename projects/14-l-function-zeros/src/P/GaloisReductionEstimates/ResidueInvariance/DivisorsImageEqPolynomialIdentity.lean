@@ -18,8 +18,8 @@ variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : 
   {S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p}
 
 theorem divisorsImageEqPolynomialIdentity (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) :
-    ∃ B : FamElimInrDepNilData, B.Is (fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o, D.Y o)) ∧
-      L2Filtration.IsOpposite (S.polynomialIdentity (B.top w.W)) (S.polynomialIdentity (B.existsCharZeroIsAlgClosed w.W)) ∧
+    ∃ B : RenamedBlock, B.Is (fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o, D.Y o)) ∧
+      L2Filtration.IsOpposite (S.polynomialIdentity (B.top w.W)) (S.polynomialIdentity (B.smulNegCoordinateFiltration w.W)) ∧
       ∀ v, D.repEqZero D.Y ⊞₂ D.repEqZero (fun o => (D.submoduleZMod_4 v o, D.divisorsImage.T₀ o)) = S.polynomialIdentity (B.top w.W) := by
   classical
   have hNormLeT := D.divisorsImage.valuationIdentity_2
@@ -46,7 +46,7 @@ theorem divisorsImageEqPolynomialIdentity (D : NeZeroAlgebraicNumbersCurData w s
     have sigmaInProof_5 : IsUniformLocal (pairVariables D.Y fun o => (D.submoduleZMod_4 v o, D.divisorsImage.T₀ o)) := indepIff.2 ⟨hYLePow, hOneIdentity_15, hFilterIdentity.symm⟩
     rw [← (ArtinLSeries.LamDenseIsDenseLamData.matrixIdentity_247 S sigmaInProof_5).1]
     show S.polynomialIdentity (entropyFiltration w.toSubmoduleMaskElimMaskData.W _) = S.polynomialIdentity (B.top w.W)
-    rw [FamElimInrDepNilData.Is.top hB]
+    rw [RenamedBlock.Is.top hB]
     congr 1
     apply leAntisymmSetoidBoundEq
     · intro o o' h

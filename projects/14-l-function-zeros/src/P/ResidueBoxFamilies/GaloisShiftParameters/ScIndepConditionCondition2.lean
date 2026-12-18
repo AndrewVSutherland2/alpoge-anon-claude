@@ -64,14 +64,14 @@ theorem logLePow_88 {x b c : ℝ} (hb : 0 ≤ b) (hc : 0 ≤ c) (hx1 : 1 ≤ x) 
     (hx3 : 16 * (b + 2) ^ 2 ≤ x) : (x + 2 + c) * (b + 2) * Real.log x ≤ x ^ 2 := by
   have hx0 : 0 < x := by linarith
   have hl := logLeSqrt_11 hx0
-  have hAlgebraMapNeZero : 0 ≤ Real.log x := Real.log_nonneg hx1
+  have argumentInProof_405 : 0 ≤ Real.log x := Real.log_nonneg hx1
   have hs : 4 * (b + 2) ≤ Real.sqrt x := by
     have h1 : (4 * (b + 2)) ^ 2 ≤ x := by nlinarith
     have h2 := Real.sqrt_le_sqrt h1
     rwa [Real.sqrt_sq (by positivity)] at h2
   have hsq : Real.sqrt x * Real.sqrt x = x := Real.mul_self_sqrt hx0.le
   calc (x + 2 + c) * (b + 2) * Real.log x ≤ (2 * x) * (b + 2) * (2 * Real.sqrt x) := by
-        apply mul_le_mul (mul_le_mul_of_nonneg_right (by linarith) (by linarith)) hl hAlgebraMapNeZero (by positivity)
+        apply mul_le_mul (mul_le_mul_of_nonneg_right (by linarith) (by linarith)) hl argumentInProof_405 (by positivity)
     _ = x * (4 * (b + 2)) * Real.sqrt x := by ring
     _ ≤ x * Real.sqrt x * Real.sqrt x := by
         apply mul_le_mul_of_nonneg_right _ (Real.sqrt_nonneg _)

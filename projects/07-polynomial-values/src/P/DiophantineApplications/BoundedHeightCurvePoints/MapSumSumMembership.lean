@@ -26,10 +26,10 @@ private lemma coeffMulFinsetSumCoeff {G H : ℚ[X][X]} {r s : ℕ} (hG : CoeffCo
     CoeffCondition_12 (G * H) (r + s) := by
   intro i j h
   rw [coeff_mul, finsetSum_coeff]
-  refine Finset.sum_eq_zero fun kl existsDenCast => ?_
+  refine Finset.sum_eq_zero fun kl argumentInProof_398 => ?_
   rw [coeff_mul]
   refine Finset.sum_eq_zero fun aevalEqZero hmn => ?_
-  rw [Finset.HasAntidiagonal.mem_antidiagonal] at existsDenCast hmn
+  rw [Finset.HasAntidiagonal.mem_antidiagonal] at argumentInProof_398 hmn
   by_cases h1 : r < kl.1 + aevalEqZero.1
   · rw [hG _ _ h1, zero_mul]
   · rw [hH kl.2 aevalEqZero.2 (by omega), mul_zero]

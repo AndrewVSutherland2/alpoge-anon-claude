@@ -59,7 +59,7 @@ def fiber (p : K × K) : M.Sub Unit := ⨆ e, (𝔟.b e).map (monomialRow p e)
 def rank : ℝ := ⨆ e, (FiniteMassSubmoduleSystem.rank (𝔟.b (e + 1)) - FiniteMassSubmoduleSystem.rank (𝔟.b e))
 def HasFiniteDegree : Prop := BddAbove (Set.range fun e : ℕ => e * 𝔟.rank - FiniteMassSubmoduleSystem.rank (𝔟.b e))
 def degree : ℝ := ⨆ e : ℕ, (e * 𝔟.rank - FiniteMassSubmoduleSystem.rank (𝔟.b e))
-def supportMemIdeal (g : Matrix (Fin 2) (Fin 2) K) (q : ℕ) : M.Sub (Fin q) :=
+def truncComap (g : Matrix (Fin 2) (Fin 2) K) (q : ℕ) : M.Sub (Fin q) :=
   ⨆ e, ((𝔟.b e).comap (symPowMatrix g e)).map (trunc K q e)
 
 end SaturatedFamily

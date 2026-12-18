@@ -30,7 +30,7 @@ section Lattice
 variable {L L' : Type*} [Lattice L] [RealValuedLattice L] [Lattice L'] [RealValuedLattice L'] {P : L → L' → Prop}
 
 theorem existsDenseOneDivPosOfNat (iso : ∀ {a a' b b'}, P a a' → P b b' → rankDistance a' b' = rankDistance a b)
-    (dense : ∀ a, a ∈ isAlgClosedIsLocalRing {b | ∃ b', P b b'}) (a : L) :
+    (dense : ∀ a, a ∈ rankClosure {b | ∃ b', P b b'}) (a : L) :
     ∃ c : L', ∀ x x', P x x' → rankDistance c x' ≤ rankDistance a x := by
   choose b hb hd using fun n : ℕ => dense a (1 / ((n : ℝ) + 1)) (by positivity)
   choose b' hP using hb
@@ -49,7 +49,7 @@ theorem existsDenseOneDivPosOfNat (iso : ∀ {a a' b b'}, P a a' → P b b' → 
 
 theorem existsLatticeHom (val_eq : ∀ {a a'}, P a a' → val a' = val a)
     (sup : ∀ {a a' b b'}, P a a' → P b b' → P (a ⊔ b) (a' ⊔ b'))
-    (dense : ∀ a, a ∈ isAlgClosedIsLocalRing {b | ∃ b', P b b'}) :
+    (dense : ∀ a, a ∈ rankClosure {b | ∃ b', P b b'}) :
     ∃ f : LatticeHom L L', (∀ a a', P a a' → f a = a') ∧ ∀ a, val (f a) = val a := by
   let _ := ofDualNegAdd L
   let _ := ofDualNegAdd L'
@@ -84,7 +84,7 @@ theorem appIdentity_31 {P : ∀ (ι : Type) [Fintype ι], N.Sub ι → N'.Sub ι
     (sup : ∀ {ι} [Fintype ι] {A A' B B'}, P ι A A' → P ι B B' → P ι (A ⊔ B) (A' ⊔ B'))
     (map : ∀ {ι κ} [Fintype ι] [Fintype κ] (t : Matrix κ ι R) {A A'},
       P ι A A' → P κ (A.map t) (A'.map t))
-    (dense : ∀ ι [Fintype ι] (A : N.Sub ι), A ∈ isAlgClosedIsLocalRing {B | ∃ B', P ι B B'}) :
+    (dense : ∀ ι [Fintype ι] (A : N.Sub ι), A ∈ rankClosure {B | ∃ B', P ι B B'}) :
     ∃ χ : N.toSubmoduleSystem.Hom N'.toSubmoduleSystem, SubAppCondition χ ∧ ∀ ι [Fintype ι] A A', P ι A A' → χ.app ι A = A' := by
   have key : ∀ (ι : Type) [Fintype ι], ∃ f : BoundedLatticeHom (N.Sub ι) (N'.Sub ι),
       (∀ A A', P ι A A' → f A = A') ∧ ∀ A, val (f A) = val A := fun ι _ =>

@@ -88,7 +88,7 @@ theorem exists_bounded_root_decomposition : ∃ N, ∀ (Λ : LtImpl l) (R : Type
   have γ := γ'.map A.subtype
   choose f hf using b.ex γ.toTwoFamGenSymData a
   obtain ⟨submoduleMatrix, h1⟩ := subringEqSubmodule_2 c
-  obtain ⟨g0Impl, finsuppStrictBound, p, q, r⟩ := hM ({i | H.wt i ∈ Λ}, f) ⟨submoduleMatrix, fun R _ A γ => let ⟨g, w, p, q, r⟩ := h1 R A γ
+  obtain ⟨g0Impl, argumentInProof_399, p, q, r⟩ := hM ({i | H.wt i ∈ Λ}, f) ⟨submoduleMatrix, fun R _ A γ => let ⟨g, w, p, q, r⟩ := h1 R A γ
     ⟨g, w, p, fun j => by rw [q, ← d]; exact (hf j).1, r⟩⟩ R A γ'
   obtain ⟨t, t1, rfl⟩ := γ.adjoinRootMaximalIdeal γ'.two a r.G (fun s t z => b s t (by rwa [← (hf t).1, q])) p
   exact (r.mul matrixEqZero_15 (.tor t1)).mono (hN _) fun _ _ => id

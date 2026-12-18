@@ -50,7 +50,7 @@ theorem weierstrassPIdentity {G : ℕ} (𝔭 : SiegelModularVarieties.Lie G) : �
 theorem perfectFieldResidueField (D : Dt) (f : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] ℚ) (h : ∀ x y, f (ad D.L ℚ x *ᵥ y) = 0) (x) : f x = 0 := by
   have u := (isUnit_iff_isUnit_det _).2 (detNeZero (R := ℚ) D.mem).isUnit
   obtain ⟨z, e⟩ := mulVec_surjective_iff_isUnit.2 u fun j => f (Pi.single j 1)
-  have k : ∀ x, f x = x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ z := fun x => by
+  have k : ∀ x, f x = x ⬝ᵥ killingMatrix D.L ℚ *ᵥ z := fun x => by
     rw [e, LinearMap.pi_apply_eq_sum_univ]
     exact Finset.sum_congr rfl fun j _ => congrArg (x j * f ·) (funext fun i => by simp [Pi.single_apply, eq_comm])
   rw [k, xEqZero_2 (L := D.L) (x := z) D.mem (Matrix.ext_iff_mulVec.2 fun x => mulVec_injective_iff_isUnit.2 u
@@ -95,7 +95,7 @@ theorem existsMvPolynomialIdeal_2 (m1 : OptimalSubvarieties.SubringSubalgebraCon
       subringInProof_25 s0 (subringInProof_25 s0 (subringInProof_25 h e)), subringInProof_25 s0 (subringInProof_25 h e), subringInProof_25 h e, li, smImpl]
     congr 1 <;> first | module | simp)
   choose ψ hψ using fun z => ex 0 (ϱ z) ((s1 _).2 ⟨z, rfl⟩)
-  have mvPolynomialInProof := perfectFieldResidueField D ⟨⟨fun z => ψ z ⬝ᵥ isKillingDistinct L ℚ *ᵥ w, fun z z' => by
+  have mvPolynomialInProof := perfectFieldResidueField D ⟨⟨fun z => ψ z ⬝ᵥ killingMatrix L ℚ *ᵥ w, fun z z' => by
       rw [← add_dotProduct, ijImpl (show ρ (ψ (z + z')) = ρ (ψ z + ψ z') by simpa [hψ] using (li 1 0 0 (ϱ z) (ϱ z') 0 0 0 0).symm)]⟩, fun t z => by
       simp only [ijImpl (show ρ (ψ (t • z)) = ρ (t • ψ z) by simp [hψ, smImpl]), smul_dotProduct, RingHom.id_apply]⟩ fun z z' => by
     have h := fun z => (s1 _).2 ⟨z, rfl⟩

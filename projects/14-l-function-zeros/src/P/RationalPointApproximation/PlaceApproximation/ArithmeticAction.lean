@@ -140,7 +140,7 @@ theorem distUnfold_2 (y y' : h.W.M.F) (hy : y.firstMoment = 0) (hy' : y'.firstMo
     _ ≤ dist y y' * s.lengthInProof :=
       mul_le_mul hc hd dist_nonneg dist_nonneg
 
-theorem valueNeZero_57 : s.existsMvPolynomialAeval 0 = 0 := by
+theorem pairing_zero : s.existsMvPolynomialAeval 0 = 0 := by
   have e : (inlInProof_7 h.toExt).φ (0 : h.W.M.F) = 0 :=
     FiniteMassSubmoduleSystem.coneEqZero _ (fun A => rank_renameEqCoeff_app (denseInProof_6 h.toExt) Unit A)
   have h0 : (h.surjectiveIffValuation p).b ((inlInProof_7 h.toExt).φ 0) s.mvPolynomialEqAeval = 0 := by
@@ -181,7 +181,7 @@ def toExtInProof_2 : LamDenseIsDenseLamData h (inlInProof_7 h.toExt) p where
   off := s.existsMvPolynomialAeval
   unfoldInlEq := s.unfoldInlEq
   distUnfold_2 := s.distUnfold_2
-  valueNeZero_57 := s.valueNeZero_57
+  valueNeZero_57 := s.pairing_zero
   placeCondition_4 := s.placeCondition_4
   unfoldMatrixIdentityEq := s.unfoldMatrixIdentityEq
   link := s.integralIdentityIdentity_2

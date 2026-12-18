@@ -10,7 +10,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 variable {A : ArithmeticGaussianGeometry} {σ : Type} [Fintype σ] [DecidableEq σ]
 
 structure BaseRedAlgebraMapOnFunData (Z : σ → submoduleInProof_16) (α γ : σ) (y : A.M.F) (ρ k : ℕ) (N : Fin k → ℤ) (H : ℕ) (π' : ℝ) where
-  g : Fin k → subgroupEquiv
+  g : Fin k → mixedRenamingGroup
   one : ∀ v, N v = 0 → g v = 1
   off : ∀ v, subalgebraMvPolynomial (submoduleInProof_21 (g v) Z) (submoduleInProof_42 Z α γ 1 (N v)) π'
   E : ArithmeticGaussianGeometry.SupportMonomialDataMatrixDegData A k

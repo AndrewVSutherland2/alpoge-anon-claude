@@ -41,9 +41,9 @@ theorem hWMinDiscOrd : NumberFieldHeightOneSpectrum_18 := by
   obtain ⟨⟨C, rfl⟩, -⟩ := hW'
   set m := minDiscOrd v W
   obtain ⟨π, hπ⟩ := v.valuation_exists_uniformizer F
-  have hValueNeZero : π ≠ 0 := by rintro rfl; simp only [map_zero] at hπ; exact exp_ne_zero hπ.symm
+  have argumentInProof_428 : π ≠ 0 := by rintro rfl; simp only [map_zero] at hπ; exact exp_ne_zero hπ.symm
   obtain ⟨ρ, hMaxSqrtEqMax⟩ : ∃ ρ : F, ρ = π ^ t := ⟨_, rfl⟩
-  have kInProof : ρ ≠ 0 := hMaxSqrtEqMax ▸ pow_ne_zero _ hValueNeZero
+  have kInProof : ρ ≠ 0 := hMaxSqrtEqMax ▸ pow_ne_zero _ argumentInProof_428
   have hρ : v.valuation F ρ = exp (-(t : ℤ)) := by
     rw [hMaxSqrtEqMax, map_pow, hπ, ← exp_nsmul]; congr 1; simp
   have relIndexInProof_2 : (6 : F) ≠ 0 := by norm_num
@@ -88,10 +88,10 @@ theorem hWMinDiscOrd : NumberFieldHeightOneSpectrum_18 := by
   have hint : v.valuation F (D • C₀ • C • W).Δ ≤ 1 := by
     rw [(D • C₀ • C • W).Δ_of_isShortNF]
     exact valuationLeOne_44 v hPowEqAlgebraMap hValuationEqOne_2
-  have hValueNeZero_15 : (C • W).Δ ≠ 0 := by
+  have argumentInProof_429 : (C • W).Δ ≠ 0 := by
     rw [variableChange_Δ]; exact mul_ne_zero (pow_ne_zero _ (Units.ne_zero _)) hΔ
   have hValuationEqWithZero : v.valuation F (C • W).Δ = exp (log (v.valuation F (C • W).Δ)) :=
-    (exp_log ((Valuation.ne_zero_iff _).2 hValueNeZero_15)).symm
+    (exp_log ((Valuation.ne_zero_iff _).2 argumentInProof_429)).symm
   have hPowEqAlgebraMap_3 : v.valuation F 6 = exp (log (v.valuation F 6)) :=
     (exp_log ((Valuation.ne_zero_iff _).2 relIndexInProof_2)).symm
   set L := log (v.valuation F (C • W).Δ)

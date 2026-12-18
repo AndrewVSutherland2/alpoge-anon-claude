@@ -23,7 +23,7 @@ end MatrixSubCondition_5
 open MatrixSubCondition_5 in
 theorem deg_graph_le_deg_comap : MatrixSubCondition_5 := by
   intro A ι κ _ _ _ _ t Λ hΛ
-  set X := RedDisjointEmptyLeftTheory.evalDistinctEqComap (intMatrixCast A.F t) Λ
+  set X := RedDisjointEmptyLeftTheory.restrictedGraph (intMatrixCast A.F t) Λ
   have hX : A.B.toGaussianGeometry.IsStepGenerated X :=
     SubmoduleSystem.GeneratedBy.inf (SubmoduleSystem.GeneratedBy.directSumSubmodules (SubmoduleSystem.GeneratedBy.top ι) hΛ) (SubmoduleSystem.GeneratedBy.comap _ (SubmoduleSystem.GeneratedBy.bot κ))
   have cut := A.dg.cut X hX

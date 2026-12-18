@@ -60,11 +60,11 @@ theorem finrankPos_3 : LiftCondition := by
   obtain ⟨c, O, l', hc, hO, hl', hout, hinImpl⟩ : ∃ (c : X.K) (O : ValuationSubring X.K) (l' : X.K),
       AlgOfSize (G^[3] s) X.τ c ∧ ValuationFilterCondition_3 (G^[3] s) X.τ O ∧ AlgOfSize (G^[3] s) X.τ l' ∧
       c * e l * l' ∉ O ∧ ∀ f ∈ isUnitGtElim e, (∀ a, X.IsRegularLogPluriform m (X.y a ^ j * f)) → c * f * l' ∈ O := by
-    by_cases differentiableOnEqExp : ∀ a, X.ValuationSubringAlgebraMapCondition_2 m (X.y a ^ j * e l)
+    by_cases argumentInProof_397 : ∀ a, X.ValuationSubringAlgebraMapCondition_2 m (X.y a ^ j * e l)
     · have hUnivGtGood : ∃ O, X.ValuationCondition O ∧ ¬ X.ValuationENNRealCondition O L m (e l) := by
         by_contra h
         push Not at h
-        exact hl ⟨differentiableOnEqExp, h⟩
+        exact hl ⟨argumentInProof_397, h⟩
       obtain ⟨O, hgood, hreg⟩ := hUnivGtGood
       rcases schemeInProof_21 s d L m X (e l) O hy hL0Impl (by omega) (by omega) (he.2 l) hgood with h | h
       · exact absurd h hreg
@@ -78,8 +78,8 @@ theorem finrankPos_3 : LiftCondition := by
       · intro f _ hf
         have := hinImpl f (by simpa [X.one] using hf 1)
         simpa using this
-    · push Not at differentiableOnEqExp
-      obtain ⟨a, ha⟩ := differentiableOnEqExp
+    · push Not at argumentInProof_397
+      obtain ⟨a, ha⟩ := argumentInProof_397
       have hq : QuotOfSize s X.y (X.y a ^ j) := by
         refine ⟨MvPolynomial.X a ^ j, 1, ⟨?_, ?_⟩, ⟨?_, ?_⟩, by simp, by simp⟩
         · rw [totalDegree_X_pow]; omega

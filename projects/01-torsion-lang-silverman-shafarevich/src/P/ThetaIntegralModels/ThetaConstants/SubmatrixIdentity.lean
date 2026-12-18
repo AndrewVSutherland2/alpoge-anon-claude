@@ -22,7 +22,7 @@ theorem existsMatrixIsUnit {g : ℕ} {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.Po
   have hByIdentity_836 : ∀ U : Matrix (Fin g) (Fin g) ℤ, IsUnit U.det → ∀ i, m0 ≤ congr U Y i i := by
     intro U hU i
     rw [realColumnIdentity_7]
-    have h1 := oneLeRealColumn hU i
+    have h1 := one_le_realColumn_dotProduct_self hU i
     have h2 := hlowImpl (realColumn U i)
     have h3 : m0 ≤ l := min_le_left _ _
     nlinarith

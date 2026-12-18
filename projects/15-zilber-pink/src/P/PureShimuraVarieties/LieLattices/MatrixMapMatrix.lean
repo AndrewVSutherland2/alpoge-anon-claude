@@ -174,7 +174,7 @@ end
 def subringPadicAlgCl (D : Dt) {p : ℕ} (v : MatrixSubmoduleArithmeticAction p) (x : MatrixMvPolynomialCondition D.n ℝ) (δ : FlipCondition D.n ℚ) : Prop := (∃ d, d.Coprime p ∧ DenEqvCondition D D d δ) ∧ matrixInProof_3.algebraicIndependentEqZero δ x = x ∧
   ∃ wt : ℂ → ℤ, (∀ z b, matrixInProof_3.idealEqFinrank δ *ᵥ z = b • z → ad D.L ℂ (I • comapIdentity x) *ᵥ z = (wt b : ℂ) • z) ∧
     ∀ b ∈ rtImpl δ, (∀ ε : ℝ, 0 < ε → ∃ q : ℚ, v.ν (b - q) < ε) ∧ ∀ b' ∈ rtImpl δ, v.ν (b - b') < 1 → wt b = wt b'
-theorem idealMemAdjoin (c : D.FiniteDimensionalStarCondition x) {N p : ℕ} (totalDegreeIffEval : D.MatrixSubmoduleCondition (D.subDep x) N) (v : MatrixSubmoduleArithmeticAction p) (mulVecAddMulVecSmul : ¬ p ∣ 6) (filterIdentity : ¬ (p : ℤ) ∣ N * (isKillingDistinct D.L ℤ).det)
+theorem idealMemAdjoin (c : D.FiniteDimensionalStarCondition x) {N p : ℕ} (totalDegreeIffEval : D.MatrixSubmoduleCondition (D.subDep x) N) (v : MatrixSubmoduleArithmeticAction p) (mulVecAddMulVecSmul : ¬ p ∣ 6) (filterIdentity : ¬ (p : ℤ) ∣ N * (killingMatrix D.L ℤ).det)
     (K : Top.dualNumber) [FiniteDimensional ℚ K] [IsGalois ℚ K] (matrixInProof_172 : I ∈ K) (cardBound_4 : ∀ i, comapIdentity x i ∈ K) (o : SpecialPointFrobenius.One v K) :
     ∃ δ, subringPadicAlgCl D v x δ := by
   classical

@@ -80,12 +80,12 @@ end SubmoduleSubgroupEquivCondition
 
 open SubmoduleSubgroupEquivCondition in
 theorem repLoc : HeightTransferCondition_5 := by
-  intro parInProof_21 fderivInProof_19 typCondition_2 lamInProof_85 A n L h 𝒜 σ _ _ _ _ 𝒜' _ _ Z Z' φ w w' a y g k D e m hk xEqZero hD
+  intro parInProof_21 fderivInProof_19 typCondition_2 lamInProof_85 A n L h 𝒜 σ _ _ _ _ 𝒜' _ _ Z Z' φ w w' a y g k D e m hk argumentInProof_444 hD
     rep evalEqZero_3 loc off shiftGt_2 card sum
   set c : ℝ≥0 := ((L.ρ - 1 : ℕ) : ℝ≥0) with hCEqAdd
   have two := lamOneLePowLe h
   have cpos : 0 < c := by rw [hCEqAdd]; exact_mod_cast (by omega : 0 < L.ρ - 1)
-  have f1 : A.RangeStepCondition (k⁻¹ • y) := xEqZero.smul k⁻¹
+  have f1 : A.RangeStepCondition (k⁻¹ • y) := argumentInProof_444.smul k⁻¹
   obtain ⟨y₃, f₃, hCposInProof, D₃, d₃⟩ :=
     A.supportMonomialLeDist (f1.inlConditionLeDist c) (L2Filtration.lowIteEqLeft (k⁻¹ • y) c) 1
   have lab : BinaryForms.IsIntegerStepWithin y₃ L.ρ := by

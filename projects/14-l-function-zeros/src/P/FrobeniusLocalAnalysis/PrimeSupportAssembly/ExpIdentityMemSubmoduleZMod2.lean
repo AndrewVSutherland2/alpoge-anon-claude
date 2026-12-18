@@ -75,7 +75,7 @@ theorem flatEqZero (E : LocalResolutionData L) {a₀ : ℝ} {f g : (L ≃ₐ[ℚ
     rw [Set.not_nonempty_iff_eq_empty.mp h, Real.sInf_empty] at h1
     norm_num at h1
   obtain ⟨_, μ₀, hμ₀, rfl⟩ := hNeInProof
-  have rEqZero : f τ (Real.log (a₀ / μ₀)) ≠ 0 := by
+  have argumentInProof_438 : f τ (Real.log (a₀ / μ₀)) ≠ 0 := by
     intro h0
     have hle : sInf ((fun μ => f τ (Real.log (a₀ / μ))) '' E.framePre_2 j) ≤ f τ (Real.log (a₀ / μ₀)) := by
       by_cases hb : BddBelow ((fun μ => f τ (Real.log (a₀ / μ))) '' E.framePre_2 j)
@@ -83,7 +83,7 @@ theorem flatEqZero (E : LocalResolutionData L) {a₀ : ℝ} {f g : (L ≃ₐ[ℚ
       · rw [Real.sInf_of_not_bddBelow hb, h0]
     rw [h0] at hle
     linarith
-  have hg : g τ (Real.log (a₀ / μ₀)) = 0 := (hd τ _).resolve_left rEqZero
+  have hg : g τ (Real.log (a₀ / μ₀)) = 0 := (hd τ _).resolve_left argumentInProof_438
   have hb : BddBelow ((fun μ => g τ (Real.log (a₀ / μ))) '' E.framePre_2 j) := by
     refine ⟨0, ?_⟩
     rintro _ ⟨μ, _, rfl⟩
@@ -121,13 +121,13 @@ theorem addLtCard {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : Qua
     exact Real.rpow_le_rpow_of_exponent_le hx1 (by push_cast; linarith)
   have hSubalgebraEqPowNonneg : subalgebraInProof.x ^ (8 : ℕ) ≤ R.Z :=
     le_trans (le_mul_of_one_le_left (by positivity) (one_le_pow₀ (by linarith))) hAevalIdentity_10
-  have differentiableOnEqExp : 0 < Real.log subalgebraInProof.x := Real.log_pos (by linarith)
+  have argumentInProof_397 : 0 < Real.log subalgebraInProof.x := Real.log_pos (by linarith)
   have hLogEqBy_5 : Real.log subalgebraInProof.x ≤ subalgebraInProof.x := Real.log_le_self hx0.le
   have hm1 : 1 ≤ subalgebraInProof.mvPolynomialInProof_5 := Nat.ceil_pos.mpr (by positivity)
   have hSubalgebraIdentity_75 : (1 : ℝ) ≤ subalgebraInProof.mvPolynomialInProof_5 := by exact_mod_cast hm1
   have hMaxEqPowLePowLeft : (subalgebraInProof.mvPolynomialInProof_5 : ℝ) ≤ subalgebraInProof.x ^ (8 : ℕ) := by
     have h1 : (subalgebraInProof.mvPolynomialInProof_5 : ℝ) < subalgebraInProof.x * Real.log subalgebraInProof.x ^ 2 + 1 := Nat.ceil_lt_add_one (by positivity)
-    have h2 : Real.log subalgebraInProof.x ^ 2 ≤ subalgebraInProof.x ^ 2 := pow_le_pow_left₀ differentiableOnEqExp.le hLogEqBy_5 2
+    have h2 : Real.log subalgebraInProof.x ^ 2 ≤ subalgebraInProof.x ^ 2 := pow_le_pow_left₀ argumentInProof_397.le hLogEqBy_5 2
     have h3 : subalgebraInProof.x * Real.log subalgebraInProof.x ^ 2 ≤ subalgebraInProof.x * subalgebraInProof.x ^ 2 := mul_le_mul_of_nonneg_left h2 hx0.le
     have h5 : (1 : ℝ) ≤ subalgebraInProof.x ^ 3 := one_le_pow₀ hx1
     have h6Impl : (2 : ℝ) ≤ subalgebraInProof.x ^ 5 := le_trans (by linarith) (le_self_pow₀ hx1 (by norm_num))

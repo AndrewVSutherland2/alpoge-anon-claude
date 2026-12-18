@@ -8,7 +8,7 @@ import P.SerreUniformityBounds.WeilRepresentationForms.ResidueFieldValuationSubr
 import P.SerreUniformityBounds.WeilRepresentationForms.MulApply
 import P.SerreUniformityBounds.WeilRepresentationForms.ModularGroupExistsSmulMemFd
 
-namespace Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+namespace Arithmetic.EllipticCurveBounds.GaloisImageBounds
 
 open Corollaries Arithmetic.Variants.ModularFormHeights
 
@@ -20,4 +20,4 @@ theorem evenZModArithmeticVariants : NumberFieldWeierstrassCurveCondition_13 :=
 theorem modularFormInProof_16 : NumberFieldWeierstrassCurveCondition_4 arithmeticInProof_184 :=
   finrankNonnegArbitrary modularFormInProof_8 evenZModArithmeticVariants
 
-end Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+end Arithmetic.EllipticCurveBounds.GaloisImageBounds

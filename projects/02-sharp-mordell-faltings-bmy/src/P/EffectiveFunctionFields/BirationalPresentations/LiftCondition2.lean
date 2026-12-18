@@ -102,8 +102,8 @@ theorem liftCondition_110 : LiftCondition_214 := by
       exact evalEqZero_86 _ _ u a e x subringInProof_18 _ (fun i => hzeroImpl _ ⟨i, rfl⟩) hSubringMemDep q
   have hNormDistinct_3 : Algebra.norm ℤ (x u) ≠ 0 := by
     intro h0
-    have hAlgebraMapNeZero : intLogHeight 0 = 0 := by simp [intLogHeight]
-    rw [h0, hAlgebraMapNeZero] at hlt
+    have argumentInProof_405 : intLogHeight 0 = 0 := by simp [intLogHeight]
+    rw [h0, argumentInProof_405] at hlt
     have : 0 < ((d : ℝ) * γ + 1 / g) * J := mul_pos (add_pos_of_nonneg_of_pos
       (mul_nonneg (Nat.cast_nonneg _) hγ) (by positivity)) hJ0Impl
     linarith

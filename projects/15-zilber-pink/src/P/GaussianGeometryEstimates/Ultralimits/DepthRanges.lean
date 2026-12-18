@@ -1,5 +1,5 @@
 module
-public import P.GaussianGeometryEstimates.Ultralimits.ProjectiveVarietiesRealConditionData
+public import P.GaussianGeometryEstimates.Ultralimits.ShearWitness
 public import P.GaussianGeometryEstimates.Ultralimits.TrivMain
 import P.GaussianGeometryEstimates.Ultralimits.LamBound
 
@@ -17,10 +17,10 @@ theorem injectiveGtZMod_2 (k : ℕ) : Function.Injective (rangeBound k) := fun v
   simp only [rangeBound, neg_inj, Nat.cast_inj] at h
   exact Fin.ext h
 
-def den : valuationSubringInProof → uniformOnInProof
+def den : valuationSubringInProof → IntSeq
   | .fin _ => 1
-  | .inf u => coeffEqSupport u
-theorem evalIdentity_11 (𝔭 : valuationSubringInProof) (X Y : submoduleProjectiveVarieties) : 𝔭.natDegreeIdentity X Y = den 𝔭 • X + 𝔭.finInf • Y := by
+  | .inf u => castNatSeq u
+theorem evalIdentity_11 (𝔭 : valuationSubringInProof) (X Y : IntVariableSeq) : 𝔭.natDegreeIdentity X Y = den 𝔭 • X + 𝔭.finInf • Y := by
   cases 𝔭 <;> simp [valuationSubringInProof.natDegreeIdentity, valuationSubringInProof.finInf, den]
 theorem finInfDen {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamCondition R) : R.FilterExpCondition_2 𝔭.finInf ∧ R.FilterExpCondition_2 (den 𝔭) := by
   cases 𝔭 with
@@ -32,13 +32,13 @@ theorem denNeIsCoprime {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamCond
   cases 𝔭 with
   | fin u =>
     refine ⟨one_ne_zero, isCoprime_one_right, fun v hvImpl => ?_⟩
-    simp only [valuationSubringInProof.finInf, den, rangeBound, coeffEqSupport, valuationSubringInProof.u, Pi.one_apply, mul_one] at hvImpl hi
+    simp only [valuationSubringInProof.finInf, den, rangeBound, castNatSeq, valuationSubringInProof.u, Pi.one_apply, mul_one] at hvImpl hi
     omega
   | inf u =>
     refine ⟨?_, isCoprime_one_left, fun v hvImpl => ?_⟩
-    · simp only [den, coeffEqSupport, valuationSubringInProof.u] at hi ⊢
+    · simp only [den, castNatSeq, valuationSubringInProof.u] at hi ⊢
       omega
-    · simp only [valuationSubringInProof.finInf, den, rangeBound, coeffEqSupport, valuationSubringInProof.u, Pi.one_apply] at hvImpl hi
+    · simp only [valuationSubringInProof.finInf, den, rangeBound, castNatSeq, valuationSubringInProof.u, Pi.one_apply] at hvImpl hi
       nlinarith
 
 theorem tendstoGtLog {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamCondition R) :
@@ -64,12 +64,12 @@ theorem powLeG_3 {x c : S.X} {y z : ℕ → S.A.M.F} (hy : S.InlCondition y x.1)
   refine le_trans (le_of_eq ?_) (div_le_div_of_nonneg_right hi hs.le)
   field_simp
 
-variable {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} {α γ : σ} {w : σ × Fin R.n → ℝ≥0} {k : ℕ} {a : ℝ≥0}
-  (F : S.ProjectiveVarietiesRealConditionData Z α γ w (k + 1) (rangeBound k) a)
+variable {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → IntVariableSeq} {α γ : σ} {w : σ × Fin R.n → ℝ≥0} {k : ℕ} {a : ℝ≥0}
+  (F : S.ShearWitness Z α γ w (k + 1) (rangeBound k) a)
 
 abbrev mulMemLinearMap (S : IndepCondition R) (a : ℝ≥0) (i : ℕ) : ℕ := ⌈((2 * a : ℝ≥0) : ℝ) * S.lam i⌉₊
 
-private theorem isometryDistEqEq_3 {A : ArithmeticGaussianGeometry} (g : subgroupEquiv) (y : A.M.F) :
+private theorem isometryDistEqEq_3 {A : ArithmeticGaussianGeometry} (g : mixedRenamingGroup) (y : A.M.F) :
     RadialMetricAction.radius (A.toGaussianGeometry.actFiltration g y).shiftByNegFirstMoment = RadialMetricAction.radius y.shiftByNegFirstMoment := by
   have e : ∀ z, RadialMetricAction.radius (A.toGaussianGeometry.actFiltration g z) = RadialMetricAction.radius z := fun z => by
     rw [RadialMetricAction.radius, RadialMetricAction.radius]
@@ -116,10 +116,10 @@ theorem valuationSubringBound_4 {u : ℕ → ℕ} (hu : (valuationSubringInProof
       (k + 1) * S.ht F.mvPolynomialInProof_7 ≤ (valuationSubringInProof.inf u).depth R * (S.surjectiveIffValuation _).limUnderAtTop x ((S.surjectiveIffValuation (.inf u)).ν (S.inlConditionLeDist a (S.K Z w))) := by
   have hac : ∀ i, 0 < (fun _ => 1 : ℕ → ℕ) i ∧ (fun _ => 1 : ℕ → ℕ) i ≤ max (u i) 1 :=
     fun i => ⟨one_pos, le_max_right _ _⟩
-  have hc : R.FilterExpCondition_2 (coeffEqSupport fun i => max (u i) 1) := by
+  have hc : R.FilterExpCondition_2 (castNatSeq fun i => max (u i) 1) := by
     refine hu.2.1.elim fun C hC => ⟨C, ?_⟩
     filter_upwards [hC, hu.1] with i hi h2
-    simpa [coeffEqSupport, valuationSubringInProof.u, max_eq_left (show 1 ≤ u i by simp only [valuationSubringInProof.u] at h2; omega)] using hi
+    simpa [castNatSeq, valuationSubringInProof.u, max_eq_left (show 1 ≤ u i by simp only [valuationSubringInProof.u] at h2; omega)] using hi
   have argumentInProof_159 : ∀ᶠ i in (R.U : Filter ℕ), max (u i) 1 = u i :=
     hu.1.mono fun i hi => max_eq_left (by simp only [valuationSubringInProof.u] at hi; omega)
   have size := lamBound_12 S (2 * a)
@@ -140,7 +140,7 @@ theorem valuationSubringBound_4 {u : ℕ → ℕ} (hu : (valuationSubringInProof
   have key := powLeG_3 hy F.rep (tendstoGtLog hu).1 (S.tendstoGtLam_15 hac hc hy F.rep hρ) (tendstoGtLam_7 F) k (by
     filter_upwards [e, hu.1, argumentInProof_159] with i condInr hi hs
     simpa only [condInr.1, hs, Nat.cast_one, div_one, mvPolynomialIdentity_187, valuationSubringInProof.u] using (mvPolynomialInProof_448 F i).degreeOfLeN S.hA.clsInProof_3 hi)
-  have hξ : R.logHeightLeFinrank_2 (fun i => Real.log ((max (u i) 1 : ℕ) / ((fun _ => 1 : ℕ → ℕ) i : ℕ))) =
+  have hξ : R.scaledUltralimit (fun i => Real.log ((max (u i) 1 : ℕ) / ((fun _ => 1 : ℕ → ℕ) i : ℕ))) =
       1 * (valuationSubringInProof.inf u).depth R := by
     rw [one_mul]
     refine UltrafilterFilterAtTopUniformOnData.limsupENNRealIdentity ((tendstoGtLog hu).1.congr' (argumentInProof_159.mono fun i hi => ?_))

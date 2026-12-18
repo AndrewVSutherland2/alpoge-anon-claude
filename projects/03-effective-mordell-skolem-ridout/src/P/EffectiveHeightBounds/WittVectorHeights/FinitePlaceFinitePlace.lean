@@ -101,7 +101,7 @@ lemma logBound_148 {S : Finset ℕ} (hS : ∀ q ∈ S, q.Prime) {X : ℚ}
   have hvImpl : (padicValRat q X : ℝ) =
       (padicValInt q X.num : ℝ) - (padicValNat q X.den : ℝ) := by
     simp only [padicValRat_def, Int.cast_sub, Int.cast_natCast]
-  have differentiableOnEqExp : 0 ≤ Real.log q := Real.log_nonneg (by exact_mod_cast (hS q hq).one_lt.le)
+  have argumentInProof_397 : 0 ≤ Real.log q := Real.log_nonneg (by exact_mod_cast (hS q hq).one_lt.le)
   rw [hvImpl]
   nlinarith [Nat.cast_nonneg (α := ℝ) (padicValNat q X.den)]
 
@@ -139,7 +139,7 @@ lemma padicValNatLeLog_2 {S : Finset ℕ} (hS : ∀ q ∈ S, q.Prime) (c : ℕ) 
     ∑ q ∈ S, (padicValNat q c : ℝ) * Real.log q ≤ Real.log c ∧
       (c.primeFactors ⊆ S →
         ∑ q ∈ S, (padicValNat q c : ℝ) * Real.log q = Real.log c) := by
-  have differentiableOnEqExp : Real.log c = ∑ p ∈ c.primeFactors, (padicValNat p c : ℝ) * Real.log p := by
+  have argumentInProof_397 : Real.log c = ∑ p ∈ c.primeFactors, (padicValNat p c : ℝ) * Real.log p := by
     rw [Real.log_nat_eq_sum_factorization, Finsupp.sum, Nat.support_factorization]
     refine Finset.sum_congr rfl fun p hp => ?_
     rw [Nat.factorization_def c (Nat.prime_of_mem_primeFactors hp)]
@@ -155,11 +155,11 @@ lemma padicValNatLeLog_2 {S : Finset ℕ} (hS : ∀ q ∈ S, q.Prime) (c : ℕ) 
       ∑ q ∈ S ∩ c.primeFactors, (padicValNat q c : ℝ) * Real.log q :=
     (Finset.sum_subset Finset.inter_subset_left hzeroImpl).symm
   refine ⟨?_, fun hsub => ?_⟩
-  · rw [hsplit, differentiableOnEqExp]
+  · rw [hsplit, argumentInProof_397]
     refine Finset.sum_le_sum_of_subset_of_nonneg Finset.inter_subset_right fun p hp _ => ?_
     exact mul_nonneg (Nat.cast_nonneg _)
       (Real.log_nonneg (by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).one_lt.le))
-  · rw [hsplit, differentiableOnEqExp, Finset.inter_eq_right.mpr hsub]
+  · rw [hsplit, argumentInProof_397, Finset.inter_eq_right.mpr hsub]
 
 lemma logIdentity_43 {S : Finset ℕ} (hS : ∀ q ∈ S, q.Prime) {n : ℤ} (hn : 0 < n)
     (hdvd : ∀ q : ℕ, q.Prime → (q : ℤ) ∣ n → q ∈ S) : padicValRatLog S n = Real.log n := by
@@ -266,7 +266,7 @@ lemma padicValRatEqFinitePlace_2 {q : ℕ} (hq : q.Prime) {x : 𝓞 K} (hx : x �
   have hwa : ∀ w : FinitePlace K, w x * (a w : ℝ) = 1 := fun w => by
     simpa [mvPowerSeriesSlice] using FinitePlace.apply_mul_absNorm_pow_eq_one w hx
   have ha0 : ∀ w, a w ≠ 0 := fun w h => by simpa [h] using hwa w
-  have differentiableOnEqExp : ∀ w : FinitePlace K, Real.log (a w) = -Real.log (w x) := fun w => by
+  have argumentInProof_397 : ∀ w : FinitePlace K, Real.log (a w) = -Real.log (w x) := fun w => by
     have h1 := congrArg Real.log (hwa w)
     rw [Real.log_mul (left_ne_zero_of_mul_eq_one (hwa w)) (by exact_mod_cast ha0 w),
       Real.log_one] at h1
@@ -280,7 +280,7 @@ lemma padicValRatEqFinitePlace_2 {q : ℕ} (hq : q.Prime) {x : 𝓞 K} (hx : x �
       if (q : 𝓞 K) ∈ w.maximalIdeal.asIdeal then -Real.log (w x) else 0 := fun w => by
     have hN : Ideal.absNorm w.maximalIdeal.asIdeal ≠ 0 :=
       (zero_lt_one.trans (NumberField.HeightOneSpectrum.one_lt_absNorm w.maximalIdeal)).ne'
-    rw [← differentiableOnEqExp, mvPowerSeriesSlice]
+    rw [← argumentInProof_397, mvPowerSeriesSlice]
     dsimp only
     rw [padicValNat.pow]
     push_cast
@@ -383,11 +383,11 @@ lemma infinitePlaceIdentity_6 {S : Finset ℕ} (hS : ∀ q ∈ S, q.Prime) {β :
   have hvImpl : ∀ v : InfinitePlace K, 0 < v β := fun v => v.pos_iff.mpr hβ
   have hw : ∀ w : FinitePlace K, 0 < w β := fun w => FinitePlace.pos_iff.mpr hβ
   rw [h1] at hP
-  have differentiableOnEqExp := congrArg Real.log hP
+  have argumentInProof_397 := congrArg Real.log hP
   rw [Real.log_one, Real.log_mul (Finset.prod_pos fun v _ => pow_pos (hvImpl v) _).ne'
     (Finset.prod_pos fun w _ => hw w).ne', Real.log_prod (fun v _ => (pow_pos (hvImpl v) _).ne'),
-    Real.log_prod (fun w _ => (hw w).ne')] at differentiableOnEqExp
-  simp only [Real.log_pow] at differentiableOnEqExp
+    Real.log_prod (fun w _ => (hw w).ne')] at argumentInProof_397
+  simp only [Real.log_pow] at argumentInProof_397
   rw [h2]
   linarith
 

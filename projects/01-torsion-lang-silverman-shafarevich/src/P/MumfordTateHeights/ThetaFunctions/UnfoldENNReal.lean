@@ -52,7 +52,7 @@ theorem unfoldENNReal : MvPowerSeriesMonomialCondition := by
   set F : (K ≃ₐ[ℚ] K) → ℝ := fun σ => Real.log C - Real.log ‖(σ D : ℂ)‖ with hF
   have hF0 : ∀ σ, 0 ≤ F σ := fun σ => sub_nonneg.2 (Real.log_le_log (hpos σ) (hconj σ))
   have hMvPolynomialEval : ∑ σ, F σ ≤ Module.finrank ℚ K * Real.log C := by
-    have differentiableOnEqExp : 0 ≤ ∑ σ : K ≃ₐ[ℚ] K, Real.log ‖(σ D : ℂ)‖ := by
+    have argumentInProof_397 : 0 ≤ ∑ σ : K ≃ₐ[ℚ] K, Real.log ‖(σ D : ℂ)‖ := by
       rw [← Real.log_prod (fun σ _ => (hpos σ).ne')]
       exact Real.log_nonneg (oneLeProd_9 K D hD hint)
     have hcard : (Fintype.card (K ≃ₐ[ℚ] K) : ℝ) = Module.finrank ℚ K := by

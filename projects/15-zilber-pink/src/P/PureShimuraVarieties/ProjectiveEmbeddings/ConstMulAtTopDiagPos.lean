@@ -66,15 +66,15 @@ theorem arithmeticActionIdentity {n : ℕ} (γ δ : memPts n) (y) : arithmeticAc
   (congrArg (· *ᵥ y) (idealIdentityIdentity_2 γ δ)).trans (mulVec_mulVec _ _ _).symm
 theorem arithmeticActionEqEval {n : ℕ} (y) : arithmeticAction (1 : memPts n) y = y := (congrArg (· *ᵥ y) idealIdentityEqOne).trans (one_mulVec y)
 theorem arithmeticActionIdentity_2 {n : ℕ} (γ : memPts n) (y) : arithmeticAction γ⁻¹ (arithmeticAction γ y) = y := by rw [← arithmeticActionIdentity, inv_mul_cancel, arithmeticActionEqEval]
-theorem subgroupEquiv_2 (lv : F.MemCongruenceSubgroupIff) {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((lv D M).1 γ).1 h).1
+theorem subgroupEquiv_2 (lv : F.MemCongruenceSubgroupIff) {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) : IsAut D.L D.y₀ γ := (((lv D M).1 γ).1 h).1
 theorem arithmeticActionMembership (lv : F.MemCongruenceSubgroupIff) {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) (u : y ∈ D.X) : arithmeticAction γ y ∈ D.X :=
   (subgroupEquiv_2 lv h).2.le ⟨y, u, rfl⟩
-theorem subMembershipMembership (lv : F.MemCongruenceSubgroupIff) {γ : memPts D.n} (h : ArithmeticActionCondition_2 D.L D.y₀ γ) : γ ∈ D.subMembership 1 :=
+theorem subMembershipMembership (lv : F.MemCongruenceSubgroupIff) {γ : memPts D.n} (h : IsAut D.L D.y₀ γ) : γ ∈ D.subMembership 1 :=
   ((lv D 1).1 γ).2 ⟨h, fun _ _ => one_dvd _⟩
 theorem inrBoundIdentity {n : ℕ} {Γ : Subgroup (memPts n)} {W : Set (MatrixMvPolynomialCondition n ℝ)} : fixedFieldMemIcc Γ W = W ↔ ∀ γ ∈ Γ, ∀ x ∈ W, arithmeticAction γ x ∈ W :=
   ⟨fun e γ u x v => e.le ⟨γ, u, x, v, rfl⟩, fun h => Subset.antisymm (fun _ ⟨γ, u, x, v, e⟩ => e ▸ h γ u x v)
     fun x v => ⟨1, one_mem _, x, v, (arithmeticActionEqEval x).symm⟩⟩
-theorem arithmeticActionMemMinpolyIdentity (ho : CastGtContinuousOnCondition) {γ : memPts D.n} (a : ArithmeticActionCondition_2 D.L D.y₀ γ) (h : f ∈ minpolyIdentity D) : (fun y => f (arithmeticAction γ y)) ∈ minpolyIdentity D := by
+theorem arithmeticActionMemMinpolyIdentity (ho : CastGtContinuousOnCondition) {γ : memPts D.n} (a : IsAut D.L D.y₀ γ) (h : f ∈ minpolyIdentity D) : (fun y => f (arithmeticAction γ y)) ∈ minpolyIdentity D := by
   obtain ⟨C, k, b⟩ := h.2
   obtain ⟨B, argumentInProof_141, hB⟩ := (idealIdentity ℝ γ).mulVecLin.toContinuousLinearMap.bound
   refine ⟨((ho D).2.1 f h.1).2.2 γ a, |C| * (1 + B) ^ k, k, fun y u => (b _ (a.2.le ⟨y, u, rfl⟩)).trans ?_⟩
@@ -83,7 +83,7 @@ theorem arithmeticActionMemMinpolyIdentity (ho : CastGtContinuousOnCondition) {�
   exact mul_le_mul (le_abs_self C) (pow_le_pow_left₀ (by positivity) (by nlinarith [norm_nonneg y]) k) (by positivity)
     (abs_nonneg _)
 
-theorem castGtDistinct (fr : SubringAddSubgroupCondition) {γ : memPts D.n} (a : ArithmeticActionCondition_2 D.L D.y₀ γ) (u : y ∈ D.X) :
+theorem castGtDistinct (fr : SubringAddSubgroupCondition) {γ : memPts D.n} (a : IsAut D.L D.y₀ γ) (u : y ∈ D.X) :
     ‖D.castGt (adjoinEqA D γ) y‖ ^ 2 * cardEqT D (arithmeticAction γ y) = cardEqT D y ∧ ∀ g, D.castGt (g * adjoinEqA D γ) y = D.castGt g (arithmeticAction γ y) * D.castGt (adjoinEqA D γ) y := by
   obtain ⟨B, _, d, c, c0, -, ⟨E, e⟩, h⟩ := fr D
   obtain ⟨f, -, -, g1, j1Impl, -⟩ := h y u
@@ -109,11 +109,11 @@ theorem ackBound : CanonicalHeightsSubringCondition_2 := fun lv cone fr D => by
   clear c1
   have a : IdealInrInlCondition D.X (ad D.L ℝ) := IdealInrInlCondition.ad D.L fun _ _ => le_rfl
   have t := (IdealInrInlCondition.c 1).natDegreeNeEval 2 (a.mul a)
-  obtain ⟨B, k, hB⟩ := sumIdentity_5 (s := Finset.univ) fun i _ => add_mem ((IdealInrInlCondition.c (-isKillingDistinct D.L ℝ)).mul t i i)
-    (t.mul (IdealInrInlCondition.c (-(isKillingDistinct D.L ℝ)⁻¹)) i i)
+  obtain ⟨B, k, hB⟩ := sumIdentity_5 (s := Finset.univ) fun i _ => add_mem ((IdealInrInlCondition.c (-killingMatrix D.L ℝ)).mul t i i)
+    (t.mul (IdealInrInlCondition.c (-(killingMatrix D.L ℝ)⁻¹)) i i)
   have b : ∀ y ∈ D.X, ∀ i, D.summableGtExp y i i ≤ |B| * (1 + ‖y‖) ^ k ∧ (D.summableGtExp y)⁻¹ i i ≤ |B| * (1 + ‖y‖) ^ k := fun y u i => by
     have p : (D.summableGtExp y).PosDef := (mvPolynomialEqAeval u).2
-    have e : (D.summableGtExp y)⁻¹ = (1 + (2 : ℝ) • (ad D.L ℝ y * ad D.L ℝ y)) * -(isKillingDistinct D.L ℝ)⁻¹ := inv_eq_left_inv (by
+    have e : (D.summableGtExp y)⁻¹ = (1 + (2 : ℝ) • (ad D.L ℝ y * ad D.L ℝ y)) * -(killingMatrix D.L ℝ)⁻¹ := inv_eq_left_inv (by
       have := (mvPolynomialEqAeval u).1
       rw [Dt.summableGtExp, mul_assoc, neg_mul_neg, nonsing_inv_mul_cancel_left _ _ (detNeZero D.mem).isUnit, two_smul, two_smul]
       linear_combination (norm := noncomm_ring) 4 * ad D.L ℝ y * this)
@@ -304,13 +304,13 @@ theorem vEqZero : CanonicalHeightsCondition_4 := fun lv fr ho D Γ le W => by
       (forall_mem_image.2 fun y u => ⟨y, (h y u).1⟩), fun _ _ => rfl⟩, fun γ v y u => ?_, C / c ^ k, fun y u => ?_⟩,
       fun y u => ⟨fun z F b => ?_, fun z => z _ (h y u).1⟩⟩
     · have u' := arithmeticActionMembership lv (le v) u
-      obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ((h _ u').2.2.2.2.2 _ (ofRealIdentity_11 (subgroupEquiv_2 lv (le v)) (h y u).1)).2
-      exact (a.wt _ _ (h _ u').1 w finsuppStrictBound).symm.trans ((mul_comm _ _).trans (congrArg₂ (· ^ k * ·)
+      obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := ((h _ u').2.2.2.2.2 _ (ofRealIdentity_11 (subgroupEquiv_2 lv (le v)) (h y u).1)).2
+      exact (a.wt _ _ (h _ u').1 w argumentInProof_399).symm.trans ((mul_comm _ _).trans (congrArg₂ (· ^ k * ·)
         (w2Impl.symm.trans ((h y u).2.2.2.2.1 _)) ((congrArg f w1Impl.symm).trans (a.inv γ v y _ (h y u).1))))
     · rw [le_div_iff₀ (by positivity), mul_assoc, ← mul_pow, mul_comm _ c, ← (h y u).2.2.2.1]
       exact hC y _ (h y u).1
-    · obtain ⟨w, finsuppStrictBound, w1Impl, -⟩ := ((h y u).2.2.2.2.2 F b).2
-      exact (congrArg f w1Impl).trans ((mul_eq_zero_iff_right (pow_ne_zero k finsuppStrictBound)).1 ((a.wt _ _ (h y u).1 w finsuppStrictBound).trans z))
+    · obtain ⟨w, argumentInProof_399, w1Impl, -⟩ := ((h y u).2.2.2.2.2 F b).2
+      exact (congrArg f w1Impl).trans ((mul_eq_zero_iff_right (pow_ne_zero k argumentInProof_399)).1 ((a.wt _ _ (h y u).1 w argumentInProof_399).trans z))
   have totalDegreeIffEval : ∀ f ∈ coeffEqSign D Γ, ∃ f' k, IsForm D.L D.y₀ Γ k f' ∧ ∀ y ∈ D.X, f y = 0 ↔ f' (starIdentity_3 D B y) = 0 := by
     rintro f ⟨k, a, l, C, hC⟩
     obtain ⟨φ, p1, p2⟩ := ((ho D).2.1 f a).2.1
@@ -329,13 +329,13 @@ theorem vEqZero : CanonicalHeightsCondition_4 := fun lv fr ho D Γ le W => by
           ((argumentInProof_167 _ w).trans (congrArg₂ (· * ·) ((h y b.1).2.2.2.2.1 _) w2Impl.symm))
       rw [a3] at a2
       rw [a1, a3, (v y F b).1, l γ t y b.1, mul_pow, mul_div_mul_left _ _ (pow_ne_zero _ (left_ne_zero_of_mul a2))]
-    · obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2
-      have := norm_pos_iff.2 finsuppStrictBound
-      have g : ‖((of F)ᴴ * isKillingDistinct D.L ℂ * of F).det‖ = ‖w.det‖ ^ 2 * (c * AutomorphicForms.cardEqT D y) :=
-        (congrArg (fun G : Matrix (Fin D.n) (Fin (PureShimura.complexDimension D.L D.y₀)) ℂ => ‖(Gᴴ * isKillingDistinct D.L ℂ * G).det‖) w1Impl).trans
+    · obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2
+      have := norm_pos_iff.2 argumentInProof_399
+      have g : ‖((of F)ᴴ * killingMatrix D.L ℂ * of F).det‖ = ‖w.det‖ ^ 2 * (c * AutomorphicForms.cardEqT D y) :=
+        (congrArg (fun G : Matrix (Fin D.n) (Fin (PureShimura.complexDimension D.L D.y₀)) ℂ => ‖(Gᴴ * killingMatrix D.L ℂ * G).det‖) w1Impl).trans
           ((SymplecticEmbeddingZilberPink.ToROfAssociativeAlgebraTheory.cardEqT (starIdentity_3 D B y) w).trans (congrArg (‖w.det‖ ^ 2 * ·) (h y b.1).2.2.2.1))
       have e2 : (‖w.det‖ ^ 2) ^ k = (‖w.det‖ ^ k) ^ 2 := pow_right_comm _ _ _
-      show ‖φ (T F) / d F ^ k‖ ^ 2 * ‖((of F)ᴴ * isKillingDistinct D.L ℂ * of F).det‖ ^ k ≤ _
+      show ‖φ (T F) / d F ^ k‖ ^ 2 * ‖((of F)ᴴ * killingMatrix D.L ℂ * of F).det‖ ^ k ≤ _
       rw [(v y F b).1, g, w2Impl, norm_div, norm_pow]
       refine le_of_eq_of_le ?_ (mul_le_mul_of_nonneg_right (hC y b.1) (by positivity))
       rw [mul_pow, mul_pow, div_pow, e2, ← mul_assoc, div_mul_cancel₀ _ (by positivity)]

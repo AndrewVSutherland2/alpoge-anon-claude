@@ -17,16 +17,16 @@ theorem cenIff_8 {y : MatrixMvPolynomialCondition D.n AdImpl} : y ∈ mvPolynomi
   ⟨fun h _ a => yEqZero_23 (negMemCenMem (fun x b _ c => cenIff.1 c x b) a h),
     fun h φ => cenIff.2 fun x a => valueEqZero_524 (by rw [← matrixEqIdealSpan]; exact h _ (matrixIff_10.2 a)) φ⟩
 def matrixInProof_78 (D : Dt) (U : CoeffConstantZeroCondition D.n) : CoeffConstantZeroCondition D.n :=
-  ⨅ x ∈ U, LinearMap.ker (replicateRow (Fin 1) (isKillingDistinct D.L ℚ *ᵥ x)).mulVecLin
+  ⨅ x ∈ U, LinearMap.ker (replicateRow (Fin 1) (killingMatrix D.L ℚ *ᵥ x)).mulVecLin
 theorem matrixIff_16 {z : MatrixMvPolynomialCondition D.n ℚ} : z ∈ matrixInProof_78 D U ↔ ∀ x ∈ U, lamNeZero_2 D z x = 0 := by
   simp only [matrixInProof_78, Submodule.mem_iInf, LinearMap.mem_ker, lamNeZero_2, dotProduct_comm z]
   exact forall₂_congr fun _ _ => ⟨fun h => congrFun h 0, fun h => funext fun _ => h⟩
 theorem matrixIdentity_965 (φ : AdImpl →ₗ[ℚ] ℚ) (y : MatrixMvPolynomialCondition D.n AdImpl) (x : MatrixMvPolynomialCondition D.n ℚ) : φ (lamNeZero_2 D y (matrixInProof_10 x)) = lamNeZero_2 D (φ ∘ y) x := by
   rw [lamNeZero_2, lamNeZero_2, idealSpanIdentity_6, idealSpanEqMatrix, dotProduct_comm, dotProduct_comm (φ ∘ y)]
-  exact congrFun (idealSpanIdentity_7 φ (replicateRow (Fin 1) (isKillingDistinct D.L ℚ *ᵥ x)) y) 0
+  exact congrFun (idealSpanIdentity_7 φ (replicateRow (Fin 1) (killingMatrix D.L ℚ *ᵥ x)) y) 0
 theorem matrixIff_49 {y : MatrixMvPolynomialCondition D.n AdImpl} : y ∈ mvPolynomialBound_2 (matrixInProof_78 D U) ↔ ∀ x ∈ mvPolynomialBound_2 U, lamNeZero_2 D y x = 0 := by
   refine ⟨fun h x a => ?_, fun h φ => matrixIff_16.2 fun x a => by rw [← matrixIdentity_965, h _ (matrixIff_10.2 a), map_zero]⟩
-  have := mulLeMax (g := replicateRow (Fin 1) y * isKillingDistinct D.L AdImpl) (W := ⊥) (fun z b => by
+  have := mulLeMax (g := replicateRow (Fin 1) y * killingMatrix D.L AdImpl) (W := ⊥) (fun z b => by
     rw [← mulVec_mulVec]
     exact funext fun _ => (Module.forall_dual_apply_eq_zero_iff ℚ _).1 fun φ =>
       (matrixIdentity_965 φ y z).trans (matrixIff_16.1 (h φ) z b)) x a

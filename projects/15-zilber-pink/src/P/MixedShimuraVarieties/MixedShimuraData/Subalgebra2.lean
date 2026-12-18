@@ -10,9 +10,9 @@ noncomputable section
 namespace MixedShimura.SiegelModel
 open Matrix Complex PureShimura Set
 open SiegelModularVarieties (matrixSymplecticGroup Pt submoduleAddSubmonoid)
-open OptimalSubvarieties (detEqUniv)
+open OptimalSubvarieties (upperLeftSiegelDomain)
 
-theorem addMembership_40 (g r : ℕ) : I • (1 : Pt (g + r)) ∈ detEqUniv g r := by
+theorem addMembership_40 (g r : ℕ) : I • (1 : Pt (g + r)) ∈ upperLeftSiegelDomain g r := by
   refine ⟨isSymm_one.smul I, ?_⟩
   rw [show (I • (1 : Pt (g + r))).submatrix (Fin.castAdd r) (Fin.castAdd r) = I • (1 : Pt g) from
     Matrix.ext fun i j => by simp [one_apply, (Fin.castAdd_injective g r).eq_iff]]
@@ -21,7 +21,7 @@ theorem addMembership_40 (g r : ℕ) : I • (1 : Pt (g + r)) ∈ detEqUniv g r 
   exact PosDef.one
 
 theorem existsComplexStructureMatches_3 (a : SubmoduleFrameSubalgebraEmbGraphData) {n g r : ℕ} {𝔲 : OptimalSubvarieties.Sub r} {D : Datum n} {ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} (p : PbImpl 𝔲 D ρ)
-    {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : ∃ μ, ComplexStructureMatches ρ T μ := by
+    {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) : ∃ μ, ComplexStructureMatches ρ T μ := by
   obtain ⟨𝔭, q, s⟩ := (a.l.extInProof_3 g r).2.1
   obtain ⟨x, e⟩ := (Submodule.span_le (p := LinearMap.range (finrankLeMinpoly ρ ℂ))).2 (by
     rintro _ ⟨A, m, rfl⟩
@@ -54,11 +54,11 @@ theorem subfieldIff (a : SubmoduleFrameSubalgebraEmbGraphData) (existsMvPolynomi
   replace c2 := c2 n g r 𝔲 D ρ _ _ p h₀ M c 𝒯 Γ go im 𝒟
   obtain ⟨e1, e2⟩ := aevalNeEval n g r 𝔲 D ρ _ _ p h₀ M c 𝒯 Γ go im
   replace psImpl := (psImpl n D μ₀ p0 Γ ar).1
-  have minpolyIdentity : ∀ T ∈ detEqUniv g r, ε T ∈ hermitianDomain D μ₀ := fun T h => (p1 _).2 ⟨T, hε T h⟩
-  have ijImpl : InjOn ε (detEqUniv g r) := fun T h T' h' e => primrecGtUnpair (hε T h) (e ▸ hε T' h')
-  have integrableGt : ∀ S ⊆ detEqUniv g r, ε '' S = {μ | ∃ T ∈ S, ComplexStructureMatches ρ T μ} := fun S s => Set.ext fun μ =>
+  have minpolyIdentity : ∀ T ∈ upperLeftSiegelDomain g r, ε T ∈ hermitianDomain D μ₀ := fun T h => (p1 _).2 ⟨T, hε T h⟩
+  have ijImpl : InjOn ε (upperLeftSiegelDomain g r) := fun T h T' h' e => primrecGtUnpair (hε T h) (e ▸ hε T' h')
+  have integrableGt : ∀ S ⊆ upperLeftSiegelDomain g r, ε '' S = {μ | ∃ T ∈ S, ComplexStructureMatches ρ T μ} := fun S s => Set.ext fun μ =>
     ⟨fun ⟨T, t, e⟩ => ⟨T, t, e ▸ hε T (s t)⟩, fun ⟨T, t, e⟩ => ⟨T, t, u1 e⟩⟩
-  have om : ∀ 𝔥 T, SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔥 T) ⊆ detEqUniv g r := by
+  have om : ∀ 𝔥 T, SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔥 T) ⊆ upperLeftSiegelDomain g r := by
     rintro 𝔥 T _ ⟨γ, b, T', t, rfl⟩
     exact OptimalSubvarieties.arithmeticActionMembership a.G a.l ((submoduleInProof_8.mem γ).1 b).1 t.1
   refine ⟨n, D, μ₀, Γ, ε, p0, ar, ⟨minpolyIdentity, ijImpl, fun μ m => ((p1 μ).1 m).imp fun T t => ⟨t.1, u1 t⟩⟩, (fr n g r 𝔲 D ρ _ _ p h₀).1,
@@ -97,13 +97,13 @@ theorem forAllData_18 (d : MatrixMatrixCondition_3) (H : ZilberPink) : OptimalSu
   obtain ⟨M₀, M0, d⟩ := d g
   refine ⟨M₀, M0, fun M m0 m1 r 𝔲 𝒟 V v _ => ?_⟩
   obtain ⟨n, D, μ₀, Γ, ε, p, ar, b, -, -, c, s1, s2⟩ := d M m0 m1 r 𝔲 𝒟
-  have k : ∀ W ⊆ detEqUniv g r, W = detEqUniv g r ∩ ε ⁻¹' (ε '' W) := fun W w =>
+  have k : ∀ W ⊆ upperLeftSiegelDomain g r, W = upperLeftSiegelDomain g r ∩ ε ⁻¹' (ε '' W) := fun W w =>
     ((inter_comm _ _).trans (b.injOn.preimage_image_inter w)).symm
-  refine (C.subringCoefficientNormMap (𝓕 := 𝒟.isHomogeneousIdentity) (S := 𝒟.subMembershipSubalgebra) (R := fun p q => q ∈ detEqUniv g r ∧ Eqv D Γ (ε p) (ε q)) b.image_eq
+  refine (C.subringCoefficientNormMap (𝓕 := 𝒟.isHomogeneousIdentity) (S := 𝒟.subMembershipSubalgebra) (R := fun p q => q ∈ upperLeftSiegelDomain g r ∧ Eqv D Γ (ε p) (ε q)) b.image_eq
     (fun W w => (c _ inter_subset_left).2 ?_) (fun W w => ?_) (fun W => ⟨fun w => ⟨_, (s1 W w).2, k W (s1 W w).1⟩, ?_⟩)
     (fun _ _ _ => Iff.rfl) (H n D μ₀ Γ p ar)).2.1 V v
   · rwa [image_inter_preimage, b.image_eq, inter_eq_right.2 (w.elim fun T t => t.2.le.trans (sep_subset _ _))]
-  · have u : W ⊆ detEqUniv g r := w.elim fun T t => t.2.le.trans (sep_subset _ _)
+  · have u : W ⊆ upperLeftSiegelDomain g r := w.elim fun T t => t.2.le.trans (sep_subset _ _)
     exact ⟨_, (c W u).1 w, k W u⟩
   · rintro ⟨W', w, rfl⟩
     obtain ⟨S, u, rfl⟩ := s2 W' w

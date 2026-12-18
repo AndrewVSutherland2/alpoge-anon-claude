@@ -11,11 +11,11 @@ variable {m : ℕ} {D : Dt} {L' : LieLattice m} {U : CoeffConstantZeroCondition 
 theorem ptsEqSub {Φ : Matrix (Fin D.n) (Fin m) ℝ} (h : y ∈ D.X) (inj : Function.Injective Φ.mulVec)
     (hr : ∀ x, Φ * ad L' ℝ x = ad D.L ℝ (Φ *ᵥ x) * Φ) (z : ad D.L ℝ (y - Φ *ᵥ J') * Φ = 0) (cn : ∀ x, ad L' ℝ x = 0 → x = 0)
     {V W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)} (powIdentity_6 : ∀ x, x ∈ V ↔ ∃ u, Φ *ᵥ u = x) (l : V ≤ W) (m : y ∈ W) (b : ∀ x ∈ W, ∀ x' ∈ W, ad D.L ℝ x *ᵥ x' ∈ V) :
-    J' ∈ pts L' ∧ (fun x => Φ *ᵥ x + (y - Φ *ᵥ J')) '' hermitianDomain L' J' = {x ∈ D.X | x - y ∈ W} := by
-  have p : ∀ u, Φ *ᵥ u + (y - Φ *ᵥ J') ∈ pts D.L → u ∈ pts L' := fun u i => pull {()} (R := fun _ => Φ) i (fun _ => hr)
+    J' ∈ periodPoints L' ∧ (fun x => Φ *ᵥ x + (y - Φ *ᵥ J')) '' hermitianDomain L' J' = {x ∈ D.X | x - y ∈ W} := by
+  have p : ∀ u, Φ *ᵥ u + (y - Φ *ᵥ J') ∈ periodPoints D.L → u ∈ periodPoints L' := fun u i => pull {()} (R := fun _ => Φ) i (fun _ => hr)
     (fun _ => by rw [addIdentity_2, Matrix.add_mul, z, add_zero, hr]) (fun x a => inj ((a _ (Finset.mem_singleton_self _)).trans
       (mulVec_zero _).symm)) cn
-  have h₀ : y ∈ pts D.L := connectedComponentIn_subset _ _ h
+  have h₀ : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ h
   have h' := p J' (by rwa [add_sub_cancel])
   have eXImpl : D.X = primrecGtUnpair_2 D.L y '' fromBlocksIdentity D.L y := (connectedComponentIn_eq h).trans (isClosedIdentity h₀).1
   refine ⟨h', Set.Subset.antisymm ?_ fun x ⟨a, c⟩ => ?_⟩
@@ -65,7 +65,7 @@ theorem wEqZero_7 {w} (m : w ∈ submoduleInProof_2 (D.aevalEqPolynomial U)) (c 
     obtain ⟨b, i, j⟩ := subMemSubmodule_10 h a
     rw [mulVecDotProductEq, ← sub_add_cancel u b, mulVec_add, c b i, submoduleIff_4.1 (submoduleIdentity_4.le j).2 w (submoduleIff_2.2 (evalLeAevalIdentity h) m), add_zero, neg_zero]
   refine wEqZero_2 (submoduleSubsetSpan_7 h) w m fun x a => (toBilin'_apply' _ _ _).symm.trans
-    ((submoduleIff (W := LinearMap.ker (toBilin' (isKillingDistinct D.L ℝ) w))).2 (fun v i => ?_) a)
+    ((submoduleIff (W := LinearMap.ker (toBilin' (killingMatrix D.L ℝ) w))).2 (fun v i => ?_) a)
   induction i using Submodule.span_induction with
   | mem _ e =>
     obtain ⟨x, a, x', -, rfl⟩ := e

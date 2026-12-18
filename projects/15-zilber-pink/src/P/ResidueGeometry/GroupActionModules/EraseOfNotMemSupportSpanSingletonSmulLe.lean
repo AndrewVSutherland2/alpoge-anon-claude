@@ -73,28 +73,28 @@ theorem submoduleEqAdd (h : a ≠ b) (s q : ZMod (p ^ (m + 1))) :
   congr 2 <;> simp [submoduleEqErase, Finsupp.erase_single_ne h, Finsupp.single_apply, h, h.symm] <;>
     module
 
-def natDegreeNeEval_2 (q : ZMod (p ^ (m + 1))) (c d : ℕ) : subringInProof_5 p m := aevalIdentity_2 (q • basisVec c) ⊔ aevalIdentity_2 (q • basisVec d)
+def supScaledBasisSpans (q : ZMod (p ^ (m + 1))) (c d : ℕ) : subringInProof_5 p m := aevalIdentity_2 (q • basisVec c) ⊔ aevalIdentity_2 (q • basisVec d)
 
-theorem aevalIdentitySup_2 : (natDegreeNeEval_2 q c d).FG := (aevalIdentity_141 _).sup (aevalIdentity_141 _)
-theorem finsuppSingleSupLe (k : ℕ →₀ ℤ) : IsHomogeneous k (natDegreeNeEval_2 q c d) :=
+theorem aevalIdentitySup_2 : (supScaledBasisSpans q c d).FG := (aevalIdentity_141 _).sup (aevalIdentity_141 _)
+theorem finsuppSingleSupLe (k : ℕ →₀ ℤ) : IsHomogeneous k (supScaledBasisSpans q c d) :=
   leAntisymmSupLe_2 (finsuppSingle_20 _ _ _) (finsuppSingle_20 _ _ _)
-theorem supLeSubmoduleSubfieldLe (hc : a ≠ c) (hd : a ≠ d) : natDegreeNeEval_2 q c d ≤ hyp 1 a :=
+theorem supLeSubmoduleSubfieldLe (hc : a ≠ c) (hd : a ≠ d) : supScaledBasisSpans q c d ≤ hyp 1 a :=
   sup_le (aevalIdentityBound (by simp [Finsupp.single_apply, hc.symm]))
     (aevalIdentityBound (by simp [Finsupp.single_apply, hd.symm]))
 theorem aevalIdentityIffZMod {w : VectorModPow p m} :
     w ∈ aevalIdentity_2 u ⊔ aevalIdentity_2 v ↔ ∃ x y : ZMod (p ^ (m + 1)), x • u + y • v = w := by
   rw [← Submodule.mem_span_pair, Submodule.span_insert]
-theorem oneSmulSupLeSupLe : natDegreeNeEval_2 q c d ≤ natDegreeNeEval_2 1 c d := by
-  simp only [natDegreeNeEval_2, one_smul]
+theorem oneSmulSupLeSupLe : supScaledBasisSpans q c d ≤ supScaledBasisSpans 1 c d := by
+  simp only [supScaledBasisSpans, one_smul]
   exact sup_le_sup (Submodule.span_singleton_smul_le _ _ _) (Submodule.span_singleton_smul_le _ _ _)
 
-theorem submoduleSubfieldIff (h : c ≠ d) : v ∈ natDegreeNeEval_2 1 c d ↔ v c • basisVec c + v d • basisVec d = v := by
-  rw [natDegreeNeEval_2, aevalIdentityIffZMod]
+theorem submoduleSubfieldIff (h : c ≠ d) : v ∈ supScaledBasisSpans 1 c d ↔ v c • basisVec c + v d • basisVec d = v := by
+  rw [supScaledBasisSpans, aevalIdentityIffZMod]
   refine ⟨?_, fun e => ⟨_, _, by simpa using e⟩⟩
   rintro ⟨x, y, rfl⟩
   simp [Finsupp.single_apply, h, h.symm]
 
-theorem isComplSubring (h : c ≠ d) : IsCompl (natDegreeNeEval_2 1 c d : subringInProof_5 p m) (hyp 1 c ⊓ hyp 1 d) := by
+theorem isComplSubring (h : c ≠ d) : IsCompl (supScaledBasisSpans 1 c d : subringInProof_5 p m) (hyp 1 c ⊓ hyp 1 d) := by
   refine ⟨Submodule.disjoint_def.2 fun v hvImpl hv' => ?_,
     codisjoint_iff.2 (Submodule.eq_top_iff'.2 fun v => ?_)⟩
   · obtain ⟨h1, h2⟩ := Submodule.mem_inf.1 hv'
@@ -104,12 +104,12 @@ theorem isComplSubring (h : c ≠ d) : IsCompl (natDegreeNeEval_2 1 c d : subrin
       v - (v c • basisVec c + v d • basisVec d), Submodule.mem_inf.2 ⟨subgroupZModIff.2 ?_, subgroupZModIff.2 ?_⟩,
       add_sub_cancel _ _⟩ <;> simp [Finsupp.single_apply, h, h.symm]
 
-theorem zModEqFinrankIdentity (c d i : ℕ) : (natDegreeNeEval_2 ((p : ZMod (p ^ (m + 1))) ^ (m + 1 - i)) c d : subringInProof_5 p m) =
+theorem zModEqFinrankIdentity (c d i : ℕ) : (supScaledBasisSpans ((p : ZMod (p ^ (m + 1))) ^ (m + 1 - i)) c d : subringInProof_5 p m) =
     ⨆ l ∈ ({c, d} : Finset ℕ), isHomogeneousMemAlgebraMap (ResidueGeometry.column 1 l) i := by
   rw [Finset.iSup_insert, Finset.iSup_singleton]
   rfl
 
-theorem submoduleIdentity_64 (h : c ≠ d) : valuationStrictBound (submoduleInProof_42 c (basisVec d)) (natDegreeNeEval_2 q c d) = natDegreeNeEval_2 q c d :=
+theorem submoduleIdentity_64 (h : c ≠ d) : valuationStrictBound (submoduleInProof_42 c (basisVec d)) (supScaledBasisSpans q c d) = supScaledBasisSpans q c d :=
   submoduleEqN_3 fun v hvImpl => by
     obtain ⟨x, y, rfl⟩ := aevalIdentityIffZMod.1 hvImpl
     refine Submodule.mem_sup_right (Submodule.mem_span_singleton.2 ⟨x, ?_⟩)
@@ -174,10 +174,10 @@ theorem aevalIdentityIdentity_39 (h : v ∈ N) : aevalIdentity_2 (u + v) ⊔ N =
       le_sup_right)
 
 theorem subgroupZModIdentity_4 (h : SubIffFamCondition a b c d) :
-    valuationStrictBound (subgroupZMod_16 ((p : ZMod (p ^ (m + 1))) ^ i) a b c d) (primrecGtUnpair_2 0 c d s) ⊔ natDegreeNeEval_2 1 c d =
-      primrecGtUnpair_2 i a b s ⊔ natDegreeNeEval_2 1 c d := by
-  have h1 : basisVec c + s • basisVec d ∈ natDegreeNeEval_2 1 c d := aevalIdentityIffZMod.2 ⟨1, s, by simp⟩
-  have h2 : (p : ZMod (p ^ (m + 1))) • basisVec d ∈ natDegreeNeEval_2 1 c d :=
+    valuationStrictBound (subgroupZMod_16 ((p : ZMod (p ^ (m + 1))) ^ i) a b c d) (primrecGtUnpair_2 0 c d s) ⊔ supScaledBasisSpans 1 c d =
+      primrecGtUnpair_2 i a b s ⊔ supScaledBasisSpans 1 c d := by
+  have h1 : basisVec c + s • basisVec d ∈ supScaledBasisSpans 1 c d := aevalIdentityIffZMod.2 ⟨1, s, by simp⟩
+  have h2 : (p : ZMod (p ^ (m + 1))) • basisVec d ∈ supScaledBasisSpans 1 c d :=
     aevalIdentityIffZMod.2 ⟨0, p, by rw [zero_smul, zero_add]; exact congrArg _ (one_smul _ _)⟩
   rw [subgroupZModEqAevalIdentity h, inlIdentity_26, sup_assoc, aevalIdentityIdentity_39 h2, sup_left_comm, aevalIdentityIdentity_39 h1, sup_left_comm,
     ← sup_assoc]
@@ -191,8 +191,8 @@ theorem zModDvdQ (hi : i ≤ m + 1) (h : q * (p : ZMod (p ^ (m + 1))) ^ i = 0) :
   exact ⟨t, by rw [← ZMod.natCast_zmod_val q, ht]; push_cast; rfl⟩
 
 theorem subgroupZModEqZMod (h : SubIffFamCondition a b c d) (hi : i ≤ m) :
-    valuationStrictBound (subgroupZMod_16 ((p : ZMod (p ^ (m + 1))) ^ i) a b c d) (primrecGtUnpair_2 0 c d s) ⊓ natDegreeNeEval_2 1 c d =
-      natDegreeNeEval_2 ((p : ZMod (p ^ (m + 1))) ^ (m + 1 - i)) c d := by
+    valuationStrictBound (subgroupZMod_16 ((p : ZMod (p ^ (m + 1))) ^ i) a b c d) (primrecGtUnpair_2 0 c d s) ⊓ supScaledBasisSpans 1 c d =
+      supScaledBasisSpans ((p : ZMod (p ^ (m + 1))) ^ (m + 1 - i)) c d := by
   have hP : (p : ZMod (p ^ (m + 1))) ^ (m + 1) = 0 := by
     exact_mod_cast ZMod.natCast_self (p ^ (m + 1))
   have hQP : (p : ZMod (p ^ (m + 1))) ^ (m + 1 - i) * (p : ZMod (p ^ (m + 1))) ^ i = 0 := by
@@ -222,7 +222,7 @@ theorem subgroupZModEqZMod (h : SubIffFamCondition a b c d) (hi : i ≤ m) :
   exact aevalIdentityIffZMod.2 ⟨x', z, by linear_combination (norm := module) -(hz • basisVec d) -
     hz • ((p : ZMod (p ^ (m + 1))) ^ i • basisVec b) - hQP • (z • basisVec b + x' • basisVec a)⟩
 
-theorem disjointMonoLeftEq (h : SubIffFamCondition a b c d) : (primrecGtUnpair_2 i a b s ⊔ natDegreeNeEval_2 q c d) ⊓ natDegreeNeEval_2 1 c d = natDegreeNeEval_2 q c d := by
+theorem disjointMonoLeftEq (h : SubIffFamCondition a b c d) : (primrecGtUnpair_2 i a b s ⊔ supScaledBasisSpans q c d) ⊓ supScaledBasisSpans 1 c d = supScaledBasisSpans q c d := by
   rw [sup_comm, sup_inf_assoc_of_le _ oneSmulSupLeSupLe, disjoint_iff.1
     ((isComplSubring h.cd).disjoint.symm.mono_left
       (le_inf (supLeLe_2 h.ac.symm h.toAffinePoint.symm) (supLeLe_2 h.ad.symm h.valuationLePow.symm))), sup_bot_eq]

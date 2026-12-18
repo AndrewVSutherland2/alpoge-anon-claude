@@ -65,15 +65,15 @@ theorem submoduleSpanInProof_47 (φ : X → ℝ) : (Submodule.span ℂ (U.isBoun
   | mem f hf => exact hf
   | zero => exact ⟨cGt_3 0, fun _ _ => rfl, 0, fun _ _ => by simp⟩
   | add f g _ _ hf hg =>
-    obtain ⟨hf, rEqZero, C, hC⟩ := hf
+    obtain ⟨hf, argumentInProof_438, C, hC⟩ := hf
     obtain ⟨hg, hg0, D, hD⟩ := hg
-    refine ⟨addGt_15 hf hg, fun x hx => by simp [rEqZero x hx, hg0 x hx], 2 * (C + D), fun x hx => ?_⟩
+    refine ⟨addGt_15 hf hg, fun x hx => by simp [argumentInProof_438 x hx, hg0 x hx], 2 * (C + D), fun x hx => ?_⟩
     calc ‖(f + g) x‖ ^ 2 ≤ (‖f x‖ + ‖g x‖) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) (norm_add_le _ _) 2
       _ ≤ 2 * (‖f x‖ ^ 2 + ‖g x‖ ^ 2) := add_sq_le
       _ ≤ 2 * (C + D) * Real.exp (φ x) := by linarith [hC x hx, hD x hx]
   | smul c f _ hf =>
-    obtain ⟨hf, rEqZero, C, hC⟩ := hf
-    refine ⟨hfMulApply (cGt_3 c) hf, fun x hx => by simp [rEqZero x hx], ‖c‖ ^ 2 * C, fun x hx => ?_⟩
+    obtain ⟨hf, argumentInProof_438, C, hC⟩ := hf
+    refine ⟨hfMulApply (cGt_3 c) hf, fun x hx => by simp [argumentInProof_438 x hx], ‖c‖ ^ 2 * C, fun x hx => ?_⟩
     rw [Pi.smul_apply, norm_smul, mul_pow, mul_assoc]
     exact mul_le_mul_of_nonneg_left (hC x hx) (sq_nonneg _)
 

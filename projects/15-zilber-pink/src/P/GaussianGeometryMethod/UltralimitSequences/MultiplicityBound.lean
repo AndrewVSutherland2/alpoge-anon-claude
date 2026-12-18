@@ -16,7 +16,7 @@ variable {r : ℕ} {𝔭 𝔮 : valuationSubringInProof} {u v w : ℕ → ℕ}
 theorem multiplicityBound (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) : ∀ᶠ i in (R.U : Filter ℕ), (𝔭.finInf i : ℝ) ≤ 𝔭.u i := by
   refine hWeightedHomogeneousComponent.1.mono fun i h2 => ?_
   rcases 𝔭 with u | u
-  · simp [valuationSubringInProof.finInf, valuationSubringInProof.u, coeffEqSupport]
+  · simp [valuationSubringInProof.finInf, valuationSubringInProof.u, castNatSeq]
   · have : (2 : ℝ) ≤ u i := by exact_mod_cast h2
     simp only [valuationSubringInProof.finInf, valuationSubringInProof.u, Pi.one_apply, Int.cast_one]
     linarith

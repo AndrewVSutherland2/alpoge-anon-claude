@@ -30,7 +30,7 @@ theorem maxLeMul_6 {h β : ℝ} {r : ℕ} (hh : 0 < h) (hβ : 0 < β) (hβ' : β
   have hrrImpl := mulBoundInProof_358 hβ r
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   have hValueNonneg_55 : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg l
+  have argumentInProof_405 : (0 : ℝ) ≤ l := Nat.cast_nonneg l
   set a := centerScale h
   set r' := (stepCount β r : ℝ)
   set T := max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ)
@@ -179,9 +179,9 @@ theorem cexpToNNReal_3 {h η β : ℝ} {r : ℕ} {Φ : Type} {k₀ : ℤ} (hh : 
   simp only [matrixInProof_145, PpImpl, matrixInProof_201, matrixInProof_167, idealInProof_3]
   split_ifs with hI hW hj
   · obtain ⟨-, hk0Impl, hk1Impl⟩ := expConditionBound hh hη hβ' hI
-    have hom : RampProfiles.logbPrimeSmul r η k₀ x.1.2 j k = RampProfiles.subringIdentity r x.1.2 j k := by
+    have hom : RampProfiles.rampMatrix r η k₀ x.1.2 j k = RampProfiles.subringIdentity r x.1.2 j k := by
       have hk1' : k < ⌈Real.log 2 / η⌉ := hk1Impl
-      unfold RampProfiles.logbPrimeSmul
+      unfold RampProfiles.rampMatrix
       simp [hk0Impl, hk1']
     rw [hom, toNNRealIdentity_31 (cexpNonneg_2 β hβ' r)]
     simp [RampProfiles.subringIdentity]

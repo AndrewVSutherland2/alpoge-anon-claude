@@ -81,7 +81,7 @@ theorem mvPolynomialInProof_616 {k K : Type} [Field k] [NumberField k] [Field K]
     exact hmem
 
 theorem exceptionalLeErr {k K : Type} [Field k] [NumberField k] [Field K] [CharZero K] [Algebra k K]
-    (hVolumeBound : NumberFieldCharZeroCondition_2) (hbal : CompleteVarieties.IdealSheafHeights.NumberFieldCharZeroCondition_5) {G : ℕ → ℕ} (hG : ValuationCondition G)
+    (hVolumeBound : NumberFieldCharZeroCondition_2) (hbal : CompleteVarieties.IdealSheafHeights.NumberFieldCharZeroCondition_5) {G : ℕ → ℕ} (hG : IsGrowthFunction G)
     (hLogLeZ : SizeCalculus.ModelCondition G) (hBoundaryEqCanonicalHeights : DivisorialModels.LangVojtaWith G) {ι : Type} [Fintype ι] (w : ι → K)
     (hgen : gen w = ⊤) {n m g : ℕ} (T : Fin n → ι) (ht : AlgebraicIndependent ℚ fun l => w (T l))
     (hw : ∀ o, AlgOfSize g (fun l => w (T l)) (w o)) (i0 : ι) (f : Fin (n + 1) → K)

@@ -37,7 +37,7 @@ variable {s : K.Sc} {x y : ℂ} {v w : MatrixMvPolynomialCondition n ℂ}
 theorem up {i : ℕ} (h : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 i) x) (l : i ≤ j := by omega) : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) x := subringMono h (s.up l)
 theorem evalGtIdentity (h : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) x) (h' : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) y) : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 (j + 1)) (x * y) := subringMono (subringCard_2 h h' (starIdentity (s.factorialBoundIdentity j))) (s.mulEqDiagonal j 4)
 theorem natDegreeNeEval_2 (h : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) x) (h' : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 j) y) : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 (j + 1)) (x + y) := subringMono (subringCard_3 h h' (starIdentity (s.factorialBoundIdentity j))) (s.mulEqDiagonal j 4)
-variable (c : MatrixDerivationCondition L (s.mvPolynomialInProof_3 0))
+variable (c : Small L (s.mvPolynomialInProof_3 0))
 include c
 theorem vandermondeGtDet (h : submoduleInProof_32 (s.mvPolynomialInProof_3 j) v) (h' : submoduleInProof_32 (s.mvPolynomialInProof_3 j) w) : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 (j + 2)) (∑ k, v k * w k) :=
   subringMono (sumMembership_3 (((Finset.card_fin n).trans_le c.1).trans s.up) fun k _ => evalGtIdentity (h k) (h' k)) (s.mulEqDiagonal _ 4)

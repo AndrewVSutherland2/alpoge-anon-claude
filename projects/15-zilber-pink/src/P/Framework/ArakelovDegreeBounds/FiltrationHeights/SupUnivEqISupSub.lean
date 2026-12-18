@@ -69,7 +69,7 @@ theorem matrixBound_47 (S : M.Sub ι) (T : M.Sub κ) (t : Matrix ι' ι K) (t' :
   · rw [arithmeticActionIdentity_113]
     exact specIffTop.2 ⟨_, Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (hr i), rfl⟩
 
-theorem comapLeSingleIdentity (S : M.Sub ι') (T : M.Sub κ') (t : Matrix ι' ι K) (t' : Matrix κ' κ K) :
+theorem rectProd_comap_le_comap_kronecker (S : M.Sub ι') (T : M.Sub κ') (t : Matrix ι' ι K) (t' : Matrix κ' κ K) :
     (S.comap t).rectProd (T.comap t') ≤ (S.rectProd T).comap (t ⊗ₖ t') :=
   comapIff.1 <| (matrixBound_47 _ _ t t').trans <|
     singleIdentityBound_3 ((galoisConnectionSub_2 t).l_u_le S) ((galoisConnectionSub_2 t').l_u_le T)

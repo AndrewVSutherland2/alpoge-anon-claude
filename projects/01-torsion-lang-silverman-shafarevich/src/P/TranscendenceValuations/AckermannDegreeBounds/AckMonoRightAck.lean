@@ -28,14 +28,14 @@ theorem ackBound_9 (h : 3 ≤ i) (k x : ℕ) : iteratedTower k x ≤ (ack i)^[k]
 theorem containsSpecialLinearLeTrans (h : 3 ≤ i) (k : ℕ) : Bd i (k + 6) (T k) := fun x => by
   have b : IsLarge (iteratedTower 5 x) := le_trans (by simp [iteratedTower]) (succPowLePowRightLe 5 x.zero_le)
   rw [T]
-  exact ((succPowLePowRightLe k ((Le.add (j := 0) (Le.subInProof_2 (xBound 5 x)) (Le.mvPolynomialOfNat le_rfl) b).trans_eq (addIdentity_19 _ _ _))).trans_eq (addIdentity_19 _ _ _)).trans
+  exact ((succPowLePowRightLe k ((Le.add (j := 0) (Le.subInProof_2 (xBound 5 x)) (Le.of_le_65536' le_rfl) b).trans_eq (addIdentity_19 _ _ _))).trans_eq (addIdentity_19 _ _ _)).trans
     (ackBound_9 h _ _)
 theorem Bd.valuationBound_10 (h : Bd i c f) (i3Impl : 3 ≤ i) (k : ℕ) (hc : c ≤ 65536 := by omega) : Bd (i + 1) (1 + (k + 2 + 6)) fun x => f^[T k x] x :=
-  fun x => ((ackBound_7 (ack_mono_right i) h _ x).trans ((ackIdentity _ _ _).trans (ack_mono_right _ (cMFieldProperties 2 k ((Le.subInProof_2 (xBound_2 _ _)).add
-    ((Le.mvPolynomialOfNat hc).mul (Le.subInProof_2 le_rfl))))))).trans (Bd.comp (c := 1) (f := ack (i + 1)) (fun _ => le_rfl) (containsSpecialLinearLeTrans (by omega) (k + 2)) x)
+  fun x => ((ackBound_7 (ack_mono_right i) h _ x).trans ((ackIdentity _ _ _).trans (ack_mono_right _ (le_T_of_tower_bound 2 k ((Le.subInProof_2 (xBound_2 _ _)).add
+    ((Le.of_le_65536' hc).mul (Le.subInProof_2 le_rfl))))))).trans (Bd.comp (c := 1) (f := ack (i + 1)) (fun _ => le_rfl) (containsSpecialLinearLeTrans (by omega) (k + 2)) x)
 theorem ackBoundLeRfl : Bd 4 17 W := fun x => by
   rw [W]
-  exact ((ackBound_9 le_rfl _ _).trans ((ackIdentity _ _ _).trans (ack_mono_right _ (cMFieldProperties 1 9 (Le.add Le.ackBound (Le.subInProof_2 le_rfl)))))).trans
+  exact ((ackBound_9 le_rfl _ _).trans ((ackIdentity _ _ _).trans (ack_mono_right _ (le_T_of_tower_bound 1 9 (Le.add Le.of_le_65536 (Le.subInProof_2 le_rfl)))))).trans
     (Bd.comp (c := 1) (f := ack 4) (fun _ => le_rfl) (containsSpecialLinearLeTrans (by omega) 10) x)
 theorem ackLeTrans (k x : ℕ) (h : k ≤ 10 := by omega) : T k x ≤ ack 6 x := by
   have a : x + (k + 6) ≤ ack 5 x := by
@@ -50,11 +50,11 @@ theorem ackBound {N δ d M : ℕ} (two : 2 ≤ δ) (d1 : 0 < d) (hM : M ≤ ((N 
     T 9 ((monotoneAffineHeight subMembership)^[M + 2] (M + δ + (d + 1))) + 2 ≤ ack 7 (N + δ + d) := by
   obtain ⟨n, hn⟩ : ∃ n, N + δ + d = n + 3 := Nat.exists_eq_add_of_le' (by omega)
   have b : Bd 5 _ (monotoneAffineHeight subMembership) := (containsSpecialLinearLeTrans (by omega) 12).comp ((ackBoundLeRfl.valuationBound_10 (by omega) 110).comp (containsSpecialLinearLeTrans (by omega) 40))
-  replace hM : M ≤ T 4 (n + 3) := hM.trans (cMFieldProperties 4 0 ((((Le.subInProof_2 (cardLeMinpoly 0)).add Le.ackBound).mul (Le.subInProof_2 (cardLeMinpoly 0))).pow (Le.subInProof_2 (cardLeMinpoly 0))))
+  replace hM : M ≤ T 4 (n + 3) := hM.trans (le_T_of_tower_bound 4 0 ((((Le.subInProof_2 (le_T_of_le 0)).add Le.of_le_65536).mul (Le.subInProof_2 (le_T_of_le 0))).pow (Le.subInProof_2 (le_T_of_le 0))))
   rw [hn, ack_succ_succ, ack_succ_succ, ack_succ_succ]
-  exact ((cMFieldProperties 1 9 ((Le.subInProof_2 le_rfl).add Le.ackBound) le_rfl).trans (ackLeTrans _ _)).trans (ack_mono_right _ (((ackBound_7 (ack_mono_right 5) b _ _).trans
-    (ackIdentity _ _ _)).trans (ack_mono_right _ (((cMFieldProperties 3 4 ((((Le.subInProof_2 hM).add (Le.subInProof_2 (cardLeMinpoly 4))).add (Le.subInProof_2 (cardLeMinpoly 4))).add
-      (Le.mul Le.ackBound ((Le.subInProof_2 hM).add Le.ackBound))) le_rfl).trans (ackLeTrans _ _)).trans (ack_mono_right _ (by
+  exact ((le_T_of_tower_bound 1 9 ((Le.subInProof_2 le_rfl).add Le.of_le_65536) le_rfl).trans (ackLeTrans _ _)).trans (ack_mono_right _ (((ackBound_7 (ack_mono_right 5) b _ _).trans
+    (ackIdentity _ _ _)).trans (ack_mono_right _ (((le_T_of_tower_bound 3 4 ((((Le.subInProof_2 hM).add (Le.subInProof_2 (le_T_of_le 4))).add (Le.subInProof_2 (le_T_of_le 4))).add
+      (Le.mul Le.of_le_65536 ((Le.subInProof_2 hM).add Le.of_le_65536))) le_rfl).trans (ackLeTrans _ _)).trans (ack_mono_right _ (by
         have := add_lt_ack (6 + 1) n; omega))))))
 
 open ProjectivizationRepTheory.KillingFormToSubmoduleCondition UniformBoundedness.S in
@@ -77,7 +77,7 @@ theorem top : HImageDisjointAckConditionCondition := fun red no N δ two K _ _ f
         (mul_le_mul_of_nonneg_left (hC n) (by positivity)).trans ?_⟩
       rw [mul_add, ← mul_assoc, ← Nat.cast_succ]
       exact add_le_add (mul_le_of_le_one_left (by positivity) hx) le_rfl))
-  obtain ⟨_, _, k, D, o⟩ := red subMembership (fun _ _ h => powBoundInProof_284 (unfoldContainsSpecialLinearLe le_rfl h) h) (fun k => powBoundInProof_284 (Nat.zero_le _) le_rfl) M δ _ _ _ two le_rfl
+  obtain ⟨_, _, k, D, o⟩ := red subMembership (fun _ _ h => powBoundInProof_284 (T_mono le_rfl h) h) (fun k => powBoundInProof_284 (Nat.zero_le _) le_rfl) M δ _ _ _ two le_rfl
     le_rfl S
   exact no _ _ _ D k o
 

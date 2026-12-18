@@ -42,7 +42,7 @@ theorem subtypeSubring (lv : F.MemCongruenceSubgroupIff) : CastMatrixCondition_2
   have z := aevalInProof_4 (Int.castRingHom ℚ) Int.cast_injective a
   have k : ∀ γ : memPts D.n, MvPolynomialIsHomogeneousCondition D.L γ.1 → ∀ y ∈ D.X, arithmeticAction γ y ∈ D.X → arithmeticAction γ '' D.X ⊆ D.X := fun γ a y u v =>
     ((isPreconnected_connectedComponentIn.image _ (continuous_const.matrix_mulVec continuous_id).continuousOn).subset_connectedComponentIn
-      ⟨y, u, rfl⟩ (Set.forall_mem_image.2 fun _ t => (mapMatrixInProof (Int.castRingHom ℝ) a).pts (idealIdentityIdentity γ).1
+      ⟨y, u, rfl⟩ (Set.forall_mem_image.2 fun _ t => (mapMatrixInProof (Int.castRingHom ℝ) a).mulVec_mem_periodPoints (idealIdentityIdentity γ).1
         (connectedComponentIn_subset _ _ t))).trans (connectedComponentIn_eq v).ge
   replace v : arithmeticAction γ y ∈ D.X := TorCondition.matrixEqArithmeticAction γ ▸ v
   exact ⟨γ, mvPolynomialInProof_2.subMembershipMembership lv ⟨z, (k γ z y u v).antisymm fun x t => ⟨_, k γ⁻¹ (z.fderivIdentity γ.mul_inv) _ v ((arithmeticActionIdentity_2 γ y).symm ▸ u) ⟨x, t, rfl⟩,

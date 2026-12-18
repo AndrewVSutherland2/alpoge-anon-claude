@@ -150,7 +150,7 @@ theorem ringHomEqSupport [Fintype ι] (a b c d : ι → ℂ) (q w : ℕ) : ∃ f
   simp only [Polynomial.eval_pow, Polynomial.eval_prod, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_C,
     Polynomial.eval_X, div_mul_eq_mul_div]
 theorem pNeNatDegree_2 (lv : F.MemCongruenceSubgroupIff) (ho : CastGtContinuousOnCondition) (nu : PrimrecPrimrecRelCondition_2) [Fintype κ'] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {t : MatrixMvPolynomialCondition D.n ℝ → κ' → ℂ} {w k q : ℕ}
-    (singleMembership : Λ.relIndex (D.subMembership M) ≠ 0) (finsuppStrictBound : 0 < w) (q0 : 0 < q) (t0 : ∀ y ∈ D.X, t y ≠ 0)
+    (singleMembership : Λ.relIndex (D.subMembership M) ≠ 0) (argumentInProof_399 : 0 < w) (q0 : 0 < q) (t0 : ∀ y ∈ D.X, t y ≠ 0)
     (full : ∀ j f, D.subringInProof_4 M (w * j) f → ∃ P : MvPolynomial κ ℂ, P.IsHomogeneous j ∧ ∀ y ∈ D.X, f y = eval (θ y) P)
     (G : ∀ Ξ : Finset _, ↑Ξ ⊆ D.X → ∃ G : _ → ℂ, (∀ y ∈ Ξ, G y ≠ 0) ∧ ∀ P : MvPolynomial κ' ℂ, P.IsHomogeneous q →
       (fun y => G y * eval (t y) P) ∈ submoduleInProof_342 Λ k) {x} (hx : x ∈ D.X) {σ : ℂ} (n : σ • θ x ≠ 0) {u : κ' → ℂ} (u0 : u ≠ 0)
@@ -187,7 +187,7 @@ theorem pNeNatDegree_2 (lv : F.MemCongruenceSubgroupIff) (ho : CastGtContinuousO
   rw [this]
   by_cases z : t y i₀ = 0
   · simp [z]
-  refine mul_eq_zero_of_right _ ((ringHomEqMatrix _ _).trans ((pow_eq_zero_iff finsuppStrictBound.ne').2 (Finset.prod_eq_zero (Finset.mem_univ i₁)
+  refine mul_eq_zero_of_right _ ((ringHomEqMatrix _ _).trans ((pow_eq_zero_iff argumentInProof_399.ne').2 (Finset.prod_eq_zero (Finset.mem_univ i₁)
     (div_eq_zero_iff.2 (.inl (((continuousLinearMapInProof _).2 _ h₁ y v).trans ?_))))))
   simp only [mul_div_cancel₀ _ z, sub_self, zero_pow q0.ne', mul_zero]
 end PureShimuraBounds.CanonicalModels.LieRelIndexTheory

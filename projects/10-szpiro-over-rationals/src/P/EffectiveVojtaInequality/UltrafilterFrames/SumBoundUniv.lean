@@ -132,7 +132,7 @@ private theorem sumBound_195 {K : Type} [Field K] [CharZero K] {τ : Type} [Fint
   classical
   have hS : ∀ (F : Type) [Field F] [NumberField F] (z : PointImpl K F), 0 ≤ ∑ i, ht (z.val (y i)) :=
     fun F _ _ z => Finset.sum_nonneg fun i _ => valueNonneg_2 _
-  have differentiableOnEqExp : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have argumentInProof_397 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   induction hf using IntermediateField.adjoin_induction with
   | mem x hx =>
     obtain ⟨i, rfl⟩ := hx
@@ -142,12 +142,12 @@ private theorem sumBound_195 {K : Type} [Field K] [CharZero K] {τ : Type} [Fint
     linarith
   | algebraMap r =>
     rw [eq_ratCast (algebraMap ℚ K) r]
-    refine ⟨{(r : K)}, (r.num.natAbs + r.den) * Real.log 2, mul_nonneg (by positivity) differentiableOnEqExp,
+    refine ⟨{(r : K)}, (r.num.natAbs + r.den) * Real.log 2, mul_nonneg (by positivity) argumentInProof_397,
       fun F _ _ z hz => ⟨hz _ (Finset.mem_singleton_self _), ?_⟩⟩
     rw [cIdentity z r (hz _ (Finset.mem_singleton_self _))]
     have h := numBoundInProof_3 (F := F) r
     have h' := hS F z
-    have hc : 0 ≤ ((r.num.natAbs : ℝ) + r.den) * Real.log 2 := mul_nonneg (by positivity) differentiableOnEqExp
+    have hc : 0 ≤ ((r.num.natAbs : ℝ) + r.den) * Real.log 2 := mul_nonneg (by positivity) argumentInProof_397
     nlinarith [mul_nonneg hc h']
   | add x x' _ _ ih ih' =>
     obtain ⟨G, C, hC, h⟩ := ih
@@ -159,7 +159,7 @@ private theorem sumBound_195 {K : Type} [Field K] [CharZero K] {τ : Type} [Fint
     rw [addNePadicValRat z hx hx']
     have s := addLeLog_2 (z.val x) (z.val x')
     have h0 := hS F z
-    nlinarith [mul_nonneg differentiableOnEqExp h0]
+    nlinarith [mul_nonneg argumentInProof_397 h0]
   | mul x x' _ _ ih ih' =>
     obtain ⟨G, C, hC, h⟩ := ih
     obtain ⟨G', C', hC', h'⟩ := ih'

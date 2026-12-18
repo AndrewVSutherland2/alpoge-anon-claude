@@ -28,7 +28,7 @@ theorem avoidsCenters_2 : AvoidsCenters → NumberFieldCardCondition_15 := by
   set Φ : ι → (MvPolynomial (Fin G) (𝓞 L))[X] := fun i => (P i).integralNormalization
   set r : ι → MvPolynomial (Fin G) (𝓞 L) :=
     fun i => (Φ i).resultant (Polynomial.derivative (Φ i))
-  have hAlgebraMapNeZero : ∀ i, l i ≠ 0 := fun i => Polynomial.leadingCoeff_ne_zero.mpr (hP0 i)
+  have argumentInProof_405 : ∀ i, l i ≠ 0 := fun i => Polynomial.leadingCoeff_ne_zero.mpr (hP0 i)
   have hr0 : ∀ i, r i ≠ 0 := fun i =>
     integralNormalizationNeZero _ (by rw [← hrel i]; exact (hvImpl i).1)
   have hNatDegreeLeG : ∀ i, (Φ i).natDegree = (P i).natDegree :=
@@ -37,7 +37,7 @@ theorem avoidsCenters_2 : AvoidsCenters → NumberFieldCardCondition_15 := by
     fun i => (Polynomial.natDegree_derivative_le _).trans (by rw [hNatDegreeLeG]; have := hNatDegreeIdentity_4 i; omega)
   set D : ℕ := Fintype.card ι * (δ + 2 * δ * (δ + δ * δ)) with hD
   set Q := ∏ i, l i * r i with hQEqAdd
-  have hAevalGtElim : Q ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => mul_ne_zero (hAlgebraMapNeZero i) (hr0 i)
+  have hAevalGtElim : Q ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i _ => mul_ne_zero (argumentInProof_405 i) (hr0 i)
   have hNatDegreeEqFinrank : ∀ i k, ((Φ i).coeff k).totalDegree ≤ δ + δ * δ := fun i k =>
     integralNormalizationLeAdd _ (fun k => coeffBound_19 _ k) (hNatDegreeIdentity_4 i) k
   have conjInProof_4 : Q.totalDegree ≤ D := by
@@ -147,7 +147,7 @@ theorem avoidsCenters_2 : AvoidsCenters → NumberFieldCardCondition_15 := by
       _ ≤ M ^ 3 * M ^ 6 * (1 + H) := by gcongr
       _ = (t + 2) ^ 9 * (1 + H) := by rw [hM]; ring
   · rw [hrel i, Polynomial.leadingCoeff_map_of_injective hinj,
-      Polynomial.integralNormalization_map _ _ ((map_ne_zero_iff _ hinj).mpr (hAlgebraMapNeZero i))]
+      Polynomial.integralNormalization_map _ _ ((map_ne_zero_iff _ hinj).mpr (argumentInProof_405 i))]
     obtain ⟨p, q, -, -, e⟩ := Polynomial.exists_mul_add_mul_eq_C_resultant (Φ i)
       (Polynomial.derivative (Φ i)) le_rfl le_rfl (Or.inl (by rw [hNatDegreeLeG]; have := hNatDegreeLeN i; omega))
     refine ⟨(Polynomial.monic_integralNormalization (hP0 i)).map _, ?_,

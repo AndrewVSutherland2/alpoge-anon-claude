@@ -22,8 +22,8 @@ theorem ePosInProof_3 [DecidableEq ρ] [Nonempty ρ] {s : FilteredColumnSystem B
   let ⟨i, _⟩ := hs.2 (Classical.arbitrary ρ)
   (hs.1 i).2.2.1
 
-theorem tendstoAtTop_2 : Tendsto (fun p : ℕ × ℕ => derivMemW p.2) filterInProof_2 (𝓝 0) := by
-  have h1 : Tendsto derivMemW atTop (𝓝 0) := Real.sqrt_zero ▸
+theorem tendstoAtTop_2 : Tendsto (fun p : ℕ × ℕ => dyadicScale p.2) filterInProof_2 (𝓝 0) := by
+  have h1 : Tendsto dyadicScale atTop (𝓝 0) := Real.sqrt_zero ▸
     (tendsto_const_nhds.div_atTop (tendsto_pow_atTop_atTop_of_one_lt (one_lt_two (α := ℝ)))).sqrt
   exact h1.comp (tendsto_atTop.2 fun j => (valuePos_37 j).mono fun _ h => h.2)
 
@@ -32,7 +32,7 @@ theorem tendstoGtFilter : Tendsto (fun p : ℕ × ℕ => (p.1 : ℝ)) filterInPr
     ((tendsto_natCast_atTop_atTop.eventually_ge_atTop a).mono fun _ h => .of_forall fun _ => h)
 
 theorem aLeB_16 {f g : ℕ × ℕ → ℝ} {a b : ℝ} (hf : Tendsto f ultrafilterInProof (𝓝 a)) (hg : Tendsto g ultrafilterInProof (𝓝 b))
-    (K K' : ℝ) (h : ∀ᶠ p in filterInProof_2, f p ≤ g p + K * derivMemW p.2 + K' / p.1) : a ≤ b := by
+    (K K' : ℝ) (h : ∀ᶠ p in filterInProof_2, f p ≤ g p + K * dyadicScale p.2 + K' / p.1) : a ≤ b := by
   have hU : (ultrafilterInProof : Filter (ℕ × ℕ)) ≤ filterInProof_2 := Ultrafilter.of_le _
   have h1 := (hg.add ((tendstoAtTop_2.mono_left hU).const_mul K)).add
     ((tendsto_const_nhds (x := K')).div_atTop (tendstoGtFilter.mono_left hU))
@@ -52,10 +52,10 @@ theorem univIdentity_21 {p : ℕ × ℕ} (hp : 0 < p.1) : (Φ.Φ p).g univ = (Φ
   exact Set.ext fun _ => ⟨fun ⟨v, h⟩ => ⟨v, h⟩, fun ⟨v, h⟩ => ⟨⟨v, mem_univ v⟩, h⟩⟩
 
 theorem addBound_218 (hE : ∀ e ∈ E, 0 < e) :
-    ∃ K : ℝ, ∀ p : ℕ × ℕ, 0 < p.1 → p.1 ≤ (Φ.Φ p).G ∧ (Φ.Φ p).G ≤ p.1 + K * derivMemW p.2 :=
+    ∃ K : ℝ, ∀ p : ℕ × ℕ, 0 < p.1 → p.1 ≤ (Φ.Φ p).G ∧ (Φ.Φ p).G ≤ p.1 + K * dyadicScale p.2 :=
   (flatBound hE).imp fun _ h p hp => Φ.singleIdentity_14 p hp ▸ h p.2 p.1 p.1.cast_nonneg
 
-theorem mulBoundInProof_80 (hE : ∀ e ∈ E, 0 < e) : ∃ K : ℝ, ∀ p : ℕ × ℕ, (Φ.Φ p).g (algebraMapIdentity E) ≤ K * derivMemW p.2 := by
+theorem mulBoundInProof_80 (hE : ∀ e ∈ E, 0 < e) : ∃ K : ℝ, ∀ p : ℕ × ℕ, (Φ.Φ p).g (algebraMapIdentity E) ≤ K * dyadicScale p.2 := by
   obtain ⟨n, e, he⟩ := strictMonoEqUniv hE
   have : Nonempty (algebraMapIdentity E) := ⟨⟨_, inlMembership_2⟩⟩
   exact ⟨e (Fin.last n), fun p =>

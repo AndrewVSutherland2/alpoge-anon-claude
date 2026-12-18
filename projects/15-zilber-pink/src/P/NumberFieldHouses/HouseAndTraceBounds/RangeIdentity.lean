@@ -175,7 +175,7 @@ lemma infinitePlaceLeFinrank_2 (a : 𝓞 F) (ha : a ≠ 0) (A : ℝ) (hA : house
     have h2 := Real.log_le_log (hpos w) h1
     rw [Real.log_exp] at h2
     linarith
-  · have differentiableOnEqExp : Real.log (∏ w : InfinitePlace F, w (a : F) ^ w.mult) =
+  · have argumentInProof_397 : Real.log (∏ w : InfinitePlace F, w (a : F) ^ w.mult) =
         ∑ w : InfinitePlace F, (w.mult : ℝ) * Real.log (w (a : F)) := by
       rw [Real.log_prod (fun w _ => pow_ne_zero _ (hpos w).ne')]
       simp [Real.log_pow]
@@ -189,7 +189,7 @@ lemma infinitePlaceLeFinrank_2 (a : 𝓞 F) (ha : a ≠ 0) (A : ℝ) (hA : house
           ∑ w : InfinitePlace F, (w.mult : ℝ) * Real.log (w (a : F)) := by
       rw [Finset.sum_mul, ← Finset.sum_sub_distrib]
       exact Finset.sum_congr rfl fun w _ => by ring
-    rw [hsplit, hd, ← differentiableOnEqExp]
+    rw [hsplit, hd, ← argumentInProof_397]
     linarith
 
 lemma coeffDistinct (a : 𝓞 F) (ha : a ≠ 0) (A : ℝ) (hA : house (a : F) ≤ Real.exp A) :

@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.SpanIdentity
 public import P.GaloisReductionEstimates.EquivariantFamilies.SubmoduleMatrix2
 public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoi
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
-public import P.ResidueGeometry.ScaleRegimes.DerivIdealSheafIteratePowLe
+public import P.ResidueGeometry.ScaleRegimes.ScaleInequalitiesAndSampling
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.LocLeAdd
 
 @[expose] public section
@@ -83,17 +83,17 @@ theorem submoduleMatrix_148 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ul
   set x : matrixInProof_2 κ m → w.A.M.F := fun α => (J α).Y fun o => V o α with hx
   set y : matrixInProof_2 κ m → w.A.M.F := fun α => (J₂ α).Y (W α) with hy
   set z : matrixInProof_2 κ m → w.A.M.F := fun α => (J₂ α).Y (W₂ α) with hz
-  set submoduleZMod_2 : matrixInProof_2 κ m → w.A.M.F := fun α => entropyFiltration w.A.toGaussianGeometry fun o => D o α with hFMemIntermediateField
+  set argumentInProof_439 : matrixInProof_2 κ m → w.A.M.F := fun α => entropyFiltration w.A.toGaussianGeometry fun o => D o α with hFMemIntermediateField
   have hgoal : dist ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)) ⊞₂
         entropyFiltration w.A.toGaussianGeometry D)
       ((FamImpl.pi fun α => (J₂ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o α => D o α + (((B' o α).val : ℕ) : ZMod (Q₂ α)) +
           ((matrixInProof_47 𝓔 N (X o) α : ℤ) : ZMod (Q₂ α))) ⊞₂ entropyFiltration w.A.toGaussianGeometry D) =
-      dist (boxSum Finset.univ x ⊞₂ boxSum Finset.univ submoduleZMod_2) (boxSum Finset.univ z ⊞₂ boxSum Finset.univ submoduleZMod_2) := by
+      dist (boxSum Finset.univ x ⊞₂ boxSum Finset.univ argumentInProof_439) (boxSum Finset.univ z ⊞₂ boxSum Finset.univ argumentInProof_439) := by
     rw [hF]; rfl
   rw [hgoal]
   set submoduleExpIdentity_31 : ∀ α : matrixInProof_2 κ m, MixedSampleSpace → ZMod (Q₂ α) × ZMod (Q α.2) := fun α o => (D o α, V o α) with hBoundedDegreeIdentity
   have hmem : ∀ α, x α ∈ submoduleMatrix_14 w.A (submoduleExpIdentity_31 α) ∧ y α ∈ submoduleMatrix_14 w.A (submoduleExpIdentity_31 α) ∧
-      submoduleZMod_2 α ∈ submoduleMatrix_14 w.A (submoduleExpIdentity_31 α) := by
+      argumentInProof_439 α ∈ submoduleMatrix_14 w.A (submoduleExpIdentity_31 α) := by
     intro α
     refine ⟨⟨((J α).fix _ (hVs.1 α)).mono fun o o' h => congrArg Prod.snd h, (J α).mean _ (hVs.1 α)⟩,
       ⟨((J₂ α).fix _ (hIsUnitEqBy α)).mono fun o o' h => ?_, (J₂ α).mean _ (hIsUnitEqBy α)⟩,
@@ -102,16 +102,16 @@ theorem submoduleMatrix_148 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ul
       have h2 : V o α = V o' α := congrArg Prod.snd h
       simp only [hW, mvPolynomialPolynomial_2, lieLeNorm, h1, h2]
     · simpa using FamImpl.valueEqZero_61 (w := w) (1 : ℝ≥0) _ (hDs.1 α)
-  have hxf : ∀ α, x α ⊞₂ submoduleZMod_2 α ∈ submoduleMatrix_14 w.A (submoduleExpIdentity_31 α) := fun α =>
+  have hxf : ∀ α, x α ⊞₂ argumentInProof_439 α ∈ submoduleMatrix_14 w.A (submoduleExpIdentity_31 α) := fun α =>
     ⟨ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory.submoduleMatrixGt (hmem α).1.1 (hmem α).2.2.1, by
       rw [L2Filtration.addIdentity, (hmem α).1.2, (hmem α).2.2.2, add_zero]⟩
-  have hyf : ∀ α, y α ⊞₂ submoduleZMod_2 α ∈ submoduleMatrix_14 w.A (submoduleExpIdentity_31 α) := fun α =>
+  have hyf : ∀ α, y α ⊞₂ argumentInProof_439 α ∈ submoduleMatrix_14 w.A (submoduleExpIdentity_31 α) := fun α =>
     ⟨ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory.submoduleMatrixGt (hmem α).2.1.1 (hmem α).2.2.1, by
       rw [L2Filtration.addIdentity, (hmem α).2.1.2, (hmem α).2.2.2, add_zero]⟩
   have hxy := (distIdentity_18 w.A hci hxf hyf).1
   rw [← (distIdentity_18 w.A hci (fun α => (hmem α).1) (fun α => (hmem α).2.2)).2,
     ← (distIdentity_18 w.A hci (fun α => (hmem α).2.1) (fun α => (hmem α).2.2)).2] at hxy
-  have hA : ∀ α, dist (y α ⊞₂ submoduleZMod_2 α) (x α ⊞₂ submoduleZMod_2 α) ≤ 50 * sc.e := fun α => by
+  have hA : ∀ α, dist (y α ⊞₂ argumentInProof_439 α) (x α ⊞₂ argumentInProof_439 α) ≤ 50 * sc.e := fun α => by
     have hIndepIdentity_77 : Indep (fun o => V o α) (fun o => D o α) :=
       ((indepIff (E := fun o => D o α) (E' := fun o => V o α)).1 (hcu α)).2.2.symm
     have hCastPosIdentity_3 : (0 : ℝ) < Q₂ α := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (Q₂ α))
@@ -154,12 +154,12 @@ theorem submoduleMatrix_148 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ul
       ring
     simp only [lieLeNorm, hMulIdentity_14]
   have hb₁ : 0 ≤ 50 * sc.e := by have := sc.valuePos; positivity
-  have hd1Impl : dist (boxSum Finset.univ x ⊞₂ boxSum Finset.univ submoduleZMod_2) (boxSum Finset.univ y ⊞₂ boxSum Finset.univ submoduleZMod_2) ≤
+  have hd1Impl : dist (boxSum Finset.univ x ⊞₂ boxSum Finset.univ argumentInProof_439) (boxSum Finset.univ y ⊞₂ boxSum Finset.univ argumentInProof_439) ≤
       √M * (50 * sc.e) := by
-    have hsq : dist (boxSum Finset.univ x ⊞₂ boxSum Finset.univ submoduleZMod_2) (boxSum Finset.univ y ⊞₂ boxSum Finset.univ submoduleZMod_2) ^ 2 ≤
+    have hsq : dist (boxSum Finset.univ x ⊞₂ boxSum Finset.univ argumentInProof_439) (boxSum Finset.univ y ⊞₂ boxSum Finset.univ argumentInProof_439) ^ 2 ≤
         (√M * (50 * sc.e)) ^ 2 := by
       rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _), hxy]
-      calc ∑ α, dist (x α ⊞₂ submoduleZMod_2 α) (y α ⊞₂ submoduleZMod_2 α) ^ 2 ≤ ∑ _α : matrixInProof_2 κ m, (50 * sc.e) ^ 2 :=
+      calc ∑ α, dist (x α ⊞₂ argumentInProof_439 α) (y α ⊞₂ argumentInProof_439 α) ^ 2 ≤ ∑ _α : matrixInProof_2 κ m, (50 * sc.e) ^ 2 :=
             Finset.sum_le_sum fun α _ => by
               refine pow_le_pow_left₀ dist_nonneg ?_ 2
               rw [dist_comm]
@@ -167,7 +167,7 @@ theorem submoduleMatrix_148 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ul
         _ = M * (50 * sc.e) ^ 2 := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     have h := Real.sqrt_le_sqrt hsq
     rwa [Real.sqrt_sq dist_nonneg, Real.sqrt_sq (by positivity)] at h
-  have hd2Impl : dist (boxSum Finset.univ y ⊞₂ boxSum Finset.univ submoduleZMod_2) (boxSum Finset.univ z ⊞₂ boxSum Finset.univ submoduleZMod_2) ≤
+  have hd2Impl : dist (boxSum Finset.univ y ⊞₂ boxSum Finset.univ argumentInProof_439) (boxSum Finset.univ z ⊞₂ boxSum Finset.univ argumentInProof_439) ≤
       M * (20 * sc.e + 20 * binEntropyBound (2 * t + 2 * sc.τ) sc.T) := by
     refine (distBound _ _ _ _).trans ?_
     rw [dist_self, add_zero]
@@ -176,9 +176,9 @@ theorem submoduleMatrix_148 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ul
           Finset.sum_le_sum fun α _ => hB α
       _ = M * (20 * sc.e + 20 * binEntropyBound (2 * t + 2 * sc.τ) sc.T) := by
           rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  calc dist (boxSum Finset.univ x ⊞₂ boxSum Finset.univ submoduleZMod_2) (boxSum Finset.univ z ⊞₂ boxSum Finset.univ submoduleZMod_2)
-      ≤ dist (boxSum Finset.univ x ⊞₂ boxSum Finset.univ submoduleZMod_2) (boxSum Finset.univ y ⊞₂ boxSum Finset.univ submoduleZMod_2) +
-        dist (boxSum Finset.univ y ⊞₂ boxSum Finset.univ submoduleZMod_2) (boxSum Finset.univ z ⊞₂ boxSum Finset.univ submoduleZMod_2) :=
+  calc dist (boxSum Finset.univ x ⊞₂ boxSum Finset.univ argumentInProof_439) (boxSum Finset.univ z ⊞₂ boxSum Finset.univ argumentInProof_439)
+      ≤ dist (boxSum Finset.univ x ⊞₂ boxSum Finset.univ argumentInProof_439) (boxSum Finset.univ y ⊞₂ boxSum Finset.univ argumentInProof_439) +
+        dist (boxSum Finset.univ y ⊞₂ boxSum Finset.univ argumentInProof_439) (boxSum Finset.univ z ⊞₂ boxSum Finset.univ argumentInProof_439) :=
         dist_triangle _ _ _
     _ ≤ √M * (50 * sc.e) + M * (20 * sc.e + 20 * binEntropyBound (2 * t + 2 * sc.τ) sc.T) := add_le_add hd1Impl hd2Impl
 

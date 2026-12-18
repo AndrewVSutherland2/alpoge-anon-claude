@@ -41,8 +41,8 @@ theorem charZeroCharZeroOfInjectiveAlgebra_18 : SmoothHypersurfacesProjectiveDat
   have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap k Ω).injective
   have ch (i a) := differentialEqAevalAeval o.vEqZero tendstoGtAtTop f (η i) (fun a h => mvPowerSeriesPderiv a h i) a
   have hAevalGt : evalInProof η y ≠ 0 := fun h => by
-    obtain ⟨w, finsuppStrictBound, e⟩ := exists_vecMul_eq_zero_iff.2 h
-    refine finsuppStrictBound (funext (Fintype.linearIndependent_iff.1 natDegreeEqQ.ind w (Derivation.ext fun a => ?_)))
+    obtain ⟨w, argumentInProof_399, e⟩ := exists_vecMul_eq_zero_iff.2 h
+    refine argumentInProof_399 (funext (Fintype.linearIndependent_iff.1 natDegreeEqQ.ind w (Derivation.ext fun a => ?_)))
     rw [← Derivation.coeFnAddMonoidHom_apply (∑ j, w j • η j), map_sum, Finset.sum_apply]
     change ∑ i, w i * η i a = 0
     simp only [ch _ a, Finset.mul_sum, ← mul_assoc]
@@ -77,20 +77,20 @@ theorem charZeroCharZeroOfInjectiveAlgebra_18 : SmoothHypersurfacesProjectiveDat
     · obtain ⟨u', h, q⟩ := g' _ _ u i natDegreeBound pMemIdeal
       simpa using le_max_of_le_right (b := 1) (valuationLePow p M G _ u' 1 q (k1Impl p u' h))
     have comapInProof : KillKillData Ω (X.O p) := ⟨(o.uniformBounds k E f₀.fg _ _ u i natDegreeBound).1.1, pMemIdeal⟩
-    have hAlgebraMapNeZero_2 : 0 < X.A.v p (e (u i)) := (X.A.v p).pos ((map_ne_zero e).2 un.1)
+    have argumentInProof_406 : 0 < X.A.v p (e (u i)) := (X.A.v p).pos ((map_ne_zero e).2 un.1)
     have isUnitInProof_122 : X.A.v p (e (u i)) < 1 := not_le.1 fun h => un.2.1.not_ge (by simpa using ((X.germ p).val 1 (u i)).1 (by simpa using h))
     obtain h | ⟨u', i', mvPolynomialInProof_181, subfieldIdentity_3⟩ := o.valuationIff Ω E f.fg _ y D f _ comapInProof
     · obtain ⟨N, hN⟩ := exists_pow_lt_of_lt_one (pos p) isUnitInProof_122
       obtain ⟨u', h, q⟩ := h (u i ^ N)⁻¹
       have := valuationLePow p 1 (u i ^ N)⁻¹ 1 u' 1 (by rwa [map_one]) (k1Impl p u' h)
-      simp only [map_inv₀, map_pow, pow_one, map_one, mul_one, inv_mul_le_one₀ (pow_pos hAlgebraMapNeZero_2 N)] at this
+      simp only [map_inv₀, map_pow, pow_one, map_one, mul_one, inv_mul_le_one₀ (pow_pos argumentInProof_406 N)] at this
       exact (hN.not_ge this).elim
-    have πs : X.A.v p (e (u i)) ≤ X.A.v p s := (pow_le_pow_iff_left₀ hAlgebraMapNeZero_2.le ((X.A.v p).nonneg s) (Nat.pos_iff_ne_zero.1 (le_max_right (μ (X.O p)) 1))).1
-      ((pow_le_pow_of_le_one hAlgebraMapNeZero_2.le isUnitInProof_122.le (Nat.sub_le _ _)).trans s2.ge)
+    have πs : X.A.v p (e (u i)) ≤ X.A.v p s := (pow_le_pow_iff_left₀ argumentInProof_406.le ((X.A.v p).nonneg s) (Nat.pos_iff_ne_zero.1 (le_max_right (μ (X.O p)) 1))).1
+      ((pow_le_pow_of_le_one argumentInProof_406.le isUnitInProof_122.le (Nat.sub_le _ _)).trans s2.ge)
     have := valuationLePow p M (G * u i ^ (M - M ⌈/⌉ μ (X.O p))) 1 u' (X.A.v p s) (by rw [map_one]; exact ((o.uniformBounds_2 Ω E f.fg _ y D f _ comapInProof).2.1 u' i' _ _ _ mvPolynomialInProof_181 subfieldIdentity_3).1 (g _ comapInProof _ un))
       ((key p u' (fun j => if j = i' then X.A.v p s else 1) (fun j => by split_ifs; exacts [(X.A.v p).nonneg s, zero_le_one]) fun a j => ?_).trans_eq (by simp))
     · rw [map_one, map_one, one_mul, map_mul, map_mul, map_pow, map_pow, mul_right_comm] at this
-      exact le_max_of_le_left ((mul_le_iff_le_one_left (pow_pos hAlgebraMapNeZero_2 _)).1 (this.trans (s1 M)))
+      exact le_max_of_le_left ((mul_le_iff_le_one_left (pow_pos argumentInProof_406 _)).1 (this.trans (s1 M)))
     split_ifs with h
     swap
     · exact mvPolynomialIff p a _ ((o.uniformBounds Ω E f.fg _ _ u' i' mvPolynomialInProof_181).2.1 j)
@@ -102,7 +102,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_18 : SmoothHypersurfacesProjectiveDat
     · refine (mul_le_of_le_one_left ((X.A.v p).nonneg _) ((mem p _).2 w)).trans ?_
       rw [hξ, f'.dual]
       split_ifs <;> simp
-    exact (mul_le_of_le_one_right hAlgebraMapNeZero_2.le (mvPolynomialIff p a _ w)).trans πs
+    exact (mul_le_of_le_one_right argumentInProof_406.le (mvPolynomialIff p a _ w)).trans πs
   have sl := natDegreeEqQ.slope r 1 (by rw [transpose_one]; exact linearIndependent_rows_of_det_ne_zero (by simp)) (by simp)
   simp only [asIdealEqP, Matrix.map_one _ (map_zero _) (map_one _), Matrix.mul_one, addMonoidAlgebraEqSupport] at sl
   have hMulEqMulPos_12 : 0 < ε * r := mul_pos natDegreeEqQ.pos (Nat.cast_pos.2 tendstoGtAtTop)

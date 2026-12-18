@@ -9,7 +9,7 @@ namespace CountingFields.EvalDistinctExpSymCondition
 open NumberField Module IsDedekindDomain
 
 open Classical in
-def multisetEquiv (K : Type) {L : Type} [Field K] [NumberField K] [Field L] [NumberField L] (σ : L ≃ₐ[ℚ] L) : ℕ :=
+def embeddingPermutationIndex (K : Type) {L : Type} [Field K] [NumberField K] [Field L] [NumberField L] (σ : L ≃ₐ[ℚ] L) : ℕ :=
   (Multiset.map (· - 1) (Equiv.Perm.cycleType (α := K →ₐ[ℚ] L) (AlgEquiv.arrowCongr AlgEquiv.refl σ))).sum
 
 def ValuationCondition_9 {L : Type} [Field L] [NumberField L] (w : HeightOneSpectrum (𝓞 L)) (σ : L ≃ₐ[ℚ] L) : Prop :=
@@ -23,11 +23,11 @@ def NumberFieldPrimeCondition_6 : Prop := ∀ (K : Type) [Field K] [NumberField 
 
 def NumberFieldIsGaloisCondition_35 : Prop := ∀ (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [IsGalois ℚ L]
   (w : HeightOneSpectrum (𝓞 L)) (p : ℕ), Nonempty (K →ₐ[ℚ] L) → p.Prime → (p : 𝓞 L) ∈ w.asIdeal →
-    (p : ℤ) ∣ discr K → ∃ σ, ValuationCondition_9 w σ ∧ multisetEquiv K σ ≠ 0
+    (p : ℤ) ∣ discr K → ∃ σ, ValuationCondition_9 w σ ∧ embeddingPermutationIndex K σ ≠ 0
 
 def NumberFieldIsGaloisCondition_41 : Prop := ∀ (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [IsGalois ℚ L]
   (w : HeightOneSpectrum (𝓞 L)) (p : ℕ) (σ : L ≃ₐ[ℚ] L), p.Prime → (p : 𝓞 L) ∈ w.asIdeal → ValuationCondition_9 w σ →
-    (p : ℤ) ^ multisetEquiv K σ ∣ discr K
+    (p : ℤ) ^ embeddingPermutationIndex K σ ∣ discr K
 
 def SubfieldsPrimeCondition : Prop := ∀ (K : Subfields) (p : ℕ), p.Prime → (p : ℤ) ∣ discr K.1 →
   ∃ σ, index K σ ≠ 0 ∧ (p : ℤ) ^ index K σ ∣ discr K.1

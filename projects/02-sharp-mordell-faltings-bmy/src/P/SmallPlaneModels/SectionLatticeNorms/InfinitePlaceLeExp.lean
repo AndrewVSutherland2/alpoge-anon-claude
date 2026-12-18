@@ -46,25 +46,25 @@ private theorem infinitePlaceLeExp_4 (F : Type) [Field F] [NumberField F] (c : F
         · rw [← Real.rpow_natCast]
           exact Real.rpow_le_rpow_of_exponent_le hN1 (by linarith)
 
-theorem infinitePlaceLeExp_3 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {F : Type} [Field F] [NumberField F]
+theorem infinitePlaceLeExp_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {F : Type} [Field F] [NumberField F]
     (hd : finrank ℚ F ≤ G^[i] b) (c : F) :
     ∃ z : 𝓞 F, ∀ v : InfinitePlace F,
       v (c - z) ≤ Real.exp ((G^[i + 8] b : ℕ) * (1 + Real.log |(discr F : ℝ)|)) := by
   set n := finrank ℚ F
   have h2 : n + 2 ≤ G^[i + 1 + 1] b := hG.succLeCastSucc (hG.succLeCastSucc hd)
-  have h3 : (n + 2) * n ≤ G^[i + 1 + 1 + 1] b := hG.mulLeMax h2 (hG.up hd (by omega))
+  have h3 : (n + 2) * n ≤ G^[i + 1 + 1 + 1] b := hG.mul_le_iterate_succ h2 (hG.up hd (by omega))
   have h4 : 2 ^ ((n + 2) * n) ≤ G^[i + 1 + 1 + 1 + 1] b := hG.powLeExp h3
-  have h5 : n * 2 ^ ((n + 2) * n) ≤ G^[i + 1 + 1 + 1 + 1 + 1] b := hG.mulLeMax (hG.up hd (by omega)) h4
+  have h5 : n * 2 ^ ((n + 2) * n) ≤ G^[i + 1 + 1 + 1 + 1 + 1] b := hG.mul_le_iterate_succ (hG.up hd (by omega)) h4
   have h6Impl : n * 2 ^ ((n + 2) * n) + n ≤ G^[i + 1 + 1 + 1 + 1 + 1 + 1] b :=
-    hG.add_memInProof h5 (hG.up hd (by omega))
+    hG.add_le_iterate_succ h5 (hG.up hd (by omega))
   have h7 : n * 2 ^ ((n + 2) * n) + n + 1 ≤ G^[i + 8] b := hG.up (hG.succLeCastSucc h6Impl) (by omega)
-  have differentiableOnEqExp : 0 ≤ 1 + Real.log |(discr F : ℝ)| := by
+  have argumentInProof_397 : 0 ≤ 1 + Real.log |(discr F : ℝ)| := by
     have h1 : (1 : ℝ) ≤ |(discr F : ℝ)| := by
       rw [← Int.cast_abs]
       exact_mod_cast Int.one_le_abs (discr_ne_zero F)
     linarith [Real.log_nonneg h1]
   obtain ⟨z, hz⟩ := infinitePlaceLeExp_4 F c
   refine ⟨z, fun v => (hz v).trans (Real.exp_le_exp.mpr ?_)⟩
-  exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr h7) differentiableOnEqExp
+  exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr h7) argumentInProof_397
 
 end Arithmetic.CurveReduction

@@ -34,11 +34,11 @@ theorem zModEqPeriodPair_2 (hW : PrimeZModCondition_2) (k : Fin 3) (p l : ℕ) [
     rw [ZMod.natCast_self, zero_mul] at h
     push_cast
     linear_combination h
-  have hAlgebraMapNeZero : (0 : ℝ) < l := by exact_mod_cast hl.pos
+  have argumentInProof_405 : (0 : ℝ) < l := by exact_mod_cast hl.pos
   have himImpl : 0 < (((τ : ℂ) + p * (j : ℕ)) / l).im := by
     have h : (((τ : ℂ) + p * (j : ℕ)) / l).im = τ.im / l := by simp [Complex.div_natCast_im]
     rw [h]
-    exact div_pos τ.im_pos hAlgebraMapNeZero
+    exact div_pos τ.im_pos argumentInProof_405
   rw [← hW k p (ModularGroup.T ^ (-(m : ℤ))) ![a 0, (l : ZMod p) * a 1]
     (ofComplex (((τ : ℂ) + p * (j : ℕ)) / l))]
   congr 1
@@ -53,7 +53,7 @@ theorem zModEqPeriodPair_2 (hW : PrimeZModCondition_2) (k : Fin 3) (p l : ℕ) [
     have hOneBound_46 : 0 < (((τ : ℂ) + (b : ℕ)) / l).im := by
       have h : (((τ : ℂ) + (b : ℕ)) / l).im = τ.im / l := by simp [Complex.div_natCast_im]
       rw [h]
-      exact div_pos τ.im_pos hAlgebraMapNeZero
+      exact div_pos τ.im_pos argumentInProof_405
     have hMulEqAdd_17 : (p : ℂ) * (j : ℕ) = l * m + (b : ℕ) := by exact_mod_cast hdivImpl
     have hContDiffAtIdentity : (l : ℂ) ≠ 0 := by exact_mod_cast hl.ne_zero
     rw [ModularGroup.coe_T_zpow_smul_eq, ofComplexInProof]

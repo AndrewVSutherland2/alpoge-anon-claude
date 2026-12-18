@@ -25,7 +25,7 @@ theorem arithmeticInProof_243 (h1 : ArithmeticRulesCondition) (h2 : ArithmeticRu
   obtain ⟨hkN, hPowBound_4, hkp, hDifferentiableOnEqPullIff⟩ :=
     h8Impl T.k (RelAevalAllRelData (20 * T.k ^ 4)) (2 * T.k * RelAevalAllRelData (20 * T.k ^ 4)) p s.N σ hk rfl hSqrtEqSqrtLeSqrt hsN hMinpolyIdentity_5 hCardEqLeAddRight
   refine ⟨p, hp, s.N * σ, hHkillMvPolynomial, hkp, hkN, hPowBound_4, fun y' hy' => ?_⟩
-  obtain ⟨hAlgebraMapNeZero, hDepHalfPos⟩ := hs p W ζ σ E y' hEx hU hDifferentiableOnEqPullIff hCardEqLeAddRight
+  obtain ⟨argumentInProof_405, hDepHalfPos⟩ := hs p W ζ σ E y' hEx hU hDifferentiableOnEqPullIff hCardEqLeAddRight
   have injectiveAlgebraMap_26 := hR y' hy'
   have hdpImpl := h2 T _ J q y e hT hIdealEqBy hV
   intro r hr
@@ -39,7 +39,7 @@ theorem arithmeticInProof_243 (h1 : ArithmeticRulesCondition) (h2 : ArithmeticRu
     have : (0 : ℝ) ≤ T.k := Nat.cast_nonneg _
     linarith
   obtain ⟨hC0Impl, hC⟩ := h5 r.pl (fun f => Arithmetic.intLogHeight (y r.z f.ϖ) / J * f.g) T.k (3 * T.k) hlen (by positivity) hc
-  have hErrBound := h6Impl T.k (RelAevalAllRelData (20 * T.k ^ 4)) (2 * T.k * RelAevalAllRelData (20 * T.k ^ 4)) _ r.γ _ hk rfl hAlgebraMapNeZero hC0Impl hC hValueNonneg_24 hKBound_4
+  have hErrBound := h6Impl T.k (RelAevalAllRelData (20 * T.k ^ 4)) (2 * T.k * RelAevalAllRelData (20 * T.k ^ 4)) _ r.γ _ hk rfl argumentInProof_405 hC0Impl hC hValueNonneg_24 hKBound_4
   have hRelDepIdentity : 0 < G.relDep s ζ E σ := by
     by_contra h
     push_neg at h

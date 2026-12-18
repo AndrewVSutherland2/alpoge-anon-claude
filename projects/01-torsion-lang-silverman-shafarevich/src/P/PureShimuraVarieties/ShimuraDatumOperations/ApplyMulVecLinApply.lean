@@ -29,7 +29,7 @@ theorem find (leCiSupBddAboveRangeLe : LieDerivationCondition) : F.RelBoundSubmo
     fun a => by rw [Submodule.mem_comap, mulVecLin_apply, ← castInProof]; exact (h a).1
   refine ⟨v, b, le_antisymm (by rintro _ ⟨a, rfl⟩; exact m a) fun a ha => ⟨(N : ℚ)⁻¹ • a, ?_⟩⟩
   have z := wEqZero o (sub_mem (U.smul_mem (N : ℚ) ha) (m a)) fun w hw => by
-    have := aMemW_3 (W := LinearMap.ker ((Matrix.toLinearMap₂' ℚ (isKillingDistinct D.L ℚ)).flip w ∘ₗ
+    have := aMemW_3 (W := LinearMap.ker ((Matrix.toLinearMap₂' ℚ (killingMatrix D.L ℚ)).flip w ∘ₗ
       ((N : ℚ) • LinearMap.id - (v.map (Int.cast : ℤ → ℚ)).mulVecLin))) (fun a => by
         have := (h a).2 w hw
         rw [castInProof] at this
@@ -47,7 +47,7 @@ theorem rangeBound_2 {Q : FlipCondition n ℝ} (h : Q.PosDef) (u v : MatrixMvPol
     linarith
   rw [discrim] at this; linarith
 theorem powLeMul_43 (h : x ∈ D.X) (u v : MatrixMvPolynomialCondition D.n ℝ) :
-    (u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) ^ 2 ≤ (u ⬝ᵥ D.summableGtExp x *ᵥ u) * (v ⬝ᵥ D.summableGtExp x *ᵥ v) := by
+    (u ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) ^ 2 ≤ (u ⬝ᵥ D.summableGtExp x *ᵥ u) * (v ⬝ᵥ D.summableGtExp x *ᵥ v) := by
   have := rangeBound_2 (posDefInProof h) u (matrixInProof_21 D.L x *ᵥ v)
   rwa [traceIdentity_2 u (_ *ᵥ v), traceIdentity_2 (_ *ᵥ v), mulVec_mulVec v (matrixInProof_21 D.L x), matrixEqOne_6 (xMemPts h).1, one_mulVec, neg_sq,
     traceIdentityTraceMulCommEq (_ *ᵥ v), ← traceIdentity_2 v] at this
@@ -70,7 +70,7 @@ theorem logHeightBound (s2 : SiegelModularVarieties.S2Impl) (P : memPts D.n) {c 
     refine ((one_mul _).symm.trans (single_dotProduct _ 1 i).symm).trans ?_
     rw [q, e, traceIdentity_2, neg_eq_zero]
     refine (Matrix.toLinearMap₂'_apply' _ _ _).symm.trans ((Submodule.span_le (p := LinearMap.ker
-      (Matrix.toLinearMap₂' ℝ (isKillingDistinct D.L ℝ) (idealIdentity ℝ P *ᵥ Pi.single i 1)))).2 ?_ (st l))
+      (Matrix.toLinearMap₂' ℝ (killingMatrix D.L ℝ) (idealIdentity ℝ P *ᵥ Pi.single i 1)))).2 ?_ (st l))
     rintro _ ⟨m, rfl⟩
     refine (Matrix.toLinearMap₂'_apply' _ _ _).trans ?_
     have a := powLeMul_43 hx (idealIdentity ℝ P *ᵥ Pi.single i 1) (cardIdentity_2 (b m))
@@ -79,9 +79,9 @@ theorem logHeightBound (s2 : SiegelModularVarieties.S2Impl) (P : memPts D.n) {c 
       exact le_trans (mul_le_mul_of_nonneg_left (by simpa using le_abs_self _) c0.le) (w.2.2.1 i i)
     have a2 := (posDefInProof hx).posSemidef.dotProduct_mulVec_nonneg (idealIdentity ℝ P *ᵥ Pi.single i 1)
     rw [star_trivial] at a2
-    obtain ⟨z, hz⟩ : ∃ z : ℤ, (idealIdentity ℝ P *ᵥ Pi.single i 1) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ cardIdentity_2 (b m) = z :=
-      ⟨(P.1 *ᵥ Pi.single i 1) ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ b m, by
-        rw [← s1, ← cardIdentityCast]; simp [cardIdentity_2, isAdicCompleteIdeal, zeroLocusGt, isKillingDistinct, dotProduct, mulVec]⟩
+    obtain ⟨z, hz⟩ : ∃ z : ℤ, (idealIdentity ℝ P *ᵥ Pi.single i 1) ⬝ᵥ killingMatrix D.L ℝ *ᵥ cardIdentity_2 (b m) = z :=
+      ⟨(P.1 *ᵥ Pi.single i 1) ⬝ᵥ killingMatrix D.L ℤ *ᵥ b m, by
+        rw [← s1, ← cardIdentityCast]; simp [cardIdentity_2, isAdicCompleteIdeal, zeroLocusGt, killingMatrix, dotProduct, mulVec]⟩
     rw [hz] at a ⊢
     rw [div_mul_eq_mul_div, div_lt_one c0] at hi
     have a3 : (z : ℝ) ^ 2 < 1 := lt_of_mul_lt_mul_left (a := c) (by
@@ -180,7 +180,7 @@ theorem valuePos_239 {K : Set (MatrixMvPolynomialCondition D.n ℝ)} (kX : K ⊆
     field_simp
 theorem evalEqFderiv (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (o : D.SubSubmoduleCondition U y)
     (f : ∀ K ⊆ D.X, IsCompact K → (D.relBound_6 (D.submoduleSubmodule U y) K).Finite) {U' : CoeffConstantZeroCondition D.n} (o' : D.SubSubmoduleCondition U' x) {O : Set (MatrixMvPolynomialCondition D.n ℝ)}
-    (op : IsOpen O) (hXMemValuationSubring : x ∈ O) (p : memPts D.n → Prop) (a : ∀ γ, p γ → ArithmeticActionCondition_2 D.L D.y₀ γ)
+    (op : IsOpen O) (hXMemValuationSubring : x ∈ O) (p : memPts D.n → Prop) (a : ∀ γ, p γ → IsAut D.L D.y₀ γ)
     (h : ∀ v ∈ O ∩ D.submoduleSubmodule U' x, ∃ γ, p γ ∧ v ∈ arithmeticAction γ '' D.submoduleSubmodule U y) : ∃ γ, p γ ∧ D.submoduleSubmodule U' x ⊆ arithmeticAction γ '' D.submoduleSubmodule U y := by
   obtain ⟨_, ⟨-, γ, b, rfl⟩, c⟩ := (dimInProof_3 D U' x o').2.2 _ _ (op.inter Metric.isOpen_ball) ⟨hXMemValuationSubring, Metric.mem_ball_self one_pos⟩
     ((f _ Set.inter_subset_right ((isCompact_closedBall x 1).inter_right (ch D).2.2.1)).subset
@@ -199,7 +199,7 @@ theorem isCompactRelBound (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.Li
 theorem isOfFinAddOrderInProof (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (fkImpl : F.IsCompactRelBoundCondition) : F.IsOpenSubmoduleSubmoduleCondition := by
   rintro D U y O o op ⟨x, hXMemValuationSubring, hx⟩
   by_contra ne
-  have auImpl : ∀ γ ∈ D.subMembership 3, ArithmeticActionCondition_2 D.L D.y₀ γ := fun γ h => (((lv D 3).1 γ).1 h).1
+  have auImpl : ∀ γ ∈ D.subMembership 3, IsAut D.L D.y₀ γ := fun γ h => (((lv D 3).1 γ).1 h).1
   obtain ⟨o', em⟩ := (dimInProof_3 D U y o).1 x hx
   obtain ⟨γ, ⟨a, b⟩, c⟩ := evalEqFderiv lv dimInProof_3 mulVecLinArithmeticAction ch o (fkImpl D U y o).1 o' op hXMemValuationSubring
     (fun γ => γ ∈ D.subMembership 3 ∧ arithmeticAction γ '' D.submoduleSubmodule U y ≠ D.submoduleSubmodule U y) (fun γ h => auImpl γ h.1) fun v hvImpl => by

@@ -99,11 +99,11 @@ theorem valueEqZero_1233 {K : Type} [Field K] [CharZero K] (σ : K →+* K) (S :
         simp only [sub_mul, Finset.sum_sub_distrib, ← Finset.mul_sum, ← h1, hS, map_neg, h2]
         ring)
     have hS0 : ∀ m ∈ S, v m = 0 := fun m hm => by
-      have charZeroSubEqZero : m ≠ a := fun h => ha (h ▸ hm)
+      have argumentInProof_395 : m ≠ a := fun h => ha (h ▸ hm)
       have h2 : (2 : K) ^ m - 2 ^ a ≠ 0 := by
         rw [sub_ne_zero]
         intro h
-        exact charZeroSubEqZero (Nat.pow_right_injective le_rfl (by exact_mod_cast h))
+        exact argumentInProof_395 (Nat.pow_right_injective le_rfl (by exact_mod_cast h))
       exact (mul_eq_zero.1 (hu m hm)).resolve_left h2
     have hva : v a = 0 := by
       rw [Finset.sum_eq_zero hS0] at hS

@@ -54,7 +54,7 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
     (hst : ∀ α, MeasurableCondition sc.n (g α)) (hg : ∀ α m μ, g α m μ ≤ 1)
     (hQ : ∀ α β, 3 ^ r * (r + 1) * (Q' β : ℝ) * sc.T ^ 10 ≤ Q α)
     (hQ' : ∀ α, 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' α)
-    (differentiableOnEqExp : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
+    (argumentInProof_397 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
     (X : MixedSampleSpace → ∀ α, ZMod (Q' α)) (A : MixedSampleSpace → ∀ α, ZMod (Q α)) (eqvInProof_52 : IsUniformLocal (pairVariables X A)) :
     sc.ω.EvalGtNcardCondition (ResidueFamilyEstimates.oneInProof sc 5 / 8) fun P =>
@@ -84,7 +84,7 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
     calc (sc.n : ℝ) * Real.log P ≤ sc.n * Real.log sc.Y := mul_le_mul_of_nonneg_left h1 (Nat.cast_nonneg _)
       _ ≤ a := logInProof_151
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω
-    (powGtDist_2 ⟨coefficientNormInProof_3, logInProof_151, hE2Nonneg⟩ v ρ₀ hρ J differentiableOnEqExp hnm X A eqvInProof_52)
+    (powGtDist_2 ⟨coefficientNormInProof_3, logInProof_151, hE2Nonneg⟩ v ρ₀ hρ J argumentInProof_397 hnm X A eqvInProof_52)
     (zModLeDist_3 ⟨coefficientNormInProof_3, logInProof_151, hE2Nonneg⟩ v J hnm X A eqvInProof_52)) (by simpa [ResidueFamilyEstimates.oneInProof] using powBoundInProof_1208 coefficientNormInProof_3) ?_
   rintro P errInProof_14 ⟨hcomapImpl, submoduleMatrix_8⟩ E hE hEX
   have h7 : 7 ≤ (P : ℕ) := sc.ω.naturalInProof P errInProof_14

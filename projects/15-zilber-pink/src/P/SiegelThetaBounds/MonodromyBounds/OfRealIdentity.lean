@@ -157,7 +157,7 @@ theorem mvPolynomialInProof_2.ofRealIdentity_4 (S : mvPolynomialInProof_2 Λ I.c
       rw [← map_pow, conj_pow, this, ← conj_pow, e₀, map_pow, r1]
       exact (commuteInProof_37 (aevalIff_3 σ _ w U N₀ v mk ad pr l lp.pos)).pow_left c⟩
   have := (isTranscendenceBasisInProof_11 S.e0 S.bas).isAlgebraic_field
-  have := PureShimura.N.detIdentityLeM (K := submoduleMatrix_5 (up T (e * Nat.card Λ.G))) (L := L)
+  have := PureShimura.N.isGalois_of_isAlgClosed (K := submoduleMatrix_5 (up T (e * Nat.card Λ.G))) (L := L)
   obtain ⟨B, hB⟩ := (⟨isLocallyConstantGt (K := submoduleMatrix_5 (up T (e * Nat.card Λ.G))) V
     {f | ∃ γ, (∀ z, f z = Λ.mapDomainEqDegree γ V z) ∧ ¬ subgroupEquiv_3 Λ (fractionRingAlgebraMap l v) (g * γ * g⁻¹)}ᶜ⟩ :
     IsClosed {ι : L ≃ₐ[submoduleMatrix_5 (up T (e * Nat.card Λ.G))] L | ∃ γ, (∀ z, ι (V z) = Λ.mapDomainEqDegree γ V z) ∧ ¬ subgroupEquiv_3 Λ (fractionRingAlgebraMap l v) (g * γ * g⁻¹)}).isCompact.elim_finite_subcover

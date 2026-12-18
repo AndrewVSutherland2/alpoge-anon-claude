@@ -229,7 +229,7 @@ theorem zModGt_55 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
     gcongr
     exact Nat.le_ceil _
   have hQQ' : Q ≤ Q * ⌈sc.T⌉₊ ^ 10 := Nat.le_mul_of_pos_right _ (pow_pos hNpos _)
-  have differentiableOnEqExp : Real.log ((Q * ⌈sc.T⌉₊ ^ 10 : ℕ) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
+  have argumentInProof_397 : Real.log ((Q * ⌈sc.T⌉₊ ^ 10 : ℕ) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
     have hQPos : (0 : ℝ) < Q := Nat.cast_pos.mpr (NeZero.pos Q)
     have hLogBound : (0 : ℝ) < (⌈sc.T⌉₊ : ℝ) := Nat.cast_pos.mpr hNpos
     have hN2 : Real.log (⌈sc.T⌉₊ : ℝ) ≤ Real.log 2 + Real.log sc.T := by
@@ -246,7 +246,7 @@ theorem zModGt_55 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
     rw [Real.log_mul hQPos.ne' (by positivity), Real.log_pow]
     push_cast
     linarith
-  exact zModGt_79 hT hσ hΓ Q (Q * ⌈sc.T⌉₊ ^ 10) hQ hAddBound_19 differentiableOnEqExp
-    (fun α => Classical.choice (hex _ hQQ' differentiableOnEqExp α)) J t ht ρ hρ
+  exact zModGt_79 hT hσ hΓ Q (Q * ⌈sc.T⌉₊ ^ 10) hQ hAddBound_19 argumentInProof_397
+    (fun α => Classical.choice (hex _ hQQ' argumentInProof_397 α)) J t ht ρ hρ
 
 end ArtinLSeries.Base.HQQFinOneEqZeroTheory

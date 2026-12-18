@@ -308,10 +308,10 @@ theorem orderIff_13 (P : ValuationSubring K) (hP : P ∈ maximalIdealEqLog k K)
   · rw [hj, hJNeR, RingHom.comp_apply, hFromBlocksEqPowerSeries, HahnSeries.ofPowerSeries_X,
       HahnSeries.order_single one_ne_zero]
   · by_contra hf
-    have rEqZero : f ≠ 0 := fun h => hf (h ▸ P.zero_mem)
+    have argumentInProof_438 : f ≠ 0 := fun h => hf (h ▸ P.zero_mem)
     have hfi : f⁻¹ ∈ P := (P.mem_or_inv_mem f).resolve_left hf
     let y : P := ⟨f⁻¹, hfi⟩
-    have hy0 : y ≠ 0 := fun h => inv_ne_zero rEqZero (congrArg Subtype.val h)
+    have hy0 : y ≠ 0 := fun h => inv_ne_zero argumentInProof_438 (congrArg Subtype.val h)
     have hyuImpl : ¬IsUnit y := fun hu => hf (by simpa [y] using wMembership_13 hu)
     have hdy : signType ι ϖ hd y = 0 := signTypeEqA ι ϖ hd hϖ (by
       rw [map_zero, sub_zero]
@@ -320,7 +320,7 @@ theorem orderIff_13 (P : ValuationSubring K) (hP : P ∈ maximalIdealEqLog k K)
       change 1 ≤ (mvPolynomialInProof_22 ((y : P) : K)).order
       rw [hJNeR, RingHom.comp_apply]
       exact oneLeHahnSeries _ (fun h => hy0 (hinj (by rw [h, map_zero]))) (by rw [h0, hdy])
-    have := orderEqZero_2 (j f) ((map_ne_zero j).2 rEqZero)
+    have := orderEqZero_2 (j f) ((map_ne_zero j).2 argumentInProof_438)
     rw [← map_inv₀] at this
     omega
   · change 0 ≤ (mvPolynomialInProof_22 ((⟨f, hf⟩ : P) : K)).order

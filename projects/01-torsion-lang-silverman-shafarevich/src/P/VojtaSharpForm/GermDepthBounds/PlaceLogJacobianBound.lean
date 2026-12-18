@@ -272,9 +272,9 @@ theorem placeLogJacobianBound : PlaceLogJacobianBound := by
     have hFractionalIdealDistinct_3 : 0 < w.norm (𝒢.z.val (matrixDet_2 𝒢.D u)) := lt_of_le_of_ne (hl1Impl _ 1).2.2.1 fun h => by
       rw [← h, mul_zero] at hpos
       exact lt_irrefl _ hpos
-    have differentiableOnEqExp := Real.log_le_log one_pos hj
+    have argumentInProof_397 := Real.log_le_log one_pos hj
     rw [Real.log_one, Real.log_mul (by linarith) (by positivity), Real.log_mul hb0Impl.ne' hFractionalIdealDistinct_3.ne']
-      at differentiableOnEqExp
+      at argumentInProof_397
     refine ⟨u, fun i => (j i).2, hJ0Impl, ?_⟩
     have hch := unfoldLeRflLe_3 hPL w (𝒢.z.val ∘ u)
     rw [hN']
@@ -308,9 +308,9 @@ theorem placeLogJacobianBound : PlaceLogJacobianBound := by
     have hFractionalIdealDistinct_3 : 0 < w.norm (𝒢.z.val J) := lt_of_le_of_ne (hl1Impl _ 1).2.2.1 fun h => by
       rw [← h, mul_zero] at hpos
       exact lt_irrefl _ hpos
-    have differentiableOnEqExp := Real.log_le_log one_pos hI
+    have argumentInProof_397 := Real.log_le_log one_pos hI
     rw [Real.log_one, Real.log_mul (by linarith) (by positivity), Real.log_mul hb0Impl.ne' hFractionalIdealDistinct_3.ne']
-      at differentiableOnEqExp
+      at argumentInProof_397
     have hzJ : 𝒢.z.val J ≠ 0 := fun h => by rw [h, hIdealIdentity_5] at hFractionalIdealDistinct_3; exact lt_irrefl _ hFractionalIdealDistinct_3
     have hMatrixDetIdentity_14 : matrixDet_2 𝒢.D (t ∘ I) ∈ 𝒢.z.A :=
       (dimInProof_22 hR 𝒢 hgateInProof pNat_3 ha fun i => ht (I i)).1

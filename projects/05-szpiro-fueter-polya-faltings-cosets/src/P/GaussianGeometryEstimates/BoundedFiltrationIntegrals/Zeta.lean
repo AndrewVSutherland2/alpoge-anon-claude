@@ -93,11 +93,11 @@ end Family
 section One
 variable {E : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal E)
 include hE
-theorem zetaEqMul : RadialMetricAction.radius (zeta ζ E) ^ 2 = n * κ := by
+theorem radius_zeta_sq_eq_mul : RadialMetricAction.radius (zeta ζ E) ^ 2 = n * κ := by
   simpa [matrixEqPow] using! matrixEqSum_12 h (E := fun _ : Unit => E) (singleSumEqSingleGt hE) 1 1
-theorem zetaEqMul_2 : RadialMetricAction.radius (zeta ζ E) = √(n * κ) := by
-  rw [← zetaEqMul h hE, Real.sqrt_sq (valueNonneg _)]
-theorem zetaIdentity (g : subgroupEquiv) : g • zeta ζ E = zeta ζ (moveVar g E) := h.zMod_5 _ _ g (singleSumEqSingleGt hE)
+theorem radius_zeta_eq_sqrt : RadialMetricAction.radius (zeta ζ E) = √(n * κ) := by
+  rw [← radius_zeta_sq_eq_mul h hE, Real.sqrt_sq (valueNonneg _)]
+theorem zetaIdentity (g : mixedRenamingGroup) : g • zeta ζ E = zeta ζ (moveVar g E) := h.zMod_5 _ _ g (singleSumEqSingleGt hE)
 theorem zetaInProof_3 {Δ : Type} {Z : MixedSampleSpace → Δ} (hZImpl : IsDeterminedBy E Z) : SubmoduleMatrixCombCondition W Z (zeta ζ E) :=
   ⟨h.yMembership _ _ (singleSumEqSingleGt hE), IsFixedByStabilizer.mono (fun g hg => by rw [zetaIdentity h hE, hg]) hZImpl⟩
 theorem zetaIdentity_3 {Δ : Type} {Z : MixedSampleSpace → Δ} (hi : Indep E Z) (f : Δ → ZMod (p ^ n)) :

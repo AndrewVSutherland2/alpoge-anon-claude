@@ -60,7 +60,7 @@ theorem addSubgroupLam.xLeY {c f g : subringInProof_32 K t} (h : addSubgroupLam 
 theorem addSubgroupLam.xLePow_3 {c f g : subringInProof_32 K t} (h : addSubgroupLam c) (a : subringNorm f ≤ subringNorm g) : subringNorm (c * f) ≤ subringNorm (c * g) := by
   rw [h.primrecSuccNonneg_3, h.primrecSuccNonneg_3]; exact mul_le_mul_of_nonneg_left a (isOfFinOrderLeSpan _)
 theorem addSubgroupLam.detNeAlgebraMap {c : subringInProof_32 K t} (h : addSubgroupLam c) (h1 : subringNorm c = 1) (g : subringInProof_32 K t) : subringNorm (c * g) = subringNorm g := by rw [h.primrecSuccNonneg_3, h1, one_mul]
-theorem RealDepData.mulEqInr (C : RealDepData K t) {μ a b ρ htFinrankBound c0 ofNatCond valuePos_6 connInProof_2 x1 z2Impl xz : subringInProof_32 K t} (twoInProof : addSubgroupLam μ) (valueNeZero_2 : μ ≠ 0) (hμ : subringNorm μ < 1)
+theorem RealDepData.mulEqInr (C : RealDepData K t) {μ a b ρ htFinrankBound c0 ofNatCond valuePos_6 connInProof_2 x1 z2Impl xz : subringInProof_32 K t} (twoInProof : addSubgroupLam μ) (argumentInProof_443 : μ ≠ 0) (hμ : subringNorm μ < 1)
     (hz : C.z = 1 + μ * a) (hx : C.x = T + μ * b) (ha : subringNorm (a - (1 + T)) < 1) (hb : subringNorm (b - (1 + T)) < 1)
     (h8Impl : addSubgroupLam htFinrankBound) (h0 : addSubgroupLam c0) (h4 : addSubgroupLam ofNatCond) (h5 : addSubgroupLam valuePos_6) (h6Impl : addSubgroupLam connInProof_2) (h1 : addSubgroupLam x1) (h2 : addSubgroupLam z2Impl) (h3 : addSubgroupLam xz)
     (h : subringNorm (htFinrankBound * T ^ 8 + c0 + ofNatCond * T ^ 4 + valuePos_6 * (C.x * T ^ 5) + connInProof_2 * (C.z * T ^ 6) + x1 * (C.x * T) +
@@ -98,8 +98,8 @@ theorem RealDepData.mulEqInr (C : RealDepData K t) {μ a b ρ htFinrankBound c0 
         μ * valuePos_6 * ((b - a * T) * T ^ 5) + μ * x1 * ((b - a * T) * T) + μ * xz * ((a * T + b + μ * a * b) * T ^ 3) = _
       rw [hx, hz]; ring)).trans_le h)
   have k4 : subringNorm (z2Impl + x1) ≤ subringNorm (μ * ρ) := key 4
-  exact ⟨(key 0).trans (nonnegativeBound_3 _ _), (key 1).trans (nonnegativeBound_3 _ _), twoInProof.xLeY valueNeZero_2 (key 5),
-    (congrArg subringNorm (by ring)).trans_le (nonnegativeLeR (k4.trans (nonnegativeBound_3 _ _)) (twoInProof.xLeY valueNeZero_2 (key 6))), twoInProof.xLeY valueNeZero_2 (key 7)⟩
+  exact ⟨(key 0).trans (nonnegativeBound_3 _ _), (key 1).trans (nonnegativeBound_3 _ _), twoInProof.xLeY argumentInProof_443 (key 5),
+    (congrArg subringNorm (by ring)).trans_le (nonnegativeLeR (k4.trans (nonnegativeBound_3 _ _)) (twoInProof.xLeY argumentInProof_443 (key 6))), twoInProof.xLeY argumentInProof_443 (key 7)⟩
 theorem matrixSubfield {c : subringInProof_32 K t} {n : ℕ} (hn : n ≠ 0) (h : c ^ n = 1) : subringNorm c = 1 :=
   (pow_eq_one_iff_of_nonneg (isOfFinOrderLeSpan c) hn).1 (by rw [← primrecSuccNonneg_2, h, nonnegativeEqOne])
 theorem RealDepData.isIntegralLeNorm (C : RealDepData K t) {u c r : subringInProof_32 K t} (isUnitComap : addSubgroupLam u) (cc : addSubgroupLam c) (h1 : subringNorm c = 1)
@@ -135,7 +135,7 @@ theorem RealDepData.fullEqSingle (C : RealDepData K t) {μ a b w p q k l r s : s
       subringNorm (al * e1) < subringNorm (2 : subringInProof_32 K t) ∧ subringNorm (al * e2) < subringNorm (2 : subringInProof_32 K t) ∧
       subringNorm (C.x ^ 2 + (z1Impl * T) ^ 2 - al * (C.z * z2Impl) - e1 * (C.z * z2Impl)) < subringNorm (2 * al) ∧
       subringNorm (C.z ^ 2 + z2Impl ^ 2 - al * (C.x * (z1Impl * T)) - e2 * (C.x * (z1Impl * T))) < subringNorm (2 * al) := by
-  have finsuppStrictBound : w ≠ 0 := by rintro rfl; exact C.valueNeZero_38 (by simpa using h2.symm)
+  have argumentInProof_399 : w ≠ 0 := by rintro rfl; exact C.valueNeZero_38 (by simpa using h2.symm)
   have hw : subringNorm w < 1 := lt_of_pow_lt_pow_left₀ 8 zero_le_one (by rw [← primrecSuccNonneg_2, h2, C.n2Impl]; norm_num)
   obtain ⟨X, hX⟩ : ∃ X, X = p ^ 4 - l ^ 2 := ⟨_, rfl⟩
   obtain ⟨Y, hY⟩ : ∃ Y, Y = q ^ 4 - k ^ 2 := ⟨_, rfl⟩
@@ -151,20 +151,20 @@ theorem RealDepData.fullEqSingle (C : RealDepData K t) {μ a b w p q k l r s : s
   have step : ∀ i j n, n + 25 ≤ 26 + i → n + 25 ≤ 34 + j → n + 25 ≤ 36 + 0 → subringNorm X ≤ subringNorm (w ^ i) → subringNorm Y ≤ subringNorm (w ^ i) →
       subringNorm D ≤ subringNorm (w ^ j) → subringNorm X ≤ subringNorm (w ^ (n + 8)) ∧ subringNorm Y ≤ subringNorm (w ^ (n + 8)) ∧ subringNorm D ≤ subringNorm (w ^ n) ∧
         subringNorm (k ^ 4 + 1) ≤ subringNorm (w ^ (n + 16)) ∧ subringNorm (l ^ 4 + 1) ≤ subringNorm (w ^ (n + 16)) := fun i j n a1 a2 a3 mvPolynomialBound_3 toNNRealInProof_4 derivOfComplex => by
-    obtain ⟨aclInProof, b0Impl, pointSubmoduleLePow, b2Impl, b3Impl⟩ := C.mulEqInr (ρ := w ^ (n + 24)) twoInProof (nonnegativeNeZero ((nonnegativePos finsuppStrictBound).trans_eq hZDistinct_2.symm)) (hZDistinct_2.trans_lt hw)
+    obtain ⟨aclInProof, b0Impl, pointSubmoduleLePow, b2Impl, b3Impl⟩ := C.mulEqInr (ρ := w ^ (n + 24)) twoInProof (nonnegativeNeZero ((nonnegativePos argumentInProof_399).trans_eq hZDistinct_2.symm)) (hZDistinct_2.trans_lt hw)
       hz hx ha hb (by cn) (by cn) (by cn) (by cn) (by cn) (by cn) (by cn) (by cn) ((congrArg subringNorm e).trans_le (by
         rw [nonnegativeIdentity, twoInProof.primrecSuccNonneg_3, hZDistinct_2, ← padicIntDistinct.primrecSuccNonneg_3, ← pow_succ']
         exact (congrArg subringNorm (by ring)).trans_le (addGt_3 (addGt_3 (addGt_3 (mono i 26 _ W₁ toNNRealInProof_4 a1) (mono i 26 _ W₂ mvPolynomialBound_3 a1))
           (mono j 34 _ W₃ derivOfComplex a2)) (mono 0 36 _ 1 (z0 flatSndOfIsPullbackScheme) a3))))
     rw [nonnegativeIdentity, mul_assoc, cp.detNeAlgebraMap valuationIdentity_7, isAdicCompleteIdeal.detNeAlgebraMap instValuationSubringMax, add_comm n, pow_add] at b3Impl
-    replace b3Impl := (padicIntDistinct.pow 24).xLeY (pow_ne_zero _ finsuppStrictBound) b3Impl
+    replace b3Impl := (padicIntDistinct.pow 24).xLeY (pow_ne_zero _ argumentInProof_399) b3Impl
     rw [nonnegativeIdentity, isAdicCompleteIdeal.detNeAlgebraMap instValuationSubringMax, show n + 24 = 14 + (n + 10) by ring, pow_add] at pointSubmoduleLePow
     rw [cp.detNeAlgebraMap valuationIdentity_7, show n + 24 = 14 + (n + 10) by ring, pow_add] at b2Impl
     have c1 : subringNorm Y ≤ subringNorm (w ^ (n + 8)) := (((cp.pow 2).detNeAlgebraMap (by rw [primrecSuccNonneg_2, valuationIdentity_7, one_pow]) Y).symm.trans
-      (congrArg subringNorm (by ring))).trans_le (addGt_3 (mono _ 0 _ 1 ((padicIntDistinct.pow 14).xLeY (pow_ne_zero _ finsuppStrictBound) pointSubmoduleLePow) (by omega))
+      (congrArg subringNorm (by ring))).trans_le (addGt_3 (mono _ 0 _ 1 ((padicIntDistinct.pow 14).xLeY (pow_ne_zero _ argumentInProof_399) pointSubmoduleLePow) (by omega))
         (mono n 8 _ k b3Impl (by omega)))
     have c3Impl : subringNorm X ≤ subringNorm (w ^ (n + 8)) := (((isAdicCompleteIdeal.pow 2).detNeAlgebraMap (by rw [primrecSuccNonneg_2, instValuationSubringMax, one_pow]) X).symm.trans
-      (congrArg subringNorm (by ring))).trans_le (nonnegativeLeR (mono _ 0 _ 1 ((padicIntDistinct.pow 14).xLeY (pow_ne_zero _ finsuppStrictBound) b2Impl) (by omega))
+      (congrArg subringNorm (by ring))).trans_le (nonnegativeLeR (mono _ 0 _ 1 ((padicIntDistinct.pow 14).xLeY (pow_ne_zero _ argumentInProof_399) b2Impl) (by omega))
         (mono n 8 _ l b3Impl (by omega)))
     rw [nonnegativeIdentity] at aclInProof
     exact ⟨c3Impl, c1, b3Impl,
@@ -185,15 +185,15 @@ theorem RealDepData.fullEqSingle (C : RealDepData K t) {μ a b w p q k l r s : s
   obtain ⟨η, commuteInProof_15, rfl⟩ := hAddEqAddMul.pNeNatDegree two_pos
   have hNonnegativeEqMatrixSubfield : subringNorm η = 1 := matrixSubfield four_ne_zero (by linear_combination e3Impl)
   have lt : ∀ i j, i < j → subringNorm (w ^ j) < subringNorm (w ^ i) := fun i j h => by
-    rw [primrecSuccNonneg_2, primrecSuccNonneg_2]; exact pow_lt_pow_right_of_lt_one₀ (nonnegativePos finsuppStrictBound) hw h
+    rw [primrecSuccNonneg_2, primrecSuccNonneg_2]; exact pow_lt_pow_right_of_lt_one₀ (nonnegativePos argumentInProof_399) hw h
   have fin : ∀ {P : subringInProof_32 K t}, subringNorm (P ^ 2 - η ^ 2) ≤ subringNorm (w ^ 11) → subringNorm (w ^ 2 * η * (w ^ 2 * (-P - η))) < subringNorm (2 : subringInProof_32 K t) := by
     intro P h
     have e : (-P - η) ^ 2 = P ^ 2 - η ^ 2 - w ^ 8 * (η * (-P - η)) := by linear_combination η * (-P - η) * h2
     have f1 : subringNorm (-P - η) < 1 := (nonnegativeEqDet (g := w ^ 0) ((congrArg subringNorm e).trans_lt ((nonnegativeLtR_2 (h.trans_lt (lt 0 11 (by omega)))
       ((nonnegativeBound _ _).trans_lt (lt 0 8 (by omega)))).trans_eq (congrArg subringNorm (by ring))))).trans_le (succGt _)
     have f2 : subringNorm (-P - η) < subringNorm (w ^ 4) := nonnegativeEqDet ((congrArg subringNorm e).trans_lt ((nonnegativeLtR_2 (h.trans_lt (lt 8 11 (by omega)))
-      ((padicIntDistinct.pow 8).valuationStrictBound_2 (pow_ne_zero _ finsuppStrictBound) ((nonnegativeBound_3 _ _).trans_lt f1))).trans_eq (congrArg subringNorm (by ring))))
-    exact ((congrArg subringNorm (by ring)).trans_le (nonnegativeBound_3 η _)).trans_lt (((padicIntDistinct.pow 4).up (pow_ne_zero _ finsuppStrictBound) f2).trans_eq
+      ((padicIntDistinct.pow 8).valuationStrictBound_2 (pow_ne_zero _ argumentInProof_399) ((nonnegativeBound_3 _ _).trans_lt f1))).trans_eq (congrArg subringNorm (by ring))))
+    exact ((congrArg subringNorm (by ring)).trans_le (nonnegativeBound_3 η _)).trans_lt (((padicIntDistinct.pow 4).up (pow_ne_zero _ argumentInProof_399) f2).trans_eq
       (congrArg subringNorm (by linear_combination h2)))
   have hMulIdentityEqAckMonoRight : subringNorm (w ^ 10) = subringNorm (2 * (w ^ 2 * η)) := (commuteInProof_15.detNeAlgebraMap hNonnegativeEqMatrixSubfield _).symm.trans
     (congrArg subringNorm (by linear_combination w ^ 2 * η * h2))

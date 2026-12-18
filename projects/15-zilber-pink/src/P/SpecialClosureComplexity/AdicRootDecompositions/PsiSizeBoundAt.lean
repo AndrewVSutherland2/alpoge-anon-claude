@@ -33,9 +33,9 @@ theorem psiSizeBoundAt [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl D
     ⟨_, le_rfl, subgroupInProof_72.submoduleEqTop (g₀.submoduleEqTop g')⟩
   replace hIntegrableOnIdentity := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval hIntegrableOnIdentity
   obtain ⟨diagonalInProof_6, valuationBound_5⟩ := valuationBound_5 (d' * finrank ℚ F')
-  obtain ⟨k, hk⟩ : ∃ x, x = (2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs := ⟨_, rfl⟩
+  obtain ⟨k, hk⟩ : ∃ x, x = (2 * c).factorial * (killingMatrix D.L ℤ).det.natAbs := ⟨_, rfl⟩
   have argumentInProof_324 := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval hk.le
-  obtain ⟨k', hk'⟩ : ∃ x, x = (2 * c).factorial * (isKillingDistinct D'.L ℤ).det.natAbs := ⟨_, rfl⟩
+  obtain ⟨k', hk'⟩ : ∃ x, x = (2 * c).factorial * (killingMatrix D'.L ℤ).det.natAbs := ⟨_, rfl⟩
   have argumentInProof_320 := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval hk'.le
   obtain ⟨a₁, h₁⟩ : ∃ x, x = (c₁ + (H + 2) + 1) * diagonalInProof_6 := ⟨_, rfl⟩
   have argumentInProof_328 := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval h₁.le
@@ -72,7 +72,7 @@ theorem psiSizeBoundAt [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl D
         (subset_adjoin _ _ m)), (hχ χ m).1, fun σ => ?_⟩)
       rw [map_mul, map_natCast, norm_mul, (hχ (σ χ) (rootSet_mapsTo σ.toRingHom.toRatAlgHom m)).2, mul_one, Complex.norm_natCast]
       exact Nat.cast_le.2 (by omega)) (adjoin_le_iff.2 fun z m => m.1)) l fun z m => m.2).trans
-        (h₁ ▸ derivIdealSheafIterate_pow_le ((add_assoc q₁ H 2).trans_le (addLePow_3 (W := E + 2) (by omega) b₁ (addBound_15 (by omega) (H + 2)))) _)
+        (h₁ ▸ pow_le_pow_mul_of_le ((add_assoc q₁ H 2).trans_le (addLePow_3 (W := E + 2) (by omega) b₁ (addBound_15 (by omega) (H + 2)))) _)
   refine ⟨(addSubmonoidInProof_2 _ hSupLeSupRightIdentity).trans (Nat.pow_le_pow_right (by omega) (by omega)), fun y' U' B β e e' ψ p p' x' divisorsInProof_3 δ' N gp ex ⟨M', m', hAddEqCastLe⟩
     mapDomainEqDegree pp hMulEqSubEqZero c3Impl ⟨g, g1, g0Impl, j, grImpl⟩ lamGt_3 ⟨g', subalgebraCoreCondition, mInProof_2, j', hClsIdentity⟩ ir hN => ?_⟩
   obtain ⟨R', q₂, b₂, valuePosCastPosEq, kLeFinrank, -⟩ := cardEqNatDegree y U t E x' divisorsInProof_3 δ' lamGt_3
@@ -83,7 +83,7 @@ theorem psiSizeBoundAt [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl D
   obtain ⟨c0, subringInProof_18, hSubring_10⟩ := primrecGtEncode _ R sl
   obtain ⟨l, hl⟩ : ∃ l, l = [q₁, q₂, q₃, c₃ * M ^ 2, c₃ * M' ^ 2 * g, c₃ * M' ^ 2 * g', k, k', 5, p * p',
     (discr ↥(L ⊓ existsEncArr ⊔ F')).natAbs + (discr ↥(L ⊔ (L ⊓ existsEncArr ⊔ F'))).natAbs] := ⟨_, rfl⟩
-  have mvPolynomialIff : ∀ D : Dt, 0 < (2 * c).factorial * (isKillingDistinct D.L ℤ).det.natAbs := fun D => mul_pos (Nat.factorial_pos _) (Int.natAbs_pos.2
+  have mvPolynomialIff : ∀ D : Dt, 0 < (2 * c).factorial * (killingMatrix D.L ℤ).det.natAbs := fun D => mul_pos (Nat.factorial_pos _) (Int.natAbs_pos.2
     fun z => PureShimura.L.detNeZero (R := ℚ) D.mem (by rw [← WeilRestrictionEmbeddings.aevalMatrixEq (Int.castRingHom ℚ), ← RingHom.mapMatrix_apply, ← RingHom.map_det, z, map_zero]))
   have q0 : 0 < l.prod := List.prod_pos (by
     have := totalDegreeIffEval.1
@@ -128,7 +128,7 @@ theorem psiSizeBoundAt [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl D
     have wittVector : ∀ {x y}, x ≤ W → y ≤ W → c₃ * x ^ 2 * y ≤ W ^ a₂ := fun h o => up (a := c₃ + 2 + 1) (by
       rw [pow_succ W, pow_add W]; exact Nat.mul_le_mul (Nat.mul_le_mul (addBound_15 IsOpenConvexCondition _) (Nat.pow_le_pow_left h 2)) o) (by omega)
     simp only [hl, List.forall_mem_cons, ← hW]
-    exact ⟨up (subInProof_14 b₁) (by omega), up (subInProof_14 b₂) (by omega), up (b₃.trans (derivIdealSheafIterate_pow_le ((by omega : B + q₁ + 2 ≤ q₁ + W).trans
+    exact ⟨up (subInProof_14 b₁) (by omega), up (subInProof_14 b₂) (by omega), up (b₃.trans (pow_le_pow_mul_of_le ((by omega : B + q₁ + 2 ≤ q₁ + W).trans
       (addLePow_3 IsOpenConvexCondition (subInProof_14 b₁) (pow_one W).ge)) _)) (by omega), mul_one (c₃ * _) ▸ wittVector (by omega) (by omega), wittVector (by omega) (by omega),
       wittVector (by omega) (by omega), up (addBound_15 IsOpenConvexCondition _) (by omega), up (addBound_15 IsOpenConvexCondition _) (by omega), up (addBound_15 IsOpenConvexCondition _) (by omega),
       up (a := 2) ((Nat.mul_le_mul (by omega) (by omega)).trans_eq (sq W).symm) (by omega), up (addLePow_3 IsOpenConvexCondition (subInProof_14 (addSubmonoidInProof_2 _ hSupLeSupRightIdentity))

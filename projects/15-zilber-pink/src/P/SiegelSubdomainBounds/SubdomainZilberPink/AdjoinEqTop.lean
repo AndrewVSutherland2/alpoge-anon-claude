@@ -141,13 +141,13 @@ theorem adjoinEqTop_6 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondit
       rw [st _ (generalPositionDominates k1Impl)]; exact e.trans (ssImpl _ (generalPositionDominates k1Impl)).symm⟩, by
       rintro ⟨_, ⟨𝔨, k1Impl, k2Impl, rfl⟩, rfl⟩
       exact ⟨𝔨, k1Impl, k2Impl, by rw [st _ (generalPositionDominates k1Impl)]; exact ssImpl _ (generalPositionDominates k1Impl)⟩⟩) ⟨primrecGtPair, hPrimrecGt⟩
-  have hu : ∀ W, isGaloisLeFinrank (fun p q => ∃ γ, q = a γ p) W = inrBound a ⊤ W := fun W => Set.ext fun _ =>
+  have hu : ∀ W, hull (fun p q => ∃ γ, q = a γ p) W = inrBound a ⊤ W := fun W => Set.ext fun _ =>
     ⟨fun ⟨x, u, γ, e⟩ => ⟨γ, trivial, x, u, e⟩, fun ⟨γ, _, x, u, e⟩ => ⟨x, u, γ, e⟩⟩
   refine ⟨⟨fun x hx => ?_, fun W h => (hu W).trans ((iffClosedForms g 𝔥 G a j ν d ⊤ W).1 h).2, q4Impl.1, ?_, q4Impl.2⟩, q5 primrecGt,
     n2Impl _ _ _ _ q1Impl q4Impl (q5 primrecGt)⟩
   · have s := singleton_subset_iff.2 hx
     have b := p2 x hx
-    rw [show isGaloisLeFinrank (fun p q => ∃ γ ∈ Γ, q = arithmeticActionImpl γ.1.1 p) {x} = inrBound (fun δ : subgroupInProof_19 𝔥 => arithmeticActionImpl δ.1.1) Γ {x} from Set.ext fun _ =>
+    rw [show hull (fun p q => ∃ γ ∈ Γ, q = arithmeticActionImpl γ.1.1 p) {x} = inrBound (fun δ : subgroupInProof_19 𝔥 => arithmeticActionImpl δ.1.1) Γ {x} from Set.ext fun _ =>
       ⟨fun ⟨x, u, γ, v, e⟩ => ⟨γ, v, x, u, e⟩, fun ⟨γ, v, x, u, e⟩ => ⟨x, u, γ, v, e⟩⟩, st _ s] at b
     rw [hu, ← ssImpl _ s]
     exact q2Impl _ b

@@ -96,12 +96,12 @@ theorem topLePow_2 (n i : ℕ) : ∑ j : Fin n, ∑ j' : Fin n,
 
 namespace ConeActMulActionDepthData
 variable {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthData R)
-def FamImpl {σ : Type} [Fintype σ] (R : UltrafilterFilterAtTopUniformOnData) (Z : σ → submoduleProjectiveVarieties) : Prop := (∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) ∧ R.MeasureUniformOnCondition_2 Z
-variable {σ τ : Type} [Fintype σ] [Fintype τ] {Z : σ → submoduleProjectiveVarieties}
+def FamImpl {σ : Type} [Fintype σ] (R : UltrafilterFilterAtTopUniformOnData) (Z : σ → IntVariableSeq) : Prop := (∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) ∧ R.MeasureUniformOnCondition_2 Z
+variable {σ τ : Type} [Fintype σ] [Fintype τ] {Z : σ → IntVariableSeq}
 theorem FamImpl.famInProof_2 {z} (h : R.LocMeasureCondition_2 Z z) : FamImpl R Z := ⟨fun α => ⟨_, h.addGtLog α⟩, h.cardCompTendsto⟩
 theorem FamImpl.detLog (h : FamImpl R Z) (α i) : Loc (Z α i) := (h.1 α).elim fun _ hz => hz.1 () i
 theorem FamImpl.comp (h : FamImpl R Z) (e : τ ↪ σ) : FamImpl R (Z ∘ e) := ⟨fun β => h.1 (e β), h.2.comp h.detLog e⟩
-theorem FamImpl.mvPolynomialDvdAeval [DecidableEq σ] (h : FamImpl R Z) {α γ : σ} (hNeInProof : α ≠ γ) {β χ : uniformOnInProof} (hβ : R.FilterExpCondition_2 β)
+theorem FamImpl.mvPolynomialDvdAeval [DecidableEq σ] (h : FamImpl R Z) {α γ : σ} (hNeInProof : α ≠ γ) {β χ : IntSeq} (hβ : R.FilterExpCondition_2 β)
     (h0 : ∀ᶠ i in (R.U : Filter ℕ), β i ≠ 0) (hs : ∃ z, R.MeasureUniformOnCondition (β • Z α + χ • Z γ) z) :
     FamImpl R (Function.update Z α (β • Z α + χ • Z γ)) := by
   refine ⟨fun δ => ?_, h.2.mvPolynomialDvdAeval h.detLog hNeInProof hβ h0⟩
@@ -141,7 +141,7 @@ theorem continuousInProof_12 (h : FamImpl R Z) : Continuous (W.K Z) := by
   exact hc ▸ c.continuousComb
 theorem toEmbeddingAbsurdGt (h : FamImpl R Z) (e : τ ≃ σ) (a) : W.K (Z ∘ e) (fun p => a (e p.1, p.2)) = W.K Z a :=
   (W.locLamGt Z e.toEmbedding a h.1 h.2 fun p hp => absurd (e.surjective p.1) hp).symm
-theorem embeddingSubtypeEq {Z' : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) (h' : FamImpl R Z') (a) (e : ∀ α, (∃ j, a (α, j) ≠ 0) → Z α = Z' α) :
+theorem embeddingSubtypeEq {Z' : σ → IntVariableSeq} (h : FamImpl R Z) (h' : FamImpl R Z') (a) (e : ∀ α, (∃ j, a (α, j) ≠ 0) → Z α = Z' α) :
     W.K Z a = W.K Z' a := by
   classical
   let i : {α // ∃ j, a (α, j) ≠ 0} ↪ σ := Function.Embedding.subtype _
@@ -154,7 +154,7 @@ theorem iteEqRightIteEqLeftGt [DecidableEq σ] (h : FamImpl R Z) (α : σ) (y : 
     W.K Z (fun p => if p.1 = α then y p.2 else 0) = W.K (fun _ : Unit => Z α) fun p => y p.2 := by
   rw [W.locLamGt Z ⟨fun _ : Unit => α, fun _ _ _ => rfl⟩ _ h.1 h.2 fun p hp => ite_eq_right fun e => hp ⟨(), e.symm⟩]
   exact congrArg (W.K _) (funext fun p => ite_eq_left rfl)
-theorem finCasesConvLhsGt {X Y : submoduleProjectiveVarieties} (h : FamImpl R ![X, Y]) (a : Fin 2 × Fin R.n → ℝ≥0) : W.K ![X, Y] a =
+theorem finCasesConvLhsGt {X Y : IntVariableSeq} (h : FamImpl R ![X, Y]) (a : Fin 2 × Fin R.n → ℝ≥0) : W.K ![X, Y] a =
     W.K (fun _ : Unit => X) (fun p => a (0, p.2)) ⊞ W.K (fun _ : Unit => Y) fun p => a (1, p.2) := by
   have split : a = (fun p => if p.1 = 0 then a (0, p.2) else 0) + fun p => if p.1 = 1 then a (1, p.2) else 0 := by
     funext ⟨α, j⟩
@@ -185,11 +185,11 @@ theorem addBound_47 (x y : W.X) : W.D (x ⊞ y) ≤ W.D x + W.D y := by
 theorem depEqOne : W.D 0 = 0 := by
   rw [← MetricSpaceZeroMulActionCombClass.zero_smul' (0 : W.X), W.natAbsEqMul_2, NNReal.coe_zero, zero_mul]
 theorem sumBound_48 {z : σ → ℕ → ℝ} (h : ∀ α, R.MeasureUniformOnCondition (Z α) (z α)) (hi : R.MeasureUniformOnCondition_2 Z) (a) :
-    W.D (W.K Z a) ≤ ∑ α, eNNRealLeMetric R.n W.κ (fun j => a (α, j)) * R.logHeightLeFinrank_2 (z α) := by
+    W.D (W.K Z a) ≤ ∑ α, eNNRealLeMetric R.n W.κ (fun j => a (α, j)) * R.scaledUltralimit (z α) := by
   classical
   have hZImpl : FamImpl R Z := ⟨fun α => ⟨_, h α⟩, hi⟩
   have part : ∀ s : Finset σ, W.D (W.K Z fun p => if p.1 ∈ s then a p else 0) ≤
-      ∑ α ∈ s, eNNRealLeMetric R.n W.κ (fun j => a (α, j)) * R.logHeightLeFinrank_2 (z α) := fun s => by
+      ∑ α ∈ s, eNNRealLeMetric R.n W.κ (fun j => a (α, j)) * R.scaledUltralimit (z α) := fun s => by
     induction s using Finset.induction_on with
     | empty => exact ((congrArg W.D (W.valueEqZero_197 hZImpl)).trans W.depEqOne).le
     | insert α s hα ih =>
@@ -200,7 +200,7 @@ theorem sumBound_48 {z : σ → ℕ → ℝ} (h : ∀ α, R.MeasureUniformOnCond
       rw [split, W.addIdentity_24 hZImpl, W.iteEqRightIteEqLeftGt hZImpl α fun j => a (α, j), Finset.sum_insert hα]
       exact (W.addBound_47 _ _).trans (add_le_add (W.mulBoundInProof_50 _ _ (fun j => a (α, j)) (h α)) ih)
   simpa using part Finset.univ
-theorem fderivIdentity {Z' : σ → submoduleProjectiveVarieties} (l : ∀ α i, Loc (Z α i)) (l' : ∀ α i, Loc (Z' α i)) (hl : R.FilterLogCondition_2 Z Z') :
+theorem fderivIdentity {Z' : σ → IntVariableSeq} (l : ∀ α i, Loc (Z α i)) (l' : ∀ α i, Loc (Z' α i)) (hl : R.FilterLogCondition_2 Z Z') :
     ∃ g : RenamingSeq, ∀ {ρ : Type} [Fintype ρ] (f : ρ → ℕ → (σ → ℤ) → ℤ),
       (∀ γ, ∃ y, R.MeasureUniformOnCondition (fun i ω => f γ i fun α => Z α i ω) y) → ∀ a,
       g • W.K (fun γ i ω => f γ i fun α => Z α i ω) a = W.K (fun γ i ω => f γ i fun α => Z' α i ω) a := by

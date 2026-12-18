@@ -231,12 +231,12 @@ theorem finrankFinrankPos_33 : ArithmeticFlatCondition_6 := by
       rw [Real.log_mul hNLeP.ne' (Real.exp_pos _).ne', Real.log_exp]; ring
     obtain ⟨g, hg⟩ : ∃ g : 𝓞 F, g = a + j * b := ⟨_, rfl⟩
     rw [← hg]
-    have hEvalEqZero : ∀ w : InfinitePlace F, Real.exp (θ - 9) ≤ finrank ℚ F * w (g : F) := by
+    have argumentInProof_411 : ∀ w : InfinitePlace F, Real.exp (θ - 9) ≤ finrank ℚ F * w (g : F) := by
       intro w; have := hgood w; rw [hg]; push_cast; exact this
     have hg0 : g ≠ 0 := by
       obtain ⟨w⟩ : Nonempty (InfinitePlace F) := inferInstance
       intro h0
-      have := hEvalEqZero w
+      have := argumentInProof_411 w
       rw [h0] at this
       simp at this
       linarith [Real.exp_pos (θ - 9)]
@@ -323,9 +323,9 @@ theorem finrankFinrankPos_33 : ArithmeticFlatCondition_6 := by
           _ = N * Real.exp (θ / 2 - 9) := by ring
       have hDerivativeIdentity_3 : X * finrank ℚ F ≤ X * Real.exp (θ / 32) :=
         mul_le_mul_of_nonneg_left (by linarith [hSubmoduleIdentity_3, Real.exp_pos (θ / 32)]) hClosedBallMembership
-      have torsionPoints : 0 < (finrank ℚ F : ℝ) * w (g : F) := lt_of_lt_of_le (Real.exp_pos _) (hEvalEqZero w)
+      have torsionPoints : 0 < (finrank ℚ F : ℝ) * w (g : F) := lt_of_lt_of_le (Real.exp_pos _) (argumentInProof_411 w)
       have hExpIdentity_3 : N * Real.exp (-(θ / 2)) * Real.exp (θ - 9) ≤ N * Real.exp (-(θ / 2)) * (finrank ℚ F * w (g : F)) :=
-        mul_le_mul_of_nonneg_left (hEvalEqZero w) (by positivity)
+        mul_le_mul_of_nonneg_left (argumentInProof_411 w) (by positivity)
       by_contra hlt
       push_neg at hlt
       have h3 := mul_lt_mul_of_pos_right hlt torsionPoints

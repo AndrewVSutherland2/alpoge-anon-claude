@@ -1,4 +1,4 @@
-import P.PureShimuraBounds.ModelsAndOptimalHeights.ElimCondition
+import P.PureShimuraBounds.ModelsAndOptimalHeights.CompatibleSeparatingForms
 import P.PureShimuraBounds.ModelsAndOptimalHeights.AevalIdentity
 import P.PureShimuraBounds.ModelsAndOptimalHeights.ForallMemImageSubgroupOf
 import P.PureShimuraBounds.AlgebraicPointConditions.OfDivisionRingHomogeneousComponentIsHomogeneous
@@ -12,7 +12,7 @@ variable {D : Dt} {Γ N : Subgroup (memPts D.n)} {M R k w r r' : ℕ} {θ : Fin 
   (lv : F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition) {Q : Type} [Fintype Q] {o : Q → memPts D.n} (oneMemPow : ∀ q, o q ∈ D.subMembership M)
   (powBoundInProof : ∀ μ ∈ D.subMembership M, (∃ q, o q * μ ∈ Γ) ∧ ∃ π : Q ≃ Q, ∀ q, o (π q) * μ * (o q)⁻¹ ∈ Γ)
 include lv fr isHomogeneousIdentity evalEqOne oneMemPow powBoundInProof in
-theorem totalDegreeEqAeval (m : ModelInProof D.L D.y₀ θ M R ζ) (a : DimCondition D.L D.y₀ (D.subMembership M)) (h : ∀ i, IsForm D.L D.y₀ (D.subMembership M) k (θ i))
+theorem totalDegreeEqAeval (m : ModelInProof D.L D.y₀ θ M R ζ) (a : Arithmetic D.L D.y₀ (D.subMembership M)) (h : ∀ i, IsForm D.L D.y₀ (D.subMembership M) k (θ i))
     (ch : ∀ j f, IsForm D.L D.y₀ (D.subMembership M) (k * j) f → ∀ x ∈ cone D.L D.y₀ θ D.X, ∃ (e : ℕ) (P T : MvPolynomial (Fin r) ℂ),
       P.IsHomogeneous (e + j) ∧ T.IsHomogeneous e ∧ eval x T ≠ 0 ∧ ∀ J B, IsFrame D.L D.y₀ J B → f B * eval (θ · B) T = eval (θ · B) P)
     (h' : ∀ i, IsForm D.L D.y₀ Γ (k * w) (Θ i)) (ne : ∀ J B, IsFrame D.L D.y₀ J B → (Θ · B) ≠ 0) :
@@ -62,7 +62,7 @@ theorem totalDegreeEqAeval (m : ModelInProof D.L D.y₀ θ M R ζ) (a : DimCondi
   exact ⟨_, b₂.1, indicatorIdentityMembership fr h σ b b₂ c0 fun i => (e₁ i).trans (congrArg (c * ·) ((h i).inv _ (oneMemPow q) _ _ b₁).symm),
     indicatorIdentityMembership fr h' σ b b₂ c1 fun i => (congrArg σ ((h' i).inv _ p₀ _ _ b)).symm.trans (c2 i)⟩
 include lv isHomogeneousIdentity evalEqOne oneMemPow in
-theorem existsRBoundSep (a : DimCondition D.L D.y₀ Γ) (a' : DimCondition D.L D.y₀ N) (l : N ≤ Γ) (n : ∀ γ ∈ D.subMembership M, ∀ β ∈ N, γ * β * γ⁻¹ ∈ Γ) :
+theorem existsRBoundSep (a : Arithmetic D.L D.y₀ Γ) (a' : Arithmetic D.L D.y₀ N) (l : N ≤ Γ) (n : ∀ γ ∈ D.subMembership M, ∀ β ∈ N, γ * β * γ⁻¹ ∈ Γ) :
     ∃ S : Set {p : ℕ × (FrameMatrix D.L D.y₀ → ℂ) // IsForm D.L D.y₀ Γ p.1 p.2}, S.Finite ∧ ∀ q, ∀ J ∈ D.X, (∀ p ∈ S, ∀ B, IsFrame D.L D.y₀ J B →
       p.1.2 (valuationStrictBound (o q) B) ^ (k + 1) = p.1.2 B ^ (k + 1)) → ∃ γ ∈ Γ, arithmeticAction (o q) J = arithmeticAction γ J := by
   choose s s1 s2 using fun q => fin lv isHomogeneousIdentity evalEqOne a' (fun p : {p : ℕ × (FrameMatrix D.L D.y₀ → ℂ) // IsForm D.L D.y₀ Γ p.1 p.2} =>
@@ -76,9 +76,9 @@ theorem existsRBoundSep (a : DimCondition D.L D.y₀ Γ) (a' : DimCondition D.L 
     s2 q J u (fun p y B b => sub_eq_zero.2 (h p (Set.mem_iUnion.2 ⟨q, y⟩) B b)) ⟨(j, f), x⟩ B b
   simpa [(e.le ⟨1, one_mem _, (mvPolynomialInProof_2.arithmeticActionEqEval J).symm⟩).2 f v B b] using this
 include lv fr isHomogeneousIdentity evalEqOne
-theorem valEqSum (ixImpl : mvPolynomialInProof_2.OneCardCondition) (M0 : 0 < M) (m : ModelInProof D.L D.y₀ θ M R ζ) (a : DimCondition D.L D.y₀ Γ) {V} (cl : Closed D.L D.y₀ Γ V) :
+theorem valEqSum (ixImpl : mvPolynomialInProof_2.OneCardCondition) (M0 : 0 < M) (m : ModelInProof D.L D.y₀ θ M R ζ) (a : Arithmetic D.L D.y₀ Γ) {V} (cl : Closed D.L D.y₀ Γ V) :
     ∃ (s r' : ℕ) (Θ : Fin r' → FrameMatrix D.L D.y₀ → ℂ) (δ d : ℕ) (K : IntermediateField ℚ ℂ),
-      FinitelyGeneratedOfDegree d K ∧ ζ ∈ K ∧ UniformlyEncardCondition D.L D.y₀ θ (Γ ⊓ D.subMembership M) Θ K s ∧ CutOutOverField D.L D.y₀ Θ K δ V := by
+      FinitelyGeneratedOfDegree d K ∧ ζ ∈ K ∧ CompatibleSeparatingForms D.L D.y₀ θ (Γ ⊓ D.subMembership M) Θ K s ∧ CutOutOverField D.L D.y₀ Θ K δ V := by
   obtain ⟨T, t, rfl⟩ := cl
   obtain ⟨g1, Λ, le, f1, -, nm⟩ := (ixImpl D).2 Γ a
   have f2 := (ixImpl D).1 M M0

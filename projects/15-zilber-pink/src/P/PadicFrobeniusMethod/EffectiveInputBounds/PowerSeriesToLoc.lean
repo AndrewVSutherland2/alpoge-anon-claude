@@ -12,8 +12,8 @@ theorem coeffEqSupport {R : Type} [CommRing R] (φ : R →+* PowerSeries ℂ) {a
   rw [← e]; exact congrArg _ (PowerSeries.constantCoeff_C r).symm
 theorem aevalIdentity_55 {s : submoduleInProof_7} {m : ℕ} {R R' A A' : Type} [CommRing R] [CommRing R'] [CommRing A] [CommRing A'] {t : Fin m → R} {B t' B'}
     {ψ : R →+* PowerSeries A} {Z} (G : TwoFamGenSymData s.H s.μ A) (τ : A →+* A') (ι : R' →+* R)
-    (e : ∀ i, ι (t' i) = t i ∧ ∀ c, ι (B' i c) = B i c) (h : SubMatrixRelEqCases s t B ψ Z) :
-    SubMatrixRelEqCases s t' B' ((PowerSeries.map τ).comp (ψ.comp ι)) (τ ∘ Z) := by
+    (e : ∀ i, ι (t' i) = t i ∧ ∀ c, ι (B' i c) = B i c) (h : HasFundamentalSolution s t B ψ Z) :
+    HasFundamentalSolution s t' B' ((PowerSeries.map τ).comp (ψ.comp ι)) (τ ∘ Z) := by
   obtain ⟨Y, a, b, c⟩ := h
   have d : ∀ f : PowerSeries A, (f.map τ).derivativeFun = f.derivativeFun.map τ := fun f => PowerSeries.ext fun i =>
     (PowerSeries.coeff_derivative _ i).trans ((congrArg τ (PowerSeries.coeff_derivative f i)).trans (by simp)).symm
@@ -122,7 +122,7 @@ theorem mulLePow_8 (lx : MatrixLieCondition_2) (matrixMulVec : DerivationConditi
   · obtain ⟨Z, rfl, t⟩ := evalEqZero_16 s
     rw [pow_one] at psImpl m
     have t := contDiffAtGtFderiv t p
-    obtain ⟨evalEqZero_5, Y, -, y, -, f'⟩ := subgroupEquivEval K o E.idealSpan ev (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft E.valuationLtOne (powEqZero_4 t) (submoduleInProof_32.existsCharZeroIsAlgClosed fun i z => m i fun q => z (Subtype.ext q))) isUnitOneDiagonal)
+    obtain ⟨evalEqZero_5, Y, -, y, -, f'⟩ := exists_congr_lift_factor K o E.idealSpan ev (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft E.valuationLtOne (powEqZero_4 t) (submoduleInProof_32.existsCharZeroIsAlgClosed fun i z => m i fun q => z (Subtype.ext q))) isUnitOneDiagonal)
       (mulDivisibility_2 oneApplyNeAckMembership)
     exact ⟨evalEqZero_5, _, (E.on N r1 v y t f').2 Q psImpl⟩
   obtain ⟨B, rfl⟩ := Nat.exists_eq_add_one.2 argumentInProof_141
@@ -150,7 +150,7 @@ theorem sumBoundExistsPowLtOfLtOne (lx : MatrixLieCondition_2) : CardConditionSu
     obtain rfl : r = e.s.low k := by_contra fun q => v (Pi.single_eq_of_ne q _)
     have := e.hH.2.2 (e.s.low k); rw [(e.s.low k).2] at this; omega, trivial⟩
   have t := (pow_three _).trans (G.triImpl z z z)
-  obtain ⟨ψ, Y, -, y, ay, fl⟩ := subgroupEquivEval K (subalgebraSubring u.1) (factorialMemIdeal mvPolynomialIsHomogeneous E.submoduleSubgroup pa) (MvPowerSeries.C.comp x)
+  obtain ⟨ψ, Y, -, y, ay, fl⟩ := exists_congr_lift_factor K (subalgebraSubring u.1) (factorialMemIdeal mvPolynomialIsHomogeneous E.submoduleSubgroup pa) (MvPowerSeries.C.comp x)
     (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft G (powEqZero_4 (contDiffAtGtFderiv t p)) fun _ _ => trivial) (aevalIdentity_7 a MvPowerSeries.C)) (mulDivisibility_2 (kerRange f _))
   have key : ∀ {A : Type} [CommRing A] (τ : _ →+* A) (ι : e.w.V →+* A), τ.comp MvPowerSeries.C = ι →
       PrimrecPrimrecRelCondition e.H (subMemSubmodule c) (Ideal.span {(p : A)}) (ι.comp x) (τ.comp ψ) (Y.map τ) ∧

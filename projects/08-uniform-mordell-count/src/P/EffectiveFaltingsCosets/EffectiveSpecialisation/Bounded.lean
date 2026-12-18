@@ -6,15 +6,15 @@ public import Mathlib
 namespace Arithmetic.V.EffectiveForm
 open MvPolynomial
 
-def ValuationCondition (G : ℕ → ℕ) : Prop := Monotone G ∧ ∀ b, (b + 2) ^ (b + 2) ≤ G b
+def IsGrowthFunction (G : ℕ → ℕ) : Prop := Monotone G ∧ ∀ b, (b + 2) ^ (b + 2) ≤ G b
 
 def jump (G : ℕ → ℕ) (b : ℕ) : ℕ := G^[G^[99] b] b
 
-def Lift (G G' : ℕ → ℕ) : Prop := ValuationCondition G ∧ ∀ b, G^[99] b ≤ G' b
+def Lift (G G' : ℕ → ℕ) : Prop := IsGrowthFunction G ∧ ∀ b, G^[99] b ≤ G' b
 
-def ClosedConditionDimCondition (i : ℕ) (G G' : ℕ → ℕ) : Prop := ValuationCondition G ∧ ∀ b, jump^[i] G b ≤ G' b
+def JumpLift (i : ℕ) (G G' : ℕ → ℕ) : Prop := IsGrowthFunction G ∧ ∀ b, jump^[i] G b ≤ G' b
 
-def ChainLiftValidData (G : ℕ → ℕ) (P : (ℕ → ℕ) → Prop) : Prop := ∀ G' : ℕ → ℕ, (∀ b, G b ≤ G' b) → P G'
+def HoldsAbove (G : ℕ → ℕ) (P : (ℕ → ℕ) → Prop) : Prop := ∀ G' : ℕ → ℕ, (∀ b, G b ≤ G' b) → P G'
 
 def Bounded (g : ℕ) {σ : Type} (P : MvPolynomial σ ℤ) : Prop :=
   P.totalDegree ≤ g ∧ ∑ a ∈ P.support, (P.coeff a).natAbs ≤ 2 ^ g
@@ -39,14 +39,14 @@ def AevalPderivCondition {ι R F : Type} [Fintype ι] [CommRing R] [Field F] [Al
 def Specialises {τ K F : Type} [CommRing K] [CommRing F] (w : τ → K) (w' : τ → F) : Prop :=
   ∀ f : MvPolynomial τ ℤ, aeval w f = 0 → aeval w' f = 0
 
-def ValuationConditionJumpCondition : Prop := ∀ G, ValuationCondition G → (∀ b, b < G b) ∧ (∀ i, ValuationCondition G^[i + 1]) ∧ ValuationCondition (jump G) ∧
+def GrowthIterationLaws : Prop := ∀ G, IsGrowthFunction G → (∀ b, b < G b) ∧ (∀ i, IsGrowthFunction G^[i + 1]) ∧ IsGrowthFunction (jump G) ∧
   (∀ i j b b', i ≤ j → b ≤ b' → G^[i] b ≤ G^[j] b') ∧
   (∀ i b x y, x ≤ G^[i] b → y ≤ G^[i] b → x + y ≤ G^[i + 1] b ∧ x * y ≤ G^[i + 1] b ∧ x ^ y ≤ G^[i + 1] b ∧
     2 ^ x ≤ G^[i + 1] b ∧ x.factorial ≤ G^[i + 1] b ∧ G x ≤ G^[i + 1] b) ∧ (∀ b, 10 ^ 9 ≤ G^[3] b) ∧
   (∀ (b n : ℕ) (x : ℕ → ℕ), n ≤ G^[97] b → x 0 ≤ G^[99] b → (∀ j < n, x (j + 1) ≤ G^[99] (x j)) →
     G^[99] (x n) ≤ jump G b) ∧
   (∀ i j, i < j → Lift G^[99 ^ i] G^[99 ^ j]) ∧ (∀ i ≤ 99, ∀ b, G^[99 ^ i] b ≤ jump G b) ∧
-  (∀ i j, ClosedConditionDimCondition i G (jump^[i + j] G)) ∧ ∀ i G', ClosedConditionDimCondition (i + 1) G G' → Lift G G' ∧ ClosedConditionDimCondition i (jump G) G'
+  (∀ i j, JumpLift i G (jump^[i + j] G)) ∧ ∀ i G', JumpLift (i + 1) G G' → Lift G G' ∧ JumpLift i (jump G) G'
 
 def ComputableJumpCondition : Prop := ∀ G : ℕ → ℕ, Computable G → Computable (jump G)
 

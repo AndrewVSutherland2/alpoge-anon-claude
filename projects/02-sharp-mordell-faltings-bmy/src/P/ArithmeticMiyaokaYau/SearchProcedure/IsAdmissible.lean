@@ -12,23 +12,23 @@ variable {α : Type} [Primcodable α]
   (∀ p ∈ c.1, ∀ z, ¬notInPrime E (a, p) z) ∧ (∀ o ∈ c.2, ∀ x, ¬(subalgebraInProof o x ∧ ArithmeticSearchHeightsCondition (E a) x)) ∧
     ∀ x, ¬((∀ p ∈ c.1, ¬subalgebraInProof (p.1, p.2.2.2.1) x) ∧ ∀ o ∈ c.2, ¬subalgebraInProof o x)
 
-@[reducible] def centerInvariant : RingExpCharProveClosedDistance ⊕ PostCarrier → PostCarrier := Sum.elim (fun p => (p.1, p.2.2.2.1)) id
+@[reducible] def centerInvariant : RingExpCharProveClosedDistance ⊕ LocallyClosedCode → LocallyClosedCode := Sum.elim (fun p => (p.1, p.2.2.2.1)) id
 
-@[reducible] def IsAdmissibleImpl (E : α → List SearchProcedure) (a : α) : RingExpCharProveClosedDistance ⊕ PostCarrier → Prop :=
+@[reducible] def IsAdmissibleImpl (E : α → List SearchProcedure) (a : α) : RingExpCharProveClosedDistance ⊕ LocallyClosedCode → Prop :=
   Sum.elim (fun p => ∀ z, ¬notInPrime E (a, p) z) fun o => ∀ x, ¬(subalgebraInProof o x ∧ ArithmeticSearchHeightsCondition (E a) x)
 
 theorem rEPredGtValuationCondition (T : BallEtaleSizedIteratesData) {E : α → List SearchProcedure} (hE : Computable E) :
     REPred fun b : α × MonicCondition => ValuationCondition E b.1 b.2 := by
   have hB := (T.empty _ _ (notInPrimeGt T hE)).1
   have depInProof_133 : ComputableEncodeBoundCondition fun (a : α) x => ArithmeticSearchHeightsCondition (E a) x := ⟨E, hE, fun a x => Iff.rfl⟩
-  have hOB : ComputableEncodeBoundCondition fun (q : α × PostCarrier) x => subalgebraInProof q.2 x ∧ ArithmeticSearchHeightsCondition (E q.1) x :=
+  have hOB : ComputableEncodeBoundCondition fun (q : α × LocallyClosedCode) x => subalgebraInProof q.2 x ∧ ArithmeticSearchHeightsCondition (E q.1) x :=
     T.parInProof_3.and (T.parInProof_3.comp (searchProcedureGtSubalgebra T).1 Computable.snd Computable.snd)
       (T.parInProof_3.comp depInProof_133 Computable.fst Computable.snd)
   have hO := (T.empty _ _ hOB).1
   have hIdealEqPosOfNeZero_2 : ComputableEncodeBoundCondition fun (q : (α × MonicCondition) × RingExpCharProveClosedDistance) x => ¬subalgebraInProof (q.2.1, q.2.2.2.2.1) x :=
     T.parInProof_3.comp (searchProcedureGtSubalgebra T).2 ((computableGt_115.comp Computable.snd).pair (computableGt_92.comp Computable.snd))
       Computable.snd
-  have hNO : ComputableEncodeBoundCondition fun (q : (α × MonicCondition) × PostCarrier) x => ¬subalgebraInProof q.2 x :=
+  have hNO : ComputableEncodeBoundCondition fun (q : (α × MonicCondition) × LocallyClosedCode) x => ¬subalgebraInProof q.2 x :=
     T.parInProof_3.comp (searchProcedureGtSubalgebra T).2 Computable.snd Computable.snd
   have hHcardIdentity : ComputableEncodeBoundCondition fun (b : α × MonicCondition) x =>
       (∀ p ∈ b.2.1, ¬subalgebraInProof (p.1, p.2.2.2.1) x) ∧ ∀ o ∈ b.2.2, ¬subalgebraInProof o x :=
@@ -40,7 +40,7 @@ theorem rEPredGtValuationCondition (T : BallEtaleSizedIteratesData) {E : α → 
       (T.enum.comp hB ((Computable.fst.comp Computable.fst).pair Computable.snd))
       (Computable.fst.comp Computable.snd))
     (T.enum.and
-      (T.enum.all (P := fun optionEquivLeftInProof_2 : (α × MonicCondition) × PostCarrier => ∀ x, ¬(subalgebraInProof optionEquivLeftInProof_2.2 x ∧ ArithmeticSearchHeightsCondition (E optionEquivLeftInProof_2.1.1) x))
+      (T.enum.all (P := fun optionEquivLeftInProof_2 : (α × MonicCondition) × LocallyClosedCode => ∀ x, ¬(subalgebraInProof optionEquivLeftInProof_2.2 x ∧ ArithmeticSearchHeightsCondition (E optionEquivLeftInProof_2.1.1) x))
         (T.enum.comp hO ((Computable.fst.comp Computable.fst).pair Computable.snd))
         (Computable.snd.comp Computable.snd)) hC)).of_eq fun b => Iff.rfl
 
@@ -61,19 +61,19 @@ theorem existsValuationCondition_3 (T : BallEtaleSizedIteratesData) (hK : Search
     · obtain ⟨A, d, hA, hd, hout⟩ := argumentInProof_171 (E a) x hx
       exact ⟨Sum.inr (A, d), fun x' h => hout x' h.1.1 h.1.2 h.2, And.intro hA hd⟩
   let E' : ℕ → List SearchProcedure := fun i =>
-    (decode (α := RingExpCharProveClosedDistance ⊕ PostCarrier) i).elim [] fun s => if IsAdmissibleImpl E a s then G (centerInvariant s) else []
+    (decode (α := RingExpCharProveClosedDistance ⊕ LocallyClosedCode) i).elim [] fun s => if IsAdmissibleImpl E a s then G (centerInvariant s) else []
   have triv : ∀ x, ArithmeticSearchHeightsCondition [] x := fun x => ⟨x, by simp⟩
   have hEncodeEqCenterInvariant : ∀ s, IsAdmissibleImpl E a s → E' (encode s) = G (centerInvariant s) := fun s hs => by
-    show Option.elim (decode (α := RingExpCharProveClosedDistance ⊕ PostCarrier) (encode s)) [] _ = _
+    show Option.elim (decode (α := RingExpCharProveClosedDistance ⊕ LocallyClosedCode) (encode s)) [] _ = _
     rw [encodek]
     exact ite_eq_left hs
   have hEnum : ∀ i x, ¬ArithmeticSearchHeightsCondition (E' i) x →
-      ∃ s, decode (α := RingExpCharProveClosedDistance ⊕ PostCarrier) i = some s ∧ IsAdmissibleImpl E a s ∧ subalgebraInProof (centerInvariant s) x := by
+      ∃ s, decode (α := RingExpCharProveClosedDistance ⊕ LocallyClosedCode) i = some s ∧ IsAdmissibleImpl E a s ∧ subalgebraInProof (centerInvariant s) x := by
     intro i x h
-    cases hd : decode (α := RingExpCharProveClosedDistance ⊕ PostCarrier) i with
+    cases hd : decode (α := RingExpCharProveClosedDistance ⊕ LocallyClosedCode) i with
     | none =>
       have e : E' i = [] := by
-        show Option.elim (decode (α := RingExpCharProveClosedDistance ⊕ PostCarrier) i) [] _ = _
+        show Option.elim (decode (α := RingExpCharProveClosedDistance ⊕ LocallyClosedCode) i) [] _ = _
         rw [hd]
         rfl
       exact (h (e ▸ triv x)).elim
@@ -81,13 +81,13 @@ theorem existsValuationCondition_3 (T : BallEtaleSizedIteratesData) (hK : Search
       by_cases hs : IsAdmissibleImpl E a s
       · refine ⟨s, rfl, hs, ?_⟩
         have e : E' i = G (centerInvariant s) := by
-          show Option.elim (decode (α := RingExpCharProveClosedDistance ⊕ PostCarrier) i) [] _ = _
+          show Option.elim (decode (α := RingExpCharProveClosedDistance ⊕ LocallyClosedCode) i) [] _ = _
           rw [hd]
           exact ite_eq_left hs
         by_contra hn
         exact h (e ▸ (hG _ x).1 hn)
       · have e : E' i = [] := by
-          show Option.elim (decode (α := RingExpCharProveClosedDistance ⊕ PostCarrier) i) [] _ = _
+          show Option.elim (decode (α := RingExpCharProveClosedDistance ⊕ LocallyClosedCode) i) [] _ = _
           rw [hd]
           exact ite_eq_right hs
         exact (h (e ▸ triv x)).elim
@@ -100,8 +100,8 @@ theorem existsValuationCondition_3 (T : BallEtaleSizedIteratesData) (hK : Search
     rw [hEncodeEqCenterInvariant s hs] at this
     exact (hG _ x).2 this hxs
   obtain ⟨N, hN⟩ := hfin
-  let L : List (RingExpCharProveClosedDistance ⊕ PostCarrier) :=
-    ((List.range (N + 1)).filterMap fun i => decode (α := RingExpCharProveClosedDistance ⊕ PostCarrier) i).filter fun s => decide (IsAdmissibleImpl E a s)
+  let L : List (RingExpCharProveClosedDistance ⊕ LocallyClosedCode) :=
+    ((List.range (N + 1)).filterMap fun i => decode (α := RingExpCharProveClosedDistance ⊕ LocallyClosedCode) i).filter fun s => decide (IsAdmissibleImpl E a s)
   have hL : ∀ s ∈ L, IsAdmissibleImpl E a s := fun s hs => of_decide_eq_true (List.mem_filter.1 hs).2
   refine ⟨(L.filterMap Sum.getLeft?, L.filterMap Sum.getRight?), ?_, ?_, ?_⟩
   · intro p hp

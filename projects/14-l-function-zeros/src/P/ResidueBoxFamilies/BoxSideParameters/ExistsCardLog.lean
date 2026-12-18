@@ -121,7 +121,7 @@ theorem matrixLeMul_13 {a : MatrixInProof} {η : ℝ} {m : ℕ} (ha : a.SubringL
       have h2 := mul_le_mul_of_nonneg_right hc.le hη.le
       rw [add_mul, div_mul_cancel₀ _ hη.ne', one_mul] at h2
       unfold logInProof_3; exact h2
-    have differentiableOnEqExp : η ≤ Real.log (10 / 9) := by
+    have argumentInProof_397 : η ≤ Real.log (10 / 9) := by
       have h3 := Real.one_sub_inv_le_log_of_pos (show (0 : ℝ) < 10 / 9 by norm_num)
       norm_num at h3
       linarith

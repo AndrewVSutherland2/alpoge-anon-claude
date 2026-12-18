@@ -12,7 +12,7 @@ theorem mulLeMulOfNonnegRightCastLe_2 {F : Type} [Field F] [NumberField F] {ι �
   refine h z ρ u g τ γ M h1 (fun i => ⟨⟨(h2 i).1.1, fun a => ?_⟩, (h2 i).2⟩) h3 h4 h5
   exact (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hQ) (modularFormCard.valueNonneg_7 _)).trans ((h2 i).1.2 a)
 
-theorem effectiveFormValuationCondition (B : ℕ → ℕ) : EffectiveForm.ValuationCondition (baseBoundImpl B) := by
+theorem effectiveFormValuationCondition (B : ℕ → ℕ) : EffectiveForm.IsGrowthFunction (baseBoundImpl B) := by
   refine ⟨fun a b hab => ?_, fun b => Nat.le_add_right _ _⟩
   unfold baseBoundImpl
   refine Nat.add_le_add ?_ (Finset.sum_le_sum_of_subset (Finset.range_mono (by omega)))

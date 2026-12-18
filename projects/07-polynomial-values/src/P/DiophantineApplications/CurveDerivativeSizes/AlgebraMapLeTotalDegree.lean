@@ -351,7 +351,7 @@ theorem heightNonneg_3 {F : Type} [Field F] [NumberField F] (P : F[X][X]) (i j :
       (f := fun i => ∑ j ∈ (P.coeff i).support, ht ((P.coeff i).coeff j))
       (fun _ _ => Finset.sum_nonneg fun _ _ => valueNonneg_18 _) (Polynomial.mem_support_iff.mpr hi))
 
-theorem gLePow_2 (hAlgebraMapIdentity_8 : ValuationConditionJumpCondition) {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) :
+theorem gLePow_2 (hAlgebraMapIdentity_8 : GrowthIterationLaws) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) :
     g ≤ G^[3] g ∧ G g ≤ G^[3] g ∧ 10 ^ 9 ≤ G^[3] g ∧ (G^[3] g) ^ 8 ≤ G^[40] g := by
   obtain ⟨-, -, -, h4, h5, h6Impl, -⟩ := hAlgebraMapIdentity_8 G hG
   have hT := h6Impl g

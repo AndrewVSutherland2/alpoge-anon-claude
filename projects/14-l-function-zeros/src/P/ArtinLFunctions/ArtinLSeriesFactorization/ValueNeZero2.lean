@@ -17,7 +17,7 @@ variable {M : Type} [Field M] [NumberField M] [IsGalois ℚ M]
 
 theorem valueNeZero_191 (hH : NumberFieldDifferentiableCondition) (hR : NumberFieldIsGaloisCondition) (hZImpl : NumberFieldDifferentiableCondition_2)
     (nhdsInProof : ZeroFreeHalfPlane.AllRegularizedZetaZeroFreeRightOfHalf) (errInProof_14 : FiniteDimensionalCharZeroCondition_2) (H : Subgroup Gal(M/ℚ)) (ψ : H →* ℂˣ) (F : ℂ → ℂ) (hF : Differentiable ℂ F)
-    (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator ψ * Complex.exp (artinLSeries_6 (inducedLinearCharacter H ψ) s))
+    (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator ψ * Complex.exp (logArtinLSeries (inducedLinearCharacter H ψ) s))
     (φ : M →+* ℂ) (τ : Gal(M/ℚ)) (hτ : ComplexEmbedding.IsConj φ τ) (a b : ℕ)
     (ha : (a : ℂ) = (inducedLinearCharacter H ψ 1 + inducedLinearCharacter H ψ τ) / 2)
     (hb : (b : ℂ) = (inducedLinearCharacter H ψ 1 - inducedLinearCharacter H ψ τ) / 2) (Ξ : ℂ → ℂ) (powerSeriesCoeff_13 : Differentiable ℂ Ξ)
@@ -66,8 +66,8 @@ theorem valueNeZero_191 (hH : NumberFieldDifferentiableCondition) (hR : NumberFi
     rw [Finset.prod_congr rfl (fun j _ => evalFderiv_2 j z hz0Impl)]
     simp only [subfieldHcont _ z hz, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
     rw [← Complex.exp_sum]
-    have differentiableOnEqExp : ∑ j ∈ Finset.range (orderOf ψ), artinLSeries_6 (inducedLinearCharacter H (ψ ^ j)) z =
-        artinLSeries_6 (inducedLinearCharacter (ψ.ker.map H.subtype) (1 : (ψ.ker.map H.subtype) →* ℂˣ)) z := by
+    have argumentInProof_397 : ∑ j ∈ Finset.range (orderOf ψ), logArtinLSeries (inducedLinearCharacter H (ψ ^ j)) z =
+        logArtinLSeries (inducedLinearCharacter (ψ.ker.map H.subtype) (1 : (ψ.ker.map H.subtype) →* ℂˣ)) z := by
       have := LogEulerProduct.sumIdentity_65 (Finset.range (orderOf ψ)) (fun _ => (1 : ℂ))
         (fun j => inducedLinearCharacter H (ψ ^ j)) hz
       simp only [one_mul] at this
@@ -75,7 +75,7 @@ theorem valueNeZero_191 (hH : NumberFieldDifferentiableCondition) (hR : NumberFi
       congr 1
       funext g
       exact hP1 g
-    rw [hInfinitePlaceEqFinrank, hRangeEqInfinitePlace_2, hRangeEqInfinitePlace, differentiableOnEqExp, hexpImpl z hz, ← Complex.Gammaℝ_mul_Gammaℝ_add_one, mul_pow,
+    rw [hInfinitePlaceEqFinrank, hRangeEqInfinitePlace_2, hRangeEqInfinitePlace, argumentInProof_397, hexpImpl z hz, ← Complex.Gammaℝ_mul_Gammaℝ_add_one, mul_pow,
       pow_add]
     ring
   have hd0Impl : ((|(discr M' : ℝ)| : ℝ) : ℂ) ≠ 0 :=

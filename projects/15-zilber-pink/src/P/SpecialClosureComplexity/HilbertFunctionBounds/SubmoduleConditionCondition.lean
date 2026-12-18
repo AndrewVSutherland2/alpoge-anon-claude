@@ -9,7 +9,7 @@ open W (aevalIff_2 PrimeMatrixCondition IsStarProjectionCondition)
 def PrimrecConstCondition (D : Dt) (U : CoeffConstantZeroCondition D.n) : Prop := ∃ a ∈ U, ∀ b, ad D.L ℚ a *ᵥ b = 0 → b ∈ U
 def SubmoduleSpanCondition_20 : Prop := ∀ n : ℕ, ∃ q : ℕ, 0 < q ∧ ∀ m ≤ n, ∀ (v : Fin m → Fin m → ℤ) (S : Set (Fin m)) i, (∀ j k, |v j k| ≤ n) →
   v i ∉ Submodule.span ℤ (v '' S) → ∃ ν, ¬ (q : ℤ) ∣ ν ⬝ᵥ v i ∧ ∀ j ∈ S, (q : ℤ) ∣ ν ⬝ᵥ v j
-def ValuationSubringCondition_2 : Prop := ∀ n (L : LieLattice n) T (R : AdicIndexBounds.MemLineSpanInclData L T) (V : Submodule ℂ (MatrixMvPolynomialCondition n ℂ)), (pts L).Nonempty → Lie.Sub L V →
+def ValuationSubringCondition_2 : Prop := ∀ n (L : LieLattice n) T (R : AdicIndexBounds.MemLineSpanInclData L T) (V : Submodule ℂ (MatrixMvPolynomialCondition n ℂ)), (periodPoints L).Nonempty → Lie.Sub L V →
   (∀ j, R.z j ∈ V → R.z (R.valuationSubringInProof_2 j) ∈ V) → ∀ i, (R.A · i) ∈ Submodule.span ℤ ((fun j => (R.A · j)) '' {j | R.z j ∈ V}) → R.z i ∈ V
 def SubmoduleCondition_27 : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ y U (B : ℕ), D.IntegralIdentityLogCondition U y → D.MatrixSubmoduleCondition U B → PrimrecConstCondition D U →
   ∃ x 𝔱 δ, DimFinrankCondition D y U 0 ((B + 2) ^ c) x 𝔱 δ ∧ 𝔱 ≤ U

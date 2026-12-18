@@ -14,15 +14,15 @@ variable {n : ℕ} (L : LieLattice n)
 def ad (R : Type) [CommRing R] (x : Fin n → R) : Matrix (Fin n) (Fin n) R :=
   ∑ i, x i • (L.c i).map (Int.cast : ℤ → R)
 
-def isKillingDistinct (R : Type) [CommRing R] : Matrix (Fin n) (Fin n) R :=
+def killingMatrix (R : Type) [CommRing R] : Matrix (Fin n) (Fin n) R :=
   Matrix.of fun i j => (((L.c i * L.c j).trace : ℤ) : R)
 
-def pts : Set (Fin n → ℝ) :=
-  {J | ad L ℝ J ^ 3 = - ad L ℝ J ∧ (-(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ J ^ 2))).PosDef}
+def periodPoints : Set (Fin n → ℝ) :=
+  {J | ad L ℝ J ^ 3 = - ad L ℝ J ∧ (-(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ J ^ 2))).PosDef}
 
 variable (J₀ : Fin n → ℝ)
 
-def hermitianDomain : Set (Fin n → ℝ) := connectedComponentIn (pts L) J₀
+def hermitianDomain : Set (Fin n → ℝ) := connectedComponentIn (periodPoints L) J₀
 
 def complexDimension : ℕ := (ad L ℝ J₀).rank / 2
 
@@ -33,12 +33,12 @@ def IsFrame (J : Fin n → ℝ) (B : FrameMatrix L J₀) : Prop :=
 
 def arithmeticAction (γ : GL (Fin n) ℤ) (J : Fin n → ℝ) : Fin n → ℝ := (γ.1.map (Int.cast : ℤ → ℝ)) *ᵥ J
 
-def ArithmeticActionCondition_2 (γ : GL (Fin n) ℤ) : Prop :=
+def IsAut (γ : GL (Fin n) ℤ) : Prop :=
   (∀ x, γ.1 * ad L ℤ x = ad L ℤ (γ.1 *ᵥ x) * γ.1) ∧ arithmeticAction γ '' hermitianDomain L J₀ = hermitianDomain L J₀
 
-def DimCondition (Γ : Subgroup (GL (Fin n) ℤ)) : Prop :=
-  (∀ γ ∈ Γ, ArithmeticActionCondition_2 L J₀ γ) ∧ ∃ T : Set (GL (Fin n) ℤ), T.Finite ∧
-    ∀ γ, ArithmeticActionCondition_2 L J₀ γ → ∃ t ∈ T, t⁻¹ * γ ∈ Γ
+def Arithmetic (Γ : Subgroup (GL (Fin n) ℤ)) : Prop :=
+  (∀ γ ∈ Γ, IsAut L J₀ γ) ∧ ∃ T : Set (GL (Fin n) ℤ), T.Finite ∧
+    ∀ γ, IsAut L J₀ γ → ∃ t ∈ T, t⁻¹ * γ ∈ Γ
 
 variable (Γ : Subgroup (GL (Fin n) ℤ))
 
@@ -49,7 +49,7 @@ structure IsForm (k : ℕ) (f : FrameMatrix L J₀ → ℂ) : Prop where
   inv : ∀ γ ∈ Γ, ∀ J B, IsFrame L J₀ J B →
     f (γ.1.map (Int.cast : ℤ → ℂ) * Matrix.of B) = f B
   bdd : ∃ C : ℝ, ∀ J B, IsFrame L J₀ J B →
-    ‖f B‖ ^ 2 * ‖((Matrix.of B)ᴴ * isKillingDistinct L ℂ * Matrix.of B).det‖ ^ k ≤ C
+    ‖f B‖ ^ 2 * ‖((Matrix.of B)ᴴ * killingMatrix L ℂ * Matrix.of B).det‖ ^ k ≤ C
 
 def Closed (W : Set (Fin n → ℝ)) : Prop :=
   ∃ T : Set (FrameMatrix L J₀ → ℂ), (∀ f ∈ T, ∃ k, IsForm L J₀ Γ k f) ∧
@@ -64,12 +64,12 @@ def chains (W : Set (Fin n → ℝ)) : Set ℕ :=
 
 def dim (W : Set (Fin n → ℝ)) : ℕ := sSup (chains L J₀ Γ W)
 
-def existsSurjectiveMapRingHom (U : Submodule ℚ (Fin n → ℚ)) : Set (Fin n → ℝ) :=
+def domain (U : Submodule ℚ (Fin n → ℚ)) : Set (Fin n → ℝ) :=
   {J ∈ hermitianDomain L J₀ | J ∈ Submodule.span ℝ ((fun (x : Fin n → ℚ) (i : Fin n) => (x i : ℝ)) '' (U : Set (Fin n → ℚ)))}
 
 def Special (S : Set (Fin n → ℝ)) : Prop :=
   ∃ U : Submodule ℚ (Fin n → ℚ), (∀ x ∈ U, ∀ y ∈ U, ad L ℚ x *ᵥ y ∈ U) ∧
-    (existsSurjectiveMapRingHom L J₀ U).Nonempty ∧ S = {J | ∃ γ ∈ Γ, ∃ J' ∈ existsSurjectiveMapRingHom L J₀ U, J = arithmeticAction γ J'}
+    (domain L J₀ U).Nonempty ∧ S = {J | ∃ γ ∈ Γ, ∃ J' ∈ domain L J₀ U, J = arithmeticAction γ J'}
 
 def defect (W : Set (Fin n → ℝ)) : ℤ :=
   (sInf {m | ∃ S, Special L J₀ Γ S ∧ W ⊆ S ∧ dim L J₀ Γ S = m} : ℕ) - (dim L J₀ Γ W : ℤ)
@@ -94,7 +94,7 @@ def WellDefined : Prop :=
 
 def ZilberPink : Prop :=
   ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ)),
-    J₀ ∈ pts L → DimCondition L J₀ Γ →
+    J₀ ∈ periodPoints L → Arithmetic L J₀ Γ →
       WellDefined L J₀ Γ ∧ (∀ V, Subvariety L J₀ Γ V → {W | Optimal L J₀ Γ V W}.Finite) ∧ AtypFinite L J₀ Γ
 
 end PureShimura

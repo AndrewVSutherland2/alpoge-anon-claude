@@ -102,7 +102,7 @@ theorem detEqMatrix_11 {L : Type} [Field L] {p r : ℕ} (M : Matrix (Fin (p + r)
 theorem algebraMapEqMatrixDependent {k K : Type} [Field k] [CharZero k] [Field K] [Algebra k K] {p r : ℕ}
     (hk : (⊤ : IntermediateField ℚ k).FG) (t : Fin r → k) (ht : IsTranscendenceBasis ℚ t)
     (τ : Fin p → K) (f : Fin (p + 1) → K) (hτ : AlgebraicIndependent k τ)
-    (hf : ∀ i, IsAlgebraic (IntermediateField.adjoin k (Set.range τ)) (f i)) (rEqZero : ∀ i, f i ≠ 0)
+    (hf : ∀ i, IsAlgebraic (IntermediateField.adjoin k (Set.range τ)) (f i)) (argumentInProof_438 : ∀ i, f i ≠ 0)
     (D : Fin p → Derivation k K K) (hD : ∀ a i, D a (τ i) = if a = i then 1 else 0) :
     ∃ (P : AbcStatement.Pair) (ι : P.K →+* K) (t₀ : Fin r → P.K) (ext : (Fin p → P.K) → Fin P.n → P.K),
       (∀ y ∈ IntermediateField.adjoin k (Set.range τ ∪ Set.range f), y ∈ ι.range) ∧
@@ -172,7 +172,7 @@ theorem algebraMapEqMatrixDependent {k K : Type} [Field k] [CharZero k] [Field K
       rcases h1 with (⟨a, ha, hj⟩ | ⟨j, hj⟩) | ⟨j, hj⟩ <;> rw [← hj] at h'
       · exact ha.2 ((map_eq_zero_iff _ (algebraMap k K).injective).mp h')
       · exact hτ.ne_zero j h'
-      · exact rEqZero j h'
+      · exact argumentInProof_438 j h'
   let G := IntermediateField.adjoin ℚ (Set.range x')
   have hKMembership_2 : ∀ a : k, algebraMap k K a ∈ G := by
     have hle : (⊤ : IntermediateField ℚ k) ≤ G.comap (IsScalarTower.toAlgHom ℚ k K) := by
@@ -240,7 +240,7 @@ theorem algebraMapEqMatrixDependent {k K : Type} [Field k] [CharZero k] [Field K
   · rcases h : finSumFinEquiv.symm j with i | l
     · exact Or.inl ⟨i, by simp [ext, h]⟩
     · exact Or.inr ⟨l, by simp [ext, h]⟩
-  have differentiableOnEqExp : P.matrixDet (ext u) =
+  have argumentInProof_397 : P.matrixDet (ext u) =
       (Matrix.of fun i a => b (finSumFinEquiv (Sum.inl a)) (u i) / u i).det * ∏ l, (t₀ l)⁻¹ := by
     rw [AbcStatement.Pair.matrixDet, detEqMatrix_11 _ (fun l a => by
       change b (finSumFinEquiv (Sum.inl a)) (ext u (finSumFinEquiv (Sum.inr l))) /
@@ -264,7 +264,7 @@ theorem algebraMapEqMatrixDependent {k K : Type} [Field k] [CharZero k] [Field K
       · simp [h, Ne.symm h]
   have hne0 : ∀ l, algebraMap k K (t l) ≠ 0 := fun l =>
     (map_ne_zero_iff _ (algebraMap k K).injective).mpr (ht.1.ne_zero l)
-  rw [differentiableOnEqExp, map_mul, RingHom.map_det, map_prod, mul_assoc, ← Finset.prod_mul_distrib]
+  rw [argumentInProof_397, map_mul, RingHom.map_det, map_prod, mul_assoc, ← Finset.prod_mul_distrib]
   simp only [map_inv₀, hAlgebraMapNeMapNeZero_3, inv_mul_cancel₀ (hne0 _), Finset.prod_const_one, mul_one, matrixDependent]
   rw [← Matrix.det_transpose]
   congr 1

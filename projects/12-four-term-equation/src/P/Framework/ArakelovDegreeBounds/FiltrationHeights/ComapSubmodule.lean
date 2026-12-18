@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.PowLeAdd
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GraphMatrix
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubBound
 import P.Framework.SubmoduleSystems.L2Filtrations.AEqTop
 
@@ -122,12 +122,12 @@ theorem comapSubmodule (t : Matrix ι κ ℤ) (h : SubResPrimesWordData d S X ε
       (β + logInProof (Fintype.card κ + Fintype.card ι) (Fintype.card ι) N +
         logInProof (Fintype.card κ + Fintype.card ι) (Fintype.card κ) 1) := by
   classical
-  have gate : StepLogCondition_2 (intMatrixCast ℚ (RedDisjointEmptyLeftTheory.evalDistinctElim t)) N := by
+  have gate : StepLogCondition_2 (intMatrixCast ℚ (RedDisjointEmptyLeftTheory.graphMatrix t)) N := by
     rintro k (i | j)
-    · simpa [RedDisjointEmptyLeftTheory.evalDistinctElim] using ht k i
+    · simpa [RedDisjointEmptyLeftTheory.graphMatrix] using ht k i
     · by_cases h : k = j
-      · simpa [RedDisjointEmptyLeftTheory.evalDistinctElim, h] using hN
-      · simpa [RedDisjointEmptyLeftTheory.evalDistinctElim, h] using zero_le_one.trans hN
+      · simpa [RedDisjointEmptyLeftTheory.graphMatrix, h] using hN
+      · simpa [RedDisjointEmptyLeftTheory.graphMatrix, h] using zero_le_one.trans hN
   have cast : ∀ (R : Type) [CommRing R],
       intMatrixCast R (fromCols (1 : Matrix κ κ ℤ) (0 : Matrix κ ι ℤ)) = fromCols 1 0 := fun R _ => by
     ext i (j | j) <;> simp [one_apply]
@@ -135,7 +135,7 @@ theorem comapSubmodule (t : Matrix ι κ ℤ) (h : SubResPrimesWordData d S X ε
     rintro k (i | j)
     · by_cases h : k = i <;> simp [h]
     · simp
-  have placeForm := ((h.subGtRes κ).cardEqLinearMap (RedDisjointEmptyLeftTheory.evalDistinctElim t) hN gate).evalDistinct _ le_rfl proj
+  have placeForm := ((h.subGtRes κ).cardEqLinearMap (RedDisjointEmptyLeftTheory.graphMatrix t) hN gate).evalDistinct _ le_rfl proj
   simp only [ArithmeticGaussianGeometry.rationalImage, RedDisjointEmptyLeftTheory.topEqMatrix_4, cast, RedDisjointEmptyLeftTheory.oneApplyEq, RedDisjointEmptyLeftTheory.fromColsEqComap, Fintype.card_sum] at placeForm
   exact ⟨_, placeForm⟩
 

@@ -79,13 +79,13 @@ private lemma resultantDerivative_2 (f : ℤ[X]) (H : ℕ) (hH : ∀ i, |f.coeff
 
 theorem neZeroPolynomial_4 : CastRingHomSeparableCondition_50 := by
   intro f hf H hH
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hf.ne_zero (Polynomial.map_zero _)
   rcases Nat.eq_zero_or_pos f.natDegree with hd | hd
   · refine ⟨1, 0, f.coeff 0, ?_, ?_, ?_⟩
     · intro h
-      apply rEqZero
+      apply argumentInProof_438
       rw [eq_C_of_natDegree_eq_zero hd, h, C_0]
     · rw [hd]
       simpa [corollariesUpdateCondition_3] using hH 0

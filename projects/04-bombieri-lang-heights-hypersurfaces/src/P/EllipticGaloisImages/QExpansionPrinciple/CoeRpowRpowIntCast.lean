@@ -47,10 +47,10 @@ private lemma algebraMapIdentity_284 (hJImpl : PeriodPairCondition) {W : Weierst
     [Fact p.Prime] {ι : L →+* ℂ} {ζ : L} (P : NumberFieldMvPolynomialCondition F L W p ι ζ) :
     modularFormDiscriminant P.τ = ι (algebraMap F L (jInv W)) := by
   obtain ⟨Λ, hΛ, hτ, -⟩ := P.lattice
-  have hValueNeZero_15 : (W.map (ι.comp (algebraMap F L))).Δ ≠ 0 := by
+  have argumentInProof_429 : (W.map (ι.comp (algebraMap F L))).Δ ≠ 0 := by
     rw [WeierstrassCurve.map_Δ]
     exact (map_ne_zero _).2 hΔ
-  rw [jInvIdentity hJImpl _ hValueNeZero_15 Λ hΛ P.τ hτ]
+  rw [jInvIdentity hJImpl _ argumentInProof_429 Λ hΛ P.τ hτ]
   simp [jInv, WeierstrassCurve.map_c₄, WeierstrassCurve.map_Δ]
 
 omit [FiniteDimensional F L] [IsGalois F L] in

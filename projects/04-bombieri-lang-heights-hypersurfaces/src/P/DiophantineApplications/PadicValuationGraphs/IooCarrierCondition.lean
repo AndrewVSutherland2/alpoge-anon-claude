@@ -211,13 +211,13 @@ theorem powLeC_5 {Γ : Type} [LinearOrderedCommGroupWithZero Γ] {γ c : Γ}
 
 theorem valuationBound_119 {k L : Type} [Field k] [Field L] [Algebra k L]
     (P : ValuationSubring L) (hk : ∀ c : k, algebraMap k L c ∈ P) {t : L} (ht0Impl : t ≠ 0)
-    (ht : P.valuation t < 1) [FiniteDimensional k⟮t⟯ L] (f : L) (rEqZero : f ≠ 0)
+    (ht : P.valuation t < 1) [FiniteDimensional k⟮t⟯ L] (f : L) (argumentInProof_438 : f ≠ 0)
     (hf : P.valuation f < 1) : ∃ N : ℕ, P.valuation t ^ N ≤ P.valuation f := by
   obtain ⟨i, j, hij, m, n, h⟩ :=
-    iNeValuation P hk ht (fun i => f ^ (i : ℕ)) (fun i => pow_ne_zero _ rEqZero)
+    iNeValuation P hk ht (fun i => f ^ (i : ℕ)) (fun i => pow_ne_zero _ argumentInProof_438)
   simp only [map_pow] at h
   have hγ : 0 < P.valuation t := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 ht0Impl)
-  have hc : 0 < P.valuation f := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 rEqZero)
+  have hc : 0 < P.valuation f := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 argumentInProof_438)
   rcases lt_or_gt_of_ne (Fin.val_injective.ne hij) with hlt | hlt
   · exact powLeC_5 hγ ht.le hc hf hlt h
   · exact powLeC_5 hγ ht.le hc hf hlt h.symm
@@ -250,11 +250,11 @@ theorem valueGroupEqValuation_4 {k L : Type} [Field k] [Field L] [Algebra k L]
 
 theorem valuationBound_124 {L : Type} [Field L] (P : ValuationSubring L) {t π : L}
     (hfin : {a : P.ValueGroup | ∃ f : L, P.valuation f = a ∧ P.valuation t ≤ a ∧ a < 1}.Finite)
-    (hValueNeZero : 0 < P.valuation π) (primrecSuccPolynomial : P.valuation π < 1) :
+    (argumentInProof_428 : 0 < P.valuation π) (primrecSuccPolynomial : P.valuation π < 1) :
     ∃ M : ℕ, P.valuation π ^ M ≤ P.valuation t := by
   by_contra hcon
   push Not at hcon
-  have hanti := pow_right_strictAnti₀ hValueNeZero primrecSuccPolynomial
+  have hanti := pow_right_strictAnti₀ argumentInProof_428 primrecSuccPolynomial
   apply Set.infinite_range_of_injective (f := fun M : ℕ => P.valuation π ^ (M + 1))
     (hanti.injective.comp (add_left_injective 1))
   apply hfin.subset
@@ -264,7 +264,7 @@ theorem valuationBound_124 {L : Type} [Field L] (P : ValuationSubring L) {t π :
   simpa using this
 
 theorem valuationIdentity_211 {L : Type} [Field L] (P : ValuationSubring L) {t π : L}
-    (hValuationBound_3 : P.valuation t ≤ P.valuation π) (hValueNeZero : 0 < P.valuation π)
+    (hValuationBound_3 : P.valuation t ≤ P.valuation π) (argumentInProof_428 : 0 < P.valuation π)
     (hmax : ∀ f : L, P.valuation t ≤ P.valuation f → P.valuation f < 1 →
       P.valuation f ≤ P.valuation π) (K : ℕ) :
     ∀ f : L, P.valuation π ^ K ≤ P.valuation f → P.valuation f < 1 →
@@ -279,9 +279,9 @@ theorem valuationIdentity_211 {L : Type} [Field L] (P : ValuationSubring L) {t �
     by_cases hfπ : P.valuation π ≤ P.valuation f
     · exact ⟨1, by rw [pow_one]; exact le_antisymm (hmax f (hValuationBound_3.trans hfπ) hf1) hfπ⟩
     · push Not at hfπ
-      have hValuationDistinct_4 : π ≠ 0 := (Valuation.ne_zero_iff _).1 hValueNeZero.ne'
-      obtain ⟨n, hn⟩ := ih (f / π) (by rw [map_div₀, le_div_iff₀ hValueNeZero, ← pow_succ]; exact hK)
-        (by rw [map_div₀, div_lt_one₀ hValueNeZero]; exact hfπ)
+      have hValuationDistinct_4 : π ≠ 0 := (Valuation.ne_zero_iff _).1 argumentInProof_428.ne'
+      obtain ⟨n, hn⟩ := ih (f / π) (by rw [map_div₀, le_div_iff₀ argumentInProof_428, ← pow_succ]; exact hK)
+        (by rw [map_div₀, div_lt_one₀ argumentInProof_428]; exact hfπ)
       refine ⟨n + 1, ?_⟩
       have e : f = f / π * π := (div_mul_cancel₀ f hValuationDistinct_4).symm
       rw [e, map_mul, hn, pow_succ]
@@ -332,32 +332,32 @@ theorem existsAlgebraMapValuation {k L : Type} [Field k] [CharZero k] [Field L] 
   obtain ⟨a, ⟨π, hMvPolynomial_3, hValuationBound_3, primrecSuccPolynomial⟩, hmax⟩ := Set.exists_max_image _ id
     (valueGroupEqValuation_4 P hk ht0Impl ht) ⟨P.valuation t, t, rfl, le_rfl, ht⟩
   subst hMvPolynomial_3
-  have hValueNeZero : 0 < P.valuation π := hγ.trans_le hValuationBound_3
+  have argumentInProof_428 : 0 < P.valuation π := hγ.trans_le hValuationBound_3
   have hmax' : ∀ f : L, P.valuation t ≤ P.valuation f → P.valuation f < 1 →
       P.valuation f ≤ P.valuation π := fun f h1 h2 => hmax _ ⟨f, rfl, h1, h2⟩
-  obtain ⟨M, hM⟩ := valuationBound_124 P (valueGroupEqValuation_4 P hk ht0Impl ht) hValueNeZero primrecSuccPolynomial
+  obtain ⟨M, hM⟩ := valuationBound_124 P (valueGroupEqValuation_4 P hk ht0Impl ht) argumentInProof_428 primrecSuccPolynomial
   have hlowImpl : ∀ f : L, f ≠ 0 → P.valuation f < 1 →
       ∃ n : ℕ, P.valuation f = P.valuation π ^ n := by
-    intro f rEqZero hf1
-    obtain ⟨N, hN⟩ := valuationBound_119 P hk ht0Impl ht f rEqZero hf1
-    apply valuationIdentity_211 P hValuationBound_3 hValueNeZero hmax' (M * N) f _ hf1
+    intro f argumentInProof_438 hf1
+    obtain ⟨N, hN⟩ := valuationBound_119 P hk ht0Impl ht f argumentInProof_438 hf1
+    apply valuationIdentity_211 P hValuationBound_3 argumentInProof_428 hmax' (M * N) f _ hf1
     calc P.valuation π ^ (M * N) = (P.valuation π ^ M) ^ N := pow_mul _ _ _
       _ ≤ P.valuation t ^ N := pow_le_pow_left' hM N
       _ ≤ P.valuation f := hN
-  refine ⟨π, (Valuation.ne_zero_iff _).1 hValueNeZero.ne', primrecSuccPolynomial, ?_⟩
-  intro f rEqZero
+  refine ⟨π, (Valuation.ne_zero_iff _).1 argumentInProof_428.ne', primrecSuccPolynomial, ?_⟩
+  intro f argumentInProof_438
   rcases lt_trichotomy (P.valuation f) 1 with h | h | h
-  · obtain ⟨n, hn⟩ := hlowImpl f rEqZero h
+  · obtain ⟨n, hn⟩ := hlowImpl f argumentInProof_438 h
     refine ⟨-(n : ℤ), ?_⟩
-    rw [map_mul, map_zpow₀, hn, zpow_neg, zpow_natCast, mul_inv_cancel₀ (pow_ne_zero _ hValueNeZero.ne')]
+    rw [map_mul, map_zpow₀, hn, zpow_neg, zpow_natCast, mul_inv_cancel₀ (pow_ne_zero _ argumentInProof_428.ne')]
   · exact ⟨0, by rw [zpow_zero, mul_one, h]⟩
   · have hf' : P.valuation f⁻¹ < 1 := by
       rw [map_inv₀]
       exact inv_lt_one_of_one_lt₀ h
-    obtain ⟨n, hn⟩ := hlowImpl f⁻¹ (inv_ne_zero rEqZero) hf'
+    obtain ⟨n, hn⟩ := hlowImpl f⁻¹ (inv_ne_zero argumentInProof_438) hf'
     refine ⟨n, ?_⟩
     rw [map_inv₀] at hn
-    rw [map_mul, map_zpow₀, zpow_natCast, ← hn, mul_inv_cancel₀ ((Valuation.ne_zero_iff _).2 rEqZero)]
+    rw [map_mul, map_zpow₀, zpow_natCast, ← hn, mul_inv_cancel₀ ((Valuation.ne_zero_iff _).2 argumentInProof_438)]
 
 theorem finiteDimensionalInProof_10 {k L : Type} [Field k] [Field L] [Algebra k L] (hC : IsCurveFunctionField k L) (t : L)
     (ht : Transcendental k t) : FiniteDimensional k⟮t⟯ L := by
@@ -735,7 +735,7 @@ theorem mulMemP_2 {L : Type} [Field L] {P : ValuationSubring L} {π : L}
       exact lt_of_le_of_lt (mul_le_of_le_one_right' h1) hx
     rw [hm] at h2
     exact lt_irrefl _ h2
-  · have hValueNeZero : π ≠ 0 := hπ.1
+  · have argumentInProof_428 : π ≠ 0 := hπ.1
     have e : x * π⁻¹ = (x * π ^ Int.negSucc j) * π ^ j := by
       rw [zpow_negSucc]
       field_simp
@@ -781,7 +781,7 @@ theorem submoduleBound_86 {k L : Type} [Field k] [Field L] [Algebra k L]
     exact ⟨0, fun g hg => Submodule.mem_sup_left (h g hg)⟩
   obtain ⟨f₀, hf₀, hf₀'⟩ := h
   refine ⟨f₀, fun g hg => ?_⟩
-  have hValueNeZero : π ≠ 0 := hπ.1
+  have argumentInProof_428 : π ≠ 0 := hπ.1
   rw [oNePow hP.1] at hf₀ hf₀' hg
   have hn : f₀ * π ^ n ∉ P := fun h => hf₀' ⟨hf₀.1, h⟩
   set u := f₀ * π ^ (n + 1) with hu
@@ -799,7 +799,7 @@ theorem submoduleBound_86 {k L : Type} [Field k] [Field L] [Algebra k L]
     intro h0
     rw [h0, map_zero] at hvu
     exact zero_ne_one hvu
-  have rEqZero : f₀ ≠ 0 := by
+  have argumentInProof_438 : f₀ ≠ 0 := by
     intro h0
     apply hu0
     rw [hu, h0, zero_mul]
@@ -874,7 +874,7 @@ theorem rangeEqZero_22 {k L : Type} [Field k] [Field L] [Algebra k L]
     (hπi : π⁻¹ ∉ P) : ∀ (m : ℕ) (b : ℕ → k),
       (∑ i ∈ Finset.range m, algebraMap k L (b i) * π ^ i) * (π ^ m)⁻¹ ∈ P →
         ∀ i < m, b i = 0 := by
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     exact hπi (by simp)
   intro m
@@ -1163,9 +1163,9 @@ theorem fMemO_3 {k L : Type} [Field k] [Field L] [Algebra k L]
     rwa [if_pos rfl] at h
   have hPMembership : π ∈ P := (P.valuation_le_one_iff π).1 hπ.2.1.le
   have hfP : f ∉ P := fun h => hSumMemRange (P.mul_mem _ _ h (P.pow_mem hPMembership n))
-  have rEqZero : f ≠ 0 := fun h => hfP (h ▸ P.zero_mem)
+  have argumentInProof_438 : f ≠ 0 := fun h => hfP (h ▸ P.zero_mem)
   refine ⟨?_, hfP, hO⟩
-  obtain ⟨N, hN⟩ := hπ.2.2 f rEqZero
+  obtain ⟨N, hN⟩ := hπ.2.2 f argumentInProof_438
   have hValueNonneg_24 : 0 < P.valuation π := by
     rw [zero_lt_iff]
     exact (Valuation.ne_zero_iff _).2 hπ.1
@@ -1193,12 +1193,12 @@ theorem submoduleIffValuationSubring {k L : Type} [Field k] [Field L] [Algebra k
       g ∈ O ∨ (f ∉ O ∧ g / f ^ m ∈ O) := by
   obtain ⟨hu, hfP, hO⟩ := fMemO_3 P hP π hπ n f hf hf'
   have hPMembership : π ∈ P := (P.valuation_le_one_iff π).1 hπ.2.1.le
-  have rEqZero : f ≠ 0 := fun h => hfP (h ▸ P.zero_mem)
+  have argumentInProof_438 : f ≠ 0 := fun h => hfP (h ▸ P.zero_mem)
   have key : g / f ^ m ∈ P ↔ g * π ^ (m * (n + 1)) ∈ P := by
     rw [← P.valuation_le_one_iff, ← P.valuation_le_one_iff]
     have e : g * π ^ (m * (n + 1)) = g / f ^ m * (f * π ^ (n + 1)) ^ m := by
       rw [mul_pow, ← pow_mul, mul_comm (n + 1) m, ← mul_assoc,
-        div_mul_cancel₀ _ (pow_ne_zero _ rEqZero)]
+        div_mul_cancel₀ _ (pow_ne_zero _ argumentInProof_438)]
     rw [e, map_mul, map_pow, hu, one_pow, mul_one]
   constructor
   · intro hg O hAlgebraMapIffValuation_2
@@ -1296,7 +1296,7 @@ theorem algebraMapEqOne_30 {k L : Type} [Field k] [Field L] [Algebra k L]
     {P : ValuationSubring L} {π : L} (hπ : IooCarrierCondition P π) {m : ℕ} {f : L}
     (hf : f ∈ submoduleInProof_520 k P π (m + 1)) (hf' : f ∉ submoduleInProof_520 k P π m) :
     (∀ c : k, algebraMap k L c ∈ P) ∧ P.valuation (f * π ^ (m + 1)) = 1 := by
-  obtain ⟨hValueNeZero, primrecSuccPolynomial, hU⟩ := hπ
+  obtain ⟨argumentInProof_428, primrecSuccPolynomial, hU⟩ := hπ
   rw [submoduleIffValuationSubring_2] at hf hf'
   push Not at hf'
   obtain ⟨O, hO, hFMemO⟩ := hf'
@@ -1309,16 +1309,16 @@ theorem algebraMapEqOne_30 {k L : Type} [Field k] [Field L] [Algebra k L]
   refine ⟨hO, ?_⟩
   have hIntegralClosure_2 := hf O hO
   simp only [ite_true] at hIntegralClosure_2 hFMemO
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hFMemO
-  obtain ⟨e, he⟩ := hU f rEqZero
+  obtain ⟨e, he⟩ := hU f argumentInProof_438
   rcases lt_or_ge e ((m : ℤ) + 1) with hlt | hgeImpl
   · exfalso
     apply hFMemO
     rw [← O.valuation_le_one_iff]
     have h1 : f * π ^ m = f * π ^ e * π ^ ((m : ℤ) - e).toNat := by
-      rw [mul_assoc, ← zpow_natCast π ((m : ℤ) - e).toNat, ← zpow_add₀ hValueNeZero,
+      rw [mul_assoc, ← zpow_natCast π ((m : ℤ) - e).toNat, ← zpow_add₀ argumentInProof_428,
         ← zpow_natCast π m]
       congr 2
       omega
@@ -1334,7 +1334,7 @@ theorem algebraMapEqOne_30 {k L : Type} [Field k] [Field L] [Algebra k L]
     · exfalso
       have h1 : f * π ^ e = f * π ^ (m + 1) * π ^ (e - ((m : ℤ) + 1)).toNat := by
         rw [mul_assoc, ← zpow_natCast π (e - ((m : ℤ) + 1)).toNat, ← zpow_natCast π (m + 1),
-          ← zpow_add₀ hValueNeZero]
+          ← zpow_add₀ argumentInProof_428]
         congr 2
         omega
       rw [h1, Valuation.map_mul] at he
@@ -1378,7 +1378,7 @@ theorem a0NeAlgebraMap {k L : Type} [Field k] [Field L] [Algebra k L] {P : Valua
   obtain ⟨-, hw⟩ := algebraMapEqOne_30 hπ (m := 2) hy hy'
   replace hu : P.valuation (x * π ^ 2) = 1 := hu
   replace hw : P.valuation (y * π ^ 3) = 1 := hw
-  obtain ⟨hValueNeZero, primrecSuccPolynomial, -⟩ := hπ
+  obtain ⟨argumentInProof_428, primrecSuccPolynomial, -⟩ := hπ
   have hPMembership : π ∈ P := (P.valuation_le_one_iff _).1 primrecSuccPolynomial.le
   have modelInProof_3 : ∀ {n : ℕ} {f : L}, n ≤ 6 → f ∈ submoduleInProof_520 k P π n → f ∈ submoduleInProof_520 k P π 6 :=
     fun h hf => fMemSubmodule_17 hPMembership h hf
@@ -1419,7 +1419,7 @@ theorem a0NeAlgebraMap {k L : Type} [Field k] [Field L] [Algebra k L] {P : Valua
   have huw : P.valuation ((x * π ^ 2) * (y * π ^ 3)) = 1 := by
     rw [Valuation.map_mul, hu, hw, one_mul]
   have hcancelImpl : ∀ s : L, π * s = 0 → s = 0 := fun s hs =>
-    (mul_eq_zero.1 hs).resolve_left hValueNeZero
+    (mul_eq_zero.1 hs).resolve_left argumentInProof_428
   have hPowEqLeTrans_6 : g 5 ≠ 0 ∧ g 6 ≠ 0 := by
     by_contra hcon
     have both : g 5 = 0 ∧ g 6 = 0 := by
@@ -1505,7 +1505,7 @@ theorem topIdentityTranscendental {k L : Type} [Field k] [CharZero k] [Field L] 
     simp only [hη, hf, map_add, map_mul, map_pow, aeval_X, aeval_C, map_ofNat] at hrel ⊢
     linear_combination hrel
   have hfdegImpl : f.natDegree = 3 := Polynomial.natDegree_cubic ha0
-  have rEqZero : f ≠ 0 := Polynomial.ne_zero_of_natDegree_gt (n := 0) (by omega)
+  have argumentInProof_438 : f ≠ 0 := Polynomial.ne_zero_of_natDegree_gt (n := 0) (by omega)
   by_cases hsq : Squarefree f
   · refine Or.inr ⟨f, x, η, hsq, hfdegImpl, hxTImpl, ?_, hfx, hx⟩
     rw [eq_top_iff, ← htop, IntermediateField.adjoin_le_iff]
@@ -1523,8 +1523,8 @@ theorem topIdentityTranscendental {k L : Type} [Field k] [CharZero k] [Field L] 
   · left
     simp only [Squarefree, not_forall] at hsq
     obtain ⟨q, ⟨r, hr⟩, hLogBound_46⟩ := hsq
-    have hq0Impl : q ≠ 0 := by rintro rfl; simp at hr; exact rEqZero hr
-    have hr0 : r ≠ 0 := by rintro rfl; simp at hr; exact rEqZero hr
+    have hq0Impl : q ≠ 0 := by rintro rfl; simp at hr; exact argumentInProof_438 hr
+    have hr0 : r ≠ 0 := by rintro rfl; simp at hr; exact argumentInProof_438 hr
     have hdegImpl : f.natDegree = q.natDegree + q.natDegree + r.natDegree := by
       rw [hr, Polynomial.natDegree_mul (mul_ne_zero hq0Impl hq0Impl) hr0,
         Polynomial.natDegree_mul hq0Impl hq0Impl]

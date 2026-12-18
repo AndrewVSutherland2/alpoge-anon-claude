@@ -119,16 +119,16 @@ private theorem linearIndependentDual (S : EtaleCoordinates) : LinearIndependent
 theorem hbasisInrHsurj : LiftBoundConditionCondition_3 := by
   intro hzInProof hbasisInr _ G G' hL hSLImpl hDL S g n r' v f γ hS hvImpl hn hAevalNeZero_6 hinv hSubMemIdeal_2 hsurj hinj
   classical
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   obtain ⟨hA, hR, -⟩ := hSLImpl
   set W := Submodule.span S.K (Set.range v) with hWdef
   have hind : AlgebraicIndependent ℚ S.y := hS.indep
   have hsucc : ∀ k, G (G^[k] g) = G^[k + 1] g := fun k => (Function.iterate_succ_apply' G k g).symm
   have up : ∀ {i j : ℕ} {x : S.K}, i ≤ j → AlgOfSize (G^[i] g) S.y x → AlgOfSize (G^[j] g) S.y x :=
-    fun h hx => algOfSize (hG.powLeSize h le_rfl) hx
+    fun h hx => algOfSize (hG.iterate_mono h le_rfl) hx
   have hcard : ∀ {i k : ℕ}, 1 ≤ i → k ≤ g → k + 1 ≤ G^[i] g := by
     intro i k hi hk
-    have := hG.addLeMax i g
+    have := hG.add_le_iterate i g
     omega
   have add' : ∀ {i : ℕ} {a b : S.K}, AlgOfSize (G^[i] g) S.y a → AlgOfSize (G^[i] g) S.y b →
       AlgOfSize (G^[i + 1] g) S.y (a + b) := fun ha hb => by
@@ -150,7 +150,7 @@ theorem hbasisInrHsurj : LiftBoundConditionCondition_3 := by
       AlgOfSize (G^[i + 1] g) S.y (∑ j, t j) := fun t hi hk ht => by
     rw [← hsucc]; exact algOfSizeMembership hR hind t ht (by simpa using hcard hi hk)
   have hAlgOfSizeIdentity_44 : AlgOfSize (G^[1] g) S.y 0 :=
-    algOfSize (by have := hG.addLeMax 1 g; omega) (algOfSize_2 S.y)
+    algOfSize (by have := hG.add_le_iterate 1 g; omega) (algOfSize_2 S.y)
   have valuationLtPow : AlgOfSize (G^[2] g) S.y 1 := by
     have h := (hA (indepInProof_4 S hind) _ _ _ hAlgOfSizeIdentity_44 hAlgOfSizeIdentity_44).2.2.2.2.2 1 (by simpa using Nat.one_le_two_pow)
     rw [hsucc] at h
@@ -162,14 +162,14 @@ theorem hbasisInrHsurj : LiftBoundConditionCondition_3 := by
     · exact up (by norm_num) hAlgOfSizeIdentity_44
   have hLawsIdentity : S.LinearIndependentCondition (G^[2] g) S.D :=
     ⟨fun a x hx => S.vertical a x hx, linearIndependentDual S, hAlgOfSizeIdentity_42⟩
-  have hLogLeZ : ∀ i, S.CardNatAbsCondition (G^[i] g) := fun i => sizeBound_2 (hG.bLePow i g) hS
-  have hv2Impl : S.LinearIndependentCondition (G^[2] g) v := arithmeticInProof_55 (hG.bLePow 2 g) hvImpl
+  have hLogLeZ : ∀ i, S.CardNatAbsCondition (G^[i] g) := fun i => sizeBound_2 (hG.le_iterate i g) hS
+  have hv2Impl : S.LinearIndependentCondition (G^[2] g) v := arithmeticInProof_55 (hG.le_iterate 2 g) hvImpl
   have expand : ∀ d : Derivation ℚ S.K S.K, (∀ x ∈ S.κ, d x = 0) → d = ∑ j, d (S.T j) • S.D j :=
     fun d hd => hzInProof S.K S.κ S.s S.T S.D S.basis ⟨fun i x hx => S.vertical i x hx, S.dual⟩ d hd
   obtain ⟨-, -, -, hc4Impl⟩ := hDL S g (Fin r') v hS hvImpl
   obtain ⟨nu, u, hHVspanSizeDim, hVspan⟩ := hc4Impl Empty (fun e => e.elim) (fun m => m.elim) (fun m => m.elim)
   set V := Sum.elim v u with hVdef
-  have hV2 : S.LinearIndependentCondition (G^[2] g) V := arithmeticInProof_55 (hG.powLeSize (i :=
+  have hV2 : S.LinearIndependentCondition (G^[2] g) V := arithmeticInProof_55 (hG.iterate_mono (i :=
       1) (by norm_num) le_rfl) hHVspanSizeDim
   obtain ⟨-, -, hc3, -⟩ := hDL S (G^[2] g) _ V (hLogLeZ 2) hV2
   have hDmem : ∀ j, S.D j ∈ Submodule.span S.K (Set.range V) := fun j =>
@@ -455,7 +455,7 @@ theorem hbasisInrHsurj : LiftBoundConditionCondition_3 := by
     hMulIdentity_16.ne_zero 0 (Submodule.disjoint_def.1 hDisjointEqBy_4 _ (submoduleDerivationIffAeval.2 ⟨heW 0, h0⟩)
       (Submodule.subset_span ⟨0, rfl⟩))
   refine ⟨nR, mulIdentityNatAbs_2, b, hHsurj, hBracket_2, arithmeticInProof_55 ?_ hPowEqBy_272, ?_, ?_, ?_, he0, ?_, ?_⟩
-  · exact (hG.powLeSize (by norm_num : 15 ≤ 99) le_rfl).trans (hL.2 g)
+  · exact (hG.iterate_mono (by norm_num : 15 ≤ 99) le_rfl).trans (hL.2 g)
   · rw [hrange, hWsubImpl]
   · show ArithmeticCondition_18 (Submodule.span S.K (Set.range mvPolynomialInProof_95))
     rw [hClosedBallEqClosedBallSubsetBall]

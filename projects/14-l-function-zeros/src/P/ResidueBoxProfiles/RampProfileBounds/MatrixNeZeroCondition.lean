@@ -22,7 +22,7 @@ def MatrixNeZeroCondition : Prop :=
     {Θ z lo U envInProof US zc : ℝ} {finiteIndexInProof_18 : Φ × Fin (r + 1) → MatrixInProof} {Q Q' : ℕ} [NeZero Q] [NeZero Q'] {R₀ : ℕ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
     (∀ α j k, (finiteIndexInProof_18 α j k : ℝ) ≤ r * ((finiteIndexInProof_18 α j k : ℝ) - finiteIndexInProof_18 α (j + 1) k)) →
-    (∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.logbPrimeSmul r η k₀ α.2 j k) → (∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) →
+    (∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.rampMatrix r η k₀ α.2 j k) → (∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) →
     (∀ α j k, RampProfiles.ExpCondition_12 η β k → finiteIndexInProof_18 α j k = RampProfiles.subringIdentity r α.2 j k) →
     4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q' ≤ Q → sc.T ^ C ≤ Q' → envInProof ≤ Real.log Q → Real.log Q ≤ US → 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' →
     2 * Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) →
@@ -62,7 +62,7 @@ theorem existsMatrixNeZero_8 : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPl
     {k₀ : ℤ} {Θ z lo U envInProof US zc : ℝ} {finiteIndexInProof_18 : Φ × Fin (r + 1) → MatrixInProof} {Q Q' : ℕ} [NeZero Q] [NeZero Q'] {R₀ : ℕ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
     (∀ α j k, (finiteIndexInProof_18 α j k : ℝ) ≤ r * ((finiteIndexInProof_18 α j k : ℝ) - finiteIndexInProof_18 α (j + 1) k)) →
-    (∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.logbPrimeSmul r η k₀ α.2 j k) → (∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) →
+    (∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.rampMatrix r η k₀ α.2 j k) → (∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) →
     (∀ α j k, RampProfiles.ExpCondition_12 η β k → finiteIndexInProof_18 α j k = RampProfiles.subringIdentity r α.2 j k) →
     4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q' ≤ Q → sc.T ^ C ≤ Q' → envInProof ≤ Real.log Q → Real.log Q ≤ US →
     10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' → 2 * Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) →

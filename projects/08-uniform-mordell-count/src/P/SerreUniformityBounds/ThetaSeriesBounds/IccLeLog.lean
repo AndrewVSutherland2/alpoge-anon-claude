@@ -206,7 +206,7 @@ lemma iccLeLog_6 (N : ℕ) :
     rw [harmonic_eq_sum_Icc] at this
     push_cast at this
     exact this
-  have differentiableOnEqExp : 0 ≤ log (N : ℝ) := log_natCast_nonneg N
+  have argumentInProof_397 : 0 ≤ log (N : ℝ) := log_natCast_nonneg N
   have step1Impl : ∀ n ∈ Icc 1 N, ∀ m ∈ Icc 1 N, (Nat.gcd n m : ℝ) / n ≤
       ∑ d ∈ Icc 1 N, ((if d ∣ n then (d : ℝ) / n else 0) * (if d ∣ m then 1 else 0)) := by
     intro n hn m hm

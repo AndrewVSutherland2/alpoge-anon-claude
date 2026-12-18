@@ -61,7 +61,7 @@ theorem matrixEqZero_43 {Γ Δ : Type} {Z₁ : MixedSampleSpace → Γ} {Z₂ : 
   rw [RadialMetricAction.boxMidIdentityEq u x, matrixIdentity u (x ⊞₂ u), h1, matrixEqPow] at h2
   linarith
 
-theorem spanRangeEqSpan_4 [NeZero (p ^ n)] {κ : Type} [DecidableEq κ] {ℒ : Set W.M.F} (coneInProof_45 : SmulBoxMatrixInfixlData ℒ)
+theorem spanRangeEqSpan_4 [NeZero (p ^ n)] {κ : Type} [DecidableEq κ] {ℒ : Set W.M.F} (coneInProof_45 : IsPairingAdditiveCone ℒ)
     {E : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal E) (hmem : ∀ c, MeasurableCondition n c → spanRange S n c E ∈ ℒ)
     (b : κ → ℕ → ℝ → ℝ≥0) (hb : ∀ k, MeasurableCondition n (b k)) (s : Finset κ) :
     spanRange S n (∑ k ∈ s, b k) E = boxSum s fun k => spanRange S n (b k) E := by

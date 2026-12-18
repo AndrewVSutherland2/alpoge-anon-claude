@@ -70,12 +70,12 @@ private lemma vAddIdentity_49 {c₄ c₆ Δ : L} (hdisc : 1728 * Δ = c₄ ^ 3 -
   have hlt : w.valuation L (c₄ ^ 3 / Δ) < w.valuation L 1728 := hunit ▸ (vAddIffValuation_5 w hj).1 hpos
   have hvalImpl : w.valuation L (c₄ ^ 3 / Δ - 1728) = 1 := by
     rw [Valuation.map_sub_eq_of_lt_right _ hlt, hunit]
-  have hValueNeZero_19 : c₆ ≠ 0 := by
+  have argumentInProof_432 : c₆ ≠ 0 := by
     rintro rfl
     rw [hsub, zero_pow two_ne_zero, zero_div, map_zero] at hvalImpl
     exact zero_ne_one hvalImpl
   have hb := vAddEqZero_4 w hvalImpl
-  rw [hsub, vAddIdentity_44 w (pow_ne_zero _ hValueNeZero_19) hΔ, vAddIdentity_17] at hb
+  rw [hsub, vAddIdentity_44 w (pow_ne_zero _ argumentInProof_432) hΔ, vAddIdentity_17] at hb
   rw [vAddIdentity_44 w (pow_ne_zero _ hc₄) hΔ, vAddIdentity_17]
   push_cast at hb ⊢
   constructor <;> linarith
@@ -93,7 +93,7 @@ theorem hdiscHunit : EtaleCoordinatesPrimesCondition_7 := by
     linear_combination -hdisc
   unfold arithmeticVariants_15
   split_ifs with hB hA₁ hA₂
-  · have hValueNeZero_19 : c₆ ≠ 0 := by
+  · have argumentInProof_432 : c₆ ≠ 0 := by
       rintro rfl
       rw [hsub, zero_pow two_ne_zero, zero_div, vAddEqZero_16] at hB
       exact zero_ne_one hB
@@ -109,12 +109,12 @@ theorem hdiscHunit : EtaleCoordinatesPrimesCondition_7 := by
         (lt_of_le_of_ne hj (Ne.symm hNeInProof))
       have hs : c₄ ^ 3 / Δ - 1728 ≠ 0 := by
         rw [hsub]
-        exact div_ne_zero (pow_ne_zero _ hValueNeZero_19) hΔ
+        exact div_ne_zero (pow_ne_zero _ argumentInProof_432) hΔ
       have h₂ := (vAddIffValuation_5 w hs).1 (by rw [hB]; exact one_pos)
       have hle := Valuation.map_sub (w.valuation L) (c₄ ^ 3 / Δ) (c₄ ^ 3 / Δ - 1728)
       rw [sub_sub_cancel, hunit] at hle
       exact absurd hle (not_le.2 (max_lt h₁ h₂))
-    rw [hsub, vAddIdentity_44 w (pow_ne_zero _ hValueNeZero_19) hΔ, vAddIdentity_17] at hB
+    rw [hsub, vAddIdentity_44 w (pow_ne_zero _ argumentInProof_432) hΔ, vAddIdentity_17] at hB
     rw [vAddIdentity_44 w (pow_ne_zero _ hc₄) hΔ, vAddIdentity_17] at iooCarrier_5
     push_cast at hB iooCarrier_5
     rcases hk with rfl | ⟨rfl, -⟩ <;> · push_cast at hN ⊢; omega

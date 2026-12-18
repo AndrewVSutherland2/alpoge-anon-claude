@@ -52,13 +52,13 @@ theorem valuationIdentityIdentity_82 (hc : CardInjectiveSupportMonomialPrimes) [
   have hprodImpl : X.D z * D' f = 1 := by
     have := congrArg (fun E : Derivation k F F => E f) (hc.derivationCondition k F D' X.D z hD')
     simpa [hf, Derivation.smul_apply] using this.symm
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hf
   have hmul := hc.unfoldVAdd k F P _ _ (left_ne_zero_of_mul_eq_one hprodImpl)
     (right_ne_zero_of_mul_eq_one hprodImpl)
   rw [hprodImpl, show P.valuationIdentity (1 : F) = 0 by simpa using hc.ratFunc k F P 1 one_ne_zero] at hmul
-  have hd := valuationIdentityDistinct_4 hc P z f D' hz hD' (right_ne_zero_of_mul_eq_one hprodImpl) hn rEqZero
+  have hd := valuationIdentityDistinct_4 hc P z f D' hz hD' (right_ne_zero_of_mul_eq_one hprodImpl) hn argumentInProof_438
   rw [hc.ratFunc_9 k F X P z hz]
   omega
 

@@ -189,7 +189,7 @@ theorem zModLeSubmodule_4 {H N' m : ℕ} [NeZero m] (hH : 2 ≤ H) (hN : 2 ≤ N
   have hDependsOnCoord : DependsOn (pairVariables (pairVariables (submoduleInProof_92 H N') E₁) (coordVar N' 1))
       ((((({coordIndex H 0} ∪ {coordIndex N' 1}) ∪ (∅ ∪ ({coordIndex H 0} ∪ {coordIndex N' 1}) ∪ U₁)) ∪ {coordIndex N' 1} : Finset MixedAlphabetIndex)) : Set MixedAlphabetIndex) :=
     ExportDependsOnTheory.dependsOnInProof (ExportDependsOnTheory.dependsOnInProof hDependsOnEqBy_4 hDependsOnIdentity_12) (AbsSubLeExpectEqSumDivCardTheory.dependsOnCoord N' 1)
-  have memComplSingletonIff : coordIndex N' 2 ≠ coordIndex H 0 := by
+  have argumentInProof_436 : coordIndex N' 2 ≠ coordIndex H 0 := by
     intro h; have := congrArg Prod.snd h; simp [coordIndex] at this
   have h21 : coordIndex N' 2 ≠ coordIndex N' 1 := by
     intro h; have := congrArg Prod.snd h; simp [coordIndex] at this
@@ -198,7 +198,7 @@ theorem zModLeSubmodule_4 {H N' m : ℕ} [NeZero m] (hH : 2 ≤ H) (hN : 2 ≤ N
       ((({coordIndex H 0} ∪ {coordIndex N' 1}) ∪ (∅ ∪ ({coordIndex H 0} ∪ {coordIndex N' 1}) ∪ U₁)) ∪ {coordIndex N' 1}) := by
     rw [Finset.disjoint_singleton_left]
     simp only [Finset.mem_union, Finset.mem_singleton, Finset.notMem_empty, false_or, not_or]
-    exact ⟨⟨⟨memComplSingletonIff, h21⟩, ⟨memComplSingletonIff, h21⟩, h2U⟩, h21⟩
+    exact ⟨⟨⟨argumentInProof_436, h21⟩, ⟨argumentInProof_436, h21⟩, h2U⟩, h21⟩
   have hind : Indep (coordVar N' 2) (pairVariables (pairVariables (submoduleInProof_92 H N') E₁) (coordVar N' 1)) :=
     indepInProof (AbsSubLeExpectEqSumDivCardTheory.dependsOnCoord N' 2) hDependsOnCoord hdis
   obtain ⟨E', hEImpl, hHA, hSubmoduleBound_2⟩ := AbsSubLeExpectEqSumDivCardTheory.subgroupEquivEqApp (m := m) hmN (AbsSubLeExpectEqSumDivCardTheory.coordInProof_2 hN 2) hind

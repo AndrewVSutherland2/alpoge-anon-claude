@@ -14,14 +14,14 @@ open GridTensorNetworks
 namespace Liouville
 
 theorem distLePos {κ : ℝ} (hκ : 0 < κ) :
-    ∃ (Λ : Type) (_ : Fintype Λ) (_ : DecidableEq Λ) (pos : Λ → EuclideanPlane) (e : weierstrassCurveSubmodule → Λ) (π : EuclideanPlane → Λ),
+    ∃ (Λ : Type) (_ : Fintype Λ) (_ : DecidableEq Λ) (pos : Λ → EuclideanPlane) (e : CellLeg → Λ) (π : EuclideanPlane → Λ),
       Function.Injective pos ∧ (∀ l, pos (e l) = euclideanSpaceSingle l) ∧
         ∀ p, ‖p‖ ≤ 1 → dist p (pos (π p)) ≤ κ ∧ ‖pos (π p)‖ ≤ 1 := by
   classical
   obtain ⟨t, htsImpl, ht⟩ := (isCompact_closedBall (0 : EuclideanPlane) 1).elim_nhds_subcover
     (fun x => Metric.ball x κ) fun x _ => Metric.ball_mem_nhds x hκ
   let S := t ∪ univ.image euclideanSpaceSingle
-  let e : weierstrassCurveSubmodule → S := fun l => ⟨euclideanSpaceSingle l, mem_union_right _ (mem_image_of_mem _ (mem_univ l))⟩
+  let e : CellLeg → S := fun l => ⟨euclideanSpaceSingle l, mem_union_right _ (mem_image_of_mem _ (mem_univ l))⟩
   refine ⟨S, inferInstance, inferInstance, Subtype.val, e, fun p =>
     if h : ∃ c ∈ t, p ∈ Metric.ball c κ then ⟨h.choose, mem_union_left _ h.choose_spec.1⟩
     else e (0, true),
@@ -40,9 +40,9 @@ theorem distIdentity_130 (b c : Bool) : dist (euclideanSpaceSingle (0, b)) (eucl
   rw [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two]
   cases b <;> cases c <;> norm_num [euclideanSpaceSingle, Real.dist_eq]
 
-variable {Λ : Type} {pos : Λ → EuclideanPlane} {e : weierstrassCurveSubmodule → Λ}
+variable {Λ : Type} {pos : Λ → EuclideanPlane} {e : CellLeg → Λ}
 
-def LiouvilleCondition (e : weierstrassCurveSubmodule → Λ) (p q : Λ) : Prop := ∀ i b, (p, q) ≠ (e (i, b), e (i, !b))
+def LiouvilleCondition (e : CellLeg → Λ) (p q : Λ) : Prop := ∀ i b, (p, q) ≠ (e (i, b), e (i, !b))
 
 theorem injectiveZeroNeOne (he : ∀ l, pos (e l) = euclideanSpaceSingle l) (b c : Bool) :
     LiouvilleCondition e (e (0, b)) (e (1, c)) := by
@@ -63,7 +63,7 @@ theorem sumLeMul_6 (he : ∀ l, pos (e l) = euclideanSpaceSingle l) (f : TensorV
   nlinarith [hs, side true true, side false true, side false false, side true false,
     sq_nonneg (f.d (e (0, true)) (e (0, false)) - f.d (e (1, true)) (e (1, false)))]
 
-theorem polynomialLeLog_2 (f : TensorValuation Λ) (e : weierstrassCurveSubmodule → Λ) (Q : Type) [Fintype Q] [DecidableEq Q]
+theorem polynomialLeLog_2 (f : TensorValuation Λ) (e : CellLeg → Λ) (Q : Type) [Fintype Q] [DecidableEq Q]
     [Nonempty Q] :
     f.val (labelledTensor (cellIndicator Q) e) ≤
       (∑ i, f.d (e (i, true)) (e (i, false))) * Real.log (Fintype.card Q) := by
@@ -75,7 +75,7 @@ theorem polynomialLeLog_2 (f : TensorValuation Λ) (e : weierstrassCurveSubmodul
 
 theorem distBound_133 (F : Flat) {ι : Type} (l : ι → LabelledTensor EuclideanPlane) (hl : ∀ i v, ‖(l i).y v‖ ≤ 1)
     {δ κ : ℝ} (hκ : 0 < κ) (sideInProof_6 : ∀ i, 4 * (κ * (l i).logCard_3) ≤ δ) :
-    ∃ γ > 0, ∀ (Λ : Type) (pos : Λ → EuclideanPlane) (e : weierstrassCurveSubmodule → Λ) (π : EuclideanPlane → Λ),
+    ∃ γ > 0, ∀ (Λ : Type) (pos : Λ → EuclideanPlane) (e : CellLeg → Λ) (π : EuclideanPlane → Λ),
       (∀ l, pos (e l) = euclideanSpaceSingle l) →
       (∀ p, ‖p‖ ≤ 1 → dist p (pos (π p)) ≤ κ ∧ ‖pos (π p)‖ ≤ 1) →
       ∀ (x : LabelledTensor EuclideanPlane) (N v : ℝ), (∀ u, ‖x.y u‖ ≤ 1) → x.logCard_3 ≤ N →

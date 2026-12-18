@@ -8,7 +8,7 @@ open Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.HeightBounds Arithmet
 
 def AckCondition_8 : Prop := ValuationConditionLocalCondition ackInProof_4
 
-def JumpConditionValuationCondition : Prop := JumpCondition 0 fun G => ValuationCondition G → ChainLiftValidData (jump^[2] G) (EtaleCoordinatesCardCondition G)
+def JumpConditionValuationCondition : Prop := JumpCondition 0 fun G => IsGrowthFunction G → HoldsAbove (jump^[2] G) (EtaleCoordinatesCardCondition G)
 
 def JumpConditionCondition_14 : Prop := JumpCondition 4 EtaleCoordinatesPrimesCondition
 

@@ -210,7 +210,7 @@ theorem arithmeticAllDegreesForm_17 : ArithmeticCondition_30 := by
     have singleIdentity : ((u * (q₁ - 2 * p₁) : 𝓞 F) : F) = (u : F) * ((q₁ : F) - 2 * p₁) := by rw [← hc2Impl]; norm_cast
     have evalIdentity : ((u * q₁ : 𝓞 F) : F) = (u : F) * q₁ := by norm_cast
     rw [singleIdentity, evalIdentity, map_mul, map_mul, ← mul_max_of_nonneg _ _ (valueNonneg_135 w _)]
-    have hAevalEqZero : M w ≤ max (w ((q₁ : F) - 2 * p₁)) (w (q₁ : F)) := by
+    have argumentInProof_403 : M w ≤ max (w ((q₁ : F) - 2 * p₁)) (w (q₁ : F)) := by
       rw [hENNRealIdentity]
       refine max_le ?_ (le_max_right _ _)
       have h1 := subLeMax w (q₁ : F) ((q₁ : F) - 2 * p₁)
@@ -224,7 +224,7 @@ theorem arithmeticAllDegreesForm_17 : ArithmeticCondition_30 := by
     calc Real.exp (θ - 5) = Real.exp θ / Real.exp 5 := Real.exp_sub _ _
       _ ≤ Real.exp θ / 12 := div_le_div_of_nonneg_left (Real.exp_pos _).le (by norm_num) expBound_238
       _ ≤ w (u : F) * M w := hlowImpl
-      _ ≤ _ := mul_le_mul_of_nonneg_left hAevalEqZero (valueNonneg_135 w _)
+      _ ≤ _ := mul_le_mul_of_nonneg_left argumentInProof_403 (valueNonneg_135 w _)
   · have hClosedBallMembership : u * (2 * q₁) ≠ 0 := mul_ne_zero hu0 (mul_ne_zero h2 hq₁)
     have hIdealEqBy_2 : Ideal.span {u * (2 * p₁), u * (2 * q₁)} ≤ Ideal.span {u * (q₁ - 2 * p₁), u * q₁} := by
       rw [Ideal.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]

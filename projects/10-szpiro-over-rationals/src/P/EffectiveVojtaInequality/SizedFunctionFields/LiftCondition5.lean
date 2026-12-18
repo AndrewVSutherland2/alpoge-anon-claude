@@ -13,7 +13,7 @@ open Arithmetic.WittVectorMethod.NumberFieldSide (MatrixDerivationCondition supp
   supportCoeffLeNatAbs monomialLeSum)
 open Fintype (card)
 
-private theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
+private theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
 
 private theorem mulLePow_108 (b : ℕ) : 6 * b ≤ (b + 2) ^ 2 := by
@@ -212,7 +212,7 @@ theorem liftCondition_11 : LiftCondition_61 := by
       split_ifs
       exacts [honeImpl le_rfl, hzeroImpl le_rfl]
     exact up (deriv (L 1) X τ γ ι y c w (X.D a) (hX.mono (hGLeSize 1)) hc0 coefficientNormInProof _ (base (fromBlocksApply_5 β i)))
-  have differentiableOnEqExp : ∀ β, AlgOfSize (L 5) y (matrixDet_2 X.D (η β)) := fun β =>
+  have argumentInProof_397 : ∀ β, AlgOfSize (L 5) y (matrixDet_2 X.D (η β)) := fun β =>
     up ((toSInProof E (L 4) (Fin X.s)).2 (Matrix.of fun a i => X.D a (η β i) / η β i)
       (by rw [Fintype.card_fin]; exact hsg.trans (hGLeSize 4)) fun a i => by
         rw [Matrix.of_apply, div_eq_mul_inv]
@@ -266,7 +266,7 @@ theorem liftCondition_11 : LiftCondition_61 := by
     simp only [E₀, Finset.mem_union, Finset.mem_image, Finset.mem_univ, true_and,
       Finset.mem_insert, Finset.mem_singleton] at hx
     rcases hx with (((⟨p, rfl⟩ | ⟨β, rfl⟩) | ⟨β, rfl⟩) | ⟨β, rfl⟩) | rfl | rfl | rfl
-    exacts [⟨(hη p.1).2.1 p.2, base (fromBlocksApply_5 _ _)⟩, ⟨(hη β).1, differentiableOnEqExp β⟩,
+    exacts [⟨(hη p.1).2.1 p.2, base (fromBlocksApply_5 _ _)⟩, ⟨(hη β).1, argumentInProof_397 β⟩,
       ⟨hZeroLtOneDistinct_2 β, mono (hcasesInProof_4 β) (by norm_num)⟩, ⟨hcasesInProof_2 β, mono (hcasesInProof_5 β) (by norm_num)⟩,
       ⟨hW', mono hAlgOfSizeEqBy_5 (by norm_num)⟩, ⟨ha₀, mono hHnone_4 (by norm_num)⟩,
       ⟨ha₀', mono hHcases_5 (by norm_num)⟩]

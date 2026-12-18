@@ -709,6 +709,9 @@ class FileRenamer:
         # ---- layout: a tactic block that starts on a line after a name that got longer starts further right, and
         #      Lean requires what continues the block on later lines (a tactic aligned under it, or one after `;`)
         #      to be at least as far right; such lines are moved right with it. Nothing else is re-indented.
+        #      A line that begins left of the block can continue it only through a bracket the block left open, or as
+        #      the very next line: the rule for a tactic after `;` is applied to such lines and to no others (a line
+        #      twenty lines further down, in the enclosing block, is not moved because a `;` on it stands in the zone).
         def layout_shifts(closed_too):
             shift = {}
             for pl in sorted(edits):
@@ -718,30 +721,36 @@ class FileRenamer:
                 for m in re.finditer(r"(?<![\w'.])(?:by|calc)\s+(?=\S)", line):
                     y = m.end(); D = sum(len(new_) - (b_ - a_) for (a_, b_), new_ in es if a_ < y)
                     if D <= 0: continue
+                    depth = 0; closed = False
+                    for ch in line[y:]:
+                        if ch in '([{⟨': depth += 1
+                        elif ch in ')]}⟩':
+                            depth -= 1
+                            if depth < 0: closed = True; break
                     if not closed_too:
                         # a block inside brackets that close on this same line ends there: no later line continues it
-                        depth = 0; closed = False
-                        for ch in line[y:]:
-                            if ch in '([{⟨': depth += 1
-                            elif ch in ')]}⟩':
-                                depth -= 1
-                                if depth < 0: closed = True; break
                         if closed: continue
-                    anchors.append((y, D))
+                    anchors.append((y, D, None if closed_too else [max(depth, 0)]))      # the last: brackets the block leaves open
                 if not anchors: continue
                 j = pl + 1; sub = None            # sub: (indent, shift) of a shifted line whose own continuation follows
+                nextline = True                   # the first line after the anchor line that is not blank
                 while j < len(lines):
                     lj = lines[j]; sj = lj.lstrip(' ')
                     if not sj: j += 1; continue
                     c = len(lj) - len(sj)
                     if c <= pi: break
                     need = 0
-                    for y, D in anchors:
+                    for y, D, open_ in anchors:
                         if c >= y: need = max(need, D)
-                        else:
+                        elif open_ is None or nextline or open_[0] > 0:
                             for mm in re.finditer(r"(?:<;>|;)\s*(?=\S)", lj):
                                 x = mm.end()
                                 if y <= x < y + D: need = max(need, y + D - x)
+                        if open_ is not None and open_[0] > 0:
+                            for ch in lj:
+                                if ch in '([{⟨': open_[0] += 1
+                                elif ch in ')]}⟩': open_[0] = max(open_[0] - 1, 0)
+                    nextline = False
                     if sub and c > sub[0]: need = max(need, sub[1])
                     elif need: sub = (c, need)
                     else: sub = None

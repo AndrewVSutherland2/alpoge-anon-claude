@@ -174,12 +174,12 @@ theorem cutHzero : CutOutInWeightLiftCondition := by
   have hInlMemDisjSum : ℓ.length ≤ g := hℓ.trans hdegImpl
   obtain ⟨hNatDegreeLeN_2, hNatDegreeEqLeAntisymm⟩ := totalDegreeLeSupportCoeff_2 (γ := S.γ) ℓ hdegImpl hT hInlMemDisjSum
   have hFInProof := hG.1
-  have h₀ : g ≤ G^[2] g := hFInProof.bLePow 2 g
+  have h₀ : g ≤ G^[2] g := hFInProof.le_iterate 2 g
   have h₁ : 1 ≤ G^[2] g := le_trans (by norm_num) (hFInProof.powBoundInProof_7 g)
-  have hs : g + 1 ≤ G^[3] g := hFInProof.add_memInProof h₀ h₁
-  have hp : (g + 1) ^ g ≤ G^[4] g := hFInProof.derivIdealSheafIterate_pow_le hs (hFInProof.up h₀ (by norm_num))
-  have hq : (g + 1) ^ g * (g + 1) ^ g ≤ G' g := hG.le (hFInProof.mulLeMax hp hp) (by norm_num)
-  have hc : g + (g + 1) ^ g ≤ G' g := hG.le (hFInProof.add_memInProof (hFInProof.up h₀ (by norm_num)) hp) (by norm_num)
+  have hs : g + 1 ≤ G^[3] g := hFInProof.add_le_iterate_succ h₀ h₁
+  have hp : (g + 1) ^ g ≤ G^[4] g := hFInProof.pow_le_iterate_succ hs (hFInProof.up h₀ (by norm_num))
+  have hq : (g + 1) ^ g * (g + 1) ^ g ≤ G' g := hG.le (hFInProof.mul_le_iterate_succ hp hp) (by norm_num)
+  have hc : g + (g + 1) ^ g ≤ G' g := hG.le (hFInProof.add_le_iterate_succ (hFInProof.up h₀ (by norm_num)) hp) (by norm_num)
   have hd : g + 1 ≤ G' g := hG.le hs (by norm_num)
   have hg : g ≤ G' g := hG.le h₀ (by norm_num)
   have hQ : Bounded (G' g) (mvPolynomialSupport_5 S.γ H₀ ℓ) :=

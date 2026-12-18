@@ -2,7 +2,7 @@ module
 
 public import P.GaloisGaussianGeometry.RelativeSizeBounds.FoundationsLemmas3
 import P.Framework.GaussianModels.StepRankIntegrals.DirectSumSubmodules3
-import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageEqMatrix
+import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageConstEqMapSmulOne
 
 @[expose] public section
 

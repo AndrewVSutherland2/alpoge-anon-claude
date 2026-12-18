@@ -65,9 +65,9 @@ theorem powLeCard_3 (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS)
           mul_le_mul (mul_le_mul_of_nonneg_right h3 hX) idealInProof_67 zero_le_one (by positivity)
         _ = sc.T ^ 3 * (ST.h : ℝ) * ST.D α * sc.T ^ 41 := by ring
         _ ≤ q α := ST.hPowBound_13 α
-    have differentiableOnEqExp : Real.log ((ST.h * ST.D α : ℕ) : ℝ) ≤ Real.log (q α) := Real.log_le_log hpos hle
+    have argumentInProof_397 : Real.log ((ST.h * ST.D α : ℕ) : ℝ) ≤ Real.log (q α) := Real.log_le_log hpos hle
     have hmul : (Fintype.card w.D : ℝ) * Real.log ((ST.h * ST.D α : ℕ) : ℝ) ≤
-        (Fintype.card w.D : ℝ) * Real.log (q α) := mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)
+        (Fintype.card w.D : ℝ) * Real.log (q α) := mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)
     linarith [hq α]
   · intro α x
     have hneg : univSup_2 (w.linearIndependentMemSubmodule lab) (-(π * lieLeNorm (w.linearIndependentMemSubmodule lab) x)) = univSup_2 (w.linearIndependentMemSubmodule lab) (π * lieLeNorm (w.linearIndependentMemSubmodule lab) x) := by

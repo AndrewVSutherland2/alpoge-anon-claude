@@ -20,7 +20,7 @@ structure SubgroupSubmoduleIdealIdentityToData {G : ℕ} {m : Type} [Fintype m] 
     (A : matrixSymplecticGroup G ℂ) : Prop where
   dom : IsOpen D ∧ Convex ℝ D ∧ a ∈ D
   analyticAtGtPolynomial : AnalyticOnNhd ℂ s D ∧ AnalyticOnNhdMatrixCondition ℂ idealIdentity D
-  bindEqAdd : ∀ w ∈ D, SubMatrixRelEqCases U Q w (s w, fun x : nonUnitalSubalgebra G × nonUnitalSubalgebra G => idealIdentity w x.1 x.2) ∧ (idealIdentity w).det ≠ 0
+  bindEqAdd : ∀ w ∈ D, IsSolutionAt U Q w (s w, fun x : nonUnitalSubalgebra G × nonUnitalSubalgebra G => idealIdentity w x.1 x.2) ∧ (idealIdentity w).det ≠ 0
   one : A * idealIdentity a = subgroupInProof_15 (s a)
 end
 
@@ -40,7 +40,7 @@ def SubmoduleMatrixSymConditionCondition : Prop := submoduleMatrix → Submodule
 def IdealMvPolynomialCondition_16 : Prop := ∀ (G : ℕ) (m : Type) [Fintype m] (U : IooCarrierCondition G m) (P : Ideal (MvPolynomial m ℂ)), P.IsPrime →
   MvPolynomial.zeroLocus ℂ P ⊆ U.x '' U.Ω → ∃ (n : ℕ) (i : Fin n → m) (Q : MvPolynomialTotalDegreeCondition_2 (Fin n) (m ⊕ Empty))
     (S : Set (inrIdentitySubmodule G (Fin n) Empty)) (Γ : Subgroup (submoduleAddSubmonoid G)), Γ ≤ U.Γ ∧ MvPolynomialSubgroupMemZeroLocusData Q.h S Γ ∧ IsConnected S ∧
-      (∀ p ∈ S, SubMatrixRelEqCases U Q p.1 p.2 ∧ U.x p.2.1 ∈ MvPolynomial.zeroLocus ℂ P ∧ U.x p.2.1 ∘ i = p.1) ∧
+      (∀ p ∈ S, IsSolutionAt U Q p.1 p.2 ∧ U.x p.2.1 ∈ MvPolynomial.zeroLocus ℂ P ∧ U.x p.2.1 ∘ i = p.1) ∧
       ∀ z ∈ MvPolynomial.zeroLocus ℂ P, MvPolynomial.eval (z ∘ i) Q.h ≠ 0 → ∃ p ∈ S, U.x p.2.1 = z
 def HcoordEachHscalarCondition : Prop := ElimCondition_3 → PolynomialMvPolynomialCondition_4 → SiegelModularVarieties.SequenceOfBlowupsCondition.MvPolynomialAlgebraicNumbers → SiegelModularVarieties.SequenceOfBlowupsCondition.MatrixIntermediateFieldCondition → AddSubgroupCardCondition → hcoordEach → hscalarImpl → FrameCondition_2 → IdealMvPolynomialCondition_16
 def ToBlocksCondition_2 : Prop := SubMembershipValuationCondition → LieIntegralBoundCondition → MBImpl → IsDomainHenselianLocalRingCondition → SubmoduleSubalgebraSubringCondition → MvPolynomialElimCardCondition → ValuationConditionSymCondition → PolynomialDifferentiableCondition → IdealMvPolynomialCondition_16 → MvPolynomialSymCondition → SubmoduleSubmoduleLieCondition → ClosedConditionLieCondition

@@ -87,7 +87,7 @@ theorem depConditionNumberField {c : ℕ} (polynomialEqMvPolynomial : c = Siegel
     (∀ b, b ∈ insert 0 Ψ ∨ b ∈ Set.range G.ξ → val pt b ∈ k ∧ ∀ (k' : snocLast) [NumberField k'], k ≤ k' → ∀ x : k', x = val pt b →
       logHeight₁ x ≤ finrank ℚ k' * (g * (η + 1))) → finrank ℚ k * A ≤ d * finrank ℚ k₀ → 0 < A' →
     m * ((C.r 3 + 1) * (A + 1) * g) + d + (C.r 3 + 1) * A + A' + c ≤ B → (∃ O, s O) →
-    (∀ p, s p → valuationSubringInProof_4 (C.𝒯 3) (totalDegreeEqAeval (C.θ 3) c₀ y) G.M Ψ (val pt) a p) → PostCarrier k₀ (submoduleResidueField C ζ m₀ m c B η k₀ y) 1 (d * (g * (η + 1)) / A' + 0) s := by
+    (∀ p, s p → valuationSubringInProof_4 (C.𝒯 3) (totalDegreeEqAeval (C.θ 3) c₀ y) G.M Ψ (val pt) a p) → CoveredUpToLogMass k₀ (submoduleResidueField C ζ m₀ m c B η k₀ y) 1 (d * (g * (η + 1)) / A' + 0) s := by
   intro a tow y k₀ k _ _ η s pt g d A A' B hy hValuePos_3 l₀ n0 hp h0 hb hd A0Impl hc ⟨p₁, h₁⟩ hQ
   have hL := loc D C ζ z m₀ G.n N e G.M X G.K G.j Ψ t (fun o => G.M * G.ξ o) c₀ p₀ x0 inlInr_2 e0 G.pos n₀
     (tow.1.isTranscendenceBasis_of_trdeg_le_of_finite G.bas.cardinalMk_eq_trdeg.ge) (fun o => ⟨constantCoeffEqAdd o, by rw [map_mul, map_natCast, hj]⟩)
@@ -119,7 +119,7 @@ theorem depConditionNumberField {c : ℕ} (polynomialEqMvPolynomial : c = Siegel
   rw [Polynomial.natDegree_X_pow_sub_C, Fintype.card_unit, pow_one] at rk
   replace rk := (rk.trans (Nat.mul_le_mul_left _ (h0 _ q₁).2.le)).trans hd
   lift w to k' using valuationSubringInProof_3 ()
-  have finsuppStrictBound : w ≠ 0 := by rintro rfl; exact (h0 _ q₁).1 (hw.symm.trans (zero_pow a₁))
+  have argumentInProof_399 : w ≠ 0 := by rintro rfl; exact (h0 _ q₁).1 (hw.symm.trans (zero_pow a₁))
   have valuationLePow_2 : ∀ p, s p → p.valuation (π p) = p.valuation w := fun p h =>
     (pow_left_inj₀ zero_le zero_le a₁).1 (by rw [← ord p h _ q₁, ← hw, map_pow])
   obtain ⟨f, hf⟩ : ∃ f : G.K → k', ∀ b, b ∈ insert 0 Ψ ∨ b ∈ Set.range G.ξ → (f b : ℂ) = val pt b :=
@@ -137,7 +137,7 @@ theorem depConditionNumberField {c : ℕ} (polynomialEqMvPolynomial : c = Siegel
   have hPowEqPolynomial_2 : ∀ {i j : ℕ}, i ≤ j → logHeight₁ (w ^ i) ≤ j * H := fun h => by
     rw [logHeight₁_pow]; exact mul_le_mul (Nat.cast_le.2 h) hz (zero_le_logHeight₁ _) (Nat.cast_nonneg _)
   have hP := heightLeMul (fun c => hh _ (.inr ⟨some c, rfl⟩)) H0
-  refine PostCarrier.instLogDetMax_2 wt (factorialBound wt (l₀.trans le) rk A0Impl finsuppStrictBound (logInProof_5 ▸ hz)) (.ackMembership wt ?_)
+  refine CoveredUpToLogMass.instLogDetMax_2 wt (factorialBound wt (l₀.trans le) rk A0Impl argumentInProof_399 (logInProof_5 ▸ hz)) (.ackMembership wt ?_)
   obtain ⟨y', yz, hOrd_3, hOrd_4, hLogBound_4, -, hTow_2, hTow, hallImpl⟩ := imLmEqReLm E c₀ false w (f (G.ξ none)) (fun _ => w ^ S / ∏ c ∈ T, f (G.ξ (some c)))
     (fun _ c => f (G.ξ (some c))) (fun _ => 0) (fun T => if T ∈ C.𝒯 3 then (∏ c ∈ T, f (G.ξ (some c))) / w else 0)
     (Sum.elim (fun ψ => f ψ.1) fun i => f (t i) / w ^ a (t i))
@@ -156,10 +156,10 @@ theorem depConditionNumberField {c : ℕ} (polynomialEqMvPolynomial : c = Siegel
         exacts [(heightBound_4 _ _).trans (by linarith [hP T]), by rw [logHeight₁_zero]; linarith]) (Sum.forall.2
       ⟨fun ψ => (hh _ (.inl ψ.2)).trans (by linarith), fun i => (heightBound_4 _ _).trans (by
         linarith [hh _ (.inl (i₁ (tow.2.1 i))), hPowEqPolynomial_2 (h0 _ (tow.2.1 i)).2.le])⟩)) ?_, fun P MvPolynomialBallCondition => ⟨⟨⟨T, hT, S, by omega,
-      nofun, fun j => ?_⟩, nofun, fun _ T h => by simp only [hLogBound_4, yz, hTow_2, if_pos h, mul_div_cancel₀ _ finsuppStrictBound]⟩,
+      nofun, fun j => ?_⟩, nofun, fun _ T h => by simp only [hLogBound_4, yz, hTow_2, if_pos h, mul_div_cancel₀ _ argumentInProof_399]⟩,
     hL a m _ σ (fun i => E (.inr (.inr (.inr (.inr (.inr (.inr i))))))) _ k' y' P _ tow rfl nofun hat (by omega) (by rwa [yz])
       (fun F q => (algebraMap k' ℂ).injective ?_) (fun o => Subtype.ext ?_)
-      (fun i => by rw [spanUniv_3 _ (i₁ (tow.2.1 i)), yz, hTow, Sum.elim_inr, mul_div_cancel₀ _ (pow_ne_zero _ finsuppStrictBound)]) fun p ⟨b, nb⟩ => ?_⟩⟩
+      (fun i => by rw [spanUniv_3 _ (i₁ (tow.2.1 i)), yz, hTow, Sum.elim_inr, mul_div_cancel₀ _ (pow_ne_zero _ argumentInProof_399)]) fun p ⟨b, nb⟩ => ?_⟩⟩
   · have : ((m * ((C.r 3 + 1) * (A + 1) * g) : ℕ) : ℝ) ≤ B := Nat.cast_le.2 (by omega)
     refine le_of_eq_of_le ?_ (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right this (by positivity)) finrankStrictBound_2.le)
     rw [logInProof_5]; push_cast; ring
@@ -174,8 +174,8 @@ theorem depConditionNumberField {c : ℕ} (polynomialEqMvPolynomial : c = Siegel
     cases o <;> simp [hOrd_3, hLogBound_4, hSubmoduleMatrixEqPos]
   have w1Impl := (valuationLePow_2 p b).ge.trans_lt (isUnitInProof_122 p b)
   have mvPolynomialEqEval_2 : ∀ ψ ∈ Ψ, p.valuation (f ψ) = p.valuation w ^ a ψ := fun ψ q => by rw [hf _ (.inl (i₁ q)), ord p b _ q, valuationLePow_2 p b]
-  obtain ⟨ϖ, -, hPowDistinctFinrankBound, valuationBound, primrecSucc⟩ := valuationIdentity_2 _ finsuppStrictBound ((comapIffValuation_6 (algebraMap k' ℂ) p w).2 w1Impl)
-  obtain ⟨i, hi⟩ := primrecSucc w ((p.valuation_le_one_iff _).1 w1Impl.le) finsuppStrictBound
+  obtain ⟨ϖ, -, hPowDistinctFinrankBound, valuationBound, primrecSucc⟩ := valuationIdentity_2 _ argumentInProof_399 ((comapIffValuation_6 (algebraMap k' ℂ) p w).2 w1Impl)
+  obtain ⟨i, hi⟩ := primrecSucc w ((p.valuation_le_one_iff _).1 w1Impl.le) argumentInProof_399
   refine ⟨hallImpl (fun x => (x : ℂ) ∈ p) (zero_mem _) ((p.valuation_le_one_iff _).1 w1Impl.le)
     (hSubmoduleMatrixEqPos none ▸ SiegelModularVarieties.hPowIdentity_8.isIntegralGtPow _ z.1) (fun _ => ?_) (fun _ c => hSubmoduleMatrixEqPos (some c) ▸ mem p b c) (fun _ => zero_mem _) (fun T => ?_)
     (Sum.forall.2 ⟨fun ψ => ?_, fun i => ?_⟩), fun ψ q => ⟨by have := (h0 ψ q).2; omega, by
@@ -200,7 +200,7 @@ theorem valuationLtPow_2 (subringInProof_18 : PureShimuraBounds.IdealMvPolynomia
     (∀ o, val pt (G.ξ o) = o.elim ζ (totalDegreeEqAeval (C.θ 3) c₀ y)) → (∀ ψ ∈ Ψ, val pt ψ ≠ 0) →
     (∀ O, s O → (∀ c, totalDegreeEqAeval (C.θ 3) c₀ y c ∈ O) ∧
       ∀ T ∈ C.𝒯 3, O.valuation (∏ c ∈ T, totalDegreeEqAeval (C.θ 3) c₀ y c) < 1) →
-    PostCarrier k (submoduleResidueField C ζ m₀ m c (P ^ c) η k y) (P ^ c) (η / P + (P ^ c : ℕ)) s := by
+    CoveredUpToLogMass k (submoduleResidueField C ζ m₀ m c (P ^ c) η k y) (P ^ c) (η / P + (P ^ c : ℕ)) s := by
   obtain ⟨c₁, e₁⟩ : ∃ c₁, c₁ = SiegelOptimalBounds.E 9 X := ⟨_, rfl⟩
   have hclImpl := depConditionNumberField loc wt z G inlInr_2 e0 hΨ constantCoeffEqAdd x0 n₀ hj E hX sz fr e₁
   obtain ⟨a, a1, a0, ho, -, detIdentity_2⟩ := subringInProof_18 ζ X hX z.1 al
@@ -285,11 +285,11 @@ theorem valuationLtPow_2 (subringInProof_18 : PureShimuraBounds.IdealMvPolynomia
   have A1 : 0 < gAImpl (A ^ Ψ.card) (d * A * g) P := Nat.succ_pos _
   generalize gAImpl (A ^ Ψ.card) (d * A * g) P = A' at hc b2Impl A1
   let ex : (Ψ → Fin A) → G.K → ℕ := fun a ψ => if h : ψ ∈ Ψ then a ⟨ψ, h⟩ else 0
-  refine (PostCarrier.instLogDetMax_2 wt (submoduleGtValuation wt (Nat.mul_pos M0 G.pos)) (PostCarrier.instLogDetMax_2 wt (R := fun O => ∃ ψ, MatrixMvPolynomialCondition_3 k₁ (f ψ) A O) (b := (η / P + 1) / 2)
+  refine (CoveredUpToLogMass.instLogDetMax_2 wt (submoduleGtValuation wt (Nat.mul_pos M0 G.pos)) (CoveredUpToLogMass.instLogDetMax_2 wt (R := fun O => ∃ ψ, MatrixMvPolynomialCondition_3 k₁ (f ψ) A O) (b := (η / P + 1) / 2)
     (b' := (η / P + 1) / 2) (n := B) (prodLeProdPowLePowLeftLe ((wt k).1 Ψ Finset.univ (fun ψ => MatrixMvPolynomialCondition_3 k₁ (f ψ) A) (fun _ => d * (g * (η + 1)) / A) _
       (fun ψ _ => factorialBound wt (l₀.trans l₁) r₁ A0Impl (pairIdentity ψ) ((hb ψ (.inl (Finset.mem_insert_of_mem ψ.2))).2 k₁ le_rfl _ (hf ψ)))
       fun O _ h => h.imp fun ψ b => ⟨Finset.mem_univ ψ, b⟩) (fun _ => id) (by simpa [mul_assoc] using b1Impl))
-    ((PostCarrier.mvPolynomialNeAeval_2 wt (ι := Ψ → Fin A) (n := 1) (b := (d * A : ℕ) * (g * (η + 1)) / A' + 0)
+    ((CoveredUpToLogMass.mvPolynomialNeAeval_2 wt (ι := Ψ → Fin A) (n := 1) (b := (d * A : ℕ) * (g * (η + 1)) / A' + 0)
       (fun a => valuationSubringInProof_4 (C.𝒯 3) (totalDegreeEqAeval (C.θ 3) c₀ y) G.M Ψ (val pt) (ex a)) (by positivity) (fun O ⟨p, pp, vp⟩ ⟨⟨b, nd⟩, nb⟩ => ?_)
       fun a ne => ?_).mono (fun _ => id) (by simpa using (by omega : A ^ Ψ.card ≤ B)) (by simpa [mul_assoc] using b2Impl)))).mono
     (fun _ => id) le_rfl ?_
@@ -348,9 +348,9 @@ theorem matrixSingleIdentity (wt : OptimalSubvarieties.ThetaGaloisOrbits.kroneck
   generalize ht ξ = η at hs hValuePos_3 ⊢
   have PP : P ≤ (C.r 3 + 1) * P := Nat.le_mul_of_pos_left P (Nat.succ_pos _)
   rw [add_mul _ 1 (_ ^ c), one_mul] at hd
-  suffices key : PostCarrier k (submoduleResidueField C ζ m₀ m (d + c) B η k y) B (η / P + B) (notInPrime C y) from
+  suffices key : CoveredUpToLogMass k (submoduleResidueField C ζ m₀ m (d + c) B η k y) B (η / P + B) (notInPrime C y) from
     let ⟨F, f1, f2, f3Impl⟩ := key; ⟨F, f1, prodLeProdPowLePowLeftLe f2 (fun O b => ⟨b.1.2 nofun, b.2.2⟩) le_rfl, f3Impl⟩
-  refine (PostCarrier.mvPolynomialNeAeval_2 wt (W := submoduleResidueField C ζ m₀ m (d + c) B η k y) (n := ((C.r 3 + 1) * P) ^ c)
+  refine (CoveredUpToLogMass.mvPolynomialNeAeval_2 wt (W := submoduleResidueField C ζ m₀ m (d + c) B η k y) (n := ((C.r 3 + 1) * P) ^ c)
     (b := η / ((C.r 3 + 1) * P : ℕ) + (((C.r 3 + 1) * P) ^ c : ℕ)) (fun c₀ O => C.θ 3 y c₀ ≠ 0 ∧
       (∀ c, totalDegreeEqAeval (C.θ 3) c₀ y c ∈ O) ∧ ∀ T ∈ C.𝒯 3, O.valuation (∏ c ∈ T, totalDegreeEqAeval (C.θ 3) c₀ y c) < 1)
     (by positivity) (fun O _ ⟨c₀, a1, a2, a3⟩ => ⟨c₀, a2, a1, a3⟩) fun c₀ ⟨_, n0, _⟩ => ?_).mono (fun _ => id)

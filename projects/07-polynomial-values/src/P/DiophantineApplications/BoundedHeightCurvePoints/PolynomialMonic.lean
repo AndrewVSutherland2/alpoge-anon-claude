@@ -70,25 +70,25 @@ private theorem hfInProof_4 {k : Type} [Field k] {S : k → Prop} {d a b : ℕ} 
 private theorem powBoundInProof_45 (n : ℕ) : n ≤ (n + 2) ^ 4 :=
   (Nat.le_add_right n 2).trans (Nat.le_self_pow (by norm_num) _)
 
-private theorem powLeMax_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (n : ℕ) : (n + 2) ^ 4 ≤ G^[2] n :=
-  hG.powBoundInProof_33 (i := 1) (by simpa using (hG.valuationStrictBound_2 n).le)
+private theorem powLeMax_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n : ℕ) : (n + 2) ^ 4 ≤ G^[2] n :=
+  hG.powBoundInProof_33 (i := 1) (by simpa using (hG.lt_apply n).le)
     (by have := hG.addBound_4 n; simp only [Function.iterate_one]; omega)
 
-private theorem cardLeAnalyticAt {G : ℕ → ℕ} (hG : ValuationCondition G) (n : ℕ) : 16 * n ^ 3 ≤ G^[2] n := by
+private theorem cardLeAnalyticAt {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n : ℕ) : 16 * n ^ 3 ≤ G^[2] n := by
   have h0 : (16 * n ^ 3 : ℤ) ≤ ((n : ℤ) + 2) ^ 4 := by
     nlinarith [sq_nonneg ((n : ℤ) * ((n : ℤ) - 4)), sq_nonneg (n : ℤ), (Int.natCast_nonneg n)]
   have h1 : 16 * n ^ 3 ≤ (n + 2) ^ 4 := by exact_mod_cast h0
   exact h1.trans (powLeMax_4 hG n)
 
-private theorem factorialBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (n : ℕ) : G ((n + 2) ^ 4) * (n + 1) ≤ G^[4] n := by
+private theorem factorialBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n : ℕ) : G ((n + 2) ^ 4) * (n + 1) ≤ G^[4] n := by
   have a2 : G ((n + 2) ^ 4) ≤ G^[3] n := hG.powBoundInProof_4 (powLeMax_4 hG n)
-  have a3 : n + 1 ≤ G^[3] n := by have := hG.addLeMax 3 n; omega
-  exact hG.mulLeMax a2 a3
+  have a3 : n + 1 ≤ G^[3] n := by have := hG.add_le_iterate 3 n; omega
+  exact hG.mul_le_iterate_succ a2 a3
 
-private theorem addLePow_10 {G : ℕ → ℕ} (hG : ValuationCondition G) (n : ℕ) : 3 * G (G ((n + 2) ^ 4) * (n + 1)) ≤ G^[6] n := by
+private theorem addLePow_10 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n : ℕ) : 3 * G (G ((n + 2) ^ 4) * (n + 1)) ≤ G^[6] n := by
   have ackBound_2 : G (G ((n + 2) ^ 4) * (n + 1)) ≤ G^[5] n := hG.powBoundInProof_4 (factorialBound_2 hG n)
-  have a3 : 3 ≤ G^[5] n := by have := hG.addLeMax 5 n; omega
-  exact hG.mulLeMax a3 ackBound_2
+  have a3 : 3 ≤ G^[5] n := by have := hG.add_le_iterate 5 n; omega
+  exact hG.mul_le_iterate_succ a3 ackBound_2
 
 private theorem expBound_4 {a J : ℝ} (n : ℕ) (ha : 1 ≤ a) (hJImpl : 0 ≤ J) :
     exp (a * max 1 J / (a * (n + 1) + 1)) ≤ 3 * exp (J / (n + 1)) := by
@@ -106,17 +106,17 @@ private theorem expBound_4 {a J : ℝ} (n : ℕ) (ha : 1 ≤ a) (hJImpl : 0 ≤ 
     _ = exp 1 * exp (J / (n + 1)) := by rw [exp_add, mul_comm]
     _ ≤ 3 * exp (J / (n + 1)) := mul_le_mul_of_nonneg_right exp_one_lt_three.le (exp_pos _).le
 
-private theorem algebraicClosureNatDegree {G : ℕ → ℕ} (hG : ValuationCondition G) (arithmeticEffectiveForm_3 : TendstoIdealMembershipCondition G) (natDegreeLtOfLeOfLt : NumberFieldMonicCondition G) {n : ℕ} {J : ℝ}
+private theorem algebraicClosureNatDegree {G : ℕ → ℕ} (hG : IsGrowthFunction G) (arithmeticEffectiveForm_3 : TendstoIdealMembershipCondition G) (natDegreeLtOfLeOfLt : NumberFieldMonicCondition G) {n : ℕ} {J : ℝ}
     (hJImpl : 0 ≤ J) {P : ℚ[X][X]} {T : Finset (ℚ × ℚ)} (hm : P.Monic) (hi : Irreducible P) (hd : DegreeLe P n)
     (hz : CountConditionCondition P J T) (hD : InjectiveCardCondition (k := AlgebraicClosure ℚ) (fun _ => True) P.natDegree ((n + 2) ^ 4) T) :
     (T.card : ℝ) ≤ (3 * G (G ((n + 2) ^ 4) * (n + 1)) : ℕ) * exp (J / (n + 1)) := by
   have hJ1 : (1 : ℝ) ≤ max 1 J := le_max_left _ _
   obtain ⟨F, _, _, hF, hDF⟩ := arithmeticEffectiveForm_3 P.natDegree ((n + 2) ^ 4) (max 1 J) T (hd.1.trans (powBoundInProof_45 n)) hJ1
     (fun z hzT => ⟨(hz z hzT).1.trans (le_max_right _ _), (hz z hzT).2.1.trans (le_max_right _ _)⟩) hD
-  have hlevel : (n + 2) ^ 4 ≤ G ((n + 2) ^ 4) := (hG.valuationStrictBound_2 _).le
+  have hlevel : (n + 2) ^ 4 ≤ G ((n + 2) ^ 4) := (hG.lt_apply _).le
   have hF' : G ((n + 2) ^ 4) ≤ G ((n + 2) ^ 4) * (n + 1) := Nat.le_mul_of_pos_right _ (Nat.succ_pos n)
   have h2aImpl : 2 * (n + 2) ^ 4 ≤ G ((n + 2) ^ 4) := by
-    have := hG.add_memInProof (i := 0) (b := (n + 2) ^ 4) (x := (n + 2) ^ 4) (y := (n + 2) ^ 4) le_rfl le_rfl
+    have := hG.add_le_iterate_succ (i := 0) (b := (n + 2) ^ 4) (x := (n + 2) ^ 4) (y := (n + 2) ^ 4) le_rfl le_rfl
     exact (by omega : 2 * (n + 2) ^ 4 = (n + 2) ^ 4 + (n + 2) ^ 4) ▸ this
   have h1 : (1 : ℝ) ≤ G ((n + 2) ^ 4) := by
     have := hG.addBound_4 ((n + 2) ^ 4)
@@ -146,7 +146,7 @@ theorem polynomialMonic_2 (model : NumberFieldWeierstrassCurveCondition_32) (com
     calc (T.card : ℝ) ≤ G' n := by exact_mod_cast h1.trans h2
       _ ≤ G' n * exp (J / (n + 1)) := le_mul_of_one_le_right (Nat.cast_nonneg _) hexpImpl
   by_cases hg : 2 ≤ functionFieldGenus ℚ K
-  · refine mvPolynomialLeFinrank (G (n + 1)) ?_ (hG.le (hG.1.powBoundInProof_4 (i := 1) (by simpa using hG.1.addLeMax 1 n)) (by norm_num))
+  · refine mvPolynomialLeFinrank (G (n + 1)) ?_ (hG.le (hG.1.powBoundInProof_4 (i := 1) (by simpa using hG.1.add_le_iterate 1 n)) (by norm_num))
     have hsetImpl := high n ℚ K P x y hPolynomialMembership hg hmodImpl hd hprim
     rw [Module.finrank_self] at hsetImpl
     have hsub : (↑T : Set (ℚ × ℚ)) ⊆ {p : ℚ × ℚ | P.evalEval p.1 p.2 = 0} := fun z hzT => (hz z hzT).2.2

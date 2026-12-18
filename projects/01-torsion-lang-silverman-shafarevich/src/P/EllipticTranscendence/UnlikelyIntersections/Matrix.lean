@@ -784,7 +784,7 @@ theorem notAlgebraicIndepOnIdeal (θ : (Fin 3 → C) ≃ₗ[C] (Fin 3 → C)) (t
     simp [p, Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_C]
   have ha0 : a 0 ≠ 0 := by
     intro h0
-    have hConstantCoeffEqZero : φ 0 = 0 := congrArg Subtype.val h0
+    have argumentInProof_407 : φ 0 = 0 := congrArg Subtype.val h0
     set Θ := LinearMap.toMatrix' θ.toLinearMap with hΘ
     let q : Polynomial C := Polynomial.C (Θ 0 0) + Polynomial.C (Θ 1 0) * Polynomial.X +
       Polynomial.C (Θ 2 0) * Polynomial.X ^ 2
@@ -793,7 +793,7 @@ theorem notAlgebraicIndepOnIdeal (θ : (Fin 3 → C) ≃ₗ[C] (Fin 3 → C)) (t
       ring
     have hq0Impl : q = 0 := by
       by_contra hq0Impl
-      exact mulIdentity_19 ⟨q, hq0Impl, hq.trans hConstantCoeffEqZero⟩
+      exact mulIdentity_19 ⟨q, hq0Impl, hq.trans argumentInProof_407⟩
     have c0 : Θ 0 0 = 0 := by
       have := congrArg (fun f => Polynomial.coeff f 0) hq0Impl
       simpa [q, Polynomial.coeff_X_pow, Polynomial.coeff_X, Polynomial.coeff_C] using this

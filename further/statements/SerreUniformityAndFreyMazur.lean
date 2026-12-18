@@ -10,7 +10,7 @@ natural numbers k, l with 12·5 + 90 = k and k + 11 = l (so k = 150, l = 161), b
 p-torsion realises all of GL₂(𝔽_p)) and `FreyMazurRatAbove (2^2^l)` (two elliptic curves over ℚ whose p-torsion
 modules are compatibly Galois-isomorphic, p > 2^2^l, admit a Galois-equivariant homomorphism with finite kernel given
 by a rational function of x) hold.
-Proved in the source as `Arithmetic.SubTranscendentalCondition.ToBlocksCondition.serreAndFreyMazurRatAbove`
+Proved in the source as `Arithmetic.EllipticCurveBounds.GaloisImageBounds.serreAndFreyMazurRatAbove`
 (project 07). -/
 
 namespace SerreUniformityAndFreyMazur

@@ -29,7 +29,7 @@ private theorem algOfSize_5 {τ K : Type} [CommRing K] (y : τ → K) : AlgOfSiz
     rw [supportCoeffIdentity, hX, h1]
     norm_num
 
-theorem algOfSizeGt {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k}
+theorem algOfSizeGt {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) {Ω : Type} [Field Ω] [CharZero Ω] [Algebra S.k Ω] [Algebra S.E Ω]
     [IsScalarTower S.k S.E Ω] {P : S.G.Point Ω} {o : Fin (S.r + 1)} {ξ : Fin (S.r + 1) → Ω}
     {C : IntermediateField S.E Ω} (Γ : S.CharZeroPointLamGData g θ P o ξ C) {n : ℕ} (D : Fin n → Derivation S.E Ω Ω)

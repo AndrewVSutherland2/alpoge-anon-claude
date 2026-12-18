@@ -274,7 +274,7 @@ theorem existsMatrixFam (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
       rw [Real.log_mul listHeightLog.ne' (by positivity), Real.log_pow]
       push_cast
       linarith
-    have hAlgebraMapNeZero : 0 ≤ Real.log (h * sc.T ^ 2) := Real.log_nonneg (one_le_mul_of_one_le_of_one_le hh1Impl (one_le_pow₀ coefficientNormInProof))
+    have argumentInProof_405 : 0 ≤ Real.log (h * sc.T ^ 2) := Real.log_nonneg (one_le_mul_of_one_le_of_one_le hh1Impl (one_le_pow₀ coefficientNormInProof))
     have h8Impl : sc.T ^ 8 ≤ h := (pow_le_pow_right₀ coefficientNormInProof (by omega)).trans intermediateFieldInProof_131
     have h7 : 40 * sc.T ^ 7 ≤ sc.T ^ 8 := by
       have := mul_le_mul_of_nonneg_right (show (40 : ℝ) ≤ sc.T by linarith) (pow_pos hT0Impl 7).le

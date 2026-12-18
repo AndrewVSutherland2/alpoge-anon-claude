@@ -45,11 +45,11 @@ theorem matrixInProof_513 (h : M ≤ m) (h' : g₁ ≤ m) (o) : BoundedDegreeCon
   · exact (((boundedDegreeMvPolynomial_23 _).mul (s _ _)).intermediateFieldGt ((boundedDegreeMvPolynomial_23 _).mul (s _ _))).up
 theorem submoduleInProof_47 {a x : ℕ} (h : a ≤ 9 * x + 999) : T a x ≤ W x := (addBound_131 a x).trans (monotoneNatOfLeSuccAddBoundLe
   ((show a + x + 4 ≤ 10 * (x + 200) by omega).trans (boxInProof (transcendentalAlgebraMap (j := 0) (m := x) tendstoAtTop tendstoAtTop))) 1)
-theorem monotoneInProof_12 {x y : ℕ} (h : x ≤ y) : W x ≤ W y := monotoneNatOfLeSuccAddBoundLe (unfoldContainsSpecialLinearLe le_rfl h) 1
+theorem monotoneInProof_12 {x y : ℕ} (h : x ≤ y) : W x ≤ W y := monotoneNatOfLeSuccAddBoundLe (T_mono le_rfl h) 1
 theorem xBound_7 (x : ℕ) : x ≤ W x := (xBound_2 0 x).trans (submoduleInProof_47 zero_le)
-theorem instConjActToConjAct {h e s k w m U V : ℝ} (e0 : 0 < e) (l : m ≤ e) (finsuppStrictBound : 0 ≤ w * U) (q : e * h ≤ (s + 1) * e * (s * (k * U)) + m * (w * U) +
+theorem instConjActToConjAct {h e s k w m U V : ℝ} (e0 : 0 < e) (l : m ≤ e) (argumentInProof_399 : 0 ≤ w * U) (q : e * h ≤ (s + 1) * e * (s * (k * U)) + m * (w * U) +
     e * ((s + 1) * (k * U) + V)) : h ≤ ((s + 1) * s * k + w + (s + 1) * k) * U + V :=
-  le_of_mul_le_mul_left (by nlinarith [mul_le_mul_of_nonneg_right l finsuppStrictBound]) e0
+  le_of_mul_le_mul_left (by nlinarith [mul_le_mul_of_nonneg_right l argumentInProof_399]) e0
 
 attribute [local irreducible] W EffectiveElimination.T subringInProof_8 affineHeightImpl in
 set_option maxHeartbeats 1600000 in
@@ -90,7 +90,7 @@ theorem genLow : submoduleMatrixBinaryPolynomial := fun subgroupCondition gen ge
   have hb : ∀ i, affineHeightImpl ![1, (R.b i : AlgebraicClosureCarrier)] ≤ k' * U := fun i => by
     rw [show ![1, (R.b i : AlgebraicClosureCarrier)] = Rat.castHom AlgebraicClosureCarrier ∘ ![1, R.b i] from funext (Fin.forall_fin_two.2 ⟨Rat.cast_one.symm, rfl⟩), C.ImpHidingTheory.affineHeightEqLogHeight_2]
     exact R.low i
-  have argumentInProof_167 : δ ^ m * 1 ≤ W (W m) := ((mul_one _).trans_le ((cMFieldProperties 2 0 ((Le.subInProof_2 tendstoAtTop).pow (Le.subInProof_2 tendstoAtTop)) le_rfl).trans
+  have argumentInProof_167 : δ ^ m * 1 ≤ W (W m) := ((mul_one _).trans_le ((le_T_of_tower_bound 2 0 ((Le.subInProof_2 tendstoAtTop).pow (Le.subInProof_2 tendstoAtTop)) le_rfl).trans
     (submoduleInProof_47 (x := m) (by omega)))).trans (xBound_7 _)
   have lw : ∀ x ∈ D.P 1, affineHeightImpl x ≤ U := fun x h => one_mulVec x ▸ low x h
   have ww : W (T 9 (T (9 * m + 120) m)) ≤ W (W m) := monotoneInProof_12 ((addBound_16 le_rfl).trans (submoduleInProof_47 (by omega)))

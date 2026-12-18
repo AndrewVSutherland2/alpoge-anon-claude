@@ -1,11 +1,11 @@
 import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
-import P.ClassFieldTheory.IdealLSeries.DifferentiableDedekindZetaCondition
+import P.ClassFieldTheory.IdealLSeries.LSeriesDividesDedekindZeta
 import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 import P.ClassFieldTheory.IdealLSeries.DedekindZetaExpIdentity
 import P.ClassFieldTheory.IdealLSeries.NotSubgroupGal
-import P.ClassFieldTheory.IdealLSeries.DedekindZetaEqSubmonoidDep
+import P.ClassFieldTheory.IdealLSeries.DedekindZetaEqProdLSeries
 import P.ClassFieldTheory.IdealLSeries.DifferentiableNeValuationIdentity
 
 namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory

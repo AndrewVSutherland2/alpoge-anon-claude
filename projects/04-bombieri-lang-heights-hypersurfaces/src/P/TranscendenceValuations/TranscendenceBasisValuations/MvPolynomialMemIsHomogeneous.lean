@@ -34,9 +34,9 @@ theorem mvPolynomialMemIsHomogeneous (uniformBounds_2 : UniformBounds.BoundedByJ
     obtain ⟨i, hi⟩ := Finite.exists_max fun i => O.valuation (x i)
     have condInr : O.valuation (x i) = ht x O := (le i).antisymm
       (max_le (by rw [← map_one O.valuation, ← h₁]; exact hi i₁) (Finset.sup_le fun j _ => hi j))
-    have valueNeZero_2 : ht x O ≠ 0 := (zero_lt_one.trans_le (le_max_left _ _)).ne'
-    have x0 : x i ≠ 0 := fun h => valueNeZero_2 (by rw [← condInr, h, map_zero])
-    generalize ht x O = μ at le condInr valueNeZero_2 ⊢
+    have argumentInProof_443 : ht x O ≠ 0 := (zero_lt_one.trans_le (le_max_left _ _)).ne'
+    have x0 : x i ≠ 0 := fun h => argumentInProof_443 (by rw [← condInr, h, map_zero])
+    generalize ht x O = μ at le condInr argumentInProof_443 ⊢
     have s : aevalIdentity_2 Ω x ≤ A 0 μ := span_le.2 (range_subset_iff.2 fun j => (hA _ _ _).2 (z _ _ (le j)))
     have W : submoduleInProof_53 Ω (D ·) x ≤ A 1 (μ ^ (Fintype.card κ + 1)) :=
       span_le.2 (range_subset_iff.2 fun J => (hA _ _ _).2 (valuationLeCard_3 D O (x ∘ J) fun b => le _))
@@ -44,14 +44,14 @@ theorem mvPolynomialMemIsHomogeneous (uniformBounds_2 : UniformBounds.BoundedByJ
       have a := (r _ _ _ ((hA _ _ _).1 (mul (pow W e) (pow s N) (minpolyIdentity.cert (mul_mem_mul (mem_span_singleton_self θ)
         (pow_mem_pow (aevalIdentity_2 Ω x) (subset_span (mem_range_self i)) _)))))).2.2 (x i ^ (N + e * (Fintype.card κ + 1) + 1))⁻¹ μ⁻¹ (le_of_eq (by
           rw [map_inv₀, map_pow, condInr, ← pow_mul, ← pow_add, mul_comm _ e, add_comm _ N, _root_.pow_succ, mul_inv, mul_right_comm,
-            inv_mul_cancel₀ (pow_ne_zero _ valueNeZero_2), one_mul]))
+            inv_mul_cancel₀ (pow_ne_zero _ argumentInProof_443), one_mul]))
       rwa [mul_comm θ, inv_mul_cancel_left₀ (pow_ne_zero _ x0), one_mul, zero_mul, add_zero] at a
     refine ⟨t, fun a w l g hg => ?_⟩
     have T : span Ω {θ ^ a} ≤ A (e * a) (μ⁻¹ ^ a) := (span_singleton_le_iff_mem _ _).2
       (pow le_rfl a (pow_mem_pow _ ((hA _ _ _).2 t) a))
     have b := (hA _ _ _).1 (mul (mul T (pow W w)) (pow s (a - w * (Fintype.card κ + 1))) hg)
     rwa [one_mul, zero_mul, add_zero, mul_assoc, ← pow_mul, ← pow_add, mul_comm _ w, Nat.add_sub_cancel' l, ← mul_pow,
-      inv_mul_cancel₀ valueNeZero_2, _root_.one_pow] at b
+      inv_mul_cancel₀ argumentInProof_443, _root_.one_pow] at b
   refine ⟨(factorialBound Ω R fg κ y D isHomogeneousIdentity _ x).2 ⟨fun a => ?_⟩ e minpolyIdentity.pos θ minpolyIdentity.ne fun O o => (key O o).1, fun a w l g hg O o => (key O o).2 a w l g hg⟩
   exact isAlgebraic_algebraMap (⟨a, minpolyIdentity.top.ge mem_top⟩ : adjoin Ω (range x))
 

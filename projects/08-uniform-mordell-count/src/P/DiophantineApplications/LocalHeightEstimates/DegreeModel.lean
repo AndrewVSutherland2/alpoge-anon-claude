@@ -94,7 +94,7 @@ end HyperbolicUniformPointsCondition
 
 section antidiagonalInProof_2
 
-private theorem powBoundInProof_230 {G : ℕ → ℕ} (hG : ValuationCondition G) (i b : ℕ) : G^[i] b ≤ G^[i + 1] b := by
+private theorem powBoundInProof_230 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (i b : ℕ) : G^[i] b ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   refine le_trans ?_ (hG.2 _)
   set Y := G^[i] b
@@ -102,7 +102,7 @@ private theorem powBoundInProof_230 {G : ℕ → ℕ} (hG : ValuationCondition G
     _ = (Y + 2) ^ 1 := (pow_one _).symm
     _ ≤ (Y + 2) ^ (Y + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private theorem powBoundInProof_604 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private theorem powBoundInProof_604 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   induction j with
   | zero => rw [Nat.le_zero.mp h]
@@ -111,11 +111,11 @@ private theorem powBoundInProof_604 {G : ℕ → ℕ} (hG : ValuationCondition G
     · exact (ih (by omega)).trans (powBoundInProof_230 hG j b)
     · rw [le_antisymm h h']
 
-private theorem xLePow_26 {G : ℕ → ℕ} (hG : ValuationCondition G) {x i j b : ℕ} (hx : x ≤ G^[i] b) (h : i ≤ j) :
+private theorem xLePow_26 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x i j b : ℕ} (hx : x ≤ G^[i] b) (h : i ≤ j) :
     x ≤ G^[j] b :=
   hx.trans (powBoundInProof_604 hG h b)
 
-private theorem powLeMax_16 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y i j b : ℕ} (hx : x ≤ G^[i] b)
+private theorem powLeMax_16 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x y i j b : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[j] b) : x ^ y ≤ G^[max i j + 1] b := by
   rw [Function.iterate_succ_apply']
   refine le_trans ?_ (hG.2 _)
@@ -125,7 +125,7 @@ private theorem powLeMax_16 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y i
   calc x ^ y ≤ (Y + 2) ^ y := Nat.pow_le_pow_left (by omega) _
     _ ≤ (Y + 2) ^ (Y + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private theorem mulLeMax_8 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y i j b : ℕ} (hx : x ≤ G^[i] b)
+private theorem mulLeMax_8 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x y i j b : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[j] b) : x * y ≤ G^[max i j + 1] b := by
   rw [Function.iterate_succ_apply']
   refine le_trans ?_ (hG.2 _)
@@ -136,7 +136,7 @@ private theorem mulLeMax_8 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y i 
     _ = (Y + 2) ^ 2 := by ring
     _ ≤ (Y + 2) ^ (Y + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private theorem addLeMax_17 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y i j b : ℕ} (hx : x ≤ G^[i] b)
+private theorem addLeMax_17 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {x y i j b : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[j] b) : x + y ≤ G^[max i j + 1] b := by
   rw [Function.iterate_succ_apply']
   refine le_trans ?_ (hG.2 _)
@@ -147,7 +147,7 @@ private theorem addLeMax_17 {G : ℕ → ℕ} (hG : ValuationCondition G) {x y i
     _ = (Y + 2) ^ 2 := by ring
     _ ≤ (Y + 2) ^ (Y + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private theorem cLePow_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {c : ℕ} (hc : c ≤ 46656) (b : ℕ) :
+private theorem cLePow_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {c : ℕ} (hc : c ≤ 46656) (b : ℕ) :
     c ≤ G^[2] b := by
   have h1 : 4 ≤ G^[1] b := by
     rw [Function.iterate_one]
@@ -161,7 +161,7 @@ private theorem cLePow_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {c : ℕ}
     _ ≤ (G^[1] b + 2) ^ 6 := Nat.pow_le_pow_left (by omega) _
     _ ≤ (G^[1] b + 2) ^ (G^[1] b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private theorem powLeFactorial_14 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) :
+private theorem powLeFactorial_14 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) :
     g ^ 3 * (2 * g + 1) + g * (2 * g + 3) + 2 ≤ G^[99] g ∧
       g.factorial * (g * (2 * g + 1) ^ 2 + 1) + g + 1 ≤ G^[99] g := by
   have hg0 : g ≤ G^[0] g := le_rfl
@@ -297,7 +297,7 @@ theorem degreeModel : LiftCondition_226 := by
           have hc : (Fintype.card 𝓑.CardCarrier : ℝ) ≤ g := by exact_mod_cast hcard
           have hf : ((Fintype.card 𝓑.CardCarrier).factorial : ℝ) ≤ g.factorial := by
             exact_mod_cast Nat.factorial_le hcard
-          have rEqZero : (0 : ℝ) < (Fintype.card 𝓑.CardCarrier).factorial := by positivity
+          have argumentInProof_438 : (0 : ℝ) < (Fintype.card 𝓑.CardCarrier).factorial := by positivity
           have hg0 : (0 : ℝ) ≤ g := by positivity
           rw [hHDvdAlgebraMap]
           push_cast
@@ -328,7 +328,7 @@ theorem degreeModel : LiftCondition_226 := by
             have hc : ((𝓑.m + 1 : ℕ) : ℝ) ≤ g := by exact_mod_cast hm
             have hf : ((𝓑.m + 1).factorial : ℝ) ≤ g.factorial := by
               exact_mod_cast Nat.factorial_le hm
-            have rEqZero : (0 : ℝ) < (𝓑.m + 1).factorial := by positivity
+            have argumentInProof_438 : (0 : ℝ) < (𝓑.m + 1).factorial := by positivity
             rw [hHDvdAlgebraMap]
             push_cast at hc ⊢
             have hA : ((𝓑.m : ℝ) + 1) * ((2 * g + 1) * (2 * g + 1) * (1 + H)) + 1 ≤

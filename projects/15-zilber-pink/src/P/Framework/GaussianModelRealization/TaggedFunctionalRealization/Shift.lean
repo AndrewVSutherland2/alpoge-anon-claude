@@ -28,7 +28,7 @@ variable {R : Type} [CommRing R] {M : CompleteMeasuredSubmoduleSystem.{u} R} {A 
   [Fintype κ]
 
 def L (ι : Type) [Fintype ι] : Sublattice (M.toSubmoduleSystem.Sub ι) where
-  carrier := isAlgClosedIsLocalRing X.U ι
+  carrier := evalClosure X.U ι
   supClosed' _ h _ h' := subSubMemMem h h'
   infClosed' _ h _ h' := subMem_2 h h'
 

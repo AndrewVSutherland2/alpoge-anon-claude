@@ -17,7 +17,7 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 
 def ValuationConditionSubmoduleCondition_2 : Prop := ∀ g r a M b R, SiegelOptimalBounds.ValuationCondition (g + 1) M b → b ≤ R → g + r + a ≤ R → ∃ (I : Type) (_ : Fintype I) (_ : DecidableEq I)
   (L : List (MaxSynthPendingDepthDifferentiableTheory.submoduleInProof_4 I)) (Y : (I → ℝ) → Pt (g + r)) (z : (I → ℝ) → V a) (s : submoduleExt I), Fintype.card I ≤ A 9 R ∧ SubmoduleCardCondition_3 L 20 (A 9 R) ∧
-  PureShimuraBounds.PolydiscPointCounting.LtAckRightAckMonoRightTheory.BsImpl L z (A 9 R) ∧ (Function.Injective fun t => (Y t, z t)) ∧ (∀ t, Y t ∈ OptimalSubvarieties.detEqUniv g r ∧ s t ≠ 0) ∧
+  PureShimuraBounds.PolydiscPointCounting.LtAckRightAckMonoRightTheory.BsImpl L z (A 9 R) ∧ (Function.Injective fun t => (Y t, z t)) ∧ (∀ t, Y t ∈ OptimalSubvarieties.upperLeftSiegelDomain g r ∧ s t ≠ 0) ∧
   (∀ p, MixedSiegelBounds.MorGtSubringCondition p → ∀ w ∈ submoduleInProof_39 a, ∃ t, Y t = p ∧ z t = w) ∧ (∀ i j, StdElimCondition L (A 9 R) fun t => Y t i j) ∧
   ∀ k, StdElimCondition L (A 9 R) fun t => s t * OptimalSubvarieties.co M (Y t) k
 def submoduleValuationSubring_2 {g : ℕ} (r M : ℕ) (B : SubmoduleFinAttributeCandData g) {κ : Type} (θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ) (𝔉 : MatrixMvPolynomialCondition B.D.n ℝ → Prop) (n c : ℕ) : Prop :=

@@ -56,7 +56,7 @@ private theorem logBound_354 {k m lo hi A B : ℝ} (hk : 2 ≤ k) (hm : 0 < m) (
 private theorem unionBound (hd : Disjoint I I') {n : ℕ} {e : Fin (n + 1) → ℝ} (he : CoeffCondition E n e) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ j, #(I ∪ I') ≤ j → ∀ x x' : PartitionPath BinaryIndex, IsStepFiltration (I ∪ I') E x → IsStepFiltration (I ∪ I') E x' →
       x.IsFiltrationOn I → x'.IsFiltrationOn I' → ioiLogUniv (x.add x') (I ∪ I') j ≤ ioiLogUniv x I j + ioiLogUniv x' I' j ∧
-        ioiLogUniv x I j + ioiLogUniv x' I' j ≤ ioiLogUniv (x.add x') (I ∪ I') j + K * (derivMemW j * (j + 1)) := by
+        ioiLogUniv x I j + ioiLogUniv x' I' j ≤ ioiLogUniv (x.add x') (I ∪ I') j + K * (dyadicScale j * (j + 1)) := by
   obtain ⟨C, hC⟩ := subringLeLogUniv I I' hd
   refine ⟨e (Fin.last n) * |C| / 2, by have := he.valueNonneg_3 (Fin.last n); positivity, fun j hj x x' hx hx' h h' => ?_⟩
   have hsum {y : PartitionPath BinaryIndex} (hy : IsStepFiltration (I ∪ I') E y) := succIdentity hy.1.1 e he.mono he.zero (he.image ▸ hy.2.2)
@@ -64,9 +64,9 @@ private theorem unionBound (hd : Disjoint I I') {n : ℕ} {e : Fin (n + 1) → �
   have hpos (α : Fin n) : 0 < e α.succ := he.zero ▸ he.mono (Fin.succ_pos α)
   have hlab (α : Fin n) := hC j hj _ _ (h.pos _ (hpos α)) (h'.pos _ (hpos α))
   have haddImpl (α : Fin n) : x.add x' (e α.succ) = x (e α.succ) ⊓ x' (e α.succ) := ite_eq_right (hpos α).not_ge
-  have hw : 0 ≤ derivMemW j / 2 := by have := valueNonneg_31 j; positivity
-  have hK : e (Fin.last n) * |C| / 2 * (derivMemW j * (j + 1)) =
-      derivMemW j / 2 * ∑ α : Fin n, (e α.succ - e α.castSucc) * (|C| * (j + 1)) := by
+  have hw : 0 ≤ dyadicScale j / 2 := by have := valueNonneg_31 j; positivity
+  have hK : e (Fin.last n) * |C| / 2 * (dyadicScale j * (j + 1)) =
+      dyadicScale j / 2 * ∑ α : Fin n, (e α.succ - e α.castSucc) * (|C| * (j + 1)) := by
     rw [← sum_mul, he.rangeIdentity_28]
     ring
   simp only [hsum (localInProof hx hx'), hsum hx, hsum hx', hK, haddImpl, ← mul_add, ← sum_add_distrib]
@@ -79,15 +79,15 @@ theorem existsMatrixDep_2 [Fintype ρ] [Fintype κ] (hd : Disjoint I I') {x : κ
     (hx : ∀ i, IsStepFiltration (I ∪ I') E (x i)) (hx' : IsStepFiltration (I ∪ I') E x') (h : ∀ i, (x i).IsFiltrationOn I) (h' : x'.IsFiltrationOn I') :
     ∃ K K' : ℝ, ∀ (j : ℕ) (L : ℝ) (C : RealDepData ρ κ E) (β : κ → ℝ), #(I ∪ I') + 1 ≤ j → 0 < L → InlVleftCondition C.φ j L →
       |(C.matrixDep_2 (cMFieldProperties_5 (fun i => (x i).add x') (I ∪ I') E j) fun i => β i - ioiLogUniv ((x i).add x') (I ∪ I') j) -
-        C.matrixDep_2 (cMFieldProperties_5 x I E j) fun i => β i - ioiLogUniv (x i) I j + L * (submoduleRatFunc (I ∪ I') j - submoduleRatFunc I j)| ≤
-      L * (2 / 2 ^ j) + K * (derivMemW j * (j + 1)) + K' / L := by
+        C.matrixDep_2 (cMFieldProperties_5 x I E j) fun i => β i - ioiLogUniv (x i) I j + L * (logSampleCard (I ∪ I') j - logSampleCard I j)| ≤
+      L * (2 / 2 ^ j) + K * (dyadicScale j * (j + 1)) + K' / L := by
   classical
   obtain ⟨n, e, he⟩ := strictMonoEqUniv hx'.2.2.1
   obtain ⟨K, hK, submoduleSpanInProof_52⟩ := unionBound hd he
   obtain ⟨c, hc⟩ := equivLtCard (subset_union_left (s₁ := I)) subset_union_right hd subset_rfl
   set Y := e (Fin.last n)
   have hY : 0 ≤ Y := he.valueNonneg_3 _
-  refine ⟨K + Y * c, Y ^ 2 * Real.log (Fintype.card (MatrixAckData I')), fun j L C β hj hL hC => ?_⟩
+  refine ⟨K + Y * c, Y ^ 2 * Real.log (Fintype.card (SymbolAssignment I')), fun j L C β hj hL hC => ?_⟩
   obtain ⟨m, lo, hi, g, hlo, hm, h1, h2, hcountImpl⟩ := hc j hj
   have hj' : #(I ∪ I') ≤ j := by omega
   have hCardLeCardIdentity : #I ≤ j := (card_le_card subset_union_left).trans hj'
@@ -105,7 +105,7 @@ theorem existsMatrixDep_2 [Fintype ρ] [Fintype κ] (hd : Disjoint I I') {x : κ
   have hk : (2 : ℝ) ≤ 2 ^ j := le_self_pow₀ one_le_two (by omega)
   obtain ⟨hScIdentity_5, hLtOfLtOfLeIdentity_2⟩ := logBound_354 hk (by exact_mod_cast hm0) (by exact_mod_cast hhi) (hcard _)
     (mul_pos (hcard _) (hcard _)) h1 h2
-  rw [Real.log_mul (hcard _).ne' (hcard _).ne', ← submoduleRatFunc, ← submoduleRatFunc, ← submoduleRatFunc] at hScIdentity_5 hLtOfLtOfLeIdentity_2
+  rw [Real.log_mul (hcard _).ne' (hcard _).ne', ← logSampleCard, ← logSampleCard, ← logSampleCard] at hScIdentity_5 hLtOfLtOfLeIdentity_2
   have hLogIdentity_28 : 0 ≤ Real.log m := Real.log_natCast_nonneg m
   have logInProof_153 : Real.log m ≤ c * (j + 1) := by
     refine (Real.log_le_log (by exact_mod_cast hm0) (Nat.cast_le.2 hm)).trans ?_
@@ -113,7 +113,7 @@ theorem existsMatrixDep_2 [Fintype ρ] [Fintype κ] (hd : Disjoint I I') {x : κ
     have : j * Real.log 2 ≤ j * 1 := by gcongr; linarith [Real.log_two_lt_d9]
     gcongr
     linarith
-  have hSubgroupZModEqSubmodule : Y * derivMemW j * Real.log m ≤ Y * c * (derivMemW j * (j + 1)) :=
+  have hSubgroupZModEqSubmodule : Y * dyadicScale j * Real.log m ≤ Y * c * (dyadicScale j * (j + 1)) :=
     (mul_le_mul_of_nonneg_left logInProof_153 (by positivity)).trans_eq (by ring)
   have huniv := mul_le_mul_of_nonneg_right (hC.univLeLast he hL) hLogIdentity_28
   have hbase := mul_le_mul_of_nonneg_right (hC.lastBound he) hLogIdentity_28
@@ -128,9 +128,9 @@ theorem existsMatrixDep_2 [Fintype ρ] [Fintype κ] (hd : Disjoint I I') {x : κ
   obtain ⟨γ, hγ, hSubMemIdeal_2, vecMulVecInProof⟩ := C.matrixDepLeLast (cMFieldProperties_5 x I E j) hC he hL hx'.1 hx'.2.2 hCardLeCardIdentity_2
   simp only [sub_add_cancel, hγ, hC.topIdentityEqRootIff he hL] at hlowImpl complexInProof_26
   have e1 : 0 ≤ L * (2 / 2 ^ j) := by positivity
-  have e2 : 0 ≤ K * (derivMemW j * (j + 1)) := by positivity
-  have e3Impl : 0 ≤ Y * c * (derivMemW j * (j + 1)) := by positivity
-  have e4 : 0 ≤ Y ^ 2 * Real.log (Fintype.card (MatrixAckData I')) / L :=
+  have e2 : 0 ≤ K * (dyadicScale j * (j + 1)) := by positivity
+  have e3Impl : 0 ≤ Y * c * (dyadicScale j * (j + 1)) := by positivity
+  have e4 : 0 ≤ Y ^ 2 * Real.log (Fintype.card (SymbolAssignment I')) / L :=
     div_nonneg (mul_nonneg (sq_nonneg _) (Real.log_natCast_nonneg _)) hL.le
   rw [abs_sub_le_iff, sub_le_iff_le_add', sub_le_iff_le_add']
   refine ⟨complexInProof_26.trans (C.matrixDepBound_3 _ (by linarith) fun i => ?_),

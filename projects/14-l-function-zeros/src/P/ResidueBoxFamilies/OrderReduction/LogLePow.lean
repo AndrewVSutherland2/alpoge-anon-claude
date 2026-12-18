@@ -60,16 +60,16 @@ private theorem distBound_17 {w : ZeroFreeHalfPlane.PairMemDomUpperData} (x x' y
 private def onePointSubfield_6 {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] [Fintype Pl] [DecidableEq Pl] [Fintype rInProof_4]
     (e : InjectiveElimCondition Pl rInProof_4 σ) {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} (Q : σ → ℕ) [∀ α, NeZero (Q α)]
     {st : σ → ℕ → ℝ → ℝ≥0} (hMatrixIdentity_15 : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) (v : ℤ) : ∀ β, FamImpl w (FamElimInrDepNilData e Q β)
-  | .inl π => comap (e₂.mvPolynomialDvdAeval v) (e₂.submoduleCondition_3 v) (FamImpl.pi fun α => (hMatrixIdentity_15 (inj e π α)).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+  | .inl π => comap (e₂.boxShearEquiv v) (e₂.submoduleCondition_3 v) (FamImpl.pi fun α => (hMatrixIdentity_15 (inj e π α)).toNeZeroSubmoduleZModDigitsData.toFamImpl)
   | .inr i => (hMatrixIdentity_15 (e (Sum.inr i))).toNeZeroSubmoduleZModDigitsData.toFamImpl
 
 private theorem comapEqFam_2 {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] [Fintype Pl] [DecidableEq Pl]
     [Fintype rInProof_4] [DecidableEq rInProof_4] (e : InjectiveElimCondition Pl rInProof_4 σ) {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} (Q : σ → ℕ)
     [∀ α, NeZero (Q α)] {st : σ → ℕ → ℝ → ℝ≥0} (hMatrixIdentity_15 : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) (v : ℤ) (X : MixedSampleSpace → Box Q)
     (hX : IsUniformLocal X) :
-    (comap (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X =
+    (comap (e.boxShearEquiv v) (e.submoduleCondition_3 v) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X =
       (FamImpl.pi (onePointSubfield_6 e Q hMatrixIdentity_15 v)).Y fun o => mulMembership e Q (X o) := by
-  show (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => e.mvPolynomialDvdAeval v (X o)) = _
+  show (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => e.boxShearEquiv v (X o)) = _
   rw [famIdentity_6 e _ _ (comapGt (e.submoduleCondition_3 v) X hX)]
   show boxSum Finset.univ _ = boxSum Finset.univ _
   congr 1
@@ -102,7 +102,7 @@ theorem logLePow_34 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDat
     sc.e ≤ (sc.T ^ c)⁻¹ →
       CondSuccCondition (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi)
           (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun v =>
-            comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+            comap (e.boxShearEquiv (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
         (famBox_6 e ha (fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun π => (famZMod_32 π).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (Real.sqrt (Fintype.card Pl) * (δ₀ + o₁ sc + 30 / t) + Fintype.card σ * (ResidueFamilyEstimates.oneInProof sc 1 + 30 / t)) := by
   obtain ⟨ch, hch⟩ := ArtinLSeries.BoxShearEstimates.InjectiveElimCondition.addBound_415 (σ := EmptyCarrier)
@@ -174,7 +174,7 @@ theorem logLePow_34 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDat
     cases β with
     | inl π =>
       have h := ArtinLSeries.BoxShearEstimates.ApproxBoxTheory.coeffConditionGtCard (σ := EmptyCarrier) (Q := blockModuli e Q π) (fun α => hMatrixIdentity_15 (inj e π α))
-        (e₂.mvPolynomialDvdAeval (ν v)) (e₂.submoduleCondition_3 (ν v)) htp (R := R') (by rw [hc2Impl]; nlinarith)
+        (e₂.boxShearEquiv (ν v)) (e₂.submoduleCondition_3 (ν v)) htp (R := R') (by rw [hc2Impl]; nlinarith)
       rw [hc2Impl] at h
       exact h
     | inr i =>
@@ -266,15 +266,15 @@ theorem logLePow_34 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDat
       Finset.sum_le_sum fun i _ => pow_le_pow_left₀ dist_nonneg (hInrIdentity_5 i) 2
     simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at h1 h2
     linarith
-  obtain ⟨hAlgebraMapNeZero_2⟩ := hPl
-  have hA0Impl : 0 ≤ stInProof_2 := dist_nonneg.trans (onePoint_33 hAlgebraMapNeZero_2)
+  obtain ⟨argumentInProof_406⟩ := hPl
+  have hA0Impl : 0 ≤ stInProof_2 := dist_nonneg.trans (onePoint_33 argumentInProof_406)
   have hC0Impl : 0 ≤ C := by rw [hCdef]; positivity
   have hMatrixGtElim : dist (boxSum Finset.univ x) (boxSum Finset.univ x') ≤ Real.sqrt P * stInProof_2 + Real.sqrt I * C := by
     rw [← Real.sqrt_sq dist_nonneg, hbrImpl.1]
     exact (Real.sqrt_le_sqrt hsum).trans (sqrtBound_32 (by positivity) (by positivity) hA0Impl hC0Impl)
   have hnum := sqrtLeAdd_4 P I hP1 hEPos ht0Impl hMulBoundIdentity_24
   have hL : (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun v =>
-        comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y hInterOfIsOpenLeft =
+        comap (e.boxShearEquiv (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y hInterOfIsOpenLeft =
       (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun v => FamImpl.pi (onePointSubfield_6 e Q hMatrixIdentity_15 (ν v))).Y Z :=
     unfoldEqInProof_34 hν _ t R fun v => comapEqFam_2 e Q hMatrixIdentity_15 (ν v) hInterOfIsOpenLeft hXe
   have hSubalgebraEndMembership := famBoxEqFam e ha famZMod_40 famZMod_38 X' hX'
@@ -291,7 +291,7 @@ theorem logLePow_34 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDat
     rw [← this]
     exact h
   show dist ((aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun v =>
-        comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y hInterOfIsOpenLeft)
+        comap (e.boxShearEquiv (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y hInterOfIsOpenLeft)
       ((famBox_6 e ha famZMod_40 famZMod_38).Y X') ≤ _
   rw [hL, hSubalgebraEndMembership, hcast]
   have hsplit : Real.sqrt P * stInProof_2 = Real.sqrt P * (δ₀ + o₁ sc + 30 / t) + Real.sqrt P * (28 * sc.e + 4 / t) := by

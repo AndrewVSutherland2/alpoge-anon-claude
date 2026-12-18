@@ -119,7 +119,7 @@ theorem succConditionEqFinsupp (c : ℝ≥0) (v : OnePoint (ZMod p)) : O.Z.SuccC
     (subset_closure ⟨_, (finsuppSingle_16 h hG g 1 c).2⟩)).2.1, O.T.huMatrixEq, O.T.huMatrixEq, ← boxIdentity, ← boxIdentity]
   congr 1
   rw [boxMidIdentityEq, boxMidIdentityEq (O.Z.F _ _),
-    IdealIndRenameBindData.elimInProof topInProof ((topInProof.sEqStep _).1 (k₁ _ φ hφ hd)) ((topInProof.sEqStep _).1 (k₀ _ φ hφ hd)),
+    ConePairingsCancelAt.elimInProof topInProof ((topInProof.sEqStep _).1 (k₁ _ φ hφ hd)) ((topInProof.sEqStep _).1 (k₀ _ φ hφ hd)),
     ← O.xLeExp h hG (zModNeZero g 0)]
 
 theorem cardLePow_28 (c : ℝ≥0) (C : Finset (OnePoint (ZMod p))) (s) :

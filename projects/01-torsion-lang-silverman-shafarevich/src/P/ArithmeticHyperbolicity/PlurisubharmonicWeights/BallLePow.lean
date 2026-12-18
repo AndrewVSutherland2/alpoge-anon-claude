@@ -291,7 +291,7 @@ theorem ballLePow (hL : SpaceContDiffAtCondition) (hG : ClosedBallContDiffAtCond
     obtain ⟨K, hK⟩ := continuousInProof_99.bddAbove_range_of_hasCompactSupport hasCompactSupportInProof_7
     exact ⟨K, fun ζ => hK ⟨ζ, rfl⟩⟩
   have hK0 : 0 ≤ K := (hρ.2.1 0).trans (hK 0)
-  obtain ⟨hCircleMap_9, differentiableOnEqExp⟩ := integrableOnIdentity hL hG
+  obtain ⟨hCircleMap_9, argumentInProof_397⟩ := integrableOnIdentity hL hG
   set V₁ := (volume (ball (0 : Space n) 1)).toReal with hV₁
   have hENNRealEqVolume : ENNReal.ofReal V₁ = volume (ball (0 : Space n) 1) :=
     ENNReal.ofReal_toReal measure_ball_lt_top.ne
@@ -339,7 +339,7 @@ theorem ballLePow (hL : SpaceContDiffAtCondition) (hG : ClosedBallContDiffAtCond
     setIntegral_nonneg measurableSet_ball fun t ht =>
       mul_nonneg (mul_nonneg (by positivity) (hLogNonneg t ht))
         (hBallMembership_4 _ (hmem ζ hζ t (ball_subset_closedBall ht)) (s • ζ))
-  have rEqZero : ∀ ζ, 0 ≤ f ζ := fun ζ => by
+  have argumentInProof_438 : ∀ ζ, 0 ≤ f ζ := fun ζ => by
     rw [loopInProof]
     by_cases h : ρ ζ = 0
     · simp [h]
@@ -425,7 +425,7 @@ theorem ballLePow (hL : SpaceContDiffAtCondition) (hG : ClosedBallContDiffAtCond
           field_simp
   have hV0 : 0 ≤ V₁ := ENNReal.toReal_nonneg
   have hexc : ENNReal.ofReal (arithmeticHyperbolic ρ s v y - v y) ≤ ENNReal.ofReal (n * K * V₁ * s ^ 2 * M) := by
-    rw [heq, ofReal_integral_eq_lintegral_ofReal hint (ae_of_all _ rEqZero)]
+    rw [heq, ofReal_integral_eq_lintegral_ofReal hint (ae_of_all _ argumentInProof_438)]
     calc ∫⁻ ζ, ENNReal.ofReal (f ζ)
         ≤ ∫⁻ ζ, ENNReal.ofReal c₀ * (ENNReal.ofReal (ρ ζ) * T ζ) := by
           refine lintegral_mono fun ζ => ?_
@@ -466,7 +466,7 @@ theorem ballLePow (hL : SpaceContDiffAtCondition) (hG : ClosedBallContDiffAtCond
                   ring
               _ ≤ _ := mul_le_mul_of_nonneg_left (hinner t ht ht0Impl) zero_le
       _ = ENNReal.ofReal c₀ * (ENNReal.ofReal (Real.pi / 2) * ENNReal.ofReal (K * M * V₁)) := by
-          rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top, ← differentiableOnEqExp,
+          rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top, ← argumentInProof_397,
             ← ofReal_integral_eq_lintegral_ofReal hCircleMap_9
               ((ae_restrict_iff' measurableSet_ball).2 (ae_of_all _ hLogNonneg))]
       _ = ENNReal.ofReal (n * K * V₁ * s ^ 2 * M) := by

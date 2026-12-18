@@ -122,8 +122,8 @@ end NumberFieldInfinitePlaceCondition_18
 open NumberFieldInfinitePlaceCondition_18 in
 theorem hrFinrankExp : FactorialOrderCondition_3 := by
   intro hB F _ _ x Δ θ a b r j hr hθ hb
-  obtain ⟨⟨-, hAlgebraMapNeZero⟩, ⟨-, -, hΔ, hInfinitePlace_28⟩, ⟨-, hll⟩, -⟩ := hb
-  have hl : aevalNeIdeal j a b ≠ 0 := hAlgebraMapNeZero j
+  obtain ⟨⟨-, argumentInProof_405⟩, ⟨-, -, hΔ, hInfinitePlace_28⟩, ⟨-, hll⟩, -⟩ := hb
+  have hl : aevalNeIdeal j a b ≠ 0 := argumentInProof_405 j
   have hr' : (2 : ℝ) ≤ r := by exact_mod_cast hr
   have hμ : 2 ≤ finrankExp F := (Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F).2.1
   have hLogEqLogNonneg_77 : 0 ≤ Real.log (3 * finrankExp F) := Real.log_nonneg (by linarith)

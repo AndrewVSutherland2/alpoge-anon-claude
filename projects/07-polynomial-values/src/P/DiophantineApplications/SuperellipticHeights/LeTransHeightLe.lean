@@ -158,7 +158,7 @@ private def MatrixIsSymmHermiteHermiteData.reflectTableIndep (𝓑 : MatrixIsSym
 
 end Instances
 
-private theorem hformHchartLePow (G : ℕ → ℕ) (hG : ValuationCondition G) {g M : ℕ} (hg : 1 ≤ g) (hM : M ≤ g) :
+private theorem hformHchartLePow (G : ℕ → ℕ) (hG : IsGrowthFunction G) {g M : ℕ} (hg : 1 ≤ g) (hM : M ≤ g) :
     hformHchart M (G g) (G g) + 1 ≤ G^[2] g := by
   have h2 : G^[2] g = G (G g) := rfl
   rw [h2, hformHchart]
@@ -188,7 +188,7 @@ private theorem hformHchartLePow (G : ℕ → ℕ) (hG : ValuationCondition G) {
     _ ≤ (B + 2) ^ (B + 2) := h4
     _ ≤ G B := hG.2 B
 
-private theorem sizeLePow_24 (G : ℕ → ℕ) (hG : ValuationCondition G) {g Z : ℕ} {A : ℝ} (hA : 1 ≤ A)
+private theorem sizeLePow_24 (G : ℕ → ℕ) (hG : IsGrowthFunction G) {g Z : ℕ} {A : ℝ} (hA : 1 ≤ A)
     (hZImpl : Z + 1 ≤ G^[2] g) :
     (((Z + 2) ^ (Z + 2) : ℕ) : ℝ) * (1 + Z * A) ≤ (G^[3] g : ℝ) * A := by
   have h3 : G^[3] g = G (G^[2] g) := Function.iterate_succ_apply' G 2 g

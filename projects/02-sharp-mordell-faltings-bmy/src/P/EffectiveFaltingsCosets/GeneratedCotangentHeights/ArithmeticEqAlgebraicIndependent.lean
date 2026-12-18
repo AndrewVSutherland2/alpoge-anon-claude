@@ -68,13 +68,13 @@ theorem mvPowerSeriesEqZero {ι F : Type} [Fintype ι] [Field F] (T : Finset ι)
       simp only [hEBound, heN, hMvPowerSeries_7, hMatrixIdentity_198, zero_mul, Finset.sum_const_zero, zero_add]
       simpa [Matrix.mulVec, dotProduct, hentry, mul_comm] using h
     exact hu0 (funext fun k => by rw [← hMatrixIdentity_198, hinj v hvT hsum]; rfl)
-  obtain ⟨φ, hConstantCoeffEqZero, hφ⟩ := mvPowerSeriesEqZero_4 f z hz hdetImpl
+  obtain ⟨φ, argumentInProof_407, hφ⟩ := mvPowerSeriesEqZero_4 f z hz hdetImpl
   set a := Sum.elim
     (fun s => algebraMap F (MvPowerSeries (Fin T.card) F) (z (.inl s)) + MvPowerSeries.X s) φ
   have hconst : ∀ s, MvPowerSeries.constantCoeff (a s) = z s := by
     rintro (s | k)
     · simp [a, MvPowerSeries.algebraMap_apply]
-    · simp [a, hConstantCoeffEqZero]
+    · simp [a, argumentInProof_407]
   let toFunInvFun_9 := MvPowerSeries.renameEquiv F eT
   refine ⟨fun l => toFunInvFun_9 (a (e.symm l)), fun l => ?_, fun t => ?_, fun i hi => ?_⟩
   · simp [toFunInvFun_9, MvPowerSeries.constantCoeff_rename, hconst, z]

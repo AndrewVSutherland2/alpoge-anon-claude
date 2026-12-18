@@ -168,7 +168,7 @@ theorem expEqOne_4 {B : Type} [CommRing B] (j : ℂ →+* B) {Z : MatrixMvPolyno
   simp only [add_mul, mul_add, one_mul, mul_one, neg_mul, smul_mul_assoc, mul_smul_comm, h4]
   simp only [← pow_succ, ← pow_succ', ← sq]
   linear_combination (norm := module) t
-theorem frameEqSubring (h : g.subringInProof_3 x y E) (finsuppStrictBound : w 0 = y) (m : ∀ᶠ z in 𝓝 0, w z ∈ D.X) (analyticAtGtPolynomial : AnalyticAt ℂ (fun z => D.co D.y₀ (w z)) 0) :
+theorem frameEqSubring (h : g.subringInProof_3 x y E) (argumentInProof_399 : w 0 = y) (m : ∀ᶠ z in 𝓝 0, w z ∈ D.X) (analyticAtGtPolynomial : AnalyticAt ℂ (fun z => D.co D.y₀ (w z)) 0) :
     ∃ (ξ : ℂ → g.R →+* ℂ) (F : ℂ → frameInProof s D), ξ 0 = x ∧ F 0 = E ∧ ∀ᶠ z in 𝓝 (0 : ℂ), g.subringInProof_3 (ξ z) (w z) (F z) ∧
       (∀ h, DifferentiableAt ℂ (ξ · h) z) ∧ ∀ c k, HasDerivAt (F · c k)
         ((ad s.s.L ℂ (∑ j, deriv (ξ · (g.t j)) z • fun c' => ξ z (g.A j c')) * F z) c k) z := by
@@ -182,7 +182,7 @@ theorem frameEqSubring (h : g.subringInProof_3 x y E) (finsuppStrictBound : w 0 
   obtain ⟨ξ, F, a0, a1, a⟩ := g.prodLeNorm x y E (fun t => w (ε * t)) h ⟨fun i t m => ((differentiableAt_pi.1
     (b _ ((l t).2 m)).2.differentiableAt i).comp t (differentiableAt_id.const_mul _)).differentiableWithinAt,
     fun t m => (b _ ((l t).2 m)).1, (ε : ℂ)⁻¹ * z, (l _).1 (by rwa [mul_inv_cancel_left₀ e1]), by
-      simpa only [mul_inv_cancel_left₀ e1, mul_zero, finsuppStrictBound] using n⟩ (by rw [mul_zero, finsuppStrictBound])
+      simpa only [mul_inv_cancel_left₀ e1, mul_zero, argumentInProof_399] using n⟩ (by rw [mul_zero, argumentInProof_399])
   refine ⟨fun z => ξ ((ε : ℂ)⁻¹ * z), fun z => F ((ε : ℂ)⁻¹ * z), by simpa using a0, by simpa using a1,
     (((continuous_const_mul (ε : ℂ)⁻¹).tendsto' 0 0 (mul_zero _)).eventually a).mono fun z ⟨u, v, d⟩ =>
     ⟨by rwa [mul_inv_cancel_left₀ e1] at u, fun r => (v r).comp z (differentiableAt_id.const_mul _), fun c k => ?_⟩⟩

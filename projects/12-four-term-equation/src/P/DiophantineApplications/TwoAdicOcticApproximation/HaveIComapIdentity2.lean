@@ -56,7 +56,7 @@ theorem haveIComapIdentity : ForAllDataFlatCondition := by
   have k1Impl : ‖k‖ ≤ 1 := by
     have b : isUnitIffEval K (a 1) (algebraMap K F k * (a 0 * a 1)) ≤ 1 := by
       have e : algebraMap K F k * (a 0 * a 1) =
-          natDegreeEqEval D a la 0 1 - (natDegreeEqEval D a la 0 1 - algebraMap K F k * a 0 * a 1) := by ring
+          scaledWronskian D a la 0 1 - (scaledWronskian D a la 0 1 - algebraMap K F k * a 0 * a 1) := by ring
       rw [e]
       exact constantCoeffEqAdd (hR.1.le 0 1).2.derivativeInProof_2 ((h12.maxBound_2 h2).trans (max_le (hvm.trans hvImpl).le zero_le_one))
     rw [placeEq] at b
@@ -65,7 +65,7 @@ theorem haveIComapIdentity : ForAllDataFlatCondition := by
     exact b
   have hNormEqBy_33 : ‖k'‖ ≤ 1 := by
     have b : isUnitIffEval K (a 1) (algebraMap K F k' * a 2) ≤ 1 := by
-      have e : algebraMap K F k' * a 2 = natDegreeEqEval D a la 2 3 - (natDegreeEqEval D a la 2 3 - algebraMap K F k' * a 2) := by ring
+      have e : algebraMap K F k' * a 2 = scaledWronskian D a la 2 3 - (scaledWronskian D a la 2 3 - algebraMap K F k' * a 2) := by ring
       rw [e]
       exact constantCoeffEqAdd (hR.1.le 2 3).2.derivativeInProof_2 ((ltTransPolynomialIdentityLt.maxBound_2 h2).trans (max_le (hvm.trans hvImpl).le zero_le_one))
     rw [placeEq] at b
@@ -74,11 +74,11 @@ theorem haveIComapIdentity : ForAllDataFlatCondition := by
     exact b
   have hNonnegativeEqBy_8 : subringNorm (sumIffAeval K (a 1) * C.x' - C.x * C.t' - toSubringInProof k k1Impl * C.x * sumIffAeval K (a 1)) ≤ m := by
     have e : ((sumIffAeval K (a 1) * C.x' - C.x * C.t' - toSubringInProof k k1Impl * C.x * sumIffAeval K (a 1) : subringInProof_32 K (a 1)) : F) =
-        natDegreeEqEval D a la 0 1 - algebraMap K F k * a 0 * a 1 := by
+        scaledWronskian D a la 0 1 - algebraMap K F k * a 0 * a 1 := by
       rw [← hValuationIdentity_11, ← hx]; push_cast [toSubringEqAlgebraMap, tIdentity_18]; all_goals ring
     exact (congrArg (isUnitIffEval K (a 1)) e).trans_le ((h12.maxBound_2 h2).trans (max_le le_rfl hm.le))
   have hNonnegativeEqBy_16 : subringNorm (C.z' - toSubringInProof k' hNormEqBy_33 * C.z) ≤ m := by
-    have e : ((C.z' - toSubringInProof k' hNormEqBy_33 * C.z : subringInProof_32 K (a 1)) : F) = natDegreeEqEval D a la 2 3 - algebraMap K F k' * a 2 := by
+    have e : ((C.z' - toSubringInProof k' hNormEqBy_33 * C.z : subringInProof_32 K (a 1)) : F) = scaledWronskian D a la 2 3 - algebraMap K F k' * a 2 := by
       rw [← hz', ← hz]; push_cast [toSubringEqAlgebraMap]; all_goals ring
     exact (congrArg (isUnitIffEval K (a 1)) e).trans_le ((ltTransPolynomialIdentityLt.maxBound_2 h2).trans (max_le le_rfl hm.le))
   obtain ⟨γ, hCommuteEqUnits, hγ⟩ := C.nonnegativeBound_7 (toSubringInProof_4 v hv1) (toSubringInProof_4 j hj1) (toSubringInProof_4 k k1Impl) (toSubringInProof_4 k' hNormEqBy_33)
@@ -87,7 +87,7 @@ theorem haveIComapIdentity : ForAllDataFlatCondition := by
   refine ⟨hValuePos_30 + k - k', sqrtBoundLeRfl ?_⟩
   rw [nonnegativeEqNorm] at hγ
   have e : ((C.p - (γ + toSubringInProof k k1Impl - toSubringInProof k' hNormEqBy_33) * C.x * C.z : subringInProof_32 K (a 1)) : F) =
-      natDegreeEqEval D a la 0 2 - algebraMap K F (hValuePos_30 + k - k') * a 0 * a 2 := by
+      scaledWronskian D a la 0 2 - algebraMap K F (hValuePos_30 + k - k') * a 0 * a 2 := by
     rw [← hp, ← hx, ← hz]; push_cast [toSubringEqAlgebraMap, hValueNonneg_24, map_add, map_sub]; all_goals ring
   rw [← e]
   exact hγ

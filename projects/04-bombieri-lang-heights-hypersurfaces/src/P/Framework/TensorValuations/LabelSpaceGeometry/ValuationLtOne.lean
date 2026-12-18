@@ -27,17 +27,17 @@ private theorem addLeMul_51 (j : Fin g) : 2 * (j : ℝ) + 1 ≤ 2 * g := by
   have : (j : ℝ) + 1 ≤ g := by exact_mod_cast j.2
   linarith
 
-theorem addBoundLe (s : LamDenseIsDenseLamData g) (i : Fin 2) : |withLpToLp_3 s i| ≤ 2 :=
+theorem addBoundLe (s : GridCell g) (i : Fin 2) : |withLpToLp_3 s i| ≤ 2 :=
   addBound_737 (by positivity) (addLeMul_51 (s i))
 
-theorem isLeAddBoundLe (e : MeasureProdCondition g) (i : Fin 2) : |withLpToLp_2 e i| ≤ 2 := by
+theorem isLeAddBoundLe (e : GridEdge g) (i : Fin 2) : |withLpToLp_2 e i| ≤ 2 := by
   have h : (e.2.1 : ℝ) ≤ g := by exact_mod_cast e.2.1.is_le
   simp only [withLpToLp_2]
   split_ifs
   · exact addBound_737 (by positivity) (by linarith)
   · exact addBound_737 (by positivity) (addLeMul_51 e.2.2)
 
-theorem fwdAbsSubComm (s : LamDenseIsDenseLamData g) (l : weierstrassCurveSubmodule) :
+theorem fwdAbsSubComm (s : GridCell g) (l : CellLeg) :
     |withLpToLp_3 s 0 - withLpToLp_2 (succCastSucc s l) 0| + |withLpToLp_3 s 1 - withLpToLp_2 (succCastSucc s l) 1| = 1 / g := by
   have hg : (0 : ℝ) ≤ 1 / g := by positivity
   have fwd : ∀ x : ℝ, |(2 * x + 1) / g - 2 * (x + 1) / g| = 1 / g := fun x => by

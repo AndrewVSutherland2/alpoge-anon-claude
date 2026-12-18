@@ -66,7 +66,7 @@ private theorem iffPolynomialMapEqZeroIff {E : Type} [Field E] [CharZero E] (H :
   rw [mvPolynomialFractionRing, Polynomial.map_eq_zero_iff (RingHom.injective_int _),
     map_eq_zero_iff _ (uniqueAlgEquiv ℤ Unit).injective]
 
-private theorem finsuppLeCard {G : ℕ → ℕ} (hG : ValuationCondition G) (N : ℕ) :
+private theorem finsuppLeCard {G : ℕ → ℕ} (hG : IsGrowthFunction G) (N : ℕ) :
     (2 ^ (N + 1) + 1) ^ (N + 1) * N ≤ G^[2] N := by
   have h1 : (2 ^ (N + 1) + 1) ^ (N + 1) * N ≤ 2 ^ ((N + 2) ^ 2) := by
     calc (2 ^ (N + 1) + 1) ^ (N + 1) * N ≤ (2 ^ (N + 2)) ^ (N + 1) * 2 ^ (N + 2) := by
@@ -82,7 +82,7 @@ private theorem finsuppLeCard {G : ℕ → ℕ} (hG : ValuationCondition G) (N :
     (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 N)
   exact h1.trans (hG.powLeExp h2)
 
-theorem cardIffExceptional {G : ℕ → ℕ} (hG : ValuationCondition G) (N : ℕ) (E : Type) [Field E]
+theorem cardIffExceptional {G : ℕ → ℕ} (hG : IsGrowthFunction G) (N : ℕ) (E : Type) [Field E]
     [CharZero E] :
     ∃ V : Finset E, V.card ≤ G^[2] N ∧ ∀ t, t ∈ V ↔ Exceptional N fun _ : Unit => t := by
   classical

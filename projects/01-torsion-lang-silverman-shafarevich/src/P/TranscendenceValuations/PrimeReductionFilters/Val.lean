@@ -11,11 +11,11 @@ open scoped Pointwise
 
 theorem val {Ω R κ : Type} [Field Ω] [Field R] [Algebra Ω R] [Fintype κ] {q : ℕ} {C C₁ : R →+ R} (lin : ∀ a b, C (a ^ (q + 1) * b) = a * C b) {u : κ → R} {φ : Ω → R}
     (normLeBoundedContinuousFunction : ∀ (c : Ω) (α : κ → Fin (q + 1)), C (c • ∏ i, u i ^ (α i).1) = if ∀ i, (α i).1 + 1 = q + 1 then φ c else 0) (memMul : ∀ a b, C₁ (a ^ (q + 1) * b) = a * C₁ b) {ω : R}
-    (eCImpl : ∀ g, C₁ (g * ω) = C g * ω) (finsuppStrictBound : ω ≠ 0) {P : MvPolynomial κ Ω} (l : P.totalDegree < q + 1) {β : κ →₀ ℕ} (m : β ∈ P.support) (f : R) (c : Ω) :
+    (eCImpl : ∀ g, C₁ (g * ω) = C g * ω) (argumentInProof_399 : ω ≠ 0) {P : MvPolynomial κ Ω} (l : P.totalDegree < q + 1) {β : κ →₀ ℕ} (m : β ∈ P.support) (f : R) (c : Ω) :
     C₁ (c • (P.coeff β)⁻¹ • ((f / ω) ^ (q + 1) * (MvPolynomial.aeval u P * (∏ b, u b ^ (q - β b)) * ω))) = φ c * f := by
   rw [smul_smul, ← mul_smul_comm, memMul, ← smul_mul_assoc, eCImpl, mvPolynomialEqSupport_5, map_sum, Finset.sum_eq_single_of_mem β m fun γ m' ne => ?_]
   · rw [Finset.prod_congr rfl fun b _ => congrArg (u b ^ ·) (Nat.add_sub_cancel' (detLeCard l m b)), top normLeBoundedContinuousFunction, inv_mul_cancel_right₀ (MvPolynomial.mem_support_iff.1 m),
-      mul_left_comm, div_mul_cancel₀ _ finsuppStrictBound]
+      mul_left_comm, div_mul_cancel₀ _ argumentInProof_399]
   · obtain ⟨b, hb⟩ := DFunLike.ne_iff.1 ne
     exact existsMvPolynomialAeval lin normLeBoundedContinuousFunction _ (fun b => γ b + (q - β b)) b (valueNeZero_171 (detLeCard l m' b) (detLeCard l m b) hb)
 
@@ -45,8 +45,8 @@ theorem uniformBounds_80 : UniformBounds.InrAevalIdentityCondition := by
   obtain ⟨P, γ, A, B, mγ, lt, hB, hA, endInProof_4⟩ := H i
   have vAddRingChar : UniformBoundedness.ReductionModP.arithmeticEqMvPolynomial D (Sum.elim (algebraMap Ω R ∘ t) (h i)) = (Matrix.of fun a c => D (.inr a) (h i c)).det :=
     detEqInr (Matrix.of fun a b => D a (Sum.elim (algebraMap Ω R ∘ t) (h i) b)) fun a b => fr.dual a (.inl b)
-  have finsuppStrictBound := (div_ne_zero_iff.1 ((pow_ne_zero_iff m0.ne').1 (right_ne_zero_of_mul (zMod_11.symm.trans_ne s0)))).1
-  obtain ⟨C', hC', eCImpl⟩ := differentiableAtEqToP _ hC (vAddRingChar.trans_ne finsuppStrictBound)
+  have argumentInProof_399 := (div_ne_zero_iff.1 ((pow_ne_zero_iff m0.ne').1 (right_ne_zero_of_mul (zMod_11.symm.trans_ne s0)))).1
+  obtain ⟨C', hC', eCImpl⟩ := differentiableAtEqToP _ hC (vAddRingChar.trans_ne argumentInProof_399)
   rw [vAddRingChar] at eCImpl
   have matrixSumApply : X i ^ l * ∏ j, e i j ∈ aevalIdentity_2 Ω x ^ l := by
     simpa [Finset.prod_mul_distrib] using pm Finset.univ (fun j => X i * e i j) (fun _ => 1) fun j => inlInProof (toSubmoduleInProof_2 j)
@@ -54,5 +54,5 @@ theorem uniformBounds_80 : UniformBounds.InrAevalIdentityCondition := by
     rw [← Finset.prod_mul_distrib, ← Finset.prod_pow]
     exact Finset.prod_congr rfl fun b _ => by rw [← pow_add, Nat.sub_add_cancel (detLeCard lt mγ b)]
   exact ⟨_, smul_mem _ (P.coeff γ)⁻¹ (powMemSpan lamGt_3 d0 m0 ha eq hJImpl hl hB hA (subset_span ⟨z, rfl⟩) (inlInProof gMemIdeal) matrixSumApply (inlInProof (finsuppAntidiagIffDegree z)) mv s0 zMod_11 logInProof_5 endInProof_4), fun c =>
-    (val hC'.lin (UniformBoundedness.ReductionModP.normLeBoundedContinuousFunction h₀ hC') hC.lin eCImpl finsuppStrictBound lt mγ _ c).trans (congrArg (· * _) (top (UniformBoundedness.ReductionModP.normLeBoundedContinuousFunction h₀ hC) c).symm)⟩
+    (val hC'.lin (UniformBoundedness.ReductionModP.normLeBoundedContinuousFunction h₀ hC') hC.lin eCImpl argumentInProof_399 lt mγ _ c).trans (congrArg (· * _) (top (UniformBoundedness.ReductionModP.normLeBoundedContinuousFunction h₀ hC) c).symm)⟩
 end UniformBounds.EssFiniteTypeIffFgTopIffTheory

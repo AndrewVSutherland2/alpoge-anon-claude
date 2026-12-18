@@ -94,17 +94,17 @@ theorem vojtaBoundLeAck (g : ℕ) : vojtaBound constantZero blockSize g ≤ ack 
 
 theorem vojtaBoundBlockSize_2 (base : ValuationConditionBaseBoundCondition) (next : LiftCardConditionCondition) (size : CardConditionCondition_4) (gate : CardConditionCondition_3) (step : ModelConditionCondition_6)
     (algebraicIndependentGtIdeal : ModelConditionCondition_8) (argumentInProof_161 : ModelConditionCondition_4) {B blockSizeImpl : ℕ → ℕ} (maxInProof_9 : CardCondition_5 B) (pass : BlockSizeCardCondition blockSizeImpl) :
-    ChainLiftValidData (vojtaBound B blockSizeImpl) ArithmeticAllDegreesFormCondition_8 := by
+    HoldsAbove (vojtaBound B blockSizeImpl) ArithmeticAllDegreesFormCondition_8 := by
   obtain ⟨h₀, hc⟩ := base B blockSizeImpl maxInProof_9 pass
   unfold vojtaBound
   generalize baseBound B blockSizeImpl = G at h₀ hc
-  have mid : ∀ i j, ClosedConditionDimCondition j (jump^[i] G) (jump^[j + i] G) := fun i j =>
+  have mid : ∀ i j, JumpLift j (jump^[i] G) (jump^[j + i] G) := fun i j =>
     ⟨h₀.valuationConditionEffectiveForm i, fun b => by rw [Function.iterate_add_apply]⟩
   have hs : MvPolynomialCardCondition_22 (jump^[4] G) :=
     step _ _ (mid 3 1) (fun _ h => size _ _ ⟨h₀, h⟩) fun _ h => gate _ _ ⟨h₀, h⟩ hc
-  have hn : NumberFieldCardCondition_2 (jump^[4] G) := next _ _ (ClosedConditionDimCondition.lift (i := 0) ⟨h₀, h₀.jumpLeRoot 1 3⟩)
+  have hn : NumberFieldCardCondition_2 (jump^[4] G) := next _ _ (JumpLift.lift (i := 0) ⟨h₀, h₀.jump_iterate_le_add 1 3⟩)
   exact fun _ hG => argumentInProof_161 _ _ ⟨h₀.valuationConditionEffectiveForm 6, fun b => ((mid 6 1).2 b).trans (hG b)⟩
-    (fun _ h => size _ _ ⟨h₀, fun b => (h₀.jumpLeRoot 3 3 b).trans (h b)⟩)
+    (fun _ h => size _ _ ⟨h₀, fun b => (h₀.jump_iterate_le_add 3 3 b).trans (h b)⟩)
     fun _ h => algebraicIndependentGtIdeal _ _ ⟨h₀.valuationConditionEffectiveForm 4, fun b => ((mid 4 2).2 b).trans (h b)⟩ hn hs
 
 end Arithmetic.V.EffectiveForm

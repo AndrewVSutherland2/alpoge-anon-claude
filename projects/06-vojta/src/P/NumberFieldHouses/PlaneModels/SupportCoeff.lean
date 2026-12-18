@@ -94,7 +94,7 @@ theorem logLePow_100 (δ d : ℕ) (hδ : 1 ≤ δ) (hd : 1 ≤ d) (H : ℝ) (hH 
   have hP : 1 ≤ D * u ^ 6 * (H + 1) := by
     have : 1 ≤ u ^ 6 := one_le_pow₀ hu1
     nlinarith
-  have differentiableOnEqExp : Real.log (4 * (2 * (δ : ℝ) ^ 3) + 4) ≤ 9 * (D * u ^ 6 * (H + 1)) := by
+  have argumentInProof_397 : Real.log (4 * (2 * (δ : ℝ) ^ 3) + 4) ≤ 9 * (D * u ^ 6 * (H + 1)) := by
     have h := Real.log_le_sub_one_of_pos (x := 4 * (2 * (δ : ℝ) ^ 3) + 4) (by positivity)
     have : u ^ 3 ≤ D * u ^ 6 * (H + 1) := by nlinarith
     nlinarith

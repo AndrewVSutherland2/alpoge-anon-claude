@@ -26,7 +26,7 @@ theorem cardNonneg_7 (h0 : submoduleField) {κ : Type} [Fintype κ] {k : ThetaGa
     ring
 
 theorem finrankLeArithmeticAction_2 (h0 : submoduleField) (h1 : PolynomialMonicCondition) {M : ℕ} {𝒯} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) : ∃ a : ℕ, ∀ (T : Pt (g + r)) (k : ThetaGaloisOrbits.snocLast) [NumberField k]
-    y (γ : submoduleAddSubmonoid (g + r)) (X : ℕ), MvPolynomialAevalCondition M T k y → baseVarInProof γ → arithmeticActionImpl γ.1 T ∈ detEqUniv g r → Module.finrank ℚ k + ht y ≤ X →
+    y (γ : submoduleAddSubmonoid (g + r)) (X : ℕ), MvPolynomialAevalCondition M T k y → baseVarInProof γ → arithmeticActionImpl γ.1 T ∈ upperLeftSiegelDomain g r → Module.finrank ℚ k + ht y ≤ X →
       0 ≤ ht y ∧ ∃ k', FiniteDimensionalMvPolynomial M (arithmeticActionImpl γ.1 T) k' (a * X : ℕ) := by
   obtain ⟨e, e0, finsuppAntidiagIffDegree⟩ := submoduleInProof_8.mono
   refine ⟨e + 2 * Fintype.card (elimAddCases g r M × elimAddCases g r M), fun T k _ y γ X ⟨hT, aevalIdentity_14, hy⟩ hγ hT' hX => ?_⟩
@@ -85,7 +85,7 @@ theorem submoduleSpanMono_3 {U : Submodule ℚ (matrixSymplecticGroup g ℚ)} {X
   fun _ hx => Submodule.span_mono (fun _ h => And.intro h.1 (h.2.imp fun _ h =>
     And.intro (fun i j => by exact_mod_cast (h.2 i j).trans le) h.1.symm)) (h hx)
 
-theorem symplecticGroupSymplecticDet_2 (x : Ext) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {N : ℕ}
+theorem symplecticGroupSymplecticDet_2 (x : Ext) {γ : submoduleAddSubmonoid (g + r)} (hγ : baseVarInProof γ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {N : ℕ}
     (h : SubmoduleSpanCondition (closedBallMembership ⊥ (arithmeticActionImpl γ.1 T)).toSubmodule N) : TotalDegreeCondition (closedBallMembership ⊥ T) N := by
   obtain ⟨f, -, -, ⟨-, prodEqMul, -, -, sizeInProof, modelInProof_3, -⟩, -⟩ := x
   have natDegreeEqEval := ((prodEqMul g r).2.2.1 γ hγ).1

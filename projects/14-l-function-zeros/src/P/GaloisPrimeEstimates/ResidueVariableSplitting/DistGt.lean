@@ -29,12 +29,12 @@ theorem propextGt {Γ : Type} [Fintype Γ] {E : MixedSampleSpace → Γ} (hE : I
     rw [hsetImpl, hpr, Fintype.card_fun, Fintype.card_unit, pow_one]
 
 theorem PairMemDomUpperData.coneLeMatrix (P : Nat.Primes) [Fact (P : ℕ).Prime] (hP : 7 ≤ (P : ℕ)) {n : ℕ}
-    {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) (B : FamElimInrDepNilData) :
-    -ZeroFreeHalfPlane.Cone.eNNRealLeMetric P n a ≤ conePairing (w.localDigitFiltration P n a E) (B.existsCharZeroIsAlgClosed (w.A.res P)) := by
+    {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) (B : RenamedBlock) :
+    -ZeroFreeHalfPlane.Cone.eNNRealLeMetric P n a ≤ conePairing (w.localDigitFiltration P n a E) (B.smulNegCoordinateFiltration (w.A.res P)) := by
   unfold PairMemDomUpperData.localDigitFiltration
   rw [dif_pos hP]
-  have hneg : B.existsCharZeroIsAlgClosed (w.A.res P) = (w.core P).evalEqZero_2 (B.existsCharZeroIsAlgClosed (w.core P).W') := by
-    unfold FamElimInrDepNilData.existsCharZeroIsAlgClosed
+  have hneg : B.smulNegCoordinateFiltration (w.A.res P) = (w.core P).evalEqZero_2 (B.smulNegCoordinateFiltration (w.core P).W') := by
+    unfold RenamedBlock.smulNegCoordinateFiltration
     rw [(w.core P).submoduleLocEq, submoduleIdentity_10 (w.core P)]
   rw [hneg, ((w.core P).isometryDistEqEq_2 _ _).1]
   have h := ZeroFreeHalfPlane.Cone.sumLeMatrix (w.sys P hP) (σ := Unit) (A := fun _ => a) (F := fun ω _ => E ω)
@@ -42,19 +42,19 @@ theorem PairMemDomUpperData.coneLeMatrix (P : Nat.Primes) [Fact (P : ℕ).Prime]
   simpa [ZeroFreeHalfPlane.Cone.lNeCard, boxSum] using h
 
 theorem PairMemDomUpperData.AtTopMeasureCondition.distGt_3 {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0} (J : w.AtTopMeasureCondition sc q a)
-    {X : MixedSampleSpace → ZMod q} (hX : IsUniformLocal X) (B : FamElimInrDepNilData) :
-    sc.ω.EvalGtNcardCondition sc.e fun P => dist (w.A.reduceFiltration P (J.Y X)) (w.A.reduceFiltration P (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)) ≤
-      sc.e + √((radius (J.Y X) + sc.e) ^ 2 + radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a) := by
+    {X : MixedSampleSpace → ZMod q} (hX : IsUniformLocal X) (B : RenamedBlock) :
+    sc.ω.EvalGtNcardCondition sc.e fun P => dist (w.A.reduceFiltration P (J.Y X)) (w.A.reduceFiltration P (B.smulNegCoordinateFiltration w.A.toGaussianGeometry)) ≤
+      sc.e + √((radius (J.Y X) + sc.e) ^ 2 + radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a) := by
   have hN : sc.ω.EvalGtNcardCondition sc.e _ := J.names X hX
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono _ hN le_rfl ?_
   intro P hP hQ
   haveI : Fact (P : ℕ).Prime := ⟨P.2⟩
   obtain ⟨E, hE⟩ := J.existsSubmoduleZMod_4 w hX hP
   have h1 := hQ E hE
-  have hred : w.A.reduceFiltration P (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) = B.existsCharZeroIsAlgClosed (w.A.res P) := by
-    unfold FamElimInrDepNilData.existsCharZeroIsAlgClosed
+  have hred : w.A.reduceFiltration P (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) = B.smulNegCoordinateFiltration (w.A.res P) := by
+    unfold RenamedBlock.smulNegCoordinateFiltration
     rw [resIdentity_7, resIdentity_14]
-  have hnB : radius (B.existsCharZeroIsAlgClosed (w.A.res P)) = radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
+  have hnB : radius (B.smulNegCoordinateFiltration (w.A.res P)) = radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
     rw [← hred]; exact ArithmeticGaussianGeometry.resIdentity_3 P _
   rw [hred]
   have h7 : 7 ≤ (P : ℕ) := sc.ω.naturalInProof P hP
@@ -69,16 +69,16 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distGt_3 {q : ℕ} [NeZero q] 
     have hr0 : radius (w.A.reduceFiltration P (J.Y X)) = dist (w.A.reduceFiltration P (J.Y X)) 0 := rfl
     have hr : radius (w.A.reduceFiltration P (J.Y X)) = radius (J.Y X) := ArithmeticGaussianGeometry.resIdentity_3 P _
     linarith
-  have hdc : dist (w.localDigitFiltration P sc.n a E) (B.existsCharZeroIsAlgClosed (w.A.res P)) ≤
-      √((radius (J.Y X) + sc.e) ^ 2 + radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a) := by
+  have hdc : dist (w.localDigitFiltration P sc.n a E) (B.smulNegCoordinateFiltration (w.A.res P)) ≤
+      √((radius (J.Y X) + sc.e) ^ 2 + radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a) := by
     apply Real.le_sqrt_of_sq_le
     rw [integrableOnEqIoi, hnB]
     have h0 := valueNonneg (w.localDigitFiltration P sc.n a E)
     nlinarith
-  calc dist (w.A.reduceFiltration P (J.Y X)) (B.existsCharZeroIsAlgClosed (w.A.res P))
-      ≤ dist (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P sc.n a E) + dist (w.localDigitFiltration P sc.n a E) (B.existsCharZeroIsAlgClosed (w.A.res P)) :=
+  calc dist (w.A.reduceFiltration P (J.Y X)) (B.smulNegCoordinateFiltration (w.A.res P))
+      ≤ dist (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P sc.n a E) + dist (w.localDigitFiltration P sc.n a E) (B.smulNegCoordinateFiltration (w.A.res P)) :=
         dist_triangle _ _ _
-    _ ≤ sc.e + √((radius (J.Y X) + sc.e) ^ 2 + radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a) :=
+    _ ≤ sc.e + √((radius (J.Y X) + sc.e) ^ 2 + radius (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a) :=
         add_le_add h1 hdc
 
 end ZeroFreeHalfPlane

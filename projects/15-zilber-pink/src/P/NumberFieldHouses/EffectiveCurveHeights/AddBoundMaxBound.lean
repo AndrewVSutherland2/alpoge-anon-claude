@@ -61,13 +61,13 @@ theorem addBoundMaxBound (c1 c3Impl ofNatCond_2 : ℕ → ℕ → ℕ → ℕ) :
   have e5 := below _ k5
   have e6 := below _ k6
   push_cast at e1 e2 e3Impl e4 e5 e6
-  have charZeroSubEqZero : 10 * a ≤ 10 * max a d := by have := le_max_left a d; omega
+  have argumentInProof_395 : 10 * a ≤ 10 * max a d := by have := le_max_left a d; omega
   have hmdImpl : 10 * d ≤ 10 * max a d := by have := le_max_right a d; omega
   have hkInProof : 0 < primeWittVector a N d := by unfold primeWittVector primeWittVector_2; positivity
   have r1 : (2 : ℝ) * ((10 * max a d : ℕ) : ℝ) ≤ (d : ℝ) * (primeWittVector a N d : ℝ) := by exact_mod_cast s1
   have r2 : (1 : ℝ) + 4 * d * (a * N ^ 2 + 1) ≤ ((10 * max a d : ℕ) : ℝ) * (primeWittVector a N d : ℝ) := by
     exact_mod_cast s2
-  have hMaxIdentity_34 : (10 : ℝ) * a ≤ ((10 * max a d : ℕ) : ℝ) := by exact_mod_cast charZeroSubEqZero
+  have hMaxIdentity_34 : (10 : ℝ) * a ≤ ((10 * max a d : ℕ) : ℝ) := by exact_mod_cast argumentInProof_395
   have hMaxIdentity_27 : (10 : ℝ) * d ≤ ((10 * max a d : ℕ) : ℝ) := by exact_mod_cast hmdImpl
   have aevalMemSubmodule : (1 : ℝ) ≤ a := by exact_mod_cast ha
   have fractionRingAlgebraMap : (1 : ℝ) ≤ d := by exact_mod_cast hd

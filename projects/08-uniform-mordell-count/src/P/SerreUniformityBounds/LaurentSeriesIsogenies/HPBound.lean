@@ -275,8 +275,8 @@ theorem hPBound_3 : CorollariesCondition_281 := by
         powNeOne_5, jInvEqHahnSeries_6 K⟩
     · exact ⟨-1728, θ, 3, three_ne_zero, by norm_num, by simpa using hHPBound,
         powNeOne_4 θ hθ, jInvEqHahnSeries_5 K⟩
-  obtain ⟨φ, hConstantCoeffEqZero, hS, argumentInProof_210⟩ := constantCoeffEqHasSubst J (j₀ : K) c ζ e he hc hArithmeticIdentity_4 hζ hJ0Impl
-  refine ⟨φ, hConstantCoeffEqZero, fun μ => ⟨(PowerSeries.mk fun n => coeff (n + μ) φ).subst
+  obtain ⟨φ, argumentInProof_407, hS, argumentInProof_210⟩ := constantCoeffEqHasSubst J (j₀ : K) c ζ e he hc hArithmeticIdentity_4 hζ hJ0Impl
+  refine ⟨φ, argumentInProof_407, fun μ => ⟨(PowerSeries.mk fun n => coeff (n + μ) φ).subst
     (c • (X ^ e * (1 - X ^ e)⁻¹) : K⟦X⟧), ?_⟩⟩
   have key := polynomialEqPowerSeries φ _ hS μ
   rw [argumentInProof_210] at key

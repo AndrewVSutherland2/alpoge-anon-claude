@@ -19,8 +19,8 @@ theorem distLeStep {k : ℕ} (D : Data A.M k) (hk : 2 ≤ k) {R₀ : ℕ} (hR : 
       4 * R₀ + 2 * (∫ a, relGrpOver_3 P (D.saturatedFiltration.step a) s (2 * ((R₀ + 1 : ℕ) : ℝ))) / k := by
   have hm : totalRank (A.M.Sub Unit) = 1 := ResidueGeometry.subEqOne A
   have hkInProof : (0 : ℝ) < k := by exact_mod_cast (show 0 < k by omega)
-  have hValueNeZero_17 : ((k : ℝ≥0)) ≠ 0 := by exact_mod_cast (show k ≠ 0 by omega)
-  have hi0Impl : ((k : ℝ≥0)⁻¹) ≠ 0 := inv_ne_zero hValueNeZero_17
+  have argumentInProof_430 : ((k : ℝ≥0)) ≠ 0 := by exact_mod_cast (show k ≠ 0 by omega)
+  have hi0Impl : ((k : ℝ≥0)⁻¹) ≠ 0 := inv_ne_zero argumentInProof_430
   have ht' : ((t : ℚ), (1 : ℚ)) ≠ 0 := by simp
   have hs' : ((s : ℚ), (1 : ℚ)) ≠ 0 := by simp
   have hz : IsIntegerStepWithin (roundedTruncation (R₀ + 1) ((k : ℝ≥0)⁻¹ • D.saturatedFiltration.fiber ((t : ℚ), 1))) (R₀ + 1) := rangeStepIdentity (R₀ + 1) _
@@ -29,7 +29,7 @@ theorem distLeStep {k : ℕ} (D : Data A.M k) (hk : 2 ≤ k) {R₀ : ℕ} (hR : 
   have hdetImpl : (zMod_9 t).det ≠ 0 := by simp [zMod_9, Matrix.det_fin_two]
   have pairInProof_27 : (-(zMod_9 t) 0 1, (zMod_9 t) 0 0) = ((t : ℚ), (1 : ℚ)) := by simp [zMod_9]
   have hoff : D.subalgebraMvPolynomial (-(zMod_9 t) 0 1, (zMod_9 t) 0 0) := by rw [pairInProof_27]; exact ht
-  have hct := BinaryForms.addBound_2 A.mass D hk (zMod_9 t) hdetImpl hoff (k : ℝ≥0) (by simp) hValueNeZero_17 _ (R₀ + 1) hz
+  have hct := BinaryForms.addBound_2 A.mass D hk (zMod_9 t) hdetImpl hoff (k : ℝ≥0) (by simp) argumentInProof_430 _ (R₀ + 1) hz
   dsimp only at hct
   rw [pairInProof_27, ← D.stepIdentityUnusedVariablesEq ht] at hct
   have hrtImpl := rBoundLe D ht'

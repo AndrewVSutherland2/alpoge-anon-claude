@@ -206,7 +206,7 @@ theorem cardLeMatrixCondition (cH c₂ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c�
     have p3Impl : T ^ 5 ≤ T ^ (M * 3) := pow_le_pow_right₀ coefficientNormInProof (by omega)
     rw [hPowMulIdentity]; linarith
   have hPowBound_89 : 1 ≤ X₁ ^ 3 := one_le_pow₀ hLeAddLeftIdentity_4
-  have memComplSingletonIff : (1 : ℝ) ≤ 20 * N₁ := by
+  have argumentInProof_436 : (1 : ℝ) ≤ 20 * N₁ := by
     have : (1 : ℝ) ≤ N₁ := by exact_mod_cast hOneLeIffNeZeroIdentity_5
     linarith
   have hbEq_2 : 0 < 20 * N₁ * (sc₂.T ^ (c₂ + 10))⁻¹ := by positivity
@@ -218,7 +218,7 @@ theorem cardLeMatrixCondition (cH c₂ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c�
     rw [← div_eq_mul_inv, div_le_one p3Impl]
     linarith
   have hPowEqBy_226 : (20 * N₁ * (sc₂.T ^ (c₂ + 10))⁻¹)⁻¹ ≤ X₂ := by
-    have p1 : (sc₂.T ^ (c₂ + 10))⁻¹ ≤ 20 * N₁ * (sc₂.T ^ (c₂ + 10))⁻¹ := le_mul_of_one_le_left he₀.le memComplSingletonIff
+    have p1 : (sc₂.T ^ (c₂ + 10))⁻¹ ≤ 20 * N₁ * (sc₂.T ^ (c₂ + 10))⁻¹ := le_mul_of_one_le_left he₀.le argumentInProof_436
     exact ((inv_anti₀ he₀ p1).trans hXBound_5).trans hLeSelfPowIdentity_14
   have hValueNeZero_53 : 0 ≤ g.β * X₁ ^ 10 := mul_nonneg (by linarith) (by positivity)
   have hPowEqBy_173 : g.β * X₁ ^ 10 ≤ g.β * X₂ ^ 8 := by

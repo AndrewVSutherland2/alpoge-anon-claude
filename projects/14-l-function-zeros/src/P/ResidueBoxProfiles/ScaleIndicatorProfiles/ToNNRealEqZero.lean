@@ -48,7 +48,7 @@ theorem mulBoundInProof_71 (hh : 0 < h) (hr : 1 ≤ r) {l : ℕ} (hl : l ≤ ste
   have ha := valuePos_94 hh
   have hD : 0 < 3 * centerScale h * (interpDenominator β r : ℝ) := mul_pos (mul_pos (by norm_num) ha) (unfoldLt_2 hr)
   have hl' : (l : ℝ) ≤ stepCount β r := by exact_mod_cast hl
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg l
+  have argumentInProof_405 : (0 : ℝ) ≤ l := Nat.cast_nonneg l
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   have hT := minLeSub (μ := μ) ha.le hb
   rw [abs_le] at hT
@@ -73,7 +73,7 @@ theorem mulLeOne_5 (hh : 0 < h) (hr : 1 ≤ r) (l : ℕ) (μ : ℝ) {b : ℝ} (h
   have hErrEqMulLeMulOfNonnegRight : (interpDenominator β r : ℝ) = stepCount β r + 2 * r := by unfold interpDenominator; push_cast; ring
   have hR0Impl : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg _
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg _
+  have argumentInProof_405 : (0 : ℝ) ≤ l := Nat.cast_nonneg _
   unfold maxMin_4
   rw [div_le_one hD, hErrEqMulLeMulOfNonnegRight]
   generalize max 0 (6 * min (centerScale h * b) μ - 3 * centerScale h * b - 2 * μ) = T at hT hT0Impl ⊢

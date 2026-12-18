@@ -12,25 +12,25 @@ namespace GridTensorNetworks
 
 set_option linter.unusedSectionVars false
 
-variable {Q : Type} [Fintype Q] [DecidableEq Q] {J k : ℕ} (L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ) (R : Fin J → (weierstrassCurveSubmodule → Q) → ℚ)
+variable {Q : Type} [Fintype Q] [DecidableEq Q] {J k : ℕ} (L : Fin 3 → (CellLeg → Q) → ℚ) (R : Fin J → (CellLeg → Q) → ℚ)
 
-def zMemRange (c : Fin 3) (o : Option (Fin J)) : (weierstrassCurveSubmodule → Q) → ℚ :=
+def zMemRange (c : Fin 3) (o : Option (Fin J)) : (CellLeg → Q) → ℚ :=
   if c = 0 then o.elim 0 R else o.elim (L c) 0
 
-def localResolutionDataNeZero (τ : Fin 3 → ℕ) (ν : Fin k → Option (Fin J)) (z : weierstrassCurveSubmodule → Fin k → Q) : ℚ :=
+def localResolutionDataNeZero (τ : Fin 3 → ℕ) (ν : Fin k → Option (Fin J)) (z : CellLeg → Fin k → Q) : ℚ :=
   ∑ ω : Fin k → Fin 3, if ∀ c, #{i | ω i = c} = τ c then ∏ i, zMemRange L R (ω i) (ν i) fun l => z l i else 0
 
-def piFinsetUniv_3 (τ : Fin 3 → ℕ) (ν : Fin k → Option (Fin J)) (z : weierstrassCurveSubmodule → {i // ν i = none} → Q) : ℚ :=
+def piFinsetUniv_3 (τ : Fin 3 → ℕ) (ν : Fin k → Option (Fin J)) (z : CellLeg → {i // ν i = none} → Q) : ℚ :=
   ∑ ω : Fin k → Fin 3, if (∀ c, #{i | ω i = c} = τ c) ∧ ∀ i, ω i = 0 ↔ ν i ≠ none then
     ∏ i : {i // ν i = none}, L (ω i) fun l => z l i else 0
 
 variable {L R}
 
-theorem expIntegralEqSum (h : L 0 = ∑ j, R j) (τ : Fin 3 → ℕ) : expIntegral L k τ = ∑ ν, localResolutionDataNeZero L R τ ν := by
+theorem expIntegralEqSum (h : L 0 = ∑ j, R j) (τ : Fin 3 → ℕ) : tensorTermByCounts L k τ = ∑ ν, localResolutionDataNeZero L R τ ν := by
   have hp : ∀ c z, L c z = ∑ o, zMemRange L R c o z := fun c z => by
     by_cases hc : c = 0 <;> simp [zMemRange, hc, h]
   funext z
-  simp only [expIntegral, localResolutionDataNeZero, Finset.sum_apply]
+  simp only [tensorTermByCounts, localResolutionDataNeZero, Finset.sum_apply]
   rw [sum_comm]
   refine sum_congr rfl fun ω _ => ?_
   split_ifs
@@ -59,7 +59,7 @@ theorem sumBound_50 (τ : Fin 3 → ℕ) : ∑ ν : Fin k → Option (Fin J), �
   · simp [abs_prod, Equiv.piComm, Function.swap]
   · simpa using prod_nonneg fun _ _ => abs_nonneg _
 
-theorem elimIdentity_64 (τ : Fin 3 → ℕ) (ν : Fin k → Option (Fin J)) (z : weierstrassCurveSubmodule → Fin k → Q) :
+theorem elimIdentity_64 (τ : Fin 3 → ℕ) (ν : Fin k → Option (Fin J)) (z : CellLeg → Fin k → Q) :
     localResolutionDataNeZero L R τ ν z = (∏ i, (ν i).elim 1 R fun l => z l i) * piFinsetUniv_3 L τ ν fun l i => z l i := by
   rw [localResolutionDataNeZero, piFinsetUniv_3, mul_sum]
   refine sum_congr rfl fun ω _ => ?_
@@ -138,7 +138,7 @@ theorem infinitePlaceLeC {m : ℕ} (hJImpl : 0 < J) (hm : m ≤ k) (P : ℕ) :
     ∑ e : Fin 4, Real.log (((J + 1) ^ k) ^ ![1, 1, 1, 0] e * 2 ^ (![min P (u * m), min P (u * m), u * m - P,
       u * m - P] e + u * (k - m) * ![1, 1, 2, 0] e) : ℕ) ≤
       (2 * u * k + 2 * u * (k - m) + 3 * k) * Real.log 2 + 3 * k * Real.log J := by
-  have differentiableOnEqExp : ∀ a b : ℕ, Real.log (((J + 1) ^ k) ^ a * 2 ^ b : ℕ) = a * (k * Real.log (J + 1)) + b * Real.log 2 :=
+  have argumentInProof_397 : ∀ a b : ℕ, Real.log (((J + 1) ^ k) ^ a * 2 ^ b : ℕ) = a * (k * Real.log (J + 1)) + b * Real.log 2 :=
     fun a b => by
       push_cast
       rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow, Real.log_pow]
@@ -148,7 +148,7 @@ theorem infinitePlaceLeC {m : ℕ} (hJImpl : 0 < J) (hm : m ≤ k) (P : ℕ) :
     exact Real.log_le_log (by positivity) (by linarith)
   have h2 : ((min P (u * m) : ℕ) : ℝ) + (u * m - P : ℕ) = u * m := by
     exact_mod_cast (by omega : min P (u * m) + (u * m - P) = u * m)
-  simp only [differentiableOnEqExp]
+  simp only [argumentInProof_397]
   simp only [Fin.sum_univ_four, Matrix.cons_val, Nat.cast_add, Nat.cast_mul, Nat.cast_sub hm]
   have h3 := mul_le_mul_of_nonneg_left h1 (Nat.cast_nonneg k)
   have h4 := congrArg (· * Real.log 2) h2

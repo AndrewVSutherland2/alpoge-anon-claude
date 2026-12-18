@@ -16,13 +16,13 @@ theorem logLePow_32 {x : ℝ} (hx : 1 ≤ x) (m : ℕ) :
     set t := log x / (8 * m) with ht
     have ht0Impl : 0 ≤ t := div_nonneg (Real.log_nonneg hx) hLogIdentity_55.le
     have hte : t ≤ exp t := by linarith [Real.add_one_le_exp t]
-    have differentiableOnEqExp : log x = 8 * m * t := by rw [ht]; field_simp
+    have argumentInProof_397 : log x = 8 * m * t := by rw [ht]; field_simp
     have hpowImpl : t ^ m ≤ exp t ^ m := pow_le_pow_left₀ ht0Impl hte m
     have hexpImpl : exp t ^ m = x ^ (1 / 8 : ℝ) := by
-      rw [← Real.exp_nat_mul, Real.rpow_def_of_pos (by linarith), differentiableOnEqExp]
+      rw [← Real.exp_nat_mul, Real.rpow_def_of_pos (by linarith), argumentInProof_397]
       congr 1
       ring
-    rw [differentiableOnEqExp, mul_pow, ← hexpImpl]
+    rw [argumentInProof_397, mul_pow, ← hexpImpl]
     exact mul_le_mul_of_nonneg_left hpowImpl (by positivity)
 
 end Corollaries

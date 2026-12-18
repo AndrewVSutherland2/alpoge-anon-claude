@@ -70,7 +70,7 @@ import P.InvariantKernelsAndNorms.SymplecticHeckeMatrices.InstMaxImpRight
 import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.NormIffMulPos2
 import P.InvariantKernelsAndNorms.InvariantDistanceBounds.SynthInstance
 import P.InvariantKernelsAndNorms.RootOfUnityAverages.SelfNone
-import P.InvariantKernelsAndNorms.InvariantDistanceBounds.TrySizeBoundAt
+import P.InvariantKernelsAndNorms.InvariantDistanceBounds.BoundedIntegralEigenspaceGenerators
 import P.InvariantKernelsAndNorms.InvariantDistanceBounds.RepeatBallSubsetBall
 import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.Replace
 import P.InvariantKernelsAndNorms.TraceFormEmbeddings.MatrixSubringNum
@@ -161,7 +161,7 @@ theorem cardFactorialCanonicalHeights : PureShimura.InvariantKernel.MatrixSubrin
 theorem canonicalHeights_55 : PureShimura.InvariantKernel.MatrixSubringCondition_9 :=
   polynomialIdentityCardFactorial_2 o (polynomialIdentityCardFactorial o) (cardFactorialCanonicalHeights o)
 theorem canonicalHeightsSubring_8 : PureShimura.InvariantKernel.MvPolynomialTopCondition_58 :=
-  PureShimura.InvariantKernel.U.trySizeBoundAt
+  PureShimura.InvariantKernel.U.bounded_integral_eigenspace_generators
 theorem canonicalHeightsSubring_5 : PureShimura.InvariantKernel.MatrixConditionLieCondition :=
   PureShimura.InvariantKernel.U.mulPosCastPos
 theorem canonicalHeightsSubring_6 : PureShimura.InvariantKernel.FinrankAddSubgroupCondition :=
@@ -229,7 +229,7 @@ theorem subringSubmoduleSubring : PureShimura.InvariantKernel.IsFieldAdjoinCondi
 theorem subringSubmoduleSubring_3 : PureShimura.W.PolynomialEvalCondition :=
   ackBoundUniformPoints o (subringSubmodule_3 o) (subringPolynomialIdentity_2 o) (subringInProof_343 o) (ackBoundUniformPoints_2 o) (uniformPointsSubring_4 o) (submoduleSubringSubmodule o) (subringSubringSubmodule_10 o) (subringSubmoduleSubring o)
 theorem subringInProof_486 : PureShimura.InvariantKernel.MvPolynomialTopCondition_146 :=
-  PureShimura.InvariantKernel.trySizeBoundAt_2 (o.subringInProof_316) (o.lieInProof_26)
+  PureShimura.InvariantKernel.exists_prescribed_form_near_point (o.subringInProof_316) (o.lieInProof_26)
 theorem subringInProof_384 : PureShimura.InvariantKernel.MvPolynomialTopCondition_128 :=
   PureShimura.InvariantKernel.torsionPointsFactorial_2
 theorem subringInProof_337 : PureShimura.InvariantKernel.PosDefCardCondition :=

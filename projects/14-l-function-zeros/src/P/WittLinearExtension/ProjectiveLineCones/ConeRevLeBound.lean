@@ -45,7 +45,7 @@ private theorem coneRevEqCone_2 {a : FinSignTypeAttributeData r} (ha : Measurabl
 private theorem lamConeRev_2 (hW : ZeroFreeHalfPlane.IooCondition) {U : Set ℝ} {lam : ℝ≥0} (hUo : IsOpen U) (hUI : U ⊆ windowRange p)
     (hok : SubringLamCondition p (gam U) lam) (ι : ℕ ↪ ℕ) {ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier} (hℓ : ∀ v, (ℓ v).idealInclusion p = v)
     {a : FinSignTypeAttributeData r} (ha : MeasurableConditionCondition 1 a) (haU : ∀ i j, ∀ μ ∈ U, a i j μ = 0) (w : SpecAlgebraicClosureCarrier) {y : W.M.F}
-    (hy : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).subalgebraMvPolynomial W y) :
+    (hy : (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).InvSmulStepsMemDisjointStepClosure W y) :
     OnePointInftyCondition (gamSubmoduleZMod S U lam ι r ℓ) (coneRev S 1 a (submoduleZMod_53 ι r) w ⊞₂ y) ∧
       L2Filtration.PairingsCancelOnSteps (S.spanRange_6 (gam U) lam ι 0 (r + 1)) (S.wittVector_4 (gam U) ι (low p 0 (r + 1)))
         (coneRev S 1 a (submoduleZMod_53 ι r) w ⊞₂ y) := by
@@ -58,9 +58,9 @@ private theorem lamConeRev_2 (hW : ZeroFreeHalfPlane.IooCondition) {U : Set ℝ}
   have h01Impl : ((0 : ZMod p) : OnePoint (ZMod p)) ≠ ((1 : ZMod p) : OnePoint (ZMod p)) := by
     intro h
     exact zero_ne_one (OnePoint.coe_injective h)
-  have hValueNeZero_38 : ((0 : ZMod p) : OnePoint (ZMod p)) ≠ OnePoint.infty := OnePoint.coe_ne_infty 0
+  have argumentInProof_434 : ((0 : ZMod p) : OnePoint (ZMod p)) ≠ OnePoint.infty := OnePoint.coe_ne_infty 0
   have hValueNeZero_36 : ((1 : ZMod p) : OnePoint (ZMod p)) ≠ OnePoint.infty := OnePoint.coe_ne_infty 1
-  exact ⟨PerfectRingOnePointTheory.stepInProof (hT.topInProof _ _ h01Impl) h1.1 h2.1, PerfectRingOnePointTheory.stepInProof (hT.topInProof _ _ hValueNeZero_38) h1.2.1 h2.2.1,
+  exact ⟨PerfectRingOnePointTheory.stepInProof (hT.topInProof _ _ h01Impl) h1.1 h2.1, PerfectRingOnePointTheory.stepInProof (hT.topInProof _ _ argumentInProof_434) h1.2.1 h2.2.1,
     PerfectRingOnePointTheory.stepInProof (hT.topInProof _ _ hValueNeZero_36) h1.2.2 h2.2.2⟩
 
 private theorem matrixNonneg_52 (hW : ZeroFreeHalfPlane.IooCondition) {U : Set ℝ} (hUo : IsOpen U) (hUI : U ⊆ windowRange p)
@@ -81,7 +81,7 @@ private theorem mvPolynomialGtBit (hW : ZeroFreeHalfPlane.IooCondition) {U : Set
     (hok : SubringLamCondition p (gam U) lam) (ι : ℕ ↪ ℕ) {ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier} (hℓ : ∀ v, (ℓ v).idealInclusion p = v)
     (N : Finset (OnePoint (ZMod p))) {sumMemSubmodule_2 : OnePoint (ZMod p) → FinSignTypeAttributeData r} (hr : ∀ v, MeasurableConditionCondition 1 (sumMemSubmodule_2 v))
     (hrUImpl : ∀ v, ∀ i j, ∀ μ ∈ U, sumMemSubmodule_2 v i j μ = 0) (hrf : ∀ v, UnivFilterCondition_2 p (sumMemSubmodule_2 v))
-    {y : OnePoint (ZMod p) → W.M.F} (hy : ∀ v ∈ N, (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).subalgebraMvPolynomial W (y v))
+    {y : OnePoint (ZMod p) → W.M.F} (hy : ∀ v ∈ N, (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).InvSmulStepsMemDisjointStepClosure W (y v))
     (δ σ : ℝ≥0) (w s : OnePoint (ZMod p)) :
     conePairing (coneRev S 1 (coneGam_3 r U δ σ) (submoduleZMod_53 ι r) (ℓ w))
       (fibZMod p N (fun v => coneRev S 1 (sumMemSubmodule_2 v) (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v) s) = 0 := by
@@ -141,20 +141,20 @@ private theorem mvPolynomialGtBit (hW : ZeroFreeHalfPlane.IooCondition) {U : Set
     have a2 := hptImpl w' v hvImpl
     have o := matrixNonpos_2 hLamIdentity_67 (x v)
     constructor <;> linarith
-  have hWittVectorEqBy_7 : IdealIndRenameBindData nV wittVector_4 Y := by
+  have hWittVectorEqBy_7 : ConePairingsCancelAt nV wittVector_4 Y := by
     have hk := cardIdentityCard (C := N) (z := x) (L2Filtration.IsOpposite.symm ihInProof_2)
       (fun v hvImpl => (lamConeRev_2 S hW hUo hUI hok ι hℓ (hr v) (hrUImpl v) (ℓ v) (hy v hvImpl)).2) s
     exact (L2Filtration.IsOpposite.sEqStep (L2Filtration.IsOpposite.symm ihInProof_2) Y).1 hk
-  have hParEqToExt : IdealIndRenameBindData nV wittVector_4 (coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) (ℓ w)) :=
+  have hParEqToExt : ConePairingsCancelAt nV wittVector_4 (coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) (ℓ w)) :=
     (L2Filtration.IsOpposite.sEqStep (L2Filtration.IsOpposite.symm ihInProof_2) _).1 (IsOpenIsDenseTheory.spanRangeGam S hW hUo hUI hok (ℓ w))
   have hMatrixIdentity_124 : conePairing Y (coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) (ℓ w)) = 0 := by
-    have h := IdealIndRenameBindData.matrixBound (valueEqZero_12 hop' ((r : ℝ≥0) / 2)) (hParEqToExt.stepCondition _) (hWittVectorEqBy_7.stepCondition _)
+    have h := ConePairingsCancelAt.matrixBound (valueEqZero_12 hop' ((r : ℝ≥0) / 2)) (hParEqToExt.stepCondition _) (hWittVectorEqBy_7.stepCondition _)
     have e : conePairing Y (IsOpenIsDenseTheory.mvPolynomialEqAeval S U lam ι r (ℓ w)) =
         conePairing Y (coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) (ℓ w) ⊞₂ ((r : ℝ≥0) / 2) • nV) := rfl
     rw [← e, hMatrixIdentity_187, matrixIdentity_2, hSqrtBound_2, mul_zero, add_zero] at h
     exact h.symm
   rw [NatCastApplyNsmulLeNsmulLeftTheory.submoduleZModEqGam S hW hUo hUI hok ι δ σ (ℓ w), matrixIdentity]
-  have h := IdealIndRenameBindData.matrixBound (valueEqZero_12 hopImpl (σ - δ * (r : ℝ≥0) / 2)) ((hParEqToExt.symm.smul δ).stepCondition _)
+  have h := ConePairingsCancelAt.matrixBound (valueEqZero_12 hopImpl (σ - δ * (r : ℝ≥0) / 2)) ((hParEqToExt.symm.smul δ).stepCondition _)
     (hWittVectorEqBy_7.symm.stepCondition _)
   rw [h, matrixIdentity_2, matrixIdentity_2, hMatrixIdentity_124, hLtInProof_16, mul_zero, mul_zero, add_zero]
 
@@ -162,7 +162,7 @@ theorem coneRevLeBound_2 (hW : ZeroFreeHalfPlane.IooCondition) {κ : Type} [Fint
     (hU : ∀ k, IsOpen (U k) ∧ U k ⊆ windowRange p ∧ ∃ lam : ℝ≥0, SubringLamCondition p (gam (U k)) lam)
     (hdisj : Pairwise (Function.onFun Disjoint U)) (N : Finset (OnePoint (ZMod p)))
     (a b : OnePoint (ZMod p) → κ → ℝ≥0) (ι : ℕ ↪ ℕ) (ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier) (hℓ : ∀ v, (ℓ v).idealInclusion p = v)
-    {Δ : Type} {Z' : MixedSampleSpace → Δ} (hZ' : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).LocSetoidCondition Z')
+    {Δ : Type} {Z' : MixedSampleSpace → Δ} (hZ' : (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).LocSetoidCondition Z')
     {y : OnePoint (ZMod p) → W.M.F} (hy : ∀ v ∈ N, IsFixedByStabilizer Z' (y v)) (s : OnePoint (ZMod p)) :
     radius (fibZMod p N (fun v => coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, a v k • gam (U k)))
             (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, b v k • gam (U k)))) (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v) s) ^ 2 ≤
@@ -170,7 +170,7 @@ theorem coneRevLeBound_2 (hW : ZeroFreeHalfPlane.IooCondition) {κ : Type} [Fint
         (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, b v k • gam (U k))) 0 + radius (fibZMod p N y s) ^ 2 := by
   classical
   have hUo : ∀ k, IsOpen (U k) ∧ U k ⊆ windowRange p := fun k => ⟨(hU k).1, (hU k).2.1⟩
-  have hoff : ∀ v ∈ N, (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).subalgebraMvPolynomial W (y v) := fun v hvImpl => IsFixedByStabilizer.existsMvPolynomialAeval (hy v hvImpl) hZ'
+  have hoff : ∀ v ∈ N, (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).InvSmulStepsMemDisjointStepClosure W (y v) := fun v hvImpl => IsFixedByStabilizer.existsMvPolynomialAeval (hy v hvImpl) hZ'
   have hEqInProof_35 : ∀ (c : κ → ℝ≥0) (T : Finset κ), Measurable (∑ k ∈ T, c k • gam (U k)) ∧
       ∃ B : ℝ≥0, ∀ μ, (∑ k ∈ T, c k • gam (U k)) μ ≤ B := fun c T => NatCastApplyNsmulLeNsmulLeftTheory.measurableGeGam U hUo c T
   have coefficientNormInProof : ∀ (v : OnePoint (ZMod p)) (T : Finset κ),
@@ -226,9 +226,9 @@ theorem coneRevLeBound_2 (hW : ZeroFreeHalfPlane.IooCondition) {κ : Type} [Fint
         exact NatCastApplyNsmulLeNsmulLeftTheory.zMod_8 S (hsingle v) (hr v) ι (ℓ v) (hoff v hvImpl)
       have hkx : ∀ v ∈ N, OnePointInftyCondition (gamSubmoduleZMod S (U k) lam ι r ℓ) (x v) := fun v hvImpl =>
         (lamConeRev_2 S hW (hU k).1 (hU k).2.1 hok ι hℓ (hr v) (hrUImpl v) (ℓ v) (hoff v hvImpl)).1
-      have existsDenCast : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps (S.spanRange_6 (gam (U k)) lam ι 0 (r + 1)) (S.wittVector_4 (gam (U k)) ι (low p 0 (r + 1))) (x v) :=
+      have argumentInProof_398 : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps (S.spanRange_6 (gam (U k)) lam ι 0 (r + 1)) (S.wittVector_4 (gam (U k)) ι (low p 0 (r + 1))) (x v) :=
         fun v hvImpl => (lamConeRev_2 S hW (hU k).1 (hU k).2.1 hok ι hℓ (hr v) (hrUImpl v) (ℓ v) (hoff v hvImpl)).2
-      rw [memMapInvFunEq e1 s, coneRevIdentity_6 S hW (hU k).1 (hU k).2.1 hok hℓ N (fun v => a v k) (fun v => b v k) hkx existsDenCast s,
+      rw [memMapInvFunEq e1 s, coneRevIdentity_6 S hW (hU k).1 (hU k).2.1 hok hℓ N (fun v => a v k) (fun v => b v k) hkx argumentInProof_398 s,
         powEqMatrix, mvPolynomialGtBit S hW (hU k).1 (hU k).2.1 hok ι hℓ N hr hrUImpl hrf hoff _ _ _ s, ih,
         coneRevEqCone_2 S (NatCastApplyNsmulLeNsmulLeftTheory.gamIdentityConeGam hW (hU k).1 (hU k).2.1 _ _) ι, Finset.sum_insert hk]
       ring

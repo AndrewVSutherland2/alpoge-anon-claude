@@ -15,9 +15,9 @@ private lemma qParamEqW {p : ℕ} [NeZero p] {w : ℂ} (hw0 : w ≠ 0) (hw1 : �
   have hp : (0 : ℝ) < p := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne p)
   have himImpl : 0 < (invQParam p w).im := by
     rw [im_invQParam]
-    have differentiableOnEqExp : Real.log ‖w‖ < 0 := Real.log_neg (norm_pos_iff.2 hw0) hw1
+    have argumentInProof_397 : Real.log ‖w‖ < 0 := Real.log_neg (norm_pos_iff.2 hw0) hw1
     have h2π : 0 < 2 * π := by positivity
-    exact mul_pos_of_neg_of_neg (div_neg_of_neg_of_pos (neg_neg_of_pos hp) h2π) differentiableOnEqExp
+    exact mul_pos_of_neg_of_neg (div_neg_of_neg_of_pos (neg_neg_of_pos hp) h2π) argumentInProof_397
   exact ⟨⟨invQParam p w, himImpl⟩, qParam_right_inv hp.ne' hw0⟩
 
 private lemma _root_.Corollaries.SummableExpCondition.summableGtCoeff {p A : ℕ} [NeZero p] {f : ℍ → ℂ} {φ : ℕ → ℂ}

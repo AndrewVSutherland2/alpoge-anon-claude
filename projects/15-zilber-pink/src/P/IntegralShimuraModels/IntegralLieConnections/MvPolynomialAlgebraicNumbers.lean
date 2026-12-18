@@ -185,10 +185,10 @@ theorem valInProof_23 : Val A x (1 : T.F) 1 :=
 theorem valInProof_31 {a : T.F} {c : ℂ} (h : Val A x a c) (hc0 : c ≠ 0) : Val A x a⁻¹ c⁻¹ := by
   obtain ⟨j, f, hf, g, hg, hdfImpl, torsionPoints, hx, ha, hc⟩ := h
   have hfx : T.ev x f ≠ 0 := by rw [← hc]; exact mul_ne_zero hc0 hx
-  have rEqZero : T.ι f ≠ 0 := by
+  have argumentInProof_438 : T.ι f ≠ 0 := by
     intro h0; apply hfx
     rw [(IsFractionRing.injective T.R T.Ω (h0.trans (map_zero _).symm)), map_zero]
-  have hφ : T.φ a ≠ 0 := by intro h0; apply rEqZero; rw [← ha, h0, zero_mul]
+  have hφ : T.φ a ≠ 0 := by intro h0; apply argumentInProof_438; rw [← ha, h0, zero_mul]
   refine ⟨j, g, hg, f, hf, torsionPoints, hdfImpl, hfx, ?_, ?_⟩
   · rw [map_inv₀, ← ha]; field_simp
   · rw [← hc]; field_simp

@@ -38,7 +38,7 @@ import P.BombieriLangHeights.DivisorialModels.TrailingCoeffUpdateApply
 namespace Arithmetic.MilnorWood.TupleHeightInequality
 open Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.DivisorialModels
 
-theorem denNum {G : ℕ → ℕ} (h₀ : ValuationCondition G) (bGt : ChainLiftValidData G^[99 ^ 0] SizeCalculus.ModelCondition) : BallEtaleSizedIteratesData (jump G) := by
+theorem denNum {G : ℕ → ℕ} (h₀ : IsGrowthFunction G) (bGt : HoldsAbove G^[99 ^ 0] SizeCalculus.ModelCondition) : BallEtaleSizedIteratesData (jump G) := by
   have h₁ := h₀.jumpImpl
   have l := CharZeroIntermediateFieldCondition_4.filterInProof_2
   have lb := hliftHO (SpaceAnalyticAtCondition.simpleMatrix SpaceAnalyticAtCondition.strictValuation SpaceAnalyticAtCondition.valuationMapMul SpaceAnalyticAtCondition.derivationEqn)
@@ -70,11 +70,11 @@ theorem denNum {G : ℕ → ℕ} (h₀ : ValuationCondition G) (bGt : ChainLiftV
     h₁.effectiveFormJump fun _ h => l.model _ _ h ((bGt.next h₀).at h₁ 0) ((al.next h₀).at h₁ 0) ((siImpl.next h₀).at h₁ 0)⟩
 
 theorem jumpGt (p : TupleHeightInequality.BirationalData) (s : BoundCondition) (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) (stepBoundInProof_2 : SuperellipticBounds.NumberFieldInjectiveCondition_2)
-    (lower : SuperellipticBounds.NumberFieldInjectiveCondition_4) (formsImpl : BasisDerivationCondition) {G₀ G : ℕ → ℕ} (h₀ : ValuationCondition G) (hLe_70 : ∀ b, G₀ b ≤ G b) :
-    (DivisorialModels.PairMvPolynomialCondition G₀ → ChainLiftValidData (jump^[11] G) (ArithmeticCondition_3 ArithmeticCondition_179)) ∧
-      (LogCondition_18 G₀ → ChainLiftValidData (jump^[11] G) (ArithmeticCondition_3 fun d _ => NumberFieldInjectiveCondition_5 d)) := by
+    (lower : SuperellipticBounds.NumberFieldInjectiveCondition_4) (formsImpl : BasisDerivationCondition) {G₀ G : ℕ → ℕ} (h₀ : IsGrowthFunction G) (hLe_70 : ∀ b, G₀ b ≤ G b) :
+    (DivisorialModels.PairMvPolynomialCondition G₀ → HoldsAbove (jump^[11] G) (ArithmeticCondition_3 ArithmeticCondition_179)) ∧
+      (LogCondition_18 G₀ → HoldsAbove (jump^[11] G) (ArithmeticCondition_3 fun d _ => NumberFieldInjectiveCondition_5 d)) := by
   have t := denNum (h₀.valuationConditionEffectiveForm 3) fun _ h => liftConditionHmonoHG _ _ ⟨h₀, h⟩
-  have le := fun b => ((hLe_70 b).trans (h₀.jumpLeRoot 0 3 b)).trans ((h₀.valuationConditionEffectiveForm 3).xLeJump b)
+  have le := fun b => ((hLe_70 b).trans (h₀.jump_iterate_le_add 0 3 b)).trans ((h₀.valuationConditionEffectiveForm 3).xLeJump b)
   have hPowIdentity_259 : ∀ f : (ℕ → ℕ) → ℕ → ℕ, f^[11] G = f (f (f (f (f (f (f (f (f^[3] G)))))))) := fun _ => rfl
   rw [hPowIdentity_259]
   generalize jump (jump^[3] G) = H at t le

@@ -130,7 +130,7 @@ theorem mulMemIdeal [Fintype V] [DecidableEq V] (E : V → MvPolynomial V Ω)
   have hD : ∀ q, eval a q = 0 → q ∈ Ideal.span (Set.range D) := fun q hq => by
     simpa [hq] using evalMemIdeal_2 a q
   choose G hG using fun v => (Ideal.mem_span_range_iff_exists_fun).1 (hD (E v) (hE v))
-  have hPolynomialEqZero_2 : ∀ v u, eval a (pderiv u (E v)) = eval a (G v u) := by
+  have argumentInProof_417 : ∀ v u, eval a (pderiv u (E v)) = eval a (G v u) := by
     intro v u
     rw [← hG v, map_sum, map_sum]
     simp only [Derivation.leibniz, smul_eq_mul, map_add, map_mul, D, map_sub, pderiv_X, pderiv_C,
@@ -144,7 +144,7 @@ theorem mulMemIdeal [Fintype V] [DecidableEq V] (E : V → MvPolynomial V Ω)
   · rw [RingHom.map_det]
     convert hdetImpl using 2
     ext v w
-    simp [hPolynomialEqZero_2]
+    simp [argumentInProof_417]
   · have hDE : ∀ w, (Matrix.of G).det * D w ∈ Ideal.span (Set.range E) := by
       intro w
       have e : (Matrix.of G).det * D w =

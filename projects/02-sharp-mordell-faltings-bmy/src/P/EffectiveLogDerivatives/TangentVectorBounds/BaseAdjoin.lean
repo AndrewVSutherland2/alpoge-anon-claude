@@ -49,17 +49,17 @@ theorem baseAdjoin : DualConditionCondition_2 := by
     hJImpl ▸ Finset.single_le_sum (fun l _ => Corollaries.valueNonneg_2 (x l)) (Finset.mem_univ l)
   obtain ⟨g₀, hg₀⟩ : ∃ g₀, g₀ = 2 * (g + 1) ^ 2 := ⟨_, rfl⟩
   have hAevalIff : g ≤ g₀ := by rw [hg₀]; nlinarith
-  have h1 : g + 1 ≤ H^[1] g := Nat.succ_le_of_lt (hH.valuationStrictBound_2 g)
+  have h1 : g + 1 ≤ H^[1] g := Nat.succ_le_of_lt (hH.lt_apply g)
   have h2 : 2 ≤ H^[1] g := (Nat.le_add_left 2 g).trans (hH.addBound_4 g)
   have hPowEqBy_377 : g₀ ≤ H^[3] g := by
     rw [hg₀]
-    exact hH.mulLeMax (i := 2) (hH.up h2 (by norm_num)) (hH.derivIdealSheafIterate_pow_le (i := 1) h1 h2)
+    exact hH.mul_le_iterate_succ (i := 2) (hH.up h2 (by norm_num)) (hH.pow_le_iterate_succ (i := 1) h1 h2)
   have hb : H (H g₀) ≤ G' g := hL.le (hH.powBoundInProof_4 (hH.powBoundInProof_4 hPowEqBy_377)) (by norm_num)
   by_cases finsuppSingle_53 : J < H g₀
   · refine hspanBoundedDegree le_rfl hb le_rfl (zeroLeInr_2 _ fun l => ?_)
-    exact (low (H g₀) F (x l)).1 (hF.trans (hAevalIff.trans (hH.valuationStrictBound_2 _).le)) ((hxJ l).trans finsuppSingle_53.le)
+    exact (low (H g₀) F (x l)).1 (hF.trans (hAevalIff.trans (hH.lt_apply _).le)) ((hxJ l).trans finsuppSingle_53.le)
   · have hbig : (H g₀ : ℝ) ≤ J := not_lt.1 finsuppSingle_53
-    have hOneLeCastIdentity_2 : (1 : ℝ) ≤ J := (Nat.one_le_cast.2 (Nat.one_le_of_lt (hH.valuationStrictBound_2 g₀))).trans hbig
+    have hOneLeCastIdentity_2 : (1 : ℝ) ≤ J := (Nat.one_le_cast.2 (Nat.one_le_of_lt (hH.lt_apply g₀))).trans hbig
     have hLinearIndependentGt : (finrank ℚ F : ℝ) ≤ g := by exact_mod_cast hF
     have hMulIdentity_515 : (2 * g : ℝ) ≤ g₀ := by rw [hg₀]; push_cast; nlinarith
     obtain ⟨X₀, hValuationIdentity_3⟩ := base

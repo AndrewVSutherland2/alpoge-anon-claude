@@ -88,8 +88,8 @@ theorem linearIndependentGtAlgebraMap_2 {a b : F →ₐ[AlgebraicClosureCarrier]
   have hle : IntermediateField.adjoin AlgebraicClosureCarrier (Set.range b) ≤ b.fieldRange :=
     IntermediateField.adjoin_le_iff.2 (by rintro _ ⟨z, rfl⟩; exact AlgHom.mem_fieldRange.2 ⟨z, rfl⟩)
   choose f hf using fun j => AlgHom.mem_fieldRange.1 (hle (c j).2)
-  have rEqZero := h' f (by simpa [Algebra.smul_def, RingHom.algebraMap_toAlgebra, hf] using hc)
-  have hi := congrArg b (rEqZero i)
+  have argumentInProof_438 := h' f (by simpa [Algebra.smul_def, RingHom.algebraMap_toAlgebra, hf] using hc)
+  have hi := congrArg b (argumentInProof_438 i)
   rw [map_zero, hf i] at hi
   exact Subtype.ext hi
 

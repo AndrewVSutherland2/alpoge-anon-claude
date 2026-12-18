@@ -13,28 +13,28 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem topInProof_43 (w : PairMemDomUpperData L) (B : FamElimInrDepNilData) : L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) 0 := by
+theorem topInProof_43 (w : PairMemDomUpperData L) (B : RenamedBlock) : L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) 0 := by
   rw [(topInProof_6 w.toSubmoduleMaskElimMaskData B).sEqStep]; simp
 
-theorem topFoldr (w : PairMemDomUpperData L) (B : FamElimInrDepNilData) (l : List w.W.M.F)
-    (h : ∀ x ∈ l, L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) x) :
-    L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) (l.foldr (· ⊞₂ ·) 0) := by
+theorem topFoldr (w : PairMemDomUpperData L) (B : RenamedBlock) (l : List w.W.M.F)
+    (h : ∀ x ∈ l, L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) x) :
+    L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) (l.foldr (· ⊞₂ ·) 0) := by
   induction l with
   | nil => simpa using topInProof_43 w B
   | cons a l ih =>
     simp only [List.foldr_cons]
     exact topInProof_10 w.toSubmoduleMaskElimMaskData B (h a (by simp)) (ih fun x hx => h x (by simp [hx]))
 
-theorem topSpan (w : PairMemDomUpperData L) (B : FamElimInrDepNilData) {σ : Type} (s : Finset σ) (u : σ → w.W.M.F)
-    (h : ∀ i, L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) (u i)) : L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) (boxSum s u) := by
+theorem topSpan (w : PairMemDomUpperData L) (B : RenamedBlock) {σ : Type} (s : Finset σ) (u : σ → w.W.M.F)
+    (h : ∀ i, L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) (u i)) : L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) (boxSum s u) := by
   unfold boxSum
   exact topFoldr w B _ fun x hx => by
     obtain ⟨i, -, rfl⟩ := List.mem_map.1 hx
     exact h i
 
-theorem matrixEqZero_99 (w : PairMemDomUpperData L) (B : FamElimInrDepNilData) (l : List w.W.M.F)
-    (h : ∀ x ∈ l, L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) x) (h0 : ∀ x ∈ l, conePairing (B.existsCharZeroIsAlgClosed w.W) x = 0) :
-    conePairing (B.existsCharZeroIsAlgClosed w.W) (l.foldr (· ⊞₂ ·) 0) = 0 := by
+theorem matrixEqZero_99 (w : PairMemDomUpperData L) (B : RenamedBlock) (l : List w.W.M.F)
+    (h : ∀ x ∈ l, L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) x) (h0 : ∀ x ∈ l, conePairing (B.smulNegCoordinateFiltration w.W) x = 0) :
+    conePairing (B.smulNegCoordinateFiltration w.W) (l.foldr (· ⊞₂ ·) 0) = 0 := by
   have ihInProof_2 := (topInProof_6 w.toSubmoduleMaskElimMaskData B).symm
   induction l with
   | nil => simp
@@ -44,9 +44,9 @@ theorem matrixEqZero_99 (w : PairMemDomUpperData L) (B : FamElimInrDepNilData) (
     rw [ihInProof_2.matrixIdentity_15 (h a (by simp)).symm hl.symm, h0 a (by simp),
       ih (fun x hx => h x (by simp [hx])) (fun x hx => h0 x (by simp [hx])), add_zero]
 
-theorem matrixEqZero_110 (w : PairMemDomUpperData L) (B : FamElimInrDepNilData) {σ : Type} (s : Finset σ) (u : σ → w.W.M.F)
-    (h : ∀ i, L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) (u i)) (h0 : ∀ i, conePairing (B.existsCharZeroIsAlgClosed w.W) (u i) = 0) :
-    conePairing (B.existsCharZeroIsAlgClosed w.W) (boxSum s u) = 0 := by
+theorem matrixEqZero_110 (w : PairMemDomUpperData L) (B : RenamedBlock) {σ : Type} (s : Finset σ) (u : σ → w.W.M.F)
+    (h : ∀ i, L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) (u i)) (h0 : ∀ i, conePairing (B.smulNegCoordinateFiltration w.W) (u i) = 0) :
+    conePairing (B.smulNegCoordinateFiltration w.W) (boxSum s u) = 0 := by
   unfold boxSum
   refine matrixEqZero_99 w B _ (fun x hx => ?_) fun x hx => ?_ <;>
   · obtain ⟨i, -, rfl⟩ := List.mem_map.1 hx
@@ -54,9 +54,9 @@ theorem matrixEqZero_110 (w : PairMemDomUpperData L) (B : FamElimInrDepNilData) 
 
 theorem topInProof_26 {w : PairMemDomUpperData L} {c₂ cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L}
     {κ : Type} [Fintype κ] [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) (N : κ → ℕ) [∀ α, NeZero (N α)]
-    (hN : K.U.IntegralIdentityLogCondition N) (Ls : ∀ α, MixedSampleSpace → expIdentity w.D (N α)) (hL : IsUniformLocal (fun o α => Ls α o)) (α : κ) (B : FamElimInrDepNilData)
+    (hN : K.U.IntegralIdentityLogCondition N) (Ls : ∀ α, MixedSampleSpace → expIdentity w.D (N α)) (hL : IsUniformLocal (fun o α => Ls α o)) (α : κ) (B : RenamedBlock)
     (hB : B.Is (Ls α)) (hoff : B.LocSetoidCondition (fun o (β : {β // β ≠ α}) => Ls β o)) :
-    L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) (K.U.rationalPointEqOne N hN Ls) := by
+    L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) (K.U.rationalPointEqOne N hN Ls) := by
   haveI := w.toSubmoduleMaskElimMaskData.toExt.isDense
   obtain ⟨hu, -⟩ := iffCardSubmoduleIndep.1 hL
   obtain ⟨Λ, hptImpl, -⟩ := K.good κ N id Function.injective_id hN
@@ -75,14 +75,14 @@ theorem topInProof_26 {w : PairMemDomUpperData L} {c₂ cF : ℕ} {sc : Ultrafil
 
 theorem topEqZero_4 {w : PairMemDomUpperData L} {c₂ cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L}
     {κ : Type} [Fintype κ] [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) (N : κ → ℕ) [∀ α, NeZero (N α)]
-    (hN : K.U.IntegralIdentityLogCondition N) (Ls : ∀ α, MixedSampleSpace → expIdentity w.D (N α)) (hL : IsUniformLocal (fun o α => Ls α o)) (B : FamElimInrDepNilData)
+    (hN : K.U.IntegralIdentityLogCondition N) (Ls : ∀ α, MixedSampleSpace → expIdentity w.D (N α)) (hL : IsUniformLocal (fun o α => Ls α o)) (B : RenamedBlock)
     (hoff : B.LocSetoidCondition (fun o α => Ls α o)) :
-    L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) (K.U.rationalPointEqOne N hN Ls) ∧ conePairing (B.existsCharZeroIsAlgClosed w.W) (K.U.rationalPointEqOne N hN Ls) = 0 := by
+    L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) (K.U.rationalPointEqOne N hN Ls) ∧ conePairing (B.smulNegCoordinateFiltration w.W) (K.U.rationalPointEqOne N hN Ls) = 0 := by
   haveI := w.toSubmoduleMaskElimMaskData.toExt.isDense
   obtain ⟨hu, -⟩ := iffCardSubmoduleIndep.1 hL
   obtain ⟨Λ, hptImpl, -⟩ := K.good κ N id Function.injective_id hN
   have e : K.U.rationalPointEqOne N hN Ls = boxSum Finset.univ fun γ => Λ.part γ (Ls γ) := (hptImpl Ls hL).symm
-  have hk : ∀ γ, L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) (Λ.part γ (Ls γ)) ∧ conePairing (B.existsCharZeroIsAlgClosed w.W) (Λ.part γ (Ls γ)) = 0 := by
+  have hk : ∀ γ, L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.smulNegCoordinateFiltration w.W) (Λ.part γ (Ls γ)) ∧ conePairing (B.smulNegCoordinateFiltration w.W) (Λ.part γ (Ls γ)) = 0 := by
     intro γ
     have hvImpl : B.LocSetoidCondition (Ls γ) := by
       refine ⟨hoff.1.comp (fun t => t γ), fun x y hxy => ?_⟩

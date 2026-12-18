@@ -26,7 +26,7 @@ structure MemLineSpanInclData (T : Submodule K (MatrixMvPolynomialCondition n K)
   mulEqDiagonal_2 : ∀ s ∈ T, (∀ s' ∈ T, ad L K s *ᵥ s' = 0) ∧ ∀ i, ad L K s *ᵥ z i = α i s • z i ∧ α (valuationSubringInProof_2 i) s = -α i s
   inj : ∀ i j, (∀ s ∈ T, α i s = α j s) → i = j
   co : ∀ i, ad L K (z i) *ᵥ z (valuationSubringInProof_2 i) ∈ T ∧ A i i = 2 ∧ ∀ j, α j (ad L K (z i) *ᵥ z (valuationSubringInProof_2 i)) = A i j ∧ |A i j| ≤ n
-def subringInProof_5 (e : FlipCondition n K) : Prop := e * e = e ∧ eᵀ * isKillingDistinct L K = isKillingDistinct L K * e ∧ (∀ a, e *ᵥ a = a → ad L K a * e = e * ad L K a) ∧
+def subringInProof_5 (e : FlipCondition n K) : Prop := e * e = e ∧ eᵀ * killingMatrix L K = killingMatrix L K * e ∧ (∀ a, e *ᵥ a = a → ad L K a * e = e * ad L K a) ∧
   (∃ a, ad L K (e *ᵥ a) * e ≠ 0) ∧ ∀ V ≤ LinearMap.range e.mulVecLin, (∀ a, ∀ y ∈ V, ad L K (e *ᵥ a) *ᵥ y ∈ V) →
     V = ⊥ ∨ V = LinearMap.range e.mulVecLin
 def matrixInProof_9 (e : FlipCondition n K) (e' : FlipCondition n' K) (ψ : Matrix (Fin n') (Fin n) K) : Prop := subringInProof_5 L e ∧ subringInProof_5 L' e' ∧ ψ * e = ψ ∧
@@ -61,8 +61,8 @@ def StabilizerIndexBound (T : Submodule K (MatrixMvPolynomialCondition n K)) (c 
 end
 
 def ContinuousFderivCondition : Prop := ∀ n n' (L : LieLattice n) (L' : LieLattice n') (K : Type) [Field K] [CharZero K] T (R : MemLineSpanInclData L T) (e : FlipCondition n K) e' ψ,
-  (isKillingDistinct L K).det ≠ 0 → (isKillingDistinct L' K).det ≠ 0 → matrixInProof_9 L L' e e' ψ → R.submoduleInProof_25 e → (∀ a, e *ᵥ a = a → ψ *ᵥ a = 0 → a = 0) ∧
-  (∃ q q' : ℕ, 0 < q ∧ q ≤ 4 * n ∧ 0 < q' ∧ q' ≤ n' ^ 3 ∧ ∀ a b, (q : K) * (ψ *ᵥ a) ⬝ᵥ isKillingDistinct L' K *ᵥ ψ *ᵥ b =
+  (killingMatrix L K).det ≠ 0 → (killingMatrix L' K).det ≠ 0 → matrixInProof_9 L L' e e' ψ → R.submoduleInProof_25 e → (∀ a, e *ᵥ a = a → ψ *ᵥ a = 0 → a = 0) ∧
+  (∃ q q' : ℕ, 0 < q ∧ q ≤ 4 * n ∧ 0 < q' ∧ q' ≤ n' ^ 3 ∧ ∀ a b, (q : K) * (ψ *ᵥ a) ⬝ᵥ killingMatrix L' K *ᵥ ψ *ᵥ b =
     q' * (ad L K (e *ᵥ a) * ad L K (e *ᵥ b) * e).trace) ∧ (∀ s ∈ T, e *ᵥ s ∈ T) ∧ ∀ i, (e *ᵥ R.z i = R.z i ∨ e *ᵥ R.z i = 0) ∧
     ((∀ s ∈ T, R.α i (e *ᵥ s) = 0) → ad L K (R.z i) * e = 0) ∧ (e *ᵥ R.z i = R.z i → e *ᵥ R.z (R.valuationSubringInProof_2 i) = R.z (R.valuationSubringInProof_2 i) ∧
       Zd L 2 (R.c i) ∧ ∀ j, j ≠ i → j ≠ R.valuationSubringInProof_2 i → |R.A i j| ≤ 1)
@@ -77,7 +77,7 @@ def MvPolynomialLinearMapCondition : Prop := UniformBoundsCondition fun c C _ _ 
   let Q := fun a' => ∃ u u', subfieldInProof_2 L v c V a r u ∧ subfieldInProof_2 L v c V (-a) (b ^ C) u' ∧ a' = (u * u').1 *ᵥ a
   (∃ a' ∈ T', Q a') ∧ ∀ 𝒜, Is L v e ψ 𝒜 → ∀ g ∈ 𝒜, Q (g.1 *ᵥ a)
 def IsAlgClosedDenCondition : Prop := ∀ n, ∃ c₀, ∀ c, c₀ ≤ c → ∀ (L : LieLattice n) (K : Type) [Field K] [CharZero K] T (R : MemLineSpanInclData L T) (e : FlipCondition n K) μ a,
-  (isKillingDistinct L K).det ≠ 0 → subringInProof_5 L e → R.submoduleInProof_25 e → μ ∈ T → Zd L 1 μ → e *ᵥ μ ≠ 0 → a ∈ T → a ≠ 0 → e *ᵥ a = a → Zd L c a →
+  (killingMatrix L K).det ≠ 0 → subringInProof_5 L e → R.submoduleInProof_25 e → μ ∈ T → Zd L 1 μ → e *ᵥ μ ≠ 0 → a ∈ T → a ≠ 0 → e *ᵥ a = a → Zd L c a →
   ∃ h x E F B, TotalDegreeValuationSubringCondition R T c e μ h x E F h B ∧ ∀ i, ∀ y ∈ wt L a i, e *ᵥ y = y → (i = 0 → y ∈ wt L h 0) ∧ (i ≤ 0 → y ∈ lo L h 0)
 def MvPolynomialTotalDegreeCondition_3 : Prop := UniformBoundsCondition fun c C _ _ L _ _ _ _ T T' R _ v b e ψ => ∀ μ ∈ T, Zd L 1 μ → e *ᵥ μ ≠ 0 → ∀ i j, b ^ C < v.ν (ψ i j) →
   ∃ h x E F hw B r, TotalDegreeValuationSubringCondition R T' c e μ h x E F hw B ∧ 0 < r ∧ r ^ c * v.ν (ψ i j) ≤ b ^ C ∧ StabilizerIndexBound L v T c e ψ h hw r

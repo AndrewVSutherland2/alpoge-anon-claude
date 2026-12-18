@@ -46,7 +46,7 @@ theorem compactnessRegSpecialise : DomIntegralIdentityFinFaceData :=
     bGtMean bGt (connectedMvPolynomial bGt.locInProof_2.subalgebraBall bGt.sliceInProof_3 memClosureIffNhdsNotNonemptyIffEq),
     bGtCommon bGt common, ballUniv, bGtSubmodule bGt, levels.level, levels.bound,
     levels.cocyclesInProof, levels.valuationIdentity_19, levels.rangeMemNonunits,
-    Core.filterInProof_2.top bGt cardEqGenus filterTopBGt Core.coreInProof_3 levels.level levels.constantCoeffEqAlgebraMap⟩
+    Core.filterInProof_2.top bGt l2RiemannRochFormulas filterTopBGt Core.coreInProof_3 levels.level levels.constantCoeffEqAlgebraMap⟩
 
 theorem principalWeightsHlCommon : FilterConditionBasisCondition :=
   principalWeights univImage_9 lenInProof_6 subsetAdjoinDivNeZero valuationValuationLeOneIff hlCommon

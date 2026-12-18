@@ -176,7 +176,7 @@ theorem finrankFinrankPos_37 : ArithmeticCondition_272 := by
       unfold normFinrank
       rw [← hMulEqNorm_2, Real.log_mul hFinsuppIdentity_2.ne' hInfinitePlaceIdentity_3.ne']
       ring
-    have hEvalEqZero : -g w ≤ varLocalHeight y / r := by
+    have argumentInProof_411 : -g w ≤ varLocalHeight y / r := by
       have h1 : Real.log (w (y : F)) ≤ varLocalHeight y := logBound_676 y hy w
       have h2 : 0 ≤ normFinrank y / finrank ℚ F := div_nonneg inlInr hd.le
       have h3 : -g w = (Real.log (w (y : F)) - normFinrank y / finrank ℚ F) / r := by

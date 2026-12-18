@@ -57,7 +57,7 @@ theorem existsExpBoundAnalyticOrderNatAt (D : MatrixInProof_3 sh) (k : D.idx) (t
     filter_upwards [Metric.isOpen_ball.mem_nhds hBBound_8] with w hw
     simpa [smul_eq_mul] using (hball w hw).1
   have hgzImpl := hball z hBBound_8
-  have differentiableOnEqExp : logDeriv (D.fn k) z = (m : ℂ) / (z - ρ) + logDeriv g z := by
+  have argumentInProof_397 : logDeriv (D.fn k) z = (m : ℂ) / (z - ρ) + logDeriv g z := by
     rw [logDeriv_apply, hloc.deriv_eq, hloc.self_of_nhds, ← logDeriv_apply]
     rw [show (fun w => (w - ρ) ^ m * g w) = (fun w => (w - ρ) ^ m) * g from rfl,
       logDeriv_mul (f := fun w => (w - ρ) ^ m) z (pow_ne_zero _ hNeInProof) hgzImpl.2.2
@@ -72,7 +72,7 @@ theorem existsExpBoundAnalyticOrderNatAt (D : MatrixInProof_3 sh) (k : D.idx) (t
     simp [Complex.normSq_apply]
     ring
   have hw : D.expBound k δ (t0 + s) = (logDeriv (D.fn k) z).re := rfl
-  rw [hw, differentiableOnEqExp, Complex.add_re, hreImpl, add_sub_cancel_left]
+  rw [hw, argumentInProof_397, Complex.add_re, hreImpl, add_sub_cancel_left]
   exact (Complex.abs_re_le_norm _).trans (hM z hAdjoinMembership_2)
 
 end ArtinLSeries.AnalyticOrderNatAtDivTheory

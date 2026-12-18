@@ -17,19 +17,19 @@ def MvPolynomialSpecialisesCondition_3 : Prop := ∀ (σ ν K F : Type) [Fintype
   (Matrix.of fun i j => aeval x (pderiv (.inr j) (ρ i))).det ≠ 0 →
     (Matrix.of fun i j => aeval x' (pderiv (.inr j) (ρ i))).det ≠ 0
 
-def ValuationConditionSizedCondition : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → SizeCalculus.ModelCondition G → ∀ (g : ℕ) (σ ν F : Type) [Fintype σ]
+def ValuationConditionSizedCondition : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → SizeCalculus.ModelCondition G → ∀ (g : ℕ) (σ ν F : Type) [Fintype σ]
   [DecidableEq σ] [Fintype ν] [DecidableEq ν] [Field F] (S : MvPolynomialSmallAevalIsLeftData σ) (X : FieldCharZeroCharZeroContractionData) (c' : S.γ → X.K)
   (x' : σ ⊕ ν → X.K) (c : S.γ → F) (x : σ ⊕ ν → F), SizedImpl (G g) X (S.vEqAlgebraicIndependent c' (x' ∘ .inl)) c' x' →
   Specialises (Sum.elim c' x') (Sum.elim c x) → ¬ AlgebraicIndependent ℚ (x' ∘ .inl) → Exceptional (G^[10] g) (x ∘ .inl)
 
-def ValuationConditionSizedCondition_2 : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → SizeCalculus.ModelCondition G → FamGenCondition G → ∀ (g : ℕ) (σ ν : Type) [Fintype σ]
+def ValuationConditionSizedCondition_2 : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → SizeCalculus.ModelCondition G → FamGenCondition G → ∀ (g : ℕ) (σ ν : Type) [Fintype σ]
   [DecidableEq σ] [Fintype ν] [DecidableEq ν] (S : MvPolynomialSmallAevalIsLeftData σ) (X : FieldCharZeroCharZeroContractionData) (c' : S.γ → X.K) (x' : σ ⊕ ν → X.K)
   (𝒢 : Finset X.K), SizedImpl (G g) X (S.vEqAlgebraicIndependent c' (x' ∘ .inl)) c' x' → FormsNcardCondition (G^[30] g) (S.vEqAlgebraicIndependent c' (x' ∘ .inl)) 𝒢 →
   ∀ (F : Type) [Field F] (c : S.γ → F) (x : σ ⊕ ν → F), Specialises (Sum.elim c' x') (Sum.elim c x) →
     Exceptional (G^[60] g) (S.vEqAlgebraicIndependent c (x ∘ .inl)) ∨ ∃ z : PointImpl X.K F, (∀ f ∈ 𝒢, f ∈ z.A) ∧
       (∀ j, c' j ∈ z.A ∧ z.val (c' j) = c j) ∧ ∀ l, x' l ∈ z.A ∧ z.val (x' l) = x l
 
-def ValuationConditionMvPolynomial_5 : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → SizeCalculus.ModelCondition G → MvPolynomialCardCondition_9 G → ∀ (g : ℕ) (σ ν : Type)
+def ValuationConditionMvPolynomial_5 : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → SizeCalculus.ModelCondition G → MvPolynomialCardCondition_9 G → ∀ (g : ℕ) (σ ν : Type)
   [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν] (ρ : ν → MvPolynomial (σ ⊕ ν) ℤ) (S : MvPolynomialSmallAevalIsLeftData σ)
   (X : FieldCharZeroCharZeroContractionData) (c' : S.γ → X.K) (x' : σ ⊕ ν → X.K), card (σ ⊕ ν) ≤ g → (∀ i, Bounded g (ρ i)) →
   SizedImpl (G g) X (S.vEqAlgebraicIndependent c' (x' ∘ .inl)) c' x' → (∀ i, aeval x' (ρ i) = 0) →
@@ -50,7 +50,7 @@ def CharZeroMvPolynomialCondition_50 : Prop := MvPolynomialTangentCondition → 
       (⊤ : IntermediateField ℚ K₀).FG ∧ ι ∘ x₀ = x' ∧
       ∀ I : σ → σ ⊕ ν, ι (matrixDet_2 aevalEqPolynomial (x₀ ∘ I ∘ e)) = matrixDet_3 x' v' I
 
-def ValuationConditionCharZeroCondition_3 : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → SizeCalculus.ModelCondition G → SizedCharZeroCondition_2 G →
+def ValuationConditionCharZeroCondition_3 : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → SizeCalculus.ModelCondition G → SizedCharZeroCondition_2 G →
   ∀ (g : ℕ) (σ ν : Type) [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν] (S : MvPolynomialSmallAevalIsLeftData σ) (X : FieldCharZeroCharZeroContractionData)
     (c' : S.γ → X.K) (x' : σ ⊕ ν → X.K) (v' : σ → σ ⊕ ν → X.K) (SubringEtaleLamEtaleRegData : Fin X.s ≃ S.T)
     (K₀ : Type) [Field K₀] [CharZero K₀] (ι : K₀ →+* X.K) (aevalEqPolynomial : Basis (Fin (card σ)) K₀ (Derivation ℚ K₀ K₀))

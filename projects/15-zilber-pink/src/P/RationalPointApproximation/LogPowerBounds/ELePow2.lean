@@ -64,12 +64,12 @@ theorem eLePow : ∃ c : ℕ, ∀ (w : PairMemDomUpperData) (ω : TotalDegreeReg
     exact zero_ne_one this
   obtain ⟨P₀, hP₀⟩ := hNeInProof
   have hl1Impl : 1 ≤ l := le_trans (one_le_pow₀ (by linarith)) hLogEqLogNonneg_11
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have hLogLeL_2 : Real.log l ≤ L := by
     have h1 := hPl P₀ hP₀
     have h2 := hLogLeS P₀ hP₀
     have h3 : l ≤ (P₀ : ℝ) := by nlinarith
-    have := Real.log_le_log hAlgebraMapNeZero h3
+    have := Real.log_le_log argumentInProof_405 h3
     linarith
   have hk1Impl : 1 ≤ k := by omega
   have hValueEqZero_15 : (3 : ℝ) ≤ k := by exact_mod_cast hk3
@@ -181,9 +181,9 @@ theorem eLePow : ∃ c : ℕ, ∀ (w : PairMemDomUpperData) (ω : TotalDegreeReg
   have logHeightLeNum := IsRat.smul w.bGt (IsRat.isMaximalIffAlgebraMap w.bGt hVolumeNeTop hSubMemIdeal) (((k : ℝ≥0) * l.toNNReal)⁻¹)
   rw [← L2Filtration.eqOrNeFieldSimpEq] at logHeightLeNum
   have hc : ((((k : ℝ≥0) * l.toNNReal)⁻¹ : ℝ≥0) : ℝ) = 1 / ((k : ℝ) * l) := by
-    rw [NNReal.coe_inv, NNReal.coe_mul, NNReal.coe_natCast, Real.coe_toNNReal _ hAlgebraMapNeZero.le, one_div]
+    rw [NNReal.coe_inv, NNReal.coe_mul, NNReal.coe_natCast, Real.coe_toNNReal _ argumentInProof_405.le, one_div]
   rw [hc] at logHeightLeNum
-  have existsDenCast : (0 : ℝ) < k * l := by positivity
+  have argumentInProof_398 : (0 : ℝ) < k * l := by positivity
   obtain ⟨E₁, E₂, hSqrt, hHzint_5⟩ := pairInProof_27 P₁ hP₁
   have hp₁ := (hprime P₁ hP₁ hMaxContactCoverDataIdentity hSqrt hHzint_5).2
   have himageInProof := logBound_152 w.bGt E hk1Impl (by omega : 1 ≤ R) hQ1Impl hAlgebraMapMembership hH naturalInProof_39
@@ -193,10 +193,10 @@ theorem eLePow : ∃ c : ℕ, ∀ (w : PairMemDomUpperData) (ω : TotalDegreeReg
     exact mul_le_mul_of_nonneg_left hzDImpl (by positivity)
   have ha : f₀ P₁ ≤ 4 * S ^ (-(1 / 2) : ℝ) := by linarith
   have hErrBound := logLePow_19 hS hL2 hLc hLogEqLogNonneg_11 hLogLeL_2 (hf₀ P₁) ha hLogEqLogNonneg_8 hLogLePow_12 hValueEqZero_15 hKStrictBound hR1 factorialInProof_189
-  rw [div_le_iff₀ existsDenCast] at hErrBound
+  rw [div_le_iff₀ argumentInProof_398] at hErrBound
   have hsz₁ := hHsizeIdentity P₁ hP₁
   refine ⟨_, f₀, logHeightLeNum.mono ?_ ?_, hf₀, ?_, TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω hgood hSmoothHypersurfacesEqIdx fun P hP boundedDegree_141 E₁ E₂ hE submoduleZMod_124 => ?_⟩
-  · rw [hCardLeR, div_mul_eq_mul_div, one_mul, div_le_iff₀ existsDenCast]
+  · rw [hCardLeR, div_mul_eq_mul_div, one_mul, div_le_iff₀ argumentInProof_398]
     have h1 : (k : ℝ) * R + |F.firstMoment| ≤ k * (100 * l * L ^ 2 + 6) := by
       have := mul_le_mul_of_nonneg_left factorialInProof_189 (Nat.cast_nonneg k : (0 : ℝ) ≤ k)
       linarith
@@ -204,11 +204,11 @@ theorem eLePow : ∃ c : ℕ, ∀ (w : PairMemDomUpperData) (ω : TotalDegreeReg
       have := mul_le_mul_of_nonneg_left hl1Impl (by positivity : (0 : ℝ) ≤ 6 * k)
       linarith
     have h3 : (k : ℝ) * l * (100 * L ^ 2 + 6) ≤ k * l * S ^ 7 :=
-      mul_le_mul_of_nonneg_left hsz₁.2.2.2.2 existsDenCast.le
+      mul_le_mul_of_nonneg_left hsz₁.2.2.2.2 argumentInProof_398.le
     linarith
   · generalize hI1 : (∫ μ, (measurableNNReal k f μ : ℝ)) = SubDegCondition at hp₁ ⊢
     generalize hI2 : (∫ μ, (f μ : ℝ)) = countInProof at hp₁ ⊢
-    rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ existsDenCast]
+    rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ argumentInProof_398]
     have hm := mul_le_mul_of_nonneg_left hp₁ hLogEqLogNonneg_8
     have hmid : Real.log Q * (2 * SubDegCondition / l - countInProof / l) * (k * l) = Real.log Q * (k * (2 * SubDegCondition - countInProof)) := by
       field_simp

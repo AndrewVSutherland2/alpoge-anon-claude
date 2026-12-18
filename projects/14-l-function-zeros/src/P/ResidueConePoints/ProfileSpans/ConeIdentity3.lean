@@ -30,7 +30,7 @@ private theorem lipschitzWithGt_2 (g : X) : LipschitzWith 1 fun x : X => x ⊞�
   simp only [dist_self, add_zero] at this
   simpa using this
 
-private theorem matrixHfEq {𝒦 : Set X} (spanInProof_19 : SmulBoxMatrixInfixlData 𝒦) {e f f' g : X} (he : e ∈ 𝒦) (hf' : f' ∈ 𝒦)
+private theorem matrixHfEq {𝒦 : Set X} (spanInProof_19 : IsPairingAdditiveCone 𝒦) {e f f' g : X} (he : e ∈ 𝒦) (hf' : f' ∈ 𝒦)
     (hg : g ∈ 𝒦) (hfg : f ⊞₂ g = f' ⊞₂ g) (hn : radius f = radius f') (hef : conePairing e f = conePairing e f') :
     e ⊞₂ f ⊞₂ g = e ⊞₂ (f' ⊞₂ g) := by
   have a1 : conePairing (e ⊞₂ g) (f' ⊞₂ g) = conePairing e f' + conePairing e g + conePairing f' g + conePairing g g := by
@@ -149,7 +149,7 @@ private theorem submoduleSubmoduleHA {X Y : MixedSampleSpace → σ → ZMod (p 
     fun _ => rfl
 
 private theorem xMembership_7 {X Y : MixedSampleSpace → σ → ZMod (p ^ n)} (h : IsUniformLocal (pairVariables X Y)) :
-    ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧
+    ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧
       (∀ α (a : ℕ → ℝ → ℝ≥0), ZeroFreeHalfPlane.MeasurableCondition n a → ZeroFreeHalfPlane.spanRange S n a (fun ω => X ω α) ∈ ℒ) ∧
       (∀ α (a : ℕ → ℝ → ℝ≥0), ZeroFreeHalfPlane.MeasurableCondition n a → ZeroFreeHalfPlane.spanRange S n a (fun ω => Y ω α) ∈ ℒ) ∧
       entropyFiltration W X ∈ ℒ ∧ entropyFiltration W Y ∈ ℒ := by
@@ -165,7 +165,7 @@ private theorem xMembership_7 {X Y : MixedSampleSpace → σ → ZMod (p ^ n)} (
     exact coneInProof_45.spanMembership fun α _ => hmem (Sum.inr α) _ (Cone.gen (Or.inr (Or.inr rfl)))
 
 omit [W.IsDense] [DecidableEq σ] in
-private theorem coneMembership_2 {ℒ : Set W.M.F} (coneInProof_45 : SmulBoxMatrixInfixlData ℒ) {X : MixedSampleSpace → σ → ZMod (p ^ n)}
+private theorem coneMembership_2 {ℒ : Set W.M.F} (coneInProof_45 : IsPairingAdditiveCone ℒ) {X : MixedSampleSpace → σ → ZMod (p ^ n)}
     (hm : ∀ α (a : ℕ → ℝ → ℝ≥0), ZeroFreeHalfPlane.MeasurableCondition n a → ZeroFreeHalfPlane.spanRange S n a (fun ω => X ω α) ∈ ℒ)
     {a : σ → ℕ → ℝ → ℝ≥0} (ha : ∀ α, ZeroFreeHalfPlane.MeasurableCondition n (a α)) : ZeroFreeHalfPlane.Cone.lNeCard S n a X ∈ ℒ :=
   coneInProof_45.spanMembership fun α _ => hm α _ (ha α)

@@ -244,13 +244,13 @@ variable {κ : Type} [Fintype κ] [DecidableEq κ] {e f : κ → W} {d : κ → 
 
 theorem PosRangeIdentityDecAltData.appEqRel (alt : ∀ u v, β u v = -β v u) (nd : ∀ u,
     (∀ v, β u v = 0) → u = 0)
-    (G : PosRangeIdentityDecAltData β e f d) {w : W} (finsuppStrictBound : w ≠ 0) (hw : ∀ j, β w (e j) = 0 ∧
+    (G : PosRangeIdentityDecAltData β e f d) {w : W} (argumentInProof_399 : w ≠ 0) (hw : ∀ j, β w (e j) = 0 ∧
       β w (f j) = 0) :
     ∃ (e' f' : Option κ → W) (d' : Option κ → ℕ), PosRangeIdentityDecAltData β e' f' d' := by
   classical
   let C : W → Prop := fun u => ∀ j, β u (e j) = 0 ∧ β u (f j) = 0
   have ex : ∃ n : ℕ, n ≠ 0 ∧ ∃ x y, C x ∧ C y ∧ β x y = n := by
-    obtain ⟨y, hy⟩ := not_forall.1 (mt (nd w) finsuppStrictBound)
+    obtain ⟨y, hy⟩ := not_forall.1 (mt (nd w) argumentInProof_399)
     obtain ⟨a, b, u, rfl, hu⟩ := G.dec y
     replace hy : β w u ≠ 0 := by simpa [hw] using hy
     refine ⟨(β w u).natAbs, by simpa using hy, ?_⟩
@@ -314,8 +314,8 @@ theorem sumIdentity_841 [Module.Finite ℤ W] [Module.Free ℤ W] (alt : ∀ u v
             fun w => ⟨0, 0, w, by simp, fun i => i.elim⟩⟩, Nat.zero_le _⟩
       | succ n ih =>
         obtain ⟨κ, _, _, e, f, s, G, hn⟩ := ih
-        obtain ⟨w, hw, finsuppStrictBound⟩ := h κ _ _ e f s G
-        obtain ⟨e', f', s', G'⟩ := G.appEqRel alt nd finsuppStrictBound hw
+        obtain ⟨w, hw, argumentInProof_399⟩ := h κ _ _ e f s G
+        obtain ⟨e', f', s', G'⟩ := G.appEqRel alt nd argumentInProof_399 hw
         exact ⟨_, inferInstance, inferInstance, e', f', s', G', by simpa using hn⟩
     obtain ⟨κ, _, _, e, f, s, G, hn⟩ := key (Module.finrank ℤ W + 1)
     have := (G.linearIndependentGtPow alt).fintype_card_le_finrank

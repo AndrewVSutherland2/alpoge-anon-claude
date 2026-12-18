@@ -48,7 +48,7 @@ theorem lamEqFilter_2 :
   rw [one_mul, Real.norm_of_nonneg (by positivity), Real.norm_of_nonneg (by positivity)]
   nlinarith
 
-theorem filterIdentity_36 {s₁ s₂ : uniformOnInProof} (h₁ : R.FilterExpCondition_2 s₁) (h₂ : R.FilterExpCondition_2 s₂) :
+theorem filterIdentity_36 {s₁ s₂ : IntSeq} (h₁ : R.FilterExpCondition_2 s₁) (h₂ : R.FilterExpCondition_2 s₂) :
     (fun i => ht (s₁ i, s₂ i)) =O[(R.U : Filter ℕ)] R.J := by
   obtain ⟨C₁, b₁⟩ := h₁
   obtain ⟨C₂, b₂⟩ := h₂
@@ -65,7 +65,7 @@ theorem filterIdentity_36 {s₁ s₂ : uniformOnInProof} (h₁ : R.FilterExpCond
     simp only [Nat.cast_natAbs, Int.cast_abs]
     exact max_le (e₁.trans (matrixEqFinitePlace _ (by simp))) (e₂.trans (matrixEqFinitePlace _ (by simp)))
 
-variable {S} {E : ℕ → ArithmeticGaussianGeometry.SupportMonomialDataMatrixDegData S.A k} {N : Fin k → ℤ} {H : ℕ} {c : ℝ≥0} {s₁ s₂ : uniformOnInProof}
+variable {S} {E : ℕ → ArithmeticGaussianGeometry.SupportMonomialDataMatrixDegData S.A k} {N : Fin k → ℤ} {H : ℕ} {c : ℝ≥0} {s₁ s₂ : IntSeq}
 
 namespace OnePointZModCondition
 
@@ -136,14 +136,14 @@ theorem filterIdentity_2 (h : OnePointZModCondition S E N H c) (h₁ : R.FilterE
 
 end OnePointZModCondition
 
-abbrev valuationIdentity_5 (s₁ s₂ : uniformOnInProof) (p : ℕ × Nat.Primes) : ZMod p.2 :=
+abbrev valuationIdentity_5 (s₁ s₂ : IntSeq) (p : ℕ × Nat.Primes) : ZMod p.2 :=
   (s₁ p.1 : ZMod p.2) / (s₂ p.1 : ZMod p.2)
 
-abbrev powLeDist (N : Fin k → ℤ) (u : Fin k → S.TorCondition) (s₁ s₂ : uniformOnInProof) : S.TorCondition := fun p =>
+abbrev powLeDist (N : Fin k → ℤ) (u : Fin k → S.TorCondition) (s₁ s₂ : IntSeq) : S.TorCondition := fun p =>
   evalIdentity_7 (K := AlgebraicClosure (ZMod p.2)) p.2 (fun v => onePointAlgebraicClosure (N v : ZMod p.2)) (fun v => u v p)
     (onePointAlgebraicClosure (valuationIdentity_5 s₁ s₂ p))
 
-theorem zModNeZero_3 {u : uniformOnInProof} (hu : R.FilterExpCondition_2 u) (h0 : ∀ᶠ i in (R.U : Filter ℕ), u i ≠ 0) :
+theorem zModNeZero_3 {u : IntSeq} (hu : R.FilterExpCondition_2 u) (h0 : ∀ᶠ i in (R.U : Filter ℕ), u i ≠ 0) :
     ∀ᶠ p in R.filterPrimes, (u p.1 : ZMod p.2) ≠ 0 := by
   filter_upwards [R.filterPrimes_2 u hu h0] with p hp e
   exact hp ((ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 e)
@@ -171,7 +171,7 @@ theorem OnePointZModCondition.polynomialIdentity (h : OnePointZModCondition S E 
     refine (hEvalEvalNonneg i t).trans ((Real.le_norm_self _).trans (hi.trans ?_))
     rw [one_mul, Real.norm_of_nonneg (by positivity)])
   have unit : ∀ v, ∀ᶠ p in R.filterPrimes, ((s₁ p.1 - N v * s₂ p.1 : ℤ) : ZMod p.2) ≠ 0 := fun v =>
-    zModNeZero_3 (by convert h₁.add ((UltrafilterFilterAtTopUniformOnData.cGt (N v)).mul h₂).existsCharZeroIsAlgClosed using 1; ext; simp
+    zModNeZero_3 (by convert h₁.add ((UltrafilterFilterAtTopUniformOnData.cGt (N v)).mul h₂).neg using 1; ext; simp
       [sub_eq_add_neg]) (hs.mono fun i hi => sub_ne_zero.2 (hi.2 v))
   have four : (fun i => 4 * ((E i).sumR : ℝ)) =o[(R.U : Filter ℕ)] fun i => (S.lam i : ℝ) ^ 2 := by
     refine (h.filterIdentity_22.const_mul_left 4).trans_isLittleO ?_

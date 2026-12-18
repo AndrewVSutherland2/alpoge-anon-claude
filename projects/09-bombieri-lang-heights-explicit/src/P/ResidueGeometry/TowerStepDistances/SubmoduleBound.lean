@@ -18,10 +18,10 @@ open RadialMetricAction ENNRealIsDenseTheory
 private theorem addIdentity_187 {n j : ℕ} (hj : j < n) : ex n j = ex n (j + 1) + 1 + 1 := by unfold ex; omega
 private theorem valuePos_29 (n j : ℕ) : ex n j = (ex n j - 1) + 1 := by unfold ex; omega
 private theorem sumLeCard (n j : ℕ) : ex n j + 1 ≤ 2 * n + 51 := by unfold ex; omega
-private theorem addBound_181 (s : Sc) (n C₀ k : ℕ) : s.algebraMapIdentity n C₀ ≤ s.logHeightLeFinrank_2 n C₀ (k + 1) :=
+private theorem addBound_181 (s : Sc) (n C₀ k : ℕ) : s.algebraMapIdentity n C₀ ≤ s.powAddTwo n C₀ (k + 1) :=
   (Nat.le_self_pow k.succ_ne_zero _).trans (Nat.le_add_right _ _)
 private theorem lamIdentity_22 {s : Sc} {n C₀ p : ℕ} (h : PowBoundAddBoundLamSqLeData s n C₀ p) (a : ℕ) :
-    √(s.lam ^ 2 / s.matrixZMod (2 * a)) = s.erImpl a * s.lam := by
+    √(s.lam ^ 2 / s.tPowNNReal (2 * a)) = s.erImpl a * s.lam := by
   have ht : 0 < s.t := by linarith [h.hLe_6]
   have := h.lamStrictBound
   rw [(h.matrixZModEqPow _).2, Real.sqrt_eq_iff_mul_self_eq (by positivity) (by unfold Sc.erImpl; positivity), Sc.erImpl, inv_pow]
@@ -31,17 +31,17 @@ variable (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀)
 include h₀
 theorem _root_.Arithmetic.AbsoluteValueCastCondition.arithmeticSubIff_13
     [Arithmetic.AbsoluteValueCastCondition.Bd (n : ℝ)] [Arithmetic.AbsoluteValueCastCondition.Bd (C₀ : ℝ)] : ∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : DigitLevelRules W n s.lam s.subringMembership)
-    (j : ℕ), j < n → ∀ (δ : ℝ) (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → W.M.F), submoduleInProof_7 T j δ yo →
-    PderivGtCondition T s j δ (s.logHeightLeFinrank_2 n C₀ (ex n j)) yo → SubmoduleZModIndepLamData T j (10 * δ + 1) (2 * s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1)) yo := by
+    (j : ℕ), j < n → ∀ (δ : ℝ) (yo : (MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n j + 1))) → W.M.F), submoduleInProof_7 T j δ yo →
+    PderivGtCondition T s j δ (s.powAddTwo n C₀ (ex n j)) yo → SubmoduleZModIndepLamData T j (10 * δ + 1) (2 * s.powAddTwo n C₀ (ex n (j + 1) + 1)) yo := by
   filter_upwards [Arithmetic.AbsoluteValueCastCondition.subIff_12 n h₀,
     Arithmetic.AbsoluteValueCastCondition.arithmeticSubIff n (by omega : 1 ≤ C₀)] with s num mulEqCard p W _ T j hj δ yo hS hP
   have h := num p
   have hq := h.logBound_75 (sumLeCard n j)
-  have subMemQ := fun (Y : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j))) hY =>
+  have subMemQ := fun (Y : MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n j))) hY =>
     (mulEqCard _ Y (by rw [valuePos_29 n j]; exact addBound_181 s n C₀ _) hY).2 p
   have hδ : 0 ≤ δ := by
-    obtain ⟨E, subInProof_14, -⟩ := isRatLeSqrt (ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) (Z := fun _ => ()) ⟨∅, fun _ _ _ => rfl⟩
-    obtain ⟨E', eInProof, hElim_2⟩ := isRatLeSqrt (ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) subInProof_14.1
+    obtain ⟨E, subInProof_14, -⟩ := isRatLeSqrt (ZMod (s.powAddTwo n C₀ (ex n j + 1))) (Z := fun _ => ()) ⟨∅, fun _ _ _ => rfl⟩
+    obtain ⟨E', eInProof, hElim_2⟩ := isRatLeSqrt (ZMod (s.powAddTwo n C₀ (ex n j + 1))) subInProof_14.1
     exact dist_nonneg.trans (hS.up E' E (finTwoArrowEquivLinearIndependent eInProof subInProof_14 hElim_2))
   refine ⟨fun X V hX hi hV => (distLeAdd_7 h hj hq hS hP subMemQ ?_ hX hi hV).trans (by linarith),
     fun X E hu => (distLeAdd_10 h hj hq hS hP subMemQ ?_ hu).trans (by linarith)⟩
@@ -50,11 +50,11 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.arithmeticSubIff_13
     exact_mod_cast h.powBoundInProof_144 _
 theorem _root_.Arithmetic.AbsoluteValueCastCondition.existsSubIffIsDense (a' : ℕ)
     [Arithmetic.AbsoluteValueCastCondition.Bd (n : ℝ)] [Arithmetic.AbsoluteValueCastCondition.Bd (C₀ : ℝ)] (hAddLeArithmetic_2 : 6 * a' + 9 ≤ Arithmetic.AbsoluteValueCastCondition.subringInProof.al) : ∃ r a : ℕ, r = 2 * a' + 2 ∧ a = 6 * a' + 8 ∧ (∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : DigitLevelRules W n s.lam s.subringMembership) (j : ℕ), j < n → ∀ (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → W.M.F)
-    (X : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) (X' : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1))),
-    submoduleInProof_7 T j (s.erImpl a * s.lam) yo → SubmoduleZModIndepLamData T j (s.erImpl a * s.lam) (2 * s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1)) yo →
+    (T : DigitLevelRules W n s.lam s.subringMembership) (j : ℕ), j < n → ∀ (yo : (MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n j + 1))) → W.M.F)
+    (X : MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n j + 1))) (X' : MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n (j + 1) + 1))),
+    submoduleInProof_7 T j (s.erImpl a * s.lam) yo → SubmoduleZModIndepLamData T j (s.erImpl a * s.lam) (2 * s.powAddTwo n C₀ (ex n (j + 1) + 1)) yo →
     IsUniformLocal (pairVariables X X') →
-    let v := projFixedByStabilizer X' (s.matrixZMod r • yo X ⊞₂ s.lamIdentity • entropyFiltration W (mvPolynomialPolynomial_2 X (lieLeNorm X')))
+    let v := projFixedByStabilizer X' (s.tPowNNReal r • yo X ⊞₂ s.lamIdentity • entropyFiltration W (mvPolynomialPolynomial_2 X (lieLeNorm X')))
     radius (polynomialIff v) ≤ s.erImpl a * s.lam →
     ∃ yh, SubmoduleSubmoduleConditionCondition T j (s.erImpl a' * s.lam) yh ∧ ∀ E, FilterPrimesPrimesCondition s E (lieLeNorm X') → dist v (yh E) ≤ s.erImpl a' * s.lam) := by
   refine ⟨2 * (a' + 1), 2 * (a' + 1) + (2 * (2 * (a' + 1)) + 1) + 1, by omega, by omega, ?_⟩
@@ -73,12 +73,12 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.existsSubIffIsDense (a' : �
   have ht : 0 < s.t := by linarith [h.hLe_6]
   obtain ⟨E₀, eqvInProof_53, hSubmoduleDistinct_4⟩ := (mulEqCard _ X' (addBound_181 s n C₀ _) (indepIff.1 hu).2.1).2 p
   obtain ⟨ρ₁, ρ₂⟩ := h.matrixZModEqPow r
-  have e₁ : 10 * (s.matrixZMod r * (s.erImpl (r + (2 * r + 1) + 1) * s.lam)) ≤ s.erImpl (a' + 1) * s.lam := by
+  have e₁ : 10 * (s.tPowNNReal r * (s.erImpl (r + (2 * r + 1) + 1) * s.lam)) ≤ s.erImpl (a' + 1) * s.lam := by
     have := anti (show a' + 1 + r + 1 ≤ r + (2 * r + 1) + 1 by omega)
     calc _ = 10 * s.t ^ r * s.erImpl (r + (2 * r + 1) + 1) * s.lam := by rw [ρ₂]; ring
       _ ≤ 10 * s.t ^ r * s.erImpl (a' + 1 + r + 1) * s.lam := by gcongr
       _ ≤ _ := by gcongr
-  have e₂ : √(2 * (3 * s.matrixZMod r * s.lam * s.t) * (5 * (s.matrixZMod r * (s.erImpl (r + (2 * r + 1) + 1) * s.lam)))) ≤
+  have e₂ : √(2 * (3 * s.tPowNNReal r * s.lam * s.t) * (5 * (s.tPowNNReal r * (s.erImpl (r + (2 * r + 1) + 1) * s.lam)))) ≤
       s.erImpl (a' + 1) * s.lam := by
     refine Real.sqrt_le_iff.2 ⟨(mul_pos (pos _) hl).le, ?_⟩
     calc _ = 30 * s.t ^ (2 * r + 1) * s.erImpl (r + (2 * r + 1) + 1) * s.lam ^ 2 := by rw [ρ₂]; ring
@@ -92,10 +92,10 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.existsSubIffIsDense (a' : �
   exact ⟨yh, hM.mono fin, fun E hE => (hd E hE).trans fin⟩
 theorem _root_.Arithmetic.AbsoluteValueCastCondition.distLeLam_4 (a' : ℕ)
     [Arithmetic.AbsoluteValueCastCondition.Bd (n : ℝ)] [Arithmetic.AbsoluteValueCastCondition.Bd (C₀ : ℝ)] (hAddLeArithmetic_2 : 2 * a' + 3 ≤ Arithmetic.AbsoluteValueCastCondition.subringInProof.al) : ∃ r : ℕ, r = 2 * a' + 2 ∧ (∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : DigitLevelRules W n s.lam s.subringMembership) (j : ℕ), j < n → ∀ (X' : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1))) (V : MixedSampleSpace → ℤ),
-    IsUniformLocal X' → Indep X' V → MatrixPosCardBitsData s n C₀ V → (∀ ω, |(V ω : ℝ)| ≤ s.logHeightLeFinrank_2 n C₀ (ex n (j + 1))) →
+    (T : DigitLevelRules W n s.lam s.subringMembership) (j : ℕ), j < n → ∀ (X' : MixedSampleSpace → ZMod (s.powAddTwo n C₀ (ex n (j + 1) + 1))) (V : MixedSampleSpace → ℤ),
+    IsUniformLocal X' → Indep X' V → MatrixPosCardBitsData s n C₀ V → (∀ ω, |(V ω : ℝ)| ≤ s.powAddTwo n C₀ (ex n (j + 1))) →
     ∃ E₀, FilterPrimesPrimesCondition s E₀ (lieLeNorm X') ∧ ∀ E, FilterPrimesPrimesCondition s E V →
-      dist (projFixedByStabilizer V (s.matrixZMod r • T.q j E₀ ⊞₂ s.lamIdentity • entropyFiltration W (mvPolynomialPolynomial_2 X' V))) (s.lamIdentity • T.G (j + 1) E) ≤ s.erImpl a' * s.lam) := by
+      dist (projFixedByStabilizer V (s.tPowNNReal r • T.q j E₀ ⊞₂ s.lamIdentity • entropyFiltration W (mvPolynomialPolynomial_2 X' V))) (s.lamIdentity • T.G (j + 1) E) ≤ s.erImpl a' * s.lam) := by
   refine ⟨2 * (a' + 1), by omega, ?_⟩
   filter_upwards [Arithmetic.AbsoluteValueCastCondition.subIff_12 n h₀,
     Arithmetic.AbsoluteValueCastCondition.arithmeticSubIff n (by omega : 1 ≤ C₀),
@@ -108,14 +108,14 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.distLeLam_4 (a' : ℕ)
   obtain ⟨L₀, eInProof_2, hSubmoduleDistinct_3⟩ := hV.2 p
   obtain ⟨ρ₁, ρ₂⟩ := h.matrixZModEqPow (2 * (a' + 1))
   have hP0 : (0 : ℝ) ≤ ((p.1 : ℕ) : ℝ) ^ n := by positivity
-  have hle : (p.1 : ℕ) ^ n ≤ s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1) := by
+  have hle : (p.1 : ℕ) ^ n ≤ s.powAddTwo n C₀ (ex n (j + 1) + 1) := by
     exact_mod_cast (by linarith [h.powLeAdd_5 (ex n (j + 1)), h.powBoundInProof_87] :
-      ((p.1 : ℕ) : ℝ) ^ n ≤ s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1))
-  have hmqImpl : (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1)) : ℝ) / s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1) ≤ s.J⁻¹ ^ 5 := by
+      ((p.1 : ℕ) : ℝ) ^ n ≤ s.powAddTwo n C₀ (ex n (j + 1) + 1))
+  have hmqImpl : (s.powAddTwo n C₀ (ex n (j + 1)) : ℝ) / s.powAddTwo n C₀ (ex n (j + 1) + 1) ≤ s.J⁻¹ ^ 5 := by
     refine h.addBound_22 (by exact_mod_cast NeZero.pos _) (le_trans ?_ (h.ratio _))
     have : 0 < s.J := by linarith [h.powBoundInProof_9]
     gcongr
-    linarith [Nat.cast_nonneg (α := ℝ) (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1)))]
+    linarith [Nat.cast_nonneg (α := ℝ) (s.powAddTwo n C₀ (ex n (j + 1)))]
   obtain ⟨E₀, distInProof_12, hd⟩ := maximalIdealIdentity_2 h (T := T) hj (h.hLogBound_14 _ (sumLeCard n (j + 1))) (h.powBoundInProof_144 _) hle ρ₁
     (by rw [ρ₂]; linarith) hX hi hm hmqImpl eInProof_3 hSubmoduleDistinct_5 eInProof_2 hSubmoduleDistinct_3
   refine ⟨E₀, distInProof_12, fun E hE => (hd E hE).trans ?_⟩

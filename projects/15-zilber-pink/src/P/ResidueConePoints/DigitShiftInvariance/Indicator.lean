@@ -140,7 +140,7 @@ theorem indicatorEqCard (N : Finset (OnePoint (ZMod p))) (hk : N.card ≠ 0) (s 
     have hμ0 : 0 < μ := zero_lt_one.trans_le hμ.1
     by_cases h : 2 * μ ≤ k * (f μ : ℝ)
     · obtain ⟨hb, he, hl⟩ := hbig μ hμ0 h
-      have rEqZero : indicatorInProof_16 k f μ ≠ 0 := by
+      have argumentInProof_438 : indicatorInProof_16 k f μ ≠ 0 := by
         rw [hb]
         intro h0
         rw [h0] at h
@@ -148,7 +148,7 @@ theorem indicatorEqCard (N : Finset (OnePoint (ZMod p))) (hk : N.card ≠ 0) (s 
         linarith
       apply NNReal.eq
       have hle : measurableNNReal k (indicatorInProof_16 k f) μ ≤ indicatorInProof_16 k f μ := maxLeTsubLeSelfLe k _ μ
-      rw [Set.indicator_of_mem (show μ ∈ {μ | indicatorInProof_16 k f μ ≠ 0} from rEqZero)]
+      rw [Set.indicator_of_mem (show μ ∈ {μ | indicatorInProof_16 k f μ ≠ 0} from argumentInProof_438)]
       simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
       push_cast [NNReal.coe_sub hle, Real.coe_toNNReal _ hμ0.le]
       rw [he, hb]
@@ -233,13 +233,13 @@ theorem distLeCard_34 (N : Finset (OnePoint (ZMod p))) (hk : 3 ≤ N.card) (s : 
   have hOnePointZMod_2 : SignIdentityWittVectorCondition σ a (0 : OnePoint (ZMod p) → ℝ → ℝ≥0) :=
     ⟨hElimIdentity_2.base, fun _ => IsBoundedWeight.const 0, fun t μ h => (h rfl).elim⟩
   have hConstIdentity_3 : SignIdentityWittVectorCondition σ (0 : ℝ → ℝ≥0) b := ⟨IsBoundedWeight.const 0, hElimIdentity_2.completionIdentity, hElimIdentity_2.supp⟩
-  have hAlgebraMapNeSubNeZero : SignIdentityWittVectorCondition σ c (0 : OnePoint (ZMod p) → ℝ → ℝ≥0) :=
+  have argumentInProof_404 : SignIdentityWittVectorCondition σ c (0 : OnePoint (ZMod p) → ℝ → ℝ≥0) :=
     ⟨hc, fun _ => IsBoundedWeight.const 0, fun t μ h => (h rfl).elim⟩
   have hFieldIdentity_6 : field B a b = field B a 0 ⊞₂ field B 0 b := by
     have h := SignIdentityWittVectorCondition.fieldIdentity_5 B hOnePointZMod_2 hConstIdentity_3
     simpa using h
   have hFieldIdentity_9 : field B g₂ 0 = field B a 0 ⊞₂ field B c 0 := by
-    have h := SignIdentityWittVectorCondition.fieldIdentity_5 B hOnePointZMod_2 hAlgebraMapNeSubNeZero
+    have h := SignIdentityWittVectorCondition.fieldIdentity_5 B hOnePointZMod_2 argumentInProof_404
     rwa [hac, add_zero] at h
   have hV : field B g₂ 0 = V B g₂ := by
     unfold field
@@ -302,7 +302,7 @@ theorem distLeCard_34 (N : Finset (OnePoint (ZMod p))) (hk : 3 ≤ N.card) (s : 
       exact pow_le_pow_left₀ (hLogIdentity_31 μ hμ) (hDle μ hμ) 2
   have hn2 : dist (field B c 0) 0 ≤ X * √(Real.log p) := by
     apply distLeMul_60 hX
-    have hsq := SignIdentityWittVectorCondition.fieldEqIntegral B hAlgebraMapNeSubNeZero
+    have hsq := SignIdentityWittVectorCondition.fieldEqIntegral B argumentInProof_404
     unfold radius at hsq
     rw [hsq, ← hm]
     refine integralLeReal_4 B (fun μ => ?_) (fun μ hμ => ?_)

@@ -44,10 +44,10 @@ theorem liftCondition_184 : LiftCondition_185 := by
   intro locInProof_62 hBMemW M d t n C hF K _ _ e e' T hd he heImpl hT
   obtain ⟨G, hG0Impl, hRenameIdentity, hDiscr_6⟩ := hF K hd e he
   obtain ⟨s, hs, hsTImpl⟩ := cardDistinct_7 e T hT
-  obtain ⟨x, hxs, hEvalNeZero⟩ := mvPolynomialNeZero_55 G hG0Impl hRenameIdentity s hs
+  obtain ⟨x, hxs, argumentInProof_412⟩ := mvPolynomialNeZero_55 G hG0Impl hRenameIdentity s hs
   have hxe : ∀ i a, x i ≠ e a := fun i ↦ (hsTImpl _ (hxs i)).2
   obtain ⟨hcountImpl, hnInProof⟩ := locInProof_62 K M _ e e' x he heImpl hxe
-  have hmainImpl := hDiscr_6 x hxe hEvalNeZero
+  have hmainImpl := hDiscr_6 x hxe argumentInProof_412
   have hb := hBMemW K M e he
   have hb' := hBMemW K M e' heImpl
   rw [Finset.sum_sub_distrib] at hcountImpl

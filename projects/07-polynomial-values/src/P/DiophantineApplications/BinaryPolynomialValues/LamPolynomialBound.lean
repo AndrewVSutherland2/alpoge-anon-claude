@@ -122,20 +122,20 @@ theorem lamPolynomialBound : ArithmeticDeductionCondition_4 := by
     exact hnot (Or.inl ⟨hu0, not_lt.1 h, hcvImpl⟩)
   have hLamEqBy : ∀ a : ℝ, 0 < a → 0 < finInf f lam μ a →
       κ * V ^ (lam : ℝ) < |U - a * V ^ (lam : ℝ)| := by
-    intro a ha charZeroSubEqZero
+    intro a ha argumentInProof_395
     by_contra h
-    exact hnot (Or.inr ⟨a, ha, charZeroSubEqZero, not_lt.1 h, hcvImpl⟩)
+    exact hnot (Or.inr ⟨a, ha, argumentInProof_395, not_lt.1 h, hcvImpl⟩)
   set w : ℝ := U / V ^ (lam : ℝ) with hw
   have hw1 : κ ≤ w := (le_div_iff₀ hVl).2 hULeLam.le
   have hw2Impl : w ≤ A := (div_le_iff₀ hVl).2 hMem_23
   have hPowIdentity_11 : ∀ a : ℝ, 0 < a →
       0 < ((cardGt_3 f lam μ).map (algebraMap ℚ ℝ)).rootMultiplicity a → κ ≤ |w - a| := by
-    intro a ha charZeroSubEqZero
+    intro a ha argumentInProof_395
     have heq : w - a = (U - a * V ^ (lam : ℝ)) / V ^ (lam : ℝ) := by
       rw [hw]
       field_simp
     rw [heq, abs_div, abs_of_pos hVl, le_div_iff₀ hVl]
-    exact (hLamEqBy a ha charZeroSubEqZero).le
+    exact (hLamEqBy a ha argumentInProof_395).le
   have padicValNatInProof_3 := hE w hw1 hw2Impl hPowIdentity_11
   have happ := hc U V (by rw [abs_of_pos hU0Impl]; exact hMem_23) hcvImpl
   have hlowImpl : e / 2 * V ^ (μ : ℝ) ≤ |aeval ![U, V] f| := by

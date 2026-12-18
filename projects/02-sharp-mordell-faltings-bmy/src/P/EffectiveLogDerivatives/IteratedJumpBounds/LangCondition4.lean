@@ -64,10 +64,10 @@ theorem langCondition_15 : LangCondition_15 := by
   set d := finrank ℚ F
   set c := g + d
   obtain ⟨p, q, hpq, hyS⟩ := hS g P T f hP hind hq
-  have rangeConst : c ≤ G c := hG.bLePow 1 c
+  have rangeConst : c ≤ G c := hG.le_iterate 1 c
   have hgcImpl : G g ≤ G c := hG.1 (by omega)
   have hG1Impl : G g ≤ G^[1] c := hgcImpl
-  have hHgIdentity_2 : 2 * G c ≤ G^[2] c := hG.mulLeMax (i := 1) (by have := hG.addBound_4 c; simp; omega) le_rfl
+  have hHgIdentity_2 : 2 * G c ≤ G^[2] c := hG.mul_le_iterate_succ (i := 1) (by have := hG.addBound_4 c; simp; omega) le_rfl
   have hHmono_3 : G (2 * G c) ≤ G^[3] c := hG.powBoundInProof_4 hHgIdentity_2
   rcases hyS F y hy with hE | hS1
   · exact Or.inl (exceptionalInProof (hL.le hG1Impl (by norm_num)) hE)
@@ -90,15 +90,15 @@ theorem langCondition_15 : LangCondition_15 := by
       _ = (G g : ℝ) * (1 + (logHeight fun i => aeval y (p i)) / d) * d := by
         field_simp
   · have hm : m ≤ g := by have := h𝒞.1; omega
-    have h2 : 2 * G g ≤ G^[2] g := hG.mulLeMax (i := 1) (by have := hG.addBound_4 g; simp; omega) le_rfl
-    have hm2Impl : m ≤ G^[2] g := by have := hG.bLePow 2 g; omega
-    have h3 : 2 * G g * m ≤ G' g := hL.le (hG.mulLeMax h2 hm2Impl) (by norm_num)
+    have h2 : 2 * G g ≤ G^[2] g := hG.mul_le_iterate_succ (i := 1) (by have := hG.addBound_4 g; simp; omega) le_rfl
+    have hm2Impl : m ≤ G^[2] g := by have := hG.le_iterate 2 g; omega
+    have h3 : 2 * G g * m ≤ G' g := hL.le (hG.mul_le_iterate_succ h2 hm2Impl) (by norm_num)
     exact_mod_cast h3
-  · have h4 : 1 + G (2 * G c) ≤ G^[4] c := hG.add_memInProof (hG.up (show 1 ≤ G^[3] c by
-      have := hG.bLePow 3 c; have := hG.addBound_4 c; have := hG.powLeSize (i := 1) (j := 3) (b := c) (by norm_num) le_rfl; simp at *; omega) le_rfl) hHmono_3
-    have h5 : 2 * G g ≤ G^[5] c := hG.mulLeMax (hG.up (show 2 ≤ G^[1] c by have := hG.addBound_4 c; simp; omega)
+  · have h4 : 1 + G (2 * G c) ≤ G^[4] c := hG.add_le_iterate_succ (hG.up (show 1 ≤ G^[3] c by
+      have := hG.le_iterate 3 c; have := hG.addBound_4 c; have := hG.iterate_mono (i := 1) (j := 3) (b := c) (by norm_num) le_rfl; simp at *; omega) le_rfl) hHmono_3
+    have h5 : 2 * G g ≤ G^[5] c := hG.mul_le_iterate_succ (hG.up (show 2 ≤ G^[1] c by have := hG.addBound_4 c; simp; omega)
       (by norm_num)) (hG.up hG1Impl (by norm_num))
-    have h6Impl : 2 * G g * (1 + G (2 * G c)) ≤ G' c := hL.le (hG.mulLeMax h5 (hG.up h4 (by norm_num))) (by norm_num)
+    have h6Impl : 2 * G g * (1 + G (2 * G c)) ≤ G' c := hL.le (hG.mul_le_iterate_succ h5 (hG.up h4 (by norm_num))) (by norm_num)
     exact_mod_cast h6Impl
 
 end Arithmetic.Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory

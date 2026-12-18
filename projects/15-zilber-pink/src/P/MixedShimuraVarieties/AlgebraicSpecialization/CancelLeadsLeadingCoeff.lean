@@ -156,8 +156,8 @@ theorem aevalEqZero_4 [Fintype α] {R : ℕ} {f : MvPolynomial (Option α) ℤ} 
 
 theorem ackMembership [IsAlgClosed Ω] [Fintype α] {R : ℕ} (hR : IsLarge R) (hα : Fintype.card α ≤ R) {a : α → ℂ} (u : ℂ) {x : α → Ω}
     (h : intermediateFieldInProof (iteratedTower 5 R) a x) : ∃ y, intermediateFieldInProof R (fun o : Option α => o.elim u a) fun o => o.elim y x := by
-  have finsuppStrictBound : ((R + 1) ^ 2) ^ (R + 3) ≤ iteratedTower 5 R :=
-    Le.pow (Le.pow (j := 1) (Le.add (Le.subInProof_2 le_rfl) Le.ackBound) Le.ackBound) (Le.add (Le.subInProof_2 le_rfl) Le.ackBound) hR
+  have argumentInProof_399 : ((R + 1) ^ 2) ^ (R + 3) ≤ iteratedTower 5 R :=
+    Le.pow (Le.pow (j := 1) (Le.add (Le.subInProof_2 le_rfl) Le.of_le_65536) Le.of_le_65536) (Le.add (Le.subInProof_2 le_rfl) Le.of_le_65536) hR
   have w1Impl : R + 3 ≤ (R + 1) ^ 2 := by have : 65536 ≤ R := hR; nlinarith
   have co := fun f u => @aevalEqZero_4 α _ R f u hα
   generalize (R + 1) ^ 2 = W, iteratedTower 5 R = Z at *
@@ -186,7 +186,7 @@ theorem ackMembership [IsAlgClosed Ω] [Fintype α] {R : ℕ} (hR : IsLarge R) (
   rw [optionEquivLeftEqAeval_5] at f2 ⊢
   have p1 : W ≤ W ^ (i + 1) := Nat.le_self_pow (Nat.succ_ne_zero i) W
   refine polynomialIdentity (N := R + 1) (Y := W ^ (i + 1)) (Y' := W ^ (i + 1 + 1)) (fun g v => h.2 g (submoduleInProof_220 v ((Nat.pow_le_pow_right
-    (by omega) (by omega)).trans finsuppStrictBound))) (fun f v1 v2 v3 gLePow => ?_) _ le_rfl W _ (by
+    (by omega) (by omega)).trans argumentInProof_399))) (fun f v1 v2 v3 gLePow => ?_) _ le_rfl W _ (by
       rw [pow_succ' W (i + 1)]; exact le_trans (by rw [mul_add_one, add_mul, add_mul]; omega) (Nat.mul_le_mul_right _ w1Impl))
     (Nat.lt_succ_of_le (co f f1).1) (co f f1).2 f2
   have := not_lt.1 fun v => g2 ((hG _ _).2 ⟨f, v, v2, v3, gLePow⟩)
@@ -201,7 +201,7 @@ theorem lNeCard [IsAlgClosed Ω] [Fintype α] {a : α → ℂ} {x : α → Ω} (
       exact _root_.funext (Sum.rec (fun _ => rfl) fun i : Fin 0 => i.elim0)
   | succ n ih =>
     intro R hR c b h
-    obtain ⟨y, hy⟩ := ih _ (hR.mapDomainEqDegree 5) (le_trans (by omega) (SiegelOptimalBounds.xBound 5 R)) (Fin.tail b) (by rwa [SiegelOptimalBounds.addIdentity_19])
+    obtain ⟨y, hy⟩ := ih _ (hR.iteratedTower 5) (le_trans (by omega) (SiegelOptimalBounds.xBound 5 R)) (Fin.tail b) (by rwa [SiegelOptimalBounds.addIdentity_19])
     obtain ⟨z, hz⟩ := ackMembership hR (by simp; omega) (b 0) hy
     refine ⟨Fin.cons z y, ?_⟩
     convert hz.comp le_rfl (Sum.elim (fun i => some (.inl i)) (Fin.cons none fun j => some (.inr j))) using 1 <;>
@@ -223,10 +223,10 @@ theorem intermediateFieldIff {β : Type} [Fintype α] [Fintype β] {R : ℕ} (hR
   have e : ∀ P, aeval (fun i => IsScalarTower.toAlgHom ℂ F (AlgebraicClosure F) (x i)) P = 0 ↔ P ∈ q' := fun P => by
     rw [← comp_aeval_apply, map_eq_zero, hx]
   have tendstoGtAtTop : 65536 ≤ R := hR
-  have r1 : 3 * R ≤ iteratedTower 1 R := Le.mul Le.ackBound (Le.subInProof_2 le_rfl) hR
+  have r1 : 3 * R ≤ iteratedTower 1 R := Le.mul Le.of_le_65536 (Le.subInProof_2 le_rfl) hR
   have r2 : iteratedTower (5 * Fintype.card β) (iteratedTower 1 R) ≤ E 2 R :=
     (SiegelOptimalBounds.addIdentity_19 _ 1 R).trans_le ((SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (by omega) R).trans (SiegelOptimalBounds.isHomogeneousEqMatrix hR le_rfl))
-  obtain ⟨y, hy⟩ := lNeCard _ _ (hR.mapDomainEqDegree 1) (by omega) (b ∘ (Fintype.equivFin β).symm) (((famEqConstantCoeff h.1 e).1 h).comp r2 id)
+  obtain ⟨y, hy⟩ := lNeCard _ _ (hR.iteratedTower 1) (by omega) (b ∘ (Fintype.equivFin β).symm) (((famEqConstantCoeff h.1 e).1 h).comp r2 id)
   refine ⟨_, _, _, _, y ∘ Fintype.equivFin β, ?_, e⟩
   convert hy.comp (SiegelOptimalBounds.xBound 1 R) (Sum.map id (Fintype.equivFin β)) using 1 <;>
     exact _root_.funext (Sum.rec (fun _ => rfl) fun j => by simp)

@@ -123,7 +123,7 @@ theorem padicValIntBound_3 {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegre
   have hrk : T.localRank I = 𝔟.rank := by rw [hpure.2, SaturatedFamily.tendstoNhdsUniqueEq 𝔟 hp]
   have hIntegrableOnEqBy : I ≤ T.o.pow Unit := hpure.1.2.1
   have hg : (zMod_9 u).det ≠ 0 := by simp [zMod_9, Matrix.det_fin_two]
-  set hTermAevalIdentity : A.M.Sub (Fin n) := 𝔟.supportMemIdeal (zMod_9 u) n with hLogIdentity_41
+  set hTermAevalIdentity : A.M.Sub (Fin n) := 𝔟.truncComap (zMod_9 u) n with hLogIdentity_41
   have hN : ArithmeticGaussianGeometry.rationalImage (PadicValIntPureTheory.shift n) hTermAevalIdentity ≤ hTermAevalIdentity := by
     rw [ArithmeticGaussianGeometry.rationalImage, PadicValIntPureTheory.shiftIdentity_3]
     exact SaturatedFamily.chartMatrixLe 𝔟 hg Polynomial.X n

@@ -128,9 +128,9 @@ theorem powIdentity_325 {s : FieldPointAbsoluteValueStrictData} (hu : Arithmetic
   level S := by
     classical
     choose a b hb hab using fun x : F => supportedNeAeval hT x
-    obtain ⟨K, π, hC, hπ, hValueNeZero, primrecSuccPolynomial, hK⟩ := hu.level (S.biUnion fun x => (a x).coeffs ∪ (b x).coeffs)
-    have hπ' : s.v π ≠ 0 := (Valuation.ne_zero_iff _).2 hValueNeZero
-    refine ⟨subfieldInProof_119 T K, π, fun x hx => ?_, ?_, hValueNeZero, primrecSuccPolynomial, ?_⟩
+    obtain ⟨K, π, hC, hπ, argumentInProof_428, primrecSuccPolynomial, hK⟩ := hu.level (S.biUnion fun x => (a x).coeffs ∪ (b x).coeffs)
+    have hπ' : s.v π ≠ 0 := (Valuation.ne_zero_iff _).2 argumentInProof_428
+    refine ⟨subfieldInProof_119 T K, π, fun x hx => ?_, ?_, argumentInProof_428, primrecSuccPolynomial, ?_⟩
     · refine ⟨a x, b x, fun d => ?_, fun d => ?_, hb x, hab x⟩
       · by_cases h0 : (a x).coeff d = 0
         · rw [h0]

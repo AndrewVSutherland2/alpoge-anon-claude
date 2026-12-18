@@ -356,7 +356,7 @@ private theorem degreeLeTotalDegree {η l : ℝ} (h0 : 0 < η) (h1 : η < 1 / 4)
   have hLNonneg : 0 ≤ lo η l := by unfold lo; positivity
   have h2 := mul_le_mul_of_nonneg_left hw (sq_nonneg (lo η l))
   have h3 : 0 ≤ lo η l ^ 2 * windowMass η * (η / 4 - η ^ 2 / 4) := by
-    have finsuppStrictBound : 0 ≤ windowMass η := by nlinarith
+    have argumentInProof_399 : 0 ≤ windowMass η := by nlinarith
     have : 0 ≤ η / 4 - η ^ 2 / 4 := by nlinarith
     positivity
   calc sumIdentity_22 η l * (1 - η / 4) = lo η l ^ 2 * (3 * η / 4) := by unfold sumIdentity_22 lo hiEnd; ring
@@ -393,14 +393,14 @@ theorem logBoundLtOfLtOfLe : SumIdentityCondition := by
     have e : sumIdentity_22 η l = lo η l * (l * (3 * η / 4)) := by unfold sumIdentity_22 lo hiEnd; ring
     rw [e]
     positivity
-  have finsuppStrictBound : 0 ≤ windowMass η := le_trans (by positivity) hw
+  have argumentInProof_399 : 0 ≤ windowMass η := le_trans (by positivity) hw
   have elimBound_2 : (j : ℝ) + 1 ≤ t := by
     have : ((j + 1 : ℕ) : ℝ) ≤ n := by exact_mod_cast hj
     push_cast at this
     linarith [logBound.order]
   have existsElimIdentityMapDiv : u ^ 2 / 2 ≤ √((2 * j + 1) * windowMass η) := by
     rw [Real.le_sqrt (by positivity) (by positivity)]
-    have : windowMass η ≤ (2 * j + 1) * windowMass η := le_mul_of_one_le_left finsuppStrictBound (by linarith)
+    have : windowMass η ≤ (2 * j + 1) * windowMass η := le_mul_of_one_le_left argumentInProof_399 (by linarith)
     nlinarith
   have aevalEqZero_31 : √((2 * j + 1) * windowMass η) ≤ 2 * u := by
     rw [Real.sqrt_le_left (by positivity)]

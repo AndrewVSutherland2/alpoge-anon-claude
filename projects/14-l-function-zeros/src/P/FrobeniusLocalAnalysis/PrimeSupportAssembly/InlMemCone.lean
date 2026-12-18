@@ -156,7 +156,7 @@ theorem SubalgebraGamPrimitiveElementData.inlMemCone (hH : ZeroFreeHalfPlane.Fie
     show (Fintype.card (Fin subalgebraInProof.I) : ℝ) * Fintype.card subalgebraInProof.w.D * Real.log R.q' ≤ R.Z ^ 4
     rw [Fintype.card_fin, ← ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CardEqNatCardCardAutEqFinrankTheory.cardIdentity_22 subalgebraInProof.w]
     have hl : Real.log R.q' ≤ 2 * subalgebraInProof.x ^ 2 := (Real.log_le_log hPosOfNeZeroIdentity_2 realInProof_54).trans subalgebraInProof.logBound_14
-    have hAlgebraMapNeZero : 0 ≤ Real.log R.q' := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne R.q'))
+    have argumentInProof_405 : 0 ≤ Real.log R.q' := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne R.q'))
     have hdx : (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) ≤ subalgebraInProof.x := by nlinarith
     have hPowEqBy_314 : 2 * subalgebraInProof.x ^ 3 ≤ R.Z := by nlinarith
     calc (subalgebraInProof.I : ℝ) * Fintype.card (L ≃ₐ[ℚ] L) * Real.log R.q' ≤ R.Z * subalgebraInProof.x * (2 * subalgebraInProof.x ^ 2) := by gcongr

@@ -8,7 +8,7 @@ set_option maxSynthPendingDepth 3
 with IsBuchiSequence M x u has u(0) = y (a definability statement over ℤ); here
 M = valueRunBound polyValueAbcConstant is an explicit tower-type function
 (M(r) = G^[99^5](r), G(b) = (b+2)^(b+2) + (b+1)·Σ_{e,H,d,n ≤ b} polyValueAbcConstant e H d n).
-Proved in the source as `Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.squaring_buchiDefinable` (project 05). -/
+Proved in the source as `Arithmetic.AckermannBounds.ExplicitConsequences.squaring_buchiDefinable` (project 05). -/
 
 noncomputable section
 

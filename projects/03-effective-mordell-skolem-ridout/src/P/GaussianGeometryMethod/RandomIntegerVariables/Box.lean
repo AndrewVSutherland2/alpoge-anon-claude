@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.ProjectiveVarieties
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.IntegerVariablesAndPrimeFilters
 
 @[expose] public section
 

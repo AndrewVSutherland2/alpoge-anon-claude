@@ -50,7 +50,7 @@ theorem iioElim (bs : SubringBaseCondition) (colIdentity : ElimMvPolynomialCondi
   generalize (Δ + B + Real.log (1 + ({D.y₀} : Finset _).card) + 2) ^ c₁ = B₁ at *
   generalize ((Δ : ℝ) + B + 2) ^ c = F at *
   clear h₅ h₆ ch l2Impl expLeNorm
-  obtain ⟨-, M0, -, finsuppStrictBound, wr'⟩ := E.pos
+  obtain ⟨-, M0, -, argumentInProof_399, wr'⟩ := E.pos
   replace primrecGtPair := primrecGtPair _ (Finset.mem_singleton_self _)
   obtain ⟨p, p0, mulVecAddMulVecSmul, baseInProof, powBoundInProof_23⟩ := pNeTotalDegree p2 (fun z => primrecGtPair (by rw [z, map_zero])) p3Impl
   obtain ⟨U, q₀, u1, primrecGtUnpair, wittVector, u4⟩ := mapDomainEqDegree _ p Y (Y + Y) p0 (mulVecAddMulVecSmul.trans (Nat.cast_le.1 (p1.trans y1Impl))) (by positivity)

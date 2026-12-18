@@ -35,13 +35,13 @@ private theorem boundedDegreeMvPolynomial_2 {σ : Type} (g : ℕ) : Bounded g (1
   rw [MvPolynomial.support_one]
   simpa using Nat.one_le_two_pow
 
-private theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : ValuationCondition G) (m : ℕ) : (m + 2) ^ 2 ≤ G m :=
+private theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (m : ℕ) : (m + 2) ^ 2 ≤ G m :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 m)
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (m : ℕ) : m ≤ G m :=
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (m : ℕ) : m ≤ G m :=
   le_trans (by nlinarith) (powBoundInProof_49 hG m)
 
-private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {m n : ℕ} (h : m ≤ n) (b : ℕ) :
+private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {m n : ℕ} (h : m ≤ n) (b : ℕ) :
     G^[m] b ≤ G^[n] b := by
   induction n, h using Nat.le_induction with
   | base => exact le_rfl

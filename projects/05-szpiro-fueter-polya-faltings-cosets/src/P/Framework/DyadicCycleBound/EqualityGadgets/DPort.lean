@@ -5,7 +5,7 @@ public import P.Framework.DyadicCycleBound.EqualityGadgets.EquivEqCard
 import P.Framework.DyadicCycleBound.EqualityGadgets.ExistsCardComm
 import P.Framework.DyadicCycleBound.EqualityGadgets.CardPos
 import P.Framework.DyadicCycleBound.EqualityGadgets.ExistsElimCardLam
-import P.Framework.DyadicCycleBound.EqualityGadgets.DerivIdealSheafIteratePowLe
+import P.Framework.DyadicCycleBound.EqualityGadgets.IteratedLevelReduction
 
 @[expose] public section
 
@@ -23,13 +23,13 @@ variable {D D' D'' : Type} [Fintype D] [Fintype D'] [Fintype D''] {hyp : Leveled
 
 lemma SubgroupEquivSubmoduleCondition.reflImpl : SubgroupEquivSubmoduleCondition hyp D D 0 1 1 := iffForallCongrExistsCongr.2 fun c => ⟨c + 1, 0, OrderReductionHypothesesSubmodule.reflImpl c⟩
 
-lemma SubgroupEquivSubmoduleCondition.trans {e e' l l' w w'} (h : SubgroupEquivSubmoduleCondition hyp D D' e l w) (h' : SubgroupEquivSubmoduleCondition hyp D' D'' e' l' w') (hAlgebraMapNeZero : 0 ≤ l) (hl : 0 ≤ l')
+lemma SubgroupEquivSubmoduleCondition.trans {e e' l l' w w'} (h : SubgroupEquivSubmoduleCondition hyp D D' e l w) (h' : SubgroupEquivSubmoduleCondition hyp D' D'' e' l' w') (argumentInProof_405 : 0 ≤ l) (hl : 0 ≤ l')
     (hw0 : 0 < w) (hw : w ≤ 1) : SubgroupEquivSubmoduleCondition hyp D D'' (e + e') (l' * l) (w' * w) := by
   refine iffForallCongrExistsCongr.2 fun c => ?_
   obtain ⟨a, f, first⟩ := iffForallCongrExistsCongr.1 h c
   obtain ⟨b, g, second⟩ := iffForallCongrExistsCongr.1 h' a
-  obtain ⟨m, t, hc⟩ := existsExistsNatGeCastNonneg hAlgebraMapNeZero hl hw0 a b
-  exact ⟨t, g + f, first.trans second hc hAlgebraMapNeZero hw0.le hw⟩
+  obtain ⟨m, t, hc⟩ := existsExistsNatGeCastNonneg argumentInProof_405 hl hw0 a b
+  exact ⟨t, g + f, first.trans second hc argumentInProof_405 hw0.le hw⟩
 
 theorem impInProof_26 (D : Type) [Fintype D] {r : ℕ} (hr : 0 < r) : SubgroupEquivSubmoduleCondition hyp D (Σ _ : D, Fin r) 0 2 1 :=
   iffForallCongrExistsCongr.2 fun c => (existsCardComm D hr c).imp fun t h => ⟨0, h⟩

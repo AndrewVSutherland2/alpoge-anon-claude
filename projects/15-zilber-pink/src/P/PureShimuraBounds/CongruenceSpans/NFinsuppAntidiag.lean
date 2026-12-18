@@ -110,7 +110,7 @@ theorem oneIdentity_53 (coeffEqSign : SubringAddSubmonoidCondition) (analyticAtE
     rw [hP, eq_div_of_mul_eq z e, mul_div_mul_left _ _ c0]
     exact (mul_eq_zero.1 this.symm).resolve_left (pow_ne_zero _ z')
   refine ⟨c, fun e => c0 (congrArg Subtype.val e), fun i => ?_⟩
-  have r := ((analyticAtEqDet (m.κ → ℂ) ℂ _ (bAImpl 40) (c1 40) (K.P.starIdentity (bAImpl 40) (k := 1)) _ (hasDerivAtGtEval coeffEqSign b n d p1 n' ((box j).2.trans ((AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le (by omega) (by omega)).trans
+  have r := ((analyticAtEqDet (m.κ → ℂ) ℂ _ (bAImpl 40) (c1 40) (K.P.starIdentity (bAImpl 40) (k := 1)) _ (hasDerivAtGtEval coeffEqSign b n d p1 n' ((box j).2.trans ((AckLeAckLtAckRightTheory.pow_le_of_le_add_two (by omega) (by omega)).trans
     (AckLeAckLtAckRightTheory.powBoundUnfold (k := 1) b))) (fun a i => ((box j).1 a i).trans mulOneEnd) maxInProof l i) () _ _ ⟨_, un, (hvImpl ξ i).symm⟩).2
       (ringHomBound p1 pt' ⟨x₀, rfl⟩ ofRealInv (y2 · l) ⟨ξ, rfl⟩ i)).1
   rw [AckLeAckLtAckRightTheory.addIdentity_4] at r

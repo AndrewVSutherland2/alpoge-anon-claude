@@ -82,14 +82,14 @@ private lemma fDvdAlgebraMap (D R : Type*) [CommRing D] [IsDomain D] [CharZero D
   set f := minpoly K (algebraMap R E (a * c)) with eNNReal_17
   obtain ⟨e, he, hfe⟩ := IsLocalization.integerNormalization_spec (nonZeroDivisors D) f
   set f' := IsLocalization.integerNormalization (nonZeroDivisors D) f with isLocalizationIntegerNormalization_3
-  have rEqZero : f ≠ 0 := minpoly.ne_zero (hint _)
+  have argumentInProof_438 : f ≠ 0 := minpoly.ne_zero (hint _)
   have he0 : algebraMap D K e ≠ 0 := (map_ne_zero_iff _ algebraMapInProof_152).mpr (nonZeroDivisors.ne_zero he)
   have hFormallyEtaleEqHfe : f'.map (algebraMap D K) = C (algebraMap D K e) * f := by
     rw [hfe, Algebra.smul_def, Polynomial.algebraMap_apply]
   have hAdjoinRoot_2 : f' ≠ 0 := by
     intro h
     rw [h, Polynomial.map_zero] at hFormallyEtaleEqHfe
-    exact (mul_ne_zero (C_ne_zero.mpr he0) rEqZero) hFormallyEtaleEqHfe.symm
+    exact (mul_ne_zero (C_ne_zero.mpr he0) argumentInProof_438) hFormallyEtaleEqHfe.symm
   have hNatDegreeIdentity_51 : f'.natDegree = f.natDegree := by
     rw [← natDegree_map_eq_of_injective algebraMapInProof_152 f', hFormallyEtaleEqHfe, natDegree_C_mul he0]
   have hAevalIdentity_209 : aeval (a * c) f' = 0 := by

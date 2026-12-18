@@ -77,9 +77,9 @@ private lemma SubringSummableCondition.mul {a b : ℕ} {f g : ℍ → ℍ → �
         subringInProof_6 p) : ℂ) =
       ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal q, (c₁ kl.1 : ℂ) * c₂ kl.2 from
       map_sum (subringInProof_6 p).subtype _ _, Finset.sum_mul, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun kl existsDenCast => ?_
-    rw [Finset.HasAntidiagonal.mem_antidiagonal] at existsDenCast
-    subst existsDenCast
+    refine Finset.sum_congr rfl fun kl argumentInProof_398 => ?_
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at argumentInProof_398
+    subst argumentInProof_398
     simp only [F₁, F₂, Prod.fst_add, Prod.snd_add, pow_add]
     ring
   rw [key]

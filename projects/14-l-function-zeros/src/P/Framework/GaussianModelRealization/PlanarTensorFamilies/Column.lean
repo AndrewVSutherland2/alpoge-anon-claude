@@ -12,17 +12,17 @@ variable {S C R ι ι' κ κ' : Type} [Fintype ι] [Fintype ι'] [Fintype κ] [F
   [∀ σ, Fintype (𝒜 σ)] (F : Flat) {𝒰 : Filter S} {s : ℝ}
 
 omit [∀ σ, Fintype (𝒜 σ)] in
-theorem expBound_14 {u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)} (hu : TendstoIdealMembershipCondition 𝒰 u) (c : ι → C) :
+theorem expBound_14 {u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)} (hu : LabelRadiusTendstoZero 𝒰 u) (c : ι → C) :
     ∃ ρ : S → ℝ, Tendsto ρ 𝒰 (𝓝 0) ∧ (∀ σ, 0 ≤ ρ σ) ∧ ∀ σ i l, ‖(u (c i) σ).d l‖ ≤ ρ σ := by
-  have h0 (σ i) : 0 ≤ (u (c i) σ).idealMembership := Real.iSup_nonneg fun _ => norm_nonneg _
-  refine ⟨fun σ => ∑ i, (u (c i) σ).idealMembership, by simpa using tendsto_finsetSum univ fun i _ => hu (c i),
+  have h0 (σ i) : 0 ≤ (u (c i) σ).labelRadius := Real.iSup_nonneg fun _ => norm_nonneg _
+  refine ⟨fun σ => ∑ i, (u (c i) σ).labelRadius, by simpa using tendsto_finsetSum univ fun i _ => hu (c i),
     fun σ => sum_nonneg fun i _ => h0 σ i, fun σ i l => ?_⟩
   exact (le_ciSup (Set.finite_range _).bddAbove l).trans
-    (single_le_sum (f := fun i => (u (c i) σ).idealMembership) (fun j _ => h0 σ j) (mem_univ i))
+    (single_le_sum (f := fun i => (u (c i) σ).labelRadius) (fun j _ => h0 σ j) (mem_univ i))
 
 omit [∀ σ, Fintype (𝒜 σ)] in
-theorem tendstoBound_14 {u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)} {t : R → ∀ σ, mvPolynomialMatrix (𝒜 σ)} (hu : TendstoIdealMembershipCondition 𝒰 u)
-    (ht : TendstoIdealMembershipCondition 𝒰 t) (c : ι → C) (r : κ → R) : ∃ ρ : S → ℝ, Tendsto ρ 𝒰 (𝓝 0) ∧ (∀ σ, 0 ≤ ρ σ) ∧
+theorem tendstoBound_14 {u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)} {t : R → ∀ σ, PlanarTensorFamily (𝒜 σ)} (hu : LabelRadiusTendstoZero 𝒰 u)
+    (ht : LabelRadiusTendstoZero 𝒰 t) (c : ι → C) (r : κ → R) : ∃ ρ : S → ℝ, Tendsto ρ 𝒰 (𝓝 0) ∧ (∀ σ, 0 ≤ ρ σ) ∧
       (∀ σ i l, ‖(u (c i) σ).d l‖ ≤ ρ σ) ∧ ∀ σ k l, ‖(t (r k) σ).d l‖ ≤ ρ σ := by
   obtain ⟨ρ, hρ, h0, h⟩ := expBound_14 hu c
   obtain ⟨ρ', hLamBound_4, h0Impl, h'⟩ := expBound_14 ht r
@@ -35,18 +35,18 @@ theorem tendstoGtExp {f ρ : S → ℝ} {x : ℝ} (hf : Tendsto f 𝒰 (𝓝 x))
   simpa using hf.mul ((Real.continuous_exp.tendsto _).comp
     (((h.const_mul Real.pi).mul_const c).div_const s))
 
-theorem tendstoGtAdd_2 (hs : 0 < s) {P : S → kroneckerMapTraceEnd} {x : ℝ}
+theorem tendstoGtAdd_2 (hs : 0 < s) {P : S → WeightedLabelledTensor} {x : ℝ}
     (hP : Tendsto (fun σ => (P σ).ex F s) 𝒰 (𝓝 x)) {ρ : S → ℝ} (h : Tendsto ρ 𝒰 (𝓝 0))
     (h0 : ∀ σ, 0 ≤ ρ σ) : Tendsto (fun σ => (P σ).ex F (s + 4 * ρ σ)) 𝒰 (𝓝 x) := by
   have hg : Tendsto (fun σ => s / (s + 4 * ρ σ)) 𝒰 (𝓝 1) := by
     rw [← div_self hs.ne']
     exact tendsto_const_nhds.div (by simpa using tendsto_const_nhds.add (h.const_mul 4)) hs.ne'
   simpa using (hP.rpow hg (.inr one_pos)).congr fun σ =>
-    (kroneckerMapTraceEnd.powIdentity_34 F hs (by linarith [h0 σ]) _).symm
+    (WeightedLabelledTensor.powIdentity_34 F hs (by linarith [h0 σ]) _).symm
 
-variable (s) (u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)) (t : R → ∀ σ, mvPolynomialMatrix (𝒜 σ))
+variable (s) (u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)) (t : R → ∀ σ, PlanarTensorFamily (𝒜 σ))
 
-def dataAt (b : κ → Tag R) (a : ι → Tag C) (m : Matrix κ ι ℚ) (σ : S) : kroneckerMapTraceEnd :=
+def dataAt (b : κ → Tag R) (a : ι → Tag C) (m : Matrix κ ι ℚ) (σ : S) : WeightedLabelledTensor :=
   adjoinIdentity s (fun k => (t (b k).c σ).up (-(s * (b k).h))) (fun i => (u (a i).c σ).up (s * (a i).h)) m
 
 variable (𝒰) in
@@ -55,8 +55,8 @@ def subfieldInProof_3 (b : κ → Tag R) (a : ι → Tag C) (m : Matrix κ ι �
 
 variable {F s u t} {b : κ → Tag R} {a : ι → Tag C} {m m' : Matrix κ ι ℚ} {x y z : ℝ}
 
-theorem dataAtLeB (hs : 0 < s) (hu : TendstoIdealMembershipCondition 𝒰 u) (ht : TendstoIdealMembershipCondition 𝒰 t)
-    (hb : ∀ c r, ∃ B : ℝ, ∀ᶠ σ in 𝒰, (evalEqZero s (t r σ) (u c σ)).ex F s ≤ B) (b : κ → Tag R)
+theorem dataAtLeB (hs : 0 < s) (hu : LabelRadiusTendstoZero 𝒰 u) (ht : LabelRadiusTendstoZero 𝒰 t)
+    (hb : ∀ c r, ∃ B : ℝ, ∀ᶠ σ in 𝒰, (normalizedDiagPairing s (t r σ) (u c σ)).ex F s ≤ B) (b : κ → Tag R)
     (a : ι → Tag C) (m : Matrix κ ι ℚ) :
     ∃ B : ℝ, ∀ᶠ σ in 𝒰, |(dataAt s u t b a m σ).ex F s| ≤ B := by
   obtain ⟨ρ, hρ, h0, hd, hd'⟩ := tendstoBound_14 hu ht (fun i => (a i).c) fun k => (b k).c
@@ -69,26 +69,26 @@ theorem dataAtLeB (hs : 0 < s) (hu : TendstoIdealMembershipCondition 𝒰 u) (ht
   have e := adjoinIdentityLeSum F (G := 2 * s) (fun k => (t (b k).c σ).up (-(s * (b k).h)))
     (fun i => (u (a i).c σ).up (s * (a i).h)) hs.le m (h0 σ) (fun k l => hd' σ k l)
     (fun i l => hd σ i l) (by linarith) h2
-  rw [abs_of_nonneg (kroneckerMapTraceEnd.valueNonneg_16 ..), kroneckerMapTraceEnd.powIdentity_34 F h2 hs,
+  rw [abs_of_nonneg (WeightedLabelledTensor.valueNonneg_16 ..), WeightedLabelledTensor.powIdentity_34 F h2 hs,
     mul_div_cancel_right₀ _ hs.ne', Real.rpow_two]
-  refine pow_le_pow_left₀ (kroneckerMapTraceEnd.valueNonneg_16 ..)
+  refine pow_le_pow_left₀ (WeightedLabelledTensor.valueNonneg_16 ..)
     (e.trans (sum_le_sum fun k _ => sum_le_sum fun i _ => ?_)) 2
-  rw [expIdentity_42, kroneckerMapTraceEnd.powIdentity_34 F hs h2]
-  exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (kroneckerMapTraceEnd.valueNonneg_16 ..) (hB k i) (by positivity))
+  rw [expIdentity_42, WeightedLabelledTensor.powIdentity_34 F hs h2]
+  exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (WeightedLabelledTensor.valueNonneg_16 ..) (hB k i) (by positivity))
     (Real.exp_pos _).le
 
 omit [∀ σ, Fintype (𝒜 σ)] in
-private theorem zXCondition_13 (e : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)) (σ : S) {c c' : C} (h : c = c') {x x' : ℝ}
+private theorem zXCondition_13 (e : C → ∀ σ, PlanarTensorFamily (𝒜 σ)) (σ : S) {c c' : C} (h : c = c') {x x' : ℝ}
     (hx : x ≤ x') : ((e c σ).up x).ZXCondition ((e c' σ).up x') := by
   subst h
-  exact mvPolynomialMatrix.Loc.evalDistinct ((mvPolynomialMatrix.Loc.reflImpl _).up hx) fun l => .inr ⟨l, rfl⟩
+  exact PlanarTensorFamily.Loc.evalDistinct ((PlanarTensorFamily.Loc.reflImpl _).up hx) fun l => .inr ⟨l, rfl⟩
 
-private theorem addIdentity_22 {A : Type} (e : mvPolynomialMatrix A) (x y : ℝ) : (e.up x).up y = e.up (x + y) := by
-  simp only [mvPolynomialMatrix.up, add_assoc]
+private theorem addIdentity_22 {A : Type} (e : PlanarTensorFamily A) (x y : ℝ) : (e.up x).up y = e.up (x + y) := by
+  simp only [PlanarTensorFamily.up, add_assoc]
 
 variable [𝒰.NeBot]
 
-theorem subfieldInProof_3.column (hs : 0 < s) (hu : TendstoIdealMembershipCondition 𝒰 u) {a' : ι' → Tag C} {q : Matrix ι ι' ℚ}
+theorem subfieldInProof_3.column (hs : 0 < s) (hu : LabelRadiusTendstoZero 𝒰 u) {a' : ι' → Tag C} {q : Matrix ι ι' ℚ}
     (hq : ∀ i i', q i i' ≠ 0 → a' i' ≤ a i) (h : subfieldInProof_3 F 𝒰 s u t b a m x)
     (h' : subfieldInProof_3 F 𝒰 s u t b a' (m * q) y) : y ≤ x := by
   obtain ⟨ρ, hρ, h0, hd⟩ := expBound_14 hu fun i => (a i).c
@@ -96,7 +96,7 @@ theorem subfieldInProof_3.column (hs : 0 < s) (hu : TendstoIdealMembershipCondit
     (fun i i' hi => zXCondition_13 u σ (hq i i' hi).1 (mul_le_mul_of_nonneg_left (hq i i' hi).2 hs.le))
     (h0 σ) (fun i l => hd σ i l) hs
 
-theorem subfieldInProof_3.row (hs : 0 < s) (ht : TendstoIdealMembershipCondition 𝒰 t) {b' : κ' → Tag R} {p : Matrix κ' κ ℚ}
+theorem subfieldInProof_3.row (hs : 0 < s) (ht : LabelRadiusTendstoZero 𝒰 t) {b' : κ' → Tag R} {p : Matrix κ' κ ℚ}
     (hp : ∀ k' k, p k' k ≠ 0 → b k ≤ b' k') (h : subfieldInProof_3 F 𝒰 s u t b a m x)
     (h' : subfieldInProof_3 F 𝒰 s u t b' a (p * m) y) : y ≤ x := by
   obtain ⟨ρ, hρ, h0, hd⟩ := expBound_14 ht fun k => (b k).c
@@ -104,7 +104,7 @@ theorem subfieldInProof_3.row (hs : 0 < s) (ht : TendstoIdealMembershipCondition
     (fun k' k hk => zXCondition_13 t σ (hp k' k hk).1.symm
       (neg_le_neg (mul_le_mul_of_nonneg_left (hp k' k hk).2 hs.le))) (h0 σ) (fun k l => hd σ k l) hs
 
-theorem subfieldInProof_3.add (hs : 0 < s) (hu : TendstoIdealMembershipCondition 𝒰 u) (ht : TendstoIdealMembershipCondition 𝒰 t) (h : subfieldInProof_3 F 𝒰 s u t b a m x)
+theorem subfieldInProof_3.add (hs : 0 < s) (hu : LabelRadiusTendstoZero 𝒰 u) (ht : LabelRadiusTendstoZero 𝒰 t) (h : subfieldInProof_3 F 𝒰 s u t b a m x)
     (h' : subfieldInProof_3 F 𝒰 s u t b a m' y) (h'' : subfieldInProof_3 F 𝒰 s u t b a (m + m') z) : z ≤ x + y := by
   obtain ⟨ρ, hρ, h0, hd, hd'⟩ := tendstoBound_14 hu ht (fun i => (a i).c) fun k => (b k).c
   refine le_of_tendsto_of_tendsto' (tendstoGtAdd_2 F hs h'' hρ h0)
@@ -153,7 +153,7 @@ private theorem selIdentity_7 [DecidableEq ι'] (f : ι → ι') (i i') :
     selImpl f i i' = if f i = i' then 1 else 0 := by
   unfold selImpl; congr
 
-theorem existsTagMatrix (hs : 0 < s) (hu : TendstoIdealMembershipCondition 𝒰 u) (ht : TendstoIdealMembershipCondition 𝒰 t)
+theorem existsTagMatrix (hs : 0 < s) (hu : LabelRadiusTendstoZero 𝒰 u) (ht : LabelRadiusTendstoZero 𝒰 t)
     (N : ∀ {ι κ : Type} [Fintype ι] [Fintype κ], (κ → Tag R) → (ι → Tag C) → Matrix κ ι ℚ → ℝ≥0)
     (hN : ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (b : κ → Tag R) (a : ι → Tag C) (m : Matrix κ ι ℚ),
       subfieldInProof_3 F 𝒰 s u t b a m (N b a m)) : ∃ r : CardMonoCondition C R, TagMatrixCondition_3 F 𝒰 s u t r ∧ r.LocSubmoduleCondition_2 := by

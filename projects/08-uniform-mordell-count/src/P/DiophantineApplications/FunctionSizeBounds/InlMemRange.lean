@@ -10,7 +10,7 @@ open NumberField Module Polynomial IntermediateField Arithmetic.V Arithmetic.V.E
 
 namespace GCongrArgTheory
 variable {F : Type} [Field F]
-lemma sqrtLeAdd (hAlgebraMapIdentity_8 : ValuationConditionJumpCondition) {G G' : ℕ → ℕ} (liftInProof_39 : Lift G G') (g k c : ℕ) (hc : c ≤ g) :
+lemma sqrtLeAdd (hAlgebraMapIdentity_8 : GrowthIterationLaws) {G G' : ℕ → ℕ} (liftInProof_39 : Lift G G') (g k c : ℕ) (hc : c ≤ g) :
     let k' := 2 ^ c * (k + 1) - 1
     let D₀ := G (g + k')
     let D₁ := G (g + D₀)
@@ -444,7 +444,7 @@ lemma aLeAdd_5 {a H c : ℝ} (ha : a ≤ c) (h0 : 0 ≤ a) (hH : 0 ≤ H) : a �
 lemma logLeG {R m D₁ Gg G'' : ℕ} {H : ℝ} (hH : 0 ≤ H) (hm' : m + 1 ≤ 4 * D₁ + 1)
     (hB2 : R * (4 * D₁ + 1) * (Gg + 4 * D₁ + 2) ≤ G'') :
     (R : ℝ) * ((m : ℝ) + 1) * (1 + Gg * (1 + H) + Real.log ((m : ℝ) + 1)) ≤ G'' * (1 + H) := by
-  have differentiableOnEqExp : Real.log ((m : ℝ) + 1) ≤ m := by
+  have argumentInProof_397 : Real.log ((m : ℝ) + 1) ≤ m := by
     have := Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < m + 1); linarith
   have hMultiplicityEqBy : ((m : ℝ) + 1) ≤ 4 * D₁ + 1 := by exact_mod_cast hm'
   have hGIdentity_2 : (R : ℝ) * (4 * D₁ + 1) * (Gg + 4 * D₁ + 2) ≤ G'' := by exact_mod_cast hB2

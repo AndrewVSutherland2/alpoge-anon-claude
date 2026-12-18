@@ -11,7 +11,7 @@ open IsLocalRing
 variable {Λ : LtImpl l} {ν μ : Fin l → ℤ}
 
 variable (H R) in
-def PullBindCondition : Prop := ∀ (k : Type) [Field k] (_ : R →+* k) w (s s' : FlipCondition n k), SubMatrixRelEqCases H w s s' → ∃ a a' : FlipCondition n R, SubMatrixRelEqCases H w a a'
+def PullBindCondition : Prop := ∀ (k : Type) [Field k] (_ : R →+* k) w (s s' : FlipCondition n k), NormalizedMonomialMatrix H w s s' → ∃ a a' : FlipCondition n R, NormalizedMonomialMatrix H w a a'
 theorem Std.existsIsUnitFactorial_2 (σ : Std H) : ∃ c, 0 < c ∧ ∀ (R : Type) [CommRing R], IsUnit (c.factorial : R) → StdIsUnitSepData H R ∧ StdIsUnitSepKaData H R ∧ subalgebraInProof_8 H R ∧ PullBindCondition H R := by
   obtain ⟨c1, c0, h1⟩ := σ.existsIsUnitFactorial
   obtain ⟨c2, h2⟩ := ringHomEqP (H := H)
@@ -23,8 +23,8 @@ theorem Std.existsIsUnitFactorial_2 (σ : Std H) : ∃ c, 0 < c ∧ ∀ (R : Typ
   obtain ⟨d, d', e⟩ := h3 ⟨w, existsSubmoduleMatrixImp h.mon h.inv⟩ _ ((h4 _).trans (le_add_self : ofNatCond ≤ c1 + c2 + ofNatCond))
   exact ⟨_, _, e ⟨k, i, map_natCast φ _ ▸ u.map φ, s, s', h⟩ R _ u.exists_right_inv.choose_spec⟩
 theorem StdIsUnitSepData.subMembership (γ : StdIsUnitSepData H R) (δ : StdIsUnitSepKaData H R) (μ : subalgebraInProof_8 H R) {k : Type} [Field k] (φ : R →+* k)
-    (existsIsUnitFactorial_2 : ∀ w (s s' : FlipCondition n k), SubMatrixRelEqCases H w s s' → ∃ a a' : FlipCondition n R, SubMatrixRelEqCases H w a a') {g g' : FlipCondition n k} (hm : MvPolynomialIsHomogeneousCondition H.L g)
-    (e : g * g' = 1) (p : g' ∈ intermediateFieldAlgebraicClosure H k Λ) (p' : g' ∈ intermediateFieldAlgebraicClosure H k (Λ : Set _)ᶜ) : ∃ w a a', SubMatrixRelEqCases H w a a' ∧ φ.mapMatrix a' * g ∈ G H Λ ⊤ := by
+    (existsIsUnitFactorial_2 : ∀ w (s s' : FlipCondition n k), NormalizedMonomialMatrix H w s s' → ∃ a a' : FlipCondition n R, NormalizedMonomialMatrix H w a a') {g g' : FlipCondition n k} (hm : MvPolynomialIsHomogeneousCondition H.L g)
+    (e : g * g' = 1) (p : g' ∈ intermediateFieldAlgebraicClosure H k Λ) (p' : g' ∈ intermediateFieldAlgebraicClosure H k (Λ : Set _)ᶜ) : ∃ w a a', NormalizedMonomialMatrix H w a a' ∧ φ.mapMatrix a' * g ∈ G H Λ ⊤ := by
   have γ' := γ.map φ
   obtain ⟨u, u1, v, v1, w, h1⟩ := γ'.mvPolynomialMembership_22 (fun f a b k z => map_intCast φ _ ▸ (μ f a b k z).map φ) (Decompositions.baseElim γ.hasFDerivAtIdentity) hm e p p'
   obtain ⟨u', primrecGtUnpair, wittVector, -⟩ := γ'.mulEqOne (gMembership_2 u1)
@@ -39,13 +39,13 @@ theorem StdIsUnitSepData.subMembership (γ : StdIsUnitSepData H R) (δ : StdIsUn
   have prodEqMul := ((γ'.submoduleBound_2 (gMembership_2 u1)).1.mul hm).mul (γ'.submoduleBound_2 t1).1
   rw [← mul_assoc (u * g)] at e2 prodEqMul
   have e3Impl := mul_eq_one_comm.1 e2
-  have s : SubMatrixRelEqCases H w _ _ := ⟨e2, prodEqMul, h2, fun i j c p q => by
+  have s : NormalizedMonomialMatrix H w _ _ := ⟨e2, prodEqMul, h2, fun i j c p q => by
     have j0Impl : H.wt j ≠ 0 := by simp [p]
     obtain rfl := H.one j (b c) (p.trans (hb c).symm) j0Impl
     obtain rfl : a c = i := by_contra fun f => ha c (h1.apply_eq_zero_of_ne j0Impl q _ f)
     rw [Decompositions.logBound_4, mul_diagonal, p, Decompositions.singleIdentity_13, hz]⟩
   obtain ⟨d, d', s'⟩ := existsIsUnitFactorial_2 w _ _ s
-  refine ⟨w, d, d', s', (SubMatrixRelEqCases.toPIdentity (δ.map φ) (existsSubmoduleMatrixImp h2 e2) s (s'.map φ)).2 ▸ ?_⟩
+  refine ⟨w, d, d', s', (NormalizedMonomialMatrix.toPIdentity (δ.map φ) (existsSubmoduleMatrixImp h2 e2) s (s'.map φ)).2 ▸ ?_⟩
   have mvPolynomialIff : ∀ {a}, a ∈ G H Λ ⊤ → a ∈ intermediateFieldAlgebraicClosure H k Λ := fun a _ b => submoduleMembership_10 (γ'.submoduleBound_2 a).2 b (Decompositions.addMemMvPolynomialMem Λ)
   have := mul_mem (mulMemTop (δ.map φ) (prodEqMul.fderivIdentity e2) e3Impl (h2.fderivIdentity e2) (existsSubmoduleMatrixImp (h2.fderivIdentity e2) e3Impl) (fun b f => by
     obtain ⟨a, ha⟩ := Decompositions.valueNeZero_27 e3Impl b

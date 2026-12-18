@@ -51,12 +51,12 @@ theorem summableGtLog {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι
     rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.log_natCast_nonneg _)]
 
 theorem natAbsLeN {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq κ] {t : Matrix κ ι ℤ} {N : ℕ}
-    (hN : 1 ≤ N) (ht : maxEntryNatAbs t ≤ N) (k : κ) (j : ι ⊕ κ) : (RedDisjointEmptyLeftTheory.evalDistinctElim t k j).natAbs ≤ N := by
+    (hN : 1 ≤ N) (ht : maxEntryNatAbs t ≤ N) (k : κ) (j : ι ⊕ κ) : (RedDisjointEmptyLeftTheory.graphMatrix t k j).natAbs ≤ N := by
   rcases j with i | j
   · exact (Finset.le_sup (f := fun p : κ × ι => (t p.1 p.2).natAbs) (Finset.mem_univ (k, i))).trans ht
   · by_cases h : k = j
-    · simpa [RedDisjointEmptyLeftTheory.evalDistinctElim, Matrix.one_apply, h] using hN
-    · simp [RedDisjointEmptyLeftTheory.evalDistinctElim, h]
+    · simpa [RedDisjointEmptyLeftTheory.graphMatrix, Matrix.one_apply, h] using hN
+    · simp [RedDisjointEmptyLeftTheory.graphMatrix, h]
 
 end MatrixSubCondition_3
 
@@ -64,18 +64,18 @@ open MatrixSubCondition_3 in
 theorem le_deg_comap (volume : MatrixSubCondition) (graph : MatrixSubCondition_5) : MatrixSubCondition_3 := by
   intro A ι κ _ _ _ _ t Λ N s hΛ hN ht
   have hS : A.B.toGaussianGeometry.IsStepGenerated ((⊤ : A.M.Sub ι).directSum Λ) := SubmoduleSystem.GeneratedBy.directSumSubmodules (SubmoduleSystem.GeneratedBy.top ι) hΛ
-  have integralIdentity := volume A (RedDisjointEmptyLeftTheory.evalDistinctElim t) _ N hS (by omega) (natAbsLeN hN ht)
+  have integralIdentity := volume A (RedDisjointEmptyLeftTheory.graphMatrix t) _ N hS (by omega) (natAbsLeN hN ht)
   have cut := graph A t Λ hΛ
-  have ker : ((⊤ : A.M.Sub ι).directSum Λ) ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F (RedDisjointEmptyLeftTheory.evalDistinctElim t)) ⊥ =
-      RedDisjointEmptyLeftTheory.evalDistinctEqComap (intMatrixCast A.F t) Λ := by
+  have ker : ((⊤ : A.M.Sub ι).directSum Λ) ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F (RedDisjointEmptyLeftTheory.graphMatrix t)) ⊥ =
+      RedDisjointEmptyLeftTheory.restrictedGraph (intMatrixCast A.F t) Λ := by
     rw [RedDisjointEmptyLeftTheory.oneApplyEq]
   have split : A.dg.deg ((⊤ : A.M.Sub ι).directSum Λ) = A.dg.deg Λ := by
     rw [A.dg.directSumSubmodules _ _ (SubmoduleSystem.GeneratedBy.top ι) hΛ, degEqZero_2, zero_add]
-  have rank : FiniteMassSubmoduleSystem.rank (((⊤ : A.M.Sub ι).directSum Λ).map (intMatrixCast A.F (RedDisjointEmptyLeftTheory.evalDistinctElim t))) ≤ Fintype.card κ :=
+  have rank : FiniteMassSubmoduleSystem.rank (((⊤ : A.M.Sub ι).directSum Λ).map (intMatrixCast A.F (RedDisjointEmptyLeftTheory.graphMatrix t))) ≤ Fintype.card κ :=
     (FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe le_top).trans_eq (by rw [FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass, A.eNNRealLeMetric, mul_one])
   have scale := mul_le_mul_of_nonneg_right rank (Real.log_nonneg (by exact_mod_cast hN : (1 : ℝ) ≤ N))
-  have tau : ∑ ℓ ∈ s, Real.log ℓ * (A.B.relGrpOver ℓ (RedDisjointEmptyLeftTheory.evalDistinctElim t) ((⊤ : A.M.Sub ι).directSum Λ)).toReal ≤
-      A.B.rankLeMinpoly (RedDisjointEmptyLeftTheory.evalDistinctElim t) ((⊤ : A.M.Sub ι).directSum Λ) :=
+  have tau : ∑ ℓ ∈ s, Real.log ℓ * (A.B.relGrpOver ℓ (RedDisjointEmptyLeftTheory.graphMatrix t) ((⊤ : A.M.Sub ι).directSum Λ)).toReal ≤
+      A.B.rankLeMinpoly (RedDisjointEmptyLeftTheory.graphMatrix t) ((⊤ : A.M.Sub ι).directSum Λ) :=
     (summableGtLog A _ hS).sum_le_tsum s fun ℓ _ => mul_nonneg (Real.log_natCast_nonneg _) ENNReal.toReal_nonneg
   have sizes : Fintype.card (ι ⊕ κ) + Fintype.card κ = Fintype.card ι + 2 * Fintype.card κ := by
     rw [Fintype.card_sum]; ring

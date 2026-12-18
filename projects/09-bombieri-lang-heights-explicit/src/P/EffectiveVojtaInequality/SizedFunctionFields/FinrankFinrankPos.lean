@@ -48,7 +48,7 @@ private theorem logHeightLeFinrank_7 {ι : Type} [Fintype ι] (w : ι → F) {g 
   rw [hsum]
   refine (logHeight₁_sum_le _ _).trans ?_
   rw [totalWeight_eq_finrank]
-  have differentiableOnEqExp : Real.log P.support.card ≤ 2 ^ g :=
+  have argumentInProof_397 : Real.log P.support.card ≤ 2 ^ g :=
     (Real.log_le_self (Nat.cast_nonneg _)).trans (by exact_mod_cast hcard)
   have hs := Finset.sum_le_sum htermImpl
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, nsmul_eq_mul] at hs
@@ -56,7 +56,7 @@ private theorem logHeightLeFinrank_7 {ι : Type} [Fintype ι] (w : ι → F) {g 
   have hk : (P.support.card : ℝ) ≤ 2 ^ g := by exact_mod_cast hcard
   have e : (2 : ℝ) ^ (g + 1) = 2 ^ g + 2 ^ g := by ring
   rw [e]
-  nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp hd, mul_le_mul_of_nonneg_left hc hd,
+  nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 hd, mul_le_mul_of_nonneg_left hc hd,
     mul_le_mul_of_nonneg_right hk (mul_nonneg (Nat.cast_nonneg g) hH)]
 
 private theorem powBoundInProof_166 (b : ℕ) : 2 ^ (b + 2) * (b + 1) ≤ (b + 2) ^ (b + 2) := by
@@ -83,7 +83,7 @@ theorem finrankFinrankPos_3 : LiftCardConditionCondition_2 := by
   have hH : 0 ≤ H := Finset.sum_nonneg fun l _ => zero_le_logHeight₁ (w l)
   have hK : ((2 : ℝ) ^ (g + 2) * (g + 1)) ≤ G' g := by
     exact_mod_cast (powBoundInProof_166 g).trans (powBoundInProof_395 hG g)
-  have differentiableOnEqExp : logHeight₁ x ≤ logHeight₁ (aeval w a) + logHeight₁ (aeval w b) := by
+  have argumentInProof_397 : logHeight₁ x ≤ logHeight₁ (aeval w a) + logHeight₁ (aeval w b) := by
     rw [eq_div_of_mul_eq hb0Impl (by rw [mul_comm, hx] : x * aeval w b = aeval w a), div_eq_mul_inv,
       ← logHeight₁_inv (aeval w b)]
     exact logHeight₁_mul_le _ _

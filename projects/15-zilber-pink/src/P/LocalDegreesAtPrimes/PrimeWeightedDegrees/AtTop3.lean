@@ -83,7 +83,7 @@ private theorem logBound_112 [NeZero B] {I : Fin B →
         CastRingHomSeparableCondition.size ν c i ≤ a)
     {C₀ β : ℝ} (hC₀ : d.LogPrimesLogCondition C₀) (C0 : 0 ≤ C₀) (hβ : 1 ≤ β) (hB : β ^ 4 = B ^ 3) (hBBound_13 : β ≤
         B) (ha : 1 < a)
-    {R : ℕ} (hR : (1 : ℝ) ≤ R) (xEqZero : A.IsFiniteStepGenerated y) (hy : StepLogCondition y 1 R) :
+    {R : ℕ} (hR : (1 : ℝ) ≤ R) (argumentInProof_444 : A.IsFiniteStepGenerated y) (hy : StepLogCondition y 1 R) :
     -d.suppLog ν y ≤ 3 * β * a * radius y.shiftByNegFirstMoment + (18 * C₀ + 33) * β ^ 2 * R * Real.log (2 + R * B * a) := by
   have B1Impl : (1 : ℝ) ≤ B := Nat.one_le_cast.2 (Nat.pos_of_ne_zero (NeZero.ne B))
   set L := Real.log (2 + R * B * a)
@@ -100,7 +100,7 @@ private theorem logBound_112 [NeZero B] {I : Fin B →
     nlinarith
   have inlInr_2 : (0 : ℝ) < N := by nlinarith
   have hN : 0 < N := Nat.cast_pos.1 inlInr_2
-  have differentiableOnEqExp : Real.log (2 * R * N) ≤ 4 * L := by
+  have argumentInProof_397 : Real.log (2 * R * N) ≤ 4 * L := by
     have key : 2 * R * N ≤ (2 + R * B * a) ^ 4 := by
       calc 2 * R * N ≤ 2 * R * (3 * B * a ^ 2) := by gcongr
         _ ≤ 6 * (R * B * a) ^ 2 := by nlinarith [one_le_mul_of_one_le_of_one_le hR B1Impl]
@@ -136,12 +136,12 @@ private theorem logBound_112 [NeZero B] {I : Fin B →
     hValueNonneg_39 ε0 (by rw [e, div_le_iff₀ inlInr_2]; nlinarith)
     (by
       rw [e, show 2 * (R : ℝ) / (1 / N) = 2 * R * N by field_simp]
-      have := mul_le_mul_of_nonneg_left differentiableOnEqExp (mul_nonneg C0 (by linarith : (0 : ℝ) ≤ R))
+      have := mul_le_mul_of_nonneg_left argumentInProof_397 (mul_nonneg C0 (by linarith : (0 : ℝ) ≤ R))
       have : Λ * (1 / N) ≤ 1 := by
         rw [mul_one_div, div_le_one inlInr_2]
         exact hMulEqBy_6
       nlinarith)
-    (by rw [e]; exact ⟨xEqZero, inlInrCastPos_2 hN hy⟩)
+    (by rw [e]; exact ⟨argumentInProof_444, inlInrCastPos_2 hN hy⟩)
   have hc := powBoundInProof_484 hβ hB (by linarith) hSizeLe ε0.le hΛ ht
   have : Λ / 2 * n ^ 2 ≤ Λ / 2 * ϱ ^ 2 := by
     gcongr
@@ -160,7 +160,7 @@ private theorem logBound_112 [NeZero B] {I : Fin B →
 private theorem bound {I : Fin B → Finset MixedAlphabetIndex} (hI : Pairwise fun i j => Disjoint (I i) (I j))
     (fixed : ∀ ℓ ∈ ν.supp, ∀ h ∈ adjoinLeSubmodule (coordinatePartition (I (c ℓ))), h • ν.n ℓ = ν.n ℓ) (hs : ∀ i,
         CastRingHomSeparableCondition.size ν c i ≤ a)
-    {C₀ C : ℝ} (hC₀ : d.LogPrimesLogCondition C₀) (C0 : 0 ≤ C₀) (hC : 18 * C₀ + 33 ≤ C) {R : ℕ} (xEqZero : A.IsFiniteStepGenerated y)
+    {C₀ C : ℝ} (hC₀ : d.LogPrimesLogCondition C₀) (C0 : 0 ≤ C₀) (hC : 18 * C₀ + 33 ≤ C) {R : ℕ} (argumentInProof_444 : A.IsFiniteStepGenerated y)
     (hy : StepLogCondition y 1 R) : -d.suppLog ν y ≤
       5 * (B : ℝ) ^ (3 / 4 : ℝ) * a * radius y.shiftByNegFirstMoment + C * (B : ℝ) ^ (3 / 2 : ℝ) * R * Real.log (2 + R *
           B * a) := by
@@ -192,7 +192,7 @@ private theorem bound {I : Fin B → Finset MixedAlphabetIndex} (hI : Pairwise f
   have P0 : 0 ≤ β ^ 2 * R * Real.log (2 + R * B * a) := by positivity
   by_cases small : a ≤ 1 ∨ R = 0
   ·
-    have hp := CastRingHomSeparableCondition.suppLogLeMul d ν c hs .univ xEqZero
+    have hp := CastRingHomSeparableCondition.suppLogLeMul d ν c hs .univ argumentInProof_444
     rw [CastRingHomSeparableCondition.univEqFinrankIdentity] at hp
     have nR : radius y.shiftByNegFirstMoment ≤ R := CastRingHomSeparableCondition.rBound_7 (CastRingHomSeparableCondition.matrixIdentity_7 A) R.cast_nonneg hy
     have analyticAtGtPolynomial : a * radius y.shiftByNegFirstMoment ≤ R := by
@@ -208,7 +208,7 @@ private theorem bound {I : Fin B → Finset MixedAlphabetIndex} (hI : Pairwise f
     nlinarith
   · push Not at small
     have := logBound_112 d ν c hI fixed hs hC₀ C0 hAevalEqDFunLike e4 hBBound_13 small.1 (Nat.one_le_cast.2
-        (Nat.pos_of_ne_zero small.2)) xEqZero hy
+        (Nat.pos_of_ne_zero small.2)) argumentInProof_444 hy
     have := mul_le_mul_of_nonneg_right hC P0
     have : 0 ≤ β * a * radius y.shiftByNegFirstMoment := by positivity
     nlinarith

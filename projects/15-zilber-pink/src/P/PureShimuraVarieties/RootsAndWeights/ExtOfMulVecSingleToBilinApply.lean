@@ -19,9 +19,9 @@ theorem subringInProof_5.hom {ι π} (s : subringInProof_5 D.L F.L ι π) (e : m
 variable (D) in
 def IsComplToBilinCondition (U : CoeffConstantZeroCondition D.n) : Prop := ∀ x, ∀ y ∈ U, ad D.L ℚ x *ᵥ y ∈ U
 theorem IsComplToBilinCondition.tendstoGtCompletion (h : IsComplToBilinCondition D U) : ∃ W, IsComplToBilinCondition D W ∧ IsCompl U W := by
-  have o : ∀ x, x ∈ (toBilin' (isKillingDistinct D.L ℚ)).orthogonal U ↔ ∀ u ∈ U, u ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0 := fun x =>
+  have o : ∀ x, x ∈ (toBilin' (killingMatrix D.L ℚ)).orthogonal U ↔ ∀ u ∈ U, u ⬝ᵥ killingMatrix D.L ℚ *ᵥ x = 0 := fun x =>
     forall₂_congr fun u _ => by rw [← toBilin'_apply']
-  refine ⟨(toBilin' (isKillingDistinct D.L ℚ)).orthogonal U, fun x y a => (o _).2 fun u b => ?_,
+  refine ⟨(toBilin' (killingMatrix D.L ℚ)).orthogonal U, fun x y a => (o _).2 fun u b => ?_,
     (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint fun x y a => ?_).2 (Submodule.disjoint_def.2 fun x a b => ?_)⟩
   · exact neg_eq_zero.1 ((vecMulTransposeDotProductMulVecEq x u y).symm.trans ((o y).1 a _ (h x u b)))
   · rwa [toBilin'_apply', traceIdentityTraceMulCommEq, ← toBilin'_apply'] at a
@@ -30,10 +30,10 @@ theorem IsComplToBilinCondition.tendstoGtCompletion (h : IsComplToBilinCondition
     have t : matrixInProof_21 D.L D.y₀ *ᵥ isAdicCompleteIdeal x ∈ submoduleInProof_2 U := by
       rw [matrixInProof_21, add_mulVec, one_mulVec, smul_mulVec, sq, ← mulVec_mulVec]
       exact add_mem (submoduleMembership a) (Submodule.smul_mem _ _ (i _ (i _ (submoduleMembership a))))
-    have k := submoduleIff (W := LinearMap.ker (toBilin' (isKillingDistinct D.L ℝ) (isAdicCompleteIdeal x))).2 (fun u c => by
-      have : (((u ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x : ℚ)) : ℝ) = 0 := by rw [(o x).1 b u c, Rat.cast_zero]
+    have k := submoduleIff (W := LinearMap.ker (toBilin' (killingMatrix D.L ℝ) (isAdicCompleteIdeal x))).2 (fun u c => by
+      have : (((u ⬝ᵥ killingMatrix D.L ℚ *ᵥ x : ℚ)) : ℝ) = 0 := by rw [(o x).1 b u c, Rat.cast_zero]
       rw [LinearMap.mem_ker, toBilin'_apply', traceIdentityTraceMulCommEq, ← this]
-      simp [isKillingDistinct, isAdicCompleteIdeal, dotProduct, mulVec]) t
+      simp [killingMatrix, isAdicCompleteIdeal, dotProduct, mulVec]) t
     have := D.mem.2.dotProduct_mulVec_pos (x := isAdicCompleteIdeal x) fun e => z (funext fun i => Rat.cast_eq_zero.1 (congrFun e i))
     rw [LinearMap.mem_ker, toBilin'_apply', mulVec_mulVec] at k
     rw [star_trivial, neg_mulVec, dotProduct_neg] at this

@@ -129,13 +129,13 @@ theorem inj {L' : Type} [Field L'] [Algebra k L'] {ξ : ν → L} {finiteIndexIn
     (N : ∀ P : MvPolynomial ν k, aeval finiteIndexInProof P = 0 → O.valuation (aeval ξ P) < 1)
     (U : ∀ Q : MvPolynomial σ k, Q ≠ 0 → O.valuation (aeval (ξ ∘ f) Q) = 1) (P : MvPolynomial ν k)
     (h : O.valuation (aeval ξ P) < 1) : aeval finiteIndexInProof P = 0 := by
-  by_contra finsuppStrictBound
+  by_contra argumentInProof_399
   have a : ∀ P : MvPolynomial ν k, IsAlgebraic (aeval (finiteIndexInProof ∘ f) : _ →ₐ[k] L').range (aeval finiteIndexInProof P) := fun P => by
     induction P using MvPolynomial.induction_on with
     | C a => rw [aeval_C]; exact isAlgebraic_algebraMap (algebraMap k (aeval (finiteIndexInProof ∘ f) : _ →ₐ[k] L').range a)
     | add p q hp hq => rw [map_add]; exact hp.add hq
     | mul_X p i hp => rw [map_mul, aeval_X]; exact hp.mul (al i)
-  obtain ⟨t, mt, ⟨_, Q, rfl⟩, tendstoGtAtTop, e⟩ := (a P).exists_nonzero_eq_adjoin_mul (mem_nonZeroDivisors_of_ne_zero finsuppStrictBound)
+  obtain ⟨t, mt, ⟨_, Q, rfl⟩, tendstoGtAtTop, e⟩ := (a P).exists_nonzero_eq_adjoin_mul (mem_nonZeroDivisors_of_ne_zero argumentInProof_399)
   obtain ⟨T, rfl⟩ : t ∈ (aeval finiteIndexInProof : _ →ₐ[k] L').range := Algebra.adjoin_induction (fun x hx => ⟨P, hx.symm⟩)
     (fun ⟨_, Q, e⟩ => ⟨rename f Q, (aeval_rename _ _ _).trans e⟩) (fun _ _ _ _ => add_mem) (fun _ _ _ _ => mul_mem) mt
   have := N (P * T - rename f Q) (by rw [map_sub, map_mul, aeval_rename]; exact sub_eq_zero.2 e)

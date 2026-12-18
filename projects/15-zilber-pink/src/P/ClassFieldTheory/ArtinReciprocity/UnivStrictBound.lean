@@ -151,13 +151,13 @@ theorem univStrictBound_3 (M : Type*) [Field M] [NumberField M] :
       linarith
   · have hn1 : n ≠ 1 := by omega
     simp only [hn1, ↓reduceIte, add_zero, hb]
-    have differentiableOnEqExp : 0 < Real.log n := Real.log_pos (by exact_mod_cast hn)
+    have argumentInProof_397 : 0 < Real.log n := Real.log_pos (by exact_mod_cast hn)
     have hkeyImpl := logBound_571 (K := M) n
     unfold heightOneSpectrumIdeal at hkeyImpl
     have hns : 0 < (n : ℝ) ^ s := Real.rpow_pos_of_pos (by positivity) s
     rw [Real.rpow_neg (Nat.cast_nonneg n), ← div_eq_mul_inv]
     refine div_le_div_of_nonneg_right ?_ hns.le
-    rw [le_div_iff₀ differentiableOnEqExp]
+    rw [le_div_iff₀ argumentInProof_397]
     exact hkeyImpl
 
 end SepUnivSummableNatRpowInvTheory

@@ -1,6 +1,6 @@
 import Mathlib
 import P.EllipticTranscendence.UnlikelyIntersections.PhiPiecewise
-import P.EllipticTranscendence.UnlikelyIntersections.DerivIdealSheafIteratePowLe
+import P.EllipticTranscendence.UnlikelyIntersections.IteratedTowerBounds
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

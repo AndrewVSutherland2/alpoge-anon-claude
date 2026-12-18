@@ -133,7 +133,7 @@ theorem submonoidEndAct {U : Set ℝ} (hU : MeasurableSet U) (hUI : U ⊆ window
   · rw [matrixIdentity_1234 g]
     obtain ⟨I, hI⟩ := hu
     exact hη.pos _ ((hI.smul g⁻¹).impMono ((ExportDependsOnTheory.locSubmoduleSize I).locInProof g⁻¹))
-  · rw [matrixIdentity_1234 g, show g⁻¹ • B.existsCharZeroIsAlgClosed W = (B.move g⁻¹).existsCharZeroIsAlgClosed W from (mul_smul g⁻¹ B.g _).symm]
+  · rw [matrixIdentity_1234 g, show g⁻¹ • B.smulNegCoordinateFiltration W = (B.move g⁻¹).smulNegCoordinateFiltration W from (mul_smul g⁻¹ B.g _).symm]
     exact hη.neg _
   · rw [submonoidEndIdentity_27]
     exact hη.powEqFinrank

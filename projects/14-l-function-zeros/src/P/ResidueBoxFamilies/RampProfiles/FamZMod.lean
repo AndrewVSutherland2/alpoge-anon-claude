@@ -60,7 +60,7 @@ theorem rationalPointFamZMod_2 {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ
   obtain ⟨h1, hDetFinThree, hS, hValueNonneg, hinv, hl1Impl, -⟩ := hro.logEqExp
   have hδ := hr.hLe_9
   have hδ1 := hr.hOneBound
-  have differentiableOnEqExp := hro.logBound_7
+  have argumentInProof_397 := hro.logBound_7
   have h4 := hro.logBound_207
   have hS₁ := hr.hPowBound_6
   have hsh := comapGt (OneDivLeOneDivOfLeCoeNonnegTheory.zModGt_19 (q := q) q') V hV

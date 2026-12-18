@@ -52,21 +52,21 @@ theorem valuationConditionGt_4 (b : IsLarge R) (n : Fintype.card κ ≤ R) (n' :
   have := (logDet.subringLinearMap (s := cardGt pointSubmoduleLePow) y).comp
   have := (logDet.subringLinearMap (s := cardGt pointSubmoduleLePow) y').comp
   have h1 : valuationSubringInProof ℂ (cardGt pointSubmoduleLePow) (fun p : (μ × subringInProof_17 κ k → ℂ) × (κ → ℂ) => matrixInProof_44 (evalIdentity_12 p.1) p.2) 30 :=
-    valuationSubringInProof.continuousAtGt (f := fun p m => eval p.2 (valuationLtOne_3 fun w => p.1 (m, w))) ⟨subgroupEquivEval _ _ _, natDegreeNeEval_2 _ _⟩ fun _ => rfl
+    valuationSubringInProof.continuousAtGt (f := fun p m => eval p.2 (valuationLtOne_3 fun w => p.1 (m, w))) ⟨le_seq_of_le _ _ _, natDegreeNeEval_2 _ _⟩ fun _ => rfl
   have h2 : ∀ d [mulIdentity (cardGt pointSubmoduleLePow) d 0], valuationSubringInProof ℂ (cardGt pointSubmoduleLePow) (fun p : (subringInProof_17 κ d → ℂ) × (κ → ℂ) × (κ → ℂ) => natDegreeBound p.1 p.2) 30 := fun d _ =>
-    ⟨subgroupEquivEval _ _ _, by unfold natDegreeBound; exact natDegreeNeEval_2 _ _⟩
+    ⟨le_seq_of_le _ _ _, by unfold natDegreeBound; exact natDegreeNeEval_2 _ _⟩
   have := valuationSubringInProof.comp₂ (g := fun (c : μ × subringInProof_17 κ k → ℂ) x => matrixInProof_44 (evalIdentity_12 c) x) h1
   have := valuationSubringInProof.comp₂ (g := fun g (q : (κ → ℂ) × (κ → ℂ)) => natDegreeBound g q) (h2 k)
   have := valuationSubringInProof.comp₂ (g := fun g (q : (κ → ℂ) × (κ → ℂ)) => natDegreeBound g q) (h2 (A 5 R))
   have h3 : logDet intermediateFieldInProof_2 (cardGt pointSubmoduleLePow) (fun _ (q : (κ → ℂ) × (κ → ℂ)) => ∀ g : subringInProof_17 κ (A 5 R) → ℂ, (∀ y, y ∈ Y → eval y (valuationLtOne_3 g) = 0) →
-      natDegreeBound g q = 0) 60 := ⟨subgroupEquivEval _ _ _, aMembership_2 _ _⟩
+      natDegreeBound g q = 0) 60 := ⟨le_seq_of_le _ _ _, aMembership_2 _ _⟩
   obtain ⟨T, hT⟩ : ∃ T : (κ → ℂ) × (κ → ℂ) → Prop, ∀ q, T q ↔ ∀ g : subringInProof_17 κ (A 5 R) → ℂ, (∀ y, y ∈ Y → eval y (valuationLtOne_3 g) = 0) →
       natDegreeBound g q = 0 := ⟨_, fun _ => .rfl⟩
   have := (h3.continuousAtGt (S' := fun _ q => T q) fun _ => hT).comp
   have h4 : logDet intermediateFieldInProof_2 (cardGt pointSubmoduleLePow) (fun _ (c : μ × subringInProof_17 κ k → ℂ) => (∀ m w, (finsuppAntidiagIffDegree w).degree ≠ k → c (m, w) = 0) ∧
       ((∀ x, x ∈ Y → matrixInProof_44 (evalIdentity_12 c) x ∈ Y') ∧ ∀ q, q ∈ Y' → ∃ x, x ∈ Y ∧ matrixInProof_44 (evalIdentity_12 c) x = q) ∧
       (∀ x, x ∈ Y → ∀ x', x' ∈ Y → (∃ s : ℂ, ¬s = 0 ∧ matrixInProof_44 (evalIdentity_12 c) x' = s • matrixInProof_44 (evalIdentity_12 c) x) → ∃ s : ℂ, ¬s = 0 ∧ x' = s • x) ∧
-      ∀ q : (κ → ℂ) × (κ → ℂ), q.1 ∈ Y → T q → (∀ m, natDegreeBound (fun w => c (m, w)) q = 0) → q.2 = 0) 99 := ⟨subgroupEquivEval _ _ _, mvPolynomialValuationSubring _ _⟩
+      ∀ q : (κ → ℂ) × (κ → ℂ), q.1 ∈ Y → T q → (∀ m, natDegreeBound (fun w => c (m, w)) q = 0) → q.2 = 0) 99 := ⟨le_seq_of_le _ _ _, mvPolynomialValuationSubring _ _⟩
   refine eqvAddSubmonoid (h4.continuousAtGt (S' := fun _ c => ValuationCondition Y Y' k (evalIdentity_12 c)) fun _ c => ⟨fun g => ⟨fun m => (sumIdentity_107 _).1 (g.hom m), ⟨fun x m => g.im ▸ ⟨x, m, rfl⟩, fun q m => by rwa [← g.im] at m⟩,
     g.inj, fun q m t z => g.imm _ m _ ((valueEqZero_407 I m _).2 ((hT q).1 t)) fun j => (inrIdentity_5 _ _ _).trans (z j)⟩, fun ⟨g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ =>
     ⟨fun m => (sumIdentity_107 _).2 (g1 m), Set.Subset.antisymm (Set.image_subset_iff.2 g2.1) g2.2, continuousLinearMapInProof, fun x m w t z =>
@@ -89,8 +89,8 @@ theorem small (constantCoeffEqAlgebraMap : SubgroupAlgebraicIndependent) (subrin
     have : mulIdentity (cardGt (B j)) (Fintype.card κ) 0 := ⟨n.trans (P.rBound_3 j R)⟩
     have : mulIdentity (cardGt (B j)) (Fintype.card μ) 0 := ⟨n'.trans (P.rBound_3 j R)⟩
     have : mulIdentity (cardGt (B j)) k 0 := ⟨l.trans (P.rBound_3 j R)⟩
-    exact ⟨⟨subgroupEquivEval _ _ _, eqvAddSubmonoid G ((monotoneIterateOfIdLeLtAckRightLe_2 o R).trans ((cardGt (B j)).up (Nat.zero_le 9)))⟩, fun m =>
-      valuationSubringInProof.continuousAtGt (f := fun p : (μ × subringInProof_17 κ k → ℂ) × (κ → ℂ) => eval p.2 (valuationLtOne_3 fun w => p.1 (m, w))) ⟨subgroupEquivEval _ _ _, natDegreeNeEval_2 _ _⟩ fun _ => rfl, ⟨subgroupEquivEval _ _ _⟩, inferInstance, inferInstance⟩
+    exact ⟨⟨le_seq_of_le _ _ _, eqvAddSubmonoid G ((monotoneIterateOfIdLeLtAckRightLe_2 o R).trans ((cardGt (B j)).up (Nat.zero_le 9)))⟩, fun m =>
+      valuationSubringInProof.continuousAtGt (f := fun p : (μ × subringInProof_17 κ k → ℂ) × (κ → ℂ) => eval p.2 (valuationLtOne_3 fun w => p.1 (m, w))) ⟨le_seq_of_le _ _ _, natDegreeNeEval_2 _ _⟩ fun _ => rfl, ⟨le_seq_of_le _ _ _⟩, inferInstance, inferInstance⟩
   have val : ∀ x ∈ Y, MvPolynomialMatrixCondition ℂ (A 16 R) x → ∀ i j, matrixInProof_44 (evalIdentity_12 c₀) x j ≠ 0 → IsAlgebraicSubringCondition (A 20 R) (matrixInProof_44 (evalIdentity_12 c₀) x i / matrixInProof_44 (evalIdentity_12 c₀) x j) := fun x m s i j e => by
     obtain ⟨k1Impl, k2Impl, _, _, _⟩ := evalEqPow 16 (by omega)
     have := k1Impl.comp
@@ -121,7 +121,7 @@ theorem small (constantCoeffEqAlgebraMap : SubgroupAlgebraicIndependent) (subrin
     have : CsImpl ℂ (cardGt (B 20)) w 0 := ⟨fun _ => s2⟩
     have := valuationSubringInProof.comp₂ (g := fun (c : μ × subringInProof_17 κ k → ℂ) x => matrixInProof_44 (evalIdentity_12 c) x i) (k2Impl i)
     have := valuationSubringInProof.comp₂ (g := fun (c : μ × subringInProof_17 κ k → ℂ) x => matrixInProof_44 (evalIdentity_12 c) x j) (k2Impl j)
-    exact ⟨subgroupEquivEval _ _ _, aMembership_2 _ _⟩
+    exact ⟨le_seq_of_le _ _ _, aMembership_2 _ _⟩
   have D := addSubmonoidImp (B 20) (h := logDet.depGt (S := fun _ (c : Unit × (μ × subringInProof_17 κ k → ℂ)) => ValuationCondition Y Y' k (evalIdentity_12 c.2)) (h' := logDet.hIntervalIntegrableGt (h := this)))
   have c1 : contDiffAtEqFderiv ℂ (μ × subringInProof_17 κ k → ℂ) ≤ A 1 (A 20 R) := containsSpecialLinearIntermediate (B 20) _
   have c2 : Fintype.card κ * k ≤ A 1 (A 20 R) := containsSpecialLinearIntermediate (B 20) _

@@ -56,7 +56,7 @@ def NumberFieldCardCarrierCondition_6 : Prop := ∀ (F K : Type) [Field F] [Numb
           z'.val ((filterInProof_3 (fun i => inlIdentity P' (.inr i)) (mvPolynomialCardCarrier P' e D)).coeff β) =
             (filterInProof_3 (fun i a => valueImpl (x i) (𝓑.s a)) (onePointZMod_6 z (mvPolynomialCardCarrier P e D))).coeff β
 
-def ValuationConditionNumberField_3 : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → ∀ (F K : Type) [Field F] [NumberField F] [Field K]
+def ValuationConditionNumberField_3 : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → ∀ (F K : Type) [Field F] [NumberField F] [Field K]
   [Algebra F K] (𝓑 : MatrixIsSymmHermiteHermiteData F K) (P₀ : F[X][X]) (y : K) (g : ℕ) (H : ℝ) (q : 𝓑.CardCarrier → pointsImpl F K),
     SizedImpl 𝓑 P₀ y g H → (∀ j, MvPolynomialLenData 𝓑 y H (q j)) → ConstAlgebraMapClosedNData 𝓑 q → ∃ Γ : Finset K, Γ.card ≤ G g ∧
       (∀ f ∈ Γ, InlCondition F 𝓑.t y (G (G g)) (G (G g) * (1 + H)) f) ∧ DualAlgebraMapCondition 𝓑 q Γ ∧ 𝓑.m ≤ G g
@@ -83,7 +83,7 @@ def NumberFieldCardCarrierCondition_9 : Prop := DerivationValuationCondition →
       ∀ (l : M) (n : ℕ) a b, n + 1 ≤ L → Φ.matrixInProof_169 (Y.valuationEqOne_2 l n) a b ∈ z.A ∧
         z.val (Φ.matrixInProof_169 (Y.valuationEqOne_2 l n) a b) ∈ S.V (Pi.single l (n + 1 : ℤ)) 6 (16 * (𝓑.m + Fintype.card 𝓑.CardCarrier + n + 4))
 
-def ValuationConditionCharZeroCondition_2 : Prop := ∀ G : ℕ → ℕ, ValuationCondition G → PowerSeriesCardCondition G → PowerSeriesConstantCoeffCondition → CardNatAbsCondition_2 → MvPolynomialCoeffCondition_2 →
+def ValuationConditionCharZeroCondition_2 : Prop := ∀ G : ℕ → ℕ, IsGrowthFunction G → PowerSeriesCardCondition G → PowerSeriesConstantCoeffCondition → CardNatAbsCondition_2 → MvPolynomialCoeffCondition_2 →
   CharZeroCardCarrierCondition_3 → CharZeroCardCarrierCondition_2 → CardCarrierPowerSeriesCondition → ∀ (k K : Type) [Field k] [CharZero k] [Field K] [Algebra k K]
   (𝓑 : MatrixIsSymmHermiteHermiteData k K) (M : Type) [Fintype M] [DecidableEq M] (P : PadicAlgClCondition 𝓑.D (𝓑.CardCarrier ⊕ M)) (Y : EtaleCoordinatesCoordConstPrimesData P)
   (𝒪 : primeAlgebraicNumbers Y) (e : ℕ) (Φ : ModelValuationSubringFieldAdjoinData Y e) (Φ₀ : ModelValuationSubringFieldAdjoinData Y 0) (c k' D L : ℕ) (S : ProjectiveVarietiesCondition_2 P.L M L),

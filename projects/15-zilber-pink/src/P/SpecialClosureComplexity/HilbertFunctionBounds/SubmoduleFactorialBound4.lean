@@ -16,7 +16,7 @@ theorem submoduleBound_108 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   have := PureShimuraBounds.ValInvImpTheory.detBound_2 factorialBoundIdentity sz
   obtain ⟨_, _, _, _, h⟩ := polynomialMvPolynomial
   obtain ⟨_, _, _, _, _, _, _, _, c⟩ := c
-  obtain ⟨w, e, -⟩ := (h D 1 ((isKillingDistinct D.L ℤ).det.natAbs + 3) 3 c.cut.existsMvPolynomialIdeal.1 le_rfl ⟨⟨1, one_pos, by omega, fun i j => by
+  obtain ⟨w, e, -⟩ := (h D 1 ((killingMatrix D.L ℤ).det.natAbs + 3) 3 c.cut.existsMvPolynomialIdeal.1 le_rfl ⟨⟨1, one_pos, by omega, fun i j => by
     rw [one_apply]; split_ifs <;> rfl⟩, by simp, by simp, fun y m => Set.mem_of_eq_of_mem ((congrArg (· *ᵥ y) matrixEqOne).trans
       (one_mulVec y)) m, by simp, fun v _ => Submodule.subset_span ⟨1, v, by simp, by simp⟩⟩ three_pos dvd_rfl le_add_self).1
   exact ⟨w, _, _, _, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, e⟩

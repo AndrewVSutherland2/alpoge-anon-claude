@@ -14,18 +14,18 @@ open RadialMetricAction ArithmeticProofFramework.ResidueGeometry
 section CommuteIsHomogeneousCondition
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 
-def EraseNeCondition (N : MatrixZModCondition M) (e : subgroupInProof_17 (M.Sub Unit)) : Prop :=
+def EraseNeCondition (N : OppositeFiltrationPair M) (e : subgroupInProof_17 (M.Sub Unit)) : Prop :=
   ∀ f S, e.1 (S.subInProof_3 (N.instMulIdentityCard f)) = (e.1 S).subInProof_3 (N.instMulIdentityCard f)
 
 namespace EraseNeCondition
-variable {N : MatrixZModCondition M} {e e' : subgroupInProof_17 (M.Sub Unit)}
+variable {N : OppositeFiltrationPair M} {e e' : subgroupInProof_17 (M.Sub Unit)}
 theorem ackMembership : EraseNeCondition N 1 := fun _ _ => rfl
 theorem mul (h : EraseNeCondition N e) (h' : EraseNeCondition N e') : EraseNeCondition N (e * e') := fun f S => by
   change e.1 (e'.1 _) = (e.1 (e'.1 S)).subInProof_3 _
   rw [h', h]
 theorem inlMemInr {l : List (subgroupInProof_17 (M.Sub Unit))} (h : ∀ e ∈ l, EraseNeCondition N e) : EraseNeCondition N l.prod :=
   List.prod_induction _ (fun _ _ => mul) ackMembership h
-theorem mvPolynomialIdentity {u : (mvPolynomialMatrix M)ˣ} (h : N.CommuteIsHomogeneousCondition u.1) : EraseNeCondition N (subgroupSub u) := fun f S => by
+theorem mvPolynomialIdentity {u : (systemEndAlgebra M)ˣ} (h : N.CommuteIsHomogeneousCondition u.1) : EraseNeCondition N (subgroupSub u) := fun f S => by
   change (S.subInProof_3 _).subInProof_3 u.1 = (S.subInProof_3 u.1).subInProof_3 _
   rw [← SubmoduleSystem.Sub.mulIdentity_15, ← SubmoduleSystem.Sub.mulIdentity_15, (h f).eq]
 theorem matrixInProof_95 (h : EraseNeCondition N e) {f : ℝ → K} {x y : M.F} {c : ℝ} (s : LocSubmoduleCondition_2 (N.instMulIdentityCard f) x y c) :
@@ -36,7 +36,7 @@ theorem torIdentity_2 (h : EraseNeCondition N e) (p D : ℕ) (t : Kˣ) : e * sub
   Subtype.ext (OrderIso.ext (funext fun S => h _ S))
 end EraseNeCondition
 
-theorem AtTopOfForallCondition.monoMatrixGt {N : MatrixZModCondition M} {p : ℕ} {ι : Type} {y : ℕ → ι → M.F} (h : AtTopOfForallCondition N p y) {e : ℕ → ι → subgroupInProof_17 (M.Sub Unit)}
+theorem AtTopOfForallCondition.monoMatrixGt {N : OppositeFiltrationPair M} {p : ℕ} {ι : Type} {y : ℕ → ι → M.F} (h : AtTopOfForallCondition N p y) {e : ℕ → ι → subgroupInProof_17 (M.Sub Unit)}
     (he : ∀ D i, EraseNeCondition N (e D i)) : AtTopOfForallCondition N p fun D i => e D i • y D i := by
   obtain ⟨c, hc⟩ := h
   exact ⟨c, hc.mono fun D hD i f hf hp => (he D i).matrixInProof_95 (hD i f hf hp)⟩
@@ -68,10 +68,10 @@ end ValuationFilterCondition
 variable {p m : ℕ} [Fact p.Prime] {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ} (X : SubfieldActSubgroupZModModulesData m Ω κ) {ι : Type}
 
 namespace SubfieldActSubgroupZModModulesData
-theorem actApp_4 {g : stableGLModPow p m} {N : MatrixZModCondition Ω} (h : X.subfieldInProof_8 g N = N) : EraseNeCondition N (X.a g) := fun f S => by
+theorem actApp_4 {g : stableGLModPow p m} {N : OppositeFiltrationPair Ω} (h : X.subfieldInProof_8 g N = N) : EraseNeCondition N (X.a g) := fun f S => by
   change (X.act.hom g).app Unit _ = ((X.act.hom g).app Unit S).subInProof_3 _
   rw [appIdentity_20, N.measurableIdCellIdentityEq (X.act.coneStep g)]
-  exact congrArg (fun N' : MatrixZModCondition Ω => SubmoduleSystem.Sub.subInProof_3 (N'.instMulIdentityCard f) _) h
+  exact congrArg (fun N' : OppositeFiltrationPair Ω => SubmoduleSystem.Sub.subInProof_3 (N'.instMulIdentityCard f) _) h
 theorem powBoundGam {k : ℕ →₀ ℤ} {a : ℕ} {u : VectorModPow p m} (h : ∀ l, l ≠ a → u l ≠ 0 → k l = k a) (D : ℕ) (t : PrimeFieldClosure p) :
     EraseNeCondition (X.powBoundInProof_16 k) (X.gam a u D t) := by
   unfold gam
@@ -87,7 +87,7 @@ theorem powBoundInProof_290 {k : ℕ →₀ ℤ} {𝔴 : submoduleSubfieldSubfie
   exact X.powBoundGam (h x hx) D _
 theorem powBoundEqAevalIdentity (k : ℕ →₀ ℤ) (a D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
     subgroupSub ((X.powBoundInProof_16 k).tor p D t) • X.ζ (aevalIdentity_2 (basisVec a)) = X.ζ (aevalIdentity_2 (basisVec a)) :=
-  subgroupSubEqX fun c => MatrixZModCondition.stabInProof (X.powBoundInProof_24 (aevalIdentity_59 _) (aevalIdentitySubmoduleSubfield_2 k a) c) _
+  subgroupSubEqX fun c => OppositeFiltrationPair.stabInProof (X.powBoundInProof_24 (aevalIdentity_59 _) (aevalIdentitySubmoduleSubfield_2 k a) c) _
 
 theorem gamIdentity_22 (x : VectorModPow p m × (ι → PrimeFieldClosure p)) (𝔴 : submoduleSubfieldSubfield_2 p m ι) (D : ℕ) (i : ι) :
     X.subInProof_11 (x :: 𝔴) D i = X.gam 0 x.1 D (x.2 i) * X.subInProof_11 𝔴 D i := by simp [subInProof_11, subInProof_6, submoduleSubfieldSubfield_2.at]

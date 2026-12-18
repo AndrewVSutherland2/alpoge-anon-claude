@@ -19,23 +19,23 @@ namespace Arithmetic.CurveReduction
 
 variable {G : ℕ → ℕ} {hT : LogConditionLeafData} {s : BasisBranchData} {d b : ℕ} {Ω : Type}
 
-private theorem xLeJump_3 (hG : ValuationCondition G) {x k : ℕ} (hk : k ≤ 5) (hx : x ≤ jump^[k] G ((jump^[5] G)^[1] b)) :
+private theorem xLeJump_3 (hG : IsGrowthFunction G) {x k : ℕ} (hk : k ≤ 5) (hx : x ≤ jump^[k] G ((jump^[5] G)^[1] b)) :
     x ≤ jump^[6] G b :=
   hG.xLeEffectiveForm_3 (by norm_num) (hG.xLeEffectiveForm_4 hk hx)
 
-private theorem sizeLeJump_4 {R : Type} [CommRing R] (ν : ProjectiveVarietiesCondition_2 R) (hG : ValuationCondition G) {k : ℕ} (hk : k ≤ 5) {q : R[X]}
+private theorem sizeLeJump_4 {R : Type} [CommRing R] (ν : ProjectiveVarietiesCondition_2 R) (hG : IsGrowthFunction G) {k : ℕ} (hk : k ≤ 5) {q : R[X]}
     (hq : ν.starRingEndEqPadicAlgCl.size q ≤ jump^[k] G ((jump^[5] G)^[1] b)) : ∀ z ∈ biUnionSupport q, ν.size z ≤ jump^[6] G b := by
   rintro _ ⟨i, rfl⟩
   exact hG.xLeEffectiveForm_3 (by norm_num) (ν.aevalIdentityLeMax (hG.valuationConditionEffectiveForm 5) (hG.xLeEffectiveForm_4 hk hq) i)
 
-private theorem sizeLeJump_3 {R : Type} [CommRing R] (ν : ProjectiveVarietiesCondition_2 R) (hG : ValuationCondition G) {k : ℕ} (hk : k ≤ 5)
+private theorem sizeLeJump_3 {R : Type} [CommRing R] (ν : ProjectiveVarietiesCondition_2 R) (hG : IsGrowthFunction G) {k : ℕ} (hk : k ≤ 5)
     {q : R[X][Y]} (hq : ν.finsuppEqAdd.size q ≤ jump^[k] G ((jump^[5] G)^[1] b)) :
     ∀ z ∈ rangeCoeff_4 q, ν.size z ≤ jump^[6] G b := by
   rintro _ ⟨⟨i, j⟩, rfl⟩
   exact hG.xLeEffectiveForm_3 (by norm_num)
     (ν.aevalIdentityLeMax (hG.valuationConditionEffectiveForm 5) (ν.starRingEndEqPadicAlgCl.aevalIdentityLeMax (hG.valuationConditionEffectiveForm 5) (hG.xLeEffectiveForm_4 hk hq) j) i)
 
-theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.finitePlaceLeValue (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (hd : d ≤ b)
+theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.finitePlaceLeValue (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (hd : d ≤ b)
     {V : LamLogCardBoundAdmissibleData hT s d Ω} (hV : V.SizePolyCentreClassesData b) {t : CoreBranchComputableGtBranchData s V.SubringCarrier}
     (ht : ∀ o, (V.C o).SpecCommRingCatCondition (V.f o) (t.toFunAdditive (V.valueImpl o)))
     (hU : ∀ o, (sizeMax (V.X o).F (V.J o)).size (V.valueImpl o t.U) ≤ b) (A B : s.σ.Γ)
@@ -64,7 +64,7 @@ theorem LamLogCardBoundAdmissibleData.SizePolyCentreClassesData.finitePlaceLeVal
   have hcan : ∀ o, (V.C o).NumDenNEqReductionData A B (P'.toFunAdditive (V.valueImpl o)) := fun o =>
     ⟨(hP o).num, (hP o).den, (hP o).n_eq, hw.map _, (hP o).polar, (hP o).eqn, (hP o).lcInv, (hP o).wronskian,
       (hP o).degree_lt, (hP o).normIdentity_2⟩
-  have hb : b ≤ (jump^[5] G)^[1] b := (hG.valuationConditionEffectiveForm 5).bLePow 1 b
+  have hb : b ≤ (jump^[5] G)^[1] b := (hG.valuationConditionEffectiveForm 5).le_iterate 1 b
   have hs' : s.SizePolyCentreClassesData ((jump^[5] G)^[1] b) := hs.mono hb
   have finsuppSingle_53 : ∀ o, (V.C o).ValuationFilterCondition_3 (V.J o) ((jump^[5] G)^[1] b) := fun o => by
     rw [Function.iterate_one]

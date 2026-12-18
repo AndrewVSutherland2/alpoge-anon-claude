@@ -19,26 +19,26 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L)
 
-theorem topInProof_6 (B : FamElimInrDepNilData) : L2Filtration.IsOpposite (B.top h.W) (B.existsCharZeroIsAlgClosed h.W) :=
-  FamElimInrDepNilData.topInProof (W := h.W) B
+theorem topInProof_6 (B : RenamedBlock) : L2Filtration.IsOpposite (B.top h.W) (B.smulNegCoordinateFiltration h.W) :=
+  RenamedBlock.topInProof (W := h.W) B
 
-theorem topInProof_7 (B : FamElimInrDepNilData) {y : h.W.M.F} (hy : B.subringInProof_3 y) : L2Filtration.PairingsCancelOnSteps (B.top h.W) (B.existsCharZeroIsAlgClosed h.W) y := by
+theorem topInProof_7 (B : RenamedBlock) {y : h.W.M.F} (hy : B.subringInProof_3 y) : L2Filtration.PairingsCancelOnSteps (B.top h.W) (B.smulNegCoordinateFiltration h.W) y := by
   haveI := h.toExt.isDense
   exact ((topInProof_6 h B).iffStepAddComm).2 (LevelLift.topInProof_4 (W := h.W) hy)
 
-theorem topEqMatrix (B : FamElimInrDepNilData) {y : h.W.M.F} (hy : IsPolarToInvariants y) (hoff : B.subalgebraMvPolynomial h.W y) :
-    L2Filtration.PairingsCancelOnSteps (B.top h.W) (B.existsCharZeroIsAlgClosed h.W) y ∧ conePairing (B.top h.W) y = 0 ∧ conePairing (B.existsCharZeroIsAlgClosed h.W) y = 0 := by
+theorem topEqMatrix (B : RenamedBlock) {y : h.W.M.F} (hy : IsPolarToInvariants y) (hoff : B.InvSmulStepsMemDisjointStepClosure h.W y) :
+    L2Filtration.PairingsCancelOnSteps (B.top h.W) (B.smulNegCoordinateFiltration h.W) y ∧ conePairing (B.top h.W) y = 0 ∧ conePairing (B.smulNegCoordinateFiltration h.W) y = 0 := by
   haveI := h.toExt.isDense
-  exact matrixIdentity_58 (topInProof_6 h B) ⟨(FamElimInrDepNilData.topInProof_2 (W := h.W) B).1, (FamElimInrDepNilData.subringTop (W := h.W) B).1⟩
-    ⟨(FamElimInrDepNilData.topInProof_2 (W := h.W) B).2, (FamElimInrDepNilData.subringTop (W := h.W) B).2⟩ hoff
+  exact matrixIdentity_58 (topInProof_6 h B) ⟨(RenamedBlock.topInProof_2 (W := h.W) B).1, (RenamedBlock.subringTop (W := h.W) B).1⟩
+    ⟨(RenamedBlock.topInProof_2 (W := h.W) B).2, (RenamedBlock.subringTop (W := h.W) B).2⟩ hoff
 
-theorem topInProof_10 (B : FamElimInrDepNilData) {y y' : h.W.M.F} (hy : L2Filtration.PairingsCancelOnSteps (B.top h.W) (B.existsCharZeroIsAlgClosed h.W) y)
-    (hy' : L2Filtration.PairingsCancelOnSteps (B.top h.W) (B.existsCharZeroIsAlgClosed h.W) y') : L2Filtration.PairingsCancelOnSteps (B.top h.W) (B.existsCharZeroIsAlgClosed h.W) (y ⊞₂ y') :=
+theorem topInProof_10 (B : RenamedBlock) {y y' : h.W.M.F} (hy : L2Filtration.PairingsCancelOnSteps (B.top h.W) (B.smulNegCoordinateFiltration h.W) y)
+    (hy' : L2Filtration.PairingsCancelOnSteps (B.top h.W) (B.smulNegCoordinateFiltration h.W) y') : L2Filtration.PairingsCancelOnSteps (B.top h.W) (B.smulNegCoordinateFiltration h.W) (y ⊞₂ y') :=
   (topInProof_6 h B).stepInProof hy hy'
 
-theorem topInProof_25 (B : FamElimInrDepNilData) {c : ℝ≥0} (hc : c ≠ 0) {y : h.W.M.F}
-    (hy : L2Filtration.PairingsCancelOnSteps (B.top h.W) (B.existsCharZeroIsAlgClosed h.W) y) :
-    L2Filtration.IsOpposite (c • B.top h.W) (c • B.existsCharZeroIsAlgClosed h.W) ∧ L2Filtration.PairingsCancelOnSteps (c • B.top h.W) (c • B.existsCharZeroIsAlgClosed h.W) y :=
+theorem topInProof_25 (B : RenamedBlock) {c : ℝ≥0} (hc : c ≠ 0) {y : h.W.M.F}
+    (hy : L2Filtration.PairingsCancelOnSteps (B.top h.W) (B.smulNegCoordinateFiltration h.W) y) :
+    L2Filtration.IsOpposite (c • B.top h.W) (c • B.smulNegCoordinateFiltration h.W) ∧ L2Filtration.PairingsCancelOnSteps (c • B.top h.W) (c • B.smulNegCoordinateFiltration h.W) y :=
   ⟨(topInProof_6 h B).smul c, (topInProof_6 h B).smulStepCondition hy c⟩
 
 end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

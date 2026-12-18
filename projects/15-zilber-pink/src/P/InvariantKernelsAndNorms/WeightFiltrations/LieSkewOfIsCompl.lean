@@ -71,11 +71,11 @@ theorem gen {a : Option (Fin D.n) → ℤ} {ψ : ℤ → ℝ} {γ : ℝ} (Z : To
   obtain ⟨φ, r⟩ := N.endInProof.rtImpl (D := D)
   choose π p1 p2 using fun m => continuousLinearMapProj (N.A.recInlSubmodule M R i r (fun φ ψ u x z => (TorCondition.mulVecDotProductEq_3 _ _).trans (by
     rw [traceIdentityTraceMulCommEq, matrixMatrixEq_4, show mvPolynomialIff D (isAdicCompleteIdeal (ψ ∘ u)) x = 0 from z, map_zero, Rat.cast_zero])) finrankIdentity_2 m)
-  have finsuppStrictBound : submoduleInProof_29 (elimInProof_5 P) a 0 ≤ submoduleInProof_323 w 0 := fun z k => (N.A.submoduleIff_38 M R i).2 (st z k)
+  have argumentInProof_399 : submoduleInProof_29 (elimInProof_5 P) a 0 ≤ submoduleInProof_323 w 0 := fun z k => (N.A.submoduleIff_38 M R i).2 (st z k)
   obtain ⟨s, hs⟩ : ∃ s : Finset (Fin D.n), ∀ j, j ∈ s ↔ 0 ≤ a (some j) := ⟨Finset.univ.filter fun j => 0 ≤ a (some j), by simp⟩
   obtain ⟨u, hu⟩ : ∃ u, u = ∑ j ∈ s, mvPolynomialIff D (elimInProof_5 P j) w • totalDegreeEqElim P j := ⟨_, rfl⟩
   have u1 : u ∈ laurentSeries D.n := hu ▸ sum_mem fun j k => laurentSeriesMembership_2 (by
-    rw [N.A.linearMapIdentity_19 M R i p2 (finsuppStrictBound (antitoneSubmodule ((hs j).1 k) (submoduleMembership_8 j)))]
+    rw [N.A.linearMapIdentity_19 M R i p2 (argumentInProof_399 (antitoneSubmodule ((hs j).1 k) (submoduleMembership_8 j)))]
     exact traceDivisibility fun v q => laurentSeriesMembership (elimMemLaurentSeries j) (sub_mem (sub_mem (add_mem (add_mem (add_mem (p1 2 v q) (p1 1 v q)) (p1 0 v q))
       (p1 (-1) v q)) q) q)) (cardIdentityMemLaurentSeries _)
   have primrecGtUnpair : u - matrixIdentity_10 D • w ∈ submoduleInProof_29 (elimInProof_5 P) a 1 := by
@@ -95,11 +95,11 @@ theorem gen {a : Option (Fin D.n) → ℤ} {ψ : ℤ → ℝ} {γ : ℝ} (Z : To
     induction k with
     | zero => exact (v2 ((0 : ℕ) - 2) (by norm_num)).symm ▸ top
     | succ k ih =>
-      rw [show ((k + 1 : ℕ) : ℤ) - 2 = k - 2 + 1 by omega, (N.A.submoduleDual_2 M R i).1.evalDistinct (N.A.submoduleInProof_356 i) matrixIdentityNeZero_2 (finsuppStrictBound (antitoneSubmodule zero_le_one primrecGtUnpair))
+      rw [show ((k + 1 : ℕ) : ℤ) - 2 = k - 2 + 1 by omega, (N.A.submoduleDual_2 M R i).1.evalDistinct (N.A.submoduleInProof_356 i) matrixIdentityNeZero_2 (argumentInProof_399 (antitoneSubmodule zero_le_one primrecGtUnpair))
         (Z.F.aevalEqZero_2 fun b v m => antitoneSubmodule (add_comm b 1).le (Z.F.colIdentity _ _ _ primrecGtUnpair _ m)), add_sub_cancel]
       refine ((ih (by omega)).map t (j := 4 * n + 5 + eeImpl n + 1 + 1) (fun v m => ?_) _).mono (idealBound t ?_)
       · rw [LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply, LieAlgebra.ad_apply]
-        refine ⟨sub_mem (laurentSeriesMembership u1 m) (laurentSeriesMembership_2 ⟨(k - 2) * (isKillingDistinct D.L ℤ).det, by rw [Int.cast_mul, matrixIdentity_10]⟩ m), (C.matrixGt_4 _ _).trans ?_⟩
+        refine ⟨sub_mem (laurentSeriesMembership u1 m) (laurentSeriesMembership_2 ⟨(k - 2) * (killingMatrix D.L ℤ).det, by rw [Int.cast_mul, matrixIdentity_10]⟩ m), (C.matrixGt_4 _ _).trans ?_⟩
         have k4 : (k : ℝ) ≤ 4 := by exact_mod_cast k.le_succ.trans q
         have d := linearMapAddApply t wittVector (((mul_pow ((k - 2 : ℤ) : ℝ) _ 2).trans_le (forallFinTwoSignIdentityMap t (le_trans (by
           push_cast; nlinarith [k.cast_nonneg (α := ℝ)]) univPiFinset) (B.evalIdentity_3 l).1 (sq_nonneg _))).trans (idealBound t (by omega)))

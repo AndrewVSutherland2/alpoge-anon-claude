@@ -10,17 +10,17 @@ open Lie (colIdentity)
 open scoped ComplexOrder
 variable {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} {T U V A B : CoeffConstantZeroCondition D.n} {v : MatrixMvPolynomialCondition D.n ℚ}
 
-theorem mulVecDotProductEq_3 (u v : MatrixMvPolynomialCondition D.n ℚ) : isAdicCompleteIdeal u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal v = ((u ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ v : ℚ) : ℝ) := by
-  simp [isAdicCompleteIdeal, isKillingDistinct, dotProduct, mulVec]
-theorem valueEqZero_1378 {u : MatrixMvPolynomialCondition D.n ℝ} (o : ∀ v ∈ V, u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal v = 0) : ∀ w ∈ submoduleInProof_2 V, u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ w = 0 :=
-  (submoduleIff (W := LinearMap.ker (dotProductBilin ℝ ℝ u ∘ₗ (isKillingDistinct D.L ℝ).mulVecLin))).2 o
-theorem mulEqZero (h : D.SubSubmoduleCondition V y) {u : MatrixMvPolynomialCondition D.n ℝ} (m : u ∈ submoduleInProof_2 V) (o : ∀ v ∈ V, u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal v = 0) : u = 0 :=
+theorem mulVecDotProductEq_3 (u v : MatrixMvPolynomialCondition D.n ℚ) : isAdicCompleteIdeal u ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal v = ((u ⬝ᵥ killingMatrix D.L ℚ *ᵥ v : ℚ) : ℝ) := by
+  simp [isAdicCompleteIdeal, killingMatrix, dotProduct, mulVec]
+theorem valueEqZero_1378 {u : MatrixMvPolynomialCondition D.n ℝ} (o : ∀ v ∈ V, u ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal v = 0) : ∀ w ∈ submoduleInProof_2 V, u ⬝ᵥ killingMatrix D.L ℝ *ᵥ w = 0 :=
+  (submoduleIff (W := LinearMap.ker (dotProductBilin ℝ ℝ u ∘ₗ (killingMatrix D.L ℝ).mulVecLin))).2 o
+theorem mulEqZero (h : D.SubSubmoduleCondition V y) {u : MatrixMvPolynomialCondition D.n ℝ} (m : u ∈ submoduleInProof_2 V) (o : ∀ v ∈ V, u ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal v = 0) : u = 0 :=
   by_contra fun n => (matrixNeg h.1 n).ne (valueEqZero_1378 o _ (matrixMemSubmodule_2 h u m))
-theorem yEqZero_12 (h : D.SubSubmoduleCondition V y) (m : v ∈ V) (o : ∀ w ∈ V, v ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ w = 0) : v = 0 :=
+theorem yEqZero_12 (h : D.SubSubmoduleCondition V y) (m : v ∈ V) (o : ∀ w ∈ V, v ⬝ᵥ killingMatrix D.L ℚ *ᵥ w = 0) : v = 0 :=
   funext fun i => (Rat.cast_eq_zero (α := ℝ)).1 (congrFun (mulEqZero h (submoduleMembership m) fun w b => by rw [mulVecDotProductEq_3, o w b, Rat.cast_zero]) i)
-theorem supportIdentity (l : A ≤ V) (h : ∀ v ∈ V, (∀ a ∈ A, v ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ a = 0) → v = 0) : A = V :=
+theorem supportIdentity (l : A ≤ V) (h : ∀ v ∈ V, (∀ a ∈ A, v ⬝ᵥ killingMatrix D.L ℚ *ᵥ a = 0) → v = 0) : A = V :=
   eq_of_le_of_finrank_le l ((LinearMap.finrank_le_finrank_of_injective
-    (f := LinearMap.domRestrict₁₂ (Matrix.toBilin' (isKillingDistinct D.L ℚ)) V A) ((injective_iff_map_eq_zero _).2 fun v e =>
+    (f := LinearMap.domRestrict₁₂ (Matrix.toBilin' (killingMatrix D.L ℚ)) V A) ((injective_iff_map_eq_zero _).2 fun v e =>
       Subtype.ext (h v v.2 fun a m => (Matrix.toBilin'_apply' _ _ _).symm.trans (LinearMap.congr_fun e ⟨a, m⟩)))).trans
     Subspace.dual_finrank_eq.le)
 theorem adjoinLeSubmodule (l : A ≤ V) (h : ∀ φ : ℝ →ₗ[ℚ] ℚ, ∀ v ∈ V, ad D.L ℚ (φ ∘ y) *ᵥ v ∈ A) :
@@ -49,8 +49,8 @@ theorem aBound_25 (s : ∀ x ∈ V, ∀ z ∈ V, ad D.L ℚ x *ᵥ z ∈ A) : D.
 theorem derived_le_self (hy : y ∈ D.X) : D.aevalEqPolynomial (D.subDep y) ≤ D.subDep y := aBound_25 (subDep_2 hy).2.1
 theorem subDep_10 (hy : y ∈ D.X) : D.SubSubmoduleCondition (D.aevalEqPolynomial (D.subDep y)) y := inlEqMvPolynomial hy (derived_le_self hy) fun _ a _ c => submoduleMembership_44 a (derived_le_self hy c)
 theorem vEqZero_18 (hy : y ∈ D.X) (a : v ∈ D.aevalEqPolynomial (D.subDep y)) (c : v ∈ D.cenImpl (D.subDep y)) : v = 0 :=
-  yEqZero_12 (subDep_10 hy) a (aBound_25 (A := LinearMap.ker (dotProductBilin ℚ ℚ v ∘ₗ (isKillingDistinct D.L ℚ).mulVecLin)) fun x m z _ => by
-    change v ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ ad D.L ℚ x *ᵥ z = 0
+  yEqZero_12 (subDep_10 hy) a (aBound_25 (A := LinearMap.ker (dotProductBilin ℚ ℚ v ∘ₗ (killingMatrix D.L ℚ).mulVecLin)) fun x m z _ => by
+    change v ⬝ᵥ killingMatrix D.L ℚ *ᵥ ad D.L ℚ x *ᵥ z = 0
     rw [← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, cenIff.1 c x m, zero_dotProduct])
 theorem cenInProof_2 (t : D.SubSubmoduleCondition T y) (l : T ≤ D.subDep y) (h : D.SubSubmoduleCondition V y) : D.SubSubmoduleCondition (T ⊓ D.cenImpl V) y :=
   inlEqMvPolynomial h.1 (inf_le_left.trans l) fun x a v c => ⟨colLeSpan t x a v c.1, cenIff.2 fun u b => by
@@ -149,14 +149,14 @@ theorem factorialComapIdentity (hy : y ∈ D.X) {a b : MatrixMvPolynomialConditi
   generalize ad D.L ℂ (I • comapIdentity a) = A at g subIffAsIdeal h
   have u : ∀ w, A *ᵥ w = l • w → A *ᵥ Y *ᵥ w = l • Y *ᵥ w := fun w h => by
     rw [mulVec_mulVec, ← subIffAsIdeal, ← mulVec_mulVec, h, mulVec_smul]
-  obtain ⟨s, s1, w, finsuppStrictBound, w1Impl, w2Impl⟩ : ∃ s : ℤ, ‖(s : ℂ)‖ ≤ 1 ∧ ∃ w ≠ 0, Y *ᵥ w = (s : ℂ) • w ∧ A *ᵥ w = l • w := by
+  obtain ⟨s, s1, w, argumentInProof_399, w1Impl, w2Impl⟩ : ∃ s : ℤ, ‖(s : ℂ)‖ ≤ 1 ∧ ∃ w ≠ 0, Y *ᵥ w = (s : ℂ) • w ∧ A *ᵥ w = l • w := by
     by_cases h1 : Y *ᵥ v = 0
     · exact ⟨0, by simp, v, n, by simpa, h⟩
     by_cases h2 : Y *ᵥ Y *ᵥ v = Y *ᵥ v
     · exact ⟨1, by simp, _, h1, by rw [h2, Int.cast_one, one_smul], u _ h⟩
     exact ⟨-1, by simp, _, sub_ne_zero.2 h2, by rw [mulVec_sub, hRLeY, Int.cast_neg, Int.cast_one, neg_one_smul, neg_sub],
       by rw [mulVec_sub, u _ h, u _ (u _ h), smul_sub]⟩
-  obtain ⟨g1, j, g2⟩ := g (s - l) w finsuppStrictBound (by rw [sub_mulVec, w1Impl, w2Impl, sub_smul])
+  obtain ⟨g1, j, g2⟩ := g (s - l) w argumentInProof_399 (by rw [sub_mulVec, w1Impl, w2Impl, sub_smul])
   refine ⟨?_, D.n.factorial * s - j, by push_cast; linear_combination -g2⟩
   rw [norm_mul, Complex.norm_natCast]; push_cast
   exact mul_le_mul_of_nonneg_left ((norm_le_norm_add_norm_sub _ _).trans (add_le_add s1 g1)) (Nat.cast_nonneg _)

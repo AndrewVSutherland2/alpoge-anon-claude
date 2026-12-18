@@ -373,7 +373,7 @@ theorem rel : MvPolynomialCardCondition := by
   have d2 : (δ + 1) * (k + 2) ≤ (Δ + k + 2) ^ (E + 3) :=
     (Nat.mul_le_mul d1 (by omega : k + 2 ≤ Δ + k + 2)).trans (by rw [← pow_succ]; exact Nat.pow_le_pow_right (by omega) (by omega))
   have d3 : n * k + n + 1 ≤ (δ + 1) * (k + 2) := by nlinarith [Nat.mul_le_mul_right k d0]
-  obtain ⟨d, mulLePow, valuationIdentity_8, valueEqZero_18, -⟩ := small h hB M n H (Fintype.card κ * (2 * (δ + 1))) (by positivity) (fun j => by
+  obtain ⟨d, mulLePow, valuationIdentity_8, argumentInProof_441, -⟩ := small h hB M n H (Fintype.card κ * (2 * (δ + 1))) (by positivity) (fun j => by
     rw [Real.exp_nat_mul]
     refine le_trans (by exact_mod_cast m1 j) (pow_le_pow_left₀ (a := 2 * ((δ : ℝ) + 1)) (by positivity) ?_ _)
     linarith [Real.add_one_le_exp (2 * ((δ : ℝ) + 1))])
@@ -393,6 +393,6 @@ theorem rel : MvPolynomialCardCondition := by
     (by linarith) (by linarith) (by
       rw [sq]
       exact mul_le_mul (by linarith) (by exact_mod_cast w2Impl (2 * (δ + 1)) (by nlinarith)) (by positivity) (by linarith))
-  exact ⟨d, mulLePow, ConsInjectiveIffLinearIndependentTheory.mono valuationIdentity_8 r1, dimBound_4 valueEqZero_18 r2⟩
+  exact ⟨d, mulLePow, ConsInjectiveIffLinearIndependentTheory.mono valuationIdentity_8 r1, dimBound_4 argumentInProof_441 r2⟩
 
 end PureShimura.W.LtPowSelfAddOneLeExpTheory

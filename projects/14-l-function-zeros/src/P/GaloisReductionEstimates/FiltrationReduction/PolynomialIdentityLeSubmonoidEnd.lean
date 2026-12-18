@@ -128,11 +128,11 @@ theorem matrixIdentity_696 (u : 𝓞 L) (v : C) (huv : p.1.ι (D.divisorsImage.�
   fin_cases i <;> fin_cases j <;> simp [matrixInProof_31, toZeroMatrix, DataImpl.mvPolynomialEqAeval, huv]
 
 theorem toFInProof_5 (u : 𝓞 L) :
-    onePointMatrix (toF (𝔽 := L) (matrixInProof_31 (D.divisorsImage.τ • u))) = ((((D.divisorsImage.τ • u : 𝓞 L)) : L), 1) := by
-  simp [onePointMatrix, toF, matrixInProof_31]
+    firstRowKernelVector (toF (𝔽 := L) (matrixInProof_31 (D.divisorsImage.τ • u))) = ((((D.divisorsImage.τ • u : 𝓞 L)) : L), 1) := by
+  simp [firstRowKernelVector, toF, matrixInProof_31]
 
 theorem curToF (u : 𝓞 L) (hu : ∀ v', D.divisorsImage.τ • u ≠ (D.cur.cN v' : 𝓞 L)) :
-    D.cur.D.subalgebraMvPolynomial (onePointMatrix (toF (𝔽 := L) (matrixInProof_31 (D.divisorsImage.τ • u)))) := by
+    D.cur.D.subalgebraMvPolynomial (firstRowKernelVector (toF (𝔽 := L) (matrixInProof_31 (D.divisorsImage.τ • u)))) := by
   rw [D.toFInProof_5 u]
   refine ⟨by simp, fun v' => ?_⟩
   simp only [BinaryForms.Data.natDegreeNeEval, D.cur.hg v', toF, matrixInProof_31]
@@ -148,7 +148,7 @@ theorem distGeCur (u : 𝓞 L) (hu : ∀ v', D.divisorsImage.τ • u ≠ (D.cur
     (hh : Real.log (1 + NumberField.house (u : L)) ≤ sc.T ^ 2) (V₀ : MixedSampleSpace → 𝓞 L) (locInl : Loc V₀)
     (hpr : eventProbability (fun o => V₀ o ≠ D.divisorsImage.V none o + u * D.divisorsImage.V (some (.inr ())) o) ≤ sc.τ / 4) (x : w.W.M.F)
     (hx : w.SubmoduleZModCondition sc D.divisorsImage.a (fun α => α.elim V₀ fun γ => w.submoduleInProof_5 1 (D.divisorsImage.U γ)) x) :
-    dist ((w.res p).resInProof (((D.cur.k : ℝ≥0))⁻¹ • D.cur.D.saturatedFiltration.fiber (onePointMatrix (toF (𝔽 := L) (matrixInProof_31 (D.divisorsImage.τ • u))))))
+    dist ((w.res p).resInProof (((D.cur.k : ℝ≥0))⁻¹ • D.cur.D.saturatedFiltration.fiber (firstRowKernelVector (toF (𝔽 := L) (matrixInProof_31 (D.divisorsImage.τ • u))))))
       (D.divisorsImage.matrixInProof_19.toNNReal • w.resInProof p x) ≤ g.β / sc.T ^ 9 + g.β / sc.T ^ 100 := by
   rw [D.toFInProof_5 u]
   have hSLeUniv := D.cur.hLogLePow_3 u hu hh V₀ locInl hpr x hx
@@ -207,13 +207,13 @@ theorem distBound_32 (u : 𝓞 L) (hu : ∀ v', D.divisorsImage.τ • u ≠ (D.
     (D.matrixIdentity_696 u v huv) (D.curToF u hu) (le_refl (2 * (D.divisorsImage.R₀ + 3)))
   have hd1Impl := D.dLePow_3 v dist_nonneg hsq
   have hd2Impl := D.distGeCur u hu hh V₀ locInl hpr x hx
-  have hptImpl : BinaryForms.homogeneousCoords (D.mvPolynomialEqAeval v) = onePointMatrix (toZeroMatrix (D.mvPolynomialEqAeval v)) := by simp [DataImpl.mvPolynomialEqAeval, BinaryForms.homogeneousCoords, onePointMatrix, toZeroMatrix]
+  have hptImpl : BinaryForms.homogeneousCoords (D.mvPolynomialEqAeval v) = firstRowKernelVector (toZeroMatrix (D.mvPolynomialEqAeval v)) := by simp [DataImpl.mvPolynomialEqAeval, BinaryForms.homogeneousCoords, firstRowKernelVector, toZeroMatrix]
   set A₀ : ℝ≥0 := D.divisorsImage.matrixInProof_19.toNNReal
   have hA₀ : (A₀ : ℝ) = D.divisorsImage.matrixInProof_19 := Real.coe_toNNReal _ isCoprimeAlgebraMap_2.le
   have hCur_2 : A₀ ≠ 0 := by
     intro h; have := congrArg (fun z : ℝ≥0 => (z : ℝ)) h; simp only [hA₀, NNReal.coe_zero] at this; linarith
-  set subalgebraEnd_3 := (w.res p).resInProof_2 D.cur.D.saturatedFiltration (onePointMatrix (toZeroMatrix (D.mvPolynomialEqAeval v)))
-  set Af := (w.res p).resInProof (((D.cur.k : ℝ≥0))⁻¹ • D.cur.D.saturatedFiltration.fiber (onePointMatrix (toF (𝔽 := L) (matrixInProof_31 (D.divisorsImage.τ • u)))))
+  set subalgebraEnd_3 := (w.res p).resInProof_2 D.cur.D.saturatedFiltration (firstRowKernelVector (toZeroMatrix (D.mvPolynomialEqAeval v)))
+  set Af := (w.res p).resInProof (((D.cur.k : ℝ≥0))⁻¹ • D.cur.D.saturatedFiltration.fiber (firstRowKernelVector (toF (𝔽 := L) (matrixInProof_31 (D.divisorsImage.τ • u)))))
   have e1 : D.submonoidEndRes.ringHomBound (D.mvPolynomialEqAeval v) = A₀⁻¹ • (((D.cur.k : ℝ≥0))⁻¹ • subalgebraEnd_3) := by
     rw [DataImpl.submonoidEndRes, DepSubalgebraEndDegreeDepData.resIdentity_19, hptImpl, smul_smul, mul_inv, mul_comm]
   have e2 : w.resInProof p x = A₀⁻¹ • (A₀ • w.resInProof p x) := by
@@ -256,10 +256,10 @@ theorem polynomialIdentityLeSubmonoidEnd (u : 𝓞 L) (hu : ∀ v', D.divisorsIm
     (D.matrixIdentity_696 u v huv) (D.curToF u hu) (le_refl (2 * (D.divisorsImage.R₀ + 3)))
     (D.ord v (2 * (D.divisorsImage.R₀ + 3))) he ht'
   refine le_trans ?_ hcon
-  set f := D.cur.D.saturatedFiltration.fiber (onePointMatrix (toF (𝔽 := L) (matrixInProof_31 (D.divisorsImage.τ • u))))
-  have rEqZero : onePointMatrix (toF (𝔽 := L) (matrixInProof_31 (D.divisorsImage.τ • u))) ≠ 0 := by
+  set f := D.cur.D.saturatedFiltration.fiber (firstRowKernelVector (toF (𝔽 := L) (matrixInProof_31 (D.divisorsImage.τ • u))))
+  have argumentInProof_438 : firstRowKernelVector (toF (𝔽 := L) (matrixInProof_31 (D.divisorsImage.τ • u))) ≠ 0 := by
     rw [D.toFInProof_5 u]; simp
-  have submoduleZMod_124 : radius ((w.res p).submonoidEndHaveIPrime D.cur.D.saturatedFiltration) = radius f := (w.res p).submonoidEndOnePointEq D.cur.D.saturatedFiltration rEqZero
+  have submoduleZMod_124 : radius ((w.res p).submonoidEndHaveIPrime D.cur.D.saturatedFiltration) = radius f := (w.res p).submonoidEndOnePointEq D.cur.D.saturatedFiltration argumentInProof_438
   rw [submoduleZMod_124, hA₀]
   have hFa : D.divisorsImage.matrixInProof_19 * radius (w.resInProof p x) - (g.β / sc.T ^ 9 + g.β / sc.T ^ 100) ≤ radius f / D.cur.k := by
     have h1 := MatrixTranslateIsSymmPhaseCases.distBound_15 (D.divisorsImage.matrixInProof_19.toNNReal • w.resInProof p x)

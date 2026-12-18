@@ -122,7 +122,7 @@ private theorem matrixNeZero_19 {ι K : Type} [Fintype ι] [DecidableEq ι] [Fie
 
 end Field
 
-theorem boundedDegreeIdentity {G : ℕ → ℕ} (hG : ValuationCondition G) (hframesInProof : SizeCalculus.ModelCondition G)
+theorem boundedDegreeIdentity {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hframesInProof : SizeCalculus.ModelCondition G)
     (hlift : Field.CharZeroMvPolynomialCondition_5) (hgen : Field.MvPolynomialSpecialisesCondition) (htan : Field.ArithmeticRelativeFormCondition_2)
     (hnInProof : Field.FamGenCondition G) {g : ℕ} {k : Type} [Field k] [NumberField k] {θ : k}
     (hθ : IntermediateField.adjoin ℚ {θ} = ⊤)
@@ -209,10 +209,10 @@ theorem boundedDegreeIdentity {G : ℕ → ℕ} (hG : ValuationCondition G) (hfr
   have hinj : Function.Injective
       fun o' : Option (Fin (r + 1)) => o'.elim (EffectiveFormCarrier.aevalIdentity_4 : EffectiveFormCarrier r B) EffectiveFormCarrier.coordImpl := by
     rintro (_ | a) (_ | a') h <;> simp_all [EffectiveFormCarrier.aevalIdentity_4, EffectiveFormCarrier.coordImpl]
-  have hPowEqLeRfl_23 : G^[1 + 3] S.m ≤ effectiveForm_9 G S.m := hG.powLeSize (by norm_num) le_rfl
-  have hPowEqLeRfl_27 : G^[12 + 3] S.m ≤ effectiveForm_9 G S.m := hG.powLeSize (by norm_num) le_rfl
+  have hPowEqLeRfl_23 : G^[1 + 3] S.m ≤ effectiveForm_9 G S.m := hG.iterate_mono (by norm_num) le_rfl
+  have hPowEqLeRfl_27 : G^[12 + 3] S.m ≤ effectiveForm_9 G S.m := hG.iterate_mono (by norm_num) le_rfl
   have hgm : g ≤ G^[1 + 1] S.m :=
-    (hG.bLePow 1 g).trans (S.powBoundInProof_64.trans (hG.bLePow 2 S.m))
+    (hG.le_iterate 1 g).trans (S.powBoundInProof_64.trans (hG.le_iterate 2 S.m))
   have hAevalIdentity_163 : ∀ i, aeval Z.ξ (ρ i) = 0 := fun i => by
     obtain ⟨q, hqb, hNormIdentity_4⟩ := hBoundedDegreeIdentity_4 i
     have hζ : aeval x (mvPolynomialInProof_35 q) = 0 := by

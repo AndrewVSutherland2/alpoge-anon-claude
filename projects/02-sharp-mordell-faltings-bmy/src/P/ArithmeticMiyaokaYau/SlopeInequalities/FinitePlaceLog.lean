@@ -12,7 +12,7 @@ theorem finitePlaceLog_4 : ArithmeticCondition_299 := by
   set φ : FinitePlace F → ℝ := fun l =>
     (R l : ℝ) * dNotMemAdjoin l + χ * (P.hasDerivAtEqEta l - Real.log (l (n : F))) with hφ
   have argumentInProof_385 := L.mvPolynomialNorm F P
-  have differentiableOnEqExp := (L.plain F).2.2.2.2 n hn
+  have argumentInProof_397 := (L.plain F).2.2.2.2 n hn
   have hRs : (Function.support fun l : FinitePlace F => (R l : ℝ) * dNotMemAdjoin l).Finite := by
     refine R.support.finite_toSet.subset ?_
     intro l hl
@@ -21,7 +21,7 @@ theorem finitePlaceLog_4 : ArithmeticCondition_299 := by
     exact hl (by simp [h])
   have hdiff : (Function.support fun l : FinitePlace F =>
       P.hasDerivAtEqEta l - Real.log (l (n : F))).Finite := by
-    refine (argumentInProof_385.1.union differentiableOnEqExp.1).subset ?_
+    refine (argumentInProof_385.1.union argumentInProof_397.1).subset ?_
     intro l hl
     by_contra h
     simp only [Set.mem_union, Function.mem_support, not_or, not_not] at h
@@ -43,7 +43,7 @@ theorem finitePlaceLog_4 : ArithmeticCondition_299 := by
     exact (hValueNeZero_30.preimage' fun l _ => D.fibre l).subset hsub
   · have hsum : ∑ᶠ l, φ l = R.sum (fun l k => (k : ℝ) * dNotMemAdjoin l) +
         χ * (∑ᶠ l, P.hasDerivAtEqEta l - ∑ᶠ l : FinitePlace F, Real.log (l (n : F))) := by
-      rw [hφ, finsum_add_distrib hRs hHasFDerivAtEqDifferentiableAt, ← mul_finsum, finsum_sub_distrib argumentInProof_385.1 differentiableOnEqExp.1]
+      rw [hφ, finsum_add_distrib hRs hHasFDerivAtEqDifferentiableAt, ← mul_finsum, finsum_sub_distrib argumentInProof_385.1 argumentInProof_397.1]
       congr 1
       rw [finsum_eq_sum_of_support_subset _ (s := R.support) ?_]
       · rfl
@@ -53,7 +53,7 @@ theorem finitePlaceLog_4 : ArithmeticCondition_299 := by
         exact hl (by simp [h])
     have hle : ∑ᶠ l, φ l ≤ R.sum (fun l k => (k : ℝ) * dNotMemAdjoin l) +
         χ * (valuationLtOne_5 F + finrank ℚ F * Real.log n) := by
-      rw [hsum, differentiableOnEqExp.2]
+      rw [hsum, argumentInProof_397.2]
       have := argumentInProof_385.2
       have : χ * (∑ᶠ l, P.hasDerivAtEqEta l) ≤ χ * valuationLtOne_5 F := mul_le_mul_of_nonneg_left this hχ
       nlinarith

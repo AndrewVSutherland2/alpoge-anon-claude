@@ -115,11 +115,11 @@ theorem valCondition : ValCondition_23 := by
     exact (v.nonneg _).trans (hΛ l hl).2
   constructor
   · intro hvImpl
-    have rEqZero : 0 < v (N.factorial : AlgebraicClosureCarrier) :=
+    have argumentInProof_438 : 0 < v (N.factorial : AlgebraicClosureCarrier) :=
       v.pos (by exact_mod_cast (Nat.factorial_pos N).ne')
     have hf1 : v (N.factorial : AlgebraicClosureCarrier) ≤ 1 :=
       IsNonarchimedean.apply_natCast_le_one (by simp) (by simp) hvImpl
-    have hpos : 0 < v (N.factorial : AlgebraicClosureCarrier) ^ N := pow_pos rEqZero N
+    have hpos : 0 < v (N.factorial : AlgebraicClosureCarrier) ^ N := pow_pos argumentInProof_438 N
     have htermImpl : ∀ j, ∀ l ∈ Λ, v (N.factorial : AlgebraicClosureCarrier) ^ N * v (q.eval (l : AlgebraicClosureCarrier) *
         (∏ m ∈ Λ.erase l, ((l : AlgebraicClosureCarrier) - m))⁻¹ *
           (∏ m ∈ Λ.erase l, (X - C (m : AlgebraicClosureCarrier))).coeff j) ≤ t := by
@@ -127,7 +127,7 @@ theorem valCondition : ValCondition_23 := by
       have hD : v (N.factorial : AlgebraicClosureCarrier) ^ N ≤ v (∏ m ∈ Λ.erase l, ((l : AlgebraicClosureCarrier) - m)) := by
         rw [map_prod]
         calc v (N.factorial : AlgebraicClosureCarrier) ^ N ≤ v (N.factorial : AlgebraicClosureCarrier) ^ (Λ.erase l).card :=
-              pow_le_pow_of_le_one rEqZero.le hf1 (hcardImpl l hl)
+              pow_le_pow_of_le_one argumentInProof_438.le hf1 (hcardImpl l hl)
           _ = ∏ m ∈ Λ.erase l, v (N.factorial : AlgebraicClosureCarrier) := (Finset.prod_const _).symm
           _ ≤ ∏ m ∈ Λ.erase l, v ((l : AlgebraicClosureCarrier) - m) := by
             refine Finset.prod_le_prod₀ (fun _ _ => v.nonneg _) fun m hm => ?_

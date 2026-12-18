@@ -54,20 +54,20 @@ theorem zModLeSubmodule_5 {X : MixedSampleSpace → ZMod q} {Y : MixedSampleSpac
 end ResidueFamilyEstimates
 
 theorem zModLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (k : ℕ),
-    k ≠ 0 → ∀ B : Box (s.logHeightLeFinrank_2 n C₀ (k + 1)) (s.logHeightLeFinrank_2 n C₀ k), ∃ E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n),
+    k ≠ 0 → ∀ B : Box (s.powAddTwo n C₀ (k + 1)) (s.powAddTwo n C₀ k), ∃ E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n),
       FilterPrimesPrimesCondition s E (lieLeNorm B.Y) ∧ Indep B.X (pairVariables B.Y E) ∧ (∀ v, moveVar (B.g v) E = E) ∧ ∀ v ≤ s.boxSubmoduleZMod C₀ + 1,
       eventProbability (fun ω => finrankBound p.1 n (B.X ω) + ((v : ℤ) : ZMod _) * E ω ≠
         finrankBound p.1 n (mvPolynomialPolynomial_2 B.X (fun ω => v * lieLeNorm B.Y ω) ω)) ≤ s.J⁻¹ ^ 3 := by
   filter_upwards [arithmeticSubIff n (C₀ := C₀) (by omega), MatrixPosCardBitsData.hat, addLePow_8 n h₀, cBound 2]
     with s elimSym_2 submoduleZMod_124 hw hJImpl p k hk B
-  have : ∀ k, NeZero (s.logHeightLeFinrank_2 n C₀ k) := fun k => ⟨by have := s.leAddLeftLamIdentityLe n C₀ k; omega⟩
+  have : ∀ k, NeZero (s.powAddTwo n C₀ k) := fun k => ⟨by have := s.leAddLeftLamIdentityLe n C₀ k; omega⟩
   obtain ⟨hX, hY, hXY⟩ := indepIff.1 (B.valuationIdentity_2 (s.leAddLeftLamIdentityLe ..) (s.leAddLeftLamIdentityLe ..))
   obtain ⟨E₀, distInProof_12⟩ := submoduleZMod_124 (elimSym_2 _ B.Y (Nat.le_add_right_of_le (Nat.le_self_pow hk _)) hY) p
   obtain ⟨E, hE, hi, hg⟩ := zModEqE B distInProof_12
   refine ⟨E, hE, hi, hg, fun v hvImpl => (zModLeSubmodule_5 hX hXY v).trans ?_⟩
   have hx : s.J⁻¹ ≤ 1 / 2 := inv_le_of_inv_le₀ (by norm_num) (by rw [one_div, inv_inv]; exact hJImpl)
   have := (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hvImpl)
-    (Nat.cast_nonneg (s.logHeightLeFinrank_2 n C₀ k))) (Nat.cast_nonneg _)).trans (hw k)
+    (Nat.cast_nonneg (s.powAddTwo n C₀ k))) (Nat.cast_nonneg _)).trans (hw k)
   nlinarith [hE.2, mul_le_mul_of_nonneg_left hx (by positivity : (0 : ℝ) ≤ s.J⁻¹ ^ 3)]
 
 theorem distBound_63 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]

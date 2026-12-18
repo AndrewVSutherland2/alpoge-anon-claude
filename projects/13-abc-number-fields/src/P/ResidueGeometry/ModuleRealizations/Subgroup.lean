@@ -12,7 +12,7 @@ theorem namesEmbedding : PrimeNeZeroCondition_11 := by
     ResidueGeometry.RenamingSupportSingleSubsetTheory.coordGtLocGt (Function.Embedding.refl ℕ) (1 : stableGLModPow p m) (matrixInProof_57 A)
   obtain ⟨g, hg⟩ := ResidueGeometry.conj' names.1 hZImpl.1
       (ResidueGeometry.ExportDependsOnTheory.bothInProof names hZImpl)
-  have ex : ∃ g : subgroupEquiv, ∀ k, moveVar g (isHomogeneousIdentity (Function.Embedding.refl ℕ)
+  have ex : ∃ g : mixedRenamingGroup, ∀ k, moveVar g (isHomogeneousIdentity (Function.Embedding.refl ℕ)
       (basisVec (matrixInProof_57 A k) : VectorModPow p m)) = Z k :=
     ⟨g, fun k => funext fun ω => congrFun (congrFun hg ω) k⟩
   intro k
@@ -125,7 +125,7 @@ theorem subgroupZModIff_3 {p m : ℕ} (x : VectorModPow p m) : x ∈ ArithmeticP
   rw [this, Finsupp.mem_supported]
   simp only [Set.subset_def, Finset.mem_coe, Finsupp.mem_support_iff, Set.mem_compl_iff,
       Set.mem_singleton_iff]
-  exact ⟨fun h => by_contra fun h0 => h 0 h0 rfl, fun h0 l hl hAlgebraMapNeZero => hl (hAlgebraMapNeZero ▸ h0)⟩
+  exact ⟨fun h => by_contra fun h0 => h 0 h0 rfl, fun h0 l hl argumentInProof_405 => hl (argumentInProof_405 ▸ h0)⟩
 
 end PrimeSubmoduleCondition_3
 
@@ -364,7 +364,7 @@ namespace LamSubmoduleCondition_3
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem locIdentity_4 {Γ : Type} (a b : subgroupEquiv) (Z : MixedSampleSpace → Γ) : moveVar (a * b) Z = moveVar a (moveVar b Z) :=
+theorem locIdentity_4 {Γ : Type} (a b : mixedRenamingGroup) (Z : MixedSampleSpace → Γ) : moveVar (a * b) Z = moveVar a (moveVar b Z) :=
   rfl
 
 theorem vIdentity_24 {m : ℕ} (v : IsUnitRealZMODConditionCarrier p) : sumMvPolynomial (1 : stableGLModPow p m) v = v := by

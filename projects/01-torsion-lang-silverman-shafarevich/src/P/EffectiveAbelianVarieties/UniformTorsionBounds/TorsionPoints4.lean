@@ -74,11 +74,11 @@ open TorsionPoints.P.AlgebraicMatrixCondition in
 theorem TorsionPoints.P.torsionPoints_24 : TorsionPoints.AlgebraicMatrixCondition := by
   intro F α κ _ _ _ _ _ i G H t t' U X Y ht ht' hD hXY hU hfin
   obtain ⟨f, hf⟩ := hfin
-  obtain ⟨a, haU, charZeroSubEqZero, -⟩ := hD.mat f
+  obtain ⟨a, haU, argumentInProof_395, -⟩ := hD.mat f
   have hinj : ∃ a ∈ U, ∃ δ, TorsionPoints.IsHomogeneousEvalCondition_4 a δ := by
     rcases matrixInProof_684 a with h | ⟨v, hvImpl, hav⟩
     · exact ⟨a, haU, h⟩
-    · exact absurd hf (notKernel ht charZeroSubEqZero hvImpl hav)
+    · exact absurd hf (notKernel ht argumentInProof_395 hvImpl hav)
   obtain ⟨b, hbUImpl, δ, hAddIdentity_56, hδ⟩ := hU hinj
   obtain ⟨f', hf'⟩ := hD.mor b hbUImpl
   obtain ⟨b', -, hMaxEqMaxLe_2, hk⟩ := hD.mat f'

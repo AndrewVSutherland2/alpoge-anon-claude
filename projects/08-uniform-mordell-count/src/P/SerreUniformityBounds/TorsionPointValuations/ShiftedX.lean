@@ -67,7 +67,7 @@ private lemma icoXRepEqPow [CharZero L] (W : WeierstrassCurve L) (p : ℕ)
     (hp : 1 ≤ p) (hD : (weierstrassCurve_4 W p T).Δ *
       (∏ k ∈ Ico 1 p, twoCubic W ((k • T).xRep 0)) ^ 2 = W.Δ ^ p) :
     icoXRep W p T = (weierstrassCurve_4 W p T).c₄ ^ 3 / (weierstrassCurve_4 W p T).Δ := by
-  have hValueNeZero_15 : (weierstrassCurve_4 W p T).Δ ≠ 0 := by
+  have argumentInProof_429 : (weierstrassCurve_4 W p T).Δ ≠ 0 := by
     intro h
     rw [h, zero_mul] at hD
     exact pow_ne_zero p hΔ hD.symm
@@ -505,7 +505,7 @@ public theorem liftCondition_166 : LiftCondition_80 := by
           gcongr
           exact mulHeightLeFinrank_8 W hΔ
       _ = _ := by rw [mul_pow (1728 * 36 ^ 6 * 10 ^ 9 * (p : ℝ) ^ 27) 1729]; ring
-  have differentiableOnEqExp : logHeight₁ (icoXRep W p T) ≤
+  have argumentInProof_397 : logHeight₁ (icoXRep W p T) ≤
       finrank ℚ L * Real.log (1728 * 36 ^ 6 * 10 ^ 9 * (p : ℝ) ^ 27 * 1729) +
         logHeight₁ (jInv W) := by
     have hpos : 0 < (1728 * 36 ^ 6 * 10 ^ 9 * (p : ℝ) ^ 27 * 1729) ^ finrank ℚ L := by positivity

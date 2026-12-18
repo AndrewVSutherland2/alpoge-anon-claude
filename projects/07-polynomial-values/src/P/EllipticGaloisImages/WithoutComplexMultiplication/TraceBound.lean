@@ -39,14 +39,14 @@ theorem traceBound_3 {p : ℕ} (hp : p.Prime) {l : ℕ}
   have hl : 0 < l := by
     have : (0 : ℤ) < l := by nlinarith [sq_nonneg A.trace]
     exact_mod_cast this
-  have existsDenCast : (k : ℝ) * (3 * l) ≤ (p : ℝ) ^ (1 / 4 : ℝ) := (le_div_iff₀ (by positivity)).mp hk
+  have argumentInProof_398 : (k : ℝ) * (3 * l) ≤ (p : ℝ) ^ (1 / 4 : ℝ) := (le_div_iff₀ (by positivity)).mp hk
   have hPowEqZeroLe : ((p : ℝ) ^ (1 / 4 : ℝ)) ^ (4 : ℕ) = p := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul (Nat.cast_nonneg _)]
     norm_num
   have hExpEqBy_4 : 81 * k ^ 4 * l ^ 4 ≤ p := by
     have h : ((81 * k ^ 4 * l ^ 4 : ℕ) : ℝ) ≤ p :=
       calc ((81 * k ^ 4 * l ^ 4 : ℕ) : ℝ) = ((k : ℝ) * (3 * l)) ^ 4 := by push_cast; ring
-        _ ≤ ((p : ℝ) ^ (1 / 4 : ℝ)) ^ (4 : ℕ) := pow_le_pow_left₀ (by positivity) existsDenCast 4
+        _ ≤ ((p : ℝ) ^ (1 / 4 : ℝ)) ^ (4 : ℕ) := pow_le_pow_left₀ (by positivity) argumentInProof_398 4
         _ = p := hPowEqZeroLe
     exact_mod_cast h
   have hk0Impl : (0 : ℤ) < k := by exact_mod_cast hk1Impl

@@ -26,13 +26,13 @@ theorem pderivLeTotalDegree_11 {σ : Type} (f : MvPolynomial σ ℚ) (j : σ) (h
 public theorem neZeroTotalDegree : MvPolynomialPrimeCondition_10 := by
   intro σ f hf
   classical
-  have rEqZero : f ≠ 0 := hf.ne_zero
+  have argumentInProof_438 : f ≠ 0 := hf.ne_zero
   have hD : f.totalDegree ≠ 0 := by
     intro h
     rw [totalDegree_eq_zero_iff_eq_C] at h
     apply hf.not_unit
     rw [h]
-    refine (isUnit_iff_ne_zero.2 fun hc => rEqZero ?_).map C
+    refine (isUnit_iff_ne_zero.2 fun hc => argumentInProof_438 ?_).map C
     rw [h, hc, map_zero]
   have hNeInProof : f.support.Nonempty := Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, support_eq_empty])
   obtain ⟨m, hm, hMLeD⟩ := Finset.exists_mem_eq_sup f.support hNeInProof (fun s => s.sum fun _ e => e)
@@ -53,7 +53,7 @@ public theorem neZeroTotalDegree : MvPolynomialPrimeCondition_10 := by
     rw [mul_zero] at hg
     exact hp0 hg
   have h1 : (pderiv j f).totalDegree = f.totalDegree + g.totalDegree := by
-    rw [hg, totalDegree_mul_of_isDomain rEqZero hg0]
+    rw [hg, totalDegree_mul_of_isDomain argumentInProof_438 hg0]
   have h2 := pderivLeTotalDegree_11 f j hD
   omega
 

@@ -78,7 +78,7 @@ private lemma gDivisibility_2 (hD : negCubicDiscr A B ≠ 0) (hF : XRepCondition
     refine ⟨1, v, by simp, one_ne_zero, hvImpl, ⟨s, hs, by simpa using hvs⟩, fun p hp _ _ h ↦ ?_⟩
     exact hp.one_lt.ne' (by exact_mod_cast Int.eq_one_of_dvd_one (by positivity) h)
   | succ m ih =>
-    obtain ⟨g, w, hEvalEqZero, hg0, hw, ⟨r, hr, hwr⟩, hgp⟩ := ih
+    obtain ⟨g, w, argumentInProof_411, hg0, hw, ⟨r, hr, hwr⟩, hgp⟩ := ih
     obtain ⟨t, ht, elimInProof_170⟩ := hF A B hD ((2 ^ m) • P)
     have hcast : ∀ i, ((corollariesInProof_6 A B w i : ℤ) : ℚ) = r ^ 4 * corollariesInProof_6 A B ((2 ^ m) • P).xRep i := by
       intro i
@@ -106,7 +106,7 @@ private lemma gDivisibility_2 (hD : negCubicDiscr A B ≠ 0) (hF : XRepCondition
     have listHeightLog : (h : ℚ) ≠ 0 := by exact_mod_cast hpos.ne'
     refine ⟨g ^ 4 * h, fun i ↦ u i / h, ?_,
       mul_ne_zero (pow_ne_zero _ hg0) (by exact_mod_cast hpos.ne'), ?_, ?_, ?_⟩
-    · rw [Function.iterate_succ_apply', hEvalEqZero, powIdentity_59]
+    · rw [Function.iterate_succ_apply', argumentInProof_411, powIdentity_59]
       ext i
       simp only [Pi.smul_apply, smul_eq_mul]
       rw [mul_assoc, Int.mul_ediv_cancel' (hdvd i)]
@@ -136,16 +136,16 @@ private lemma padicValNatEqZero_2 (hD : negCubicDiscr A B ≠ 0) (hF : XRepCondi
         ((2 ^ m) • P).naiveHeight ∧
     ∀ p : ℕ, p.Prime → 5 ≤ p → (∀ i : ℕ, ¬ corollariesInProof_30 p ((2 ^ i) • P)) →
       padicValNat p (Int.gcd ((corollariesInProof_6 A B)^[m] v 0) ((corollariesInProof_6 A B)^[m] v 1)) = 0 := by
-  obtain ⟨g, w, hEvalEqZero, hg0, hw, ⟨r, hr, hwr⟩, hgp⟩ := gDivisibility_2 hD hF hN P v hvImpl s hs hvs m
+  obtain ⟨g, w, argumentInProof_411, hg0, hw, ⟨r, hr, hwr⟩, hgp⟩ := gDivisibility_2 hD hF hN P v hvImpl s hs hvs m
   have hc : Int.gcd ((corollariesInProof_6 A B)^[m] v 0) ((corollariesInProof_6 A B)^[m] v 1) = g.natAbs := by
-    rw [hEvalEqZero, Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul, Int.gcd_mul_left,
+    rw [argumentInProof_411, Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul, Int.gcd_mul_left,
       Int.isCoprime_iff_gcd_eq_one.mp hw, mul_one]
   have hw0 : w ≠ 0 := by
     rintro rfl
     exact not_isCoprime_zero_zero hw
   rw [hc]
   refine ⟨Int.natAbs_ne_zero.mpr hg0, ?_, fun p hp hPBound hsingImpl ↦ padicValNat.eq_zero_of_not_dvd ?_⟩
-  · rw [hEvalEqZero, norm_smul, Real.log_mul (norm_ne_zero_iff.mpr hg0) (norm_ne_zero_iff.mpr hw0),
+  · rw [argumentInProof_411, norm_smul, Real.log_mul (norm_ne_zero_iff.mpr hg0) (norm_ne_zero_iff.mpr hw0),
       naiveHeightEqLog _ w hw r hr hwr, Int.norm_eq_abs]
     simp
   · intro hdvd

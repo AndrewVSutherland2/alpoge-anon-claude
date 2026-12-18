@@ -49,7 +49,7 @@ private lemma mulMemV_2 (extInProof : U1Impl) (argumentInProof_197 : U2Impl) (hB
     ∀ t ∈ T, C t * b * (C t)⁻¹ - b ∈ V := by
   obtain ⟨W, hW⟩ := V.exists_isCompl
   obtain ⟨π, hπ⟩ : ∃ π : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ, π = W.projection V hW.symm := ⟨_, rfl⟩
-  have hValueNeZero : ∀ x, π x = 0 ↔ x ∈ V := fun x => by
+  have argumentInProof_428 : ∀ x, π x = 0 ↔ x ∈ V := fun x => by
     rw [hπ]; exact Submodule.projection_apply_eq_zero_iff _
   have hSurjectiveEqIdeal : ∀ x, x - π x ∈ V := fun x => by
     rw [hπ]; exact Submodule.sub_projection_mem _ x
@@ -85,7 +85,7 @@ private lemma mulMemV_2 (extInProof : U1Impl) (argumentInProof_197 : U2Impl) (hB
     rw [hY]
     have hdiff : π (Ω t * (C t * b * (C t)⁻¹) - C t * b * (C t)⁻¹ * Ω t) =
         π (Ω t * Y - Y * Ω t) := by
-      rw [← sub_eq_zero, ← map_sub, hValueNeZero]
+      rw [← sub_eq_zero, ← map_sub, argumentInProof_428]
       have e : Ω t * (C t * b * (C t)⁻¹) - C t * b * (C t)⁻¹ * Ω t - (Ω t * Y - Y * Ω t) =
           (Ω t * b - b * Ω t) + (Ω t * (C t * b * (C t)⁻¹ - b - Y) -
             (C t * b * (C t)⁻¹ - b - Y) * Ω t) := by
@@ -113,7 +113,7 @@ private lemma mulMemV_2 (extInProof : U1Impl) (argumentInProof_197 : U2Impl) (hB
     (fun t k l => π (Ω t * single l.1 l.2 1 - single l.1 l.2 1 * Ω t) k.1 k.2) 0
     (fun k => analyticAtGt_53 π (fun i j => hz i j 0 h0) k.1 k.2) hAnalyticAt_6 hDerivEqMul hinit
   intro t ht
-  rw [← hValueNeZero]
+  rw [← argumentInProof_428]
   ext p q
   have hk := AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero
     (f := fun s => π (C s * b * (C s)⁻¹ - b) p q)

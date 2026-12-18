@@ -19,7 +19,7 @@ theorem dslopeDifferentiableOn (hFE : NumberFieldDifferentiableCondition_2) (h :
     intro w hw
     have hEqImpl : dslopeInProof hFE K w = W w :=
       isOpenIsOpenLtEq_2 (σ := 1 / 2) hZIdentity.differentiableOn hWEqPolynomial
-        (fun s hs => by rw [dslopeEqDedekindZeta hFE K hs, hWeq s hs]) hw
+        (fun s hs => by rw [dslope_eq_sub_one_mul_dedekindZeta hFE K hs, hWeq s hs]) hw
     rw [hEqImpl]
     exact hWne w hw
   have hB : ∀ w : ℂ, 0 < w.re → (dslopeInProof hFE K w = 0 ↔ DedekindZetaLogDeriv.mvPolynomialInProof_38 hFE K w = 0) := by
@@ -30,7 +30,7 @@ theorem dslopeDifferentiableOn (hFE : NumberFieldDifferentiableCondition_2) (h :
       exact lt_irrefl _ hw
     rw [dslopeIdentity hFE K hw0, div_eq_zero_iff, ← mvPolynomialIff_17 hFE K hw]
     exact ⟨fun h' => h'.resolve_right hw0, fun h' => Or.inl h'⟩
-  refine ⟨dslopeInProof hFE K, hZIdentity, fun s hs => dslopeEqDedekindZeta hFE K hs, ?_⟩
+  refine ⟨dslopeInProof hFE K, hZIdentity, fun s hs => dslope_eq_sub_one_mul_dedekindZeta hFE K hs, ?_⟩
   intro s hs hz
   rcases lt_trichotomy s.re (1 / 2) with hlt | heq | hgt
   · exfalso

@@ -22,9 +22,9 @@ private theorem MDiffHasSumCondition.addGtCoeff {p A B : ℕ} [Fact p.Prime] {f 
   · funext n
     beta_reduce
     rw [coeff_mul, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun kl existsDenCast => ?_
-    rw [Finset.HasAntidiagonal.mem_antidiagonal] at existsDenCast
-    rw [← existsDenCast, pow_add]
+    refine Finset.sum_congr rfl fun kl argumentInProof_398 => ?_
+    rw [Finset.HasAntidiagonal.mem_antidiagonal] at argumentInProof_398
+    rw [← argumentInProof_398, pow_add]
     ring
   · rw [pow_add]
     ring

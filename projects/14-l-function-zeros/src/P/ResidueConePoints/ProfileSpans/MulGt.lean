@@ -154,21 +154,21 @@ private theorem matrixIdentity_1306 {Γ : Type} [Fintype Γ] {Z : MixedSampleSpa
     (z : OnePoint (ZMod p) → W.M.F) (hz : ∀ v ∈ N, IsFixedByStabilizer Z (z v)) (s : OnePoint (ZMod p)) :
     conePairing (fibZMod p N z s) (entropyFiltration W Z) = ∑ v ∈ N, conePairing (z v) (entropyFiltration W Z) := by
   obtain ⟨B, hB⟩ := IndepIsDenseTheory.existsIndRangeIdentity hZImpl
-  have hopImpl : L2Filtration.IsOpposite (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) := by
+  have hopImpl : L2Filtration.IsOpposite (entropyFiltration W Z) (B.smulNegCoordinateFiltration W) := by
     rw [← hB.top]
-    exact FamElimInrDepNilData.topInProof B
-  have edgeInProof_6 : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) (z v) := fun v hvImpl => by
+    exact RenamedBlock.topInProof B
+  have edgeInProof_6 : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps (entropyFiltration W Z) (B.smulNegCoordinateFiltration W) (z v) := fun v hvImpl => by
     rw [← hB.top]
-    exact FamElimInrDepNilData.topInProof_3 ((hz v hvImpl).on (le_of_eq hB.symm))
-  have hparImpl : ∀ v ∈ N, IdealIndRenameBindData (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) (z v) := fun v hvImpl =>
+    exact RenamedBlock.topInProof_3 ((hz v hvImpl).on (le_of_eq hB.symm))
+  have hparImpl : ∀ v ∈ N, ConePairingsCancelAt (entropyFiltration W Z) (B.smulNegCoordinateFiltration W) (z v) := fun v hvImpl =>
     (L2Filtration.IsOpposite.iffStepAddComm hopImpl).1 (edgeInProof_6 v hvImpl)
-  have hSLeUniv : IdealIndRenameBindData (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) (fibZMod p N z s) := OnePointIcoTheory.invFunCard N s hopImpl hparImpl
+  have hSLeUniv : ConePairingsCancelAt (entropyFiltration W Z) (B.smulNegCoordinateFiltration W) (fibZMod p N z s) := OnePointIcoTheory.invFunCard N s hopImpl hparImpl
   have e₀ := (L2Filtration.IsOpposite.sEqStep hopImpl _).1 ((L2Filtration.IsOpposite.iffStepAddComm hopImpl).2 hSLeUniv)
-  have e₁ : ∀ v ∈ N, conePairing (z v) (entropyFiltration W Z) + conePairing (z v) (B.existsCharZeroIsAlgClosed W) = 0 := fun v hvImpl =>
+  have e₁ : ∀ v ∈ N, conePairing (z v) (entropyFiltration W Z) + conePairing (z v) (B.smulNegCoordinateFiltration W) = 0 := fun v hvImpl =>
     (L2Filtration.IsOpposite.sEqStep hopImpl _).1 (edgeInProof_6 v hvImpl)
   have h₁ := OnePointIcoTheory.sumBound_10 N (z := z) s (entropyFiltration W Z)
-  have h₂ := OnePointIcoTheory.sumBound_10 N (z := z) s (B.existsCharZeroIsAlgClosed W)
-  have hs : ∑ v ∈ N, conePairing (z v) (B.existsCharZeroIsAlgClosed W) = -∑ v ∈ N, conePairing (z v) (entropyFiltration W Z) := by
+  have h₂ := OnePointIcoTheory.sumBound_10 N (z := z) s (B.smulNegCoordinateFiltration W)
+  have hs : ∑ v ∈ N, conePairing (z v) (B.smulNegCoordinateFiltration W) = -∑ v ∈ N, conePairing (z v) (entropyFiltration W Z) := by
     rw [← Finset.sum_neg_distrib]
     exact Finset.sum_congr rfl fun v hvImpl => by linarith [e₁ v hvImpl]
   linarith
@@ -179,12 +179,12 @@ private theorem sumIdentity_620 {Γ Δ : Type} [Fintype Δ] {T : MixedSampleSpac
     fibZMod p N (fun v => y v ⊞₂ a v • entropyFiltration W T) s = fibZMod p N y s ⊞₂ (∑ v ∈ N, a v) • entropyFiltration W T := by
   obtain ⟨B, hB, hoff⟩ := IsUniformLocal.rangeIdentity hT hi
   rw [← hB.top]
-  have hk : ∀ v ∈ N.map (onePointEmbedding (K := PrimeFieldClosure p) p), L2Filtration.PairingsCancelOnSteps (B.top W) (B.existsCharZeroIsAlgClosed W) (y (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) := by
+  have hk : ∀ v ∈ N.map (onePointEmbedding (K := PrimeFieldClosure p) p), L2Filtration.PairingsCancelOnSteps (B.top W) (B.smulNegCoordinateFiltration W) (y (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) := by
     intro v hvImpl
     obtain ⟨w, hw, rfl⟩ := Finset.mem_map.1 hvImpl
     rw [Function.leftInverse_invFun (onePointEmbedding (K := PrimeFieldClosure p) p).injective w]
-    exact FamElimInrDepNilData.lamInProof_4 ((hy w hw).existsMvPolynomialAeval hoff)
-  have h := sumIdentity_6 p (N.map (onePointEmbedding (K := PrimeFieldClosure p) p)) (fun v => y (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) (onePointEmbedding (K := PrimeFieldClosure p) p s) (FamElimInrDepNilData.topInProof B) hk
+    exact RenamedBlock.lamInProof_4 ((hy w hw).existsMvPolynomialAeval hoff)
+  have h := sumIdentity_6 p (N.map (onePointEmbedding (K := PrimeFieldClosure p) p)) (fun v => y (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) (onePointEmbedding (K := PrimeFieldClosure p) p s) (RenamedBlock.topInProof B) hk
     (fun v => a (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v))
   have hsum : ∑ v ∈ N.map (onePointEmbedding (K := PrimeFieldClosure p) p), a (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v) = ∑ v ∈ N, a v := by
     rw [Finset.sum_map]

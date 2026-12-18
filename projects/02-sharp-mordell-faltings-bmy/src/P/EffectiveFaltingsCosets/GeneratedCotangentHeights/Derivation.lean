@@ -26,7 +26,7 @@ theorem derivationInProof_106 {K : Type} [Field K] [CharZero K] [Algebra k K] (�
 theorem LogForms.submoduleEqTop_10 (ω : LogForms ρ) (hspImpl : ω.ValuationIdentityElimCondition) (Z : IsAlgClosedCharZeroCondition_2 k r) (hZImpl : ω.AevalCondition Z.o Z.ξ) :
     Submodule.span Z.K (Set.range fun a i => Z.natDegreeIdentity ω.mvPolynomialInProof_64 a (Z.D i)) = ⊤ := by
   by_contra hNeInProof
-  obtain ⟨f, rEqZero, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.mpr hNeInProof)
+  obtain ⟨f, argumentInProof_438, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.mpr hNeInProof)
   set v : Fin Z.n → Z.K := fun i => f fun j => if i = j then 1 else 0
   have hf : ∀ w, f w = ∑ i, v i * w i := by
     intro w
@@ -48,7 +48,7 @@ theorem LogForms.submoduleEqTop_10 (ω : LogForms ρ) (hspImpl : ω.ValuationIde
   have hValueNonneg : ∑ i, v i • Z.D i = 0 :=
     dEqZero_6 Z.ξ Z.adjoin _ fun l => hkill l
   have hv0Impl : ∀ i, v i = 0 := Fintype.linearIndependent_iff.mp Z.D.linearIndependent v hValueNonneg
-  exact rEqZero (LinearMap.ext fun w => by simp [hf, hv0Impl])
+  exact argumentInProof_438 (LinearMap.ext fun w => by simp [hf, hv0Impl])
 
 theorem LogForms.mvPolynomialIdentity_204 (ω : LogForms ρ) (hclImpl : ω.Closed) (Z : IsAlgClosedCharZeroCondition_2 k r) (hZImpl : ω.AevalCondition Z.o Z.ξ)
     (a : Fin ω.g) (δ δ' : Derivation ℚ Z.K Z.K) :

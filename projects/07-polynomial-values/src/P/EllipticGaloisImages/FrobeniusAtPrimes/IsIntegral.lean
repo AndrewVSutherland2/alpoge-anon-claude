@@ -63,7 +63,7 @@ theorem isIntegralInProof_23 (hT : KroneckerSymmetricSeparationData) {l : ℕ} (
     IsIntegral ℤ (modularFormDiscriminant τ₀) := by
   obtain ⟨γ, b, hAEqMatrix⟩ := matrixIdentity_341 hl A hA
   obtain ⟨F, -, hlead, -, hF⟩ := hT.symmetricInProof_4 l hl
-  have hAlgebraMapNeZero : 0 < l := hl.pos
+  have argumentInProof_405 : 0 < l := hl.pos
   let pt : ℕ × ℕ × ℕ → ℍ := fun x => ofComplex ((x.1 * (τ₀ : ℂ) + x.2.1) / x.2.2)
   have hptImpl : ∀ x ∈ rangeFilter_3 l, (pt x : ℂ) = (x.1 * τ₀ + x.2.1) / x.2.2 := by
     intro x hx

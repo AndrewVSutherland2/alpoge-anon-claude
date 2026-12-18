@@ -105,8 +105,8 @@ theorem equivLeCard {𝒞 : Set (Set A)} (h : 𝒞.Finite) {y : A} (a : ∀ W �
   choose! j f a b c using a
   exact ⟨_, _, inlMemInr G h.toFinset fun W m => a W (h.mem_toFinset.1 m), fun x ⟨W, m, n⟩ => Finset.prod_eq_zero
     (h.mem_toFinset.2 m) (b W m x n), Finset.prod_ne_zero_iff.2 fun W m => c W (h.mem_toFinset.1 m)⟩
-theorem existsEqAddOneOfNeZeroNe_3 (i : MvPolynomialIsHomogeneousCondition_14 𝓕 Z) (finsuppStrictBound : 0 < w) (h : heightLeFinrank_4 (𝓕 (w * k)) Z m) : heightLeFinrank_4 (𝓕 k) Z m := fun f hf => by
-  obtain ⟨w, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero finsuppStrictBound.ne'
+theorem existsEqAddOneOfNeZeroNe_3 (i : MvPolynomialIsHomogeneousCondition_14 𝓕 Z) (argumentInProof_399 : 0 < w) (h : heightLeFinrank_4 (𝓕 (w * k)) Z m) : heightLeFinrank_4 (𝓕 k) Z m := fun f hf => by
+  obtain ⟨w, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero argumentInProof_399.ne'
   obtain ⟨a, a0, e⟩ := h (fun t y => f t y * f 0 y ^ w) fun t => mul G (hf t) (finrankEqSubmodule G (hf 0) w) (by ring)
   refine (i.2 _ _ _ (gramEqDet G Finset.univ a fun t _ => hf t) _ (finrankEqSubmodule G (hf 0) w) fun y m => ?_).elim (fun x => ⟨a, a0, x⟩)
     fun x => ⟨Pi.single 0 1, by simp, fun y m => ?_⟩
@@ -114,7 +114,7 @@ theorem existsEqAddOneOfNeZeroNe_3 (i : MvPolynomialIsHomogeneousCondition_14 �
   · simp [Pi.single_apply, eq_zero_of_pow_eq_zero (x y m)]
 end
 
-theorem pEqZero_11 {R : Type} [CommRing R] [IsDomain R] [Algebra ℂ R] {n K : ℕ} (z : ι → R) (θ : Fin n → R) (finsuppStrictBound : 0 < w) (K0 : 0 < K)
+theorem pEqZero_11 {R : Type} [CommRing R] [IsDomain R] [Algebra ℂ R] {n K : ℕ} (z : ι → R) (θ : Fin n → R) (argumentInProof_399 : 0 < w) (K0 : 0 < K)
     (h : ∀ j (P : MvPolynomial (Fin n) ℂ), P.IsHomogeneous j → aeval θ P = 0 → P = 0)
     (a : ∀ j, ∃ P : Polynomial (MvPolynomial ι ℂ), P.Monic ∧ (∀ m, (P.coeff m).IsHomogeneous ((P.natDegree - m) * K)) ∧
       P.eval₂ (aeval z).toRingHom (θ j ^ w) = 0) :
@@ -136,7 +136,7 @@ theorem pEqZero_11 {R : Type} [CommRing R] [IsDomain R] [Algebra ℂ R] {n K : �
     (Set.range_subset_iff.2 fun j => show _ ∈ (AlgebraicIndependent.matroid ℂ (Polynomial R)).closure (Set.range Y) by
       obtain ⟨P, p1, p2, p3Impl⟩ := a j
       rw [AlgebraicIndependent.matroid_closure_eq, Algebra.adjoin_range_eq_range_aeval]
-      refine IsAlgebraic.of_pow finsuppStrictBound (IsIntegral.isAlgebraic ⟨P.map (aeval Y).rangeRestrict.toRingHom, p1.map _, ?_⟩)
+      refine IsAlgebraic.of_pow argumentInProof_399 (IsIntegral.isAlgebraic ⟨P.map (aeval Y).rangeRestrict.toRingHom, p1.map _, ?_⟩)
       rw [Polynomial.eval₂_map]
       change P.eval₂ (aeval Y).toRingHom ((Polynomial.X ^ K * c (θ j)) ^ w) = 0
       rw [hY, mul_pow, pow_right_comm, sc₂ p2, ← map_pow, show (aeval (c ∘ z)).toRingHom =

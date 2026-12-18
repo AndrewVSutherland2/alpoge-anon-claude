@@ -30,7 +30,7 @@ theorem PairMemDomUpperData.heightLeDist {x : w.W.M.F} {R B e δ : ℝ} (hx : w.
       _ ≤ 2 * δ + e := add_le_add hdy hd
       _ = e + 2 * δ := by ring
 
-theorem PairMemDomUpperData.logBound_41 {y z : w.W.M.F} {δ S : ℝ} (hδ : 0 < δ) (hS : δ ≤ S) (xEqZero : w.RangeStepCondition y)
+theorem PairMemDomUpperData.logBound_41 {y z : w.W.M.F} {δ S : ℝ} (hδ : 0 < δ) (hS : δ ≤ S) (argumentInProof_444 : w.RangeStepCondition y)
     (subringInProof_8 : w.RangeStepCondition z) (hy : StepLogCondition y δ S) (hz : StepLogCondition z δ S) :
     w.heightImpl (y ⊞₂ z) ≤ w.heightImpl y + w.heightImpl z + w.algebraMapInProof * S * Real.log (2 * S / δ) ∧
       (∀ s : Finset (valuationSubringInProof L), ∑ p ∈ s, w.resMatrix p y z S * w.logCard p ≤
@@ -40,16 +40,16 @@ theorem PairMemDomUpperData.logBound_41 {y z : w.W.M.F} {δ S : ℝ} (hδ : 0 < 
   have hPowEqMatrix : ∀ s : Finset (valuationSubringInProof L), w.heightImpl (y ⊞₂ z) + ∑ p ∈ s, w.logCard p * w.resMatrix p y z S ≤
       w.heightImpl y + w.heightImpl z + w.algebraMapInProof * S * Real.log (2 * S / δ) := by
     intro s
-    have h := w.algebraMapInProof_5.box y z δ S hδ hS xEqZero subringInProof_8 hy hz (quantitativeInProof_27 w) s (fun _ _ q hq => by simp [quantitativeInProof_27] at hq)
+    have h := w.algebraMapInProof_5.box y z δ S hδ hS argumentInProof_444 subringInProof_8 hy hz (quantitativeInProof_27 w) s (fun _ _ q hq => by simp [quantitativeInProof_27] at hq)
     simpa only [suppLogEqHeight_4] using h
   refine ⟨?_, fun s => ?_, fun p => ?_⟩
   · simpa using hPowEqMatrix ∅
-  · have h0 := Ext.heightNonneg w.toExt (Ext.piFiniteIccLe w.toExt xEqZero subringInProof_8)
+  · have h0 := Ext.heightNonneg w.toExt (Ext.piFiniteIccLe w.toExt argumentInProof_444 subringInProof_8)
     have h1 := hPowEqMatrix s
     have h2 : ∑ p ∈ s, w.resMatrix p y z S * w.logCard p = ∑ p ∈ s, w.logCard p * w.resMatrix p y z S :=
       Finset.sum_congr rfl fun p _ => mul_comm _ _
     linarith
-  · have e := SubmoduleMaskElimMaskData.distEqMul_3 w.toSubmoduleMaskElimMaskData p xEqZero subringInProof_8 hS0
+  · have e := SubmoduleMaskElimMaskData.distEqMul_3 w.toSubmoduleMaskElimMaskData p argumentInProof_444 subringInProof_8 hS0
     have i := SubmoduleMaskElimMaskData.matrixBound_14 w.toSubmoduleMaskElimMaskData p y z
     linarith
 

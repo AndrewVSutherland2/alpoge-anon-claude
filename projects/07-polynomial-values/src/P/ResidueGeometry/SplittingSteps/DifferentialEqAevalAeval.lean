@@ -57,7 +57,7 @@ theorem zModLeSubmodule_5 {X : MixedSampleSpace → ZMod q} {Y : MixedSampleSpac
 end ResidueFamilyEstimates
 
 theorem zModLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (k : ℕ), k ≠ 0 →
-    ∀ B : Box (s.logHeightLeFinrank_2 n C₀ (k + 1)) (s.logHeightLeFinrank_2 n C₀ k), ∃ E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n), FilterPrimesPrimesCondition s E (lieLeNorm B.Y) ∧
+    ∀ B : Box (s.powAddTwo n C₀ (k + 1)) (s.powAddTwo n C₀ k), ∃ E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n), FilterPrimesPrimesCondition s E (lieLeNorm B.Y) ∧
       Indep B.X (pairVariables B.Y E) ∧ (∀ v, moveVar (B.g v) E = E) ∧ ∀ v ≤ s.boxSubmoduleZMod C₀ + 1,
       eventProbability (fun ω => finrankBound p.1 n (B.X ω) + ((v : ℤ) : ZMod _) * E ω ≠ finrankBound p.1 n (mvPolynomialPolynomial_2 B.X (fun ω => v * lieLeNorm B.Y ω) ω)) ≤
         s.J⁻¹ ^ 3 := by
@@ -66,7 +66,7 @@ theorem zModLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ 
   obtain ⟨E₀, distInProof_12⟩ := hat (mulEqCard _ B.Y ((Nat.le_self_pow hk _).trans (Nat.le_add_right _ _)) hY) p
   obtain ⟨E, hE, hBoundedDegreeIdentity_2, inlInProof_2⟩ := zModEqE B distInProof_12
   refine ⟨E, hE, hBoundedDegreeIdentity_2, inlInProof_2, fun v hvImpl => (zModLeSubmodule_5 hX hi v).trans ?_⟩
-  calc _ ≤ s.J⁻¹ ^ 4 + ((s.boxSubmoduleZMod C₀ + 1 : ℕ) * (s.logHeightLeFinrank_2 n C₀ k : ℝ)) / s.logHeightLeFinrank_2 n C₀ (k + 1) := by gcongr; exact hE.2
+  calc _ ≤ s.J⁻¹ ^ 4 + ((s.boxSubmoduleZMod C₀ + 1 : ℕ) * (s.powAddTwo n C₀ k : ℝ)) / s.powAddTwo n C₀ (k + 1) := by gcongr; exact hE.2
     _ ≤ s.J⁻¹ ^ 3 * (2 * s.J⁻¹) := by linarith [wrap k]
     _ ≤ s.J⁻¹ ^ 3 := mul_le_of_le_one_right (by positivity) (by rw [← div_eq_mul_inv, div_le_one]        <;> linarith)
 

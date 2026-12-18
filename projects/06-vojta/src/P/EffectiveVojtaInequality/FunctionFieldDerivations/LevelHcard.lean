@@ -5,7 +5,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl
 open NumberField MvPolynomial Module
 open AbcStatement (ht)
-open Arithmetic.V.EffectiveForm (ValuationCondition jump ClosedConditionDimCondition Bounded Exceptional MvPolynomialSmallAevalIsLeftData)
+open Arithmetic.V.EffectiveForm (IsGrowthFunction jump JumpLift Bounded Exceptional MvPolynomialSmallAevalIsLeftData)
 
 private theorem boundedDegree {σ : Type} {e e' : ℕ} {P : MvPolynomial σ ℤ} (h : e ≤ e') (hP : Bounded e P) :
     Bounded e' P :=
@@ -39,17 +39,17 @@ private theorem univGtElim {σ F : Type} [Fintype σ] [Field F] (t : σ → F) :
   ⟨⟨fun i => i.elim, fun _ _ _ => funext fun i => i.elim⟩,
     ⟨fun i hi => absurd (Finset.mem_univ i) hi, fun _ hvImpl _ => funext fun l => hvImpl l (Finset.mem_univ l)⟩⟩
 
-private theorem powLeJump_7 {G : ℕ → ℕ} (hG : ValuationCondition G) {g k : ℕ} (hk : k ≤ g) :
+private theorem powLeJump_7 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g k : ℕ} (hk : k ≤ g) :
     G^[k + 1] (G^[g + 1] g) ≤ jump G g := by
   refine (hG.powBoundInProof_32 (k + 1) (i := g + 1) le_rfl).trans (hG.powLeJump_2 ?_)
   have h2 : (g + 1) + (g + 1) ≤ G^[2] g :=
-    hG.add_memInProof (by rw [Function.iterate_one]; exact hG.valuationStrictBound_2 g) (by rw [Function.iterate_one]; exact hG.valuationStrictBound_2 g)
-  have h3 : G^[2] g ≤ G^[99] g := hG.powLeSize (by norm_num) le_rfl
+    hG.add_le_iterate_succ (by rw [Function.iterate_one]; exact hG.lt_apply g) (by rw [Function.iterate_one]; exact hG.lt_apply g)
+  have h3 : G^[2] g ≤ G^[99] g := hG.iterate_mono (by norm_num) le_rfl
   omega
 
-private theorem powLeJump_3 {G : ℕ → ℕ} (hG : ValuationCondition G) {g i : ℕ} (hi : i ≤ g) :
+private theorem powLeJump_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g i : ℕ} (hi : i ≤ g) :
     G^[i + 1] g ≤ jump G g :=
-  hG.powLeJump_2 (by have := hG.addLeMax 99 g; omega)
+  hG.powLeJump_2 (by have := hG.add_le_iterate 99 g; omega)
 
 theorem levelHcard : LiftConditionLiftCondition := by
   intro hAddOrderOfEqN G G' hJImpl level g σ ν _ _ _ _ ρ hcard hρ F _ _ x v hT hV hH
@@ -63,17 +63,17 @@ theorem levelHcard : LiftConditionLiftCondition := by
     rw [← Function.iterate_succ_apply' G k E, hE]
     exact (powLeJump_7 hG hk).trans (hJumpIdentity _)
   have hpos : ∀ k, (0 : ℝ) < G^[k] E := fun k => by
-    have := hG.bLePow k E
-    have := hG.addLeMax (g + 1) g
+    have := hG.le_iterate k E
+    have := hG.add_le_iterate (g + 1) g
     exact_mod_cast (show 0 < G^[k] E by omega)
   have step : ∀ (k i : ℕ) (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F), k ≤ g → i + S.T.card ≤ g → S.CardNatAbsCondition (G^[i] g) →
       S.IsEtalePoint c (x ∘ .inl) → (∀ j, G (G^[k] E) * ht (c j) ≤ ∑ l, ht (x l)) →
       Exceptional (G^[i + 1] g) (x ∘ .inl) ∨ ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G^[i + 1] g) ∧
         S'.IsEtalePoint c' (x ∘ .inl) ∧ (∀ j, ht (c' j) ≤ 1 / (G^[k] E : ℝ) * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card := by
     intro k i S c hk hi hS hc hcj
-    have hgi : g ≤ G^[i] g := hG.bLePow i g
+    have hgi : g ≤ G^[i] g := hG.le_iterate i g
     have hd' : G^[i] g ≤ G^[k] E :=
-      hE ▸ (hG.powLeSize (by omega) le_rfl).trans (hG.bLePow k _)
+      hE ▸ (hG.iterate_mono (by omega) le_rfl).trans (hG.le_iterate k _)
     have hr : (1 : ℝ) ≤ (G^[k] E : ℕ) * (1 / (G^[k] E : ℝ)) := by rw [mul_one_div_cancel (hpos k).ne']
     rw [Function.iterate_succ_apply']
     exact level (G^[i] g) σ ν ρ S (hcard.trans hgi) (fun l => boundedDegree hgi (hρ l)) hS F (G^[k] E) _ hd' hr
@@ -86,12 +86,12 @@ theorem levelHcard : LiftConditionLiftCondition := by
     | zero =>
       intro i S c hk hT0Impl hi hS hc hcj
       rcases step 0 i S c hk hi hS hc hcj with h | ⟨S', c', -, -, -, hlt⟩
-      · exact exceptionalInProof (hG.powLeSize (by omega) le_rfl) h
+      · exact exceptionalInProof (hG.iterate_mono (by omega) le_rfl) h
       · omega
     | succ k ih =>
       intro i S c hk ncardInProof_5 hi hS hc hcj
       rcases step (k + 1) i S c hk hi hS hc hcj with h | ⟨S', c', hS', hc', hNormEqBy_7, hlt⟩
-      · exact exceptionalInProof (hG.powLeSize (by omega) le_rfl) h
+      · exact exceptionalInProof (hG.iterate_mono (by omega) le_rfl) h
       refine ih (i + 1) S' c' (by omega) (by omega) (by omega) hS' hc' fun j => ?_
       have hNeInProof := (hpos (k + 1)).ne'
       rw [← Function.iterate_succ_apply' G k E]

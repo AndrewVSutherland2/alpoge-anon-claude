@@ -1,5 +1,5 @@
 module
-public import P.Framework.DyadicCycleBound.EqualityGadgets.Guard
+public import P.Framework.DyadicCycleBound.EqualityGadgets.Offset
 
 @[expose] public section
 
@@ -90,7 +90,7 @@ variable {H G Λ : Type} [Fintype H] [Fintype G] {z β ld r : ℕ} {𝓦 : Tenso
 abbrev OneHotIndex (z : ℕ) (H : Type) := (Fin z × H) × (Bool ⊕ Unit)
 def cardInl (β ld r : ℕ) (b : OneHotIndex z H → F) (i : OneHotIndex z H) : ℕ :=
   if i.1.1 < r ∧ b i = 1 then elimCard_5 (card H) β ld (elimEncodeBound i.2) else 0
-def inlInProof_11 (r : ℕ) (b : OneHotIndex z H → F) : ℕ := subgroupEquivEval fun p : (Fin z × H) × Bool => p.1.1 < r ∧ b (p.1, .inl p.2) = 1
+def inlInProof_11 (r : ℕ) (b : OneHotIndex z H → F) : ℕ := countSatisfying fun p : (Fin z × H) × Bool => p.1.1 < r ∧ b (p.1, .inl p.2) = 1
 
 private lemma rBound_34 : #{i : Fin z | (i : ℕ) < r} ≤ r := by
   calc #{i : Fin z | (i : ℕ) < r} ≤ #(range r) :=
@@ -98,8 +98,8 @@ private lemma rBound_34 : #{i : Fin z | (i : ℕ) < r} ≤ r := by
           fun a _ b _ h => Fin.ext h
     _ = r := card_range r
 
-lemma cardBound_62 (T : Type) [Fintype T] : subgroupEquivEval (fun p : (Fin z × H) × T => p.1.1 < r) ≤ r * card H * card T := by
-  unfold subgroupEquivEval
+lemma cardBound_62 (T : Type) [Fintype T] : countSatisfying (fun p : (Fin z × H) × T => p.1.1 < r) ≤ r * card H * card T := by
+  unfold countSatisfying
   refine (congrArg card (?_ : _ = ((univ.filter fun i : Fin z => (i : ℕ) < r) ×ˢ (univ : Finset H)) ×ˢ
     (univ : Finset T))).le.trans ?_
   · ext p; simp
@@ -114,7 +114,7 @@ lemma inlLeCard (b : OneHotIndex z H → F) : inlInProof_11 r b ≤ r * card H *
 lemma cardInlLeCard (b : OneHotIndex z H → F) :
     ∑ i, cardInl β ld r b i ≤ r * card H * (ld + 1) + 2 * β * card H * inlInProof_11 r b := by
   have hA : ∑ j : Fin z × H, ∑ c : Bool, cardInl β ld r b (j, .inl c) = 2 * β * card H * inlInProof_11 r b := by
-    rw [← Fintype.sum_prod_type', inlInProof_11, subgroupEquivEval, card_filter, mul_sum]
+    rw [← Fintype.sum_prod_type', inlInProof_11, countSatisfying, card_filter, mul_sum]
     refine sum_congr rfl fun p _ => ?_
     unfold cardInl
     split_ifs <;> simp [elimEncodeBound, elimCard_5]
@@ -150,8 +150,8 @@ def supportLeLog (r : ℕ) (b : OneHotIndex z H → F) : Option (Fin z × H) →
   | none => #{i : OneHotIndex z H | ¬ i.1.1 < r ∧ b i = 1} ≠ 0
   | some j => j.1 < r ∧ ¬ EncodeBoundActCondition fun t => b (j, t)
 
-lemma cardBound_170 (b : OneHotIndex z H → F) : subgroupEquivEval (supportLeLog r b) ≤ 1 + r * card H := by
-  unfold subgroupEquivEval
+lemma cardBound_170 (b : OneHotIndex z H → F) : countSatisfying (supportLeLog r b) ≤ 1 + r * card H := by
+  unfold countSatisfying
   rw [card_filter, Fintype.sum_option]
   have h2 : ∑ a : Fin z × H, (if supportLeLog r b (some a) then 1 else 0) ≤ r * card H := by
     rw [← card_filter]
@@ -179,7 +179,7 @@ variable [Fact (2 ≤ z)]
 def submoduleInProof_276 (fl : G → Equiv.Perm H) (A : H → LogHeightCondition 𝓦.W H G β ld) (isUnitComap : H → Fin z × H → Bool × Fin β → Λ)
     (r : ℕ) (b : OneHotIndex z H → F) (v : H) (c : OneHotIndex z H ⊕ Option (Fin z × H)) : (Λ ⊕ (H × G) × Fin z → 𝓦.W) → submoduleInProof_3 :=
   c.elim (fun i => submoduleInProof_188 (cardGt_3 fl) (fun v w => A i.1.2 (elimEncodeBound i.2) v fun l => w (l.map (isUnitComap v i.1) id))
-    (i.1.1 < r ∧ b i = 1) (existsMvPolynomialAeval (cardInl β ld r b) i) v) fun i _ => adjoinEqTop (¬ supportLeLog r b i)
+    (i.1.1 < r ∧ b i = 1) (offset (cardInl β ld r b) i) v) fun i _ => adjoinEqTop (¬ supportLeLog r b i)
 
 lemma cardInlGt [Nonempty H] (fl : G → Equiv.Perm H) (A : H → LogHeightCondition 𝓦.W H G β ld) (hA : ∀ q s v, 𝓦.Mem _ (A q s v))
     (isUnitComap : H → Fin z × H → Bool × Fin β → Λ) (b : OneHotIndex z H → F) (hz : ∑ i, cardInl β ld r b i ≤ z) :
@@ -193,9 +193,9 @@ lemma cardInlGt [Nonempty H] (fl : G → Equiv.Perm H) (A : H → LogHeightCondi
     (fun i v => TensorClass.comp (hA _ _ v) _) (wd := cardInl β ld r b) (fun i => by unfold cardInl; split_ifs <;> rfl) rfl hz) (supportLeLog r b)
   refine ⟨h1, h2.trans ?_, fun x => (?_ : _ = _).trans (h3 x)⟩
   · have e1 := cardInlLeCard_2 (β := β) (ld := ld) (r := r) b
-    have e2 : subgroupEquivEval (fun i : OneHotIndex z H => i.1.1 < r ∧ b i = 1) ≤ r * card H * 3 := by
+    have e2 : countSatisfying (fun i : OneHotIndex z H => i.1.1 < r ∧ b i = 1) ≤ r * card H * 3 := by
       refine le_trans ?_ ((cardBound_62 (z := z) (H := H) (r := r) (Bool ⊕ Unit)).trans (by simp))
-      unfold subgroupEquivEval
+      unfold countSatisfying
       exact card_le_card (by intro p hp; simp at hp ⊢; exact hp.1)
     have e3Impl := cardBound_170 (r := r) b
     rw [Fintype.card_prod]

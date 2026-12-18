@@ -36,7 +36,7 @@ theorem existsSubgroup_8 (s : T.submoduleResidueField a W) (l : B ⊆ W) (valuat
   have := mul_mem (t2 i) (inv_mem (t2 (i + j + 1)))
   rw [show δ⁻¹ = δ ^ j * (δ ^ i * (t i)⁻¹ * (δ ^ (i + j + 1) * (t (i + j + 1))⁻¹)⁻¹) by rw [← q]; group]
   exact mul_mem (pow_mem m j) (Submonoid.subset_closure fun x p => ⟨_, this, x, p, rfl⟩)
-theorem logHeightLeFinrank_3 {H : Subgroup G} (finsuppStrictBound : 0 < w) (differentiableOnIdentity : a ≤ b) (bN : b ≤ N) (s : T.submoduleInProof_32 N B) (l : T.Γ b ≤ H)
+theorem logHeightLeFinrank_3 {H : Subgroup G} (argumentInProof_399 : 0 < w) (differentiableOnIdentity : a ≤ b) (bN : b ≤ N) (s : T.submoduleInProof_32 N B) (l : T.Γ b ≤ H)
     (h : ∀ δ ∈ T.Γ a, (∀ x ∈ B, δ • x ∈ rangeLeStar (T.Γ b) B) → δ ∈ H) : ∃ C, ∀ K m, heightLeFinrank_4 (T.F a (K + w * C)) B m →
       heightLeFinrank_4 (T.F b K) (rangeLeStar (T.Γ a ⊓ H) B) ((T.Γ b).relIndex (T.Γ a ⊓ H) * m) := by
   classical
@@ -51,7 +51,7 @@ theorem logHeightLeFinrank_3 {H : Subgroup G} (finsuppStrictBound : 0 < w) (diff
       rintro _ ⟨p, rfl⟩; exact closedMembership_2 (T.hAddSubgroupMembership a _ (inv_mem (r1 _))) le_rfl cbImpl)).1 (fun q : {q // σ q ∈ H} => σ q • y)
     (fun q => ⟨T.mem _ _ (wSubsetX_3 s.1 y1Impl), by rintro ⟨_, ⟨p, rfl⟩, u⟩; exact y2 ⟨_, ⟨(q, p), rfl⟩, by simpa [mul_smul] using u⟩⟩)
     (iEqJ_11 (β := 1) (by simpa using fun q _ => T.anti a.zero_le (r1 q)) (by simpa using fun _ z => T.anti b.zero_le z)
-      (fun q q' u => Subtype.ext (addBound _ _ u)) (wSubsetX_3 s.1 y1Impl)) w finsuppStrictBound
+      (fun q q' u => Subtype.ext (addBound _ _ u)) (wSubsetX_3 s.1 y1Impl)) w argumentInProof_399
   refine ⟨C, fun K m u => actInProof (m := Fintype.card {q // σ q ∈ H} * m) (fun f hf => ?_) (Nat.mul_le_mul_right _ (cardLeRelIndex
     (T.relIndexNeZero (H := T.Γ a ⊓ H) (fun g p => T.hAddSubgroupMembership a g p.1) b) (fun q : {q // σ q ∈ H} => σ q) (fun q => ⟨r1 _, q.2⟩) fun q q' u => Subtype.ext (addBound _ _ u))) subset_rfl⟩
   obtain ⟨c, c0, v⟩ := BallDifferentiableOnCondition.sumDistinct_2 u _ (fun i t => trace r1 r2 addBound ((T.minpolyIdentity b).grImpl.mul _ _ _ (hf t) _ (x i).1)) (by simp)

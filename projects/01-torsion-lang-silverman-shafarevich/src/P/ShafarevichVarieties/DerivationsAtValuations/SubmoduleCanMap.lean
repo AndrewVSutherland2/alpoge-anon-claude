@@ -38,12 +38,12 @@ theorem submoduleCanMap_2 : CramerGeneratesSolutionsGlobalData → CharZeroIsDom
     rw [← g.basis.cardinalMk_eq_trdeg]
     simp
   obtain ⟨d', q', G', evalEqZero_3, genIdentity⟩ := co N' (r * n) E L z tr fun c => ⟨(hz c).1, (hz c).2.1, (hz c).2.2.1⟩
-  choose l hAlgebraMapNeZero hl using fun c => (hz c).2.2.2
+  choose l argumentInProof_405 hl using fun c => (hz c).2.2.2
   choose e₀ subringInProof_4 hF hχ using fun c => BlockDiagonalApplyLiftOfRightTheory.evalEqPow (gen G') z (fun f k h => (genIdentity.2 f k h).2) c (hz c).1 (subalgebraInProof_72 E z c) rfl
   obtain ⟨x', hx'⟩ : ∃ x' : Fin (N' + 1) → Fin r → Fin N → L, ∀ c i, x' c i = (x i (l c i))⁻¹ • x i := ⟨_, fun _ _ => rfl⟩
   have rangeMeasure : ∀ c i j, x' c i j = x i j / x i (l c i) := fun c i j => by
     rw [hx', Pi.smul_apply, smul_eq_mul, div_eq_inv_mul]
-  have x1 : ∀ c i, x' c i (l c i) = 1 := fun c i => (rangeMeasure _ _ _).trans (div_self (hAlgebraMapNeZero c i))
+  have x1 : ∀ c i, x' c i (l c i) = 1 := fun c i => (rangeMeasure _ _ _).trans (div_self (argumentInProof_405 c i))
   have valuationBound : ∀ c i j, x' c i j ∈ subalgebraInProof_72 E z c := fun c i j => (rangeMeasure c i j).symm ▸ hl c i j
   obtain ⟨ξ, hξ⟩ : ∃ ξ : ∀ c, Fin r → Fin N → subalgebraInProof_72 E z c, ∀ c i, (fun j => (ξ c i j : L)) = x' c i :=
     ⟨fun c i j => ⟨_, valuationBound c i j⟩, fun _ _ => rfl⟩
@@ -58,9 +58,9 @@ theorem submoduleCanMap_2 : CramerGeneratesSolutionsGlobalData → CharZeroIsDom
       rw [Matrix.of_apply, rangeMeasure, Derivation.leibniz_div, off u _ _ h, off u _ _ h, smul_zero, smul_zero, sub_zero, smul_zero],
       ← Finset.prod_pow, ← Finset.prod_mul_distrib]
     refine Finset.prod_congr rfl fun i _ => ?_
-    have h := (ch i).2.2 (l c i) (S i) (hAlgebraMapNeZero c i)
+    have h := (ch i).2.2 (l c i) (S i) (argumentInProof_405 c i)
     rw [← hx', ← aeval_def, ← aeval_def] at h
-    rw [div_mul_eq_mul_div, eq_div_iff (pow_ne_zero _ (hAlgebraMapNeZero c i)), h]
+    rw [div_mul_eq_mul_div, eq_div_iff (pow_ne_zero _ (argumentInProof_405 c i)), h]
     simp only [Matrix.of_apply, rangeMeasure]
   have hAevalGt : ∀ c S, Γ c S ≠ 0 → Δ c S ≠ 0 := fun c S h q => h (by rw [key, q, zero_pow ha.ne', mul_zero])
   have gLePow : ∀ c S, Γ c S ≠ 0 → (ω / Δ c S) ^ a * Γ c S = ω ^ a * ∏ i, aeval (x i) (gam γ l₀ S₀) / x i (l c i) ^ b :=
@@ -75,7 +75,7 @@ theorem submoduleCanMap_2 : CramerGeneratesSolutionsGlobalData → CharZeroIsDom
     haveI := isUnitEqMul E (subalgebraInProof_72 E z c)
     refine BlockDiagonalApplyLiftOfRightTheory.tMemB _ ha fun O hO => ?_
     rw [mul_pow, ← mul_pow_sub_one ha.ne' (Γ c S), ← mul_assoc, gLePow c S h]
-    refine mul_mem (g.int O (l c) (fun s => ?_) (fun i => hO _ (algebraMap_mem _ _)) fun i => ⟨hAlgebraMapNeZero c i, fun j => hO _ (hl c i j)⟩)
+    refine mul_mem (g.int O (l c) (fun s => ?_) (fun i => hO _ (algebraMap_mem _ _)) fun i => ⟨argumentInProof_405 c i, fun j => hO _ (hl c i j)⟩)
       (pow_mem (hO _ (hSubalgebraIdentity_57 c S)) _)
     rw [IsScalarTower.algebraMap_apply k E L]
     exact hO _ (algebraMap_mem _ _)

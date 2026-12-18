@@ -288,7 +288,7 @@ theorem actInProof_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
         _ ≤ √(2 * v ^ 4 + sc.τ) * 1 := mul_le_mul_of_nonneg_left hs (Real.sqrt_nonneg _)
         _ = √(2 * v ^ 4 + sc.τ) := mul_one _
   have he : 50 * sc.e ≤ v := by
-    have memComplSingletonIff : sc.T ^ (-20 : ℝ) ≤ sc.T ^ (-2 : ℝ) := Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
+    have argumentInProof_436 : sc.T ^ (-20 : ℝ) ≤ sc.T ^ (-2 : ℝ) := Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
     have h2 : sc.T ^ (-2 : ℝ) = v ^ 2 := by
       rw [Real.rpow_neg hT0Impl.le, hvImpl, inv_pow]; norm_cast
     have : v ^ 2 ≤ v * (1 / 100) := by

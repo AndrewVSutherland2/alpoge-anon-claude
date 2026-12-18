@@ -27,21 +27,21 @@ theorem den [Fact p.Prime] (h3 : 3 < p) {v} (h : D.AddSubmonoidFormIsHomogeneous
   have p1 : ∀ a, π *ᵥ a ∈ U := fun a => by
     rw [pi_eq_sum_univ' a, mulVec_sum]
     exact sum_mem fun j _ => by rw [mulVec_smul]; exact U.smul_mem _ (p0 j).1
-  have p2 : ∀ x ∈ U, πᵀ *ᵥ isKillingDistinct D.L ℚ *ᵥ x = isKillingDistinct D.L ℚ *ᵥ x := fun x m => funext fun j => by
+  have p2 : ∀ x ∈ U, πᵀ *ᵥ killingMatrix D.L ℚ *ᵥ x = killingMatrix D.L ℚ *ᵥ x := fun x m => funext fun j => by
     have := (p0 j).2 x m
     rw [sub_dotProduct, sub_eq_zero, single_one_dotProduct, mulVec_single_one] at this
     exact this.symm
   have isUnitDet_3 := (L.detNeZero (R := ℚ) D.mem).isUnit
-  have p3Impl : πᵀ * (isKillingDistinct D.L ℚ * π) = isKillingDistinct D.L ℚ * π := mulVec_injective (funext fun a => by simp only [← mulVec_mulVec, p2 _ (p1 a)])
-  have primrecGtPair : πᵀ * isKillingDistinct D.L ℚ = isKillingDistinct D.L ℚ * π := by
+  have p3Impl : πᵀ * (killingMatrix D.L ℚ * π) = killingMatrix D.L ℚ * π := mulVec_injective (funext fun a => by simp only [← mulVec_mulVec, p2 _ (p1 a)])
+  have primrecGtPair : πᵀ * killingMatrix D.L ℚ = killingMatrix D.L ℚ * π := by
     have := congrArg transpose p3Impl
     rw [transpose_mul, transpose_mul, transpose_transpose, L.matrixCastEq, mul_assoc] at this
     exact this.symm.trans p3Impl
   have primrecGt : ∀ x ∈ U, π *ᵥ x = x := fun x m => mulVec_injective_iff_isUnit.2 ((isUnit_iff_isUnit_det _).2 isUnitDet_3) (by
     rw [mulVec_mulVec, ← primrecGtPair, ← mulVec_mulVec, p2 x m])
-  have matrixInProof_58 : isKillingDistinct D.L (expAevalIdentity p) = matrixInProof_10 p (isKillingDistinct D.L ℚ) := Matrix.ext fun _ _ => (map_intCast (subringMonomial p) _).symm
+  have matrixInProof_58 : killingMatrix D.L (expAevalIdentity p) = matrixInProof_10 p (killingMatrix D.L ℚ) := Matrix.ext fun _ _ => (map_intCast (subringMonomial p) _).symm
   have r := mulEqOne_4 h3 g
-  have q := continuousLinearMapProj (K := matrixInProof_10 p (isKillingDistinct D.L ℚ)) (v := matrixInProof_10 p π) ((subringMonomial p).map_det (isKillingDistinct D.L ℚ) ▸ isUnitDet_3.map (subringMonomial p) :) ((matrixIdentity_17 πᵀ _).symm.trans (by rw [primrecGtPair, matrixIdentity_17]))
+  have q := continuousLinearMapProj (K := matrixInProof_10 p (killingMatrix D.L ℚ)) (v := matrixInProof_10 p π) ((subringMonomial p).map_det (killingMatrix D.L ℚ) ▸ isUnitDet_3.map (subringMonomial p) :) ((matrixIdentity_17 πᵀ _).symm.trans (by rw [primrecGtPair, matrixIdentity_17]))
     (by rw [← matrixInProof_58]; nth_rw 2 [← L.MvPolynomialIsHomogeneousCondition.isKillingDistinct (B.mapMatrixSubringMonomial h3 g).2 r]; rw [mul_assoc _ η, r, mul_one]) (mulEqOne_5 h3 g)
     ((matrixIdentity_17 _ _).symm.trans (congrArg _ (mulVec_injective (funext fun a => (mulVec_mulVec _ _ _).symm.trans (primrecGt _ (p1 a))))))
     (Matrix.ext_of_mulVec_single fun j => by
@@ -182,9 +182,9 @@ theorem starIdentity (oneLtCast : NontriviallyNormedFieldComplete) {e : Loc p} (
     rw [le_min_iff] at m1 prodEqMul
     have n := fun w m k => hFderivIdentityIdentity (ι := Fin e.s.m) w 0 m (norm_zero.trans_le one_pos.le) k
     simp only [Pi.zero_apply, mvPowerSeriesConstantCoeff_5, sub_zero] at n
-    obtain ⟨ρ, realInProof_37, impCastHomEq⟩ := subgroupEquivEval (f := Sum.elim (τ ∘ w.1) (τ ∘ w.2)) c0.le (Sum.forall.2 ⟨fun k => (n _ m1.2 k).trans m1.1,
+    obtain ⟨ρ, realInProof_37, impCastHomEq⟩ := exists_common_divisor_le (f := Sum.elim (τ ∘ w.1) (τ ∘ w.2)) c0.le (Sum.forall.2 ⟨fun k => (n _ m1.2 k).trans m1.1,
       fun k => (n _ prodEqMul.2 k).trans prodEqMul.1⟩)
-    obtain ⟨t, t1, t2⟩ := subgroupEquivEval (norm_nonneg _) (hFderivIdentityIdentity _ _ m1.2 prodEqMul.2)
+    obtain ⟨t, t1, t2⟩ := exists_common_divisor_le (norm_nonneg _) (hFderivIdentityIdentity _ _ m1.2 prodEqMul.2)
     refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun a => le_trans (Eq.trans_le ?_ (rootsIffNatDegree.1 (e2 (G a) ρ t (τ ∘ w.1) (τ ∘ w.2)
       fun k => ⟨impCastHomEq (.inl k), impCastHomEq (.inr k), t2 k⟩))) ((map_mul e.v.ν ρ.1 t).trans_le (mul_le_mul realInProof_37 t1 (e.v.ν.nonneg _) c0.le))
     rw [← hNormIdentity_5, map_sub ω, map_sub ω, map_sum ω]
@@ -207,7 +207,7 @@ theorem starIdentity (oneLtCast : NontriviallyNormedFieldComplete) {e : Loc p} (
     ⟨_, fun _ _ => rfl⟩
   simp only [← hφ] at key
   have lp : ∀ n, LipschitzOnWith (‖ω p‖₊ ^ n) (φ n) (Metric.ball 0 1) := fun n => lipschitzOnWith_iff_dist_le_mul.2 fun x m x' m' => by
-    obtain ⟨t, t1, t2⟩ := subgroupEquivEval (norm_nonneg _) (hFderivIdentityIdentity _ _ (mem_ball_zero_iff.1 m).le (mem_ball_zero_iff.1 m').le)
+    obtain ⟨t, t1, t2⟩ := exists_common_divisor_le (norm_nonneg _) (hFderivIdentityIdentity _ _ (mem_ball_zero_iff.1 m).le (mem_ball_zero_iff.1 m').le)
     rw [dist_eq_norm, dist_eq_norm]
     refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun k => ?_
     have := ((h n _ (z1Impl x)).2.2.2.2 _ _ (z1Impl x')).1 (cardIdentityEqZero t x x' t2) (e.s.low k).1

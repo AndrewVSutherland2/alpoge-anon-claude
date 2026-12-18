@@ -44,20 +44,20 @@ theorem mulIdentity_1151 (w : Valuation F Γ) (a u : Fin 4 → F) (σ τ : Fin 4
       _ ≤ _ := Finset.le_sup (f := fun q : Fin 4 × Fin 4 => w (coordinateWronskian D (fun k => u k * a (σ    k)) q.1 q.2))
         (Finset.mem_univ (τ q.1, τ q.2))
 
-theorem powBoundOneBound_11 {a : Fin 4 → F} (s : FourTermEighthPowers.SubMatrixRelEqCases D a) : FourTermEighthPowers.SubMatrixRelEqCases D (existsFrameFlat a) := by
+theorem powBoundOneBound_11 {a : Fin 4 → F} (s : FourTermEighthPowers.EighthPowerSolution D a) : FourTermEighthPowers.EighthPowerSolution D (swapCoordinatePairs a) := by
   obtain ⟨e, n, ⟨oneMemPow, powBoundInProof, oneBound⟩, m⟩ := s
-  refine ⟨?_, fun k => ?_, ⟨?_, ?_, ?_⟩, fun k l existsDenCast => ?_⟩
+  refine ⟨?_, fun k => ?_, ⟨?_, ?_, ?_⟩, fun k l argumentInProof_398 => ?_⟩
   · show a 2 ^ 8 + a 1 ^ 8 = a 3 ^ 8 + a 0 ^ 8
     linear_combination -e
-  · fin_cases k <;> simp [existsFrameFlat, n]
+  · fin_cases k <;> simp [swapCoordinatePairs, n]
   · show a 2 ^ 8 ≠ a 3 ^ 8
     intro h; exact oneMemPow (by linear_combination e + h)
   · show a 2 ^ 8 ≠ a 0 ^ 8
     exact fun h => powBoundInProof h.symm
   · show a 2 ^ 8 + a 1 ^ 8 ≠ 0
     intro h; exact oneBound (by linear_combination e + h)
-  · have : coordinateWronskian D (existsFrameFlat a) k l = coordinateWronskian D a (![2, 3, 0, 1] k) (![2, 3, 0, 1] l) := by
-      fin_cases k <;> fin_cases l <;> first | rfl | simp [pl, existsFrameFlat]
+  · have : coordinateWronskian D (swapCoordinatePairs a) k l = coordinateWronskian D a (![2, 3, 0, 1] k) (![2, 3, 0, 1] l) := by
+      fin_cases k <;> fin_cases l <;> first | rfl | simp [pl, swapCoordinatePairs]
     rw [this]; apply m
     fin_cases k <;> fin_cases l <;> simp_all
 
@@ -73,45 +73,45 @@ theorem oneIdentity_268 (w : Valuation F Γ) {ζ : F} (hz : ζ ^ 8 = -1) : w ζ 
   exact xEqY_51 (by norm_num) h
 
 theorem mulIdentity_1549 (a : Fin 4 → F) (ζ : F) (q : Fin 3 × Bool) : ∃ (u : Fin 4 → F) (σ τ : Fin 4 → Fin 4),
-    (∀ i, σ (τ i) = i) ∧ (∀ i, u i = 1 ∨ u i = ζ) ∧ FourTermEighthPowers.subMemSubmodule a ζ q = fun k => u k * a (σ k) := by
+    (∀ i, σ (τ i) = i) ∧ (∀ i, u i = 1 ∨ u i = ζ) ∧ FourTermEighthPowers.orientedPairingTuple a ζ q = fun k => u k * a (σ k) := by
   rcases q with ⟨i, s⟩
   fin_cases i <;> cases s
   · exact ⟨![1, 1, 1, 1], ![0, 1, 2, 3], ![0, 1, 2, 3], by decide, fun i => by fin_cases i <;> simp,
-      by funext k; fin_cases k <;> simp [FourTermEighthPowers.subMemSubmodule, FourTermEighthPowers.resultantIffRoots, FourTermEighthPowers.evalEqZero_3, existsFrameFlat]⟩
+      by funext k; fin_cases k <;> simp [FourTermEighthPowers.orientedPairingTuple, FourTermEighthPowers.swapPairsIf, FourTermEighthPowers.pairingTuple, swapCoordinatePairs]⟩
   · exact ⟨![1, 1, 1, 1], ![2, 3, 0, 1], ![2, 3, 0, 1], by decide, fun i => by fin_cases i <;> simp,
-      by funext k; fin_cases k <;> simp [FourTermEighthPowers.subMemSubmodule, FourTermEighthPowers.resultantIffRoots, FourTermEighthPowers.evalEqZero_3, existsFrameFlat]⟩
+      by funext k; fin_cases k <;> simp [FourTermEighthPowers.orientedPairingTuple, FourTermEighthPowers.swapPairsIf, FourTermEighthPowers.pairingTuple, swapCoordinatePairs]⟩
   · exact ⟨![1, 1, 1, 1], ![0, 2, 1, 3], ![0, 2, 1, 3], by decide, fun i => by fin_cases i <;> simp,
-      by funext k; fin_cases k <;> simp [FourTermEighthPowers.subMemSubmodule, FourTermEighthPowers.resultantIffRoots, FourTermEighthPowers.evalEqZero_3, existsFrameFlat]⟩
+      by funext k; fin_cases k <;> simp [FourTermEighthPowers.orientedPairingTuple, FourTermEighthPowers.swapPairsIf, FourTermEighthPowers.pairingTuple, swapCoordinatePairs]⟩
   · exact ⟨![1, 1, 1, 1], ![1, 3, 0, 2], ![2, 0, 3, 1], by decide, fun i => by fin_cases i <;> simp,
-      by funext k; fin_cases k <;> simp [FourTermEighthPowers.subMemSubmodule, FourTermEighthPowers.resultantIffRoots, FourTermEighthPowers.evalEqZero_3, existsFrameFlat]⟩
+      by funext k; fin_cases k <;> simp [FourTermEighthPowers.orientedPairingTuple, FourTermEighthPowers.swapPairsIf, FourTermEighthPowers.pairingTuple, swapCoordinatePairs]⟩
   · exact ⟨![1, ζ, 1, ζ], ![0, 3, 2, 1], ![0, 3, 2, 1], by decide, fun i => by fin_cases i <;> simp,
-      by funext k; fin_cases k <;> simp [FourTermEighthPowers.subMemSubmodule, FourTermEighthPowers.resultantIffRoots, FourTermEighthPowers.evalEqZero_3, existsFrameFlat]⟩
+      by funext k; fin_cases k <;> simp [FourTermEighthPowers.orientedPairingTuple, FourTermEighthPowers.swapPairsIf, FourTermEighthPowers.pairingTuple, swapCoordinatePairs]⟩
   · exact ⟨![1, ζ, 1, ζ], ![2, 1, 0, 3], ![2, 1, 0, 3], by decide, fun i => by fin_cases i <;> simp,
-      by funext k; fin_cases k <;> simp [FourTermEighthPowers.subMemSubmodule, FourTermEighthPowers.resultantIffRoots, FourTermEighthPowers.evalEqZero_3, existsFrameFlat]⟩
+      by funext k; fin_cases k <;> simp [FourTermEighthPowers.orientedPairingTuple, FourTermEighthPowers.swapPairsIf, FourTermEighthPowers.pairingTuple, swapCoordinatePairs]⟩
 
 theorem valueNeZero_309 (w : Valuation F Γ) {c : Fin 4 → F} (hc : ∀ i, c i ≠ 0) : maxCoordinateValuation w c ≠ 0 :=
   ne_of_gt (lt_of_lt_of_le (zero_lt_iff.2 ((Valuation.ne_zero_iff w).2 (hc 0))) (leSupMemUnivLe_2 w c 0))
 
-theorem valueNeZero_282 (w : Valuation F Γ) {c : Fin 4 → F} (s : FourTermEighthPowers.SubMatrixRelEqCases D c) : maxWronskianRatio D w c ≠ 0 := by
+theorem valueNeZero_282 (w : Valuation F Γ) {c : Fin 4 → F} (s : FourTermEighthPowers.EighthPowerSolution D c) : maxWronskianRatio D w c ≠ 0 := by
   unfold maxWronskianRatio
-  refine div_ne_zero (ne_of_gt (lt_of_lt_of_le (zero_lt_iff.2 ((Valuation.ne_zero_iff w).2 (s.atTopAlgebraMap 0 1 (by decide))))
+  refine div_ne_zero (ne_of_gt (lt_of_lt_of_le (zero_lt_iff.2 ((Valuation.ne_zero_iff w).2 (s.coordinateWronskian_ne_zero 0 1 (by decide))))
     (Finset.le_sup (f := fun q : Fin 4 × Fin 4 => w (coordinateWronskian D c q.1 q.2)) (Finset.mem_univ (0, 1))))) ?_
   exact pow_ne_zero 2 (valueNeZero_309 w s.ne)
 
-theorem valueNeZero_470 (w : Valuation F Γ) {c : Fin 4 → F} (s : FourTermEighthPowers.SubMatrixRelEqCases D c) : FourTermEighthPowers.firstWronskianRatio D w c ≠ 0 :=
-  div_ne_zero ((Valuation.ne_zero_iff w).2 (s.atTopAlgebraMap 0 1 (by decide))) (pow_ne_zero 2 (valueNeZero_309 w s.ne))
+theorem valueNeZero_470 (w : Valuation F Γ) {c : Fin 4 → F} (s : FourTermEighthPowers.EighthPowerSolution D c) : FourTermEighthPowers.firstWronskianRatio D w c ≠ 0 :=
+  div_ne_zero ((Valuation.ne_zero_iff w).2 (s.coordinateWronskian_ne_zero 0 1 (by decide))) (pow_ne_zero 2 (valueNeZero_309 w s.ne))
 
 theorem powLeX_2 [CharZero F] (w : Valuation F Γ) (δ : F → F) {a : Fin 4 → F} {ζ : F} {X : Γ}
-    (h2 : w 2 < 1) (hz : ζ ^ 8 = -1) (s : FourTermEighthPowers.SubMatrixRelEqCases D a) (hO : FourTermEighthPowers.PostCarrier D w δ a ζ X) :
-    (∀ q, ¬ FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.subMemSubmodule a ζ q) < 1) ∧ maxWronskianRatio D w a ^ 2 ≤ X := by
+    (h2 : w 2 < 1) (hz : ζ ^ 8 = -1) (s : FourTermEighthPowers.EighthPowerSolution D a) (hO : FourTermEighthPowers.NoBoundedPairingAt D w δ a ζ X) :
+    (∀ q, ¬ FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.orientedPairingTuple a ζ q) < 1) ∧ maxWronskianRatio D w a ^ 2 ≤ X := by
   have hDz : D ζ = 0 := valueEqZero_1312 hz
   have hwz := oneIdentity_268 w hz
-  have aevalElim_16 : ∀ q, FourTermEighthPowers.SubMatrixRelEqCases D (FourTermEighthPowers.subMemSubmodule a ζ q) := fun q => by
+  have aevalElim_16 : ∀ q, FourTermEighthPowers.EighthPowerSolution D (FourTermEighthPowers.orientedPairingTuple a ζ q) := fun q => by
     rcases q with ⟨i, s'⟩
     cases s'
     · exact finCasesInProof_4 hz hDz s i
     · exact powBoundOneBound_11 (finCasesInProof_4 hz hDz s i)
-  have hep : ∀ q, maxWronskianRatio D w (FourTermEighthPowers.subMemSubmodule a ζ q) = maxWronskianRatio D w a := fun q => by
+  have hep : ∀ q, maxWronskianRatio D w (FourTermEighthPowers.orientedPairingTuple a ζ q) = maxWronskianRatio D w a := fun q => by
     obtain ⟨u, σ, τ, hστ, hu, e⟩ := mulIdentity_1549 a ζ q
     rw [e]
     refine (mulIdentity_1151 w a u σ τ hστ (fun i => ?_) (fun i => ?_)).2
@@ -120,13 +120,13 @@ theorem powLeX_2 [CharZero F] (w : Valuation F Γ) (δ : F → F) {a : Fin 4 →
     · rcases hu i with h | h <;> rw [h]
       exacts [map_one w, hwz]
   obtain ⟨hnR, hxi, residueEqZero_2⟩ := hO
-  have hEvalLeSingle : ¬ ∃ q, FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.subMemSubmodule a ζ q) < 1 := by
+  have hEvalLeSingle : ¬ ∃ q, FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.orientedPairingTuple a ζ q) < 1 := by
     intro hq
     unfold FourTermEighthPowers.xi2 at hxi
     rw [dif_neg hnR, dif_pos hq] at hxi
-    unfold FourTermEighthPowers.padicIntIffValuation at residueEqZero_2
+    unfold FourTermEighthPowers.secondaryRatio at residueEqZero_2
     rw [dif_neg hnR, dif_pos hq] at residueEqZero_2
-    have hem : FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.subMemSubmodule a ζ hq.choose) < 1 := hq.choose_spec
+    have hem : FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.orientedPairingTuple a ζ hq.choose) < 1 := hq.choose_spec
     have hsbImpl := aevalElim_16 hq.choose
     have detFinThree_15 := hep hq.choose
     have hmax := xEqY_51 two_ne_zero hxi
@@ -134,17 +134,17 @@ theorem powLeX_2 [CharZero F] (w : Valuation F Γ) (δ : F → F) {a : Fin 4 →
       intro h0
       rw [h0] at hmax
       exact (mul_ne_zero (valueNeZero_470 w hsbImpl) (valueNeZero_282 w s)) (le_antisymm (hmax ▸ le_max_left _ _) zero_le')
-    have hR : ¬ FourTermEighthPowers.ToMultisetCondition D w δ (FourTermEighthPowers.subMemSubmodule a ζ hq.choose) := fun h => hnR ⟨hq.choose, h⟩
-    unfold FourTermEighthPowers.ToMultisetCondition at hR
+    have hR : ¬ FourTermEighthPowers.WronskianValuationBounds D w δ (FourTermEighthPowers.orientedPairingTuple a ζ hq.choose) := fun h => hnR ⟨hq.choose, h⟩
+    unfold FourTermEighthPowers.WronskianValuationBounds at hR
     rw [if_pos hem, detFinThree_15] at hR
-    have hsq : (FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.subMemSubmodule a ζ hq.choose) * maxWronskianRatio D w a) ^ 2 ≤ X := by
-      by_cases hp : FourTermEighthPowers.firstWronskianRatio D w (FourTermEighthPowers.subMemSubmodule a ζ hq.choose) < FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.subMemSubmodule a ζ hq.choose) * maxWronskianRatio D w a
+    have hsq : (FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.orientedPairingTuple a ζ hq.choose) * maxWronskianRatio D w a) ^ 2 ≤ X := by
+      by_cases hp : FourTermEighthPowers.firstWronskianRatio D w (FourTermEighthPowers.orientedPairingTuple a ζ hq.choose) < FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.orientedPairingTuple a ζ hq.choose) * maxWronskianRatio D w a
       · have hm := not_lt.1 (fun h => hR ⟨hp, h⟩)
         exact (pow_le_pow_left₀ zero_le' hm 2).trans (hmax ▸ le_max_right _ _)
       · have hp' := not_lt.1 hp
         rw [pow_two]
         exact (mul_le_mul' hp' (mul_le_of_le_one_left' hem.le)).trans (hmax ▸ le_max_left _ _)
-    have h3 : FourTermEighthPowers.univSup_4 D w δ (FourTermEighthPowers.subMemSubmodule a ζ hq.choose) < X :=
+    have h3 : FourTermEighthPowers.univSup_4 D w δ (FourTermEighthPowers.orientedPairingTuple a ζ hq.choose) < X :=
       lt_of_le_of_lt residueEqZero_2 (by simpa using mulStrictBound_3 h2 hX)
     obtain ⟨r1, r2⟩ := powLtMul w δ hsbImpl hem (by rw [detFinThree_15]; exact hsq)
       (by rw [detFinThree_15]; exact hmax ▸ le_max_left _ _) h3

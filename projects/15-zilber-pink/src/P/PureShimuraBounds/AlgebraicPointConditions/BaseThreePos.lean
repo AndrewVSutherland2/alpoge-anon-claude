@@ -45,12 +45,12 @@ theorem baseThreePos (v : padicAlgCl) (ch : BasisDifferentiableCondition) (fx : 
   have : mulIdentity (starIdentity_4 0 g') (c δ) 0 := ⟨le_self_add⟩
   have z : k * (1 + (starIdentity_4 0 g').mvPolynomialInProof_3 2 ^ MixedSiegelBounds.A.kkImpl (Fintype.card (Fin (C.r 3)))) ≤ A 1 (c δ + b) := by
     rw [MixedSiegelBounds.A.kkImpl]
-    exact (subgroupEquivEval (starIdentity_4 0 g') _ 20).trans (starIdentityBound_2 g')
+    exact (le_seq_of_le (starIdentity_4 0 g') _ 20).trans (starIdentityBound_2 g')
   unfold Comp Optimal defect dim chains Subvariety
   rw [show Closed D.L D.y₀ (congruenceSubgroup D.L D.y₀ 3) = _ from h.e]
-  refine ⟨w1Impl, (Nat.cast_le.1 w2Impl).trans ((subgroupEquivEval (starIdentity_4 0 g') _ 20).trans (starIdentityBound_2 g')), fun W o => ⟨W, ?_, ⟨o.1, subset_rfl⟩, fun _ u _ => u.2⟩⟩
-  obtain ⟨𝒢, q1Impl, q2Impl⟩ := MixedSiegelBounds.A.univCard fx B.model o.1 (ω := (starIdentity_4 0 g').mvPolynomialInProof_3 2) (subgroupEquivEval _ _ _) fun i => let ⟨_, P, a, p⟩ := submoduleExpSym W o i
-    ⟨P, p.1, polynomialInProof_3.admValuationBound p.2.1 ((Nat.cast_le.1 a).trans (subgroupEquivEval _ _ _)), p.2.2⟩
+  refine ⟨w1Impl, (Nat.cast_le.1 w2Impl).trans ((le_seq_of_le (starIdentity_4 0 g') _ 20).trans (starIdentityBound_2 g')), fun W o => ⟨W, ?_, ⟨o.1, subset_rfl⟩, fun _ u _ => u.2⟩⟩
+  obtain ⟨𝒢, q1Impl, q2Impl⟩ := MixedSiegelBounds.A.univCard fx B.model o.1 (ω := (starIdentity_4 0 g').mvPolynomialInProof_3 2) (le_seq_of_le _ _ _) fun i => let ⟨_, P, a, p⟩ := submoduleExpSym W o i
+    ⟨P, p.1, polynomialInProof_3.admValuationBound p.2.1 ((Nat.cast_le.1 a).trans (le_seq_of_le _ _ _)), p.2.2⟩
   refine ⟨{f | (∃ n ≤ A 1 (c δ + b), IsForm D.L D.y₀ (D.subMembership 3) n f) ∧ ∀ y ∈ W, ∀ G, IsFrame D.L D.y₀ y G → f G = 0},
     fun _ => And.left, Subset.antisymm (fun y u => ⟨(q2Impl.le u).1, fun f p => p.2 y u⟩) fun y u => q2Impl.ge ⟨u.1, fun P p => ?_⟩⟩
   obtain ⟨⟨n, l, m⟩, -⟩ := q1Impl P p

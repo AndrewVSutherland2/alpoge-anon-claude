@@ -38,8 +38,8 @@ theorem iffExpMulLeMulOfNonnegLeft (hh : 0 < h) (hη : 0 < η) {μ : ℝ} {k : �
     · have : (k : ℝ) + 1 ≤ logInProof_13 η := by exact_mod_cast (by omega : k + 1 ≤ logInProof_13 η)
       linarith [hexpImpl this]
 
-theorem oneBound_491 (i j : ℕ) (k : ℤ) : RampProfiles.logbPrimeSmul r η k₀ i j k ≤ 1 := by
-  unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+theorem oneBound_491 (i j : ℕ) (k : ℤ) : RampProfiles.rampMatrix r η k₀ i j k ≤ 1 := by
+  unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
   have : (0 : ℝ) ≤ ((i : ℝ) + j) / r := by positivity
   split_ifs <;> first
       | exact le_refl _
@@ -55,7 +55,7 @@ theorem mulBoundInProof_284 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {b
   have hρ : (interpDenominator β r : ℝ) = stepCount β r + 2 * r := by unfold interpDenominator; push_cast; ring
   have hden : 0 < 3 * centerScale h * (interpDenominator β r : ℝ) := by rw [hρ]; nlinarith
   have hab : 0 ≤ centerScale h * b := mul_nonneg ha.le hb0Impl
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg _
+  have argumentInProof_405 : (0 : ℝ) ≤ l := Nat.cast_nonneg _
   unfold maxMin_4
   set M := max 0 (6 * min (centerScale h * b) μ - 3 * centerScale h * b - 2 * μ) with hM
   have hM0Impl : 0 ≤ M := le_max_left _ _
@@ -73,19 +73,19 @@ theorem mulBoundInProof_284 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {b
   nlinarith [h1, h2, h3]
 
 theorem leSupMemUnivLe_3 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i l j : ℕ) (k : ℤ) :
-    ((PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l j k : ℝ≥0) : ℝ) ≤ 1 - 10 * η := by
+    ((PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l j k : ℝ≥0) : ℝ) ≤ 1 - 10 * η := by
   have existsCongr : 10 * η ≤ 1 / 200 := by linarith [hN.hLe_3, hN.hLe_12]
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
   have hValueNonneg_55 : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
   have hρ : (interpDenominator β r : ℝ) = stepCount β r + 2 * r := by unfold interpDenominator; push_cast; ring
-  have hb1 : (RampProfiles.logbPrimeSmul r η k₀ i j k : ℝ) ≤ 1 := by exact_mod_cast oneBound_491 i j k
+  have hb1 : (RampProfiles.rampMatrix r η k₀ i j k : ℝ) ≤ 1 := by exact_mod_cast oneBound_491 i j k
   unfold PpImpl
   split_ifs with hI hW hj
   · unfold matrixInProof_201
     rw [Real.coe_toNNReal']
     refine max_le ?_ (by linarith)
     simp only [NNReal.coe_mul, NNReal.coe_natCast]
-    linarith [mulBoundInProof_284 hN (NNReal.coe_nonneg (RampProfiles.logbPrimeSmul r η k₀ i j k)) hb1 l (measureUnitAddTorus h η k)]
+    linarith [mulBoundInProof_284 hN (NNReal.coe_nonneg (RampProfiles.rampMatrix r η k₀ i j k)) hb1 l (measureUnitAddTorus h η k)]
   · rw [Real.coe_toNNReal']
     refine max_le ?_ (by linarith)
     have hden : 0 < 3 * (interpDenominator β r : ℝ) := by rw [hρ]; linarith
@@ -142,7 +142,7 @@ theorem rangeIdentityBound_2 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBou
       simp only [NNReal.coe_add, NNReal.coe_mul, NNReal.coe_one, mul_one]
       rw [hDivEqMulInvIdentity, Real.coe_toNNReal _ hZeroLtIffIdentity_3.le, Real.coe_toNNReal _ hMulIdentity_259.le]
       nlinarith [hm]
-    · have hP0 : PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l j k = 0 := by
+    · have hP0 : PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) l j k = 0 := by
         by_contra hNeInProof
         obtain ⟨hk₁, hk₂⟩ := hok.2.2.2 j k hNeInProof
         by_cases hj : j < r

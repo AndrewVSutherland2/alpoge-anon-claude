@@ -8,7 +8,7 @@ open Matrix Complex PureShimura PureShimura.L Set Filter Topology
 open OptimalSubvarieties (matrixInProof_12)
 variable {n m : ℕ} {D : Datum n} {y y₀ : MatrixMvPolynomialCondition n ℝ} {ξ δ : MatrixMvPolynomialCondition n ℂ}
 
-def SubringPullCondition : Prop := ∀ n (D : Datum n) y₀, SubRelCondition D y₀ → ∃ (O : Set (MatrixMvPolynomialCondition n ℂ)) (Ψ : MatrixMvPolynomialCondition n ℂ → MatrixMvPolynomialCondition n ℂ), Convex ℝ O ∧ 0 ∈ O ∧ Ψ 0 = m₀ D y₀ ∧
+def SubringPullCondition : Prop := ∀ n (D : Datum n) y₀, Pure D y₀ → ∃ (O : Set (MatrixMvPolynomialCondition n ℂ)) (Ψ : MatrixMvPolynomialCondition n ℂ → MatrixMvPolynomialCondition n ℂ), Convex ℝ O ∧ 0 ∈ O ∧ Ψ 0 = m₀ D y₀ ∧
   (∀ ξ ∈ O, ad D.L ℂ (m₀ D y₀) *ᵥ ξ = -ξ ∧ (∀ᶠ ζ in 𝓝 ξ, ad D.L ℂ (m₀ D y₀) *ᵥ ζ = -ζ → ζ ∈ O) ∧ AnalyticAt ℝ Ψ ξ ∧ subringInProof_7 D (m₀ D y₀) ξ (Ψ ξ)) ∧
   Ψ '' O = {μ | ∃ y ∈ affineHeightIdeal D y₀, ∃ v ∈ G D ℝ 1, ∃ s ∈ G D ℂ 2, μ = matrixMvPolynomial_3 D y v s}
 section
@@ -52,7 +52,7 @@ theorem reLmIdentity {L : LieLattice n} (e : ad L ℂ (comapIdentity y) *ᵥ ξ 
 theorem mvPolynomialEqComapIdentity_2 (α : Matrix (Fin m) (Fin n) ℚ) (y : MatrixMvPolynomialCondition n ℝ) : mvPolynomialInProof_5 ℂ α *ᵥ comapIdentity y = comapIdentity (mvPolynomialInProof_5 ℝ α *ᵥ y) := by
   rw [← matrixEqComapIdentity, ← mapMatrixEqMvPolynomial ofRealHom]; rfl
 namespace InrInlCondition_2
-variable {L' : LieLattice m} {α : Matrix (Fin m) (Fin n) ℚ} {β : Matrix (Fin n) (Fin m) ℚ} (A : InrInlCondition_2 D L' α β) (h : SubRelCondition D y₀)
+variable {L' : LieLattice m} {α : Matrix (Fin m) (Fin n) ℚ} {β : Matrix (Fin n) (Fin m) ℚ} (A : InrInlCondition_2 D L' α β) (h : Pure D y₀)
 include A
 theorem polynomialEqMatrix (y : MatrixMvPolynomialCondition n ℝ) : mvPolynomialInProof_5 ℂ α *ᵥ m₀ D y = -I • comapIdentity (mvPolynomialInProof_5 ℝ α *ᵥ y) := by
   rw [m₀, mulVec_sub, mulVec_smul, mulVec_smul, A.subringInProof_25, mvPolynomialEqComapIdentity_2, smul_zero, sub_zero]
@@ -60,11 +60,11 @@ theorem mulEqDiagonal_2 (e : ad D.L ℂ (m₀ D y) *ᵥ ξ = -ξ) : ad L' ℂ (c
   have := congrArg (fun x => I • mvPolynomialInProof_5 ℂ α *ᵥ x) e
   simpa [A.mvPolynomialIdentity_40, A.polynomialEqMatrix, matrixMapSmulEq, matrixMapNegEq, neg_mulVec, smul_mulVec, smul_smul, mulVec_neg, -mulVec_mulVec] using this
 include h
-theorem valueEqZero_873 (d0 : δ ∈ G D ℂ 0) (q : mvPolynomialInProof_5 ℂ α *ᵥ δ = 0) (p : ∀ z ∈ G D ℝ 0, mvPolynomialInProof_5 ℝ α *ᵥ z = 0 → comapIdentity z ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ δ = 0) : δ = 0 :=
+theorem valueEqZero_873 (d0 : δ ∈ G D ℂ 0) (q : mvPolynomialInProof_5 ℂ α *ᵥ δ = 0) (p : ∀ z ∈ G D ℝ 0, mvPolynomialInProof_5 ℝ α *ᵥ z = 0 → comapIdentity z ⬝ᵥ killingMatrix D.L ℂ *ᵥ δ = 0) : δ = 0 :=
   lEqZero fun f => by
     have a : mvPolynomialInProof_5 ℝ α *ᵥ (f ∘ δ) = 0 := by
       rw [← matrixIdentity_441, show matrixInProof_12 (mvPolynomialInProof_5 ℝ α) = mvPolynomialInProof_5 ℂ α from mapMatrixEqMvPolynomial ofRealHom α, q]; exact funext fun _ => f.map_zero
-    have b : ∀ z ∈ G D ℝ 0, mvPolynomialInProof_5 ℝ α *ᵥ z = 0 → z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ (f ∘ δ) = 0 := fun z u v => by
+    have b : ∀ z ∈ G D ℝ 0, mvPolynomialInProof_5 ℝ α *ᵥ z = 0 → z ⬝ᵥ killingMatrix D.L ℝ *ᵥ (f ∘ δ) = 0 := fun z u v => by
       rw [← matrixIdentity_441, ← f.map_zero, ← p z u v, ofRealIdentity_10]
       simp [dotProduct, comapIdentity, matrixInProof_12, ← real_smul]
     exact A.zeroLocusGt h (matrixIdentityMatrixMem f d0) a (b _ finsuppStrictBound A.subringInProof_25) (b _ (matrixIdentityMatrixMem f d0) a)
@@ -73,13 +73,13 @@ theorem powerSeries (hy : y ∈ affineHeightIdeal D y₀) (x0 : ξ ∈ G D ℂ 0
   have a := subMemSubmoduleMem (affineHeightIdeal.appIdentity_4 hy)
   have k := sub_mem a (add_mem (subMemSubmoduleMem h) x0)
   refine sub_eq_zero.1 (A.valueEqZero_873 h (sub_mem (mulVecMulVecMulVecSmulMem a k) k) ?_ fun z z0 z1Impl => ?_)
-  · have := comapIdentityIdentity_16 (D := ⟨m, L', _, A.pts h⟩) (A.pts h) b
+  · have := comapIdentityIdentity_16 (D := ⟨m, L', _, A.mulVec_mem_periodPoints h⟩) (A.mulVec_mem_periodPoints h) b
     rw [← q, (reLmIdentity (A.mulEqDiagonal_2 e)).2, Dt.ofRealIdentity_2] at this
     rw [mulVec_sub, A.mvPolynomialIdentity_40, show mvPolynomialInProof_5 ℂ α *ᵥ (m₀ D y - (m₀ D y₀ + ξ)) = -I • (comapIdentity (mvPolynomialInProof_5 ℝ α *ᵥ y) - (comapIdentity (mvPolynomialInProof_5 ℝ α *ᵥ y₀) + I • mvPolynomialInProof_5 ℂ α *ᵥ ξ)) by
       rw [mulVec_sub, mulVec_add, A.polynomialEqMatrix, A.polynomialEqMatrix, smul_sub, smul_add, smul_smul]; simp, A.polynomialEqMatrix, matrixMapSmulEq, smul_mulVec, mulVec_smul, this,
       smul_smul (-I) I]
     simp
-  · have c : ∀ a ∈ G D ℂ 0, ∀ b, comapIdentity z ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ ad D.L ℂ a *ᵥ b = 0 := fun a u b => by
+  · have c : ∀ a ∈ G D ℂ 0, ∀ b, comapIdentity z ⬝ᵥ killingMatrix D.L ℂ *ᵥ ad D.L ℂ a *ᵥ b = 0 := fun a u b => by
       rw [← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, (A.existsMemPtsSubMembership (mvPolynomialDistBound z0)).1 (by rw [mvPolynomialEqComapIdentity_2, z1Impl, comapIdentityEqZero_3]) a u]; simp
     rw [mulVec_sub, dotProduct_sub, c _ a, show m₀ D y - (m₀ D y₀ + ξ) = -I • comapIdentity (y - y₀) + ad D.L ℂ (m₀ D y₀) *ᵥ ξ by
       rw [e, m₀, m₀, show comapIdentity (y - y₀) = comapIdentity y - comapIdentity y₀ from map_sub (ofRealAmToLinearMap n) _ _]; module, mulVec_add, dotProduct_add, c _ (subMemSubmoduleMem h),
@@ -87,7 +87,7 @@ theorem powerSeries (hy : y ∈ affineHeightIdeal D y₀) (x0 : ξ ∈ G D ℂ 0
     simp
 theorem bijectiveKer : ∃ γ : MatrixMvPolynomialCondition m ℝ →ₗ[ℝ] MatrixMvPolynomialCondition n ℝ, ∀ y ∈ affineHeightIdeal D y₀, y₀ + γ (mvPolynomialInProof_5 ℝ α *ᵥ y - mvPolynomialInProof_5 ℝ α *ᵥ y₀) = y := by
   let S : Submodule ℝ (MatrixMvPolynomialCondition n ℝ) := G D ℝ 0 ⊓
-    { carrier := {d | ∀ z ∈ G D ℝ 0, mvPolynomialInProof_5 ℝ α *ᵥ z = 0 → z ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ d = 0}
+    { carrier := {d | ∀ z ∈ G D ℝ 0, mvPolynomialInProof_5 ℝ α *ᵥ z = 0 → z ⬝ᵥ killingMatrix D.L ℝ *ᵥ d = 0}
       add_mem' := fun a b z u v => by rw [mulVec_add, dotProduct_add, a z u v, b z u v, add_zero]
       zero_mem' := fun _ _ _ => by simp
       smul_mem' := fun _ _ a z u v => by rw [mulVec_smul, dotProduct_smul, a z u v, smul_zero] }
@@ -112,7 +112,7 @@ theorem sMemEval : SubringPullCondition := fun n D y₀ h => by
   obtain ⟨γ, g⟩ := A.bijectiveKer h
   obtain ⟨χ, p⟩ := h.2.2.1
   replace p : addSubmonoidInProof D y₀ χ := fun v q => (p v q).2
-  have P := A.pts h
+  have P := A.mulVec_mem_periodPoints h
   let b : MatrixMvPolynomialCondition n ℂ →ₗ[ℝ] MatrixMvPolynomialCondition m ℝ := reLm.compLeft _ ∘ₗ (mvPolynomialInProof_5 ℂ α).mulVecLin.restrictScalars ℝ
   have b0Impl : ∀ ξ, reLm ∘ (mvPolynomialInProof_5 ℂ α *ᵥ subgroupEquiv_4 D ℂ *ᵥ ξ) = b ξ := fun ξ => by rw [mulVec_mulVec, A.mvPolynomialIdentity_75]; rfl
   have k : ∀ ξ, b ξ ∈ fromBlocksIdentity L' (mvPolynomialInProof_5 ℝ α *ᵥ y₀) → ∃ y ∈ affineHeightIdeal D y₀, mvPolynomialInProof_5 ℝ α *ᵥ y = primrecGtUnpair_2 L' (mvPolynomialInProof_5 ℝ α *ᵥ y₀) (b ξ) := fun ξ q =>

@@ -5,7 +5,7 @@ noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
 open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
-theorem intCard {f : ℝ} (pairIdentity : 0 ≤ f) (h : f ^ 16 = 1 / 2) (q : ℝ) (m : ℕ) (e : q * (16 : ℕ) = m) : f ^ m = mvPolynomialInProof_3 q :=
+theorem intCard {f : ℝ} (pairIdentity : 0 ≤ f) (h : f ^ 16 = 1 / 2) (q : ℝ) (m : ℕ) (e : q * (16 : ℕ) = m) : f ^ m = twoPowNeg q :=
   (pow_left_inj₀ (pow_nonneg pairIdentity m) (mPos_2 q).le (by norm_num : 16 ≠ 0)).1 (by
     rw [mvPolynomialEqPow_2 q 16 m e, ← h, ← pow_mul, ← pow_mul, mul_comm])
 

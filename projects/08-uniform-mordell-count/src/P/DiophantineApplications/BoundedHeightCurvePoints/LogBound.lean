@@ -120,11 +120,11 @@ theorem logBound_394 (x : F) {p : ℕ} (hp : 1 ≤ p)
       (if w ∈ S then log (Ideal.absNorm w.asIdeal) else 0) + 1 / p * g w := by
     intro w hw
     rw [Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hw
-    have hEvalEqZero : 0 ≤ g w := mul_nonneg (le_max_left _ _)
+    have argumentInProof_411 : 0 ≤ g w := mul_nonneg (le_max_left _ _)
       (Real.log_nonneg (by exact_mod_cast (HeightOneSpectrum.one_lt_absNorm w).le))
     by_cases hwS : w ∈ S
     · simp only [hwS, ↓reduceIte]
-      have : 0 ≤ 1 / (p : ℝ) * g w := mul_nonneg (by positivity) hEvalEqZero
+      have : 0 ≤ 1 / (p : ℝ) * g w := mul_nonneg (by positivity) argumentInProof_411
       linarith
     · simp only [hwS, ↓reduceIte, zero_add]
       have hp1 : w.valuation F (p : F) = 1 :=

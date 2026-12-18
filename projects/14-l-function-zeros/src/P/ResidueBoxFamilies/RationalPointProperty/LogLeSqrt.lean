@@ -20,8 +20,8 @@ namespace ArtinLSeries.Base.BaseRpowMulTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.Filter ArtinLSeries.CoefficientNets ArtinLSeries.RampProfiles ArtinLSeries.ProjectiveLineCones
 
 theorem logLeSqrt_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∀ CsImpl : ℕ, ∃ C₀ : ℕ, ∀ C : ℕ, C₀ ≤ C → ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
-    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N],
-    ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R,
+    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ) [NeZero N],
+    ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R,
     ∀ (e q : ℕ) [NeZero q], 3 * sc.n * Real.log sc.Y ≤ e * Real.log 2 →
       e * Real.log 2 ≤ 9 / 20 * sc.T ^ (1 / 1000 : ℝ) → (2 ^ e : ℝ) * 3 ^ m * (m + 1) * sc.T ^ 10 ≤ q →
       Real.log q ≤ sc.T ^ (1 / 1000 : ℝ) / 2 →
@@ -33,7 +33,7 @@ theorem logLeSqrt_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
       CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : matrixInProof_2 κ m => 2 ^ e) v 0 (ShiftedCoefficientFamilies.famZMod (Q := fun _ : matrixInProof_2 κ m => q) 0 fun α => J₀ α.1)))
         (((κ * ⌈(toNNRealInProof_12 h : ℝ) * sc.G ^ 2⌉₊ : ℕ) : ℝ) / (toNNRealInProof_12 h : ℝ)) (ResidueFamilyEstimates.oneInProof sc 5) := by
   refine ⟨0, fun ce _ CsImpl => ⟨0, fun C _ => ⟨3000, fun c hc => ?_⟩⟩⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ hS e q _ he1 he2Impl hq hlq a ha J₀ 𝓔 hsh hN v hvImpl
+  intro B x w sc h η ε Θ m κ kl argumentInProof_413 N R _ hS e q _ he1 he2Impl hq hlq a ha J₀ 𝓔 hsh hN v hvImpl
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith [hS.leTransLe]
   have hT0Impl : (0 : ℝ) < sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hPowBound_3 : Θ ^ (3 : ℕ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
@@ -94,7 +94,7 @@ theorem logLeSqrt_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
     calc 10 * sc.Y ^ sc.n * sc.T = (sc.T * h⁻¹) * (sc.Y ^ sc.n * (10 * h)) := by
           field_simp
       _ ≤ sc.τ * (2 : ℝ) ^ e := mul_le_mul hτ hpowImpl (by positivity) sc.valuePos_2.le
-  have differentiableOnEqExp : ∀ α : matrixInProof_2 κ m, Real.log (((fun _ : matrixInProof_2 κ m => q) α : ℕ) : ℝ) +
+  have argumentInProof_397 : ∀ α : matrixInProof_2 κ m, Real.log (((fun _ : matrixInProof_2 κ m => q) α : ℕ) : ℝ) +
       Real.log (((fun _ : matrixInProof_2 κ m => 2 ^ e) α : ℕ) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
     intro α
     push_cast
@@ -114,7 +114,7 @@ theorem logLeSqrt_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
       linarith
     linarith
   have hE := ShiftedCoefficientFamilies.coeffConditionFam (w := w) (Φ := Fin κ) (r := m) (Q := fun _ => q)
-    (Q' := fun _ => 2 ^ e) hS.subfieldIdentity_2 v hvv 0 (padicIntDistinct v) hρ (g := fun α => a α.1) (fun α => J₀ α.1) hQ' differentiableOnEqExp hnm
+    (Q' := fun _ => 2 ^ e) hS.subfieldIdentity_2 v hvv 0 (padicIntDistinct v) hρ (g := fun α => a α.1) (fun α => J₀ α.1) hQ' argumentInProof_397 hnm
   refine ArtinLSeries.ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4 hE ?_
   have hϖ : (0 : ℝ) < (toNNRealInProof_12 h : ℝ) := by
     simp only [toNNRealInProof_12, Real.coe_toNNReal _ (by positivity : (0 : ℝ) ≤ 2 / 5 * h)]

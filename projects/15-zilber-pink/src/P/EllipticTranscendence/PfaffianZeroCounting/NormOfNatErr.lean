@@ -35,7 +35,7 @@ theorem evalGt_3 (h0 : J0Impl) (a : ℝ) {z : ℂ} (h1 : 12 ≤ z.im) (h2 : |z.r
     have := pow_le_pow_left₀ (norm_nonneg _) pp 2
     rw [← pow_mul] at this
     exact this
-  have subNeZero : E ^ 10 ≤ E ^ 2 * n := by
+  have argumentInProof_440 : E ^ 10 ≤ E ^ 2 * n := by
     have k1Impl := mul_le_mul_of_nonneg_left SubPairwiseCondition (by positivity : (0 : ℝ) ≤ E ^ 6)
     have k2Impl := mul_le_mul_of_nonneg_left nlImpl (by positivity : (0 : ℝ) ≤ E ^ 2)
     have x1 : E ^ 10 = E ^ 6 * E ^ 4 := by ring

@@ -15,9 +15,9 @@ def bound (h s L p : ℝ) (n : ℕ) (R G bs discriminantDeriv : ℝ) : ℝ :=
       2 * (discriminantDeriv ^ (h / G) * Real.exp ((s - h) * L / G)))
 
 theorem expLeBound (F : Flat) {A ι ρ : Type} [Fintype A] [Fintype ι] [Fintype ρ] [DecidableEq ρ]
-    [Nonempty A] [Nonempty ρ] (a : ι → mvPolynomialMatrix A) (v : Matrix ρ ι ℚ) {h s R G p c c' : ℝ} (hh : 0 < h)
-    (hs : h ≤ s) (hR : 0 ≤ R) (ha : ∀ i, (a i).idealMembership ≤ R) (hG : s + Real.pi * R ≤ G) (hp : 0 < p)
-    (hc : c = 0) (hc' : c' = 0) {a' : ι ⊕ ρ → mvPolynomialMatrix A} (ha' : ∀ j, (elimInProof_60 ρ a j).ZXCondition (a' j))
+    [Nonempty A] [Nonempty ρ] (a : ι → PlanarTensorFamily A) (v : Matrix ρ ι ℚ) {h s R G p c c' : ℝ} (hh : 0 < h)
+    (hs : h ≤ s) (hR : 0 ≤ R) (ha : ∀ i, (a i).labelRadius ≤ R) (hG : s + Real.pi * R ≤ G) (hp : 0 < p)
+    (hc : c = 0) (hc' : c' = 0) {a' : ι ⊕ ρ → PlanarTensorFamily A} (ha' : ∀ j, (elimInProof_60 ρ a j).ZXCondition (a' j))
     (hY : (adjoinIdentity h (cardOrderEmbOfFin ρ A c) a' (Matrix.fromCols v 1)).ex F h ≤
       (adjoinIdentity h (cardOrderEmbOfFin ρ A c) a v).ex F h + p)
     (n : ℕ) :
@@ -32,14 +32,14 @@ theorem expLeBound (F : Flat) {A ι ρ : Type} [Fintype A] [Fintype ι] [Fintype
     rw [adjoinIdentityEqExp_2 t a v F rfl ht, le_antisymm (subringInProof_5.recZModLeRflLe F _ h t t hG0Impl)
       (subringInProof_5.recZModLeRflLe F _ t h t hG0Impl)]
     simp only [subringInProof_5.ex]
-    rw [kroneckerMapTraceEnd.powIdentity_34 F ht hG0Impl, Real.mul_rpow (Real.exp_pos _).le (kroneckerMapTraceEnd.valueNonneg_16 _ _ _),
+    rw [WeightedLabelledTensor.powIdentity_34 F ht hG0Impl, Real.mul_rpow (Real.exp_pos _).le (WeightedLabelledTensor.valueNonneg_16 _ _ _),
       ← Real.exp_mul, ← mul_assoc, ← Real.exp_add]
     have : t * Real.log (Fintype.card A) / G + -(t * Real.log (Fintype.card A)) / t * (t / G) = 0 :=
       by field_simp; ring
     rw [this, Real.exp_zero, one_mul]
   have hg : (subringElimBlank a v).ex F h h h ≤ ((subringElimBlank a v).intermediateFieldGt .inl).ex F h h h +
       Real.exp (h * (Real.log p + Real.log (Fintype.card A)) / h) := by
-    have i2Impl := (zXCondition_adjoinIdentity (s := h) (b := cardOrderEmbOfFin ρ A 0) (fun k => mvPolynomialMatrix.ZXCondition.reflImpl _) ha'
+    have i2Impl := (zXCondition_adjoinIdentity (s := h) (b := cardOrderEmbOfFin ρ A 0) (fun k => PlanarTensorFamily.ZXCondition.reflImpl _) ha'
       (Matrix.fromCols v 1)).sumLeCard F hh
     rw [adjoinIdentityEqExp_2 h _ _ F rfl hh, adjoinIdentityEqExp_2 h _ _ F rfl hh] at i2Impl hY
     have e1 : Real.exp (-(h * Real.log (Fintype.card A)) / h) *

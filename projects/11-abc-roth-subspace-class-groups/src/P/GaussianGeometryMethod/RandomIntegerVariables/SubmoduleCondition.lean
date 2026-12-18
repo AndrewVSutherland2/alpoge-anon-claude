@@ -16,7 +16,7 @@ def SubmoduleCondition_65 : Prop := ∀ {σ : Type} [Fintype σ] (Z : σ → sub
   (z : σ → ℝ) (π : ℝ), LocMeasureCondition_4 Z z π → ∀ α, PosCardLeCardVectorData (Z α) (z α) π
 
 def SubmoduleSubgroupEquivCondition_13 : Prop := ∀ {σ : Type} [Fintype σ] (Z : σ → submoduleInProof_63)
-  (z : σ → ℝ) (π : ℝ), LocMeasureCondition_4 Z z π → ∀ g : subgroupEquiv, LocMeasureCondition_4 (submoduleInProof_91 g Z) z π
+  (z : σ → ℝ) (π : ℝ), LocMeasureCondition_4 Z z π → ∀ g : mixedRenamingGroup, LocMeasureCondition_4 (submoduleInProof_91 g Z) z π
 
 def SubmoduleLocCondition_9 : Prop := ∀ {σ : Type} [Fintype σ] (Z Z' : σ → submoduleInProof_63)
   (z : σ → ℝ) (π π' : ℝ), LocMeasureCondition_4 Z z π → (∀ α, Loc (Z' α)) → ExplicitBoundsCondition Z Z' π' →
@@ -39,10 +39,10 @@ def NeZeroSubmoduleCondition_2 : Prop := ∀ {σ : Type} [Fintype σ] [Decidable
   (Z : σ → submoduleInProof_63) (E : σ → MixedSampleSpace → ZMod q) (p p' : ℝ), ZModCondition_2 q Z E p → p ≤ p' → ZModCondition_2 q Z E p'
 
 def SubmoduleSubgroupEquivCondition_14 : Prop := ∀ {σ : Type} [Fintype σ] (Z Z' : σ → submoduleInProof_63) (π : ℝ)
-  (g : subgroupEquiv), (∀ α, Loc (Z α)) → (∀ α, Loc (Z' α)) → ExplicitBoundsCondition Z Z' π →
+  (g : mixedRenamingGroup), (∀ α, Loc (Z α)) → (∀ α, Loc (Z' α)) → ExplicitBoundsCondition Z Z' π →
   ExplicitBoundsCondition (submoduleInProof_91 g Z) (submoduleInProof_91 g Z') π
 
-def SubgroupEquivSubmoduleCondition_3 : Prop := ∀ {σ : Type} (g g' : subgroupEquiv) (Z : σ → submoduleInProof_63),
+def SubgroupEquivSubmoduleCondition_3 : Prop := ∀ {σ : Type} (g g' : mixedRenamingGroup) (Z : σ → submoduleInProof_63),
   submoduleInProof_91 (g * g') Z = submoduleInProof_91 g (submoduleInProof_91 g' Z)
 
 def SubmoduleCondition_74 : Prop := ∀ {σ : Type} [Fintype σ] (Z : σ → submoduleInProof_63) (z : σ → ℝ)
@@ -53,7 +53,7 @@ private theorem instIsProbabilityMeasureInProof {σ : Type} [Finite σ] {Z : σ 
   have := Fintype.ofFinite σ
   (Measure.isProbabilityMeasure_map_iff (measurableGt_2 l).aemeasurable).2 inferInstance
 
-private def submoduleInProof_313 (g : subgroupEquiv) : MixedSampleSpace ≃ᵐ MixedSampleSpace where
+private def submoduleInProof_313 (g : mixedRenamingGroup) : MixedSampleSpace ≃ᵐ MixedSampleSpace where
   toEquiv := g.1.symm
   measurable_toFun := measurableSubmodule g⁻¹
   measurable_invFun := measurableSubmodule g
@@ -94,7 +94,7 @@ theorem measureRealBound : SubmoduleLocCondition_9 := by
   refine ⟨l', ?_⟩
   have := instIsProbabilityMeasureInProof h.1
   have := instIsProbabilityMeasureInProof l'
-  have h1 : fderivEqAdd (measureInProof_12 Z') (measureInProof_12 Z) ≤ π' := by
+  have h1 : tvDist (measureInProof_12 Z') (measureInProof_12 Z) ≤ π' := by
     refine (realBound_3 (ResidueGeometry.Loc.pi l') (ResidueGeometry.Loc.pi h.1)).trans (le_trans ?_ hoff)
     refine measureReal_mono fun ω hω => ?_
     by_contra hc

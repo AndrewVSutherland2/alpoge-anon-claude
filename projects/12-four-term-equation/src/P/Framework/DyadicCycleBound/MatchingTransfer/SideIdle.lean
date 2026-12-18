@@ -52,7 +52,7 @@ section
 variable {Λ : Type} {sd : Λ → Bool} {vr : J × Bool → Bool × L → Λ} {α : J × submoduleInProof_25 (Bool ⊕ R) → F} {r : J × Bool}
 
 lemma cutOutInWeightGtSubmodule_2 (C : submoduleMatrix_23 π) {t : Bool} (h0 : ∀ q, sd (vr r q) = t) (h1 : ∀ q, sd (vr (C.fderivIdentityInl r) q) = t) :
-    SplitRankLe sd 0 fun z => C.submoduleInProof_367 A α (fun p q => z (vr p q)) r := by
+    SplitRankLeTwoPow sd 0 fun z => C.submoduleInProof_367 A α (fun p q => z (vr p q)) r := by
   refine .detLog t fun z z' e => ?_
   have : ∀ b q, z (vr (cond b (C.fderivIdentityInl r) r) q) = z' (vr (cond b (C.fderivIdentityInl r) r) q) := by
     rintro (_ | _) q; exacts [e _ (h0 q), e _ (h1 q)]
@@ -60,18 +60,18 @@ lemma cutOutInWeightGtSubmodule_2 (C : submoduleMatrix_23 π) {t : Bool} (h0 : �
 
 lemma cutOutInWeightGtSubmodule_6 (hValuePos_30 : 0 ≤ γ) (C : submoduleMatrix_23 π) (n : C.fderivIdentityInl r = r)
     (h0 : ∀ q, sd (vr r q) = (decide (c r.1 none = 1) && q.1)) :
-    SplitRankLe sd (dimInProof c (card L) w γ α r) fun z => C.submoduleInProof_367 A α (fun p q => z (vr p q)) r := by
+    SplitRankLeTwoPow sd (dimInProof c (card L) w γ α r) fun z => C.submoduleInProof_367 A α (fun p q => z (vr p q)) r := by
   have n' := (C.iffExtIffConjIdentity r).1 n
   by_cases t : ∀ o, 0 = α (r.1, .inr (r.2, o))
   swap
-  · exact SplitRankLe.aevalIff.congr fun z => by simp [submoduleMatrix_23.submoduleInProof_367, submoduleMatrix_23.matrixInProof_19, n', t]
-  refine ((SplitRankLe.inlMemInr fun i => SplitRankLe.cutOutInWeightGt (vr r (false, i)) (vr r (true, i))).mono ?_).congr fun z => ?_
+  · exact SplitRankLeTwoPow.aevalIff.congr fun z => by simp [submoduleMatrix_23.submoduleInProof_367, submoduleMatrix_23.matrixInProof_19, n', t]
+  refine ((SplitRankLeTwoPow.inlMemInr fun i => SplitRankLeTwoPow.cutOutInWeightGt (vr r (false, i)) (vr r (true, i))).mono ?_).congr fun z => ?_
   · by_cases u : c r.1 none = 1 <;> simp [dimInProof, h0, ← t, wt, u]
   · simp [submoduleMatrix_23.submoduleInProof_367, submoduleMatrix_23.matrixInProof_19, submoduleMatrix_23.mvPolynomialEqAeval, n, n', ← t, submoduleEqMul, prodIdentity]
 
 lemma cutOutInWeightGtSubmodule_3 (h : SubmoduleMaskElimMaskData D i p γ A) (hc : NameSpanChartKindData c π) (C : submoduleMatrix_23 π) (n : C.fderivIdentityInl r ≠ r)
     (h0 : ∀ b q, sd (vr (cond b (C.fderivIdentityInl r) r) q) = q.1) :
-    SplitRankLe sd (dimInProof c (card L) w γ α r + dimInProof c (card L) w γ α (C.fderivIdentityInl r))
+    SplitRankLeTwoPow sd (dimInProof c (card L) w γ α r + dimInProof c (card L) w γ α (C.fderivIdentityInl r))
       fun z => C.submoduleInProof_367 A α (fun p q => z (vr p q)) r := by
   have n0 : C.σ r.2 r.1 ≠ r.1 := mt (C.iffExtIffConjIdentity r).2 n
   have n1 : C.σ (C.fderivIdentityInl r).2 (C.fderivIdentityInl r).1 ≠ (C.fderivIdentityInl r).1 := mt (C.iffExtIffConjIdentity _).2 (by rw [C.pIdentity_14]; exact n.symm)
@@ -79,7 +79,7 @@ lemma cutOutInWeightGtSubmodule_3 (h : SubmoduleMaskElimMaskData D i p γ A) (hc
   by_cases t : (∀ o : Option _, α (r.1, .inr (r.2, o)) = o.elim 1 a) ∧
     ∀ o : Option _, α ((C.fderivIdentityInl r).1, .inr ((C.fderivIdentityInl r).2, o)) = o.elim 1 a
   swap
-  · refine SplitRankLe.aevalIff.congr fun z => sum_eq_zero fun μ _ => mul_eq_zero_of_left (by_contra fun e => t ?_) _
+  · refine SplitRankLeTwoPow.aevalIff.congr fun z => sum_eq_zero fun μ _ => mul_eq_zero_of_left (by_contra fun e => t ?_) _
     rw [if_neg n, mulIdentity_11] at e
     obtain ⟨a0, a1⟩ := prodIdentityIndep e
     simp only [submoduleMatrix_23.matrixInProof_19, oneIdentity_2 n0, oneIdentity_2 n1, one_mul] at a0 a1
@@ -101,7 +101,7 @@ end
 
 lemma cutOutInWeightGtInlCondition (hk : card J ≤ 2 ^ k) (hValuePos_30 : 0 ≤ γ) (h : SubmoduleMaskElimMaskData D i p γ A) (hc : NameSpanChartKindData c π) (C : submoduleMatrix_23 π)
     (α : J × submoduleInProof_25 (Bool ⊕ R) → F) (s : Bool) :
-    SplitRankLe (fun q : J × Bool × L => decide (c q.1 none = 1) && q.2.1) (∑ j, dimInProof c (card L) w γ α (j, s))
+    SplitRankLeTwoPow (fun q : J × Bool × L => decide (c q.1 none = 1) && q.2.1) (∑ j, dimInProof c (card L) w γ α (j, s))
       fun x => ∑ v, ∏ r : C.InlCondition, C.submoduleInProof_367 A α (matrixInProof_73 x v) r := by
   let sd := Sum.elim (fun q : J × Bool × L => decide (c q.1 none = 1) && q.2.1)
     fun q : J × L => decide (c q.1 none = 1) && !s
@@ -110,7 +110,7 @@ lemma cutOutInWeightGtInlCondition (hk : card J ≤ 2 ^ k) (hValuePos_30 : 0 ≤
   let cs := fun p : J × Bool => if p.2 = s then dimInProof c (card L) w γ α p else 0
   have side : ∀ p q, sd (vr p q) = (decide (c p.1 none = 1) && if p.2 = s then q.1 else p.2) := by
     rintro ⟨j, _ | _⟩ ⟨_ | _, i⟩ <;> cases s <;> simp [sd, vr]
-  have powNeZero : ∀ r : C.InlCondition, SplitRankLe sd (cs r + if C.fderivIdentityInl r = r then 0 else cs (C.fderivIdentityInl r))
+  have powNeZero : ∀ r : C.InlCondition, SplitRankLeTwoPow sd (cs r + if C.fderivIdentityInl r = r then 0 else cs (C.fderivIdentityInl r))
       fun z => C.submoduleInProof_367 A α (fun p q => z (vr p q)) r := fun ⟨r, _⟩ => by
     have prodEqMul : (C.fderivIdentityInl r).2 = r.2 := rfl
     by_cases e : r.2 = s <;> by_cases n : C.fderivIdentityInl r = r <;> simp only [cs, prodEqMul, e, n, ite_true, ite_false, add_zero]
@@ -122,7 +122,7 @@ lemma cutOutInWeightGtInlCondition (hk : card J ≤ 2 ^ k) (hValuePos_30 : 0 ≤
       have u1 := condEqOne hc C n true
       simp only [Bool.cond_true, Bool.cond_false] at u0 u1
       exact cutOutInWeightGtSubmodule_2 C (t := r.2) (fun q => by simp [side, e, u0]) fun q => by simp [side, e, u1, prodEqMul]
-  refine ((SplitRankLe.mprInProof _ (SplitRankLe.inlMemInr powNeZero)).mono (le_of_eq ?_)).congr fun x => ?_
+  refine ((SplitRankLeTwoPow.mprInProof _ (SplitRankLeTwoPow.inlMemInr powNeZero)).mono (le_of_eq ?_)).congr fun x => ?_
   · have : ∑ p, cs p = ∑ j, dimInProof c (card L) w γ α (j, s) := by simp [cs, Fintype.sum_prod_type]
     rw [← this, sum_pair C.conjIdentity cs]
     exact sum_congr (by ext; simp) fun _ _ => by congr
@@ -131,14 +131,14 @@ lemma cutOutInWeightGtInlCondition (hk : card J ≤ 2 ^ k) (hValuePos_30 : 0 ≤
 
 theorem cutOutInWeightGtInl (hk : card J ≤ 2 ^ k) (hValuePos_30 : 0 ≤ γ) (h : SubmoduleMaskElimMaskData D i p γ A) (hc : NameSpanChartKindData c π)
     (α : J × submoduleInProof_25 (Bool ⊕ R) → F) :
-    SplitRankLe (fun q : J × Bool × L => decide (c q.1 none = 1) && q.2.1)
+    SplitRankLeTwoPow (fun q : J × Bool × L => decide (c q.1 none = 1) && q.2.1)
       (wt (c · none) * (card L + 3 * w) - wt α * w / 4 +
         γ * wt fun r : J × Bool × Bool => α (r.1, .inr (r.2.1, some (.inl r.2.2))))
       fun x => ∑ y, adjoinEqTop (∀ j, y (j, .inl (.inl true)) = α j) * (inlGt e₁ e₂ e₃ A c x y * PrImpl y) := by
   obtain ⟨C⟩ := submoduleMatrix_67 π
   by_cases q : ∀ j b, c j none = α (j, .inl b)
   swap
-  · exact SplitRankLe.aevalIff.congr fun x => by rw [inlIdentity_59 e₁ e₂ e₃ hk h.mask hc C, valueEqZero_9 q, zero_mul]
+  · exact SplitRankLeTwoPow.aevalIff.congr fun x => by rw [inlIdentity_59 e₁ e₂ e₃ hk h.mask hc C, valueEqZero_9 q, zero_mul]
   have total : ∑ j, dimInProof c (card L) w γ α (j, false) + ∑ j, dimInProof c (card L) w γ α (j, true) =
       2 * (wt (c · none) * (card L + 3 * w) - wt α * w / 4) +
         γ * wt fun r : J × Bool × Bool => α (r.1, .inr (r.2.1, some (.inl r.2.2))) := by

@@ -5,17 +5,17 @@ noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
 open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
-theorem matrixLow : ForAllDataInProof fun K _ _ _ _ D a la => IntermediateFieldValMaskMaskData D a la → PrimeAlgebraicNumbersPadicAlgClMul D a la → CondSuccCondition K a (mvPolynomialInProof_3 (1 / 2)) →
-    CondSuccCondition K a (mvPolynomialInProof_3 (7 / 4)) := by
+theorem matrixLow : ForAllDataInProof fun K _ _ _ _ D a la => IntermediateFieldValMaskMaskData D a la → PrimeAlgebraicNumbersPadicAlgClMul D a la → CondSuccCondition K a (twoPowNeg (1 / 2)) →
+    CondSuccCondition K a (twoPowNeg (7 / 4)) := by
   rintro K F _ _ _ _ _ _ D a la h2 hR ⟨⟨v, v1, v2, v3⟩, ⟨s, hs⟩, ⟨k, k', hβ⟩, j, hj⟩ ⟨⟨k₁, x₁, q1Impl, q2Impl, q3Impl⟩, k₂, x₂, q4Impl, q5, q6⟩
   haveI := hR.comapIdentity_2
   obtain ⟨C, hx, hz, hp, -⟩ := hR.basicInProof h2
   have mvPolynomialInProof_10 := C.mvPolynomialInProof_10
   have existsIsUnitFactorial := C.existsIsUnitFactorial
   obtain ⟨R₀, -⟩ := C.red [] trivial
-  have le : ∀ {g : F} {q : ℝ}, Le K (a 1) g (mvPolynomialInProof_3 q) → isUnitIffEval K (a 1) g ≤ mvPolynomialInProof_3 q := fun h =>
+  have le : ∀ {g : F} {q : ℝ}, Le K (a 1) g (twoPowNeg q) → isUnitIffEval K (a 1) g ≤ twoPowNeg q := fun h =>
     (h.maxBound_2 h2).trans (max_le le_rfl (mPos_2 _).le)
-  have l1 : ∀ q : ℝ, 0 ≤ q → mvPolynomialInProof_3 q ≤ 1 := fun q h => Real.rpow_le_one_of_one_le_of_nonpos one_le_two (neg_nonpos.2 h)
+  have l1 : ∀ q : ℝ, 0 ≤ q → twoPowNeg q ≤ 1 := fun q h => Real.rpow_le_one_of_one_le_of_nonpos one_le_two (neg_nonpos.2 h)
   have lift : ∀ c : K, ‖c‖ ≤ 1 → ∃ g : subringInProof_32 K (a 1), addSubgroupLam g ∧ (g : F) = algebraMap K F c ∧ subringNorm g = ‖c‖ :=
     fun c h => ⟨toSubringInProof c h, toSubringInProof_4 _ _, rfl, nonnegativeEqNorm _ _⟩
   have two : ((2 : subringInProof_32 K (a 1)) : F) = 2 := map_ofNat (subringInProof_32 K (a 1)).subtype 2
@@ -39,7 +39,7 @@ theorem matrixLow : ForAllDataInProof fun K _ _ _ _ D a la => IntermediateFieldV
   obtain ⟨al, halImpl⟩ : ∃ al, al = ω ^ 4 := ⟨_, rfl⟩
   have caImpl : addSubgroupLam al := halImpl ▸ finiteIndexInProof_32.pow 4
   have a4Impl : al ^ 4 = 2 := by rw [halImpl, ← hω]; ring
-  have hMvPolynomialEqNonnegative : ∀ (q : ℝ) (m : ℕ), q * (16 : ℕ) = (4 * m : ℕ) → mvPolynomialInProof_3 q = subringNorm (al ^ m) := fun q m e => by
+  have hMvPolynomialEqNonnegative : ∀ (q : ℝ) (m : ℕ), q * (16 : ℕ) = (4 * m : ℕ) → twoPowNeg q = subringNorm (al ^ m) := fun q m e => by
     rw [halImpl, ← pow_mul, primrecSuccNonneg_2, intCard (isOfFinOrderLeSpan _) f1 q _ e]
   have a0 : al ≠ 0 := by rintro rfl; exact C.valueNeZero_38 (by simpa using a4Impl.symm)
   have aevalMemSubmodule : ∀ (R : KillingFormToSubmoduleCondition K (a 1)) w, R.ρ w al = 0 := fun R w => pow_eq_zero_iff four_ne_zero |>.1 (by
@@ -54,15 +54,15 @@ theorem matrixLow : ForAllDataInProof fun K _ _ _ _ D a la => IntermediateFieldV
   obtain ⟨μ, twoInProof, specOfHom, hZDistinct_2, modelInProof_4⟩ := rtImpl v 8 (by norm_num) v1
   replace modelInProof_4 := nonnegativeIdentity_2 modelInProof_4
   have hμ : subringNorm μ < 1 := lt_of_pow_lt_pow_left₀ 8 zero_le_one (by rw [← primrecSuccNonneg_2, modelInProof_4, C.n2Impl]; norm_num)
-  have valueNeZero_2 : μ ≠ 0 := by rintro rfl; exact (nonnegativePos C.valueNeZero_38).ne (by simpa [evalEqZero_25] using modelInProof_4)
+  have argumentInProof_443 : μ ≠ 0 := by rintro rfl; exact (nonnegativePos C.valueNeZero_38).ne (by simpa [evalEqZero_25] using modelInProof_4)
   rw [← hZDistinct_2, ← specOfHom, siImpl, ← hz] at v2
   rw [← hZDistinct_2, ← specOfHom, indepConditionFlow, ← hx] at v3
-  replace v2 : subringNorm (C.z - 1 - μ * (1 + sumIffAeval K (a 1))) < subringNorm μ := v2.isUnitIffEval h2 (nonnegativePos valueNeZero_2)
-  replace v3 : subringNorm (C.x - sumIffAeval K (a 1) - μ * (1 + sumIffAeval K (a 1))) < subringNorm μ := v3.isUnitIffEval h2 (nonnegativePos valueNeZero_2)
+  replace v2 : subringNorm (C.z - 1 - μ * (1 + sumIffAeval K (a 1))) < subringNorm μ := v2.isUnitIffEval h2 (nonnegativePos argumentInProof_443)
+  replace v3 : subringNorm (C.x - sumIffAeval K (a 1) - μ * (1 + sumIffAeval K (a 1))) < subringNorm μ := v3.isUnitIffEval h2 (nonnegativePos argumentInProof_443)
   have m1 : subringNorm (C.z - 1) ≤ subringNorm μ := (congrArg subringNorm (by ring)).trans_le (addGt_3 v2.le (nonnegativeBound μ (1 + sumIffAeval K (a 1))))
   have prodEqMul : subringNorm (C.x - sumIffAeval K (a 1)) ≤ subringNorm μ := (congrArg subringNorm (by ring)).trans_le (addGt_3 v3.le (nonnegativeBound μ (1 + sumIffAeval K (a 1))))
   have maxLeMaxRightMap : subringNorm (2 : subringInProof_32 K (a 1)) < subringNorm (μ ^ 4) := modelInProof_4.symm.trans_lt ((congrArg subringNorm (by ring)).trans_lt
-    ((twoInProof.pow 4).valuationStrictBound_2 (pow_ne_zero 4 valueNeZero_2) ((nonnegativeBound μ (μ ^ 3)).trans_lt hμ)))
+    ((twoInProof.pow 4).valuationStrictBound_2 (pow_ne_zero 4 argumentInProof_443) ((nonnegativeBound μ (μ ^ 3)).trans_lt hμ)))
   obtain ⟨φ, b, δ, N⟩ := C.dNotMemAdjoin twoInProof maxLeMaxRightMap.le m1 prodEqMul
   have hφ : subringNorm (φ ^ 4) < 1 := (nonnegativeEqDet (g := 1) (by
     rw [one_pow, nonnegativeEqOne, ← pow_mul]; exact (twoInProof.pow 4).nonnegativeLtOne ((congrArg subringNorm N.two.symm).trans_lt maxLeMaxRightMap))).trans_eq nonnegativeEqOne
@@ -142,11 +142,11 @@ theorem matrixLow : ForAllDataInProof fun K _ _ _ _ D a la => IntermediateFieldV
       refine C.subInProof L μ π _ (j₀ * y₀ - sumIffAeval K (a 1) * C.p) (j₀ * y₁ + C.p) hL twoInProof_3 maxLeMaxRightMap.le m1 prodEqMul
         (((addSubgroupLam.contDiffAtEqFderiv_2 2).valuationStrictBound_2 C.valueNeZero_38 ((congrArg subringNorm (pow_two μ)).trans_lt ((nonnegativeBound _ _).trans_lt hμ))).trans_le hπ)
         (by gg) (by gg) (((congrArg subringNorm (by rw [e]; ring)).trans_le (N.nonnegativeLeMax j₀)).trans_lt
-        ((max_lt (((twoInProof.pow 8).valuationStrictBound_2 (pow_ne_zero 8 valueNeZero_2) hφ).trans_eq modelInProof_4) hj).trans_le hπ)),
+        ((max_lt (((twoInProof.pow 8).valuationStrictBound_2 (pow_ne_zero 8 argumentInProof_443) hφ).trans_eq modelInProof_4) hj).trans_le hπ)),
     ⟨⟨s, (pow_le_one_iff_of_nonneg (valueNonneg_64 _) two_ne_zero).1 (by rw [← powIdentity_100]; simpa using ad h7.le oneBound_82)⟩, h7⟩,
     oneMemPow, powBoundInProof⟩
   have fin : ∀ {k p x y z r : subringInProof_32 K (a 1)}, addSubgroupLam k → addSubgroupLam p → (∀ w, R₀.ρ w k = 1) → (∀ w, R₀.ρ w p = 1) →
-      x ^ 2 + k * y ^ 2 - al * p * z = al ^ 2 * r → subringNorm r ≤ subringNorm (al ^ 5) → arithmeticAbelianHeights_3 K (a 1) (x : F) y z (mvPolynomialInProof_3 (7 / 4)) := by
+      x ^ 2 + k * y ^ 2 - al * p * z = al ^ 2 * r → subringNorm r ≤ subringNorm (al ^ 5) → IsApproximateQuadraticRelation K (a 1) (x : F) y z (twoPowNeg (7 / 4)) := by
     rintro k p x y z r ⟨k₀, algebraMapIdentity_6⟩ cp b1Impl b2Impl e b3Impl
     obtain ⟨c, polynomialEqMvPolynomial⟩ := caImpl.mul cp
     refine ⟨k₀, c, ?_, ?_, sqrtBoundLeRfl ?_⟩

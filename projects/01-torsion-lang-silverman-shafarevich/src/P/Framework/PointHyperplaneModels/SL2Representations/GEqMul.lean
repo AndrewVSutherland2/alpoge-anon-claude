@@ -23,16 +23,16 @@ theorem wronskianLeMul {f g : k[X]} (hW : wronskian f g ≠ 0) :
   by_cases hfg : f.natDegree = g.natDegree
   swap
   · omega
-  have rEqZero : f ≠ 0 := fun e => hW (by simp [e])
+  have argumentInProof_438 : f ≠ 0 := fun e => hW (by simp [e])
   have hg0 : g ≠ 0 := fun e => hW (by simp [e])
-  have hl : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 rEqZero
+  have hl : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.2 argumentInProof_438
   set c := g.leadingCoeff / f.leadingCoeff with hc
   have hc0 : c ≠ 0 := div_ne_zero (leadingCoeff_ne_zero.2 hg0) hl
   rw [← wronskianIdentity f g c] at hW ⊢
   have hNeInProof : g - C c * f ≠ 0 := fun e => hW (by simp [e])
   have hdegImpl : (g - C c * f).degree < g.degree := by
     refine degree_sub_lt_left ?_ hg0 ?_
-    · rw [degree_C_mul hc0, degree_eq_natDegree rEqZero, degree_eq_natDegree hg0, hfg]
+    · rw [degree_C_mul hc0, degree_eq_natDegree argumentInProof_438, degree_eq_natDegree hg0, hfg]
     · rw [leadingCoeff_mul, leadingCoeff_C, hc, div_mul_cancel₀ _ hl]
   have h₁ := natDegree_lt_natDegree hNeInProof hdegImpl
   have h₂ := natDegree_wronskian_lt_add hW

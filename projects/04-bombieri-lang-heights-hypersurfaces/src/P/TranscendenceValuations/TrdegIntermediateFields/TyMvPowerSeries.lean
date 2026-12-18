@@ -115,13 +115,13 @@ theorem uniformBounds_81 : UniformBounds.BoxExistenceOfTaylorSteps := by
       exact nsmul_le_nsmul_right hMap_291 i⟩
   have a0 : 0 < a := Nat.pos_of_mul_pos_left ((Nat.mul_pos (Nat.mul_pos b0Impl i0) j0Impl).trans_le ha)
   obtain ⟨F, hLamEqLamSubmodule, equivFinInProof, hF⟩ := completionIdentity k K aMemIntermediateField _ t D τ _ ty (fVImpl.pow j) a a0 hs
-  have submoduleZMod_2 : IntermediateFieldCharZeroCondition k F := fg_top_iff.2 (essFiniteType_iff.2 (GT.PolynomialAevalOfTranscendentalTheory.essFiniteTypeIffIntermediateField le_top f))
-  obtain ⟨q, t', ht', e'⟩ := isTranscendenceBasisEqQ submoduleZMod_2
+  have argumentInProof_439 : IntermediateFieldCharZeroCondition k F := fg_top_iff.2 (essFiniteType_iff.2 (GT.PolynomialAevalOfTranscendentalTheory.essFiniteTypeIffIntermediateField le_top f))
+  obtain ⟨q, t', ht', e'⟩ := isTranscendenceBasisEqQ argumentInProof_439
   obtain ⟨q, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (n := q) (by
     rintro rfl
     exact hLamEqLamSubmodule (bot_unique fun x m => aMemIntermediateField x ((ht'.isEmpty_iff_isAlgebraic.1 inferInstance).isAlgebraic (⟨x, m⟩ : F)).algebraMap))
-  obtain ⟨D', hD', -⟩ := (vEqZero k F submoduleZMod_2 _ t' ht').1
-  obtain ⟨τ', ty'⟩ := (aevalIdentity_6.1 k F submoduleZMod_2 _ t' D' hD').1
+  obtain ⟨D', hD', -⟩ := (vEqZero k F argumentInProof_439 _ t' ht').1
+  obtain ⟨τ', ty'⟩ := (aevalIdentity_6.1 k F argumentInProof_439 _ t' D' hD').1
   have ad : Algebra.trdeg k F + Algebra.trdeg F K ≤ n₀ := ((trdeg_add_eq k F).trans aevalLeMul).le.trans (Nat.cast_le.2 hn)
   obtain ⟨j', p', N, powBoundCastInjective, l⟩ := low ptsLeDetIdentity argumentInProof_164 isAlgebraicIff_2 cn f aMemIntermediateField ty' hn (Nat.cast_le.1 (e'.ge.trans (le_self_add.trans ad))) (le_add_self.trans ad) (fVImpl.pow j) (pow_ne_zero j nV)
     (existsEqAddOneOfNeZeroNe_2 nV (existsMemNeZeroOfNeBotTopUnique instIsUltrametricDistMatrix gBImpl) j0Impl) a0 (hF _ t' D' τ' ty').1 ((hF _ t' D' τ' ty').2 _ cp)

@@ -117,13 +117,13 @@ theorem lmulCharpolyPowerSeries : ArithmeticRelativeFormCondition_4 := by
     have hmem : s ∈ rangeCoeffSymbols (φ ∘ γ) := List.mem_append_left _ hs
     rw [extInProof_4.1 _ _ φ d γ] at hmem
     obtain ⟨f, hf, rfl⟩ := List.mem_map.1 hmem
-    have rEqZero : PowerSeries.coeff 0 f = 0 := by
+    have argumentInProof_438 : PowerSeries.coeff 0 f = 0 := by
       apply (algebraMap k L).injective
       simpa [φ] using h0
-    rw [subgroupSubgroupEquiv_5.2 f hf rEqZero, map_zero]
-  obtain ⟨a, hPolynomialEqZero_2, -, hValuationIff⟩ := hRootInProof_3 L d G (monicEqD _).1 (monicEqD _).2 hsym
+    rw [subgroupSubgroupEquiv_5.2 f hf argumentInProof_438, map_zero]
+  obtain ⟨a, argumentInProof_417, -, hValuationIff⟩ := hRootInProof_3 L d G (monicEqD _).1 (monicEqD _).2 hsym
   have hconst : ∏ j, (X - C (PowerSeries.coeff 0 (a j))) = ∏ i, (X - C (σ i x₀)) := by
-    have h := congrArg (Polynomial.map (PowerSeries.constantCoeff (R := L))) hPolynomialEqZero_2
+    have h := congrArg (Polynomial.map (PowerSeries.constantCoeff (R := L))) argumentInProof_417
     have h1 : ∀ l, PowerSeries.constantCoeff (PowerSeries.map (algebraMap k L) (γ l)) =
         algebraMap k L (t l) :=
       fun l => by rw [← (subgroupSubgroupEquiv_5.1 l).1, ← PowerSeries.coeff_zero_eq_constantCoeff_apply,
@@ -137,7 +137,7 @@ theorem lmulCharpolyPowerSeries : ArithmeticRelativeFormCondition_4 := by
     rw [← rootsEqMultiset, hconst, rootsEqMultiset]
   obtain ⟨e, he⟩ := existsCardCardSubtype _ _ hroots.symm
   refine ⟨fun i => a (e i), ?_, fun i => ⟨he i, ?_⟩⟩
-  · rw [hPolynomialEqZero_2]
+  · rw [argumentInProof_417]
     exact (Equiv.prod_comp e fun j => X - C (a j)).symm
   set y := σ i x₀ with hy
   set m := rootMultiplicity x₀ ((arithmeticOne_3 t).map (algebraMap k F)) with hm
@@ -150,7 +150,7 @@ theorem lmulCharpolyPowerSeries : ArithmeticRelativeFormCondition_4 := by
     rw [hLogLeL]
     exact Multiset.one_le_count_iff_mem.2 (Multiset.mem_map_of_mem _ (Finset.mem_univ i))
   have hdvd : (X - C (a (e i))) ^ m ∣ G := by
-    rw [hPolynomialEqZero_2, ← Finset.prod_filter_mul_prod_filter_not Finset.univ
+    rw [argumentInProof_417, ← Finset.prod_filter_mul_prod_filter_not Finset.univ
       (fun j => PowerSeries.coeff 0 (a j) = y)]
     refine Dvd.dvd.mul_right (dvd_of_eq ?_) _
     have h : ∀ j ∈ Finset.univ.filter (fun j => PowerSeries.coeff 0 (a j) = y),
@@ -344,7 +344,7 @@ theorem normLeEval (hS : MvPolynomialFactorialCondition) (hA : NumberFieldCharZe
     (lmulCharpoly_4 : PowerSeriesCoeffCondition (lmulCharpoly k d x₀) u γ)
     {L : Type} [Field L] [CharZero L] [IsAlgClosed L] (ι : F →+* L) (w' : AbsoluteValue L ℝ)
     (fIdentity : ∀ z, w' (ι z) = w z) (hna : IsNonarchimedean w' ∨ ∀ n : ℕ, w (n : F) = n)
-    (differentiableOnEqExp : ∀ f ∈ rangeCoeffSymbols (MvPolynomial.X : Fin d → MvPolynomial (Fin d) ℚ),
+    (argumentInProof_397 : ∀ f ∈ rangeCoeffSymbols (MvPolynomial.X : Fin d → MvPolynomial (Fin d) ℚ),
       w (algebraMap k F (valuationIdentity_9 (lmulCharpoly k d x₀) u f)) ≤ 1) :
     w (valuationIdentity_5 x₀ u) ≤ (4 * d * 4 ^ d * max 1 (w (d.factorial : F))⁻¹) ^ d * min (w x₀) (w (1 - x₀)) ∧
     ∀ q : ℕ, q.Prime → d < q → w q < 1 → w (valuationIdentity_5 x₀ u) ≤ min (w x₀) (w (1 - x₀)) ∧
@@ -367,7 +367,7 @@ theorem normLeEval (hS : MvPolynomialFactorialCondition) (hA : NumberFieldCharZe
       (PowerSeries.coeff 0 s = 0 → s = 0) ∧ w' (powerSeriesCoeff s) ≤ 1 := by
     intro s hs
     obtain ⟨f, hf, h0, -, hj⟩ := sEqPowerSeries hS lmulCharpoly_4 hs
-    exact ⟨h0, by rw [hj, hk]; exact differentiableOnEqExp f hf⟩
+    exact ⟨h0, by rw [hj, hk]; exact argumentInProof_397 f hf⟩
   obtain ⟨hm₁, hn₁, he₁⟩ := monicEqEval η
   obtain ⟨hm₂, hn₂, he₂⟩ := monicEqEval fun i => 1 - η i
   rw [← hη] at hm₁ hn₁ he₁
@@ -440,10 +440,10 @@ theorem normLeEval (hS : MvPolynomialFactorialCondition) (hA : NumberFieldCharZe
 end ArithmeticRelativeFormCondition_10
 
 theorem fIdentityArithmetic : ArithmeticRelativeFormCondition_10 := by
-  intro hS hA hR hT hC k F _ _ _ _ _ w d x₀ u γ hd hx0 hx1 lmulCharpoly_4 hw 𝒮 differentiableOnEqExp
+  intro hS hA hR hT hC k F _ _ _ _ _ w d x₀ u γ hd hx0 hx1 lmulCharpoly_4 hw 𝒮 argumentInProof_397
   obtain ⟨L, _, _, _, ι, w', fIdentity, hna⟩ :=
     ArithmeticRelativeFormCondition_10.algebraMapDistinct Arithmetic.Variants.Toolkit.SymbolBound.isNontrivialInProof w hw
-  exact ArithmeticRelativeFormCondition_10.normLeEval hS hA hR hT hC w x₀ u γ hd hx0 hx1 lmulCharpoly_4 ι w' fIdentity hna differentiableOnEqExp
+  exact ArithmeticRelativeFormCondition_10.normLeEval hS hA hR hT hC w x₀ u γ hd hx0 hx1 lmulCharpoly_4 ι w' fIdentity hna argumentInProof_397
 
 end Arithmetic.RelativeForm
 

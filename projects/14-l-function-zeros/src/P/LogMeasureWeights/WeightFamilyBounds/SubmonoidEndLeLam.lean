@@ -88,9 +88,9 @@ theorem toNNRealLePow_3 (L : MixedSampleSpace → ℤ) (hL : radius (entropyFilt
       (1 / 2 + e.toNNReal) • (g • negCoordinateFiltration W I₀))) ≤ 8 * t * M ^ 2 := by
   have ht0Impl : 0 ≤ t := F.hyps.valuePos_5.le
   rw [valuationIdentity_3, Real.coe_toNNReal _ ht0Impl]
-  have h1 := ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.spanLeCard (spanRange_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136 ⊞₂ entropyFiltration W L)
+  have h1 := ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.radius_box_le_add (spanRange_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136 ⊞₂ entropyFiltration W L)
     ((1 / 2 + e.toNNReal) • (g • negCoordinateFiltration W I₀))
-  have h2 := ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.spanLeCard (spanRange_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136) (entropyFiltration W L)
+  have h2 := ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.radius_box_le_add (spanRange_8 IsSymmSubCondition n om submoduleZMod_135 submoduleZMod_136) (entropyFiltration W L)
   rw [valuationIdentity_3, OnePointIcoTheory.distSmulEqvEq, submoduleSizeIdentity_6 F] at h1
   have h3 := powBoundInProof_310 F
   have h5 := F.hSubmoduleSizeLeM

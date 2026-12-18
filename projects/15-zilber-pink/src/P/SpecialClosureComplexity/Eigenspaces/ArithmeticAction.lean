@@ -14,7 +14,7 @@ variable {n : ℕ} {L : LieLattice n} {K : Type} [Field K] [CharZero K] {π π' 
 variable (L π π') in
 structure ValuationSubmonoidCondition : Prop where
   id : π * π = π
-  mulBoundInProof : πᵀ * isKillingDistinct L K = isKillingDistinct L K * π
+  mulBoundInProof : πᵀ * killingMatrix L K = killingMatrix L K * π
   sub : ∀ x, ad L K (π *ᵥ x) * π = π * ad L K (π *ᵥ x)
   cenImpl : ∀ x, ad L K (π *ᵥ x) * π' = 0
   hCIdentity_2 : ∀ c, ad L K c * π = 0 → π' *ᵥ c = c
@@ -30,7 +30,7 @@ variable (L π π') in
 def CharZeroDetCondition (g : FlipCondition n K) : Prop := MvPolynomialIsHomogeneousCondition L g ∧ g * π = π * g ∧ g * π' = π'
 section
 omit [CharZero K]
-theorem yEqZero_7 (u : (isKillingDistinct L K).det ≠ 0) {y : MatrixMvPolynomialCondition n K} (h : ∀ x, x ⬝ᵥ isKillingDistinct L K *ᵥ y = 0) : y = 0 :=
+theorem yEqZero_7 (u : (killingMatrix L K).det ≠ 0) {y : MatrixMvPolynomialCondition n K} (h : ∀ x, x ⬝ᵥ killingMatrix L K *ᵥ y = 0) : y = 0 :=
   eq_zero_of_mulVec_eq_zero u (funext fun i => by simpa using h (Pi.single i 1))
 theorem subIff_53 : CharZeroDetCondition L π π' g ↔ MvPolynomialIsHomogeneousCondition L g ∧ g - 1 ∈ nonUnitalSubalgebra π π' := and_congr_right fun _ => by
   show _ ↔ _ ∧ _
@@ -61,16 +61,16 @@ theorem ValuationSubmonoidCondition.act' {x y : MatrixMvPolynomialCondition n K}
   have := congrArg (· *ᵥ x) (r.ad_sub_mulVec_mul_eq_zero h)
   simp only [← mulVec_mulVec, m, subIdentity, sub_mulVec, zero_mulVec] at this
   exact (sub_eq_zero.1 this).symm
-theorem ValuationSubmonoidCondition.lamNeZero_2 (x y : MatrixMvPolynomialCondition n K) : (π *ᵥ x) ⬝ᵥ isKillingDistinct L K *ᵥ y = x ⬝ᵥ isKillingDistinct L K *ᵥ π *ᵥ y := by
+theorem ValuationSubmonoidCondition.lamNeZero_2 (x y : MatrixMvPolynomialCondition n K) : (π *ᵥ x) ⬝ᵥ killingMatrix L K *ᵥ y = x ⬝ᵥ killingMatrix L K *ᵥ π *ᵥ y := by
   rw [← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, r.mulBoundInProof]
 theorem ValuationSubmonoidCondition.zModIff {x : MatrixMvPolynomialCondition n K} : x ∈ LinearMap.range π.mulVecLin ↔ π *ᵥ x = x := ⟨fun ⟨y, e⟩ => e ▸ r.pp y, fun h => ⟨x, h⟩⟩
 theorem ValuationSubmonoidCondition.lieSub : Lie.Sub L (LinearMap.range π.mulVecLin) := fun _ a _ b => r.zModIff.2 (r.colIdentity (r.linearIndependentAdjoin (r.zModIff.1 a)).1 (r.zModIff.1 b))
-theorem ValuationSubmonoidCondition.inlEqMvPolynomial (u : (isKillingDistinct L K).det ≠ 0) {y : MatrixMvPolynomialCondition n K} (h : ∀ x, π *ᵥ ad L K y *ᵥ π *ᵥ x = ad L K y *ᵥ π *ᵥ x) :
+theorem ValuationSubmonoidCondition.inlEqMvPolynomial (u : (killingMatrix L K).det ≠ 0) {y : MatrixMvPolynomialCondition n K} (h : ∀ x, π *ᵥ ad L K y *ᵥ π *ᵥ x = ad L K y *ᵥ π *ᵥ x) :
     ad L K y * π = π * ad L K y := ext_iff_mulVec.2 fun x => by
   rw [← mulVec_mulVec, ← mulVec_mulVec, ← h, ← sub_eq_zero, ← mulVec_sub, ← mulVec_sub]
   exact yEqZero_7 u fun w => by
     rw [← r.lamNeZero_2, ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, ← h, r.lamNeZero_2, mulVec_sub π, r.pp, sub_self, mulVec_zero, dotProduct_zero]
-theorem ValuationSubmonoidCondition.notBallCountable (u : (isKillingDistinct L K).det ≠ 0) (x : MatrixMvPolynomialCondition n K) : ad L K (π' *ᵥ x) * π = 0 ∧ π * ad L K (π' *ᵥ x) = 0 := by
+theorem ValuationSubmonoidCondition.notBallCountable (u : (killingMatrix L K).det ≠ 0) (x : MatrixMvPolynomialCondition n K) : ad L K (π' *ᵥ x) * π = 0 ∧ π * ad L K (π' *ᵥ x) = 0 := by
   have k : ∀ y, ad L K (π' *ᵥ x) *ᵥ π *ᵥ y = 0 := fun y => by rw [mulVecDotProductEq, mulVec_mulVec, r.cenImpl, zero_mulVec, neg_zero]
   exact ⟨ext_iff_mulVec.2 fun y => by rw [← mulVec_mulVec, k, zero_mulVec], ext_iff_mulVec.2 fun y => by
     rw [← mulVec_mulVec, zero_mulVec]
@@ -104,7 +104,7 @@ theorem monicEqZero_5 (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.L
   obtain ⟨N, inlInr_2, hN⟩ := (addBound_3 D U _ t.1).1
   choose b b1Impl b2Impl using fun j => hN (Pi.single j 1)
   have N' : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.2 inlInr_2.ne'
-  obtain ⟨π, m, k⟩ : ∃ π : FlipCondition D.n ℚ, (∀ x, π *ᵥ x ∈ U) ∧ ∀ x ∈ U, isKillingDistinct D.L ℚ *ᵥ x = πᵀ *ᵥ isKillingDistinct D.L ℚ *ᵥ x :=
+  obtain ⟨π, m, k⟩ : ∃ π : FlipCondition D.n ℚ, (∀ x, π *ᵥ x ∈ U) ∧ ∀ x ∈ U, killingMatrix D.L ℚ *ᵥ x = πᵀ *ᵥ killingMatrix D.L ℚ *ᵥ x :=
     ⟨of fun i j => (N : ℚ)⁻¹ * zeroLocusGt (b j) i, fun x => by
       rw [mulVec_eq_sum]; exact sum_mem fun j _ => U.smul_of_tower_mem _ (U.smul_mem (N : ℚ)⁻¹ (b1Impl j)), fun x a => funext fun j => by
       have := b2Impl j x a
@@ -112,11 +112,11 @@ theorem monicEqZero_5 (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.L
         simp [zeroLocusGt, Pi.single_apply], single_one_dotProduct] at this
       show _ = ((N : ℚ)⁻¹ • zeroLocusGt (b j)) ⬝ᵥ _
       rw [smul_dotProduct, ← this, inv_smul_smul₀ N']⟩
-  have e : isKillingDistinct D.L ℚ * π = πᵀ * isKillingDistinct D.L ℚ * π := ext_iff_mulVec.2 fun x => by simpa only [← mulVec_mulVec] using k _ (m x)
-  have mulBoundInProof : πᵀ * isKillingDistinct D.L ℚ = isKillingDistinct D.L ℚ * π := by
+  have e : killingMatrix D.L ℚ * π = πᵀ * killingMatrix D.L ℚ * π := ext_iff_mulVec.2 fun x => by simpa only [← mulVec_mulVec] using k _ (m x)
+  have mulBoundInProof : πᵀ * killingMatrix D.L ℚ = killingMatrix D.L ℚ * π := by
     have := congrArg transpose e
     rwa [transpose_mul, transpose_mul, transpose_mul, transpose_transpose, matrixCastEq, ← mul_assoc, ← e] at this
-  have kf : ∀ x y, (π *ᵥ x) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ y = x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ π *ᵥ y := fun x y => by
+  have kf : ∀ x y, (π *ᵥ x) ⬝ᵥ killingMatrix D.L ℚ *ᵥ y = x ⬝ᵥ killingMatrix D.L ℚ *ᵥ π *ᵥ y := fun x y => by
     rw [← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, mulBoundInProof]
   have f : ∀ x ∈ U, π *ᵥ x = x := fun x a => sub_eq_zero.1 (eq_zero_of_mulVec_eq_zero u (by
     rw [mulVec_sub, k x a, mulVec_mulVec, mulVec_mulVec, mulBoundInProof, sub_self]))
@@ -144,7 +144,7 @@ theorem monicEqZero_5 (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.L
     | smul _ _ _ a => rw [smul_dotProduct, a, smul_zero]
 
 omit [CharZero K] in
-theorem extIffMulVecMulVecMulVec (r : ValuationSubmonoidCondition L π π') (u : (isKillingDistinct L K).det ≠ 0) (a : MvPolynomialIsHomogeneousCondition L g) (i : g * g' = 1) (h : ∀ x, π *ᵥ x = x → π *ᵥ g *ᵥ x = g *ᵥ x)
+theorem extIffMulVecMulVecMulVec (r : ValuationSubmonoidCondition L π π') (u : (killingMatrix L K).det ≠ 0) (a : MvPolynomialIsHomogeneousCondition L g) (i : g * g' = 1) (h : ∀ x, π *ᵥ x = x → π *ᵥ g *ᵥ x = g *ᵥ x)
     (h' : ∀ x, π *ᵥ x = x → ∃ y, π *ᵥ y = y ∧ g *ᵥ y = x) (c : g * π' = π') : CharZeroDetCondition L π π' g :=
   ⟨a, ext_iff_mulVec.2 fun x => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, ← h _ (r.pp x), ← sub_eq_zero, ← mulVec_sub, ← mulVec_sub]
@@ -183,11 +183,11 @@ theorem maxMem (S : EvenAevalIdentityValuationData) (base : SubringBaseCondition
   obtain ⟨_, θ, 𝒯, b⟩ := base D 3 three_pos dvd_rfl
   replace alg := alg D 3 _ θ 𝒯 three_pos dvd_rfl b
   have submoduleInProof_90 := (alg U y ht.1).1
-  obtain ⟨B, h, U', hB, hh, ⟨w, hw, finsuppStrictBound⟩, evalEqFderiv, vanishingIdealEqIdeal, tiImpl, mono⟩ := fpImpl D 3 _ θ 𝒯 three_pos dvd_rfl b _ submoduleInProof_90
+  obtain ⟨B, h, U', hB, hh, ⟨w, hw, argumentInProof_399⟩, evalEqFderiv, vanishingIdealEqIdeal, tiImpl, mono⟩ := fpImpl D 3 _ θ 𝒯 three_pos dvd_rfl b _ submoduleInProof_90
   obtain ⟨⟨T, s1, s2⟩, s3Impl⟩ := (evalGt D 3 _ θ 𝒯 three_pos dvd_rfl b _).1 (powZeroTransLeMem hh)
   obtain ⟨f, f1, z, z1Impl, z2Impl⟩ : ∃ f ∈ T, ∃ z ∈ D.submoduleSubmodule U y, f z ≠ 0 := by
     by_contra! k
-    exact finsuppStrictBound (s3Impl.subset (lieSubset (fun z a => s2.symm.subset ⟨a.1, fun f l => k f l z a⟩) hw)).2
+    exact argumentInProof_399 (s3Impl.subset (lieSubset (fun z a => s2.symm.subset ⟨a.1, fun f l => k f l z a⟩) hw)).2
   obtain ⟨O, oneMemPow, powBoundInProof⟩ := continuousOn_iff'.1 ((hx D).2.1 f (s1 f1).1).1 {0}ᶜ isOpen_compl_singleton
   obtain ⟨x, x1, hg⟩ := arrGt D U y O ht.1 oneMemPow ⟨z, (powBoundInProof.subset ⟨z2Impl, z1Impl.1⟩).1, z1Impl⟩
   obtain ⟨ε, a, x', hx', ex⟩ := evalEqFderiv x (xInclusion _ _ hg.1) fun h0 => (powBoundInProof.symm.subset ⟨x1, hg.1.1⟩).1 ((s2.subset ⟨hg.1.1, h0⟩).2 f f1)
@@ -232,7 +232,7 @@ theorem maxMem (S : EvenAevalIdentityValuationData) (base : SubringBaseCondition
     exact (mU _).2 (by rw [e]; exact r.colIdentity (li v m).1 (r.pp v'))))
   obtain ⟨γ, m, s⟩ := (fkImpl D U' x' (tiImpl x' hx').1.1).2 3 U y ht.1 ((xInclusion _ _).trans ((submoduleInProof_90.2.2 _ _ (alg U' x' (tiImpl x' hx').1.1).1.1
     (powZeroTransLeMem hh) fun t a => (em (h t = 0)).elim (fun z => .inr ⟨wSubsetX_2 submoduleInProof_90.1 a, z⟩)
-      fun z => .inl (lieSubset (tiImpl x' hx').2 (evalEqFderiv t a z))).resolve_right fun s => finsuppStrictBound (s hw).2))
+      fun z => .inl (lieSubset (tiImpl x' hx').2 (evalEqFderiv t a z))).resolve_right fun s => argumentInProof_399 (s hw).2))
   have q : matrixInProof_4 (algebraMapIffMul γ) = idealIdentity ℝ γ := E.ContinuousOnPiNormIntLeOneTheory.mapMatrixIdentity_9 γ
   have := Submodule.finrank_mono (((dimInProof_2 D U y).2 ht).2.2 _ _ (iso γ m).1 (by rw [← (iso γ m).2.1, q]; exact s))
   rw [finrankIdentity_11, ← finrankIdentity_11 ε U'] at this
@@ -294,7 +294,7 @@ theorem vMemEnd {H : FlipCondition n K} {v : MatrixMvPolynomialCondition n K} (h
     exact add_mem (Submodule.mem_iSup_of_mem k ((End.mem_maxGenEigenspace _ _ _).2 ⟨j + 1, by
       rw [← hf, map_sub, e, pow_succ, End.mul_apply, sub_self]⟩)) (hS ▸ mu)
 
-theorem addLeSubmodule {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) (r : ValuationSubmonoidCondition L π π') {Z : MatrixMvPolynomialCondition n K} (m : π *ᵥ Z = Z) (nil : IsNilpotent (ad L K Z)) :
+theorem addLeSubmodule {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) (r : ValuationSubmonoidCondition L π π') {Z : MatrixMvPolynomialCondition n K} (m : π *ᵥ Z = Z) (nil : IsNilpotent (ad L K Z)) :
     ∃ h, ad L K h ∈ nonUnitalSubalgebra π π' ∧ ⨆ k, submoduleInProof_3 (ad L K h) k = ⊤ ∧ Z ∈ submoduleInProof_3 (ad L K h) 2 := by
   classical
   obtain ⟨z, hz⟩ := ChevalleyGroups.Jm.mulEqE_2 (detNeZero hJImpl) nil
@@ -377,7 +377,7 @@ theorem rangeIdentityIdentity_3 {𝔤 M : Type} [LieRing 𝔤] [LieAlgebra K �
     ⟨(mem_engel_iff _ _ _).1 (le (k b e)), fun b' e' =>
       congrArg Subtype.val (trivial_lie_zero (engel K x) (engel K x) ⟨b, k b e⟩ ⟨b', k b' e'⟩)⟩⟩
 
-theorem existsLetILieSubalgebra {V : adjoinFiniteDimensional n K} (s : Lie.Sub L V) (nd : ∀ y ∈ V, (∀ z ∈ V, y ⬝ᵥ isKillingDistinct L K *ᵥ z = 0) → y = 0) {h : MatrixMvPolynomialCondition n K} (m : h ∈ V) :
+theorem existsLetILieSubalgebra {V : adjoinFiniteDimensional n K} (s : Lie.Sub L V) (nd : ∀ y ∈ V, (∀ z ∈ V, y ⬝ᵥ killingMatrix L K *ᵥ z = 0) → y = 0) {h : MatrixMvPolynomialCondition n K} (m : h ∈ V) :
     ∃ a ∈ V, ∀ b ∈ V, (ad L K a *ᵥ ad L K a *ᵥ b = 0 → ad L K a *ᵥ b = 0) ∧ (ad L K a *ᵥ b = 0 → (∃ k : ℕ, ad L K h ^ k *ᵥ b = 0) ∧
       ∀ b' ∈ V, ad L K a *ᵥ b' = 0 → ad L K b *ᵥ b' = 0) := by
   letI := LT.mulMemToSubmodule L K; letI := LT.la L K

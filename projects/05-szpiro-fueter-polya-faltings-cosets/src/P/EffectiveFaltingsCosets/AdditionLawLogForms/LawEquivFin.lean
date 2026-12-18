@@ -205,7 +205,7 @@ theorem lawEquivFin : CorollariesLogCotangentCondition_32 := by
         _ = _ := by rw [hWx, one_mul]
   · intro i b l
     have algebraMapInProof_146 : 0 ≤ ∑ i, coeffHeight (σ i) := Finset.sum_nonneg fun i _ => coeffHeightNonneg _
-    have hAlgebraMapNeZero : 0 ≤ ∑ j, ∑ l, coeffHeight (law j l) :=
+    have argumentInProof_405 : 0 ≤ ∑ j, ∑ l, coeffHeight (law j l) :=
       Finset.sum_nonneg fun j _ => Finset.sum_nonneg fun l _ => coeffHeightNonneg _
     have hw0 : (0 : ℝ) ≤ finrank ℚ S.k := Nat.cast_nonneg _
     obtain ⟨s, hs_defImpl⟩ : ∃ s : ℝ, s = ∑ i, coeffHeight (σ i) + ∑ j, ∑ l, coeffHeight (law j l) + finrank ℚ S.k :=
@@ -307,78 +307,78 @@ theorem lawEquivFin : CorollariesLogCotangentCondition_32 := by
       exact this
     have hbound : derivativeEqSubmodule ≤ G' g := by
       have hG := hJImpl.1
-      have l2Impl : ∀ {x}, x ≤ g → x ≤ G^[2] g := fun hx => hx.trans (hG.bLePow 2 g)
+      have l2Impl : ∀ {x}, x ≤ g → x ≤ G^[2] g := fun hx => hx.trans (hG.le_iterate 2 g)
       have c2 : ∀ {x}, x ≤ 1000 → x ≤ G^[2] g := fun hx => hx.trans (hG.powBoundInProof_7 g)
       have up : ∀ {x i j}, x ≤ G^[i] g → i ≤ j → x ≤ G^[j] g := fun hx hij => hG.up hx hij
       have c : ∀ {x} j, x ≤ 1000 → 2 ≤ j → x ≤ G^[j] g := fun j hx hj => up (c2 hx) hj
-      have e1 : g + 1 ≤ G^[3] g := hG.add_memInProof (l2Impl le_rfl) (c2 (by norm_num))
-      have erImpl : S.r + 1 ≤ G^[3] g := hG.add_memInProof (l2Impl (by omega)) (c2 (by norm_num))
-      have e2 : S.r + 1 + (S.r + 1) ≤ G^[4] g := hG.add_memInProof erImpl erImpl
-      have e3Impl : (g + 1) ^ (S.r + 1 + (S.r + 1)) ≤ G^[5] g := hG.derivIdealSheafIterate_pow_le (up e1 (by norm_num)) e2
+      have e1 : g + 1 ≤ G^[3] g := hG.add_le_iterate_succ (l2Impl le_rfl) (c2 (by norm_num))
+      have erImpl : S.r + 1 ≤ G^[3] g := hG.add_le_iterate_succ (l2Impl (by omega)) (c2 (by norm_num))
+      have e2 : S.r + 1 + (S.r + 1) ≤ G^[4] g := hG.add_le_iterate_succ erImpl erImpl
+      have e3Impl : (g + 1) ^ (S.r + 1 + (S.r + 1)) ≤ G^[5] g := hG.pow_le_iterate_succ (up e1 (by norm_num)) e2
       have e4 : C0 ≤ G^[6] g := by
         rw [hC0Impl]
-        exact hG.add_memInProof (up e1 (by norm_num)) e3Impl
+        exact hG.add_le_iterate_succ (up e1 (by norm_num)) e3Impl
       have e5 : C1 ≤ G^[10] g := by
         rw [hcomapImpl]
-        have a1 : C0 + 1 ≤ G^[7] g := hG.add_memInProof e4 (c 6 (by norm_num) (by norm_num))
-        have a2 : (C0 + 1) ^ 2 ≤ G^[8] g := hG.derivIdealSheafIterate_pow_le a1 (c 7 (by norm_num) (by norm_num))
-        have a3 : (C0 + 1) ^ 2 + 1 ≤ G^[9] g := hG.add_memInProof a2 (c 8 (by norm_num) (by norm_num))
-        exact hG.derivIdealSheafIterate_pow_le a3 (c 9 (by norm_num) (by norm_num))
+        have a1 : C0 + 1 ≤ G^[7] g := hG.add_le_iterate_succ e4 (c 6 (by norm_num) (by norm_num))
+        have a2 : (C0 + 1) ^ 2 ≤ G^[8] g := hG.pow_le_iterate_succ a1 (c 7 (by norm_num) (by norm_num))
+        have a3 : (C0 + 1) ^ 2 + 1 ≤ G^[9] g := hG.add_le_iterate_succ a2 (c 8 (by norm_num) (by norm_num))
+        exact hG.pow_le_iterate_succ a3 (c 9 (by norm_num) (by norm_num))
       have e6 : C2Impl ≤ G^[13] g := by
         rw [submoduleMatrix_8]
-        have a1 : C1 + C1 ≤ G^[11] g := hG.add_memInProof e5 e5
-        have a2 : C1 + C1 + 1 ≤ G^[12] g := hG.add_memInProof a1 (c 11 (by norm_num) (by norm_num))
-        exact hG.derivIdealSheafIterate_pow_le a2 (c 12 (by norm_num) (by norm_num))
+        have a1 : C1 + C1 ≤ G^[11] g := hG.add_le_iterate_succ e5 e5
+        have a2 : C1 + C1 + 1 ≤ G^[12] g := hG.add_le_iterate_succ a1 (c 11 (by norm_num) (by norm_num))
+        exact hG.pow_le_iterate_succ a2 (c 12 (by norm_num) (by norm_num))
       have e7Impl : fEqFinrank ≤ G^[15] g := by
         rw [hC3]
-        exact hG.mulLeMax (c 14 (by norm_num) (by norm_num)) (hG.add_memInProof e6 e6)
-      have eg : 2 * g ≤ G^[3] g := hG.mulLeMax (c2 (by norm_num)) (l2Impl le_rfl)
+        exact hG.mul_le_iterate_succ (c 14 (by norm_num) (by norm_num)) (hG.add_le_iterate_succ e6 e6)
+      have eg : 2 * g ≤ G^[3] g := hG.mul_le_iterate_succ (c2 (by norm_num)) (l2Impl le_rfl)
       have e8 : logHeightDistinct ≤ G^[14] g := by
         rw [submoduleMatrix_21]
-        exact hG.add_memInProof e6 (up eg (by norm_num))
+        exact hG.add_le_iterate_succ e6 (up eg (by norm_num))
       have ePImpl : (g + 2) ^ 4 ≤ G^[4] g :=
-        hG.derivIdealSheafIterate_pow_le (hG.add_memInProof (l2Impl le_rfl) (c2 (by norm_num))) (c 3 (by norm_num) (by norm_num))
+        hG.pow_le_iterate_succ (hG.add_le_iterate_succ (l2Impl le_rfl) (c2 (by norm_num))) (c 3 (by norm_num) (by norm_num))
       have hKP : K ≤ (g + 2) ^ 4 := by
         have h := hcard
         rw [← hK] at h
         exact le_trans (Nat.le_add_left K _) (le_trans (Nat.le_add_right _ (2 * g)) h)
       have intermediateFieldIndepConditionMap : K ≤ G^[4] g := hKP.trans ePImpl
-      have subNeZero : D0Impl ≤ G^[5] g := by
+      have argumentInProof_440 : D0Impl ≤ G^[5] g := by
         rw [hD0]
         exact hG.powBoundInProof_4 ePImpl
       have e11 : H ≤ G^[17] g := by
         rw [hH]
-        have a1 : K * logHeightDistinct ≤ G^[15] g := hG.mulLeMax (up intermediateFieldIndepConditionMap (by norm_num)) e8
-        have a2 : K * logHeightDistinct + 1 ≤ G^[16] g := hG.add_memInProof a1 (c 15 (by norm_num) (by norm_num))
-        exact hG.mulLeMax (up subNeZero (by norm_num)) a2
+        have a1 : K * logHeightDistinct ≤ G^[15] g := hG.mul_le_iterate_succ (up intermediateFieldIndepConditionMap (by norm_num)) e8
+        have a2 : K * logHeightDistinct + 1 ≤ G^[16] g := hG.add_le_iterate_succ a1 (c 15 (by norm_num) (by norm_num))
+        exact hG.mul_le_iterate_succ (up argumentInProof_440 (by norm_num)) a2
       have e12Impl : matrixLeSubmodule ≤ G^[19] g := by
         rw [submoduleMatrix_28]
-        have a1 : D0Impl + H ≤ G^[18] g := hG.add_memInProof (up subNeZero (by norm_num)) e11
-        have a2 : D0Impl + 1 ≤ G^[6] g := hG.add_memInProof subNeZero (c 5 (by norm_num) (by norm_num))
-        have a3 : (D0Impl + 1) ^ (S.r + 1) ≤ G^[7] g := hG.derivIdealSheafIterate_pow_le a2 (up erImpl (by norm_num))
-        exact hG.add_memInProof a1 (up a3 (by norm_num))
+        have a1 : D0Impl + H ≤ G^[18] g := hG.add_le_iterate_succ (up argumentInProof_440 (by norm_num)) e11
+        have a2 : D0Impl + 1 ≤ G^[6] g := hG.add_le_iterate_succ argumentInProof_440 (c 5 (by norm_num) (by norm_num))
+        have a3 : (D0Impl + 1) ^ (S.r + 1) ≤ G^[7] g := hG.pow_le_iterate_succ a2 (up erImpl (by norm_num))
+        exact hG.add_le_iterate_succ a1 (up a3 (by norm_num))
       have hAddEqValuation : evalNeEvalEval ≤ G^[21] g := by
         rw [toAffineInProof_5]
-        have a1 : matrixLeSubmodule + 2 * g ≤ G^[20] g := hG.add_memInProof e12Impl (up eg (by norm_num))
-        have a2 : S.r + 1 + 1 ≤ G^[4] g := hG.add_memInProof erImpl (c 3 (by norm_num) (by norm_num))
-        have a3 : (S.r + 1 + 1) ^ 2 ≤ G^[5] g := hG.derivIdealSheafIterate_pow_le a2 (c 4 (by norm_num) (by norm_num))
-        have a4Impl : 2 * (S.r + 1 + 1) ^ 2 ≤ G^[6] g := hG.mulLeMax (c 5 (by norm_num) (by norm_num)) a3
-        exact hG.mulLeMax (up a4Impl (by norm_num)) a1
+        have a1 : matrixLeSubmodule + 2 * g ≤ G^[20] g := hG.add_le_iterate_succ e12Impl (up eg (by norm_num))
+        have a2 : S.r + 1 + 1 ≤ G^[4] g := hG.add_le_iterate_succ erImpl (c 3 (by norm_num) (by norm_num))
+        have a3 : (S.r + 1 + 1) ^ 2 ≤ G^[5] g := hG.pow_le_iterate_succ a2 (c 4 (by norm_num) (by norm_num))
+        have a4Impl : 2 * (S.r + 1 + 1) ^ 2 ≤ G^[6] g := hG.mul_le_iterate_succ (c 5 (by norm_num) (by norm_num)) a3
+        exact hG.mul_le_iterate_succ (up a4Impl (by norm_num)) a1
       have hPowEqPowLePowRight_27 : xMemCard ≤ G^[24] g := by
         rw [hHcomm]
-        have a1 : evalNeEvalEval + fEqFinrank ≤ G^[22] g := hG.add_memInProof hAddEqValuation (up e7Impl (by norm_num))
-        have a2 : evalNeEvalEval + fEqFinrank + 1 ≤ G^[23] g := hG.add_memInProof a1 (c 22 (by norm_num) (by norm_num))
-        exact hG.derivIdealSheafIterate_pow_le a2 (c 23 (by norm_num) (by norm_num))
+        have a1 : evalNeEvalEval + fEqFinrank ≤ G^[22] g := hG.add_le_iterate_succ hAddEqValuation (up e7Impl (by norm_num))
+        have a2 : evalNeEvalEval + fEqFinrank + 1 ≤ G^[23] g := hG.add_le_iterate_succ a1 (c 22 (by norm_num) (by norm_num))
+        exact hG.pow_le_iterate_succ a2 (c 23 (by norm_num) (by norm_num))
       have extInProof_15 : Fintype.card ι₁ ≤ K := by
         rw [hK]
         simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
         exact le_trans (Nat.le_mul_of_pos_right _ (Nat.succ_pos _)) (Nat.le_add_right _ _)
       have hExpIdentity_20 : derivativeEqSubmodule ≤ G^[25] g := by
         rw [hMaxEqLeMaxRight_3]
-        have a1 : Fintype.card ι₁ + 1 ≤ G^[5] g := hG.add_memInProof (extInProof_15.trans intermediateFieldIndepConditionMap) (c 4 (by norm_num) (by norm_num))
-        have a2 : (Fintype.card ι₁ + 1) ^ 2 ≤ G^[6] g := hG.derivIdealSheafIterate_pow_le a1 (c 5 (by norm_num) (by norm_num))
-        have a3 : 2 * (Fintype.card ι₁ + 1) ^ 2 ≤ G^[7] g := hG.mulLeMax (c 6 (by norm_num) (by norm_num)) a2
-        exact hG.mulLeMax (up a3 (by norm_num)) hPowEqPowLePowRight_27
+        have a1 : Fintype.card ι₁ + 1 ≤ G^[5] g := hG.add_le_iterate_succ (extInProof_15.trans intermediateFieldIndepConditionMap) (c 4 (by norm_num) (by norm_num))
+        have a2 : (Fintype.card ι₁ + 1) ^ 2 ≤ G^[6] g := hG.pow_le_iterate_succ a1 (c 5 (by norm_num) (by norm_num))
+        have a3 : 2 * (Fintype.card ι₁ + 1) ^ 2 ≤ G^[7] g := hG.mul_le_iterate_succ (c 6 (by norm_num) (by norm_num)) a2
+        exact hG.mul_le_iterate_succ (up a3 (by norm_num)) hPowEqPowLePowRight_27
       exact hJImpl.lift.le hExpIdentity_20 (by norm_num)
     exact ⟨triMapIntCastEq.1.trans hbound, triMapIntCastEq.2.2.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hbound) hs0)⟩
 

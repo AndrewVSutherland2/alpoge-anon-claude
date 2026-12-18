@@ -29,10 +29,10 @@ theorem high {lam η : ℝ} {T : DigitLevelRules W n lam η} {yh : (MixedSampleS
   have eqvRefl := T.eqvReflSubmoduleMatrix j hj.le
   have realInProof_41 : ∀ {L}, IsUniformLocal L → IsPolarToInvariants (c • T.G j L) := fun hL => (eqvRefl.isCentered _ hL).smul c
   have subgroupInProof_16 : ∀ {L}, IsUniformLocal L → IsFixedByStabilizer L (c • T.G j L) := fun hL => submoduleMatrix_33 eqvRefl.eqv hL (submoduleInjectiveSubmodule _) c
-  have submoduleZMod_2 : IsFixedByStabilizer (isHomogeneousMemAlgebraMap E₀ schemeIdealSheafData_4 p) (l • entropyFiltration W (isHomogeneousMemAlgebraMap E₀ schemeIdealSheafData_4 p)) := submoduleMatrix_7 (submoduleMatrix_3 eInProof_2.1) l
+  have argumentInProof_439 : IsFixedByStabilizer (isHomogeneousMemAlgebraMap E₀ schemeIdealSheafData_4 p) (l • entropyFiltration W (isHomogeneousMemAlgebraMap E₀ schemeIdealSheafData_4 p)) := submoduleMatrix_7 (submoduleMatrix_3 eInProof_2.1) l
   set x := l • entropyFiltration W (isHomogeneousMemAlgebraMap E₀ schemeIdealSheafData_4 p) ⊞₂ c • T.G j schemeIdealSheafData_4 with hx
-  have fx : IsFixedByStabilizer (pairVariables E₀ schemeIdealSheafData_4) x := submoduleMatrixGt (submoduleZMod_2.mono (fL _ _)) ((subgroupInProof_16 hZMod_27).mono (submoduleInjective_2 _ _))
-  have casesZero : IsPolarToInvariants x := (polynomialIffMatrixCondition hIndepShift ((matrixCondition eInProof_2.1).smul l) submoduleZMod_2 (subgroupInProof_16 hZMod_27)).2 (realInProof_41 hZMod_27)
+  have fx : IsFixedByStabilizer (pairVariables E₀ schemeIdealSheafData_4) x := submoduleMatrixGt (argumentInProof_439.mono (fL _ _)) ((subgroupInProof_16 hZMod_27).mono (submoduleInjective_2 _ _))
+  have casesZero : IsPolarToInvariants x := (polynomialIffMatrixCondition hIndepShift ((matrixCondition eInProof_2.1).smul l) argumentInProof_439 (subgroupInProof_16 hZMod_27)).2 (realInProof_41 hZMod_27)
   have GcdCondition_2 : projFixedByStabilizer E₀ x = l • T.f j E₀ := T.lamInProof_13 j hj c hc E₀ schemeIdealSheafData_4 (finTwoArrowEquivLinearIndependent eqvInProof_53 hZMod_27 i₀)
   have step : ∀ {A A' : MixedSampleSpace → ZMod (p ^ n)}, IsUniformLocal A → IsUniformLocal A' → Indep A (pairVariables E₀ schemeIdealSheafData_4) →
       Indep A' (pairVariables (pairVariables A E₀) schemeIdealSheafData_4) →
@@ -40,14 +40,14 @@ theorem high {lam η : ℝ} {T : DigitLevelRules W n lam η} {yh : (MixedSampleS
       (c • T.G j A' ⊞₂ yh (isHomogeneousMemAlgebraMap A A' p)) ⊞₂ x =
         (c • T.G j A' ⊞₂ c • T.G j schemeIdealSheafData_4) ⊞₂ (yh (isHomogeneousMemAlgebraMap A A' p) ⊞₂ l • entropyFiltration W (isHomogeneousMemAlgebraMap E₀ schemeIdealSheafData_4 p)) ∧
       IsUniformLocal (pairVariables (isHomogeneousMemAlgebraMap A A' p) (isHomogeneousMemAlgebraMap E₀ schemeIdealSheafData_4 p)) := fun {A A'} powMemMem hNegNeZeroIdentity iA hIndepIdentity_7 => by
-    have xEqZero : IsFixedByStabilizer (pairVariables (pairVariables A E₀) schemeIdealSheafData_4) (yh A) := (hy.aevalEqU powMemMem).mono (by traceDivisibilityY)
+    have argumentInProof_444 : IsFixedByStabilizer (pairVariables (pairVariables A E₀) schemeIdealSheafData_4) (yh A) := (hy.aevalEqU powMemMem).mono (by traceDivisibilityY)
     have fx' : IsFixedByStabilizer (pairVariables (pairVariables A E₀) schemeIdealSheafData_4) x := fx.mono (by traceDivisibilityY)
     obtain ⟨affineInProof, iL⟩ : IsUniformLocal (pairVariables (isHomogeneousMemAlgebraMap A A' p) (isHomogeneousMemAlgebraMap E₀ schemeIdealSheafData_4 p)) ∧ Indep (pairVariables (isHomogeneousMemAlgebraMap A A' p) (isHomogeneousMemAlgebraMap E₀ schemeIdealSheafData_4 p)) (pairVariables A' schemeIdealSheafData_4) :=
       shift (f := fun ω => (((p : ℤ) : ZMod (p ^ n)) * A' ω, ((p : ℤ) : ZMod (p ^ n)) * schemeIdealSheafData_4 ω))
         (finTwoArrowEquivLinearIndependent powMemMem eqvInProof_53 (indepInProof_2 iA (submoduleInjective _ _))) (hIndepIdentity_7.elimInProof (iA.elimInProof i₀).1).2 (by traceDivisibilityY)
     refine ⟨?_, ?_, affineInProof⟩
-    · rw [← (distIdentity_3 hIndepIdentity_7 (realInProof_41 hNegNeZeroIdentity) (subgroupInProof_16 hNegNeZeroIdentity) xEqZero fx').2,
-        projectionToBaseCongrMatrixEq hIndepIdentity_7 (by traceDivisibilityY) (realInProof_41 hNegNeZeroIdentity) (subgroupInProof_16 hNegNeZeroIdentity) (submoduleMatrixGt xEqZero fx'), boxMidIdentityEq (yh A), boxMidIdentityEq (yh A), ← GcdCondition_2]
+    · rw [← (distIdentity_3 hIndepIdentity_7 (realInProof_41 hNegNeZeroIdentity) (subgroupInProof_16 hNegNeZeroIdentity) argumentInProof_444 fx').2,
+        projectionToBaseCongrMatrixEq hIndepIdentity_7 (by traceDivisibilityY) (realInProof_41 hNegNeZeroIdentity) (subgroupInProof_16 hNegNeZeroIdentity) (submoduleMatrixGt argumentInProof_444 fx'), boxMidIdentityEq (yh A), boxMidIdentityEq (yh A), ← GcdCondition_2]
       have := distLeMul_17 iA.symm (submoduleInjective _ _) (submoduleInjectiveSubmodule A) fx (hy.aevalEqU powMemMem) casesZero
         (GcdCondition_2 ▸ ((T.eqvReflInd j hj).isCentered _ eqvInProof_53).smul l) (hD _ _ eInProof_2 hZMod_27) ((uIdentity_4 (hy.aevalEqU powMemMem)).symm ▸ hν A powMemMem)
       rwa [uIdentity_4 (hy.aevalEqU powMemMem)] at this
@@ -55,7 +55,7 @@ theorem high {lam η : ℝ} {T : DigitLevelRules W n lam η} {yh : (MixedSampleS
       exact (distIdentity_2 iL.symm (realInProof_41 hNegNeZeroIdentity) (realInProof_41 hZMod_27)
         ((polynomialIffMatrixCondition (indepInProof_2 hIndepIdentity_7 (submoduleInjective_2 _ _)) (realInProof_41 hNegNeZeroIdentity) (subgroupInProof_16 hNegNeZeroIdentity) (subgroupInProof_16 hZMod_27)).2 (realInProof_41 hZMod_27))
         ((subgroupInProof_16 hNegNeZeroIdentity).mono (submoduleInjective _ _)) ((subgroupInProof_16 hZMod_27).mono (submoduleInjective_2 _ _))
-        ((hy.aevalEqU (indepIff.1 affineInProof).1).mono (submoduleInjective _ _)) (submoduleZMod_2.mono (submoduleInjective_2 _ _))).2.2
+        ((hy.aevalEqU (indepIff.1 affineInProof).1).mono (submoduleInjective _ _)) (argumentInProof_439.mono (submoduleInjective_2 _ _))).2.2
   have hIndepIdentity_15 : Indep E (pairVariables E₀ schemeIdealSheafData_4) := ((indepInProof_2 hZMod_26 (by traceDivisibilityY : IsDeterminedBy (pairVariables E₀ E) (pairVariables E E₀))).elimInProof
     hBoundedDegreeIdentity_2.symm).1.symm.mono (submoduleInjectiveSubmodule _) (by traceDivisibilityY)
   obtain ⟨powMemMem, iA⟩ := shift subInProof_14 hIndepIdentity_15 (submoduleInjective _ _)
@@ -104,17 +104,17 @@ theorem low (realInProof_31 : (p : ℝ) ^ n / q ≤ s.J⁻¹ ^ 5) (hρ : 1 ≤ �
     have instValuationSubringMax := (eqvRefl.isCentered _ hIndepIff_23).smul ρ
     have hLamEqLamSubmodule := (matrixCondition (W := W) uS.1).smul s.lamIdentity
     have algebraMapIdentity_5 : IsFixedByStabilizer (pairVariables B₁ A) (ρ • T.q j B₁) := submoduleMatrix_33 eqvRefl.eqv hIndepIff_23 (submoduleInjective _ _) ρ
-    have submoduleZMod_2 : IsFixedByStabilizer (pairVariables B₁ A) (s.lamIdentity • entropyFiltration W fun ω => A ω + B₁ ω) := submoduleMatrix_33 eqvSubmodule uS (by traceDivisibilityY) _
+    have argumentInProof_439 : IsFixedByStabilizer (pairVariables B₁ A) (s.lamIdentity • entropyFiltration W fun ω => A ω + B₁ ω) := submoduleMatrix_33 eqvSubmodule uS (by traceDivisibilityY) _
     have casesZero := (polynomialIffMatrixCondition algebraMapIdeal.symm instValuationSubringMax (submoduleMatrix_33 eqvRefl.eqv hIndepIff_23 (submoduleInjectiveSubmodule _) ρ) (submoduleMatrix_7 (submoduleMatrix_3 uS.1) s.lamIdentity)).2 hLamEqLamSubmodule
     constructor
     · have e := addIdentity_17 (eqvSmul eqvRefl.eqv ρ) s.lamIdentity (finTwoArrowEquivLinearIndependent powMemMem hIndepIff_23 i₁.symm)
       obtain ⟨n₄, rationalInProof_4⟩ := T.hLamGt j hj ρ hρ A powMemMem
       have e' := submoduleZModIdentity_10 s.lamIdentity ρ hS.eqv hIndepIdentity_74
-      have := distLeMul_17 mvPolynomialInProof_1032 (submoduleInjective_2 _ _) (submoduleInjective_2 _ _) (submoduleMatrixGt algebraMapIdentity_5 submoduleZMod_2) (submoduleMatrix_75 s.lamIdentity ρ hS.eqv hIndepIdentity_74) casesZero (e ▸ n₄)
+      have := distLeMul_17 mvPolynomialInProof_1032 (submoduleInjective_2 _ _) (submoduleInjective_2 _ _) (submoduleMatrixGt algebraMapIdentity_5 argumentInProof_439) (submoduleMatrix_75 s.lamIdentity ρ hS.eqv hIndepIdentity_74) casesZero (e ▸ n₄)
         (hD _ _ hIndepIff_23 uS) (e' ▸ hν E subInProof_14)
       rw [← e, ← e'] at this
       exact (dist_triangle _ _ _).trans (add_le_add this ((distBound_18 _ _ _).trans (Real.le_sqrt_of_sq_le rationalInProof_4)))
-    · rw [mvPolynomialEqDet, ← (distIdentity_2 mvPolynomialInProof_1032 instValuationSubringMax hLamEqLamSubmodule casesZero algebraMapIdentity_5 submoduleZMod_2 (submoduleMatrix_33 hS.eqv hValuationEqValuationIff fWImpl ρ)
+    · rw [mvPolynomialEqDet, ← (distIdentity_2 mvPolynomialInProof_1032 instValuationSubringMax hLamEqLamSubmodule casesZero algebraMapIdentity_5 argumentInProof_439 (submoduleMatrix_33 hS.eqv hValuationEqValuationIff fWImpl ρ)
         (submoduleMatrix_33 eqvSubmodule eqvInProof_51 (submoduleInjective _ _) _)).2.2, (entropyFiltration_pair_and_orthogonal_of_indep (mvPolynomialInProof_1032.mono (by traceDivisibilityY) (submoduleInjective _ _))).1, boxIdentity,
         boxIdentity]
   have i₀ : Indep (pairVariables B E') (pairVariables X E) := (iMemRules.elimInProof (iX.elimInProof hBoundedDegreeIdentity_2).2).1
@@ -137,7 +137,7 @@ theorem low (realInProof_31 : (p : ℝ) ^ n / q ≤ s.J⁻¹ ^ 5) (hρ : 1 ≤ �
   have totalDegreeIffEval := hS.totalDegreeIffEval argumentInProof_131 hValuationEqValuationIff B hComapEqHB hIndepIdentity_53
   have wrap := (submoduleZModLePow eqvInProof_51 (V := fun ω => -lieLeNorm E ω) (indepInProof_2 iX (by traceDivisibilityY)) (m := (p : ℝ) ^ n)
     fun ω => by simpa using qBound E ω).trans realInProof_31
-  have dq := isOpenMemTarget h.powBoundLamLe h.logBound_27 eqvRefl.eqv (valuationIffComap.1 (T.diagonalLePow j hj)) (indepIff.1 u₁).1
+  have dq := dist_le_of_eventProbability_le h.powBoundLamLe h.logBound_27 eqvRefl.eqv (valuationIffComap.1 (T.diagonalLePow j hj)) (indepIff.1 u₁).1
     (shift (f := fun ω => ((argumentInProof_131 ω).val : ZMod (p ^ n))) hComapEqHB hIndepIdentity_53 (by traceDivisibilityY)).1
     ((measureRealMonoSubmoduleLe fun ω hNeInProof hw => hNeInProof (by
       have := congrArg (Int.cast : ℤ → ZMod (p ^ n)) hw
@@ -186,7 +186,7 @@ theorem distLeAdd_13 (hq : Real.log (Fintype.card (ZMod q)) ≤ s.J) {m : ℝ} (
       · rw [Int.cast_sub, abs_le]
         constructor <;> linarith
     · exact ⟨dvd_zero _, by rw [Int.cast_zero, abs_zero]; linarith⟩
-  have up := isOpenMemTarget h.powBoundLamLe hq hS.eqv hS.up (indepInProof_7 eqvInProof_51 hi fVImpl).1 (posGt_3 hIndepIdentity_49)
+  have up := dist_le_of_eventProbability_le h.powBoundLamLe hq hS.eqv hS.up (indepInProof_7 eqvInProof_51 hi fVImpl).1 (posGt_3 hIndepIdentity_49)
     ((measureRealMonoSubmoduleLe fun ω hNeInProof e => hNeInProof (by simp only [mvPolynomialPolynomial_2, hV, ite_eq_left e]; push_cast; ring)).trans hat)
   linarith [dist_triangle_left (yo X) (yo (mvPolynomialPolynomial_2 (mvPolynomialPolynomial_2 X (lieLeNorm X')) fun ω => -lieLeNorm E ω)) (yo (mvPolynomialPolynomial_2 X V)),
     h.mulLeOne_3 h.lamBound_17.2]

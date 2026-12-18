@@ -21,7 +21,7 @@ namespace PairHeightOneSpectrumRangeLaData
 
 variable {s : BasisBranchData} {d : ℕ} {la : s.σ.Γ → TendstoFinsetSumCondition s.σ.g d} {X : BaseRedAlgebraMapOnFunData s.σ.g d}
   {e : Fin (corollariesLogCotangent s.σ.g d) → X.K} {C : PairHeightOneSpectrumRangeLaData la X e} {J : ℝ} {G : ℕ → ℕ} {b : ℕ}
-  (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (h : C.ValuationFilterCondition_3 J b)
+  (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (h : C.ValuationFilterCondition_3 J b)
 include hG hs h
 
 theorem ValuationFilterCondition_3.existsNumberFieldSubmodule (hT : LogConditionLeafData) (hd : d ≤ b) (he : X.SpanEqSubmoduleSpanReductionData J e) (hJImpl : X.size ≤ J)
@@ -35,13 +35,13 @@ theorem ValuationFilterCondition_3.existsNumberFieldSubmodule (hT : LogCondition
   have hg : 2 ≤ s.σ.g := s.σ.two_le
   have hk := Finset.mem_Icc.1 k.2
   set H := jump^[4] G with hPInProof_3
-  have hH : ValuationCondition H := hG.valuationConditionEffectiveForm 4
+  have hH : IsGrowthFunction H := hG.valuationConditionEffectiveForm 4
   have hupImpl : ∀ {x : ℕ} (n : ℕ), n ≤ 10 ^ 9 → x ≤ H^[n] b → x ≤ jump^[5] G b := fun n hn hx =>
     hG.xLeEffectiveForm_3 (k := 4) hn hx
   have hGH : ∀ {x : ℕ} (n : ℕ), n ≤ 10 ^ 9 → x ≤ G^[n] b → x ≤ H b := fun n hn hx =>
     hG.xLeEffectiveForm_2 (k := 1) (hG.xLeEffectiveForm hn hx) (by norm_num)
-  have hHH : ∀ {i j : ℕ}, i ≤ j → H^[i] b ≤ H^[j] b := fun hij => hH.powLeSize hij le_rfl
-  have expInProof_149 : ∀ {j : ℕ}, 1 ≤ j → H b ≤ H^[j] b := fun hj => hH.powLeSize (i := 1) hj le_rfl
+  have hHH : ∀ {i j : ℕ}, i ≤ j → H^[i] b ≤ H^[j] b := fun hij => hH.iterate_mono hij le_rfl
+  have expInProof_149 : ∀ {j : ℕ}, 1 ≤ j → H b ≤ H^[j] b := fun hj => hH.iterate_mono (i := 1) hj le_rfl
   have hg0 : s.σ.g ≤ G^[0] b := hs.model.genusImpl
   have hgb : s.σ.g ≤ G^[5] b := hG.lamInProof_2 5 hs.model.genusImpl
   have hdb : d ≤ G^[5] b := hG.lamInProof_2 5 hd
@@ -57,9 +57,9 @@ theorem ValuationFilterCondition_3.existsNumberFieldSubmodule (hT : LogCondition
   have hΦ : Nat.card s.ArithmeticCarrierCarrier ≤ H b := hGH 4 (by norm_num) (hs0.cardLePow_15 hG)
   have hB : s.logInProof_14 ≤ H b := hGH 20 (by norm_num) (hs0.logLePow_30 hG)
   have hn : s.σ.irredInProof * s.β.d ≤ H b :=
-    hGH 4 (by norm_num) (hG.mulLeMax (hs.model.powBoundInProof_39 hG (i := 0)) (hG.lamInProof_2 3 hs.branch.degree))
+    hGH 4 (by norm_num) (hG.mul_le_iterate_succ (hs.model.powBoundInProof_39 hG (i := 0)) (hG.lamInProof_2 3 hs.branch.degree))
   have hkH : k.1 ≤ H b := hGH 5 (by norm_num) hkbImpl
-  have hBDvdH : b ≤ H b := hH.bLePow 1 b
+  have hBDvdH : b ≤ H b := hH.le_iterate 1 b
   have hnDImpl : s.σ.irredInProof * s.β.d * (k.1 * s.irredInProof_3) ≤ s.logInProof_14 := by
     have hk' : k.1 ≤ 8 * s.σ.irredInProof + 2 := by
       unfold DepTauCardDepData.irredInProof
@@ -114,9 +114,9 @@ theorem ValuationFilterCondition_3.existsNumberFieldSubmodule (hT : LogCondition
       (by rw [Nat.card_fin]; exact hm.trans (expInProof_149 (by norm_num))) modularGroup fun c => (hu1 c).mono (expInProof_149 (by norm_num))).mono ?_
     refine hupImpl 5 (by norm_num) ?_
     rw [Function.iterate_succ_apply']
-    exact (hG.xLeEffectiveForm (n := 2) (by norm_num) le_rfl).trans (hG.jumpLeRoot 1 3 _)
-  · obtain ⟨hpos, differentiableOnEqExp⟩ := hlam a
-    refine ⟨hpos, differentiableOnEqExp.trans ?_⟩
+    exact (hG.xLeEffectiveForm (n := 2) (by norm_num) le_rfl).trans (hG.jump_iterate_le_add 1 3 _)
+  · obtain ⟨hpos, argumentInProof_397⟩ := hlam a
+    refine ⟨hpos, argumentInProof_397.trans ?_⟩
     rw [max_eq_right hJ1]
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast hQ) (zero_le_one.trans hJ1)
 

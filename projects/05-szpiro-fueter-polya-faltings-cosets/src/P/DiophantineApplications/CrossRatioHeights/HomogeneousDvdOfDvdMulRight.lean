@@ -14,10 +14,10 @@ private theorem pEqMul_2 {F : Type} [Field F] {δ : ℕ} {P f : MvPolynomial (Fi
   obtain ⟨q, rfl⟩ := hd
   by_cases h0 : f * q = 0
   · exact ⟨0, by rw [h0, C_0, zero_mul]⟩
-  have rEqZero : f ≠ 0 := left_ne_zero_of_mul h0
+  have argumentInProof_438 : f ≠ 0 := left_ne_zero_of_mul h0
   have hq0Impl : q ≠ 0 := right_ne_zero_of_mul h0
-  have hdegImpl := totalDegree_mul_of_isDomain rEqZero hq0Impl
-  rw [hP.totalDegree h0, hf.totalDegree rEqZero] at hdegImpl
+  have hdegImpl := totalDegree_mul_of_isDomain argumentInProof_438 hq0Impl
+  rw [hP.totalDegree h0, hf.totalDegree argumentInProof_438] at hdegImpl
   have hq : q = C (q.coeff 0) := totalDegree_eq_zero_iff_eq_C.mp (by omega)
   exact ⟨q.coeff 0, by rw [mul_comm, ← hq]⟩
 

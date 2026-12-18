@@ -30,8 +30,8 @@ theorem sumBound_10 (u : M.F) : ∑ v ∈ C, conePairing u (z v) ≤ conePairing
   exact this
 
 open Classical in
-theorem cardIdentity_13 {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ C, RadialMetricAction.IdealIndRenameBindData n n' (z v)) :
-    RadialMetricAction.IdealIndRenameBindData n n' (fibZMod p C z s) ∧
+theorem cardIdentity_13 {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ C, RadialMetricAction.ConePairingsCancelAt n n' (z v)) :
+    RadialMetricAction.ConePairingsCancelAt n n' (fibZMod p C z s) ∧
       ∀ a ∈ C, fibZMod p C (fun v => if v = a then z v ⊞₂ n else z v) s = fibZMod p C z s ⊞₂ n := by
   have comapBound := subfieldInvFunMem_2 fun v hvImpl => (L2Filtration.IsOpposite.sEqStep hn _).2 (hk v hvImpl)
   refine ⟨(L2Filtration.IsOpposite.sEqStep hn _).1 (onePointLab p _ _ _ hn comapBound), fun a ha => ?_⟩
@@ -57,7 +57,7 @@ theorem cardIdentity_18 {P : Set M.F} (hP : SmulBoxSpanDisjointUnionRightData P)
         split_ifs
         exacts [hP.box _ (hz v hvImpl) _ (hx v).mem, hz v hvImpl]
       refine ⟨y ⊞₂ x a, (hy.box hP (hx a)).congr fun u _ => by rw [Finset.sum_insert ha, add_comm], ?_⟩
-      rw [← RadialMetricAction.IdealIndRenameBindData.elimInProof topInProof (cardIdentity_13 topInProof fun v hvImpl => par _ (hz v hvImpl)).1 (par y hy.mem), ← e,
+      rw [← RadialMetricAction.ConePairingsCancelAt.elimInProof topInProof (cardIdentity_13 topInProof fun v hvImpl => par _ (hz v hvImpl)).1 (par y hy.mem), ← e,
         ← (cardIdentity_13 topInProof fun v hvImpl => par _ (mem v hvImpl)).2 a (hD (Finset.mem_insert_self a D))]
       refine memMapInvFunEq fun v _ => ?_
       by_cases hvImpl : v = a

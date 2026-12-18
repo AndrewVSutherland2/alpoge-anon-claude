@@ -292,11 +292,11 @@ public theorem unfoldUsin : ValuationConditionCondition_51 := by
   · classical
     obtain ⟨L₁, _, _, a₁, y₁, F₁, _, _, ρ₁, ψ₁, hy₁, hζ₁, hLogHeightIdentity_5, hCoord_4, hIsClosedEqIsClosedOfMemIrreducible, hS₁, -⟩ :=
       hAddOrderOfEqN g M hM τ hE hτ E t ht hg (insert φ (insert φ₀ (Finset.univ.image x ∪ Finset.univ.image x₀)))
-    obtain ⟨φ', x', m, hφ', hx', -, hm, charZeroSubEqZero⟩ :=
+    obtain ⟨φ', x', m, hφ', hx', -, hm, argumentInProof_395⟩ :=
       flatLeCard hCoeffMemL hAB hIsClosedEqIsClosedOfMemIrreducible hreg.1 hreg.2.1 (hS₁ (by simp)) (fun j => hS₁ (by simp))
     obtain ⟨hHm_9, x₀', m', hHm_3, hValueNeZero_42, -, hm', hDistEqBy_6⟩ :=
       flatLeCard hCoeffMemL hAB hIsClosedEqIsClosedOfMemIrreducible hspecInProof_2.1 hspecInProof_2.2.1 (hS₁ (by simp)) (fun j => hS₁ (by simp))
-    have r : m.Regular := regularInProof_4 hSLImpl a₁ m fun σ => by rw [charZeroSubEqZero]; exact hreg.2.2 σ
+    have r : m.Regular := regularInProof_4 hSLImpl a₁ m fun σ => by rw [argumentInProof_395]; exact hreg.2.2 σ
     have r' : m'.Regular := regularInProof_4 hSLImpl a₁ m' fun σ => by rw [hDistEqBy_6]; exact hspecInProof_2.2.2 σ
     obtain ⟨k, -, hk⟩ := injectiveAlgebraMap_25 g M hM d₂ τ hS L₁ _ y₁ hy₁ hζ₁ hLogHeightIdentity_5 F₁ ρ₁ hCoord_4 m m' r r'
     refine ⟨a₁ k, ?_⟩
@@ -316,7 +316,7 @@ public theorem unfoldUsin : ValuationConditionCondition_51 := by
     obtain ⟨L₁, _, _, a₁, y₁, F₁, _, _, ρ₁, ψ₁, hy₁, hζ₁, hLogHeightIdentity_5, hCoord_4, hIsClosedEqIsClosedOfMemIrreducible, hS₁, -⟩ :=
       hAddOrderOfEqN g M hM τ hE hτ E t ht hg
         (insert φ (insert (algebraMap AlgebraicClosureCarrier E c * φ₀) (Finset.univ.image x ∪ Finset.univ.image x₀)))
-    obtain ⟨φ', x', m, hφ', hx', hEvalNeAevalEqEval, hm, charZeroSubEqZero⟩ :=
+    obtain ⟨φ', x', m, hφ', hx', hEvalNeAevalEqEval, hm, argumentInProof_395⟩ :=
       flatLeCard hCoeffMemL hAB hIsClosedEqIsClosedOfMemIrreducible hx hφ (hS₁ (by simp)) (fun j => hS₁ (by simp))
     obtain ⟨u, x₀', m', hu, hValueNeZero_42, -, hm', hDistEqBy_6⟩ :=
       flatLeCard hCoeffMemL hAB hIsClosedEqIsClosedOfMemIrreducible hspecInProof_2.1 hc0 (hS₁ (by simp)) (fun j => hS₁ (by simp))
@@ -333,6 +333,6 @@ public theorem unfoldUsin : ValuationConditionCondition_51 := by
       rw [hφ', hx', hu, hValueNeZero_42]
       exact he
     have hExpBound_8 := hSA g M hM d₃ τ hS L₁ _ y₁ hy₁ hζ₁ hLogHeightIdentity_5 F₁ ρ₁ hCoord_4 m m' r' hValuationIff (σ.comp a₁)
-    rw [← evalEqNatDegree σ, ← charZeroSubEqZero, ← hDistEqBy_6, hExpBound_8]
+    rw [← evalEqNatDegree σ, ← argumentInProof_395, ← hDistEqBy_6, hExpBound_8]
 
 end Arithmetic.AbelianHeights.Dual

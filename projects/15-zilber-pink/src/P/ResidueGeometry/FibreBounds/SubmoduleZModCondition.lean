@@ -118,7 +118,7 @@ theorem addMonoidAlgebraEqSupport (hR : BaseSubmoduleZModBotData ζ ξ κ) {A A'
   exact (pow_left_inj₀ (valueNonneg _) (valueNonneg _) two_ne_zero).1 e
 
 omit [NeZero p] in
-theorem distBound_35 (lim : PrimeSubfieldCondition_2) {x y : W.M.F} {ε : ℝ} (hε : 0 ≤ ε) (h : PrimePowerModules.CondSuccCondition x y ε) :
+theorem distBound_35 (lim : PrimeSubfieldCondition_2) {x y : W.M.F} {ε : ℝ} (hε : 0 ≤ ε) (h : PrimePowerModules.ShiftClose x y ε) :
     dist x y ≤ ε :=
   (lim p W.M fun _ => x).2.2 x y ε W.mass hε h
 

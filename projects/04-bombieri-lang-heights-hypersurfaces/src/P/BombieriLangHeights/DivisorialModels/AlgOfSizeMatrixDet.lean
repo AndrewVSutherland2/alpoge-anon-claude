@@ -56,15 +56,15 @@ theorem gBound_2 {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)} (hP : Alge
       fun i j hij => hT (Fin.pred_inj.mp hij)
   omega
 
-theorem algOfSizeMatrixDet {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeCalculus.ModelCondition G) {g : ℕ} {P : Pair}
+theorem algOfSizeMatrixDet {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL : SizeCalculus.ModelCondition G) {g : ℕ} {P : Pair}
     {T : Fin P.n → Fin (P.M + 1)} (hP : AlgebraicIndependentAlgOfSize g P T) (hT : HeightBounds.ArithmeticEffectiveFormCondition P T) {b : P.K} {u : Fin P.n → P.K}
     (hb : AlgOfSize g (P.x ∘ T) b) (hu : ∀ i, AlgOfSize g (P.x ∘ T) (u i)) :
     AlgOfSize (G^[3] g) (P.x ∘ T) (P.matrixDet u) ∧ AlgOfSize (G^[4] g) (P.x ∘ T) (b * P.matrixDet u) := by
   classical
   have hn := gBound_2 hP
   let E : FieldCharZeroCharZeroQuotData := ⟨P.K, Fin P.n, P.x ∘ T, hP.2.1⟩
-  have h2 : g ≤ G^[2] g := hG.bLePow 2 g
-  have h3 : g ≤ G^[3] g := hG.bLePow 3 g
+  have h2 : g ≤ G^[2] g := hG.le_iterate 2 g
+  have h3 : g ≤ G^[3] g := hG.le_iterate 3 g
   have hfam : ∀ j, E.FamImpl g fun i => P.aevalEqPolynomial j (E.y i) := by
     intro j
     refine ⟨by change Fintype.card (Fin P.n) ≤ g; rw [Fintype.card_fin]; exact hn,

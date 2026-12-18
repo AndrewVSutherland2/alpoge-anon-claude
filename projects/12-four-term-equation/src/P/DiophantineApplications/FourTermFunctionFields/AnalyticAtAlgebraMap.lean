@@ -5,7 +5,7 @@ open Arithmetic.ValuationComplexes Classical
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
 
-theorem expIff {w : Valuation F Γ} {δ q : F → F} (ap : IsHomogeneousSubalgebraCondition 2 w δ) (fr : BoundMaxOfFnData w δ q) (n2Impl : (2 : F) ≠ 0) {g h c : F}
+theorem expIff {w : Valuation F Γ} {δ q : F → F} (ap : IsApproximateDerivation 2 w δ) (fr : BoundMaxOfFnData w δ q) (n2Impl : (2 : F) ≠ 0) {g h c : F}
     (hg : g ≠ 0) (hh : h ≠ 0) {Y : Γ} (h1 : w (c * jjImpl D δ g h) ≤ Y) (h2 : w (c * subringIdentity D g) ≤ Y) (h3 : w (c * subringIdentity D h) ≤ Y) :
     w (c ^ 2 * natDegreeIdentity D δ q (-g) h) ≤ Y ^ 2 := by
   have d0 : δ 0 = 0 := by simpa using ap.add 0 0
@@ -40,13 +40,13 @@ theorem analyticAtAlgebraMap (hD : SubmonoidEndNonnegativeCondition) : LocValCon
   have hSuccAboveIdentity := lt v2 (primrecGtUnpair ▸ analyticAtInProof)
   have factorialBound : ∀ {a b : F}, w a < maxCoordinateValuation w u → w b = maxCoordinateValuation w u → w (a + b) = maxCoordinateValuation w u := fun ha hb =>
     (w.map_add_eq_of_lt_right (hb ▸ ha)).trans hb
-  have small : ∀ {G f k : F}, (∏ i, u i) ^ 2 * G ^ 7 / u 0 = f * k → w f < 1 → w k ^ 7 ≤ dEqAdd D w δ u → isUnitIffEval w u G < dEqAdd D w δ u :=
+  have small : ∀ {G f k : F}, (∏ i, u i) ^ 2 * G ^ 7 / u 0 = f * k → w f < 1 → w k ^ 7 ≤ wronskianThreshold D w δ u → isUnitIffEval w u G < wronskianThreshold D w δ u :=
     fun e hf hk => by
       rw [isUnitIffEval, e, map_mul, mul_pow]
       exact (mul_le_mul_right hk _).trans_lt
         (mul_lt_of_lt_one_left (zero_lt_iff.2 subIsSymm.1) (pow_lt_one₀ zero_le' hf (by norm_num)))
   have valuationIdentity_7 : ∀ G, isUnitIffEval w u G = (w ((∏ i, u i) ^ 2 / u 0) * w G ^ 7) ^ 7 := prodIdentity_10 w u 1
-  have R : (maxWronskianRatio D w u * pairedWronskianRatio D w u) ^ 7 ≤ dEqAdd D w δ u := by
+  have R : (maxWronskianRatio D w u * pairedWronskianRatio D w u) ^ 7 ≤ wronskianThreshold D w δ u := by
     by_cases z : pairedWronskianRatio D w u < maxWronskianRatio D w u
     · rw [subIsSymm.2.2 z]; exact le_max_of_le_left (le_max_left _ _)
     have nz : ¬ NonnegativeMaxNonnegativeCondition D w u := by
@@ -54,16 +54,16 @@ theorem analyticAtAlgebraMap (hD : SubmonoidEndNonnegativeCondition) : LocValCon
       have := (hD K F D _ (s.cardLeFactorial (Equiv.swap 1 i.succ)) w (by rw [unfoldProdCongrEq]; exact hi)).1
       rw [maxIdentityEq] at this
       fin_cases i
-      · exact z (by rw [toFunInvFun, pairedWronskianRatio, unfoldValuationEq, unfoldValuationEq] at hi; exact hi)
+      · exact z (by rw [pairSwapped, pairedWronskianRatio, unfoldValuationEq, unfoldValuationEq] at hi; exact hi)
       · exact this.ne (factorialBound analyticAtInProof primrecGtUnpair)
       · exact this.ne (factorialBound analyticAtInProof wittVector)
     have : pairedWronskianRatio D w u ≤ maxWronskianRatio D w u := max_le (leSupMemUnivLe_3 _ _ _ _) (leSupMemUnivLe_3 _ _ _ _)
     calc _ ≤ (maxWronskianRatio D w u * maxWronskianRatio D w u) ^ 7 := by gcongr
       _ = maxWronskianRatio D w u ^ 14 := by rw [← sq, ← pow_mul]
-      _ ≤ dEqAdd D w δ u := by rw [dEqAdd, dif_neg nz]; exact pow_le_pow_left₀ zero_le' (le_max_left _ _) _
-  have R' : ∀ i j k l, pp D w u k l ≤ pairedWronskianRatio D w u → w (analyticAtIdentity D u i j 3 * analyticAtIdentity D u k l 3) ^ 7 ≤ dEqAdd D w δ u := fun i j k l h =>
+      _ ≤ wronskianThreshold D w δ u := by rw [wronskianThreshold, dif_neg nz]; exact pow_le_pow_left₀ zero_le' (le_max_left _ _) _
+  have R' : ∀ i j k l, pp D w u k l ≤ pairedWronskianRatio D w u → w (analyticAtIdentity D u i j 3 * analyticAtIdentity D u k l 3) ^ 7 ≤ wronskianThreshold D w δ u := fun i j k l h =>
     le_trans (by rw [map_mul, ← unfoldMapPowEq wittVector, ← unfoldMapPowEq wittVector]; gcongr; exact leSupMemUnivLe_3 _ _ _ _) R
-  suffices h : ∃ E' M, GamEquivCondition D w δ q u E' ∧ isUnitIffEval w u (E' - M) < dEqAdd D w δ u ∧
+  suffices h : ∃ E' M, GamEquivCondition D w δ q u E' ∧ isUnitIffEval w u (E' - M) < wronskianThreshold D w δ u ∧
       w M = w (subringIdentity D (u 1 / u 3) * subringIdentity D (u 0 / u 1) / u 2) by
     obtain ⟨E', M, i', c, m⟩ := h
     have a := (((hN K F D u s w δ q h2 ap fr).2 E' i').2 σ E hValueNonneg_29 hBoundedDegreeIdentity_2).trans_lt
@@ -96,9 +96,9 @@ theorem analyticAtAlgebraMap (hD : SubmonoidEndNonnegativeCondition) : LocValCon
       generalize natDegreeIdentity D δ q _ _ = f; generalize subringIdentity D (u 1 / u 3) = x; generalize subringIdentity D (u 0 / u 1) = y
       field_simp; ring
     have Z := subIsSymm.2.2 N.1
-    have key : ∀ y : F, isUnitIffEval w u (y ^ 2 * (u 3 ^ 2 / (u 0 * u 2 ^ 2))) < dEqAdd D w δ u → w (u 1 * nonnegativeMaxNonnegative D δ u) ≤ w y →
+    have key : ∀ y : F, isUnitIffEval w u (y ^ 2 * (u 3 ^ 2 / (u 0 * u 2 ^ 2))) < wronskianThreshold D w δ u → w (u 1 * nonnegativeMaxNonnegative D δ u) ≤ w y →
         w ((u 0 + u 1) / u 3 * subringIdentity D (u 1 / u 3)) ≤ w y → w (u 0 * subringIdentity D (u 0 / u 1) / u 3) ≤ w y →
-        isUnitIffEval w u (gam_3 D δ q u / u 0 - u 3 / u 2 * (subringIdentity D (u 1 / u 3) * subringIdentity D (u 0 / u 1) / u 2)) < dEqAdd D w δ u := fun y h a b c => by
+        isUnitIffEval w u (gam_3 D δ q u / u 0 - u 3 / u 2 * (subringIdentity D (u 1 / u 3) * subringIdentity D (u 0 / u 1) / u 2)) < wronskianThreshold D w δ u := fun y h a b c => by
       have := expIff (D := D) ap fr n2Impl (div_ne_zero v1 v3) (div_ne_zero hValuePos_27 v3) (c := (u 0 + u 1) / u 3)
         (by convert a using 2; unfold nonnegativeMaxNonnegative; generalize jjImpl D δ _ _ = j; field_simp) b (rangeLeStar ▸ w.map_add_le b c)
       refine lt_of_le_of_lt ?_ h
@@ -135,7 +135,7 @@ theorem analyticAtAlgebraMap (hD : SubmonoidEndNonnegativeCondition) : LocValCon
     rcases le_total x y with a | a
     · exact (le_total z y).elim (c2 a) fun b => c3Impl (a.trans b) b
     · exact (le_total z x).elim (c1 a) fun b => c3Impl b (a.trans b)
-  · have t0 : toFunInvFun 0 u = u := by ext i; simp [toFunInvFun]
+  · have t0 : pairSwapped 0 u = u := by ext i; simp [pairSwapped]
     have i2Impl : GamEquivCondition D w δ q (u ∘ Equiv.swap 0 2) (prodMemF D δ q (u ∘ Equiv.swap 0 2) / u 2) := by
       refine .inr ⟨fun i c => ?_,    .inl ⟨by rw [maxIdentityEq]; exact primrecGtUnpair, rfl⟩⟩
       fin_cases i
@@ -144,7 +144,7 @@ theorem analyticAtAlgebraMap (hD : SubmonoidEndNonnegativeCondition) : LocValCon
       · obtain ⟨a, b, c⟩ := c
         have e : w (u 0 + u 1) = w   (u 2 + u 3) := by
           rw [show u 0 + u 1 = -(u   2 + u 3) by linear_combination s.castAddEqV, w.map_neg]
-        rw [toFunInvFun, unfoldProdCongrEq, unfoldProdCongrEq, pairedWronskianRatio, unfoldValuationEq, unfoldValuationEq, unfoldValuationEq, unfoldValuationEq, max_comm] at a
+        rw [pairSwapped, unfoldProdCongrEq, unfoldProdCongrEq, pairedWronskianRatio, unfoldValuationEq, unfoldValuationEq, unfoldValuationEq, unfoldValuationEq, max_comm] at a
         exact N ⟨a, e.trans_lt c,    e.trans_lt b⟩
     have b2Impl := ((hN K F D _ (s.cardLeFactorial _) w δ q h2 ap fr).2 _ i2Impl).1
     rw [subIsSymm.2.1, isUnitIffEval, show ∏ i, (u ∘ Equiv.swap 0 2) i = ∏ i, u i from Equiv.prod_comp _ u] at b2Impl

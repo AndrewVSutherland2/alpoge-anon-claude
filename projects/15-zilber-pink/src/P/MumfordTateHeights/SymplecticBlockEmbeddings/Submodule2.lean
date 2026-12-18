@@ -19,13 +19,13 @@ theorem submoduleInProof_395 (l1 : SiegelModularVarieties.ComplexStructureFacts)
     (dimInProof_2 : F.LieValuationPrimesCondition) (t1 : CoreConditionSpanInsertCondition) {S : EvenAevalIdentityValuationData} (pl : ValuationSubringComapCondition) (submoduleInProof_36 : AdelicGaloisAction.ValuationPrimesExpSymCondition) (ge : SubfieldSubringCondition S) {D : Dt} {U₀ : CoeffConstantZeroCondition D.n} {c₀ matrixInProof_11 subalgebraMatrixOfReal gam_2 cF R₁ : ℕ}
     (injectiveIdentity : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialPrime_2 D c₀) (re : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialPrime_3 D matrixInProof_11) (mvPolynomialSubring : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.subalgebraInProof_47 S D subalgebraMatrixOfReal) (tor : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomial_6 S D U₀ gam_2) (fl : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialMem_2 S D U₀ cF)
     (avImpl : ∀ g ≤ matrixInProof_11, inlInr_2 R₁ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialPrime S D g)) (sp : ∀ g ≤ R₁, inlInr_2 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialSubmodule g)) (lc : ∀ g ≤ R₁, inlInr_2 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialMem_3 D g c₀))
-    (r₀ : R₁ ≤ R₀) (_ : subalgebraMatrixOfReal ≤ R₀) (_ : gam_2 ≤ R₀) (_ : cF ≤ R₀) (_ : (isKillingDistinct D.L ℤ).det.natAbs ≤ R₀) : submoduleInProof_35 30 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialMem S D U₀) := by
+    (r₀ : R₁ ≤ R₀) (_ : subalgebraMatrixOfReal ≤ R₀) (_ : gam_2 ≤ R₀) (_ : cF ≤ R₀) (_ : (killingMatrix D.L ℤ).det.natAbs ≤ R₀) : submoduleInProof_35 30 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialMem S D U₀) := by
   classical
   choose! isAdicCompleteIdeal_2 A₀ avImpl using avImpl
   choose! cS S₀ sp using sp
   choose! algebraMapInProof L₀ lc using lc
   obtain ⟨E, E₀, hE⟩ : ∃ E ≤ PureShimuraBounds.A 20 R₀, ∀ p ≤ matrixInProof_11, ∀ q ≤ isAdicCompleteIdeal_2 p, ((algebraMapInProof q).factorial + (gam_2 + gam_2 + (1 + isAdicCompleteIdeal_2 p +
-      (cF + 2) * isAdicCompleteIdeal_2 p + (q + q + 1) + 2) * cS q + (isAdicCompleteIdeal_2 p).factorial + ((isKillingDistinct D.L ℤ).det.natAbs + subalgebraMatrixOfReal))) * algebraMapInProof q ≤ E :=
+      (cF + 2) * isAdicCompleteIdeal_2 p + (q + q + 1) + 2) * cS q + (isAdicCompleteIdeal_2 p).factorial + ((killingMatrix D.L ℤ).det.natAbs + subalgebraMatrixOfReal))) * algebraMapInProof q ≤ E :=
     ⟨_, le_rfl, fun p p₀ q q₀ => by
       have := (A₀ p p₀).trans r₀
       have := q₀.trans this
@@ -55,7 +55,7 @@ theorem submoduleInProof_395 (l1 : SiegelModularVarieties.ComplexStructureFacts)
   have lm : V ⊔ U ≤ D.subDep y := d.2.2.1.trans_le (le_sup_right.trans s1.ge)
   have key : ∀ l : N.primeFactors, ∃ (H : Subgroup (matrixInProof_61 k')) (k₁ : snocLast), H.index ≠ 0 ∧ H.index ≤ g + g + 1 ∧ FixingSubgroupLe H k₁ ∧
       ∃ (_ : Fact l.1.Prime) (P : valuationSubringInProof l), ∀ k₂ b, k' ≤ k₂ → FixingSubgroupLe H k₂ → b ≤ (Module.finrank ℚ k' * (g + g + 1) ^ N.primeFactors.card + 2) ^ cS g →
-        submoduleAddSubmonoid U ρ τ k₂ b → submonoidInProof_5 D.L P.O (((algebraMapInProof g).factorial * (t * t' * b * (isAdicCompleteIdeal_2 g₀).factorial * ((isKillingDistinct D.L ℤ).det.natAbs * N') : ℕ)) ^ algebraMapInProof g)
+        submoduleAddSubmonoid U ρ τ k₂ b → submonoidInProof_5 D.L P.O (((algebraMapInProof g).factorial * (t * t' * b * (isAdicCompleteIdeal_2 g₀).factorial * ((killingMatrix D.L ℤ).det.natAbs * N') : ℕ)) ^ algebraMapInProof g)
           (integralBound U) := fun l => by
     have := Fact.mk (Nat.prime_of_mem_primeFactors l.2)
     obtain ⟨P⟩ := (pl l).1
@@ -79,7 +79,7 @@ theorem submoduleInProof_395 (l1 : SiegelModularVarieties.ComplexStructureFacts)
   obtain ⟨b, b1Impl, b2Impl⟩ := sp g (g1.trans (A₀ _ g0Impl)) k₂ τ _ (pMemIdeal _ le' addBound_2.1) (valuationPrimes_2 l1 u.re) (singleLeSumMemUniv addBound_3 u ((dimInProof_2 D U y).2 d.2.1).2.1 (le_sup_right.trans lm))
   replace b1Impl := b1Impl.trans (Nat.pow_le_pow_left (Nat.add_le_add_right kLeFinrank 2) _)
   have b0Impl := b2Impl.1.1
-  have d0 := (Int.natAbs_pos (a := (isKillingDistinct D.L ℤ).det)).2 fun z => detNeZero (R := ℚ) D.mem (by rw [mulLeCast ℚ, ← RingHom.map_det, z, map_zero])
+  have d0 := (Int.natAbs_pos (a := (killingMatrix D.L ℤ).det)).2 fun z => detNeZero (R := ℚ) D.mem (by rw [mulLeCast ℚ, ← RingHom.map_det, z, map_zero])
   have n0 := n1.1
   have o : (1 : ℝ) ≤ 2 ^ N.primeFactors.card := one_le_pow₀ one_le_two
   have idealQuotient := le_mul_of_one_le_right (zero_le_two.trans logLeSubmodule) o

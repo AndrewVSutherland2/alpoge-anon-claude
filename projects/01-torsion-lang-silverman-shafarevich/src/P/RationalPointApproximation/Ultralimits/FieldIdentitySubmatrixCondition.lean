@@ -56,12 +56,12 @@ theorem sumEqSubmodule (h : L.LamLowDepData) : FieldIdentitySubmatrixCondition L
     rw [LiftData.h, le_div_iff₀ (by positivity), mul_comm]
     exact mul_le_mul_of_nonneg_right (by nlinarith [pow_le_pow_right₀ U1Impl (show 3 ≤ 30 by norm_num)]) (by linarith)
   have top : L.top = (L.U : ℝ) ^ 4 * L.h := by rw [LiftData.top, LiftData.h]; field_simp
-  have valueNeZero_2 : 0 ≤ L.μ₁ := le_trans (by positivity) l₃
+  have argumentInProof_443 : 0 ≤ L.μ₁ := le_trans (by positivity) l₃
   obtain ⟨ε, hε⟩ : ∃ ε, ε = L.ε := ⟨_, rfl⟩
   have hAevalIdentity_11 : (L.S.lam : ℝ) = (L.U : ℝ) ^ 5 * ε := by rw [hε, LiftData.ε]; field_simp
   have hPowEqLeOfMulLeMulLeft : (L.U : ℝ) ^ 25 ≤ ε := le_of_mul_le_mul_left (by rw [← hAevalIdentity_11, ← pow_add]; exact lam) (pow_pos (by linarith) 5)
   have ε0 : 0 < ε := by linarith [one 25]
-  refine ⟨⟨hm ▸ coeffIffRange, ?_, ?_, by exact_mod_cast hLeTransIdentity_14⟩, ?_, ⟨by linarith, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, valueNeZero_2⟩, ⟨hε ▸ ε0, ?_, ?_⟩, ?_⟩
+  refine ⟨⟨hm ▸ coeffIffRange, ?_, ?_, by exact_mod_cast hLeTransIdentity_14⟩, ?_, ⟨by linarith, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, argumentInProof_443⟩, ⟨hε ▸ ε0, ?_, ?_⟩, ?_⟩
   · exact lt_of_le_of_lt (Nat.mul_le_mul_left 2 (hm ▸ mU (by norm_num))) pm
   · have e := Real.pow_div_factorial_le_exp L.U (by positivity) 10
     rw [← hm]
@@ -107,7 +107,7 @@ theorem sumEqSubmodule (h : L.LamLowDepData) : FieldIdentitySubmatrixCondition L
     linarith
   · rw [← hm]
     linarith [pow_le_pow_right₀ U1Impl (show 6 ≤ 36 by norm_num)]
-  · exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right (by nlinarith) valueNeZero_2) l₄
+  · exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right (by nlinarith) argumentInProof_443) l₄
   · rw [← hm]
     exact le_trans (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_right (by linarith) L.S.hValuePos_2.le)) tr
   · have s : √(2 * L.S.κ) ≤ L.S.lam := Real.sqrt_le_iff.2 ⟨valueNeZero_21.le, by nlinarith⟩

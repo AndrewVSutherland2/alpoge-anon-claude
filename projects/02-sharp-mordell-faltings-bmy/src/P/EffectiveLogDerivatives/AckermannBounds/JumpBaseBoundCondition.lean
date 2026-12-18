@@ -4,7 +4,7 @@ import P.EffectiveLogDerivatives.AckermannBounds.VojtaBoundBlockSize
 namespace Arithmetic.Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory
 open Arithmetic.E Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives
 
-def ValuationConditionCondition_17 : Prop := ValuationCondition ackInProof
+def ValuationConditionCondition_17 : Prop := IsGrowthFunction ackInProof
 
 def ComputableCondition_54 : Prop := Computable ackInProof
 

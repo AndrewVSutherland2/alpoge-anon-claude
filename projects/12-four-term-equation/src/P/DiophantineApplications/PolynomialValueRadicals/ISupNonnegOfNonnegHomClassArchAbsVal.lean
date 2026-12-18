@@ -396,20 +396,20 @@ theorem discrDivisibility {F : Type} [Field F] [NumberField F] (n : ℕ) (Ψ : M
 theorem logLeFinrank_7 {F : Type} [Field F] [NumberField F] (n : ℕ) (hn : 1 ≤ n) (f : Polynomial ℤ)
     (hf : MatrixDerivationCondition n f) (x : F) (h0 : Polynomial.aeval x f = 0) : ht x ≤ boundRange n := by
   obtain ⟨hsep, hdegImpl, hcoefImpl⟩ := hf
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     intro h
     rw [h, Polynomial.map_zero] at hsep
     exact Polynomial.not_separable_zero hsep
-  have hm := oneLeNatDegree f rEqZero x h0
+  have hm := oneLeNatDegree f argumentInProof_438 x h0
   have hlead : ((f.leadingCoeff).natAbs : ℝ) ≤
       ∑ i ∈ Finset.range (f.natDegree + 1), ((f.coeff i).natAbs : ℝ) :=
     Finset.single_le_sum (f := fun i ↦ ((f.coeff i).natAbs : ℝ)) (fun _ _ ↦ by positivity)
       (Finset.self_mem_range_succ _)
   have hS1 : (1 : ℝ) ≤ ∑ i ∈ Finset.range (f.natDegree + 1), ((f.coeff i).natAbs : ℝ) :=
-    le_trans (Nat.one_le_cast.mpr (Int.natAbs_pos.mpr (Polynomial.leadingCoeff_ne_zero.mpr rEqZero)))
+    le_trans (Nat.one_le_cast.mpr (Int.natAbs_pos.mpr (Polynomial.leadingCoeff_ne_zero.mpr argumentInProof_438)))
       hlead
   have hla : (f.leadingCoeff : F) ≠ 0 :=
-    Int.cast_ne_zero.mpr (Polynomial.leadingCoeff_ne_zero.mpr rEqZero)
+    Int.cast_ne_zero.mpr (Polynomial.leadingCoeff_ne_zero.mpr argumentInProof_438)
   have honeImpl : (![1] : Fin 1 → F) ≠ 0 := by
     intro h1
     have := congrFun h1 0
@@ -445,7 +445,7 @@ theorem logLeFinrank_7 {F : Type} [Field F] [NumberField F] (n : ℕ) (hn : 1 �
     gcongr
   have hpowImpl : ((6 * n ^ 2 + 1 : ℕ) : ℝ) * (oneLeMulOfOneLeOfOneLe_3 n : ℝ) ≤ 2 ^ boundRange n := by
     exact_mod_cast oneBound_30 n hn
-  have differentiableOnEqExp : Real.log (∑ i ∈ Finset.range (f.natDegree + 1), ((f.coeff i).natAbs : ℝ)) ≤
+  have argumentInProof_397 : Real.log (∑ i ∈ Finset.range (f.natDegree + 1), ((f.coeff i).natAbs : ℝ)) ≤
       boundRange n := by
     calc _ ≤ Real.log (2 ^ boundRange n) := Real.log_le_log (by linarith) (hsum.trans hpowImpl)
       _ = boundRange n * Real.log 2 := by rw [Real.log_pow]
@@ -453,7 +453,7 @@ theorem logLeFinrank_7 {F : Type} [Field F] [NumberField F] (n : ℕ) (hn : 1 �
       _ = boundRange n := mul_one _
   unfold ht
   rw [logHeight₁_eq_logHeight, div_le_iff₀ hd]
-  linarith [mul_le_mul_of_nonneg_left differentiableOnEqExp hd.le]
+  linarith [mul_le_mul_of_nonneg_left argumentInProof_397 hd.le]
 
 end numberFieldArithmetic
 

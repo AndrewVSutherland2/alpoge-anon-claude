@@ -39,11 +39,11 @@ theorem valueEqZero_38 : fibZMod p N (fun _ => (0 : M.F)) s = 0 := by unfold fib
 
 theorem forallMemMapCardIdentityEq (s') : radius (fibZMod p N z s) = radius (fibZMod p N z s') := by unfold fibZMod; exact sqEqSqValueNonnegEq p _ _ _ _
 
-variable {n n' : M.F} (hn : L2Filtration.IsOpposite n n') (hk : ∀ v ∈ N, IdealIndRenameBindData n n' (z v))
+variable {n n' : M.F} (hn : L2Filtration.IsOpposite n n') (hk : ∀ v ∈ N, ConePairingsCancelAt n n' (z v))
 
 include hn hk
 
-theorem invFunCard : IdealIndRenameBindData n n' (fibZMod p N z s) := by
+theorem invFunCard : ConePairingsCancelAt n n' (fibZMod p N z s) := by
   refine (hn.sEqStep _).1 (onePointLab p _ _ _ hn fun v hvImpl => ?_)
   obtain ⟨u, hu, rfl⟩ := Finset.mem_map.1 hvImpl
   rw [invFunEqU]; exact (hn.sEqStep _).2 (hk u hu)
@@ -81,8 +81,8 @@ theorem linearIndependentZMod_10 (h : s ≠ t) : LinearIndependent (ZMod p) ![po
 end PrimeNeZeroCondition
 
 private theorem leAntisymmMatrixNonpos {n n' y : M.F} (hn : L2Filtration.IsOpposite n n') (h1 : 0 ≤ conePairing y n)
-    (h2 : 0 ≤ conePairing y n') : IdealIndRenameBindData n n' y := by
-  have := hn.matrixNonpos y; unfold IdealIndRenameBindData; linarith
+    (h2 : 0 ≤ conePairing y n') : ConePairingsCancelAt n n' y := by
+  have := hn.matrixNonpos y; unfold ConePairingsCancelAt; linarith
 
 variable (B : WeightedProjectiveModel p M)
 
@@ -139,11 +139,11 @@ theorem setoidIdentity_2 (s) : setoidInProof B γ s ⊞₂ (1 / 2 : ℝ≥0) •
   exact ⟨rfl, rfl⟩
 
 include hγ' in
-theorem setoidInProof_7 (s) : IdealIndRenameBindData (V B γ) (V' B γ) (setoidInProof B γ' s) ∧ IdealIndRenameBindData (V B γ) (V' B γ) (natDegreeNeEval B γ' s) ∧
-    IdealIndRenameBindData (V B γ) (V' B γ) (hyp B γ' s) := by
+theorem setoidInProof_7 (s) : ConePairingsCancelAt (V B γ) (V' B γ) (setoidInProof B γ' s) ∧ ConePairingsCancelAt (V B γ) (V' B γ) (natDegreeNeEval B γ' s) ∧
+    ConePairingsCancelAt (V B γ) (V' B γ) (hyp B γ' s) := by
   obtain ⟨h1, h2, h3⟩ := (B.B.topBoxCondition ⟨γ', hγ'⟩ ⟨γ, hγ⟩).setoidInProof_5 s
   have k : ∀ {a}, L2Filtration.PairingsCancelOnSteps (B.B.ofWeight ⟨γ, hγ⟩).V (B.B.ofWeight ⟨γ, hγ⟩).V' a →
-      IdealIndRenameBindData (V B γ) (V' B γ) (matrixIdentityMass B a) := fun h => ((zeroNeOneSub B hγ).sEqStep _).1 <| by
+      ConePairingsCancelAt (V B γ) (V' B γ) (matrixIdentityMass B a) := fun h => ((zeroNeOneSub B hγ).sEqStep _).1 <| by
     rw [submoduleIdentityEqvEq B hγ, setoidEq B hγ]; exact (coneInProof_4 B.φ (B.rank_app Unit)).2 h
   rw [setoidIdentity_16 B hγ', natDegreeNeEval, hyp, diteEqLeftConstEq_2 B hγ', diteEqLeftConstEq B hγ']
   exact ⟨k h1, k h2, k h3⟩
@@ -154,9 +154,9 @@ theorem setoidMembershipSetoidEq (h : s ≠ t) :
   have hz : setoidInProof B γ s ⊞₂ setoidInProof B γ t = 0 := setoidInProof_14 B hγ h
   constructor
   · rw [← (setoidIdentity_2 B hγ s).1, ← (setoidIdentity_2 B hγ t).1, addIdentity_130 (V B γ) _ _
-      (IdealIndRenameBindData.matrixIdentity_15 (zeroNeOneSub B hγ) (pr s) (pr t)), hz, xIdentity, add_halves, one_smul]
+      (ConePairingsCancelAt.matrixIdentity_15 (zeroNeOneSub B hγ) (pr s) (pr t)), hz, xIdentity, add_halves, one_smul]
   · rw [← (setoidIdentity_2 B hγ s).2, ← (setoidIdentity_2 B hγ t).2, addIdentity_130 (V' B γ) _ _
-      (IdealIndRenameBindData.matrixIdentity_15 ((boxMidIdentityEq _ _).trans (zeroNeOneSub B hγ)) (pr s).symm (pr t).symm), hz,
+      (ConePairingsCancelAt.matrixIdentity_15 ((boxMidIdentityEq _ _).trans (zeroNeOneSub B hγ)) (pr s).symm (pr t).symm), hz,
       xIdentity, add_halves, one_smul]
 
 section Products
@@ -229,13 +229,13 @@ omit hγ in
 private theorem subfieldOnePoint_3 :
     onePointEmbedding (K := PrimeFieldClosure p) p OnePoint.infty = (OnePoint.infty : OnePoint (PrimeFieldClosure p)) := rfl
 
-theorem ElimInrCondition_2.setoidInProof_7 (h : ElimInrCondition_2 B γ y) : IdealIndRenameBindData (V B γ) (V' B γ) y := by
+theorem ElimInrCondition_2.setoidInProof_7 (h : ElimInrCondition_2 B γ y) : ConePairingsCancelAt (V B γ) (V' B γ) y := by
   obtain ⟨hV, hV'⟩ := setoidMembershipSetoidEq B hγ (OnePoint.coe_ne_infty (0 : ZMod p))
   refine leAntisymmMatrixNonpos (zeroNeOneSub B hγ) ?_ ?_
   · rw [hV]; exact matrixNonneg_5 (h _).1 (h _).1
   · rw [hV']; exact matrixNonneg_5 (h _).2 (h _).2
 
-theorem ElimInrCondition_2.topSetoid (h : ElimInrCondition_2 B γ y) (hst : t ≠ s) : IdealIndRenameBindData (natDegreeNeEval B γ s) (hyp B γ t) y :=
+theorem ElimInrCondition_2.topSetoid (h : ElimInrCondition_2 B γ y) (hst : t ≠ s) : ConePairingsCancelAt (natDegreeNeEval B γ s) (hyp B γ t) y :=
   leAntisymmMatrixNonpos (WeightedProjectiveModel.topInProof B hγ (linearMapZeroApply t) (valueNeZero_72 hst)) (h s).1 (h t).2
 
 theorem ElimInrCondition_2.setoidInProof_9 (h : ElimInrCondition_2 B γ y) (hst : s ≠ t) : L2Filtration.PairingsCancelOnSteps (setoidInProof B γ s) (setoidInProof B γ t) y :=
@@ -266,9 +266,9 @@ theorem ElimInrCondition_2.setoidGt_2 (h : ElimInrCondition_2 B γ y) : OnePoint
     h.setoidInProof_9 hγ (OnePoint.coe_ne_infty 1)⟩
 
 omit hγ in
-theorem elimHyEq {n n' : M.F} (hn : L2Filtration.IsOpposite n n') (hy : IdealIndRenameBindData n n' y) (hy' : IdealIndRenameBindData n n' y')
+theorem elimHyEq {n n' : M.F} (hn : L2Filtration.IsOpposite n n') (hy : ConePairingsCancelAt n n' y) (hy' : ConePairingsCancelAt n n' y')
     (c : ℝ≥0) : y ⊞₂ c • n ⊞₂ y' = y ⊞₂ y' ⊞₂ c • n := by
-  rw [boxMidIdentityEq y y', IdealIndRenameBindData.elimInProof (valueEqZero_12 hn c) (hy'.stepCondition c) (hy.stepCondition c), boxMidIdentityEq y']
+  rw [boxMidIdentityEq y y', ConePairingsCancelAt.elimInProof (valueEqZero_12 hn c) (hy'.stepCondition c) (hy.stepCondition c), boxMidIdentityEq y']
 
 theorem cardIdentity_65 {I : Set ℝ} (hI : γ = I.indicator Real.toNNReal) (ω : ℝ≥0)
     (N : Finset (OnePoint (ZMod p))) {y : OnePoint (ZMod p) → M.F} (hy : ∀ v ∈ N, ElimInrCondition_2 B γ (y v))
@@ -292,7 +292,7 @@ theorem cardIdentity_65 {I : Set ℝ} (hI : γ = I.indicator Real.toNNReal) (ω 
   have hk : onePointZMod_10 N ω * (1 / 2) + (N.card * ω - onePointZMod_10 N ω) / 2 = N.card * (ω * (1 / 2)) := by
     apply NNReal.eq; push_cast [NNReal.coe_sub hd]; ring
   rw [memMapInvFunEq N s step1Impl,
-    cardIdentity_36 N s topInProof (fun v hvImpl => IdealIndRenameBindData.box topInProof ((lieInProof_7 v).smul ω) ((hy v hvImpl).setoidInProof_7 hγ)), step2Impl,
+    cardIdentity_36 N s topInProof (fun v hvImpl => ConePairingsCancelAt.box topInProof ((lieInProof_7 v).smul ω) ((hy v hvImpl).setoidInProof_7 hγ)), step2Impl,
     ← (setoidIdentity_2 B hγ _).1, boxIdentity, smul_smul, boxMidIdentityEq _ (_ • setoidInProof B γ _ ⊞₂ _),
     (((lieInProof_7 _).smul _).addIdentity_25 topInProof _ _).1, hk,
     elimHyEq topInProof ((lieInProof_7 _).smul _) (invFunCard N s topInProof fun v hvImpl => (hy v hvImpl).setoidInProof_7 hγ)]

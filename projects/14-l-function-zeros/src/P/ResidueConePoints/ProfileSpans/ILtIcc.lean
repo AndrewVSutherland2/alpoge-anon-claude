@@ -118,12 +118,12 @@ private theorem sumIdentity_648 {Γ Δ : Type} [Fintype Δ] {T : MixedSampleSpac
     fibZMod p N (fun v => y v ⊞₂ a v • entropyFiltration W T) s = fibZMod p N y s ⊞₂ (∑ v ∈ N, a v) • entropyFiltration W T := by
   obtain ⟨B, hB, hoff⟩ := IsUniformLocal.rangeIdentity hT hi
   rw [← hB.top]
-  have hk : ∀ v ∈ N.map (onePointEmbedding (K := PrimeFieldClosure p) p), L2Filtration.PairingsCancelOnSteps (B.top W) (B.existsCharZeroIsAlgClosed W) (y (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) := by
+  have hk : ∀ v ∈ N.map (onePointEmbedding (K := PrimeFieldClosure p) p), L2Filtration.PairingsCancelOnSteps (B.top W) (B.smulNegCoordinateFiltration W) (y (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) := by
     intro v hvImpl
     obtain ⟨w, hw, rfl⟩ := Finset.mem_map.1 hvImpl
     rw [Function.leftInverse_invFun (onePointEmbedding (K := PrimeFieldClosure p) p).injective w]
-    exact FamElimInrDepNilData.lamInProof_4 ((hy w hw).existsMvPolynomialAeval hoff)
-  have h := sumIdentity_6 p (N.map (onePointEmbedding (K := PrimeFieldClosure p) p)) (fun v => y (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) (onePointEmbedding (K := PrimeFieldClosure p) p s) (FamElimInrDepNilData.topInProof B) hk
+    exact RenamedBlock.lamInProof_4 ((hy w hw).existsMvPolynomialAeval hoff)
+  have h := sumIdentity_6 p (N.map (onePointEmbedding (K := PrimeFieldClosure p) p)) (fun v => y (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v)) (onePointEmbedding (K := PrimeFieldClosure p) p s) (RenamedBlock.topInProof B) hk
     (fun v => a (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v))
   have hsum : ∑ v ∈ N.map (onePointEmbedding (K := PrimeFieldClosure p) p), a (Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) v) = ∑ v ∈ N, a v := by
     rw [Finset.sum_map]
@@ -220,11 +220,11 @@ theorem iLtIcc : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (s
       (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) →
     ∀ f : ℕ → ℕ, (∀ i, f i ≤ sc.n) →
       (∀ i, f i ≠ 0 → i < g.K ∧ g.tendstoGtElimDistinct i ⊆ Set.Icc (3 * (ϖ : ℝ)) (4 * ϖ)) →
-    ∀ i₁ kl hMap : ℕ, sc.ω.EvalGtNcardCondition (ResidueFamilyEstimates.oneInProof sc 6) fun P =>
-        DistSubmoduleCondition (ResidueFamilyEstimates.oneInProof sc 6) (coreInProof sc.n ϖ 0 r g f P) (coreInProof_21 (w := w) r 0 r sc.n g i₁ kl hMap P) := by
+    ∀ i₁ kl argumentInProof_413 : ℕ, sc.ω.EvalGtNcardCondition (ResidueFamilyEstimates.oneInProof sc 6) fun P =>
+        DistSubmoduleCondition (ResidueFamilyEstimates.oneInProof sc 6) (coreInProof sc.n ϖ 0 r g f P) (coreInProof_21 (w := w) r 0 r sc.n g i₁ kl argumentInProof_413 P) := by
   classical
   refine ⟨0, ?_⟩
-  intro w sc g _ _ _ _ Θ r _ hrn _ _ _ _ _ _ ϖ i₀ _ hϖ f hfnImpl hft i₁ kl hMap
+  intro w sc g _ _ _ _ Θ r _ hrn _ _ _ _ _ _ ϖ i₀ _ hϖ f hfnImpl hft i₁ kl argumentInProof_413
   have hNNRealIdentity_2 : 0 < ϖ := by
     have h0 : (0 : ℝ) < ϖ := by
       rw [hϖ]
@@ -271,7 +271,7 @@ theorem iLtIcc : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (s
   have hErrBound : 0 ≤ ResidueFamilyEstimates.oneInProof sc 6 := by
     unfold ResidueFamilyEstimates.oneInProof
     exact Real.rpow_nonneg (by linarith [sc.tEqLeSelfPowLe]) _
-  have key : ∀ P : Nat.Primes, DistSubmoduleCondition (ResidueFamilyEstimates.oneInProof sc 6) (coreInProof sc.n ϖ 0 r g f P) (coreInProof_21 (w := w) r 0 r sc.n g i₁ kl hMap P) := by
+  have key : ∀ P : Nat.Primes, DistSubmoduleCondition (ResidueFamilyEstimates.oneInProof sc 6) (coreInProof sc.n ϖ 0 r g f P) (coreInProof_21 (w := w) r 0 r sc.n g i₁ kl argumentInProof_413 P) := by
     intro P
     by_cases h : 7 ≤ (P : ℕ)
     · intro E E' hE
@@ -295,10 +295,10 @@ theorem iLtIcc : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (s
         · unfold ZeroFreeHalfPlane.Cone.coneInProof_2
           rw [if_neg (by omega)]
       have hb : ∀ F : MixedSampleSpace → Fin (0 + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal F →
-          ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h) sc.n (bkImpl r 0 r sc.n g i₁ kl hMap) F =
+          ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h) sc.n (bkImpl r 0 r sc.n g i₁ kl argumentInProof_413) F =
             ((4 * r : ℕ) : ℝ≥0) • entropyFiltration (w.core P).W' F := by
         intro F hF
-        have hbkImpl : bkImpl r 0 r sc.n g i₁ kl hMap =
+        have hbkImpl : bkImpl r 0 r sc.n g i₁ kl argumentInProof_413 =
             ((4 * r : ℕ) : ℝ≥0) • fun _ : Fin (0 + 1) => ZeroFreeHalfPlane.Cone.coneInProof_2 sc.n (1 : ℝ → ℝ≥0) := by
           funext i j μ
           have hLogEqLogLeSubOneOfPos : 5 * r - r = 4 * r := by omega

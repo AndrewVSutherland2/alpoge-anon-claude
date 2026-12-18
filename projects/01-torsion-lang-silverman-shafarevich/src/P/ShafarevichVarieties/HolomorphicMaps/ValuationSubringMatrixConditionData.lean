@@ -181,7 +181,7 @@ structure ValuationSubringMatrixConditionData : Prop where
 
 theorem ValuationSubringMatrixConditionData.matrixAckMembership (R : ValuationSubringMatrixConditionData) (o : SubmoduleZModSourceData) (optionEquivLeftEqPolynomial : SubmonoidConditionSubmonoidCondition) (ol : SubmonoidModelCondition_3) (pMemIdeal : RealUnivCondition) (matrixInProof_8 : ContinuousOnDepCondition)
     (minpolyIdentity : DepCondition_11) (morSubalgebraEndGt : MatrixAnalyticAtCondition) (matrixInProof_6 : IsOpenHomeomorphCondition) : DepConditionSourceData :=
-  have h : BinaryPolynomialSourceConditionSub := o.toPostCarrier.toBinaryPolynomialSourceConditionSub
+  have h : BinaryPolynomialSourceConditionSub := o.toDerivedHypotheses.toBinaryPolynomialSourceConditionSub
   have c : MvPolynomialEvalCondition_2 := h.toMvPolynomialEvalCondition_2
   have hSource := R.hMap_68 c
   have q6 := R.hMap_9 h hSource

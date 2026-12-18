@@ -246,10 +246,10 @@ theorem infinitePlaceMult_9 : NumberFieldIdealCondition_7 := by
   set N : ℝ := (Ideal.absNorm I : ℝ) with hXIdentity_2
   have hd : 0 < finrank ℚ F := finrank_pos
   by_cases h0 : ∃ w, ρ w = 0
-  · obtain ⟨finsuppStrictBound, hw0⟩ := h0
+  · obtain ⟨argumentInProof_399, hw0⟩ := h0
     have hsub : S ⊆ {0} := by
       intro s hs
-      have h1 := hs.2 finsuppStrictBound
+      have h1 := hs.2 argumentInProof_399
       rw [hw0] at h1
       by_contra hNeInProof
       have hne' : (s : F) ≠ 0 := by exact_mod_cast hNeInProof
@@ -387,7 +387,7 @@ theorem houseKey : NumberFieldHouseCondition_4 := by
     intro s hs
     obtain ⟨h0, h0t⟩ := hrep s hs
     obtain ⟨hl, hle, ht, hlt⟩ := hP s hs
-    obtain ⟨hAlgebraMapNeZero, hle0, ht0Impl, hlt0⟩ := hP _ h0
+    obtain ⟨argumentInProof_405, hle0, ht0Impl, hlt0⟩ := hP _ h0
     refine ⟨ht, ?_, (P s).1 - (P (rep (P s).2)).1, ?_, ?_⟩
     · have h1 := hs.1
       have h2 := h0.1

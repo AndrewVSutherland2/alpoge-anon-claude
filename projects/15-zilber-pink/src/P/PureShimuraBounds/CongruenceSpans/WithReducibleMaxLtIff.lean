@@ -148,7 +148,7 @@ theorem matrixEqMul_14 (al : PrimeValuationSubringCondition_2 F S) {D : Dt} {C :
 end
 
 variable {D D' : Dt} {T : subgroupInProof} {m : T.AlgebraicNumbersMatrixIntermediate} {o : SubgroupMatRangeMatData T D} {C : D.BaseBaseIsAlgebraicYData} {M r : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {𝔱 : CoeffConstantZeroCondition D.n} {x : T.X} {f : T.R}
-theorem withReducibleLeRfl_6 {n} {L : LieLattice n} (h : MatrixDerivationCondition L R) (l : R ≤ R' := by first | with_reducible exact le_rfl | omega) : MatrixDerivationCondition L R' :=
+theorem withReducibleLeRfl_6 {n} {L : LieLattice n} (h : Small L R) (l : R ≤ R' := by first | with_reducible exact le_rfl | omega) : Small L R' :=
   ⟨h.1.trans l, fun i j k => (h.2 i j k).trans (Int.ofNat_le.2 l)⟩
 theorem subringMonoMatrix {K α : Type} [Field K] [LstSubgroupCondition K α] {z : α} (h : MvPolynomialMatrixCondition K R z) (l : R ≤ R' := by first | with_reducible exact le_rfl | omega) : MvPolynomialMatrixCondition K R' z := fun j => subringMono (h j) l
 theorem powBoundInProof_34 {σ τ : Type} {α : Matrix σ τ ℚ} (h : subalgebraInProof_3 R α) (l : R ≤ R' := by first | with_reducible exact le_rfl | omega) : subalgebraInProof_3 R' α := fun i j => subringMono (h i j) l

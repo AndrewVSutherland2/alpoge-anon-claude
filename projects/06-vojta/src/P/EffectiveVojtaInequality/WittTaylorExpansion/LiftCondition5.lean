@@ -100,7 +100,7 @@ theorem addLePow_171 (N c j : ℕ) : natDegreeMvPolynomial N c j + c ≤ 2 * (N 
     rw [pow_succ]
     nlinarith [Nat.zero_le (natDegreeMvPolynomial N c j)]
 
-theorem leTransMonotoneLe {G : ℕ → ℕ} (hG : ValuationCondition G) (N c n : ℕ) : natDegreeMvPolynomial N c n ≤ G (N + c + n + 1) := by
+theorem leTransMonotoneLe {G : ℕ → ℕ} (hG : IsGrowthFunction G) (N c n : ℕ) : natDegreeMvPolynomial N c n ≤ G (N + c + n + 1) := by
   have h1 := addLePow_171 N c n
   have hbase : N + c + 3 ≤ N + c + n + 1 + 2 := by omega
   have h2 : (N + c + 3) ^ (n + 1) ≤ (N + c + n + 1 + 2) ^ (n + 1) := Nat.pow_le_pow_left hbase _
@@ -112,15 +112,15 @@ theorem leTransMonotoneLe {G : ℕ → ℕ} (hG : ValuationCondition G) (N c n :
   have h4 := hG.2 (N + c + n + 1)
   omega
 
-theorem bStrictBound {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b :=
+theorem bStrictBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b :=
   lt_of_lt_of_le (by omega) ((Nat.le_self_pow (by omega) (b + 2)).trans (hG.2 b))
 
-theorem monotoneGtPow {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : Monotone fun k => G^[k] b :=
+theorem monotoneGtPow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : Monotone fun k => G^[k] b :=
   monotone_nat_of_le_succ fun k => by
     rw [Function.iterate_succ_apply']
     exact (bStrictBound hG _).le
 
-theorem xLeJump {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : G (b + 1) ≤ jump G b := by
+theorem xLeJump {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : G (b + 1) ≤ jump G b := by
   have hk : ∀ k, b + k ≤ G^[k] b := by
     intro k
     induction k with

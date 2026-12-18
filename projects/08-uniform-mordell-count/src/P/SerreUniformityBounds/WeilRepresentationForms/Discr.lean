@@ -28,9 +28,9 @@ theorem logBound_567 {p : ℕ} (hp : corollariesInProof_4 ≤ p) : 100 ≤ Real.
   linarith
 
 theorem addLePow_223 {L : ℝ} (hL : 100 ≤ L) : 2400 * L + 80000 ≤ L ^ 21 := by
-  have memComplSingletonIff : (100 : ℝ) ^ 20 ≤ L ^ 20 := pow_le_pow_left₀ (by norm_num) hL 20
+  have argumentInProof_436 : (100 : ℝ) ^ 20 ≤ L ^ 20 := pow_le_pow_left₀ (by norm_num) hL 20
   have hm : L * 100 ^ 20 ≤ L ^ 21 := by
-    calc L * 100 ^ 20 ≤ L * L ^ 20 := mul_le_mul_of_nonneg_left memComplSingletonIff (by linarith)
+    calc L * 100 ^ 20 ≤ L * L ^ 20 := mul_le_mul_of_nonneg_left argumentInProof_436 (by linarith)
       _ = L ^ 21 := by ring
   norm_num at hm
   linarith
@@ -47,7 +47,7 @@ theorem logBound_200 (x : F) : ht x ≤ ht (x / 1728) + 1728 := by
   have h1728 : (1728 : F) ≠ 0 := by exact_mod_cast (show (1728 : ℕ) ≠ 0 by norm_num)
   have hn : logHeight₁ (1728 : F) ≤ finrank ℚ F * 1728 := by
     have h := heightLeFinrank_2 (F := F) 1728
-    have differentiableOnEqExp := Real.log_le_sub_one_of_pos (x := (1728 : ℝ)) (by norm_num)
+    have argumentInProof_397 := Real.log_le_sub_one_of_pos (x := (1728 : ℝ)) (by norm_num)
     rw [Nat.cast_ofNat, Nat.cast_ofNat] at h
     nlinarith
   have hmul : logHeight₁ x ≤ logHeight₁ (x / 1728) + logHeight₁ (1728 : F) := by
@@ -70,12 +70,12 @@ theorem xLePow_37 {x K : ℝ} {m : ℕ} (hx : 1 ≤ x) (hK : 0 ≤ K)
   have hx0 : 0 ≤ x := by linarith
   have hMultiplicityEqBy : (0 : ℝ) < m := Nat.cast_pos.mpr hm
   have hε : (0 : ℝ) < 1 / (2 * m) := by positivity
-  have differentiableOnEqExp : Real.log x ≤ 2 * m * x ^ (1 / (2 * m : ℝ)) := by
+  have argumentInProof_397 : Real.log x ≤ 2 * m * x ^ (1 / (2 * m : ℝ)) := by
     have := Real.log_le_rpow_div hx0 hε
     rwa [div_div_eq_mul_div, div_one, mul_comm] at this
   have hLogNonneg : 0 ≤ Real.log x := Real.log_nonneg hx
   have hpowImpl : Real.log x ^ m ≤ (2 * m) ^ m * √x := by
-    calc Real.log x ^ m ≤ (2 * m * x ^ (1 / (2 * m : ℝ))) ^ m := pow_le_pow_left₀ hLogNonneg differentiableOnEqExp m
+    calc Real.log x ^ m ≤ (2 * m * x ^ (1 / (2 * m : ℝ))) ^ m := pow_le_pow_left₀ hLogNonneg argumentInProof_397 m
       _ = (2 * m) ^ m * √x := by
         rw [mul_pow, ← Real.rpow_natCast (x ^ _), ← Real.rpow_mul hx0, Real.sqrt_eq_rpow]
         congr 2

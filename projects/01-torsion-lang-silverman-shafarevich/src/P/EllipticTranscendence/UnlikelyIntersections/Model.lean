@@ -151,9 +151,9 @@ def ContainsSpecialLinearModelCondition : Prop :=
   ∀ (M n : ℕ) (C : MvPolynomialPolynomialConstBallData n) (i : Fin n) (G : Fin n → ℂ[X][X]) (S : Finset ℂ) (S₀ : Finset (Fin n))
     (subringMvPolynomial : Finset (Fin n → ℂ)), IsLarge M → n ≤ M → ModelInProof M C i G S → S₀ ⊆ C.S → S₀.card ≤ 4 →
     (∀ P : cardCharZero n, Over P C → Indep P S₀) → (∀ x ∈ subringMvPolynomial, x ∈ C.V) →
-      ∃ (valueEqZero_27 : Finset (Fin n → ℂ)) (Ps : Finset ((ℂ → Fin n → ℂ) × Set ℂ)),
-        valueEqZero_27.card ≤ iteratedTower 5 M ∧ Ps.card ≤ iteratedTower 5 M ∧ (∀ P ∈ Ps, ContainsSpecialLinearModelCondition_2 M C.S S₀ P.1 P.2) ∧
-        ∀ x ∈ subringMvPolynomial, x ∈ valueEqZero_27 ∨ ∃ P ∈ Ps, ∃ u ∈ P.2, x = ballInProof (P.1 u)
+      ∃ (argumentInProof_442 : Finset (Fin n → ℂ)) (Ps : Finset ((ℂ → Fin n → ℂ) × Set ℂ)),
+        argumentInProof_442.card ≤ iteratedTower 5 M ∧ Ps.card ≤ iteratedTower 5 M ∧ (∀ P ∈ Ps, ContainsSpecialLinearModelCondition_2 M C.S S₀ P.1 P.2) ∧
+        ∀ x ∈ subringMvPolynomial, x ∈ argumentInProof_442 ∨ ∃ P ∈ Ps, ∃ u ∈ P.2, x = ballInProof (P.1 u)
 
 def EvalEvalCondition_7 : Prop :=
   ∀ (n : ℕ) (τ : ℂ → Fin n → ℂ) (S : Finset (Fin n)) (i k i' k' v1 v2 : Fin n) (subringMvPolynomial : Finset ℂ)

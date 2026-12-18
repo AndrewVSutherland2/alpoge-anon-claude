@@ -418,7 +418,7 @@ theorem Cone.frames (hV : ArithmeticUnivCondition) (c : Cone AlgebraicClosureCar
     rw [(he.hom (c.powMembership_35 (h i) l a)).2, (he.hom hg).2, map_mul, map_mul, map_zpow₀, map_zpow₀, ← hABound_4, mul_assoc,
       ← zpow_natCast μ, ← zpow_add₀ hμ0, sub_add_cancel, ← mul_assoc]
     exact mul_le_mul' this le_rfl
-theorem isGoodPlaceEqS (σ : UltrafilterTendstoAtTopRepData) (s : Fin (t + 1) → σ.Q) (h : ∀ a ∈ totalDegreeEqAeval s, σ.MatrixDerivationCondition a) (ht : algebraicIndependentEqZero AlgebraicClosureCarrier (totalDegreeEqAeval s) = t)
+theorem exists_isGoodPlace_val_comp_eq (σ : UltrafilterTendstoAtTopRepData) (s : Fin (t + 1) → σ.Q) (h : ∀ a ∈ totalDegreeEqAeval s, σ.MatrixDerivationCondition a) (ht : algebraicIndependentEqZero AlgebraicClosureCarrier (totalDegreeEqAeval s) = t)
     (h0 : s ≠ 0) : ∃ (Ω : Type) (_ : Field Ω) (_ : Algebra AlgebraicClosureCarrier Ω) (c : Cone AlgebraicClosureCarrier Ω t) (e : σ.Pt Ω), c.IsGoodPlace e ∧
       e.val ∘ c.s = s := by
   obtain ⟨D, hD⟩ := derivationEqAlgebraMap_4 (k := AlgebraicClosureCarrier) (Fin (t + 1))

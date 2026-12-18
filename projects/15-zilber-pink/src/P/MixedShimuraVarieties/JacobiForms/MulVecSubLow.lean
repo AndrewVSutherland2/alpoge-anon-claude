@@ -8,7 +8,7 @@ open OptimalSubvarieties (analyticAtIdentity coeffMembership toC LowLieCondition
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 def SubmoduleSubmoduleSubmoduleCondition_3 : Prop := MvPolynomialSubringCondition_3 fun _ D μ₀ g _ _ 𝔲 e => ∀ U : CoeffConstantZeroCondition _, ∀ μ₁ ∈ hermitianDomain D μ₀, (∀ x ∈ U, ∀ y ∈ U, ad D.L ℚ x *ᵥ y ∈ U) → D.u ≤ U →
-  (∀ x ∈ U, ad D.L ℂ μ₁ *ᵥ ofRealIdentity_3 ℂ x ∈ OptimalSubvarieties.submoduleInProof_88 ℂ (U : Set (MatrixMvPolynomialCondition _ ℚ))) → ∃ l, SubSubmoduleCondition l (e.σ μ₁) ∧ OptimalSubvarieties.detNeAlgebraMap g 𝔲 ≤ l.1 ∧
+  (∀ x ∈ U, ad D.L ℂ μ₁ *ᵥ cast ℂ x ∈ OptimalSubvarieties.submoduleInProof_88 ℂ (U : Set (MatrixMvPolynomialCondition _ ℚ))) → ∃ l, SubSubmoduleCondition l (e.σ μ₁) ∧ OptimalSubvarieties.detNeAlgebraMap g 𝔲 ≤ l.1 ∧
     submoduleSubmodule l (e.σ μ₁) = e.σ '' {μ ∈ hermitianDomain D μ₀ | μ - μ₁ ∈ OptimalSubvarieties.submoduleInProof_88 ℂ (U : Set (MatrixMvPolynomialCondition _ ℚ))}
 
 namespace submoduleInProof_6
@@ -31,7 +31,7 @@ theorem lowSmulMemIffLe : D.u ≤ Z e := fun s h => by
   rw [show ad D.L ℚ D.w *ᵥ s = ((2 : ℕ) : ℚ) • s from D.low h] at this
   exact ((Z e).smul_mem_iff (by norm_num)).1 this
 
-theorem existsMulIdentityMatrix (φ : ℂ →ₗ[ℚ] ℚ) (μ : MatrixMvPolynomialCondition n ℂ) (x : MatrixMvPolynomialCondition n ℚ) : φ ∘ (ad D.L ℂ μ *ᵥ ofRealIdentity_3 ℂ x) = ad D.L ℚ (φ ∘ μ) *ᵥ x := by
+theorem existsMulIdentityMatrix (φ : ℂ →ₗ[ℚ] ℚ) (μ : MatrixMvPolynomialCondition n ℂ) (x : MatrixMvPolynomialCondition n ℚ) : φ ∘ (ad D.L ℂ μ *ᵥ cast ℂ x) = ad D.L ℚ (φ ∘ μ) *ᵥ x := by
   rw [← S.matrixIdentityMapNegEq]
   exact funext fun i => dotProductMulCommEq φ _ x
 
@@ -49,7 +49,7 @@ theorem subMemIntegralBound_3 (m : μ ∈ hermitianDomain D μ₀) (m' : ν ∈ 
   have := congrArg φ (congrFun h i)
   simpa [low] using this
 
-theorem split (m : μ ∈ hermitianDomain D μ₀) (s : ∀ x ∈ U, ad D.L ℂ μ *ᵥ ofRealIdentity_3 ℂ x ∈ integralBound U) {d} (h : d ∈ U) (z : d ∈ Z e)
+theorem split (m : μ ∈ hermitianDomain D μ₀) (s : ∀ x ∈ U, ad D.L ℂ μ *ᵥ cast ℂ x ∈ integralBound U) {d} (h : d ∈ U) (z : d ∈ Z e)
     (k : coeffMembership (e.ρ d) = 0) : ∃ d' ∈ U, e.ρ d' = 0 ∧ e.α *ᵥ d' = e.α *ᵥ d := by
   let N : CoeffConstantZeroCondition n :=
     { carrier := {w | ∀ x ∈ U, ad D.L ℚ w *ᵥ x ∈ U}
@@ -75,7 +75,7 @@ omit a in
 theorem comapIdentityIdentity_65 {m : ℕ} (x y : MatrixMvPolynomialCondition m ℝ) : comapIdentity (x - y) = comapIdentity x - comapIdentity y := funext fun i => ofReal_sub _ _
 
 theorem integralBoundIdentity_6 (p : ∀ x, B.ρ (P *ᵥ x) = coeffMembership (e.ρ x)) (s : ∀ x ∈ U, ∀ y ∈ U, ad D.L ℚ x *ᵥ y ∈ U) (m : μ ∈ hermitianDomain D μ₀)
-    (t : ∀ x ∈ U, ad D.L ℂ μ *ᵥ ofRealIdentity_3 ℂ x ∈ integralBound U) (z : U ≤ Z e) :
+    (t : ∀ x ∈ U, ad D.L ℂ μ *ᵥ cast ℂ x ∈ integralBound U) (z : U ≤ Z e) :
     SubSubmoduleCondition (e.lieSubalgebraLieSpan U) (e.σ μ) ∧ submoduleSubmodule (e.lieSubalgebraLieSpan U) (e.σ μ) = e.σ '' {ν ∈ hermitianDomain D μ₀ | ν - μ ∈ integralBound U} := by
   obtain ⟨k, k1Impl, k2Impl⟩ := comapIdentityIdentity_21 e a p m
   have h1 : ∀ ν ∈ integralBound U, ofRealIdentity e.ρ ν ∈ OptimalSubvarieties.integralBound (e.lieSubalgebraLieSpan U).1 := fun ν u =>
@@ -93,7 +93,7 @@ theorem integralBoundIdentity_6 (p : ∀ x, B.ρ (P *ᵥ x) = coeffMembership (e
     rintro _ ⟨x, u, rfl⟩ _ ⟨y, v, rfl⟩
     exact ⟨_, s x u y v, by simp only [mulVecLin_apply, mulVec_mulVec, mulIdentity_414 e a p]⟩
   · obtain ⟨x, u, rfl⟩ := (mulVecLinIdentity e p).le h
-    rw [← LT.A.comapIdentityIffSubmodule, comapIdentityEqOfReal, ← comapIdentityEqOfRealHom, k2Impl, matrixMapSmulEq, smul_mulVec, show comapIdentity (isAdicCompleteIdeal ((H e P).mulVecLin x)) = mvPolynomialInProof_5 ℂ (H e P) *ᵥ ofRealIdentity_3 ℂ x from
+    rw [← LT.A.comapIdentityIffSubmodule, comapIdentityEqOfReal, ← comapIdentityEqOfRealHom, k2Impl, matrixMapSmulEq, smul_mulVec, show comapIdentity (isAdicCompleteIdeal ((H e P).mulVecLin x)) = mvPolynomialInProof_5 ℂ (H e P) *ᵥ cast ℂ x from
       (funext fun i => ofReal_ratCast _).trans (mvPolynomialIdentity_34 _ x).symm, ← mvPolynomialIdentity_290 e a p]
     exact Submodule.smul_mem _ _ (h2 _ (t x u))
   · obtain ⟨u, u1, primrecGtUnpair⟩ := (Submodule.span_le (p := (integralBound U).map (ofRealIdentity e.ρ))).2 (by

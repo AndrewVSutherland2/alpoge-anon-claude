@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.ProjectiveEmbeddings.CardEqGenus
+import P.PureShimuraVarieties.ProjectiveEmbeddings.MaximalSpecialBoundsOfUniformOptimalBounds
 import P.PureShimuraVarieties.ProjectiveEmbeddings.ThreePosUnfold
 import P.PureShimuraVarieties.ProjectiveEmbeddings.RingHomBound
 import P.PureShimuraVarieties.ProjectiveEmbeddings.IsHomogeneousEqEval
@@ -20,7 +20,7 @@ theorem addSubmonoidInProof_3 (v : padicAlgCl) (ch : mvPolynomialInProof_2.Basis
     (repEqZero.asIdealEqP v) (closedConditionDimHSEq v.n1) (LtRootMultiplicityIffIsRootIterateTheory.detMatrixMatrix v (LtRootMultiplicityIffIsRootIterateTheory.sumMemMap v.lv v.fr v.ho)) zp ofRealIdentity
 theorem finiteness (v : padicAlgCl) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (zp : ZilberPink) (ofRealIdentity : ∃ S, ToRCondition S) : MatrixHcritCondition := fun n L J Γ m a =>
   ⟨ofRealIdentity.elim fun _ => maxIdentitySubfieldIff (D := ⟨n, L, J, m⟩) v a (LtRootMultiplicityIffIsRootIterateTheory.idealEqLog v.lv v.ho v.nu) (LtRootMultiplicityIffIsRootIterateTheory.sumMemMap v.lv v.fr v.ho) LtRootMultiplicityIffIsRootIterateTheory.mulBoundExistsLe,
-    cardEqGenus (D := ⟨n, L, J, m⟩) v a (addSubmonoidInProof_3 v ch zp ofRealIdentity n L J Γ m a).2.2.2.1,
+    maximalSpecialBounds_of_uniformOptimalBounds (D := ⟨n, L, J, m⟩) v a (addSubmonoidInProof_3 v ch zp ofRealIdentity n L J Γ m a).2.2.2.1,
     threePosUnfold v zp (maxIdentity (D := ⟨n, L, J, m⟩) v a)⟩
 
 end PureShimura.ProjectiveEmbedding

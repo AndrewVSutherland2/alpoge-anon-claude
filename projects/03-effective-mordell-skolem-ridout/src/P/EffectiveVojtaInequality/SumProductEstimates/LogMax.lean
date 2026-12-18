@@ -32,7 +32,7 @@ theorem logMaxLeLog (c η : ℝ) (hc : 0 < c) (hη : 0 < η) (hOneBound_22 : η 
     simp only [id, Real.norm_eq_abs]
     rw [abs_of_nonneg (Real.log_nonneg hb1), abs_of_nonneg hb0Impl.le]
     have hs : 0 < Real.sqrt b := Real.sqrt_pos.mpr hb0Impl
-    have differentiableOnEqExp : Real.log b ≤ 2 * Real.sqrt b := by
+    have argumentInProof_397 : Real.log b ≤ 2 * Real.sqrt b := by
       have h1 := Real.log_le_sub_one_of_pos hs
       have h2 : Real.log (Real.sqrt b) = Real.log b / 2 := Real.log_sqrt hb0Impl.le
       linarith
@@ -301,7 +301,7 @@ theorem logMaxLePow_2 (s : ℕ) (η : ℝ) (hOneBound_22 : η ≤ 1) (hSupportMe
 
 open ImageUncurryProdAddMemAddTheory UniformConcaveOnNegMulLogTheory in
 theorem castNonnegLtOrGe : OrderTacticData := by
-  intro s η hOneBound_22 hSupportMembership_2 K _ _ A B C N hA hB hC rpowDefOfPos hC0Impl hAN hBN hCNImpl differentiableOnEqExp hsum
+  intro s η hOneBound_22 hSupportMembership_2 K _ _ A B C N hA hB hC rpowDefOfPos hC0Impl hAN hBN hCNImpl argumentInProof_397 hsum
   have hD : NcardLogCondition_2 := inlInrLog_2
   have hη : 0 < η := by
     have hs0 : (0 : ℝ) ≤ s := Nat.cast_nonneg s
@@ -326,7 +326,7 @@ theorem castNonnegLtOrGe : OrderTacticData := by
   obtain ⟨-, hbound⟩ := logMaxLeLog (50 / θ ^ 2) η (by positivity) hη hOneBound_22
   have hFinrankIdentity_3 : logMax_16 (50 / θ ^ 2) η * (Module.finrank ℚ K + 1) * Real.log (2 * Module.finrank ℚ K + 2) ≤
       Real.log N := by
-    refine le_trans ?_ differentiableOnEqExp
+    refine le_trans ?_ argumentInProof_397
     have hd : (0 : ℝ) ≤ Module.finrank ℚ K + 1 := by positivity
     have hl : 0 ≤ Real.log (2 * Module.finrank ℚ K + 2) := Real.log_nonneg (by linarith)
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (logMaxLePow_2 s η hOneBound_22 hSupportMembership_2) hd) hl

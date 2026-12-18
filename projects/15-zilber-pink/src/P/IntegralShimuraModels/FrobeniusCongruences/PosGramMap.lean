@@ -29,7 +29,7 @@ theorem posGramMap {F : ℕ → ℕ} {𝒮 : EvenAevalIdentityValuationData} (gr
       (by omega) (t.symm (σ, 0)) (t.symm (σ, 0))
     rwa [castIdentity, hCastEqDiagonal, ← mul_assoc, ← mul_assoc, i, one_mul, mul_assoc, i, mul_one, diagonal_apply_eq, Function.comp, t.apply_symm_apply] at this
   have mv : ∀ {p} {v : valuationSubringInProof p} {b z}, p.Prime → PureShimuraBounds.IsAlgebraicSubringCondition b z → b < p → z ∈ v.V := fun hp h o => PureShimuraBounds.M.isFractionRingIsAlgebraicIffMem h _ hp o _ (valuationSubringInProof.lt _)
-  have fr : ∀ p (v : valuationSubringInProof p), p.Prime → PureShimuraBounds.casesZero F R < p → (M < p ∧ ColDetAbsoluteValueColData v.V.toSubring E ∧ ColDetAbsoluteValueColData v.V.toSubring E') ∧ (isKillingDistinct D.L ℂ).det⁻¹ ∈ v.V ∧
+  have fr : ∀ p (v : valuationSubringInProof p), p.Prime → PureShimuraBounds.casesZero F R < p → (M < p ∧ ColDetAbsoluteValueColData v.V.toSubring E ∧ ColDetAbsoluteValueColData v.V.toSubring E') ∧ (killingMatrix D.L ℂ).det⁻¹ ∈ v.V ∧
       ∀ σ δ, DimFinrankCondition v 𝔱 M (ρ.e (σ, 1)) δ → δ ∈ ρ.H v.V p M σ := fun p v hp l => ⟨⟨by omega, fun x y => mv hp (toNNRealInProof x y) (by omega),
     fun x y => mv hp (hToNNRealIdentity_2 x y) (by omega)⟩, mv hp (PureShimuraBounds.AckLeAckLtAckRightTheory.subringFderivIdentity (grImpl.analyticAtGtDet (PureShimuraBounds.M.ofNatLeAbsSumLeSumAbs grImpl sd) (by omega))) (by omega), fun σ δ h => by
       simpa using (nb D 𝔱 ρ M R sd submoduleInProof_2 mulMemToSubmodule p hp (by omega) _ v.lt σ).2 v.lt 1 1 1 δ (Nat.coprime_one_left p) (mulOneMatrix one_pos) (mul_one 1)
@@ -55,7 +55,7 @@ theorem posGramMap {F : ℕ → ℕ} {𝒮 : EvenAevalIdentityValuationData} (gr
     simpa [one_apply] using congrArg (Int.cast : ℤ → ℂ) (z x y)⟩
   have finrankEqProd : ∀ S c, c ∈ S → ((m.Γ ⊓ J ν S c).subgroupOf m.Γ).Normal := fun S c h =>
     ⟨fun a b g => ⟨(g * a * g⁻¹).2, mulMembership_19 h (ΓK S g.2) b.2⟩⟩
-  have subalgebraInProof_15 : ∀ {p} {v : valuationSubringInProof p} {g}, (isKillingDistinct D.L ℂ).det⁻¹ ∈ v.V → ColDetAbsoluteValueColData v.V.toSubring (idealEqFinrank (o.mat g)) → g ∈ K ν v.V.toSubring :=
+  have subalgebraInProof_15 : ∀ {p} {v : valuationSubringInProof p} {g}, (killingMatrix D.L ℂ).det⁻¹ ∈ v.V → ColDetAbsoluteValueColData v.V.toSubring (idealEqFinrank (o.mat g)) → g ∈ K ν v.V.toSubring :=
     fun k h => ⟨nu _ ▸ h, by rw [nu, auxTerm]; exact detIdentity_3 k (hk _) h⟩
   let Z : Subgroup T.G := ⟨⟨⟨{g | Commute (o.mat g) (isAlgebraicIff ρ.ω)}, fun a b => by simpa using Commute.mul_left a b⟩, by simp⟩,
     fun {g} a => show Commute _ _ from auxTerm g ▸ completionEqU (hk g) a⟩

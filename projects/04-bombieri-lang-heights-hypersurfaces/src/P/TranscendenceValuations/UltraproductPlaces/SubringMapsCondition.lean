@@ -208,7 +208,7 @@ theorem EvenAevalIdentityValuationData.mDistinct_4 {ι : Type} [Fintype ι] (K :
   have hpos : (0 : ℝ) < Module.finrank ℚ K.F := by
     have := K.fin
     exact_mod_cast Module.finrank_pos
-  have differentiableOnEqExp : ∀ n, logHeight (y' n) ≤ B * Module.finrank ℚ K.F := by
+  have argumentInProof_397 : ∀ n, logHeight (y' n) ≤ B * Module.finrank ℚ K.F := by
     intro n
     have h := affineHeightEqLogHeight_2 K (y' n)
     have h' : affineHeightImpl (fun i => ((y' n i : K.F) : AlgebraicClosureCarrier)) = affineHeightImpl (y n) := rfl
@@ -226,7 +226,7 @@ theorem EvenAevalIdentityValuationData.mDistinct_4 {ι : Type} [Fintype ι] (K :
       funext k
       fin_cases k <;> rfl
     rw [hc]
-    exact (logHeight_comp_le _ _).trans (differentiableOnEqExp n)
+    exact (logHeight_comp_le _ _).trans (argumentInProof_397 n)
   have hfin := Set.Finite.pi (t := fun (_ : ι) => {a : K.F | logHeight₁ a ≤ B * Module.finrank ℚ K.F})
     fun _ => NumberField.finite_setOfPred_logHeight₁_le K.F _
   obtain ⟨m, n, hmn, he⟩ := Set.Finite.exists_lt_map_eq_of_forall_mem hzt hfin

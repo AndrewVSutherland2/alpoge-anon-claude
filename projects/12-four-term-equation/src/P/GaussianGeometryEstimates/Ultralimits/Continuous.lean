@@ -20,7 +20,7 @@ theorem topLeIffAnti (h : BinaryForms.IsIntegerStepWithin y ρ) (hρ : ρ ≤ ρ
   refine ⟨h.1, top_le_iff.1 (h.2.1 ▸ y.anti (neg_le_neg hLamBound_4)), le_bot_iff.1 (h.2.2 ▸ y.anti ?_)⟩
   linarith
 
-theorem mapTopMapBot {A : GaussianGeometry K} {y : A.M.F} (h : BinaryForms.IsIntegerStepWithin y ρ) (g : subgroupEquiv) : BinaryForms.IsIntegerStepWithin (A.actFiltration g y) ρ := by
+theorem mapTopMapBot {A : GaussianGeometry K} {y : A.M.F} (h : BinaryForms.IsIntegerStepWithin y ρ) (g : mixedRenamingGroup) : BinaryForms.IsIntegerStepWithin (A.actFiltration g y) ρ := by
   refine ⟨fun a => ?_, ?_, ?_⟩
   · rw [A.stepEqAct, A.stepEqAct, ← h.1 a]
   · rw [A.stepEqAct, h.2.1]; exact map_top _
@@ -68,14 +68,14 @@ theorem InlCondition.lamIdentity_17 {x : S.filterInProof_6} {y : ℕ → S.A.M.F
   filter_upwards [e] with i hi
   rw [hi, dist_self, zero_div]
 
-theorem lamIdentity_37 {a : ℝ≥0} {x : S.X} (hx : x ∈ S.isBoundedAtImInftyGtModularForm a) :
+theorem lamIdentity_37 {a : ℝ≥0} {x : S.X} (hx : x ∈ S.integerStepWithin a) :
     ∃ y, S.InlCondition y x.1 ∧ S.ht y = S.D x ∧ S.A.SubmoduleSubmoduleConditionCondition_2 S.lam ⌈(a : ℝ)⌉₊ y := by
   obtain ⟨y, h, hD, lab⟩ := S.inlConditionEqSupportMonomial hx
   refine ⟨y, h, hD, fun i => ⟨h.1.fin i, T2SpaceCeilNatCastTheory.topLeIffAnti (lab i) (Nat.ceil_le.2 ?_)⟩⟩
   push_cast
   exact mul_le_mul_of_nonneg_right (Nat.le_ceil _) (Nat.cast_nonneg _)
 
-theorem lamIdentity_18 {x z : S.X} (hx : x ∈ ⋃ a, S.isBoundedAtImInftyGtModularForm a) (hz : z ∈ ⋃ a, S.isBoundedAtImInftyGtModularForm a) :
+theorem lamIdentity_18 {x z : S.X} (hx : x ∈ ⋃ a, S.integerStepWithin a) (hz : z ∈ ⋃ a, S.integerStepWithin a) :
     ∃ c y y', 1 ≤ c ∧ S.InlCondition y x.1 ∧ S.InlCondition y' z.1 ∧ S.ht y = S.D x ∧ S.ht y' = S.D z ∧
       S.A.SubmoduleSubmoduleConditionCondition_2 S.lam c y ∧ S.A.SubmoduleSubmoduleConditionCondition_2 S.lam c y' := by
   obtain ⟨a, hx⟩ := Set.mem_iUnion.1 hx
@@ -86,7 +86,7 @@ theorem lamIdentity_18 {x z : S.X} (hx : x ∈ ⋃ a, S.isBoundedAtImInftyGtModu
     T2SpaceCeilNatCastTheory.lamInProof_33 sl' (by omega)⟩
 
 theorem xMembership_15 {x : S.X} {y : ℕ → S.A.M.F} {c : ℕ} (h : S.InlCondition y x.1) (sl : S.A.SubmoduleSubmoduleConditionCondition_2 S.lam c y) :
-    x ∈ ⋃ a, S.isBoundedAtImInftyGtModularForm a := by
+    x ∈ ⋃ a, S.integerStepWithin a := by
   refine Set.mem_iUnion.2 ⟨c, y, h, .of_forall fun i => ?_⟩
   have := (sl i).2
   rwa [NNReal.coe_natCast, ← Nat.cast_mul, Nat.ceil_natCast]

@@ -94,19 +94,19 @@ theorem boundedDegree_45 {σ : Type} {g : ℕ} {P : MvPolynomial σ ℤ} (h : Bo
   · rw [supportIdentity_32]
     exact h.2.trans (Nat.pow_le_pow_right (by norm_num) (Nat.le_add_right _ _))
 
-theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b := by
+theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b := by
   have h1 : b + 2 ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
   have h2 := hG.2 b
   omega
 
-theorem addLeMul_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {a b c : ℕ} (ha : a ≤ c) (hb : b ≤ c) :
+theorem addLeMul_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {a b c : ℕ} (ha : a ≤ c) (hb : b ≤ c) :
     a + b ≤ G c := by
   have h1 : (c + 2) ^ 2 ≤ (c + 2) ^ (c + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h2 := hG.2 c
   have h3 : 2 * c ≤ (c + 2) ^ 2 := by nlinarith
   omega
 
-theorem addBound_40 {G : ℕ → ℕ} (hG : ValuationCondition G) {a b c : ℕ} (ha : a ≤ c) (hb : b ≤ c) :
+theorem addBound_40 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {a b c : ℕ} (ha : a ≤ c) (hb : b ≤ c) :
     a * b ≤ G c := by
   have h1 : (c + 2) ^ 2 ≤ (c + 2) ^ (c + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h2 := hG.2 c
@@ -115,7 +115,7 @@ theorem addBound_40 {G : ℕ → ℕ} (hG : ValuationCondition G) {a b c : ℕ} 
       _ ≤ (c + 2) ^ 2 := by nlinarith
   omega
 
-theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j)
+theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j)
     (hb : b ≤ b') : G^[i] b ≤ G^[j] b' := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hij
   have hd : ∀ c, c ≤ G^[d] c := by

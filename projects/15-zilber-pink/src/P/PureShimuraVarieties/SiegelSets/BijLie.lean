@@ -24,7 +24,7 @@ lemma normBoundInProof_7 {n : ℕ} {Q : FlipCondition n ℝ} (h : Q.PosDef) : �
   rw [hs x k]; simp
 
 section
-variable {n : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L)
+variable {n : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L)
 lemma normPos_2 (L : LieLattice n) : ∃ C : ℝ, 0 < C ∧ ∀ x y, ‖ad L ℝ x *ᵥ y‖ ≤ C * ‖x‖ * ‖y‖ :=
   singleIdentity_8 (toLin'.toLinearMap ∘ₗ matrixInProof_14 L ℝ)
 variable (L J) in

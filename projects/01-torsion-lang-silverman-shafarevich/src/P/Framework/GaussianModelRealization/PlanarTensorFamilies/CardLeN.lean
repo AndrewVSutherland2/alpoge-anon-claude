@@ -51,27 +51,27 @@ theorem ackMembershipEqExp_4 {C R : Type} {r : CardMonoCondition C R} (hr : r.Lo
   have key := hr.col (fun _ : Unit => b) (fun _ : Unit => ⟨c, 0⟩) 1 h
   simpa [Function.comp_def, Tag.up, PreorderMatrixColTagData.ackMembership] using key
 
-def leaveOneOutTensor {A : Type} [Fintype A] (l : ℝ) (c : mvPolynomialMatrix A) (n : ℕ) : kroneckerMapTraceEnd :=
-  adjoinIdentity l (fun _ : Unit => mvPolynomialMatrix.pi fun _ : Fin (n + 1) => mvPolynomialMatrix.subInProof_9 A)
-    (fun i : Fin (n + 1) => mvPolynomialMatrix.pi fun p => if p = i then mvPolynomialMatrix.subInProof_9 A else c) fun _ _ => 1
+def leaveOneOutTensor {A : Type} [Fintype A] (l : ℝ) (c : PlanarTensorFamily A) (n : ℕ) : WeightedLabelledTensor :=
+  adjoinIdentity l (fun _ : Unit => PlanarTensorFamily.pi fun _ : Fin (n + 1) => PlanarTensorFamily.subInProof_9 A)
+    (fun i : Fin (n + 1) => PlanarTensorFamily.pi fun p => if p = i then PlanarTensorFamily.subInProof_9 A else c) fun _ _ => 1
 
-def adjoinIdentity_5 {A : Type} [Fintype A] (l : ℝ) (c : mvPolynomialMatrix A) (β : ℝ) : kroneckerMapTraceEnd :=
-  adjoinIdentity l (fun _ : Unit => mvPolynomialMatrix.subInProof_9 A) (fun o : Bool => if o then c.up β else mvPolynomialMatrix.subInProof_9 A) fun _ _ => 1
+def adjoinIdentity_5 {A : Type} [Fintype A] (l : ℝ) (c : PlanarTensorFamily A) (β : ℝ) : WeightedLabelledTensor :=
+  adjoinIdentity l (fun _ : Unit => PlanarTensorFamily.subInProof_9 A) (fun o : Bool => if o then c.up β else PlanarTensorFamily.subInProof_9 A) fun _ _ => 1
 
-def cardLeN {A P : Type} [Fintype A] [Fintype P] (c : mvPolynomialMatrix A) (f : P → Bool) : mvPolynomialMatrix (P → A) :=
-  mvPolynomialMatrix.pi fun p => if f p then c else mvPolynomialMatrix.subInProof_9 A
+def cardLeN {A P : Type} [Fintype A] [Fintype P] (c : PlanarTensorFamily A) (f : P → Bool) : PlanarTensorFamily (P → A) :=
+  PlanarTensorFamily.pi fun p => if f p then c else PlanarTensorFamily.subInProof_9 A
 
-theorem up_cardLeN {A P : Type} [Fintype A] [Fintype P] (c : mvPolynomialMatrix A) (f : P → Bool) (l β : ℝ) :
+theorem up_cardLeN {A P : Type} [Fintype A] [Fintype P] (c : PlanarTensorFamily A) (f : P → Bool) (l β : ℝ) :
     (cardLeN c f).up (l * ∑ p, if f p then β else 0) =
-      mvPolynomialMatrix.pi fun p => if f p then c.up (l * β) else mvPolynomialMatrix.subInProof_9 A := by
+      PlanarTensorFamily.pi fun p => if f p then c.up (l * β) else PlanarTensorFamily.subInProof_9 A := by
   rw [cardLeN, mul_sum, ← pi_up]
   congr 1
   funext p
   cases f p <;> simp [onePointIdentity_2]
 
-theorem idealMembershipLeCard {A P : Type} [Fintype A] [Fintype P] (c : mvPolynomialMatrix A) (f : P → Bool) :
-    (cardLeN c f).idealMembership ≤ Fintype.card P * c.idealMembership := by
-  refine (mvPolynomialMatrix.idealMembership_pi_le_sum _).trans ?_
+theorem idealMembershipLeCard {A P : Type} [Fintype A] [Fintype P] (c : PlanarTensorFamily A) (f : P → Bool) :
+    (cardLeN c f).labelRadius ≤ Fintype.card P * c.labelRadius := by
+  refine (PlanarTensorFamily.labelRadius_pi_le_sum _).trans ?_
   rw [← nsmul_eq_mul, ← card_univ]
   refine sum_le_card_nsmul _ _ _ fun p _ => ?_
   cases f p
@@ -79,29 +79,29 @@ theorem idealMembershipLeCard {A P : Type} [Fintype A] [Fintype P] (c : mvPolyno
   · simp
 
 variable (F : Flat) {S : Type} (𝒰 : Ultrafilter S) {𝒜 : S → Type} [∀ σ, Fintype (𝒜 σ)] {l P : ℝ}
-  {c : ∀ σ, mvPolynomialMatrix (𝒜 σ)}
+  {c : ∀ σ, PlanarTensorFamily (𝒜 σ)}
 
 theorem tendsto_ex_cardLeN {ι : Type} [Fintype ι] [DecidableEq ι] (hA : ∀ᶠ σ in (𝒰 : Filter S), Nonempty (𝒜 σ))
-    (hl : 0 < l) (hP : Tendsto (fun σ => (evalEqZero l (mvPolynomialMatrix.subInProof_9 _) (c σ)).ex F l) 𝒰 (𝓝 P)) (f : ι → Bool) :
-    Tendsto (fun σ => (evalEqZero l (mvPolynomialMatrix.pi fun _ : ι => mvPolynomialMatrix.subInProof_9 (𝒜 σ)) (cardLeN (c σ) f)).ex F l) 𝒰
+    (hl : 0 < l) (hP : Tendsto (fun σ => (normalizedDiagPairing l (PlanarTensorFamily.subInProof_9 _) (c σ)).ex F l) 𝒰 (𝓝 P)) (f : ι → Bool) :
+    Tendsto (fun σ => (normalizedDiagPairing l (PlanarTensorFamily.pi fun _ : ι => PlanarTensorFamily.subInProof_9 (𝒜 σ)) (cardLeN (c σ) f)).ex F l) 𝒰
       (𝓝 (∏ p, if f p then P else 1)) := by
-  simp only [cardLeN, ex_evalEqZero_pi]
+  simp only [cardLeN, ex_normalizedDiagPairing_pi]
   refine tendsto_finsetProd _ fun p _ => ?_
   cases f p
   · exact tendsto_const_nhds.congr' (hA.mono fun σ hσ => (oneIdentity_13 F hl.le l).symm)
   · exact hP
 
 theorem tendstoLeExp (hA : ∀ᶠ σ in (𝒰 : Filter S), Nonempty (𝒜 σ)) (hl : 0 < l)
-    (hc : Tendsto (fun σ => (c σ).idealMembership) 𝒰 (𝓝 0))
-    (hP : Tendsto (fun σ => (evalEqZero l (mvPolynomialMatrix.subInProof_9 _) (c σ)).ex F l) 𝒰 (𝓝 P)) {β T : ℝ}
+    (hc : Tendsto (fun σ => (c σ).labelRadius) 𝒰 (𝓝 0))
+    (hP : Tendsto (fun σ => (normalizedDiagPairing l (PlanarTensorFamily.subInProof_9 _) (c σ)).ex F l) 𝒰 (𝓝 P)) {β T : ℝ}
     (hT : Tendsto (fun σ => (adjoinIdentity_5 l (c σ) (l * β)).ex F l) 𝒰 (𝓝 T)) (n : ℕ) :
     ∃ N, Tendsto (fun σ => (leaveOneOutTensor l (c σ) n).ex F l) 𝒰 (𝓝 N) ∧
       T ^ (n + 1) + (n + 1) * (Real.exp β * P) ^ n ≤ Real.exp β ^ n * N + (Real.exp β * P + 1) ^ (n + 1) := by
   have infInProof_4 := tendsto_ex_cardLeN F 𝒰 (ι := Fin (n + 1)) hA hl hP
   obtain ⟨r, hr, hshift⟩ := existsDataAtToNNReal F 𝒰 hl (fun (f : Fin (n + 1) → Bool) σ => cardLeN (c σ) f)
-    (fun (_ : Unit) σ => mvPolynomialMatrix.pi fun _ : Fin (n + 1) => mvPolynomialMatrix.subInProof_9 (𝒜 σ))
-    (fun f => squeeze_zero (fun _ => mvPolynomialMatrix.valueNonneg_30 _) (fun σ => idealMembershipLeCard _ f) (by simpa using hc.const_mul _))
-    (fun _ => squeeze_zero (fun _ => mvPolynomialMatrix.valueNonneg_30 _) (fun σ => mvPolynomialMatrix.idealMembership_pi_le_sum _) (by simp [idealMembershipEqZero]))
+    (fun (_ : Unit) σ => PlanarTensorFamily.pi fun _ : Fin (n + 1) => PlanarTensorFamily.subInProof_9 (𝒜 σ))
+    (fun f => squeeze_zero (fun _ => PlanarTensorFamily.valueNonneg_30 _) (fun σ => idealMembershipLeCard _ f) (by simpa using hc.const_mul _))
+    (fun _ => squeeze_zero (fun _ => PlanarTensorFamily.valueNonneg_30 _) (fun σ => PlanarTensorFamily.labelRadius_pi_le_sum _) (by simp [idealMembershipEqZero]))
     fun f _ => ⟨_, (infInProof_4 f).eventually_le_const (lt_add_one _)⟩
   let a : (Fin (n + 1) → Bool) → Tag (Fin (n + 1) → Bool) := fun f => ⟨f, ∑ p, if f p then β else 0⟩
   let e : Fin (n + 1) → Fin (n + 1) → Bool := fun i p => !decide (p = i)
@@ -120,8 +120,8 @@ theorem tendstoLeExp (hA : ∀ᶠ σ in (𝒰 : Filter S), Nonempty (𝒜 σ)) (
     simp [h]
   have hbig : T ^ (n + 1) ≤ r.matrixInProof_112 (fun _ : Unit => ⟨(), 0⟩) a := by
     refine le_of_tendsto_of_tendsto' (hT.pow _) (hr (fun _ : Unit => ⟨(), 0⟩) a fun _ _ => 1) fun σ => ?_
-    have h := ex_pow_card_le_ex_pi_single F (P := Fin (n + 1)) l hl (mvPolynomialMatrix.subInProof_9 (𝒜 σ))
-      fun o : Bool => if o then (c σ).up (l * β) else mvPolynomialMatrix.subInProof_9 _
+    have h := ex_pow_card_le_ex_pi_single F (P := Fin (n + 1)) l hl (PlanarTensorFamily.subInProof_9 (𝒜 σ))
+      fun o : Bool => if o then (c σ).up (l * β) else PlanarTensorFamily.subInProof_9 _
     simpa only [Fintype.card_fin, mul_zero, neg_zero, onePointIdentity_2, a, up_cardLeN, adjoinIdentity_5] using h
   refine ⟨r.matrixInProof_112 (fun _ : Unit => ⟨(), 0⟩) fun i => ⟨e i, 0⟩, ?_, ?_⟩
   · refine (hr (fun _ : Unit => ⟨(), 0⟩) (fun i => ⟨e i, 0⟩) fun _ _ => 1).congr fun σ => ?_

@@ -21,7 +21,7 @@ theorem _root_.PureShimuraBounds.SepSmulRightInjectiveTheory.ContinuousAtSndCont
         linarith [Finset.single_le_sum (f := fun p : Fin D.n × Fin D.n => |(A p.1 p.2 : ℝ)|) (fun _ _ => abs_nonneg _) (Finset.mem_univ p)]
     rwa [one_mul, Fintype.card_prod, Fintype.card_fin] at h
   generalize D.n * D.n + 2 = m at smImpl toSubringInProof
-  have la : ∀ γ : Γ, ArithmeticActionCondition_2 D.L D.y₀ γ.1 := fun γ => MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg (le γ.2)
+  have la : ∀ γ : Γ, IsAut D.L D.y₀ γ.1 := fun γ => MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg (le γ.2)
   obtain ⟨C₁, e, g, -⟩ := (cn D).2.2.2.2
   obtain ⟨C₂, p₂, z⟩ := AutomorphicForms.P.existsArithmeticActionSqrtBound (D := D) L.lieInProof_3
   obtain ⟨u, hu, h1⟩ : ∃ u : Γ → ℝ, Summable u ∧ ∀ γ, ∀ x ∈ D.X, ((1 + ‖x‖) * (1 + ‖arithmeticAction γ.1 x‖))⁻¹ ^ m ≤ u γ :=

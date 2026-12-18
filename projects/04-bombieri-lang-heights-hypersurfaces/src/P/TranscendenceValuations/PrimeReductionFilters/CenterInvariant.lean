@@ -31,12 +31,12 @@ theorem centerInvariant : UniformBounds.hImageDisjoint := by
   obtain ⟨_, m', _, ⟨i, rfl⟩, rfl⟩ := Set.mem_mul.1 m
   obtain ⟨_, m'', _, ⟨I, rfl⟩, rfl⟩ := Set.mem_mul.1 m'
   rw [mem_singleton_iff.1 m'']
-  by_cases finsuppStrictBound : pderivDivisibility (D <| .inr ·) (x ∘ I) = 0
-  · exact ⟨0, zero_mem _, fun c => by rw [smul_zero, map_zero]; exact (mul_eq_zero_of_right _ (mul_eq_zero_of_left (mul_eq_zero_of_right _ finsuppStrictBound) _)).symm⟩
-  obtain ⟨l', lt, d', md', P, P0, hP, ePImpl⟩ := H I finsuppStrictBound
-  have n0 : (x ∘ I) none ≠ 0 := matrixNeZero_24 (fun a => D (.inr a)) (x ∘ I) finsuppStrictBound
+  by_cases argumentInProof_399 : pderivDivisibility (D <| .inr ·) (x ∘ I) = 0
+  · exact ⟨0, zero_mem _, fun c => by rw [smul_zero, map_zero]; exact (mul_eq_zero_of_right _ (mul_eq_zero_of_left (mul_eq_zero_of_right _ argumentInProof_399) _)).symm⟩
+  obtain ⟨l', lt, d', md', P, P0, hP, ePImpl⟩ := H I argumentInProof_399
+  have n0 : (x ∘ I) none ≠ 0 := matrixNeZero_24 (fun a => D (.inr a)) (x ∘ I) argumentInProof_399
   have vAddRingChar := pderivDivisibilityEqCard_3 (algebraMap Ω R ∘ t) D (fun a b => fr.dual a (.inl b)) (x ∘ I) n0
-  obtain ⟨C', hC', eCImpl⟩ := differentiableAtEqToP _ hC (right_ne_zero_of_mul fun z => finsuppStrictBound (vAddRingChar.trans z))
+  obtain ⟨C', hC', eCImpl⟩ := differentiableAtEqToP _ hC (right_ne_zero_of_mul fun z => argumentInProof_399 (vAddRingChar.trans z))
   have inlInProof : ∀ i, x i ∈ aevalIdentity_2 Ω x := fun i => subset_span ⟨i, rfl⟩
   have addBound_2 := minpolyIdentity.cert
   rw [add_assoc] at addBound_2

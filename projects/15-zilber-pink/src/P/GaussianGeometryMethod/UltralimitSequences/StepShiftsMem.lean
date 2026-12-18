@@ -44,10 +44,10 @@ private theorem valueNonneg_79 : 0 ≤ W.z2Impl :=
   mul_nonneg (Nat.cast_nonneg _) W.hValuePos_7.le
 
 theorem distLePow_36 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {𝔖} (hc : W.RangeValuationSubringCondition 𝔭 𝔖) {r z} (hl : W.DepLamCondition 𝔭 𝔖 r
-    z) {X L Y V : submoduleProjectiveVarieties}
+    z) {X L Y V : IntVariableSeq}
     {realInProof_2 lowOnePoint} (hX : R.MeasureUniformOnCondition X realInProof_2) (hL : R.MeasureUniformOnCondition L lowOnePoint) (hX' : realInProof_2 ∈ 𝔖) (hL' : lowOnePoint ∈ 𝔖) (hY : ∀ i,
              Loc (Y i))
-    {β : uniformOnInProof} (hβ : R.FilterExpCondition_2 β) (filterInProof_54 : ∀ᶠ i in (R.U : Filter ℕ), β i ≠ 0)
+    {β : IntSeq} (hβ : R.FilterExpCondition_2 β) (filterInProof_54 : ∀ᶠ i in (R.U : Filter ℕ), β i ≠ 0)
     (hLe : R.RealCondition_2 L (β • X + (𝔭.finInf ^ r) • Y)) (hb : R.BelowInProof Y fun i => Real.exp (z r i) / R.J i)
     (hbig : ∀ᶠ i in (R.U : Filter ℕ), R.J i * |β i| * Real.exp (realInProof_2 i) ≤ Real.exp (z 0 i))
     (hV : R.MeasureUniformOnCondition V (z 0)) (hi : ∀ i, ProbabilityTheory.IndepFun (V i) (fun ω => (X i ω, L i ω, Y
@@ -99,9 +99,9 @@ private theorem finGtAdd {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filte
     exact le_of_eq (mul_comm _ _)
   · filter_upwards [expIdentity_217 z (r + 1 - (α + 1)), oneBound_6 R, hP] with i hi hJImpl hPi
     rw [show r + 1 - α = r + 1 - (α + 1) + 1 by omega, hi]
-    have hMvPolynomialEqZero_2 := Finset.mem_Icc.1 (Finset.mem_filter.1 hPi).1
+    have argumentInProof_415 := Finset.mem_Icc.1 (Finset.mem_filter.1 hPi).1
     have hle : (P i : ℝ) ≤ 2 * R.J i ^ 10 :=
-      (Nat.cast_le.2 hMvPolynomialEqZero_2.2).trans (Nat.floor_le (by positivity))
+      (Nat.cast_le.2 argumentInProof_415.2).trans (Nat.floor_le (by positivity))
     have hP0 : R.J i ^ 10 ≤ (R.P₀ i : ℝ) := Nat.le_ceil _
     have logHeightInProof_11 : (P i : ℝ) ≤ 2 * R.P₀ i := by linarith
     have hJP : R.J i * (P i : ℝ) ≤ 2 * R.J i ^ 2 * R.P₀ i := by
@@ -127,16 +127,16 @@ private theorem expBound_49 (z : ℕ → ℝ) {k : ℕ} (hk : 1 ≤ k) :
 
 theorem distLeMul_64 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) (hg :
     W.ValuationCondition 𝔖 P) {z}
-    (hz : StepShiftsMem R 𝔖 z) {X X₂ : submoduleProjectiveVarieties} (h : R.MeasureUniformOnCondition X z) (h₂ : R.MeasureUniformOnCondition X₂ z) {r : ℕ} (hr : 0 < r)
+    (hz : StepShiftsMem R 𝔖 z) {X X₂ : IntVariableSeq} (h : R.MeasureUniformOnCondition X z) (h₂ : R.MeasureUniformOnCondition X₂ z) {r : ℕ} (hr : 0 < r)
     (hc : R.RealZMODCondition (fun i => P i ^ r) X X₂) :
     dist (W.ν (.fin P) (W.ζ r X)) (W.ν (.fin P) (W.ζ r X₂)) ≤ inlEqOne R.n r * r * √W.z2Impl := by
   have hok := finInProof_4 hP
   have hs : R.FilterLogCondition z := h.2.1 ()
   have naturalInProof_3 : ∀ i, Loc (X i) := h.1 ()
   have hLocIdentity_29 : ∀ i, Loc (X₂ i) := h₂.1 ()
-  have hWithZeroIdentity : R.FilterExpCondition_2 (1 : uniformOnInProof) := ⟨0, .of_forall fun i => by simp⟩
-  have hNeInProof : ∀ᶠ i in (R.U : Filter ℕ), (1 : uniformOnInProof) i ≠ 0 := .of_forall fun i => one_ne_zero
-  have hLe : R.RealCondition_2 X₂ ((1 : uniformOnInProof) • X + ((valuationSubringInProof.fin P).finInf ^ r) • adjoinRootMaximalIdeal (fun i => P i ^ r) X X₂) := by
+  have hWithZeroIdentity : R.FilterExpCondition_2 (1 : IntSeq) := ⟨0, .of_forall fun i => by simp⟩
+  have hNeInProof : ∀ᶠ i in (R.U : Filter ℕ), (1 : IntSeq) i ≠ 0 := .of_forall fun i => one_ne_zero
+  have hLe : R.RealCondition_2 X₂ ((1 : IntSeq) • X + ((valuationSubringInProof.fin P).finInf ^ r) • adjoinRootMaximalIdeal (fun i => P i ^ r) X X₂) := by
     convert realCondition hc using 2 <;> funext i ω <;> simp [valuationSubringInProof.finInf]
   have hb : R.BelowInProof (adjoinRootMaximalIdeal (fun i => P i ^ r) X X₂)
       fun i => Real.exp (z i + ((r + 1 - r : ℕ) : ℝ) * zModGtSub R i) / R.J i := by
@@ -145,7 +145,7 @@ theorem distLeMul_64 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter �
     rw [le_div_iff₀ (by linarith)]
     linarith
   have hbig : ∀ᶠ i in (R.U : Filter ℕ),
-      R.J i * |(1 : uniformOnInProof) i| * Real.exp (z i) ≤ Real.exp (z i + ((r + 1 - 0 : ℕ) : ℝ) * zModGtSub R i)
+      R.J i * |(1 : IntSeq) i| * Real.exp (z i) ≤ Real.exp (z i + ((r + 1 - 0 : ℕ) : ℝ) * zModGtSub R i)
           := by
     filter_upwards [expBound_49 (R := R) z (k := r + 1 - 0) (by omega), oneBound_6 R] with i h1 h2
     simp only [Pi.one_apply, abs_one, Int.cast_one, mul_one]
@@ -158,7 +158,7 @@ theorem distLeMul_64 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter �
     (addGt_19 hs _) (hz (r + 1 - 0)) _ fun V hV hiV => aLeB_7 hpos ?_
   have hcVImpl : R.LocMeasureCondition_2 ![V, X] ![_, z] := measureRealNonneg hV hd.detLog hiV 0 h
   have hF := famInProof_17 (FamImpl.famInProof_2 (finCasesInProof hcVImpl)) hWithZeroIdentity hNeInProof (hd.detLogBelow hV hiV).1
-  have e1 : V + (1 : uniformOnInProof) • X = V + X := by
+  have e1 : V + (1 : IntSeq) • X = V + X := by
     funext i ω
     simp
   rw [e1] at hF
@@ -174,7 +174,7 @@ theorem distLeMul_64 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter �
 
 private theorem distLePow_44 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof
     i) (hg : W.ValuationCondition 𝔖 P) {x y}
-    (hx : StepShiftsMem R 𝔖 x) (hy : StepShiftsMem R 𝔖 y) {X X' Y : submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y])
+    (hx : StepShiftsMem R 𝔖 x) (hy : StepShiftsMem R 𝔖 y) {X X' Y : IntVariableSeq} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y])
     (h' : R.LocMeasureCondition_2 ![X', Y] ![x, y]) {r : ℕ} (hr : 0 < r) (hc : R.RealZMODCondition (fun i => P i ^ r) X X') :
     dist (W.ν (.fin P) (W.ζ r X ⊞ W.ζ r Y)) (W.ν (.fin P) (W.ζ r X' ⊞ W.ζ r Y)) ≤
       √(8 * inlEqOne R.n r + 4 * inlEqOne R.n r ^ 2) * r * √W.z2Impl := by
@@ -197,7 +197,7 @@ private theorem distLePow_44 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : F
 
 private theorem distLeMul_71 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof
     i) (hg : W.ValuationCondition 𝔖 P) {x y}
-    (hx : StepShiftsMem R 𝔖 x) (hy : StepShiftsMem R 𝔖 y) {X Y X₂ Y₂ : submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y])
+    (hx : StepShiftsMem R 𝔖 x) (hy : StepShiftsMem R 𝔖 y) {X Y X₂ Y₂ : IntVariableSeq} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y])
     (h₂ : R.LocMeasureCondition_2 ![X₂, Y₂] ![x, y]) {r : ℕ} (hr : 0 < r) (hX : R.RealZMODCondition (fun i => P i ^ r) X X₂)
     (hY : R.RealZMODCondition (fun i => P i ^ r) Y Y₂) :
     dist (W.ν (.fin P) (W.ζ r X ⊞ W.ζ r Y)) (W.ν (.fin P) (W.ζ r X₂ ⊞ W.ζ r Y₂)) ≤ depthInProof_6 R.n r * r *
@@ -214,9 +214,9 @@ private theorem distLeMul_71 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : F
 
 theorem distLeMul_41 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) (hg :
     W.ValuationCondition 𝔖 P) {σ : Type}
-    [Fintype σ] (hσ : Fintype.card σ ≤ 2) {z : σ → ℕ → ℝ} (hz : ∀ α, StepShiftsMem R 𝔖 (z α) ∧ 0 < R.logHeightLeFinrank_2 (z
+    [Fintype σ] (hσ : Fintype.card σ ≤ 2) {z : σ → ℕ → ℝ} (hz : ∀ α, StepShiftsMem R 𝔖 (z α) ∧ 0 < R.scaledUltralimit (z
         α))
-    {Z Z₂ : σ → submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 Z z) (h₂ : R.LocMeasureCondition_2 Z₂ z) {r : ℕ} (hr : 0 < r)
+    {Z Z₂ : σ → IntVariableSeq} (h : R.LocMeasureCondition_2 Z z) (h₂ : R.LocMeasureCondition_2 Z₂ z) {r : ℕ} (hr : 0 < r)
     (hc : ∀ α, R.RealZMODCondition (fun i => P i ^ r) (Z α) (Z₂ α)) :
     dist (W.ν (.fin P) ((r : ℝ≥0) • W.K Z fun p => top R.n 1 p.2))
       (W.ν (.fin P) ((r : ℝ≥0) • W.K Z₂ fun p => top R.n 1 p.2)) ≤ depthInProof_6 R.n r * r * √W.z2Impl := by
@@ -229,7 +229,7 @@ theorem distLeMul_41 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter �
     exact hpos
   · obtain ⟨α, hα⟩ := Fintype.card_eq_one_iff.1 h1
     let e : Unit ≃ σ := ⟨fun _ => α, fun _ => (), fun _ => rfl, fun y => (hα y).symm⟩
-    have hK : ∀ Z' : σ → submoduleProjectiveVarieties, R.LocMeasureCondition_2 Z' z →
+    have hK : ∀ Z' : σ → IntVariableSeq, R.LocMeasureCondition_2 Z' z →
         W.K Z' (fun p => top R.n 1 p.2) = W.ζ 1 (Z' α) := fun Z' hZ' =>
       (W.toEmbeddingAbsurdGt (FamImpl.famInProof_2 hZ') e _).symm
     rw [hK Z h, hK Z₂ h₂, ← W.famFamEq (h.addGtLog α), ← W.famFamEq (h₂.addGtLog α)]
@@ -240,12 +240,12 @@ theorem distLeMul_41 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter �
     have e1 : ∀ {T : Type} (f : σ → T), f ∘ e.toEmbedding = ![f (e 0), f (e 1)] := fun f => by
       funext k
       fin_cases k <;> rfl
-    have hc2Impl : ∀ Z' : σ → submoduleProjectiveVarieties, R.LocMeasureCondition_2 Z' z → R.LocMeasureCondition_2 ![Z' (e 0), Z' (e 1)] ![z (e 0), z (e 1)]
+    have hc2Impl : ∀ Z' : σ → IntVariableSeq, R.LocMeasureCondition_2 Z' z → R.LocMeasureCondition_2 ![Z' (e 0), Z' (e 1)] ![z (e 0), z (e 1)]
         := by
       intro Z' hZ'
       have := hZ'.comp e.toEmbedding
       rwa [e1 Z', e1 z] at this
-    have hK : ∀ Z' : σ → submoduleProjectiveVarieties, R.LocMeasureCondition_2 Z' z →
+    have hK : ∀ Z' : σ → IntVariableSeq, R.LocMeasureCondition_2 Z' z →
         W.K Z' (fun p => top R.n 1 p.2) = W.ζ 1 (Z' (e 0)) ⊞ W.ζ 1 (Z' (e 1)) := by
       intro Z' hZ'
       rw [← W.toEmbeddingAbsurdGt (FamImpl.famInProof_2 hZ') e, ← topIdentity_23 W (FamImpl.famInProof_2 (hc2Impl Z' hZ'))]

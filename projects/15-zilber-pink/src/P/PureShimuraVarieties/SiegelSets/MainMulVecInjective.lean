@@ -248,7 +248,7 @@ theorem existsMatrixSubmodule_2 {D : Dt} {x h : MatrixMvPolynomialCondition D.n 
   have hx := t.mem
   obtain ⟨g, g', hg, eg, eXImpl⟩ := t.cjImpl hX e
   have hSubEqGam := mul_eq_one_comm.1 eg
-  obtain ⟨c⟩ := mulEqOneCommMatrix (hg.pts eg hx).2 (matrixIdentity_240 (h := isAdicCompleteIdeal X) (hg.pts eg hx) (by
+  obtain ⟨c⟩ := mulEqOneCommMatrix (hg.mulVec_mem_periodPoints eg hx).2 (matrixIdentity_240 (h := isAdicCompleteIdeal X) (hg.mulVec_mem_periodPoints eg hx) (by
     rw [eXImpl, hg.matrixInProof_21 eg, mulVec_mulVec, mul_assoc, hSubEqGam, mul_one, ← mulVec_mulVec, t.p, mulVec_neg]))
   have hs : ∀ s ∈ c.s, ∃ i, s = mulEqZero i := fun s m => by
     obtain ⟨v, v0, hvImpl⟩ := c.mulEqDiagonal_2 s m

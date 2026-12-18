@@ -70,7 +70,7 @@ theorem lstEqInl (x : ∀ p, setoidMembership (fun v => X v × X₀ v) (fun _ : 
         obtain ⟨v, hvImpl⟩ := Function.ne_iff.1 hxv
         rw [Fintype.prod_sum_type, prod_eq_zero (mem_univ v) (valueEqZero_9 fun e => hvImpl e.symm), zero_mul,
           mul_zero]]
-    refine sum_congr rfl fun z0 _ => sum_congr rfl fun finsuppStrictBound _ => sum_congr rfl fun l _ => ?_
+    refine sum_congr rfl fun z0 _ => sum_congr rfl fun argumentInProof_399 _ => sum_congr rfl fun l _ => ?_
     simp only [isLeftInProof_4, postInProof, FamImpl.fderivEqMul, mul_sum, sum_mul]
     refine sum_congr rfl fun zzImpl _ => ?_
     simp [nodeEqInr, FamImpl.kroneckerMapEqTrace, ArithmeticProofFramework.tensorKroneckerProduct, inlInProof_41, unfoldMem, Fintype.prod_sum_type, lst_3, sizeZMod, mulEqZero,

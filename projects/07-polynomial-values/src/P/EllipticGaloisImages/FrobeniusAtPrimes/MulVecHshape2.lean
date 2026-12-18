@@ -139,8 +139,8 @@ theorem mulVecHshape_2 (hT : KroneckerSymmetricSeparationData) {K L : Type} [Fie
     NumberFieldMatrixCondition_2 p A N ρ (algebraMap K L (jInv (W 0))) (algebraMap K L (jInv (W 1))) w
       (⌊(p : ℝ) ^ (1 / 4 : ℝ) / (3 * l)⌋₊ * (w.asIdeal.ramificationIdx (𝓞 K) : ℝ) / 6) := by
   set K₀ := ⌊(p : ℝ) ^ (1 / 4 : ℝ) / (3 * l)⌋₊ with ramificationIdxInProof
-  have hAlgebraMapNeZero : (0 : ℝ) < 3 * l := by have := hl.pos; positivity
-  have hK₀ : 1 ≤ K₀ := Nat.le_floor (by rw [Nat.cast_one, one_le_div hAlgebraMapNeZero]; exact realInProof_36.le)
+  have argumentInProof_405 : (0 : ℝ) < 3 * l := by have := hl.pos; positivity
+  have hK₀ : 1 ≤ K₀ := Nat.le_floor (by rw [Nat.cast_one, one_le_div argumentInProof_405]; exact realInProof_36.le)
   have finsuppSingle_54 : ψ.det ≠ 0 := hψ ▸ ht
   have hjSImpl : ∀ i, (jInv (W i) = 0 ∨ jInv (W i) = 1728) →
       (jInv (W i) = 0 ∧ l % 3 = 1) ∨ (jInv (W i) = 1728 ∧ l % 4 = 1) := fun i hi => by

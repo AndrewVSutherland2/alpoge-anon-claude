@@ -70,7 +70,7 @@ theorem ringHomBound {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {s K N} (g : matr
     ((congrArg _ (Subring.closure_le.2 l u1)).trans (map_units_inv x₀ u).symm)) l)
 
 def subgroupInProof_4 (P : σ → MvPolynomial τ ℤ) (a : σ → ℂ) (b : τ → ℂ) : Prop := a = fun l => aeval b (P l)
-theorem constPrimrec (b : IsLarge R) {S : (τ → ℂ) → Prop} (d : ElimCardValuationSubringCondition R S) {P : σ → MvPolynomial τ ℤ} (p : ∀ l, TotalDegreeCondition R (P l)) :
+theorem constPrimrec (b : IsLarge R) {S : (τ → ℂ) → Prop} (d : ElimCardValuationSubringCondition R S) {P : σ → MvPolynomial τ ℤ} (p : ∀ l, SizeAtMost R (P l)) :
     ElimCardValuationSubringCondition R fun a : (σ → ℂ) × (τ → ℂ) => S a.2 ∧ subgroupInProof_4 P a.1 a.2 := fun _ a _ a' e h => ⟨d _ _ _ _ (eqvInProof_15 e) h.1, funext fun l => by
   have k : ∀ a : (σ → ℂ) × (τ → ℂ), eval (Sum.elim a.1 a.2) (rename Sum.inr (map (algebraMap ℤ ℂ) (P l))) = aeval a.2 (P l) := fun a => by
     rw [eval_rename, eval_map]; rfl

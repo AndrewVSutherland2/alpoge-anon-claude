@@ -131,7 +131,7 @@ theorem submoduleInProof_80.mvPolynomialEqLam (hw : submoduleInProof_80 N z n w)
     (hθ : θ ≤ 1) (η : MonotoneCharZeroCondition p M) : (1 - θ) * conePairing w η ≤ submonoidEnd.isIntegralToSubring v (z v) η - submonoidEnd.isIntegralToSubring v (θ • z v) η := by
   have hIcoMembership : (θ : ℝ) ≤ 1 := hθ
   have hd : dist (θ • z v) (z v) = (1 - θ) * n := by
-    have := dist_smul_smul_eq_abs_sub θ 1 (z v)
+    have := dist_smul_smul_eq_abs_sub_mul θ 1 (z v)
     rwa [one_smul, NNReal.coe_one, abs_sub_comm, abs_of_nonneg (by linarith), ← radius, hn] at this
   have h₁ := mulBoundInProof_159 v (θ • z v) w
   rw [valuationIdentity_3, hn, hw.norm] at h₁

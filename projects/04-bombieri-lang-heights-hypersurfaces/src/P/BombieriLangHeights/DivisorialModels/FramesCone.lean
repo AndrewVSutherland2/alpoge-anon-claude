@@ -28,7 +28,7 @@ theorem jumpInProof_30 {G₀ G : ℕ → ℕ} (t : BallEtaleSizedIteratesData G)
   have h₂ := h₁.jumpImpl
   have h₃ := h₂.jumpImpl
   have pl := normIdentityNormNonneg
-  have fr : ChainLiftValidData G^[99 ^ 0] fun H => MvPolynomialCardCondition_7 H H := fun H h g σ ν _ _ _ _ ρ hc hρ F _ _ hF x v hx =>
+  have fr : HoldsAbove G^[99 ^ 0] fun H => MvPolynomialCardCondition_7 H H := fun H h g σ ν _ _ _ _ ρ hc hρ F _ _ hF x v hx =>
     (frames g σ ν ρ hc hρ F hF x v hx).imp (ExplicitHeights.LiftFormValueInequality.exceptionalInProof ((le g).trans (h g)))
       fun b a a' ha ha' => (b a a' ha ha').trans (add_le_add le_rfl (Nat.cast_le.2 ((le g).trans (h g))))
   have subringMonomial := h₀.liftInProof_3 0 fun _ h => finrankFinrankPos_3 _ _ h
@@ -56,10 +56,10 @@ theorem jumpInProof_30 {G₀ G : ℕ → ℕ} (t : BallEtaleSizedIteratesData G)
     CoversAndRothBounds.sumsHSfin CoversAndRothBounds.mvPolynomialNorm CoversAndRothBounds.univIdentity_4, SuperellipticBounds.filterInProof_2.curvesInProof,
     ((pa.next h₁).next h₂).next h₃, (aevalMemSubmodule.next h₂).next h₃, (((fs.next h₀).next h₁).next h₂).next h₃⟩
 
-theorem jumpInProof_12 (e : TupleHeightInequality.BirationalData) (p : Cone.BirationalData) {G₀ G : ℕ → ℕ} (h₀ : ValuationCondition G) (hLe_70 : ∀ b, G₀ b ≤ G b)
-    (frames : MvPolynomialCardCondition_7 G₀ G₀) : ChainLiftValidData (jump^[10] G) SystemCondition := by
+theorem jumpInProof_12 (e : TupleHeightInequality.BirationalData) (p : Cone.BirationalData) {G₀ G : ℕ → ℕ} (h₀ : IsGrowthFunction G) (hLe_70 : ∀ b, G₀ b ≤ G b)
+    (frames : MvPolynomialCardCondition_7 G₀ G₀) : HoldsAbove (jump^[10] G) SystemCondition := by
   have t := denNum (h₀.valuationConditionEffectiveForm 3) fun _ h => liftConditionHmonoHG _ _ ⟨h₀, h⟩
-  have le := fun b => ((hLe_70 b).trans (h₀.jumpLeRoot 0 3 b)).trans ((h₀.valuationConditionEffectiveForm 3).xLeJump b)
+  have le := fun b => ((hLe_70 b).trans (h₀.jump_iterate_le_add 0 3 b)).trans ((h₀.valuationConditionEffectiveForm 3).xLeJump b)
   have evalEqSum : ∀ f : (ℕ → ℕ) → ℕ → ℕ, f^[10] G = f (f (f (f (f (f (f (f^[3] G))))))) := fun _ => rfl
   rw [evalEqSum]
   generalize jump (jump^[3] G) = H at t le

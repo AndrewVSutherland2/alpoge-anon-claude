@@ -88,7 +88,7 @@ end hdenseUnfold
 
 theorem hdenseUnfold : ModelIntermediateFieldCondition := by
   classical
-  intro L K _ _ _ X E Y p g G F _ _ P hp ht hG hEvalNeZero hfin hdenseImpl
+  intro L K _ _ _ X E Y p g G F _ _ P hp ht hG argumentInProof_412 hfin hdenseImpl
   unfold ProjectivizationAevalCondition at hfin
   unfold IsDense at hdenseImpl
   obtain ⟨i₀, hi₀⟩ := hdenseUnfold.rangeNotMem_2 E Y hp ht
@@ -110,7 +110,7 @@ theorem hdenseUnfold : ModelIntermediateFieldCondition := by
     have hGE : MvPolynomial.aeval (fun i => ((Y.x i : E) : K)) G =
         ((MvPolynomial.aeval Y.x G : E) : K) :=
       MvPolynomial.aeval_algebraMap_apply K Y.x G
-    have hEtaleCoordinatesNeMapInjective : ((MvPolynomial.aeval Y.x G : E) : K) ≠ 0 := by exact_mod_cast hEvalNeZero
+    have hEtaleCoordinatesNeMapInjective : ((MvPolynomial.aeval Y.x G : E) : K) ≠ 0 := by exact_mod_cast argumentInProof_412
     simp only [hH, map_mul, map_prod, map_sub, MvPolynomial.aeval_C, hcomp, (hq _).2, hx0,
       hdenseUnfold.aevalIdentity_107 hG, hGE] at h0
     rcases mul_eq_zero.1 h0 with h1 | h1

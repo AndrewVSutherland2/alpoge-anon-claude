@@ -84,7 +84,7 @@ theorem keyNumberField_4 : CorollariesCondition_54 := by
           84 * log |(discr F : ℝ)| := by ring
     rw [e]
     linarith
-  have differentiableOnEqExp : 0 ≤ log (1728 : ℝ) := Real.log_nonneg (by norm_num)
+  have argumentInProof_397 : 0 ≤ log (1728 : ℝ) := Real.log_nonneg (by norm_num)
   refine ⟨fun d m F _ _ hd W hΔ => ?_, fun d m F _ _ hd W hΔ => ?_⟩
   · have := hfin d m F hd W hΔ
     have := le_max_left (logMinDisc W) (ht (jInv W) - log 1728)

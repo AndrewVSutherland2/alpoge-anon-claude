@@ -124,13 +124,13 @@ private lemma metricLeENNReal_2 {F : ℍ → ℂ}
       intervalIntegral.integral_sub intervalIntegrable_const isIntegralInProof_182, intervalIntegral.integral_const]
     have realInProof_78 := logLeCircleAverage_4 hF k hz hr.le hr1
     rw [Real.circleAverage_def, smul_eq_mul] at realInProof_78
-    have differentiableOnEqExp := logBound_607 hr.le hrrImpl
+    have argumentInProof_397 := logBound_607 hr.le hrrImpl
     have hpos := Real.two_pi_pos
     set J := ∫ θ in (0 : ℝ)..2 * Real.pi,
       Real.log (supportHouse_2 k F (ofComplex (upperHalfPlane_3 z (circleMap 0 r θ))))
     have hJImpl : J = 2 * Real.pi * ((2 * Real.pi)⁻¹ * J) := by field_simp
     rw [smul_eq_mul, sub_zero, hJImpl]
-    nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp hk]
+    nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 hk]
   set C := S - Real.log (supportHouse_2 k F z) + 2 * k * Real.log (Real.cosh (ρ / 2)) with hC
   have hball := metricIdentity z ρ
     (fun ζ ↦ ENNReal.ofReal (S - Real.log (supportHouse_2 k F ζ)))
@@ -176,7 +176,7 @@ theorem metricLeENNReal {F : ℍ → ℂ}
     intro ζ
     simp only [supportHouse_2, Pi.smul_apply, smul_eq_mul, norm_mul, hcnImpl]
     ring
-  have differentiableOnEqExp : ∀ ζ, supportHouse_2 k F ζ ≠ 0 →
+  have argumentInProof_397 : ∀ ζ, supportHouse_2 k F ζ ≠ 0 →
       Real.log (supportHouse_2 k (c • F) ζ) = -S + Real.log (supportHouse_2 k F ζ) := by
     intro ζ hζ
     rw [hw, Real.log_mul (Real.exp_pos _).ne' hζ, Real.log_exp]
@@ -191,13 +191,13 @@ theorem metricLeENNReal {F : ℍ → ℂ}
       _ = 1 := by rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
   have key := metricLeENNReal_2 (hF.const_smul c) hk
     (by simpa [Pi.smul_apply, smul_eq_mul, hc] using hz) hρ le_rfl hS'
-  rw [differentiableOnEqExp z hwz, show (0 : ℝ) - (-S + Real.log (supportHouse_2 k F z)) =
+  rw [argumentInProof_397 z hwz, show (0 : ℝ) - (-S + Real.log (supportHouse_2 k F z)) =
     S - Real.log (supportHouse_2 k F z) by ring] at key
   refine le_trans (lintegral_mono fun ζ ↦ ?_) key
   rcases eq_or_ne (supportHouse_2 k F ζ) 0 with h0 | h0
   · rw [h0, Real.log_zero, sub_zero, ENNReal.ofReal_of_nonpos hS0.le]
     exact zero_le
-  · rw [differentiableOnEqExp ζ h0]
+  · rw [argumentInProof_397 ζ h0]
     exact le_of_eq (congrArg ENNReal.ofReal (by ring))
 
 end UpperHalfPlane

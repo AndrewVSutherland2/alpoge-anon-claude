@@ -169,8 +169,8 @@ theorem submoduleMatrixGtMatrix (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok 
   rw [e]
 
 theorem coneLeMatrix_7 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : SubringLamCondition p (gam U) lam) (hξ : LamGamCondition S U lam m ξ)
-    (hc : AntitoneCondition (m + 1) c) (hZImpl : IsUniformLocal fun ω α => Z α ω) (x : WittVectorSubfieldCarrier p) (B : FamElimInrDepNilData) :
-    -coneInProof_9 p (m + 1) (gam_2 c U) ≤ conePairing (ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) c)) (B.existsCharZeroIsAlgClosed W) :=
+    (hc : AntitoneCondition (m + 1) c) (hZImpl : IsUniformLocal fun ω α => Z α ω) (x : WittVectorSubfieldCarrier p) (B : RenamedBlock) :
+    -coneInProof_9 p (m + 1) (gam_2 c U) ≤ conePairing (ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) c)) (B.smulNegCoordinateFiltration W) :=
   DisjointSdiffHframeTheory.coneLeMatrix_7 S hU hUI ok hξ hc hZImpl x B
 
 end ArtinLSeries.ProjectiveLineCones

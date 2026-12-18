@@ -38,7 +38,7 @@ theorem distLeMul_3 {Γ : Type} [Fintype Γ] {Z Z' : MixedSampleSpace → Γ} (h
         simp only [Prod.ext_iff] at e ⊢; exact ⟨e.2, e.1⟩
   have submoduleDep_17 : Real.binEntropy valuationLtOne_3 ≤ Real.binEntropy τ :=
     Real.binEntropy_strictMonoOn.monotoneOn ⟨hMeasureRealNonnegIdentity, by linarith⟩ ⟨inlInProof_57, by linarith⟩ hτ
-  have differentiableOnEqExp : valuationLtOne_3 * Real.log (Fintype.card Γ) ≤ τ * T :=
+  have argumentInProof_397 : valuationLtOne_3 * Real.log (Fintype.card Γ) ≤ τ * T :=
     mul_le_mul hτ hT (Real.log_natCast_nonneg _) inlInProof_57
   have hA : H (pairVariables Z Z') - H Z' ≤ Real.binEntropy τ + τ * T := by linarith
   have hB : H (pairVariables Z Z') - H Z ≤ Real.binEntropy τ + τ * T := by
@@ -79,7 +79,7 @@ theorem spanIdentity_47 [DecidableEq σ] (s : Finset σ) (u : σ → X) {j : σ}
   rw [key s.toList s.nodup_toList fun i hi hij => h0 i (Finset.mem_toList.1 hi) hij]
   simp [hj]
 
-theorem foldrMembership {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) (l : List σ) {u : σ → X} (hu : ∀ i, u i ∈ 𝒦) :
+theorem foldrMembership {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) (l : List σ) {u : σ → X} (hu : ∀ i, u i ∈ 𝒦) :
     List.foldr (· ⊞₂ ·) 0 (l.map u) ∈ 𝒦 := by
   induction l with
   | nil => exact h.zero
@@ -87,16 +87,16 @@ theorem foldrMembership {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) (l : L
     simp only [List.map_cons, List.foldr_cons]
     exact h.box _ (hu a) _ ih
 
-theorem spanMembership {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) (s : Finset σ) {u : σ → X} (hu : ∀ i, u i ∈ 𝒦) :
+theorem spanMembership {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) (s : Finset σ) {u : σ → X} (hu : ∀ i, u i ∈ 𝒦) :
     boxSum s u ∈ 𝒦 :=
   foldrMembership h _ hu
 
-theorem elimBoxEq_3 {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) {a A b B : X} (ha : a ∈ 𝒦) (hA : A ∈ 𝒦) (hb : b ∈ 𝒦)
+theorem elimBoxEq_3 {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) {a A b B : X} (ha : a ∈ 𝒦) (hA : A ∈ 𝒦) (hb : b ∈ 𝒦)
     (hB : B ∈ 𝒦) : a ⊞₂ A ⊞₂ (b ⊞₂ B) = a ⊞₂ b ⊞₂ (A ⊞₂ B) := by
   rw [h.elimInProof ha hA (h.box _ hb _ hB), ← h.elimInProof hA hb hB, boxMidIdentityEq A b, h.elimInProof hb hA hB,
     ← h.elimInProof ha hb (h.box _ hA _ hB)]
 
-theorem spanIdentity_45 {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) (s : Finset σ) {u v : σ → X} (hu : ∀ i, u i ∈ 𝒦)
+theorem spanIdentity_45 {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) (s : Finset σ) {u v : σ → X} (hu : ∀ i, u i ∈ 𝒦)
     (hvImpl : ∀ i, v i ∈ 𝒦) : boxSum s u ⊞₂ boxSum s v = boxSum s fun i => u i ⊞₂ v i := by
   unfold boxSum
   generalize s.toList = l
@@ -106,7 +106,7 @@ theorem spanIdentity_45 {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) (s : F
     simp only [List.map_cons, List.foldr_cons]
     rw [← ih, elimBoxEq_3 h (hu a) (foldrMembership h l hu) (hvImpl a) (foldrMembership h l hvImpl)]
 
-theorem matrixIdentity_40 {𝒦 : Set X} (h : SmulBoxMatrixInfixlData 𝒦) {z : X} (hz : z ∈ 𝒦) (s : Finset σ) {u : σ → X}
+theorem matrixIdentity_40 {𝒦 : Set X} (h : IsPairingAdditiveCone 𝒦) {z : X} (hz : z ∈ 𝒦) (s : Finset σ) {u : σ → X}
     (hu : ∀ i, u i ∈ 𝒦) : conePairing z (boxSum s u) = ∑ i ∈ s, conePairing z (u i) := by
   rw [← Finset.sum_map_toList]
   unfold boxSum
@@ -195,12 +195,12 @@ theorem unfoldSpanIdentityEq (c : Core W) (hL : ∀ j, Loc (Z j)) (t : ι → �
   rw [c.isometryDistEqEq, c.rangeStepEq (hL j)]
 
 theorem existsMatrixConditionSubmoduleMatrix (c : Core W) (hZImpl : MutuallyIndependent Z) (hL : ∀ j, Loc (Z j)) :
-    ∃ 𝒦 : Set c.W'.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ ∀ j, entropyFiltration c.W' (Z j) ∈ 𝒦 := by
+    ∃ 𝒦 : Set c.W'.M.F, IsPairingAdditiveCone 𝒦 ∧ ∀ j, entropyFiltration c.W' (Z j) ∈ 𝒦 := by
   obtain ⟨𝒦, spanInProof_19, hmem, -⟩ := matrixConditionMembership (W := c.W') hZImpl (x := fun j => entropyFiltration c.W' (Z j))
     fun j => ⟨matrixCondition (hL j), submoduleMatrix_3 (hL j)⟩
   exact ⟨𝒦, spanInProof_19, hmem⟩
 
-theorem matrixIdentity_348 {𝒦 : Set W.M.F} (spanInProof_19 : SmulBoxMatrixInfixlData 𝒦) (hmem : ∀ j, entropyFiltration W (Z j) ∈ 𝒦) {z : W.M.F} (hz : z ∈ 𝒦)
+theorem matrixIdentity_348 {𝒦 : Set W.M.F} (spanInProof_19 : IsPairingAdditiveCone 𝒦) (hmem : ∀ j, entropyFiltration W (Z j) ∈ 𝒦) {z : W.M.F} (hz : z ∈ 𝒦)
     (s : ι → ℝ≥0) : conePairing z (normLeBoundedContinuousFunction W Z s) = ∑ j, (s j : ℝ) * conePairing z (entropyFiltration W (Z j)) := by
   unfold normLeBoundedContinuousFunction
   rw [matrixIdentity_40 spanInProof_19 hz _ fun i => spanInProof_19.smul _ _ (hmem i)]

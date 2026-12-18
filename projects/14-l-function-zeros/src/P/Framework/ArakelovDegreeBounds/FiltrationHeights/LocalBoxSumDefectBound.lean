@@ -25,7 +25,7 @@ theorem matrixEqOne_36 {ι κ : Type} [Fintype κ] [DecidableEq ι] (e : ι ≃ 
   rw [Matrix.mul_apply, Finset.sum_eq_single (e j) (fun k _ hk => by simp [reindexMatrix, Ne.symm hk]) (by simp)]
   by_cases hij : i = j <;> simp [reindexMatrix, Matrix.one_apply, hij, eq_comm]
 
-theorem SubmoduleSystem.Sub.submoduleSystemEqUniv {R : Type} [CommRing R] {M : SubmoduleSystem.{0} R} {J : Type} [Fintype J] (U : J → M.Sub Unit) :
+theorem SubmoduleSystem.Sub.map_pi_ones_eq_sup {R : Type} [CommRing R] {M : SubmoduleSystem.{0} R} {J : Type} [Fintype J] (U : J → M.Sub Unit) :
     (SubmoduleSystem.Sub.pi U).map (fun (_ : Unit) (_ : Unit × J) => (1 : R)) = Finset.univ.sup U := by
   classical
   show (SubmoduleSystem.Sub.pi U).map (Matrix.of fun (_ : Unit) (_ : Unit × J) => (1 : R)) = _
@@ -104,7 +104,7 @@ theorem resLeRel (P : Nat.Primes) {J : Type} (s : Finset J) (S : J → A.M.Sub U
       fun _ _ => 1 := fun K _ => by ext; simp [intMatrixCast]
   have key := (A.map_red_le_and_rel_le P (Matrix.of fun (_ : Unit) (_ : Unit × s) => (1 : ℤ)) (SubmoduleSystem.Sub.pi fun j : s => S j)).2
   rw [c, c, redEqSubmoduleSystem, grpOverEqSubmoduleSystem, show (Matrix.of fun (_ : Unit) (_ : Unit × s) => (1 : ℤ)) = fun _ _ => 1 from rfl,
-    SubmoduleSystem.Sub.submoduleSystemEqUniv, SubmoduleSystem.Sub.submoduleSystemEqUniv, SubmoduleSystem.Sub.submoduleSystemEqUniv, Finset.univ_eq_attach, Finset.sup_attach] at key
+    SubmoduleSystem.Sub.map_pi_ones_eq_sup, SubmoduleSystem.Sub.map_pi_ones_eq_sup, SubmoduleSystem.Sub.map_pi_ones_eq_sup, Finset.univ_eq_attach, Finset.sup_attach] at key
   convert key using 2 <;> exact le_antisymm
     (Finset.sup_le fun j hj => Finset.le_sup_of_le (Finset.mem_attach s ⟨j, hj⟩) le_rfl)
     (Finset.sup_le fun j _ => Finset.le_sup_of_le j.2 le_rfl)
@@ -120,13 +120,13 @@ open ArithmeticGaussianGeometry
 variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {y z : A.M.F} {δ R : ℝ}
 include d
 
-theorem relBound_59 (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R)
+theorem relBound_59 (hδ : 0 < δ) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R)
     (P : Nat.Primes) (i : ℤ) :
     RealValuedLattice.rel ((A.reduceFiltration P (y ⊞₂ z)).step (i * δ)) ((A.reduceFiltration P y ⊞₂ A.reduceFiltration P z).step (i * δ)) ≤
       ((A.pl P).T.rel (A.realize P ((y ⊞₂ z).step (i * δ)))
         ((Finset.Icc (-(⌊R / δ⌋₊ : ℤ)) ⌊R / δ⌋₊).sup fun j =>
           A.realize P (y.step (j * δ) ⊓ z.step ((i - j : ℤ) * δ)))).toReal := by
-  have hfin := d.relDistinct_13 hδ xEqZero subringInProof_8 hy hz P i
+  have hfin := d.relDistinct_13 hδ argumentInProof_444 subringInProof_8 hy hz P i
   simp only [StepLogCondition.stepEqIcc hδ (resInProof_11 P hy) (resInProof_11 P hz) i, resEqRed]
   refine (RealValuedLattice.relBound _ (Finset.sup_mono_fun
     (f := fun j : ℤ => A.red P (y.step (j * δ) ⊓ z.step ((i - j : ℤ) * δ)))
@@ -134,7 +134,7 @@ theorem relBound_59 (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subrin
   rw [StepLogCondition.stepEqIcc hδ hy hz i] at hfin ⊢; rw [← FiniteMassSubmoduleSystem.relIdentity_4]
   exact ENNReal.toReal_mono hfin (resLeRel P _ _)
 
-theorem measureLeLocalBoxSumDefect (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R)
+theorem measureLeLocalBoxSumDefect (hδ : 0 < δ) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R)
     (P : Nat.Primes) :
     ∫ p, |p.1 - p.2| ∂ L2Filtration.jointRankMeasure (A.reduceFiltration P (y ⊞₂ z)) (A.reduceFiltration P y ⊞₂ A.reduceFiltration P z) ≤ 2 * A.localBoxSumDefect P y z := by
   have hX := resInProof_11 P (StepLogCondition.box hδ (StepLogCondition.leOrGtNegDiv hδ hy) (StepLogCondition.leOrGtNegDiv hδ hz))
@@ -149,7 +149,7 @@ theorem measureLeLocalBoxSumDefect (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGener
     (fun a ha => by simp [hX.2.2 a (by push_cast at ha; linarith), RealValuedLattice.rel])
   simp only [Nat.cast_mul, Nat.cast_ofNat] at hI
   rw [L2Filtration.measureEqRel (by simp only [resIdentity_2, L2Filtration.addIdentity]), hI, localBoxSumDefectEqIoc P hδ hy hz]
-  gcongr with i; exact relBound_59 d hδ xEqZero subringInProof_8 hy hz P i
+  gcongr with i; exact relBound_59 d hδ argumentInProof_444 subringInProof_8 hy hz P i
 
 end ArakelovDegree
 end ArithmeticProofFramework

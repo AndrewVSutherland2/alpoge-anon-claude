@@ -6,7 +6,7 @@ public import Mathlib
 noncomputable section
 namespace ZeroFreeHalfPlane.LogSqrtRpowNegOneTheory
 
-theorem sqrtLePow {S L : ℝ} (hS : 100 ≤ S) (hL : 2 ≤ L) (differentiableOnEqExp : Real.log S ≤ L) :
+theorem sqrtLePow {S L : ℝ} (hS : 100 ≤ S) (hL : 2 ≤ L) (argumentInProof_397 : Real.log S ≤ L) :
     20 * Real.sqrt L * Real.sqrt (1 + Real.log (Real.sqrt L * S)) + 2 ≤ 100 * L ^ 2 := by
   have hL0Impl : 0 < L := by linarith
   have hsL : 0 < Real.sqrt L := Real.sqrt_pos.2 hL0Impl

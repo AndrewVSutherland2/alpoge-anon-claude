@@ -146,7 +146,7 @@ theorem mulEqLog [DecidableEq κ] (hS : A.IsStepGenerated S) {t : Matrix κ ι �
   rw [Real.log_mul hEImpl (by exact_mod_cast denMatrixNeZero t),
     Real.log_mul (pow_ne_zero _ hEImpl) (abs_ne_zero.2 (by exact_mod_cast hp)), Real.log_pow]
   ring
-theorem submoduleSystemEqSub_2 (hS : A.IsStepGenerated S) (s : Matrix μ κ ℚ) (t : Matrix κ ι ℚ) :
+theorem rationalMapDegreeDefect_mul (hS : A.IsStepGenerated S) (s : Matrix μ κ ℚ) (t : Matrix κ ι ℚ) :
     d.rationalMapDegreeDefect S (s * t) + d.rationalMapDegreeDefect (S ⊓ SubmoduleSystem.Sub.comap (s * t) ⊥) t = d.rationalMapDegreeDefect S t + d.rationalMapDegreeDefect (S.map t : A.M.Sub κ) s := by
   have hc := matrixEqDenMatrix_2 s t
   have hWittVectorGt := mul_ne_zero (denMatrixNeZero_2 s) (denMatrixNeZero_2 t)
@@ -163,7 +163,7 @@ theorem submoduleSystemEqSub_2 (hS : A.IsStepGenerated S) (s : Matrix μ κ ℚ)
   rw [abs_mul, Nat.abs_cast, Nat.abs_cast,
     Real.log_mul (by exact_mod_cast denMatrixNeZero s) (by exact_mod_cast denMatrixNeZero t)]
   linear_combination v + Real.log (denMatrix t) * hl
-theorem matrixEqSubmoduleSystem [DecidableEq μ] {S' : A.M.Sub μ} (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') (t : Matrix κ ι ℚ)
+theorem rationalMapDegreeDefect_fromCols [DecidableEq μ] {S' : A.M.Sub μ} (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') (t : Matrix κ ι ℚ)
     (t' : Matrix κ μ ℚ) (h : (S'.map t' : A.M.Sub κ) ≤ S.map t) :
     d.rationalMapDegreeDefect (directSumSubspace S S') (Matrix.fromCols t t') = d.rationalMapDegreeDefect S t -
       d.rationalMapDegreeDefect (directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (Matrix.fromCols t t') ⊥)
@@ -207,11 +207,11 @@ theorem logCardLe (hS : A.IsStepGenerated S) {t : Matrix κ ι ℚ} {N : ℝ} (h
     exact SubmoduleSystem.Sub.matrixEqBot S
   have hle := MatrixDegreeCalculus.integralIdentityLeEvalDistinct d hS hq (t := matrixInProof_195 t) fun k i => Nat.le_floor (hNormLeX k i)
   rw [MatrixDegreeCalculus.supportMonomialEqStep (denMatrixNeZero t) (MatrixDegreeCalculus.matrixEqDenMatrix t)] at hle
-  have differentiableOnEqExp : Real.log ⌊(denMatrix t : ℝ) * N⌋₊ ≤ Real.log (denMatrix t) + Real.log N := by
+  have argumentInProof_397 : Real.log ⌊(denMatrix t : ℝ) * N⌋₊ ≤ Real.log (denMatrix t) + Real.log N := by
     rw [← Real.log_mul hD.ne' hN.ne']
     exact Real.log_le_log (by exact_mod_cast Nat.pos_of_ne_zero hq) (Nat.floor_le (by positivity))
   unfold rationalMapDegreeDefect
-  nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp (FiniteMassSubmoduleSystem.valueNonneg_5 (M := A.M) (S.map t : A.M.Sub κ))]
+  nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 (FiniteMassSubmoduleSystem.valueNonneg_5 (M := A.M) (S.map t : A.M.Sub κ))]
 theorem degBoundInProof (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') :
     d.deg S + d.deg S' + ∑' ℓ : Nat.Primes, Real.log ℓ * A.localJoinDefect ℓ S S' - 4 * Fintype.card ι ≤
       d.deg (S ⊔ S') + d.deg (S ⊓ S') := by
@@ -224,7 +224,7 @@ private theorem logBound_355 [DecidableEq ι] (hS : A.IsStepGenerated S) {l : Ma
     (hc : c ≠ 0) {e : ℕ} (h : t * l = c ^ (e + 1) • 1) (ht : StepLogCondition_2 t (|(c : ℝ)| ^ e)) :
     FiniteMassSubmoduleSystem.rank S * Real.log |(c : ℝ)| - 2 * lamBinEntropy (Fintype.card κ + Fintype.card ι) ≤ d.rationalMapDegreeDefect S l := by
   have hce : c ^ (e + 1) ≠ 0 := pow_ne_zero _ hc
-  have hm := d.submoduleSystemEqSub_2 hS t l
+  have hm := d.rationalMapDegreeDefect_mul hS t l
   rw [h, d.addIdentity_31 hS _ hce, d.matrixEqZero_11 hS, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.comapIdentity_6 (Ne.isUnit hce),
     SubmoduleSystem.Sub.comapIffValuation_4, inf_bot_eq, d.valueEqZero_62 ArithmeticGaussianGeometry.subInProof_21 (SubmoduleSystem.Sub.subEqBot_2 _), Rat.cast_pow, abs_pow,
     Real.log_pow] at hm

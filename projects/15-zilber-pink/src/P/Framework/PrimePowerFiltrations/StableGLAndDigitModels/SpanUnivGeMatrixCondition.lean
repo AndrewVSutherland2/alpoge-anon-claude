@@ -169,16 +169,16 @@ private theorem matrixIdentity_749 (hU : IsUniformLocal (pairVariables E₁ E₂
     fun hδ => spanInProof_19.spanRange_2 hδ 0
   have m₂ : ∀ {δ : ℕ → ℝ → ℝ≥0}, (∀ i, IsBoundedWeight p (δ i)) → digitFiltration D (j + 1) δ E₂ ∈ 𝒦 :=
     fun hδ => spanInProof_19.spanRange_2 hδ 1
-  have hsum : onePointZMod_13 D η l j E₁ E₂ ⊞₂ pointSubmodule = FamElimInrDepNilData.top W B := by
+  have hsum : onePointZMod_13 D η l j E₁ E₂ ⊞₂ pointSubmodule = RenamedBlock.top W B := by
     rw [hV, pointSubmoduleSpanRange, spanInProof_19.flat.elimBoxEq_2 (m₁ ha) (m₂ ha) (m₁ hc) (m₂ hc),
       ← (spanRangeIdentity ha hc 1 h₁).1, ← (spanRangeIdentity ha hc 1 h₂).1, hac,
       spanRangeIdentity_2 h₁, spanRangeIdentity_2 h₂, ← (entropyFiltration_pair_and_orthogonal_of_indep h₁₂).1,
-      FamElimInrDepNilData.Is.top hB]
+      RenamedBlock.Is.top hB]
   have hVmemImpl : onePointZMod_13 D η l j E₁ E₂ ∈ 𝒦 := hV ▸ hmem ha
   obtain ⟨ihInProof_2, hMatrixConditionEqTop_3, hHcritAevalIdentity, hcrit⟩ := aevalIdentity_5 (hon _ hVmemImpl) (hon _ (hmem hc)) hsum
   refine ⟨_, ihInProof_2, (hon _ hVmemImpl).1, fun x hx => ?_, fun v => ?_⟩
-  · obtain ⟨k, e, -⟩ := matrixIdentity_97 ihInProof_2 ⟨(hon _ hVmemImpl).1, FamElimInrDepNilData.subringInProof_3.monoSubsetUnionLeft (hon _ hVmemImpl).2⟩
-      ⟨hMatrixConditionEqTop_3, FamElimInrDepNilData.subringInProof_3.monoSubsetUnionLeft hHcritAevalIdentity⟩ hx
+  · obtain ⟨k, e, -⟩ := matrixIdentity_97 ihInProof_2 ⟨(hon _ hVmemImpl).1, RenamedBlock.subringInProof_3.monoSubsetUnionLeft (hon _ hVmemImpl).2⟩
+      ⟨hMatrixConditionEqTop_3, RenamedBlock.subringInProof_3.monoSubsetUnionLeft hHcritAevalIdentity⟩ hx
     exact ⟨k, e⟩
   have hFG := submoduleZMod_50 v hU
   obtain ⟨hF, hG, hIndepIff_24⟩ := indepIff.1 hFG
@@ -296,7 +296,7 @@ private theorem spanUnivIdentity_9 (hU : IsUniformLocal (pairVariables E₁ E₂
   obtain ⟨B, hB, -⟩ := IsUniformLocal.rangeIdentity argumentInProof_197 (indepGt argumentInProof_197.1)
   obtain ⟨hyInProof_2, ihInProof_2, ⟨hXN, hXB⟩, ⟨hHBB_2, hHBB_3⟩, -, hcongInProof_3⟩ := existsSpanUnivMatrixCondition (W := W) argumentInProof_197 hB
   refine ⟨hyInProof_2, ihInProof_2, fun x hx => ?_, fun v => ?_⟩
-  · obtain ⟨h1, h2, -⟩ := matrixIdentity_97 ihInProof_2 ⟨hXN, FamElimInrDepNilData.subringInProof_3.monoSubsetUnionLeft hXB⟩ ⟨hHBB_2, FamElimInrDepNilData.subringInProof_3.monoSubsetUnionLeft hHBB_3⟩ hx
+  · obtain ⟨h1, h2, -⟩ := matrixIdentity_97 ihInProof_2 ⟨hXN, RenamedBlock.subringInProof_3.monoSubsetUnionLeft hXB⟩ ⟨hHBB_2, RenamedBlock.subringInProof_3.monoSubsetUnionLeft hHBB_3⟩ hx
     exact ⟨h1, h2⟩
   have valuationLtOne_7 : ∀ i, IsDeterminedBy (pairVariables (digitAt p i ∘ E₁) (digitAt p i ∘ E₂))
       (fun ω α => digitAt p i (![E₁, E₂] α ω)) :=

@@ -163,7 +163,7 @@ theorem matrixIdentity_756 (e : InjectiveElimCondition Pl rInProof_4 σ) (h η l
   · rfl
 
 theorem lamLeAdd_2 {lam η h A φ subalgebraInProof_4 E1Impl : ℝ} (hη : 0 < η) (hh : 0 < h) (hA0Impl : 0 ≤ A) (hA1 : A ≤ 1)
-    (hConstantCoeffEqZero : 0 ≤ φ) (hlφ : lam * φ = h * E1Impl) (hE1 : E1Impl ≤ 19 / 10) (hE0 : 0 < subalgebraInProof_4)
+    (argumentInProof_407 : 0 ≤ φ) (hlφ : lam * φ = h * E1Impl) (hE1 : E1Impl ≤ 19 / 10) (hE0 : 0 < subalgebraInProof_4)
     (hExpIdentity_21 : E1Impl = subalgebraInProof_4 * Real.exp η) (hsp2 : subalgebraInProof_4 = E1Impl * Real.exp (-η)) :
     lam * η * (2 * A * φ - 2 * φ ^ 2) / 2 ≤ A * h * (E1Impl - subalgebraInProof_4) + h * η * (19 / 10 * η) := by
   have hMulPosIdentity_6 : 0 < E1Impl := by rw [hExpIdentity_21]; exact mul_pos hE0 (Real.exp_pos η)
@@ -179,7 +179,7 @@ theorem lamLeAdd_2 {lam η h A φ subalgebraInProof_4 E1Impl : ℝ} (hη : 0 < �
   have coneInProof_50 : A * (E1Impl - subalgebraInProof_4) ≤ 1 * (η * E1Impl) := mul_le_mul hA1 hModularFormEqBy_2 hValueNonneg_26 zero_le_one
   have hstepImpl : η * A * (lam * φ) - η * φ * (lam * φ) ≤ η * A * (h * E1Impl) := by
     rw [hlφ]
-    nlinarith [mul_nonneg (mul_nonneg hη.le hConstantCoeffEqZero) (mul_nonneg hh.le hMulPosIdentity_6.le)]
+    nlinarith [mul_nonneg (mul_nonneg hη.le argumentInProof_407) (mul_nonneg hh.le hMulPosIdentity_6.le)]
   calc lam * η * (2 * A * φ - 2 * φ ^ 2) / 2
       = η * A * (lam * φ) - η * φ * (lam * φ) := by ring
     _ ≤ η * A * (h * E1Impl) := hstepImpl
@@ -189,13 +189,13 @@ theorem lamLeAdd_2 {lam η h A φ subalgebraInProof_4 E1Impl : ℝ} (hη : 0 < �
         nlinarith [mul_le_mul_of_nonneg_left coneInProof_50 hMulNonneg_6,
           mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hE1 hη.le) hMulNonneg_6]
 
-theorem clogLeExp {A φ : ℝ} (hA : 1 / 2 ≤ A) (hConstantCoeffEqZero : 0 ≤ φ) (hLe_133 : φ ≤ 1 / 8) :
+theorem clogLeExp {A φ : ℝ} (hA : 1 / 2 ≤ A) (argumentInProof_407 : 0 ≤ φ) (hLe_133 : φ ≤ 1 / 8) :
     2 * A * φ - 2 * φ ^ 2 ≤ 7 / 16 * A ^ 2 := by
   nlinarith [mul_nonneg (sub_nonneg.2 hLe_133) (by linarith : (0 : ℝ) ≤ 3 / 8 - φ),
     mul_nonneg (sub_nonneg.2 hA) (sub_nonneg.2 hLe_133), sq_nonneg (A - 1 / 2)]
 
-theorem logNonneg_7 {A φ : ℝ} (hConstantCoeffEqZero : 0 ≤ φ) (hφA : φ ≤ A) : 0 ≤ 2 * A * φ - 2 * φ ^ 2 := by
-  nlinarith [mul_nonneg hConstantCoeffEqZero (sub_nonneg.2 hφA)]
+theorem logNonneg_7 {A φ : ℝ} (argumentInProof_407 : 0 ≤ φ) (hφA : φ ≤ A) : 0 ≤ 2 * A * φ - 2 * φ ^ 2 := by
+  nlinarith [mul_nonneg argumentInProof_407 (sub_nonneg.2 hφA)]
 
 theorem mulBoundInProof_146 {η Q s m c : ℝ} (hη : 0 ≤ η) (hQ : Q ≤ c * (s * m)) (hs : s * η ≤ 9 / 10) (hm : 0 ≤ m)
     (hc : 0 ≤ c) : η * Q ≤ m * c := by

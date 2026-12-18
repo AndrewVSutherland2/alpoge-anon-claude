@@ -135,7 +135,7 @@ theorem distLeCard_36 (e : ℕ) {f g : (ZMod p)[X]} (powMemO : IsMaxOrderIndexSe
     have differentiableOnIdentity : |(((p : ℝ≥0) ^ e * ω v : ℝ≥0) : ℝ)
         - (((2 * ⌊(p : ℝ≥0) ^ e * ω v / 2⌋₊ : ℕ) : ℝ≥0) : ℝ)| ≤ 2 :=
       nNRealCoeLeCoe p ω e v
-    rw [RadialMetricAction.dist_smul_smul_eq_abs_sub, ← valuationIdentity_52 S (onePointEmbedding p v)]
+    rw [RadialMetricAction.dist_smul_smul_eq_abs_sub_mul, ← valuationIdentity_52 S (onePointEmbedding p v)]
     exact mul_le_mul_of_nonneg_right differentiableOnIdentity dist_nonneg
   have round : dist (frobeniusLimit p (C.map (onePointEmbedding p)) (fun u => roundedTruncation R ((p : ℝ≥0) ^ e • y u)) (onePointEmbedding p s))
       (frobeniusLimit p (C.map (onePointEmbedding p)) (fun u => (p : ℝ≥0) ^ e • y u) (onePointEmbedding p s)) ≤

@@ -46,7 +46,7 @@ theorem leMulOfPosRight (p1 : IntegralClosureBounds.colIdentityMemValuationSubri
   have subgroupInProof_2 : Bounded g (1 : MvPolynomial (σ ⊕ ν) ℤ) := smImpl _ fun t r h1 h2 => by
     rw [map_one, norm_one, pow_one]; push_cast; linarith
   have g0Impl : Z * Z + Z ≤ 2 ^ 2 ^ g := by
-    have h1 := idealLeValuationBound hZImpl
+    have h1 := mul_self_le_two_pow_of_isLarge hZImpl
     have h2 := Z.lt_two_pow_self
     have h3 : 2 ^ (Z + 1) ≤ 2 ^ 2 ^ g := Nat.pow_le_pow_right two_pos (le_trans (by omega) g.lt_two_pow_self.le)
     rw [pow_succ] at h3
@@ -108,6 +108,6 @@ theorem arithmeticPoints_7 (p1 : IntegralClosureBounds.colIdentityMemValuationSu
     refine (?_ : Le 40 Z _) hZImpl
     beta_reduce
     rw [e]
-    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
+    repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.factorial | apply Le.max | apply Le.sub | apply lamDivLeSelf) | exact Le.of_le_65536
 
 end MixedSiegelBounds.G

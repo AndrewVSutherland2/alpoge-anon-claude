@@ -39,56 +39,56 @@ private lemma coeffLeCard (g X : ℕ) (hX : mvPolynomialInProof_82 g ≤ X) (h1 
     rw [← mul_assoc]; exact Nat.mul_le_mul_right _ hX
   omega
 
-private lemma bBound_48 (hG : ValuationCondition G) (b : ℕ) : b ≤ G b := by
+private lemma bBound_48 (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b := by
   have h1 : b + 2 ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
   have := hG.2 b
   omega
 
-private lemma monotoneGtPow_7 (hG : ValuationCondition G) (b : ℕ) : Monotone fun i => G^[i] b :=
+private lemma monotoneGtPow_7 (hG : IsGrowthFunction G) (b : ℕ) : Monotone fun i => G^[i] b :=
   monotone_nat_of_le_succ fun i => by
     simp only [Function.iterate_succ_apply']
     exact bBound_48 hG _
 
-private lemma xLePow_48 (hG : ValuationCondition G) {x i j b : ℕ} (hx : x ≤ G^[i] b) (hij : i ≤ j) :
+private lemma xLePow_48 (hG : IsGrowthFunction G) {x i j b : ℕ} (hx : x ≤ G^[i] b) (hij : i ≤ j) :
     x ≤ G^[j] b :=
   hx.trans (monotoneGtPow_7 hG b hij)
 
-private lemma powBoundInProof_907 (hG : ValuationCondition G) {x y B : ℕ} (hx : x ≤ B) (hy : y ≤ B) :
+private lemma powBoundInProof_907 (hG : IsGrowthFunction G) {x y B : ℕ} (hx : x ≤ B) (hy : y ≤ B) :
     x ^ y ≤ G B :=
   calc x ^ y ≤ (B + 2) ^ y := Nat.pow_le_pow_left (by omega) _
     _ ≤ (B + 2) ^ (B + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G B := hG.2 B
 
-private lemma mulBoundInProof_335 (hG : ValuationCondition G) {x y B : ℕ} (hx : x ≤ B) (hy : y ≤ B) :
+private lemma mulBoundInProof_335 (hG : IsGrowthFunction G) {x y B : ℕ} (hx : x ≤ B) (hy : y ≤ B) :
     x * y ≤ G B :=
   calc x * y ≤ (B + 2) ^ 2 := by nlinarith
     _ ≤ (B + 2) ^ (B + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G B := hG.2 B
 
-private lemma addBound_487 (hG : ValuationCondition G) {x y B : ℕ} (hx : x ≤ B) (hy : y ≤ B) :
+private lemma addBound_487 (hG : IsGrowthFunction G) {x y B : ℕ} (hx : x ≤ B) (hy : y ≤ B) :
     x + y ≤ G B :=
   calc x + y ≤ (B + 2) ^ 2 := by nlinarith
     _ ≤ (B + 2) ^ (B + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G B := hG.2 B
 
-private lemma addLePow_249 (hG : ValuationCondition G) {x y i b : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+private lemma addLePow_249 (hG : IsGrowthFunction G) {x y i b : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x + y ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']; exact addBound_487 hG hx hy
 
-private lemma mulLePow_106 (hG : ValuationCondition G) {x y i b : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+private lemma mulLePow_106 (hG : IsGrowthFunction G) {x y i b : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x * y ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']; exact mulBoundInProof_335 hG hx hy
 
-private lemma powBoundInProof_1856 (hG : ValuationCondition G) {x y i b : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+private lemma powBoundInProof_1856 (hG : IsGrowthFunction G) {x y i b : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x ^ y ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']; exact powBoundInProof_907 hG hx hy
 
-private lemma factorialLePow_34 (hG : ValuationCondition G) {x i b : ℕ} (hx : x ≤ G^[i] b) :
+private lemma factorialLePow_34 (hG : IsGrowthFunction G) {x i b : ℕ} (hx : x ≤ G^[i] b) :
     x.factorial ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   exact (Nat.factorial_le_pow x).trans (powBoundInProof_907 hG hx hx)
 
-private lemma cLePow_14 (hG : ValuationCondition G) {c : ℕ} (hc : c ≤ 4) (i b : ℕ) :
+private lemma cLePow_14 (hG : IsGrowthFunction G) {c : ℕ} (hc : c ≤ 4) (i b : ℕ) :
     c ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   have h : 2 ^ 2 ≤ (G^[i] b + 2) ^ (G^[i] b + 2) :=
@@ -96,7 +96,7 @@ private lemma cLePow_14 (hG : ValuationCondition G) {c : ℕ} (hc : c ≤ 4) (i 
   have := hG.2 (G^[i] b)
   omega
 
-private lemma factorialLePow_31 (hG : ValuationCondition G) (g D : ℕ) :
+private lemma factorialLePow_31 (hG : IsGrowthFunction G) (g D : ℕ) :
     factorialInProof_182 g D * (G (g + 2 * D) + (2 * D).factorial + 1) ≤ G^[99] (g + D) := by
   set b := g + D
   have hg : g ≤ G^[0] b := by simp only [Function.iterate_zero, id]; omega
@@ -183,7 +183,7 @@ end Main
 public theorem liftCondition_117 : LiftCondition_88 := by
   intro _ G G' hL _ hT F K _ _ _ _ 𝓑 P₀ y g H q P z hS hq hN hE e he D β
   classical
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   have hcard : Fintype.card 𝓑.CardCarrier ≤ g := hS.card_le
   have hH : 0 ≤ H := (valueNonneg_18 _).trans (hS.table 0 0 0 0)
   have hDualEqBy : ∀ j l r, 𝓑.D^[r] (𝓑.dual l) ∈ (q j).1 := by
@@ -377,7 +377,7 @@ public theorem liftCondition_117 : LiftCondition_88 := by
   have hcast : ((factorialInProof_182 g D : ℕ) : ℝ) * (G (g + 2 * D) + (2 * D).factorial + 1) ≤
       G' (g + D) := by
     exact_mod_cast (factorialLePow_31 hG g D).trans (hL.2 _)
-  have rEqZero : (0 : ℝ) ≤ (2 * D).factorial := Nat.cast_nonneg _
+  have argumentInProof_438 : (0 : ℝ) ≤ (2 * D).factorial := Nat.cast_nonneg _
   calc (factorialInProof_182 g D : ℝ) * c
       ≤ (factorialInProof_182 g D : ℝ) * ((G (g + 2 * D) + (2 * D).factorial + 1) * (1 + H)) := by
         apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)

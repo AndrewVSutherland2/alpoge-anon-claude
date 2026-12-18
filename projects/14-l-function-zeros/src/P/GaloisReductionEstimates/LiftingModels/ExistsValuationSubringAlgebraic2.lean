@@ -79,14 +79,14 @@ theorem existsValuationSubringAlgebraic_4 (hH : NeZeroMeasurableConditionConditi
       (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
       (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
       ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W →
-    ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : FamElimInrDepNilData), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
+    ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : RenamedBlock), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
       TrdegSubmoduleCondition.Is (fun o α => X (pos α) o) → BallEvalCondition.Is (fun o α => W α o) → BallEvalCondition.LocSetoidCondition (fun o γ => X γ o) →
       TrdegSubmoduleCondition.LocSetoidCondition (fun o => ((fun γ : {γ // γ ∉ Set.range pos} => X γ.1 o), fun α => W α o)) →
     ∀ (hpos : K.U.IntegralIdentityLogCondition fun α => argumentInProof_130 (pos α)) (u : (w.A.res p.1.P).M.F),
       (u = 0 ∨ u = w.resInProof p (K.U.rationalPointEqOne (fun α => argumentInProof_130 (pos α)) hpos fun α => X (pos α))) →
-      L2Filtration.PairingsCancelOnSteps (BallEvalCondition.top (w.A.res p.1.P)) (BallEvalCondition.existsCharZeroIsAlgClosed (w.A.res p.1.P)) u ∧ conePairing u (BallEvalCondition.top (w.A.res p.1.P)) = 0 ∧
+      L2Filtration.PairingsCancelOnSteps (BallEvalCondition.top (w.A.res p.1.P)) (BallEvalCondition.smulNegCoordinateFiltration (w.A.res p.1.P)) u ∧ conePairing u (BallEvalCondition.top (w.A.res p.1.P)) = 0 ∧
         dist (k • (u ⊞₂ BallEvalCondition.top (w.A.res p.1.P))) (u ⊞₂ BallEvalCondition.top (w.A.res p.1.P)) ≤ 50 * sc.e ∧
-        L2Filtration.PairingsCancelOnSteps (TrdegSubmoduleCondition.top (w.A.res p.1.P)) (TrdegSubmoduleCondition.existsCharZeroIsAlgClosed (w.A.res p.1.P)) u ∧ (∀ C, ExpIdentitySpanCondition w p W C → 0 ≤ conePairing u C) ∧
+        L2Filtration.PairingsCancelOnSteps (TrdegSubmoduleCondition.top (w.A.res p.1.P)) (TrdegSubmoduleCondition.smulNegCoordinateFiltration (w.A.res p.1.P)) u ∧ (∀ C, ExpIdentitySpanCondition w p W C → 0 ≤ conePairing u C) ∧
         radius u ≤ realInProof ^ 3 := by
   obtain ⟨c₀, hc₀⟩ := existsValuationSubringAlgebraic_3 hH
   refine ⟨c₀, ?_⟩
@@ -95,7 +95,7 @@ theorem existsValuationSubringAlgebraic_4 (hH : NeZeroMeasurableConditionConditi
   have hTBound_2 := K.hRealBound
   rcases hu with rfl | rfl
   · have hT : k • BallEvalCondition.top (w.A.res p.1.P) = BallEvalCondition.top (w.A.res p.1.P) := by
-      rw [FamElimInrDepNilData.Is.top hBMemW, locIdentity k hBMemW.detLog]
+      rw [RenamedBlock.Is.top hBMemW, locIdentity k hBMemW.detLog]
       congr 1
       funext o α
       exact congrFun (hAddIdentity_12 α) o

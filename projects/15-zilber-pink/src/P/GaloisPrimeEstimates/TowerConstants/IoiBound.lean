@@ -39,7 +39,7 @@ theorem ioiBound {p : ℕ} [Fact p.Prime] {f g : ℝ → ℝ≥0} {δ A B : ℝ}
     ArithmeticProofFramework.PrimePowerModules.hasSumGtSum p (aevalEqRange p f) (aevalEqRange p g) ≤ δ ^ 2 * Real.log (B / A) := by
   unfold ArithmeticProofFramework.PrimePowerModules.hasSumGtSum
   have hB : 0 < B := hA.trans_le hAB
-  have differentiableOnEqExp : 0 ≤ Real.log (B / A) := Real.log_nonneg ((one_le_div hA).mpr hAB)
+  have argumentInProof_397 : 0 ≤ Real.log (B / A) := Real.log_nonneg ((one_le_div hA).mpr hAB)
   have hptImpl : ∀ μ, (((aevalEqRange p f μ : ℝ≥0) : ℝ) - (aevalEqRange p g μ : ℝ≥0)) ^ 2 ≤
       (Set.Icc A B).indicator (fun _ => δ ^ 2) μ := by
     intro μ
@@ -69,7 +69,7 @@ theorem ioiBound {p : ℕ} [Fact p.Prime] {f g : ℝ → ℝ≥0} {δ A B : ℝ}
         rw [integral_indicator_const _ measurableSet_Icc, smul_eq_mul]
     _ ≤ Real.log (B / A) * δ ^ 2 := by
         apply mul_le_mul_of_nonneg_right _ (sq_nonneg δ)
-        exact ENNReal.toReal_le_of_le_ofReal differentiableOnEqExp (measureLeENNReal p hA hAB)
+        exact ENNReal.toReal_le_of_le_ofReal argumentInProof_397 (measureLeENNReal p hA hAB)
     _ = δ ^ 2 * Real.log (B / A) := mul_comm _ _
 
 end ZeroFreeHalfPlane.HcposHceilTheory

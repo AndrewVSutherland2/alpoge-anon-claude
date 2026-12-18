@@ -18,8 +18,8 @@ private def smoothTransitionLog (S : Finset ℂ) (c z : ℂ) : ℝ :=
 private lemma continuousAtInProof_10 {S : Finset ℂ} {ψ : ℂ → ℝ}
     (hloc : BallAnalyticAtCondition S ψ) {t0 : ℂ} (ht0Impl : t0 ∉ S) : ContinuousAt ψ t0 := by
   obtain ⟨r, hr, 𝓕, hfin, hbound, hHbound_13⟩ := hloc t0 ht0Impl
-  obtain ⟨pairIdentity, rEqZero, -⟩ := hHbound_13 t0 (mem_ball_self hr)
-  have hNeInProof : hfin.toFinset.Nonempty := ⟨pairIdentity, hfin.mem_toFinset.2 rEqZero⟩
+  obtain ⟨pairIdentity, argumentInProof_438, -⟩ := hHbound_13 t0 (mem_ball_self hr)
+  have hNeInProof : hfin.toFinset.Nonempty := ⟨pairIdentity, hfin.mem_toFinset.2 argumentInProof_438⟩
   have heq : (fun t => hfin.toFinset.sup' hNeInProof fun f => f t) =ᶠ[𝓝 t0] ψ := by
     filter_upwards [ball_mem_nhds t0 hr] with t ht
     apply le_antisymm
@@ -52,7 +52,7 @@ private lemma isLocalMaxGtAdd (coboundedInProof : NormedAddCommGroupNormedSpace_
 
 private lemma analyticAtStrictBound (coboundedInProof : NormedAddCommGroupNormedSpace_5) {S : Finset ℂ} {c z : ℂ} (hCoeffMemS : z ∉ S)
     (hzcImpl : z ≠ c) : AnalyticAt ℝ (smoothTransitionLog S c) z ∧ 0 < laplacian (smoothTransitionLog S c) z := by
-  obtain ⟨-, hlinImpl, differentiableOnEqExp⟩ := coboundedInProof
+  obtain ⟨-, hlinImpl, argumentInProof_397⟩ := coboundedInProof
   have hsum : ∀ T : Finset ℂ, z ∉ T →
       AnalyticAt ℝ (fun w => ∑ a ∈ T, Real.log ‖w - a‖) z ∧
         laplacian (fun w => ∑ a ∈ T, Real.log ‖w - a‖) z = 0 := by
@@ -67,7 +67,7 @@ private lemma analyticAtStrictBound (coboundedInProof : NormedAddCommGroupNormed
       have hza : z ≠ a := fun h => hz (h ▸ Finset.mem_insert_self _ _)
       have hzT : z ∉ T := fun h => hz (Finset.mem_insert_of_mem h)
       obtain ⟨hT, hCobounded⟩ := ih hzT
-      obtain ⟨ha1Impl, ha2Impl, -, -⟩ := differentiableOnEqExp a z hza
+      obtain ⟨ha1Impl, ha2Impl, -, -⟩ := argumentInProof_397 a z hza
       have hfunImpl : (fun w => ∑ b ∈ insert a T, Real.log ‖w - b‖) =
           fun w => Real.log ‖w - a‖ + 1 * ∑ b ∈ T, Real.log ‖w - b‖ := by
         funext w
@@ -77,7 +77,7 @@ private lemma analyticAtStrictBound (coboundedInProof : NormedAddCommGroupNormed
       rw [hlinImpl _ _ _ _ ha1Impl hT, ha2Impl, hCobounded]
       ring
   obtain ⟨hS1, hS2⟩ := hsum S hCoeffMemS
-  obtain ⟨hc1, hc2Impl, hi1, hi2Impl⟩ := differentiableOnEqExp c z hzcImpl
+  obtain ⟨hc1, hc2Impl, hi1, hi2Impl⟩ := argumentInProof_397 c z hzcImpl
   have hmid : AnalyticAt ℝ (fun w => ∑ a ∈ S, Real.log ‖w - a‖ +
       (-((S.card : ℝ) + 1)) * Real.log ‖w - c‖) z := hS1.add (analyticAt_const.mul hc1)
   have hfunImpl : smoothTransitionLog S c = fun w => (∑ a ∈ S, Real.log ‖w - a‖ +
@@ -113,9 +113,9 @@ private lemma addLtM {S : Finset ℂ} {ψ : ℂ → ℝ} {c : ℂ} (hc : c ∉ S
   have hB : ∀ᶠ z in 𝓝[≠] a, H z < H a + 1 :=
     nhdsWithin_le_nhds (hContinuousAtIdentity_10.eventually (Iio_mem_nhds (lt_add_one (H a))))
   have hψ := valuationWithZero_4 a ha (ε / 2) (half_pos hε)
-  have differentiableOnEqExp : ∀ᶠ z in 𝓝[≠] a, Real.log ‖z - a‖ < 2 * (M - ε * (H a + 1)) / ε :=
+  have argumentInProof_397 : ∀ᶠ z in 𝓝[≠] a, Real.log ‖z - a‖ < 2 * (M - ε * (H a + 1)) / ε :=
     (Real.tendsto_log_nhdsGT_zero.comp (tendsto_norm_sub_self_nhdsNE a)).eventually_lt_atBot _
-  filter_upwards [hB, hψ, differentiableOnEqExp] with z hz1Impl hz2 hz3
+  filter_upwards [hB, hψ, argumentInProof_397] with z hz1Impl hz2 hz3
   rw [hsplit]
   have h1 : ε * H z < ε * (H a + 1) := mul_lt_mul_of_pos_left hz1Impl hε
   have h2 : Real.log ‖z - a‖ * ε < 2 * (M - ε * (H a + 1)) := (lt_div_iff₀ hε).mp hz3
@@ -125,12 +125,12 @@ private lemma addLtM_2 {S : Finset ℂ} {ψ : ℂ → ℝ} (c : ℂ)
     (hBornologyLeLog : ∀ ε > 0, ∀ᶠ t in Bornology.cobounded ℂ, ψ t ≤ ε * Real.log ‖t‖) {ε : ℝ} (hε : 0 < ε)
     (M : ℝ) : ∀ᶠ z in Bornology.cobounded ℂ, ψ z + ε * smoothTransitionLog S c z < M := by
   have hnorm := tendsto_norm_cobounded_atTop (E := ℂ)
-  have differentiableOnEqExp : Tendsto (fun z : ℂ => Real.log ‖z‖) (Bornology.cobounded ℂ) atTop :=
+  have argumentInProof_397 : Tendsto (fun z : ℂ => Real.log ‖z‖) (Bornology.cobounded ℂ) atTop :=
     Real.tendsto_log_atTop.comp hnorm
   set C : ℝ := (2 * (S.card : ℝ) + 1) * Real.log 2 + 1 with hC
   filter_upwards [hBornologyLeLog (ε / 2) (half_pos hε),
     hnorm.eventually_ge_atTop (∑ a ∈ S, ‖a‖ + 2 * ‖c‖ + 2),
-    differentiableOnEqExp.eventually_gt_atTop (2 * (ε * C - M) / ε)] with z hψ hR hL
+    argumentInProof_397.eventually_gt_atTop (2 * (ε * C - M) / ε)] with z hψ hR hL
   have hRangeEqSumNonneg : 0 ≤ ∑ a ∈ S, ‖a‖ := Finset.sum_nonneg fun a _ => norm_nonneg a
   have hz : 0 < ‖z‖ := by linarith [norm_nonneg c]
   have hLogIdentity_298 : Real.log (2 * ‖z‖) = Real.log 2 + Real.log ‖z‖ :=

@@ -26,7 +26,7 @@ theorem toDEqD_2 (D : ZilberPinkHeights.MixedShimura.Datum n) : zilberPinkConjec
 section pure
 variable (L : ZilberPinkHeights.PureShimura.LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ))
 
-theorem pts : ZilberPinkHeights.PureShimura.periodPoints L = PureShimura.pts (toL L) := rfl
+theorem pts : ZilberPinkHeights.PureShimura.periodPoints L = PureShimura.periodPoints (toL L) := rfl
 theorem dom : ZilberPinkHeights.PureShimura.hermitianDomain L J₀ = PureShimura.hermitianDomain (toL L) J₀ := rfl
 theorem zilberPinkConjectureEqToL : ZilberPinkHeights.PureShimura.complexDimension L J₀ = PureShimura.complexDimension (toL L) J₀ := rfl
 theorem formallySmoothIsLocalRing : ZilberPinkHeights.PureShimura.Special L J₀ Γ = PureShimura.Special (toL L) J₀ Γ := rfl
@@ -78,7 +78,7 @@ theorem comp : ZilberPinkHeights.PureShimuraBounds.Comp L J₀ Γ = PureShimuraB
 
 theorem subMembership : ZilberPinkHeights.PureShimuraBounds.congruenceSubgroup L J₀ = PureShimuraBounds.congruenceSubgroup (toL L) J₀ := rfl
 theorem index : ZilberPinkHeights.PureShimuraBounds.Index L J₀ Γ = PureShimuraBounds.Index (toL L) J₀ Γ := rfl
-theorem small : ZilberPinkHeights.PureShimuraBounds.Small L = PureShimuraBounds.MatrixDerivationCondition (toL L) := rfl
+theorem small : ZilberPinkHeights.PureShimuraBounds.Small L = PureShimuraBounds.Small (toL L) := rfl
 theorem morGtBound : ZilberPinkHeights.PureShimuraBounds.ComplexityAtMost L J₀ Γ = PureShimuraBounds.ComplexityAtMost (toL L) J₀ Γ := rfl
 theorem fg : ZilberPinkHeights.PureShimuraBounds.FinitelyGeneratedOfDegree = PureShimuraBounds.FinitelyGeneratedOfDegree := rfl
 theorem zilberPinkHeightsIdentity : ZilberPinkHeights.PureShimuraBounds.ackermannBound = PureShimuraBounds.ackermannBound := rfl
@@ -142,13 +142,13 @@ theorem zilberPinkConjectureEqClosed_3 : @ZilberPinkHeights.OptimalSubvarieties.
 theorem zilberPinkConjectureEqClosed : @ZilberPinkHeights.OptimalSubvarieties.Subvariety = @OptimalSubvarieties.Subvariety := rfl
 theorem zilberPinkConjectureIdentity : @ZilberPinkHeights.OptimalSubvarieties.Optimal = @OptimalSubvarieties.Optimal := rfl
 
-section detEqUniv
+section upperLeftSiegelDomain
 variable (D : ZilberPinkHeights.MixedShimura.Datum n) (μ₀ : Fin n → ℂ) (Γ : Subgroup (GL (Fin n) ℤ))
 
-theorem zilberPinkConjectureEqPts : ZilberPinkHeights.MixedShimura.periodPoints D = MixedShimura.pts (toD D) := rfl
+theorem zilberPinkConjectureEqPts : ZilberPinkHeights.MixedShimura.periodPoints D = MixedShimura.periodPoints (toD D) := rfl
 theorem zilberPinkConjectureEqToD : ZilberPinkHeights.MixedShimura.hermitianDomain D μ₀ = MixedShimura.hermitianDomain (toD D) μ₀ := rfl
 theorem zilberPinkConjectureEqToD_2 : ZilberPinkHeights.MixedShimura.complexDimension D μ₀ = MixedShimura.complexDimension (toD D) μ₀ := rfl
-theorem zilberPinkConjectureEqToD_6 : ZilberPinkHeights.MixedShimura.Arithmetic D μ₀ Γ = MixedShimura.DimCondition (toD D) μ₀ Γ := rfl
+theorem zilberPinkConjectureEqToD_6 : ZilberPinkHeights.MixedShimura.Arithmetic D μ₀ Γ = MixedShimura.Arithmetic (toD D) μ₀ Γ := rfl
 theorem zilberPinkConjectureEqToD_5 : ZilberPinkHeights.MixedShimura.Special D μ₀ Γ = MixedShimura.Special (toD D) μ₀ Γ := rfl
 theorem zilberPinkConjectureEqIsForm : ZilberPinkHeights.MixedShimura.IsForm D μ₀ Γ = MixedShimura.IsForm (toD D) μ₀ Γ :=
   funext fun _ => funext fun _ => funext fun _ => propext
@@ -168,7 +168,7 @@ theorem zilberPinkConjectureEqToD_3 : ZilberPinkHeights.MixedShimuraBounds.Optim
 theorem zilberPinkHeightsEqForms : ZilberPinkHeights.MixedShimura.forms D μ₀ = MixedShimura.forms (toD D) μ₀ := funext fun Γ => zilberPinkConjectureEqForms D μ₀ Γ
 theorem zilberPinkHeightsEqToD_2 : ZilberPinkHeights.MixedShimuraBounds.OptimalWithin D μ₀ = MixedShimuraBounds.OptimalWithin (toD D) μ₀ := funext fun Γ => zilberPinkConjectureEqToD_3 D μ₀ Γ
 theorem zilberPinkHeightsEqCardCarrier : ZilberPinkHeights.MixedShimuraBounds.Index D μ₀ Γ = MixedShimuraBounds.Index (toD D) μ₀ Γ := rfl
-theorem zilberPinkHeightsEqToD_4 : ZilberPinkHeights.MixedShimuraBounds.Small D = MixedShimuraBounds.MatrixDerivationCondition (toD D) := rfl
+theorem zilberPinkHeightsEqToD_4 : ZilberPinkHeights.MixedShimuraBounds.Small D = MixedShimuraBounds.Small (toD D) := rfl
 theorem zilberPinkHeightsIdentity_2 : ZilberPinkHeights.MixedShimuraBounds.Models.ackermannBound = MixedShimuraBounds.Q.ackermannBound := rfl
 
 variable {κ : Type} (θ : (Fin n → ℂ) → κ → ℂ)
@@ -207,7 +207,7 @@ theorem zilberPinkConjectureEqToD_4 [Fintype κ] (N s : ℕ) :
   rewrite [zilberPinkHeightsEqCardCarrier D μ₀ Γ, zilberPinkHeightsEqToD_5 D μ₀ Γ θ, zilberPinkHeightsEqToD D μ₀ Γ θ, zilberPinkHeightsIdentity_2]
   exact and_congr Iff.rfl (and_congr Iff.rfl (and_congr (zilberPinkHeightsIffModel D μ₀ Γ θ _) Iff.rfl))
 
-end detEqUniv
+end upperLeftSiegelDomain
 
 def ForAllDataCardCarrierCondition_5 : Prop := PureShimuraBounds.ForAllData fun {n} L J₀ M s => ∀ Γ, PureShimuraBounds.Index L J₀ Γ s →
   ∃ (r : ℕ) (θ : Fin r → PureShimura.FrameMatrix L J₀ → ℂ), ∃ ζ,

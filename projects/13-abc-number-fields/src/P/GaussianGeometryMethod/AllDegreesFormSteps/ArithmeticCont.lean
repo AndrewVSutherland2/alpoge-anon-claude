@@ -41,9 +41,9 @@ private theorem cardLeImage (B : Finset (Pair F)) (w : Nat.Primes → ℝ)
   rw [Finset.card_eq_sum_card_image Sigma.fst B, Nat.cast_sum, Finset.sum_mul]
   refine Finset.sum_le_sum fun P _ => ?_
   rw [← cardEqFilter]
-  have differentiableOnEqExp := ArithmeticProofFramework.Ultralimits.PrimesCardCondition_2.logBound_26 P.2
+  have argumentInProof_397 := ArithmeticProofFramework.Ultralimits.PrimesCardCondition_2.logBound_26 P.2
   calc ((detLogIff B P).card : ℝ) * (1 / 2) ≤ (detLogIff B P).card * Real.log (P : ℕ) :=
-        mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)
+        mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)
     _ ≤ w P * Real.log (P : ℕ) := mul_le_mul_of_nonneg_right (hw P) (by linarith)
 
 private theorem logIdentity_17 {m : ℤ} (hm : m ≠ 0) : Arithmetic.intLogHeight m = Real.log (m.natAbs : ℝ) := by
@@ -234,11 +234,11 @@ theorem monoAnd : HeightTransferCondition_16 := by
     have hd : (0 : ℝ) < Module.finrank ℚ A.F := dimPos_2 A
     have hle : (padicValInt P.1 (Algebra.norm ℤ u) : ℝ) / Module.finrank ℚ A.F ≤ 1 :=
       (div_le_div_of_nonneg_right (by exact_mod_cast hvImpl) hd.le).trans hg
-    have differentiableOnEqExp : Real.log (P.1 : ℕ) ≤ S.memOfValuationLeOne := (S.hP P hP).2
+    have argumentInProof_397 : Real.log (P.1 : ℕ) ≤ S.memOfValuationLeOne := (S.hP P hP).2
     have hLogNonneg : 0 ≤ Real.log (P.1 : ℕ) := Real.log_natCast_nonneg _
     have key : (padicValInt P.1 (Algebra.norm ℤ u) : ℝ) / Module.finrank ℚ A.F *
         Real.log (P.1 : ℕ) ≤ S.memOfValuationLeOne :=
-      (mul_le_of_le_one_left hLogNonneg hle).trans differentiableOnEqExp
+      (mul_le_of_le_one_left hLogNonneg hle).trans argumentInProof_397
     rw [normFinrankPadicValInt, hpowImpl, map_pow, padicValIntIdentity_2]
     push_cast
     have hG : (0 : ℝ) ≤ G := Nat.cast_nonneg G
@@ -350,7 +350,7 @@ theorem arithmeticCont : HeightTransferCondition_11 := by
   intro A n S P 𝒜 σ _ _ _ _ Z w a y e p hP hR
   obtain ⟨hF, hR⟩ := hR
   have hc := S.cont P hP
-  have hred : ∀ (g : subgroupEquiv) (x : A.M.F), A.resInProof P (g • x) = g • A.resInProof P x :=
+  have hred : ∀ (g : mixedRenamingGroup) (x : A.M.F), A.resInProof P (g • x) = g • A.resInProof P x :=
     fun g x => SubmoduleMaskElimMaskData.resIdentity_5 P g x
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro y' e' p' he hp'
@@ -443,7 +443,7 @@ theorem arithmeticCont : HeightTransferCondition_11 := by
     have hmodImpl := hc.mod _ _ (Matrix.of fun α l => P.2 (w' α l)) a h3.1 hEImpl.1 hF'
     have hp : 0 ≤ p + p' := le_trans MeasureTheory.measureReal_nonneg h3.2
     have hp'' : 0 ≤ p'' := le_trans MeasureTheory.measureReal_nonneg hEImpl.2
-    have differentiableOnEqExp : Real.log (((P.1 : ℕ) ^ n : ℕ) : ℝ) ≤ n * S.memOfValuationLeOne := by
+    have argumentInProof_397 : Real.log (((P.1 : ℕ) ^ n : ℕ) : ℝ) ≤ n * S.memOfValuationLeOne := by
       rw [Nat.cast_pow, Real.log_pow]
       exact mul_le_mul_of_nonneg_left (S.hP P hP).2 (Nat.cast_nonneg n)
     have hH : ∀ α, √(ResidueGeometry.H fun ω =>
@@ -452,7 +452,7 @@ theorem arithmeticCont : HeightTransferCondition_11 := by
       intro α
       refine Real.sqrt_le_sqrt ?_
       have h5 := hPInProof_6 _ Z' _ E' (p + p') p'' h3 hEImpl hs α
-      have h6Impl := mul_le_mul_of_nonneg_left differentiableOnEqExp (add_nonneg hp hp'')
+      have h6Impl := mul_le_mul_of_nonneg_left argumentInProof_397 (add_nonneg hp hp'')
       linarith
     have hsum := Finset.sum_le_sum fun α (_ : α ∈ Finset.univ) => hH α
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hsum

@@ -125,7 +125,7 @@ theorem algebraMapIdentity_130 (hA : algebraMap O A (q * q) = 0) : ∃ j π, 0 <
 
 theorem injOnDistinct (H : MvPolynomial σ O) :
     ∃ j π, 0 < π ∧ ∀ i m, q ^ m ∣ (fwdDiff 1)^[m] (fun n => eval (x (j + i + π * n)) H) 0 := by
-  obtain ⟨j, π, hAlgebraMapNeZero_2, hc⟩ := algebraMapIdentity_130 (A := MvPolynomial σ O ⧸ Ideal.span {C (q * q)}) hfin F x hx hJImpl
+  obtain ⟨j, π, argumentInProof_406, hc⟩ := algebraMapIdentity_130 (A := MvPolynomial σ O ⧸ Ideal.span {C (q * q)}) hfin F x hx hJImpl
     (Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _))
   obtain ⟨Y, hY⟩ : ∃ Y : σ → MvPolynomial σ O, Y = fun i => C (x j i) + C q * X i := ⟨_, rfl⟩
   have e : Ideal.Quotient.mkₐ O (Ideal.span {C (q * q)}) ∘ (eNNRealIdentity F)^[π] Y = Ideal.Quotient.mkₐ O (Ideal.span {C (q * q)}) ∘ Y := by
@@ -150,7 +150,7 @@ theorem injOnDistinct (H : MvPolynomial σ O) :
     | C a => exact ⟨0, by simp⟩
     | add f g a b => obtain ⟨u, hu⟩ := a; obtain ⟨v, hvImpl⟩ := b; exact ⟨u + v, by rw [map_add, hu, hvImpl]; ring⟩
     | mul_X f i a => obtain ⟨u, hu⟩ := a; exact ⟨f * S i + u * (X i + C q * S i), by rw [map_mul, hu, aeval_X]; ring⟩
-  refine ⟨j, π, hAlgebraMapNeZero_2, fun i m => ?_⟩
+  refine ⟨j, π, argumentInProof_406, fun i m => ?_⟩
   suffices h : ∃ ψ : MvPolynomial σ O, (fwdDiff 1)^[m] (fun n => eval (x (j + i + π * n)) H) = fun n => q ^ m * aeval (ξ n) ψ from
     h.elim fun ψ h => ⟨_, congrFun h 0⟩
   induction m with

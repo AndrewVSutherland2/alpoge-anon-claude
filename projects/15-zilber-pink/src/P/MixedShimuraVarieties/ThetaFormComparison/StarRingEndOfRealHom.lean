@@ -52,22 +52,22 @@ theorem matrixEqDet_13 (l : SiegelModularVarieties.ComplexStructureFacts) {τ τ
   exact mul_left_cancel₀ (norm_ne_zero_iff.2 (pow_ne_zero g i2Impl)) (by linarith)
 
 theorem matrixEqStar_5 {m : ℕ} (X : Matrix (Fin m) (Fin n) ℝ) : matrixInProof_12 X *ᵥ star x = star (matrixInProof_12 X *ᵥ x) := by ext; simp [matrixInProof_12, mulVec, dotProduct]
-theorem subgroupEquivIdentity_13 (m : μ ∈ hermitianDomain D μ₀) : subgroupEquiv_4 D ℂ *ᵥ (μ + star μ) = -ofRealIdentity_3 ℂ D.w := by
+theorem subgroupEquivIdentity_13 (m : μ ∈ hermitianDomain D μ₀) : subgroupEquiv_4 D ℂ *ᵥ (μ + star μ) = -MixedShimura.cast ℂ D.w := by
   obtain ⟨y, v, s, h, hvImpl, hs, o⟩ := connectedComponentIn_subset _ _ m
   have := (subgroupEquivEqComapIdentity h hvImpl hs).1
   rw [← show μ = matrixMvPolynomial_3 D y v s from o, ← subgroupEquivIdentity_5 ofRealHom] at this
   erw [mulVec_add, ← subgroupEquivIdentity_5 ofRealHom, matrixEqStar_5, this]
-  ext; simp [comapIdentity, MixedShimura.ofRealIdentity_3]; ring
-theorem hi0Impl (h₀ : μ₀ ∈ pts D) (h : ArithmeticActionCondition_2 D μ₀ A) (o : subgroupEquiv_4 D ℂ *ᵥ y = 0) : subgroupEquiv_4 D ℂ *ᵥ matrixInProof_12 A *ᵥ y = 0 := by
+  ext; simp [comapIdentity, MixedShimura.cast]; ring
+theorem hi0Impl (h₀ : μ₀ ∈ periodPoints D) (h : IsAut D μ₀ A) (o : subgroupEquiv_4 D ℂ *ᵥ y = 0) : subgroupEquiv_4 D ℂ *ᵥ matrixInProof_12 A *ᵥ y = 0 := by
   have p := subgroupEquivIdentity_13 (mem_connectedComponentIn h₀)
   have p' := subgroupEquivIdentity_13 (matrixMembership_13 h (mem_connectedComponentIn h₀))
   rw [← matrixEqStar_5, ← mulVec_add] at p'
   generalize μ₀ + star μ₀ = x at p p'
-  have k : ∀ x z, subgroupEquiv_4 D ℂ *ᵥ x = -ofRealIdentity_3 ℂ D.w → subgroupEquiv_4 D ℂ *ᵥ ad D.L ℂ x *ᵥ z = 0 := fun x z p => by
-    rw [(singleIdentity_5 x z).1, p, matrixMapNegEq, neg_mulVec, show ad D.L ℂ (ofRealIdentity_3 ℂ D.w) *ᵥ _ = _ from matrixEqZero_4 z]; simp
+  have k : ∀ x z, subgroupEquiv_4 D ℂ *ᵥ x = -MixedShimura.cast ℂ D.w → subgroupEquiv_4 D ℂ *ᵥ ad D.L ℂ x *ᵥ z = 0 := fun x z p => by
+    rw [(singleIdentity_5 x z).1, p, matrixMapNegEq, neg_mulVec, show ad D.L ℂ (MixedShimura.cast ℂ D.w) *ᵥ _ = _ from matrixEqZero_4 z]; simp
   have d := mulEqSubring (D := D) (ad D.L ℂ x *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ y)
   rw [k _ _ p, (singleIdentity_5 x _).2.1, p, (subgroupEquivEqBinaryPolynomial (matrixEqOne_4 y)).1, (subgroupEquivEqBinaryPolynomial (matrixEqOne_4 y)).2.1, matrixMapNegEq, neg_mulVec,
-    show ad D.L ℂ (ofRealIdentity_3 ℂ D.w) *ᵥ _ = _ from matrixEqOne_4 y, mulVec_zero] at d
+    show ad D.L ℂ (MixedShimura.cast ℂ D.w) *ᵥ _ = _ from matrixEqOne_4 y, mulVec_zero] at d
   have s := add_mem (prodEqMul (D := D) (ad D.L ℂ x *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ y)) (prodEqMul y)
   rw [show y = weightTwoProjector D ℂ *ᵥ ad D.L ℂ x *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ y + weightTwoProjector D ℂ *ᵥ y - ad D.L ℂ x *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ y by
     linear_combination (norm := module) o - d - mulEqSubring (D := D) y, mulVec_sub, S.isCartanSubalgebraEqC h.2.2.1 s, (matrixIff_19.1 h.2.1).colIdentity, mulVec_sub, k _ _ p',
@@ -78,7 +78,7 @@ theorem continuousAckBound : mvPolynomialInProof_5 ℂ e.α *ᵥ x = 0 ↔ subgr
   fun h => xEqZero_5 fun φ => by rw [castHomIdentity_2, SymplecticEmbedding.subgroupEquivIff, ← S.matrixIdentityMapNegEq, ← algebraMapEqMul_2, mvPolynomialEqSubgroupEquiv, h, Matrix.map_zero _ (map_zero φ)]⟩
 theorem mvPolynomialIdentity_56 (x : MatrixMvPolynomialCondition n ℂ) : mvPolynomialInProof_5 ℂ e.α * ad D.L ℂ x = ad B.D.L ℂ (mvPolynomialInProof_5 ℂ e.α *ᵥ x) * mvPolynomialInProof_5 ℂ e.α :=
   aEqB_2 fun y => by simpa only [mulVec_mulVec] using ComapIdentityIsGaloisCondition.mulVecMulVecColIdentityEq e x y
-theorem endInProof_2 (h₀ : μ₀ ∈ pts D) (h : ArithmeticActionCondition_2 D μ₀ A) : ∃ δ δ' : FlipCondition B.D.n ℂ, mvPolynomialInProof_5 ℂ e.α * matrixInProof_12 A = δ * mvPolynomialInProof_5 ℂ e.α ∧ δ * δ' = 1 ∧ MvPolynomialIsHomogeneousCondition B.D.L δ ∧ δᴴ = δᵀ := by
+theorem endInProof_2 (h₀ : μ₀ ∈ periodPoints D) (h : IsAut D μ₀ A) : ∃ δ δ' : FlipCondition B.D.n ℂ, mvPolynomialInProof_5 ℂ e.α * matrixInProof_12 A = δ * mvPolynomialInProof_5 ℂ e.α ∧ δ * δ' = 1 ∧ MvPolynomialIsHomogeneousCondition B.D.L δ ∧ δᴴ = δᵀ := by
   obtain ⟨s, hs⟩ := SymplecticEmbedding.freeAlgebraLePow e
   replace hs : mvPolynomialInProof_5 ℂ e.α * mvPolynomialInProof_5 ℂ s = 1 := by rw [← mvPolynomialIdentity_15, hs, mvPolynomialEqOne]
   obtain ⟨hm, i⟩ : MvPolynomialIsHomogeneousCondition D.L (matrixInProof_12 A) ∧ matrixInProof_12 A * matrixInProof_12 A⁻¹ = 1 := ComapIdentityIsGaloisCondition.hmcImpl h
@@ -124,7 +124,7 @@ theorem mvPolynomialEqInr (o : subgroupEquiv_4 D ℂ *ᵥ x = 0) (o' : subgroupE
     bkImpl, Matrix.sub_apply, ← transpose_apply ((comapIffValuation_3 e y)ᵀ * _ * _), transpose_mul, transpose_mul, J_transpose, transpose_transpose,
     Matrix.mul_assoc, Matrix.neg_mul, Matrix.mul_neg, neg_mulVec, dotProduct_neg, Matrix.neg_apply]
   exact (show ∀ t : ℂ, -t = 2⁻¹ * (-t - t) from fun _ => by ring) _
-theorem gam (h₀ : μ₀ ∈ pts D) (h : ArithmeticActionCondition_2 D μ₀ A) : ∃ γ : matrixSymplecticGroup g ℝ, γ.det ^ 2 = 1 ∧ (∀ x, subgroupEquiv_4 D ℂ *ᵥ x = 0 → comapIffValuation_3 e (matrixInProof_12 A *ᵥ x) = matrixInProof_12 γ * comapIffValuation_3 e x) ∧
+theorem gam (h₀ : μ₀ ∈ periodPoints D) (h : IsAut D μ₀ A) : ∃ γ : matrixSymplecticGroup g ℝ, γ.det ^ 2 = 1 ∧ (∀ x, subgroupEquiv_4 D ℂ *ᵥ x = 0 → comapIffValuation_3 e (matrixInProof_12 A *ᵥ x) = matrixInProof_12 γ * comapIffValuation_3 e x) ∧
     ∀ μ ∈ hermitianDomain D μ₀, matrixInProof_12 γ * matrixInProof_12 (ofRealIdentity (rankLeMinpoly (e.σ μ).1)) = matrixInProof_12 (ofRealIdentity (rankLeMinpoly (e.σ (matrixInProof_12 A *ᵥ μ)).1)) * matrixInProof_12 γ := by
   obtain ⟨F, hF⟩ := SymplecticEmbedding.projectiveVarieties e a
   obtain ⟨γ, eγ⟩ : ∃ γ : matrixSymplecticGroup g ℝ, matrixInProof_12 γ = ∑ j, mvPolynomialInProof_5 ℂ (isAlgClosedIsLocalRing e j) * matrixInProof_12 A * mvPolynomialInProof_5 ℂ (F j) :=

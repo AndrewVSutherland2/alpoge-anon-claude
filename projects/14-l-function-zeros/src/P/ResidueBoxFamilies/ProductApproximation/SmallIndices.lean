@@ -136,12 +136,12 @@ private theorem valueNonneg_297 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc 
       _ ≤ U := by linarith
   have hbig : (qs : ℝ) * sc.T ^ 10 ≤ Q₀ := by
     have hpos : 0 < (qs : ℝ) * sc.T ^ 10 := by positivity
-    have differentiableOnEqExp : Real.log ((qs : ℝ) * sc.T ^ 10) ≤ a := by
+    have argumentInProof_397 : Real.log ((qs : ℝ) * sc.T ^ 10) ≤ a := by
       rw [Real.log_mul (by positivity) (by positivity), Real.log_pow]
       push_cast
       exact le_max_right _ _
     calc (qs : ℝ) * sc.T ^ 10 = Real.exp (Real.log ((qs : ℝ) * sc.T ^ 10)) := (Real.exp_log hpos).symm
-      _ ≤ Real.exp a := Real.exp_le_exp.mpr differentiableOnEqExp
+      _ ≤ Real.exp a := Real.exp_le_exp.mpr argumentInProof_397
       _ ≤ Q₀ := hQ1Impl
   have hScIdentity_5 : lo ≤ Real.log Q₀ := (le_max_left _ _).trans hl1Impl
   have hU' : Real.log Q₀ ≤ U + 30 * Real.log sc.T := by linarith

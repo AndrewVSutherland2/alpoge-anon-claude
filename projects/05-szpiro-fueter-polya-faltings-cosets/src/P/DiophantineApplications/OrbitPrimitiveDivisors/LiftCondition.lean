@@ -1,6 +1,6 @@
 module
 public import P.DiophantineApplications.OrbitPrimitiveDivisors.FinrankConditionCondition
-public import P.DiophantineApplications.OrbitPrimitiveDivisors.FinCasesAbcStatement
+public import P.DiophantineApplications.OrbitPrimitiveDivisors.ProjectiveHeightOfQuotient
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 
 @[expose] public section
@@ -112,9 +112,9 @@ theorem liftCondition_82 : LiftCondition_163 := by
     rw [Function.iterate_one]
     omega
   have hK : K + 1 ≤ G' g := by
-    have h2 : G g + 1 ≤ G^[2] g := hG.add_memInProof h1 h0
-    have h3 : G g + 1 + g ≤ G^[3] g := hG.add_memInProof h2 (hG.bLePow 2 g)
-    exact hGG'.le (hG.add_memInProof (hG.powBoundInProof_4 h3) (hG.up h0 (by norm_num))) (by norm_num)
+    have h2 : G g + 1 ≤ G^[2] g := hG.add_le_iterate_succ h1 h0
+    have h3 : G g + 1 + g ≤ G^[3] g := hG.add_le_iterate_succ h2 (hG.le_iterate 2 g)
+    exact hGG'.le (hG.add_le_iterate_succ (hG.powBoundInProof_4 h3) (hG.up h0 (by norm_num))) (by norm_num)
   have hPowBound_106 : 1 < heightLogHeight_5 (f.existsSubmoduleAnalyticAt α (K + 1)) - G g := by
     by_contra hle
     refine absurd (kLeNormalizedFactors hpc hF hα (n := K + 1) (C := G g) fun m hm => ?_) (by omega)

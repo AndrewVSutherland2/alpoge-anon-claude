@@ -322,7 +322,7 @@ private theorem finrankFinrankPos_26 (K : BoundedDegreeMulRightData)
   · have hB : 0 ≤ C' * (J + 1) := by positivity
     have hlpImpl := arithmeticLeTotalDegree (mvPolynomialInProof_94  (𝒞 := 𝒞) (d₀ := finrank ℚ L) (d' := finrank ℚ L') a₀ α) ζ
       _ hB hSizeSumEqHsize
-    have differentiableOnEqExp := logLeAdd_2
+    have argumentInProof_397 := logLeAdd_2
       (mvPolynomialInProof_94 (𝒞 := 𝒞) (d₀ := finrank ℚ L) (d' := finrank ℚ L') a₀ α) (K.size N d n)
       heightLeFinrank.1.1 heightLeFinrank.2.1 heightLeFinrank.2.2
     have hdegImpl : ((mvPolynomialInProof_94 (𝒞 := 𝒞) (d₀ := finrank ℚ L) (d' := finrank ℚ L') a₀ α).totalDegree

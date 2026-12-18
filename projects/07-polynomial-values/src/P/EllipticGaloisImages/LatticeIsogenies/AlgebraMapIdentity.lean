@@ -144,9 +144,9 @@ theorem algebraMapIdentity_238 (hU : WeierstrassCurvePeriodPairCondition) (hF : 
       obtain ⟨t, ht, rfl⟩ := Finset.mem_image.1 hQ
       refine ⟨fun h0 ↦ (hs.2.1 t ht).2 ?_, (hkerImpl _ t (hT t ht)).2 (hs.2.1 t ht).1⟩
       rw [← latticeIff_2 hF hL₁, ← hT t ht, h0, map_zero]
-    · rintro ⟨h0, hConstantCoeffEqZero⟩
+    · rintro ⟨h0, argumentInProof_407⟩
       obtain ⟨z, hz⟩ := surjectiveInProof_3 hF hL₁ (toAffinePoint_11 ι h₁ Q)
-      have hLatticeEqHL_2 := (hkerImpl Q z hz.symm).1 hConstantCoeffEqZero
+      have hLatticeEqHL_2 := (hkerImpl Q z hz.symm).1 argumentInProof_407
       rcases hs.2.2.2 z hLatticeEqHL_2 with hz₁ | ⟨t, ht, hzt⟩
       · exact absurd (hInjectiveEqMapInjective (by rw [← hz, (latticeIff_2 hF hL₁ z).2 hz₁, map_zero]))
           h0

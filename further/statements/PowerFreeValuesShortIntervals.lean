@@ -9,7 +9,7 @@ over `ℚ` with all coefficients of absolute value at most `H`, and let `k ≥ 2
 `N ≥ N₀(deg f, H, k, a, b)`, `N ≤ L ^ (a + 1)` and `L ≤ N`, the number of integers `m ∈ (N, N + L]` with `f(m)`
 nonzero and `k`-free differs from `powerFreeDensity f k * L` by at most `L / (b + 1)`; here
 `N₀ = powerFreeShortIntervalThreshold arithmeticInProof_131` is an explicit tower-type bound.
-Proved in the source as `Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.powerFreeValues_shortIntervals`
+Proved in the source as `Arithmetic.AckermannBounds.PolynomialValueApplications.powerFreeValues_shortIntervals`
 (project 05). -/
 
 noncomputable section

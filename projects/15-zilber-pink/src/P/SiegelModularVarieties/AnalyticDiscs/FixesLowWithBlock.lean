@@ -42,7 +42,7 @@ theorem FixesLowWithBlock.fderivIdentity (h : FixesLowWithBlock γ γ₀) : Fixe
   have e1 : γ' * γ₀ = 1 := Subtype.ext (e.trans
     (Matrix.submatrix_one _ ((Fin.castAdd_injective g r).sumMap (Fin.castAdd_injective g r))))
   rwa [← eq_inv_of_mul_eq_one_left e1]
-theorem FixesLowWithBlock.rankLeMinpoly (maxLeMaxRightMap : MorGtIsSymmCondition) (h : FixesLowWithBlock γ γ₀) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+theorem FixesLowWithBlock.rankLeMinpoly (maxLeMaxRightMap : MorGtIsSymmCondition) (h : FixesLowWithBlock γ γ₀) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
     OptimalSubvarieties.rankLeMinpoly (arithmeticActionImpl γ.1 T) = arithmeticActionImpl γ₀.1 (OptimalSubvarieties.rankLeMinpoly T) := by
   obtain ⟨b, c, hc, e⟩ := h.mulEqSubring prodEqMul
   obtain ⟨z0, logDetEqMax, -⟩ := (maxLeMaxRightMap g r).1 T hT
@@ -51,8 +51,8 @@ theorem FixesLowWithBlock.rankLeMinpoly (maxLeMaxRightMap : MorGtIsSymmCondition
   rw [e1]
   ext i j
   simp [OptimalSubvarieties.rankLeMinpoly, mvPolynomialEqAeval]
-theorem arithmeticActionIdentity_52 (modelInProof : DetMatrixCondition) (h : baseVarInProof γ) (h' : baseVarInProof δ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
-    arithmeticActionImpl δ.1 T ∈ detEqUniv g r ∧ arithmeticActionImpl (γ * δ).1 T = arithmeticActionImpl γ.1 (arithmeticActionImpl δ.1 T) := by
+theorem arithmeticActionIdentity_52 (modelInProof : DetMatrixCondition) (h : baseVarInProof γ) (h' : baseVarInProof δ) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
+    arithmeticActionImpl δ.1 T ∈ upperLeftSiegelDomain g r ∧ arithmeticActionImpl (γ * δ).1 T = arithmeticActionImpl γ.1 (arithmeticActionImpl δ.1 T) := by
   obtain ⟨a, -, b⟩ := (modelInProof g r T hT).2.2.2 _ ((prodEqMul g r).2.2.1 δ h').1
   rw [(l2Impl (g + r)).1, (l2Impl (g + r)).1, (l2Impl (g + r)).1, OptimalSubvarieties.mulIdentity_12]
   exact ⟨a, b _ ((prodEqMul g r).2.2.1 γ h).1⟩
@@ -136,10 +136,10 @@ theorem hEExpBound (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowups
   have pp := p0.mul l2Impl prodEqMul p1
   have addBoundSel : ∀ t ∈ closedBall a.c (a.R / 18), a.β t ∈ submoduleInProof_11 (g + r) := fun t ht =>
     hok.2.2 (closedBall_subset_ball (by linarith [hok.1]) ht)
-  have finsuppStrictBound := hok.2.2 (mem_ball_self hok.1)
+  have argumentInProof_399 := hok.2.2 (mem_ball_self hok.1)
   have hJImpl : Bd (Fintype.card (idealMvPowerSeries_2 (g + r)) * (Fintype.card (idealMvPowerSeries_2 (g + r)) * (N' * Real.exp Y) * N'))
       (castAddNatAdd (submoduleInProof_13 (γ * δ) (a.β a.c))) := by
-    rw [((j2Impl _).2.2.2 δ _ finsuppStrictBound).2.2.2 γ, ((hValuationSubringGtPowerSeries _).2.2 γ).2 _ ((j2Impl _).2.2.2 δ _ finsuppStrictBound).2.1, hc0]
+    rw [((j2Impl _).2.2.2 δ _ argumentInProof_399).2.2.2 γ, ((hValuationSubringGtPowerSeries _).2.2 γ).2 _ ((j2Impl _).2.2.2 δ _ argumentInProof_399).2.1, hc0]
     exact cardInProof_3 (cardInProof_3 (iffCast.2 g1) hb) (iffCast.2 g2)
   have z0 : ∀ t ∈ P, OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (arithmeticActionImpl (γ * δ).1 (tLeNatAbs lam (a.β t₀)))) (arithmeticActionImpl (γ * δ).1 (tLeNatAbs lam (a.β t))) := fun t ht => by
     obtain ⟨-, a1, a2, -⟩ := hallImpl t ht
@@ -158,7 +158,7 @@ theorem hEExpBound (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowups
     intro w hw he
     have h1 : (1 : ℝ) ≤ 2 ^ k' := one_le_pow₀ one_le_two
     exact ⟨(hB lam w hw).1, (hB lam w hw).2.2 B b1Impl (D.sz.trans b3Impl) (xLePow
-      ((((hEImpl _ ((j2Impl _).2.2.2 κ _ finsuppStrictBound).2.1).2.2.2 _ hw).2 _ (by linarith) he).2.2.2.2.1 _ hJImpl) pointSubmoduleLePow)⟩
+      ((((hEImpl _ ((j2Impl _).2.2.2 κ _ argumentInProof_399).2.1).2.2.2 _ hw).2 _ (by linarith) he).2.2.2.2.1 _ hJImpl) pointSubmoduleLePow)⟩
   have up : ∀ T : Pt (g + r), MvPowerSeriesMonomialCondition (B ^ cBImpl) T → MvPowerSeriesMonomialCondition (B ^ (cBImpl + 1)) T := fun T h =>
     ⟨h.1, xLePow h.2.1 powBoundInProof_2, xLePow h.2.2.1 powBoundInProof_2, xLePow h.2.2.2.1 powBoundInProof_2, xLePow h.2.2.2.2 powBoundInProof_2⟩
   have hDifferentiableIdentity_3 : ∀ i j, Differentiable ℂ fun w : submoduleInProof_9 (g + r) => tLeNatAbs lam w i j := fun i j => by

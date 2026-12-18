@@ -574,9 +574,9 @@ theorem valuationIdentityDistinct_10 {v : PlaceImpl k K} {V : Derivation k K K} 
   have hw0 : w ≠ 0 := div_ne_zero hg0 hunImpl
   have hwo : v.valuationIdentity w = 0 := by
     rw [hw, v.valuationIdentityIdentity_2 hg0 hunImpl, v.valuationIdentityIdentity, hu]; ring
-  have hEvalEqZero : g = u ^ n * w := by rw [hw]; field_simp
+  have argumentInProof_411 : g = u ^ n * w := by rw [hw]; field_simp
   have hVg : V g = u ^ (n - 1) * (n * w + u * V w) := by
-    rw [hEvalEqZero, Derivation.leibniz, powIdentity_807 V u hu0 hOneIdentity_15 n, smul_eq_mul, smul_eq_mul]
+    rw [argumentInProof_411, Derivation.leibniz, powIdentity_807 V u hu0 hOneIdentity_15 n, smul_eq_mul, smul_eq_mul]
     have : u ^ n = u ^ (n - 1) * u := by
       rw [← zpow_add_one₀ hu0]; ring_nf
     rw [this]; ring

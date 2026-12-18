@@ -70,7 +70,7 @@ theorem submoduleSystemIff (J : Fin k → T.Sub ι) (x : ι × Fin k → T.toSub
     x ∈ (SubmoduleSystem.Sub.pi J).1 ↔ ∀ j, (x ∘ fun i => (i, j)) ∈ (J j).1 :=
   SubmoduleSystem.Sub.submoduleSystemIff
 
-theorem submoduleSystemEqUniv_2 (J : Fin k → T.Sub ι) :
+theorem pi_eq_sup_map (J : Fin k → T.Sub ι) :
     SubmoduleSystem.Sub.pi J = Finset.univ.sup fun j => (J j).map (supIdentity ι j) := by
   refine le_antisymm ?_ (Finset.sup_le fun j _ => ?_)
   · show (SubmoduleSystem.Sub.pi J).1 ≤ (Finset.univ.sup fun j => (J j).map (supIdentity ι j)).1
@@ -162,7 +162,7 @@ open DvdNotUnitWellFoundedDvdNotUnitTheory
 
 theorem submoduleSystemMembership_5 (T : ClosedSubmoduleSystem) (J : Fin k → T.Sub ι) (hJImpl : ∀ v, J v ∈ T.C ι) :
     SubmoduleSystem.Sub.pi J ∈ T.C (ι × Fin k) := by
-  rw [submoduleSystemEqUniv_2]
+  rw [pi_eq_sup_map]
   exact Finset.sup_induction (p := fun S => S ∈ T.C (ι × Fin k)) (T.bot_mem' _)
     (fun _ ha _ hb => (T.C _).supClosed ha hb) fun j _ => T.map_mem_C _ _ (hJImpl j)
 

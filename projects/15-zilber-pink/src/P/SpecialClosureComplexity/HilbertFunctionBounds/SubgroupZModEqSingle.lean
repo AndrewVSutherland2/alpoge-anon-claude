@@ -20,7 +20,7 @@ open Polynomial in
 theorem subgroupZModEqSingle : ContainsSpecialLinearSubmodule_2 := fun D => by
   obtain ⟨t₀, h0⟩ := hMulEqZero_9.isUnitEqResidue D
   obtain ⟨c₁, pj⟩ := continuousLinearMapProj t₀
-  obtain ⟨A, -, hA⟩ := MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.singleIdentity_8 (toBilin' (isKillingDistinct D.L ℝ))
+  obtain ⟨A, -, hA⟩ := MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.singleIdentity_8 (toBilin' (killingMatrix D.L ℝ))
   obtain ⟨K, hK⟩ := exists_nat_ge A
   obtain ⟨c, H⟩ := isPullbackSpec ((C K * (C D.n * (X * X)) + 1) * (X + 2) ^ c₁ + C D.n * (X * X))
   simp only [eval_add, eval_mul, eval_pow, eval_C, eval_X, eval_ofNat, eval_one] at H
@@ -61,7 +61,7 @@ theorem subgroupZModEqSingle : ContainsSpecialLinearSubmodule_2 := fun D => by
     rw [toBilin'_apply', Real.norm_eq_abs] at b1Impl
     rw [lamNeZero_2] at pointSubmoduleLePow
     rw [e', lamNeZero_2, add_dotProduct, smul_dotProduct, smul_eq_mul]
-    linarith [le_abs_self (isAdicCompleteIdeal (zeroLocusGt s) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x)]
+    linarith [le_abs_self (isAdicCompleteIdeal (zeroLocusGt s) ⬝ᵥ killingMatrix D.L ℝ *ᵥ x)]
   obtain ⟨x, x1, x2Impl⟩ := subIffLeY (t := ((K * Z + 1 : ℕ) : ℤ) • w + s) pr h
     (by rw [e]; exact add_mem (V.smul_mem _ w1Impl) s3Impl) fun x hx => by
       rw [e, e, add_sub_add_right_eq_sub, Int.cast_mul, mul_smul, ← smul_sub, smul_dotProduct, w2Impl x hx, smul_zero]

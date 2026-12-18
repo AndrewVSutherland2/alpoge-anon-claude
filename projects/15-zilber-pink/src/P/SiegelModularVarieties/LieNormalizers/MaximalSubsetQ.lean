@@ -161,7 +161,7 @@ theorem binaryPolynomial_3 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleFiel
   classical
   obtain ⟨D, hD⟩ : ∃ D : K, D = A.det := ⟨_, rfl⟩
   rw [← hD] at hdetImpl hσ
-  set valueEqZero_27 : AbsoluteValue K ℝ := (InfinitePlace.mk (supIdentity (1 : K ≃ₐ[ℚ] K))).1
+  set argumentInProof_442 : AbsoluteValue K ℝ := (InfinitePlace.mk (supIdentity (1 : K ≃ₐ[ℚ] K))).1
   have hNeInProof : ∀ j, ∃ a, x j a ≠ 0 := by
     intro j
     by_contra hc
@@ -170,9 +170,9 @@ theorem binaryPolynomial_3 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleFiel
     rw [hD]
     apply Matrix.det_eq_zero_of_column_eq_zero j
     intro i
-    have h1 : valueEqZero_27 (A i j) ≤ 0 :=
-      (hA i j valueEqZero_27).trans (Real.iSup_le (fun a => by rw [hc a, map_zero]) le_rfl)
-    exact (AbsoluteValue.eq_zero valueEqZero_27).mp (le_antisymm h1 (valueEqZero_27.nonneg _))
+    have h1 : argumentInProof_442 (A i j) ≤ 0 :=
+      (hA i j argumentInProof_442).trans (Real.iSup_le (fun a => by rw [hc a, map_zero]) le_rfl)
+    exact (AbsoluteValue.eq_zero argumentInProof_442).mp (le_antisymm h1 (argumentInProof_442.nonneg _))
   set n : ℕ := Module.finrank ℚ K with denInProof_13
   have hn : 0 < n := Module.finrank_pos
   obtain ⟨Y, hAlgebraMapEqAeval⟩ : ∃ Y : (Fin r → R) → K, Y = fun f => ∏ j, x j (f j) := ⟨_, rfl⟩
@@ -186,16 +186,16 @@ theorem binaryPolynomial_3 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleFiel
     rw [hAlgebraMapEqAeval]; exact prodBound_33 v x f
   have hProdIdentity_27 : ∀ v : AbsoluteValue K ℝ, ⨆ f, v (Y f) = ∏ j, ⨆ a, v (x j a) := by
     intro v
-    obtain ⟨pairIdentity, rEqZero⟩ := hY v
+    obtain ⟨pairIdentity, argumentInProof_438⟩ := hY v
     haveI : Nonempty (Fin r → R) := ⟨pairIdentity⟩
-    exact le_antisymm (ciSup_le (hCardEqBy_4 v)) (rEqZero.trans (le_ciSup (Finite.bddAbove_range (fun f => v (Y f))) pairIdentity))
+    exact le_antisymm (ciSup_le (hCardEqBy_4 v)) (argumentInProof_438.trans (le_ciSup (Finite.bddAbove_range (fun f => v (Y f))) pairIdentity))
   have hInfinitePlaceIdentity_4 : ∀ v : AbsoluteValue K ℝ, 0 < ∏ j, ⨆ a, v (x j a) :=
     fun v => Finset.prod_pos fun j _ => hsup v j
   have hYne : Y ≠ 0 := by
     intro h0
-    obtain ⟨f, hf⟩ := hY valueEqZero_27
+    obtain ⟨f, hf⟩ := hY argumentInProof_442
     rw [congrFun h0 f] at hf
-    have := hInfinitePlaceIdentity_4 valueEqZero_27
+    have := hInfinitePlaceIdentity_4 argumentInProof_442
     simp only [Pi.zero_apply, map_zero] at hf
     linarith
   have hDv : ∀ v : AbsoluteValue K ℝ, 0 < v D := fun v => v.pos hdetImpl
@@ -213,7 +213,7 @@ theorem binaryPolynomial_3 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleFiel
     simp only [map_mul, map_inv₀]
     ring
   have hB : sInfAlg (fun f => (Y f : ℂ)) ≤ ∑ j, sInfAlg (fun a => (x j a : ℂ)) := by
-    have differentiableOnEqExp : ∀ v : AbsoluteValue K ℝ,
+    have argumentInProof_397 : ∀ v : AbsoluteValue K ℝ,
         ∑ o, (maximalSubsetQ r o : ℝ) * Real.log (⨆ k, v (sigInProof Y x o k)) ≤ 0 := by
       intro v
       rw [Fintype.sum_option]
@@ -230,7 +230,7 @@ theorem binaryPolynomial_3 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleFiel
           intro h
           obtain ⟨a, ha⟩ := hNeInProof j
           exact ha (congrFun h a))
-      differentiableOnEqExp (fun v _ => differentiableOnEqExp v)
+      argumentInProof_397 (fun v _ => argumentInProof_397 v)
     rw [Fintype.sum_option] at h2
     simp only [maximalSubsetQ, sigInProof, Option.elim, Int.cast_one, Int.cast_neg, one_mul, neg_one_mul,
       Finset.sum_neg_distrib] at h2
@@ -247,11 +247,11 @@ theorem binaryPolynomial_3 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleFiel
       exact_mod_cast hn.ne'
   have hByIdentity_398 : ∀ v : AbsoluteValue K ℝ, 0 < ⨆ f, v (W f) := by
     intro v
-    obtain ⟨pairIdentity, rEqZero⟩ : ∃ f, W f ≠ 0 := by
+    obtain ⟨pairIdentity, argumentInProof_438⟩ : ∃ f, W f ≠ 0 := by
       by_contra hc
       push_neg at hc
       exact hWne (funext hc)
-    exact valuePos_50 v W pairIdentity rEqZero
+    exact valuePos_50 v W pairIdentity argumentInProof_438
   have finiteIndexInProof_27 : ∀ v : AbsoluteValue K ℝ,
       ∑ j, Real.log (⨆ a, v (x j a)) - Real.log (v D) ≤ Real.log (⨆ f, v (W f)) := by
     intro v

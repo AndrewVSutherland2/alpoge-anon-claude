@@ -69,7 +69,7 @@ theorem matrixIffElim {P A : FlipCondition n F} (u : IsUnit P) {w : Fin n → �
     (mulVec_injective_iff_isUnit.2 u).eq_iff, funext_iff]
   refine forall_congr' fun a => ?_
   rw [mulVec_diagonal, Pi.smul_apply, smul_eq_mul, mul_eq_mul_right_iff, Int.cast_inj, or_iff_not_imp_right]
-theorem existsCharZeroDet (n : ℕ) : ∃ c : ℕ, ∀ (Lt : LieLattice n) (F : Type) [Field F] [CharZero F] h, (isKillingDistinct Lt ℚ).det ≠ 0 → AevalCharZeroCondition Lt h → ∃ h', AevalCharZeroCondition Lt h' ∧
+theorem existsCharZeroDet (n : ℕ) : ∃ c : ℕ, ∀ (Lt : LieLattice n) (F : Type) [Field F] [CharZero F] h, (killingMatrix Lt ℚ).det ≠ 0 → AevalCharZeroCondition Lt h → ∃ h', AevalCharZeroCondition Lt h' ∧
     (∀ (i : ℤ) x, x ≠ 0 → ad Lt F h' *ᵥ x = (i : F) • x → |i| ≤ c) ∧ ∀ x, ad Lt F h *ᵥ x = 0 ↔ ad Lt F h' *ᵥ x = 0 := by
   obtain ⟨c, hc⟩ := aevalIff_12 n
   refine ⟨c, fun Lt F _ _ h u z => ?_⟩

@@ -59,7 +59,7 @@ theorem sumIdentity_313 (a : t ∈ T p) (j) : ∃ c : Fin (p.r j) → ℂ, ∀ v
   choose c e using (coeffIff p).1 a j
   exact ⟨_, fun v x h => h.tor (fun i => (e (.refl ℂ) i).symm) fun i => ⟨c (cjImpl.trans (.refl ℂ)) i, by
     rw [show (p.P j).f i = _ from (triImpl _).SubringMonoCondition i (.refl ℂ), map_smul, ← e, smul_comm]⟩⟩
-theorem detPos_2 {a b : ℂ} (h : B D.L t x = a • x) (h' : B D.L t y = b • y) (d : a + b ≠ 0) : x ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ y = 0 := by
+theorem detPos_2 {a b : ℂ} (h : B D.L t x = a • x) (h' : B D.L t y = b • y) (d : a + b ≠ 0) : x ⬝ᵥ killingMatrix D.L ℂ *ᵥ y = 0 := by
   have := vecMulTransposeDotProductMulVecEq (L := D.L) t x y
   rw [← fderivIdentityEvalEq, ← fderivIdentityEvalEq, h, h', smul_dotProduct, mulVec_smul, dotProduct_smul, eq_neg_iff_add_eq_zero, ← add_smul] at this
   exact (smul_eq_zero.1 this).resolve_left d
@@ -104,9 +104,9 @@ include v0
 theorem disjointCen : logLeSubmodule x ⊓ T p = ⊥ := eq_bot_iff.2 fun w a => mulEqZero D.mem (coeffIffXIdentity p cjImpl) (fun w b => mvPolynomialEqSum (valueEqZero_345 (comapIdentityMembership_3 p) b)) w a.2 fun t b => by
   obtain ⟨l, analyticAtInProof⟩ := valueNeZero_143 (p.P j) v0
   rw [← toBilin'_apply']
-  refine nMembership_9 ((toBilin' (isKillingDistinct D.L ℂ)).flip t) (N := ⊥) (fun σ i => ?_) a.1
+  refine nMembership_9 ((toBilin' (killingMatrix D.L ℂ)).flip t) (N := ⊥) (fun σ i => ?_) a.1
   obtain ⟨u, c, e⟩ := subInProof_6 h i
-  show toBilin' (isKillingDistinct D.L ℂ) (S σ (univIdentity_2 x i)) t = 0
+  show toBilin' (killingMatrix D.L ℂ) (S σ (univIdentity_2 x i)) t = 0
   rw [toBilin'_apply']
   refine detPos_2 (t := S σ (differentiableAtGtIntegral (p.P j) l)) (by rw [← mulVecDotProductEq_2, e.2, mapMulMulVecEq]) ((valueEqZero_345 (coeffIffXIdentity p σ _ (coeffIffSubmoduleMembershipMem p j l)) b).trans (zero_smul ℂ t).symm) ?_
   rcases c with rfl | rfl <;> simpa [neg_vecMul] using analyticAtInProof
@@ -142,7 +142,7 @@ theorem mvPolynomialInProof : B D.L x (S cjImpl x) ≠ 0 := fun z => by
     rw [e]
     exact smul_mem _ c (subset_span ⟨i, rfl⟩)
   rw [← toBilin'_apply']
-  refine nMembership_8 (toBilin' (isKillingDistinct D.L ℂ) x) (N := ⊥) (Fin.forall_fin_two.2 ⟨?_, ?_⟩) a <;> rw [mem_bot, toBilin'_apply']
+  refine nMembership_8 (toBilin' (killingMatrix D.L ℂ) x) (N := ⊥) (Fin.forall_fin_two.2 ⟨?_, ?_⟩) a <;> rw [mem_bot, toBilin'_apply']
   · exact detPos_2 (h.2 l) (h.2 l) (add_self_eq_zero.not.2 analyticAtInProof)
   · have := vecMulTransposeDotProductMulVecEq (L := D.L) x (differentiableAtGtIntegral (p.P j) l) (S cjImpl x)
     rw [← fderivIdentityEvalEq, ← fderivIdentityEvalEq, evalEqCoeff_2, h.2, z, mulVec_zero, dotProduct_zero, neg_dotProduct, neg_inj, smul_dotProduct] at this
@@ -205,7 +205,7 @@ theorem uEqZero_15 {q u} (R : MemLineSpanInclData (p.P j) q) (z : B D.L (S σ.sy
     rw [aMembership]
     exact Commute.isNilpotent_mul_left (ext_iff_mulVec.2 fun w => by rw [← mulVec_mulVec, ← mulVec_mulVec]; exact R.mvPolynomialNeAeval _ w) n0
   have w1Impl : ad D.L ℝ D.y₀ *ᵥ w = 0 := injectiveComapIdentity (by rw [comapIdentityIdentity_3, hw, evenRankSingleEq, z, map_zero]; exact funext fun _ => rfl)
-  have w2Impl : w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ w = 0 := ofReal_eq_zero.1 (by
+  have w2Impl : w ⬝ᵥ killingMatrix D.L ℝ *ᵥ w = 0 := ofReal_eq_zero.1 (by
     rw [comapIdentityIdentity_13, hw, mulVecDotProductEq_14, traceIdentity, (isNilpotent_trace_of_isNilpotent ((Commute.refl _).isNilpotent_mul_left n1)).eq_zero, map_zero])
   obtain rfl := AdelicGaloisAction.hMulEqZero_9.zEqZero_4 (mem_connectedComponentIn D.mem) w1Impl w2Impl.ge
   rw [show q *ᵥ A.idealEqFinrank u = 0 from by_contra fun z => valueNeZero_22 z (hw.symm.trans (funext fun _ => rfl)), sub_zero] at z1Impl

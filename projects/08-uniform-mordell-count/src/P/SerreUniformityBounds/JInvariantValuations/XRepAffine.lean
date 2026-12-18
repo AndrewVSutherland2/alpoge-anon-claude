@@ -263,7 +263,7 @@ theorem vAddVAddCondition (h2 : vAdd w (2 : L) = 0) (h3 : vAdd w (3 : L) = 0) {c
     rw [show 4 * ξ ^ 3 - c₄ / 12 * ξ - c₆ / 216 = -216⁻¹ * c₆ + (4 * ξ ^ 3 - c₄ / 12 * ξ) by ring]
     obtain ⟨hNeInProof, heq⟩ := addNeVAdd w hc.1 (ht.imp_right fun h => by rw [hc.2]; omega)
     exact ⟨hNeInProof, by rw [heq, hc.2], fun _ => hξ⟩
-  · have hValueNeZero_17 : ξ ≠ 0 := fun h => hξ (Or.inl h)
+  · have argumentInProof_430 : ξ ≠ 0 := fun h => hξ (Or.inl h)
     have ht : ¬ b < 3 * vAdd w ξ := fun h => hξ (Or.inr h)
     have ht' : 3 * vAdd w ξ < b := by
       rcases lt_or_eq_of_le (not_lt.1 ht) with h | h
@@ -273,8 +273,8 @@ theorem vAddVAddCondition (h2 : vAdd w (2 : L) = 0) (h3 : vAdd w (3 : L) = 0) {c
     have u4 := cNeVAdd_2 h2 h3 (c := 4) 2 0 (by norm_num)
     have hYEqPair := xDistinct (cNeVAdd_2 h2 h3 (c := 12) 2 1 (by norm_num))
     have hx : 4 * ξ ^ 3 ≠ 0 ∧ vAdd w (4 * ξ ^ 3) = 3 * vAdd w ξ :=
-      ⟨mul_ne_zero u4.1 (pow_ne_zero _ hValueNeZero_17), by
-        rw [vAddIdentity_2 w u4.1 (pow_ne_zero _ hValueNeZero_17), u4.2, vAddIdentity_3 w hValueNeZero_17]
+      ⟨mul_ne_zero u4.1 (pow_ne_zero _ argumentInProof_430), by
+        rw [vAddIdentity_2 w u4.1 (pow_ne_zero _ argumentInProof_430), u4.2, vAddIdentity_3 w argumentInProof_430]
         push_cast
         ring⟩
     have hc' : VAddCondition_4 w (9 * vAdd w ξ) (-216⁻¹ * c₆) := Or.inr (by rw [hc.2]; omega)
@@ -373,14 +373,14 @@ theorem primeCastNeZero_3 : ArithmeticVariantsCondition_91 := by
   have infinitePlaceInProof_41 : ∀ T : AlgebraMapCarrier W, p • T = 0 →
       icoTwoCubic (W.baseChange (AlgebraicClosure L)) p T = algebraMap L _ (r T) := by
     intro T hT
-    have hValueNeZero_15 : (W.baseChange (AlgebraicClosure L)).Δ = algebraMap L _ W.Δ := by
+    have argumentInProof_429 : (W.baseChange (AlgebraicClosure L)).Δ = algebraMap L _ W.Δ := by
       rw [WeierstrassCurve.baseChange, WeierstrassCurve.map_Δ]
     have hIcoIdentity_6 :
         ∏ k ∈ Finset.Ico 1 p, twoCubic (W.baseChange (AlgebraicClosure L)) ((k • T).xRep 0) =
         algebraMap L _ (∏ k ∈ Finset.Ico 1 p, twoCubic W (periodPairWeierstrassP_2 (k • T))) := by
       rw [map_prod]
       exact Finset.prod_congr rfl fun k _ => by rw [hxL _ (hdescInProof hT k), twoCubicEqAlgebraMap]
-    rw [icoTwoCubic, hIcoIdentity_6, hValueNeZero_15, hr, Nat.card_Ico, map_div₀, map_pow, map_pow]
+    rw [icoTwoCubic, hIcoIdentity_6, argumentInProof_429, hr, Nat.card_Ico, map_div₀, map_pow, map_pow]
   have logHeightLeNum : ∀ T : AlgebraMapCarrier W, r T ≠ 0 ∧
       vAdd w (r T) = ∑ k ∈ Finset.Ico 1 p, 2 * (vAdd w (twoCubic W (periodPairWeierstrassP_2 (k • T))) - b) := by
     intro T

@@ -48,7 +48,7 @@ def SiteSpecialisationOfTuple : Prop := ∀ G G', CharZeroInjectiveCondition_3 G
 def LiftConeCondition_2 : Prop := ∀ G₀ G G' : ℕ → ℕ, (∀ b, G₀ b ≤ G b) → Lift G G' → SizeCalculus.ModelCondition G → PairMvPolynomialCondition_7 G₀ → MvPolynomialDataCondition_20 G'
 def LiftConeCondition : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → MilnorWood.Cone.AlgOfSizeCondition_2 G → MvPolynomialDataCondition_15 G'
 def LiftValuationConditionCondition_4 : Prop := ∀ G G', Lift G G' → MvPolynomialDataCondition_20 G → MvPolynomialDataCondition_15 G → MvPolynomialDataCondition_7 G'
-def HeightTransferCondition : Prop := ∀ G G₁ G', ValuationCondition G → Lift G₁ G' → SizeCalculus.ModelCondition G → PrimeCharPCondition G G₁ → MvPolynomialDataCondition_7 G →
+def HeightTransferCondition : Prop := ∀ G G₁ G', IsGrowthFunction G → Lift G₁ G' → SizeCalculus.ModelCondition G → PrimeCharPCondition G G₁ → MvPolynomialDataCondition_7 G →
   MvPolynomialDataCondition_5 G'
 
 end Arithmetic.HeightTransfer

@@ -25,7 +25,7 @@ theorem pIdentityContainsSpecialLinear (eisensteinSeriesUpperHalfPlane : Algebra
   have e3Impl : contDiffAtEqFderiv ℂ (α × (Option S → ℂ)) = contDiffAtEqFderiv ℂ α + contDiffAtEqFderiv ℂ (Option S → ℂ) := Fintype.card_sum
   have e4 : contDiffAtEqFderiv ℂ ((α × (Option S → ℂ)) × (κ → ℂ)) = contDiffAtEqFderiv ℂ (α × (Option S → ℂ)) + contDiffAtEqFderiv ℂ (κ → ℂ) := Fintype.card_sum
   have n0 : contDiffAtEqFderiv ℂ ((α × (Option S → ℂ)) × (κ → ℂ)) ≤ A 11 R := by
-    have := derivIdealSheafIterate_pow_le (a := R + 1) (b := Fintype.card κ) (x := R) (by omega) (by omega)
+    have := pow_le_of_le_add_two (a := R + 1) (b := Fintype.card κ) (x := R) (by omega) (by omega)
     have := bLePow_2 R
     have := idealLeValuationBound (finrankEqSubmodule R)
     rw [e4, e3Impl, e2, e1, e0]

@@ -158,7 +158,7 @@ theorem powLeExp_20 {u q : ℝ} (hu : (10 : ℝ) ^ 8 ≤ u) (hq : 0 < q) (hLogBo
       have h2 : 1 ≤ Real.exp (u - 1) := Real.one_le_exp (by linarith)
       have h3 := Real.exp_one_gt_d9
       rw [h1]; nlinarith
-    have differentiableOnEqExp : u - 1 ≤ Real.log ⌊Real.exp u⌋₊ := by
+    have argumentInProof_397 : u - 1 ≤ Real.log ⌊Real.exp u⌋₊ := by
       rw [← Real.log_exp (u - 1)]
       exact Real.log_le_log (Real.exp_pos _) (by linarith)
     have hs := Real.sq_sqrt hu0.le

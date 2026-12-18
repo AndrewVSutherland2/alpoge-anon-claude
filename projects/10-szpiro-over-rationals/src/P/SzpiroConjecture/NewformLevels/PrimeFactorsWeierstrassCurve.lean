@@ -25,7 +25,7 @@ private theorem denEqNum {a b : ℤ} {v : ℚ} {n : ℕ} (hn : n ≠ 0)
 private theorem isGloballyMinimal {W : WeierstrassCurve ℤ}
     (hc : IsCoprime W.Δ W.c₄) : IsGloballyMinimal W := by
   intro C W' hW'
-  have hValueNeZero_15 : ((W'.Δ : ℤ) : ℚ) = ((C.u⁻¹ : ℚˣ) : ℚ) ^ 12 * (W.Δ : ℚ) := by
+  have argumentInProof_429 : ((W'.Δ : ℤ) : ℚ) = ((C.u⁻¹ : ℚˣ) : ℚ) ^ 12 * (W.Δ : ℚ) := by
     have := congrArg WeierstrassCurve.Δ hW'
     rw [WeierstrassCurve.variableChange_Δ] at this
     simpa [WeierstrassCurve.baseChange, WeierstrassCurve.map_Δ] using this
@@ -34,8 +34,8 @@ private theorem isGloballyMinimal {W : WeierstrassCurve ℤ}
     rw [WeierstrassCurve.variableChange_c₄] at this
     simpa [WeierstrassCurve.baseChange, WeierstrassCurve.map_c₄] using this
   have hv0Impl : ((C.u⁻¹ : ℚˣ) : ℚ) ≠ 0 := Units.ne_zero _
-  generalize ((C.u⁻¹ : ℚˣ) : ℚ) = v at hValueNeZero_15 hc' hv0Impl
-  obtain ⟨hAevalIdentity_43, hHmonic_6⟩ := denEqNum (n := 12) (by norm_num) hValueNeZero_15
+  generalize ((C.u⁻¹ : ℚˣ) : ℚ) = v at argumentInProof_429 hc' hv0Impl
+  obtain ⟨hAevalIdentity_43, hHmonic_6⟩ := denEqNum (n := 12) (by norm_num) argumentInProof_429
   obtain ⟨-, hdc⟩ := denEqNum (n := 4) (by norm_num) hc'
   have hunit : IsUnit (v.den : ℤ) := hc.isUnit_of_dvd' hHmonic_6 hdc
   have hden : v.den = 1 := by

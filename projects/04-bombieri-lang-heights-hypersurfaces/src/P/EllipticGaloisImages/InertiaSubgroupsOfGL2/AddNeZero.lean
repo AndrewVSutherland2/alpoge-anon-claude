@@ -45,9 +45,9 @@ theorem RedAlgebraMapMapAlgebraMapOnFunData.addNeZero_4 {t : ZMod p} {N A r : �
       exact (mul_eq_zero.mp h'').resolve_right (mul_ne_zero h2 ha)
     · have mulIdentity_22 := congrFun (congrFun hk 0) 0
       have hPermIdentity := congrFun (congrFun hk 0) 1
-      have subNeZero := congrFun (congrFun hk 1) 0
+      have argumentInProof_440 := congrFun (congrFun hk 1) 0
       have e11 := congrFun (congrFun hk 1) 1
-      simp [hJ'] at mulIdentity_22 hPermIdentity subNeZero e11
+      simp [hJ'] at mulIdentity_22 hPermIdentity argumentInProof_440 e11
       by_cases hk0Impl : k = 0
       · simpa [hk0Impl] using mulIdentity_22
       · exfalso

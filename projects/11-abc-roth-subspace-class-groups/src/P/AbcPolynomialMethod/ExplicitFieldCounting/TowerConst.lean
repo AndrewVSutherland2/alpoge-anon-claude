@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.ExplicitFieldCounting.Tangent
 import P.AbcPolynomialMethod.ExplicitFieldCounting.FinitePlaceLog
 import P.AbcPolynomialMethod.ExplicitFieldCounting.Coeff
 import P.AbcPolynomialMethod.ExplicitFieldCounting.MatrixCardMvPolynomial
-import P.AbcPolynomialMethod.ExplicitFieldCounting.CardOnePoint
+import P.AbcPolynomialMethod.ExplicitFieldCounting.DimLogIterate
 import P.AbcPolynomialMethod.ExplicitFieldCounting.MinToNat
 import P.AbcPolynomialMethod.ExplicitFieldCounting.SupportCard
 import P.AbcPolynomialMethod.ExplicitFieldCounting.IdxMin

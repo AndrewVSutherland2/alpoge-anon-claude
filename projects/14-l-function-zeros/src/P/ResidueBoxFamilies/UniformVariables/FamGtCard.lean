@@ -176,9 +176,9 @@ theorem sqrtLeAdd (hT : TendstoNhdsCondition sc) {M : ℝ} (hM0Impl : 0 ≤ M) (
       _ = T ^ (1 / 2000 : ℝ) := by rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hT0Impl.le]; norm_num
   have hPowEqBy_770 : (615 : ℝ) ≤ T ^ (997 / 6000 : ℝ) := by
     have hbig : (615 : ℝ) ^ 7 ≤ T := by
-      have memComplSingletonIff : (615 : ℝ) ^ 7 ≤ 10 ^ 20 := by norm_num
+      have argumentInProof_436 : (615 : ℝ) ^ 7 ≤ 10 ^ 20 := by norm_num
       have hPowEqPowLePowRight_189 : (10 : ℝ) ^ 20 ≤ 10 ^ 5000 := pow_le_pow_right₀ (by norm_num) (by norm_num)
-      exact memComplSingletonIff.trans (hPowEqPowLePowRight_189.trans hT.1)
+      exact argumentInProof_436.trans (hPowEqPowLePowRight_189.trans hT.1)
     calc (615 : ℝ) = ((615 : ℝ) ^ 7) ^ ((7 : ℕ)⁻¹ : ℝ) := by
           rw [Real.pow_rpow_inv_natCast (by norm_num) (by norm_num)]
       _ ≤ T ^ ((7 : ℕ)⁻¹ : ℝ) := Real.rpow_le_rpow (by positivity) hbig (by positivity)

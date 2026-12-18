@@ -25,10 +25,10 @@ private theorem polynomialBound_31 {Λ : Type} [Fintype Λ] [DecidableEq Λ] [No
     (F.mulLeMax ..)
 
 private theorem logLePolynomial_4 {Q : Type} [Fintype Q] [DecidableEq Q] [Nonempty Q] {m q ρ β : ℕ} {ε e b c : ℝ}
-    {L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ} (hL : ArithmeticCondition L e b) (hErrBound : 3 ^ (ρ + 2) * e ^ ρ * b ^ 2 ≤ 1 / 2)
+    {L : Fin 3 → (CellLeg → Q) → ℚ} (hL : ArithmeticCondition L e b) (hErrBound : 3 ^ (ρ + 2) * e ^ ρ * b ^ 2 ≤ 1 / 2)
     (hb : PolynomialTargetCondition ε m q) (hm : 0 < m) (hε : 0 ≤ ε) (hu : Real.log 2 ≤ ε * Real.log (Fintype.card Q))
     (hβ : hkjInProof ε m q (ρ + 2) + 1 ≤ β) (F : Flat) (hF : F.MemUnivCondition)
-    (hc₁ : ∀ D : (weierstrassCurveSubmodule → Q) → ℚ, (F.comap withLpToLp).val (labelledTensor (framePre m D) id) ≤ F.val (labelledTensor D euclideanSpaceSingle_2) + c)
+    (hc₁ : ∀ D : (CellLeg → Q) → ℚ, (F.comap withLpToLp).val (labelledTensor (framePre m D) id) ≤ F.val (labelledTensor D euclideanSpaceSingle_2) + c)
     (hc₂ : ∀ u : ℝ, 0 ≤ u → (F.comap withLpToLp).val (labelledTensor (expLen (liouvilleInProof_71 m) distInProof_3 u) id) ≤ u + c) :
     (8 * m + 8 * √2 * q) * (ρ + 2 : ℕ) * Real.log (Fintype.card Q) ≤
       (2 * m + 1) * (F.val (labelledTensor (L 0) euclideanSpaceSingle_2) + c) + β * (Real.log (Fintype.card Q) + c) := by
@@ -47,7 +47,7 @@ private theorem logLePolynomial_4 {Q : Type} [Fintype Q] [DecidableEq Q] [Nonemp
   linarith
 
 theorem cellIndicatorLe (K ε : ℝ) (hε : 0 < ε) : ∃ q₀ : ℕ, ∀ (Q : Type) [Fintype Q] [DecidableEq Q],
-    q₀ ≤ Fintype.card Q → ∀ F : Flat, F.MemUnivCondition → ∀ (D : (weierstrassCurveSubmodule → Q) → ℚ) (Z : (weierstrassCurveSubmodule → Q) → ℤ),
+    q₀ ≤ Fintype.card Q → ∀ F : Flat, F.MemUnivCondition → ∀ (D : (CellLeg → Q) → ℚ) (Z : (CellLeg → Q) → ℤ),
       (∀ z, |(cellIndicator Q z : ℝ) / 2 - D z - Z z| ≤ 1 / (Fintype.card Q : ℝ) ^ 6) →
       (∀ z, |(D z : ℝ)| ≤ (Fintype.card Q : ℝ) ^ K) →
       (4 - ε) * Real.log (Fintype.card Q) ≤ F.val (labelledTensor D euclideanSpaceSingle_2) := by
@@ -58,10 +58,10 @@ theorem cellIndicatorLe (K ε : ℝ) (hε : 0 < ε) : ∃ q₀ : ℕ, ∀ (Q : T
     (tendsto_natCast_atTop_atTop.eventually_ge_atTop (7 / ε)))).exists
   obtain ⟨c, hc⟩ := valuationIdentity_23 hm
   set β := ⌈hkjInProof ε' m q (ρ + 2) + 1⌉₊
-  have differentiableOnEqExp : Tendsto (fun n : ℕ => Real.log n) atTop atTop :=
+  have argumentInProof_397 : Tendsto (fun n : ℕ => Real.log n) atTop atTop :=
     Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
   obtain ⟨q₀, hq₀⟩ := eventually_atTop.1 ((eventually_ge_atTop (2 * 3 ^ (ρ + 2))).and
-    ((differentiableOnEqExp.eventually_ge_atTop (Real.log 2 / ε')).and (differentiableOnEqExp.eventually_ge_atTop ((2 * m + 1 + β) * c))))
+    ((argumentInProof_397.eventually_ge_atTop (Real.log 2 / ε')).and (argumentInProof_397.eventually_ge_atTop ((2 * m + 1 + β) * c))))
   refine ⟨q₀, fun Q _ _ hQ F hF D Z hE hD => ?_⟩
   obtain ⟨hcard, submoduleZMod_127, hconst⟩ := hq₀ _ hQ
   have hQ2Impl : 2 ≤ Fintype.card Q := (Nat.le_mul_of_pos_right 2 (by positivity)).trans hcard

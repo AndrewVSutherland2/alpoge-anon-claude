@@ -6,7 +6,7 @@ public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 namespace Corollaries.LogCotangent.GPointConditionCondition_4
 open Arithmetic.V.EffectiveForm
 
-theorem powBoundInProof_413 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (g : ℕ) :
+theorem powBoundInProof_413 {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (g : ℕ) :
     g * (16 * g ^ 3) ≤ G' g ∧ 2 ^ (g * (16 * g ^ 3) + g * (1 + 16 * g ^ 3 * (16 * g ^ 3))) ≤ G' g := by
   obtain ⟨-, -, -, hmono, hHmonoArithmetic, h9Impl, -, -, hlev, -⟩ := iterateSuccPos G hJImpl.1
   have up : ∀ {x i j : ℕ}, x ≤ G^[i] g → i ≤ j → x ≤ G^[j] g := fun hx hij => hx.trans (hmono _ _ _ _ hij le_rfl)

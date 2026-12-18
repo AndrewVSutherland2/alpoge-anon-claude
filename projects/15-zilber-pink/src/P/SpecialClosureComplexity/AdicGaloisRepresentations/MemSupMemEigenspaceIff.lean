@@ -8,7 +8,7 @@ open Matrix PureShimura.L Module Polynomial
 open PureShimura.SpecialClosureComplexity (adjoinFiniteDimensional wt rangeIdentity_2 inlEqMvPolynomial IsComplToBilinCondition isMaximalIffAlgebraMap PlaceSubmoduleCondition LieSubCondition_3 ColIdentityCharpolyCondition)
 open Algebra (adjoin)
 variable {n : ℕ} {L : LieLattice n} {K : Type} [Field K] [CharZero K] {A M N : FlipCondition n K} {V W I minimalInProof_3 : adjoinFiniteDimensional n K} {a b c s h u v w x y z : MatrixMvPolynomialCondition n K}
-  {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L)
+  {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L)
 theorem lift (G : ℤ → adjoinFiniteDimensional n K) {l : ℤ} (e : ∀ k, l ≤ k → G k ≤ ⊥) (f : ∀ k, ∀ v ∈ G k, ad L K h *ᵥ v - (k : K) • v ∈ G (k + 1)) (k : ℤ) :
     G k ≤ subgroupInProof_4 L h (k ≤ ·) := by
   obtain t | t := le_total l k

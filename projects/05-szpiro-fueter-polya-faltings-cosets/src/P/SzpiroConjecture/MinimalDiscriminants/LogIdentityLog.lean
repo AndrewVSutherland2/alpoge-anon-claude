@@ -101,20 +101,20 @@ private lemma flatLeCard (W : WeierstrassCurve F) (hΔ : W.Δ ≠ 0) :
       simpa [WeierstrassCurve.variableChange_a₄, hCuImpl, C] using this
     · have := key 6 W.a₆ (by norm_num) (by omega)
       simpa [WeierstrassCurve.variableChange_a₆, hCuImpl, C] using this
-  · have hValueNeZero_15 : (C • W).Δ ≠ 0 := by
+  · have argumentInProof_429 : (C • W).Δ ≠ 0 := by
       rw [WeierstrassCurve.variableChange_Δ]
       exact mul_ne_zero (pow_ne_zero _ (Units.ne_zero _)) hΔ
-    rw [divAtIffVAdd v hValueNeZero_15]
+    rw [divAtIffVAdd v argumentInProof_429]
     omega
 
 private lemma vAddEqMinDiscOrd {W W' : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (hc₄ : W.c₄ ≠ 0)
-    (hValueNeZero_19 : W.c₆ ≠ 0) (hW' : IsModelAt v W W') (hminImpl : ¬ DivAt v W'.Δ (minDiscOrd v W + 1)) :
+    (argumentInProof_432 : W.c₆ ≠ 0) (hW' : IsModelAt v W W') (hminImpl : ¬ DivAt v W'.Δ (minDiscOrd v W + 1)) :
     vAdd v W.Δ = minDiscOrd v W + 12 * vAddMinDiscOrd v W ∧
       vAdd v W'.c₄ = vAdd_2 v W ∧ vAdd v W'.c₆ = vAdd_3 v W ∧
       0 ≤ vAdd_2 v W ∧ 0 ≤ vAdd_3 v W := by
   obtain ⟨⟨C, rfl⟩, hint⟩ := hW'
   have hu : ((C.u⁻¹ : Fˣ) : F) ≠ 0 := Units.ne_zero _
-  have hValueNeZero_15 : (C • W).Δ ≠ 0 := by
+  have argumentInProof_429 : (C • W).Δ ≠ 0 := by
     rw [WeierstrassCurve.variableChange_Δ]
     exact mul_ne_zero (pow_ne_zero _ hu) hΔ
   have hMaxIdentity_2 : (C • W).c₄ ≠ 0 := by
@@ -122,20 +122,20 @@ private lemma vAddEqMinDiscOrd {W W' : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (h
     exact mul_ne_zero (pow_ne_zero _ hu) hc₄
   have hValuationEqBy_8 : (C • W).c₆ ≠ 0 := by
     rw [WeierstrassCurve.variableChange_c₆]
-    exact mul_ne_zero (pow_ne_zero _ hu) hValueNeZero_19
+    exact mul_ne_zero (pow_ne_zero _ hu) argumentInProof_432
   obtain ⟨i₄, i₆, hDivAt⟩ := divAt v hint
   have hVariableChangeA := vAddNonneg_2 v hMaxIdentity_2 i₄
   have hVariableChangeA_3 := vAddNonneg_2 v hValuationEqBy_8 i₆
-  have hVariableChangeA_2 := vAddNonneg_2 v hValueNeZero_15 hDivAt
+  have hVariableChangeA_2 := vAddNonneg_2 v argumentInProof_429 hDivAt
   have hle : vAdd v (C • W).Δ ≤ minDiscOrd v W := by
-    rw [divAtIffVAdd v hValueNeZero_15] at hminImpl
+    rw [divAtIffVAdd v argumentInProof_429] at hminImpl
     push_cast at hminImpl
     omega
   have hgeImpl : (minDiscOrd v W : ℤ) ≤ vAdd v (C • W).Δ := by
     have hmem : (vAdd v (C • W).Δ).toNat ∈
         {n : ℕ | ∃ W', IsModelAt v W W' ∧ ¬ DivAt v W'.Δ (n + 1)} := by
       refine ⟨C • W, ⟨⟨C, rfl⟩, hint⟩, ?_⟩
-      rw [divAtIffVAdd v hValueNeZero_15]
+      rw [divAtIffVAdd v argumentInProof_429]
       omega
     have := Nat.sInf_le hmem
     rw [← minDiscOrd] at this
@@ -145,7 +145,7 @@ private lemma vAddEqMinDiscOrd {W W' : WeierstrassCurve F} (hΔ : W.Δ ≠ 0) (h
   have e₆ := congrArg (vAdd v) (WeierstrassCurve.variableChange_c₆ W C)
   rw [vAddIdentity_2 v (pow_ne_zero _ hu) hΔ, vAddIdentity_3] at hEvalEqAeval
   rw [vAddIdentity_2 v (pow_ne_zero _ hu) hc₄, vAddIdentity_3] at e₄
-  rw [vAddIdentity_2 v (pow_ne_zero _ hu) hValueNeZero_19, vAddIdentity_3] at e₆
+  rw [vAddIdentity_2 v (pow_ne_zero _ hu) argumentInProof_432, vAddIdentity_3] at e₆
   push_cast at hEvalEqAeval e₄ e₆
   have hs : vAddMinDiscOrd v W = -vAdd v ((C.u : F))⁻¹ := by
     unfold vAddMinDiscOrd
@@ -348,7 +348,7 @@ private lemma logarithmicRadicalLeLog_2 : logarithmicRadical (-1 : F) ≤ log 2 
 private lemma maxLeAdd_4 (ε E h G I BallSigCondition SubmoduleSpanCondition_5 subringMvPolynomial_2 O D J : ℝ) (hε0 : 0 < ε) (hε : ε < 1 / 5)
     (hG : 0 ≤ G) (hO : O ≤ log 6) (hloc : I + G ≤ BallSigCondition + SubmoduleSpanCondition_5 + subringMvPolynomial_2 + 4 * O) (hD : D ≤ h + G)
     (hA : 3 * BallSigCondition ≤ h + G) (hB : 2 * SubmoduleSpanCondition_5 ≤ h + G + log 2) (isIntegralInProof_181 : h ≤ (1 + ε) * I + E)
-    (hJImpl : J ≤ h) (differentiableOnEqExp : log 2 / 2 + 4 * log 6 ≤ 8) :
+    (hJImpl : J ≤ h) (argumentInProof_397 : log 2 / 2 + 4 * log 6 ≤ 8) :
     (1 - 5 * ε) / 6 * max D J ≤ (1 + ε) * (subringMvPolynomial_2 + 8) + E := by
   have hmax : max D J ≤ h + G := max_le hD (by linarith)
   have hc : 0 ≤ (1 - 5 * ε) / 6 := by linarith
@@ -356,7 +356,7 @@ private lemma maxLeAdd_4 (ε E h G I BallSigCondition SubmoduleSpanCondition_5 s
   have key : (1 - 5 * ε) / 6 * (h + G) ≤ (1 + ε) * (subringMvPolynomial_2 + 8) + E := by
     nlinarith [mul_le_mul_of_nonneg_left hloc h1, mul_le_mul_of_nonneg_left hA h1,
       mul_le_mul_of_nonneg_left hB h1, mul_le_mul_of_nonneg_left hO h1,
-      mul_le_mul_of_nonneg_left differentiableOnEqExp h1, mul_nonneg hε0.le hG]
+      mul_le_mul_of_nonneg_left argumentInProof_397 h1, mul_nonneg hε0.le hG]
   exact (mul_le_mul_of_nonneg_left hmax hc).trans key
 
 private lemma logIdentity_6 : log 2 / 2 + 4 * log 6 ≤ 8 := by
@@ -373,7 +373,7 @@ private lemma logIdentity_6 : log 2 / 2 + 4 * log 6 ≤ 8 := by
 
 theorem logIdentityLog : RelativeInequalityAtCondition := by
   intro d ε A hε0 hε isIntegralInProof_181 locInProof_62 hZP disjointInProof_22 F _ _ hd W hΔ
-  have differentiableOnEqExp := logIdentity_6
+  have argumentInProof_397 := logIdentity_6
   have hl2Impl : 0 < log 2 := Real.log_pos (by norm_num)
   have hOneBound_36 : log 2 ≤ log 6 := Real.log_le_log (by norm_num) (by norm_num)
   have hDPos : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
@@ -497,6 +497,6 @@ theorem logIdentityLog : RelativeInequalityAtCondition := by
       ← add_div, ← add_div]
     exact div_le_div_of_nonneg_right hsum hDPos.le
   exact maxLeAdd_4 ε _ _ _ _ _ _ _ _ _ _ hε0 hε hG hO hloc hD hA hB hVariableChangeA_6
-    (logBound_200 _) differentiableOnEqExp
+    (logBound_200 _) argumentInProof_397
 
 end Corollaries

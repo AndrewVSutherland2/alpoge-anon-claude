@@ -2,7 +2,7 @@ module
 
 public import P.BinaryFormInterpolation.NodePolynomials.NodePolynomial
 public import P.BinaryFormInterpolation.NodePolynomials.RelEqENNReal2
-public import P.GaloisGaussianGeometry.BaseGeometryExistence.ComapEqBot9
+public import P.GaloisGaussianGeometry.BaseGeometryExistence.InfComapSmulOneBotEqBot
 
 @[expose] public section
 
@@ -21,7 +21,7 @@ theorem localImageDefectENNReal_le_of_le (ℓ : Nat.Primes) {P : Matrix κ ι �
   have hkerImpl : S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast ℚ P) ⊥ = ⊥ := by
     have hb : A.realize ℓ (S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast ℚ P) ⊥) = ⊥ := by
       rw [ArithmeticGaussianGeometry.submoduleSystemIdentity_4 ℓ P S]
-      exact ArithmeticProofFramework.EvalIdentityCastNeZeroCondition.comapEqBot_6 A ℓ hP (A.isPure_and_localRank_eq_rank ℓ S).1.1
+      exact ArithmeticProofFramework.EvalIdentityCastNeZeroCondition.inf_comap_bot_eq_bot_of_injective A ℓ hP (A.isPure_and_localRank_eq_rank ℓ S).1.1
     have hlg : FiniteMassSubmoduleSystem.rank (S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast ℚ P) ⊥) = 0 := by
       rw [← (A.isPure_and_localRank_eq_rank ℓ _).2, hb]
       exact ((A.pl ℓ).T.subEqZero_3 (ι := ι)).2

@@ -11,7 +11,7 @@ open W (IsStarProjectionCondition TrdegOverCondition_2)
 variable {D : Dt}
 
 theorem matrixIdentity_424 {X : FlipCondition D.n ℝ} (h : X ∈ prodGt D.L ℝ) : Xᵀ * matrixInProof_17 D.L D.y₀ = matrixInProof_17 D.L D.y₀ * X := by
-  have k : Xᵀ * isKillingDistinct D.L ℝ = isKillingDistinct D.L ℝ * X := mvPolynomialIdentity_4 fun u v => by
+  have k : Xᵀ * killingMatrix D.L ℝ = killingMatrix D.L ℝ * X := mvPolynomialIdentity_4 fun u v => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, traceIdentityMulAssocEq h]
   have c : Commute X (ad D.L ℝ D.y₀) := mvPolynomialIff_2.1 h _
   have c' : X * matrixInProof_21 D.L D.y₀ = matrixInProof_21 D.L D.y₀ * X := (Commute.one_right X).add_right ((c.pow_right 2).smul_right (2 : ℝ))

@@ -238,14 +238,14 @@ private theorem finrankLeLog (r : ℕ) (K : Type) [Field K] [NumberField K] (k :
     exact (normLePow_28 hR σ (hvImpl σ) (htsImpl i.2)).trans (pow_le_pow_right₀ hR (Nat.sub_le d 1))
   have hdisc := discrFinrank_2 b hIntegralClosureMvPolynomial hNormIdentity_11
   have hpos : 0 < |(discr K : ℝ)| := abs_pos.2 (by exact_mod_cast discr_ne_zero K)
-  have differentiableOnEqExp := Real.log_le_log hpos hdisc
+  have argumentInProof_397 := Real.log_le_log hpos hdisc
   have e1 : Real.log (((d.factorial : ℝ) * (R ^ d) ^ d) ^ 2) =
       2 * (Real.log d.factorial + d * d * (2 * d * T)) := by
     rw [Real.log_pow, Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_pow,
       hSubmoduleConditionEqMaxSubmodule, Real.log_exp]
     push_cast
     ring
-  rw [e1] at differentiableOnEqExp
+  rw [e1] at argumentInProof_397
   have hdr : (d : ℝ) ≤ r := by exact_mod_cast hr
   have hfac : Real.log d.factorial ≤ Real.log r.factorial :=
     Real.log_le_log (by positivity) (by exact_mod_cast Nat.factorial_le hr)
@@ -256,7 +256,7 @@ private theorem finrankLeLog (r : ℕ) (K : Type) [Field K] [NumberField K] (k :
   have hA : 4 * d * T * (d : ℝ) ^ 2 ≤ 4 * d * T * (r : ℝ) ^ 2 :=
     mul_le_mul_of_nonneg_left hsq (by positivity)
   have hB : 0 ≤ ((d : ℝ) - 1) * Real.log r.factorial := mul_nonneg (by linarith) hLogIdentity_29
-  calc Real.log |(discr K : ℝ)| ≤ 2 * (Real.log d.factorial + d * d * (2 * d * T)) := differentiableOnEqExp
+  calc Real.log |(discr K : ℝ)| ≤ 2 * (Real.log d.factorial + d * d * (2 * d * T)) := argumentInProof_397
     _ ≤ d * (4 * r ^ 2 * T + 2 * Real.log r.factorial) := by nlinarith
 
 private theorem logBound_38 (r : ℕ) : Real.log r.factorial ≤ (r : ℝ) ^ 2 := by

@@ -9,7 +9,7 @@ open CategoryTheory AlgebraicGeometry MonObj NumberField Height Module MvPolynom
 
 namespace AbelianSettingCondition_6
 
-theorem sqrtLeExp {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') {g r d : ℕ} (hr : r ≤ g) {h submoduleInProof_704 submoduleInProof_25 Sc L : ℝ}
+theorem sqrtLeExp {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') {g r d : ℕ} (hr : r ≤ g) {h submoduleInProof_704 submoduleInProof_25 Sc L : ℝ}
     (hValueNonneg_75 : 0 ≤ submoduleInProof_704) (toBlocksInProof_2 : 0 ≤ submoduleInProof_25) (hL : 1 ≤ L)
     (hSc : Sc ≤ ((r + 1 : ℕ) : ℝ) * (((r + 1 : ℕ) : ℝ) * (((r + 1 : ℕ) : ℝ) * ((G g : ℝ) * (submoduleInProof_704 + submoduleInProof_25 + d)))))
     (hh : h ≤ (G (G g + 3 * g + 1) : ℝ) * (0 + submoduleInProof_704 + Sc) + (G (G g + 3 * g + 1 + d) : ℝ) * L) :
@@ -20,35 +20,35 @@ theorem sqrtLeExp {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G
   set M := (r + 1) * ((r + 1) * ((r + 1) * G g)) with hM
   have hsize : ∀ b, g ≤ b → A * M ≤ G^[5] b ∧ G g + 3 * g + 1 ≤ G^[3] b := by
     intro b hb
-    have h1 : G g ≤ G^[1] b := by simpa using hG.powLeSize (i := 1) (j := 1) le_rfl hb
+    have h1 : G g ≤ G^[1] b := by simpa using hG.iterate_mono (i := 1) (j := 1) le_rfl hb
     have h2 : g + 2 ≤ G^[1] b := (hG.addBound_4 g).trans h1
     have h3 : 3 * g + 1 ≤ G^[2] b := by
-      have := hG.mulLeMax h2 h2
+      have := hG.mul_le_iterate_succ h2 h2
       nlinarith
     have hg' : G g + 3 * g + 1 ≤ G^[3] b := by
-      have := hG.add_memInProof (hG.up h1 (by norm_num : 1 ≤ 2)) h3
+      have := hG.add_le_iterate_succ (hG.up h1 (by norm_num : 1 ≤ 2)) h3
       simpa [add_assoc] using this
     have hA' : A ≤ G^[4] b := hG.powBoundInProof_4 hg'
     have hr1 : r + 1 ≤ G^[1] b := by omega
-    have hr2Impl : (r + 1) * (r + 1) ≤ G^[2] b := hG.mulLeMax hr1 hr1
-    have hr3Impl : (r + 1) * ((r + 1) * (r + 1)) ≤ G^[3] b := hG.mulLeMax (hG.up hr1 (by norm_num)) hr2Impl
+    have hr2Impl : (r + 1) * (r + 1) ≤ G^[2] b := hG.mul_le_iterate_succ hr1 hr1
+    have hr3Impl : (r + 1) * ((r + 1) * (r + 1)) ≤ G^[3] b := hG.mul_le_iterate_succ (hG.up hr1 (by norm_num)) hr2Impl
     have hM' : M ≤ G^[4] b := by
-      have := hG.mulLeMax hr3Impl (hG.up h1 (by norm_num : 1 ≤ 3))
+      have := hG.mul_le_iterate_succ hr3Impl (hG.up h1 (by norm_num : 1 ≤ 3))
       rw [hM]
       calc (r + 1) * ((r + 1) * ((r + 1) * G g)) = (r + 1) * ((r + 1) * (r + 1)) * G g := by ring
         _ ≤ _ := this
-    exact ⟨hG.mulLeMax hA' hM', hg'⟩
+    exact ⟨hG.mul_le_iterate_succ hA' hM', hg'⟩
   obtain ⟨h5, -⟩ := hsize g le_rfl
   have hc1 : A + A * M ≤ G' g := by
     have hMap_10 : A ≤ G^[5] g := hG.up (hG.powBoundInProof_4 (hsize g le_rfl).2) (by norm_num)
-    exact hlift.le (hG.add_memInProof hMap_10 h5) (by norm_num)
+    exact hlift.le (hG.add_le_iterate_succ hMap_10 h5) (by norm_num)
   have hc2Impl : A * M * d + G (G g + 3 * g + 1 + d) ≤ G' (g + d) := by
     obtain ⟨h5', hg3⟩ := hsize (g + d) (by omega)
-    have hd : d ≤ G^[5] (g + d) := (Nat.le_add_left d g).trans (hG.bLePow 5 _)
+    have hd : d ≤ G^[5] (g + d) := (Nat.le_add_left d g).trans (hG.le_iterate 5 _)
     have hB : G (G g + 3 * g + 1 + d) ≤ G^[6] (g + d) := by
-      have hD3EqAdd : d ≤ G^[3] (g + d) := (Nat.le_add_left d g).trans (hG.bLePow 3 _)
-      exact hG.up (hG.powBoundInProof_4 (hG.add_memInProof hg3 hD3EqAdd)) (by norm_num)
-    exact hlift.le (hG.add_memInProof (hG.mulLeMax h5' hd) hB) (by norm_num)
+      have hD3EqAdd : d ≤ G^[3] (g + d) := (Nat.le_add_left d g).trans (hG.le_iterate 3 _)
+      exact hG.up (hG.powBoundInProof_4 (hG.add_le_iterate_succ hg3 hD3EqAdd)) (by norm_num)
+    exact hlift.le (hG.add_le_iterate_succ (hG.mul_le_iterate_succ h5' hd) hB) (by norm_num)
   have hOneLeC_3 : (A : ℝ) + A * M ≤ G' g := by exact_mod_cast hc1
   have hC2NeNonZeroDivisors : (A : ℝ) * M * d + G (G g + 3 * g + 1 + d) ≤ G' (g + d) := by exact_mod_cast hc2Impl
   have latticeConditionM : (M : ℝ) = ((r + 1 : ℕ) : ℝ) * (((r + 1 : ℕ) : ℝ) * (((r + 1 : ℕ) : ℝ) * (G g : ℝ))) := by

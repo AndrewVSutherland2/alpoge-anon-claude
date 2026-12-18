@@ -53,7 +53,7 @@ theorem mulIdentity_668 (x x' : MatrixMvPolynomialCondition n R) : ad L R (ad L 
   simp only [hvImpl, Finset.sum_smul]
   exact Finset.sum_comm.trans (Finset.sum_congr rfl fun i _ => Finset.sum_comm)
 
-theorem traceIdentity_47 (x x' : MatrixMvPolynomialCondition n R) : x ⬝ᵥ isKillingDistinct L R *ᵥ x' = (ad L R x * ad L R x').trace := by
+theorem traceIdentity_47 (x x' : MatrixMvPolynomialCondition n R) : x ⬝ᵥ killingMatrix L R *ᵥ x' = (ad L R x * ad L R x').trace := by
   have ht : ∀ i j, ((L.c i).map (Int.cast : ℤ → R) * (L.c j).map (Int.cast : ℤ → R)).trace =
       (((L.c i * L.c j).trace : ℤ) : R) := by
     intro i j
@@ -62,19 +62,19 @@ theorem traceIdentity_47 (x x' : MatrixMvPolynomialCondition n R) : x ⬝ᵥ isK
   simp only [Matrix.trace_sum, Matrix.trace_smul, smul_eq_mul, dotProduct, Matrix.mulVec, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   rw [ht]
-  simp only [isKillingDistinct, Matrix.of_apply]
+  simp only [killingMatrix, Matrix.of_apply]
   ring
 
-theorem traceIdentityMatrixEq_2 (x x' : MatrixMvPolynomialCondition n R) : x ⬝ᵥ isKillingDistinct L R *ᵥ x' = x' ⬝ᵥ isKillingDistinct L R *ᵥ x := by
+theorem traceIdentityMatrixEq_2 (x x' : MatrixMvPolynomialCondition n R) : x ⬝ᵥ killingMatrix L R *ᵥ x' = x' ⬝ᵥ killingMatrix L R *ᵥ x := by
   rw [traceIdentity_47, traceIdentity_47, Matrix.trace_mul_comm]
 
-theorem traceIdentityMulIdentityEq (x b c : MatrixMvPolynomialCondition n R) : x ⬝ᵥ isKillingDistinct L R *ᵥ (ad L R b *ᵥ c) = (ad L R x *ᵥ b) ⬝ᵥ isKillingDistinct L R *ᵥ c := by
+theorem traceIdentityMulIdentityEq (x b c : MatrixMvPolynomialCondition n R) : x ⬝ᵥ killingMatrix L R *ᵥ (ad L R b *ᵥ c) = (ad L R x *ᵥ b) ⬝ᵥ killingMatrix L R *ᵥ c := by
   rw [traceIdentity_47, traceIdentity_47, mulIdentity_668, mulIdentity_668]
   simp only [mul_sub, sub_mul, Matrix.trace_sub, ← mul_assoc]
   rw [Matrix.trace_mul_cycle (ad L R x) (ad L R c) (ad L R b)]
 end
 
-theorem addIdentity_651 {n : ℕ} (L' : LieLattice n) (v x x' : MatrixMvPolynomialCondition n ℚ) : v ⬝ᵥ isKillingDistinct L' ℚ *ᵥ (x + x') = v ⬝ᵥ isKillingDistinct L' ℚ *ᵥ x + v ⬝ᵥ isKillingDistinct L' ℚ *ᵥ x' := by
+theorem addIdentity_651 {n : ℕ} (L' : LieLattice n) (v x x' : MatrixMvPolynomialCondition n ℚ) : v ⬝ᵥ killingMatrix L' ℚ *ᵥ (x + x') = v ⬝ᵥ killingMatrix L' ℚ *ᵥ x + v ⬝ᵥ killingMatrix L' ℚ *ᵥ x' := by
   rw [Matrix.mulVec_add, dotProduct_add]
 
 theorem addIdentity_778 {n : ℕ} (p q r : ℤ) (b1Impl b2Impl b3Impl : MatrixMvPolynomialCondition n ℤ) :
@@ -83,15 +83,15 @@ theorem addIdentity_778 {n : ℕ} (p q r : ℤ) (b1Impl b2Impl b3Impl : MatrixMv
   simp [zeroLocusGt]
 
 theorem nInProof_3 (D : Dt) (Z E U : CoeffConstantZeroCondition D.n) (N N' N'' : ℕ)
-    (oneMemPow : ∀ a ∈ Z, ∀ b ∈ E, a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b = 0) (powBoundInProof : ∀ a ∈ Z, ∀ b ∈ U, a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b = 0)
-    (oneBound : ∀ a ∈ E, ∀ b ∈ U, a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b = 0)
+    (oneMemPow : ∀ a ∈ Z, ∀ b ∈ E, a ⬝ᵥ killingMatrix D.L ℚ *ᵥ b = 0) (powBoundInProof : ∀ a ∈ Z, ∀ b ∈ U, a ⬝ᵥ killingMatrix D.L ℚ *ᵥ b = 0)
+    (oneBound : ∀ a ∈ E, ∀ b ∈ U, a ⬝ᵥ killingMatrix D.L ℚ *ᵥ b = 0)
     (hZImpl : D.MatrixSubmoduleCondition Z N) (hE : D.MatrixSubmoduleCondition E N') (hU : D.MatrixSubmoduleCondition U N'') : D.MatrixSubmoduleCondition (Z ⊔ E ⊔ U) (N * N' * N'') := by
   obtain ⟨p1, f1⟩ := hZImpl
   obtain ⟨p2, f2⟩ := hE
   obtain ⟨p3Impl, f3Impl⟩ := hU
-  have s1 : ∀ a ∈ E, ∀ b ∈ Z, a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b = 0 := fun a ha b hb => by rw [traceIdentityMatrixEq_2]; exact oneMemPow b hb a ha
-  have s2 : ∀ a ∈ U, ∀ b ∈ Z, a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b = 0 := fun a ha b hb => by rw [traceIdentityMatrixEq_2]; exact powBoundInProof b hb a ha
-  have s3Impl : ∀ a ∈ U, ∀ b ∈ E, a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b = 0 := fun a ha b hb => by rw [traceIdentityMatrixEq_2]; exact oneBound b hb a ha
+  have s1 : ∀ a ∈ E, ∀ b ∈ Z, a ⬝ᵥ killingMatrix D.L ℚ *ᵥ b = 0 := fun a ha b hb => by rw [traceIdentityMatrixEq_2]; exact oneMemPow b hb a ha
+  have s2 : ∀ a ∈ U, ∀ b ∈ Z, a ⬝ᵥ killingMatrix D.L ℚ *ᵥ b = 0 := fun a ha b hb => by rw [traceIdentityMatrixEq_2]; exact powBoundInProof b hb a ha
+  have s3Impl : ∀ a ∈ U, ∀ b ∈ E, a ⬝ᵥ killingMatrix D.L ℚ *ᵥ b = 0 := fun a ha b hb => by rw [traceIdentityMatrixEq_2]; exact oneBound b hb a ha
   refine ⟨Nat.mul_pos (Nat.mul_pos p1 p2) p3Impl, fun a => ?_⟩
   obtain ⟨b1Impl, m1, k1Impl⟩ := f1 a
   obtain ⟨b2Impl, prodEqMul, k2Impl⟩ := f2 a
@@ -107,7 +107,7 @@ theorem nInProof_3 (D : Dt) (Z E U : CoeffConstantZeroCondition D.n) (N N' N'' :
     obtain ⟨xz, hxz, rangeMeasure, hxe, rfl⟩ := Submodule.mem_sup.mp hy
     rw [addIdentity_778, addIdentity_651, addIdentity_651]
     have hz : (((N * N' * N'' : ℕ) : ℚ) • zeroLocusGt a - ((((N' * N'' : ℕ) : ℤ) : ℚ) • zeroLocusGt b1Impl + (((N * N'' : ℕ) : ℤ) : ℚ) • zeroLocusGt b2Impl +
-        (((N * N' : ℕ) : ℤ) : ℚ) • zeroLocusGt b3Impl)) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ xz = 0 := by
+        (((N * N' : ℕ) : ℤ) : ℚ) • zeroLocusGt b3Impl)) ⬝ᵥ killingMatrix D.L ℚ *ᵥ xz = 0 := by
       have h1 := k1Impl xz hxz
       have h2 := s1 _ prodEqMul _ hxz
       have h3 := s2 _ maxLeMaxRightMap _ hxz
@@ -116,7 +116,7 @@ theorem nInProof_3 (D : Dt) (Z E U : CoeffConstantZeroCondition D.n) (N N' N'' :
       push_cast
       linear_combination ((N' : ℚ) * N'') * h1
     have he : (((N * N' * N'' : ℕ) : ℚ) • zeroLocusGt a - ((((N' * N'' : ℕ) : ℤ) : ℚ) • zeroLocusGt b1Impl + (((N * N'' : ℕ) : ℤ) : ℚ) • zeroLocusGt b2Impl +
-        (((N * N' : ℕ) : ℤ) : ℚ) • zeroLocusGt b3Impl)) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ rangeMeasure = 0 := by
+        (((N * N' : ℕ) : ℤ) : ℚ) • zeroLocusGt b3Impl)) ⬝ᵥ killingMatrix D.L ℚ *ᵥ rangeMeasure = 0 := by
       have h1 := k2Impl rangeMeasure hxe
       have h2 := oneMemPow _ m1 _ hxe
       have h3 := s3Impl _ maxLeMaxRightMap _ hxe
@@ -125,7 +125,7 @@ theorem nInProof_3 (D : Dt) (Z E U : CoeffConstantZeroCondition D.n) (N N' N'' :
       push_cast
       linear_combination ((N : ℚ) * N'') * h1
     have hu : (((N * N' * N'' : ℕ) : ℚ) • zeroLocusGt a - ((((N' * N'' : ℕ) : ℤ) : ℚ) • zeroLocusGt b1Impl + (((N * N'' : ℕ) : ℤ) : ℚ) • zeroLocusGt b2Impl +
-        (((N * N' : ℕ) : ℤ) : ℚ) • zeroLocusGt b3Impl)) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ mulEqOneCommIsNilpotent = 0 := by
+        (((N * N' : ℕ) : ℤ) : ℚ) • zeroLocusGt b3Impl)) ⬝ᵥ killingMatrix D.L ℚ *ᵥ mulEqOneCommIsNilpotent = 0 := by
       have h1 := k3 mulEqOneCommIsNilpotent hxu
       have h2 := powBoundInProof _ m1 _ hxu
       have h3 := oneBound _ prodEqMul _ hxu
@@ -245,7 +245,7 @@ theorem cenIff_5 {D : Dt} {U : CoeffConstantZeroCondition D.n} {z : MatrixMvPoly
   simp only [Submodule.mem_iInf, LinearMap.mem_ker, Matrix.mulVecLin_apply]
 
 theorem valueEqZero_1392 (D : Dt) (U : CoeffConstantZeroCondition D.n) (e b : MatrixMvPolynomialCondition D.n ℚ) (he : e ∈ D.cenImpl U) (hb : b ∈ D.aevalEqPolynomial U) :
-    e ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b = 0 := by
+    e ⬝ᵥ killingMatrix D.L ℚ *ᵥ b = 0 := by
   unfold Dt.aevalEqPolynomial at hb
   induction hb using Submodule.span_induction with
   | mem w hw =>
@@ -334,13 +334,13 @@ theorem nInProof_2 (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) (hy : y �
     (Submodule.mem_inf.mp (show z ∈ D.subDep y ⊓ D.cenImpl (D.subDep y) from hz)).2
   have he : 𝔢 ≤ D.aevalEqPolynomial (D.subDep y) := by rw [← hsum]; exact le_sup_left
   have hu : U ≤ D.aevalEqPolynomial (D.subDep y) := by rw [← hsum]; exact le_sup_right
-  have oneMemPow : ∀ a ∈ zzImpl y, ∀ b ∈ 𝔢, a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b = 0 := fun a ha b hb =>
+  have oneMemPow : ∀ a ∈ zzImpl y, ∀ b ∈ 𝔢, a ⬝ᵥ killingMatrix D.L ℚ *ᵥ b = 0 := fun a ha b hb =>
     valueEqZero_1392 D (D.subDep y) a b (hzcImpl a ha) (he hb)
-  have powBoundInProof : ∀ a ∈ zzImpl y, ∀ b ∈ U, a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b = 0 := fun a ha b hb =>
+  have powBoundInProof : ∀ a ∈ zzImpl y, ∀ b ∈ U, a ⬝ᵥ killingMatrix D.L ℚ *ᵥ b = 0 := fun a ha b hb =>
     valueEqZero_1392 D (D.subDep y) a b (hzcImpl a ha) (hu hb)
   have hbot := cenEqBot D U hU
   have hdU : D.aevalEqPolynomial U ≤ U := Submodule.span_le.mpr (by rintro _ ⟨x, hx, x', hx', rfl⟩; exact hsubU x hx x' hx')
-  have oneBound : ∀ a ∈ 𝔢, ∀ b ∈ U, a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ b = 0 := by
+  have oneBound : ∀ a ∈ 𝔢, ∀ b ∈ U, a ⬝ᵥ killingMatrix D.L ℚ *ᵥ b = 0 := by
     intro a ha b hb
     have hc : ∀ a ∈ 𝔢, ∀ b ∈ U, ad D.L ℚ a *ᵥ b = 0 ∧ ad D.L ℚ b *ᵥ a = 0 := fun a ha b hb =>
       ⟨by rw [matrixMulVecEq_2, cenIff_5.mp (hcen ha) b hb, neg_zero], cenIff_5.mp (hcen ha) b hb⟩
@@ -375,8 +375,8 @@ theorem nMap_3 : SubDepIntegralBoundCondition → IntegralBoundSubmoduleConditio
 section
 variable {n : ℕ} (L : LieLattice n)
 
-theorem dotProductMatrixEq (u v : MatrixMvPolynomialCondition n ℚ) : isAdicCompleteIdeal u ⬝ᵥ isKillingDistinct L ℝ *ᵥ isAdicCompleteIdeal v = ((u ⬝ᵥ isKillingDistinct L ℚ *ᵥ v : ℚ) : ℝ) := by
-  simp only [isAdicCompleteIdeal, isKillingDistinct, dotProduct, Matrix.mulVec, Matrix.of_apply]
+theorem dotProductMatrixEq (u v : MatrixMvPolynomialCondition n ℚ) : isAdicCompleteIdeal u ⬝ᵥ killingMatrix L ℝ *ᵥ isAdicCompleteIdeal v = ((u ⬝ᵥ killingMatrix L ℚ *ᵥ v : ℚ) : ℝ) := by
+  simp only [isAdicCompleteIdeal, killingMatrix, dotProduct, Matrix.mulVec, Matrix.of_apply]
   push_cast
   rfl
 
@@ -414,10 +414,10 @@ end
 
 theorem uEqZero_11 (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) (hy : y ∈ D.X) (V : CoeffConstantZeroCondition D.n)
     (hV : ∀ x ∈ submoduleInProof_2 V, ad D.L ℝ y *ᵥ x ∈ submoduleInProof_2 V) (u : MatrixMvPolynomialCondition D.n ℚ) (hu : u ∈ V)
-    (h0 : ∀ v ∈ V, u ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ v = 0) : u = 0 := by
-  have hP : y ∈ pts D.L := connectedComponentIn_subset _ _ hy
+    (h0 : ∀ v ∈ V, u ⬝ᵥ killingMatrix D.L ℚ *ᵥ v = 0) : u = 0 := by
+  have hP : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ hy
   obtain ⟨-, hpd⟩ := hP
-  have hlinImpl : ∀ w ∈ submoduleInProof_2 V, isAdicCompleteIdeal u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ w = 0 := by
+  have hlinImpl : ∀ w ∈ submoduleInProof_2 V, isAdicCompleteIdeal u ⬝ᵥ killingMatrix D.L ℝ *ᵥ w = 0 := by
     intro w hw
     unfold submoduleInProof_2 at hw
     induction hw using Submodule.span_induction with
@@ -491,13 +491,13 @@ theorem submoduleMembershipSubDep : SubDepIntegralBoundCondition := by
   have hSubmoduleIdentity_130 : D.aevalEqPolynomial M = Submodule.span ℚ {z | ∃ x ∈ M, ∃ x' ∈ M, z = ad D.L ℚ x *ᵥ x'} := rfl
   have hMulBound_28 : D.aevalEqPolynomial M ≤ M := Submodule.span_le.mpr (by rintro _ ⟨x, hx, x', hx', rfl⟩; exact hsub x hx x' hx')
   have hzMImpl : zzImpl y ≤ M := fun z hz => (Submodule.mem_inf.mp (show z ∈ D.subDep y ⊓ D.cenImpl (D.subDep y) from hz)).1
-  let B := Matrix.toBilin' (isKillingDistinct D.L ℚ)
+  let B := Matrix.toBilin' (killingMatrix D.L ℚ)
   have hK : M ⊓ B.orthogonal (D.aevalEqPolynomial M) ≤ zzImpl y := by
     intro u hu
     obtain ⟨huM, huo⟩ := Submodule.mem_inf.mp hu
-    have ho : ∀ v ∈ D.aevalEqPolynomial M, u ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ v = 0 := by
+    have ho : ∀ v ∈ D.aevalEqPolynomial M, u ⬝ᵥ killingMatrix D.L ℚ *ᵥ v = 0 := by
       intro v hvImpl
-      have : Matrix.toBilin' (isKillingDistinct D.L ℚ) v u = 0 := (LinearMap.BilinForm.mem_orthogonal_iff.mp huo) v hvImpl
+      have : Matrix.toBilin' (killingMatrix D.L ℚ) v u = 0 := (LinearMap.BilinForm.mem_orthogonal_iff.mp huo) v hvImpl
       rw [Matrix.toBilin'_apply'] at this
       rw [traceIdentityMatrixEq_2]
       exact this

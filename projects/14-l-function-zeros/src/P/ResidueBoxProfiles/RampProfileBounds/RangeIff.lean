@@ -157,7 +157,7 @@ theorem idealLeOne_3 {h η β : ℝ} {r : ℕ} (hh : 0 < h) (hCBound_5 : β ≤ 
       rcases le_total (a * b) μ with h1 | h1
       · rw [min_eq_left h1]; linarith
       · rw [min_eq_right h1]; linarith
-    have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg _
+    have argumentInProof_405 : (0 : ℝ) ≤ l := Nat.cast_nonneg _
     have hr' : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
     have hrrImpl : (0 : ℝ) ≤ r := Nat.cast_nonneg _
     have h1 : M * ((stepCount β r : ℝ) / 2 - l) ≤ M * ((stepCount β r : ℝ) / 2) :=

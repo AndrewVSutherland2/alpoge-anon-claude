@@ -23,7 +23,7 @@ theorem leTransPowLePowRightLe (hT : TendstoNhdsCondition sc) : 32 / sc.T ≤ on
   have hLtOfLtOfLeIdentity : 0 < sc.T := lt_of_lt_of_le (by positivity) hPowEqLeTrans_2
   obtain ⟨u, hu⟩ : ∃ u, u = sc.T ^ (1 / 3 : ℝ) := ⟨_, rfl⟩
   have hu0 : 0 < u := hu ▸ Real.rpow_pos_of_pos hLtOfLtOfLeIdentity _
-  have hValueEqZero_27 : u ≠ 0 := hu0.ne'
+  have argumentInProof_426 : u ≠ 0 := hu0.ne'
   have hTuImpl : sc.T = u ^ 3 := by
     rw [hu, ← Real.rpow_natCast, ← Real.rpow_mul hLtOfLtOfLeIdentity.le]; norm_num
   have hErrBound : oneInProof sc 1 = u⁻¹ := by
@@ -64,7 +64,7 @@ theorem distBound_302 (hT : TendstoNhdsCondition sc) {q q' : ℕ} [NeZero q] [Ne
   have he : 0 < sc.e := sc.valuePos
   have he1 : sc.e ≤ 1 / 100 := sc.oneDivLeOneDivOfLeLe
   have hq0Impl : (0 : ℝ) < q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
-  have hConstantCoeffEqZero_2 : (0 : ℝ) < q' := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q')
+  have argumentInProof_408 : (0 : ℝ) < q' := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q')
   have hcoordEach_2 : (0 : ℝ) < sc.T ^ 4 := by positivity
   have hqqImpl : (q' : ℝ) / q ≤ (sc.T ^ 4)⁻¹ := by
     rw [div_le_iff₀ hq0Impl, inv_mul_eq_div, le_div_iff₀ hcoordEach_2]; exact hq
@@ -118,7 +118,7 @@ theorem distBound_302 (hT : TendstoNhdsCondition sc) {q q' : ℕ} [NeZero q] [Ne
     have hmqImpl : (((P : ℕ) ^ sc.n : ℕ) : ℝ) / q ≤ sc.τ / 10 := by
       rw [div_le_iff₀ hq0Impl]; push_cast; linarith only [hSumMemRange, J.hat]
     have hPowEqBy_2 : (((P : ℕ) ^ sc.n : ℕ) : ℝ) / q' ≤ sc.τ / 10 := by
-      rw [div_le_iff₀ hConstantCoeffEqZero_2]; push_cast; linarith only [hSumMemRange, J'.hat]
+      rw [div_le_iff₀ argumentInProof_408]; push_cast; linarith only [hSumMemRange, J'.hat]
     have hAddEqIndep : IsUniformLocal fun ω => E ω + hEInProof_18 ω := (Indep.mvPolynomialDvdAeval hIndepIff_2 hEi.symm fun c => Equiv.addLeft c).1
     obtain ⟨E₁, hCoeffMemExpBound⟩ := J.existsSubmoduleZMod_2 w hX' P hP
     have hpr := ZModCondition_2.integralBoundEqZero hCoeffMemExpBound (⟨hAddEqIndep, hsum⟩ : ZModCondition_2 _ (fun ω => E ω + hEInProof_18 ω) (lieLeNorm (mvPolynomialPolynomial_2 X (lieLeNorm Y'))))

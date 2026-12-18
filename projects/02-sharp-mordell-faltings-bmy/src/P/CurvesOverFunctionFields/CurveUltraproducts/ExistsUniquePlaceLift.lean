@@ -114,21 +114,21 @@ theorem exists_unique_place_lift : MatrixConditionIndepCondition := by
   set N : ℕ := max 1 (2 * genusImpl k₀ F₀)
   have hN1 : 1 ≤ N := le_max_left _ _
   have hN2 : 2 * genusImpl k₀ F₀ ≤ N := le_max_right _ _
-  obtain ⟨f, rEqZero, hfP, hfR⟩ := existsRangeAdjoinLe L P N (by exact_mod_cast hN2)
+  obtain ⟨f, argumentInProof_438, hfP, hfR⟩ := existsRangeAdjoinLe L P N (by exact_mod_cast hN2)
   have hnc : ∀ c, f ≠ algebraMap k₀ F₀ c := by
     intro c hc
     by_cases h0 : c = 0
-    · exact rEqZero (by rw [hc, h0, map_zero])
+    · exact argumentInProof_438 (by rw [hc, h0, map_zero])
     · have := L.ratFunc k₀ F₀ P c h0
       rw [← hc, hfP] at this
       omega
   have hFinrankIdentity_16 := (L.sumMax k₀ F₀ f hnc).2
-  rw [maxIdentity_59 L rEqZero P N hfP hfR] at hFinrankIdentity_16
+  rw [maxIdentity_59 L argumentInProof_438 P N hfP hfR] at hFinrankIdentity_16
   have hpdi : ∀ᶠ i in U, Φ i f ≠ 0 ∧ (evalLePow k (Φ i f)).sumMax = N := by
     filter_upwards [hD I U k₀ F₀ k F φ Φ hL f hnc] with i hi
     refine ⟨fun h => hi.1 0 (by rw [h, map_zero]), ?_⟩
     rw [(L.sumMax k (F i) (Φ i f) hi.1).2, hi.2, hFinrankIdentity_16]
-  have hfnot : f ∉ P.R := (valuationIdentityIff_12 L P rEqZero).mp (by rw [hfP]; omega)
+  have hfnot : f ∉ P.R := (valuationIdentityIff_12 L P argumentInProof_438).mp (by rw [hfP]; omega)
   have key : ∀ Q : ∀ i, PlaceImpl k (F i), (∀ᶠ i in U, (Q i).valuationIdentity (Φ i f) < 0) →
       IsHomogeneousTendstoCondition U Φ Q P ∧ ∀ᶠ i in U, 0 < (Q i).valuationIdentity (Φ i P.aevalIff_4) ∧
         (Q i).valuationIdentity (Φ i f) = -(N : ℤ) * (Q i).valuationIdentity (Φ i P.aevalIff_4) := by

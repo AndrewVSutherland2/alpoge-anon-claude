@@ -16,22 +16,22 @@ namespace MonotoneOnToRealTheory
 
 structure ValuationCondition (x : submonoidEnd_2 Λ M) (f : ℕ) (𝔟 : SaturatedFamily M) (ε : ℝ) : Prop where
   fin : 𝔟.HasFiniteDegree
-  isOpenMemTarget : rankDistance x (submonoidEnd_2.gen Λ f 𝔟 fin) ≤ ε
+  rankDistance_le : rankDistance x (submonoidEnd_2.gen Λ f 𝔟 fin) ≤ ε
   dg : 𝔟.degree / Λ.Q f ≤ x.ringHomEqSupport.toReal + ε
 
 theorem ValuationCondition.mono {x : submonoidEnd_2 Λ M} {f : ℕ} {𝔟 : SaturatedFamily M} {ε ε' : ℝ} (h : ValuationCondition x f 𝔟 ε) (le : ε ≤ ε') : ValuationCondition x f 𝔟 ε' :=
-  ⟨h.fin, h.isOpenMemTarget.trans le, h.dg.trans (add_le_add_right le _)⟩
+  ⟨h.fin, h.rankDistance_le.trans le, h.dg.trans (add_le_add_right le _)⟩
 
 theorem ValuationCondition.pull {x : submonoidEnd_2 Λ M} {f : ℕ} {𝔟 : SaturatedFamily M} {ε : ℝ} (h : ValuationCondition x f 𝔟 ε) : ValuationCondition x (f + 1) (𝔟.pull Λ) ε where
   fin := (𝔟.pullIdentity_2 Λ).2.1.2 h.fin
-  isOpenMemTarget := by rw [submonoidEnd_2.subfieldEqAlgebraMap f h.fin]; exact h.isOpenMemTarget
+  rankDistance_le := by rw [submonoidEnd_2.subfieldEqAlgebraMap f h.fin]; exact h.rankDistance_le
   dg := by
     have hq : (Λ.q : ℝ) ≠ 0 := by exact_mod_cast Λ.q_pos.ne'
     have hQ : (Λ.Q (f + 1) : ℝ) = Λ.q * Λ.Q f := by simp [Frobenius.Q, pow_succ']
     rw [(𝔟.pullIdentity_2 Λ).2.2, hQ, mul_div_mul_left _ _ hq]
     exact h.dg
 
-theorem latticeNeDerivWeierstrassPExcept {x : submonoidEnd_2 Λ M} (hx : x.ringHomEqSupport ≠ ∞) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ f in atTop, ∃ 𝔟, ValuationCondition x f 𝔟 ε := by
+theorem eventually_exists_saturatedApproximation {x : submonoidEnd_2 Λ M} (hx : x.ringHomEqSupport ≠ ∞) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ f in atTop, ∃ 𝔟, ValuationCondition x f 𝔟 ε := by
   obtain ⟨f₀, -, 𝔟, isOpenMemTarget, dg⟩ := submonoidEnd_2.genEqAeval x hx hε 0
   refine eventually_atTop.2 ⟨f₀, Nat.le_induction ⟨𝔟, isOpenMemTarget.1, ?_, dg⟩ fun f _ ⟨𝔠, h⟩ => ⟨_, h.pull⟩⟩
   exact (submonoidEnd_2.iffSubBoundMonotone x (submonoidEnd_2.gen Λ f₀ 𝔟 isOpenMemTarget.1) ε).2 isOpenMemTarget.2
@@ -42,7 +42,7 @@ theorem submonoidEndIdentity_7 (f : ℕ) (S : M.Sub Unit) (h) : (submonoidEnd_2.
 
 theorem valuationConditionAlgebraMap_3 (f : ℕ) (S : M.Sub Unit) {ε : ℝ} (hε : 0 ≤ ε) : ValuationCondition (submonoidEnd_2.coeffEqSupport Λ S) f (SaturatedFamily.const S) ε where
   fin := (SaturatedFamily.constEqZero S).1
-  isOpenMemTarget := by rwa [show submonoidEnd_2.gen Λ f (SaturatedFamily.const S) _ = submonoidEnd_2.coeffEqSupport Λ S from Subtype.ext (submonoidEndIdentity_7 f S _), valueEqZero_30]
+  rankDistance_le := by rwa [show submonoidEnd_2.gen Λ f (SaturatedFamily.const S) _ = submonoidEnd_2.coeffEqSupport Λ S from Subtype.ext (submonoidEndIdentity_7 f S _), valueEqZero_30]
   dg := by rw [(SaturatedFamily.constEqZero S).2, submonoidEnd_2.valueEqZero_43]; simpa using hε
 
 theorem toRealBound {x : submonoidEnd_2 Λ M} (hx : x.ringHomEqSupport ≠ ∞) {ε : ℝ} (hε : 0 < ε) : ∃ η > 0, ∀ f 𝔡 (h : 𝔡.HasFiniteDegree),
@@ -62,11 +62,11 @@ theorem appEqRel {x y : submonoidEnd_2 Λ M} (le : y ≤ x) (hx : x.ringHomEqSup
   have hδ : 0 < min (ε / 3) (η / 2) := by positivity
   have δ₁ := min_le_left (ε / 3) (η / 2)
   have δ₂ := min_le_right (ε / 3) (η / 2)
-  refine ⟨_, hδ, (latticeNeDerivWeierstrassPExcept hy hδ).mono fun f ⟨𝔟, hConstBound⟩ 𝔠 hMulRightApply => ?_⟩
+  refine ⟨_, hδ, (eventually_exists_saturatedApproximation hy hδ).mono fun f ⟨𝔟, hConstBound⟩ 𝔠 hMulRightApply => ?_⟩
   have both := addBound_35 y (submonoidEnd_2.gen Λ f 𝔟 hConstBound.fin) x (submonoidEnd_2.gen Λ f 𝔠 hMulRightApply.fin)
   rw [sup_eq_right.2 le, inf_eq_left.2 le, ← submonoidEnd_2.genIdentity_2, ← submonoidEnd_2.genIdentity_8] at both
-  have liftBound := hConstBound.isOpenMemTarget
-  have liftLePow := hMulRightApply.isOpenMemTarget
+  have liftBound := hConstBound.rankDistance_le
+  have liftLePow := hMulRightApply.rankDistance_le
   refine ⟨𝔟.degreeOfLeN 𝔠, fun _ => inf_le_right, hConstBound.fin.degreeOfLeN hMulRightApply.fin, ?_, ?_⟩
   · linarith [valueNonneg_8 x (submonoidEnd_2.gen Λ f (𝔟.algebraicIndependentAlgebraic 𝔠) (hConstBound.fin.algebraicIndependentAlgebraic hMulRightApply.fin))]
   · have join := env f _ (hConstBound.fin.algebraicIndependentAlgebraic hMulRightApply.fin)

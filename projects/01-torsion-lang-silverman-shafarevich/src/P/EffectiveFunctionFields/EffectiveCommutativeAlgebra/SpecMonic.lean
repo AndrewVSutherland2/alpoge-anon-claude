@@ -34,7 +34,7 @@ theorem mvPolynomialNeZero_79 {G G' : ℕ → ℕ} (hL : Lift G G') (hN : MvPoly
   obtain ⟨c, hc'⟩ := Nat.factorial_dvd_factorial hle
   exact hk (by rw [hc', Nat.cast_mul, h0, zero_mul])
 
-theorem powLeLog {G : ℕ → ℕ} (hG : ValuationCondition G) {g c a b : ℕ} (hc : c ≤ g) (ha : a ≤ g) (hb : b ≤ g) :
+theorem powLeLog {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g c a b : ℕ} (hc : c ≤ g) (ha : a ≤ g) (hb : b ≤ g) :
     a * ((g + 1) * g + 1) ^ c + b * ((g + 1) * g + 1) ^ c + 1 + ((g + 1) * 2 ^ g +
       (1 + a * ((g + 1) * g + 1) ^ c) * (1 + b * ((g + 1) * g + 1) ^ c) + 1) ≤ G^[6] g ∧ g + 2 ≤
           G^[6] g := by
@@ -43,26 +43,26 @@ theorem powLeLog {G : ℕ → ℕ} (hG : ValuationCondition G) {g c a b : ℕ} (
     rw [Function.iterate_one]
     refine le_trans ?_ ((Nat.pow_le_pow_right (by omega) (by omega : 2 ≤ g + 2)).trans (hG.2 g))
     nlinarith
-  have hM2 : M ≤ G^[2] g := hM ▸ ValuationCondition.derivIdealSheafIterate_pow_le hG h0 (hc.trans (ValuationCondition.bLePow hG 1 g))
-  have hg2 : g ≤ G^[2] g := ValuationCondition.bLePow hG 2 g
-  have hGLeM : g * M ≤ G^[3] g := ValuationCondition.mulLeMax hG hg2 hM2
-  have h1 : 1 ≤ G^[3] g := le_trans (by norm_num) (ValuationCondition.up hG (ValuationCondition.powBoundInProof_7 hG g) (by norm_num
+  have hM2 : M ≤ G^[2] g := hM ▸ IsGrowthFunction.pow_le_iterate_succ hG h0 (hc.trans (IsGrowthFunction.le_iterate hG 1 g))
+  have hg2 : g ≤ G^[2] g := IsGrowthFunction.le_iterate hG 2 g
+  have hGLeM : g * M ≤ G^[3] g := IsGrowthFunction.mul_le_iterate_succ hG hg2 hM2
+  have h1 : 1 ≤ G^[3] g := le_trans (by norm_num) (IsGrowthFunction.up hG (IsGrowthFunction.powBoundInProof_7 hG g) (by norm_num
       : 2 ≤ 3))
-  have hPowEqValuationCondition : 1 + g * M ≤ G^[4] g := ValuationCondition.add_memInProof hG h1 hGLeM
-  have hsq : (1 + g * M) * (1 + g * M) ≤ G^[5] g := ValuationCondition.mulLeMax hG hPowEqValuationCondition hPowEqValuationCondition
-  have h2g : 2 ^ g ≤ G^[1] g := ValuationCondition.powLeExp hG (i := 0) le_rfl
-  have hg1 : g + 1 ≤ G^[1] g := by rw [Function.iterate_one]; have := ValuationCondition.addBound_4 hG g; omega
-  have hP : (g + 1) * 2 ^ g ≤ G^[2] g := ValuationCondition.mulLeMax hG hg1 h2g
+  have hPowEqValuationCondition : 1 + g * M ≤ G^[4] g := IsGrowthFunction.add_le_iterate_succ hG h1 hGLeM
+  have hsq : (1 + g * M) * (1 + g * M) ≤ G^[5] g := IsGrowthFunction.mul_le_iterate_succ hG hPowEqValuationCondition hPowEqValuationCondition
+  have h2g : 2 ^ g ≤ G^[1] g := IsGrowthFunction.powLeExp hG (i := 0) le_rfl
+  have hg1 : g + 1 ≤ G^[1] g := by rw [Function.iterate_one]; have := IsGrowthFunction.addBound_4 hG g; omega
+  have hP : (g + 1) * 2 ^ g ≤ G^[2] g := IsGrowthFunction.mul_le_iterate_succ hG hg1 h2g
   have hab : (1 + a * M) * (1 + b * M) ≤ (1 + g * M) * (1 + g * M) :=
     Nat.mul_le_mul (by nlinarith) (by nlinarith)
   have haM : a * M ≤ g * M := Nat.mul_le_mul_right _ ha
   have hbMImpl : b * M ≤ g * M := Nat.mul_le_mul_right _ hb
-  have h10Impl : 10 ≤ G^[5] g := le_trans (by norm_num) (ValuationCondition.up hG (ValuationCondition.powBoundInProof_7 hG g) (by
+  have h10Impl : 10 ≤ G^[5] g := le_trans (by norm_num) (IsGrowthFunction.up hG (IsGrowthFunction.powBoundInProof_7 hG g) (by
       norm_num : 2 ≤ 5))
-  have hPowEqPowMul : 10 * G^[5] g ≤ G^[6] g := ValuationCondition.mulLeMax hG h10Impl le_rfl
-  have e1 : g * M ≤ G^[5] g := ValuationCondition.up hG hGLeM (by norm_num)
-  have e2 : (g + 1) * 2 ^ g ≤ G^[5] g := ValuationCondition.up hG hP (by norm_num)
-  have e3Impl : g ≤ G^[5] g := ValuationCondition.up hG hg2 (by norm_num)
+  have hPowEqPowMul : 10 * G^[5] g ≤ G^[6] g := IsGrowthFunction.mul_le_iterate_succ hG h10Impl le_rfl
+  have e1 : g * M ≤ G^[5] g := IsGrowthFunction.up hG hGLeM (by norm_num)
+  have e2 : (g + 1) * 2 ^ g ≤ G^[5] g := IsGrowthFunction.up hG hP (by norm_num)
+  have e3Impl : g ≤ G^[5] g := IsGrowthFunction.up hG hg2 (by norm_num)
   constructor <;> linarith
 
 theorem specLeTotalDegree {σ : Type*} {k : Type*} [Field k] (ω : k) (P : MvPolynomial (Option σ)

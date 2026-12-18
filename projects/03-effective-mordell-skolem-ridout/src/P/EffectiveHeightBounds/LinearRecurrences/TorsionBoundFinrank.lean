@@ -104,7 +104,7 @@ private theorem finrankLeNorm_2 {K : Type} [Field K] [NumberField K] (σ : K →
     rw [← sub_eq_add_neg, valueEqZero_352] at h1
     linarith
   rw [map_sub, map_one] at hL
-  have differentiableOnEqExp : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
+  have argumentInProof_397 : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
   have hform : formHeight ![w - 1] = formHeightInProof (w - 1) := rfl
   calc 1 / ((3 : ℝ) ^ (Module.finrank ℚ K * (A + 1)))
       ≤ 1 / Real.exp ((Module.finrank ℚ K * (A + 1) : ℕ) : ℝ) :=

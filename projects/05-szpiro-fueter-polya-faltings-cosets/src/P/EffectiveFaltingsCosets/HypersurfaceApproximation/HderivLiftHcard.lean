@@ -17,27 +17,27 @@ open NumberField Height Module MvPolynomial Arithmetic.V Arithmetic.V.EffectiveF
 
 variable {G : ℕ → ℕ}
 
-theorem bStrictBound_2 (hG : ValuationCondition G) (x : ℕ) : x < G x :=
+theorem bStrictBound_2 (hG : IsGrowthFunction G) (x : ℕ) : x < G x :=
   calc x < x + 2 := by omega
     _ ≤ (x + 2) ^ (x + 2) := Nat.le_self_pow (by omega) _
     _ ≤ G x := hG.2 x
 
-theorem bLePow (hG : ValuationCondition G) (i b : ℕ) : b ≤ G^[i] b := by
+theorem bLePow (hG : IsGrowthFunction G) (i b : ℕ) : b ≤ G^[i] b := by
   induction i with
   | zero => exact le_rfl
   | succ i ih => rw [Function.iterate_succ_apply']; exact ih.trans (bStrictBound_2 hG _).le
 
-theorem addLeMax (hG : ValuationCondition G) (i b : ℕ) : b + i ≤ G^[i] b := by
+theorem addLeMax (hG : IsGrowthFunction G) (i b : ℕ) : b + i ≤ G^[i] b := by
   induction i with
   | zero => simp
   | succ i ih => rw [Function.iterate_succ_apply']; have := bStrictBound_2 hG (G^[i] b); omega
 
-theorem powBoundInProof_6 (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') : G^[i] b ≤ G^[j] b' := by
+theorem powBoundInProof_6 (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') : G^[i] b ≤ G^[j] b' := by
   obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [add_comm, Function.iterate_add_apply]
   exact (Monotone.iterate hG.1 i hb).trans (bLePow hG t _)
 
-theorem addLeMax_3 (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
+theorem addLeMax_3 (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[i] b) :
     x + y ≤ G^[i + 1] b ∧ x * y ≤ G^[i + 1] b := by
   set X := G^[i] b
   have hsq : (X + 2) ^ 2 ≤ (X + 2) ^ (X + 2) := Nat.pow_le_pow_right (by omega) (by omega)
@@ -45,7 +45,7 @@ theorem addLeMax_3 (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i]
   have hxy : x * y ≤ X * X := Nat.mul_le_mul hx hy
   constructor <;> nlinarith
 
-theorem powBoundInProof_38 {G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') {i : ℕ} (hi : i ≤ 99) (b : ℕ) : G^[i] b ≤ G' b := by
+theorem powBoundInProof_38 {G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') {i : ℕ} (hi : i ≤ 99) (b : ℕ) : G^[i] b ≤ G' b := by
   have h := hJImpl.2 b
   simp only [Function.iterate_one, jump] at h
   refine le_trans (powBoundInProof_6 hJImpl.1 ?_ le_rfl) h
@@ -89,7 +89,7 @@ theorem hderivLiftHcard : GConditionCondition_5 := by
   intro G G' hJImpl hT logHeightInProof_8 hderivLift hLP g γ k _ _ _ c r ι ρ hρ ω K _ _ _ o ξ Φ U T hΦ hEqImpl ι' _ σ e valuationCondition_93 hcard sizedInProof_31 hNO F _ _ z
     hz V
   classical
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   set y := depInProof_14 c U ξ T
   have hind : AlgebraicIndependent ℚ y := hΦ.2.2.2.2.1
   have hcg := hΦ.2.1

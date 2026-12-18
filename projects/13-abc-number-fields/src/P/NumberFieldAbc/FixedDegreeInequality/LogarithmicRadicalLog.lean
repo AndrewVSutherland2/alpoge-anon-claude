@@ -144,7 +144,7 @@ theorem subBound_2 {F ι : Type} [Field F] [NumberField F] (x : ι → F) (V : M
       _ = finrank ℚ F * Real.log N := by
           rw [zero_add, ← Finset.sum_mul]; congr 1; exact_mod_cast InfinitePlace.sum_mult_eq
   have encodeInProof_9 : G ≤ Real.log N := le_of_mul_le_mul_left hsum' hpos
-  have differentiableOnEqExp : Real.log N ≤ X + 1 := by
+  have argumentInProof_397 : Real.log N ≤ X + 1 := by
     rw [Real.log_le_iff_le_exp (by linarith), Real.exp_add]
     have he : (2 : ℝ) ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
     nlinarith

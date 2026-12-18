@@ -82,15 +82,15 @@ theorem integralEqMul_2 (x : ℝ) (hx : 2 ≤ x) (ρ : ℂ) (hρ : ρ.re < 2) :
       (∫ t : ℝ, coreInProof_7 x (2 + t * I) * (u : ℂ) ^ (ρ - (2 + t * I) - 1)) =
         2 * Real.pi * ((coreInProof_35 x u : ℂ) * (u : ℂ) ^ (ρ - 1)) := by
     intro u hu
-    have hValueEqZero_27 : (0 : ℝ) < u := lt_trans one_pos hu
-    have hu0 : (u : ℂ) ≠ 0 := by exact_mod_cast hValueEqZero_27.ne'
+    have argumentInProof_426 : (0 : ℝ) < u := lt_trans one_pos hu
+    have hu0 : (u : ℂ) ≠ 0 := by exact_mod_cast argumentInProof_426.ne'
     have hfunImpl : ∀ t : ℝ, coreInProof_7 x (2 + t * I) * (u : ℂ) ^ (ρ - (2 + t * I) - 1) =
         (u : ℂ) ^ (ρ - 1) * ((u : ℂ) ^ (-(2 + t * I)) * coreInProof_7 x (2 + t * I)) := by
       intro t
       rw [show ρ - (2 + t * I) - 1 = (ρ - 1) + -(2 + t * I) by ring, cpow_add _ _ hu0]
       ring
     simp_rw [hfunImpl]
-    rw [integral_const_mul, integralEqMul_3 x hx u hValueEqZero_27]
+    rw [integral_const_mul, integralEqMul_3 x hx u argumentInProof_426]
     ring
   have hW : ∀ u ∈ Set.Ioi (1 : ℝ) \ Set.Ioc 1 x, (coreInProof_35 x u : ℂ) * (u : ℂ) ^ (ρ - 1) = 0 := by
     intro u ⟨hu1, hu2⟩

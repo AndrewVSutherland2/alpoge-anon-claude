@@ -76,10 +76,10 @@ theorem logBound_9 (H dEqAdd e : ℕ) (hH : 1 ≤ H) (he1 : 1 ≤ e) (he2Impl : 
     push_cast; ring
   have hle : Real.log (2 * ((e : ℝ) + 2 * (2 * dEqAdd))) ≤ Real.log (8 * (2 * H * ((dEqAdd : ℝ) + 1))) :=
     Real.log_le_log (by linarith) (by nlinarith)
-  have differentiableOnEqExp : Real.log (2 * ((e : ℝ) + 2 * (2 * dEqAdd))) ≤ 4 * ℓ := by linarith
+  have argumentInProof_397 : Real.log (2 * ((e : ℝ) + 2 * (2 * dEqAdd))) ≤ 4 * ℓ := by linarith
   have hLogNonneg : 0 ≤ Real.log (2 * ((e : ℝ) + 2 * (2 * dEqAdd))) := Real.log_nonneg (by linarith)
   have hmul : ((e : ℝ) + 2 * (2 * dEqAdd)) * Real.log (2 * ((e : ℝ) + 2 * (2 * dEqAdd))) ≤
-      (6 * ((dEqAdd : ℝ) + 1)) * (4 * ℓ) := mul_le_mul realInProof_44 differentiableOnEqExp hLogNonneg (by linarith)
+      (6 * ((dEqAdd : ℝ) + 1)) * (4 * ℓ) := mul_le_mul realInProof_44 argumentInProof_397 hLogNonneg (by linarith)
   have hnl : ((dEqAdd : ℝ) + 1) * ℓ ≤ ((dEqAdd : ℝ) + 1) ^ 2 * ℓ :=
     mul_le_mul_of_nonneg_right (by nlinarith) hValueNonneg_25
   simp only [lamBinEntropy]; push_cast

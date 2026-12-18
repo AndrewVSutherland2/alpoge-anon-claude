@@ -81,7 +81,7 @@ theorem descendedBlowupDataMax : GenElimCondition H s (descendedBlowupData e C x
   unfold descendedBlowupData
   exact ⟨.lift₃ x y z fun _ => .lamInProof_2 inferInstance (by decide), .lift₃ x y z fun _ => .lamInProof_2 inferInstance (by decide)⟩
 
-theorem torsionBoundLeJump (g : ValuationCondition H) (a d : ℕ) : torsionBoundImpl e C a d ≤ jump H (a + d) := by
+theorem torsionBoundLeJump (g : IsGrowthFunction H) (a d : ℕ) : torsionBoundImpl e C a d ≤ jump H (a + d) := by
   have ⟨_, _⟩ : GenElimCondition H (a + d) a 0 ∧ GenElimCondition H (a + d) d 0 := ⟨.algebraMapIdentity le_self_add, .algebraMapIdentity le_add_self⟩
   unfold torsionBoundImpl
   extract_lets G

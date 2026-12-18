@@ -32,7 +32,7 @@ theorem hGGLeRfl : LiftCollinearConditionCondition_3 := by
   have hG := hGG'.1
   have hb : G g ≤ G' g := hGG'.le (i := 1) le_rfl (by norm_num)
   have hHGGIdentity_2 : G (G (G g)) ≤ G' g := hGG'.le (i := 3) le_rfl (by norm_num)
-  have hHGG_10 : g ≤ G (G g) := (hG.valuationStrictBound_2 g).le.trans (hG.valuationStrictBound_2 _).le
+  have hHGG_10 : g ≤ G (G g) := (hG.lt_apply g).le.trans (hG.lt_apply _).le
   rcases hPolynomialMembership g S p hS hp hp3 with valuationAlgebraMap_5 | ⟨Γ, hΓ, ⟨e, he⟩, hoff⟩
   · exact Or.inr fun z hz i => (valuationAlgebraMap_5 z hz i).mono hb
   by_cases h4 : (S \ Γ).encard ≤ 4
@@ -49,9 +49,9 @@ theorem hGGLeRfl : LiftCollinearConditionCondition_3 := by
     rcases hΓ with ⟨a, b, c, hab, rfl⟩ | ⟨c, r, hr, rfl⟩
     · let f : Fin 2 ↪ Fin 20 := (Fin.castLEEmb (by norm_num)).trans e
       have h := hLogBound_36 (G g) S hS a b c hab (p ∘ f) w
-        (hp.injectiveMono_3 f (fun k => he _) (hG.valuationStrictBound_2 g).le) hw hwS (hRangeEqBy_32.comp f) z ⟨hz, hZMembership_4⟩
+        (hp.injectiveMono_3 f (fun k => he _) (hG.lt_apply g).le) hw hwS (hRangeEqBy_32.comp f) z ⟨hz, hZMembership_4⟩
       exact ⟨h 0, h 1⟩
-    · have h := hGG_7 (G g) S hS c r hr (p ∘ e) w (hp.injectiveMono_3 e he (hG.valuationStrictBound_2 g).le) hw hwS
+    · have h := hGG_7 (G g) S hS c r hr (p ∘ e) w (hp.injectiveMono_3 e he (hG.lt_apply g).le) hw hwS
         (hRangeEqBy_32.comp e) z ⟨hz, hZMembership_4⟩
       exact ⟨h 0, h 1⟩
   have hNeInProof : p (e 0) ≠ p (e 1) := fun h => by simpa using e.injective (hp.1 h)

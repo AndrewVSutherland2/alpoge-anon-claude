@@ -28,14 +28,14 @@ theorem localResolutionDataSubmodule_2 : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E :
   obtain ⟨c₀, h₀⟩ := MeasurableSetNNRealTheory.powBoundInProof_97 (L := L) k
   obtain ⟨c₁, h₁⟩ := MeasurableSetNNRealTheory.expIdentityBound_9 (L := L)
   refine ⟨0, max (max c₀ c₁) 1, ?_⟩
-  intro E hE ι _ _ m r e s₀ s₁ b X Y H H' T hι hr hreImpl hs rEqZero hValueEqZero_26 hf1 hHf1Identity hfb hR0Impl hR1 hRb hS hS' hU
+  intro E hE ι _ _ m r e s₀ s₁ b X Y H H' T hι hr hreImpl hs argumentInProof_438 argumentInProof_425 hf1 hHf1Identity hfb hR0Impl hR1 hRb hS hS' hU
   have hVU := MeasurableSetNNRealTheory.coeffIdentityGt_3 E r e hreImpl X Y H H' T hU
   have hW := MeasurableSetNNRealTheory.powGt_56 E r e hreImpl X Y H H' T hU
   have redInProof_15 := h₁ E (hE.mono (by omega)) e (E.submoduleExpIdentity_3 r (fun ω j => -X ω j) H' (E.P ^ e * E.Υ ^ 4))
     (E.coeffIdentity X Y) hW
   have hc : 1 ≤ E.matrixInProof_11 := le_trans (by omega) hE.1
   have hsh := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.distLePow_2 E.ℛ (a := s₀) (a' := s₁) hc
-    ⟨rEqZero.1, rEqZero.2.1, E.g, E.logBound, E.hMulLeB, rEqZero.2.2.2.1⟩ ⟨hf1.1, hf1.2.1, E.g, E.logBound, E.hMulLeB, hf1.2.2.2.1⟩
+    ⟨argumentInProof_438.1, argumentInProof_438.2.1, E.g, E.logBound, E.hMulLeB, argumentInProof_438.2.2.2.1⟩ ⟨hf1.1, hf1.2.1, E.g, E.logBound, E.hMulLeB, hf1.2.2.2.1⟩
     hs hHf1Identity.2.2.2.2 hf1.2.2.2.2 hHf1Identity.2.2.2.2 hVU hW (-1) (Or.inr rfl) redInProof_15
   have he := h₀ E (hE.mono (by omega))
   refine (ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.distBound_38 E.S _ _).trans ?_

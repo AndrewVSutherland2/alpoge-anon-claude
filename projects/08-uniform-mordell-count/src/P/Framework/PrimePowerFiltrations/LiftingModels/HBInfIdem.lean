@@ -129,12 +129,12 @@ theorem valueEqZero_363 (d₀ : ℕ) : hyperplaneCorrection D η l (1 : stableGL
   (boxMidIdentityEq _ _).trans (supportSubsetRange h hG (subgroupSubalgebra_2 d₀)).1
 theorem eqOrNeElim_2 (hB : BsImpl ≤ coordSubspace p d₀) (hd : d₀ ≤ d) :
     L2Filtration.PairingsCancelOnSteps (Vf G d₀) (hyperplaneCorrection D η l (1 : stableGLModPow p j) d₀) (subspaceFiltration G BsImpl d) := (supportSubsetRange h hG (subgroupSubalgebra_2 d₀)).2.2.2.1 BsImpl d hB hd
-theorem onePoint_20 (hB : BsImpl ≤ coordSubspace p d₀) (hd : d₀ ≤ d) : RadialMetricAction.IdealIndRenameBindData (hyperplaneCorrection D η l (1 : stableGLModPow p j) d₀) (Vf G d₀) (subspaceFiltration G BsImpl d) :=
-  RadialMetricAction.IdealIndRenameBindData.symm (((supportSubsetRange h hG (subgroupSubalgebra_2 d₀)).1.sEqStep _).1 (eqOrNeElim_2 h hG hB hd))
+theorem onePoint_20 (hB : BsImpl ≤ coordSubspace p d₀) (hd : d₀ ≤ d) : RadialMetricAction.ConePairingsCancelAt (hyperplaneCorrection D η l (1 : stableGLModPow p j) d₀) (Vf G d₀) (subspaceFiltration G BsImpl d) :=
+  RadialMetricAction.ConePairingsCancelAt.symm (((supportSubsetRange h hG (subgroupSubalgebra_2 d₀)).1.sEqStep _).1 (eqOrNeElim_2 h hG hB hd))
 theorem onePointIdentity_9 (hB : BsImpl ≤ coordSubspace p d₀) (hB' : finrankZModSubmodule ≤ coordSubspace p d₀) (hd : d₀ ≤ d) :
     conePairing (subspaceFiltration G BsImpl d) (subspaceFiltration G finrankZModSubmodule d₀ ⊞₂ hyperplaneCorrection D η l (1 : stableGLModPow p j) d₀) =
       conePairing (subspaceFiltration G BsImpl d) (subspaceFiltration G finrankZModSubmodule d₀) + conePairing (subspaceFiltration G BsImpl d) (hyperplaneCorrection D η l (1 : stableGLModPow p j) d₀) :=
-  RadialMetricAction.IdealIndRenameBindData.matrixBound (valueEqZero_363 h hG d₀) (onePoint_20 h hG hB' le_rfl) (onePoint_20 h hG hB hd)
+  RadialMetricAction.ConePairingsCancelAt.matrixBound (valueEqZero_363 h hG d₀) (onePoint_20 h hG hB' le_rfl) (onePoint_20 h hG hB hd)
 theorem onePointEqZero (hB : BsImpl ≤ finrankZModSubmodule) (hB' : finrankZModSubmodule ≤ coordSubspace p d₀) (hd : d₀ ≤ d) :
     conePairing (subspaceFiltration G BsImpl d) (subspaceFiltration G finrankZModSubmodule d₀ ⊞₂ hyperplaneCorrection D η l (1 : stableGLModPow p j) d₀) = 0 := by
   have hA := hB.trans hB'

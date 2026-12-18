@@ -75,7 +75,7 @@ theorem logBound_586 {m0 v q T r ℓ : ℝ} {k a : ℕ} (hm0 : 1 ≤ m0) (hv0Imp
     rw [Real.log_mul (mul_ne_zero hPowEqOnePow (pow_pos hT0Impl _).ne') hrp.ne', Real.log_mul hPowEqOnePow (pow_pos hT0Impl _).ne',
       Real.log_pow, Real.log_rpow hq]
     push_cast; ring
-  have differentiableOnEqExp := (Real.log_le_log hpos hle).trans_eq hR
+  have argumentInProof_397 := (Real.log_le_log hpos hle).trans_eq hR
   have hValueNonneg_25 : 0 ≤ ℓ := (Real.log_nonneg (by linarith)).trans h8Impl
   have hcTImpl : (2 * a : ℝ) * Real.log T ≤ (2 * a) * ℓ := mul_le_mul_of_nonneg_left hT (by positivity)
   linarith

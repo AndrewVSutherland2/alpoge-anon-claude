@@ -149,13 +149,13 @@ theorem fderivEqZero (det : CardFiniteDimensionalCondition) : InrInlCondition :=
   obtain ⟨N, m, m1, prodEqMul, maxLeMaxRightMap⟩ := addSubgroupInProof_2.valuationEqOne_4 D.I (T 10 j)
   have := ok.le
   have le := K.le
-  have hN : N ≤ T 13 j := (logLeFinrank m1 prodEqMul).trans (cMFieldProperties 3 10 (((Le.subInProof_2 le_rfl).add Le.ackBound).pow ((Le.subInProof_2 (cardLeMinpoly 10)).add Le.ackBound)))
+  have hN : N ≤ T 13 j := (logLeFinrank m1 prodEqMul).trans (le_T_of_tower_bound 3 10 (((Le.subInProof_2 le_rfl).add Le.of_le_65536).pow ((Le.subInProof_2 (le_T_of_le 10)).add Le.of_le_65536)))
   obtain ⟨b, q, p⟩ := differentialEqAevalAeval K (B := evalFinrankIdentity K.A N) (fun H o => detEqFromCols m1 prodEqMul ok le o (le_trans (by
-    have c : Le 7 (T 13 (j + n + G')) (card (evalFinrankIdentity K.A N) ^ n * G' + j * (j + 2)) := ((((Le.subInProof_2 (cardLeMinpoly 13 (a := j))).add ((Le.mul Le.ackBound
-      (Le.subInProof_2 (boxInProof hN))).add Le.ackBound)).lamInProof_2 (b := j + (2 * N + 1)) (by simp; omega)).pow (.subInProof_2 (cardLeMinpoly 13))).mul (.subInProof_2 (cardLeMinpoly 13))
-        |>.add ((Le.subInProof_2 (cardLeMinpoly 13)).mul ((Le.subInProof_2 (cardLeMinpoly 13)).add Le.ackBound))
-    exact cMFieldProperties 10 13 ((Le.subInProof_2 (boxInProof le_rfl)).add ((c.mono (k := 8)).add ((Le.subInProof_2 (cardLeMinpoly 13)).mul c)))) hG)
-      (le_trans (cMFieldProperties 1 0 ((Le.subInProof_2 (cardLeMinpoly 0)).mul (Le.subInProof_2 (cardLeMinpoly 0)))) hG)) n le_rfl
+    have c : Le 7 (T 13 (j + n + G')) (card (evalFinrankIdentity K.A N) ^ n * G' + j * (j + 2)) := ((((Le.subInProof_2 (le_T_of_le 13 (a := j))).add ((Le.mul Le.of_le_65536
+      (Le.subInProof_2 (boxInProof hN))).add Le.of_le_65536)).lamInProof_2 (b := j + (2 * N + 1)) (by simp; omega)).pow (.subInProof_2 (le_T_of_le 13))).mul (.subInProof_2 (le_T_of_le 13))
+        |>.add ((Le.subInProof_2 (le_T_of_le 13)).mul ((Le.subInProof_2 (le_T_of_le 13)).add Le.of_le_65536))
+    exact le_T_of_tower_bound 10 13 ((Le.subInProof_2 (boxInProof le_rfl)).add ((c.mono (k := 8)).add ((Le.subInProof_2 (le_T_of_le 13)).mul c)))) hG)
+      (le_trans (le_T_of_tower_bound 1 0 ((Le.subInProof_2 (le_T_of_le 0)).mul (Le.subInProof_2 (le_T_of_le 0)))) hG)) n le_rfl
   let S := fun l (u : Fin 2 × Bool × Fin N) => ∑ i, ∑ i', affineHeightImpl ![natDegreeBound (b l) u.1 (some u.2) i * natDegreeBound (b l) u.1 none i',
     natDegreeBound (b l) u.1 none i * natDegreeBound (b l) u.1 (some u.2) i']
   have n1 : (0 : ℝ) < n := Nat.cast_pos.2 n0
@@ -170,9 +170,9 @@ theorem fderivEqZero (det : CardFiniteDimensionalCondition) : InrInlCondition :=
         affineHeightLeAdd det K t0 q p _ _ i i')).trans ?_
       simp only [Finset.card_fin, nsmul_eq_mul]
       gcongr
-    · have a : Le 0 (T 13 j) j := .subInProof_2 (cardLeMinpoly 13)
-      have c : ((4 * N * (j * (j * (2 * j * (j + 1)))) : ℕ) : ℝ) ≤ (T 20 j : ℕ) := Nat.cast_le.2 (cMFieldProperties 5 13 ((Le.mul Le.ackBound (.subInProof_2 hN)).mul
-        ((a.mono (k := 3)).mul ((a.mono (k := 2)).mul ((Le.mul Le.ackBound a).mul (a.add Le.ackBound))))))
+    · have a : Le 0 (T 13 j) j := .subInProof_2 (le_T_of_le 13)
+      have c : ((4 * N * (j * (j * (2 * j * (j + 1)))) : ℕ) : ℝ) ≤ (T 20 j : ℕ) := Nat.cast_le.2 (le_T_of_tower_bound 5 13 ((Le.mul Le.of_le_65536 (.subInProof_2 hN)).mul
+        ((a.mono (k := 3)).mul ((a.mono (k := 2)).mul ((Le.mul Le.of_le_65536 a).mul (a.add Le.of_le_65536))))))
       rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul, nsmul_eq_mul, mul_left_comm (n : ℝ), mul_add (n : ℝ), mul_div_cancel₀ _ n1.ne']
       refine le_trans ?_ (mul_le_mul_of_nonneg_right c (by positivity))
       simp only [Finset.card_univ, Fintype.card_prod, Fintype.card_fin, Fintype.card_bool]

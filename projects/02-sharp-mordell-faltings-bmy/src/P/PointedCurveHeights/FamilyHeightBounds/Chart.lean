@@ -66,9 +66,9 @@ theorem chartImpl (hB : AnalyticOnNhdSubfieldCondition) {F K : Type} [Field F] [
     (hy : KaehlerDifferential.D F K y = valueEqZero_14 • KaehlerDifferential.D F K t)
     (hs : KaehlerDifferential.D F K s = morSubalgebraEndGt • KaehlerDifferential.D F K t)
     (χ₀ : EmbeddingInProof K σ) :
-    ∃ (U V : Set ℂ) (xEqZero primeInProof fs : ℂ → ℂ), IsOpen U ∧ IsOpen V ∧ χ₀.1 t ∈ U ∧ χ₀.1 y ∈ V ∧
-      ContinuousOn xEqZero U ∧ DifferentiableOn ℂ primeInProof U ∧ ContinuousOn fs U ∧ Set.InjOn primeInProof U ∧
-      (∀ χ : EmbeddingInProof K σ, χ.1 t ∈ U → χ.1 y ∈ V → χ.1 y = xEqZero (χ.1 t) ∧
+    ∃ (U V : Set ℂ) (argumentInProof_444 primeInProof fs : ℂ → ℂ), IsOpen U ∧ IsOpen V ∧ χ₀.1 t ∈ U ∧ χ₀.1 y ∈ V ∧
+      ContinuousOn argumentInProof_444 U ∧ DifferentiableOn ℂ primeInProof U ∧ ContinuousOn fs U ∧ Set.InjOn primeInProof U ∧
+      (∀ χ : EmbeddingInProof K σ, χ.1 t ∈ U → χ.1 y ∈ V → χ.1 y = argumentInProof_444 (χ.1 t) ∧
         χ.1 u = primeInProof (χ.1 t) ∧ χ.1 d = deriv primeInProof (χ.1 t) ∧ χ.1 s = fs (χ.1 t)) ∧
       ∀ z ∈ U, z ∈ specIdentity σ → ∃ χ : EmbeddingInProof K σ, χ.1 t = z ∧ χ.1 y ∈ V := by
   obtain ⟨U1Impl, Vleft, f1, extInProof, hV1, ht1Impl, hy1, hf1, h1, e1⟩ := hB F K hK σ t y y valueEqZero_14 χ₀ ht intermediateFieldAdjoin_54 hy
@@ -125,7 +125,7 @@ theorem sIdentityPts : ArithmeticSmoothCurveCondition_71 := by
   have hsep := hbij t ⟨ht, inferInstance⟩
   obtain ⟨valueEqZero_14, hdy⟩ := hsep.2 (KaehlerDifferential.D F K y)
   obtain ⟨morSubalgebraEndGt, hds⟩ := hsep.2 (KaehlerDifferential.D F K s)
-  choose U V xEqZero primeInProof fs hUo hVo htU hyV hfy hfu hfsImpl hinj hvalImpl hex using
+  choose U V argumentInProof_444 primeInProof fs hUo hVo htU hyV hfy hfu hfsImpl hinj hvalImpl hex using
     fun χ₀ => sIdentityPts.chartImpl hB hK σ ht intermediateFieldAdjoin_54 hd hu hdy.symm hds.symm χ₀
   by_cases hE : IsEmpty (EmbeddingInProof K σ)
   · refine ⟨fun _ => ∅, fun _ => id, fun _ => id, fun _ => id,
@@ -154,7 +154,7 @@ theorem sIdentityPts : ArithmeticSmoothCurveCondition_71 := by
     obtain ⟨n, rfl⟩ := hT
     exact ⟨n, h⟩
   let M : ℕ → Set ℂ := fun n => {z | z ∈ U (g n) ∧ z ∈ sIdentityPts.specIdentity σ ∧
-    ∀ k < n, ¬ (z ∈ U (g k) ∧ xEqZero (g n) z ∈ V (g k))}
+    ∀ k < n, ¬ (z ∈ U (g k) ∧ argumentInProof_444 (g n) z ∈ V (g k))}
   have hmem : ∀ χ : EmbeddingInProof K σ, χ.1 t ∈ M (Nat.find (hcov' χ)) := by
     intro χ
     have sp := Nat.find_spec (hcov' χ)
@@ -194,7 +194,7 @@ theorem sIdentityPts : ArithmeticSmoothCurveCondition_71 := by
   refine ⟨M, fun n => primeInProof (g n), fun n => deriv (primeInProof (g n)), fun n => fs (g n), e, ?_, ?_⟩
   · intro n
     have hM : M n = U (g n) ∩ sIdentityPts.specIdentity σ ∩
-        ⋂ k, ⋂ (_ : k < n), (U (g n) ∩ U (g k) ∩ xEqZero (g n) ⁻¹' V (g k))ᶜ := by
+        ⋂ k, ⋂ (_ : k < n), (U (g n) ∩ U (g k) ∩ argumentInProof_444 (g n) ⁻¹' V (g k))ᶜ := by
       ext z
       simp only [M, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_compl_iff,
         Set.mem_preimage]

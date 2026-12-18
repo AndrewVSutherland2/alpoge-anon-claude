@@ -131,7 +131,7 @@ theorem comapEqSub (h : ArithmeticCondition s r c d) {Y : M.Sub κ} (hY : Y ≤ 
   · refine ⟨arithmeticAction M.W r y, ⟨arithmeticActionMembership_11 r (hY hy), ?_⟩, h.arithmeticActionEqY_4 y⟩
     exact submoduleSystemIffArithmeticAction.2 ((h.arithmeticActionEqY_4 y).symm ▸ hy)
 
-theorem columnImageEqComapSubmodule (h : ArithmeticCondition s r c d) (B : M.Sub κ) (u : κ → R) :
+theorem pow_inf_comap_sup_columnImage (h : ArithmeticCondition s r c d) (B : M.Sub κ) (u : κ → R) :
     U.pow ι ⊓ (B ⊔ U.columnImage u).comap s = (U.pow ι ⊓ B.comap s) ⊔ U.columnImage (r.mulVec u) := by
   have hs : ∀ z, arithmeticAction M.W s (arithmeticAction M.W (matrixInProof_287 (r.mulVec u)) z) = arithmeticAction M.W (matrixInProof_287 u) z := fun z => by
     rw [← matrixIdentity_540, arithmeticActionIdentity, h.arithmeticActionEqY_4]

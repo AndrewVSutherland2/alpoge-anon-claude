@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LogDegCondition
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GeneralTypeAdjoin
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SectionsGraphMatrix
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.EHp
 public import P.LocalDegreesAtPrimes.PadicLogBounds.LogNonneg
 
@@ -19,7 +19,7 @@ theorem logNonneg_75 (H m : ℕ) : 0 ≤ (m : ℝ) ^ 2 * Real.log (2 * H * m) :=
 
 theorem logBound_49 {k : ℕ} (E : SupportMonomialDataMatrixDegData A k) (hR : 1 ≤ E.sumR) {e : ℕ} (he : e ≤ 2 * E.sumR + 1)
     (s : Finset Nat.Primes) :
-    ∑ P ∈ s, A.localImageDefect P (RedDisjointEmptyLeftTheory.generalTypeAdjoin E e) (RedDisjointEmptyLeftTheory.numMemSpan E e) * Real.log P ≤
+    ∑ P ∈ s, A.localImageDefect P (RedDisjointEmptyLeftTheory.sectionsGraphMatrix E e) (RedDisjointEmptyLeftTheory.numMemSpan E e) * Real.log P ≤
       ∑ v, d.D (E.z v) + 90 * E.sumR ^ 2 * Real.log (2 * E.H * E.sumR) := by
   have h := RedDisjointEmptyLeftTheory.logLeDeg E d hR he s
   have h0 := d.nonpos _ (ArithmeticGaussianGeometry.finInProof E.toData E.fin e)
@@ -29,7 +29,7 @@ theorem logBound_49 {k : ℕ} (E : SupportMonomialDataMatrixDegData A k) (hR : 1
 theorem logNonnegENNReal {C : ℝ} (hC : 90 ≤ C) : d.LogDegCondition C := by
   intro k E e he hR
   have hm := logNonneg_75 E.H E.sumR
-  refine ⟨?_, fun P => A.localImageDefect P (RedDisjointEmptyLeftTheory.generalTypeAdjoin E e) (RedDisjointEmptyLeftTheory.numMemSpan E e), fun P => ENNReal.toReal_nonneg,
+  refine ⟨?_, fun P => A.localImageDefect P (RedDisjointEmptyLeftTheory.sectionsGraphMatrix E e) (RedDisjointEmptyLeftTheory.numMemSpan E e), fun P => ENNReal.toReal_nonneg,
     fun s => ?_, fun P E' h => RedDisjointEmptyLeftTheory.subBound_10 E d h e⟩
   · have h := RedDisjointEmptyLeftTheory.logLeDeg E d hR he ∅
     simp only [Finset.sum_empty, add_zero] at h
@@ -54,13 +54,13 @@ theorem evalEvalNonneg {C : ℝ} (hC : 90 ≤ C) : d.EvalPrimesCondition C := by
   · have hR1 : 1 ≤ E.sumR := hR
     calc ∑ P ∈ s, RedDisjointEmptyLeftTheory.evalInProof_2 E P * Real.log P
         ≤ ∑ P ∈ s, ∑ j ∈ Finset.range (2 * E.sumR),
-            A.localImageDefect P (RedDisjointEmptyLeftTheory.generalTypeAdjoin E (j + 1)) (RedDisjointEmptyLeftTheory.numMemSpan E (j + 1)) * Real.log P := by
+            A.localImageDefect P (RedDisjointEmptyLeftTheory.sectionsGraphMatrix E (j + 1)) (RedDisjointEmptyLeftTheory.numMemSpan E (j + 1)) * Real.log P := by
           apply Finset.sum_le_sum
           intro P _
           rw [← Finset.sum_mul]
           exact mul_le_mul_of_nonneg_right (RedDisjointEmptyLeftTheory.evalLeRange E d P) (Real.log_natCast_nonneg _)
       _ = ∑ j ∈ Finset.range (2 * E.sumR), ∑ P ∈ s,
-            A.localImageDefect P (RedDisjointEmptyLeftTheory.generalTypeAdjoin E (j + 1)) (RedDisjointEmptyLeftTheory.numMemSpan E (j + 1)) * Real.log P :=
+            A.localImageDefect P (RedDisjointEmptyLeftTheory.sectionsGraphMatrix E (j + 1)) (RedDisjointEmptyLeftTheory.numMemSpan E (j + 1)) * Real.log P :=
           Finset.sum_comm
       _ ≤ ∑ j ∈ Finset.range (2 * E.sumR), (∑ v, d.D (E.z v) + 90 * E.sumR ^ 2 * Real.log (2 * E.H * E.sumR)) := by
           apply Finset.sum_le_sum

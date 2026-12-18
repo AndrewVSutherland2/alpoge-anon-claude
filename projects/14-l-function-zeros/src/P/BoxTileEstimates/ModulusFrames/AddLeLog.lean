@@ -40,13 +40,13 @@ theorem addLeLog_19 {S A β N Sc P : ℝ} (hS : 100 ≤ S) (hA : 1 ≤ A) (hβ :
             mul_le_mul_of_nonneg_right (by linarith) (by positivity)
         _ = 12 * A * Sc * S ^ 3 := by ring
     have hx0 : 0 < 2 * (N * (A + 2)) / P⁻¹ := by rw [hP]; positivity
-    have differentiableOnEqExp : Real.log (2 * (N * (A + 2)) / P⁻¹) ≤ 12 * A * Sc * S ^ 3 := by
+    have argumentInProof_397 : Real.log (2 * (N * (A + 2)) / P⁻¹) ≤ 12 * A * Sc * S ^ 3 := by
       have := Real.log_le_sub_one_of_pos hx0
       linarith
     have h1 : 2000 * N * (N * (A + 2)) * Real.log (2 * (N * (A + 2)) / P⁻¹) ≤ 288000 * u := by
       calc 2000 * N * (N * (A + 2)) * Real.log (2 * (N * (A + 2)) / P⁻¹)
           ≤ 2000 * N * (N * (A + 2)) * (12 * A * Sc * S ^ 3) :=
-            mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)
+            mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)
         _ ≤ 2000 * (2 * S) * (6 * S * A) * (12 * A * Sc * S ^ 3) := by
             gcongr
         _ = 288000 * u := by rw [hu]; ring

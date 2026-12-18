@@ -249,13 +249,13 @@ theorem rangeEqIdeal (uniformPointsSucc : CharZeroIsAlgebraicCondition) (submodu
       have := (hG h).2.1.2 _ (Ideal.subset_span ⟨j, rfl⟩)
       rw [← hG₀, ← aeval_def, aeval_map_algebraMap, ← funext (hy h)] at this
       exact (comp_aeval_apply (y h) F.val (G₀ h j)).trans this))) m⟩, top h⟩
-  obtain ⟨m, π, hAlgebraMapNeZero_2, c⟩ := co N n d p K F J H τ₀ δ (fun h => G₀ (h.getD h₀)) (fun h => y (h.getD h₀)) ⟨hUniformBoundsEqFgTopIff, hIsTranscendenceBasisEqIsAlgebraic, hδ⟩ (dg.symm.trans tr) ge
+  obtain ⟨m, π, argumentInProof_406, c⟩ := co N n d p K F J H τ₀ δ (fun h => G₀ (h.getD h₀)) (fun h => y (h.getD h₀)) ⟨hUniformBoundsEqFgTopIff, hIsTranscendenceBasisEqIsAlgebraic, hδ⟩ (dg.symm.trans tr) ge
     (totalDegreeIffEval K E R F F.val intermediateFieldFgTopIff ⟨genIdentity, dg⟩ gt) (va n p K E F R F.val τ₀ hUniformBoundsEqFgTopIff hIsTranscendenceBasisEqIsAlgebraic ge (dg.symm.trans tr) ⟨fun _ => rfl, genIdentity, dg⟩ le) (fun h => ⟨evalEqZero_3 _, pt _⟩) p0 fun h D z => by
       obtain ⟨D', e⟩ := ((uniformPointsSucc AlgebraicNumbersImpl E).2.2 K).1 D
       refine Derivation.ext fun a => (map_eq_zero (algebraMap K E)).1 ((e a).symm.trans ?_)
       exact normLePadicAlgCl uniformPointsSucc submoduleInProof_54 tb le (hG (h.getD h₀)).1 (hG _).2 (D'.restrictScalars ℚ) (fun j α => by rw [cf]; exact (e _).trans (by rw [z, map_zero])) _
   obtain rfl : (fun h => toAffinePoint (algebraMap K E) (G₀ h)) = G := funext fun h => funext (hG₀ h)
-  refine ⟨m, (algebraMap E L).comp (algebraMap K E) ∘ π, fun z => hAlgebraMapNeZero_2 (funext fun I => (map_eq_zero _).1 (congrFun z I)), fun O hO => ?_⟩
+  refine ⟨m, (algebraMap E L).comp (algebraMap K E) ∘ π, fun z => argumentInProof_406 (funext fun I => (map_eq_zero _).1 (congrFun z I)), fun O hO => ?_⟩
   obtain ⟨c1, c2⟩ := c (O.comap ((algebraMap E L).comp (algebraMap K E))) (pMemIdeal K _ fun a => by
     rw [ValuationSubring.mem_comap, RingHom.map_rat_algebraMap]
     exact hO a)

@@ -199,16 +199,16 @@ private theorem arithmeticAllDegreesForm_51 {g : Nat.Primes → ℝ} {X X' : ℝ
 
 theorem oneBoundBoundedDegree : HeightTransferCondition := by
   intro mk A n S y y' hy hy'
-  obtain ⟨xEqZero, ly, algebraMapIdentity_8⟩ := hy
+  obtain ⟨argumentInProof_444, ly, algebraMapIdentity_8⟩ := hy
   obtain ⟨closeInProof, hHy_3, hHy_2⟩ := hy'
   have hc := S.bGt.nonneg
   have hR : (1 : ℝ) ≤ S.ratFuncSubmodule := by exact_mod_cast S.one_le
   have hη := S.hValuePos_2
-  obtain ⟨hcol, hdist, hip⟩ := S.bGt.box.box y y' S.ratFuncSubmodule S.one_le xEqZero closeInProof ly hHy_3
-  have D0Impl := A.valueNonneg_4 xEqZero
+  obtain ⟨hcol, hdist, hip⟩ := S.bGt.box.box y y' S.ratFuncSubmodule S.one_le argumentInProof_444 closeInProof ly hHy_3
+  have D0Impl := A.valueNonneg_4 argumentInProof_444
   have hSubtypeDistinct_4 := A.valueNonneg_4 closeInProof
-  have hBoxIdentity_7 := A.valueNonneg_4 (xEqZero.box closeInProof)
-  have differentiableOnEqExp : Real.log (2 * S.ratFuncSubmodule) ≤ 2 * S.ratFuncSubmodule :=
+  have hBoxIdentity_7 := A.valueNonneg_4 (argumentInProof_444.box closeInProof)
+  have argumentInProof_397 : Real.log (2 * S.ratFuncSubmodule) ≤ 2 * S.ratFuncSubmodule :=
     (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
   have hmgImpl : S.c₀ * S.ratFuncSubmodule * Real.log (2 * S.ratFuncSubmodule) ≤ S.lamBinEntropy := by
     calc S.c₀ * S.ratFuncSubmodule * Real.log (2 * S.ratFuncSubmodule) ≤ S.c₀ * S.ratFuncSubmodule * (2 * S.ratFuncSubmodule) := by gcongr
@@ -345,7 +345,7 @@ theorem hyHR : HeightTransferCondition_26 := by
   have d2 : dist (A.resInProof P y') (S.mvPolynomialEqAeval w b P E) ≤ e' := h2.2 E hE
   have heImpl : 0 ≤ e' := dist_nonneg.trans d2
   have hL := hEvalGtElim S P w E hP h1.1 hE.1
-  obtain ⟨hdist, hna, charZeroSubEqZero, hgam⟩ := hL.metric a b
+  obtain ⟨hdist, hna, argumentInProof_395, hgam⟩ := hL.metric a b
   obtain ⟨-, hnb, hmb, -⟩ := hL.metric b a
   have key : ∀ x z : (A.finrankBound P).M.F, |radius x - radius z| ≤ dist x z := fun x z => abs_dist_sub_le x z 0
   have hENNRealGt : ArithmeticProofFramework.totalRank ((A.finrankBound P).M.Sub Unit) = 1 := (A.finrankBound P).mass
@@ -357,7 +357,7 @@ theorem hyHR : HeightTransferCondition_26 := by
     have t := L2Filtration.subLeDist_2 hENNRealGt (A.resInProof P x) (S.mvPolynomialEqAeval w u P E)
     rw [A.resIdentity_2, hu, sub_zero] at t
     exact t.trans hx
-  have hymImpl := spanUniv_33 y e a charZeroSubEqZero d1
+  have hymImpl := spanUniv_33 y e a argumentInProof_395 d1
   have hMIdentity_2 := spanUniv_33 y' e' b hmb d2
   have evalBoundInProof : dist (A.resInProof P y) (A.resInProof P y') ≤ dist y y' := by
     simpa using (A.distBound_3 P).dist_le_mul y y'
@@ -393,7 +393,7 @@ theorem hyHR : HeightTransferCondition_26 := by
       rw [show y.shiftByNegFirstMoment = y.shift (-y.firstMoment) from rfl, A.resIdentity_9, ← A.resIdentity_2 P y]
       rfl
     have hz : (S.mvPolynomialEqAeval w a P E).shiftByNegFirstMoment = S.mvPolynomialEqAeval w a P E := by
-      rw [show (S.mvPolynomialEqAeval w a P E).shiftByNegFirstMoment = (S.mvPolynomialEqAeval w a P E).shift (-(S.mvPolynomialEqAeval w a P E).firstMoment) from rfl, charZeroSubEqZero,
+      rw [show (S.mvPolynomialEqAeval w a P E).shiftByNegFirstMoment = (S.mvPolynomialEqAeval w a P E).shift (-(S.mvPolynomialEqAeval w a P E).firstMoment) from rfl, argumentInProof_395,
         neg_zero]
       simp
     rw [← A.resIdentity_3 P y.shiftByNegFirstMoment, hc, ← hna, ← hz]

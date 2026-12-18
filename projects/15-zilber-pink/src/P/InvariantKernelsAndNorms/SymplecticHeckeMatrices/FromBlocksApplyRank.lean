@@ -113,7 +113,7 @@ theorem _root_.PureShimuraBounds.IsUnitDetJNotOddIffEvenTheory.matrixMemSubmodul
         (e 0).rank = (e 1).rank → (e 0).rank ≤ (e 1 * e 0).rank + ringHomEqSupport a →
         ((u 0 = u 1 ∧ ∀ b ∈ Algebra.adjoin ℚ {a}, (R (b * (e 0 - e 1)) * j).trace = 0) ∨ (e 1 * e 0).rank < (e 0).rank ∧
           ∀ i v, R (e i) *ᵥ v = v → R (e (i + 1)) *ᵥ v = 0 → j *ᵥ v = u (i + 1) *ᵥ v) →
-        PostCarrier ((X + B + 2) ^ c) ψ (e 0) (e 1) (-J (Fin g) ℚ) j (U 0) (U 1) := by
+        BoundedBlockIntertwiner ((X + B + 2) ^ c) ψ (e 0) (e 1) (-J (Fin g) ℚ) j (U 0) (U 1) := by
   have s1 : numberFieldInProof d (2 * d + 3) := addGt_96 d
   have s2 : numberFieldInProof m (2 * m + 3) := addGt_96 m
   obtain ⟨t, ht⟩ : ∃ t : ℕ → ℕ, t = fun Y => (m.factorial + 4 * m) * (Y * Y) := ⟨_, rfl⟩

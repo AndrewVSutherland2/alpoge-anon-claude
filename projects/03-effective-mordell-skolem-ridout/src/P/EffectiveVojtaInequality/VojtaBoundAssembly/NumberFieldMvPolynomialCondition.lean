@@ -52,7 +52,7 @@ def NumberFieldHeightOneSpectrum_105 (G : ℕ → ℕ) : Prop :=
 def NcardCondition_10 : Prop := ∀ G : ℕ → ℕ, NumberFieldHeightOneSpectrum_105 G → NumberFieldHeightOneSpectrum_96
 
 def ModelConditionCondition_96 : Prop :=
-  ∀ G G' : ℕ → ℕ, ClosedConditionDimCondition 4 G G' → MvPolynomialCardCondition_4 G (atSum G) → SizeCalculus.ModelCondition G → Field.CharZeroMvPolynomialCondition_5 →
+  ∀ G G' : ℕ → ℕ, JumpLift 4 G G' → MvPolynomialCardCondition_4 G (atSum G) → SizeCalculus.ModelCondition G → Field.CharZeroMvPolynomialCondition_5 →
     Field.MvPolynomialSpecialisesCondition → Field.ArithmeticRelativeFormCondition_2 → NumberFieldHeightOneSpectrum_105 G'
 
 def NcardCardCondition : Prop :=

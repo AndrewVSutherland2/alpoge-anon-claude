@@ -99,7 +99,7 @@ theorem oneLeValuation (c : MatrixDimDimData ζ R 1000 φ) (mp : Set.MapsTo φ (
   obtain ⟨psImpl, ho⟩ := no D M _ _ a q y T N _ _ S₀ S₁ (leTransCastLe_2 g (ValInvImpTheory.powIdentity_2 matrixOfApply)) p (n0.trans (Nat.cast_le.2 (ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe (by decide)))) nlImpl
     (fun j => (hT j).1) minpolyIdentity fl
   obtain ⟨Γ, hHasStrictFDerivAtGt, hΓ⟩ := fr.idealIdentity
-  have cl := algebraMapIdentity_3 s ζ (A 9 S) a D.n q m f _ _ _ (isKillingDistinct D.L ℂ) (ValInvImpTheory.factorialBound B) (ValInvImpTheory.powIdentity_2 (matrixInProof_60.trans MvPolynomialTotalDegreeCondition_18)) (oneLtValuation.mono (ValInvImpTheory.powIdentity_2 MvPolynomialTotalDegreeCondition_18) subset_rfl)
+  have cl := algebraMapIdentity_3 s ζ (A 9 S) a D.n q m f _ _ _ (killingMatrix D.L ℂ) (ValInvImpTheory.factorialBound B) (ValInvImpTheory.powIdentity_2 (matrixInProof_60.trans MvPolynomialTotalDegreeCondition_18)) (oneLtValuation.mono (ValInvImpTheory.powIdentity_2 MvPolynomialTotalDegreeCondition_18) subset_rfl)
     (fun i => (elimMono i).mono (ValInvImpTheory.powIdentity_2 MvPolynomialTotalDegreeCondition_18) subset_rfl fun _ _ => rfl) minpolyIdentity
     (appendGt K p (fun z u => (e z u).1) fr oneLtValuation hψ (ValInvImpTheory.ad B (ValInvImpTheory.ad B (ValInvImpTheory.coeffEqSupport B (by decide)) (ValInvImpTheory.powIdentity_2 MvPolynomialTotalDegreeCondition_18)) (ValInvImpTheory.powIdentity_2 matrixOfApply))) (PureShimura.L.detNeZero D.mem)
     fun i k => ((valuationSubringInProof.aevalEqEval (u := fun z => ψ (y z)) (hHasStrictFDerivAtGt i k) fun t => valuationSubringInProof.totalDegreeEqC ⟨ι t, fun z u => hψ z u t⟩).mono

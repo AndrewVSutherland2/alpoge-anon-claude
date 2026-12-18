@@ -114,11 +114,11 @@ theorem redPtsImage (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (unif
   exact ⟨m, e, fun U logDetGt n β hValuePos_27 x y => l U logDetGt n β hValuePos_27 (.inr ⟨x, aevalEqSpan y logDetGt.2⟩) m a⟩
 
 theorem mvPolynomialEqT (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (rel : UniformBounds.MvPolynomialCardCondition) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) (lim : UniformBounds.SubringCharZeroCondition_2) (hres : UniformBounds.MvPolynomialExpCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) : UniformPoints.C.CardAlgOfSizeCondition := by
-  intro k _ _ L S σ τ _ _ _ _ _ _ _ _ O φ u i E ε v Δ injectiveIdentity lo cs f natDegreeBound un hvImpl f' μ z g c a w m m0 fkImpl valueNeZero_2 μ1 elimInProof_5 g0Impl c0 hw hc
+  intro k _ _ L S σ τ _ _ _ _ _ _ _ _ O φ u i E ε v Δ injectiveIdentity lo cs f natDegreeBound un hvImpl f' μ z g c a w m m0 fkImpl argumentInProof_443 μ1 elimInProof_5 g0Impl c0 hw hc
   have : CharZero k := charZero_of_injective_algebraMap (algebraMap AlgebraicClosureCarrier k).injective
   have e : ∀ x b, b ∈ UniformPoints.C.submoduleInProof_2 φ (u i) E μ x ↔ matrixInProof_24 φ (u i) E μ x b := fun x b =>
     ⟨fun ⟨a, ⟨g, p, q⟩, r⟩ => ⟨g, (((uniformPoints_9 k L f.fg σ u E f).1 μ x).1 g).1 p, (show u i ^ x * g = a from q).symm ▸ a.2, (congrArg φ (Subtype.ext q)).trans r⟩,
       fun ⟨g, p, q⟩ => ⟨⟨_, q.1⟩, ⟨g, (((uniformPoints_9 k L f.fg σ u E f).1 μ x).1 g).2 p, rfl⟩, q.2⟩⟩
   simp only [e] at hw hc ⊢
-  exact insertMembership_2 vEqZero rel uniformBounds_4 (redPtsImage vEqZero uniformBounds uniformBounds_2 lim hres) ε injectiveIdentity lo cs f un hvImpl f'.tb m0 fkImpl valueNeZero_2 μ1 elimInProof_5 g0Impl c0 hw hc
+  exact insertMembership_2 vEqZero rel uniformBounds_4 (redPtsImage vEqZero uniformBounds uniformBounds_2 lim hres) ε injectiveIdentity lo cs f un hvImpl f'.tb m0 fkImpl argumentInProof_443 μ1 elimInProof_5 g0Impl c0 hw hc
 end UniformPoints.AddModLeftLinTheory.C

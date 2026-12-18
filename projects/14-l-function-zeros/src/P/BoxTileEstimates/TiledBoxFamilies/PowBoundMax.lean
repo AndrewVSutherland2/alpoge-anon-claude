@@ -223,7 +223,7 @@ theorem powBoundMax (h : NeZeroMeasurableConditionCondition) : CardBelowConditio
       100 * ε * valuationSubringInProof_6 P * Real.sqrt z)) ≤ Real.log P * (N * (γ P - ε * √k * ϱ P) -
         (√N * (2 * √sc.T * k + ε * √k) + 16 * N ^ 2 * (1 / (N * sc.T ^ 5))) * ϱ P) := by
     intro P _
-    have differentiableOnEqExp : 0 ≤ Real.log P := Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
+    have argumentInProof_397 : 0 ≤ Real.log P := Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
     have hnum := algebraMapBound_2 (T := sc.T) (N := N) (k := k) (z := z) (ε := ε) (β := g.β)
       (ζ := 2 * √sc.T * k) (valuationSubringInProof_6 := valuationSubringInProof_6 P) (δ := 1 / (N * sc.T ^ 5)) hTBound_2 hk1Impl cardInProof_130 hz0Impl hzT hε0 hSubMemPow hPowEqLeTrans_38 hMulMemO
       (by positivity) le_rfl (hSqrtEqSqrtNonneg_2 P) rfl
@@ -249,7 +249,7 @@ theorem powBoundMax (h : NeZeroMeasurableConditionCondition) : CardBelowConditio
           k * (100 * ε * valuationSubringInProof_6 P * Real.sqrt z)))
         = Real.log P * ((N : ℝ) * (∑ α, (S α).mvPolynomialInProof_4 (hi α) (s α P) P - k * (g.β / sc.T) -
           k * (100 * ε * valuationSubringInProof_6 P * Real.sqrt z))) := by ring
-      _ ≤ _ := mul_le_mul_of_nonneg_left hinImpl differentiableOnEqExp
+      _ ≤ _ := mul_le_mul_of_nonneg_left hinImpl argumentInProof_397
   have hsum := Finset.sum_le_sum hper
   rw [← Finset.mul_sum] at hsum
   refine ⟨y, hy1.mono (m1.trans hRangeEqOneLePow) (by linarith), ?_, ?_⟩

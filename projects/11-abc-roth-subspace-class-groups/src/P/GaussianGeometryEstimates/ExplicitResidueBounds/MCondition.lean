@@ -79,7 +79,7 @@ def LocSubgroupEquivCondition_2 : Prop :=
   ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (S : RootAckPrimesLogSizesData d n) {σ : Type} [Fintype σ] [DecidableEq σ]
       (Z : σ → submoduleInProof_63) (w : primesSubmodule_2 A n σ) (y : A.M.F) (e p m : ℝ), HasFDerivAtFderivCondition S Z w y e p m →
       SubgroupEquivLocCondition_2 S w → (∀ α, Loc (Z α)) →
-    S.PrimesCardCondition_2 m fun P => ∀ (g : subgroupEquiv) E, ZModCondition_2 ((P : ℕ) ^ n) (submoduleInProof_91 g Z) E p →
+    S.PrimesCardCondition_2 m fun P => ∀ (g : mixedRenamingGroup) E, ZModCondition_2 ((P : ℕ) ^ n) (submoduleInProof_91 g Z) E p →
         dist (A.reduceFiltration P (g • y)) (w P E) ≤ e
 
 theorem eIdentityHE : LocSubgroupEquivCondition_2 := by
@@ -100,7 +100,7 @@ theorem eIdentityHE : LocSubgroupEquivCondition_2 := by
 
 def SubgroupEquivLocCondition_3 : Prop :=
   ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (S : RootAckPrimesLogSizesData d n) {σ : Type} [Fintype σ] [DecidableEq σ]
-      (Z : σ → submoduleInProof_63) (w : primesSubmodule_2 A n σ) (y : A.M.F) (e p m : ℝ) (g : subgroupEquiv), HasFDerivAtFderivCondition S Z w y e
+      (Z : σ → submoduleInProof_63) (w : primesSubmodule_2 A n σ) (y : A.M.F) (e p m : ℝ) (g : mixedRenamingGroup), HasFDerivAtFderivCondition S Z w y e
           p m →
       SubgroupEquivLocCondition_2 S w → (∀ α, Loc (Z α)) → HasFDerivAtFderivCondition S (submoduleInProof_91 g Z) w (g • y) e p m
 

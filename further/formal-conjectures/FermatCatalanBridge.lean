@@ -29,7 +29,7 @@ Sources (Formal Conjectures commit dafc97c4):
 * `FC.BealConjecture`: copy of `bealConjecture` from FormalConjectures/Wikipedia/BealConjecture.lean. No
   adjustment was needed.
 * `FourTermMixedExponents`: the standalone statement of
-  `Arithmetic.SubIffFamCondition.fourTermMixedExponents_natAbs_le` (project 12), copied from
+  `Arithmetic.FourTermHeightBounds.fourTermMixedExponents_natAbs_le` (project 12), copied from
   further/statements/FourTermMixedExponents.lean (the copy carries the file's sha256).
 -/
 
@@ -79,7 +79,7 @@ end FC.BealConjecture
 
 section StatementCopy
 
--- Copy of further/statements/FourTermMixedExponents.lean of the repository (sha256 a780993f909d994e467734b5a40f8e449a0d24eba5f8c586346cddfadd69171f), without its import line.
+-- Copy of further/statements/FourTermMixedExponents.lean of the repository (sha256 544da97919777f0f3c8921505e609205a206d4960f325b060e27a0b6e1977c0a), without its import line.
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxSynthPendingDepth 3
@@ -88,7 +88,7 @@ set_option maxSynthPendingDepth 3
 cᵢxᵢ^kᵢ sum to zero with no term and no sum of two terms vanishing (`IsNondegenerateZeroSum`), and with
 gcd(x₀, …, x₃) = 1, every term satisfies |cᵢxᵢ^kᵢ| ≤ (3|c₀c₁c₂c₃|)^(ack 13 29). The exponents may differ and may be 8;
 the terms are bounded, not the exponents. The hypotheses are explicit arguments of the internal theorem.
-Proved in the source as `Arithmetic.SubIffFamCondition.fourTermMixedExponents_natAbs_le` (project 12). -/
+Proved in the source as `Arithmetic.FourTermHeightBounds.fourTermMixedExponents_natAbs_le` (project 12). -/
 
 namespace FourTermMixedExponents
 

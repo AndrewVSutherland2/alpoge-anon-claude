@@ -14,7 +14,7 @@ variable {D : Dt} {R b c j k m : ℕ} {F : ℕ → ℕ} {t : Fin m → ℝ}
 
 instance instMulIdentity_3 {g : submoduleCompletion F} {B : IsLarge R} : mulIdentity (monoMvPolynomial g B) (F^[j] R) j := ⟨le_rfl⟩
 theorem le_iterate (g : submoduleCompletion F) (s : mvPowerSeries_3 D R) {t : ℕ} (k : ℕ) {j : ℕ} [h : mulIdentity (monoMvPolynomial g s.1) t j] (l : j ≤ k := by decide) : t ≤ F^[k] R :=
-  subgroupEquivEval (monoMvPolynomial g s.1) t k l
+  le_seq_of_le (monoMvPolynomial g s.1) t k l
 section
 variable {E : Type} [SeminormedAddGroup E] {y : E}
 theorem expBound_136 : natDegreeNeEval_2 b y ≤ Real.exp (b * b * (1 + ‖y‖)) := by

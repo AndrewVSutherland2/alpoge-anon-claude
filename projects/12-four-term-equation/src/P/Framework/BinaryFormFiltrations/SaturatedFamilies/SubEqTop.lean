@@ -32,7 +32,7 @@ theorem fEqCoeff [DecidableEq κ] {s : Matrix κ ι K} {t : Matrix μ κ K}
 namespace SubmoduleSystem.Sub
 variable {M : SubmoduleSystem.{u} K}
 
-theorem comapEqTop_2 {s : Matrix κ ι K} {t : Matrix μ κ K} (h₀ : t * s = 0)
+theorem comap_bot_eq_map_top_of_exact {s : Matrix κ ι K} {t : Matrix μ κ K} (h₀ : t * s = 0)
     (h : ∀ x, t *ᵥ x = 0 → ∃ y, s *ᵥ y = x) : comap t (⊥ : M.Sub μ) = map s ⊤ := by
   classical
   obtain ⟨a, b, hab⟩ := fEqCoeff h
@@ -46,11 +46,11 @@ theorem comapEqTop_2 {s : Matrix κ ι K} {t : Matrix μ κ K} (h₀ : t * s = 0
     rw [arithmeticActionIdentity_4, h₀, arithmeticActionEqZero]
 
 theorem comapEqBot_4 {t : Matrix μ κ K} (h : ∀ x, t *ᵥ x = 0 → x = 0) : comap t (⊥ : M.Sub μ) = ⊥ := by
-  rw [comapEqTop_2 (s := (0 : Matrix κ Unit K)) (Matrix.mul_zero t) fun x hx => ⟨0, by simp [h x hx]⟩,
+  rw [comap_bot_eq_map_top_of_exact (s := (0 : Matrix κ Unit K)) (Matrix.mul_zero t) fun x hx => ⟨0, by simp [h x hx]⟩,
     matrixEqBot]
 
 theorem subEqTop_10 {s : Matrix κ ι K} (h : Function.Surjective s.mulVec) : map s (⊤ : M.Sub ι) = ⊤ := by
-  rw [← comapEqTop_2 (t := (0 : Matrix Unit κ K)) (Matrix.zero_mul s) fun x _ => h x, comapEqTop]
+  rw [← comap_bot_eq_map_top_of_exact (t := (0 : Matrix Unit κ K)) (Matrix.zero_mul s) fun x _ => h x, comapEqTop]
 
 end SubmoduleSystem.Sub
 end ArithmeticProofFramework

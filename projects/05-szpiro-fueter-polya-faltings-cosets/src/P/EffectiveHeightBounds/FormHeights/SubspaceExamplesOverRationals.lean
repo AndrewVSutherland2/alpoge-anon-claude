@@ -115,8 +115,8 @@ theorem listHeightEqZero : listHeight singleInProof_40 = 0 := by
   unfold listHeight
   simp [formHeightEqZero_2]
 
-theorem singleEqOne_6 : prodMemF singleInProof_40 (∅ : Finset (FinitePlace ℚ)) = 1 := by
-  unfold prodMemF idealAbsNorm
+theorem singleEqOne_6 : subspaceDataSize singleInProof_40 (∅ : Finset (FinitePlace ℚ)) = 1 := by
+  unfold subspaceDataSize idealAbsNorm
   rw [listHeightEqZero, logEqZero_11, Finset.prod_empty, Real.log_one]
   norm_num
 
@@ -187,11 +187,11 @@ theorem affineHeightDistinct_4 (t A : ℕ) :
       ∃ x : Fin 3 → ℚ, x ≠ 0 ∧
         lhs singleInProof_40 (∅ : Finset (FinitePlace ℚ)) (fun _ => id) (fun _ => id) x ≤
           relativeLogHeight x ^ (-(((3 : ℕ) : ℝ) + 1 / ((t : ℝ) + 1))) ∧
-        (A : ℝ) * prodMemF singleInProof_40 (∅ : Finset (FinitePlace ℚ)) < affineHeight x ∧
+        (A : ℝ) * subspaceDataSize singleInProof_40 (∅ : Finset (FinitePlace ℚ)) < affineHeight x ∧
         ∃ y : Fin 3 → ℚ, y ≠ 0 ∧ y ⬝ᵥ x = 0 ∧
-          affineHeight y ≤ A * prodMemF singleInProof_40 (∅ : Finset (FinitePlace ℚ)) := by
+          affineHeight y ≤ A * subspaceDataSize singleInProof_40 (∅ : Finset (FinitePlace ℚ)) := by
   obtain ⟨x, hx, hl, hB, y, hy, hxy, hy0⟩ :=
-    affineHeightDistinct_5 t ((A : ℝ) * prodMemF singleInProof_40 (∅ : Finset (FinitePlace ℚ)))
+    affineHeightDistinct_5 t ((A : ℝ) * subspaceDataSize singleInProof_40 (∅ : Finset (FinitePlace ℚ)))
   refine ⟨Module.finrank_self ℚ, framesGt, x, hx, hl, hB, y, hy, hxy, ?_⟩
   rw [hy0, singleEqOne_6]
   positivity

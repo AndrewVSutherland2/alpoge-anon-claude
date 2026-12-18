@@ -142,7 +142,7 @@ theorem aevalEqPolynomial (top : IntermediateField.adjoin k (Set.range u) = ⊤)
     fun a b => inj (by simp [hd]), fun j => inj (by simp [hd, h])⟩
 variable [CharZero K] [CharZero L] [FiniteDimensional K L]
 theorem sMemEval (O : ValuationSubring L) (q₀ : ∀ c, algebraMap k L c ∈ O) {π : K} (u : subfieldInProof_2 (O.comap (algebraMap K L)) π) {G : Submodule k L}
-    {H : ℕ → Submodule k L} (I : Finset ℕ) (fg : G.FG) (baseSuppIdentity : ∀ r, (H r).FG) {s : ℕ} (s0 : 0 < s) {J g w : L} (finsuppStrictBound : w ≠ 0)
+    {H : ℕ → Submodule k L} (I : Finset ℕ) (fg : G.FG) (baseSuppIdentity : ∀ r, (H r).FG) {s : ℕ} (s0 : 0 < s) {J g w : L} (argumentInProof_399 : w ≠ 0)
     (hy : (∀ g ∈ G, O.valuation g < O.valuation w) ∨ ((∀ g ∈ G, O.valuation g ≤ O.valuation w) ∧ ∀ r ∈ I, ∀ η ∈ H r,
       O.valuation (η * J * algebraMap K L π) ^ s < O.valuation w ^ r)) (supportLeLog : O.valuation w ≤ O.valuation (g * J * algebraMap K L π) ^ s) :
     ∃ (h : L) (n : ℕ) (N : Submodule (O.comap (algebraMap K L)) L), N.FG ∧ Algebra.trace K L (h * g * J) ∉ O.comap (algebraMap K L) ∧
@@ -158,8 +158,8 @@ theorem sMemEval (O : ValuationSubring L) (q₀ : ∀ c, algebraMap k L c ∈ O)
     (c i).ge (show algebraMap K L _ ∈ O from IsScalarTower.algebraMap_apply k K L a ▸ q₀ a)
   obtain ⟨h₀, h1, h2⟩ := isOpenMemTarget O O' q' o fun i => totalDegreeEqAeval_2 O u (u' i)
   generalize he : g * J * algebraMap K L π = e at supportLeLog
-  have wp : 0 < O.valuation w := zero_lt_iff.2 ((map_ne_zero _).2 finsuppStrictBound)
-  have e0 : e ≠ 0 := fun z => by simp [z, s0.ne', finsuppStrictBound] at supportLeLog
+  have wp : 0 < O.valuation w := zero_lt_iff.2 ((map_ne_zero _).2 argumentInProof_399)
+  have e0 : e ≠ 0 := fun z => by simp [z, s0.ne', argumentInProof_399] at supportLeLog
   choose γ g1 g2 using fun i => valuationBound_51 (O' i) (q₁ i) fg
   choose η e1 e2 using fun i r => valuationBound_51 (O' i) (q₁ i) (baseSuppIdentity r)
   obtain ⟨κ, mvPolynomialInProof, hk⟩ := ((eventually_gt_atTop 0).and (eventually_all.2 fun i : {i // O' i ≠ O} => valuationBound_14 _ (u' i)
@@ -233,7 +233,7 @@ theorem pre [Finite σ] (ind : AlgebraicIndependent k u)
     (top : IntermediateField.adjoin k (Set.range u) = ⊤) (O : ValuationSubring L) (q : ∀ c, algebraMap k L c ∈ O)
     (smImpl : O.valuation (algebraMap K L (u i)) < 1)
     (ga : ∀ P : MvPolynomial {j // j ≠ i} k, P ≠ 0 → O.valuation (aeval (fun j => algebraMap K L (u j.1)) P) = 1) {G M : Submodule k L}
-    {H : ℕ → Submodule k L} (I : Finset ℕ) (fg : G.FG) (baseSuppIdentity : ∀ r, (H r).FG) (isHomogeneousIdentity : M.FG) {s : ℕ} (s0 : 0 < s) {J g w : L} (finsuppStrictBound : w ≠ 0)
+    {H : ℕ → Submodule k L} (I : Finset ℕ) (fg : G.FG) (baseSuppIdentity : ∀ r, (H r).FG) (isHomogeneousIdentity : M.FG) {s : ℕ} (s0 : 0 < s) {J g w : L} (argumentInProof_399 : w ≠ 0)
     (hy : (∀ g ∈ G, O.valuation g < O.valuation w) ∨ ((∀ g ∈ G, O.valuation g ≤ O.valuation w) ∧ ∀ r ∈ I, ∀ η ∈ H r,
       O.valuation (η * J * algebraMap K L (u i)) ^ s < O.valuation w ^ r)) (idealIdentity : g ∈ M)
     (supportLeLog : O.valuation w ≤ O.valuation (g * J * algebraMap K L (u i)) ^ s) : ∃ (A : ValuationSubring K) (h : L) (n : ℕ) (m : Finset L) (κ : K)
@@ -248,7 +248,7 @@ theorem pre [Finite σ] (ind : AlgebraicIndependent k u)
       (IsScalarTower.toAlgHom k K L) P)).trans (ga P n)
     exact (((O.comap (algebraMap K L)).valuation_le_one_iff _).2 ((O.valuation_le_one_iff _).1 e.le)).eq_of_not_lt fun z =>
       e.not_lt ((comapIffValuation_8 ..).1 z)
-  obtain ⟨h, n, N, ⟨m, rfl⟩, oneLtValuation, n1, n2Impl⟩ := sMemEval O q un I fg baseSuppIdentity s0 finsuppStrictBound hy supportLeLog
+  obtain ⟨h, n, N, ⟨m, rfl⟩, oneLtValuation, n1, n2Impl⟩ := sMemEval O q un I fg baseSuppIdentity s0 argumentInProof_399 hy supportLeLog
   obtain ⟨Λ, hΛ⟩ : ∃ Λ : L →ₗ[k] K, ∀ x, Λ x = Algebra.trace K L (h * J * x) :=
     ⟨(Algebra.trace K L).restrictScalars k ∘ₗ LinearMap.mulLeft k _, fun _ => rfl⟩
   obtain ⟨_, ⟨g₁, m₁, rfl⟩, valuationBound⟩ := valuationBound_51 (O.comap (algebraMap K L)) q' (isHomogeneousIdentity.map Λ)

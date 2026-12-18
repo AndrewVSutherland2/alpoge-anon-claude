@@ -183,13 +183,13 @@ theorem zModStrictBound_3 (hT : KroneckerSymmetricSeparationData) {M : Type} [Fi
           (coeffCSubalgebraMem (hIsIntegralIdentity_47 _ (hEqInProof_36 a (hmem a ha))))
       · exact mvPolynomialMembership_65 a
     have hdivImpl : IsIntegral ℤ ((bind₁ f (mvPolynomialZMod_2 k p l τ₀)).coeff m / l) := by
-      have hAlgebraMapNeZero : (l : ℂ) ≠ 0 := by exact_mod_cast hl.ne_zero
+      have argumentInProof_405 : (l : ℂ) ≠ 0 := by exact_mod_cast hl.ne_zero
       have hD' : mvPolynomialZMod_2 k p l τ₀ = C (l : ℂ) * (C (l : ℂ)⁻¹ * mvPolynomialZMod_2 k p l τ₀) := by
-        rw [← mul_assoc, ← C_mul, mul_inv_cancel₀ hAlgebraMapNeZero, C_1, one_mul]
+        rw [← mul_assoc, ← C_mul, mul_inv_cancel₀ argumentInProof_405, C_1, one_mul]
       have hValuationIff_2 : C (l : ℂ)⁻¹ * mvPolynomialZMod_2 k p l τ₀ ∈ subringMvPolynomial_8 _ := fun m' => by
         rw [coeff_C_mul, inv_mul_eq_div]
         exact isIntegralCoeff hT k p l hl hOneBound_36 hj m'
-      rw [hD', map_mul, bind₁_C_right, coeff_C_mul, mul_div_cancel_left₀ _ hAlgebraMapNeZero]
+      rw [hD', map_mul, bind₁_C_right, coeff_C_mul, mul_div_cancel_left₀ _ argumentInProof_405]
       exact bindMembership_8 hf hValuationIff_2 m
     have eD : bind₁ f (mvPolynomialZMod_2 k p l τ₀) = 0 - (f none - ∑ a ∈ s, X a * C (W a ^ l)) *
         (f none ^ l - ∑ a ∈ s, X a ^ l * C (W ((l : ZMod p) • a))) := by
@@ -231,7 +231,7 @@ theorem zModStrictBound_3 (hT : KroneckerSymmetricSeparationData) {M : Type} [Fi
       ∑ a ∈ s, X a ^ l * C (O ((l : ZMod p) • a)))).coeff m with hc
     have hφc : φ c = -(bind₁ f (mvPolynomialZMod_2 k p l τ₀)).coeff m := by
       rw [hc, ← MvPolynomial.coeff_map, hsub, coeff_neg]
-    have hAlgebraMapNeZero : (l : M) ≠ 0 := by exact_mod_cast hl.ne_zero
+    have argumentInProof_405 : (l : M) ≠ 0 := by exact_mod_cast hl.ne_zero
     have hint : IsIntegral ℤ (algebraMap (𝓞 M) M c / l) := by
       rw [← isIntegral_algHom_iff ιM.toIntAlgHom ιM.injective]
       have : ιM.toIntAlgHom (algebraMap (𝓞 M) M c / l) =

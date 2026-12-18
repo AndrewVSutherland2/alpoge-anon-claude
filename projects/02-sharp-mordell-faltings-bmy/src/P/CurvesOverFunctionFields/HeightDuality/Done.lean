@@ -22,7 +22,7 @@ import P.CurvesOverFunctionFields.HeightDuality.FunPropLeMaxLeft
 import P.CurvesOverFunctionFields.HeightDuality.AdjoinLinearIndependent
 import P.CurvesOverFunctionFields.HeightDuality.FactorialBoundFiniteRange
 import P.CurvesOverFunctionFields.HeightDuality.CardSym
-import P.CurvesOverFunctionFields.HeightDuality.DerivIdealSheafIteratePowLe
+import P.CurvesOverFunctionFields.HeightDuality.AddOnePowSuccLe
 import P.CurvesOverFunctionFields.HeightDuality.BddAbove
 import P.CurvesOverFunctionFields.HeightDuality.ImageContextual
 import P.CurvesOverFunctionFields.HeightDuality.ExistsIsTranscendenceBasisSuperset

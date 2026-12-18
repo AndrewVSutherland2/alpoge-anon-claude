@@ -14,14 +14,14 @@ namespace ArtinLSeries.Filter.MeasureTheoryRpowLeRpowTheory.HrangeHRTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 theorem existsNeZeroMatrix_13 : ∃ C₀ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ) (C : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap → C₀ ≤ C →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ) (C : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 → C₀ ≤ C →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ R : ℕ, (ϖ : ℝ) * Θ ^ C ≤ R → ∀ v : SpecAlgebraicClosureCarrier,
       FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (famInProof (w := w) m v (matrixInProof_47 𝓔 N))) ((R : ℝ) / ϖ) (sc.T)⁻¹ := by
   refine ⟨8, 1, ?_⟩
-  intro c hc w sc g _ ε Θ r κ m N _ ϖ i₀ kl hMap C hLogLeZ hC 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 R hR1 v
+  intro c hc w sc g _ ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 C hLogLeZ hC 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 R hR1 v
   have hΘ : (100 : ℝ) ≤ Θ := hLogLeZ.leTransLe
   have hm1 : 1 ≤ m := hLogLeZ.hOneLeM
   have hAStrictBound : (1 : ℝ) ≤ m := by exact_mod_cast hm1
@@ -59,10 +59,10 @@ theorem existsNeZeroMatrix_13 : ∃ C₀ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
       rw [Real.log_mul (by norm_num) (by linarith)]
       have : Real.log 3 ≤ 3 - 1 := Real.log_le_sub_one_of_pos (by norm_num)
       linarith
-    have hAlgebraMapNeZero : 0 ≤ Real.log (3 * maxInProof_122) := Real.log_nonneg (by linarith)
+    have argumentInProof_405 : 0 ≤ Real.log (3 * maxInProof_122) := Real.log_nonneg (by linarith)
     have e1 : (κ : ℝ) * (m + 1) ≤ Θ * (Θ + 1) := mul_le_mul hLe_51 (by linarith) (by positivity) (by positivity)
     have e2 : (κ : ℝ) * (m + 1) * Real.log (3 * maxInProof_122) ≤ Θ * (Θ + 1) * (Θ ^ 2 + 2) :=
-      mul_le_mul e1 realInProof_36 hAlgebraMapNeZero (by positivity)
+      mul_le_mul e1 realInProof_36 argumentInProof_405 (by positivity)
     have f1 : Θ * (Θ + 1) ≤ 2 * Θ ^ 2 := by nlinarith
     have f2 : Θ ^ 2 + 2 ≤ 2 * Θ ^ 2 := by nlinarith
     have e3Impl : Θ * (Θ + 1) * (Θ ^ 2 + 2) ≤ (2 * Θ ^ 2) * (2 * Θ ^ 2) :=

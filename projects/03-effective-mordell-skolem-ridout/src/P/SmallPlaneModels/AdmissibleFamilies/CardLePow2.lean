@@ -16,22 +16,22 @@ namespace Arithmetic.CurveReduction
 
 variable {G : ℕ → ℕ} {hT : LogConditionLeafData} {s : BasisBranchData} {d b : ℕ} {Ω : Type} {ψ φ : Type}
 
-private theorem PivotSecondPowerLcInvData.sizeLePow_40 (hG : ValuationCondition G) {R : Type} [Field R] {ν : ProjectiveVarietiesCondition_2 R} {c : PivotSecondPowerLcInvData s ψ φ}
+private theorem PivotSecondPowerLcInvData.sizeLePow_40 (hG : IsGrowthFunction G) {R : Type} [Field R] {ν : ProjectiveVarietiesCondition_2 R} {c : PivotSecondPowerLcInvData s ψ φ}
     (hs : s.SizePolyCentreClassesData b) (hc : c.SizePolyCentreClassesData b) {q : R} (hq : ν.size q ≤ b) (hDegreeOfNeZero : ν.size q⁻¹ ≤ b) (f : φ)
     (j : BranchCarrierCarrier s.σ.g) : ν.size (c.evalIff q q⁻¹ f j) ≤ G^[5] b := by
   rcases j with j | (_ | _)
   · have h8Impl : 8 * (8 * s.σ.g - 8) ≤ G^[4] b :=
-      hG.mulLeMax (hG.subalgebraBound (i := 1) (by norm_num)) (mulLePow_19 hG (i := 0) hs.model.genusImpl)
+      hG.mul_le_iterate_succ (hG.subalgebraBound (i := 1) (by norm_num)) (mulLePow_19 hG (i := 0) hs.model.genusImpl)
     have he : 8 * (8 * s.σ.g - 8) * c.ε f ≤ G^[4] b :=
       (Nat.mul_le_mul_left _ (c.cardDepLe f)).trans (by rw [mul_one]; exact h8Impl)
     have hA : c.A * c.ε f ≤ G^[4] b :=
       (Nat.mul_le_mul_left _ (c.cardDepLe f)).trans (by rw [mul_one]; exact hG.lamInProof_2 4 hc.toAlgebraSubtype)
     simp only [PivotSecondPowerLcInvData.evalIff]
-    exact ν.sizeLePow_10 hG (ν.derivIdealSheafIterate_pow_le hG (hG.lamInProof_2 4 hq) he) (ν.derivIdealSheafIterate_pow_le hG (hG.lamInProof_2 4 hDegreeOfNeZero) hA)
+    exact ν.sizeLePow_10 hG (ν.size_pow_le_iterate_succ hG (hG.lamInProof_2 4 hq) he) (ν.size_pow_le_iterate_succ hG (hG.lamInProof_2 4 hDegreeOfNeZero) hA)
   · exact ν.sizeLePow hG
   · exact ν.logBound_2 hG
 
-private theorem NumData.sizeLePow_45 (hG : ValuationCondition G) {R : Type} [CommRing R] {ν : ProjectiveVarietiesCondition_2 R} {κ : Type}
+private theorem NumData.sizeLePow_45 (hG : IsGrowthFunction G) {R : Type} [CommRing R] {ν : ProjectiveVarietiesCondition_2 R} {κ : Type}
     {N i : ℕ} {t : NumData κ N R} (ht : t.SizePolyCentreClassesData ν (G^[i] b)) {z : R} (hz : z ∈ t.matrixInProof_74) :
     ν.size z ≤ G^[i + 2] b := by
   rcases hz with hz | hz
@@ -47,7 +47,7 @@ theorem PairHeightOneSpectrumRangeLaData.LamHeightOneSpectrumInfinitePlace.cardL
   have argumentInProof_276 : B ≤ ((1 : ℕ) : ℝ) * max 1 J := by rw [Nat.cast_one, one_mul]; exact hJImpl.trans (le_max_right _ _)
   exact ⟨sizeMaxLeN ((F.logLeB hB).trans argumentInProof_276), sizeMaxLeN (F.logBound_14.trans argumentInProof_276)⟩
 
-theorem PairHeightOneSpectrumRangeLaData.OriginValueCondition.cardLePow (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (hd : d ≤ b) {V : LamLogCardBoundAdmissibleData hT s d Ω}
+theorem PairHeightOneSpectrumRangeLaData.OriginValueCondition.cardLePow (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (hd : d ≤ b) {V : LamLogCardBoundAdmissibleData hT s d Ω}
     (hV : V.SizePolyCentreClassesData b) {c : PivotSecondPowerLcInvData s ψ φ} (hc : c.SizePolyCentreClassesData b) {o : Ω} {U q : ℕ} {t : BaseClassesPairLcInvData s ψ φ (V.X o).F}
     (ht : (V.C o).OriginValueCondition c (V.f o) U q t) (hU : (sizeMax (V.X o).F (V.J o)).size (U : (V.X o).F) ≤ b)
     (hq : (sizeMax (V.X o).F (V.J o)).size (q : (V.X o).F) ≤ b) :
@@ -55,7 +55,7 @@ theorem PairHeightOneSpectrumRangeLaData.OriginValueCondition.cardLePow (hG : Va
       (∀ f, ∀ z ∈ t.cardLeN c (.inr f), (sizeMax (V.X o).F (V.J o)).size z ≤ jump^[7] G b) ∧
       ∀ f, (sizeMax (V.X o).F (V.J o)).size (t.finInf c f) ≤ jump^[7] G b := by
   set ν := sizeMax (V.X o).F (V.J o) with hν
-  have hH : ValuationCondition (jump^[6] G) := hG.valuationConditionEffectiveForm 6
+  have hH : IsGrowthFunction (jump^[6] G) := hG.valuationConditionEffectiveForm 6
   have hDegreeOfNeZero : ν.size (q : (V.X o).F)⁻¹ ≤ b := by rw [hν, sizeMaxIdentity]; exact hq
   have hBernoulliEqBernoulli'EqZeroOfOdd : b ≤ (jump^[6] G)^[5] b := hH.lamInProof_2 5 le_rfl
   have finiteIndexInProof_17 : ∀ f η, (t.classes.table f η).SizePolyCentreClassesData ν ((jump^[6] G)^[6] b) := fun f η =>
@@ -74,13 +74,13 @@ theorem PairHeightOneSpectrumRangeLaData.OriginValueCondition.cardLePow (hG : Va
     · rw [ht.U_eq]; exact hU
   have hKerSubschemeIsoScheme : ∀ f, ν.size (t.base.computableGt_4 ^ c.ε f) ≤ (jump^[6] G)^[2] b := fun f => by
     rw [ht.hBaseIdentity_3]
-    exact ν.derivIdealSheafIterate_pow_le hH (hH.lamInProof_2 1 hDegreeOfNeZero) ((c.cardDepLe f).trans (hH.logBound_2 (i := 0)))
+    exact ν.size_pow_le_iterate_succ hH (hH.lamInProof_2 1 hDegreeOfNeZero) ((c.cardDepLe f).trans (hH.logBound_2 (i := 0)))
   have ha : ∀ k, ν.size ((V.C o).a k) ≤ (jump^[6] G)^[0] b := fun k => hV.aevalAevalInProof.value o k
   have nonnegativeLeMax : ∀ f j k, ν.size (t.part f j k) ≤ (jump^[6] G)^[3] b := fun f j k => by
     rw [ht.unfoldGt, raiseInProof]
-    refine (sizeMaxBound _ _).trans (hH.add_memInProof ?_ ?_)
-    · exact ν.mulLeMax hH (ν.coordLeWithZero hH (ha k) (ha j)) (ν.derivIdealSheafIterate_pow_le hH (finsuppSingle_53 f) (hc.raise f j k))
-    · exact hH.up (ν.derivIdealSheafIterate_pow_le hH (finsuppSingle_53 f) (hc.lower f j k)) (by omega)
+    refine (sizeMaxBound _ _).trans (hH.add_le_iterate_succ ?_ ?_)
+    · exact ν.mulLeMax hH (ν.coordLeWithZero hH (ha k) (ha j)) (ν.size_pow_le_iterate_succ hH (finsuppSingle_53 f) (hc.raise f j k))
+    · exact hH.up (ν.size_pow_le_iterate_succ hH (finsuppSingle_53 f) (hc.lower f j k)) (by omega)
   refine ⟨⟨fun f j => sizeLeN _, fun f η => (finiteIndexInProof_17 f η).transcendentalEqFinrank.mono (hG.xLeEffectiveForm_3 (by norm_num) le_rfl)⟩,
     fun f z hz => hG.xLeEffectiveForm_3 (n := 8) (by norm_num) ?_, fun f => hG.xLeEffectiveForm_3 (n := 8) (by norm_num) ?_⟩
   · rcases hz with rfl | ((((rfl | hz) | ⟨r, hr, rfl⟩) | ⟨⟨j, k⟩, rfl⟩) | ⟨⟨j, k⟩, rfl⟩)
@@ -99,7 +99,7 @@ theorem PairHeightOneSpectrumRangeLaData.OriginValueCondition.cardLePow (hG : Va
     · exact hH.up (nonnegativeLeMax f j k) (by omega)
     · show ν.size (t.hPartEqSmall f j k) ≤ _
       rw [ht.hSmallIdentity]
-      exact hH.up ((sizeMaxBound _ _).trans (hH.add_memInProof (hH.up (finsuppSingle_53 f) (by omega)) (nonnegativeLeMax f j k)))
+      exact hH.up ((sizeMaxBound _ _).trans (hH.add_le_iterate_succ (hH.up (finsuppSingle_53 f) (by omega)) (nonnegativeLeMax f j k)))
         (by omega)
   · rcases f with p | f
     · show ν.size t.base.hSizeLeN ≤ _

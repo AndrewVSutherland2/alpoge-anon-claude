@@ -108,7 +108,7 @@ private lemma chartInProof_4 {G : MvPolynomial (Fin 3) L} (X : Fin 3 → K) (k j
 theorem mulMemAdjoin_4 (δ : ℕ) (G : MvPolynomial (Fin 3) L)
     (X : Fin 3 → K) (hG : G.IsHomogeneous δ) (hmonImpl : G.coeff (Finsupp.single 2 δ) = 1) (hX : aeval X G = 0)
     (h0 : X 0 ≠ 0) (h1 : X 1 = 1) (h2 : X 2 ≠ 0) (f : ℕ → K) (hf : LinearIndependent L f)
-    (rEqZero : ∀ j, f j ∈ Algebra.adjoin L (Set.range fun i => X i * (X 0)⁻¹))
+    (argumentInProof_438 : ∀ j, f j ∈ Algebra.adjoin L (Set.range fun i => X i * (X 0)⁻¹))
     (hf2 : ∀ j, f j ∈ Algebra.adjoin L (Set.range fun i => X i * (X 2)⁻¹)) :
     ∃ c ≠ 0, ∀ i, c * X i ∈ Algebra.adjoin L (Set.range fun i => X i * (X 0)⁻¹) ∧
       c * X i ∈ Algebra.adjoin L (Set.range fun i => X i * (X 2)⁻¹) := by
@@ -137,7 +137,7 @@ theorem mulMemAdjoin_4 (δ : ℕ) (G : MvPolynomial (Fin 3) L)
     (fun i => by fin_cases i <;> simp) hp0
   have := chartInProof_4 (L := L) X 2 0 h2 (by decide) (by decide) (by decide) (hs 2) ![Polynomial.X, 0, 1]
     (fun i => by fin_cases i <;> simp) hp2
-  let subfieldInProof_4 : (ℕ →₀ L) →ₗ[L] chartImpl (L := L) X 0 := Finsupp.linearCombination L fun j => ⟨f j, rEqZero j⟩
+  let subfieldInProof_4 : (ℕ →₀ L) →ₗ[L] chartImpl (L := L) X 0 := Finsupp.linearCombination L fun j => ⟨f j, argumentInProof_438 j⟩
   let NumberFieldLamCondition : (ℕ →₀ L) →ₗ[L] chartImpl (L := L) X 2 := Finsupp.linearCombination L fun j => ⟨f j, hf2 j⟩
   let Λ := LinearMap.prod ((Ideal.Quotient.mkₐ L (Ideal.span {matrixIdentity_3 (L := L) X 0 1})).toLinearMap ∘ₗ subfieldInProof_4)
     ((Ideal.Quotient.mkₐ L (Ideal.span {matrixIdentity_3 (L := L) X 2 1})).toLinearMap ∘ₗ NumberFieldLamCondition)
@@ -149,7 +149,7 @@ theorem mulMemAdjoin_4 (δ : ℕ) (G : MvPolynomial (Fin 3) L)
   obtain ⟨a, ha, ha0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hkerImpl
   have hc0 : ((subfieldInProof_4 a : chartImpl (L := L) X 0) : K) = Finsupp.linearCombination L f a := by
     have := Finsupp.apply_linearCombination L (chartImpl (L := L) X 0).val.toLinearMap
-      (fun j => (⟨f j, rEqZero j⟩ : chartImpl (L := L) X 0)) a
+      (fun j => (⟨f j, argumentInProof_438 j⟩ : chartImpl (L := L) X 0)) a
     exact this
   have hc2Impl : ((NumberFieldLamCondition a : chartImpl (L := L) X 2) : K) = Finsupp.linearCombination L f a := by
     have := Finsupp.apply_linearCombination L (chartImpl (L := L) X 2).val.toLinearMap

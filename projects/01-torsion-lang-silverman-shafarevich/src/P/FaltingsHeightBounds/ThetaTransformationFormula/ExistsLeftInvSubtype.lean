@@ -40,10 +40,10 @@ theorem existsLeftInvSubtype : IsIntegralIsUnitCondition := by
   intro R K _ _ _ r hr hni hu
   apply hni
   obtain ⟨b, hb⟩ := hu.exists_left_inv
-  have hValueEqZero_18 : (b : K) * r⁻¹ = 1 := congrArg Subtype.val hb
+  have argumentInProof_421 : (b : K) * r⁻¹ = 1 := congrArg Subtype.val hb
   have hbrImpl : (b : K) = r := by
     calc (b : K) = (b : K) * r⁻¹ * r := by rw [mul_assoc, inv_mul_cancel₀ hr, mul_one]
-      _ = r := by rw [hValueEqZero_18, one_mul]
+      _ = r := by rw [argumentInProof_421, one_mul]
   have hmem := b.2
   rw [hbrImpl] at hmem
   exact isIntegralInProof_97 hr hmem

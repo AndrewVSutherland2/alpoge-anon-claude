@@ -18,7 +18,7 @@ variable {g r M : ℕ} {B : SubmoduleFinAttributeCandData g} {𝔲 : OptimalSubv
 theorem submoduleSubmoduleIff_4 (a : SubmoduleFrameSubalgebraEmbGraphData) (subIsSymm : ∀ S ∈ 𝔲, S.IsSymm) {x z : B.P r} (h : x ∈ B.X r) :
     z ∈ submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲, ⊥) x ↔ z.1 ∈ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) x.1 ∧ z.2 = x.2 := and_congr_right fun w => by
   obtain ⟨S, -, e⟩ := (OptimalSubvarieties.C.submoduleSubmoduleEqSubmodule a.l subIsSymm h.1).le w
-  have e3Impl : OptimalSubvarieties.rankLeMinpoly z.1 = OptimalSubvarieties.rankLeMinpoly x.1 := by rw [e]; ext i j; simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.distBound_6]
+  have e3Impl : OptimalSubvarieties.rankLeMinpoly z.1 = OptimalSubvarieties.rankLeMinpoly x.1 := by rw [e]; ext i j; simp [OptimalSubvarieties.rankLeMinpoly, OptimalSubvarieties.lowerRightBlock]
   refine ⟨fun u => funext fun i => ?_, fun e => ?_⟩
   · exact (inrIdentity_3 i).symm.trans ((congrFun (sub_eq_zero.1 (xEqZero_3.le u.2)) _).trans (inrIdentity_3 i))
   · rw [show B.filterInProof_4 z = B.filterInProof_4 x from congrArg₂ (AdelicGaloisAction.degreeOfEqMinpoly B.e) (congrArg B.π e3Impl) e]; exact ⟨filterMembership h, by simp⟩
@@ -32,7 +32,7 @@ theorem onePosModel (a : SubmoduleFrameSubalgebraEmbGraphData) : ModelSubmoduleS
       ⟨δ, d, (congrArg Prod.snd e).trans (congrArg (arithmeticAction δ) ((submoduleSubmoduleIff_4 a D.symm u).1 t).2)⟩)⟩⟩⟩
 
 theorem algebraMapIdentity_4 {A ι : Type} {X W : Set A} {K : Subfield ℂ} (a : SubmoduleFrameSubalgebraEmbGraphData) (D : OptimalSubvarieties.distLeAdd g r M 𝔲) (t : A → Pt (g + r)) {ψ : A → ι → ℂ}
-    (ht : ∀ p ∈ X, t p ∈ OptimalSubvarieties.detEqUniv g r ∧ ψ p ≠ 0) (st : ∀ p ∈ W, ∀ T ∈ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) (t p), ∃ q ∈ W, t q = T ∧ ψ q = ψ p)
+    (ht : ∀ p ∈ X, t p ∈ OptimalSubvarieties.upperLeftSiegelDomain g r ∧ ψ p ≠ 0) (st : ∀ p ∈ W, ∀ T ∈ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) (t p), ∃ q ∈ W, t q = T ∧ ψ q = ψ p)
     (c : ClosedImpl X (mvPolynomialIsHomogeneous_3 (fun p => evalEqSuccAbove (co M (t p)) (ψ p)) K) W) :
     ClosedImpl X (mvPolynomialIsHomogeneous_3 (fun p => evalEqSuccAbove (D.θ (t p)) (ψ p)) K) W := by
   classical
@@ -77,7 +77,7 @@ theorem natDegreeNeEval (x : LieCanonicalHeightsAddBoundGraphData) {D : Dt} {κ 
   exact ⟨G, g1, fun y u => ⟨_, inv_ne_zero (pow_ne_zero (k * 1) (((mvPolynomialInProof_2.ackBound x.lv x.cone x.existsIdealSpan D).2 _ le_rfl).valueNeZero_11 ⟨_, inv_mem d⟩
     (mvPolynomialInProof_2.arithmeticActionMembership x.lv d u))), funext fun j => by rw [← g2 j _ (mvPolynomialInProof_2.arithmeticActionMembership x.lv d u), AutomorphicForms.idealInProof, mvPolynomialInProof_2.arithmeticActionIdentity_2]; exact div_eq_inv_mul _ _⟩⟩
 theorem mono (a : SubmoduleFrameSubalgebraEmbGraphData) {𝒯} (b : OptimalSubvarieties.OffMonoBaseVarTData g r M 𝒯) (D : OptimalSubvarieties.distLeAdd g r M 𝔲) {γ : SiegelModularVarieties.submoduleAddSubmonoid (g + r)} (h : OptimalSubvarieties.baseVarInProof γ) :
-    ∃ (c : Fin D.n → ℂ) (ι : Fin D.n → Fin D.n), ∀ T ∈ OptimalSubvarieties.detEqUniv g r, IdealIndRenameBindData (D.θ T) fun i => c i * D.θ (SiegelModularVarieties.arithmeticActionImpl γ.1 T) (ι i) := by
+    ∃ (c : Fin D.n → ℂ) (ι : Fin D.n → Fin D.n), ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, IdealIndRenameBindData (D.θ T) fun i => c i * D.θ (SiegelModularVarieties.arithmeticActionImpl γ.1 T) (ι i) := by
   obtain ⟨N, hN⟩ := OptimalSubvarieties.C.degreeEqN D
   obtain ⟨e, e0, m⟩ := b.mono
   obtain ⟨π, ζ, h1, h2, h3⟩ := m γ h

@@ -66,13 +66,13 @@ private lemma resultantIffRoots_2 [IsAlgClosed Ω] {f h : Polynomial Ω} {n : �
     (hfnImpl : f.coeff n ≠ 0) (hh : h.natDegree ≤ n) :
     resultant f h n n = 0 ↔ ∃ t ∈ f.roots, h.eval t = 0 := by
   have hdegImpl : f.natDegree = n := natDegree_eq_of_le_of_coeff_ne_zero hf hfnImpl
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hfnImpl
   have hres := resultant_eq_prod_eval f h n hh (IsAlgClosed.splits f)
   rw [hdegImpl] at hres
   rw [hres, mul_eq_zero, Multiset.prod_eq_zero_iff, Multiset.mem_map]
-  simp [leadingCoeff_ne_zero.mpr rEqZero]
+  simp [leadingCoeff_ne_zero.mpr argumentInProof_438]
 
 private lemma algebraMapIdentity_387 {W : Submodule k (Fin g → k)} {v : Fin g → k} {y : Fin g → Ω}
     (hy : y ∈ submoduleInProof_222 Ω (W ⊔ Submodule.span k {v})) :
@@ -121,7 +121,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_25 : CharZeroIsAlgClosedCondition_70 
   obtain ⟨hf1, hf2⟩ := mvPolynomialIdentity_669 (hH i₁) y (fun i => algebraMap k Ω (v i))
   set f : Polynomial Ω := MvPolynomial.aeval (fun i => C (y i) + C (algebraMap k Ω (v i)) * X) (H i₁) with hfdefImpl
   have hfnImpl : f.coeff n ≠ 0 := by rw [hf2]; exact hv'
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro h
     rw [h, coeff_zero] at hfnImpl
     exact hfnImpl rfl
@@ -206,7 +206,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_25 : CharZeroIsAlgClosedCondition_70 
     unfold mvPolynomialInProof_263
     rw [key _ (hG κ)]
     refine ⟨-s, ?_, ?_⟩
-    · rw [mem_roots rEqZero, IsRoot.def, hfdefImpl, mvPolynomialIdentity_194, hz]
+    · rw [mem_roots argumentInProof_438, IsRoot.def, hfdefImpl, mvPolynomialIdentity_194, hz]
       exact hwz i₁
     · rw [hz, hRoots_3]
       simp [hwz]

@@ -13,16 +13,16 @@ open RadialMetricAction IsCompleteCAT0
 section Cone
 variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {n n' m m' u x y : X}
 
-theorem matrixIdentity_304 (h : n ⊞₂ n' = 0) (hu : IdealIndRenameBindData n n' u) (hx : IdealIndRenameBindData n n' x) (θ : ℝ≥0) :
+theorem matrixIdentity_304 (h : n ⊞₂ n' = 0) (hu : ConePairingsCancelAt n n' u) (hx : ConePairingsCancelAt n n' x) (θ : ℝ≥0) :
     conePairing (u ⊞₂ θ • n') x = conePairing u x - θ * conePairing n x := by
   have e : conePairing x n + conePairing x n' = 0 := hx
-  rw [matrixIdentity, IdealIndRenameBindData.matrixBound (valueEqZero_12 ((boxMidIdentityEq n' n).trans h) θ) (hu.symm.stepCondition θ) (hx.symm.stepCondition θ),
+  rw [matrixIdentity, ConePairingsCancelAt.matrixBound (valueEqZero_12 ((boxMidIdentityEq n' n).trans h) θ) (hu.symm.stepCondition θ) (hx.symm.stepCondition θ),
     matrixIdentity_2, matrixIdentity u, matrixIdentity n, eq_neg_of_add_eq_zero_right e]
   ring
 
-theorem elimHxEq (h : n ⊞₂ n' = 0) (h' : m ⊞₂ m' = 0) (hx : IdealIndRenameBindData n n' x) (hy : IdealIndRenameBindData n n' y) (hx' : IdealIndRenameBindData m m' x)
-    (hy' : IdealIndRenameBindData m m' y) (hn : IdealIndRenameBindData m m' n) : (x ⊞₂ y) ⊞₂ (n ⊞₂ m) = (x ⊞₂ n) ⊞₂ (y ⊞₂ m) := by
-  rw [← IdealIndRenameBindData.elimInProof h' (hx'.box h' hy') hn, ← IdealIndRenameBindData.elimInProof h' (hx'.box h' hn) hy', boxMidIdentityEq x y, IdealIndRenameBindData.elimInProof h hy hx,
+theorem elimHxEq (h : n ⊞₂ n' = 0) (h' : m ⊞₂ m' = 0) (hx : ConePairingsCancelAt n n' x) (hy : ConePairingsCancelAt n n' y) (hx' : ConePairingsCancelAt m m' x)
+    (hy' : ConePairingsCancelAt m m' y) (hn : ConePairingsCancelAt m m' n) : (x ⊞₂ y) ⊞₂ (n ⊞₂ m) = (x ⊞₂ n) ⊞₂ (y ⊞₂ m) := by
+  rw [← ConePairingsCancelAt.elimInProof h' (hx'.box h' hy') hn, ← ConePairingsCancelAt.elimInProof h' (hx'.box h' hn) hy', boxMidIdentityEq x y, ConePairingsCancelAt.elimInProof h hy hx,
     boxMidIdentityEq y]
 end Cone
 
@@ -43,12 +43,12 @@ variable {K : Type} [Field K] {W : GaussianGeometry K}
 theorem leTopMatrixCondition (I : Finset MixedAlphabetIndex) : RenamingDisjointCondition I (negCoordinateFiltration W I) := moveIdentity_4 (PartitionPath.submoduleCondition_2 le_top)
 theorem matrixCondition_11 (I : Finset MixedAlphabetIndex) : IsPolarToInvariants (negCoordinateFiltration W I) := matrixCondition_6 ⟨I, PartitionPath.submoduleCondition_2 le_top⟩
 theorem oneSmulEq_3 {g : mixedRenamingGroup} (hg : Renaming g.1 I) : g • negCoordinateFiltration W I = negCoordinateFiltration W I :=
-  (FamElimInrDepNilData.subIdentityBackEq (B := ⟨g, I⟩) (B' := FamElimInrDepNilData.cardLeMul I) hg.valuationBoundIdentity.2).trans (one_smul _ _)
+  (RenamedBlock.subIdentityBackEq (B := ⟨g, I⟩) (B' := RenamedBlock.ofFinset I) hg.valuationBoundIdentity.2).trans (one_smul _ _)
 
 variable [W.IsDense] {u x : W.M.F}
 
-theorem topInProof_9 (h : RenamingDisjointCondition I x) : IdealIndRenameBindData (entropyFiltration W (submoduleSize I)) (negCoordinateFiltration W I) x := (submoduleSize_3 I).iffStepAddComm.1 h.comapBound
-theorem submoduleSize_18 (h : RenamingDisjointCondition J x) (hd : Disjoint I J) : IdealIndRenameBindData (entropyFiltration W (submoduleSize I)) (negCoordinateFiltration W I) x :=
+theorem topInProof_9 (h : RenamingDisjointCondition I x) : ConePairingsCancelAt (entropyFiltration W (submoduleSize I)) (negCoordinateFiltration W I) x := (submoduleSize_3 I).iffStepAddComm.1 h.comapBound
+theorem submoduleSize_18 (h : RenamingDisjointCondition J x) (hd : Disjoint I J) : ConePairingsCancelAt (entropyFiltration W (submoduleSize I)) (negCoordinateFiltration W I) x :=
   (submoduleSize_3 I).iffStepAddComm.1 fun t => submoduleSize_5 (h.existsMvPolynomialAeval hd t)
 
 private theorem matrixBound_273 (hd : Disjoint I J) (hu : RenamingDisjointCondition I u) (hx : IsFixedByStabilizer (submoduleSize (I ∪ J)) x) (θ : ℝ≥0) :

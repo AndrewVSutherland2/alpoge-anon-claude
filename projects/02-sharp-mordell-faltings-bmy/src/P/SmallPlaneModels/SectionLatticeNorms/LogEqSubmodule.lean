@@ -12,7 +12,7 @@ open Arithmetic.V.EffectiveForm
 
 namespace Arithmetic.CurveReduction
 
-theorem logEqSubmodule_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b d n N : ℕ} {F K : Type} [Field F]
+theorem logEqSubmodule_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b d n N : ℕ} {F K : Type} [Field F]
     [NumberField F] [Field K] [Algebra F K] (hd : finrank ℚ F = d) (hdb : d ≤ G^[i] b) {f : Fin n → K}
     {Λ : Submodule (𝓞 F) K} (hMem_57 : ∀ a, f a ∈ Λ) (hN : 0 < N)
     (hΛ : ∀ s ∈ Λ, ∃ c : Fin n → 𝓞 F, (N : F) • s = ∑ a, (c a : F) • f a) :

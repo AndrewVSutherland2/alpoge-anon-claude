@@ -90,7 +90,7 @@ theorem mvPolynomialNonneg_2 (hH : NeZeroMeasurableConditionCondition) : ∃ nat
     {P : σ → MatrixInProof} {m : ℕ} {q : σ → ℕ} [∀ α, NeZero (q α)] {D R o ε : ℝ},
     1 ≤ x → MetricSpaceCountablePolynomialDep ce c C₀ B x carrierInProof_13 Θ sc h η (Fintype.card σ) → m ≤ sc.n → (∀ α, (P α).SubringLamCondition m 0 (FilterExpCondition.logInProof_3 η)) →
     (∀ α, Real.log (q α) ≤ Θ) → 0 ≤ o → o ≤ sc.T ^ (-(1 / 2 : ℝ)) → 0 ≤ ε →
-    ∀ s : mvPolynomialInProof_2 w sc h η P q D R o ε, submoduleInProof_46 s.y ≤ (Real.sqrt sc.n + ε + 1) * Real.sqrt (Fintype.card σ) := by
+    ∀ s : mvPolynomialInProof_2 w sc h η P q D R o ε, uniformRadius s.y ≤ (Real.sqrt sc.n + ε + 1) * Real.sqrt (Fintype.card σ) := by
   refine ⟨0, 0, 1, le_rfl, fun ce _ => ⟨0, ?_⟩⟩
   intro B x carrierInProof_13 Θ w sc h η σ _ _ _ P m q _ D R o ε hx s hm hP hq ho hOLePow hε st
   have hT : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
@@ -138,7 +138,7 @@ theorem mvPolynomialNonneg_2 (hH : NeZeroMeasurableConditionCondition) : ∃ nat
         radius ((FamImpl.pi fun α => (st.ζ α).toFamImpl).Y X) := dist_triangle _ _ _
     have hs0 := Real.sqrt_nonneg (Fintype.card σ : ℝ)
     nlinarith [mul_le_mul_of_nonneg_right hm1 hs0]
-  · unfold submoduleInProof_46
+  · unfold uniformRadius
     rw [dif_neg hU]
     exact hR
 

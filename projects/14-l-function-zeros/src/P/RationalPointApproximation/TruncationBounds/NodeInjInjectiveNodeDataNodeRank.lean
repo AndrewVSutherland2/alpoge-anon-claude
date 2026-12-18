@@ -133,7 +133,7 @@ private theorem nodeNeZero_6 (v : Fin k) : ((F.node v : ℚ), (1 : ℚ)) ≠ 0 :
 
 theorem valueNonneg_23 (v : Fin k) (n : ℕ) : 0 ≤ F.nodeRank v n := by
   have h := FiniteMassSubmoduleSystem.valueNonneg_5 (M := A.M)
-    ((F.E.saturatedHull ((k * (2 * F.intermediateFieldFrame)) - n)).supportMemIdeal (F.E.g v) (2 * F.intermediateFieldFrame) ⊓ mulEqPrime (F.E.z v) F.intermediateFieldFrame)
+    ((F.E.saturatedHull ((k * (2 * F.intermediateFieldFrame)) - n)).truncComap (F.E.g v) (2 * F.intermediateFieldFrame) ⊓ mulEqPrime (F.E.z v) F.intermediateFieldFrame)
   simp only [nodeRank, SaturatedFamily.matrixLimUnder]
   linarith
 
@@ -182,7 +182,7 @@ theorem matrixLeNatAbs (v : Fin k) {p : ℚ × ℚ} (hp : p ≠ 0) :
       subEqOne_3]
     ring
   have hSqrtEqBy_2 : ∀ x b : ℝ, 0 ≤ x → 0 ≤ b → x ^ 2 ≤ b ^ 2 → x ≤ b := fun x b hx hb h => by nlinarith
-  set pairIdentity := F.E.saturatedFiltration.fiber ((F.node v : ℚ), 1) with rEqZero
+  set pairIdentity := F.E.saturatedFiltration.fiber ((F.node v : ℚ), 1) with argumentInProof_438
   have hn0Impl : radius pairIdentity ^ 2 = radius (F.E.saturatedFiltration.fiber p) ^ 2 := by
     rw [← F.E.saturatedFiltration.powIdentity_8 hp0, ← F.E.saturatedFiltration.powIdentity_8 hp]
   have hm0 : pairIdentity.firstMoment = (F.E.saturatedFiltration.fiber p).firstMoment := by
@@ -198,7 +198,7 @@ theorem matrixLeNatAbs (v : Fin k) {p : ℚ × ℚ} (hp : p ≠ 0) :
   have hz1Impl := FromColsSubTheory.filterLeB hz
   have hz2 := abs_le.1 (FromColsSubTheory.rBound_5 hz)
   have hf := BinaryForms.Data.onePointInfty F.E.toData hp0
-  rw [← rEqZero] at hf
+  rw [← argumentInProof_438] at hf
   have hf1 := FromColsSubTheory.filterLeB hf
   have hf2 := abs_le.1 (FromColsSubTheory.rBound_5 hf)
   have hzs : radius (F.logDetEqMax v) ≤ 2 * F.intermediateFieldFrame := by

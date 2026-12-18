@@ -22,7 +22,7 @@ def elimZMod_2 (y : M.F) (i : OnePoint (ZMod p)) (t : OnePoint (ZMod p)) : M.F :
 def elimOnePoint_2 (r r' : ZMod p) (t : OnePoint (ZMod p)) : M.F :=
   t.elim (zModOnePoint_6 X OnePoint.infty r') fun s => zModOnePoint_6 X s (r + s * r')
 
-section OnePointZModCondition
+section SampleClassTuple
 omit [Infinite K] [CharP K p] [PerfectRing K p] [Algebra (ZMod p) K]
 theorem powIdentityInftyEq (i r) : radius (zModOnePoint_6 X i r) = radius (X.f 0) := by
   refine X.powIdentity_12 fun h => ?_
@@ -56,7 +56,7 @@ theorem distIdentity_147 (y y' : M.F) (i) : ∑ t, dist (elimZMod_2 X y i t) (el
     cases t with
     | infty => exact absurd rfl ht
     | coe t => exact dist_self _
-end OnePointZModCondition
+end SampleClassTuple
 
 theorem matrixIdentity_692 (g : eventuallyFixingGL p) : matrixInProof_54 (fun s => X.F (adjoinIdentity (g.1 (e p 0)) (g.1 (e p 1)) s)) = radius X.onePointInfty_3 := by
   rw [matrixIdentity_427, ← appMatrix (fun s => X.F (pointVector s)) (a.hom g) (a.rank_hom_app g Unit)]
@@ -96,7 +96,7 @@ theorem logHeightLeBound : radius (frobeniusLimitFp (fun i => (univInvFun_2 (eli
   have ht' : ((p : ℝ) + 1) * t = p := by exact_mod_cast ht
   have topInProof : L2Filtration.IsOpposite (δ • c.z') (δ • c.z) := valueEqZero_12 ((boxMidIdentityEq _ _).trans c.topInProof) δ
   have comapBound (i) : L2Filtration.PairingsCancelOnSteps (δ • c.z') (δ • c.z) (H i) :=
-    (topInProof.sEqStep _).2 (IdealIndRenameBindData.stepCondition (IdealIndRenameBindData.symm ((c.topInProof.sEqStep _).1 (submonoidEnd.submonoidEndComapBound _ _ _ _))) δ)
+    (topInProof.sEqStep _).2 (ConePairingsCancelAt.stepCondition (ConePairingsCancelAt.symm ((c.topInProof.sEqStep _).1 (submonoidEnd.submonoidEndComapBound _ _ _ _))) δ)
   have isOpenMemTarget (i) : dist (H i ⊞₂ t • δ • c.z') (arithmeticAllDegreesForm_2 X j c (pointVector i) ⊞₂ t • X.h 0) ≤ η + t * η := by
     refine (distBound ..).trans (add_le_add (h.distBound_229 i) ?_)
     rw [RadialMetricAction.distIdentity]

@@ -133,7 +133,7 @@ private theorem eqSubOfAddEq (𝔟 limInProof_3 : SaturatedFamily M) (e : ℕ) :
   change _ = _ - FiniteMassSubmoduleSystem.rank (𝔟.b e ⊓ limInProof_3.b e)
   linarith
 
-private theorem addSubCancelRightSubmoduleSystem (𝔟 limInProof_3 : SaturatedFamily M) {p : K × K} (hp : p ≠ 0) (e : ℕ) :
+private theorem rank_map_sup_le_add_sub_rank_inf_fiber (𝔟 limInProof_3 : SaturatedFamily M) {p : K × K} (hp : p ≠ 0) (e : ℕ) :
     FiniteMassSubmoduleSystem.rank (M := M) ((𝔟.b e ⊔ limInProof_3.b e).map (monomialRow p e)) ≤ 𝔟.rank + limInProof_3.rank - FiniteMassSubmoduleSystem.rank (M := M) (𝔟.fiber p ⊓ limInProof_3.fiber p) := by
   have := FiniteMassSubmoduleSystem.rank_sup_add_rank_inf (𝔟.fiber p) (limInProof_3.fiber p)
   have := matrixMemAdjoin (M := M) (sup_le_sup (𝔟.leISupSubLe p e) (limInProof_3.leISupSubLe p e))
@@ -142,7 +142,7 @@ private theorem addSubCancelRightSubmoduleSystem (𝔟 limInProof_3 : SaturatedF
   linarith
 private theorem subLeSubLeft (𝔟 limInProof_3 : SaturatedFamily M) (s : OnePoint K) (e : ℕ) :
     FiniteMassSubmoduleSystem.rank (M := M) ((𝔟.b e ⊔ limInProof_3.b e).map (monomialRow (homogeneousCoords s) e)) ≤ 𝔟.rank + limInProof_3.rank - (𝔟.degreeOfLeN limInProof_3).rank :=
-  (addSubCancelRightSubmoduleSystem 𝔟 limInProof_3 (valueNeZero_4 s) e).trans (by linarith [leInfInfLeLeftLe_2 𝔟 limInProof_3 (valueNeZero_4 s)])
+  (rank_map_sup_le_add_sub_rank_inf_fiber 𝔟 limInProof_3 (valueNeZero_4 s) e).trans (by linarith [leInfInfLeLeftLe_2 𝔟 limInProof_3 (valueNeZero_4 s)])
 theorem HasFiniteDegree.degreeOfLeN (h : 𝔟.HasFiniteDegree) (h' : limInProof_3.HasFiniteDegree) : (𝔟.degreeOfLeN limInProof_3).HasFiniteDegree := by
   refine ⟨𝔟.degree + limInProof_3.degree, ?_⟩
   rintro _ ⟨e, rfl⟩
@@ -195,7 +195,7 @@ theorem drop (h : 𝔟.HasFiniteDegree) (h' : limInProof_3.HasFiniteDegree) (T :
       FiniteMassSubmoduleSystem.rank ((𝔟.algebraicIndependentAlgebraic limInProof_3).b e) :=
     matrixMemAdjoin (ValCastSuccValSuccTheory.comapBound_2 (a := fun e => 𝔟.b e ⊔ limInProof_3.b e) (e := e)
             (e' := e + T.card) hq rfl)
-  have h3 := Finset.sum_le_sum fun s (_ : s ∈ T) => addSubCancelRightSubmoduleSystem 𝔟 limInProof_3 (valueNeZero_4 s) (e + T.card)
+  have h3 := Finset.sum_le_sum fun s (_ : s ∈ T) => rank_map_sup_le_add_sub_rank_inf_fiber 𝔟 limInProof_3 (valueNeZero_4 s) (e + T.card)
   have := eqSubOfAddEq 𝔟 limInProof_3 (e + T.card)
   have := h.adjoinBound (e + T.card)
   have := h'.adjoinBound (e + T.card)

@@ -101,7 +101,7 @@ theorem totalDegreeEqAeval_8 (h : MvPolynomial (Fin 2) K) {δ : ℕ} (h0 : h ≠
 
 end copy
 
-theorem infinitePlaceBound_8 (d infinitePlaceInProof : ℕ) (G : ℕ → ℕ) (n : ℕ) :
+theorem add_sum_le_stepDegreeBound (d infinitePlaceInProof : ℕ) (G : ℕ → ℕ) (n : ℕ) :
     d * infinitePlaceInProof + ∑ i ∈ Finset.range n, (d - 1) * G (i + 2) ≤ stepDegreeBound d infinitePlaceInProof G (n + 1) := by
   induction n with
   | zero => simp [stepDegreeBound]
@@ -110,7 +110,7 @@ theorem infinitePlaceBound_8 (d infinitePlaceInProof : ℕ) (G : ℕ → ℕ) (n
     show _ ≤ stepDegreeBound d infinitePlaceInProof G (n + 1) + infinitePlaceInProof + (d - 1) * G (n + 2)
     omega
 
-theorem infinitePlaceBound_6 (d infinitePlaceInProof : ℕ) (G : ℕ → ℕ) {a b : ℕ} (h : a ≤ b) :
+theorem stepDegreeBound_succ_mono (d infinitePlaceInProof : ℕ) (G : ℕ → ℕ) {a b : ℕ} (h : a ≤ b) :
     stepDegreeBound d infinitePlaceInProof G (a + 1) ≤ stepDegreeBound d infinitePlaceInProof G (b + 1) := by
   induction b, h using Nat.le_induction with
   | base => exact le_rfl
@@ -119,7 +119,7 @@ theorem infinitePlaceBound_6 (d infinitePlaceInProof : ℕ) (G : ℕ → ℕ) {a
     show _ ≤ stepDegreeBound d infinitePlaceInProof G (b + 1) + infinitePlaceInProof + (d - 1) * G (b + 2)
     omega
 
-theorem infinitePlaceBound_4 (d infinitePlaceInProof : ℕ) (G : ℕ → ℕ) {n : ℕ} (hn : n ≤ d) :
+theorem sum_ite_le_stepDegreeBound (d infinitePlaceInProof : ℕ) (G : ℕ → ℕ) {n : ℕ} (hn : n ≤ d) :
     ∑ i : Fin d, (infinitePlaceInProof + if (i : ℕ) < n then (d - 1) * G ((i : ℕ) + 2) else 0) ≤ stepDegreeBound d infinitePlaceInProof G (n +
         1) := by
   rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
@@ -133,7 +133,7 @@ theorem infinitePlaceBound_4 (d infinitePlaceInProof : ℕ) (G : ℕ → ℕ) {n
     simp only [Finset.mem_filter, Finset.mem_range]
     omega
   rw [hs]
-  exact infinitePlaceBound_8 d infinitePlaceInProof G n
+  exact add_sum_le_stepDegreeBound d infinitePlaceInProof G n
 
 section forms
 variable {K : Type} [Field K] {d : ℕ}
@@ -184,7 +184,7 @@ theorem mvPolynomialInProof_651 (δ : Fin d → ℕ) (G : ℕ → ℕ) (i : Fin 
     rw [Nat.mul_comm (d - 1)]
     exact Nat.mul_le_mul_left _ h1
 
-theorem mvPolynomialLeInfinitePlace {h : Fin d → MvPolynomial (Fin 2) K} {δ : Fin d → ℕ} (G : ℕ →
+theorem totalDegree_factor_le {h : Fin d → MvPolynomial (Fin 2) K} {δ : Fin d → ℕ} (G : ℕ →
     ℕ) {infinitePlaceInProof : ℕ}
     (hh : ∀ i, (h i).IsHomogeneous (δ i)) (hδ : ∀ i, δ i ≤ infinitePlaceInProof) (n : ℕ) (i : Fin d) :
     (mvPolynomialInProof_418 h δ G n i).totalDegree ≤ infinitePlaceInProof + if (i : ℕ) < n then (d - 1) * G ((i : ℕ) +
@@ -196,13 +196,13 @@ theorem mvPolynomialLeInfinitePlace {h : Fin d → MvPolynomial (Fin 2) K} {δ :
   · rw [if_neg hni, if_pos (by omega)]
     exact (mvPolynomialInProof_651 δ G i).trans (by have := hδ i; omega)
 
-theorem mvPolynomialLeInfinitePlace_2 {h : Fin d → MvPolynomial (Fin 2) K} {δ : Fin d → ℕ} (G : ℕ → ℕ) {infinitePlaceInProof
+theorem totalDegree_prod_le_stepDegreeBound {h : Fin d → MvPolynomial (Fin 2) K} {δ : Fin d → ℕ} (G : ℕ → ℕ) {infinitePlaceInProof
     : ℕ}
     (hh : ∀ i, (h i).IsHomogeneous (δ i)) (hδ : ∀ i, δ i ≤ infinitePlaceInProof) {n : ℕ} (hn : n ≤ d) :
     (mvPolynomialInProof_43 h δ G n).totalDegree ≤ stepDegreeBound d infinitePlaceInProof G (n + 1) := by
   unfold mvPolynomialInProof_43
   exact ((totalDegree_finsetProd _ _).trans
-    (Finset.sum_le_sum fun i _ => mvPolynomialLeInfinitePlace G hh hδ n i)).trans (infinitePlaceBound_4
+    (Finset.sum_le_sum fun i _ => totalDegree_factor_le G hh hδ n i)).trans (sum_ite_le_stepDegreeBound
         d infinitePlaceInProof G hn)
 
 theorem mvPolynomialEqUniv_2 (h : Fin d → MvPolynomial (Fin 2) K) (δ : Fin d → ℕ) (G : ℕ → ℕ) {j :
@@ -315,8 +315,8 @@ theorem totalDegreeEqMvPolynomial_2 (a cc s₀ t₀ : ι) {h : Fin d → MvPolyn
         Q₂) * rangeConst
   have hInsertNotMem : R.totalDegree ≤ stepDegreeBound d infinitePlaceInProof G (j + 1) :=
     ((totalDegree_finsetProd _ _).trans ((Finset.sum_le_sum fun i _ =>
-      mvPolynomialLeInfinitePlace G (fun i => (hh i).2.1) (fun i => (hh i).2.2) j i).trans
-      (Finset.sum_le_sum_of_subset (Finset.erase_subset _ _)))).trans (infinitePlaceBound_4 d infinitePlaceInProof G
+      totalDegree_factor_le G (fun i => (hh i).2.1) (fun i => (hh i).2.2) j i).trans
+      (Finset.sum_le_sum_of_subset (Finset.erase_subset _ _)))).trans (sum_ite_le_stepDegreeBound d infinitePlaceInProof G
           hj.le)
   have hTotalDegreeRenameLeIdentity := (totalDegree_rename_le (binaryVarsToBlocks a cc) R).trans hInsertNotMem
   have hTotalDegreeEqBy_10 : C'.totalDegree ≤ (d - 1) * G (j + 2) := by
@@ -372,8 +372,8 @@ theorem grpOverMemAdd {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {ι κ : Typ
       Y * grpOver p _ K (mvPolynomialInProof_681 a cc h δ G n) ∈ submoduleDep p (fun _ : ι × Fin d => m + 1) K (fun x => τ
           x.1) (γ n) := by
     intro n h1 hn
-    have hdn := mvPolynomialLeInfinitePlace_2 G (fun i => (hh i).2.1) (fun i => (hh i).2.2) hn
-    have hmono := infinitePlaceBound_6 d infinitePlaceInProof G hn
+    have hdn := totalDegree_prod_le_stepDegreeBound G (fun i => (hh i).2.1) (fun i => (hh i).2.2) hn
+    have hmono := stepDegreeBound_succ_mono d infinitePlaceInProof G hn
     obtain ⟨-, -, hγ⟩ := hst n h1 hn
     constructor
     · have hb := totalDegreeMembership (p := p) (m := m) (mvPolynomialInProof_681 a cc h δ G n)
@@ -400,8 +400,8 @@ theorem grpOverMemAdd {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {ι κ : Typ
       show _ ≤ stepDegreeBound d infinitePlaceInProof G (j + 1) + infinitePlaceInProof + (d - 1) * G (j + 2)
       omega
     have hA : (d - 1) * G (j + 2) ≤ stepDegreeBound d infinitePlaceInProof G (d + 1) :=
-      hA1.trans (infinitePlaceBound_6 d infinitePlaceInProof G (show j + 1 ≤ d by omega))
-    have hDenEqOne : stepDegreeBound d infinitePlaceInProof G (j + 1) ≤ stepDegreeBound d infinitePlaceInProof G (d + 1) := infinitePlaceBound_6 d infinitePlaceInProof G hj.le
+      hA1.trans (stepDegreeBound_succ_mono d infinitePlaceInProof G (show j + 1 ≤ d by omega))
+    have hDenEqOne : stepDegreeBound d infinitePlaceInProof G (j + 1) ≤ stepDegreeBound d infinitePlaceInProof G (d + 1) := stepDegreeBound_succ_mono d infinitePlaceInProof G hj.le
     have hG : G (j + 2) ≤ stepDegreeBound d infinitePlaceInProof G (d + 1) + G (d + 1) := by
       by_cases h1 : d = 1
       · have : j + 2 = d + 1 := by omega
@@ -449,7 +449,7 @@ namespace ExplicitBounds.SubspaceTheorem
 open Arithmetic
 open ArithmeticProofFramework
 
-theorem infinitePlaceHaveI : PrimeInfinitePlaceCondition := by
+theorem binaryFormEliminationModPrime : BinaryFormEliminationModPrime := by
   intro p _ ι κ _ _ _ d m k kkImpl infinitePlaceInProof kY r mvPolynomialIffValuation τ γ g G a cc s₀ t₀ M₀ Y realInProof_134 h δ hd _ hM hτ hst hkkImpl hk
       hrel hh hHahnSeriesIdentity hYMemSubmoduleDep hF1Impl
   haveI : CharP (ResidueGeometry.PrimeFieldClosure p) p :=

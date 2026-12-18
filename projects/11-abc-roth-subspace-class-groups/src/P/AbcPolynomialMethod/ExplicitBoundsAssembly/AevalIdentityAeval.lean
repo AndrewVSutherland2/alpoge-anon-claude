@@ -36,7 +36,7 @@ private theorem mvPolynomialLePow_10 (r : ℕ) (v : Fin 3) (e : Fin r) (l : Fin 
       exact Finset.sum_le_sum_of_subset (Finset.erase_subset _ _)
     omega
 
-theorem aevalIdentityAeval_2 : PrimePlaceCarrierCondition := by
+theorem aevalIdentityAeval_2 : EncodingInclusionFactorization := by
   intro p _ K _ r m v e
   set U := aevalIdentity p (fun _ : EncodingVar r => m + 1) K
   set z : Pt p (Fin 3) (idealMvPowerSeries K fun _ : EncodingVar r => m + 1) := fun l => aeval U
@@ -76,7 +76,7 @@ theorem aevalIdentityAeval_2 : PrimePlaceCarrierCondition := by
           (Finset.mem_univ e)]
       congr 1
       ring
-    have hrel : WittVector.truncate (m + 1) (placeCarrier p K r m v) =
+    have hrel : WittVector.truncate (m + 1) (factorizationRelationPoint p K r m v) =
         WittVector.truncate (m + 1) (aeval U (abcForm r v)) -
           WittVector.truncate (m + 1) (z 1) ^ ((e : ℕ) + 1) * WittVector.truncate
               (m + 1) (z 2) := by

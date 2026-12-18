@@ -88,7 +88,7 @@ theorem valuationValuationLeOneIff_2 {u : S.G.Point S.E} (h : S.ArithmeticAction
   obtain ⟨c, -, rfl⟩ := C.pointInProof_5.existsAlgebraMapRange hy
   have he : ∀ l, O.valuation (C.e l) ≤ 1 := fun l => (O.valuation_le_one_iff _).2 (C.integral l)
   have hxl : ∀ l, O.valuation (x l) ≤ 1 := fun l => (O.valuation_le_one_iff _).2 (hxO l)
-  have hMulEqZero_10 : C.e C.o = 1 := C.mvPolynomialInProof_35.2.1
+  have argumentInProof_414 : C.e C.o = 1 := C.mvPolynomialInProof_35.2.1
   have hdiff : ∀ l, O.valuation (x l - c * C.e l) < 1 := fun l => by simpa using hxy l
   have hc : 1 ≤ O.valuation c := by
     by_contra hc
@@ -101,7 +101,7 @@ theorem valuationValuationLeOneIff_2 {u : S.G.Point S.E} (h : S.ArithmeticAction
         _ ≤ max _ _ := Valuation.map_add _ _ _
         _ < 1 := max_lt (hdiff o') h1
     exact h2.ne hOneIdentity_24
-  have hcoImpl : O.valuation (x C.o - c) < 1 := by simpa [hMulEqZero_10] using hdiff C.o
+  have hcoImpl : O.valuation (x C.o - c) < 1 := by simpa [argumentInProof_414] using hdiff C.o
   have hxo : O.valuation (x C.o) = 1 := by
     have hxc : O.valuation (x C.o) = O.valuation c :=
       calc O.valuation (x C.o) = O.valuation ((x C.o - c) + c) := by congr 1; ring

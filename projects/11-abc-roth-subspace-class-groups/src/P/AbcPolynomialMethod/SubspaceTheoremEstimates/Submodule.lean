@@ -176,8 +176,8 @@ theorem submoduleIdentity_53 (g : Submodule K (Fin n → K) → Fin n → K) :
     rfl
 
 theorem infMatrixIsUnit : NumberFieldFinitePlaceCondition_6 := by
-  intro n R K _ _ L T infinitePlaceInProof_42 submoduleZMod_2 hF a b
-  set A := EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2
+  intro n R K _ _ L T infinitePlaceInProof_42 argumentInProof_439 hF a b
+  set A := EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439
   have hA : ∀ w, IsUnit (A.inf w) := fun w =>
     Matrix.linearIndependent_rows_iff_isUnit.mp (hF.1 w)
   have hex : ∀ U : Submodule K (Fin n → K), U ≠ ⊤ → ∃ y ∈ weierstrassPIdentity A a, y ∉ U ∧

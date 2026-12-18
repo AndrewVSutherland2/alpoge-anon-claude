@@ -18,7 +18,7 @@ open RadialMetricAction
 
 theorem locInProof_9 (z : ℝ) : Loc (ResidueGeometry.submoduleInProof_60 z 0) := by
   exact ⟨_, ResidueGeometry.dependsOnSubmodule z 0⟩
-theorem measureNonpos {z : ℝ} (hz : 0 ≤ z) : fderivEqAdd (productUniformMeasure.map (ResidueGeometry.submoduleInProof_60 z 0)) (measureInProof_4 z) ≤ 0 := by
+theorem measureNonpos {z : ℝ} (hz : 0 ≤ z) : tvDist (productUniformMeasure.map (ResidueGeometry.submoduleInProof_60 z 0)) (measureInProof_4 z) ≤ 0 := by
   classical
   obtain ⟨I, hI, h⟩ := ResidueGeometry.submoduleInProof_83 (J := 0) le_rfl hz 0
   have hm := measurableInProof (locInProof_9 z)
@@ -47,7 +47,7 @@ theorem zModLeExp (z : ℝ) (q : ℕ) [NeZero q] : ∃ E : Unit → MixedSampleS
   have e : (productUniformMeasure.map fun ω (_ : Unit) => ResidueGeometry.submoduleInProof_60 z 0 ω) =
       (productUniformMeasure.map (ResidueGeometry.submoduleInProof_60 z 0)).map fun x (_ : Unit) => x :=
     (Measure.map_map (Measurable.of_eval fun _ => measurable_id) hm).symm
-  have law : fderivEqAdd (productUniformMeasure.map fun ω (_ : Unit) => ResidueGeometry.submoduleInProof_60 z 0 ω)
+  have law : tvDist (productUniformMeasure.map fun ω (_ : Unit) => ResidueGeometry.submoduleInProof_60 z 0 ω)
       (Measure.pi fun _ => measureInProof_4 z) ≤ 0 := by
     rw [e, ← ArithmeticAbelianHeightsCondition_6.measureIdentity_20]
     exact (ciSupLeMapMeasureRealApplyLe _ _ _).trans (measureNonpos hz)

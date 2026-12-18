@@ -94,14 +94,14 @@ end ArithmeticVariantsCondition_95
 open ArithmeticVariantsCondition_95 in
 theorem commonCastNeZero : ArithmeticVariantsCondition_95 := by
   intro common F ζ _ _ _ z
-  obtain ⟨N, y, hN, differentiableOnEqExp, hy⟩ := common F ζ z
+  obtain ⟨N, y, hN, argumentInProof_397, hy⟩ := common F ζ z
   have hNF : (N : F) ≠ 0 := Nat.cast_ne_zero.2 hN.ne'
   have inlInr : (N : 𝓞 F) ≠ 0 := Nat.cast_ne_zero.2 hN.ne'
   have hmem : (N : 𝓞 F) ∈ idealInProof_30 z := fun i => ⟨y i, by rw [(hy i).1]; simp⟩
   refine ⟨idealInProof_30 z, (Submodule.ne_bot_iff _).2 ⟨_, hmem, inlInr⟩, fun x hx => idealIffMul.1 hx, ?_, ?_⟩
   · calc Real.log (Ideal.absNorm (idealInProof_30 z)) ≤ finrank ℚ F * Real.log N := logLeMax_2 hN hmem
       _ ≤ finrank ℚ F * (finrank ℚ F * ∑ i, ht (z i)) :=
-        mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _)
+        mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _)
       _ = (finrank ℚ F : ℝ) ^ 2 * ∑ i, ht (z i) := by ring
   · intro w hw
     have hle : ∀ i, w (y i : F) ≤ w ((N : 𝓞 F) : F) := fun i => by

@@ -34,7 +34,7 @@ theorem mulMemTop_2 : PadicFrobenius.SubalgebraCondition_8 := fun la ta n l H σ
   obtain ⟨k2Impl, k3, k4⟩ := mulIdentity_117 finiteIndexInProof_23 k1Impl
   have valuationSubringInProof_117 := mulEqOne_6 (powIdentity_13 (H := H) ν E.v) k3
   have r' : ϱ⁻¹ = k⁻¹ * H.finrankEqSubmodule (-ν) E.v * g⁻¹.map E.ι := inv_eq_right_inv (r ▸ mulEqOne_6 (oneIdentity_15 E.ι g2) valuationSubringInProof_117)
-  obtain ⟨t, t1, t2, k₀, t3Impl, univPiFinset, z, z1Impl, z2Impl, powMemAddSubmonoid⟩ := subgroupEquivEval E valuationSubringInProof_117 (w := w) (by
+  obtain ⟨t, t1, t2, k₀, t3Impl, univPiFinset, z, z1Impl, z2Impl, powMemAddSubmonoid⟩ := exists_conj_diag_factorization E valuationSubringInProof_117 (w := w) (by
     rwa [r', r, Matrix.map_mul, MvPolynomialTotalDegreeCondition, mul_assoc, overEqLift (oneIdentity_15 E.ι continuousLinearMapInProof)] at hw) γ hν k1Impl rfl m1 prodEqMul maxLeMaxRightMap (fun i f => f.2) (by omega)
   replace t3Impl := biSupMonoComapLe inf_le_left t3Impl
   obtain ⟨q1Impl, q2Impl, q3Impl⟩ := mulIdentity_117 hBsInProof (mul_mem t3Impl s1)

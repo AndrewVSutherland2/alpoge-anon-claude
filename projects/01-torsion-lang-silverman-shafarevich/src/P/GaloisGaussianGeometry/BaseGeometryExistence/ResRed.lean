@@ -1,4 +1,4 @@
-import P.Framework.GaussianModels.StepRankIntegrals.NumberFieldFinrankCondition
+import P.Framework.GaussianModels.StepRankIntegrals.GaussianGeometryReduction
 import P.Framework.GaussianModels.StepRankIntegrals.CardIdentity2
 
 open scoped NNReal ENNReal BigOperators
@@ -217,7 +217,7 @@ end Restrict
 section Reduction
 variable (K : Type) {K' : Type} [Field K] [Field K'] [Algebra K K'] {A : GaussianGeometry ℚ} {T : ClosedSubmoduleSystem} {b : ClosedSubPurePureData A.M T}
 
-theorem resMonotone (r : NumberFieldFinrankCondition A b K') :
+theorem resMonotone (r : GaussianGeometryReduction A b K') :
     r.res.SubSubgroupEquivTopPairData (submoduleSystemRel_2 K r.res.M) ⟨subInProof_143 K r.res.M Unit, (subInProof_143 K r.res.M Unit).monotone⟩
       (appToFun_2 (⟨r.res.act, r.res.rank_act⟩ : FiniteMassSubmoduleSystem.ClosedAppSubAppData (renamingGroup MixedAlphabetIndex) r.res.M)) where
   logLeNatAbs := orderIsoSymmApplyApply
@@ -235,7 +235,7 @@ theorem resMonotone (r : NumberFieldFinrankCondition A b K') :
     rw [submoduleSystemIdentity_46, submoduleSystemIdentity_46, orderIsoSymmApplyApply, orderIsoSymmApplyApply]
     exact r.res.power c (v.map (algebraMap K K')) x a hx
 
-def resResMonotone (r : NumberFieldFinrankCondition A b K') : NumberFieldFinrankCondition A b K where
+def resResMonotone (r : GaussianGeometryReduction A b K') : GaussianGeometryReduction A b K where
   res := (resMonotone K r).cardIdentity
   red {ι} _ := ⟨fun S => subInProof_143 K r.res.M ι (r.red S), fun _ _ h => (subInProof_143 K r.res.M ι).monotone (r.red.monotone h)⟩
   finrankBoundPolynomialIdentity S := (orderIsoSymmApplyApply _).trans (r.finrankBoundPolynomialIdentity S)
@@ -266,7 +266,7 @@ def resResMonotone (r : NumberFieldFinrankCondition A b K') : NumberFieldFinrank
 
 end Reduction
 
-def resRed_3 (A : ArithmeticGaussianGeometry) (P : Nat.Primes) : NumberFieldFinrankCondition A.toGaussianGeometry (A.grpOverPrimes_2 P) (AlgebraicClosureZMod P) where
+def resRed_3 (A : ArithmeticGaussianGeometry) (P : Nat.Primes) : GaussianGeometryReduction A.toGaussianGeometry (A.grpOverPrimes_2 P) (AlgebraicClosureZMod P) where
   res := A.res P
   red := A.red P
   finrankBoundPolynomialIdentity := A.rank_red P

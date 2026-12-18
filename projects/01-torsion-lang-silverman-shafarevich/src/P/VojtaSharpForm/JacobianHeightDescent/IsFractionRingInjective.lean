@@ -93,8 +93,8 @@ private theorem zModNeCard {G μ : Type} [CommGroup G] [Fintype μ]
       · rwa [he, zpow_natCast] at h
       · rwa [he, zpow_neg, inv_eq_one, zpow_natCast] at h
   · left
-    obtain ⟨f, rEqZero, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hs)
-    refine ⟨fun i => f fun j => if i = j then 1 else 0, fun hc => rEqZero ?_, fun T hT => ?_⟩
+    obtain ⟨f, argumentInProof_438, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.2 hs)
+    refine ⟨fun i => f fun j => if i = j then 1 else 0, fun hc => argumentInProof_438 ?_, fun T hT => ?_⟩
     · refine LinearMap.ext fun x => ?_
       rw [LinearMap.pi_apply_eq_sum_univ f x]
       simp [fun i => congrFun hc i]

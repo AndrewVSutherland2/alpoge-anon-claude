@@ -13,7 +13,7 @@ theorem finrankEqProd {K F Ω : Type} [Field K] [Field F] [Field Ω] [Algebra K 
 theorem sMemEval {L F Ω : Type} [Field L] [Field F] [NumberField L] [NumberField F] [Algebra L F] [IsGalois ℚ L] [NormedField Ω]
     [IsAlgClosed Ω] [CharZero Ω] (b : PowerBasis L F) (hp : (Module.finrank L F).Prime) {f : ℤ[X]}
     (hf : minpoly L b.gen = f.map (algebraMap ℤ L)) (j : L →+* Ω) {M : Subfield Ω} (hMMembership_2 : ∀ a, j a ∈ M) {x y : Ω}
-    (fx : aeval x f = 0) (xEqZero : aeval y f = 0) (xM : x ∉ M) (subringInProof_57 : y ∈ M) (pointSubmodule_2 : y ∈ closure (Set.range ((↑) : ℚ → Ω)))
+    (fx : aeval x f = 0) (argumentInProof_444 : aeval y f = 0) (xM : x ∉ M) (subringInProof_57 : y ∈ M) (pointSubmodule_2 : y ∈ closure (Set.range ((↑) : ℚ → Ω)))
     (evalInProof : ∀ a, j a ∈ closure (Set.range fun P : ℚ[X] => aeval x P)) : ∃ j' j'' : F →+* Ω,
     (∀ a, j' (algebraMap L F a) = j a ∧ j'' (algebraMap L F a) = j a) ∧ j' b.gen = x ∧ (∃ a, ‖j' a‖ ≠ ‖j'' a‖) ∧
       ∀ E : Subfield F, E ≠ ⊤ → ∃ i : F →+* Ω, (∃ a, ‖j' a‖ ≠ ‖i a‖) ∧ ∀ a ∈ E, i a = j' a := by
@@ -21,7 +21,7 @@ theorem sMemEval {L F Ω : Type} [Field L] [Field F] [NumberField L] [NumberFiel
   have r : ∀ {R : Type} [Field R] [Algebra L R] {z : R}, aeval z f = 0 → ∃ i : F →ₐ[L] R, i b.gen = z := fun h =>
     ⟨b.lift _ (by rwa [hf, aeval_map_algebraMap]), b.lift_gen _ _⟩
   obtain ⟨j', rfl⟩ := r fx
-  obtain ⟨j'', rfl⟩ := r xEqZero
+  obtain ⟨j'', rfl⟩ := r argumentInProof_444
   have cl : ∀ (i i' : F →+* Ω) a (S : Set Ω), (∀ a, ‖i' a‖ = ‖i a‖) → i a ∈ closure S → (∀ u ∈ S, ∃ c, i c = u ∧ i' c = u) →
       i' a = i a := fun i i' a S h m k => dist_le_zero.1 ((Set.mem_setOf.1 (closure_minimal (t := {u | dist (i' a) u ≤ dist (i a) u})
         (fun u m => (k u m).elim fun c e => by

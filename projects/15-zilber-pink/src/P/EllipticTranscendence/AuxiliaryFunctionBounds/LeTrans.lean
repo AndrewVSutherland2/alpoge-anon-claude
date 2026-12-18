@@ -239,7 +239,7 @@ variable {l : ℂ} (Λ : PeriodPairMatrixPrimData l)
 theorem expBound_3 {ℓ : ℕ} {K1 : Type} [Field K1] [NumberField K1] {ι : K1 →+* ℂ} {l1 : K1}
     {r : Fin 3 → K1} (H : OrderReductionHypotheses Λ ℓ K1 ι l1 r) : (Λ.N : ℝ) ≤ Real.exp (ℓ / 26000) := by
   have hN1 : (1 : ℝ) ≤ Λ.N := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (valueNeZero_622 Λ)
-  have differentiableOnEqExp : 0 ≤ Real.log (6 * (Λ.N : ℝ)) := Real.log_nonneg (by linarith)
+  have argumentInProof_397 : 0 ≤ Real.log (6 * (Λ.N : ℝ)) := Real.log_nonneg (by linarith)
   have hh : 0 ≤ absoluteLogHeight l1 := IsogenyEstimates.TranscendenceMethod.IsUnitAbsMulHeightTheory.affineHeightNonneg l1
   have hd1Impl : (1 : ℝ) ≤ (Module.finrank ℚ K1 : ℝ) := by
     exact_mod_cast Nat.one_le_iff_ne_zero.2 (Module.finrank_pos (R := ℚ) (M := K1)).ne'
@@ -294,7 +294,7 @@ theorem expLePow_38 (ℓ : ℕ) (hℓ : 1 ≤ ℓ) :
   have hl : (1 : ℝ) ≤ ℓ := by exact_mod_cast hℓ
   rw [Real.rpow_def_of_pos (by positivity)]
   apply Real.exp_le_exp.2
-  have differentiableOnEqExp : Real.log (4 * ℓ) ≤ 4 * ℓ := Real.log_le_self (by positivity)
+  have argumentInProof_397 : Real.log (4 * ℓ) ≤ 4 * ℓ := Real.log_le_self (by positivity)
   have hY : 0 ≤ 5 * (ℓ : ℝ) * IsogenyEstimates.TranscendenceMethod.A.charpolyCarrier ℓ := by unfold IsogenyEstimates.TranscendenceMethod.A.charpolyCarrier; positivity
   nlinarith
 

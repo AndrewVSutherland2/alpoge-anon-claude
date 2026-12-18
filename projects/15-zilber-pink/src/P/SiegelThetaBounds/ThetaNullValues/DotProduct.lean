@@ -10,8 +10,8 @@ open SiegelModularVarieties.IntegralClosureBounds (subringInProof_15 subringInPr
 open SiegelModularVarieties.GaloisOrbitLemmas.I (submoduleMemCard)
 variable {g r M m : ℕ}
 
-theorem postCarrier {𝔲 : Sub r} {Y Y' : ℝ} {B B' : ℕ} {T T' : Pt (g + r)} {t : ExpCondition_3 g r M} (h : PostCarrier 𝔲 Y B T T' t)
-    (hY : Y ≤ Y') (hB : B ≤ B') : PostCarrier 𝔲 Y' B' T T' t := by
+theorem postCarrier {𝔲 : Sub r} {Y Y' : ℝ} {B B' : ℕ} {T T' : Pt (g + r)} {t : ExpCondition_3 g r M} (h : ThetaCaseWitness 𝔲 Y B T T' t)
+    (hY : Y ≤ Y') (hB : B ≤ B') : ThetaCaseWitness 𝔲 Y' B' T T' t := by
   rcases t with a | a
   · obtain ⟨⟨q, N, h1, h2⟩, 𝔫, a1, a2, ⟨γ, b1Impl, b2Impl⟩, a3⟩ := h
     exact ⟨⟨q, N, h1.trans hY, h2⟩, 𝔫, a1, a2, ⟨γ, b1Impl, b2Impl.trans (Submodule.span_mono fun A ⟨c1, B₀, c2, c3Impl⟩ =>
@@ -118,7 +118,7 @@ theorem sMemEval (modInProof : IntegralClosureBounds.CharZeroIsAlgClosedConditio
     ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : submoduleSubmoduleZMod g r M m) (c₀ : toLexInProof g M) (t : ExpCondition_3 g r M)
     (T₁ T₂ : Pt (g + r)) (𝔲 : Sub r) (k : snocLast) [NumberField k] (y : Fin m → k) (Z : ℕ) (T : Fin (n + 1) → L)
     (ξ : Fin m → L) (ev : subringInProof_12 T →+* ℂ) (N : ℕ), Dt I C t (fun i => y i) X Z T ξ ev N → EncodesThetaRatios I c₀ T₁ T₂ (fun i => y i) →
-    X ^ c ≤ Z → M ≤ X → IsSymmSubCondition 𝔲 → Module.finrank ℚ (closedBallMembership 𝔲 T₁) = Module.finrank ℚ (closedBallMembership 𝔲 T₂) → PostCarrier 𝔲 (X ^ c) B T₁ T₂ t ∨
+    X ^ c ≤ Z → M ≤ X → IsSymmSubCondition 𝔲 → Module.finrank ℚ (closedBallMembership 𝔲 T₁) = Module.finrank ℚ (closedBallMembership 𝔲 T₂) → ThetaCaseWitness 𝔲 (X ^ c) B T₁ T₂ t ∨
     submoduleInProof_3 k (fun O => (∀ i, (y i : ℂ) ∈ O) ∧ O.valuation (y I.z : ℂ) < 1 ∧ ∀ O' : ValuationSubring ℂ,
       O'.comap (algebraMap k ℂ) = O.comap (algebraMap k ℂ) → ∀ l n : ℕ, l.Prime → X < l → 0 < n →
         O'.valuation (l : ℂ) = 1 → subalgebraInProof_6 (l ^ n) (submoduleInProof_44 (l ^ n) 𝔲 T₁ T₂ t) (y I.ζ : ℂ) (y I.z : ℂ) (mulNotMemNonunits (l ^ n) c₀ T₁)
@@ -195,7 +195,7 @@ theorem sMemEval (modInProof : IntegralClosureBounds.CharZeroIsAlgClosedConditio
       hat odd.pow ok hto hU z0 (by exact_mod_cast u (M * N) (Dvd.intro _ rfl)) hComapIdentity_2
       (hM O' e l n₀ lp hExpIdentityIdentity n0 (u l (Dvd.intro_left _ rfl))) (overInProof_2 pMemIdeal σ) ((comapIffValuation_6 _ O _).2 h1) h2 (hB σ h1).1))
   have l2Impl : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
-  have differentiableOnEqExp : Real.log (2 ^ E * 2 ^ (X * D)) ≤ (E + X * D : ℕ) := by
+  have argumentInProof_397 : Real.log (2 ^ E * 2 ^ (X * D)) ≤ (E + X * D : ℕ) := by
     rw [← pow_add, Real.log_pow]
     exact mul_le_of_le_one_right (Nat.cast_nonneg _) l2Impl
   have a1 : (1 : ℝ) ≤ (X * D : ℕ) := Nat.one_le_cast.2 hMulEqMulPos

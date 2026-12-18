@@ -11,7 +11,7 @@ namespace PureShimuraBounds.EffectiveWitnesses
 open PureShimura PureShimura.PadicFrobenius PureShimuraBounds.Y
 theorem iffExistsCongrPolynomial {R R' : ℕ} {z : ℂ} (h : IsAlgebraicSubringCondition R z) (l : R ≤ R') : IsAlgebraicSubringCondition R' z :=
   h.imp fun _ h => ⟨h.1, h.2.1.trans l, fun i => (h.2.2.1 i).trans (Int.ofNat_le.2 l), h.2.2.2⟩
-theorem summableGtNorm {n R R' : ℕ} {L : LieLattice n} (h : MatrixDerivationCondition L R) (l : R ≤ R') : MatrixDerivationCondition L R' :=
+theorem summableGtNorm {n R R' : ℕ} {L : LieLattice n} (h : Small L R) (l : R ≤ R') : Small L R' :=
   ⟨h.1.trans l, fun i j k => (h.2 i j k).trans (Int.ofNat_le.2 l)⟩
 def valuationLePow {X : Prop} {α : Type} {P : α → Prop} (_ : X → ∃ a, P a) := P
 class MvPolynomialCarrier_2 extends Sc where
@@ -20,7 +20,7 @@ class MvPolynomialCarrier_2 extends Sc where
   lc : EvenAevalIdentityValuationData → Dt → EncArrTopEncData
   mulMemToSubmodule : ∀ S D R, (lc S D).p R → (S.C D).r 3 ≤ R ∧ IsAlgebraicSubringCondition R ((S.C D).ζ 3)
 instance : SizedImpl ℂ := ⟨fun z => ⟨(IsAlgebraicSubringCondition · z), iffExistsCongrPolynomial⟩⟩
-instance (n : ℕ) : SizedImpl (LieLattice n) := ⟨fun L => ⟨MatrixDerivationCondition L, summableGtNorm⟩⟩
+instance (n : ℕ) : SizedImpl (LieLattice n) := ⟨fun L => ⟨Small L, summableGtNorm⟩⟩
 instance (D : Dt) : SizedImpl D.BaseBaseIsAlgebraicYData := ⟨fun C => subringInProof_5 (C.r 3)⟩
 instance : SizedImpl (IntermediateField ℚ ℂ) := ⟨fun E => .subringLinearMap fun R => ∃ ζ, IsAlgebraicSubringCondition R ζ ∧ E = .adjoin ℚ {ζ}⟩
 instance (n l : ℕ) : SizedImpl (SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l) := ⟨fun H => subringInProof_5 H.L⟩
@@ -70,7 +70,7 @@ instance {α : Type} [Fintype α] [Bd S (subringInProof_5 (Fintype.card α + 1))
 section
 variable {n : ℕ} {L : LieLattice n} [Bd S (subringInProof_5 L) i]
 instance : Bd S (subringInProof_5 L.c) i := .evalIdentity_31 (T := subringInProof_5 L) fun _ h a b c => Int.ofNat_le.1 (Int.natCast_natAbs _ ▸ h.2 a b c)
-instance : Bd S (subringInProof_5 (isKillingDistinct L ℤ).det) (Nat.add (Nat.add 1 2) i) := monoRBound_2 (T := subringInProof_5 L) 1 fun _ b h =>
+instance : Bd S (subringInProof_5 (killingMatrix L ℤ).det) (Nat.add (Nat.add 1 2) i) := monoRBound_2 (T := subringInProof_5 L) 1 fun _ b h =>
   ((subalgebraInProof_2.matrixDet_8 (subalgebraInProof_2.rBound_8 b) h.1 (subalgebraInProof_2.Sc.isKillingDistinct h)).mapDomainEqDegree (k := 2) (subalgebraInProof_2.rBound_8 b) (by nlinarith [subalgebraInProof_2.rBound_8 b])).trans
     (subalgebraInProof_2.ackBound_17 b ((by decide : 2 < 99).trans_le (subalgebraInProof_2.rBound_8 b)))
 end
@@ -88,7 +88,7 @@ instance {n l : ℕ} {H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n
 section
 variable {s : submoduleInProof_7} [x : Bd S (subringInProof_5 s) i]
 instance : Bd S (subringInProof_5 s.s) i := x
-instance : Bd S (subringInProof_5 s.H) i := .evalIdentity_31 (T := subringInProof_5 s) fun _ h => show MatrixDerivationCondition s.H.L _ from s.hH.2.1 ▸ h
+instance : Bd S (subringInProof_5 s.H) i := .evalIdentity_31 (T := subringInProof_5 s) fun _ h => show Small s.H.L _ from s.hH.2.1 ▸ h
 instance : Bd S (subringInProof_5 s.l) i := .evalIdentity_31 (T := subringInProof_5 s) fun _ h => (subalgebraInProof_2.lLeN s.hH.1).trans h.1
 end
 section

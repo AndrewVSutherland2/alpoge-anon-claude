@@ -24,16 +24,16 @@ theorem ackMembership {P : SubringMvPolynomialCarrier (Option γ)} {c : γ → A
   obtain ⟨Ω, _, _, _, b, p, tr⟩ := al
   obtain ⟨μ, m1, prodEqMul, maxLeMaxRightMap⟩ := gen derivationSubmodule c tr
   obtain ⟨m, modelInProof⟩ := SubmoduleMatrixCondition.polynomialNeZero_5 (L := AlgebraicClosureCarrier) prodEqMul (SubmoduleMatrixCondition.natDegreeLeTotalDegree_4.trans m1.1)
-  have u : arithmeticInProof_13 g g + 1 ≤ T 6 g := cMFieldProperties 5 0 ((monoLeSucc (Le.subInProof_2 (j := 0) ((Nat.add_le_add_left (by omega) g).trans
-    (xBound 0 _)))).add Le.ackBound)
+  have u : arithmeticInProof_13 g g + 1 ≤ T 6 g := le_T_of_tower_bound 5 0 ((monoLeSucc (Le.subInProof_2 (j := 0) ((Nat.add_le_add_left (by omega) g).trans
+    (xBound 0 _)))).add Le.of_le_65536)
   exact ⟨_, (affineHeightLeAdd_2 m).trans (le_trans (by exact_mod_cast (Nat.succ_le_of_lt m.2).trans u)
     (le_mul_of_one_le_right (Nat.cast_nonneg _) H1)), (maxLeMaxRightMap AlgebraicClosureCarrier _ modelInProof).2 p⟩
 theorem elimLeMul_2 {P : SubringMvPolynomialCarrier (γ ⊕ ι)} {c : γ → AlgebraicClosureCarrier} (l : card γ + card ι ≤ g) (derivationSubmodule : EqvAddSubmonoidCondition g P) (H1 : 1 ≤ H) (hc : ∀ j, affineHeightImpl ![1, c j] ≤ H)
     {x : ι → AlgebraicClosureCarrier} (pxImpl : P AlgebraicClosureCarrier (Sum.elim c x)) : ∃ y, P AlgebraicClosureCarrier (Sum.elim c y) ∧ ∀ i, affineHeightImpl ![1, y i] ≤ (T 10 g : ℕ) * H := by
   classical
   have H0 := zero_le_one.trans H1
-  have b : T 6 (g + g) ^ g ≤ T 10 g := cMFieldProperties 10 0 ((((Le.subInProof_2 (j := 0) (xBound_2 0 g)).add (.subInProof_2 (xBound_2 0 g))).T 6).pow (.subInProof_2 (xBound_2 0 g)))
-  have b1Impl : 1 ≤ T 6 (g + g) := le_trans (by norm_num) (containsSpecialLinear 6 _)
+  have b : T 6 (g + g) ^ g ≤ T 10 g := le_T_of_tower_bound 10 0 ((((Le.subInProof_2 (j := 0) (xBound_2 0 g)).add (.subInProof_2 (xBound_2 0 g))).T 6).pow (.subInProof_2 (xBound_2 0 g)))
+  have b1Impl : 1 ≤ T 6 (g + g) := le_trans (by norm_num) (isLarge_T 6 _)
   generalize hB : T 6 (g + g) = B at b b1Impl
   have B1Impl : (1 : ℝ) ≤ B := Nat.one_le_cast.2 b1Impl
   have k : ∀ J : Finset ι, ∃ v u : ι → AlgebraicClosureCarrier, (∀ j, affineHeightImpl ![1, v j] ≤ B ^ J.card * H) ∧
@@ -103,8 +103,8 @@ theorem boundedDegree_91 (h : card ι ≤ n) (ha : card α ≤ n) (hb : card β 
 theorem expLeY : 4 * (n ^ n + (n + 2) * (n + 2)) ≤ T 9 n ∧ 4 * ((n + 2) * (n + 2) * (n ^ n + (n + 2))) ≤ T 9 n := by
   have r : ∀ j, Le j (T 0 n) (n + 2) := fun j => .subInProof_2 ((Nat.add_le_add_left (by omega) n).trans (xBound 0 _))
   have r' : Le 2 (T 0 n) (n ^ n) := (Le.subInProof_2 (j := 0) (xBound_2 0 n)).pow (.subInProof_2 (xBound_2 0 n))
-  exact ⟨cMFieldProperties 4 0 ((Le.ackBound (j := 3) (a := 4)).mul (r'.add ((r 1).mul (r 1)))),
-    cMFieldProperties 5 0 ((Le.ackBound (j := 4) (a := 4)).mul (((r 2).mul (r 2)).mul (r'.add (r 2))))⟩
+  exact ⟨le_T_of_tower_bound 4 0 ((Le.of_le_65536 (j := 3) (a := 4)).mul (r'.add ((r 1).mul (r 1)))),
+    le_T_of_tower_bound 5 0 ((Le.of_le_65536 (j := 4) (a := 4)).mul (((r 2).mul (r 2)).mul (r'.add (r 2))))⟩
 theorem l2Impl (h : card ι ≤ n) (ha : card α ≤ n) (hb : card β ≤ n) (hd : δ ≤ n) (ht : t ≤ n) (hs : card σ ≤ n) (n0 : 0 < n) :
     card (σ × (α ⊕ β ⊕ β)) + card (subfieldInProof_2 ι α β δ t) ≤ T 9 n := by
   refine le_trans ?_ expLeY.2

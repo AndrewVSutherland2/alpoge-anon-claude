@@ -64,7 +64,7 @@ theorem sumLeAdd (β : ℝ) (r : ℕ) : ∑ l, (interpWeight β r l : ℝ) ≤ (
 
 theorem submoduleSetoid {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {β : ℝ} {r : ℕ} (hr : 1 ≤ r)
     {q : ℕ} [NeZero q] (v : SpecAlgebraicClosureCarrier) (q' : ℕ) [NeZero q'] (Y : FamImpl w (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q)) :
-    submoduleInProof_46 (setoidInProof (β := β) v q' Y) ≤ submoduleInProof_46 Y := by
+    uniformRadius (setoidInProof (β := β) v q' Y) ≤ uniformRadius Y := by
   have h1 := ArtinLSeries.ShiftedCoefficientFamilies.submoduleBound_13 (w := w) (q := fun _ : SubringOrderExponentTestData Φ β r => q) (q' := fun _ : SubringOrderExponentTestData Φ β r => q')
     v (2 * r : ℝ≥0) (FamImpl.smul (interpDenominator β r : ℝ≥0) Y)
   rw [ArtinLSeries.RampProfiles.SmulBigOperatorsTheory.submoduleIdentity_65] at h1

@@ -76,7 +76,7 @@ theorem PrimeAlgebraicNumbersPadicAlgClMul.move {w : PairMemDomUpperData L} {ω 
 
 theorem PrimeAlgebraicNumbersPadicAlgClMul.toExtLeMatrix {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S G : ℝ} (hreg : w.UltrafilterFilterAtTopUniformOnData ω S G) {y : w.W.M.F}
     {R B : ℝ} (hy : w.IsRat y R B) (hR : R ≤ S ^ 7) (hB : B ≤ G) {x : ∀ P : Nat.Primes, (w.A.res P).M.F}
-    {e δ : ℝ} (h : PrimeAlgebraicNumbersPadicAlgClMul w ω y x e δ) (evalFinrankIdentity : FamElimInrDepNilData) (topInProof_63 : radius (evalFinrankIdentity.top w.W) ^ 2 ≤ S ^ 2) {ϱ : ℝ≥0}
+    {e δ : ℝ} (h : PrimeAlgebraicNumbersPadicAlgClMul w ω y x e δ) (evalFinrankIdentity : RenamedBlock) (topInProof_63 : radius (evalFinrankIdentity.top w.W) ^ 2 ≤ S ^ 2) {ϱ : ℝ≥0}
     (hLamBound_3 : (ϱ : ℝ) ≤ S) :
     ∃ y' : w.W.M.F, w.IsRat y' (R + S ^ 4) (B + S ^ 30) ∧
       PrimeAlgebraicNumbersPadicAlgClMul w ω y' (fun P => ArtinLSeries.GaloisConjugateShifts.toExtLeMatrix (w.A.res P) evalFinrankIdentity ϱ (x P)) e (δ + S⁻¹ ^ 12) := by
@@ -84,7 +84,7 @@ theorem PrimeAlgebraicNumbersPadicAlgClMul.toExtLeMatrix {w : PairMemDomUpperDat
 
 theorem PrimeAlgebraicNumbersPadicAlgClMul.isRatGtFoldr {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S G : ℝ} (hreg : w.UltrafilterFilterAtTopUniformOnData ω S G) {y : w.W.M.F}
     {R B : ℝ} (hy : w.IsRat y R B) (hR : R ≤ S ^ 6) (hB : B ≤ G) {x : ∀ P : Nat.Primes, (w.A.res P).M.F}
-    {e δ : ℝ} (h : PrimeAlgebraicNumbersPadicAlgClMul w ω y x e δ) (l : List (FamElimInrDepNilData × ℝ≥0)) (hl : (l.length : ℝ) ≤ S)
+    {e δ : ℝ} (h : PrimeAlgebraicNumbersPadicAlgClMul w ω y x e δ) (l : List (RenamedBlock × ℝ≥0)) (hl : (l.length : ℝ) ≤ S)
     (topInProof_63 : ∀ b ∈ l, radius (b.1.top w.W) ^ 2 ≤ S ^ 2 ∧ (b.2 : ℝ) ≤ S)
     (hbasisInl : B + l.length * S ^ 30 ≤ G) :
     ∃ y' : w.W.M.F, w.IsRat y' (R + l.length * S ^ 4) (B + l.length * S ^ 30) ∧
@@ -98,7 +98,7 @@ theorem PrimeAlgebraicNumbersPadicAlgClMul.isRatGtFoldr {w : PairMemDomUpperData
     · simpa using h
   | cons b l ih =>
     simp only [List.length_cons, Nat.cast_add, Nat.cast_one] at hl hbasisInl ⊢
-    have hAlgebraMapNeZero : (0 : ℝ) ≤ l.length := Nat.cast_nonneg _
+    have argumentInProof_405 : (0 : ℝ) ≤ l.length := Nat.cast_nonneg _
     have hPowLeA : (0 : ℝ) ≤ S ^ 30 := by positivity
     have e0 : ((l.length : ℝ) + 1) * S ^ 30 = l.length * S ^ 30 + S ^ 30 := by ring
     obtain ⟨y1Impl, hy1, hc1⟩ := ih (by linarith) (fun c hc => topInProof_63 c (List.mem_cons_of_mem b hc)) (by linarith)
@@ -121,8 +121,8 @@ theorem zModGtDerivation_2 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularC
     ∃ y : w.W.M.F, w.IsRat y (S ^ 3) B ∧
       ∀ E : (P : Nat.Primes) → σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n), (∀ P ∈ ω.S, w.SubmoduleCondition_2 P n (rankLeMinpoly S) (E P) V) →
         PrimeAlgebraicNumbersPadicAlgClMul w ω y (fun P => w.derivationInProof.lNeCard P n (a P) (E P)) e 0 := by
-  obtain ⟨y, f, hy, rEqZero, hfe, hd⟩ := h
-  refine ⟨y, hy, fun E hE => ⟨f, rEqZero, hfe, TotalDegreeRegularCondition.arithmeticInProof_4 ω fun P hP => ?_⟩⟩
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hd⟩ := h
+  refine ⟨y, hy, fun E hE => ⟨f, argumentInProof_438, hfe, TotalDegreeRegularCondition.arithmeticInProof_4 ω fun P hP => ?_⟩⟩
   show dist (w.polynomialIdentity P y) (w.derivationInProof.lNeCard P n (a P) (E P)) ≤ f P + 0
   rw [add_zero]
   exact hd P hP (E P) (hE P hP)
@@ -142,9 +142,9 @@ theorem zModGtDerivation {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCon
     ∃ y : w.W.M.F, w.IsRat y (S ^ 3) B ∧
       ∀ E : (P : Nat.Primes) → σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n), (∀ P ∈ ω.S, ZeroFreeHalfPlane.SubmoduleCondition_2 (rankLeMinpoly S) (E P) V) →
         PrimeAlgebraicNumbersPadicAlgClMul w ω y (fun P => w.derivationInProof.lNeCard P n (a P) (E P)) e 0 := by
-  obtain ⟨y, f, hy, rEqZero, hfe, hd⟩ := h
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hd⟩ := h
   refine ⟨Ext.EInjMapInfTheory.derivationInProof_8 w.toExt y, ⟨Ext.EInjMapInfTheory.derivationInProof_23 w.toExt hy.fin, ?_, ?_, ?_⟩,
-    fun E hE => ⟨f, rEqZero, hfe, TotalDegreeRegularCondition.arithmeticInProof_4 ω fun P hP => ?_⟩⟩
+    fun E hE => ⟨f, argumentInProof_438, hfe, TotalDegreeRegularCondition.arithmeticInProof_4 ω fun P hP => ?_⟩⟩
   · rw [← hy.mean]
     exact L2Filtration.measurableSndEq (w.ext Unit) (fun U => Ext.EInjMapInfTheory.keySumConstEq w.toExt U)
       (Ext.EInjMapInfTheory.topIdentity_30 w.toExt) y

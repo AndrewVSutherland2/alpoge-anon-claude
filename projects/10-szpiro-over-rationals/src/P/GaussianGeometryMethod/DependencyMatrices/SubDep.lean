@@ -91,7 +91,7 @@ theorem sumBound_187 {α : Type} (l : List α) (lm ln g : α → ℝ) {σ J γ R
   rw [← sumIdentity_250, ← sumIdentity_250]
   exact sumBound_180 (fun i => lm l[i]) (fun i => ln l[i]) (fun i => g l[i]) hσ hJImpl h6Impl hL hE
 
-section NumberFieldLogHeightCondition
+section ShiftParameterBounds
 variable {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {K : RealDepData d n}
 
 theorem sigLePow (h : K.LamLowDepData) : K.erImpl 2 / K.sig ≤ 2 / (K.Q : ℝ) ^ 2 := by
@@ -150,7 +150,7 @@ theorem mulLeSig {m : ℕ} (h : K.LamLowDepData) (hQ : K.Q = 100 * m ^ 3) :
       mul_le_mul_of_nonneg_right (by linarith) hc.le
     linarith
 
-end NumberFieldLogHeightCondition
+end ShiftParameterBounds
 
 section Auxiliary
 variable {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : RealDepData d n} {dep : ι → ℕ}
@@ -188,9 +188,9 @@ theorem depIdentity_88 (hz : polynomialMvPolynomial_4 a.q a.PrimrecConstConditio
 
 theorem depEqSubmatrixIdentity (hz : polynomialMvPolynomial_4 a.q a.PrimrecConstCondition y e T.o = 0) (s : PrimePowerModules.UltrafilterTendstoAtTopRepData) (ϖ : T.ι) (g θ : ℝ) :
     depInProof_103 T a y e (G.UltrafilterTendstoAtTopRepData.isOpenMemTarget T.dep s (0 : AtomRulesTheory.Pt T) {ϖ} (g + θ)) =
-      ⟨0, fun β => if G.FamElimInrDepNilData.submatrixIdentity β ∈ ({ϖ} : Finset T.ι) then 1 else 0, 0, G.subgroupEquivEval T.dep {ϖ} * s.A - θ * s.N - g * s.N⟩ := by
+      ⟨0, fun β => if G.FamElimInrDepNilData.submatrixIdentity β ∈ ({ϖ} : Finset T.ι) then 1 else 0, 0, G.coordIndexCountOver T.dep {ϖ} * s.A - θ * s.N - g * s.N⟩ := by
   show (⟨polynomialMvPolynomial_4 a.q a.PrimrecConstCondition y e T.o, fun β => if G.FamElimInrDepNilData.submatrixIdentity β ∈ ({ϖ} : Finset T.ι) then 1 else 0, 0,
-      G.subgroupEquivEval T.dep {ϖ} * s.A - (g + θ) * s.N⟩ : G.DepTightData T.dep (T.ι → ℤ)) = _
+      G.coordIndexCountOver T.dep {ϖ} * s.A - (g + θ) * s.N⟩ : G.DepTightData T.dep (T.ι → ℤ)) = _
   rw [hz]
   congr 1
   ring
@@ -210,7 +210,7 @@ theorem depForAllData {m : ℕ} (hadm : ∀ v, a.IntegralIdentityLogCondition (p
     (hx : x.ForAllDataInProof (AtomRulesTheory.Atom.SubringLamCondition T m)) : (x.map (depInProof_103 T a y e)).ForAllDataInProof a.SubringLamCondition :=
   submoduleInProof_6.ForAllDataInProof.accCard (q' := a.SubringLamCondition) (g := fun b => submoduleInProof_6.atom (depInProof_103 T a y e b)) (fun _ hb => depInProof_124 hadm hb) hx
 
-theorem atomEqElim {m : ℕ} (hz : polynomialMvPolynomial_4 a.q a.PrimrecConstCondition y e T.o = 0)
+theorem atom_y_eq_elim_or_zero_cases {m : ℕ} (hz : polynomialMvPolynomial_4 a.q a.PrimrecConstCondition y e T.o = 0)
     (finsuppSingle_53 : ∀ v ∈ T.small, ExpLogCondition_2 K a.q a.PrimrecConstCondition (polynomialMvPolynomial_4 a.q a.PrimrecConstCondition y e v)) :
     ∀ (o : Option T.V) (b : AtomRulesTheory.Atom T), AtomRulesTheory.Atom.SubringLamCondition T m b → AtomRulesTheory.Atom.MatchesPoint T o b →
       (depInProof_103 T a y e b).y = elimInProof_102 T a y e o ∨
@@ -383,12 +383,12 @@ def subDep_5 (V : a.DepSubMembershipFinDepData) (s : PrimePowerModules.Ultrafilt
   valuationPrimesMulVecLin o b hb hf := leDivIffLe (mul_pos hK.sigPosInProof hK.valuePos_3)
       (mul_nonneg (hK.valuePos_4 2).le hK.valuePos_3.le)
       (depCondition_7 (elimInProof_102 T a y e o) (depInProof_103 T a y e b) (elimInProof_101 hadm o) (depInProof_124 hadm hb)
-        (atomEqElim hz finsuppSingle_53 o b hb hf)) (mulLeSig hK hQ).1
+        (atom_y_eq_elim_or_zero_cases hz finsuppSingle_53 o b hb hf)) (mulLeSig hK hQ).1
   con r hr f hf := by
     obtain ⟨-, hplImpl⟩ := hshapeImpl r hr
     obtain ⟨hDepPos_3, hg0, hgQImpl⟩ := hplImpl f hf
     have h := hcon (polynomialMvPolynomial_4 a.q a.PrimrecConstCondition y e r.z) f.ϖ (y r.z f.ϖ).natAbs (f.g * s.N)
-      (G.subgroupEquivEval T.dep {f.ϖ} * s.A - r.θ * s.N) (fun β => if G.FamElimInrDepNilData.submatrixIdentity β ∈ ({f.ϖ} : Finset T.ι) then 1 else 0)
+      (G.coordIndexCountOver T.dep {f.ϖ} * s.A - r.θ * s.N) (fun β => if G.FamElimInrDepNilData.submatrixIdentity β ∈ ({f.ϖ} : Finset T.ι) then 1 else 0)
       (hadm r.z) hDepPos_3 (valuePos_182 ((hvImpl.mvPolynomialIffValuation r hr).1 f hf).1) (natAbsDivisibility_2 r.z f.ϖ) hg0 hgQImpl
       (fun β => by simp only [Finset.mem_singleton])
     rw [← depEqSubmatrixIdentity hz s f.ϖ f.g r.θ] at h

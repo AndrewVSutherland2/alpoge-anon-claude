@@ -47,8 +47,8 @@ theorem analyticAtInProof_43 (F : Fin R → Fin N → MvPolynomial (Fin N) ℂ) 
   have hψ := hf.contDiffAt_implicitFunction existsIsUnitFactorial_2 hinv
   have hself := hf.implicitFunction_apply_self existsIsUnitFactorial_2 hinv
   have logHeightLeFinrank := hf.eventually_apply_implicitFunction existsIsUnitFactorial_2 hinv
-  have rEqZero : f ((y, c), x₀) = 0 := sub_eq_zero.2 hfix.symm
-  simp only [rEqZero] at logHeightLeFinrank
+  have argumentInProof_438 : f ((y, c), x₀) = 0 := sub_eq_zero.2 hfix.symm
+  simp only [argumentInProof_438] at logHeightLeFinrank
   have hball : ∀ᶠ p in 𝓝 (y, c), hf.implicitFunction existsIsUnitFactorial_2 hinv p ∈ ball (0 : Fin N → C(Set.Icc (0 : ℝ) 1, ℂ)) (T + 1) :=
     hψ.continuousAt.eventually_mem (isOpen_ball.mem_nhds (by rw [hself]; exact mem_ball_zero_iff.2 hlt))
   have hy' : ∀ᶠ p in 𝓝 (y, c), ‖p.1‖ < T ∧ ‖p.2‖ < ρ :=

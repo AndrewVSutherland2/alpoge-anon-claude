@@ -27,7 +27,7 @@ theorem expBound_23 {t v : ℝ} (ht : 0 < t) (hvImpl : 0 < v) : ∃ B : ℕ, B *
   exact ⟨B, (lt_div_iff₀ hvImpl).1 h₁, by linarith⟩
 
 theorem filterUpwardsEventually {u : ℕ → ℕ} {w : ℝ}
-    (h : Tendsto (fun i => Real.log (u i) / R.J i) (R.U : Filter ℕ) (𝓝 w)) : R.FilterExpCondition_2 (coeffEqSupport u) := by
+    (h : Tendsto (fun i => Real.log (u i) / R.J i) (R.U : Filter ℕ) (𝓝 w)) : R.FilterExpCondition_2 (castNatSeq u) := by
   refine ⟨w + 1, ?_⟩
   filter_upwards [h.eventually (gt_mem_nhds (lt_add_one w)), UltrafilterFilterAtTopUniformOnData.tendstoFilter.eventually_gt_atTop 0] with i hi hJImpl
   rw [div_lt_iff₀ hJImpl] at hi
@@ -52,7 +52,7 @@ theorem tendstoGtLog_15 {κ : Type} (s : Finset κ) {u : κ → ℕ → ℕ} (h0
   rw [Nat.cast_prod, Real.log_prod fun b _ => by exact_mod_cast (pow_pos (h0 b i) r).ne', Finset.sum_div]
   exact Finset.sum_congr rfl fun b _ => by rw [Nat.cast_pow, Real.log_pow, mul_div_assoc]
 
-theorem realZMODCondition_5 {Q Q' : ℕ → ℕ} {Z Z' : submoduleProjectiveVarieties} (h : R.RealZMODCondition Q Z Z')
+theorem realZMODCondition_5 {Q Q' : ℕ → ℕ} {Z Z' : IntVariableSeq} (h : R.RealZMODCondition Q Z Z')
     (hd : ∀ᶠ i in (R.U : Filter ℕ), Q' i ∣ Q i) : R.RealZMODCondition Q' Z Z' :=
   UltrafilterFilterAtTopUniformOnData.FilterRealCondition.mono' h (Eventually.of_forall fun _ => measureReal_nonneg) (hd.mono fun _ hi =>
     measureReal_mono fun _ hω hc => hω (hc.of_dvd (Int.natCast_dvd_natCast.2 hi)))
@@ -61,7 +61,7 @@ theorem mulLeCard_2 (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFu
     {w : ℝ} (hw : 0 < w) (hu : ∀ b, Tendsto (fun i => Real.log (u b i) / R.J i) (R.U : Filter ℕ) (𝓝 w))
     (hcop : ∀ i, Pairwise fun b b' => Nat.Coprime (u b i) (u b' i)) {r : ℕ} (hr : 0 < r)
     (ht : ∀ k, ∑ b with c b = k, r * w < d.t k) :
-    ∃ H : Fin m → Set RenamingSeq, UltrafilterFilterAtTopUniformOnData.ProjectiveVarietiesPairwiseCondition H ∧
+    ∃ H : Fin m → Set RenamingSeq, UltrafilterFilterAtTopUniformOnData.IsDisjointBlockStabilizerFamily H ∧
       ∀ b, ∀ g ∈ H b, ∀ α, d.detEqFromCols α = c b → R.RealZMODCondition (fun i => u b i ^ r) (d.Z α) (g • d.Z α) := by
   refine UltrafilterFilterAtTopUniformOnData.existsProjectiveVarietiesReal_2 (fun α => (d.hElimGt (d.detEqFromCols α)).1 ⟨α, rfl⟩) d.detEqFromCols c (fun b i => u b i ^ r) ?_
     (d.valuationIdentity_2 (fun k i => ∏ b with c b = k, u b i ^ r) (fun k i => ?_) fun k => ?_)
@@ -74,7 +74,7 @@ theorem mulLeCard_2 (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFu
 theorem mvPolynomialIdentity_10 (W : ConeActMulActionDepthData R) {𝔖 : Set (ℕ → ℝ)} {Ps : ℕ → Finset ℕ} (hIcoInclusion : ∀ i, Ps i ⊆ R.subInProof i)
     (hgood : ∀ P : ℕ → ℕ, (∀ᶠ i in (R.U : Filter ℕ), P i ∈ Ps i) → W.ValuationCondition 𝔖 P)
     (ok : (valuationSubringInProof.fin fun i => ∏ P ∈ Ps i, P).SubringLamCondition R) {σ : Type} [Fintype σ] (hσ : Fintype.card σ ≤ 2)
-    {z : σ → ℕ → ℝ} (hz : ∀ α, ConeActMulActionDepthData.StepShiftsMem R 𝔖 (z α) ∧ 0 < R.logHeightLeFinrank_2 (z α)) {Z : σ → submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 Z z)
+    {z : σ → ℕ → ℝ} (hz : ∀ α, ConeActMulActionDepthData.StepShiftsMem R 𝔖 (z α) ∧ 0 < R.scaledUltralimit (z α)) {Z : σ → IntVariableSeq} (h : R.LocMeasureCondition_2 Z z)
     {r : ℕ} (hr : 0 < r) (G : Subgroup RenamingSeq)
     (hG : ∀ g ∈ G, ∀ α, R.RealZMODCondition (fun i => (∏ P ∈ Ps i, P) ^ r) (Z α) (g • Z α)) :
     ∃ p : W.B (.fin fun i => ∏ P ∈ Ps i, P), (∀ g ∈ G, g • p = p) ∧

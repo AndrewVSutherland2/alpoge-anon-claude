@@ -82,7 +82,7 @@ theorem toRingHomIdentity (k1Impl L : IntermediateField ℚ ℂ) {n : ℕ} (x : 
     ∃ P : Polynomial ℂ, P ≠ 0 ∧ P.natDegree ≤ G.totalDegree ∧ (∀ j, P.coeff j ∈ L) ∧
       P.eval (x l) = aeval x G := by
   classical
-  obtain ⟨f, hfX, hfC, rEqZero⟩ : ∃ f : Fin n → Polynomial ℂ, f l = Polynomial.X ∧
+  obtain ⟨f, hfX, hfC, argumentInProof_438⟩ : ∃ f : Fin n → Polynomial ℂ, f l = Polynomial.X ∧
       (∀ s, f (g s) = Polynomial.C (x (g s))) ∧ ∀ j, j ≠ l → (¬ ∃ s, g s = j) → f j = 0 :=
     ⟨fun j => if j = l then Polynomial.X else if ∃ s, g s = j then Polynomial.C (x j) else 0,
       by simp, fun s => by simp [hl s], fun j h1 h2 => by simp [h1, h2]⟩
@@ -91,13 +91,13 @@ theorem toRingHomIdentity (k1Impl L : IntermediateField ℚ ℂ) {n : ℕ} (x : 
     · rw [h1, hfX]; exact Polynomial.natDegree_X_le
     by_cases h2 : ∃ s, g s = j
     · obtain ⟨s, rfl⟩ := h2; rw [hfC, Polynomial.natDegree_C]; exact zero_le_one
-    · rw [rEqZero j h1 h2, Polynomial.natDegree_zero]; exact zero_le_one
+    · rw [argumentInProof_438 j h1 h2, Polynomial.natDegree_zero]; exact zero_le_one
   have hFLNePolynomial : ∀ j, f j ∈ Polynomial.lifts (algebraMap L ℂ) := fun j => by
     by_cases h1 : j = l
     · rw [h1, hfX]; exact Polynomial.X_mem_lifts _
     by_cases h2 : ∃ s, g s = j
     · obtain ⟨s, rfl⟩ := h2; rw [hfC]; exact Polynomial.C_mem_lifts (algebraMap L ℂ) ⟨_, hxL s⟩
-    · rw [rEqZero j h1 h2]; exact zero_mem _
+    · rw [argumentInProof_438 j h1 h2]; exact zero_mem _
   have hexpImpl : aeval f G = ∑ d ∈ G.support, Polynomial.C (G.coeff d) * ∏ i ∈ d.support, f i ^ d i := by
     rw [aeval_def, eval₂_eq, Polynomial.algebraMap_eq]
   refine ⟨aeval f G, ?_, ?_, ?_, ?_⟩

@@ -68,14 +68,14 @@ lemma bound {E : Type} [Field E] [NumberField E] (hdpImpl : CharZeroFaithfulSMul
   · rw [← h0]
     exact mul_nonneg (mul_nonneg (Real.exp_pos _).le (Real.rpow_pos_of_pos hradImpl _).le)
       (Real.rpow_nonneg (abs_nonneg _) _)
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl; exact (mem_rootSet'.mp hz1Impl).1 (Polynomial.map_zero _)
-  have hA0Impl : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.mpr rEqZero
+  have hA0Impl : f.leadingCoeff ≠ 0 := leadingCoeff_ne_zero.mpr argumentInProof_438
   have hZE : (algebraMap ℚ E).comp (algebraMap ℤ ℚ) = algebraMap ℤ E := RingHom.ext_int _ _
   obtain ⟨α, hα⟩ := existsNatDegree_2 f hs
   have hInjectiveEqRingHom_2 : Function.Injective (algebraMap ℤ E) := RingHom.injective_int _
   have hInjectiveEqAlgebraMap_5 : Function.Injective (algebraMap ℚ E) := (algebraMap ℚ E).injective
-  obtain ⟨-, polynomialInProof_117⟩ := hdpImpl ℤ E f f.natDegree α rEqZero hα
+  obtain ⟨-, polynomialInProof_117⟩ := hdpImpl ℤ E f f.natDegree α argumentInProof_438 hα
   set P := ∏ i, ∏ j ∈ Finset.Ioi i, (α i - α j) ^ 2 with hPdef
   have hP : P ≠ 0 := by
     intro h
@@ -203,8 +203,8 @@ lemma bound {E : Type} [Field E] [NumberField E] (hdpImpl : CharZeroFaithfulSMul
   have hLogBound : (0 : ℝ) < N := Nat.cast_pos.mpr hN
   have hCastPosIdentity : 0 < |(q : ℝ)| := abs_pos.mpr (Rat.cast_ne_zero.mpr hq)
   have hH := mulHeight_pos x
-  have differentiableOnEqExp := Real.log_le_log (by positivity) hmainImpl
-  rw [Real.log_pow, Real.log_pow, Real.log_div (by positivity) hCastPosIdentity.ne', Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (by positivity) hmainImpl
+  rw [Real.log_pow, Real.log_pow, Real.log_div (by positivity) hCastPosIdentity.ne', Real.log_pow] at argumentInProof_397
   rw [hdiff, div_le_iff₀ hn] at logInProof_157
   set L := Real.log (idealMembership (f.leadingCoeff * f.discr)) with hL
   set K := (1 + ε) * L + argumentInProof_141 with hK

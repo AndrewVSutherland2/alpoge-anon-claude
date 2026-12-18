@@ -31,10 +31,10 @@ private theorem castRingHomEqIsCoprime (f : ℤ[X]) (hf : 3 ≤ castRingHomRootM
   have hmapImpl : g.map (algebraMap ℚ ℂ) = f.map (Int.castRingHom ℂ) := by
     rw [hg, Polynomial.map_map]
     congr 1
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp [castRingHomRootMultiplicity] at hf
-  have hg0 : g ≠ 0 := (Polynomial.map_ne_zero_iff (Int.castRingHom ℚ).injective_int).mpr rEqZero
+  have hg0 : g ≠ 0 := (Polynomial.map_ne_zero_iff (Int.castRingHom ℚ).injective_int).mpr argumentInProof_438
   set s := normalizedFactors g
   obtain ⟨u, hu⟩ := prod_normalizedFactors hg0
   have hprodImpl : s.prod = (∏ q ∈ s.toFinset with s.count q = 1, q) *

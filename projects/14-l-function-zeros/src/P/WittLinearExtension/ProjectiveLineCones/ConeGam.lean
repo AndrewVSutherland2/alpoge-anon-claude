@@ -33,7 +33,7 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D
 
 
 theorem rangeImageSubring {a : FinSignTypeAttributeData r} (ha : MeasurableConditionCondition 1 a) (ι : ℕ ↪ ℕ) (w : SpecAlgebraicClosureCarrier) :
-    (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).subringInProof_3 (coneRev S 1 a (submoduleZMod_53 ι r) w) := by
+    (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).subringInProof_3 (coneRev S 1 a (submoduleZMod_53 ι r) w) := by
   have hfix := submoduleMatrix_22 S ha (IsOpenIsDenseTheory.subgroupZModFinrankIdentity (p := p) (ι := ι) (r := r)) w
   have hDepPos_3 : DependsOn (submoduleZMod_53 (p := p) ι r) ((coordIndices (p ^ (0 + 1)) ι (r + 1) : Finset MixedAlphabetIndex) : Set MixedAlphabetIndex) := by
     intro x y h
@@ -43,7 +43,7 @@ theorem rangeImageSubring {a : FinSignTypeAttributeData r} (ha : MeasurableCondi
   exact LevelLift.subringIff.2 (hfix.renamingZIdentity hDepPos_3)
 
 theorem zMod_8 {a b : FinSignTypeAttributeData r} (ha : MeasurableConditionCondition 1 a) (hb : MeasurableConditionCondition 1 b) (ι : ℕ ↪ ℕ) (w : SpecAlgebraicClosureCarrier) {y : W.M.F}
-    (hy : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).subalgebraMvPolynomial W y) :
+    (hy : (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).InvSmulStepsMemDisjointStepClosure W y) :
     coneRev S 1 (a + b) (submoduleZMod_53 ι r) w ⊞₂ y = coneRev S 1 a (submoduleZMod_53 ι r) w ⊞₂ (coneRev S 1 b (submoduleZMod_53 ι r) w ⊞₂ y) := by
   have hZImpl : IsUniformLocal (submoduleZMod_53 (p := p) ι r) := IsOpenIsDenseTheory.subgroupZModFinrankIdentity (p := p) (ι := ι) (r := r)
   have hsmImpl : ∀ (c : ℝ≥0) (t : FinSignTypeAttributeData r), MeasurableConditionCondition 1 t → MeasurableConditionCondition 1 (c • t) := by
@@ -73,10 +73,10 @@ theorem zMod_8 {a b : FinSignTypeAttributeData r} (ha : MeasurableConditionCondi
           exact add_le_add (h3 m μ) (h3Impl m μ)
         · simp only [Pi.add_apply, h4 m hm, h4Impl m hm, add_zero]
       exact ⟨t + t', httImpl, (addIdentity_40 S ht ht' hZImpl w).symm⟩
-  have hN : ∀ x ∈ K, IsPolarToInvariants x ∧ (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).subringInProof_3 x := by
+  have hN : ∀ x ∈ K, IsPolarToInvariants x ∧ (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).subringInProof_3 x := by
     rintro x ⟨t, ht, rfl⟩
     exact ⟨matrixCondition_10 S ht hZImpl w, rangeImageSubring S ht ι w⟩
-  have h0 : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).subalgebraMvPolynomial W (0 : W.M.F) := (FamElimInrDepNilData.isClosedInProof_4 _).1.zero
+  have h0 : (RenamedBlock.ofFinset (coordIndices (p ^ (0 + 1)) ι (r + 1))).InvSmulStepsMemDisjointStepClosure W (0 : W.M.F) := (RenamedBlock.isClosedInProof_4 _).1.zero
   have h := (distIdentity_23 hK hN ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩ h0 hy).2.2
   rw [boxEqTop, xIdentity] at h
   rw [addIdentity_40 S ha hb hZImpl w, h]

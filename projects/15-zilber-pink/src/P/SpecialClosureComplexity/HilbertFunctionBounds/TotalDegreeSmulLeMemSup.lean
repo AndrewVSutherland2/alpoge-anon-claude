@@ -81,7 +81,7 @@ theorem arithmeticInProof_99 {M' d' : ℕ} (h : endInProof_3 D (D.subMembership 
 theorem supIdentity {S : EvenAevalIdentityValuationData} (polynomialMvPolynomial : InvariantKernel.EtaleCoordinatesCondition S) (c : InvariantKernel.PlaceValuationIdentityCondition D) : ∃ w r z Δ, RankMatrixCondition D 3 w (r := r) z Δ := by
   obtain ⟨_, _, _, h⟩ := polynomialMvPolynomial D c D.n
   obtain ⟨_, _, _, _, _, _, _, _, c⟩ := c
-  obtain ⟨w, e, -⟩ := (h D 1 ((isKillingDistinct D.L ℤ).det.natAbs + 3) 3 c.cut.existsMvPolynomialIdeal.1 le_rfl ⟨⟨1, one_pos, by omega, fun i j => by
+  obtain ⟨w, e, -⟩ := (h D 1 ((killingMatrix D.L ℤ).det.natAbs + 3) 3 c.cut.existsMvPolynomialIdeal.1 le_rfl ⟨⟨1, one_pos, by omega, fun i j => by
     rw [one_apply]; split_ifs <;> rfl⟩, by simp, by simp, fun y m => Set.mem_of_eq_of_mem ((congrArg (· *ᵥ y) matrixEqOne).trans
       (one_mulVec y)) m, by simp, fun v _ => Submodule.subset_span ⟨1, v, by simp, by simp⟩⟩ three_pos dvd_rfl le_add_self).1
   exact ⟨w, _, _, _, e⟩
@@ -154,7 +154,7 @@ theorem supIdentityPowBound (cn : AutomorphicForms.BasisAevalIdentityCondition) 
   obtain ⟨c1, existsIsUnitFactorial_2⟩ := existsIsUnitFactorial_2 D
   obtain ⟨c2, el⟩ := el D
   obtain ⟨c3Impl, fx⟩ := fx D.n 1
-  obtain ⟨s, hs⟩ := Finite.exists_le fun p : Fin D.n × Fin D.n => (isKillingDistinct D.L ℤ p.1 p.2).natAbs
+  obtain ⟨s, hs⟩ := Finite.exists_le fun p : Fin D.n × Fin D.n => (killingMatrix D.L ℤ p.1 p.2).natAbs
   obtain ⟨Y, hY, pYImpl⟩ : ∃ Y : ℕ → ℕ, (∀ T, Y T = (PP.sup C * T ^ 2 + D.n + 2) ^ c1) ∧ HFCondition Y := ⟨_, fun _ => rfl, by
     repeat' first | exact .idImpl | exact .coeffEqSupport _ | apply HFCondition.add | apply HFCondition.mul | apply HFCondition.pow⟩
   obtain ⟨e, he⟩ := HFCondition.le (f := fun T => (Δ + D.n) ^ (4 * D.n) * (Δ + T * (3 * ((D.n * (Y T * (D.n * (s * Y T))) + 2) ^ c2) ^ 2) + 2) ^ c3Impl)

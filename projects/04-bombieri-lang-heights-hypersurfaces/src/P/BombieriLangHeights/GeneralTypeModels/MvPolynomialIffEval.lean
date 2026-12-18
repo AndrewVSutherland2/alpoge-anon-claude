@@ -11,7 +11,7 @@ theorem mvPolynomialIffEval (mono : ProjectiveHeights.MvPolynomialAlgebraicIndep
       P fun g => ack (m + 5) (g + 5) := by
   have k := ProjectiveHeights.jumpAck_5 hm
   have k' := ProjectiveHeights.jumpAck_5 (hm.trans m.le_succ)
-  have hK' : ValuationCondition (ack (m + 1))^[5] := valuationConditionAck (by omega)
+  have hK' : IsGrowthFunction (ack (m + 1))^[5] := valuationConditionAck (by omega)
   have up : ∀ b, jump (ack m)^[5] b ≤ (ack (m + 1))^[5] b := jumpLeAck_2 (by omega) fun _ => le_rfl
   have top : ∀ b, jump (jump (jump (ack (m + 1))^[5])) b ≤ ack (m + 5) (b + 5) := fun b =>
     (jumpLeAck_2 (by omega) (jumpLeAck_2 (by omega) (jumpLeAck_2 (m := m + 1) (by omega) fun _ => le_rfl)) b).trans
@@ -23,7 +23,7 @@ theorem mvPolynomialIffEval (mono : ProjectiveHeights.MvPolynomialAlgebraicIndep
   generalize (ack (m + 1))^[5] = K at *
   have hG := k.good
   have singleMembership := hG.liftInProof_3 1 fun _ h => countableEqEval levels (fun n hn => Nat.mul_pos hn (Nat.two_pow_pos _))
-    (fun n => hG.up (hG.mulLeMax (hG.bLePow 5 n) (hG.powLeExp (hG.powLeExp (hG.add_memInProof (hG.bLePow 2 n)
+    (fun n => hG.up (hG.mul_le_iterate_succ (hG.le_iterate 5 n) (hG.powLeExp (hG.powLeExp (hG.add_le_iterate_succ (hG.le_iterate 2 n)
       (le_trans (by norm_num) (hG.powBoundInProof_7 n)))))) (by norm_num)) h (le.at hG 1)
   have hH := k'.good.jumpImpl
   have evalIdentity_4 := hH.liftInProof_3 0 fun _ h => canonicalHeightsOneNeZero k'.good k'.good.xLeJump h k'.bGt k'.algebraicIndependentGtIdeal

@@ -18,7 +18,7 @@ import P.AbcPolynomialMethod.DerivativeIdealElimination.Elim
 namespace Arithmetic.One
 open Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.ModelProximityRelations Arithmetic.Variants.Toolkit
 
-theorem unfoldPassHcalcCard (a : ℕ) : ChainLiftValidData (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) :=
+theorem unfoldPassHcalcCard (a : ℕ) : HoldsAbove (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) :=
   bGtCardMembership arithmeticInProof_17 succIterateSuccApply hstepAevalHstepHsize unfoldPass hcalcCard_3
     hstepWide hstepNumBound trueGtMerge powBoundArithmetic addBoundSuccPos
     hstepLogBound liftHstep clearElim AbcPolynomialMethod.cardConditionArithmetic_2 blockSizeInProof

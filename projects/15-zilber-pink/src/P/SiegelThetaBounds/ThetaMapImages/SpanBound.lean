@@ -59,7 +59,7 @@ theorem spanBound_4 : SubmoduleConditionTorsionPoints := by
   have hValuePos_3 := hs.1
   have PP : P ≤ (C.r 3 + 1) * P := Nat.le_mul_of_pos_left P (Nat.succ_pos _)
   rw [add_mul _ 1 (_ ^ c), one_mul] at hd
-  refine (PostCarrier.cardInProof_36 (W := submoduleResidueField C ζ m₀ m (d + c) B η y v) (n := ((C.r 3 + 1) * P) ^ c)
+  refine (CoveredUpToLogMass.cardInProof_36 (W := submoduleResidueField C ζ m₀ m (d + c) B η y v) (n := ((C.r 3 + 1) * P) ^ c)
     (b := η / ((C.r 3 + 1) * P : ℕ) + (((C.r 3 + 1) * P) ^ c : ℕ)) (fun c₀ p => C.θ 3 y c₀ ≠ 0 ∧ p.Prime ∧ ∃ O : ValuationSubring ℂ,
       O.valuation (p : ℂ) < 1 ∧ (∀ c, totalDegreeEqAeval (C.θ 3) c₀ y c ∈ O) ∧ ∀ T ∈ C.𝒯 3, O.valuation (∏ c ∈ T, totalDegreeEqAeval (C.θ 3) c₀ y c) < 1)
     (by positivity) (fun p b => ?_) fun c₀ s ⟨p, b⟩ g => ?_).mono (fun _ => id) (by rw [Fintype.card_fin]; omega) ?_

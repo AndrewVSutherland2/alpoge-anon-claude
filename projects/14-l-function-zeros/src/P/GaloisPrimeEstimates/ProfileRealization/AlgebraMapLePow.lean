@@ -28,11 +28,11 @@ theorem distLeCard_4 (w : PairMemDomUpperData L) {A : σ → ℕ → ℝ → ℝ
 end Core
 
 theorem algebraMapLePow (w : PairMemDomUpperData L) {S G : ℝ} (hS : 100 ≤ S) (hc : w.algebraMapInProof ≤ S) (hG : 1 ≤ G)
-    (differentiableOnEqExp : Real.log G ≤ S) {N : ℕ} (hN : (N : ℝ) ≤ 2 * S ^ 20) :
+    (argumentInProof_397 : Real.log G ≤ S) {N : ℕ} (hN : (N : ℝ) ≤ 2 * S ^ 20) :
     400 * w.algebraMapInProof * (N : ℝ) * (S ^ 3 + 1) * Real.log (G ^ 2) ≤ S ^ 30 :=
   by
   have hS0 : 0 < S := by linarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log G := Real.log_nonneg hG
+  have argumentInProof_405 : 0 ≤ Real.log G := Real.log_nonneg hG
   have hl : Real.log (G ^ 2) ≤ 2 * S := by rw [Real.log_pow]; push_cast; linarith
   have hl2Impl : 0 ≤ Real.log (G ^ 2) := by rw [Real.log_pow]; positivity
   have h3 : S ^ 3 + 1 ≤ 2 * S ^ 3 := by

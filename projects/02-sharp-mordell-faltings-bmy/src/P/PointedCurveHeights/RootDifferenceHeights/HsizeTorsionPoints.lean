@@ -68,7 +68,7 @@ open hsizeTorsionPoints in
 theorem hsizeTorsionPoints : LiftConditionCurvesCondition_2 := by
   intro hsize hMulBoundIdentity_9 G G' hL hw g d torsionPoints hd f hf hD x y V hxy hV hV0
   have hw' := hw g d torsionPoints
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hf
     omega
@@ -83,7 +83,7 @@ theorem hsizeTorsionPoints : LiftConditionCurvesCondition_2 := by
       rw [hMvPolynomial_6, Finset.prod_eq_zero (Finset.mem_univ i) h, mul_zero]
     exact_mod_cast this
   obtain ⟨a, b, hab⟩ := hMulBoundIdentity_9 d (by omega) α x y hNeInProof
-  obtain ⟨-, hdisc⟩ := Arithmetic.MilnorWood.CoversAndRothBounds.hrootsInjective ℤ ℂ f d α rEqZero hα
+  obtain ⟨-, hdisc⟩ := Arithmetic.MilnorWood.CoversAndRothBounds.hrootsInjective ℤ ℂ f d α argumentInProof_438 hα
   set P := ∏ i, ∏ j ∈ Finset.Ioi i, ‖α i - α j‖ with hPdef
   have hsq : √|(f.discr : ℝ)| = |(f.leadingCoeff : ℝ)| ^ (d - 1) * P := by
     have h1 : |(f.discr : ℝ)| = (|(f.leadingCoeff : ℝ)| ^ (d - 1) * P) ^ 2 := by
@@ -93,7 +93,7 @@ theorem hsizeTorsionPoints : LiftConditionCurvesCondition_2 := by
       rw [this, mul_pow, ← pow_mul, show 2 * d - 2 = (d - 1) * 2 by omega, hPdef]
       simp_rw [Finset.prod_pow]
     rw [h1, Real.sqrt_sq (by positivity)]
-  obtain ⟨-, -, hM, -⟩ := hsize d f rEqZero hf
+  obtain ⟨-, -, hM, -⟩ := hsize d f argumentInProof_438 hf
   have hM' := hM α hα
   have hDiscrDistinct_2 : p.discr ≠ 0 := hDiscrEqOne ▸ hD
   have hdiam := (hw' p hg hDiscrDistinct_2 (β a) (hβ a) (β b) (hβ b)).2

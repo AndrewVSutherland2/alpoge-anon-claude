@@ -17,7 +17,7 @@ private theorem finrankFinrankPos_45 (hPL : NumberFieldPlaceCondition) {G G' : �
   obtain ⟨hcard, hg1, hdle, h7, hLeAddLeftIdentity_3, hfin⟩ := LogJacobianPlaceSumBound.powLeLog_3 hL g (finrank ℚ F) hd
   obtain ⟨hfinite, hNcardEqBy⟩ := LogJacobianPlaceSumBound.framesLePow hG hC hP
   let : Fintype (LogJacobianPlaceSumBound.frames g P T) := hfinite.fintype
-  have hgg : g ≤ G^[2] (g + finrank ℚ F) := by have := hG.valuationStrictBound_2 (g + 1); omega
+  have hgg : g ≤ G^[2] (g + finrank ℚ F) := by have := hG.lt_apply (g + 1); omega
   have hcardB : Fintype.card (LogJacobianPlaceSumBound.frames g P T) ≤ G^[2] (g + finrank ℚ F) := by
     rw [← Nat.card_eq_fintype_card, Nat.card_coe_set_eq]
     exact hNcardEqBy.trans hcard
@@ -45,7 +45,7 @@ private theorem hcardFinrank_2 (hPL : NumberFieldPlaceCondition) {G G' : ℕ →
   obtain ⟨hcard, hg1, h7, hLeAddLeftIdentity_3, hfin⟩ := LogJacobianPlaceSumBound.powLeLog_2 hL g (finrank ℚ F)
   obtain ⟨hfinite, hNcardEqBy⟩ := LogJacobianPlaceSumBound.framesLePow hG hC hP
   let : Fintype (LogJacobianPlaceSumBound.frames g P T) := hfinite.fintype
-  have hgg : g ≤ G^[2] (g + 1) := by have := hG.valuationStrictBound_2 (g + 1); omega
+  have hgg : g ≤ G^[2] (g + 1) := by have := hG.lt_apply (g + 1); omega
   have hcardB : Fintype.card (LogJacobianPlaceSumBound.frames g P T) ≤ G^[2] (g + 1) := by
     rw [← Nat.card_eq_fintype_card, Nat.card_coe_set_eq]
     exact hNcardEqBy.trans hcard
@@ -63,7 +63,7 @@ private theorem hcardFinrank_2 (hPL : NumberFieldPlaceCondition) {G G' : ℕ →
       one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right hgg 1)
     have hmul := mul_le_mul_of_nonneg_right hdivImpl hH
     have hL0Impl := logNonneg F
-    have differentiableOnEqExp : 0 ≤ Real.log (g.factorial : ℝ) :=
+    have argumentInProof_397 : 0 ≤ Real.log (g.factorial : ℝ) :=
       Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (Nat.factorial_ne_zero g))
     have h1 := mul_le_mul_of_nonneg_right hfin (by linarith : (0 : ℝ) ≤ 1 + Real.log |(discr F : ℝ)|)
     have h2 : 0 ≤ 2 * (finrank ℚ F : ℝ) * Real.log (g.factorial : ℝ) * Real.log |(discr F : ℝ)| := by positivity

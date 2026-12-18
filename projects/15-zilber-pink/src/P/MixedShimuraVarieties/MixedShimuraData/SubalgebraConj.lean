@@ -17,7 +17,7 @@ set_option autoImplicit false
 namespace MixedShimura.SiegelModel
 
 theorem ptsSubfieldIff (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (y : SubgroupZModSpanIdentityDerivation) : MatrixMatrixCondition_3 :=
-  have pt := SiegelModel.pts a
+  have pt := SiegelModel.mem_periodPoints_and_domain_iff a
   have b := toAffinePoint a.l.extInProof_7
   have t := subringCoefficientNormMap a b pt
   have f := vEqZero b a.l.extInProof_7 a.l.extInProof_9 pt IsSymmSubCondition.spanBoundPiNormLeIffOfNonneg

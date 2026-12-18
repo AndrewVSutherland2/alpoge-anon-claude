@@ -19,7 +19,7 @@ theorem hyHR : HeightTransferCondition_26 := by
   have d2 : dist (A.resInProof P y') (S.mvPolynomialEqAeval w b P E) ≤ e' := h2.2 E hE
   have heImpl : 0 ≤ e' := dist_nonneg.trans d2
   have hL := hEvalGtElim S P w E hP h1.1 hE.1
-  obtain ⟨hdist, hna, charZeroSubEqZero, hgam⟩ := hL.metric a b
+  obtain ⟨hdist, hna, argumentInProof_395, hgam⟩ := hL.metric a b
   obtain ⟨-, hnb, hmb, -⟩ := hL.metric b a
   have key : ∀ x z : (A.finrankBound P).M.F, |radius x - radius z| ≤ dist x z := fun x z => abs_dist_sub_le x z 0
   have hENNRealGt : ArithmeticProofFramework.totalRank ((A.finrankBound P).M.Sub Unit) = 1 := (A.finrankBound P).mass
@@ -31,7 +31,7 @@ theorem hyHR : HeightTransferCondition_26 := by
     have t := L2Filtration.subLeDist_2 hENNRealGt (A.resInProof P x) (S.mvPolynomialEqAeval w u P E)
     rw [A.resIdentity_2, hu, sub_zero] at t
     exact t.trans hx
-  have hymImpl := spanUniv_33 y e a charZeroSubEqZero d1
+  have hymImpl := spanUniv_33 y e a argumentInProof_395 d1
   have hMIdentity_2 := spanUniv_33 y' e' b hmb d2
   have evalBoundInProof : dist (A.resInProof P y) (A.resInProof P y') ≤ dist y y' := by
     simpa using (A.distBound_3 P).dist_le_mul y y'
@@ -67,7 +67,7 @@ theorem hyHR : HeightTransferCondition_26 := by
       rw [show y.shiftByNegFirstMoment = y.shift (-y.firstMoment) from rfl, A.resIdentity_9, ← A.resIdentity_2 P y]
       rfl
     have hz : (S.mvPolynomialEqAeval w a P E).shiftByNegFirstMoment = S.mvPolynomialEqAeval w a P E := by
-      rw [show (S.mvPolynomialEqAeval w a P E).shiftByNegFirstMoment = (S.mvPolynomialEqAeval w a P E).shift (-(S.mvPolynomialEqAeval w a P E).firstMoment) from rfl, charZeroSubEqZero,
+      rw [show (S.mvPolynomialEqAeval w a P E).shiftByNegFirstMoment = (S.mvPolynomialEqAeval w a P E).shift (-(S.mvPolynomialEqAeval w a P E).firstMoment) from rfl, argumentInProof_395,
         neg_zero]
       simp
     rw [← A.resIdentity_3 P y.shiftByNegFirstMoment, hc, ← hna, ← hz]

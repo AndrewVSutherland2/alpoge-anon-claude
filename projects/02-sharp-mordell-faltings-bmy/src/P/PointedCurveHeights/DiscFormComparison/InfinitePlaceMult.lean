@@ -1,4 +1,4 @@
-import P.PointedCurveHeights.DiscFormComparison.AvoidsCenters2
+import P.PointedCurveHeights.DiscFormComparison.PolarFormBoundSteps
 
 noncomputable section
 

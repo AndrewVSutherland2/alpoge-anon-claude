@@ -1,24 +1,24 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.MvPolynomialMatrixShift
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.PlanarTensorFamilyShift
 
 @[expose] public section
 
 open Finset
 noncomputable section
-namespace ArithmeticProofFramework.FlatRealization.mvPolynomialMatrix
+namespace ArithmeticProofFramework.FlatRealization.PlanarTensorFamily
 variable {A B ι : Type} {P : A → Type} {P' : B → Type} [∀ ω, Fintype (P ω)] [∀ ω, Fintype (P' ω)]
 
-def IndexMatrixCondition (e : mvPolynomialMatrix A) (n : ∀ ω, P ω → ∀ l, e.X l) (c : ∀ ω, P ω → ℚ) : Prop :=
+def IndexMatrixCondition (e : PlanarTensorFamily A) (n : ∀ ω, P ω → ∀ l, e.X l) (c : ∀ ω, P ω → ℚ) : Prop :=
   ∀ ω x, e.T ω x = ∑ p, aevalIdentity_3 (x = n ω p) * c ω p
 
-theorem IndexMatrixCondition.self (e : mvPolynomialMatrix A) : e.IndexMatrixCondition (fun _ y => y) e.T := fun ω x => (aevalIdentityIdentity_7 x (e.T ω)).symm
+theorem IndexMatrixCondition.self (e : PlanarTensorFamily A) : e.IndexMatrixCondition (fun _ y => y) e.T := fun ω x => (aevalIdentityIdentity_7 x (e.T ω)).symm
 
-def algebraicIndependentAlgebraic (e : mvPolynomialMatrix A) (f : mvPolynomialMatrix B) (x : ∀ l, e.X l) (y : ∀ l, f.X l) : ∀ l, (e.mul f).X l := Sum.rec x y
+def algebraicIndependentAlgebraic (e : PlanarTensorFamily A) (f : PlanarTensorFamily B) (x : ∀ l, e.X l) (y : ∀ l, f.X l) : ∀ l, (e.mul f).X l := Sum.rec x y
 
-theorem addIdentity_195 (e : mvPolynomialMatrix A) (f : mvPolynomialMatrix B) (x y) : (e.mul f).supportLeUniv (algebraicIndependentAlgebraic e f x y) = e.supportLeUniv x + f.supportLeUniv y := inlIdentity_4 ..
+theorem addIdentity_195 (e : PlanarTensorFamily A) (f : PlanarTensorFamily B) (x y) : (e.mul f).totalWeight (algebraicIndependentAlgebraic e f x y) = e.totalWeight x + f.totalWeight y := inlIdentity_4 ..
 
-theorem IndexMatrixCondition.mul {e : mvPolynomialMatrix A} {f : mvPolynomialMatrix B} {n c n' c'} (h : e.IndexMatrixCondition (P := P) n c) (h' : f.IndexMatrixCondition (P := P') n' c') :
+theorem IndexMatrixCondition.mul {e : PlanarTensorFamily A} {f : PlanarTensorFamily B} {n c n' c'} (h : e.IndexMatrixCondition (P := P) n c) (h' : f.IndexMatrixCondition (P := P') n' c') :
     (e.mul f).IndexMatrixCondition (P := fun ω => P ω.1 × P' ω.2) (fun ω p => algebraicIndependentAlgebraic e f (n ω.1 p.1) (n' ω.2 p.2))
       fun ω p => c ω.1 p.1 * c' ω.2 p.2 := fun ω x => by
   refine (congrArg₂ (· * ·) (h _ _) (h' _ _)).trans ((sum_mul_sum ..).trans ?_)
@@ -30,18 +30,18 @@ theorem IndexMatrixCondition.mul {e : mvPolynomialMatrix A} {f : mvPolynomialMat
   · rintro rfl
     exact ⟨rfl, rfl⟩
 
-theorem IndexMatrixCondition.detEqFromCols [Fintype ι] {a : ι → mvPolynomialMatrix A} {P : ι → A → Type} [∀ i ω, Fintype (P i ω)]
+theorem IndexMatrixCondition.detEqFromCols [Fintype ι] {a : ι → PlanarTensorFamily A} {P : ι → A → Type} [∀ i ω, Fintype (P i ω)]
     {n : ∀ i ω, P i ω → ∀ l, (a i).X l} {c : ∀ i ω, P i ω → ℚ}
     (h : ∀ i, (a i).IndexMatrixCondition (P := P i) (n i) (c i)) :
-    (detEqFromCols a).IndexMatrixCondition (P := fun ω => P ω.1 ω.2) (fun ω p => supIdentity a ω.1 (n ω.1 ω.2 p)) fun ω => c ω.1 ω.2 := fun ω x => by
+    (glue a).IndexMatrixCondition (P := fun ω => P ω.1 ω.2) (fun ω p => supIdentity a ω.1 (n ω.1 ω.2 p)) fun ω => c ω.1 ω.2 := fun ω x => by
   simp only [supIdentityIdentity_2, h ω.1 ω.2, mul_sum]
   rw [sum_comm]
   refine sum_congr rfl fun p _ => ?_
   simp only [mul_left_comm (aevalIdentity_3 (x = supIdentity a ω.1 _)), aevalIdentityIdentity_8]
 
-theorem IndexMatrixCondition.detLog {e e' : mvPolynomialMatrix A} {m n c} (h : e.IndexMatrixCondition (P := P) m c) (h' : e'.IndexMatrixCondition n c)
+theorem IndexMatrixCondition.detLog {e e' : PlanarTensorFamily A} {m n c} (h : e.IndexMatrixCondition (P := P) m c) (h' : e'.IndexMatrixCondition n c)
     (hdetImpl : ∀ l ω p ω' p', (∀ l', e'.d l' = e.d l → n ω p l' = n ω' p' l') → m ω p l = m ω' p' l)
-    (hw : ∀ ω p, e.supportLeUniv (m ω p) ≤ e'.supportLeUniv (n ω p)) : e.Loc e' := by
+    (hw : ∀ ω p, e.totalWeight (m ω p) ≤ e'.totalWeight (n ω p)) : e.Loc e' := by
   let R (l : e.L) (x : ∀ l, e.X l) (x' : ∀ l, e'.X l) : Prop :=
     ∃ ω p, (∀ l', e'.d l' = e.d l → x' l' = n ω p l') ∧ x l = m ω p l
   have hR (x ω p) : (∀ l, R l x (n ω p)) ↔ x = m ω p :=
@@ -55,4 +55,4 @@ theorem IndexMatrixCondition.detLog {e e' : mvPolynomialMatrix A} {m n c} (h : e
   · obtain rfl := (hR _ _ _).1 (aevalIdentityIffP.1 hx)
     exact hw ω p
 
-end ArithmeticProofFramework.FlatRealization.mvPolynomialMatrix
+end ArithmeticProofFramework.FlatRealization.PlanarTensorFamily

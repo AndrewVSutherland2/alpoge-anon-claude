@@ -11,7 +11,7 @@ variable {G : ℕ → ℕ}
 def SectionsConesFramesSeparatesData (G : ℕ → ℕ) : Prop := SizeCalculus.ModelCondition G ∧ SizeCalculus.MatrixMvPolynomialCondition_2 G ∧ NumberFieldQuotOfSizeCondition G ∧ MvPolynomialCardCondition_9 G ∧ SizedCardCondition G ∧
   SizedCharZeroCondition G ∧ FamAlgOfSizeCondition G ∧ FamGenCondition G ∧ FamGenCondition_2 G ∧ PairQuotOfSizeCondition G
 
-def CardConditionCondition_18 : Prop := ∀ G G', ClosedConditionDimCondition 4 G G' → CardCondition_16 G → SectionsConesFramesSeparatesData G'
+def CardConditionCondition_18 : Prop := ∀ G G', JumpLift 4 G G' → CardCondition_16 G → SectionsConesFramesSeparatesData G'
 
 def LocalImpl (G : ℕ → ℕ) : Prop := SectionsConesFramesSeparatesData G ∧ DerivationValuationCondition G ∧ EtaleCoordinatesCardCondition_3 G ∧ EtaleCoordinatesCardCondition_4 G ∧ EtaleCoordinatesDerivationCondition G ∧
   EtaleCoordinatesPrimesCondition_4 G ∧ EtaleCoordinatesDerivationCondition_10 G ∧ EtaleCoordinatesPrimesCondition_8 G ∧ EtaleCoordinatesPrimesCondition_5 G ∧ SubmoduleCondition_12 G ∧
@@ -117,8 +117,8 @@ structure LevelAdjoinHeightExpansionData : Prop where
   expansionInProof_3 : LiftDualConditionCondition_4
   impArithmeticGt : DualConditionCondition_5
 
-theorem jumpLocal (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpansionData) (h₀ : ValuationCondition G) (polyInProof_5 : ChainLiftValidData G^[99 ^ 0] SectionsConesFramesSeparatesData) :
-    ChainLiftValidData (jump^[4] G) LocalImpl := by
+theorem jumpLocal (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpansionData) (h₀ : IsGrowthFunction G) (polyInProof_5 : HoldsAbove G^[99 ^ 0] SectionsConesFramesSeparatesData) :
+    HoldsAbove (jump^[4] G) LocalImpl := by
   have h₁ := h₀.jumpImpl
   have h₂ := h₁.jumpImpl
   have h₃ := h₂.jumpImpl
@@ -167,8 +167,8 @@ theorem jumpLocal (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpans
     ((de.next h₀).at h₁ 0) ((existsAnalyticAtMulPos.next h₀).at h₁ 0) (wo.at h₁ 0)
   have rationalPointAlgebraicNumbersMem := h₁.liftInProof_3 1 fun _ h => s.order k.maximalIdealEqLog s.leading _ _ h (i₁.at h₁ 1).1 ((va.next h₀).at h₁ 1)
     ((de.next h₀).at h₁ 1) ((existsAnalyticAtMulPos.next h₀).at h₁ 1) (wo.at h₁ 1) (subringInProof_22.at h₁ 1)
-  have two : ∀ {P i}, ChainLiftValidData G^[99 ^ i] P → i ≤ 99 → ChainLiftValidData (jump (jump G))^[99 ^ 0] P := fun h hi => (h.next h₀ hi).next h₁
-  have three : ∀ {P i}, ChainLiftValidData G^[99 ^ i] P → i ≤ 99 → ChainLiftValidData (jump (jump (jump G)))^[99 ^ 0] P :=
+  have two : ∀ {P i}, HoldsAbove G^[99 ^ i] P → i ≤ 99 → HoldsAbove (jump (jump G))^[99 ^ 0] P := fun h hi => (h.next h₀ hi).next h₁
+  have three : ∀ {P i}, HoldsAbove G^[99 ^ i] P → i ≤ 99 → HoldsAbove (jump (jump (jump G)))^[99 ^ 0] P :=
     fun h hi => (two h hi).next h₂
   have i₂ := i₁.next h₁
   have i₃ := i₂.next h₂
@@ -187,32 +187,32 @@ theorem jumpLocal (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpans
     ((three existsAnalyticAtMulPos (by norm_num)).at h₃ 2) ((three fd (by norm_num)).at h₃ 2) ((three sg (by norm_num)).at h₃ 2)
     (lq.at h₃ 2)
   intro G' hG
-  have four : ∀ {P i}, ChainLiftValidData G^[99 ^ i] P → i ≤ 99 → P G' := fun h hi => ((three h hi).next h₃) _ hG
+  have four : ∀ {P i}, HoldsAbove G^[99 ^ i] P → i ≤ 99 → P G' := fun h hi => ((three h hi).next h₃) _ hG
   exact ⟨four polyInProof_5 (by norm_num), four va (by norm_num), four ch (by norm_num), four casesZero (by norm_num),
     four de (by norm_num), four existsAnalyticAtMulPos (by norm_num), four cs (by norm_num), four valuationLtOne_3 (by norm_num), four cg (by norm_num),
     four detMatrix (by norm_num), (al.next h₃) _ hG, (leCiSupBddAboveRangeLe.next h₃) _ hG, four mapMulMulNeZeroEq (by norm_num), four cf (by norm_num),
     ((le.next h₂).next h₃) _ hG, four constantCoeffEqAdd (by norm_num)⟩
 
-theorem jumpInProof_9 (t : LevelAdjoinHeightExpansionData) (h : ValuationCondition G) (loc : ChainLiftValidData G LocalImpl) : EtaleCoordinatesCardCondition (jump G) (jump^[3] G)^[99 ^ 0] :=
+theorem jumpInProof_9 (t : LevelAdjoinHeightExpansionData) (h : IsGrowthFunction G) (loc : HoldsAbove G LocalImpl) : EtaleCoordinatesCardCondition (jump G) (jump^[3] G)^[99 ^ 0] :=
   have l := loc _ h.xLeJump
   t.adjoin _ (jump^[2] G) _ ⟨h.valuationConditionEffectiveForm 2, fun _ => le_rfl⟩ (t.level _ _ ⟨h.jumpImpl, fun _ => le_rfl⟩ l.2.2.1 l.2.2.2.1)
 
-theorem jumpInProof_2 (h : ValuationCondition G) (i : ℕ) {G' : ℕ → ℕ} (hG : ∀ b, (jump^[3] G)^[99 ^ (i + 1)] b ≤ G' b) :
+theorem jumpInProof_2 (h : IsGrowthFunction G) (i : ℕ) {G' : ℕ → ℕ} (hG : ∀ b, (jump^[3] G)^[99 ^ (i + 1)] b ≤ G' b) :
     LiftCondition_17 G (jump G) (jump^[3] G)^[99 ^ i] G' :=
-  ⟨ClosedConditionDimCondition.lift (i := 0) ⟨h, fun _ => le_rfl⟩,
-    fun b => (h.jumpLeRoot 1 2 b).trans ((h.valuationConditionEffectiveForm 3).factorialBound_2 (Nat.zero_le i) b), (h.valuationConditionEffectiveForm 3).liftInProof_6 i hG⟩
+  ⟨JumpLift.lift (i := 0) ⟨h, fun _ => le_rfl⟩,
+    fun b => (h.jump_iterate_le_add 1 2 b).trans ((h.valuationConditionEffectiveForm 3).factorialBound_2 (Nat.zero_le i) b), (h.valuationConditionEffectiveForm 3).liftInProof_6 i hG⟩
 
-theorem stepValuationConditionGt (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpansionData) (t : LevelAdjoinHeightExpansionData) (h : ValuationCondition G) (loc : ChainLiftValidData G LocalImpl) :
-    ChainLiftValidData (lLeSubring G) fun G' => CharZeroCondition_6 G' fun _ => True := by
-  have step : ∀ {G}, ValuationCondition G → ChainLiftValidData G LocalImpl → EtaleCoordinatesPrimesCondition_3 G (jump^[3] G)^[99 ^ 1] := fun h loc =>
+theorem stepValuationConditionGt (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpansionData) (t : LevelAdjoinHeightExpansionData) (h : IsGrowthFunction G) (loc : HoldsAbove G LocalImpl) :
+    HoldsAbove (lLeSubring G) fun G' => CharZeroCondition_6 G' fun _ => True := by
+  have step : ∀ {G}, IsGrowthFunction G → HoldsAbove G LocalImpl → EtaleCoordinatesPrimesCondition_3 G (jump^[3] G)^[99 ^ 1] := fun h loc =>
     have ⟨⟨la, _, he, _⟩, va, _, _, de, existsAnalyticAtMulPos, cs, valuationLtOne_3, cg, _⟩ := loc _ fun _ => le_rfl
     t.step s.mono (t.schemeInProof_4 k.expansion k.ext) (t.height k.maximalIdealEqLog) s.level _ _ _ _ (jumpInProof_2 h 0 fun _ => le_rfl)
       la he va de existsAnalyticAtMulPos cs valuationLtOne_3 cg (jumpInProof_9 t h loc)
   have top : ∀ n b, (jump^[3] (jump^[4 * n] G))^[99 ^ (1 + 1)] b ≤ jump^[4 * n + 4] G b := fun n b => by
     rw [Nat.add_comm (4 * n), Function.iterate_add_apply]
     exact ((h.valuationConditionEffectiveForm _).valuationConditionEffectiveForm 3).powLeJump (by norm_num) b
-  have up : ∀ n, ChainLiftValidData (jump^[4 * n] G) LocalImpl := fun n _ hG => loc _ fun b => by
-    have := h.jumpLeRoot 0 (4 * n) b
+  have up : ∀ n, HoldsAbove (jump^[4 * n] G) LocalImpl := fun n _ hG => loc _ fun b => by
+    have := h.jump_iterate_le_add 0 (4 * n) b
     rw [Nat.zero_add] at this
     exact this.trans (hG b)
   have below : ∀ n, EtaleCoordinatesPrimesCondition_6 (jump^[4 * n] G) n := fun n => by
@@ -226,12 +226,12 @@ theorem stepValuationConditionGt (k : DualDualConditionExpansionData) (s : MonoV
   obtain ⟨-, va, -, -, -, -, -, -, -, detMatrix, -⟩ := up n _ fun _ => le_rfl
   exact t.free s.mono k.expansion n _ _ _ _ (jumpInProof_2 (h.valuationConditionEffectiveForm _) 1 (top n)) va detMatrix (step (h.valuationConditionEffectiveForm _) (up n)) (below n)
 
-theorem arithmeticInProof_93 {P : (ℕ → ℕ) → Prop} (h : ChainLiftValidData G P) : ChainLiftValidData G^[99 ^ 0] P := h
+theorem arithmeticInProof_93 {P : (ℕ → ℕ) → Prop} (h : HoldsAbove G P) : HoldsAbove G^[99 ^ 0] P := h
 
-theorem jumpInProof_4 {P : (ℕ → ℕ) → Prop} (hG : ValuationCondition G) (h : ChainLiftValidData G P) (n : ℕ) : ChainLiftValidData (jump^[n] G) P :=
-  fun _ h' => h _ fun b => (Nat.zero_add n ▸ hG.jumpLeRoot 0 n b :).trans (h' b)
+theorem jumpInProof_4 {P : (ℕ → ℕ) → Prop} (hG : IsGrowthFunction G) (h : HoldsAbove G P) (n : ℕ) : HoldsAbove (jump^[n] G) P :=
+  fun _ h' => h _ fun b => (Nat.zero_add n ▸ hG.jump_iterate_le_add 0 n b :).trans (h' b)
 
-theorem jumpInProof_11 (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpansionData) (t : LevelAdjoinHeightExpansionData) (h : ValuationCondition G) (loc : ChainLiftValidData G LocalImpl)
+theorem jumpInProof_11 (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpansionData) (t : LevelAdjoinHeightExpansionData) (h : IsGrowthFunction G) (loc : HoldsAbove G LocalImpl)
     (free : CharZeroCondition_6 G fun _ => True) : LogJacobianBound (jump^[3 + 1] G) := by
   have h₃ := h.valuationConditionEffectiveForm 3
   have pole : EtaleCoordinatesPrimesCondition (jump^[3] G)^[99 ^ (0 + 1)] :=
@@ -241,16 +241,16 @@ theorem jumpInProof_11 (k : DualDualConditionExpansionData) (s : MonoValuesLiftE
   rw [Function.iterate_succ_apply']
   exact t.log_deriv_det_bound_of_lift s.mono _ _ (h₃.liftInProof_6 (0 + 1) (h₃.powLeJump (by norm_num))) la va cf le pole constantCoeffEqAdd
 
-theorem jumpInProof_26 (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpansionData) (t : LevelAdjoinHeightExpansionData) (h : ValuationCondition G) (loc : ChainLiftValidData G LocalImpl)
+theorem jumpInProof_26 (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpansionData) (t : LevelAdjoinHeightExpansionData) (h : IsGrowthFunction G) (loc : HoldsAbove G LocalImpl)
     (argumentInProof_163 : LogJacobianBound G) : MvPolynomialCardCondition_13 (jump^[3 + 1] G) := by
   obtain ⟨⟨la, -, -, ta, -⟩, -, -, -, -, -, -, -, -, -, -, -, mapMulMulNeZeroEq, -⟩ := loc _ fun _ => le_rfl
   rw [Function.iterate_succ_apply']
   exact t.liftCondition_34 s.mono t.base t.minpoly k.tangent _ _ _ _ (jumpInProof_2 h 0 ((h.valuationConditionEffectiveForm 3).powLeJump (by norm_num)))
     la ta mapMulMulNeZeroEq argumentInProof_163 (jumpInProof_9 t h loc)
 
-theorem hyperbolicGtAck (k : DualDualConditionExpansionData) (t : LevelAdjoinHeightExpansionData) (h : ValuationCondition G) (loc : ChainLiftValidData G LocalImpl) (normedFieldEqNorm : MvPolynomialCardCondition_13 G) :
+theorem hyperbolicGtAck (k : DualDualConditionExpansionData) (t : LevelAdjoinHeightExpansionData) (h : IsGrowthFunction G) (loc : HoldsAbove G LocalImpl) (normedFieldEqNorm : MvPolynomialCardCondition_13 G) :
     ArithmeticCondition_20 (jump G) := by
-  have polyInProof_5 : ChainLiftValidData G^[99 ^ 0] SectionsConesFramesSeparatesData := fun _ h' => (loc _ h').1
+  have polyInProof_5 : HoldsAbove G^[99 ^ 0] SectionsConesFramesSeparatesData := fun _ h' => (loc _ h').1
   have fr := h.liftInProof_3 0 fun _ h' => t.frames k.le _ _ h' (polyInProof_5.at h 0).2.2.1 (polyInProof_5.at h 0).2.2.2.1 normedFieldEqNorm
   have matrixInProof_17 := h.liftInProof_3 1 fun _ h' => t.quot _ _ h' (polyInProof_5.at h 1).2.2.1 (fr.at h 1)
   have tm := h.liftInProof_3 2 fun _ h' => t.algebraMapIff _ _ h' (matrixInProof_17.at h 2)
@@ -267,12 +267,12 @@ theorem blockSizeInProof_11 (k : DualDualConditionExpansionData) (s : MonoValues
   have nine : ∀ {α : Type} (f : α → α) x, f^[9] x = f (f^[3 + 1] (f^[3 + 1] x)) := fun _ _ => rfl
   rw [jumpBaseBound, mulEqInr, nine]
   generalize baseBound B blockSizeImpl = G at h₀ hc
-  have polyInProof_5 : ChainLiftValidData (jump^[4] G) SectionsConesFramesSeparatesData := fun _ h => existsLift _ _ ⟨h₀, h⟩ hc
+  have polyInProof_5 : HoldsAbove (jump^[4] G) SectionsConesFramesSeparatesData := fun _ h => existsLift _ _ ⟨h₀, h⟩ hc
   have loc := jumpLocal k s (h₀.valuationConditionEffectiveForm 4) (arithmeticInProof_93 polyInProof_5)
   have h₈ := (h₀.valuationConditionEffectiveForm 4).valuationConditionEffectiveForm 4
   obtain ⟨hC, hle, -⟩ := t.lLeSubring s.mono _ h₈
   have free := stepValuationConditionGt k s t h₈ loc _ fun _ => le_rfl
-  replace loc : ChainLiftValidData (lLeSubring (jump^[4] (jump^[4] G))) LocalImpl := fun _ h => loc _ fun b => (hle b).trans (h b)
+  replace loc : HoldsAbove (lLeSubring (jump^[4] (jump^[4] G))) LocalImpl := fun _ h => loc _ fun b => (hle b).trans (h b)
   exact hyperbolicGtAck k t ((hC.valuationConditionEffectiveForm _).valuationConditionEffectiveForm _) (jumpInProof_4 (hC.valuationConditionEffectiveForm _) (jumpInProof_4 hC loc _) _)
     (jumpInProof_26 k s t (hC.valuationConditionEffectiveForm _) (jumpInProof_4 hC loc _) (jumpInProof_11 k s t hC loc free))
 

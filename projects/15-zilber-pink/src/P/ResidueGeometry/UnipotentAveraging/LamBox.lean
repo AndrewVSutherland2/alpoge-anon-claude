@@ -13,11 +13,11 @@ namespace ArithmeticProofFramework.ResidueGeometry
 open RadialMetricAction
 
 namespace Sc
-def logHeightLeFinrank_2 (s : Sc) (n C₀ k : ℕ) : ℕ := s.algebraMapIdentity n C₀ ^ k + 2
-instance (s : Sc) (n C₀ k : ℕ) : NeZero (s.logHeightLeFinrank_2 n C₀ k) := ⟨Nat.succ_ne_zero _⟩
-theorem leAddLeftLamIdentityLe (s : Sc) (n C₀ k : ℕ) : 2 ≤ s.logHeightLeFinrank_2 n C₀ k := le_add_self
+def powAddTwo (s : Sc) (n C₀ k : ℕ) : ℕ := s.algebraMapIdentity n C₀ ^ k + 2
+instance (s : Sc) (n C₀ k : ℕ) : NeZero (s.powAddTwo n C₀ k) := ⟨Nat.succ_ne_zero _⟩
+theorem leAddLeftLamIdentityLe (s : Sc) (n C₀ k : ℕ) : 2 ≤ s.powAddTwo n C₀ k := le_add_self
 def lamIdentity (s : Sc) : ℝ≥0 := s.lam.toNNReal
-def matrixZMod (s : Sc) (r : ℕ) : ℝ≥0 := (s.t ^ r).toNNReal
+def tPowNNReal (s : Sc) (r : ℕ) : ℝ≥0 := (s.t ^ r).toNNReal
 def polynomialMvPolynomial (s : Sc) (c : ℕ) : ℝ≥0 := (s.tiImpl c).toNNReal
 def boxSubmoduleZMod (s : Sc) (C₀ : ℕ) : ℕ := ⌊s.J ^ (3 * C₀)⌋₊
 end Sc
@@ -47,7 +47,7 @@ structure SubmoduleSubmoduleConditionCondition (j : ℕ) (δ : ℝ) (yh : (Mixed
   up : DistSubmoduleCondition δ yh fun E => lam.toNNReal • entropyFiltration W E
   low : DistSubmoduleCondition δ (fun E => lam.toNNReal • T.G (j + 1) E) yh
   high : DistSubmoduleCondition δ yh fun E => lam.toNNReal • T.f j E
-def countableAlgebraicNumbers {q q' : ℕ} (θ : ℝ≥0) (B : Box q q') (z : W.M.F) : W.M.F :=
+def boxTranslateCombination {q q' : ℕ} (θ : ℝ≥0) (B : Box q q') (z : W.M.F) : W.M.F :=
   aevalEqRange W θ (hZImpl p (fun v => (toNNRealSubmodule v : ℤ)) (fun v => B.g (toNNRealSubmodule v) • z) 6)
 
 variable {T}

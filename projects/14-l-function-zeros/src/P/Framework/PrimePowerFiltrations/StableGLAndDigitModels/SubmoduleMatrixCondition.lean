@@ -34,8 +34,8 @@ theorem isUnitEqDomain (hp : 3 ≤ p) (h : IsUniformLocal (pairVariables E₁ E�
     (hg : IsUnit g) {γ γ' : ℕ → ℝ → ℝ≥0} (hγ : ∀ i, IsBoundedWeight p (γ i)) (hγ' : ∀ i, IsBoundedWeight p (γ' i)) :
     IsAsymptotic (truncEntropySum W (j + 1) E₁ ⊞₂ truncEntropySum W (j + 1) E₂)
       (digitFiltration D (j + 1) γ (natDegreeNeEval (g 0) ![E₁, E₂]) ⊞₂ digitFiltration D (j + 1) γ' (natDegreeNeEval (g 1) ![E₁, E₂]))
-      (digitFiltration D (j + 1) γ (natDegreeNeEval_2 (digitAt p 0 (g 0 0)) (digitAt p 0 (g 0 1)) E₁ E₂) ⊞₂
-        digitFiltration D (j + 1) γ' (natDegreeNeEval_2 (digitAt p 0 (g 1 0)) (digitAt p 0 (g 1 1)) E₁ E₂)) := by
+      (digitFiltration D (j + 1) γ (digitwiseLinearCombination (digitAt p 0 (g 0 0)) (digitAt p 0 (g 0 1)) E₁ E₂) ⊞₂
+        digitFiltration D (j + 1) γ' (digitwiseLinearCombination (digitAt p 0 (g 1 0)) (digitAt p 0 (g 1 1)) E₁ E₂)) := by
   obtain ⟨u₀, u₁, -⟩ := indepIff.1 (zModGt_6 h hg)
   have := chartImpl (D := D) (finTwoArrowEquivFinCasesGt_2 h) g hg ![γ, γ'] (fun α => by fin_cases α <;> assumption)
     (fun α => digitFiltration D (j + 1) (![γ, γ'] α) (natDegreeNeEval (g α) ![E₁, E₂]))
@@ -50,7 +50,7 @@ theorem isUnitEqDomain (hp : 3 ≤ p) (h : IsUniformLocal (pairVariables E₁ E�
     funext ω
     simp [submoduleZMod_14, natDegreeNeEval, Fin.sum_univ_two]
 theorem matrixGtAdd_2 (hp : 3 ≤ p) (h : IsUniformLocal (pairVariables E₁ E₂)) : IsAsymptotic (truncEntropySum W (j + 1) E₁ ⊞₂ truncEntropySum W (j + 1) E₂)
-    (entropyFiltration W fun ω => E₁ ω + E₂ ω) (entropyFiltration W (natDegreeNeEval_2 1 1 E₁ E₂)) := by
+    (entropyFiltration W fun ω => E₁ ω + E₂ ω) (entropyFiltration W (digitwiseLinearCombination 1 1 E₁ E₂)) := by
   obtain ⟨D⟩ := nonempty_primeDigitModel (W := W)
   have d₀ : digitAt p 0 (0 : ZMod (p ^ (j + 1))) = 0 := by simp [digitAt]
   have hg : IsUnit (!![1, 1; 1, 0] : Matrix (Fin 2) (Fin 2) (ZMod (p ^ (j + 1)))) := by
@@ -173,10 +173,10 @@ theorem existsSubmoduleZModSubgroupZMod (W : ResidueGaussianGeometry p) [W.IsDen
       Finset.union_sdiff_of_subset hI]
     refine (evalIffSmul topInProof).box _ (traceEqMul_2 _ Finset.sdiff_subset) _ ?_
     have top := (topInProof.sEqStep _).1 (traceEqMul_2 _ subset_rfl)
-    have p₁ := evalIffSmul_2 (FamElimInrDepNilData.topInProof _) (FamElimInrDepNilData.topInProof_3 (W := W) hTopInProof_51)
-    have p₂ := evalIffSmul_2 (FamElimInrDepNilData.topInProof _) (FamElimInrDepNilData.topInProof_3 (W := W) hTopInProof_49)
-    simp only [RadialMetricAction.IdealIndRenameBindData, oneSmulDisjointEq,
-      show ∀ I, (FamElimInrDepNilData.cardLeMul I).top W = entropyFiltration W (submoduleSize I) from fun _ => rfl] at p₁ p₂
+    have p₁ := evalIffSmul_2 (RenamedBlock.topInProof _) (RenamedBlock.topInProof_3 (W := W) hTopInProof_51)
+    have p₂ := evalIffSmul_2 (RenamedBlock.topInProof _) (RenamedBlock.topInProof_3 (W := W) hTopInProof_49)
+    simp only [RadialMetricAction.ConePairingsCancelAt, oneSmulDisjointEq,
+      show ∀ I, (RenamedBlock.ofFinset I).top W = entropyFiltration W (submoduleSize I) from fun _ => rfl] at p₁ p₂
     rw [Set.mem_setOf_eq, topInProof.sEqStep, matrixIdentity (negCoordinateFiltration W _), matrixIdentity (negCoordinateFiltration W _)]
     rw [matrixIdentity (entropyFiltration W _), matrixIdentity (entropyFiltration W _)] at top
     linarith

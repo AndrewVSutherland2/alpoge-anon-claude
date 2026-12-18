@@ -38,16 +38,16 @@ theorem tendstoGt_21 {g : ℝ → ℝ} {B : ℝ} (hg : ConvexOn ℝ (Set.Ioc 0 1
   exact ⟨_, (h1.add h2).congr fun x => sub_add_cancel _ _⟩
 
 variable {A ι κ : Type} [Fintype A] [Fintype ι] [Fintype κ] (F : Flat)
-  (b : κ → mvPolynomialMatrix A) (β : κ → ℝ) (a : ι → mvPolynomialMatrix A) (α : ι → ℝ) (m : Matrix κ ι ℚ)
+  (b : κ → PlanarTensorFamily A) (β : κ → ℝ) (a : ι → PlanarTensorFamily A) (α : ι → ℝ) (m : Matrix κ ι ℚ)
 
-def evalIff_7 (η : ℝ) : kroneckerMapTraceEnd := adjoinIdentity 1 (fun k => ((b k).evalIff η).up (-β k)) (fun i => ((a i).evalIff η).up (α i)) m
+def evalIff_7 (η : ℝ) : WeightedLabelledTensor := adjoinIdentity 1 (fun k => ((b k).rescale η).up (-β k)) (fun i => ((a i).rescale η).up (α i)) m
 
 def adjoinIdentity_17 (η : ℝ) : (adjoinIdentity 1 b a m).V → EuclideanPlane := (evalIff_7 b β a α m η).y
 
 def adjoinIdentity_15 (η : ℝ) : ∀ v, (adjoinIdentity 1 b a m).X v → ℝ := (evalIff_7 b β a α m η).wt
 
 theorem evalIffEqAdjoinIdentity (η : ℝ) :
-    evalIff_7 b β a α m η = (adjoinIdentity 1 b a m).leftInvSourceEq (adjoinIdentity_17 b β a α m η) (adjoinIdentity_15 b β a α m η) (adjoinIdentity 1 b a m).finsuppStrictBound := rfl
+    evalIff_7 b β a α m η = (adjoinIdentity 1 b a m).withLabelsAndWeights (adjoinIdentity_17 b β a α m η) (adjoinIdentity_15 b β a α m η) (adjoinIdentity 1 b a m).weightOffset := rfl
 
 theorem adjoinIdentityIdentity_7 (x y θ : ℝ) :
     adjoinIdentity_17 b β a α m ((1 - θ) * x + θ * y) = (1 - θ) • adjoinIdentity_17 b β a α m x + θ • adjoinIdentity_17 b β a α m y := by
@@ -78,34 +78,34 @@ theorem adjoinIdentityIdentity_5 (x y θ : ℝ) :
 theorem evalIffBound (x y : ℝ) {θ : ℝ} (hθ : θ ∈ Set.Icc (0 : ℝ) 1) :
     (evalIff_7 b β a α m ((1 - θ) * x + θ * y)).ex F 1 ≤
       (1 - θ) * (evalIff_7 b β a α m x).ex F 1 + θ * (evalIff_7 b β a α m y).ex F 1 := by
-  have h := kroneckerMapTraceEnd.addLePow_11 F (adjoinIdentity 1 b a m) (adjoinIdentity_17 b β a α m x) (adjoinIdentity_17 b β a α m y) (adjoinIdentity_15 b β a α m x)
-    (adjoinIdentity_15 b β a α m y) (adjoinIdentity 1 b a m).finsuppStrictBound (adjoinIdentity 1 b a m).finsuppStrictBound hθ one_pos
+  have h := WeightedLabelledTensor.addLePow_11 F (adjoinIdentity 1 b a m) (adjoinIdentity_17 b β a α m x) (adjoinIdentity_17 b β a α m y) (adjoinIdentity_15 b β a α m x)
+    (adjoinIdentity_15 b β a α m y) (adjoinIdentity 1 b a m).weightOffset (adjoinIdentity 1 b a m).weightOffset hθ one_pos
   rw [← adjoinIdentityIdentity_7, ← adjoinIdentityIdentity_5, ← add_mul, sub_add_cancel, one_mul, ← evalIffEqAdjoinIdentity, ← evalIffEqAdjoinIdentity, ← evalIffEqAdjoinIdentity] at h
-  exact h.trans (Real.geom_mean_le_arith_mean2_weighted (sub_nonneg.2 hθ.2) hθ.1 (kroneckerMapTraceEnd.valueNonneg_16 ..)
-    (kroneckerMapTraceEnd.valueNonneg_16 ..) (sub_add_cancel ..))
+  exact h.trans (Real.geom_mean_le_arith_mean2_weighted (sub_nonneg.2 hθ.2) hθ.1 (WeightedLabelledTensor.valueNonneg_16 ..)
+    (WeightedLabelledTensor.valueNonneg_16 ..) (sub_add_cancel ..))
 
 theorem adjoinIdentityEqEvalIff (hF : F.IsPositivelyHomogeneous) {s : ℝ} (hs : 0 < s) (δ : ℝ) :
-    (adjoinIdentity s (fun k => ((b k).evalIff δ).up (-(s * β k))) (fun i => ((a i).evalIff δ).up (s * α i)) m).ex F s =
+    (adjoinIdentity s (fun k => ((b k).rescale δ).up (-(s * β k))) (fun i => ((a i).rescale δ).up (s * α i)) m).ex F s =
       (evalIff_7 b β a α m (δ / s)).ex F 1 := by
   rw [evalIff_7, ← evalIffIdentity_3 F hF hs 1 1]
   simp only [TagTransposeTransposeTheory.evalIffIdentity_5, TagTransposeTransposeTheory.evalIffIdentity, mul_div_cancel₀ δ hs.ne', mul_one, mul_neg]
 
-theorem expIdentity_42 (s G c d : ℝ) (t u : mvPolynomialMatrix A) :
-    (evalEqZero s (t.up d) (u.up c)).ex F G = Real.exp ((c + d) / G) * (evalEqZero s t u).ex F G := by
+theorem expIdentity_42 (s G c d : ℝ) (t u : PlanarTensorFamily A) :
+    (normalizedDiagPairing s (t.up d) (u.up c)).ex F G = Real.exp ((c + d) / G) * (normalizedDiagPairing s t u).ex F G := by
   rw [← adjoinIdentityIdentity, ← adjoinIdentityIdentity, adjoinIdentityEqExp_4]
 
-theorem evalIffLeExp {η R B : ℝ} (hη : η ∈ Set.Ioc (0 : ℝ) 1) (hR : 0 ≤ R) (hb : ∀ k, (b k).idealMembership ≤ R)
-    (ha : ∀ i, (a i).idealMembership ≤ R) (hB : ∀ k i, (evalEqZero 1 ((b k).evalIff η) ((a i).evalIff η)).ex F 1 ≤ B) :
+theorem evalIffLeExp {η R B : ℝ} (hη : η ∈ Set.Ioc (0 : ℝ) 1) (hR : 0 ≤ R) (hb : ∀ k, (b k).labelRadius ≤ R)
+    (ha : ∀ i, (a i).labelRadius ≤ R) (hB : ∀ k i, (normalizedDiagPairing 1 ((b k).rescale η) ((a i).rescale η)).ex F 1 ≤ B) :
     (evalIff_7 b β a α m η).ex F 1 ≤
       (∑ k, ∑ i, Real.exp ((α i + -β k) / (1 + 4 * R)) * B ^ (1 / (1 + 4 * R))) ^ (1 + 4 * R) := by
   have hG : 0 < 1 + 4 * R := by positivity
-  have hradImpl (e : mvPolynomialMatrix A) (he : e.idealMembership ≤ R) (c : ℝ) : ((e.evalIff η).up c).idealMembership ≤ R :=
+  have hradImpl (e : PlanarTensorFamily A) (he : e.labelRadius ≤ R) (c : ℝ) : ((e.rescale η).up c).labelRadius ≤ R :=
     (e.evalIffEqMul_3 hη.1.le).trans_le ((mul_le_of_le_one_left e.valueNonneg_30 hη.2).trans he)
-  rw [kroneckerMapTraceEnd.powIdentity_34 F hG one_pos, div_one]
-  refine Real.rpow_le_rpow (kroneckerMapTraceEnd.valueNonneg_16 ..) ?_ hG.le
+  rw [WeightedLabelledTensor.powIdentity_34 F hG one_pos, div_one]
+  refine Real.rpow_le_rpow (WeightedLabelledTensor.valueNonneg_16 ..) ?_ hG.le
   refine (sumBound_51 F zero_le_one _ _ m (fun k => hradImpl _ (hb k) _) (fun i => hradImpl _ (ha i) _) hR le_rfl hG).trans
     (sum_le_sum fun k _ => sum_le_sum fun i _ => ?_)
-  rw [expIdentity_42, kroneckerMapTraceEnd.powIdentity_34 F one_pos hG]
-  exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (kroneckerMapTraceEnd.valueNonneg_16 ..) (hB k i) (by positivity)) (Real.exp_pos _).le
+  rw [expIdentity_42, WeightedLabelledTensor.powIdentity_34 F one_pos hG]
+  exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (WeightedLabelledTensor.valueNonneg_16 ..) (hB k i) (by positivity)) (Real.exp_pos _).le
 
 end ArithmeticProofFramework.FlatRealization.SlopeMonoAdjacentGeomMeanLeArithTheory

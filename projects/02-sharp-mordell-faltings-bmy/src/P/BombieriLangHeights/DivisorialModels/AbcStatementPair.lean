@@ -36,9 +36,9 @@ theorem submoduleInProof_4.topEqENNReal (u : Fin n → X.K) : (X.abcStatementPai
   (Matrix.det_transpose _).symm
 end
 
-theorem addBound_129 {G : ℕ → ℕ} (hG : ValuationCondition G) (s : ℕ) : 2 * s + 2 ≤ G^[2] s := by
+theorem addBound_129 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (s : ℕ) : 2 * s + 2 ≤ G^[2] s := by
   have h₁ : s + 2 ≤ G^[1] s := hG.addBound_4 s
-  have h₂ : s + 2 + (s + 2) ≤ G^[2] s := hG.add_memInProof h₁ h₁
+  have h₂ : s + 2 + (s + 2) ≤ G^[2] s := hG.add_le_iterate_succ h₁ h₁
   omega
 
 theorem CharZeroIntermediateFieldCondition_15.existsIsIntegralFunctionField (present : CharZeroIntermediateFieldCondition_15) (X : submoduleInProof_4 n) {s : ℕ} (hs : IndexMatrixCondition s X.τ) :

@@ -286,12 +286,12 @@ theorem inlCondition {t y f : K} {g g' : ℕ} {H H' : ℝ} (h : InlCondition F t
 
 end PairFilterLogUpdateCommData
 
-theorem bStrictBound {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b := by
+theorem bStrictBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b := by
   have h1 : b + 2 ≤ (b + 2) ^ (b + 2) := Nat.le_self_pow (by omega) _
   have := hG.2 b
   omega
 
-theorem monotoneGtPow {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j)
+theorem monotoneGtPow {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j)
     (hb : b ≤ b') : G^[i] b ≤ G^[j] b' := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   have hmono : Monotone G^[i] := hG.1.iterate i
@@ -307,7 +307,7 @@ theorem monotoneGtPow {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b b' : 
     _ ≤ G^[i] (G^[k] b') := hmono (hidImpl b')
     _ = G^[i + k] b' := (Function.iterate_add_apply G i k b').symm
 
-theorem powBoundInProof_1230 {G : ℕ → ℕ} (hG : ValuationCondition G) (i b m : ℕ) (hm : m ≤ G^[i] b) :
+theorem powBoundInProof_1230 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (i b m : ℕ) (hm : m ≤ G^[i] b) :
     m ^ m ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   calc m ^ m ≤ (m + 2) ^ m := Nat.pow_le_pow_left (by omega) _
@@ -315,7 +315,7 @@ theorem powBoundInProof_1230 {G : ℕ → ℕ} (hG : ValuationCondition G) (i b 
     _ ≤ G m := hG.2 m
     _ ≤ G (G^[i] b) := hG.1 hm
 
-theorem powBoundInProof_1101 {G : ℕ → ℕ} (hG : ValuationCondition G) (b k : ℕ) (hk : k ≤ 64) :
+theorem powBoundInProof_1101 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b k : ℕ) (hk : k ≤ 64) :
     (b + 1) ^ k ≤ G^[3] b := by
   have h4 : 4 ≤ G^[1] b := by
     simp only [Function.iterate_one]
@@ -344,7 +344,7 @@ theorem powBoundInProof_1101 {G : ℕ → ℕ} (hG : ValuationCondition G) (b k 
     _ ≤ N ^ N := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G^[3] b := h3
 
-theorem powBoundInProof_140 {G : ℕ → ℕ} (hG : ValuationCondition G) {g d : ℕ} (hg : 1 ≤ g) :
+theorem powBoundInProof_140 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g d : ℕ} (hg : 1 ≤ g) :
     g * (d + (g * g + (g + 1) ^ 2) + 1) + g ≤ G^[6] (g + d) ∧
     d + g * g + 2 * (g * g + (g + 1) ^ 2) + 1 + g ≤ G^[6] (g + d) ∧
     (g * (d + (g * g + (g + 1) ^ 2) + 1) + g) *

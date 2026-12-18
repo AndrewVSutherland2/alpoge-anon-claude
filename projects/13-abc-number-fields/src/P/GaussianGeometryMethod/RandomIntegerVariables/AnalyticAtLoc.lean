@@ -8,12 +8,12 @@ noncomputable section
 namespace Arithmetic.E.elimInr
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits Arithmetic.E
 
-private theorem locIffSubmodule {σ : Type} (g : subgroupEquiv) (Z Z' : σ → submoduleInProof_16) (ω : MixedSampleSpace) :
+private theorem locIffSubmodule {σ : Type} (g : mixedRenamingGroup) (Z Z' : σ → submoduleInProof_16) (ω : MixedSampleSpace) :
     (moveVar g (fun ω α => Z α ω) ω ≠ fun α => Z' α ω) ↔ ∃ α, submoduleInProof_21 g Z α ω ≠ Z' α ω := by
   rw [Ne, funext_iff, not_forall]
   rfl
 
-private theorem submoduleInProof_483 {σ : Type} [Fintype σ] (g : subgroupEquiv) (Z Z' : σ → submoduleInProof_16) (π : ℝ)
+private theorem submoduleInProof_483 {σ : Type} [Fintype σ] (g : mixedRenamingGroup) (Z Z' : σ → submoduleInProof_16) (π : ℝ)
     (h : productUniformMeasure.real {ω | moveVar g (fun ω α => Z α ω) ω ≠ fun α => Z' α ω} ≤ π) : subalgebraMvPolynomial (submoduleInProof_21 g Z) Z' π := by
   unfold subalgebraMvPolynomial eventProbability
   have e : {ω | ∃ α, submoduleInProof_21 g Z α ω ≠ Z' α ω} = {ω | moveVar g (fun ω α => Z α ω) ω ≠ fun α => Z' α ω} :=
@@ -48,7 +48,7 @@ theorem hZLoc : SubmoduleSubgroupEquivCondition_5 := by
   have m' := measurableInProof (ResidueGeometry.Loc.pi hZ'.1)
   haveI : IsProbabilityMeasure (castGtNeSec Z) := isProbabilityMeasureInProof_2 m
   haveI : IsProbabilityMeasure (castGtNeSec Z') := isProbabilityMeasureInProof_2 m'
-  have ht : fderivEqAdd (castGtNeSec Z) (castGtNeSec Z') ≤ π + π' := by
+  have ht : tvDist (castGtNeSec Z) (castGtNeSec Z') ≤ π + π' := by
     refine (addBound_17 (castGtNeSec Z) (Measure.pi fun α => measureInProof_4 (z α)) (castGtNeSec Z')).trans ?_
     rw [absSubCommMeasureEq (Measure.pi fun α => measureInProof_4 (z α)) (castGtNeSec Z')]
     exact add_le_add hZImpl.2 hZ'.2
@@ -64,7 +64,7 @@ theorem analyticAtLoc_2 : SubmoduleSizedCondition := by
   haveI : IsProbabilityMeasure (productUniformMeasure.map X) := isProbabilityMeasureInProof_2 gMemIdeal
   obtain ⟨g, hg⟩ := realBound_2 analyticAtInProof hX.1
   refine ⟨g, ?_⟩
-  have ht : fderivEqAdd (productUniformMeasure.map (ResidueGeometry.submoduleInProof_60 x 0)) (productUniformMeasure.map X) ≤ π := by
+  have ht : tvDist (productUniformMeasure.map (ResidueGeometry.submoduleInProof_60 x 0)) (productUniformMeasure.map X) ≤ π := by
     refine (addBound_17 _ (measureInProof_4 x) _).trans ?_
     rw [absSubCommMeasureEq (measureInProof_4 x) (productUniformMeasure.map X)]
     linarith [BoundedDegreeCondition.measureNonpos hx, hX.2]

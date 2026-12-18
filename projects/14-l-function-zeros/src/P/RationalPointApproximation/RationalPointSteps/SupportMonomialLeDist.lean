@@ -33,7 +33,7 @@ theorem supportMonomial_7 {w : PairMemDomUpperData L} {z : w.W.M.F} {R' : ℝ} (
 theorem supportMonomialLeDist_2 (w : PairMemDomUpperData L) {y : w.W.M.F} {R B : ℝ} (hy : w.IsRat y R B) {l : ℝ} (hl : 1 ≤ l) :
     ∃ (z : w.W.M.F) (N : ℕ), w.RangeStepCondition z ∧ BinaryForms.IsIntegerStepWithin z N ∧ (N : ℝ) ≤ l * R + 3 ∧ |z.firstMoment| ≤ 2 ∧
       w.heightImpl z ≤ l * B ∧ dist z (l.toNNReal • y) ≤ 2 := by
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := by linarith
+  have argumentInProof_405 : (0 : ℝ) ≤ l := by linarith
   have hR0Impl : 0 ≤ R := by
     by_contra hneg
     push_neg at hneg
@@ -44,10 +44,10 @@ theorem supportMonomialLeDist_2 (w : PairMemDomUpperData L) {y : w.W.M.F} {R B :
     rw [FiniteMassSubmoduleSystem.rank_bot, FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass, w.W.mass] at h3
     simp at h3
   have hy' := IsRat.isRatInProof hy l.toNNReal
-  rw [Real.coe_toNNReal _ hAlgebraMapNeZero] at hy'
+  rw [Real.coe_toNNReal _ argumentInProof_405] at hy'
   obtain ⟨z, hf, hm, hD, hd, spanUniv_33, -⟩ := distBound_45 w hy' one_pos (le_refl (l * R + 2 * 1))
   refine ⟨z, ⌈l * R + 2 * 1⌉₊, hf, supportMonomial_7 hm, ?_, by linarith, hD, by linarith⟩
-  have hR : 0 ≤ l * R := mul_nonneg hAlgebraMapNeZero hR0Impl
+  have hR : 0 ≤ l * R := mul_nonneg argumentInProof_405 hR0Impl
   have := Nat.ceil_lt_add_one (by linarith : (0 : ℝ) ≤ l * R + 2 * 1)
   linarith
 

@@ -81,25 +81,25 @@ theorem traceEqZero_5 (F : ℕ → Submodule K (MatrixMvPolynomialCondition n K)
   induction m with
   | zero => exact h0.ge trivial
   | succ m ih => rw [pow_succ', ← mulVec_mulVec]; exact h m _ ih
-variable {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L)
+variable {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L)
 include hJImpl
-theorem traceIdentity_54 (δ : FlipCondition n K) : ∃ h : MatrixMvPolynomialCondition n K, (∀ z, z ⬝ᵥ isKillingDistinct L K *ᵥ h = (ad L K z * δ).trace) ∧
-    ∀ z u, u ⬝ᵥ isKillingDistinct L K *ᵥ ad L K h *ᵥ z = ((δ * ad L K z - ad L K z * δ) * ad L K u).trace := by
+theorem traceIdentity_54 (δ : FlipCondition n K) : ∃ h : MatrixMvPolynomialCondition n K, (∀ z, z ⬝ᵥ killingMatrix L K *ᵥ h = (ad L K z * δ).trace) ∧
+    ∀ z u, u ⬝ᵥ killingMatrix L K *ᵥ ad L K h *ᵥ z = ((δ * ad L K z - ad L K z * δ) * ad L K u).trace := by
   obtain ⟨h, e⟩ := mulVec_surjective_iff_isUnit.2 ((isUnit_iff_isUnit_det _).2 (detNeZero (R := K) hJImpl).isUnit)
     fun i => ((L.c i).map (Int.cast : ℤ → K) * δ).trace
-  have k : ∀ z, z ⬝ᵥ isKillingDistinct L K *ᵥ h = (ad L K z * δ).trace := fun z => by
+  have k : ∀ z, z ⬝ᵥ killingMatrix L K *ᵥ h = (ad L K z * δ).trace := fun z => by
     simp only [e, ad, Finset.sum_mul, smul_mul_assoc, trace_sum, trace_smul, smul_eq_mul, dotProduct]
   refine ⟨h, k, fun z u => ?_⟩
   rw [mulVecDotProductEq h, mulVec_neg, dotProduct_neg, ← vecMulTransposeDotProductMulVecEq, k, mulIdentity_3, sub_mul, sub_mul, trace_sub, trace_sub,
     trace_mul_cycle (ad L K z), trace_mul_cycle (ad L K z) δ]
 theorem submoduleEqV : ∃ o : Submodule K (MatrixMvPolynomialCondition n K) → Submodule K (MatrixMvPolynomialCondition n K),
-    (∀ V z, z ∈ o V ↔ ∀ x ∈ V, x ⬝ᵥ isKillingDistinct L K *ᵥ z = 0) ∧ ∀ V, o (o V) = V :=
-  ⟨(toBilin' (isKillingDistinct L K)).orthogonal, fun _ _ => forall₂_congr fun _ _ => (toBilin'_apply' _ _ _).congr_left,
+    (∀ V z, z ∈ o V ↔ ∀ x ∈ V, x ⬝ᵥ killingMatrix L K *ᵥ z = 0) ∧ ∀ V, o (o V) = V :=
+  ⟨(toBilin' (killingMatrix L K)).orthogonal, fun _ _ => forall₂_congr fun _ _ => (toBilin'_apply' _ _ _).congr_left,
     LinearMap.BilinForm.orthogonal_orthogonal (LinearMap.BilinForm.nondegenerate_toBilin'_iff_det_ne_zero.2 (detNeZero hJImpl))
       fun x y e => by rwa [toBilin'_apply', traceIdentityTraceMulCommEq, ← toBilin'_apply']⟩
 theorem addEqEnd_2 (G : ℤ → Submodule K (MatrixMvPolynomialCondition n K)) (m : ℕ) (a : Antitone G) (h0 : G (-m) = ⊤) (h1 : G (m + 1) = ⊥)
     (b : ∀ i j, ∀ x ∈ G i, ∀ z ∈ G j, ad L K x *ᵥ z ∈ G (i + j))
-    (d : ∀ i z, (∀ x ∈ G (-i), x ⬝ᵥ isKillingDistinct L K *ᵥ z = 0) → z ∈ G (i + 1)) :
+    (d : ∀ i z, (∀ x ∈ G (-i), x ⬝ᵥ killingMatrix L K *ᵥ z = 0) → z ∈ G (i + 1)) :
     ∃ h, ∀ i, G (i + 1) = ⨆ k > i, End.eigenspace (ad L K h).mulVecLin k := by
   choose p hp using fun j => (G j).subtype.exists_leftInverse_of_injective (G j).ker_subtype
   obtain ⟨δ, e⟩ : ∃ δ : FlipCondition n K, ∀ i, ∀ x ∈ G i, δ *ᵥ x - (i : K) • x ∈ G (i + 1) := by

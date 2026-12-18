@@ -16,12 +16,12 @@ theorem rangeTargetLeLog {γ : ℝ} {ψ : G → ℂ} (hψ : ∀ τ, ‖ψ τ‖ 
     (hTR : T ≤ ((R : ℝ) + 2) * Δ) (τ : G) :
     ∫ u in (0 : ℝ)..T, |rangeTarget γ ψ u0 T Δ R τ u - target γ ψ u0 T τ u| ≤
       8 * (1 + |γ|) * Δ * (1 + logInProof_27 u0 T) := by
-  have hValueEqZero_27 : 0 < u0 := by linarith
+  have argumentInProof_426 : 0 < u0 := by linarith
   have hT0Impl : 0 ≤ T := le_trans (by positivity) hRT
   have hbdImpl : ∀ u, |rangeTarget γ ψ u0 T Δ R τ u - target γ ψ u0 T τ u| ≤ 4 := by
     intro u
-    obtain ⟨hS0, hS2⟩ := NormExpIMulOfRealSubOneLeMonoFunTheory.valueNonneg_146 hψ hValueEqZero_27 T hValueNonneg_26 R τ u
-    obtain ⟨rEqZero, -, hf2⟩ := NormExpIMulOfRealSubOneLeMonoFunTheory.targetNonneg hψ hValueEqZero_27 T τ u
+    obtain ⟨hS0, hS2⟩ := NormExpIMulOfRealSubOneLeMonoFunTheory.valueNonneg_146 hψ argumentInProof_426 T hValueNonneg_26 R τ u
+    obtain ⟨argumentInProof_438, -, hf2⟩ := NormExpIMulOfRealSubOneLeMonoFunTheory.targetNonneg hψ argumentInProof_426 T τ u
     rw [abs_le]
     constructor <;> linarith
   have hint : ∀ a b : ℝ, IntervalIntegrable (fun u => |rangeTarget γ ψ u0 T Δ R τ u - target γ ψ u0 T τ u|) volume a b := by
@@ -62,8 +62,8 @@ theorem rangeTargetLeLog {γ : ℝ} {ψ : G → ℂ} (hψ : ∀ τ, ‖ψ τ‖ 
           ring
   have hM : 0 ≤ logInProof_27 u0 T := by
     simp only [logInProof_27]
-    exact mul_nonneg hValueEqZero_27.le (Real.log_nonneg (by
-      have := div_nonneg hT0Impl hValueEqZero_27.le
+    exact mul_nonneg argumentInProof_426.le (Real.log_nonneg (by
+      have := div_nonneg hT0Impl argumentInProof_426.le
       linarith))
   have hsum : ∑ r ∈ Finset.range R, (∫ u in (r : ℝ) * Δ..((r : ℝ) + 1) * Δ, |rangeTarget γ ψ u0 T Δ R τ u - target γ ψ u0 T τ u|) ≤
       (2 + |γ|) * Δ * (Δ + logInProof_27 u0 T) := by
@@ -74,7 +74,7 @@ theorem rangeTargetLeLog {γ : ℝ} {ψ : G → ℂ} (hψ : ∀ τ, ‖ψ τ‖ 
           rw [Finset.mul_sum]
       _ ≤ (2 + |γ|) * Δ * (Δ + logInProof_27 u0 T) := by
           have hc : 0 ≤ (2 + |γ|) * Δ := mul_nonneg (by positivity) hValueNonneg_26.le
-          exact mul_le_mul_of_nonneg_left (subBound_12 hValueEqZero_27 hValueNonneg_26 hT0Impl (by linarith)) hc
+          exact mul_le_mul_of_nonneg_left (subBound_12 argumentInProof_426 hValueNonneg_26 hT0Impl (by linarith)) hc
   have htail : (∫ u in (R : ℝ) * Δ..T, |rangeTarget γ ψ u0 T Δ R τ u - target γ ψ u0 T τ u|) ≤ 2 * (2 * Δ) := by
     calc (∫ u in (R : ℝ) * Δ..T, |rangeTarget γ ψ u0 T Δ R τ u - target γ ψ u0 T τ u|) ≤ ∫ u in (R : ℝ) * Δ..T, (2 : ℝ) := by
           refine intervalIntegral.integral_mono_on_of_le_Ioo hRT (hint _ _)
@@ -84,8 +84,8 @@ theorem rangeTargetLeLog {γ : ℝ} {ψ : G → ℂ} (hψ : ∀ τ, ‖ψ τ‖ 
               have hrR : (r : ℝ) + 1 ≤ R := by exact_mod_cast hr
               have := mul_le_mul_of_nonneg_right hrR hValueNonneg_26.le
               linarith [hu.1, h.2])
-          obtain ⟨rEqZero, -, hf2⟩ := NormExpIMulOfRealSubOneLeMonoFunTheory.targetNonneg hψ hValueEqZero_27 T τ u
-          rw [hz, zero_sub, abs_neg, abs_of_nonneg rEqZero]
+          obtain ⟨argumentInProof_438, -, hf2⟩ := NormExpIMulOfRealSubOneLeMonoFunTheory.targetNonneg hψ argumentInProof_426 T τ u
+          rw [hz, zero_sub, abs_neg, abs_of_nonneg argumentInProof_438]
           exact hf2
       _ = (T - R * Δ) * 2 := by rw [intervalIntegral.integral_const, smul_eq_mul]
       _ ≤ 2 * (2 * Δ) := by nlinarith

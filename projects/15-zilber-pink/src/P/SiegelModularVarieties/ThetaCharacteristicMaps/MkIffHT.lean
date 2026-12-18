@@ -36,9 +36,9 @@ theorem frameInProof.mk_iff (F : frameInProof) {𝔨 : Lie g} {B : Submodule ℚ
 theorem comapInProof_3 (F : frameInProof) (logLeMul : ModelSequenceOfBlowupsCondition) : EffectiveLieBounds.SubmoduleSpanCondition_37 := fun g r T 𝔨 B L triImpl inlEqMvPolynomial hL hB hw T' hT' => by
   have h := inlEqMvPolynomial.1
   have pm := (F.subDep_2 h).2.1
-  obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl, v, e⟩ := F.matrixMembership_18 h
+  obtain ⟨w, argumentInProof_399, w1Impl, w2Impl, v, e⟩ := F.matrixMembership_18 h
   have minAnalyticAt : ∀ A ∈ OptimalSubvarieties.mk false 𝔨 B L, A * w - w * A ∈ OptimalSubvarieties.mk false 𝔨 B L := fun A hA => by
-    simpa using neg_mem (normalizerIffMul_2.1 ((F.subDepIff h inlEqMvPolynomial.2.1).1 inlEqMvPolynomial finsuppStrictBound) A hA)
+    simpa using neg_mem (normalizerIffMul_2.1 ((F.subDepIff h inlEqMvPolynomial.2.1).1 inlEqMvPolynomial argumentInProof_399) A hA)
   let K := (OptimalSubvarieties.subDep T).toSubmodule.comap (F.subringSubalgebra_2 g r)
   have k1Impl : ∀ b ∈ B, ∃ S, (0, b, S) ∈ K := fun b hb => by
     let D : Lie (g + r) := lieInProof_8 (fun A => A ∈ evalIffAeval g r ∧ ∃ m ∈ OptimalSubvarieties.subDep T, A - m ∈ detNeAlgebraMap g (subInProof_28 r))
@@ -68,14 +68,14 @@ theorem comapInProof_3 (F : frameInProof) (logLeMul : ModelSequenceOfBlowupsCond
       simpa using this) (hL hS)
   have k3 : ∀ b ∈ B, (0, b, 0) ∈ K := fun b hb => by
     obtain ⟨S, s⟩ := k1Impl b hb
-    have s2 : (0, b, bkImpl b v + (2 : ℚ) • S) ∈ K := (congrArg (· ∈ OptimalSubvarieties.subDep T) (e b S)).mp (wMembership s finsuppStrictBound)
+    have s2 : (0, b, bkImpl b v + (2 : ℚ) • S) ∈ K := (congrArg (· ∈ OptimalSubvarieties.subDep T) (e b S)).mp (wMembership s argumentInProof_399)
     obtain ⟨_, -, _, -, S', s3Impl, s4Impl⟩ := (F.mk_iff triImpl _).1 (minAnalyticAt _ ((F.mk_iff triImpl _).2
       ⟨0, zero_mem _, b, hb, 0, zero_mem _, rfl⟩))
     rw [e] at s4Impl
     convert add_mem (sub_mem (add_mem s s) s2) (k2Impl _ s3Impl) using 1
     rw [← (F.bIdentity_2 s4Impl).2.2]; simp [two_smul]
   have x2Impl : coeffMembership (grImpl T' - grImpl T) = matrixInProof_12 (ofRealIdentity (rankLeMinpoly T') - ofRealIdentity (rankLeMinpoly T)) := by rw [coeffMembershipIdentity_3, matrixIdentity_98, F.coeffMembershipEqMatrix h, F.coeffMembershipEqMatrix hT'.1]
-  refine ⟨hT'.1, liftKaehlerDifferentialMemIdeal pm finsuppStrictBound w1Impl w2Impl (by simpa using (F.coneCondition hT'.1).intermediateFieldGt (F.coneCondition h)) ?_
+  refine ⟨hT'.1, liftKaehlerDifferentialMemIdeal pm argumentInProof_399 w1Impl w2Impl (by simpa using (F.coneCondition hT'.1).intermediateFieldGt (F.coneCondition h)) ?_
     (vMembership_3 (U := (OptimalSubvarieties.mk false 𝔨 B L).toSubmodule) (LinearMap.mulRight ℂ (matrixInProof_23 ℂ w) - LinearMap.mulLeft ℂ (matrixInProof_23 ℂ w)) _
       (fun A hA => ?_) _ hT'.2)⟩
   · let I : Lie g := lieInProof_8 (· ∈ (OptimalSubvarieties.subDep T).toSubmodule.map (toFunCoeffMembership ℚ)) (zero_mem _) (fun _ _ => add_mem)
@@ -112,7 +112,7 @@ theorem frameInProof.imageMono (F : frameInProof) {𝔲 : Sub r} {α : matrixSym
   · rw [← ((a4Impl _ _ c).2.2 T m).2.2.1, ← ((a4Impl _ _ (a3 𝔲 T m)).2.2 T m).2.2.1]; exact Set.image_mono h.2.1
   · rw [← ((a4Impl _ _ c).2.2 T m).2.2.1, ← ((a4Impl _ _ (a2 𝔲)).2.2 T m).2.2.1] at k
     obtain ⟨y, hy, e⟩ := k ⟨x, hx, rfl⟩
-    have i : ∀ z ∈ detEqUniv g r, castToBlocks α⁻¹ (castToBlocks α z) = z := fun z hz => by
+    have i : ∀ z ∈ upperLeftSiegelDomain g r, castToBlocks α⁻¹ (castToBlocks α z) = z := fun z hz => by
       rw [← ((F.modelInProof g r z hz).2.2.2 α p).2.2 _ a1, nonsing_inv_mul _ (SymplecticGroup.symplectic_det p.1),
         ((F.l2Impl _).2.2.1 z).1]
     rwa [← i x hx.1, ← e, i y hy.1]

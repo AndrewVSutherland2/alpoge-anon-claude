@@ -22,8 +22,8 @@ private lemma addLePow_23 {g n k c k' : ℕ} (hn : n ≤ g) (hk : k ≤ g) (hc :
   have h3 : (g + 2) ^ 3 = g * g * g + 6 * (g * g) + 12 * g + 8 := by ring
   have coreCondition_54 : (g + 2) ^ 3 ≤ (g + 2) ^ 8 := Nat.pow_le_pow_right (by omega) (by norm_num)
   have expInProof_148 : 16 ≤ (g + 2) ^ 4 := le_trans (by norm_num) (Nat.pow_le_pow_left (show 2 ≤ g + 2 by omega) 4)
-  have memComplSingletonIff : (g + 2) ^ 3 ≤ k' := le_trans (Nat.pow_le_pow_right (by omega) (by norm_num)) hk'
-  refine ⟨by omega, by omega, ?_, memComplSingletonIff, by omega⟩
+  have argumentInProof_436 : (g + 2) ^ 3 ≤ k' := le_trans (Nat.pow_le_pow_right (by omega) (by norm_num)) hk'
+  refine ⟨by omega, by omega, ?_, argumentInProof_436, by omega⟩
   calc 2 * (g + 2) ^ 3 + 2 * (g + 2) ^ 8 ≤ 16 * (g + 2) ^ 8 := by omega
     _ ≤ (g + 2) ^ 4 * (g + 2) ^ 8 := Nat.mul_le_mul_right _ expInProof_148
     _ = (g + 2) ^ 12 := by ring
@@ -281,14 +281,14 @@ theorem pMemSubmoduleDep_4 (relativeFormAvoidsCenters : WittTaylorExpansion.Prim
       (prodCoeff y _ _ fun i _ => aevalEqEvalEval i _ (hb i).1.1))
     have := mul_le_mul_of_nonneg_right hμ hg0
     linarith
-  obtain ⟨hT, hT2Impl, h12, memComplSingletonIff, hk2Impl⟩ := 
+  obtain ⟨hT, hT2Impl, h12, argumentInProof_436, hk2Impl⟩ := 
     addLePow_23 (g := g) (n := n) (k := k) (c := card μ) (by omega) (by omega) (by omega) hk'
   have hAdjoinEqTop_2 : (g : ℝ) + ((n * k : ℕ) : ℝ) + (1 + card μ * g) ≤ ((g + 2) ^ 3 : ℕ) := by
     exact_mod_cast hT
   have hPowIdentity_224 : (2 : ℝ) + ((n * k : ℕ) : ℝ) ≤ ((g + 2) ^ 3 : ℕ) := by exact_mod_cast hT2Impl
   have genMulMembership : 2 * (((g + 2) ^ 3 : ℕ) : ℝ) + 2 * (((g + 2) ^ 8 : ℕ) : ℝ) ≤ ((g + 2) ^ 12 : ℕ) := by
     exact_mod_cast h12
-  have hLamEqBy_11 : (((g + 2) ^ 3 : ℕ) : ℝ) ≤ k' := by exact_mod_cast memComplSingletonIff
+  have hLamEqBy_11 : (((g + 2) ^ 3 : ℕ) : ℝ) ≤ k' := by exact_mod_cast argumentInProof_436
   have rk : ((n * k + 2 : ℕ) : ℝ) ≤ k' := by
     exact_mod_cast hk2Impl
   have hMulEqCastNonneg : (0 : ℝ) ≤ ((n * k : ℕ) : ℝ) := Nat.cast_nonneg _

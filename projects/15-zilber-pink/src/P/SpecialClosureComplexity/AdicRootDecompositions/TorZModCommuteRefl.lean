@@ -76,7 +76,7 @@ theorem torZModCommuteRefl [PureShimuraBounds.T.Sc] (hE : PtsMatrixCondition) : 
       ⟨fun o f => mulIff_3.2 (t.mulIdentity_365 hε hPoly (P := Q) (h1 ▸ mulEqSubring T.cardIdentityEqZero.1 fun i _ y m => (hQ i y m).trans (co i y m).symm) g o (aIdentity_7.1 f)),
         fun c => ⟨fx' j g c, fx' j' g c⟩, fun _ c => ?_⟩⟩, rfl, ⟨t.1, r, h1, x1⟩, fun σ n =>
     ⟨t.2 σ n, fun a => (H σ).1 ⟨n, _, commuteRefl_2, fun z m => a z m.1⟩ _ commuteRefl_2 fun z m => a z m.1, j' σ⟩⟩
-  · obtain ⟨p, p'⟩ := normLeHouse (l := l) (a := (2 * c₁).factorial * (isKillingDistinct D₁.L ℤ).det) (Int.natAbs_dvd_natAbs.1 (by
+  · obtain ⟨p, p'⟩ := normLeHouse (l := l) (a := (2 * c₁).factorial * (killingMatrix D₁.L ℤ).det) (Int.natAbs_dvd_natAbs.1 (by
       rw [Int.natAbs_mul]; exact (mul_assoc q _ _ ▸ dvd_mul_left _ q).trans natDegreeBound)) q0
     rw [instValuationSubringMax q0] at p'
     rw [Int.cast_mul, Int.cast_natCast, Int.cast_det] at p p'

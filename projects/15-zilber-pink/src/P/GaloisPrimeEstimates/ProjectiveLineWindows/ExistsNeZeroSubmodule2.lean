@@ -46,7 +46,7 @@ theorem PairMemDomUpperData.existsNeZeroSubmodule (c₀ : ℕ) : ∃ c : ℕ, �
   obtain ⟨hSBound_3, hSLeSubmoduleCompletion, hLogLeS_2, hPowEqPowLePowRight⟩ := id hreg
   have hS0 : 0 < S := by linarith
   have hS1 : 1 ≤ S := by linarith
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have hL1Impl : 1 ≤ L := by linarith
   have hSqrtEqMulSelfSqrt_2 : √S ≤ S := Real.sqrt_le_iff.mpr ⟨hS0.le, by nlinarith⟩
   have hLipschitzOnWithIdentity : L ≤ S := by linarith
@@ -64,7 +64,7 @@ theorem PairMemDomUpperData.existsNeZeroSubmodule (c₀ : ℕ) : ∃ c : ℕ, �
     norm_num at h1
   have hLogLeL_2 : Real.log l ≤ L := by
     have h1 : l ≤ (P₀ : ℝ) := by linarith [(errInProof_14 P₀ hP₀).2]
-    exact (Real.log_le_log hAlgebraMapNeZero h1).trans (hLogLeS P₀ hP₀)
+    exact (Real.log_le_log argumentInProof_405 h1).trans (hLogLeS P₀ hP₀)
   have hLogIdentity_30 : ∀ P ∈ ω.S, Real.log P ≤ S := fun P hP => (hLogLeS P hP).trans hLipschitzOnWithIdentity
   have hn3 : ∀ v : Fin 3, toNNRealSubmodule v ≤ 6 := by
     intro v; fin_cases v <;> simp [toNNRealSubmodule]
@@ -78,7 +78,7 @@ theorem PairMemDomUpperData.existsNeZeroSubmodule (c₀ : ℕ) : ∃ c : ℕ, �
       have hp0 : (0 : ℝ) ≤ ((P : ℕ) ^ 1 : ℕ) := by positivity
       have hpP : (((P : ℕ) ^ 1 : ℕ) : ℝ) = (P : ℝ) := by push_cast; ring
       have relIndexInProof_2 : 1 ≤ S ^ 60 := one_le_pow₀ hS1
-      have memComplSingletonIff : 1 ≤ S ^ 20 := one_le_pow₀ hS1
+      have argumentInProof_436 : 1 ≤ S ^ 20 := one_le_pow₀ hS1
       have hPosOfMulPosRightIdentity : (0 : ℝ) ≤ (P : ℝ) := by positivity
       have hPowEqBy_65 : (P : ℕ) ^ 1 ≤ q₁ := by
         have h1 := hq₁ P hP
@@ -127,13 +127,13 @@ theorem PairMemDomUpperData.existsNeZeroSubmodule (c₀ : ℕ) : ∃ c : ℕ, �
     have he : 200 / S ≤ 3 / 2 := by
       rw [div_le_iff₀ hS0]; linarith
     exact hV.inlConditionLeDist hreg ht he hν hPowBound_82 sqrtLog_7
-  choose y stepSub hyR rEqZero hfe hfd using hlab
+  choose y stepSub hyR argumentInProof_438 hfe hfd using hlab
   obtain ⟨hMapInjectiveDistinct, hR'⟩ := ToNNRealInvRingEquivCongrTheory.sqrtLePow (S := S) hL2 hS1 hLogBound_40
   set R' : ℝ := 20 * √L * √(1 + Real.log (√L * S)) + 2 with resCoeff
   have uniformPoints_2 : ∀ v, IsRat w.d (l.toNNReal • y v) (l * R') (l * (l * L ^ c₀)) := by
     intro v
     have h := IsRat.isRatInProof (hyR v) l.toNNReal
-    rwa [Real.coe_toNNReal _ hAlgebraMapNeZero.le] at h
+    rwa [Real.coe_toNNReal _ argumentInProof_405.le] at h
   obtain ⟨hdetImpl, hap, hH, hp, hoff, hFinrankIdentity⟩ := PrimesRightInvTheory.matrixLeLog
   have hZeroLocusDistinct : S ≤ G := (le_self_pow₀ hS1 (by norm_num : (50 : ℕ) ≠ 0)).trans hSLeSubmoduleCompletion
   have hScEqLeTrans : 100 ≤ G := by linarith
@@ -147,14 +147,14 @@ theorem PairMemDomUpperData.existsNeZeroSubmodule (c₀ : ℕ) : ∃ c : ℕ, �
   have hltInProof : l ^ 4 = (l * l) * (l * l) := by ring
   have hll : 10000 ≤ l * l := by nlinarith
   have hρ : ((3 : ℕ) : ℝ) * (l * R' + 3) ≤ G := by
-    have h1 : l * R' ≤ l * (41 * l) := mul_le_mul_of_nonneg_left (by linarith) hAlgebraMapNeZero.le
+    have h1 : l * R' ≤ l * (41 * l) := mul_le_mul_of_nonneg_left (by linarith) argumentInProof_405.le
     push_cast
     nlinarith
   have hLogEqBy_20 : L ^ c₀ ≤ l := (pow_le_pow_right₀ hL1Impl (by omega : c₀ ≤ c₀ + 40)).trans (hLc.trans hLogBound_44)
   have hB : ∑ _v : Fin 3, l * (l * L ^ c₀) ≤ G := by
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat]
     have h1 : l * (l * L ^ c₀) ≤ l * (l * l) :=
-      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hLogEqBy_20 hAlgebraMapNeZero.le) hAlgebraMapNeZero.le
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hLogEqBy_20 argumentInProof_405.le) argumentInProof_405.le
     have h3 : 0 ≤ l * (l * l) := by positivity
     have h2 : 3 * (l * (l * l)) ≤ l ^ 4 :=
       calc 3 * (l * (l * l)) ≤ l * (l * (l * l)) := mul_le_mul_of_nonneg_right (by linarith) h3
@@ -225,7 +225,7 @@ theorem PairMemDomUpperData.existsNeZeroSubmodule (c₀ : ℕ) : ∃ c : ℕ, �
         _ = S ^ 60 := by ring
         _ ≤ l := toBlocksInProof_2
     have hu0 : 0 ≤ S⁻¹ ^ 2 := by positivity
-    rw [div_le_iff₀ hAlgebraMapNeZero]
+    rw [div_le_iff₀ argumentInProof_405]
     have h8Impl : S⁻¹ ^ 2 * (7 * S ^ 2) ≤ S⁻¹ ^ 2 * l := mul_le_mul_of_nonneg_left h7 hu0
     have h9Impl : S⁻¹ ^ 2 * (7 * S ^ 2) = 7 := by
       rw [show S⁻¹ ^ 2 * (7 * S ^ 2) = 7 * (S⁻¹ ^ 2 * S ^ 2) by ring, hu, mul_one]
@@ -242,7 +242,7 @@ theorem PairMemDomUpperData.existsNeZeroSubmodule (c₀ : ℕ) : ∃ c : ℕ, �
   have hfin := w.oneDivLeOneDivOfLeSqrtLog hreg ht hyw argumentInProof_388
     (fun P => Sum.elim (fun (_ : Unit) => E₆ P) (fun (_ : Unit) ω => E₆ P ω - 4 * E' P ω))
     (fun P hP => hToNNReal_7 _ hLe_55 P hP) (g := fun P => ∑ v, stepSub v P)
-    (fun P => Finset.sum_nonneg fun v _ => rEqZero v P) he hgeImpl aevalInProof_80
+    (fun P => Finset.sum_nonneg fun v _ => argumentInProof_438 v P) he hgeImpl aevalInProof_80
   rwa [show (649 : ℝ) / S + 1 / S = 650 / S by ring] at hfin
 
 end ZeroFreeHalfPlane

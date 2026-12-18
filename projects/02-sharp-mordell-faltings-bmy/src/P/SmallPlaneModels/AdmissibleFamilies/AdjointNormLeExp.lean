@@ -14,20 +14,20 @@ namespace Arithmetic.CurveReduction
 
 variable {G : ℕ → ℕ} {i b : ℕ} {s : BasisBranchData}
 
-private theorem cardLePow_83 (hG : ValuationCondition G) (h : s.SizePolyCentreClassesData (G^[i] b)) :
+private theorem cardLePow_83 (hG : IsGrowthFunction G) (h : s.SizePolyCentreClassesData (G^[i] b)) :
     2 ^ (s.σ.irredInProof * s.β.d) * ((s.β.r + 2) ^ s.β.r) ^
       (s.σ.irredInProof * s.β.d + Fintype.card (BranchCarrierCarrier s.σ.g) * s.branchInProof_2) ≤ G^[i + 15] b := by
   have hn : s.σ.irredInProof * s.β.d ≤ G^[i + 4] b :=
-    hG.mulLeMax (h.model.powBoundInProof_39 hG) (hG.up h.branch.degree (by omega))
+    hG.mul_le_iterate_succ (h.model.powBoundInProof_39 hG) (hG.up h.branch.degree (by omega))
   have hr2Impl : s.β.r + 2 ≤ G^[i + 2] b := hG.succLeCastSucc (hG.succLeCastSucc h.branch.values)
-  have hpowImpl : (s.β.r + 2) ^ s.β.r ≤ G^[i + 3] b := hG.derivIdealSheafIterate_pow_le hr2Impl (hG.up h.branch.values (by omega))
+  have hpowImpl : (s.β.r + 2) ^ s.β.r ≤ G^[i + 3] b := hG.pow_le_iterate_succ hr2Impl (hG.up h.branch.values (by omega))
   have hF : Fintype.card (BranchCarrierCarrier s.σ.g) ≤ G^[i + 11] b := by
     rw [← Nat.card_eq_fintype_card]; exact cardLePow_12 hG h.model.genusImpl
   have hE : s.σ.irredInProof * s.β.d + Fintype.card (BranchCarrierCarrier s.σ.g) * s.branchInProof_2 ≤ G^[i + 13] b :=
-    hG.add_memInProof (hG.up hn (by omega)) (hG.mulLeMax hF (hG.up (h.powBoundInProof_240 hG) (by omega)))
-  exact hG.mulLeMax (hG.up (hG.powLeExp hn) (by omega)) (hG.derivIdealSheafIterate_pow_le (hG.up hpowImpl (by omega)) hE)
+    hG.add_le_iterate_succ (hG.up hn (by omega)) (hG.mul_le_iterate_succ hF (hG.up (h.powBoundInProof_240 hG) (by omega)))
+  exact hG.mul_le_iterate_succ (hG.up (hG.powLeExp hn) (by omega)) (hG.pow_le_iterate_succ (hG.up hpowImpl (by omega)) hE)
 
-theorem BasisBranchData.SizePolyCentreClassesData.powBoundInProof_474 (hG : ValuationCondition G) (h : s.SizePolyCentreClassesData (G^[i] b)) :
+theorem BasisBranchData.SizePolyCentreClassesData.powBoundInProof_474 (hG : IsGrowthFunction G) (h : s.SizePolyCentreClassesData (G^[i] b)) :
     s.rangeLagrangeLog ≤ (G^[i + 40] b : ℕ) := by
   have hC : rangeLagrange s.logInProof_14 ≤ (G^[i + 30] b : ℕ) := by
     have := rangeLagrangeLePow hG (h.logLePow_30 hG)
@@ -41,25 +41,25 @@ theorem BasisBranchData.SizePolyCentreClassesData.powBoundInProof_474 (hG : Valu
   rw [heq]
   exact hG.rLePow (hG.addLePow_32 (hG.mulLePow_59 hC hM (Nat.cast_nonneg _)) hR) (by omega)
 
-private theorem powBoundInProof_1066 (hG : ValuationCondition G) (h : s.SizePolyCentreClassesData (G^[i] b)) :
+private theorem powBoundInProof_1066 (hG : IsGrowthFunction G) (h : s.SizePolyCentreClassesData (G^[i] b)) :
     (s.σ.irredInProof * s.β.d) ^ 2 * 2 ^ (s.σ.irredInProof * s.β.d) * ((s.σ.irredInProof * s.β.d * (4 * s.irredInProof_3) + 1) *
       (2 * (branchInProof s.σ.g 4 + 1)) ^ (s.σ.irredInProof * s.β.d - 1)) ≤ G^[i + 17] b := by
   have hn : s.σ.irredInProof * s.β.d ≤ G^[i + 4] b :=
-    hG.mulLeMax (h.model.powBoundInProof_39 hG) (hG.up h.branch.degree (by omega))
+    hG.mul_le_iterate_succ (h.model.powBoundInProof_39 hG) (hG.up h.branch.degree (by omega))
   have hA : (s.σ.irredInProof * s.β.d) ^ 2 * 2 ^ (s.σ.irredInProof * s.β.d) ≤ G^[i + 6] b :=
-    hG.mulLeMax (hG.derivIdealSheafIterate_pow_le hn (hG.subalgebraBound (i := i + 2) (by norm_num))) (hG.powLeExp hn)
-  have hP : 4 * s.irredInProof_3 ≤ G^[i + 13] b := hG.mulLeMax (hG.subalgebraBound (i := i + 10) (by norm_num)) (h.powBoundInProof_711 hG)
+    hG.mul_le_iterate_succ (hG.pow_le_iterate_succ hn (hG.subalgebraBound (i := i + 2) (by norm_num))) (hG.powLeExp hn)
+  have hP : 4 * s.irredInProof_3 ≤ G^[i + 13] b := hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 10) (by norm_num)) (h.powBoundInProof_711 hG)
   have hB : s.σ.irredInProof * s.β.d * (4 * s.irredInProof_3) + 1 ≤ G^[i + 15] b :=
-    hG.succLeCastSucc (hG.mulLeMax (hG.up hn (by omega)) hP)
+    hG.succLeCastSucc (hG.mul_le_iterate_succ (hG.up hn (by omega)) hP)
   have hS : branchInProof s.σ.g 4 ≤ G^[i + 6] b :=
     powBoundInProof_100 hG (i := i + 2) (hG.up h.model.genusImpl (by omega)) (hG.subalgebraBound (i := i) (by norm_num))
   have hS2 : 2 * (branchInProof s.σ.g 4 + 1) ≤ G^[i + 8] b :=
-    hG.mulLeMax (hG.subalgebraBound (i := i + 5) (by norm_num)) (hG.succLeCastSucc hS)
+    hG.mul_le_iterate_succ (hG.subalgebraBound (i := i + 5) (by norm_num)) (hG.succLeCastSucc hS)
   have frameInProof_2 : (2 * (branchInProof s.σ.g 4 + 1)) ^ (s.σ.irredInProof * s.β.d - 1) ≤ G^[i + 9] b :=
-    hG.derivIdealSheafIterate_pow_le hS2 (hG.up (hG.coordLeWithZero hn) (by omega))
-  exact hG.mulLeMax (hG.up hA (by omega)) (hG.mulLeMax (hG.up hB (by omega)) (hG.up frameInProof_2 (by omega)))
+    hG.pow_le_iterate_succ hS2 (hG.up (hG.coordLeWithZero hn) (by omega))
+  exact hG.mul_le_iterate_succ (hG.up hA (by omega)) (hG.mul_le_iterate_succ (hG.up hB (by omega)) (hG.up frameInProof_2 (by omega)))
 
-theorem BasisBranchData.SizePolyCentreClassesData.adjointNormLeExp_2 (hG : ValuationCondition G) (h : s.SizePolyCentreClassesData (G^[i] b)) {c Q x : ℝ} (hc : c ≤ (G^[i] b : ℕ))
+theorem BasisBranchData.SizePolyCentreClassesData.adjointNormLeExp_2 (hG : IsGrowthFunction G) (h : s.SizePolyCentreClassesData (G^[i] b)) {c Q x : ℝ} (hc : c ≤ (G^[i] b : ℕ))
     (hQ : 0 ≤ Q) (hx : 1 ≤ x) (hQx : Q ≤ Real.exp (c * x)) :
     s.adjointNorm Q ≤ Real.exp ((G^[i + 40] b : ℕ) * x) := by
   have hx0 : 0 ≤ x := by linarith
@@ -72,7 +72,7 @@ theorem BasisBranchData.SizePolyCentreClassesData.adjointNormLeExp_2 (hG : Valua
     push_cast
     ring
   have hm : n - 1 + 1 ≤ G^[i + 5] b := by
-    have : n ≤ G^[i + 4] b := hn ▸ hG.mulLeMax (h.model.powBoundInProof_39 hG) (hG.up h.branch.degree (by omega))
+    have : n ≤ G^[i + 4] b := hn ▸ hG.mul_le_iterate_succ (h.model.powBoundInProof_39 hG) (hG.up h.branch.degree (by omega))
     exact hG.succLeCastSucc (hG.coordLeWithZero this)
   have hc' : max c 0 ≤ (G^[i + 17] b : ℕ) := hG.rLePow (max_le hc (Nat.cast_nonneg _)) (by omega)
   have hcmImpl : max c 0 * ((n - 1 + 1 : ℕ) : ℝ) ≤ (G^[i + 18] b : ℕ) :=

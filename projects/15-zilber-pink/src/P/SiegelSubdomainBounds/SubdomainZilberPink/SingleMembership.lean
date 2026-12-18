@@ -51,7 +51,7 @@ theorem singleMembership (o : Top.subgroupRingAut) (hF : SiegelModularVarieties.
   obtain ⟨q1Impl, q2Impl, q3Impl, q4Impl, q5⟩ := o.q _ G a Λ (existsSurjectiveMapRingHom 𝔥) (formsImpl 𝔥 a j w Λ₀) (formsImpl 𝔥 a j w Λ) _ (ArithmeticActionCondition 𝔥 a Λ) n
     (valuationIdentityNormal d Λ) (fun W h => ⟨(c.arrGt W h).1.subset fun _ ⟨γ, _, e⟩ => ⟨γ, trivial, e⟩, fun γ _ => c.mv W h γ⟩)
     (impMvPolynomial d P.inlEqMvPolynomial P.fin le) (fun S h γ _ => domTop d dom P.inlEqMvPolynomial h γ) (isSymmPowBound d le) s3Impl
-  have hu : ∀ W, isGaloisLeFinrank (fun p q => ∃ γ ∈ Λ, q = a γ p) W = inrBound a Λ W := fun W => Set.ext fun _ =>
+  have hu : ∀ W, hull (fun p q => ∃ γ ∈ Λ, q = a γ p) W = inrBound a Λ W := fun W => Set.ext fun _ =>
     ⟨fun ⟨x, u, γ, v, e⟩ => ⟨γ, v, x, u, e⟩, fun ⟨γ, v, x, u, e⟩ => ⟨x, u, γ, v, e⟩⟩
   refine ⟨q1Impl, fun τ t => ⟨⟨fun x u => ?_, fun W h => (hu W).trans ((impMvPolynomial d P.inlEqMvPolynomial P.fin le W).1 h).2, q4Impl.1, ?_, q4Impl.2⟩,
     q5 op, o.n2Impl _ _ _ _ q1Impl q4Impl (q5 op)⟩⟩

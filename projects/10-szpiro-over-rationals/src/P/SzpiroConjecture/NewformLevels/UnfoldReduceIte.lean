@@ -40,7 +40,7 @@ private lemma mulIdentity_1118 (G : ℍ → ℂ) {a b d : ℝ} (ha : 0 < a) (hd 
 private lemma rangeIdentity_217 (h l n : ℕ) (hl : l.Prime) (hlh : ¬ l ∣ h) :
     ∑ j ∈ Finset.range l, cexp (2 * π * Complex.I * ((n : ℂ) * (h * j : ℕ)) / l) =
       if l ∣ n then (l : ℂ) else 0 := by
-  have hAlgebraMapNeZero : (l : ℂ) ≠ 0 := by exact_mod_cast hl.ne_zero
+  have argumentInProof_405 : (l : ℂ) ≠ 0 := by exact_mod_cast hl.ne_zero
   have h2 : (2 * π * Complex.I : ℂ) ≠ 0 := two_pi_I_ne_zero
   set ζ := cexp (2 * π * Complex.I * (n * h) / l) with hζ
   have htermImpl : ∀ j : ℕ, cexp (2 * π * Complex.I * ((n : ℂ) * (h * j : ℕ)) / l) = ζ ^ j := by
@@ -82,7 +82,7 @@ private lemma hasSumMemRange_3 (h l : ℕ) (G : ℍ → ℂ) (c : ℕ → ℂ) (
     HasSum (fun n : ℕ ↦ c (l * n) * Function.Periodic.qParam 1 τ ^ n)
       ((∑ j ∈ Finset.range l, G ∣[(2 : ℤ)] mkOfDetNeZeroMatrix 1 ((h * j : ℕ) : ℝ) l) τ) := by
   have hLogEqMulPos : (0 : ℝ) < l := by exact_mod_cast hl.pos
-  have hAlgebraMapNeZero : (l : ℂ) ≠ 0 := by exact_mod_cast hl.ne_zero
+  have argumentInProof_405 : (l : ℂ) ≠ 0 := by exact_mod_cast hl.ne_zero
   set A : ℕ → ℂ := fun n ↦
     if l ∣ n then c n * cexp (2 * π * Complex.I * n * τ / l) else 0 with hA
   have hsum : HasSum A

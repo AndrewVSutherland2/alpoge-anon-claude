@@ -134,12 +134,12 @@ theorem finrankSpan : OptimalSubvarieties.ThetaGaloisOrbits.SubfieldMatrixCondit
   rcases Nat.lt_or_ge a ρ with hlt | hgeImpl
   · left
     let a₀ : Fin ρ := ⟨a, hlt⟩
-    have hAevalEqZero : M *ᵥ (M⁻¹ *ᵥ Pi.single a₀ 1) = Pi.single a₀ 1 := by
+    have argumentInProof_403 : M *ᵥ (M⁻¹ *ᵥ Pi.single a₀ 1) = Pi.single a₀ 1 := by
       rw [mulVec_mulVec, mul_nonsing_inv _ hu, one_mulVec]
     refine ⟨M⁻¹ *ᵥ Pi.single a₀ 1, ?_, ?_, ?_⟩
     · intro h0
-      rw [h0, mulVec_zero] at hAevalEqZero
-      have h := congrFun hAevalEqZero a₀
+      rw [h0, mulVec_zero] at argumentInProof_403
+      have h := congrFun argumentInProof_403 a₀
       simp at h
     · intro b
       have hmem : Ω b ∈ span F (Set.range (Sum.elim Ω l ∘ I₁)) := by
@@ -152,7 +152,7 @@ theorem finrankSpan : OptimalSubvarieties.ThetaGaloisOrbits.SubfieldMatrixCondit
           rfl
         rw [hj]
         show (M *ᵥ (M⁻¹ *ᵥ Pi.single a₀ 1)) (Fin.cast hc.symm (Fin.castAdd (ρ - a) j)) = 0
-        rw [hAevalEqZero]
+        rw [argumentInProof_403]
         apply Pi.single_eq_of_ne
         intro h
         have h' := congrArg Fin.val h

@@ -36,7 +36,7 @@ theorem sumEqRange {ι κ : Type} [Fintype ι] (s : Finset κ) (submoduleSubmodu
     (hflatImpl : ∀ p ∈ s, ∀ b, a₀ * idx p b - iooCarrier p ≤ toLexInProof p b)
     (aevalInProof_80 : ∑ p ∈ s, wt p * ∑ b, toLexInProof p b ≤
       D - continuousLinearMapProj_2 * a₀ * ∑ b, SubfieldAlgebraicIndependent b + hLogBound_58 / 2 * a₀ * MatrixPosDefCondition_4 + I * a₀ / (3 * t))
-    (hr : lq - n * MulNeZeroMapMulCondition - idxToLex - hLogBound_58 ≤ continuousLinearMapProj_2) (differentiableOnEqExp : idxToLex + hLogBound_58 + n * f * hPowerSeriesGt ≤ l2Impl)
+    (hr : lq - n * MulNeZeroMapMulCondition - idxToLex - hLogBound_58 ≤ continuousLinearMapProj_2) (argumentInProof_397 : idxToLex + hLogBound_58 + n * f * hPowerSeriesGt ≤ l2Impl)
     (hce : eCImpl ≤ 1 / (3 * t)) (hfe : ∑ p ∈ s, wt p * iooCarrier p ≤ a₀ / (3 * t)) (hsq : MatrixPosDefCondition_4 ≤ G * NE) :
     ∑ b, submoduleSubmodule_2 b ≤ D / a₀ - lq * ∑ b, SubfieldAlgebraicIndependent b + ∑ b, (SubfieldAlgebraicIndependent b * submoduleFrame_5 b / G + l2Impl * SubfieldAlgebraicIndependent b) + G * hLogBound_58 * NE + I / t := by
   have hSumEqSumNonneg_8 : 0 ≤ ∑ b, SubfieldAlgebraicIndependent b := Finset.sum_nonneg fun b _ => coreInProof_94 b
@@ -83,7 +83,7 @@ theorem sumEqRange {ι κ : Type} [Fintype ι] (s : Finset κ) (submoduleSubmodu
     linarith
   have hr' : (lq - idxToLex - hLogBound_58) * ∑ b, SubfieldAlgebraicIndependent b ≤ (continuousLinearMapProj_2 + n * MulNeZeroMapMulCondition) * ∑ b, SubfieldAlgebraicIndependent b :=
     mul_le_mul_of_nonneg_right (by linarith) hSumEqSumNonneg_8
-  have hl' : (idxToLex + hLogBound_58 + n * f * hPowerSeriesGt) * ∑ b, SubfieldAlgebraicIndependent b ≤ l2Impl * ∑ b, SubfieldAlgebraicIndependent b := mul_le_mul_of_nonneg_right differentiableOnEqExp hSumEqSumNonneg_8
+  have hl' : (idxToLex + hLogBound_58 + n * f * hPowerSeriesGt) * ∑ b, SubfieldAlgebraicIndependent b ≤ l2Impl * ∑ b, SubfieldAlgebraicIndependent b := mul_le_mul_of_nonneg_right argumentInProof_397 hSumEqSumNonneg_8
   have hPowIdentity_106 : I * eCImpl ≤ I * (1 / (3 * t)) := mul_le_mul_of_nonneg_left hce hI0
   have hSqrtEqSqrtNonneg : hLogBound_58 / 2 * MatrixPosDefCondition_4 ≤ G * hLogBound_58 * NE := by
     have h1 : hLogBound_58 / 2 * MatrixPosDefCondition_4 ≤ hLogBound_58 / 2 * (G * NE) := mul_le_mul_of_nonneg_left hsq (by linarith)
@@ -141,7 +141,7 @@ theorem SubalgebraGamPrimitiveElementData.rangeEqIdeal (hH : ZeroFreeHalfPlane.F
   have hSubalgebraEqLeTrans_15 : (2 : ℝ) ≤ subalgebraInProof.x := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hxb
   have hclImpl := hx₁ subalgebraInProof R hx1
   obtain ⟨hflatImpl, -⟩ := hx₂ subalgebraInProof R hx2
-  have differentiableOnEqExp := hx₃ subalgebraInProof R hx3
+  have argumentInProof_397 := hx₃ subalgebraInProof R hx3
   have hce := hSubalgebraEqLeTrans_4 subalgebraInProof R hPowLeX_3
   have hfe := hSubalgebraEqLeTrans_8 subalgebraInProof R hSubalgebraEqLeTrans_2
   have hSubalgebraIdentity_72 : (1 : ℝ) ≤ subalgebraInProof.x := by linarith
@@ -229,7 +229,7 @@ theorem SubalgebraGamPrimitiveElementData.rangeEqIdeal (hH : ZeroFreeHalfPlane.F
           (fun k => (R.L' p).flat subalgebraInProof.a₀ (R.S k) τ j)).symm
       rw [hsum, hfb] at h
       exact h)
-    hclImpl (R.logBound_253 hlo) differentiableOnEqExp hce hfe hsq
+    hclImpl (R.logBound_253 hlo) argumentInProof_397 hce hfe hsq
   exact key
 
 open Classical in

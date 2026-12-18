@@ -18,10 +18,10 @@ def trdegEqCardinal (x : ℕ → X) : X := haveI : Nonempty X := ⟨0⟩; limUnd
 def succAddIdentity (x : ℕ → X) : ℕ → X
   | 0 => 0
   | n + 1 => succAddIdentity x n ⊞₂ x n
-theorem succAddIdentityEq (x : ℕ → X) (n : ℕ) : succAddIdentity x n = succBoxMem x n := by
+theorem succAddIdentityEq (x : ℕ → X) (n : ℕ) : succAddIdentity x n = partialBoxSum x n := by
   induction n with
   | zero => rfl
-  | succ n ih => rw [succAddIdentity, succBoxMem, ih]
+  | succ n ih => rw [succAddIdentity, partialBoxSum, ih]
 theorem addIdentity_294 (x : ℕ → X) (n : ℕ) : succAddIdentity x (n + 1) = ((n : ℝ≥0) + 1) • distLimUnder x n := by
   rw [addIdentity_52, succAddIdentityEq, smul_smul, mul_inv_cancel₀ (by positivity), one_smul]
 theorem rangeLeMatrix_3 (x : ℕ → X) (n : ℕ) (ξ : X) : ∑ i ∈ Finset.range n, conePairing (x i) ξ ≤ conePairing (succAddIdentity x n) ξ := by
@@ -282,25 +282,25 @@ private theorem distBound_232 {c : X → Y} (hc : LipschitzWith 1 c) (u v : X) :
   rw [mid] at ⊢
   linarith
 
-section IsAdmissibleWindow
-variable {n n' y z : X} (o : n ⊞₂ n' = 0) (hy : IdealIndRenameBindData n n' y) (hz : IdealIndRenameBindData n n' z)
+section IdealIndRenameBindData
+variable {n n' y z : X} (o : n ⊞₂ n' = 0) (hy : ConePairingsCancelAt n n' y) (hz : ConePairingsCancelAt n n' z)
 include o hy
-private theorem boxSmul (a : ℝ≥0) : IdealIndRenameBindData n n' (y ⊞₂ a • n) := hy.box o ((matrixIdentitySmul o).smul a)
+private theorem boxSmul (a : ℝ≥0) : ConePairingsCancelAt n n' (y ⊞₂ a • n) := hy.box o ((matrixIdentitySmul o).smul a)
 private theorem addIdentity_598 (a t : ℝ≥0) : y ⊞₂ a • n ⊞₂ (a + t) • n' = y ⊞₂ t • n' := by
   have o' : n' ⊞₂ n = 0 := (boxMidIdentityEq _ _).trans o
-  rw [← (IdealIndRenameBindData.addIdentity_25 o' (boxSmul o hy a).symm a t).1, IdealIndRenameBindData.equivEqZero (valueEqZero_12 o a) (hy.stepCondition a)]
+  rw [← (ConePairingsCancelAt.addIdentity_25 o' (boxSmul o hy a).symm a t).1, ConePairingsCancelAt.equivEqZero (valueEqZero_12 o a) (hy.stepCondition a)]
 include hz
 private theorem addIdentity_483 (a t : ℝ≥0) : (y ⊞₂ a • n) ⊞₂ (z ⊞₂ t • n) = (y ⊞₂ z) ⊞₂ (a + t) • n := by
-  rw [← IdealIndRenameBindData.elimInProof (valueEqZero_12 o t) ((boxSmul o hy a).stepCondition t) (hz.stepCondition t), boxMidIdentityEq _ z,
-    ← IdealIndRenameBindData.elimInProof (valueEqZero_12 o a) (hz.stepCondition a) (hy.stepCondition a), boxMidIdentityEq z, (IdealIndRenameBindData.addIdentity_25 o (hy.box o hz) a t).1]
-end IsAdmissibleWindow
+  rw [← ConePairingsCancelAt.elimInProof (valueEqZero_12 o t) ((boxSmul o hy a).stepCondition t) (hz.stepCondition t), boxMidIdentityEq _ z,
+    ← ConePairingsCancelAt.elimInProof (valueEqZero_12 o a) (hz.stepCondition a) (hy.stepCondition a), boxMidIdentityEq z, (ConePairingsCancelAt.addIdentity_25 o (hy.box o hz) a t).1]
+end IdealIndRenameBindData
 
 private structure EqnCondition (c : X → Y) (b : X) (b' : Y) : Prop where
   evalBoundInProof : LipschitzWith 1 c
   smul : ∀ (a : ℝ≥0) y, c (a • y) = a • c y
   addMonoidAlgebraEqSupport : ∀ y, radius (c y) = radius y
   topInProof : c b ⊞₂ b' = 0
-  par : ∀ y, IdealIndRenameBindData (c b) b' (c y)
+  par : ∀ y, ConePairingsCancelAt (c b) b' (c y)
   lowIdentity : ∀ y, conePairing (c y) (c b) = conePairing y b
   dist_eq : ∀ y z, Tendsto (fun r : ℝ≥0 => dist (r • b ⊞₂ y) (r • b ⊞₂ z)) atTop (𝓝 (dist (c y) (c z)))
 
@@ -318,7 +318,7 @@ private theorem tendstoGeDist (hc : EqnCondition c b b') (y z : X) : Tendsto (fu
     rwa [_root_.sub_self, Real.sqrt_zero] at this
   refine squeeze_zero (fun _ => dist_nonneg) (fun r => Real.le_sqrt_of_sq_le ?_) lim
   have := distBound_232 hc.evalBoundInProof (y ⊞₂ r • b) (z ⊞₂ r • b)
-  rw [hc.evalBoundSmulEq, hc.evalBoundSmulEq, IdealIndRenameBindData.distBound (valueEqZero_12 hc.topInProof r) ((hc.par y).stepCondition r) ((hc.par z).stepCondition r)]
+  rw [hc.evalBoundSmulEq, hc.evalBoundSmulEq, ConePairingsCancelAt.distBound (valueEqZero_12 hc.topInProof r) ((hc.par y).stepCondition r) ((hc.par z).stepCondition r)]
     at this
   rw [← addIdentity_483 hc.topInProof (hc.par y) (hc.par z), boxMidIdentityEq _ y, boxMidIdentityEq _ z]
   change dist (c ((2 : ℝ≥0) • mid _ _)) ((2 : ℝ≥0) • mid _ _) ^ 2 ≤ _
@@ -364,18 +364,18 @@ private theorem IsometryEquivCondition.matrixNonpos_10 (h : IsometryEquivConditi
     filter_upwards [eventually_ge_atTop n] with j hj f hf hs hx
     refine hy f hf hs (h.monoMatrixEq hf hx) fun i hi => ?_
     rw [hx, Equiv.swap_apply_of_ne_of_ne (by omega) (by omega)]
-  have next : IdealIndRenameBindData b' (c (trdegEqCardinal x)) (c (x n) ⊞₂ b') := (hc.par _).symm.box hc.valueEqZero_32 (matrixIdentitySmul hc.valueEqZero_32)
+  have next : ConePairingsCancelAt b' (c (trdegEqCardinal x)) (c (x n) ⊞₂ b') := (hc.par _).symm.box hc.valueEqZero_32 (matrixIdentitySmul hc.valueEqZero_32)
   have level : conePairing (c (x n) ⊞₂ b') b' = 0 := by
     have h₁ := hc.par (x n)
-    rw [IdealIndRenameBindData, hc.lowIdentity, h.matrixEqPow_11] at h₁
-    rw [matrixIdentity, IdealIndRenameBindData.matrixIdentity_15 hc.valueEqZero_32 (hc.par _).symm (matrixIdentitySmul hc.valueEqZero_32), matrixEqPow, (matrixIdentity_21 hc.topInProof).1, hc.addMonoidAlgebraEqSupport,
+    rw [ConePairingsCancelAt, hc.lowIdentity, h.matrixEqPow_11] at h₁
+    rw [matrixIdentity, ConePairingsCancelAt.matrixIdentity_15 hc.valueEqZero_32 (hc.par _).symm (matrixIdentitySmul hc.valueEqZero_32), matrixEqPow, (matrixIdentity_21 hc.topInProof).1, hc.addMonoidAlgebraEqSupport,
       matrixIdentity]
     linarith
   have h₂ := hc.par y
-  rw [IdealIndRenameBindData, hc.lowIdentity] at h₂
+  rw [ConePairingsCancelAt, hc.lowIdentity] at h₂
   rw [integrableOnEqIoi, hc.addMonoidAlgebraEqSupport, hc.addMonoidAlgebraEqSupport, matrixIdentity (c _)] at var
-  rw [Set.mem_ofPred_eq, matrixIdentity, IdealIndRenameBindData.matrixBound (valueEqZero_12 hc.valueEqZero_32 t) ((hc.par y).symm.stepCondition t) (next.stepCondition t),
-    matrixIdentity_2, level, matrixIdentity, IdealIndRenameBindData.matrixBound hc.valueEqZero_32 (hc.par _).symm (hc.par y).symm]
+  rw [Set.mem_ofPred_eq, matrixIdentity, ConePairingsCancelAt.matrixBound (valueEqZero_12 hc.valueEqZero_32 t) ((hc.par y).symm.stepCondition t) (next.stepCondition t),
+    matrixIdentity_2, level, matrixIdentity, ConePairingsCancelAt.matrixBound hc.valueEqZero_32 (hc.par _).symm (hc.par y).symm]
   linarith
 
 private theorem IsometryEquivCondition.powLeDist_9 (h : IsometryEquivCondition x) {c : X → Y} {b' : Y} (hc : EqnCondition c (trdegEqCardinal x) b') (n : ℕ) :
@@ -385,7 +385,7 @@ private theorem IsometryEquivCondition.powLeDist_9 (h : IsometryEquivCondition x
   | succ n ih =>
     have one : radius (c (x n) ⊞₂ b') ^ 2 = dist (x 0) (trdegEqCardinal x) ^ 2 := by
       have h₁ := hc.par (x n)
-      rw [IdealIndRenameBindData, hc.lowIdentity, h.matrixEqPow_11] at h₁
+      rw [ConePairingsCancelAt, hc.lowIdentity, h.matrixEqPow_11] at h₁
       rw [powEqMatrix, (matrixIdentity_21 hc.topInProof).1, hc.addMonoidAlgebraEqSupport, hc.addMonoidAlgebraEqSupport, h.addMonoidAlgebraEqSupport, h.distEqPow_5]
       linarith
     rw [succAddIdentity, powEqMatrix, one]
@@ -394,7 +394,7 @@ private theorem IsometryEquivCondition.powLeDist_9 (h : IsometryEquivCondition x
 end Cone
 variable {K : Type} [Field K] {M N : FiniteMassSubmoduleSystem.{0} K}
 theorem smulStepCondition_2 {n n' : M.F} (h : L2Filtration.IsOpposite n n') : IsClosedConvexNonempty {z | L2Filtration.PairingsCancelOnSteps n n' z} := by
-  simpa only [h.sEqStep, IdealIndRenameBindData] using isClosedProjIdentity h
+  simpa only [h.sEqStep, ConePairingsCancelAt] using isClosedProjIdentity h
 theorem matrixBound_55 (u : M.F) : IsClosedConvexNonempty {z | 0 ≤ conePairing z u} := matrixBound_179 ⟨0, (matrixEqZero_2 u).ge⟩
 theorem IsometryEquivCondition.powLeDist_6 {H : ℕ → M.F} (h : IsometryEquivCondition H) {c : FiniteMassSubmoduleSystem.LaxHom M N} {b' : N.F} (hc : FiniteMassSubmoduleSystem.TopComapBoundLowIdentityCastSuccLe c (trdegEqCardinal H) b')
     (n : ℕ) : radius (succAddIdentity (fun i => c.mapFiltration (H i) ⊞₂ b') n) ^ 2 ≤ n * dist (H 0) (trdegEqCardinal H) ^ 2 :=

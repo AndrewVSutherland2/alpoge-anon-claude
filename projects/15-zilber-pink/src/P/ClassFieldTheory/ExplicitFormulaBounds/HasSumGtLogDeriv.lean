@@ -32,7 +32,7 @@ theorem logDerivEqLog (s : ℂ) (hs : 0 < s.re) :
     have := logDeriv_comp (f := Gamma) (g := fun z : ℂ => z / 2) (x := s) hG hg.differentiableAt
     rw [hg.deriv] at this
     exact this
-  have differentiableOnEqExp : logDeriv (fun z : ℂ => ((Real.pi : ℝ) : ℂ) ^ (-z / 2)) s
+  have argumentInProof_397 : logDeriv (fun z : ℂ => ((Real.pi : ℝ) : ℂ) ^ (-z / 2)) s
       = -(Real.log Real.pi : ℂ) / 2 := by
     rw [logDeriv_apply, hcp.deriv, ← ofReal_log Real.pi_pos.le]
     field_simp
@@ -40,7 +40,7 @@ theorem logDerivEqLog (s : ℂ) (hs : 0 < s.re) :
     hG.comp (f := fun z : ℂ => z / 2) s hg.differentiableAt
   rw [heq, logDeriv_mul (f := fun z : ℂ => ((Real.pi : ℝ) : ℂ) ^ (-z / 2))
     (g := fun z : ℂ => Gamma (z / 2)) s hNeInProof (Gamma_ne_zero_of_re_pos h2) hcp.differentiableAt
-    hDLeCard, differentiableOnEqExp, hcomp]
+    hDLeCard, argumentInProof_397, hcomp]
   ring
 
 theorem hasSumGtLogDeriv (s : ℂ) (hs : 0 < s.re) :

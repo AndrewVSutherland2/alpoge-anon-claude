@@ -31,7 +31,7 @@ theorem val (h : SourceAnalyticAtCondition e c q x) : (AnalyticAt ℂ q (c x) �
 theorem analyticAtGtPolynomial (o : SubmoduleZModSourceData) (h : SourceChartAtCondition c) (h' : SourceChartAtCondition c') (m : x ∈ c.source) (m' : x ∈ c'.source) : AnalyticAt ℂ (c' ∘ c.symm) (c x) :=
   o.sourceInProof_2 n _ _ _ (TendstoFilterCondition.eventuallyNhdsDifferentiableAt m (by
     filter_upwards [c.open_source.mem_nhds m, c'.open_source.mem_nhds m'] with z h3 h4
-    exact (TendstoFilterCondition.differentiableAtEqToP o.toPostCarrier.toBinaryPolynomialSourceConditionSub.toMvPolynomialEvalCondition_2 h h' h3 h4).1))
+    exact (TendstoFilterCondition.differentiableAtEqToP o.toDerivedHypotheses.toBinaryPolynomialSourceConditionSub.toMvPolynomialEvalCondition_2 h h' h3 h4).1))
 
 theorem valuationStrictBound (o : SubmoduleZModSourceData) (h : SourceAnalyticAtCondition e c' q x) (hc : SourceChartAtCondition c) (m : x ∈ c.source) : SourceAnalyticAtCondition e c (fun z => q ((c' ∘ c.symm) z)) x := by
   refine ⟨hc, m, (c.eventually_nhds _ m).2 ?_⟩

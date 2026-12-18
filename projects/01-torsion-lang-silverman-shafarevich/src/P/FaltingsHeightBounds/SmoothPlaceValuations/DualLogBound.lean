@@ -186,7 +186,7 @@ public theorem dualLogBound : ArithmeticAbelianHeightsCondition_339 := by
   have hFractionalIdealEqBy : (0 : ℝ) < ((FractionalIdeal.absNorm I' : ℚ) : ℝ) := by
     have h0 : FractionalIdeal.absNorm I' ≠ 0 := FractionalIdeal.absNorm_eq_zero_iff.not.mpr hCastNonnegIdentity_14
     exact_mod_cast lt_of_le_of_ne (FractionalIdeal.absNorm_nonneg I') (Ne.symm h0)
-  have differentiableOnEqExp : Real.log ((FractionalIdeal.absNorm I' : ℚ) : ℝ) ≤
+  have argumentInProof_397 : Real.log ((FractionalIdeal.absNorm I' : ℚ) : ℝ) ≤
       finrank L L₁ * Real.log ((FractionalIdeal.absNorm I : ℚ) : ℝ) := by
     rw [← Real.log_pow, ← hFractionalIdeal_5]
     exact Real.log_le_log hFractionalIdealEqBy (by exact_mod_cast hle)
@@ -201,7 +201,7 @@ public theorem dualLogBound : ArithmeticAbelianHeightsCondition_339 := by
     rw [hfin, div_le_div_iff₀ (mul_pos hD hELeL) hD]
     calc Real.log ((FractionalIdeal.absNorm I' : ℚ) : ℝ) * finrank ℚ L
         ≤ finrank L L₁ * Real.log ((FractionalIdeal.absNorm I : ℚ) : ℝ) * finrank ℚ L :=
-          mul_le_mul_of_nonneg_right differentiableOnEqExp hD.le
+          mul_le_mul_of_nonneg_right argumentInProof_397 hD.le
       _ = Real.log ((FractionalIdeal.absNorm I : ℚ) : ℝ) * (finrank ℚ L * finrank L L₁) := by ring
   beta_reduce at hRingHomIdComp_2
   linarith

@@ -197,16 +197,16 @@ theorem idealMembership_27 {K : Type} [Field K] (A : Subring K) {ι : Type} (s :
     (1 : A) ∈ Ideal.span (Set.range s) := by
   by_contra hNeInProof
   have hJImpl : Ideal.span (Set.range s) ≠ ⊤ := fun h1 => hNeInProof (h1 ▸ Submodule.mem_top)
-  obtain ⟨PrimrecConstCondition, hAevalEqZero, argumentInProof_8⟩ := Ideal.exists_le_maximal _ hJImpl
-  haveI := hAevalEqZero.isPrime
+  obtain ⟨PrimrecConstCondition, argumentInProof_403, argumentInProof_8⟩ := Ideal.exists_le_maximal _ hJImpl
+  haveI := argumentInProof_403.isPrime
   obtain ⟨B, hlowerEq⟩ := LocalSubring.exists_le_valuationSubring (LocalSubring.ofPrime A PrimrecConstCondition)
   have hAB : ∀ x ∈ A, x ∈ B := fun x hx => hlowerEq.1 (LocalSubring.le_ofPrime A PrimrecConstCondition hx)
-  obtain ⟨l, hAlgebraMapNeZero, hInsertRange⟩ := h B hAB
+  obtain ⟨l, argumentInProof_405, hInsertRange⟩ := h B hAB
   have hmem : s l ∈ PrimrecConstCondition := argumentInProof_8 (Ideal.subset_span ⟨l, rfl⟩)
   apply notIsUnitLocalSubring A PrimrecConstCondition (s l) hmem
   haveI : IsLocalHom (Subring.inclusion hlowerEq.1) := hlowerEq.2
   apply isUnit_of_map_unit (Subring.inclusion hlowerEq.1)
-  exact isUnit_iff_exists_inv.2 ⟨⟨((s l : A) : K)⁻¹, hInsertRange⟩, Subtype.ext (mul_inv_cancel₀ hAlgebraMapNeZero)⟩
+  exact isUnit_iff_exists_inv.2 ⟨⟨((s l : A) : K)⁻¹, hInsertRange⟩, Subtype.ext (mul_inv_cancel₀ argumentInProof_405)⟩
 
 theorem valuationLeValueGroup_10 (hint : ∀ O : ValuationSubring Ω, Over k O → valueGroupInProof O (q ∘ Sum.inl) = valueGroupInProof O q)
     (Ω' : Type) [Field Ω'] [Algebra k Ω'] (z : Fin n ⊕ Fin M → Ω') (hz : idealMvPolynomial_42 k q ≤ colLeSpan k z)
@@ -327,15 +327,15 @@ theorem valueGroupBound (F : Fin n ⊕ Fin M → MvPolynomial (Fin n ⊕ Fin M) 
     have hne0 : valueGroupInProof B ((fun j => aeval q (F j)) ∘ Sum.inl) ≠ 0 := by
       rw [hb]
       exact pow_ne_zero _ hValuationDistinct_37
-    obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ := valuationEqValueGroup B _ hne0
-    rw [hb] at hAlgebraMapNeZero
+    obtain ⟨analyticAtInProof, argumentInProof_405⟩ := valuationEqValueGroup B _ hne0
+    rw [hb] at argumentInProof_405
     have h3 : B.valuation (aeval q (F (.inl analyticAtInProof))) =
         B.valuation (q i) ^ d * B.valuation (aeval r (F (.inl analyticAtInProof))) := by
       rw [hscImpl (hF _), Valuation.map_mul, map_pow]
     have hv1 : B.valuation (aeval r (F (.inl analyticAtInProof))) = 1 := by
       have h2 : B.valuation (q i) ^ d * B.valuation (aeval r (F (.inl analyticAtInProof))) = B.valuation (q i) ^ d * 1 := by
         rw [← h3, mul_one]
-        exact hAlgebraMapNeZero
+        exact argumentInProof_405
       exact mul_left_cancel₀ (pow_ne_zero _ hValuationDistinct_37) h2
     refine ⟨analyticAtInProof, ?_, ?_⟩
     · intro h

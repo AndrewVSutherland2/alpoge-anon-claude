@@ -109,9 +109,9 @@ theorem linearIndependentGtPow_9 (hO : ArithmeticHeightTransferCondition k K t P
     {π : K} (hπ : ValuationCondition_13 K O π) (h : ∀ n : ℕ, O.valuation (aeval t P) ≤ O.valuation π ^ n) :
     LinearIndependent k⟮t⟯ fun n : ℕ => π ^ n := by
   classical
-  obtain ⟨hOMembership, hValueNeZero, hiff⟩ := hπ
+  obtain ⟨hOMembership, argumentInProof_428, hiff⟩ := hπ
   have hlt : O.valuation π < 1 := (hiff π hOMembership).mpr ⟨1, O.one_mem, (mul_one π).symm⟩
-  have hValuationLtOne : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).mpr hValueNeZero
+  have hValuationLtOne : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).mpr argumentInProof_428
   have hNeInProof : ∀ (c d : k⟮t⟯) (i j : ℕ), c ≠ 0 → d ≠ 0 → i < j →
       O.valuation ((c : K) * π ^ i) ≠ O.valuation ((d : K) * π ^ j) := by
     intro c d i j hc hd hij heq
@@ -155,7 +155,7 @@ theorem linearIndependentGtPow_9 (hO : ArithmeticHeightTransferCondition k K t P
     · exact hNeInProof _ _ _ _ hgn hgjImpl hl
     · exact (hNeInProof _ _ _ _ hgjImpl hgn hl).symm
   rw [hsum', map_zero, eq_comm, Valuation.zero_iff] at heq
-  exact mul_ne_zero (by exact_mod_cast hgjImpl) (pow_ne_zero j hValueNeZero) heq
+  exact mul_ne_zero (by exact_mod_cast hgjImpl) (pow_ne_zero j argumentInProof_428) heq
 
 theorem valuationBound_90 [FiniteDimensional k⟮t⟯ K] (hO : ArithmeticHeightTransferCondition k K t P O) (hP : Irreducible P)
     (hq0Impl : aeval t P ≠ 0) {π : K} (hπ : ValuationCondition_13 K O π) :
@@ -169,7 +169,7 @@ theorem analyticAtNeAnalyticOrderNatAt [FiniteDimensional k⟮t⟯ K] (hO : Arit
     ∃ (m : ℕ) (w : K), w ∈ O ∧ O.valuation w = 1 ∧ aeval t P = π ^ (m + 1) * w := by
   classical
   have hbdImpl := valuationBound_90 hO hP hq0Impl hπ
-  obtain ⟨hOMembership, hValueNeZero, hiff⟩ := hπ
+  obtain ⟨hOMembership, argumentInProof_428, hiff⟩ := hπ
   obtain ⟨hk, ht, hq1Impl⟩ := hO
   have hle : ∀ x ∈ O, O.valuation x < 1 → O.valuation x ≤ O.valuation π := fun x hx hx1 => by
     obtain ⟨y, hy, rfl⟩ := (hiff x hx).mp hx1
@@ -183,7 +183,7 @@ theorem analyticAtNeAnalyticOrderNatAt [FiniteDimensional k⟮t⟯ K] (hO : Arit
   rw [hm] at hn
   have hminImpl : O.valuation (aeval t P) ≤ O.valuation π ^ (m + 1) :=
     not_not.mp (Nat.find_min hbdImpl (by omega : m + 1 < Nat.find hbdImpl))
-  have hIsLocalRingIdentity_2 : π ^ (m + 1) ≠ 0 := pow_ne_zero _ hValueNeZero
+  have hIsLocalRingIdentity_2 : π ^ (m + 1) ≠ 0 := pow_ne_zero _ argumentInProof_428
   have hq : aeval t P = π ^ (m + 1) * (aeval t P / π ^ (m + 1)) := by field_simp
   set w := aeval t P / π ^ (m + 1)
   have hValuationLtOne : O.valuation π ^ (m + 1) ≠ 0 := by rw [← map_pow]; exact (Valuation.ne_zero_iff _).mpr hIsLocalRingIdentity_2
@@ -211,8 +211,8 @@ theorem mvPolynomialAeval_20 : CharZeroValuationSubringCondition_15 := by
     rw [hKaehlerDifferentialIdentity_3]
     exact smul_ne_zero hs hDt
   obtain ⟨m, w, hwO, hw1, hqw⟩ := analyticAtNeAnalyticOrderNatAt hO hP hq0Impl hπ
-  obtain ⟨hOMembership, hValueNeZero, hiff⟩ := hπ
-  have aevalDerivative_7 : mvPolynomialInProof_99 k K π w ∈ O := hD k K t ht hfin O π hO.1 ⟨hOMembership, hValueNeZero, hiff⟩ w hwO
+  obtain ⟨hOMembership, argumentInProof_428, hiff⟩ := hπ
+  have aevalDerivative_7 : mvPolynomialInProof_99 k K π w ∈ O := hD k K t ht hfin O π hO.1 ⟨hOMembership, argumentInProof_428, hiff⟩ w hwO
   set d := mvPolynomialInProof_99 k K π w
   have hDistBound_9 : KaehlerDifferential.D k K w = d • KaehlerDifferential.D k K π :=
     kaehlerDifferentialEqMvPolynomial ht integerInProof_25 w

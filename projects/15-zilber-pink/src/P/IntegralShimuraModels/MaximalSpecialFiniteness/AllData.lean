@@ -168,8 +168,8 @@ set_option autoImplicit false
 namespace MaximalSpecialFiniteness
 
 structure AllData : Prop where
-  topInProof_47 : DedekindZetaIsArithFrobAtTheory_2.NumberFieldDifferentiableOnCondition
-  topInProof_42 : DedekindZetaIsArithFrobAtTheory_2.EqvSymCondition
+  topInProof_47 : DedekindZetaIsArithFrobAtTheory_2.UniformZeroFreeStrip
+  topInProof_42 : DedekindZetaIsArithFrobAtTheory_2.ChebotarevBound
 
 theorem allDataHcomapRange (_o : AllData) : SiegelModularVarieties.F.SubfieldCountableCondition :=
   SiegelModularVarieties.F.cardinalInProof
@@ -639,13 +639,13 @@ theorem subalgebraInProof_55 (_o : AllData) : PureShimura.SpecialPointFrobenius.
   PureShimura.SpecialPointFrobenius.hfxAlgebraMap
 theorem submoduleMatrixSubgroup_10 (o : AllData) : PureShimura.IdealMvPolynomialCondition_12.TopSubmoduleMatrixCondition :=
   PureShimura.IdealMvPolynomialCondition_12.subMembershipSubring (allDataHcomapRange o) (powerSeriesCoefficientNorm o) (submoduleMatrixSubgroup_3 o) (submoduleMatrix_29 o) (submoduleMatrixCoefficientNorm_3 o) (submoduleMatrix_40 o) (submoduleMatrixHselfUnfold_2 o) (submoduleMatrixHselfUnfold o) (subgroupInProof_33 o) (binaryPolynomial_2 o) (subIff_13 o) (submoduleMatrixBinaryPolynomial_2 o) (subIff_31 o) (hcoordEach_3 o) (valuationBound_50 o) (forAllData_3 o) (canonicalHeights_7 o) (lieLieTheor o) (lieLieTheor_2 o) (lieCanonicalHeights_2 o) (lieHcMin_2 o) (lieHcMin o) (lieHcMin_3 o) (canonicalHeightsMvPolynomial o) (canonicalHeightsSubgroupZMod_2 o) (lieTheorSubring o) (findLie o) (submoduleMatrixCanonicalHeights o) (submoduleConditionSubringCount o) (subgroupZModSubgroup_2 o) (mvPolynomialCanonicalHeights o) (binaryPolynomialCanonicalHeights o) (matrixConditionSubringLie o) (subgroupZModModel o) (subgroupZMod_40 o) (subgroupZMod_35 o) (subgroupZMod_36 o) (subgroupZMod_47 o) (subgroupZMod_23 o) (subgroupZMod_38 o) (subgroupZMod_56 o) (mvPolynomialInProof_79 o) (mvPolynomialInProof_48 o) (mvPolynomialInProof_68 o) (mvPolynomialInProof_69 o) (mvPolynomialInProof_136 o) (mvPolynomialInProof_552 o) (topInProof_40 o) (topInProof_44 o) (subalgebraInProof_55 o)
-theorem theor (o : AllData) : DedekindZetaIsArithFrobAtTheory_2.NumberFieldDifferentiableOnCondition :=
+theorem theor (o : AllData) : DedekindZetaIsArithFrobAtTheory_2.UniformZeroFreeStrip :=
   o.topInProof_47
-theorem theorTop (o : AllData) : DedekindZetaIsArithFrobAtTheory_2.EqvSymCondition :=
+theorem theorTop (o : AllData) : DedekindZetaIsArithFrobAtTheory_2.ChebotarevBound :=
   o.topInProof_42
-theorem theorTheorTop (o : AllData) : DedekindZetaIsArithFrobAtTheory_2.KeepCondition :=
+theorem theorTheorTop (o : AllData) : DedekindZetaIsArithFrobAtTheory_2.AnalyticInputs :=
   ⟨(theor o), (theorTop o)⟩
-theorem topLie_6 (o : AllData) : PureShimura.E.EqvSymCondition :=
+theorem topLie_6 (o : AllData) : PureShimura.E.ChebotarevBound :=
   GivenLeafTheory.subMemSubmodule (theorTheorTop o)
 theorem topLie_5 (_o : AllData) : PureShimura.ToMonoidHomUnderTheory.ValuationSubringComapCondition :=
   PureShimura.ToMonoidHomUnderTheory.mvPolynomialIffValuation
@@ -906,7 +906,7 @@ theorem topSubmodule_6 (_o : AllData) : PureShimura.IntegralExpansions.ZModPrime
 theorem topSubmodule_3 (_o : AllData) : PureShimura.IntegralExpansions.PrimeZModCondition_9 :=
   PureShimura.IntegralExpansions.zeroDotProduct
 theorem topSubmodule_7 (o : AllData) : PureShimura.IntegralExpansions.mulIdentityEqMatrix :=
-  PureShimura.FrobeniusCongruences.addSubgroupLam.subgroupEquivEval (subgroupZModHscalar o) (topSubmodule_4 o) (topSubmodule_6 o) (topSubmodule_3 o)
+  PureShimura.FrobeniusCongruences.addSubgroupLam.rhoH_coset_cover_and_conj_mem (subgroupZModHscalar o) (topSubmodule_4 o) (topSubmodule_6 o) (topSubmodule_3 o)
 theorem subgroupZModLieTheor_2 (_o : AllData) : PureShimura.IntegralExpansions.UltrafilterFilterCondition :=
   PureShimura.IntegralExpansions.mvPolynomialAlgebraicNumbers
 theorem subgroupZModLieTheor (_o : AllData) : PureShimura.InvariantKernel.IsHomogeneousAevalCondition :=
@@ -1246,5 +1246,5 @@ theorem subgroupSubalgebraSubring (o : AllData) : GivenLeafTheory.MatrixSubmodul
 theorem elimSpanIff (o : AllData) : GivenLeafTheory.T2Impl :=
   Nonempty.elim (subgroupSubalgebraSubring o) fun S => GivenLeafTheory.spanIff (S := S) (submoduleMatrixSubgroup_10 o) (lieHcMin_3 o) (topLie_6 o) (topLie_5 o) (topInProof_33 o) (subalgebraInProof_92 o) (matrixElim_8 o S)
 
-theorem spanIff (h : DedekindZetaIsArithFrobAtTheory_2.KeepCondition) : PureShimura.CardDimCondition := elimSpanIff ⟨h.valuationSubringValuation, h.ch⟩ ()
+theorem spanIff (h : DedekindZetaIsArithFrobAtTheory_2.AnalyticInputs) : PureShimura.CardDimCondition := elimSpanIff ⟨h.zeroFreeStrip, h.ch⟩ ()
 end MaximalSpecialFiniteness

@@ -232,12 +232,12 @@ private lemma effectiveForm_23 (diamondInProof_5 : TopologicalSpaceAtTopConditio
     (hφ : U.ContinuousOnClosedBallCondition φ) (hvImpl : 0 < U.integralIdentity φ) {ε : ℝ} (hε : 0 < ε) : U.IsEffective (φ + ε • U.α) := by
   obtain ⟨k, hk, hk1Impl⟩ := (((diamondInProof_5 n X U φ (U.integralIdentity φ / 2) hU hφ).2 (half_lt_self hvImpl) ε hε).and_eventually
     (eventually_ge_atTop 1)).exists
-  obtain ⟨f, hf, rEqZero⟩ := fNeZero_8 fun h0 => by
+  obtain ⟨f, hf, argumentInProof_438⟩ := fNeZero_8 fun h0 => by
     rw [h0] at hk
     have : 0 < U.integralIdentity φ / 2 * (k : ℝ) ^ (n + 1) := mul_pos (half_pos hvImpl) (pow_pos (by exact_mod_cast hk1Impl) _)
     simp at hk
     linarith
-  exact ⟨k, hk1Impl, f, hf, rEqZero⟩
+  exact ⟨k, hk1Impl, f, hf, argumentInProof_438⟩
 
 private lemma effectiveForm_24 (l : ModelCondition) (logBound_15 : TopologicalSpaceIccCondition) {m : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnData X m) (hU : U.MvPolynomialEvalCondition) {φ : X → ℝ}
     (hφ : U.ContinuousOnClosedBallCondition φ) {c : ℝ} (hc : 0 < c) (he : U.IsEffective φ) {ε : ℝ} (hε : 0 < ε) : U.IsEffective (c • φ + ε • U.α) := by
@@ -282,9 +282,9 @@ private lemma effectiveForm_24 (l : ModelCondition) (logBound_15 : TopologicalSp
     ⟨⟨_, Submodule.subset_span hg⟩, fun h' => h0 (funext fun y => by
       have := congrFun (congrArg Subtype.val h') y
       simpa using this)⟩
-  obtain ⟨f, hf, rEqZero⟩ := fNeZero_8
+  obtain ⟨f, hf, argumentInProof_438⟩ := fNeZero_8
     (((hc₀ ψ hψ t ht).2.trans_lt' hpos).ne' : dim (U.isBoundedAtImInftyGtModularForm (ψ + (c₀ : ℝ) • U.α)) ≠ 0)
-  refine ⟨k', Nat.succ_pos _, f, ?_, rEqZero⟩
+  refine ⟨k', Nat.succ_pos _, f, ?_, argumentInProof_438⟩
   simpa [ψ] using hf
 
 private lemma effectiveForm_13 (l : ModelCondition) {m : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnData X m) (hU : U.IsConnectedCondition) {φ : X → ℝ} (hφ : U.ContinuousOnClosedBallCondition φ) :

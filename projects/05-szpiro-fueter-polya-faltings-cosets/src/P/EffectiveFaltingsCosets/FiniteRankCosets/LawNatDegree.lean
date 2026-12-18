@@ -104,8 +104,8 @@ theorem lawNatDegree : PolynomialConditionCondition_2 := by
       obtain ⟨x, rfl⟩ := natDegree_eq_zero.1 h0
       exact hzu (isUnit_C.2 (isUnit_iff_ne_zero.2 fun hx => hz0Impl (by rw [hx, C_0])))
     obtain ⟨F₁, k₁, hk₁, hF₁⟩ := dNeMvPolynomial F₁'
-    obtain ⟨H, hMap, hLogIdentity_7, hH⟩ := dNeMvPolynomial h'
-    have hrel : C hMap * ((X ^ j - 1) * F₁) = C k₁ * (H * F) := by
+    obtain ⟨H, argumentInProof_413, hLogIdentity_7, hH⟩ := dNeMvPolynomial h'
+    have hrel : C argumentInProof_413 * ((X ^ j - 1) * F₁) = C k₁ * (H * F) := by
       apply hinj
       simp only [Polynomial.map_mul, Polynomial.map_C, hF₁, hH]
       rw [hHhNonunits, hh']
@@ -115,7 +115,7 @@ theorem lawNatDegree : PolynomialConditionCondition_2 := by
       rintro rfl
       rw [Polynomial.map_zero] at hF₁
       exact mul_ne_zero (C_ne_zero.2 hAlgebraMapNeHinj) hHFDistinct hF₁.symm
-    set G := C hMap * F₁
+    set G := C argumentInProof_413 * F₁
     have hG0Impl : G ≠ 0 := mul_ne_zero (C_ne_zero.2 hLogIdentity_7) hFinrankNeFinrankPos
     have hRenameIdentity : G.natDegree < F.natDegree := by
       have e1 : F₁.natDegree = F₁'.natDegree := by

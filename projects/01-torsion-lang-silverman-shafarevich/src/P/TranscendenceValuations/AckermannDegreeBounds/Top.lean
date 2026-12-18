@@ -32,9 +32,9 @@ theorem aevalIdentity_844 (ok : D.SubringLamCondition k G) (hx : colLeSpan Algeb
     fun q fderivGt => g2 _ _ L x q (le_add_left (by omega)) (fun P a => a.2.trans (Nat.le_add_left _ _)) (top ok hx) fderivGt).imp
       fun Δ h => ⟨h.1.trans ?_, h.2⟩
   have hk : ∀ j, Le j (T 0 k) k := fun j => Le.subInProof_2 (xBound_2 0 k)
-  have hc : ∀ a ≤ 8 * k, Le 1 (T 0 k) a := fun a u => (Le.mul Le.ackBound (hk 0)).lamInProof_2 u
+  have hc : ∀ a ≤ 8 * k, Le 1 (T 0 k) a := fun a u => (Le.mul Le.of_le_65536 (hk 0)).lamInProof_2 u
   have hd : Le 4 (T 0 k) (k ^ c + k) := ((hk 1).pow (hc c (by omega))).add (hk 3)
-  exact cMFieldProperties 8 0 (((hd.pow ((hc c' (by omega)).mono (k := 4))).mul (hd.mono (k := 6))).add (hd.mono (k := 7)))
+  exact le_T_of_tower_bound 8 0 (((hd.pow ((hc c' (by omega)).mono (k := 4))).mul (hd.mono (k := 6))).add (hd.mono (k := 7)))
 
 theorem idealPos : IsHomogeneousAdjoinCondition := fun M κ δ D k G ok => by
   obtain ⟨L₁, _, _, _, x₁, h₁⟩ := ValuationHeightToolkit.D.valuationIdentity_4 D.prime

@@ -27,12 +27,12 @@ theorem mvPolynomialIdentity_207 {F K : Type} [Field F] [CharZero F] [Field K] (
     (hρ : P.eval₂ ψ ρ = 0) : ∃ ι : F →+* K, ι θ = ρ ∧ ∀ i, ι (t i) = ψ (MvPolynomial.X i) := by
   have : IsDomain (AdjoinRoot P) := AdjoinRoot.isDomain_of_prime hirr.prime
   have : Module.Finite (MvPolynomial (Fin r) ℚ) (AdjoinRoot P) := hP.finite_adjoinRoot
-  let submoduleZMod_2 : AdjoinRoot P →+* F := AdjoinRoot.lift (MvPolynomial.aeval t).toRingHom θ hθ
+  let argumentInProof_439 : AdjoinRoot P →+* F := AdjoinRoot.lift (MvPolynomial.aeval t).toRingHom θ hθ
   let submoduleZMod_8 : AdjoinRoot P →+* K := AdjoinRoot.lift ψ ρ hρ
-  have hFMemIntermediateField : Function.Injective submoduleZMod_2 := by
-    refine injectiveInProof_169 (R := MvPolynomial (Fin r) ℚ) submoduleZMod_2 ?_
-    have : submoduleZMod_2.comp (algebraMap (MvPolynomial (Fin r) ℚ) (AdjoinRoot P)) = (MvPolynomial.aeval t).toRingHom :=
-      RingHom.ext fun x => by simp [submoduleZMod_2, AdjoinRoot.algebraMap_eq]
+  have hFMemIntermediateField : Function.Injective argumentInProof_439 := by
+    refine injectiveInProof_169 (R := MvPolynomial (Fin r) ℚ) argumentInProof_439 ?_
+    have : argumentInProof_439.comp (algebraMap (MvPolynomial (Fin r) ℚ) (AdjoinRoot P)) = (MvPolynomial.aeval t).toRingHom :=
+      RingHom.ext fun x => by simp [argumentInProof_439, AdjoinRoot.algebraMap_eq]
     rw [this]
     exact ht
   have hfK : Function.Injective submoduleZMod_8 := by
@@ -44,10 +44,10 @@ theorem mvPolynomialIdentity_207 {F K : Type} [Field F] [CharZero F] [Field K] (
   let L := FractionRing (AdjoinRoot P)
   let j : L →+* F := IsFractionRing.lift hFMemIntermediateField
   have hAlgebraMapIdentity_62 : j (algebraMap (AdjoinRoot P) L (AdjoinRoot.root P)) = θ := by
-    simp [j, submoduleZMod_2, IsFractionRing.lift_algebraMap, AdjoinRoot.lift_root]
+    simp [j, argumentInProof_439, IsFractionRing.lift_algebraMap, AdjoinRoot.lift_root]
   have hjtImpl : ∀ i, j (algebraMap (AdjoinRoot P) L (AdjoinRoot.of P (MvPolynomial.X i))) = t i := by
     intro i
-    simp [j, submoduleZMod_2, IsFractionRing.lift_algebraMap, AdjoinRoot.lift_of]
+    simp [j, argumentInProof_439, IsFractionRing.lift_algebraMap, AdjoinRoot.lift_of]
   let E : IntermediateField ℚ F := j.fieldRange.toIntermediateField fun x => by
     rw [eq_ratCast]
     exact SubfieldClass.ratCast_mem _ x

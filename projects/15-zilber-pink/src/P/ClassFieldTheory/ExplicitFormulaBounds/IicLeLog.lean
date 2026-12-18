@@ -89,7 +89,7 @@ private theorem coreLeLog_6 {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ
           ring
   have hA : 0 ≤ ∑ j ∈ S, ((a j + b j : ℕ) : ℝ) := Finset.sum_nonneg (fun j _ => by positivity)
   have hM : 0 ≤ ∑ j ∈ S, (m j : ℝ) := Finset.sum_nonneg (fun j _ => by positivity)
-  have differentiableOnEqExp : Real.log ((3 / 2 + 3 / 2) / (2 * Real.pi)) < 0 :=
+  have argumentInProof_397 : Real.log ((3 / 2 + 3 / 2) / (2 * Real.pi)) < 0 :=
     Real.log_neg (by positivity) (by rw [div_lt_one (by positivity)]; linarith [Real.pi_gt_three])
   have hvImpl : arithmeticFunctionVonMangoldt (1 / 2 + 3 / 2) ≤ 11 / 10 := arithmeticFunctionVonMangoldtLe _ (by norm_num)
   have hX := mul_le_mul_of_nonneg_left

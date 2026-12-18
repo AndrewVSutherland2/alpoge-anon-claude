@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 
 @[expose] public section
 
@@ -80,14 +80,14 @@ private theorem valuationEqOne_10 {K : Type} [Field K] (O : ValuationSubring K) 
   refine le_antisymm ((O.valuation_le_one_iff c).2 hc) ?_
   simpa using oneLeValuation_4 O hi (inv_ne_zero h0)
 
-private theorem valuationIdentity_90 {P : Pair} {m k : ℕ} {f : P.K} (hf : ValuationSubringIsDivisorial P m k f) (rEqZero : f ≠ 0)
+private theorem valuationIdentity_90 {P : Pair} {m k : ℕ} {f : P.K} (hf : ValuationSubringIsDivisorial P m k f) (argumentInProof_438 : f ≠ 0)
     (b : Fin (P.M + 1)) (O : ValuationSubring P.K) (hO : IsDivisorial ℚ P.n O) (ht : ∀ i, P.x i / P.x b ∈ O) :
     ∃ u : Fin P.n → P.K, P.matrixDet u ≠ 0 ∧ 1 ≤ O.valuation (P.x b ^ k / f * P.matrixDet u ^ m) ∧
       ((∃ j, O.valuation (aeval (fun i => P.x i / P.x b) (P.g j)) = 1) → ∀ l, O.valuation (u l) = 1) := by
   obtain ⟨u, hJImpl, hc, hu⟩ := hf O b hO ht
   refine ⟨u, hJImpl, ?_, hu⟩
   have hc0 : f / (P.x b ^ k * P.matrixDet u ^ m) ≠ 0 :=
-    div_ne_zero rEqZero (mul_ne_zero (pow_ne_zero _ (P.x_ne b)) (pow_ne_zero _ hJImpl))
+    div_ne_zero argumentInProof_438 (mul_ne_zero (pow_ne_zero _ (P.x_ne b)) (pow_ne_zero _ hJImpl))
   have he : P.x b ^ k / f * P.matrixDet u ^ m = (f / (P.x b ^ k * P.matrixDet u ^ m))⁻¹ := by
     rw [inv_div]; ring
   rw [he]
@@ -117,7 +117,7 @@ end LiftCondition_35
 
 open LiftCondition_35 in
 theorem liftCondition_50 : TowerFactorials.LiftCondition_35 := by
-  intro hPL a G G' stepsInProof errInProof_14 hLog updateInProof_19 g j s N E P T m k r f naturalInProof_44 distCone hT hDiv rEqZero hs F _ _ z w hz
+  intro hPL a G G' stepsInProof errInProof_14 hLog updateInProof_19 g j s N E P T m k r f naturalInProof_44 distCone hT hDiv argumentInProof_438 hs F _ _ z w hz
   have hG := stepsInProof.1
   have logHeightInProof_8 := distCone.1
   have hHt's_3 := distCone.2.1
@@ -174,7 +174,7 @@ theorem liftCondition_50 : TowerFactorials.LiftCondition_35 := by
     rwa [P.x_zero, oneIdentity_89, ← pow_zero (1 : F), normIdentity_32 hPL, pow_zero] at this
   have hNormEqZeroLtOne : 0 < w.norm (z.val (P.x b0Impl)) := zero_lt_one.trans_le hb01
   obtain ⟨i1Impl, hi1⟩ : ∃ i, f i ≠ 0 := by
-    by_contra h; push_neg at h; exact rEqZero (funext h)
+    by_contra h; push_neg at h; exact argumentInProof_438 (funext h)
   haveI : Nonempty (Fin r) := ⟨i1Impl⟩
   obtain ⟨i0, hi0Impl⟩ := exists_eq_ciSup_of_finite (f := fun i => w.norm (z.val (f i)))
   have hfleImpl : ∀ i, w.norm (z.val (f i)) ≤ w.norm (z.val (f i0)) := fun i => by
@@ -291,9 +291,9 @@ theorem liftCondition_50 : TowerFactorials.LiftCondition_35 := by
     rw [hkeyImpl]
     have hcmImpl := normFinrankUnfoldLe hPL P (z.val ∘ P.x) (z.val ∘ u) w hcaseImpl
     have hJLeIsLocalRing : 0 < w.norm (z.val (P.matrixDet u)) ^ m := pow_pos (hNormIdentity_27 _ hJImpl) m
-    have differentiableOnEqExp := log_le_log one_pos hineq
+    have argumentInProof_397 := log_le_log one_pos hineq
     rw [log_one, log_mul (zero_lt_one.trans_le hB1).ne' (mul_pos hNormIdentity_26 hJLeIsLocalRing).ne', log_mul hNormIdentity_26.ne' hJLeIsLocalRing.ne',
-      log_pow] at differentiableOnEqExp
+      log_pow] at argumentInProof_397
     have hmcImpl : 0 ≤ (m : ℝ) * (inrNormFinrank P (z.val ∘ P.x) w - normNormFinrank w (z.val ∘ u)) :=
       mul_nonneg (Nat.cast_nonneg m) (sub_nonneg.2 hcmImpl)
     have hmBImpl : 0 ≤ (m : ℝ) * log (w.bound N) := mul_nonneg (Nat.cast_nonneg m) hLogBound_43

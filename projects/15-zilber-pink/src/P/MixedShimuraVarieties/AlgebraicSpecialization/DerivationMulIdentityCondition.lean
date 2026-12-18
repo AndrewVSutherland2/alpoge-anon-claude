@@ -60,7 +60,7 @@ theorem lowIffSubmoduleSubmodule (h4 : DetMatrixCondition) (𝔮 𝔟 lieInProof
     · rintro _ ⟨A, b1Impl, A', b2Impl, -, b4Impl, rfl⟩
       obtain ⟨c1, c, c2⟩ := hP A b1Impl
       exact ⟨iffMatrixOneApply.2 ⟨c1, (hP A' (hq b2Impl)).1⟩, c, (lowIff_2 c).2 ⟨c2, fun j => (b4Impl j).trans (c2 j)⟩⟩
-    · have e : ∀ T ∈ detEqUniv g r, (grImpl T).map f *ᵥ low ℚ g j = f (-I) • low ℚ g j := fun T hT =>
+    · have e : ∀ T ∈ upperLeftSiegelDomain g r, (grImpl T).map f *ᵥ low ℚ g j = f (-I) • low ℚ g j := fun T hT =>
         (lowIffInl _ _ j).2 fun y => by
           rw [Matrix.map_apply, (lowIffInl _ _ j).1 ((((h4 g r T hT).2.1 _).2 rfl).2.2 j), apply_ite f, map_zero]
       rw [e T a1.1, e T' a2.1]

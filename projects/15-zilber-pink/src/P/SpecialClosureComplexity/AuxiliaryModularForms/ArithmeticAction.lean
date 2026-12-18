@@ -19,7 +19,7 @@ theorem denIdentity (h : D.MatrixSubmoduleCondition U N) (p : 0 < N') : D.Matrix
 theorem supLeLeSupLeft (h : D.MatrixSubmoduleCondition U N) (h' : D.MatrixSubmoduleCondition V N) (d : D.aevalEqPolynomial U = U) (c : V ≤ D.cenImpl U) : D.MatrixSubmoduleCondition (U ⊔ V) N := ⟨h.1, fun a => by
   obtain ⟨b, b1Impl, b2Impl⟩ := h.2 a
   obtain ⟨b', c1, c2⟩ := h'.2 a
-  have o : ∀ u ∈ U, ∀ v ∈ V, u ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ v = 0 := fun u p v q => Rat.cast_eq_zero.1 ((TorCondition.mulVecDotProductEq_3 u v).symm.trans
+  have o : ∀ u ∈ U, ∀ v ∈ V, u ⬝ᵥ killingMatrix D.L ℚ *ᵥ v = 0 := fun u p v q => Rat.cast_eq_zero.1 ((TorCondition.mulVecDotProductEq_3 u v).symm.trans
     (hMulEqZero_9.submoduleEqZero_17 d _ (submoduleMembership p) _ (submoduleMembership (c q))))
   have e : zeroLocusGt (b + b') = zeroLocusGt b + zeroLocusGt b' := funext fun _ => Int.cast_add _ _
   refine ⟨b + b', e ▸ Submodule.add_mem_sup b1Impl c1, fun x m => ?_⟩
@@ -38,7 +38,7 @@ theorem zLeAevalIdentity (f : SubfieldWittVectorCondition D W) (o : D.SubSubmodu
   obtain ⟨v', v1, v2⟩ := subEqZero_6 _ (fun _ => TorCondition.wEqZero (aevalIdentity_71 (submoduleIdentityMulVecLinApply o' o))) v
   have v3 : v - v' ∈ Z := sub_mem m ((submoduleLeW (U := Z ⊓ W)).2 (fun ω u a k => c ω u a k.1) v1)
   refine sub_eq_zero.1 (TorCondition.wEqZero (hMulEqZero_9.submoduleInfEqRight o.1) trivial fun b k => (toBilin'_apply' _ _ _).symm.trans ((f.2.trans
-    ((Submodule.span_le (p := LinearMap.ker (toBilin' (isKillingDistinct D.L ℚ) (v - v')))).2 ?_)) k)) ▸ v1
+    ((Submodule.span_le (p := LinearMap.ker (toBilin' (killingMatrix D.L ℚ) (v - v')))).2 ?_)) k)) ▸ v1
   rintro _ ⟨ω, u, b, k, rfl⟩
   replace u := mvPolynomialIff_2.2 u
   obtain ⟨r, r1, r2⟩ := subEqZero_6 W (fun _ => TorCondition.wEqZero o) (ω *ᵥ (v - v'))
@@ -140,7 +140,7 @@ theorem mulEqAntidiagonal {α : submoduleInProof_31 D D'} {β : submoduleInProof
     show matrixInProof_4 (β * α) *ᵥ y ∈ D''.X by rw [mulIdentity_4, ← mulVec_mulVec]; exact h'.2 _ (h.2 y u)⟩
 theorem invEqRightInvMemPtsEq (γ : memPts D.n) (a : MatrixMvPolynomialCondition D.n ℚ) : algebraMapIffMul γ⁻¹ *ᵥ algebraMapIffMul γ *ᵥ a = a :=
   (mulVec_mulVec _ _ _).trans ((congrArg (· *ᵥ a) (idealIdentityIdentity γ).2).trans (one_mulVec a))
-theorem mulVecLinInProof_2 {γ : memPts D.n} (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (s : SubmoduleForAllDataCondition D W) (o : D.Sub (W.map (algebraMapIffMul γ).mulVecLin)) :
+theorem mulVecLinInProof_2 {γ : memPts D.n} (h : IsAut D.L D.y₀ γ) (s : SubmoduleForAllDataCondition D W) (o : D.Sub (W.map (algebraMapIffMul γ).mulVecLin)) :
     SubmoduleForAllDataCondition D (W.map (algebraMapIffMul γ).mulVecLin) := by
   refine ⟨⟨o, fun v _ => ?_⟩,
     (Submodule.equivMapOfInjective (algebraMapIffMul γ).mulVecLin (Function.LeftInverse.injective (g := (algebraMapIffMul γ⁻¹).mulVec) (invEqRightInvMemPtsEq γ))

@@ -15,7 +15,7 @@ include hG0Impl
 
 set_option linter.unusedSectionVars false
 
-private theorem isBoundedAtImInftyGtModularForm (h0 : S ≠ 0) :
+private theorem bddBelow_normalized_sInfLog (h0 : S ≠ 0) :
     BddBelow {r | ∃ n : ℕ, 0 < n ∧ r = sInfLog F ℓ G (tensorPower n S) y / n} := by
   obtain ⟨x, hx⟩ := Function.ne_iff.1 h0
   refine ⟨-(padicValRat ℓ (S x) : ℝ), ?_⟩
@@ -37,38 +37,38 @@ private theorem subadditiveGt (h0 : S ≠ 0) : Subadditive fun n => sInfLog F �
   linarith
 
 private theorem tendstoGtAtTop_65 (h0 : S ≠ 0) :
-    Tendsto (fun n : ℕ => sInfLog F ℓ G (tensorPower n S) y / n) atTop (𝓝 (isAlgClosedIsLocalRing F ℓ G S y)) := by
+    Tendsto (fun n : ℕ => sInfLog F ℓ G (tensorPower n S) y / n) atTop (𝓝 (asymptoticSInfLog F ℓ G S y)) := by
   have hs := subadditiveGt hG0Impl (F := F) (ℓ := ℓ) (y := y) h0
-  obtain ⟨b, hb⟩ := isBoundedAtImInftyGtModularForm hG0Impl (F := F) (ℓ := ℓ) (y := y) h0
-  rw [show isAlgClosedIsLocalRing F ℓ G S y = hs.lim by
-    rw [Subadditive.lim]; unfold isAlgClosedIsLocalRing; congr 1; ext
+  obtain ⟨b, hb⟩ := bddBelow_normalized_sInfLog hG0Impl (F := F) (ℓ := ℓ) (y := y) h0
+  rw [show asymptoticSInfLog F ℓ G S y = hs.lim by
+    rw [Subadditive.lim]; unfold asymptoticSInfLog; congr 1; ext
     constructor <;> rintro ⟨n, hn, e⟩ <;> exact ⟨n, hn, e.symm⟩]
   refine hs.tendsto_lim ⟨min 0 b, ?_⟩
   rintro _ ⟨_ | n, rfl⟩
   · simp
   · exact (min_le_right _ _).trans (hb ⟨_, n.succ_pos, rfl⟩)
 
-theorem atTopInProof_18 (h0 : S ≠ 0) (h : isAlgClosedIsLocalRing F ℓ G S y < a) :
+theorem atTopInProof_18 (h0 : S ≠ 0) (h : asymptoticSInfLog F ℓ G S y < a) :
     ∀ᶠ n : ℕ in atTop, ExpPolynomialCondition F ℓ G y (tensorPower n S) (n * a) := by
   filter_upwards [(tendstoGtAtTop_65 hG0Impl h0).eventually_lt_const h, eventually_gt_atTop 0] with n hn hn0Impl
   rw [div_lt_iff₀ (by exact_mod_cast hn0Impl), mul_comm] at hn
   exact existsLtOfCsInfLtLogExp hG0Impl (valueNeZero_8 h0 n) hn
 
-theorem mulPos (h0 : S ≠ 0) (h : isAlgClosedIsLocalRing F ℓ G S y < a) :
+theorem mulPos (h0 : S ≠ 0) (h : asymptoticSInfLog F ℓ G S y < a) :
     ∃ n : ℕ, 0 < n ∧ ExpPolynomialCondition F ℓ G y (tensorPower n S) (n * a) :=
   ((eventually_gt_atTop 0).and (atTopInProof_18 hG0Impl h0 h)).exists
 
 theorem ExpPolynomialCondition.mulLeR {n : ℕ} (h : ExpPolynomialCondition F ℓ G y (tensorPower n S) r) (h0 : S ≠ 0) :
-    n * isAlgClosedIsLocalRing F ℓ G S y ≤ r := by
+    n * asymptoticSInfLog F ℓ G S y ≤ r := by
   rcases n.eq_zero_or_pos with rfl | hn
   · simpa [tensorPower] using h.padicValRatLeR hG0Impl (x := fun _ i => i.elim0) (by simp [tensorPower])
-  · have h1 : isAlgClosedIsLocalRing F ℓ G S y ≤ sInfLog F ℓ G (tensorPower n S) y / n := csInf_le (isBoundedAtImInftyGtModularForm hG0Impl h0) ⟨n, hn, rfl⟩
+  · have h1 : asymptoticSInfLog F ℓ G S y ≤ sInfLog F ℓ G (tensorPower n S) y / n := csInf_le (bddBelow_normalized_sInfLog hG0Impl h0) ⟨n, hn, rfl⟩
     have h2 := h.rBound_13 hG0Impl (valueNeZero_8 h0 n)
     rw [le_div_iff₀ (by exact_mod_cast hn)] at h1
     linarith
 
 theorem ExpPolynomialCondition.mBound_2 {n : ℕ} (h : ExpPolynomialCondition F ℓ G y (tensorPower n S) (n * a)) (h0 : S ≠ 0) (hn : 0 < n) :
-    isAlgClosedIsLocalRing F ℓ G S y ≤ a :=
+    asymptoticSInfLog F ℓ G S y ≤ a :=
   le_of_mul_le_mul_left (h.mulLeR hG0Impl h0) (by exact_mod_cast hn)
 
 private theorem valuationIdentity_23 (h : ∀ᶠ n : ℕ in atTop, ExpPolynomialCondition F ℓ G y (tensorPower n S) (n * a)) :
@@ -96,8 +96,8 @@ private theorem integralGtSum {ι : Type} [Fintype ι] [DecidableEq ι] {T : ι 
   · rw [sum_add_distrib, ← sum_mul, ← Nat.cast_sum, hc]
 
 theorem sumLeLog_2 {ι : Type} [Fintype ι] (T : ι → (∀ v, X v) → ℚ)
-    (h : ∀ i, T i ≠ 0 → isAlgClosedIsLocalRing F ℓ G (T i) y ≤ s) (h0 : ∑ i, T i ≠ 0) :
-    isAlgClosedIsLocalRing F ℓ G (∑ i, T i) y ≤ s + G * Real.log (Fintype.card ι) := by
+    (h : ∀ i, T i ≠ 0 → asymptoticSInfLog F ℓ G (T i) y ≤ s) (h0 : ∑ i, T i ≠ 0) :
+    asymptoticSInfLog F ℓ G (∑ i, T i) y ≤ s + G * Real.log (Fintype.card ι) := by
   classical
   rcases isEmpty_or_nonempty ι with _ | _
   · simp at h0

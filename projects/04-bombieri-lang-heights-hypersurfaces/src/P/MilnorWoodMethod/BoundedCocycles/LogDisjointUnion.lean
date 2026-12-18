@@ -194,7 +194,7 @@ theorem logDisjointUnion : ArithmeticOrderCondition_11 := by
   refine ⟨μ, a, hU.inv, fun z b b' m hz hm => addIdentity_947 hL hC hD hU z b b' m hz hm,
     fun O τ hτ => ?_⟩
   obtain ⟨hF, hNeInProof, coeffInProof_52⟩ := disjointUnionIdentity_6 hL hD hτ
-  obtain ⟨differentiableOnEqExp, -, -, hconn⟩ := hC G O _ hF hNeInProof
+  obtain ⟨argumentInProof_397, -, -, hconn⟩ := hC G O _ hF hNeInProof
   set p := arithmeticOrder fun (g : G) t => s (g⁻¹ • τ t)
   have hw : EqOn (fun t => w (π (τ t))) (fun t => Real.log (arithmeticOrder_5 (fun (g : G) t => s (g⁻¹ • τ t)) t)) O :=
     fun t ht => by simp only [w, coeffInProof_52 t ht]
@@ -202,7 +202,7 @@ theorem logDisjointUnion : ArithmeticOrderCondition_11 := by
   have hc0 := hconn _ (boundInProof_7 hD.isDiag t₀ t₀)
   have hform : ContDiffOn ℝ 1 (fderivInProof_15 (G := G) c s t₀ u τ t₀) O :=
     hc0.1.sub ((hu t₀).fderiv_of_isOpen hτ.1 (by norm_num))
-  refine ⟨differentiableOnEqExp.congr hw, hform.congr fun t ht => (key O τ hτ t ht).2,
+  refine ⟨argumentInProof_397.congr hw, hform.congr fun t ht => (key O τ hτ t ht).2,
     fun b => (hu b).of_le (by norm_num), fun t ht => ⟨(key O τ hτ t ht).1, ?_, fun b => ?_⟩⟩
   · have fderivInProof_20 : laplacian (fun t => w (π (τ t))) t = laplacian (fun t => Real.log (arithmeticOrder_5 (fun (g : G) t => s (g⁻¹ • τ t)) t)) t :=
       unfoldFderivEq_2 (hw.eventuallyEq_of_mem (hτ.1.mem_nhds ht))

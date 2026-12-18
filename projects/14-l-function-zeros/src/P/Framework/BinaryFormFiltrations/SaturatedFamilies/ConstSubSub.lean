@@ -34,7 +34,7 @@ theorem comapIdentity_36 (Λ : ∀ v, M.Sub (Fin (q v))) (e : ℕ) :
 variable {g} (hg : ∀ v, (g v).det ≠ 0)
 include hg
 
-theorem matrixBound_164 (e : ℕ) : (𝔟.b e).map (matrixInProof_389 g q e) ≤ subInProof_132 q fun v => 𝔟.supportMemIdeal (g v) (q v) := by
+theorem matrixBound_164 (e : ℕ) : (𝔟.b e).map (matrixInProof_389 g q e) ≤ subInProof_132 q fun v => 𝔟.truncComap (g v) (q v) := by
   refine iffAppLe _ fun v => ?_
   change (𝔟.b e).map (matrixInProof_66 (g v) (q v) e) ≤ _
   rw [comapIdentity_19 (hg v)]
@@ -68,8 +68,8 @@ theorem comapMatrix_2 (e : ℕ) (T : M.Sub (Σ v, Fin (q v))) :
 
 theorem tendstoGt_5 (Λ : ∀ v, M.Sub (Fin (q v))) :
     Tendsto (fun e => rank (M := M) (𝔟.b (e + ∑ v, q v) ⊓ ⨅ v, (Λ v).comap (matrixInProof_66 (g v) (q v) _)) -
-      rank (𝔟.b e)) atTop (𝓝 (∑ v, rank (M := M) (𝔟.supportMemIdeal (g v) (q v) ⊓ Λ v))) := by
-  set S := subInProof_132 q fun v => 𝔟.supportMemIdeal (g v) (q v)
+      rank (𝔟.b e)) atTop (𝓝 (∑ v, rank (M := M) (𝔟.truncComap (g v) (q v) ⊓ Λ v))) := by
+  set S := subInProof_132 q fun v => 𝔟.truncComap (g v) (q v)
   set A := fun e => (𝔟.b (e + ∑ v, q v)).map (matrixInProof_389 g q _)
   have hA : ∀ e, rank (A e) = rank (𝔟.b (e + ∑ v, q v)) - rank (𝔟.b e) := fun e => by
     simpa [A] using (comapMatrix_2 𝔟 q hg matrixInProof_15 e ⊤).symm
@@ -77,7 +77,7 @@ theorem tendstoGt_5 (Λ : ∀ v, M.Sub (Fin (q v))) :
   have h1 : Tendsto (fun e => rank S - rank (A e)) atTop (𝓝 0) := by
     simp_rw [hA, hS, ← sub_self (((∑ v, q v : ℕ) : ℝ) * 𝔟.rank)]
     exact tendsto_const_nhds.sub (tendstoGtAtTop_23 𝔟 _)
-  have hlim : ∑ v, rank (M := M) (𝔟.supportMemIdeal (g v) (q v) ⊓ Λ v) = rank (S ⊓ subInProof_132 q Λ) := by
+  have hlim : ∑ v, rank (M := M) (𝔟.truncComap (g v) (q v) ⊓ Λ v) = rank (S ⊓ subInProof_132 q Λ) := by
     rw [← sumIdentity_140]
     exact (congrArg rank (iffIffForallAndGt _ _ _)).symm
   simp_rw [← comapIdentity_36, comapMatrix_2 𝔟 q hg matrixInProof_15, hlim]

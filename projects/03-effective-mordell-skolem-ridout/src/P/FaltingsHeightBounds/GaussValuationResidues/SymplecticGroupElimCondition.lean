@@ -100,7 +100,7 @@ theorem powLtOne_12 {v : Valuation F ℝ≥0} {g : ℕ} {T : Fin g → F} (hT : 
     rw [eval_map]; exact (eval₂_hom A.subtype hToOverEqSpecIdentity).symm
   have hResIdentity_10 : ∀ P : A[X], res (P.eval hToOverEqSpecIdentity) = (P.map res).eval (res hToOverEqSpecIdentity) := fun P => by
     rw [eval_map, eval₂_hom]
-  have hConstantCoeffEqZero_2 : res (adjoinMembership.eval hToOverEqSpecIdentity) = 0 := (hres _).2 (by rw [logHeightLeFinrank, hqA]; exact hq0Impl)
+  have argumentInProof_408 : res (adjoinMembership.eval hToOverEqSpecIdentity) = 0 := (hres _).2 (by rw [logHeightLeFinrank, hqA]; exact hq0Impl)
   have hResDistinct : res (adjoinMembership.derivative.eval hToOverEqSpecIdentity) ≠ 0 := fun h => by
     have h' := (hres _).1 h
     rw [logHeightLeFinrank, ← derivative_map, hqA, hq1Impl] at h'
@@ -117,7 +117,7 @@ theorem powLtOne_12 {v : Valuation F ℝ≥0} {g : ℕ} {T : Fin g → F} (hT : 
     rw [map_natCast] at hpF
     simpa using hpF
   obtain ⟨b, hb⟩ := powEqA_10 k hp hpk (w := res hToOverEqSpecIdentity) (a := ⟨res powMemMem, powMemMem, hu, rfl⟩) hwu
-    (q := idealSpan_3) (by rw [aeval_def, ← eval_map, hEquivIdentity_2, ← hResIdentity_10, hConstantCoeffEqZero_2])
+    (q := idealSpan_3) (by rw [aeval_def, ← eval_map, hEquivIdentity_2, ← hResIdentity_10, argumentInProof_408])
     (by rw [aeval_def, ← eval_map, ← derivative_map, hEquivIdentity_2, derivative_map, ← hResIdentity_10]; exact hResDistinct)
   obtain ⟨tA, htKImpl, htbImpl⟩ := b.2
   refine ⟨tA, htKImpl, ?_⟩
@@ -271,12 +271,12 @@ theorem inlBound {g : ℕ} {T : Fin g → F} (hs : ArithmeticCondition_4 s v) (h
     (hθ : v (s.p : F) ^ s.p * v (f - 1) ≤ θ ^ s.p) : SymplecticGroupElimCondition s v ζ θ f := by
   classical
   have hp := s.prime
-  obtain ⟨K, π, hSK, hK0Membership, hValueNeZero, primrecSuccPolynomial, hlev⟩ := hs.level (insert f (Finset.univ.image T))
+  obtain ⟨K, π, hSK, hK0Membership, argumentInProof_428, primrecSuccPolynomial, hlev⟩ := hs.level (insert f (Finset.univ.image T))
   have hfK : f ∈ K := hSK (Finset.mem_coe.2 (Finset.mem_insert_self _ _))
   have hTK : ∀ i, T i ∈ K := fun i =>
     hSK (Finset.mem_coe.2 (Finset.mem_insert_of_mem (Finset.mem_image_of_mem T (Finset.mem_univ i))))
   obtain ⟨ρ, hρ⟩ := IsAlgClosed.exists_pow_nat_eq π hp.pos
-  have hValuationEqZeroLtIff_5 : 0 < s.v π := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 hValueNeZero)
+  have hValuationEqZeroLtIff_5 : 0 < s.v π := pos_iff_ne_zero.2 ((Valuation.ne_zero_iff _).2 argumentInProof_428)
   have hdisc : ∀ x ∈ K, v x < 1 → v x ≤ s.v π := by
     intro x hx hx1
     by_cases h0 : x = 0

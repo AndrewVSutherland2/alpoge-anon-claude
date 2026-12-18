@@ -99,7 +99,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subgroupEquiv_2 : argInProo
   refine ⟨c, by beta_reduce; omega, by omega, ?_⟩
   clear hT
   refine And.right (a := True) ⟨trivial, fun _ => ⟨((Set.toFinite {w : {w | SubmoduleCenCondition H w} | ∃ (k : Type) (_ : Field k), IsUnit (c.factorial : k) ∧
-    ∃ g g' : FlipCondition n k, SubMatrixRelEqCases H w.1 g g'}).image fun w => D w c e3Impl).toFinset, ?_, fun R _ _ ok g => ?_⟩⟩
+    ∃ g g' : FlipCondition n k, NormalizedMonomialMatrix H w.1 g g'}).image fun w => D w c e3Impl).toFinset, ?_, fun R _ _ ok g => ?_⟩⟩
   · simp only [Set.Finite.mem_toFinset]
     rintro _ ⟨w, a, rfl⟩ i j f
     have z : (c.factorial : ℚ) ≠ 0 := by exact_mod_cast c.factorial_ne_zero
@@ -122,7 +122,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subgroupEquiv_2 : argInProo
   obtain ⟨w, w1Impl, s, s', s1, s2⟩ := (γ.map φ).subalgebraEndStep (δ.map φ) (h2 c e2 _ u) (mapMatrixInProof_6 φ h.2) (by rw [← map_mul, e, map_one])
   have t := hD ⟨w, w1Impl⟩ c e3Impl ⟨_, _, u, _, _, s1⟩ R r hr
   have k1Impl := γ.lift (Λ := ⊤) δ φ IsLocalRing.residue_surjective ((t.hm.fderivIdentity t.inv).mul h.2) (Decompositions.mulEqOne_6 (mul_eq_one_comm.1 t.inv) e)
-    (fun _ _ a => (a trivial).elim) (fun _ _ a => (a trivial).elim) (by rwa [map_mul, ← (SubMatrixRelEqCases.toPIdentity (δ.map φ) w1Impl.1 s1 (t.map φ)).2])
+    (fun _ _ a => (a trivial).elim) (fun _ _ a => (a trivial).elim) (by rwa [map_mul, ← (NormalizedMonomialMatrix.toPIdentity (δ.map φ) w1Impl.1 s1 (t.map φ)).2])
   refine ⟨_, ⟨⟨⟨w, w1Impl⟩, ⟨_, _, u, _, _, s1⟩, rfl⟩, _, k1Impl, by rw [← mul_assoc, t.inv, one_mul]⟩, ?_⟩
   rintro _ ⟨⟨⟨v, v1⟩, a, rfl⟩, k, b, rfl⟩
   obtain ⟨k', b1Impl, b2Impl, -⟩ := γ.mulEqOne b

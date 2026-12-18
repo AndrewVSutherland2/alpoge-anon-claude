@@ -59,7 +59,7 @@ theorem ncardBound_18 (ncardInProof_6 : JInvariantUnlikelyIntersections.P.ModelS
     ∃ C0 : ℝ, ∀ X : ℝ, 1 ≤ X →
       (toCInProof_2 C i k i' k' X).Finite ∧ ((toCInProof_2 C i k i' k' X).ncard : ℝ) ≤ C0 * X ^ ε := by
   classical
-  obtain ⟨B, hCardinalIdentity, hModularGroup_3, valueEqZero_27, hV0, hcov⟩ := ncardInProof_6 n C ⟨v1, hV1Membership⟩
+  obtain ⟨B, hCardinalIdentity, hModularGroup_3, argumentInProof_442, hV0, hcov⟩ := ncardInProof_6 n C ⟨v1, hV1Membership⟩
   have hH : ∀ β ∈ B, ∃ Cb : ℝ, ∀ X : ℝ, 1 ≤ X →
       (JInvariantUnlikelyIntersections.H.matrixDet_19 β i k i' k' X).Finite ∧
         ((JInvariantUnlikelyIntersections.H.matrixDet_19 β i k i' k' X).ncard : ℝ) ≤ Cb * X ^ ε := fun β hβ =>
@@ -67,9 +67,9 @@ theorem ncardBound_18 (ncardInProof_6 : JInvariantUnlikelyIntersections.P.ModelS
       (overIndep_2 β (hModularGroup_3 β hβ)) hV1Membership hv1 hV1Distinct_2 hV1Distinct hV2Membership hv2Impl ε hε
   choose! Cb sizesInProof_6 using hH
   set s : Finset (cardCharZero n) := hCardinalIdentity.toFinset with hs
-  refine ⟨(valueEqZero_27.ncard : ℝ) + ∑ β ∈ s, max (Cb β) 0, fun X hX => ?_⟩
+  refine ⟨(argumentInProof_442.ncard : ℝ) + ∑ β ∈ s, max (Cb β) 0, fun X hX => ?_⟩
   set W : Set (Fin n → ℂ) :=
-    valueEqZero_27 ∪ ⋃ β ∈ s, (fun u => ballInProof (β.β u)) '' JInvariantUnlikelyIntersections.H.matrixDet_19 β i k i' k' X with hW
+    argumentInProof_442 ∪ ⋃ β ∈ s, (fun u => ballInProof (β.β u)) '' JInvariantUnlikelyIntersections.H.matrixDet_19 β i k i' k' X with hW
   have hsub : toCInProof_2 C i k i' k' X ⊆ W := by
     rintro x ⟨hxV, N, N', hN, hN', hr, hr'⟩
     rcases hcov hxV with hx0 | hx
@@ -85,7 +85,7 @@ theorem ncardBound_18 (ncardInProof_6 : JInvariantUnlikelyIntersections.P.ModelS
   have hFiniteDimensionalIdentity : W.Finite := hV0.union pullInProof_23
   refine ⟨hFiniteDimensionalIdentity.subset hsub, ?_⟩
   have h1 : (toCInProof_2 C i k i' k' X).ncard ≤ W.ncard := Set.ncard_le_ncard hsub hFiniteDimensionalIdentity
-  have h2 : W.ncard ≤ valueEqZero_27.ncard +
+  have h2 : W.ncard ≤ argumentInProof_442.ncard +
       (⋃ β ∈ s, (fun u => ballInProof (β.β u)) '' JInvariantUnlikelyIntersections.H.matrixDet_19 β i k i' k' X).ncard :=
     Set.ncard_union_le _ _
   have h3 := Finset.set_ncard_biUnion_le s
@@ -102,18 +102,18 @@ theorem ncardBound_18 (ncardInProof_6 : JInvariantUnlikelyIntersections.P.ModelS
       _ ≤ Cb β * X ^ ε := hb.2
       _ ≤ max (Cb β) 0 * X ^ ε := mul_le_mul_of_nonneg_right (le_max_left _ _) hXe
   have hX1 : (1 : ℝ) ≤ X ^ ε := Real.one_le_rpow hX hε.le
-  have h5 : ((toCInProof_2 C i k i' k' X).ncard : ℝ) ≤ (valueEqZero_27.ncard : ℝ) +
+  have h5 : ((toCInProof_2 C i k i' k' X).ncard : ℝ) ≤ (argumentInProof_442.ncard : ℝ) +
       ∑ β ∈ s, (((fun u => ballInProof (β.β u)) '' JInvariantUnlikelyIntersections.H.matrixDet_19 β i k i' k' X).ncard : ℝ) := by
     have := h1.trans (h2.trans (Nat.add_le_add_left h3 _))
     exact_mod_cast this
   calc ((toCInProof_2 C i k i' k' X).ncard : ℝ)
-      ≤ (valueEqZero_27.ncard : ℝ) +
+      ≤ (argumentInProof_442.ncard : ℝ) +
         ∑ β ∈ s, (((fun u => ballInProof (β.β u)) '' JInvariantUnlikelyIntersections.H.matrixDet_19 β i k i' k' X).ncard : ℝ) := h5
-    _ ≤ (valueEqZero_27.ncard : ℝ) * X ^ ε + ∑ β ∈ s, max (Cb β) 0 * X ^ ε := by
+    _ ≤ (argumentInProof_442.ncard : ℝ) * X ^ ε + ∑ β ∈ s, max (Cb β) 0 * X ^ ε := by
         gcongr with β hβ
         · exact le_mul_of_one_le_right (Nat.cast_nonneg _) hX1
         · exact h4 β hβ
-    _ = ((valueEqZero_27.ncard : ℝ) + ∑ β ∈ s, max (Cb β) 0) * X ^ ε := by
+    _ = ((argumentInProof_442.ncard : ℝ) + ∑ β ∈ s, max (Cb β) 0) * X ^ ε := by
         rw [add_mul, Finset.sum_mul]
 
 theorem constInProof_17 (isCMCondition_5 : JInvariantUnlikelyIntersections.J.IsCMCondition_3) {n : ℕ} (C : MvPolynomialPolynomialConstBallData n) (T : Fin n → Prop)

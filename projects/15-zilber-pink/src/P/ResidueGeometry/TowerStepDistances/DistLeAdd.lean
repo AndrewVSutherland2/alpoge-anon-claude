@@ -55,7 +55,7 @@ theorem zModLeDist_2 {Δ : Type} {X₁ : MixedSampleSpace → ZMod q} {A : Mixed
   have u1 := (indepInProof_7 (V := fun ω => p * Z ω) hX hi fun ω ω' e => by simp only [hZImpl ω ω' e]).1
   have primrecGtUnpair := (indepInProof_7 (V := fun ω => p * lieLeNorm (mvPolynomialPolynomial_2 Y Z) ω) eqvInProof_51 (indepInProof_2 iX submoduleZMod_11)
     fun ω ω' e => by simp only [lieLeNorm, e]).1
-  have finrankEqProd := isOpenMemTarget h.powBoundLamLe hq hS.eqv hS.up u1 primrecGtUnpair <| (measureRealMonoSubmoduleLe fun ω hNeInProof hC => hNeInProof (by
+  have finrankEqProd := dist_le_of_eventProbability_le h.powBoundLamLe hq hS.eqv hS.up u1 primrecGtUnpair <| (measureRealMonoSubmoduleLe fun ω hNeInProof hC => hNeInProof (by
     simp only [mvPolynomialPolynomial_2]; rw [hC]; push_cast; ring)).trans (wrap.trans (by linarith))
   refine ⟨X, E, eqvInProof_51, subInProof_14, indepInProof_2 iX (zInProof (zInProof_2 (submoduleInjective E Y) (submoduleInjective _ A))
     (submoduleInjective_2 _ A)), hIndepIdentity_25, ((dist_triangle _ _ _).trans

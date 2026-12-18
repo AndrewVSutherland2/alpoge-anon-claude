@@ -72,7 +72,7 @@ variable (H μ F) in
 def diagonalFMembership (w : ℤ) : FlipCondition n F := diagonal fun i => if H.wt i ⬝ᵥ μ = w then 1 else 0
 theorem fMembership_18 (γ : TwoFamGenSymData H O.toSubring) (h : MvPolynomialIsHomogeneousCondition H.L g) (e : g * g' = 1) (u : subalgebraInProof O g) : subalgebraInProof O g' := by
   obtain ⟨κ, k⟩ := ((isUnit_iff_isUnit_det _).2 γ.isKillingDistinct).exists_left_inv
-  have k' : κ.map O.toSubring.subtype * isKillingDistinct H.L F = 1 := by
+  have k' : κ.map O.toSubring.subtype * killingMatrix H.L F = 1 := by
     rw [← PadicFrobenius.FrobeniusMatrices.mapMatrixIdentity_6 O.toSubring.subtype, ← Matrix.map_mul, k]; exact map_one O.toSubring.subtype.mapMatrix
   rw [← one_mul g', ← k', ← h.isKillingDistinct e, mul_assoc, mul_assoc, e, mul_one]
   exact subalgebraInProof.mul (fun i j => (κ i j).2) (subalgebraInProof.mul (fun i j => u j i) fun i j => intCast_mem O _)

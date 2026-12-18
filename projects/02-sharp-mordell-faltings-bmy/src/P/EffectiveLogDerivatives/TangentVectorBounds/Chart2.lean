@@ -111,7 +111,7 @@ def LiftHeightTransferCondition_11 : Prop := DerivationCharZeroTheory.CharZeroIn
 def LiftHeightTransferCondition_10 : Prop := EtaleCoordinatesValuationCondition → EtaleCoordinatesChartCondition → NumberFieldPrimesCondition_5 → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → DerivationValuationCondition G →
   EffectiveLogDerivatives.mvPolynomialMatrix.EtaleCoordinatesCharZeroCondition G → HeightTransferImpl.EtaleCoordinatesCharZeroCondition_3 G → EtaleCoordinatesPrimesCondition_11 G → DerivationPointCondition G → EtaleCoordinatesNumberFieldCondition G'
 def LiftSizeHeightComparison : Prop := EffectiveLogDerivatives.mvPolynomialMatrix.NumberFieldMinpolyCondition → ∀ G G', Lift G G' → PairHeightBounds.NumberFieldPolynomialCondition G → NumberFieldFinrankCondition_286 G'
-def DualConditionCondition_2 : Prop := TopologicalSpaceENNRealCondition.EtaleCoordinatesCondition_7 → EffectiveLogDerivatives.mvPolynomialMatrix.NumberFieldMinpolyCondition → ∀ G H G', ValuationCondition G → (∀ b, G b ≤ H b) →
+def DualConditionCondition_2 : Prop := TopologicalSpaceENNRealCondition.EtaleCoordinatesCondition_7 → EffectiveLogDerivatives.mvPolynomialMatrix.NumberFieldMinpolyCondition → ∀ G H G', IsGrowthFunction G → (∀ b, G b ≤ H b) →
   Lift H G' → EtaleCoordinatesCardCondition G H → EtaleCoordinatesNumberFieldCondition G → NumberFieldFinrankCondition_286 H → NumberFieldCardCondition_19 G'
 def LiftCondition_229 : Prop := NumberFieldFinitePlaceCondition_4 → ∀ G G', Lift G G' → NumberFieldFinrankCondition_286 G → NumberFieldCardCondition_19 G → NumberFieldCardCondition_17 G'
 def PointConditionCondition_7 : Prop := NumberFieldFinitePlaceCondition_4 → ∀ G G', Lift G G' → NumberFieldQuotOfSizeCondition G → NumberFieldCardCondition_17 G → MvPolynomialCardCondition_37 G'
@@ -134,10 +134,10 @@ structure BirationalData : Prop where
   absoluteInProof : PointConditionCondition_7
   tensor : ModelConditionCondition_18
 
-theorem jumpGt {G : ℕ → ℕ} (s : BirationalData) (k : DualDualConditionExpansionData) (l : MonoValuesLiftExpansionData) (g : LevelAdjoinHeightExpansionData) (h₀ : ValuationCondition G)
-    (hGGIndepHspanHsize : ChainLiftValidData G LogDerivativeSteps) : ChainLiftValidData (jump^[4] G) fun H =>
+theorem jumpGt {G : ℕ → ℕ} (s : BirationalData) (k : DualDualConditionExpansionData) (l : MonoValuesLiftExpansionData) (g : LevelAdjoinHeightExpansionData) (h₀ : IsGrowthFunction G)
+    (hGGIndepHspanHsize : HoldsAbove G LogDerivativeSteps) : HoldsAbove (jump^[4] G) fun H =>
       NumberFieldCardCondition_19 H ∧ NumberFieldCardCondition_17 H ∧ MvPolynomialCardCondition_37 H ∧ MvPolynomialCardCondition_32 H := by
-  have t : ChainLiftValidData G^[99 ^ 0] LogDerivativeSteps := hGGIndepHspanHsize
+  have t : HoldsAbove G^[99 ^ 0] LogDerivativeSteps := hGGIndepHspanHsize
   have h₁ := h₀.jumpImpl
   have h₃ := h₁.jumpImpl.jumpImpl
   have li := h₀.liftInProof_3 0 fun _ h => s.lifts s.detEqMatrix_2 k.maximalIdealEqLog _ _ h (t.at h₀ 0).valuationConditionIff.1.1 (t.at h₀ 0).valuationConditionIff.2.1

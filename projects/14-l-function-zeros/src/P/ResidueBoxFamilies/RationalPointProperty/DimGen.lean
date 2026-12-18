@@ -54,9 +54,9 @@ theorem dimGen (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hT :
   obtain ⟨N, eq, eq₁, hN₁, hNa, heq, hEqBound_3, hLogEqMulNonneg_10, pderivInProof_11⟩ :=
     pderivInProof_11 x (le_trans (le_max_left _ _) hx) η hη₁ hη₂ n hn₁ hn₂
   refine ⟨N, eq, eq₁, hN₁, hNa, heq, hEqBound_3, hLogEqMulNonneg_10, fun w sc h U hS hn₃ hn₄ hU₁ hU₂ => ?_⟩
-  obtain ⟨Θ, kl, hMap, subringInProof_13, R, W, hSt, hXBound, hR, hLogBound, hq₁, hq, hPolynomialMonicIntegral, hWDvdN, hY, hK₁, hK₂⟩ :=
+  obtain ⟨Θ, kl, argumentInProof_413, subringInProof_13, R, W, hSt, hXBound, hR, hLogBound, hq₁, hq, hPolynomialMonicIntegral, hWDvdN, hY, hK₁, hK₂⟩ :=
     pderivInProof_11 sc h hS hn₃ hn₄
-  exact hW x w sc h η _ Θ U n _ kl hMap subringInProof_13 R W N (2 ^ eq) (2 ^ eq₁) (le_trans (le_max_right _ _) hx) hSt rfl
+  exact hW x w sc h η _ Θ U n _ kl argumentInProof_413 subringInProof_13 R W N (2 ^ eq) (2 ^ eq₁) (le_trans (le_max_right _ _) hx) hSt rfl
     hn₁ hn₂ hn₃ hn₄ hη₂ hXBound hR hLogBound hq₁ hq hPolynomialMonicIntegral hWDvdN hY hU₁ hU₂ hN₁ hK₁ hK₂
 
 end ArtinLSeries.Base

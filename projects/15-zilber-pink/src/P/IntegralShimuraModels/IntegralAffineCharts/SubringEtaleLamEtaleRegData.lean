@@ -187,12 +187,12 @@ theorem derivativeNotMemQ (m : y ∈ D.X) (l : W.S j ≤ W.L y) (h : ∀ q ∈ s
   obtain ⟨j', l'⟩ := existsNeIffBase_2 A (memPtsSubMembershipMem k m)
   obtain ⟨c, c1, c2⟩ := (A.hk j j' _ _ k).2 y m l l'
   obtain ⟨c', c3Impl, ofNatCond⟩ := (A.hk j j' _ _ k').2 y m l (e ▸ l')
-  obtain ⟨w, finsuppStrictBound, w1Impl⟩ := existsSubring_23 A k m l l'
+  obtain ⟨w, argumentInProof_399, w1Impl⟩ := existsSubring_23 A k m l l'
   have u := (subringMembershipMembership (j := j) A t V hkbImpl matrixEqExp reg commuteIff j').1
-  obtain rfl : c = c' := Matrix.ext fun a b => let ⟨n, o⟩ := (u a b).1; mul_left_cancel₀ (pow_ne_zero n finsuppStrictBound)
+  obtain rfl : c = c' := Matrix.ext fun a b => let ⟨n, o⟩ := (u a b).1; mul_left_cancel₀ (pow_ne_zero n argumentInProof_399)
     ((h _ o _ ((w1Impl.pow n).mul (c1 a b))).toPIdentity (((h _ (subringMembership_76 A t V j') _ w1Impl).pow n).mul (c3Impl a b)))
   have i : ∀ a b, (W.c j j' β.1)⁻¹ a b ∈ W.L y := fun a b => let ⟨n, o⟩ := (u a b).2
-    subringBound w1Impl.zModIff (A.detDistinct_2 k (A.valueNeZero_12 j)) le_rfl (A.fderivIdentity w1Impl finsuppStrictBound).zModIff ⟨n, A.topBound_7 m l ((subringIff_29.1 o).2 β)⟩
+    subringBound w1Impl.zModIff (A.detDistinct_2 k (A.valueNeZero_12 j)) le_rfl (A.fderivIdentity w1Impl argumentInProof_399).zModIff ⟨n, A.topBound_7 m l ((subringIff_29.1 o).2 β)⟩
   have i' : (of fun a b => W.ev y ⟨_, i a b⟩) * c = 1 := Matrix.ext fun a b => mul_apply.trans <| subringInProof_10.toPIdentity
     (ringHomEqCoeff m Finset.univ fun r _ => (polynomialIdentityEqResidue_2 m ⟨_, i a r⟩).mul (c1 r b)) (by
     rw [← mul_apply, nonsing_inv_mul _ ((isUnit_iff_isUnit_det _).1 (A.hk j j' _ _ k).1.lie.1), one_apply, one_apply]

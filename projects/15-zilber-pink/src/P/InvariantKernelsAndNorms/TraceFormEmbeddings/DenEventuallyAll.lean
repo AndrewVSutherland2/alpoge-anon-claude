@@ -55,13 +55,13 @@ theorem subringInProof_33.fderivIdentity {A : FlipCondition n K} (h : subringInP
   split_ifs
   exacts [by simpa using mvPolynomialPolynomial_3 (K := K) g (z := 1) (by simp), by simpa using mvPolynomialPolynomial_3 (K := K) g (z := 0) (by simp), h u v]
 omit l
-variable {L : LieLattice n} (s : MatrixDerivationCondition L R)
+variable {L : LieLattice n} (s : Small L R)
 include s
 theorem subringCastLe_2 (u v w) : Z R k (L.c u v w : K) := subringInProof_14 ((s.2 u v w).trans (Nat.cast_le.2 (xLePow_2 _ R))) (one_le_two.trans (starIdentity g _))
 theorem subringInProof_438 {v : MatrixMvPolynomialCondition n K} (h : ∀ j, Z R k (v j)) : subringInProof_33 R (k + 2) (ad L K v) := fun x y => by
   simpa [ad, Matrix.sum_apply] using inlIdentity_2 g s.1 h fun j => subringCastLe_2 g s j x y
-theorem subringInProof_378 : subringInProof_33 R 3 (isKillingDistinct L K) := fun u v => by
-  simpa [isKillingDistinct, trace, mul_apply] using Z.mprInProof (s := univ) ((card_fin n).trans_le s.1) fun x => inlIdentity_2 (K := K) (k := 0) g s.1 (subringCastLe_2 g s u x) (subringCastLe_2 g s v · x)
+theorem subringInProof_378 : subringInProof_33 R 3 (killingMatrix L K) := fun u v => by
+  simpa [killingMatrix, trace, mul_apply] using Z.mprInProof (s := univ) ((card_fin n).trans_le s.1) fun x => inlIdentity_2 (K := K) (k := 0) g s.1 (subringCastLe_2 g s u x) (subringCastLe_2 g s v · x)
 end
 
 theorem powLeMul_8 {n : ℕ} {M : FlipCondition n ℝ} (h : M.PosDef) (x : MatrixMvPolynomialCondition n ℝ) (i : Fin n) : x i ^ 2 ≤ M⁻¹ i i * (x ⬝ᵥ M *ᵥ x) := by
@@ -84,7 +84,7 @@ theorem toBilinLeNorm {m R : ℕ} (g : IsLarge R) (l : m ≤ R) {Q b : FlipCondi
     exact (_root_.PureShimuraBounds.K.OptMemAlgebraicClosureIffTheory.denIsIntegral _ _ (_root_.PureShimuraBounds.K.OptMemAlgebraicClosureIffTheory.algebraMapIff_2 Complex.ofRealHom e)).1
   have t := starIdentity g 96
   have l' := l.trans (xLePow_2 96 R)
-  refine ⟨(finrankEqSubmodule^[96] R + 1) ^ 4, (derivIdealSheafIterate_pow_le (x := finrankEqSubmodule^[96] R) (by omega) (by omega)).trans
+  refine ⟨(finrankEqSubmodule^[96] R + 1) ^ 4, (pow_le_of_le_add_two (x := finrankEqSubmodule^[96] R) (by omega) (by omega)).trans
     ((Function.iterate_succ_apply' _ _ _).ge.trans (powBoundUnfold g (k := 97))), fun u => ?_⟩
   have q0 : 0 ≤ u ⬝ᵥ Q *ᵥ u := h.posSemidef.dotProduct_mulVec_nonneg u
   have k := fun i => (powLeMul_8 h u i).trans (mul_le_mul_of_nonneg_right ((le_abs_self _).trans (differentiableOnIdentity _ (p.fderivIdentity g l i i))) q0)
@@ -123,9 +123,9 @@ theorem ackBound (M : ℕ) : SizeBounds.SizeBoundAt (SizeBounds.subringInProof_5
 theorem den (ψ a y z t e) {B : Fin D.n → FlipCondition m ℚ} (h : ∑ k, ρ k * B k = 1) : SizeBounds.matrixInProof_7 (Zd ρ ψ a y z t e) 3 SizeBounds.subringInProof_5 fun N : ℕ => ∃ B : Fin D.n → FlipCondition m ℚ, ∑ k, ρ k * B k = 1 ∧
     (((∀ k u v, (ρ k u v).den ∣ N.factorial) ∧ ∀ k u v, (B k u v).den ∣ N.factorial) ∧ (∀ k u v, (e k u v).den ∣ N.factorial) ∧
       ∀ u v, (ψ u v).den ∣ N.factorial) ∧ (∀ u v, (ψ⁻¹ u v).den ∣ N.factorial) ∧ (∀ u v, (a u v).den ∣ N.factorial) ∧
-        ∀ u v, ((isKillingDistinct D.L ℚ)⁻¹ u v).den ∣ N.factorial :=
+        ∀ u v, ((killingMatrix D.L ℚ)⁻¹ u v).den ∣ N.factorial :=
   .of_A_bound (j := 1) (((((eventually_all.2 fun k => evalEqDivX (ρ k)).and (eventually_all.2 fun k => evalEqDivX (B k))).and
-    ((eventually_all.2 fun k => evalEqDivX (e k)).and (evalEqDivX ψ))).and ((evalEqDivX ψ⁻¹).and ((evalEqDivX a).and (evalEqDivX (isKillingDistinct D.L ℚ)⁻¹)))).exists.imp
+    ((eventually_all.2 fun k => evalEqDivX (e k)).and (evalEqDivX ψ))).and ((evalEqDivX ψ⁻¹).and ((evalEqDivX a).and (evalEqDivX (killingMatrix D.L ℚ)⁻¹)))).exists.imp
       fun _ k => ⟨B, h, k⟩) fun R g s => by
     have d := (submoduleIff_6.1 s.1.1.1).2.1
     have l : m ≤ R := s.2.1
@@ -154,7 +154,7 @@ theorem matrixGt_63 (ρ : Fin D.n → FlipCondition m ℚ) (ψ a y z t e) : Size
   .of_A_bound (j := 1) (singleIdentity_8 (SiegelModularVarieties.ThetaGaloisAction.sumBound_22 .one) _) fun _ g s =>
     toBilinLeNorm g s.2.1 .one (subringInProof_33.ackMembership g) (subringInProof_33.mul (k := 18) g s.2.1 (subringMatrix_14 s.2.2.2.2.1) (subringMatrix_14 s.2.2.2.2.1))
 theorem matrixInProof_4 (p : Pair D m ρ ψ a z t e) (hy : y ∈ D.X) (f : ∀ i, aevalIff_2 (t i) y = y) : SizeBounds.matrixInProof_7 (Zd ρ ψ a y z t e) 3 SizeBounds.subringInProof_5 fun q : ℚ => 0 < q ∧
-    ∀ i, ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v → (elimCard_3 ρ v ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) :=
+    ∀ i, ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v → (elimCard_3 ρ v ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) :=
   .of_A_bound (j := 1) (aevalIffEqElimCard p hy f) fun R g s => by
     by_cases o : ∀ i, ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v → v = 0
     · have := one_le_two.trans ((starIdentity g 0).trans (powBoundUnfold g))
@@ -180,11 +180,11 @@ theorem matrixInProof_4 (p : Pair D m ρ ψ a z t e) (hy : y ∈ D.X) (f : ∀ i
     have toSubmoduleInProof : ∀ j, Z R 4 (((ad D.L ℝ y * (1 + matrixInProof_6 (t i))) *ᵥ Pi.single k 1) j) := fun j => by rw [mulVec_single_one]; exact wittVectorLow j k
     have e1 := h.2 i _ mv ((mulVec_mulVec _ _ _).trans (congrArg (· *ᵥ _) fx))
     generalize (ad D.L ℝ y * (1 + matrixInProof_6 (t i))) *ᵥ Pi.single k 1 = v at n mv toSubmoduleInProof e1
-    have mvPolynomialInProof : v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v ≠ 0 := (traceIdentityMulVecNegEq ((iffMulVecNegNegEqIffEqNeg hy).1 mv) v).symm.trans_ne ((TorCondition.posDefInProof hy).dotProduct_mulVec_pos n).ne'
+    have mvPolynomialInProof : v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v ≠ 0 := (traceIdentityMulVecNegEq ((iffMulVecNegNegEqIffEqNeg hy).1 mv) v).symm.trans_ne ((TorCondition.posDefInProof hy).dotProduct_mulVec_pos n).ne'
     have cardIdentity_2 : subringInProof_33 R 6 (elimCard_3 ρ v) := subringInProof_33.mprInProof ((card_fin _).trans_le d.1) fun j => subringInProof_33.smul g (toSubmoduleInProof j) (subringMatrix_14 (s.2.2.1 j))
     have z1Impl : Z R 11 (elimCard_3 ρ v ^ 2 * matrixInProof_6 (e i)).trace := sq (elimCard_3 ρ v) ▸ Z.mprInProof ((card_fin _).trans_le l) fun j =>
       subringInProof_33.mul g l (cardIdentity_2.mul g l cardIdentity_2) (subringMatrix_14 (s.2.2.2.2.2.2 i)) j j
-    have z2Impl : Z R 11 (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) := Z.up (inlIdentity_2 (k := 6) g d.1 (fun j => (toSubmoduleInProof j).up) fun j =>
+    have z2Impl : Z R 11 (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) := Z.up (inlIdentity_2 (k := 6) g d.1 (fun j => (toSubmoduleInProof j).up) fun j =>
       inlIdentity_2 g d.1 (fun u => (subringInProof_378 g d j u).up) toSubmoduleInProof)
     obtain ⟨P, p0, p1, p2, p3Impl⟩ := subringMono (z1Impl.mul g (subringFderivIdentity z2Impl)) (powBoundUnfold g)
     rw [e1, mul_inv_cancel_right₀ mvPolynomialInProof] at p3Impl

@@ -13,10 +13,10 @@ open RadialMetricAction
 
 variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {y z : A.M.F}
 
-theorem supportMonomialLeDist (xEqZero : A.IsFiniteStepGenerated y) {r : ℝ} (hy : y.LowStepFtopData r) (t : ℝ≥0) :
+theorem supportMonomialLeDist (argumentInProof_444 : A.IsFiniteStepGenerated y) {r : ℝ} (hy : y.LowStepFtopData r) (t : ℝ≥0) :
     ∃ y', A.IsFiniteStepGenerated y' ∧ BinaryForms.IsIntegerStepWithin y' (⌈(t : ℝ) * r⌉₊ + 1) ∧ d.D y' ≤ t * d.D y ∧ dist y' (t • y) ≤ 2 := by
-  obtain ⟨θ, hθ, hD⟩ := d.mulIdentity_24 (xEqZero.smul t) one_pos
-  refine ⟨((t • y).discretize 1 θ one_pos).shift (-θ), ((xEqZero.smul t).inlBound θ one_pos).natAbsInProof _,
+  obtain ⟨θ, hθ, hD⟩ := d.mulIdentity_24 (argumentInProof_444.smul t) one_pos
+  refine ⟨((t • y).discretize 1 θ one_pos).shift (-θ), ((argumentInProof_444.smul t).inlBound θ one_pos).natAbsInProof _,
     TransIsBigOCeilLtAddOneTheory.inlBoundOnePos (hy.smul t) hθ, ?_, ?_⟩
   · rw [TransIsBigOCeilLtAddOneTheory.natAbsIdentity_5, ← d.natAbsEqMul_2 t 0 y, L2Filtration.natAbsEqX]
     exact hD
@@ -26,14 +26,14 @@ theorem supportMonomialLeDist (xEqZero : A.IsFiniteStepGenerated y) {r : ℝ} (h
     rw [abs_neg, abs_of_nonneg hθ.1] at shift
     linarith [dist_triangle (((t • y).discretize 1 θ one_pos).shift (-θ)) ((t • y).discretize 1 θ one_pos) (t • y), hθ.2]
 
-theorem localBoxSumDefectLePow {C : ℝ} (hA : d.NumberFieldAlgebraMapCondition C) {r : ℕ} (hr : 1 ≤ r) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z)
+theorem localBoxSumDefectLePow {C : ℝ} (hA : d.NumberFieldAlgebraMapCondition C) {r : ℕ} (hr : 1 ≤ r) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z)
     (hy : BinaryForms.IsIntegerStepWithin y r) (hz : BinaryForms.IsIntegerStepWithin z r) (T : Finset Nat.Primes) :
     d.D (y ⊞₂ z) + ∑ P ∈ T, A.localBoxSumDefect P y z * Real.log P ≤ d.D y + d.D z + 2 * C * (r : ℝ) ^ 2 := by
   have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
   have my := supportMonomialIff.2 hy
   have idealMvPolynomial := supportMonomialIff.2 hz
-  have box := hA.box y z 1 r one_pos hr' xEqZero subringInProof_8 my idealMvPolynomial
-  have part := (d.summableGtLog_2 one_pos xEqZero subringInProof_8 my idealMvPolynomial).sum_le_tsum T fun ℓ _ =>
+  have box := hA.box y z 1 r one_pos hr' argumentInProof_444 subringInProof_8 my idealMvPolynomial
+  have part := (d.summableGtLog_2 one_pos argumentInProof_444 subringInProof_8 my idealMvPolynomial).sum_le_tsum T fun ℓ _ =>
     mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg ℓ y z)
   have log : Real.log (2 * r) ≤ 2 * r := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   have powLeAdd := mul_le_mul_of_nonneg_left log (mul_nonneg hA.nonneg (by linarith : (0 : ℝ) ≤ r))

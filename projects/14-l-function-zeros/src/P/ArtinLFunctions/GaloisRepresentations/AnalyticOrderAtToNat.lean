@@ -4,7 +4,7 @@ public import P.ArtinLFunctions.GaloisRepresentations.NumberFieldIsGaloisConditi
 public import P.ArtinLFunctions.GaloisRepresentations.FinrankInvariants
 public import P.ArtinLFunctions.GaloisRepresentations.ExistsFinrankInvariants
 public import P.ArtinLFunctions.GaloisRepresentations.AnalyticOrderAtNeTop
-public import P.ArtinLFunctions.GaloisRepresentations.ArtinLSeriesUniv
+public import P.ArtinLFunctions.GaloisRepresentations.RegularizedArtinLSeriesAdd
 public import P.ArtinLFunctions.GaloisRepresentations.ProdInvariants
 public import P.ArtinLFunctions.GaloisRepresentations.FiniteDimensionalEqFinrank
 public import P.ArtinLFunctions.GaloisRepresentations.HomQuotientEquivInvariants

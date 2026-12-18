@@ -5,7 +5,7 @@ noncomputable section
 namespace SymplecticEmbeddingZilberPink.VecDotProductVecVecEqZeroIffTheory
 open Matrix Complex SubdomainZilberPink Finset SymplecticEmbeddingZilberPink.B
 open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData ComplexStructureFacts TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition LieSubmoduleSubmoduleCondition LieSubmoduleSubmoduleCondition_3 BallEncardCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
-open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension FrameMatrix IsFrame ArithmeticActionCondition_2 DimCondition)
+open PureShimura (LieLattice ad killingMatrix periodPoints hermitianDomain complexDimension FrameMatrix IsFrame IsAut Arithmetic)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ}
 
@@ -36,7 +36,7 @@ theorem wIdentity_2 {T : Matrix (Fin n) (Fin n) ℝ} {x : Fin n → ℝ} (s : T�
 
 variable (c : UniformlyEncardCondition L J₀ g m)
 
-theorem exists_linear_left_inverse_mod_range {R : Type} [Field R] [CharZero R] (h₀ : J₀ ∈ pts L) :
+theorem exists_linear_left_inverse_mod_range {R : Type} [Field R] [CharZero R] (h₀ : J₀ ∈ periodPoints L) :
     ∃ π : matrixSymplecticGroup g R →ₗ[R] Fin n → R, ∀ x w, π (continuousLinearMapProj_2 R c x + lowOnePoint R c w) = x := by
   obtain ⟨p, hp⟩ := ((lowOnePoint R c).range.mkQ ∘ₗ continuousLinearMapProj_2 R c).exists_leftInverse_of_injective (LinearMap.ker_eq_bot'.2 fun x e => by
     obtain ⟨w, hw⟩ := (Submodule.Quotient.mk_eq_zero _).1 e
@@ -109,7 +109,7 @@ theorem posDefInProof_10 (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceO
       ← h.2]
     exact tracePos_7 l1 h.1.1 (aEqZero_14 c logLeMul y) fun e => y0Impl (injectiveInProof_30 c (e.trans (map_zero _).symm))
 
-theorem ptsIff (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (h₀ : J₀ ∈ pts L) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) : x ∈ pts L :=
+theorem ptsIff (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (h₀ : J₀ ∈ periodPoints L) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) : x ∈ periodPoints L :=
   ⟨expIdentity c (matrixIdentity_453 l1 h), .of_dotProduct_mulVec_pos (wIdentity_2 matrixCastEq (addEqZero x)) fun y y0Impl => by
     rw [star_trivial, neg_mulVec, dotProduct_neg, ← mulVec_mulVec, traceIdentity, ← trace_neg, ← mul_neg]
     refine tracePos (posDefInProof_10 l1 logLeMul h) ?_ fun e => y0Impl (xEqZero_2 h₀ e)
@@ -167,10 +167,10 @@ theorem cardEqMinpoly (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBl
     ((l1 g).2.2.1.mono (t := existsSurjectiveMapRingHom c.prodMemF) fun _ h => h.1)).const_smul (1 / 2 : ℝ))).subset_connectedComponentIn ⟨_, finiteIndexInProof_14.1, e _ _ finiteIndexInProof_14⟩ ?_ ⟨τ, h, e _ _ o⟩, o⟩
   rintro _ ⟨τ, h, rfl⟩
   obtain ⟨x, o⟩ := existsSubIffMem c l1 logLeMul dimInProof_3 dimInProof_5 h
-  exact (congrArg (· ∈ pts L) (e _ _ o)).mpr (ptsIff l1 logLeMul h₀ o)
+  exact (congrArg (· ∈ periodPoints L) (e _ _ o)).mpr (ptsIff l1 logLeMul h₀ o)
 
 variable {c}
-theorem xMembership_13 (p : FamIsAlgClosedCondition) (h₀ : J₀ ∈ pts L) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) : x ∈ hermitianDomain L J₀ :=
+theorem xMembership_13 (p : FamIsAlgClosedCondition) (h₀ : J₀ ∈ periodPoints L) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) : x ∈ hermitianDomain L J₀ :=
   let ⟨_, d, o⟩ := p g n m L J₀ c h₀ τ h.1
   injectiveMatrix_4 c (o.2.symm.trans h.2) ▸ d
 

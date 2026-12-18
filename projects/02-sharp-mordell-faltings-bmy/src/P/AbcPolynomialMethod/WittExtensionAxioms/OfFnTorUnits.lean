@@ -10,13 +10,13 @@ open scoped NNReal ENNReal BigOperators
 noncomputable section
 namespace ArithmeticProofFramework.PrimePowerModules
 open RadialMetricAction ArithmeticProofFramework.ResidueGeometry
-variable {K : Type} [Field K] {M M' : FiniteMassSubmoduleSystem.{0} K} {p n : ℕ} (L : ZMod (p ^ n) → MatrixZModCondition M) (D : ℕ)
+variable {K : Type} [Field K] {M M' : FiniteMassSubmoduleSystem.{0} K} {p n : ℕ} (L : ZMod (p ^ n) → OppositeFiltrationPair M) (D : ℕ)
 
-def torZMod (w : ZMod (p ^ n)) : (mvPolynomialMatrix M)ˣ := (L (w * 2⁻¹)).tor p D (-1) * (L 0).tor p D (-1)
+def torZMod (w : ZMod (p ^ n)) : (systemEndAlgebra M)ˣ := (L (w * 2⁻¹)).tor p D (-1) * (L 0).tor p D (-1)
 open Classical in
-def torUnits (w : ZMod (p ^ n)) (τ : K) : (mvPolynomialMatrix M)ˣ :=
+def torUnits (w : ZMod (p ^ n)) (τ : K) : (systemEndAlgebra M)ˣ :=
   if h : τ = 0 then 1 else ((L 0).tor p D (Units.mk0 τ h))⁻¹ * torZMod L D w * (L 0).tor p D (Units.mk0 τ h)
-def ofFnTorUnits (ξ : WittVector p K) : (mvPolynomialMatrix M)ˣ :=
+def ofFnTorUnits (ξ : WittVector p K) : (systemEndAlgebra M)ˣ :=
   (List.ofFn fun j : Fin n => torUnits L D ((p : ZMod (p ^ n)) ^ (j : ℕ)) (ξ.coeff j ^ p ^ (n - 1 - j))).prod
 
 theorem torUnitsEqOne (w : ZMod (p ^ n)) : torUnits L D w 0 = 1 := dite_eq_left rfl
@@ -26,9 +26,9 @@ theorem unitsEqTorUnits {Φ : M.toSubmoduleSystem.Hom M'.toSubmoduleSystem} (h :
   unfold torUnits torZMod
   split_ifs
   · exact map_one _
-  · simp only [map_mul, map_inv, MatrixZModCondition.unitsEqTor _ h]
+  · simp only [map_mul, map_inv, OppositeFiltrationPair.unitsEqTor _ h]
 
-private def subalgebraInProof_144 : Subalgebra K (mvPolynomialMatrix M) where
+private def subalgebraInProof_144 : Subalgebra K (systemEndAlgebra M) where
   carrier := {x | (∀ φ, (∀ z, (L z).CommuteIsHomogeneousCondition φ) → Commute φ x) ∧ ∀ T, (∀ z, (L z).MeasurableSetCellCondition T) → Stab x T}
   mul_mem' hx hy := ⟨fun φ h => (hx.1 φ h).mul_right (hy.1 φ h), fun T h => (hx.2 T h).mul (hy.2 T h)⟩
   add_mem' hx hy := ⟨fun φ h => (hx.1 φ h).add_right (hy.1 φ h), fun T h => (hx.2 T h).add (hy.2 T h)⟩
@@ -37,9 +37,9 @@ private def subalgebraInProof_144 : Subalgebra K (mvPolynomialMatrix M) where
     exact (Stab.ackMembership T).smul a⟩
 
 private theorem subalgebraMembership_6 (z : ZMod (p ^ n)) (f : ℝ → K) : (L z).instMulIdentityCard f ∈ subalgebraInProof_144 L :=
-  ⟨fun _ h => (h z f).symm, fun _ h => MatrixZModCondition.stabInProof (h z) f⟩
+  ⟨fun _ h => (h z f).symm, fun _ h => OppositeFiltrationPair.stabInProof (h z) f⟩
 
-private theorem xMemSubalgebra {G : SubalgebraEndIdemSupportIdentityData_2 M} (hπ : ∀ a, G.π a ∈ subalgebraInProof_144 L) (x : mvPolynomialMatrix M)
+private theorem xMemSubalgebra {G : SubalgebraEndIdemSupportIdentityData_2 M} (hπ : ∀ a, G.π a ∈ subalgebraInProof_144 L) (x : systemEndAlgebra M)
     (h : ∀ a b, G.π a * x * G.π b ∈ subalgebraInProof_144 L) : x ∈ subalgebraInProof_144 L := by
   refine ⟨fun φ hφ => IdemStabTheory.fEqG_3 G fun a b => ?_, fun T hT => G.stabInProof_6 fun a b => (h a b).2 T hT⟩
   calc G.π a * (φ * x) * G.π b = φ * (G.π a * x * G.π b) := by
@@ -49,7 +49,7 @@ private theorem xMemSubalgebra {G : SubalgebraEndIdemSupportIdentityData_2 M} (h
 
 variable [Fact p.Prime]
 
-private theorem zModIdentity_125 (hL : ∀ z, (L z).totalDegreeIffEval = (L 0).totalDegreeIffEval) : ∃ G : SubalgebraEndIdemSupportIdentityData_2 M, (∀ i, G.π i = (L 0).degreeOfEqMinpoly p D i) ∧
+private theorem zModIdentity_125 (hL : ∀ z, (L z).down = (L 0).down) : ∃ G : SubalgebraEndIdemSupportIdentityData_2 M, (∀ i, G.π i = (L 0).degreeOfEqMinpoly p D i) ∧
     ∀ (w : ZMod (p ^ n)) (j : Fin n), (∃ c, CoeffZeroOneCoeffMemTheory.subringInProof_51 G (subalgebraInProof_144 L) (fun τ => (torUnits L D w (τ j)).1) c) ∧
       ∃ c, CoeffZeroOneCoeffMemTheory.subringInProof_51 G (subalgebraInProof_144 L) (fun τ => (torUnits L D w (τ j))⁻¹.1) c := by
   have hp : p ≠ 0 := (Fact.out : p.Prime).ne_zero
@@ -59,7 +59,7 @@ private theorem zModIdentity_125 (hL : ∀ z, (L z).totalDegreeIffEval = (L 0).t
   have argumentInProof_159 : ∀ i, G'.valuationStrictBound_2 i = G.valuationStrictBound_2 i := fun i => by rw [lt, nonnegativeLtOne, hL]
   have hπ : ∀ a, G.π a ∈ subalgebraInProof_144 L := fun a => π a ▸ subalgebraMembership_6 L 0 _
   have tor : ∀ t : Kˣ, ((L 0).tor p D t).1 = G.instMulIdentityCard fun i => (t : K) ^ i := fun t => (fn _).symm
-  have powerSeriesEqTeichmuller : ∀ (u : (mvPolynomialMatrix M)ˣ) (f : K → (mvPolynomialMatrix M)ˣ), u.1 ∈ subalgebraInProof_144 L → (∀ a b, b < a → G.π a * u.1 * G.π b = 0) →
+  have powerSeriesEqTeichmuller : ∀ (u : (systemEndAlgebra M)ˣ) (f : K → (systemEndAlgebra M)ˣ), u.1 ∈ subalgebraInProof_144 L → (∀ a b, b < a → G.π a * u.1 * G.π b = 0) →
       (∀ a, G.π a * u.1 * G.π a = G.π a) → f 0 = 1 →
       (∀ t (h : t ≠ 0), f t = ((L 0).tor p D (Units.mk0 t h))⁻¹ * u * (L 0).tor p D (Units.mk0 t h)) →
       ∃ c, CoeffZeroOneCoeffMemTheory.subringInProof_51 G (subalgebraInProof_144 L) (fun τ => (f (τ j)).1) c := fun u f mem up diag f₀ f₁ => by
@@ -73,7 +73,7 @@ private theorem zModIdentity_125 (hL : ∀ z, (L z).totalDegreeIffEval = (L 0).t
   have ssImpl : ∀ i, s i * s i = 1 := fun i => by simp [s, ← mul_zpow]
   have hTorIdentity_2 : ((L 0).tor p D (-1)).1 = G.instMulIdentityCard s := by simp only [tor, s]
   have hTorIdentity_3 : ((L (w * 2⁻¹)).tor p D (-1)).1 = G'.instMulIdentityCard s := by
-    simp only [MatrixZModCondition.torEqPow, submoduleIntermediateField, s]
+    simp only [OppositeFiltrationPair.torEqPow, submoduleIntermediateField, s]
   have val : (torZMod L D w).1 = G'.instMulIdentityCard s * G.instMulIdentityCard s := by rw [torZMod, Units.val_mul, hTorIdentity_2, hTorIdentity_3]
   have val' : (torZMod L D w)⁻¹.1 = G.instMulIdentityCard s * G'.instMulIdentityCard s := by
     rw [torZMod, mul_inv_rev, ← map_inv, ← map_inv, inv_neg_one, Units.val_mul, hTorIdentity_2, hTorIdentity_3]
@@ -95,9 +95,9 @@ private theorem zModIdentity_125 (hL : ∀ z, (L z).totalDegreeIffEval = (L 0).t
     · rw [torUnits, dite_eq_right ht, mul_inv_rev, mul_inv_rev, inv_inv, mul_assoc]
 
 omit [Fact p.Prime] in
-private theorem mvPowerSeriesGt {N : MatrixZModCondition M} {G : SubalgebraEndIdemSupportIdentityData_2 M} (π : ∀ i, G.π i = N.degreeOfEqMinpoly p D i) {A : Subalgebra K (mvPolynomialMatrix M)}
-    {F : (Fin n → K) → mvPolynomialMatrix M} {c : MvPowerSeries (Fin n) (mvPolynomialMatrix M)} (h : CoeffZeroOneCoeffMemTheory.subringInProof_51 G A F c)
-    {f : WittVector p K → mvPolynomialMatrix M} (hf : ∀ ξ, f ξ = F fun j => ξ.coeff j ^ p ^ (n - 1 - j)) :
+private theorem mvPowerSeriesGt {N : OppositeFiltrationPair M} {G : SubalgebraEndIdemSupportIdentityData_2 M} (π : ∀ i, G.π i = N.degreeOfEqMinpoly p D i) {A : Subalgebra K (systemEndAlgebra M)}
+    {F : (Fin n → K) → systemEndAlgebra M} {c : MvPowerSeries (Fin n) (systemEndAlgebra M)} (h : CoeffZeroOneCoeffMemTheory.subringInProof_51 G A F c)
+    {f : WittVector p K → systemEndAlgebra M} (hf : ∀ ξ, f ξ = F fun j => ξ.coeff j ^ p ^ (n - 1 - j)) :
     IsLocalRingIdealCondition N D f fun I => MvPowerSeries.coeff I c where
   zero := h.zero
   deg I a := by simpa only [π] using h.deg I a
@@ -117,7 +117,7 @@ theorem unitsIdentity {Φ : M.toSubmoduleSystem.Hom M'.toSubmoduleSystem} (h : F
     Units.map (appIdentitySub Φ).toMonoidHom (ofFnTorUnits L D ξ) = ofFnTorUnits (fun z => (L z).map h) D ξ := by
   rw [ofFnTorUnits, ofFnTorUnits, map_list_prod, List.map_ofFn]
   exact congrArg (fun f => (List.ofFn f).prod) (funext fun j => unitsEqTorUnits L D h _ _)
-theorem existsCommuteStab (hL : ∀ z, (L z).totalDegreeIffEval = (L 0).totalDegreeIffEval) : ∃ co optionEquivLeftCoeff : (Fin n →₀ ℕ) → mvPolynomialMatrix M,
+theorem existsCommuteStab (hL : ∀ z, (L z).down = (L 0).down) : ∃ co optionEquivLeftCoeff : (Fin n →₀ ℕ) → systemEndAlgebra M,
     IsLocalRingIdealCondition (L 0) D (fun ξ => (ofFnTorUnits L D ξ).1) co ∧ IsLocalRingIdealCondition (L 0) D (fun ξ => (ofFnTorUnits L D ξ)⁻¹.1) optionEquivLeftCoeff ∧
     (∀ φ, (∀ z, (L z).CommuteIsHomogeneousCondition φ) → (∀ ξ, Commute φ (ofFnTorUnits L D ξ).1) ∧ ∀ I, Commute φ (co I) ∧ Commute φ (optionEquivLeftCoeff I)) ∧
     ∀ T, (∀ z, (L z).MeasurableSetCellCondition T) →

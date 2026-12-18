@@ -22,14 +22,14 @@ theorem mvPolynomialEqZero_60 {K L σ : Type} [Field K] [Field L] (ι : K →+* 
     aeval (ι ∘ x) P = 0 ↔ aeval x P = 0 :=
   (comp_aeval_apply x ι.toIntAlgHom P).symm.congr_left.trans (map_eq_zero ι)
 
-theorem aboveGen (dual : SearchHeights.NumberFieldDimCondition) (all : IsGeneralTypeSearchHeightsCondition) {G G₁ G' : ℕ → ℕ} (hG : ValuationCondition G) (le : ∀ b, G b ≤ G₁ b)
+theorem aboveGen (dual : SearchHeights.NumberFieldDimCondition) (all : IsGeneralTypeSearchHeightsCondition) {G G₁ G' : ℕ → ℕ} (hG : IsGrowthFunction G) (le : ∀ b, G b ≤ G₁ b)
     (hL : Lift G₁ G') (bGt : SizeCalculus.ModelCondition G) (algebraicIndependentGtIdeal : PrimeCharPCondition G G₁) (field : MvPolynomialDataCondition_6 G) : CharZeroNumberFieldCondition_3 G' := by
   intro g t M N π L _ _ Y F _ _ j y hM hN ht π₀ one above gen
   obtain ⟨s, Z, a, b, hZImpl, sp, free⟩ := algebraicIndependentGtIdeal (g + 3) M L Y (by omega) one
   have h₁ := hL.1
   have top : G^[9] s ≤ G₁^[3] g := b.trans (h₁.powBoundInProof_4 (le_trans (by omega)
-    (h₁.add_memInProof (h₁.addBound_4 g) (h₁.addBound_4 g))))
-  have up : ∀ i, s ≤ G^[i] s := fun i => hG.bLePow i s
+    (h₁.add_le_iterate_succ (h₁.addBound_4 g) (h₁.addBound_4 g))))
+  have up : ∀ i, s ≤ G^[i] s := fun i => hG.le_iterate i s
   have hn := Z.dimBound
   have lift : ∀ P, Bounded (G^[5] s) P → aeval Y P = 0 → aeval Z.x P = 0 := fun P hP h => by
     by_contra o
@@ -57,9 +57,9 @@ theorem aboveGen (dual : SearchHeights.NumberFieldDimCondition) (all : IsGeneral
     unfold AlgOfSize
     convert this using 2 with o
     cases o <;> rfl
-  have hb : G (G s + finrank ℚ F) ≤ G' (g + finrank ℚ F) := hL.le ((le _).trans (h₁.powBoundInProof_4 (h₁.add_memInProof
-    (((hG.up (i := 1) le_rfl (by norm_num)).trans top).trans (h₁.powLeSize le_rfl (Nat.le_add_right _ _)))
-      ((Nat.le_add_left _ _).trans (h₁.bLePow 3 _))))) (by norm_num)
+  have hb : G (G s + finrank ℚ F) ≤ G' (g + finrank ℚ F) := hL.le ((le _).trans (h₁.powBoundInProof_4 (h₁.add_le_iterate_succ
+    (((hG.up (i := 1) le_rfl (by norm_num)).trans top).trans (h₁.iterate_mono le_rfl (Nat.le_add_right _ _)))
+      ((Nat.le_add_left _ _).trans (h₁.le_iterate 3 _))))) (by norm_num)
   refine .inr (((field (G s) N X (le_trans (by omega) (up 1)) hX (fun _ => all N X (gen Z.K Z.x sp
     (fun P hP => lift P (boundedDegree (le_trans (by omega) (up 5)) hP)) X ι hι ge)) F y down).resolve_left ?_).trans
       (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hb) (zero_le_one.trans (oneLeLog_3 F))))

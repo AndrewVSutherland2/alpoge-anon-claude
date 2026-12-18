@@ -152,7 +152,7 @@ variable {k : ℕ} (E : A.B.SupportMonomialDataMatrixDegData k)
 theorem finInProof (e : ℕ) : A.B.toGaussianGeometry.IsStepGenerated (E.sections e) :=
   (E.submoduleSystem_2 (fun v => (E.fin v).2) e e).2
 
-theorem truncBound_2 (e n : ℕ) : (E.sections e).map (intMatrixCast A.F (trunc ℤ n e)) ≤ (E.saturatedHull e).supportMemIdeal 1 n := by
+theorem truncBound_2 (e n : ℕ) : (E.sections e).map (intMatrixCast A.F (trunc ℤ n e)) ≤ (E.saturatedHull e).truncComap 1 n := by
   refine le_iSup_of_le e ?_
   rw [matrixEqOne_3, comapIffValuation_4, truncIdentity_2]
   exact monoIdentity _ (E.leRflMonotoneLe le_rfl)
@@ -180,7 +180,7 @@ theorem finDet : PrimesSupportMonomialCondition := by
   have pos : ∀ {n : ℕ} (S : A.M.Sub (Fin n)), 0 ≤ padicValInt ℓ u * FiniteMassSubmoduleSystem.rank S := fun S =>
     mul_nonneg (Nat.cast_nonneg _) (FiniteMassSubmoduleSystem.valueNonneg_5 S)
   have gramInProof_3 := ENNReal.add_ne_top.2 ⟨ENNReal.mul_ne_top (ENNReal.natCast_ne_top (2 * R)) hMatrixDistinctIdentity,
-    ENNReal.ofReal_ne_top (r := padicValInt ℓ u * FiniteMassSubmoduleSystem.rank ((E.saturatedHull e).supportMemIdeal 1 (2 * R)))⟩
+    ENNReal.ofReal_ne_top (r := padicValInt ℓ u * FiniteMassSubmoduleSystem.rank ((E.saturatedHull e).truncComap 1 (2 * R)))⟩
   have keyImpl := ENNReal.toReal_mono gramInProof_3 key
   rw [ENNReal.toReal_add (ne_top_of_le_ne_top gramInProof_3 (le_self_add.trans key)) ENNReal.ofReal_ne_top,
     ENNReal.toReal_add (ENNReal.add_ne_top.1 gramInProof_3).1 ENNReal.ofReal_ne_top, ENNReal.toReal_ofReal (pos _),

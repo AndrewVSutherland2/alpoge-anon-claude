@@ -133,19 +133,19 @@ private theorem algOfSize_59 {C Ω α : Type} [Field C] [Field Ω] [Algebra C Ω
   exact h1.symm
 
 
-private theorem boundedDegreeLeadingCoeff_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {g r : ℕ} (hr : r + 1 ≤ g)
+private theorem boundedDegreeLeadingCoeff_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g r : ℕ} (hr : r + 1 ≤ g)
     (R : Fin (r + 1) → Polynomial (MvPolynomial (Fin (r + 1)) ℤ)) (hR : ∀ l, NatDegreeBoundedDegreeCondition (G^[2] g) (R l)) :
     Bounded (G^[3] g) (∏ l, (R l).leadingCoeff) := by
   have h := Bounded.inlMemInr Finset.univ (fun l => (R l).leadingCoeff) fun l _ => (hR l).2 (R l).natDegree
   refine h.mono ?_
   rw [Finset.card_univ, Fintype.card_fin, Function.iterate_succ_apply' G 2 g]
-  have hm : g ≤ G^[2] g := hG.bLePow 2 g
+  have hm : g ≤ G^[2] g := hG.le_iterate 2 g
   calc (r + 1) * G^[2] g ≤ G^[2] g * G^[2] g := Nat.mul_le_mul_right _ (hr.trans hm)
     _ ≤ (G^[2] g + 2) ^ 2 := by nlinarith
     _ ≤ (G^[2] g + 2) ^ (G^[2] g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G (G^[2] g) := hG.2 _
 
-theorem existsMvPolynomialBoundedDegree {G : ℕ → ℕ} (hAC : PointGeneratesCondition) (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (hRS : PolynomialCardCondition G)
+theorem existsMvPolynomialBoundedDegree {G : ℕ → ℕ} (hAC : PointGeneratesCondition) (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (hRS : PolynomialCardCondition G)
     (hFPImpl : CharZeroIsAlgClosedCondition_30 G) (hSW : PointSupportMatrixCondition_3 G)
     (S : UltrafilterTendstoTendstoCharZero) (g : ℕ) (θ : S.k) (hS : S.GenCardCondition g θ) (K₀ : Type) [Field K₀] [Algebra S.k K₀] [Algebra S.E K₀]
     [IsScalarTower S.k S.E K₀] (Z : S.G.Point K₀) (finiteIndexInProof_14 : Fin (S.r + 1)) (ζ : Fin (S.r + 1) → K₀)
@@ -171,7 +171,7 @@ theorem existsMvPolynomialBoundedDegree {G : ℕ → ℕ} (hAC : PointGeneratesC
             ∀ a ∈ A, ∃ x, a.SrcCompatAevalIffTgtData x ∧ IntegralAtImpl S.ω.Λ O x := by
   classical
   obtain ⟨Q, η, H, δ, o', b, T, -, -, -, -, hδ, hH, hdropHyp, hTotalDegreeLeS⟩ := hFPImpl S g θ hS Ω C P o ξ Γ
-  have hDerivativeIdentity_2 : g ≤ G g := (hG.valuationStrictBound_2 g).le
+  have hDerivativeIdentity_2 : g ≤ G g := (hG.lt_apply g).le
   obtain ⟨R, K₁, _, _, _, κ, hR, hslImpl⟩ :=
     hSW S (G g) θ (hqPowLePowRight hDerivativeIdentity_2 hS) K₀ Z finiteIndexInProof_14 ζ T₀ (monoInProof_28 hDerivativeIdentity_2 hZImpl) hZu Ω δ o' b T hTotalDegreeLeS
   have hR2Impl : ∀ l, NatDegreeBoundedDegreeCondition (G^[2] g) (R l) := fun l => (hR l).1
@@ -323,7 +323,7 @@ theorem existsMvPolynomialBoundedDegree {G : ℕ → ℕ} (hAC : PointGeneratesC
     have h := algOfSizeGtAlgebraMap_2 hG hT hRS hS Γ hDivMulCancelIdentity (fun l => exceptionalGtAlgebraMap τ (hysImpl l)) hx hxo (R l) (hR2Impl l)
       (hlc x hq l) ((hslImpl Ω (X τ) x hx hxo).1 a y hLtInProof_12 hAddStrictBound_2 hay hyo l) ((Γ.closure (y l)).1 ⟨y' l, hy' l⟩)
     rw [← hy' l] at h
-    exact (algOfSize_14 h).mono (hG.powLeSize (by norm_num) le_rfl)
+    exact (algOfSize_14 h).mono (hG.iterate_mono (by norm_num) le_rfl)
   have hSubmoduleMembership_7 : ∀ τ, ∀ a ∈ submoduleInProof_25 τ, ∀ (D : Derivation S.E Ω Ω) i,
       ∑ b, Γ.lam i b • S.homogeneousRestrictScalars D a b = ∑ b, Γ.lam i b • S.homogeneousRestrictScalars D P b := by
     rintro τ a ⟨-, hAddStrictBound_2, -⟩ D i

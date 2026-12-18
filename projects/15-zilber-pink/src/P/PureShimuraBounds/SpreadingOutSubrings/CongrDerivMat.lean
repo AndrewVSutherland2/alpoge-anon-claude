@@ -87,7 +87,7 @@ theorem hk0Impl (oneLtValuation : MvPolynomialTopCondition) (va : FiniteDimensio
       (.const r.1 _) i k).2.symm.trans ((congrArg (fun M => μ.val _ (M i k)) e2).trans (SubringMatrixCondition_7.mul r.1 (S := e.map ψ)
         (fun i j => ⟨(s i j).1, rfl⟩) (fun i k => ⟨zMod_10 _ h.ok h.re r t i k, rfl⟩) i k).2)⟩
 
-theorem mvPolynomialIdentity_30 {s : DepTauCardDepData} (detBound : (isKillingDistinct s.L ℚ).det ≠ 0) {A : Type} [CommRing A] {P : RangeIsAlgClosedCondition A s.N n} {ε : A →+* ℂ} {g : FlipCondition s.N ℂ}
+theorem mvPolynomialIdentity_30 {s : DepTauCardDepData} (detBound : (killingMatrix s.L ℚ).det ≠ 0) {A : Type} [CommRing A] {P : RangeIsAlgClosedCondition A s.N n} {ε : A →+* ℂ} {g : FlipCondition s.N ℂ}
     (gi : matrixSubmoduleZMod P ε g) (al : ∀ a, IsAlgebraic ℚ (ε a)) {z : MatrixMvPolynomialCondition s.N ℂ} {e : FlipCondition s.N ℂ} (ae : ∀ i j, IsAlgebraic ℚ (e i j))
     (Q : Polynomial ℚ) (h : P.ad ε z = Polynomial.aeval e Q) (i : Fin s.N) : IsAlgebraic ℚ (z i) := by
   obtain ⟨l, analyticAtInProof, l1⟩ := lamEqS
@@ -99,7 +99,7 @@ theorem mvPolynomialIdentity_30 {s : DepTauCardDepData} (detBound : (isKillingDi
         ((analyticAtInProof _).2 (mem_algebraicClosure_iff.1 (Subtype.property _))))
   have := gi.2.1 (l ∘ z)
   rw [z0, mul_zero, eq_comm, gi.1.mul_left_eq_zero, ← valueEqZero (L := s.L)] at this
-  have k : ∀ (S : Type) [CommRing S], (isKillingDistinct s.L S).det = ((isKillingDistinct s.L ℤ).det : ℤ) := fun S _ => (Int.cast_det (isKillingDistinct s.L ℤ)).symm
+  have k : ∀ (S : Type) [CommRing S], (killingMatrix s.L S).det = ((killingMatrix s.L ℤ).det : ℤ) := fun S _ => (Int.cast_det (killingMatrix s.L ℤ)).symm
   exact (analyticAtInProof _).1 (congrFun (eq_zero_of_mulVec_eq_zero ((isUnit_iff_isUnit_det _).1 gi.1).ne_zero
     (injectiveInProof_32 (Ne.isUnit (k ℂ ▸ Int.cast_ne_zero.2 (Int.cast_ne_zero.1 (k ℚ ▸ detBound)))) this)) i)
 
@@ -139,7 +139,7 @@ theorem finrankIdentityToSubmodule : SubgroupZModCondition_6 := fun c2 el oneLtV
   have : CharZero μ.M := charZero_of_injective_algebraMap (algebraMap ℂ μ.M).injective
   have : CharZero a.A := (ψ.comp a.A.subtype).charZero
   refine ⟨⟨a, P, ⟨ok, dt.hasImpl, fs s l H ν 𝒬 a.A P sh ok fun ε => ?_⟩, fun y => 𝓔.map (μ.val y), fun x ε h => ⟨iso x ε h,
-    fun g gi => ((f x ε h).2.2 g gi).imp_right fun q => (q evalIff_6).1, fun γ p => ?_, fun elimMono z hd => ?_⟩, fun x w u subringInProof_25 finsuppStrictBound => ?_⟩,
+    fun g gi => ((f x ε h).2.2 g gi).imp_right fun q => (q evalIff_6).1, fun γ p => ?_, fun elimMono z hd => ?_⟩, fun x w u subringInProof_25 argumentInProof_399 => ?_⟩,
     mulEqOneCommIsNilpotent, c, 𝓔, dt, rfl⟩
   · obtain ⟨σ, x, h⟩ := al (fun z => mulEqOneCommIsNilpotent (by rw [z, map_zero])) ε
     obtain ⟨g, g1, g2⟩ := iso x _ h
@@ -191,7 +191,7 @@ theorem finrankIdentityToSubmodule : SubgroupZModCondition_6 := fun c2 el oneLtV
     rw [gi.2.1, mulVec_mulVec, Matrix.mul_assoc, ← lm, Matrix.mul_assoc, Matrix.mul_assoc, ← finrankEqSubmodule, ← a3]
     exact congrArg (fun M : FlipCondition D.n ℂ => g * (V * M)) (algebraMapIdentity_2 (Rat.castHom ℂ) z).symm
   · have mapDomainEqDegree : Tendsto w (𝓝 0) (𝓝[D.X] o.pr x) := let ⟨d, e⟩ := differentiableAtIdentity_4 K subringInProof_25 (Metric.mem_ball_self one_pos)
-      finsuppStrictBound ▸ ((GaloisActionOnPoints.Ab.tendstoInProof K.toMatrixIsOpenConvexIsConnectedData (subringInProof_25.2.1 0 (Metric.mem_ball_self one_pos))).comp d.continuousAt).congr' (e.mono fun _ => Eq.symm)
+      argumentInProof_399 ▸ ((GaloisActionOnPoints.Ab.tendstoInProof K.toMatrixIsOpenConvexIsConnectedData (subringInProof_25.2.1 0 (Metric.mem_ball_self one_pos))).comp d.continuousAt).congr' (e.mono fun _ => Eq.symm)
     obtain ⟨r, hr⟩ := (o.im.2 _ _).1 (o.sc _ (subalgebraLeftNeZeroOfMulMem o x)).1.symm
     have : Nonempty (a.A →+* ℂ) := (ex x u).nonempty
     choose! ε hε using ex

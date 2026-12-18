@@ -91,7 +91,7 @@ theorem xMemT (a : 𝔤) (d : ∀ x : 𝔤, ⁅a, ⁅a, x⁆⁆ = 0 → ⁅a, x�
     (trivial_lie_zero _ (Z.incl.comp H.incl).range (⟨s, p⟩ : (Z.incl.comp H.incl).range) ⟨t, q⟩)⟩, k⟩
 end
 
-theorem detNeSingle {n : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) {a : MatrixMvPolynomialCondition n ℂ} (d : matrixInProof_16 (ad L ℂ a)) : ∃ T : adjoinFiniteDimensional n ℂ,
+theorem detNeSingle {n : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) {a : MatrixMvPolynomialCondition n ℂ} (d : matrixInProof_16 (ad L ℂ a)) : ∃ T : adjoinFiniteDimensional n ℂ,
     (∀ s ∈ T, ad L ℂ a *ᵥ s = 0 ∧ ∀ t ∈ T, ad L ℂ s *ᵥ t = 0) ∧ inlEqMvPolynomial L T ≤ T := by
   letI := mulMemToSubmodule L ℂ; letI := la L ℂ
   have := letIInProof_2 L ℂ hJImpl

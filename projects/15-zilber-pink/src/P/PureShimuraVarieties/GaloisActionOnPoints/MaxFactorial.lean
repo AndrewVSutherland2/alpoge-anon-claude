@@ -53,7 +53,7 @@ theorem evalIdentity_29 (mvPolynomialEqEval_2 : ModelHeightCondition) (h : Analy
     natDegreeBound K.V (1, g *ᵥ 0) (K.hat k f) (s, K.cd y) = k * K.hat k f (s, K.cd y) := by
   rw [inrIdentity_5 K hy mvPolynomialEqEval_2 h, powIdentity_125 K hy, singleIdentity_116 K mvPolynomialEqEval_2]
   simp [mul_left_comm]
-theorem castGtIdentity_16 (cn : AutomorphicForms.BasisAevalIdentityCondition) (it : DifferentiableAnalyticOnNhdCondition) (mvPolynomialEqEval_2 : ModelHeightCondition) (ofRealIdentity : ToRCondition) {γ : memPts D.n} (a : ArithmeticActionCondition_2 D.L D.y₀ γ) {ι : Type} [Fintype ι]
+theorem castGtIdentity_16 (cn : AutomorphicForms.BasisAevalIdentityCondition) (it : DifferentiableAnalyticOnNhdCondition) (mvPolynomialEqEval_2 : ModelHeightCondition) (ofRealIdentity : ToRCondition) {γ : memPts D.n} (a : IsAut D.L D.y₀ γ) {ι : Type} [Fintype ι]
     {u : ι → DerivationMatrixCondition D} {c : ι → ℂ} (hf : f ∈ D.castGtDet) (hu : ∀ i, u i ∈ D.castGtDet)
     (e : ∀ x ∈ D.X, f (arithmeticAction γ x) = D.castGt (adjoinEqA D γ) x ^ k * ∑ i, c i * u i x) (G : FlipCondition D.n ℂ) (b : Fin D.n) :
     ∑ l, (D.castGt (adjoinEqA D γ) y ^ m • (adjoinEqA D γ * G)) l b * K.derivationMvPolynomial k (Pi.single l 1) f (arithmeticAction γ y) =

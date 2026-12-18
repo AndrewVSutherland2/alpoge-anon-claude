@@ -169,7 +169,7 @@ theorem discriminantGenerated_2 : ExplicitBoundsCountingFieldsBounds_8 := by
         have hclosedInProof_2 : |(discr K.1 : ℝ)| ≤ M := by
           rw [← Int.cast_abs, Int.abs_eq_natAbs]
           exact_mod_cast hD
-        have differentiableOnEqExp : Real.log |(discr K.1 : ℝ)| ≤ Real.log M := Real.log_le_log (by linarith) hclosedInProof_2
+        have argumentInProof_397 : Real.log |(discr K.1 : ℝ)| ≤ Real.log M := Real.log_le_log (by linarith) hclosedInProof_2
         have hLogNonneg : 0 ≤ Real.log |(discr K.1 : ℝ)| := Real.log_nonneg hD1
         have hPowEqPowLePowRight_68 : ((2 * (n + 1) + DiscrNeZeroZsmulEqMulTheory.explicitBounds_13 (n + 1) : ℕ) : ℝ) ≤ (2
             : ℝ) ^ (g + 4) ^ 2 := by

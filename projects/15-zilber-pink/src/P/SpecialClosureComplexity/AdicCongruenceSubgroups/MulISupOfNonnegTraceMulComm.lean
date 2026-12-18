@@ -36,7 +36,7 @@ theorem subringMembership_59 {ι : Type} (S : Finset ι) {f : ι → MatrixMvPol
   fun j => by rw [Finset.sum_apply]; exact logBound_12 _ p fun i m => h i m j
 theorem subringInProof_206 (b : ∀ k, matrixInProof_25 v r (R.π k)) (p : 1 ≤ r) (q : 0 ≤ t) (h : subringInProof v t y) : subringInProof v (r * t) (y - ∑ k, R.π k *ᵥ y) :=
   subringInProof_103 (subringInProof_39 h (le_mul_of_one_le_left q p)) (subringMembership_59 _ (by positivity) fun k _ => (b k).inlIdentity h (by positivity) q)
-theorem neBotIffMemIff (m : g ∈ G L K) (x y : MatrixMvPolynomialCondition n K) : (g.1 *ᵥ x) ⬝ᵥ isKillingDistinct L K *ᵥ g.1 *ᵥ y = x ⬝ᵥ isKillingDistinct L K *ᵥ y := by
+theorem neBotIffMemIff (m : g ∈ G L K) (x y : MatrixMvPolynomialCondition n K) : (g.1 *ᵥ x) ⬝ᵥ killingMatrix L K *ᵥ g.1 *ᵥ y = x ⬝ᵥ killingMatrix L K *ᵥ y := by
   rw [← vecMul_transpose g.1 x, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, (WeilRestrictionEmbeddings.iffSubmoduleMemIInf.1 m).1.isKillingDistinct g.mul_inv]
 def diagonalFMembership (W : Submodule K (MatrixMvPolynomialCondition n K)) (p : FlipCondition n K) : Prop := (∀ y, p *ᵥ y ∈ W) ∧ ∀ y ∈ W, p *ᵥ y = y
 theorem diagonalFMembership.cjImpl (h : diagonalFMembership W p) (m : g ∈ subgroupInProof_42 L W) (a : ∀ y ∈ W, ad L K x *ᵥ y ∈ W) :
@@ -52,14 +52,14 @@ theorem diagonalFMembership.colIdentity (h : diagonalFMembership W p) (a : ∀ w
     aEqB_2 fun w => by simp only [← mulVec_mulVec]; rw [h.2 _ (b _ (h.1 w))]
   rw [mulIdentity_3, sub_mul, trace_sub, c x y b, c y x a, trace_mul_comm, sub_self]
 variable [CharZero K]
-theorem mulIdentity_5 (k : Fin R.m) (a b : MatrixMvPolynomialCondition n K) : (R.π (R.valuationSubringInProof_2 k) *ᵥ a) ⬝ᵥ isKillingDistinct L K *ᵥ b = a ⬝ᵥ isKillingDistinct L K *ᵥ R.π k *ᵥ b := by
+theorem mulIdentity_5 (k : Fin R.m) (a b : MatrixMvPolynomialCondition n K) : (R.π (R.valuationSubringInProof_2 k) *ᵥ a) ⬝ᵥ killingMatrix L K *ᵥ b = a ⬝ᵥ killingMatrix L K *ᵥ R.π k *ᵥ b := by
   rw [mulVec_mulVec, ← valuationSubringEqMul, ← mulVec_mulVec, dotProduct_mulVec a, vecMul_transpose]
 theorem iBound_3 (m : s ∈ T) {u : Fin R.m → ℤ} (q : ∀ k, R.α k s = u k) {i : ℤ} (a : y ∈ lo L s i) (o : R.π k *ᵥ y ≠ 0) : u k ≤ i :=
   not_lt.1 fun l => o (castDiv (LinearMap.ker (R.π k).mulVecLin) (fun _ b _ c => valueEqZero_261 R k m c fun z =>
     (b.trans_lt l).ne' (Int.cast_injective ((q k).symm.trans z))) a)
-theorem matrixInProof_78 (d : (isKillingDistinct L K).det ≠ 0) (m : s ∈ T) {u : Fin R.m → ℤ} (q : ∀ k, R.α k s = u k)
-    (a : ∀ x ∈ lo L s 0, x ⬝ᵥ isKillingDistinct L K *ᵥ y = 0) : y ∈ lo L s (-1) := by
-  have z : ∀ w, (∀ x, x ⬝ᵥ isKillingDistinct L K *ᵥ w = 0) → w = 0 := fun w h => eq_zero_of_mulVec_eq_zero d (dotProduct_eq_zero_iff.1 fun x =>
+theorem matrixInProof_78 (d : (killingMatrix L K).det ≠ 0) (m : s ∈ T) {u : Fin R.m → ℤ} (q : ∀ k, R.α k s = u k)
+    (a : ∀ x ∈ lo L s 0, x ⬝ᵥ killingMatrix L K *ᵥ y = 0) : y ∈ lo L s (-1) := by
+  have z : ∀ w, (∀ x, x ⬝ᵥ killingMatrix L K *ᵥ w = 0) → w = 0 := fun w h => eq_zero_of_mulVec_eq_zero d (dotProduct_eq_zero_iff.1 fun x =>
     (dotProduct_comm _ _).trans (h x))
   refine zModIff R _ ((congrArg (· ∈ lo L s (-1)) (z _ fun x => ?_)).mpr (zero_mem _)) fun k o => yMembership_2 (not_lt.1 fun l => o (z _ fun x => ?_)) (mvPolynomialInProof_113 R m (q k))
   · have := a _ (yMembership_2 le_rfl (finsuppStrictBound R m (R.dec x).1))
@@ -68,12 +68,12 @@ theorem matrixInProof_78 (d : (isKillingDistinct L K).det ≠ 0) (m : s ∈ T) {
   · obtain ⟨c, w⟩ := existsSubmoduleMemSpanSingleton R (R.valuationSubringInProof_2 k) x
     rw [← mulIdentity_5, ← w]
     exact a _ (Submodule.smul_mem _ _ (yMembership_2 (j := -u k) (by omega) (mvPolynomialInProof_113 R m (by rw [((R.mulEqDiagonal_2 s m).2 k).2, q, Int.cast_neg]))))
-def kkImpl (R : MemLineSpanInclData L T) (k : Fin R.m) : K := R.z (R.valuationSubringInProof_2 k) ⬝ᵥ isKillingDistinct L K *ᵥ R.z k
+def kkImpl (R : MemLineSpanInclData L T) (k : Fin R.m) : K := R.z (R.valuationSubringInProof_2 k) ⬝ᵥ killingMatrix L K *ᵥ R.z k
 omit [CharZero K] in
-theorem toSubringInProof (k : Fin R.m) (y : MatrixMvPolynomialCondition n K) : R.c k ⬝ᵥ isKillingDistinct L K *ᵥ y = R.z (R.valuationSubringInProof_2 k) ⬝ᵥ isKillingDistinct L K *ᵥ ad L K y *ᵥ R.z k := by
+theorem toSubringInProof (k : Fin R.m) (y : MatrixMvPolynomialCondition n K) : R.c k ⬝ᵥ killingMatrix L K *ᵥ y = R.z (R.valuationSubringInProof_2 k) ⬝ᵥ killingMatrix L K *ᵥ ad L K y *ᵥ R.z k := by
   rw [MemLineSpanInclData.c, vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, mulVec_neg, dotProduct_neg, neg_neg]
-theorem traceIdentity_35 (k : Fin R.m) (y : MatrixMvPolynomialCondition n K) : R.c k ⬝ᵥ isKillingDistinct L K *ᵥ y = kkImpl R k * (ad L K y * R.π k).trace := by
-  have : kkImpl R k • R.π k = vecMulVec (R.z k) (R.z (R.valuationSubringInProof_2 k) ᵥ* isKillingDistinct L K) := aEqB_2 fun w => by
+theorem traceIdentity_35 (k : Fin R.m) (y : MatrixMvPolynomialCondition n K) : R.c k ⬝ᵥ killingMatrix L K *ᵥ y = kkImpl R k * (ad L K y * R.π k).trace := by
+  have : kkImpl R k • R.π k = vecMulVec (R.z k) (R.z (R.valuationSubringInProof_2 k) ᵥ* killingMatrix L K) := aEqB_2 fun w => by
     obtain ⟨c, q⟩ := existsSubmoduleMemSpanSingleton R k w
     rw [vecMulVec_mulVec, ← dotProduct_mulVec, ← (R.continuousLinearMapProj (R.valuationSubringInProof_2 k)).2.1, mulIdentity_5, smul_mulVec, ← q, mulVec_smul, dotProduct_smul, smul_smul,
       op_smul_eq_smul, smul_eq_mul, mul_comm, kkImpl]

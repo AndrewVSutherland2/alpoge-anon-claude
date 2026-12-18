@@ -83,17 +83,17 @@ abbrev inrIdentitySubmodule (g : MatrixMvPolynomialMatrixZeroLocus) (d e : Type)
 def inrIdentity {e : Type} (γ : submoduleAddSubmonoid g) (q : ZModTailDistSigData g e) : ZModTailDistSigData g e := (submoduleInProof_13 γ q.1, q.2)
 section
 variable {G : MatrixMvPolynomialMatrixZeroLocus} {m d e : Type} [Fintype m] [Fintype d] [Fintype e]
-def SubMatrixRelEqCases (U : IooCarrierCondition g m) (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (w : d → ℂ) (q : ZModTailDistSigData g e) : Prop :=
+def IsSolutionAt (U : IooCarrierCondition g m) (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (w : d → ℂ) (q : ZModTailDistSigData g e) : Prop :=
   MvPolynomial.eval w Q.h ≠ 0 ∧ q.1 ∈ U.Ω ∧ ∀ j, subInProof_4 (Q.P j) w (Sum.elim (U.x q.1) q.2 j) = 0
 def openPartialHomeomorphEqTarget (U : IooCarrierCondition g m) (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) : Set (inrIdentitySubmodule g d e) :=
-  {p | ∃ σ : (d → ℂ) → ZModTailDistSigData g e, AnalyticAt ℂ σ p.1 ∧ σ p.1 = p.2 ∧ ∀ᶠ w in 𝓝 p.1, SubMatrixRelEqCases U Q w (σ w)}
+  {p | ∃ σ : (d → ℂ) → ZModTailDistSigData g e, AnalyticAt ℂ σ p.1 ∧ σ p.1 = p.2 ∧ ∀ᶠ w in 𝓝 p.1, IsSolutionAt U Q w (σ w)}
 structure MvPolynomialSubgroupMemZeroLocusData (h : MvPolynomial d ℂ) (S : Set (inrIdentitySubmodule g d e)) (Γ : Subgroup (submoduleAddSubmonoid g)) : Prop where
   ne : h ≠ 0
   mem : ∀ p ∈ S, MvPolynomial.eval p.1 h ≠ 0 ∧ ∀ γ ∈ Γ, subalgebraSubring γ p.2.1
   intermediateFieldAlgebraicNumbers : ∀ γ ∈ Γ, ∀ p ∈ S, (p.1, inrIdentity γ p.2) ∈ S
-  loc : ∀ finsuppStrictBound, MvPolynomial.eval finsuppStrictBound h ≠ 0 → ∃ r > 0, ∃ 𝓑 : Set ((d → ℂ) → ZModTailDistSigData g e), 𝓑.Finite ∧
-    (∀ σ ∈ 𝓑, AnalyticOnNhd ℂ σ (Metric.ball finsuppStrictBound r) ∧ ∀ w ∈ Metric.ball finsuppStrictBound r, (w, σ w) ∈ S) ∧
-    ∀ p ∈ S, p.1 ∈ Metric.ball finsuppStrictBound r → ∃ γ ∈ Γ, ∃ σ ∈ 𝓑, p.2 = inrIdentity γ (σ p.1)
+  loc : ∀ argumentInProof_399, MvPolynomial.eval argumentInProof_399 h ≠ 0 → ∃ r > 0, ∃ 𝓑 : Set ((d → ℂ) → ZModTailDistSigData g e), 𝓑.Finite ∧
+    (∀ σ ∈ 𝓑, AnalyticOnNhd ℂ σ (Metric.ball argumentInProof_399 r) ∧ ∀ w ∈ Metric.ball argumentInProof_399 r, (w, σ w) ∈ S) ∧
+    ∀ p ∈ S, p.1 ∈ Metric.ball argumentInProof_399 r → ∃ γ ∈ Γ, ∃ σ ∈ 𝓑, p.2 = inrIdentity γ (σ p.1)
   inj : ∀ p ∈ S, ∃ W ∈ 𝓝 p, Set.InjOn Prod.fst (S ∩ W)
 def AnalyticOnNhdMapsToCondition_4 (U : IooCarrierCondition G m) (β : ℂ → submoduleInProof_9 G) : Prop := AnalyticOnNhd ℂ β HsInProof ∧ Set.MapsTo β HsInProof U.Ω ∧
   ∃ C : ℝ, ∀ u ∈ HsInProof, ‖U.x (β u)‖ ≤ C * Real.exp (C * u.im)
@@ -146,19 +146,19 @@ def EtaleCoordinates.c {C : submonoidMatrix U v1} {α : ℂ → submoduleInProof
     (w : d1 ⊕ d2 → ℂ) : matrixSymplecticGroup g ℂ := X.idealIdentity w * (C.G (X.s w))⁻¹
 end
 def SubmoduleCharZeroCondition_2 : Prop := ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (m d e : Type) [Fintype m] [Fintype d] [Fintype e] (U : IooCarrierCondition g m)
-  (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (finsuppStrictBound : d → ℂ) (q0 : ZModTailDistSigData g e), SubMatrixRelEqCases U Q finsuppStrictBound q0 → ∃ σ : (d → ℂ) → ZModTailDistSigData g e,
-    AnalyticAt ℂ σ finsuppStrictBound ∧ σ finsuppStrictBound = q0 ∧ ∀ᶠ p in 𝓝 (finsuppStrictBound, q0), SubMatrixRelEqCases U Q p.1 p.2 → p.2 = σ p.1
+  (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (argumentInProof_399 : d → ℂ) (q0 : ZModTailDistSigData g e), IsSolutionAt U Q argumentInProof_399 q0 → ∃ σ : (d → ℂ) → ZModTailDistSigData g e,
+    AnalyticAt ℂ σ argumentInProof_399 ∧ σ argumentInProof_399 = q0 ∧ ∀ᶠ p in 𝓝 (argumentInProof_399, q0), IsSolutionAt U Q p.1 p.2 → p.2 = σ p.1
 def MvPolynomialEvalCondition_15 : Prop := addSubgroupToAffine → AnalyticAtInjectiveCondition → SubmoduleCharZeroCondition_2
 def MvPolynomialEvalCondition_12 : Prop := ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (m d e : Type) [Fintype m] [Fintype d] [Fintype e] (U : IooCarrierCondition g m)
-  (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (finsuppStrictBound : d → ℂ), MvPolynomial.eval finsuppStrictBound Q.h ≠ 0 → ∃ K : Set (ZModTailDistSigData g e), IsCompact K ∧
-    (∀ q ∈ K, q.1 ∈ U.Ω) ∧ ∀ᶠ w in 𝓝 finsuppStrictBound, ∀ q, SubMatrixRelEqCases U Q w q → ∃ γ ∈ U.Γ, inrIdentity γ q ∈ K
+  (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (argumentInProof_399 : d → ℂ), MvPolynomial.eval argumentInProof_399 Q.h ≠ 0 → ∃ K : Set (ZModTailDistSigData g e), IsCompact K ∧
+    (∀ q ∈ K, q.1 ∈ U.Ω) ∧ ∀ᶠ w in 𝓝 argumentInProof_399, ∀ q, IsSolutionAt U Q w q → ∃ γ ∈ U.Γ, inrIdentity γ q ∈ K
 def MvPolynomialEvalCondition_16 : Prop := ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (m d e : Type) [Fintype m] [Fintype d] [Fintype e] (U : IooCarrierCondition g m)
-  (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (finsuppStrictBound : d → ℂ), MvPolynomial.eval finsuppStrictBound Q.h ≠ 0 → ∃ r > 0,
+  (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)) (argumentInProof_399 : d → ℂ), MvPolynomial.eval argumentInProof_399 Q.h ≠ 0 → ∃ r > 0,
     ∃ 𝓑 : Set (((d → ℂ) → ZModTailDistSigData g e) × Set (ZModTailDistSigData g e)), 𝓑.Finite ∧
-      (∀ w ∈ ball finsuppStrictBound r, MvPolynomial.eval w Q.h ≠ 0) ∧
-      (∀ b ∈ 𝓑, AnalyticOnNhd ℂ b.1 (ball finsuppStrictBound r) ∧ IsOpen b.2 ∧
-        ∀ w ∈ ball finsuppStrictBound r, (b.1 w).1 ∈ U.Ω ∧ ∀ q ∈ b.2, SubMatrixRelEqCases U Q w q → q = b.1 w) ∧
-      ∀ w ∈ ball finsuppStrictBound r, ∀ q, SubMatrixRelEqCases U Q w q → ∃ γ ∈ U.Γ, ∃ b ∈ 𝓑, inrIdentity γ q ∈ b.2
+      (∀ w ∈ ball argumentInProof_399 r, MvPolynomial.eval w Q.h ≠ 0) ∧
+      (∀ b ∈ 𝓑, AnalyticOnNhd ℂ b.1 (ball argumentInProof_399 r) ∧ IsOpen b.2 ∧
+        ∀ w ∈ ball argumentInProof_399 r, (b.1 w).1 ∈ U.Ω ∧ ∀ q ∈ b.2, IsSolutionAt U Q w q → q = b.1 w) ∧
+      ∀ w ∈ ball argumentInProof_399 r, ∀ q, IsSolutionAt U Q w q → ∃ γ ∈ U.Γ, ∃ b ∈ 𝓑, inrIdentity γ q ∈ b.2
 def ZeroLocusCondition : Prop := SubmoduleCharZeroCondition_2 → MvPolynomialEvalCondition_12 → MvPolynomialEvalCondition_16
 def MvPolynomialAlgebraicNumbers : Prop := ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (m d e : Type) [Fintype m] [Fintype d] [Fintype e] (U : IooCarrierCondition g m)
   (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e)), MvPolynomialSubgroupMemZeroLocusData Q.h (openPartialHomeomorphEqTarget U Q) U.Γ
@@ -174,7 +174,7 @@ def MvPolynomialSubgroupCondition_11 : Prop := MvPolynomialIsConnectedCondition 
 def AddSubgroupCardCondition : Prop := ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ)
   (S : Set (inrIdentitySubmodule g d e)) (Γ : Subgroup (submoduleAddSubmonoid g)), MvPolynomialSubgroupMemZeroLocusData h S Γ → IsPreconnected S → ∀ F : inrIdentitySubmodule g d e → ℂ,
     (∀ p ∈ S, AnalyticAt ℝ F p) →
-    (∃ finsuppStrictBound σ, ContinuousAt σ finsuppStrictBound ∧ ∀ᶠ w in 𝓝 finsuppStrictBound, (w, σ w) ∈ S ∧ F (w, σ w) = 0) → ∀ p ∈ S, F p = 0
+    (∃ argumentInProof_399 σ, ContinuousAt σ argumentInProof_399 ∧ ∀ᶠ w in 𝓝 argumentInProof_399, (w, σ w) ∈ S ∧ F (w, σ w) = 0) → ∀ p ∈ S, F p = 0
 def MvPolynomialSubgroupCondition_14 : Prop := SubmoduleSubalgebraSubringCondition → AddSubgroupCardCondition
 def MvPolynomialSubgroupCondition_5 : Prop := ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ)
   (S : Set (inrIdentitySubmodule g d e)) (Γ : Subgroup (submoduleAddSubmonoid g)), MvPolynomialSubgroupMemZeroLocusData h S Γ →
@@ -193,8 +193,8 @@ def hscalarImpl : Prop := ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (m d : Typ
   (Z : Set (m → ℂ)) (i : d → m), IsClosed Z → Z ⊆ U.x '' U.Ω →
     (∀ z ∈ Z, ∀ j, subInProof_4 (Q.P (.inl j)) (z ∘ i) (z j) = 0) →
     (∀ w, MvPolynomial.eval w Q.h ≠ 0 → ∃ z ∈ Z, z ∘ i = w) →
-    ∃ (finsuppStrictBound : d → ℂ) (σ : (d → ℂ) → ZModTailDistSigData g Empty), AnalyticAt ℂ σ finsuppStrictBound ∧
-      ∀ᶠ w in 𝓝 finsuppStrictBound, SubMatrixRelEqCases U Q w (σ w) ∧ U.x (σ w).1 ∈ Z ∧ U.x (σ w).1 ∘ i = w
+    ∃ (argumentInProof_399 : d → ℂ) (σ : (d → ℂ) → ZModTailDistSigData g Empty), AnalyticAt ℂ σ argumentInProof_399 ∧
+      ∀ᶠ w in 𝓝 argumentInProof_399, IsSolutionAt U Q w (σ w) ∧ U.x (σ w).1 ∈ Z ∧ U.x (σ w).1 ∘ i = w
 def HscalarIdealCondition : Prop := MvPolynomialIsConnectedCondition → MvPolynomialEvalCondition_16 → hscalarImpl
 def FrameCondition_2 : Prop := ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (m : Type) [Fintype m] (U : IooCarrierCondition g m) (n : ℕ) (P : Ideal (MvPolynomial m ℂ))
   (i : Fin n → m) (h : MvPolynomial (Fin n) ℂ) (S : Set (inrIdentitySubmodule g (Fin n) Empty)) (Γ : Subgroup (submoduleAddSubmonoid g)), P.IsPrime →
@@ -206,7 +206,7 @@ def IdealMvPolynomialCondition_27 : Prop := SiegelModularVarieties.IdealMvPolyno
 def IdealMvPolynomialCondition_16 : Prop := ∀ (G : MatrixMvPolynomialMatrixZeroLocus) (m : Type) [Fintype m] (U : IooCarrierCondition G m) (P : Ideal (MvPolynomial m ℂ)), P.IsPrime →
   MvPolynomial.zeroLocus ℂ P ⊆ U.x '' U.Ω → ∃ (n : ℕ) (i : Fin n → m) (Q : MvPolynomialTotalDegreeCondition_2 (Fin n) (m ⊕ Empty))
     (S : Set (inrIdentitySubmodule G (Fin n) Empty)) (Γ : Subgroup (submoduleAddSubmonoid G)), Γ ≤ U.Γ ∧ MvPolynomialSubgroupMemZeroLocusData Q.h S Γ ∧ IsConnected S ∧
-      (∀ p ∈ S, SubMatrixRelEqCases U Q p.1 p.2 ∧ U.x p.2.1 ∈ MvPolynomial.zeroLocus ℂ P ∧ U.x p.2.1 ∘ i = p.1) ∧
+      (∀ p ∈ S, IsSolutionAt U Q p.1 p.2 ∧ U.x p.2.1 ∈ MvPolynomial.zeroLocus ℂ P ∧ U.x p.2.1 ∘ i = p.1) ∧
       ∀ z ∈ MvPolynomial.zeroLocus ℂ P, MvPolynomial.eval (z ∘ i) Q.h ≠ 0 → ∃ p ∈ S, U.x p.2.1 = z
 def HcoordEachHscalarCondition : Prop := ElimCondition_3 → PolynomialMvPolynomialCondition_4 → MvPolynomialAlgebraicNumbers → MatrixIntermediateFieldCondition → AddSubgroupCardCondition → hcoordEach → hscalarImpl → FrameCondition_2 → IdealMvPolynomialCondition_16
 def SubmoduleSubmonoidMatrixCondition : Prop := ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (m : Type) [Fintype m] (U : IooCarrierCondition g m) (α : ℂ → submoduleInProof_9 g) (C : submonoidMatrix U (α 0)),
@@ -241,9 +241,9 @@ def MvPowerSeriesElimCondition : Prop := ∀ (g : MatrixMvPolynomialMatrixZeroLo
       ∀ b ∈ Submodule.span ℂ (Set.range ω), ev τ b ∈ E
 def LieCastCondition : Prop := ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (m d : Type) [Fintype m] [Fintype d] (U : IooCarrierCondition g m) (v1 : submoduleInProof_9 g) (C : submonoidMatrix U v1)
   (h : MvPolynomial d ℂ) (S : Set (inrIdentitySubmodule g d (nonUnitalSubalgebra g × nonUnitalSubalgebra g))) (Γ : Subgroup (submoduleAddSubmonoid g)) (𝔥 : Submodule ℂ (matrixSymplecticGroup g ℂ))
-  (s : (d → ℂ) → submoduleInProof_9 g) (idealIdentity : (d → ℂ) → matrixSymplecticGroup g ℂ) (finsuppStrictBound : d → ℂ), MvPolynomialSubgroupMemZeroLocusData h S Γ → IsPreconnected S → Γ ≤ U.Γ →
-    (∀ p ∈ S, p.2.1 ∈ U.Ω) → ContinuousAt s finsuppStrictBound → AnalyticOnNhdMatrixCondition ℂ idealIdentity {finsuppStrictBound} → idealIdentity finsuppStrictBound = C.G (s finsuppStrictBound) →
-    (∀ᶠ w in 𝓝 finsuppStrictBound, (w, s w, fun e : nonUnitalSubalgebra g × nonUnitalSubalgebra g => idealIdentity w e.1 e.2) ∈ S ∧ s w ∈ C.W ∧ idealIdentity w * (C.G (s w))⁻¹ ∈ matrixInProof_38 𝔥) →
+  (s : (d → ℂ) → submoduleInProof_9 g) (idealIdentity : (d → ℂ) → matrixSymplecticGroup g ℂ) (argumentInProof_399 : d → ℂ), MvPolynomialSubgroupMemZeroLocusData h S Γ → IsPreconnected S → Γ ≤ U.Γ →
+    (∀ p ∈ S, p.2.1 ∈ U.Ω) → ContinuousAt s argumentInProof_399 → AnalyticOnNhdMatrixCondition ℂ idealIdentity {argumentInProof_399} → idealIdentity argumentInProof_399 = C.G (s argumentInProof_399) →
+    (∀ᶠ w in 𝓝 argumentInProof_399, (w, s w, fun e : nonUnitalSubalgebra g × nonUnitalSubalgebra g => idealIdentity w e.1 e.2) ∈ S ∧ s w ∈ C.W ∧ idealIdentity w * (C.G (s w))⁻¹ ∈ matrixInProof_38 𝔥) →
     ∀ γ ∈ Γ, NotInPrimeSubalgebraCondition 𝔥 (castMatrixMatrix ℂ γ)
 def SubmoduleSubmonoidMatrixCondition_6 : Prop := U1Impl → AddSubgroupCardCondition → LieCastCondition
 def SubringPullCondition : Prop := ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (m d1 d2 : Type) [Fintype m] [Fintype d1] [Fintype d2] [DecidableEq d1]
@@ -273,7 +273,7 @@ def MvPolynomialSubgroupCondition_6 : Prop := ∀ (G : MatrixMvPolynomialMatrixZ
     ∀ p ∈ S, ∀ q ∈ S, φ p = φ q
 def LiftExpConditionCondition : Prop := AddSubgroupCardCondition → MvPolynomialSubgroupCondition_6
 def PolynomialDifferentiableCondition : Prop := ∀ (G : MatrixMvPolynomialMatrixZeroLocus) (m d e : Type) [Fintype m] [Fintype d] [Fintype e] (U : IooCarrierCondition G m) (Q : MvPolynomialTotalDegreeCondition_2 d (m ⊕ e))
-  (S : Set (inrIdentitySubmodule G d e)) β, (∀ p ∈ S, SubMatrixRelEqCases U Q p.1 p.2) → Lift Q.h S β →
+  (S : Set (inrIdentitySubmodule G d e)) β, (∀ p ∈ S, IsSolutionAt U Q p.1 p.2) → Lift Q.h S β →
     AnalyticOnNhdMapsToCondition_4 U (fun u => (β u).2.1) ∧ ∀ j, ExpCondition_11 fun u => (β u).2.2 j
 
 end PureShimura.MonodromyFramework

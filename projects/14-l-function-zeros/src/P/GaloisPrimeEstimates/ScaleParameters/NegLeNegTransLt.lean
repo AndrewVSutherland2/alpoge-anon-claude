@@ -36,13 +36,13 @@ theorem PairMemDomUpperData.distLeMul_7 (P : Nat.Primes) {n : ℕ} {a : ℕ → 
       exact propext sub_ne_zero
     have hF := binEntropyBound_2 hLoc (0 : ZMod ((P : ℕ) ^ n))
     rw [hpr, ZMod.card, Nat.cast_pow, Real.log_pow] at hF
-    have hValueNeZero : 0 ≤ eventProbability fun ω => E ω ≠ E' ω := measureReal_nonneg
+    have argumentInProof_428 : 0 ≤ eventProbability fun ω => E ω ≠ E' ω := measureReal_nonneg
     have hb : Real.binEntropy (eventProbability fun ω => E ω ≠ E' ω) ≤ Real.binEntropy τ₀ :=
-      Real.binEntropy_strictMonoOn.monotoneOn ⟨hValueNeZero, by linarith⟩ ⟨hValueNeZero.trans hτ, by linarith⟩ hτ
-    have differentiableOnEqExp : 0 ≤ (n : ℝ) * Real.log P :=
+      Real.binEntropy_strictMonoOn.monotoneOn ⟨argumentInProof_428, by linarith⟩ ⟨argumentInProof_428.trans hτ, by linarith⟩ hτ
+    have argumentInProof_397 : 0 ≤ (n : ℝ) * Real.log P :=
       mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by exact_mod_cast P.2.one_lt.le))
     have hmul : (eventProbability fun ω => E ω ≠ E' ω) * (n * Real.log P) ≤ τ₀ * T :=
-      mul_le_mul hτ hT differentiableOnEqExp (hValueNeZero.trans hτ)
+      mul_le_mul hτ hT argumentInProof_397 (argumentInProof_428.trans hτ)
     calc dist (spanRange (w.sys P h7) n a E) (spanRange (w.sys P h7) n a E')
         ≤ 4 * ((1 : ℝ≥0) : ℝ) * √(H fun ω => E ω - E' ω) := hm
       _ ≤ 4 * binEntropyBound τ₀ T := by

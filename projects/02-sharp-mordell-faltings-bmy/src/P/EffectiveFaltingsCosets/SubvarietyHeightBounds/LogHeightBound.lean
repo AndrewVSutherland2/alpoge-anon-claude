@@ -184,11 +184,11 @@ theorem logHeightBound_57 {g : ℕ} {k : Type} [Field k] {θ : k} {r : ℕ}
     _ ≤ (g ^ 2 + g) * logHeight y + (g ^ 2 + g) * (g + 1) * finrank ℚ L := by
         have hS : (0 : ℝ) ≤ (g : ℝ) ^ 2 + g := by positivity
         have hd : (0 : ℝ) ≤ finrank ℚ L := by positivity
-        have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+        have argumentInProof_397 : Real.log 2 ≤ 1 := by
           have := Real.log_two_lt_d9
           linarith
         have e1 := mul_le_mul_of_nonneg_left (hmul.trans (add_le_add ht1Impl (le_refl (logHeight y)))) hS
-        have e2 := mul_le_mul_of_nonneg_left differentiableOnEqExp (mul_nonneg hS hd)
+        have e2 := mul_le_mul_of_nonneg_left argumentInProof_397 (mul_nonneg hS hd)
         push_cast
         nlinarith [e1, e2]
 

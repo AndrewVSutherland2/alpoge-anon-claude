@@ -36,8 +36,8 @@ theorem forall_goodCells_of_eq {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc :
 set_option maxHeartbeats 800000 in
 theorem powLeSubring_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hT : CoefficientNets.ExistsCoefficientNetWithTransfer) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce →
     ∃ C : ℝ, 0 < C ∧ ∀ A : ℝ, ∃ C₁ K c : ℕ,
-    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ U β : ℝ) (n κ kl hMap subringInProof_13 R W q q₁ : ℕ) [NeZero q] [NeZero q₁],
-      InjectiveMulVecCondition ce C₁ c B x sc h η ε Θ n κ kl hMap subringInProof_13 R → 0 ≤ x → 0 < β → β ≤ 1 / 20 → η ≤ 1 / 10000 →
+    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ U β : ℝ) (n κ kl argumentInProof_413 subringInProof_13 R W q q₁ : ℕ) [NeZero q] [NeZero q₁],
+      InjectiveMulVecCondition ce C₁ c B x sc h η ε Θ n κ kl argumentInProof_413 subringInProof_13 R → 0 ≤ x → 0 < β → β ≤ 1 / 20 → η ≤ 1 / 10000 →
       (R : ℝ) ≤ toNNRealInProof_12 h * Θ ^ (C₁ + 1) →
       ((C₁ : ℝ) / ε) ^ n * sc.T ^ c ≤ q₁ → (q₁ : ℝ) * sc.T ^ 10 ≤ q → (q : ℝ) * sc.T ^ 10 ≤ W →
       (W : ℝ) * (C₁ : ℝ) ^ n * ((κ : ℝ) * n) ^ C₁ * sc.T ^ c ≤ subringInProof_13 →
@@ -71,7 +71,7 @@ theorem powLeSubring_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
   obtain ⟨K, hK⟩ : ∃ K : ℕ, K = C₁ + 1 + HasDerivAtCondition + submonoidEnd_2 + subgroupEquiv_3 + addSubgroupInProof_2 + 1 := ⟨_, rfl⟩
   obtain ⟨c, hc⟩ : ∃ c : ℕ, c = 20000 * (K + ⌈A⌉₊ + 10) + c₀ + gam_2 + comapIffValuation + cm + cr + cl + ch := ⟨_, rfl⟩
   refine ⟨C₁, K, c, ?_⟩
-  intro B x w sc h η ε Θ U β n κ kl hMap subringInProof_13 R W q q₁ _ _ hS hx hβ hβ' hη hR hq₁ hqqImpl hqW hWDvdN hNLePow_3 hU₁ hU₂
+  intro B x w sc h η ε Θ U β n κ kl argumentInProof_413 subringInProof_13 R W q q₁ _ _ hS hx hβ hβ' hη hR hq₁ hqqImpl hqW hWDvdN hNLePow_3 hU₁ hU₂
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hLtOfLtOfLeIdentity : 0 < sc.T := by linarith
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith [hS.leTransLe]
@@ -115,7 +115,7 @@ theorem powLeSubring_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
     Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   have hPowEqRpowLeRpowOfExponentLe_2 : sc.T ^ (1 / 100 : ℝ) ≤ sc.T ^ (1 / 2 : ℝ) := Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   have hLogBound_37 : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
-  have differentiableOnEqExp : 30 * Real.log sc.T ≤ sc.T ^ (1 / 1000 : ℝ) / 20 := RpowSubLogLeRpowDivTheory.logLePow_47 hLtOfLtOfLeIdentity
+  have argumentInProof_397 : 30 * Real.log sc.T ≤ sc.T ^ (1 / 1000 : ℝ) / 20 := RpowSubLogLeRpowDivTheory.logLePow_47 hLtOfLtOfLeIdentity
     ((pow_le_pow_left₀ (by norm_num) hS.leTransLe 10).trans (oneLeExpExp 2000 10 (by norm_num) (by omega)))
   have hUnfoldIdentity_2 : ∀ i, 0 ≤ ResidueFamilyEstimates.oneInProof sc i := fun i => by unfold ResidueFamilyEstimates.oneInProof; exact Real.rpow_nonneg hLtOfLtOfLeIdentity.le _
   have hByIdentity_428 : ∀ i j : ℕ, i ≤ j → ResidueFamilyEstimates.oneInProof sc i ≤ ResidueFamilyEstimates.oneInProof sc j := by
@@ -145,13 +145,13 @@ theorem powLeSubring_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
     exact (pow_le_pow_right₀ hOneStrictBound_2 (by omega)).trans hS.hPowBound_11
   obtain ⟨𝓔, hNeInProof, hinj, hbdImpl, hWideSubfieldIdentity⟩ := AffineHeightInlIdentityCondition w sc hS.normLePow invLeInv hST.wide hST.hExistsCongrBound hST.scales.hPowBound_15 hS.scales.fderivEqElim hS.subfieldIdentity_2
     ε Θ n κ hS.ε_pos hS.cardDepLe (by show η ≤ 1 / 10; linarith [hS.existsCongr]) hS.hPowIdentity hn1 hS.natAbsLeSubgroup hS.realInProof_9 hS.realInProof_13 hS.hLe_39
-    hS.hLogBound_18 hS.leTransLe hST.realInProof_20 hST.hPowBound_11 (toNNRealInProof_12 h) kl kl hMap le_rfl (le_of_eq rfl)
+    hS.hLogBound_18 hS.leTransLe hST.realInProof_20 hST.hPowBound_11 (toNNRealInProof_12 h) kl kl argumentInProof_413 le_rfl (le_of_eq rfl)
     (by
       rw [hϖ]; simp only [InjectiveMulVecCondition.normLePow, expMulPos]
       rw [mul_assoc h, ← Real.exp_add, neg_add_cancel, Real.exp_zero, mul_one])
     hS.hLogIdentity hS.finCasesEq subringInProof_13 hST.posCardLe hS.expBound_3
   obtain ⟨-, hEquivFinIdentity_5, hSqrt_43, -⟩ := hWideSubfieldIdentity R hST.hMulBound_2 hRT
-  have hIsRatIdentity := ValuationMatrixCondition B x w sc h η ε Θ n κ kl hMap subringInProof_13 R depInProof_133 𝓔 ⟨hNeInProof, hinj, hbdImpl⟩ hR
+  have hIsRatIdentity := ValuationMatrixCondition B x w sc h η ε Θ n κ kl argumentInProof_413 subringInProof_13 R depInProof_133 𝓔 ⟨hNeInProof, hinj, hbdImpl⟩ hR
   have realInProof_72 : ∀ C' : ℕ, C' ≤ C₁ → (C' : ℝ) ≤ Θ := fun C' h' => le_trans (by exact_mod_cast h') hS.realInProof_20
   have hNBound_8 : (n : ℝ) ≤ Θ := hS.realInProof_9
   have hLe_51 : (κ : ℝ) ≤ Θ := hS.realInProof_13
@@ -227,7 +227,7 @@ theorem powLeSubring_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
     have hAddIdentity_201 : ((TorsionValuationSubringCondition + 1 : ℕ) : ℝ) ≤ Θ := realInProof_72 (TorsionValuationSubringCondition + 1) (by omega)
     push_cast at hAddIdentity_201
     exact RpowSubLogLeRpowDivTheory.logLeS_5 hS.leTransLe hAddIdentity_201 hNBound_8 hLe_51 hLeTransIdentity_3 hOneStrictBound_3 hSubringEqLeTrans_3 hLogBound_38 (hPowEqLeTrans_2 6 (by omega))
-  obtain ⟨hSubring_17, existsMatrixFinrank, spanEqTop_3, existsTotalDegree⟩ := matrixCardIdentity B x w sc h η ε Θ n κ kl hMap subringInProof_13 R hCNeAdd 𝓔 ⟨hNeInProof, hinj, hbdImpl⟩
+  obtain ⟨hSubring_17, existsMatrixFinrank, spanEqTop_3, existsTotalDegree⟩ := matrixCardIdentity B x w sc h η ε Θ n κ kl argumentInProof_413 subringInProof_13 R hCNeAdd 𝓔 ⟨hNeInProof, hinj, hbdImpl⟩
     (U + 30 * Real.log sc.T) (Θ ^ (-(A + 2))) _ (sc.T ^ (1 / 1000 : ℝ)) _ _ _ _ _
     (le_trans (hSqrt_27 _ _ _ _ hSubringEqLeTrans_3 hMulEqOneLeMulOfOneLeOfOneLe (by omega) (by omega)) hNLePow_3)
     (by linarith [hPowEqPowLePowRight_4]) (by linarith) le_rfl hLogCard_3 (by positivity) (by linarith)
@@ -236,7 +236,7 @@ theorem powLeSubring_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
       intro Q _ hQ hQ1Impl hQ2Impl hPowBound_80 J
       obtain ⟨k, rfl⟩ := hQ
       have hk2Impl : Real.log ((2 ^ k : ℕ) : ℝ) = k * Real.log 2 := by push_cast; exact Real.log_pow 2 k
-      refine DifferentiableAtInlIdentityCondition B x w sc h η ε Θ n κ kl hMap subringInProof_13 R toBlocksInProof_2 𝓔 ⟨hNeInProof, hinj, hbdImpl⟩ k ?_ (by rw [← hk2Impl]; exact hQ2Impl)
+      refine DifferentiableAtInlIdentityCondition B x w sc h η ε Θ n κ kl argumentInProof_413 subringInProof_13 R toBlocksInProof_2 𝓔 ⟨hNeInProof, hinj, hbdImpl⟩ k ?_ (by rw [← hk2Impl]; exact hQ2Impl)
         (by rw [← hk2Impl]; linarith) J
       have h3 : Real.exp (3 * sc.n * Real.log sc.Y) ≤ (2 : ℝ) ^ k := by
         rw [← Real.exp_log (show (0 : ℝ) < 2 ^ k by positivity), Real.log_pow]
@@ -256,7 +256,7 @@ theorem powLeSubring_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
     le_trans (hSqrt_27 _ _ _ _ hW1Impl coefficientNormInProof (by omega) (by omega)) hWDvdN
   have smoothCurve_4 : ((TorsionValuationSubringCondition : ℝ) / ε) ^ n * sc.T ^ gam_2 ≤ W :=
     (hPowEqBy_429 _ _ (Nat.cast_nonneg _) (by exact_mod_cast (show TorsionValuationSubringCondition ≤ C₁ by omega)) (by omega)).trans hByIdentity_91
-  have hExistsCongrIdentity := forall_goodCells_of_eq (q := W) (funext fun α => icoIndicatorEqMatrix hCNeAdd.hh hCNeAdd.hη hCNeAdd.existsCongr kl hMap α)
+  have hExistsCongrIdentity := forall_goodCells_of_eq (q := W) (funext fun α => icoIndicatorEqMatrix hCNeAdd.hh hCNeAdd.hη hCNeAdd.existsCongr kl argumentInProof_413 α)
     (P := fun f => Le zMod_2 (famMatrix (w := w) 𝓔 subringInProof_13 (toNNRealInProof_12 h) R) (FamImpl.pi f)
       ((TorsionValuationSubringCondition : ℝ) * n ^ 3 * Real.sqrt (ε * κ) + ResidueFamilyEstimates.oneInProof sc 7 + ResidueFamilyEstimates.oneInProof sc 9))
     (existsMatrixFinrank W hLeTransIdentity_40 smoothCurve_4)
@@ -268,12 +268,12 @@ theorem powLeSubring_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
           mul_le_mul (le_mul_of_one_le_right (by linarith) a1) a3 (by positivity) (by positivity)
       _ = _ := by ring
   have expInProof_148 : (16 : ℝ) ≤ C₁ := by exact_mod_cast (show 16 ≤ C₁ by omega)
-  obtain ⟨mulBoundInProof_85, uniformBounds_51, hMulBoundUniformBounds, valuationBound_25⟩ := MvPolynomialIsHomogeneousCondition B x w sc h η ε Θ n κ kl hMap subringInProof_13 R hValuationIdentity_2 W
+  obtain ⟨mulBoundInProof_85, uniformBounds_51, hMulBoundUniformBounds, valuationBound_25⟩ := MvPolynomialIsHomogeneousCondition B x w sc h η ε Θ n κ kl argumentInProof_413 subringInProof_13 R hValuationIdentity_2 W
     hSubringEqBy_7 ((hPowEqBy_429 16 cm (by norm_num) expInProof_148 (by omega)).trans hByIdentity_91) (famMatrix (w := w) 𝓔 subringInProof_13 (toNNRealInProof_12 h) R) _ _ _ _ _ _ _ _ _
     (by linarith [one_le_pow₀ (n := C₁ + 1 + HasDerivAtCondition) hOneStrictBound_2]) (by linarith)
     (add_nonneg (mul_nonneg hMulIdentity_270 hLogIdentity_69) hPowEqPowNonneg_13) (by linarith) (by linarith) (by linarith)
     (by linarith) (by linarith) (by positivity) (by linarith) le_rfl (by linarith) (by linarith) existsTotalDegree spanEqTop_3 hSubring_17 hExistsCongrIdentity
-  obtain ⟨I, -⟩ := EqvCenCondition B x w sc h η ε Θ n κ kl hMap subringInProof_13 R hMatrixZModEqZMod β hβ' W q q₁ hSubringEqBy_7 hqW hqqImpl
+  obtain ⟨I, -⟩ := EqvCenCondition B x w sc h η ε Θ n κ kl argumentInProof_413 subringInProof_13 R hMatrixZModEqZMod β hβ' W q q₁ hSubringEqBy_7 hqW hqqImpl
     (hPowEqBy_429 16 cr (by norm_num) expInProof_148 (by omega))
     (famZMod_23 W (famMatrix (w := w) 𝓔 subringInProof_13 (toNNRealInProof_12 h) R)) _ _ _ _ _ _ _ _
     (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)

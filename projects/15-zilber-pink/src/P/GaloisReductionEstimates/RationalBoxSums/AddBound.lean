@@ -41,7 +41,7 @@ theorem addBound_95 {h : SubmoduleMaskElimMaskData L} (hI : ValuationSubringDist
     (hSymplecticGroupMembership : γ₁ ≤ conePairing (castAddInProof fun ω => Z ω + κ (U ω, Yv ω)) ((e₀ ⊞₂ spanUniv_34) ⊞₂ m Z))
     (ho : dist (castAddInProof (moveVar σ fun ω => Z ω + κ (U ω, Yv ω)) ⊞₂ entropyFiltration h.W W)
       (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω)) ⊞₂ entropyFiltration h.W W) ≤ o)
-    (ho' : dist spanUnivSubmoduleZMod_2 spanUnivSubmoduleZMod ≤ o') (hMatrixBound_11 : ∀ B : FamElimInrDepNilData, B.Is W → -γ₂ ≤ conePairing spanUnivSubmoduleZMod_2 (B.existsCharZeroIsAlgClosed h.W))
+    (ho' : dist spanUnivSubmoduleZMod_2 spanUnivSubmoduleZMod ≤ o') (hMatrixBound_11 : ∀ B : RenamedBlock, B.Is W → -γ₂ ≤ conePairing spanUnivSubmoduleZMod_2 (B.smulNegCoordinateFiltration h.W))
     (hLamBound_3 : radius ((toFunFinsupp ⊞₂ spanUnivSubmoduleZMod_2) ⊞₂ m Z) ≤ ϱ) :
     γ₁ - γ₂ - radius (castAddInProof fun ω => Z ω + κ (U ω, Yv ω)) * (η + o') - o * ϱ ≤
       (h.surjectiveIffValuation p).b (castAddInProof fun ω => Z ω + κ (U ω, Yv ω))
@@ -121,18 +121,18 @@ theorem addBound_95 {h : SubmoduleMaskElimMaskData L} (hI : ValuationSubringDist
     have := mul_le_mul_of_nonneg_left c2 hn
     linarith [abs_le.1 hh]
   obtain ⟨B, hBMemW, hByIdentity_3⟩ := hIsUnitEqBy.rangeIdentity hIndepIdentity_6
-  have hTopIdentity_11 : B.top h.W = entropyFiltration h.W W := FamElimInrDepNilData.Is.top (W := h.W) hBMemW
-  have ihInProof_2 : L2Filtration.IsOpposite (B.top h.W) (B.existsCharZeroIsAlgClosed h.W) := FamElimInrDepNilData.topInProof (W := h.W) B
-  have hsum : B.top h.W ⊞₂ B.existsCharZeroIsAlgClosed h.W = 0 := ihInProof_2
-  have hsum' : B.existsCharZeroIsAlgClosed h.W ⊞₂ B.top h.W = 0 := by rw [boxMidIdentityEq]; exact hsum
+  have hTopIdentity_11 : B.top h.W = entropyFiltration h.W W := RenamedBlock.Is.top (W := h.W) hBMemW
+  have ihInProof_2 : L2Filtration.IsOpposite (B.top h.W) (B.smulNegCoordinateFiltration h.W) := RenamedBlock.topInProof (W := h.W) B
+  have hsum : B.top h.W ⊞₂ B.smulNegCoordinateFiltration h.W = 0 := ihInProof_2
+  have hsum' : B.smulNegCoordinateFiltration h.W ⊞₂ B.top h.W = 0 := by rw [boxMidIdentityEq]; exact hsum
   have hTopEqDetLog : QuantitativeCondition h (B.top h.W) := hTopIdentity_11 ▸ setoidKer_2 hBMemW.detLog
-  have hMulEqMono : QuantitativeCondition h (B.existsCharZeroIsAlgClosed h.W) := renamingConditionSubmodule B
+  have hMulEqMono : QuantitativeCondition h (B.smulNegCoordinateFiltration h.W) := renamingConditionSubmodule B
   have hTopEqPosOfNeZero : (B.top h.W).firstMoment = 0 := hTopEqDetLog.valueEqZero_6
-  have hTopInProof : (B.existsCharZeroIsAlgClosed h.W).firstMoment = 0 := hMulEqMono.valueEqZero_6
-  have hMatrixConditionIdentity := FamElimInrDepNilData.topInProof_2 (W := h.W) B
-  have hon := FamElimInrDepNilData.subringTop (W := h.W) B
-  have hoff : ∀ u0 : h.W.M.F, IsFixedByStabilizer (pairVariables Z (pairVariables U Yv)) u0 → B.subalgebraMvPolynomial h.W u0 := fun u0 hp => IsFixedByStabilizer.existsMvPolynomialAeval (W := h.W) hp hByIdentity_3
-  have hFinSuccEquivEqBy : B.subalgebraMvPolynomial h.W (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) := hoff (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) (distInProof_15.mono hFDivisibility)
+  have hTopInProof : (B.smulNegCoordinateFiltration h.W).firstMoment = 0 := hMulEqMono.valueEqZero_6
+  have hMatrixConditionIdentity := RenamedBlock.topInProof_2 (W := h.W) B
+  have hon := RenamedBlock.subringTop (W := h.W) B
+  have hoff : ∀ u0 : h.W.M.F, IsFixedByStabilizer (pairVariables Z (pairVariables U Yv)) u0 → B.InvSmulStepsMemDisjointStepClosure h.W u0 := fun u0 hp => IsFixedByStabilizer.existsMvPolynomialAeval (W := h.W) hp hByIdentity_3
+  have hFinSuccEquivEqBy : B.InvSmulStepsMemDisjointStepClosure h.W (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) := hoff (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) (distInProof_15.mono hFDivisibility)
   have hyk := matrixIdentity_58 ihInProof_2 ⟨hMatrixConditionIdentity.1, hon.1⟩ ⟨hMatrixConditionIdentity.2, hon.2⟩ hFinSuccEquivEqBy
   set pt := (toFunFinsupp ⊞₂ spanUniv_34) ⊞₂ m Z with rInProof_5
   have hSubmoduleMatrixIdentity_16 : IsFixedByStabilizer (pairVariables Z (pairVariables U Yv)) pt :=
@@ -168,22 +168,22 @@ theorem addBound_95 {h : SubmoduleMaskElimMaskData L} (hI : ValuationSubringDist
     have hdist : dist (castAddInProof (moveVar σ (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top h.W) ((castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top h.W) ≤ o := by rw [hTopIdentity_11]; exact ho
     have := mul_le_mul hdist (hd ▸ hLamBound_3) dist_nonneg hONonneg_2
     linarith [abs_le.1 hh]
-  have hparImpl : RadialMetricAction.IdealIndRenameBindData (B.top h.W) (B.existsCharZeroIsAlgClosed h.W) (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) := (L2Filtration.IsOpposite.iffStepAddComm ihInProof_2).1 (FamElimInrDepNilData.lamInProof_4 (W := h.W) hFinSuccEquivEqBy)
-  have hTopEqBox : RadialMetricAction.IdealIndRenameBindData (B.top h.W) (B.existsCharZeroIsAlgClosed h.W) ((castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top h.W) := RadialMetricAction.IdealIndRenameBindData.box hsum hparImpl (RadialMetricAction.matrixIdentitySmul hsum)
+  have hparImpl : RadialMetricAction.ConePairingsCancelAt (B.top h.W) (B.smulNegCoordinateFiltration h.W) (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) := (L2Filtration.IsOpposite.iffStepAddComm ihInProof_2).1 (RenamedBlock.lamInProof_4 (W := h.W) hFinSuccEquivEqBy)
+  have hTopEqBox : RadialMetricAction.ConePairingsCancelAt (B.top h.W) (B.smulNegCoordinateFiltration h.W) ((castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top h.W) := RadialMetricAction.ConePairingsCancelAt.box hsum hparImpl (RadialMetricAction.matrixIdentitySmul hsum)
   have hkx := (L2Filtration.IsOpposite.sEqStep ihInProof_2 ((castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top h.W)).1 ((L2Filtration.IsOpposite.iffStepAddComm ihInProof_2).2 hTopEqBox)
-  have g1 : (h.surjectiveIffValuation p).b ((castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top h.W) ((h.surjectiveIffValuation p).isUnitIffEval pt') + (h.surjectiveIffValuation p).b (B.existsCharZeroIsAlgClosed h.W) ((h.surjectiveIffValuation p).isUnitIffEval pt') ≤ (h.surjectiveIffValuation p).b (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ((h.surjectiveIffValuation p).isUnitIffEval pt') := by
+  have g1 : (h.surjectiveIffValuation p).b ((castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top h.W) ((h.surjectiveIffValuation p).isUnitIffEval pt') + (h.surjectiveIffValuation p).b (B.smulNegCoordinateFiltration h.W) ((h.surjectiveIffValuation p).isUnitIffEval pt') ≤ (h.surjectiveIffValuation p).b (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ((h.surjectiveIffValuation p).isUnitIffEval pt') := by
     have hh := addBound_48 (h.surjectiveIffValuation p) (x := (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top h.W) (by simp only [hm2Impl, hy0, hTopEqPosOfNeZero, add_zero, zero_add]) hTopInProof hTopEqPosOfNeZero hsum' (hMulEqMono.distIdentity_36 hI p hTopEqDetLog)
       (by linarith) (hvol pt')
-    rwa [RadialMetricAction.IdealIndRenameBindData.equivEqZero hsum hparImpl] at hh
+    rwa [RadialMetricAction.ConePairingsCancelAt.equivEqZero hsum hparImpl] at hh
   have hSubmoduleMatrixIdentity_20 : ∀ u0 : h.W.M.F, IsFixedByStabilizer U u0 → IsFixedByStabilizer (pairVariables Z (pairVariables U Yv)) u0 := fun u0 hp =>
     hp.mono (fun ω ω' hh => ExportDependsOnTheory.submoduleInjective U Yv ω ω' (ExportDependsOnTheory.submoduleInjective_2 Z (pairVariables U Yv) ω ω' hh))
   have hLeRflIdentity := matrixIdentity_58 ihInProof_2 ⟨hMatrixConditionIdentity.1, hon.1⟩ ⟨hMatrixConditionIdentity.2, hon.2⟩ (hoff toFunFinsupp (hSubmoduleMatrixIdentity_20 toFunFinsupp heU))
   have injRingHom := matrixIdentity_58 ihInProof_2 ⟨hMatrixConditionIdentity.1, hon.1⟩ ⟨hMatrixConditionIdentity.2, hon.2⟩
     (hoff (m Z) (hSubmoduleMatrixEqEqv_3.mono (ExportDependsOnTheory.submoduleInjective Z (pairVariables U Yv))))
-  have g2 : -γ₂ ≤ (h.surjectiveIffValuation p).b (B.existsCharZeroIsAlgClosed h.W) ((h.surjectiveIffValuation p).isUnitIffEval pt') := by
+  have g2 : -γ₂ ≤ (h.surjectiveIffValuation p).b (B.smulNegCoordinateFiltration h.W) ((h.surjectiveIffValuation p).isUnitIffEval pt') := by
     have h1 := hbnd _ _ hTopInProof hPtEqAddZero
-    have h2 := matrixBound (B.existsCharZeroIsAlgClosed h.W) (toFunFinsupp ⊞₂ spanUnivSubmoduleZMod_2) (m Z)
-    have h3 := matrixBound (B.existsCharZeroIsAlgClosed h.W) toFunFinsupp spanUnivSubmoduleZMod_2
+    have h2 := matrixBound (B.smulNegCoordinateFiltration h.W) (toFunFinsupp ⊞₂ spanUnivSubmoduleZMod_2) (m Z)
+    have h3 := matrixBound (B.smulNegCoordinateFiltration h.W) toFunFinsupp spanUnivSubmoduleZMod_2
     have h4 := hMatrixBound_11 B hBMemW
     rw [matrixIdentity] at h4
     rw [hLeRflIdentity.2.2] at h3; rw [injRingHom.2.2] at h2
@@ -203,17 +203,17 @@ theorem addBound_95 {h : SubmoduleMaskElimMaskData L} (hI : ValuationSubringDist
     have := mul_le_mul_of_nonneg_left (hν.trans hd) (valueNonneg (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))))
     linarith [abs_le.1 hh]
   obtain ⟨B', hReindexEqIsLocalRing, hRangeIdentity_59⟩ := hIdealIdentityNotMem.rangeIdentity hIndepEqMono_7.symm
-  have hTopIdentity_12 : B'.top h.W = entropyFiltration h.W G := FamElimInrDepNilData.Is.top (W := h.W) hReindexEqIsLocalRing
-  have uInProof_3 : L2Filtration.IsOpposite (B'.top h.W) (B'.existsCharZeroIsAlgClosed h.W) := FamElimInrDepNilData.topInProof (W := h.W) B'
-  have hsum2 : s • B'.top h.W ⊞₂ s • B'.existsCharZeroIsAlgClosed h.W = 0 := RadialMetricAction.valueEqZero_12 uInProof_3 s
+  have hTopIdentity_12 : B'.top h.W = entropyFiltration h.W G := RenamedBlock.Is.top (W := h.W) hReindexEqIsLocalRing
+  have uInProof_3 : L2Filtration.IsOpposite (B'.top h.W) (B'.smulNegCoordinateFiltration h.W) := RenamedBlock.topInProof (W := h.W) B'
+  have hsum2 : s • B'.top h.W ⊞₂ s • B'.smulNegCoordinateFiltration h.W = 0 := RadialMetricAction.valueEqZero_12 uInProof_3 s
   have hTopEqDetLog_2 : QuantitativeCondition h (B'.top h.W) := hTopIdentity_12 ▸ setoidKer_2 hReindexEqIsLocalRing.detLog
-  have hTopInProof_5 : QuantitativeCondition h (B'.existsCharZeroIsAlgClosed h.W) := renamingConditionSubmodule B'
+  have hTopInProof_5 : QuantitativeCondition h (B'.smulNegCoordinateFiltration h.W) := renamingConditionSubmodule B'
   have ha : IsFixedByStabilizer G (toFunFinsupp ⊞₂ spanUnivSubmoduleZMod) := (submoduleMatrixIsClosed _).1.box _ (heU.mono topInProof_66) _ submoduleMatrix_222
-  have hpa : RadialMetricAction.IdealIndRenameBindData (B'.top h.W) (B'.existsCharZeroIsAlgClosed h.W) (toFunFinsupp ⊞₂ spanUnivSubmoduleZMod) :=
-    (L2Filtration.IsOpposite.iffStepAddComm uInProof_3).1 (FamElimInrDepNilData.topInProof_3 (W := h.W) (IsFixedByStabilizer.on ha (le_of_eq (Eq.symm hReindexEqIsLocalRing))))
-  have hpmImpl : RadialMetricAction.IdealIndRenameBindData (B'.top h.W) (B'.existsCharZeroIsAlgClosed h.W) (m Z) :=
-    (L2Filtration.IsOpposite.iffStepAddComm uInProof_3).1 (FamElimInrDepNilData.lamInProof_4 (W := h.W) (IsFixedByStabilizer.existsMvPolynomialAeval (W := h.W) hSubmoduleMatrixEqEqv_3 hRangeIdentity_59))
-  have hBoxIdentity_3 := (L2Filtration.IsOpposite.sEqStep uInProof_3 topInProof_135).1 ((L2Filtration.IsOpposite.iffStepAddComm uInProof_3).2 (RadialMetricAction.IdealIndRenameBindData.box uInProof_3 hpa hpmImpl))
+  have hpa : RadialMetricAction.ConePairingsCancelAt (B'.top h.W) (B'.smulNegCoordinateFiltration h.W) (toFunFinsupp ⊞₂ spanUnivSubmoduleZMod) :=
+    (L2Filtration.IsOpposite.iffStepAddComm uInProof_3).1 (RenamedBlock.topInProof_3 (W := h.W) (IsFixedByStabilizer.on ha (le_of_eq (Eq.symm hReindexEqIsLocalRing))))
+  have hpmImpl : RadialMetricAction.ConePairingsCancelAt (B'.top h.W) (B'.smulNegCoordinateFiltration h.W) (m Z) :=
+    (L2Filtration.IsOpposite.iffStepAddComm uInProof_3).1 (RenamedBlock.lamInProof_4 (W := h.W) (IsFixedByStabilizer.existsMvPolynomialAeval (W := h.W) hSubmoduleMatrixEqEqv_3 hRangeIdentity_59))
+  have hBoxIdentity_3 := (L2Filtration.IsOpposite.sEqStep uInProof_3 topInProof_135).1 ((L2Filtration.IsOpposite.iffStepAddComm uInProof_3).2 (RadialMetricAction.ConePairingsCancelAt.box uInProof_3 hpa hpmImpl))
   have logInProof_154 := matrixBound_7 (h.surjectiveIffValuation p) hAddZeroIdentity_2 (by rw [L2Filtration.mulIdentity_2, hTopEqDetLog_2.valueEqZero_6, mul_zero])
     (by rw [L2Filtration.mulIdentity_2, hTopInProof_5.valueEqZero_6, mul_zero]) hy0 hsum2
     ((hTopEqDetLog_2.smul s).distIdentity_36 hI p (hTopInProof_5.smul s))

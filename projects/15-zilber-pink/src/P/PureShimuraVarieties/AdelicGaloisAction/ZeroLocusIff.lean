@@ -69,7 +69,7 @@ theorem zeroLocusIff : TopCondition_4 := fun S ht D y k hk l v => by
     exact (congrArg _ (Matrix.ext fun p q => show ψ (.X _) = _ by rw [← e1, eval₂Hom_X', Sum.elim_inr])).trans (mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).1
       (List.prod_isUnit (List.forall_mem_ofFn_iff.2 fun i => .of_mul_eq_one _ (mulEqOne_59 (z i).2)))))
   obtain ⟨M, hM⟩ := aevalNeEval (D.subDep y)
-  refine ⟨n, _, _, fun i => ⟨(hM _).2 (funext fun p => ?_), ?_⟩, b (MvPolynomial.eval x), fun A Q o t w finsuppStrictBound => ?_⟩
+  refine ⟨n, _, _, fun i => ⟨(hM _).2 (funext fun p => ?_), ?_⟩, b (MvPolynomial.eval x), fun A Q o t w argumentInProof_399 => ?_⟩
   · simpa [mulVec, dotProduct, map_rat_smul, Rat.smul_def] using hx (∑ q, M p q • .X (.inl (i, q))) (by
       simpa [mulVec, dotProduct, ← x1, map_rat_smul, Rat.smul_def] using congrFun ((hM _).1 (z i).1) p)
   · have := hm (M := ad D.L _ (fun p => .X (.inl (i, p))) ^ 3) (N := 0) (by
@@ -83,7 +83,7 @@ theorem zeroLocusIff : TopCondition_4 := fun S ht D y k hk l v => by
   have := (c _ (hm u) _ A Q).symm.trans (hx _ ((c ψ u (1 + (w - 1) • D.natDegreeNeEval_2 y + (w⁻¹ - 1) • D.pm y) A Q).trans (by
     rw [b1Impl, x2Impl, show Matrix.map _ φ = 1 + (φ w - 1) • D.natDegreeNeEval_2 y + ((φ w)⁻¹ - 1) • D.pm y from Matrix.ext fun p q => by
       simp [one_apply, show φ (D.natDegreeNeEval_2 y p q) = _ from congrFun₂ (f true) p q, show φ (D.pm y p q) = _ from congrFun₂ (f false) p q]]
-    refine h A _ o (fun τ r m ⟨u, p, k⟩ => (MvPolynomial.eval_map _ _ _).trans ((q _ _).symm.trans ?_)) _ ((map_ne_zero φ).2 finsuppStrictBound)
+    refine h A _ o (fun τ r m ⟨u, p, k⟩ => (MvPolynomial.eval_map _ _ _).trans ((q _ _).symm.trans ?_)) _ ((map_ne_zero φ).2 argumentInProof_399)
     have := congrArg σ.symm.toRingHom (h₀ _ (fun i => r i.1 i.2) (fun s i => u (l ^ s) i.1 i.2) (fun s i => k s i.1 i.2)
       ((t τ u m p).congr fun s => congrArg v.ν (.symm ((q (.id ℂ) ((u (l ^ s)).map Int.cast)).trans (congrArg (Q.eval₂ _)
         (funext fun i => by simp [Matrix.mul_apply, SubgroupZModCondition.isAlgebraicIff]))))))

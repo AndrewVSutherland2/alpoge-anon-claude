@@ -21,7 +21,7 @@ private lemma powBoundInProof_1724 {k : ℕ} (hk : 4 ≤ k) : 2 ^ 16 ≤ arithme
 
 private lemma logBound_528 {p : ℕ} (hp : 2 ^ 16 ≤ p) : (80 : ℝ) ≤ log p ^ 2 := by
   have hp' : ((2 : ℝ) ^ 16) ≤ (p : ℝ) := by exact_mod_cast hp
-  have differentiableOnEqExp : 16 * log 2 ≤ log p := by
+  have argumentInProof_397 : 16 * log 2 ≤ log p := by
     calc 16 * log 2 = log ((2 : ℝ) ^ 16) := by rw [Real.log_pow]; norm_num
       _ ≤ log p := Real.log_le_log (by positivity) hp'
   have h2 := Real.log_two_gt_d9

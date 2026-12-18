@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.ProjectiveEndomorphisms.ContainsSpecialLinear2
+import P.TranscendenceValuations.ProjectiveEndomorphisms.IteratedSquare
 import P.TranscendenceValuations.ProjectiveEndomorphisms.OverCondition
 import P.TranscendenceValuations.ProjectiveEndomorphisms.BindFlat
 set_option autoImplicit false

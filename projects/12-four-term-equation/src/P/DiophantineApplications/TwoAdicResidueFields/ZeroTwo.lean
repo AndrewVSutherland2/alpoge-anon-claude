@@ -1,4 +1,4 @@
-import P.DiophantineApplications.PadicValuationGraphs.Complex
+import P.DiophantineApplications.PadicValuationGraphs.IsApproximateDerivation
 import P.DiophantineApplications.TwoAdicResidueFields.tacticC2
 
 noncomputable section

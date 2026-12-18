@@ -84,7 +84,7 @@ theorem valuationIdentity_10 : NumberFieldValuationSubringCondition := fun s => 
   obtain ⟨w, z, rfl⟩ := comapDistinct u' (v1.trans_le u1)
   rw [v3, List.map_map] at u4
   rw [List.length_map] at v1
-  have finsuppStrictBound : ∀ p ∈ w, s.H.wt p.1 ≠ 0 := fun p k => v2 _ (List.mem_map_of_mem k)
+  have argumentInProof_399 : ∀ p ∈ w, s.H.wt p.1 ≠ 0 := fun p k => v2 _ (List.mem_map_of_mem k)
   have existsCastSubmatrix : ∀ a, a ∈ continuousLinearMapProj_3 s Λ ↔ a ∈ Submodule.pi {i | s.H.wt i ∉ Λ} fun _ => (⊥ : Submodule ℂ ℂ) := fun a =>
     forall_congr' fun i => not_imp_comm
   obtain ⟨b, k', k1Impl, k2Impl, k3, k4, k5⟩ := hc w {i | s.H.wt i ∉ Λ} (fun q => M q.1 q.2) k _ fd
@@ -101,6 +101,6 @@ theorem valuationIdentity_10 : NumberFieldValuationSubringCondition := fun s => 
     exact (Submodule.mem_bot ℂ).2 (Finset.sum_eq_zero (s := .univ) fun j _ => mul_eq_zero_of_left (k5.2 i a j) (v j))
   refine ⟨k', b, k1Impl, k2Impl, k3.trans (Nat.mul_le_mul_right _ (cl.trans ((Nat.le_mul_of_pos_left _ c₂.succ_pos).trans (Nat.le_succ _)))),
     fun i => ⟨(k4 i).1, addSubgroupInProof_12.mono (addSubgroupInProof_12.up (logHeightLeLog hX) (Nat.mul_le_mul_left _ cl) (by rw [pow_mul]; exact (k4 i).2)) (expBound_63 hX _ _)⟩,
-    _, prodMemSubmodule _ w finsuppStrictBound _ b fun i => Subring.subset_closure ⟨i, rfl⟩, k5.1, fun v => ⟨fun h => (e v).1 ((existsCastSubmatrix _).2 (wMembership_12 (R.1 q m).1.1
-      (R.1 _ (prodMemSubmodule _ w finsuppStrictBound ⊤ b fun _ => trivial)).1.1 _ (fun v a => (existsCastSubmatrix _).1 (bkImpl v ((e v).1 ((existsCastSubmatrix _).2 a)))) v ((existsCastSubmatrix _).1 h))), bkImpl v⟩⟩
+    _, prodMemSubmodule _ w argumentInProof_399 _ b fun i => Subring.subset_closure ⟨i, rfl⟩, k5.1, fun v => ⟨fun h => (e v).1 ((existsCastSubmatrix _).2 (wMembership_12 (R.1 q m).1.1
+      (R.1 _ (prodMemSubmodule _ w argumentInProof_399 ⊤ b fun _ => trivial)).1.1 _ (fun v a => (existsCastSubmatrix _).1 (bkImpl v ((e v).1 ((existsCastSubmatrix _).2 a)))) v ((existsCastSubmatrix _).1 h))), bkImpl v⟩⟩
 end PureShimura.PowerSeriesExpansions

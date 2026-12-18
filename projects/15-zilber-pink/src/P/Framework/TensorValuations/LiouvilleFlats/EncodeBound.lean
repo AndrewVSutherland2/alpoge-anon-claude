@@ -14,15 +14,15 @@ namespace IntegralPushTheory
 
 variable {Q : Type} [Fintype Q] [DecidableEq Q]
 
-def encodeBound (D : (weierstrassCurveSubmodule → Q) → ℚ) (Z : (weierstrassCurveSubmodule → Q) → ℤ) : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ :=
+def encodeBound (D : (CellLeg → Q) → ℚ) (Z : (CellLeg → Q) → ℤ) : Fin 3 → (CellLeg → Q) → ℚ :=
   ![(2 : ℚ) • D, fun z => cellIndicator Q z - 2 * D z - 2 * Z z, fun z => 2 * Z z]
 
 omit [DecidableEq Q] in
-theorem sumLeCard_13 {T : (weierstrassCurveSubmodule → Q) → ℚ} {t : ℝ} (h : ∀ z, |(T z : ℝ)| ≤ t) :
+theorem sumLeCard_13 {T : (CellLeg → Q) → ℚ} {t : ℝ} (h : ∀ z, |(T z : ℝ)| ≤ t) :
     ∑ z, |(T z : ℝ)| ≤ (Fintype.card Q : ℝ) ^ 4 * t :=
   (sum_le_card_nsmul _ _ _ fun z _ => h z).trans (le_of_eq (by simp))
 
-theorem encodeBoundCard (hQ : 2 ≤ Fintype.card Q) {K : ℕ} {D : (weierstrassCurveSubmodule → Q) → ℚ} {Z : (weierstrassCurveSubmodule → Q) → ℤ}
+theorem encodeBoundCard (hQ : 2 ≤ Fintype.card Q) {K : ℕ} {D : (CellLeg → Q) → ℚ} {Z : (CellLeg → Q) → ℤ}
     (hE : ∀ z, |(cellIndicator Q z : ℝ) / 2 - D z - Z z| ≤ 1 / (Fintype.card Q : ℝ) ^ 6)
     (hD : ∀ z, |(D z : ℝ)| ≤ (Fintype.card Q : ℝ) ^ K) :
     ArithmeticCondition (encodeBound D Z) (1 / Fintype.card Q) ((Fintype.card Q : ℝ) ^ (K + 7)) := by

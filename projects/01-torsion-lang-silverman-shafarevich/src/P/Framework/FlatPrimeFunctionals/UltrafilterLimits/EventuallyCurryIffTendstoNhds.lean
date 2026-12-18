@@ -69,16 +69,16 @@ theorem sSupEqInl (φ : GNonnegMonoGNonnegData (MoveCarrier E)) (s : FilteredCol
   · rintro (_ | _) <;> rfl
 
 theorem tendstoGtLam_7 (K K' : ℝ) :
-    Tendsto (fun p : ℕ × ℕ => (p.1 : ℝ) * (2 / 2 ^ p.2) + K * (derivMemW p.2 * (p.2 + 1)) + K' / p.1) filterInProof_2 (𝓝 0) := by
+    Tendsto (fun p : ℕ × ℕ => (p.1 : ℝ) * (2 / 2 ^ p.2) + K * (dyadicScale p.2 * (p.2 + 1)) + K' / p.1) filterInProof_2 (𝓝 0) := by
   have h1 : Tendsto (fun j : ℕ => (2 / 2 ^ j : ℝ)) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop (tendsto_pow_atTop_atTop_of_one_lt one_lt_two)
-  have h2 : Tendsto (fun j : ℕ => derivMemW j * (j + 1)) atTop (𝓝 0) := by
+  have h2 : Tendsto (fun j : ℕ => dyadicScale j * (j + 1)) atTop (𝓝 0) := by
     have h3 : Tendsto (fun j : ℕ => ((j + 1 : ℕ) : ℝ) ^ 2 / 2 ^ (j + 1) * 4) atTop (𝓝 (0 * 4)) :=
       ((tendsto_pow_const_div_const_pow_of_one_lt 2 one_lt_two).comp (tendsto_add_atTop_nat 1)).mul_const 4
     have h4 := h3.sqrt
     rw [zero_mul, Real.sqrt_zero] at h4
     refine h4.congr fun j => ?_
-    rw [derivMemW, ← Real.sqrt_sq (by positivity : (0 : ℝ) ≤ j + 1), ← Real.sqrt_mul (by positivity)]
+    rw [dyadicScale, ← Real.sqrt_sq (by positivity : (0 : ℝ) ≤ j + 1), ← Real.sqrt_mul (by positivity)]
     congr 1
     push_cast
     field_simp

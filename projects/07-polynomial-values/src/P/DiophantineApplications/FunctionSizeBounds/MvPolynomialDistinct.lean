@@ -47,8 +47,8 @@ lemma degreeLeLePow {A B : F[X][X]} {a b : ℕ} {E₁ E₂ : ℝ} (hA : DegreeLe
       (fun x _ z _ => (mulLeAdd_5 _ _).trans (add_le_add (hA' _ _) (hB' _ _))) (by linarith)
     refine h.trans ?_
     set N : ℝ := ((a + b + 1 : ℕ) : ℝ)
-    have differentiableOnEqExp : Real.log N ≤ N := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
-    have e1 : N * Real.log N ≤ N * N := mul_le_mul_of_nonneg_left differentiableOnEqExp (by linarith)
+    have argumentInProof_397 : Real.log N ≤ N := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
+    have e1 : N * Real.log N ≤ N * N := mul_le_mul_of_nonneg_left argumentInProof_397 (by linarith)
     have e2 : 0 ≤ N * N * (E₁ + E₂) := by positivity
     nlinarith
   · have hz : ((A * B).coeff i).coeff j = 0 := by
@@ -137,13 +137,13 @@ lemma degreeLeLeFactorial {N : ℕ} (M : Matrix (Fin N) (Fin N) F[X][X]) {d : �
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
       nsmul_eq_mul] at hsum
     rw [Finset.card_univ, Fintype.card_perm, Fintype.card_fin]
-    have differentiableOnEqExp : Real.log (N.factorial : ℝ) ≤ N.factorial := Real.log_le_self (by positivity)
+    have argumentInProof_397 : Real.log (N.factorial : ℝ) ≤ N.factorial := Real.log_le_self (by positivity)
     have hf : (1 : ℝ) ≤ N.factorial := by
       exact_mod_cast Nat.one_le_iff_ne_zero.mpr (Nat.factorial_ne_zero N)
     have hE1 : 0 ≤ 1 + E := by linarith
     nlinarith [mul_le_mul hf hx zero_le_one (by positivity : (0:ℝ) ≤ N.factorial)]
 
-lemma mulLeFactorial (hG : ValuationCondition G) {N g : ℕ} (hg : 1 ≤ g) (hN : N ≤ 2 * g) :
+lemma mulLeFactorial (hG : IsGrowthFunction G) {N g : ℕ} (hg : 1 ≤ g) (hN : N ≤ 2 * g) :
     N * g ≤ G^[3] g ∧ 2 * N.factorial * (4 * (N * g + 1) ^ 2) ^ N ≤ G^[3] g := by
   have hb : ∀ b, b ≤ G b := fun b =>
     (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
@@ -224,7 +224,7 @@ lemma mapRingHomCoeff {A : F[X][X]} {B : F[X]} {g : ℕ} {H : ℝ}
         · exact coeffInProof_57 i
         · rw [hz]; exact hH
       · simp [hz, hH]
-lemma mvPolynomialDistinct_16 (hG : ValuationCondition G) {P : F[X][X]} {t y : K} {g : ℕ} {H : ℝ}
+lemma mvPolynomialDistinct_16 (hG : IsGrowthFunction G) {P : F[X][X]} {t y : K} {g : ℕ} {H : ℝ}
     (hM : IsModel P t y) (hP : DegreeLe P g) (coeffInProof_61 : height P ≤ H) {a : K} (ha : InlCondition F t y g H a)
     (htrImpl : Transcendental F a) :
     ∃ Ψ : F[X][X], Ψ ≠ 0 ∧ SizePolyCentreClassesData Ψ (G^[3] g) (G^[3] g * (1 + H)) ∧ mvPolynomialInProof_21 a t Ψ = 0 := by

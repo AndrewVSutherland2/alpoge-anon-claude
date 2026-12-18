@@ -82,8 +82,8 @@ theorem leadingCoeffEq : ArithmeticSmoothCurveCondition_41 := by
   have hspanImpl : Submodule.span F (e0.range : Set (regularOff j)) = ⊤ := by
     refine eq_top_iff.2 fun a _ => ?_
     obtain ⟨f, hf, hfaImpl⟩ := (hPL a.1).1 a.2
-    by_cases rEqZero : f = 0
-    · have : a = 0 := Subtype.ext (by rw [← hfaImpl, rEqZero, map_zero]; rfl)
+    by_cases argumentInProof_438 : f = 0
+    · have : a = 0 := Subtype.ext (by rw [← hfaImpl, argumentInProof_438, map_zero]; rfl)
       rw [this]
       exact Submodule.zero_mem _
     obtain ⟨κ, L, _, _, _, ρ, hV, carrierInProof_18, hcon, hgen, hnr, hfr⟩ := edgeInProof_6
@@ -95,7 +95,7 @@ theorem leadingCoeffEq : ArithmeticSmoothCurveCondition_41 := by
     have hc0 : c ≠ 0 := by
       rintro rfl
       rw [map_zero, map_zero, Valuation.zero_iff] at hc
-      exact rEqZero hc
+      exact argumentInProof_438 hc
     have hf' : Arithmetic.MilnorWood.Field.ValuationSubringAlgebraMapCondition j (algebraMap F K c⁻¹ * f) := fun P hP hy =>
       mul_mem (hP _) (hf P hP hy)
     have hV' : algebraMap F K c⁻¹ * f ∈ V := by

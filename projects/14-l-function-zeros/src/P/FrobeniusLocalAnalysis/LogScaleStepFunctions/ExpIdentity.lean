@@ -12,7 +12,7 @@ open scoped BigOperators
 
 namespace ArtinLSeries.IntervalIntegralFloorMonoTheory.IntegralEqSubOfHasDerivAtOfLeTheory
 
-theorem cardEqSum_7 {η' l : ℝ} {n J : ℕ} (hη : 0 < η') (hl : 0 ≤ l) {f : ℝ → ℝ} (rEqZero : ∀ u, 0 ≤ f u)
+theorem cardEqSum_7 {η' l : ℝ} {n J : ℕ} (hη : 0 < η') (hl : 0 ≤ l) {f : ℝ → ℝ} (argumentInProof_438 : ∀ u, 0 ≤ f u)
     (hfnImpl : ∀ u, f u ≤ n) (hfsImpl : ∀ u, u < 0 ∨ l ≤ u → f u = 0) (hst : LiftIndicatorBaseCondition η' f)
     (hJImpl : valuationConditionEffectiveForm η' f (-1) (⌈l / η'⌉ + 1) ≤ J) :
     ∃ (K : Finset ℝ) (Δ : ℝ → ℝ), K.card ≤ J ∧ (∀ t ∈ K, 0 ≤ t ∧ t ≤ l ∧ |Δ t| ≤ n) ∧
@@ -81,9 +81,9 @@ theorem cardEqSum_7 {η' l : ℝ} {n J : ℕ} (hη : 0 < η') (hl : 0 ≤ l) {f 
     obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp ht
     refine ⟨mul_nonneg (Nat.cast_nonneg i) hη.le, hle i hi, ?_⟩
     show |f ((i : ℝ) * η') - f ((i : ℝ) * η' - η')| ≤ n
-    have := rEqZero ((i : ℝ) * η')
+    have := argumentInProof_438 ((i : ℝ) * η')
     have := hfnImpl ((i : ℝ) * η')
-    have := rEqZero ((i : ℝ) * η' - η')
+    have := argumentInProof_438 ((i : ℝ) * η' - η')
     have := hfnImpl ((i : ℝ) * η' - η')
     rw [abs_le]
     constructor <;> linarith

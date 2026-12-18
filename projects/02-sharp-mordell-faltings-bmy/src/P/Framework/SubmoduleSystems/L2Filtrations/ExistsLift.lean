@@ -141,7 +141,7 @@ theorem addBound_63 (x y : submonoidEnd_2 Λ M) : ringHomEqSupport (x ⊔ y) + r
 theorem monoMapInfLeLe (x y : submonoidEnd_2 Λ M) (s : OnePoint K) : val (x ⊓ y) ≤ val (x.1 s ⊓ y.1 s) :=
   (aevalEqEval_2 s _).ge.trans (strictMonotoneLe ((ev s).monotone.map_inf_le x y))
 
-theorem drop (x y : submonoidEnd_2 (Frobenius.ackMembership K) M) (T : Finset (OnePoint K)) :
+theorem drop (x y : submonoidEnd_2 (Frobenius.identity K) M) (T : Finset (OnePoint K)) :
     ringHomEqSupport (x ⊔ y) + ringHomEqSupport (x ⊓ y) + ∑ s ∈ T, ENNReal.ofReal (val (x.1 s ⊓ y.1 s) - val (x ⊓ y)) ≤ ringHomEqSupport x + ringHomEqSupport y := by
   rcases eq_or_ne (ringHomEqSupport x + ringHomEqSupport y) ∞ with top | fin
   · exact le_top.trans_eq top.symm
@@ -168,7 +168,7 @@ theorem drop (x y : submonoidEnd_2 (Frobenius.ackMembership K) M) (T : Finset (O
   have sum := Finset.sum_le_sum term
   rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul] at sum
   refine ⟨f, _, _, _, _, matrixCons.trans (by linarith), subringInProof_24.trans (by linarith), ?_⟩
-  simp only [Frobenius.ackMembershipEqOne, NNReal.coe_one, div_one] at derivationRatFunc_2 valueEqZero_14 ⊢
+  simp only [Frobenius.identity_Q, NNReal.coe_one, div_one] at derivationRatFunc_2 valueEqZero_14 ⊢
   linarith [SaturatedFamily.drop ha hb T]
 
 end BiSupAddNonemptyIoiTheory

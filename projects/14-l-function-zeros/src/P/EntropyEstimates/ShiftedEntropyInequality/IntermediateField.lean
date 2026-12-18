@@ -84,7 +84,7 @@ theorem cardLeLog_3 {α : Type*} (U : Finset α) (q : α → ℝ) (M : ℕ) (hM 
     rw [← Finset.card_pos]
     exact_mod_cast hcard
   refine ⟨E, Finset.filter_subset _ _, hNeInProof, ?_⟩
-  have differentiableOnEqExp : Real.log W - Real.log M ≤ Real.log E.card - j := by
+  have argumentInProof_397 : Real.log W - Real.log M ≤ Real.log E.card - j := by
     have h1 : Real.log (W / M) ≤ Real.log (E.card * Real.exp (-(j : ℝ))) :=
       Real.log_le_log hpos (hjle.trans hbound)
     rw [Real.log_div hW.ne' hMPos.ne', Real.log_mul hcard.ne' (Real.exp_pos _).ne',

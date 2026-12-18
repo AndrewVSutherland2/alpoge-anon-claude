@@ -13,13 +13,13 @@ namespace ArithmeticProofFramework.ResidueGeometry.SymmCompCompSymmTheory
 variable {R σ : Type} [CommRing R] [Fintype σ] [DecidableEq σ] {s : Finset σ}
   {P : Matrix σ σ R → Prop}
 
-def CharZeroCondition_4 (s : Finset σ) (l l' : σ) (c : R) : Prop := l ≠ l' ∧ (l ∈ s → l' ∉ s → ¬IsUnit c)
+def IsAllowedRowAddition (s : Finset σ) (l l' : σ) (c : R) : Prop := l ≠ l' ∧ (l ∈ s → l' ∉ s → ¬IsUnit c)
 
 structure MatrixAlgCondition (s : Finset σ) (P : Matrix σ σ R → Prop) : Prop where
   scale : ∀ g (l : σ) (β : Rˣ), P g → P (g.updateRow l ((β : R) • g l))
-  add : ∀ g (l l' : σ) (c : R), CharZeroCondition_4 s l l' c → P g → P (g.updateRow l (g l + c • g l'))
+  add : ∀ g (l l' : σ) (c : R), IsAllowedRowAddition s l l' c → P g → P (g.updateRow l (g l + c • g l'))
 
-theorem CharZeroCondition_4.existsCharZeroIsAlgClosed {l l' : σ} {c : R} (h : CharZeroCondition_4 s l l' c) : CharZeroCondition_4 s l l' (-c) :=
+theorem IsAllowedRowAddition.neg {l l' : σ} {c : R} (h : IsAllowedRowAddition s l l' c) : IsAllowedRowAddition s l l' (-c) :=
   ⟨h.1, fun hl hl' => by rw [IsUnit.neg_iff]; exact h.2 hl hl'⟩
 
 theorem isUnitMatrix_9 : MatrixAlgCondition s (IsUnit : Matrix σ σ R → Prop) := by
@@ -34,12 +34,12 @@ theorem MatrixAlgCondition.scaleMatrix (hP : MatrixAlgCondition s P) (g : Matrix
   ext i k; by_cases hi : i = l <;> simp [hi, Matrix.updateRow_apply]
 
 theorem MatrixAlgCondition.matrixUpdateRowSelf (hP : MatrixAlgCondition s P) (g : Matrix σ σ R) {l l' : σ} {c : R}
-    (hc : CharZeroCondition_4 s l l' c) (h : P (g.updateRow l (g l + c • g l'))) : P g := by
-  convert hP.add _ l l' (-c) hc.existsCharZeroIsAlgClosed h using 1
+    (hc : IsAllowedRowAddition s l l' c) (h : P (g.updateRow l (g l + c • g l'))) : P g := by
+  convert hP.add _ l l' (-c) hc.neg h using 1
   ext i k; by_cases hi : i = l <;> simp [hi, Matrix.updateRow_apply, hc.1.symm]
 
 theorem MatrixAlgCondition.matrixGtAdd_3 (hP : MatrixAlgCondition s P) (g : Matrix σ σ R) (j : σ) (c : σ → R) (u : Finset σ)
-    (hu : ∀ l ∈ u, CharZeroCondition_4 s l j (c l)) (h : P g) :
+    (hu : ∀ l ∈ u, IsAllowedRowAddition s l j (c l)) (h : P g) :
     P (Matrix.of fun l => if l ∈ u then g l + c l • g j else g l) := by
   induction u using Finset.induction_on with
   | empty => exact h
@@ -75,21 +75,21 @@ theorem MetricSpaceCountablePolynomialDep.evalIff (h : MetricSpaceCountablePolyn
     MetricSpaceCountablePolynomialDep s t (g.updateRow l ((β : R) • g l)) := by
   refine ⟨?_, fun k hk k' hk' => ?_, fun j hj k => ?_⟩
   · exact (isUnitMatrix_9 (s := s)).scale g l β h.unit
-  all_goals rcases eq_or_ne k l with rfl | existsDenCast <;>
+  all_goals rcases eq_or_ne k l with rfl | argumentInProof_398 <;>
     simp [Matrix.updateRow_apply, h.block, h.done, *] <;> grind
 
-theorem MetricSpaceCountablePolynomialDep.notIsUnit_2 (h : MetricSpaceCountablePolynomialDep s t g) {l l' : σ} {c : R} (hc : CharZeroCondition_4 s l l' c) (hl : l ∈ s)
+theorem MetricSpaceCountablePolynomialDep.notIsUnit_2 (h : MetricSpaceCountablePolynomialDep s t g) {l l' : σ} {c : R} (hc : IsAllowedRowAddition s l l' c) (hl : l ∈ s)
     {k : σ} (hk : k ∉ s) : ¬IsUnit (g l k + c * g l' k) := by
   refine IsLocalRing.nonunits_add (h.block l hl k hk) fun hu => ?_
   by_cases hl' : l' ∈ s
   · exact h.block l' hl' k hk (isUnit_of_mul_isUnit_right hu)
   · exact hc.2 hl hl' (isUnit_of_mul_isUnit_left hu)
 
-theorem MetricSpaceCountablePolynomialDep.add (h : MetricSpaceCountablePolynomialDep s t g) {l l' : σ} {c : R} (hc : CharZeroCondition_4 s l l' c) (hl' : l' ∉ t) :
+theorem MetricSpaceCountablePolynomialDep.add (h : MetricSpaceCountablePolynomialDep s t g) {l l' : σ} {c : R} (hc : IsAllowedRowAddition s l l' c) (hl' : l' ∉ t) :
     MetricSpaceCountablePolynomialDep s t (g.updateRow l (g l + c • g l')) := by
   refine ⟨?_, fun k hk k' hk' => ?_, fun j hj k => ?_⟩
   · exact isUnitMatrix_9.add g l l' c hc h.unit
-  all_goals rcases eq_or_ne k l with rfl | existsDenCast
+  all_goals rcases eq_or_ne k l with rfl | argumentInProof_398
   · simpa using h.notIsUnit_2 hc hk hk'
   all_goals simp [Matrix.updateRow_apply, h.block, h.done, *]
   rintro rfl; contradiction
@@ -97,9 +97,9 @@ theorem MetricSpaceCountablePolynomialDep.add (h : MetricSpaceCountablePolynomia
 theorem MetricSpaceCountablePolynomialDep.clear (hP : MatrixAlgCondition s P) (h : MetricSpaceCountablePolynomialDep s t g) {j : σ} (hj : j ∉ t) (one : g j j = 1)
     (next : ∀ g', MetricSpaceCountablePolynomialDep s (insert j t) g' → P g') : P g := by
   have hallImpl : ∀ k ∈ Finset.univ.erase j, ∀ c : R, (¬IsUnit (g k j) → ¬IsUnit c) →
-      CharZeroCondition_4 s k j c :=
+      IsAllowedRowAddition s k j c :=
     fun k hk c hc => ⟨Finset.ne_of_mem_erase hk, fun mulIdentity_8 hjs => hc (h.block k mulIdentity_8 j hjs)⟩
-  have hneg : ∀ k ∈ Finset.univ.erase j, CharZeroCondition_4 s k j (-g k j) := fun k hk =>
+  have hneg : ∀ k ∈ Finset.univ.erase j, IsAllowedRowAddition s k j (-g k j) := fun k hk =>
     hallImpl k hk _ fun hn hu => hn (by simpa using hu.neg)
   let g' : Matrix σ σ R :=
     Matrix.of fun k => if k ∈ Finset.univ.erase j then g k + (-g k j) • g j else g k
@@ -123,7 +123,7 @@ theorem MetricSpaceCountablePolynomialDep.polynomialIdentity_2 (hP : MatrixAlgCo
   by_cases hjj : IsUnit (g j j)
   · exact hByIdentity_779 h hjj
   obtain ⟨l, hlt, hl⟩ := h.wEqSpan hj
-  have hc : CharZeroCondition_4 s j l (1 : R) :=
+  have hc : IsAllowedRowAddition s j l (1 : R) :=
     ⟨by rintro rfl; exact hjj hl, fun hj' hl' => (hl' (first hj' l hlt)).elim⟩
   refine hP.matrixUpdateRowSelf g hc (hByIdentity_779 (h.add hc hlt) ?_)
   simpa [Matrix.updateRow_self, hjj] using

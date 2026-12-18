@@ -139,7 +139,7 @@ theorem sMemEval : PositivityCountCondition := by
         Q.coe_mem_nonunits_iff.1 (hι x ▸ (algebraMapIffNonunits hQ).2 (O.coe_mem_nonunits_iff.2 n))
       have : IsLocalHom (algebraMap O Q) := ⟨fun x k => by_contra fun n => lo x n k⟩
       obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible O
-      have hAlgebraMapNeZero_2 : (ϖ : F) ≠ 0 := fun e => hϖ.ne_zero (Subtype.ext e)
+      have argumentInProof_406 : (ϖ : F) ≠ 0 := fun e => hϖ.ne_zero (Subtype.ext e)
       obtain ⟨i, hi⟩ : ∃ i, ∀ u ∈ maximalIdeal Q, ¬u ⊗ₜ[O] (1 : B i) ∣ ∑ l, a l ⊗ₜ[O] g i l := by
         by_contra! h
         choose u u1 primrecGtUnpair using h
@@ -148,13 +148,13 @@ theorem sMemEval : PositivityCountCondition := by
           (hvImpl.ge (Submodule.mem_span_singleton_self v))) a j ha
         have h1 := (hG.2.2 fun l => y l / ϖ).2 (fun i => ?_) j
         · refine hϖ.not_isUnit (isUnit_of_mul_isUnit_right (x := ⟨_, h1⟩) ?_)
-          rwa [show (⟨_, h1⟩ * ϖ : O) = y j from Subtype.ext (div_mul_cancel₀ _ hAlgebraMapNeZero_2)]
+          rwa [show (⟨_, h1⟩ * ϖ : O) = y j from Subtype.ext (div_mul_cancel₀ _ argumentInProof_406)]
         obtain ⟨b, hb⟩ := y2 (B i) (g i) (Ideal.mem_span_singleton.2 ((map_dvd Algebra.TensorProduct.includeLeftRingHom
           (Ideal.mem_span_singleton.1 (hvImpl.le (Submodule.subset_span ⟨i, rfl⟩)))).trans (primrecGtUnpair i)))
         have h2 : ∑ l, (y l : F) • (g i l : K₀) = (ϖ : F) • (b : K₀) := (map_sum (B i).val _ _).symm.trans
           (congrArg (B i).val hb)
         have h3 : (∑ l, ((y l : F) / ϖ) • G l) / θ i ^ 2 = b := by
-          rw [← inv_smul_smul₀ hAlgebraMapNeZero_2 (b : K₀), ← h2, Finset.smul_sum, Finset.sum_div]
+          rw [← inv_smul_smul₀ argumentInProof_406 (b : K₀), ← h2, Finset.smul_sum, Finset.sum_div]
           exact Finset.sum_congr rfl fun l _ => by rw [smul_smul, smul_div_assoc, div_eq_inv_mul, hg]
         exact h3 ▸ b.2
       obtain ⟨W, w1Impl, w2Impl⟩ := Ideal.image_subset_nonunits_valuationSubring (A := (B i).toSubring)

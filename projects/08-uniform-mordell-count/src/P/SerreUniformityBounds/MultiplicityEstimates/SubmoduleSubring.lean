@@ -186,11 +186,11 @@ theorem symSubmodule : CorollariesCondition_48 := by
   set χ := corollariesInProof_395 θ ![b₀, -b₀, b₀, -b₀]
   have hφ : WittVectorMvPolynomialCondition Λ η 1 φ := differentiablePeriod hθ rfl _ (by simp)
   have hχ : WittVectorMvPolynomialCondition Λ η 2 χ := differentiablePeriod hθ rfl _ (by simp [Fin.sum_univ_four])
-  have hConstantCoeffEqZero : ∀ γ i, φ (x γ i) ≠ 0 := fun γ i => (latticeIff_12 hθ _ _).2 fun j => by
+  have argumentInProof_407 : ∀ γ i, φ (x γ i) ≠ 0 := fun γ i => (latticeIff_12 hθ _ _).2 fun j => by
     fin_cases j
     · exact hpos γ i
     · exact hneg γ i
-  have hValueEqZero_20 : ∀ γ i, χ (x γ i) ≠ 0 := fun γ i => (latticeIff_12 hθ _ _).2 fun j => by
+  have argumentInProof_422 : ∀ γ i, χ (x γ i) ≠ 0 := fun γ i => (latticeIff_12 hθ _ _).2 fun j => by
     fin_cases j
     · exact hpos γ i
     · exact hneg γ i
@@ -198,7 +198,7 @@ theorem symSubmodule : CorollariesCondition_48 := by
     · exact hneg γ i
   set w : (Fin 2 → ℂ) → ℂ := fun z => φ (z 0) * φ (z 1)
   have hw : w ∈ specialisesLeLogHeight Λ η 1 := Submodule.subset_span ⟨φ, φ, hφ, hφ, rfl⟩
-  have hw0 : ∀ γ, w (x γ) ≠ 0 := fun γ => mul_ne_zero (hConstantCoeffEqZero γ 0) (hConstantCoeffEqZero γ 1)
+  have hw0 : ∀ γ, w (x γ) ≠ 0 := fun γ => mul_ne_zero (argumentInProof_407 γ 0) (argumentInProof_407 γ 1)
   have hPowEqPowNonneg_9 : ∀ n, w ^ n ∈ specialisesLeLogHeight Λ η n := fun n => by
     induction n with
     | zero => exact pow_zero w ▸ Submodule.subset_span ⟨_, _, oneGt_6, oneGt_6, (mul_one 1).symm⟩
@@ -247,7 +247,7 @@ theorem symSubmodule : CorollariesCondition_48 := by
     refine ⟨2, _, ⟨_, algebraMapIff_8 hψs hχ i, rfl⟩, ?_, ?_⟩
     · simp [constantCoeffIdentity_7, finsuppSingle_55]
     · simp only [map_mul, map_pow, constantCoeffIdentity_7]
-      exact mul_ne_zero (mul_ne_zero (differentiableOnInProof_13 _ (Finset.mem_singleton_self _) hi) (hValueEqZero_20 γ i.rev)) (pow_ne_zero 2 (hPolynomialGtAlgebraMap γ))
+      exact mul_ne_zero (mul_ne_zero (differentiableOnInProof_13 _ (Finset.mem_singleton_self _) hi) (argumentInProof_422 γ i.rev)) (pow_ne_zero 2 (hPolynomialGtAlgebraMap γ))
   have gen : ∀ γ i, ∃ n, ∃ v ∈ V n, ∃ d : ℂ, d ≠ 0 ∧ v γ ∈ maximalIdeal (subringInProof_51 ℂ) ∧
       v γ - d • X i ∈ maximalIdeal (subringInProof_51 ℂ) ^ 2 := by
     intro γ i
@@ -262,7 +262,7 @@ theorem symSubmodule : CorollariesCondition_48 := by
     refine ⟨2, _, ⟨_, algebraMapIff_8 hψs hχ i, rfl⟩, deriv ψ (x γ i) * constantCoeff (G * W γ ^ 2),
       mul_ne_zero hψ' ?_, ?_, ?_⟩
     · simp only [G, map_mul, map_pow, constantCoeffIdentity_7]
-      exact mul_ne_zero (hValueEqZero_20 γ i.rev) (pow_ne_zero 2 (hPolynomialGtAlgebraMap γ))
+      exact mul_ne_zero (argumentInProof_422 γ i.rev) (pow_ne_zero 2 (hPolynomialGtAlgebraMap γ))
     · rw [matrixInProof_954, mul_assoc]
       exact Ideal.mul_mem_right _ _ (isLocalRingIff_2.2 hF0)
     · rw [matrixInProof_954, mul_assoc]

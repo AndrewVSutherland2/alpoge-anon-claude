@@ -78,7 +78,7 @@ theorem powEqOne_63 (cm : FiniteDimensionalStarCondition E) (σ : valuationSubri
     exact ⟨by by_contra! h; nlinarith, by linear_combination 4 * (ρ l).re * k⟩
   · obtain ⟨u, v⟩ := abs_lt.1 (powBoundInProof_8 ρ p)
     exact ⟨by by_contra! h; nlinarith, by linear_combination 4 * (ρ l).re * k⟩
-theorem existsFullValuationSubring (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ pts L) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (F : P.ConjugatesCommute) (σ₀ : valuationSubringArithmeticAction) (i : Fin r) {x : ℂ} (x1 : x ∈ E)
+theorem existsFullValuationSubring (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ periodPoints L) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (F : P.ConjugatesCommute) (σ₀ : valuationSubringArithmeticAction) (i : Fin r) {x : ℂ} (x1 : x ∈ E)
     (x2Impl : star x = x) (powBoundInProof_2 : 0 < (σ₀ (P.c i)).re → 1 < (σ₀ (P.c i)).re * (σ₀ x).re ^ 2)
     (powBoundInProof_8 : ∀ ρ, ¬ valuationSubringInProof E ρ σ₀ → |(ρ (P.c i)).re * (ρ x).re ^ 2| < 1) {Q Q' : MatrixMvPolynomialCondition n ℂ → Prop} (q0 : ∀ j, Q (P.e j) ∧ Q (P.f j))
     (q1Impl : ∀ v, Q v → Q' v ∧ Q' (X L ((P.c i * x) • P.f i) (X L ((x * (1 - P.c i * x ^ 2)⁻¹) • P.e i) v))) :

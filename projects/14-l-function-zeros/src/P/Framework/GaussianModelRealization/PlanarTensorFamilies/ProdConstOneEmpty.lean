@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.DetEqFromColsMul
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.GlueMul
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.FamilyTimesSingleTensor
 
 @[expose] public section
@@ -8,18 +8,18 @@ public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.FamilyTi
 open Finset
 noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.ProdConstOnePropextTheory
-open mvPolynomialMatrix
+open PlanarTensorFamily
 open Flat (Vleft)
 variable {A B M ι κ : Type} [Fintype M] [Fintype ι] [Fintype κ] (F : Flat) {s G R : ℝ}
 
-theorem zModBound_30 (a : kroneckerMapTraceEnd) (v₀ : a.V) (c : a.X v₀ → M) [Nonempty M] (Y : M → kroneckerMapTraceEnd) (hY : ∀ m, (Y
+theorem zModBound_30 (a : WeightedLabelledTensor) (v₀ : a.V) (c : a.X v₀ → M) [Nonempty M] (Y : M → WeightedLabelledTensor) (hY : ∀ m, (Y
     m).T ≠ 0)
     (hR : 0 ≤ R) (hq : ∀ m v, dist ((Y m).y v) (a.y v₀) ≤ R) (hG : 0 < G) : (a.recInl_2 v₀ c Y).ex F
         G ≤
-      (a.recInProof_3 v₀ fun x => (Y (c x)).zMod_7 F).ex F G * Real.exp (Real.pi * R * Real.log (Fintype.card
+      (a.recInProof_3 v₀ fun x => (Y (c x)).flatValue F).ex F G * Real.exp (Real.pi * R * Real.log (Fintype.card
           M) / G) := by
   classical
-  have key := kroneckerMapTraceEnd.zModBound_8 F a {v₀}
+  have key := WeightedLabelledTensor.zModBound_8 F a {v₀}
     (Function.update (β := fun v => a.X v → M) (fun _ _ => Classical.arbitrary M) v₀ c)
     (fun _ _ u hu w hw => by rw [mem_singleton.1 hu, mem_singleton.1 hw]) (mem_singleton_self v₀) Y
         hY hG
@@ -33,22 +33,22 @@ theorem zModBound_30 (a : kroneckerMapTraceEnd) (v₀ : a.V) (c : a.X v₀ → M
     · exact hq m v
   have h0 := vleftNonneg fun v : ({v₀} : Finset a.V) => a.y v
   have hl := Real.log_natCast_nonneg (Fintype.card M)
-  refine key.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (kroneckerMapTraceEnd.valueNonneg_16 ..))
+  refine key.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (WeightedLabelledTensor.valueNonneg_16 ..))
   exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right (by linarith) hl) hG.le
 
 open Classical in
-def hidImpl (Y : M → kroneckerMapTraceEnd) : mvPolynomialMatrix M where
+def hidImpl (Y : M → WeightedLabelledTensor) : PlanarTensorFamily M where
   L := Σ m, (Y m).V
   X p := Option ((Y p.1).X p.2)
-  T m := kroneckerMapTraceEnd.recInProof (X := fun m => (Y m).X) m (Y m).T
+  T m := WeightedLabelledTensor.recInProof (X := fun m => (Y m).X) m (Y m).T
   d p := (Y p.1).y p.2
   wt p o := o.elim 0 ((Y p.1).wt p.2)
-  finsuppStrictBound := 0
+  weightOffset := 0
 
-def supIdentity_18 (Y : M → kroneckerMapTraceEnd) (m : M) (y : ∀ v, (Y m).X v) : ∀ p, (hidImpl Y).X p :=
+def supIdentity_18 (Y : M → WeightedLabelledTensor) (m : M) (y : ∀ v, (Y m).X v) : ∀ p, (hidImpl Y).X p :=
   fun p => supIdentity (fun m => endInProof_10 (Y m)) m y (some p)
 
-theorem aevalIdentityIdentity_62 (Y : M → kroneckerMapTraceEnd) (m : M) (z) : (hidImpl Y).T m z = ∑ y, aevalIdentity_3 (z = supIdentity_18 Y m y) * (Y m).T y :=
+theorem aevalIdentityIdentity_62 (Y : M → WeightedLabelledTensor) (m : M) (z) : (hidImpl Y).T m z = ∑ y, aevalIdentity_3 (z = supIdentity_18 Y m y) * (Y m).T y :=
     by
   have key := supIdentityIdentity_2 (fun m => endInProof_10 (Y m)) (m, ()) fun | none => m | some p => z p
   refine ((ite_eq_left rfl).symm.trans key).trans (sum_congr rfl fun y _ => ?_)
@@ -57,26 +57,26 @@ theorem aevalIdentityIdentity_62 (Y : M → kroneckerMapTraceEnd) (m : M) (z) : 
   funext o
   cases o <;> rfl
 
-theorem supIdentityIdentity_17 (Y : M → kroneckerMapTraceEnd) (m : M) (y) : (Y m).finsuppStrictBound + (hidImpl Y).supportLeUniv (supIdentity_18 Y m y) = (Y m).supportLeUniv y
+theorem supIdentityIdentity_17 (Y : M → WeightedLabelledTensor) (m : M) (y) : (Y m).weightOffset + (hidImpl Y).totalWeight (supIdentity_18 Y m y) = (Y m).totalWeight y
     := by
-  have h := Fintype.sum_option fun o => (detEqFromCols fun m => endInProof_10 (Y m)).wt o (supIdentity _ m y o)
+  have h := Fintype.sum_option fun o => (glue fun m => endInProof_10 (Y m)).wt o (supIdentity _ m y o)
   refine Eq.trans ?_ (supIdentityIdentity_3 (a := fun m => endInProof_10 (Y m)) y)
   exact (add_assoc ..).symm.trans (congrArg (· + (0 : ℝ)) h.symm)
 
-theorem addIdentity_224 (a : ι → mvPolynomialMatrix A) (g : ι → ℝ) (z) :
-    (detEqFromCols fun i => (a i).up (g i)).supportLeUniv z = (detEqFromCols a).supportLeUniv z + g (z none) := by
-  have h1 := Fintype.sum_option fun o => (detEqFromCols fun i => (a i).up (g i)).wt o (z o)
-  have h2 := Fintype.sum_option fun o => (detEqFromCols a).wt o (z o)
+theorem addIdentity_224 (a : ι → PlanarTensorFamily A) (g : ι → ℝ) (z) :
+    (glue fun i => (a i).up (g i)).totalWeight z = (glue a).totalWeight z + g (z none) := by
+  have h1 := Fintype.sum_option fun o => (glue fun i => (a i).up (g i)).wt o (z o)
+  have h2 := Fintype.sum_option fun o => (glue a).wt o (z o)
   refine (add_zero _).trans (h1.trans (Eq.symm ?_))
   exact (congrArg (· + g (z none)) ((add_zero _).trans h2)).trans (add_right_comm ..)
 
-variable (a : ι → mvPolynomialMatrix A) (c : ι → M) (Y : M → kroneckerMapTraceEnd)
+variable (a : ι → PlanarTensorFamily A) (c : ι → M) (Y : M → WeightedLabelledTensor)
 
-def comapIdentity_2 : mvPolynomialMatrix (ι × A) := ((detEqFromCols fun i => (a i).up (Y (c i)).finsuppStrictBound).mul (hidImpl Y)).comap fun ω => (ω, c
+def comapIdentity_2 : PlanarTensorFamily (ι × A) := ((glue fun i => (a i).up (Y (c i)).weightOffset).mul (hidImpl Y)).comap fun ω => (ω, c
     ω.1)
 
-theorem detEqFromCols_mulConst_loc (hc : ∀ i j, (Y (c j)).V → c j = c i → j = i) :
-    (detEqFromCols fun i => mulConst (a i) (Y (c i))).Loc (comapIdentity_2 a c Y) := by
+theorem glue_mulConst_loc (hc : ∀ i j, (Y (c j)).V → c j = c i → j = i) :
+    (glue fun i => mulConst (a i) (Y (c i))).Loc (comapIdentity_2 a c Y) := by
   refine locInProof_27 (e := comapIdentity_2 a c Y)
     (fun i y => Sum.rec (supIdentity a i fun l => y (.inl l)) (supIdentity_18 Y (c i) fun v => y (.inr v))) (fun ω
         x => ?_)
@@ -93,10 +93,10 @@ theorem detEqFromCols_mulConst_loc (hc : ∀ i j, (Y (c j)).V → c j = c i → 
     refine ⟨fun h => funext ?_, by rintro rfl; exact ⟨rfl, rfl⟩⟩
     rintro (l | l)
     exacts [congrFun h.1 l, congrFun h.2 l]
-  · refine Eq.ge ((inlIdentity_4 (detEqFromCols fun i => (a i).up (Y (c i)).finsuppStrictBound) (hidImpl Y) _).trans ?_)
-    refine (congrArg (· + _) (addIdentity_224 a (fun i => (Y (c i)).finsuppStrictBound) (supIdentity a i fun l => y (.inl
+  · refine Eq.ge ((inlIdentity_4 (glue fun i => (a i).up (Y (c i)).weightOffset) (hidImpl Y) _).trans ?_)
+    refine (congrArg (· + _) (addIdentity_224 a (fun i => (Y (c i)).weightOffset) (supIdentity a i fun l => y (.inl
         l)))).trans ?_
-    exact (add_assoc ..).trans ((congrArg₂ (· + ·) (supIdentityIdentity_3 _) (supIdentityIdentity_17 ..)).trans (supportLeUniv_mulConst
+    exact (add_assoc ..).trans ((congrArg₂ (· + ·) (supIdentityIdentity_3 _) (supIdentityIdentity_17 ..)).trans (totalWeight_mulConst
         ..).symm)
   · rintro (_ | ⟨i, l | v⟩) x x' h
     exacts [h (.inl none) rfl, h (.inl (some ⟨i, l⟩)) rfl, h (.inr ⟨c i, v⟩) rfl]
@@ -107,9 +107,9 @@ theorem detEqFromCols_mulConst_loc (hc : ∀ i j, (Y (c j)).V → c j = c i → 
 
 variable [Fintype A] [Fintype B]
 
-theorem comapIdentityZXCondition (t : mvPolynomialMatrix B) (k : B → ι × A → ℚ) :
-    (integralIdentityIdentity_2 s t (comapIdentity_2 a c Y) k).ZXCondition ((integralIdentityIdentity_2 s t (detEqFromCols a) k).recInl_2 (.inr none) c Y) := by
-  refine kroneckerMapTraceEnd.ZXCondition.of_pullback
+theorem comapIdentityZXCondition (t : PlanarTensorFamily B) (k : B → ι × A → ℚ) :
+    (kernelPairing s t (comapIdentity_2 a c Y) k).ZXCondition ((kernelPairing s t (glue a) k).recInl_2 (.inr none) c Y) := by
+  refine WeightedLabelledTensor.ZXCondition.of_pullback
     (fun | .inl (.inl l) => .inl l | .inl (.inr l) => .inr (.inl l) | .inr p => .inr (.inr p)) ?_
     (fun _ _ => 1) (fun | .inl (.inl _) => id | .inl (.inr _) => id | .inr _ => id) (fun z => ?_)
         fun z _ => ?_
@@ -125,62 +125,62 @@ theorem comapIdentityZXCondition (t : mvPolynomialMatrix B) (k : B → ι × A �
   · refine Eq.le ((inlIdentity_5 ..).trans (Eq.symm ((IteNeRightIffFlatTheory.inlIdentity_14 ..).trans
       ((congrArg (· + _) (inlIdentity_5 ..)).trans ?_))))
     refine (add_assoc ..).trans (congrArg _ (Eq.symm ((inlIdentity_4 _ (hidImpl Y) _).trans ?_)))
-    exact (congrArg (· + _) (addIdentity_224 a (fun i => (Y (c i)).finsuppStrictBound) _)).trans
+    exact (congrArg (· + _) (addIdentity_224 a (fun i => (Y (c i)).weightOffset) _)).trans
       ((add_assoc ..).trans (congrArg _ (congrArg _ (add_zero _))))
 
-theorem ex_mul_le_ex_up_val [Nonempty M] (t : mvPolynomialMatrix B) (k : B → ι × A → ℚ) (hc : ∀ i j, (Y (c j)).V → c j
+theorem ex_mul_le_ex_up_val [Nonempty M] (t : PlanarTensorFamily B) (k : B → ι × A → ℚ) (hc : ∀ i j, (Y (c j)).V → c j
     = c i → j = i)
     (hY : ∀ m, (Y m).T ≠ 0) (hR : 0 ≤ R) (hq : ∀ m v, ‖(Y m).y v‖ ≤ R) (hG : 0 < G) :
-    (integralIdentityIdentity_2 s t (detEqFromCols fun i => mulConst (a i) (Y (c i))) k).ex F G ≤
-      (integralIdentityIdentity_2 s t (detEqFromCols fun i => (a i).up ((Y (c i)).zMod_7 F)) k).ex F G *
+    (kernelPairing s t (glue fun i => mulConst (a i) (Y (c i))) k).ex F G ≤
+      (kernelPairing s t (glue fun i => (a i).up ((Y (c i)).flatValue F)) k).ex F G *
         Real.exp (Real.pi * R * Real.log (Fintype.card M) / G) := by
-  have argumentInProof_27 : ((integralIdentityIdentity_2 s t (detEqFromCols a) k).recInProof_3 (.inr none) fun x => (Y (c x)).zMod_7 F).ZXCondition
-      (integralIdentityIdentity_2 s t (detEqFromCols fun i => (a i).up ((Y (c i)).zMod_7 F)) k) := by
-    refine kroneckerMapTraceEnd.ZXCondition.of_pullback id (fun _ => rfl) (fun _ _ => 1) (fun _ => id) (fun z => ?_) fun z _ =>
+  have argumentInProof_27 : ((kernelPairing s t (glue a) k).recInProof_3 (.inr none) fun x => (Y (c x)).flatValue F).ZXCondition
+      (kernelPairing s t (glue fun i => (a i).up ((Y (c i)).flatValue F)) k) := by
+    refine WeightedLabelledTensor.ZXCondition.of_pullback id (fun _ => rfl) (fun _ _ => 1) (fun _ => id) (fun z => ?_) fun z _ =>
         ?_
     · rw [prod_const_one, one_mul]
       rfl
     · refine ((IteNeRightIffFlatTheory.addIdentity_138 ..).trans ((congrArg (· + _) (inlIdentity_5 ..)).trans
         ((add_assoc ..).trans ?_))).le
-      exact Eq.symm ((inlIdentity_5 ..).trans (congrArg _ (addIdentity_224 a (fun i => (Y (c i)).zMod_7 F) _)))
-  have step := (shiftUncurry (s := s) (Loc.reflImpl t) (detEqFromCols_mulConst_loc a c Y hc) k).evalDistinct.trans (comapIdentityZXCondition a
+      exact Eq.symm ((inlIdentity_5 ..).trans (congrArg _ (addIdentity_224 a (fun i => (Y (c i)).flatValue F) _)))
+  have step := (shiftUncurry (s := s) (Loc.reflImpl t) (glue_mulConst_loc a c Y hc) k).evalDistinct.trans (comapIdentityZXCondition a
       c Y t k)
-  have isOpenMemTarget := zModBound_30 F (integralIdentityIdentity_2 s t (detEqFromCols a) k) (.inr none) c Y hY hR
+  have isOpenMemTarget := zModBound_30 F (kernelPairing s t (glue a) k) (.inr none) c Y hY hR
     (fun m v => (dist_zero_right _).trans_le (hq m v)) hG
   exact ((step.sumLeCard F hG).trans isOpenMemTarget).trans
-    (mul_le_mul_of_nonneg_right (kroneckerMapTraceEnd.ZXCondition.sumLeCard F argumentInProof_27 hG) (Real.exp_pos _).le)
+    (mul_le_mul_of_nonneg_right (WeightedLabelledTensor.ZXCondition.sumLeCard F argumentInProof_27 hG) (Real.exp_pos _).le)
 
-private def ackMembership : kroneckerMapTraceEnd := { kroneckerMapTraceEnd.mvPolynomialIdentity Unit (Empty.elim : Empty → EuclideanPlane) with T := fun _ => 1 }
+private def ackMembership : WeightedLabelledTensor := { WeightedLabelledTensor.mvPolynomialIdentity Unit (Empty.elim : Empty → EuclideanPlane) with T := fun _ => 1 }
 
-private theorem zXCondition_mul_unit (e : mvPolynomialMatrix A) : e.ZXCondition (mulConst e ackMembership) := by
+private theorem zXCondition_mul_unit (e : PlanarTensorFamily A) : e.ZXCondition (mulConst e ackMembership) := by
   refine ZXCondition.of_pullback (Sum.elim id Empty.elim) (Sum.rec (fun _ => rfl) fun v => v.elim)
     (fun l => Or.inr ⟨.inl l, rfl⟩) (fun _ _ => 1) (Sum.rec (fun _ => id) fun v => v.elim) (fun ω z
         => ?_)
     fun ω z _ => ?_
   · rw [prod_const_one, one_mul]
     exact (mul_one _).symm
-  · exact Eq.ge ((supportLeUniv_mulConst ..).trans ((congrArg _ ((add_zero _).trans sum_const_zero)).trans
+  · exact Eq.ge ((totalWeight_mulConst ..).trans ((congrArg _ ((add_zero _).trans sum_const_zero)).trans
       (add_zero _)))
 
 omit [Fintype A] in
-private theorem addIdentity_22 (e : mvPolynomialMatrix A) (c c' : ℝ) : (e.up c).up c' = e.up (c + c') :=
-  congrArg (fun w => { e with finsuppStrictBound := w }) (add_assoc ..)
+private theorem addIdentity_22 (e : PlanarTensorFamily A) (c c' : ℝ) : (e.up c).up c' = e.up (c + c') :=
+  congrArg (fun w => { e with weightOffset := w }) (add_assoc ..)
 
-theorem adjoinIdentityBound_5 {r r' : mvPolynomialMatrix A} {Y : kroneckerMapTraceEnd} (h : r'.ZXCondition (mulConst r Y)) (hY : Y.T ≠ 0) (hR : 0
+theorem adjoinIdentityBound_5 {r r' : PlanarTensorFamily A} {Y : WeightedLabelledTensor} (h : r'.ZXCondition (mulConst r Y)) (hY : Y.T ≠ 0) (hR : 0
     ≤ R)
-    (hq : ∀ v, ‖Y.y v‖ ≤ R) (hG : 0 < G) (w : ℝ) (b : κ → mvPolynomialMatrix A) (a : ι → mvPolynomialMatrix A) (m : Matrix
+    (hq : ∀ v, ‖Y.y v‖ ≤ R) (hG : 0 < G) (w : ℝ) (b : κ → PlanarTensorFamily A) (a : ι → PlanarTensorFamily A) (m : Matrix
         (Option κ) ι ℚ) :
     (adjoinIdentity s (fun o => o.elim (r'.up w) b) a m).ex F G ≤
-      (adjoinIdentity s (fun o => o.elim (r.up (w + Y.zMod_7 F)) b) a m).ex F G * Real.exp (Real.pi * R *
+      (adjoinIdentity s (fun o => o.elim (r.up (w + Y.flatValue F)) b) a m).ex F G * Real.exp (Real.pi * R *
           Real.log 2 / G) := by
   have h1 : ackMembership.T ≠ 0 := Function.ne_iff.2 ⟨fun _ => (), one_ne_zero⟩
-  have h2 : ackMembership.zMod_7 F = 0 := IteNeRightIffFlatTheory.subsingletonElimEq F ⟨Empty.elim⟩ h1
+  have h2 : ackMembership.flatValue F = 0 := IteNeRightIffFlatTheory.subsingletonElimEq F ⟨Empty.elim⟩ h1
   have key := ex_mul_le_ex_up_val F (s := -s) (fun o : Option κ => o.elim (r.up w) b) Option.isSome
-    (fun μ => cond μ ackMembership Y) (detEqFromCols a) (fun α β => aevalIdentity_3 (β.2 = α.2) * m β.1 α.1)
+    (fun μ => cond μ ackMembership Y) (glue a) (fun α β => aevalIdentity_3 (β.2 = α.2) * m β.1 α.1)
     (by rintro (_ | i) (_ | j) v hvImpl; exacts [rfl, v.elim, absurd hvImpl Bool.false_ne_true, v.elim])
     (by rintro (_ | _); exacts [hY, h1]) hR (by rintro (_ | _) v; exacts [hq v, v.elim]) hG
   rw [← addZeroFinCasesGt, ← addZeroFinCasesGt, Fintype.card_bool, Nat.cast_ofNat] at key
-  rw [adjoinIdentityEqAevalIdentity, adjoinIdentityEqAevalIdentity, kroneckerMapTraceEnd.expIdentity_8, kroneckerMapTraceEnd.expIdentity_8, mul_assoc]
+  rw [adjoinIdentityEqAevalIdentity, adjoinIdentityEqAevalIdentity, WeightedLabelledTensor.expIdentity_8, WeightedLabelledTensor.expIdentity_8, mul_assoc]
   refine mul_le_mul_of_nonneg_left (((zXCondition_4 (relationReflTransGen ?_) (ZXCondition.reflImpl _) _).sumLeCard F hG).trans
       (key.trans
     (mul_le_mul_of_nonneg_right ((zXCondition_4 (relationReflTransGen ?_) (ZXCondition.reflImpl _) _).sumLeCard F hG) (Real.exp_pos
@@ -190,6 +190,6 @@ theorem adjoinIdentityBound_5 {r r' : mvPolynomialMatrix A} {Y : kroneckerMapTra
     exacts [up_mulConst r Y w ▸ h.up le_rfl, zXCondition_mul_unit _]
   · rintro (_ | k)
     · exact addIdentity_22 r w _ ▸ ZXCondition.reflImpl _
-    · simpa [mvPolynomialMatrix.up, h2] using ZXCondition.reflImpl (b k)
+    · simpa [PlanarTensorFamily.up, h2] using ZXCondition.reflImpl (b k)
 
 end ArithmeticProofFramework.FlatRealization.ProdConstOnePropextTheory

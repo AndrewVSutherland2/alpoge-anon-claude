@@ -105,7 +105,7 @@ theorem oneLeValuation (c : MatrixDimDimData ζ R 1000 φ) (mp : Set.MapsTo φ (
   obtain ⟨ι₀, h₀⟩ := ac.polynomialMvPolynomial
   have NumberFieldSubalgebraCondition : S ≤ Z := (ValInvImpTheory.powIdentity_2 le_rfl).trans hZImpl
   refine ⟨(· ∈ y '' submoduleInProof_39 a), fun δ hδ => ?_, fun x u => ?_⟩
-  · have auImpl : ArithmeticActionCondition_2 D.L D.y₀ δ⁻¹ := (((PureShimura.L.canonicalHeights D M).1 _).1 (inv_mem hδ)).1
+  · have auImpl : IsAut D.L D.y₀ δ⁻¹ := (((PureShimura.L.canonicalHeights D M).1 _).1 (inv_mem hδ)).1
     have gMemIdeal := fun z (u : z ∈ submoduleInProof_39 a) => p.2.1 (linearIndependentIff (powBoundCastInjective u))
     refine ⟨a, (constantSizeCInProof.trans MvPolynomialTotalDegreeCondition_18).trans NumberFieldSubalgebraCondition, fun z => arithmeticAction δ⁻¹ (y z), fun z i => f (eeImpl z) (ι (ι₀ i)),
       fun x ⟨z, u, k⟩ => ⟨z, u, (congrArg (arithmeticAction δ⁻¹) k).trans (ExistsLtCardFiberOfNsmulLtCardOfTheory.bkImpl δ x)⟩, fun z u => ⟨TorCondition.aevalMemO auImpl (gMemIdeal z u), fun i => ?_,
@@ -122,7 +122,7 @@ theorem oneLeValuation (c : MatrixDimDimData ζ R 1000 φ) (mp : Set.MapsTo φ (
       rw [← (e w v.2).2, ExistsLtCardFiberOfNsmulLtCardOfTheory.inj _ h, (e z (linearIndependentIff (powBoundCastInjective u))).2]
     · have CoeffConstantZeroCondition := NumberFieldSubalgebraCondition.trans hb
       obtain ⟨L₁, l1, l2Impl, expLeNorm, logLeMul, addBound_3⟩ := LtAckRightAckMonoRightTheory.sMemEval SiegelOptimalBounds.BallEvalCondition_2.smoothIdealSubring SiegelOptimalBounds.BallEvalCondition_2.cardCondition_17 SiegelOptimalBounds.BallEvalCondition_2.idealIffMono logHeightBound elimInProof_5 (matrixDim_5 toSubringInProof (ValInvImpTheory.powIdentity_2 le_rfl))
-        le_rfl (κ := isKillingDistinct D.L ℂ) (le_trans B CoeffConstantZeroCondition) ((matrixInProof_60.trans MvPolynomialTotalDegreeCondition_18).trans CoeffConstantZeroCondition) (oneLtValuation.mono (MvPolynomialTotalDegreeCondition_18.trans CoeffConstantZeroCondition) subset_rfl)
+        le_rfl (κ := killingMatrix D.L ℂ) (le_trans B CoeffConstantZeroCondition) ((matrixInProof_60.trans MvPolynomialTotalDegreeCondition_18).trans CoeffConstantZeroCondition) (oneLtValuation.mono (MvPolynomialTotalDegreeCondition_18.trans CoeffConstantZeroCondition) subset_rfl)
         (fun i => (elimMono i).mono (MvPolynomialTotalDegreeCondition_18.trans CoeffConstantZeroCondition) subset_rfl fun _ _ => rfl) (LtAckRightAckMonoRightTheory.castLeDim minpolyIdentity (hZImpl.trans hb))
         (appendGt K p (fun z u => (e z u).1) fr oneLtValuation hψ (((ValInvImpTheory.ad B (ValInvImpTheory.ad B (ValInvImpTheory.coeffEqSupport B (by decide)) (ValInvImpTheory.powIdentity_2 MvPolynomialTotalDegreeCondition_18)) (ValInvImpTheory.powIdentity_2 matrixOfApply)).trans hZImpl).trans hb))
         (PureShimura.L.detNeZero D.mem) fun i k => ((valuationSubringInProof.aevalEqEval (u := fun z => ψ (y z)) (hHasStrictFDerivAtGt i k) fun t => valuationSubringInProof.totalDegreeEqC ⟨ι t, fun z u => hψ z u t⟩).mono

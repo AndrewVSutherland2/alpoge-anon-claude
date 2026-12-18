@@ -44,7 +44,7 @@ theorem fullGtFam {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamily
     (hc : ∀ i, (c i : ℝ) + r + ρ₀ i ≤ sc.T ^ (1 / 1000 : ℝ)) {g : Fin k → Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0}
     (hst : ∀ i α, MeasurableCondition sc.n (g i α)) (hg : ∀ i α m μ, g i α m μ ≤ 1)
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) {Q : Fin k → Φ × Fin (r + 1) → ℕ} [∀ i α, NeZero (Q i α)]
-    (differentiableOnEqExp : ∀ i α, Real.log (Q i α) ≤ sc.T ^ (1 / 1000 : ℝ))
+    (argumentInProof_397 : ∀ i α, Real.log (Q i α) ≤ sc.T ^ (1 / 1000 : ℝ))
     {Q' : Φ × Fin (r + 1) → ℕ} [∀ α, NeZero (Q' α)] (J : ∀ i α, w.AtTopMeasureCondition sc (Q i α) (g i α))
     (hQ : ∀ i α β, 3 ^ r * (r + 1) * (Q' β : ℝ) * sc.T ^ 10 ≤ Q i α)
     (hQ' : ∀ α, 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' α) {o : ℝ}
@@ -65,7 +65,7 @@ theorem fullGtFam {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamily
   have h6Impl : 0 ≤ ResidueFamilyEstimates.oneInProof sc 6 := Real.rpow_nonneg hT0Impl.le _
   have hLogLeR_2 : ∀ i, FamilyOperations.RationalPointInProof (FamImpl.smul (c i) (evalIdentity_2 Q' (nd i) (ρ₀ i) (famZMod (ρ₀ i) (J i))))
       (sc.G ^ 4) (sc.G ^ 20) (1 / sc.T) := fun i =>
-    MeasureTheoryBigOperatorsTheory_2.rationalPointFam hscImpl (nd i) (hnd i) (c i) (ρ₀ i) (hc i) (J i) (hQ i) hQ' (differentiableOnEqExp i) hnm
+    MeasureTheoryBigOperatorsTheory_2.rationalPointFam hscImpl (nd i) (hnd i) (c i) (ρ₀ i) (hc i) (J i) (hQ i) hQ' (argumentInProof_397 i) hnm
   have hred := MeasureTheoryBigOperatorsTheory_2.coreLeDist hscImpl hν hk hkT hptImpl heightLeFinrank t htT realInProof_49 R isOfFinAddOrderInProof_5 hΛ _ ho hLogLeR_2 X hX
   have hρ : ∀ i, (r : ℝ) + ρ₀ i ≤ sc.T ^ (1 / 1000 : ℝ) := by
     intro i
@@ -73,7 +73,7 @@ theorem fullGtFam {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamily
     have h2 := (c i).2
     linarith
   have hsh := fun i (_ : i ∈ (Finset.univ : Finset (Fin k))) =>
-    fullGtCore_2 hscImpl (nd i) (hnd i) (ρ₀ i) (hρ i) (J i) (hst i) (hg i) (hQ i) hQ' (differentiableOnEqExp i) hnm X hX
+    fullGtCore_2 hscImpl (nd i) (hnd i) (ρ₀ i) (hρ i) (J i) (hst i) (hg i) (hQ i) hQ' (argumentInProof_397 i) hnm X hX
   have hallImpl := TotalDegreeRegularCondition.inductionOnEmptyMem sc.ω Finset.univ (fun _ => ResidueFamilyEstimates.oneInProof sc 5) _ hsh
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω hallImpl hred) ?_ ?_
   · rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
@@ -111,7 +111,7 @@ theorem fullGtFam {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamily
       rw [div_le_iff₀ hk0Impl]
       linarith
     have hLogIdentity_12 : 20 / (t : ℝ) ≤ 20 / sc.T := div_le_div_of_nonneg_left (by norm_num) hT0Impl htT
-    have memComplSingletonIff : 20 / sc.T = 20 * (1 / sc.T) := by ring
+    have argumentInProof_436 : 20 / sc.T = 20 * (1 / sc.T) := by ring
     have h10Impl : 10 / sc.T = 10 * (1 / sc.T) := by ring
     refine le_trans (hInjBound y _ hZImpl) ?_
     beta_reduce
@@ -127,7 +127,7 @@ theorem famGt_6 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyEs
     (hc : ∀ i, (c i : ℝ) + r + ρ₀ i ≤ sc.T ^ (1 / 1000 : ℝ)) {g : Fin k → Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0}
     (hst : ∀ i α, MeasurableCondition sc.n (g i α)) (hg : ∀ i α m μ, g i α m μ ≤ 1)
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) {Q : Fin k → Φ × Fin (r + 1) → ℕ} [∀ i α, NeZero (Q i α)]
-    (differentiableOnEqExp : ∀ i α, Real.log (Q i α) ≤ sc.T ^ (1 / 1000 : ℝ))
+    (argumentInProof_397 : ∀ i α, Real.log (Q i α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (J : ∀ i α, w.AtTopMeasureCondition sc (Q i α) (g i α)) (q₀ : ℕ) [NeZero q₀]
     (hQ : ∀ i α, 3 ^ r * (r + 1) * (q₀ : ℝ) * sc.T ^ 10 ≤ Q i α) (hq₀ : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * q₀)
     {o : ℝ} (hPrimrecSuccIdentity : o ≤ 1 / 100) (ho : ∀ i, CoeffCondition_3 (FamImpl.smul (c i) (evalIdentity_2 (fun _ => q₀) (nd i) (ρ₀ i) (famZMod (ρ₀ i) (J i)))) (R / t) o)
@@ -159,12 +159,12 @@ theorem famGt_6 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyEs
     have hle : (q₀ : ℝ) ≤ Q ⟨0, hk0Impl⟩ α := by
       have h1 := hQ ⟨0, hk0Impl⟩ α
       nlinarith [mul_le_mul_of_nonneg_left hfac (by linarith : (0 : ℝ) ≤ q₀)]
-    exact (Real.log_le_log (by linarith) hle).trans (differentiableOnEqExp ⟨0, hk0Impl⟩ α)
+    exact (Real.log_le_log (by linarith) hle).trans (argumentInProof_397 ⟨0, hk0Impl⟩ α)
   have hS := fullGtFam (Q' := fun _ => q₀) hscImpl hν hk hkT hptImpl heightLeFinrank t htT realInProof_49 R isOfFinAddOrderInProof_5 hΛ nd hnd c ρ₀ hc hst hg
-    hnm differentiableOnEqExp J (fun i α _ => hQ i α) (fun _ => hq₀) ho
+    hnm argumentInProof_397 J (fun i α _ => hQ i α) (fun _ => hq₀) ho
   obtain ⟨hTS, hTR⟩ := MeasureTheoryBigOperatorsTheory_2.fullGtCore hscImpl q₀ c' hc' hst' ha' J' hnm hq₀ hlq
   have hLogLeR_2 := fun i => MeasureTheoryBigOperatorsTheory_2.rationalPointFam (Q' := fun _ => q₀) hscImpl (nd i) (hnd i) (c i) (ρ₀ i) (hc i) (J i)
-    (fun α _ => hQ i α) (fun _ => hq₀) (differentiableOnEqExp i) hnm
+    (fun α _ => hQ i α) (fun _ => hq₀) (argumentInProof_397 i) hnm
   have subfieldInvFun := MeasureTheoryBigOperatorsTheory_2.rationalPoint_3 hscImpl hν hk hkT hptImpl heightLeFinrank t htT realInProof_49 R isOfFinAddOrderInProof_5 _ ho hLogLeR_2
   have hτ : 0 < sc.τ / sc.T := div_pos sc.valuePos_2 hT0Impl
   have tendstoAtTop_25 : sc.τ / sc.T ≤ sc.τ := div_le_self sc.valuePos_2.le (by linarith [sc.tEqLeSelfPowLe])
@@ -175,7 +175,7 @@ theorem famGt_6 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyEs
   have hε : ResidueFamilyEstimates.oneInProof sc 6 + 10 * o + ResidueFamilyEstimates.oneInProof sc 6 ≤ 1 / 2 := by linarith
   have hN := MeasureTheoryBigOperatorsTheory_2.maxBoundLeTrans hscImpl hΛ hτ tendstoAtTop_25 hnm hq hlq subfieldInvFun hTR hε hS hTS hSLeUniv
   refine (hN X hX).trans ?_
-  have memComplSingletonIff : 20 / sc.T = 20 * (1 / sc.T) := by ring
+  have argumentInProof_436 : 20 / sc.T = 20 * (1 / sc.T) := by ring
   linarith
 
 end ArtinLSeries.ShiftedCoefficientFamilies

@@ -75,12 +75,12 @@ private lemma iccLeAdd_7 (hmodImpl : TopologicalSpaceMvPolynomial) (U : SpaceMvP
       have h2 : B * (1 + detIdentity (U.p x)) ^ (b * (U.Δ.totalDegree + 1)) ≤ 0 :=
         mul_nonpos_of_nonpos_of_nonneg hneg (by positivity)
       linarith
-    have differentiableOnEqExp := Real.log_le_log (by positivity) hordle
+    have argumentInProof_397 := Real.log_le_log (by positivity) hordle
     rw [Real.log_mul (by positivity) (by positivity), Real.log_pow, Real.log_mul (by positivity) (by positivity),
-      Real.log_pow] at differentiableOnEqExp
+      Real.log_pow] at argumentInProof_397
     have hLogIdentity_17 : U.α x = Real.log (1 + detIdentity (U.p x)) := rfl
-    rw [← hLogIdentity_17] at differentiableOnEqExp
-    push_cast at differentiableOnEqExp
+    rw [← hLogIdentity_17] at argumentInProof_397
+    push_cast at argumentInProof_397
     by_contra hcon
     rw [not_le] at hcon
     have hb : (0 : ℝ) ≤ b := Nat.cast_nonneg b

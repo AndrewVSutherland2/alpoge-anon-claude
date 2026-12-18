@@ -162,7 +162,7 @@ theorem logBound_463 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
     have h4 := mul_le_mul_of_nonneg_right hTBound_2 hT0Impl.le
     have h5 : sc.T ^ 2 = sc.T * sc.T := sq _
     linarith
-  have differentiableOnEqExp : ∀ v, Real.log (1 + |(ν v : ℝ)|) ≤ sc.T ^ 2 := fun v =>
+  have argumentInProof_397 : ∀ v, Real.log (1 + |(ν v : ℝ)|) ≤ sc.T ^ 2 := fun v =>
     hLogEqBy_5 _ (realInProof_57 v)
   have logInProof_155 : Real.log (1 + |(s : ℝ)|) ≤ sc.T ^ 2 := hLogEqBy_5 _ realInProof_43
   set S : ℝ := 2 * (D'.sumR : ℝ) + sc.G ^ 4 + 2 with hSdef
@@ -206,7 +206,7 @@ theorem logBound_463 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
         2 * t + (existsLinearMapMkContinuous w D' sc.T + (logInProof_47 w D' sc.T + sc.G ^ 20 + 2000 * S * (2 * S / t))) / (K * sc.ω.Λ) := by
       rw [add_div]; ring
     rw [e]; exact hValueNonneg_77
-  have hmainImpl := BotEqZeroGoodReductionTheory.powLeMatrix_21 w sc.ω D' ν hCastSuccEqZMod_2 hLastEqSupportMonomial hfin' coefficientNormInProof differentiableOnEqExp s zMod_271 logInProof_155 hy hy0 ht0Impl
+  have hmainImpl := BotEqZeroGoodReductionTheory.powLeMatrix_21 w sc.ω D' ν hCastSuccEqZMod_2 hLastEqSupportMonomial hfin' coefficientNormInProof argumentInProof_397 s zMod_271 logInProof_155 hy hy0 ht0Impl
     (by have := pow_nonneg (by linarith : (0 : ℝ) ≤ sc.G) 4; rw [hSdef]; linarith)
     (by have : (0 : ℝ) ≤ D'.sumR := Nat.cast_nonneg _; rw [hSdef]; linarith) hK0 parInProof_21 hε
   have hp : ((s : ℚ), (1 : ℚ)) ≠ 0 := by simp

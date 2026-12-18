@@ -60,7 +60,7 @@ theorem matrixLeLab (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20 i
   have hsTImpl : √(2 * T) ≤ T := by nlinarith only [hs2Impl, hs0, hT]
   have hHImpl : ArithmeticProofFramework.ResidueGeometry.H Z ≤ √(2 * T) ^ 2 := by rw [hs2Impl]; exact hHZ
   have hMain : 0 < √(2 * T) * t := by positivity
-  have differentiableOnEqExp : Real.log (√(2 * T) * t) ≤ √(2 * T) * t - 1 := Real.log_le_sub_one_of_pos hMain
+  have argumentInProof_397 : Real.log (√(2 * T) * t) ≤ √(2 * T) * t - 1 := Real.log_le_sub_one_of_pos hMain
   have hceil : matrixInProof_20 ^ 2 * T ^ 2 ≤ (matrixInProof_105 matrixInProof_20 T : ℝ) := Nat.le_ceil _
   have hAddEqCeilLtAddOne : (matrixInProof_105 matrixInProof_20 T : ℝ) ≤ R := by
     have := Nat.ceil_lt_add_one (show 0 ≤ matrixInProof_20 ^ 2 * T ^ 2 by positivity)
@@ -68,7 +68,7 @@ theorem matrixLeLab (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20 i
     linarith only [this, hI.hMatrixLeR]
   have hR₀ : t * 20 * √(2 * T) * (1 + Real.log (√(2 * T) * t)) + 3 ≤ (matrixInProof_105 matrixInProof_20 T : ℝ) := by
     have h1 : t * 20 * √(2 * T) * (1 + Real.log (√(2 * T) * t)) ≤ t * 20 * √(2 * T) * (√(2 * T) * t) := by
-      apply mul_le_mul_of_nonneg_left (by linarith only [differentiableOnEqExp])
+      apply mul_le_mul_of_nonneg_left (by linarith only [argumentInProof_397])
       positivity
     have h2 : t * 20 * √(2 * T) * (√(2 * T) * t) = 40 * t ^ 2 * T := by nlinarith only [hs2Impl]
     have h3 : t ^ 2 ≤ matrixInProof_20 ^ 2 := by nlinarith only [ht, ht1Impl]

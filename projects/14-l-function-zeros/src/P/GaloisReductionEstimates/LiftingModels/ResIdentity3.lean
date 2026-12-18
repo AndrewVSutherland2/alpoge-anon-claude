@@ -57,8 +57,8 @@ theorem matrixNonpos_8 (w : PairMemDomUpperData L) (p : valuationSubringInProof 
   have hn := mulBoundInProof_63 (X := (w.A.res p.1.P).M.F) hc' (matrixCondition_6 (W := w.A.res p.1.P) hxp)
     (moveIdentity_13 (W := w.A.res p.1.P) hx) hN
   calc (N : ℝ) * conePairing ((w.A.res p.1.P).F x) (w.resInProof p y)
-      ≤ conePairing (RadialMetricAction.succBoxMem (fun i => σ i • (w.A.res p.1.P).F x) N) (w.resInProof p y) := hsum
-    _ ≤ radius (RadialMetricAction.succBoxMem (fun i => σ i • (w.A.res p.1.P).F x) N) * radius (w.resInProof p y) :=
+      ≤ conePairing (RadialMetricAction.partialBoxSum (fun i => σ i • (w.A.res p.1.P).F x) N) (w.resInProof p y) := hsum
+    _ ≤ radius (RadialMetricAction.partialBoxSum (fun i => σ i • (w.A.res p.1.P).F x) N) * radius (w.resInProof p y) :=
         (le_abs_self _).trans (matrixLeMul _ _)
     _ ≤ radius ((w.A.res p.1.P).F x) * √N * radius (w.resInProof p y) := by
       rw [← resEq_2]

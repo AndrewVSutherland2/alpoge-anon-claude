@@ -55,20 +55,20 @@ theorem logBound_93 {k M : ℕ} (hM : 1 ≤ M) (hk : k ≤ 3 * M * M) :
 
 theorem subLePow {X : MixedSampleSpace → Γ} {X' : MixedSampleSpace → Δ} (hX : Loc X) (hX' : Loc X') (φ : Δ → Γ) (t : Finset Γ)
     (ht : ∀ o, X o ∈ t) {τ h : ℝ} (isSymmInProof_32 : 0 ≤ τ) (hπ : (eventProbability fun o => X o ≠ φ (X' o)) ≤ τ)
-    (differentiableOnEqExp : Real.log t.card ≤ h) : H (pairVariables X X') - H X' ≤ toFunToLex τ h ^ 2 := by
+    (argumentInProof_397 : Real.log t.card ≤ h) : H (pairVariables X X') - H X' ≤ toFunToLex τ h ^ 2 := by
   have hF := subLeBinEntropy_2 hX hX' φ t ht
-  have hValueNeZero : 0 ≤ eventProbability fun o => X o ≠ φ (X' o) := AbsSubLeExpectEqSumDivCardTheory.valueNonneg_6 _
+  have argumentInProof_428 : 0 ≤ eventProbability fun o => X o ≠ φ (X' o) := AbsSubLeExpectEqSumDivCardTheory.valueNonneg_6 _
   have primrecSuccPolynomial : (eventProbability fun o => X o ≠ φ (X' o)) ≤ 1 := AbsSubLeExpectEqSumDivCardTheory.oneBound_8 _
   have hb : Real.binEntropy (eventProbability fun o => X o ≠ φ (X' o)) ≤ 3 * τ ^ ((3 : ℝ) / 4) :=
-    (binEntropyLePow hValueNeZero primrecSuccPolynomial).trans (by gcongr)
+    (binEntropyLePow argumentInProof_428 primrecSuccPolynomial).trans (by gcongr)
   have hcard : 0 ≤ Real.log t.card := by
     have finiteIndexInProof_14 : MixedSampleSpace := fun _ => 0
     have : 1 ≤ t.card := Finset.card_pos.mpr ⟨_, ht finiteIndexInProof_14⟩
     exact Real.log_nonneg (by exact_mod_cast this)
-  have hl : (eventProbability fun o => X o ≠ φ (X' o)) * Real.log t.card ≤ τ * h := mul_le_mul hπ differentiableOnEqExp hcard isSymmInProof_32
+  have hl : (eventProbability fun o => X o ≠ φ (X' o)) * Real.log t.card ≤ τ * h := mul_le_mul hπ argumentInProof_397 hcard isSymmInProof_32
   have hk : toFunToLex τ h ^ 2 = 3 * τ ^ ((3 : ℝ) / 4) + τ * h := by
     unfold toFunToLex
-    have : 0 ≤ τ * h := mul_nonneg isSymmInProof_32 (hcard.trans differentiableOnEqExp)
+    have : 0 ≤ τ * h := mul_nonneg isSymmInProof_32 (hcard.trans argumentInProof_397)
     rw [Real.sq_sqrt (by positivity)]
   linarith
 

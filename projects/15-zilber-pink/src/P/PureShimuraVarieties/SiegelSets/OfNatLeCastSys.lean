@@ -120,9 +120,9 @@ theorem lo (g : submoduleCompletion F) (nm : ExplicitInequalitiesImpl F S) (nu :
   have matrixCondition_9 := B 9
   obtain ⟨β, c1, c2⟩ := iso.at g s (9 + 1) 11 (by omega) k (k1Impl.trans (u 1 _ (by omega))) _ 1 a (integralBoundBound_3 cs (u 1 _ (by omega))) (isHomogeneousIdentity j)
     (fun w e => (norm_le_pi_norm _ j).trans ((nu w e).1.trans ((normBoundPowOneLe (u 1 _ (by omega))).trans (one_mul _).ge))) x commuteIdentity
-    (existsElimAlgebraicIndependent hj ((matrixEqN (Nat.ofNat_le_cast.2 matrixCondition_9) hp).trans (Nat.cast_pow _ 5).ge) (xLePow_55 g s.1 9 (AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le
+    (existsElimAlgebraicIndependent hj ((matrixEqN (Nat.ofNat_le_cast.2 matrixCondition_9) hp).trans (Nat.cast_pow _ 5).ge) (xLePow_55 g s.1 9 (AckLeAckLtAckRightTheory.pow_le_of_le_add_two
       (le_trans (le_trans (by decide) matrixCondition_9) ((AckLeAckLtAckRightTheory.bLePow_2 _).trans le_self_add))
-      ((AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le le_self_add (le_trans (le_trans (by decide) matrixCondition_9) le_self_add)).trans le_self_add)))) t t0 _ tr
+      ((AckLeAckLtAckRightTheory.pow_le_of_le_add_two le_self_add (le_trans (le_trans (by decide) matrixCondition_9) le_self_add)).trans le_self_add)))) t t0 _ tr
   have e1 : ((F^[11] R : ℕ) : ℝ) + 1 ≤ (F^[11 + 1] R : ℕ) := by
     exact_mod_cast xLePow_55 g s.1 11 (le_trans (le_trans (by nlinarith) (AckLeAckLtAckRightTheory.idealLeValuationBound _)) (AckLeAckLtAckRightTheory.bLePow_2 _))
   have e2 := (normBoundInProof_59 (y := arithmeticAction γ y) (Nat.cast_nonneg _) fun i j => le_trans (by simpa using (ForAllDataInProof.denIsIntegral _ _ (K.P.algebraMapIff_2 (Rat.castHom ℂ) (c1.2 i j))).1) e1).trans
@@ -133,6 +133,6 @@ theorem lo (g : submoduleCompletion F) (nm : ExplicitInequalitiesImpl F S) (nu :
   refine (exp_le_exp.2 (neg_le_neg ((n2Impl (Nat.ofNat_le_cast.2 (B _)) (norm_nonneg y) (subIsSymm.trans
     (mul_le_mul_of_nonneg_right (u' 2 _ (by omega)) (by positivity)))).trans (mul_le_mul_of_nonneg_right ?_ (by positivity))))).trans
     (e3Impl.trans_eq (submonoidCondition.arithmeticActionIdentity_31 (powIdentity_2 C) m hγ))
-  exact_mod_cast (xLePow_55 g s.1 (11 + 1) ((AckLeAckLtAckRightTheory.derivIdealSheafIterate_pow_le le_self_add (le_trans (le_trans (by decide) (B _)) le_self_add)).trans (AckLeAckLtAckRightTheory.bLePow_2 _))).trans (powBoundInProof_31 g l)
+  exact_mod_cast (xLePow_55 g s.1 (11 + 1) ((AckLeAckLtAckRightTheory.pow_le_of_le_add_two le_self_add (le_trans (le_trans (by decide) (B _)) le_self_add)).trans (AckLeAckLtAckRightTheory.bLePow_2 _))).trans (powBoundInProof_31 g l)
 
 end PureShimuraBounds.SiegelSetBounds.InvLeIffOneLeMulNormLePiNormTheory

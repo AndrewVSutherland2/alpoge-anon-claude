@@ -36,7 +36,7 @@ private lemma chebyshevNonneg :
   rcases le_or_gt N n with h | h
   · obtain ⟨h1, h2⟩ := hN n h
     have ht := Chebyshev.theta_ge n
-    have differentiableOnEqExp := Real.log_two_gt_d9
+    have argumentInProof_397 := Real.log_two_gt_d9
     have hn : (0 : ℝ) ≤ n := n.cast_nonneg
     nlinarith
   · have := Chebyshev.theta_nonneg (n : ℝ)

@@ -21,7 +21,7 @@ private theorem pointMembership_2 {S : UltrafilterTendstoTendstoCharZero} {M : T
   simpa using GCondition.OfIdApplyChooseBasisIndexTheory.pointInProof_2 S H ha
     (GCondition.OfIdApplyChooseBasisIndexTheory.pointInProof_2 S H h0 hb)
 
-theorem cardEqValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (hSW : PointSupportMatrixCondition_3 G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k}
+theorem cardEqValue {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (hSW : PointSupportMatrixCondition_3 G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) {K₀ : Type} [Field K₀] [Algebra S.k K₀] [Algebra S.E K₀] [IsScalarTower S.k S.E K₀]
     {Z : S.G.Point K₀} {finiteIndexInProof_14 : Fin (S.r + 1)} {ζ : Fin (S.r + 1) → K₀} {T₀ : Finset (Fin (S.r + 1))}
     (hZImpl : S.AlgebraicIndependentAlgOfSize_2 g Z finiteIndexInProof_14 ζ T₀) (hZu : S.supportMatrix Z = Set.univ) {L : Type} [Field L] [Algebra S.k L]
@@ -87,12 +87,12 @@ theorem cardEqValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtal
             (Polynomial.natDegree_map_le.trans (hR l).1.1))).trans ?_
         simp
   have hpowImpl : (G g) ^ (S.r + 1) ≤ G^[5] g := by
-    have h1 : g ≤ G g := (hG.valuationStrictBound_2 g).le
+    have h1 : g ≤ G g := (hG.lt_apply g).le
     calc (G g) ^ (S.r + 1) ≤ (G g + 2) ^ (G g + 2) :=
           (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (by omega))
       _ ≤ G (G g) := hG.2 _
       _ = G^[2] g := rfl
-      _ ≤ G^[5] g := hG.powLeSize (by norm_num) le_rfl
+      _ ≤ G^[5] g := hG.iterate_mono (by norm_num) le_rfl
   obtain ⟨specCommRingCat_9, y₀, hValueNonneg_22, hValueNonneg, hy0, hHo_2⟩ := hex inferInstance hlc
   have hValueNonneg_4 : specCommRingCat_9 ∈ Af := argInProof_12.mem_toFinset.2 ⟨hValueNonneg_22, hValueNonneg, y₀, hy0, hHo_2⟩
   have hn : 0 < Af.card := Finset.card_pos.2 ⟨specCommRingCat_9, hValueNonneg_4⟩
@@ -157,7 +157,7 @@ theorem cardEqValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtal
     simpa using this
   have hcoefImpl : ∀ l i, AlgOfSize (G (G g)) sqrtInProof_4 (((R l).map (aeval x).toRingHom).coeff i) := fun l i => by
     rw [Polynomial.coeff_map]
-    exact (toSInProof MatrixMulApplyCondition (G g) (Fin (S.r + 1))).1 x _ (fun j => (hxs j).mono (hG.valuationStrictBound_2 g).le)
+    exact (toSInProof MatrixMulApplyCondition (G g) (Fin (S.r + 1))).1 x _ (fun j => (hxs j).mono (hG.lt_apply g).le)
       ⟨(R l).coeff i, 1, (hR l).1.2 i, hb1, by simp, by simp⟩
   have hIsSomeIffNeNone : ∀ η ∈ Af, ∀ l, AlgOfSize (G^[4] g) sqrtInProof_4 (subIffAsIdeal η l) := fun η hη l => by
     have existsCongr := argInProof_12.mem_toFinset.1 hη
@@ -165,13 +165,13 @@ theorem cardEqValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtal
       rw [Polynomial.eval_map]
       exact oneLeExpExp η _ existsCongr.1 existsCongr.2.1 (hcyImpl η existsCongr) (homogeneousInProof_7 η existsCongr) l
     have hdegImpl : ((R l).map (aeval x).toRingHom).natDegree ≤ G (G g) :=
-      Polynomial.natDegree_map_le.trans ((hR l).1.1.trans (hG.valuationStrictBound_2 (G g)).le)
+      Polynomial.natDegree_map_le.trans ((hR l).1.1.trans (hG.lt_apply (G g)).le)
     have h1 := algOfSizeGtAlgebraMap_2 valuationCondition_92 MatrixMulApplyCondition (hMinpolyNePolynomial l) hdegImpl (hcoefImpl l) hr
     refine h1.mono ?_
     have hm : 2 * G (G g) + 2 ≤ G (G (G g)) :=
       le_trans (by nlinarith) ((Nat.pow_le_pow_right (by omega) (by omega : 2 ≤ G (G g) + 2)).trans (hG.2 _))
     exact hG.1 hm
-  have mvPolynomialInProof_11 : S.GenCardCondition (G^[4] g) θ := hS.mono (hG.bLePow 4 g)
+  have mvPolynomialInProof_11 : S.GenCardCondition (G^[4] g) θ := hS.mono (hG.le_iterate 4 g)
   obtain ⟨o', z, hz, hEvalEqPolynomial, hzs⟩ := UltrafilterTendstoTendstoCharZero.existsAevalConditionAlgOfSize S toSInProof hG mvPolynomialInProof_11 hind hn
     (fun i => (Af.equivFin.symm i : S.G.Point Ω)) (fun i => subIffAsIdeal (Af.equivFin.symm i))
     (fun i => hcyImpl _ (argInProof_12.mem_toFinset.1 (Af.equivFin.symm i).2))
@@ -182,6 +182,6 @@ theorem cardEqValue {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtal
   rw [hsumeq] at hEvalEqPolynomial
   refine ⟨Af.card, Ψ, o', z, hn, hCardIdentity_31.trans hpowImpl, hclImpl, hinv, hz, hEvalEqPolynomial, fun l => (hzs l).mono ?_⟩
   rw [← Function.iterate_add_apply]
-  exact hG.powLeSize (by omega) le_rfl
+  exact hG.iterate_mono (by omega) le_rfl
 
 end Corollaries.LogCotangent.PointConditionCondition

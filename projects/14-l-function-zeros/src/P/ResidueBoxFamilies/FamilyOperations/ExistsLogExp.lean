@@ -58,7 +58,7 @@ theorem existsLogExp_4 (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) 
   have hρ : ∀ v, ((ρ v : ℕ) : ℝ≥0) = infinityWeight k v := by
     intro v; cases v <;> simp [ρ, infinityWeight]
   let kl : ℕ := ⌈(C : ℝ) * Real.log Θ / g.η⌉₊
-  let hMap : ℕ := ⌈Real.log 2 / g.η⌉₊
+  let argumentInProof_413 : ℕ := ⌈Real.log 2 / g.η⌉₊
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hByIdentity.1
   have hT0Impl : (0 : ℝ) < sc.T := lt_of_lt_of_le one_pos coefficientNormInProof
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
@@ -154,7 +154,7 @@ theorem existsLogExp_4 (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) 
     · show ((0 : ℕ) : ℝ) ≤ carrierInProof
       simp; linarith
   have hMBound_6 : (m : ℝ) ≤ Θ := by linarith
-  obtain ⟨realInProof_54, hQ, differentiableOnEqExp, hLogIdentity_194, hHcell_10, hTDistinct_2⟩ :=
+  obtain ⟨realInProof_54, hQ, argumentInProof_397, hLogIdentity_194, hHcell_10, hTDistinct_2⟩ :=
     PowRpowInvNatCastOneLeRpowTheory.logBound_341 hByIdentity hHcell hOneStrictBound_2 (show m ≤ r by omega) hq' hq logInProof_150
   obtain ⟨hHcell_8, hHcell_9, hHcell_7⟩ := InvLeInvPowLePowOfLeOneTheory.tInProof_2 hHcell_2 invLeInv hByIdentity hStepIdentity_2 hExpLeMul_5 hPowEqPowLePowRight
   obtain ⟨hLe_57, realInProof_86⟩ := InvLeInvPowLePowOfLeOneTheory.powBoundExpLe invLeInv hByIdentity hϖ hR isOfFinAddOrderInProof_5
@@ -178,12 +178,12 @@ theorem existsLogExp_4 (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) 
   have hLogEqLeMaxLeft_2 : Real.log q ≤ carrierInProof := le_max_left _ _
   have hR₁ : Fintype.card (Unit × Fin κ) * R ≤ κ * R := by simp
   haveI : Nonempty (Unit × Fin κ) := ⟨((), ⟨0, hOneStrictBound_3⟩)⟩
-  have hcell : ∀ α : CoefficientNets.CoeffIndex Unit κ m, ∃ z : NeZeroFamZModCellData w sc N₁ (CoefficientNets.icoIndicator_3 g i₀ kl hMap (α.1.2, α.2)),
+  have hcell : ∀ α : CoefficientNets.CoeffIndex Unit κ m, ∃ z : NeZeroFamZModCellData w sc N₁ (CoefficientNets.icoIndicator_3 g i₀ kl argumentInProof_413 (α.1.2, α.2)),
       z.toFamImpl = (IsWeightedHomogeneousSingleCondition_2 ((), α.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl ∧ ResidueFamilyEstimates.NeZeroSubmoduleZModData z := fun α =>
     ResidueFamilyEstimates.existsOneDivInvAnti hByIdentity hLogIdentity_194 (IsWeightedHomogeneousSingleCondition_2 ((), α.2))
   choose ζ hζ using hcell
   have expIdentityBound := CoreApproximation.matrixGt_22 (w := w) hByIdentity (Φ := Unit × Fin κ) (m := m) (k := k) (q := q) (q' := q')
-    (a := fun _ => rangeIndicator_2 g f) (fun _ => J.of_applyInProof) (fun _ => J.le_one) (fun _ => J) hPowEqBy_496 hnm hQ differentiableOnEqExp hPowEqBy_51 hLe_57 realInProof_86
+    (a := fun _ => rangeIndicator_2 g f) (fun _ => J.of_applyInProof) (fun _ => J.le_one) (fun _ => J) hPowEqBy_496 hnm hQ argumentInProof_397 hPowEqBy_51 hLe_57 realInProof_86
     (R' := R) (R₁ := κ * R) hR hR₁
   let Y : SpecAlgebraicClosureCarrier → FamImpl w (CoefficientNets.CoeffIndex Unit κ m → ZMod q) := fun v =>
     ShiftedCoefficientFamilies.famZMod (Q := fun _ : CoefficientNets.CoeffIndex Unit κ m => q) (infinityWeight k v) fun _ => J
@@ -196,7 +196,7 @@ theorem existsLogExp_4 (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) 
     intro u hu
     fin_cases i <;> simp [threePoints] at hu <;> subst hu <;> norm_num
   have hcoeffInProof_3 := hE w sc g invLeInv hHcell_8 hHcell_9 hHcell_7 he hByIdentity ε carrierInProof m κ hε0 hSubMemPow hη rfl hm hmn hCarrierIdentity_5 hCarrierEqBy hCarrierIdentity_2
-    hLogIdentity_350 hCarrierIdentity_4 hEtaleCoordinatesEqBy_3 hCarrierEqBy_2 ϖ i₀ kl hMap hi₀ hLeTransIdentity_34 hϖ rfl hKlEqLog_2 Unit q q' Y ρ hGT hCarrierEqBy_3 realInProof_54 hLogEqLeMaxLeft_2 hCardEqBy_129
+    hLogIdentity_350 hCarrierIdentity_4 hEtaleCoordinatesEqBy_3 hCarrierEqBy_2 ϖ i₀ kl argumentInProof_413 hi₀ hLeTransIdentity_34 hϖ rfl hKlEqLog_2 Unit q q' Y ρ hGT hCarrierEqBy_3 realInProof_54 hLogEqLeMaxLeft_2 hCardEqBy_129
     (κ * R) (ResidueFamilyEstimates.oneInProof sc 5) hCoeffConditionFam N₁ hHq_5 hHq_13 ζ (fun α => (hζ α).2)
   have hpc : (5 * m : ℝ≥0) + CoefficientNets.sumInProof_4 (infinityWeight k) = ((5 * r - k : ℕ) : ℝ≥0) := by
     have h5 : 5 * r - k = 5 * m + 4 * k := by omega

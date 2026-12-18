@@ -20,7 +20,7 @@ open PointHyperplaneModel
 variable [IsAlgClosed K] (hM : M.mass = 1) {X : PointHyperplaneModel a} (B : SpectralRepresentation X)
 include hM
 private theorem starEqConst (l : ℝ≥0) (s) : X.star l (onePointEmbedding p s) =
-    (2 : ℝ≥0) • (B.ofWeight ((BoundedWeight.const l).logbPrimeSmul.add (BoundedWeight.const l).smulLogbPrime)).pointFiltration s := by
+    (2 : ℝ≥0) • (B.ofWeight ((BoundedWeight.const l).roundingExcess.add (BoundedWeight.const l).roundingDeficit)).pointFiltration s := by
   rw [starIdentity_9 hM, ← (B.constEqv l).star hM, B.starEqSmul hM, B.smulEqSetoid]
 theorem toLinearMapMembership {p : ℕ} [Fact p.Prime] [Infinite K] [CharP K p] [PerfectRing K p] [Algebra (ZMod p) K] {a : Action (eventuallyFixingGL p) M}
     {b : Action (eventuallyFixingGL p) N} (hN : N.mass = 1) {X : PointHyperplaneModel a} {X' : PointHyperplaneModel b} (B : SpectralRepresentation X) (B' : SpectralRepresentation X')

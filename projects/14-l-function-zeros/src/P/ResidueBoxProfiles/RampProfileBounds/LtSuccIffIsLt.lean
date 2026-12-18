@@ -21,7 +21,7 @@ theorem mulBoundInProof_299 {h β : ℝ} {r : ℕ} (hh : 0 < h) {b b' : ℝ} (hb
   unfold maxMin_4
   apply div_le_div_of_nonneg_right _ hden
   have hl' : (l : ℝ) ≤ stepCount β r := by exact_mod_cast hl
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg l
+  have argumentInProof_405 : (0 : ℝ) ≤ l := Nat.cast_nonneg l
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   set a := centerScale h
   set r' := (stepCount β r : ℝ)
@@ -49,7 +49,7 @@ theorem mulBoundInProof_299 {h β : ℝ} {r : ℕ} (hh : 0 < h) {b b' : ℝ} (hb
     nlinarith
   have key : -(3 * (a * (b' - b))) * r' ≤ 2 * ((T' - T) * (r' / 2 - l)) := by
     nlinarith [mul_nonneg (by linarith : 0 ≤ 3 * (a * (b' - b)) + (T' - T)) (by linarith : 0 ≤ r' - l),
-      mul_nonneg (by linarith : 0 ≤ 3 * (a * (b' - b)) - (T' - T)) hAlgebraMapNeZero]
+      mul_nonneg (by linarith : 0 ≤ 3 * (a * (b' - b)) - (T' - T)) argumentInProof_405]
   have hlinImpl : 3 * a * ((r : ℝ) * b' + r' * b' / 2) - 3 * a * ((r : ℝ) * b + r' * b / 2) =
       3 * r * (a * (b' - b)) + 3 * (a * (b' - b)) * (r' / 2) := by ring
   nlinarith [mul_nonneg hr0 hd]
@@ -66,7 +66,7 @@ theorem mulLeOne_36 {h β : ℝ} {r : ℕ} (hh : 0 < h) (hr : 1 ≤ r) {b : ℝ}
   unfold maxMin_4
   rw [div_le_one hden, hρ]
   have hl' : (l : ℝ) ≤ stepCount β r := by exact_mod_cast hl
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg l
+  have argumentInProof_405 : (0 : ℝ) ≤ l := Nat.cast_nonneg l
   set a := centerScale h
   set r' := (stepCount β r : ℝ)
   set T := max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ) with hT
@@ -116,8 +116,8 @@ theorem addLeMul_55 {h η β : ℝ} {r : ℕ} (hh : 0 < h) {ω : MatrixInProof} 
   exact Real.toNNReal_le_toNNReal
     (mulBoundInProof_299 hh (by exact_mod_cast hs) hl _)
 
-theorem oneBound_51 (r : ℕ) (η : ℝ) (k₀ : ℤ) (i j : ℕ) (k : ℤ) : RampProfiles.logbPrimeSmul r η k₀ i j k ≤ 1 := by
-  unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+theorem oneBound_51 (r : ℕ) (η : ℝ) (k₀ : ℤ) (i j : ℕ) (k : ℤ) : RampProfiles.rampMatrix r η k₀ i j k ≤ 1 := by
+  unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
   split_ifs
   · rw [Real.toNNReal_le_one]
     have : (0 : ℝ) ≤ ((i : ℝ) + j) / r := by positivity
@@ -125,8 +125,8 @@ theorem oneBound_51 (r : ℕ) (η : ℝ) (k₀ : ℤ) (i j : ℕ) (k : ℤ) : Ra
   all_goals simp
 
 theorem addBound_370 (r : ℕ) (η : ℝ) (k₀ : ℤ) (i j : ℕ) (k : ℤ) :
-    RampProfiles.logbPrimeSmul r η k₀ i (j + 1) k ≤ RampProfiles.logbPrimeSmul r η k₀ i j k := by
-  unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+    RampProfiles.rampMatrix r η k₀ i (j + 1) k ≤ RampProfiles.rampMatrix r η k₀ i j k := by
+  unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
   split_ifs with h1 h2 h3 h4
   · apply Real.toNNReal_le_toNNReal
     have : ((i : ℝ) + j) / r ≤ ((i : ℝ) + (j + 1 : ℕ)) / r :=
@@ -135,8 +135,8 @@ theorem addBound_370 (r : ℕ) (η : ℝ) (k₀ : ℤ) (i j : ℕ) (k : ℤ) :
   all_goals first | exact le_rfl | exact bot_le | (exfalso; omega)
 
 theorem valueEqZero_371 {r : ℕ} (hr : 1 ≤ r) (η : ℝ) (k₀ : ℤ) (i : ℕ) {j : ℕ} (hj : r ≤ j) (k : ℤ) :
-    RampProfiles.logbPrimeSmul r η k₀ i j k = 0 := by
-  unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+    RampProfiles.rampMatrix r η k₀ i j k = 0 := by
+  unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
   split_ifs with h1 h2 h3
   · apply Real.toNNReal_of_nonpos
     have hr0 : (0 : ℝ) < r := by exact_mod_cast hr
@@ -153,8 +153,8 @@ theorem valuePos_204 {η : ℝ} (hη : 0 < η) : 0 < logInProof_13 η := by
   exact Int.ceil_pos.2 (div_pos (Real.log_pos (by norm_num)) hη)
 
 theorem unfoldValuePosLe {r : ℕ} {η : ℝ} (hη : 0 < η) {k₀ : ℤ} (hk₀ : k₀ ≤ 0) {i j : ℕ} {k : ℤ}
-    (hNeInProof : RampProfiles.logbPrimeSmul r η k₀ i j k ≠ 0) : k₀ ≤ k ∧ k < logInProof_13 η := by
-  unfold RampProfiles.logbPrimeSmul at hNeInProof
+    (hNeInProof : RampProfiles.rampMatrix r η k₀ i j k ≠ 0) : k₀ ≤ k ∧ k < logInProof_13 η := by
+  unfold RampProfiles.rampMatrix at hNeInProof
   split_ifs at hNeInProof with h1 h2 h3
   · exact ⟨hk₀.trans h1.1, h1.2⟩
   · exact ⟨h2.1, h2.2.trans (valuePos_204 hη)⟩
@@ -164,7 +164,7 @@ theorem unfoldValuePosLe {r : ℕ} {η : ℝ} (hη : 0 < η) {k₀ : ℤ} (hk₀
 theorem logUnfoldMatrix {h η β : ℝ} {r : ℕ} {Φ : Type} {k₀ : ℤ} (hh : 0 < h) (hη : 0 < η)
     (hr : 1 ≤ r) (hk₀ : k₀ ≤ 0) {finiteIndexInProof_18 : Φ × Fin (r + 1) → MatrixInProof}
     (realInProof_174 : ∀ α j k, (finiteIndexInProof_18 α j k : ℝ) ≤ r * ((finiteIndexInProof_18 α j k : ℝ) - finiteIndexInProof_18 α (j + 1) k))
-    (hle : ∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.logbPrimeSmul r η k₀ α.2 j k) (x : SubringOrderExponentTestData Φ β r) :
+    (hle : ∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.rampMatrix r η k₀ α.2 j k) (x : SubringOrderExponentTestData Φ β r) :
     (matrixInProof_144 (β := β) h η finiteIndexInProof_18 x).SubringLamCondition r k₀ (logInProof_13 η) := by
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hr
   have hl : (x.2 : ℕ) ≤ stepCount β r := Nat.lt_succ_iff.1 x.2.isLt
@@ -184,7 +184,7 @@ theorem logUnfoldMatrix {h η β : ℝ} {r : ℕ} {Φ : Type} {k₀ : ℤ} (hh :
   · apply mulEqZero_82 hh
     exact le_antisymm ((hle _ _ _).trans (valueEqZero_371 hr η k₀ _ hj k).le) bot_le
   · have h0 : finiteIndexInProof_18 x.1 j k ≠ 0 := fun h0 => hNeInProof (mulEqZero_82 hh h0)
-    have h1 : RampProfiles.logbPrimeSmul r η k₀ x.1.2 j k ≠ 0 := fun h1 =>
+    have h1 : RampProfiles.rampMatrix r η k₀ x.1.2 j k ≠ 0 := fun h1 =>
       h0 (le_antisymm (h1 ▸ hle _ _ _) bot_le)
     exact unfoldValuePosLe hη hk₀ h1
 

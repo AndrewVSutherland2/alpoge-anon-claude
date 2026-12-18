@@ -90,9 +90,9 @@ namespace DedekindZetaLogDeriv
 
 variable {K : Type*} [Field K] [NumberField K]
 
-private theorem dedekindZetaEqAckMembership (K : Type*) [Field K] [NumberField K] :
+private theorem dedekindZeta_eq_lSeries_trivial (K : Type*) [Field K] [NumberField K] :
     dedekindZeta K = (NumberFieldToFunIdealModulusData.ackMembership K).lSeriesCoeff :=
-  funext fun s ↦ (NumberFieldToFunIdealModulusData.ackMembershipEqDedekindZeta s).symm
+  funext fun s ↦ (NumberFieldToFunIdealModulusData.lSeries_trivial_eq_dedekindZeta s).symm
 
 private theorem ackMembershipIdentity_7 (K : Type*) [Field K] [NumberField K] (n : ℕ) :
     (heightOneSpectrumIcc_2 K n : ℂ) = (NumberFieldToFunIdealModulusData.ackMembership K).heightOneSpectrumIcc n :=
@@ -109,21 +109,21 @@ theorem lSeriesSummable_2 {s : ℂ} (hs : 1 < s.re) :
 
 theorem dedekindZetaEqExp {s : ℂ} (hs : 1 < s.re) :
     dedekindZeta K s = exp (LSeries (fun n ↦ (heightOneSpectrumIcc_2 K n : ℂ) / (Real.log n : ℂ)) s) := by
-  simp only [ackMembershipIdentity_7 K, dedekindZetaEqAckMembership K]
+  simp only [ackMembershipIdentity_7 K, dedekindZeta_eq_lSeries_trivial K]
   exact (NumberFieldToFunIdealModulusData.ackMembership K).expIdentity_44 hs
 
 theorem dedekindZetaNeZero {s : ℂ} (hs : 1 < s.re) : dedekindZeta K s ≠ 0 := by
-  rw [dedekindZetaEqAckMembership K]
+  rw [dedekindZeta_eq_lSeries_trivial K]
   exact (NumberFieldToFunIdealModulusData.ackMembership K).valueNeZero_187 hs
 
 theorem derivEqLSeries_2 {s : ℂ} (hs : 1 < s.re) :
     -deriv (dedekindZeta K) s / dedekindZeta K s = LSeries (fun n ↦ (heightOneSpectrumIcc_2 K n : ℂ)) s := by
-  rw [dedekindZetaEqAckMembership K, ackMembershipIdentity_8 K]
+  rw [dedekindZeta_eq_lSeries_trivial K, ackMembershipIdentity_8 K]
   exact (NumberFieldToFunIdealModulusData.ackMembership K).derivEqLSeries hs
 
 theorem differentiableAtDedekindZeta {s : ℂ} (hs : 1 < s.re) :
     DifferentiableAt ℂ (dedekindZeta K) s := by
-  rw [dedekindZetaEqAckMembership K]
+  rw [dedekindZeta_eq_lSeries_trivial K]
   exact (NumberFieldToFunIdealModulusData.ackMembership K).differentiableAtInProof_10 hs
 
 theorem lSeriesLeFinrank_2 {s : ℂ} (hs : 1 < s.re) :

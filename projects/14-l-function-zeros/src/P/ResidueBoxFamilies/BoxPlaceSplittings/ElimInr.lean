@@ -33,7 +33,7 @@ theorem distBound_304 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {ι : Type} (s
     exact (distBound _ _ _ _).trans (add_le_add le_rfl ih)
 
 theorem spanIdentity_149 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInProof_4 : Type} [Fintype Pl] [Fintype rInProof_4] {K : Set w.A.M.F}
-    (hK : SmulBoxMatrixInfixlData K) (x : Pl → w.A.M.F) (y : rInProof_4 → w.A.M.F) (hx : ∀ π, x π ∈ K) (hy : ∀ i, y i ∈ K) :
+    (hK : IsPairingAdditiveCone K) (x : Pl → w.A.M.F) (y : rInProof_4 → w.A.M.F) (hx : ∀ π, x π ∈ K) (hy : ∀ i, y i ∈ K) :
     boxSum Finset.univ (Sum.elim x y) = boxSum Finset.univ x ⊞₂ boxSum Finset.univ y := by
   have hxK : boxSum Finset.univ x ∈ K := ZeroFreeHalfPlane.spanMemK hK _ fun π _ => hx π
   have hIsIntegralIdentity : boxSum Finset.univ y ∈ K := ZeroFreeHalfPlane.spanMemK hK _ fun i _ => hy i

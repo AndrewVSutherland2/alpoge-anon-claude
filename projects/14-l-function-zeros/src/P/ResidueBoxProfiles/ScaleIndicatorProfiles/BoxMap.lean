@@ -16,7 +16,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 open Classical
 
-section NumberFieldLogHeightCondition
+section ShiftParameterBounds
 
 def stepCount (β : ℝ) (r : ℕ) : ℕ := ⌈60 * (r : ℝ) / β⌉₊
 
@@ -38,7 +38,7 @@ def RangeSubmoduleCondition (η : ℝ) (k₀ k : ℤ) : Prop := k₀ ≤ k ∧ k
 def expLog_3 (h η : ℝ) (k₀ : ℤ) : Set ℝ :=
   {μ | h * Real.exp (k₀ * η) < μ ∧ μ ≤ h * Real.exp (logInProof_13 η * η)}
 
-end NumberFieldLogHeightCondition
+end ShiftParameterBounds
 
 section SignTypeValCondition
 
@@ -91,9 +91,9 @@ variable {Φ β r} (h η : ℝ) (k₀ : ℤ)
 def matrixInProof_144 (finiteIndexInProof_18 : Φ × Fin (r + 1) → MatrixInProof) : SubringOrderExponentTestData Φ β r → MatrixInProof := fun x =>
   submoduleMatrix_50 h η β r (finiteIndexInProof_18 x.1) x.2
 
-def matrixInProof_145 : SubringOrderExponentTestData Φ β r → MatrixInProof := fun x => PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ x.1.2) x.2
+def matrixInProof_145 : SubringOrderExponentTestData Φ β r → MatrixInProof := fun x => PpImpl h η β r k₀ (RampProfiles.rampMatrix r η k₀ x.1.2) x.2
 
-def matrixInProof_93 : SubringOrderExponentTestData Φ β r → MatrixInProof := fun x => matrixInProof_102 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ x.1.2) x.2
+def matrixInProof_93 : SubringOrderExponentTestData Φ β r → MatrixInProof := fun x => matrixInProof_102 h η β r k₀ (RampProfiles.rampMatrix r η k₀ x.1.2) x.2
 
 def matrixInProof_167 : SubringOrderExponentTestData Φ β r → MatrixInProof := fun x j k => idealInProof_3 h η β r x.2 (x.1.2 + j) k
 

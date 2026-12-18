@@ -14,14 +14,14 @@ theorem polynomialNeEval_2 (hind : AlgebraicIndependent K a) {κ : Type} (x : κ
   obtain ⟨P, hP, hPe⟩ := not_not.1 h1
   let toOverBaseChange : Algebra.adjoin K (Set.range a) →+* frameInProof n K :=
     (algebraMap (MvPolynomial (Fin n) K) (frameInProof n K)).comp hind.aevalEquiv.symm.toRingEquiv.toRingHom
-  have hConstantCoeffEqZero : Function.Injective toOverBaseChange :=
+  have argumentInProof_407 : Function.Injective toOverBaseChange :=
     (IsFractionRing.injective (MvPolynomial (Fin n) K) (frameInProof n K)).comp hind.aevalEquiv.symm.injective
   have hcomp : (maxLeRange hind).comp toOverBaseChange = (Algebra.adjoin K (Set.range a)).val.toRingHom := by
     refine RingHom.ext fun s => ?_
     show maxLeRange hind (algebraMap _ _ (hind.aevalEquiv.symm s)) = (s : ℂ)
     rw [algebraMapEqAeval_14, ← hind.algebraMap_aevalEquiv, AlgEquiv.apply_symm_apply]
     rfl
-  refine ⟨P.map toOverBaseChange, (Polynomial.map_ne_zero_iff hConstantCoeffEqZero).2 hP, ?_⟩
+  refine ⟨P.map toOverBaseChange, (Polynomial.map_ne_zero_iff argumentInProof_407).2 hP, ?_⟩
   rw [Polynomial.eval₂_map, hcomp]
   rw [Polynomial.aeval_def] at hPe
   exact hPe

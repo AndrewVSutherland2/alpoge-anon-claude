@@ -5,7 +5,7 @@ import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 import P.ClassFieldTheory.IdealLSeries.DedekindZetaExpIdentity
 import P.ClassFieldTheory.IdealLSeries.NotMemEmptyIffFalse
-import P.ClassFieldTheory.IdealLSeries.DedekindZetaEqSubmonoidDep
+import P.ClassFieldTheory.IdealLSeries.DedekindZetaEqProdLSeries
 import P.ClassFieldTheory.IdealLSeries.SubmonoidDepEqGamma
 
 namespace ClassFieldTheory
@@ -51,7 +51,7 @@ theorem submonoidDepEqMvPolynomial (hFE : NumberFieldDifferentiableCondition_2) 
       ring
     rw [← Finset.mul_prod_erase _ _ h1, hrestImpl, honeImpl, mul_assoc,
       Finset.mul_prod_erase _ (fun ψ => (galInProof hr ψ).gammaNrRealPlaces z * (galInProof hr ψ).lSeriesCoeff z) h1,
-      Finset.prod_mul_distrib, submonoidDepEqGamma hr hab z, ← dedekindZetaEqSubmonoidDep hr hab hz,
+      Finset.prod_mul_distrib, submonoidDepEqGamma hr hab z, ← dedekindZeta_eq_prod_lSeries hr hab hz,
       DedekindZetaLogDeriv.mvPolynomialEqDiscr hFE L hz]
     ring
   have hdiff : ∀ ψ, Differentiable ℂ (F ψ) := by

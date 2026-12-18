@@ -16,12 +16,12 @@ theorem orderNonpos {X : Type} (Ω : Set X) (σ : ℂ → X) (θ : X → ℝ) (t
   by_contra h
   replace h := not_le.mp h
   obtain ⟨c, hc⟩ := ht
-  have differentiableOnEqExp : Tendsto (fun s : ℂ => Real.log (‖s‖ ^ 2)) (𝓝[≠] (0 : ℂ)) atBot := by
+  have argumentInProof_397 : Tendsto (fun s : ℂ => Real.log (‖s‖ ^ 2)) (𝓝[≠] (0 : ℂ)) atBot := by
     simp_rw [Real.log_pow]
     push_cast
     exact (Real.tendsto_log_nhdsGT_zero.comp tendsto_norm_nhdsNE_zero).const_mul_atBot two_pos
   obtain ⟨s, hs1, hs2Impl, hEquivIdentity⟩ :=
-    ((differentiableOnEqExp.eventually_lt_atBot ((-K - c - 1) / t)).and (hc.and mvPowerSeriesPderiv)).exists
+    ((argumentInProof_397.eventually_lt_atBot ((-K - c - 1) / t)).and (hc.and mvPowerSeriesPderiv)).exists
   have h1 := (lt_div_iff₀ h).mp hs1
   have h2 := (abs_le.mp hs2Impl).2
   have h3 := hK _ hEquivIdentity

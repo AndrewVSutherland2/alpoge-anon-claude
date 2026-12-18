@@ -28,7 +28,7 @@ theorem matrixEqOne_36 {ι κ : Type} [Fintype κ] [DecidableEq ι] (e : ι ≃ 
   rw [Matrix.mul_apply, Finset.sum_eq_single (e j) (fun k _ hk => by simp [reindexMatrix, hk.symm]) (by simp)]
   simp [reindexMatrix, Matrix.one_apply, eq_comm]
 
-theorem SubmoduleSystem.Sub.submoduleSystemEqUniv {R : Type} [CommRing R] {M : SubmoduleSystem.{0} R} {J : Type} [Fintype J] (U : J → M.Sub Unit) :
+theorem SubmoduleSystem.Sub.map_pi_ones_eq_sup {R : Type} [CommRing R] {M : SubmoduleSystem.{0} R} {J : Type} [Fintype J] (U : J → M.Sub Unit) :
     (SubmoduleSystem.Sub.pi U).map (fun (_ : Unit) (_ : Unit × J) => (1 : R)) = Finset.univ.sup U := by
   refine (SubmoduleSystem.Sub.subIdentity_17 (fun (_ : Unit) (_ : J) => (1 : R)) U).symm.trans ?_
   refine Finset.sup_congr rfl fun j _ => ?_
@@ -105,7 +105,7 @@ theorem resLeRel (P : Nat.Primes) {J : Type} (s : Finset J) (S : J → A.M.Sub U
       intMatrixCast R (fun (_ : Unit) (_ : Unit × s) => (1 : ℤ)) = fun _ _ => 1 := fun R _ => by
     funext _ _
     exact Int.cast_one
-  rw [redEqSubmoduleSystem, grpOverEqSubmoduleSystem, cast, cast, SubmoduleSystem.Sub.submoduleSystemEqUniv, SubmoduleSystem.Sub.submoduleSystemEqUniv, SubmoduleSystem.Sub.submoduleSystemEqUniv] at h
+  rw [redEqSubmoduleSystem, grpOverEqSubmoduleSystem, cast, cast, SubmoduleSystem.Sub.map_pi_ones_eq_sup, SubmoduleSystem.Sub.map_pi_ones_eq_sup, SubmoduleSystem.Sub.map_pi_ones_eq_sup] at h
   simpa only [Finset.univ_eq_attach, Finset.sup_attach s S, Finset.sup_attach s fun j => A.red P (S j),
     Finset.sup_attach s fun j => A.realize P (S j)] using h
 
@@ -119,13 +119,13 @@ open ArithmeticGaussianGeometry
 variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {y z : A.M.F} {δ R : ℝ}
 include d
 
-theorem relBound_59 (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R)
+theorem relBound_59 (hδ : 0 < δ) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R)
     (P : Nat.Primes) (i : ℤ) :
     RealValuedLattice.rel ((A.reduceFiltration P (y ⊞₂ z)).step (i * δ)) ((A.reduceFiltration P y ⊞₂ A.reduceFiltration P z).step (i * δ)) ≤
       ((A.pl P).T.rel (A.realize P ((y ⊞₂ z).step (i * δ)))
         ((Finset.Icc (-(⌊R / δ⌋₊ : ℤ)) ⌊R / δ⌋₊).sup fun j =>
           A.realize P (y.step (j * δ) ⊓ z.step ((i - j : ℤ) * δ)))).toReal := by
-  have fin := d.relDistinct_13 hδ xEqZero subringInProof_8 hy hz P i
+  have fin := d.relDistinct_13 hδ argumentInProof_444 subringInProof_8 hy hz P i
   rw [resEqRed, (resInProof_11 P hy).stepEqIcc hδ (resInProof_11 P hz)]
   rw [hy.stepEqIcc hδ hz] at fin ⊢
   set s := Finset.Icc (-(⌊R / δ⌋₊ : ℤ)) ⌊R / δ⌋₊
@@ -137,7 +137,7 @@ theorem relBound_59 (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subrin
   rw [RealValuedLattice.rel, inf_eq_right.2 low, FiniteMassSubmoduleSystem.subCardEq, FiniteMassSubmoduleSystem.subCardEq, ← FiniteMassSubmoduleSystem.relEqSub low]
   exact ENNReal.toReal_mono fin (resLeRel P s S)
 
-theorem measureLeLocalBoxSumDefect (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R)
+theorem measureLeLocalBoxSumDefect (hδ : 0 < δ) (argumentInProof_444 : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R)
     (P : Nat.Primes) :
     ∫ p, |p.1 - p.2| ∂ L2Filtration.jointRankMeasure (A.reduceFiltration P (y ⊞₂ z)) (A.reduceFiltration P y ⊞₂ A.reduceFiltration P z) ≤ 2 * A.localBoxSumDefect P y z := by
   have hw := resInProof_11 P ((hy.leOrGtNegDiv hδ).box hδ (hz.leOrGtNegDiv hδ))
@@ -149,7 +149,7 @@ theorem measureLeLocalBoxSumDefect (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGener
       (fun a ha => RealValuedLattice.relEqZero (by rw [hw.2.2 a (two ▸ ha)]; exact bot_le))]
   refine mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ?_ hδ.le) zero_le_two
   push_cast
-  exact Finset.sum_le_sum fun i _ => by exact_mod_cast d.relBound_59 hδ xEqZero subringInProof_8 hy hz P i
+  exact Finset.sum_le_sum fun i _ => by exact_mod_cast d.relBound_59 hδ argumentInProof_444 subringInProof_8 hy hz P i
 
 end ArakelovDegree
 end ArithmeticProofFramework

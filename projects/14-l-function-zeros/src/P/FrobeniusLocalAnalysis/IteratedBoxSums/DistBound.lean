@@ -303,7 +303,7 @@ theorem distBound_224 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondit
     have h2 := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 1 + F.S.P by positivity)
     have h3 : (F.S.P : ℝ) ≤ E.sc.T := by rw [hSP]; exact hPdimT
     linarith
-  have hAlgebraMapNeZero : Real.log (1 + NumberField.house (((0 : 𝓞 L)) : L)) ≤ E.sc.T := by
+  have argumentInProof_405 : Real.log (1 + NumberField.house (((0 : 𝓞 L)) : L)) ≤ E.sc.T := by
     have h1 : NumberField.house (((0 : 𝓞 L)) : L) = 0 := by simp [NumberField.house]
     rw [h1]; simp; linarith
   have hLocEqBy : Loc (E.w.submoduleInProof_5 1 (F.X.X' k)) := Loc.comp hHNames_2.1 (fun z : expIdentity E.w.D (F.S.N k) => lieLeNorm (E.w.linearIndependentMemSubmodule 1) z)
@@ -320,7 +320,7 @@ theorem distBound_224 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondit
   exact hS (ArtinLSeries.UltrafilterTendstoAtTopRepData.depth E.sc F.m') E.g (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.RpowNonnegCondition.mono E.w (by omega) E.logBound) hPdimT
     (Spec k F.S.r) Unit (ExpIdentityCarrier F k) (expIdentity E.w.D (F.S.N (k + 1))) (F.S.N k) (coordModulus F k) divisorsImage
     (E.expInProof_12 F.i) (expInProof_70 E F.i) hw.1 hw.2.1 hw.2.2.1 hw.2.2.2 sizesInProof_7
-    ((F.S.P : ℕ) : 𝓞 L) 0 hu hu0 hl hAlgebraMapNeZero (E.w.submoduleInProof_5 1 (F.X.X' k)) (E.w.submoduleInProof_5 1 (F.X.X k)) hLocEqBy hLocEqBy_4 hp1 hp0
+    ((F.S.P : ℕ) : 𝓞 L) 0 hu hu0 hl argumentInProof_405 (E.w.submoduleInProof_5 1 (F.X.X' k)) (E.w.submoduleInProof_5 1 (F.X.X k)) hLocEqBy hLocEqBy_4 hp1 hp0
     (normLeBoundedContinuousFunction F (k + 1)) (normLeBoundedContinuousFunction F k) hx1 hx0
 
 end ArtinLSeries.LocalResolutionData.REqIsGaloisTheory

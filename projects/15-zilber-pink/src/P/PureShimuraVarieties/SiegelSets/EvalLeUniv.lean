@@ -35,7 +35,7 @@ theorem evalLeUniv (t : TotalDegreeValuationSubringCondition D w) (g : submodule
   obtain ⟨v, rfl⟩ := (g.2 p).1 ((W p).1 hp)
   have m1 : ∀ p q : Fin D.n × Fin D.n, IsAlgebraicSubringCondition (A 28 R) ((ad D.L ℚ (u p.1) * ad D.L ℚ (u q.1)) p.2 q.2) := fun p q => coeffGt (sAImpl s.1) 28
   have prodEqMul : ∀ p : Fin D.n × Fin D.n, IsAlgebraicSubringCondition (A 28 R) (u p.1 p.2) := fun p => coeffGt (sAImpl s.1) 28
-  obtain ⟨z, z1Impl, z2Impl⟩ := bindEqAdd (ValInvImpTheory.factorialBound (j := 28) s.1) (subgroupEquivEval (sAImpl s.1) _ 28) m1 prodEqMul (z := fun q => φ (2 * v q.1 * m q.2)) ((k _).2 fun j => by
+  obtain ⟨z, z1Impl, z2Impl⟩ := bindEqAdd (ValInvImpTheory.factorialBound (j := 28) s.1) (le_seq_of_le (sAImpl s.1) _ 28) m1 prodEqMul (z := fun q => φ (2 * v q.1 * m q.2)) ((k _).2 fun j => by
       have a : φ ∘ h = ∑ i, ad D.L ℚ (u i) *ᵥ fun l => φ (2 * v i * m l) := by
         rw [e1, u1, sumIdentity_2, sum_mulVec, Finset.smul_sum]
         refine (map_sum (φ.compLeft _) _ _).trans (Finset.sum_congr rfl fun i _ => ?_)
@@ -55,7 +55,7 @@ theorem evalLeUniv (t : TotalDegreeValuationSubringCondition D w) (g : submodule
       exact Finset.sum_congr rfl fun j _ => by rw [mulVec_smul, matrixIdentityMapNegEq_2, mulVecDotProductEq, hX, z1Impl, neg_neg]
   have : ∀ i, K.CsImpl ℚ (sAImpl s.1) (mulEqZero i) 9 := fun i => ⟨by unfold mulEqZero; exact K.integralBound (sAImpl s.1) 9⟩
   have d : elimCard (A 55 R) fun E : Fin 5 → FlipCondition D.n ℝ => ∑ i, E i = 1 ∧ ∀ i, ad D.L ℝ (isAdicCompleteIdeal X) * E i = (mulEqZero i : ℝ) • E i := aMembership_2 (sAImpl s.1) 55
-  replace d := ((ncardBound (ValInvImpTheory.factorialBound s.1) (subgroupEquivEval (sAImpl s.1) _ 55) d ((a _).2 rfl)).2
+  replace d := ((ncardBound (ValInvImpTheory.factorialBound s.1) (le_seq_of_le (sAImpl s.1) _ 55) d ((a _).2 rfl)).2
     (Set.Subsingleton.countable fun _ p _ q => ((a _).1 p).trans ((a _).1 q).symm)).1
   exact ⟨π, fun i p q => totalDegreeEqAeval (d (i, p, q, ())), fun y m => b y ((W _).2 m), c⟩
 

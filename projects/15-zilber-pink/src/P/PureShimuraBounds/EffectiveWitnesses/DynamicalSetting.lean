@@ -148,7 +148,7 @@ def SubmoduleCondition_11 : Prop := subringMvPowerSeries_9 fun D c 𝔱 R => ∃
   DimFinrankCondition v 𝔱 m (Complex.I • comapIdentity c) δ → algebraicIndependentEqZero δ c = c ∧ ∀ (s : DepTauCardDepData) E (k : FlipCondition s.N v.V), Frame s c E → E * idealEqFinrank δ₀ = k.map (↑) * E →
     ∃ g : FlipCondition s.N v.V, (p : ℂ) • (E * idealEqFinrank δ) = (diagonal (fun a => (p : v.V) ^ (2 - s.w a : ℕ)) * g).map (↑) * E
 def MvPolynomialAevalCondition_5 : Prop := submoduleDep_5 S fun D 𝔱 _ o m x R => ∀ ε, ProjectiveVarietiesCondition_3 (S.C D) o m ε → ∀ (s : DepTauCardDepData) l (H : PureShimura.SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) μ N₀ K
-  (𝒢 : Set (DomIsDomainIsUnitSubringData (S.C D) s K N₀)), SubalgebraStdCondition_2 s H μ → MatrixDerivationCondition s.L R → ∀ (p : ℕ) [Fact p.Prime], F R < p →
+  (𝒢 : Set (DomIsDomainIsUnitSubringData (S.C D) s K N₀)), SubalgebraStdCondition_2 s H μ → Small s.L R → ∀ (p : ℕ) [Fact p.Prime], F R < p →
     ∀ (v : valuationSubringInProof p) r m₀ δ, SubgroupValuationSubringCoprimePhi (S.C D) 𝔱 o m x v K r m₀ δ → ∀ 𝒜, matrixInProof_3.FamImpl v (S.C D) s H 𝒜 𝒢 r (3 * m₀) (o.pr x) 𝔱 o m ε.symm →
       ∃ Φ, matrixInProof_3.BoundMaxOfFnData v (S.C D) s H 𝒜 Φ (o.pr x) (o.mat δ)
 

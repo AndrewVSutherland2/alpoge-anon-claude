@@ -62,7 +62,7 @@ variable {D : Dt} {g h t : FlipCondition D.n ℝ} {x y : MatrixMvPolynomialCondi
 lemma continuousInProof_18 : Continuous (ad D.L ℝ) := (matrixInProof_14 D.L ℝ).continuous_of_finiteDimensional
 lemma tendstoInProof_12 : Tendsto (ad D.L ℝ) (𝓝 0) (𝓝 0) := continuousInProof_18.tendsto' _ _ valueEqZero
 lemma isClosedInProof_23 : IsClosed {g | StarCastGtCondition D g} := by
-  rw [show {g | StarCastGtCondition D g} = {g | gᵀ * isKillingDistinct D.L ℝ * g = isKillingDistinct D.L ℝ} ∩ ((⋂ x, {g | g * ad D.L ℝ x = ad D.L ℝ (g *ᵥ x) * g}) ∩
+  rw [show {g | StarCastGtCondition D g} = {g | gᵀ * killingMatrix D.L ℝ * g = killingMatrix D.L ℝ} ∩ ((⋂ x, {g | g * ad D.L ℝ x = ad D.L ℝ (g *ᵥ x) * g}) ∩
     ⋂ y ∈ D.X, (· *ᵥ y) ⁻¹' D.X) from Set.ext fun g => ⟨fun h => ⟨N.AddEqOfEqSubTransposePowTheory.mulIdentity_149 h.1, Set.mem_iInter.2 h.1.2, Set.mem_iInter₂.2 h.2⟩,
       fun h => ⟨⟨(right_ne_zero_of_mul ((det_mul _ _).symm.trans_ne ((congrArg det h.1).trans_ne (detNeZero D.mem)))).isUnit,
         Set.mem_iInter.1 h.2.1⟩, Set.mem_iInter₂.1 h.2.2⟩⟩]

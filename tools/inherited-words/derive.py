@@ -54,9 +54,11 @@ for o, d in sorted(D.items()):
 ov = W2 + '/data/derived-overrides.tsv'
 if need(ov):
     O = {r['release_name']: r for r in table(ov, ['release_name', 'new_name', 'follows', 'basis', 'confidence', 'description', 'note'])}
-    missing = set(O) - {r[0] for r in out}; assert not missing, ('derived-overrides.tsv names rows the rule does not produce', sorted(missing))
+    # a row whose declaration has since been decided by itself (the third review read it) is superseded by that decision
+    superseded = {o for o in O if base_of(o) in dec}; stats['rows of derived-overrides.tsv superseded by a decision'] = len(superseded)
+    missing = set(O) - superseded - {r[0] for r in out}; assert not missing, ('derived-overrides.tsv names rows the rule does not produce', sorted(missing))
     out = [(o, b, w, O[o]['new_name'], stem, O[o]['follows'], fin) if o in O else (o, b, w, neww, stem, N, fin) for o, b, w, neww, stem, N, fin in out]
-    stats['set by hand (derived-overrides.tsv)'] = len(O)
+    stats['set by hand (derived-overrides.tsv)'] = len(set(O) - superseded)
 with open(STAGE + '/derived-names.tsv', 'w', encoding='utf-8') as f:
     f.write('release_name\tbase_name\tcurrent_word\tnew_name\tstem\tfollows\tfinal_name\n')
     for r in out: f.write('\t'.join(r) + '\n')

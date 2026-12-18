@@ -435,7 +435,7 @@ public theorem HeightResidueShortCoversData.hstepHsize : IntermediateFieldSubmod
   have hβ : ∀ f, Bounded ((g + 1) ^ 2) ((𝒜.β f).eval (-𝒜.W.coeff 0)) :=
     fun f => boundedDegreeEval (hHC f) hr
   have hgb : g ≤ (g + 1) ^ 2 := by nlinarith
-  have hValueEqZero_18 : (g + 1) ^ 2 ≤ (g + 1) ^ 3 := Nat.pow_le_pow_right (by omega) (by omega)
+  have argumentInProof_421 : (g + 1) ^ 2 ≤ (g + 1) ^ 3 := Nat.pow_le_pow_right (by omega) (by omega)
   have hPK : Bounded ((g + 1) ^ 3) (∏ f, (𝒜.β f).eval (-𝒜.W.coeff 0)) := by
     refine boundedDegree_47 ?_ (sizeBound_9 Finset.univ _ fun f _ => hβ f)
     rw [Finset.card_univ]
@@ -451,8 +451,8 @@ public theorem HeightResidueShortCoversData.hstepHsize : IntermediateFieldSubmod
       _ = (g + 1) ^ 3 := by ring
   obtain ⟨den, cof, num, h1, h2, h3, hp⟩ :=
     existsDenCof 𝒜 hW ((g + 1) ^ 3) A e g hφ (by omega) (by omega)
-    (boundedDegree_47 (hgb.trans hValueEqZero_18) hCastSuccIdentity) hPK (fun f => boundedDegree_47 hValueEqZero_18 (hβ f))
-    (fun singleMembership => boundedDegree_47 hValueEqZero_18 (boundedDegreeEval (hMulIdentity_13 singleMembership.1 singleMembership.2) hr)) hBoundedDegreeMemUniv
+    (boundedDegree_47 (hgb.trans argumentInProof_421) hCastSuccIdentity) hPK (fun f => boundedDegree_47 argumentInProof_421 (hβ f))
+    (fun singleMembership => boundedDegree_47 argumentInProof_421 (boundedDegreeEval (hMulIdentity_13 singleMembership.1 singleMembership.2) hr)) hBoundedDegreeMemUniv
   have hT := (powBoundInProof_482 a g).trans (hmonoLeSelfPowLe hstepImpl g)
   exact ⟨den, cof, num, boundedDegree_47 hT h1, boundedDegree_47 hT h2,
     fun l => boundedDegree_47 hT (h3 l), hp⟩

@@ -151,7 +151,7 @@ theorem algebraMapCard (algebraMapInProof c : ℕ) (hc : 10 ^ 6 * (algebraMapInP
     unfold sqrtLog_4
     have hs : Real.sqrt J * Real.sqrt J = J := Real.mul_self_sqrt hJ0Impl.le
     have hs0 : 0 ≤ Real.sqrt J := Real.sqrt_nonneg J
-    have differentiableOnEqExp : Real.log J ≤ 2 * Real.sqrt J := by
+    have argumentInProof_397 : Real.log J ≤ 2 * Real.sqrt J := by
       have h1 := Real.log_le_rpow_div hJ0Impl.le (by norm_num : (0 : ℝ) < 1 / 2)
       rw [← Real.sqrt_eq_rpow] at h1
       linarith [show Real.sqrt J / (1 / 2) = 2 * Real.sqrt J by ring]
@@ -163,7 +163,7 @@ theorem algebraMapCard (algebraMapInProof c : ℕ) (hc : 10 ^ 6 * (algebraMapInP
     have hu0 : 0 ≤ Θ ^ (-((c : ℝ) / 10)) := by positivity
     have hu : (Θ ^ (-((c : ℝ) / 10))) ^ 2 * Θ ^ ((c : ℝ) / 4) = Θ ^ ((c : ℝ) / 20) := by
       rw [sq, ← Real.rpow_add hFrameIdentity_4, ← Real.rpow_add hFrameIdentity_4]; congr 1; ring
-    have memComplSingletonIff : (20 : ℝ) ≤ Θ ^ ((c : ℝ) / 20) := by
+    have argumentInProof_436 : (20 : ℝ) ≤ Θ ^ ((c : ℝ) / 20) := by
       have h1 : (1 : ℝ) ≤ (c : ℝ) / 20 := by
         have := hAlgebraMapLeT; push_cast at this; linarith
       calc (20 : ℝ) ≤ Θ := hValueNonneg_67
@@ -172,7 +172,7 @@ theorem algebraMapCard (algebraMapInProof c : ℕ) (hc : 10 ^ 6 * (algebraMapInP
     have hmainImpl : 10 * Real.log J ≤ (Θ ^ (-((c : ℝ) / 10))) ^ 2 * J := by
       calc 10 * Real.log J ≤ 20 * Real.sqrt J := by linarith
         _ ≤ ((Θ ^ (-((c : ℝ) / 10))) ^ 2 * Θ ^ ((c : ℝ) / 4)) * Real.sqrt J := by
-          rw [hu]; exact mul_le_mul_of_nonneg_right memComplSingletonIff hs0
+          rw [hu]; exact mul_le_mul_of_nonneg_right argumentInProof_436 hs0
         _ ≤ ((Θ ^ (-((c : ℝ) / 10))) ^ 2 * Real.sqrt J) * Real.sqrt J := by gcongr
         _ = (Θ ^ (-((c : ℝ) / 10))) ^ 2 * J := by rw [mul_assoc, hs]
     rw [Real.sqrt_le_left hu0, div_le_iff₀ hJ0Impl]

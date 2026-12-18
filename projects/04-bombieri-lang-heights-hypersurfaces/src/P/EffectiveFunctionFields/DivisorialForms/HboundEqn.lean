@@ -113,7 +113,7 @@ theorem algOfSizeIff {ι κ K : Type} [CommRing K] {g : ℕ} (e : κ ≃ ι) {y 
 
 
 theorem famMemInjective (lift : CharZeroMvPolynomialCondition_5) (hszInProof : MvPolynomialSpecialisesCondition) (dual : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5)
-    (ext : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3) {G : ℕ → ℕ} (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) {d b : ℕ}
+    (ext : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) {d b : ℕ}
     {F : Type} [Field F] [CharZero F] {y : Fin (d + 2) → F} (hy : Function.Injective y)
     {T : Finset (Fin (d + 2))} {ρ : Fin (d + 2) → MvPolynomial (Fin (d + 2)) ℤ}
     (kInProof : ρ 0 = X 0) (algebraMapInProof_148 : ρ 1 = X 1 - 1) (h0 : (0 : Fin (d + 2)) ∉ T)
@@ -195,11 +195,11 @@ theorem famMemInjective (lift : CharZeroMvPolynomialCondition_5) (hszInProof : M
   let X : LocMeasureCondition d := LocMeasureCondition.mk K T.card w AddSubgroupMatrixWIdentityData (Module.Basis.mk hli hspImpl) hinj hw0 hw1 htop hbasis hBasisEqBy
   refine ⟨X, ?_, hspec, fun j => (e j).2, supportInProof_11⟩
   show d + 2 ≤ G b ∧ ∀ i, AlgOfSize (G b) (w ∘ AddSubgroupMatrixWIdentityData) (w i)
-  exact ⟨hdb.trans (hG.valuationStrictBound_2 b).le, hsz'⟩
+  exact ⟨hdb.trans (hG.lt_apply b).le, hsz'⟩
 
 
 theorem isRatGtDist_4 (lift : CharZeroMvPolynomialCondition_5) (hszInProof : MvPolynomialSpecialisesCondition) (dual : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5)
-    (ext : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3) {G : ℕ → ℕ} (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) {g d b : ℕ}
+    (ext : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) {g d b : ℕ}
     {F : Type} [Field F] [CharZero F] {y : Fin (d + 2) → F} (hy : Function.Injective y)
     (torsionPoints : d + 2 ≤ g) {T : Finset (Fin (d + 2))} {ρ : Fin (d + 2) → MvPolynomial (Fin (d + 2)) ℤ}
     (kInProof : ρ 0 = X 0) (algebraMapInProof_148 : ρ 1 = X 1 - 1) (h0 : (0 : Fin (d + 2)) ∉ T)
@@ -219,7 +219,7 @@ theorem isRatGtDist_4 (lift : CharZeroMvPolynomialCondition_5) (hszInProof : MvP
     obtain ⟨Q, hQb, hQz, j, hj⟩ :=
       valuationEqOne_21 (y ∘ X.T) (G^[10] b) (G^[10] b) H hH boundedDegree_138.1 boundedDegree_138 cardFinset
     have hbig : 2 ^ G^[10] b * G^[10] b ≤ G^[12] b :=
-      hG.mulLeMax (hG.powLeExp le_rfl) (hG.up le_rfl (by norm_num))
+      hG.mul_le_iterate_succ (hG.powLeExp le_rfl) (hG.up le_rfl (by norm_num))
     have hne0 : (0 : Fin (d + 2)) ≠ X.T j := fun h => h0 (h ▸ hT j)
     have hne1 : (1 : Fin (d + 2)) ≠ X.T j := fun h => h1 (h ▸ hT j)
     refine ⟨X.T j, Function.update ρ (X.T j) (rename X.T Q), hT j, ?_, ?_, ?_, ?_⟩
@@ -231,7 +231,7 @@ theorem isRatGtDist_4 (lift : CharZeroMvPolynomialCondition_5) (hszInProof : MvP
         rw [Function.update_self]
         exact boundedDegree hbig (boundedDegreeRename hQb _)
       · rw [Function.update_of_ne hitImpl]
-        exact boundedDegree (hG.bLePow 12 b)
+        exact boundedDegree (hG.le_iterate 12 b)
           (hb i fun hiTImpl => hi (Finset.mem_erase.mpr ⟨hitImpl, hiTImpl⟩))
     · constructor
       · intro i hi
@@ -269,11 +269,11 @@ theorem isRatGtDist_4 (lift : CharZeroMvPolynomialCondition_5) (hszInProof : MvP
         have := hsum i fun h => hi (Finset.mem_of_mem_erase h)
         rwa [Function.update_of_ne hitImpl] at this
   · left
-    refine ⟨G b, X, hgb.trans (hG.valuationStrictBound_2 b).le, h9Impl.le, hfam, hspec, ?_⟩
+    refine ⟨G b, X, hgb.trans (hG.lt_apply b).le, h9Impl.le, hfam, hspec, ?_⟩
     rwa [h9Impl]
 
 theorem binaryPolynomialLam (lift : CharZeroMvPolynomialCondition_5) (hszInProof : MvPolynomialSpecialisesCondition) (dual : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5)
-    (ext : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3) {G : ℕ → ℕ} (hG : ValuationCondition G) (bGt : SizeCalculus.ModelCondition G) {g d : ℕ}
+    (ext : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) {g d : ℕ}
     {F : Type} [Field F] [CharZero F] {y : Fin (d + 2) → F} (hy : Function.Injective y)
     (torsionPoints : d + 2 ≤ g) : ∀ (m b : ℕ) (T : Finset (Fin (d + 2)))
       (ρ : Fin (d + 2) → MvPolynomial (Fin (d + 2)) ℤ), T.card ≤ m → ρ 0 = X 0 →
@@ -294,16 +294,16 @@ theorem binaryPolynomialLam (lift : CharZeroMvPolynomialCondition_5) (hszInProof
     intro b T ρ hm kInProof algebraMapInProof_148 h0 h1 hb het hgb
     rcases isRatGtDist_4 lift hszInProof dual ext hG bGt hy torsionPoints kInProof algebraMapInProof_148 h0 h1 hb het hgb with
       ⟨s, X, h1Impl, h2', h3Impl, h4Impl, h5'⟩ | ⟨t, ρ', ht, hCoeffNeHX, hBMembershipIdentity, hb', hEmptyGtFinrank⟩
-    · exact ⟨s, X, h1Impl, h2'.trans (hG.powLeSize (by omega) le_rfl), h3Impl, h4Impl, h5'⟩
+    · exact ⟨s, X, h1Impl, h2'.trans (hG.iterate_mono (by omega) le_rfl), h3Impl, h4Impl, h5'⟩
     · have hcard : (T.erase t).card ≤ m := by
         rw [Finset.card_erase_of_mem ht]
         omega
       obtain ⟨s, X, h1Impl, h2', h3Impl, h4Impl, h5'⟩ := ih (G^[12] b) (T.erase t) ρ' hcard hCoeffNeHX hBMembershipIdentity
         (fun h => h0 (Finset.mem_of_mem_erase h)) (fun h => h1 (Finset.mem_of_mem_erase h)) hb'
-        hEmptyGtFinrank (hgb.trans (hG.bLePow 12 b))
+        hEmptyGtFinrank (hgb.trans (hG.le_iterate 12 b))
       refine ⟨s, X, h1Impl, h2'.trans ?_, h3Impl, h4Impl, h5'⟩
       rw [← Function.iterate_add_apply]
-      exact hG.powLeSize (by omega) le_rfl
+      exact hG.iterate_mono (by omega) le_rfl
 
 end hboundEqn
 
@@ -351,24 +351,24 @@ theorem hboundEqn : TupleSpecialisationOfSteps := by
       rw [hMinLeLeftIdentity_2] at e1
       simp [MvPolynomial.pderiv_X, Pi.single_apply] at e0 e1
       funext l
-      by_cases hAlgebraMapNeZero : l = 0
-      · rw [hAlgebraMapNeZero]
+      by_cases argumentInProof_405 : l = 0
+      · rw [argumentInProof_405]
         exact e0
       · by_cases hl1Impl : l = 1
         · rw [hl1Impl]
           exact e1
-        · exact hvImpl l ((Finset.mem_filter.mpr ⟨Finset.mem_univ _, hAlgebraMapNeZero, hl1Impl⟩))
+        · exact hvImpl l ((Finset.mem_filter.mpr ⟨Finset.mem_univ _, argumentInProof_405, hl1Impl⟩))
   have hcard : powerSeries.card ≤ d + 2 := by
     simpa using Finset.card_le_univ powerSeries
   obtain ⟨s, X, h1, h2, h3, h4, h5⟩ := hboundEqn.binaryPolynomialLam lift hszInProof dual ext hG bGt hy torsionPoints
     (d + 2) g powerSeries ackBound_4 hcard hAckBoundEqMvPolynomial hMinLeLeftIdentity_2 (fun h => ((hT0Impl 0).mpr (Or.inl rfl)) h)
     (fun h => ((hT0Impl 1).mpr (Or.inr rfl)) h) hb0Impl hPowerSeriesEqBy_4 le_rfl
   refine ⟨s, X, h1, h2.trans (hG.powLeJump_2 ?_), h3, h4, h5⟩
-  have a : d + 2 ≤ G^[3] g := torsionPoints.trans (hG.bLePow 3 g)
+  have a : d + 2 ≤ G^[3] g := torsionPoints.trans (hG.le_iterate 3 g)
   have c : 12 ≤ G^[3] g := le_trans (by norm_num) (hG.powBoundInProof_54 g)
-  have p : 12 * (d + 2) ≤ G^[4] g := hG.mulLeMax c a
+  have p : 12 * (d + 2) ≤ G^[4] g := hG.mul_le_iterate_succ c a
   have q : 12 * (d + 2) + 10 ≤ G^[5] g :=
-    hG.add_memInProof p (hG.up c (by norm_num) |>.trans' (by norm_num))
+    hG.add_le_iterate_succ p (hG.up c (by norm_num) |>.trans' (by norm_num))
   exact hG.up q (by norm_num)
 
 end Arithmetic.MilnorWood.TupleHeightInequality

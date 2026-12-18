@@ -13,9 +13,9 @@ namespace ArtinLSeries.Filter.MeasureTheoryRpowLeRpowTheory.DualDualConeConditio
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 theorem mulBoundInProof_142 (K : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) (ϖ : ℝ≥0) (i₀ kl hMap : ℕ) (C : ℕ), PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ) (C : ℕ), PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     sc.T ≤ ϖ ∧ (K : ℝ) * ResidueFamilyEstimates.oneInProof sc 5 ≤ ResidueFamilyEstimates.oneInProof sc 6 := by
-  refine ⟨729 * K + 2, fun c hc sc g hE ε Θ r κ m N ϖ i₀ kl hMap C hLogLeZ => ?_⟩
+  refine ⟨729 * K + 2, fun c hc sc g hE ε Θ r κ m N ϖ i₀ kl argumentInProof_413 C hLogLeZ => ?_⟩
   have hΘ : (100 : ℝ) ≤ Θ := hLogLeZ.leTransLe
   have h2InProof_4 : (2 : ℝ) ^ c ≤ sc.T := le_trans (pow_le_pow_left₀ (by norm_num) (by linarith) c) hLogLeZ.hPowBound_7
   have hc2Impl : 2 ≤ c := by omega

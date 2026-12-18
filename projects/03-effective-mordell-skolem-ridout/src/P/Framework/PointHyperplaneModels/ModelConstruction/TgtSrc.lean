@@ -44,22 +44,22 @@ theorem SrcCompatAevalIffTgtData.push {σ : SubringGenEvalCanData K p} {Y γ} (h
 theorem SrcCompatAevalIffTgtData.evalIdentity_3 {σ : SubringGenEvalCanData K p} {Y γ} (h : σ.SrcCompatAevalIffTgtData Y γ) : σ.evalIdentity_3.SrcCompatAevalIffTgtData Y.evalIdentity_3 γ :=
   ⟨h.compat.evalIdentity_3, by rw [SpectralRepresentation.evalIdentityIdentity_9]; exact h.aevalIff_3.evalIdentity_3⟩
 theorem tendstoAtTop_4 {Y γ} (h : σ.SrcCompatAevalIffTgtData Y γ) (Φ : ZModTailDistSigData Y 0) (hK : polynomialMvPolynomial_2 (σ.X.f 2) (σ.X.h 2) Φ.H₀ ≤ 0) :
-    Y.S ^ 2 = γ.measureLogbPrime σ.B.m :=
+    Y.S ^ 2 = γ.roundingDeviationSq σ.B.m :=
   PerfectRingOnePointTheory.tendstoAtTop_4 Φ σ.S.src.one σ.S.tgt.one σ.aevalIff_3 σ.B hK h.aevalIff_3
-theorem constEqPow {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ.B.m l) (Φ : ZModTailDistSigData (l • σ.X) 0) :
-    let P := σ.B.ofWeight (BoundedWeight.const l).primeLogbPrime
+theorem constEqPow {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m l) (Φ : ZModTailDistSigData (l • σ.X) 0) :
+    let P := σ.B.ofWeight (BoundedWeight.const l).roundUp
     radius (P.f 1) ^ 2 ≤ conePairing (σ.S.d.linearMapIff Φ.H₀) (P.f 1) ∧
       radius (P.f 1) ^ 2 = (p + 1) ^ 2 * radius ((l • σ.X).f 0) ^ 2 / 4 + (l • σ.X).S ^ 2 / 2 - (p + 1) * Φ.g := by
   refine PerfectRingOnePointTheory.constEqPow Φ σ.S.src.one σ.S.tgt.one σ.aevalIff_3 σ.B ?_ hl (σ.constInProof_3 l).aevalIff_3
   have h := Φ.comapBoundZeroLeOneLe 2 le_rfl
   rw [polynomialMvPolynomial_2, f, PointHyperplaneModel.h, nullConditionEq, smulEqEq, matrixIdentity_2, matrixIdentity_2, ← mul_add, ← mul_neg] at h
   exact nonpos_of_mul_nonpos_right h hl.1
-theorem evalRingHomIdentity {l : ℝ≥0} (hl : LogbPrimePrimeCondition p σ.B.m l) (Φ : ZModTailDistSigData (l • σ.X) 0) :
+theorem evalRingHomIdentity {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m l) (Φ : ZModTailDistSigData (l • σ.X) 0) :
     let γ : BoundedWeight (p := p) := .const l
     radius Φ.fromBlocksIdentity ^ 2 = (l • σ.X).S ^ 2 / 2 ∧
-      σ.S.d.linearMapIff Φ.H₀ = σ.S.d.linearMapIff Φ.b ⊞₂ (σ.B.ofWeight γ.primeLogbPrime).f 1 ∧
+      σ.S.d.linearMapIff Φ.H₀ = σ.S.d.linearMapIff Φ.b ⊞₂ (σ.B.ofWeight γ.roundUp).f 1 ∧
       conePairing (σ.S.d.linearMapIff Φ.H₀) (σ.S.d.linearMapIff Φ.b) = conePairing Φ.H₀ Φ.b ∧
-      σ.S.d.linearMapIff Φ.sig = σ.S.d.linearMapIff Φ.fromBlocksIdentity ⊞₂ σ.B.subMembership γ.logbPrimeSmul γ.smulLogbPrime 1 ∧
+      σ.S.d.linearMapIff Φ.sig = σ.S.d.linearMapIff Φ.fromBlocksIdentity ⊞₂ σ.B.pointHyperplaneBoxSum γ.roundingExcess γ.roundingDeficit 1 ∧
       ∀ δ i, 1 ≤ i → (σ.B.ofWeight δ).IsBalancedAt i (σ.S.d.linearMapIff Φ.fromBlocksIdentity) ∧ conePairing (σ.S.d.linearMapIff Φ.fromBlocksIdentity) ((σ.B.ofWeight δ).f i) = 0 := by
   refine PerfectRingSigTheory.evalRingHomIdentity Φ σ.S.src.one σ.S.tgt.one σ.aevalIff_3 (fun i hi => ?_) (σ.constInProof_3 l).aevalIff_3
     (σ.constEqPow hl Φ).1 (σ.constEqPow hl Φ).2

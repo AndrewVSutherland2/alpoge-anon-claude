@@ -295,7 +295,7 @@ private lemma repIdentity_10 {t y : K} {g m : ℕ} {H : ℝ} (hH : 0 ≤ H) (hm 
     rw [Polynomial.coeff_one]
     split_ifs <;> simp
 
-private lemma inlCondition_6 (hAlgebraMapIdentity_8 : ValuationConditionJumpCondition) {G : ℕ → ℕ} (hG : ValuationCondition G) (injectiveAlgebraMap_25 : SubmonoidConditionRepCondition G) {𝓑 : MatrixIsSymmHermiteHermiteData F K}
+private lemma inlCondition_6 (hAlgebraMapIdentity_8 : GrowthIterationLaws) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (injectiveAlgebraMap_25 : SubmonoidConditionRepCondition G) {𝓑 : MatrixIsSymmHermiteHermiteData F K}
     {P₀ : F[X][X]} {y : K} {g : ℕ} {H₀ H : ℝ} (hS : SizedImpl 𝓑 P₀ y g H₀) (hH : H₀ ≤ H) (b : 𝓑.CardCarrier) :
     InlCondition F 𝓑.t y (G^[10] g) (G^[10] g * (1 + H)) (𝓑.s b) ∧
       InlCondition F 𝓑.t y (G^[10] g) (G^[10] g * (1 + H)) (𝓑.D (𝓑.s b)) := by
@@ -326,8 +326,8 @@ private lemma inlCondition_6 (hAlgebraMapIdentity_8 : ValuationConditionJumpCond
         mul_nonneg hA (memSpanPair.trans hH)]
     exact h6Impl.trans (mul_le_mul_of_nonneg_right h5 (by linarith))
 
-private theorem matrixNeInsert (hAlgebraMapIdentity_8 : ValuationConditionJumpCondition) (mDifferentiableAt : DerivationLinearIndependentCondition) (hGNotMemIdeal : CharZeroCardCarrierCondition)
-    (hBd : MvPolynomialBoundedDegreeCondition) {G : ℕ → ℕ} (hG : ValuationCondition G) (injectiveAlgebraMap_25 : SubmonoidConditionRepCondition G) (𝓑 : MatrixIsSymmHermiteHermiteData F K) (P₀ : F[X][X]) (y : K)
+private theorem matrixNeInsert (hAlgebraMapIdentity_8 : GrowthIterationLaws) (mDifferentiableAt : DerivationLinearIndependentCondition) (hGNotMemIdeal : CharZeroCardCarrierCondition)
+    (hBd : MvPolynomialBoundedDegreeCondition) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (injectiveAlgebraMap_25 : SubmonoidConditionRepCondition G) (𝓑 : MatrixIsSymmHermiteHermiteData F K) (P₀ : F[X][X]) (y : K)
     (g : ℕ) (H₀ H : ℝ) (q : 𝓑.CardCarrier → pointsImpl F K) (M : Type) [Fintype M] [DecidableEq M]
     (P : PadicAlgClCondition 𝓑.D (𝓑.CardCarrier ⊕ M)) (j : 𝓑.CardCarrier ↪ M) (o : M) (a₀ a₁ : 𝓑.CardCarrier) (hS : SizedImpl 𝓑 P₀ y g H₀)
     (hind : LinearIndependent F 𝓑.s) (hM : Fintype.card M ≤ g) (ho : o ∉ Set.range j) (ha : a₀ ≠ a₁) :
@@ -521,7 +521,7 @@ end ClsPrimesCondition
 theorem liftCondition_172 : LiftCondition_119 := by
   intro hAlgebraMapIdentity_8 hBd hVMemL mDifferentiableAt hGNotMemIdeal G G' hL injectiveAlgebraMap_25 F K _ _ _ _ 𝓑 P₀ y g H₀ H q M _ _ P j o a₀ a₁ hS _ hq hn hM ho ha
   classical
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   obtain ⟨-, -, -, hmono, -, -⟩ := hAlgebraMapIdentity_8 G hG
   have hle : G^[10] g ≤ G' g := (hmono 10 99 g g (by norm_num) le_rfl).trans (hL.2 g)
   have memSpanPair : 0 ≤ H₀ := (heightNonneg_4 P₀).trans hS.height_le

@@ -40,7 +40,7 @@ theorem distLeMatrix_12 (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCond
     (heq : ∀ τ', τ' ≠ lab → b (none, τ') = b (some (.inr j), τ'))
     (V : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → 𝓞 L) (hV : ∀ α, Loc (V α)) (hω : w.subalgebraInProof ω) (hAlgebraMapLeT : w.algebraMapInProof ≤ T)
     (submoduleZMod_7 : ∀ P ∈ ω.S, ∃ E : Option (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n), w.ScCondition P n τ E V)
-    (cN : Fin k → ℤ) (hc : Function.Injective cN) (differentiableOnEqExp : ∀ v, Real.log (1 + |(cN v : ℝ)|) ≤ T)
+    (cN : Fin k → ℤ) (hc : Function.Injective cN) (argumentInProof_397 : ∀ v, Real.log (1 + |(cN v : ℝ)|) ≤ T)
     (hInjectiveGt : ω.EvalGtNcardCondition ε fun P => Function.Injective (fun v => (cN v : ZMod P)))
     (D : BinaryForms.Data w.W.M k) (hg : ∀ v, D.g v = toF (matrixInProof_31 ((cN v : ℤ) : 𝓞 L))) (hR : ∀ v, (D.R v : ℝ) ≤ R)
     (hfin : ∀ v, w.RangeStepCondition (D.z v)) (hD : ∀ v, w.heightImpl (D.z v) ≤ B)
@@ -167,11 +167,11 @@ theorem distLeMatrix_12 (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCond
       rw [Nat.cast_natAbs, Int.cast_abs]
       ring
     rw [e]
-    exact differentiableOnEqExp v
+    exact argumentInProof_397 v
   set subringMvPolynomial : ℝ := ((k : ℝ) + 2) * (R + B + T + 100) with hAddIdentity_10
   have hValueNonneg_27 : PLift (subringMvPolynomial ^ 10 ≤ ω.Λ) := hPLiftIdentity
   have hRecInlEqCastNonneg : (0 : ℝ) ≤ recInl := Nat.cast_nonneg _
-  obtain ⟨hLe_79, hlinImpl, hBS, realInProof_105, hAddNeZero_3⟩ : 300 ≤ subringMvPolynomial ∧ (k : ℝ) + T + R + B + 1 ≤ subringMvPolynomial ∧ (k : ℝ) * B ≤ subringMvPolynomial ∧
+  obtain ⟨hLe_79, hlinImpl, hBS, realInProof_105, argumentInProof_401⟩ : 300 ≤ subringMvPolynomial ∧ (k : ℝ) + T + R + B + 1 ≤ subringMvPolynomial ∧ (k : ℝ) * B ≤ subringMvPolynomial ∧
       (k : ℝ) * recInl ≤ subringMvPolynomial ∧ 2 * R + 1 ≤ subringMvPolynomial := addBound_221 (by exact_mod_cast hk) hR0Impl hB0 hT recInl_5
   clear_value subringMvPolynomial
   clear hAddIdentity_10
@@ -225,7 +225,7 @@ theorem distLeMatrix_12 (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCond
     refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono (ω := ω) hmk0 ?_ (fun P _ h => h)
     refine mulBoundInProof_104 hLe_79 hValueNonneg_27.down ?_
     have hs0 : 0 ≤ ∑ v, w.heightImpl (isAlgebraicIff (nd v)) := Finset.sum_nonneg fun v _ => w.heightNonneg (hEmptyVal v)
-    have hAlgebraMapNeZero : 0 ≤ w.algebraMapInProof * ((k : ℝ) * recInl) ^ 2 * Real.log (2 * Hn * k * recInl) := by
+    have argumentInProof_405 : 0 ≤ w.algebraMapInProof * ((k : ℝ) * recInl) ^ 2 * Real.log (2 * Hn * k * recInl) := by
       rcases Nat.eq_zero_or_pos recInl with h0 | hpos
       · rw [h0]; simp
       · have hOneLeRecInl : (1 : ℝ) ≤ recInl := by exact_mod_cast hpos
@@ -234,7 +234,7 @@ theorem distLeMatrix_12 (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCond
           (by linarith only [hHouse_2]) hk1Impl) hOneLeRecInl
     have hX : 2 * (k : ℝ) * recInl * (∑ v, w.heightImpl (isAlgebraicIff (nd v)) + w.algebraMapInProof * ((k : ℝ) * recInl) ^ 2 *
         Real.log (2 * Hn * k * recInl)) ≤ 2 * subringMvPolynomial * (subringMvPolynomial + subringMvPolynomial ^ 4) :=
-      powBoundInProof_254 hCBound_6 hsq hSPos hOneLeC_2 hL hSLeMul_2 hBS realInProof_105 hs0 hAlgebraMapNeZero
+      powBoundInProof_254 hCBound_6 hsq hSPos hOneLeC_2 hL hSLeMul_2 hBS realInProof_105 hs0 argumentInProof_405
     have hPowEqPowLePowRight_93 : subringMvPolynomial ^ 3 ≤ subringMvPolynomial ^ 6 := pow_le_pow_right₀ hS1 (by norm_num)
     have hClosedBallMembership : 0 ≤ 2 * (k : ℝ) * recInl * (∑ v, w.heightImpl (isAlgebraicIff (nd v)) + w.algebraMapInProof * ((k : ℝ) * recInl) ^ 2 *
         Real.log (2 * Hn * k * recInl)) := by
@@ -370,7 +370,7 @@ theorem distLeMatrix_12 (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCond
     rw [hsum]
     linarith only [hIndepIdentity_3, hε, hKerSubschemeIsoIdentity]
   have aevalInProof_80 := w.distLeSqrt (S := subringMvPolynomial) (K := K) (δ := 1 / 4) hxA hIsIntegralEqIsIntegralAlgHomIff (by norm_num)
-    (by linarith only [hAddNeZero_3, hR0Impl]) (by linarith only [hAddNeZero_3, recInl_5, hR0Impl]) hCoefficientNormEqMulPos ω hω hred hε'
+    (by linarith only [argumentInProof_401, hR0Impl]) (by linarith only [argumentInProof_401, recInl_5, hR0Impl]) hCoefficientNormEqMulPos ω hω hred hε'
   have hsq1 : Real.sqrt (8 * subringMvPolynomial * K) = 1 := by
     have e : 8 * subringMvPolynomial * K = 1 := by linarith only [hSK]
     rw [e, Real.sqrt_one]

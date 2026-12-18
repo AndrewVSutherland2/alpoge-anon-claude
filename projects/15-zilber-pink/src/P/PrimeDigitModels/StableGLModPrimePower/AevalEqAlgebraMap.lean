@@ -41,14 +41,14 @@ theorem indicatorIdentity_11 (hb : PrimeIcoLinearIndependentIndicator p η' l' p
     (hS : MeasurableSet S) (c : ℝ≥0) {X Y : MixedSampleSpace → ZMod (p ^ (j + 1))} (hE : IsUniformLocal (pairVariables X Y)) :
     c • onePointZMod_13 D η l j X Y ⊞₂
         indicatorIdentityZMod D η l j (S.indicator fun _ => l'.toNNReal) (onePointZMod_5 p) X Y (6 : ZMod p) =
-      liftDigitFiltration D η l j c (S.indicator primeInProof_36) (natDegreeNeEval_2 1 6 X Y) ⊞₂ liftDigitFiltration D η l j c (S.indicator primeInProof_37) (natDegreeNeEval_2 1 2 X Y) := by
+      liftDigitFiltration D η l j c (S.indicator primeInProof_36) (digitwiseLinearCombination 1 6 X Y) ⊞₂ liftDigitFiltration D η l j c (S.indicator primeInProof_37) (digitwiseLinearCombination 1 2 X Y) := by
   have hw : MeasurableSet (window η l) := measurableSet_Ioo
   have hSupportEqSumLeCardNsmul := zModInjectiveIffBijective one_ne_zero 6 hE
-  have hIndicator_3 : natDegreeNeEval_2 (-4) 1 Y (natDegreeNeEval_2 1 6 X Y) = natDegreeNeEval_2 1 2 X Y := funext fun ω => by
-    simp only [natDegreeNeEval_2, Equiv.apply_symm_apply]
+  have hIndicator_3 : digitwiseLinearCombination (-4) 1 Y (digitwiseLinearCombination 1 6 X Y) = digitwiseLinearCombination 1 2 X Y := funext fun ω => by
+    simp only [digitwiseLinearCombination, Equiv.apply_symm_apply]
     congr 1
     module
-  have hProdIdentity_4 : IsUniformLocal (pairVariables (natDegreeNeEval_2 1 6 X Y) (natDegreeNeEval_2 1 2 X Y)) :=
+  have hProdIdentity_4 : IsUniformLocal (pairVariables (digitwiseLinearCombination 1 6 X Y) (digitwiseLinearCombination 1 2 X Y)) :=
     submoduleHA (hIndicator_3 ▸ zModInjectiveIffBijective (neg_ne_zero.2 (zModNeZero_6 h)) 1 (submoduleHA hSupportEqSumLeCardNsmul))
   obtain ⟨powMemMem, hComapEqHB, -⟩ := indepIff.1 hProdIdentity_4
   let ω : ℕ → ℝ → ℝ≥0 := fun i => if i < j then windowIndicator η l else 0
@@ -59,7 +59,7 @@ theorem indicatorIdentity_11 (hb : PrimeIcoLinearIndependentIndicator p η' l' p
   have one : ∀ {m : ℕ} {a : ℝ → ℝ≥0}, IsBoundedWeight p a → ∀ i, IsBoundedWeight p (if i = m then a else 0) :=
     fun ha i => by split_ifs; exacts [ha, IsBoundedWeight.const 0]
   have V : onePointZMod_13 D η l j X Y =
-      digitFiltration D (j + 1) ω (natDegreeNeEval_2 1 6 X Y) ⊞₂ digitFiltration D (j + 1) ω (natDegreeNeEval_2 1 2 X Y) := by
+      digitFiltration D (j + 1) ω (digitwiseLinearCombination 1 6 X Y) ⊞₂ digitFiltration D (j + 1) ω (digitwiseLinearCombination 1 2 X Y) := by
     obtain ⟨eqvInProof_51, setoidInProof_20, -⟩ := indepIff.1 hE
     rw [onePointZMod_13, windowDigitFiltration, spanRangeIdentity_5 j.le_succ (fun _ => indicatorBase_2 η l) eqvInProof_51,
       spanRangeIdentity_5 j.le_succ (fun _ => indicatorBase_2 η l) setoidInProof_20]

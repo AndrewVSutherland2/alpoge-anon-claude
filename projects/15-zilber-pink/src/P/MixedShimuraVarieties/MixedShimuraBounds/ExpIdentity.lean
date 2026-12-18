@@ -58,7 +58,7 @@ theorem sMemEval {P κ κ' : Type} [Fintype κ] [Fintype κ'] {X V : Set P} {Θ 
   obtain ⟨ω, w1Impl, w⟩ := zp _ ((up (n := 3) (by omega)).trans (PureShimuraBounds.AckLeAckLtAckRightTheory.rBound_3 20 _)) 1
     (PureShimuraBounds.K.P.starIdentity ((factorialBoundIdentity γ b 3).trans (PureShimuraBounds.AckLeAckLtAckRightTheory.rBound_3 20 _))) 𝒢 g1 c _ _ g2
   have hLogEqBy_63 : ∀ {j}, Le j (F^[7] R) (A 19 (F^[3] R)) := Le.subInProof_2 (mulBoundInProof γ 4 le_rfl)
-  replace w1Impl : ω ≤ F^[8] R := le_trans (by exact_mod_cast w1Impl) (mulEqDiagonal γ b 7 (((hLogEqBy_63.add hLogEqBy_63).add (Le.ackBound (a := 2))).pow (Le.subInProof_2 (powBoundInProof_66 γ hPowEqMulBound_2))))
+  replace w1Impl : ω ≤ F^[8] R := le_trans (by exact_mod_cast w1Impl) (mulEqDiagonal γ b 7 (((hLogEqBy_63.add hLogEqBy_63).add (Le.of_le_65536 (a := 2))).pow (Le.subInProof_2 (powBoundInProof_66 γ hPowEqMulBound_2))))
   rw [← decayLog, ringHomEqMatrix] at w
   refine ⟨w.1, w.2.1.trans (w1Impl.trans (up (n := 99) (by omega))), fun W o => ?_⟩
   obtain ⟨-, Z, z, d⟩ := w.2.2 W o

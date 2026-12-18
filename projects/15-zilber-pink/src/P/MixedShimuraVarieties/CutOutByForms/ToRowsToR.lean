@@ -105,7 +105,7 @@ theorem matrixIdentity_859 {n : Type} (p : Matrix (idealMvPowerSeries_2 g) n ℂ
 
 theorem matrixIdentity_1294 {m n : Type} (A : Matrix m n ℝ) : cjImpl (matrixInProof_12 A) = matrixInProof_12 A := by ext; simp [cjImpl, matrixInProof_12]
 
-theorem matrixIdentity_952 {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : zzImpl T = matrixInProof_12 (morGt T).toRows₁ - rankLeMinpoly T * matrixInProof_12 (morGt T).toRows₂ := by
+theorem matrixIdentity_952 {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) : zzImpl T = matrixInProof_12 (morGt T).toRows₁ - rankLeMinpoly T * matrixInProof_12 (morGt T).toRows₂ := by
   have k := mul_nonsing_inv_cancel_left ((rankLeMinpoly T).map im) ((zzImpl T).map im)
     ((isUnit_iff_isUnit_det _).1 (show ((rankLeMinpoly T).map im).PosDef from h.2.2).isUnit)
   rw [morGt, toRows₁_fromRows, toRows₂_fromRows]
@@ -124,7 +124,7 @@ theorem fromRowsEqMul {n k : Type} (p q : Matrix (Fin g) n ℂ) (x y : Matrix (F
   simp only [transpose_fromRows, J, fromCols_mul_fromBlocks, fromCols_mul_fromRows]
   simp [sub_eq_add_neg]
 
-theorem matrixIdentity_263 {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : (matrixInProof_12 (morGt T))ᵀ * J (Fin g) ℂ * matrixInProof_37 (rankLeMinpoly T) = -(zzImpl T)ᵀ := by
+theorem matrixIdentity_263 {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) : (matrixInProof_12 (morGt T))ᵀ * J (Fin g) ℂ * matrixInProof_37 (rankLeMinpoly T) = -(zzImpl T)ᵀ := by
   rw [matrixIdentity_952 h, matrixEqFromRows_2 (morGt T), matrixInProof_37, fromRowsEqMul, transpose_sub, transpose_mul, (show (rankLeMinpoly T).IsSymm from h.2.1).eq,
     Matrix.mul_one, neg_sub]
 
@@ -144,7 +144,7 @@ theorem matrixIdentity_862 {n : Type} (T : Pt (g + r)) (p : Matrix (idealMvPower
   rw [U, mulMembershipEqMatrix]
   simp only [Matrix.one_mul, Matrix.mul_one, Matrix.mul_zero, add_zero, neg_add_eq_sub]
 
-theorem matrixIdentity_1022 {T : Pt (g + r)} (h : T ∈ detEqUniv g r) :
+theorem matrixIdentity_1022 {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) :
     U T * matrixInProof_924 (-(matrixInProof_37 (rankLeMinpoly T) * matrixInProof_12 (morGt T).toRows₂) : subringInProof_9 g r ℂ) 0 (1 : OptimalSubvarieties.subalgebraInProof_3 r ℂ) =
       (matrixInProof_37 T).submatrix id (Fin.natAdd g) := by
   rw [matrixIdentity_867]
@@ -158,7 +158,7 @@ theorem matrixIdentity_1022 {T : Pt (g + r)} (h : T ∈ detEqUniv g r) :
       Matrix.neg_mul, Matrix.mul_assoc]
     module
 
-theorem mulIdentity_1014 (l1 : ComplexStructureFacts) (prodEqMul : CharZeroSymplecticGroupCondition) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) :
+theorem mulIdentity_1014 (l1 : ComplexStructureFacts) (prodEqMul : CharZeroSymplecticGroupCondition) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) :
     U T * J0Impl T = matrixMorGt T * U T := by
   refine (((prodEqMul g r).1 ℂ).2.2 1 (one_mem _) _ _).2.2 I (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) 0 0
     (mapMatrixIdentity_5 ofRealHom ((l1 g).1 (rankLeMinpoly T) h.2).2.1) |>.trans ?_
@@ -168,7 +168,7 @@ theorem mulIdentity_1014 (l1 : ComplexStructureFacts) (prodEqMul : CharZeroSympl
   · simp only [matrixIdentity_25, matrixIdentity_452, Matrix.one_mul, inv_one, Matrix.mul_one, valueEqZero_104]
     abel
 
-theorem matrixMatrix_17 (l1 : ComplexStructureFacts) (prodEqMul : CharZeroSymplecticGroupCondition) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : FromRowsStarCondition T (matrixMorGt T) := by
+theorem matrixMatrix_17 (l1 : ComplexStructureFacts) (prodEqMul : CharZeroSymplecticGroupCondition) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) : FromRowsStarCondition T (matrixMorGt T) := by
   have isLocalizationAway_8 : matrixInProof_12 (ofRealIdentity (rankLeMinpoly T)) * matrixInProof_37 (rankLeMinpoly T) = I • matrixInProof_37 (rankLeMinpoly T) := (((l1 g).1 (rankLeMinpoly T) h.2).2.2.2.2 _).2 rfl
   have mulEqDiagonal_2 : ∀ {n : Type} (μ : ℂ) (X : Matrix (idealMvPowerSeries_2 (g + r)) n ℂ), J0Impl T * X = μ • X →
       matrixMorGt T * (U T * X) = μ • (U T * X) := fun μ X e => by
@@ -269,9 +269,9 @@ theorem mulMemMulVecMulVec {α β : matrixSymplecticGroup (g + r) ℚ} (h : mapM
 
 theorem detFinsuppIdentity (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) : DetMatrixCondition := by
   intro g r
-  have A : ∀ T ∈ detEqUniv g r, (vEqZero T).det ≠ 0 ∧ grImpl T = matrixMorGt T := fun T h =>
+  have A : ∀ T ∈ upperLeftSiegelDomain g r, (vEqZero T).det ≠ 0 ∧ grImpl T = matrixMorGt T := fun T h =>
     ⟨detNeZero_46 (matrixMatrix_17 l1 prodEqMul h), ((finsuppIdentity_27 (detNeZero_46 (matrixMatrix_17 l1 prodEqMul h)) _).1 (matrixMatrix_17 l1 prodEqMul h)).symm⟩
-  have B : ∀ T ∈ detEqUniv g r, ∀ α, mapMatrixIdentity_2 α → castToBlocks α T ∈ detEqUniv g r ∧ grImpl (castToBlocks α T) = OptimalSubvarieties.toC α * grImpl T * (OptimalSubvarieties.toC α)⁻¹ := by
+  have B : ∀ T ∈ upperLeftSiegelDomain g r, ∀ α, mapMatrixIdentity_2 α → castToBlocks α T ∈ upperLeftSiegelDomain g r ∧ grImpl (castToBlocks α T) = OptimalSubvarieties.toC α * grImpl T * (OptimalSubvarieties.toC α)⁻¹ := by
     intro T h α hα
     obtain ⟨γ, hγ, b, c, hc, rfl⟩ := (((prodEqMul g r).1 ℚ).1 α).1 hα
     obtain ⟨t1, t2, -⟩ := (maxLeMaxRightMap g r).1 T h
@@ -284,7 +284,7 @@ theorem detFinsuppIdentity (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterC
       abel
     obtain ⟨u1, primrecGtUnpair, wittVector, u4, -⟩ := (maxLeMaxRightMap g r).2.1 _ s1 (toR γ * morGt T + matrixInProof_4 b) _
       (t2.add (((hc.map (Rat.cast : ℚ → ℝ)).add (bs.smul (2 : ℝ)⁻¹)).map ofReal))
-    have ofRealInv_2 : castToBlocks (mulMembership γ b c) T ∈ detEqUniv g r := t3Impl ▸ u1
+    have ofRealInv_2 : castToBlocks (mulMembership γ b c) T ∈ upperLeftSiegelDomain g r := t3Impl ▸ u1
     have hDivisors : rankLeMinpoly (castToBlocks (mulMembership γ b c) T) = castToBlocks γ (rankLeMinpoly T) := t3Impl ▸ primrecGtUnpair
     have hMorGtEqToR : morGt (castToBlocks (mulMembership γ b c) T) = toR γ * morGt T + matrixInProof_4 b := t3Impl ▸ wittVector
     have hMulMembershipEqMatrix : ssImpl (castToBlocks (mulMembership γ b c) T) = ssImpl T + matrixInProof_12 (matrixInProof_4 c + (2 : ℝ)⁻¹ • bkImpl (matrixInProof_4 b) (toR γ * morGt T)) := t3Impl ▸ u4

@@ -99,7 +99,7 @@ theorem exists_span_eq_maximalIdeal_card_eq_ringKrullDim : ∃ hyInProof_2, Flat
     exact ⟨this.1, this.2.1⟩
 
 variable (T) in
-theorem coneInProof_14 : SmulBoxMatrixInfixlData (coneImpl T E) :=
+theorem coneInProof_14 : IsPairingAdditiveCone (coneImpl T E) :=
   let ⟨_, G, _⟩ := exists_span_eq_maximalIdeal_card_eq_ringKrullDim T hE h
   G.spanInProof_5
 

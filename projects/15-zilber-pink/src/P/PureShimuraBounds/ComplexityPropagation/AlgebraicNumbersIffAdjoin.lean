@@ -45,11 +45,11 @@ theorem valueEqZero_1057 {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ} {𝓜 : Set 
   exact (mul_eq_zero.1 this).resolve_right b
 theorem comapIdentityIff (al : p.ForAllDataInProof) : x ∈ T p ↔ ∀ σ, B D.L (S σ (comapIdentity D.y₀)) x = 0 := by
   refine ⟨fun h σ => valueEqZero_345 (coeffIffXIdentity p σ _ (comapIdentityMembership_3 p)) h, fun h => xMembership_34 fun t a => ?_⟩
-  let V := LinearMap.ker (dotProductEquiv ℂ _ (isKillingDistinct D.L ℂ *ᵥ B D.L t x))
+  let V := LinearMap.ker (dotProductEquiv ℂ _ (killingMatrix D.L ℂ *ᵥ B D.L t x))
   refine eq_zero_of_mulVec_eq_zero (detNeZero D.mem) (dotProduct_eq_zero_iff.1 (all p (V := V) fun j σ y m => ?_))
   obtain ⟨q, R⟩ := cardEqNatDegree D.mem (eqOrNeExactsMem p j)
   refine mem_comap.1 (R.span.trans ((span_le (p := V.comap (S σ))).2 fun y c => ?_) m)
-  show (isKillingDistinct D.L ℂ *ᵥ B D.L t x) ⬝ᵥ S σ y = 0
+  show (killingMatrix D.L ℂ *ᵥ B D.L t x) ⬝ᵥ S σ y = 0
   rw [dotProduct_comm]
   obtain ⟨i, rfl⟩ | ⟨-, v, v0, -, w⟩ := c
   · have := vecMulTransposeDotProductMulVecEq (L := D.L) t (S σ (differentiableAtGtIntegral (p.P j) i)) x

@@ -31,13 +31,13 @@ private theorem coeffEqOne_2 {K : Type} [Field K] [CharZero K] {P : Polynomial K
   rw [h, nsmul_eq_mul]
   exact mul_ne_zero (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)) h0
 
-private theorem algOfSizePolynomial {G : ℕ → ℕ} (hG : ValuationCondition G) (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) (E : FieldCharZeroCharZeroQuotData) {g : ℕ}
+private theorem algOfSizePolynomial {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hA : SizeCalculus.AlgOfSizeNatAbsCondition G) (E : FieldCharZeroCharZeroQuotData) {g : ℕ}
     {P : Polynomial E.K} (hd : P.natDegree ≤ g) (hc : ∀ j, AlgOfSize g E.y (P.coeff j)) (n k : ℕ) :
     AlgOfSize (G^[3] g) E.y ((Polynomial.derivative^[n] P).coeff k) := by
   rw [Polynomial.coeff_iterate_derivative, nsmul_eq_mul]
   by_cases hk : k + n ≤ g
-  · have hc₁ : AlgOfSize (G g) E.y (P.coeff (k + n)) := algOfSize (hG.bLePow 1 g) (hc _)
-    have hc₂ : AlgOfSize (G (G g)) E.y (P.coeff (k + n)) := algOfSize (hG.bLePow 2 g) (hc _)
+  · have hc₁ : AlgOfSize (G g) E.y (P.coeff (k + n)) := algOfSize (hG.le_iterate 1 g) (hc _)
+    have hc₂ : AlgOfSize (G (G g)) E.y (P.coeff (k + n)) := algOfSize (hG.le_iterate 2 g) (hc _)
     have hb : (((k + n).descFactorial n : ℕ) : ℤ).natAbs ≤ 2 ^ G g := by
       rw [Int.natAbs_natCast]
       calc (k + n).descFactorial n ≤ (k + n) ^ n := Nat.descFactorial_le_pow _ _
@@ -50,7 +50,7 @@ private theorem algOfSizePolynomial {G : ℕ → ℕ} (hG : ValuationCondition G
     rw [Int.cast_natCast] at h₂
     exact h₂
   · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by omega), mul_zero]
-    exact algOfSize (by have := hG.addLeMax 3 g; omega) (algOfSize_2 _)
+    exact algOfSize (by have := hG.add_le_iterate 3 g; omega) (algOfSize_2 _)
 
 private abbrev MatrixConditionCarrier (τ : Type) (g : ℕ) : Type := τ ⊕ (Fin (g + 1) ⊕ Unit)
 
@@ -161,7 +161,7 @@ theorem liftCondition_14 : LiftCondition_7 := by
   intro G G' hL hS E g P x hτ hP hd hc hx
   classical
   obtain ⟨hA, -, -, -, -, -, hCellsIdentity, -, -, hEt, -, -⟩ := hS
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   obtain ⟨n, hQ, hQ'⟩ := coeffEqOne_2 hP hx
   have hNatDegreeLeN_2 : (Polynomial.derivative^[n] P).natDegree < g + 1 := by
     have := Polynomial.natDegree_iterate_derivative P n
@@ -171,8 +171,8 @@ theorem liftCondition_14 : LiftCondition_7 := by
   choose R hRb hR0Impl hR1 using fun k : Fin (g + 1) => hCellsIdentity E _ _ (hq k)
   have h4 : ∀ b, G (G^[3] b) = G^[4] b := fun b => (Function.iterate_succ_apply' G 3 b).symm
   have hcard : card (MatrixConditionCarrier E.τ g) ≤ G^[4] g := by
-    have h1 : g + 1 ≤ G^[1] g := hG.addLeMax 1 g
-    have h2 := hG.up (hG.add_memInProof h1 h1) (show 2 ≤ 4 by norm_num)
+    have h1 : g + 1 ≤ G^[1] g := hG.add_le_iterate 1 g
+    have h2 := hG.up (hG.add_le_iterate_succ h1 h1) (show 2 ≤ 4 by norm_num)
     simp only [MatrixConditionCarrier, Fintype.card_sum, Fintype.card_fin, Fintype.card_unit]
     omega
   have hbdImpl : ∀ i ∉ (Finset.univ.map Function.Embedding.inl : Finset (MatrixConditionCarrier E.τ g)),
@@ -188,8 +188,8 @@ theorem liftCondition_14 : LiftCondition_7 := by
       have hs := MvPolynomialBoundedDegreeCondition.boundedDegreeMembership_2 _ _ htermImpl
       rw [Finset.card_univ, Fintype.card_fin] at hs
       refine MvPolynomialBoundedDegreeCondition.boundedDegree ?_ hs
-      have h1 : g + 1 ≤ G^[1] g := hG.addLeMax 1 g
-      exact hG.up (hG.add_memInProof h1 h1) (show 2 ≤ 4 by norm_num)
+      have h1 : g + 1 ≤ G^[1] g := hG.add_le_iterate 1 g
+      exact hG.up (hG.add_le_iterate_succ h1 h1) (show 2 ≤ 4 by norm_num)
   have hE := hEt (G^[4] g) (MatrixConditionCarrier E.τ g) E.K (Finset.univ.map Function.Embedding.inl) (equations g R)
     (Sum.elim E.y (Sum.elim (fun k : Fin (g + 1) => Q.coeff k) fun _ => x)) hcard hbdImpl
     (univEmbedding_2 E.y R Q x _ (fun _ => rfl) (fun _ => rfl) rfl hNatDegreeLeN_2 hQ hQ' hR0Impl hR1) (Sum.inr (Sum.inr ()))

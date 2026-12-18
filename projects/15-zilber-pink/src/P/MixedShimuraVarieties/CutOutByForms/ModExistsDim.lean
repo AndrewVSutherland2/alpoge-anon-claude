@@ -39,7 +39,7 @@ theorem modExistsDim (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonica
     obtain ⟨𝒟, ε, -, q⟩ := MixedSiegelBounds.BaseSubalgebraCondition.matrixGt_7 a.l.extInProof_3 (a.b.extInProof_2 _ _ _ c hMinpolyIdentityPar valuationLtOne) minpolyIdentity
     have u : isHomogeneousIdentity (intermediateFieldIdentity (B := B') 𝒟.θ ((S.C B'.D).θ (M * M₀))) = isHomogeneousIdentity (intermediateFieldIdentity (OptimalSubvarieties.co (M * M₀)) ((S.C B'.D).θ (M * M₀))) :=
       OptimalSubvarieties.matrixInProof_45.formsEqEvalIff (ε.prodCongr (.refl _)) (fun x i => congrArg (· * (S.C B'.D).θ (M * M₀) x.2 i.2) (q x.1 i.1)) _
-    replace z : SiegelModularVarieties.F.ClosedConditionCondition_2 (B'.X (r * j)) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ ((S.C B'.D).θ (M * M₀)))) (subMembershipSubalgebra (M * M₀) ⊥) := z (r * j) ⊥ 𝒟 maxLeMaxRightMap B'
+    replace z : SiegelModularVarieties.F.OptFinite (B'.X (r * j)) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ ((S.C B'.D).θ (M * M₀)))) (subMembershipSubalgebra (M * M₀) ⊥) := z (r * j) ⊥ 𝒟 maxLeMaxRightMap B'
     rw [u] at z
     obtain ⟨hModelMod, modelInProof_6⟩ := h'.mod
     obtain ⟨hPartialSups, measurableGtMvPolynomial⟩ := MvPolynomialSubgroupCondition_13.xLePow_6 finsuppAntidiagIffDegree j

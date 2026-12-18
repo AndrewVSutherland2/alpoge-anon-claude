@@ -10,7 +10,7 @@ open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6 finrankInPro
 
 namespace ContainsSpecialLinearNumberField
 
-section TotalDegreeTopCondition
+section CoordinateDegreeAtMost
 variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {L : Type} {dep : L → ℕ} {ω : L → ℝ} {x y : ℝ}
   {S S' S'' Z : Submodule K (idealMvPowerSeries K dep)}
 
@@ -51,7 +51,7 @@ theorem powerSeriesExpand {E b c : ℕ} (h : S ≤ submoduleDep p dep K ω y) (h
   refine (mul_le_mul' (powBoundInProof_246 (w h) (w h') _ _) le_rfl).trans ?_
   rw [Submodule.sup_mul, mul_assoc, mul_assoc, ← pow_add, ← pow_add]
   exact sup_le ((iteratedPreimage _ _).trans z₁) ((iteratedPreimage _ _).trans z₂)
-end TotalDegreeTopCondition
+end CoordinateDegreeAtMost
 
 section CompletionCondition
 variable {ι κ φ : Type} {p : ℕ} [Fact p.Prime] {n k : ℕ}

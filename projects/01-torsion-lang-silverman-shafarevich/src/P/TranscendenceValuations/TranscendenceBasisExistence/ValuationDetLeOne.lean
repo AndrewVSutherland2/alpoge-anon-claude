@@ -80,10 +80,10 @@ theorem idealIdentityIdentity_6 [IsNoetherianRing A] [UniqueFactorizationMonoid 
     obtain ⟨V, mem, tr, int⟩ := detLog (M := M) (L := L) p
     have lieLeNorm : ∀ x : M, x ∈ V → IsIntegral V (algebraMap M L x) := fun x a => isIntegral_algebraMap (x := (⟨x, a⟩ : V))
     have hFgInProof : ∀ x, φ x ∈ V := fun x => by
-      obtain ⟨u, w, finsuppStrictBound, isLocalizationMk, e⟩ := fr x
+      obtain ⟨u, w, argumentInProof_399, isLocalizationMk, e⟩ := fr x
       refine (mem _).2 ⟨u, w, fun ⟨t, f⟩ => n ?_, e⟩
       have := mul_mem isLocalizationMk (constantSizeCInProof t)
-      rwa [f, map_mul, map_mul, mul_inv, inv_mul_cancel_right₀ ((_root_.map_ne_zero _).2 ((map_ne_zero_iff _ ijImpl).2 (right_ne_zero_of_mul (f ▸ finsuppStrictBound))))] at this
+      rwa [f, map_mul, map_mul, mul_inv, inv_mul_cancel_right₀ ((_root_.map_ne_zero _).2 ((map_ne_zero_iff _ ijImpl).2 (right_ne_zero_of_mul (f ▸ argumentInProof_399))))] at this
     have jV : ∀ y, IsIntegral V (j y) := fun y => (Algebra.IsIntegral.isIntegral (R := E) y).map_of_comp_eq (φ.codRestrict V hFgInProof) j c
     have gi := int g fun O o l u => by
       have subInProof_48 : ∀ a, algebraMap M L (algebraMap A M a) ∈ O := fun a => l _ (lieLeNorm _ (V.algebraMap_mem a))
@@ -149,9 +149,9 @@ theorem sMemEval [CharZero k] [Finite σ] (j : K →ₐ[k] L) {z : σ → K} (t 
     rfl
   refine sp g (idealIdentityIdentity_6 (A := MvPolynomial σ F) φ (j : K →+* L) rfl d R.toSubring mulOneEnd constantSizeCInProof sp (fun x => ⟨MvPolynomial.C x, MvPolynomial.aeval_C (j ∘ z) x⟩) (fun x => ?_) g h)
   obtain ⟨u, w, e⟩ := (mem_adjoin_range_iff k z _).1 x.2
-  by_cases finsuppStrictBound : MvPolynomial.aeval z w = 0
-  · exact ⟨0, 1, one_ne_zero, by simp, by rw [show x = 0 from Subtype.ext (by simpa [finsuppStrictBound] using e)]; simp⟩
-  refine ⟨u.map (algebraMap k F), w.map (algebraMap k F), fun f => (_root_.map_ne_zero j).2 finsuppStrictBound (by rw [← ke, f, map_zero]), ?_, Subtype.ext ?_⟩
+  by_cases argumentInProof_399 : MvPolynomial.aeval z w = 0
+  · exact ⟨0, 1, one_ne_zero, by simp, by rw [show x = 0 from Subtype.ext (by simpa [argumentInProof_399] using e)]; simp⟩
+  refine ⟨u.map (algebraMap k F), w.map (algebraMap k F), fun f => (_root_.map_ne_zero j).2 argumentInProof_399 (by rw [← ke, f, map_zero]), ?_, Subtype.ext ?_⟩
   · show (MvPolynomial.aeval (j ∘ z) _)⁻¹ ∈ R
     rw [ke, ← map_inv₀]
     exact mulOneEnd _

@@ -201,8 +201,8 @@ theorem toRingHomEqFinrank (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionC
   have eqnsInProof_3 : ∀ b, IsUniformLocal (Xb b) := fun b => ExportDependsOnTheory.submoduleSubmoduleHA (hUbImpl b)
   have hSumFiberwise_2 := fun b => E.ℛ.toRingHomEqFinrank (κ := {k // detEqFromCols k = b}) (m := m) (q := q) (q' := q')
     (fun k => E.idealInclusion (f k.1)) (by omega) (by omega) (fun k => primeFactorsInProof_6 _ (hf k.1)) (hFactorialIdentity_2 b)
-    (fun k l existsDenCast => idealInclusionEqZero_8 E m fun τ j hNeInProof =>
-      hd k.1 l.1 (fun h => existsDenCast (Subtype.ext h)) (k.2.trans l.2.symm) τ j hNeInProof)
+    (fun k l argumentInProof_398 => idealInclusionEqZero_8 E m fun τ j hNeInProof =>
+      hd k.1 l.1 (fun h => argumentInProof_398 (Subtype.ext h)) (k.2.trans l.2.symm) τ j hNeInProof)
     (fun k τ j μ => idealInclusionIdentity_34 E (f k.1) τ j μ) (hcard b) hq hq' hCardEqBy_140 (Xb b) (fun k => X k.1) (hUbImpl b)
   set u : ι → E.w.W.M.F := fun b =>
     boxSum Finset.univ fun k : {k // detEqFromCols k = b} => E.ℛ.fractionRingAlgebraMap (E.idealInclusion (f k.1)) q (X k.1) with hu

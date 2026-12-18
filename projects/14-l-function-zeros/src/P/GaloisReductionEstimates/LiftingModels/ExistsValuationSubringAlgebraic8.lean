@@ -24,14 +24,14 @@ theorem existsValuationSubringAlgebraic_3 (hH : NeZeroMeasurableConditionConditi
       (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
       (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
       ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W →
-    ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : FamElimInrDepNilData), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
+    ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : RenamedBlock), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
       TrdegSubmoduleCondition.Is (fun o α => X (pos α) o) → BallEvalCondition.Is (fun o α => W α o) → BallEvalCondition.LocSetoidCondition (fun o γ => X γ o) →
       TrdegSubmoduleCondition.LocSetoidCondition (fun o => ((fun γ : {γ // γ ∉ Set.range pos} => X γ.1 o), fun α => W α o)) →
-      L2Filtration.PairingsCancelOnSteps (BallEvalCondition.top (w.A.res p.1.P)) (BallEvalCondition.existsCharZeroIsAlgClosed (w.A.res p.1.P)) (w.resInProof p (Λ.mvPolynomialEqAeval X)) ∧
+      L2Filtration.PairingsCancelOnSteps (BallEvalCondition.top (w.A.res p.1.P)) (BallEvalCondition.smulNegCoordinateFiltration (w.A.res p.1.P)) (w.resInProof p (Λ.mvPolynomialEqAeval X)) ∧
         conePairing (w.resInProof p (Λ.mvPolynomialEqAeval X)) (BallEvalCondition.top (w.A.res p.1.P)) = 0 ∧
         dist (k • (w.resInProof p (Λ.mvPolynomialEqAeval X) ⊞₂ BallEvalCondition.top (w.A.res p.1.P))) (w.resInProof p (Λ.mvPolynomialEqAeval X) ⊞₂ BallEvalCondition.top (w.A.res p.1.P)) ≤ 50 * sc.e ∧
         k • w.resInProof p (Λ.mvPolynomialEqAeval X) = w.resInProof p (Λ.mvPolynomialEqAeval (submoduleExpIdentity w X pos W)) ∧
-        L2Filtration.PairingsCancelOnSteps (TrdegSubmoduleCondition.top (w.A.res p.1.P)) (TrdegSubmoduleCondition.existsCharZeroIsAlgClosed (w.A.res p.1.P)) (w.resInProof p (Λ.mvPolynomialEqAeval X)) ∧
+        L2Filtration.PairingsCancelOnSteps (TrdegSubmoduleCondition.top (w.A.res p.1.P)) (TrdegSubmoduleCondition.smulNegCoordinateFiltration (w.A.res p.1.P)) (w.resInProof p (Λ.mvPolynomialEqAeval X)) ∧
         ∀ C, ExpIdentitySpanCondition w p W C → 0 ≤ conePairing (w.resInProof p (Λ.mvPolynomialEqAeval X)) C := by
   obtain ⟨c1, h1⟩ := ResNeZeroTheory.existsValuationSubringAlgebraic_7 hH
   obtain ⟨c2, h2⟩ := ResNeZeroTheory.existsValuationSubringAlgebraic_6 hH

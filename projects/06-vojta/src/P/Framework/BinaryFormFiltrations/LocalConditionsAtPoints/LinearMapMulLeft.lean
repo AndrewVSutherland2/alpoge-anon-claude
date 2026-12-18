@@ -139,11 +139,11 @@ theorem comapDistinctEqAdd (D : Data M k) {β : ℝ} (h : D.sectionCoeffCountAt 
 
 variable [Infinite K]
 theorem stepBoundInProof_48 (D : Data M k) (hk : 2 ≤ k) {v₀ : Fin k} (h₀ : D.g v₀ 0 0 = 0) (hoff : D.subalgebraMvPolynomial (0, 1))
-    {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (h₁ : g 0 1 = 0) (β : ℝ) (q : ℕ) : (D.saturatedFiltration.step β).supportMemIdeal g q ≤
+    {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (h₁ : g 0 1 = 0) (β : ℝ) (q : ℕ) : (D.saturatedFiltration.step β).truncComap g q ≤
       piSubspace fun j : Fin q => (D.saturatedFiltration.fiber (0, 1)).step (β - (j : ℕ) * (k - 2 : ℝ)) := by
   have hc : g 0 0 ≠ 0 := fun h0 => hg (by simp [Matrix.det_fin_two, h0, h₁])
-  have hoff' : D.subalgebraMvPolynomial (onePointMatrix g) :=
-    ⟨by simp [onePointMatrix, hc], fun v => by simpa [Data.natDegreeNeEval, onePointMatrix, h₁, hc] using hoff.2 v⟩
+  have hoff' : D.subalgebraMvPolynomial (firstRowKernelVector g) :=
+    ⟨by simp [firstRowKernelVector, hc], fun v => by simpa [Data.natDegreeNeEval, firstRowKernelVector, h₁, hc] using hoff.2 v⟩
   refine (D.addEqIsSaturated hg hoff' (D.sectionCoeffCountAt β) q q le_rfl).ge.trans ?_
   rcases eq_or_ne (D.sectionCoeffCountAt β) 0 with h | h
   · rw [h, SubmoduleSystem.Sub.comapIff]
@@ -158,15 +158,15 @@ theorem stepBoundInProof_48 (D : Data M k) (hk : 2 ≤ k) {v₀ : Fin k} (h₀ :
   rw [Data.stepIdentity_4, D.isSaturatedIdentity_2 _ hoff, ← comapDistinctEqAdd D h, Nat.cast_mul, Nat.cast_sub hk, Nat.cast_ofNat]
 
 theorem stepBoundInProof_8 (D : Data M k) (hk : 2 ≤ k) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0)
-    (hoff : D.subalgebraMvPolynomial (onePointMatrix g)) (β : ℝ) (q : ℕ) : (D.saturatedFiltration.step β).supportMemIdeal g q ≤
-      piSubspace fun j : Fin q => (D.saturatedFiltration.fiber (onePointMatrix g)).step (β - (j : ℕ) * (k - 2 : ℝ)) := by
+    (hoff : D.subalgebraMvPolynomial (firstRowKernelVector g)) (β : ℝ) (q : ℕ) : (D.saturatedFiltration.step β).truncComap g q ≤
+      piSubspace fun j : Fin q => (D.saturatedFiltration.fiber (firstRowKernelVector g)).step (β - (j : ℕ) * (k - 2 : ℝ)) := by
   let v₀ : Fin k := ⟨0, by omega⟩
   let γ : Matrix (Fin 2) (Fin 2) K := !![D.g v₀ 0 1, -g 0 1; -D.g v₀ 0 0, g 0 0]
   have row : ∀ (a : Matrix (Fin 2) (Fin 2) K) j, (a * γ) 0 j = a 0 0 * γ 0 j + a 0 1 * γ 1 j := fun a j => by
     rw [Matrix.mul_apply, Fin.sum_univ_two]
   have hγ : γ.det ≠ 0 := fun h => hoff.2 v₀ (by
     simp only [γ, Matrix.det_fin_two_of] at h
-    simp only [Data.natDegreeNeEval, onePointMatrix]
+    simp only [Data.natDegreeNeEval, firstRowKernelVector]
     linear_combination h)
   have matrixInProof_15 : Pairwise fun v w => (D.g v * γ) 0 0 * (D.g w * γ) 0 1 ≠ (D.g v * γ) 0 1 * (D.g w * γ) 0 0 :=
     fun v w h e => D.pairwise_point_ne h (mul_right_cancel₀ hγ (by
@@ -175,17 +175,17 @@ theorem stepBoundInProof_8 (D : Data M k) (hk : 2 ≤ k) {g : Matrix (Fin 2) (Fi
       linear_combination e))
   let E : Data M k := ⟨fun v => D.g v * γ, fun v => by rw [Matrix.det_mul]; exact mul_ne_zero (D.det v) hγ, matrixInProof_15,
     D.z, D.R, D.int⟩
-  have fib : E.saturatedFiltration.fiber (0, 1) = D.saturatedFiltration.fiber (onePointMatrix g) := by
+  have fib : E.saturatedFiltration.fiber (0, 1) = D.saturatedFiltration.fiber (firstRowKernelVector g) := by
     rw [addIdentity_63 D E γ hγ (fun _ => rfl) rfl]
-    simp [γ, onePointMatrix]
-  have supportMemIdeal : (E.saturatedFiltration.step β).supportMemIdeal (g * γ) q = (D.saturatedFiltration.step β).supportMemIdeal g q := by
+    simp [γ, firstRowKernelVector]
+  have supportMemIdeal : (E.saturatedFiltration.step β).truncComap (g * γ) q = (D.saturatedFiltration.step β).truncComap g q := by
     rw [stepIdentity_52 D E (Matrix.GeneralLinearGroup.mkOfDetNeZero γ hγ) (fun _ => rfl) rfl]
     exact SaturatedFamily.algebraMapIdentity_41 _ _ g q
   rw [← fib, ← supportMemIdeal]
   refine stepBoundInProof_48 E hk (v₀ := v₀) ?_ ⟨by simp, fun v => ?_⟩
     (by rw [Matrix.det_mul]; exact mul_ne_zero hg hγ) ?_ β q
   · simp [E, row, γ, mul_comm]
-  · simpa [E, row, γ, Data.natDegreeNeEval, onePointMatrix] using hoff.2 v
+  · simpa [E, row, γ, Data.natDegreeNeEval, firstRowKernelVector] using hoff.2 v
   · simp [row, γ, mul_comm]
 
 end submoduleInProof_28

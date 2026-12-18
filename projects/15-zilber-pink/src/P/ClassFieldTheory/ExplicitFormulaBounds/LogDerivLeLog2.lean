@@ -158,7 +158,7 @@ theorem logDerivLeLog_2 (σ t : ℝ) (h₂ : 2 ≤ σ) (h₃ : σ ≤ 3) :
   have hf1 : t ^ 2 / (4 + t ^ 2) ≤ 1 := by
     rw [div_le_one (by positivity)]
     linarith
-  have differentiableOnEqExp : Real.log (4 + t ^ 2) ≤ 2 * Real.log (|t| + 2) := by
+  have argumentInProof_397 : Real.log (4 + t ^ 2) ≤ 2 * Real.log (|t| + 2) := by
     have hp := Real.log_pow (|t| + 2) 2
     push_cast at hp
     rw [← hp]

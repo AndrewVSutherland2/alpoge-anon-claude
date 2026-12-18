@@ -1,7 +1,7 @@
 import Mathlib
 import P.EllipticTranscendence.PeriodLattices.MaxSynthPendingDepth
 import P.EllipticTranscendence.UnlikelyIntersections.IteratedTower
-import P.EllipticTranscendence.UnlikelyIntersections.DerivIdealSheafIteratePowLe
+import P.EllipticTranscendence.UnlikelyIntersections.IteratedTowerBounds
 import P.EllipticTranscendence.UnlikelyIntersections.IsLarge
 import P.EllipticTranscendence.UnlikelyIntersections.Model
 
@@ -233,7 +233,7 @@ theorem powLeFinrank_3 (hW : ModularRelationBounds.submoduleInProof_24) (A : ℝ
     ring
   set X : ℝ := ((|b ^ 2 - 4 * c| : ℤ) : ℝ) with hX
   by_cases hY : (2 : ℝ) ≤ mvPowerSeriesConstantCoeff_5.im
-  · have differentiableOnEqExp := hW.1 mvPowerSeriesConstantCoeff_5 hY
+  · have argumentInProof_397 := hW.1 mvPowerSeriesConstantCoeff_5 hY
     obtain ⟨d1, N, hd1Impl, hN1, hNX, hXN, hcaseImpl⟩ :=
       JInvariantUnlikelyIntersections.G.MaxSynthPendingDepthMemZmultiplesTheory.d1LeFinrank A B hA hU subfieldInProof_4 hF0 mvPowerSeriesConstantCoeff_5 b c inlInProof_57 hq hj0 r hRMemSubfield hr2Impl
     have hLattice_3 : (N : ℝ) ≤ X := by rw [hX]; exact_mod_cast hNX
@@ -262,7 +262,7 @@ theorem powLeFinrank_3 (hW : ModularRelationBounds.submoduleInProof_24) (A : ℝ
         exact mul_le_mul_of_nonneg_left (le_trans hLogBound_38 hq4) hPowEqMulNonneg_11
       have hFinrankIdentity_3 : 2 * Real.pi * mvPowerSeriesConstantCoeff_5.im - 10 ≤
           8 * ((d1 : ℝ) * (IsogenyEstimates.CutOutInWeightContainsSpecial A B d1 : ℝ) ^ IsogenyEstimates.k1Impl) * X ^ ((1 : ℝ) / 4) := by
-        have := le_trans (le_trans differentiableOnEqExp hc2Impl) h2
+        have := le_trans (le_trans argumentInProof_397 hc2Impl) h2
         linarith
       have hAddLeZ : 8 * ((d1 : ℝ) * (IsogenyEstimates.CutOutInWeightContainsSpecial A B d1 : ℝ) ^ IsogenyEstimates.k1Impl) + 15 ≤ Z := by
         rw [hZImpl]

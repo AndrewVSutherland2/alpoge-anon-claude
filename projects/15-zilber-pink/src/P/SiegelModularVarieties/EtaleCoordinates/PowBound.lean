@@ -142,7 +142,7 @@ private lemma EtaleCoordinates.mapsAnalyticOnNhdGt (coreInProof_15 : IsOpenAnaly
     analyticAt_pi_iff.2 fun p => analyticAt_pi_iff.1 (U.analyticAtGtPolynomial v (C.sub hvImpl)) (C.f p)
   have hcont : ContinuousOn (fun v => U.x v j) C.W := fun v hvImpl =>
     (analyticAt_pi_iff.1 (U.analyticAtGtPolynomial v (C.sub hvImpl)) j).continuousAt.continuousWithinAt
-  obtain ⟨R, ⟨_, ⟨finsuppStrictBound, hw0, rfl⟩, hR0Impl⟩, hR⟩ := coreInProof_15 (matrixInProof_34 g) C.W (X.s '' X.D)
+  obtain ⟨R, ⟨_, ⟨argumentInProof_399, hw0, rfl⟩, hR0Impl⟩, hR⟩ := coreInProof_15 (matrixInProof_34 g) C.W (X.s '' X.D)
     (fun v p => U.x v (C.f p)) (fun v => U.x v j) C.isOpen hAnalyticOnNhdIdentity_2 C.chartImpl hcont (C.coeffNeEval j)
     (Set.image_subset_iff.2 fun w hw => (X.eventuallyAllMemMem w hw).1) hT
   have hFromSpecIdentity : ∀ w ∈ X.D, (fun p => U.x (X.s w) (C.f p)) = fun p => X.ξ w (C.f p) :=
@@ -150,8 +150,8 @@ private lemma EtaleCoordinates.mapsAnalyticOnNhdGt (coreInProof_15 : IsOpenAnaly
   refine coreInProof_18 (d1 ⊕ d2 → ℂ) (d1 ⊕ d2) (matrixInProof_34 g) X.D id (fun w p => X.ξ w (C.f p))
     (fun w => U.x (X.s w) j) R X.constantCoeffEqAlgebraMap.isOpenInProof X.constantCoeffEqAlgebraMap.conv.isPreconnected
     (fun i => analyticOnNhdInProof_9 i)
-    (fun k => ⟨X.analyticOnNhdGt_8 (C.f k), X.elimGtInlGt (C.f k)⟩) ⟨finsuppStrictBound, hw0, ?_⟩ ?_
-  · rw [← hFromSpecIdentity finsuppStrictBound hw0]
+    (fun k => ⟨X.analyticOnNhdGt_8 (C.f k), X.elimGtInlGt (C.f k)⟩) ⟨argumentInProof_399, hw0, ?_⟩ ?_
+  · rw [← hFromSpecIdentity argumentInProof_399 hw0]
     exact hR0Impl
   · intro w hw
     show subInProof_4 R (fun p => X.ξ w (C.f p)) (U.x (X.s w) j) = 0

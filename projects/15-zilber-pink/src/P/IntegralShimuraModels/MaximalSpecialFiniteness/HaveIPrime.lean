@@ -133,11 +133,11 @@ theorem haveIPrime_3 : ZModPrimeCondition := by
     exact_mod_cast h1
   obtain ⟨j0Impl, hj0⟩ : ∃ j, u j ≠ 0 := by
     by_contra h; push_neg at h; exact hu (funext h)
-  obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ : ∃ l, u' l ≠ 0 := by
+  obtain ⟨analyticAtInProof, argumentInProof_405⟩ : ∃ l, u' l ≠ 0 := by
     by_contra h; push_neg at h; exact hu' (funext h)
   have comapIffValuation : ∀ a : ZMod p, ((((a.val : ℕ) : ℤ)) : ZMod p) = a := fun a => by simp
   have hu0 : ((((u j0Impl).val : ℤ)) : ZMod p) ≠ 0 := by rw [comapIffValuation]; exact hj0
-  have hv0Impl : ((((u' analyticAtInProof).val : ℤ)) : ZMod p) ≠ 0 := by rw [comapIffValuation]; exact hAlgebraMapNeZero
+  have hv0Impl : ((((u' analyticAtInProof).val : ℤ)) : ZMod p) ≠ 0 := by rw [comapIffValuation]; exact argumentInProof_405
   intro j l
   have h00Impl := existsNeZeroInjective B B hB j0Impl j0Impl
   rw [hc j0Impl, addEqPow_42 κ hκ] at h00Impl

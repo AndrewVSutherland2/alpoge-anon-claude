@@ -10,7 +10,7 @@ noncomputable section
 namespace Corollaries.LogCotangent.PointConditionCondition
 open MvPolynomial Arithmetic.V.EffectiveForm
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (M : ℕ) :
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (M : ℕ) :
     M ≤ G M ∧ 2 * M + 1 ≤ G M ∧ (M + 1) ^ (M + 1) ≤ G M := by
   have h2 : (M + 2) ^ 2 ≤ (M + 2) ^ (M + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h3 : (M + 1) ^ (M + 1) ≤ (M + 2) ^ (M + 2) :=
@@ -27,7 +27,7 @@ private theorem algOfSizeGtElim_2 {E : Type} [CommRing E] {M : ℕ} {w : E}
   rw [aeval_rename]
   exact hz
 
-theorem exceptionalGtAeval {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) {E : Type} [Field E] [CharZero E]
+theorem exceptionalGtAeval {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) {E : Type} [Field E] [CharZero E]
     {P : Type} (W : P → E) {M : ℕ} (hW : ∀ i, Exceptional M fun _ : Unit => W i)
     {A B : MvPolynomial P ℤ}
     (hA : Bounded M A) (hB : Bounded M B) (hB0 : aeval W B ≠ 0) :
@@ -106,7 +106,7 @@ private theorem supportLeTotalDegree {E : Type} [CommRing E] {r N : ℕ} {f : Mv
     _ ≤ _ := Finset.card_image_le
     _ = (N + 1) ^ (r + 1) := by simp
 
-theorem aevalEqAlgebraMap_27 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) {E : Type} [Field E]
+theorem aevalEqAlgebraMap_27 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) {E : Type} [Field E]
     [CharZero E] {r : ℕ} {P : Type} (W : P → E) {M : ℕ}
     (hW : ∀ i, Exceptional M fun _ : Unit => W i)
     (U : Fin (r + 1) → MvPolynomial (Fin (r + 1) ⊕ P) ℤ) (hU : ∀ l, Bounded M (U l))

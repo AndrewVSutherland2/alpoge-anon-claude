@@ -55,14 +55,14 @@ include F lieLeNorm smImpl
 theorem hsmImpl (c : s.s.N.factorial ≤ m) (b) : P (2 * s.s.N + 9) (algebraMap ℚ ℂ ((isUnitAbsLe s).h b)) := by
   have G := algebraMapSubalgebra s
   have i : ∀ i a b, P 0 (s.H.L.c i a b) := fun i a b => F.int _ ((smImpl.2 i a b).trans (by omega))
-  have k : ∀ a b, P 4 (isKillingDistinct s.H.L ℂ a b) := fun a b => by
-    simpa [isKillingDistinct, trace, mul_apply] using F.sum univ ((card_fin _).trans_le smImpl.1) fun z _ => F.inlIdentity_2 smImpl.1 (i a z) fun y => i b y z
-  have t : ∀ a, P 4 ((isKillingDistinct s.H.L ℂ *ᵥ G.h) a) := fun a => by
-    rw [show (isKillingDistinct s.H.L ℂ *ᵥ G.h) a = ((s.H.L.c a).map Int.cast * ad s.H.L ℂ G.h).trace by
-      simp [isKillingDistinct, ad, mulVec, dotProduct, Finset.mul_sum, trace_sum, mul_comm, ← Matrix.map_mul_intCast, trace, Matrix.sum_apply]
+  have k : ∀ a b, P 4 (killingMatrix s.H.L ℂ a b) := fun a b => by
+    simpa [killingMatrix, trace, mul_apply] using F.sum univ ((card_fin _).trans_le smImpl.1) fun z _ => F.inlIdentity_2 smImpl.1 (i a z) fun y => i b y z
+  have t : ∀ a, P 4 ((killingMatrix s.H.L ℂ *ᵥ G.h) a) := fun a => by
+    rw [show (killingMatrix s.H.L ℂ *ᵥ G.h) a = ((s.H.L.c a).map Int.cast * ad s.H.L ℂ G.h).trace by
+      simp [killingMatrix, ad, mulVec, dotProduct, Finset.mul_sum, trace_sum, mul_comm, ← Matrix.map_mul_intCast, trace, Matrix.sum_apply]
       exact sum_comm, G.submoduleMvPolynomialEq]
     simpa [arithmeticInProof_3, trace] using F.up (F.inlIdentity_2 smImpl.1 (fun z => i a z z) fun z => F.int 0 ((G.w z).trans (by omega))) (Nat.le_succ _)
-  have := F.mul (lieLeNorm _ _ (F.det c k)) (F.det (M := (isKillingDistinct s.H.L ℂ).updateCol b (isKillingDistinct s.H.L ℂ *ᵥ G.h)) c fun y z => by
+  have := F.mul (lieLeNorm _ _ (F.det c k)) (F.det (M := (killingMatrix s.H.L ℂ).updateCol b (killingMatrix s.H.L ℂ *ᵥ G.h)) c fun y z => by
     rw [updateCol_apply]; split_ifs
     exacts [t y, k y z])
   rw [← cramer_apply, cramer_eq_adjugate_mulVec, mulVec_mulVec, adjugate_mul, smul_mulVec, one_mulVec, Pi.smul_apply, smul_eq_mul,

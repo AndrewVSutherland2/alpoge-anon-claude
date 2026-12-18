@@ -144,7 +144,7 @@ private theorem existsValuationIdentity_2 (hM : PlaceValuationIdentityCondition_
       ∀ Q ∈ S, Q ≠ i.1.1 → Q.oneLeFinrank (Q.hasDerivAtEqEta F) g := by
     rintro ⟨⟨Q, hAddLeS⟩, j⟩
     obtain ⟨π, hπ⟩ := Q.valuationIdentityEqOne_3 hM hA hR
-    have hValueNeZero : π ≠ 0 := by
+    have argumentInProof_428 : π ≠ 0 := by
       intro h
       rw [h, Q.valuationEqWithZero] at hπ
       omega
@@ -152,9 +152,9 @@ private theorem existsValuationIdentity_2 (hM : PlaceValuationIdentityCondition_
       (fun Q' => if Q' = Q then (j : ℤ) + 1 else (Q'.hasDerivAtEqEta F : ℤ))
     have hgQImpl := hg Q hAddLeS
     simp only [↓reduceIte] at hgQImpl
-    have hordImpl : Q.valuationIdentity (π ^ (j : ℕ)) = (j : ℤ) := by rw [Q.orderIdentity_3 hM hValueNeZero, hπ, mul_one]
+    have hordImpl : Q.valuationIdentity (π ^ (j : ℕ)) = (j : ℤ) := by rw [Q.orderIdentity_3 hM argumentInProof_428, hπ, mul_one]
     have hsplit : g = π ^ (j : ℕ) + (g - π ^ (j : ℕ)) := by ring
-    have hnot := notAddSubCancelRight hM hA Q (pow_ne_zero _ hValueNeZero) hordImpl hgQImpl
+    have hnot := notAddSubCancelRight hM hA Q (pow_ne_zero _ argumentInProof_428) hordImpl hgQImpl
     rw [← hsplit] at hnot
     have hgeImpl : Q.oneLeFinrank (j : ℤ) g := by
       rw [hsplit]

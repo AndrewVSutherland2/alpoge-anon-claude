@@ -267,10 +267,10 @@ open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRea
 variable {D : Dt} {g : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ} {τ : Pt g} {i : matrixSymplecticGroup g ℚ}
   {l : ℕ} [Fact l.Prime] {m M : ℕ}
 theorem posGramMap (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (l1 : SiegelModularVarieties.ComplexStructureFacts) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) (D : Dt) {g : ℕ}
-    (io : Fintype.card (idealMvPowerSeries_2 g) ≤ R₀) (n₀ : D.n ≤ R₀) (k₀ : (isKillingDistinct D.L ℤ).det.natAbs ≤ R₀) : submoduleInProof_35 20 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_3 D g) := by
+    (io : Fintype.card (idealMvPowerSeries_2 g) ≤ R₀) (n₀ : D.n ≤ R₀) (k₀ : (killingMatrix D.L ℤ).det.natAbs ≤ R₀) : submoduleInProof_35 20 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_3 D g) := by
   obtain ⟨_, r1⟩ := r1 D g
   refine ⟨mvPolynomialBound D.n (Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g)) + Fintype.card (idealMvPowerSeries_2 g) ^ 2 * (Fintype.card (idealMvPowerSeries_2 g)).factorial + 2 +
-    (isKillingDistinct D.L ℤ).det.natAbs, by
+    (killingMatrix D.L ℤ).det.natAbs, by
       rw [mvPolynomialBound, isPrincipalInProof, isPrincipalInProof, Fintype.card_prod]; exact (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | with_reducible (first | apply PureShimuraBounds.ValInvImpTheory.ad B₀ | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity B₀ | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule B₀ | apply PureShimuraBounds.ValInvImpTheory.traceEqZero B₀ | apply PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.valuationBound_13) | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport B₀ (by decide)), fun y U ρ τ i m M N h totalDegreeIffEval c₁ c₂ l _ n T hT => ?_⟩
   have u := fun (a : ℕ) e => show (a : ℚ)⁻¹ ∈ subringInProof_37 l from a.eq_zero_or_pos.elim (fun o => by simp [o]) fun o =>
     subringMembership_30 fun d => n (((d.trans (Nat.dvd_factorial o e)).mul_right _).mul_right _)

@@ -29,7 +29,7 @@ theorem evalCoeffInProof : NumberFieldPolynomialCondition_18 := by
     calc |(k : ℝ)| ^ (j : ℕ) ≤ (|(k : ℝ)| + 1) ^ (j : ℕ) := pow_le_pow_left₀ hk (by linarith) _
       _ ≤ (|(k : ℝ)| + 1) ^ e := pow_le_pow_right₀ (by linarith) (Nat.lt_succ_iff.mp j.isLt)
   have hFinitePlaceIdentity_3 : 1 ≤ intSupNorm x := oneBound_181 x hx0
-  have differentiableOnEqExp : Real.log (((e + 1 : ℕ) : ℝ) * intSupNorm x) ≤
+  have argumentInProof_397 : Real.log (((e + 1 : ℕ) : ℝ) * intSupNorm x) ≤
       e * Real.log (|(k : ℝ)| + 1) + Real.log ((e : ℝ) + 1) := by
     have he : (0 : ℝ) < ((e + 1 : ℕ) : ℝ) := by positivity
     have h1 : Real.log (intSupNorm x) ≤ Real.log ((|(k : ℝ)| + 1) ^ e) :=

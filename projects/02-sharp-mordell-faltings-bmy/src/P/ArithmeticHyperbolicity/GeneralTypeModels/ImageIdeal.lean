@@ -151,15 +151,15 @@ theorem imageIdeal : NumberFieldFinitePlaceCondition_23 := by
       have hc : a j l / y b ^ Δ.deg j ≠ 0 := div_ne_zero hNeInProof (pow_ne_zero _ hb)
       have hmem : (a j l / y b ^ Δ.deg j)⁻¹ ∈ O := by rw [htop]; trivial
       exact imageIdeal.aevalLtOne O hc hmem (h1 l)
-    obtain ⟨finsuppStrictBound, hw0⟩ := imageIdeal.overNotMemW S
+    obtain ⟨argumentInProof_399, hw0⟩ := imageIdeal.overNotMemW S
     have hwt : Δ.weight j ≠ 0 := by
       intro h0
-      have hzeroImpl : (⨆ l, finsuppStrictBound (a j l)) = 0 := by simp [hz]
-      have h2 : (1 : ℝ) < (Ideal.absNorm finsuppStrictBound.maximalIdeal.asIdeal : ℝ) := by
-        exact_mod_cast NumberField.HeightOneSpectrum.one_lt_absNorm finsuppStrictBound.maximalIdeal
-      have h3 : (1 : ℝ) < (Ideal.absNorm finsuppStrictBound.maximalIdeal.asIdeal : ℝ) ^ Δ.level :=
+      have hzeroImpl : (⨆ l, argumentInProof_399 (a j l)) = 0 := by simp [hz]
+      have h2 : (1 : ℝ) < (Ideal.absNorm argumentInProof_399.maximalIdeal.asIdeal : ℝ) := by
+        exact_mod_cast NumberField.HeightOneSpectrum.one_lt_absNorm argumentInProof_399.maximalIdeal
+      have h3 : (1 : ℝ) < (Ideal.absNorm argumentInProof_399.maximalIdeal.asIdeal : ℝ) ^ Δ.level :=
         one_lt_pow₀ h2 Δ.valuePos_15.ne'
-      rcases hw finsuppStrictBound hw0 j with h | h
+      rcases hw argumentInProof_399 hw0 j with h | h
       · rw [hzeroImpl, zero_div] at h
         linarith
       · rw [hzeroImpl, zero_div, h0, pow_zero, one_mul] at h

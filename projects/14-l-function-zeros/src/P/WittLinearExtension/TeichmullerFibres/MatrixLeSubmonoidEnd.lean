@@ -34,9 +34,9 @@ theorem matrixLeSubmonoidEnd_5 (hW : ZeroFreeHalfPlane.IooCondition) (hZImpl : I
   | cons a l ih =>
     have halImpl : a ∉ l := (List.nodup_cons.mp hl).1
     have hl' : l.Nodup := (List.nodup_cons.mp hl).2
-    have charZeroSubEqZero : a ∈ a :: l := List.mem_cons_self ..
+    have argumentInProof_395 : a ∈ a :: l := List.mem_cons_self ..
     have hsub : ∀ k ∈ l, k ∈ a :: l := fun k hk => List.mem_cons_of_mem a hk
-    have hEqInProof_37 : MeasurableConditionCondition n (gam_2 (d a) (U a)) := gam_7 (hd a charZeroSubEqZero) (hU a charZeroSubEqZero).measurableSet (hUI a charZeroSubEqZero)
+    have hEqInProof_37 : MeasurableConditionCondition n (gam_2 (d a) (U a)) := gam_7 (hd a argumentInProof_395) (hU a argumentInProof_395).measurableSet (hUI a argumentInProof_395)
     have hSubmoduleLeH : MeasurableConditionCondition n (gamSum_2 l d U) := gamSum l (fun k hk => hd k (hsub k hk))
       (fun k hk => (hU k (hsub k hk)).measurableSet) (fun k hk => hUI k (hsub k hk))
     have hsum : gamSum_2 (a :: l) d U = gam_2 (d a) (U a) + gamSum_2 l d U := by simp [gamSum_2]
@@ -51,10 +51,10 @@ theorem matrixLeSubmonoidEnd_5 (hW : ZeroFreeHalfPlane.IooCondition) (hZImpl : I
           (fun k hk => hUI k (hsub k hk)) hEqInProof_37]
       refine List.sum_eq_zero fun x hx => ?_
       obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hx
-      exact coneEqZero_3 (hUdImpl k (hsub k hk) a charZeroSubEqZero fun h => halImpl (h ▸ hk)) _ _
+      exact coneEqZero_3 (hUdImpl k (hsub k hk) a argumentInProof_395 fun h => halImpl (h ▸ hk)) _ _
     have hpos : 0 ≤ conePairing (submonoidEnd.coeffEqSupport _ (coneRev S n (gamSum_2 l d U) Z (some v))) (τ a) :=
-      (hτ a charZeroSubEqZero).pos _ ((submoduleMatrix_22 S hSubmoduleLeH hZImpl (some v)).impMono hZImpl.1)
-    have logInProof_154 := matrixLeGam S hW (hU a charZeroSubEqZero) (hUI a charZeroSubEqZero) hZImpl (hd a charZeroSubEqZero) (hgd a charZeroSubEqZero) (hτ a charZeroSubEqZero) hw
+      (hτ a argumentInProof_395).pos _ ((submoduleMatrix_22 S hSubmoduleLeH hZImpl (some v)).impMono hZImpl.1)
+    have logInProof_154 := matrixLeGam S hW (hU a argumentInProof_395) (hUI a argumentInProof_395) hZImpl (hd a argumentInProof_395) (hgd a argumentInProof_395) (hτ a argumentInProof_395) hw
       (z₀ := coneRev S n (gamSum_2 l d U) Z (some v)) (by rw [transvectionInProof_6]; exact hpos)
     have ih' := ih hl' (fun k hk => hU k (hsub k hk)) (fun k hk => hUI k (hsub k hk))
       (fun k hk k' hk' => hUdImpl k (hsub k hk) k' (hsub k' hk')) (fun k hk => hd k (hsub k hk))
@@ -82,9 +82,9 @@ theorem matrixLeSubmonoidEnd_6 (hW : ZeroFreeHalfPlane.IooCondition) (hZImpl : I
   | cons a l ih =>
     have halImpl : a ∉ l := (List.nodup_cons.mp hl).1
     have hl' : l.Nodup := (List.nodup_cons.mp hl).2
-    have charZeroSubEqZero : a ∈ a :: l := List.mem_cons_self ..
+    have argumentInProof_395 : a ∈ a :: l := List.mem_cons_self ..
     have hsub : ∀ k ∈ l, k ∈ a :: l := fun k hk => List.mem_cons_of_mem a hk
-    have hEqInProof_37 : MeasurableConditionCondition n (gam_2 (d a) (U a)) := gam_7 (hd a charZeroSubEqZero) (hU a charZeroSubEqZero).measurableSet (hUI a charZeroSubEqZero)
+    have hEqInProof_37 : MeasurableConditionCondition n (gam_2 (d a) (U a)) := gam_7 (hd a argumentInProof_395) (hU a argumentInProof_395).measurableSet (hUI a argumentInProof_395)
     have hSubmoduleLeH : MeasurableConditionCondition n (gamSum_2 l d U) := gamSum l (fun k hk => hd k (hsub k hk))
       (fun k hk => (hU k (hsub k hk)).measurableSet) (fun k hk => hUI k (hsub k hk))
     have hsum : gamSum_2 (a :: l) d U = gam_2 (d a) (U a) + gamSum_2 l d U := by simp [gamSum_2]
@@ -99,10 +99,10 @@ theorem matrixLeSubmonoidEnd_6 (hW : ZeroFreeHalfPlane.IooCondition) (hZImpl : I
           (fun k hk => hUI k (hsub k hk)) hEqInProof_37]
       refine List.sum_eq_zero fun x hx => ?_
       obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hx
-      exact coneEqZero_3 (hUdImpl k (hsub k hk) a charZeroSubEqZero fun h => halImpl (h ▸ hk)) _ _
+      exact coneEqZero_3 (hUdImpl k (hsub k hk) a argumentInProof_395 fun h => halImpl (h ▸ hk)) _ _
     have hpos : 0 ≤ conePairing (submonoidEnd.coeffEqSupport _ (coneRev S n (gamSum_2 l d U) Z none)) (τ a) :=
-      (hτ a charZeroSubEqZero).pos _ ((submoduleMatrix_22 S hSubmoduleLeH hZImpl none).impMono hZImpl.1)
-    have logInProof_154 := matrixLeSubmonoidEnd_4 S hW (hU a charZeroSubEqZero) (hUI a charZeroSubEqZero) hZImpl (hd a charZeroSubEqZero) (hfd a charZeroSubEqZero) (hgd a charZeroSubEqZero) (hτ a charZeroSubEqZero) hw
+      (hτ a argumentInProof_395).pos _ ((submoduleMatrix_22 S hSubmoduleLeH hZImpl none).impMono hZImpl.1)
+    have logInProof_154 := matrixLeSubmonoidEnd_4 S hW (hU a argumentInProof_395) (hUI a argumentInProof_395) hZImpl (hd a argumentInProof_395) (hfd a argumentInProof_395) (hgd a argumentInProof_395) (hτ a argumentInProof_395) hw
       (z₀ := coneRev S n (gamSum_2 l d U) Z none) (by rw [transvectionInProof_6]; exact hpos)
     have ih' := ih hl' (fun k hk => hU k (hsub k hk)) (fun k hk => hUI k (hsub k hk))
       (fun k hk k' hk' => hUdImpl k (hsub k hk) k' (hsub k' hk')) (fun k hk => hd k (hsub k hk))

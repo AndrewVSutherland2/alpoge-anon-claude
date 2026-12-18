@@ -72,12 +72,12 @@ theorem submoduleSpanInProof_22 {a : PrimrecConstCondition r → ℤ} {n : ℕ} 
     split_ifs <;> omega, rfl⟩)
 theorem subringEqSupport {𝔩 : Lie (g + r)} {N : ℕ} (h : SubmoduleSpanCondition 𝔩.toSubmodule N) : TotalDegreeCondition 𝔩 N := ⟨1, ThetaGaloisOrbits.G.baseVarInProof_6, le_trans h
   (Submodule.span_mono fun _ x => ⟨x.1, x.2.imp fun _ y => ⟨y.1, y.2.trans (by simp [derivationInProof])⟩⟩)⟩
-theorem elimIdentity_117 (E : Ext) (M : ℕ) (a : PrimrecConstCondition r → ℤ) {X : Pt (g + r)} (hX : X ∈ detEqUniv g r) {η : ℂ} (h : η ≠ 0) :
+theorem elimIdentity_117 (E : Ext) (M : ℕ) (a : PrimrecConstCondition r → ℤ) {X : Pt (g + r)} (hX : X ∈ upperLeftSiegelDomain g r) {η : ℂ} (h : η ≠ 0) :
     ∃ X₁ ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g (Submodule.span ℚ {kkImpl a})) X, (∀ i, co M X₁ i = co M X i * η ^ (i.1.elim 0 a : ℤ)) ∧
       ∀ i, rtImpl (co M X₁) i = rtImpl (co M X) i * η ^ ((i.1.1.elim 0 a : ℤ) - i.2.1.elim 0 a) := by
   obtain ⟨w, rfl⟩ := xIdentity_121 h
   have e : matrixInProof_23 ℂ (kkImpl a) = subalgebraInProof_77 fun m => (a m : ℂ) := by ext i j; simp [kkImpl, subalgebraInProof_77, apply_ite (Rat.cast : ℚ → ℂ)]
-  have c : ∀ i, co M (X + distBound_6 g (w • matrixInProof_23 ℂ (kkImpl a))) i = co M X i * ex w ^ (i.1.elim 0 a : ℤ) := fun ⟨o, c⟩ => by
+  have c : ∀ i, co M (X + lowerRightBlock g (w • matrixInProof_23 ℂ (kkImpl a))) i = co M X i * ex w ^ (i.1.elim 0 a : ℤ) := fun ⟨o, c⟩ => by
     rw [e, distBoundEqMul E M hX ((subalgebraIsSymm _).smul w), mulIdentity_196, ← powEqMul_4]
     congr 2
     cases o
@@ -97,13 +97,13 @@ theorem submoduleGtSubalgebra (E : Ext) (h0 : submoduleField) (wt : kroneckerMap
       (n * (n * n * ((1 + q * (2 * n)) * (ht y / A + W)))) := by
   have y0Impl := valueNonneg_2 y
   refine submoduleInProof_181 (by positivity) ?_
-  rintro O₁ ⟨-, -, -, -, a0, π₁, -, hAlgebraMapNeZero_2, v₁⟩
+  rintro O₁ ⟨-, -, -, -, a0, π₁, -, argumentInProof_406, v₁⟩
   obtain ⟨m₁, a1⟩ := Function.ne_iff.1 a0
   have analyticAtGtPolynomial : ∀ m, (a m).natAbs ≤ n := fun m => by have := abs_le.1 (ha m); omega
   have z0 : rtImpl (co M T') (isIntegrallyClosedMvPolynomial c m₁) ≠ 0 := fun e => by
     have := v₁ m₁
     rw [e, map_zero] at this
-    exact zpow_ne_zero _ ((map_ne_zero _).2 fun x => hAlgebraMapNeZero_2 (Subtype.ext x)) this.symm
+    exact zpow_ne_zero _ ((map_ne_zero _).2 fun x => argumentInProof_406 (Subtype.ext x)) this.symm
   obtain ⟨η, hValuePos_3, hη⟩ : ∃ η : ℂ, η ≠ 0 ∧ η ^ a m₁ = (rtImpl (co M T') (isIntegrallyClosedMvPolynomial c m₁))⁻¹ := by
     obtain ⟨w, e⟩ := xIdentity_121 (inv_ne_zero z0)
     exact ⟨ex (w / a m₁), valueNeZero _, by rw [← powEqMul_4, mul_div_cancel₀ _ (Int.cast_ne_zero.2 a1), e]⟩
@@ -238,8 +238,8 @@ theorem supportedBoundInl (E : Ext) (h0 : submoduleField) : ThetaGaloisOrbits.Li
       ((add_le_add_left (addBound_387 y0Impl (by linarith) SubmoduleMatrixCondition_2 q0 (Nat.cast_pos.2 n0) n1 hy ?_) _).trans (by linarith))
     · rintro O ⟨p, hp, vp⟩ ⟨⟨mv, genIdentity, hQ⟩, valuationInProof_88⟩
       refine or_iff_not_imp_left.2 fun oneLtValuation => or_iff_not_imp_left.2 fun closedBallMembership => ?_
-      obtain ⟨π, isUnitInProof_122, hAlgebraMapNeZero_2, primrecSucc⟩ := valuationIdentity_110 k hp.ne_zero vp
-      have v0 : O.valuation (π : ℂ) ≠ 0 := (map_ne_zero _).2 fun x => hAlgebraMapNeZero_2 (Subtype.ext x)
+      obtain ⟨π, isUnitInProof_122, argumentInProof_406, primrecSucc⟩ := valuationIdentity_110 k hp.ne_zero vp
+      have v0 : O.valuation (π : ℂ) ≠ 0 := (map_ne_zero _).2 fun x => argumentInProof_406 (Subtype.ext x)
       have toAffinePoint : ∀ o, ∃ s, co M T' (o, s) ≠ 0 ∧ ∀ s', O.valuation (co M T' (o, s')) ≤ O.valuation (co M T' (o, s)) :=
         fun o => by
           obtain ⟨s₀, h₀⟩ := (submoduleInProof_8.off T' hT'.1).2 o
@@ -254,7 +254,7 @@ theorem supportedBoundInl (E : Ext) (h0 : submoduleField) : ThetaGaloisOrbits.Li
       simp only [hT'.2.2] at ha'
       refine ⟨s, a, fun m => abs_le.2 ⟨le_of_not_gt fun x => closedBallMembership ⟨_, ne none (some m), π, isUnitInProof_122, ?_⟩,
         le_of_not_gt fun x => closedBallMembership ⟨_, ne (some m) none, π, isUnitInProof_122, ?_⟩⟩, mv, ⟨valuationInProof_88, genIdentity, hs, fun z => oneLtValuation ⟨mv, ⟨genIdentity,
-          notValuationLeAntisymm hs v0 ha' (zero_mem _) fun m => by simp [idealSpan_2, z]⟩, hQ⟩, π, isUnitInProof_122, hAlgebraMapNeZero_2, ha'⟩, hQ⟩
+          notValuationLeAntisymm hs v0 ha' (zero_mem _) fun m => by simp [idealSpan_2, z]⟩, hQ⟩, π, isUnitInProof_122, argumentInProof_406, ha'⟩, hQ⟩
       · rw [hT'.2.2, rtImpl, ← inv_div, map_inv₀, ← zpow_natCast]
         exact (congrArg (·⁻¹) (ha' m)).le.trans ((_root_.zpow_neg _ _).ge.trans
           (zpow_le_zpow_right_of_le_one₀ (zero_lt_iff.2 v0) isUnitInProof_122.le (by omega)))

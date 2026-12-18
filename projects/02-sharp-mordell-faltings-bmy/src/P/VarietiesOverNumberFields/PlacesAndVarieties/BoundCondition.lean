@@ -59,15 +59,15 @@ structure BoundCondition : Prop where
   arithmeticCondition_37 : ArithmeticCondition_9
   adjoinRange_6 : ArithmeticCondition_57
 
-theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BoundCondition) {G : ℕ → ℕ} (h₀ : ValuationCondition G) (hGGIndepHspanHsize : ChainLiftValidData G HeightBoundSteps) :
+theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BoundCondition) {G : ℕ → ℕ} (h₀ : IsGrowthFunction G) (hGGIndepHspanHsize : HoldsAbove G HeightBoundSteps) :
     NumberFieldPointCondition (jump (jump G)) ∧ NumberFieldPointCondition_5 (jump (jump G)) ∧
-      (ChainLiftValidData G mvPolynomialMatrix.PairCardCondition_2 → NumberFieldPointCondition_2 (jump (jump G))) := by
+      (HoldsAbove G mvPolynomialMatrix.PairCardCondition_2 → NumberFieldPointCondition_2 (jump (jump G))) := by
   have basis := s.arithmeticCondition_21 s.addSubgroupInProof_8
   have frame := s.arithmeticCondition_54 (s.localFrame s.weakInProof_7 s.weakInProof_12 s.weakInProof_10
     s.weakInProof_11 s.weakInProof_6) s.weakInProof_4 basis s.parameters s.rank k.wedge
-  have cr : ChainLiftValidData (jump G)^[99 ^ 0] NumberFieldBasisCondition_9 := h₀.effectiveFormJump fun _ h =>
+  have cr : HoldsAbove (jump G)^[99 ^ 0] NumberFieldBasisCondition_9 := h₀.effectiveFormJump fun _ h =>
     s.liftCondition_128 frame s.rank k.evaluation _ _ h (hGGIndepHspanHsize _ fun _ => le_rfl).existsLift.1
-  have up : ∀ {P}, ChainLiftValidData G P → ChainLiftValidData (jump G)^[99 ^ 0] P := fun h _ h' => h _ fun b => (h₀.xLeJump b).trans (h' b)
+  have up : ∀ {P}, HoldsAbove G P → HoldsAbove (jump G)^[99 ^ 0] P := fun h _ h' => h _ fun b => (h₀.xLeJump b).trans (h' b)
   have tendstoGtCoeff := up hGGIndepHspanHsize
   have h₁ := h₀.jumpImpl
   generalize jump G = H at cr up tendstoGtCoeff h₁

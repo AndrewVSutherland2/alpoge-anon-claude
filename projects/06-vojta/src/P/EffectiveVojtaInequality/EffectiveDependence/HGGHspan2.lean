@@ -241,7 +241,7 @@ private theorem isAlgebraicIntermediateField {τ K : Type} [Field K] [CharZero K
   rw [map_zero, aeval_map_algebraMap]
   exact hzeroImpl
 
-private theorem addBound_40 {G : ℕ → ℕ} (hG : ValuationCondition G) {g h : ℕ} (hgh : g ≤ h) :
+private theorem addBound_40 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g h : ℕ} (hgh : g ≤ h) :
     ((g + 1) * g + 1) * h ≤ G h := by
   refine le_trans ?_ (hG.2 h)
   have h1 : h ≤ (h + 2) ^ h := (Nat.lt_pow_self (by omega)).le
@@ -250,7 +250,7 @@ private theorem addBound_40 {G : ℕ → ℕ} (hG : ValuationCondition G) {g h :
   rw [h2, mul_comm ((h + 2) ^ h)]
   exact Nat.mul_le_mul h3 h1
 
-private theorem mulLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 3 * b + 1 ≤ G b := by
+private theorem mulLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 3 * b + 1 ≤ G b := by
   refine le_trans ?_ (hG.2 b)
   have h1 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   nlinarith

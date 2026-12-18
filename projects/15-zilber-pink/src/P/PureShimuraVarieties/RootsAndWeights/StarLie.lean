@@ -44,7 +44,7 @@ structure AlgebraicNumbersMatrixIntermediate : Prop where
   matrixZMod : ∀ k, subringInProof_35 β (ρ (Pi.single k 1)) (ϱ k)
   pMemZeroLocus : ∀ σ : valuationSubringArithmeticAction, (∃ c : ℝ, β.map σ * z.map ofReal = (I * c) • β.map σ) ∧
     β.map σ * (padicAlgCl_2 ϱ z J).map ofReal = I • ringHomEqSupport (fun p => 2 * n σ + 1 - 2 * ν σ p) * β.map σ
-  isKillingDistinct : ∃ q : ℚ, 0 < q ∧ ∀ x, (matrixZModIdentity ϱ x * matrixZModIdentity ϱ x).trace = q * (x ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ x)
+  isKillingDistinct : ∃ q : ℚ, 0 < q ∧ ∀ x, (matrixZModIdentity ϱ x * matrixZModIdentity ϱ x).trace = q * (x ⬝ᵥ killingMatrix D.L ℂ *ᵥ x)
 end
 def MvPolynomialTotalDegreeCondition_13 (P : ∀ (D : Dt) (_ : MatrixMvPolynomialCondition D.n ℝ) (_ : dualNumber) {ι : Type} [Fintype ι] [DecidableEq ι], (ι → ℂ) → (valuationSubringArithmeticAction → ι → ℤ) →
     Submodule ℂ (PrimrecConstCondition ι) → (MatrixMvPolynomialCondition D.n ℂ →ₗ[ℂ] PrimrecConstCondition ι) → Prop) : Prop :=
@@ -94,7 +94,7 @@ def MatrixAnalyticOnNhdCondition : Prop := CharPPerfectFieldCondition fun D J E 
   ∃ e', e' * e = e' ∧ (∀ b ∈ CommuteIsHomogeneousCondition ϱ a φ, b * matrixInProof_8 e' = matrixInProof_8 e' * b) ∧ InvariantKernel.submonoidInProof_5 ϱ ψ a J φ' e'
 def ContainsSpecialLinearMatrixCondition_11 : Prop := ∀ D, IsStarProjectionCondition D → HasNonscalarCommutant D → MatrixLieCondition_3 D → ∃ y t m ϱ ψ a z e, InvariantKernel.CardSubMembershipCondition (D := D) (m := m) ϱ ψ a y z t e ∧
   (matrixInProof_6 ψ * NormedSpace.exp ((Real.pi / 2) • padicAlgCl_2 ϱ z y)).PosDef ∧ ∃ q : ℚ, 0 < q ∧ ∀ i, ∀ y ∈ D.X, aevalIff_2 (t i) y = y →
-    ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v → ((∑ k, v k • matrixInProof_6 (ϱ k)) ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v)
+    ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v → ((∑ k, v k • matrixInProof_6 (ϱ k)) ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v)
 def LieCanonicalHeightsCondition : Prop := Lie.IsAlgClosedCharZeroCondition_3 → MatrixSubmoduleZModCondition → MinusculeLieAlgebraSimple → SubgroupEquivMvPolynomialCondition → RangeAlgebraMapCondition → LieColCondition → SubringContainsSpecialLinear → GeneralTypeIsAlgebraicCondition → MatrixZModSubDepCondition → SubringSubsemiringDepCondition → SubfieldSubringCondition → MatrixAnalyticOnNhdCondition → ContainsSpecialLinearMatrixCondition_11
 theorem matrixEqCard (h : ContainsSpecialLinearMatrixCondition_11) : InvariantKernel.PtsFullCondition := fun D a b c =>
   let ⟨y, t, m, ϱ, ψ, a, z, e, d, _⟩ := h D a b c

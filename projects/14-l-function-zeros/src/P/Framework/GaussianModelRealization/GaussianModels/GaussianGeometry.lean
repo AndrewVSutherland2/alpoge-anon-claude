@@ -131,7 +131,7 @@ theorem valuationBound_40 {I I' : Finset MixedAlphabetIndex} {x x' : PartitionPa
   rw [(A.valuationBound_30 I).iffStepAddComm, A.add I I' x x' h h' hd]
   have c := h.liftValuationBound (ϱ := 0) (realInProof_38 := 0) le_rfl le_rfl
   rw [h.valuationEqZero] at c
-  refine IdealIndRenameBindData.box (A.valuationBound_30 I) ?_ ?_
+  refine ConePairingsCancelAt.box (A.valuationBound_30 I) ?_ ?_
   · show conePairing _ _ + conePairing _ _ = 0
     rw [A.matrixIdentity_249 c.2.1, A.matrixIdentity_249 c.2.2, PartitionPath.valuationBoundIdentity_4 I x, PartitionPath.valuationBoundIdentity_4 I x,
       PartitionPath.valuationBoundIdentity_18 h, add_neg_cancel]

@@ -109,7 +109,7 @@ theorem valDual (c n N M : ℕ) (hc : 1 ≤ c) (hc' : c + 1 ≤ 2 ^ 11) (hn : n 
           have : 2 ^ N ≤ 2 ^ M := Nat.pow_le_pow_right (by norm_num) hN
           omega) _
   obtain ⟨Y, hY⟩ : ∃ Y, Y = iteratedTower 2 M' := ⟨_, rfl⟩
-  have hYbEqLam : 65536 ≤ Y := by rw [hY]; exact hB.mapDomainEqDegree 2
+  have hYbEqLam : 65536 ≤ Y := by rw [hY]; exact hB.iteratedTower 2
   have a1 : n ^ N ≤ iteratedTower 4 M' := by
     refine le_trans (powLeAdd_3 (k := 0) (c := 1) hB (by norm_num) (up (k := 0) (c := 100) hB (by norm_num)
       (hn.trans (Nat.pow_le_pow_left hB _))) (by rw [pow_one]; exact hNM)) (monotoneNatOfLeSuccAddBoundLe (by omega) _)

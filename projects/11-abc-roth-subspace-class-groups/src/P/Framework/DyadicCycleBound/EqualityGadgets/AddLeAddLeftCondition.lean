@@ -40,7 +40,7 @@ lemma monoConditionGtSum_2 : MonoCondition Γ (2 * c + 2 * (card H + 4 + (ld + 1
     fun i n t => by split_ifs; exacts [elimCardLeAdd .., zero_le]
 
 lemma monoConditionGt_2 (i : OneHotIndex z H) : MonoCondition Γ (2 * c + 2 * (card H + 4 + (ld + 1 + 2 * β * card H)) + 410)
-    fun ω => existsMvPolynomialAeval (cardInl β ld (r ω) fun i => ω (prodEvalIdentity i)) i :=
+    fun ω => offset (cardInl β ld (r ω) fun i => ω (prodEvalIdentity i)) i :=
   monoConditionGtSum hr prodEvalIdentity (fun i' n t => if Fintype.equivFin _ i' < Fintype.equivFin _ i then
     (if i'.1.1 < n ∧ t = 1 then elimCard_5 (card H) β ld (elimEncodeBound i'.2) else 0) else 0) subringCard_4
     fun i n t => by split_ifs; exacts [elimCardLeAdd .., zero_le, zero_le]
@@ -72,14 +72,14 @@ abbrev elimLab (lab : R → Option (ℕ × Bool)) (U : Type) (i : ℕ) : R ⊕ U
 lemma valuationConditionGtInl_2 {ω} (h : ValuationCondition σ (elimLab lab U i) ω) : ValuationCondition σ lab fun r => ω (.inl r) := fun j =>
   le_trans (card_le_card_of_injOn Sum.inl (fun r hr => by simpa using hr) Sum.inl_injective.injOn) (h j)
 
-lemma inrBound_5 {ω} (h : ValuationCondition σ (elimLab lab U i) ω) (c : Bool) : subgroupEquivEval (fun u : U => ω (.inr (u, .inl c)) = 1) ≤ σ :=
+lemma inrBound_5 {ω} (h : ValuationCondition σ (elimLab lab U i) ω) (c : Bool) : countSatisfying (fun u : U => ω (.inr (u, .inl c)) = 1) ≤ σ :=
   le_trans (card_le_card_of_injOn (fun u => .inr (u, .inl c)) (fun r hr => by simpa using hr)
     fun _ _ _ _ e => by simpa using e) (h (i, c))
 
 lemma uniformBoundsLeMul {ω} (h : ValuationCondition σ (elimLab lab (X' × Fin z × H) i) ω) (r : X' → ℕ) :
     ∑ o, inlInProof_11 (r o) (fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2))) ≤ 2 * σ := by
   have k : ∀ o, inlInProof_11 (r o) (fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2))) ≤
-      ∑ c : Bool, subgroupEquivEval fun j : Fin z × H => ω (.inr ((o, j), .inl c)) = 1 := fun o =>
+      ∑ c : Bool, countSatisfying fun j : Fin z × H => ω (.inr ((o, j), .inl c)) = 1 := fun o =>
     (candLe fun _ h => h.2).trans_eq (by simp only [sumIdentity_17]; exact Fintype.sum_prod_type_right _)
   refine (sum_le_sum fun o _ => k o).trans ?_
   rw [sum_comm]

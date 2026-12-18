@@ -56,7 +56,7 @@ private theorem sumEqX_2 {Δ : Matrix (Fin g) (Fin g) ℂ} (hΔ : Δ.IsSymm) :
         exact absurd hab (not_le.2 h)
     · simp
 
-private theorem siegelGtAdd_2 (hs : MatrixSiegelCondition_6) (M : ℕ)
+private theorem eventually_siegel_differentiableAt_theta (hs : MatrixSiegelCondition_6) (M : ℕ)
     {τ₀ Δ : Matrix (Fin g) (Fin g) ℂ} (hΔ : Δ.IsSymm) (z₀ w : Fin g → ℂ) {μ₀ : ℂ}
     (h₀ : SiegelImpl (τ₀ + μ₀ • Δ)) :
     ∀ᶠ μ in 𝓝 μ₀, SiegelImpl (τ₀ + μ • Δ) ∧ ∀ c : CharZeroDerivationRankGermData g M,
@@ -103,14 +103,14 @@ private def elimInProof_35 (M : ℕ) (s r : ℂ) (τ : Matrix (Fin g) (Fin g) �
     CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M → ℂ :=
   Sum.elim (s • expInProof_4 M τ) (r • fun c => expInProof_2 M τ z c)
 
-private theorem siegelGtAeval (hs : MatrixSiegelCondition_6) (M : ℕ)
+private theorem eventually_siegel_differentiableAt_aeval (hs : MatrixSiegelCondition_6) (M : ℕ)
     {τ₀ Δ : Matrix (Fin g) (Fin g) ℂ} (hΔ : Δ.IsSymm) (s₀ s₁ r₀ r₁ : ℂ) (z₀ w : Fin g → ℂ)
     (P : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ) {μ₀ : ℂ}
     (h₀ : SiegelImpl (τ₀ + μ₀ • Δ)) :
     ∀ᶠ μ in 𝓝 μ₀, SiegelImpl (τ₀ + μ • Δ) ∧ DifferentiableAt ℂ (fun ν => aeval
       (elimInProof_35 M (s₀ + ν * s₁) (r₀ + ν * r₁) (τ₀ + ν • Δ) (z₀ + ν • w)) P) μ := by
-  filter_upwards [siegelGtAdd_2 hs M hΔ z₀ w h₀,
-    siegelGtAdd_2 hs M hΔ 0 0 h₀] with μ hμ hμ'
+  filter_upwards [eventually_siegel_differentiableAt_theta hs M hΔ z₀ w h₀,
+    eventually_siegel_differentiableAt_theta hs M hΔ 0 0 h₀] with μ hμ hμ'
   refine ⟨hμ.1, differentiableAtGtAeval (fun i => ?_) P⟩
   rcases i with c | c
   · have := ((differentiableAt_const s₀).add ((differentiableAt_id).mul_const s₁)).mul (hμ'.2 c)
@@ -166,7 +166,7 @@ theorem isPrime_vanishingIdeal_universalThetaCone_of_contDiff : ArithmeticAbelia
     let D : Set ℂ := {μ | SiegelImpl (τ₁ + μ • (τ - τ₁))}
     have hL : ∀ (R : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ) μ, μ ∈ D →
         ∀ᶠ ν in 𝓝 μ, ν ∈ D ∧ DifferentiableAt ℂ (fun ν => aeval (L ν) R) ν :=
-      fun R μ h => siegelGtAeval hs M hΔ s₁ (s - s₁) r₁ (r - r₁) z₁ (z - z₁) R h
+      fun R μ h => eventually_siegel_differentiableAt_aeval hs M hΔ s₁ (s - s₁) r₁ (r - r₁) z₁ (z - z₁) R h
     have hD : IsOpen D := isOpen_iff_mem_nhds.2 fun μ h => (hL Q μ h).mono fun _ h => h.1
     have hQMembership_2 : DifferentiableOn ℂ (fun ν => aeval (L ν) Q) D :=
       fun μ h => (hL Q μ h).self_of_nhds.2.differentiableWithinAt

@@ -117,7 +117,7 @@ theorem fullInProof_2 {X : matrixInProof_7} {D : primeSubmodule} (hA : SignTypeC
   have hexpImpl : ∀ {u : ℕ → ℕ}, (∀ i, u i ≤ c i) → (∀ i, 0 < u i) →
       ∀ᶠ p in R.filterPrimes, ¬ (p.2 : ℕ) ∣ u p.1 :=
     fun hu hu0 => (R.filterPrimes_2 _ (h.valuationSubringIdentity_7 fun i => ⟨hu0 i, hu i⟩).1
-      (.of_forall fun i => by simp [coeffEqSupport, (hu0 i).ne'])).mono
+      (.of_forall fun i => by simp [castNatSeq, (hu0 i).ne'])).mono
         fun p hp hd => hp (Int.natCast_dvd_natCast.2 hd)
   obtain ⟨p, hp, hbig, finsuppSingle_53, hb, hc⟩ := (hs.and <| ((W.factorialBound.const_mul_atTop hN).eventually_ge_atTop
     (max N₀ (max P₀ 1))).and <| (W.small s.N).and <| (hexpImpl hbc fun i => (hpos i).2.1).and

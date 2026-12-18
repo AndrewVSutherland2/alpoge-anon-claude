@@ -53,8 +53,8 @@ lemma cardGtAIdentity {h w : ℕ} (hX : card X < 2 ^ w) {e : X → ℕ} (he : e.
   obtain ⟨n, hn⟩ : ∃ n, card X = n + 1 := Nat.exists_eq_succ_of_ne_zero Fintype.card_ne_zero
   choose q hq using fun x => strictMonoGt_2 (injectiveGtAdd_4 (k := fun z => normedFieldEqNorm (k x z)) he hw) hn
   have v : ∀ t, CompCondition fun x : ι ⊕ Fin (n + 1) × (Fin h ⊕ Fin w) → F => x (.inr t) := fun t => CompCondition.existsArithmeticAbelianHeights _
-  have finsuppStrictBound : 0 < w := Nat.pos_of_ne_zero (by rintro rfl; omega)
-  have : Nonempty (ι ⊕ Fin (n + 1) × (Fin h ⊕ Fin w)) := ⟨.inr (0, .inr ⟨0, finsuppStrictBound⟩)⟩
+  have argumentInProof_399 : 0 < w := Nat.pos_of_ne_zero (by rintro rfl; omega)
+  have : Nonempty (ι ⊕ Fin (n + 1) × (Fin h ⊕ Fin w)) := ⟨.inr (0, .inr ⟨0, argumentInProof_399⟩)⟩
   let val : (ι → F) → X → Fin h ⊕ Fin w → F := fun x z => Sum.elim (k x z) (valuationLeOne w (e z))
   refine submoduleInProof_27 (submoduleGt_6 (submoduleGt_3 (submoduleGt_3
     (submoduleGt fun z => DyadicCycleBound.submoduleSubmoduleGt_5.submoduleGt_7 w (fun i => (hp z i).supportEqAlgebraMap Sum.inl) (fun i => .const (valuationLeOne w (n + 1) i)) (.const 0)

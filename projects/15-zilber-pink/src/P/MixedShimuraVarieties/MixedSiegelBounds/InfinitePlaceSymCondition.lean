@@ -43,14 +43,14 @@ theorem infinitePlaceInProof_28 {infinitePlaceInProof : ℕ} :
   obtain ⟨-, -, 𝓗, hH, -, -, hcoImpl, hpure⟩ := valuationBound g r
   let Ok : Finset (elimAddCases g r (M * M)) × (matrixInProof_34 (g + r) → elimAddCases g r M) × toLexInProof g M × (Fin g → toLexInProof g M) × (Fin r → toLexInProof g M) →
       submoduleInProof_9 (g + r) → Prop := fun i v => (IsAdmissibleIndexSet finiteSet i.1 ∧ up c₀ ∈ i.1 ∧ up (none, i.2.2.1) ∈ i.1) ∧
-    sym v ∈ elimCard_4 (detEqUniv g r) (co (M * M)) i.1 ∧ (addCasesSym M i.2.2.1 i.2.2.2.1 i.2.2.2.2 v).det ≠ 0 ∧
+    sym v ∈ elimCard_4 (upperLeftSiegelDomain g r) (co (M * M)) i.1 ∧ (addCasesSym M i.2.2.1 i.2.2.2.1 i.2.2.2.2 v).det ≠ 0 ∧
       Function.Injective (fderiv ℂ (fun y p => F.totalDegreeEqAeval (co M) c₀ (sym y) (i.2.1 p)) v)
   have key : ∀ i : {i // ∃ v, Ok i v}, ∃ X : MatrixIsOpenConvexIsConnectedData g r M (M * M) c₀, ∀ v, Ok i.1 v → v ∈ X.U.Ω := by
     rintro ⟨⟨𝒰, f, θ, y, k⟩, v1, ⟨hbig, hc₀, hθ⟩, hv1⟩
     obtain ⟨U, hIdealEqTop_4, hU, hZImpl⟩ := (mulNotMemNonunits g r _ c' finiteSet hG').2 𝒰 hbig _ hc₀
     obtain ⟨𝓜, hmodImpl, hinv, primeFactorsInProof_6, hM'⟩ := goodSubmodule_3 g r _ c' finiteSet hG' 𝒰 hbig _ hc₀ U hIdealEqTop_4 hU
     obtain ⟨hΓ, mvPowerSeriesPderiv, hx⟩ := hIdealEqTop_4
-    have hO : ∀ v, v ∈ U.Ω ↔ sym v ∈ elimCard_4 (detEqUniv g r) (co (M * M)) 𝒰 := fun v => by rw [mvPowerSeriesPderiv]; rfl
+    have hO : ∀ v, v ∈ U.Ω ↔ sym v ∈ elimCard_4 (upperLeftSiegelDomain g r) (co (M * M)) 𝒰 := fun v => by rw [mvPowerSeriesPderiv]; rfl
     have hxr : ∀ v j, U.x v (some (up j)) = F.totalDegreeEqAeval (co M) c₀ (sym v) j := fun v j => by
       rw [hx]
       simp only [elimCard_2, Option.elim, F.totalDegreeEqAeval, hupImpl]
@@ -153,7 +153,7 @@ theorem submoduleMatrixInfinitePlace {infinitePlaceInProof : ℕ} :
   have hz : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self one_pos
   have hsym : ∀ t ∈ ball (0 : ℂ) 1, sym (isTranscendenceBasisEqTrdeg (T t)) = T t := fun t ht => symIdentity_2 (hs t ht).1
   set α : ℂ → submoduleInProof_9 (g + r) := fun t => isTranscendenceBasisEqTrdeg (T t) with hα
-  have hMatrixGt_2 : ∀ t ∈ ball (0 : ℂ) 1, sym (α t) ∈ detEqUniv g r := fun t ht => by rw [hsym t ht]; exact hs t ht
+  have hMatrixGt_2 : ∀ t ∈ ball (0 : ℂ) 1, sym (α t) ∈ upperLeftSiegelDomain g r := fun t ht => by rw [hsym t ht]; exact hs t ht
   have han : AnalyticOnNhd ℂ α (ball 0 1) := fun t ht =>
     analyticAt_pi_iff.2 fun p => (differentiableAtGtTop p.1).analyticOnNhd isOpen_ball t ht
   obtain ⟨Y, -, hY⟩ := hcov (α 0) (hMatrixGt_2 0 hz) (by rw [hsym 0 hz]; exact h0 0 hz)
@@ -264,20 +264,20 @@ theorem infinitePlaceInProof_35 {infinitePlaceInProof : ℕ} :
   refine fun M ⟨hM, hd⟩ r W hW => ?_
   obtain ⟨c, 𝒯, hG⟩ := hlev M hM hd
   have hB := submoduleInProof_8 g r M c 𝒯 hG
-  have hWs : ∀ T ∈ W, T ∈ detEqUniv g r := fun T h => by
+  have hWs : ∀ T ∈ W, T ∈ upperLeftSiegelDomain g r := fun T h => by
     obtain ⟨_, -, rfl⟩ := hW.1
     exact h.1
   obtain ⟨T1, coefficientNormInProof⟩ := hW.2.1
   obtain ⟨𝒰, hbig, h𝒰⟩ := containsSpecialLinearIff (hB.off T1 (hWs _ coefficientNormInProof))
   obtain ⟨c₀, hc₀⟩ := hbig.2 none
   obtain ⟨U, ⟨hΓ, mvPowerSeriesPderiv, hx⟩, hU, -⟩ := (mulNotMemNonunits g r M c 𝒯 hG).2 𝒰 hbig _ hc₀
-  obtain ⟨hhom, hprime⟩ := pairIdentity_2 _ _ (detEqUniv g r) (co M) 𝒰 _ hc₀
+  obtain ⟨hhom, hprime⟩ := pairIdentity_2 _ _ (upperLeftSiegelDomain g r) (co M) 𝒰 _ hc₀
   obtain ⟨𝔭, -, hWeightedHomogeneousComponent⟩ := (symInProof_5 g r).2.1
   obtain ⟨P, hP, hZImpl, hiff⟩ := hprime (fun x hx0 hrel => by
     have := (cl g r M c 𝒯 hG 𝔭 T1 (hWeightedHomogeneousComponent T1 (hWs _ coefficientNormInProof)).1).2.2.2 x (prodNeZeroIffImp hbig hx0)
     rw [(hWeightedHomogeneousComponent T1 (hWs _ coefficientNormInProof)).2.1] at this
     exact this hrel) W hW ⟨T1, coefficientNormInProof, hWs _ coefficientNormInProof, Finset.prod_ne_zero_iff.2 fun k hk => (h𝒰 k).1 hk⟩
-  have hSymIdentity : ∀ T ∈ elimCard_4 (detEqUniv g r) (co M) 𝒰, isTranscendenceBasisEqTrdeg T ∈ U.Ω ∧ U.x (isTranscendenceBasisEqTrdeg T) = elimCard_2 (co M) (none, c₀) 𝒰 T := fun T h => by
+  have hSymIdentity : ∀ T ∈ elimCard_4 (upperLeftSiegelDomain g r) (co M) 𝒰, isTranscendenceBasisEqTrdeg T ∈ U.Ω ∧ U.x (isTranscendenceBasisEqTrdeg T) = elimCard_2 (co M) (none, c₀) 𝒰 T := fun T h => by
     rw [mvPowerSeriesPderiv, hx, Set.mem_preimage]
     simp only [symIdentity_2 h.1.1]
     exact ⟨h, trivial⟩
@@ -285,7 +285,7 @@ theorem infinitePlaceInProof_35 {infinitePlaceInProof : ℕ} :
     obtain ⟨T, hT, rfl⟩ := hZImpl hz
     exact ⟨_, (hSymIdentity T hT).1, (hSymIdentity T hT).2⟩
   have hBaseEqHCsubN : ∀ p ∈ S, p.2.1 ∈ U.Ω := fun p hp => (hS p hp).1.2.1
-  have hO : ∀ p ∈ S, sym p.2.1 ∈ elimCard_4 (detEqUniv g r) (co M) 𝒰 := fun p hp => by
+  have hO : ∀ p ∈ S, sym p.2.1 ∈ elimCard_4 (upperLeftSiegelDomain g r) (co M) 𝒰 := fun p hp => by
     have := hBaseEqHCsubN p hp
     rwa [mvPowerSeriesPderiv] at this
   have hxp : ∀ v, U.x v = elimCard_2 (co M) (none, c₀) 𝒰 (sym v) := fun v => by rw [hx]

@@ -61,7 +61,7 @@ theorem powEqLog_6 (a : ℝ) (ha : 0 ≤ a) : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ 
     have := Real.exp_log (pow_pos hq0Impl 3)
     rw [Real.log_pow] at this
     simpa using this
-  have subNeZero : Real.exp (10 * Real.log q₀) = (q₀ : ℝ) ^ 10 := by
+  have argumentInProof_440 : Real.exp (10 * Real.log q₀) = (q₀ : ℝ) ^ 10 := by
     have := Real.exp_log (pow_pos hq0Impl 10)
     rw [Real.log_pow] at this
     simpa using this
@@ -167,7 +167,7 @@ theorem powEqLog_6 (a : ℝ) (ha : 0 ≤ a) : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ 
       field_simp
     rw [ex]
     calc Real.exp (memOfValuationLeOne + c * (memOfValuationLeOne / m)) ≤ Real.exp (10 * Q) := Real.exp_le_exp.2 (by linarith)
-      _ = (q₀ : ℝ) ^ 10 := subNeZero
+      _ = (q₀ : ℝ) ^ 10 := argumentInProof_440
       _ ≤ (q₀ : ℝ) ^ 10 * u ^ 4 := le_mul_of_one_le_right (by positivity) hPowEqOneLePow_70
       _ ≤ Z := hZ'
   · simp only [Nat.cast_add]

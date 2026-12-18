@@ -34,7 +34,7 @@ theorem valueNonneg_369 {E : Type} [Field E] [NumberField E] (G : MvPolynomial (
   Finset.sum_nonneg fun _ _ => Height.zero_le_logHeight₁ _
 
 theorem instConjActToConjAct {D X Y AddSubmonoidAevalCondition q e f d A argumentInProof_141 c c' δ m k ε : ℝ} (hm : 0 < m) (hk : 1 ≤ k) (hε : 0 < ε)
-    (hX : 0 ≤ X) (hY : 0 ≤ Y) (he : 0 ≤ e) (hc : 0 ≤ c) (hδ : 0 ≤ δ) (rEqZero : 0 ≤ f)
+    (hX : 0 ≤ X) (hY : 0 ≤ Y) (he : 0 ≤ e) (hc : 0 ≤ c) (hδ : 0 ≤ δ) (argumentInProof_438 : 0 ≤ f)
     (hfd : f ≤ d) (hq : q = e * f) (hPG : AddSubmonoidAevalCondition ≤ A * X + A * Y + A)
     (traceInProof_6 : δ * c * max A 0 ≤ ε * m / 2)
     (key : m * D ≤ k * (m * e * ((1 + ε / 2) * X + (1 + ε / 2) * Y + argumentInProof_141)) +
@@ -45,7 +45,7 @@ theorem instConjActToConjAct {D X Y AddSubmonoidAevalCondition q e f d A argumen
   set R := δ * c * A' + δ * c * d + |c'| * d with hR
   have hA0Impl : 0 ≤ A' := le_max_right _ _
   have hIntegrableGtMul_2 : A ≤ A' := le_max_left _ _
-  have hd0Impl : 0 ≤ d := rEqZero.trans hfd
+  have hd0Impl : 0 ≤ d := argumentInProof_438.trans hfd
   have hR0Impl : 0 ≤ R := by positivity
   have hMultiplicityEqBy : m * (R / m) = R := mul_div_cancel₀ R hm.ne'
   have hMvPolynomialIdentity_60 : AddSubmonoidAevalCondition ≤ A' * X + A' * Y + A' := by
@@ -56,7 +56,7 @@ theorem instConjActToConjAct {D X Y AddSubmonoidAevalCondition q e f d A argumen
   have hcoordEach : δ * c * e * AddSubmonoidAevalCondition ≤ δ * c * e * (A' * X + A' * Y + A') :=
     mul_le_mul_of_nonneg_left hMvPolynomialIdentity_60 hMulIdentity_529
   have hNatDegreeStrictBound : q ≤ e * d := hq ▸ mul_le_mul_of_nonneg_left hfd he
-  have hq0Impl : 0 ≤ q := hq ▸ mul_nonneg he rEqZero
+  have hq0Impl : 0 ≤ q := hq ▸ mul_nonneg he argumentInProof_438
   have NumberFieldLamCondition : δ * c * q ≤ δ * c * (e * d) := mul_le_mul_of_nonneg_left hNatDegreeStrictBound (by positivity)
   have hscalarImpl : c' * q ≤ |c'| * (e * d) :=
     (mul_le_mul_of_nonneg_right (le_abs_self c') hq0Impl).trans

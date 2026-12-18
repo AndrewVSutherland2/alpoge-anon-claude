@@ -25,7 +25,7 @@ variable {a b c d : Type} {P Q : ℕ → Prop}
 theorem addSubgroupInProof.mono (h : addSubgroupInProof ν Ω P) (l : ν ≤ ν' := by omega) : addSubgroupInProof ν' Ω P := fun M o e =>
   h M o ((Nat.factorial_dvd_factorial (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe l Ω)).trans e)
 theorem addSubgroupInProof.ex (h : addSubgroupInProof ν Ω P) : ∃ M, 0 < M ∧ M ≤ E (ν + 1) Ω ∧ P M :=
-  ⟨_, Nat.factorial_pos _, SiegelOptimalBounds.polynomialIdentity_2 factorialBoundIdentity.1 (Le.primrecGtFactorial (.subInProof_2 le_rfl)), h _ (Nat.factorial_pos _) dvd_rfl⟩
+  ⟨_, Nat.factorial_pos _, SiegelOptimalBounds.polynomialIdentity_2 factorialBoundIdentity.1 (Le.factorial (.subInProof_2 le_rfl)), h _ (Nat.factorial_pos _) dvd_rfl⟩
 theorem addSubgroupGt_3 (h : addSubgroupInProof ν Ω P) (h' : addSubgroupInProof ν Ω Q) : addSubgroupInProof ν Ω fun M => P M ∧ Q M := fun M o e => ⟨h M o e, h' M o e⟩
 theorem powDvdPowZModLe (h : addSubgroupInProof ν Ω P) (i : ∀ M, 0 < M → P M → Q M) : addSubgroupInProof ν Ω Q := fun M o e => i M o (h M o e)
 theorem addSubgroupGt {P : a → ℕ → Prop} (h : ∀ i, addSubgroupInProof ν Ω (P i)) : addSubgroupInProof ν Ω fun M => ∀ i, P i M := fun M o e i => h i M o e
@@ -91,7 +91,7 @@ theorem mvPolynomialIdentity_405 {K e : Matrix a a ℚ} (submoduleMatrix_6 : Tot
       g * e = e * g := by
   obtain ⟨k, hk, kl⟩ : ∃ k : ℕ, 4 * (K⁻¹ * eᵀ * K * e).trace < k ∧ k + 1 ≤ E (ν + 6) Ω := ⟨4 * E (ν + 5) Ω + 1, by
     have := (le_abs_self _).trans (PureShimuraBounds.B.arithmeticActionLeC (TotalDegreeCondition.totalDegreeEqTrace (ν := ν + 4) (((submoduleMatrix_6.fderivIdentity.mul starIdentity_2.algebraicIndependentEqZero.mono).mul submoduleMatrix_6.mono).mul starIdentity_2.mono)))
-    push_cast; linarith, SiegelOptimalBounds.polynomialIdentity_2 factorialBoundIdentity.1 (.add (.add (.mul .ackBound (.subInProof_2 le_rfl)) .ackBound) .ackBound)⟩
+    push_cast; linarith, SiegelOptimalBounds.polynomialIdentity_2 factorialBoundIdentity.1 (.add (.add (.mul .of_le_65536 (.subInProof_2 le_rfl)) .of_le_65536) .of_le_65536)⟩
   obtain ⟨N, hN, idealInProof_8, l⟩ := addSubgroupInProof.ex (addSubgroupSubalgebra_2 (f := fun X => K⁻¹ * Xᵀ * K) ⟨by simp [mul_add, add_mul], by simp⟩ k.succ_pos kl
     fun X x => (submoduleMatrix_6.fderivIdentity.mono.mul (x _).algebraicIndependentEqZero).mul submoduleMatrix_6.mono)
   refine powDvdPowZModLe (addSubgroupSubalgebra_2 (f := fun X => X * e - e * X) ⟨fun _ _ => by noncomm_ring, by simp [smul_sub]⟩ hN idealInProof_8
@@ -180,7 +180,7 @@ structure subringInProof_5 (Ω : ℕ) : Prop where
   α : ∀ ν, TotalDegreeCondition ν Ω e.α
   w : ∀ ν, TotalDegreeCondition ν Ω (of fun i (_ : Unit) => D.w i)
   c : ∀ i, TotalDegreeCondition 0 Ω ((D.L.c i).map (Int.cast : ℤ → ℚ))
-  k : TotalDegreeCondition 2 Ω (isKillingDistinct B.D.L ℚ)
+  k : TotalDegreeCondition 2 Ω (killingMatrix B.D.L ℚ)
 theorem singleIdentity_20 (v : MatrixMvPolynomialCondition n ℚ) : e.ρ v = ∑ i, v i • e.ρ (Pi.single i 1) := by
   conv_lhs => rw [pi_eq_sum_univ' v]
   simp only [map_sum, map_smul]
@@ -218,7 +218,7 @@ theorem addSubgroupSubalgebra : addSubgroupInProof 6 Ω fun M => ∀ β β' δ �
   refine powDvdPowZModLe (addSubgroupGt_3 (addSubgroupSubalgebra_2 (f := fun X : FlipCondition B.D.n ℚ => X * e.α) ⟨by simp [Matrix.add_mul], by simp⟩ hN (SiegelOptimalBounds.up idealInProof_8)
     fun X x => (x _).mul (ζ.α _)) (addSubgroupGt fun k => addSubgroupSubalgebra_2
       (f := fun X => X * e.ρ (Pi.single k 1) - e.ρ (Pi.single k 1) * X) ⟨fun _ _ => by noncomm_ring, by simp [smul_sub]⟩ (Nat.mul_pos hN two_pos)
-        (SiegelOptimalBounds.polynomialIdentity_2 factorialBoundIdentity.1 (.mul (.subInProof_2 idealInProof_8) .ackBound)) fun X x => ((x _).mul (ζ.ρ k _)).intermediateFieldGt ((ζ.ρ k _).mul (x _)))) ?_
+        (SiegelOptimalBounds.polynomialIdentity_2 factorialBoundIdentity.1 (.mul (.subInProof_2 idealInProof_8) .of_le_65536)) fun X x => ((x _).mul (ζ.ρ k _)).intermediateFieldGt ((ζ.ρ k _).mul (x _)))) ?_
   rintro M - ⟨h2, h3⟩ β β' δ γ h i p p' q
   suffices subalgebraInProof (1 : ℕ) (γ - 1) by simpa using this.ackMembership.add submoduleEqElim
   rw [show γ - 1 = l * (A * (γ - 1)) by rw [← Matrix.mul_assoc, i1Impl, Matrix.one_mul]]
@@ -230,7 +230,7 @@ theorem addSubgroupSubalgebra : addSubgroupInProof 6 Ω fun M => ∀ β β' δ �
     show e.α * (γ - 1) = (δ - 1) * e.α by rw [Matrix.mul_sub, Matrix.sub_mul, h.1]; simp, mulVec_single_one]
   rcases o with o | o
   exacts [((h3 k _ p).mul p').mono 1 (by simp) o.1 o.2, h2 _ q o k]
-variable (a : SubmoduleFrameSubalgebraEmbGraphData) (h₀ : μ₀ ∈ pts D)
+variable (a : SubmoduleFrameSubalgebraEmbGraphData) (h₀ : μ₀ ∈ periodPoints D)
 include a
 theorem schemeAt_2 : ∃ F, submonoidInProof_6 e F ∧ ∀ j, TotalDegreeCondition 5 Ω (F j) := by
   obtain ⟨F, hF⟩ := projectiveVarieties e a
@@ -245,11 +245,11 @@ theorem schemeAt_2 : ∃ F, submonoidInProof_6 e F ∧ ∀ j, TotalDegreeConditi
     rw [← Matrix.mul_assoc, hF.2.2, if_neg o.symm, Matrix.zero_mul]) (by simp), ← Matrix.mul_assoc, hF.2.2, if_pos rfl]
   exact ζ.valuationEqOne_3.mul fun k i => s _ _
 include h₀
-theorem derivationMemLinearMap : addSubgroupInProof 19 Ω fun M => ∀ μ ∈ hermitianDomain D μ₀, ∀ μ' ∈ hermitianDomain D μ₀, ∀ (γ : submoduleAddSubmonoid g) δ, PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ → SiegelModularVarieties.CoreCondition M γ.1 1 → expSym M δ.1 1 →
+theorem derivationMemLinearMap : addSubgroupInProof 19 Ω fun M => ∀ μ ∈ hermitianDomain D μ₀, ∀ μ' ∈ hermitianDomain D μ₀, ∀ (γ : submoduleAddSubmonoid g) δ, PureShimura.IsAut B.D.L B.D.y₀ δ → SiegelModularVarieties.CoreCondition M γ.1 1 → expSym M δ.1 1 →
     mvPolynomialInProof_5 ℝ (derivationInProof γ.1) * ofRealIdentity (rankLeMinpoly (e.σ μ).1) = ofRealIdentity (rankLeMinpoly (e.σ μ').1) * mvPolynomialInProof_5 ℝ (derivationInProof γ.1) → (e.σ μ').2 = arithmeticAction δ (e.σ μ).2 → ∀ x,
       (∃ y, primrecEqAdd e y = derivationInProof γ.1 * primrecEqAdd e x * (derivationInProof γ.1)⁻¹ ∧ e.α *ᵥ y = algebraMapIffMul δ *ᵥ e.α *ᵥ x) ∧ derivationInProof γ.1 * idealSpan e x ∈ LinearMap.range (idealSpan e) := by
   obtain ⟨F, hF, sF⟩ := schemeAt_2 ζ a
-  refine powDvdPowZModLe (addSubgroupGt_3 (mulIdentity_1071 (K := fromBlocks ((-J (Fin g) ℚ) ⊗ₖ (-J (Fin g) ℚ)) 0 0 (-isKillingDistinct B.D.L ℚ)) ?_
+  refine powDvdPowZModLe (addSubgroupGt_3 (mulIdentity_1071 (K := fromBlocks ((-J (Fin g) ℚ) ⊗ₖ (-J (Fin g) ℚ)) 0 0 (-killingMatrix B.D.L ℚ)) ?_
     (.detEqFromCols (TotalDegreeCondition.boundRangeBound.kroneckerMapEqTrace .boundRangeBound) .aevalIff .aevalIff ζ.k.existsCharZeroIsAlgClosed) (ζ.hasDerivAtGtAeval.mvPolynomialIffEval (ζ.α 2)))
     (addSubgroupGt fun i => addSubgroupGt fun j => mvPolynomialIdentity_405 (ν := 10) .boundRangeBound ((ζ.isAlgClosedIsLocalRing i _).mul (sF j).mono))) ?_
   · rw [fromBlocks_transpose, ← kroneckerMap_transpose, transpose_neg, transpose_neg, matrixCastEq, J_transpose]
@@ -277,7 +277,7 @@ theorem derivationMemLinearMap : addSubgroupInProof 19 Ω fun M => ∀ μ ∈ he
     linear_combination (norm := noncomm_ring) this * J (Fin g) ℚ + primrecEqAdd e (u *ᵥ x) * J_squared (Fin g) ℚ
   · obtain ⟨u, hu⟩ := (hF.singleEqDiagonal a).2 fun i j => h' i j _ _ _ _ (logBoundEqOne γ).1 p (subalgebraCast _) s' (mvPolynomialPosDef e a m') (hF.mvPolynomialIdentity_103 a h₀ m i j) (hF.mvPolynomialIdentity_103 a h₀ m' i j) c
     exact ⟨u *ᵥ x, ((closedIffMvPolynomial e).2 fun j => by rw [mulVec_mulVec, hu, mulVec_mulVec]).symm⟩
-theorem addSubgroupBaseVar : addSubgroupInProof 19 Ω fun M => ∀ μ ∈ hermitianDomain D μ₀, ∀ μ' ∈ hermitianDomain D μ₀, ∀ (β : submoduleAddSubmonoid (g + r)) δ, baseVarInProof β → PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ →
+theorem addSubgroupBaseVar : addSubgroupInProof 19 Ω fun M => ∀ μ ∈ hermitianDomain D μ₀, ∀ μ' ∈ hermitianDomain D μ₀, ∀ (β : submoduleAddSubmonoid (g + r)) δ, baseVarInProof β → PureShimura.IsAut B.D.L B.D.y₀ δ →
     SiegelModularVarieties.CoreCondition M (OptimalSubvarieties.coeffMembership β.1) 1 → (∀ i j, (M : ℤ) ∣ β.1 (e3Impl g r (.inl i)) (.inr (Fin.natAdd g j))) → expSym M δ.1 1 →
       e.σ μ' = (SiegelModularVarieties.arithmeticActionImpl β.1 (e.σ μ).1, arithmeticAction δ (e.σ μ).2) → ∃ γ, subalgebraInProof 1 γ ∧ ValuationSubmonoidCondition e (derivationInProof β.1) (algebraMapIffMul δ) γ := by
   refine powDvdPowZModLe (addSubgroupGt_3 (addSubgroupGt_3 (derivationMemLinearMap ζ a h₀) (addSubgroupSubalgebra ζ).mono) (Q := (2 ∣ ·)) fun _ _ => (Nat.dvd_factorial two_pos logHeightLeLog).trans) ?_
@@ -340,8 +340,8 @@ theorem addSubgroupBaseVar : addSubgroupInProof 19 Ω fun M => ∀ μ ∈ hermit
     ((subalgebraCast _).matrixIdentity_5 ?_) (subalgebraCast_2 c3Impl)), by simpa [e3Impl] using (mulMembership_39 e a h₀ prodEqMul).mul hu⟩
   · rw [hk]; push_cast; ring
   · simpa using i1Impl.add (submoduleEqElim.mono 2 (by simp))
-theorem existsMemPtsCast : ∃ N, 0 < N ∧ N ≤ E 23 Ω ∧ ∀ γ : memPts n, ArithmeticActionCondition_2 D μ₀ (γ.1.map Int.cast) → ArithmeticActionCondition_2 D μ₀ (γ⁻¹.1.map Int.cast) → expSym N γ.1 1 →
-    ∃ (β : submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), baseVarInProof β ∧ PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ ∧ ValuationSubmonoidCondition e (derivationInProof β.1) (algebraMapIffMul δ) (algebraMapIffMul γ) := by
+theorem existsMemPtsCast : ∃ N, 0 < N ∧ N ≤ E 23 Ω ∧ ∀ γ : memPts n, IsAut D μ₀ (γ.1.map Int.cast) → IsAut D μ₀ (γ⁻¹.1.map Int.cast) → expSym N γ.1 1 →
+    ∃ (β : submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), baseVarInProof β ∧ PureShimura.IsAut B.D.L B.D.y₀ δ ∧ ValuationSubmonoidCondition e (derivationInProof β.1) (algebraMapIffMul δ) (algebraMapIffMul γ) := by
   obtain ⟨F, hF, sF⟩ := schemeAt_2 ζ a
   obtain ⟨s, hs, ssImpl⟩ := (ζ.α 0).cardEqA
   replace hs : e.α * s = 1 := (freeAlgebraLePow e).elim fun t k => by rw [← Matrix.mul_one (_ * s), ← k, ← Matrix.mul_assoc, hs]
@@ -454,9 +454,9 @@ theorem cardCarrierCard (x : LieCanonicalHeightsAddBoundGraphData) {M c 𝒯} (h
     ⟨fun γ ⟨β, s, δ, t, R⟩ => R.subgroupEquiv_2 a (p s) ((lv M δ).1 t).1 (p (inv_mem s)) ((lv M _).1 (inv_mem t)).1, ?_⟩
   · have := NeZero.of_pos hN
     have := NeZero.of_pos hM
-    obtain ⟨T, f, h⟩ := existsCard_9 (Q := fun γ => ∃ (β : submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), baseVarInProof β ∧ PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ ∧
+    obtain ⟨T, f, h⟩ := existsCard_9 (Q := fun γ => ∃ (β : submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), baseVarInProof β ∧ PureShimura.IsAut B.D.L B.D.y₀ δ ∧
       ValuationSubmonoidCondition e (derivationInProof β.1) (algebraMapIffMul δ) (algebraMapIffMul γ)) (fun γ _ => idealIdentity (ZMod N) γ) fun γ i γ' i' h => l _ (castInProof_30 i i') (by simpa using castInProof_30 i' i) (expSym_12 h)
-    choose β δ p1 p2 p3Impl using fun (γ : memPts n) (h : ∃ (β : submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), baseVarInProof β ∧ PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ ∧
+    choose β δ p1 p2 p3Impl using fun (γ : memPts n) (h : ∃ (β : submoduleAddSubmonoid (g + r)) (δ : memPts B.D.n), baseVarInProof β ∧ PureShimura.IsAut B.D.L B.D.y₀ δ ∧
       ValuationSubmonoidCondition e (derivationInProof β.1) (algebraMapIffMul δ) (algebraMapIffMul γ)) => h
     choose t t1 _ t2 using hS
     have o := fun γ h => (lv 1 _).2 ⟨p2 γ h, fun _ _ => one_dvd _⟩
@@ -525,12 +525,12 @@ theorem factorialInProof_139 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : Lie
   have existsEqNegOfNatSmul : ∀ {m} {L : LieLattice m}, (∀ i j k, |L.c i j k| ≤ R) → ∀ i, N.TotalDegreeCondition 0 (E 1 R) ((L.c i).map (Int.cast : ℤ → ℚ)) := fun h i j k =>
     PureShimuraBounds.B.logHeightBound_2 (PureShimuraBounds.B.mulHeightLeFinrank (h i j k) (lt_of_lt_of_le (by norm_num) b)) (SiegelOptimalBounds.rBound 1 R)
   rw [← SiegelOptimalBounds.addIdentity_3 19 1] at natDegreeBound
-  obtain ⟨c, 𝒯, G⟩ := go g M ⟨hM, (Nat.factorial_dvd_factorial (SiegelOptimalBounds.up (SiegelOptimalBounds.stepIffWIdentityLe 9 (SiegelOptimalBounds.integralBoundEqMin b (.add (.subInProof_2 g1) .ackBound))))).trans natDegreeBound⟩
+  obtain ⟨c, 𝒯, G⟩ := go g M ⟨hM, (Nat.factorial_dvd_factorial (SiegelOptimalBounds.up (SiegelOptimalBounds.stepIffWIdentityLe 9 (SiegelOptimalBounds.integralBoundEqMin b (.add (.subInProof_2 g1) .of_le_65536))))).trans natDegreeBound⟩
   obtain ⟨S, cS, hS⟩ := cos g r M hM ((Nat.dvd_factorial two_pos logHeightLeLog).trans natDegreeBound)
   obtain ⟨h, i, T, gam_2, hT⟩ := cardCarrierCard (e := e) ⟨fun i => castHomToIntAlgHom denIsIntegral (subalgebraInProof_270 i), castHomToIntAlgHom denIsIntegral sα, fun ν i _ => PureShimuraBounds.B.logHeightBound_2 (isLocalizationMk i) (SiegelOptimalBounds.cardLeMinpoly ν (SiegelOptimalBounds.rBound 1 R)),
     existsEqNegOfNatSmul matrixInProof_11, fun i j => by
       convert ((existsEqNegOfNatSmul hMatrixIdentity_22 i).mul (existsEqNegOfNatSmul hMatrixIdentity_22 j)).totalDegreeEqTrace using 1
-      simp [isKillingDistinct, trace, mul_apply]⟩ a h₀ x hM G natDegreeBound hS
+      simp [killingMatrix, trace, mul_apply]⟩ a h₀ x hM G natDegreeBound hS
   refine ⟨h, i, T, gam_2.trans ?_, hT⟩
   have k : Fintype.card (OptimalSubvarieties.elimAddCases g r M) ≤ (r * r + 1) * M ^ (g + g) := by
     rw [Fintype.card_prod, Fintype.card_option, Fintype.card_fun]
@@ -543,7 +543,7 @@ theorem factorialInProof_139 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : Lie
   have m : ∀ {j}, Le j (E 24 (R + M)) M := .subInProof_2 (SiegelOptimalBounds.cardLeMinpoly _ le_add_self)
   rw [SiegelOptimalBounds.addIdentity_3]
   exact SiegelOptimalBounds.polynomialIdentity_2 (b.mono le_self_add) (.mul (.pow (.pow (.subInProof_2 (SiegelOptimalBounds.stepIffWIdentityLe _ le_self_add)) (u nR)) (u nR)) (.mul (.lamInProof_2 cS
-    (.mul (.primrecGtFactorial (.pow m (.add (u g1) (u g1)))) (.pow (.mul .ackBound m) (.mul (.add (.mul (u r1) (u r1)) .ackBound) (.pow m (.add (u g1) (u g1)))))))
+    (.mul (.factorial (.pow m (.add (u g1) (u g1)))) (.pow (.mul .of_le_65536 m) (.mul (.add (.mul (u r1) (u r1)) .of_le_65536) (.pow m (.add (u g1) (u g1)))))))
     (.pow (.pow m (u valuationSubringInProof_125)) (u valuationSubringInProof_125))))
 theorem factorialCos (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) (go : OptimalSubvarieties.InfinitePlaceValuationCondition 9) (cos : KernelIsMarkovKernelCondition) (F : ℕ → ℕ) (f : submoduleCompletion F) : FactorialCardCarrierCondition F :=
   fun n D μ₀ h₀ g r B 𝔲 e R s M hM natDegreeBound =>

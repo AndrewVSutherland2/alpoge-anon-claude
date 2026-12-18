@@ -266,7 +266,7 @@ theorem hstepHsize_3 : ArithmeticPointsCondition_2 := by
       left
       have hiTImpl : i ∉ T := by
         rw [hT, Finset.mem_map]; rintro ⟨b, -, hb'⟩; exact hi ⟨b, hb'⟩
-      have rEqZero : aeval (Sum.elim (algebraMap F K' ∘ c'') x') (rename (Sum.map (Sum.inl ∘ j) id) (matrixCard 𝓛 i)) = 0 := by
+      have argumentInProof_438 : aeval (Sum.elim (algebraMap F K' ∘ c'') x') (rename (Sum.map (Sum.inl ∘ j) id) (matrixCard 𝓛 i)) = 0 := by
         rw [aeval_rename]
         have heq : Sum.elim (algebraMap F K' ∘ c'') x' ∘ Sum.map (Sum.inl ∘ j) id =
             Sum.elim (algebraMap F K' ∘ c₀) x' := by
@@ -276,7 +276,7 @@ theorem hstepHsize_3 : ArithmeticPointsCondition_2 := by
         rw [heq]; exact hzeroImpl i hiTImpl
       have hgen : evalDerivation (algebraMap F K' ∘ c'') (x' ∘ vEqAlgebraicIndependent 𝓛) sumSubtypeAddSumSubtype
           (domainGtForm B₁ A₂ (rename (Sum.map (Sum.inl ∘ j) id) (matrixCard 𝓛 i))) = 0 := by
-        rw [mvPolynomialIdentity_73 _ _ _ _ _ _ hAlgebraMapDistinct_26, hgenericImage, rEqZero, mul_zero]
+        rw [mvPolynomialIdentity_73 _ _ _ _ _ _ hAlgebraMapDistinct_26, hgenericImage, argumentInProof_438, mul_zero]
       have h := hGNotMemIdeal F (γ' ⊕ δ) (Fin 𝓛.s) K' S c'' (x' ∘ vEqAlgebraicIndependent 𝓛) sumSubtypeAddSumSubtype W₁ _ hAlgebraicIndependentIdentity_2 hHover hDegreeLeHspanFinrank hHover_3 hgen t' θ' hAlgebraMapIdentity_22
       rw [totalDegreeIdentity_6 _ _ _ _ _ _ hBuImpl, hAlgebraMapGt] at h
       exact (hBuImpl.pow _).mul_right_eq_zero.1 h

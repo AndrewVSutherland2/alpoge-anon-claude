@@ -111,11 +111,11 @@ theorem imageSubsetLhs (stepsInProof : PrimesToRealCondition) (midInProof_2 : Lo
     have top := A.dg.nonpos _ (finInProof_5 E 0)
     have hH := oneBound_4 E hR
     have powLeAdd := logBound_9 hR hH
-    have differentiableOnEqExp : 0 ≤ Real.log (2 * E.H * E.sumR) := Real.log_nonneg (by
+    have argumentInProof_397 : 0 ≤ Real.log (2 * E.H * E.sumR) := Real.log_nonneg (by
       have : (1 : ℝ) ≤ E.H := Nat.one_le_cast.2 hH
       have : (1 : ℝ) ≤ E.sumR := Nat.one_le_cast.2 hR
       nlinarith)
-    have hsq : 0 ≤ (E.sumR : ℝ) ^ 2 * Real.log (2 * E.H * E.sumR) := mul_nonneg (by positivity) differentiableOnEqExp
+    have hsq : 0 ≤ (E.sumR : ℝ) ^ 2 * Real.log (2 * E.H * E.sumR) := mul_nonneg (by positivity) argumentInProof_397
     nlinarith
 
 end Arithmetic.AllDegreesForm.GaussianGeometryEstimates.PadicValIntENNRealTheory

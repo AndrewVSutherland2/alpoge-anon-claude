@@ -59,7 +59,7 @@ theorem logBound_183 : ∀ (F : Type) [Field F] [NumberField F] (k Q' q : ℕ) (
     have hc := hBc ((10 ^ 4 * k ^ 8 * (Q' + 1)) ^ 2) 1 he
     rw [hOneLePow, pow_one] at hc
     have hd : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos
-    have differentiableOnEqExp : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
+    have argumentInProof_397 : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
     have hprodImpl : 1 + Real.log (finrank ℚ F) + cfInProof F ≤
         (1 + Real.log (finrank ℚ F) + cfInProof F) := by nlinarith
     have matrixInProof_965 : 4 * (Q' : ℝ) ≤ a ^ 2 := by nlinarith

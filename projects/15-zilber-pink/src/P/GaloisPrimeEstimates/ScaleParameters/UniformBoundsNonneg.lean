@@ -59,8 +59,8 @@ theorem uniformBoundsNonneg {submoduleSubfield_4 ofApplyExtIffEq pAImpl pB Φ yh
     have hpos : 0 < 2 * S / δ := by positivity
     have hLogNonneg : 0 ≤ Real.log (2 * S / δ) := Real.log_nonneg (by
       rw [le_div_iff₀ hδ]; linarith)
-    have differentiableOnEqExp : Real.log (2 * S / δ) ≤ submoduleInProof_23 := Real.log_le_log hpos hMulEqFieldSimp
-    have := mul_le_mul hS differentiableOnEqExp hLogNonneg (by linarith)
+    have argumentInProof_397 : Real.log (2 * S / δ) ≤ submoduleInProof_23 := Real.log_le_log hpos hMulEqFieldSimp
+    have := mul_le_mul hS argumentInProof_397 hLogNonneg (by linarith)
     nlinarith
   have hK₁ := hLogNonneg_2 (R₁ + R₁ + 4) (by linarith) (by linarith)
     (div_le_div_of_nonneg_right (by linarith) hδ.le)

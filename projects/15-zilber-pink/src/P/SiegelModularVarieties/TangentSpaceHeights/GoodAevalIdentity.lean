@@ -37,7 +37,7 @@ theorem goodAevalIdentity (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOf
   obtain ⟨𝔭, -, hp⟩ := (sizeInProof g r).2.1
   obtain ⟨c₀, hc₀⟩ := Ultrafilter.eventually_exists_iff.1
     (Eventually.of_forall (f := (𝒰 : Filter ℕ)) fun m => (b.off _ (hT m)).2 none)
-  obtain ⟨𝓔, E1Impl, E2⟩ := MonoidSymTheory.existsMvPolynomialAeval_2 dq (Y := detEqUniv g r) (θ := OptimalSubvarieties.co M) (ζ := ThetaGaloisOrbits.mvPolynomialInProof_7 M)
+  obtain ⟨𝓔, E1Impl, E2⟩ := MonoidSymTheory.existsMvPolynomialAeval_2 dq (Y := upperLeftSiegelDomain g r) (θ := OptimalSubvarieties.co M) (ζ := ThetaGaloisOrbits.mvPolynomialInProof_7 M)
     (O := fun x => subalgebraMvPolynomial 𝒯 x) (fun x o => (hp _ (hT 0)).2.1 ▸
       (cl g r M c' 𝒯 valuationLtOne 𝔭 _ (hp _ (hT 0)).1).2.2.2 x o) (fun σ u p v => (gc g r M valuationLtOne.maxIdentity.1 valuationLtOne.overSpec σ (by
         rw [InrInlCondition.mvPolynomialEqPow, map_pow]; exact congrArg (· ^ 4) u) p v).imp fun _ w => w.elim fun _ w => w.2) (none, c₀)
@@ -49,12 +49,12 @@ theorem goodAevalIdentity (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOf
     (fun m o => o.elim 0 (finiteIndexInProof_24 m)) {none} (by rintro (_ | j); exacts [hz, h1 j]) (by rintro _ rfl m; rfl)]
     with m n0 pm ⟨x, x1, x2Impl, powBoundInProof_2, powBoundInProof_8, valuePos_6⟩
   have hTMembership : sym (isTranscendenceBasisEqTrdeg (T m)) = T m := InrInlCondition.symIdentity_2 (hT m).1
-  have v0 : isTranscendenceBasisEqTrdeg (T m) ∈ {v : submoduleInProof_9 (g + r) | sym v ∈ detEqUniv g r} := show sym _ ∈ detEqUniv g r by rw [hTMembership]; exact hT m
+  have v0 : isTranscendenceBasisEqTrdeg (T m) ∈ {v : submoduleInProof_9 (g + r) | sym v ∈ upperLeftSiegelDomain g r} := show sym _ ∈ upperLeftSiegelDomain g r by rw [hTMembership]; exact hT m
   let y : ℂ → elimAddCases g r M → ℂ := fun s k => x s (some (k, (none, c₀)))
   have xa := analyticAt_pi_iff.1 x1
   have y1Impl : AnalyticAt ℂ y 0 := analyticAt_pi_iff.2 fun k => xa _
   have y0Impl : ∀ k, y 0 k = OptimalSubvarieties.co M (T m) k / OptimalSubvarieties.co M (T m) (none, c₀) := fun k => congrFun x2Impl _
-  have on : MonoidSymTheory.subringInProof_3 {v : submoduleInProof_9 (g + r) | sym v ∈ detEqUniv g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀) (isTranscendenceBasisEqTrdeg (T m)) (y 0) :=
+  have on : MonoidSymTheory.subringInProof_3 {v : submoduleInProof_9 (g + r) | sym v ∈ upperLeftSiegelDomain g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀) (isTranscendenceBasisEqTrdeg (T m)) (y 0) :=
     ⟨v0, by simpa only [hTMembership] using n0, funext fun k => by simp only [F.totalDegreeEqAeval, hTMembership, y0Impl]⟩
   obtain ⟨ψ, natAddIdentity, natAddIdentity_2, natAddEqAppend⟩ := U.lift ci withReducibleInProof_5 on
   have castAddEqEval : ψ (y 0) = isTranscendenceBasisEqTrdeg (T m) := on.2.2 ▸ natAddIdentity_2.self_of_nhds
@@ -71,7 +71,7 @@ theorem goodAevalIdentity (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOf
       rw [MvPolynomial.aeval_rename, ← E1Impl _ (hT m') hm' f hf]
       congr 2
       funext o; cases o <;> rfl)
-  have natDegreeEqQ : ∀ᶠ s in 𝓝 0, MonoidSymTheory.subringInProof_3 {v : submoduleInProof_9 (g + r) | sym v ∈ detEqUniv g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀) (ψ (y s)) (y s) := by
+  have natDegreeEqQ : ∀ᶠ s in 𝓝 0, MonoidSymTheory.subringInProof_3 {v : submoduleInProof_9 (g + r) | sym v ∈ upperLeftSiegelDomain g r} (fun v => OptimalSubvarieties.co M (sym v)) (none, c₀) (ψ (y s)) (y s) := by
     filter_upwards [off, aevalNeEval, powBoundInProof_8, y1Impl.continuousAt.eventually natAddEqAppend] with s s1 s2 s3Impl s4Impl
     obtain ⟨τ, t1, t2, t3Impl⟩ := E2 (y s) (fun f hf => by
       rw [← s2 f hf, MvPolynomial.aeval_rename]
@@ -80,7 +80,7 @@ theorem goodAevalIdentity (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOf
       cases o
       exacts [(s3Impl none rfl).symm, rfl]) s1
     have := InrInlCondition.symIdentity_2 t1.1
-    exact s4Impl ⟨isTranscendenceBasisEqTrdeg τ, show sym _ ∈ detEqUniv g r by rwa [this], by simpa only [this] using t2,
+    exact s4Impl ⟨isTranscendenceBasisEqTrdeg τ, show sym _ ∈ upperLeftSiegelDomain g r by rwa [this], by simpa only [this] using t2,
       funext fun k => by simpa only [F.totalDegreeEqAeval, this] using congrFun t3Impl k⟩
   obtain ⟨w, hw⟩ : ∃ w, HasDerivAt (fun s => ψ (y s)) w 0 := ⟨_, (natAddIdentity.comp y1Impl).differentiableAt.hasDerivAt⟩
   have ln : HasDerivAt (fun s : ℂ => isTranscendenceBasisEqTrdeg (T m) + s • w) w 0 := by
@@ -117,7 +117,7 @@ theorem goodAevalIdentity (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOf
   refine HasDerivAt.deriv (a1.congr_of_eventuallyEq ?_)
   filter_upwards [ln.continuousAt.eventually_mem (U.op.mem_nhds (by simpa using v0)),
     d0.continuousAt.eventually_ne (by simpa using n0)] with s s1 s2
-  have s3Impl : T m + s • sym w ∈ detEqUniv g r := sl s ▸ s1
+  have s3Impl : T m + s • sym w ∈ upperLeftSiegelDomain g r := sl s ▸ s1
   rw [rtImpl, div_mul_cancel₀ _ s2, (((b1Impl g r).1 _ s3Impl).2.2.2 M (none, i)).2]
   rfl
 

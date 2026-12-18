@@ -232,7 +232,7 @@ theorem arithmeticCount : ModelConditionCondition_30 := by
       rwa [← SetLike.mem_coe, hspanImpl _ (primeFactorsInProof_6 _)] at this
     · rintro ⟨y, hy, rfl⟩
       exact ⟨⟨y, Submodule.subset_span hy⟩, rfl⟩
-  obtain ⟨P, e, hP, -, hMvPolynomialEqZero_2⟩ := sat (X → ℂ) (Fin r) W (Arithmetic.MilnorWood.L2RiemannRoch.arithmeticCount.H U)
+  obtain ⟨P, e, hP, -, argumentInProof_415⟩ := sat (X → ℂ) (Fin r) W (Arithmetic.MilnorWood.L2RiemannRoch.arithmeticCount.H U)
     (Submodule.span ℂ (U.countableLeIntermediateField φ)) E
     (fun i g hg => eqvIff.2 ⟨hfMulApply U (hInrIdentity_10 i).1 (eqvIff.1 hg).1,
       fun x hx => by simp [(eqvIff.1 hg).2 x hx]⟩)
@@ -254,7 +254,7 @@ theorem arithmeticCount : ModelConditionCondition_30 := by
     by_contra hc
     push Not at hc
     exact hP (MvPolynomial.funext fun x => by simp [hc x])
-  have hkerImpl := hMvPolynomialEqZero_2 w hw
+  have hkerImpl := argumentInProof_415 w hw
   have hw1 : φ + (((1 : ℕ) : ℝ) - 1) • B = φ := by simp
   have hw0 : φ + (((0 : ℕ) : ℝ) - 1) • B = φ - B := by
     rw [Nat.cast_zero, zero_sub, neg_one_smul, ← sub_eq_add_neg]

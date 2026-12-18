@@ -88,7 +88,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS) (
     (hσ : (Fintype.card σ : ℝ) ≤ sc.T) (hs : ∀ α, s α = 0 ∨ g.β / sc.T ≤ s α ∧ s α ≤ g.β * sc.T)
     {s₀ : ℝ≥0} (hs₀ : ∀ α, s α ≤ s₀) (realInProof_68 : (s₀ : ℝ) ≤ g.β * sc.T) {z : ℝ}
     (hq : ∀ α, (Fintype.card w.D : ℝ) * Real.log (q α) ≤ z) (hz : z ≤ sc.T)
-    (π : 𝓞 L) (hValueEqZero_34 : p.1.ι π = 0) (hValueNeZero : π ≠ 0) (numberFieldHouse_2 : NumberField.house (π : L) ≤ sc.T)
+    (π : 𝓞 L) (hValueEqZero_34 : p.1.ι π = 0) (argumentInProof_428 : π ≠ 0) (numberFieldHouse_2 : NumberField.house (π : L) ≤ sc.T)
     (numberFieldHouse_5 : NumberField.house ((π : L)⁻¹) ≤ sc.T) (𝔫 : Ideal (𝓞 L)) (hRingHomIdentity_2 : 𝔫 ≠ ⊥) (hIdealBound : 𝔫 ≤ Ideal.span {π})
     (Ω : σ → ℕ) (hOneBound_33 : ∀ α, 1 ≤ Ω α)
     (mvPowerSeriesPderiv : ∀ α, sc.T ^ 50 * (Ideal.absNorm 𝔫 : ℝ) ^ ((1 : ℝ) / Fintype.card w.D) ≤ Ω α)
@@ -150,7 +150,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS) (
           10 * w.algebraMapInProof ^ 5 * (sc.T * (ST.D α : ℝ) / q α + sc.T * ((Ω α : ℝ) + recInl) / ST.D α + recInl / Ω α) ∧
         eventProbability (fun ω => g (idealQuotient_4 b 𝔫 (Ω α) (X'' ω α - expIdentity_2 b (q α) (π * lieLeNorm b (Y₀ ω α))), Y' ω) ≠ (X'' ω α, C ω)) ≤
           10 * w.algebraMapInProof ^ 5 * (sc.T * (ST.D α : ℝ) / q α + sc.T * ((Ω α : ℝ) + recInl) / ST.D α + recInl / Ω α) :=
-    fun α => submoduleExpIdentity_19 hb hValueNeZero hRingHomIdentity_2 hIdealBound le_rfl hOneLeRecInl numberFieldHouse_2 numberFieldHouse_5 (hOneBound_33 α) (hXIdentity_5 α)
+    fun α => submoduleExpIdentity_19 hb argumentInProof_428 hRingHomIdentity_2 hIdealBound le_rfl hOneLeRecInl numberFieldHouse_2 numberFieldHouse_5 (hOneBound_33 α) (hXIdentity_5 α)
   choose C Y' hCf indepInProof_40 hXInProof_6 xInProof_15 hIndepEqIndepIff cf cg hcf hcg using hcvImpl
   have hτ : ∀ α, 10 * w.algebraMapInProof ^ 5 * (sc.T * (ST.D α : ℝ) / q α + sc.T * ((Ω α : ℝ) + recInl) / ST.D α + recInl / Ω α) ≤
       30 * (sc.T ^ 40)⁻¹ := fun α =>
@@ -175,7 +175,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS) (
   have hd0Impl : 0 ≤ d := by positivity
   have hLogEqLogNonneg_4 : ∀ α, 0 ≤ Real.log (q α) := fun α => Real.log_nonneg (by exact_mod_cast NeZero.one_le)
   have hLogEqLogNonneg_70 : ∀ α, 0 ≤ Real.log (ST.D α) := fun α => Real.log_nonneg (by exact_mod_cast NeZero.one_le)
-  have differentiableOnEqExp : ∀ α, d * Real.log (q α) + d * Real.log (ST.D α) ≤ 2 * sc.T := fun α => by
+  have argumentInProof_397 : ∀ α, d * Real.log (q α) + d * Real.log (ST.D α) ≤ 2 * sc.T := fun α => by
     have a := Real.log_le_log (hNNRealIdentity α) (hAdjoinMembership_3 α)
     have a' := mul_le_mul_of_nonneg_left a hd0Impl
     linarith [hq α]
@@ -190,7 +190,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS) (
         elimInProof_10 (Ω α) (X'' ω α - expIdentity_2 b (q α) (π * lieLeNorm b (Y₀ ω α)))) := by
       funext ω; simp only [MvPolynomialCardCondition_5, hX, b]
     rw [hIdealIdentity_46]
-    refine hcd.trans (mul_le_mul_of_nonneg_left (unfoldSqrtLeSqrtLe_3 inlInProof_57 (differentiableOnEqExp α)) (by norm_num))
+    refine hcd.trans (mul_le_mul_of_nonneg_left (unfoldSqrtLeSqrtLe_3 inlInProof_57 (argumentInProof_397 α)) (by norm_num))
   have hSpanUnivIdentity_3 : w.spanUniv_2 ST.labOfApply (fun α ω => X ω α) = w.spanUniv_2 J (fun α ω => X ω α) := by
     simp only [PairMemDomUpperData.spanUniv_2, ST.sumIdentity_23]
   have hSpanUnivIdentity_5 : w.spanUniv_6 J (fun _ => 1) (fun α ω => X ω α) = w.spanUniv_2 J (fun α ω => X ω α) := by
@@ -216,7 +216,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS) (
         simp only [Fintype.card_prod, Fintype.card_pi, ZMod.card, Finset.prod_const, Finset.card_univ,
           Nat.cast_mul, Nat.cast_pow]
         rw [Real.log_mul (pow_ne_zero _ (hCastPosIdentity α).ne') (pow_ne_zero _ (hNNRealIdentity α).ne'), Real.log_pow, Real.log_pow]
-      have := differentiableOnEqExp α
+      have := argumentInProof_397 α
       linarith
     have := w.cardLeMatrix_3 ST.labOfApply hcImpl (fun α ω => X ω α) hHyx_2 (C α) hLoc hH
     rw [hSpanUnivIdentity_3, ST.hMulIdentity.2.2.2.2] at this

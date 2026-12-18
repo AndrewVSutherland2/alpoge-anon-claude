@@ -88,7 +88,7 @@ theorem mvPolynomialLog_2 {v' u : ℤ} (hvImpl : v' ≠ 0) (hu : u ≠ 0) (r : �
     generalize padicValInt ℓ u = β
     have isOpenMemTarget : dist (((α + β * r : ℕ) : ℝ≥0) • z) ((β : ℝ≥0) • w) ≤ α * radius z + β * dist w ((r : ℝ≥0) • z) := by
       refine (dist_triangle _ ((β : ℝ≥0) • (r : ℝ≥0) • z) _).trans (le_of_eq ?_)
-      rw [RadialMetricAction.distIdentity, ← mul_smul, dist_smul_smul_eq_abs_sub, dist_comm _ w, radius]
+      rw [RadialMetricAction.distIdentity, ← mul_smul, dist_smul_smul_eq_abs_sub_mul, dist_comm _ w, radius]
       push_cast
       rw [add_sub_cancel_right, Nat.abs_cast]
     have h₁ := (A.pl ℓ).subLeDist_20 y y (((α + β * r : ℕ) : ℝ≥0) • z) ((β : ℝ≥0) • w)

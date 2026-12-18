@@ -62,10 +62,10 @@ theorem distLeMul_46 (hT : TendstoNhdsCondition sc) (hQ : (q : ℝ) * sc.T ^ 10 
   change dist (hMinGt.Y D ⊞₂ minInProof_14.Y D) (ζ.Y D) ≤ oneInProof sc 2 at hN
   have mF : (θ • entropyFiltration W X').firstMoment = 0 := ArtinLSeries.FamImpl.valueEqZero_61 θ X' hX'
   have fractionRingMvPolynomial_13 : IsPolarToInvariants (θ • entropyFiltration W X') := matrixCondition_2 mF
-  have submoduleZMod_2 : IsFixedByStabilizer X' (θ • entropyFiltration W X') := ShareDistSmulTheory.submoduleMatrix_7 (submoduleMatrix_3 hX'.1) θ
+  have argumentInProof_439 : IsFixedByStabilizer X' (θ • entropyFiltration W X') := ShareDistSmulTheory.submoduleMatrix_7 (submoduleMatrix_3 hX'.1) θ
   have isHomogeneousIdentity : IsFixedByStabilizer D (hMinGt.Y D) := hMinGt.fix D hDU
   have fr : IsFixedByStabilizer D (minInProof_14.Y D) := minInProof_14.fix D hDU
-  have hreg := (distIdentity_3 (W := W) hDX.symm fractionRingMvPolynomial_13 submoduleZMod_2 isHomogeneousIdentity fr).2
+  have hreg := (distIdentity_3 (W := W) hDX.symm fractionRingMvPolynomial_13 argumentInProof_439 isHomogeneousIdentity fr).2
   have e1 : hMinGt.Y D ⊞₂ θ • entropyFiltration W X' ⊞₂ minInProof_14.Y D = (hMinGt.Y D ⊞₂ minInProof_14.Y D) ⊞₂ θ • entropyFiltration W X' := by
     rw [boxMidIdentityEq (hMinGt.Y D ⊞₂ minInProof_14.Y D), hreg, boxMidIdentityEq (θ • entropyFiltration W X') (hMinGt.Y D)]
   rw [e1]

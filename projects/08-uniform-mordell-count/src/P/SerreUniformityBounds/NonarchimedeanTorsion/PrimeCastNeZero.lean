@@ -38,7 +38,7 @@ private theorem exists_liftImpl {p : ℕ} [Fact p.Prime] {G : Type} [AddCommGrou
   · rw [hg, map_zero, map_zero, map_zero]
   · rw [hg, map_add e₂, map_add φ, map_add e₁, hg, hg]
 
-private theorem existsEqOneOrSelfOfDvdDvdOfModEqZero (p : ℕ) (hp : p.Prime) (memComplSingletonIff : 20 ≤ p) :
+private theorem existsEqOneOrSelfOfDvdDvdOfModEqZero (p : ℕ) (hp : p.Prime) (argumentInProof_436 : 20 ≤ p) :
     ∃ n s k, CorollariesCondition_3 p n s k := by
   have h2 : p % 2 = 1 := by
     by_contra h

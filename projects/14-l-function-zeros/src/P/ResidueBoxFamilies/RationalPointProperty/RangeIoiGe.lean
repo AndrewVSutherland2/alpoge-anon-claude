@@ -23,8 +23,8 @@ namespace ArtinLSeries.Base.BoxNeZeroTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.Filter ArtinLSeries.CoefficientNets ArtinLSeries.RampProfiles
 
 theorem rangeIoiGe_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∀ CsImpl : ℕ, ∃ C₀ : ℕ, ∀ C : ℕ, C₀ ≤ C → ∃ c : ℕ,
-    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N],
-    ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R,
+    ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ) [NeZero N],
+    ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R,
     ∀ (e q : ℕ) [NeZero q], 3 * sc.n * Real.log sc.Y ≤ e * Real.log 2 →
       e * Real.log 2 ≤ 9 / 20 * sc.T ^ (1 / 1000 : ℝ) → (2 ^ e : ℝ) * 3 ^ m * (m + 1) * sc.T ^ 10 ≤ q →
       Real.log q ≤ sc.T ^ (1 / 1000 : ℝ) / 2 →
@@ -47,16 +47,16 @@ theorem rangeIoiGe_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition)
   obtain ⟨cBImpl, hB⟩ := hB C (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hC)
   obtain ⟨cF, hF⟩ := hF C (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hC)
   refine ⟨max 2 (max isAdicCompleteIdeal_2 (max cBImpl cF)), ?_⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ hS e q _ he heImpl hq hq' a ha J₀ 𝓔 hE hN
+  intro B x w sc h η ε Θ m κ kl argumentInProof_413 N R _ hS e q _ he heImpl hq hq' a ha J₀ 𝓔 hE hN
   have hCNotMemAdjoin : isAdicCompleteIdeal_2 ≤ max 2 (max isAdicCompleteIdeal_2 (max cBImpl cF)) := le_trans (le_max_left _ _) (le_max_right _ _)
   have hCBound_2 : cBImpl ≤ max 2 (max isAdicCompleteIdeal_2 (max cBImpl cF)) :=
     le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) (le_max_right _ _)
   have hcF : cF ≤ max 2 (max isAdicCompleteIdeal_2 (max cBImpl cF)) :=
     le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) (le_max_right _ _)
   have hc2Impl : 2 ≤ max 2 (max isAdicCompleteIdeal_2 (max cBImpl cF)) := le_max_left _ _
-  have elimNode := fun v hvImpl => hA _ hCNotMemAdjoin B x w sc h η ε Θ m κ kl hMap N R hS e q he heImpl hq hq' a ha J₀ 𝓔 hE hN v hvImpl
-  have hNormLeX := fun v hvImpl => hB _ hCBound_2 B x w sc h η ε Θ m κ kl hMap N R hS e q he heImpl hq hq' a ha J₀ 𝓔 hE hN v hvImpl
-  have hHeIdentity_3 := fun v hvImpl => hF _ hcF B x w sc h η ε Θ m κ kl hMap N R hS e q he heImpl hq hq' a ha J₀ 𝓔 hE hN v hvImpl
+  have elimNode := fun v hvImpl => hA _ hCNotMemAdjoin B x w sc h η ε Θ m κ kl argumentInProof_413 N R hS e q he heImpl hq hq' a ha J₀ 𝓔 hE hN v hvImpl
+  have hNormLeX := fun v hvImpl => hB _ hCBound_2 B x w sc h η ε Θ m κ kl argumentInProof_413 N R hS e q he heImpl hq hq' a ha J₀ 𝓔 hE hN v hvImpl
+  have hHeIdentity_3 := fun v hvImpl => hF _ hcF B x w sc h η ε Θ m κ kl argumentInProof_413 N R hS e q he heImpl hq hq' a ha J₀ 𝓔 hE hN v hvImpl
   have hRangeBoundEqOnePoint : ∀ i : Fin 3, threePoints i = some (-1) ∨ threePoints i = some (-2) ∨ threePoints i = none := by
     intro i
     fin_cases i <;> simp [threePoints]

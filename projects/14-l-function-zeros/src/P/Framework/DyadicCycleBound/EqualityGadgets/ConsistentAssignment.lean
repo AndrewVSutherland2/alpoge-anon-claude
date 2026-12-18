@@ -41,7 +41,7 @@ variable {C A Pl U : Type} {T T' l : ℕ} (ε : zMod T' × zMod l ≃+ zMod T)
   (arg : C → A → zMod T × (Pl ⊕ U))
 
 def inrGt_3 : argInProof_2 C A Pl U → Option (Pl ⊕ U) := Sum.elim (fun p => some (arg p.1 p.2).2) id
-def existsMvPolynomialAeval : argInProof_2 C A Pl U → zMod T' := Sum.elim (fun p => (ε.symm (arg p.1 p.2).1).1) 0
+def shift : argInProof_2 C A Pl U → zMod T' := Sum.elim (fun p => (ε.symm (arg p.1 p.2).1).1) 0
 def aevalIdentity_12 (ρ : Equiv.Perm A) : Equiv.Perm (argInProof_2 C A Pl U) :=
   ((Equiv.refl C).prodCongr ρ).sumCongr (.refl _)
 def mulEqDiagonal : argInProof_2 C A Pl U × zMod T' → Option A → Option (Option (Pl × zMod T'))
@@ -58,12 +58,12 @@ lemma existsInrInl_2 (o : Pl × zMod T') :
   subst h; rfl
 
 variable (x : Pl × zMod T' → submoduleInProof_6 l)
-def derivMemW (u : zMod T → U → F) : Option (Pl ⊕ U) → zMod T' → submoduleInProof_6 l
+def slotValue (u : zMod T → U → F) : Option (Pl ⊕ U) → zMod T' → submoduleInProof_6 l
   | none, _ => 0
   | some (.inl o), g => x (o, g)
   | some (.inr j), g => fun q => u (ε (g, q)) j
 def adjoinEqMvPolynomial (u : zMod T → U → F) (p : argInProof_2 C A Pl U) (g : zMod T') : submoduleInProof_6 l :=
-  derivMemW ε x u (inrGt_3 arg p) (g + existsMvPolynomialAeval ε arg p)
+  slotValue ε x u (inrGt_3 arg p) (g + shift ε arg p)
 def argInl (u : zMod T → U → F) : argInProof_2 C A Pl U × zMod T' → Option A → submoduleInProof_6 l
   | (p, g), none => adjoinEqMvPolynomial ε arg x u p g
   | (.inl c, g), some r => adjoinEqMvPolynomial ε arg x u (.inl (c.1, r)) g
@@ -74,19 +74,19 @@ structure ConsistentAssignment (σ : Equiv.Perm (argInProof_2 C A Pl U)) (ρ : E
     Prop where
   sat : ∀ v i, SatisfiesConstraint x (mulEqDiagonal v i) (a v i)
   own : ∀ c t g, a (.inl (c, t), g) (some t) = a (.inl (c, t), g) none
-  var : ∀ p g, a (p, g) none = a (σ p, g + (existsMvPolynomialAeval ε arg p - existsMvPolynomialAeval ε arg (σ p))) none
+  var : ∀ p g, a (p, g) none = a (σ p, g + (shift ε arg p - shift ε arg (σ p))) none
   fac : ∀ p g r, a (p, g) (some r) = a (aevalIdentity_12 ρ p, g) (some r)
 
 variable {σ : Equiv.Perm (argInProof_2 C A Pl U)} {ρ : Equiv.Perm A}
 lemma argInlArg : (argInl ε arg x).Injective := by
   intro u u' h
   funext G j
-  simpa [argInl, adjoinEqMvPolynomial, derivMemW, inrGt_3, existsMvPolynomialAeval] using
+  simpa [argInl, adjoinEqMvPolynomial, slotValue, inrGt_3, shift] using
     congr($h (.inr (some (.inr j)), (ε.symm G).1) none (ε.symm G).2)
 
 lemma deductionArg (s1 : ∀ p, inrGt_3 arg (σ p) = inrGt_3 arg p) (u : zMod T → U → F) :
     ConsistentAssignment ε arg x σ ρ (argInl ε arg x u) :=
-  ⟨by rintro ⟨(_ | (_ | (_ | _))), g⟩ (_ | _) <;> simp [SatisfiesConstraint, mulEqDiagonal, argInl, adjoinEqMvPolynomial, derivMemW, inrGt_3, existsMvPolynomialAeval],
+  ⟨by rintro ⟨(_ | (_ | (_ | _))), g⟩ (_ | _) <;> simp [SatisfiesConstraint, mulEqDiagonal, argInl, adjoinEqMvPolynomial, slotValue, inrGt_3, shift],
     fun _ _ _ => rfl, fun p g => by simp only [argInl, adjoinEqMvPolynomial, s1, add_assoc, sub_add_cancel],
     fun p g r => by cases p <;> rfl⟩
 
@@ -97,14 +97,14 @@ lemma ConsistentAssignment.aEqArgInl {a} (h : ConsistentAssignment ε arg x σ �
     (r2 : ∀ (β : Type) (w : A → β), (∀ t, w t = w (ρ t)) → ∀ t t', w t = w t') :
     a = argInl ε arg x fun G j => a (.inr (some (.inr j)), (ε.symm G).1) none (ε.symm G).2 := by
   set u := fun G j => a (.inr (some (.inr j)), (ε.symm G).1) none (ε.symm G).2
-  have hvImpl v g' : a (.inr v, g') none = derivMemW ε x u v g' := by
+  have hvImpl v g' : a (.inr v, g') none = slotValue ε x u v g' := by
     have := h.sat (.inr v, g') none
-    rcases v with _ | (_ | _) <;> simpa [SatisfiesConstraint, mulEqDiagonal, derivMemW, u] using this
+    rcases v with _ | (_ | _) <;> simpa [SatisfiesConstraint, mulEqDiagonal, slotValue, u] using this
   have hnone p g : a (p, g) none = argInProof_2.adjoinEqMvPolynomial ε arg x u p g := by
-    have e := congrFun (s2 _ (fun q g' => a (q, g' - existsMvPolynomialAeval ε arg q) none)
+    have e := congrFun (s2 _ (fun q g' => a (q, g' - shift ε arg q) none)
       (fun q => funext fun g' => by rw [h.var q]; congr 3; abel) p (.inr (inrGt_3 arg p)) rfl)
-      (g + existsMvPolynomialAeval ε arg p)
-    simp [existsMvPolynomialAeval] at e
+      (g + shift ε arg p)
+    simp [shift] at e
     rw [e, hvImpl]; rfl
   ext ⟨p, g⟩ (_ | r) : 2
   · exact hnone p g
@@ -136,7 +136,7 @@ lemma argInlEqElim (φ : C → (A → F) → submoduleInProof_3) (t₀ : A) (u :
   refine prod_congr rfl fun q _ => prod_congr rfl fun c _ => ?_
   congr 1; funext r
   have e2 a : ε (g + (ε.symm a).1, q + (ε.symm a).2) = ε (g, q) + a := by simp [← Prod.mk_add_mk]
-  rcases hh : (arg c r).2 with o | j <;> simp [argInl, adjoinEqMvPolynomial, derivMemW, inrGt_3, existsMvPolynomialAeval, hh, map_add, e2]
+  rcases hh : (arg c r).2 with o | j <;> simp [argInl, adjoinEqMvPolynomial, slotValue, inrGt_3, shift, hh, map_add, e2]
 
 end argInProof_2
 end

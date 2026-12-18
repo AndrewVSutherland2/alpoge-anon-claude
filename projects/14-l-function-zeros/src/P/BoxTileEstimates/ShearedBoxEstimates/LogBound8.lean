@@ -138,7 +138,7 @@ theorem logBound_403 (hS : NeZeroMeasurableConditionCondition) :
   have hFrameIdentity_4 : 0 ≤ Θ := le_trans (Nat.cast_nonneg _) hMBound_6
   have hlo : (0 : ℝ) < lo := by linarith
   have hX1 : IsUniformLocal fun o => zMod_2 (B' o) (Z o) := IsUniformLocal.comp hBZ boxGtZMod
-  have hV : IsUniformLocal fun o => e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) := IsUniformLocal.comp hX1 (e.submoduleCondition_3 u)
+  have hV : IsUniformLocal fun o => e.boxShearEquiv u (zMod_2 (B' o) (Z o)) := IsUniformLocal.comp hX1 (e.submoduleCondition_3 u)
   have submoduleZMod_124 : radius ((famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u).Y (fun o => zMod_2 (B' o) (Z o))) ^ 2 ≤
       Fintype.card σ * ((m : ℝ) + 1) :=
     famLeCard_5 J hCS.of_applyInProof hCS.le_one hsupp hhi hlo hlh he _ hV

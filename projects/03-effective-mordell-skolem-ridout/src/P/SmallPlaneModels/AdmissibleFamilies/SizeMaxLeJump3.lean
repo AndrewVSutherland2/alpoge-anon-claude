@@ -18,7 +18,7 @@ namespace PairHeightOneSpectrumRangeLaData
 
 variable {s : BasisBranchData} {d : ℕ} {la : s.σ.Γ → TendstoFinsetSumCondition s.σ.g d} {X : BaseRedAlgebraMapOnFunData s.σ.g d}
   {e : Fin (corollariesLogCotangent s.σ.g d) → X.K} {C : PairHeightOneSpectrumRangeLaData la X e} {J : ℝ} {G : ℕ → ℕ} {b : ℕ}
-  (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (h : C.ValuationFilterCondition_3 J b)
+  (hG : IsGrowthFunction G) (hs : s.SizePolyCentreClassesData b) (h : C.ValuationFilterCondition_3 J b)
   {A B : s.σ.Γ} {P : ModelMvPolynomialDualIsHomogeneous X.F} (hP : C.NumDenNEqReductionData A B P)
 include hG hs h
 
@@ -41,7 +41,7 @@ theorem ValuationFilterCondition_3.sizeMaxLeJump_11 {f : BranchCarrier s.σ.g �
       _ = f a * C.existsIsRelPrimePderiv A ^ (a.1.1 * s.σ.irredInProof) * derivationRatFunc X.F (C.toAffinePoint_4 A) X.x ^ a.1.1 := by rw [h1]
       _ = _ := by rw [mul_pow, ← pow_mul, mul_comm s.σ.irredInProof]; ring
   have hk : a.1.1 ≤ G^[5] b := finsuppBound hG (i := 0) hs.model.genusImpl a.1
-  have hBernoulliEqBernoulli'EqZeroOfOdd : b ≤ G^[5] b := hG.bLePow 5 b
+  have hBernoulliEqBernoulli'EqZeroOfOdd : b ≤ G^[5] b := hG.le_iterate 5 b
   have htrivImpl := ValuationFilterCondition_3.triv hG (hs.mono hBernoulliEqBernoulli'EqZeroOfOdd) (h.mono hBernoulliEqBernoulli'EqZeroOfOdd) A (.inl A) hk ((hf a).mono hBernoulliEqBernoulli'EqZeroOfOdd)
   have hH := hG.valuationConditionEffectiveForm 3
   have h5 : G^[5] b ≤ jump^[3] G b := hG.xLeEffectiveForm_2 (k := 1) (hG.xLeEffectiveForm (n := 5) (by norm_num) le_rfl) (by norm_num)
@@ -50,7 +50,7 @@ theorem ValuationFilterCondition_3.sizeMaxLeJump_11 {f : BranchCarrier s.σ.g �
   have finsuppSingle_53 : C.PolyCondition J A ((jump^[3] G)^[2] b) (aevalAeval (C.toAffinePoint_4 A) (C.toAffinePoint_5 A) N) := by
     rw [hu]
     exact htrivImpl.mono hmono
-  have hred := ValuationFilterCondition_3.sizeMaxLeJump_8 hG (h.mono (hH.bLePow 2 b)) (C.aevalAevalInProof_2 A N) finsuppSingle_53
+  have hred := ValuationFilterCondition_3.sizeMaxLeJump_8 hG (h.mono (hH.le_iterate 2 b)) (C.aevalAevalInProof_2 A N) finsuppSingle_53
   exact hG.xLeEffectiveForm_3 (n := 3) (by norm_num) (hG.xLeEffectiveForm_4 (k := 1) (by norm_num) hred)
 
 include hP
@@ -75,7 +75,7 @@ theorem ValuationFilterCondition_3.sizeMaxLeJump_9 : (sizeMax X.F J).finsuppEqAd
       (aevalAeval (C.toAffinePoint_4 A) (C.toAffinePoint_5 A) (arithmeticGt (C.G A) P.den P.num)) :=
     SizeMaxSizeCondition.eval hW
   have hd := SizeMaxSizeCondition.evalLePow hH (SizeMaxSizeCondition.up hH ha (by norm_num : 1 + 1 + 5 ≤ 1 + 20)) hw
-  have hred := ValuationFilterCondition_3.sizeMaxLeJump_8 hG (h.mono (hH.bLePow _ b)) hP.wronskian hd
+  have hred := ValuationFilterCondition_3.sizeMaxLeJump_8 hG (h.mono (hH.le_iterate _ b)) hP.wronskian hd
   exact hG.xLeEffectiveForm_3 (n := 1 + 20 + 1 + 1) (by norm_num) (hG.xLeEffectiveForm_4 (k := 1) (by norm_num) hred)
 
 theorem ValuationFilterCondition_3.sizeMaxLeJump_12 (hm : (C.polynomialCoeff A B).Monic) : (sizeMax X.F J).starRingEndEqPadicAlgCl.size P.a ≤ jump^[5] G b := by

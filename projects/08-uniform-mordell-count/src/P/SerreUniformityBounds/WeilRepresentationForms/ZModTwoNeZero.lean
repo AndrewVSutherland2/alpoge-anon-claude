@@ -126,19 +126,19 @@ theorem zModTwoNeZero : PrimeMatrixCondition_17 := by
       (univBound_15 h2 (J 0 0) (J 0 1) (J 1 0) (-J 1 0) a b c hD (neg_ne_zero.2 h10Impl) habc)
     · intro g hg
       simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq, hLogBound_36] at hg ⊢
-      obtain ⟨mulIdentity_22, subNeZero⟩ := addIdentity_973 hg.1
-      rw [h11Impl] at subNeZero
+      obtain ⟨mulIdentity_22, argumentInProof_440⟩ := addIdentity_973 hg.1
+      rw [h11Impl] at argumentInProof_440
       refine ⟨?_, hg.2⟩
-      linear_combination g 0 0 * subNeZero - g 1 0 * mulIdentity_22 - J 1 0 * hDetIdentity_11 g
+      linear_combination g 0 0 * argumentInProof_440 - g 1 0 * mulIdentity_22 - J 1 0 * hDetIdentity_11 g
     · intro g hg g' hg' hgg
       simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hg hg'
       simp only [Prod.mk.injEq] at hgg
-      obtain ⟨mulIdentity_22, subNeZero⟩ := addIdentity_973 hg.1
+      obtain ⟨mulIdentity_22, argumentInProof_440⟩ := addIdentity_973 hg.1
       obtain ⟨hMulIdentityIdentity_5, hSecondIdentity_3⟩ := addIdentity_973 hg'.1
       have h01Impl : g 0 1 = g' 0 1 := mul_right_cancel₀ h10Impl (by
         linear_combination mulIdentity_22 - hMulIdentityIdentity_5 + J 0 1 * hgg.2)
       have hMulRightCancelIdentity : g 1 1 = g' 1 1 := mul_right_cancel₀ h10Impl (by
-        linear_combination subNeZero - hSecondIdentity_3 + J 1 0 * hgg.1 + (J 1 1 - J 0 0) * hgg.2)
+        linear_combination argumentInProof_440 - hSecondIdentity_3 + J 1 0 * hgg.1 + (J 1 1 - J 0 0) * hgg.2)
       refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
       fin_cases i <;> fin_cases j
       exacts [hgg.1, h01Impl, hgg.2, hMulRightCancelIdentity]
@@ -147,19 +147,19 @@ theorem zModTwoNeZero : PrimeMatrixCondition_17 := by
       (univBound_15 h2 (J 0 0) (J 0 1) (J 1 0) (J 1 0) a b c hD h10Impl habc)
     · intro g hg
       simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq, hLogBound_36] at hg ⊢
-      obtain ⟨mulIdentity_22, subNeZero⟩ := addIdentity_1233 hg.1
-      rw [h11Impl] at subNeZero
+      obtain ⟨mulIdentity_22, argumentInProof_440⟩ := addIdentity_1233 hg.1
+      rw [h11Impl] at argumentInProof_440
       refine ⟨?_, hg.2⟩
-      linear_combination J 1 0 * hDetIdentity_11 g - g 0 0 * subNeZero + g 1 0 * mulIdentity_22
+      linear_combination J 1 0 * hDetIdentity_11 g - g 0 0 * argumentInProof_440 + g 1 0 * mulIdentity_22
     · intro g hg g' hg' hgg
       simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq] at hg hg'
       simp only [Prod.mk.injEq] at hgg
-      obtain ⟨mulIdentity_22, subNeZero⟩ := addIdentity_1233 hg.1
+      obtain ⟨mulIdentity_22, argumentInProof_440⟩ := addIdentity_1233 hg.1
       obtain ⟨hMulIdentityIdentity_5, hSecondIdentity_3⟩ := addIdentity_1233 hg'.1
       have h01Impl : g 0 1 = g' 0 1 := mul_right_cancel₀ h10Impl (by
         linear_combination mulIdentity_22 - hMulIdentityIdentity_5 - 2 * J 0 0 * hgg.1 - J 0 1 * hgg.2)
       have hMulRightCancelIdentity : g 1 1 = g' 1 1 := mul_right_cancel₀ h10Impl (by
-        linear_combination subNeZero - hSecondIdentity_3 - J 1 0 * hgg.1 - (J 1 1 + J 0 0) * hgg.2)
+        linear_combination argumentInProof_440 - hSecondIdentity_3 - J 1 0 * hgg.1 - (J 1 1 + J 0 0) * hgg.2)
       refine Matrix.SpecialLinearGroup.ext _ _ fun i j => ?_
       fin_cases i <;> fin_cases j
       exacts [hgg.1, h01Impl, hgg.2, hMulRightCancelIdentity]

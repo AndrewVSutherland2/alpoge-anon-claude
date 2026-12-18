@@ -8,7 +8,7 @@ set_option maxSynthPendingDepth 3
 `N = integralMultipleIndexBound (integerConstant 49) (rangeInProof_25 lamIdentity_11)`: for every curve
 `y² = x³ + Ax + B` with `A, B ∈ ℤ`, `4A³ + 27B² ≠ 0` and `IsScalingMinimal A B`, and every non-torsion rational
 point `P`, each `n ∈ ℤ` such that `x(nP) ∈ ℤ` has `|n| ≤ N`; `N` depends neither on the curve nor on `P`.
-Proved in the source as `Arithmetic.AckermannBounds.NatCastFloorEqFloorLeFloorTheory.integralMultiples_natAbs_le`
+Proved in the source as `Arithmetic.AckermannBounds.ExplicitConsequences.integralMultiples_natAbs_le`
 (project 05). -/
 
 namespace IntegralMultiples

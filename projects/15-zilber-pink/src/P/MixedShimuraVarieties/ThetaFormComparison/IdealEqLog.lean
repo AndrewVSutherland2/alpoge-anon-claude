@@ -56,9 +56,9 @@ theorem idealEqLog (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalH
   obtain ⟨β, hβ⟩ := mvPolynomialEqOne_7 e
   obtain ⟨subgroupEquiv_3, hm⟩ := subgroupEquivEqFromRows e ε hε
   obtain ⟨lam, hl⟩ := lamEqS e M1Impl
-  have top : ∀ (F : Matrix (Fin B.D.n) (Fin (PureShimura.complexDimension B.D.L B.D.y₀)) ℂ) (δ δ' : FlipCondition B.D.n ℂ), δᵀ * isKillingDistinct B.D.L ℂ * δ = isKillingDistinct B.D.L ℂ → δ * δ' = 1 →
-      (Fᵀ * isKillingDistinct B.D.L ℂ * δ * (mvPolynomialInProof_5 ℂ e.α * (β * ((isKillingDistinct B.D.L ℂ)⁻¹ * Cᵀ)))).det = (C * (δ' * F)).det := fun F δ δ' a b => by
-    have : isKillingDistinct B.D.L ℂ * δ = δ'ᵀ * isKillingDistinct B.D.L ℂ := by
+  have top : ∀ (F : Matrix (Fin B.D.n) (Fin (PureShimura.complexDimension B.D.L B.D.y₀)) ℂ) (δ δ' : FlipCondition B.D.n ℂ), δᵀ * killingMatrix B.D.L ℂ * δ = killingMatrix B.D.L ℂ → δ * δ' = 1 →
+      (Fᵀ * killingMatrix B.D.L ℂ * δ * (mvPolynomialInProof_5 ℂ e.α * (β * ((killingMatrix B.D.L ℂ)⁻¹ * Cᵀ)))).det = (C * (δ' * F)).det := fun F δ δ' a b => by
+    have : killingMatrix B.D.L ℂ * δ = δ'ᵀ * killingMatrix B.D.L ℂ := by
       conv_rhs => rw [← a, ← mul_assoc, ← mul_assoc, ← transpose_mul, b, transpose_one, one_mul]
     rw [← Matrix.mul_assoc (mvPolynomialInProof_5 ℂ e.α), hβ, Matrix.one_mul, Matrix.mul_assoc Fᵀ, this, ← Matrix.mul_assoc Fᵀ, Matrix.mul_assoc,
       mul_nonsing_inv_cancel_left _ _ (detNeZero B.D.mem).isUnit, ← transpose_mul, ← transpose_mul, det_transpose]
@@ -69,8 +69,8 @@ theorem idealEqLog (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalH
     have := c
     rw [congrArg (C * ·) b, ← Matrix.mul_assoc, det_mul] at this
     exact mul_right_cancel₀ a (this.trans (one_mul _).symm)
-  have d0 : ∀ μ ∈ hermitianDomain D μ₀, LinearMap.det (nonUnitalSubalgebra e ε lam ((mvPolynomialInProof_2.starIdentity_3 B.D B₀ (e.σ μ).2)ᵀ * isKillingDistinct B.D.L ℂ * mvPolynomialInProof_5 ℂ e.α) (e.σ μ).1 ∘ₗ
-      RangeStepCondition_4 (β * ((isKillingDistinct B.D.L ℂ)⁻¹ * Cᵀ)) subgroupEquiv_3) = 1 := fun μ h => by
+  have d0 : ∀ μ ∈ hermitianDomain D μ₀, LinearMap.det (nonUnitalSubalgebra e ε lam ((mvPolynomialInProof_2.starIdentity_3 B.D B₀ (e.σ μ).2)ᵀ * killingMatrix B.D.L ℂ * mvPolynomialInProof_5 ℂ e.α) (e.σ μ).1 ∘ₗ
+      RangeStepCondition_4 (β * ((killingMatrix B.D.L ℂ)⁻¹ * Cᵀ)) subgroupEquiv_3) = 1 := fun μ h => by
     rw [← LinearMap.id_comp (RangeStepCondition_4 _ _), show LinearMap.id = renameEqCoeff q (1 : FlipCondition n ℂ) from
       LinearMap.ext fun _ => funext fun _ => (one_mulVec _).symm, linearMapEqMvPolynomial e ε M1Impl hl hm _ _ _ (δ := 1) (γ := 1) (b₀ := 0) (by simp)
       (fun x v S k => by simp [k, bkImpl]), top _ 1 1 (by simp) (one_mul _), Matrix.one_mul, d1 _ (mvPolynomialEqComapIdentity e h).2.1, matrixInProof_36]
@@ -81,10 +81,10 @@ theorem idealEqLog (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalH
     (lamIff_2 e ε M1Impl hl NumberFieldValuationCondition l1 hc auImpl h₀ hs f (fr _ (mvPolynomialEqComapIdentity e f.1).2.1).1) ((d0 μ f.1).trans_ne one_ne_zero)
   obtain ⟨κ⟩ := let ⟨_, l, _⟩ := (isAlgebraicFieldDual a x auImpl n D μ₀ h₀ g r B 𝔲 e _ (mem_connectedComponentIn h₀)).2; (A _ _ l).1
   obtain ⟨s, ev⟩ := mNePolynomial (κ := Fin n × Fin (complexDimension D μ₀))
-    { toFun c := renameEqCoeff q (of fun i j => c (i, j))ᵀ ∘ₗ RangeStepCondition_4 (β * ((isKillingDistinct B.D.L ℂ)⁻¹ * Cᵀ)) subgroupEquiv_3 ∘ₗ κ.toLinearMap
+    { toFun c := renameEqCoeff q (of fun i j => c (i, j))ᵀ ∘ₗ RangeStepCondition_4 (β * ((killingMatrix B.D.L ℂ)⁻¹ * Cᵀ)) subgroupEquiv_3 ∘ₗ κ.toLinearMap
       map_add' a b := LinearMap.ext fun _ => funext fun _ => add_mulVec (of fun i j => a (i, j))ᵀ (of fun i j => b (i, j))ᵀ _
       map_smul' t a := LinearMap.ext fun _ => funext fun _ => smul_mulVec t (of fun i j => a (i, j))ᵀ _ }
-  replace ev : ∀ F, mvPolynomialInProof_9 s F = LinearMap.det (renameEqCoeff q Fᵀ ∘ₗ RangeStepCondition_4 (β * ((isKillingDistinct B.D.L ℂ)⁻¹ * Cᵀ)) subgroupEquiv_3 ∘ₗ κ.toLinearMap) := fun _ => ev _
+  replace ev : ∀ F, mvPolynomialInProof_9 s F = LinearMap.det (renameEqCoeff q Fᵀ ∘ₗ RangeStepCondition_4 (β * ((killingMatrix B.D.L ℂ)⁻¹ * Cᵀ)) subgroupEquiv_3 ∘ₗ κ.toLinearMap) := fun _ => ev _
   choose c k using fun μ F f => (A μ F f).2 κ
   have h1 : ∀ μ F f, 1 = c μ F f * mvPolynomialInProof_9 s (of F) := fun μ F f => ((d0 μ f.1).symm.trans (k μ F f LinearMap.id)).trans (by rw [ev]; rfl)
   have key : ∀ μ F, IsFrame D μ₀ μ F → ∀ (Γ : FlipCondition n ℂ) (δ δ' : FlipCondition B.D.n ℂ) (γ : matrixSymplecticGroup g ℂ), mvPolynomialInProof_5 ℂ e.α * Γ = δ * mvPolynomialInProof_5 ℂ e.α → δ * δ' = 1 → MvPolynomialIsHomogeneousCondition B.D.L δ →

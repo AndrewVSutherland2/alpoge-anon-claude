@@ -80,7 +80,7 @@ theorem mvPolynomialEqIdealMembershipSystem {L : Type} [CommRing L] (φ : B →+
   · simp only [idealMembershipSystem, Sum.elim_inr]
     split_ifs <;> simp
 
-theorem idealMembershipSystemEqInl [Fintype J] [Fintype ι] [Fintype κ] (M : κ → ι → MvPolynomial σ B) (G : J → MvPolynomial σ B) (v : ι × F ⊕ κ × J × F → B) (j : κ) :
+theorem sum_idealMembershipSystem_eq_sub [Fintype J] [Fintype ι] [Fintype κ] (M : κ → ι → MvPolynomial σ B) (G : J → MvPolynomial σ B) (v : ι × F ⊕ κ × J × F → B) (j : κ) :
     ∑ s, C (v s) * idealMembershipSystem F r M G s j = ∑ i, M j i * ∑ α : F, C (v (.inl (i, α))) * finsuppAntidiagIffDegree B (r i) α -
       ∑ l, (∑ α : F, C (v (.inr (j, l, α))) * monomial α.1 1) * G l := by
   rw [Fintype.sum_sum_type, Fintype.sum_prod_type, Fintype.sum_prod_type, Finset.sum_eq_single j, Fintype.sum_prod_type, sub_eq_add_neg,

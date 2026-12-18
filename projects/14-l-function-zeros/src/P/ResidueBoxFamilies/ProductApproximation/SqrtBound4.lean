@@ -45,10 +45,10 @@ private theorem logIdentity_180 (k : ℕ) : Real.log ((2 ^ k : ℕ) : ℝ) = k *
   push_cast
   rw [Real.log_pow]
 
-private theorem logBound_575 {k l : ℕ} (existsDenCast : k ≤ l) :
+private theorem logBound_575 {k l : ℕ} (argumentInProof_398 : k ≤ l) :
     Real.log ((2 ^ k : ℕ) : ℝ) ≤ Real.log ((2 ^ l : ℕ) : ℝ) := by
   rw [logIdentity_180, logIdentity_180]
-  exact mul_le_mul_of_nonneg_right (by exact_mod_cast existsDenCast) (Real.log_nonneg (by norm_num))
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast argumentInProof_398) (Real.log_nonneg (by norm_num))
 
 private theorem powBoundInProof_1146 {T : ℝ} {a b j : ℕ} (hT : 1 ≤ T) (hTj : T ^ 10 ≤ (2 : ℝ) ^ j)
     (hab : a + j ≤ b) : ((2 ^ a : ℕ) : ℝ) * T ^ 4 ≤ ((2 ^ b : ℕ) : ℝ) := by

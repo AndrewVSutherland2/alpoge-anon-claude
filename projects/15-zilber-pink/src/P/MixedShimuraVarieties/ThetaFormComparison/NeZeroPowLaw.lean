@@ -48,13 +48,13 @@ theorem adjoinEqIntermediateField (a : SubmoduleFrameSubalgebraEmbGraphData) (x 
   have T₁ : ∀ c, T 1 0 (comapDistinct e (OptimalSubvarieties.inlIdentity c.1)) fun μ => co M (e.σ μ).1 c := fun c => by
     have v : ∀ {l} p, subgroupInProof_24 l b (OptimalSubvarieties.inlIdentity c.1 p) := fun p => by
       obtain ⟨_ | o, c⟩ := c
-      exacts [⟨1, ⟨by simp [OptimalSubvarieties.inlIdentity], by simp [OptimalSubvarieties.inlIdentity]⟩, .ackBound⟩, .computableGt_2 _ .ackMembership]
+      exacts [⟨1, ⟨by simp [OptimalSubvarieties.inlIdentity], by simp [OptimalSubvarieties.inlIdentity]⟩, .of_le_65536⟩, .computableGt_2 _ .ackMembership]
     have cr : ∀ {l}, Le l b (Fintype.card (Fin r)) := .subInProof_2 ((Fintype.card_fin r).trans_le sr.2.1)
     refine ⟨⟨(comapDistinctGt auImpl h₀ e a x M c).ho, (comapDistinctGt auImpl h₀ e a x M c).ixImpl⟩, hq1Impl fun i => subgroupInProof_24.polynomialIdentity_2 (k := 0) (j := 50) bbImpl ?_,
       fun μ μ' s s' y _ => by simpa using congrFun y c, 1, zero_le_one, fun μ => by simpa using norm_le_pi_norm _ c⟩
     rw [comapDistinct, div_eq_mul_inv]
     exact .mul (.existsCharZeroIsAlgClosed (.mprInProof bbImpl cr fun p => .mul (v p) (.mprInProof bbImpl cr fun p' => .mul (.subInProof_2 (sr.2.2.1 i _ _) le_rfl) (v p'))))
-      ⟨2, PureShimuraBounds.B.matrixIffNatAbs.2 ⟨1, 2, by simp, two_pos, le_rfl, by simp⟩, .ackBound⟩
+      ⟨2, PureShimuraBounds.B.matrixIffNatAbs.2 ⟨1, 2, by simp, two_pos, le_rfl, by simp⟩, .of_le_65536⟩
   have T₂ : ∀ c, T 0 1 0 fun μ => t (e.σ μ).2 c := fun c => ⟨evalIdentityCoefficientNormGt_2 a x auImpl h₀ e (sc.differentiableAtGtTop.2.2.2 c), hq0Impl _ _,
     fun μ μ' s s' _ y => by simpa using congrFun y c, 1, zero_le_one, fun μ => by simpa using norm_le_pi_norm _ c⟩
   have T₃ : T U.card k' 0 fun μ => (∏ c ∈ U, co M (e.σ μ).1 (none, c)) * eval (t (e.σ μ).2) h := by
@@ -91,11 +91,11 @@ theorem adjoinEqIntermediateField (a : SubmoduleFrameSubalgebraEmbGraphData) (x 
   have m1 : Le 9 (E 1 (δ + b)) (a₁ * (j * (δ + b))) := .mul (polynomialInProof ab₁) (.mul (polynomialInProof finValuation) (.subInProof_2 (cardLeMinpoly 1 le_rfl)))
   have w1Impl : ∀ {l}, Le l (E 1 (δ + b)) (E 1 b) := .subInProof_2 (SiegelOptimalBounds.stepIffWIdentityLe 1 le_add_self)
   refine ⟨fun μ => (∑ c ∈ S, ψ c μ) * ((∏ c ∈ U, co M (e.σ μ).1 (none, c)) * eval (t (e.σ μ).2) h) * 𝒥 (e.σ μ).2 ^ (q * a₁ * (δ + b)),
-    ⟨_, polynomialIdentity_2 valuationLePow (.mul (.lamInProof_2 finrankEqProd.le.2 (.add (polynomialInProof sr.2.1) .ackBound)) m1.mono), S, f, fun c m => ⟨fun i => ?_, isForm_5 (by simpa only [add_zero] using f₁ c m),
+    ⟨_, polynomialIdentity_2 valuationLePow (.mul (.lamInProof_2 finrankEqProd.le.2 (.add (polynomialInProof sr.2.1) .of_le_65536)) m1.mono), S, f, fun c m => ⟨fun i => ?_, isForm_5 (by simpa only [add_zero] using f₁ c m),
       fun _ _ y z => by rw [show y = 0 from z, dotProduct_zero, dotProduct_zero]⟩, fun μ F c => ?_⟩, ?_, fun ν m => ?_⟩
   · obtain ⟨z, y, w⟩ := (p c m).ht i
-    exact PureShimuraBounds.B.matrixIffNatAbs.2 ⟨z, _, y.trans (polynomialIdentity_2 valuationLePow (.mul (.lamInProof_2 (show _ ≤ 2 * _ by rw [e₁]; omega) (.mul .ackBound m1.mono)) (.mul w1Impl w1Impl.primrecGtFactorial))),
-      Nat.factorial_pos _, polynomialIdentity_2 valuationLePow w1Impl.primrecGtFactorial, w⟩
+    exact PureShimuraBounds.B.matrixIffNatAbs.2 ⟨z, _, y.trans (polynomialIdentity_2 valuationLePow (.mul (.lamInProof_2 (show _ ≤ 2 * _ by rw [e₁]; omega) (.mul .of_le_65536 m1.mono)) (.mul w1Impl w1Impl.factorial))),
+      Nat.factorial_pos _, polynomialIdentity_2 valuationLePow w1Impl.factorial, w⟩
   · rw [Finset.sum_congr rfl fun y m => f₂ y m μ F c, ← Finset.sum_div, ← Finset.sum_mul, ← Finset.sum_mul, div_eq_zero_iff,
       or_iff_left (pow_ne_zero _ (finrankEqProd.ne μ F c))]
   · exact mul_ne_zero (mul_ne_zero ((eq μ₁).trans_ne (mul_ne_zero (fun z => c₁ ⟨m₁, z⟩) (mul_ne_zero (pow_ne_zero _ n₀) (pow_ne_zero _ n₀'))))

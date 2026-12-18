@@ -109,8 +109,8 @@ theorem differentiableAtEqToP (det : CardFiniteDimensionalCondition) : DetCondit
   have natDegreeBound : ∀ w i, (of fun l => if l = i then w else y l).det = (B *ᵥ w) i := fun w i => by
     rw [hB, ← cramer_eq_adjugate_mulVec, cramer_transpose_apply]
     exact congrArg Matrix.det (Matrix.ext fun k l => by by_cases e : k = i <;> simp [updateRow_apply, e])
-  have c : ((M + 1) * (2 * (M + 1) * (1 + (M + 1))) : ℕ) ≤ T 4 k := cMFieldProperties 3 0 ((Le.subInProof_2 (cardLeMinpoly 0)).mul
-    ((Le.mul Le.ackBound (Le.subInProof_2 (cardLeMinpoly 0))).mul (Le.subInProof_2 (cardLeMinpoly 0))))
+  have c : ((M + 1) * (2 * (M + 1) * (1 + (M + 1))) : ℕ) ≤ T 4 k := le_T_of_tower_bound 3 0 ((Le.subInProof_2 (le_T_of_le 0)).mul
+    ((Le.mul Le.of_le_65536 (Le.subInProof_2 (le_T_of_le 0))).mul (Le.subInProof_2 (le_T_of_le 0))))
   rw [one_mulVec, ← affineHeightIdentity v (inv_ne_zero v0)]
   refine ((affineHeightBound (Fin.cons 1 ((v j)⁻¹ • v) : Fin (M + 2) → AlgebraicClosureCarrier) Fin.succ).trans ((matrixInProof_20.hv0Impl _).trans (Finset.sum_le_card_nsmul _ _
     (2 * (M + 1 : ℕ) * (U + (1 : ℕ) * (M + 1 : ℕ))) fun i _ => ?_))).trans (le_trans ?_ (mul_le_mul_of_nonneg_right (Nat.cast_le.2 c) (by linarith)))

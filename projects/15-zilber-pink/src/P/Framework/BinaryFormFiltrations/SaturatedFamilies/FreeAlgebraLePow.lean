@@ -45,7 +45,7 @@ theorem arithmeticActionIdentity_23 {e : ℕ} (j : Fin e) (x : Fin e → M.W) : 
 
 variable {g : Matrix (Fin 2) (Fin 2) K} (𝔟 : SaturatedFamily M) (s : ℤ → M.Sub Unit) {n : ℕ} {N : ℤ}
 
-def freeAlgebraLePow (g : Matrix (Fin 2) (Fin 2) K) (n : ℕ) (N : ℤ) : M.Sub (Fin n) := 𝔟.supportMemIdeal g n ⊓ subInProof s n N
+def freeAlgebraLePow (g : Matrix (Fin 2) (Fin 2) K) (n : ℕ) (N : ℤ) : M.Sub (Fin n) := 𝔟.truncComap g n ⊓ subInProof s n N
 
 theorem infLeRightLe : freeAlgebraLePow 𝔟 s g n N ≤ subInProof s n N := inf_le_right
 
@@ -53,7 +53,7 @@ variable (hg : g.det ≠ 0)
 include hg
 
 theorem addIff_23 {x : Fin n → M.W} :
-    (Fin.cons 0 x : Fin (n + 1) → M.W) ∈ (𝔟.supportMemIdeal g (n + 1)).1 ↔ x ∈ (𝔟.supportMemIdeal g n).1 := by
+    (Fin.cons 0 x : Fin (n + 1) → M.W) ∈ (𝔟.truncComap g (n + 1)).1 ↔ x ∈ (𝔟.truncComap g n).1 := by
   rw [← 𝔟.comapIdentity_12 hg n 1, submoduleSystemIffArithmeticAction, arithmeticActionCons]
 
 theorem addEqPow_7 (h : s (N + 1) = ⊥) :
@@ -117,7 +117,7 @@ theorem addIdentity_617 (h : s (N - n) = ⊤) : FiniteMassSubmoduleSystem.rank (
       rw [show x (Fin.castSucc j) = 0 from congrFun hx j]
       exact zero_mem _
   have e2 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K n (n + 1)) (freeAlgebraLePow 𝔟 s g (n + 1) N)
-  have e3Impl := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K n (n + 1)) (𝔟.supportMemIdeal g (n + 1))
+  have e3Impl := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K n (n + 1)) (𝔟.truncComap g (n + 1))
   rw [truncIdentity_10 𝔟 s hg h] at e2
   rw [𝔟.truncIdentity hg ht, 𝔟.mulIdentity_17 hg, 𝔟.mulIdentity_17 hg] at e3Impl
   simp only [freeAlgebraLePow, inf_assoc, inf_eq_right.2 hw] at e2 ⊢

@@ -77,7 +77,7 @@ def ErrPairCondition : Prop := ∀ e err, PairNumberFieldCondition_3 e err → �
 def LiftCondition_32 : Prop := EtaleCoordinatesAlgOfSizeCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → AppSubMatrixDistribSMulData G → DerivationIntermediateFieldCondition G → PairValuationSubringCondition_2 G'
 def LiftCondition_108 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → NumberFieldGermCondition G → ArithmeticSearchHeightsCondition G'
 def LiftLiftConditionCondition_2 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → ArithmeticSearchHeightsCondition G → PairValuationSubringCondition_2 G → EquivPermCondition_3 G' (· = 1)
-def LiftCondition_47 : Prop := NumberFieldPlaceCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → EquivPermCondition_3 G (· = 1) → EquivPermCondition_3 G' fun _ => True
+def LiftCondition_47 : Prop := NumberFieldPlaceCondition → ∀ G G', JumpLift 1 G G' → EquivPermCondition_3 G (· = 1) → EquivPermCondition_3 G' fun _ => True
 def LiftCondition_36 : Prop := NumberFieldPlaceCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → IdealSheafHeights.PairAlgOfSizeCondition_2 G →
   EquivPermCondition_3 G (fun _ => True) → PairNumberFieldCondition_5 G'
 def LiftCondition_35 : Prop := NumberFieldPlaceCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → PairAlgOfSizeCondition_4 G → IdealSheafHeights.PairAlgOfSizeCondition_2 G →

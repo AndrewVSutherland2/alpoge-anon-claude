@@ -12,7 +12,7 @@ theorem addBound_257 {α β L t δ ρ : ℝ} (hL : 0 < L) (hs : L ≤ α + β) (
     (hδ : δ ^ 2 ≤ (1 - t) * α ^ 2 + t * β ^ 2 - t * (1 - t) * L ^ 2) :
     δ ≤ ρ + (L / (4 * ρ) + 1 / 2) * (α + β - L) := by
   obtain ⟨ξ, hξ⟩ : ∃ ξ, α + β = L + ξ := ⟨α + β - L, by ring⟩
-  have hValueNeZero_17 : 0 ≤ ξ := by linarith
+  have argumentInProof_430 : 0 ≤ ξ := by linarith
   have hα : α = t * (L + ξ) := by rw [← hξ, ht]
   have hβ : β = (1 - t) * (L + ξ) := by linarith
   have h1 : (1 - t) * α ^ 2 + t * β ^ 2 - t * (1 - t) * L ^ 2 = t * (1 - t) * (ξ * (2 * L + ξ)) := by
@@ -68,10 +68,10 @@ theorem logPos_13 {η : ℝ} (hη : 0 < η) : ∀ᶠ m : ℕ in atTop, ∀ s : �
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm0
   have hx : (m : ℝ) ≤ m * Real.exp s := le_mul_of_one_le_right (by positivity) (Real.one_le_exp hs)
   have hd : 0 < ⌊m * Real.exp s⌋₊ := Nat.floor_pos.2 (hm1.trans hx)
-  have differentiableOnEqExp : Real.log (m * Real.exp s) = Real.log m + s := by
+  have argumentInProof_397 : Real.log (m * Real.exp s) = Real.log m + s := by
     rw [Real.log_mul (by positivity) (by positivity), Real.log_exp]
-  refine ⟨_, hd, ?_, differentiableOnEqExp ▸ Real.log_le_log (by exact_mod_cast hd) (Nat.floor_le (by positivity))⟩
-  rw [← differentiableOnEqExp, sub_eq_add_neg, ← Real.log_exp (-η), ← Real.log_mul (by positivity) (by positivity)]
+  refine ⟨_, hd, ?_, argumentInProof_397 ▸ Real.log_le_log (by exact_mod_cast hd) (Nat.floor_le (by positivity))⟩
+  rw [← argumentInProof_397, sub_eq_add_neg, ← Real.log_exp (-η), ← Real.log_mul (by positivity) (by positivity)]
   refine Real.log_le_log (by positivity) ?_
   have h1 := (div_le_iff₀ (sub_pos.2 hlt)).1 (hm.trans hx)
   linarith [Nat.lt_floor_add_one (m * Real.exp s)]

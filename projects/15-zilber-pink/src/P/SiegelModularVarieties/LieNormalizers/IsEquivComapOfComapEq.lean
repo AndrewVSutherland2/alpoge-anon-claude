@@ -101,7 +101,7 @@ theorem valuationEqOne_49 {O O' : ValuationSubring ℂ} (e : O'.comap (algebraMa
 theorem valuationIdentity_111 {O : ValuationSubring ℂ} {p : ℕ} (pp : p.Prime) (vp : O.valuation (p : ℂ) < 1) : ∃ π : k, π ≠ 0 ∧
     O.valuation (π : ℂ) < 1 ∧ (∀ x : k, O.valuation (x : ℂ) < 1 → O.valuation (x : ℂ) ≤ O.valuation (π : ℂ)) ∧
     ∀ x : k, x ≠ 0 → ∃ b : ℤ, O.valuation (x : ℂ) = O.valuation (π : ℂ) ^ b := by
-  obtain ⟨π, hAlgebraMapNeZero_2, isUnitInProof_122, valuationBound, ord⟩ := SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.valuationIdentity_2 _ (Nat.cast_ne_zero.2 pp.ne_zero)
+  obtain ⟨π, argumentInProof_406, isUnitInProof_122, valuationBound, ord⟩ := SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.valuationIdentity_2 _ (Nat.cast_ne_zero.2 pp.ne_zero)
     ((SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.comapIffValuation_6 (algebraMap k ℂ) O (p : k)).2 (by simpa using vp))
   have key : ∀ x ∈ O.comap (algebraMap k ℂ), x ≠ 0 → ∃ a : ℕ, O.valuation (x : ℂ) = O.valuation (π : ℂ) ^ a := fun x h x0 => by
     obtain ⟨a, e⟩ := ord x h x0
@@ -109,7 +109,7 @@ theorem valuationIdentity_111 {O : ValuationSubring ℂ} {p : ℕ} (pp : p.Prime
     have := le_antisymm ((SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.finrankLeDegree _ O _ _).1 e.le) ((SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.finrankLeDegree _ O _ _).1 e.ge)
     rw [map_pow, map_pow] at this
     exact ⟨a, this⟩
-  refine ⟨π, hAlgebraMapNeZero_2, (SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.comapIffValuation_6 _ O _).1 isUnitInProof_122, fun x h => (SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.finrankLeDegree _ O x π).1
+  refine ⟨π, argumentInProof_406, (SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.comapIffValuation_6 _ O _).1 isUnitInProof_122, fun x h => (SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.finrankLeDegree _ O x π).1
     (valuationBound _ ((SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.comapIffValuation_6 _ O _).2 h)), fun x x0 => ?_⟩
   rcases (O.comap (algebraMap k ℂ)).mem_or_inv_mem x with h | h
   · obtain ⟨a, e⟩ := key x h x0
@@ -125,17 +125,17 @@ theorem submoduleSpanInduction_2 : IsSymmSubCondition (subInProof_28 r) := fun S
   | zero => exact isSymm_zero
   | add x y _ _ a b => exact a.add b
   | smul c x _ a => exact a.smul c
-theorem arithmeticActionIdentity_48 (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) (𝔲 : Sub r) {T T₁ : Pt (g + r)} (hT : T ∈ detEqUniv g r)
+theorem arithmeticActionIdentity_48 (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) (𝔲 : Sub r) {T T₁ : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r)
     (e : T₁ ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T) : arithmeticActionImpl γ.1 T₁ ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) (arithmeticActionImpl γ.1 T) :=
   ((traceDivisibility SubringSubtypeCondition l h ((l.extInProof_20 g r _ ((l.extInProof_10 g r).2.2.1 γ h).1).2.1 𝔲)).2.2 T hT).2.2.1 ▸ Set.mem_image_of_mem _ e
-theorem lieIdentity_8 (l : submoduleFrame) {𝔲 : Sub r} (hu : IsSymmSubCondition 𝔲) {p T : Pt (g + r)} (hp : p ∈ detEqUniv g r) (h : T ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p) :
+theorem lieIdentity_8 (l : submoduleFrame) {𝔲 : Sub r} (hu : IsSymmSubCondition 𝔲) {p T : Pt (g + r)} (hp : p ∈ upperLeftSiegelDomain g r) (h : T ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p) :
     lieInProof_2 𝔲 T = lieInProof_2 𝔲 p := by
   have a := (((l.extInProof_3 g r).2.2 p hp).2.2.2.2.2 𝔲 hu).1
   have b := (((l.extInProof_3 g r).2.2 T h.1).2.2.2.2.2 𝔲 hu).1
   have a' := a.submoduleSubmoduleIff.1 (submoduleSubmoduleInclusion le_sup_right p h)
   have b' := b.submoduleSubmoduleIff.1 (submoduleSubmoduleInclusion le_sup_right T ⟨hp, by simpa using neg_mem h.2⟩)
   exact le_antisymm (sup_le (a'.subDepLeU l) le_sup_right) (sup_le (b'.subDepLeU l) le_sup_right)
-theorem arithmeticActionLieIdentity (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {X X' : ℝ} {T T₁ : Pt (g + r)} (hT : T ∈ detEqUniv g r)
+theorem arithmeticActionLieIdentity (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {X X' : ℝ} {T T₁ : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r)
     (e : T₁ ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g (subInProof_28 r)) T) (h : HasSliceWitness X T₁) (hX : X ≤ X') : HasSliceWitness X' T := by
   obtain ⟨γ, N, h1, h2, h3⟩ := h
   refine ⟨γ, N, h1, h2.trans hX, ?_⟩
@@ -159,7 +159,7 @@ theorem arithmeticActionLieIdentity (SubringSubtypeCondition : DomIntegralIdenti
   unfold IdempotentSliceWitness at h3 ⊢
   rwa [e1, e2, e3Impl] at h3
 theorem nLeLieTCondition (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (g r : ℕ) : ∃ N : ℕ, ∀ (𝔲 : Sub r) (γ : submoduleAddSubmonoid (g + r)) (X : ℝ), baseVarInProof γ → N ≤ X →
-    ∀ T ∈ detEqUniv g r, LieTCondition 𝔲 X T (arithmeticActionImpl γ.1 T) := by
+    ∀ T ∈ upperLeftSiegelDomain g r, LieTCondition 𝔲 X T (arithmeticActionImpl γ.1 T) := by
   obtain ⟨𝔭, p1, p2⟩ := (l.extInProof_3 g r).2.1
   obtain ⟨𝔥, hh⟩ := (l.lieCondition g r g r).2.2.2 𝔭 ⊥ 𝔭 (fun A => (p1 A).1) bot_le (fun A _ =>
     (LieSubalgebra.mem_normalizer_iff _ _).2 fun y hy => by

@@ -90,7 +90,7 @@ theorem leSucc {D : PrimeDigitModel W} {η l : ℝ} (h : IsAdmissibleWindow p η
   ⟨a, b, c, d, e⟩
 
 theorem isFiniteMeasureGtIndicatorIdentity (hx : IsCenteredEquivariant x) {E : σ → MixedSampleSpace → ZMod (p ^ (j + 1))} (hE : IsUniformLocal fun ω α => E α ω) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ α, x (E α) ∈ 𝒦) ∧ ∀ y ∈ 𝒦, IsPolarToInvariants y :=
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ α, x (E α) ∈ 𝒦) ∧ ∀ y ∈ 𝒦, IsPolarToInvariants y :=
   let ⟨one, ind⟩ := iffCardSubmoduleIndep.1 hE
   matrixConditionMembership ind fun α => ⟨hx.isCentered _ (one α), hx.eqv.aevalEqU (one α)⟩
 
@@ -126,7 +126,7 @@ theorem spanIdentity_76 (hx : SmoothSmoothBijContDiffOnData x m) {E : σ → Mix
       · rw [Matrix.updateRow_ne hc]
 
 theorem matrixConditionMembership_3 (hx : IsCenteredEquivariant x) (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (s : Finset ℕ) :
-    ∃ 𝒦 : Set W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ l ∈ s, x (vEqZero ι g l) ∈ 𝒦) ∧ ∀ y ∈ 𝒦, IsPolarToInvariants y :=
+    ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ l ∈ s, x (vEqZero ι g l) ∈ 𝒦) ∧ ∀ y ∈ 𝒦, IsPolarToInvariants y :=
   (isFiniteMeasureGtIndicatorIdentity hx (embeddingSubtypeGt ι g s)).imp fun _ h => ⟨h.1, fun l hl => h.2.1 ⟨l, hl⟩, h.2.2⟩
 
 theorem rowFlatEq (hx : SmoothSmoothBijContDiffOnData x m)

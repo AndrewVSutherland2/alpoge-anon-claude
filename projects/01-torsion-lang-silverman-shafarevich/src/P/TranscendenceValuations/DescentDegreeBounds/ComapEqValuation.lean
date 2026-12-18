@@ -31,7 +31,7 @@ theorem vEqZero (n : ¬ Exceptional e t) {H : MvPolynomial (Fin ν ⊕ τ) ℤ} 
       ((MvPolynomial.map (aeval t).toRingHom).comp (sumAlgEquiv ℤ (Fin ν) τ).toAlgHom.toRingHom) (by simp) (by rintro (a | s) <;> simp [Ψ])
     obtain ⟨a, r⟩ := exists_coeff_ne_zero ((map_ne_zero_iff _ (sumAlgEquiv ℤ (Fin ν) τ).injective).2 h0)
     rw [z, map_zero] at this
-    exact n ⟨_, r, (fromBlocksIdentity _ τ e e 0 0).2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 H b a, (coeff_map (aeval t).toRingHom _ a).symm.trans
+    exact n ⟨_, r, (boundedPolynomialClosure _ τ e e 0 0).2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 H b a, (coeff_map (aeval t).toRingHom _ a).symm.trans
       (congrArg (fun p : MvPolynomial (Fin ν) K => p.coeff a) this.symm)⟩
   · have := (mvPolynomialIdentity_11 g (x 0)⁻¹ x).symm.trans ((k (eval ((x 0)⁻¹ • x)) (eval₂Hom (algebraMap ℤ K) (Sum.elim (fun a : Fin ν => x a.succ / x 0) t)) (by simp [x0])
       (by rintro (a | s) <;> simp [Ψ, x0, div_eq_inv_mul])).trans ((aeval_eq_eval₂Hom _ H).symm.trans z))
@@ -47,8 +47,8 @@ theorem ackMembership [Fintype τ] (c : MvPolynomialBoundedDegreeCondition_8) (n
     (IsHomogeneous.prod _ _ (fun _ => e) g1), ?_, fun x m z => ?_⟩
   · rw [Finset.sum_const, smul_eq_mul]
     have b' : f.toFinset.card ≤ T 8 k := boxInProof b
-    have e' : e ≤ T 8 k := cardLeMinpoly 8
-    exact cMFieldProperties 2 8 (Le.add (.mvPolynomialOfNat (by decide)) (Le.mul (.subInProof_2 b') (.subInProof_2 e')))
+    have e' : e ≤ T 8 k := le_T_of_le 8
+    exact le_T_of_tower_bound 2 8 (Le.add (.of_le_65536' (by decide)) (Le.mul (.subInProof_2 b') (.subInProof_2 e')))
   · rw [map_mul, eval_X, map_prod, mul_ne_zero_iff, Finset.prod_ne_zero_iff] at z
     exact o ⟨x, m, z.1, fun ⟨H, a, a', r⟩ => z.2 H (f.mem_toFinset.2 ⟨a, a'⟩) (g2 H (f.mem_toFinset.2 ⟨a, a'⟩) x z.1 r)⟩
 theorem comapEqValuation (c : MvPolynomialBoundedDegreeCondition_8) : ExceptionalGeneralPositionCondition := fun K τ _ _ ν n e t Y h g => by

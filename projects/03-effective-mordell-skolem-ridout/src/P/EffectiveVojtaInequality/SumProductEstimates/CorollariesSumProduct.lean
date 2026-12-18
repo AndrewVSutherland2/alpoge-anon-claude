@@ -20,7 +20,7 @@ private theorem clsLeAffineHeight {K : Type} [Field K] [NumberField K]
       Real.log 2 + 2 * K₁ * ((∑ q ∈ S, (Δ q : ℝ) * normFinrank q) / finrank ℚ K) := by
   set d : ℝ := (finrank ℚ K : ℝ) with hSubEqD
   have hd : 0 < d := Nat.cast_pos.2 Module.finrank_pos
-  have differentiableOnEqExp : ∀ q : HeightOneSpectrum (𝓞 K), 0 ≤ normFinrank q := fun q => Real.log_natCast_nonneg _
+  have argumentInProof_397 : ∀ q : HeightOneSpectrum (𝓞 K), 0 ≤ normFinrank q := fun q => Real.log_natCast_nonneg _
   set g : Finset K → K → ℝ := fun Γ c => ∑ q ∈ S, normFinrank q * |(valuationIdentity q c : ℝ) - m q Γ| with finitePlaceLog_9
   have hLogEqBy_10 : ∀ Γ : Finset K, (∑ c ∈ Γ, g Γ c) / #Γ =
       ∑ q ∈ S, normFinrank q * ((∑ c ∈ Γ, |(valuationIdentity q c : ℝ) - m q Γ|) / #Γ) := by
@@ -47,7 +47,7 @@ private theorem clsLeAffineHeight {K : Type} [Field K] [NumberField K]
       refine sum_le_sum fun q _ => ?_
       have := abs_sub_le (valuationIdentity q c : ℝ) (m q Γ) (valuationIdentity q c₀)
       rw [abs_sub_comm (m q Γ : ℝ)] at this
-      nlinarith [differentiableOnEqExp q]
+      nlinarith [argumentInProof_397 q]
     have hsum : ∑ c₀ ∈ Γ, ∑ c ∈ Γ, absoluteLogHeight (c / c₀) ≤
         ∑ c₀ ∈ Γ, ∑ c ∈ Γ, (Real.log 2 + (g Γ c + g Γ c₀) / d) :=
       sum_le_sum fun c₀ hc₀ => sum_le_sum fun c hc => pairInProof_27 c₀ hc₀ c hc
@@ -70,7 +70,7 @@ private theorem clsLeAffineHeight {K : Type} [Field K] [NumberField K]
           2 * (∑ q ∈ S, normFinrank q * ((∑ c ∈ Γ, |(valuationIdentity q c : ℝ) - m q Γ|) / #Γ)) / d) := by
         refine sum_le_sum_of_subset_of_nonneg (filter_subset _ _) fun Γ _ _ => mul_nonneg (hValueNonneg_64 Γ) ?_
         have : 0 ≤ ∑ q ∈ S, normFinrank q * ((∑ c ∈ Γ, |(valuationIdentity q c : ℝ) - m q Γ|) / #Γ) :=
-          sum_nonneg fun q _ => mul_nonneg (differentiableOnEqExp q) (div_nonneg (sum_nonneg fun c _ => abs_nonneg _)
+          sum_nonneg fun q _ => mul_nonneg (argumentInProof_397 q) (div_nonneg (sum_nonneg fun c _ => abs_nonneg _)
             (Nat.cast_nonneg _))
         have : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
         positivity
@@ -88,7 +88,7 @@ private theorem clsLeAffineHeight {K : Type} [Field K] [NumberField K]
         simp_rw [← mul_sum]
     _ ≤ Real.log 2 + 2 * (∑ q ∈ S, normFinrank q * (K₁ * Δ q)) / d := by
         gcongr with q hq
-        · exact differentiableOnEqExp q
+        · exact argumentInProof_397 q
         · exact hm q hq
     _ = Real.log 2 + 2 * K₁ * ((∑ q ∈ S, (Δ q : ℝ) * normFinrank q) / finrank ℚ K) := by
         simp only [mul_sum, sum_div]

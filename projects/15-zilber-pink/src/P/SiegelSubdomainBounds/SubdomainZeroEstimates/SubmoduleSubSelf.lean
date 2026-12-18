@@ -65,7 +65,7 @@ private lemma expLePow_17 {δ C₁ η t τS : ℝ} (m k : ℕ) (hδ : 0 < δ) (h
   set a := q ^ (2 * (m + 1)) with ha
   have ha1Impl : 1 ≤ a := one_le_pow₀ hq1Impl
   have hC₁ : C₁ = δ * q := by rw [hq]; field_simp
-  have differentiableOnEqExp : (k + 1 : ℝ) * Real.log (4 * a) ≤ δ * (k + 1) * τS * η := by
+  have argumentInProof_397 : (k + 1 : ℝ) * Real.log (4 * a) ≤ δ * (k + 1) * τS * η := by
     have h1 : Real.log (4 * a) ≤ δ * η ^ 2 * t := by
       rw [div_le_iff₀ (by positivity)] at ht; linarith
     have h2 : δ * η ^ 2 * t ≤ δ * η * τS := by

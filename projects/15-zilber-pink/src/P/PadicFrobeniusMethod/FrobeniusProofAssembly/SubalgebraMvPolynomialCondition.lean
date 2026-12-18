@@ -1,6 +1,6 @@
 import P.PadicFrobeniusMethod.LocalFrobeniusData.SubalgebraForAllDataCondition
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
-import P.PadicFrobeniusMethod.FrobeniusEigenvalues.PostCarrier
+import P.PadicFrobeniusMethod.FrobeniusEigenvalues.BoundedWitnessConstants
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.SubringIsAdicComplete
 set_option synthInstance.maxSize 9999
 set_option exponentiation.threshold 999

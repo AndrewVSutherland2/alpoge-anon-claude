@@ -12,7 +12,7 @@ open SiegelOptimalBounds (integralBoundEqMin E)
 open PureShimuraBounds.B (logHeightBound_2 matrixInProof_264 elimEqAdd_3)
 open commuteInProof.ValuationMatrixCondition (valuationEqAeval castLeSubmodule)
 open LeSelfAddLeOfAddLeftLeTheory (mulEqSubring)
-open PureShimuraBounds.K (monoMvPolynomial subgroupEquivEval mulIdentity)
+open PureShimuraBounds.K (monoMvPolynomial le_seq_of_le mulIdentity)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 variable {n g r R N : ℕ}
@@ -21,13 +21,13 @@ theorem aevalEqSpan {V : Type} [AddCommGroup V] [Module ℚ V] {S : Set V} {T : 
   (Submodule.span_le (p := (Submodule.span ℚ S).comap φ)).2 (fun y v => by
     have := (Submodule.span ℚ S).smul_mem (b.factorial : ℚ)⁻¹ (Submodule.subset_span (h y v))
     rwa [inv_smul_smul₀ (Nat.cast_ne_zero.2 b.factorial_ne_zero)] at this) u
-theorem FinrankIdentityCondition_2 {k : ℕ} {y z : MatrixMvPolynomialCondition n ℚ} (hAckBound : SiegelOptimalBounds.IsLarge R) (l : n ≤ R) (h : matrixInProof_38 R y) (h' : ∀ i, PureShimuraBounds.matrixInProof_38 (E k R) (z i)) :
+theorem FinrankIdentityCondition_2 {k : ℕ} {y z : MatrixMvPolynomialCondition n ℚ} (hAckBound : SiegelOptimalBounds.IsLarge R) (l : n ≤ R) (h : HeightAtMost R y) (h' : ∀ i, PureShimuraBounds.matrixInProof_38 (E k R) (z i)) :
     PureShimuraBounds.matrixInProof_38 (E (k + 1) R) (∑ i, y i * z i) :=
   logHeightBound_2 (elimEqAdd_3 (B := R * E k R) _ fun i => matrixInProof_264 (h i) (h' i)) (SiegelOptimalBounds.polynomialIdentity_2 hAckBound (.pow (.add (.mul (.subInProof_2 (SiegelOptimalBounds.rBound k R)) (.subInProof_2 le_rfl))
     (.mul (.subInProof_2 (SiegelOptimalBounds.rBound k R)) (.subInProof_2 le_rfl))) (.subInProof_2 ((Finset.card_fin n).trans_le (SiegelOptimalBounds.cardLeMinpoly k l)))))
 
 variable {D : Datum n} {μ₀ : MatrixMvPolynomialCondition n ℂ} {B : SubmoduleFinAttributeCandData g} {𝔲 : OptimalSubvarieties.Sub r} {e : RankMatrixCondition D μ₀ r B 𝔲} {U : CoeffConstantZeroCondition n}
-theorem mvPolynomialInProof_200 (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) (s : AevalIffMatrixCondition e R) (lie : ∀ x ∈ U, ∀ y ∈ U, ad D.L ℚ x *ᵥ y ∈ U) (sp : U ≤ Submodule.span ℚ {x ∈ U | matrixInProof_38 R x})
+theorem mvPolynomialInProof_200 (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) (s : AevalIffMatrixCondition e R) (lie : ∀ x ∈ U, ∀ y ∈ U, ad D.L ℚ x *ᵥ y ∈ U) (sp : U ≤ Submodule.span ℚ {x ∈ U | HeightAtMost R x})
     (l : (E 1 R).factorial * E 1 R ≤ N) : OptimalSubvarieties.TotalDegreeCondition (e.lieSubalgebraLieSpan U).1 N := ⟨1, fun _ => one_mulVec _, fun A h => by
   obtain ⟨x, u, rfl⟩ : A ∈ U.map e.ρ := (LieSubalgebra.lieSpan_le (K := ⟨U.map e.ρ, by
     rintro _ _ ⟨x, u, rfl⟩ ⟨y, v, rfl⟩; exact ⟨_, lie x u y v, (e.colIdentity x).2.2 y⟩⟩)).2 (fun _ v => v) h
@@ -40,7 +40,7 @@ theorem mvPolynomialInProof_200 (denIsIntegral : PureShimuraBounds.K.IsIntegralF
   have o : SiegelModularVarieties.derivationInProof (1 : SiegelModularVarieties.submoduleAddSubmonoid (g + r)).1 = 1 := Matrix.map_one _ Int.cast_zero Int.cast_one
   rw [inv_one, o, one_mul, mul_one]
   exact Matrix.ext fun u v => (hk (u, v)).1⟩
-theorem containsSpecialLinearLeSelfAdd (a : SubmoduleFrameSubalgebraEmbGraphData) (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) (li : PureShimuraBounds.B.CardCondition_2) (s : AevalIffMatrixCondition e R) (sp : U ≤ Submodule.span ℚ {x ∈ U | matrixInProof_38 R x}) :
+theorem containsSpecialLinearLeSelfAdd (a : SubmoduleFrameSubalgebraEmbGraphData) (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) (li : PureShimuraBounds.B.CardCondition_2) (s : AevalIffMatrixCondition e R) (sp : U ≤ Submodule.span ℚ {x ∈ U | HeightAtMost R x}) :
     AdelicGaloisAction.SubmoduleSpanCondition (e.lieSubalgebraLieSpan U).2 (E 5 R) := by
   have hAckBound : SiegelOptimalBounds.IsLarge R := s.2.2.1.1.1
   have matrixGeneralLinearGroup_2 : g ≤ R := le_self_add.trans s.2.1
@@ -76,7 +76,7 @@ theorem containsSpecialLinearLeSelfAdd (a : SubmoduleFrameSubalgebraEmbGraphData
   obtain ⟨k, hk⟩ := valuationEqAeval fun j => FinrankIdentityCondition_2 hAckBound s.1.1 v.2 fun i => h i j
   exact ⟨Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, v.1, _, k1Impl y, k2Impl y⟩), k, funext fun j => by
     rw [Pi.smul_apply, Fintype.linearCombination_apply, Finset.sum_apply]; exact (hk j).1.symm,
-    fun j => (hk j).2.trans (Nat.cast_le.2 (SiegelOptimalBounds.polynomialIdentity_2 (k := 4) hAckBound (.mul (.primrecGtFactorial (.subInProof_2 le_rfl)) (.subInProof_2 le_rfl))))⟩
+    fun j => (hk j).2.trans (Nat.cast_le.2 (SiegelOptimalBounds.polynomialIdentity_2 (k := 4) hAckBound (.mul (.factorial (.subInProof_2 le_rfl)) (.subInProof_2 le_rfl))))⟩
 
 theorem starIdentityLie (a : SubmoduleFrameSubalgebraEmbGraphData) (l1 : LieMinpolyIdentityCondition) (autInProof : IsAlgClosedDenCondition) (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) (li : PureShimuraBounds.B.CardCondition_2) (smImpl : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearSubDepCondition) {F : ℕ → ℕ} (G : PureShimuraBounds.submoduleCompletion F) :
     SubmoduleSpanCondition_15 (PureShimuraBounds.casesZero F) := by
@@ -89,5 +89,5 @@ theorem starIdentityLie (a : SubmoduleFrameSubalgebraEmbGraphData) (l1 : LieMinp
   have : mulIdentity (monoMvPolynomial G hAckBound) (E 1 R) 1 := ⟨ackBoundPowBound G (m := 0) hAckBound le_rfl⟩
   have : mulIdentity (monoMvPolynomial G hAckBound) (E 5 R) 1 := ⟨ackBoundPowBound G (m := 0) hAckBound le_rfl⟩
   have : mulIdentity (monoMvPolynomial G hAckBound) c 4 := ⟨cl.trans (PureShimuraBounds.K.powBoundInProof_5 G (n := 4) (by norm_num) R)⟩
-  exact ⟨mvPolynomialInProof_200 denIsIntegral starIdentity_2 lie sp (subgroupEquivEval (monoMvPolynomial G hAckBound) _ 99), N, submoduleMatrix.trans (subgroupEquivEval (monoMvPolynomial G hAckBound) _ 99), N2⟩
+  exact ⟨mvPolynomialInProof_200 denIsIntegral starIdentity_2 lie sp (le_seq_of_le (monoMvPolynomial G hAckBound) _ 99), N, submoduleMatrix.trans (le_seq_of_le (monoMvPolynomial G hAckBound) _ 99), N2⟩
 end MixedShimuraBounds.Q.ZeroOfEvalZeroRootsMapTheory

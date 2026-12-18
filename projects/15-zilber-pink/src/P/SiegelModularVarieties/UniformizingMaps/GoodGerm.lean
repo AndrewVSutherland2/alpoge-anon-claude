@@ -22,7 +22,7 @@ theorem goodGerm : InlInrSymConditionCondition := by
     · rintro _ ⟨_, ⟨c₀, rfl⟩, X, -, rfl⟩
       exact h1 _ _
     · obtain ⟨k, hk⟩ := (hB.off T hT).2 none
-      obtain ⟨X, hX, hvImpl⟩ := hcov (none, k) (isTranscendenceBasisEqTrdeg T) (by show sym _ ∈ detEqUniv g r; rwa [symIdentity_2 hT.1])
+      obtain ⟨X, hX, hvImpl⟩ := hcov (none, k) (isTranscendenceBasisEqTrdeg T) (by show sym _ ∈ upperLeftSiegelDomain g r; rwa [symIdentity_2 hT.1])
         (by rwa [symIdentity_2 hT.1])
       exact ⟨_, Set.mem_iUnion.2 ⟨_, X, hX, rfl⟩, h2 _ _ ▸ ⟨_, hvImpl, symIdentity_2 hT.1⟩⟩
   intro c₀ X

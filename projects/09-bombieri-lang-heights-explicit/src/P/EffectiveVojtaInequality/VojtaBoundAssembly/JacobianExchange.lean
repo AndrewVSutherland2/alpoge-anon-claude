@@ -22,10 +22,10 @@ def GenElimCondition (G : ℕ → ℕ) : Prop :=
           (∀ j, ht (c' j) ≤ r * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card
 
 def CutOutInWeightCondition_3 : Prop := JacobianExchange → LiftCardConditionCondition
-def EliminationStepOfTrichotomy : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldCardCondition_2 G → MvPolynomialCardCondition_22 G → GenElimCondition G'
-def LiftConditionLiftCondition : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → GenElimCondition G → MvPolynomialCardCondition_25 G'
+def EliminationStepOfTrichotomy : Prop := ∀ G G', JumpLift 1 G G' → NumberFieldCardCondition_2 G → MvPolynomialCardCondition_22 G → GenElimCondition G'
+def LiftConditionLiftCondition : Prop := ∀ G G', JumpLift 1 G G' → GenElimCondition G → MvPolynomialCardCondition_25 G'
 
-theorem stepFinal (bGt : ValuationConditionJumpCondition) (level : EliminationStepOfTrichotomy) (final : LiftConditionLiftCondition) : ModelConditionCondition_8 :=
+theorem stepFinal (bGt : GrowthIterationLaws) (level : EliminationStepOfTrichotomy) (final : LiftConditionLiftCondition) : ModelConditionCondition_8 :=
   fun G _ h next step => final _ _ ((bGt G h.1).2.2.2.2.2.2.2.2.2.2 1 _ h).2
     (level G _ ⟨h.1, fun _ => le_rfl⟩ next step)
 

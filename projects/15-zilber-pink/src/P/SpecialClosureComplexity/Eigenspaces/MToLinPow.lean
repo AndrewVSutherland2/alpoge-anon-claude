@@ -223,8 +223,8 @@ theorem rangeLeCard_2 {W : adjoinFiniteDimensional n K} {F : End K (MatrixMvPoly
     ‖LinearMap.trace K W f‖ < 1 := by
   rw [LinearMap.trace_eq_matrix_trace K (finBasis K W), trace_eq_sum_roots_charpoly, LinearMap.charpoly_toMatrix]
   refine Multiset.sum_induction (fun z : K => ‖z‖ < 1) _ (fun _ _ a b => (norm_add_le_max _ _).trans_lt (max_lt a b)) (by simp) fun μ r => ?_
-  obtain ⟨w, e, finsuppStrictBound⟩ := ((End.hasEigenvalue_iff_isRoot_charpoly f μ).2 (Polynomial.isRoot_of_mem_roots r)).exists_hasEigenvector
-  exact (hW _ w.2).mulEqDiagonal_2 ((hf w).symm.trans (congrArg Subtype.val (End.mem_eigenspace_iff.1 e))) fun z => finsuppStrictBound (Subtype.ext z)
+  obtain ⟨w, e, argumentInProof_399⟩ := ((End.hasEigenvalue_iff_isRoot_charpoly f μ).2 (Polynomial.isRoot_of_mem_roots r)).exists_hasEigenvector
+  exact (hW _ w.2).mulEqDiagonal_2 ((hf w).symm.trans (congrArg Subtype.val (End.mem_eigenspace_iff.1 e))) fun z => argumentInProof_399 (Subtype.ext z)
 variable (subringInProof_24 : ∀ a, ‖ι a‖ = ‖a‖)
 include subringInProof_24
 theorem normLtOne_33 (ln : n < l) {V : adjoinFiniteDimensional n ℚ_[l]} {y : MatrixMvPolynomialCondition n ℚ_[l]} (n1 : ‖y‖ ≤ 1)
@@ -276,19 +276,19 @@ theorem normLtOne_36 {Y : FlipCondition n ℚ_[l]} (n1 : ‖Y‖ ≤ 1) (mulEqDi
     fun z => hx (congrArg Subtype.val z)⟩⟩
   obtain ⟨μ, hμ⟩ := End.exists_eigenvalue ((toLin' (ι.mapMatrix Y)).restrict (p := W) (q := W) fun w m => (hW _).2 (by
     rw [toLin'_apply, mulVec_mulVec, ← map_mul, isUnitComap, map_mul, ← mulVec_mulVec, (hW w).1 m]))
-  obtain ⟨⟨w, toSubmoduleInProof_3⟩, e, finsuppStrictBound⟩ := hμ.exists_hasEigenvector
-  replace finsuppStrictBound : w ≠ 0 := fun z => finsuppStrictBound (Subtype.ext z)
+  obtain ⟨⟨w, toSubmoduleInProof_3⟩, e, argumentInProof_399⟩ := hμ.exists_hasEigenvector
+  replace argumentInProof_399 : w ≠ 0 := fun z => argumentInProof_399 (Subtype.ext z)
   replace e : toLin' (ι.mapMatrix Y) w = μ • w := congrArg Subtype.val (End.mem_eigenspace_iff.1 e)
-  have h1 := pow_lt_one₀ (norm_nonneg _) (mulEqDiagonal_2 μ w finsuppStrictBound e) k.succ_ne_zero
+  have h1 := pow_lt_one₀ (norm_nonneg _) (mulEqDiagonal_2 μ w argumentInProof_399 e) k.succ_ne_zero
   have h2 := matrixEqArithmeticAction_2 (A := ι.mapMatrix (Y ^ (k + 1) - u)) (norm_nonneg (Y ^ (k + 1) - u))
     (fun i j => (subringInProof_24 _).trans_le ((normLeHouse (norm_nonneg _)).1 le_rfl i j)) w
   rw [map_sub, sub_mulVec, (hW w).1 toSubmoduleInProof_3, map_pow, ← toLin'_apply, toLin'_pow,
-    End.HasEigenvector.pow_apply ⟨End.mem_eigenspace_iff.2 e, finsuppStrictBound⟩] at h2
+    End.HasEigenvector.pow_apply ⟨End.mem_eigenspace_iff.2 e, argumentInProof_399⟩] at h2
   have h0 : ‖μ ^ (k + 1) • w‖ = ‖μ‖ ^ (k + 1) * ‖w‖ := by rw [norm_smul, norm_pow]
   have h3 := submatrixIdentity_3 (h0.trans_le (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg w)))
     (h2.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg w)))
   rw [sub_sub_cancel] at h3
-  exact finsuppStrictBound (xEqZero_37 h3 (max_lt h1 hk))
+  exact argumentInProof_399 (xEqZero_37 h3 (max_lt h1 hk))
 end
 
 theorem normLtOne_11 (ln : n < l) {V : adjoinFiniteDimensional n ℚ_[l]} {y : MatrixMvPolynomialCondition n ℚ_[l]} (n1 : ‖y‖ ≤ 1)

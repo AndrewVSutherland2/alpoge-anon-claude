@@ -71,7 +71,7 @@ theorem mapDomainEqDegree (b : β ∈ D.subMembership N) (h : D.SubSubmoduleCond
 
 theorem algebraicIndependentGt (boundedDegreePolynomial : SubringBaseCondition) (al : CharZeroFamCondition) (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2Impl : SiegelModularVarieties.F.ModelClosedConditionCondition_2) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (addBound_3 : F.LieSubmoduleCondition) : BallAlgebraicIndependentCondition := by
   intro D M w r z Δ U x E h
-  obtain ⟨-, M0, M3Impl, finsuppStrictBound, -⟩ := E.pos
+  obtain ⟨-, M0, M3Impl, argumentInProof_399, -⟩ := E.pos
   obtain ⟨_, θ, 𝒯, b⟩ := boundedDegreePolynomial D M M0 M3Impl
   obtain ⟨K, G⟩ := existsSubMembership b
   obtain ⟨s, d⟩ := al D M _ θ 𝒯 M0 M3Impl b U x h
@@ -96,7 +96,7 @@ theorem algebraicIndependentGt (boundedDegreePolynomial : SubringBaseCondition) 
     (comp_aeval_apply u (ε y) P).trans (congrArg (aeval · P) (funext fun i => hε y _))
   have e2 : ∀ {σ : Type} (u : σ → subalgebraInProof_6 D) P, aeval (π ∘ u) P = π (aeval u P) := fun u P => (comp_aeval_apply u π P).symm
   obtain ⟨I, hI⟩ := pEqZero_11 (π ∘ fun i => ⟨_, (E.isHomogeneousIdentity i).1⟩) (π ∘ fun i : Fin (e + 1) => ⟨_, b.differentiableAtGtTop (Fin.cons (α := fun _ => _) c₀ J i)⟩)
-    finsuppStrictBound G.minpolyIdentity.2.1 (fun m P p a => by
+    argumentInProof_399 G.minpolyIdentity.2.1 (fun m P p a => by
       simp only [e2, hπ, e1] at a
       have q : ∀ u : Fin (e + 1) → ℂ, u 0 ≠ 0 → eval (fun i => u (Fin.succ i) / u 0) (aeval (Fin.cons 1 MvPolynomial.X) P :
           MvPolynomial (Fin e) ℂ) = (u 0)⁻¹ ^ m * eval u P := fun u n =>

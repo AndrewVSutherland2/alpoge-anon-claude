@@ -21,7 +21,7 @@ theorem coordLeWithZero (hx : x ≤ m) : x - y ≤ m := (Nat.sub_le _ _).trans h
 
 theorem addBound_22 (hx : x ≤ m) : x / y ≤ m := (Nat.div_le_self _ _).trans hx
 
-variable (h : ValuationCondition H)
+variable (h : IsGrowthFunction H)
 include h
 
 theorem xLePow_5 (hx : x ≤ 1000) (hn : 2 ≤ n) : x ≤ H^[n] b := h.up (hx.trans (h.powBoundInProof_7 b)) hn
@@ -30,7 +30,7 @@ theorem infinitePlaceLeLogHeight (c : ℕ) (hm : m ≤ H^[n] b) (hF : ∀ i, i �
     ∑ i ∈ Finset.range m, F i ≤ H^[n + c + 1] b := by
   have := Finset.sum_le_card_nsmul _ F _ fun i hi => hF i ((Finset.mem_range.1 hi).le.trans hm)
   rw [Finset.card_range, smul_eq_mul] at this
-  exact this.trans (h.mulLeMax (h.up hm (Nat.le_add_right _ _)) le_rfl)
+  exact this.trans (h.mul_le_iterate_succ (h.up hm (Nat.le_add_right _ _)) le_rfl)
 
 theorem arithmeticCondition_14 (hF : ∀ t, F t ≤ H t) : ArithmeticCondition_131 H b 1 F := fun _ _ hx => (hF _).trans (h.powBoundInProof_4 hx)
 

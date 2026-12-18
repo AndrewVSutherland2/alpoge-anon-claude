@@ -110,14 +110,14 @@ theorem matrixValuation (H : MatrixCoreConditionCondition) : OddValuationSubring
   have algebraMapInProof : IsCoprime (L : ℤ) 2 := by obtain ⟨k, hk⟩ := hL; exact ⟨1, -k, by rw [hk]; push_cast; ring⟩
   have ofNatCond : IsCoprime (L : ℤ) 4 := by simpa using algebraMapInProof.pow_right (n := 2)
   have hCardEqCardUnionLe : IsCoprime (L : ℤ) 16 := by simpa using algebraMapInProof.pow_right (n := 4)
-  have finsuppStrictBound : ∀ x, wt (a *ᵥ x - b *ᵥ x) = 0 := fun x => by rw [map_sub, inrNatAddEq ha, inrNatAddEq hb, sub_self]
+  have argumentInProof_399 : ∀ x, wt (a *ᵥ x - b *ᵥ x) = 0 := fun x => by rw [map_sub, inrNatAddEq ha, inrNatAddEq hb, sub_self]
   have s1 : ∀ x, submoduleInProof_39 L x → ∀ i, (L : ℤ) ∣ pp (a *ᵥ x - b *ᵥ x) i := fun x hx => by
     let ζ' : ℤ → v.valuationSubring := fun n => ⟨ζ n, (z n).le⟩
     let u' : LtImpl (g + r) → v.valuationSubring := fun a => ⟨u a, (ga a).1⟩
     have S' : subringInProof_5 (2 * L) ζ' u' := subringInProof_5.of_map v.valuationSubring.subtype Subtype.val_injective S
     let ρ := IsLocalRing.residue v.valuationSubring
     have S'' := S'.map ρ
-    refine subDivisibility_13 L hL S'' (fun a => ?_) (fun c => ?_) (fun n hn => hP n ?_) (finsuppStrictBound x) (κ := ρ ⟨κ, hInfinitePlaceEqNormEmbeddingEq.le⟩) fun c => ?_
+    refine subDivisibility_13 L hL S'' (fun a => ?_) (fun c => ?_) (fun n hn => hP n ?_) (argumentInProof_399 x) (κ := ρ ⟨κ, hInfinitePlaceEqNormEmbeddingEq.le⟩) fun c => ?_
     · obtain ⟨m, hm⟩ := (ga a).2
       exact ⟨m, fun c => ((isLocalRingIffValuation_3 v _).1 c).ne hm⟩
     · have : ρ 2 = 0 := by rw [map_ofNat]; exact c
@@ -133,19 +133,19 @@ theorem matrixValuation (H : MatrixCoreConditionCondition) : OddValuationSubring
       rwa [← Pi.sub_apply, ← map_sub, sub_sub_sub_cancel_right] at this) (s1 x hx i)
   have s3Impl : ∀ x, submoduleInProof_39 L x → u (a *ᵥ x) = ζ (aevalIdentity_2 (a *ᵥ x - b *ᵥ x) (b *ᵥ x)) * u (b *ᵥ x) := fun x hx => by
     obtain ⟨n, hn⟩ := s2 x hx
-    rw [← S.centerInvariant (b *ᵥ x) ((2 : ℤ) • n) (by rw [hn]; module) (finsuppStrictBound x), add_sub_cancel]
+    rw [← S.centerInvariant (b *ᵥ x) ((2 : ℤ) • n) (by rw [hn]; module) (argumentInProof_399 x), add_sub_cancel]
   have subIsSymm : ∀ x y, ∃ n : ℤ, aevalIdentity_2 (a *ᵥ x - b *ᵥ x) (b *ᵥ y) = aevalIdentity_2 (a *ᵥ y - b *ᵥ y) (b *ᵥ x) -
       aevalIdentity_2 (pp (a *ᵥ x - b *ᵥ x)) (pp (a *ᵥ y - b *ᵥ y)) + 32 * L ^ 2 * n := fun x y => by
     obtain ⟨n, hn⟩ := aevalIdentityIdentity_111 ha.2.1 x y
     obtain ⟨n', hn'⟩ := aevalIdentityIdentity_111 hb.2.1 x y
     have t := uniformBounds_28 (a *ᵥ x - b *ᵥ x) (a *ᵥ y - b *ᵥ y)
-    rw [finsuppStrictBound, finsuppStrictBound, zero_dotProduct, dotProduct_zero, sub_zero, add_zero] at t
+    rw [argumentInProof_399, argumentInProof_399, zero_dotProduct, dotProduct_zero, sub_zero, add_zero] at t
     refine ⟨n - n', ?_⟩
     rw [← t]
     simp only [aevalIdentityIdentity_20, aevalIdentityIdentity_44, aevalIdentityIdentity_26 (b *ᵥ x) (a *ᵥ y), aevalIdentityIdentity_26 (b *ᵥ x) (b *ᵥ y), hn, hn']
     push_cast; ring
   have pr : ∀ x y, wt y = 0 → aevalIdentity_2 (a *ᵥ x - b *ᵥ x) (b *ᵥ y) = aevalIdentity_2 (pp (a *ᵥ x - b *ᵥ x)) (pp (b *ᵥ y)) := fun x y hy => by
-    rw [uniformBounds_28, finsuppStrictBound, inrNatAddEq hb, hy, zero_dotProduct, dotProduct_zero, sub_zero, add_zero]
+    rw [uniformBounds_28, argumentInProof_399, inrNatAddEq hb, hy, zero_dotProduct, dotProduct_zero, sub_zero, add_zero]
   have s4Impl : ∀ x, submoduleInProof_39 L x → v (ζ (aevalIdentity_2 (a *ᵥ x - b *ᵥ x) (b *ᵥ x)) - κ) < 1 := fun x hx => by
     obtain ⟨m, hm⟩ := (ga (b *ᵥ x)).2
     have hx' : submoduleInProof_39 L (x + (2 * L : ℤ) • inrGtEqMatrix m) := submoduleInProof_405 hx (by rw [map_add, map_smul, addEqZero_7, smul_zero, add_zero])
@@ -207,13 +207,13 @@ theorem matrixValuation (H : MatrixCoreConditionCondition) : OddValuationSubring
   obtain ⟨i | j | j, rfl⟩ := (e3Impl g r).surjective i
   · exact ⟨n i, congrFun hn i⟩
   swap
-  · exact ⟨0, (congrFun (finsuppStrictBound _) j).trans (mul_zero _).symm⟩
+  · exact ⟨0, (congrFun (argumentInProof_399 _) j).trans (mul_zero _).symm⟩
   obtain ⟨o', ho'⟩ := evalIffEqSingle_2 j
   have wyImpl : wt (vAddRingChar g (evalIff_4 o')) = evalIff_4 o' := wIdentity_11 _
   have lo : (L : ℤ) ∣ aevalIdentity_2 (a *ᵥ Pi.single p 1 - b *ᵥ Pi.single p 1) (b *ᵥ vAddRingChar g (evalIff_4 o')) := by
     by_cases c : wt (Pi.single p 1 : LtImpl (g + r)) = evalIff_4 o'
     · have := t2 o' _ c
-      rw [uniformBounds_28, finsuppStrictBound, inrNatAddEq hb, hn, aevalIdentityIdentity_9, zero_dotProduct] at this ⊢
+      rw [uniformBounds_28, argumentInProof_399, inrNatAddEq hb, hn, aevalIdentityIdentity_9, zero_dotProduct] at this ⊢
       rw [c] at this; rw [wyImpl]
       exact dvd_add (dvd_mul_right _ _) ((dvd_add_right (dvd_mul_right _ _)).1 this)
     obtain ⟨finiteIndexInProof_20, h''⟩ : ∃ finiteIndexInProof_20, wt (Pi.single p 1 + vAddRingChar g (evalIff_4 o')) = evalIff_4 finiteIndexInProof_20 := by
@@ -230,7 +230,7 @@ theorem matrixValuation (H : MatrixCoreConditionCondition) : OddValuationSubring
     rw [mulVec_add, mulVec_add, add_sub_add_comm, aevalIdentityIdentity_12, aevalIdentityIdentity_10, aevalIdentityIdentity_10, h2, h3, h4] at h1
     exact algebraMapInProof.dvd_of_dvd_mul_left ⟨q1Impl - q2Impl - q3Impl + aevalIdentity_2 (pp (a *ᵥ vAddRingChar g (evalIff_4 o') - b *ᵥ vAddRingChar g (evalIff_4 o'))) n - 32 * L * q4Impl,
       by linear_combination h1⟩
-  rw [uniformBounds_28, finsuppStrictBound, inrNatAddEq hb, hn, aevalIdentityIdentity_9, zero_dotProduct, wyImpl, ho', dotProduct_single_one, zero_sub] at lo
+  rw [uniformBounds_28, argumentInProof_399, inrNatAddEq hb, hn, aevalIdentityIdentity_9, zero_dotProduct, wyImpl, ho', dotProduct_single_one, zero_sub] at lo
   exact dvd_neg.1 ((dvd_add_right (dvd_mul_right _ _)).1 lo)
 
 end OptimalSubvarieties.hPowIdentity_8

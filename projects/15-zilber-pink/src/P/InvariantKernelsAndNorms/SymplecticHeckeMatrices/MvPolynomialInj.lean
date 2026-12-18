@@ -30,32 +30,32 @@ theorem matrixGtMemPts (nu : MvPolynomialTopCondition_10) (mvPolynomialInProof_1
   have differentiableOnIdentity := evalIdentityGen u1 primrecGtUnpair s
   choose b b1Impl b2Impl using fun i => wittVector (P.1ᵀ i)
   replace b1Impl : ∀ i, cardIdentity_2 (b i) ∈ submoduleInProof_2 U := fun i => submoduleMembership (b1Impl i)
-  have b3Impl : ∀ i, ∀ x ∈ submoduleInProof_2 U, ((N : ℝ) • cardIdentity_2 (P.1ᵀ i) - cardIdentity_2 (b i)) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 := fun i x m => LinearMap.mem_ker
-    (f := dotProductBilin ℝ ℝ ((N : ℝ) • cardIdentity_2 (P.1ᵀ i) - cardIdentity_2 (b i)) ∘ₗ (isKillingDistinct D.L ℝ).mulVecLin).1 (submoduleIff.2 (fun x m => by
+  have b3Impl : ∀ i, ∀ x ∈ submoduleInProof_2 U, ((N : ℝ) • cardIdentity_2 (P.1ᵀ i) - cardIdentity_2 (b i)) ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0 := fun i x m => LinearMap.mem_ker
+    (f := dotProductBilin ℝ ℝ ((N : ℝ) • cardIdentity_2 (P.1ᵀ i) - cardIdentity_2 (b i)) ∘ₗ (killingMatrix D.L ℝ).mulVecLin).1 (submoduleIff.2 (fun x m => by
       have := congrArg (Rat.cast : ℚ → ℝ) (b2Impl i x m)
-      change ((N : ℝ) • cardIdentity_2 (P.1ᵀ i) - cardIdentity_2 (b i)) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal x = 0
-      simpa [cardIdentity_2, isAdicCompleteIdeal, zeroLocusGt, dotProduct, mulVec, isKillingDistinct] using this) m)
+      change ((N : ℝ) • cardIdentity_2 (P.1ᵀ i) - cardIdentity_2 (b i)) ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal x = 0
+      simpa [cardIdentity_2, isAdicCompleteIdeal, zeroLocusGt, dotProduct, mulVec, killingMatrix] using this) m)
   have N2 : (N : ℝ) ≤ T := (Nat.cast_le.2 submoduleMatrix).trans t3Impl
   have b4Impl : ∀ i, instValuationSubringMax D y (cardIdentity_2 (b i)) ≤ T ^ 3 := fun i => by
     have e := b3Impl i _ (b1Impl i)
     have := cs (cardIdentity_2 (P.1ᵀ i)) (cardIdentity_2 (b i))
     rw [sub_dotProduct, smul_dotProduct, ← neg_eq_iff_eq_neg.2 (traceIdentityMulVecNegEq (differentiableOnIdentity y u1.2.2 _ (b1Impl i))), smul_eq_mul] at e
     refine (submoduleCardGtLe hy.1 (cardIdentity_2 (b i))).eq_or_lt.elim (fun o => o ▸ by positivity) fun o => le_of_mul_le_mul_right ?_ o
-    calc _ = N ^ 2 * (cardIdentity_2 (P.1ᵀ i) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ cardIdentity_2 (b i)) ^ 2 := by
-          linear_combination (instValuationSubringMax D y (cardIdentity_2 (b i)) - N * (cardIdentity_2 (P.1ᵀ i) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ cardIdentity_2 (b i))) * e
+    calc _ = N ^ 2 * (cardIdentity_2 (P.1ᵀ i) ⬝ᵥ killingMatrix D.L ℝ *ᵥ cardIdentity_2 (b i)) ^ 2 := by
+          linear_combination (instValuationSubringMax D y (cardIdentity_2 (b i)) - N * (cardIdentity_2 (P.1ᵀ i) ⬝ᵥ killingMatrix D.L ℝ *ᵥ cardIdentity_2 (b i))) * e
       _ ≤ T ^ 2 * (T * instValuationSubringMax D y (cardIdentity_2 (b i))) := by
           gcongr
           exact this.trans (mul_le_mul_of_nonneg_right (hP i) o.le)
       _ = _ := by ring
-  obtain ⟨ρ, e0⟩ : ∃ ρ : Fin D.n → MatrixMvPolynomialCondition D.n ℤ, ∀ j i, (ρ j i : ℝ) = m * cardIdentity_2 (P.1ᵀ j) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ (matrixInProof_6 l *ᵥ cardIdentity_2 (b i) - cardIdentity_2 (b i)) :=
-    ⟨fun j i => P.1ᵀ j ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ V *ᵥ b i - 2 * m * P.1ᵀ j ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ b i, fun j i => by
+  obtain ⟨ρ, e0⟩ : ∃ ρ : Fin D.n → MatrixMvPolynomialCondition D.n ℤ, ∀ j i, (ρ j i : ℝ) = m * cardIdentity_2 (P.1ᵀ j) ⬝ᵥ killingMatrix D.L ℝ *ᵥ (matrixInProof_6 l *ᵥ cardIdentity_2 (b i) - cardIdentity_2 (b i)) :=
+    ⟨fun j i => P.1ᵀ j ⬝ᵥ killingMatrix D.L ℤ *ᵥ V *ᵥ b i - 2 * m * P.1ᵀ j ⬝ᵥ killingMatrix D.L ℤ *ᵥ b i, fun j i => by
       rw [Int.cast_sub, Int.cast_mul, ← cardIdentityIdentity_3, ← cardIdentityIdentity_3, cardIdentityCast, show V.map _ = _ from z.hV]
       simp only [smul_mulVec, add_mulVec, one_mulVec, mulVec_smul, mulVec_add, mulVec_sub, dotProduct_smul, dotProduct_add,
         dotProduct_sub, smul_eq_mul]
       push_cast
       ring⟩
   have w : ∀ x : MatrixMvPolynomialCondition D.n ℝ, (∀ s ∈ Set.range ρ, cardIdentity_2 s ⬝ᵥ x = 0) ↔ matrixInProof_6 l *ᵥ ∑ i, x i • cardIdentity_2 (b i) = ∑ i, x i • cardIdentity_2 (b i) := fun x => by
-    have : ∀ j, cardIdentity_2 (ρ j) ⬝ᵥ x = m * cardIdentity_2 (P.1ᵀ j) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ (matrixInProof_6 l *ᵥ ∑ i, x i • cardIdentity_2 (b i) - ∑ i, x i • cardIdentity_2 (b i)) := fun j => by
+    have : ∀ j, cardIdentity_2 (ρ j) ⬝ᵥ x = m * cardIdentity_2 (P.1ᵀ j) ⬝ᵥ killingMatrix D.L ℝ *ᵥ (matrixInProof_6 l *ᵥ ∑ i, x i • cardIdentity_2 (b i) - ∑ i, x i • cardIdentity_2 (b i)) := fun j => by
       rw [mulVec_sum, ← Finset.sum_sub_distrib, mulVec_sum, dotProduct_sum, Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => by
         rw [mulVec_smul, ← smul_sub, mulVec_smul, dotProduct_smul, smul_eq_mul, mul_left_comm, ← e0, mul_comm, cardIdentity_2, isAdicCompleteIdeal, zeroLocusGt, Rat.cast_intCast]
@@ -67,7 +67,7 @@ theorem matrixGtMemPts (nu : MvPolynomialTopCondition_10) (mvPolynomialInProof_1
     exact Finset.sum_eq_zero fun j _ => by rw [smul_dotProduct, k, smul_zero]
   obtain ⟨v, v1, v2, -⟩ := mvPolynomialInProof_15 ⌊T ^ 4⌋₊ (Set.range ρ) (by
     rintro _ ⟨j, rfl⟩ i
-    have k : ∀ u, instValuationSubringMax D y u ≤ T ^ 3 → |cardIdentity_2 (P.1ᵀ j) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ u| ≤ T ^ 2 := fun u h =>
+    have k : ∀ u, instValuationSubringMax D y u ≤ T ^ 3 → |cardIdentity_2 (P.1ᵀ j) ⬝ᵥ killingMatrix D.L ℝ *ᵥ u| ≤ T ^ 2 := fun u h =>
       powBoundInProof_85 t ((cs _ _).trans (mulLePow_12 (i := 1) (j := 3) t ((hP j).trans_eq (pow_one T).symm) h (submoduleCardGtLe hy.1 u)))
     rw [Int.natCast_floor_eq_floor (by positivity), Int.le_floor, Int.cast_abs, e0, abs_mul, Nat.abs_cast, mulVec_sub, dotProduct_sub]
     exact mulLePow_12 t (t2.trans_eq (pow_one T).symm) ((abs_sub _ _).trans ((add_le_add (k _ ((matrixIdentity_412 h hy _).trans_le (b4Impl i))) (k _ (b4Impl i))).trans

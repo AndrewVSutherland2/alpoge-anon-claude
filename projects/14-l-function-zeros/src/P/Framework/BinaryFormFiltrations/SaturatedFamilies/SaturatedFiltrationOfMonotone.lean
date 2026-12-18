@@ -83,9 +83,9 @@ theorem distLeAdd_34 {y : submonoidEnd Λ M} (fin : (range y.step).Finite)
         fun a ha => by rw [step, submonoidEndIdentity_8 ((congrArg F (hR.high a ha)).trans bot), submonoidEnd_2.subEqBot_7]⟩
     refine (L2Filtration.distBound_35 (ε := δ) hR₀ hR hW (fun a => ?_) (fun a => ?_)).trans ?_
     · rw [step]
-      exact (relBound_10 _ _).trans (valuationSubringRed a).isOpenMemTarget
+      exact (relBound_10 _ _).trans (valuationSubringRed a).rankDistance_le
     · rw [step]
-      exact (relBound_10 _ _).trans ((supCommInfCommEq _ _).trans_le (valuationSubringRed a).isOpenMemTarget)
+      exact (relBound_10 _ _).trans ((supCommInfCommEq _ _).trans_le (valuationSubringRed a).rankDistance_le)
     · exact (Real.sqrt_le_sqrt δ₁).trans_eq (Real.sqrt_sq hε.le)
   ·
     have distInProof_13 : y.ringHomEqSupport = ∫ a, (y.step a).ringHomEqSupport.toReal := by

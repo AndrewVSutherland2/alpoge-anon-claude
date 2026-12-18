@@ -7,7 +7,7 @@ namespace ZeroFreeHalfPlane
 
 open MeasureTheory
 
-theorem iocBound_3 {f de : ℝ → ℝ} {n β h H P s ϑ : ℝ} (rEqZero : ∀ μ, 0 ≤ f μ) (hfnImpl : ∀ μ, f μ ≤ n)
+theorem iocBound_3 {f de : ℝ → ℝ} {n β h H P s ϑ : ℝ} (argumentInProof_438 : ∀ μ, 0 ≤ f μ) (hfnImpl : ∀ μ, f μ ≤ n)
     (hfm : Measurable f) (hValueEqZero_42 : ∀ μ < β, f μ = 0) (hf1 : ∀ μ ∈ Set.Ioc h H, f μ = 1)
     (hde : MonotoneOn de (Set.Ioi 0)) (hMulNonneg_5 : ∀ μ ∈ Set.Ioc 0 H, 0 ≤ de μ ∧ de μ ≤ μ * f μ) (hβ : 0 < β)
     (hHBound_2 : β ≤ H) (hh : 0 < h) (logDiscr_6 : h ≤ H) (hP : 2 ≤ P) (algebraMapInProof_158 : 4 * H / P ≤ h) (hValuePos_4 : 0 ≤ ϑ)
@@ -17,7 +17,7 @@ theorem iocBound_3 {f de : ℝ → ℝ} {n β h H P s ϑ : ℝ} (rEqZero : ∀ �
         s * Real.log P := by
   have hP0 : 0 < P := by linarith
   have hH0 : 0 < H := lt_of_lt_of_le hh logDiscr_6
-  have hn0Impl : 0 ≤ n := (rEqZero 0).trans (hfnImpl 0)
+  have hn0Impl : 0 ≤ n := (argumentInProof_438 0).trans (hfnImpl 0)
   have hLogEqMulNonneg_6 : 0 ≤ ϑ * Real.log (H / β) := mul_nonneg hValuePos_4 (Real.log_nonneg ((one_le_div hβ).2 hHBound_2))
   set a := H / P with mvPowerSeriesSlice
   set b := 4 * h / P with hcposInProof_3
@@ -64,7 +64,7 @@ theorem iocBound_3 {f de : ℝ → ℝ} {n β h H P s ϑ : ℝ} (rEqZero : ∀ �
     · exact (((measurable_id.mul hfm).min measurable_const).div measurable_id).aestronglyMeasurable
     · refine (ae_restrict_iff' measurableSet_Ioc).2 (Filter.Eventually.of_forall fun μ hμ => ?_)
       have h0 : 0 < μ := hb0Impl.trans hμ.1
-      rw [Real.norm_eq_abs, abs_of_nonneg (div_nonneg (le_min (mul_nonneg h0.le (rEqZero μ)) hs0) h0.le),
+      rw [Real.norm_eq_abs, abs_of_nonneg (div_nonneg (le_min (mul_nonneg h0.le (argumentInProof_438 μ)) hs0) h0.le),
         div_le_iff₀ h0]
       nlinarith [min_le_left (μ * f μ) s, hfnImpl μ]
   have hMeasurableSetEqMeasurableSetIoo : ∀ u v, b ≤ u → u ≤ v → v ≤ h →
@@ -111,14 +111,14 @@ theorem iocBound_3 {f de : ℝ → ℝ} {n β h H P s ϑ : ℝ} (rEqZero : ∀ �
         intervalIntegral.integral_mono_on_of_le_Ioo integerInProof_19 (hIntervalIntegrableEqBy_3 s a h ha0 integerInProof_19) (hMeasurableSetEqMeasurableSetIoo a h hba integerInProof_19 le_rfl)
           fun μ hμ => div_le_div_of_nonneg_right
             (le_min (hsμ μ hμ.1.le (hμ.2.le.trans logDiscr_6)) le_rfl) (ha0.trans hμ.1).le
-      have differentiableOnEqExp : Real.log (h / a) + Real.log (H / h) = Real.log P := by
+      have argumentInProof_397 : Real.log (h / a) + Real.log (H / h) = Real.log P := by
         rw [← Real.log_mul (div_pos hh ha0).ne' (div_pos hH0 hh).ne']
         congr 1
         rw [mvPowerSeriesSlice]
         field_simp
       have hc : ∫ μ in (0 : ℝ)..b, n = b * n := by simp
       rw [hAevalEqAlgebraMap_3 s a h ha0 integerInProof_19] at addLeMul_20
-      nlinarith [matrixEqOne_60, submoduleIdentity_78, nLePow_10, nLePow_6, addLeMul_20, h3, differentiableOnEqExp, hc, hnb, hLogEqMulNonneg_6]
+      nlinarith [matrixEqOne_60, submoduleIdentity_78, nLePow_10, nLePow_6, addLeMul_20, h3, argumentInProof_397, hc, hnb, hLogEqMulNonneg_6]
     · have nLePow_10 : ∫ μ in (0 : ℝ)..a, de μ / μ ≤ ∫ μ in (0 : ℝ)..a, n :=
         intervalIntegral.integral_mono_on_of_le_Ioo ha0.le (hIntervalIntegrableIdentity_5 0 a le_rfl ha0.le haHImpl)
           intervalIntegrable_const fun μ hμ => hSizeIdentity_3 μ hμ.1 (hμ.2.le.trans haHImpl)
@@ -130,7 +130,7 @@ theorem iocBound_3 {f de : ℝ → ℝ} {n β h H P s ϑ : ℝ} (rEqZero : ∀ �
       have hc : ∫ μ in (0 : ℝ)..a, n = a * n := by simp
       have hMulEqBy_143 : s ≤ n * a := by
         rw [hsB]; nlinarith [(hMulIdentity_407 a ha0 haHImpl).2, hfnImpl a]
-      have differentiableOnEqExp : Real.log (h / b) + Real.log (H / h) = Real.log P - Real.log (b / a) := by
+      have argumentInProof_397 : Real.log (h / b) + Real.log (H / h) = Real.log P - Real.log (b / a) := by
         rw [← Real.log_mul (div_pos hh hb0Impl).ne' (div_pos hH0 hh).ne',
           ← Real.log_div hP0.ne' (div_pos hb0Impl ha0).ne']
         congr 1
@@ -142,13 +142,13 @@ theorem iocBound_3 {f de : ℝ → ℝ} {n β h H P s ϑ : ℝ} (rEqZero : ∀ �
         mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos (div_pos hb0Impl ha0)) (mul_nonneg hn0Impl ha0.le)
       have k3 : (n * a) * (b / a - 1) = n * b - n * a := by field_simp
       have hslImpl : s * Real.log (h / b) + s * Real.log (H / h) = s * Real.log P - s * Real.log (b / a) := by
-        rw [← mul_add, differentiableOnEqExp, mul_sub]
+        rw [← mul_add, argumentInProof_397, mul_sub]
       nlinarith [nLePow_10, addLeMul_20, h3, hc, hnb, hLogEqMulNonneg_6, k1Impl, k2Impl, k3, hslImpl]
   ·
     have hR1 : 0 ≤ ∫ μ in b..h, min (μ * f μ) s / μ :=
       intervalIntegral.integral_nonneg tendstoInProof_16 fun μ hμ => by
         have h0 : 0 < μ := hb0Impl.trans_le hμ.1
-        exact div_nonneg (le_min (mul_nonneg h0.le (rEqZero μ)) hs0) h0.le
+        exact div_nonneg (le_min (mul_nonneg h0.le (argumentInProof_438 μ)) hs0) h0.le
     have hR2Impl : 0 ≤ ∫ μ in h..H, min μ s / μ :=
       intervalIntegral.integral_nonneg logDiscr_6 fun μ hμ => by
         have h0 : 0 < μ := hh.trans_le hμ.1
@@ -173,9 +173,9 @@ theorem iocBound_3 {f de : ℝ → ℝ} {n β h H P s ϑ : ℝ} (rEqZero : ∀ �
             (hIntervalIntegrableEqBy_3 ϑ β a hβ hABound_5.le) fun μ hμ => div_le_div_of_nonneg_right
               ((hmono μ a (hβ.trans hμ.1) hμ.2.le).trans hIntegralMonoOnOfLeIoo) (hβ.trans hμ.1).le
         rw [hAevalEqAlgebraMap_3 ϑ β a hβ hABound_5.le] at b2Impl
-        have differentiableOnEqExp : Real.log (a / β) ≤ Real.log (H / β) :=
+        have argumentInProof_397 : Real.log (a / β) ≤ Real.log (H / β) :=
           Real.log_le_log (div_pos ha0 hβ) (div_le_div_of_nonneg_right haHImpl hβ.le)
-        nlinarith [hzeroImpl β hβ.le hABound_5.le le_rfl, split, b2Impl, mul_le_mul_of_nonneg_left differentiableOnEqExp hValuePos_4]
+        nlinarith [hzeroImpl β hβ.le hABound_5.le le_rfl, split, b2Impl, mul_le_mul_of_nonneg_left argumentInProof_397 hValuePos_4]
     have h4 : 0 ≤ 4 * n * h / P := div_nonneg (mul_nonneg (mul_nonneg (by norm_num) hn0Impl) hh.le) hP0.le
     rw [hsZ, zero_mul, sub_zero]
     rw [hsZ] at hR1 hR2Impl

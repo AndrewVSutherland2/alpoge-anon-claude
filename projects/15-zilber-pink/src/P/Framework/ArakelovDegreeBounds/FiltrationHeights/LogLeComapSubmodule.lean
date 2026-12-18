@@ -21,7 +21,7 @@ theorem matrixIdentity_150 : intMatrixCast ℚ (fromCols r (1 : Matrix κ κ ℤ
 omit [Fintype ι] [Fintype κ] [DecidableEq κ] in
 theorem fromColsIdentity_4 : intMatrixCast ℚ (fromCols (1 : Matrix ι ι ℤ) (0 : Matrix ι κ ℤ)) = fromCols 1 0 := by
   ext i (j | j) <;> simp [Matrix.one_apply]
-theorem evalDistinctEqComap (Γ : A.M.Sub ι) (S : A.M.Sub κ) :
+theorem fst_image_eq_inf_comap_and_ker_eq_bot (Γ : A.M.Sub ι) (S : A.M.Sub κ) :
     rationalImage (fromCols (1 : Matrix ι ι ℤ) (0 : Matrix ι κ ℤ))
           (restrictedKernel (fromCols r (1 : Matrix κ κ ℤ)) (directSumSubspace Γ S)) =
             Γ ⊓ S.comap (intMatrixCast ℚ r) ∧
@@ -46,7 +46,7 @@ theorem evalDistinctEqComap (Γ : A.M.Sub ι) (S : A.M.Sub κ) :
 theorem evalDistinctEqTop_2
     (h : FiniteMassSubmoduleSystem.rank Γ + FiniteMassSubmoduleSystem.rank S = FiniteMassSubmoduleSystem.rank (Γ ⊓ S.comap (intMatrixCast ℚ r)) + Fintype.card κ) :
     rationalImage (fromCols r (1 : Matrix κ κ ℤ)) (directSumSubspace Γ S) = ⊤ := by
-  obtain ⟨h₁, h₂⟩ := evalDistinctEqComap r Γ S
+  obtain ⟨h₁, h₂⟩ := fst_image_eq_inf_comap_and_ker_eq_bot r Γ S
   have e₁ : FiniteMassSubmoduleSystem.rank (directSumSubspace Γ S) = FiniteMassSubmoduleSystem.rank (rationalImage (fromCols r (1 : Matrix κ κ ℤ)) (directSumSubspace Γ S)) +
       FiniteMassSubmoduleSystem.rank (restrictedKernel (fromCols r (1 : Matrix κ κ ℤ)) (directSumSubspace Γ S)) := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker _ _
   have e₂ := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (intMatrixCast ℚ (fromCols (1 : Matrix ι ι ℤ) (0 : Matrix ι κ ℤ)))
@@ -65,7 +65,7 @@ theorem logLeComap_2 (ν : CharZeroInjectiveCondition A) (hΓ : A.IsStepGenerate
         lamBinEntropy (Fintype.card ι + Fintype.card κ) ≤ d.degSupp ν (Γ ⊓ S.comap (intMatrixCast ℚ r)) := by
   have hX := submoduleSystemDirectSumSubmodules hΓ hS
   have hK := subSubmoduleSystem (fromCols r (1 : Matrix κ κ ℤ)) hX
-  obtain ⟨h₁, h₂⟩ := evalDistinctEqComap r Γ S
+  obtain ⟨h₁, h₂⟩ := fst_image_eq_inf_comap_and_ker_eq_bot r Γ S
   have a := d.evalDistinctLeIntegralIdentity ν (fromCols r (1 : Matrix κ κ ℤ)) hX s hs
   have b := d.evalDistinctLeIntegralIdentity ν (fromCols (1 : Matrix ι ι ℤ) (0 : Matrix ι κ ℤ)) hK ∅
     (Finset.disjoint_empty_left _)

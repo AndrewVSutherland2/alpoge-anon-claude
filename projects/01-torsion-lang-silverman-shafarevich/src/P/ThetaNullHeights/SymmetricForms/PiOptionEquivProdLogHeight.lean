@@ -140,7 +140,7 @@ public theorem cardInProof_75 : LiftBelowConditionCondition_2 := by
         _ ≤ (s + 2) ^ (s + 2) :=
           (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (by omega))
         _ ≤ G s := hG.1.2 s
-    have differentiableOnEqExp : Real.log (Nat.card (θ × (τ → θ))) ≤ G' s :=
+    have argumentInProof_397 : Real.log (Nat.card (θ × (τ → θ))) ≤ G' s :=
       (Real.log_le_self (by positivity)).trans (by exact_mod_cast hN)
     rw [mul_comm]
     gcongr

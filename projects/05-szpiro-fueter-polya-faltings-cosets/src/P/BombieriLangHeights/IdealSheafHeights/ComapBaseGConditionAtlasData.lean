@@ -21,9 +21,9 @@ structure ComapBaseGConditionAtlasData : Prop where
   atlasInProof_2 : ArithmeticConditionCondition_14
   mvPolynomialLeCard : IsCMConditionCardConditionCondition
 
-theorem jumpInProof_14 (k : CharZeroIntermediateFieldCondition_4.DualDualConditionExpansionData) (l : CharZeroIntermediateFieldCondition_4.BirationalData) (p : ComapBaseGConditionAtlasData) {G : ℕ → ℕ} (h₀ : ValuationCondition G)
-    (bGt : ChainLiftValidData G SizeCalculus.ModelCondition) : ChainLiftValidData (jump (jump G))^[99 ^ 1] PairAlgOfSizeCondition_3 := by
-  replace bGt : ChainLiftValidData G^[99 ^ 0] SizeCalculus.ModelCondition := bGt
+theorem jumpInProof_14 (k : CharZeroIntermediateFieldCondition_4.DualDualConditionExpansionData) (l : CharZeroIntermediateFieldCondition_4.BirationalData) (p : ComapBaseGConditionAtlasData) {G : ℕ → ℕ} (h₀ : IsGrowthFunction G)
+    (bGt : HoldsAbove G SizeCalculus.ModelCondition) : HoldsAbove (jump (jump G))^[99 ^ 1] PairAlgOfSizeCondition_3 := by
+  replace bGt : HoldsAbove G^[99 ^ 0] SizeCalculus.ModelCondition := bGt
   have h₁ := h₀.jumpImpl
   have h₂ := h₁.jumpImpl
   have valuationIdentity_7 := l.pole (l.finite k.pole l.place)
@@ -39,9 +39,9 @@ theorem jumpInProof_14 (k : CharZeroIntermediateFieldCondition_4.DualDualConditi
   exact h₂.liftInProof_3 0 fun _ h => p.tagInProof_2 k.dual k.ext (p.exists_divisorial_of_not_isIntegral k.pole l.place p.comap) _ _ h
     (((bGt.next h₀).next h₁).at h₂ 0) (((ce.next h₀).next h₁).at h₂ 0) (differentiableOnIdentity.at h₂ 0) (finsuppAntidiagIffDegree.at h₂ 0)
 
-theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BoundCondition) (p : ComapBaseGConditionAtlasData) {H : ℕ → ℕ} (h₁ : ValuationCondition H) (tendstoGtCoeff : ChainLiftValidData H^[99 ^ 0] HeightBoundSteps)
-    (fr : ChainLiftValidData H^[99 ^ 1] PairAlgOfSizeCondition_3) :
-    ArithmeticCondition_186 (jump H) ∧ (ChainLiftValidData H^[99 ^ 0] mvPolynomialMatrix.PairCardCondition_2 → ArithmeticCondition_60 (jump H)) := by
+theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BoundCondition) (p : ComapBaseGConditionAtlasData) {H : ℕ → ℕ} (h₁ : IsGrowthFunction H) (tendstoGtCoeff : HoldsAbove H^[99 ^ 0] HeightBoundSteps)
+    (fr : HoldsAbove H^[99 ^ 1] PairAlgOfSizeCondition_3) :
+    ArithmeticCondition_186 (jump H) ∧ (HoldsAbove H^[99 ^ 0] mvPolynomialMatrix.PairCardCondition_2 → ArithmeticCondition_60 (jump H)) := by
   have bGt : ∀ i, SizeCalculus.ModelCondition H^[99 ^ i] := fun i => (tendstoGtCoeff.at h₁ i (Nat.zero_le i)).existsLift.1
   have ce := h₁.liftInProof_3 0 fun _ h => k.hcardToFinset _ _ h
   have wittVector_6 := h₁.liftInProof_3 0 fun _ h => k.transfer _ _ h (bGt 0) (tendstoGtCoeff.at h₁ 0).existsLift.2.2.2.2.2.2.1
@@ -64,7 +64,7 @@ theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BoundCondition) 
 theorem explicitInequalities (k : DualDualConditionExpansionData) (k' : CharZeroIntermediateFieldCondition_4.DualDualConditionExpansionData) (l : CharZeroIntermediateFieldCondition_4.BirationalData) (s : BoundCondition) (p : ComapBaseGConditionAtlasData) (w : ValuationConditionAckCondition)
     (e : ValuationConditionJumpAckCondition) : ExplicitInequalitiesImpl := by
   have three : ∀ (f : (ℕ → ℕ) → ℕ → ℕ) G, f^[3] G = f (f (f G)) := fun _ _ => rfl
-  have up : ∀ {G P}, ValuationCondition G → ChainLiftValidData G P → ChainLiftValidData (jump (jump G))^[99 ^ 0] P := fun h₀ h _ h' =>
+  have up : ∀ {G P}, IsGrowthFunction G → HoldsAbove G P → HoldsAbove (jump (jump G))^[99 ^ 0] P := fun h₀ h _ h' =>
     h _ fun b => ((h₀.xLeJump b).trans (h₀.jumpImpl.xLeJump b)).trans (h' b)
   have a := jumpInProof_8 k s p w.1.jumpImpl.jumpImpl (up w.1 w.2.2) (jumpInProof_14 k' l p w.1 fun _ h => (w.2.2 _ h).existsLift.1)
   have b := jumpInProof_8 k s p e.1.jumpImpl.jumpImpl (up e.1 fun _ h => (e.2.2 _ h).weak)

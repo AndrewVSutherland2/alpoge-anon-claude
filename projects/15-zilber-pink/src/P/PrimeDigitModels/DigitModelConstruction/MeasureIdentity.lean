@@ -84,7 +84,7 @@ private theorem aevalIdentity_371 {p : ℕ} [Fact p.Prime] {γ : ℝ → NNReal}
 
 
 private theorem matrixIdentity_661 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {σ τ : Type}
-    {s : Finset σ} {t : Finset τ} {u : σ → X} {v : τ → X} {K : Set X} (hK : SmulBoxMatrixInfixlData K)
+    {s : Finset σ} {t : Finset τ} {u : σ → X} {v : τ → X} {K : Set X} (hK : IsPairingAdditiveCone K)
     (hu : ∀ i ∈ s, u i ∈ K) (hvImpl : ∀ j ∈ t, v j ∈ K) :
     conePairing (boxSum s u) (boxSum t v) = ∑ i ∈ s, ∑ j ∈ t, conePairing (u i) (v j) := by
   rw [hK.matrixBound_2 (hK.spanMembership hu) hvImpl, Finset.sum_comm]

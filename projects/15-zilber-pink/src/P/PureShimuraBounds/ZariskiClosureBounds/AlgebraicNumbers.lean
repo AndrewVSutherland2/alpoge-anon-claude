@@ -86,7 +86,7 @@ omit p in
 theorem ncardBound_2 {S : β → Prop} (h : ElimCardValuationSubringCondition (A j R) S) {c} (m : S c) : (∃ c', S c' ∧ MvPolynomialMatrixCondition ℂ (A (j + 5) R) c') ∧
     ({c' | S c'}.Countable → MvPolynomialMatrixCondition ℂ (A (j + 5) R) c) := by
   have : mulIdentity (sAImpl b) _ 0 := ⟨q⟩
-  have u : contDiffAtEqFderiv ℂ Unit ≤ R := subgroupEquivEval (sAImpl b) _ 0
+  have u : contDiffAtEqFderiv ℂ Unit ≤ R := le_seq_of_le (sAImpl b) _ 0
   have := (logDet.subringLinearMap (s := sAImpl b) h).comp
   have := elimBound b u q (j := j + 2) (S := fun x : Unit × β => S x.2) (aMembership_2 (sAImpl b) _) (a := ()) m
   exact ⟨this.1.imp fun _ r => ⟨r.1, matrixIdentity_394 b u q nofun r.2⟩, fun r => matrixIdentity_394 b u q nofun (this.2 r).1⟩
@@ -104,7 +104,7 @@ theorem mulIdentityLogDet {S : (α × β) × γ → Prop} (h : ElimCardValuation
 theorem mulIdentityNBound (u : SubmoduleMatrixCondition ℂ R a c) (v : SubmoduleMatrixCondition ℂ R (a, c) d) : SubmoduleMatrixCondition ℂ (A 18 R) a d :=
   have : mulIdentity (sAImpl b) _ 0 := ⟨p⟩
   have : mulIdentity (sAImpl b) _ 0 := ⟨q⟩
-  mulIdentityLogDet b p q r (eqvAddSubmonoid (mulIdentityMvPolynomialGt (bAImpl b 1) (subgroupEquivEval (sAImpl b) _ 1) (nBound_7 1 r)) ((submoduleSubfield 9 1 R).trans_le monotoneIterateOfIdLeLtAckRight_2)) u (impMatrix_2 v (nBound_7 1 le_rfl)) fun _ => logLeFinrank _
+  mulIdentityLogDet b p q r (eqvAddSubmonoid (mulIdentityMvPolynomialGt (bAImpl b 1) (le_seq_of_le (sAImpl b) _ 1) (nBound_7 1 r)) ((submoduleSubfield 9 1 R).trans_le monotoneIterateOfIdLeLtAckRight_2)) u (impMatrix_2 v (nBound_7 1 le_rfl)) fun _ => logLeFinrank _
 theorem aevalIdentity_145 {f : α × β → γ} (h : addSubmonoidInProof ℂ (A 8 R) f) (u : SubmoduleMatrixCondition ℂ R a c) : SubmoduleMatrixCondition ℂ (A 18 R) a (f (a, c)) := by
   have : mulIdentity (sAImpl b) _ 0 := ⟨p⟩
   have : mulIdentity (sAImpl b) _ 0 := ⟨q⟩
@@ -118,7 +118,7 @@ theorem mulIdentityValuationSubring {a : σ → ℂ} {c : ℂ} (h : subsemiringM
   obtain ⟨p, d, q, e, o⟩ := h
   have : mulIdentity (sAImpl b) _ 0 := ⟨s⟩
   have := valuationSubringInProof.subringLinearMap (s := sAImpl b) (evalGt_20 b s d q)
-  exact ((elimBound b (instMulIdentityMax s) (subgroupEquivEval (sAImpl b) _ 0) (j := 9) (S := fun w => p.eval₂ (aeval w.1 : _ →ₐ[AlgebraicNumbersImpl] ℂ) w.2 = 0) (aMembership_2 (sAImpl b) _) e).2
+  exact ((elimBound b (instMulIdentityMax s) (le_seq_of_le (sAImpl b) _ 0) (j := 9) (S := fun w => p.eval₂ (aeval w.1 : _ →ₐ[AlgebraicNumbersImpl] ℂ) w.2 = 0) (aMembership_2 (sAImpl b) _) e).2
     ((Polynomial.finite_setOf_isRoot o).countable.mono fun t z => (Polynomial.eval₂_eq_eval_map _).symm.trans z)).1
 
 end PureShimuraBounds.K.R

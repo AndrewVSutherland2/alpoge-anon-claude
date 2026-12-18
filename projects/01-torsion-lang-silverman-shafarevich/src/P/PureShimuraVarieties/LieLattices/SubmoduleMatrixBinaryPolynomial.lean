@@ -30,7 +30,7 @@ def SubringAddSubgroupCondition : Prop := ∀ D : Dt, ∃ (B₀ : FrameMatrix D.
   (∀ F, AnalyticAt ℂ d F ∧ (d F ≠ 0 → AnalyticAt ℂ T F)) ∧
   (∃ C : Matrix (Fin (complexDimension D.L D.y₀)) (Fin D.n) ℂ, ∀ F, d F = (C * of F).det) ∧ ∀ y ∈ D.X, IsFrame D.L D.y₀ y (starIdentity_3 D B₀ y) ∧
     IsFrame D.L D.y₀ y (D.natDegreeNeEval_2 y * of B₀ :) ∧ ‖d (D.natDegreeNeEval_2 y * of B₀ :)‖ * cardEqT D y = 1 ∧
-    ‖((starIdentity_3 D B₀ y)ᴴ * isKillingDistinct D.L ℂ * starIdentity_3 D B₀ y).det‖ = c * cardEqT D y ∧ (∀ g : FlipCondition D.n ℂ, d (g * starIdentity_3 D B₀ y :) = D.castGt g y) ∧
+    ‖((starIdentity_3 D B₀ y)ᴴ * killingMatrix D.L ℂ * starIdentity_3 D B₀ y).det‖ = c * cardEqT D y ∧ (∀ g : FlipCondition D.n ℂ, d (g * starIdentity_3 D B₀ y :) = D.castGt g y) ∧
     ∀ F, IsFrame D.L D.y₀ y F → T F = D.co D.y₀ y ∧ ∃ u : Matrix _ _ ℂ, u.det ≠ 0 ∧ of F = starIdentity_3 D B₀ y * u ∧ d F = u.det
 def LieContinuousOnCondition : Prop := Lie.PtsBijOnCondition → Lie.TailGtPolynomialCondition → SubringAddSubgroupCondition
 def BasisDifferentiableCondition : Prop := ∀ D : Dt, ContinuousOn (D.co D.y₀) D.X ∧ Bornology.IsBounded (D.co D.y₀ '' D.X) ∧ IsClosed D.X ∧
@@ -39,7 +39,7 @@ def BasisDifferentiableCondition : Prop := ∀ D : Dt, ContinuousOn (D.co D.y₀
 def ThmCondition : Prop := Lie.PtsBijOnCondition → Lie.TailGtPolynomialCondition → SubringAddSubgroupCondition → BasisDifferentiableCondition
 def CastGtContinuousOnCondition : Prop := ∀ D : Dt, (∀ g, D.OpensDifferentiableAtToMulData (D.castGt g)) ∧ (∀ f, D.OpensDifferentiableAtToMulData f → ContinuousOn f D.X ∧
     (∃ φ, AnalyticOnNhd ℂ φ (D.co D.y₀ '' D.X) ∧ ∀ y ∈ D.X, f y = φ (D.co D.y₀ y)) ∧
-    ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → D.OpensDifferentiableAtToMulData fun y => f (arithmeticAction γ y)) ∧
+    ∀ γ, IsAut D.L D.y₀ γ → D.OpensDifferentiableAtToMulData fun y => f (arithmeticAction γ y)) ∧
   ∀ (ι : Type) (f : ι → MatrixMvPolynomialCondition D.n ℝ → ℂ), (∀ i, D.OpensDifferentiableAtToMulData (f i)) →
     (∀ R : ℝ, ∃ u : ι → ℝ, Summable u ∧ ∀ i, ∀ y ∈ D.X, 1 + ‖y‖ ≤ R → ‖f i y‖ ≤ u i) → D.OpensDifferentiableAtToMulData fun y => ∑' i, f i y
 def BaseConditionMinpolyIdentity_2 : Prop := SubringAddSubgroupCondition → BasisDifferentiableCondition → CastGtContinuousOnCondition
@@ -79,7 +79,7 @@ def CanonicalHeightsPolynomialCondition : Prop := F.MemCongruenceSubgroupIff →
 def PolynomialMvPolynomialCondition_12 : Prop := ∀ (κ : Type) [Fintype κ] (S : Set (κ ⊕ Unit → ℂ)) (n : ℕ) (P : Polynomial (MvPolynomial κ ℂ)),
   (vanishingIdeal ℂ S).IsPrime → P.Monic → (∀ x ∈ S, (P.map (eval (x ∘ Sum.inl))).eval (x (.inr ())) = 0) →
     CardMonoCondition ((· ∘ Sum.inl) '' S) n → CardMonoCondition S n
-def OneCardCondition : Prop := ∀ D : Dt, (∀ M, 0 < M → AddSubgroupEncardCondition D 1 (D.subMembership M)) ∧ ∀ Γ, DimCondition D.L D.y₀ Γ → Γ ≤ D.subMembership 1 ∧
+def OneCardCondition : Prop := ∀ D : Dt, (∀ M, 0 < M → AddSubgroupEncardCondition D 1 (D.subMembership M)) ∧ ∀ Γ, Arithmetic D.L D.y₀ Γ → Γ ≤ D.subMembership 1 ∧
   ∃ Λ ≤ Γ, AddSubgroupEncardCondition D 1 Λ ∧ AddSubgroupEncardCondition D 3 Λ ∧ ∀ γ ∈ D.subMembership 1, ∀ s ∈ Λ, γ * s * γ⁻¹ ∈ Λ
 def CanonicalHeightsBaseCondition_2 : Prop := F.MemCongruenceSubgroupIff → OneCardCondition
 def UniformBoundsGeneralPosition : Prop := BaseCondition_4 fun D M _ _ θ 𝒯 => ∀ k b Λ U y, ∀ u ∈ D.castGtDet, submoduleInProof_3 D M θ k → AddSubgroupEncardCondition D M Λ → matrixInProof_18 D Λ (k * b) u → D.SubSubmoduleCondition U y →
@@ -89,8 +89,8 @@ def CanonicalHeightsBaseCondition : Prop := SiegelModularVarieties.IdealMvPolyno
 def SubringCharZeroCondition_3 : Prop := BaseCondition fun D M _ _ _ => ∀ Λ U y, AddSubgroupEncardCondition D M Λ → D.SubSubmoduleCondition U y →
   SiegelModularVarieties.F.Subvariety D.X (coeffEqSign D Λ) (fixedFieldMemIcc Λ (D.submoduleSubmodule U y))
 def CanonicalHeightsSubgroupCondition : Prop := F.MemCongruenceSubgroupIff → F.LieSubmoduleCondition → PrimrecPrimrecRelCondition_2 → SubMembershipClosedCondition → UniformBoundsGeneralPosition → SubringCharZeroCondition_3
-def InlIdentityUnivCondition : Prop := ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ)), J₀ ∈ pts L →
-  DimCondition L J₀ Γ → WellDefined L J₀ Γ
+def InlIdentityUnivCondition : Prop := ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ)), J₀ ∈ periodPoints L →
+  Arithmetic L J₀ Γ → WellDefined L J₀ Γ
 def SubmoduleMatrixBinaryPolynomial : Prop := SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.submoduleMatrix_16 → SiegelModularVarieties.F.SubgroupClosedCondition → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.GenericPointDimEqTrdeg → F.MemCongruenceSubgroupIff → F.LieSubmoduleCondition → F.SymplecticGroupSubDepCondition → CharZeroFamCondition → CharZeroFamCondition_2 → OneCardCondition → CastGtContinuousOnCondition →
   SubMembershipClosedCondition → MatrixIsHomogeneousCondition → SubringCharZeroCondition_3 → (SubringBaseCondition → InlIdentityUnivCondition) ∧ BaseSubalgebraCondition
 

@@ -80,17 +80,17 @@ theorem liftCondition_19 : LiftCondition_30 := by
   let y : α ⊕ β → E.K := Sum.elim a fun k => b k * (b k₀)⁻¹
   have hq : ∀ k, AlgOfSize (G^[2] g) E.y (b k * (b k₀)⁻¹) := fun k => by
     rw [show G^[2] g = G (G^[1] g) from Function.iterate_succ_apply' G 1 g]
-    exact (phiInProof_4 E (G^[1] g) (b k) (b k₀)⁻¹ (algOfSize (hG.bLePow 1 g) (hb.2.2 k)) (hinv k₀)).2.1
-  have hcard : card E.τ ≤ G^[2] g := hb.1.trans (hG.bLePow 2 g)
+    exact (phiInProof_4 E (G^[1] g) (b k) (b k₀)⁻¹ (algOfSize (hG.le_iterate 1 g) (hb.2.2 k)) (hinv k₀)).2.1
+  have hcard : card E.τ ≤ G^[2] g := hb.1.trans (hG.le_iterate 2 g)
   have hFc : E.FamImpl (G^[2] g) c := ⟨hcard, by simp, fun l => l.elim⟩
   have hMvPolynomialEqZero_3 : E.FamImpl (G^[2] g) y := by
     refine ⟨hcard, ?_, ?_⟩
     · rw [Fintype.card_sum]
-      exact hG.up (hG.add_memInProof (i := 0) ha.2.1 hb.2.1) (by norm_num)
+      exact hG.up (hG.add_le_iterate_succ (i := 0) ha.2.1 hb.2.1) (by norm_num)
     · rintro (i | k)
-      · exact algOfSize (hG.bLePow 2 g) (ha.2.2 i)
+      · exact algOfSize (hG.le_iterate 2 g) (ha.2.2 i)
       · exact hq k
-  have hρ : AlgOfSize (G^[2] g) E.y (b k₀)⁻¹ := algOfSize (hG.powLeSize (by norm_num) le_rfl) (hinv k₀)
+  have hρ : AlgOfSize (G^[2] g) E.y (b k₀)⁻¹ := algOfSize (hG.iterate_mono (by norm_num) le_rfl) (hinv k₀)
   have hgen : ∀ q : ℚ, (q : E.K) ∈ Algebra.adjoin (gen c) (Set.range y) := fun q => by
     have h1 : (q : E.K) ∈ gen c := by simp
     exact (Algebra.adjoin (gen c) (Set.range y)).algebraMap_mem (⟨(q : E.K), h1⟩ : gen c)
@@ -139,7 +139,7 @@ theorem liftCondition_19 : LiftCondition_30 := by
   have hNpos : 0 < N := Finset.prod_pos fun s _ => (r s.1 s.2).den_pos
   have hdvd : ∀ s (hs : s ∈ S), (r s hs).den ∣ N := fun s hs =>
     Finset.dvd_prod_of_mem (fun s : S => (r s.1 s.2).den) (Finset.mem_attach _ ⟨s, hs⟩)
-  have h2 : 2 ≤ G^[3] g := by have := hG.addLeMax 3 g; omega
+  have h2 : 2 ≤ G^[3] g := by have := hG.add_le_iterate 3 g; omega
   have h4 : 2 ^ G^[3] g ≤ G^[4] g := hG.powLeExp (i := 3) le_rfl
   have hN : N ≤ G^[5] g := by
     have hc : S.attach.card ≤ G^[4] g := by
@@ -148,13 +148,13 @@ theorem liftCondition_19 : LiftCondition_30 := by
     calc N ≤ (2 ^ G^[3] g) ^ S.attach.card := Finset.prod_le_pow_card _ _ _ fun s _ => (hden s.1 s.2).1
       _ ≤ (G^[4] g) ^ (G^[4] g) :=
           (Nat.pow_le_pow_right (Nat.one_le_two_pow) hc).trans (Nat.pow_le_pow_left h4 _)
-      _ ≤ G^[5] g := hG.derivIdealSheafIterate_pow_le le_rfl le_rfl
+      _ ≤ G^[5] g := hG.pow_le_iterate_succ le_rfl le_rfl
   set M := N * 2 ^ (2 * G^[3] g) with hMdefImpl
   have hM : G (G^[2] g) * M ≤ G' g := by
-    have h5 : 2 ^ (2 * G^[3] g) ≤ G^[5] g := hG.powLeExp (hG.mulLeMax (i := 3) h2 le_rfl)
-    have h6Impl : M ≤ G^[6] g := hG.mulLeMax hN h5
+    have h5 : 2 ^ (2 * G^[3] g) ≤ G^[5] g := hG.powLeExp (hG.mul_le_iterate_succ (i := 3) h2 le_rfl)
+    have h6Impl : M ≤ G^[6] g := hG.mul_le_iterate_succ hN h5
     rw [← Function.iterate_succ_apply' G 2 g]
-    exact hlev (i := 7) (by norm_num) |>.trans' (hG.mulLeMax (hG.up (i := 3) le_rfl (by norm_num)) h6Impl)
+    exact hlev (i := 7) (by norm_num) |>.trans' (hG.mul_le_iterate_succ (hG.up (i := 3) le_rfl (by norm_num)) h6Impl)
   have hSA : ∀ s ∈ S, s ∈ z.A := fun s hs => hAevalEqBy (i := 3) (by norm_num) (hSe s hs)
   have hAevalEqAlgebraMap_3 : ∀ s (hs : s ∈ S), z.val s * (N : F) = (((r s hs).num * (N / (r s hs).den : ℕ) : ℤ) : F) := by
     intro s hs

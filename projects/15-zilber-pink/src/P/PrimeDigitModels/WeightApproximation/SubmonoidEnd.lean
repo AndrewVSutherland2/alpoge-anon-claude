@@ -168,7 +168,7 @@ theorem submonoidEnd_10 (hW : IooCondition) {U : Set ℝ} (hU : MeasurableSet U)
     (hlo : 0 < lo) (hUSubsetIcc : U ⊆ Set.Icc lo hi) {m : ℕ} (hm : m < n) (hk : 3 ≤ N.card) (hE : IsUniformLocal (pairVariables E₁ E₂))
     {v : OnePoint (ZMod p)} {L L' : MixedSampleSpace → ZMod (p ^ n)} (hF : MatrixCondition_2 E₁ E₂ v L L') (t θ : ℝ≥0)
     {I J : Finset MixedAlphabetIndex} {M : ℕ} (hM : 1 ≤ M) {Z : MixedSampleSpace → Fin M → ZMod (p ^ n)} (hZu : IsUniformLocal Z)
-    (dependsOnInProof_16 : (FamElimInrDepNilData.cardLeMul J).Is Z) (hI : DependsOn (pairVariables E₁ E₂) (I : Set MixedAlphabetIndex)) (hIJ : Disjoint I J) :
+    (dependsOnInProof_16 : (RenamedBlock.ofFinset J).Is Z) (hI : DependsOn (pairVariables E₁ E₂) (I : Set MixedAlphabetIndex)) (hIJ : Disjoint I J) :
     submonoidEnd.isIntegralToSubring (onePointEmbedding (K := PrimeFieldClosure p) p v) (t • spanRange S n (coneInProof_2 n (U.indicator 1)) L ⊞₂
         θ • spanRange S n (gam_4 U m (N.card : ℝ≥0)⁻¹) L') (cardGam_3 S n N U m E₁ E₂ hi.toNNReal Z) -
       hi.toNNReal * conePairing (entropyFiltration W L') (θ • spanRange S n (gam_4 U m (N.card : ℝ≥0)⁻¹) L') -

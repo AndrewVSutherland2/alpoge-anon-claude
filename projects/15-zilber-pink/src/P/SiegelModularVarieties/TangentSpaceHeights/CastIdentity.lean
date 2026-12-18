@@ -60,8 +60,8 @@ theorem existsAddSubmonoid_2 : SubContainsSpecialLinearCondition := by
     (det_le (abv := AbsoluteValue.abs) h).trans_eq (by rw [hK, nsmul_eq_mul]; push_cast; rfl)
   have c1 : SiegelOptimalBounds.Le 1 R (Fintype.card s) := ((SiegelOptimalBounds.Le.subInProof_2 (j := 0) hr).mul (SiegelOptimalBounds.Le.subInProof_2 hr)).lamInProof_2
     ((Fintype.card_subtype_le _).trans ((Fintype.card_subtype_le _).trans (by simp)))
-  have k4 : SiegelOptimalBounds.Le 4 R K := hK ▸ c1.primrecGtFactorial.mul (((SiegelOptimalBounds.Le.mvPolynomialOfNat (by norm_num)).mul (SiegelOptimalBounds.Le.subInProof_2 (j := 0) le_rfl)).pow c1)
-  have k5 : (Fintype.card s + 1) * K ≤ iteratedTower 5 R := ((c1.add SiegelOptimalBounds.Le.ackBound).mono.mul k4) hR
+  have k4 : SiegelOptimalBounds.Le 4 R K := hK ▸ c1.factorial.mul (((SiegelOptimalBounds.Le.of_le_65536' (by norm_num)).mul (SiegelOptimalBounds.Le.subInProof_2 (j := 0) le_rfl)).pow c1)
+  have k5 : (Fintype.card s + 1) * K ≤ iteratedTower 5 R := ((c1.add SiegelOptimalBounds.Le.of_le_65536).mono.mul k4) hR
   obtain ⟨z, hz⟩ : ∃ z : PrimrecConstCondition r → s → ℤ, ∀ μ, z μ = cramer A fun m => castIdentity (B m) μ := ⟨_, fun _ => rfl⟩
   have hKMembership_4 : ∀ μ m, |z μ m| ≤ K := fun μ m => by
     rw [hz, cramer_apply]

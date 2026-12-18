@@ -268,11 +268,11 @@ open LiftCondition_64 in
 theorem liftCondition_60 : LiftCondition_64 := by
   intro finrankInProof_22 pderivInProof_12 G G' hL hLogLeZ hVal hEt X g b t r J uniformPointsHbasisApply hti hsize hrel
   classical
-  have hG : ValuationCondition G := hL.1
+  have hG : IsGrowthFunction G := hL.1
   obtain ⟨hSized, hAInProof_3, iffInProof_2, leMaxRight⟩ := uniformPointsHbasisApply
   obtain ⟨_, toSInProof, _, _, _, _, hCompInProof_10, wittVector_118, _⟩ := hLogLeZ
   set L := G^[3] g with hLdef
-  have hGLeSize : g ≤ L := hG.bLePow 3 g
+  have hGLeSize : g ≤ L := hG.le_iterate 3 g
   have logMax_19 : G L ≤ G' g := hL.le (i := 4) (Function.iterate_succ_apply' G 3 g).symm.le (by norm_num)
   have hJImpl : (0 : ℝ) ≤ J := (Nat.cast_nonneg _).trans iffInProof_2.1
   have hPderiv_6 : (G L : ℝ) ≤ G' g := by exact_mod_cast logMax_19
@@ -284,14 +284,14 @@ theorem liftCondition_60 : LiftCondition_64 := by
       ⟨hPderiv_6.trans iffInProof_2.1, fun k => (mul_le_mul_of_nonneg_right hPderiv_6 (valueNonneg_2 _)).trans (iffInProof_2.2 k)⟩,
       fun f hf => leMaxRight f (algOfSize hf logMax_19)⟩ <;>
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast hGLeSize) hJImpl
-  have hmem : ∀ f, AlgOfSize L X.y f → f ∈ X.z.A := fun f hf => hByIdentity_783.2.2.2 f (algOfSize hf (hG.valuationStrictBound_2 L).le)
+  have hmem : ∀ f, AlgOfSize L X.y f → f ∈ X.z.A := fun f hf => hByIdentity_783.2.2.2 f (algOfSize hf (hG.lt_apply L).le)
   have hNeInProof : ∀ f, AlgOfSize L X.y f → f ≠ 0 → X.z.val f ≠ 0 := fun f hf h0 => ((hVal X L J).2 hByIdentity_783 f hf).1 h0
   let E : FieldCharZeroCharZeroQuotData := ⟨X.K, Fin X.m ⊕ Fin X.s, X.y, hSized.indep⟩
   have hcard := hSized.card_le
   simp only [Fintype.card_sum, Fintype.card_fin] at hcard
   have hFInProof : g + 2 ≤ G g := hG.addBound_4 g
   have hPowEqBy_612 : 2 * G g ≤ G^[2] g := by
-    have := hG.add_memInProof (i := 1) (b := g) (x := G g) (y := G g) le_rfl le_rfl
+    have := hG.add_le_iterate_succ (i := 1) (b := g) (x := G g) (y := G g) le_rfl le_rfl
     rw [two_mul]; exact this
   have hDrestrict : ∀ l a, X.D l (X.c (X.j a)) = 0 := fun l a => X.vertical l _ (by
     rw [hSized.base]; exact IntermediateField.subset_adjoin _ _ ⟨X.j a, rfl⟩)
@@ -316,7 +316,7 @@ theorem liftCondition_60 : LiftCondition_64 := by
   let SubgroupEquivSubmoduleCondition : Fin X.s → Fin b → ℚ := fun l k => X.z.val (X.D l (t k))
   have hV : (Matrix.of fun a k => SubgroupEquivSubmoduleCondition (e a) k).det ≠ 0 := by
     have heightLeFinrank : AlgOfSize (G (G (g + 2))) X.y (Matrix.of fun a k => X.D (e a) (t k)).det :=
-      (toSInProof E (G (g + 2)) (Fin b)).2 _ (by simp; have := hG.valuationStrictBound_2 (g + 2); omega) fun a k => hDt _ _
+      (toSInProof E (G (g + 2)) (Fin b)).2 _ (by simp; have := hG.lt_apply (g + 2); omega) fun a k => hDt _ _
     have := hNeInProof _ (algOfSize heightLeFinrank (hG.powBoundInProof_4 (i := 2) (hG.powBoundInProof_4 (i := 1) hFInProof))) he
     rw [detEqMatrix X.z (Matrix.of fun a k => X.D (e a) (t k)) fun a k => hmem _ (hAlgOfSizeIdentity_70 _ _)] at this
     simpa [SubgroupEquivSubmoduleCondition] using this
@@ -476,11 +476,11 @@ theorem liftCondition_60 : LiftCondition_64 := by
         · rw [hi, hvl]; rfl
         · exact hv0Impl _ (hT' i hi)
   have hLeRflIdentity_35 : G g ≤ L := hG.up (i := 1) (j := 3) (b := g) (x := G g) le_rfl (by norm_num)
-  have hgg : g + g ≤ G g := hG.add_memInProof (i := 0) (b := g) (x := g) (y := g) le_rfl le_rfl
+  have hgg : g + g ≤ G g := hG.add_le_iterate_succ (i := 0) (b := g) (x := g) (y := g) le_rfl le_rfl
   have hL2 : b + X.s ≤ L := by omega
   have hN : (g + 1) ^ g ≤ G^[2] g :=
-    hG.derivIdealSheafIterate_pow_le (i := 1) (le_trans (Nat.le_succ _) hFInProof : g + 1 ≤ G g) (hG.bLePow 1 g)
-  have hNN : (g + 1) ^ g * (g + 1) ^ g ≤ L := hG.mulLeMax (i := 2) hN hN
+    hG.pow_le_iterate_succ (i := 1) (le_trans (Nat.le_succ _) hFInProof : g + 1 ≤ G g) (hG.le_iterate 1 g)
+  have hNN : (g + 1) ^ g * (g + 1) ^ g ≤ L := hG.mul_le_iterate_succ (i := 2) hN hN
   have hbound : ∀ i, Bounded L (ρ i) := by
     intro i
     rcases i with k | i
@@ -540,8 +540,8 @@ theorem liftCondition_60 : LiftCondition_64 := by
   have hC : G L * (1 + g + N) ≤ G' g := by
     have h4 : G L ≤ G^[4] g := (Function.iterate_succ_apply' G 3 g).symm.le
     have hPowEqAddMem : 1 + g ≤ G^[2] g := hG.up (i := 1) (j := 2) (b := g) (x := 1 + g) (by show 1 + g ≤ G g; omega) (by norm_num)
-    have h3 : 1 + g + N ≤ G^[4] g := hG.up (hG.add_memInProof (i := 2) hPowEqAddMem hN) (by norm_num)
-    exact hL.le (hG.mulLeMax (i := 4) h4 h3) (by norm_num)
+    have h3 : 1 + g + N ≤ G^[4] g := hG.up (hG.add_le_iterate_succ (i := 2) hPowEqAddMem hN) (by norm_num)
+    exact hL.le (hG.mul_le_iterate_succ (i := 4) h4 h3) (by norm_num)
   have hg0 : (0 : ℝ) ≤ g := Nat.cast_nonneg _
   have inlInr : (0 : ℝ) ≤ N := Nat.cast_nonneg _
   calc (G L : ℝ) * (1 + ∑ k, ht (p k)) ≤ G L * ((1 + g + N) * (1 + r + S)) := by

@@ -18,20 +18,20 @@ theorem succPowSucc {n : ℕ} {L : LieLattice n} {R : Type} [CommRing R] {g : Fl
   | zero => exact fun x => by simp
   | succ j i => rw [pow_succ]; exact i.mul h
 theorem withLpEqStar (D : Dt) {E : FlipCondition D.n ℤ} {a₀ : MatrixMvPolynomialCondition D.n ℚ} (h : (Int.castRingHom ℚ).mapMatrix E = ad D.L ℚ a₀) :
-    ∃ a, zeroLocusGt a = ((isKillingDistinct D.L ℤ).det : ℚ) • a₀ := by
-  have k : isKillingDistinct D.L ℚ = (Int.castRingHom ℚ).mapMatrix (isKillingDistinct D.L ℤ) := rfl
-  have b : zeroLocusGt (fun i => (D.L.c i * E).trace) = isKillingDistinct D.L ℚ *ᵥ a₀ := funext fun i => by
+    ∃ a, zeroLocusGt a = ((killingMatrix D.L ℤ).det : ℚ) • a₀ := by
+  have k : killingMatrix D.L ℚ = (Int.castRingHom ℚ).mapMatrix (killingMatrix D.L ℤ) := rfl
+  have b : zeroLocusGt (fun i => (D.L.c i * E).trace) = killingMatrix D.L ℚ *ᵥ a₀ := funext fun i => by
     have := L.traceIdentity (L := D.L) (Pi.single i 1) a₀
     rw [single_one_dotProduct, ← h, show ad D.L ℚ (Pi.single i 1) = (Int.castRingHom ℚ).mapMatrix (D.L.c i) from
       (Fintype.linearCombination_apply_single ℚ _ i 1).trans (one_smul _ _), ← map_mul] at this
     exact (AddMonoidHom.map_trace (Int.castRingHom ℚ) _).trans this.symm
-  refine ⟨(isKillingDistinct D.L ℤ).adjugate *ᵥ fun i => (D.L.c i * E).trace, (funext fun i => (Int.castRingHom ℚ).map_mulVec _ _ i).trans ?_⟩
+  refine ⟨(killingMatrix D.L ℤ).adjugate *ᵥ fun i => (D.L.c i * E).trace, (funext fun i => (Int.castRingHom ℚ).map_mulVec _ _ i).trans ?_⟩
   change (Int.castRingHom ℚ).mapMatrix _ *ᵥ zeroLocusGt _ = _
   rw [b, mulVec_mulVec, k, ← map_mul, adjugate_mul, map_zsmul, map_one, smul_mulVec, one_mulVec, Int.cast_smul_eq_zsmul]
 
 theorem hsRange : AnalyticOnNhdMetricCondition_2 := by
   intro n
-  obtain ⟨w, finsuppStrictBound, w1Impl, hw⟩ := contDiffAtEqDeriv n
+  obtain ⟨w, argumentInProof_399, w1Impl, hw⟩ := contDiffAtEqDeriv n
   obtain ⟨m, hm⟩ : ∃ m : ℕ, m = n + 1 := ⟨_, rfl⟩
   obtain ⟨s, hs'⟩ : ∃ s : ℕ, (s : ℝ) = ∑ k ∈ range (n + 1), |(w k : ℝ)| :=
     ⟨∑ k ∈ range (n + 1), (w k).natAbs, by simp [Nat.cast_natAbs]⟩
@@ -40,11 +40,11 @@ theorem hsRange : AnalyticOnNhdMetricCondition_2 := by
   refine ⟨(3 + (K + B)) * 2, fun D nn y hy g h => ?_⟩
   have aevalEqZero : (D.n : ℝ) + 1 ≤ m := by rw [hm]; exact_mod_cast Nat.succ_le_succ nn
   have m1 : (1 : ℝ) ≤ m := le_trans (le_add_of_nonneg_left D.n.cast_nonneg) aevalEqZero
-  have p : y ∈ pts D.L := connectedComponentIn_subset _ _ hy
-  obtain ⟨φ, tr, adj, nil⟩ := existsMatrixTrace (P := -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L y)) p.2
+  have p : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ hy
+  obtain ⟨φ, tr, adj, nil⟩ := existsMatrixTrace (P := -(killingMatrix D.L ℝ * matrixInProof_21 D.L y)) p.2
   have tt := L.matrixEqOne_6 p.1
   have a1 : ∀ v, φ (-ad D.L ℝ (matrixInProof_21 D.L y *ᵥ v)) = (φ (ad D.L ℝ v))ᵀ := fun v => adj _ _ (by
-    rw [(L.matrixInProof_71 p.1).singleIdentity_3 tt, neg_mul_neg, mul_neg, ← mul_assoc _ (isKillingDistinct _ _), L.mulIdentity_13, neg_mul, neg_neg, mul_assoc, ← mul_assoc (matrixInProof_21 _ _),
+    rw [(L.matrixInProof_71 p.1).singleIdentity_3 tt, neg_mul_neg, mul_neg, ← mul_assoc _ (killingMatrix _ _), L.mulIdentity_13, neg_mul, neg_neg, mul_assoc, ← mul_assoc (matrixInProof_21 _ _),
       ← mul_assoc (matrixInProof_21 _ _), tt, one_mul, mul_assoc])
   have a2 : ∀ v, instValuationSubringMax D y v = ‖φ (ad D.L ℝ v)‖ ^ 2 := fun v => by
     rw [detIdentity, ← a1, ← map_mul, tr, mul_neg, trace_neg, ← L.traceIdentity, mulVec_mulVec, ← dotProduct_neg, ← neg_mulVec]; rfl
@@ -72,7 +72,7 @@ theorem hsRange : AnalyticOnNhdMetricCondition_2 := by
     refine this.trans (le_trans (b := (B : ℝ)) ?_ (Nat.cast_le.2 (show B ≤ (3 + (K + B)) * 2 by omega)))
     rw [hB]
     exact mul_le_mul (pow_le_pow_right₀ (le_add_of_nonneg_right (by positivity)) elimBound_2) (by exact_mod_cast nn) (by positivity) (by positivity)
-  obtain ⟨d, hd⟩ : ∃ d : ℝ, d = (isKillingDistinct D.L ℤ).det.natAbs := ⟨_, rfl⟩
+  obtain ⟨d, hd⟩ : ∃ d : ℝ, d = (killingMatrix D.L ℤ).det.natAbs := ⟨_, rfl⟩
   have d0 : 0 ≤ d := hd ▸ Nat.cast_nonneg _
   have SubalgebraAddBoundMatrixIdentityData : (0 : ℝ) ≤ Z := Nat.cast_nonneg _
   obtain ⟨Y, hY⟩ : ∃ Y, Y = Z + d + 2 := ⟨_, rfl⟩
@@ -101,19 +101,19 @@ theorem hsRange : AnalyticOnNhdMetricCondition_2 := by
     simp [hN, matrixInProof_6])).trans (map_smul _ _ _)))))).smul 3).map _
   have n2Impl := subgroupZMod_15 aevalEqZero gp e2 (isNilpotent_trace_of_isNilpotent ((n1.map (Rat.castHom ℝ).mapMatrix).map φ)).eq_zero
   have toNNRealSubmodule := pow_eq_zero_of_le nn (powEqZero_5 n1)
-  obtain ⟨f1, f2, f3Impl⟩ := nEqRange (w := fun k => w k) toNNRealSubmodule (by simp [finsuppStrictBound]) (by simpa using w1Impl)
+  obtain ⟨f1, f2, f3Impl⟩ := nEqRange (w := fun k => w k) toNNRealSubmodule (by simp [argumentInProof_399]) (by simpa using w1Impl)
   obtain ⟨a₀, ha⟩ := L.existsIsUnitTraceLinearMap D.mem (hw _ (L.matrixInProof_14 D.L ℚ) N _ toNNRealSubmodule rfl (e1 ▸ succPowSucc h.1))
   obtain ⟨a, singleIdentity⟩ := withLpEqStar D (E := ∑ k ∈ range (n + 1), w k • (3 • of T) ^ k) (a₀ := a₀) (by
     simp only [map_sum, map_zsmul, map_pow, ← hN, ← ha, Int.cast_smul_eq_zsmul])
   have e3Impl := (congrArg (ad D.L ℚ) singleIdentity).trans (L.matrixMapSmulEq _ _)
   rw [← ha] at e3Impl
   refine ⟨a, e3Impl ▸ f1.smul _, e3Impl ▸ Submodule.smul_mem _ _ (by simpa only [Units.val_pow_eq_pow_val, e1] using f3Impl), ?_, fun z => ?_⟩
-  · have e4 : φ (ad D.L ℝ (isAdicCompleteIdeal (zeroLocusGt a))) = ((isKillingDistinct D.L ℤ).det : ℝ) • ∑ k ∈ range (n + 1), (w k : ℝ) • φ (matrixInProof_6 N) ^ k := by
+  · have e4 : φ (ad D.L ℝ (isAdicCompleteIdeal (zeroLocusGt a))) = ((killingMatrix D.L ℤ).det : ℝ) • ∑ k ∈ range (n + 1), (w k : ℝ) • φ (matrixInProof_6 N) ^ k := by
       rw [L.matrixIdentity_12, e3Impl]
       change φ ((Rat.castHom ℝ).mapMatrix _) = _
       simp only [Int.cast_smul_eq_zsmul, map_zsmul, map_sum, map_pow]
       rfl
-    have := pow_le_pow_left₀ (norm_nonneg _) (sumBound_17 (A := φ (matrixInProof_6 N)) (w := fun k => w k) (by nlinarith [norm_nonneg (φ (matrixInProof_6 N))]) (by simp [finsuppStrictBound])
+    have := pow_le_pow_left₀ (norm_nonneg _) (sumBound_17 (A := φ (matrixInProof_6 N)) (w := fun k => w k) (by nlinarith [norm_nonneg (φ (matrixInProof_6 N))]) (by simp [argumentInProof_399])
       (range (n + 1))) 2
     rw [← hs', mul_pow] at this
     rw [a2, e4, norm_smul, mul_pow, Real.norm_eq_abs, ← Int.cast_abs, ← Nat.cast_natAbs, ← hd, ← mul_assoc]

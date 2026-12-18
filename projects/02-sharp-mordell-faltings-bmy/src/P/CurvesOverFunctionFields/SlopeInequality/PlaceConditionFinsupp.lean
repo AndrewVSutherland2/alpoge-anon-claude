@@ -13,7 +13,7 @@ theorem placeConditionFinsupp : ArithmeticValuationCondition_4 := by
     have := (hc.placeCondition _ _ _ f).1 hf Δ
     rwa [Finsupp.add_apply, Finsupp.smul_apply, hK0, Finsupp.neg_apply, Finsupp.single_eq_same, smul_zero,
       zero_add, neg_neg] at this
-  have rEqZero : f ∈ Q.Y.R b 0 := by
+  have argumentInProof_438 : f ∈ Q.Y.R b 0 := by
     refine withZeroExpLeExpLe hc.placeCondition ?_ hf
     rw [Finsupp.le_def]
     intro P
@@ -21,8 +21,8 @@ theorem placeConditionFinsupp : ArithmeticValuationCondition_4 := by
       rw [Finsupp.single_apply]; split_ifs <;> simp
     rw [Finsupp.add_apply, Finsupp.add_apply, Finsupp.neg_apply, Finsupp.coe_zero, Pi.zero_apply]
     linarith
-  rw [(extInProof_4 k F X hg Q).2.2 b hb, Submodule.mem_span_set'] at rEqZero
-  obtain ⟨r, cf, g, hfg⟩ := rEqZero
+  rw [(extInProof_4 k F X hg Q).2.2 b hb, Submodule.mem_span_set'] at argumentInProof_438
+  obtain ⟨r, cf, g, hfg⟩ := argumentInProof_438
   have hg' : ∀ l, ∃ q, q ∈ X.R b 0 ∧ Q.j q = (g l : Q.G) := fun l => (g l).2
   choose q hMulLeM hqjImpl using hg'
   have hfq : f = ∑ l, cf l • Q.j (q l) := by rw [← hfg]; simp only [hqjImpl]

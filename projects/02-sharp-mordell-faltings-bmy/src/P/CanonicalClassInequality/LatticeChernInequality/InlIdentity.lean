@@ -113,10 +113,10 @@ theorem placeInlIdentity : BaseValuationConditionCondition := by
     obtain ⟨-, s, hs, hs0, hordImpl⟩ := hRangeNotMem P
     exact (placeInlIdentity.iffAlgebraMapUnfoldVAdd hC (hmem s hs) hs0 P).mp (congrFun h ⟨s, hs⟩) (by omega)
   obtain ⟨z0, hz0Impl, hLogEqBy_6⟩ := hA2 F (fun i : S => (i : F)) hS.evalIffFilter
-  obtain ⟨analyticAtInProof, hAlgebraMapNeZero⟩ := hA1 (insert z0 Q) (by
+  obtain ⟨analyticAtInProof, argumentInProof_405⟩ := hA1 (insert z0 Q) (by
     rw [Finset.mem_insert, not_or]; exact ⟨fun h => hz0Impl h.symm, hQ⟩)
   have hs0 : placeInlIdentity.gramEqDet Ω S analyticAtInProof ≠ 0 := by
-    have := hLogEqBy_6 analyticAtInProof (hAlgebraMapNeZero z0 (Finset.mem_insert_self _ _))
+    have := hLogEqBy_6 analyticAtInProof (argumentInProof_405 z0 (Finset.mem_insert_self _ _))
     simp only [Algebra.smul_def] at this
     exact this
   have hAnalyticAtIdentity_23 := placeInlIdentity.addMemIcc hmem analyticAtInProof
@@ -198,7 +198,7 @@ theorem placeInlIdentity : BaseValuationConditionCondition := by
     have hElim : (fun i => analyticAtInProof i + c * l1 i) ⬝ᵥ z = analyticAtInProof ⬝ᵥ z + c * (l1 ⬝ᵥ z) := by
       simp only [dotProduct, add_mul, Finset.sum_add_distrib, Finset.mul_sum, mul_assoc]
     rw [hElim] at h
-    have h0 := hAlgebraMapNeZero z (Finset.mem_insert_of_mem hz)
+    have h0 := argumentInProof_405 z (Finset.mem_insert_of_mem hz)
     by_cases h1 : l1 ⬝ᵥ z = 0
     · rw [h1, mul_zero, add_zero] at h
       exact h0 h

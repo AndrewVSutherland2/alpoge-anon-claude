@@ -174,7 +174,7 @@ theorem mvPolynomialEqRange (p1 : colIdentityMemValuationSubring) (p3Impl : subI
       have l := xLePow_2 (3 * m + 1) R
       rw [show 3 * (m + 1) + 1 = 3 + (3 * m + 1) by ring, Function.iterate_add_apply]
       generalize finrankEqSubmodule^[3 * m + 1] R = N at t2 t3Impl l
-      have c : (Fintype.piFinset fun _ : Fin s => T).card ≤ finrankEqSubmodule N := (Fintype.card_piFinset_const T s).trans_le (derivIdealSheafIterate_pow_le (by omega) (by omega))
+      have c : (Fintype.piFinset fun _ : Fin s => T).card ≤ finrankEqSubmodule N := (Fintype.card_piFinset_const T s).trans_le (pow_le_of_le_add_two (by omega) (by omega))
       have derivationRatFunc_2 : ∀ x ∈ Fintype.piFinset fun _ : Fin s => T, frameInProof e (N.factorial * (N * (13 * N ^ 2) + 1)) (rangeNatDegree_2 δ x) := fun x h =>
         (frameFactorial fun a b => (t3Impl _ (Fintype.mem_piFinset.1 h b)).aevalEqPolynomial (δ a) p3Impl (n.trans l) (by omega) fun j => (de a j).up (by omega)).up
           (Nat.mul_le_mul (Nat.factorial_le (matrixInProof_54.trans l)) (Nat.succ_le_succ (Nat.mul_le_mul_right _ (matrixInProof_54.trans l))))
@@ -182,7 +182,7 @@ theorem mvPolynomialEqRange (p1 : colIdentityMemValuationSubring) (p3Impl : subI
         show a + b ≤ finrankEqSubmodule (finrankEqSubmodule (finrankEqSubmodule N)) by nlinarith [idealLeValuationBound (finrankEqSubmodule (finrankEqSubmodule N))]
       have valuationLePow : N.factorial * (N * (13 * N ^ 2) + 1) ≤ finrankEqSubmodule (finrankEqSubmodule N) := mulLeMax (isUnitFactorial N) (le_trans (by
         have : 13 * N ^ 3 ≤ N * N ^ 3 := Nat.mul_le_mul_right _ (by omega)
-        nlinarith [Nat.zero_le (N ^ 3), Nat.zero_le (N ^ 2)]) (derivIdealSheafIterate_pow_le (a := N + 2) (b := 4) le_rfl (by omega)))
+        nlinarith [Nat.zero_le (N ^ 3), Nat.zero_le (N ^ 2)]) (pow_le_of_le_add_two (a := N + 2) (b := 4) le_rfl (by omega)))
       refine ⟨T ∪ image₂ (fun x x' => rangeNatDegree_2 δ x / rangeNatDegree_2 δ x') (Fintype.piFinset fun _ => T) (Fintype.piFinset fun _ => T), ?_,
         (card_union_le _ _).trans (two _ _ (t2.trans (xLePow_2 2 N)) ((card_image₂_le _ _ _).trans (mulLeMax c c))), fun q h => ?_⟩
       · rw [Ls, t1, coe_union, coe_image₂, show (↑(Fintype.piFinset fun _ : Fin s => T) : Set (Fin s → K)) = {x | ∀ a, x a ∈ (T : Set K)} from
@@ -203,7 +203,7 @@ theorem mvPolynomialEqRange (p1 : colIdentityMemValuationSubring) (p3Impl : subI
   have psImpl : ∀ a : MvPolynomial κ ℤ, TotalDegreeCondition N a → matrixInProof_9 (A 1 R) a := fun a h =>
     matrixInProof_46 ⟨(p1 κ a N _ h).1.trans (bLePow_2 N), fun μ => by
       have : |a.coeff μ| ≤ ((2 ^ N : ℕ) : ℤ) := by exact_mod_cast (p1 κ a N _ h).2 μ
-      exact subringMono (subringInProof_14 (K := ℤ) this Nat.one_le_two_pow) (derivIdealSheafIterate_pow_le (by omega) (by omega))⟩ top
+      exact subringMono (subringInProof_14 (K := ℤ) this Nat.one_le_two_pow) (pow_le_of_le_add_two (by omega) (by omega))⟩ top
   intro L
   rw [show L = T from t1, Set.ncard_coe_finset]
   exact ⟨t2.trans ((bLePow_2 N).trans top), fun q h => let ⟨a, b, x, y, z⟩ := t3Impl q h; ⟨a, b, psImpl a x, psImpl b y, z⟩⟩

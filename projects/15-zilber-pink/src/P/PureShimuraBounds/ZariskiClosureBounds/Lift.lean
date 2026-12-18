@@ -66,7 +66,7 @@ theorem replaceAckMembership (o : ∀ w, One (T.r w)) : PureShimuraBounds.K.Subr
   obtain ⟨u, v⟩ := polynomialInProof_59 (K := K) a (a4Impl p (7 * contDiffAtEqFderiv K β + 16))
   have g := a4Impl l (7 * contDiffAtEqFderiv K β + 16)
   exact ⟨polynomialNotForall a fun j => polynomialMatrix (n _ (by omega)) (t b h j), (logLeFinrank (ncardBound_5 u).1 _ t (LstSubgroupCondition.e (K := K) (α := β)).injective.injOn).2.trans
-    ((derivIdealSheafIterate_pow_le (v.trans (Nat.le_add_right _ 2)) ((a4Impl q _).trans ((xLePow_2 5 _).trans (Nat.le_add_right _ 2)))).trans ((powLeAck_4 6 _).trans
+    ((pow_le_of_le_add_two (v.trans (Nat.le_add_right _ 2)) ((a4Impl q _).trans ((xLePow_2 5 _).trans (Nat.le_add_right _ 2)))).trans ((powLeAck_4 6 _).trans
       ((ack_mono_right 4 (le_trans (by omega) (hasDerivAtGtAeval (le_refl ((ack 4)^[7 * contDiffAtEqFderiv K β + 16] R))))).trans
         ((e' _ R).trans_le (n _ (by omega))))))⟩
 omit ρ c in

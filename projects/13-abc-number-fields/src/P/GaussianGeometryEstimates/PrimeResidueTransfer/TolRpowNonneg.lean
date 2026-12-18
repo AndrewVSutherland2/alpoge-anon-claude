@@ -6,7 +6,7 @@ namespace Arithmetic.E.InlCondition.filterInProof.PowBoundAddBoundLamSqLeData
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.E Arithmetic.E.InlCondition
 
 theorem expLeCard_2 {n : ℕ} {σ : Type} [Fintype σ] (J t memOfValuationLeOne : ℝ) (z : σ → ℝ)
-    (hJImpl : 20 ≤ J) (differentiableOnEqExp : Real.log J ≤ t) (ht : 11 * (n : ℝ) + 20 ≤ t) (hValueNonneg_30 : memOfValuationLeOne = 11 * t)
+    (hJImpl : 20 ≤ J) (argumentInProof_397 : Real.log J ≤ t) (ht : 11 * (n : ℝ) + 20 ≤ t) (hValueNonneg_30 : memOfValuationLeOne = 11 * t)
     (hz : ∀ α, t ^ 2 ≤ z α) (hcard : (Fintype.card σ : ℝ) ≤ J) :
     ∑ α, 2 * Real.exp (n * memOfValuationLeOne - z α) ≤ J⁻¹ := by
   have hJ0Impl : 0 < J := by linarith

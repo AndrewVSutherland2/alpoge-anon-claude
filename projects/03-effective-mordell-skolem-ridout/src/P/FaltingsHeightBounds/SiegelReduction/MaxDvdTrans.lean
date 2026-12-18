@@ -262,7 +262,7 @@ private lemma matrixIdentity_143 (τ : Matrix (Fin g) (Fin g) ℂ) :
   simp only [matrixInProof_70, matrixInProof_98, matrixInProof_79, e11, e12Impl, e21, e22]
   simp
 
-private lemma siegelIdentity (toBlocksInProof_3 : MatrixSymplecticGroupCondition)
+private lemma exists_siegel_preimage_of_symplectic (toBlocksInProof_3 : MatrixSymplecticGroupCondition)
     {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ} (hγ : γ ∈ symplecticGroup (Fin g) ℤ)
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) :
     ∃ τ₀, SiegelImpl τ₀ ∧ matrixInProof_70 γ τ₀ = τ := by
@@ -493,7 +493,7 @@ private lemma xMembership_36 (toBlocksInProof_3 : MatrixSymplecticGroupCondition
     simp only [Pi.smul_apply, smul_eq_mul, ← hOneBound_31]
     exact (tendsto_pi_nhds.mp hTendstoEqTendstoAtTop_2) (Sum.inr c)
   obtain ⟨b, hb⟩ := xIdentity_111 hTendstoGtAtTop_2 hx2 hPowEqPowPos_17
-  obtain ⟨τ₀, isSymmInProof_32, argumentInProof_354⟩ := siegelIdentity toBlocksInProof_3 (hγ 0) tendstoAtTop_25
+  obtain ⟨τ₀, isSymmInProof_32, argumentInProof_354⟩ := exists_siegel_preimage_of_symplectic toBlocksInProof_3 (hγ 0) tendstoAtTop_25
   obtain ⟨σ₀, A₀, N₀, hValuationGt, hA₀, hN₀⟩ := hform 0 τ₀ isSymmInProof_32
   rw [argumentInProof_354] at hN₀
   have hMulEqMatrix_2 : A₀ *ᵥ (A₀⁻¹ *ᵥ ws) = ws := by

@@ -203,7 +203,7 @@ theorem onePointLeCard : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLa
   have h2 := MetricSpaceDistTriangleTheory.distLeCard_22 E.w (fun i ω => (Zd F i ω, F.X.U ω i)) hUBound_4 a' b c
     (10 * E.sc.T ^ 2) 0 hMatrixConditionEqTop_5 isIntegralAdjoin_72 cardInProof_126 hGenerator hbF hcF (fun i => (hAbvIdentity i).trans (by nlinarith)) hSpanGtDerivation hnc hd'
   rw [mul_zero] at h2
-  have memComplSingletonIff : dist (boxSum Finset.univ a' ⊞₂ boxSum Finset.univ b) (boxSum Finset.univ c) = 0 := by
+  have argumentInProof_436 : dist (boxSum Finset.univ a' ⊞₂ boxSum Finset.univ b) (boxSum Finset.univ c) = 0 := by
     have := sq_nonneg (dist (boxSum Finset.univ a' ⊞₂ boxSum Finset.univ b) (boxSum Finset.univ c))
     have h3 : dist (boxSum Finset.univ a' ⊞₂ boxSum Finset.univ b) (boxSum Finset.univ c) ^ 2 = 0 := le_antisymm h2 this
     exact pow_eq_zero_iff (two_ne_zero) |>.1 h3
@@ -228,7 +228,7 @@ theorem onePointLeCard : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLa
   rw [hX, hX', RadialMetricAction.dist_smul_eq_mul]
   have htriImpl := dist_triangle (boxSum Finset.univ a ⊞₂ boxSum Finset.univ b) (boxSum Finset.univ c)
     (boxSum Finset.univ a' ⊞₂ boxSum Finset.univ b)
-  rw [dist_comm (boxSum Finset.univ c), memComplSingletonIff, add_zero] at htriImpl
+  rw [dist_comm (boxSum Finset.univ c), argumentInProof_436, add_zero] at htriImpl
   have h0 := dist_nonneg (x := boxSum Finset.univ a ⊞₂ boxSum Finset.univ b) (y := boxSum Finset.univ a' ⊞₂ boxSum Finset.univ b)
   have hsq : dist (boxSum Finset.univ a ⊞₂ boxSum Finset.univ b) (boxSum Finset.univ a' ⊞₂ boxSum Finset.univ b) ^ 2 ≤
       dist (boxSum Finset.univ a ⊞₂ boxSum Finset.univ b) (boxSum Finset.univ c) ^ 2 :=

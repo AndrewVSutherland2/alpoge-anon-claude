@@ -90,7 +90,7 @@ private theorem valuationLeOne_5 {t : K} (ht : P.1 t ≤ 1) (f : k[X]) : P.1 (ae
     exact mul_le_one' ha (pow_le_one' ht n)
 
 theorem aevalInProof_17 {w : A} (huw : u * w = 1) (hw : w ∈ M.subalgebraInProof_27 E P) (hw1 : P.1 (M.red w) < 1)
-    (differentiableOnEqExp : M.ValuationSubringAlgebraMapCondition_2 E P w) {π : (TruncatedWittVectorCarrier p k)[X]} (hπ : π.Monic) : M.ValuationSubringAlgebraMapCondition_2 E P (aeval u π) := by
+    (argumentInProof_397 : M.ValuationSubringAlgebraMapCondition_2 E P w) {π : (TruncatedWittVectorCarrier p k)[X]} (hπ : π.Monic) : M.ValuationSubringAlgebraMapCondition_2 E P (aeval u π) := by
   let : Invertible u := ⟨w, by rw [mul_comm, huw], huw⟩
   have hAevalIdentity_8 : aeval u π * w ^ π.natDegree = aeval w π.reverse := by
     have h := eval₂_reverse_mul_pow (algebraMap (TruncatedWittVectorCarrier p k) A) u π
@@ -111,7 +111,7 @@ theorem aevalInProof_17 {w : A} (huw : u * w = 1) (hw : w ∈ M.subalgebraInProo
       _ < 1 := by rwa [mul_one]
   have hLogLePow_15 : M.ValuationSubringAlgebraMapCondition_2 E P (aeval w π.reverse) :=
     redBoundMapDiv hmem (fun h => by simp [h] at hv1) (by simp [valuationSubringInProof.valuationIdentity, hv1])
-  exact (differentiableOnEqExp.pow _).aInProof (hAevalIdentity_8 ▸ hLogLePow_15)
+  exact (argumentInProof_397.pow _).aInProof (hAevalIdentity_8 ▸ hLogLePow_15)
 
 theorem ValuationSubringAlgebraMapCondition_2.countSizeCoeff [IsAlgClosed k] [submoduleInProof_4 k K] (hx : CoeffSubfieldCondition k M.algebraMapIdentity) (hu : M.ValuationSubringAlgebraMapCondition_2 E P u)
     (hordImpl : ((P.valuationIdentity (M.red u) : ℤ) : k) ≠ 0) (hex : ∃ φ : M.Lift, M.RelIndexCondition E P φ) {ψ : M.Lift}

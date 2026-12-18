@@ -28,7 +28,7 @@ theorem addLeLog_32 {Θ T G N : ℝ} (hΘ : 100 ≤ Θ) (hT : Θ ^ 40 ≤ T) (hI
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
   have hFrameIdentity_4 : (0 : ℝ) < Θ := by linarith
   have hTBound_3 : (0 : ℝ) < Θ ^ 2 := by positivity
-  have memComplSingletonIff : Θ ^ 20 * Θ ^ 20 = Θ ^ 40 := by ring
+  have argumentInProof_436 : Θ ^ 20 * Θ ^ 20 = Θ ^ 40 := by ring
   have hPowEqLeTrans : (10 : ℝ) ^ 6 ≤ Θ ^ 3 := by
     have := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 100) hΘ 3
     norm_num at this ⊢; linarith
@@ -192,21 +192,21 @@ theorem pi_near_isRat {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafil
   exact ⟨y, hy.mono h1 h2, hd.trans h3⟩
 
 theorem neZeroLeSc (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ R' : ℕ, (ϖ : ℝ) * sc.G ^ 2 ≤ R' → (R' : ℝ) ≤ sc.G ^ 4 →
     ∀ sc' : UltrafilterTendstoAtTopRepData, padicAlgCl c sc' g → sc'.ω = sc.ω → sc'.T = sc.T → sc'.G = sc.G → sc'.n = m →
     ∀ (Q' : Fin (m + 1) → ℕ) [∀ i, NeZero (Q' i)], UnivFilterCondition_2 ((g.β * sc.T) ^ c) Q' →
       (∀ i, Real.log (Q' i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
-    ∀ K : ∀ i, w.AtTopMeasureCondition sc' (Q' i) (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0))),
-    ∀ J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q' α.2) (icoIndicator_2 g i₀ kl hMap α),
+    ∀ K : ∀ i, w.AtTopMeasureCondition sc' (Q' i) (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl argumentInProof_413).indicator fun _ => (1 : ℝ≥0))),
+    ∀ J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q' α.2) (icoIndicator_2 g i₀ kl argumentInProof_413 α),
     ∀ B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q', IsUniformLocal B →
       (∃ R Bd e : ℝ, w.IsHomogeneousSubalgebraCondition ((famInProof_10 (κ := κ) ϖ R' K).Y B) R Bd e ∧ R ≤ sc.G ^ 64 ∧ Bd ≤ sc.G ^ 64 ∧ e ≤ ResidueFamilyEstimates.oneInProof sc 4) ∧
       (∃ R Bd e : ℝ, w.IsHomogeneousSubalgebraCondition ((FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) R Bd e ∧ R ≤ sc.G ^ 2 ∧ Bd ≤ sc.G ^ 2 ∧ e ≤ ResidueFamilyEstimates.oneInProof sc 4) ∧
       radius ((famInProof_10 (κ := κ) ϖ R' K).Y B) ≤ Θ ^ C ∧ radius ((FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ≤ Θ ^ C := by
   obtain ⟨ofRealIdentity, hcx⟩ := InvLeCommSqrtEqRpowTheory.existsNeZeroLog_16
   refine ⟨6, ofRealIdentity + 42, ?_⟩
-  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS R' hR1 hR2Impl sc' hEImpl hω hT hG hn Q' _ hQ hLogLePow_12 K J' B hB
+  intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 hS R' hR1 hR2Impl sc' hEImpl hω hT hG hn Q' _ hQ hLogLePow_12 K J' B hB
   have hEnvIdentity := hE.subfieldIdentity_2
   have hΘ := hS.leTransLe
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
@@ -219,7 +219,7 @@ theorem neZeroLeSc (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, �
   have he1 : 1 ≤ Real.exp (i₀ * g.η) := Real.one_le_exp (by have := g.hValuePos_2.le; positivity)
   have hELeK : Real.exp (i₀ * g.η) ≤ sc.T := by
     refine le_trans (Real.exp_le_exp.mpr ?_) expInProof_150
-    have : (i₀ : ℝ) ≤ g.K := by exact_mod_cast (Nat.le_add_right i₀ hMap).trans hS.hAddBound_4
+    have : (i₀ : ℝ) ≤ g.K := by exact_mod_cast (Nat.le_add_right i₀ argumentInProof_413).trans hS.hAddBound_4
     exact mul_le_mul_of_nonneg_right this g.hValuePos_2.le
   have hLe_57 : sc'.T ≤ ϖ := by
     rw [hT, hS.hExpIdentity]

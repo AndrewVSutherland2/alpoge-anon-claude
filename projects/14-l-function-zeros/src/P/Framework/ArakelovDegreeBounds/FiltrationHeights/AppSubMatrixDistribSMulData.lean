@@ -141,7 +141,7 @@ private theorem distribSMulToLinearMap : M.toSubmoduleSystem.InrInlCondition_6 (
     Submodule.mem_bot, funext_iff]
   simp [arithmeticActionEqSum, neg_add_eq_zero]
   exact eq_comm
-private theorem kerSubmoduleSystemMem {ι : Type} [Fintype ι] (A : M.Sub ι) {x} (hx : x ∈ A.1) :
+private theorem smul_mem_of_unit_denominator {ι : Type} [Fintype ι] (A : M.Sub ι) {x} (hx : x ∈ A.1) :
     s • x ∈ A.1 := by
   classical
   have hinj : ∀ w : M.W, q • w = 0 → w = 0 := fun w hw =>
@@ -165,7 +165,7 @@ private theorem existsDistribSMulToLinearMap (M : FiniteMassSubmoduleSystem.{u} 
   have hd : ∀ s : S, M.toSubmoduleSystem.InrInlCondition_6 (DistribSMul.toLinearMap R M.W s) := fun s =>
     let ⟨_, _, hq, e⟩ := hf s; distribSMulToLinearMap M hq e
   have hs : ∀ {ι : Type} [Fintype ι] (A : M.Sub ι), ∀ s : S, ∀ x ∈ A.1, s • x ∈ A.1 :=
-    fun A s _ hx => let ⟨_, _, hq, e⟩ := hf s; kerSubmoduleSystemMem M hq e A hx
+    fun A s _ hx => let ⟨_, _, hq, e⟩ := hf s; smul_mem_of_unit_denominator M hq e A hx
   let e : ∀ (ι : Type) [Fintype ι], M.Sub ι ≃o (submoduleSystemRel M hd).Sub ι := fun ι _ =>
       { toFun := fun A => submoduleSystemSub_18 M hd A (hs A)
         invFun := subInProof_135 M hd

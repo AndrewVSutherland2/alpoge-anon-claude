@@ -83,17 +83,17 @@ def NumberFieldSizedCondition_5 (G : ℕ → ℕ) : Prop := ∀ (F K : Type) [Fi
 
 def CorollariesCurvesCondition_8 : Prop := CharZeroDerivationCondition_22 → CharZeroDerivationCondition_25 → NumberFieldSizedCondition_6
 
-def ValuationConditionCondition_24 : Prop := ValuationConditionJumpCondition → ∀ G, ValuationCondition G → NumberFieldSizedCondition_4 G^[3]
+def ValuationConditionCondition_24 : Prop := GrowthIterationLaws → ∀ G, IsGrowthFunction G → NumberFieldSizedCondition_4 G^[3]
 
-def ValuationConditionCondition_33 : Prop := ValuationConditionJumpCondition → NumberFieldSizedCondition_6 → NumberFieldMatrixCondition_22 → ∀ G, ValuationCondition G →
+def ValuationConditionCondition_33 : Prop := GrowthIterationLaws → NumberFieldSizedCondition_6 → NumberFieldMatrixCondition_22 → ∀ G, IsGrowthFunction G →
   NumberFieldSizedCondition_4 G → NumberFieldSizedCondition_2 G^[3]
 
-def ValuationConditionCondition_28 : Prop := ValuationConditionJumpCondition → DerivationValuationCondition → ∀ G, ValuationCondition G → NumberFieldSizedCondition_5 G^[3]
+def ValuationConditionCondition_28 : Prop := GrowthIterationLaws → DerivationValuationCondition → ∀ G, IsGrowthFunction G → NumberFieldSizedCondition_5 G^[3]
 
-def LiftCondition_186 : Prop := ValuationConditionJumpCondition → DerivationValuationCondition → CharZeroLinearIndependentCondition → ∀ G G', Lift G G' → SubmonoidConditionRepCondition G →
+def LiftCondition_186 : Prop := GrowthIterationLaws → DerivationValuationCondition → CharZeroLinearIndependentCondition → ∀ G G', Lift G G' → SubmonoidConditionRepCondition G →
   NumberFieldSizedCondition_2 G^[9] → NumberFieldSizedCondition_5 G^[3] → NumberFieldSizedCondition G'
 
 def LiftConditionCondition_22 : Prop := CharZeroDerivationCondition_22 → CharZeroDerivationCondition_25 → CorollariesCurvesCondition_8 → NumberFieldMatrixCondition_22 →
-  ValuationConditionCondition_24 → ValuationConditionCondition_33 → ValuationConditionCondition_28 → LiftCondition_186 → ValuationConditionJumpCondition → LiftCondition_8
+  ValuationConditionCondition_24 → ValuationConditionCondition_33 → ValuationConditionCondition_28 → LiftCondition_186 → GrowthIterationLaws → LiftCondition_8
 
 end Corollaries.Curves

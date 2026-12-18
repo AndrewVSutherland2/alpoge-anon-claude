@@ -130,7 +130,7 @@ theorem matrixEqValuation (hE : S.SubmoduleDegreeLeFrameTrivData E k n D) (hli :
       simp_rw [mul_assoc, ← Finset.mul_sum, h0, mul_zero, map_zero]
       exact zero_le_one
     obtain ⟨π, hπ⟩ := l.valuation_exists_uniformizer F
-    have hValueNeZero : π ≠ 0 := by
+    have argumentInProof_428 : π ≠ 0 := by
       rintro rfl
       rw [map_zero] at hπ
       exact WithZero.exp_ne_zero hπ.symm

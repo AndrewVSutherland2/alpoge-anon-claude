@@ -49,10 +49,10 @@ theorem submoduleEqDep (g : ℕ) : ∃ L, g ≤ size L ∧ size L ≤ (g + 2) ^ 
   exact ⟨Nat.find ex, Nat.find_spec ex, sizeLePow_54 fun k hk => Nat.find_min ex hk⟩
 
 theorem sizeBound_51 {a g L c : ℕ} (hL : size L ≤ (g + 2) ^ 2) (hc : c ≤ 3000 * (a + 4)) :
-    size (L + c) ≤ rankLePow a g := by
+    size (L + c) ≤ explicitGrowth a g := by
   have h5 : (10 : ℕ) ^ 5 = 100000 := by norm_num
   have hc' : c + 1 ≤ 10 ^ 5 * (a + 1) := by rw [h5]; omega
-  rw [sizeLeMax, rankLePow]
+  rw [sizeLeMax, explicitGrowth]
   calc size L ^ 2 ^ c ≤ ((g + 2) ^ 2) ^ 2 ^ c := Nat.pow_le_pow_left hL _
     _ = (g + 2) ^ 2 ^ (c + 1) := by rw [← pow_mul, ← pow_succ']
     _ ≤ (g + 2) ^ 2 ^ (10 ^ 5 * (a + 1)) :=
@@ -60,7 +60,7 @@ theorem sizeBound_51 {a g L c : ℕ} (hL : size L ≤ (g + 2) ^ 2) (hc : c ≤ 3
 
 theorem algOfSize_73 {a g L c : ℕ} {τ K : Type} [CommRing K] {y : τ → K} {x : K}
     (hL : size L ≤ (g + 2) ^ 2) (hc : c ≤ 3000 * (a + 4)) (h : SizedImpl 2 (L + c) y x) :
-    AlgOfSize (rankLePow a g) y x :=
+    AlgOfSize (explicitGrowth a g) y x :=
   algOfSize (sizeBound_51 hL hc) (algOfSizeIffSized.2 h)
 
 theorem dimEqAdd_2 (a : ℕ) : dimInProof (a + 3) 1 = 1000 * (a + 4) := by

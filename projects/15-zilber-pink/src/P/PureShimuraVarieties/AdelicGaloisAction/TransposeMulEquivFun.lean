@@ -123,9 +123,9 @@ theorem traceMemSpan {Q A B : FlipCondition n ℝ} (h : Q.PosDef) (e : Aᵀ * Q 
     m0 (trace_mul_conjTranspose_self_eq_zero_iff.1 e)
 
 variable {J : MatrixMvPolynomialCondition n ℝ} {J' : MatrixMvPolynomialCondition m ℝ} {ι : Type} (T : Finset ι)
-theorem pull {R : ι → Matrix (Fin m) (Fin n) ℝ} (h : J' ∈ pts L') (hm : ∀ s x, R s * ad L ℝ x = ad L' ℝ (R s *ᵥ x) * R s)
+theorem pull {R : ι → Matrix (Fin m) (Fin n) ℝ} (h : J' ∈ periodPoints L') (hm : ∀ s x, R s * ad L ℝ x = ad L' ℝ (R s *ᵥ x) * R s)
     (hj : ∀ s, R s * ad L ℝ J = ad L' ℝ J' * R s) (inj : ∀ x, (∀ s ∈ T, R s *ᵥ x = 0) → x = 0)
-    (cenImpl : ∀ x, ad L ℝ x = 0 → x = 0) : J ∈ pts L := by
+    (cenImpl : ∀ x, ad L ℝ x = 0 → x = 0) : J ∈ periodPoints L := by
   have e' : ∀ s (M : FlipCondition n ℝ), R s * (ad L ℝ J * M) = ad L' ℝ J' * (R s * M) := fun s M => by
     rw [← Matrix.mul_assoc, hj, Matrix.mul_assoc]
   have etaleLam : ∀ s, R s * matrixInProof_21 L J = matrixInProof_21 L' J' * R s := fun s => by
@@ -152,15 +152,15 @@ theorem pull {R : ι → Matrix (Fin m) (Fin n) ℝ} (h : J' ∈ pts L') (hm : �
     rw [Finset.mul_sum, Finset.sum_mul, ← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun s _ => ?_
     have t := matrixInProof_71 h.1 (matrixInProof_21 L' J' *ᵥ R s *ᵥ x)
-    rw [sumIffAeval h] at t
+    rw [mulVec_mulVec_eq_self h] at t
     have u : (ad L' ℝ (R s *ᵥ x))ᵀ * PureShimura.L.matrixInProof_17 L' J' = -(PureShimura.L.matrixInProof_17 L' J' * ad L' ℝ (matrixInProof_21 L' J' *ᵥ R s *ᵥ x)) := by
       rw [PureShimura.L.matrixInProof_17, mul_neg, neg_mul, ← mul_assoc, mulIdentity_13, neg_mul, mul_assoc, mul_assoc, t]
     rw [conjTranspose_eq_transpose_of_trivial, Matrix.mul_assoc _ (R s), hm, mulVec_mulVec, etaleLam, ← mulVec_mulVec,
       ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← transpose_mul, hm, transpose_mul, Matrix.mul_assoc (R s)ᵀ, u, Matrix.mul_neg,
       Matrix.neg_mul, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
-theorem jMemPts {Θ : ι → Matrix (Fin m) (Fin n) ℂ} (h : J' ∈ pts L') (re : ∀ s i j, star (Θ s i j) = Θ s i j)
+theorem jMemPts {Θ : ι → Matrix (Fin m) (Fin n) ℂ} (h : J' ∈ periodPoints L') (re : ∀ s i j, star (Θ s i j) = Θ s i j)
     (hm : ∀ s x y, Θ s *ᵥ B L x y = B L' (Θ s *ᵥ x) (Θ s *ᵥ y)) (hj : ∀ s y, Θ s *ᵥ B L (comapIdentity J) y = B L' (comapIdentity J') (Θ s *ᵥ y))
-    (inj : ∀ x, (∀ s ∈ T, Θ s *ᵥ x = 0) → x = 0) (cenImpl : ∀ x, (∀ y, B L x y = 0) → x = 0) : J ∈ pts L := by
+    (inj : ∀ x, (∀ s ∈ T, Θ s *ᵥ x = 0) → x = 0) (cenImpl : ∀ x, (∀ y, B L x y = 0) → x = 0) : J ∈ periodPoints L := by
   have e : ∀ s x, comapIdentity ((Θ s).map Complex.re *ᵥ x) = Θ s *ᵥ comapIdentity x := fun s x =>
     (comapIdentityEqOfReal _ x).trans (congrArg (· *ᵥ _) (Matrix.ext fun i j => conj_eq_iff_re.1 (re s i j)))
   exact pull T (R := fun s => (Θ s).map Complex.re) h
@@ -169,12 +169,12 @@ theorem jMemPts {Θ : ι → Matrix (Fin m) (Fin n) ℂ} (h : J' ∈ pts L') (re
     (fun x a => injectiveComapIdentity (inj _ fun s b => (e s x).symm.trans (congrArg comapIdentity (a s b)))) fun x a => injectiveComapIdentity (cenImpl _ fun y => by
       rw [fderivIdentityEvalEq, comapIdentityEqOfRealHom, a, Matrix.map_zero _ ofReal_zero, zero_mulVec])
 
-variable {W : Submodule ℂ (MatrixMvPolynomialCondition n ℂ)} (h : J ∈ pts L) (a : ∀ w ∈ W, S cjImpl w ∈ W) (b : ∀ w ∈ W, B L (comapIdentity J) w ∈ W)
+variable {W : Submodule ℂ (MatrixMvPolynomialCondition n ℂ)} (h : J ∈ periodPoints L) (a : ∀ w ∈ W, S cjImpl w ∈ W) (b : ∀ w ∈ W, B L (comapIdentity J) w ∈ W)
 include h a b
 open scoped ComplexOrder in
-theorem mulEqZero : ∀ w ∈ W, (∀ x ∈ W, w ⬝ᵥ isKillingDistinct L ℂ *ᵥ x = 0) → w = 0 := fun w m z => by_contra fun d => by
+theorem mulEqZero : ∀ w ∈ W, (∀ x ∈ W, w ⬝ᵥ killingMatrix L ℂ *ᵥ x = 0) → w = 0 := fun w m z => by_contra fun d => by
   have p := ((ofRealPosDef h.2).dotProduct_mulVec_pos (valueNeZero_22 (σ := cjImpl) d)).ne'
-  have e : (-(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ J ^ 2))).map ofReal = -(isKillingDistinct L ℂ * (1 + (2 : ℂ) • ad L ℂ (comapIdentity J) ^ 2)) := by
+  have e : (-(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ J ^ 2))).map ofReal = -(killingMatrix L ℂ * (1 + (2 : ℂ) • ad L ℂ (comapIdentity J) ^ 2)) := by
     rw [ofRealIdentity_10, comapIdentityEqOfRealHom, two_smul, two_smul]
     change ofRealHom.mapMatrix _ = _
     simp only [map_neg, map_mul, map_add, map_pow, map_one]; rfl

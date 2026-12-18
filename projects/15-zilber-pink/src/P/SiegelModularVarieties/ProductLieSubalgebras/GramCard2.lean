@@ -26,16 +26,16 @@ theorem cardProdCard (hC : OptimalSubvarieties.ContainsSpecialLinearCardConditio
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), fun N => ⟨?_, ?_⟩⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun N => ⟨?_, ?_⟩⟩
   · refine ⟨(Fintype.piFinset fun _ : Fin d => matrixInProof_525 (m := m) (n := n) N).image
       (fun f => Submodule.span ℚ (Set.range fun k => (f k).map (Int.cast : ℤ → ℚ))), ?_, ?_⟩
     · calc _ ≤ (Fintype.piFinset fun _ : Fin d => matrixInProof_525 (m := m) (n := n) N).card := Finset.card_image_le
@@ -205,16 +205,16 @@ theorem subringMulIdentity (h1 : OptimalSubvarieties.SubringSubalgebraCondition)
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), ?_, ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), ?_, ?_⟩
   ·
     intro N q V₀ S₀ 𝔥 matrixInProof_20 L 𝔮 hG
     obtain ⟨hq0Impl, hNatDegreeBound, -, locInl, hCardIdentity_4, hTypeInProof_8, hSubsetAdjoinIdentity, hLowIff, hMatrixBound_2, hL⟩ := hG
@@ -226,7 +226,7 @@ theorem subringMulIdentity (h1 : OptimalSubvarieties.SubringSubalgebraCondition)
     have hOneIdentity_12 : 2 ≤ Y := by nlinarith
     have hNLePow_3 : (N : ℤ) ≤ Y := by nlinarith
     have hPowBound_79 : (q : ℤ) ≤ N := by exact_mod_cast hNatDegreeBound
-    have hConstantCoeffEqZero_2 : (0 : ℤ) < q := by exact_mod_cast hq0Impl
+    have argumentInProof_408 : (0 : ℤ) < q := by exact_mod_cast hq0Impl
     have coreInProof_93 : 2 * (N : ℤ) ≤ Y := by nlinarith
     have hMulMemDep : (2 * g + 1 : ℤ) ≤ Y := by simp only [hY, hC]; push_cast; nlinarith
     have hcard : (Fintype.card (idealMvPowerSeries_2 g) : ℤ) ≤ Y := by
@@ -281,7 +281,7 @@ theorem subringMulIdentity (h1 : OptimalSubvarieties.SubringSubalgebraCondition)
       refine submoduleSpanInProof_4 (q : ℚ) hqQ (hSMembership_6 1 0 0 0 𝔥.zero_mem matrixInProof_20.zero_mem L.zero_mem) (reindexFromBlocks_3 q 0 V₀ ((2 : ℤ) • S₀)) ?_ ?_
       · have hPowEqLeRfl : SubmonoidCondition_8 (Y ^ 2) ((2 : ℤ) • S₀) := powAddPowNonneg hY0Impl 2 (by rw [pow_one]; norm_num; linarith) hPowEqPowOne_3
         refine hbdImpl _ (show 3 ≤ 8 by norm_num) (powNonnegCard hY0Impl hMulMemDep ?_ (matrixInProof_551 (pow_nonneg hY0Impl 2)) (matrixPowLePowRight hHahnSeriesIdentity hPowEqPowOne_4 (by norm_num)) hPowEqLeRfl)
-        rw [abs_of_pos hConstantCoeffEqZero_2]; nlinarith
+        rw [abs_of_pos argumentInProof_408]; nlinarith
       · rw [castIdentity_20, hφ 1 0 0 0 submonoidInProof_27, mulIdentity_42, hVbImpl, castIdentity_28, hSc]
         congr 1 <;> simp [bkImpl] <;> module
     ·
@@ -320,7 +320,7 @@ theorem subringMulIdentity (h1 : OptimalSubvarieties.SubringSubalgebraCondition)
       have hPowEqPowOne_2 : SubmonoidCondition_8 (Y ^ 1) V₁ := fun i j => by rw [pow_one]; exact (hV₁ i j).trans hNLePow_3
       refine submoduleSpanInProof_4 (q : ℚ) hqQ (hSMembership_6 0 0 _ 0 𝔥.zero_mem hv₁ L.zero_mem) (reindexFromBlocks_3 0 0 ((q : ℤ) • V₁) (matrixInProof_325 V₀ V₁)) ?_ ?_
       · have h1Impl : SubmonoidCondition_8 (Y ^ 5) ((q : ℤ) • V₁) := matrixPowLePowRight hHahnSeriesIdentity (powAddPowNonneg hY0Impl _ (by
-          rw [pow_one, abs_of_pos hConstantCoeffEqZero_2]; linarith) hPowEqPowOne_2 : SubmonoidCondition_8 (Y ^ (1 + 1)) _) (by norm_num)
+          rw [pow_one, abs_of_pos argumentInProof_408]; linarith) hPowEqPowOne_2 : SubmonoidCondition_8 (Y ^ (1 + 1)) _) (by norm_num)
         have hPowEqHcard : SubmonoidCondition_8 (Y ^ 4) (V₁ᵀ * J (Fin g) ℤ * V₀) := matrixCard_7 hY0Impl hcard (matrixCard_7 hY0Impl hcard (matrixAbsAddLe_2 hPowEqPowOne_2) hJImpl) hPowEqPowOne_4
         have hPowEqMatrixCard : SubmonoidCondition_8 (Y ^ 4) (V₀ᵀ * J (Fin g) ℤ * V₁) := matrixCard_7 hY0Impl hcard (matrixCard_7 hY0Impl hcard (matrixAbsAddLe_2 hPowEqPowOne_4) hJImpl) hPowEqPowOne_2
         exact hbdImpl _ (show 6 ≤ 8 by norm_num) (powNonnegCard hY0Impl hMulMemDep (by simp; positivity) (matrixInProof_551 (pow_nonneg hY0Impl 5)) h1Impl
@@ -410,16 +410,16 @@ theorem factorialBoundCardProd (l1 : ComplexStructureFacts) (e1 : ThetaFunctions
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), fun 𝔥 B τ X hX hLowIff hb hB => ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun 𝔥 B τ X hX hLowIff hb hB => ?_⟩
   obtain ⟨a1, a2, a3, -⟩ := (l1 g).1 τ hLowIff.1
   have EEImpl : ∀ (R : Type) [CommRing R], J (Fin g) R ⊗ₖ (1 : Matrix (Fin r) (Fin r) R) * J (Fin g) R ⊗ₖ 1 = -1 :=
     fun R _ => by rw [matrixEqMul_37, J_squared, matrixIdentity_773, one_kronecker_one]
@@ -514,16 +514,16 @@ theorem gramCard_4 (pos : MatrixPosDefCondition_3) (gram : ContainsSpecialLinear
       | with_reducible apply SiegelOptimalBounds.Le.add
       | with_reducible apply SiegelOptimalBounds.Le.mul
       | with_reducible apply SiegelOptimalBounds.Le.pow
-      | with_reducible apply SiegelOptimalBounds.Le.primrecGtFactorial
+      | with_reducible apply SiegelOptimalBounds.Le.factorial
       | with_reducible apply SiegelOptimalBounds.Le.max
-      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.primeLogbPrime
+      | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.natCeil
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow
       | with_reducible apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.max
-      | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done)), fun G _ y A K B hA hy hB hb => ?_⟩
+      | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun G _ y A K B hA hy hB hb => ?_⟩
   obtain ⟨w, hw, hs⟩ := pos G p _ A K hA hy
   set ℓ := ((K + 1) ^ Fintype.card p + 1) ^ Fintype.card p with hℓ
   have hB1 : (1 : ℝ) ≤ B := by linarith

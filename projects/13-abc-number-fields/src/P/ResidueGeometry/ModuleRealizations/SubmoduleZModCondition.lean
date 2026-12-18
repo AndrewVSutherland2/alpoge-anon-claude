@@ -7,7 +7,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 namespace SubfieldMatrixCondition
 
@@ -35,7 +35,7 @@ theorem matrixIdentity_202 {A σ : Type} [Fintype A] [DecidableEq A] (l : A)
   · rw [Function.update_self, ite_eq_left rfl, mul_comm]
   · rw [Function.update_of_ne hk, ite_eq_right hk, Pi.one_apply, mul_one]
 
-theorem isHomogeneousIdentity_3 {W : ResidueGeometry.ResidueGaussianGeometry p} (u : (ArithmeticProofFramework.PrimePowerModules.mvPolynomialMatrix W.M)ˣ) :
+theorem isHomogeneousIdentity_3 {W : ResidueGeometry.ResidueGaussianGeometry p} (u : (ArithmeticProofFramework.PrimePowerModules.systemEndAlgebra W.M)ˣ) :
     ∃ (Φ : W.M.toSubmoduleSystem.Hom W.M.toSubmoduleSystem) (hΦ : FiniteMassSubmoduleSystem.SubAppCondition Φ), ∀ x, isHomogeneousInProof hΦ x =
         ArithmeticProofFramework.PrimePowerModules.subgroupSub u • x := by
   obtain ⟨Φ, hΦ, app⟩ := FiniteMassSubmoduleSystem.appIdentity_12 u
@@ -76,7 +76,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 open ArithmeticProofFramework.ResidueGeometry (IsUniformLocal cardEqFintypeCardCardSubtype)
 
 namespace MatrixDetCondition_9
@@ -255,22 +255,22 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.AllDegreesForm
-open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases CondSuccCondition isHomogeneousInProof)
+open ArithmeticProofFramework.PrimePowerModules (SubMatrixLowRelEqCases ShiftClose isHomogeneousInProof)
 
 private theorem xEqY_2 (lim : PrimeSubfieldCondition_2) {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)}
     {x y : M.F}
-    (C : ℝ) (h : ∀ ε > 0, CondSuccCondition x y (C * ε)) : x = y := by
+    (C : ℝ) (h : ∀ ε > 0, ShiftClose x y (C * ε)) : x = y := by
   have hp : (0 : ℝ) < (p : ℝ) := by exact_mod_cast (Fact.out : p.Prime).pos
-  refine (lim p M fun _ => x).2.1 x y ⟨0, .of_forall fun D => CondSuccCondition.reflImpl x (by simp)⟩
+  refine (lim p M fun _ => x).2.1 x y ⟨0, .of_forall fun D => ShiftClose.reflImpl x (by simp)⟩
       ⟨C, .of_forall fun D => ?_⟩
   have e := h (1 / (p : ℝ) ^ D) (by positivity)
   rwa [mul_one_div] at e
 
 private theorem subfieldGe {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (ResidueGeometry.PrimeFieldClosure p)} {x y : M.F} {c : ℝ}
-    (t : ℝ≥0) (h : CondSuccCondition x y c) : CondSuccCondition (t • x) (t • y) (t * c) := by
+    (t : ℝ≥0) (h : ShiftClose x y c) : ShiftClose (t • x) (t • y) (t * c) := by
   rcases eq_or_ne t 0 with rfl | ht
   · rw [RadialMetricAction.valueEqZero_3, RadialMetricAction.valueEqZero_3]
-    exact CondSuccCondition.reflImpl _ (by simp)
+    exact ShiftClose.reflImpl _ (by simp)
   have tpos : (0 : ℝ) < t := by positivity
   refine ⟨fun a => ?_, fun a => ?_⟩ <;> rw [L2Filtration.stepBoundInProof ht, L2Filtration.stepBoundInProof ht]
   · convert h.1 (a / t) using 2

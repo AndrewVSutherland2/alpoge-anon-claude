@@ -71,7 +71,7 @@ theorem injectiveInProof_73 : ∀ j, Function.Injective (fromBlocksIdentity (g :
   | 0 => fun _ _ _ => Subsingleton.elim _ _
   | j + 1 => fun _ _ h => have := fromBlocks_inj.1 ((reindex (elimBoxEq (g * j) (r * j) g r) _).injective h)
     aEqB_140 (injectiveInProof_73 j this.1) this.2.2.2
-theorem initForallFinSuccMem : ∀ j (T : Fin j → Pt (g + r)), fromBlocksIdentity j T ∈ detEqUniv (g * j) (r * j) → ∀ i, T i ∈ detEqUniv g r
+theorem initForallFinSuccMem : ∀ j (T : Fin j → Pt (g + r)), fromBlocksIdentity j T ∈ upperLeftSiegelDomain (g * j) (r * j) → ∀ i, T i ∈ upperLeftSiegelDomain g r
   | 0, _, _ => fun i => i.elim0
   | j + 1, T, h => have := (addIff_5 (fromBlocksIdentity j (Fin.init T)) _).1 h; Fin.forall_fin_succ'.2 ⟨initForallFinSuccMem j _ this.1, this.2⟩
 theorem singleIdentity_118 {X : Type} [Ring X] (G : Fin j → X) (i : Fin j) (A : X) :
@@ -84,16 +84,16 @@ theorem mulMemIntegralBound_3 {𝔩 : Lie (g + r)} {T : Pt (g + r)} (o : Optimal
 
 variable (a : MixedShimura.SubmoduleFrameSubalgebraEmbGraphData)
 include a
-theorem initMulMembershipMem : ∀ j (T : Fin j → Pt (g + r)), (∀ i, T i ∈ detEqUniv g r) → grImpl (fromBlocksIdentity j T) = submoduleInProof_8 ℂ j fun i => grImpl (T i)
+theorem initMulMembershipMem : ∀ j (T : Fin j → Pt (g + r)), (∀ i, T i ∈ upperLeftSiegelDomain g r) → grImpl (fromBlocksIdentity j T) = submoduleInProof_8 ℂ j fun i => grImpl (T i)
   | 0, _, _ => matrixEqZero_4 ℂ _ _
   | j + 1, T, h => (addIffEq a.l.extInProof_9 (fromBlocksIdentity j (Fin.init T)) _ (mulMembership_4 (j + 1) T h)).trans (congrArg (rootMultiplicityEqD · _) (initMulMembershipMem j _ fun _ => h _))
-theorem zIdentity_22 : ∀ j, ∀ Z ∈ detEqUniv (g * j) (r * j), ∀ A, grImpl Z = submoduleInProof_8 ℂ j A → ∃ T, fromBlocksIdentity j T = Z
+theorem zIdentity_22 : ∀ j, ∀ Z ∈ upperLeftSiegelDomain (g * j) (r * j), ∀ A, grImpl Z = submoduleInProof_8 ℂ j A → ∃ T, fromBlocksIdentity j T = Z
   | 0, _, _, _, _ => ⟨0, Matrix.ext fun i => i.elim0⟩
   | j + 1, Z, m, A, h => by
     obtain ⟨s, T, rfl⟩ := detEqFromCols (g₁ := g * j) (r₁ := r * j) a.l.extInProof_9 m h
     obtain ⟨T', rfl⟩ := zIdentity_22 j s ((addIff_5 s T).1 m).1 _ (aIdentity_17 ((addIffEq a.l.extInProof_9 s T m).symm.trans h)).1
     exact ⟨Fin.snoc T' T, congrArg₂ boundedDegreeMembership (congrArg _ (Fin.init_snoc ..)) (Fin.snoc_last ..)⟩
-theorem detLog : ∃ 𝔨, ∀ Z, OptimalSubvarieties.IntegralIdentityLogCondition 𝔨 Z ↔ Z ∈ detEqUniv (g * j) (r * j) ∧ ∃ T, fromBlocksIdentity j T = Z := by
+theorem detLog : ∃ 𝔨, ∀ Z, OptimalSubvarieties.IntegralIdentityLogCondition 𝔨 Z ↔ Z ∈ upperLeftSiegelDomain (g * j) (r * j) ∧ ∃ T, fromBlocksIdentity j T = Z := by
   obtain ⟨𝔭, h, h'⟩ := (a.l.extInProof_3 (g * j) (r * j)).2.1
   refine ⟨𝔭 ⊓ lieSubalgebraOfSubalgebra ℚ _ (submoduleInProof_8 ℚ j).range, fun Z => ⟨fun o => ?_, ?_⟩⟩
   · obtain ⟨A, e⟩ := (Submodule.span_le (p := LinearMap.range (submoduleInProof_8 ℂ j).toLinearMap)).2 (by
@@ -180,8 +180,8 @@ theorem up {𝔩 : Lie (g + r)} (o : ∀ i, OptimalSubvarieties.SubSubmoduleCond
       rw [map_smul, (p i _).1, inv_smul_smul₀ f4]; rfl
   rwa [Submodule.map_comp, Submodule.map_comap_eq_of_le (k2Impl.trans LinearMap.map_le_range), ← integralBoundIdentity_3, finrank_matrix, finrank_self,
     Fintype.card_fin, mul_one, ← sq] at this
-theorem coeffMembershipOfRealGt (m : ∀ i, T i ∈ detEqUniv g r) : ofRealIdentity (rankLeMinpoly (fromBlocksIdentity j T)) = isPullbackSpec ℝ j fun i => ofRealIdentity (rankLeMinpoly (T i)) := by
-  have e : ∀ g r, ∀ T ∈ detEqUniv g r, coeffMembership (grImpl T) = (ofRealIdentity (rankLeMinpoly T)).map ofReal := fun g r T h => by
+theorem coeffMembershipOfRealGt (m : ∀ i, T i ∈ upperLeftSiegelDomain g r) : ofRealIdentity (rankLeMinpoly (fromBlocksIdentity j T)) = isPullbackSpec ℝ j fun i => ofRealIdentity (rankLeMinpoly (T i)) := by
+  have e : ∀ g r, ∀ T ∈ upperLeftSiegelDomain g r, coeffMembership (grImpl T) = (ofRealIdentity (rankLeMinpoly T)).map ofReal := fun g r T h => by
     rw [(a.l.extInProof_9 g r T h).2.2.1]
     exact ((a.l.extInProof_7 g r).1 ℂ _ 0 0 _ 0 _ 0 _ 0).2.2.1
   refine Matrix.map_injective ofReal_injective ?_

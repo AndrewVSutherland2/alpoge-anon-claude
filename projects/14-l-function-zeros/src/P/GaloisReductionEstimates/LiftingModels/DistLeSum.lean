@@ -51,7 +51,7 @@ theorem distLeSum_4 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTe
         ∑ α, (t α : ℝ) * (2 * binEntropyBound (sc.τ / 4) sc.T) := by
   obtain ⟨hfin, hcardTImpl⟩ := rangeBound_36 K
   letI : Fintype p.1.ι.range := Fintype.ofFinite _
-  have differentiableOnEqExp : Real.log (Fintype.card p.1.ι.range) ≤ sc.T := by
+  have argumentInProof_397 : Real.log (Fintype.card p.1.ι.range) ≤ sc.T := by
     rw [Fintype.card_eq_nat_card]
     exact (Real.log_le_self (Nat.cast_nonneg _)).trans hcardTImpl
   have hT0Impl : (0 : ℝ) < sc.T := by linarith [sc.tEqLeSelfPowLe]
@@ -84,7 +84,7 @@ theorem distLeSum_4 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTe
       funext fun o => propext (not_congr Subtype.ext_iff)
     rw [e]
     exact posBound_5 hG α
-  refine distLeMul_3 _ (hfunImpl Z₁ fun o o' hX hW => ?_) (hfunImpl Z₂ fun o o' hX hW => ?_) hpr hτ2 differentiableOnEqExp
+  refine distLeMul_3 _ (hfunImpl Z₁ fun o o' hX hW => ?_) (hfunImpl Z₂ fun o o' hX hW => ?_) hpr hτ2 argumentInProof_397
   · have hs : submoduleExpIdentity w X pos W (pos α) o = submoduleExpIdentity w X pos W (pos α) o' := by
       unfold submoduleExpIdentity
       split

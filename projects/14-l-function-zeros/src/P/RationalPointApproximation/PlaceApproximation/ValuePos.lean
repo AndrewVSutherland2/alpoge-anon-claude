@@ -77,7 +77,7 @@ theorem aevalIdentityBound_22 (S : ∀ p : valuationSubringInProof L, LamDenseIs
   unfold HsImpl
   linarith [hy.ht]
 
-theorem logBound_494 {R R' δ₀ A : ℝ} (hR : 1 ≤ R) (hδ₀ : 0 < δ₀) (memComplSingletonIff : 20 * δ₀ ≤ 1) (hA : 1 ≤ A) (hR1 : 1 ≤ R')
+theorem logBound_494 {R R' δ₀ A : ℝ} (hR : 1 ≤ R) (hδ₀ : 0 < δ₀) (argumentInProof_436 : 20 * δ₀ ≤ 1) (hA : 1 ≤ A) (hR1 : 1 ≤ R')
     (hR' : R' ≤ 3 * R) :
     R' * Real.log (2 * R' / (δ₀ / A)) ≤ 6 * (R * Real.log (R * A / δ₀) ^ 2) := by
   have hRA : 1 ≤ R * A := by nlinarith
@@ -110,7 +110,7 @@ theorem logBound_494 {R R' δ₀ A : ℝ} (hR : 1 ≤ R) (hδ₀ : 0 < δ₀) (m
         have := mul_le_mul_of_nonneg_left hq (by linarith : (0 : ℝ) ≤ R)
         linarith
 
-theorem logBound_502 {R R₂ δ₀ Θ W : ℝ} (hR : 1 ≤ R) (hδ₀ : 0 < δ₀) (memComplSingletonIff : 20 * δ₀ ≤ 1) (hΘ : 0 ≤ Θ)
+theorem logBound_502 {R R₂ δ₀ Θ W : ℝ} (hR : 1 ≤ R) (hδ₀ : 0 < δ₀) (argumentInProof_436 : 20 * δ₀ ≤ 1) (hΘ : 0 ≤ Θ)
     (hW : 0 ≤ W) (hR1 : 1 ≤ R₂) (hR₂ : R₂ ≤ 6 * R) :
     R₂ * Real.log (2 * R₂ * (1 + Θ)) ^ 2 ≤ 6 * (R * Real.log (R * (1 + Θ + W) / δ₀) ^ 2) := by
   have hpos : 0 < 2 * R₂ * (1 + Θ) := by positivity
@@ -163,7 +163,7 @@ theorem LamDenseIsDenseLamData.valuePos_84 : ∃ C : ℝ, 0 < C ∧ ∀ (h : Sub
   have hValuationEqZeroLtIff : 0 < δ := by rw [hAddIdentity_8]; exact div_pos hδ₀ (by linarith)
   have hMulEqResidue : δ * (1 + Θ + W) = δ₀ := by rw [hAddIdentity_8]; exact div_mul_cancel₀ δ₀ (by linarith)
   have hPowEqLeSelfPow_2 : δ ≤ δ₀ := by rw [hAddIdentity_8]; exact div_le_self hδ₀.le hA
-  have memComplSingletonIff : 20 * δ₀ ≤ 1 := by nlinarith
+  have argumentInProof_436 : 20 * δ₀ ≤ 1 := by nlinarith
   have hMulIdentity_196 : δ₀ * Θ ≤ 1 / 20 := by nlinarith
   have h4 : ∀ x : ℝ, x ≤ W → 4 * δ * (Θ + x) ≤ 4 * δ₀ := by
     intro x hx
@@ -197,15 +197,15 @@ theorem LamDenseIsDenseLamData.valuePos_84 : ∃ C : ℝ, 0 < C ∧ ∀ (h : Sub
       ∑ p ∈ cn ∪ isAdicCompleteIdeal, h.logCard p * (S p).b yp (ν.n p) + ∑ p ∈ cn ∪ isAdicCompleteIdeal, h.logCard p * (S p).b submoduleSubfield_4 (ν.n p) := by
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun p _ => mul_add _ _ _
-  have hE1 := AmSumUnionTheory.logBound_494 (R' := R + 2 * δ) hR hδ₀ memComplSingletonIff hA (by linarith only [hR, hValuationEqZeroLtIff])
-    (by linarith only [hR, hPowEqLeSelfPow_2, memComplSingletonIff])
+  have hE1 := AmSumUnionTheory.logBound_494 (R' := R + 2 * δ) hR hδ₀ argumentInProof_436 hA (by linarith only [hR, hValuationEqZeroLtIff])
+    (by linarith only [hR, hPowEqLeSelfPow_2, argumentInProof_436])
   rw [← hAddIdentity_8] at hE1
   have hPowBoundEqZero := mul_le_mul_of_nonneg_left hE1 hAlgebraMapLeT
   have symNeZero_2 : ν.DsImpl (maxMatrix ⊞₂ yb).shiftByNegFirstMoment ≤ B₁ + B₂ -
       ∑ p ∈ cn ∪ isAdicCompleteIdeal, h.logCard p * ((S p).b yp (ν.n p) + (S p).b submoduleSubfield_4 (ν.n p)) +
         ((6 * submoduleExt + 12) * algebraMapInProof * R * Real.log (R * (1 + Θ + W) / δ₀) ^ 2 + 10) := by
     have t := h4 _ hUnivIdentity_5
-    linarith only [hMaxMatrixIdentity_2, hBoxIdentity_11, hMatrixIdentity_220, hAmInProof, t, hSuppIdentityIdentity_4, hSuppIdentityIdentity_2, Hyp, hUnionIdentity_11, hsplit, hPowBoundEqZero, hMulIdentity_196, memComplSingletonIff, hℓ, hDecIdentity]
+    linarith only [hMaxMatrixIdentity_2, hBoxIdentity_11, hMatrixIdentity_220, hAmInProof, t, hSuppIdentityIdentity_4, hSuppIdentityIdentity_2, Hyp, hUnionIdentity_11, hsplit, hPowBoundEqZero, hMulIdentity_196, argumentInProof_436, hℓ, hDecIdentity]
   have r1 : h.IsRat (maxMatrix ⊞₂ yb).shiftByNegFirstMoment (2 * R + 8 * δ) (h.heightImpl (maxMatrix ⊞₂ yb)) :=
     IntegralNonposBasicTheory.mono (IntegralNonposBasicTheory.isMaximalIffAlgebraMap (IntegralNonposBasicTheory.piFiniteIccLe h.toExt relIntermediateField bindEqAlgebraMap) (StepCondition.box ⟨elimInProof_8.2.1, elimInProof_8.2.2⟩ ⟨bM.2.1, bM.2.2⟩))
       (by linarith only [wLeCen]) le_rfl
@@ -238,11 +238,11 @@ theorem LamDenseIsDenseLamData.valuePos_84 : ∃ C : ℝ, 0 < C ∧ ∀ (h : Sub
     linarith only [t, finsuppSingle_53]
   have fl := (hRangeFilterMembership h algebraMapInProof m0 hL c S (cn ∪ isAdicCompleteIdeal) (q ⊞₂ z).shiftByNegFirstMoment (4 * R + 24 * δ) _ addBound (by linarith only [hR, hValuationEqZeroLtIff]) hfl).1
   rw [← hFinitePlace_23] at fl
-  have hF := AmSumUnionTheory.logBound_502 (R₂ := 4 * R + 24 * δ) (W := W) hR hδ₀ memComplSingletonIff hΘ hW
-    (by linarith only [hR, hValuationEqZeroLtIff]) (by linarith only [hR, hPowEqLeSelfPow_2, memComplSingletonIff])
+  have hF := AmSumUnionTheory.logBound_502 (R₂ := 4 * R + 24 * δ) (W := W) hR hδ₀ argumentInProof_436 hΘ hW
+    (by linarith only [hR, hValuationEqZeroLtIff]) (by linarith only [hR, hPowEqLeSelfPow_2, argumentInProof_436])
   have hF' := mul_le_mul_of_nonneg_left hF (by positivity : (0 : ℝ) ≤ submoduleExt * algebraMapInProof)
-  have hE2Impl := AmSumUnionTheory.logBound_494 (R' := 2 * R + 8 * δ + 2 * δ) hR hδ₀ memComplSingletonIff hA
-    (by linarith only [hR, hValuationEqZeroLtIff]) (by linarith only [hR, hPowEqLeSelfPow_2, memComplSingletonIff])
+  have hE2Impl := AmSumUnionTheory.logBound_494 (R' := 2 * R + 8 * δ + 2 * δ) hR hδ₀ argumentInProof_436 hA
+    (by linarith only [hR, hValuationEqZeroLtIff]) (by linarith only [hR, hPowEqLeSelfPow_2, argumentInProof_436])
   rw [← hAddIdentity_8] at hE2Impl
   have powBoundInProof_1964 := mul_le_mul_of_nonneg_left hE2Impl hAlgebraMapLeT
   have hWLePow : ∑ p ∈ cn ∪ isAdicCompleteIdeal, h.logCard p * dist (hPadicAlgCl_20.n p) L2Point.o ≤ W := by
@@ -266,6 +266,6 @@ theorem LamDenseIsDenseLamData.valuePos_84 : ∃ C : ℝ, 0 < C ∧ ∀ (h : Sub
   · rw [AevalIdentityArithmeticAction, hSuppIdentityIdentity_3]
     ring
   · have t := h4 _ hWLePow
-    linarith only [fl, hF', RowMatrixCondition, hAmInProof_4, hBoxIdentity_12, hAmInProof_3, hAmInProof_2, t, hSumIdentityIdentity_7, hUnionIdentity_12, powBoundInProof_1964, hℓ, hDecIdentity, hMulIdentity_196, memComplSingletonIff]
+    linarith only [fl, hF', RowMatrixCondition, hAmInProof_4, hBoxIdentity_12, hAmInProof_3, hAmInProof_2, t, hSumIdentityIdentity_7, hUnionIdentity_12, powBoundInProof_1964, hℓ, hDecIdentity, hMulIdentity_196, argumentInProof_436]
 
 end ArtinLSeries

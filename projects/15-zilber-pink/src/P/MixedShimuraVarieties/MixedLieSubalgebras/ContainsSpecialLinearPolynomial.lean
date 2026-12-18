@@ -126,8 +126,8 @@ theorem containsSpecialLinearPolynomial (a : SubmoduleFrameSubalgebraEmbGraphDat
   obtain ⟨P₁, q1Impl, q2Impl⟩ := submoduleMembership_114 a h c0
   have t := (finrankIdentity_2 g).2 _ m.2.1
   have A : ∀ {y}, y ≤ R → Le 0 (E 3 R) y := fun l => .subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 3 l)
-  have n1 : Le 0 (E 3 R) 1 := .ackBound
-  have n2Impl : Le 0 (E 3 R) 2 := .ackBound
+  have n1 : Le 0 (E 3 R) 1 := .of_le_65536
+  have n2Impl : Le 0 (E 3 R) 2 := .of_le_65536
   have up : ∀ {k y}, Le k (E 3 R) y → k ≤ 99 → y ≤ E 9 R := fun l o => SiegelOptimalBounds.up (SiegelOptimalBounds.polynomialIdentity_2 hR (l.mono o))
   have g1 : subringMvPolynomial (E 9 R) P₁ := impCastLe (signIdentity_3 (x := R) P₁ fun k i => by
     obtain ⟨p, q, o⟩ := q1Impl k i
@@ -136,7 +136,7 @@ theorem containsSpecialLinearPolynomial (a : SubmoduleFrameSubalgebraEmbGraphDat
     have := (denIsIntegral R (algebraMap ℚ ℂ (b i p q)) ⟨Q, oneMemPow, powBoundInProof, oneBound, (Polynomial.aeval_algebraMap_apply ℂ _ Q).trans
       ((congrArg _ mulBoundInProof_4).trans (map_zero _))⟩).1
     rw [map_intCast, Complex.norm_intCast] at this
-    rw [o]; exact_mod_cast this) (up (ad (evalGtIdentity (A s2.2.1.1).primrecGtFactorial (evalIdentity_4 (ad (A le_rfl) n1) (A s2.2.1.1))) (ad (A le_rfl) n1)) (by norm_num))
+    rw [o]; exact_mod_cast this) (up (ad (evalGtIdentity (A s2.2.1.1).factorial (evalIdentity_4 (ad (A le_rfl) n1) (A s2.2.1.1))) (ad (A le_rfl) n1)) (by norm_num))
   have g2 := impCastLe u (SiegelOptimalBounds.rBound 9 R)
   have cg : Le 2 (E 3 R) (Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g)) := (evalGtIdentity (ad (A hg) (A hg)) (ad (A hg) (A hg))).lamInProof_2 (by simp)
   have ce : Le 1 (E 3 R) (Fintype.card (Fin DsImpl.n ⊕ Fin D.n)) := (ad (A s2.2.1.1) (A s1.2.1.1)).lamInProof_2 (by simp)

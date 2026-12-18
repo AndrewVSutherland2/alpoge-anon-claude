@@ -7,7 +7,7 @@ noncomputable section
 namespace MixedShimura.ModelSequenceOfBlowupsCondition
 open Matrix Complex PureShimura Filter Topology Module SubmoduleFinAttributeCandData MixedShimura.L
 open SiegelModularVarieties (Pt matrixInProof_37 grpOver)
-open OptimalSubvarieties (rankLeMinpoly detEqUniv vEqZero)
+open OptimalSubvarieties (rankLeMinpoly upperLeftSiegelDomain vEqZero)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ} {T T' Y Y' : Pt (g + r)} {B : SubmoduleFinAttributeCandData g} {x : B.P r}
 
@@ -47,9 +47,9 @@ theorem insertLeSpan (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonica
   have iY : Function.Injective Y := (injective_iff_map_eq_zero Y).2 fun w e => funext (Fintype.linearIndependent_iff.1 ind w e)
   replace rtImpl : ∀ w ∈ Ω, ValuationSubmonoidCondition x.1 (Φ w) (Y w) := rtImpl
   let ω := Function.invFunOn Φ Ω
-  have w1Impl : ∀ T ∈ detEqUniv g r, ω T ∈ Ω ∧ Φ (ω T) = T := fun T m => Function.invFunOn_pos ((im.trans q2Impl).ge m)
-  have w2Impl : ∀ T ∈ detEqUniv g r, ValuationSubmonoidCondition x.1 T (Y (ω T)) := fun T m => by simpa only [(w1Impl T m).2] using rtImpl _ (w1Impl T m).1
-  have submoduleExpSym : ∀ w ∈ Ω, Φ w ∈ detEqUniv g r ∧ ω (Φ w) = w := fun w m =>
+  have w1Impl : ∀ T ∈ upperLeftSiegelDomain g r, ω T ∈ Ω ∧ Φ (ω T) = T := fun T m => Function.invFunOn_pos ((im.trans q2Impl).ge m)
+  have w2Impl : ∀ T ∈ upperLeftSiegelDomain g r, ValuationSubmonoidCondition x.1 T (Y (ω T)) := fun T m => by simpa only [(w1Impl T m).2] using rtImpl _ (w1Impl T m).1
+  have submoduleExpSym : ∀ w ∈ Ω, Φ w ∈ upperLeftSiegelDomain g r ∧ ω (Φ w) = w := fun w m =>
     have := (im.trans q2Impl).le ⟨w, m, rfl⟩
     ⟨this, iY ((w2Impl _ this).toPIdentity d (rtImpl w m))⟩
   obtain ⟨b, -, s⟩ := AdelicGaloisAction.arithmeticActionSubring.rangeInclusionIdentity B.singleIdentity_6

@@ -7,7 +7,7 @@ noncomputable section
 namespace MixedShimura.SiegelModel
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S Set
 open SiegelModularVarieties (matrixSymplecticGroup SubringIsHomogeneousOneData pNeEval ofRealIdentity ComplexStructureFacts Pt)
-open OptimalSubvarieties (analyticAtIdentity bkImpl mulMembership coeffMembership matrixInProof_12 detEqUniv rankLeMinpoly morGt ssImpl SubringSubalgebraCondition CharZeroSymplecticGroupCondition MorGtIsSymmCondition DetMatrixCondition subringInProof_9 subalgebraInProof_3)
+open OptimalSubvarieties (analyticAtIdentity bkImpl mulMembership coeffMembership matrixInProof_12 upperLeftSiegelDomain rankLeMinpoly morGt ssImpl SubringSubalgebraCondition CharZeroSymplecticGroupCondition MorGtIsSymmCondition DetMatrixCondition subringInProof_9 subalgebraInProof_3)
 open NormedSpace (exp)
 variable {n g r : ℕ} {𝔲 : OptimalSubvarieties.Sub r} {D : Datum n} {ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} {τ τ₀ : Pt g} {x y y₀ v t : MatrixMvPolynomialCondition n ℝ} {s μ μ₀ : MatrixMvPolynomialCondition n ℂ}
   {T T₀ : Pt (g + r)} {γ γ' : matrixSymplecticGroup g ℝ} {p p' : matrixSymplecticGroup (g + r) ℝ} {a a' : FlipCondition n ℝ} {b : subringInProof_9 g r ℝ} {c : subalgebraInProof_3 r ℝ}
@@ -64,7 +64,7 @@ theorem blockMapIdentity_6 (x y : MatrixMvPolynomialCondition n ℝ) : blockMap 
   obtain ⟨_, _, _, _, -, -, e⟩ := P.ex M x
   obtain ⟨_, _, _, _, -, -, e'⟩ := P.ex M y
   simp only [blockMap, LinearMap.coe_mk, AddHom.coe_mk, P.addIdentity_301 M e e', e, e', coeffMembershipEqA M]
-theorem isSymmOneUnivIdentity (h : SubRelCondition D y) (q : τ ∈ pNeEval g) (e : blockMap ρ y = (2 : ℝ)⁻¹ • ofRealIdentity τ) : PosDefCondition ρ τ y := by
+theorem isSymmOneUnivIdentity (h : Pure D y) (q : τ ∈ pNeEval g) (e : blockMap ρ y = (2 : ℝ)⁻¹ • ofRealIdentity τ) : PosDefCondition ρ τ y := by
   obtain ⟨c, a, u⟩ := (P.g0Impl M).1 h.1
   obtain ⟨z, w⟩ := P.gEqInl M (0 : ℝ) spanIdentity_13 0 isSymm_one
   have := P.addIdentity_301 M u w
@@ -96,10 +96,10 @@ theorem renameEqCoeff (h₀ : PosDefCondition ρ τ₀ y₀) : y ∈ affineHeigh
     ((l g).2.2.1.const_smul (2 : ℝ)⁻¹))).subset_connectedComponentIn ⟨τ₀, h₀.1, f h₀⟩ ?_ ⟨τ, h.1, f h⟩
   rintro _ ⟨τ, q, rfl⟩
   obtain ⟨y, h⟩ := P.existsTransposeSmulSmulMulAssoc M l q
-  exact (congrArg (SubRelCondition D) (f h)).mpr (P.appIdentity_4 M l h)
+  exact (congrArg (Pure D) (f h)).mpr (P.appIdentity_4 M l h)
 variable (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition)
 include NumberFieldValuationCondition
-theorem centerInvariant (q : T ∈ detEqUniv g r) (h : LstSubgroupCondition D ρ T μ) : ComplexStructureMatches ρ T μ := by
+theorem centerInvariant (q : T ∈ upperLeftSiegelDomain g r) (h : LstSubgroupCondition D ρ T μ) : ComplexStructureMatches ρ T μ := by
   obtain ⟨y, v, s, h, ev, mvPolynomialSubring, rfl⟩ := h
   have argInProof : finrankLeMinpoly ρ ℂ (comapIdentity y) = analyticAtIdentity 0 ((2 : ℂ)⁻¹ • matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) 0 0 := by
     rw [comapIdentityEqOfRealHom_3, h.2, mulIdentitySurjectiveEq, bIdentity_2 M]; exact ⟨by simp, by ext; simp [matrixInProof_12], by simp, by simp⟩
@@ -119,7 +119,7 @@ theorem co (h : ComplexStructureMatches ρ T μ) : LstSubgroupCondition D ρ T �
   obtain ⟨s, c⟩ := P.gEqInl M (0 : ℂ) spanIdentity_13 0 ((M3Impl g r).1 T h.1).2.1
   exact ⟨y, v, s, a, b, c, P.injectiveInProof_85 (smul_right_injective _ (mul_ne_zero two_ne_zero I_ne_zero)
     (h.2.symm.trans (P.centerInvariant M l NumberFieldValuationCondition h.1 ⟨y, v, s, a, b, c, rfl⟩).2))⟩
-theorem pts (h₀ : ComplexStructureMatches ρ T₀ μ₀) : μ₀ ∈ pts D ∧ ∀ μ, μ ∈ hermitianDomain D μ₀ ↔ ∃ T, ComplexStructureMatches ρ T μ := by
+theorem mem_periodPoints_and_hermitianDomain_iff (h₀ : ComplexStructureMatches ρ T₀ μ₀) : μ₀ ∈ periodPoints D ∧ ∀ μ, μ ∈ hermitianDomain D μ₀ ↔ ∃ T, ComplexStructureMatches ρ T μ := by
   obtain ⟨y₀, v₀, s₀, h, hvImpl, hs, rfl⟩ := P.co M l M3Impl NumberFieldValuationCondition h₀
   have u := (P.cartanMatrixIdentity M).2 ⟨_, hvImpl⟩
   have w := (P.univIdentity_2 M).2 ⟨_, hs⟩
@@ -133,5 +133,5 @@ theorem pts (h₀ : ComplexStructureMatches ρ T₀ μ₀) : μ₀ ∈ pts D ∧
   · obtain ⟨y, v, s, a, b, c, rfl⟩ := P.co M l M3Impl NumberFieldValuationCondition q
     exact ⟨y, (P.renameEqCoeff M l h).2 ⟨_, a⟩, v, (P.cartanMatrixIdentity M).2 ⟨_, b⟩, s, (P.univIdentity_2 M).2 ⟨_, c⟩, rfl⟩
 end PbImpl
-theorem pts (A : SubmoduleFrameSubalgebraEmbGraphData) : FamIsAlgClosedCondition := fun _ _ _ _ _ _ _ _ P h => P.pts A.l.extInProof_7 A.G.f.coefficientNormInProof_4 A.l.extInProof_8 A.l.extInProof_9 h
+theorem mem_periodPoints_and_domain_iff (A : SubmoduleFrameSubalgebraEmbGraphData) : FamIsAlgClosedCondition := fun _ _ _ _ _ _ _ _ P h => P.mem_periodPoints_and_hermitianDomain_iff A.l.extInProof_7 A.G.f.coefficientNormInProof_4 A.l.extInProof_8 A.l.extInProof_9 h
 end MixedShimura.SiegelModel

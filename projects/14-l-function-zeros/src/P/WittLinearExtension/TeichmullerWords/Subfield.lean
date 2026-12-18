@@ -10,7 +10,7 @@ public import P.ResidueGeometry.GroupActionModules.FrangeAct
 public import P.ResidueGeometry.GroupActionModules.GroupWithZeroEqZeroOrUnit
 public import P.ResidueGeometry.GroupActionModules.RhsHl
 public import P.ResidueGeometry.GroupActionModules.MonoidAlgebraMapDomainAdd
-public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
+public import P.CellFunctionalCalculus.CellStabilisers.SystemEndAlgebra
 public import P.WittLinearExtension.TeichmullerWords.PowMembership
 
 @[expose] public section

@@ -164,7 +164,7 @@ theorem uEqToLex [NoZeroDivisors A] [CharZero A] : ∃ X : Matrix (Fin N) (Fin n
 end
 end
 
-open K (mulIdentity CsImpl valuationSubringInProof MvPolynomialCarrier_3 logDet submoduleInProof_4 IsAlgebraicCoeffCondition sAImpl monoMvPolynomial Sc aMembership_2 subgroupEquivEval)
+open K (mulIdentity CsImpl valuationSubringInProof MvPolynomialCarrier_3 logDet submoduleInProof_4 IsAlgebraicCoeffCondition sAImpl monoMvPolynomial Sc aMembership_2 le_seq_of_le)
 open GradedRingModels (subgroupInProof SubgroupMatRangeMatData Is AlgebraicNumbersImpl)
 open M (inlEqPow modelInProof_2 GeneralPositionImpl submoduleAddSubmonoid SubringMonoCondition)
 structure filterInProof_5 (F : ℕ → ℕ) : Prop where
@@ -240,11 +240,11 @@ theorem algebraicNumbersIdentity_16 (hx : a.subalgebraInProof x) (R : ℕ) {p : 
     simp only [← μ.2, map_prod, map_pow, matrixIffPow.1 (m.z1Impl _) s x, mul_pow, pow_one, Finset.prod_mul_distrib,
       Finset.prod_pow_eq_pow_sum]
   choose φ hφ using fun μ => (T.rangeIff _).2 ⟨_, _, _, dg μ, matrixInProof_543 (matrixInProof_593 a) μ.1.1.1, rfl⟩
-  have finsuppStrictBound : ∀ e, T.ι ((m.z (a.I 0) * m.J a.I) ^ e) ≠ 0 := fun e => by rw [map_pow]; exact pow_ne_zero _ (valueNeZero_333 hx)
+  have argumentInProof_399 : ∀ e, T.ι ((m.z (a.I 0) * m.J a.I) ^ e) ≠ 0 := fun e => by rw [map_pow]; exact pow_ne_zero _ (valueNeZero_333 hx)
   refine ⟨φ, fun x h μ => ?_, ?_⟩
   · have e : T.ev x ((m.z (a.I 0) * m.J a.I) ^ μ.1.1.1) ≠ 0 := by rw [map_pow]; exact pow_ne_zero _ h
     refine ⟨_, _, Finset.prod_induction _ (· ∈ T.aevalEqU m.Γ) (fun _ _ => mulMembership_27) mapOneSubgroupMem fun j _ => powMembership_23 (P.fMembership_2 j) _, _,
-      powMembership_23 (mulMembership_27 (P.fMembership_2 _) (m.matrixMorGt _)) _, dg μ, matrixInProof_543 (matrixInProof_593 a) _, e, by rw [hφ, div_mul_cancel₀ _ (finsuppStrictBound _)],
+      powMembership_23 (mulMembership_27 (P.fMembership_2 _) (m.matrixMorGt _)) _, dg μ, matrixInProof_543 (matrixInProof_593 a) _, e, by rw [hφ, div_mul_cancel₀ _ (argumentInProof_399 _)],
       (eq_div_iff e).1 ?_⟩
     simp only [valuationStrictBound, map_prod, map_pow, map_mul, hp, inlEqPow]
   rintro f ⟨e, le, Φ, fx, -, d, q⟩
@@ -264,7 +264,7 @@ theorem algebraicNumbersIdentity_16 (hx : a.subalgebraInProof x) (R : ℕ) {p : 
       (Finset.mem_univ j)).trans_eq s).trans (Nat.mul_le_mul_right _ le))⟩), s.trans (mul_comm _ _)⟩, rfl, fun _ => rfl⟩
   refine ⟨fun μ' => ∑ ν ∈ Q.support with μ ν = μ', Q.coeff ν, Eq.trans (T.φ.injective ?_)
     ((Finset.sum_fiberwise Q.support μ fun ν => algebraicNumbers_7 T (Q.coeff ν) * φ (μ ν)).symm.trans (Finset.sum_congr rfl fun μ' _ => ?_))⟩
-  · rw [← map_pow, ← eq_div_iff (finsuppStrictBound e)] at q
+  · rw [← map_pow, ← eq_div_iff (argumentInProof_399 e)] at q
     rw [q, MvPolynomial.aeval_def, MvPolynomial.eval₂_eq', map_sum, map_sum, Finset.sum_div]
     refine Finset.sum_congr rfl fun ν h => ?_
     rw [map_mul, map_mul, algebraicNumbersEqAlgebraMap_2, hφ, h1 ν h, mul_div_assoc, Finset.prod_congr rfl fun j _ => congrArg (m.z j ^ ·) (h2 ν h j)]
@@ -334,7 +334,7 @@ variable {F : ℕ → ℕ} (H : filterInProof_5 F) {T : subgroupInProof} {m : T.
 theorem rBound_26 (h : Fintype.card κ ≤ R) : contDiffAtEqFderiv ℂ (κ → ℂ) ≤ R := ((Fintype.card_prod κ Unit).trans (mul_one _)).trans_le h
 theorem algebraMapNeZero (b : IsLarge R) {k : ℕ} (h : k ≤ R) (i : ℕ) : mulIdentity (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity i)) k 0 := ⟨h.trans ((monoMvPolynomial H.g b).up (Nat.zero_le i))⟩
 theorem matrixEqN (b : IsLarge R) (k i : ℕ) {j : ℕ} [mulIdentity (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity 0)) k j] (l : j ≤ 9 := by decide) :
-    mulIdentity (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity (i + 1))) k 0 := ⟨((subgroupEquivEval (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity 0)) k 9 l).trans (H.g.le R)).trans ((monoMvPolynomial H.g b).up (Nat.le_add_left 1 i))⟩
+    mulIdentity (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity (i + 1))) k 0 := ⟨((le_seq_of_le (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity 0)) k 9 l).trans (H.g.le R)).trans ((monoMvPolynomial H.g b).up (Nat.le_add_left 1 i))⟩
 theorem polynomialMvPolynomial_3 {B : Subgroup T.G} (c : κ → AlgebraicNumbersImpl) {f : κ → T.F} {v : κ → ℂ} (h : ∀ i, Val B x (f i) (v i)) :
     Val B x (∑ i, algebraicNumbers_7 T (c i) * f i) ((fun i => (c i : ℂ)) ⬝ᵥ v) := algebraMapEqSum _ fun i => valInProof_10 (valAlgebraMap _) (h i)
 include H in
@@ -371,7 +371,7 @@ theorem spec (h0 : modelInProof_2 m R) (gp : subgroupInProof_4 ξ ε) (hx : a.su
   rw [← funext fun μ => cIdentity_3 (gp.2 _) ((idealSpan _ _ _).2 (P.valInProof_2 (v1 _ (subalgebraInProof_70 a gp.1 hx g) μ)))] at q2Impl
   generalize valuationStrictBound R (T.k * (T.n + 1) + 2) (a.I 0) p = mv at *
   obtain ⟨S, zMod_16, hBGtDep, mvPolynomialInProof_9⟩ := H.tendstoGtCoeff T m _ (modelInProof_7 h0 (u0 7)) ξ ε gp _ (Sum.elim (fun o : submoduleInProof_28 n × _ => iSqEval π a.d o.1 (φ o.2)) k)
-    (((subgroupEquivEval (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity (0 + 1))) _ 9).trans (relIntermediateField H b 1 9)).trans (monoMvPolynomial H.g b).up) (recInProof_5.2 (by
+    (((le_seq_of_le (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity (0 + 1))) _ 9).trans (relIntermediateField H b 1 9)).trans (monoMvPolynomial H.g b).up) (recInProof_5.2 (by
       rintro (⟨(_ | _) | i, μ⟩ | i)
       exacts [impAevalIff (recInProof_5.1 q1Impl μ) (monoMvPolynomial H.g b).up, impAevalIff (recInProof_5.1 q2Impl μ) (monoMvPolynomial H.g b).up, impAevalIff (H.fractionRingAlgebraMap T m _ (modelInProof_7 h0 (u0 _)) ξ ε gp n a i _ hSubalgebraEqOneSmul
         (recInProof_5.1 q1Impl μ)) ((monoMvPolynomial H.g b).succImpl 6).ge, impAevalIff (recInProof_5.1 rk i) (u0 _)]))

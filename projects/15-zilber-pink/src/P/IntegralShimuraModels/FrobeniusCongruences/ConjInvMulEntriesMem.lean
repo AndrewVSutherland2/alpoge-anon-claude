@@ -245,7 +245,7 @@ theorem torPderivGt : MatrixContainsSpecialLinearCondition_3 := fun ch tor pderi
     rw [nilConsEq_3]
     congr 1 <;> [simp; (ext; simp); (ext; simp); (ext; simp [mulVec, dotProduct])]
   have q2Impl : (2 : ℂ)⁻¹ ∈ AlgebraicNumbersImpl := AlgebraicNumbersImpl.inv_mem (natCast_mem _ 2)
-  have idealSpan_3 : ColDetAbsoluteValueColData AlgebraicNumbersImpl.toSubalgebra.toSubring (isKillingDistinct D.L ℂ) := fun _ _ => intCast_mem _ _
+  have idealSpan_3 : ColDetAbsoluteValueColData AlgebraicNumbersImpl.toSubalgebra.toSubring (killingMatrix D.L ℂ) := fun _ _ => intCast_mem _ _
   have subringMonomial : vanishingIdealMvPolynomial AlgebraicNumbersImpl.toSubalgebra.toSubring (Complex.I • comapIdentity c) := idealSpan_3.bindEqAdd (AlgebraicNumbersImpl.inv_mem idealSpan_3.det) (inv_mul_cancel₀ (detNeZero D.mem)) fun x => by
     rw [← single_one_dotProduct x (_ *ᵥ _), traceIdentity, matrixMapSmulEq, ← homogeneousComponentEqBind, e]
     refine sum_mem fun y _ => (ColDetAbsoluteValueColData.ad fun z => ?_).mul ((rangeNatDegree_23.mul fun s t => ?_).mul hTor) y y

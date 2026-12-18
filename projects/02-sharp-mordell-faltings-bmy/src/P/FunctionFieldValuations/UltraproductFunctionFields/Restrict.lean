@@ -161,12 +161,12 @@ theorem locGen (_h : ValuationData_6) : CharZeroPointCondition_10 := by
   obtain ⟨g, hg, hg'⟩ := kerEqIdeal Φ (φ.i z)
   obtain ⟨w, hw, toSubmoduleInProof_3, torZMod⟩ := restrictImpl φ hO hg.2.1
   have w1Impl := torZMod.2 hg
-  have finsuppStrictBound : w ≠ 0 := fun e => by simp [e] at w1Impl
+  have argumentInProof_399 : w ≠ 0 := fun e => by simp [e] at w1Impl
   have eg : g / Φ.f (φ.i z) * Φ.f (φ.i z) = g := div_mul_cancel₀ _ ((evalIff_8 ha).1 a0).1
   have matrixVandermondeEq : Value φ.q g (w * a) := eg ▸ mul hw ha
   have expInProof_15 : O.valuation (w * a) = O.valuation a := by rw [map_mul, w1Impl, one_mul]
   refine ⟨κ * l, w * a, mul_mem toSubmoduleInProof_3 measureInProof_2, size φ hO h₀ n₀ hκ mvPolynomialInProof ha a0 hα₀ hi₀ hβ₀
-    (div_ne_zero (mul_ne_zero mvPolynomialInProof hl.1) (mul_ne_zero finsuppStrictBound a0)) (by rw [map_div₀, map_div₀, expInProof_15]), fun f hf => ?_,
+    (div_ne_zero (mul_ne_zero mvPolynomialInProof hl.1) (mul_ne_zero argumentInProof_399 a0)) (by rw [map_div₀, map_div₀, expInProof_15]), fun f hf => ?_,
     ⟨f, (spanInProof_21 f).1 hf, by rw [h₂, map_mul, (valuationIffCoeff hO).1 he, one_mul]⟩, fun lt => ?_, ?_⟩
   · obtain ⟨e, m, h⟩ := h₁ f ((spanInProof_21 f).2 hf)
     rw [h, map_mul]

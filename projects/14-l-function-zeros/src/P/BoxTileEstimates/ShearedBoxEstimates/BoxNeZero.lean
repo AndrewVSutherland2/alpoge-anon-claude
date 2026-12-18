@@ -35,9 +35,9 @@ theorem boxGt_2 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
           ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤ (sc.T ^ c₁)⁻¹) ∧
       (∀ Z : MixedSampleSpace → Box N, IsUniformLocal Z →
         |radius ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z) ^ 2 - rangeIoi_4 sc.n st| ≤ (sc.T ^ c₁)⁻¹) ∧
-      (∀ Z : MixedSampleSpace → Box N, IsUniformLocal Z → ∀ B : FamElimInrDepNilData, B.Is Z → radius (B.top w.A.toGaussianGeometry) ^ 2 ≤ sc.T ^ 2 →
+      (∀ Z : MixedSampleSpace → Box N, IsUniformLocal Z → ∀ B : RenamedBlock, B.Is Z → radius (B.top w.A.toGaussianGeometry) ^ 2 ≤ sc.T ^ 2 →
         -(∑ α, rangeIoi_2 sc.n (st α)) - (sc.T ^ c₁)⁻¹ ≤
-          conePairing ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)) ∧
+          conePairing ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry)) ∧
       (∀ Z : MixedSampleSpace → Box N, IsUniformLocal Z →
         w.IsHomogeneousSubalgebraCondition ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z) (sc.G ^ 5) (sc.G ^ 5) (sc.T ^ c₁)⁻¹) ∧
       (∀ (Q' : σ → ℕ) [∀ α, NeZero (Q' α)], PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q' H →

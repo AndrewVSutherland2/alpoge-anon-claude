@@ -95,8 +95,8 @@ private theorem iffUnfoldMemOfPredEq (hh : 0 < h) (hη : 0 < η) {μ : ℝ} {k :
     · have : (k : ℝ) + 1 ≤ logInProof_13 η := by exact_mod_cast (by omega : k + 1 ≤ logInProof_13 η)
       linarith [expBound_44 hh hη this]
 
-private theorem oneBound_51 (i j : ℕ) (k : ℤ) : RampProfiles.logbPrimeSmul r η k₀ i j k ≤ 1 := by
-  unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+private theorem oneBound_51 (i j : ℕ) (k : ℤ) : RampProfiles.rampMatrix r η k₀ i j k ≤ 1 := by
+  unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
   have : (0 : ℝ) ≤ ((i : ℝ) + j) / r := by positivity
   split_ifs <;> first
       | exact le_refl _
@@ -104,8 +104,8 @@ private theorem oneBound_51 (i j : ℕ) (k : ℤ) : RampProfiles.logbPrimeSmul r
       | exact Real.toNNReal_le_one.mpr (by linarith)
 
 private theorem valueEqZero_710 (hr : 0 < r) (i : ℕ) {j : ℕ} (hj : r ≤ j) (k : ℤ) :
-    RampProfiles.logbPrimeSmul r η k₀ i j k = 0 := by
-  unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+    RampProfiles.rampMatrix r η k₀ i j k = 0 := by
+  unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
   have h0 : 1 - ((i : ℝ) + j) / r ≤ 0 := by
     have hr' : (0 : ℝ) < r := by exact_mod_cast hr
     rw [sub_nonpos, le_div_iff₀ hr']
@@ -118,19 +118,19 @@ private theorem valueEqZero_710 (hr : 0 < r) (i : ℕ) {j : ℕ} (hj : r ≤ j) 
       | (exfalso; omega)
 
 private theorem addBound_260 (i j : ℕ) (k : ℤ) :
-    RampProfiles.logbPrimeSmul r η k₀ i (j + 1) k ≤ RampProfiles.logbPrimeSmul r η k₀ i j k := by
-  unfold RampProfiles.logbPrimeSmul RampProfiles.subringIdentity
+    RampProfiles.rampMatrix r η k₀ i (j + 1) k ≤ RampProfiles.rampMatrix r η k₀ i j k := by
+  unfold RampProfiles.rampMatrix RampProfiles.subringIdentity
   split_ifs <;> first
       | exact le_refl _
       | exact zero_le
       | (exfalso; omega)
       | exact Real.toNNReal_le_toNNReal (by push_cast; gcongr; linarith)
 
-private theorem ceilPosDivPos (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i j : ℕ) {k : ℤ} (hk : RampProfiles.logbPrimeSmul r η k₀ i j k ≠ 0) :
+private theorem ceilPosDivPos (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i j : ℕ) {k : ℤ} (hk : RampProfiles.rampMatrix r η k₀ i j k ≠ 0) :
     RangeSubmoduleCondition η k₀ k := by
   have hE : 0 < logInProof_13 η := Int.ceil_pos.mpr (div_pos (Real.log_pos one_lt_two) hN.hValuePos_2)
   have := hN.hValueNonpos
-  unfold RampProfiles.logbPrimeSmul at hk
+  unfold RampProfiles.rampMatrix at hk
   unfold RangeSubmoduleCondition
   split_ifs at hk with h1 h2 <;> first
       | exact absurd rfl hk
@@ -186,7 +186,7 @@ private theorem subringIdentityBound_19 (hr : 1 ≤ r) (i j : ℕ) (k : ℤ) :
   field_simp
   ring
 
-private theorem matrixLeOne_4 (i j : ℕ) (k : ℤ) : matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k ≤ 1 := by
+private theorem matrixLeOne_4 (i j : ℕ) (k : ℤ) : matrixInProof_86 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) j k ≤ 1 := by
   unfold matrixInProof_86
   split_ifs <;> first
       | exact oneBound_51 i j k
@@ -194,10 +194,10 @@ private theorem matrixLeOne_4 (i j : ℕ) (k : ℤ) : matrixInProof_86 h η β r
       | exact zero_le
 
 private theorem countablePolynomialLeMul (i j : ℕ) (k : ℤ) :
-    countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k ≤ 2 * (r : ℝ≥0) := by
+    countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) j k ≤ 2 * (r : ℝ≥0) := by
   unfold countablePolynomial
   split_ifs
-  · calc (r : ℝ≥0) * RampProfiles.logbPrimeSmul r η k₀ i j k ≤ r * 1 :=
+  · calc (r : ℝ≥0) * RampProfiles.rampMatrix r η k₀ i j k ≤ r * 1 :=
         mul_le_mul_of_nonneg_left (oneBound_51 i j k) zero_le
       _ ≤ 2 * r := by rw [mul_one]; exact le_mul_of_one_le_left (zero_le) one_le_two
   · exact_mod_cast Nat.sub_le (2 * r) j
@@ -205,7 +205,7 @@ private theorem countablePolynomialLeMul (i j : ℕ) (k : ℤ) :
   · exact zero_le
 
 private theorem matrixEqZero_93 (hr : 0 < r) (i : ℕ) {j : ℕ} (hj : r ≤ j) (k : ℤ) :
-    matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k = 0 := by
+    matrixInProof_86 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) j k = 0 := by
   unfold matrixInProof_86
   split_ifs <;> first
       | rfl
@@ -213,7 +213,7 @@ private theorem matrixEqZero_93 (hr : 0 < r) (i : ℕ) {j : ℕ} (hj : r ≤ j) 
       | (exfalso; omega)
 
 private theorem countablePolynomialEqZero (hr : 0 < r) (i : ℕ) {j : ℕ} (hj : r ≤ j) (k : ℤ) :
-    countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k = 0 := by
+    countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) j k = 0 := by
   unfold countablePolynomial
   split_ifs <;> first
       | rfl
@@ -221,7 +221,7 @@ private theorem countablePolynomialEqZero (hr : 0 < r) (i : ℕ) {j : ℕ} (hj :
       | (exfalso; omega)
 
 private theorem matrixBound_161 (i j : ℕ) (k : ℤ) :
-    matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) (j + 1) k ≤ matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k := by
+    matrixInProof_86 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) (j + 1) k ≤ matrixInProof_86 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) j k := by
   unfold matrixInProof_86
   split_ifs <;> first
       | exact addBound_260 i j k
@@ -230,7 +230,7 @@ private theorem matrixBound_161 (i j : ℕ) (k : ℤ) :
       | (exfalso; omega)
 
 private theorem countablePolynomialBound (i j : ℕ) (k : ℤ) :
-    countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) (j + 1) k ≤ countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k := by
+    countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) (j + 1) k ≤ countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) j k := by
   unfold countablePolynomial
   split_ifs <;> first
       | exact mul_le_mul_of_nonneg_left (addBound_260 i j k) zero_le
@@ -240,7 +240,7 @@ private theorem countablePolynomialBound (i j : ℕ) (k : ℤ) :
       | exact_mod_cast (by omega : 2 * r - (j + 1) ≤ 2 * r - j)
 
 private theorem unfoldMatrix_10 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i j : ℕ) {k : ℤ}
-    (hk : matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k ≠ 0) : RangeSubmoduleCondition η k₀ k := by
+    (hk : matrixInProof_86 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) j k ≠ 0) : RangeSubmoduleCondition η k₀ k := by
   unfold matrixInProof_86 at hk
   split_ifs at hk <;> first
       | exact absurd rfl hk
@@ -248,7 +248,7 @@ private theorem unfoldMatrix_10 (hN : PowBoundAddBoundLamSqLeData h η β r k₀
       | assumption
 
 private theorem unfoldCountablePolynomial (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i j : ℕ) {k : ℤ}
-    (hk : countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k ≠ 0) : RangeSubmoduleCondition η k₀ k := by
+    (hk : countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) j k ≠ 0) : RangeSubmoduleCondition η k₀ k := by
   unfold countablePolynomial at hk
   split_ifs at hk <;> first
       | exact absurd rfl hk
@@ -256,14 +256,14 @@ private theorem unfoldCountablePolynomial (hN : PowBoundAddBoundLamSqLeData h η
       | assumption
 
 private theorem matrixLeCountablePolynomial (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i j : ℕ) (k : ℤ) :
-    matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k + countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) (j + 1) k ≤
-      countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k := by
+    matrixInProof_86 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) j k + countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) (j + 1) k ≤
+      countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i) j k := by
   unfold matrixInProof_86 countablePolynomial
   by_cases hI : ExpCondition_10 h η β k
   · simp only [ite_eq_left hI]
     obtain ⟨hk0Impl, hk1Impl⟩ := valuePos_266 hN hI
-    have e : ∀ m, RampProfiles.logbPrimeSmul r η k₀ i m k = RampProfiles.subringIdentity r i m k := fun m => by
-      unfold RampProfiles.logbPrimeSmul; rw [ite_eq_left ⟨hk0Impl.le, hk1Impl⟩]
+    have e : ∀ m, RampProfiles.rampMatrix r η k₀ i m k = RampProfiles.subringIdentity r i m k := fun m => by
+      unfold RampProfiles.rampMatrix; rw [ite_eq_left ⟨hk0Impl.le, hk1Impl⟩]
     simp only [e]
     exact subringIdentityBound_19 hN.hOneLeR i j k
   · simp only [ite_eq_right hI]
@@ -292,8 +292,8 @@ theorem polynomialIdentity_73 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) 
     (hp : 3 * centerScale h ≤ p * lo) (hrn : r ≤ n) (hScIdentity_5 : lo ≤ h * Real.exp (k₀ * η))
     (hIooIdentity : ∀ μ ∈ expLog_3 h η k₀, μ ∈ ArithmeticProofFramework.PrimePowerModules.windowRange p) (i : ℕ) :
     ∃ L : PolynomialAPosMeasurableCondition p n, (L.a : ℝ) = centerScale h ∧ L.lo = lo ∧ L.polynomialInProof_4 = r ∧
-      L.b = (matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η ∧
-      L.c = (countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η ∧
+      L.b = (matrixInProof_86 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η ∧
+      L.c = (countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η ∧
       MeasurableSetPolynomialCondition L (expLog_3 h η k₀) ∧ ∀ j μ, (L.c j μ : ℝ) ≤ 2 * r := by
   have hh := hN.h_pos
   have hη := hN.hValuePos_2
@@ -304,8 +304,8 @@ theorem polynomialIdentity_73 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) 
       a := (centerScale h).toNNReal
       lo := lo
       polynomialInProof_4 := r
-      b := (matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η
-      c := (countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η
+      b := (matrixInProof_86 h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η
+      c := (countablePolynomial h η β r k₀ (RampProfiles.rampMatrix r η k₀ i)).of_applyInProof h η
       a_pos := Real.toNNReal_pos.mpr ha0
       hLoBound_2 := hlo
       hMulBound_21 := by rw [hac]; exact hp

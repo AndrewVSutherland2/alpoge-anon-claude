@@ -42,7 +42,7 @@ private lemma logLeSqrt_6 {x : ℝ} (hx : 0 < x) : x * -Real.log x ≤ 2 * Real.
   rw [hl]
   nlinarith
 
-private lemma logPos_33 {om s P : ℝ} (pEqZero_2 : 0 < om) (hom1 : om ≤ 1 / 256) (hs0 : 0 < s)
+private lemma logPos_33 {om s P : ℝ} (argumentInProof_437 : 0 < om) (hom1 : om ≤ 1 / 256) (hs0 : 0 < s)
     (hs1 : s ≤ om ^ 2 / 64)
     (hSBound_16 : s ≤ om / 16384) (hP : 0 ≤ P) (hP1 : P ≤ 1) {δ : ℝ} (hδ : 0 < δ) :
     ∃ t : ℝ, 0 < t ∧ t < 1 ∧ 2 * s ^ 2 * P * -Real.log t + -Real.log (1 - t) ≤ om * logInProof_22 P + δ := by
@@ -80,7 +80,7 @@ private lemma logPos_33 {om s P : ℝ} (pEqZero_2 : 0 < om) (hom1 : om ≤ 1 / 2
     rw [h2, hφ, e]
     nlinarith
 
-private lemma logPos_34 {om s P : ℝ} (pEqZero_2 : 0 < om) (hom1 : om ≤ 1 / 256) (hs0 : 0 < s)
+private lemma logPos_34 {om s P : ℝ} (argumentInProof_437 : 0 < om) (hom1 : om ≤ 1 / 256) (hs0 : 0 < s)
     (hs1 : s ≤ om ^ 2 / 64)
     (hSBound_16 : s ≤ om / 16384) (hP : 0 ≤ P) (hP1 : P ≤ 1) {w : ℝ} (hw : 0 ≤ w)
     (hs2Impl : Real.log s ≤ (1 / om) * Real.log om) (hPs : P < s) : ∃ q : ℝ, 0 < q ∧ q < 1 ∧
@@ -89,16 +89,16 @@ private lemma logPos_34 {om s P : ℝ} (pEqZero_2 : 0 < om) (hom1 : om ≤ 1 / 2
   have hφ : logInProof_22 P = P + P * -Real.log P := by unfold logInProof_22; ring
   have hAevalIdentity_13 : 0 ≤ P * -Real.log P := mul_nonneg hP (by linarith)
   have hs1' : s ≤ 1 := by linarith
-  refine ⟨om, pEqZero_2, by linarith, ?_⟩
-  have h1 := logBound_72 pEqZero_2.le (by linarith)
+  refine ⟨om, argumentInProof_437, by linarith, ?_⟩
+  have h1 := logBound_72 argumentInProof_437.le (by linarith)
   have h2 : P * -Real.log om ≤ om * (P * -Real.log P) := by
     rcases hP.eq_or_lt with hP0 | hP0
     · subst hP0; simp
     · have h3 : Real.log P < Real.log s := Real.log_lt_log hP0 hPs
       have h4 : -Real.log om ≤ om * -Real.log P := by
         have : om * Real.log P ≤ Real.log om := by
-          have := mul_le_mul_of_nonneg_left (hs2Impl.trans' h3.le) pEqZero_2.le
-          rwa [← mul_assoc, mul_one_div_cancel pEqZero_2.ne', one_mul] at this
+          have := mul_le_mul_of_nonneg_left (hs2Impl.trans' h3.le) argumentInProof_437.le
+          rwa [← mul_assoc, mul_one_div_cancel argumentInProof_437.ne', one_mul] at this
         linarith
       have := mul_le_mul_of_nonneg_left h4 hP
       linarith
@@ -112,7 +112,7 @@ private lemma logPos_34 {om s P : ℝ} (pEqZero_2 : 0 < om) (hom1 : om ≤ 1 / 2
   rw [hφ, e4]
   linarith
 
-private lemma logPos_28 {om s P : ℝ} (pEqZero_2 : 0 < om) (hom1 : om ≤ 1 / 256) (hs0 : 0 < s)
+private lemma logPos_28 {om s P : ℝ} (argumentInProof_437 : 0 < om) (hom1 : om ≤ 1 / 256) (hs0 : 0 < s)
     (hs1 : s ≤ om ^ 2 / 64)
     (hSBound_16 : s ≤ om / 16384) (hP : 0 ≤ P) (hP1 : P ≤ 1) {w : ℝ} (hw : 0 ≤ w) (hAlgebraMapIdentity_13 : w ≤ s ^ 2) (hPs : s ≤ P) :
     ∃ q : ℝ, 0 < q ∧ q < 1 ∧
@@ -122,18 +122,18 @@ private lemma logPos_28 {om s P : ℝ} (pEqZero_2 : 0 < om) (hom1 : om ≤ 1 / 2
   have hAevalIdentity_13 : 0 ≤ P * -Real.log P := mul_nonneg hP (by linarith)
   have hs1' : s ≤ 1 := by linarith
   obtain ⟨ξ, hξ⟩ : ∃ ξ : ℝ, ξ = 2 * s ^ 2 + s := ⟨_, rfl⟩
-  have hValueNeZero_17 : 0 < ξ := by rw [hξ]; positivity
+  have argumentInProof_430 : 0 < ξ := by rw [hξ]; positivity
   have hss : s ^ 2 ≤ s := by nlinarith
   have hAlgOfSizeGt : ξ ≤ 3 * s := by rw [hξ]; linarith
-  have hValueEqZero_25 : ξ ≤ om / 4096 := by linarith
+  have argumentInProof_424 : ξ ≤ om / 4096 := by linarith
   refine ⟨1 / (1 + ξ), by positivity, by rw [div_lt_one (by linarith)]; linarith, ?_⟩
   have e1 : -Real.log (1 / (1 + ξ)) = Real.log (1 + ξ) := by rw [one_div, Real.log_inv, neg_neg]
   have e2 : -Real.log (1 - 1 / (1 + ξ)) = Real.log (1 + ξ) - Real.log ξ := by
     have : 1 - 1 / (1 + ξ) = ξ / (1 + ξ) := by field_simp; ring
-    rw [this, Real.log_div hValueNeZero_17.ne' (by linarith)]; ring
+    rw [this, Real.log_div argumentInProof_430.ne' (by linarith)]; ring
   have l1 : Real.log (1 + ξ) ≤ ξ := by
     have := Real.log_le_sub_one_of_pos (show 0 < 1 + ξ by linarith); linarith
-  have l2Impl := logLeSqrt_6 hValueNeZero_17
+  have l2Impl := logLeSqrt_6 argumentInProof_430
   have expLeNorm : Real.sqrt ξ ≤ om / 4 := by
     rw [Real.sqrt_le_left (by positivity)]
     have : 3 * s ≤ (om / 4) ^ 2 := by nlinarith
@@ -143,7 +143,7 @@ private lemma logPos_28 {om s P : ℝ} (pEqZero_2 : 0 < om) (hom1 : om ≤ 1 / 2
     have : ξ * P = 2 * s ^ 2 * P + s * P := by rw [hξ]; ring
     linarith
   have logInProof_152 : 0 ≤ Real.log (1 + ξ) - Real.log ξ := by
-    have := Real.log_le_log hValueNeZero_17 (show ξ ≤ 1 + ξ by linarith); linarith
+    have := Real.log_le_log argumentInProof_430 (show ξ ≤ 1 + ξ by linarith); linarith
   rw [e1, e2]
   have k1Impl : (2 * s ^ 2 * P + w) * (Real.log (1 + ξ) - Real.log ξ) ≤ ξ * P * (ξ + -Real.log ξ) :=
     mul_le_mul hb (by linarith) logInProof_152 (by positivity)
@@ -171,7 +171,7 @@ theorem minPosInProof (ε : ℝ) (hε : 0 < ε) (hSubMemPow : ε ≤ 1) :
       LogCondition_12 ε ((min ((ε / 256) ^ 2 / 64) (Real.exp ((1 / (ε / 256)) * Real.log (ε / 256)))) ^ 2) := by
   obtain ⟨om, hom⟩ : ∃ om : ℝ, om = ε / 256 := ⟨_, rfl⟩
   rw [← hom]
-  have pEqZero_2 : 0 < om := by rw [hom]; positivity
+  have argumentInProof_437 : 0 < om := by rw [hom]; positivity
   have hom1 : om ≤ 1 / 256 := by rw [hom]; linarith
   obtain ⟨s, hs⟩ : ∃ s : ℝ, s = min (om ^ 2 / 64) (Real.exp ((1 / om) * Real.log om)) := ⟨_, rfl⟩
   rw [← hs]
@@ -187,14 +187,14 @@ theorem minPosInProof (ε : ℝ) (hε : 0 < ε) (hSubMemPow : ε ≤ 1) :
   have hLogLeS : Real.log P ≤ 0 := Real.log_nonpos hP hP1
   have hφ : logInProof_22 P = P + P * -Real.log P := by unfold logInProof_22; ring
   have hAevalIdentity_13 : 0 ≤ P * -Real.log P := mul_nonneg hP (by linarith)
-  obtain ⟨t, ht0Impl, ht1Impl, htbImpl⟩ := logPos_33 pEqZero_2 hom1 hs0 hs1 hSBound_16 hP hP1 hδ
+  obtain ⟨t, ht0Impl, ht1Impl, htbImpl⟩ := logPos_33 argumentInProof_437 hom1 hs0 hs1 hSBound_16 hP hP1 hδ
   obtain ⟨q, hq0Impl, hq1Impl, hqb⟩ : ∃ q : ℝ, 0 < q ∧ q < 1 ∧
       P * -Real.log q + (2 * s ^ 2 * P + w) * -Real.log (1 - q) ≤ 2 * om * logInProof_22 P + 2 * om * w := by
     rcases lt_or_ge P s with hPs | hPs
-    · exact logPos_34 pEqZero_2 hom1 hs0 hs1 hSBound_16 hP hP1 hw hs2Impl hPs
-    · exact logPos_28 pEqZero_2 hom1 hs0 hs1 hSBound_16 hP hP1 hw hAlgebraMapIdentity_13 hPs
+    · exact logPos_34 argumentInProof_437 hom1 hs0 hs1 hSBound_16 hP hP1 hw hs2Impl hPs
+    · exact logPos_28 argumentInProof_437 hom1 hs0 hs1 hSBound_16 hP hP1 hw hAlgebraMapIdentity_13 hPs
   refine ⟨t, q, ht0Impl, ht1Impl, hq0Impl, hq1Impl, ?_⟩
-  have hConstantCoeffEqZero : 0 ≤ logInProof_22 P := by rw [hφ]; linarith
+  have argumentInProof_407 : 0 ≤ logInProof_22 P := by rw [hφ]; linarith
   have : 3 * ε / 256 = 3 * om := by rw [hom]; ring
   rw [this]
   have h9Impl : 0 ≤ om * logInProof_22 P := by positivity
@@ -233,19 +233,19 @@ theorem powLeMin_5 (s : ℕ) (ε : ℝ) (hSubMemPow : ε ≤ 1) (hPowStrictBound
     have h2 : (2 : ℝ) ^ 22 * (s : ℝ) ^ 2 ≤ 2 ^ N := by exact_mod_cast h2n
     calc (1 : ℝ) / 2 ^ N ≤ 1 / (2 ^ 22 * (s : ℝ) ^ 2) := one_div_le_one_div_of_le (by positivity) h2
       _ ≤ _ := h1
-  · have pEqZero_2 : 0 < ε / 256 := by positivity
-    have hL : Real.log (ε / 256) ≤    0 := Real.log_nonpos pEqZero_2.le (by linarith)
+  · have argumentInProof_437 : 0 < ε / 256 := by positivity
+    have hL : Real.log (ε / 256) ≤    0 := Real.log_nonpos argumentInProof_437.le (by linarith)
     have hinv : 1 / (ε / 256) ≤ 256   * s := by
-      rw [div_le_iff₀ pEqZero_2]; nlinarith
+      rw [div_le_iff₀ argumentInProof_437]; nlinarith
     have hprodImpl : Real.log (ε / 256) + Real.log (256 * s) = Real.log (ε * s) := by
-      rw [← Real.log_mul pEqZero_2.ne' (by positivity)]; congr 1; ring
+      rw [← Real.log_mul argumentInProof_437.ne' (by positivity)]; congr 1; ring
     have hpos : 0 ≤ Real.log (ε * s)  := Real.log_nonneg hPowStrictBound_2
     have hPowEqBy_168 : 256 * s ≤ 2 ^ (9 * s) := by
       calc 256 * s ≤ 2 ^ 8 * 2 ^ s    := Nat.mul_le_mul_left _ Nat.lt_two_pow_self.le
         _ = 2 ^ (8 + s) := (pow_add   _ _ _).symm
         _ ≤ 2 ^ (9 * s) := Nat.pow_le_pow_right (by norm_num) (by omega)
     have h9Impl : (256 : ℝ) * s ≤ 2 ^ (9 * s) := by exact_mod_cast hPowEqBy_168
-    have differentiableOnEqExp : Real.log (256 * s) ≤ 9 * s * Real.log 2 := by
+    have argumentInProof_397 : Real.log (256 * s) ≤ 9 * s * Real.log 2 := by
       calc Real.log (256 * s) ≤ Real.log (2 ^ (9 * s)) := Real.log_le_log (by positivity) h9Impl
         _ = 9 * s * Real.log 2 := by  rw [Real.log_pow]; push_cast; ring
     have hl2Impl : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)

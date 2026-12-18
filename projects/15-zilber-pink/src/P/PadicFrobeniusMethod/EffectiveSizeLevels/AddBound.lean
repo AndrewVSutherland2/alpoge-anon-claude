@@ -14,7 +14,7 @@ open E.TraceCompCommExtIffMulVecTheory (prodGt mvPolynomialIff_2 polynomialEqCas
 open IsUltrametricDist
 variable {n : ℕ} {L : LieLattice n}
 
-theorem isOpenMemTarget (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondition) (arithmeticActionIdentity_3 : SubLieCondition) (hk : (isKillingDistinct L ℚ).det ≠ 0) {F : Type} [NormedField F] [IsUltrametricDist F] [IsAlgClosed F]
+theorem isOpenMemTarget (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondition) (arithmeticActionIdentity_3 : SubLieCondition) (hk : (killingMatrix L ℚ).det ≠ 0) {F : Type} [NormedField F] [IsUltrametricDist F] [IsAlgClosed F]
     [CharZero F] {g : FlipCondition n F} (a : IsUnitCondition L g) {r : ℝ} (tendstoGtAtTop : 0 ≤ r) (hr : ∀ l : ℕ, (l + 1).Prime → r ^ l < ‖(l + 1 : F)‖)
     (h : ∀ i j, ‖(g - 1) i j‖ ≤ r) : g ∈ U L F := by
   have r1 : r < 1 := ((pow_one r).symm.trans_lt (hr 1 Nat.prime_two)).trans_le (by

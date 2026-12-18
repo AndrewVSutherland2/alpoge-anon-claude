@@ -14,7 +14,7 @@ namespace MixedShimuraBounds.commuteInProof
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S MvPolynomial
 open MixedShimura hiding toLexInProof
 open SiegelModularVarieties (Pt toLexInProof idealMvPowerSeries_2 pNeEval spanBound MatrixZModCondition univFilter_2)
-open OptimalSubvarieties (co detEqUniv ssImpl rankLeMinpoly elimAddCases Ox)
+open OptimalSubvarieties (co upperLeftSiegelDomain ssImpl rankLeMinpoly elimAddCases Ox)
 open SiegelOptimalBounds (E Le IsLarge polynomialIdentity_2 integralBoundEqMin cardLeMinpoly)
 open PureShimuraBounds.B
 variable {g M R : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))}
@@ -30,12 +30,12 @@ theorem spanBoundLeK (l : MatrixZModCondition g M 𝒯) {U} (hU : U ∈ 𝒯) (m
     (Finset.single_le_sum (f := fun i => |K i|) (fun _ _ => abs_nonneg _) (Finset.mem_univ i)))
 theorem cardFactorial_2 (h : g ≤ R) (m : M ≤ R) : Le 20 R (8 * M ^ 2 * (Fintype.card (toLexInProof g M)).factorial) := by
   rw [show Fintype.card (toLexInProof g M) = M ^ (g + g) by simp]
-  exact .mul (.mul .ackBound (.pow (.subInProof_2 m) .ackBound)) (.primrecGtFactorial (.pow (.subInProof_2 m) (.add (.subInProof_2 h) (.subInProof_2 h))))
+  exact .mul (.mul .of_le_65536 (.pow (.subInProof_2 m) .of_le_65536)) (.factorial (.pow (.subInProof_2 m) (.add (.subInProof_2 h) (.subInProof_2 h))))
 theorem ackBoundUnfoldNe {b : ℕ} (h : g ≤ R) (m : b ≤ R) : OptimalSubvarieties.MonoidSymTheory.matrixValuationSubring g b ≠ 0 ∧ Le 30 R (OptimalSubvarieties.MonoidSymTheory.matrixValuationSubring g b) :=
   have c : ∀ {j}, Le j R b := .subInProof_2 m
-  have f : Le 10 R ((1 + 2 * (b + 4 ^ g * b)) * b) := .mul (.add .ackBound (.mul .ackBound (.add c (.mul (.pow .ackBound (.subInProof_2 h)) c)))) c
+  have f : Le 10 R ((1 + 2 * (b + 4 ^ g * b)) * b) := .mul (.add .of_le_65536 (.mul .of_le_65536 (.add c (.mul (.pow .of_le_65536 (.subInProof_2 h)) c)))) c
   ⟨by unfold OptimalSubvarieties.MonoidSymTheory.matrixValuationSubring; positivity,
-    .add f.mono (.mul .ackBound (.add (.add (.add .ackBound (.mul .ackBound (.add c c))) (.add .ackBound (.mul .ackBound c))) (.mul c (.add .ackBound f.mono))))⟩
+    .add f.mono (.mul .of_le_65536 (.add (.add (.add .of_le_65536 (.mul .of_le_65536 (.add c c))) (.add .of_le_65536 (.mul .of_le_65536 c))) (.mul c (.add .of_le_65536 f.mono))))⟩
 theorem oneLeProd_2 {ι : Type} (s : Finset ι) {f : ι → ℝ} (h : ∀ i, 1 ≤ f i) : 1 ≤ ∏ i ∈ s, f i :=
   Finset.prod_induction _ (1 ≤ ·) (fun _ _ => one_le_mul_of_one_le_of_one_le) le_rfl fun i _ => h i
 

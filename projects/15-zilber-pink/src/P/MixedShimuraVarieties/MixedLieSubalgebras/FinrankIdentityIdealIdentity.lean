@@ -11,7 +11,7 @@ attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iterated
 
 theorem mulBoundInProof_14 {g R : ℕ} (hR : IsLarge R) (h : g ≤ R) : SiegelModularVarieties.N.polynomialIdentity g ≤ E 1 R := by
   have a : Le 0 R g := .subInProof_2 h
-  have n : ∀ a, a ≤ 9 → Le 0 R a := fun a h => .mvPolynomialOfNat (by omega)
+  have n : ∀ a, a ≤ 9 → Le 0 R a := fun a h => .of_le_65536' (by omega)
   have n1 := n 1 (by omega)
   have n2Impl := n 2 (by omega)
   exact SiegelOptimalBounds.integralBoundEqMin hR ((evalGtIdentity n2Impl (evalGtIdentity (evalGtIdentity (evalIdentity_4 (ad a n1) n2Impl) (evalIdentity_4 (n 4 (by omega)) a))

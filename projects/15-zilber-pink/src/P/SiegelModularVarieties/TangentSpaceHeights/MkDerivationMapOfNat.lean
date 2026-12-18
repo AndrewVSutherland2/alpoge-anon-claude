@@ -124,10 +124,10 @@ theorem algebraMapLePow_2 : CharZeroAbsoluteValueCondition_13 := by
   rw [e', map_mul, map_pow]
   refine (mul_le_mul (pow_le_pow_left₀ (v.nonneg _) h2 N) b (v.nonneg _) (by positivity)).trans ?_
   rw [← pow_add, ← pow_add, ← pow_add]
-  refine pow_le_pow_right₀ u.1 (le_trans ?_ ((Nat.mul_le_mul_right _ (le_trans (by norm_num : 4 ≤ 65536) (hN.mapDomainEqDegree 2))).trans
-    (SiegelOptimalBounds.idealLeValuationBound (hN.mapDomainEqDegree 2))))
+  refine pow_le_pow_right₀ u.1 (le_trans ?_ ((Nat.mul_le_mul_right _ (le_trans (by norm_num : 4 ≤ 65536) (hN.iteratedTower 2))).trans
+    (SiegelOptimalBounds.mul_self_le_two_pow_of_isLarge (hN.iteratedTower 2))))
   have a1 : (N + 1) ^ N ≤ iteratedTower 2 N := (Nat.pow_le_pow_left Nat.lt_two_pow_self N).trans
-    ((pow_mul 2 N N).symm.trans_le (Nat.pow_le_pow_right two_pos (SiegelOptimalBounds.idealLeValuationBound hN)))
+    ((pow_mul 2 N N).symm.trans_le (Nat.pow_le_pow_right two_pos (SiegelOptimalBounds.mul_self_le_two_pow_of_isLarge hN)))
   have a2 : 4 ^ N ≤ (N + 1) ^ N := Nat.pow_le_pow_left (le_trans (by norm_num) (hN.trans (Nat.le_succ N))) N
   have a3 := SiegelOptimalBounds.xBound 2 N
   omega

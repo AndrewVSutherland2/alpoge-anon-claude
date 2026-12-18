@@ -14,10 +14,10 @@ open GridTensorNetworks
 namespace Liouville
 
 section
-variable {Λ : Type} [Fintype Λ] [DecidableEq Λ] {pos : Λ → EuclideanPlane} {e : weierstrassCurveSubmodule → Λ}
+variable {Λ : Type} [Fintype Λ] [DecidableEq Λ] {pos : Λ → EuclideanPlane} {e : CellLeg → Λ}
 
 open Classical in
-noncomputable def liouvilleInProof_71 (e : weierstrassCurveSubmodule → Λ) : Finset (Λ × Λ) := {z | z.1 ≠ z.2 ∧ LiouvilleCondition e z.1 z.2}
+noncomputable def liouvilleInProof_71 (e : CellLeg → Λ) : Finset (Λ × Λ) := {z | z.1 ≠ z.2 ∧ LiouvilleCondition e z.1 z.2}
 
 theorem liouvilleIff {p q : Λ} : (p, q) ∈ liouvilleInProof_71 e ↔ p ≠ q ∧ LiouvilleCondition e p q := by
   simp [liouvilleInProof_71]
@@ -93,7 +93,7 @@ theorem integralBound_5 (F : Flat) (hF : F.MemUnivCondition) (hF' : F.IsPositive
     (l : ι → LabelledTensor EuclideanPlane) (hl : ∀ i v, ‖(l i).y v‖ ≤ 1) {i₀ : ι} (h₀ : (l i₀).T ≠ 0) [Subsingleton (l
         i₀).V]
     {δ κ : ℝ} (hδ : 0 < δ) (hκ : 0 < κ) :
-    ∃ (Λ : Type) (_ : Fintype Λ) (_ : DecidableEq Λ) (pos : Λ → EuclideanPlane) (e : weierstrassCurveSubmodule → Λ) (π : EuclideanPlane → Λ) (ϱ :
+    ∃ (Λ : Type) (_ : Fintype Λ) (_ : DecidableEq Λ) (pos : Λ → EuclideanPlane) (e : CellLeg → Λ) (π : EuclideanPlane → Λ) (ϱ :
         ℕ) (B : ℝ),
       (∀ l, pos (e l) = euclideanSpaceSingle l) ∧ (∀ p, ‖p‖ ≤ 1 → dist p (pos (π p)) ≤ κ) ∧ 0 < ϱ ∧
       (ϱ * Fintype.card Λ : ℝ) ≤ B ∧

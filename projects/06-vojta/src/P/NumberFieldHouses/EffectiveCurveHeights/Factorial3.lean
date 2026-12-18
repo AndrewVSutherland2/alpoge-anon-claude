@@ -35,7 +35,7 @@ private theorem addLeFactorial_9 {a N e D : ℕ} (he : N * (a * N - 1) = e) (hD 
     (naturalInProof_80 : x₂ ≤ (((1 : ℕ) : ℝ) + ((1 : ℕ) : ℝ)) * (l + Real.log (((1 : ℕ) : ℝ) + ((1 : ℕ) : ℝ) + 1))) :
     x₁ + x₂ ≤ (factorialInProof_8 a N : ℝ) * (1 + Λ) := by
   have hL0Impl : 0 ≤ L := by rw [hL]; positivity
-  have hAlgebraMapNeZero : 0 ≤ l := by rw [hl, hQ]; positivity
+  have argumentInProof_405 : 0 ≤ l := by rw [hl, hQ]; positivity
   set X : ℕ := a + N + 2 with hX
   set Y : ℝ := (X : ℝ) with hY
   set W : ℝ := 1 + Λ with hW
@@ -92,9 +92,9 @@ private theorem addLeFactorial_9 {a N e D : ℕ} (he : N * (a * N - 1) = e) (hD 
     linarith
   have hLogEqLogNonneg_9 : 0 ≤ Real.log (((1 : ℕ) : ℝ) + ((1 : ℕ) : ℝ) + 1) := Real.log_nonneg (by norm_num)
   have h1 : x₁ ≤ 4 * Y ^ 3 * (4 * u) :=
-    hAddBound_38.trans (mul_le_mul hsY (by linarith) (add_nonneg hAlgebraMapNeZero hLogEqLogLeLog_19) (by positivity))
+    hAddBound_38.trans (mul_le_mul hsY (by linarith) (add_nonneg argumentInProof_405 hLogEqLogLeLog_19) (by positivity))
   have h2 : x₂ ≤ 2 * (4 * u) :=
-    naturalInProof_80.trans (mul_le_mul (by norm_num) (by linarith) (add_nonneg hAlgebraMapNeZero hLogEqLogNonneg_9) (by norm_num))
+    naturalInProof_80.trans (mul_le_mul (by norm_num) (by linarith) (add_nonneg argumentInProof_405 hLogEqLogNonneg_9) (by norm_num))
   have hPowEqLeTrans_61 : (24 : ℝ) ≤ Y ^ 13 := le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hOneIdentity_12 13)
   have hPowEqMulLeMulOfNonnegRight_8 : 16 * Y ^ 3 + 8 ≤ Y ^ 16 := by
     calc 16 * Y ^ 3 + 8 ≤ 24 * Y ^ 3 := by linarith
@@ -163,7 +163,7 @@ theorem factorialInProof_151 : LamFinrankBoundCondition factorialInProof_8 := by
     hLogIdentity_119 (fun i m => by have := logLeAdd_14 hSubMemIdeal hstrictPullback.a1 hIsHomogeneousIdentity_4 hΛ rangeConst hValueEqZero_28 hSumIdentity_3 hclImpl i m; linarith)
   set Q : ℝ := (((N + 1) * (N + 2) * (a * N + 1) ^ 2 : ℕ) : ℝ) with hQ
   set l : ℝ := N * (N + 2) * (Q + L) with hl
-  have hAlgebraMapNeZero : 0 ≤ l := by positivity
+  have argumentInProof_405 : 0 ≤ l := by positivity
   have hentry : ∀ P : MvPolynomial (Fin 2) (𝓞 F), ∀ n, P.IsHomogeneous n →
       (∀ m, Real.log (max 1 (house ((P.coeff m : 𝓞 F) : F))) ≤ l) →
       ∀ k, Real.log (max 1 (house (((mvPolynomialPolynomial_5 P).coeff k : 𝓞 F) : F))) ≤ l := by
@@ -181,17 +181,17 @@ theorem factorialInProof_151 : LamFinrankBoundCondition factorialInProof_8 := by
       rw [Polynomial.coeff_X_pow_mul']
       split_ifs
       · exact hentry _ _ hDerivativeEqIsHomogeneous hDerivativeIdentity_10 _
-      · exact (logEqZero_3 (F := F)).trans_le hAlgebraMapNeZero
+      · exact (logEqZero_3 (F := F)).trans_le argumentInProof_405
     | right j =>
       simp only [hA, matrixInProof_245, Matrix.of_apply, addCasesInProof, Fin.addCases_right]
       rw [Polynomial.coeff_X_pow_mul']
       split_ifs
       · exact hentry _ _ hMvPolynomialIdentity_79 hMapMulDistinct _
-      · exact (logEqZero_3 (F := F)).trans_le hAlgebraMapNeZero
-  obtain ⟨E₁, hCoeffMemExpBound, hAddBound_38, hHouse_16⟩ := algebraMapArithmetic F (e + D) (e + D) A l hAlgebraMapNeZero hAb
+      · exact (logEqZero_3 (F := F)).trans_le argumentInProof_405
+  obtain ⟨E₁, hCoeffMemExpBound, hAddBound_38, hHouse_16⟩ := algebraMapArithmetic F (e + D) (e + D) A l argumentInProof_405 hAb
   set A₀ : Matrix (Fin 1) (Fin 1) (𝓞 F) := Matrix.of fun _ _ => (mvPolynomialPolynomial_5 (mvPolynomialInProof_112 matrixSubmoduleZMod (derivative matrixSubmoduleZMod))).coeff D
     with hA₀
-  obtain ⟨E₂, monicInProof_35, naturalInProof_80, hHentry_2⟩ := algebraMapArithmetic F 1 1 A₀ l hAlgebraMapNeZero (fun _ _ => hentry _ _ hDerivativeEqIsHomogeneous hDerivativeIdentity_10 D)
+  obtain ⟨E₂, monicInProof_35, naturalInProof_80, hHentry_2⟩ := algebraMapArithmetic F 1 1 A₀ l argumentInProof_405 (fun _ _ => hentry _ _ hDerivativeEqIsHomogeneous hDerivativeIdentity_10 D)
   refine ⟨E₁ * E₂, mul_ne_zero hCoeffMemExpBound monicInProof_35, ?_, ?_⟩
   · exact (logBound_140 E₁ E₂).trans (addLeFactorial_9 he hD hΛ rfl rfl rfl hAddBound_38 naturalInProof_80)
   ·

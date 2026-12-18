@@ -9,7 +9,7 @@ theorem matrixDet_16 : C2Impl := by
   intro A k E s j hk hs
   set g : Matrix (Fin 2) (Fin 2) ℚ := intMatrixCast ℚ !![1, -s; 0, 1] with hg
   have det : g.det ≠ 0 := by simp [hg, intMatrixCast, Matrix.det_fin_two]
-  have pt : onePointMatrix g = ((s : ℚ), 1) := by simp [hg, intMatrixCast, onePointMatrix]
+  have pt : firstRowKernelVector g = ((s : ℚ), 1) := by simp [hg, intMatrixCast, firstRowKernelVector]
   have idx : E.sectionCoeffCountAt ((E.sumR : ℝ) - j) = j + 1 := by
     rw [Data.sectionCoeffCountAt, show ((E.sumR : ℝ) - j : ℝ) =
         ((E.sumR - j : ℤ) : ℝ) by push_cast; rfl, Int.ceil_intCast]
@@ -20,7 +20,7 @@ theorem matrixDet_16 : C2Impl := by
   have one : trunc ℚ (j + 1) (j + 1) = 1 := by
     ext a b
     simp [trunc, Matrix.one_apply, Fin.ext_iff]
-  have low : (E.sections (j + 1)).comap (symPowMatrix g (j + 1)) ≤ (E.saturatedHull (j + 1)).supportMemIdeal g (j + 1) :=
+  have low : (E.sections (j + 1)).comap (symPowMatrix g (j + 1)) ≤ (E.saturatedHull (j + 1)).truncComap g (j + 1) :=
     le_iSup_of_le (j + 1) (by rw [one, SubmoduleSystem.Sub.matrixEqS]; exact monotoneSetoid _ (E.leRflMonotoneLe le_rfl))
   have unit := (matrixNeZero_2 det (j + 1)).isUnit
   rw [rationalImage, IsCoprimePadicValIntTheory.castRingHomEq_2, ← hg]

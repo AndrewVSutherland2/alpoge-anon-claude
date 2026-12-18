@@ -17,7 +17,7 @@ theorem toCEqZero : OptimalSubvarieties.toC (0 : matrixSymplecticGroup g ℚ) = 
 theorem evalIdentity_16 {G : ℕ} (T : Pt G) (x y : matrixSymplecticGroup G ℂ) : ev T (x - y) = ev T x - ev T y := by
   simp only [ev, Matrix.mul_sub, Matrix.sub_mul]
 
-theorem matrixEqZero_137 (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {ζ : matrixSymplecticGroup g ℂ} (h1 : SubringIsHomogeneousOneData ζ)
+theorem matrixEqZero_137 (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {ζ : matrixSymplecticGroup g ℂ} (h1 : SubringIsHomogeneousOneData ζ)
     (h2 : ζ * matrixInProof_12 (ofRealIdentity (rankLeMinpoly T)) = matrixInProof_12 (ofRealIdentity (rankLeMinpoly T)) * ζ) :
     ev T (analyticAtIdentity 0 ζ (-(ζ * matrixInProof_12 (morGt T))) (-((2 : ℂ)⁻¹ • bkImpl (matrixInProof_12 (morGt T)) (ζ * matrixInProof_12 (morGt T))))) = 0 := by
   obtain ⟨k1Impl, -, k2Impl, -⟩ := modelInProof g r T hT
@@ -44,7 +44,7 @@ theorem matrixEqZero_137 (m1 : SubringSubalgebraCondition) (modelInProof : DetMa
 
 theorem triIntegralBound : SubmoduleMvPolynomialCondition_6 := by
   intro m1 modelInProof lieInProof_5 oneLtLog aevalIffEval_4 g r 𝔫 B L T H triImpl hN perfectFieldResidueField hH hUp hM
-  have hT : T ∈ detEqUniv g r := hN.1
+  have hT : T ∈ upperLeftSiegelDomain g r := hN.1
   obtain ⟨n0, -, n2Impl⟩ := ((lieInProof_5 g r T hT).2.1 𝔫 B L triImpl).2.1 hN
   have z0 : SubringIsHomogeneousOneData (0 : matrixSymplecticGroup g ℂ) := filterUpwardsEventuallyGeAtTopGt
   have hTriIdentity_2 : ∀ a ∈ OptimalSubvarieties.integralBound 𝔫, SubringIsHomogeneousOneData a := fun a ha => submoduleToC triImpl.1 ha

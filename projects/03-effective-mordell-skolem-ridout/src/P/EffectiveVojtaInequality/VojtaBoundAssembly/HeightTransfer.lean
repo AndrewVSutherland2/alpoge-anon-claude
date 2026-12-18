@@ -79,14 +79,14 @@ def LinearIndependentContDiffCondition_2 : Prop := ∀ ω₁ ω₂ : ℂ, Linear
     ∃ S, LinearIndependentCondition_6 S ∧ ∀ ξ ∉ S, genFinsuppMembership_2 (fun x y => F (x * ω₁ + y * ω₂)) ξ = 0
 
 def SubmoduleConditionConeCondition : Prop := MvPolynomialBoundedDegreeCondition → ∀ G, MvPolynomialCardCondition_7 G G → InfinitePlaceFinitePlaceCondition_2 G
-def ValuationConditionValCondition : Prop := ValuationConditionJumpCondition → ∀ G, ValuationCondition G → CardMvPolynomialCondition_28 G^[5]
-def ValCondition_9 : Prop := ValuationConditionJumpCondition → MvPolynomialBoundedDegreeCondition → ∀ G, ValuationCondition G → CardMvPolynomialCondition_28 G^[5] → TendstoFinsetSumCondition G^[9]
-def ValuationConditionHeightTransfer_3 : Prop := ValuationConditionJumpCondition → ∀ G, ValuationCondition G → NumberFieldFinrankCondition_176 G^[9]
+def ValuationConditionValCondition : Prop := GrowthIterationLaws → ∀ G, IsGrowthFunction G → CardMvPolynomialCondition_28 G^[5]
+def ValCondition_9 : Prop := GrowthIterationLaws → MvPolynomialBoundedDegreeCondition → ∀ G, IsGrowthFunction G → CardMvPolynomialCondition_28 G^[5] → TendstoFinsetSumCondition G^[9]
+def ValuationConditionHeightTransfer_3 : Prop := GrowthIterationLaws → ∀ G, IsGrowthFunction G → NumberFieldFinrankCondition_176 G^[9]
 def ValuationConditionHeightTransfer_2 : Prop := NumberFieldAlgebraMapCondition → NumberFieldGrpOverCondition
-def ValuationConditionHeightTransfer : Prop := ValuationConditionJumpCondition → MvPolynomialBoundedDegreeCondition → NumberFieldAlgebraMapCondition → NumberFieldHeightOneSpectrum_27 → NumberFieldGrpOverCondition → NumberFieldFinrankCondition_332 →
-  ∀ G, ValuationCondition G → InfinitePlaceFinitePlaceCondition_2 G → TendstoFinsetSumCondition G^[9] → NumberFieldFinrankCondition_176 G^[9] → NumberFieldFinrankCondition_326 G^[50]
-def HeightTransferValuationCondition : Prop := ValuationConditionJumpCondition → NumberFieldAlgebraMapCondition → CorollariesCondition_573 → IntermediateFieldModelCondition → EnergyTransfer → PrimeAlgebraicNumbersPadicAlgClMul →
-  ∀ G, ValuationCondition G → NumberFieldFinrankCondition_326 G^[50] → CorollariesCondition_432 G^[90]
+def ValuationConditionHeightTransfer : Prop := GrowthIterationLaws → MvPolynomialBoundedDegreeCondition → NumberFieldAlgebraMapCondition → NumberFieldHeightOneSpectrum_27 → NumberFieldGrpOverCondition → NumberFieldFinrankCondition_332 →
+  ∀ G, IsGrowthFunction G → InfinitePlaceFinitePlaceCondition_2 G → TendstoFinsetSumCondition G^[9] → NumberFieldFinrankCondition_176 G^[9] → NumberFieldFinrankCondition_326 G^[50]
+def HeightTransferValuationCondition : Prop := GrowthIterationLaws → NumberFieldAlgebraMapCondition → CorollariesCondition_573 → IntermediateFieldModelCondition → EnergyTransfer → PrimeAlgebraicNumbersPadicAlgClMul →
+  ∀ G, IsGrowthFunction G → NumberFieldFinrankCondition_326 G^[50] → CorollariesCondition_432 G^[90]
 def ExpConditionCondition_19 : Prop := ExpCondition_32 → ∀ K K' : ℕ → ℕ, (∀ l, K l < K' l) → CorollariesCondition_432 K → ExpCondition_30 K'
 def ExpConditionCondition_18 : Prop := LinearIndependentContDiffCondition_3 → LinearIndependentContDiffCondition_2
 def ExpConditionCondition_20 : Prop := ExpCondition_32 → ContinuousUncurryCondition_2 → LinearIndependentContDiffCondition_2 → ∀ K, ExpCondition_30 K → LinearIndependentContDiffCondition K
@@ -139,7 +139,7 @@ theorem BirationalData.fderivEqMul (s : BirationalData) : PrimeAlgebraicNumbersP
     (s.momentInProof_6 (s.momentInProof_9 s.birationalInProof_3 d (s.momentInProof_18 (s.shortPrimes s.momentInProof_22 (s.momentInProof_4 s.valuationDistinct_2))
       (s.momentInProof_10 s.birationalInProof_3) (s.momentInProof_3 s.birationalInProof_3 d (s.momentInProof_11 s.valuationDistinct_2))))))
 
-theorem BirationalData.circle_lattice_moment_bounds (s : BirationalData) (bGt : ValuationConditionJumpCondition) (sizes : MvPolynomialBoundedDegreeCondition) {G : ℕ → ℕ} (h : ValuationCondition G)
+theorem BirationalData.circle_lattice_moment_bounds (s : BirationalData) (bGt : GrowthIterationLaws) (sizes : MvPolynomialBoundedDegreeCondition) {G : ℕ → ℕ} (h : IsGrowthFunction G)
     (frames : MvPolynomialCardCondition_7 G G) :
     CorollariesCondition_432 (jump G) ∧ ExpCondition_30 (jump G) ∧ LinearIndependentContDiffCondition (jump G) := by
   have ballDetIdentity := s.momentInProof_17 bGt s.finrankFinrankPos_2 s.momentInProof_5 s.embed s.transfer s.fderivEqMul G h

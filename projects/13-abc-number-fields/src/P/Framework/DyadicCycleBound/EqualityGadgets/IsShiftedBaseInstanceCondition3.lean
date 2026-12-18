@@ -112,7 +112,7 @@ lemma cardBound_192 (k : subgroupZModInl H) : card (subgroupZMod H G β ld k) �
     have := Nat.mul_le_mul_left (2 * card G) this
     simp; omega
 
-def aevalEqZero (V : Val) {J : Type} [Fintype J] (A : J → IsCompactIsOpenCondition (submoduleInProof_6 l)) (B : J → H → LogHeightCondition (submoduleInProof_6 l) H G β ld) : IntermediateFieldBaseSubmoduleSum l where
+def baseWithGadgets (V : Val) {J : Type} [Fintype J] (A : J → IsCompactIsOpenCondition (submoduleInProof_6 l)) (B : J → H → LogHeightCondition (submoduleInProof_6 l) H G β ld) : IntermediateFieldBaseSubmoduleSum l where
   intermediateFieldInProof_6 := @MatrixOverCondition V ⊕ J × subgroupZModInl H
   NumberFieldFinrankCondition_4 := Sum.elim (fun _ => @NumberFieldFinrankCondition_4 V) fun k => subgroupZMod H G β ld k.2
   i2Impl := fun | .inl _ => inferInstanceAs (Fintype (@NumberFieldFinrankCondition_4 V)) | .inr k => inferInstanceAs (Fintype (subgroupZMod H G β ld k.2))
@@ -129,7 +129,7 @@ theorem existsCardIntermediateField {H G : Type} [Fintype H] [Fintype G] [AddCom
   have hg' := fun j : Fin m => hg (i₀ + j) (Nat.le_add_right ..) (by omega)
   choose A a1 a2 using fun j => (hg' j).1
   choose B b1Impl b2Impl using fun j => (hg' j).2
-  refine ⟨aevalEqZero vanishingIdealMvPolynomial A B, fun φ => isShiftedBaseInstanceBase (aevalEqZero vanishingIdealMvPolynomial A B) (.inl φ), ?_, ?_, ?_, fun D' hD' j h1 h2 => ?_⟩
+  refine ⟨baseWithGadgets vanishingIdealMvPolynomial A B, fun φ => isShiftedBaseInstanceBase (baseWithGadgets vanishingIdealMvPolynomial A B) (.inl φ), ?_, ?_, ?_, fun D' hD' j h1 h2 => ?_⟩
   · refine Fintype.card_sum.trans_le (Nat.add_le_add_left ?_ _)
     simp [addMonoidAlgebra, sq, mul_comm, mul_assoc]
   · rintro (φ | k)
@@ -140,8 +140,8 @@ theorem existsCardIntermediateField {H G : Type} [Fintype H] [Fintype G] [AddCom
     exacts [@submoduleInProof_27 V _ _ _ _ (submoduleInProof_14.lift' hle (submoduleInProof_353 vanishingIdealMvPolynomial φ)) hs, (a2 j ..).1, (b2Impl j ..).1]
   · obtain ⟨j, rfl⟩ : ∃ j' : Fin m, j = i₀ + j' := ⟨⟨j - i₀, by omega⟩, by simp; omega⟩
     have key : ∀ k : subgroupZModInl H, (∀ a, CoeffSupportCondition (i₀ + j) (i₀ + j + 1) (subgroupZModSubmodule_3 (A j) (B j) k a) ∧
-        idealEqLog D (subgroupZModSubmodule_3 (A j) (B j) k a) ≤ 2 ^ (2 * s)) → IsShiftedBaseInstanceCondition_3 (aevalEqZero vanishingIdealMvPolynomial A B) D' (2 * s) (i₀ + j + 1) _ (subgroupZModSubmodule_3 (A j) (B j) k) :=
-      fun k h => ⟨.inr (isShiftedBaseInstanceBase (aevalEqZero vanishingIdealMvPolynomial A B) (.inr (j, k))), fun a => (h a).1.mono zero_le le_rfl,
+        idealEqLog D (subgroupZModSubmodule_3 (A j) (B j) k a) ≤ 2 ^ (2 * s)) → IsShiftedBaseInstanceCondition_3 (baseWithGadgets vanishingIdealMvPolynomial A B) D' (2 * s) (i₀ + j + 1) _ (subgroupZModSubmodule_3 (A j) (B j) k) :=
+      fun k h => ⟨.inr (isShiftedBaseInstanceBase (baseWithGadgets vanishingIdealMvPolynomial A B) (.inr (j, k))), fun a => (h a).1.mono zero_le le_rfl,
         fun a => (unfoldFinsuppLe hD hD' _).trans (h a).2⟩
     exact ⟨⟨A j, (a1 j).imp fun ψ h => ⟨fun x => (h.1 x).normLeSingle hD hD', h.2⟩,
         fun row st side => key (.inl (row, st, side)) (a2 j row st side).2⟩,

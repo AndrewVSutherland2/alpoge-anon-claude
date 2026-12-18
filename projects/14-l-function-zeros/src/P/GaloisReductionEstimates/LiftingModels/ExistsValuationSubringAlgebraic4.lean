@@ -19,7 +19,7 @@ theorem existsValuationSubringAlgebraic_12 (hH : NeZeroMeasurableConditionCondit
       (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
       (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
       ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W →
-    ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : FamElimInrDepNilData), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
+    ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : RenamedBlock), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
       TrdegSubmoduleCondition.Is (fun o α => X (pos α) o) → BallEvalCondition.Is (fun o α => W α o) → BallEvalCondition.LocSetoidCondition (fun o γ => X γ o) →
       TrdegSubmoduleCondition.LocSetoidCondition (fun o => ((fun γ : {γ // γ ∉ Set.range pos} => X γ.1 o), fun α => W α o)) →
       k • w.resInProof p (Λ.mvPolynomialEqAeval X) = w.resInProof p (Λ.mvPolynomialEqAeval (submoduleExpIdentity w X pos W)) := by

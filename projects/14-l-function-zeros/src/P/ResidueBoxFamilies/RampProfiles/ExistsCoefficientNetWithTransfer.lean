@@ -19,8 +19,8 @@ def ExistsCoefficientNetWithTransfer : Prop :=
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ → ResidueFamilyEstimates.TendstoNhdsCondition sc →
     ∀ (ε Θ : ℝ) (m κ : ℕ), 0 < ε → ε ≤ 1 / 10 → g.η ≤ 1 / 10 → κ = ⌈ε⁻¹ ^ 2⌉₊ → 1 ≤ m → m ≤ sc.n →
       (m : ℝ) ≤ Θ → (κ : ℝ) ≤ Θ → ε⁻¹ ≤ Θ → sc.n * Real.log sc.Y ≤ Θ → 100 ≤ Θ → (C : ℝ) ≤ Θ → Θ ^ c ≤ sc.T →
-    ∀ (ϖ : ℝ≥0) (i₀ kl hMap : ℕ), kl ≤ i₀ → i₀ + hMap ≤ g.K →
-      (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → hMap = ⌈Real.log 2 / g.η⌉₊ →
+    ∀ (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ), kl ≤ i₀ → i₀ + argumentInProof_413 ≤ g.K →
+      (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → argumentInProof_413 = ⌈Real.log 2 / g.η⌉₊ →
       kl = ⌈Real.log ε⁻¹ / g.η⌉₊ →
     ∀ (N : ℕ) [NeZero N], ((C : ℝ) / ε) ^ (2 * m) * ((κ : ℝ) * m) ^ C * sc.T ^ c ≤ N → Real.log N ≤ Θ →
     ∃ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), 𝓔.Nonempty ∧ Function.Injective (matrixInProof_47 𝓔 N) ∧
@@ -30,7 +30,7 @@ def ExistsCoefficientNetWithTransfer : Prop :=
         FamilyOperations.distLeAdd (mulNotMemNonunits (w := w) 𝓔 N ϖ R) (Θ ^ C) (100 * m) (ResidueFamilyEstimates.oneInProof sc 7) ∧
         (∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (C : ℝ) ^ m * ((κ : ℝ) * m) ^ C * sc.T ^ c ≤ N →
           ((C : ℝ) / ε) ^ m * sc.T ^ c ≤ N₁ →
-          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl argumentInProof_413 α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
             Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
               (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl))
               (C * m ^ 3 * √(ε * κ) + ResidueFamilyEstimates.oneInProof sc 7)) ∧
@@ -43,7 +43,7 @@ def ExistsCoefficientNetWithTransfer : Prop :=
             (FamImpl.pi fun _ : G => FamilyOperations.distDistBound (ρ v : ℝ≥0) id (famInProof (w := w) m v (matrixInProof_47 𝓔 N))) (δ' * √(Fintype.card (CoeffIndex G κ m)))) →
           ∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (C : ℝ) ^ m * ((κ : ℝ) * m) ^ C * sc.T ^ c ≤ N →
             ((C : ℝ) / ε) ^ m * sc.T ^ c ≤ N₁ →
-          ∀ ζ : ∀ α : CoeffIndex G κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap (α.1.2, α.2)), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+          ∀ ζ : ∀ α : CoeffIndex G κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl argumentInProof_413 (α.1.2, α.2)), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
             Le (zMod_2 (q := fun _ => N₁)) (famInProof_3 ϖ Rx x)
               (FamilyOperations.add (FamImpl.filterLocal (5 * m + sumInProof_4 fun v => (ρ v : ℝ≥0))) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)))
               (C₀ * (C * m ^ 3 * √ε + δ' + e + o + ResidueFamilyEstimates.oneInProof sc 7) * √(Fintype.card (CoeffIndex G κ m)))
@@ -61,13 +61,13 @@ theorem hcomapLogIdentity (hF : LogCondition_11) (hH : ZeroFreeHalfPlane.NeZeroM
   obtain ⟨C, c, hcomapImpl, hc1, hc⟩ := polynomialPadicAlgCl_2 ce hce
   obtain ⟨C₀, hu⟩ := logIdentity_82 c₀ ce
   refine ⟨C₀, C, c, ?_⟩
-  intro w sc g hR hWEqPolynomial hG hPowEqPowLePowRight he hT ε Θ m κ hε hSubMemPow hη hκ hm hmn hMBound_6 hLe_51 hLe_78 hY hΘ realInProof_72 hPowBound_3 ϖ i₀ kl hMap existsDenCast hLogIdentity_7 hϖ hLogIdentity_39
+  intro w sc g hR hWEqPolynomial hG hPowEqPowLePowRight he hT ε Θ m κ hε hSubMemPow hη hκ hm hmn hMBound_6 hLe_51 hLe_78 hY hΘ realInProof_72 hPowBound_3 ϖ i₀ kl argumentInProof_413 argumentInProof_398 hLogIdentity_7 hϖ hLogIdentity_39
     hKlEqLog N _ hN hLogBound_38
   obtain ⟨𝓔, toNatInProof_18, hinj, heightLeFinrank, hallImpl⟩ := hc w sc g hR hWEqPolynomial hG hPowEqPowLePowRight he hT ε Θ m κ hε hSubMemPow hη hκ hm hmn hMBound_6 hLe_51 hLe_78 hY hΘ
-    realInProof_72 hPowBound_3 ϖ i₀ kl hMap existsDenCast hLogIdentity_7 hϖ hLogIdentity_39 hKlEqLog N hN hLogBound_38
+    realInProof_72 hPowBound_3 ϖ i₀ kl argumentInProof_413 argumentInProof_398 hLogIdentity_7 hϖ hLogIdentity_39 hKlEqLog N hN hLogBound_38
   refine ⟨𝓔, toNatInProof_18, hinj, heightLeFinrank, fun R hR1 hR2Impl => ?_⟩
   obtain ⟨hs, hmodImpl, finiteIndexInProof_17⟩ := hallImpl R hR1 hR2Impl
   exact ⟨hs, hmodImpl, finiteIndexInProof_17, hu C c hcomapImpl hc1 w sc g hR hWEqPolynomial hG hPowEqPowLePowRight he hT ε Θ m κ hε hSubMemPow hη hκ hm hmn hMBound_6 hLe_51 hLe_78 (logBound_563 (hm.trans hmn) hΘ hY) hΘ realInProof_72
-    hPowBound_3 ϖ i₀ kl hMap existsDenCast hLogIdentity_7 hϖ hLogIdentity_39 hKlEqLog N hN hLogBound_38 𝓔 toNatInProof_18 hinj heightLeFinrank R hR1 hR2Impl hs hmodImpl finiteIndexInProof_17⟩
+    hPowBound_3 ϖ i₀ kl argumentInProof_413 argumentInProof_398 hLogIdentity_7 hϖ hLogIdentity_39 hKlEqLog N hN hLogBound_38 𝓔 toNatInProof_18 hinj heightLeFinrank R hR1 hR2Impl hs hmodImpl finiteIndexInProof_17⟩
 
 end ArtinLSeries.CoefficientNets

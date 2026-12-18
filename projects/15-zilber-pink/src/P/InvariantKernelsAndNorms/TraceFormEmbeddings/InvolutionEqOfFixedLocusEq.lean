@@ -62,7 +62,7 @@ theorem totalDegreeEqElim {n : ℕ} {V : Type} [NormedAddCommGroup V] [NormedSpa
 variable {D H : Dt} {l l' : FlipCondition D.n ℚ} {y z : MatrixMvPolynomialCondition D.n ℝ} {φ : Matrix (Fin D.n) (Fin H.n) ℚ} {γ : memPts D.n}
   {t : FlipCondition D.n ℚ} {B B' : ℕ}
 theorem aIdentity_5 : subgroupRingAut D (matrixInProof_6 1) = D.X := Set.ext fun y => and_iff_left (powIdentityIdentity y)
-theorem subgroupEquiv_2 (h : γ ∈ D.subMembership 3) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((canonicalHeights D 3).1 γ).1 h).1
+theorem subgroupEquiv_2 (h : γ ∈ D.subMembership 3) : IsAut D.L D.y₀ γ := (((canonicalHeights D 3).1 γ).1 h).1
 theorem existsEqNegOfNatSmul (h : γ ∈ D.subMembership 3) : D.subsemiringDep D (isAlgebraicIff γ) := (canonicalHeights D 3).2 γ (subgroupEquiv_2 h)
 theorem aevalIffEqArithmeticAction (γ : memPts D.n) (y : MatrixMvPolynomialCondition D.n ℝ) : aevalIff_2 (isAlgebraicIff γ) y = arithmeticAction γ y := congrArg (· *ᵥ y) (Matrix.ext fun _ _ => Rat.cast_intCast _)
 theorem invEqRightInvSubMembershipEq (γ : memPts D.n) : isAlgebraicIff γ * isAlgebraicIff γ⁻¹ = 1 ∧ isAlgebraicIff γ⁻¹ * isAlgebraicIff γ = 1 := idealIdentityIdentity γ
@@ -102,7 +102,7 @@ theorem valuationLeFinrank (s : IsStarProjectionCondition D) : MatrixRankEvalDis
   ⟨fun ω m => ⟨ω, m, by simp⟩, fun ω m => ⟨ω, m, by simp⟩⟩, 1, one_pos, by simp⟩
 theorem mulEqOne_8 (s : MatrixRankEvalDistinctSpanData D l H φ z) : ∃ ψ : Matrix (Fin H.n) (Fin D.n) ℚ, ∀ y, aevalIff_2 ψ (aevalIff_2 φ y + z) + -aevalIff_2 ψ z = y := by
   obtain ⟨q, q0, e⟩ := s.isKillingDistinct
-  refine ⟨q⁻¹ • ((isKillingDistinct H.L ℚ)⁻¹ * (φᵀ * isKillingDistinct D.L ℚ)), fun y => ((congrArg (· + _) (mulVec_add _ _ _)).trans (add_neg_cancel_right _ _)).trans
+  refine ⟨q⁻¹ • ((killingMatrix H.L ℚ)⁻¹ * (φᵀ * killingMatrix D.L ℚ)), fun y => ((congrArg (· + _) (mulVec_add _ _ _)).trans (add_neg_cancel_right _ _)).trans
     ((aevalIffIdentity _ _ _).symm.trans ?_)⟩
   rw [Matrix.smul_mul, Matrix.mul_assoc, e, Matrix.mul_smul, inv_smul_smul₀ q0.ne', nonsing_inv_mul _ (detNeZero H.mem).isUnit, powIdentityIdentity]
 theorem factorialBound (s : IsStarProjectionCondition D) (b : HasNonscalarCommutant D) (u : MatrixRankEvalDistinctSpanData D l H φ z) : HasNonscalarCommutant H := by
@@ -118,7 +118,7 @@ theorem factorialBound (s : IsStarProjectionCondition D) (b : HasNonscalarCommut
     simpa [aevalIff_2] using (i _).symm
 open scoped Matrix.Norms.Operator in
 theorem mulMemOfReal (a : D.subsemiringDep D l) (b : l * l = 1) (e : subgroupRingAut D (matrixInProof_6 l) ⊆ subgroupRingAut D (matrixInProof_6 l')) (m : y ∈ subgroupRingAut D (matrixInProof_6 l)) :
-    matrixInProof_4 l' * (ad D.L ℝ y * (1 + matrixInProof_4 l)) = ad D.L ℝ y * (1 + matrixInProof_4 l) ∧ matrixInProof_4 l * matrixInProof_4 l = 1 ∧ (matrixInProof_4 l)ᵀ * isKillingDistinct D.L ℝ = isKillingDistinct D.L ℝ * matrixInProof_4 l ∧
+    matrixInProof_4 l' * (ad D.L ℝ y * (1 + matrixInProof_4 l)) = ad D.L ℝ y * (1 + matrixInProof_4 l) ∧ matrixInProof_4 l * matrixInProof_4 l = 1 ∧ (matrixInProof_4 l)ᵀ * killingMatrix D.L ℝ = killingMatrix D.L ℝ * matrixInProof_4 l ∧
       Commute (matrixInProof_4 l) (ad D.L ℝ y) := by
   have q : matrixInProof_4 l * matrixInProof_4 l = 1 := (mulIdentity_4 l l).symm.trans ((congrArg matrixInProof_4 b).trans matrixEqOne)
   have c : ∀ v, matrixInProof_4 l *ᵥ v = v → Commute (matrixInProof_4 l) (ad D.L ℝ v) := fun v h => (matrixIdentity_14 a.2.2 v).trans (by rw [h])
@@ -138,9 +138,9 @@ theorem involution_eq_of_fixedLocus_eq (s : IsStarProjectionCondition D) (a : D.
   have u := (isUnit_iff_isUnit_det _).2 (detNeZero (R := ℝ) D.mem).isUnit
   have sk := fun x => eq_neg_of_add_eq_zero_left (addEqZero (L := D.L) (R := ℝ) x)
   have t : matrixInProof_4 l * (matrixInProof_4 l' * ad D.L ℝ y) = ad D.L ℝ y := by
-    have h := congrArg (·ᵀ * isKillingDistinct D.L ℝ) p
+    have h := congrArg (·ᵀ * killingMatrix D.L ℝ) p
     simp only [transpose_mul, transpose_add, transpose_one, mul_assoc, k'] at h
-    simp only [← mul_assoc _ (isKillingDistinct D.L ℝ), sk, neg_mul, mul_neg, neg_inj, add_mul, one_mul, k] at h
+    simp only [← mul_assoc _ (killingMatrix D.L ℝ), sk, neg_mul, mul_neg, neg_inj, add_mul, one_mul, k] at h
     simp only [← mul_assoc, k] at h
     simp only [mul_assoc, ← mul_add] at h
     replace h := u.mul_left_cancel h
@@ -153,7 +153,7 @@ theorem involution_eq_of_fixedLocus_eq (s : IsStarProjectionCondition D) (a : D.
     rw [← one_mulVec (matrixInProof_4 l' *ᵥ _), ← q, ← mulVec_mulVec, mulVec_mulVec _ (matrixInProof_4 l) (matrixInProof_4 l'), mulVec_mulVec y, mulVecLin_apply, this.exp_right.eq,
       ← mulVec_mulVec, ← mulVec_mulVec, show matrixInProof_4 l' *ᵥ y = y from (e m).2, show matrixInProof_4 l *ᵥ y = y from m.2]
   let U : CoeffConstantZeroCondition D.n :=
-    { carrier := {w | ∀ x ∈ D.X, isAdicCompleteIdeal w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0}
+    { carrier := {w | ∀ x ∈ D.X, isAdicCompleteIdeal w ⬝ᵥ killingMatrix D.L ℝ *ᵥ x = 0}
       zero_mem' x _ := by simp [isAdicCompleteIdeal, dotProduct]
       add_mem' := fun {v w} g h x o => by
         rw [show isAdicCompleteIdeal (v + w) = isAdicCompleteIdeal v + isAdicCompleteIdeal w from funext fun _ => Rat.cast_add _ _, add_dotProduct, g x o, h x o, add_zero]
@@ -161,7 +161,7 @@ theorem involution_eq_of_fixedLocus_eq (s : IsStarProjectionCondition D) (a : D.
   refine (s.2 U fun v w h x o => ?_).elim (fun h => ext_iff_mulVec.2 fun v => sub_eq_zero.1 (h.le fun x o => ?_)) fun h =>
     (s.1 (eq_zero_of_mulVec_eq_zero (detNeZero D.mem) (funext fun i => ?_))).elim
   · rw [← matrixIdentityMapNegEq_2, ← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, sk, neg_mulVec, dotProduct_neg, neg_eq_zero, ← mulVec_mulVec]
-    exact totalDegreeEqElim (dotProductBilin ℝ ℝ (isAdicCompleteIdeal w) ∘ₗ (isKillingDistinct D.L ℝ).mulVecLin ∘ₗ (mulVecBilin ℝ ℝ).flip x) fun r =>
+    exact totalDegreeEqElim (dotProductBilin ℝ ℝ (isAdicCompleteIdeal w) ∘ₗ (killingMatrix D.L ℝ).mulVecLin ∘ₗ (mulVecBilin ℝ ℝ).flip x) fun r =>
       h _ (matrixMapSmulEq (L := D.L) r (isAdicCompleteIdeal v) ▸ (expMembership_2 D (r • isAdicCompleteIdeal v)).2 x o)
   · rw [show isAdicCompleteIdeal (l *ᵥ v - l' *ᵥ v) = isAdicCompleteIdeal (l *ᵥ v) - isAdicCompleteIdeal (l' *ᵥ v) from funext fun _ => Rat.cast_sub _ _, ← matrixIdentity_8, ← matrixIdentity_8, sub_dotProduct,
       ← vecMul_transpose, ← vecMul_transpose (matrixInProof_4 l'), ← dotProduct_mulVec, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, k, k',

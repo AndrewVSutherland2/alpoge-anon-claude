@@ -32,7 +32,7 @@ def ElimMvPolynomialCondition_2 (N : ℕ) (T : Pt (g + r)) (c₀ : Ox r → toLe
   MetricBallCondition N (fun o : Option (toLexInProof g M) => o.elim (ThetaGaloisOrbits.mvPolynomialInProof_7 M) (matrixIdentity_3 M (c₀ none) (rankLeMinpoly T)))
     (fun p => OptimalSubvarieties.co M T p / OptimalSubvarieties.co M T (p.1, c₀ p.1)) v →
   ∃ Δ : Pt (g + r), Δ.IsSymm ∧ rankLeMinpoly Δ = 0 ∧ ∀ p, v p = derivLogDeriv M (rankLeMinpoly T) (c₀ p.1) (valueNonpos T p.1) (valueNonpos Δ p.1) p.2
-def SubringNumberFieldCondition_7 : Prop := ∀ g M, subringInProof 7 g M → ∀ r R, repEqTop g r M R → ∀ T ∈ detEqUniv g r, ∀ c₀ : Ox r → toLexInProof g M,
+def SubringNumberFieldCondition_7 : Prop := ∀ g M, subringInProof 7 g M → ∀ r R, repEqTop g r M R → ∀ T ∈ upperLeftSiegelDomain g r, ∀ c₀ : Ox r → toLexInProof g M,
   (∀ o, OptimalSubvarieties.co M T (o, c₀ o) ≠ 0) → ElimMvPolynomialCondition_2 (E 10 R) T c₀
 def FinrankAbsoluteValueCondition {ν : Type} {k : snocLast} [NumberField k] (W : Submodule k (ν → k)) (x : ν → k) (supportLeLog : ValuationSubring ℂ → Prop)
     (Y : ℝ) : Prop := ∀ (τ : Type) [Fintype τ] (ρ a n : ℕ) (d : Fin ρ → ν → k) (logLeNatAbs : ν → Bool) (t : τ → k) (y y' : k),
@@ -71,7 +71,7 @@ def SubmoduleUnivCondition (v : AbsoluteValue k ℝ) (c : expSym M D.T) : Prop :
 structure SubringLamCondition (N : ℕ) : Prop where
   factorialBound : IsLarge N
   card : 2 * Fintype.card D.expSymElim + Fintype.card (α ⊕ CanonicalHeightsSubMembership g r M X) ≤ N
-  mem : D.T ∈ detEqUniv g r
+  mem : D.T ∈ upperLeftSiegelDomain g r
   ζ : (D.ζ : ℂ) = ThetaGaloisOrbits.mvPolynomialInProof_7 M
   u : ∀ c, (D.u c : ℂ) = matrixIdentity_3 M (D.c₀.1 none) (rankLeMinpoly D.T) c
   x : ∀ c j, (D.x (c, j) : ℂ) = genIdentity c.1 D.e D.T j

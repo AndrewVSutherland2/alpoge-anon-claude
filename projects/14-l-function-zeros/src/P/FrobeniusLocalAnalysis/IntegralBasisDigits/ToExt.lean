@@ -45,10 +45,10 @@ theorem powLeExp_46 {u : ℝ} (hu : 3 ≤ u) :
     rw [hvImpl, mul_assoc (2 * (k : ℝ) * u / u ^ 4), ← Real.exp_add]
     norm_num
   have zMod_270 : v ^ k ≤ u ^ 8 := by
-    by_cases memComplSingletonIff : 20 ≤ u ^ 2
+    by_cases argumentInProof_436 : 20 ≤ u ^ 2
     · have hv1 : v ≤ 1 := by nlinarith
       exact (pow_le_one₀ hv0Impl hv1).trans (one_le_pow₀ (by linarith))
-    · push_neg at memComplSingletonIff
+    · push_neg at argumentInProof_436
       have hPowEqLeSelfPow_12 : u ≤ 5 := by nlinarith
       have hMulEqMulLeMul : k ≤ 5 := Nat.ceil_le.2 (by exact_mod_cast hPowEqLeSelfPow_12)
       have h9Impl : 0 ≤ u ^ 2 - 9 := by nlinarith

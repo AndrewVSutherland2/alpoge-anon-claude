@@ -158,8 +158,8 @@ theorem ratSec : FullConditionCharZeroCondition 𝕜 := by
     rintro _ ⟨g, hg, rfl⟩
     exact Set.image_mono subset_span (gp C hC j r hr hj g hg)
   · obtain ⟨w, e⟩ := O.valuation_surjective (max 1 (valueGroupInProof O (algebraMap Ω L ∘ b)) ^ ((ν.q + 1) * s) * ∏ j, valueGroupInProof O (ι j ∘ X) ^ a)
-    obtain ⟨finsuppStrictBound, al⟩ := halImpl O u i D fr natDegreeBound w e
-    refine (val W hW L _ _ D₀ s _ I _ packInProof hs subgroupInProof_16 frameIsForm M O u i D w ptsImage intermediateFieldInProof_7 fr natDegreeBound finsuppStrictBound al g hg).elim (·.trans_eq e) fun ⟨M', lt, g'⟩ => ?_
+    obtain ⟨argumentInProof_399, al⟩ := halImpl O u i D fr natDegreeBound w e
+    refine (val W hW L _ _ D₀ s _ I _ packInProof hs subgroupInProof_16 frameIsForm M O u i D w ptsImage intermediateFieldInProof_7 fr natDegreeBound argumentInProof_399 al g hg).elim (·.trans_eq e) fun ⟨M', lt, g'⟩ => ?_
     have := Module.Finite.iff_fg.2 ptsImage
     have a1 := finrank_lt_finrank_of_lt lt
     exact absurd (aevalEqZero ⟨ptsImage.of_le lt.le, Set.Subset.trans lt.le valueEqZero_22, g'⟩ a1.le) a1.not_ge

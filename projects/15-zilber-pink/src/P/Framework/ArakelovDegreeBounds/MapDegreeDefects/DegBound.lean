@@ -68,7 +68,7 @@ theorem matrixLeCard_2 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.S
     (hV₁.trans hK₁.symm)
   have smImpl := d.addIdentity_31 argumentInProof_280 t hc
   rw [comapEqU ht, Rat.cast_neg, Rat.cast_inv, abs_neg, abs_inv, abs_of_pos hq', Real.log_inv] at smImpl
-  have := d.matrixEqSubmoduleSystem h₀ hU t (q • (1 : Matrix Unit Unit ℚ)) (ht ▸ le_top)
+  have := d.rationalMapDegreeDefect_fromCols h₀ hU t (q • (1 : Matrix Unit Unit ℚ)) (ht ▸ le_top)
   have := valueNonneg_22 (2 * Fintype.card ι + 1)
   rw [Fintype.card_sum, Fintype.card_unit] at m₁ m₂
   ring_nf at m₁ m₂ ⊢

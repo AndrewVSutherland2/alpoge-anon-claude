@@ -5,7 +5,7 @@ import P.GaussianGeometryMethod.UltralimitSequences.ReductionTransfer
 import P.GaussianGeometryEstimates.ShearFamilies.ArithmeticCondition2
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.LieSubringCondition
 import P.GaussianGeometryMethod.UltralimitSequences.SubmoduleConditionCondition
-import P.LocalDegreesAtPrimes.LipschitzStepBounds.PostCarrier
+import P.LocalDegreesAtPrimes.LipschitzStepBounds.LocalPlaceFacts
 import P.AbcPolynomialMethod.AtomRules.ArithmeticCondition
 
 open scoped NNReal BigOperators
@@ -23,7 +23,7 @@ structure VarRepInlConditionLiouvilleData : Prop where
   arithmeticInProof_71 : PminBigOperatorsTheory.ArithmeticCondition_74
   steps : BoundCondition.LieSubringCondition_2
   cardBound : UnivFilterCondition.SubmoduleConditionCondition_2
-  exact : ValuationSubringMvPolynomial.PostCarrier
+  exact : ValuationSubringMvPolynomial.LocalPlaceFacts
   ruleTerms_spec : AtomRulesTheory.ArithmeticOrderReductionHypotheses_2
 
 def ContainsSpecialLinearCardCondition_10 : Prop := ∀ (n b C Q : ℕ) (c₀ J t : ℝ), IsAdmissibleScale n b C c₀ J t → 100 ≤ Q → n ≤ Q → (Q : ℝ) ^ 200 ≤ t →

@@ -115,9 +115,9 @@ def ArithmeticHyperbolicCondition_10 : Prop := ∀ G G', Lift G G' → ConeAnaly
 def HeightTransferCondition : Prop := ∀ G G', Lift G G' → InfiniteMvPolynomialCondition_2 G → ConeAnalyticOnNhdCondition G → AlgebraicTransitivity G'
 def LiftHeightTransferCondition_6 : Prop := ∀ G G', Lift G G' → CardMvPolynomialCondition_27 G'
 def WittVectorCondition_7 : Prop := ∀ G G', Lift G G' → InfiniteMvPolynomialCondition_2 G → ConeAnalyticOnNhdCondition G → CardMvPolynomialCondition_27 G → PrimeCharPCondition_92 G'
-def ConeConditionCondition_2 : Prop := CharZeroExceptionalCondition_2 → ∀ G G', ClosedConditionDimCondition 1 G G' → AlgebraicTransitivity G → PrimeCharPCondition_92 G → ArithmeticConditionCondition_2 G'
+def ConeConditionCondition_2 : Prop := CharZeroExceptionalCondition_2 → ∀ G G', JumpLift 1 G G' → AlgebraicTransitivity G → PrimeCharPCondition_92 G → ArithmeticConditionCondition_2 G'
 def LiftCondition_50 : Prop := PrimeIsAlgClosedCondition_8 → ∀ G G', Lift G G' → PolynomialMvPolynomialCondition_36 G → InfiniteMvPolynomialCondition_2 G → ConeAnalyticOnNhdCondition G →
   CardMvPolynomialCondition_27 G → LiftCondition_109 G'
-def LiftConditionCondition_2 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → LiftCondition_109 G → PolynomialMvPolynomialNumRelData G'
+def LiftConditionCondition_2 : Prop := ∀ G G', JumpLift 1 G G' → LiftCondition_109 G → PolynomialMvPolynomialNumRelData G'
 
 end Arithmetic.CurveReduction.EffectiveFormImpl

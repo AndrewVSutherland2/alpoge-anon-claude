@@ -141,16 +141,16 @@ theorem rangeIoiLeMatrix_6 (hT : TendstoNhdsCondition sc) {θ : ℝ≥0} (hθ : 
   obtain ⟨B, hB, -⟩ := IsUniformLocal.rangeIdentity hX hEX.symm
   have hfix : IsFixedByStabilizer X (ζ.Y X) := ζ.fix X hX
   have hfr : IsFixedByStabilizer X (minInProof_12.Y X) := minInProof_12.fix X hX
-  have hCutEqMin : (univCard θ ζ.toFamImpl).Y X = projFixedByStabilizer X (ζ.Y X ⊞₂ θ • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := iocIdentity hB hfix θ
-  have hproj := (projIdentity (submoduleMatrixIsClosed X).1 (submoduleMatrixIsClosed X).2 (ζ.Y X ⊞₂ θ • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)).2.2.1
+  have hCutEqMin : (univCard θ ζ.toFamImpl).Y X = projFixedByStabilizer X (ζ.Y X ⊞₂ θ • B.smulNegCoordinateFiltration w.A.toGaussianGeometry) := iocIdentity hB hfix θ
+  have hproj := (projIdentity (submoduleMatrixIsClosed X).1 (submoduleMatrixIsClosed X).2 (ζ.Y X ⊞₂ θ • B.smulNegCoordinateFiltration w.A.toGaussianGeometry)).2.2.1
     (minInProof_12.Y X) hfr
-  have prodMulDistribHprod := matrixBound (minInProof_12.Y X) (ζ.Y X) (θ • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)
-  have hsmImpl : conePairing (minInProof_12.Y X) (θ • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) = θ * conePairing (minInProof_12.Y X) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
-    have h := matrixIdentity_9 1 θ (minInProof_12.Y X) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)
+  have prodMulDistribHprod := matrixBound (minInProof_12.Y X) (ζ.Y X) (θ • B.smulNegCoordinateFiltration w.A.toGaussianGeometry)
+  have hsmImpl : conePairing (minInProof_12.Y X) (θ • B.smulNegCoordinateFiltration w.A.toGaussianGeometry) = θ * conePairing (minInProof_12.Y X) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) := by
+    have h := matrixIdentity_9 1 θ (minInProof_12.Y X) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry)
     rw [one_smul, NNReal.coe_one, one_mul] at h
     exact h
   have hdiscInProof_2 : B.subringInProof_3 (minInProof_12.Y X) := hfr.on hB.ge
-  have edgeInProof_6 := ((FamElimInrDepNilData.topInProof (W := w.A.toGaussianGeometry) B).sEqStep _).1 (FamElimInrDepNilData.topInProof_3 hdiscInProof_2)
+  have edgeInProof_6 := ((RenamedBlock.topInProof (W := w.A.toGaussianGeometry) B).sEqStep _).1 (RenamedBlock.topInProof_3 hdiscInProof_2)
   rw [hB.top] at edgeInProof_6
   have hMonoIdentity_9 := (abs_le.mp (minInProof_13.submoduleZMod_73 X hX)).2
   have hs : ∀ m μ, ((a m μ - θ : ℝ≥0) : ℝ) ≠ 0 → 1 < μ ∧ μ < sc.Y := fun m μ h =>
@@ -170,16 +170,16 @@ theorem rangeIoiLeMatrix_6 (hT : TendstoNhdsCondition sc) {θ : ℝ≥0} (hθ : 
       θ * rangeIoi_2 sc.n (fun m μ => a m μ - θ) + θ * (1 / sc.T) := by
     rw [← mul_add]
     exact mul_le_mul_of_nonneg_left (by linarith) hValuePos_26
-  have submoduleInProof_683 : (θ : ℝ) * conePairing (minInProof_12.Y X) (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) =
+  have submoduleInProof_683 : (θ : ℝ) * conePairing (minInProof_12.Y X) (B.smulNegCoordinateFiltration w.A.toGaussianGeometry) =
       -((θ : ℝ) * conePairing (minInProof_12.Y X) (entropyFiltration w.A.toGaussianGeometry X)) := by
     linear_combination (θ : ℝ) * edgeInProof_6
-  have hMatrixBound_17 : conePairing (ζ.Y X ⊞₂ θ • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (minInProof_12.Y X) ≤
-      conePairing (projFixedByStabilizer X (ζ.Y X ⊞₂ θ • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry)) (minInProof_12.Y X) := hproj
+  have hMatrixBound_17 : conePairing (ζ.Y X ⊞₂ θ • B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (minInProof_12.Y X) ≤
+      conePairing (projFixedByStabilizer X (ζ.Y X ⊞₂ θ • B.smulNegCoordinateFiltration w.A.toGaussianGeometry)) (minInProof_12.Y X) := hproj
   have hMatrixIdentity_9 : rangeIoi sc.n a (fun m μ => a m μ - θ) - oneInProof sc 1 - 10 * oneInProof sc 1 * mulIdentity ≤
       conePairing (ζ.Y X) (minInProof_12.Y X) := hip
   rw [hCutEqMin]
   have hc1 : conePairing (minInProof_12.Y X) (ζ.Y X) = conePairing (ζ.Y X) (minInProof_12.Y X) := matrixIdentity _ _
-  have hc2Impl := matrixIdentity (ζ.Y X ⊞₂ θ • B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) (minInProof_12.Y X)
+  have hc2Impl := matrixIdentity (ζ.Y X ⊞₂ θ • B.smulNegCoordinateFiltration w.A.toGaussianGeometry) (minInProof_12.Y X)
   unfold oneInProof at hMatrixIdentity_9 ⊢
   linarith
 

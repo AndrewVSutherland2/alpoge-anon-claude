@@ -10,7 +10,7 @@ open Matrix Complex PureShimura PureShimura.AdelicGaloisAction PureShimura.Adeli
 open PureShimura.L (idealIdentity idealIdentityIdentity_2 idealIdentityIdentity)
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData derivationInProof toR)
 open SiegelModularVarieties.colIdentityMemValuationSubring (mulIdentity_12 oneIdentity_5)
-open OptimalSubvarieties (analyticAtIdentity bkImpl mulMembership detEqFromCols e3Impl subringInProof_9 subalgebraInProof_3 LowLieCondition SubringSubalgebraCondition CharZeroSymplecticGroupCondition DetMatrixCondition low baseVarInProof submatrixIdentity_2 coeffMembership detEqUniv toC)
+open OptimalSubvarieties (analyticAtIdentity bkImpl mulMembership detEqFromCols e3Impl subringInProof_9 subalgebraInProof_3 LowLieCondition SubringSubalgebraCondition CharZeroSymplecticGroupCondition DetMatrixCondition low baseVarInProof submatrixIdentity_2 coeffMembership upperLeftSiegelDomain toC)
 variable {n g r : ℕ}
 
 def EvalElimCondition {ι κ : Type} (A : Matrix ι κ ℚ) : Prop := ∀ i j, A i j ∈ (Int.castRingHom ℚ).range
@@ -54,12 +54,12 @@ end
 
 theorem conj (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (M : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (NumberFieldValuationCondition : DetMatrixCondition) {φ : matrixSymplecticGroup (g + r) ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} (h : MvPolynomialIsHomogeneousCondition φ)
     (i0 : ∀ A, LowLieCondition A → φ A = 0 → A = 0) (existsEqNegOfNatSmul : ∀ A, LowLieCondition A → EvalElimCondition A → EvalElimCondition (φ A)) (w2Impl : ∃ B, EvalElimCondition B ∧ φ (submatrixIdentity_2 g r) = submatrixIdentity_2 g r + (2 : ℚ) • B)
-    (argumentInProof_167 : ∀ T ∈ detEqUniv g r, ∀ A, LowLieCondition A → OptimalSubvarieties.grImpl T = toC A → ∃ T' ∈ detEqUniv g r, OptimalSubvarieties.grImpl T' = toC (φ A)) :
+    (argumentInProof_167 : ∀ T ∈ upperLeftSiegelDomain g r, ∀ A, LowLieCondition A → OptimalSubvarieties.grImpl T = toC A → ∃ T' ∈ upperLeftSiegelDomain g r, OptimalSubvarieties.grImpl T' = toC (φ A)) :
     ∃ β : submoduleAddSubmonoid (g + r), baseVarInProof β ∧ ∀ A, LowLieCondition A → φ A * derivationInProof β.1 = derivationInProof β.1 * A := by
   rcases r with _ | r
   · have matrixInProof : ∀ A : matrixSymplecticGroup (g + 0) ℚ, SubringIsHomogeneousOneData A → LowLieCondition A := fun A a => ⟨a, 0, fun j => j.elim0⟩
     have pu : ∀ A : matrixSymplecticGroup (g + 0) ℂ, coeffMembership A = A := fun A => by ext (i | i) (j | j) <;> rfl
-    have gc : ∀ T ∈ detEqUniv g 0, OptimalSubvarieties.grImpl T = OptimalSubvarieties.matrixInProof_12 (SiegelModularVarieties.ofRealIdentity T) := fun T t => (pu _).symm.trans
+    have gc : ∀ T ∈ upperLeftSiegelDomain g 0, OptimalSubvarieties.grImpl T = OptimalSubvarieties.matrixInProof_12 (SiegelModularVarieties.ofRealIdentity T) := fun T t => (pu _).symm.trans
       ((congrArg coeffMembership (NumberFieldValuationCondition g 0 T t).2.2.1).trans ((M g 0).1 ℂ _ 0 0 _ 0 _ 0 _ 0).2.2.1)
     have rtImpl : ∀ A : matrixSymplecticGroup (g + 0) ℚ, OptimalSubvarieties.matrixInProof_12 (toR A) = toC A := fun A => by ext; simp [OptimalSubvarieties.matrixInProof_12, toR, toC]
     obtain ⟨β, e⟩ := arithmeticActionSubring.valuationBound_6 l1 l2Impl φ (fun A a => (h.par A (matrixInProof A a)).1) (fun A B a b => h.colIdentity A B (matrixInProof A a) (matrixInProof B b))
@@ -90,18 +90,18 @@ theorem conj (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : Siege
 variable {𝔲 : OptimalSubvarieties.Sub r} {D : Datum n} {ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} {β β' : submoduleAddSubmonoid (g + r)} {a a' : FlipCondition n ℤ}
 section
 variable (K : Type) [Field K] [CharZero K]
-theorem castIdentity_11 (x : MatrixMvPolynomialCondition n ℚ) : finrankLeMinpoly ρ K (ofRealIdentity_3 K x) = (ρ x).map Rat.cast := by
+theorem castIdentity_11 (x : MatrixMvPolynomialCondition n ℚ) : finrankLeMinpoly ρ K (cast K x) = (ρ x).map Rat.cast := by
   have : ρ x = ∑ i, x i • ρ (Pi.single i 1) := by
     conv_lhs => rw [pi_eq_sum_univ' x]
     simp only [map_sum, map_smul]
   rw [this]
   ext i j
-  simp [finrankLeMinpoly, Fintype.linearCombination_apply, Matrix.sum_apply, ofRealIdentity_3]
-theorem castInProof_22 (a : FlipCondition n ℤ) (x : MatrixMvPolynomialCondition n ℚ) : ofRealIdentity_3 K (a.map Int.cast *ᵥ x) = a.map Int.cast *ᵥ ofRealIdentity_3 K x :=
-  funext fun i => by simp [ofRealIdentity_3, mulVec, dotProduct]
-theorem castHomMapMulVecEq (x y : MatrixMvPolynomialCondition n ℚ) : ofRealIdentity_3 K (ad D.L ℚ x *ᵥ y) = ad D.L K (ofRealIdentity_3 K x) *ᵥ ofRealIdentity_3 K y :=
+  simp [finrankLeMinpoly, Fintype.linearCombination_apply, Matrix.sum_apply, cast]
+theorem castInProof_22 (a : FlipCondition n ℤ) (x : MatrixMvPolynomialCondition n ℚ) : cast K (a.map Int.cast *ᵥ x) = a.map Int.cast *ᵥ cast K x :=
+  funext fun i => by simp [cast, mulVec, dotProduct]
+theorem castHomMapMulVecEq (x y : MatrixMvPolynomialCondition n ℚ) : cast K (ad D.L ℚ x *ᵥ y) = ad D.L K (cast K x) *ᵥ cast K y :=
   funext fun i => ((Rat.castHom K).map_mulVec _ y i).trans (by rw [S.algebraMapIdentity_2]; rfl)
-theorem ofRealEqOne : Function.Injective (ofRealIdentity_3 K : MatrixMvPolynomialCondition n ℚ → _) := fun _ _ e => funext fun i => Rat.cast_injective (congrFun e i)
+theorem ofRealEqOne : Function.Injective (cast K : MatrixMvPolynomialCondition n ℚ → _) := fun _ _ e => funext fun i => Rat.cast_injective (congrFun e i)
 omit [CharZero K] in
 theorem linearIndependentMemSubmodule {f : MatrixMvPolynomialCondition n K →ₗ[K] matrixSymplecticGroup g K} {a : FlipCondition n K} {p : matrixSymplecticGroup g K} (h : ∀ i, f (a *ᵥ Pi.single i 1) * p = p * f (Pi.single i 1))
     (x : MatrixMvPolynomialCondition n K) : f (a *ᵥ x) * p = p * f x := by
@@ -127,7 +127,7 @@ theorem subalgebraInProof_9.ad (K : Type) [Field K] [CharZero K] (p : baseVarInP
   ⟨(symplecticGroupMembership K).1 β.2, (lowIdentity_17 K).1 p, linearIndependentMemSubmodule K fun i => by
     have := congrArg (·.map (Rat.castHom K)) (h (Pi.single i 1))
     simp only [Matrix.map_mul] at this
-    rw [show (Pi.single i 1 : MatrixMvPolynomialCondition n K) = ofRealIdentity_3 K (Pi.single i 1) from funext fun j => by by_cases e : j = i <;> simp [ofRealIdentity_3, e],
+    rw [show (Pi.single i 1 : MatrixMvPolynomialCondition n K) = cast K (Pi.single i 1) from funext fun j => by by_cases e : j = i <;> simp [cast, e],
       ← castInProof_22, castIdentity_11, castIdentity_11, show β.1.map (Int.cast : ℤ → K) = (derivationInProof β.1).map (Rat.castHom K) by ext; simp [derivationInProof]]
     exact this⟩
 theorem existsSubalgebra_13 (Q : PbImpl 𝔲 D ρ) (p : baseVarInProof β) (p' : baseVarInProof β⁻¹) : ∃ a, subalgebraInProof_9 ρ β a := by
@@ -162,7 +162,7 @@ theorem existsMemPtsSubalgebra (M2 : CharZeroSymplecticGroupCondition) (Q : PbIm
     simpa using Q.inj (this x))
   exact ⟨⟨a, a', e, mul_eq_one_comm.1 e⟩, h⟩
 theorem existsBaseVarSubalgebra (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (M : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (NumberFieldValuationCondition : DetMatrixCondition) (Q : PbImpl 𝔲 D ρ) {μ₀} (pt : ∀ μ, μ ∈ hermitianDomain D μ₀ ↔ ∃ T, ComplexStructureMatches ρ T μ)
-    {δ : memPts n} (h : ArithmeticActionCondition_2 D μ₀ (idealIdentity ℝ δ)) {z} (hz : idealIdentity ℚ δ *ᵥ D.w = D.w + (2 : ℚ) • zeroLocusGt z) : ∃ β, baseVarInProof β ∧ subalgebraInProof_9 ρ β δ.1 := by
+    {δ : memPts n} (h : IsAut D μ₀ (idealIdentity ℝ δ)) {z} (hz : idealIdentity ℚ δ *ᵥ D.w = D.w + (2 : ℚ) • zeroLocusGt z) : ∃ β, baseVarInProof β ∧ subalgebraInProof_9 ρ β δ.1 := by
   obtain ⟨l, hl⟩ := ρ.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 Q.inj)
   obtain ⟨φ, e⟩ : ∃ φ : matrixSymplecticGroup (g + r) ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ, ∀ x, φ (ρ x) = ρ (idealIdentity ℚ δ *ᵥ x) :=
     ⟨ρ ∘ₗ (idealIdentity ℚ δ).mulVecLin ∘ₗ l, fun x => congrArg (fun y => ρ (idealIdentity ℚ δ *ᵥ y)) (LinearMap.congr_fun hl x)⟩
@@ -177,7 +177,7 @@ theorem existsBaseVarSubalgebra (l1 : SiegelModularVarieties.ComplexStructureFac
     have : ad D.L ℚ D.w *ᵥ x = (2 : ℚ) • x := Q.inj (by
       rw [Q.colIdentity, Q.w, map_smul, ex, neg_mul, mul_neg, neg_sub_neg, submatrixIdentity_2, b2Impl M submoduleInProof_50, smul M]; simp [valueEqZero_104])
     rw [← ex, e, ofRealEqOne ℝ ((castInProof_22 ℝ _ x).trans (h.2.2.1 _ (show ad D.L ℝ _ *ᵥ _ = _ by
-      rw [← castHomMapMulVecEq, this]; ext; simp [ofRealIdentity_3])))]
+      rw [← castHomMapMulVecEq, this]; ext; simp [cast])))]
   all_goals obtain ⟨x, rfl⟩ := (Q.mulMemLinearMap _).1 s
   · exact e x ▸ pr _
   · obtain ⟨y, rfl⟩ := (Q.mulMemLinearMap _).1 s'
@@ -188,7 +188,7 @@ theorem existsBaseVarSubalgebra (l1 : SiegelModularVarieties.ComplexStructureFac
   · rw [← one_mulVec x, ← (idealIdentityIdentity δ).2, ← mulVec_mulVec, Q.inj ((e x).symm.trans (z.trans (map_zero _).symm)), mulVec_zero, map_zero]
   · obtain ⟨b, rfl⟩ := (Q.int x).2 (derivationIff_6.1 z)
     exact e _ ▸ derivationIff_6.2 ((Q.int _).1 ⟨_, (castIdentity_59 _ b).symm⟩)
-  · obtain ⟨T', t', c'⟩ := (pt _).1 (h.2.2.2.le ⟨(2 * I : ℂ)⁻¹ • ofRealIdentity_3 ℂ x, (pt _).2 ⟨T, t, by
+  · obtain ⟨T', t', c'⟩ := (pt _).1 (h.2.2.2.le ⟨(2 * I : ℂ)⁻¹ • cast ℂ x, (pt _).2 ⟨T, t, by
       rw [map_smul, smul_inv_smul₀ i2Impl, castIdentity_11]; exact c⟩, rfl⟩)
     refine ⟨T', t', ?_⟩
     beta_reduce at c'

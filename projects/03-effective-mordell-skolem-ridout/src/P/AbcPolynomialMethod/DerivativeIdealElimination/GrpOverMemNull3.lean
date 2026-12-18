@@ -113,7 +113,7 @@ private theorem submoduleBound_19 {p : ℕ} [Fact p.Prime] {K : Type} [Field K] 
 
 theorem grpOverMemNull (hB : MvPolynomialIsHomogeneousCondition_32) {p : ℕ} [Fact p.Prime] {n k K e H δ : ℕ} {c lam s γ₀ : ℝ}
     {F : MvPolynomial (Fin 2) ℤ} {Q : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)} {f : MvPolynomial (Fin 2) (ResidueGeometry.PrimeFieldClosure p)}
-    {τ : Fin 3 → ℝ} (hn : 1 ≤ n) (rEqZero : f ≠ 0) (hf : f.IsHomogeneous δ) (hδ : δ + K ≤ H) (hk : 5 * H + e ≤ k)
+    {τ : Fin 3 → ℝ} (hn : 1 ≤ n) (argumentInProof_438 : f ≠ 0) (hf : f.IsHomogeneous δ) (hδ : δ + K ≤ H) (hk : 5 * H + e ≤ k)
     (hQ : Q ∈ submoduleDep_2 p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) 1 e) (valuationSubringInProof_116 : grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) f ∈ idealDep p c Q)
     (h0 : ∀ I : ProjectiveVarietiesCondition (pairDep n), asIdealEqP p 1 I ≤ c →
       ∃ P ∈ null p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_73 p n F) τ (gammaSeq γ₀ (lam * (4 * H * (1 + s)))) (fun j f => grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_170 j f)) ^ factorExponents K (3 * H) j f) 1,
@@ -182,7 +182,7 @@ theorem grpOverMemNull (hB : MvPolynomialIsHomogeneousCondition_32) {p : ℕ} [F
       · refine Submodule.mul_mem_mul (Submodule.mem_sup_right hP) (qMemDep_3 connectedComponentInInProof_2 ?_)
         have : 5 * H - K ≤ k := by omega
         exact_mod_cast this
-  obtain ⟨⟨a, b, ha, hb, hab⟩, ⟨a', b', ha', hb', hab'⟩⟩ := hB (ResidueGeometry.PrimeFieldClosure p) f δ H rEqZero hf (by omega)
+  obtain ⟨⟨a, b, ha, hb, hab⟩, ⟨a', b', ha', hb', hab'⟩⟩ := hB (ResidueGeometry.PrimeFieldClosure p) f δ H argumentInProof_438 hf (by omega)
   have place : ∀ (w : Fin 2) (a b : MvPolynomial (Fin 2) (ResidueGeometry.PrimeFieldClosure p)), a.totalDegree ≤ 4 * H →
       b.totalDegree ≤ 4 * H → (X 0 * X 1) ^ (2 * H) = a * (X 1 ^ (H - δ) * f) + b * X w ^ (3 * H) →
       grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X 0 * X 1) ^ (2 * H) ∈

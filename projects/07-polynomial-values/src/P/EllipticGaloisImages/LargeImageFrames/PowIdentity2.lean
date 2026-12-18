@@ -23,13 +23,13 @@ theorem powIdentity_238 {W : WeierstrassCurve ℂ} {L : PeriodPair}
     have := h₂.symm.trans (hg₂.trans (modularFormIdentity τ μ hμ))
     field_simp at this ⊢
     linear_combination this
-  have hValueNeZero_19 : W.c₆ = (2 * (Real.pi : ℂ)) ^ 6 * ModularForm.E₆ τ / μ ^ 6 := by
+  have argumentInProof_432 : W.c₆ = (2 * (Real.pi : ℂ)) ^ 6 * ModularForm.E₆ τ / μ ^ 6 := by
     have := h₃.symm.trans (hg₃.trans (modularFormIdentity_2 τ μ hμ))
     field_simp at this ⊢
     linear_combination this
   have hΔ : W.Δ = (2 * (Real.pi : ℂ)) ^ 12 * ModularForm.discriminant τ / μ ^ 12 := by
     apply mul_left_cancel₀ (by norm_num : (1728 : ℂ) ≠ 0)
-    rw [W.c_relation, hc₄, hValueNeZero_19, ModularForm.discriminant_eq_E₄_cube_sub_E₆_sq]
+    rw [W.c_relation, hc₄, argumentInProof_432, ModularForm.discriminant_eq_E₄_cube_sub_E₆_sq]
     field_simp
   rw [modularFormDiscriminant, hc₄, hΔ]
   field_simp

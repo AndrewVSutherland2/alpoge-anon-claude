@@ -66,7 +66,7 @@ theorem ballLogBound (formHeightImpl : SpaceContinuousOnCondition) (fderivInProo
   unfold ConeSpaceToConeEqnData.ballLog
   refine setIntegral_mono_on (integrableOnGtLog_6 formHeightImpl closedBallInProof_4 C 0 hφ hX hXC)
     (integrableOnGtLog_6 formHeightImpl closedBallInProof_4 C δ hφ hX hXC) measurableSet_ball fun z hz => ?_
-  have differentiableOnEqExp : Real.log ‖z‖ ≤ 0 := Real.log_nonpos (norm_nonneg _) (le_of_lt (by simpa using hz))
+  have argumentInProof_397 : Real.log ‖z‖ ≤ 0 := Real.log_nonpos (norm_nonneg _) (le_of_lt (by simpa using hz))
   have hw : 0 ≤ 2 / Real.pi * (-Real.log ‖z‖) := mul_nonneg (by positivity) (by linarith)
   have hy := hXC z (ball_subset_closedBall hz)
   have hq : 0 ≤ distBound_4 (Matrix.of (C.algebraicIndependentIdentity (X z))) (deriv X z) :=

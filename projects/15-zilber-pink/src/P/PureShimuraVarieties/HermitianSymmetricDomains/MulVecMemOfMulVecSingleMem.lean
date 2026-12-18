@@ -45,7 +45,7 @@ theorem algebraMapEqSingle (v : FlipCondition n ℤ) (a : MatrixMvPolynomialCond
 theorem mulVec_mem_of_mulVec_single_mem (h : ∀ i, zeroLocusGt (v *ᵥ Pi.single i 1) ∈ W) (w : MatrixMvPolynomialCondition D.n ℝ) : matrixInProof_33 v *ᵥ w ∈ submoduleInProof_2 W :=
   all (W := (submoduleInProof_2 W).comap (matrixInProof_33 v).mulVecLin) (fun i => by
     rw [Submodule.mem_comap, mulVecLin_apply, algebraMapEqSingle]; exact submoduleMembership (h i)) w
-theorem mulEqZero (o : D.SubSubmoduleCondition U y) (m : w ∈ submoduleInProof_2 U) (k : ∀ z ∈ submoduleInProof_2 U, w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z = 0) : w = 0 := by_contra fun ne => by
+theorem mulEqZero (o : D.SubSubmoduleCondition U y) (m : w ∈ submoduleInProof_2 U) (k : ∀ z ∈ submoduleInProof_2 U, w ⬝ᵥ killingMatrix D.L ℝ *ᵥ z = 0) : w = 0 := by_contra fun ne => by
   have := (TorCondition.posDefInProof o.1).dotProduct_mulVec_pos ne
   rw [star_trivial, traceIdentity_2, k _ (TorCondition.matrixMemSubmodule o m), neg_zero] at this
   exact this.false
@@ -54,13 +54,13 @@ variable (p : D.AddSubmonoidFormIsHomogeneousData U N v)
 include p
 theorem valuationBound_7 : (0 : ℝ) < N := Nat.cast_pos.2 p.1
 theorem valuationEqOne_3 (w : MatrixMvPolynomialCondition D.n ℝ) : matrixInProof_33 v *ᵥ w ∈ submoduleInProof_2 U := mulVec_mem_of_mulVec_single_mem (fun _ => (p.2 _).1) w
-theorem subInProof_7 (w : MatrixMvPolynomialCondition D.n ℝ) (hz : z ∈ submoduleInProof_2 U) : (matrixInProof_33 v *ᵥ w) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z = N * (w ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z) := by
+theorem subInProof_7 (w : MatrixMvPolynomialCondition D.n ℝ) (hz : z ∈ submoduleInProof_2 U) : (matrixInProof_33 v *ᵥ w) ⬝ᵥ killingMatrix D.L ℝ *ᵥ z = N * (w ⬝ᵥ killingMatrix D.L ℝ *ᵥ z) := by
   rw [eq_comm, ← sub_eq_zero, ← smul_eq_mul, ← smul_dotProduct, ← sub_dotProduct]
-  refine all (W := LinearMap.ker ((dotProductBilin ℝ ℝ).flip (isKillingDistinct D.L ℝ *ᵥ z) ∘ₗ ((N : ℝ) • LinearMap.id - (matrixInProof_33 v).mulVecLin)))
+  refine all (W := LinearMap.ker ((dotProductBilin ℝ ℝ).flip (killingMatrix D.L ℝ *ᵥ z) ∘ₗ ((N : ℝ) • LinearMap.id - (matrixInProof_33 v).mulVecLin)))
     (fun i => ?_) w
   change ((N : ℝ) • isAdicCompleteIdeal _ - matrixInProof_33 v *ᵥ _) ⬝ᵥ _ = 0
   rw [algebraMapEqSingle, show ∀ a b : MatrixMvPolynomialCondition D.n ℚ, (N : ℝ) • isAdicCompleteIdeal a - isAdicCompleteIdeal b = isAdicCompleteIdeal ((N : ℚ) • a - b) from fun a b => funext fun i => by simp [isAdicCompleteIdeal]]
-  exact TorCondition.submoduleIdentity_3 (dotProductBilin ℝ ℝ (isAdicCompleteIdeal ((N : ℚ) • zeroLocusGt (Pi.single i 1) - zeroLocusGt (v *ᵥ Pi.single i 1))) ∘ₗ (isKillingDistinct D.L ℝ).mulVecLin) ⊥
+  exact TorCondition.submoduleIdentity_3 (dotProductBilin ℝ ℝ (isAdicCompleteIdeal ((N : ℚ) • zeroLocusGt (Pi.single i 1) - zeroLocusGt (v *ᵥ Pi.single i 1))) ∘ₗ (killingMatrix D.L ℝ).mulVecLin) ⊥
     (fun b m => (Submodule.mem_bot ℝ).2 ((TorCondition.mulVecDotProductEq_3 _ b).trans (by rw [(p.2 _).2 b m, Rat.cast_zero]))) hz
 variable (o : D.SubSubmoduleCondition U y)
 include o
@@ -111,7 +111,7 @@ theorem xEqY_17 (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (o : D.SubSubm
     (e.ge ⟨m.1, submoduleIdentity_4.ge ⟨m.2, submoduleIffMatrix.2 ?_⟩⟩).2)
   rw [← matrixIdentity_12, mulVec_sub, mulVecDotProductEq _ x, mulVecDotProductEq _ y, polynomialNeEval a, polynomialNeEval b, sub_self]
   exact zero_mem _
-theorem mulVecLinArithmeticAction_2 (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (a : IntermediateFieldMatrixSubmoduleData D U t x) : IntermediateFieldMatrixSubmoduleData D (U.map (algebraMapIffMul γ).mulVecLin) (γ.1 *ᵥ t) (arithmeticAction γ x) := by
+theorem mulVecLinArithmeticAction_2 (h : IsAut D.L D.y₀ γ) (a : IntermediateFieldMatrixSubmoduleData D U t x) : IntermediateFieldMatrixSubmoduleData D (U.map (algebraMapIffMul γ).mulVecLin) (γ.1 *ᵥ t) (arithmeticAction γ x) := by
   refine ⟨⟨_, a.1, (castInProof _ _).symm⟩, ?_⟩
   rintro _ ⟨b, m, rfl⟩ e
   rw [castInProof] at e
@@ -119,8 +119,8 @@ theorem mulVecLinArithmeticAction_2 (h : ArithmeticActionCondition_2 D.L D.y₀ 
     rw [← one_mulVec (ad D.L ℚ b *ᵥ _), ← (idealIdentityIdentity γ).2, ← mulVec_mulVec, (MvPolynomialIsHomogeneousCondition.colIdentity (idealIdentityIdentity_3 h) b (zeroLocusGt t)).trans e, mulVec_zero])
   rw [HdImpl, mulVecLin_apply, TorCondition.matrixIdentity_113, TorCondition.matrixEqArithmeticAction]
   exact (MvPolynomialIsHomogeneousCondition.colIdentity (idealIdentityIdentity_3 h) x (isAdicCompleteIdeal b)).symm.trans (by rw [e', mulVec_zero])
-theorem matrixIdentity_77 (h : ArithmeticActionCondition_2 D.L D.y₀ γ) : (matrixInProof_33 γ.1)ᵀ * D.summableGtExp (arithmeticAction γ x) = D.summableGtExp x * matrixInProof_33 γ⁻¹.1 := by
-  change (idealIdentity ℝ γ)ᵀ * -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L (idealIdentity ℝ γ *ᵥ x)) = -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L x) * idealIdentity ℝ γ⁻¹
+theorem matrixIdentity_77 (h : IsAut D.L D.y₀ γ) : (matrixInProof_33 γ.1)ᵀ * D.summableGtExp (arithmeticAction γ x) = D.summableGtExp x * matrixInProof_33 γ⁻¹.1 := by
+  change (idealIdentity ℝ γ)ᵀ * -(killingMatrix D.L ℝ * matrixInProof_21 D.L (idealIdentity ℝ γ *ᵥ x)) = -(killingMatrix D.L ℝ * matrixInProof_21 D.L x) * idealIdentity ℝ γ⁻¹
   rw [MvPolynomialIsHomogeneousCondition.matrixInProof_21 (idealIdentityIdentity_3 h) (idealIdentityIdentity γ).1, mul_neg, neg_mul, ← mul_assoc, ← mul_assoc, ← mul_assoc, idealIdentityIdentity_4 h]
 theorem equivPerm_3 (h : ad D.L ℝ x *ᵥ isAdicCompleteIdeal (zeroLocusGt t) = 0) : (matrixInProof_33 (ad D.L ℤ t))ᵀ * D.summableGtExp x = D.summableGtExp x * matrixInProof_33 (-ad D.L ℤ t) := by
   have c : Commute (ad D.L ℝ x) (ad D.L ℝ (isAdicCompleteIdeal (zeroLocusGt t))) := sub_eq_zero.1 (by rw [← mulIdentity_3, h, valueEqZero])
@@ -165,7 +165,7 @@ theorem t3Impl (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.MemCong
   obtain ⟨-, v', hSubringEqIdealSpan, b1Impl⟩ := h2 _ _ X r' o' (TorCondition.mulVecLinInProof g d)
   have p' := mulVecLinArithmeticAction_2 g pi
   have b2Impl := h4 _ _ _ _ (Y + 1 : ℕ) r' r' (equivPerm_3 (polynomialNeEval p')) (by positivity) (by
-    have : (γ.1 *ᵥ t) ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ γ.1 *ᵥ t = lamNeZero_2 D t t := by
+    have : (γ.1 *ᵥ t) ⬝ᵥ killingMatrix D.L ℤ *ᵥ γ.1 *ᵥ t = lamNeZero_2 D t t := by
       conv_rhs => rw [lamNeZero_2, ← idealIdentityIdentity_4 g, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
       rfl
     rw [neg_mul, trace_neg, ← traceIdentity, this]

@@ -42,8 +42,8 @@ theorem matrixEqOne_2 (s : OnePoint K) : (toZeroMatrix s).det = 1 := by
   cases s <;> simp [toZeroMatrix]
 theorem valueNeZero_4 (s : OnePoint K) : homogeneousCoords s ≠ 0 := by
   cases s <;> simp [homogeneousCoords]
-theorem onePointAddNegEqZeroEq (s : OnePoint K) : onePointMatrix (toZeroMatrix s) = homogeneousCoords s ∨ onePointMatrix (toZeroMatrix s) = -homogeneousCoords s := by
-  cases s <;> simp [toZeroMatrix, onePointMatrix, homogeneousCoords]
+theorem onePointAddNegEqZeroEq (s : OnePoint K) : firstRowKernelVector (toZeroMatrix s) = homogeneousCoords s ∨ firstRowKernelVector (toZeroMatrix s) = -homogeneousCoords s := by
+  cases s <;> simp [toZeroMatrix, firstRowKernelVector, homogeneousCoords]
 theorem matrixIff_5 (v s : OnePoint K) :
     toZeroMatrix v 0 0 * (homogeneousCoords s).1 + toZeroMatrix v 0 1 * (homogeneousCoords s).2 = 0 ↔ v = s := by
   cases v <;> cases s <;> simp [toZeroMatrix, homogeneousCoords, add_neg_eq_zero, eq_comm]
@@ -87,7 +87,7 @@ theorem submoduleSystemSub_2 {p : K × K} (hp : p ≠ 0) (e : ℕ) :
     refine h.trans (mul_eq_zero_of_left ?_ _)
     simp [coeff_X, coeff_C]
     ring
-  refine SubmoduleSystem.Sub.comapEqTop_2 h₀ (ValInjValAddNatTheory.xIdentity_61 h₀ ?_ ?_ (by simp))
+  refine SubmoduleSystem.Sub.comap_bot_eq_map_top_of_exact h₀ (ValInjValAddNatTheory.xIdentity_61 h₀ ?_ ?_ (by simp))
   · rw [matrixIdentity_30]
     refine xEqZero_34 (fun h => hp ?_) natDegree_linear_le
     have h₀ := congrArg (coeff · 0) h
@@ -113,7 +113,7 @@ theorem matrixInProof_160 {k : ℕ} (g : Fin k → Matrix (Fin 2) (Fin 2) K) (hg
     obtain ⟨u, hu, rfl⟩ := ValInjValAddNatTheory.countEqProd hg q matrixInProof_15 hf ((hJImpl _).1 hx)
     exact ⟨_, ValInjValAddNatTheory.matrixEqProdGt _ hu _⟩
   refine ⟨SubmoduleSystem.Sub.subEqTop_10 (ValInjValAddNatTheory.surjectiveMulVec_2 hkerImpl (by simp)),
-    SubmoduleSystem.Sub.comapEqTop_2 ?_ hkerImpl⟩
+    SubmoduleSystem.Sub.comap_bot_eq_map_top_of_exact ?_ hkerImpl⟩
   ext i j
   exact congrFun ((hJImpl _).2 (ValInjValAddNatTheory.matrixEqZero_52 hg q (ValInjValAddNatTheory.degreeLtE_3 j))) i
 
@@ -129,7 +129,7 @@ theorem sIdentity_7 (f : ℕ) (s : OnePoint K) : Λ.down f (Λ.up f s) = s := by
   | coe a => exact congrArg _ (Function.LeftInverse.iterate Λ.φ.symm_apply_apply f a)
 @[simp] theorem sIdentity_9 (s : OnePoint K) : Λ.down 0 s = s := by
   cases s <;> rfl
-@[simp] theorem ackMembershipEqS (f : ℕ) (s : OnePoint K) : (ackMembership K).down f s = s := by
+@[simp] theorem ackMembershipEqS (f : ℕ) (s : OnePoint K) : (identity K).down f s = s := by
   cases s with
   | infty => rfl
   | coe a => exact congrArg _ (Function.iterate_fixed rfl f)

@@ -169,20 +169,20 @@ def CharZeroLamCondition : Prop :=
         ∑ i, logHeight₁ (x i) ≤ G g * ∑ v ∈ T, Real.log (Ideal.absNorm v.maximalIdeal.asIdeal) +
           G (g + finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)
 
-def LiftConditionValuationCondition : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → CharZeroCardCondition_2 G G'
-def LiftCondition_7 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → PolynomialCardCondition G'
-def ValuationConditionPointCondition : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → MvPolynomialTotalDegreeCondition_14 G'
-def ValuationConditionPointCondition_2 : Prop := AddSubgroupPointCondition → ∀ G G', ValuationCondition G → CharZeroCardCondition_2 G G' → PointCondition_2 G'
-def GCondition_5 : Prop := CharZeroMvPolynomialCondition_19 → ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → CharZeroIsAlgClosedCondition_31 G'
+def LiftConditionValuationCondition : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → CharZeroCardCondition_2 G G'
+def LiftCondition_7 : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → PolynomialCardCondition G'
+def ValuationConditionPointCondition : Prop := ∀ G G', JumpLift 1 G G' → MvPolynomialTotalDegreeCondition_14 G'
+def ValuationConditionPointCondition_2 : Prop := AddSubgroupPointCondition → ∀ G G', IsGrowthFunction G → CharZeroCardCondition_2 G G' → PointCondition_2 G'
+def GCondition_5 : Prop := CharZeroMvPolynomialCondition_19 → ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → CharZeroIsAlgClosedCondition_31 G'
 def GConditionCondition_3 : Prop :=
-  PointGeneratesCondition_2 → PointGeneratesCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → MvPolynomialTotalDegreeCondition_14 G → CharZeroIsAlgClosedCondition_30 G'
-def GConditionCondition : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → MvPolynomialTotalDegreeCondition_14 G → PointSupportMatrixCondition_3 G'
-def GConditionCondition_2 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → MvPolynomialTotalDegreeCondition_14 G → PointSupportMatrixCondition_4 G'
-def GCondition : Prop := PointGeneratesCondition → MvPolynomialHomogeneousCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → PolynomialCardCondition G → CharZeroIsAlgClosedCondition_30 G →
+  PointGeneratesCondition_2 → PointGeneratesCondition → ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → MvPolynomialTotalDegreeCondition_14 G → CharZeroIsAlgClosedCondition_30 G'
+def GConditionCondition : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → MvPolynomialTotalDegreeCondition_14 G → PointSupportMatrixCondition_3 G'
+def GConditionCondition_2 : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → MvPolynomialTotalDegreeCondition_14 G → PointSupportMatrixCondition_4 G'
+def GCondition : Prop := PointGeneratesCondition → MvPolynomialHomogeneousCondition → ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → PolynomialCardCondition G → CharZeroIsAlgClosedCondition_30 G →
   PointSupportMatrixCondition_3 G → PointSupportMatrixCondition_4 G → PointSupportMatrixCondition G'
-def GPointConditionCondition_7 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → NumberFieldFinrankCondition_48 G'
-def GPointConditionCondition : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → CharZeroLamCondition G'
-def GPointConditionCondition_2 : Prop := ∀ G G' G'', ClosedConditionDimCondition 1 G G' → ClosedConditionDimCondition 1 G' G'' → BallEtaleSizedIteratesData G → CharZeroCardCondition_2 G G' →
+def GPointConditionCondition_7 : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → NumberFieldFinrankCondition_48 G'
+def GPointConditionCondition : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → CharZeroLamCondition G'
+def GPointConditionCondition_2 : Prop := ∀ G G' G'', JumpLift 1 G G' → JumpLift 1 G' G'' → BallEtaleSizedIteratesData G → CharZeroCardCondition_2 G G' →
   PointCondition_2 G → CharZeroIsAlgClosedCondition_31 G → CharZeroIsAlgClosedCondition_30 G → PointSupportMatrixCondition G → NumberFieldFinrankCondition_48 G → CharZeroLamCondition G →
   CosetListWith G'' (atSum G'')
 

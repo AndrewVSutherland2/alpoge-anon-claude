@@ -59,14 +59,14 @@ theorem logHeightLeFinrank_6 (n : ℤ) {R : ℝ} (hR : 1 ≤ R) (hn : |(n : ℝ)
       simpa using heightLeFinrank_2 (F := F) n.natAbs
     · rw [h]
       simpa using heightLeFinrank_2 (F := F) n.natAbs
-  have differentiableOnEqExp : log n.natAbs ≤ log R := by
+  have argumentInProof_397 : log n.natAbs ≤ log R := by
     rcases Nat.eq_zero_or_pos n.natAbs with h0 | h0
     · rw [h0, Nat.cast_zero, Real.log_zero]
       exact Real.log_nonneg hR
     · refine Real.log_le_log (by exact_mod_cast h0) ?_
       rw [Nat.cast_natAbs, Int.cast_abs]
       exact hn
-  exact hnatImpl.trans (mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg _))
+  exact hnatImpl.trans (mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg _))
 
 theorem logHeightLeFinrank_23 {t c₂ c₁ c₀ : F} (h : t ^ 4 = c₂ * t ^ 2 + c₁ * t + c₀) :
     logHeight₁ t ≤ 2 * finrank ℚ F * log 2 + logHeight₁ c₂ + logHeight₁ c₁ + logHeight₁ c₀ := by
@@ -151,8 +151,8 @@ theorem logHeightLeFinrank_54 {a b x y : ℤ} (hc : y ^ 2 = x ^ 3 + a * x + b) {
   have e₁ := logHeightLeFinrank_6 (F := F) _ hM c₁
   have e₀ := logHeightLeFinrank_6 (F := F) _ hM c₀
   rw [Real.log_pow] at e₂ e₁ e₀
-  have differentiableOnEqExp : log 2 ≤ log M := Real.log_le_log (by norm_num) h2
-  have hd := mul_le_mul_of_nonneg_left differentiableOnEqExp (Nat.cast_nonneg (α := ℝ) (finrank ℚ F))
+  have argumentInProof_397 : log 2 ≤ log M := Real.log_le_log (by norm_num) h2
+  have hd := mul_le_mul_of_nonneg_left argumentInProof_397 (Nat.cast_nonneg (α := ℝ) (finrank ℚ F))
   push_cast at e e₂ e₁ e₀
   linarith
 
@@ -256,7 +256,7 @@ theorem valuationEqOne_158 (hQ : ArithmeticConditionCondition_6) {a b x y : ℤ}
   obtain ⟨h₁, h₂⟩ := bEqOne hA hB hAB
   obtain ⟨h01Impl, h23⟩ := bEqOne (hd 0 1) (hd 2 3) h₁
   obtain ⟨hAddSubgroupBound, h31⟩ := bEqOne (hd 0 2) (hd 3 1) h₂
-  obtain ⟨hAddNeZero_2, h12⟩ := bEqOne (hd 0 3) (hd 1 2) h₃
+  obtain ⟨argumentInProof_400, h12⟩ := bEqOne (hd 0 3) (hd 1 2) h₃
   have hb : ∀ i j : Fin 5, i ≠ j →
       v.valuation F (mLeLog (arithmeticInProof_84 t i) (arithmeticInProof_84 t j)) = 1 := by
     intro i j hij

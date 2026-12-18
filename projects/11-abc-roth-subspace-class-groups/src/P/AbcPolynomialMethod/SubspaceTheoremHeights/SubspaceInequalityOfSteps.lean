@@ -13,10 +13,10 @@ open _root_.NumberField Matrix
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 
 private theorem logIdentity_85 {R : ℕ} (L : Fin R → Fin n → K) (T : Finset (FinitePlace K))
-    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (submoduleZMod_2 : FinitePlace K → Fin n → Fin R) {x : Fin n → K}
-    (hx : x ≠ 0) (hI : ∀ w i, L (infinitePlaceInProof_42 w i) ⬝ᵥ x ≠ 0) (hT : ∀ v ∈ T, ∀ i, L (submoduleZMod_2 v i) ⬝ᵥ x ≠ 0) :
-    infinitePlaceMult_4 L T infinitePlaceInProof_42 submoduleZMod_2 x = -Real.log (lhs L T infinitePlaceInProof_42 submoduleZMod_2 x) / (Module.finrank ℚ K : ℝ) := by
-  rw [logEqInfinitePlace L T infinitePlaceInProof_42 submoduleZMod_2 hx hI hT]
+    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (argumentInProof_439 : FinitePlace K → Fin n → Fin R) {x : Fin n → K}
+    (hx : x ≠ 0) (hI : ∀ w i, L (infinitePlaceInProof_42 w i) ⬝ᵥ x ≠ 0) (hT : ∀ v ∈ T, ∀ i, L (argumentInProof_439 v i) ⬝ᵥ x ≠ 0) :
+    infinitePlaceMult_4 L T infinitePlaceInProof_42 argumentInProof_439 x = -Real.log (lhs L T infinitePlaceInProof_42 argumentInProof_439 x) / (Module.finrank ℚ K : ℝ) := by
+  rw [logEqInfinitePlace L T infinitePlaceInProof_42 argumentInProof_439 hx hI hT]
   unfold infinitePlaceMult_4
   congr 1
   have e1 : ∀ w : InfinitePlace K, ∑ i : Fin n, (w.mult : ℝ) * Real.log (infiniteNorm w x / w (L (infinitePlaceInProof_42 w i)
@@ -27,8 +27,8 @@ private theorem logIdentity_85 {R : ℕ} (L : Fin R → Fin n → K) (T : Finset
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Real.log_div (infiniteNormPos w hx).ne' (InfinitePlace.pos_iff.mpr (hI w i)).ne']
     ring
-  have e2 : ∀ v ∈ T, ∑ i : Fin n, Real.log (finiteNorm v x / v (L (submoduleZMod_2 v i) ⬝ᵥ x)) =
-      -∑ i, (Real.log (v (L (submoduleZMod_2 v i) ⬝ᵥ x)) - Real.log (finiteNorm v x)) := by
+  have e2 : ∀ v ∈ T, ∑ i : Fin n, Real.log (finiteNorm v x / v (L (argumentInProof_439 v i) ⬝ᵥ x)) =
+      -∑ i, (Real.log (v (L (argumentInProof_439 v i) ⬝ᵥ x)) - Real.log (finiteNorm v x)) := by
     intro v hvImpl
     rw [← Finset.sum_neg_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -45,18 +45,18 @@ theorem affineHeightBound_7 (G : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (C
     (hd : Module.finrank ℚ K = d) (L : Fin R → Fin n → K) (m : Fin R → ℕ) (hm : ∀ r, 0 < m r)
     (hInt : IsIntegralHouseCondition (fun r j => (m r : K) * L r j) (Cₛ n R d * (1 + listHeight L)))
     (logInProof_153 : ∀ r, Real.log (m r) ≤ Cₛ n R d * (1 + listHeight L)) (T : Finset (FinitePlace K))
-    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (submoduleZMod_2 : FinitePlace K → Fin n → Fin R)
-    (hF : Frames L T infinitePlaceInProof_42 submoduleZMod_2) {x : Fin n → K} (hx : x ≠ 0)
+    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (argumentInProof_439 : FinitePlace K → Fin n → Fin R)
+    (hF : Frames L T infinitePlaceInProof_42 argumentInProof_439) {x : Fin n → K} (hx : x ≠ 0)
     (hA : (kappa38 G C₃ C₇ Cₛ naturalInProof_49 n R d t : ℝ) * listHeightLog L < affineHeight x) :
     (∃ r, L r ≠ 0 ∧ L r ⬝ᵥ x = 0) ∨ (∃ U : Submodule K (Fin n → K), ProjectiveVarietiesGeneralTypeCase L U ∧ x ∈ U) ∨
-      infinitePlaceMult_4 L T infinitePlaceInProof_42 submoduleZMod_2 x ≤ ((n : ℝ) + 1 / ((t : ℝ) + 1)) * affineHeight x +
+      infinitePlaceMult_4 L T infinitePlaceInProof_42 argumentInProof_439 x ≤ ((n : ℝ) + 1 / ((t : ℝ) + 1)) * affineHeight x +
         (n.choose 2 : ℝ) * (Real.log (idealAbsNorm T) / (Module.finrank ℚ K : ℝ)) := by
   obtain ⟨hHs, hBaseChangeIdentity_2, arithmeticAllDegreesForm, -, -, -, hHfv_12, hValuationIdentityIdentity_2⟩ := heightLogHeight_2
-  by_cases hD0 : (∃ w i, L (infinitePlaceInProof_42 w i) ⬝ᵥ x = 0) ∨ ∃ v ∈ T, ∃ i, L (submoduleZMod_2 v i) ⬝ᵥ x = 0
+  by_cases hD0 : (∃ w i, L (infinitePlaceInProof_42 w i) ⬝ᵥ x = 0) ∨ ∃ v ∈ T, ∃ i, L (argumentInProof_439 v i) ⬝ᵥ x = 0
   · left
     rcases hD0 with ⟨w, i, h0⟩ | ⟨v, hvImpl, i, h0⟩
     · exact ⟨infinitePlaceInProof_42 w i, (hF.1 w).ne_zero i, h0⟩
-    · exact ⟨submoduleZMod_2 v i, (hF.2 v hvImpl).ne_zero i, h0⟩
+    · exact ⟨argumentInProof_439 v i, (hF.2 v hvImpl).ne_zero i, h0⟩
   right
   push_neg at hD0
   obtain ⟨hI, hT⟩ := hD0
@@ -104,7 +104,7 @@ theorem affineHeightBound_7 (G : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (C
     funext i
     rw [hL']
     simp [Pi.smul_apply', Units.smul_def]
-  have hF' : Frames L' T infinitePlaceInProof_42 submoduleZMod_2 := ⟨fun w => hLinearIndependentGt _ (hF.1 w), fun v hvImpl => hLinearIndependentGt _ (hF.2 v hvImpl)⟩
+  have hF' : Frames L' T infinitePlaceInProof_42 argumentInProof_439 := ⟨fun w => hLinearIndependentGt _ (hF.1 w), fun v hvImpl => hLinearIndependentGt _ (hF.2 v hvImpl)⟩
   obtain ⟨μ, hμ, hValuePos_29, finsuppWeight_36, hμf⟩ := hSP n d K hd x hx
   obtain ⟨c, hc⟩ : ∃ c : ℝ, c = (naturalInProof_49 d : ℝ) * (1 + Real.log |(discr K : ℝ)|) := ⟨_, rfl⟩
   have hc0 : 0 ≤ c := by
@@ -130,31 +130,31 @@ theorem affineHeightBound_7 (G : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (C
   have hI' : ∀ w i, L' (infinitePlaceInProof_42 w i) ⬝ᵥ x' ≠ 0 := fun w i => by
     rw [hElim]
     exact mul_ne_zero (mul_ne_zero (hMinpolyIdentity _) hμ) (hI w i)
-  have hT' : ∀ v ∈ T, ∀ i, L' (submoduleZMod_2 v i) ⬝ᵥ x' ≠ 0 := fun v hvImpl i => by
+  have hT' : ∀ v ∈ T, ∀ i, L' (argumentInProof_439 v i) ⬝ᵥ x' ≠ 0 := fun v hvImpl i => by
     rw [hElim]
     exact mul_ne_zero (mul_ne_zero (hMinpolyIdentity _) hμ) (hT v hvImpl i)
   have hLhs : ∀ w i, L (infinitePlaceInProof_42 w i) ⬝ᵥ x' ≠ 0 := fun w i => by
     rw [hx', dotProduct_smul, smul_eq_mul]
     exact mul_ne_zero hμ (hI w i)
-  have hT'' : ∀ v ∈ T, ∀ i, L (submoduleZMod_2 v i) ⬝ᵥ x' ≠ 0 := fun v hvImpl i => by
+  have hT'' : ∀ v ∈ T, ∀ i, L (argumentInProof_439 v i) ⬝ᵥ x' ≠ 0 := fun v hvImpl i => by
     rw [hx', dotProduct_smul, smul_eq_mul]
     exact mul_ne_zero hμ (hT v hvImpl i)
   have hgx' : affineHeight x' = affineHeight x := by
     rw [hx']
     exact hHs K n x μ hμ
-  have hLhsIdentity : lhs L T infinitePlaceInProof_42 submoduleZMod_2 x' = lhs L T infinitePlaceInProof_42 submoduleZMod_2 x := by
+  have hLhsIdentity : lhs L T infinitePlaceInProof_42 argumentInProof_439 x' = lhs L T infinitePlaceInProof_42 argumentInProof_439 x := by
     rw [hx']
-    exact hBaseChangeIdentity_2 K n R L T infinitePlaceInProof_42 submoduleZMod_2 x μ hμ
+    exact hBaseChangeIdentity_2 K n R L T infinitePlaceInProof_42 argumentInProof_439 x μ hμ
   obtain ⟨a, ha⟩ : ∃ a : FinitePlace K → Fin n → ℕ,
-      a = fun v i => logInProof_38 v (L' (submoduleZMod_2 v i) ⬝ᵥ x') := ⟨_, rfl⟩
+      a = fun v i => logInProof_38 v (L' (argumentInProof_439 v i) ⬝ᵥ x') := ⟨_, rfl⟩
   obtain ⟨b, hb⟩ : ∃ b : InfinitePlace K → Fin n → ℝ,
       b = fun (w : InfinitePlace K) i => Real.log (w (L' (infinitePlaceInProof_42 w i) ⬝ᵥ x')) := ⟨_, rfl⟩
-  have submoduleSpanInProof_52 : x' ∈ weierstrassPIdentity (EvenAevalIdentityValuationData.infMatrix L' T infinitePlaceInProof_42 submoduleZMod_2) a := by
+  have submoduleSpanInProof_52 : x' ∈ weierstrassPIdentity (EvenAevalIdentityValuationData.infMatrix L' T infinitePlaceInProof_42 argumentInProof_439) a := by
     rw [ha]
-    exact xMemInfMatrix L' T infinitePlaceInProof_42 submoduleZMod_2 (fun r j => (hByIdentity_79 r j).1) hMapMulDistinct_2 hT'
-  have hbnImpl : infinitePlaceExp (EvenAevalIdentityValuationData.infMatrix L' T infinitePlaceInProof_42 submoduleZMod_2) b x' = 1 := by
+    exact xMemInfMatrix L' T infinitePlaceInProof_42 argumentInProof_439 (fun r j => (hByIdentity_79 r j).1) hMapMulDistinct_2 hT'
+  have hbnImpl : infinitePlaceExp (EvenAevalIdentityValuationData.infMatrix L' T infinitePlaceInProof_42 argumentInProof_439) b x' = 1 := by
     rw [hb]
-    exact infMatrixEqOne L' T infinitePlaceInProof_42 submoduleZMod_2 hn0Impl hI'
+    exact infMatrixEqOne L' T infinitePlaceInProof_42 argumentInProof_439 hn0Impl hI'
   have hLogLeAdd_2 : 0 ≤ Real.log n := Real.log_nonneg hnR
   have hLogEqBy_57 : Real.log n ≤ n := by
     have := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < n)
@@ -190,15 +190,15 @@ theorem affineHeightBound_7 (G : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (C
   have hbSImpl : ∀ w i, b w i ≤ affineHeight x + S₀ := fun w i => by
     rw [hb]
     exact (hwB _ w).trans hBS
-  have hadmissible : -infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L' T infinitePlaceInProof_42 submoduleZMod_2) a b ≤ d * (R * affineHeight x + S₀) := by
-    have h1 := infMatrixLeFinrank L' T infinitePlaceInProof_42 submoduleZMod_2 hF' (fun r j => (hByIdentity_79 r j).1) hMapMulDistinct_2 hT' hB0 hwB
+  have hadmissible : -infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L' T infinitePlaceInProof_42 argumentInProof_439) a b ≤ d * (R * affineHeight x + S₀) := by
+    have h1 := infMatrixLeFinrank L' T infinitePlaceInProof_42 argumentInProof_439 hF' (fun r j => (hByIdentity_79 r j).1) hMapMulDistinct_2 hT' hB0 hwB
     rw [← ha, ← hb, hd] at h1
     calc _ ≤ R * d * B := h1
       _ = d * (R * affineHeight x + S₀) := by
           rw [hB, hCardIdentity_4]
           ring
-  obtain ⟨xs, lam, hsmImpl⟩ := hMin n R K L' T infinitePlaceInProof_42 submoduleZMod_2 hF' a b
-  obtain ⟨hlpImpl, hlm⟩ := hValuationIdentityIdentity_2 K n R L' T infinitePlaceInProof_42 submoduleZMod_2 hF' a b xs lam hsmImpl
+  obtain ⟨xs, lam, hsmImpl⟩ := hMin n R K L' T infinitePlaceInProof_42 argumentInProof_439 hF' a b
+  obtain ⟨hlpImpl, hlm⟩ := hValuationIdentityIdentity_2 K n R L' T infinitePlaceInProof_42 argumentInProof_439 hF' a b xs lam hsmImpl
   have hli : LinearIndependent K xs := hsmImpl.1
   have htop : maximalIdealMembership xs n = ⊤ := topIdentity_15 hli
   obtain ⟨mvPolynomialInProof, hk0Impl, hMvPolynomial_34⟩ : ∃ mvPolynomialInProof, x' ∈ maximalIdealMembership xs mvPolynomialInProof ∧ ∀ k < mvPolynomialInProof, x' ∉ maximalIdealMembership xs k := by
@@ -300,7 +300,7 @@ theorem affineHeightBound_7 (G : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (C
     obtain ⟨k, hk, hLogEqBy_27, hMatrixBound⟩ := hE
     have hk1Impl : 1 ≤ k := le_trans hOneLeMvPolynomial hLogEqBy_27
     have hω := argumentInProof_4 n R d (n ^ 2 * (t + 1) - 1) (2 * R ^ n * n ^ 2 * (n + R + 1) * (t + 1) - 1)
-      hn K hd L' h₁ hByIdentity_79 hByIdentity_84 T infinitePlaceInProof_42 submoduleZMod_2 hF' a b xs lam hsmImpl (affineHeight x) S₀ hByIdentity_35 hbSImpl hadmissible k hk hk1Impl hMatrixBound
+      hn K hd L' h₁ hByIdentity_79 hByIdentity_84 T infinitePlaceInProof_42 argumentInProof_439 hF' a b xs lam hsmImpl (affineHeight x) S₀ hByIdentity_35 hbSImpl hadmissible k hk hk1Impl hMatrixBound
       hFieldTermLeMul
     rw [hu₁] at hω
     have e1 : (R : ℝ) ^ n * (((n : ℝ) + R + 1) * affineHeight x /
@@ -321,7 +321,7 @@ theorem affineHeightBound_7 (G : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (C
       linarith
     rw [hs₁] at hMatrixBound
     have hN1 : 0 ≤ Real.log (idealAbsNorm T) / d := div_nonneg cardInProof_125 (by linarith)
-    have dualNumber_35 := dualNumber_36 n R d K hd L' h₁ hByIdentity_79 hByIdentity_84 T infinitePlaceInProof_42 submoduleZMod_2 hF' a b xs lam hsmImpl k hk hk1Impl
+    have dualNumber_35 := dualNumber_36 n R d K hd L' h₁ hByIdentity_79 hByIdentity_84 T infinitePlaceInProof_42 argumentInProof_439 hF' a b xs lam hsmImpl k hk hk1Impl
       (by linarith)
     refine ⟨maximalIdealMembership xs k, castLEMembershipCastLEInjective L hli hk hk1Impl ?_, ?_⟩
     · have e := submoduleIdentity_42 L hMinpolyIdentity (dimInProof_4 (castLEInProof xs k hk.le))
@@ -376,10 +376,10 @@ theorem affineHeightBound_7 (G : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (C
         ring
       rw [hDegreeEqAdd] at e
       linarith
-    have hmkImpl := hMk n R d K hd L' h₁ hByIdentity_79 hByIdentity_84 T infinitePlaceInProof_42 submoduleZMod_2 hF' a b xs lam hsmImpl
+    have hmkImpl := hMk n R d K hd L' h₁ hByIdentity_79 hByIdentity_84 T infinitePlaceInProof_42 argumentInProof_439 hF' a b xs lam hsmImpl
     rw [Real.log_prod (fun j _ => (hlpImpl j).ne')] at hmkImpl
     have hmk' := (abs_le.mp hmkImpl).1
-    have hV := infMatrixLeLog_2 L L' m hHLIdentity (fun r j => (hByIdentity_79 r j).1) T infinitePlaceInProof_42 submoduleZMod_2 hMulNeZeroDistinct hMapMulDistinct_2 hm
+    have hV := infMatrixLeLog_2 L L' m hHLIdentity (fun r j => (hByIdentity_79 r j).1) T infinitePlaceInProof_42 argumentInProof_439 hMulNeZeroDistinct hMapMulDistinct_2 hm
       hLogIdentity_82 hLhs hT''
     rw [← ha, ← hb, hd] at hV
     have hip : 0 < ∏ w : InfinitePlace K, infiniteNorm w x' ^ w.mult :=
@@ -430,14 +430,14 @@ theorem affineHeightBound_7 (G : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (C
       have : (0 : ℝ) ≤ d * n * H := by positivity
       rw [hZImpl]
       linarith
-    have hmainImpl : -Real.log (lhs L T infinitePlaceInProof_42 submoduleZMod_2 x) ≤
+    have hmainImpl : -Real.log (lhs L T infinitePlaceInProof_42 argumentInProof_439 x) ≤
         d * (((n : ℝ) + 1 / ((t : ℝ) + 1)) * affineHeight x) + (n.choose 2 : ℝ) * Real.log (idealAbsNorm T) := by
       have e : (d : ℝ) * (((n : ℝ) + 1 / ((t : ℝ) + 1)) * affineHeight x) = n * (d * affineHeight x) + d * ε' := by
         rw [hε']
         ring
       rw [← hLhsIdentity, e]
       linarith
-    rw [logIdentity_85 L T infinitePlaceInProof_42 submoduleZMod_2 hx hI hT, hd, div_le_iff₀ (by linarith : (0 : ℝ) < d)]
+    rw [logIdentity_85 L T infinitePlaceInProof_42 argumentInProof_439 hx hI hT, hd, div_le_iff₀ (by linarith : (0 : ℝ) < d)]
     have e : (n.choose 2 : ℝ) * (Real.log (idealAbsNorm T) / d) * d = (n.choose 2 : ℝ) * Real.log (idealAbsNorm
         T) := by
       rw [mul_assoc, div_mul_cancel₀ _ hd0Impl]
@@ -445,7 +445,7 @@ theorem affineHeightBound_7 (G : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (C
     linarith
 
 theorem subspaceInequality_of_steps : SubspaceInequalityOfSteps := by
-  intro G C₃ C₇ Cₛ naturalInProof_49 hMin hMk dualNumber_36 nhdsInProof valuationCondition_92 hSc hSP argumentInProof_4 n R d t hn K _ _ hd L x hx hno hA T infinitePlaceInProof_42 submoduleZMod_2
+  intro G C₃ C₇ Cₛ naturalInProof_49 hMin hMk dualNumber_36 nhdsInProof valuationCondition_92 hSc hSP argumentInProof_4 n R d t hn K _ _ hd L x hx hno hA T infinitePlaceInProof_42 argumentInProof_439
     hF
   obtain ⟨-, -, -, -, -, monicInProof_34, hHfv_12, -⟩ := heightLogHeight_2
   obtain ⟨-, -, hL0Impl, -⟩ := hHfv_12 K n R L T
@@ -457,7 +457,7 @@ theorem subspaceInequality_of_steps : SubspaceInequalityOfSteps := by
   have hc : (0 : ℝ) ≤ 4 ^ n * n := by positivity
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast (by omega : 1 ≤ n)
   rcases affineHeightBound_7 G C₃ C₇ Cₛ naturalInProof_49 hMin hMk dualNumber_36 hSP argumentInProof_4 hn hd L m hm hInt logInProof_153 T infinitePlaceInProof_42
-    submoduleZMod_2 hF hx hA with ⟨r, hr0, hr⟩ | ⟨U, hU, hxU⟩ | h
+    argumentInProof_439 hF hx hA with ⟨r, hr0, hr⟩ | ⟨U, hU, hxU⟩ | h
   · exfalso
     obtain ⟨h1, h2⟩ := monicInProof_34 K n R L r hr0
     refine hno (L r) hr0 ?_ hr

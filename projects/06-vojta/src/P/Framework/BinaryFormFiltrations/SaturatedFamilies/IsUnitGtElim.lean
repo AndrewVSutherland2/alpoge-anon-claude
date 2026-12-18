@@ -62,7 +62,7 @@ theorem isHomogeneousEqAdd {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {n 
 
 theorem comapEqSub_4 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (q m : ℕ) :
     comap (matrixInProof_66 g q (m + q)) (⊥ : M.Sub _) = (⊤ : M.Sub _).map (polyMulMatrix (rowPolynomial g 0 ^ q) m (m + q)) := by
-  refine comapEqTop_2 ?_ fun x hx => ?_
+  refine comap_bot_eq_map_top_of_exact ?_ fun x hx => ?_
   · ext i j
     exact congrFun (ValInjValAddNatTheory.matrixEqZero_62 hg q (ValInjValAddNatTheory.degreeLtE_3 j)) i
   · obtain ⟨f, hf, rfl⟩ := ValInjValAddNatTheory.degreeEqProdGt x
@@ -151,16 +151,16 @@ theorem addLePow_97 (j : ℕ) : isUnitGtElim A (e + j + 1) ≤
 theorem comapLeSub (n : ℕ) :
     comap (polyMulMatrix (rowPolynomial g 1 ^ n) (e + 1) (e + n + 1)) ((⊤ : M.Sub _).map (linearMulMatrix (g 0 0) (g 0 1) (e + n))) ≤
       (⊤ : M.Sub _).map (linearMulMatrix (g 0 0) (g 0 1) e) := by
-  have hp : onePointMatrix g ≠ 0 := fun h => hg (by
+  have hp : firstRowKernelVector g ≠ 0 := fun h => hg (by
     obtain ⟨h₀, h₁⟩ := Prod.mk_eq_zero.1 h
     simp [Matrix.det_fin_two, h₁, neg_eq_zero.1 h₀])
-  have ker : ∀ d, (⊤ : M.Sub _).map (linearMulMatrix (g 0 0) (g 0 1) d) = comap (monomialRow (onePointMatrix g) (d + 1)) ⊥ := fun d => by
-    rw [submoduleSystemSub_2 hp, onePointMatrix, neg_neg]
-  have val : ValInjValAddNatTheory.val (onePointMatrix g) n (rowPolynomial g 1 ^ n) ≠ 0 := by
+  have ker : ∀ d, (⊤ : M.Sub _).map (linearMulMatrix (g 0 0) (g 0 1) d) = comap (monomialRow (firstRowKernelVector g) (d + 1)) ⊥ := fun d => by
+    rw [submoduleSystemSub_2 hp, firstRowKernelVector, neg_neg]
+  have val : ValInjValAddNatTheory.val (firstRowKernelVector g) n (rowPolynomial g 1 ^ n) ≠ 0 := by
     rw [ValInjValAddNatTheory.matrixMatrixEqPow]
     refine pow_ne_zero _ fun h => hg ?_
     rw [Matrix.det_fin_two]
-    simp only [onePointMatrix] at h
+    simp only [firstRowKernelVector] at h
     linear_combination h
   rw [ker, ker, comapEqV, mulEqEval_2 _ (ValInjValAddNatTheory.natDegreeLeN g 1 n) (by omega),
     comapIdentity_6 val.isUnit]

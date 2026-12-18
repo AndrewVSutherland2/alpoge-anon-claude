@@ -12,15 +12,15 @@ variable {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F
 local notation "K" => PadicAlgCl p
 local notation "ι" => algebraMap (PadicAlgCl p) F
 
-theorem mapZeroEq_4 (g : F) : logLeNatAbs (subInProof_6 H h o g) = logLeNatAbs (H.v a ρ g) := by
+theorem mapZeroEq_4 (g : F) : logSize (subInProof_6 H h o g) = logSize (H.v a ρ g) := by
   by_cases hg : g = 0
   · rw [hg, map_zero, map_zero]
   · exact (primrecSuccEqN H h o hg).2.1
 
-theorem primrecSuccEqN_4 {g : F} (hg : g ≠ 0) {n : ℤ} (hn : submoduleInProof_25 H a ρ o g n) : primrecSucc (subInProof_6 H h o g) = n :=
+theorem primrecSuccEqN_4 {g : F} (hg : g ≠ 0) {n : ℤ} (hn : submoduleInProof_25 H a ρ o g n) : ord (subInProof_6 H h o g) = n :=
   (primrecSuccEqN H h o hg).2.2.2 n hn
 
-theorem primrecSuccEqZero_73 (t : K) : primrecSucc (subInProof_6 H h o (ι t)) = 0 := by
+theorem primrecSuccEqZero_73 (t : K) : ord (subInProof_6 H h o (ι t)) = 0 := by
   by_cases ht : t = 0
   · rw [ht, map_zero, map_zero]; exact primrecSuccIdentity_9.2
   · exact primrecSuccEqN_4 H h o ((map_ne_zero _).2 ht) (submoduleInProof_136 H o t)
@@ -33,7 +33,7 @@ theorem oneStrictBound_62 {x : F} (hx : H.v a ρ x < 1) : subInProof_6 H h o x <
   rintro (h' | h')
   exacts [absurd h' hx.not_gt, absurd h'.1 hx.ne']
 
-theorem primrecSuccIdentity_10 (w : Valuation F Γ) {s : F} (hs : s ≠ 0) (n : ℤ) : primrecSucc (w (s ^ n)) = n * primrecSucc (w s) := by
+theorem primrecSuccIdentity_10 (w : Valuation F Γ) {s : F} (hs : s ≠ 0) (n : ℤ) : ord (w (s ^ n)) = n * ord (w s) := by
   induction n using Int.induction_on with
   | zero => simp [primrecSuccIdentity_8.2]
   | succ n ih =>
@@ -47,7 +47,7 @@ theorem subLtOne_17 (g : F) (hg : subInProof_6 H h o g ≤ 1) : ∃ t : K, subIn
   · exact ⟨0, by simpa using hg⟩
   have g0Impl : g ≠ 0 := fun e => by simp [e] at hg
   have s0 := algebraMapDistinct_4 H h a
-  have topIdentity_2 : primrecSucc (subInProof_6 H h o (z - ι a)) ≠ 0 := by
+  have topIdentity_2 : ord (subInProof_6 H h o (z - ι a)) ≠ 0 := by
     rw [primrecSuccEqN_4 H h o s0 (submoduleLtNorm H h o a)]
     have := norm_pos_iff.2 h.2.1
     cases o <;> simp [this]
@@ -124,20 +124,20 @@ def KillKillData.totalDegreeIffEval (b : K) : KillKillData a ρ pick := if hb : 
 def KillKillData.valuationInProof_2 (d : KillKillData a ρ pick) : Valuation F Γ := subInProof_6 H (KillKillData.subIff_2 h pick h1 d).1 (Option.isNone d)
 
 include h2 in
-theorem KillKillData.mprInProof (g : F) (hg : g ≠ 0) : (Function.support fun d => primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d g)).Finite ∧
-    ∑ᶠ d, primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d g) = 0 := by
-  have zero : ∀ g : F, (∀ d, primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d g) = 0) →
-      (Function.support fun d => primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d g)).Finite ∧ ∑ᶠ d, primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d g) = 0 :=
+theorem KillKillData.mprInProof (g : F) (hg : g ≠ 0) : (Function.support fun d => ord (KillKillData.valuationInProof_2 H h pick h1 d g)).Finite ∧
+    ∑ᶠ d, ord (KillKillData.valuationInProof_2 H h pick h1 d g) = 0 := by
+  have zero : ∀ g : F, (∀ d, ord (KillKillData.valuationInProof_2 H h pick h1 d g) = 0) →
+      (Function.support fun d => ord (KillKillData.valuationInProof_2 H h pick h1 d g)).Finite ∧ ∑ᶠ d, ord (KillKillData.valuationInProof_2 H h pick h1 d g) = 0 :=
     fun g e => by simp [e]
-  refine adjoinEqTop H h (fun g => (Function.support fun d => primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d g)).Finite ∧
-    ∑ᶠ d, primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d g) = 0) (fun t _ => zero _ fun d => primrecSuccEqZero_73 H _ _ t) (fun α => ?_)
-    (fun x hx => zero _ fun d => (congrArg primrecSucc (oneIdentity_102 (KillKillData.valuationInProof_2 H h pick h1 d)
+  refine adjoinEqTop H h (fun g => (Function.support fun d => ord (KillKillData.valuationInProof_2 H h pick h1 d g)).Finite ∧
+    ∑ᶠ d, ord (KillKillData.valuationInProof_2 H h pick h1 d g) = 0) (fun t _ => zero _ fun d => primrecSuccEqZero_73 H _ _ t) (fun α => ?_)
+    (fun x hx => zero _ fun d => (congrArg ord (oneIdentity_102 (KillKillData.valuationInProof_2 H h pick h1 d)
       (oneStrictBound_62 H (KillKillData.subIff_2 h pick h1 d).1 _ (hx _ _ (KillKillData.subIff_2 h pick h1 d).1)))).trans primrecSuccIdentity_8.2) ?_ ?_ g hg
-  · have e : ∀ d, primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d (z - ι α)) = if Option.isNone d then
+  · have e : ∀ d, ord (KillKillData.valuationInProof_2 H h pick h1 d (z - ι α)) = if Option.isNone d then
         (if ‖α - KillKillData.addBound_2 pick d‖ ≤ ‖ρ‖ then -1 else 0) else if ‖α - KillKillData.addBound_2 pick d‖ < ‖ρ‖ then 1 else 0 := fun d =>
       primrecSuccEqN_4 H (KillKillData.subIff_2 h pick h1 d).1 _ (algebraMapDistinct_4 H h α) (submoduleLtNorm H (KillKillData.subIff_2 h pick h1 d).1 _ α)
     by_cases hα : ‖α - a‖ ≤ ‖ρ‖
-    · have sub : (Function.support fun d => primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d (z - ι α))) ⊆
+    · have sub : (Function.support fun d => ord (KillKillData.valuationInProof_2 H h pick h1 d (z - ι α))) ⊆
           ({none, KillKillData.totalDegreeIffEval pick h1 h2 α} : Finset (KillKillData a ρ pick)) := by
         rintro (_ | ⟨b, hb, evalIdentity⟩) hd
         · simp
@@ -153,20 +153,20 @@ theorem KillKillData.mprInProof (g : F) (hg : g ≠ 0) : (Function.support fun d
       · have : ¬ ‖α - b‖ < ‖ρ‖ := fun hn => hα ((triImpl α b a).trans (max_le hn.le hb))
         simp [e, KillKillData.addBound_2, this]
   · rintro x y hx hy ⟨f1, s1⟩ ⟨f2, s2⟩
-    have e : (fun d => primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d (x * y))) =
-        fun d => primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d x) + primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d y) :=
+    have e : (fun d => ord (KillKillData.valuationInProof_2 H h pick h1 d (x * y))) =
+        fun d => ord (KillKillData.valuationInProof_2 H h pick h1 d x) + ord (KillKillData.valuationInProof_2 H h pick h1 d y) :=
       funext fun d => by rw [map_mul, (mulEqPrimrecSucc (valueNeZero_175 _ hx) (valueNeZero_175 _ hy)).2]
     beta_reduce
     rw [e, finsum_add_distrib f1 f2, s1, s2]
     exact ⟨(f1.union f2).subset (Function.support_add _ _), rfl⟩
   · rintro x hx ⟨f1, s1⟩
-    have e : (fun d => primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d x⁻¹)) = fun d => -primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d x) :=
+    have e : (fun d => ord (KillKillData.valuationInProof_2 H h pick h1 d x⁻¹)) = fun d => -ord (KillKillData.valuationInProof_2 H h pick h1 d x) :=
       funext fun d => (mulBoundInvNeZeroEq _ hx).2
     beta_reduce
     rw [e, finsum_neg_distrib, s1]
     exact ⟨f1.subset fun d hd e => hd (by simp only [e, neg_zero]), rfl⟩
 
-theorem KillKillData.size (d : KillKillData a ρ pick) (g : F) : logLeNatAbs (KillKillData.valuationInProof_2 H h pick h1 d g) = logLeNatAbs (H.v a ρ g) := by
+theorem KillKillData.size (d : KillKillData a ρ pick) (g : F) : logSize (KillKillData.valuationInProof_2 H h pick h1 d g) = logSize (H.v a ρ g) := by
   rw [H.v_eq_of_same_disc a ρ _ ρ h (KillKillData.subIff_2 h pick h1 d).1 rfl (KillKillData.subIff_2 h pick h1 d).2]
   exact mapZeroEq_4 H _ _ g
 
@@ -181,7 +181,7 @@ theorem KillKillData.funcGtCardIdentity (g : F) (hg : ∀ d, KillKillData.valuat
       rw [e]; exact Valuation.map_sub_le _ (hg none) ht.le
     by_cases t0 : ι t = 0
     · simp [t0]
-    have o : ∀ d, primrecSucc (KillKillData.valuationInProof_2 H h pick h1 d (ι t)) = 0 := fun d => primrecSuccEqZero_73 H _ _ t
+    have o : ∀ d, ord (KillKillData.valuationInProof_2 H h pick h1 d (ι t)) = 0 := fun d => primrecSuccEqZero_73 H _ _ t
     rw [primrecSuccIff_4 (valueNeZero_175 _ t0) one_ne_zero, KillKillData.size, o] at h0 ⊢
     exact h0
   rw [primrecSuccIff_4 one_ne_zero (valueNeZero_175 _ g0Impl), primrecSuccIdentity_8.1] at hn
@@ -192,9 +192,9 @@ theorem KillKillData.funcGtCardIdentity (g : F) (hg : ∀ d, KillKillData.valuat
     (Valuation.map_sub_le _ (hg d) (addBound_2 d))
   exact absurd (ht.2 analyticAtInProof) (not_lt.2 (s ▸ this))
 
-def KillKillData.star : DualNumberInProof p K F D where
+def KillKillData.star : DirectionalSystem p K F D where
   Dir := KillKillData a ρ pick
-  finsuppStrictBound := H.v a ρ
+  baseValuation := H.v a ρ
   w := KillKillData.valuationInProof_2 H h pick h1
   δ0 := H.δ a
   δ d := H.δ (KillKillData.addBound_2 pick d)
@@ -203,7 +203,7 @@ def KillKillData.star : DualNumberInProof p K F D where
       rw [padicAlgClIdentity_4, norm_one]
       exact inv_lt_one_of_one_lt₀ (by exact_mod_cast (Fact.out : p.Prime).one_lt))
     simpa using this
-  hPrimrecSuccEqZero := H.real a ρ
+  ord_baseValuation_eq_zero := H.real a ρ
   size := KillKillData.size H h pick h1
   const d t := primrecSuccEqZero_73 H _ _ t
   scale := existsMapOne H h
@@ -217,7 +217,7 @@ def KillKillData.star : DualNumberInProof p K F D where
     · simp [g0Impl, primrecSuccIdentity_9.2]
     · exact (KillKillData.mprInProof H h pick h1 h2 g g0Impl).2
   regular := KillKillData.funcGtCardIdentity H h pick h1 h2
-  subgroupEquivIdentity := H.ap a ρ h
+  base_isApproximateDerivation := H.ap a ρ h
   ap d := mulMaxMapMul H _ _
   compat d := H.compat a _ ρ h (KillKillData.subIff_2 h pick h1 d).1 (KillKillData.subIff_2 h pick h1 d).2
 end Star

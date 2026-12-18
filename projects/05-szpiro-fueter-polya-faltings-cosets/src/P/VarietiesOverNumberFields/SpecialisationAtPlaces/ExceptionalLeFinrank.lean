@@ -43,7 +43,7 @@ private theorem addBound_726 {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)
 private theorem valueEqZero_2 {K F : Type} [Field K] [Field F] (z : PointImpl K F) : z.val 0 = 0 := by
   simp only [PointImpl.val, zero_mem, ↓reduceDIte]
   exact map_zero z.φ
-theorem exceptionalLeFinrank {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G)
+theorem exceptionalLeFinrank {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G)
     (hH : PairHeightBounds.PairAlgebraicIndependentCondition_2 G) {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)} {σ : Fin (P.n + 1) → P.K}
     (hP : AlgebraicIndependentAlgOfSize g P T) (hσ : ∀ l, AlgOfSize g (P.x ∘ T) (σ l)) (h0 : σ 0 ≠ 0)
     (hind : AlgebraicIndependent ℚ fun l : Fin P.n => σ l.succ / σ 0)
@@ -55,26 +55,26 @@ theorem exceptionalLeFinrank {G : ℕ → ℕ} (hG : ValuationCondition G) (hS :
   have hAlgOfSizeEqIndep : AlgOfSize (G g) (P.x ∘ T) (σ 0)⁻¹ := (hS.1 (indepInProof_34 P T hP.2.1) g _ _ (hσ 0) (hσ 0)).2.2.2.1
   have infinitePlaceInProof_41 : ∀ l, AlgOfSize (G (G g)) (P.x ∘ T) (σ l / σ 0) := fun l => by
     rw [div_eq_mul_inv]
-    exact (hS.1 (indepInProof_34 P T hP.2.1) (G g) _ _ (exceptionalInProof (hσ l) (hG.bLePow 1 g)) hAlgOfSizeEqIndep).2.1
+    exact (hS.1 (indepInProof_34 P T hP.2.1) (G g) _ _ (exceptionalInProof (hσ l) (hG.le_iterate 1 g)) hAlgOfSizeEqIndep).2.1
   have hfam : (indepInProof_34 P T hP.2.1).FamImpl (G (G g)) P.x := by
-    refine ⟨?_, ?_, fun b => exceptionalInProof (hP.2.2.1 b) (hG.bLePow 2 g)⟩
+    refine ⟨?_, ?_, fun b => exceptionalInProof (hP.2.2.1 b) (hG.le_iterate 2 g)⟩
     · show Fintype.card (Fin P.n) ≤ _
       rw [Fintype.card_fin]
-      exact hn.trans (hG.bLePow 2 g)
+      exact hn.trans (hG.le_iterate 2 g)
     · rw [Fintype.card_fin]
-      exact hM.trans (hG.bLePow 2 g)
+      exact hM.trans (hG.le_iterate 2 g)
   have hgen : ∀ c : P.K, c ∈ gen P.x := fun c => by
     show c ∈ IntermediateField.adjoin ℚ (Set.range P.x)
     rw [P.hIntermediateFieldEqTop]
     exact IntermediateField.mem_top
   have hquot : ∀ l, QuotOfSize (G (G (G g))) P.x (σ l / σ 0) := fun l =>
     hS.2.2.2.2.1 (indepInProof_34 P T hP.2.1) (G (G g)) (Fin (P.M + 1)) P.x (σ l / σ 0) hfam (infinitePlaceInProof_41 l) (hgen _)
-  have h3 : g ≤ G (G (G g)) := hG.bLePow 3 g
+  have h3 : g ≤ G (G (G g)) := hG.le_iterate 3 g
   obtain ⟨p, q, hpq, hmainImpl⟩ := hH (G (G (G g))) P T σ (boundedDegree_9 hP h3) hind hquot
   have h4 : G (G (G (G g))) ≤ G^[8] g := hG.up (hG.powBoundInProof_4 (hG.powBoundInProof_4 (hG.powBoundInProof_4 (hG.powBoundInProof_4
     (le_refl (G^[0] g)))))) (by norm_num)
-  have hxA : ∀ b, P.x b ∈ z.A := fun b => hz _ (exceptionalInProof (hP.2.2.1 b) (hG.bLePow 8 g))
-  have hMulEqSubMem : ∀ l, σ l ∈ z.A := fun l => hz _ (exceptionalInProof (hσ l) (hG.bLePow 8 g))
+  have hxA : ∀ b, P.x b ∈ z.A := fun b => hz _ (exceptionalInProof (hP.2.2.1 b) (hG.le_iterate 8 g))
+  have hMulEqSubMem : ∀ l, σ l ∈ z.A := fun l => hz _ (exceptionalInProof (hσ l) (hG.le_iterate 8 g))
   rcases hmainImpl F (z.val ∘ P.x) (specialisesInProof_7 z hxA) with hE | hle
   · exact Or.inl (exceptionalInProof hE h4)
   right
@@ -90,17 +90,17 @@ theorem exceptionalLeFinrank {G : ℕ → ℕ} (hG : ValuationCondition G) (hS :
     · have hQEqAeval : q = aeval P.x (p 0) * (σ 0)⁻¹ := by rw [← (hpq 0).2, mul_inv_cancel_right₀ h0]
       have hp0 : AlgOfSize (G (G (G (G (G g))))) (P.x ∘     T) (aeval P.x (p 0)) :=
         (hS.2.1 (indepInProof_34 P T hP.2.1) (G (G (G (G g))))    (Fin (P.M + 1))).1 P.x _
-          (fun b => exceptionalInProof (hP.2.2.1 b) (hG.bLePow      4 g))
+          (fun b => exceptionalInProof (hP.2.2.1 b) (hG.le_iterate      4 g))
           ⟨p 0, 1, (hpq 0).1, boundedDegreeMvPolynomial_2 _, by simp, by      simp only [map_one]; exact one_mul _⟩
       have hAlgOfSizeIdentity_46 : AlgOfSize (G (G (G (G (G g))))) (P.x   ∘ T) (σ 0)⁻¹ :=
-        exceptionalInProof hAlgOfSizeEqIndep (hG.powLeSize (i := 1)              (j := 5) (by norm_num) le_rfl)
+        exceptionalInProof hAlgOfSizeEqIndep (hG.iterate_mono (i := 1)              (j := 5) (by norm_num) le_rfl)
       have hPowIdentity_29 : AlgOfSize (G (G (G (G (G (G g)))))) (P.x ∘ T) q := by
         rw [hQEqAeval]
         exact (hS.1 (indepInProof_34 P T hP.2.1) _ _ _ hp0 hAlgOfSizeIdentity_46).2.1
       have hLeOrGtIdentity : AlgOfSize (G (G (G (G (G (G (G g))))))) (P.x ∘ T) q⁻¹ :=
         (hS.1 (indepInProof_34 P T hP.2.1) _ _ _ hPowIdentity_29 hPowIdentity_29).2.2.2.1
-      have hqA : q ∈ z.A := hz _ (exceptionalInProof hPowIdentity_29     (hG.powLeSize (i := 6) (j := 8) (by norm_num) le_rfl))
-      have hValuationEqLtOfNotGe : q⁻¹ ∈ z.A := hz _ (exceptionalInProof hLeOrGtIdentity   (hG.powLeSize (i := 7) (j := 8) (by norm_num) le_rfl))
+      have hqA : q ∈ z.A := hz _ (exceptionalInProof hPowIdentity_29     (hG.iterate_mono (i := 6) (j := 8) (by norm_num) le_rfl))
+      have hValuationEqLtOfNotGe : q⁻¹ ∈ z.A := hz _ (exceptionalInProof hLeOrGtIdentity   (hG.iterate_mono (i := 7) (j := 8) (by norm_num) le_rfl))
       have hqz := (eqOrNeInvZeroEq z hqA hValuationEqLtOfNotGe hq).2
       have hsmulImpl : (fun l => aeval (z.val ∘ P.x) (p l)) = z.val q • (z.val ∘ σ) := by
         funext l

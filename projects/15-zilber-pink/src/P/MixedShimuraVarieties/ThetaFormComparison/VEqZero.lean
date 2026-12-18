@@ -8,16 +8,16 @@ open OptimalSubvarieties (ssImpl matrixInProof_12)
 open PureShimura.AutomorphicForms (cardEqT adjoinEqA)
 variable {n : ℕ} {D : Datum n} {μ₀ : MatrixMvPolynomialCondition n ℂ} {χ χ' : MatrixMvPolynomialCondition n ℚ} {φ φ' : MatrixMvPolynomialCondition n ℂ → ℂ} {Γ : Subgroup (memPts n)}
 
-variable (a : SubmoduleFrameSubalgebraEmbGraphData) (auImpl : SubfieldCountableCondition) (h₀ : μ₀ ∈ pts D) {g r : ℕ} {B : SubmoduleFinAttributeCandData g} {𝔲 : OptimalSubvarieties.Sub r} (e : RankMatrixCondition D μ₀ r B 𝔲)
+variable (a : SubmoduleFrameSubalgebraEmbGraphData) (auImpl : SubfieldCountableCondition) (h₀ : μ₀ ∈ periodPoints D) {g r : ℕ} {B : SubmoduleFinAttributeCandData g} {𝔲 : OptimalSubvarieties.Sub r} (e : RankMatrixCondition D μ₀ r B 𝔲)
 include a auImpl h₀
 theorem vEqZero {q s M Λ} (finrankEqProd : LamMatrixCondition e q s) (lw : Lw e M Λ Γ) (m : ℕ) (h : FrameAnalyticAtLawData D μ₀ χ φ)
-    (law : ∀ β ∈ OptimalSubvarieties.subgroupInProof_5 g r M, ∀ δ ∈ Λ, OptimalSubvarieties.baseVarInProof β ∧ PureShimura.ArithmeticActionCondition_2 B.D.L B.D.y₀ δ ∧ ∀ μ, ∀ μ' ∈ hermitianDomain D μ₀, e.σ μ = valuationStrictBound β δ (e.σ μ') →
+    (law : ∀ β ∈ OptimalSubvarieties.subgroupInProof_5 g r M, ∀ δ ∈ Λ, OptimalSubvarieties.baseVarInProof β ∧ PureShimura.IsAut B.D.L B.D.y₀ δ ∧ ∀ μ, ∀ μ' ∈ hermitianDomain D μ₀, e.σ μ = valuationStrictBound β δ (e.σ μ') →
       φ μ = ((SiegelModularVarieties.den β.1 (e.σ μ').1).det * B.D.castGt (adjoinEqA B.D δ) (e.σ μ').2 ^ q) ^ m * φ μ')
     (valuationLePow : ∀ A : ℝ, ∃ C : ℝ, ∀ μ ∈ hermitianDomain D μ₀, (∀ i j, |(ssImpl (e.σ μ).1 i j).im| ≤ A) →
       ‖φ μ‖ ^ 2 * (detLaw (e.σ μ).1 * cardEqT B.D (e.σ μ).2 ^ q) ^ m ≤ C) (psImpl : ∀ μ ∈ hermitianDomain D μ₀, 0 < detLaw (e.σ μ).1 * cardEqT B.D (e.σ μ).2 ^ q) :
     ∃ f, IsForm D μ₀ Γ (q * m) χ f ∧ ∀ μ F, IsFrame D μ₀ μ F → f F = φ μ / mvPolynomialInProof_9 s (of F) ^ m := by
   obtain ⟨f, p⟩ := h.ho
-  have lieLeNorm : ∀ {b}, ArithmeticActionCondition_2 D μ₀ b → ∀ μ, μ = matrixInProof_12 b *ᵥ matrixInProof_12 b⁻¹ *ᵥ μ := fun h μ => by rw [mulVec_mulVec, (hmcImpl h).2, one_mulVec]
+  have lieLeNorm : ∀ {b}, IsAut D μ₀ b → ∀ μ, μ = matrixInProof_12 b *ᵥ matrixInProof_12 b⁻¹ *ᵥ μ := fun h μ => by rw [mulVec_mulVec, (hmcImpl h).2, one_mulVec]
   refine ⟨fun F => f F / mvPolynomialInProof_9 s F ^ m, ⟨fun F ⟨μ, c⟩ => ((p μ F c).1.fun_div ((mvPolynomialGt_30 s F).fun_pow m)
     (pow_ne_zero m (finrankEqProd.ne μ F c))).analyticWithinAt, fun μ F c u d => ?_, fun γ hγ μ F c => ?_, fun t b μ F c => ?_, fun μ F c => ?_⟩,
     fun μ F c => congrArg (· / mvPolynomialInProof_9 s (of F) ^ m) (p μ F c).2⟩

@@ -43,7 +43,7 @@ theorem submoduleGt_111 (F : E.LocalLogConditionRLeTopLeData) : IsUniformLocal f
   cases α <;> rfl
 
 theorem flat (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
-    ∃ 𝒦 : Set E.w.W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ i < F.S.r, term F i ∈ 𝒦) ∧ F.spanUniv_14 ∈ 𝒦 := by
+    ∃ 𝒦 : Set E.w.W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ i < F.S.r, term F i ∈ 𝒦) ∧ F.spanUniv_14 ∈ 𝒦 := by
   refine ⟨0, fun E _ F => ?_⟩
   have hU := submoduleGt_111 F
   obtain ⟨hXIdentity_5, overIndep_2⟩ := iffCardSubmoduleIndep.1 hU

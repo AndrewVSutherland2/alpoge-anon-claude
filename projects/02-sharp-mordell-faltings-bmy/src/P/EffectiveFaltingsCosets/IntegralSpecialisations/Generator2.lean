@@ -10,16 +10,16 @@ open NumberField Height Module MvPolynomial AbcStatement Arithmetic.V Arithmetic
 
 namespace HderivHentryTheory
 
-private theorem addBound_9 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem addBound_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-private theorem monotoneGtPow {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) {i j : ℕ} (hij : i ≤ j) : G^[i] b ≤ G^[j] b :=
+private theorem monotoneGtPow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) {i j : ℕ} (hij : i ≤ j) : G^[i] b ≤ G^[j] b :=
   (monotone_nat_of_le_succ (f := fun k => G^[k] b) fun k => by
     show G^[k] b ≤ G^[k + 1] b
     rw [Function.iterate_succ_apply']
     exact addBound_9 hG _) hij
 
-private theorem addBound_114 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : 2 * b + 1 ≤ G b := by
+private theorem addBound_114 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : 2 * b + 1 ≤ G b := by
   have h1 : (b + 2) ^ 2 ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   nlinarith [hG.2 b]
 
@@ -129,7 +129,7 @@ private theorem quotOfSizeValue (S : UltrafilterTendstoTendstoCharZero) [Algebra
 end HderivHentryTheory
 
 open HderivHentryTheory in
-theorem quotOfSizeFinsuppMembership_2 {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : ValuationCondition G) (S : UltrafilterTendstoTendstoCharZero) (g : ℕ) (θ : S.k)
+theorem quotOfSizeFinsuppMembership_2 {G : ℕ → ℕ} (hL : SizeCalculus.ModelCondition G) (hG : IsGrowthFunction G) (S : UltrafilterTendstoTendstoCharZero) (g : ℕ) (θ : S.k)
     (hS : S.GenCardCondition g θ) (hθ : IntermediateField.adjoin ℚ {θ} = ⊤) (C : Type) [Field C] [CharZero C]
     [Algebra S.k C] [Algebra S.E C] [IsScalarTower S.k S.E C] (N p : ℕ) (n : Fin N → ℕ)
     (o : Fin N → Fin (S.r + 1)) (y : Fin N × Fin (S.r + 1) → C) (lam : Fin p × Fin S.ω.g → S.E)

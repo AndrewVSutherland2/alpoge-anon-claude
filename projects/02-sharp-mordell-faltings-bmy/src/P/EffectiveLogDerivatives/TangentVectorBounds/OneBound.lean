@@ -45,15 +45,15 @@ theorem addBound_302 {J A : ℝ} {g g₂ : ℕ} (hg : g + 1 ≤ g₂) (hA0Impl :
 theorem oneBound_30 {G G' : ℕ → ℕ} (hL : Lift G G') {g g' N c : ℕ} (hg : g ≤ g') (hN : N ≤ G^[3] g)
     (hc : c ≤ G^[3] g) : (g + 1) * (g + 2) * ((N + 1) * N + 2 * N + c) ≤ G' g' := by
   have hG := hL.1
-  have h0 : g + 3 ≤ G^[3] g := hG.addLeMax 3 g
-  have h1 : N + 1 ≤ G^[4] g := hG.add_memInProof hN (by omega)
-  have h2 : (N + 1) * N ≤ G^[5] g := hG.mulLeMax h1 (hG.up hN (by norm_num))
-  have h3 : 2 * N ≤ G^[4] g := by rw [two_mul]; exact hG.add_memInProof hN hN
-  have h4 : (N + 1) * N + 2 * N ≤ G^[6] g := hG.add_memInProof h2 (hG.up h3 (by norm_num))
-  have h5 : (N + 1) * N + 2 * N + c ≤ G^[7] g := hG.add_memInProof h4 (hG.up hc (by norm_num))
-  have h6Impl : (g + 1) * (g + 2) ≤ G^[4] g := hG.mulLeMax (by omega) (by omega)
-  have h7 : (g + 1) * (g + 2) * ((N + 1) * N + 2 * N + c) ≤ G^[8] g := hG.mulLeMax (hG.up h6Impl (by norm_num)) h5
-  exact hL.le (h7.trans (hG.powLeSize le_rfl hg)) (by norm_num)
+  have h0 : g + 3 ≤ G^[3] g := hG.add_le_iterate 3 g
+  have h1 : N + 1 ≤ G^[4] g := hG.add_le_iterate_succ hN (by omega)
+  have h2 : (N + 1) * N ≤ G^[5] g := hG.mul_le_iterate_succ h1 (hG.up hN (by norm_num))
+  have h3 : 2 * N ≤ G^[4] g := by rw [two_mul]; exact hG.add_le_iterate_succ hN hN
+  have h4 : (N + 1) * N + 2 * N ≤ G^[6] g := hG.add_le_iterate_succ h2 (hG.up h3 (by norm_num))
+  have h5 : (N + 1) * N + 2 * N + c ≤ G^[7] g := hG.add_le_iterate_succ h4 (hG.up hc (by norm_num))
+  have h6Impl : (g + 1) * (g + 2) ≤ G^[4] g := hG.mul_le_iterate_succ (by omega) (by omega)
+  have h7 : (g + 1) * (g + 2) * ((N + 1) * N + 2 * N + c) ≤ G^[8] g := hG.mul_le_iterate_succ (hG.up h6Impl (by norm_num)) h5
+  exact hL.le (h7.trans (hG.iterate_mono le_rfl hg)) (by norm_num)
 
 end EtaleCoordinatesNumberFieldCondition
 end Arithmetic.TangentVectorBounds

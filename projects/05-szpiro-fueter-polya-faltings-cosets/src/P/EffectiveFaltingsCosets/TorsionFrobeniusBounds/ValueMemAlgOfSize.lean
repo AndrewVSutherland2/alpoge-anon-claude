@@ -20,7 +20,7 @@ private theorem aevalIdentity_37 (S : UltrafilterTendstoTendstoCharZero) {K : Ty
     rw [hp]
     cases i <;> simp
 
-theorem valueMemAlgOfSize {G : ℕ → ℕ} (hG : SizeCalculus.ModelCondition G) (hFInProof : ValuationCondition G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k}
+theorem valueMemAlgOfSize {G : ℕ → ℕ} (hG : SizeCalculus.ModelCondition G) (hFInProof : IsGrowthFunction G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) {K : Type} [Field K] [CharZero K] [Algebra S.k K] {τ : Type} [Fintype τ] {y : τ → K}
     (hy : AlgebraicIndependent ℚ y) {m : ℕ} (hgm : g ≤ m) (L : IntermediateField ℚ K)
     (hθ : algebraMap S.k K θ ∈ L) (o : Fin (S.r + 1)) (ξ : Fin (S.r + 1) → K)
@@ -49,7 +49,7 @@ theorem valueMemAlgOfSize {G : ℕ → ℕ} (hG : SizeCalculus.ModelCondition G)
       (fun l _ => ((hq l).rename _).mul (boundedDegreeMvPolynomial _))
     rw [Finset.card_univ, Fintype.card_fin] at h
     exact h.mono (by nlinarith)
-  have hm : m ≤ G m := (hFInProof.valuationStrictBound_2 m).le
+  have hm : m ≤ G m := (hFInProof.lt_apply m).le
   refine ⟨hQ ▸ aevalMemA_2 L w hValuePos_33 Q, ?_⟩
   refine ((hG.2.1 : SizeCalculus.AlgOfSizeQuotOfSizeCondition G) { K := K, τ := τ, y := y, indep := hy } (G m) _).1 w _ (fun j => ?_)
     ⟨Q, 1, hQb, boundedDegreeMvPolynomial_2 _, by simp, by rw [map_one, one_mul, hQ]⟩

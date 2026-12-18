@@ -19,7 +19,7 @@ private theorem mulCommCoeffPowOfNatDegreeLe {T : Type} [CommRing T] {n : ℕ} {
   · exact natDegree_pow_le.trans ((Nat.mul_le_mul_left e h.2).trans_eq (mul_comm e n))
 
 variable {R A B : Type} [CommRing R] [CommRing A] [CommRing B] {ν : ProjectiveVarietiesCondition_2 R} {π : R →+* A} {ρ : R →+* B}
-  {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {s : BasisBranchData}
+  {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {s : BasisBranchData}
 include hG
 
 theorem UnivSupCondition_2.modelPowBound_2 (h : UnivSupCondition_2 ν (G^[i + 60] b) π ρ) (hs : s.SizePolyCentreClassesData (G^[i] b)) {u : CoreBranchComputableGtBranchData s R}
@@ -60,7 +60,7 @@ theorem UnivSupCondition_2.modelPowBound_2 (h : UnivSupCondition_2 ν (G^[i + 60
     have hderImpl : ν.finsuppEqAdd.size (derivative (u.kerEqIdeal c)) ≤ G^[i + 14] b := ν.starRingEndEqPadicAlgCl.sizeLePow_3 hG (hE c)
     have hx : ν.finsuppEqAdd.size (derivative (u.kerEqIdeal c) ^ s.σ.irredInProof * P.hSizeLeN_2 - C P.n) ≤
         G^[i + 17] b :=
-      ν.finsuppEqAdd.coordLeWithZero hG (ν.finsuppEqAdd.mulLeMax hG (ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG hderImpl (hG.up hpd (by omega)))
+      ν.finsuppEqAdd.coordLeWithZero hG (ν.finsuppEqAdd.mulLeMax hG (ν.finsuppEqAdd.size_pow_le_iterate_succ hG hderImpl (hG.up hpd (by omega)))
         (hG.up hP.hSizeLeN_2 (by omega))) (ν.starRingEndEqPadicAlgCl.sizeLePow_2 hG (hG.up hP.poly (by omega)))
     have h1 := H.polar
     rw [hEqImpl] at h1
@@ -71,7 +71,7 @@ theorem UnivSupCondition_2.modelPowBound_2 (h : UnivSupCondition_2 ν (G^[i + 60
     have hw : ν.finsuppEqAdd.size (arithmeticGt (u.kerEqIdeal c) P.den P.num) ≤ G^[i + 30] b :=
       ν.sizeLePow_15 hG (hE c) (hG.up hP.den (by omega)) (hG.up hP.num (by omega))
     have hp : ν.starRingEndEqPadicAlgCl.size (P.n * P.lcInvCoeff ^ e) ≤ G^[i + 4] b :=
-      ν.starRingEndEqPadicAlgCl.mulLeMax hG (hG.up hP.poly (by omega)) (ν.starRingEndEqPadicAlgCl.derivIdealSheafIterate_pow_le hG hnorm (hG.up he (by omega)))
+      ν.starRingEndEqPadicAlgCl.mulLeMax hG (hG.up hP.poly (by omega)) (ν.starRingEndEqPadicAlgCl.size_pow_le_iterate_succ hG hnorm (hG.up he (by omega)))
     have hx : ν.finsuppEqAdd.size (arithmeticGt (u.kerEqIdeal c) P.den P.num * P.hSizeLeN_3 -
         C (P.n * P.lcInvCoeff ^ e)) ≤ G^[i + 32] b :=
       ν.finsuppEqAdd.coordLeWithZero hG (ν.finsuppEqAdd.mulLeMax hG hw (hG.up hP.hSizeLeN_3 (by omega)))
@@ -91,18 +91,18 @@ theorem UnivSupCondition_2.modelPowBound_2 (h : UnivSupCondition_2 ν (G^[i + 60
     simpa [ModelMvPolynomialDualIsHomogeneous.toFunAdditive, coeff_map] using h2
   ·
     have fMembership : ν.finsuppEqAdd.size (s.σ.derivativeInProof_3 u.kerEqIdeal (u.polynomialMvPolynomial_4 c) c') ≤ G^[i + 24] b :=
-      (hs.model.mono (hG.powLeSize (by omega) le_rfl)).sizeLePow_25 hG hE hN c'
+      (hs.model.mono (hG.iterate_mono (by omega) le_rfl)).sizeLePow_25 hG hE hN c'
     have hx : ν.finsuppEqAdd.size (∑ j ∈ Finset.range (s.σ.irredInProof + 1), C (P.χ.coeff j) *
         (u.polynomialMvPolynomial_4 c (s.σ.s c' 0) * s.σ.derivativeInProof_3 u.kerEqIdeal (u.polynomialMvPolynomial_4 c) c') ^ j *
           u.polynomialMvPolynomial_4 c (s.σ.s c 0) ^ (s.σ.irredInProof * (s.σ.irredInProof - j))) ≤ G^[i + 29] b := by
       refine ν.finsuppEqAdd.infinitePlaceLeLogHeight hG (hG.rangeLePow_9 (hG.up (hG.succLeCastSucc hpd) (by omega))) fun j hj => ?_
       have hj' : j ≤ G^[i + 25] b := hG.up (Nat.lt_succ_iff.1 (Finset.mem_range.1 hj) |>.trans hpd) (by omega)
       have hk : s.σ.irredInProof * (s.σ.irredInProof - j) ≤ G^[i + 10] b :=
-        hG.up ((Nat.mul_le_mul_left _ (Nat.sub_le _ _)).trans (hG.mulLeMax hpd hpd)) (by omega)
+        hG.up ((Nat.mul_le_mul_left _ (Nat.sub_le _ _)).trans (hG.mul_le_iterate_succ hpd hpd)) (by omega)
       have hC : ν.finsuppEqAdd.size (C (P.χ.coeff j)) ≤ G^[i + 26] b :=
         hG.up (ν.starRingEndEqPadicAlgCl.sizeLePow_2 hG (ν.starRingEndEqPadicAlgCl.aevalIdentityLeMax hG hP.eqn j)) (by omega)
-      have hAevalEqPow := ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (ν.finsuppEqAdd.mulLeMax hG (hG.up (hN (s.σ.s c' 0)) (by omega)) fMembership) hj'
-      have hValuationEqBy_12 := ν.finsuppEqAdd.derivIdealSheafIterate_pow_le hG (hN (s.σ.s c 0)) hk
+      have hAevalEqPow := ν.finsuppEqAdd.size_pow_le_iterate_succ hG (ν.finsuppEqAdd.mulLeMax hG (hG.up (hN (s.σ.s c' 0)) (by omega)) fMembership) hj'
+      have hValuationEqBy_12 := ν.finsuppEqAdd.size_pow_le_iterate_succ hG (hN (s.σ.s c 0)) hk
       exact ν.finsuppEqAdd.mulLeMax hG (ν.finsuppEqAdd.mulLeMax hG hC hAevalEqPow) (hG.up hValuationEqBy_12 (by omega))
     have h1 := H.eqn
     rw [hEqImpl, hLogBound_45] at h1
@@ -120,9 +120,9 @@ theorem UnivSupCondition_2.modelPowBound_2 (h : UnivSupCondition_2 ν (G^[i + 60
     have hmn := H.matrixDet_4
     rw [ModelMvPolynomialDualIsHomogeneous.coeffMapCoeMapRingHomEq] at h1 hmn
     have hn : s.σ.irredInProof * s.σ.irredInProof * e ≤ G^[i + 5] b :=
-      hG.mulLeMax (hG.mulLeMax hpd hpd) (hG.up he (by omega))
+      hG.mul_le_iterate_succ (hG.mul_le_iterate_succ hpd hpd) (hG.up he (by omega))
     have hq : ν.starRingEndEqPadicAlgCl.size (P.lcInvCoeff ^ e) ≤ G^[i + 5] b :=
-      hG.up (ν.starRingEndEqPadicAlgCl.derivIdealSheafIterate_pow_le hG hnorm (hG.up he (by omega))) (by omega)
+      hG.up (ν.starRingEndEqPadicAlgCl.size_pow_le_iterate_succ hG hnorm (hG.up he (by omega))) (by omega)
     have hr : ν.starRingEndEqPadicAlgCl.size (1 - P.a * P.n) ≤ G^[i + 5] b :=
       hG.up (ν.starRingEndEqPadicAlgCl.coordLeWithZero hG (ν.starRingEndEqPadicAlgCl.logBound_2 hG) (ν.starRingEndEqPadicAlgCl.mulLeMax hG hP.inverse hP.poly)) (by omega)
     have h2 := (h.transitionMapImpl hG (i := i + 19) (by omega)).transitionMapHPDvd hG (i := i + 5)

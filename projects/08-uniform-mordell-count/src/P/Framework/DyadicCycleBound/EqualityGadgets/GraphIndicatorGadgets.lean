@@ -14,7 +14,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-namespace mvPowerSeries_6
+namespace MaskGadgets
 
 lemma monoEqSubmodule (i : ℕ) (σ : SignType) (h : ℤ) : mono i (σ, h) = (σ : submoduleInProof_3) * mono i (1, h) := by
   rcases σ with _ | _ | _ <;> simp [mono]
@@ -119,6 +119,6 @@ lemma iffValTransLe [Fintype J] {O : Type} {N : ℕ} (ε : O ≃ Fin N) {a : J �
   have := h (ε.symm ⟨finrankLeMinpoly (a · = 1) j, (@cardLtCardEquivFinLt Val.aevalEqZero_2 _ _ (a · = 1) _ hj).trans_le (by unfold wt at hS; convert hS)⟩)
   simpa only [Equiv.apply_symm_apply, @difPosDifNegEq Val.aevalEqZero_2 _ _ _ _ (a · = 1) _ _ hj] using this
 
-end mvPowerSeries_6
+end MaskGadgets
 end
 end ArithmeticProofFramework.DyadicCycleBound

@@ -1,6 +1,6 @@
 module
 public import P.Framework.GaussianModels.StepRankIntegrals.ClosedSubPurePureData
-public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageEqMatrix
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageConstEqMapSmulOne
 import P.Framework.GaussianModels.StepRankIntegrals.StepGt
 
 @[expose] public section

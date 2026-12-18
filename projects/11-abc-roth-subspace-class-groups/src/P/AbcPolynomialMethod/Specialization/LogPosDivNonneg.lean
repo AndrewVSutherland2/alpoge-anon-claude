@@ -196,7 +196,7 @@ theorem arithmeticLeMul (γ α : Type) (f : MvPolynomial (γ ⊕ α) ℤ) :
 theorem logPosDivNonneg : NumberFieldLogCondition_13 := by
   intro F ι _ _ _ x
   classical
-  choose n hn hy differentiableOnEqExp hw using fun i => logPos_9 (x i)
+  choose n hn hy argumentInProof_397 hw using fun i => logPos_9 (x i)
   choose y₀ hy₀ using hy
   set H := ∑ i, ht (x i)
   have hFinrankIdentity : ∀ i, 0 ≤ ht (x i) :=
@@ -206,7 +206,7 @@ theorem logPosDivNonneg : NumberFieldLogCondition_13 := by
   have hNpos : 0 < ∏ i, n i := Finset.prod_pos fun i _ => hn i
   have hLogBound_38 : Real.log ((∏ i, n i : ℕ) : ℝ) ≤ finrank ℚ F * H := by
     rw [Nat.cast_prod, Real.log_prod (fun i _ => by exact_mod_cast (hn i).ne'), Finset.mul_sum]
-    exact Finset.sum_le_sum fun i _ => differentiableOnEqExp i
+    exact Finset.sum_le_sum fun i _ => argumentInProof_397 i
   have hyx : ∀ i, ((((∏ j ∈ Finset.univ.erase i, n j : ℕ) : 𝓞 F) * y₀ i : 𝓞 F) : F) =
       ((∏ j, n j : ℕ) : F) * x i := fun i => by
     have e : ((((∏ j ∈ Finset.univ.erase i, n j : ℕ) : 𝓞 F) * y₀ i : 𝓞 F) : F) =

@@ -93,7 +93,7 @@ theorem distLeCard_2 {n : ℕ} (b : σ → ℕ → ℝ → ℝ≥0) (hb : ∀ α
   refine (cardBound_91 _ hloc).trans ?_
   have hcard : Real.log (Fintype.card (ZMod (p ^ n))) = n * Real.log p := by
     rw [ZMod.card, Nat.cast_pow, Real.log_pow]
-  have differentiableOnEqExp : 0 ≤ (n : ℝ) * Real.log p :=
+  have argumentInProof_397 : 0 ≤ (n : ℝ) * Real.log p :=
     mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by exact_mod_cast (Fact.out : p.Prime).one_lt.le))
   calc ∑ α, H (fun ω => submoduleZMod_3 E i j (s : ZMod (p ^ n)) α ω - submoduleZMod_3 E'' i j (s : ZMod (p ^ n)) α ω)
       ≤ ∑ _α : σ, (Real.binEntropy ε + ε * (n * Real.log p)) := by

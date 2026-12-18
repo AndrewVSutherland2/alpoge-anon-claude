@@ -81,7 +81,7 @@ theorem resIdentity_26 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : Ultrafilte
     {κ : Type} [Fintype κ] [DecidableEq κ] {K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ} {ν : Type} [Fintype ν]
     [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
     {Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {pos : κ → ν} {ω : ℕ} [NeZero ω]
-    {W : κ → MixedSampleSpace → expIdentity w.D ω} (hG : ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W) {TrdegSubmoduleCondition : FamElimInrDepNilData} (hBX : TrdegSubmoduleCondition.Is (fun o α => X (pos α) o))
+    {W : κ → MixedSampleSpace → expIdentity w.D ω} (hG : ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W) {TrdegSubmoduleCondition : RenamedBlock} (hBX : TrdegSubmoduleCondition.Is (fun o α => X (pos α) o))
     (t : κ → ℝ≥0) (Y : κ → MixedSampleSpace → AlgebraicClosureZMod p.1.P)
     (hY : Y = (fun α o => submoduleInProof_48 p (X (pos α)) o + submoduleInProof_48 p (W α) o) ∨ Y = fun α => submoduleInProof_48 p (W α)) :
     w.toSubmoduleMaskElimMaskData.resInProof p (normLeBoundedContinuousFunction w.W Y t ⊞₂ TrdegSubmoduleCondition.top w.W) = normLeBoundedContinuousFunction (w.A.res p.1.P) Y t ⊞₂ TrdegSubmoduleCondition.top (w.A.res p.1.P) := by
@@ -97,10 +97,10 @@ theorem resIdentity_26 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : Ultrafilte
     hI.mono (ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory.submoduleInjectiveSubmodule _) fun o o' h => funext fun α => by
       simp only [congrFun h (pos α)]
   have htop : TrdegSubmoduleCondition.top w.W = entropyFiltration w.W (fun o α => X (pos α) o) := by
-    unfold FamElimInrDepNilData.top entropyFiltration
+    unfold RenamedBlock.top entropyFiltration
     rw [hBX]
   have htop' : TrdegSubmoduleCondition.top (w.A.res p.1.P) = entropyFiltration (w.A.res p.1.P) (fun o α => X (pos α) o) := by
-    unfold FamElimInrDepNilData.top entropyFiltration
+    unfold RenamedBlock.top entropyFiltration
     rw [hBX]
   rw [htop, htop', TEqSideTheory.resIdentity_17 w p (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep.submoduleMatrixGt_4 w.toSubmoduleMaskElimMaskData Y t hLogBound_48)
     (valueEqZero_96 w.W hLogBound_48 t) algebraicClosureInProof_18 hBX.detLog, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.resIdentity_21 (w := w) p hF hLogBound_48 t]
@@ -116,7 +116,7 @@ theorem resIdentity_26 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : Ultrafilte
     {κ : Type} [Fintype κ] [DecidableEq κ] {K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ} {ν : Type} [Fintype ν]
     [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
     {Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {pos : κ → ν} {ω : ℕ} [NeZero ω]
-    {W : κ → MixedSampleSpace → expIdentity w.D ω} (hG : ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W) {TrdegSubmoduleCondition : FamElimInrDepNilData} (hBX : TrdegSubmoduleCondition.Is (fun o α => X (pos α) o)) (t : κ → ℝ≥0)
+    {W : κ → MixedSampleSpace → expIdentity w.D ω} (hG : ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W) {TrdegSubmoduleCondition : RenamedBlock} (hBX : TrdegSubmoduleCondition.Is (fun o α => X (pos α) o)) (t : κ → ℝ≥0)
     (Y : κ → MixedSampleSpace → AlgebraicClosureZMod p.1.P)
     (hY : Y = (fun α o => submoduleInProof_48 p (X (pos α)) o + submoduleInProof_48 p (W α) o) ∨ Y = fun α => submoduleInProof_48 p (W α)) :
     w.toSubmoduleMaskElimMaskData.resInProof p (normLeBoundedContinuousFunction w.W Y t ⊞₂ TrdegSubmoduleCondition.top w.W) = normLeBoundedContinuousFunction (w.A.res p.1.P) Y t ⊞₂ TrdegSubmoduleCondition.top (w.A.res p.1.P) :=

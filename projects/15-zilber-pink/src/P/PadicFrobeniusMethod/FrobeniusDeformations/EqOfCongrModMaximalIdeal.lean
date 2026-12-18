@@ -98,18 +98,18 @@ theorem matrixInProof_416 (s : submoduleInProof_7) {E E'} {Γ : FlipCondition s.
       Matrix.mul_assoc J', ← Matrix.mul_assoc Γ, ← k, Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_assoc E', ← Matrix.mul_assoc J',
       ← f'.2.1, Matrix.mul_assoc E']
     exact congrArg (fun X => (c • (E' * X)) * S) (mulIdentity_1475 h)
-  have u : IsUnit (isKillingDistinct s.s.L ℂ).det := by
-    have t : ∀ (S : Type) [CommRing S], (isKillingDistinct s.s.L S).det = ((isKillingDistinct s.s.L ℤ).det : ℤ) := fun S _ => (Int.cast_det (isKillingDistinct s.s.L ℤ)).symm
+  have u : IsUnit (killingMatrix s.s.L ℂ).det := by
+    have t : ∀ (S : Type) [CommRing S], (killingMatrix s.s.L S).det = ((killingMatrix s.s.L ℤ).det : ℤ) := fun S _ => (Int.cast_det (killingMatrix s.s.L ℤ)).symm
     have := s.hH.1.isKillingDistinct
     rw [s.hH.2.1, t] at this
     exact t ℂ ▸ Ne.isUnit (by exact_mod_cast this)
-  have g : ∀ a b, (s.s.w a : ℕ) + s.s.w b ≠ 2 → isKillingDistinct s.s.L ℂ a b = 0 := fun a b t => Int.cast_eq_zero.2
+  have g : ∀ a b, (s.s.w a : ℕ) + s.s.w b ≠ 2 → killingMatrix s.s.L ℂ a b = 0 := fun a b t => Int.cast_eq_zero.2
     (Finset.sum_eq_zero fun i _ => Matrix.mul_apply.trans <| Finset.sum_eq_zero fun j _ => by_contra fun z => by
       have := s.s.grImpl _ _ _ (left_ne_zero_of_mul z); have := s.s.grImpl _ _ _ (right_ne_zero_of_mul z); omega)
-  have du : ∀ x, isKillingDistinct s.s.L ℂ * Q (ad s.s.L ℂ x) = (Q (-ad s.s.L ℂ x))ᵀ * isKillingDistinct s.s.L ℂ := fun x => by
+  have du : ∀ x, killingMatrix s.s.L ℂ * Q (ad s.s.L ℂ x) = (Q (-ad s.s.L ℂ x))ᵀ * killingMatrix s.s.L ℂ := fun x => by
     rw [mapDomainEqDegree _ _ (-ad s.s.L ℂ x)ᵀ (by rw [transpose_neg, neg_mul, L.mulIdentity_13, neg_neg])]
     simp [Q, transpose_pow]
-  have col : ∀ (X Y : FlipCondition s.s.N ℂ) b, isKillingDistinct s.s.L ℂ * X = Yᵀ * isKillingDistinct s.s.L ℂ → (∀ a u, (s.s.w a : ℕ) + s.s.w b = 2 → Y a u = 0) →
+  have col : ∀ (X Y : FlipCondition s.s.N ℂ) b, killingMatrix s.s.L ℂ * X = Yᵀ * killingMatrix s.s.L ℂ → (∀ a u, (s.s.w a : ℕ) + s.s.w b = 2 → Y a u = 0) →
       ∀ a, (Γ * X) a b = 0 := fun X Y b t z a => by
     rw [← nonsing_inv_mul_cancel_left _ X u, t, ← Matrix.mul_assoc, mul_apply]
     exact Finset.sum_eq_zero fun u _ => mul_eq_zero_of_right _ (Matrix.mul_apply.trans <| Finset.sum_eq_zero fun a _ => (em _).elim

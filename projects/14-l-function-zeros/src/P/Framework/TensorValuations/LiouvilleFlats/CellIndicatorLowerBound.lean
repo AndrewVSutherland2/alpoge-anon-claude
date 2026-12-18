@@ -26,11 +26,11 @@ private theorem polynomialBound_31 {Λ : Type} [Fintype Λ] [DecidableEq Λ] [No
   exact (F.mulLeMax _ _ id).trans_eq (by rw [F.pow, F.pow])
 
 private theorem logLePolynomial_4 {Q : Type} [Fintype Q] [DecidableEq Q] [Nonempty Q] {m q ρ β : ℕ}
-    {ε e b c : ℝ} {L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ} (hL : ArithmeticCondition L e b)
+    {ε e b c : ℝ} {L : Fin 3 → (CellLeg → Q) → ℚ} (hL : ArithmeticCondition L e b)
     (hErrBound : 3 ^ (ρ + 2) * e ^ ρ * b ^ 2 ≤ 1 / 2) (hb : PolynomialTargetCondition ε m q) (hm : 0 < m) (hε : 0 ≤ ε)
     (hu : Real.log 2 ≤ ε * Real.log (Fintype.card Q)) (hβ : hkjInProof ε m q (ρ + 2) + 1 ≤ β) (F : Flat)
     (hF : F.MemUnivCondition)
-    (hc₁ : ∀ D : (weierstrassCurveSubmodule → Q) → ℚ,
+    (hc₁ : ∀ D : (CellLeg → Q) → ℚ,
       (F.comap withLpToLp).val (labelledTensor (framePre m D) id) ≤ F.val (labelledTensor D euclideanSpaceSingle_2) + c)
     (hc₂ : ∀ u : ℝ, 0 ≤ u →
       (F.comap withLpToLp).val (labelledTensor (expLen (liouvilleInProof_71 m) distInProof_3 u) id) ≤ u + c) :
@@ -53,7 +53,7 @@ private theorem logLePolynomial_4 {Q : Type} [Fintype Q] [DecidableEq Q] [Nonemp
 
 theorem cellIndicatorLe (K ε : ℝ) (hε : 0 < ε) : ∃ q₀ : ℕ,
     ∀ (Q : Type) [Fintype Q] [DecidableEq Q], q₀ ≤ Fintype.card Q → ∀ F : Flat, F.MemUnivCondition →
-      ∀ (D : (weierstrassCurveSubmodule → Q) → ℚ) (Z : (weierstrassCurveSubmodule → Q) → ℤ),
+      ∀ (D : (CellLeg → Q) → ℚ) (Z : (CellLeg → Q) → ℤ),
       (∀ z, |(cellIndicator Q z : ℝ) / 2 - D z - Z z| ≤ 1 / (Fintype.card Q : ℝ) ^ 6) →
       (∀ z, |(D z : ℝ)| ≤ (Fintype.card Q : ℝ) ^ K) →
       (4 - ε) * Real.log (Fintype.card Q) ≤ F.val (labelledTensor D euclideanSpaceSingle_2) := by

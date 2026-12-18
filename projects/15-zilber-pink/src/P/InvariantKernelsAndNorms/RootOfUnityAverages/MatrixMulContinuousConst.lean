@@ -66,11 +66,11 @@ theorem fieldIdentity : ∃ B, IsFrame D.L D.y₀ D.y₀ B := by
     exact (LinearIndependent.rank_matrix (b.linearIndependent.map' _ (Submodule.ker_subtype _))).trans (Fintype.card_fin _)
 
 theorem detIdentity_9 {B : FrameMatrix D.L D.y₀} (h : IsFrame D.L D.y₀ D.y₀ B) (M : FlipCondition D.n ℂ) :
-    (renameEqCoeff (D.natDegreeNeEval_2 D.y₀) M).det * ((of B)ᴴ * isKillingDistinct D.L ℂ * of B).det = ((of B)ᴴ * isKillingDistinct D.L ℂ * (M * of B)).det := by
+    (renameEqCoeff (D.natDegreeNeEval_2 D.y₀) M).det * ((of B)ᴴ * killingMatrix D.L ℂ * of B).det = ((of B)ᴴ * killingMatrix D.L ℂ * (M * of B)).det := by
   have s := addSubgroupPos h
   have a := mulEqInter (D := matrixInProof_8 _) h.2.1
   rw [← comapIdentityEqOfRealHom_2, ← mulIdentity_99] at s a
-  have e : renameEqCoeff (D.natDegreeNeEval_2 D.y₀) M = 1 + of B * (((of B)ᴴ * isKillingDistinct D.L ℂ * of B)⁻¹ * ((of B)ᴴ * isKillingDistinct D.L ℂ) * ((M - 1) * D.natDegreeNeEval_2 D.y₀)) := by
+  have e : renameEqCoeff (D.natDegreeNeEval_2 D.y₀) M = 1 + of B * (((of B)ᴴ * killingMatrix D.L ℂ * of B)⁻¹ * ((of B)ᴴ * killingMatrix D.L ℂ) * ((M - 1) * D.natDegreeNeEval_2 D.y₀)) := by
     rw [← Matrix.mul_assoc (of B), ← s, renameEqCoeff, sub_mul, mul_sub, one_mul, interIdentity mvPolynomialEqSum, mul_assoc]
     abel
   rw [e, det_one_add_mul_comm, mul_comm, ← det_mul, Matrix.mul_assoc (_ * _)⁻¹, Matrix.mul_assoc (_ * _)⁻¹,
@@ -85,7 +85,7 @@ theorem oneStrictBound_135 (hc : PtsBijOnCondition) (co : TailGtPolynomialCondit
   have e := finrankEqProd _ D.L _ D.mem b h s t c f B hB
   have a := detIdentity_9 hB (ringHomEqSupport D (Lie.expBound_7 D.L (Lie.xiImpl D.L D.y₀ b)) * Lie.expBound_7 D.L (Lie.xiImpl D.L D.y₀ b))
   rw [Matrix.mul_assoc (ringHomEqSupport _ _), ← Matrix.mul_assoc _ (ringHomEqSupport _ _), Matrix.mul_assoc _ _ (ringHomEqSupport _ _),
-    show ∀ M, isKillingDistinct D.L ℂ * ringHomEqSupport D M = Mᴴ * isKillingDistinct D.L ℂ from fun M => mul_nonsing_inv_cancel_left _ _ isUnitDet_3,
+    show ∀ M, killingMatrix D.L ℂ * ringHomEqSupport D M = Mᴴ * killingMatrix D.L ℂ from fun M => mul_nonsing_inv_cancel_left _ _ isUnitDet_3,
     ← Matrix.mul_assoc (of B)ᴴ, ← conjTranspose_mul, e] at a
   have q : ∀ i, 0 < 1 - t i ^ 2 := fun i => sub_pos.2 (pow_lt_one₀ (f.pos i).1.le (ht.1 h i) two_ne_zero)
   rw [ofApplyEqRange, E, ((co D _ mvPolynomialEqSum).2.2 b h).1]
@@ -148,13 +148,13 @@ theorem existsNeZeroInjective {ι κ : Type} [Fintype κ] {A : ι → Matrix κ 
 theorem matrixIdentity_77 {g : FlipCondition D.n ℝ} (a : IsUnitCondition D g) (y : MatrixMvPolynomialCondition D.n ℝ) : D.summableGtExp (g *ᵥ y) = g⁻¹ᵀ * (D.summableGtExp y * g⁻¹) := by
   have e := mul_nonsing_inv g a.1
   have k := (L.MvPolynomialIsHomogeneousCondition.fderivIdentity a.2 e).isKillingDistinct (nonsing_inv_mul g a.1)
-  refine (congrArg (fun M => -(isKillingDistinct D.L ℝ * M)) (L.MvPolynomialIsHomogeneousCondition.matrixInProof_21 (y := y) a.2 e)).trans ?_
+  refine (congrArg (fun M => -(killingMatrix D.L ℝ * M)) (L.MvPolynomialIsHomogeneousCondition.matrixInProof_21 (y := y) a.2 e)).trans ?_
   rw [Dt.summableGtExp, neg_mul, mul_neg, ← L.matrixInProof_21]
   nth_rw 1 [← k]
   simp only [mul_assoc, nonsing_inv_mul_cancel_left _ _ a.1]
 
 theorem sqrtBound : ∃ C, ∀ g, IsUnitCondition D g → ∀ i j, |g i j| ≤ C * (1 + ‖g *ᵥ D.y₀‖) ∧ |g⁻¹ i j| ≤ C * (1 + ‖g *ᵥ D.y₀‖) := by
-  obtain ⟨C, h⟩ := existsNeZeroInjective (mvPolynomialLePow_5.map (φ := fun p => -(isKillingDistinct D.L ℝ * (p.1 ^ 2 • 1 + (2 : ℝ) • ad D.L ℝ p.2 ^ 2)))
+  obtain ⟨C, h⟩ := existsNeZeroInjective (mvPolynomialLePow_5.map (φ := fun p => -(killingMatrix D.L ℝ * (p.1 ^ 2 • 1 + (2 : ℝ) • ad D.L ℝ p.2 ^ 2)))
     (continuous_const.matrix_mul (((continuous_fst.pow 2).smul continuous_const).add
       ((((matrixInProof_14 D.L ℝ).continuous_of_finiteDimensional.comp continuous_snd).pow 2).const_smul (2 : ℝ)))).neg
     (f' := fun y => (1 + ‖y‖)⁻¹ ^ 2 • D.summableGtExp y) fun y => by
@@ -167,7 +167,7 @@ theorem sqrtBound : ∃ C, ∀ g, IsUnitCondition D g → ∀ i j, |g i j| ≤ C
       exact (SubdomainZilberPink.submoduleInProof_10.sumBound_7 D.mem.2 (fun k => ((1 + ‖g.1 *ᵥ D.y₀‖)⁻¹ • g.1⁻¹) k q) p).trans
         (add_le_add le_rfl (le_of_abs_le this))
   obtain ⟨C₁, h₁⟩ := existsNeZeroInjective c1
-  obtain ⟨C₂, h₂⟩ := existsNeZeroInjective (c1.map (φ := fun M => (isKillingDistinct D.L ℝ)⁻¹ * (Mᵀ * isKillingDistinct D.L ℝ)) (continuous_const.matrix_mul
+  obtain ⟨C₂, h₂⟩ := existsNeZeroInjective (c1.map (φ := fun M => (killingMatrix D.L ℝ)⁻¹ * (Mᵀ * killingMatrix D.L ℝ)) (continuous_const.matrix_mul
     (continuous_id.matrix_transpose.matrix_mul continuous_const)) (f' := fun g => (1 + ‖g.1 *ᵥ D.y₀‖)⁻¹ • g.1) fun g => by
       have k := congrArg (· * g.1) ((L.MvPolynomialIsHomogeneousCondition.fderivIdentity g.2.2 (mul_nonsing_inv _ g.2.1)).isKillingDistinct (nonsing_inv_mul _ g.2.1))
       simp only [nonsing_inv_mul_cancel_right _ _ g.2.1] at k
@@ -184,7 +184,7 @@ theorem fderivIdentityMulNonsingInv {g : FlipCondition D.n ℝ} (a : StarCastGtC
   exact (isPreconnected_connectedComponentIn.image (g⁻¹ *ᵥ ·)
     (continuous_const.matrix_mulVec continuous_id).continuousOn).subset_connectedComponentIn
       ⟨_, a.2 _ mvPolynomialEqSum, by simp only [mulVec_mulVec, nonsing_inv_mul _ a.1.1, one_mulVec]⟩
-      (by rintro _ ⟨w, h, rfl⟩; exact i.pts (nonsing_inv_mul g a.1.1) (mvPolynomialEqAeval h)) ⟨y, hy, rfl⟩
+      (by rintro _ ⟨w, h, rfl⟩; exact i.mulVec_mem_periodPoints (nonsing_inv_mul g a.1.1) (mvPolynomialEqAeval h)) ⟨y, hy, rfl⟩
 
 theorem coneEqZero_2 (ch : EqvSymCondition) (auImpl : SubfieldCountableCondition) (hc : PtsBijOnCondition) (co : TailGtPolynomialCondition) (fr : MatrixIsHomogeneousCondition) (finrankEqProd : PtsTailGtCondition) : BasisAevalIdentityCondition := fun D => by
   refine ⟨fun g a x hx y t => ⟨fun z => ?_, castGtIdentity ch auImpl hx a t, ?_⟩,

@@ -14,14 +14,14 @@ def evalGt_3 {X : Prop} {α β : Type} {P : α → β → Prop} (_ : X → ∃ a
 def sizedMatrix_2 {X : Prop} {α β γ : Type} {P : α → β → γ → Prop} (_ : X → ∃ a b c, P a b c) := P
 variable (S : EvenAevalIdentityValuationData) (D D' : Dt) (U₀ : CoeffConstantZeroCondition D.n) (factInProof_3 : CoeffConstantZeroCondition D'.n) (n f R : ℕ)
 
-def subgroupSubalgebraSubmonoid := valuationLePow fun h : E.EqvSymCondition => h
+def subgroupSubalgebraSubmonoid := valuationLePow fun h : E.ChebotarevBound => h
 def addBoundEvalGt_2 := valuationLePow fun h : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed => h
 def addBoundEvalGt := valuationLePow fun h => SpecialClosureComplexity.MaxStepsIsLeTheory.existsNcardIsIntegral h n
 def AddBoundEvalGtCondition : Prop := ∀ n (ε : FlipCondition n ℂ), valuationLePow (fun h => B.addBound_120 h ε) (2 * n ^ 2)
 def evalGtSubgroupZMod := evalGt_3 fun h : SpecialClosureComplexity.NumberFieldPrimeCondition S ∧ CastAddCondition D => h.1 D h.2
 def submoduleMvPolynomial_6 := valuationLePow fun h : AdelicGaloisAction.MatrixCondition_3 => h D
 def IsAlgebraicSubringCondition_3 (r₀ : ℕ) [Fact r₀.Prime] := sizedMatrix_2 fun h : ToMonoidHomUnderTheory.PrimeTopCondition S ∧ CastAddCondition D ∧ 2 < r₀ => h.1 D h.2.1 r₀ h.2.2
-def SubringSubalgebraCondition_8 (r₀ : ℕ) [Fact r₀.Prime] := evalGt_3 fun h : PadicFrobenius.BoxSubmoduleCondition S ∧ NumberFieldDifferentiableOnCondition ∧ CastAddCondition D ∧ Lie.SubmoduleColIdentityCondition D.L ∧ 2 < r₀ => h.1 h.2.1 D h.2.2.1 h.2.2.2.1 r₀ h.2.2.2.2
+def SubringSubalgebraCondition_8 (r₀ : ℕ) [Fact r₀.Prime] := evalGt_3 fun h : PadicFrobenius.BoxSubmoduleCondition S ∧ UniformZeroFreeStrip ∧ CastAddCondition D ∧ Lie.SubmoduleColIdentityCondition D.L ∧ 2 < r₀ => h.1 h.2.1 D h.2.2.1 h.2.2.2.1 r₀ h.2.2.2.2
 def SubMembershipArithmeticAction_7 (C : ℕ) : Prop := ∀ x ∈ D.X, ∃ γ ∈ D.subMembership 3, ∀ U N, D.SubSubmoduleCondition U (arithmeticAction γ x) → D.MatrixSubmoduleCondition U N →
   ∃ v, D.AddSubmonoidFormIsHomogeneousData U N v ∧ ∀ i j, |(v i j : ℝ)| ≤ (C * N ^ 2 : ℕ)
 def TotalDegreeCondition : Prop := D.n ≤ R ∧ ∀ i j k, (D.L.c i j k).natAbs ≤ R

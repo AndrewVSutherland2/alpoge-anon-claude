@@ -186,8 +186,8 @@ theorem maxLeMaxLeft_4 (h6Impl : CardBallCondition) (h7 : DifferentiableOnBallCo
     · refine Or.inl (Or.inl (Or.inl ⟨hR, by linarith, ?_⟩))
       push Not at hq
       rw [normEqExp] at hq
-      have differentiableOnEqExp := Real.log_pos hq
-      rw [Real.log_mul (by linarith) (Real.exp_pos _).ne', Real.log_exp] at differentiableOnEqExp
+      have argumentInProof_397 := Real.log_pos hq
+      rw [Real.log_mul (by linarith) (Real.exp_pos _).ne', Real.log_exp] at argumentInProof_397
       rw [le_div_iff₀ (by positivity)]
       nlinarith
   ·

@@ -85,7 +85,7 @@ theorem elimRec {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivF
   have k := mvPolynomialIff valuationLePow _ q (.inl (powMembership_2 al j))
   obtain ⟨η', h', a⟩ := rangeLeStar δ η x _ ty pxImpl rtImpl q h (((k η h η (Subgroup.mem_zpowers η)).1.2 x).2 addBound_2.1)
   exact ⟨η', k η h, k η' h', a⟩
-theorem elimEquivFin_6 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (ijImpl : ValuationSubringAevalCondition) (ub : UniqueFrobeniusCoset) (fg : MatrixIsUnitCondition_2) (xEqZero : ValuationSubringPrimeCondition_4) (pderivGt : matrixInProof_72) (al : PureShimuraBounds.M.PrimeValuationSubringCondition_2 ℱ S) (hb : PureShimuraBounds.M.MatSubmoduleCondition ℱ S) (st : PureShimuraBounds.M.AddSubgroupRowCondition ℱ S)
+theorem elimEquivFin_6 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (ijImpl : ValuationSubringAevalCondition) (ub : UniqueFrobeniusCoset) (fg : MatrixIsUnitCondition_2) (argumentInProof_444 : ValuationSubringPrimeCondition_4) (pderivGt : matrixInProof_72) (al : PureShimuraBounds.M.PrimeValuationSubringCondition_2 ℱ S) (hb : PureShimuraBounds.M.MatSubmoduleCondition ℱ S) (st : PureShimuraBounds.M.AddSubgroupRowCondition ℱ S)
     (fkImpl : PureShimuraBounds.M.MatMatrixCondition ℱ S) (valuationLePow : PureShimuraBounds.M.ValuationSubringPrimeCondition ℱ S) (factorialBoundIdentity : PureShimuraBounds.M.ElimMvPolynomialCondition ℱ S) (fx : PureShimuraBounds.M.ContainsSpecialLinearExistsSingle ℱ) (logLeNatAbs : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) (mvPolynomialIff : PureShimuraBounds.M.CoprimeSubalgebraConditionCondition_2 ℱ S) (rec : PureShimuraBounds.M.MeasurableSpaceMeasureCondition_2 ℱ S) (totalDegreeIffEval : PureShimuraBounds.M.CoprimeSubalgebraConditionCondition_3 ℱ S) :
     PureShimuraBounds.M.QuotientSetoidCarrier (PureShimuraBounds.casesZero ℱ) S := by
   rintro D c 𝔱 _ T o m R elimInProof_5 z₀ rfl
@@ -121,10 +121,10 @@ theorem elimEquivFin_6 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} 
   rw [← secAdjoinIffEq t y] at un ⊢
   obtain ⟨g, a, b, d⟩ := h3 _ pyImpl ((f2 _ pyImpl).1 un)
   obtain ⟨γ, q, e⟩ := (subMembershipIff_3 is).1 a
-  replace xEqZero := fun y' => xEqZero D _ 3 T o m M0 M3Impl is rfl p v _ y' hp pyImpl
-  refine ⟨γ, q, by simpa only [o.eqv (δ * g), map_mul, e] using (xEqZero _).1 b, fun β l u => ?_⟩
+  replace argumentInProof_444 := fun y' => argumentInProof_444 D _ 3 T o m M0 M3Impl is rfl p v _ y' hp pyImpl
+  refine ⟨γ, q, by simpa only [o.eqv (δ * g), map_mul, e] using (argumentInProof_444 _).1 b, fun β l u => ?_⟩
   obtain ⟨β, rfl⟩ := (o.inj.2 β).2 ⟨p, l.1⟩
-  obtain ⟨γ', q', e'⟩ := (subMembershipIff_3 is).1 (d β l ((xEqZero _).2 (by rwa [o.eqv β])))
+  obtain ⟨γ', q', e'⟩ := (subMembershipIff_3 is).1 (d β l ((argumentInProof_444 _).2 (by rwa [o.eqv β])))
   exact ⟨γ', q', ((congrArg₂ (fun a b => a * (o.mat δ * b)) e'.symm e.symm).trans (by rw [← map_mul, ← map_mul, inv_mul_cancel_right])).symm⟩
 end PureShimura.FrobeniusCongruences
 namespace PureShimura.FrobeniusCongruences

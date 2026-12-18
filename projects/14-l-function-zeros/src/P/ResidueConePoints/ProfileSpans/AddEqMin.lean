@@ -84,7 +84,7 @@ private theorem dNonpos {l r d : ℝ} (_hd : 0 ≤ d) (h1 : l ≤ r) (h2 : r ≤
   nlinarith
 
 private theorem coneEqZero_7 {τ : Type} [Fintype τ] [DecidableEq τ] {G : MixedSampleSpace → τ → ZMod (p ^ n)} (hG : IsUniformLocal G) :
-    ∃ ℒ : Set W.M.F, SmulBoxMatrixInfixlData ℒ ∧ (∀ α x, Cone (S.rangeEqTop n (fun ω => G ω α)) x → x ∈ ℒ) ∧
+    ∃ ℒ : Set W.M.F, IsPairingAdditiveCone ℒ ∧ (∀ α x, Cone (S.rangeEqTop n (fun ω => G ω α)) x → x ∈ ℒ) ∧
       (∀ x ∈ ℒ, IsPolarToInvariants x ∧ IsFixedByStabilizer G x) ∧
       ∀ α α' x x', α ≠ α' → Cone (S.rangeEqTop n (fun ω => G ω α)) x → Cone (S.rangeEqTop n (fun ω => G ω α')) x' →
         conePairing x x' = 0 :=
@@ -130,13 +130,13 @@ theorem addEqMin (ha : MeasurableCondition n a) {θ T : ℝ≥0} (hT : ∀ μ �
   have hIndepIdentity_13 : Indep E E' := hE.pEqZero
   have hIndepIdentity_103 : Indep (fun ω => E ω + E' ω) E' := hpX.pEqZero
   have hLamEqLamSubmodule : IsPolarToInvariants (entropyFiltration W E) := matrixCondition subInProof_14.1
-  have submoduleZMod_2 : IsFixedByStabilizer E (entropyFiltration W E) := submoduleMatrix_3 subInProof_14.1
+  have argumentInProof_439 : IsFixedByStabilizer E (entropyFiltration W E) := submoduleMatrix_3 subInProof_14.1
   have hPowIdentity_150 : IsPolarToInvariants (entropyFiltration W E') := matrixCondition eInProof.1
   have hSubmoduleMatrixIdentity_34 : IsFixedByStabilizer E' (entropyFiltration W E') := submoduleMatrix_3 eInProof.1
   have mvPolynomialBound_4 := submoduleMatrixIsClosed (X := W.M.F) (fun ω => E ω + E' ω)
   have subalgebraMatrixOfReal := submoduleMatrixIsClosed (X := W.M.F) E
   have hFract := submoduleMatrixIsClosed (X := W.M.F) E'
-  have hSubmoduleMatrixEqSmul_2 : IsFixedByStabilizer E (T • entropyFiltration W E) := subalgebraMatrixOfReal.1.smul T _ submoduleZMod_2
+  have hSubmoduleMatrixEqSmul_2 : IsFixedByStabilizer E (T • entropyFiltration W E) := subalgebraMatrixOfReal.1.smul T _ argumentInProof_439
   have hSubmoduleMatrixIdentity_11 : IsFixedByStabilizer E' (θ • entropyFiltration W E') := hFract.1.smul θ _ hSubmoduleMatrixIdentity_34
   have hxE := And.intro ((spanRange_4 S hMinInProof_4).isCentered E subInProof_14) ((spanRange_4 S hMinInProof_4).eqv.aevalEqU subInProof_14)
   have hAddLeX := And.intro ((spanRange_4 S hMinInProof_4).isCentered _ eqvInProof_51) ((spanRange_4 S hMinInProof_4).eqv.aevalEqU eqvInProof_51)
@@ -171,7 +171,7 @@ theorem addEqMin (ha : MeasurableCondition n a) {θ T : ℝ≥0} (hT : ∀ μ �
   have CardMvPolynomialCondition_2 : conePairing (spanRange S n a (fun ω => E ω + E' ω) ⊞₂ θ • entropyFiltration W E') (entropyFiltration W E) ≤
       conePairing (spanRange S n (fun i μ => min (a i μ) θ) E) (entropyFiltration W E) := by
     rw [← FrameCondition_2]
-    exact (projIdentity subalgebraMatrixOfReal.1 subalgebraMatrixOfReal.2 _).2.2.1 _ submoduleZMod_2
+    exact (projIdentity subalgebraMatrixOfReal.1 subalgebraMatrixOfReal.2 _).2.2.1 _ argumentInProof_439
   have Hp : spanRange S n a (fun ω => E ω + E' ω) ⊞₂ θ • entropyFiltration W E' =
       (spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ θ • entropyFiltration W E') ⊞₂
         spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω) := by
@@ -208,18 +208,18 @@ theorem addEqMin (ha : MeasurableCondition n a) {θ T : ℝ≥0} (hT : ∀ μ �
     (distIdentity_2 hIndepIdentity_13 hConeIdentity_8.1 hxE.1 hMinInProof_2.1 hConeIdentity_8.2 hxE.2 hMinInProof_12.2 hSubmoduleMatrixIdentity_11).2.1
   have intermediateFieldIndepConditionMap : conePairing (spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ T • entropyFiltration W E) (spanRange S n (fun i μ => min (a i μ) θ) E) = cardEqT p n (fun i μ => min (a i μ) θ) (fun i μ => min (a i μ) θ) + (T : ℝ) * eNNRealLeMetric p n (fun i μ => min (a i μ) θ) := by
     rw [matrixIdentity, hMinInProof_11.add _ hSpanRangeIdentity_4 _ hConeIdentity_9 _ hSpanRangeIdentity_4, matrixEqPow, e1, matrixIdentity_2, matrixIdentity, e3Impl]
-  have subNeZero : conePairing (spanRange S n (fun i μ => a i μ - θ) E' ⊞₂ θ • entropyFiltration W E') (θ • entropyFiltration W E') = (θ : ℝ) ^ 2 * radius (entropyFiltration W E') ^ 2 + (θ : ℝ) * eNNRealLeMetric p n (fun i μ => a i μ - θ) := by
+  have argumentInProof_440 : conePairing (spanRange S n (fun i μ => a i μ - θ) E' ⊞₂ θ • entropyFiltration W E') (θ • entropyFiltration W E') = (θ : ℝ) ^ 2 * radius (entropyFiltration W E') ^ 2 + (θ : ℝ) * eNNRealLeMetric p n (fun i μ => a i μ - θ) := by
     rw [matrixIdentity, hMinInProof_3.add _ hSpanRangeIdentity_9 _ hConeIdentity_12 _ hConeIdentity_12, matrixIdentity_4, e4, matrixIdentity_9, matrixEqPow]
     ring
   have e11 : cardEqT p n (fun i μ => a i μ - θ) (fun i μ => a i μ - θ) ≤ conePairing (spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω)) (spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω) ⊞₂ T • entropyFiltration W E) := by
     have h1 := matrixBound (spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω)) (spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω)) (T • entropyFiltration W E)
     have h2 : 0 ≤ conePairing (spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω)) (T • entropyFiltration W E) := by
       rw [matrixIdentity_2]
-      exact mul_nonneg T.2 (valuePos_11 S hMinInProof_7 eqvInProof_51 (IsFixedByStabilizer.impMono submoduleZMod_2 subInProof_14.1))
+      exact mul_nonneg T.2 (valuePos_11 S hMinInProof_7 eqvInProof_51 (IsFixedByStabilizer.impMono argumentInProof_439 subInProof_14.1))
     rw [matrixEqPow, e2] at h1
     linarith
   have e12Impl : conePairing ((spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ T • entropyFiltration W E) ⊞₂ (spanRange S n (fun i μ => a i μ - θ) E' ⊞₂ θ • entropyFiltration W E')) (entropyFiltration W E) = eNNRealLeMetric p n (fun i μ => min (a i μ) θ) + (T : ℝ) * radius (entropyFiltration W E) ^ 2 := by
-    rw [boxMidIdentityEq, LevelLift.matrixIdentity_27 hIndepIdentity_13.symm hMinInProof_12.1 hMinInProof_12.2 hConeIdentity_8.2 submoduleZMod_2, matrixIdentity, hMinInProof_11.add _ hSpanRangeIdentity_4 _ hConeIdentity_9 _ mF, e3Impl,
+    rw [boxMidIdentityEq, LevelLift.matrixIdentity_27 hIndepIdentity_13.symm hMinInProof_12.1 hMinInProof_12.2 hConeIdentity_8.2 argumentInProof_439, matrixIdentity, hMinInProof_11.add _ hSpanRangeIdentity_4 _ hConeIdentity_9 _ mF, e3Impl,
       matrixIdentity_2, matrixEqPow]
   have n1 : radius (spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ T • entropyFiltration W E) ^ 2 = cardEqT p n (fun i μ => min (a i μ) θ) (fun i μ => min (a i μ) θ) + (T : ℝ) ^ 2 * radius (entropyFiltration W E) ^ 2 + 2 * (T : ℝ) * eNNRealLeMetric p n (fun i μ => min (a i μ) θ) := by
     rw [powEqMatrix, e1, valuationIdentity_3, matrixIdentity_2, matrixIdentity, e3Impl]
@@ -248,7 +248,7 @@ theorem addEqMin (ha : MeasurableCondition n a) {θ T : ℝ≥0} (hT : ∀ μ �
     have h3 := matrixBound (spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω)) (spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ θ • entropyFiltration W E') (spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω) ⊞₂ T • entropyFiltration W E)
     rw [← argumentInProof_185] at h3
     rw [matrixIdentity_2, e12Impl] at h1
-    rw [e8, intermediateFieldIndepConditionMap, subNeZero] at h2
+    rw [e8, intermediateFieldIndepConditionMap, argumentInProof_440] at h2
     rw [matrixIdentity (spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω)) (spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ θ • entropyFiltration W E'), e6] at h3
     rw [matrixIdentity (((spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ θ • entropyFiltration W E') ⊞₂ spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω)) ⊞₂ T • entropyFiltration W E), nR]
     rw [matrixIdentity ((spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ T • entropyFiltration W E) ⊞₂ (spanRange S n (fun i μ => a i μ - θ) E' ⊞₂ θ • entropyFiltration W E')) (spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω))] at h2

@@ -31,7 +31,7 @@ theorem columnImage_invariant (v : ι → K) {U : M.Sub Unit} (hU : L2Filtration
 theorem topEqStep_3 (h : L2Filtration.IsOpposite a b) (t : ℝ) : ∃ e, ReadCondition_2 a b e ∧ subInProof_3 e ⊤ = a.step t := by
   have comm : L2Filtration.TopComapBoundConstData (fun _ : Unit => a) fun _ => b := ⟨fun _ => h, fun _ _ => ⟨h.constSmul, h.constSmulConst⟩⟩
   obtain ⟨C, cell, comapBound⟩ := comm.cellIff
-  obtain ⟨e, -, inter, -, image, intermediateFieldAlgebraicNumbers⟩ := submoduleSystemLeS C
+  obtain ⟨e, -, inter, -, image, intermediateFieldAlgebraicNumbers⟩ := exists_cellEndomorphisms C
   have measurableGtENNReal : MeasurableSet {p : Unit → ℝ | t ≤ p ()} := measurableSet_le measurable_const (measurable_pi_apply ())
   refine ⟨e _, ⟨?_, fun U hU => (intermediateFieldAlgebraicNumbers U).1 (comapBound U fun _ => hU) _ measurableGtENNReal⟩, (image _ measurableGtENNReal).trans (cell () t).1⟩
   rw [← inter _ _ measurableGtENNReal measurableGtENNReal, Set.inter_self]
@@ -86,7 +86,7 @@ theorem existsSub_8 (a : M.F) : ∃ (N : FiniteMassSubmoduleSystem.{0} K) (d : L
   rw [meet, d.rank_app, d.rank_app] at this
   linarith [rank_sup_add_rank_inf S T]
 
-theorem columnImageNeIff {v : ι → K} (hvImpl : v ≠ 0) (U : M.Sub Unit) : rank (M := M) (U.columnImage v) = rank U := by
+theorem rank_columnImage_of_ne_zero {v : ι → K} (hvImpl : v ≠ 0) (U : M.Sub Unit) : rank (M := M) (U.columnImage v) = rank U := by
   classical
   obtain ⟨i, hi⟩ : ∃ i, v i ≠ 0 := Function.ne_iff.1 hvImpl
   refine subInfBotEq (comapEqBot (s := Matrix.of fun _ k => if k = i then (v i)⁻¹ else 0) ?_) U
@@ -97,7 +97,7 @@ theorem columnImageIdentity_11 (d : LaxHom M N) (v : ι → K) (U : M.Sub Unit) 
   refine (RealValuedLattice.aEqB_3 (L := N.Sub ι) (d.map_le _ U) ?_).symm
   rcases eq_or_ne v 0 with rfl | hvImpl
   · rw [show (Matrix.of fun i (_ : Unit) => (0 : ι → K) i) = 0 from rfl, matrixEqBot, matrixEqBot, d.subEqBot_9]
-  · exact ((d.rank_app ι _).trans ((columnImageNeIff hvImpl U).trans ((d.rank_app Unit U).symm.trans (columnImageNeIff hvImpl _).symm))).le
+  · exact ((d.rank_app ι _).trans ((rank_columnImage_of_ne_zero hvImpl U).trans ((d.rank_app Unit U).symm.trans (rank_columnImage_of_ne_zero hvImpl _).symm))).le
 
 section Sum
 variable {d : LaxHom M N} (sup : ∀ S T : M.Sub ι, SubalgebraEndTopIntIdemData a b S → SubalgebraEndTopIntIdemData a b T → d.app ι (S ⊔ T) = d.app ι S ⊔ d.app ι T)

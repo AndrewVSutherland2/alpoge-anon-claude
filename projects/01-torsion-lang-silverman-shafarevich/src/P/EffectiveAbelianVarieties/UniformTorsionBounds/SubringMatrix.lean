@@ -47,7 +47,7 @@ theorem orderInProof_32 {X Y : ℕ} {O : Subring (Matrix ι ι ℤ)} (h : Order 
   exact ⟨sizeInProof_2 h1 hXY, r, b, h0, h2.trans (by exact_mod_cast hXY)⟩
 
 theorem factorialBound_21 {R n : ℕ} (hR : SiegelOptimalBounds.IsLarge R) (hn : n ≤ R) : (n + 1).factorial ≤ SiegelOptimalBounds.E 1 R :=
-  SiegelOptimalBounds.integralBoundEqMin hR ((SiegelOptimalBounds.Le.primrecGtFactorial (SiegelOptimalBounds.Le.add (SiegelOptimalBounds.Le.subInProof_2 (j := 0) hn) SiegelOptimalBounds.Le.ackBound)).mono)
+  SiegelOptimalBounds.integralBoundEqMin hR ((SiegelOptimalBounds.Le.factorial (SiegelOptimalBounds.Le.add (SiegelOptimalBounds.Le.subInProof_2 (j := 0) hn) SiegelOptimalBounds.Le.of_le_65536)).mono)
 
 theorem rangeEqIdeal (h1 : IsSaturatedAddSubmonoidCondition) (h2 : OneTraceCondition) (h3 : SubmoduleIsHomogeneousCondition) (h4 : MatrixAddSubgroupCondition_2) (h5 : SubsemiringDepCondition) (h6Impl : PrimrecPrimrecRelCondition_2) : BasisIntermediateFieldCondition := by
   intro Γ ι _ _ _ L R X χ Δ hR hn fMembership hfull

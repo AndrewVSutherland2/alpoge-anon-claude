@@ -105,7 +105,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AlgebraM
       rw [galoisField_2]
       exact_mod_cast hm2Impl
     linarith
-  obtain ⟨hAevalEqZero, conjInProof_2, hcnt, hcTImpl, hsq⟩ := hcountImpl NF hPowEqLeCeil_18 hPowEqBy_257
+  obtain ⟨argumentInProof_403, conjInProof_2, hcnt, hcTImpl, hsq⟩ := hcountImpl NF hPowEqLeCeil_18 hPowEqBy_257
   have listHeightLog : 0 < h := by linarith
   let g : TendstoFinsetSumCondition := ⟨h, η, K, listHeightLog, hValueNonneg_21, hLe_62⟩
   set q : ℕ := ⌈Real.exp (x ^ 2)⌉₊ with rangePolynomial_2
@@ -358,7 +358,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AlgebraM
       (fun n => ⟨(hP n).1, by rw [hUnivEqBy]; exact hPowEqBy_406 n⟩)
       (fun n => by show 2 ^ m / CutOutInWeightContainsSpecial n = _; rw [hUnivEqBy])
       (fun n => (hP n).2.1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (Nat.cast_nonneg _)))
-      hgleImpl depInProof_135 filterInProof_54 le_rfl hAevalEqZero (by rw [hUnivEqBy]; exact conjInProof_2) (by rw [hUnivEqBy]; exact hcnt)
+      hgleImpl depInProof_135 filterInProof_54 le_rfl argumentInProof_403 (by rw [hUnivEqBy]; exact conjInProof_2) (by rw [hUnivEqBy]; exact hcnt)
       (by rw [hUnivEqBy, isPreconnectedInProof_12]; exact hcTImpl)
       (by have h1 := (hP 0).2.2.1; have h0 : (1 : ℝ) ≤ CutOutInWeightContainsSpecial 0 := (by exact_mod_cast (hP 0).1)
           push_cast at h1; linarith [(Nat.cast_nonneg (Bc 0) : (0 : ℝ) ≤ _)])

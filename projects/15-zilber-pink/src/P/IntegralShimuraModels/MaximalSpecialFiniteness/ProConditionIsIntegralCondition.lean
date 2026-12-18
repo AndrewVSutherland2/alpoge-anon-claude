@@ -150,12 +150,12 @@ theorem bMembership_13 (B : Subring κ) [IsNoetherianRing B] (hic : ∀ q : κ, 
       rw [isUnitIffSubring]; rintro ⟨-, h⟩; apply hβ
       have e : ((π : subringInProof_439 B P hPp) : κ)⁻¹ = Z / y := by show (y / Z)⁻¹ = Z / y; rw [inv_div]
       rw [← e]; exact h
-    have hValueNeZero : π ≠ 0 := by
+    have argumentInProof_428 : π ≠ 0 := by
       intro h; have := congrArg Subtype.val h
       change y / Z = 0 at this
       exact div_ne_zero hy0 hZ0 this
     have hnfImpl : ¬ IsField (subringInProof_439 B P hPp) := by
-      intro hf; obtain ⟨w, hw⟩ := hf.mul_inv_cancel hValueNeZero; exact hVMembership_2 (isUnitInProof_93 _ _ hw)
+      intro hf; obtain ⟨w, hw⟩ := hf.mul_inv_cancel argumentInProof_428; exact hVMembership_2 (isUnitInProof_93 _ _ hw)
     have hIsLocalRingEqBy_2 : Submodule.IsPrincipal (IsLocalRing.maximalIdeal (subringInProof_439 B P hPp)) := by
       refine ⟨⟨π, le_antisymm (fun q hq => ?_) ?_⟩⟩
       · rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at hq

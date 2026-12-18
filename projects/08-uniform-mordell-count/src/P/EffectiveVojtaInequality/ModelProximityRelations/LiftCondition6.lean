@@ -10,29 +10,29 @@ open Arithmetic.V.DegreeOneTransfer
 open Arithmetic.modularFormCard (varLocalHeight logDiscr)
 open Fintype (card)
 
-private theorem bBound_4 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem bBound_4 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.le_add_right b 2).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-private theorem monotoneGtPow_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private theorem monotoneGtPow_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [add_comm, Function.iterate_add_apply]
   exact Function.id_le_iterate_of_id_le (bBound_4 hG) m _
 
-private theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
+private theorem powBoundInProof_49 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : (b + 2) ^ 2 ≤ G b :=
   (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 b)
 
-private theorem addLeMax {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b)
+private theorem addLeMax {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[i] b) : x + y ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   nlinarith [powBoundInProof_49 hG (G^[i] b)]
 
-private theorem mulLeMax_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x y : ℕ} (hx : x ≤ G^[i] b)
+private theorem mulLeMax_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x y : ℕ} (hx : x ≤ G^[i] b)
     (hy : y ≤ G^[i] b) : x * y ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   nlinarith [powBoundInProof_49 hG (G^[i] b), Nat.mul_le_mul hx hy]
 
-private theorem powBoundInProof_131 {G : ℕ → ℕ} (hG : ValuationCondition G) {i b x : ℕ} (hx : x ≤ G^[i] b) :
+private theorem powBoundInProof_131 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b x : ℕ} (hx : x ≤ G^[i] b) :
     G x ≤ G^[i + 1] b := by
   rw [Function.iterate_succ_apply']
   exact hG.1 hx

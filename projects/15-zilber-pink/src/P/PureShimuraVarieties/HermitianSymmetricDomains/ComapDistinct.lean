@@ -9,17 +9,17 @@ open PureShimura.AutomorphicForms (adjoinEqA Bd)
 open Metric
 open SymplecticEmbeddingZilberPink.ToCConjOfRealTheory (subringInProof_2)
 
-theorem differentiableAtEqToP (fr : SubringAddSubgroupCondition) {n : ℕ} {L : LieLattice n} {y y' : MatrixMvPolynomialCondition n ℝ} (h : y ∈ pts L) (h' : y' ∈ pts L) (e : hermitianDomain L y' = hermitianDomain L y)
+theorem differentiableAtEqToP (fr : SubringAddSubgroupCondition) {n : ℕ} {L : LieLattice n} {y y' : MatrixMvPolynomialCondition n ℝ} (h : y ∈ periodPoints L) (h' : y' ∈ periodPoints L) (e : hermitianDomain L y' = hermitianDomain L y)
     (e' : complexDimension L y = complexDimension L y') : ∃ τ : MatrixMvPolynomialCondition n ℂ → MatrixMvPolynomialCondition n ℂ, ∀ x ∈ hermitianDomain L y, AnalyticAt ℂ τ (Dt.co ⟨n, L, y, h⟩ y' x) ∧
       τ (Dt.co ⟨n, L, y, h⟩ y' x) = Dt.co ⟨n, L, y, h⟩ y x := by
   obtain ⟨_, T, d, _, -, analyticAtGtPolynomial, -, a⟩ := fr ⟨n, L, y, h⟩
   obtain ⟨B, _, _, _, -, -, -, b⟩ := fr ⟨n, L, y', h'⟩
   refine ⟨fun ξ => T fun i j => (Dt.e2 ⟨n, L, y', h'⟩ ξ * of B) i (finCongr e' j), fun x u => ?_⟩
   obtain ⟨-, f1, f2⟩ := (b x (e.ge u)).1
-  obtain ⟨k, w, finsuppStrictBound, -, w1Impl⟩ := (a x u).2.2.2.2.2 (fun i j => starIdentity_3 ⟨n, L, y', h'⟩ B x i (finCongr e' j))
+  obtain ⟨k, w, argumentInProof_399, -, w1Impl⟩ := (a x u).2.2.2.2.2 (fun i j => starIdentity_3 ⟨n, L, y', h'⟩ B x i (finCongr e' j))
     ⟨u, Matrix.ext fun i j => congrFun (congrFun f1 i) (finCongr e' j),
       (rank_submatrix _ (Equiv.refl _) (finCongr e')).trans (f2.trans e'.symm)⟩
-  exact ⟨AnalyticAt.comp (f := fun ξ i j => (Dt.e2 ⟨n, L, y', h'⟩ ξ * of B) i (finCongr e' j)) ((analyticAtGtPolynomial _).2 (w1Impl.trans_ne finsuppStrictBound))
+  exact ⟨AnalyticAt.comp (f := fun ξ i j => (Dt.e2 ⟨n, L, y', h'⟩ ξ * of B) i (finCongr e' j)) ((analyticAtGtPolynomial _).2 (w1Impl.trans_ne argumentInProof_399))
     (AnalyticAt.pi fun i => AnalyticAt.pi fun j => (analyticAtGt_2 (D := ⟨n, L, y', h'⟩) _).mul (subringInProof_2.const _) i _), k⟩
 
 theorem tailGt_3 (hc : Lie.PtsBijOnCondition) (co : Lie.TailGtPolynomialCondition) (addBound_3 : F.LieSubmoduleCondition) (fr : SubringAddSubgroupCondition) (ch : BasisDifferentiableCondition) {D : Dt} {κ : Type} [Fintype κ]

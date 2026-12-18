@@ -144,9 +144,9 @@ theorem redAlgebraMap_2 : DerivativeConditionCondition := by
   have hvalImpl : ∀ f : K, ∃ a : F, V.valuation f = V.valuation (algebraMap F K a) := castRingHomNeMvPolynomial.2.2.1
   have hVdisj : ∀ a : F, algebraMap F K a ∈ V ↔ a ∈ O := fun a => (hV a).trans (hO a).symm
   have : Finite κ := castRingHomNeMvPolynomial.1
-  have hConstantCoeffEqZero : ρ φ ≠ 0 := fun h => hnc ⟨0, by rw [h, map_zero]⟩
+  have argumentInProof_407 : ρ φ ≠ 0 := fun h => hnc ⟨0, by rw [h, map_zero]⟩
   have incInProof : V.valuation φ.1 = 1 :=
-    le_antisymm ((V.valuation_le_one_iff _).2 φ.2) (not_lt.1 fun h => hConstantCoeffEqZero ((hz φ).2 h))
+    le_antisymm ((V.valuation_le_one_iff _).2 φ.2) (not_lt.1 fun h => argumentInProof_407 ((hz φ).2 h))
   have hContinuousAtDistinct_2 : φ.1 ≠ 0 := fun h => by simp [h] at incInProof
   have hinv : φ.1⁻¹ ∈ V := (V.valuation_le_one_iff _).1 (by rw [map_inv₀, incInProof, inv_one])
   let φ' : V := ⟨φ.1⁻¹, hinv⟩
@@ -208,12 +208,12 @@ theorem redAlgebraMap_2 : DerivativeConditionCondition := by
     rw [← hcoefImpl _ y hy n]
     exact (hO _).1 (y.coeff n).2
   · by_contra hfVImpl
-    have rEqZero : f ≠ 0 := fun h => hfVImpl (h ▸ V.zero_mem)
+    have argumentInProof_438 : f ≠ 0 := fun h => hfVImpl (h ▸ V.zero_mem)
     obtain ⟨a, ha⟩ := hvalImpl f
     have ha0 : a ≠ 0 := by
       rintro rfl
       rw [map_zero, map_zero, map_eq_zero] at ha
-      exact rEqZero ha
+      exact argumentInProof_438 ha
     have haO : a ∉ O := fun h => hfVImpl ((V.valuation_le_one_iff f).1
       (ha.trans_le ((V.valuation_le_one_iff _).2 ((hVdisj a).2 h))))
     have hb : a⁻¹ ∈ O := (O.mem_or_inv_mem a).resolve_left haO

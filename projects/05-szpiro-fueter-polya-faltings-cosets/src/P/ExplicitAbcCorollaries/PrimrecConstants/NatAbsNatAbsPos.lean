@@ -10,10 +10,10 @@ namespace Corollaries
 private theorem powDvdFactorial_2 {p n : ℕ} (hp : p.Prime) (hn : n < 2 * p) :
     ¬ p ^ 2 ∣ n.factorial := by
   have := Fact.mk hp
-  have differentiableOnEqExp : Nat.log p n < 2 :=
+  have argumentInProof_397 : Nat.log p n < 2 :=
     Nat.log_lt_of_lt_pow' two_ne_zero (hn.trans_le (by nlinarith [hp.two_le]))
   have hvalImpl : padicValNat p n.factorial = n / p := by
-    simp [padicValNat_factorial differentiableOnEqExp]
+    simp [padicValNat_factorial argumentInProof_397]
   rw [padicValNat_dvd_iff_le (Nat.factorial_ne_zero n), hvalImpl]
   have : n / p < 2 := Nat.div_lt_of_lt_mul (by linarith)
   omega

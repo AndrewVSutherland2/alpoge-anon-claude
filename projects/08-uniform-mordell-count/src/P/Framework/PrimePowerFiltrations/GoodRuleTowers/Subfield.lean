@@ -65,7 +65,7 @@ theorem submoduleZModEqMeasure : radius (submoduleZMod_27 D η l j) ^ 2 =
   simp
   ring
 
-theorem finsuppSingle_9 (g : stableGLModPow p j) (a : ℕ) : AtTopMatrixCondition G g (Finsupp.single a (-1)) ((matrixZModSubgroupZMod evenEmbedding g a).existsCharZeroIsAlgClosed W) := by
+theorem finsuppSingle_9 (g : stableGLModPow p j) (a : ℕ) : AtTopMatrixCondition G g (Finsupp.single a (-1)) ((matrixZModSubgroupZMod evenEmbedding g a).smulNegCoordinateFiltration W) := by
   have := monoOffPar h hG g (Finsupp.single a (-((1 : ℝ≥0) : ℝ)))
   rwa [finsuppIdentity_8, one_smul] at this
 omit [Fact p.Prime] [W.IsDense] h hG in

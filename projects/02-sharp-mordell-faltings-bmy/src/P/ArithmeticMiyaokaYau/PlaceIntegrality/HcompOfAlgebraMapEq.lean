@@ -23,7 +23,7 @@ theorem pEqZero (algebraMapInProof_175 : ∀ γ c, ρ γ (algebraMap AlgebraicCl
       ∀ a : L → AlgebraicClosureCarrier, ∑ f ∈ s, algebraMap AlgebraicClosureCarrier K (a f) * j f = 0 → ∀ f ∈ s, a f = 0 := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
-  intro s hs hli a ha pairIdentity rEqZero
+  intro s hs hli a ha pairIdentity argumentInProof_438
   by_contra h0
   have hb0Impl : ∑ f ∈ s, algebraMap AlgebraicClosureCarrier K (a f / a pairIdentity) * j f = 0 := by
     have e1 : ∑ f ∈ s, algebraMap AlgebraicClosureCarrier K (a f / a pairIdentity) * j f
@@ -43,10 +43,10 @@ theorem pEqZero (algebraMapInProof_175 : ∀ γ c, ρ γ (algebraMap AlgebraicCl
       rw [hb0Impl, map_zero] at h2
       simp only [map_sub, sub_mul, Finset.sum_sub_distrib, ← h2, hb0Impl, sub_zero]
     have h3 : γ (a pairIdentity / a pairIdentity) - a pairIdentity / a pairIdentity = 0 := by rw [div_self h0, map_one, sub_self]
-    rw [← Finset.sum_erase_add _ _ rEqZero, h3, map_zero, zero_mul, add_zero] at h1
+    rw [← Finset.sum_erase_add _ _ argumentInProof_438, h3, map_zero, zero_mul, add_zero] at h1
     have hcard : (s.erase pairIdentity).card < n := by
-      rw [Finset.card_erase_of_mem rEqZero, ← hs]
-      exact Nat.sub_lt (Finset.card_pos.2 ⟨pairIdentity, rEqZero⟩) one_pos
+      rw [Finset.card_erase_of_mem argumentInProof_438, ← hs]
+      exact Nat.sub_lt (Finset.card_pos.2 ⟨pairIdentity, argumentInProof_438⟩) one_pos
     have h4 := ih _ hcard (s.erase pairIdentity) rfl
       (hli.mono (by rw [Finset.coe_erase]; exact Set.sdiff_subset)) _ h1
     intro f hf
@@ -61,8 +61,8 @@ theorem pEqZero (algebraMapInProof_175 : ∀ γ c, ρ γ (algebraMap AlgebraicCl
     rw [map_sum, map_zero, ← hb0Impl]
     refine Finset.sum_congr rfl fun f hf => ?_
     rw [id, Algebra.smul_def, map_mul, hj, he f hf]
-  have h5 := linearIndepOn_finset_iff.1 hli e hsum pairIdentity rEqZero
-  have h6Impl := he pairIdentity rEqZero
+  have h5 := linearIndepOn_finset_iff.1 hli e hsum pairIdentity argumentInProof_438
+  have h6Impl := he pairIdentity argumentInProof_438
   rw [h5, map_zero, div_self h0] at h6Impl
   exact zero_ne_one h6Impl
 
@@ -100,7 +100,7 @@ theorem sizeBound (E : Type) [Field E] [Algebra E AlgebraicClosureCarrier] (R : 
     have h3 : y = ∑ f ∈ s, algebraMap AlgebraicClosureCarrier K (algebraMap E AlgebraicClosureCarrier (e f)) * j f := by
       rw [hy]; exact Finset.sum_congr rfl fun f hf => by rw [he f hf]
     rw [h3]; exact hR s e
-  · obtain ⟨g, hg, pairIdentity, rEqZero, hg0⟩ := not_linearIndepOn_finset_iff.1 hli
+  · obtain ⟨g, hg, pairIdentity, argumentInProof_438, hg0⟩ := not_linearIndepOn_finset_iff.1 hli
     have hg' : ∑ f ∈ s, algebraMap AlgebraicClosureCarrier K (algebraMap F AlgebraicClosureCarrier (g f)) * j f = 0 := by
       rw [← map_zero j, ← hg, map_sum]
       refine Finset.sum_congr rfl fun f _ => ?_
@@ -116,10 +116,10 @@ theorem sizeBound (E : Type) [Field E] [Algebra E AlgebraicClosureCarrier] (R : 
         simp only [map_sub, map_mul, sub_mul, Finset.sum_sub_distrib, ← hy, h4, sub_zero]
       have h2 : a pairIdentity - a pairIdentity / algebraMap F AlgebraicClosureCarrier (g pairIdentity) * algebraMap F AlgebraicClosureCarrier (g pairIdentity) = 0 := by
         rw [div_mul_cancel₀ _ hu, sub_self]
-      rw [← h1, ← Finset.sum_erase_add _ _ rEqZero, h2, map_zero, zero_mul, add_zero]
+      rw [← h1, ← Finset.sum_erase_add _ _ argumentInProof_438, h2, map_zero, zero_mul, add_zero]
     have hcard : (s.erase pairIdentity).card < n := by
-      rw [Finset.card_erase_of_mem rEqZero, ← hs]
-      exact Nat.sub_lt (Finset.card_pos.2 ⟨pairIdentity, rEqZero⟩) one_pos
+      rw [Finset.card_erase_of_mem argumentInProof_438, ← hs]
+      exact Nat.sub_lt (Finset.card_pos.2 ⟨pairIdentity, argumentInProof_438⟩) one_pos
     exact ih _ hcard (s.erase pairIdentity) rfl _ y hy' hfy
 
 theorem isUnitGtElim (hj : ∀ a : F, j (algebraMap F L a) = algebraMap AlgebraicClosureCarrier K (algebraMap F AlgebraicClosureCarrier a))

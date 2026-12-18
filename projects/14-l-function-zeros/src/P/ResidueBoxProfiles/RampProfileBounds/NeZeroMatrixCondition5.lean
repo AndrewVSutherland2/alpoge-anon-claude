@@ -176,14 +176,14 @@ theorem maxAlgebraMap : NeZeroMatrixCondition_4 := by
   have hb0Impl : 0 ≤ η * Real.sqrt (r * Θ) := mul_nonneg hN.hValuePos_2.le (Real.sqrt_nonneg _)
   have hONonneg_2 : 0 ≤ Real.sqrt (stepCount β r + 1) * o := mul_nonneg (Real.sqrt_nonneg _) isLtInProof_6.hONonneg
   have hd0Impl : 0 ≤ realInProof_39 := le_trans (by have := hCardLeR.hPowBound_6; positivity) hCardLeR.hLe_9
-  have rEqZero : 0 ≤ ((stepCount β r : ℝ) + 1) * (e + Λ * ZeroFreeHalfPlane.toFunToLex (sc.T ^ (-3 : ℝ)) S) :=
+  have argumentInProof_438 : 0 ≤ ((stepCount β r : ℝ) + 1) * (e + Λ * ZeroFreeHalfPlane.toFunToLex (sc.T ^ (-3 : ℝ)) S) :=
     mul_nonneg (by positivity) (add_nonneg isLtInProof_6.eNonneg (mul_nonneg isLtInProof_6.hValueNonneg_13 (Real.sqrt_nonneg _)))
   have hδ₁ : 0 ≤ δ₁ * m := mul_nonneg isLtInProof_6.hValueNonneg_10 (by linarith)
   have tA : 0 ≤ a * m := mul_nonneg ha0 (by linarith)
   have tB : 0 ≤ η * Real.sqrt (r * Θ) * m := mul_nonneg hb0Impl (by linarith)
   have evalAtomInProof : 0 ≤ Real.sqrt (stepCount β r + 1) * o * m := mul_nonneg hONonneg_2 (by linarith)
   have explicitBounds_8 : 0 ≤ realInProof_39 * m := mul_nonneg hd0Impl (by linarith)
-  have tFImpl : 0 ≤ ((stepCount β r : ℝ) + 1) * (e + Λ * ZeroFreeHalfPlane.toFunToLex (sc.T ^ (-3 : ℝ)) S) * m := mul_nonneg rEqZero (by linarith)
+  have tFImpl : 0 ≤ ((stepCount β r : ℝ) + 1) * (e + Λ * ZeroFreeHalfPlane.toFunToLex (sc.T ^ (-3 : ℝ)) S) * m := mul_nonneg argumentInProof_438 (by linarith)
   have hMaxEqLeMaxRight_3 : 8 * K ≤ max IsDomainHenselianLocalRingCondition (8 * K) := le_max_right _ _
   have hX : ∀ X Y t : ℝ, X ≤ Y → 0 ≤ t → X * t ≤ Y * t := fun X Y t h ht => mul_le_mul_of_nonneg_right h ht
   have hsmImpl : a ≤ a * m := le_mul_of_one_le_right ha0 hm1

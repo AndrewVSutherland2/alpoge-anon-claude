@@ -195,7 +195,7 @@ theorem ringHomIffBind [Algebra.IsPushout k K k' K'] [Algebra.IsAlgebraic k k'] 
   refine ⟨fun hfW => ?_, hle f⟩
   by_contra hneg
   push Not at hneg
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hneg
   have hJz : (J (algebraMap K K' z)).order = 1 := by
@@ -208,7 +208,7 @@ theorem ringHomIffBind [Algebra.IsPushout k K k' K'] [Algebra.IsAlgebraic k k'] 
     intro h
     rw [h, HahnSeries.order_zero] at hz
     exact absurd hz (by norm_num)
-  have hJInvIdentity : J f ≠ 0 := (map_ne_zero J).2 rEqZero
+  have hJInvIdentity : J f ≠ 0 := (map_ne_zero J).2 argumentInProof_438
   obtain ⟨n, hn⟩ : ∃ n : ℕ, (J f).order = -(n : ℤ) := ⟨(-(J f).order).toNat, by omega⟩
   have hg0 : J (f * algebraMap K K' z ^ n) ≠ 0 := by
     rw [map_mul, map_pow]
@@ -221,7 +221,7 @@ theorem ringHomIffBind [Algebra.IsPushout k K k' K'] [Algebra.IsAlgebraic k k'] 
     hle _ (by rw [map_inv₀, orderIdentity_9 hg0, hg, neg_zero])
   have hmem : algebraMap K K' (z ^ n)⁻¹ ∈ W := by
     have : algebraMap K K' (z ^ n)⁻¹ = f * (f * algebraMap K K' z ^ n)⁻¹ := by
-      rw [map_inv₀, map_pow, mul_inv, ← mul_assoc, mul_inv_cancel₀ rEqZero, one_mul]
+      rw [map_inv₀, map_pow, mul_inv, ← mul_assoc, mul_inv_cancel₀ argumentInProof_438, one_mul]
     rw [this]
     exact mul_mem hfW hgi
   rw [hW, map_inv₀, map_pow, orderIdentity_9 (pow_ne_zero _ hPNat_2), HahnSeries.order_pow, hz] at hmem

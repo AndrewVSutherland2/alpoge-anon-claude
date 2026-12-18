@@ -160,7 +160,7 @@ theorem distLeE_3 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponen
         (e₀ : ∀ l, c₀.comb (Pi.single (some l) 1) = y l) :=
       SumRangeAddCombTheory.distLePow_18 c₀ j (Pi.single none 1) (fun l => Pi.single (some l) 1) (N := N)
         (fun l => by rw [e₀ l]; exact hN l)
-        fun k l existsDenCast => by beta_reduce; rw [e₀, e₀]; exact hYIdentity_2 existsDenCast
+        fun k l argumentInProof_398 => by beta_reduce; rw [e₀, e₀]; exact hYIdentity_2 argumentInProof_398
     have d1 := box c fun l => (hy l).1
     have d2 := box c' fun l => (hy l).2
     beta_reduce at spanUniv_33 d1 d2

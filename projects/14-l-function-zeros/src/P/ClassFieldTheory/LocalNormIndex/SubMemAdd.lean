@@ -26,7 +26,7 @@ private theorem valuedLeAdd (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) (j
   have hπ : Valued.v π = WithZero.exp (-1 : ℤ) := by
     rw [← hπ₀]
     exact IsDedekindDomain.HeightOneSpectrum.valuedAdicCompletion_eq_valuation' v π₀
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     intro h
     rw [h, map_zero] at hπ
     exact WithZero.exp_ne_zero hπ.symm
@@ -46,7 +46,7 @@ private theorem valuedLeAdd (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) (j
         ring)
   refine ⟨π ^ j * s', fun r => ?_⟩
   have hsplit : π ^ j * s' - c r = π ^ j * (s' - π ^ (-j) * c r) := by
-    rw [mul_sub, ← mul_assoc, ← zpow_add₀ hValueNeZero]
+    rw [mul_sub, ← mul_assoc, ← zpow_add₀ argumentInProof_428]
     simp
   rw [hsplit, map_mul, hValuationEqOne_3]
   calc WithZero.exp (-j) * Valued.v (s' - π ^ (-j) * c r)

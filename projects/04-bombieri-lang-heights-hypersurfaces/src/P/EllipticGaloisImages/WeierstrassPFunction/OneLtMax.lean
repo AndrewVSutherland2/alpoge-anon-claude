@@ -190,7 +190,7 @@ private theorem maxMatrixIdentity_3 (v : Valuation K ℝ≥0) (h2 : v 2 = 1)
   obtain ⟨N, denInProof_14⟩ : ∃ N, N = 4 * (mulBoundInProof ^ 2 + mulBoundInProof * constantCoeffEqAdd + constantCoeffEqAdd ^ 2) - g₂ * arithmeticActionDistBound ^ 2 := ⟨_, rfl⟩
   rw [← discrInProof_5] at hD
   rw [← denInProof_14] at hN
-  have memComplSingletonIff : (2 : K) ≠ 0 := fun h => by rw [h, map_zero] at h2; exact zero_ne_one h2
+  have argumentInProof_436 : (2 : K) ≠ 0 := fun h => by rw [h, map_zero] at h2; exact zero_ne_one h2
   have hD0 : D ≠ 0 := fun h => by rw [h, map_zero] at hD; exact zero_ne_one hD
   have generatorInProof_11 : N / D * D = N := div_mul_cancel₀ N hD0
   have hMulBoundIdentity_21 : arithmeticActionDistBound = 4 * mulBoundInProof ^ 3 - g₂ * mulBoundInProof * arithmeticActionDistBound ^ 2 - g₃ * arithmeticActionDistBound ^ 3 := by
@@ -252,7 +252,7 @@ theorem AddSubgroupNegPeriodicPeriodPairData.oneLtMax (h : AddSubgroupNegPeriodi
     rw [hubImpl]; exact pow_le_pow_left₀ (by positivity) hsbImpl 3
   obtain ⟨α, β, hα, hβ, hla, hlb, htan⟩ :=
     maxMatrixIdentity_3 v h2 hg₂ hg₃ hm1 hya hyb hca hcb hsa hsbImpl hAnalyticAtEqAnalyticAtWeierstrass hContinuousAtDistinct
-  have memComplSingletonIff : (2 : K) ≠ 0 := fun h => by rw [h, map_zero] at h2; exact zero_ne_one h2
+  have argumentInProof_436 : (2 : K) ≠ 0 := fun h => by rw [h, map_zero] at h2; exact zero_ne_one h2
   obtain ⟨lam, nu, hLamIdentity, hYbEqLam, hLamIdentity_3, hq, hx3, hαβ, hMulEqOne_9⟩ : ∃ lam nu, Y a = lam * X a + nu ∧
       Y b = lam * X b + nu ∧ Y (a + b) = -(lam * X (a + b) + nu) ∧
       4 * (X a ^ 2 + X a * X b + X b ^ 2) - lam ^ 2 * (X a + X b) - (g₂ + 2 * lam * nu) = 0 ∧

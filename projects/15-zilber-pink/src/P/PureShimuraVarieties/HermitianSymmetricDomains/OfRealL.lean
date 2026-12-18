@@ -14,7 +14,7 @@ open AutomorphicForms.P (ringHomEqSupport renameEqCoeff E mvPolynomialEqSum norm
 open Z.submonoidCondition (ofRealIdentity_16 ofRealEqOne_2 ofRealInProof ofRealInProof_2 detMulMulVecMulVec mulIdentity_64)
 
 section
-variable {n : ℕ} {L L' : LieLattice n} {g g' : FlipCondition n ℝ} {a a' x : MatrixMvPolynomialCondition n ℝ} {m : a ∈ pts L} {m' : a' ∈ pts L'}
+variable {n : ℕ} {L L' : LieLattice n} {g g' : FlipCondition n ℝ} {a a' x : MatrixMvPolynomialCondition n ℝ} {m : a ∈ periodPoints L} {m' : a' ∈ periodPoints L'}
 structure Is (L L' : LieLattice n) (g g' : FlipCondition n ℝ) : Prop where
   e : g * g' = 1
   h : ∀ x, g * ad L ℝ x = ad L' ℝ (g *ᵥ x) * g
@@ -30,16 +30,16 @@ lemma Is.symm : Is L' L g' g := ⟨i.e', fun x => by
 lemma Is.mul {L'' : LieLattice n} {k k' : FlipCondition n ℝ} (j : Is L' L'' k k') : Is L L'' (k * g) (g' * k') :=
   ⟨by rw [mul_assoc, ← mul_assoc g, i.e, one_mul, j.e], fun x => by
     rw [mul_assoc, i.h, ← mul_assoc, j.h, mulVec_mulVec, mul_assoc]⟩
-lemma Is.mvPolynomialEqAdjoin (h : g *ᵥ a ∈ hermitianDomain L' a') (m : a ∈ pts L) (k : x ∈ hermitianDomain L a) : g *ᵥ x ∈ hermitianDomain L' a' := by
+lemma Is.mvPolynomialEqAdjoin (h : g *ᵥ a ∈ hermitianDomain L' a') (m : a ∈ periodPoints L) (k : x ∈ hermitianDomain L a) : g *ᵥ x ∈ hermitianDomain L' a' := by
   rw [PureShimura.hermitianDomain, connectedComponentIn_eq h]
   exact (isPreconnected_connectedComponentIn.image (g *ᵥ ·) (continuous_const.matrix_mulVec
     continuous_id).continuousOn).subset_connectedComponentIn ⟨a, mem_connectedComponentIn m, rfl⟩ (by
       rintro _ ⟨z, b, rfl⟩
       exact xMemPts_2 i.e' i.symm.h ((i.submatrixIdentity z).symm ▸ connectedComponentIn_subset _ _ b :)) ⟨x, k, rfl⟩
-lemma Is.pNeNatDegree_2 (h : g *ᵥ a ∈ PureShimura.hermitianDomain L' a') (m : a ∈ pts L) (m' : a' ∈ pts L') : g' *ᵥ a' ∈ PureShimura.hermitianDomain L a :=
+lemma Is.pNeNatDegree_2 (h : g *ᵥ a ∈ PureShimura.hermitianDomain L' a') (m : a ∈ periodPoints L) (m' : a' ∈ periodPoints L') : g' *ᵥ a' ∈ PureShimura.hermitianDomain L a :=
   i.symm.mvPolynomialEqAdjoin (a := g *ᵥ a) (by rw [i.submatrixIdentity]; exact mem_connectedComponentIn m) (connectedComponentIn_subset _ _ h)
     ((connectedComponentIn_eq h).subset (mem_connectedComponentIn m'))
-lemma Is.isKillingDistinct : gᵀ * isKillingDistinct L' ℝ * g = isKillingDistinct L ℝ := mvPolynomialIdentity_4 fun u v => by
+lemma Is.isKillingDistinct : gᵀ * killingMatrix L' ℝ * g = killingMatrix L ℝ := mvPolynomialIdentity_4 fun u v => by
   rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose, traceIdentity, traceIdentity, ← mul_one (_ * _), ← i.e,
     ← mul_assoc, trace_mul_comm, mul_assoc, ← i.h, ← mul_assoc _ g, ← i.h, mul_assoc g, ← mul_assoc g', i.e', one_mul]
 lemma Is.instValuationSubringMax (y v : MatrixMvPolynomialCondition n ℝ) : instValuationSubringMax ⟨n, L', a', m'⟩ (g *ᵥ y) (g *ᵥ v) = instValuationSubringMax ⟨n, L, a, m⟩ y v := by
@@ -113,7 +113,7 @@ lemma differentiableOnGt_3 (addBound_2 : MonodromyFramework.BasisDifferentiableC
   exact (h.comp (fun v hvImpl => (Z.submonoidCondition.analyticAtGt_13 c a hvImpl).differentiableAt.differentiableWithinAt) fun v hvImpl => (k v hvImpl).1).congr
     fun v hvImpl => congrArg f (k v hvImpl).2.1.symm
 lemma mIdentity_11 (M : FlipCondition D.n ℂ) : ringHomEqSupport D (ringHomEqSupport D M) = M := by
-  have k : (isKillingDistinct D.L ℂ)ᴴ = isKillingDistinct D.L ℂ := Matrix.ext fun i j => (star_intCast _).trans (congrFun (congrFun matrixCastEq i) j)
+  have k : (killingMatrix D.L ℂ)ᴴ = killingMatrix D.L ℂ := Matrix.ext fun i j => (star_intCast _).trans (congrFun (congrFun matrixCastEq i) j)
   simp only [ringHomEqSupport, conjTranspose_mul, conjTranspose_conjTranspose, conjTranspose_nonsing_inv, k, mul_assoc,
     nonsing_inv_mul _ AutomorphicForms.P.isUnitDet_3, mul_one, nonsing_inv_mul_cancel_left _ _ AutomorphicForms.P.isUnitDet_3]
 lemma castGtEqStar_3 (M : FlipCondition D.n ℂ) (x y : MatrixMvPolynomialCondition D.n ℝ) : D.castGt (ringHomEqSupport D (E D y) * ringHomEqSupport D M) x = star (D.castGt (ringHomEqSupport D (E D x) * M) y) := by

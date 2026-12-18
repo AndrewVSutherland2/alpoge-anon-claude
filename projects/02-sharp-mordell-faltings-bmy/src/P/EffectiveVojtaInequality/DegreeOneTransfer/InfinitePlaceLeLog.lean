@@ -81,7 +81,7 @@ theorem infinitePlaceLeLog_2 {ζ φ : Type} [Fintype ζ] [Fintype φ] (A : ℕ) 
     intro h; rw [h, mul_zero] at hIdealGtElim
     have : Ideal.span {L₀} ≠ ⊥ := by rwa [Ne, Ideal.span_singleton_eq_bot]
     exact this (Ideal.absNorm_eq_zero_iff.mp hIdealGtElim.symm)
-  have differentiableOnEqExp : Real.log (Ideal.absNorm mvPolynomialEqDet) =
+  have argumentInProof_397 : Real.log (Ideal.absNorm mvPolynomialEqDet) =
       Real.log (Ideal.absNorm (Ideal.span {L₀})) - Real.log (Ideal.absNorm (Ideal.span (Set.range x))) := by
     rw [← hIdealGtElim]; push_cast
     rw [Real.log_mul (by exact_mod_cast hIdealDistinct_5) (by exact_mod_cast hLogEqLogNonneg_43)]; ring
@@ -129,7 +129,7 @@ theorem infinitePlaceLeLog_2 {ζ φ : Type} [Fintype ζ] [Fintype φ] (A : ℕ) 
     exact (Function.mem_support.mp hw) (by rw [hTautoIdentity w h (b w), Real.log_one])
   have hmainImpl : ∑ w ∈ S, (A * Real.log (w (n' (b w) : F)) - Real.log (w (β (b w))) - Real.log (w Θ)) ≤
       Real.log (Ideal.absNorm mvPolynomialEqDet) := by
-    rw [differentiableOnEqExp, hgg, hLogIdentityIdentity]
+    rw [argumentInProof_397, hgg, hLogIdentityIdentity]
     have h1 : ∀ w ∈ S, A * Real.log (w (n' (b w) : F)) - Real.log (w (β (b w))) - Real.log (w Θ) ≤
         Real.log (⨆ o, w (x o : F)) - Real.log (w (L₀ : F)) := fun w _ => by
       rw [← hstepImpl w]

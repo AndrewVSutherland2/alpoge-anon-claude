@@ -63,7 +63,7 @@ theorem diagonalMemSubring : ϱ.map C * diagonal (ddImpl H E m) * realInProof_38
     rw [d1, d1, sub_right_inj, ← sub_eq_zero, ← sub_dotProduct]
     exact (subalgebraIff.1 (by_contra fun f => z (gMemSubmodule (hLamBound_3 ▸ mul_mem (Decompositions.gMembership (subringMembership_5 _ _))
       (diffHj le_top (gMembership_10 hk fun i a => subalgebraIff.2 ⟨a, modelInProof i a⟩))) a c f))).2)]
-theorem subgroupEquivEval : ∃ t ∈ G H Λ (⊤ : Subring K), t.map E.ι = ϱ * logBound_4 H (sumIffAeval E m) * realInProof_38 ∧ ∃ k₀ ∈ G H Λ E.W.toSubring,
+theorem exists_conj_diag_factorization : ∃ t ∈ G H Λ (⊤ : Subring K), t.map E.ι = ϱ * logBound_4 H (rootPowProd E m) * realInProof_38 ∧ ∃ k₀ ∈ G H Λ E.W.toSubring,
     t * k₀ * H.finrankEqSubmodule (-m 0) E.ϖ ∈ G H Λ E.W.toSubring ∧ ∃ y ∈ G H Λ E.O.toSubring, submonoidEnd_2 E.O.toSubring E.v y (k₀.map E.ι) ∧
       realInProof_38 * y ∈ submoduleInProof_7 H F (addSubgroupLam (m 0)) := by
   have finiteIndexInProof_23 := (equivFinInProof E γ).d.toTwoFamGenSymData
@@ -71,10 +71,10 @@ theorem subgroupEquivEval : ∃ t ∈ G H Λ (⊤ : Subring K), t.map E.ι = ϱ 
   have two := (hLeRflIdentity_6.map C).d.two
   have r1 : ϱ ∈ G H Λ ⊤ := hLamBound_3 ▸ mul_mem (Decompositions.gMembership (subringMembership_5 _ _)) (diffHj le_top hk)
   have r2 : realInProof_38 ∈ G H Λ ⊤ := (mulEqOne finiteIndexInProof_23 r1).elim fun _ h => left_inv_eq_right_inv (mul_eq_one_comm.1 h.2) e ▸ h.1
-  obtain ⟨t, ht⟩ := totalDegreeIffEval E (matrixMapMulGt E e hw (f := fun v => (subMemSubmodule (sumIffAeval E m) v).1) fun v => by
+  obtain ⟨t, ht⟩ := totalDegreeIffEval E (matrixMapMulGt E e hw (f := fun v => (subMemSubmodule (rootPowProd E m) v).1) fun v => by
     rw [rangeIdentity_81, rangeIdentity_81, ← shift (fun i => (-zzImpl E i) ^ (w v ⬝ᵥ m i)) (by rw [prodEqMul, overSpecPowSuccEq_2])]
     simp only [Units.coe_prod, Units.val_zpow_eq_zpow_val, map_prod, map_zpow₀, Units.val_neg, map_neg, addIdentity_562, m1])
-  replace ht : t.map E.ι = ϱ * logBound_4 H (sumIffAeval E m) * realInProof_38 := ht
+  replace ht : t.map E.ι = ϱ * logBound_4 H (rootPowProd E m) * realInProof_38 := ht
   have t1 := subStrictBound (dotProductInProof E γ) E.ι (ht ▸ mul_mem (mul_mem r1 (Decompositions.gMembership (logBoundMemSubring _))) r2)
   obtain ⟨y, y1Impl, y2⟩ : ∃ y ∈ U H E.O.toSubring Λ, realInProof_38 * y ∈ submoduleInProof_7 H F (addSubgroupLam (m 0)) := by
     obtain ⟨ρ, a, b, -⟩ := γ.d.hasFDerivAtIdentity.refine (m 0)

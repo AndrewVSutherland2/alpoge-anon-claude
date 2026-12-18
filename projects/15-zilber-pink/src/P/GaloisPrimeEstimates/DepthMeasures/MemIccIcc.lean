@@ -106,12 +106,12 @@ private lemma depBound_2 (B₁ : ℕ) {B : ℕ} (hB : 2 ≤ B) {μ : ℝ} (hμ :
   have h6Impl : 8 * memIcc_2 B * pairIdentity_3 (maxInProof_47 B₁ B μ) (memIcc_2 B) (inlStrictBound B) i ≤ 6 := by
     have := mul_le_mul_of_nonneg_left h1 (by linarith : (0 : ℝ) ≤ 8 * memIcc_2 B)
     linarith
-  have differentiableOnEqExp : 0 ≤ Real.log (1 + 1 / (B : ℝ)) := by
+  have argumentInProof_397 : 0 ≤ Real.log (1 + 1 / (B : ℝ)) := by
     apply Real.log_nonneg
     have : (0 : ℝ) ≤ 1 / (B : ℝ) := by positivity
     linarith
   rw [mul_assoc]
-  exact mul_le_mul_of_nonneg_left h6Impl differentiableOnEqExp
+  exact mul_le_mul_of_nonneg_left h6Impl argumentInProof_397
 
 theorem antitoneIccLog_2 (B₁ : ℕ) (μ : ℝ) : Antitone (iccLog_2 B₁ μ) := by
   intro i j hij

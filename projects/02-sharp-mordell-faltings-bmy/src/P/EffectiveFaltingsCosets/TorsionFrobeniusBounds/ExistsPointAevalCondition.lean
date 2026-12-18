@@ -24,7 +24,7 @@ theorem evalNeZero_38 {σ : Type} [Finite σ] {A : MvPolynomial σ ℤ} (hA : A 
     subst hx'
     exact h c fun i => Nat.lt_succ_iff.1 (Finset.mem_range.1 (hc i))
 
-theorem CharZeroPointLamGData.existsPointAevalCondition {G : ℕ → ℕ} (hG : ValuationCondition G) (hspecInProof : MvPolynomialTotalDegreeCondition_14 G) {g : ℕ} {θ : S.k} {Ω C : Type} [Field Ω] [CharZero Ω] [IsAlgClosed Ω] [Algebra S.k Ω]
+theorem CharZeroPointLamGData.existsPointAevalCondition {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hspecInProof : MvPolynomialTotalDegreeCondition_14 G) {g : ℕ} {θ : S.k} {Ω C : Type} [Field Ω] [CharZero Ω] [IsAlgClosed Ω] [Algebra S.k Ω]
     [Algebra S.E Ω] [IsScalarTower S.k S.E Ω] [Field C] [Algebra S.k C] [Algebra S.E C] [IsScalarTower S.k S.E C]
     [Algebra C Ω] [IsScalarTower S.E C Ω] [IsScalarTower S.k C Ω] {P : S.G.Point Ω} {o : Fin (S.r + 1)}
     {ξ : Fin (S.r + 1) → Ω}
@@ -40,7 +40,7 @@ theorem CharZeroPointLamGData.existsPointAevalCondition {G : ℕ → ℕ} (hG : 
   obtain ⟨A, hA0Impl, hAevalEqMulLeMulRight, hA⟩ := hspecInProof (2 * g) Ω C (Fin Γ.a) Γ.T (Fin (S.r + 1)) Γ.u (fun t : Γ.T => ξ t) ξ hcard
     Γ.basis.1 Γ.closure fun l => (Γ.size l).mono (by omega)
   obtain ⟨c, hc, hCNotMemAdjoin⟩ := evalNeZero_38 hA0Impl hAevalEqMulLeMulRight
-  obtain ⟨η, hSupportMembership_2, hspImpl⟩ := hA _ c (hG.valuationStrictBound_2 _).le hc hCNotMemAdjoin
+  obtain ⟨η, hSupportMembership_2, hspImpl⟩ := hA _ c (hG.lt_apply _).le hc hCNotMemAdjoin
   have hspec : MvPolynomialAevalCondition_3 C ξ η := fun q hq => by
     simpa [aeval_rename] using hspImpl (rename Sum.inr q) (by simpa [aeval_rename] using hq)
   obtain ⟨hΛ, applyNonneg_2, hρ⟩ := Γ.mvPolynomialInProof_35

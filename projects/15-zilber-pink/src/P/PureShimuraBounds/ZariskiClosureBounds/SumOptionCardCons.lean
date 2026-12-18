@@ -148,7 +148,7 @@ theorem polynomialInProof_4.logHeightLeFinrank_2 (h : polynomialInProof_4 1 p) {
     (G x a hx)) (by rw [card_fin]; omega), h.mono Q (by omega), h.evalGtIdentity Q (h.degreeOfEqMinpoly fun a => h.degreeOfEqMinpoly fun b => h.computableGt_2 (h.intermediateFieldGt (P _ (he a)) (P _ (he b))) _)⟩
 
 def mulIdentity (c : ℕ) (u : MvPolynomial (Fin d) ℤ) : Prop := ∀ (B : ℕ) (r : Fin d → ℂ), (∀ i, ‖r i‖ ≤ B) → ‖MvPolynomial.aeval r u‖ ≤ (B + 2) ^ c
-theorem subgroupEquivEval : polynomialInProof_4 2 (mulIdentity (d := d)) := by
+theorem polydiscBound_closed : polynomialInProof_4 2 (mulIdentity (d := d)) := by
   have o : ∀ B : ℕ, (2 : ℝ) ≤ B + 2 := fun B => le_add_of_nonneg_left B.cast_nonneg
   have m : ∀ (B : ℕ) {a b : ℕ}, a ≤ b → (B + 2 : ℝ) ^ a ≤ (B + 2) ^ b := fun B _ _ => pow_le_pow_right₀ (one_le_two.trans (o B))
   refine ⟨fun t l B r h => (t B r h).trans (m B l), fun B r _ => by simp, fun B r _ => by simp, fun t B r h => by
@@ -163,7 +163,7 @@ theorem mvPolynomialLePow_2 (b : IsLarge R) (n : d ≤ R) {e : Fin d → Fin d �
   have l : A 4 R + 3 * d + 9 ≤ A 6 R := ad b (ad b le_rfl (evalGtIdentity b (coeffEqSupport b (by norm_num)) (powIdentity_2 n))) (coeffEqSupport b (by norm_num))
   have x : ∀ j : Fin d, mulIdentity 1 (MvPolynomial.X j) := fun j B r h => by
     rw [MvPolynomial.aeval_X, pow_one]; exact (h j).trans (le_add_of_nonneg_right zero_le_two)
-  have u := ((subgroupEquivEval (d := d)).natDegreeEqQ.mvPolynomialEqZero (by norm_num)).logHeightLeFinrank_2 (r := C ∘ MvPolynomial.X) (fun j => subgroupEquivEval.C (x j)) subgroupEquivEval.X subgroupEquivEval.X he hs l
-  exact ⟨(((subgroupEquivEval (d := d)).natDegreeEqQ.natDegreeEqQ.mvPolynomialEqZero le_rfl).logHeightLeFinrank_2 (r := C ∘ C ∘ MvPolynomial.X) (fun j => subgroupEquivEval.natDegreeEqQ.C (subgroupEquivEval.C (x j))) (subgroupEquivEval.natDegreeEqQ.C subgroupEquivEval.X) subgroupEquivEval.natDegreeEqQ.X he hs l).1,
+  have u := ((polydiscBound_closed (d := d)).natDegreeEqQ.mvPolynomialEqZero (by norm_num)).logHeightLeFinrank_2 (r := C ∘ MvPolynomial.X) (fun j => polydiscBound_closed.C (x j)) polydiscBound_closed.X polydiscBound_closed.X he hs l
+  exact ⟨(((polydiscBound_closed (d := d)).natDegreeEqQ.natDegreeEqQ.mvPolynomialEqZero le_rfl).logHeightLeFinrank_2 (r := C ∘ C ∘ MvPolynomial.X) (fun j => polydiscBound_closed.natDegreeEqQ.C (polydiscBound_closed.C (x j))) (polydiscBound_closed.natDegreeEqQ.C polydiscBound_closed.X) polydiscBound_closed.natDegreeEqQ.X he hs l).1,
     u.2.1, u.2.2.1⟩
 end PureShimuraBounds.ReplaceNormAddLeOfLeTheory.TotalDegreeCRawTheory

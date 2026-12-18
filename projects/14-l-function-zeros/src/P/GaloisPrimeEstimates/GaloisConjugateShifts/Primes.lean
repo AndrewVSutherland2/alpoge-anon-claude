@@ -54,14 +54,14 @@ theorem lamInProof_38 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondit
     (hbig : ∀ α, ∀ P ∈ ω.S, (Fintype.card w.D : ℝ) * (P : ℝ) ^ n * S ^ 20 ≤ q α)
     {X : ∀ α, MixedSampleSpace → expIdentity w.D (q α)} (hX : IsUniformLocal fun o α => X α o) :
     w.lamInProof ω S n a (eqvInProof_8 w X) := by
-  obtain ⟨hA, hcard, differentiableOnEqExp⟩ := ha
+  obtain ⟨hA, hcard, argumentInProof_397⟩ := ha
   have hV : ∀ α : σ × (L ≃ₐ[ℚ] L), Loc (eqvInProof_8 w X α) := fun α => by
     obtain ⟨I, hI⟩ := Loc.comp hX.1 fun v => v α.1
     exact ⟨I, fun o o' ho => by
       have h' : X α.1 o = X α.1 o' := hI ho
       show α.2 • lieLeNorm (w.linearIndependentMemSubmodule 1) (X α.1 o) = α.2 • lieLeNorm (w.linearIndependentMemSubmodule 1) (X α.1 o')
       rw [h']⟩
-  refine ⟨hV, hcard, fun P hP => ⟨(hA P hP).1, (hA P hP).2, differentiableOnEqExp P hP, ?_⟩⟩
+  refine ⟨hV, hcard, fun P hP => ⟨(hA P hP).1, (hA P hP).2, argumentInProof_397 P hP, ?_⟩⟩
   have hSp : P ∈ w.submoduleAddSubmonoid := hω (Finset.mem_coe.2 hP)
   set Q : ℕ := max ((P : ℕ) ^ n) ⌈(Fintype.card w.D : ℝ) * (P : ℝ) ^ n * S ^ 20⌉₊ with hQEqAdd
   have hPQ : (P : ℕ) ^ n ≤ Q := le_max_left _ _

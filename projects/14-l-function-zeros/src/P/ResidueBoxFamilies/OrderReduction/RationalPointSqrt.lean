@@ -44,7 +44,7 @@ theorem rationalPointSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl rIn
   have hsq : sg ^ 2 = (Fintype.card σ : ℝ) * z := Real.sq_sqrt (by linarith)
   have hOneLeSqrtIdentity : 1 ≤ sg := Real.one_le_sqrt.mpr hCardEqOneLeMulOfOneLeOfOneLe_3
   have hBox_16 : sg ≤ S₁ := by nlinarith
-  have differentiableOnEqExp : Real.log (sg / realInProof_39) ≤ 2 * Real.log S₁ := by
+  have argumentInProof_397 : Real.log (sg / realInProof_39) ≤ 2 * Real.log S₁ := by
     have h1 : sg / realInProof_39 ≤ S₁ * S₁ := by
       rw [div_le_iff₀ hValueNonneg]
       nlinarith

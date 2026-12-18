@@ -12,10 +12,10 @@ namespace ArtinLSeries.Base
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.Filter ArtinLSeries.CoefficientNets ArtinLSeries.CoreApproximation ArtinLSeries.RampProfiles
 
-variable {h η : ℝ} (hh : 0 < h) (hη : 0 < η) (existsCongr : η ≤ 1 / 50) (kl hMap : ℕ)
+variable {h η : ℝ} (hh : 0 < h) (hη : 0 < η) (existsCongr : η ≤ 1 / 50) (kl argumentInProof_413 : ℕ)
 
 private theorem baseIffLog {i : ℕ} {μ : ℝ} :
-    μ ∈ (expMulPos h η hh hη existsCongr kl hMap).tendstoGtElimDistinct i ↔ 0 < μ ∧ ⌈Real.log (μ / h) / η⌉ - 1 + kl = i := by
+    μ ∈ (expMulPos h η hh hη existsCongr kl argumentInProof_413).tendstoGtElimDistinct i ↔ 0 < μ ∧ ⌈Real.log (μ / h) / η⌉ - 1 + kl = i := by
   have e1 : h * Real.exp (-(kl * η)) * Real.exp (i * η) = h * Real.exp (((i : ℝ) - kl) * η) := by
     rw [mul_assoc, ← Real.exp_add]
     congr 2
@@ -60,23 +60,23 @@ private theorem baseIffLog {i : ℕ} {μ : ℝ} :
     constructor <;> linarith
 
 private theorem baseEqZero (S : Finset ℕ) (F : ℕ → ℝ≥0) {μ : ℝ}
-    (h0 : ∀ i ∈ S, μ ∉ (expMulPos h η hh hη existsCongr kl hMap).tendstoGtElimDistinct i) :
-    ∑ i ∈ S, F i * ((expMulPos h η hh hη existsCongr kl hMap).tendstoGtElimDistinct i).indicator 1 μ = 0 := by
+    (h0 : ∀ i ∈ S, μ ∉ (expMulPos h η hh hη existsCongr kl argumentInProof_413).tendstoGtElimDistinct i) :
+    ∑ i ∈ S, F i * ((expMulPos h η hh hη existsCongr kl argumentInProof_413).tendstoGtElimDistinct i).indicator 1 μ = 0 := by
   classical
   refine Finset.sum_eq_zero fun i hi => ?_
   rw [Set.indicator_apply, if_neg (h0 i hi), mul_zero]
 
 private theorem baseIdentity_6 (S : Finset ℕ) (F : ℕ → ℝ≥0) {μ : ℝ} (hμ : 0 < μ) (n : ℕ)
     (hn : ⌈Real.log (μ / h) / η⌉ - 1 + kl = n) :
-    ∑ i ∈ S, F i * ((expMulPos h η hh hη existsCongr kl hMap).tendstoGtElimDistinct i).indicator 1 μ = if n ∈ S then F n else 0 := by
+    ∑ i ∈ S, F i * ((expMulPos h η hh hη existsCongr kl argumentInProof_413).tendstoGtElimDistinct i).indicator 1 μ = if n ∈ S then F n else 0 := by
   classical
   by_cases hnS : n ∈ S
   · rw [if_pos hnS, Finset.sum_eq_single n]
-    · rw [Set.indicator_apply, if_pos ((baseIffLog hh hη existsCongr kl hMap).2 ⟨hμ, hn⟩), Pi.one_apply, mul_one]
+    · rw [Set.indicator_apply, if_pos ((baseIffLog hh hη existsCongr kl argumentInProof_413).2 ⟨hμ, hn⟩), Pi.one_apply, mul_one]
     · intro i _ hinImpl
       rw [Set.indicator_apply, if_neg, mul_zero]
       intro hm
-      have := ((baseIffLog hh hη existsCongr kl hMap).1 hm).2
+      have := ((baseIffLog hh hη existsCongr kl argumentInProof_413).1 hm).2
       exact hinImpl (by omega)
     · intro h
       exact absurd hnS h
@@ -84,55 +84,55 @@ private theorem baseIdentity_6 (S : Finset ℕ) (F : ℕ → ℝ≥0) {μ : ℝ}
     refine Finset.sum_eq_zero fun i hi => ?_
     rw [Set.indicator_apply, if_neg, mul_zero]
     intro hm
-    have := ((baseIffLog hh hη existsCongr kl hMap).1 hm).2
+    have := ((baseIffLog hh hη existsCongr kl argumentInProof_413).1 hm).2
     have hinImpl : i = n := by omega
     exact hnS (hinImpl ▸ hi)
 
 def matrixInProof_118 (f : ℕ → ℕ) : MatrixInProof := fun j k =>
-  if 0 ≤ k + kl ∧ k + kl < kl + hMap ∧ j < f (k + kl).toNat then 1 else 0
+  if 0 ≤ k + kl ∧ k + kl < kl + argumentInProof_413 ∧ j < f (k + kl).toNat then 1 else 0
 
 def matrixInProof_528 (U : Finset ℕ) (r l : ℕ) : MatrixInProof := fun j k =>
-  if 0 ≤ k + kl ∧ k + kl < kl + hMap ∧ (k + kl).toNat ∈ U then ((r - (l + j) : ℕ) : ℝ≥0) / (r : ℝ≥0) else 0
+  if 0 ≤ k + kl ∧ k + kl < kl + argumentInProof_413 ∧ (k + kl).toNat ∈ U then ((r - (l + j) : ℕ) : ℝ≥0) / (r : ℝ≥0) else 0
 
 def matrixInProof_223 (m i : ℕ) : MatrixInProof := fun j k =>
-  if 0 ≤ k ∧ k < hMap then ((m - i - j : ℕ) : ℝ≥0) / (5 * m : ℝ≥0)
+  if 0 ≤ k ∧ k < argumentInProof_413 then ((m - i - j : ℕ) : ℝ≥0) / (5 * m : ℝ≥0)
   else if -(kl : ℤ) ≤ k ∧ k < 0 then (if j < m then 1 else 0) else 0
 
 theorem rangeIndicatorEqMatrix (f : ℕ → ℕ) :
-    rangeIndicator_2 (expMulPos h η hh hη existsCongr kl hMap) f = MatrixInProof.of_applyInProof (matrixInProof_118 kl hMap f) h η := by
+    rangeIndicator_2 (expMulPos h η hh hη existsCongr kl argumentInProof_413) f = MatrixInProof.of_applyInProof (matrixInProof_118 kl argumentInProof_413 f) h η := by
   funext j μ
-  have hF : ∀ i, (if j < f i then ((expMulPos h η hh hη existsCongr kl hMap).tendstoGtElimDistinct i).indicator 1 μ else 0 : ℝ≥0) =
-      (if j < f i then 1 else 0) * ((expMulPos h η hh hη existsCongr kl hMap).tendstoGtElimDistinct i).indicator 1 μ := by
+  have hF : ∀ i, (if j < f i then ((expMulPos h η hh hη existsCongr kl argumentInProof_413).tendstoGtElimDistinct i).indicator 1 μ else 0 : ℝ≥0) =
+      (if j < f i then 1 else 0) * ((expMulPos h η hh hη existsCongr kl argumentInProof_413).tendstoGtElimDistinct i).indicator 1 μ := by
     intro i
     split_ifs <;> simp
-  have hK : (expMulPos h η hh hη existsCongr kl hMap).K = kl + hMap := rfl
+  have hK : (expMulPos h η hh hη existsCongr kl argumentInProof_413).K = kl + argumentInProof_413 := rfl
   simp only [rangeIndicator_2, MatrixInProof.of_applyInProof, matrixInProof_118]
   rw [Finset.sum_congr rfl fun i _ => hF i, hK]
   by_cases hμ : 0 < μ
   · rw [if_pos hμ]
     rcases lt_or_ge (⌈Real.log (μ / h) / η⌉ - 1 + kl) 0 with hz | hz
-    · rw [baseEqZero hh hη existsCongr kl hMap _ _ fun i _ hm => by
-        have := ((baseIffLog hh hη existsCongr kl hMap).1 hm).2
+    · rw [baseEqZero hh hη existsCongr kl argumentInProof_413 _ _ fun i _ hm => by
+        have := ((baseIffLog hh hη existsCongr kl argumentInProof_413).1 hm).2
         omega]
       rw [if_neg (by omega)]
     · obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le hz
-      rw [baseIdentity_6 hh hη existsCongr kl hMap _ _ hμ n hn, hn]
+      rw [baseIdentity_6 hh hη existsCongr kl argumentInProof_413 _ _ hμ n hn, hn]
       simp only [Finset.mem_range, Int.toNat_natCast]
-      by_cases h1 : n < kl + hMap
+      by_cases h1 : n < kl + argumentInProof_413
       · rw [if_pos h1]
         by_cases h2 : j < f n
         · rw [if_pos h2, if_pos ⟨by omega, by omega, h2⟩]
         · rw [if_neg h2, if_neg fun h => h2 h.2.2]
       · rw [if_neg h1, if_neg fun h => h1 (by omega)]
   · rw [if_neg hμ]
-    exact baseEqZero hh hη existsCongr kl hMap _ _ fun i _ hm => hμ ((baseIffLog hh hη existsCongr kl hMap).1 hm).1
+    exact baseEqZero hh hη existsCongr kl argumentInProof_413 _ _ fun i _ hm => hμ ((baseIffLog hh hη existsCongr kl argumentInProof_413).1 hm).1
 
 theorem filterIndicatorEqMatrix (U : Finset ℕ) (r l : ℕ) :
-    filterIndicator (expMulPos h η hh hη existsCongr kl hMap) U r l = MatrixInProof.of_applyInProof (matrixInProof_528 kl hMap U r l) h η := by
+    filterIndicator (expMulPos h η hh hη existsCongr kl argumentInProof_413) U r l = MatrixInProof.of_applyInProof (matrixInProof_528 kl argumentInProof_413 U r l) h η := by
   funext j μ
-  have hK : (expMulPos h η hh hη existsCongr kl hMap).K = kl + hMap := rfl
-  have hF : ∀ i, (((r - (l + j) : ℕ) : ℝ≥0) / ((r : ℝ≥0) * ((expMulPos h η hh hη existsCongr kl hMap).tendstoGtElimDistinct i).indicator 1 μ) :
-      ℝ≥0) = ((r - (l + j) : ℕ) : ℝ≥0) / (r : ℝ≥0) * ((expMulPos h η hh hη existsCongr kl hMap).tendstoGtElimDistinct i).indicator 1 μ := by
+  have hK : (expMulPos h η hh hη existsCongr kl argumentInProof_413).K = kl + argumentInProof_413 := rfl
+  have hF : ∀ i, (((r - (l + j) : ℕ) : ℝ≥0) / ((r : ℝ≥0) * ((expMulPos h η hh hη existsCongr kl argumentInProof_413).tendstoGtElimDistinct i).indicator 1 μ) :
+      ℝ≥0) = ((r - (l + j) : ℕ) : ℝ≥0) / (r : ℝ≥0) * ((expMulPos h η hh hη existsCongr kl argumentInProof_413).tendstoGtElimDistinct i).indicator 1 μ := by
     intro i
     classical
     rw [Set.indicator_apply]
@@ -142,37 +142,37 @@ theorem filterIndicatorEqMatrix (U : Finset ℕ) (r l : ℕ) :
   by_cases hμ : 0 < μ
   · rw [if_pos hμ]
     rcases lt_or_ge (⌈Real.log (μ / h) / η⌉ - 1 + kl) 0 with hz | hz
-    · rw [baseEqZero hh hη existsCongr kl hMap _ _ fun i _ hm => by
-        have := ((baseIffLog hh hη existsCongr kl hMap).1 hm).2
+    · rw [baseEqZero hh hη existsCongr kl argumentInProof_413 _ _ fun i _ hm => by
+        have := ((baseIffLog hh hη existsCongr kl argumentInProof_413).1 hm).2
         omega]
       rw [if_neg (by omega)]
     · obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le hz
-      rw [baseIdentity_6 hh hη existsCongr kl hMap _ (fun _ => ((r - (l + j) : ℕ) : ℝ≥0) / (r : ℝ≥0)) hμ n hn, hn]
+      rw [baseIdentity_6 hh hη existsCongr kl argumentInProof_413 _ (fun _ => ((r - (l + j) : ℕ) : ℝ≥0) / (r : ℝ≥0)) hμ n hn, hn]
       simp only [Finset.mem_filter, Int.toNat_natCast]
-      by_cases h1 : n ∈ U ∧ n < kl + hMap
+      by_cases h1 : n ∈ U ∧ n < kl + argumentInProof_413
       · rw [if_pos h1, if_pos ⟨by omega, by omega, h1.1⟩]
       · rw [if_neg h1, if_neg fun h => h1 ⟨h.2.2, by omega⟩]
   · rw [if_neg hμ]
-    exact baseEqZero hh hη existsCongr kl hMap _ _ fun i _ hm => hμ ((baseIffLog hh hη existsCongr kl hMap).1 hm).1
+    exact baseEqZero hh hη existsCongr kl argumentInProof_413 _ _ fun i _ hm => hμ ((baseIffLog hh hη existsCongr kl argumentInProof_413).1 hm).1
 
 theorem icoIndicatorEqMatrix {κ m : ℕ} (α : matrixInProof_2 κ m) :
-    icoIndicator_3 (expMulPos h η hh hη existsCongr kl hMap) kl kl hMap α = MatrixInProof.of_applyInProof (matrixInProof_223 kl hMap m α.2) h η := by
+    icoIndicator_3 (expMulPos h η hh hη existsCongr kl argumentInProof_413) kl kl argumentInProof_413 α = MatrixInProof.of_applyInProof (matrixInProof_223 kl argumentInProof_413 m α.2) h η := by
   funext j μ
   simp only [icoIndicator_3, MatrixInProof.of_applyInProof, matrixInProof_223, Nat.sub_self]
   by_cases hμ : 0 < μ
   · rw [if_pos hμ]
     rcases lt_or_ge (⌈Real.log (μ / h) / η⌉ - 1 + kl) 0 with hz | hz
-    · rw [baseEqZero hh hη existsCongr kl hMap _ _ fun i _ hm => by
-        have := ((baseIffLog hh hη existsCongr kl hMap).1 hm).2
+    · rw [baseEqZero hh hη existsCongr kl argumentInProof_413 _ _ fun i _ hm => by
+        have := ((baseIffLog hh hη existsCongr kl argumentInProof_413).1 hm).2
         omega]
       rw [if_neg (by omega), if_neg (by omega)]
     · obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le hz
-      rw [baseIdentity_6 hh hη existsCongr kl hMap _ _ hμ n hn]
+      rw [baseIdentity_6 hh hη existsCongr kl argumentInProof_413 _ _ hμ n hn]
       generalize ⌈Real.log (μ / h) / η⌉ - 1 = c at hn ⊢
       simp only [Finset.mem_Ico]
       split_ifs <;> first | rfl | (exfalso; omega)
   · rw [if_neg hμ]
-    exact baseEqZero hh hη existsCongr kl hMap _ _ fun i _ hm => hμ ((baseIffLog hh hη existsCongr kl hMap).1 hm).1
+    exact baseEqZero hh hη existsCongr kl argumentInProof_413 _ _ fun i _ hm => hμ ((baseIffLog hh hη existsCongr kl argumentInProof_413).1 hm).1
 
 theorem addEqSubringIdentity_3 {r : ℕ} (hr : 1 ≤ r) (l j : ℕ) (k : ℤ) :
     ((r - (l + j) : ℕ) : ℝ≥0) / (r : ℝ≥0) = subringIdentity r l j k := by
@@ -189,12 +189,12 @@ theorem addEqSubringIdentity_3 {r : ℕ} (hr : 1 ≤ r) (l j : ℕ) (k : ℤ) :
     rw [sub_nonpos, le_div_iff₀ hr', one_mul]
     exact_mod_cast h.le
 
-theorem matrixEqSubringIdentity_2 {m : ℕ} (hm : 1 ≤ m) (hLogIdentity_7 : hMap = ⌈Real.log 2 / η⌉₊) (i j : ℕ) (k : ℤ) :
-    (0 ≤ k → k < hMap → matrixInProof_223 kl hMap m i j k = subringIdentity m i j k / 5) ∧
-      min 1 (5 * matrixInProof_223 kl hMap m i j k) = logbPrimeSmul m η (-(kl : ℤ)) i j k := by
+theorem matrixEqSubringIdentity_2 {m : ℕ} (hm : 1 ≤ m) (hLogIdentity_7 : argumentInProof_413 = ⌈Real.log 2 / η⌉₊) (i j : ℕ) (k : ℤ) :
+    (0 ≤ k → k < argumentInProof_413 → matrixInProof_223 kl argumentInProof_413 m i j k = subringIdentity m i j k / 5) ∧
+      min 1 (5 * matrixInProof_223 kl argumentInProof_413 m i j k) = rampMatrix m η (-(kl : ℤ)) i j k := by
   have hdivImpl : ((m - i - j : ℕ) : ℝ≥0) / (5 * m : ℝ≥0) = subringIdentity m i j k / 5 := by
     rw [← addEqSubringIdentity_3 hm i j k, Nat.sub_sub, div_div, mul_comm (5 : ℝ≥0)]
-  have hK : (0 ≤ k ∧ k < (hMap : ℤ)) ↔ (0 ≤ k ∧ k < ⌈Real.log 2 / η⌉) := by
+  have hK : (0 ≤ k ∧ k < (argumentInProof_413 : ℤ)) ↔ (0 ≤ k ∧ k < ⌈Real.log 2 / η⌉) := by
     constructor
     · rintro ⟨h0, h1⟩
       lift k to ℕ using h0
@@ -217,8 +217,8 @@ theorem matrixEqSubringIdentity_2 {m : ℕ} (hm : 1 ≤ m) (hLogIdentity_7 : hMa
   refine ⟨fun h0 h1 => ?_, ?_⟩
   · simp only [matrixInProof_223]
     rw [if_pos ⟨h0, h1⟩, hdivImpl]
-  · simp only [matrixInProof_223, logbPrimeSmul]
-    by_cases hA : 0 ≤ k ∧ k < (hMap : ℤ)
+  · simp only [matrixInProof_223, rampMatrix]
+    by_cases hA : 0 ≤ k ∧ k < (argumentInProof_413 : ℤ)
     · rw [if_pos hA, if_pos (hK.1 hA), hdivImpl, mul_div_cancel₀ _ (by norm_num : (5 : ℝ≥0) ≠ 0)]
       exact min_eq_right hom
     · rw [if_neg hA, if_neg fun h => hA (hK.2 h)]

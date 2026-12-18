@@ -36,7 +36,7 @@ structure ParWidthFactorialBoundTestData (z : 𝒜 → ℝ) (o : σ → ℕ) (D 
   sum : ∑ α, o α + n ≤ L.U
   ht : 4 * |D| ≤ L.U * L.J
   logLeFinrank : c + 10 ≤ L.U
-def NullCondition {B : Type} [Fintype B] (Z : 𝒜 → submoduleInProof_16) (w : σ → 𝒜 → A.idealMvPowerSeries) (top bot : B → σ) (Y : ℝ) (g : ℤ → subgroupEquiv) : Prop :=
+def NullCondition {B : Type} [Fintype B] (Z : 𝒜 → submoduleInProof_16) (w : σ → 𝒜 → A.idealMvPowerSeries) (top bot : B → σ) (Y : ℝ) (g : ℤ → mixedRenamingGroup) : Prop :=
   ∀ N : ℤ, |(N : ℝ)| ≤ Real.exp Y → ∃ φ, subalgebraMvPolynomial (submoduleInProof_21 (g N) Z) (eNNRealIdentity φ Z) L.π ∧ TopBotCondition φ w (matrixInProof_31 top bot (fun _ => N) w)
 def MatrixAlgCondition {B : Type} [Fintype B] (z : 𝒜 → ℝ) (w : σ → 𝒜 → A.idealMvPowerSeries) (top bot : B → σ) (Y : ℝ) : Prop :=
   ∀ Z, LocMeasureCondition Z z 0 → ∃ g, L.NullCondition Z w top bot Y g
@@ -63,7 +63,7 @@ def NumberFieldCondition_7 : Prop := ∀ (F : Type) [Field F] [NumberField F] (n
 
 def SubmoduleSubgroupEquivCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (L : LiftData A n), L.FieldIdentitySubmatrixCondition → ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] {𝒜' : Type} [Fintype 𝒜']
   [DecidableEq 𝒜'] (Z : 𝒜 → submoduleInProof_16) (Z' : 𝒜' → submoduleInProof_16) (φ : (𝒜 → ℤ) → 𝒜' → ℤ) (w : σ → 𝒜 → A.idealMvPowerSeries) (w' : σ → 𝒜' → A.idealMvPowerSeries)
-  (a : σ × Fin n → ℝ≥0) (y : A.M.F) (g : subgroupEquiv) (k : ℝ≥0) (D e m : ℝ), 0 < k → A.RangeStepCondition y → A.D y ≤ k * D →
+  (a : σ × Fin n → ℝ≥0) (y : A.M.F) (g : mixedRenamingGroup) (k : ℝ≥0) (D e m : ℝ), 0 < k → A.RangeStepCondition y → A.D y ≤ k * D →
   L.S.SubmoduleFinrankBoundCondition Z w (k • a) y (k * e) (90 * L.π) m → L.S.FamImpl Z L.π → (∀ α, Loc (Z α)) → subalgebraMvPolynomial (submoduleInProof_21 g (eNNRealIdentity φ Z)) Z' L.π →
   TopBotCondition φ w' w → Fintype.card 𝒜' ≤ L.N → ∑ q, (a q : ℝ) ≤ L.U →
   ∃ y', A.FamIsClosedIInterData L.ρ D y' ∧ L.S.SubmoduleFinrankBoundCondition Z' w' a y' (e + L.ε / 2) (100 * L.π) m
@@ -139,7 +139,7 @@ def TopBotCondition_3 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (L
     ∀ α, natDegreeIdentity w α F = ∑ β, if top β = α then N * w' (bot β) b else 0) →
   L.MatrixAlgCondition (Sum.elim z z') (inlInr_4 w w') (Sum.inl ∘ top) (Sum.inr ∘ bot) Y
 def SubmoduleTopCondition_3 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (L : LiftData A n), L.FieldIdentitySubmatrixCondition → ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] {B : Type} [Fintype B]
-  (Z : 𝒜 → submoduleInProof_16) (w : σ → 𝒜 → A.idealMvPowerSeries) (o : σ → ℕ) (top bot : B → σ) (y : A.M.F) (g : Fin (L.U ^ 13) → subgroupEquiv) (c : ℕ)
+  (Z : 𝒜 → submoduleInProof_16) (w : σ → 𝒜 → A.idealMvPowerSeries) (o : σ → ℕ) (top bot : B → σ) (y : A.M.F) (g : Fin (L.U ^ 13) → mixedRenamingGroup) (c : ℕ)
   (m : ℝ), (∀ α, o α ≤ n) → ∑ α, o α ≤ L.U → InjectiveElimCondition top bot o → A.FamIsClosedIInterData L.ρ L.top y → L.S.EvalGtNcardCondition m (fun P => MatrixCondition_2 P w ∧
     ∀ v : Fin (L.U ^ 13), L.S.MatrixConditionZModCondition P Z (matrixInProof_31 top bot (fun _ => (-((v : ℕ) + 1) : ℤ)) w) (cardIffValuationIdentity o) (g v • y) (c * L.ε)
       (95 * L.π)) →
@@ -148,7 +148,7 @@ def SubmoduleTopCondition_3 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : �
       L.S.SubmoduleFinrankBoundCondition Z (matrixInProof_31 top bot (fun _ => s) w) (((L.U ^ 13 : ℕ) : ℝ≥0) • cardIffValuationIdentity o) (C.ringHomBound s)
         ((L.U : ℝ) ^ 13 * (c * L.ε + L.ε / 2)) (95 * L.π) (m + L.μ₁ / 2)
 def SubmoduleTopCondition_2 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (L : LiftData A n), L.FieldIdentitySubmatrixCondition → ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] {B ι : Type} [Fintype B]
-  [Fintype ι] (Z : 𝒜 → submoduleInProof_16) (z : 𝒜 → ℝ) (w : σ → 𝒜 → A.idealMvPowerSeries) (o : σ → ℕ) (top bot : B → σ) (y y' : A.M.F) (g : ℤ → subgroupEquiv)
+  [Fintype ι] (Z : 𝒜 → submoduleInProof_16) (z : 𝒜 → ℝ) (w : σ → 𝒜 → A.idealMvPowerSeries) (o : σ → ℕ) (top bot : B → σ) (y y' : A.M.F) (g : ℤ → mixedRenamingGroup)
   (t : ι → ℤ) (s : A.idealMvPowerSeries) (Y : ℝ) (c : ℕ), LocMeasureCondition Z z 0 → L.ParWidthFactorialBoundTestData z o 0 0 → c ≤ L.U → InjectiveElimCondition top bot o →
   A.FamIsClosedIInterData L.ρ L.top y →
   L.S.SubmoduleFinrankBoundCondition Z w (cardIffValuationIdentity o) y (c * L.ε) (100 * L.π) (c * L.μ₁) → L.NullCondition Z w top bot Y g → Y ≤ 2 * L.J →
@@ -158,7 +158,7 @@ def SubmoduleTopCondition_2 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : �
     (A.natDegreeNeEval_2 q).b y' ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) ≤ m * (conePairing y.shiftByNegFirstMoment y'.shiftByNegFirstMoment + (L.S.lam : ℝ) ^ 2 / (L.U : ℝ) ^ 3) ∧
     ∀ i, |(t i : ℝ)| * ((q : ℕ) : ℝ) ^ m ≤ Real.exp Y →
       dist ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • g (t i * (q : ℕ) ^ m) • y)) ≤ m * (5 * (L.U * L.ε))
-def PrimesSubgroupEquivCondition_2 : Prop := ∀ {A : SubmoduleMaskElimMaskData} (q : Nat.Primes) {ι : Type} [Fintype ι] (y y' h : A.M.F) (u : ι → A.M.F) (g : ι → subgroupEquiv)
+def PrimesSubgroupEquivCondition_2 : Prop := ∀ {A : SubmoduleMaskElimMaskData} (q : Nat.Primes) {ι : Type} [Fintype ι] (y y' h : A.M.F) (u : ι → A.M.F) (g : ι → mixedRenamingGroup)
   (c : ι → ℝ≥0) (m : ℕ) (G r δ a b : ℝ), A.logInProof_2 q ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) h ≤
     ∑ i, A.logInProof_2 q ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) (u i) + G → radius y.shiftByNegFirstMoment = r → (∀ i, dist (u i) (c i • g i • y) ≤ a) →
   (∀ i, dist ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • g i • y)) ≤ m * δ) →

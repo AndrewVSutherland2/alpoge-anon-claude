@@ -103,5 +103,5 @@ theorem containsSpecialLinearLeSelfAdd (a : SubmoduleFrameSubalgebraEmbGraphData
   refine aevalEqSpan (b := E 3 R) (fun i => ?_) x
   obtain ⟨k, hk⟩ := valuationEqAeval (h i)
   exact ⟨Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, trivial, _, hc i, rfl⟩), k, funext fun j => (hk j).1.symm,
-    fun j => (hk j).2.trans (Nat.cast_le.2 (SiegelOptimalBounds.polynomialIdentity_2 (k := 3) hAckBound (.mul (.primrecGtFactorial (.subInProof_2 le_rfl)) (.subInProof_2 le_rfl))))⟩
+    fun j => (hk j).2.trans (Nat.cast_le.2 (SiegelOptimalBounds.polynomialIdentity_2 (k := 3) hAckBound (.mul (.factorial (.subInProof_2 le_rfl)) (.subInProof_2 le_rfl))))⟩
 end MixedShimuraBounds.LeSelfAddLeOfAddLeftLeTheory

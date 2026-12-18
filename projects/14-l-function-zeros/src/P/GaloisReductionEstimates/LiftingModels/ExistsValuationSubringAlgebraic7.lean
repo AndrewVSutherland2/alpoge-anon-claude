@@ -26,7 +26,7 @@ theorem existsValuationSubringAlgebraic_6 (hH : NeZeroMeasurableConditionConditi
       (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
       (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
       ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W →
-    ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : FamElimInrDepNilData), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
+    ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : RenamedBlock), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
       TrdegSubmoduleCondition.Is (fun o α => X (pos α) o) → BallEvalCondition.Is (fun o α => W α o) → BallEvalCondition.LocSetoidCondition (fun o γ => X γ o) →
       TrdegSubmoduleCondition.LocSetoidCondition (fun o => ((fun γ : {γ // γ ∉ Set.range pos} => X γ.1 o), fun α => W α o)) →
       conePairing (w.resInProof p (Λ.mvPolynomialEqAeval X)) (BallEvalCondition.top (w.A.res p.1.P)) = 0 := by
@@ -44,13 +44,13 @@ theorem existsValuationSubringAlgebraic_6 (hH : NeZeroMeasurableConditionConditi
   have h0 : conePairing (Λ.mvPolynomialEqAeval X) (BallEvalCondition.top w.W) = 0 := by
     rw [hBMemW.top]
     exact (matrixIdentity_19 hind hfix).2
-  have hk : L2Filtration.PairingsCancelOnSteps (BallEvalCondition.top w.W) (BallEvalCondition.existsCharZeroIsAlgClosed w.W) (Λ.mvPolynomialEqAeval X) := FamElimInrDepNilData.lamInProof_4 (IsFixedByStabilizer.existsMvPolynomialAeval hfix hGt_11)
+  have hk : L2Filtration.PairingsCancelOnSteps (BallEvalCondition.top w.W) (BallEvalCondition.smulNegCoordinateFiltration w.W) (Λ.mvPolynomialEqAeval X) := RenamedBlock.lamInProof_4 (IsFixedByStabilizer.existsMvPolynomialAeval hfix hGt_11)
   have hu : QuantitativeCondition w.toSubmoduleMaskElimMaskData (BallEvalCondition.top w.W) := by
     rw [hBMemW.top]
     exact setoidKer_2 hBMemW.detLog
-  have hr : L2Filtration.IsOpposite (w.resInProof p (BallEvalCondition.top w.W)) (w.resInProof p (BallEvalCondition.existsCharZeroIsAlgClosed w.W)) := by
+  have hr : L2Filtration.IsOpposite (w.resInProof p (BallEvalCondition.top w.W)) (w.resInProof p (BallEvalCondition.smulNegCoordinateFiltration w.W)) := by
     simpa using resTop w.toSubmoduleMaskElimMaskData p BallEvalCondition 1
-  have hred := (resEqMatrix w.toSubmoduleMaskElimMaskData p hu (renamingConditionSubmodule BallEvalCondition) (FamElimInrDepNilData.topInProof BallEvalCondition) (FamElimInrDepNilData.topInProof BallEvalCondition) hk hr).2.1
+  have hred := (resEqMatrix w.toSubmoduleMaskElimMaskData p hu (renamingConditionSubmodule BallEvalCondition) (RenamedBlock.topInProof BallEvalCondition) (RenamedBlock.topInProof BallEvalCondition) hk hr).2.1
   rw [← resEqTop w.toSubmoduleMaskElimMaskData p BallEvalCondition, hred, h0]
 
 end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.ResNeZeroTheory

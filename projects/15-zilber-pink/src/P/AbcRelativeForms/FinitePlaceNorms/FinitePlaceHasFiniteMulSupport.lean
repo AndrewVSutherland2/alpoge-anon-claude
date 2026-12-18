@@ -20,14 +20,14 @@ theorem orderIff_6 {K : Type} [Field K] [NumberField K] (w : FinitePlace K) {x :
 theorem logBound_2 {k F : Type} [Field k] [NumberField k] [Field F] [NumberField F] [Algebra k F]
     {e : FinitePlace F → ℤ} (he : FinitePlaceOrderCondition k e) (P : FinitePlace F) : 1 ≤ e P := by
   obtain ⟨w, π, ⟨m, hm, hP⟩, hπ, hPe⟩ := he P
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     rintro rfl
     simp [order] at hπ
-  have hw : w π < 1 := (orderIff_6 w hValueNeZero).2 (by rw [hπ]; exact one_pos)
+  have hw : w π < 1 := (orderIff_6 w argumentInProof_428).2 (by rw [hπ]; exact one_pos)
   have hlt : P (algebraMap k F π) < 1 := by
     rw [hP]
     exact pow_lt_one₀ (apply_nonneg w π) hw hm.ne'
-  have h := (orderIff_6 P ((map_ne_zero _).2 hValueNeZero)).1 hlt
+  have h := (orderIff_6 P ((map_ne_zero _).2 argumentInProof_428)).1 hlt
   rw [hPe] at h
   exact h
 
@@ -38,7 +38,7 @@ theorem idealBound_3 {F : Type} [Field F] [NumberField F] (P : FinitePlace F) :
 theorem finitePlaceIsUnramifiedIn (hR : NumberFieldFinitePlaceCondition_5) {k F : Type} [Field k] [NumberField k] [Field F] [NumberField F]
     [Algebra k F] {e : FinitePlace F → ℤ} (he : FinitePlaceOrderCondition k e) : {P | 2 ≤ e P}.Finite := by
   by_contra hT
-  have differentiableOnEqExp : 0 < Real.log 2 := Real.log_pos one_lt_two
+  have argumentInProof_397 : 0 < Real.log 2 := Real.log_pos one_lt_two
   obtain ⟨s, hs, hcard⟩ := Set.Infinite.exists_subset_card_eq hT
     (⌈(finrank ℚ F * cfInProof F) / Real.log 2⌉₊ + 1)
   have hsum := hR k F s e (fun P _ => he P)
@@ -50,7 +50,7 @@ theorem finitePlaceIsUnramifiedIn (hR : NumberFieldFinitePlaceCondition_5) {k F 
   have hle := Finset.card_nsmul_le_sum s _ _ htermImpl
   rw [hcard, nsmul_eq_mul] at hle
   have hc := Nat.le_ceil ((finrank ℚ F * cfInProof F) / Real.log 2)
-  rw [div_le_iff₀ differentiableOnEqExp] at hc
+  rw [div_le_iff₀ argumentInProof_397] at hc
   push_cast at hle
   nlinarith
 

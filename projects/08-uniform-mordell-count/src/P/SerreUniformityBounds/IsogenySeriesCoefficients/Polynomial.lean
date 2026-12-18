@@ -26,7 +26,7 @@ private lemma powDvdCoeff_3 {k l : ℕ} (h : k ≤ l) :
     X ^ (k + 2) ∣ coeffInProof_49 s r₁ r₀ c naturalInProof_94 l - coeffInProof_49 s r₁ r₀ c naturalInProof_94 k := by
   induction l, h using Nat.le_induction with
   | base => simp
-  | succ l existsDenCast ih =>
+  | succ l argumentInProof_398 ih =>
     have e : coeffInProof_49 s r₁ r₀ c naturalInProof_94 (l + 1) - coeffInProof_49 s r₁ r₀ c naturalInProof_94 k =
         (coeffInProof_49 s r₁ r₀ c naturalInProof_94 (l + 1) - coeffInProof_49 s r₁ r₀ c naturalInProof_94 l) +
           (coeffInProof_49 s r₁ r₀ c naturalInProof_94 l - coeffInProof_49 s r₁ r₀ c naturalInProof_94 k) := by ring

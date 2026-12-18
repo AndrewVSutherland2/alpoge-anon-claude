@@ -13,13 +13,13 @@ theorem addLePow_162 {ε : ℝ} (hε : 0 < ε) {p : ℕ} (hp : p.Prime) (k : ℕ
     (k + 1 : ℝ) ≤ (1 + 2 / ε) * ((p : ℝ) ^ k) ^ ε := by
   have hp2 : (2 : ℝ) ≤ p := by exact_mod_cast hp.two_le
   have hp0 : (0 : ℝ) < p := by linarith
-  have differentiableOnEqExp : Real.log 2 ≤ Real.log p := Real.log_le_log (by norm_num) hp2
+  have argumentInProof_397 : Real.log 2 ≤ Real.log p := Real.log_le_log (by norm_num) hp2
   have hL := Real.log_two_gt_d9
   have hexpImpl : 1 + ε * k * Real.log 2 ≤ ((p : ℝ) ^ k) ^ ε := by
     rw [← Real.rpow_pow_comm hp0.le, ← Real.rpow_natCast, ← Real.rpow_mul hp0.le, Real.rpow_def_of_pos hp0]
     have := Real.add_one_le_exp (Real.log p * (ε * k))
     have hk : (0 : ℝ) ≤ ε * k := by positivity
-    nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp hk]
+    nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 hk]
   have h2 : (0 : ℝ) ≤ 2 / ε := by positivity
   have hKStrictBound : (0 : ℝ) ≤ ε * k * Real.log 2 := by
     have : (0 : ℝ) ≤ (k : ℝ) := by positivity

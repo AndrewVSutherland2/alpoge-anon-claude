@@ -37,18 +37,18 @@ theorem finrankLeMul_2 (K : Type) [Field K] [NumberField K]
   set n := Module.finrank ℚ K with hn
   have hpi := Real.pi_gt_three
   have hpos : (0 : ℝ) < 3 * Real.pi / 4 := by positivity
-  have differentiableOnEqExp : Real.log ((4 / 9 : ℝ) * (3 * Real.pi / 4) ^ n) ≤ cfInProof_3 K := by
+  have argumentInProof_397 : Real.log ((4 / 9 : ℝ) * (3 * Real.pi / 4) ^ n) ≤ cfInProof_3 K := by
     unfold cfInProof_3
     apply Real.log_le_log (by positivity)
     simpa [Int.cast_abs] using hgeImpl
-  rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow] at differentiableOnEqExp
+  rw [Real.log_mul (by norm_num) (by positivity), Real.log_pow] at argumentInProof_397
   have hb := logBound_488
   have hinv : Real.log (4 / 9 : ℝ) = - Real.log (9 / 4) := by
     rw [show (4 / 9 : ℝ) = (9 / 4)⁻¹ by norm_num, Real.log_inv]
   have ha : Real.log (9 / 4) ≤ Real.log (3 * Real.pi / 4) :=
     Real.log_le_log (by norm_num) (by linarith)
   have hn2 : (2 : ℝ) ≤ (n : ℝ) := by exact_mod_cast h
-  rw [hinv] at differentiableOnEqExp
+  rw [hinv] at argumentInProof_397
   nlinarith
 
 theorem finrankBound_39 (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L]
@@ -65,10 +65,10 @@ theorem finrankBound_39 (K L : Type) [Field K] [NumberField K] [Field L] [Number
   have hK0 : (0 : ℝ) < ((discr K).natAbs : ℝ) := by
     have := Int.natAbs_pos.mpr (discr_ne_zero K)
     exact_mod_cast this
-  have differentiableOnEqExp := Real.log_le_log (by positivity) hle'
-  rw [Real.log_pow] at differentiableOnEqExp
+  have argumentInProof_397 := Real.log_le_log (by positivity) hle'
+  rw [Real.log_pow] at argumentInProof_397
   unfold cfInProof_3
-  simpa [Nat.cast_natAbs, Int.cast_abs] using differentiableOnEqExp
+  simpa [Nat.cast_natAbs, Int.cast_abs] using argumentInProof_397
 
 theorem NumberFieldIsGaloisCondition_18.mono {C C' : ℝ} (h : NumberFieldIsGaloisCondition_18 C) (hC : C ≤ C') : NumberFieldIsGaloisCondition_18 C' := by
   intro K L _ _ _ _ _ _ σ x hx

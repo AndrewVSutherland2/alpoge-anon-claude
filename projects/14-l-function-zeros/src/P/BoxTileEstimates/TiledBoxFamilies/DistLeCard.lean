@@ -53,34 +53,34 @@ theorem distLeCard_33 {K : Type} [Field K] (W : GaussianGeometry K) {Pl rInProof
     intro Γ f
     obtain ⟨I, hI⟩ := h.1
     exact ⟨I, fun x y hxy => congrArg f (hI hxy)⟩
-  have key : ∀ (b : Box Q) (z : Box N) (π : Pl), e.mvPolynomialDvdAeval u (zMod_2 b z) (e.up π) =
-      e.mvPolynomialDvdAeval u b (e.up π) +
+  have key : ∀ (b : Box Q) (z : Box N) (π : Pl), e.boxShearEquiv u (zMod_2 b z) (e.up π) =
+      e.boxShearEquiv u b (e.up π) +
         (((if shearOverflow e u z π then Int.sign u * (N (e.up π) : ℤ) else 0) : ℤ) : ZMod (Q (e.up π))) -
         (((if lowAddCarry e b z π then u * (Q (e.lo π) : ℤ) else 0) : ℤ) : ZMod (Q (e.up π))) +
-        (((e.mvPolynomialDvdAeval u z (e.up π)).val : ℕ) : ZMod (Q (e.up π))) := by
+        (((e.boxShearEquiv u z (e.up π)).val : ℕ) : ZMod (Q (e.up π))) := by
     intro b z π
-    have h1 : e.mvPolynomialDvdAeval u (zMod_2 b z) (e.up π) = boxInProof_14 e u b z (e.up π) +
-        (((e.mvPolynomialDvdAeval u z (e.up π)).val : ℕ) : ZMod (Q (e.up π))) := by
+    have h1 : e.boxShearEquiv u (zMod_2 b z) (e.up π) = boxInProof_14 e u b z (e.up π) +
+        (((e.boxShearEquiv u z (e.up π)).val : ℕ) : ZMod (Q (e.up π))) := by
       simp only [boxInProof_14, sub_add_cancel]
     rw [h1, zModIdentity_103 e u b z π (hu π) (idealAbsNorm_17 _), e.zModIdentity_23 u b π]
-  have keyImpl : ∀ (b : Box Q) (z : Box N) (π : Pl), e.mvPolynomialDvdAeval u b (e.up π) =
-      e.mvPolynomialDvdAeval u (zMod_2 b z) (e.up π) -
+  have keyImpl : ∀ (b : Box Q) (z : Box N) (π : Pl), e.boxShearEquiv u b (e.up π) =
+      e.boxShearEquiv u (zMod_2 b z) (e.up π) -
         (((if shearOverflow e u z π then Int.sign u * (N (e.up π) : ℤ) else 0) : ℤ) : ZMod (Q (e.up π))) +
         (((if lowAddCarry e b z π then u * (Q (e.lo π) : ℤ) else 0) : ℤ) : ZMod (Q (e.up π))) -
-        (((e.mvPolynomialDvdAeval u z (e.up π)).val : ℕ) : ZMod (Q (e.up π))) := by
+        (((e.boxShearEquiv u z (e.up π)).val : ℕ) : ZMod (Q (e.up π))) := by
     intro b z π
     rw [key b z π]
     ring
   have hLocIdentity_42 : Loc (pairVariables (submoduleZMod_36 e u Z) (submoduleZMod_36 e u B')) :=
-    hloc fun p => ((fun π => e.mvPolynomialDvdAeval u p.2 (e.up π)), fun π => e.mvPolynomialDvdAeval u p.1 (e.up π))
+    hloc fun p => ((fun π => e.boxShearEquiv u p.2 (e.up π)), fun π => e.boxShearEquiv u p.1 (e.up π))
   have hLocIdentity_69 : Loc (pairVariables (submoduleZMod_36 e u fun o => zMod_2 (B' o) (Z o)) (submoduleZMod_36 e u Z)) :=
-    hloc fun p => ((fun π => e.mvPolynomialDvdAeval u (zMod_2 p.1 p.2) (e.up π)), fun π => e.mvPolynomialDvdAeval u p.2 (e.up π))
+    hloc fun p => ((fun π => e.boxShearEquiv u (zMod_2 p.1 p.2) (e.up π)), fun π => e.boxShearEquiv u p.2 (e.up π))
   have hLocIdentity_19 : Loc (fun o (π : Pl) => (shearOverflow e u (Z o) π, lowAddCarry e (B' o) (Z o) π)) :=
     hloc fun p π => (shearOverflow e u p.2 π, lowAddCarry e p.1 p.2 π)
   have h1 : H (pairVariables (pairVariables (submoduleZMod_36 e u Z) (submoduleZMod_36 e u B')) (pairVariables (submoduleZMod_36 e u fun o => zMod_2 (B' o) (Z o))
       (submoduleZMod_36 e u Z))) - H (pairVariables (submoduleZMod_36 e u Z) (submoduleZMod_36 e u B')) ≤
       H (fun o (π : Pl) => (shearOverflow e u (Z o) π, lowAddCarry e (B' o) (Z o) π)) := by
-    have hm := logIdentityCardBoundLe (hloc fun p => (((fun π => e.mvPolynomialDvdAeval u p.2 (e.up π)), fun π => e.mvPolynomialDvdAeval u p.1 (e.up π)),
+    have hm := logIdentityCardBoundLe (hloc fun p => (((fun π => e.boxShearEquiv u p.2 (e.up π)), fun π => e.boxShearEquiv u p.1 (e.up π)),
         fun π => (shearOverflow e u p.2 π, lowAddCarry e p.1 p.2 π)))
       (Z' := pairVariables (pairVariables (submoduleZMod_36 e u Z) (submoduleZMod_36 e u B')) (pairVariables (submoduleZMod_36 e u fun o => zMod_2 (B' o) (Z o))
         (submoduleZMod_36 e u Z))) (by
@@ -91,8 +91,8 @@ theorem distLeCard_33 {K : Type} [Field K] (W : GaussianGeometry K) {Pl rInProof
         funext π
         have hw : shearOverflow e u (Z x) π = shearOverflow e u (Z y) π := congrArg Prod.fst (congrFun hl π)
         have hc : lowAddCarry e (B' x) (Z x) π = lowAddCarry e (B' y) (Z y) π := congrArg Prod.snd (congrFun hl π)
-        have hs' : e.mvPolynomialDvdAeval u (Z x) (e.up π) = e.mvPolynomialDvdAeval u (Z y) (e.up π) := congrFun hs π
-        have ht' : e.mvPolynomialDvdAeval u (B' x) (e.up π) = e.mvPolynomialDvdAeval u (B' y) (e.up π) := congrFun ht π
+        have hs' : e.boxShearEquiv u (Z x) (e.up π) = e.boxShearEquiv u (Z y) (e.up π) := congrFun hs π
+        have ht' : e.boxShearEquiv u (B' x) (e.up π) = e.boxShearEquiv u (B' y) (e.up π) := congrFun ht π
         simp only [submoduleZMod_36]
         rw [key, key, hw, hc, hs', ht'])
     have hp := addBound_24 hLocIdentity_42 hLocIdentity_19
@@ -102,8 +102,8 @@ theorem distLeCard_33 {K : Type} [Field K] (W : GaussianGeometry K) {Pl rInProof
   have h2 : H (pairVariables (pairVariables (submoduleZMod_36 e u Z) (submoduleZMod_36 e u B')) (pairVariables (submoduleZMod_36 e u fun o => zMod_2 (B' o) (Z o))
       (submoduleZMod_36 e u Z))) - H (pairVariables (submoduleZMod_36 e u fun o => zMod_2 (B' o) (Z o)) (submoduleZMod_36 e u Z)) ≤
       H (fun o (π : Pl) => (shearOverflow e u (Z o) π, lowAddCarry e (B' o) (Z o) π)) := by
-    have hm := logIdentityCardBoundLe (hloc fun p => (((fun π => e.mvPolynomialDvdAeval u (zMod_2 p.1 p.2) (e.up π)),
-        fun π => e.mvPolynomialDvdAeval u p.2 (e.up π)), fun π => (shearOverflow e u p.2 π, lowAddCarry e p.1 p.2 π)))
+    have hm := logIdentityCardBoundLe (hloc fun p => (((fun π => e.boxShearEquiv u (zMod_2 p.1 p.2) (e.up π)),
+        fun π => e.boxShearEquiv u p.2 (e.up π)), fun π => (shearOverflow e u p.2 π, lowAddCarry e p.1 p.2 π)))
       (Z' := pairVariables (pairVariables (submoduleZMod_36 e u Z) (submoduleZMod_36 e u B')) (pairVariables (submoduleZMod_36 e u fun o => zMod_2 (B' o) (Z o))
         (submoduleZMod_36 e u Z))) (by
         intro x y hxy
@@ -113,8 +113,8 @@ theorem distLeCard_33 {K : Type} [Field K] (W : GaussianGeometry K) {Pl rInProof
         funext π
         have hw : shearOverflow e u (Z x) π = shearOverflow e u (Z y) π := congrArg Prod.fst (congrFun hl π)
         have hc : lowAddCarry e (B' x) (Z x) π = lowAddCarry e (B' y) (Z y) π := congrArg Prod.snd (congrFun hl π)
-        have hs' : e.mvPolynomialDvdAeval u (Z x) (e.up π) = e.mvPolynomialDvdAeval u (Z y) (e.up π) := congrFun hs π
-        have ha' : e.mvPolynomialDvdAeval u (zMod_2 (B' x) (Z x)) (e.up π) = e.mvPolynomialDvdAeval u (zMod_2 (B' y) (Z y)) (e.up π) :=
+        have hs' : e.boxShearEquiv u (Z x) (e.up π) = e.boxShearEquiv u (Z y) (e.up π) := congrFun hs π
+        have ha' : e.boxShearEquiv u (zMod_2 (B' x) (Z x)) (e.up π) = e.boxShearEquiv u (zMod_2 (B' y) (Z y)) (e.up π) :=
           congrFun ha π
         simp only [submoduleZMod_36]
         rw [keyImpl (B' x) (Z x), keyImpl (B' y) (Z y), hw, hc, hs', ha'])

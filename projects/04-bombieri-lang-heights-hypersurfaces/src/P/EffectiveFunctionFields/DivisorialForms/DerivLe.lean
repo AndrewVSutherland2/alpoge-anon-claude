@@ -298,14 +298,14 @@ theorem uniformPointsPolynomial : SubmoduleConditionConeCondition := by
     rw [Derivation.leibniz, Derivation.leibniz, e0, e1, (R.extend k).1, R.euler.1, smul_eq_mul,
       smul_eq_mul, smul_eq_mul, smul_eq_mul]
     linear_combination (-(uniformPointsPolynomial.supIdentity ι R (c j k) * R.u)) * hk
-  have rEqZero : ∀ y, R.D 0 (uniformPointsPolynomial.supIdentity ι R y) = 0 := fun y => e0 (ι y)
+  have argumentInProof_438 : ∀ y, R.D 0 (uniformPointsPolynomial.supIdentity ι R y) = 0 := fun y => e0 (ι y)
   have hfsImpl : ∀ (c : Matrix (Fin n) (Fin n) Y.K) (j : Fin n) (y : Y.K),
       uniformPointsPolynomial.fieldIdentity ι R a c j.succ (uniformPointsPolynomial.supIdentity ι R y) =
         uniformPointsPolynomial.supIdentity ι R (∑ k, c j k * Y.D k y) := by
     intro c j y
     rw [uniformPointsPolynomial.fieldIdentityEqSupIdentity, map_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
-    rw [rEqZero, mul_zero, sub_zero, map_mul]
+    rw [argumentInProof_438, mul_zero, sub_zero, map_mul]
     simp only [uniformPointsPolynomial.supIdentity, RingHom.comp_apply, e1, hD]
   obtain ⟨⟨E, u, squarefreeInProof_10, hE⟩, ⟨E', u', hScIdentity_7, hu', hEImpl⟩⟩ := uniformPoints_4 n Y _ hdivImpl
   have hEcImpl : ∀ (F : Fin n → Derivation ℚ Y.K Y.K) (j : Fin n) (y : Y.K),
@@ -342,7 +342,7 @@ theorem uniformPointsPolynomial : SubmoduleConditionConeCondition := by
     | zero =>
       refine uniformPointsPolynomial.logBound_7 O _ hw1 algebraicIndependentIdentity (R.D 0) (c := 1) (by simp) hw0 (fun y => ?_)
         (hξ l)
-      rw [rEqZero, map_zero]
+      rw [argumentInProof_438, map_zero]
       exact zero_le
     | succ j =>
       refine uniformPointsPolynomial.logBound_7 O _ hw1 algebraicIndependentIdentity _ (c := 0) (by simp) (hws _ j) (fun y => ?_)
@@ -365,7 +365,7 @@ theorem uniformPointsPolynomial : SubmoduleConditionConeCondition := by
     | zero =>
       refine uniformPointsPolynomial.valuationLeOne_27 O _ hw1 algebraicIndependentIdentity (R.D 0) (c := 1) (by simp) hw0
         (fun y _ => ?_) (hξ l) (h1 l)
-      rw [rEqZero, map_zero]
+      rw [argumentInProof_438, map_zero]
       exact zero_le
     | succ j =>
       refine uniformPointsPolynomial.valuationLeOne_27 O _ hw1 algebraicIndependentIdentity _ (c := 0) (by simp) (hws _ j)

@@ -2,4 +2,4 @@ import P.EllipticGaloisImages.AuxiliaryFunctionBounds.Arithmetic
 import P.EllipticGaloisImages.JInvariantRadicals.LargeImageAndIsogenyBounds
 
 theorem freyMazurOverNumberFields : FreyMazurOverNumberFields :=
-  Arithmetic.SubTranscendentalCondition.ToBlocksCondition.finrankNonnegTransLt Corollaries.hclosureHpModularForm
+  Arithmetic.EllipticCurveBounds.GaloisImageBounds.finrankNonnegTransLt Corollaries.hclosureHpModularForm

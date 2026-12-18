@@ -143,9 +143,9 @@ theorem singleIdentityContainsSpecial (wt : OptimalSubvarieties.ThetaGaloisOrbit
   rw [← Nat.cast_pow]
   generalize P ^ (d + c) = B at hd ⊢
   have hValuePos_3 := valueNonneg_97 ξ
-  have key : PostCarrier k (submoduleResidueField C ζ m₀ m (d + c) B (ht ξ) k y) B (ht ξ / P + B) fun O => ¬ notInPrime C y O ∧
+  have key : CoveredUpToLogMass k (submoduleResidueField C ζ m₀ m (d + c) B (ht ξ) k y) B (ht ξ / P + B) fun O => ¬ notInPrime C y O ∧
       OptimalSubvarieties.ThetaGaloisOrbits.NotInPrimeSubalgebraCondition (OptimalSubvarieties.ThetaGaloisOrbits.rtImpl (C.θ 3 y)) (OptimalSubvarieties.ThetaGaloisOrbits.rtImpl (C.θ 3 y')) O ∧ y' ∉ fixedFieldMemIcc (D.subMembership 3) {y} := by
-    refine (PostCarrier.instLogDetMax_2 (W := submoduleResidueField C ζ m₀ m c B (ht ξ) k y) wt (submoduleGtValuation wt a0) (PostCarrier.mvPolynomialNeAeval_2 wt
+    refine (CoveredUpToLogMass.instLogDetMax_2 (W := submoduleResidueField C ζ m₀ m c B (ht ξ) k y) wt (submoduleGtValuation wt a0) (CoveredUpToLogMass.mvPolynomialNeAeval_2 wt
       (ι := Fin (C.r 3) × Finset (Fin (C.r 3)) × Fin (C.r 3)) (fun i O => C.θ 3 y i.1 ≠ 0 ∧ i.2.1 ∈ C.𝒯 3 ∧
         IsNoetherianRingIsAlgebraicCondition ζ (totalDegreeEqAeval (C.θ 3) i.1 y) (totalDegreeEqAeval (C.θ 3) i.1 y') i.2.1 i.2.2 O) le_rfl (fun O _ b => ?_) fun i ⟨O, b⟩ => .ackMembership wt
       (cl y y' k k₁ _ _ _ _ _ B pt.1 hin' hValuePos_3 (factorialInProof_85 h0 pt _) le aevalIdentity_14 (r.trans (by rw [mul_comm]; exact Nat.mul_le_mul_right _ (by omega)))

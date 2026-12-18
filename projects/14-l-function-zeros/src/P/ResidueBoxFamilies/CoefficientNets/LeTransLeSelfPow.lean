@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxFamilies.CoefficientNets.IcoRowLeIcoIndicator
-public import P.ResidueBoxFamilies.CoefficientNets.NumberFieldFinrankCondition
+public import P.ResidueBoxFamilies.CoefficientNets.WindowProfilesHaveCells
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.CoefficientNormLeTrans
 
 @[expose] public section
@@ -15,10 +15,10 @@ namespace ArtinLSeries.CoefficientNets.NeZeroMeasureTheoryTheory_2.RowMeasureThe
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
-theorem leTransLeSelfPow_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {i₀ kl hMap m Q : ℕ} [NeZero Q] (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc)
+theorem leTransLeSelfPow_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {i₀ kl argumentInProof_413 m Q : ℕ} [NeZero Q] (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     (hAddLeFoldl : sc.T ^ (1 / 2000 : ℝ) + 21 * Real.log sc.T ≤ sc.T ^ (1 / 1000 : ℝ)) (hmn : m ≤ sc.n)
-    (hK : i₀ + hMap ≤ g.K) (hSMemQ : NumberFieldFinrankCondition_9 w sc g i₀ kl hMap m Q) (hQ : Real.log Q ≤ sc.T ^ (1 / 2000 : ℝ)) (d row : ℕ)
-    {a a' : ℕ → ℝ → ℝ≥0} (ha : a = icoRow g i₀ kl hMap m d row) (haaImpl : a' = a) (z : NeZeroFamZModCellData w sc Q a)
+    (hK : i₀ + argumentInProof_413 ≤ g.K) (hSMemQ : WindowProfilesHaveCells w sc g i₀ kl argumentInProof_413 m Q) (hQ : Real.log Q ≤ sc.T ^ (1 / 2000 : ℝ)) (d row : ℕ)
+    {a a' : ℕ → ℝ → ℝ≥0} (ha : a = icoRow g i₀ kl argumentInProof_413 m d row) (haaImpl : a' = a) (z : NeZeroFamZModCellData w sc Q a)
     (z' : NeZeroFamZModCellData w sc Q a') : FamilyOperations.CondSuccCondition z.toFamImpl z'.toFamImpl (2 / sc.T) := by
   subst haaImpl
   subst ha
@@ -72,15 +72,15 @@ theorem leTransLeSelfPow_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
     rw [hValuationSubringEqPow]
     exact mul_le_mul h1 h2 (by positivity) (by positivity)
   obtain ⟨hst, htlImpl, hle⟩ :=
-    measurableConditionLeIcoRow (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap) (m := m) hK (n := m) le_rfl d row
-  have hsigImpl : ∀ j μ, icoRow_2 g i₀ kl hMap m row j μ = 0 ∨ icoRow_2 g i₀ kl hMap m row j μ = 1 :=
-    (measurableConditionEqIcoRow (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap) hK (n := m) (k := m) (row := row) le_rfl).2.2
-  have hle1 : ∀ j μ, icoRow g i₀ kl hMap m d row j μ ≤ 1 := fun j μ =>
+    measurableConditionLeIcoRow (g := g) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413) (m := m) hK (n := m) le_rfl d row
+  have hsigImpl : ∀ j μ, icoRow_2 g i₀ kl argumentInProof_413 m row j μ = 0 ∨ icoRow_2 g i₀ kl argumentInProof_413 m row j μ = 1 :=
+    (measurableConditionEqIcoRow (g := g) (i₀ := i₀) (kl := kl) (argumentInProof_413 := argumentInProof_413) hK (n := m) (k := m) (row := row) le_rfl).2.2
+  have hle1 : ∀ j μ, icoRow g i₀ kl argumentInProof_413 m d row j μ ≤ 1 := fun j μ =>
     (hle j μ).trans (by rcases hsigImpl j μ with h | h <;> simp [h])
-  have hsupp : ∀ j μ, icoRow g i₀ kl hMap m d row j μ ≠ 0 →
-      ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap), μ ∈ g.tendstoGtElimDistinct i := by
+  have hsupp : ∀ j μ, icoRow g i₀ kl argumentInProof_413 m d row j μ ≠ 0 →
+      ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ + argumentInProof_413), μ ∈ g.tendstoGtElimDistinct i := by
     intro j μ h0
-    have hs : icoRow_2 g i₀ kl hMap m row j μ ≠ 0 := fun h =>
+    have hs : icoRow_2 g i₀ kl argumentInProof_413 m row j μ ≠ 0 := fun h =>
       h0 (le_antisymm ((hle j μ).trans h.le) (by positivity))
     simp only [icoRow_2] at hs
     obtain ⟨i, hi, hNeInProof⟩ := Finset.exists_ne_zero_of_sum_ne_zero hs

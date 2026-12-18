@@ -11,7 +11,7 @@ open scoped Polynomial.Bivariate
 
 namespace Arithmetic.CurveReduction
 
-variable {S : Type} [CommRing S] {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ} {s : BasisBranchData} {φ : Type} [Finite φ]
+variable {S : Type} [CommRing S] {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i b : ℕ} {s : BasisBranchData} {φ : Type} [Finite φ]
 include hG
 
 private theorem NumData.SizePolyCentreClassesData.encardEqPow {κ : Type} {N : ℕ} {t : NumData κ N S}

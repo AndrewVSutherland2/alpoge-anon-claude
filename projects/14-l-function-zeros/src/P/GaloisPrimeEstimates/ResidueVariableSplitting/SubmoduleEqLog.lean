@@ -118,7 +118,7 @@ theorem distLeCard_19 (hK : ∃ a : K, a ≠ 0 ∧ a ≠ 1) (hq : ∀ α, q α =
       · have h1 : (P : ℝ) / q α ≤ (P : ℝ) / Ω α :=
           div_le_div_of_nonneg_left (by positivity) (polynomialAeval_26 α).2 (polynomialAeval_26 α).1
         linarith [hτ α]
-    have differentiableOnEqExp : Real.log (Fintype.card (ZMod (P : ℕ) × ZMod (v α)) : ℝ) ≤ T := by
+    have argumentInProof_397 : Real.log (Fintype.card (ZMod (P : ℕ) × ZMod (v α)) : ℝ) ≤ T := by
       refine le_trans ?_ (hT α)
       rw [Fintype.card_prod, ZMod.card, ZMod.card]
       have h0 : (0 : ℝ) < (P : ℕ) * v α := by
@@ -135,7 +135,7 @@ theorem distLeCard_19 (hK : ∃ a : K, a ≠ 0 ∧ a ≠ 1) (hq : ∀ α, q α =
         nlinarith
       have : (0 : ℝ) ≤ (P : ℕ) := by positivity
       nlinarith
-    exact distLeMul_3 W (hL α) (hL' α) hpr (by linarith) differentiableOnEqExp
+    exact distLeMul_3 W (hL α) (hL' α) hpr (by linarith) argumentInProof_397
   have hφ : 0 ≤ 2 * binEntropyBound (2 * τ) T := by unfold binEntropyBound; positivity
   have hsq : dist (normLeBoundedContinuousFunction W Z siImpl) (normLeBoundedContinuousFunction W Z' siImpl) ^ 2 ≤ (Fintype.card σ : ℝ) * (2 * binEntropyBound (2 * τ) T) ^ 2 := by
     refine hd.trans ?_

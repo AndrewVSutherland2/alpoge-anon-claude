@@ -53,7 +53,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.distBound_23 (c : ℕ)
     Arithmetic.AbsoluteValueCastCondition.lamBound 1 (4 * c) (Arithmetic.AbsoluteValueCastCondition.xLeSubring (by norm_num)) (Arithmetic.AbsoluteValueCastCondition.mvPolynomialInProof_3 (by intro _ _; omega)),
     Arithmetic.AbsoluteValueCastCondition.antitoneStrictBound] with s ⟨ht, hl, hJImpl⟩ hJcImpl ⟨_, _, tiImpl, _⟩ L _ x a hx ha hσ
   clear hAddLeArithmetic
-  have hAlgebraMapNeZero : 0 < s.lam := by linarith
+  have argumentInProof_405 : 0 < s.lam := by linarith
   have hJ0Impl : 0 < s.J := by linarith
   rcases eq_or_lt_of_le (zero_le (a := a)) with rfl | pos
   · have root : 0 < 10 * √s.t := by positivity

@@ -74,8 +74,8 @@ theorem algebraMapInProof_33 {A R : ℕ → ℕ → ℕ → ℕ} {algebraMapInPr
       calc (A m d (4 * d * (t + 1)) : ℝ) * (1 + Real.log |(discr K : ℝ)|)
           ≤ (rangeSup_6 A n d t : ℝ) * X := mul_le_mul hle' (by linarith) (by linarith) (Nat.cast_nonneg _)
         _ < affineHeight y := hCombIdentity.1 hm2Impl
-    obtain ⟨infinitePlaceInProof_42, submoduleZMod_2, hLinearIndependentGt, hAddBound_28⟩ := hP K m hm2Impl y hy0 hu0 T hT w
-    have hs1 := hS m d (4 * d * (t + 1)) hm2Impl K hd x hx0 hValuationLeOne hAs T infinitePlaceInProof_42 submoduleZMod_2 hLinearIndependentGt
+    obtain ⟨infinitePlaceInProof_42, argumentInProof_439, hLinearIndependentGt, hAddBound_28⟩ := hP K m hm2Impl y hy0 hu0 T hT w
+    have hs1 := hS m d (4 * d * (t + 1)) hm2Impl K hd x hx0 hValuationLeOne hAs T infinitePlaceInProof_42 argumentInProof_439 hLinearIndependentGt
     rw [hxs] at hs1
     have hFinrankLeFactorial : (Module.finrank ℚ K : ℝ) = d := by rw [hd]
     rw [hFinrankLeFactorial] at hAddBound_28 hs1
@@ -178,7 +178,7 @@ theorem algebraMapInProof_44 {A R : ℕ → ℕ → ℕ → ℕ} {algebraMapInPr
     set x : Fin (m + 1) → K := Fin.cons (-(∑ l, y l)) y with hx
     have hxs : (fun j : Fin m => x j.succ) = y := funext fun j => by simp [hx]
     have hx0 : ∑ j, x j = 0 := by simp [hx, Fin.sum_cons]
-    obtain ⟨infinitePlaceInProof_42, submoduleZMod_2, hLinearIndependentGt, hAddBound_28, hnorm⟩ := hP K m hm2Impl y hy0 hu0 T hT v
+    obtain ⟨infinitePlaceInProof_42, argumentInProof_439, hLinearIndependentGt, hAddBound_28, hnorm⟩ := hP K m hm2Impl y hy0 hu0 T hT v
     have hd0Impl : (0 : ℝ) < d := by exact_mod_cast hd1Impl
     have hAlgebraMapNeIsFractionRing : (d : ℝ) ≠ 0 := hd0Impl.ne'
     have hm0 : (1 : ℝ) ≤ m := by exact_mod_cast hm1
@@ -199,7 +199,7 @@ theorem algebraMapInProof_44 {A R : ℕ → ℕ → ℕ → ℕ} {algebraMapInPr
       calc (A m d (4 * d * (t + 1)) : ℝ) * (1 + Real.log |(discr K : ℝ)|)
           ≤ (rangeSup_6 A n d t : ℝ) * X := mul_le_mul hle' (by linarith) (by linarith) (Nat.cast_nonneg _)
         _ < affineHeight y := hCombIdentity.1 hm2Impl
-    have hs1 := hS m d (4 * d * (t + 1)) hm2Impl K hd x hx0 hValuationLeOne hAs _ infinitePlaceInProof_42 submoduleZMod_2 hLinearIndependentGt
+    have hs1 := hS m d (4 * d * (t + 1)) hm2Impl K hd x hx0 hValuationLeOne hAs _ infinitePlaceInProof_42 argumentInProof_439 hLinearIndependentGt
     rw [hxs] at hs1
     have hFinrankLeFactorial : (Module.finrank ℚ K : ℝ) = d := by rw [hd]
     rw [hFinrankLeFactorial] at hAddBound_28 hs1

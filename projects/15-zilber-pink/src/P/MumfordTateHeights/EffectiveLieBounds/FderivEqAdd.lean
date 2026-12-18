@@ -37,7 +37,7 @@ theorem elimCard_10 : EffectiveLieBounds.SubmoduleSublatticeSubCondition := by
     ((continuousLinearMapInProof g r).2 ε e0 (colIdentityMemValuationSubring.coreCondition (G.maxIdentity.2.1.mul_left 2) e1) T₁ m.tgt)
   exact ⟨_, (e.trans e2).symm ▸ prodEqMul⟩
 
-theorem finrankIdentityEqAdd (b1Impl : B1Impl) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {N : ℕ} (hN : 0 < N) (x : idealMvPowerSeries_2 g → ℤ) (m : Fin r → ℤ) :
+theorem finrankIdentityEqAdd (b1Impl : B1Impl) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {N : ℕ} (hN : 0 < N) (x : idealMvPowerSeries_2 g → ℤ) (m : Fin r → ℤ) :
     polynomialMvPolynomial_3 T (ThetaFunctions.finrankIdentity N x) m = linearIndependentEqInl T fun i => ((inrGtEqMatrix x + up (-(N : ℤ) • m) : LtImpl (g + r)) i : ℚ) / N := by
   have inlInr_2 : (N : ℚ) ≠ 0 := by positivity
   have := ((b1Impl g r).1 T hT).1 (fun i => x i / N) 0 fun l => m l
@@ -54,7 +54,7 @@ theorem addIdentity_435 {q : ℕ} (hq : 0 < q) (N : ℕ) (T : Pt (g + r)) (a : L
   simp only [Pi.smul_apply, smul_eq_mul]; push_cast
   rw [mul_div_mul_left _ _ this]
 
-theorem valueNeZero_286 (h4 : 4 ∣ M) (hM : 0 < M) (c₀ : toLexInProof g M) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r)
+theorem valueNeZero_286 (h4 : 4 ∣ M) (hM : 0 < M) (c₀ : toLexInProof g M) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r)
     (n0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) (o : Ox r) (m : LtImpl g) : ∃ c : toLexInProof g M, SiegelModularVarieties.GaloisOrbitLemmas.MvPolynomialSubringCondition m c ∧ OptimalSubvarieties.co M T (o, c) ≠ 0 := by
   obtain ⟨q, hq⟩ := h4
   have S := matrixInProof_318 InrInlCondition.castNeZeroNe_4 (Nat.mul_pos hM one_pos) c₀ hT n0
@@ -74,7 +74,7 @@ theorem valueNeZero_286 (h4 : 4 ∣ M) (hM : 0 < M) (c₀ : toLexInProof g M) {T
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hc]; push_cast
   rw [hq']; linear_combination (4 * q : ℤ) * h i
 
-theorem vIdentity_3 (h4 : 4 ∣ M) (hM : 0 < M) (c₀ : toLexInProof g M) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r)
+theorem vIdentity_3 (h4 : 4 ∣ M) (hM : 0 < M) (c₀ : toLexInProof g M) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r)
     (n0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) : ∃ U, ExpConditionInlCondition U ∧ ∀ c ∈ U, OptimalSubvarieties.co M T c ≠ 0 := by
   classical
   choose f f1 f2 using fun e => valueNeZero_286 h4 hM c₀ hT n0 none (relIndexIdentity e)

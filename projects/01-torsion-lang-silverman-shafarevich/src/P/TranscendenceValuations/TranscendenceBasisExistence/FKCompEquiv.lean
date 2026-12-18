@@ -107,12 +107,12 @@ end UniformBounds.CompEquivIsTranscendenceBasisTheory
 
 open IntermediateField GT ValuationHeightToolkit UniformBoundedness.ReductionModP.J Submodule Set UniformBounds in
 theorem UniformBounds.CompEquivIsTranscendenceBasisTheory.uniformBounds_75 (uniformBounds : UniformBounds.UpdateSubringCondition) : UniformBounds.SubmoduleIsAlgClosedCondition := by
-  intro vEqZero valuationIff uniformBounds_2 rel evalEqSum pow fin den valuationBound_15 wp k F L _ _ _ _ _ _ _ _ K _ _ φ _ fkImpl submoduleZMod_2 equivFinInProof submoduleZMod_8 dotProductInProof ringHomEqMatrix W gt
+  intro vEqZero valuationIff uniformBounds_2 rel evalEqSum pow fin den valuationBound_15 wp k F L _ _ _ _ _ _ _ _ K _ _ φ _ fkImpl argumentInProof_439 equivFinInProof submoduleZMod_8 dotProductInProof ringHomEqMatrix W gt
   classical
   have := zeroLocusGt k F
   have := zeroLocusGt k K
   obtain ⟨aMemIntermediateField, -⟩ := evalEqSum.1 k F L K φ submoduleZMod_8 dotProductInProof ringHomEqMatrix
-  obtain ⟨τ, _, t, tt⟩ := StopLinTheory.existsIsTranscendenceBasis submoduleZMod_2
+  obtain ⟨τ, _, t, tt⟩ := StopLinTheory.existsIsTranscendenceBasis argumentInProof_439
   obtain ⟨κ, _, y, ty⟩ := StopLinTheory.existsIsTranscendenceBasis gt.1
   obtain ⟨σ, _, z, tendstoGtAtTop_2⟩ := StopLinTheory.existsIsTranscendenceBasis submoduleZMod_8
   have t' := (StopLinTheory.evalBoundInProof_3 φ tendstoGtAtTop_2 ringHomEqMatrix.1 ringHomEqMatrix.2).isTranscendenceBasis_iff_isAlgebraic.2 (StopLinTheory.vanishingIdealIff φ tendstoGtAtTop_2 ringHomEqMatrix.1)
@@ -127,12 +127,12 @@ theorem UniformBounds.CompEquivIsTranscendenceBasisTheory.uniformBounds_75 (unif
     have e' : adjoin F (φ '' T) = ⊤ := top_unique (ringHomEqMatrix.1.ge.trans (adjoin_le_iff.2 (range_subset_iff.2 fun a => InjectiveOfLinearIndependentIsTheory.tensorProductMemAdjoin φ T a (e.ge trivial))))
     exact show (⊤ : IntermediateField F L).FG from e' ▸ fg_adjoin_of_finite (F := F) (T.finite_toSet.image φ)
   have subalgebraEqTop : NumberFieldHeightOneSpectrum F W := fun a h => IntermediateField.mem_bot.2 ((IntermediateField.mem_bot.1 (aMemIntermediateField a h.algebraMap)).imp fun _ => Subtype.ext)
-  obtain ⟨D₀, f₀⟩ := finrankIdentity vEqZero submoduleZMod_2 tt
-  obtain ⟨algebraMapIdentity_8, xEqZero⟩ := finrankIdentity vEqZero gt.1 ty
+  obtain ⟨D₀, f₀⟩ := finrankIdentity vEqZero argumentInProof_439 tt
+  obtain ⟨algebraMapIdentity_8, argumentInProof_444⟩ := finrankIdentity vEqZero gt.1 ty
   obtain ⟨D, subringInProof_8⟩ := finrankIdentity vEqZero fL (show IsTranscendenceBasis F (φ ∘ z ∘ ε) from t'.comp_equiv ε)
   obtain ⟨D', f'⟩ := finrankIdentity vEqZero fL (isTranscendenceBasisElim ty existsSubalgebraIsAlgebraic)
-  obtain ⟨idealInProof_7, mvPolynomialLam⟩ := finrankIdentity vEqZero (IntermediateFieldCharZeroCondition.trans submoduleZMod_2 fL) (isTranscendenceBasisElim tt subringInProof_8.tb)
-  obtain ⟨m, m0, c, l, r, b, ψ, ⟨-, li, top⟩, H⟩ := singleIdentity_5 vEqZero rel wp fkImpl F W τ κ t y algebraMapIdentity_8 submoduleZMod_2 tt xEqZero subalgebraEqTop gt
+  obtain ⟨idealInProof_7, mvPolynomialLam⟩ := finrankIdentity vEqZero (IntermediateFieldCharZeroCondition.trans argumentInProof_439 fL) (isTranscendenceBasisElim tt subringInProof_8.tb)
+  obtain ⟨m, m0, c, l, r, b, ψ, ⟨-, li, top⟩, H⟩ := singleIdentity_5 vEqZero rel wp fkImpl F W τ κ t y algebraMapIdentity_8 argumentInProof_439 tt argumentInProof_444 subalgebraEqTop gt
   have J0Impl := pow_ne_zero m (matrixMvPolynomial vEqZero subringInProof_8 f').1
   have hW := fun i => mvPolynomialIffMatrix (idealInProof_7 (.inl i)) (fun c => ((f₀.algebraMapIdentity mvPolynomialLam c).1 i).symm ▸ W.algebraMap_mem _) J0Impl top (flat (b := b) (c := c) vEqZero uniformBounds valuationIff uniformBounds_2 pow valuationBound_15 f₀ subringInProof_8 aMemIntermediateField submoduleZMod_8 dotProductInProof ringHomEqMatrix (tendstoGtAtTop_2.comp_equiv ε) m0
     (fun Λ _ _ => (H Λ).imp fun g h => ⟨h.1, _, fun M _ _ _ _ j P DDImpl f O comapInProof => size f₀ vEqZero rel pow gt.1 subalgebraEqTop aMemIntermediateField ty existsSubalgebraIsAlgebraic subringInProof_8 (by
@@ -154,5 +154,5 @@ theorem UniformBounds.CompEquivIsTranscendenceBasisTheory.uniformBounds_75 (unif
   have rr := (rel k K L _ τ _ idealInProof_7 E Function.Embedding.inl mvPolynomialLam submoduleZMod (by
     rintro (i | i) h
     exacts [(h ⟨i, rfl⟩).elim, ⟨_, rfl⟩])).1
-  obtain ⟨a', rfl⟩ := IntermediateField.mem_bot.1 ((evalEqSum.1 k K L F _ submoduleZMod_2 equivFinInProof ⟨evalEqSuccAbove, arithmeticSchemeSetting.cardinalMk_eq_trdeg.symm.trans tt.cardinalMk_eq_trdeg⟩).1 a (CertFiniteEmptyTheory.coeffEqSupport submoduleZMod fun i => (rr i a).symm.trans (h i)))
+  obtain ⟨a', rfl⟩ := IntermediateField.mem_bot.1 ((evalEqSum.1 k K L F _ argumentInProof_439 equivFinInProof ⟨evalEqSuccAbove, arithmeticSchemeSetting.cardinalMk_eq_trdeg.symm.trans tt.cardinalMk_eq_trdeg⟩).1 a (CertFiniteEmptyTheory.coeffEqSupport submoduleZMod fun i => (rr i a).symm.trans (h i)))
   exact subset_adjoin F _ ⟨a', ha, rfl⟩

@@ -10,7 +10,7 @@ namespace ProjectiveVarieties.K
 theorem framesInProof_12.frames (aevalMemSubmodule_2 : CharZeroAdjoinCondition_2) : CharZeroMvPolynomialCondition_31 fun K _ _ _ _ _ _ _ x ψ τ _ => ∃ (M : ℕ) (f : K), f ≠ 0 ∧
     ∀ O : ValuationSubring K, Over ℚ O → ∃ ρ, Frame ℚ O {z | ValuationCondition ψ O x → O.valuation z = 1} τ ρ ∧
       ∀ i, f * ackMembership τ i * ρ ^ M ∈ O := by
-  intro K ι _ _ _ s p m x ψ τ π top algebraicIndependentElim hAlgebraMapNeZero_2 fr
+  intro K ι _ _ _ s p m x ψ τ π top algebraicIndependentElim argumentInProof_406 fr
   have hT : ∀ O : ValuationSubring K, Over ℚ O → ((∃ T ∈ (fun l => insert (aeval x (ψ l))⁻¹ (Set.range x)) ''
       {l | aeval x (ψ l) ≠ 0}, T ⊆ O) ↔ ValuationCondition ψ O x) := by
     refine fun O pMemIdeal => ⟨?_, fun ⟨h, l, e⟩ => ⟨_, ⟨l, fun z => ?_, rfl⟩, Set.insert_subset ?_ (Set.range_subset_iff.2 h)⟩⟩
@@ -31,17 +31,17 @@ theorem framesInProof_12.frames (aevalMemSubmodule_2 : CharZeroAdjoinCondition_2
     ((Set.toFinite {l | aeval x (ψ l) ≠ 0}).image fun l => insert (aeval x (ψ l))⁻¹ (Set.range x)) (by
       rintro _ ⟨l, -, rfl⟩
       exact ⟨(Set.finite_range x).insert _, top_unique (top.ge.trans
-        (IntermediateField.adjoin.mono _ _ _ (Set.subset_insert _ _)))⟩) algebraicIndependentElim hAlgebraMapNeZero_2 fun O pMemIdeal => by
+        (IntermediateField.adjoin.mono _ _ _ (Set.subset_insert _ _)))⟩) algebraicIndependentElim argumentInProof_406 fun O pMemIdeal => by
       simpa only [hT O pMemIdeal, ValuationCondition] using fr O pMemIdeal
   exact ⟨M, f, pairIdentity, fun O pMemIdeal => by simpa only [hT O pMemIdeal] using h O pMemIdeal⟩
 
 theorem topPairIdentity (aevalMemSubmodule_2 : CharZeroAdjoinCondition_2) (fpImpl : ProjectiveVarietiesCondition_18) : ProjectiveVarietiesCondition_16 := by
-  intro K ι _ _ _ s p m x ψ τ π top algebraicIndependentElim hAlgebraMapNeZero_2 fr
-  obtain ⟨M, f, pairIdentity, h⟩ := framesInProof_12.frames aevalMemSubmodule_2 K ι s p m x ψ τ π top algebraicIndependentElim hAlgebraMapNeZero_2 fr
+  intro K ι _ _ _ s p m x ψ τ π top algebraicIndependentElim argumentInProof_406 fr
+  obtain ⟨M, f, pairIdentity, h⟩ := framesInProof_12.frames aevalMemSubmodule_2 K ι s p m x ψ τ π top algebraicIndependentElim argumentInProof_406 fr
   exact fpImpl K ι s p M x ψ τ f top algebraicIndependentElim pairIdentity h
 
 theorem topAeval (aevalMemSubmodule_2 : CharZeroAdjoinCondition_2) (baseSuppIdentity : CharZeroMvPolynomialCondition_9) : B.MvPolynomialAevalCondition_21 := by
-  intro K ι _ _ _ s p m x ψ τ π top algebraicIndependentElim hAlgebraMapNeZero_2 fr u₀ w r hw
+  intro K ι _ _ _ s p m x ψ τ π top algebraicIndependentElim argumentInProof_406 fr u₀ w r hw
   by_cases c : ∃ l, aeval x (ψ l) ≠ 0
   swap
   · refine ⟨1, 0, by simp, fun F _ _ y M _ M0 on _ good => ?_⟩
@@ -50,7 +50,7 @@ theorem topAeval (aevalMemSubmodule_2 : CharZeroAdjoinCondition_2) (baseSuppIden
       rwa [map_inv₀, inv_le_one₀ ((Valuation.pos_iff _).2 (Nat.cast_ne_zero.2 M0.ne'))] at this))
     rw [on _ (not_not.1 fun n => c ⟨l, n⟩), map_zero] at e
     exact absurd e zero_ne_one
-  obtain ⟨M, f, pairIdentity, h⟩ := framesInProof_12.frames aevalMemSubmodule_2 K ι s p m x ψ τ π top algebraicIndependentElim hAlgebraMapNeZero_2 fr
+  obtain ⟨M, f, pairIdentity, h⟩ := framesInProof_12.frames aevalMemSubmodule_2 K ι s p m x ψ τ π top algebraicIndependentElim argumentInProof_406 fr
   obtain ⟨u, w', u0, hw', hb⟩ := baseSuppIdentity K ι s p M x ψ τ f top c algebraicIndependentElim pairIdentity h
   obtain ⟨c, hb⟩ := hb r
   refine ⟨u, c, u0, fun F _ _ y N hr inlInr_2 on ne good a => ?_⟩
@@ -60,8 +60,8 @@ theorem topAeval (aevalMemSubmodule_2 : CharZeroAdjoinCondition_2) (baseSuppIden
   exact e ▸ hb F y N hr inlInr_2 on ne.1 good a
 
 theorem topLeAddOfNonnegRight (h : B.MvPolynomialAevalCondition_21) : MvPolynomialAevalCondition_24 := by
-  intro K ι _ _ _ s p m x ψ τ π top algebraicIndependentElim hAlgebraMapNeZero_2 fr u₀ w r j hw
-  obtain ⟨u, c, u0, hb⟩ := h K ι s p m x ψ τ π top algebraicIndependentElim hAlgebraMapNeZero_2 fr u₀ w r hw
+  intro K ι _ _ _ s p m x ψ τ π top algebraicIndependentElim argumentInProof_406 fr u₀ w r j hw
+  obtain ⟨u, c, u0, hb⟩ := h K ι s p m x ψ τ π top algebraicIndependentElim argumentInProof_406 fr u₀ w r hw
   exact ⟨u, c, u0, fun F _ _ y M a b d e g i => (hb F y M a b d e g i).trans (le_add_of_nonneg_right
     (div_nonneg (Finset.sum_nonneg fun _ _ => Height.zero_le_logHeight₁ _) (by positivity)))⟩
 

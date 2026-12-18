@@ -221,7 +221,7 @@ theorem submoduleGt_64 {sc : UltrafilterTendstoAtTopRepData} (hω : w.subalgebra
     (B₀ := N * B₀ + w.algebraMapInProof * N * (N * (R + 2)) * Real.log (2 * (N * (R + 2)) / (e' / N)))
     (e₀ := e') (e₁ := sc.e / 4) (S := N * (2 * (N * (R + 2)) + 2))
     (fun γ _ => spanUniv_33 γ) (fun γ _ => (hinner γ).1) (by nlinarith) hFoldr_7 he'0 cardInProof_134 (by positivity) rfl hEmptyIdentity
-  have memComplSingletonIff : 20 * (N : ℝ) * (e' / N) = 20 * e' := by field_simp
+  have argumentInProof_436 : 20 * (N : ℝ) * (e' / N) = 20 * e' := by field_simp
   have hSupportIdentity : (nm.map f).sum =
       (nm.map fun γ => ((lab γ).length : ℝ)).sum * e' + nm.length * (20 * N * (e' / N)) :=
     sumIdentity_229 nm _ e' _
@@ -235,7 +235,7 @@ theorem submoduleGt_64 {sc : UltrafilterTendstoAtTopRepData} (hω : w.subalgebra
   refine ⟨hSpanIdentity_10, ?_, ?_⟩
   · rw [hout]
     refine PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w hPrimrecSuccEqZero_5 (by linarith) hFoldr_6 ?_
-    rw [hSupportIdentity, memComplSingletonIff]
+    rw [hSupportIdentity, argumentInProof_436]
     nlinarith
   have hCardEqStep := TotalDegreeRegularCondition.inductionOnEmptyMem (ω := sc.ω) (Finset.univ : Finset inrInProof_2) (fun _ => e')
     (fun i P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
@@ -308,7 +308,7 @@ theorem submoduleGt_64 {sc : UltrafilterTendstoAtTopRepData} (hω : w.subalgebra
     rw [← sumIdentity_229]
     refine (distBound_177 _ _ _).trans (List.sum_le_sum fun γ hγ => ?_)
     have := hi γ (List.mem_toFinset.2 hγ)
-    rw [memComplSingletonIff] at this
+    rw [argumentInProof_436] at this
     linarith
   calc _ ≤ _ := dist_triangle4 _ ((nm.map fun γ => w.polynomialIdentity P (spanUniv_35 γ)).foldr (· ⊞₂ ·) 0)
         ((nm.map fun γ => ((lab γ).map fun τ' => w.polynomialIdentity P (y γ τ')).foldr (· ⊞₂ ·) 0).foldr (· ⊞₂ ·) 0) _
@@ -316,7 +316,7 @@ theorem submoduleGt_64 {sc : UltrafilterTendstoAtTopRepData} (hω : w.subalgebra
         ((nm.map fun γ => ((lab γ).length : ℝ)).sum * (2 * e') + nm.length * (20 * e' + sc.e / (4 * N))) +
         ((nm.map fun γ => ((lab γ).length : ℝ)).sum * e' + nm.length * 0) := add_le_add (add_le_add hm hA) hB
     _ ≤ sc.e := by
-        rw [hSupportIdentity, memComplSingletonIff]
+        rw [hSupportIdentity, argumentInProof_436]
         nlinarith
 
 

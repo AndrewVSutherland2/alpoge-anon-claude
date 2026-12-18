@@ -119,7 +119,7 @@ theorem dualHcard : LiftPairConditionCondition_2 := by
   obtain ⟨ι, hfin, ξ, R, hξ, hAlgOfSizeEqBy, succAboveInProof_3, hAintInProof, hNsmulMemIdentity, hOneLeValIff_2⟩ := hclosedInProof_6 E O g algebraicClosureInProof_19 hy hcard
   have := Fintype.ofFinite ι
   obtain ⟨Dd, -, hDd⟩ := dual E.K ⊥ ι ξ ((DerivationCharZeroTheory.ArithmeticAbelianHeightsCondition_15.isTranscendenceBasisIff ξ).2 hξ)
-  have hValueNeZero_17 : ∀ j, ξ j ≠ 0 := fun j => hξ.1.ne_zero j
+  have argumentInProof_430 : ∀ j, ξ j ≠ 0 := fun j => hξ.1.ne_zero j
   let F : ι → Derivation ℚ E.K E.K := fun j => ξ j • Dd j
   have hDerivation_2 : ∀ j k, F j (ξ k) = if j = k then ξ k else 0 := by
     intro j k
@@ -141,7 +141,7 @@ theorem dualHcard : LiftPairConditionCondition_2 := by
       rw [Derivation.sub_apply, DerivationCharZeroTheory.ArithmeticAbelianHeightsCondition_15.sumIdentity_9, sub_eq_zero]
       simp_rw [hDerivation_2]
       rw [Finset.sum_eq_single k (fun j _ hjk => by rw [ite_eq_right_iff.2 (fun h => absurd h hjk), mul_zero])
-        (fun hk => absurd (Finset.mem_univ k) hk), ite_eq_left_iff.2 (fun h => absurd rfl h), div_mul_cancel₀ _ (hValueNeZero_17 k)]
+        (fun hk => absurd (Finset.mem_univ k) hk), ite_eq_left_iff.2 (fun h => absurd rfl h), div_mul_cancel₀ _ (argumentInProof_430 k)]
   have supportCoeff_37 : Algebra.adjoin ℚ A ≤ R :=
     Algebra.adjoin_le fun a ha => hNsmulMemIdentity a trivial (hA a (Set.mem_insert_of_mem _ ha)).1
       (hA a (Set.mem_insert_of_mem _ ha)).2

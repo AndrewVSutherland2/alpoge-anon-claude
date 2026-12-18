@@ -230,10 +230,10 @@ theorem ioiLeRange_3 (E : LocalResolutionData L) {a₀ : ℝ} (ha : 0 < a₀) {g
               (fun i _ => Set.indicator_nonneg (fun _ _ => by positivity) _) hRangeEqMemRange_2
       linarith [hfnImpl μ, hPowEqLeTrans_10 μ, hValueNonneg_28 μ]
 
-  have rEqZero : ∀ μ, 0 ≤ f μ := fun μ => mul_nonneg (hg0 _ _) (hg0 _ _)
+  have argumentInProof_438 : ∀ μ, 0 ≤ f μ := fun μ => mul_nonneg (hg0 _ _) (hg0 _ _)
   have isIntegralInProof_185 : Integrable (fun μ => S1 μ + S2Impl μ + NumberFieldIndepConditionCondition μ) := (hIntegrableEqIntegrableFinsetSum.add hIntegrableEqIntegrableFinsetSum_3).add hIntegrableEqIntegrableFinsetSum_2
   have step1Impl : ∫ μ in Set.Ioi 0, f μ ≤ ∫ μ in Set.Ioi 0, (S1 μ + S2Impl μ + NumberFieldIndepConditionCondition μ) :=
-    integral_mono_of_nonneg (Filter.Eventually.of_forall fun μ => rEqZero μ) isIntegralInProof_185.integrableOn
+    integral_mono_of_nonneg (Filter.Eventually.of_forall fun μ => argumentInProof_438 μ) isIntegralInProof_185.integrableOn
       (ae_restrict_of_forall_mem measurableSet_Ioi fun μ hμ => hptImpl μ hμ)
   have step2Impl : ∫ μ in Set.Ioi 0, (S1 μ + S2Impl μ + NumberFieldIndepConditionCondition μ) ≤ ∫ μ, (S1 μ + S2Impl μ + NumberFieldIndepConditionCondition μ) :=
     setIntegral_le_integral isIntegralInProof_185

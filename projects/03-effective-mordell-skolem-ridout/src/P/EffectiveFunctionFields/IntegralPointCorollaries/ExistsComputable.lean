@@ -22,7 +22,7 @@ namespace Corollaries.Integral
 open NumberField Height Module Polynomial AbcStatement Arithmetic.V.EffectiveForm Corollaries.ModelValuationSubringFieldAdjoinData Corollaries.Curves
 
 theorem hiterHliftMap (facts : LiftCondition_37) (smooth : CharZeroTranscendentalCondition_2) (formsImpl : CharZeroLinearIndependentCondition)
-    (trace : NumberFieldIsIntegralCondition) (G G' : ℕ → ℕ) (hG : ValuationCondition G) (hG' : ∀ b, G^[99 ^ 3] b ≤ G' b) :
+    (trace : NumberFieldIsIntegralCondition) (G G' : ℕ → ℕ) (hG : IsGrowthFunction G) (hG' : ∀ b, G^[99 ^ 3] b ≤ G' b) :
     (CorollariesCondition_4 G → SIntegralPointsBound (G' 0) ∧ NumberFieldEncardCondition_3 G' ∧ CastRingHomCoeffCondition G') ∧
       (CorollariesCondition_5 G → NumberFieldIntegralPointsBound G') ∧ (NumberFieldGenusCondition G → NumberFieldEncardCondition_2 G') := by
   obtain ⟨-, -, -, hiterImpl, -, -, -, hlift, -, -, -⟩ := iterateSuccPos G hG
@@ -44,7 +44,7 @@ theorem hiterHliftMap (facts : LiftCondition_37) (smooth : CharZeroTranscendenta
   exact ⟨weak.1, weak.2, liftCondition_168 _ G' (lift 2 (by norm_num)) (liftCondition_156 G^[99] _ hLiftEqHlift
     (liftCondition_103 G G^[99] ⟨hG, fun b => le_rfl⟩) (errMulLeMulOfNonnegRight hF le₁))⟩
 
-private theorem liftLePow_2 {G G' : ℕ → ℕ} (hG : ValuationCondition G) (hG' : ∀ b, G^[99 ^ 3] b ≤ G' b) :
+private theorem liftLePow_2 {G G' : ℕ → ℕ} (hG : IsGrowthFunction G) (hG' : ∀ b, G^[99 ^ 3] b ≤ G' b) :
     Lift G^[99] G' ∧ ∀ b, G b ≤ G^[99] b := by
   obtain ⟨-, -, -, hiterImpl, -, -, -, hlift, -, -, -⟩ := iterateSuccPos G hG
   have h := hlift 1 2 (by norm_num)
@@ -53,7 +53,7 @@ private theorem liftLePow_2 {G G' : ℕ → ℕ} (hG : ValuationCondition G) (hG
   have h' := hiterImpl 1 99 b b (by norm_num) le_rfl
   rwa [Function.iterate_one] at h'
 
-theorem hGFacts (facts : LiftCondition_37) (G G' : ℕ → ℕ) (hG : ValuationCondition G)
+theorem hGFacts (facts : LiftCondition_37) (G G' : ℕ → ℕ) (hG : IsGrowthFunction G)
     (hG' : ∀ b, G^[99 ^ 3] b ≤ G' b) (hF : CorollariesCondition_4 G) : NumberFieldLogCondition_15 G' :=
   finrankInProof_12 powDistinctFin finrankFinrankPos_32
     (errHcard twoNeZeroDivNeZero powDistinctFin finrankFinrankPos_32) G^[99] G' (liftLePow_2 hG hG').1
@@ -67,7 +67,7 @@ theorem factsSmooth (facts : LiftCondition_37) (smooth : CharZeroTranscendentalC
     (hle 3 (by norm_num) b).trans (by have h := hJImpl.2 b; rwa [Function.iterate_one] at h)
 
 theorem existsComputable_5 (facts : LiftCondition_37) (smooth : CharZeroTranscendentalCondition_2) (formsImpl : CharZeroLinearIndependentCondition)
-    (trace : NumberFieldIsIntegralCondition) (G : ℕ → ℕ) (hG : ValuationCondition G) (hc : Computable G) :
+    (trace : NumberFieldIsIntegralCondition) (G : ℕ → ℕ) (hG : IsGrowthFunction G) (hc : Computable G) :
     ∃ G' : ℕ → ℕ, Computable G' ∧
       (CorollariesCondition_4 G → SIntegralPointsBound (G' 0) ∧ NumberFieldEncardCondition_3 G' ∧ CastRingHomCoeffCondition G' ∧ NumberFieldLogCondition_15 G') ∧
         (CorollariesCondition_5 G → NumberFieldIntegralPointsBound G') ∧ (NumberFieldGenusCondition G → NumberFieldEncardCondition_2 G') := by

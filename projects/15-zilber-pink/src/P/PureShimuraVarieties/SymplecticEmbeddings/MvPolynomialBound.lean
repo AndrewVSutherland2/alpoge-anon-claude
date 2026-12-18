@@ -9,29 +9,29 @@ open scoped ComplexOrder
 variable {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n}
 theorem idealSpanIdentity_27 {a b : Type} [Fintype b] (K : Type) [Field K] [CharZero K] (p : Matrix a b ℚ) (x : b → ℚ) :
     idealSpan_2 K p *ᵥ (fun i => (x i : K)) = fun i => ((p *ᵥ x) i : K) := funext fun i => ((Rat.castHom K).map_mulVec p x i).symm
-theorem mvPolynomialIdentity_79 (K : Type) [Field K] [CharZero K] : isKillingDistinct D.L K = idealSpan_2 K (isKillingDistinct D.L ℚ) := by ext; simp [isKillingDistinct]
+theorem mvPolynomialIdentity_79 (K : Type) [Field K] [CharZero K] : killingMatrix D.L K = idealSpan_2 K (killingMatrix D.L ℚ) := by ext; simp [killingMatrix]
 theorem comapIdentityGt {κ : Type} [Fintype κ] {x x' : κ → MatrixMvPolynomialCondition D.n ℝ} (m : ∀ j, x j ∈ submoduleInProof_2 U ∧ x' j ∈ submoduleInProof_2 U) (e : ∀ a ∈ U,
-    ∑ j, (isAdicCompleteIdeal a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x' j) • x j = isAdicCompleteIdeal a ∧ ∑ j, (isAdicCompleteIdeal a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x j) • x' j = isAdicCompleteIdeal a) :
+    ∑ j, (isAdicCompleteIdeal a ⬝ᵥ killingMatrix D.L ℝ *ᵥ x' j) • x j = isAdicCompleteIdeal a ∧ ∑ j, (isAdicCompleteIdeal a ⬝ᵥ killingMatrix D.L ℝ *ᵥ x j) • x' j = isAdicCompleteIdeal a) :
     ValuationSubringValuationMemMvData U (fun j => comapIdentity (x j)) fun j => comapIdentity (x' j) := by
-  have : ∀ {x x' : κ → MatrixMvPolynomialCondition D.n ℝ}, (∀ a ∈ U, ∑ j, (isAdicCompleteIdeal a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x' j) • x j = isAdicCompleteIdeal a) →
-      ∀ a ∈ integralBound U, ∑ j, (a ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ comapIdentity (x' j)) • comapIdentity (x j) = a := fun {x x'} h a b => by
-    have k : ∀ a, (∑ j, ((dotProductBilin ℂ ℂ).flip (isKillingDistinct D.L ℂ *ᵥ comapIdentity (x' j))).smulRight (comapIdentity (x j))) a =
-      ∑ j, (a ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ comapIdentity (x' j)) • comapIdentity (x j) := fun a => by simp
+  have : ∀ {x x' : κ → MatrixMvPolynomialCondition D.n ℝ}, (∀ a ∈ U, ∑ j, (isAdicCompleteIdeal a ⬝ᵥ killingMatrix D.L ℝ *ᵥ x' j) • x j = isAdicCompleteIdeal a) →
+      ∀ a ∈ integralBound U, ∑ j, (a ⬝ᵥ killingMatrix D.L ℂ *ᵥ comapIdentity (x' j)) • comapIdentity (x j) = a := fun {x x'} h a b => by
+    have k : ∀ a, (∑ j, ((dotProductBilin ℂ ℂ).flip (killingMatrix D.L ℂ *ᵥ comapIdentity (x' j))).smulRight (comapIdentity (x j))) a =
+      ∑ j, (a ⬝ᵥ killingMatrix D.L ℂ *ᵥ comapIdentity (x' j)) • comapIdentity (x j) := fun a => by simp
     rw [← k]
     refine integralBoundLeLinearMap (W := LinearMap.eqLocus _ LinearMap.id) (fun a b => (k _).trans ?_) b
     conv_rhs => rw [← h a b]
     ext i; simp [ofRealIdentity_10, comapIdentity, dotProduct, mulVec]
   exact ⟨fun j => ⟨comapIdentityMemIntegralBound.2 (m j).1, comapIdentityMemIntegralBound.2 (m j).2⟩, fun a b => ⟨this (fun a b => (e a b).1) a b, this (fun a b => (e a b).2) a b⟩⟩
-theorem matrixIdentity_1106 (x z : MatrixMvPolynomialCondition D.n ℝ) : x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ matrixInProof_21 D.L y *ᵥ z = (matrixInProof_21 D.L y *ᵥ x) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z := by
+theorem matrixIdentity_1106 (x z : MatrixMvPolynomialCondition D.n ℝ) : x ⬝ᵥ killingMatrix D.L ℝ *ᵥ matrixInProof_21 D.L y *ᵥ z = (matrixInProof_21 D.L y *ᵥ x) ⬝ᵥ killingMatrix D.L ℝ *ᵥ z := by
   simp only [matrixEqAdd_8, mulVec_add, mulVec_smul, add_dotProduct, dotProduct_add, smul_dotProduct, dotProduct_smul, vecMulTransposeDotProductMulVecEq, neg_neg]
 theorem submoduleGtComapIdentity (t : D.SubSubmoduleCondition U y) : ∃ (k : ℕ) (b : Fin k → MatrixMvPolynomialCondition D.n ℝ), (∀ j, b j ∈ submoduleInProof_2 U) ∧
     ValuationSubringValuationMemMvData U (fun j => comapIdentity (-(matrixInProof_21 D.L y *ᵥ b j))) fun j => comapIdentity (b j) := by
-  obtain ⟨B, hB⟩ : ∃ B : LinearMap.BilinForm ℝ (submoduleInProof_2 U), ∀ x z, B x z = x.1 ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ -(matrixInProof_21 D.L y *ᵥ z) :=
-    ⟨(Matrix.toBilin' (isKillingDistinct D.L ℝ * -matrixInProof_21 D.L y)).restrict _, fun x z => (Matrix.toBilin'_apply' _ x.1 z.1).trans (by
+  obtain ⟨B, hB⟩ : ∃ B : LinearMap.BilinForm ℝ (submoduleInProof_2 U), ∀ x z, B x z = x.1 ⬝ᵥ killingMatrix D.L ℝ *ᵥ -(matrixInProof_21 D.L y *ᵥ z) :=
+    ⟨(Matrix.toBilin' (killingMatrix D.L ℝ * -matrixInProof_21 D.L y)).restrict _, fun x z => (Matrix.toBilin'_apply' _ x.1 z.1).trans (by
       rw [← mulVec_mulVec, neg_mulVec])⟩
   obtain ⟨k, b, h⟩ := reprIdentity_4 B (fun x z => by rw [hB, hB, mulVec_neg, mulVec_neg, dotProduct_neg, dotProduct_neg, matrixIdentity_1106, traceIdentityTraceMulCommEq])
     fun x n => by rw [hB, mulVec_neg, dotProduct_neg, neg_pos]; exact matrixNeg t.1 fun o => n (Subtype.ext o)
-  have e : ∀ a ∈ submoduleInProof_2 U, ∑ j, (a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ -(matrixInProof_21 D.L y *ᵥ b j)) • (b j).1 = a := fun a m => by
+  have e : ∀ a ∈ submoduleInProof_2 U, ∑ j, (a ⬝ᵥ killingMatrix D.L ℝ *ᵥ -(matrixInProof_21 D.L y *ᵥ b j)) • (b j).1 = a := fun a m => by
     simpa only [h, hB, Submodule.coe_sum, Submodule.coe_smul] using congrArg Subtype.val (b.sum_repr ⟨a, m⟩)
   have tt : ∀ x, matrixInProof_21 D.L y *ᵥ matrixInProof_21 D.L y *ᵥ x = x := fun x => by rw [mulVec_mulVec, matrixEqOne_6 (bijSubMembershipMem t.1).1, one_mulVec]
   refine ⟨k, fun j => b j, fun j => (b j).2, comapIdentityGt (fun j => ⟨neg_mem (matrixMemSubmodule_2 t _ (b j).2), (b j).2⟩) fun a m =>
@@ -41,12 +41,12 @@ theorem submoduleGtComapIdentity (t : D.SubSubmoduleCondition U y) : ∃ (k : �
 structure diagonalFMembership (U : CoeffConstantZeroCondition D.n) (p k : FlipCondition D.n ℚ) : Prop where
   m : ∀ x, p *ᵥ x ∈ U
   fix : ∀ x ∈ U, p *ᵥ x = x
-  ad : ∀ x ∈ U, ∀ z, x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ p *ᵥ z = x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ z
-  inv : isKillingDistinct D.L ℚ * k = 1
+  ad : ∀ x ∈ U, ∀ z, x ⬝ᵥ killingMatrix D.L ℚ *ᵥ p *ᵥ z = x ⬝ᵥ killingMatrix D.L ℚ *ᵥ z
+  inv : killingMatrix D.L ℚ * k = 1
 theorem comapIdentityGt_2 {p k : FlipCondition D.n ℚ} (h : diagonalFMembership U p k) :
     ValuationSubringValuationMemMvData U (fun j => comapIdentity (isAdicCompleteIdeal (p *ᵥ Pi.single j 1))) fun j => comapIdentity (isAdicCompleteIdeal (p *ᵥ k *ᵥ Pi.single j 1)) := by
-  have c : ∀ {x x' : Fin D.n → MatrixMvPolynomialCondition D.n ℚ} {a}, ∑ j, (a ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x' j) • x j = a →
-      ∑ j, (isAdicCompleteIdeal a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ isAdicCompleteIdeal (x' j)) • isAdicCompleteIdeal (x j) = isAdicCompleteIdeal a := fun e => by
+  have c : ∀ {x x' : Fin D.n → MatrixMvPolynomialCondition D.n ℚ} {a}, ∑ j, (a ⬝ᵥ killingMatrix D.L ℚ *ᵥ x' j) • x j = a →
+      ∑ j, (isAdicCompleteIdeal a ⬝ᵥ killingMatrix D.L ℝ *ᵥ isAdicCompleteIdeal (x' j)) • isAdicCompleteIdeal (x j) = isAdicCompleteIdeal a := fun e => by
     conv_rhs => rw [← e]
     ext i; simp [mvPolynomialIdentity_79 ℝ, isAdicCompleteIdeal, dotProduct, mulVec]
   refine comapIdentityGt (fun j => ⟨submoduleMembership (h.m _), submoduleMembership (h.m _)⟩) fun a m => ⟨c ?_, c ?_⟩ <;>

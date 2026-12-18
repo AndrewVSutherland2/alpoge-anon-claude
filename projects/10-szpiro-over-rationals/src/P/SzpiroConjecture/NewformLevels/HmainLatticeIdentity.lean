@@ -39,7 +39,7 @@ private theorem isOpenIsOpenLtLt {L G : ℂ → ℂ} {σ : ℝ} (hσ : σ < 2)
     (h : ∀ s : ℂ, 2 < s.re → L s = G s) : ∀ s : ℂ, σ < s.re → L s = G s := by
   have hU : IsOpen {s : ℂ | σ < s.re} := isOpen_lt continuous_const Complex.continuous_re
   have lamInProof_78 := hL.analyticOnNhd hU
-  have hPolynomialEqZero_2 : AnalyticOnNhd ℂ G {s : ℂ | σ < s.re} := fun s _ => hG.analyticAt s
+  have argumentInProof_417 : AnalyticOnNhd ℂ G {s : ℂ | σ < s.re} := fun s _ => hG.analyticAt s
   have hpre : IsPreconnected {s : ℂ | σ < s.re} := (convex_halfSpace_re_gt σ).isPreconnected
   have h3 : (3 : ℂ) ∈ {s : ℂ | σ < s.re} := by
     change σ < (3 : ℂ).re
@@ -51,7 +51,7 @@ private theorem isOpenIsOpenLtLt {L G : ℂ → ℂ} {σ : ℝ} (hσ : σ < 2)
     filter_upwards [hmem] with s hs
     exact h s hs
   intro s hs
-  exact lamInProof_78.eqOn_of_preconnected_of_eventuallyEq hPolynomialEqZero_2 hpre h3 logHeightLeFinrank hs
+  exact lamInProof_78.eqOn_of_preconnected_of_eventuallyEq argumentInProof_417 hpre h3 logHeightLeFinrank hs
 
 open scoped Classical in
 private theorem natAbsIdentity_41 (W : WeierstrassCurve ℤ) :

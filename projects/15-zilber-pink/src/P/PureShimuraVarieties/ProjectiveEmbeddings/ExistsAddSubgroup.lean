@@ -24,7 +24,7 @@ open Polynomial in
 theorem existsAddSubgroup : AddSubgroupMatrixCondition_2 := fun D D' E e _ => by
   obtain ⟨a, ha⟩ := aevalEqRange E.n
   obtain ⟨b, hb⟩ := cardEqLinearMap D'.n
-  obtain ⟨κ, hk⟩ := Finite.exists_le fun p : _ × _ => (isKillingDistinct D'.L ℤ p.1 p.2).natAbs
+  obtain ⟨κ, hk⟩ := Finite.exists_le fun p : _ × _ => (killingMatrix D'.L ℤ p.1 p.2).natAbs
   obtain ⟨c, hc⟩ := isPullbackSpec (C D'.n.factorial * ((X + C 2) ^ a + C D'.n * (C κ * ((X + C 2) ^ a + C 2) ^ b)) ^ D'.n)
   refine ⟨c, fun G x s n => ?_⟩
   obtain ⟨S, s1, s2⟩ := ha G x s
@@ -35,11 +35,11 @@ theorem existsAddSubgroup : AddSubgroupMatrixCondition_2 := fun D D' E e _ => by
   have k1Impl : ∀ z, AdelicGaloisAction.degreeOfEqMinpoly e 0 z ∈ G ↔ z ∈ K := fun z => by simp only [s2, mvPolynomialInProof, dt, zero_dotProduct, zero_add]
   have k2Impl := hb K _ ⟨(· ∘ e ∘ .inr) '' S, Set.forall_mem_image.2 fun t m i => s1 t m _, fun z => (mvPolynomialInProof z).trans
     ⟨fun h => Set.forall_mem_image.2 h, fun h t m => h _ ⟨t, m, rfl⟩⟩⟩
-  have mulLeCast : ∀ v z, v ⬝ᵥ zeroLocusGt (isKillingDistinct D'.L ℤ *ᵥ z) = AdelicGaloisAction.lamNeZero_2 D' v (zeroLocusGt z) := fun v z =>
+  have mulLeCast : ∀ v z, v ⬝ᵥ zeroLocusGt (killingMatrix D'.L ℤ *ᵥ z) = AdelicGaloisAction.lamNeZero_2 D' v (zeroLocusGt z) := fun v z =>
     congrArg _ (funext fun i => (Int.castRingHom ℚ).map_mulVec _ z i)
-  obtain ⟨A, a1, a2⟩ := mvPolynomialIffEval ((· ∘ e ∘ .inr) '' S ∪ (isKillingDistinct D'.L ℤ *ᵥ ·) '' {z | zeroLocusGt z ∈ K ∧ ∀ i, |z i| ≤ (((x + 2) ^ a + 2) ^ b : ℕ)}) fun v h =>
+  obtain ⟨A, a1, a2⟩ := mvPolynomialIffEval ((· ∘ e ∘ .inr) '' S ∪ (killingMatrix D'.L ℤ *ᵥ ·) '' {z | zeroLocusGt z ∈ K ∧ ∀ i, |z i| ≤ (((x + 2) ^ a + 2) ^ b : ℕ)}) fun v h =>
     have m := (mvPolynomialInProof v).2 fun t m => h _ (.inl ⟨t, m, rfl⟩)
-    n v ((k1Impl v).2 m) (adjoinEqTop (W := (inlIdentity_2 v).comap (isKillingDistinct D'.L ℚ).mulVecLin) k2Impl (fun z p q => (mulLeCast v z).symm.trans (h _ (.inr ⟨z, ⟨p, q⟩, rfl⟩))) m)
+    n v ((k1Impl v).2 m) (adjoinEqTop (W := (inlIdentity_2 v).comap (killingMatrix D'.L ℚ).mulVecLin) k2Impl (fun z p q => (mulLeCast v z).symm.trans (h _ (.inr ⟨z, ⟨p, q⟩, rfl⟩))) m)
   refine ⟨A.det.natAbs, Int.natAbs_pos.2 a2, le_trans ?_ (hc x), fun u v m o => ?_⟩
   · have := det_le (A := A) (abv := AbsoluteValue.abs) (x := (((x + 2) ^ a + D'.n * (κ * ((x + 2) ^ a + 2) ^ b) : ℕ) : ℤ)) fun i j => by
       obtain ⟨t, m, r⟩ | ⟨z, m, r⟩ := a1 i <;> rw [← r]

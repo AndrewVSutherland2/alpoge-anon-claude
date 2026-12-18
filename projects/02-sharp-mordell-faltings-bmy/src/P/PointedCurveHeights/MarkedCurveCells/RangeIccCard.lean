@@ -31,14 +31,14 @@ private theorem yLeGenus (g k : ℕ) : k ≤ ex^[k] g := by
   | zero => exact Nat.zero_le _
   | succ k ih => rw [Function.iterate_succ_apply']; exact Nat.succ_le_of_lt (ih.trans_lt (sStrictBound _))
 
-private theorem genusBound_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (k b : ℕ) : ex^[k] b ≤ G^[k] b := by
+private theorem genusBound_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (k b : ℕ) : ex^[k] b ≤ G^[k] b := by
   induction k with
   | zero => exact le_rfl
   | succ k ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
     exact (monotoneInProof_8 ih).trans (hG.2 _)
 
-private theorem monotoneGtPow_5 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : Monotone fun k => G^[k] b :=
+private theorem monotoneGtPow_5 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : Monotone fun k => G^[k] b :=
   monotone_nat_of_le_succ fun k => by
     rw [Function.iterate_succ_apply']; exact (sStrictBound _).le.trans (hG.2 _)
 
@@ -47,7 +47,7 @@ private theorem monotoneInProof_87 : Monotone powLeAck_2 := fun a b h => by
   calc ex^[ex^[9] a] a ≤ ex^[ex^[9] a] b := monotoneInProof_8.iterate _ h
     _ ≤ ex^[ex^[9] b] b := monotoneGtPow_4 b (monotoneInProof_8.iterate 9 h)
 
-private theorem addBound_566 {G G' : ℕ → ℕ} (h : ClosedConditionDimCondition 1 G G') (g n : ℕ) : ex (arithmeticGeneratorsCondition g n) ≤ G' (g + n) := by
+private theorem addBound_566 {G G' : ℕ → ℕ} (h : JumpLift 1 G G') (g n : ℕ) : ex (arithmeticGeneratorsCondition g n) ≤ G' (g + n) := by
   set b := g + n
   have h10Impl : ex^[9] b + 4 ≤ ex^[10] b := by
     rw [show ex^[10] b = ex (ex^[9] b) from Function.iterate_succ_apply' ex 9 b]
@@ -119,7 +119,7 @@ private theorem rangeIccEqGenus (g n : ℕ) :
     (rangeIccInProof g n).card = (PointedCurveNormalForms.rangeIccInProof g).card + n * (4 * g + 1) := by
   simp [rangeIccInProof, Finset.card_disjSum, Finset.card_product]
 
-private theorem cardLePow {G G' : ℕ → ℕ} (h : ClosedConditionDimCondition 1 G G') (g n r : ℕ) (S₀ : Finset ℕ) (hg : 0 < g)
+private theorem cardLePow {G G' : ℕ → ℕ} (h : JumpLift 1 G G') (g n r : ℕ) (S₀ : Finset ℕ) (hg : 0 < g)
     (hCardIdentity_4 : CardCondition_8 g S₀) (hr : r ≤ 2 ^ (2 * g)) :
     2 * (rangeIccInProof g n).card + (2 * g + 3) + r + arithmeticGeneratorsCondition g n + small g + small g * (1 + ∑ i ∈ S₀, i) ≤ G' (g + n) := by
   rw [rangeIccEqGenus]

@@ -1,7 +1,7 @@
 module
 
 public import P.GaloisGaussianGeometry.BaseGeometryExistence.Pair
-public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
+public import P.Framework.GaussianModelRealization.PartitionPaths.RenamedBlock
 
 @[expose] public section
 

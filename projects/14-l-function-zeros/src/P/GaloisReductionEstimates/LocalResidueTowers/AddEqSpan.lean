@@ -36,7 +36,7 @@ theorem equivOfCardEqSubmoduleIndep {Γ Δ : Type} [Fintype Γ] [Fintype Δ] {Z 
 
 theorem spanIdentity_171 {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {E : LocalResolutionData L} {Γ : ℕ → Type}
     [∀ i, Fintype (Γ i)] (Y : ∀ i, MixedSampleSpace → Γ i) {n : ℕ} (hU : IsUniformLocal fun ω (i : Fin n) => Y i ω)
-    {𝒦 : Set E.w.W.M.F} (h : SmulBoxMatrixInfixlData 𝒦) (hm : ∀ i < n, entropyFiltration E.w.W (Y i) ∈ 𝒦) :
+    {𝒦 : Set E.w.W.M.F} (h : IsPairingAdditiveCone 𝒦) (hm : ∀ i < n, entropyFiltration E.w.W (Y i) ∈ 𝒦) :
     ∀ k ≤ n, entropyFiltration E.w.W (fun ω (i : Fin k) => Y i ω) = boxSum (Finset.range k) fun i => entropyFiltration E.w.W (Y i) := by
   classical
   intro k
@@ -82,7 +82,7 @@ theorem addEqSpan_2 (F : E.LocalLogConditionRLeTopLeData) {m : ℕ} (C : MixedSa
     (hU : IsUniformLocal (fun ω => ((fun j : Fin F.S.r => F.X.H j ω), C ω)))
     (hC : IsDeterminedBy C (fun ω => (F.X.V ω, F.X.A ω)))
     (hAlgebraMapMemA : IsDeterminedBy (fun ω => (F.X.V ω, F.X.A ω)) (fun ω => ((fun j : Fin F.S.r => F.X.H j ω), C ω))) :
-    ∃ 𝒦 : Set E.w.W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ i < F.S.r, entropyFiltration E.w.W (F.X.δ i) ∈ 𝒦) ∧
+    ∃ 𝒦 : Set E.w.W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ i < F.S.r, entropyFiltration E.w.W (F.X.δ i) ∈ 𝒦) ∧
       (∀ i < F.S.r, entropyFiltration E.w.W (F.X.H i) ∈ 𝒦) ∧ entropyFiltration E.w.W C ∈ 𝒦 ∧
       (∀ j < F.S.r, entropyFiltration E.w.W (fun ω => (F.X.δ j ω, F.X.H j ω)) = entropyFiltration E.w.W (F.X.δ j) ⊞₂ entropyFiltration E.w.W (F.X.H j)) ∧
       ∀ j < F.S.r, entropyFiltration E.w.W (fun ω => ((fun i : Fin (j + 1) => F.X.δ i ω), ((fun i : Fin F.S.r => F.X.H i ω), C ω))) =

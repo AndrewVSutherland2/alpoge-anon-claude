@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.AckermannDegreeBounds.DerivIdealSheafIteratePowLe
+import P.TranscendenceValuations.AckermannDegreeBounds.RelationDegreeAndPrimeCount
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
@@ -59,7 +59,7 @@ theorem aevalEqRange [CharZero k] [IsAlgClosed Ω] (hT : 2 ≤ T) (hS : TotalDeg
   obtain ⟨R, -, r2, addBound⟩ := irreducibleIff (by omega) hS Y (fun o => (y0Impl o).trans (by omega)) hz valuationEqOne_8 fun i => by
     simp only [← y2]; exact (int i).isAlgebraic
   refine ⟨aeval Y R, aevalIff_15.2 ((comp_aeval_apply Y (aeval z') R).trans ((addBound R).2 dvd_rfl)), fun h => hn ?_,
-    (aevalLeTotalDegree_8 y0Impl R).trans ((mul_one _).trans_le (r2.trans (derivIdealSheafIterate_pow_le hT _)))⟩
+    (aevalLeTotalDegree_8 y0Impl R).trans ((mul_one _).trans_le (r2.trans (succ_mul_pow_le_pow_two_mul hT _)))⟩
   obtain ⟨O, r, o, hr, e⟩ := overIdentity (k := k) (y' := fun o => aeval z' (Y o)) (y := fun o => aeval z (Y o)) fun P hP =>
     Ideal.mem_of_dvd _ ((addBound P).1 (aevalIff_15.1 hP)) (aevalIff_15.2 ((comp_aeval_apply Y (aeval z) R).symm.trans (aevalIff_15.1 h)))
   have ev := hr.aeval o (oMembership_18 (hc O o) fun a => (e (some a)).1)

@@ -72,13 +72,13 @@ theorem torsionPoints_28 : MvPolynomialTopCondition_148 := by
     have e2 := mul_le_mul_of_nonneg_left hrrImpl (by positivity : (0 : ℝ) ≤ c₁)
     linarith
   obtain ⟨a₀, ha₀, hxa⟩ := hch.gEqInl.2 x hx carrierInProof_18
-  have hValueEqZero_20 : χ 0 = y := hch.gEqInl.1
+  have argumentInProof_422 : χ 0 = y := hch.gEqInl.1
   have hMemBallSelfIdentity_2 : (0 : Fin d → ℂ) ∈ ball (0 : Fin d → ℂ) 1 := mem_ball_self one_pos
   have hAddZeroIdentity := hch.pt 0 hMemBallSelfIdentity_2
   have hBall_5 := hch.pt a₀ ha₀
   have hNormEqBy_18 : ‖a₀‖ ^ 2 ≤ c₁ * derivLogDeriv D x y := by
     have := ((hBall_5.2.2) 0 hMemBallSelfIdentity_2).1
-    rwa [sub_zero, hxa, hValueEqZero_20] at this
+    rwa [sub_zero, hxa, argumentInProof_422] at this
   have hNormEqBy_26 : ‖a₀‖ ≤ c₁ * r := by
     have h2 : ‖a₀‖ ^ 2 ≤ ((c₁ : ℝ) * r) ^ 2 := by
       rw [← hsym] at hNormEqBy_18
@@ -128,7 +128,7 @@ theorem torsionPoints_28 : MvPolynomialTopCondition_148 := by
     have hbnImpl : ‖b‖ < 1 / k := by rwa [mem_ball, dist_zero_right] at hb
     have hByIdentity_305 : derivLogDeriv D y (χ b) ≤ 1 / k := by
       have h := (hAddZeroIdentity.2.2 b hb1).2
-      rw [hValueEqZero_20, zero_sub, norm_neg] at h
+      rw [argumentInProof_422, zero_sub, norm_neg] at h
       have hIfPosIdentity : ‖b‖ ≤ 1 := le_trans hbnImpl.le hk1'
       calc derivLogDeriv D y (χ b) ≤ ‖b‖ ^ 2 := h
         _ = ‖b‖ * ‖b‖ := sq _
@@ -176,7 +176,7 @@ theorem torsionPoints_28 : MvPolynomialTopCondition_148 := by
     have e : AutomorphicForms.cardEqT D y = ‖D.castGt (kroneckerMapEqTrace D y) y‖ := rfl
     rw [← e]; field_simp
   have hyv : idealEqLog D k f y = ‖F 0‖ := by
-    rw [← hValueEqZero_20, hMatrixZModIdentity_5 0 hMemBallSelfIdentity_2, hValueEqZero_20, hMatrixZModIdentity_7, one_pow, Real.sqrt_one, mul_one]
+    rw [← argumentInProof_422, hMatrixZModIdentity_5 0 hMemBallSelfIdentity_2, argumentInProof_422, hMatrixZModIdentity_7, one_pow, Real.sqrt_one, mul_one]
   obtain ⟨kInProof, algebraMapInProof_148, algebraMapInProof_151, -⟩ := hN D hDn x hAddLeX y distInProof_15
   have hMatrixZModEqBy : matrixZMod D x y ≤ 1 := by
     have : 0 ≤ derivLogDeriv D y x / c₀ := div_nonneg hDistBound_15 (Nat.cast_nonneg _)

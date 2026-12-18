@@ -23,8 +23,8 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.localResolutionDataMatrix {
     {a : Nat.Primes → σ → ℕ → ℝ → ℝ≥0} {β : L ≃ₐ[ℚ] L} {q : σ → ℕ} [∀ α, NeZero (q α)] {B B' e e' : ℝ}
     (h : w.SrcCompatAevalIffTgtData ω S n a β q B e) (hB : B ≤ B') (he : e ≤ e') : w.SrcCompatAevalIffTgtData ω S n a β q B' e' := by
   intro X hX
-  obtain ⟨y, f, hy, rEqZero, hfe, hf⟩ := h X hX
-  exact ⟨y, f, ⟨hy.fin, hy.mean, hy.range, hy.ht.trans hB⟩, rEqZero, hfe.trans he, hf⟩
+  obtain ⟨y, f, hy, argumentInProof_438, hfe, hf⟩ := h X hX
+  exact ⟨y, f, ⟨hy.fin, hy.mean, hy.range, hy.ht.trans hB⟩, argumentInProof_438, hfe.trans he, hf⟩
 
 set_option maxHeartbeats 800000 in
 theorem logLePrim (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : NeZeroAlgebraMapCondition L) :

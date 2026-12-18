@@ -164,7 +164,7 @@ private theorem submoduleSystemIdentity_43 {κ : Type} [Fintype κ] (U : κ → 
     SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.submoduleSystemIff, Function.comp_apply]
   exact forall_comm
 
-private theorem cardEqSubmoduleSystem_2 {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Matrix ρ κ 𝔽)
+private theorem card_mul_rank_iSup_columnImage_eq_rank {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Matrix ρ κ 𝔽)
     (U : κ → M.Sub Unit) :
     (Fintype.card n : ℝ) * FiniteMassSubmoduleSystem.rank (⨆ i, SubmoduleSystem.Sub.columnImage (fun r => v r i) (st.castSuccEqLast Unit (U i))) =
       FiniteMassSubmoduleSystem.rank (⨆ p : κ × n, SubmoduleSystem.Sub.columnImage (fun r => funcGtCardIdentity b v r p) (U p.1)) := by
@@ -181,7 +181,7 @@ private theorem actInProof_4 (A : GaussianGeometry ℚ) (st : BasisBoundedLattic
   pair _ _ _ _ a a' := by
     rw [← injectiveMapInfEq, FiniteMassSubmoduleSystem.subCardEq, FiniteMassSubmoduleSystem.subCardEq, mulLeftCancelSumConstEq]
   power := fun {_} c {_ _} _ _ v x a hx => mul_left_cancel₀ (cardNeZero_8 (n := n)) (by
-    rw [st.cardEqSubmoduleSystem_2, st.cardEqSubmoduleSystem_2]
+    rw [st.card_mul_rank_iSup_columnImage_eq_rank, st.card_mul_rank_iSup_columnImage_eq_rank]
     exact A.power c (funcGtCardIdentity b v) (fun p => x p.1) (fun p => a p.1) fun p j => hx p.1 j)
 
 end BasisBoundedLatticeHomSubActData
@@ -240,7 +240,7 @@ private def matrixInProof_610 {κ μ : Type} (s : Finset T) (R : T → Matrix κ
 
 variable {μ κ : Type} [Fintype μ] [Fintype κ] {M : FiniteMassSubmoduleSystem.{u} K}
 
-private theorem matrixEqSubmoduleSystem_2 (s : Finset T) (χ : T → G →+* K) (hχ : Set.InjOn χ s)
+private theorem map_stacked_matrix_eq_pi_map (s : Finset T) (χ : T → G →+* K) (hχ : Set.InjOn χ s)
     (R : T → Matrix κ μ K)
     (ρ : G → Matrix μ μ K) (hR : ∀ τ a, R τ * ρ a = χ τ a • R τ) {Z : M.Sub μ}
     (hZImpl : ∀ a, Z.map (ρ a) ≤ Z) :
@@ -295,7 +295,7 @@ private theorem relBound_57 (s : Finset T) (χ : T → G →+* K) (hχ : Set.Inj
     _ = M.rel (SubmoduleSystem.Sub.pi fun τ : s => Z'.map (R τ)) (SubmoduleSystem.Sub.pi fun τ : s => Z.map (R τ)) :=
         (MeasuredSubmoduleSystem.relIdentity_12 _ _ _).symm
     _ = M.rel (Z'.map (matrixInProof_610 s R)) (Z.map (matrixInProof_610 s R)) := by
-        rw [matrixEqSubmoduleSystem_2 s χ hχ R ρ hR hZ', matrixEqSubmoduleSystem_2 s χ hχ R ρ hR hZImpl]
+        rw [map_stacked_matrix_eq_pi_map s χ hχ R ρ hR hZ', map_stacked_matrix_eq_pi_map s χ hχ R ρ hR hZImpl]
     _ ≤ M.rel Z' Z := MeasuredSubmoduleSystem.relBound_5 _ _ _ _
 
 end leftMulMatrixInProof_3

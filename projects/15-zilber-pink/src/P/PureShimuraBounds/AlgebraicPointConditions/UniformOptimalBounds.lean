@@ -176,7 +176,7 @@ theorem fieldIdentity (f : subgroupRingAut) (lv : PureShimura.F.MemCongruenceSub
       (Nat.pow_le_pow_left (Nat.mul_le_mul_right _ (powBoundInProof_162 hSupportEqSumLeCardNsmul (Nat.succ_pos _))) _)
 
 theorem singleMembershipCastMul {κ : Type} {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {r a k : ℕ} {θ' : Fin r → FrameMatrix D.L D.y₀ → ℂ} {ζ C C'} (t : subgroupInProof D θ θ' ζ a)
-    (h : SubMembershipClosedCondition_2 D M θ ζ C k) (le : ∀ δ e, (a + 1) * C (a * δ) e ≤ C' δ e) : NumberFieldFinrankCondition_5 D.L D.y₀ θ' M ζ C' k := fun Γ l g V hV => by
+    (h : SubMembershipClosedCondition_2 D M θ ζ C k) (le : ∀ δ e, (a + 1) * C (a * δ) e ≤ C' δ e) : OptimalBoundsOverFGFields D.L D.y₀ θ' M ζ C' k := fun Γ l g V hV => by
   obtain ⟨⟨δ, d, K, a1, a2, a3⟩, h⟩ := h Γ l g V hV
   refine ⟨⟨_, d, K, a1, a2, (t K a2 δ V).2 a3⟩, fun δ d e K e0 k z c => ?_⟩
   obtain ⟨singleMembership, ω, o, n, h⟩ := h _ d e K e0 k z ((t K z δ V).1 c)

@@ -42,7 +42,7 @@ private lemma logHeightLeFinrank_7 {ι : Type} [Fintype ι] (w : ι → F) {g : 
     (hP : Bounded g P) :
     logHeight₁ (aeval w P) ≤ finrank ℚ F * 2 ^ (g + 1) + 2 ^ g * g * ∑ l, logHeight₁ (w l) := by
   have hd : (0 : ℝ) ≤ finrank ℚ F := by positivity
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by
     have := Real.log_two_lt_d9; norm_num at this; linarith
   have hLogNonneg : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hL : 0 ≤ ∑ l, logHeight₁ (w l) := Finset.sum_nonneg fun l _ => zero_le_logHeight₁ _
@@ -111,7 +111,7 @@ private lemma sumBound_147 {ι : Type} [Fintype ι] (w : ι → F) (x : F) {g : 
   rw [e5]
   exact key
 
-private lemma bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (k y : ℕ) : y ≤ G^[k] y := by
+private lemma bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (k y : ℕ) : y ≤ G^[k] y := by
   induction k generalizing y with
   | zero => exact le_rfl
   | succ k ih =>

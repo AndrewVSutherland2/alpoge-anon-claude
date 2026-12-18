@@ -90,7 +90,7 @@ private theorem distIdentity_122 : c.matrixStep c' = dist (c.submonoidEnd_3 Λ f
   rw [SaturatedFiltration.matrixStep, ← SaturatedFiltration.matrixIdentity_123 (Λ := Λ) c c f, ← SaturatedFiltration.matrixIdentity_123 (Λ := Λ) c' c' f,
     ← SaturatedFiltration.matrixIdentity_123 (Λ := Λ) c c' f, matrixEqPow, matrixEqPow, ← integrableOnEqIoi, Real.sqrt_sq dist_nonneg]
 
-private theorem negOneSmulNegNeZeroEq : c.fiber (onePointMatrix (toZeroMatrix (Λ.down f s))) = (c.submonoidEnd_3 Λ f).ringHomBound s := by
+private theorem negOneSmulNegNeZeroEq : c.fiber (firstRowKernelVector (toZeroMatrix (Λ.down f s))) = (c.submonoidEnd_3 Λ f).ringHomBound s := by
   rw [SaturatedFiltration.matrixTendstoNhdsUniqueEq]
   rcases onePointAddNegEqZeroEq (Λ.down f s) with e | e
   · rw [e]

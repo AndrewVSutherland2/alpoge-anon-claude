@@ -153,7 +153,7 @@ omit [ContinuousMul G] in
 theorem LstSubgroupCondition.sNeMass (J : S.LstSubgroupCondition j w) {k : ℕ} {τ : ℝ} (hk : k * τ ^ 2 = 1) {x : X} (hx : S.q S.y x ≤ R * τ) {v : ℂ}
     (h : ‖v‖ ^ 2 * w x ^ k ≤ 1) : ‖v‖ ≤ Real.exp (S.c * R ^ 2) := by
   have c0 := S.coeffEqF
-  obtain ⟨finsuppStrictBound, -, w2Impl⟩ := J.finsuppStrictBound x
+  obtain ⟨argumentInProof_399, -, w2Impl⟩ := J.finsuppStrictBound x
   have h1 := one_le_pow₀ w2Impl (n := k)
   rw [mul_pow, ← Real.exp_nat_mul] at h1
   have h2 : Real.exp (k * (S.c * S.q S.y x ^ 2)) ≤ Real.exp (S.c * R ^ 2) := Real.exp_le_exp.2 (by
@@ -163,7 +163,7 @@ theorem LstSubgroupCondition.sNeMass (J : S.LstSubgroupCondition j w) {k : ℕ} 
       _ = _ := by rw [hk, mul_one])
   have h3 := Real.one_le_exp (show 0 ≤ S.c * R ^ 2 by positivity)
   have h4 : ‖v‖ ^ 2 ≤ Real.exp (S.c * R ^ 2) := le_of_mul_le_mul_right (h.trans (h1.trans (by
-    rw [mul_comm]; gcongr))) (pow_pos finsuppStrictBound k)
+    rw [mul_comm]; gcongr))) (pow_pos argumentInProof_399 k)
   exact abs_le_of_sq_le_sq' (h4.trans (by nlinarith)) (by positivity) |>.2
 omit [ContinuousMul G] in
 theorem LstSubgroupCondition.valuationLePow (J : S.LstSubgroupCondition j w) {k : ℕ} {τ : ℝ} (hk : k * τ ^ 2 = 1) {x : X} (hx : S.q S.y x ≤ R * τ) {v : ℂ} {g : G}

@@ -27,8 +27,8 @@ theorem boxLeCard_2 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {Pl rInProof_4 �
     [DecidableEq σ] (e : InjectiveElimCondition Pl rInProof_4 σ) {N Q : σ → ℕ} [∀ α, NeZero (N α)] [∀ α, NeZero (Q α)] (u : ℤ)
     {CoprimeSupportSupMatrixToEData T : ℝ} (hJImpl : 2 ≤ CoprimeSupportSupMatrixToEData) (hT : 100 ≤ T) (hMatrixBound : SideRatioBound e N (|u| * CoprimeSupportSupMatrixToEData) 1)
     (hQ : ∀ α, (N α : ℝ) * T ^ 8 ≤ Q α) (B' : MixedSampleSpace → Box Q) (Z : MixedSampleSpace → Box N) (h : IsUniformLocal (pairVariables B' Z)) :
-    ∃ B : MixedSampleSpace → Box Q, IsUniformLocal (pairVariables B fun o => e.mvPolynomialDvdAeval u (Z o)) ∧
-      (∀ o, e.mvPolynomialDvdAeval u (zMod_2 (B' o) (Z o)) = zMod_2 (B o) (e.mvPolynomialDvdAeval u (Z o))) ∧
+    ∃ B : MixedSampleSpace → Box Q, IsUniformLocal (pairVariables B fun o => e.boxShearEquiv u (Z o)) ∧
+      (∀ o, e.boxShearEquiv u (zMod_2 (B' o) (Z o)) = zMod_2 (B o) (e.boxShearEquiv u (Z o))) ∧
       dist (entropyFiltration w.A.toGaussianGeometry B') (entropyFiltration w.A.toGaussianGeometry B) ≤
         √(Fintype.card σ) * (4 * √(10 * Real.log CoprimeSupportSupMatrixToEData / CoprimeSupportSupMatrixToEData) + 4 / T) := by
   classical
@@ -56,7 +56,7 @@ theorem boxLeCard_2 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {Pl rInProof_4 �
     intro Γ f
     obtain ⟨I, hI⟩ := h.1
     exact ⟨I, fun x y hxy => congrArg f (hI hxy)⟩
-  have hnuImpl : ∀ π, ¬ e.LimitsPullbackCondition (e.lo π) := by
+  have hnuImpl : ∀ π, ¬ e.IsUpperCoordinate (e.lo π) := by
     rintro π ⟨π', h'⟩
     simp [InjectiveElimCondition.up, InjectiveElimCondition.lo] at h'
   have hinv : ∀ (b b' : Box Q) (z z' : Box N), boxInProof_14 e u b z = boxInProof_14 e u b' z' →
@@ -67,7 +67,7 @@ theorem boxLeCard_2 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {Pl rInProof_4 �
       have := congrFun hm (e.lo π)
       rwa [unfoldZModEq e u b z _ (hnuImpl π), unfoldZModEq e u b' z' _ (hnuImpl π)] at this
     funext α
-    by_cases hα : e.LimitsPullbackCondition α
+    by_cases hα : e.IsUpperCoordinate α
     · obtain ⟨π, rfl⟩ := hα
       have := congrFun hm (e.up π)
       rw [zModIdentity_103 e u b z π (hu π) (idealAbsNorm_17 _), zModIdentity_103 e u b' z' π (hu π) (idealAbsNorm_17 _), hw π, hc π, hlo π] at this
@@ -78,16 +78,16 @@ theorem boxLeCard_2 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {Pl rInProof_4 �
       (∀ π, lowAddCarry e b z π = lowAddCarry e b z' π) → boxInProof_14 e u b z = boxInProof_14 e u b z' := by
     intro b z z' hw hc
     funext α
-    by_cases hα : e.LimitsPullbackCondition α
+    by_cases hα : e.IsUpperCoordinate α
     · obtain ⟨π, rfl⟩ := hα
       rw [zModIdentity_103 e u b z π (hu π) (idealAbsNorm_17 _), zModIdentity_103 e u b z' π (hu π) (idealAbsNorm_17 _), hw π, hc π]
     · rw [unfoldZModEq e u b z _ hα, unfoldZModEq e u b z' _ hα]
   let f : Box N → Box Q ≃ Box Q := fun z =>
-    ((Equiv.addRight (fun α => (((z α).val : ℕ) : ZMod (Q α)))).trans (e.mvPolynomialDvdAeval u)).trans
-      (Equiv.subRight (fun α => (((e.mvPolynomialDvdAeval u z α).val : ℕ) : ZMod (Q α))))
+    ((Equiv.addRight (fun α => (((z α).val : ℕ) : ZMod (Q α)))).trans (e.boxShearEquiv u)).trans
+      (Equiv.subRight (fun α => (((e.boxShearEquiv u z α).val : ℕ) : ZMod (Q α))))
   have hf : ∀ b z, f z b = boxInProof_14 e u b z := fun b z => rfl
   let Φ : Box Q × Box N ≃ Box Q × Box N :=
-    (Equiv.prodComm _ _).trans ((Equiv.prodShear (e.mvPolynomialDvdAeval u) f).trans (Equiv.prodComm _ _))
+    (Equiv.prodComm _ _).trans ((Equiv.prodShear (e.boxShearEquiv u) f).trans (Equiv.prodComm _ _))
   refine ⟨fun o => boxInProof_14 e u (B' o) (Z o), ?_, ?_, ?_⟩
   · have := h.comp (uniqueApplySymmApply Φ)
     convert this using 1

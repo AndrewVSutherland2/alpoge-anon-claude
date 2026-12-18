@@ -71,7 +71,7 @@ theorem infinitePlaceLeLogHeight_4 (x : F) (V : Finset (FinitePlace F)) :
 
 end primeAlgebraicNumbers
 
-theorem powBoundInProof_1591 {G : ℕ → ℕ} (hG : ValuationCondition G) (n m : ℕ) :
+theorem powBoundInProof_1591 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (n m : ℕ) :
     ((2 ^ (n + 1) + 1) ^ (n + 1) ^ m) ^ 2 * G n ≤ G^[3] (n + m) := by
   set b := n + m
   have hb := hG.2 b
@@ -102,7 +102,7 @@ theorem powBoundInProof_1591 {G : ℕ → ℕ} (hG : ValuationCondition G) (n m 
     _ ≤ G (G (G b)) := hG.2 _
     _ = G^[3] b := rfl
 
-theorem finitePlaceBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hq : NumberFieldQuotOfSizeCondition G) {K F γ : Type} [Field K] [Field F]
+theorem finitePlaceBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hq : NumberFieldQuotOfSizeCondition G) {K F γ : Type} [Field K] [Field F]
     [NumberField F] [Fintype γ] (n : ℕ) (c : γ → K) (z : Arithmetic.V.PointImpl K F) (hc : ∀ j, c j ∈ z.A)
     (hden : ∀ b : MvPolynomial γ ℤ, Bounded n b → aeval c b ≠ 0 → z.val (aeval c b) ≠ 0) :
     ∃ ν : AbsoluteValue F ℝ → ℝ, (∀ v, 1 ≤ ν v) ∧ (∀ v a, QuotOfSize n c a → a ∈ z.A → v (z.val a) ≤ ν v) ∧
@@ -132,12 +132,12 @@ theorem finitePlaceBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (hq : N
           Finset.prod_le_prod_of_subset_of_one_le₀ (Finset.singleton_subset_iff.2 hp)
             (fun _ _ => zero_le_one.trans (le_max_left _ _)) (fun _ _ _ => le_max_left _ _)
   · intro V
-    have differentiableOnEqExp : ∀ u : AbsoluteValue F ℝ,
+    have argumentInProof_397 : ∀ u : AbsoluteValue F ℝ,
         Real.log (∏ p ∈ IsCMCondition, max 1 (u (q p))) = ∑ p ∈ IsCMCondition, Real.posLog (u (q p)) := by
       intro u
       rw [Real.log_prod (fun p _ => (zero_lt_one.trans_le (le_max_left _ _)).ne')]
       exact Finset.sum_congr rfl fun p _ => (Real.posLog_eq_log_max_one (u.nonneg _)).symm
-    simp only [differentiableOnEqExp]
+    simp only [argumentInProof_397]
     have hswap : ∑ v : InfinitePlace F, (v.mult : ℝ) * ∑ p ∈ IsCMCondition, Real.posLog (v.1 (q p)) +
         ∑ w ∈ V, ∑ p ∈ IsCMCondition, Real.posLog (w.1 (q p)) =
         ∑ p ∈ IsCMCondition, (∑ v : InfinitePlace F, (v.mult : ℝ) * Real.posLog (v.1 (q p)) +

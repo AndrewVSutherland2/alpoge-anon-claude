@@ -141,27 +141,27 @@ theorem intermediateFieldIdentity {A A' B : Type} [Fintype κ] [Fintype κ'] {X 
   · obtain ⟨_, -, _, -, a, b, v⟩ := c' z u
     exact Function.ne_iff.2 ⟨(a, b), v a b (.inl rfl) (.inl rfl)⟩
   obtain ⟨T, t, T', t', a, b, p⟩ := (c w).1 s
-  have finsuppStrictBound := p a b (.inl rfl) (.inl rfl)
+  have argumentInProof_399 := p a b (.inl rfl) (.inl rfl)
   replace z : ∀ k (P : MvPolynomial (κ × κ') ℂ), P.IsHomogeneous k → (∀ x ∈ X, ∀ y ∈ X', eval (fun p => θ x p.1 * θ' y p.2) P = 0) →
       eval w P = 0 := fun k P u v => z k P u fun τ q => by
     obtain ⟨x, y, rfl⟩ := o τ
     rw [funext (h x y).2]; exact v x ((h x y).1.1 q).1 y ((h x y).1.1 q).2
-  obtain ⟨x, u, s, s0, e⟩ := m.image (w ∘ (·, b)) (Function.ne_iff.2 ⟨a, finsuppStrictBound⟩) ⟨T, t, Finset.prod_ne_zero_iff.2 fun i v =>
+  obtain ⟨x, u, s, s0, e⟩ := m.image (w ∘ (·, b)) (Function.ne_iff.2 ⟨a, argumentInProof_399⟩) ⟨T, t, Finset.prod_ne_zero_iff.2 fun i v =>
     p i b (.inr v) (.inl rfl)⟩ fun k P q v => by
       rw [← eval_rename]
       refine z k _ q.rename_isHomogeneous fun x u y _ => ?_
       rw [eval_rename, show ((fun p : κ × κ' => θ x p.1 * θ' y p.2) ∘ (·, b)) = θ' y b • θ x from funext fun _ => mul_comm _ _, hsmImpl q, v x u,
         mul_zero]
-  obtain ⟨y, u', s', hValueNeZero_29, e'⟩ := m'.image (w ∘ (a, ·)) (Function.ne_iff.2 ⟨b, finsuppStrictBound⟩) ⟨T', t', Finset.prod_ne_zero_iff.2 fun i v =>
+  obtain ⟨y, u', s', hValueNeZero_29, e'⟩ := m'.image (w ∘ (a, ·)) (Function.ne_iff.2 ⟨b, argumentInProof_399⟩) ⟨T', t', Finset.prod_ne_zero_iff.2 fun i v =>
     p a i (.inl rfl) (.inr v)⟩ fun k P q v => by
       rw [← eval_rename]
       refine z k _ q.rename_isHomogeneous fun x _ y u => ?_
       rw [eval_rename, show ((fun p : κ × κ' => θ x p.1 * θ' y p.2) ∘ (a, ·)) = θ x a • θ' y from rfl, hsmImpl q, v y u, mul_zero]
-  refine ⟨j x y, (h x y).1.2 ⟨u, u'⟩, s * s' / w (a, b), div_ne_zero (mul_ne_zero s0 hValueNeZero_29) finsuppStrictBound, funext fun i => ?_⟩
+  refine ⟨j x y, (h x y).1.2 ⟨u, u'⟩, s * s' / w (a, b), div_ne_zero (mul_ne_zero s0 hValueNeZero_29) argumentInProof_399, funext fun i => ?_⟩
   have := z 2 _ (((isHomogeneous_X ℂ i).mul (isHomogeneous_X ℂ (a, b))).sub ((isHomogeneous_X ℂ (i.1, b)).mul (isHomogeneous_X ℂ (a, i.2))))
     fun x _ y _ => by simp only [map_sub, map_mul, eval_X]; ring
   simp only [map_sub, map_mul, eval_X, show w (i.1, b) = s * θ x i.1 from congrFun e i.1, show w (a, i.2) = s' * θ' y i.2 from congrFun e' i.2] at this
-  rw [Pi.smul_apply, (h x y).2, smul_eq_mul, div_mul_eq_mul_div, eq_div_iff finsuppStrictBound]
+  rw [Pi.smul_apply, (h x y).2, smul_eq_mul, div_mul_eq_mul_div, eq_div_iff argumentInProof_399]
   linear_combination this
 theorem cardBound_37 {A B R : Type} [CommRing A] [IsDomain A] [CommRing B] [CommRing R] [Algebra B R] [Algebra A R] [Algebra.IsAlgebraic A R]
     {m : ℕ} (y : Fin m → R) (T : MvPolynomial (Fin m) B ≃+* A) (E : ∀ a, algebraMap A R (T a) = aeval y a) {s : Set R} (f : s.Finite)

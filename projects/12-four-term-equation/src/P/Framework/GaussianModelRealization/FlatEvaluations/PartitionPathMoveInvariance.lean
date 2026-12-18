@@ -13,7 +13,7 @@ namespace ArithmeticProofFramework.FlatRealization.ImageUnivEquivFactorsThroughT
 variable {I : Finset BinaryIndex} {j : ℕ} {g : Equiv.Perm (SampleSpace BinaryIndex)}
 
 theorem singleIdentityIdentity_10 (x : PartitionPath BinaryIndex) : singleIdentity_5 (x.move g) = singleIdentity_5 x := by
-  have h : RenamingCondition_2 (x.move g) = RenamingCondition_2 x := funext fun E => propext (and_congr_right fun _ =>
+  have h : JumpsWithin (x.move g) = JumpsWithin x := funext fun E => propext (and_congr_right fun _ =>
     forall₅_congr fun _ _ _ _ _ => (ElimCondition.elimInr_8 g).injective.eq_iff)
   rw [singleIdentity_5, singleIdentity_5, h]
 
@@ -36,10 +36,10 @@ theorem moveIdentity_34 (Y : SamplePartition BinaryIndex) : logUniv_2 (Y.move g)
 theorem moveIdentity_24 (x : PartitionPath BinaryIndex) : ioiLogUniv (x.move g) I j = ioiLogUniv x I j := by
   simp only [ioiLogUniv, PartitionPath.move, moveIdentity_34 he]
 
-theorem moveComap (x : PartitionPath BinaryIndex) : ((cMFieldProperties_2 I j (x.move g)).comap e).Eqv (cMFieldProperties_2 I j x) := by
-  have hw : ((cMFieldProperties_3 I j (x.move g) (singleIdentity_5 x)).comap e).finsuppStrictBound = (cMFieldProperties_3 I j x (singleIdentity_5 x)).finsuppStrictBound :=
+theorem moveComap (x : PartitionPath BinaryIndex) : ((sampleFamily I j (x.move g)).comap e).Eqv (sampleFamily I j x) := by
+  have hw : ((sampleFamilyAtLevels I j (x.move g) (singleIdentity_5 x)).comap e).weightOffset = (sampleFamilyAtLevels I j x (singleIdentity_5 x)).weightOffset :=
     congrArg Neg.neg (moveIdentity_24 he x)
-  rw [cMFieldProperties_2, cMFieldProperties_2, singleIdentityIdentity_10]
+  rw [sampleFamily, sampleFamily, singleIdentityIdentity_10]
   refine ⟨FlatRecTheory.zXCondition_3 ((FlatRecTheory.recGt_2 ..).comap e) (FlatRecTheory.recGt_2 ..) (fun l => .inr ⟨l, rfl⟩) ?_ hw.le,
     FlatRecTheory.zXCondition_3 (FlatRecTheory.recGt_2 ..) ((FlatRecTheory.recGt_2 ..).comap e) (fun l => .inr ⟨l, rfl⟩) ?_ hw.ge⟩
   · rintro (_ | u) ω ω' h

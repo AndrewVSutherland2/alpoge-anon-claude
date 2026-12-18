@@ -174,7 +174,7 @@ end PairingsCancelOnSteps
 
 theorem projInProof_3 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{u} K} {α : K} (h₀ : α ≠ 0) (h₁ : α ≠ 1) {n n' m m' y : M.F}
     (h : L2Filtration.IsOpposite n n') (hn : n.firstMoment = 0) (hm : L2Filtration.IsOpposite m m') (km : L2Filtration.PairingsCancelOnSteps n n' m) (idemInProof : L2Filtration.PairingsCancelOnSteps n n' m')
-    (grpOverEqSpan : L2Filtration.PairingsCancelOnSteps n n' y) : L2Filtration.PairingsCancelOnSteps n n' (IsCompleteCAT0.proj {z | IdealIndRenameBindData m m' z} y) := by
+    (grpOverEqSpan : L2Filtration.PairingsCancelOnSteps n n' y) : L2Filtration.PairingsCancelOnSteps n n' (IsCompleteCAT0.proj {z | ConePairingsCancelAt m m' z} y) := by
   obtain ⟨E, idem, hE⟩ := subIff_33 h hn
   refine fun a => (hE _).2 fun e he => ?_
   have eeImpl : ∀ w, e.1 (e.1 w) = e.1 w := fun w => LinearMap.congr_fun (congrArg Subtype.val (idem e he)) w
@@ -193,9 +193,9 @@ theorem projInProof_3 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{u} K}
     (fix z).2 fun b => (intermediateFieldAlgebraicNumbers _).2 ((hE _).1 (hz b) e he)
   have zero : φ 0 = 0 := comapBoundZeroLeOneLe 0 ((h.sEqStep 0).2 (evalIff_2 n n'))
   have cc := isClosedProjIdentity hm
-  have hp : IdealIndRenameBindData m m' (IsCompleteCAT0.proj {z | IdealIndRenameBindData m m' z} y) := IsCompleteCAT0.projMembership cc y
+  have hp : ConePairingsCancelAt m m' (IsCompleteCAT0.proj {z | ConePairingsCancelAt m m' z} y) := IsCompleteCAT0.projMembership cc y
   refine (intermediateFieldAlgebraicNumbers _).1 ((fix _).1 (IsCompleteCAT0.pEqProj cc ?_ ?_) a)
-  · rwa [Set.mem_ofPred_eq, IdealIndRenameBindData, ← comapBoundZeroLeOneLe m km, ← comapBoundZeroLeOneLe m' idemInProof, matrixIdentity_120 iso zero, matrixIdentity_120 iso zero, comapBoundZeroLeOneLe m km,
+  · rwa [Set.mem_ofPred_eq, ConePairingsCancelAt, ← comapBoundZeroLeOneLe m km, ← comapBoundZeroLeOneLe m' idemInProof, matrixIdentity_120 iso zero, matrixIdentity_120 iso zero, comapBoundZeroLeOneLe m km,
       comapBoundZeroLeOneLe m' idemInProof]
   · nth_rw 1 [← comapBoundZeroLeOneLe y grpOverEqSpan]
     exact (iso.dist_eq _ _).le

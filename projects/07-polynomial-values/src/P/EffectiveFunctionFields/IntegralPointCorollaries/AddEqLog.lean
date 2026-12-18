@@ -124,7 +124,7 @@ private lemma addNeLog_2 {n : ℕ} (hn : 1 ≤ n) {x y rationalInProof_9 rationa
   have hB : 0 < B := by
     by_contra! h
     nlinarith
-  have differentiableOnEqExp : ((n : ℝ) - 1) * Real.log (max |(x : ℝ)| |(y : ℝ)|) ≤
+  have argumentInProof_397 : ((n : ℝ) - 1) * Real.log (max |(x : ℝ)| |(y : ℝ)|) ≤
       Real.log B + Real.log (max |(rationalInProof_9 : ℝ)| |(rationalInProof_10 : ℝ)|) := by
     have h := Real.log_le_log (pow_pos hM0Impl _) evalPderiv_4
     rw [Real.log_pow, Real.log_mul hB.ne' hG.ne', Nat.cast_sub hn, Nat.cast_one] at h

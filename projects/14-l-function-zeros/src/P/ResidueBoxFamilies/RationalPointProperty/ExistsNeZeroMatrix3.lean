@@ -20,7 +20,7 @@ namespace ArtinLSeries.Base.MPosBaseTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.Filter ArtinLSeries.CoefficientNets
 
 theorem existsNeZeroMatrix_21 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∀ CsImpl cs : ℕ, ∃ C c : ℕ, ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData)
-    (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N], ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R,
+    (h η ε Θ : ℝ) (m κ kl argumentInProof_413 N R : ℕ) [NeZero N], ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R,
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), InjectiveMatrixCondition CsImpl 𝓔 N →
     ∀ (U δ e₁ S Λ e R' D o : ℝ),
       (N : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * (h * sc.T) ^ c ≤ Real.exp (3 * sc.n * Real.log sc.Y) → sc.T ^ (1 / 1000 : ℝ) / 10 ≤ U → U ≤ 9 / 20 * sc.T ^ (1 / 1000 : ℝ) →
@@ -33,7 +33,7 @@ theorem existsNeZeroMatrix_21 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
             (δ * Real.sqrt (Fintype.card (matrixInProof_2 κ m)))) →
       (∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * sc.T ^ cs ≤ N →
           ((CsImpl : ℝ) / ε) ^ m * sc.T ^ cs ≤ N₁ →
-          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+          ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl argumentInProof_413 α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
           Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)) e₁) →
       distLeAdd (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) S Λ e → RationalPointInProof (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) R' D o →
       ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_230 η m α.2).of_applyInProof h η) (famMatrix (w := w) 𝓔 N (toNNRealInProof_12 h) R) (3 * sc.n * Real.log sc.Y) (U - 10 * Real.log sc.T) (C * δ + ResidueFamilyEstimates.oneInProof sc 9) := by
@@ -41,7 +41,7 @@ theorem existsNeZeroMatrix_21 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
   refine ⟨0, fun ce _ CsImpl cs => ?_⟩
   obtain ⟨subalgebraMatrixOfReal, hE⟩ := HjjMPosTheory.neZeroLog hH ce
   refine ⟨1, max subalgebraMatrixOfReal 20000, ?_⟩
-  intro B x w sc h η ε Θ m κ kl hMap N R _ hS 𝓔 depInProof_133 U δ e₁ S Λ e R' D o hNLePow_3 extInProof argumentInProof_197 hS1 hS2 hValueNonneg_23 realInProof_47 hD0 hD1
+  intro B x w sc h η ε Θ m κ kl argumentInProof_413 N R _ hS 𝓔 depInProof_133 U δ e₁ S Λ e R' D o hNLePow_3 extInProof argumentInProof_197 hS1 hS2 hValueNonneg_23 realInProof_47 hD0 hD1
     hR1 hR2Impl hδ he₁ he ho finrankLog_3 mPos_5 mPos_4 mPos_3
   set c : ℕ := max subalgebraMatrixOfReal 20000 with hCEqAdd
   have hMulLeJ : subalgebraMatrixOfReal ≤ c := le_max_left _ _
@@ -172,7 +172,7 @@ theorem existsNeZeroMatrix_21 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
   have hU' : U - 10 * Real.log sc.T + 30 * Real.log sc.T ≤ sc.T ^ (1 / 1000 : ℝ) := by linarith
   have sinInProof_4 : ∀ (Q : ℕ) [NeZero Q], (h * sc.T) ^ c ≤ Q → 3 * sc.n * Real.log sc.Y ≤ Real.log Q →
       Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) → ∀ i : ℕ, Nonempty (w.AtTopMeasureCondition sc Q ((matrixInProof_128 η m i).of_applyInProof h η)) :=
-    fun Q _ => hE c hMulLeJ 1 B x w sc h η ε Θ m κ kl hMap N R hS Q
+    fun Q _ => hE c hMulLeJ 1 B x w sc h η ε Θ m κ kl argumentInProof_413 N R hS Q
   haveI : Nonempty ↥𝓔 := depInProof_133.1.to_subtype
   obtain ⟨y₀, hy₀⟩ : ∃ y : FamImpl w (matrixInProof_2 κ m → ZMod N), y = push (comap (Equiv.prodComm (matrixInProof_2 κ m → ZMod N) ↥𝓔)
       (FamilyOperations.uniqueApplySymmApply _) (distDistBound (5 * m : ℝ≥0) Prod.fst (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R))) := ⟨_, rfl⟩

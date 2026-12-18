@@ -58,7 +58,7 @@ theorem logBound_141 (F : Type) [Field F] [NumberField F] (h0 : 0 ≤ cfInProof 
   have h5 : Real.log 5 ≤ 4 := by
     have := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 5 by norm_num)
     linarith
-  have differentiableOnEqExp : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
+  have argumentInProof_397 : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
   calc Real.log (3 + finrankExp_2 F)
         ≤ Real.log (5 * (finrank ℚ F : ℝ) ^ 2 * Real.exp (cfInProof F)) :=
         Real.log_le_log (by unfold finrankExp_2; positivity) hle
@@ -114,7 +114,7 @@ theorem logBound_183 : NumberFieldPrimeCondition_22 := by
     have hc := hBc ((10 ^ 4 * k ^ 8 * (Q' + 1)) ^ 2) 1 (Nat.one_le_iff_ne_zero.mpr (by positivity))
     rw [hOneLePow, pow_one] at hc
     have hd : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos
-    have differentiableOnEqExp : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
+    have argumentInProof_397 : 0 ≤ Real.log (finrank ℚ F) := Real.log_nonneg hd
     have hprodImpl : 1 + Real.log (finrank ℚ F) + cfInProof F ≤
         (1 + Real.log (finrank ℚ F) + cfInProof F) := by nlinarith
     have matrixInProof_965 : 4 * (Q' : ℝ) ≤ a ^ 2 := by nlinarith

@@ -47,14 +47,14 @@ theorem localResolutionDataNeZero_7 (hH : GaloisPrimeEstimates.NeZeroMeasurableC
   have hEBound := hMulLeJ E (hE.mono (by omega))
   have hchain : ∀ l, l ≤ r₂ → E.MvPolynomialReflMoveIntegerCases m l (F' l) := fun l hl =>
     ⟨F', ⟨hch'.1, fun i' hi' => hch'.2.1 i' (by omega), fun i' hi' => hch'.2.2 i' (by omega)⟩, rfl⟩
-  have hValueEqZero_22 : ∀ z, IsUniformLocal (X z) := fun z => ((ArithmeticProofFramework.ResidueGeometry.iffCardSubmoduleIndep (E := X)).1 hX).1 z
+  have argumentInProof_423 : ∀ z, IsUniformLocal (X z) := fun z => ((ArithmeticProofFramework.ResidueGeometry.iffCardSubmoduleIndep (E := X)).1 hX).1 z
   have key : ∀ b : ι → MeasurableBddAboveCarrier L, (∀ z, MeasurableBddAboveCarrier.subringInProof_3 E.g m (b z)) →
       |radius (E.S.polynomialIdentity (E.spanUniv b q X)) ^ 2 - ∑ z, ArtinLSeries.rangeIoi_5 m (b z) (b z)| ≤
         (Fintype.card ι : ℝ) * (E.sc.e * E.sc.T ^ 2) := by
     intro b hb
     have hT : ∀ z, ArtinLSeries.lamInProof E.w E.sc E.matrixInProof_11 E.B m (b z) := fun z => ⟨hm1, hmn, E.g, E.logBound, E.hMulLeB, hb z⟩
-    have hN : ∀ z, IsPolarToInvariants (E.ℛ.fractionRingAlgebraMap (b z) (q z) (X z)) := fun z => E.ℛ.topInProof_2 _ (hT z) (hadm z) (hValueEqZero_22 z)
-    have hstalk : ∀ z, IsFixedByStabilizer (X z) (E.ℛ.fractionRingAlgebraMap (b z) (q z) (X z)) := fun z => E.ℛ.fix _ (hT z) (hadm z) (hValueEqZero_22 z)
+    have hN : ∀ z, IsPolarToInvariants (E.ℛ.fractionRingAlgebraMap (b z) (q z) (X z)) := fun z => E.ℛ.topInProof_2 _ (hT z) (hadm z) (argumentInProof_423 z)
+    have hstalk : ∀ z, IsFixedByStabilizer (X z) (E.ℛ.fractionRingAlgebraMap (b z) (q z) (X z)) := fun z => E.ℛ.fix _ (hT z) (hadm z) (argumentInProof_423 z)
     have h1 : radius (E.S.polynomialIdentity (E.spanUniv b q X)) ^ 2 =
         ∑ z, conePairing (E.ℛ.fractionRingAlgebraMap (b z) (q z) (X z)) (E.ℛ.fractionRingAlgebraMap (b z) (q z) (X z)) := by
       rw [ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes E.S, ← RadialMetricAction.matrixEqPow]
@@ -63,7 +63,7 @@ theorem localResolutionDataNeZero_7 (hH : GaloisPrimeEstimates.NeZeroMeasurableC
     rw [h1, ← Finset.sum_sub_distrib]
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
     refine (Finset.sum_le_sum fun z _ =>
-      ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.matrixLePow E.ℛ (by omega) hc2Impl (hT z) (hT z) (hadm z) (hValueEqZero_22 z)).trans ?_
+      ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.matrixLePow E.ℛ (by omega) hc2Impl (hT z) (hT z) (hadm z) (argumentInProof_423 z)).trans ?_
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   have hon : ∀ z, MeasurableBddAboveCarrier.subringInProof_3 E.g m (E.idealInclusion (F' (t z).2)) := fun z =>
     ArtinLSeries.NeCommMeasurableSetBiUnionTheory.subringIdealInclusion_2 E (hchain _ (hle z).2)

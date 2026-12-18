@@ -37,7 +37,7 @@ theorem redFinrankIdentity (F : frameInProof) (addBound_3 : LieSubmoduleConditio
     rw [valuationLePow, hW, hX]
     generalize Fintype.card (idealMvPowerSeries_2 ((g + g) + (r + r)) × idealMvPowerSeries_2 ((g + g) + (r + r))) = y₁, Fintype.card (idealMvPowerSeries_2 (g + g) × idealMvPowerSeries_2 (g + g)) = y₂,
       Fintype.card (idealMvPowerSeries_2 (g + r)) = y₃ at z1Impl z2Impl powMemAddSubmonoid ⊢
-    repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.up (by with_reducible assumption) (by norm_num)) | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly _ (by with_reducible assumption)) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide)
+    repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.up (by with_reducible assumption) (by norm_num)) | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly _ (by with_reducible assumption)) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow) | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
   · obtain ⟨h, l, p, q, -⟩ := ms 𝔥 T Y x y z
     exact ⟨h, fun k i j => by rw [hX]; exact_mod_cast (p k i j).1, q⟩
   · obtain ⟨N₀, d0, n0⟩ := (liftExistsNatGe 𝔥 τ closedBallMembership).2 X (Nat.cast_nonneg _) fun x hx => Submodule.span_mono (fun _ h => And.intro h.1

@@ -126,7 +126,7 @@ theorem intermediateFieldIff {S : EvenAevalIdentityValuationData} (colIdentity :
   obtain ⟨w, d, lw, e⟩ := em r q.totalDegreeIffEval D ι t M a
   obtain ⟨m, z, b, p⟩ := zp D ι _ t M a w (r 7) d
   have ez := e m z b
-  have finsuppStrictBound := ez.pos.2.2.2.1
+  have argumentInProof_399 := ez.pos.2.2.2.1
   have := ez.pos.2.2.2.2
   have := q.submatrixIdentity 0 1
   have := q.submatrixIdentity 1 2
@@ -150,10 +150,10 @@ theorem intermediateFieldIff {S : EvenAevalIdentityValuationData} (colIdentity :
     have := hBp.pos.2.2.2.2
     replace p' : TotalDegreeCondition D t M (s 7) (r 2) fun y => CardCondition (s 8) (z' y) := p'.instMaxInProof dvd_rfl le_rfl k2Impl fun y m h =>
       cardCondition_3 (h (supIdentityEqNone hBp m)) (Nat.cast_le.2 (q'.p 7 8 (by omega)))
-    obtain ⟨δ, ρ, δ0, -, mapDomainEqDegree⟩ := submoduleInProof_2 _ (q.normLeBoundedContinuousFunction q' g 2 2).totalDegreeIffEval D ι t M a2 w w m m' z z' M _ finsuppStrictBound d (show _ ≤ r 2 by omega) ez.isHomogeneousIdentity hBp dvd_rfl
+    obtain ⟨δ, ρ, δ0, -, mapDomainEqDegree⟩ := submoduleInProof_2 _ (q.normLeBoundedContinuousFunction q' g 2 2).totalDegreeIffEval D ι t M a2 w w m m' z z' M _ argumentInProof_399 d (show _ ≤ r 2 by omega) ez.isHomogeneousIdentity hBp dvd_rfl
       (fun f => ez.int M w f a.2.2.2.2.1) ((p.depGt colIdentity (p'.instMaxInProof dvd_rfl (g 7) le_rfl fun _ _ => id)).instMaxInProof dvd_rfl le_rfl
         (show _ ≤ r 3 by omega) fun y _ h => ⟨cardCondition_3 h.1 (Nat.cast_le.2 (g 8)), h.2⟩)
-    exact p'.instMaxInProof dvd_rfl (by omega) le_rfl fun y m h => cardCondition_3 (cardCondition_29 (cardCondition_20 (B := s 9) mapDomainEqDegree δ0 finsuppStrictBound (by positivity) m h))
+    exact p'.instMaxInProof dvd_rfl (by omega) le_rfl fun y m h => cardCondition_3 (cardCondition_29 (cardCondition_20 (B := s 9) mapDomainEqDegree δ0 argumentInProof_399 (by positivity) m h))
       (by exact_mod_cast (show s 9 + w * s 8 ≤ s 10 by omega))
   obtain ⟨A, h1, h2⟩ := starIdentity_2 _ (q.mvPolynomialPolynomial_2 2).totalDegreeIffEval D ι t M a2 _ (p.instMaxInProof dvd_rfl (show r 4 ≤ _ by omega) le_rfl fun _ _ => id)
   refine ⟨w, m, z, d, logDetEqMax D M w m z _ A _ (InvariantKernel.J.factorialBound factorialBoundIdentity a.2.2.1) ez b.2 (lamImp h1 (show _ ≤ r 2 by omega)) h2, fun s q' l => ?_⟩

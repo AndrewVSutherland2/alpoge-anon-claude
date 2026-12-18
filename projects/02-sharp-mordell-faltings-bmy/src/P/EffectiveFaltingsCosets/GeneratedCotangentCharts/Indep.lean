@@ -66,9 +66,9 @@ theorem NumberFieldMvPolynomialRelationsData.algOfSizeIndep_4 (hframesInProof : 
     ⟨q, 1, Bounded.mono hg hq, boundedDegreeMvPolynomial_2 _, by simp, ?_⟩
   rw [map_one, one_mul, aevalIdentity_37, IsDomainHenselianLocalRingCondition.hAevalIdentityEqAlgebraMap]
 
-theorem NumberFieldMvPolynomialRelationsData.indepGt_27 (hG : ValuationCondition G) (hr : r + 1 ≤ IsDomainHenselianLocalRingCondition.m) (i : Fin IsDomainHenselianLocalRingCondition.Z.n) :
+theorem NumberFieldMvPolynomialRelationsData.indepGt_27 (hG : IsGrowthFunction G) (hr : r + 1 ≤ IsDomainHenselianLocalRingCondition.m) (i : Fin IsDomainHenselianLocalRingCondition.Z.n) :
     IsDomainHenselianLocalRingCondition.indepInProof_4.FamImpl (G IsDomainHenselianLocalRingCondition.m) fun t => IsDomainHenselianLocalRingCondition.Z.D i (IsDomainHenselianLocalRingCondition.indepInProof_4.y t) := by
-  have hm : r + 1 ≤ G IsDomainHenselianLocalRingCondition.m := hr.trans (hG.valuationStrictBound_2 _).le
+  have hm : r + 1 ≤ G IsDomainHenselianLocalRingCondition.m := hr.trans (hG.lt_apply _).le
   have hT : Fintype.card IsDomainHenselianLocalRingCondition.T ≤ G IsDomainHenselianLocalRingCondition.m := (Nat.le_succ_of_le IsDomainHenselianLocalRingCondition.cardLeR_2).trans hm
   refine ⟨hT, hT, fun t =>
     AlgOfSize.mono ((Nat.le_add_left 2 IsDomainHenselianLocalRingCondition.m).trans (hG.addBound_4 _))
@@ -79,12 +79,12 @@ theorem NumberFieldMvPolynomialRelationsData.indepGt_27 (hG : ValuationCondition
   rw [h]
   split_ifs <;> simp
 
-theorem NumberFieldMvPolynomialRelationsData.algOfSizeIndep_3 (hG : ValuationCondition G) (hframesInProof : SizeCalculus.ModelCondition G) (hr : r + 1 ≤ IsDomainHenselianLocalRingCondition.m)
+theorem NumberFieldMvPolynomialRelationsData.algOfSizeIndep_3 (hG : IsGrowthFunction G) (hframesInProof : SizeCalculus.ModelCondition G) (hr : r + 1 ≤ IsDomainHenselianLocalRingCondition.m)
     (i : Fin IsDomainHenselianLocalRingCondition.Z.n) (j : EffectiveFormCarrier r B) :
     AlgOfSize (G^[2] IsDomainHenselianLocalRingCondition.m) IsDomainHenselianLocalRingCondition.indepInProof_4.y (IsDomainHenselianLocalRingCondition.Z.D i (IsDomainHenselianLocalRingCondition.w j)) :=
   hframesInProof.tendstoBound IsDomainHenselianLocalRingCondition.indepInProof_4 _ (IsDomainHenselianLocalRingCondition.Z.D i) _ (IsDomainHenselianLocalRingCondition.indepGt_27 hG hr i) (IsDomainHenselianLocalRingCondition.size j)
 
-theorem NumberFieldMvPolynomialRelationsData.algOfSizeIndep_5 (hG : ValuationCondition G) (hframesInProof : SizeCalculus.ModelCondition G) (hr : r + 1 ≤ IsDomainHenselianLocalRingCondition.m)
+theorem NumberFieldMvPolynomialRelationsData.algOfSizeIndep_5 (hG : IsGrowthFunction G) (hframesInProof : SizeCalculus.ModelCondition G) (hr : r + 1 ≤ IsDomainHenselianLocalRingCondition.m)
     {ω : MvPolynomialHomogeneousIsData_2 ρ} {g : ℕ} (hg : g ≤ G IsDomainHenselianLocalRingCondition.m)
     (hc : ∀ a b l, ∃ q, Bounded g q ∧ specialise θ q = ω.c a b l) (a : Fin ω.g)
     (i : Fin IsDomainHenselianLocalRingCondition.Z.n) : AlgOfSize (G^[3] IsDomainHenselianLocalRingCondition.m) IsDomainHenselianLocalRingCondition.indepInProof_4.y (effectiveForm_5 IsDomainHenselianLocalRingCondition.Z ω a i) := by
@@ -97,7 +97,7 @@ theorem NumberFieldMvPolynomialRelationsData.algOfSizeIndep_5 (hG : ValuationCon
     · simpa [u, ← IsDomainHenselianLocalRingCondition.hCoordIdentity] using IsDomainHenselianLocalRingCondition.algOfSizeIndep_3 hG hframesInProof hr i (EffectiveFormCarrier.coordImpl l)
   have hb : r + 1 + 2 ≤ G^[2] IsDomainHenselianLocalRingCondition.m :=
     (Nat.add_le_add_right hr 2).trans
-      ((hG.addBound_4 _).trans (hG.powLeSize (i := 1) (by norm_num) le_rfl))
+      ((hG.addBound_4 _).trans (hG.iterate_mono (i := 1) (by norm_num) le_rfl))
   refine (hframesInProof.mvPolynomialDistinct IsDomainHenselianLocalRingCondition.indepInProof_4 _ _).1 u _ hu ⟨∑ l, X (Sum.inl l) * X (Sum.inr l), 1,
     Bounded.mono (by simpa using hb) (boundedDegreeMemMvPolynomial_2 Finset.univ _ _), boundedDegreeMvPolynomial_2 _,
     by simp, ?_⟩
@@ -112,7 +112,7 @@ theorem NumberFieldMvPolynomialRelationsData.aevalIdentity_305 (b : B) (j : Fin 
   rw [inv_mul_eq_div]
 
 open Classical in
-theorem NumberFieldMvPolynomialRelationsData.algOfSizeIndep (hG : ValuationCondition G) (hframesInProof : SizeCalculus.ModelCondition G) (hr : r + 1 ≤ IsDomainHenselianLocalRingCondition.m)
+theorem NumberFieldMvPolynomialRelationsData.algOfSizeIndep (hG : IsGrowthFunction G) (hframesInProof : SizeCalculus.ModelCondition G) (hr : r + 1 ≤ IsDomainHenselianLocalRingCondition.m)
     {ω : MvPolynomialHomogeneousIsData_2 ρ} {g : ℕ} (hg : g ≤ G IsDomainHenselianLocalRingCondition.m)
     (hc : ∀ a b l, ∃ q, Bounded g q ∧ specialise θ q = ω.c a b l)
     (hs : (specialise θ qs).IsHomogeneous e) (heightLeFinrank : aeval z (specialise θ qs) ≠ 0)
@@ -122,14 +122,14 @@ theorem NumberFieldMvPolynomialRelationsData.algOfSizeIndep (hG : ValuationCondi
   have hW := IsDomainHenselianLocalRingCondition.algOfSizeIndep_5 hG hframesInProof hr hg hc
   have hn : Fintype.card (Fin IsDomainHenselianLocalRingCondition.Z.n) ≤ G^[3] IsDomainHenselianLocalRingCondition.m := by
     rw [Fintype.card_fin]
-    exact (Nat.le_succ_of_le IsDomainHenselianLocalRingCondition.addBound_6).trans (hr.trans (hG.bLePow 3 _))
-  have h1 : 1 ≤ G^[2] IsDomainHenselianLocalRingCondition.m := le_trans (by omega) (hr.trans (hG.bLePow 2 _))
+    exact (Nat.le_succ_of_le IsDomainHenselianLocalRingCondition.addBound_6).trans (hr.trans (hG.le_iterate 3 _))
+  have h1 : 1 ≤ G^[2] IsDomainHenselianLocalRingCondition.m := le_trans (by omega) (hr.trans (hG.le_iterate 2 _))
   have hdl : ∀ j, AlgOfSize (G^[3] IsDomainHenselianLocalRingCondition.m) IsDomainHenselianLocalRingCondition.indepInProof_4.y
       (IsDomainHenselianLocalRingCondition.Z.updateRowInProof_2 (aeval IsDomainHenselianLocalRingCondition.Z.ξ (specialise θ qs)) e b j) := by
     intro j
     rw [IsDomainHenselianLocalRingCondition.aevalIdentity_305 b j]
     exact algOfSizeAeval_2 hframesInProof _ h1 (IsDomainHenselianLocalRingCondition.algOfSizeIndep_3 hG hframesInProof hr j _)
-      (AlgOfSize.mono (hG.powLeSize (i := 1) (by norm_num) le_rfl) (IsDomainHenselianLocalRingCondition.size _))
+      (AlgOfSize.mono (hG.iterate_mono (i := 1) (by norm_num) le_rfl) (IsDomainHenselianLocalRingCondition.size _))
       (IsDomainHenselianLocalRingCondition.valueNeZero_184 hs heightLeFinrank hB b)
   rw [IsAlgClosedCharZeroCondition_2.univImage_3, Finset.mem_union, Finset.mem_image, Finset.mem_image] at hf
   rcases hf with ⟨I, -, rfl⟩ | ⟨⟨J, i₀⟩, -, rfl⟩
@@ -141,28 +141,28 @@ theorem NumberFieldMvPolynomialRelationsData.algOfSizeIndep (hG : ValuationCondi
     · exact hW _ _
 
 open Classical in
-theorem NumberFieldMvPolynomialRelationsData.algOfSizeIndep_2 (hG : ValuationCondition G) (hframesInProof : SizeCalculus.ModelCondition G) (hr : r + 1 ≤ IsDomainHenselianLocalRingCondition.m)
+theorem NumberFieldMvPolynomialRelationsData.algOfSizeIndep_2 (hG : IsGrowthFunction G) (hframesInProof : SizeCalculus.ModelCondition G) (hr : r + 1 ≤ IsDomainHenselianLocalRingCondition.m)
     {ω : MvPolynomialHomogeneousIsData_2 ρ} {g : ℕ} (hg : g ≤ G IsDomainHenselianLocalRingCondition.m)
     (hc : ∀ a b l, ∃ q, Bounded g q ∧ specialise θ q = ω.c a b l)
     (hs : (specialise θ qs).IsHomogeneous e) (heightLeFinrank : aeval z (specialise θ qs) ≠ 0)
     (hB : ∀ b, b ∈ B ↔ z b ≠ 0) (b : B) {f₀ : IsDomainHenselianLocalRingCondition.Z.K}
     (hf₀ : f₀ ∈ IsDomainHenselianLocalRingCondition.Z.univImage_3 (effectiveForm_5 IsDomainHenselianLocalRingCondition.Z ω) (aeval IsDomainHenselianLocalRingCondition.Z.ξ (specialise θ qs)) e b)
-    (rEqZero : f₀ ≠ 0) (I : Fin IsDomainHenselianLocalRingCondition.Z.n → Fin ω.g) :
+    (argumentInProof_438 : f₀ ≠ 0) (I : Fin IsDomainHenselianLocalRingCondition.Z.n → Fin ω.g) :
     AlgOfSize (G^[7] IsDomainHenselianLocalRingCondition.m) IsDomainHenselianLocalRingCondition.indepInProof_4.y
       ((IsDomainHenselianLocalRingCondition.Z.adjugateEqPerm (effectiveForm_5 IsDomainHenselianLocalRingCondition.Z ω) I / f₀) ^ (G^[6] IsDomainHenselianLocalRingCondition.m) / IsDomainHenselianLocalRingCondition.w (EffectiveFormCarrier.isClosedImmersionEqRange b)) := by
-  have h1 : 1 ≤ G^[4] IsDomainHenselianLocalRingCondition.m := le_trans (by omega) (hr.trans (hG.bLePow 4 _))
+  have h1 : 1 ≤ G^[4] IsDomainHenselianLocalRingCondition.m := le_trans (by omega) (hr.trans (hG.le_iterate 4 _))
   have hs0 := IsDomainHenselianLocalRingCondition.valueNeZero_184 hs heightLeFinrank hB b
   have hx : AlgOfSize (G^[5] IsDomainHenselianLocalRingCondition.m) IsDomainHenselianLocalRingCondition.indepInProof_4.y (IsDomainHenselianLocalRingCondition.Z.adjugateEqPerm (effectiveForm_5 IsDomainHenselianLocalRingCondition.Z ω) I / f₀) :=
     algOfSizeAeval_2 hframesInProof _ h1 (IsDomainHenselianLocalRingCondition.algOfSizeIndep hG hframesInProof hr hg hc hs heightLeFinrank hB b
       (Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ I))))
-      (IsDomainHenselianLocalRingCondition.algOfSizeIndep hG hframesInProof hr hg hc hs heightLeFinrank hB b hf₀) rEqZero
-  have hPowEqLeTrans_6 : G^[5] IsDomainHenselianLocalRingCondition.m ≤ G^[6] IsDomainHenselianLocalRingCondition.m := hG.powLeSize (by norm_num) le_rfl
-  have expInProof_148 : G IsDomainHenselianLocalRingCondition.m ≤ G^[6] IsDomainHenselianLocalRingCondition.m := hG.powLeSize (i := 1) (by norm_num) le_rfl
+      (IsDomainHenselianLocalRingCondition.algOfSizeIndep hG hframesInProof hr hg hc hs heightLeFinrank hB b hf₀) argumentInProof_438
+  have hPowEqLeTrans_6 : G^[5] IsDomainHenselianLocalRingCondition.m ≤ G^[6] IsDomainHenselianLocalRingCondition.m := hG.iterate_mono (by norm_num) le_rfl
+  have expInProof_148 : G IsDomainHenselianLocalRingCondition.m ≤ G^[6] IsDomainHenselianLocalRingCondition.m := hG.iterate_mono (i := 1) (by norm_num) le_rfl
   refine (hframesInProof.mvPolynomialDistinct IsDomainHenselianLocalRingCondition.indepInProof_4 (G^[6] IsDomainHenselianLocalRingCondition.m) (Fin 2)).1
     ![IsDomainHenselianLocalRingCondition.Z.adjugateEqPerm (effectiveForm_5 IsDomainHenselianLocalRingCondition.Z ω) I / f₀, IsDomainHenselianLocalRingCondition.w (EffectiveFormCarrier.isClosedImmersionEqRange b)] _
     (fun j => by fin_cases j; exacts [AlgOfSize.mono hPowEqLeTrans_6 hx, AlgOfSize.mono expInProof_148 (IsDomainHenselianLocalRingCondition.size _)])
     ⟨X 0 ^ G^[6] IsDomainHenselianLocalRingCondition.m, X 1, boundedDegreeMvPolynomial_8 _ _,
-      Bounded.mono (h1.trans (hG.powLeSize (by norm_num) le_rfl)) (boundedDegreeMvPolynomial _),
+      Bounded.mono (h1.trans (hG.iterate_mono (by norm_num) le_rfl)) (boundedDegreeMvPolynomial _),
       by simpa using hs0, ?_⟩
   simp [mul_div_cancel₀ _ hs0]
 

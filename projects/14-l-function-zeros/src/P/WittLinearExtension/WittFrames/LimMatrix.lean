@@ -21,7 +21,7 @@ noncomputable section
 namespace ArtinLSeries.WittLinearExtension.ModuleRealization.FramesImpl
 
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction ArtinLSeries.WittLinearExtension
-open ArithmeticProofFramework.PrimePowerModules (CondSuccCondition subgroupSub MatrixZModCondition)
+open ArithmeticProofFramework.PrimePowerModules (ShiftClose subgroupSub OppositeFiltrationPair)
 
 namespace SubmoduleZModCondition_14
 

@@ -135,13 +135,13 @@ theorem sMemEval (natDegreeBound : UpdateSubringCondition) (uniformBounds_2 : Bo
   obtain ⟨O, rfl⟩ : ∃ O : {O ∈ 𝒢 | μ O = 0}, O.1 = U := ⟨⟨U, s, z⟩, rfl⟩
   have analyticAtGtPolynomial := fun g => subringIffValuation (m := m) (g := g) f uniformBounds_2 (comapInProof _ s) (v O) (w O) z
   have le := (analyticAtGtPolynomial _).1 (p _ s 1 x)
-  have hAlgebraMapNeZero_2 := (w O).1
-  have n0 : 1 * t * u O (i O) ^ m ≠ 0 := mul_ne_zero (mul_ne_zero one_ne_zero t0) (pow_ne_zero _ hAlgebraMapNeZero_2)
+  have argumentInProof_406 := (w O).1
+  have n0 : 1 * t * u O (i O) ^ m ≠ 0 := mul_ne_zero (mul_ne_zero one_ne_zero t0) (pow_ne_zero _ argumentInProof_406)
   have j0Impl : evalInProof D (u O) ^ m ≠ 0 := fun y => n0 (by simpa only [y, map_zero, le_zero_iff, map_eq_zero] using le)
   obtain ⟨j, argInProof⟩ := finrankEqSubmodule (comapInProof _ s) (w O) ((O.1.valuation_le_one_iff _).1 ((map_div₀ _ _ _).trans_le (div_le_one_of_le₀ le zero_le))) (div_ne_zero n0 j0Impl)
   have e0 : O.1.valuation (t / u O (i O) ^ j * u O (i O) ^ m) = O.1.valuation (evalInProof D (u O) ^ m) := by
     rw [show t / u O (i O) ^ j * u O (i O) ^ m = 1 * t * u O (i O) ^ m / evalInProof D (u O) ^ m / u O (i O) ^ j * evalInProof D (u O) ^ m by field_simp, map_mul, map_div₀, argInProof, map_pow,
-      div_self (pow_ne_zero _ ((map_ne_zero _).2 hAlgebraMapNeZero_2)), one_mul]
+      div_self (pow_ne_zero _ ((map_ne_zero _).2 argumentInProof_406)), one_mul]
   have a0 := (analyticAtGtPolynomial _).2 e0.le
   have mulNotMemNonunits : u O (i O) ∈ O.1 := (O.1.valuation_le_one_iff _).1 (w O).2.1.le
   rcases le_or_gt (C O) j with l | l

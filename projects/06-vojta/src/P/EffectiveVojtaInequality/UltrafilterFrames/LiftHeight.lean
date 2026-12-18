@@ -14,7 +14,7 @@ public import P.EffectiveVojtaInequality.UltrafilterFrames.IntermediateField
 namespace Arithmetic.Variants.LogDerivativeLemmas.EffectiveCaseTorsionCondition
 open Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.HeightBounds Arithmetic.V.EffectiveForm.Field
 
-theorem liftHeight (bGt : ValuationConditionJumpCondition) (framesInProof_9 : LiftCardConditionCondition_2) (framesInProof_10 : LiftCardConditionCondition_3)
+theorem liftHeight (bGt : GrowthIterationLaws) (framesInProof_9 : LiftCardConditionCondition_2) (framesInProof_10 : LiftCardConditionCondition_3)
     (liftCondition_220 : LiftCondition_33) (sumBoundUniv : LiftCondition_52) (frames : LiftCondition_13)
     (powGt_10 : LiftCondition_26) (maximalIdealEqLog : LiftCondition_34) (mvPolynomialInProof_49 : LiftCondition_46)
     (tensorInProof : LiftCondition_23) (comapBound : SystemLeadCondition_6) (algebraicIndependentIdentity : LiftCondition_27) (algebraMapIff : LiftCondition_22)

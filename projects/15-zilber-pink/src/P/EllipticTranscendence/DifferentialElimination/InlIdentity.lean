@@ -44,10 +44,10 @@ theorem isUnitInProof_7 (w : Fin 10) (N R d : MvPolynomialCarrier_3) (hN : Total
     intro h; have := hN.2; rw [h, totalDegree_zero] at this; omega
   have hd : d ≠ 0 := by rintro rfl; rw [zero_mul] at he; exact inlInr he
   have he0 : e ≠ 0 := by rintro rfl; rw [mul_zero] at he; exact inlInr he
-  have rEqZero : f ≠ 0 := by rintro rfl; rw [mul_zero] at hf; exact hR hf
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; rw [mul_zero] at hf; exact hR hf
   have hDegreeLeMul : degreeOf w R = 0 :=
     Nat.eq_zero_of_le_zero ((degreeOf_le_iff).mpr fun m hm => (hValueEqZero_16 m hm).le)
-  have hDistBound_9 : degreeOf w d = 0 := by rw [hf, degreeOf_mul_eq hd rEqZero] at hDegreeLeMul; omega
+  have hDistBound_9 : degreeOf w d = 0 := by rw [hf, degreeOf_mul_eq hd argumentInProof_438] at hDegreeLeMul; omega
   have complexInProof_7 : N.totalDegree ≤ degreeOf w N := by
     have hm : Finsupp.single w N.totalDegree ∈ N.support := mem_support_iff.mpr hN.1.2
     simpa using monomial_le_degreeOf w hm
@@ -394,8 +394,8 @@ theorem piNeSupport (α β P : MvPolynomialCarrier_3) (inlInr_2 b0Impl : MvPolyn
         l1InProof_2 αi ≤ n * 2 ^ (n * (2 * h + n)) ∧ l1InProof_2 βi ≤ n * 2 ^ (n * (2 * h + n)) ∧
         l1InProof_2 Pi ≤ n * 2 ^ (n * (2 * h + n)) := by
   classical
-  obtain ⟨valueNeZero_2, hμ0⟩ := ne_zero_iff.mp hP0
-  have hSupportEqMemSupportIff : valueNeZero_2 ∈ P.support := mem_support_iff.mpr hμ0
+  obtain ⟨argumentInProof_443, hμ0⟩ := ne_zero_iff.mp hP0
+  have hSupportEqMemSupportIff : argumentInProof_443 ∈ P.support := mem_support_iff.mpr hμ0
   let T := α.support ⊕ (β.support ⊕ P.support)
   let Φ : T → MvPolynomialCarrier_2 := Sum.elim (fun m => monomial m.1 1 * inlInr_2)
     (Sum.elim (fun m => monomial m.1 1 * b0Impl) (fun m => monomial m.1 (-1)))
@@ -417,7 +417,7 @@ theorem piNeSupport (α β P : MvPolynomialCarrier_3) (inlInr_2 b0Impl : MvPolyn
     rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
     simp only [Φ, c, Sum.elim_inl, Sum.elim_inr]
     rw [e1, e1, e3Impl, hrel]; ring
-  let t₀ : T := Sum.inr (Sum.inr ⟨valueNeZero_2, hSupportEqMemSupportIff⟩)
+  let t₀ : T := Sum.inr (Sum.inr ⟨argumentInProof_443, hSupportEqMemSupportIff⟩)
   obtain ⟨d, hd0Impl, hdb, hCardDistinct_3⟩ := cardDistinct_6 Φ c t₀ h hΦ hμ0 hEvalIdentity_2
   let αi : MvPolynomialCarrier_2 := ∑ m : α.support, monomial m.1 (d (Sum.inl m))
   let βi : MvPolynomialCarrier_2 := ∑ m : β.support, monomial m.1 (d (Sum.inr (Sum.inl m)))
@@ -438,7 +438,7 @@ theorem piNeSupport (α β P : MvPolynomialCarrier_3) (inlInr_2 b0Impl : MvPolyn
     linear_combination -this
   have hUnivIdentity_18 : Pi ≠ 0 := by
     intro h0
-    have := monomialIdentity_64 P.support (fun m => d (Sum.inr (Sum.inr m))) valueNeZero_2 hSupportEqMemSupportIff
+    have := monomialIdentity_64 P.support (fun m => d (Sum.inr (Sum.inr m))) argumentInProof_443 hSupportEqMemSupportIff
     rw [show (∑ m : P.support, monomial m.1 (d (Sum.inr (Sum.inr m))) : MvPolynomialCarrier_2) = Pi from rfl, h0,
       AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at this
     exact hd0Impl this.symm

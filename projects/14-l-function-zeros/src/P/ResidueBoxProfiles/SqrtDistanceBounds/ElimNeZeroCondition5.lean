@@ -20,26 +20,26 @@ namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.SqrtBoxTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 private theorem submoduleIdentity_243 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fintype Γ] (c : ℝ≥0) (y : FamImpl w Γ) :
-    submoduleInProof_46 (FamImpl.smul c y) = c * submoduleInProof_46 y := by
-  unfold submoduleInProof_46
+    uniformRadius (FamImpl.smul c y) = c * uniformRadius y := by
+  unfold uniformRadius
   split_ifs with h
   · exact valuationIdentity_3 _ _
   · simp
 
-private theorem submoduleNonneg_7 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fintype Γ] (y : FamImpl w Γ) : 0 ≤ submoduleInProof_46 y := by
-  unfold submoduleInProof_46
+private theorem submoduleNonneg_7 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fintype Γ] (y : FamImpl w Γ) : 0 ≤ uniformRadius y := by
+  unfold uniformRadius
   split_ifs
   · exact valueNonneg _
   · exact le_refl _
 
 private theorem submoduleLeRangeIoi_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {q : ℕ}
     [NeZero q] {a : σ → ℕ → ℝ → ℝ≥0} (ζ : ∀ x, NeZeroFamZModCellData w sc q (a x)) (hζ : ∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ x)) :
-    submoduleInProof_46 (FamImpl.pi fun x => (ζ x).toFamImpl) ^ 2 ≤
+    uniformRadius (FamImpl.pi fun x => (ζ x).toFamImpl) ^ 2 ≤
       ∑ x, rangeIoi sc.n (a x) (a x) + (Fintype.card σ : ℝ) / sc.T := by
   have hT : (0 : ℝ) < sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hR0Impl : 0 ≤ ∑ x, rangeIoi sc.n (a x) (a x) + (Fintype.card σ : ℝ) / sc.T :=
     add_nonneg (Finset.sum_nonneg fun x _ => valueNonneg_60 _ _ _) (div_nonneg (Nat.cast_nonneg _) hT.le)
-  unfold submoduleInProof_46
+  unfold uniformRadius
   split_ifs with h
   · obtain ⟨hU, hI⟩ := (iffCardSubmoduleIndep (E := fun x o => h.choose o x)).mp h.choose_spec
     have hx : ∀ x, ((ζ x).toFamImpl.Y fun o => h.choose o x).firstMoment = 0 ∧
@@ -68,7 +68,7 @@ theorem ofApplySubmodule {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
         (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) / sc.T := by
   rw [← submoduleIdentity_5 _ Z hZImpl]
   set P := FamImpl.pi fun x => (ζ x).toFamImpl with hP
-  have hle : submoduleInProof_46 (setoidInProof (β := β) (some (onePointZMod_3 v)) elimInProof_9 P) ≤ submoduleInProof_46 P := by
+  have hle : uniformRadius (setoidInProof (β := β) (some (onePointZMod_3 v)) elimInProof_9 P) ≤ uniformRadius P := by
     unfold setoidInProof
     rw [submoduleIdentity_243]
     have h1 := ShiftedCoefficientFamilies.submoduleBound_13 (q' := fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9) (some (onePointZMod_3 v)) (2 * r : ℝ≥0)
@@ -77,12 +77,12 @@ theorem ofApplySubmodule {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
     by_cases hρ : (interpDenominator β r : ℝ≥0) = 0
     · rw [hρ, inv_zero, NNReal.coe_zero, zero_mul]
       exact submoduleNonneg_7 _
-    · calc ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * submoduleInProof_46 _ ≤ ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * ((interpDenominator β r : ℝ≥0) * submoduleInProof_46 P) :=
+    · calc ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * uniformRadius _ ≤ ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * ((interpDenominator β r : ℝ≥0) * uniformRadius P) :=
             mul_le_mul_of_nonneg_left h1 (NNReal.coe_nonneg _)
-        _ = submoduleInProof_46 P := by
+        _ = uniformRadius P := by
             rw [← mul_assoc, NNReal.coe_inv, inv_mul_cancel₀ (by exact_mod_cast hρ), one_mul]
   have h0 := submoduleNonneg_7 (setoidInProof (β := β) (some (onePointZMod_3 v)) elimInProof_9 P)
-  calc submoduleInProof_46 (setoidInProof (some (onePointZMod_3 v)) elimInProof_9 P) ^ 2 ≤ submoduleInProof_46 P ^ 2 := pow_le_pow_left₀ h0 hle 2
+  calc uniformRadius (setoidInProof (some (onePointZMod_3 v)) elimInProof_9 P) ^ 2 ≤ uniformRadius P ^ 2 := pow_le_pow_left₀ h0 hle 2
     _ ≤ _ := submoduleLeRangeIoi_2 ζ hζ
 
 def ElimNeZeroCondition : Prop :=

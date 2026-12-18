@@ -31,14 +31,14 @@ theorem factorialBound_52 (hR : IsAlgClosedCharZeroCondition_13) (hI : OrderOneC
   set p := minpoly k α
   set f := p.map (algebraMap k E) with hf
   have hfm : f.Monic := (minpoly.monic hα).map _
-  have rEqZero : f ≠ 0 := hfm.ne_zero
+  have argumentInProof_438 : f ≠ 0 := hfm.ne_zero
   have hfd : f.natDegree = d := by rw [hf, natDegree_map, hdegImpl]
   have hfsImpl : f = (f.roots.map (X - C ·)).prod :=
     (IsAlgClosed.splits f).eq_prod_roots_of_monic hfm
   have hcard : f.roots.card = d := by rw [IsAlgClosed.card_roots_eq_natDegree, hfd]
   have oneLeExpExp : ∀ b, b ∈ f.roots ↔ aeval b p = 0 := by
     intro b
-    rw [mem_roots rEqZero, IsRoot.def, hf, eval_map, ← aeval_def]
+    rw [mem_roots argumentInProof_438, IsRoot.def, hf, eval_map, ← aeval_def]
   have hRootsEqMultiset : α ∈ f.roots := (oneLeExpExp α).2 (minpoly.aeval _ _)
   have hnd : f.roots.Nodup := nodup_roots ((minpoly.irreducible hα).separable.map)
   have hd1Impl : 1 ≤ d := hdegImpl ▸ minpoly.natDegree_pos hα
@@ -67,8 +67,8 @@ theorem factorialBound_52 (hR : IsAlgClosedCharZeroCondition_13) (hI : OrderOneC
     have hMultisetDistinct : α' ≠ α := ((Multiset.Nodup.mem_erase_iff hnd).1 hRootsErase).1
     have hRootsEqMultiset_4 : α' ∈ f.roots := Multiset.mem_of_mem_erase hRootsErase
     have hrltImpl : w (α - α') < l * w α := (hminImpl b₀ (Multiset.mem_toFinset.2 hb₀)).trans_lt hHcase_2
-    obtain ⟨a, ha, halImpl⟩ := hR E w f N α α' rEqZero (hfd ▸ hDLeN) ((mem_roots rEqZero).1 hRootsEqMultiset)
-      ((mem_roots rEqZero).1 hRootsEqMultiset_4) hMultisetDistinct.symm
+    obtain ⟨a, ha, halImpl⟩ := hR E w f N α α' argumentInProof_438 (hfd ▸ hDLeN) ((mem_roots argumentInProof_438).1 hRootsEqMultiset)
+      ((mem_roots argumentInProof_438).1 hRootsEqMultiset_4) hMultisetDistinct.symm
     have hHpDistinct : derivative p ≠ 0 := by
       rw [Ne, derivative_eq_zero]
       omega

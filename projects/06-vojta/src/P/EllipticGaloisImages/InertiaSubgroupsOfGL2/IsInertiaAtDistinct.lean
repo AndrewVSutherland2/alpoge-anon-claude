@@ -85,9 +85,9 @@ private lemma valuationEqOne_80 {x : K} {n : ℕ} (hn : n ≠ 0) (hx : x ^ n = 1
   have hvImpl : u.valuation K x ≠ 0 := (Valuation.ne_zero_iff _).2 hx0
   have hl : n • WithZero.log (u.valuation K x) = 0 := by
     rw [← WithZero.log_pow, ← map_pow, hx, map_one, WithZero.log_one]
-  have hAlgebraMapNeZero : WithZero.log (u.valuation K x) = 0 := by
+  have argumentInProof_405 : WithZero.log (u.valuation K x) = 0 := by
     simpa [hn] using hl
-  rw [← WithZero.exp_log hvImpl, hAlgebraMapNeZero, WithZero.exp_zero]
+  rw [← WithZero.exp_log hvImpl, argumentInProof_405, WithZero.exp_zero]
 
 private lemma valuationEqOne_94 {p : ℕ} (hp : p ≠ 0) {μ : K} (hμ : μ ^ p = 1) (hμ1 : μ ≠ 1)
     (hpu : u.valuation K p = 1) : u.valuation K (μ - 1) = 1 := by

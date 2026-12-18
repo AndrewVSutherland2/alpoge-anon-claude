@@ -106,7 +106,7 @@ theorem elimBoundIdentity_2 (x y : MatrixMvPolynomialCondition D.n R) (x' y' : M
 theorem elimBoundIff (x : MatrixMvPolynomialCondition D.n ℝ) (x' : MatrixMvPolynomialCondition D'.n ℝ) : elimBound_2 e x x' ∈ E.X ↔ x ∈ D.X ∧ x' ∈ D'.X := h.2.1 x x'
 theorem elimBoundIdentity_17 : E.y₀ = elimBound_2 e D.y₀ D'.y₀ := h.2.2
 theorem iffElimBoundMapMul (γ : memPts D.n) (δ : memPts D'.n) :
-    ArithmeticActionCondition_2 E.L E.y₀ (evalEqZero e γ δ) ↔ ArithmeticActionCondition_2 D.L D.y₀ γ ∧ ArithmeticActionCondition_2 D'.L D'.y₀ δ := by
+    IsAut E.L E.y₀ (evalEqZero e γ δ) ↔ IsAut D.L D.y₀ γ ∧ IsAut D'.L D'.y₀ δ := by
   have k : ∀ a b, bkImpl ℤ e (γ.1, δ.1) * ad E.L ℤ (elimBound_2 e a b) = ad E.L ℤ (bkImpl ℤ e (γ.1, δ.1) *ᵥ elimBound_2 e a b) * bkImpl ℤ e (γ.1, δ.1) ↔
       γ.1 * ad D.L ℤ a = ad D.L ℤ (γ.1 *ᵥ a) * γ.1 ∧ δ.1 * ad D'.L ℤ b = ad D'.L ℤ (δ.1 *ᵥ b) * δ.1 := fun a b => by
     rw [elimBoundIdentity_3, elimBoundIdentity_6 h, elimBoundIdentity_6 h, ← map_mul, ← map_mul, injectiveInProof_143.eq_iff, Prod.ext_iff]; rfl

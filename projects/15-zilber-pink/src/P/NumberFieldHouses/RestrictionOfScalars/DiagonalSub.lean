@@ -115,7 +115,7 @@ theorem matrixIdentity_723 (s : K) (v : n → K) : matrixInProof_108 ι (fun l =
   simp only [matrixInProof_108, of_apply, Matrix.smul_apply, smul_eq_mul]
   split_ifs <;> simp
 
-theorem matrixEqSubmoduleSystem_3 [DecidableEq n] (X : M.Sub (ι × n)) (hX : ∀ r, DerivationIntermediateFieldCondition X (ρ r))
+theorem map_kronecker_eq_pi_map_rows [DecidableEq n] (X : M.Sub (ι × n)) (hX : ∀ r, DerivationIntermediateFieldCondition X (ρ r))
     (hχ : ∀ r, V * ρ r = diagonal (fun i => χ i r) * V) (hc : ∀ i j, i ≠ j → χ i (c i j) ≠ χ j (c i j)) :
     X.map ((1 : Matrix ι ι K) ⊗ₖ V) = SubmoduleSystem.Sub.pi fun i => X.map (matrixInProof_108 ι (V i)) := by
   classical
@@ -145,7 +145,7 @@ theorem matrixEqSubmoduleSystem_3 [DecidableEq n] (X : M.Sub (ι × n)) (hX : �
 theorem matrixIdentity_309 [DecidableEq n] (X : M.Sub (ι × n)) (hX : ∀ r, DerivationIntermediateFieldCondition X (ρ r))
     (hχ : ∀ r, V * ρ r = diagonal (fun i => χ i r) * V) (hc : ∀ i j, i ≠ j → χ i (c i j) ≠ χ j (c i j)) :
     FiniteMassSubmoduleSystem.rank (X.map ((1 : Matrix ι ι K) ⊗ₖ V)) = ∑ i, FiniteMassSubmoduleSystem.rank (X.map (matrixInProof_108 ι (V i))) := by
-  rw [matrixEqSubmoduleSystem_3 ρ V χ c X hX hχ hc, FiniteMassSubmoduleSystem.submoduleSystemEqSum]
+  rw [map_kronecker_eq_pi_map_rows ρ V χ c X hX hχ hc, FiniteMassSubmoduleSystem.submoduleSystemEqSum]
 
 theorem matrixBound_74 (X : M.Sub (ι × n)) {A : Matrix n n K} (hA : V * A = 0) (modInProof : DerivationIntermediateFieldCondition X A) :
     FiniteMassSubmoduleSystem.rank (X.map ((1 : Matrix ι ι K) ⊗ₖ V)) + FiniteMassSubmoduleSystem.rank (X.map ((1 : Matrix ι ι K) ⊗ₖ A)) ≤ FiniteMassSubmoduleSystem.rank X := by

@@ -122,7 +122,7 @@ lemma finrankIdentityIdentity_12 {N N' : ℕ} (h : N ∣ N') (h0 : N' ≠ 0) (a 
   obtain ⟨q, rfl⟩ := h
   exact ⟨q • a, by rw [mul_comm, finrankIdentityIdentity (Nat.pos_of_ne_zero (right_ne_zero_of_mul h0))]⟩
 
-def DepSubMembershipFinDepData (g M : ℕ) : Prop := 0 < M ∧ ∀ r, (∀ T ∈ detEqUniv g r, co M T ≠ 0) ∧ ∃ c C : ℕ, ∀ (T : Pt (g + r)) k, EffectiveLieBounds.polynomialInProof_3 M T k →
+def DepSubMembershipFinDepData (g M : ℕ) : Prop := 0 < M ∧ ∀ r, (∀ T ∈ upperLeftSiegelDomain g r, co M T ≠ 0) ∧ ∃ c C : ℕ, ∀ (T : Pt (g + r)) k, EffectiveLieBounds.polynomialInProof_3 M T k →
   ∀ (N n : ℕ) (𝓜 : Finset (Fin r → ℤ)), 0 < N → (∀ m ∈ 𝓜, ∑ j, |m j| ≤ n) →
     ∃ (k' : snocLast) (κ : Type) (_ : Fintype κ) (Z : κ → ℂ) (ϑ : ℂ), ϑ ≠ 0 ∧ FiniteDimensional ℚ k' ∧ k ≤ k' ∧
       Module.finrank ℚ k' ≤ Module.finrank ℚ k * (N + 2) ^ c ∧ ex (1 / (2 * N ^ 2 : ℕ)) ∈ k' ∧ AlgImpl Z ∧
@@ -130,7 +130,7 @@ def DepSubMembershipFinDepData (g M : ℕ) : Prop := 0 < M ∧ ∀ r, (∀ T ∈
 lemma valuationBound_9 (E : Ext) (h0 : submoduleField) (h1 : PolynomialMonicCondition) (addLePow : SubmoduleSubmonoidMatrixCondition) (smImpl : EffectiveLieBounds.SubmoduleCondition_56) (dg : NumberFieldFiniteDimensional) (g : ℕ) : PrimesPminLogPminData (DepSubMembershipFinDepData g) := by
   refine EffectiveLieBounds.supportedBound (EffectiveLieBounds.dvdMulRightDvdMulLeftGt (E.b.2.2.2.1 g) (smImpl g)) fun M M0 ⟨⟨c₁, 𝒯, G⟩, smImpl⟩ => ⟨M0, fun r => ?_⟩
   have off := (E.b.2.2.2.2.1 g r M c₁ 𝒯 G).off
-  have ne : ∀ T ∈ detEqUniv g r, co M T ≠ 0 := fun T hT => ((off T hT).2 none).elim fun c hc => Function.ne_iff.2 ⟨_, hc⟩
+  have ne : ∀ T ∈ upperLeftSiegelDomain g r, co M T ≠ 0 := fun T hT => ((off T hT).2 none).elim fun c hc => Function.ne_iff.2 ⟨_, hc⟩
   obtain ⟨e, he⟩ := addLePow g
   obtain ⟨c, hc⟩ := dg g r M M0
   obtain ⟨C, hC⟩ := exists_nat_ge (sInfAlg ![(1 : ℂ), 1 / 2])

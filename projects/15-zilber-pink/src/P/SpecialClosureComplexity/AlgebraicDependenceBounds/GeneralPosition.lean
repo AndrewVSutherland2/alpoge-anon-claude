@@ -136,10 +136,10 @@ def EvalDistinctExpSymCondition {A κ κ' : Type} (X : Set A) (a : A → κ → 
       FiniteDimensional (finrankIdentity (b y)) E ∧ IsGalois (finrankIdentity (b y)) E ∧ Module.finrank (finrankIdentity (b y)) E ∣ ν ∧ finrankIdentity (a y) ≤ E.toSubfield
 def MvPolynomialAnalyticOnNhdCondition (S : EvenAevalIdentityValuationData) : Prop := ∀ (D D' : Dt) r r' M M' w w' (z : _ → Fin r → ℂ) (z' : _ → Fin r' → ℂ) Δ (N : ℕ), 0 < N →
   RankMatrixCondition D M w z Δ → RankMatrixCondition D' M' w' z' Δ → ZsImpl D M w ((S.C D).θ M) z → ZsImpl D' M' w' ((S.C D').θ M') z' →
-  ∃ ν, 0 < ν ∧ ν ≤ (N ^ 2 * (isKillingDistinct D.L ℤ).det.natAbs * (isKillingDistinct D'.L ℤ).det.natAbs * M * M') ^ D.n ^ 2 ∧ ∀ α, D'.subsemiringDep D α →
+  ∃ ν, 0 < ν ∧ ν ≤ (N ^ 2 * (killingMatrix D.L ℤ).det.natAbs * (killingMatrix D'.L ℤ).det.natAbs * M * M') ^ D.n ^ 2 ∧ ∀ α, D'.subsemiringDep D α →
     (∀ i k, (α i k).den ∣ N) → EvalDistinctExpSymCondition D'.X (fun y => z (aevalIff_2 α y)) z' ν ∧ EvalDistinctExpSymCondition D'.X z' (fun y => z (aevalIff_2 α y)) ν
 def LamDetCondition : Prop := ∀ n, ∃ c : ℕ, ∀ (D D' : Dt) (r r' M M' w w' : ℕ) (z : _ → Fin r → ℂ) (z' : _ → Fin r' → ℂ) (Δ : ℕ) β β' lam mvPolynomialInProof_1020
-  (B : ℝ) (N ν : ℕ), D.n ≤ n → M ≤ Δ → M' ≤ Δ → |(isKillingDistinct D.L ℤ).det| ≤ Δ → |(isKillingDistinct D'.L ℤ).det| ≤ Δ → 0 ≤ B → 0 < N → 0 < ν →
+  (B : ℝ) (N ν : ℕ), D.n ≤ n → M ≤ Δ → M' ≤ Δ → |(killingMatrix D.L ℤ).det| ≤ Δ → |(killingMatrix D'.L ℤ).det| ≤ Δ → 0 ≤ B → 0 < N → 0 < ν →
   RankMatrixCondition D M w z Δ → RankMatrixCondition D' M' w' z' Δ → submoduleRatFunc D M w z β lam ((Δ + 2) ^ c) B → submoduleRatFunc D' M' w' z' β' mvPolynomialInProof_1020 ((Δ + 2) ^ c) B →
   ∃ d, d ≠ 0 ∧ PowLePowRightOneLeTwoCondition ((Δ + B + Real.log (N * ν) + 2) ^ c) d ∧ ∀ α, D'.subsemiringDep D α → (∀ i k, (α i k).den ∣ N) →
     EvalDistinctExpSymCondition D'.X (fun y => z (aevalIff_2 α y)) z' ν → EvalDistinctExpSymCondition D'.X z' (fun y => z (aevalIff_2 α y)) ν →
@@ -151,7 +151,7 @@ def MvPolynomialExpCondition : Prop := MvPolynomialSubringCondition_3 fun c D _ 
   (∃ I : Fin (existsFderivContDiff D + 1) → _, AlgebraicIndependentIntermediate D.X fun y => b y ∘ I) → (∀ y ∈ D.X, b y ≠ 0) →
   (∀ y ∈ S, CardCondition B (a y) ∧ CardCondition B (b y) ∧ CardCondition B (u y)) → ∃ d ρ : ℂ, d ≠ 0 ∧ PowLePowRightOneLeTwoCondition ((Δ + B + 2) ^ c) d ∧
     KeepKeepData D.X ((Δ + B + 2) ^ c) d k' k (fun y => ρ • a y) b
-def ForAllDataIdealCondition : Prop := ∀ n, ∃ c : ℕ, ∀ (D D' : Dt) (X : ℕ), D.n ≤ n → IsStarProjectionCondition D → IsStarProjectionCondition D' → |(isKillingDistinct D'.L ℤ).det| ≤ X →
+def ForAllDataIdealCondition : Prop := ∀ n, ∃ c : ℕ, ∀ (D D' : Dt) (X : ℕ), D.n ≤ n → IsStarProjectionCondition D → IsStarProjectionCondition D' → |(killingMatrix D'.L ℤ).det| ≤ X →
   ∃ (𝓓 : Finset (Σ E : Dt, Matrix (Fin E.n) (Fin D'.n) ℚ)) (q e : ℕ), 𝓓.card ≤ n ∧ 0 < q ∧ q ≤ (X + 2) ^ c ∧ 0 < e ∧ e ≤ n ∧
     (∀ α N, PrimeMatrixCondition D' D α N X → (∀ i k, (α i k).den ∣ N) → ∃ p ∈ 𝓓, ∃ η, p.1.subsemiringDep D η ∧ α = η * p.2 ∧ ∀ i k, (η i k).den ∣ q * N) ∧
     ∀ p ∈ 𝓓, IsStarProjectionCondition p.1 ∧ p.1.n = D.n ∧ PrimeMatrixCondition D' p.1 p.2 1 ((X + 2) ^ c) ∧ (∀ t' t B l' y, matrixInProof_7 p.1 p.2 t' t → KInProof D' B (t' 0) l' →
@@ -159,7 +159,7 @@ def ForAllDataIdealCondition : Prop := ∀ n, ∃ c : ℕ, ∀ (D D' : Dt) (X : 
         submoduleAddSubmonoid p.1 ((X + B + 2) ^ c) (aevalIff_2 p.2 y)) ∧ ∃ j, D'.OpensDifferentiableAtToMulData j ∧ ∀ M w r (z : _ → Fin r → ℂ) Δ, RankMatrixCondition p.1 M w z Δ →
         (∀ i, D'.subringInProof_4 M (e * w) fun y => j y ^ w * z (aevalIff_2 p.2 y) i) ∧ ∀ M' k f, 0 < M' → D'.subringInProof_4 M' (e * w * k) f →
           Int D'.X Set.univ k f fun y => j y ^ w • z (aevalIff_2 p.2 y)
-def IsAlgClosedAlgCondition : Prop := ∀ n w₀, 0 < w₀ → ∃ c : ℕ, ∀ (D : Dt) (X M : ℕ), D.n ≤ n → 2 ≤ existsFderivContDiff D → IsStarProjectionCondition D → |(isKillingDistinct D.L ℤ).det| ≤ X → 0 < M →
+def IsAlgClosedAlgCondition : Prop := ∀ n w₀, 0 < w₀ → ∃ c : ℕ, ∀ (D : Dt) (X M : ℕ), D.n ≤ n → 2 ≤ existsFderivContDiff D → IsStarProjectionCondition D → |(killingMatrix D.L ℤ).det| ≤ X → 0 < M →
   3 ∣ M → M ≤ X → ∃ w, w₀ ∣ w ∧ ∀ r (z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ), LinearIndependent ℂ (fun i (y : D.X) => z y i) →
     (∀ f, D.subringInProof_4 M w f ↔ D.OpensDifferentiableAtToMulData f ∧ ∃ a, ∀ y ∈ D.X, f y = a ⬝ᵥ z y) → (∀ i, D.subringInProof_4 M w (z · i)) → RankMatrixCondition D M w z ((X + 2) ^ c)
 def SpanConditionCondition (S : EvenAevalIdentityValuationData) : Prop := (∀ D₀, ForAllDataMatrixCondition D₀ → IsStarProjectionCondition D₀ → 2 ≤ existsFderivContDiff D₀) → IsAlgClosedAlgCondition → AddSubgroupLinearIndependent S → MvPolynomialAnalyticOnNhdCondition S → SpanCondition → BoundedJacobianScaling → ValuationSubringOverCondition_4 → LamDetCondition → MvPolynomialExpCondition →

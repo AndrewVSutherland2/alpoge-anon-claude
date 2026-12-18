@@ -45,7 +45,7 @@ theorem hwExp {N δ : ℕ} (g : Fin N → ℂ → ℂ) (hg : ∀ j, Differentiab
   set H : ℂ → ℂ := fun v => ballInProof_5 g w (ζ + v) with hH
   set E : ℂ → ℂ := fun v => ∑ i, x i * coeffEqSign δ K i v with hE
   set M := ‖x'‖ with hM
-  have hAevalEqZero : M * ‖q0‖ ^ K ≤ ‖x‖ := by
+  have argumentInProof_403 : M * ‖q0‖ ^ K ≤ ‖x‖ := by
     have hp : 0 < ‖q0‖ ^ K := pow_pos hNormEqNormPosIff K
     have h : M ≤ ‖x‖ / ‖q0‖ ^ K := by
       refine (pi_norm_le_iff_of_nonneg (div_nonneg (norm_nonneg _) hp.le)).2 (fun i => ?_)
@@ -144,7 +144,7 @@ theorem hwExp {N δ : ℕ} (g : Fin N → ℂ → ℂ) (hg : ∀ j, Differentiab
           rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hcomapImpl]
           push_cast
           ring
-      _ ≤ C1 * ‖q0‖ * ‖x‖ := mul_le_mul_of_nonneg_left hAevalEqZero (mul_nonneg hMulNonnegIdentity_10 (norm_nonneg _))
+      _ ≤ C1 * ‖q0‖ * ‖x‖ := mul_le_mul_of_nonneg_left argumentInProof_403 (mul_nonneg hMulNonnegIdentity_10 (norm_nonneg _))
   have argumentInProof : DifferentiableOn ℂ (fun v => H v - E v) (ball 0 (1 / 2)) :=
     differentiableOnBall_4.sub detFinThree_13.differentiableOn
   have hsplit : ∀ l, ofRealIdentity_2 l H 0 = ofRealIdentity_2 l E 0 + ofRealIdentity_2 l (fun v => H v - E v) 0 := by
@@ -274,7 +274,7 @@ theorem differentiableDifferentiableOn : JInvariantUnlikelyIntersections.A.Diffe
   · have hlt : r1 < Real.exp (-2 * Real.pi * ζ.im) := by
       rw [← JInvariantUnlikelyIntersections.normEqExp]
       exact lt_of_not_ge finsuppSingle_53
-    have differentiableOnEqExp : Real.log r1 < -2 * Real.pi * ζ.im := by
+    have argumentInProof_397 : Real.log r1 < -2 * Real.pi * ζ.im := by
       have := Real.log_lt_log hInvPosIdentity_9 hlt
       rwa [Real.log_exp] at this
     have hpi := Real.pi_pos

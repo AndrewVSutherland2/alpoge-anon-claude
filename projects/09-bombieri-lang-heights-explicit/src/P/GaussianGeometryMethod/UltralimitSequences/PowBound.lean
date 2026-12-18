@@ -12,7 +12,7 @@ open UltrafilterFilterAtTopUniformOnData ConeActMulActionDepthData ProbabilityTh
 
 variable {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthData R) {σ : Type} [Fintype σ]
 
-theorem powLeCard_7 {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) (o : σ → Fin R.n) {t : σ → ℝ≥0} {b : ℝ}
+theorem powLeCard_7 {Z : σ → IntVariableSeq} (h : FamImpl R Z) (o : σ → Fin R.n) {t : σ → ℝ≥0} {b : ℝ}
     (ht : ∀ α, (t α : ℝ) ≤ b) : idealEqLog (W.K Z (elimInProof_19 o t)) ^ 2 ≤ Fintype.card σ * (b ^ 2 * W.z2Impl) := by
   rw [MetricSpaceZeroMulActionCombClass.powEqFinrank, W.matrixEqMin h, ← nsmul_eq_mul]
   refine Finset.sum_le_card_nsmul _ _ _ fun α _ => ?_
@@ -25,10 +25,10 @@ theorem powLeCard_7 {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) 
   gcongr
   exacts [ht α, (o α).2]
 
-variable [DecidableEq σ] {𝔖 : Set (ℕ → ℝ)} {P : ℕ → ℕ} {z : σ → ℕ → ℝ} {A C : σ → submoduleProjectiveVarieties}
+variable [DecidableEq σ] {𝔖 : Set (ℕ → ℝ)} {P : ℕ → ℕ} {z : σ → ℕ → ℝ} {A C : σ → IntVariableSeq}
 
 theorem distLePow_34 (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) (hg : W.ValuationCondition 𝔖 P) (hz : ∀ α, StepShiftsMem R 𝔖 (z α))
-    (o : σ → Fin R.n) (k : σ → ℕ) (h : R.LocMeasureCondition_2 A z) {α : σ} {X : submoduleProjectiveVarieties} (h' : R.LocMeasureCondition_2 (Function.update A α X) z)
+    (o : σ → Fin R.n) (k : σ → ℕ) (h : R.LocMeasureCondition_2 A z) {α : σ} {X : IntVariableSeq} (h' : R.LocMeasureCondition_2 (Function.update A α X) z)
     (hc : R.RealZMODCondition (fun i => P i ^ k α) (A α) X) {δ N : ℝ} (hValueNonneg : 0 ≤ δ)
     (hδ : (32 * R.n * k α + 64 * R.n ^ 2) * W.z2Impl ≤ δ ^ 2) (hN : idealEqLog (W.K A (elimInProof_19 o fun α => k α)) ≤ N) :
     dist (W.ν (.fin P) (W.K A (elimInProof_19 o fun α => k α)))

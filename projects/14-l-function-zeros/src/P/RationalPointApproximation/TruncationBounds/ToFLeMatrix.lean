@@ -28,7 +28,7 @@ theorem comapEqAdd {K : Type} [CommRing K] {M : FiniteMassSubmoduleSystem.{0} K}
   linarith
 
 theorem matrixBound_43 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} (𝔟 : SaturatedFamily M) {g : Matrix (Fin 2) (Fin 2) K}
-    (hg : g.det ≠ 0) (q e : ℕ) : (𝔟.b e).map (matrixInProof_66 g q e) ≤ 𝔟.supportMemIdeal g q := by
+    (hg : g.det ≠ 0) (q e : ℕ) : (𝔟.b e).map (matrixInProof_66 g q e) ≤ 𝔟.truncComap g q := by
   have hF : IsUnit (symPowMatrix g e).det := isUnit_iff_ne_zero.2 (matrixNeZero_2 hg e)
   have h1 : (symPowMatrix g e)⁻¹ * symPowMatrix g e = 1 := Matrix.nonsing_inv_mul _ hF
   have h2 : symPowMatrix g e * (symPowMatrix g e)⁻¹ = 1 := Matrix.mul_nonsing_inv _ hF
@@ -60,9 +60,9 @@ theorem toFLeMatrix_2 {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree) {g :
   have hHcoordEachIdentity := toFInProof_12 (𝔽 := 𝔽) hg
   obtain ⟨-, hrk, -, -⟩ := Z.resIdentity_11 h
   have hL : Z.red (mulEqPrime z n) = mulEqPrime (Z.resInProof z) n := (Z.supportMonomialEqRed z n).symm
-  have key : ∀ e, FiniteMassSubmoduleSystem.rank (𝔟.supportMemIdeal (toF g) (2 * n) ⊓ mulEqPrime z n) ≤
-      FiniteMassSubmoduleSystem.rank (𝔟.supportMemIdeal (toF g) (2 * n)) +
-        FiniteMassSubmoduleSystem.rank (M := R) ((Z.resInProof_4 𝔟).supportMemIdeal (toZeroMatrix x) (2 * n) ⊓ mulEqPrime (Z.resInProof z) n) -
+  have key : ∀ e, FiniteMassSubmoduleSystem.rank (𝔟.truncComap (toF g) (2 * n) ⊓ mulEqPrime z n) ≤
+      FiniteMassSubmoduleSystem.rank (𝔟.truncComap (toF g) (2 * n)) +
+        FiniteMassSubmoduleSystem.rank (M := R) ((Z.resInProof_4 𝔟).truncComap (toZeroMatrix x) (2 * n) ⊓ mulEqPrime (Z.resInProof z) n) -
         FiniteMassSubmoduleSystem.rank (M := R) ((Z.famRes 𝔟 e).map (matrixInProof_66 (toZeroMatrix x) (2 * n) e)) := by
     intro e
     set t : Matrix (Fin (2 * n)) (Fin e) O := trunc O (2 * n) e * symPowMatrix g.adjugate e with ht
@@ -75,29 +75,29 @@ theorem toFLeMatrix_2 {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree) {g :
       rw [← Z.finrankBoundPolynomialIdentity (𝔟.b e ⊓ (mulEqPrime z n).comap (toF t)), ← hL]
       exact FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe (Z.redBound_10 t _ _)
     have e3Impl := comapEqAdd (t.map ι) (Z.red (𝔟.b e)) (mulEqPrime (Z.resInProof z) n)
-    have hsub : (Z.red (𝔟.b e)).map (t.map ι) ≤ (Z.resInProof_4 𝔟).supportMemIdeal (toZeroMatrix x) (2 * n) := by
+    have hsub : (Z.red (𝔟.b e)).map (t.map ι) ≤ (Z.resInProof_4 𝔟).truncComap (toZeroMatrix x) (2 * n) := by
       rw [← hjb]
       exact (le_iSup (fun e => (Z.famRes 𝔟 e).map (matrixInProof_66 (toZeroMatrix x) (2 * n) e)) e).trans
         (Z.resSubLeRes h x (2 * n))
     have e4 : FiniteMassSubmoduleSystem.rank (M := R) ((Z.red (𝔟.b e)).map (t.map ι) ⊓ mulEqPrime (Z.resInProof z) n) ≤
-        FiniteMassSubmoduleSystem.rank (M := R) ((Z.resInProof_4 𝔟).supportMemIdeal (toZeroMatrix x) (2 * n) ⊓ mulEqPrime (Z.resInProof z) n) :=
+        FiniteMassSubmoduleSystem.rank (M := R) ((Z.resInProof_4 𝔟).truncComap (toZeroMatrix x) (2 * n) ⊓ mulEqPrime (Z.resInProof z) n) :=
       FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe (inf_le_inf_right _ hsub)
     have e5 := Z.finrankBoundPolynomialIdentity (𝔟.b e)
-    have hX : (𝔟.b e).map (toF t) ≤ 𝔟.supportMemIdeal (toF g) (2 * n) := by
+    have hX : (𝔟.b e).map (toF t) ≤ 𝔟.truncComap (toF g) (2 * n) := by
       rw [← hj]; exact matrixBound_43 𝔟 hHcoordEachIdentity (2 * n) e
-    have hm := FiniteMassSubmoduleSystem.rank_sup_add_rank_inf ((𝔟.b e).map (toF t)) (𝔟.supportMemIdeal (toF g) (2 * n) ⊓ mulEqPrime z n)
-    have h7 : (𝔟.b e).map (toF t) ⊓ (𝔟.supportMemIdeal (toF g) (2 * n) ⊓ mulEqPrime z n) =
+    have hm := FiniteMassSubmoduleSystem.rank_sup_add_rank_inf ((𝔟.b e).map (toF t)) (𝔟.truncComap (toF g) (2 * n) ⊓ mulEqPrime z n)
+    have h7 : (𝔟.b e).map (toF t) ⊓ (𝔟.truncComap (toF g) (2 * n) ⊓ mulEqPrime z n) =
         (𝔟.b e).map (toF t) ⊓ mulEqPrime z n := by
       rw [← inf_assoc, inf_eq_left.2 hX]
-    have h8Impl : FiniteMassSubmoduleSystem.rank ((𝔟.b e).map (toF t) ⊔ (𝔟.supportMemIdeal (toF g) (2 * n) ⊓ mulEqPrime z n)) ≤
-        FiniteMassSubmoduleSystem.rank (𝔟.supportMemIdeal (toF g) (2 * n)) := FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe (sup_le hX inf_le_left)
+    have h8Impl : FiniteMassSubmoduleSystem.rank ((𝔟.b e).map (toF t) ⊔ (𝔟.truncComap (toF g) (2 * n) ⊓ mulEqPrime z n)) ≤
+        FiniteMassSubmoduleSystem.rank (𝔟.truncComap (toF g) (2 * n)) := FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe (sup_le hX inf_le_left)
     rw [h7] at hm
     show _ ≤ _ - FiniteMassSubmoduleSystem.rank (M := R) ((Z.red (𝔟.b e)).map (matrixInProof_66 (toZeroMatrix x) (2 * n) e))
     rw [hjb]
     linarith
   have hlim := (Z.filterGt 𝔟 x (2 * n)).const_sub
-    (FiniteMassSubmoduleSystem.rank (𝔟.supportMemIdeal (toF g) (2 * n)) +
-      FiniteMassSubmoduleSystem.rank (M := R) ((Z.resInProof_4 𝔟).supportMemIdeal (toZeroMatrix x) (2 * n) ⊓ mulEqPrime (Z.resInProof z) n))
+    (FiniteMassSubmoduleSystem.rank (𝔟.truncComap (toF g) (2 * n)) +
+      FiniteMassSubmoduleSystem.rank (M := R) ((Z.resInProof_4 𝔟).truncComap (toZeroMatrix x) (2 * n) ⊓ mulEqPrime (Z.resInProof z) n))
   have hJImpl := ge_of_tendsto' hlim key
   have hMulIdentityIdentity := SaturatedFamily.mulIdentity_17 𝔟 hHcoordEachIdentity (2 * n)
   have hom : Z.valuationIdentity 𝔟 x (2 * n) ≤ Z.valuationIdentity 𝔟 x q := Z.monotoneGtValuationIdentity h x hq

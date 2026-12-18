@@ -133,7 +133,7 @@ theorem lamModel_6 : CountConditionBoundedDegreeCondition := by
     rcases h with h | h
     · exact Finset.mem_union_left _ h
     · exact Finset.mem_union_right _ (Finset.mem_image.2 ⟨S.topInProof β, h, S.hTopIdentity β⟩)
-  have existsDenCast : ∀ β ∈ P, (k β : ℝ) * M.lengthInProof β = N * logLeNatAbs (b.1 ω) := by
+  have argumentInProof_398 : ∀ β ∈ P, (k β : ℝ) * M.lengthInProof β = N * logLeNatAbs (b.1 ω) := by
     intro β hβ
     have h := congrArg logLeNatAbs (hk.pow β hβ).2
     simp only [logLeNatAbs, NNReal.coe_pow, Real.log_pow, EtaleCoordinates.lengthInProof] at h ⊢
@@ -142,10 +142,10 @@ theorem lamModel_6 : CountConditionBoundedDegreeCondition := by
   have hsq : ∀ β ∈ P, (k β : ℝ) * ((k β : ℝ) * M.lengthInProof β) = (N : ℝ) ^ 2 * (logLeNatAbs (b.1 ω) ^ 2 / M.lengthInProof β) := by
     intro β hβ
     by_cases hl : M.lengthInProof β = 0
-    · have h0 : (N : ℝ) * logLeNatAbs (b.1 ω) = 0 := by rw [← existsDenCast β hβ, hl, mul_zero]
+    · have h0 : (N : ℝ) * logLeNatAbs (b.1 ω) = 0 := by rw [← argumentInProof_398 β hβ, hl, mul_zero]
       simp [hl]
     · calc (k β : ℝ) * ((k β : ℝ) * M.lengthInProof β) = ((k β : ℝ) * M.lengthInProof β) ^ 2 / M.lengthInProof β := by field_simp
-        _ = _ := by rw [existsDenCast β hβ]; ring
+        _ = _ := by rw [argumentInProof_398 β hβ]; ring
   refine ⟨fun y => ∑ β ∈ P with M.Over y β, (k β : ℝ) * M.lengthInProof β / 2, (P ∪ P.image S.topInProof).image (valuationSubringInProof_17 M),
     ?_, ?_, ?_, ?_, ?_⟩
   · intro V hV

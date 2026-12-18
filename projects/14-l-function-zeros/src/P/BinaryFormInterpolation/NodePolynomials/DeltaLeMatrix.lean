@@ -80,7 +80,7 @@ theorem deltaLeMatrix (d : ArakelovDegree A) {b : ℕ} (hb : 1 ≤ b) (finiteInd
   set T : Finset Nat.Primes := Finset.univ.biUnion fun v => FromColsSubTheory.idealNeZero (F.metricStrictBound v).natAbs
   have hsub : ∀ v, FromColsSubTheory.idealNeZero (F.metricStrictBound v).natAbs ⊆ T := fun v =>
     Finset.subset_biUnion_of_mem (fun v => FromColsSubTheory.idealNeZero (F.metricStrictBound v).natAbs) (Finset.mem_univ v)
-  have differentiableOnEqExp : ∀ ℓ : Nat.Primes, 0 ≤ Real.log (ℓ : ℝ) := fun ℓ =>
+  have argumentInProof_397 : ∀ ℓ : Nat.Primes, 0 ≤ Real.log (ℓ : ℝ) := fun ℓ =>
     Real.log_nonneg (by exact_mod_cast ℓ.2.one_lt.le)
   let G : Fin k → Nat.Primes → ℝ := fun v ℓ => Real.log ℓ * (1 / 2 * iccImage_2 F.intermediateFieldFrame b B -
       2 * ((2 * F.intermediateFieldFrame : ℕ) : ℝ) * F.delta b B v -
@@ -136,8 +136,8 @@ theorem deltaLeMatrix (d : ArakelovDegree A) {b : ℕ} (hb : 1 ≤ b) (finiteInd
         exact Finset.sum_congr rfl fun v _ => (elimNode v).symm
     _ ≤ ∑ ℓ ∈ T, Real.log ℓ * A.localImageDefect ℓ F.matrixInProof_40 F.S :=
         Finset.sum_le_sum fun ℓ _ => mul_le_mul_of_nonneg_left
-          (by linarith [F.padicValIntLeMatrix d ℓ hb finiteIndexInProof_16 hB hfin]) (differentiableOnEqExp ℓ)
-    _ ≤ A.globalImageDefect F.matrixInProof_40 F.S := hsum.sum_le_tsum T fun ℓ _ => mul_nonneg (differentiableOnEqExp ℓ) ENNReal.toReal_nonneg
+          (by linarith [F.padicValIntLeMatrix d ℓ hb finiteIndexInProof_16 hB hfin]) (argumentInProof_397 ℓ)
+    _ ≤ A.globalImageDefect F.matrixInProof_40 F.S := hsum.sum_le_tsum T fun ℓ _ => mul_nonneg (argumentInProof_397 ℓ) ENNReal.toReal_nonneg
 
 end NodeInjInjectiveNodeData
 

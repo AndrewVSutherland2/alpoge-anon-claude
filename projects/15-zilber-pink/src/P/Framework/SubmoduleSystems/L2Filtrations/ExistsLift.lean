@@ -161,7 +161,7 @@ theorem monoMapInfLeLe (x y : submonoidEnd_2 Λ M) (s : OnePoint K) : val (x ⊓
   rw [← aevalEqEval_2 s (x ⊓ y)]
   exact strictMonotoneLe (le_inf ((inf_le_left : x ⊓ y ≤ x) s) ((inf_le_right : x ⊓ y ≤ y) s))
 
-theorem drop (x y : submonoidEnd_2 (Frobenius.ackMembership K) M) (T : Finset (OnePoint K)) :
+theorem drop (x y : submonoidEnd_2 (Frobenius.identity K) M) (T : Finset (OnePoint K)) :
     ringHomEqSupport (x ⊔ y) + ringHomEqSupport (x ⊓ y) + ∑ s ∈ T, ENNReal.ofReal (val (x.1 s ⊓ y.1 s) - val (x ⊓ y)) ≤ ringHomEqSupport x + ringHomEqSupport y := by
   rcases eq_or_ne (ringHomEqSupport x) ∞ with hx | hx; · simp [hx]
   rcases eq_or_ne (ringHomEqSupport y) ∞ with hy | hy; · simp [hy]
@@ -182,12 +182,12 @@ theorem drop (x y : submonoidEnd_2 (Frobenius.ackMembership K) M) (T : Finset (O
     intro s _
     have e1 := (submonoidEnd_2.iffSubBoundMonotone _ _ _).1 sumLeMul s
     have e2 := (submonoidEnd_2.iffSubBoundMonotone _ _ _).1 nb s
-    change rankDistance (x.1 s) (𝔞.fiber (homogeneousCoords ((Frobenius.ackMembership K).down f s))) ≤ δ at e1
-    change rankDistance (y.1 s) (𝔟.fiber (homogeneousCoords ((Frobenius.ackMembership K).down f s))) ≤ δ at e2
+    change rankDistance (x.1 s) (𝔞.fiber (homogeneousCoords ((Frobenius.identity K).down f s))) ≤ δ at e1
+    change rankDistance (y.1 s) (𝔟.fiber (homogeneousCoords ((Frobenius.identity K).down f s))) ≤ δ at e2
     rw [Frobenius.ackMembershipEqS] at e1 e2
     have e3Impl := addBound_35 (x.1 s) (𝔞.fiber (homogeneousCoords s)) (y.1 s) (𝔟.fiber (homogeneousCoords s))
     have e4 := abs_le.1 (subBound (x.1 s ⊓ y.1 s) (𝔞.fiber (homogeneousCoords s) ⊓ 𝔟.fiber (homogeneousCoords s)))
-    have e5 := abs_le.1 (subBound (x ⊓ y) (gen (Frobenius.ackMembership K) f _ (ha.degreeOfLeN hb)))
+    have e5 := abs_le.1 (subBound (x ⊓ y) (gen (Frobenius.identity K) f _ (ha.degreeOfLeN hb)))
     have e6 := valueNonneg_8 (x.1 s ⊔ y.1 s) (𝔞.fiber (homogeneousCoords s) ⊔ 𝔟.fiber (homogeneousCoords s))
     rw [genIdentity_7] at e5
     change _ ≤ val (𝔞.fiber (homogeneousCoords s) ⊓ 𝔟.fiber (homogeneousCoords s)) - _ + _
@@ -195,7 +195,7 @@ theorem drop (x y : submonoidEnd_2 (Frobenius.ackMembership K) M) (T : Finset (O
   have hsum := Finset.sum_le_sum hs
   rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul] at hsum
   have hd := SaturatedFamily.drop ha hb T
-  simp only [Frobenius.ackMembershipEqOne, NNReal.coe_one, div_one] at uniformPointsSucc dbImpl ⊢
+  simp only [Frobenius.identity_Q, NNReal.coe_one, div_one] at uniformPointsSucc dbImpl ⊢
   exact ⟨f, _, _, ha.algebraicIndependentAlgebraic hb, ha.degreeOfLeN hb, hj.1.trans h2, hj.2.trans h2, by linarith⟩
 
 end BiSupAddNonemptyIoiTheory

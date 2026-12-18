@@ -83,7 +83,7 @@ theorem derivationIdentity {g : ℕ} {θ : S.k} {P : S.G.Point Ω} {o : Fin (S.r
     simp only [h1]
     rw [← aevalIdentity_170 S Γ.mvPolynomialInProof_35 Γ.hasImpl, sub_eq_zero]
     exact hvImpl a
-  have hValueNeZero_17 := S.spanning Ω o ξ Γ.mvPolynomialInProof_35 (D''.restrictScalars S.k) h0
+  have argumentInProof_430 := S.spanning Ω o ξ Γ.mvPolynomialInProof_35 (D''.restrictScalars S.k) h0
   have hu0 : ∀ j, D'' (algebraMap C Ω (Γ.u j)) = 0 := fun j => by
     rw [hD'', hD' j, Finset.sum_eq_zero fun s _ => by rw [hValuationEqOne s j, mul_zero], sub_zero]
   have hzeroImpl : D'' = 0 := by
@@ -94,7 +94,7 @@ theorem derivationIdentity {g : ℕ} {θ : S.k} {P : S.G.Point Ω} {o : Fin (S.r
       (Γ.basis.isAlgebraic_field.isAlgebraic x)
     rintro _ ⟨j | t, rfl⟩
     · exact hu0 j
-    · exact hValueNeZero_17 t
+    · exact argumentInProof_430 t
   exact sub_eq_zero.1 hzeroImpl
 
 end Corollaries.LogCotangent.baseChangeEqAlgebraMap

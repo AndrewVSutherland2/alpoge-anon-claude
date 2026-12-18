@@ -550,7 +550,7 @@ theorem mvPowerSeriesCoeff_13 [Fintype ι] (r : ℝ) (c f : MvPowerSeries ι K) 
     rw [hqc, if_pos hδ]
   have hqf : MvPowerSeries.coeff (m.toSyn.symm t) q = MvPowerSeries.coeff (m.toSyn.symm t) f := by
     rw [hqc, AddEquiv.apply_symm_apply, if_neg (lt_irrefl t)]
-  have rEqZero : MvPowerSeries.coeff (m.toSyn.symm t) f ≠ 0 := fun e => ht (Or.inl e)
+  have argumentInProof_438 : MvPowerSeries.coeff (m.toSyn.symm t) f ≠ 0 := fun e => ht (Or.inl e)
   have hlt : (v.valuationIdentity (MvPowerSeries.coeff (m.toSyn.symm t) f) : ℝ) <
       -r * (m.toSyn.symm t).degree := by
     by_contra hle
@@ -561,8 +561,8 @@ theorem mvPowerSeriesCoeff_13 [Fintype ι] (r : ℝ) (c f : MvPowerSeries ι K) 
     intro n
     have h1 := hcqImpl n (m.toSyn.symm s + n • m.toSyn.symm t)
     rw [(mvPowerSeriesIdentity_44 m hSBound_12 hMvPowerSeriesIdentity_2 n).2, hqf] at h1
-    have h2 := h1.resolve_left (mul_ne_zero hs (pow_ne_zero n rEqZero))
-    rw [v.orderIdentity_2 hs (pow_ne_zero n rEqZero), v.orderIdentity_3, map_add, map_nsmul, smul_eq_mul] at h2
+    have h2 := h1.resolve_left (mul_ne_zero hs (pow_ne_zero n argumentInProof_438))
+    rw [v.orderIdentity_2 hs (pow_ne_zero n argumentInProof_438), v.orderIdentity_3, map_add, map_nsmul, smul_eq_mul] at h2
     push_cast at h2
     exact h2
   obtain ⟨n, hn⟩ := exists_nat_gt
@@ -1298,10 +1298,10 @@ theorem descFactorialInProof (v : PlaceImpl k K) (V : Derivation k K K) (hV : �
 theorem divNeZeroPowNeZero (v : PlaceImpl k K) (u : K) (hu : v.valuationIdentity u = 1) (j : ℕ) (f : K) (hf : v.WithTopCondition f j) :
     v.WithTopCondition (f / u ^ j) 0 := by
   have hu0 : u ≠ 0 := by rintro rfl; simp at hu
-  by_cases rEqZero : f = 0
-  · simp [rEqZero]
-  rw [v.valuationIff_3 (div_ne_zero rEqZero (pow_ne_zero _ hu0)), v.valuationIdentityIdentity_2 rEqZero (pow_ne_zero _ hu0), v.orderIdentity_3, hu]
-  rw [v.valuationIff_3 rEqZero] at hf
+  by_cases argumentInProof_438 : f = 0
+  · simp [argumentInProof_438]
+  rw [v.valuationIff_3 (div_ne_zero argumentInProof_438 (pow_ne_zero _ hu0)), v.valuationIdentityIdentity_2 argumentInProof_438 (pow_ne_zero _ hu0), v.orderIdentity_3, hu]
+  rw [v.valuationIff_3 argumentInProof_438] at hf
   omega
 
 theorem factorialInProof_187 (v : PlaceImpl k K) (V : Derivation k K K) (hV : ∀ g, v.WithTopCondition g 0 → v.WithTopCondition (V g) 0) (u : K)

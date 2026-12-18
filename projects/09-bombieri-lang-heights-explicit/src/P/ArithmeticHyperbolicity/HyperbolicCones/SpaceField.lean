@@ -184,22 +184,22 @@ private theorem spaceIdentity_13 {C : Cone N n} {T : ℝ} {X : ℂ → Space N} 
       ∀ a b, L z a ⬝ᵥ (Fin.cons (X z) (B z) : Fin (n + 1) → Space N) b = if a = b then 1 else 0 := by
   obtain ⟨hfr, hX, hB, hL⟩ := h
   obtain ⟨hfz, hDistStrictBound⟩ := hfr z hz
-  have hValueEqZero_22 := hX.2.1 z hz
+  have argumentInProof_423 := hX.2.1 z hz
   have hunitInProof_5 := hB.2.1 z hz
   have hLz := hL.2.1 z hz
-  have hT : 0 ≤ T := (norm_nonneg _).trans hValueEqZero_22
+  have hT : 0 ≤ T := (norm_nonneg _).trans argumentInProof_423
   have h1 : L z 0 ⬝ᵥ X z = 1 := by simpa using hDistStrictBound 0 0
   have h2 : (1 : ℝ) ≤ N * ‖L z 0‖ * ‖X z‖ := by
     have := IsBoundedIffSubsetClosedBallIsOpenTheory.starLeNorm (L z 0) (X z)
     rwa [h1, norm_one] at this
   have h3 : ‖L z 0‖ ≤ T := (norm_le_pi_norm (L z) 0).trans hLz
-  refine ⟨hfz, hValueEqZero_22.trans (le_max_left _ _), ?_, ?_, hLz.trans (le_max_left _ _), hDistStrictBound⟩
+  refine ⟨hfz, argumentInProof_423.trans (le_max_left _ _), ?_, ?_, hLz.trans (le_max_left _ _), hDistStrictBound⟩
   · calc (1 : ℝ) ≤ N * ‖L z 0‖ * ‖X z‖ := h2
       _ ≤ N * T * ‖X z‖ := by gcongr
       _ ≤ max T (N * T) * ‖X z‖ := by gcongr; exact le_max_right _ _
   · refine (pi_norm_le_iff_of_nonneg (hT.trans (le_max_left _ _))).2 fun i => ?_
     refine Fin.cases ?_ (fun j => ?_) i
-    · simpa using hValueEqZero_22.trans (le_max_left _ _)
+    · simpa using argumentInProof_423.trans (le_max_left _ _)
     · simpa using ((norm_le_pi_norm (B z) j).trans hunitInProof_5).trans (le_max_left _ _)
 
 private theorem integrableOnGtDeriv {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]

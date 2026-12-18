@@ -80,10 +80,10 @@ theorem primesInProof_11 (isLtInProof_6 : MGeLogTopLeData κ ω g L m h k Y ℓ 
   obtain ⟨hm, hℓ, frameInProof_2, -, hASImpl⟩ := powBoundInProof_264 isLtInProof_6
   have hS1 : (1 : ℝ) ≤ S := le_trans (one_le_pow₀ hm) frameInProof_2
   refine ⟨fun P hP => ⟨hst P hP, fun x i μ => (hle P x i μ).trans hS1⟩, hc.trans hASImpl, fun P hP => ?_⟩
-  have differentiableOnEqExp := isLtInProof_6.hLogLePow P hP
+  have argumentInProof_397 := isLtInProof_6.hLogLePow P hP
   have hLogNonneg : 0 ≤ Real.log (P : ℕ) := Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
   push_cast
-  calc 2 * (m : ℝ) * Real.log (P : ℕ) ≤ 2 * m * m := by gcongr; exact differentiableOnEqExp.trans hℓ
+  calc 2 * (m : ℝ) * Real.log (P : ℕ) ≤ 2 * m * m := by gcongr; exact argumentInProof_397.trans hℓ
     _ ≤ (m : ℝ) ^ 3 := by
       have : (2 : ℝ) ≤ m := le_trans (by norm_num) isLtInProof_6.m_ge
       have : (0 : ℝ) ≤ m * m := by positivity

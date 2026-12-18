@@ -117,10 +117,10 @@ theorem logBound_599 {M e : ℕ} {Y S K : ℝ} {G : ℂ → ℂ} (hM : 1 ≤ M) 
     calc ‖G q‖ * r ^ e = r ^ e * ‖G q‖ := mul_comm _ _
       _ ≤ _ := h2
       _ = _ := by ring
-  have differentiableOnEqExp := Real.log_le_log hGLeMul_2 key
+  have argumentInProof_397 := Real.log_le_log hGLeMul_2 key
   rw [Real.log_div (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
     Real.log_div (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
-    Real.log_pow, Real.log_pow, Real.log_exp, hr, Real.log_exp] at differentiableOnEqExp
+    Real.log_pow, Real.log_pow, Real.log_exp, hr, Real.log_exp] at argumentInProof_397
   have : (e : ℝ) * (-π / ((M : ℝ) ^ 2 * Y)) = -(π * e / ((M : ℝ) ^ 2 * Y)) := by ring
   linarith
 

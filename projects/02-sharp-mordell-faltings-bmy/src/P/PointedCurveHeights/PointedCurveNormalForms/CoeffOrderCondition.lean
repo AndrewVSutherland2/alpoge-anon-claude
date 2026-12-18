@@ -40,10 +40,10 @@ theorem fNeOrder {A : Subalgebra K K⸨X⸩} {k : ℕ}
 
 theorem addMemOrder {A : Subalgebra K K⸨X⸩} {i j : ℕ} (hi : i ∈ orderInProof_8 A)
     (hj : j ∈ orderInProof_8 A) : i + j ∈ orderInProof_8 A := by
-  obtain ⟨f, hf, rEqZero, hfo⟩ := fNeOrder hi
+  obtain ⟨f, hf, argumentInProof_438, hfo⟩ := fNeOrder hi
   obtain ⟨h, hh, listHeightLog, hAddNonneg_2⟩ := fNeOrder hj
   refine ⟨f * h, A.mul_mem hf hh, ?_⟩
-  rw [HahnSeries.order_mul rEqZero listHeightLog, hfo, hAddNonneg_2]
+  rw [HahnSeries.order_mul argumentInProof_438 listHeightLog, hfo, hAddNonneg_2]
   push_cast
   ring
 

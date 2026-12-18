@@ -23,7 +23,7 @@ theorem bGtCardMembership (bGt : MonotoneConditionCondition) (rankLePow : Arithm
     (pass : BlockSizeCardCondition DiscrNeZeroZsmulEqMulTheory.explicitBounds_14)
     (clear : WittVectorMonotoneTheory.PrimeCharPCondition_52) (elim : WittCoordinateVanishing.MvPolynomialCertIsHomogeneousData) (lifts :
         EffectiveFormSteps.IdealMvPolynomialCondition_9)
-    (a : ℕ) : ChainLiftValidData (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) :=
+    (a : ℕ) : HoldsAbove (existsLogCard a 7) (ModelIsAdmissibleCondition_2 a) :=
   bGtLtSuccSelf ⟨bGt, rankLePow, cardMembership, passInProof, wide, filterInProof_2, trueGt, mvPolynomialDistinct, root,
     trace, descendsImpl, cover, arithmeticEffectiveForm_2, cardUnit, subsingletonOrNontrivial,
     algebraicClosureIdealMap, hCompSubring, hstepIsAdmissible, clearHstep,

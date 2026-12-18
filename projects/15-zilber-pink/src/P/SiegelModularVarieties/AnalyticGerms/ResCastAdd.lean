@@ -158,7 +158,7 @@ theorem rel : ∃ R : (Fin D.n × Fin D.n) ⊕ (Fin D.n × Fin D.n) → MvPolyno
   obtain ⟨p1, p2⟩ := subMemMulMemGt M r (𝓡 := subalgebraInProof_41 ((Fin D.n × Fin D.n) ⊕ Fin (a.m + k))) (ζ := fun x j => x (.inr j))
     fun j => ⟨X _, fun _ => eval_X _⟩
   have g := submonoidGt_2 a ξ p1 p2
-  have v := ((((submonoidInProof_3.const (isKillingDistinct D.L ℂ)⁻¹).mul g.algebraicIndependentEqZero).mul (submonoidInProof_3.const (isKillingDistinct D.L ℂ))).mul (B := fun x => algebraMapLeMul fun e => x (.inl e))
+  have v := ((((submonoidInProof_3.const (killingMatrix D.L ℂ)⁻¹).mul g.algebraicIndependentEqZero).mul (submonoidInProof_3.const (killingMatrix D.L ℂ))).mul (B := fun x => algebraMapLeMul fun e => x (.inl e))
     fun i j => ⟨X (.inl (i, j)), fun _ => eval_X _⟩).mul g
   choose IsNoetherianRingIsAlgebraicCondition h1 using ((submonoidInProof_3.const (D.pm x₀)).mul v).mul (submonoidInProof_3.const (1 - D.pm x₀))
   choose valuationSubringInProof_4 h2 using ((submonoidInProof_3.const (1 - D.natDegreeNeEval_2 x₀)).mul v).mul (submonoidInProof_3.const (D.natDegreeNeEval_2 x₀))

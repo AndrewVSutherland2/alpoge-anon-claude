@@ -181,8 +181,8 @@ theorem finrankEqZero_3 {D : Dt} {𝔱 : CoeffConstantZeroCondition D.n} {B : �
     have hmem := (T.ker k).2 ((T.ker k).1.2 (hExpEqMulPos_2 ▸ hk))
     rw [← hExpEqMulPos_2] at hmem
     rw [Algebra.adjoin_singleton_eq_range_aeval] at hmem
-    obtain ⟨p, hConstantCoeffEqZero_3⟩ := hmem
-    have hp : aeval subringInProof_12 p = ad D.L ℚ k := hConstantCoeffEqZero_3
+    obtain ⟨p, argumentInProof_409⟩ := hmem
+    have hp : aeval subringInProof_12 p = ad D.L ℚ k := argumentInProof_409
     by_cases mvPolynomialInProof : k = 0
     · subst mvPolynomialInProof; simp [ad]
     have h1 : p.eval 0 • k = 0 := by rw [← aevalEqEval_74 subringInProof_12 p k hk]; exact (congrArg (· *ᵥ k) hp).trans (valueEqZero_5 k)

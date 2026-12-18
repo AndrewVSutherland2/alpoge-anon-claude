@@ -253,12 +253,12 @@ theorem hbasisInr_2 : ValCondition_15 := by
   have hnz : ‖χ ψ‖ = ‖χ φ‖ * ρ ^ w * P ^ w := by
     rw [hψ, map_mul, map_pow, norm_mul, norm_pow, hdel, norm_prod,
       ← Finset.mul_prod_erase _ _ (Finset.mem_univ i₀), ← hLamBound_4, mul_pow, mul_assoc]
-  have hMvPolynomialEqZero_2 : 0 < P ^ w := pow_pos hP0 w
+  have argumentInProof_415 : 0 < P ^ w := pow_pos hP0 w
   have h1 : ‖χ φ‖ * ρ ^ w ≤ d * (1 + B₁) * u := by
     rw [hnz] at hzb
     have e' : (d : ℝ) * ((1 + B₁) * P ^ w * u) = (d * (1 + B₁) * u) * P ^ w := by ring
     rw [e'] at hzb
-    exact le_of_mul_le_mul_right hzb hMvPolynomialEqZero_2
+    exact le_of_mul_le_mul_right hzb argumentInProof_415
   have hHLInProof : (d : ℝ) ≤ N₀ := by exact_mod_cast hDLeN
   have hu' : u ≤ μ ^ (1 / (N₀ : ℝ)) := by
     apply Real.rpow_le_rpow_of_exponent_ge' hμ0 hμ1 (by positivity)

@@ -64,7 +64,7 @@ theorem matrixMatrixLeCard {h η : ℝ} {m : ℕ} {Λ : Type} [Fintype Λ] (f : 
       h * (Fintype.card Λ * (m + 1)) * (m * (side * Real.log 2)) + h * (Fintype.card Λ * (m + 1)) * E := by
   unfold matrixMatrix_3
   have hcard : (Fintype.card (Λ × Fin (m + 1)) : ℝ) = Fintype.card Λ * (m + 1) := by simp
-  have differentiableOnEqExp : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have argumentInProof_397 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have htermImpl : ∀ α : Λ × Fin (m + 1), MatrixInProof.wt (matrixInProof_106 m f α) η m 0 (logInProof_3 η) *
       (((fun s => if s = 0 then e₀ else side) (α.2 : ℕ) : ℕ) : ℝ) * Real.log 2 ≤ m * (side * Real.log 2) := by
     intro α
@@ -79,7 +79,7 @@ theorem matrixMatrixLeCard {h η : ℝ} {m : ℕ} {Λ : Type} [Fintype Λ] (f : 
     calc MatrixInProof.wt (matrixInProof_106 m f α) η m 0 (logInProof_3 η) *
           (((fun s => if s = 0 then e₀ else side) (α.2 : ℕ) : ℕ) : ℝ) * Real.log 2
         ≤ m * side * Real.log 2 :=
-          mul_le_mul_of_nonneg_right (mul_le_mul hw hs hs0 (Nat.cast_nonneg _)) differentiableOnEqExp
+          mul_le_mul_of_nonneg_right (mul_le_mul hw hs hs0 (Nat.cast_nonneg _)) argumentInProof_397
       _ = m * (side * Real.log 2) := by ring
   have hsum := Finset.sum_le_sum fun α (_ : α ∈ Finset.univ) => htermImpl α
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hcard] at hsum

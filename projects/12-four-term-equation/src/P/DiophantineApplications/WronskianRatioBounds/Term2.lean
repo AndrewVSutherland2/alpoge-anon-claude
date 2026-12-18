@@ -7,16 +7,16 @@ open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Ari
 
 section
 variable {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F] [CharZero F] [Algebra K F]
-  {D : Derivation K F F} {u : Fin 4 → F} {S : DualNumberInProof 2 K F D} {L Θ : Γ} {d : S.Dir} {q : F → F} {T : Set F}
+  {D : Derivation K F F} {u : Fin 4 → F} {S : DirectionalSystem 2 K F D} {L Θ : Γ} {d : S.Dir} {q : F → F} {T : Set F}
   {v : Valuation F Γ}
 local notation "ι" => algebraMap K F
 
-theorem topIdentity (hY : PrimrecSuccMaxCondition) (s : LevelSeven.SubMatrixRelEqCases D u) (hC : IsCurveFunctionField K F) (hA : PlacePrimrecSuccCondition K u fun _ e => e = 0 ∨ 7 ≤ e)
+theorem topIdentity (hY : PrimrecSuccMaxCondition) (s : LevelSeven.FourTermSolution D u) (hC : IsCurveFunctionField K F) (hA : PlacePrimrecSuccCondition K u fun _ e => e = 0 ∨ 7 ≤ e)
     (hn : PrimrecSuccOneCondition u S L Θ) (E : PlacePrimrecSuccCondition_2 S q T d v) (hx : univImageUniv_2 D (S.δ d) u ⊆ T) (FlipClosedCondition : ∀ i j, u i / u j ∈ T) :
     (∀ m c, (S.w d (subMemSubmodule u m 0) = S.w d (subMemSubmodule u m 1) → v ((oneMemPow D (subMemSubmodule u m) + ι c) ^ 7) ≤ 1) ∧
       (addSubgroupLam (S.w d) (subMemSubmodule u m) → v (arithmeticActionIdentity_3 D (subMemSubmodule u m) (ι c)) ≤ 1) ∧ (S.w d (subMemSubmodule u m 0) < S.w d (subMemSubmodule u m 1) →
         v (matrixInProof_9 D (subMemSubmodule u m) (ι c)) ≤ 1 ∧ (v (matrixInProof_9 D (subMemSubmodule u m) (ι c)) = 1 → ∀ i, valuationIdentity v u i = 0 ∨ valuationIdentity v u i = 8) ∧
-        (primrecSucc (S.w d (subMemSubmodule u m 0 / subMemSubmodule u m 1)) = 8 → lam D (subMemSubmodule u m) ∈ T →
+        (ValuationComplexes.ord (S.w d (subMemSubmodule u m 0 / subMemSubmodule u m 1)) = 8 → lam D (subMemSubmodule u m) ∈ T →
           v (ZcImpl D (subMemSubmodule u m) 1 - erImpl D (subMemSubmodule u m) (ι c) - xNeZeroIsHomogeneousXNotMem D (subMemSubmodule u m)) < v (xNeZeroIsHomogeneousXNotMem D (subMemSubmodule u m))))) ∧
     ((¬ ∃ m, S.w d (subMemSubmodule u m 0) < S.w d (subMemSubmodule u m 1)) → v (polynomialMvPolynomial_6 D u) ≤ 1 ∧ ∀ i, valuationIdentity v u i = 0) := by
   obtain ⟨hvImpl, ⟨t, ht⟩, h3, h4, subringEqOne⟩ := E
@@ -24,14 +24,14 @@ theorem topIdentity (hY : PrimrecSuccMaxCondition) (s : LevelSeven.SubMatrixRelE
   have eyImpl := hY K F D u s S L Θ hn hA d q ⟨v, hvImpl, ⟨t, ht⟩, h3, h4, fun g hg => subringEqOne g (hx hg)⟩
   have O := hn.2.2.2.2.2.2 d
   have z := subringEqSupport s O.2.1
-  have un : ∀ i j, primrecSucc (S.w d (u i / u j)) = 0 → v (u i / u j) = 1 := fun i j h =>
+  have un : ∀ i j, ValuationComplexes.ord (S.w d (u i / u j)) = 0 → v (u i / u j) = 1 := fun i j h =>
     oneIdentity_34 hvImpl (div_ne_zero (s.ne i) (s.ne j)) ((subringEqOne _ (FlipClosedCondition i j)).1.symm.trans h)
   have subfieldIdentity_3 : ∀ i j, S.w d (u i) = S.w d (u j) → v (u i / u j) = 1 := fun i j h =>
     un i j (by rw [valuationEqOne_15 (s.ne j) h, normRightCongrRight])
-  have pMemIdeal : ∀ p, (∀ i, v (u i / u p) ≤ 1) → ∀ i, valuationIdentity v u i = primrecSucc (v (u i / u p)) := fun p h i => by
+  have pMemIdeal : ∀ p, (∀ i, v (u i / u p) ≤ 1) → ∀ i, valuationIdentity v u i = ValuationComplexes.ord (v (u i / u p)) := fun p h i => by
     rw [LevelSeven.valuationIdentity, ← maxIdentity_3.2 fun j => (div_le_one₀ (zero_lt_iff.2 (v.ne_zero_iff.2 (s.ne p)))).1 (map_div₀ v _ _ ▸ h j),
       primrecSuccIdentity_5 (s.ne i) (s.ne p)]
-  have equivPerm_11 : ∀ p, S.w d (u p) = maxCoordinateValuation (S.w d) u → ∀ i, valuationIdentity v u i = primrecSucc (v (u i / u p)) := fun p h =>
+  have equivPerm_11 : ∀ p, S.w d (u p) = maxCoordinateValuation (S.w d) u → ∀ i, valuationIdentity v u i = ValuationComplexes.ord (v (u i / u p)) := fun p h =>
     pMemIdeal p fun i => (subringEqOne _ (FlipClosedCondition i p)).2 (aLeOne (h ▸ z.le i))
   refine ⟨fun m c => ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩, fun h => ?_⟩
   · exact (pow_mem (add_mem (subringIdentityMemValuationSubring hE (subfieldIdentity_3 _ _ h)) (algebraMapMemValuationSubring hvImpl c)) 7 : _ ∈ v.valuationSubring)
@@ -44,8 +44,8 @@ theorem topIdentity (hY : PrimrecSuccMaxCondition) (s : LevelSeven.SubMatrixRelE
     have n := (addIdentity_273 s m).1
     have h1 : v (subMemSubmodule u m 1 / subMemSubmodule u m 3) = 1 := un _ _ (eyImpl _ m1).1
     have h2 : v (subMemSubmodule u m 2 / subMemSubmodule u m 3) = 1 := subfieldIdentity_3 _ _ (e2.trans e3Impl.symm)
-    have o : ∀ j, valuationIdentity v u (ixImpl m j) = primrecSucc (v (subMemSubmodule u m j / subMemSubmodule u m 3)) := fun j => equivPerm_11 _ e3Impl _
-    have starIdentitySubEqAddNeg : valuationIdentity v u (ixImpl m 0) = primrecSucc (v (subMemSubmodule u m 0 / subMemSubmodule u m 1)) := by
+    have o : ∀ j, valuationIdentity v u (ixImpl m j) = ValuationComplexes.ord (v (subMemSubmodule u m j / subMemSubmodule u m 3)) := fun j => equivPerm_11 _ e3Impl _
+    have starIdentitySubEqAddNeg : valuationIdentity v u (ixImpl m 0) = ValuationComplexes.ord (v (subMemSubmodule u m 0 / subMemSubmodule u m 1)) := by
       rw [o, ← div_mul_div_cancel₀ (n 1), map_mul, h1, mul_one]
     obtain ⟨a1, a2, a3⟩ := algebraMapStrictBound_2 hvImpl ht hE n (algebraMapMemValuationSubring hvImpl c) h1 h2 (starIdentitySubEqAddNeg ▸ hA v hvImpl ⟨t, ht⟩ (ixImpl m 0))
     refine ⟨a1, fun y i => ?_, fun y hl => a3 ((subringEqOne _ (FlipClosedCondition _ _)).1.symm.trans y) ?_ ?_⟩
@@ -91,18 +91,18 @@ theorem _root_.Arithmetic.FourTermFunctionFields.haveICharZero_8 : ArithmeticCon
   have z1Impl := fun x => subringEqSupport s (MatrixDecData x).2.1
   have z2Impl := fun e => subringEqSupport s (IdealMvPolynomialCondition_5 e).2.1
   have n := fun m => (addIdentity_273 s m).1
-  obtain ⟨τ, c0, c1⟩ : ∃ τ, (∀ x, (C.S x).finsuppStrictBound 2 = τ) ∧ ∀ e, W C e 2 = τ := by
+  obtain ⟨τ, c0, c1⟩ : ∃ τ, (∀ x, (C.S x).baseValuation 2 = τ) ∧ ∀ e, W C e 2 = τ := by
     have a := algebraMapIdentity_26 C 2 (fun e => by rw [map_ofNat]; exact (hT _ _).2 (.inl (.inl (.inl rfl)))) x0
     have b := fun e : KillKillData C => algebraMapIdentity_66 (C.S e.1) e.2 2
     simp only [map_ofNat] at a b
     exact ⟨_, a, fun e => (b e).trans (a _)⟩
   have hOneBound_28 : τ < 1 := c0 x0 ▸ (smallDualNumberLt (C.S x0)).1
   have mvPowerSeriesConstantCoeff_5 : τ ≠ 0 := c0 x0 ▸ (Valuation.ne_zero_iff _).2 two_ne_zero
-  have isBigOInProof_2 : primrecSucc τ = 0 := c0 x0 ▸ (C.S x0).hPrimrecSuccEqZero 2
+  have isBigOInProof_2 : ValuationComplexes.ord τ = 0 := c0 x0 ▸ (C.S x0).ord_baseValuation_eq_zero 2
   have ContainsSpecialLinearPtsCondition : ∀ a b c : ℕ, τ ^ a * Θ ^ b * L ^ c ≠ 0 := fun a b c => by simp [mvPowerSeriesConstantCoeff_5, hValueNeZero_37, hLNonneg]
-  have powBoundInProof : ∀ a b : ℕ, primrecSucc (τ ^ a * Θ ^ b) = 0 := fun a b => by
+  have powBoundInProof : ∀ a b : ℕ, ValuationComplexes.ord (τ ^ a * Θ ^ b) = 0 := fun a b => by
     rw [primrecSuccIdentity (pow_ne_zero _ mvPowerSeriesConstantCoeff_5) (pow_ne_zero _ hValueNeZero_37), primrecSuccIdentity_2 mvPowerSeriesConstantCoeff_5, primrecSuccIdentity_2 hValueNeZero_37, isBigOInProof_2, hNotLtZero_2]; simp
-  have hRatFuncIdentity : ∀ a b c : ℕ, primrecSucc (τ ^ a * Θ ^ b * L ^ c) = 0 := fun a b c => by
+  have hRatFuncIdentity : ∀ a b c : ℕ, ValuationComplexes.ord (τ ^ a * Θ ^ b * L ^ c) = 0 := fun a b c => by
     rw [primrecSuccIdentity (by simp [mvPowerSeriesConstantCoeff_5, hValueNeZero_37]) (pow_ne_zero _ hLNonneg), primrecSuccIdentity_2 hLNonneg, powBoundInProof, hPrimrecSuccEqZero_10]; simp
   have cross : ∀ e e', C.Edge e e' → ∀ i j, W C e' (u i) < W C e' (u j) ↔ W C e (u i) < W C e (u j) :=
     fun e e' he i j => by rw [← not_le, ← not_le, iffEdgeMapDiv C he (s.ne i) (FlipClosedCondition e j i)]
@@ -112,23 +112,23 @@ theorem _root_.Arithmetic.FourTermFunctionFields.haveICharZero_8 : ArithmeticCon
     topIdentity hY s hC hA (hN e.1).1 E (hT _ _).1 (FlipClosedCondition e)
   have nonUnitalSubalgebra : ∀ (e : KillKillData C) m g, g ∈ matrixInProof_24 C e → (∀ R : Subalgebra K F, (oneMemPow D (subMemSubmodule u m) + κ m) ^ 7 ∈ R ∧
       arithmeticActionIdentity_3 D (subMemSubmodule u m) (κ m) ∈ R ∧ polynomialMvPolynomial_6 D (subMemSubmodule u m) ∈ R ∧ matrixInProof_9 D (subMemSubmodule u m) (κ m) ∈ R → g ∈ R) →
-      (∀ v, PlacePrimrecSuccCondition_2 (C.S e.1) (C.q e.1 e.2) (matrixInProof_24 C e) e.2 v → v g ≤ 1) → (∃ e', C.Edge e e') ∨ 0 ≤ primrecSucc (W C e g) := by
+      (∀ v, PlacePrimrecSuccCondition_2 (C.S e.1) (C.q e.1 e.2) (matrixInProof_24 C e) e.2 v → v g ≤ 1) → (∃ e', C.Edge e e') ∨ 0 ≤ ValuationComplexes.ord (W C e g) := by
     intro e m g hg hf he
     rcases C.kinds e.1 e.2 with h | ⟨R, r1, r2⟩ | ⟨v, E⟩
     · exact .inl h
     · exact .inr (r2 g (hf R (vEqAlgebraicIndependent (fun g h => (r2 g h).1) (fun i => r1 _ (hComapEqHB _)) (R.algebraMap_mem _)))).2.2.2
     · exact .inr (((primrecSuccIff_2 E.1).1 (he v E)).trans_eq (E.2.2.2.2 g hg).1.symm)
   have isMaximalIffAlgebraMap : ∀ x d m, addSubgroupLam ((C.S x).w d) (subMemSubmodule u m) → (∀ d', addSubgroupLam ((C.S x).w d') (subMemSubmodule u m)) ∨
-      ∀ i, (C.S x).finsuppStrictBound (u i) = maxCoordinateValuation (C.S x).finsuppStrictBound u := fun x d m h => by
-    refine (Classical.em (addSubgroupLam (C.S x).finsuppStrictBound (subMemSubmodule u m))).imp (fun a d' => ⟨DualNumberInProof.eqOrNeZeroLtIffLt _ d' a.1, DualNumberInProof.eqOrNeZeroLtIffLt _ d' a.2⟩) fun a i => ?_
+      ∀ i, (C.S x).baseValuation (u i) = maxCoordinateValuation (C.S x).baseValuation u := fun x d m h => by
+    refine (Classical.em (addSubgroupLam (C.S x).baseValuation (subMemSubmodule u m))).imp (fun a d' => ⟨DualNumberInProof.eqOrNeZeroLtIffLt _ d' a.1, DualNumberInProof.eqOrNeZeroLtIffLt _ d' a.2⟩) fun a i => ?_
     obtain ⟨j, rfl⟩ := iIdentity_5 m i
     refine ((z1Impl x).subMemSubmodule m).all a (((z1Impl x).subMemSubmodule m).ex.elim (fun e => le_antisymm (((z1Impl x).subMemSubmodule m).le 3) ?_) id) j
     exact e ▸ DualNumberInProof.notLtAbsurdLe _ d h.2.le
   have g1 : oneMemPow D (subMemSubmodule u 2) + κ 2 - (oneMemPow D (subMemSubmodule u 1) + κ 1) = gam D u := by
     show subringIdentity D (u 2 / u 3) + κ 1 - (subringIdentity D (u 1 / u 0) + κ 1) = _
     rw [gam, subringIdentityIdentity_16 (s.ne 1) (s.ne 0), subringIdentityIdentity_16 (s.ne 0) (s.ne 1)]; ring
-  have hNotLtZero : ∀ x, (∀ i, (C.S x).finsuppStrictBound (u i) = maxCoordinateValuation (C.S x).finsuppStrictBound u) →
-      (C.S x).finsuppStrictBound (1 * gam D u ^ 7) ≤ τ ^ 7 * Θ ^ 4 * L ^ 7 ∧ (C.S x).finsuppStrictBound (1 * (-gam D u) ^ 7) ≤ τ ^ 7 * Θ ^ 4 * L ^ 7 :=
+  have hNotLtZero : ∀ x, (∀ i, (C.S x).baseValuation (u i) = maxCoordinateValuation (C.S x).baseValuation u) →
+      (C.S x).baseValuation (1 * gam D u ^ 7) ≤ τ ^ 7 * Θ ^ 4 * L ^ 7 ∧ (C.S x).baseValuation (1 * (-gam D u) ^ 7) ≤ τ ^ 7 * Θ ^ 4 * L ^ 7 :=
     fun x h => by
       rw [one_mul, one_mul, map_pow, map_pow, Valuation.map_neg, and_self, ← c0 x]
       refine (hN x).2 ?_
@@ -149,11 +149,11 @@ theorem _root_.Arithmetic.FourTermFunctionFields.haveICharZero_8 : ArithmeticCon
       · rw [sub_self, map_zero]; exact zero_le'.trans_lt h
       · have := (hNotLtZero x ((isMaximalIffAlgebraMap x d 2 a).resolve_left fun y => b (y d'))).1
         rw [← g1] at this
-        have := powStrictBound_9 (C.S x).finsuppStrictBound (this.trans_lt (by rwa [one_mul]))
+        have := powStrictBound_9 (C.S x).baseValuation (this.trans_lt (by rwa [one_mul]))
         rwa [one_mul, one_mul] at this
       · have := (hNotLtZero x ((isMaximalIffAlgebraMap x d' 2 b).resolve_left fun y => a (y d))).2
         rw [← g1, neg_sub] at this
-        have := powStrictBound_9 (C.S x).finsuppStrictBound (this.trans_lt (by rwa [one_mul]))
+        have := powStrictBound_9 (C.S x).baseValuation (this.trans_lt (by rwa [one_mul]))
         rwa [one_mul, one_mul] at this
       · rw [sub_self, map_zero]; exact zero_le'.trans_lt h
     · split_ifs with a
@@ -173,12 +173,12 @@ theorem _root_.Arithmetic.FourTermFunctionFields.haveICharZero_8 : ArithmeticCon
       rw [sub_eq_add_neg, ← map_neg] at hRLeY
       rw [map_pow] at y1Impl
       exact (pow_lt_one₀ zero_le' hRLeY (by norm_num)).ne y1Impl
-  have U : ∀ x, (∀ i, (C.S x).finsuppStrictBound (u i) = maxCoordinateValuation (C.S x).finsuppStrictBound u) → ∀ m,
-      (C.S x).finsuppStrictBound (oneMemPow D (subMemSubmodule u m) + κ m) ^ 7 ≤ τ ^ 7 * Θ ^ 4 * L ^ 7 := fun x h => by
+  have U : ∀ x, (∀ i, (C.S x).baseValuation (u i) = maxCoordinateValuation (C.S x).baseValuation u) → ∀ m,
+      (C.S x).baseValuation (oneMemPow D (subMemSubmodule u m) + κ m) ^ 7 ≤ τ ^ 7 * Θ ^ 4 * L ^ 7 := fun x h => by
     obtain ⟨d⟩ := dir x
     have a := aMemIntermediateField_2 (C.S x) d (hRatFuncIdentity _ _ _) (I ⟨x, d⟩)
-    have b : (C.S x).finsuppStrictBound (1 * (oneMemPow D (subMemSubmodule u 1) + κ 1) ^ 7) ≤ τ ^ 7 * Θ ^ 4 * L ^ 7 ∧
-        (C.S x).finsuppStrictBound (1 * (oneMemPow D (subMemSubmodule u 2) + κ 2) ^ 7) ≤ τ ^ 7 * Θ ^ 4 * L ^ 7 := by
+    have b : (C.S x).baseValuation (1 * (oneMemPow D (subMemSubmodule u 1) + κ 1) ^ 7) ≤ τ ^ 7 * Θ ^ 4 * L ^ 7 ∧
+        (C.S x).baseValuation (1 * (oneMemPow D (subMemSubmodule u 2) + κ 2) ^ 7) ≤ τ ^ 7 * Θ ^ 4 * L ^ 7 := by
       split_ifs at a <;> rw [← one_mul (_ ^ 7 : F)] at a
       · exact ⟨a, by rw [sub_eq_iff_eq_add.1 g1]; exact (powLeMax_19 _ _ _ _ 7).trans (max_le (hNotLtZero x h).1 a)⟩
       · refine ⟨?_, a⟩
@@ -200,7 +200,7 @@ theorem _root_.Arithmetic.FourTermFunctionFields.haveICharZero_8 : ArithmeticCon
         rw [if_pos a] at h ⊢
         rcases isMaximalIffAlgebraMap x d m a with y | y
         · rw [if_pos (y d'), sub_self, map_zero]; exact zero_le'.trans_lt h
-        · have e : ∀ i, (C.S x).finsuppStrictBound (subMemSubmodule u m i / subMemSubmodule u m 3) = 1 := fun i => valuationEqOne_15 (n m 3) ((y _).trans (y _).symm)
+        · have e : ∀ i, (C.S x).baseValuation (subMemSubmodule u m i / subMemSubmodule u m 3) = 1 := fun i => valuationEqOne_15 (n m 3) ((y _).trans (y _).symm)
           rw [arithmeticActionIdentity_3, map_mul, map_div₀ _ (_ * _), map_mul, map_pow, e, e, e, mul_one, div_one, one_mul] at h
           exact absurd h (U x y m).not_gt)
       (fun e => by
@@ -247,8 +247,8 @@ theorem _root_.Arithmetic.FourTermFunctionFields.haveICharZero_8 : ArithmeticCon
       fun e m h => by
         have y : ∃ m, W C e (subMemSubmodule u m 0) < W C e (subMemSubmodule u m 1) := ⟨m, h⟩
         simp only [dif_pos y, (z2Impl e).toPIdentity y.choose_spec h], fun e h => dif_neg h⟩
-  have mid : ∀ x d, (¬ ∃ m, (C.S x).finsuppStrictBound (subMemSubmodule u m 0) < (C.S x).finsuppStrictBound (subMemSubmodule u m 1)) → ∃ a y r, f ⟨x, d⟩ = a * y ^ 4 ∧
-      polynomialMvPolynomial_6 D u = a * (y + r) ^ 4 ∧ (C.S x).finsuppStrictBound (a * r ^ 4) ≤ τ ^ 12 * Θ ^ 2 * L ^ 12 := fun x d h => by
+  have mid : ∀ x d, (¬ ∃ m, (C.S x).baseValuation (subMemSubmodule u m 0) < (C.S x).baseValuation (subMemSubmodule u m 1)) → ∃ a y r, f ⟨x, d⟩ = a * y ^ 4 ∧
+      polynomialMvPolynomial_6 D u = a * (y + r) ^ 4 ∧ (C.S x).baseValuation (a * r ^ 4) ≤ τ ^ 12 * Θ ^ 2 * L ^ 12 := fun x d h => by
     by_cases y : ∃ m, (C.S x).w d (subMemSubmodule u m 0) < (C.S x).w d (subMemSubmodule u m 1)
     swap
     · exact ⟨_, _, 0, f2 ⟨x, d⟩ y, by rw [add_zero]; rfl, by simp⟩
@@ -266,17 +266,17 @@ theorem _root_.Arithmetic.FourTermFunctionFields.haveICharZero_8 : ArithmeticCon
     fun e => ?_).symm.imp (fun h x d v E => ?_) fun h x => ?_
   · exact (Classical.em _).elim (fun ⟨m, y⟩ => (f1 e' m ((cross e e' he _ _).2 y)).trans (f1 e m y).symm) fun y =>
       (f2 e' fun ⟨m, a⟩ => y ⟨m, (cross e e' he _ _).1 a⟩).trans (f2 e y).symm
-  · by_cases y : ∃ m, (C.S x).finsuppStrictBound (subMemSubmodule u m 0) < (C.S x).finsuppStrictBound (subMemSubmodule u m 1)
+  · by_cases y : ∃ m, (C.S x).baseValuation (subMemSubmodule u m 0) < (C.S x).baseValuation (subMemSubmodule u m 1)
     · obtain ⟨m, y⟩ := y
       rw [f1 ⟨x, d'⟩ m (DualNumberInProof.eqOrNeZeroLtIffLt _ d' y), ← f1 ⟨x, d⟩ m (DualNumberInProof.eqOrNeZeroLtIffLt _ d y), sub_self, map_zero]
       exact zero_le'.trans_lt h
     obtain ⟨a, z, r, e1, e2, e3Impl⟩ := mid x d y
     obtain ⟨a', z', r', e4, e5, e6⟩ := mid x d' y
-    have b1Impl := powStrictBound_9 (C.S x).finsuppStrictBound (a := a) (x := z) (y := z + r) (n := 4)
+    have b1Impl := powStrictBound_9 (C.S x).baseValuation (a := a) (x := z) (y := z + r) (n := 4)
       (by rw [add_sub_cancel_left, ← e1]; exact e3Impl.trans_lt h)
     rw [← e1, ← e2] at b1Impl
     have b2Impl := Valuation.map_eq_of_sub_lt _ b1Impl
-    have b3Impl := powStrictBound_9 (C.S x).finsuppStrictBound (a := a') (x := z' + r') (y := z') (n := 4)
+    have b3Impl := powStrictBound_9 (C.S x).baseValuation (a := a') (x := z' + r') (y := z') (n := 4)
       (by rw [sub_add_cancel_left, Even.neg_pow (by decide), ← e5, b2Impl]; exact e6.trans_lt h)
     rw [← e4, ← e5, b2Impl] at b3Impl
     rw [← sub_add_sub_cancel _ (polynomialMvPolynomial_6 D u)]
@@ -314,7 +314,7 @@ theorem _root_.Arithmetic.FourTermFunctionFields.haveICharZero_8 : ArithmeticCon
   refine ⟨⟨?_, fun d => ?_⟩, fun d => (C.kinds x d).imp_right fun detBound b hb addBound_44 => ?_⟩
   · obtain ⟨d⟩ := dir x
     rw [c0 x]
-    by_cases y : ∃ m, (C.S x).finsuppStrictBound (subMemSubmodule u m 0) < (C.S x).finsuppStrictBound (subMemSubmodule u m 1)
+    by_cases y : ∃ m, (C.S x).baseValuation (subMemSubmodule u m 0) < (C.S x).baseValuation (subMemSubmodule u m 1)
     · obtain ⟨m, y⟩ := y
       have a := st d m (DualNumberInProof.eqOrNeZeroLtIffLt _ d y)
       rw [finCasesExacts, if_pos (DualNumberInProof.eqOrNeZeroLtIffLt _ d y)] at a
@@ -355,7 +355,7 @@ theorem _root_.Arithmetic.FourTermFunctionFields.haveICharZero_8 : ArithmeticCon
     map_mul, map_mul, map_pow, map_pow, map_pow, prodEqMul, (valuationMapAddEqOfLtLeftEq ((smallDualNumberLt _).2 d)).1, valuationEqOne_15 toNNRealSubmodule (e2.trans e3Impl.symm),
     one_pow, one_pow, mul_one, div_one] at c
   rw [show (8 : F) = 2 ^ 3 by norm_num] at c ⊢
-  rw [map_pow (C.S x).finsuppStrictBound, c0 x, ← pow_mul]
+  rw [map_pow (C.S x).baseValuation, c0 x, ← pow_mul]
   exact equivEqZero (pow_ne_zero 12 hLNonneg) c
 
 end Arithmetic.FourTermFunctionFields.DropZeroLeTheory

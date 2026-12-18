@@ -114,12 +114,12 @@ lemma DifferentiableOnBallCondition_11.fderivIdentity {R : Subring ℂ} {f : ℂ
     apply coeffIdentity_255
     filter_upwards [ball_mem_nhds (0 : ℂ) one_pos] with x hx
     exact mul_inv_cancel₀ (hNeInProof x (by simpa using hx))
-  have rEqZero : coeffImpl f 0 = 1 := by simp [coeffImpl, h0]
+  have argumentInProof_438 : coeffImpl f 0 = 1 := by simp [coeffImpl, h0]
   intro m
   induction m using Nat.strong_induction_on with
   | _ m ih =>
     have hm := hprodImpl m
-    rw [Finset.sum_range_succ', rEqZero, one_mul, Nat.sub_zero] at hm
+    rw [Finset.sum_range_succ', argumentInProof_438, one_mul, Nat.sub_zero] at hm
     have he : coeffImpl (fun x => (f x)⁻¹) m = (if m = 0 then 1 else 0) -
         ∑ i ∈ Finset.range m, coeffImpl f (i + 1) *
           coeffImpl (fun x => (f x)⁻¹) (m - (i + 1)) := by

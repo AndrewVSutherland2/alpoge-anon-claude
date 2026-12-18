@@ -70,7 +70,7 @@ theorem iocCondition_4 : ∀ (hT : IccArithmeticFunctionCondition_2) (hL : IccEv
     intro m hm realInProof_58 h0
     rw [hAEqAdd, show η / 4 = 1 / (4 * (N : ℝ)) by rw [hη]; ring]
     exact hV f H N hr (by omega) hH m X hm realInProof_58 h0
-  have hCB : ∀ X : ℕ, (heightOneSpectrumValuation_4 f X : ℝ) ≤ Cb * (X : ℝ) ^ (1 - η) := by
+  have hCB : ∀ X : ℕ, (largePrimeSquareCount f X : ℝ) ≤ Cb * (X : ℝ) ^ (1 - η) := by
     rw [hη]
     exact hUnivGtGood
   have hexpImpl : (1 : ℝ) - 1 / ((2 * N : ℕ) : ℝ) = 1 - η / 2 := by
@@ -102,7 +102,7 @@ theorem iocCondition_4 : ∀ (hT : IccArithmeticFunctionCondition_2) (hL : IccEv
   rcases Nat.eq_zero_or_pos X with rfl | hX1
   · have h0 : (0 : ℝ) ^ (1 - η / 2) = 0 := Real.zero_rpow (by linarith)
     simp [powerFreeCount, h0]
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hr
   have hk2Impl : (2 : ℝ) ≤ k := by exact_mod_cast hk
@@ -128,7 +128,7 @@ theorem iocCondition_4 : ∀ (hT : IccArithmeticFunctionCondition_2) (hL : IccEv
     rw [e]
     refine (abs_add_three _ _ _).trans (le_of_eq ?_)
     rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg (α := ℝ) X), abs_sub_comm P]
-  have h1 := hT f k Y X (by omega) rEqZero
+  have h1 := hT f k Y X (by omega) argumentInProof_438
   have h2 := hS f k Y X (by omega)
   have h3 := hC' Y hHahnSeriesIdentity
   have h4 := hL f k Y X hk hHahnSeriesIdentity
@@ -191,7 +191,7 @@ theorem iocCondition_4 : ∀ (hT : IccArithmeticFunctionCondition_2) (hL : IccEv
       exact Real.rpow_le_rpow (by positivity) hTensorProductEqAlgebraMap (by linarith)
   have hsdImpl := Finset.sum_le_sum hdivImpl
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum] at hsdImpl
-  have hb : (heightOneSpectrumValuation_4 f X : ℝ) ≤ Cb * (X : ℝ) ^ (1 - 3 * η / 4) :=
+  have hb : (largePrimeSquareCount f X : ℝ) ≤ Cb * (X : ℝ) ^ (1 - 3 * η / 4) :=
     (hCB X).trans (mul_le_mul_of_nonneg_left (hupImpl _ _ (by linarith)) (Nat.cast_nonneg _))
   have hA1 : (X : ℝ) * K₂ * ∑ e ∈ Finset.Ioc Y (Y * Nat.sqrt X) with Squarefree e, (e : ℝ) ^ (-(2 - ε)) ≤
       K₂ * 2 * c * (X : ℝ) ^ (1 - 3 * η / 4) := by

@@ -14,10 +14,10 @@ namespace ArtinLSeries.HgoalCoprimeOneLeftTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.Filter
 
-theorem measurableCondition_44 (g : TendstoFinsetSumCondition) {κ m : ℕ} (i₀ kl hMap : ℕ) (α : matrixInProof_2 κ m) :
-    MeasurableCondition m (icoIndicator_2 g i₀ kl hMap α) := by
-  refine ⟨fun j => ArtinLSeries.Filter.RpowLeRpowRLeTheory.measurableInProof_18 i₀ kl hMap α j, ⟨1, fun j μ => ArtinLSeries.Filter.RpowLeRpowRLeTheory.oneBound_103 i₀ kl hMap α j μ⟩, ?_,
-    fun j hj => funext fun μ => ArtinLSeries.Filter.RpowLeRpowRLeTheory.valueEqZero_654 i₀ kl hMap α hj μ⟩
+theorem measurableCondition_44 (g : TendstoFinsetSumCondition) {κ m : ℕ} (i₀ kl argumentInProof_413 : ℕ) (α : matrixInProof_2 κ m) :
+    MeasurableCondition m (icoIndicator_2 g i₀ kl argumentInProof_413 α) := by
+  refine ⟨fun j => ArtinLSeries.Filter.RpowLeRpowRLeTheory.measurableInProof_18 i₀ kl argumentInProof_413 α j, ⟨1, fun j μ => ArtinLSeries.Filter.RpowLeRpowRLeTheory.oneBound_103 i₀ kl argumentInProof_413 α j μ⟩, ?_,
+    fun j hj => funext fun μ => ArtinLSeries.Filter.RpowLeRpowRLeTheory.valueEqZero_654 i₀ kl argumentInProof_413 α hj μ⟩
   intro j μ
   unfold icoIndicator_2
   refine Finset.sum_le_sum fun i _ => ?_
@@ -30,19 +30,19 @@ theorem measurableCondition_44 (g : TendstoFinsetSumCondition) {κ m : ℕ} (i�
   · rw [if_neg h1]
     exact bot_le
 
-theorem icoIndicator_lamCondition {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl hMap : ℕ) (hAddBound_23 : i₀ + hMap ≤ g.K) (α : matrixInProof_2 κ m) :
-    g.LamCondition (icoIndicator_2 g i₀ kl hMap α) := by
+theorem icoIndicator_lamCondition {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl argumentInProof_413 : ℕ) (hAddBound_23 : i₀ + argumentInProof_413 ≤ g.K) (α : matrixInProof_2 κ m) :
+    g.LamCondition (icoIndicator_2 g i₀ kl argumentInProof_413 α) := by
   refine ⟨fun j i _ μ hμ μ' hμ' => ?_, fun j μ hμ => ?_⟩
-  · rw [ArtinLSeries.Filter.RpowLeRpowRLeTheory.icoIdentity_4 i₀ kl hMap α j i hμ, ArtinLSeries.Filter.RpowLeRpowRLeTheory.icoIdentity_4 i₀ kl hMap α j i hμ']
+  · rw [ArtinLSeries.Filter.RpowLeRpowRLeTheory.icoIdentity_4 i₀ kl argumentInProof_413 α j i hμ, ArtinLSeries.Filter.RpowLeRpowRLeTheory.icoIdentity_4 i₀ kl argumentInProof_413 α j i hμ']
   · unfold icoIndicator_2
     refine Finset.sum_eq_zero fun i hi => ?_
     split_ifs
     · exact Set.indicator_of_notMem (hμ i (by have := Finset.mem_Ico.1 hi; omega)) _
     · rfl
 
-theorem existsIco_4 {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl hMap : ℕ) (existsDenCast : kl ≤ i₀) (α : matrixInProof_2 κ m) (j : ℕ) (μ : ℝ)
-    (hNeInProof : icoIndicator_2 g i₀ kl hMap α j μ ≠ 0) :
-    ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ - kl + (kl + hMap)), μ ∈ g.tendstoGtElimDistinct i := by
+theorem existsIco_4 {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl argumentInProof_413 : ℕ) (argumentInProof_398 : kl ≤ i₀) (α : matrixInProof_2 κ m) (j : ℕ) (μ : ℝ)
+    (hNeInProof : icoIndicator_2 g i₀ kl argumentInProof_413 α j μ ≠ 0) :
+    ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ - kl + (kl + argumentInProof_413)), μ ∈ g.tendstoGtElimDistinct i := by
   by_contra h
   push Not at h
   apply hNeInProof
@@ -50,7 +50,7 @@ theorem existsIco_4 {g : TendstoFinsetSumCondition} {κ m : ℕ} (i₀ kl hMap :
   refine Finset.sum_eq_zero fun i hi => ?_
   split_ifs
   · refine Set.indicator_of_notMem (h i ?_) _
-    rw [show i₀ - kl + (kl + hMap) = i₀ + hMap by omega]
+    rw [show i₀ - kl + (kl + argumentInProof_413) = i₀ + argumentInProof_413 by omega]
     exact hi
   · rfl
 
@@ -68,22 +68,22 @@ theorem primeStrictBound {ε : ℝ} (hε : 0 < ε) (hSubMemPow : ε ≤ 1) :
   have h5 : 6 / ε = 2 * (3 / ε) := by ring
   linarith
 
-theorem expLeMul_3 {ε η T : ℝ} {q₀ kl hMap : ℕ} (hε : 0 < ε) (hSubMemPow : ε ≤ 1 / 10) (hη : 0 < η)
-    (hOneBound_22 : η ≤ 1 / 10) (hT : 100 ≤ T) (hq : 3 / ε < q₀) (existsDenCast : kl = ⌈Real.log ε⁻¹ / η⌉₊)
-    (hLogIdentity_7 : hMap = ⌈Real.log 2 / η⌉₊) :
-    Real.exp (((kl + hMap : ℕ) : ℝ) * η) ≤ q₀ * (1 - 1 / T) := by
-  have hAlgebraMapNeZero : 0 ≤ Real.log ε⁻¹ := Real.log_nonneg (one_le_inv_iff₀.2 ⟨hε, by linarith⟩)
+theorem expLeMul_3 {ε η T : ℝ} {q₀ kl argumentInProof_413 : ℕ} (hε : 0 < ε) (hSubMemPow : ε ≤ 1 / 10) (hη : 0 < η)
+    (hOneBound_22 : η ≤ 1 / 10) (hT : 100 ≤ T) (hq : 3 / ε < q₀) (argumentInProof_398 : kl = ⌈Real.log ε⁻¹ / η⌉₊)
+    (hLogIdentity_7 : argumentInProof_413 = ⌈Real.log 2 / η⌉₊) :
+    Real.exp (((kl + argumentInProof_413 : ℕ) : ℝ) * η) ≤ q₀ * (1 - 1 / T) := by
+  have argumentInProof_405 : 0 ≤ Real.log ε⁻¹ := Real.log_nonneg (one_le_inv_iff₀.2 ⟨hε, by linarith⟩)
   have hKlEqLog : (kl : ℝ) < Real.log ε⁻¹ / η + 1 := by
-    rw [existsDenCast]; exact Nat.ceil_lt_add_one (div_nonneg hAlgebraMapNeZero hη.le)
-  have hLogIdentity_39 : (hMap : ℝ) < Real.log 2 / η + 1 := by
+    rw [argumentInProof_398]; exact Nat.ceil_lt_add_one (div_nonneg argumentInProof_405 hη.le)
+  have hLogIdentity_39 : (argumentInProof_413 : ℝ) < Real.log 2 / η + 1 := by
     rw [hLogIdentity_7]; exact Nat.ceil_lt_add_one (div_nonneg (Real.log_nonneg (by norm_num)) hη.le)
-  have hsum : ((kl + hMap : ℕ) : ℝ) * η ≤ Real.log (2 / ε) + 1 / 5 := by
+  have hsum : ((kl + argumentInProof_413 : ℕ) : ℝ) * η ≤ Real.log (2 / ε) + 1 / 5 := by
     push_cast
     have e1 : (kl : ℝ) * η ≤ Real.log ε⁻¹ + η := by
       have := mul_le_mul_of_nonneg_right hKlEqLog.le hη.le
       rw [add_mul, div_mul_cancel₀ _ hη.ne', one_mul] at this
       exact this
-    have e2 : (hMap : ℝ) * η ≤ Real.log 2 + η := by
+    have e2 : (argumentInProof_413 : ℝ) * η ≤ Real.log 2 + η := by
       have := mul_le_mul_of_nonneg_right hLogIdentity_39.le hη.le
       rw [add_mul, div_mul_cancel₀ _ hη.ne', one_mul] at this
       exact this
@@ -98,7 +98,7 @@ theorem expLeMul_3 {ε η T : ℝ} {q₀ kl hMap : ℕ} (hε : 0 < ε) (hSubMemP
     have hb : Real.exp (1 / 5) ^ 5 ≤ (123 / 100 : ℝ) ^ 5 := by
       rw [h5]; norm_num at he ⊢; linarith
     exact (pow_le_pow_iff_left₀ (Real.exp_pos _).le (by norm_num) (by norm_num)).1 hb
-  calc Real.exp (((kl + hMap : ℕ) : ℝ) * η) ≤ Real.exp (Real.log (2 / ε) + 1 / 5) := Real.exp_le_exp.2 hsum
+  calc Real.exp (((kl + argumentInProof_413 : ℕ) : ℝ) * η) ≤ Real.exp (Real.log (2 / ε) + 1 / 5) := Real.exp_le_exp.2 hsum
     _ = 2 / ε * Real.exp (1 / 5) := by rw [Real.exp_add, Real.exp_log (by positivity)]
     _ ≤ 2 / ε * (123 / 100) := mul_le_mul_of_nonneg_left hExpEqAddOneLeExp_4 (by positivity)
     _ ≤ 3 / ε * (1 - 1 / T) := by
@@ -142,7 +142,7 @@ theorem binEntropyBound_3 {T p : ℝ} (hT : 100 ≤ T) (hp0 : 0 ≤ p) (hp : p �
     _ = i ^ 6 := Real.sqrt_sq (by positivity)
     _ = (T ^ 6)⁻¹ := by rw [hi, inv_pow]
 
-theorem sqrtLePow_14 {T M f : ℝ} (hT : 100 ≤ T) (hM0Impl : 0 ≤ M) (hM : M ≤ T) (rEqZero : 0 ≤ f)
+theorem sqrtLePow_14 {T M f : ℝ} (hT : 100 ≤ T) (hM0Impl : 0 ≤ M) (hM : M ≤ T) (argumentInProof_438 : 0 ≤ f)
     (hf : f ≤ (T ^ 6)⁻¹) :
     Real.sqrt M * (50 * ((4 * T) ^ (3 + 1))⁻¹) + M * (20 * ((4 * T) ^ (3 + 1))⁻¹ + 20 * f) ≤ (T ^ 2)⁻¹ := by
   have hT0Impl : 0 < T := by linarith

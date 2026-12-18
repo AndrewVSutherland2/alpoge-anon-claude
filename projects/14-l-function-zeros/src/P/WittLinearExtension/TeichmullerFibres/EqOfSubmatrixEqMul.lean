@@ -41,12 +41,12 @@ theorem integralEqSum {Γ : Type} {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z)
   · exact ((hJImpl (acc i)).mono_left (hsub j i h)).symm
 
 theorem succLe {u v : ℕ → W.M.F} {N : ℕ} (h : ∀ k < N, u k = v k) :
-    ∀ K ≤ N, ResidueGeometry.succBoxMem u K = ResidueGeometry.succBoxMem v K := by
+    ∀ K ≤ N, ResidueGeometry.partialBoxSum u K = ResidueGeometry.partialBoxSum v K := by
   intro K hK
   induction K with
   | zero => rfl
   | succ K ih =>
-    show ResidueGeometry.succBoxMem u K ⊞₂ u K = ResidueGeometry.succBoxMem v K ⊞₂ v K
+    show ResidueGeometry.partialBoxSum u K ⊞₂ u K = ResidueGeometry.partialBoxSum v K ⊞₂ v K
     rw [ih (by omega), h K (by omega)]
 
 end BlockCopies
@@ -111,7 +111,7 @@ theorem matrixConditionGt_4 (hξ : BaseSubmoduleZModBotData ζ ξ κ) {w : Matri
     have h0 := hξ.smul Y submoduleInProof_29 0 0 hY hsizeInProof_2
     rw [zero_smul, RadialMetricAction.zero_smul'] at h0
     exact h0
-  have hsum : ∀ K, ξ Y submoduleInProof_29 (∑ k ∈ Finset.range K, bkImpl k) = ResidueGeometry.succBoxMem (fun k => ξ Y submoduleInProof_29 (bkImpl k)) K := by
+  have hsum : ∀ K, ξ Y submoduleInProof_29 (∑ k ∈ Finset.range K, bkImpl k) = ResidueGeometry.partialBoxSum (fun k => ξ Y submoduleInProof_29 (bkImpl k)) K := by
     intro K
     induction K with
     | zero => rw [Finset.sum_range_zero, hzeroImpl]; rfl
@@ -137,7 +137,7 @@ theorem matrixConditionGt_4 (hξ : BaseSubmoduleZModBotData ζ ξ κ) {w : Matri
         rw [h0]
         simp
     · simp
-  have hL : ResidueGeometry.succBoxMem (fun i => g i • ξ (fun α ω => E ω α) w a) N =
+  have hL : ResidueGeometry.partialBoxSum (fun i => g i • ξ (fun α ω => E ω α) w a) N =
       ξ Y submoduleInProof_29 (∑ k ∈ Finset.range N, bkImpl k) := by
     rw [hsum N]
     exact succLe (N := N) (fun k hk => (logHeightLeFinrank k (by omega)).symm) N le_rfl

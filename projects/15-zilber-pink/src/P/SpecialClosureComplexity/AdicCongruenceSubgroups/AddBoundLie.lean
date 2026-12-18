@@ -17,7 +17,7 @@ theorem addBoundLie [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
   have addBound_3 := connectedComponentInSubsetReplace lieInProof_3 lieInProof_6 continuousContinuous comapIdentityConnectedComponentIn
   have dimInProof_2 := valuationPrimesSubmoduleSubmodule lieInProof_3 lieInProof_6 addBound_3 (antisymmPowBound lieInProof_3 lieInProof_6 continuousContinuous)
   obtain ⟨c₀, el⟩ := el D
-  obtain ⟨K, hK⟩ : ∃ K, K = ∑ i, ∑ j, (isKillingDistinct D.L ℤ i j).natAbs := ⟨_, rfl⟩
+  obtain ⟨K, hK⟩ : ∃ K, K = ∑ i, ∑ j, (killingMatrix D.L ℤ i j).natAbs := ⟨_, rfl⟩
   have argumentInProof_316 := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval hK.le
   refine ⟨(K + 2 + 1 + 1) * c₀ + 1, fun y U t B E q e x 𝔱 δ R F gp fa tr rtImpl => ?_⟩
   have nInProof_4 := gp.evalInProof_2.1.1
@@ -226,7 +226,7 @@ theorem addBoundLie [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl Dt] 
     have := vMemSubmodule_5 (B := α - 1) (fun b o => by rw [sub_mulVec, (singleMembership b).2 o, one_mulVec, sub_self]) 
       ((congrArg (· *ᵥ b) (algebraMapIdentity_14 (zeroLocusGt t))).symm.trans p)
     rwa [m1, sub_mulVec, one_mulVec, sub_eq_zero] at this
-  refine ⟨⟨_, _, lieLeNorm, mul_eq_one_comm.1 lieLeNorm⟩, N, hN.trans ((DivisorsPrimePowOneMemDivisorsTheory.derivIdealSheafIterate_pow_le (DivisorsPrimePowOneMemDivisorsTheory.addLePow_3 (a := K + 2) (b := 1) (by omega) (pow_add (B + q + 2) K 2 ▸
+  refine ⟨⟨_, _, lieLeNorm, mul_eq_one_comm.1 lieLeNorm⟩, N, hN.trans ((DivisorsPrimePowOneMemDivisorsTheory.pow_le_pow_mul_of_le (DivisorsPrimePowOneMemDivisorsTheory.addLePow_3 (a := K + 2) (b := 1) (by omega) (pow_add (B + q + 2) K 2 ▸
     Nat.mul_le_mul (DivisorsPrimePowOneMemDivisorsTheory.addBound_15 (by omega) K) (Nat.pow_le_pow_left (by omega) 2)) (by rw [pow_one]; omega)) _).trans
       (Nat.pow_le_pow_right (by omega) (Nat.le_succ _))), vIdentity_4 _ (sub_mem hIntegralBoundEqSubmodule (yMemT R fun a m => by
         rw [← h.specIdentity_2 s (hSubringIdentity_8 a m), colIdentity, (R.mulEqDiagonal_2 a m).1 μ hIntegralBoundEqSubmodule, mulVec_zero])) (by rw [mulVec_sub, hRangeRestrictIdentity, mulVec_mulVec, hLeMulOfOneLeRightIdentity]) fun b p => by

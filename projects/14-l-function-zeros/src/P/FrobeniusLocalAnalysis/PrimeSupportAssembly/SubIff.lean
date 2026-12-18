@@ -40,7 +40,7 @@ theorem subIff_2 :
     linarith
   have spos : 0 < s := by linarith
   have hLogEqLogPos_4 : 0 ≤ Real.log subalgebraInProof.x := Real.log_nonneg hx1
-  have differentiableOnEqExp : Real.log subalgebraInProof.x ≤ 4 * s := by
+  have argumentInProof_397 : Real.log subalgebraInProof.x ≤ 4 * s := by
     have h1 : Real.log subalgebraInProof.x = 4 * Real.log s := by rw [← hSBound_4, Real.log_pow]; norm_num
     have := Real.log_le_sub_one_of_pos spos
     linarith
@@ -65,7 +65,7 @@ theorem subIff_2 :
     have h1 := subalgebraInProof.scales.hLogBound_5
     have h2 : B * Real.log subalgebraInProof.x ≤ max B 0 * Real.log subalgebraInProof.x :=
       mul_le_mul_of_nonneg_right (le_max_left _ _) hLogEqLogPos_4
-    have h3 : max B 0 * Real.log subalgebraInProof.x ≤ max B 0 * (4 * s) := mul_le_mul_of_nonneg_left differentiableOnEqExp hB'
+    have h3 : max B 0 * Real.log subalgebraInProof.x ≤ max B 0 * (4 * s) := mul_le_mul_of_nonneg_left argumentInProof_397 hB'
     linarith
   have hPowEqOneLePow_5 : (5 : ℝ) ≤ Q := by exact_mod_cast R.hQBound_2
   have hCastPosIdentity : (0 : ℝ) < subalgebraInProof.q := by exact_mod_cast Nat.pos_of_ne_zero subalgebraInProof.neZeroInProof.out
@@ -80,7 +80,7 @@ theorem subIff_2 :
     rw [← Real.log_le_iff_le_exp (by positivity), Real.log_mul (by positivity) (by positivity),
       Real.log_pow]
     have hMr : ((subalgebraInProof.mvPolynomialInProof_5 + 4 : ℕ) : ℝ) ≤ s ^ 4 * (4 * s) ^ 2 + 5 := by
-      have hl2Impl : Real.log subalgebraInProof.x ^ 2 ≤ (4 * s) ^ 2 := pow_le_pow_left₀ hLogEqLogPos_4 differentiableOnEqExp 2
+      have hl2Impl : Real.log subalgebraInProof.x ^ 2 ≤ (4 * s) ^ 2 := pow_le_pow_left₀ hLogEqLogPos_4 argumentInProof_397 2
       have := mul_le_mul_of_nonneg_left hl2Impl hx0.le
       push_cast
       rw [hSBound_4]

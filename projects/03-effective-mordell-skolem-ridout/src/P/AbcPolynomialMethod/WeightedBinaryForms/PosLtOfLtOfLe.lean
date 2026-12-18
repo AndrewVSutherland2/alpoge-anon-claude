@@ -104,7 +104,7 @@ private theorem notUnitMulDvdMulLeft {f π : intermediateFieldFrame p} (hf : Squ
   have hg0 : g ≠ 0 := by
     rintro rfl
     exact hf.ne_zero (mul_zero π)
-  have hValueNeZero := hπ.ne_zero
+  have argumentInProof_428 := hπ.ne_zero
   have hd : ∀ i, pderiv i π = 0 := by
     intro i
     apply pderivEqZero_21 i
@@ -116,7 +116,7 @@ private theorem notUnitMulDvdMulLeft {f π : intermediateFieldFrame p} (hf : Squ
     intro n hn i
     by_contra hni
     have hle : n i ≤ degreeOf i π := monomial_le_degreeOf i hn
-    have hdegImpl : degreeOf i (π * g) = degreeOf i π + degreeOf i g := degreeOf_mul_eq hValueNeZero hg0
+    have hdegImpl : degreeOf i (π * g) = degreeOf i π + degreeOf i g := degreeOf_mul_eq argumentInProof_428 hg0
     have hDegreeOfIdentity_2 : degreeOf i (π * g) < p :=
       (degreeOf_lt_iff (Fact.out : p.Prime).pos).2 fun m hm => hlt m hm i
     have hc : (pderiv i π).coeff (n - Finsupp.single i 1) = 0 := by rw [hd i]; simp
@@ -149,7 +149,7 @@ private theorem notUnitMulDvdMulLeft {f π : intermediateFieldFrame p} (hf : Squ
       ext j
       show (0 : ℕ) = m j
       exact (hexpImpl m (mem_support_iff.2 hc) j).symm
-  have h0 : π.coeff 0 ≠ 0 := fun h0 => hValueNeZero (by rw [hc, h0, map_zero])
+  have h0 : π.coeff 0 ≠ 0 := fun h0 => argumentInProof_428 (by rw [hc, h0, map_zero])
   apply hπ.not_unit
   rw [hc]
   exact (Ne.isUnit h0).map C
@@ -179,9 +179,9 @@ private theorem fDivisibility_3 {ℓ f π : intermediateFieldFrame p} (hℓ : �
   rw [hg, hu, mul_assoc, ← mul_assoc (C c), ← C_mul, mul_inv_cancel₀ hc', C_1, one_mul]
 
 private theorem gNeNatDegree_2 {f : intermediateFieldFrame p} {δ : ℕ} (hf : f.IsWeightedHomogeneous (Arithmetic.Roth.wt 1 1) δ)
-    (rEqZero : f ≠ 0) : ∃ g : Polynomial (intermediateFieldAlgebraicClosure p), g ≠ 0 ∧ g.natDegree ≤ δ ∧ ∀ s, g.eval s = eval ![1, s] f := by
+    (argumentInProof_438 : f ≠ 0) : ∃ g : Polynomial (intermediateFieldAlgebraicClosure p), g ≠ 0 ∧ g.natDegree ≤ δ ∧ ∀ s, g.eval s = eval ![1, s] f := by
   refine ⟨∑ m ∈ f.support, Polynomial.C (f.coeff m) * Polynomial.X ^ (m 1), ?_, ?_, ?_⟩
-  · obtain ⟨m₀, hm₀⟩ := ne_zero_iff.1 rEqZero
+  · obtain ⟨m₀, hm₀⟩ := ne_zero_iff.1 argumentInProof_438
     intro hg
     have h := congrArg (fun g => Polynomial.coeff g (m₀ 1)) hg
     simp only [Polynomial.finset_sum_coeff, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow,
@@ -333,13 +333,13 @@ theorem posLtOfLtOfLe (dvdMulOfDvdRight : MvPolynomialDataCondition_2) : PrimeMv
     have hnot : ¬ (a = 1 ∧ b = 1) := fun h => hab (h.1.trans h.2.symm)
     obtain ⟨hClosedBallMembership, hX1⟩ := hG.2.resolve_left hnot
     have haK : (a : intermediateFieldAlgebraicClosure p) ≠ 0 := zModNeZero_8 ha (by omega)
-    have hValueEqZero_18 : (b : intermediateFieldAlgebraicClosure p) ≠ 0 := zModNeZero_8 hb (by omega)
+    have argumentInProof_421 : (b : intermediateFieldAlgebraicClosure p) ≠ 0 := zModNeZero_8 hb (by omega)
     have hrel0 : IsRelPrime (pderiv 0 (castRingHomInProof p Φ)) (castRingHomInProof p Φ) := by
       refine isRelPrimeInProof_4 fun π hπ h0 hF => ?_
       have e : C (b : intermediateFieldAlgebraicClosure p) * (X 1 * pderiv 1 (castRingHomInProof p Φ)) =
           C (δ : intermediateFieldAlgebraicClosure p) * castRingHomInProof p Φ - C (a : intermediateFieldAlgebraicClosure p) * (X 0 * pderiv 0 (castRingHomInProof p Φ)) := by
         linear_combination hE
-      have h' : π ∣ X 1 * pderiv 1 (castRingHomInProof p Φ) := fDivisibility_2 hValueEqZero_18 (by
+      have h' : π ∣ X 1 * pderiv 1 (castRingHomInProof p Φ) := fDivisibility_2 argumentInProof_421 (by
         rw [e]
         exact dvd_sub (dvd_mul_of_dvd_right hF _) (dvd_mul_of_dvd_right (dvd_mul_of_dvd_right h0 _) _))
       rcases hπ.dvd_or_dvd h' with hx | hx

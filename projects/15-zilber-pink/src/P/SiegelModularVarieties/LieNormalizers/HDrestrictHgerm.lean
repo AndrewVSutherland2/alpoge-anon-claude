@@ -9,8 +9,8 @@ open Matrix Complex SiegelModularVarieties Filter Topology Set
 theorem hDrestrictHgerm (h4 : DetMatrixCondition) (h8Impl : LieSubmoduleSubmoduleCondition_7) (h9Impl : LieSubmoduleSubmoduleCondition_4) : IsOpenIsConnectedCondition_5 := by
   intro g r κ _ D β 𝒳 hD hDrestrict hβ hc hX hMatrixGt_2 hgerm
   obtain ⟨w, hw, hg⟩ := hgerm
-  have hm : ∀ u ∈ D, β u ∈ detEqUniv g r := fun u hu => hMatrixGt_2 ⟨u, hu, rfl⟩
-  have hclImpl : ∀ X ∈ 𝒳, ∀ y ∈ detEqUniv g r, y ∈ closure X → y ∈ X := by
+  have hm : ∀ u ∈ D, β u ∈ upperLeftSiegelDomain g r := fun u hu => hMatrixGt_2 ⟨u, hu, rfl⟩
+  have hclImpl : ∀ X ∈ 𝒳, ∀ y ∈ upperLeftSiegelDomain g r, y ∈ closure X → y ∈ X := by
     intro X hXm y hy hyc
     obtain ⟨𝔩, T, hN, rfl⟩ := hX X hXm
     exact (h9Impl g r 𝔩 T hN).2.2.1 y hy hyc

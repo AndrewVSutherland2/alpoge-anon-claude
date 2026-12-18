@@ -33,17 +33,17 @@ theorem toRingHomEqFinrank {submoduleSubfield_4 ofApplyExtIffEq pAImpl pB Φ₁ 
   have hc : 0 < w.algebraMapInProof := lt_of_lt_of_le (by exact_mod_cast w.cardPos) w.cardLeAlgebraMap
   set Λ := Real.log (100 * R / δ) with hΛ
   have hValueNonneg_23 : 0 ≤ Λ := Real.log_nonneg (by rw [le_div_iff₀ hδ]; linarith)
-  have differentiableOnEqExp : ∀ T : ℝ, 0 < T → T ≤ 100 * R → Real.log (T / δ) ≤ Λ := fun T hT hT' =>
+  have argumentInProof_397 : ∀ T : ℝ, 0 < T → T ≤ 100 * R → Real.log (T / δ) ≤ Λ := fun T hT hT' =>
     Real.log_le_log (div_pos hT hδ) (by gcongr)
   have h₁ : w.algebraMapInProof * (R + R + 4) * Real.log (2 * (R + R + 4) / δ) ≤ w.algebraMapInProof * (R + R + 4) * Λ :=
-    mul_le_mul_of_nonneg_left (differentiableOnEqExp _ (by linarith) (by linarith)) (mul_nonneg hc.le (by linarith))
+    mul_le_mul_of_nonneg_left (argumentInProof_397 _ (by linarith) (by linarith)) (mul_nonneg hc.le (by linarith))
   have h₂ : w.algebraMapInProof * (R + 2 * (R + R + 4) + 4) * Real.log (2 * (R + 2 * (R + R + 4) + 4) / δ) ≤
       w.algebraMapInProof * (R + 2 * (R + R + 4) + 4) * Λ :=
-    mul_le_mul_of_nonneg_left (differentiableOnEqExp _ (by linarith) (by linarith)) (mul_nonneg hc.le (by linarith))
+    mul_le_mul_of_nonneg_left (argumentInProof_397 _ (by linarith) (by linarith)) (mul_nonneg hc.le (by linarith))
   have h₃ : w.algebraMapInProof * (2 * (R + 2 * (R + R + 4) + 4) + R + 4) *
         Real.log (2 * (2 * (R + 2 * (R + R + 4) + 4) + R + 4) / δ) ≤
       w.algebraMapInProof * (2 * (R + 2 * (R + R + 4) + 4) + R + 4) * Λ :=
-    mul_le_mul_of_nonneg_left (differentiableOnEqExp _ (by linarith) (by linarith)) (mul_nonneg hc.le (by linarith))
+    mul_le_mul_of_nonneg_left (argumentInProof_397 _ (by linarith) (by linarith)) (mul_nonneg hc.le (by linarith))
   have hK : 0 ≤ w.algebraMapInProof * Λ * (82 * R - 44) := mul_nonneg (mul_nonneg hc.le hValueNonneg_23) (by linarith)
   refine ⟨y, ⟨hy.fin, hy.mean, ?_, ?_⟩, ?_, ?_⟩
   · convert hy.range using 1

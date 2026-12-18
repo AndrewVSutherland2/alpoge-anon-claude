@@ -119,8 +119,8 @@ private theorem zModLeDist_5 {sd : UltrafilterTendstoAtTopRepData} (hc : w.algeb
         dist (w.polynomialIdentity P (x ⊞₂ s • entropyFiltration w.W Z)) (w.polynomialIdentity P (x' ⊞₂ s' • entropyFiltration w.W Z')) + 5 * sd.e + 4 * (sd.e * sd.T) := by
   obtain ⟨-, hxA, hAevalEqRange⟩ := hx
   obtain ⟨-, hxA', hAevalIdentity_68⟩ := hx'
-  obtain ⟨rEqZero, hfA, -⟩ := algebraMapIdentity_552 w sd hZImpl hH hs
-  obtain ⟨hValueEqZero_26, hNatDegreeEqBy_5, -⟩ := algebraMapIdentity_552 w sd hZ' hHImpl hs'
+  obtain ⟨argumentInProof_438, hfA, -⟩ := algebraMapIdentity_552 w sd hZImpl hH hs
+  obtain ⟨argumentInProof_425, hNatDegreeEqBy_5, -⟩ := algebraMapIdentity_552 w sd hZ' hHImpl hs'
   have he := sd.valuePos
   have hT : 100 ≤ sd.T := sd.tEqLeSelfPowLe
   have hIndepGt : sd.T ≤ sd.G := sd.maxBound
@@ -136,7 +136,7 @@ private theorem zModLeDist_5 {sd : UltrafilterTendstoAtTopRepData} (hc : w.algeb
   have hValueNonneg_83 : 0 ≤ w.algebraMapInProof * (sd.T + 1) := mul_nonneg hAlgebraMapLeT (by linarith)
   have hBf : w.algebraMapInProof * (sd.T + 1) ≤ 3000 * w.algebraMapInProof * sd.G := by
     nlinarith [mul_le_mul_of_nonneg_left (show sd.T + 1 ≤ 3000 * sd.G by linarith) hAlgebraMapLeT]
-  have hB := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.YxHyxTheory.distGt_9 w sd hinImpl hc hxA hxA' rEqZero hValueEqZero_26 hfA hNatDegreeEqBy_5 hR1 hSubalgebraEndMembership hValueNonneg_83 hBf
+  have hB := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.YxHyxTheory.distGt_9 w sd hinImpl hc hxA hxA' argumentInProof_438 argumentInProof_425 hfA hNatDegreeEqBy_5 hR1 hSubalgebraEndMembership hValueNonneg_83 hBf
   obtain ⟨P, hP, ⟨h1, h2⟩, h3, h4, h5⟩ :=
     TotalDegreeRegularCondition.EvalGtNcardCondition.exists sd.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sd.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sd.ω hAevalEqRange hAevalIdentity_68) hB) (by norm_num)
   refine ⟨P, hP, h1, h2, ?_, ?_, h5⟩

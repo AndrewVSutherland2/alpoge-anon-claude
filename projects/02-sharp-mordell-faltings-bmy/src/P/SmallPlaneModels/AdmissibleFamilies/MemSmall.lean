@@ -9,7 +9,7 @@ namespace Arithmetic.CurveReduction
 open Arithmetic.V.EffectiveForm NumberField Polynomial AlgebraicFunctionFields.V FunctionFieldDifferentials
 open scoped Polynomial.Bivariate
 
-private theorem valuationConditionGtPow : ValuationCondition fun b => (b + 2) ^ (b + 2) :=
+private theorem valuationConditionGtPow : IsGrowthFunction fun b => (b + 2) ^ (b + 2) :=
   ⟨fun _ _ hab => (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (by omega)),
     fun _ => le_rfl⟩
 

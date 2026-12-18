@@ -102,18 +102,18 @@ open HeightBoundByFormValues in
 theorem heightBoundByFormValues : HeightBoundByFormValues := by
   classical
   intro G G' hL bGt point root g P T f hP hind hq
-  have hG : ValuationCondition G := hL.1
-  have hupImpl : ∀ {i j : ℕ}, i ≤ j → G^[i] g ≤ G^[j] g := fun h => hG.powLeSize h le_rfl
+  have hG : IsGrowthFunction G := hL.1
+  have hupImpl : ∀ {i j : ℕ}, i ≤ j → G^[i] g ≤ G^[j] g := fun h => hG.iterate_mono h le_rfl
   have hr1 : 0 < P.r := by
     obtain ⟨j, _⟩ := P.proper
     exact j.pos
   have hNLeAdd : P.n ≤ P.M + 1 := by
     simpa using Fintype.card_le_of_injective T hP.2.1.injective.of_comp
-  have hDerivativeIdentity_2 : g < G^[1] g := hG.valuationStrictBound_2 g
+  have hDerivativeIdentity_2 : g < G^[1] g := hG.lt_apply g
   have hn1 : P.n + 1 ≤ G^[1] g := by have := hP.1; omega
   have hM1 : P.M + 1 ≤ G^[1] g := by have := hP.1; omega
   have hg2 : g + P.n * g ≤ G^[2] g := by
-    have := hG.mulLeMax (i := 1) hn1 hDerivativeIdentity_2.le
+    have := hG.mul_le_iterate_succ (i := 1) hn1 hDerivativeIdentity_2.le
     calc g + P.n * g = (P.n + 1) * g := by ring
       _ ≤ _ := this
   choose a b ha hb hb0Impl hab using hq
@@ -171,7 +171,7 @@ theorem heightBoundByFormValues : HeightBoundByFormValues := by
         (insert (aeval P.x (p 0))⁻¹ (Finset.univ.image fun l => (aeval r (R l).leadingCoeff)⁻¹))
       have ofNatCond := Finset.card_insert_le (aeval P.x (p 0))⁻¹
         (Finset.univ.image fun l => (aeval r (R l).leadingCoeff)⁻¹)
-      have h1 : P.n + 1 + (P.M + 1) ≤ G^[2] g := hG.add_memInProof (i := 1) hn1 hM1
+      have h1 : P.n + 1 + (P.M + 1) ≤ G^[2] g := hG.add_le_iterate_succ (i := 1) hn1 hM1
       have h2 := hupImpl (show 2 ≤ 3 by norm_num)
       change (Finset.univ.image r ∪ insert (aeval P.x (p 0))⁻¹
         (Finset.univ.image fun l => (aeval r (R l).leadingCoeff)⁻¹)).card ≤ G^[3] g
@@ -210,9 +210,9 @@ theorem heightBoundByFormValues : HeightBoundByFormValues := by
   obtain ⟨w, hw⟩ : ∃ w : Fin P.n → F, w = fun i => z.val (r i) := ⟨_, rfl⟩
   have hwq : ∀ i, w i = aeval y (p i.succ) / aeval y (p 0) := by
     intro i
-    have rEqZero : f 0 ≠ 0 := fun h0 => hind.ne_zero i (by simp [hr, h0])
+    have argumentInProof_438 : f 0 ≠ 0 := fun h0 => hind.ne_zero i (by simp [hr, h0])
     have hp0 : aeval P.x (p 0) ≠ 0 := by
-      rw [← hsecImpl, hq, div_mul_cancel₀ _ rEqZero]
+      rw [← hsecImpl, hq, div_mul_cancel₀ _ argumentInProof_438]
       exact Finset.prod_ne_zero_iff.2 fun j _ => hb0Impl j
     have hAevalIdentity_130 : (aeval P.x (p 0))⁻¹ ∈ z.A :=
       hHbmax _ (Finset.mem_union_right _ (Finset.mem_insert_self _ _))
@@ -279,8 +279,8 @@ theorem heightBoundByFormValues : HeightBoundByFormValues := by
           push_cast
           nlinarith [mul_nonneg (mul_nonneg hC0Impl hn0Impl) hd.le, mul_nonneg hC0Impl hL0Impl]
   have hbig : (P.M + 1) * ((P.n + 1) * G (G^[2] g)) ≤ G' g := by
-    have e1 : (P.n + 1) * G (G^[2] g) ≤ G^[4] g := hG.mulLeMax (i := 3) (hn1.trans (hupImpl (by norm_num))) le_rfl
-    exact hL.le (hG.mulLeMax (i := 4) (hM1.trans (hupImpl (by norm_num))) e1) (by norm_num)
+    have e1 : (P.n + 1) * G (G^[2] g) ≤ G^[4] g := hG.mul_le_iterate_succ (i := 3) (hn1.trans (hupImpl (by norm_num))) le_rfl
+    exact hL.le (hG.mul_le_iterate_succ (i := 4) (hM1.trans (hupImpl (by norm_num))) e1) (by norm_num)
   calc logHeight y ≤ ∑ l, logHeight₁ (y l) := heightBound_2 y
     _ ≤ ∑ _l : Fin (P.M + 1), (((P.n + 1) * G (G^[2] g) : ℕ) : ℝ) * (finrank ℚ F + L) :=
         Finset.sum_le_sum fun l _ => hcoord l

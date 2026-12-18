@@ -77,7 +77,7 @@ theorem distLeMatrix_10 (w : PairMemDomUpperData) {ω : TotalDegreeRegularCondit
     (V : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → ℤ) (hV : ∀ α, Loc (V α))
     (submoduleZMod_7 : ∀ P ∈ ω.S, ∃ E : Option (σ₀ ⊕ σ₁) → MixedSampleSpace → ZMod ((P : ℕ) ^ n), SubmoduleCondition_2 τ E V)
     (c : Fin k → ℤ) (hc : Function.Injective c) (u : ℤ) (hu : ∀ v, c v ≠ u)
-    (differentiableOnEqExp : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T) (logNumberField_4 : Real.log (1 + |(u : ℝ)|) ≤ T)
+    (argumentInProof_397 : ∀ v, Real.log (1 + |(c v : ℝ)|) ≤ T) (logNumberField_4 : Real.log (1 + |(u : ℝ)|) ≤ T)
     (hInjectiveGt : ω.EvalGtNcardCondition ε fun P => Function.Injective (fun v => (c v : ZMod P)) ∧ ∀ v, (c v : ZMod P) ≠ u)
     (D : BinaryForms.Data w.A.M k) (hg : ∀ v, D.g v = zMod_9 (c v)) (hR : ∀ v, (D.R v : ℝ) ≤ R)
     (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v)) (hD : ∀ v, w.d.D (D.z v) ≤ B)
@@ -168,7 +168,7 @@ theorem distLeMatrix_10 (w : PairMemDomUpperData) {ω : TotalDegreeRegularCondit
       rw [Nat.cast_natAbs, Int.cast_abs]
       ring
     rw [e]
-    exact differentiableOnEqExp v
+    exact argumentInProof_397 v
   have hOneLeHn : (1 : ℝ) ≤ Hn := by
     rw [hHn]
     push_cast
@@ -176,7 +176,7 @@ theorem distLeMatrix_10 (w : PairMemDomUpperData) {ω : TotalDegreeRegularCondit
   set subringMvPolynomial : ℝ := ((k : ℝ) + 2) * (R + B + T + 100) with hAddIdentity_10
   have hValueNonneg_27 : subringMvPolynomial ^ 10 ≤ ω.Λ := hΛ
   have hRecInlEqCastNonneg : (0 : ℝ) ≤ recInl := Nat.cast_nonneg _
-  obtain ⟨hLe_79, hlinImpl, hBS, realInProof_105, hAddNeZero_3⟩ : 300 ≤ subringMvPolynomial ∧ (k : ℝ) + T + R + B + 1 ≤ subringMvPolynomial ∧ (k : ℝ) * B ≤ subringMvPolynomial ∧
+  obtain ⟨hLe_79, hlinImpl, hBS, realInProof_105, argumentInProof_401⟩ : 300 ≤ subringMvPolynomial ∧ (k : ℝ) + T + R + B + 1 ≤ subringMvPolynomial ∧ (k : ℝ) * B ≤ subringMvPolynomial ∧
       (k : ℝ) * recInl ≤ subringMvPolynomial ∧ 2 * R + 1 ≤ subringMvPolynomial := lamBound_14 (by exact_mod_cast hk) hR0Impl hB0 hT recInl_5
   have hSPos : 0 < subringMvPolynomial := lt_of_lt_of_le (by norm_num) hLe_79
   have hSLeMul_2 : ∑ v, w.d.D (isAlgebraicIff (nd v)) ≤ k * B := by
@@ -366,7 +366,7 @@ theorem distLeMatrix_10 (w : PairMemDomUpperData) {ω : TotalDegreeRegularCondit
     rw [hsum]
     linarith only [hIndepIdentity_3, hPowEqPowLeOfLeOne, hε]
   have hfin := w.distLeSqrt (S := subringMvPolynomial) (K := K) (δ := 1 / 4) hxA hIsIntegralEqIsIntegralAlgHomIff (by norm_num)
-    (by linarith only [hlinImpl, hk1Impl, hT, hB0]) (by linarith only [hAddNeZero_3, recInl_5]) hCoefficientNormEqMulPos ω hred hε'
+    (by linarith only [hlinImpl, hk1Impl, hT, hB0]) (by linarith only [argumentInProof_401, recInl_5]) hCoefficientNormEqMulPos ω hred hε'
   have hsq1 : Real.sqrt (8 * subringMvPolynomial * K) = 1 := by
     have e : 8 * subringMvPolynomial * K = 1 := by rw [hK]; field_simp
     rw [e, Real.sqrt_one]

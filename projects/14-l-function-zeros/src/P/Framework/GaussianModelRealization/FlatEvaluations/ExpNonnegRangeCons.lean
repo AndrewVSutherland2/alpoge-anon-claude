@@ -98,7 +98,7 @@ def axImpl (x : Fin q → ℝ) (r : Fin q) : EuclideanPlane := !₂[x r, 0]
 
 abbrev adjoinIdentity_12 (n : Fin q → ℕ) (m : Matrix κ ι ℚ) (p₀ : EuclideanPlane) (z : κ → Fin q → ℝ) (d : κ → ℝ) (x : ι →
     Fin q → ℝ)
-    (c : ι → ℝ) : kroneckerMapTraceEnd :=
+    (c : ι → ℝ) : WeightedLabelledTensor :=
   adjoinIdentity 1 (fun k => recElim n p₀ (axImpl (z k)) (d k)) (fun i => recElim n p₀ (axImpl (x i)) (c i)) m
 
 abbrev adjoinIdentity_14 (n : Fin q → ℕ) (m : Matrix κ ι ℚ) (p₀ : EuclideanPlane) (z : κ → Fin q → ℝ) (d : κ → ℝ) (x : ι
@@ -112,11 +112,11 @@ theorem adjoinIdentityGt_3 (p₀ : EuclideanPlane) : HaveIPropDecidableCondition
     z d x c) :=
   adjoinIdentityGt _ _ (fun _ => recElim_2 _ _ _) fun _ => recElim_2 _ _ _
 
-theorem adjoinIdentityEqLog (p₀ : EuclideanPlane) (σ) : (adjoinIdentity_12 n m p₀ z d x c).supportLeUniv (adjoinIdentity_14 n m p₀ z d x c σ) =
+theorem adjoinIdentityEqLog (p₀ : EuclideanPlane) (σ) : (adjoinIdentity_12 n m p₀ z d x c).totalWeight (adjoinIdentity_14 n m p₀ z d x c σ) =
     d σ.1.1 + c σ.1.2 - 1 * Real.log (Fintype.card (CMFieldPropertiesLogCastSuccFinSum n)) := by
   rw [adjoinIdentityEqInl, recElimEqC, recElimEqC]
 
-private theorem recIdentity_4 {A : Type} {a : ι → mvPolynomialMatrix A} (ψ : ∀ i, A → ∀ l, (a i).X l) {i i' : ι} {ω
+private theorem recIdentity_4 {A : Type} {a : ι → PlanarTensorFamily A} (ψ : ∀ i, A → ∀ l, (a i).X l) {i i' : ι} {ω
     ω' : A}
     (hi : i = i') (hω : ω = ω') (l) : recInProof_7 a ψ (i, ω) l = recInProof_7 a ψ (i', ω') l := by
   subst hi hω; rfl
@@ -133,7 +133,7 @@ private theorem labConditionGt_2 (p₀ : EuclideanPlane) :
 
 abbrev adjoinIdentity_23 (n : Fin q → ℕ) (m : Matrix κ ι ℚ) (δ : ℝ) (z : κ → Fin q → ℝ) (d : κ → ℝ) (x : ι →
     Fin q → ℝ)
-    (c : ι → ℝ) : kroneckerMapTraceEnd :=
+    (c : ι → ℝ) : WeightedLabelledTensor :=
   ext (adjoinIdentity_12 n m 0 z d x c) (fun σ => m σ.1.1 σ.1.2) (adjoinIdentity_14 n m 0 z d x c) Prod.snd (expNonneg_7 δ)
 
 instance : MulAction.IsPretransitive (∀ r, Equiv.Perm (Fin (n r))) (CMFieldPropertiesLogCastSuccFinSum n) :=
@@ -150,7 +150,7 @@ theorem adjoinIdentityBound_10 {δ : ℝ} (hδ : 0 ≤ δ) (hz : ∀ k r, 0 ≤ 
           (Sum.inr none)
       ((labConditionGt_2 (n := n) m z d x c 0).1.mono fun _ _ h => (Prod.ext_iff.1 h).2) (expNonneg_7 δ) hG)
     · gcongr
-    · unfold kroneckerMapTraceEnd.ex; split_ifs <;> positivity
+    · unfold WeightedLabelledTensor.ex; split_ifs <;> positivity
     · rintro ((_ | ⟨k, _ | r⟩) | (_ | ⟨i, _ | r⟩)) g s s' h <;>
         simp only [adjoinIdentity_14, adjoinIdentity_6, recInProof_7, recElim_3] at h ⊢ <;> grind [Pi.smul_apply']
     · rintro ((_ | ⟨k, l⟩) | (_ | ⟨i, l⟩)) g s
@@ -160,8 +160,8 @@ theorem adjoinIdentityBound_10 {δ : ℝ} (hδ : 0 ≤ δ) (hz : ∀ k r, 0 ≤ 
       · rfl
       · by_cases hi : i = s.1.2 <;> simp [adjoinIdentity_14, adjoinIdentity_6, recInProof_7, hi]
         rfl
-  rintro ((_ | ⟨k, _ | r⟩) | (_ | ⟨i, _ | r⟩)) <;> simp [adjoinIdentity_12, adjoinIdentity, integralIdentityIdentity_2, mvPolynomialMatrix.detEqFromCols, recElim, axImpl,
-      kroneckerMapTraceEnd.up, hz, hx]
+  rintro ((_ | ⟨k, _ | r⟩) | (_ | ⟨i, _ | r⟩)) <;> simp [adjoinIdentity_12, adjoinIdentity, kernelPairing, PlanarTensorFamily.glue, recElim, axImpl,
+      WeightedLabelledTensor.up, hz, hx]
 
 theorem adjoinIdentityBound_11 [Nonempty (CMFieldPropertiesLogCastSuccFinSum n)] {δ : ℝ} (hδ : 0 ≤ δ) {G : ℝ} (hG : 0 < G) :
     (adjoinIdentity_23 n m δ z d x c).ex F G ≤
@@ -172,7 +172,7 @@ theorem adjoinIdentityBound_11 [Nonempty (CMFieldPropertiesLogCastSuccFinSum n)]
   · exact (labConditionGt_2 (n := n) m z d x c 0).1.mono fun _ _ h => (Prod.ext_iff.1 h).2
   · exact (labConditionGt_2 (n := n) m z d x c 0).2.mono fun _ _ h => (Prod.ext_iff.1 h).2
 
-abbrev recElim_5 (n : Fin q → ℕ) (δ : ℝ) (x : Fin q → ℝ) (c : ℝ) : mvPolynomialMatrix (CMFieldPropertiesLogCastSuccFinSum n) :=
+abbrev recElim_5 (n : Fin q → ℕ) (δ : ℝ) (x : Fin q → ℝ) (c : ℝ) : PlanarTensorFamily (CMFieldPropertiesLogCastSuccFinSum n) :=
   (recElim n (mvPolynomialPolynomial δ) (axImpl x) c).labGtRec (fun r => Fin (n r)) (fun r ω => ω r) fun _ => 0
 
 abbrev recElim_4 (n : Fin q → ℕ) (δ : ℝ) (x : Fin q → ℝ) (c : ℝ) : CMFieldPropertiesLogCastSuccFinSum n → ∀ l, (recElim_5 n δ x c).X l

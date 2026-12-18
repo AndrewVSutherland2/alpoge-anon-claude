@@ -58,13 +58,13 @@ theorem detNormIdentity : MatrixENNRealCondition := by
         ≤ ‖s a‖ ^ 2 * ((2 * Real.pi) ^ g) ^ 2 * ((‖κ‖ * S) ^ 4 * Y) := by gcongr
       _ = Y * (‖s a‖ * ‖κ‖ ^ 2 * (2 * Real.pi) ^ g) ^ 2 * S ^ 4 := by ring
       _ ≤ A.toReal * S ^ 4 := by gcongr
-  have differentiableOnEqExp := Real.log_le_log hXPos hX
+  have argumentInProof_397 := Real.log_le_log hXPos hX
   rw [Real.log_div (mul_pos (mul_pos (pow_pos hsa 2) (pow_pos hpi 2)) hb₀).ne'
       (pow_pos hSPos 4).ne', Real.log_mul (mul_pos (pow_pos hsa 2) (pow_pos hpi 2)).ne' hb₀.ne',
-    Real.log_mul (pow_pos hsa 2).ne' (pow_pos hpi 2).ne'] at differentiableOnEqExp
+    Real.log_mul (pow_pos hsa 2).ne' (pow_pos hpi 2).ne'] at argumentInProof_397
   rw [Real.log_mul hpi.ne' (Real.sqrt_pos.mpr hb₀).ne', Real.log_sqrt hb₀.le]
-  simp only [Real.log_pow] at differentiableOnEqExp ⊢
-  push_cast at differentiableOnEqExp ⊢
+  simp only [Real.log_pow] at argumentInProof_397 ⊢
+  push_cast at argumentInProof_397 ⊢
   linarith
 
 end Arithmetic.AbelianHeights

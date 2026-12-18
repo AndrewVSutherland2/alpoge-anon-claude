@@ -36,13 +36,13 @@ theorem derivationEqTop (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPo
     exact totalDegreeIffEval _ _ isHomogeneousIdentity.1.1 isHomogeneousIdentity.2 (mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.differentiableOnIdentity_2 lv ch nu M0 b (e s).1.1.2 (mvPolynomialInProof_2.mvPolynomialMemMinpolyIdentity b.differentiableAtGtTop (Q * X (e s).2)).2 isHomogeneousIdentity.2 fun y => by
       simp only [hΘ, hμ, map_mul, hQ, mul_assoc])
   choose θ' f1 f2 using this
-  have finsuppStrictBound := fun y F h => pow_ne_zero (k * (N + 1)) (d0 y F h)
+  have argumentInProof_399 := fun y F h => pow_ne_zero (k * (N + 1)) (d0 y F h)
   have f3Impl : ∀ y F, IsFrame D.L D.y₀ y F → (θ' · F) = (d F ^ (k * (N + 1)))⁻¹ • Θ y := fun y F h =>
     funext fun s => (f2 s y F h).trans (div_eq_inv_mul _ _)
   have cn : ∀ W x, x ∈ cone D.L D.y₀ θ' W ↔ ∃ y ∈ W, y ∈ D.X ∧ ∃ t : ℂ, t ≠ 0 ∧ x = t • Θ y := fun W x =>
-    ⟨fun ⟨y, a, F, h, s, s0, e⟩ => ⟨y, a, h.1, _, mul_ne_zero s0 (inv_ne_zero (finsuppStrictBound y F h)), by rw [mul_smul, ← f3Impl y F h]; exact e⟩,
-      fun ⟨y, a, u, t, t0, e⟩ => (derivationRatFunc_2 y u).elim fun F h => ⟨y, a, F, h, _, mul_ne_zero t0 (finsuppStrictBound y F h), funext fun s => by
-        rw [e, f2 s y F h, mul_assoc, mul_div_cancel₀ _ (finsuppStrictBound y F h)]; rfl⟩⟩
+    ⟨fun ⟨y, a, F, h, s, s0, e⟩ => ⟨y, a, h.1, _, mul_ne_zero s0 (inv_ne_zero (argumentInProof_399 y F h)), by rw [mul_smul, ← f3Impl y F h]; exact e⟩,
+      fun ⟨y, a, u, t, t0, e⟩ => (derivationRatFunc_2 y u).elim fun F h => ⟨y, a, F, h, _, mul_ne_zero t0 (argumentInProof_399 y F h), funext fun s => by
+        rw [e, f2 s y F h, mul_assoc, mul_div_cancel₀ _ (argumentInProof_399 y F h)]; rfl⟩⟩
   have c1 : ∀ J ∈ D.X, ∀ P, (∀ x ∈ cone D.L D.y₀ θ' {J}, eval x P = 0) ↔ ∀ t : ℂ, t ≠ 0 → eval (t • Θ J) P = 0 := fun J u P =>
     ⟨fun h t t0 => h _ ((cn _ _).2 ⟨J, rfl, u, t, t0, rfl⟩), fun h x hx => by
       obtain ⟨_, rfl, -, t, t0, rfl⟩ := (cn _ _).1 hx
@@ -76,7 +76,7 @@ theorem derivationEqTop (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPo
     refine ⟨N * j, rename (g p) P, rename (g p) (m p) ^ j, h.rename_isHomogeneous, (mp p).1.rename_isHomogeneous.pow j,
       by rw [map_pow]; exact pow_ne_zero _ n, fun J F hF => ?_⟩
     rw [f3Impl J F hF, map_pow, supportEqAlgebraMap _ _ _ h, supportEqAlgebraMap _ _ _ (mp p).1, ← ePImpl J hF.1, ← c J F hF, pow_mul (d F) (k * (N + 1)) j]
-    have w := finsuppStrictBound J F hF
+    have w := argumentInProof_399 J F hF
     generalize d F ^ (k * (N + 1)) = v at w ⊢
     generalize eval (θ J) (m p) = a
     obtain ⟨b, rfl⟩ : ∃ b, a = v * b := ⟨_, (mul_inv_cancel_left₀ w a).symm⟩

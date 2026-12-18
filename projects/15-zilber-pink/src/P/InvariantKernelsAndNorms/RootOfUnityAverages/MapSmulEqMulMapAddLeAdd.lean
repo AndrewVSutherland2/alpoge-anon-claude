@@ -9,7 +9,7 @@ open InvariantKernel (instValuationSubringMax derivLogDeriv ModelClosedCondition
 
 section
 variable {n : ℕ} {L : LieLattice n} {y b b' : MatrixMvPolynomialCondition n ℝ} {N : Seminorm ℝ (MatrixMvPolynomialCondition n ℝ)} {t : FlipCondition n ℝ}
-theorem matrixInProof_2.smImpl (m : matrixInProof_2 L y N) (h : y ∈ pts L) (p : PpImpl L y b) (l : N b ≤ 1 / 4) : b ∈ fromBlocksIdentity L y ∧ N (primrecGtUnpair_2 L y b - y) ≤ 2 / 3 := by
+theorem matrixInProof_2.smImpl (m : matrixInProof_2 L y N) (h : y ∈ periodPoints L) (p : PpImpl L y b) (l : N b ≤ 1 / 4) : b ∈ fromBlocksIdentity L y ∧ N (primrecGtUnpair_2 L y b - y) ≤ 2 / 3 := by
   have q : (matrixInProof_17 L y)ᵀ = matrixInProof_17 L y := (matrixPosDef h).1
   have k : b ∈ fromBlocksIdentity L y := ⟨p, PosDef.of_dotProduct_mulVec_pos (show (matrixInProof_17 L y * (1 - ad L ℝ b))ᵀ = _ by
     rw [mul_sub, mul_one, transpose_sub, transpose_mul, q, p.sym h]) fun v z => by
@@ -20,7 +20,7 @@ theorem matrixInProof_2.smImpl (m : matrixInProof_2 L y N) (h : y ∈ pts L) (p 
   have a := map_add_le_add N ((2 : ℝ) • ad L ℝ b *ᵥ y) (ad L ℝ b *ᵥ (primrecGtUnpair_2 L y b - y))
   rw [← eq_add_of_sub_eq (subIdentity_50 k), map_smul_eq_mul, Real.norm_two, (m.pp b p).1] at a
   exact ⟨k, by linarith [(m.colIdentity b (primrecGtUnpair_2 L y b - y)).trans (mul_le_mul_of_nonneg_right l (apply_nonneg _ _))]⟩
-theorem matrixInProof_2.evalBoundInProof (m : matrixInProof_2 L y N) (h : y ∈ pts L) (p : PpImpl L y b) (l : N b ≤ 1 / 4) (p' : PpImpl L y b') (l' : N b' ≤ 1 / 4) :
+theorem matrixInProof_2.evalBoundInProof (m : matrixInProof_2 L y N) (h : y ∈ periodPoints L) (p : PpImpl L y b) (l : N b ≤ 1 / 4) (p' : PpImpl L y b') (l' : N b' ≤ 1 / 4) :
     N (b - b') ≤ N (primrecGtUnpair_2 L y b - primrecGtUnpair_2 L y b') ∧ N (primrecGtUnpair_2 L y b - primrecGtUnpair_2 L y b') ≤ 4 * N (b - b') := by
   obtain ⟨k', d'⟩ := m.smImpl h p' l'
   have e : primrecGtUnpair_2 L y b - primrecGtUnpair_2 L y b' - ad L ℝ b *ᵥ (primrecGtUnpair_2 L y b - primrecGtUnpair_2 L y b') =

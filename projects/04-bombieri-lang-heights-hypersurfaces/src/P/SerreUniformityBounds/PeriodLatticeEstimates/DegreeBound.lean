@@ -4,7 +4,7 @@ import P.SerreUniformityBounds.PeriodLatticeEstimates.NormBound
 import P.SerreUniformityBounds.PeriodLatticeEstimates.SubgroupCenter
 import P.EllipticGaloisImages.AuxiliaryFunctionBounds.PosPole2
 
-namespace Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+namespace Arithmetic.EllipticCurveBounds.GaloisImageBounds
 
 open AbcStatement Corollaries Corollaries.LargeModPImage Corollaries.WeierstrassCurveBaseChangeTheory Corollaries.EllipticTranscendence Module NumberField
 
@@ -48,4 +48,4 @@ theorem addGt_73 {B : ℕ → ℕ} (h : NumberFieldWeierstrassCurveCondition_47 
   evenZModArithmeticVariants F W p hΔ hp (le_trans (Nat.le_add_left _ _) hB.le) hD
     (h F W p hΔ hValueNonneg_31 hp (lt_of_le_of_lt (Nat.le_add_right _ _) hB))
 
-end Arithmetic.SubTranscendentalCondition.ToBlocksCondition
+end Arithmetic.EllipticCurveBounds.GaloisImageBounds

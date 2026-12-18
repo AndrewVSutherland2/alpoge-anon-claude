@@ -28,13 +28,13 @@ theorem actInProof_23 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ Δ : Type}
   simpa using this
 
 theorem existsNeZeroMatrix_12 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), padicAlgCl c sc g →
-    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl hMap : ℕ) (C : ℕ),
-      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap →
+    ∀ (ε Θ : ℝ) (r κ m N : ℕ) [NeZero N] (ϖ : ℝ≥0) (i₀ kl argumentInProof_413 : ℕ) (C : ℕ),
+      PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl argumentInProof_413 →
     ∀ 𝓔 : Finset (matrixInProof_2 κ m → ℤ), Function.Injective (matrixInProof_47 𝓔 N) →
     ∀ qInProof : ℝ, (∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) → Real.log qInProof ≤ Θ ^ 2 →
     ∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * sc.T ^ 10 ≤ N → ∀ v : SpecAlgebraicClosureCarrier,
       Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (famInProof (w := w) m v (matrixInProof_47 𝓔 N)) (FamImpl.filterLocal (m : ℝ≥0)) (ResidueFamilyEstimates.oneInProof sc 5) := by
-  refine ⟨3000, fun c hc w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap C hS 𝓔 _ qInProof _ _ N₁ _ hN₁ v => ?_⟩
+  refine ⟨3000, fun c hc w sc g hE ε Θ r κ m N _ ϖ i₀ kl argumentInProof_413 C hS 𝓔 _ qInProof _ _ N₁ _ hN₁ v => ?_⟩
   have hT := hE.subfieldIdentity_2
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 10)) hT.1
   have inlInr : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)

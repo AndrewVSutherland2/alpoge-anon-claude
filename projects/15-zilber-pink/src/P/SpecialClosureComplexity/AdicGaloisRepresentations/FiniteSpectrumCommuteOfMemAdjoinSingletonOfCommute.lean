@@ -155,7 +155,7 @@ theorem bMemLinearMap (s : SubringCoeffCondition L S) (d : matrixInProof_16 (ad 
       ← mulVec_mulVec, ← mulVec_mulVec, sub_add_cancel]
   have t : Tendsto (fun t : ℂ => u + t • (x - u)) (𝓝 0) (𝓝 u) := Continuous.tendsto' (by fun_prop) _ _ (by simp)
   have gg : g * (1 - g) = 0 := by rw [mul_sub, mul_one, subringInProof_22.1, sub_self]
-  obtain ⟨w, finsuppStrictBound, k⟩ := exists_mulVec_eq_zero_iff.2 (aevalNeIdeal (A := g + ad L ℂ u * (1 - g)) (B := ad L ℂ (x - u) * (1 - g))
+  obtain ⟨w, argumentInProof_399, k⟩ := exists_mulVec_eq_zero_iff.2 (aevalNeIdeal (A := g + ad L ℂ u * (1 - g)) (B := ad L ℂ (x - u) * (1 - g))
     ((t.eventually o).mono fun t ⟨v, k⟩ => by
       obtain ⟨y, y1Impl, k⟩ : ∃ y ∈ S, NormedSpace.exp (ad L ℂ y) *ᵥ (u + (1 - M * ad L ℂ a * e) *ᵥ v) = u + t • (x - u) :=
         ⟨-(M * e) *ᵥ v, by rw [neg_mulVec, ← mulVec_mulVec]; exact neg_mem (adjoinLeSubmodule p N _ (valuationLtOne_3.le v)), k⟩
@@ -173,7 +173,7 @@ theorem bMemLinearMap (s : SubringCoeffCondition L S) (d : matrixInProof_16 (ad 
   simp only [mulVec_mulVec, mul_add, ← mul_assoc, ← (cg x m).eq, subringInProof_22.1, mulVec_zero] at g0Impl
   rw [mul_assoc, gg, mul_zero, add_zero] at g0Impl
   rw [add_mulVec, ← mulVec_mulVec, sub_mulVec, g0Impl, zero_add, sub_zero, one_mulVec] at k
-  exact finsuppStrictBound ((subringInProof_22.zModIff.1 (r w k)).symm.trans g0Impl)
+  exact argumentInProof_399 ((subringInProof_22.zModIff.1 (r w k)).symm.trans g0Impl)
 
 variable {D : Dt} {V : CoeffConstantZeroCondition D.n}
 theorem integralBoundIffColIdentity : integralBound (D.cenImpl V) = addSubgroupLam D.L (integralBound V) := by

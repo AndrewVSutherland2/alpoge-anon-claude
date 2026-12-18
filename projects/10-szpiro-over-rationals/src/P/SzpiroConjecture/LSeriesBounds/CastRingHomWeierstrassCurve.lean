@@ -31,7 +31,7 @@ private lemma logBound_507 {M N : ℕ} (hM : 1 ≤ M) (hN : 1 ≤ N) (hMN : M �
   have hLeTransIdentity_35 : (M : ℝ) ≤ 1728 * N := by exact_mod_cast hMN
   have hMeasureLeAdd : 0 ≤ log (M : ℝ) := log_nonneg hM'
   have hLogBound_38 : 0 ≤ log (N : ℝ) := log_nonneg hN'
-  have differentiableOnEqExp : log (M : ℝ) ≤ log 1728 + log N := by
+  have argumentInProof_397 : log (M : ℝ) ≤ log 1728 + log N := by
     rw [← log_mul (by norm_num) (by positivity)]
     exact log_le_log (by positivity) hLeTransIdentity_35
   have h8Impl := logBound_421

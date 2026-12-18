@@ -48,6 +48,6 @@ theorem natIdealIdentity_9 : MvPolynomialTopCondition_66 := fun D C g s => by
   obtain ⟨Z, rfl, t⟩ := evalEqZero_16 s
   rw [pow_one]
   have t := contDiffAtGtFderiv t p
-  obtain ⟨x', Y, -, y, -, f'⟩ := subgroupEquivEval (E.K ⊤) (subalgebraSubring u.1) E.idealSpan x (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft E.valuationLtOne (powEqZero_4 t) fun _ _ => trivial) a) (mulDivisibility_2 f)
+  obtain ⟨x', Y, -, y, -, f'⟩ := exists_congr_lift_factor (E.K ⊤) (subalgebraSubring u.1) E.idealSpan x (addMemIsUnitNonsingInvIff (isUnitIffIsUnitDetIsUnitDetOfLeft E.valuationLtOne (powEqZero_4 t) fun _ _ => trivial) a) (mulDivisibility_2 f)
   exact ⟨(E.mk' t i a f u y f').1, fun Q s => ⟨E.natDegreeEqQ t natDegreeEqQ s, fun _ => E.toPIdentity t natDegreeEqQ s⟩⟩
 end PureShimura.PowerSeriesExpansions.T

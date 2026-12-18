@@ -77,7 +77,7 @@ theorem subInProof_40 : LiftCondition := by
     by_contra hno
     push Not at hno
     obtain ⟨v0, hv0Impl, hPowerBasis, hHE_2⟩ := hEImpl.2 y
-    obtain ⟨finsuppStrictBound, hSubmoduleMemMap, rfl⟩ := Submodule.mem_map.mp hv0Impl
+    obtain ⟨argumentInProof_399, hSubmoduleMemMap, rfl⟩ := Submodule.mem_map.mp hv0Impl
     simp only [LinearMap.snd_apply] at hPowerBasis hHE_2
     have hparImpl := y.aevalIffNeZero hL.ratFunc_3
     set z : F' := y.aevalIff_4 ^ (E' y) with hz
@@ -110,7 +110,7 @@ theorem subInProof_40 : LiftCondition := by
         refine Or.inr ?_
         rw [hM k F' y _ _ h0 hzneImpl, hVAddEqCard]
         omega
-    have hLamNonneg_2 : y.val (finsuppStrictBound.2 * z) ≠ 0 := by
+    have hLamNonneg_2 : y.val (argumentInProof_399.2 * z) ≠ 0 := by
       apply valueNeZero_324 hL y (mul_ne_zero hPowerBasis hzneImpl)
       rw [hM k F' y _ _ hPowerBasis hzneImpl, hVAddEqCard, hHE_2]
       ring
@@ -125,7 +125,7 @@ theorem subInProof_40 : LiftCondition := by
       rw [e1, e2] at h2
       rw [h2, mul_comm]
     have hb := key y z (μ u0) (lam u0) hDimIdentity_5 hab
-    have h3 := hab finsuppStrictBound hSubmoduleMemMap
+    have h3 := hab argumentInProof_399 hSubmoduleMemMap
     rw [hb, zero_mul] at h3
     exact hLamNonneg_2 ((mul_eq_zero.mp h3).resolve_left hu0)
 

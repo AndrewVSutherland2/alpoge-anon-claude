@@ -24,8 +24,8 @@ theorem valueNonnegDegBound : ArithmeticActionSpanBoundCondition := by
   refine ⟨valueNonneg_120 d q hS hT, ?_⟩
   have hdegImpl := d.degBoundInProof hS hT
   have hb := ArithmeticGaussianGeometry.addBound_86 q d hS hT n
-  have differentiableOnEqExp : 0 ≤ Real.log q := Real.log_natCast_nonneg _
-  have hb' := mul_le_mul_of_nonneg_left hb differentiableOnEqExp
+  have argumentInProof_397 : 0 ≤ Real.log q := Real.log_natCast_nonneg _
+  have hb' := mul_le_mul_of_nonneg_left hb argumentInProof_397
   simp only [Fintype.card_unit, Nat.cast_one] at hdegImpl
   unfold polynomialInProof_2 boundConditionPrimesLog BoundCondition.primesLog_3
   linarith [hb', hdegImpl]

@@ -96,24 +96,24 @@ theorem repEqToP (l : MatrixConditionSubmonoidSingleData) (u : Z.M → V) (c : E
 omit [FiniteDimensional ℂ V] in
 theorem valueNonneg (u : Z.M → V) (x : Z.M) : 0 ≤ idealEqLog G Z u x := Real.sqrt_nonneg _
 
-theorem detLog (valueEqZero_18 : PairPtsCondition) (c : EtaleCoordinates n Z.M) (x : Z.M) (hc : SourceChartAtCondition_2 c) (hx : x ∈ c.source) :
+theorem detLog (argumentInProof_441 : PairPtsCondition) (c : EtaleCoordinates n Z.M) (x : Z.M) (hc : SourceChartAtCondition_2 c) (hx : x ∈ c.source) :
     ∃ C > (0 : ℝ), ∀ᶠ x' in 𝓝 x, ∀ u : Z.M → V,
       ‖G.rep u c (c x')‖ ≤ C * idealEqLog G Z u x' ∧ idealEqLog G Z u x' ≤ C * ‖G.rep u c (c x')‖ := by
   obtain ⟨A, hA, hs, hK⟩ := local_compact_nhds (c.open_target.mem_nhds (c.map_source hx))
-  obtain ⟨C, hC, hb⟩ := (valueEqZero_18 n V G Z).2 c A hc hK hs
+  obtain ⟨C, hC, hb⟩ := (argumentInProof_441 n V G Z).2 c A hc hK hs
   refine ⟨C, hC, ?_⟩
   filter_upwards [(c.continuousAt hx).preimage_mem_nhds hA, c.open_source.mem_nhds hx] with x' h1 h2 u
   have := (hb _ h1).1 u
   rwa [c.left_inv h2] at this
 
 section
-variable (l : MatrixConditionSubmonoidSingleData) (d1 : SubmonoidIsLocalizationCondition) (d2 : SubmonoidConditionRepCondition) (d3 : SubmonoidConditionSourceCondition) (valueEqZero_18 : PairPtsCondition) (K : ModelInProof G Z)
-include l d1 d2 d3 valueEqZero_18
+variable (l : MatrixConditionSubmonoidSingleData) (d1 : SubmonoidIsLocalizationCondition) (d2 : SubmonoidConditionRepCondition) (d3 : SubmonoidConditionSourceCondition) (argumentInProof_441 : PairPtsCondition) (K : ModelInProof G Z)
+include l d1 d2 d3 argumentInProof_441
 
 theorem subringLeCard (s : K.S) : Continuous (idealEqLog G Z (K.ι s)) ∧ ‖s‖ ^ 2 = ∫ x, idealEqLog G Z (K.ι s) x ^ 2 ∂K.μ := by
   haveI := K.integralIdentity.1
   have hu : SourceContDiffAtCondition_2 (G.rep (K.ι s)) := (K.range _).1 ⟨s, rfl⟩
-  have hF := ((valueEqZero_18 n V G Z).1 _ _ hu (repGt_6 d1 d2 d3 hu)).1
+  have hF := ((argumentInProof_441 n V G Z).1 _ _ hu (repGt_6 d1 d2 d3 hu)).1
   refine ⟨Real.continuous_sqrt.comp (Complex.continuous_re.comp hF), ?_⟩
   have fractionRingMvPolynomial_13 : Integrable (fun x => G.q (K.ι s x) (G.σ (Z.g x) (K.ι s x)) / (Z.g x).det) K.μ :=
     integrableOn_univ.1 (hF.continuousOn.integrableOn_compact isCompact_univ)
@@ -123,13 +123,13 @@ theorem subringLeCard (s : K.S) : Continuous (idealEqLog G Z (K.ι s)) ∧ ‖s�
 
 theorem integrableGtPow_7 (s : K.S) : Integrable (fun x => idealEqLog G Z (K.ι s) x ^ 2) K.μ := by
   haveI := K.integralIdentity.1
-  exact integrableOn_univ.1 (((subringLeCard l d1 d2 d3 valueEqZero_18 K s).1.pow 2).continuousOn.integrableOn_compact isCompact_univ)
+  exact integrableOn_univ.1 (((subringLeCard l d1 d2 d3 argumentInProof_441 K s).1.pow 2).continuousOn.integrableOn_compact isCompact_univ)
 
 theorem lieSubalgebraLeCard (s s' : K.S) (ε : ℝ) (hε : 0 ≤ ε) (h : ∀ x, idealEqLog G Z (K.ι s') x ≤ ε * idealEqLog G Z (K.ι s) x) :
     ‖s'‖ ≤ ε * ‖s‖ := by
   refine aLeC (by positivity) ?_
-  rw [mul_pow, (subringLeCard l d1 d2 d3 valueEqZero_18 K s).2, (subringLeCard l d1 d2 d3 valueEqZero_18 K s').2, ← integral_const_mul]
-  refine integral_mono (integrableGtPow_7 l d1 d2 d3 valueEqZero_18 K s') ((integrableGtPow_7 l d1 d2 d3 valueEqZero_18 K s).const_mul _) fun x => ?_
+  rw [mul_pow, (subringLeCard l d1 d2 d3 argumentInProof_441 K s).2, (subringLeCard l d1 d2 d3 argumentInProof_441 K s').2, ← integral_const_mul]
+  refine integral_mono (integrableGtPow_7 l d1 d2 d3 argumentInProof_441 K s') ((integrableGtPow_7 l d1 d2 d3 argumentInProof_441 K s).const_mul _) fun x => ?_
   show idealEqLog G Z (K.ι s') x ^ 2 ≤ ε ^ 2 * idealEqLog G Z (K.ι s) x ^ 2
   rw [← mul_pow]
   exact pow_le_pow_left₀ (valueNonneg _ _) (h x) 2
@@ -140,16 +140,16 @@ theorem normLeReal (s : K.S) (δ : ℝ) (hδ : 0 ≤ δ) (h : ∀ x, idealEqLog 
   have hm : 0 ≤ K.μ.real Set.univ := measureReal_nonneg
   refine aLeC (by positivity) ?_
   have h1 : ∫ x, idealEqLog G Z (K.ι s) x ^ 2 ∂K.μ ≤ ∫ _x, δ ^ 2 ∂K.μ :=
-    integral_mono (integrableGtPow_7 l d1 d2 d3 valueEqZero_18 K s) (integrable_const _) fun x => pow_le_pow_left₀ (valueNonneg _ _) (h x) 2
+    integral_mono (integrableGtPow_7 l d1 d2 d3 argumentInProof_441 K s) (integrable_const _) fun x => pow_le_pow_left₀ (valueNonneg _ _) (h x) 2
   rw [integral_const, smul_eq_mul] at h1
-  rw [(subringLeCard l d1 d2 d3 valueEqZero_18 K s).2, mul_pow]
+  rw [(subringLeCard l d1 d2 d3 argumentInProof_441 K s).2, mul_pow]
   exact h1.trans (mul_le_mul_of_nonneg_right (by nlinarith) (sq_nonneg _))
 
 theorem repBound (c : EtaleCoordinates n Z.M) (A : Set (E n)) (hc : SourceChartAtCondition_2 c) (hA : IsCompact A) (hs : A ⊆ c.target) :
     ∃ D ≥ (0 : ℝ), ∀ s : K.S,
       ∫ y in A, ‖G.rep (K.ι s) c y‖ ^ 2 ≤ D * ∫ x in c.symm '' A, idealEqLog G Z (K.ι s) x ^ 2 ∂K.μ ∧
       ∫ x in c.symm '' A, idealEqLog G Z (K.ι s) x ^ 2 ∂K.μ ≤ D * ∫ y in A, ‖G.rep (K.ι s) c y‖ ^ 2 := by
-  obtain ⟨p1, p2⟩ := valueEqZero_18 n V G Z
+  obtain ⟨p1, p2⟩ := argumentInProof_441 n V G Z
   obtain ⟨C, hC, hb⟩ := p2 c A hc hA hs
   refine ⟨C ^ 3, by positivity, fun s => ?_⟩
   haveI := K.integralIdentity.1
@@ -201,12 +201,12 @@ theorem repBound (c : EtaleCoordinates n Z.M) (A : Set (E n)) (hc : SourceChartA
 theorem boundBound_2 (c : EtaleCoordinates n Z.M) (A : Set (E n)) (hc : SourceChartAtCondition_2 c) (hA : IsCompact A) (hs : A ⊆ c.target) :
     ∃ C ≥ (0 : ℝ), ∀ s : K.S, ∫ y in A, ‖G.rep (K.ι s) c y‖ ^ 2 ≤ C * ‖s‖ ^ 2 ∧
       ∀ f : E n → V, IsCompactContDiffCondition A f → K.ι s = G.ext c f → ‖s‖ ≤ C * l2Impl f := by
-  obtain ⟨D, hD0, hD⟩ := repBound l d1 d2 d3 valueEqZero_18 K c A hc hA hs
+  obtain ⟨D, hD0, hD⟩ := repBound l d1 d2 d3 argumentInProof_441 K c A hc hA hs
   have hRatFuncIdentity_2 : 0 ≤ D := hD0
   refine ⟨D + 1, by positivity, fun s => ⟨?_, fun f hf he => ?_⟩⟩
   · have h1 : ∫ x in c.symm '' A, idealEqLog G Z (K.ι s) x ^ 2 ∂K.μ ≤ ‖s‖ ^ 2 := by
-      rw [(subringLeCard l d1 d2 d3 valueEqZero_18 K s).2]
-      exact setIntegral_le_integral (integrableGtPow_7 l d1 d2 d3 valueEqZero_18 K s) (Eventually.of_forall fun x => sq_nonneg _)
+      rw [(subringLeCard l d1 d2 d3 argumentInProof_441 K s).2]
+      exact setIntegral_le_integral (integrableGtPow_7 l d1 d2 d3 argumentInProof_441 K s) (Eventually.of_forall fun x => sq_nonneg _)
     refine (hD s).1.trans ((mul_le_mul_of_nonneg_left h1 hRatFuncIdentity_2).trans ?_)
     exact mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg _)
   · have z : ∀ x, x ∉ c.symm '' A → idealEqLog G Z (K.ι s) x ^ 2 = 0 := by
@@ -219,7 +219,7 @@ theorem boundBound_2 (c : EtaleCoordinates n Z.M) (A : Set (E n)) (hc : SourceCh
         · exact Set.indicator_of_notMem hx' _
       simp [idealEqLog, h0]
     have e1 : ‖s‖ ^ 2 = ∫ x in c.symm '' A, idealEqLog G Z (K.ι s) x ^ 2 ∂K.μ := by
-      rw [(subringLeCard l d1 d2 d3 valueEqZero_18 K s).2]
+      rw [(subringLeCard l d1 d2 d3 argumentInProof_441 K s).2]
       exact (setIntegral_eq_integral_of_forall_compl_eq_zero z).symm
     have z' : ∀ y, y ∉ A → ‖f y‖ ^ 2 = 0 := fun y hy => by simp [hf.2.2 y hy]
     have e2 : ∫ y in A, ‖G.rep (K.ι s) c y‖ ^ 2 = ∫ y, ‖f y‖ ^ 2 := by
@@ -238,11 +238,11 @@ theorem boundBound_2 (c : EtaleCoordinates n Z.M) (A : Set (E n)) (hc : SourceCh
 theorem normLeRep (m : ℕ) (c : Fin m → EtaleCoordinates n Z.M) (A : Fin m → Set (E n))
     (h : ∀ j, SourceChartAtCondition_2 (c j) ∧ IsCompact (A j) ∧ A j ⊆ (c j).target) (hcov : ∀ x, ∃ j, x ∈ (c j).source ∧ c j x ∈ A j) :
     ∃ C : ℝ, ∀ s : K.S, ‖s‖ ^ 2 ≤ C * ∑ j, ∫ y in A j, ‖G.rep (K.ι s) (c j) y‖ ^ 2 := by
-  choose D hD0 hD using fun j => repBound l d1 d2 d3 valueEqZero_18 K (c j) (A j) (h j).1 (h j).2.1 (h j).2.2
+  choose D hD0 hD using fun j => repBound l d1 d2 d3 argumentInProof_441 K (c j) (A j) (h j).1 (h j).2.1 (h j).2.2
   refine ⟨∑ j, D j, fun s => ?_⟩
   have hm : ∀ j, MeasurableSet ((c j).symm '' A j) := fun j =>
     ((h j).2.1.image_of_continuousOn ((c j).continuousOn_symm.mono (h j).2.2)).measurableSet
-  have hi := integrableGtPow_7 l d1 d2 d3 valueEqZero_18 K s
+  have hi := integrableGtPow_7 l d1 d2 d3 argumentInProof_441 K s
   have h1 : ∫ x, idealEqLog G Z (K.ι s) x ^ 2 ∂K.μ ≤
       ∫ x, ∑ j, ((c j).symm '' A j).indicator (fun x => idealEqLog G Z (K.ι s) x ^ 2) x ∂K.μ := by
     refine integral_mono hi (integrable_finset_sum _ fun j _ => hi.indicator (hm j)) fun x => ?_
@@ -252,7 +252,7 @@ theorem normLeRep (m : ℕ) (c : Fin m → EtaleCoordinates n Z.M) (A : Fin m �
     exact Finset.single_le_sum (f := fun j => ((c j).symm '' A j).indicator (fun x => idealEqLog G Z (K.ι s) x ^ 2) x)
       (fun k _ => Set.indicator_nonneg (fun y _ => sq_nonneg _) x) (Finset.mem_univ j)
   rw [integral_finset_sum _ fun j _ => hi.indicator (hm j)] at h1
-  rw [(subringLeCard l d1 d2 d3 valueEqZero_18 K s).2, Finset.mul_sum]
+  rw [(subringLeCard l d1 d2 d3 argumentInProof_441 K s).2, Finset.mul_sum]
   refine h1.trans (Finset.sum_le_sum fun j _ => ?_)
   rw [integral_indicator (hm j)]
   exact (hD j s).2.trans (mul_le_mul_of_nonneg_right
@@ -265,7 +265,7 @@ theorem subringIff_18 {B : Type} (F : Filter B) (ρ : B → ℝ) (hρ : ∀ t, 0
   have key : ∀ᶠ t in F, ∀ x, ∀ s, idealEqLog G Z (K.ι (X t s)) x ≤ (ε * ρ t) * idealEqLog G Z (K.ι s) x := by
     refine valuationIdentity_2 (P := fun x t => ∀ s, idealEqLog G Z (K.ι (X t s)) x ≤ (ε * ρ t) * idealEqLog G Z (K.ι s) x) fun x => ?_
     obtain ⟨c, hc, hx, h⟩ := hX x
-    obtain ⟨C, hC, hb⟩ := detLog (G := G) valueEqZero_18 c x hc hx
+    obtain ⟨C, hC, hb⟩ := detLog (G := G) argumentInProof_441 c x hc hx
     have hC' : 0 < C := hC
     have t1 : Tendsto (fun q : Z.M × B => (c q.1, q.2)) (𝓝 x ×ˢ F) (𝓝 (c x) ×ˢ F) :=
       ((c.continuousAt hx).tendsto.comp tendsto_fst).prodMk tendsto_snd
@@ -279,7 +279,7 @@ theorem subringIff_18 {B : Type} (F : Filter B) (ρ : B → ℝ) (hρ : ∀ t, 0
   have r := hρ t
   rw [Real.norm_of_nonneg r]
   exact ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun s =>
-    lieSubalgebraLeCard l d1 d2 d3 valueEqZero_18 K s (X t s) _ (by positivity) fun x => ht x s
+    lieSubalgebraLeCard l d1 d2 d3 argumentInProof_441 K s (X t s) _ (by positivity) fun x => ht x s
 
 theorem coeffMemW_2 {B : Type} (F : Filter B) (ρ : B → ℝ) (hρ : ∀ t, 0 ≤ ρ t) (s : B → K.S)
     (hX : ∀ x, ∃ c : EtaleCoordinates n Z.M, SourceChartAtCondition_2 c ∧ x ∈ c.source ∧ ∀ ε > (0 : ℝ), ∀ᶠ q in 𝓝 (c x) ×ˢ F,
@@ -289,7 +289,7 @@ theorem coeffMemW_2 {B : Type} (F : Filter B) (ρ : B → ℝ) (hρ : ∀ t, 0 �
   have key : ∀ᶠ t in F, ∀ x, idealEqLog G Z (K.ι (s t)) x ≤ ε / (K.μ.real Set.univ + 1) * ρ t := by
     refine valuationIdentity_2 (P := fun x t => idealEqLog G Z (K.ι (s t)) x ≤ ε / (K.μ.real Set.univ + 1) * ρ t) fun x => ?_
     obtain ⟨c, hc, hx, h⟩ := hX x
-    obtain ⟨C, hC, hb⟩ := detLog (G := G) valueEqZero_18 c x hc hx
+    obtain ⟨C, hC, hb⟩ := detLog (G := G) argumentInProof_441 c x hc hx
     have hC' : 0 < C := hC
     have t1 : Tendsto (fun q : Z.M × B => (c q.1, q.2)) (𝓝 x ×ˢ F) (𝓝 (c x) ×ˢ F) :=
       ((c.continuousAt hx).tendsto.comp tendsto_fst).prodMk tendsto_snd
@@ -301,7 +301,7 @@ theorem coeffMemW_2 {B : Type} (F : Filter B) (ρ : B → ℝ) (hρ : ∀ t, 0 �
   filter_upwards [key] with t ht
   have r := hρ t
   rw [Real.norm_of_nonneg r]
-  refine (normLeReal l d1 d2 d3 valueEqZero_18 K (s t) _ (by positivity) ht).trans (le_of_eq ?_)
+  refine (normLeReal l d1 d2 d3 argumentInProof_441 K (s t) _ (by positivity) ht).trans (le_of_eq ?_)
   field_simp
 
 end
@@ -309,8 +309,8 @@ end
 end hMap_22
 
 theorem boundBoundSubringIffMap : MatrixConditionSubmonoidSingleData → SubmonoidIsLocalizationCondition → SubmonoidConditionRepCondition → SubmonoidConditionSourceCondition → PairPtsCondition → ContinuousEtaleCoordinatesCondition := by
-  intro l d1 d2 d3 valueEqZero_18 n V _ _ _ G Z K
-  exact ⟨hMap_22.subringLeCard l d1 d2 d3 valueEqZero_18 K, hMap_22.lieSubalgebraLeCard l d1 d2 d3 valueEqZero_18 K, hMap_22.boundBound_2 l d1 d2 d3 valueEqZero_18 K, hMap_22.normLeRep l d1 d2 d3 valueEqZero_18 K,
-    fun _ F ρ hρ => ⟨hMap_22.subringIff_18 l d1 d2 d3 valueEqZero_18 K F ρ hρ, hMap_22.coeffMemW_2 l d1 d2 d3 valueEqZero_18 K F ρ hρ⟩⟩
+  intro l d1 d2 d3 argumentInProof_441 n V _ _ _ G Z K
+  exact ⟨hMap_22.subringLeCard l d1 d2 d3 argumentInProof_441 K, hMap_22.lieSubalgebraLeCard l d1 d2 d3 argumentInProof_441 K, hMap_22.boundBound_2 l d1 d2 d3 argumentInProof_441 K, hMap_22.normLeRep l d1 d2 d3 argumentInProof_441 K,
+    fun _ F ρ hρ => ⟨hMap_22.subringIff_18 l d1 d2 d3 argumentInProof_441 K F ρ hρ, hMap_22.coeffMemW_2 l d1 d2 d3 argumentInProof_441 K F ρ hρ⟩⟩
 
 end ProjectiveVarieties.Hodge

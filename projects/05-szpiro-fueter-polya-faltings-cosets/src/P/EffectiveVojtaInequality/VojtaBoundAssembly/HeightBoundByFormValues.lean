@@ -117,19 +117,19 @@ theorem heightBoundByFormValues : HeightBoundByFormValues := by
   have hqf : ∀ i, q * f i = aeval P.x (p i) := aevalIdentity_769 P.x f a b hab
   have hn : P.n ≤ P.M + 1 := by
     simpa using Fintype.card_le_of_injective T logHeightInProof_8.2.1.injective.of_comp
-  have hg1 : g ≤ G^[1] g := hFInProof.bLePow 1 g
+  have hg1 : g ≤ G^[1] g := hFInProof.le_iterate 1 g
   have hn1 : P.n + 1 ≤ G^[1] g := by have := hFInProof.addBound_4 g; have := logHeightInProof_8.1; simp; omega
   have hM1 : P.M + 1 ≤ G^[1] g := by have := hFInProof.addBound_4 g; have := logHeightInProof_8.1; simp; omega
   have hn0Impl : P.n ≤ G^[1] g := (Nat.le_succ _).trans hn1
   have hcard3 : P.n + (P.M + 1) + 1 ≤ G^[3] g :=
-    hFInProof.add_memInProof (hFInProof.add_memInProof hn0Impl hM1) ((by omega : 1 ≤ P.M + 1).trans (hFInProof.up hM1 (by norm_num)))
+    hFInProof.add_le_iterate_succ (hFInProof.add_le_iterate_succ hn0Impl hM1) ((by omega : 1 ≤ P.M + 1).trans (hFInProof.up hM1 (by norm_num)))
   have hpb : ∀ i, Bounded (G^[3] g) (p i) := fun i => by
     refine boundedDegree (boundedDegree_3 (ha i) (boundedDegreeMembership_3 _ _ fun j _ => hb j)) ?_
     have hc : (Finset.univ.erase i).card ≤ G^[1] g := by
       rw [Finset.card_erase_of_mem (Finset.mem_univ i), Finset.card_univ, Fintype.card_fin,
         Nat.add_sub_cancel]
       exact hn0Impl
-    exact hFInProof.add_memInProof (hFInProof.up hg1 (by norm_num)) (hFInProof.mulLeMax hc hg1)
+    exact hFInProof.add_le_iterate_succ (hFInProof.up hg1 (by norm_num)) (hFInProof.mul_le_iterate_succ hc hg1)
   have hDepPos_3 : ∀ l, ∃ R : MvPolynomial (Option (Fin P.n)) ℤ, R ≠ 0 ∧ Bounded (G^[2] g) R ∧
       aeval (fun o : Option (Fin P.n) => o.elim (P.x l) ρ) R = 0 := fun l => by
     refine integralNormalizationInProof E (G^[1] g) (Option (Fin P.n)) _ ⟨?_, ?_, ?_⟩ ?_
@@ -153,13 +153,13 @@ theorem heightBoundByFormValues : HeightBoundByFormValues := by
   have hcs : ∀ l, AlgOfSize (G^[4] g) E.y (aeval ρ (c l))⁻¹ := fun l => by
     have h1 : AlgOfSize (G^[3] g) E.y (aeval ρ (c l)) :=
       (toSInProof E (G^[2] g) (Fin P.n)).1 ρ _
-        (fun i => algOfSize (hLogEqS i) (hFInProof.powLeSize (by norm_num) le_rfl))
+        (fun i => algOfSize (hLogEqS i) (hFInProof.iterate_mono (by norm_num) le_rfl))
         ⟨c l, 1, (optionEquivLeftInProof (hRb l)).2 _, boundedDegreeMvPolynomial_2 _, by simp, by simp⟩
     exact (phiInProof_4 E _ _ _ h1 h1).2.2.2.1
   have hAlgOfSizeEqBy_29 : AlgOfSize (G^[5] g) E.y (aeval P.x (p 0))⁻¹ := by
     have h1 : AlgOfSize (G^[4] g) E.y (aeval P.x (p 0)) :=
       (toSInProof E (G^[3] g) (Fin (P.M + 1))).1 P.x _
-        (fun l => algOfSize (hxs l) (hFInProof.bLePow 3 g))
+        (fun l => algOfSize (hxs l) (hFInProof.le_iterate 3 g))
         ⟨p 0, 1, hpb 0, boundedDegreeMvPolynomial_2 _, by simp, by simp⟩
     exact (phiInProof_4 E _ _ _ h1 h1).2.2.2.1
   set 𝒢 : Finset P.K := insert (aeval P.x (p 0))⁻¹
@@ -175,14 +175,14 @@ theorem heightBoundByFormValues : HeightBoundByFormValues := by
       rw [Finset.mem_insert, Finset.mem_union, Finset.mem_image, Finset.mem_image] at hw
       rcases hw with rfl | ⟨i, -, rfl⟩ | ⟨l, -, rfl⟩
       · exact hAlgOfSizeEqBy_29
-      · exact algOfSize (hLogEqS i) (hFInProof.powLeSize (by norm_num) le_rfl)
-      · exact algOfSize (hcs l) (hFInProof.powLeSize (by norm_num) le_rfl)
+      · exact algOfSize (hLogEqS i) (hFInProof.iterate_mono (by norm_num) le_rfl)
+      · exact algOfSize (hcs l) (hFInProof.iterate_mono (by norm_num) le_rfl)
   obtain ⟨h, coneInProof_47, hhx, hptImpl⟩ := hEvalGtElim E (G^[5] g) (Fin (P.M + 1)) P.x 𝒢
     ⟨(Fintype.card_fin _).trans_le (hFInProof.up hn0Impl (by norm_num)),
       (Fintype.card_fin _).trans_le (hFInProof.up hM1 (by norm_num)),
-      fun l => algOfSize (hxs l) (hFInProof.bLePow 5 g)⟩ P.hIntermediateFieldEqTop naturalInProof_44
+      fun l => algOfSize (hxs l) (hFInProof.le_iterate 5 g)⟩ P.hIntermediateFieldEqTop naturalInProof_44
   obtain ⟨H, hH0, boundedDegree_138, cardFinset⟩ := valuationCondition_92 E (G^[6] g) (Fin (P.M + 1)) P.x T h rfl
-    (fun l => algOfSize (hxs l) (hFInProof.bLePow 6 g)) coneInProof_47 hhx
+    (fun l => algOfSize (hxs l) (hFInProof.le_iterate 6 g)) coneInProof_47 hhx
   refine ⟨p, q, fun i => ⟨boundedDegree (hpb i) (hG.le le_rfl (by norm_num)), hqf i⟩, ?_⟩
   intro F _ _ y hy
   by_cases hhy : aeval y h = 0
@@ -201,13 +201,13 @@ theorem heightBoundByFormValues : HeightBoundByFormValues := by
       (Finset.mem_univ l))))
   set pyImpl : Fin (P.n + 1) → F := fun i => aeval y (p i) with hpy
   have valuationInProof_90 : ∀ i, logHeight₁ (z.val (ρ i)) ≤ logHeight pyImpl := fun i => by
-    have rEqZero : f 0 ≠ 0 := fun h0 => by
+    have argumentInProof_438 : f 0 ≠ 0 := fun h0 => by
       have h := hind.transcendental i
       rw [show ρ i = 0 by simp [hρ, h0]] at h
       exact h isAlgebraic_zero
     have hp0 : aeval P.x (p 0) ≠ 0 := by
       rw [← hqf 0]
-      exact mul_ne_zero (div_ne_zero (Finset.prod_ne_zero_iff.2 fun j _ => hb0Impl j) rEqZero) rEqZero
+      exact mul_ne_zero (div_ne_zero (Finset.prod_ne_zero_iff.2 fun j _ => hb0Impl j) argumentInProof_438) argumentInProof_438
     have hrel : aeval P.x (p 0) * ρ i = aeval P.x (p i.succ) := by
       rw [← hqf 0, ← hqf i.succ, hρ]
       field_simp
@@ -256,10 +256,10 @@ theorem heightBoundByFormValues : HeightBoundByFormValues := by
       _ = fEqFinrank * (finrank ℚ F + P.n * logHeight pyImpl) := by field_simp
   have hconst : (P.M + 1) * (P.n + 1) * G (G^[2] g) ≤ G' g := by
     have h4 : (P.M + 1) * (P.n + 1) ≤ G^[4] g :=
-      hFInProof.mulLeMax (hFInProof.up hM1 (by norm_num : 1 ≤ 3)) (hFInProof.up hn1 (by norm_num : 1 ≤ 3))
+      hFInProof.mul_le_iterate_succ (hFInProof.up hM1 (by norm_num : 1 ≤ 3)) (hFInProof.up hn1 (by norm_num : 1 ≤ 3))
     have h3 : G (G^[2] g) ≤ G^[4] g :=
       hFInProof.up (Function.iterate_succ_apply' G 2 g).ge (by norm_num : 3 ≤ 4)
-    exact hG.le (hFInProof.mulLeMax h4 h3) (by norm_num : 5 ≤ 99)
+    exact hG.le (hFInProof.mul_le_iterate_succ h4 h3) (by norm_num : 5 ≤ 99)
   calc logHeight y ≤ ∑ l, logHeight₁ (y l) := Arithmetic.V.LastSumUnivCastSuccTheory.heightBound_2 y
     _ ≤ ∑ _l : Fin (P.M + 1), fEqFinrank * (finrank ℚ F + P.n * logHeight pyImpl) :=
       Finset.sum_le_sum fun l _ => hcoord l

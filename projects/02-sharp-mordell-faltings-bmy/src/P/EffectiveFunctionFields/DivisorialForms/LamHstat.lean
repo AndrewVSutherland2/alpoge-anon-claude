@@ -13,7 +13,7 @@ noncomputable section
 namespace Corollaries.LogCotangent
 open NumberField Height Module MvPolynomial Arithmetic.V.EffectiveForm
 
-private theorem powBoundInProof_38 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') {c b b' : ℕ} (hc : c ≤ 99) (hb : b ≤ b') :
+private theorem powBoundInProof_38 {G G' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') {c b b' : ℕ} (hc : c ≤ 99) (hb : b ≤ b') :
     G^[c] b ≤ G' b' := by
   obtain ⟨filterInProof_55, hj⟩ := hJImpl
   obtain ⟨-, -, -, hmono, -, -, -, -, hHmonoArithmetic_2, -⟩ := Arithmetic.V.EffectiveForm.iterateSuccPos G filterInProof_55

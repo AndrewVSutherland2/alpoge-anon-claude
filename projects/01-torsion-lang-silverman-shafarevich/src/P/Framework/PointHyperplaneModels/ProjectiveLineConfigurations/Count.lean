@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.FinitePlaceLeInfinitePlace
-public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.LogHeightLeFinrank
+public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.EventuallyLeRankE
+public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.EventuallyRankELe
 public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.OnePointStep
 public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.Submodule
 import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.SumIdentity
@@ -22,7 +22,7 @@ theorem ComputableIrreducibleCondition.sumIdentity_128 (P : ComputableIrreducibl
     (p + 1) * (P.c.z.firstMoment + ∑ j, ∑ a, (P.z j a).firstMoment) := CoeffConditionEvalEvalCondition.sumIdentity_128 P
 theorem ComputableIrreducibleCondition.sum_radius_sq_sub_le (P : ComputableIrreducibleCondition p M) : ∑ j, radius (P.onePointOnePoint j) ^ 2 + ∑ a, ∑ b, radius (P.onePointInfty_2 a b) ^ 2 -
     p * (radius P.c.z ^ 2 + ∑ j, ∑ a, radius (P.z j a) ^ 2) ≤ radius P.AddSubmonoidIsFormCondition ^ 2 := by
-  obtain ⟨n, h₁, h₂⟩ := (P.finitePlaceLeInfinitePlace.and P.logHeightLeFinrank_3).exists
+  obtain ⟨n, h₁, h₂⟩ := (P.eventually_le_rank_E.and P.eventually_rank_E_le).exists
   have h := h₁.trans h₂
   have hc : (Fintype.card (OnePoint (ZMod p)) : ℝ) = p + 1 := by
     have : Fintype.card (OnePoint (ZMod p)) = Fintype.card (Option (ZMod p)) := Fintype.card_congr (Equiv.refl _)

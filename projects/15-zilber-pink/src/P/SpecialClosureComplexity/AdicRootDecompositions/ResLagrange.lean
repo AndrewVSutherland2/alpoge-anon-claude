@@ -41,7 +41,7 @@ instance FderivIdentityFiniteDimensional_2.la : LieAlgebra ℂ (FderivIdentityFi
 theorem FderivIdentityFiniteDimensional_2.colIdentity (x y : FderivIdentityFiniteDimensional_2 L) : FderivIdentityFiniteDimensional_2.v L ⁅x, y⁆ = ad L ℂ (FderivIdentityFiniteDimensional_2.v L x) *ᵥ FderivIdentityFiniteDimensional_2.v L y :=
   LinearEquiv.apply_symm_apply _ _
 
-theorem FderivIdentityFiniteDimensional_2.lamNeZero_2 (x y : FderivIdentityFiniteDimensional_2 L) : killingForm ℂ (FderivIdentityFiniteDimensional_2 L) x y = FderivIdentityFiniteDimensional_2.v L x ⬝ᵥ isKillingDistinct L ℂ *ᵥ FderivIdentityFiniteDimensional_2.v L y := by
+theorem FderivIdentityFiniteDimensional_2.lamNeZero_2 (x y : FderivIdentityFiniteDimensional_2 L) : killingForm ℂ (FderivIdentityFiniteDimensional_2 L) x y = FderivIdentityFiniteDimensional_2.v L x ⬝ᵥ killingMatrix L ℂ *ᵥ FderivIdentityFiniteDimensional_2.v L y := by
   rw [killingForm_apply_apply, traceIdentity]
   have h : (LieAlgebra.ad ℂ (FderivIdentityFiniteDimensional_2 L) x ∘ₗ LieAlgebra.ad ℂ (FderivIdentityFiniteDimensional_2 L) y) =
       (FderivIdentityFiniteDimensional_2.v L).symm.conj (Matrix.toLin' (ad L ℂ (FderivIdentityFiniteDimensional_2.v L x) * ad L ℂ (FderivIdentityFiniteDimensional_2.v L y))) := by
@@ -51,20 +51,20 @@ theorem FderivIdentityFiniteDimensional_2.lamNeZero_2 (x y : FderivIdentityFinit
       LinearEquiv.apply_symm_apply, LinearEquiv.symm_symm, Matrix.toLin'_apply, FderivIdentityFiniteDimensional_2.colIdentity, mulVec_mulVec]
   rw [h, LinearMap.trace_conj', Matrix.trace_toLin'_eq]
 
-theorem FderivIdentityFiniteDimensional_2.lieAlgebraIsKilling_5 (hk : (isKillingDistinct L ℂ).det ≠ 0) : LieAlgebra.IsKilling ℂ (FderivIdentityFiniteDimensional_2 L) := by
+theorem FderivIdentityFiniteDimensional_2.lieAlgebraIsKilling_5 (hk : (killingMatrix L ℂ).det ≠ 0) : LieAlgebra.IsKilling ℂ (FderivIdentityFiniteDimensional_2 L) := by
   refine ⟨?_⟩
   ext x
   rw [LieIdeal.mem_killingCompl]
   constructor
   · intro h
-    have h1 : isKillingDistinct L ℂ *ᵥ FderivIdentityFiniteDimensional_2.v L x = 0 := by
+    have h1 : killingMatrix L ℂ *ᵥ FderivIdentityFiniteDimensional_2.v L x = 0 := by
       funext i
       have := h ((FderivIdentityFiniteDimensional_2.v L).symm (Pi.single i 1)) (LieSubmodule.mem_top _)
       rw [FderivIdentityFiniteDimensional_2.lamNeZero_2, LinearEquiv.apply_symm_apply] at this
       simpa [dotProduct, Pi.single_apply] using this
-    have hu : IsUnit (isKillingDistinct L ℂ).det := isUnit_iff_ne_zero.2 hk
+    have hu : IsUnit (killingMatrix L ℂ).det := isUnit_iff_ne_zero.2 hk
     have : FderivIdentityFiniteDimensional_2.v L x = 0 := by
-      have e : (isKillingDistinct L ℂ)⁻¹ *ᵥ (isKillingDistinct L ℂ *ᵥ FderivIdentityFiniteDimensional_2.v L x) = FderivIdentityFiniteDimensional_2.v L x := by
+      have e : (killingMatrix L ℂ)⁻¹ *ᵥ (killingMatrix L ℂ *ᵥ FderivIdentityFiniteDimensional_2.v L x) = FderivIdentityFiniteDimensional_2.v L x := by
         rw [mulVec_mulVec, nonsing_inv_mul _ hu, one_mulVec]
       rw [← e, h1, mulVec_zero]
     refine (LieSubmodule.mem_bot x).2 ?_
@@ -218,7 +218,7 @@ theorem CardMonoCondition.chainLengthLeFinrank {K submoduleInProof_23 : Type} [F
 variable {n : ℕ} {L : LieLattice n} {T : Submodule ℂ (Fin n → ℂ)} {m : ℕ} {z : Fin m → Fin n → ℂ}
   {α : Fin m → (Fin n → ℂ) →ₗ[ℂ] ℂ}
 
-theorem SubmoduleCenResData.inj (hd : SubmoduleCenResData L T m z α) (hk : (isKillingDistinct L ℂ).det ≠ 0) (i j : Fin m) (h : ∀ s ∈ T, α i s = α j s) :
+theorem SubmoduleCenResData.inj (hd : SubmoduleCenResData L T m z α) (hk : (killingMatrix L ℂ).det ≠ 0) (i j : Fin m) (h : ∀ s ∈ T, α i s = α j s) :
     i = j := by
   haveI := FderivIdentityFiniteDimensional_2.lieAlgebraIsKilling_5 L hk
   haveI := hd.isCartanSubalgebraInProof
@@ -238,8 +238,8 @@ theorem SubmoduleCenResData.inj (hd : SubmoduleCenResData L T m z α) (hk : (isK
   have := hd.algebraicIndependentElim_2 hij c (-1) (by rw [e, neg_one_smul, add_neg_cancel]; exact T.zero_mem)
   exact one_ne_zero (neg_eq_zero.1 this.2)
 
-theorem SubmoduleCenResData.mulMemToSubring (hd : SubmoduleCenResData L T m z α) (hk : (isKillingDistinct L ℂ).det ≠ 0) (i j : Fin m)
-    (hneg : ∀ s ∈ T, α j s = -α i s) (hkf : z i ⬝ᵥ isKillingDistinct L ℂ *ᵥ z j ≠ 0) :
+theorem SubmoduleCenResData.mulMemToSubring (hd : SubmoduleCenResData L T m z α) (hk : (killingMatrix L ℂ).det ≠ 0) (i j : Fin m)
+    (hneg : ∀ s ∈ T, α j s = -α i s) (hkf : z i ⬝ᵥ killingMatrix L ℂ *ᵥ z j ≠ 0) :
     α i (ad L ℂ (z i) *ᵥ z j) ≠ 0 ∧ ∀ k, ∃ a : ℤ, 2 * α k (ad L ℂ (z i) *ᵥ z j) = a * α i (ad L ℂ (z i) *ᵥ z j) ∧
       |a| ≤ n := by
   haveI := FderivIdentityFiniteDimensional_2.lieAlgebraIsKilling_5 L hk
@@ -251,11 +251,11 @@ theorem SubmoduleCenResData.mulMemToSubring (hd : SubmoduleCenResData L T m z α
   have hl := lie_eq_killingForm_smul_of_mem_rootSpace_of_mem_rootSpace_neg he hf
   obtain ⟨t, ht⟩ : ∃ t : H, t = (cartanEquivDual H).symm (hd.valuationInProof_2 i) := ⟨_, rfl⟩
   rw [← ht] at hl
-  have hc : ad L ℂ (z i) *ᵥ z j = (z i ⬝ᵥ isKillingDistinct L ℂ *ᵥ z j) • FderivIdentityFiniteDimensional_2.v L (t : FderivIdentityFiniteDimensional_2 L) := by
+  have hc : ad L ℂ (z i) *ᵥ z j = (z i ⬝ᵥ killingMatrix L ℂ *ᵥ z j) • FderivIdentityFiniteDimensional_2.v L (t : FderivIdentityFiniteDimensional_2 L) := by
     have := congrArg (FderivIdentityFiniteDimensional_2.v L) hl
     rwa [FderivIdentityFiniteDimensional_2.colIdentity, map_smul, FderivIdentityFiniteDimensional_2.lamNeZero_2, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply] at this
   have hti : hd.valuationInProof_2 i t ≠ 0 := by rw [ht]; exact root_apply_cartanEquivDual_symm_ne_zero (hd.valuationIsNonZero i)
-  have hvalImpl : ∀ k, α k (ad L ℂ (z i) *ᵥ z j) = (z i ⬝ᵥ isKillingDistinct L ℂ *ᵥ z j) * hd.valuationInProof_2 k t := by
+  have hvalImpl : ∀ k, α k (ad L ℂ (z i) *ᵥ z j) = (z i ⬝ᵥ killingMatrix L ℂ *ᵥ z j) * hd.valuationInProof_2 k t := by
     intro k; rw [hc, map_smul, smul_eq_mul, SubmoduleCenResData.valuationIdentity_189]
   refine ⟨by rw [hvalImpl]; exact mul_ne_zero hkf hti, fun k => ?_⟩
   refine ⟨(chainLength (hd.valuationInProof_2 i) (hd.valuationInProof_2 k) : ℤ) - 2 * chainTopCoeff (hd.valuationInProof_2 i) (hd.valuationInProof_2 k), ?_, ?_⟩
@@ -494,7 +494,7 @@ open Polynomial
 variable {n : ℕ} (L : LieLattice n) (δ : FlipCondition n ℚ) (𝔱 : Submodule ℚ (Fin n → ℚ))
 
 structure CardMonoCondition.mvPolynomialInProof_2 : Prop where
-  hk : (isKillingDistinct L ℚ).det ≠ 0
+  hk : (killingMatrix L ℚ).det ≠ 0
   hδ : ∀ x, δ * ad L ℚ x = ad L ℚ (δ *ᵥ x) * δ
   hdetImpl : δ.det ≠ 0
   ht : ∀ a, a ∈ 𝔱 ↔ δ *ᵥ a = a
@@ -827,12 +827,12 @@ theorem CardMonoCondition.starPos (B : FlipCondition n ℝ) (hB : B.PosDef) {z :
     linarith [(key (fun i => (z i).re)).1, (key _).2 hvImpl]
   · linarith [(key _).2 hu, (key (fun i => (z i).im)).1]
 
-theorem CardMonoCondition.submoduleSubmodule_7 (hs : CardMonoCondition.mvPolynomialInProof_2 L δ 𝔱) (x : Fin n → ℝ) (hx : x ∈ pts L) (hfix : CardMonoCondition.supportEqUpdate δ *ᵥ comapIdentity x = comapIdentity x)
+theorem CardMonoCondition.submoduleSubmodule_7 (hs : CardMonoCondition.mvPolynomialInProof_2 L δ 𝔱) (x : Fin n → ℝ) (hx : x ∈ periodPoints L) (hfix : CardMonoCondition.supportEqUpdate δ *ᵥ comapIdentity x = comapIdentity x)
     {l : ℂ} {z : Fin n → ℂ} (hz : z ≠ 0) (h : CardMonoCondition.supportEqUpdate δ *ᵥ z = l • z) : ‖l‖ = 1 := by
-  set B : FlipCondition n ℝ := -(isKillingDistinct L ℝ * (1 + (2 : ℝ) • ad L ℝ x ^ 2))
+  set B : FlipCondition n ℝ := -(killingMatrix L ℝ * (1 + (2 : ℝ) • ad L ℝ x ^ 2))
   set Δ := CardMonoCondition.supportEqUpdate δ
   set A := ad L ℂ (comapIdentity x)
-  have hBc : B.map ofReal = -(isKillingDistinct L ℂ * (1 + (2 : ℂ) • A ^ 2)) := by
+  have hBc : B.map ofReal = -(killingMatrix L ℂ * (1 + (2 : ℂ) • A ^ 2)) := by
     have e : B.map ofReal = (Complex.ofRealHom).mapMatrix B := rfl
     rw [e, two_smul]
     simp only [B, two_smul, map_neg, map_mul, map_add, map_one, map_pow, RingHom.mapMatrix_apply]
@@ -843,7 +843,7 @@ theorem CardMonoCondition.submoduleSubmodule_7 (hs : CardMonoCondition.mvPolynom
       rw [show Δ = (Rat.castHom ℂ).mapMatrix δ from rfl, ← RingHom.map_det]; rfl
     rw [this]; exact_mod_cast hs.hdetImpl
   have hinv : Δ * Δ⁻¹ = 1 := Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.2 hdetImpl)
-  have hk : Δᵀ * isKillingDistinct L ℂ * Δ = isKillingDistinct L ℂ := MvPolynomialIsHomogeneousCondition.isKillingDistinct (fun v => CardMonoCondition.mulIdentity_1391 hs v) hinv
+  have hk : Δᵀ * killingMatrix L ℂ * Δ = killingMatrix L ℂ := MvPolynomialIsHomogeneousCondition.isKillingDistinct (fun v => CardMonoCondition.mulIdentity_1391 hs v) hinv
   have hA : Δ * A = A * Δ := by rw [CardMonoCondition.mulIdentity_1391 hs, hfix]
   have hA2 : Δ * (1 + (2 : ℂ) • A ^ 2) = (1 + (2 : ℂ) • A ^ 2) * Δ := by
     rw [mul_add, add_mul, mul_one, one_mul, mul_smul_comm, smul_mul_assoc, pow_two, ← mul_assoc, hA,
@@ -901,7 +901,7 @@ theorem CardMonoCondition.starIdentity_42 {l : ℂ} (h : ‖l‖ = 1) : star l =
 
 structure CardMonoCondition.filterInProof_5 (L : LieLattice n) (δ : FlipCondition n ℚ) (𝔱 : Submodule ℚ (Fin n → ℚ)) : Prop where
   hs : CardMonoCondition.mvPolynomialInProof_2 L δ 𝔱
-  hDetNeZero : (isKillingDistinct L ℂ).det ≠ 0
+  hDetNeZero : (killingMatrix L ℂ).det ≠ 0
   hu : ∀ l ∈ CardMonoCondition.aevalIdentity_2 δ, ‖l‖ = 1
 
 theorem CardMonoCondition.starMemMatrix (hy : CardMonoCondition.filterInProof_5 L δ 𝔱) (i : Fin (CardMonoCondition.matrixInProof_59 δ).card) : star (CardMonoCondition.lam δ i) ∈ CardMonoCondition.matrixInProof_59 δ := by
@@ -925,39 +925,39 @@ theorem CardMonoCondition.mulIdentity_512 (hy : CardMonoCondition.filterInProof_
   CardMonoCondition.injectiveLam (by rw [CardMonoCondition.lamEqStar hy, CardMonoCondition.starIdentity_42 (hy.hu _ (CardMonoCondition.lamMemAevalIdentity i))]; exact eq_inv_of_mul_eq_one_right h)
 
 theorem CardMonoCondition.mulIdentity_1335 (hs : CardMonoCondition.mvPolynomialInProof_2 L δ 𝔱) {a b : ℂ} {u w : Fin n → ℂ} (hu : u ∈ CardMonoCondition.E δ a) (hw : w ∈ CardMonoCondition.E δ b) :
-    (a * b) * (u ⬝ᵥ isKillingDistinct L ℂ *ᵥ w) = u ⬝ᵥ isKillingDistinct L ℂ *ᵥ w := by
+    (a * b) * (u ⬝ᵥ killingMatrix L ℂ *ᵥ w) = u ⬝ᵥ killingMatrix L ℂ *ᵥ w := by
   set Δ := CardMonoCondition.supportEqUpdate δ
   have hdetImpl : Δ.det ≠ 0 := by
     have : Δ.det = ((δ.det : ℚ) : ℂ) := by
       rw [show Δ = (Rat.castHom ℂ).mapMatrix δ from rfl, ← RingHom.map_det]; rfl
     rw [this]; exact_mod_cast hs.hdetImpl
   have hinv : Δ * Δ⁻¹ = 1 := Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.2 hdetImpl)
-  have hk : Δᵀ * isKillingDistinct L ℂ * Δ = isKillingDistinct L ℂ := MvPolynomialIsHomogeneousCondition.isKillingDistinct (fun v => CardMonoCondition.mulIdentity_1391 hs v) hinv
+  have hk : Δᵀ * killingMatrix L ℂ * Δ = killingMatrix L ℂ := MvPolynomialIsHomogeneousCondition.isKillingDistinct (fun v => CardMonoCondition.mulIdentity_1391 hs v) hinv
   rw [CardMonoCondition.stepIff] at hu hw
-  calc (a * b) * (u ⬝ᵥ isKillingDistinct L ℂ *ᵥ w) = (Δ *ᵥ u) ⬝ᵥ isKillingDistinct L ℂ *ᵥ (Δ *ᵥ w) := by
+  calc (a * b) * (u ⬝ᵥ killingMatrix L ℂ *ᵥ w) = (Δ *ᵥ u) ⬝ᵥ killingMatrix L ℂ *ᵥ (Δ *ᵥ w) := by
         rw [hu, hw]; simp only [mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul]; ring
-    _ = u ⬝ᵥ (Δᵀ * isKillingDistinct L ℂ * Δ) *ᵥ w := by
+    _ = u ⬝ᵥ (Δᵀ * killingMatrix L ℂ * Δ) *ᵥ w := by
         rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec u, vecMul_transpose]
     _ = _ := by rw [hk]
 
 theorem CardMonoCondition.valueEqZero_1024 (hs : CardMonoCondition.mvPolynomialInProof_2 L δ 𝔱) {a b : ℂ} {u w : Fin n → ℂ} (hu : u ∈ CardMonoCondition.E δ a) (hw : w ∈ CardMonoCondition.E δ b)
-    (h : a * b ≠ 1) : u ⬝ᵥ isKillingDistinct L ℂ *ᵥ w = 0 := by
+    (h : a * b ≠ 1) : u ⬝ᵥ killingMatrix L ℂ *ᵥ w = 0 := by
   have := CardMonoCondition.mulIdentity_1335 hs hu hw
   by_contra h0
   exact h (mul_right_cancel₀ h0 (this.trans (one_mul _).symm))
 
 theorem CardMonoCondition.lamNeZero_2 (hy : CardMonoCondition.filterInProof_5 L δ 𝔱) (i : Fin (CardMonoCondition.matrixInProof_59 δ).card) :
-    CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ i) ⬝ᵥ isKillingDistinct L ℂ *ᵥ CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ (CardMonoCondition.valuationSubringInProof_2 δ i)) ≠ 0 := by
+    CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ i) ⬝ᵥ killingMatrix L ℂ *ᵥ CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ (CardMonoCondition.valuationSubringInProof_2 δ i)) ≠ 0 := by
   intro h0
   have hd := CardMonoCondition.mulEqSubring hy.hs
-  have hallImpl : ∀ y, CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ i) ⬝ᵥ isKillingDistinct L ℂ *ᵥ y = 0 := by
+  have hallImpl : ∀ y, CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ i) ⬝ᵥ killingMatrix L ℂ *ᵥ y = 0 := by
     intro y
     obtain ⟨c, hc⟩ := hd.aevalEqSpan y
-    have ht : CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ i) ⬝ᵥ isKillingDistinct L ℂ *ᵥ (y - ∑ j, c j • CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ j)) = 0 := by
+    have ht : CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ i) ⬝ᵥ killingMatrix L ℂ *ᵥ (y - ∑ j, c j • CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ j)) = 0 := by
       apply CardMonoCondition.valueEqZero_1024 hy.hs (a := CardMonoCondition.lam δ i) (b := 1) (CardMonoCondition.toREqZero hy.hs.hsep (CardMonoCondition.lamMemAevalIdentity i))
       · rw [CardMonoCondition.leAntisymmAckBoundEq hy.hs]; exact hc
       · rw [mul_one]; exact CardMonoCondition.lamNeOne_2 i
-    have hz : ∀ j, CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ i) ⬝ᵥ isKillingDistinct L ℂ *ᵥ CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ j) = 0 := by
+    have hz : ∀ j, CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ i) ⬝ᵥ killingMatrix L ℂ *ᵥ CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ j) = 0 := by
       intro j
       by_cases hj : j = CardMonoCondition.valuationSubringInProof_2 δ i
       · subst hj; exact h0
@@ -966,7 +966,7 @@ theorem CardMonoCondition.lamNeZero_2 (hy : CardMonoCondition.filterInProof_5 L 
     have e : y = (y - ∑ j, c j • CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ j)) + ∑ j, c j • CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ j) := by abel
     rw [e, mulVec_add, dotProduct_add, ht, zero_add, Matrix.mulVec_sum, dotProduct_sum]
     exact Finset.sum_eq_zero fun j _ => by rw [mulVec_smul, dotProduct_smul, hz, smul_zero]
-  have hvImpl : CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ i) ᵥ* isKillingDistinct L ℂ = 0 := by
+  have hvImpl : CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ i) ᵥ* killingMatrix L ℂ = 0 := by
     funext k; have := hallImpl (Pi.single k 1); rw [dotProduct_mulVec, dotProduct_single, mul_one] at this; exact this
   exact CardMonoCondition.inlMembershipInjEqNe (CardMonoCondition.lamMemAevalIdentity i) (Matrix.eq_zero_of_vecMul_eq_zero hy.hDetNeZero hvImpl)
 
@@ -978,7 +978,7 @@ theorem CardMonoCondition.existsCharZeroIsAlgClosed (hy : CardMonoCondition.filt
     mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul] at e
   have mvPolynomialInProof := CardMonoCondition.lamNeZero_2 hy i
   have : (CardMonoCondition.coeffGt L δ (CardMonoCondition.lam δ (CardMonoCondition.valuationSubringInProof_2 δ i)) s + CardMonoCondition.coeffGt L δ (CardMonoCondition.lam δ i) s) *
-      (CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ i) ⬝ᵥ isKillingDistinct L ℂ *ᵥ CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ (CardMonoCondition.valuationSubringInProof_2 δ i))) = 0 := by linear_combination e
+      (CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ i) ⬝ᵥ killingMatrix L ℂ *ᵥ CardMonoCondition.zzImpl δ (CardMonoCondition.lam δ (CardMonoCondition.valuationSubringInProof_2 δ i))) = 0 := by linear_combination e
   rcases mul_eq_zero.1 this with h | h
   · linear_combination h
   · exact absurd h mvPolynomialInProof
@@ -1491,13 +1491,13 @@ theorem CardMonoCondition.starIdentity_18 (a : Fin n → ℂ) : ad L ℂ (star a
   ext i j
   simp [ad, Matrix.sum_apply]
 
-theorem CardMonoCondition.detIdentity_3 (hp : (isKillingDistinct L ℚ).det ≠ 0) : (isKillingDistinct L ℂ)⁻¹ = ((isKillingDistinct L ℚ)⁻¹).map (Rat.cast : ℚ → ℂ) := by
+theorem CardMonoCondition.detIdentity_3 (hp : (killingMatrix L ℚ).det ≠ 0) : (killingMatrix L ℂ)⁻¹ = ((killingMatrix L ℚ)⁻¹).map (Rat.cast : ℚ → ℂ) := by
   apply Matrix.inv_eq_right_inv
-  have hk : isKillingDistinct L ℂ = (Rat.castHom ℂ).mapMatrix (isKillingDistinct L ℚ) := by ext i j; simp [isKillingDistinct]
-  rw [hk, show ((isKillingDistinct L ℚ)⁻¹).map (Rat.cast : ℚ → ℂ) = (Rat.castHom ℂ).mapMatrix (isKillingDistinct L ℚ)⁻¹ from rfl, ← map_mul,
+  have hk : killingMatrix L ℂ = (Rat.castHom ℂ).mapMatrix (killingMatrix L ℚ) := by ext i j; simp [killingMatrix]
+  rw [hk, show ((killingMatrix L ℚ)⁻¹).map (Rat.cast : ℚ → ℂ) = (Rat.castHom ℂ).mapMatrix (killingMatrix L ℚ)⁻¹ from rfl, ← map_mul,
     Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.2 hp), map_one]
 
-theorem CardMonoCondition.grImpl (R : MemLineSpanInclData L (K := ℂ) (CardMonoCondition.T 𝔱)) {J : Fin n → ℝ} (hp : J ∈ pts L) (hinv : Function.Involutive R.valuationSubringInProof_2)
+theorem CardMonoCondition.grImpl (R : MemLineSpanInclData L (K := ℂ) (CardMonoCondition.T 𝔱)) {J : Fin n → ℝ} (hp : J ∈ periodPoints L) (hinv : Function.Involutive R.valuationSubringInProof_2)
     (hst : ∀ i, (R.π i).map star = R.π (R.valuationSubringInProof_2 i)) (K : Subfield ℂ) (hK : ∀ i j k, R.π i j k ∈ K)
     (c : ℕ) (a : Fin n → ℂ) (ha : a ∈ CardMonoCondition.T 𝔱) (hz : Zd L c a) : star a = -a ∧ ∀ j, a j ∈ K := by
   choose k hk using CardMonoCondition.pushNegEnd R ha hz
@@ -1521,13 +1521,13 @@ theorem CardMonoCondition.grImpl (R : MemLineSpanInclData L (K := ℂ) (CardMono
       rw [Function.Involutive.coe_toPerm, e2, neg_smul, neg_neg]
     rw [rhs, show (∑ i, R.α i a • R.π i).map star = (starRingEnd ℂ).mapMatrix (∑ i, R.α i a • R.π i) from rfl, map_sum]
     exact Finset.sum_congr rfl fun i _ => term i
-  · have hdetImpl : (isKillingDistinct L ℚ).det ≠ 0 := detNeZero hp
-    have hC : (isKillingDistinct L ℂ).det ≠ 0 := detNeZero hp
-    have e : a = (isKillingDistinct L ℂ)⁻¹ *ᵥ (isKillingDistinct L ℂ *ᵥ a) := by
+  · have hdetImpl : (killingMatrix L ℚ).det ≠ 0 := detNeZero hp
+    have hC : (killingMatrix L ℂ).det ≠ 0 := detNeZero hp
+    have e : a = (killingMatrix L ℂ)⁻¹ *ᵥ (killingMatrix L ℂ *ᵥ a) := by
       rw [mulVec_mulVec, Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.2 hC), one_mulVec]
-    have hvImpl : ∀ q, (isKillingDistinct L ℂ *ᵥ a) q ∈ K := by
+    have hvImpl : ∀ q, (killingMatrix L ℂ *ᵥ a) q ∈ K := by
       intro q
-      have h1 : (isKillingDistinct L ℂ *ᵥ a) q = Pi.single q 1 ⬝ᵥ isKillingDistinct L ℂ *ᵥ a := by rw [single_dotProduct, one_mul]
+      have h1 : (killingMatrix L ℂ *ᵥ a) q = Pi.single q 1 ⬝ᵥ killingMatrix L ℂ *ᵥ a := by rw [single_dotProduct, one_mul]
       rw [h1, traceIdentity, Matrix.trace]
       refine K.sum_mem fun j _ => ?_
       rw [Matrix.diag_apply, Matrix.mul_apply]
@@ -1548,7 +1548,7 @@ theorem CardMonoCondition.minpolyEqAevalIdentity_2 (δ : FlipCondition n ℚ) : 
   ext l; rw [Finset.mem_coe, CardMonoCondition.aevalIdentityIffValuationBound, mem_rootSet]
   exact ⟨fun h => h.2, fun h => ⟨minpoly.ne_zero (CardMonoCondition.int δ), h⟩⟩
 
-theorem CardMonoCondition.matrixPos_2 (hy : CardMonoCondition.filterInProof_5 L δ 𝔱) {J : Fin n → ℝ} (hp : J ∈ pts L) : 0 < (CardMonoCondition.matrixInProof_59 δ).card := by
+theorem CardMonoCondition.matrixPos_2 (hy : CardMonoCondition.filterInProof_5 L δ 𝔱) {J : Fin n → ℝ} (hp : J ∈ periodPoints L) : 0 < (CardMonoCondition.matrixInProof_59 δ).card := by
   by_contra h0
   have hm : (CardMonoCondition.matrixInProof_59 δ).card = 0 := by omega
   have hd := CardMonoCondition.mulEqSubring hy.hs
@@ -1586,7 +1586,7 @@ theorem CardMonoCondition.lamNeZero_4 (hy : CardMonoCondition.filterInProof_5 L 
   · exact CardMonoCondition.lamNeOne_2 i (Complex.ext (by simpa using h) (by simpa using h0))
   · exact CardMonoCondition.lamDistinct hy i (Complex.ext (by simpa using h) (by simpa using h0))
 
-theorem CardMonoCondition.comapIffValuation_2 (hy : CardMonoCondition.filterInProof_5 L δ 𝔱) {J : Fin n → ℝ} (hp : J ∈ pts L) :
+theorem CardMonoCondition.comapIffValuation_2 (hy : CardMonoCondition.filterInProof_5 L δ 𝔱) {J : Fin n → ℝ} (hp : J ∈ periodPoints L) :
     Lie.FiniteDimensionalStarCondition (IntermediateField.adjoin ℚ ((minpoly ℚ δ).rootSet ℂ)) := by
   refine ⟨?_, ?_, ?_⟩
   · refine IntermediateField.finiteDimensional_adjoin fun x hx => ?_
@@ -1644,11 +1644,11 @@ theorem posOfNeZeroAbsurd : PolynomialIsIntegralCondition := by
   intro y U t E x 𝔱 δ hT
   obtain ⟨⟨hadm, hcen, hIsRealIff⟩, ⟨hhom, ⟨N, intermediateFieldInProof_132, hDn⟩, hsep, hreg⟩, -⟩ := hT
   have hn : 0 < D.n := Nat.pos_of_ne_zero fun h => hS.1 (funext fun i => absurd i.2 (by omega))
-  have hk : (isKillingDistinct D.L ℚ).det ≠ 0 := detNeZero D.mem
-  have hDetNeZero : (isKillingDistinct D.L ℂ).det ≠ 0 := detNeZero D.mem
+  have hk : (killingMatrix D.L ℚ).det ≠ 0 := detNeZero D.mem
+  have hDetNeZero : (killingMatrix D.L ℂ).det ≠ 0 := detNeZero D.mem
   obtain ⟨inlInr, hdetImpl, A, -, hA, -⟩ := hDn
   have hs : CardMonoCondition.mvPolynomialInProof_2 D.L δ 𝔱 := ⟨hk, hhom.1, hdetImpl, hIsRealIff, hcen, hsep, hreg, hn⟩
-  have hxp : x ∈ pts D.L := connectedComponentIn_subset _ _ hadm.1
+  have hxp : x ∈ periodPoints D.L := connectedComponentIn_subset _ _ hadm.1
   have hfix := CardMonoCondition.aevalEqU hIsRealIff hadm.2.2
   have hu : ∀ l ∈ CardMonoCondition.aevalIdentity_2 δ, ‖l‖ = 1 := fun l hl => by
     obtain ⟨v, hv0Impl, hvImpl⟩ := CardMonoCondition.existsAevalCharpoly δ hl

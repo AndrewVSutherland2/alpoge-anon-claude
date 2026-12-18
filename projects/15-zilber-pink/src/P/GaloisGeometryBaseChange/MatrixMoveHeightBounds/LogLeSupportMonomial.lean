@@ -237,7 +237,7 @@ theorem logLeSupportMonomial {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k
   have hu : ∀ v : Fin k, (Q : ℤ) + ((v : ℕ) : ℤ) ≠ 0 := fun v => by omega
   set s : Finset Nat.Primes := Finset.univ.biUnion fun v : Fin k =>
     (IsCoprimePadicValIntTheory.primesDivisibility (hu v)).toFinset with hs
-  have differentiableOnEqExp : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ =>
+  have argumentInProof_397 : ∀ ℓ : Nat.Primes, 0 ≤ Real.log ℓ := fun ℓ =>
     Real.log_nonneg (by exact_mod_cast ℓ.2.one_lt.le)
   have h2 : ∀ v : Fin k, Real.log Q ≤ ∑ ℓ ∈ s, (padicValInt ℓ ((Q : ℤ) + ((v : ℕ) : ℤ)) : ℝ) * Real.log ℓ := by
     intro v
@@ -251,7 +251,7 @@ theorem logLeSupportMonomial {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k
   have h3 : ∑ ℓ ∈ s, Real.log ℓ * h.A.localImageDefect ℓ (idealMemAdjoin h.ω (BinaryForms.monomialRow ((Q : 𝓞 L), (1 : 𝓞 L)) (d + 1)))
       (h.e _ (E.sections (d + 1))) ≤ h.A.globalImageDefect (idealMemAdjoin h.ω (BinaryForms.monomialRow ((Q : 𝓞 L), (1 : 𝓞 L)) (d + 1)))
       (h.e _ (E.sections (d + 1))) :=
-    Summable.sum_le_tsum s (fun ℓ _ => mul_nonneg (differentiableOnEqExp ℓ) (by rw [ArithmeticGaussianGeometry.toRealIdentity]; exact ENNReal.toReal_nonneg))
+    Summable.sum_le_tsum s (fun ℓ _ => mul_nonneg (argumentInProof_397 ℓ) (by rw [ArithmeticGaussianGeometry.toRealIdentity]; exact ENNReal.toReal_nonneg))
       (ArithmeticGaussianGeometry.summableGtLog hE)
   have hcard : (0 : ℝ) < Fintype.card h.D := by
     haveI : Nonempty h.D := h.ω.index_nonempty
@@ -267,7 +267,7 @@ theorem logLeSupportMonomial {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k
         refine Finset.sum_congr rfl fun ℓ _ => Finset.sum_congr rfl fun v _ => by ring
     _ ≤ ∑ ℓ ∈ s, Real.log ℓ * h.A.localImageDefect ℓ (idealMemAdjoin h.ω (BinaryForms.monomialRow ((Q : 𝓞 L), (1 : 𝓞 L)) (d + 1)))
           (h.e _ (E.sections (d + 1))) :=
-        Finset.sum_le_sum fun ℓ _ => mul_le_mul_of_nonneg_left (h1 ℓ) (differentiableOnEqExp ℓ)
+        Finset.sum_le_sum fun ℓ _ => mul_le_mul_of_nonneg_left (h1 ℓ) (argumentInProof_397 ℓ)
     _ ≤ _ := h3
 
 end LeConsSelfAddConsTheory

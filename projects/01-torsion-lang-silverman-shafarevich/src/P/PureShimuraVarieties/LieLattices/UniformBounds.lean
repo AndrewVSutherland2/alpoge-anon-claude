@@ -27,7 +27,7 @@ structure MatrixIsOpenConvexIsConnectedData (D : Dt) where
   bij : (∀ v ∈ Ω, pt v ∈ D.X ∧ cd (pt v) = v) ∧ ∀ y ∈ D.X, cd y ∈ Ω ∧ pt (cd y) = y ∧ B *ᵥ cd y = D.co D.y₀ y
   analyticAtGtPolynomial : AnalyticOnNhd ℝ pt Ω ∧ ContinuousOn cd D.X
   cr : ∀ v ∈ Ω, ∀ w, fderiv ℝ pt v (I • w) = -(ad D.L ℝ (pt v) *ᵥ fderiv ℝ pt v w)
-  differentiableAtGtTop : ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → AnalyticOnNhd ℂ (fun v => cd (arithmeticAction γ (pt v))) Ω
+  differentiableAtGtTop : ∀ γ, IsAut D.L D.y₀ γ → AnalyticOnNhd ℂ (fun v => cd (arithmeticAction γ (pt v))) Ω
 def ArithmeticActionMvPolynomial {D : Dt} (c : MatrixIsOpenConvexIsConnectedData D) (M : ℕ) (a : D.subMembership M → (Fin c.N → ℂ) → Fin c.N → ℂ) (ρ : D.subMembership M →* FlipCondition D.n ℤ)
     (TotalDegreeValuationSubringCondition matrixInProof_24 : FlipCondition D.n (MvPolynomial (Fin c.N) ℂ)) : Prop := (∀ γ v, a γ v = c.cd (arithmeticAction γ.1 (c.pt v)) ∧ ρ γ = γ.1.1) ∧
   ∀ v, TotalDegreeValuationSubringCondition.map (MvPolynomial.eval v) = D.e2 (c.B *ᵥ v) ∧ matrixInProof_24.map (MvPolynomial.eval v) = D.e2 (-(c.B *ᵥ v))

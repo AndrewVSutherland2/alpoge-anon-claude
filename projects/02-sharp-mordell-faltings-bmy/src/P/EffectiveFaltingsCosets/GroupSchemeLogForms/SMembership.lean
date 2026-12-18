@@ -43,7 +43,7 @@ theorem heightLePow {K : Type} [Field K] [NumberField K] {n : ℕ} (y : Fin n �
     _ ≤ 3 ^ M * (3 * MvPolynomialIsHomogeneousCondition_2) ^ c := by gcongr
     _ = _ := by push_cast; ring
 
-theorem sMembership_14 {Γ : ℕ → ℕ} (hΓ : ValuationCondition Γ) {k : Type} [Field k] [CharZero k] {r : ℕ} {ι ι' : Type}
+theorem sMembership_14 {Γ : ℕ → ℕ} (hΓ : IsGrowthFunction Γ) {k : Type} [Field k] [CharZero k] {r : ℕ} {ι ι' : Type}
     {ρ : ι → MvPolynomial (Fin (r + 1)) k} {ω : LogForms ρ} (G : ω.GroupLaw) (σ : ι' → MvPolynomial (Fin (r + 1)) k)
     {a : ℕ} (hr : r + 1 ≤ a) (F E : Type) [Field F] [Field E] [Algebra k E] [Algebra F E] (D B : ℕ) :
     ∃ s : Finset (G.Point E × AddSubgroup (G.Point E)), s.card ≤ Γ^[9] a * Γ^[9] (D + B) ^ (r + 1) ∧

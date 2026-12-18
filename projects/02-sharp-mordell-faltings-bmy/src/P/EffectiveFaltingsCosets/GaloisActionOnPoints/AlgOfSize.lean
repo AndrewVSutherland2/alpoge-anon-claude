@@ -23,7 +23,7 @@ private theorem injectiveAeval_2 {ν K : Type} [Field K] [CharZero K] {v : ν �
   rw [aeval_map_algebraMap, aeval_map_algebraMap]
   exact hpq
 
-theorem algOfSize_35 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) {K τ ν : Type} [Field K] [CharZero K] [Finite τ]
+theorem algOfSize_35 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) {K τ ν : Type} [Field K] [CharZero K] [Finite τ]
     (y : τ → K) (hy : AlgebraicIndependent ℚ y) (v : ν → K) (hvImpl : AlgebraicIndependent ℚ v) {g m : ℕ}
     (hgm : g ≤ m) (hvs : ∀ t, AlgOfSize m y (v t)) (x : K)
     (hx : AlgOfSize g v x) : AlgOfSize (G^[4] m) y x := by
@@ -41,7 +41,7 @@ theorem algOfSize_35 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEta
     refine hH0 ((optionEquivLeft ℤ ν).injective ?_)
     rw [map_zero]
     exact Polynomial.map_injective φ (injectiveAeval_2 hvImpl) (h.trans (Polynomial.map_zero φ).symm)
-  have hdegImpl : R.natDegree ≤ G m := Polynomial.natDegree_map_le.trans (hQb.1.trans (hgm.trans (hG.valuationStrictBound_2 m).le))
+  have hdegImpl : R.natDegree ≤ G m := Polynomial.natDegree_map_le.trans (hQb.1.trans (hgm.trans (hG.lt_apply m).le))
   have logHeightLeFinrank : R.eval x = 0 := by
     rw [Polynomial.eval_map, ValuationConditionPointCondition.optionEquivLeftEqAeval_4]
     exact hAevalIdentity_5
@@ -58,6 +58,6 @@ theorem algOfSize_35 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEta
     have h := hG.powBoundInProof_33 (i := 1) (b := m) (x := G^[1] m + 2) (y := 2) le_rfl (by omega)
     rw [Function.iterate_one] at h
     nlinarith
-  exact (hG.powBoundInProof_4 h1).trans (hG.powLeSize (by norm_num) le_rfl)
+  exact (hG.powBoundInProof_4 h1).trans (hG.iterate_mono (by norm_num) le_rfl)
 
 end Corollaries.LogCotangent.GPointConditionCondition_3

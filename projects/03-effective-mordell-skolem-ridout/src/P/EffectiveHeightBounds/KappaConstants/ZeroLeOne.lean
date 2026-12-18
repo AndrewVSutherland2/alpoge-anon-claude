@@ -90,7 +90,7 @@ theorem supportHouseLeMul {t : ℕ} (hN : 2 ≤ N) (B : Fin q → Matrix (Fin N)
     (M M₀ : ℤ) (jjImpl : ℕ) (hjj : jjImpl ≤ d) (j₁ j₂ : Fin N) (x : InrCarrierCarrier_2 N q d (kappa5 N t)) :
     supportHouse_4 (mvPolynomialInProof_40 N q d t (𝓞 F) B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ x) ≤ 2 * factorialMaxHouse N q d t B M M₀ := by
   have hH : 1 ≤ maxHouse B := oneLeMaxHouse B
-  have hAevalEqZero : 1 ≤ Real.exp (intLogHeight M) := Real.one_le_exp (valueNonneg_15 M)
+  have argumentInProof_403 : 1 ≤ Real.exp (intLogHeight M) := Real.one_le_exp (valueNonneg_15 M)
   have hExpEqOneLeExp_2 : 1 ≤ Real.exp (intLogHeight M₀) := Real.one_le_exp (valueNonneg_15 M₀)
   have hF1Impl : (1 : ℝ) ≤ N.factorial := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (Nat.factorial_ne_zero N)
   have linkInProof_3 : (N : ℝ) ≤ N.factorial := by exact_mod_cast Nat.self_le_factorial N
@@ -106,10 +106,10 @@ theorem supportHouseLeMul {t : ℕ} (hN : 2 ≤ N) (B : Fin q → Matrix (Fin N)
   have hT0Impl : (0 : ℝ) ≤ kappa20 N q t := Nat.cast_nonneg _
   have coefficientNormInProof : (1 : ℝ) ≤ (kappa20 N q t : ℝ) + 1 := by linarith
   have hMr : Real.exp (intLogHeight M) ^ (kappa5 N t) ≤ Real.exp (intLogHeight M) ^ (kappa5 N t + kappa15 N q t) :=
-    pow_le_pow_right₀ hAevalEqZero (Nat.le_add_right _ _)
+    pow_le_pow_right₀ argumentInProof_403 (Nat.le_add_right _ _)
   have hMg : Real.exp (intLogHeight M) ^ (kappa15 N q t) ≤ Real.exp (intLogHeight M) ^ (kappa5 N t + kappa15 N q t) :=
-    pow_le_pow_right₀ hAevalEqZero (Nat.le_add_left _ _)
-  have hM1 : 1 ≤ Real.exp (intLogHeight M) ^ (kappa5 N t + kappa15 N q t) := one_le_pow₀ hAevalEqZero
+    pow_le_pow_right₀ argumentInProof_403 (Nat.le_add_left _ _)
+  have hM1 : 1 ≤ Real.exp (intLogHeight M) ^ (kappa5 N t + kappa15 N q t) := one_le_pow₀ argumentInProof_403
   have hP : ∀ a₁ a₂ a₃ a₄ a₅ a₆ : ℝ, 0 ≤ a₁ → 0 ≤ a₂ → 0 ≤ a₃ → 0 ≤ a₄ → 0 ≤ a₅ → 0 ≤ a₆ →
       a₁ ≤ N.factorial → a₂ ≤ ((d : ℝ) + 1) ^ (kappa13 N q d t + 1) → a₃ ≤ (kappa20 N q t : ℝ) + 1 →
       a₄ ≤ maxHouse B → a₅ ≤ Real.exp (intLogHeight M) ^ (kappa5 N t + kappa15 N q t) → a₆ ≤ Real.exp (intLogHeight M₀) →

@@ -80,13 +80,13 @@ private theorem surjectiveMultiplicativeZMod (v : IsDedekindDomain.HeightOneSpec
   intro z
   obtain ⟨m, hm⟩ := ZMod.intCast_surjective (Multiplicative.toAdd z)
   obtain ⟨π, hπ⟩ := v.valuation_exists_uniformizer K
-  have hValueNeZero : π ≠ 0 := by
+  have argumentInProof_428 : π ≠ 0 := by
     intro h
     rw [h, map_zero] at hπ
     exact WithZero.zero_ne_coe hπ
-  refine ⟨(Units.mk0 π hValueNeZero) ^ (-m), ?_⟩
+  refine ⟨(Units.mk0 π argumentInProof_428) ^ (-m), ?_⟩
   rw [map_zpow]
-  have h1 : multiplicativeZMod v f (Units.mk0 π hValueNeZero) = Multiplicative.ofAdd ((-1 : ℤ) : ZMod f) := by
+  have h1 : multiplicativeZMod v f (Units.mk0 π argumentInProof_428) = Multiplicative.ofAdd ((-1 : ℤ) : ZMod f) := by
     simp [multiplicativeZMod, hπ, WithZero.log_exp]
   rw [h1, ← ofAdd_zsmul]
   apply Multiplicative.toAdd.injective
@@ -189,13 +189,13 @@ theorem finrankLeLocalIndex (p : Ideal (𝓞 K)) (hp : p.IsMaximal)
         intro h
         rw [h, zero_mul] at hN
         exact sumLeMul hN.symm
-      have differentiableOnEqExp := congrArg WithZero.log hN
-      rw [WithZero.log_mul hny nb] at differentiableOnEqExp
+      have argumentInProof_397 := congrArg WithZero.log hN
+      rw [WithZero.log_mul hny nb] at argumentInProof_397
       have hd : (f : ℤ) ∣ (v.valuation K (Algebra.norm K (y : M))).log := by
         have : (v.valuation K (Algebra.norm K (y : M))).log =
             (v.valuation K (Algebra.norm K (algebraMap (𝓞 M) M a))).log -
             (v.valuation K (Algebra.norm K (algebraMap (𝓞 M) M b))).log := by
-          rw [← differentiableOnEqExp]
+          rw [← argumentInProof_397]
           ring
         rw [this]
         exact dvd_sub uniformPointsSucc dbImpl

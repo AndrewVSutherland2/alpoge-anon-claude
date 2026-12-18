@@ -64,8 +64,8 @@ theorem existsNeZeroLogCondition (L : Type) [Field L] [NumberField L] [IsGalois 
     have := argumentInProof_266 w sc.ω β g Lp m h k Y (q (hEquiv.symm (a₀, a))) ℓ S G wd _ _ hR₀ hb hj₁ hj₁₂ htop
     rw [hI, ht]
     exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PiCongrLeftMGeTheory.mGe_2 (funext fun α => (hqa a α).symm) this
-  have hConstantCoeffEqZero : ∀ μ, 0 ≤ logExp_4 g Lp m ℓ wd μ := valueNonneg_83 g Lp m hLogEqLeTrans wd
-  have hI0 : 0 ≤ I := by rw [hI]; exact integral_nonneg hConstantCoeffEqZero
+  have argumentInProof_407 : ∀ μ, 0 ≤ logExp_4 g Lp m ℓ wd μ := valueNonneg_83 g Lp m hLogEqLeTrans wd
+  have hI0 : 0 ≤ I := by rw [hI]; exact integral_nonneg argumentInProof_407
   have hAI : ((2 ^ h : ℕ) : ℝ) * I ≤
       ∑ α ∈ Finset.range (2 ^ h), g.β * Real.exp (tA α * g.η) + 2 * ((m : ℝ) ^ 2 * wd) := by
     rw [hI, ← setIntegral_eq_integral_of_forall_compl_eq_zero (f := logExp_4 g Lp m ℓ wd) (s := Set.Ioi (0 : ℝ))
@@ -85,10 +85,10 @@ theorem existsNeZeroLogCondition (L : Type) [Field L] [NumberField L] [IsGalois 
       (m : ℝ) * ℓ ^ 2 * (∑ α ∈ Finset.range (2 ^ h), g.β * Real.exp (tA α * g.η) + 2 * ((m : ℝ) ^ 2 * wd)) +
         ((2 ^ h : ℕ) : ℝ) * (4 * ((m : ℝ) ^ 2 * wd)) * (200 * ℓ) ^ infinitePlaceInProof := by
     intro a
-    obtain ⟨hl, hAlgebraMapNeZero, -, -⟩ := hbig _ (containsSpecialLinearLog (hEquiv.symm (a₀, a)))
+    obtain ⟨hl, argumentInProof_405, -, -⟩ := hbig _ (containsSpecialLinearLog (hEquiv.symm (a₀, a)))
     have h1 : Real.log (q (hEquiv.symm (a₀, a))) * (((2 ^ h : ℕ) : ℝ) * I) ≤
         (m : ℝ) * ℓ ^ 2 * (∑ α ∈ Finset.range (2 ^ h), g.β * Real.exp (tA α * g.η) + 2 * ((m : ℝ) ^ 2 * wd)) :=
-      mul_le_mul hl hAI (by positivity) (hAlgebraMapNeZero.trans hl)
+      mul_le_mul hl hAI (by positivity) (argumentInProof_405.trans hl)
     have h2 : ((2 ^ h : ℕ) : ℝ) * (t * (200 * ℓ) ^ infinitePlaceInProof) ≤
         ((2 ^ h : ℕ) : ℝ) * (4 * ((m : ℝ) ^ 2 * wd)) * (200 * ℓ) ^ infinitePlaceInProof := by
       rw [mul_assoc]
@@ -175,7 +175,7 @@ theorem existsNeZeroLogCondition (L : Type) [Field L] [NumberField L] [IsGalois 
   · have hj0 : 0 < g.expInProof_8 Lp := mul_pos g.hValuePos (Real.exp_pos _)
     have ht0Impl : 0 ≤ t := by rw [ht]; positivity
     refine hB2 _ (Finset.sum_nonneg fun a _ => ?_) hBs
-    have hAlgebraMapNeZero := (hbig _ (containsSpecialLinearLog (hEquiv.symm (a₀, a)))).2.1
+    have argumentInProof_405 := (hbig _ (containsSpecialLinearLog (hEquiv.symm (a₀, a)))).2.1
     positivity
   · simpa [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] using cardInProof_134
   · rw [hcard]; exact hN.trans hT

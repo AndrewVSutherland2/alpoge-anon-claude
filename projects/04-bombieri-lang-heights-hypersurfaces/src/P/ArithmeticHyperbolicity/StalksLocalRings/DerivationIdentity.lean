@@ -159,13 +159,13 @@ private theorem aevalMemLocalRing (hloc : LocalRingUnivCondition Y₀ Y g d b₀
     (D : Derivation k K K) (m : Fin n) (hD : ∀ i, D (z i) = if i = m then 1 else 0)
     (hMem_2 : ∀ w ∈ Y.localRingImpl b q, D w ∈ Y.localRingImpl b q) (l' : Fin s) :
     smoothTransitionLog z a m * D (aevalInProof_9 Y₀ g d b₀ l') / aevalInProof_9 Y₀ g d b₀ l ∈ Y.localRingImpl b q := by
-  have rEqZero := aevalNeZero_50 hloc
+  have argumentInProof_438 := aevalNeZero_50 hloc
   have hπ := prodNeZero_10 hloc
   have integerInProof_25 := prodIdentity_114 (a := a) (fun i => (hloc.1 i).2.1) D m hD
   obtain ⟨u, hu, hfu⟩ : ∃ u ∈ Y.localRingImpl b q, aevalInProof_9 Y₀ g d b₀ l' = u * ∏ i, z i ^ a i :=
     ⟨_, hloc.2.2.2.2 l', (div_mul_cancel₀ _ hπ).symm⟩
   obtain ⟨w, hw, hDvdNegIdentity⟩ : ∃ w ∈ Y.localRingImpl b q, ∏ i, z i ^ a i = w * aevalInProof_9 Y₀ g d b₀ l :=
-    ⟨_, hloc.2.2.2.1, (div_mul_cancel₀ _ rEqZero).symm⟩
+    ⟨_, hloc.2.2.2.1, (div_mul_cancel₀ _ argumentInProof_438).symm⟩
   have e : smoothTransitionLog z a m * D (aevalInProof_9 Y₀ g d b₀ l') / aevalInProof_9 Y₀ g d b₀ l =
       ((a m : K) * u + smoothTransitionLog z a m * D u) * w := by
     rw [hfu, D.leibniz, smul_eq_mul, smul_eq_mul]
@@ -218,10 +218,10 @@ private theorem localRingMembership_6 (hloc : LocalRingUnivCondition Y₀ Y g d 
   have hz : ∀ i, z i ≠ 0 := fun i => (hloc.1 i).2.1
   have hzO : ∀ i, z i ∈ Y.localRingImpl b q := fun i => (hloc.1 i).1
   have hAlgebraMapMemO_2 : ∀ y ∈ Y.localRingImpl b q, E y ∈ Y.localRingImpl b q := fun y hy => localRingMembership_12 E hEcImpl hy
-  have rEqZero := aevalNeZero_50 hloc
+  have argumentInProof_438 := aevalNeZero_50 hloc
   have hπ := prodNeZero_10 hloc
   obtain ⟨w, hw, hDvdNegIdentity⟩ : ∃ w ∈ Y.localRingImpl b q, ∏ i, z i ^ a i = w * aevalInProof_9 Y₀ g d b₀ l :=
-    ⟨_, hloc.2.2.2.1, (div_mul_cancel₀ _ rEqZero).symm⟩
+    ⟨_, hloc.2.2.2.1, (div_mul_cancel₀ _ argumentInProof_438).symm⟩
   have hfl : aevalInProof_9 Y₀ g d b₀ l ∈ submoduleChart_2 Y₀ Y g d b₀ b := Submodule.subset_span ⟨l, rfl⟩
   have h1 : E (∏ i, z i ^ a i) / ∏ i, z i ^ a i ∈ Y.localRingImpl b q := by
     have e : E (∏ i, z i ^ a i) = E w * aevalInProof_9 Y₀ g d b₀ l + w * E (aevalInProof_9 Y₀ g d b₀ l) := by
@@ -306,7 +306,7 @@ theorem derivationIdentity_29 (hK : HasTrdeg k K n) (hloc : LocalRingUnivConditi
           simp only [Derivation.smul_apply, smul_eq_mul, MulMemClass.coe_mul]; ring
         rw [e]
         exact mul_mem t₂.2 (h₁ i)
-      have rEqZero := aevalNeZero_50 hloc
+      have argumentInProof_438 := aevalNeZero_50 hloc
       rw [hvImpl, derivationCarrier, Fin.cons_succ, Prod.smul_mk]
       refine submoduleChartIffChart_5.mpr ⟨hE, submoduleChartMembership _ hE fun l' => ?_, ?_⟩
       · have e : (((t₁ * t₂ : Y.chartImpl b) : K) • smoothTransitionLog z a m • D m) (aevalInProof_9 Y₀ g d b₀ l') =

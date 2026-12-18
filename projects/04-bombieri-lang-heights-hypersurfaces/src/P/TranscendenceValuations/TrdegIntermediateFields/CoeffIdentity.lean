@@ -11,8 +11,8 @@ open Fintype (card)
 open scoped Classical
 
 theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendental) (inlEqElim : UniformPoints.C.CharZeroMulIdentityCondition) (ext : UniformPoints.C.PtsMatrixCondition) (mvPolynomialEqT : UniformPoints.C.CardAlgOfSizeCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) : UniformPoints.C.CardConditionCardCondition := by
-  intro d B hp k K _ _ _ _ fg σ _ _ z D isHomogeneousIdentity _ Θ b w finsuppStrictBound algebraMapIdentity_5 cs hValueNeZero_37 kl tb
-  obtain ⟨μ, valueNeZero_2, μ1, μ2, hAbsLeIdentity_4⟩ : ∃ μ : ValuationSubring K → ℕ, (∀ O, (∀ o, b o ∈ O) → 0 < μ O ∧ μ O ≤ w) ∧ (∀ O, ¬ (∀ o, b o ∈ O) → μ O = 0) ∧
+  intro d B hp k K _ _ _ _ fg σ _ _ z D isHomogeneousIdentity _ Θ b w argumentInProof_399 algebraMapIdentity_5 cs hValueNeZero_37 kl tb
+  obtain ⟨μ, argumentInProof_443, μ1, μ2, hAbsLeIdentity_4⟩ : ∃ μ : ValuationSubring K → ℕ, (∀ O, (∀ o, b o ∈ O) → 0 < μ O ∧ μ O ≤ w) ∧ (∀ O, ¬ (∀ o, b o ∈ O) → μ O = 0) ∧
       (∀ O, (∀ o, b o ∈ O) → BoundedByJacobianPow D O 1 Θ 1 → μ O = 1) ∧ ∀ O, (∀ o, b o ∈ O) → ¬ BoundedByJacobianPow D O 1 Θ 1 → μ O = w :=
     ⟨fun O => if ∀ o, b o ∈ O then if BoundedByJacobianPow D O 1 Θ 1 then 1 else w else 0, fun O q => by simp only [if_pos q]; split_ifs <;> omega, fun O q => if_neg q,
       fun O q q' => (if_pos q).trans (if_pos q'), fun O q q' => (if_pos q).trans (if_neg q')⟩
@@ -34,8 +34,8 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
   choose T T1 T2Impl using surjectiveEqTop σ uniformBounds fg
   obtain ⟨O, u, i, A, m, t₀, m0, hSmallIdentity_4, nb, subalgebraExpSym, hμ, hMoveSmoothHypersurfaces, wittVector_6⟩ := selImpl k K fg σ z D isHomogeneousIdentity (Option σ) b μ w w (card σ + 1) T singleMembership (fun O => by
       by_cases q : ∀ o, b o ∈ O
-      · rw [if_pos q]; exact valueNeZero_2 O q
-      · rw [if_neg q]; exact μ1 O q) ⟨finsuppStrictBound, _, b none * Θ ^ w, tb, mul_ne_zero b0Impl (pow_ne_zero _ hValueNeZero_37), by
+      · rw [if_pos q]; exact argumentInProof_443 O q
+      · rw [if_neg q]; exact μ1 O q) ⟨argumentInProof_399, _, b none * Θ ^ w, tb, mul_ne_zero b0Impl (pow_ne_zero _ hValueNeZero_37), by
       rintro _ (rfl | ⟨i, rfl⟩)
       · rw [mul_one]; exact gb none
       · rw [mul_right_comm, mul_div_cancel₀ _ b0Impl]; exact gb (some i)⟩ (by_contra fun q => tb.1.transcendental i₀ (mem_algebraicClosure_iff.1 (div_mem
@@ -134,8 +134,8 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
     rw [← G2, mul_pow, div_pow]
     field_simp)
   refine ⟨N, inlInr_2, by rw [← matrixInProof_52]; nlinarith, fun j => x j / (u i * (Θ / evalInProof D u)) ^ N, isTranscendenceBasisInProof_21 isHomogeneousIdentity.tb lo coeffEqSupport (i := i) ?_ ty.1 fun j => ?_, fun U d j l => ⟨fun π p => ?_, fun q => ?_⟩⟩
-  · obtain ⟨o, q⟩ := not_forall.1 fun q => (valueNeZero_2 O q).1.ne' hSmallIdentity_4
-    have := ((uniformBounds_2 k K fg σ u E submoduleZMod O comapInProof).2.1 u i _ _ _ natDegreeBound un).1 ((ch O _ _ _).1 (idealMemAdjoin un ((cardIdentity_14 finsuppStrictBound).2.2.2 w finsuppStrictBound) (kl o O comapInProof _ un) (not_le.1 ((O.valuation_le_one_iff _).not.2 q)).le))
+  · obtain ⟨o, q⟩ := not_forall.1 fun q => (argumentInProof_443 O q).1.ne' hSmallIdentity_4
+    have := ((uniformBounds_2 k K fg σ u E submoduleZMod O comapInProof).2.1 u i _ _ _ natDegreeBound un).1 ((ch O _ _ _).1 (idealMemAdjoin un ((cardIdentity_14 argumentInProof_399).2.2.2 w argumentInProof_399) (kl o O comapInProof _ un) (not_le.1 ((O.valuation_le_one_iff _).not.2 q)).le))
     rw [valuationLeOne_11 submoduleZMod, map_one, pow_one, pow_one, mul_one] at this
     rw [map_div₀, x2Impl, one_lt_div₀ (valuationPos valueNeZero_6), map_pow, map_mul]
     exact pow_lt_one₀ zero_le ((mul_le_of_le_one_right' this).trans_lt un.2.1) inlInr_2.ne'
@@ -150,5 +150,5 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
   · exact boundedByJacobianPow_mul_pow_of_le p (fa j U d π p) (by rw [Pi.zero_apply, ceilDiv_zero]; exact Nat.sub_le _ _)
   · obtain ⟨π, p⟩ := valuationIdentity_2 d.1
     have := fa j U d π p
-    rwa [argumentInProof_195 U (μ2 U q (idealMemAdjoin p ((cardIdentity_14 inlInr_2).2.2.2 _ (hElimIdentity_37 U fun e => (valueNeZero_2 U q).1.ne' (e ▸ hSmallIdentity_4))) this l)), (cardIdentity_14 inlInr_2).1, Nat.sub_self, pow_zero, mul_one] at this
+    rwa [argumentInProof_195 U (μ2 U q (idealMemAdjoin p ((cardIdentity_14 inlInr_2).2.2.2 _ (hElimIdentity_37 U fun e => (argumentInProof_443 U q).1.ne' (e ▸ hSmallIdentity_4))) this l)), (cardIdentity_14 inlInr_2).1, Nat.sub_self, pow_zero, mul_one] at this
 end UniformPoints.RangeSubsetIffTowerTopOfSubalgebraTheory.C

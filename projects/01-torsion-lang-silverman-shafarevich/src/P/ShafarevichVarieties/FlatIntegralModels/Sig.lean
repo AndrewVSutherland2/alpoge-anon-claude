@@ -285,7 +285,7 @@ lemma moveInProof_7 (constantCoeffEqAdd : SmoothHypersurfaces.MvPolynomialIsHomo
       exact Finset.sum_congr rfl fun _ _ => by ring
     rw [eq]
     exact sum_mem fun l _ => I.mul_mem_left _ (hUI m' l)
-  obtain ⟨pairIdentity, rEqZero, hPairIdentityCompat⟩ := hI E G' hG compat
+  obtain ⟨pairIdentity, argumentInProof_438, hPairIdentityCompat⟩ := hI E G' hG compat
   have hl : ∀ l, h l - y l ^ e * pairIdentity ∈ I := fun l => by
     rw [← hs]
     show ∀ m, ∃ u : ℕ, X m ^ u * (h l - y l ^ e * pairIdentity) ∈ I
@@ -295,7 +295,7 @@ lemma moveInProof_7 (constantCoeffEqAdd : SmoothHypersurfaces.MvPolynomialIsHomo
         (X m ^ E * h l - y l ^ e * G' m) + y l ^ e * (G' m - X m ^ E * pairIdentity) := by ring
     rw [eq]
     exact I.add_mem (hUI m l) (I.mul_mem_left _ (hPairIdentityCompat m))
-  refine ⟨SmoothHypersurfaces.subst g.val pairIdentity, (constantCoeffEqAdd N A pairIdentity).2.2.1 g.val 1 rEqZero, fun l => ?_⟩
+  refine ⟨SmoothHypersurfaces.subst g.val pairIdentity, (constantCoeffEqAdd N A pairIdentity).2.2.1 g.val 1 argumentInProof_438, fun l => ?_⟩
   have e1 : SmoothHypersurfaces.subst g⁻¹.val (gg l - X l ^ e * SmoothHypersurfaces.subst g.val pairIdentity) = h l - y l ^ e * pairIdentity := by
     rw [hh l, hy l]
     conv_rhs => rw [← smoothHypersurfacesEqF_2 constantCoeffEqAdd g pairIdentity]

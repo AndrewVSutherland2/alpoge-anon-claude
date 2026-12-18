@@ -35,7 +35,7 @@ theorem hexactHcount : PrimeConditionCondition_19 := by
   refine ⟨c / (2 * Real.log a), by positivity, a ^ (N₀ + 1), fun X hX => ?_⟩
   have hN : N₀ + 1 ≤ Nat.log a X := Nat.le_log_of_pow_le (by omega) hX
   have hClosedBallMembership : X ≠ 0 := (Nat.pos_of_ne_zero (by positivity)).trans_le hX |>.ne'
-  have differentiableOnEqExp : Real.log X < (Nat.log a X + 1) * Real.log a := by
+  have argumentInProof_397 : Real.log X < (Nat.log a X + 1) * Real.log a := by
     rw [← Nat.cast_succ, ← Real.log_pow]
     exact Real.log_lt_log (by positivity) (by exact_mod_cast Nat.lt_pow_succ_log_self (by omega) X)
   have hcard := primeLeRange hexact ha (Nat.pow_log_le_self a hClosedBallMembership)

@@ -64,9 +64,9 @@ theorem primrecGtRange (h : ∀ i, P.map (τ i) * X = Y i * P.map (τ i)) {v : M
     sum_const_zero]
 end
 include hτ in
-theorem subalgebraInProof_8.instValuationSubringMax (g : subalgebraInProof_8 D₀ D ι ω ε G) : v ⬝ᵥ PureShimura.isKillingDistinct D.L ℝ *ᵥ v = ∑ i, (G.map (τ i) *ᵥ v) ⬝ᵥ PureShimura.isKillingDistinct D₀.L ℝ *ᵥ G.map (τ i) *ᵥ v ∧
+theorem subalgebraInProof_8.instValuationSubringMax (g : subalgebraInProof_8 D₀ D ι ω ε G) : v ⬝ᵥ PureShimura.killingMatrix D.L ℝ *ᵥ v = ∑ i, (G.map (τ i) *ᵥ v) ⬝ᵥ PureShimura.killingMatrix D₀.L ℝ *ᵥ G.map (τ i) *ᵥ v ∧
     instValuationSubringMax D (aevalIff_2 ι y₀) v = ∑ i, instValuationSubringMax D₀ y₀ (G.map (τ i) *ᵥ v) := by
-  have k : ∀ D : Dt, PureShimura.isKillingDistinct D.L ℝ = matrixInProof_6 (PureShimura.isKillingDistinct D.L ℚ) := fun D => Matrix.ext fun _ _ => (Rat.cast_intCast _).symm
+  have k : ∀ D : Dt, PureShimura.killingMatrix D.L ℝ = matrixInProof_6 (PureShimura.killingMatrix D.L ℚ) := fun D => Matrix.ext fun _ _ => (Rat.cast_intCast _).symm
   refine ⟨by simpa only [mul_one, k, g.isKillingDistinct] using matrixIdentity_920 hτ (X := 1) (Y := fun _ => 1) (by simp) v v, ?_⟩
   simp only [InvariantKernel.instValuationSubringMax, Dt.summableGtExp, ← mul_neg, k, g.isKillingDistinct]
   refine matrixIdentity_920 hτ (fun i => ?_) v v
@@ -176,8 +176,8 @@ variable {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m �
   (ht : ∀ i, (mvPolynomialInProof_5 F (t₀ i), t i) ∈ subalgebraInProof_9 G ∧ Commute (mvPolynomialInProof_5 F (t₀ i)) ε) (f₀ : ∀ i, aevalIff_2 (t₀ i) y₀ = y₀)
 include hτ he ht f₀
 theorem mvPolynomialIffAeval {q : ℝ} {i} (h : ∀ k, ∀ u ∈ D₀.pp (mvPolynomialEqAeval ε G y₀ (τ k) y), aevalIff_2 (t₀ i) u = u →
-    (elimCard_3 ρ₀ u ^ 2 * matrixInProof_6 (e₀ i)).trace = q * (u ⬝ᵥ isKillingDistinct D₀.L ℝ *ᵥ u)) (m : v ∈ D.pp y) (f : aevalIff_2 (t i) v = v) :
-    (elimCard_3 ρ v ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) := by
+    (elimCard_3 ρ₀ u ^ 2 * matrixInProof_6 (e₀ i)).trace = q * (u ⬝ᵥ killingMatrix D₀.L ℝ *ᵥ u)) (m : v ∈ D.pp y) (f : aevalIff_2 (t i) v = v) :
+    (elimCard_3 ρ v ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) := by
   rw [V.trdegEqM hτ p g (he i) (p.inv i).2.2.2.2.2.1, (g.instValuationSubringMax hτ (y₀ := y₀)).1, mul_sum]
   exact sum_congr rfl fun k _ => h k _ (g.pp _ m) (aevalIffIdentity_24 _ (ht i) (f₀ i) f).1
 theorem evalEqZero {σ : F →+* ℝ} (n : σ j < 0) {z} (hz : ∀ i, P.map (τ i) * z = z₀ * P.map (τ i)) (matrixInProof_62 : z ∈ Algebra.adjoin ℝ {matrixInProof_6 a})

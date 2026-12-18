@@ -172,13 +172,13 @@ theorem letIToAlgebra_6 : ValuationNumberFieldCondition := by
   letI : Algebra E F := φ.toAlgebra
   haveI := w.isPrime
   obtain ⟨y, hy, hy0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot w.ne_bot
-  let finsuppStrictBound : HeightOneSpectrum (𝓞 E) :=
+  let argumentInProof_399 : HeightOneSpectrum (𝓞 E) :=
     { asIdeal := w.asIdeal.under (𝓞 E)
       isPrime := Ideal.comap_isPrime _ _
       ne_bot := Ideal.comap_ne_bot_of_integral_mem hy0 hy (Algebra.IsIntegral.isIntegral y) }
-  haveI : w.asIdeal.LiesOver finsuppStrictBound.asIdeal := Ideal.over_under w.asIdeal
-  obtain ⟨hc, -, hx⟩ := OverUnderComapNeBotOfIntegralMemTheory.asIdealEqIdeal_5 finsuppStrictBound w
-  exact ⟨finsuppStrictBound, _, hc, hx⟩
+  haveI : w.asIdeal.LiesOver argumentInProof_399.asIdeal := Ideal.over_under w.asIdeal
+  obtain ⟨hc, -, hx⟩ := OverUnderComapNeBotOfIntegralMemTheory.asIdealEqIdeal_5 argumentInProof_399 w
+  exact ⟨argumentInProof_399, _, hc, hx⟩
 
 theorem letIToAlgebra_12 : SubalgebraValuationCondition_2 := by
   intro E F _ _ _ _ φ v

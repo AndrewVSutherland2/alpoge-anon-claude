@@ -41,12 +41,12 @@ theorem cardLePow_94 (E : LocalResolutionData L) {q : ℕ} (hq0Impl : 0 < q) (hq
     exact Real.log_le_log (pow_pos (by linarith) _) E.pow_le
   have hCardEqBy_3 : Real.log E.Z ≤ E.Z - 1 := Real.log_le_sub_one_of_pos hZ0
   have hLogEqLogNonneg_52 : 0 ≤ Real.log E.Z := Real.log_nonneg hZ1
-  have hConstantCoeffEqZero_2 : (0 : ℝ) < q := by exact_mod_cast hq0Impl
+  have argumentInProof_408 : (0 : ℝ) < q := by exact_mod_cast hq0Impl
   have hqt : (q : ℝ) ≤ (E.top : ℝ) := by exact_mod_cast hq
   have htop : Real.log (E.top : ℝ) = (⌈E.Z ^ 5⌉₊ : ℝ) * Real.log (E.P : ℝ) := by
     rw [LocalResolutionData.top, Nat.cast_pow, Real.log_pow]
   have hceil : (⌈E.Z ^ 5⌉₊ : ℝ) ≤ E.Z ^ 5 + 1 := (Nat.ceil_lt_add_one (by positivity)).le
-  have hl : Real.log q ≤ Real.log (E.top : ℝ) := Real.log_le_log hConstantCoeffEqZero_2 hqt
+  have hl : Real.log q ≤ Real.log (E.top : ℝ) := Real.log_le_log argumentInProof_408 hqt
   have hD0 : (0 : ℝ) ≤ Fintype.card E.w.D := Nat.cast_nonneg _
   have hValueNonneg_30 : 0 ≤ Real.log (E.P : ℝ) := Real.log_nonneg hP1
   calc (Fintype.card E.w.D : ℝ) * Real.log q

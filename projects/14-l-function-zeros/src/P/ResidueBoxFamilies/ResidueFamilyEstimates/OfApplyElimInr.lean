@@ -115,7 +115,7 @@ theorem matrixEqZero_175 {X : Type*} [MetricSpace X] [RadialMetricAction X] (p :
   rw [matrixIdentity, matrixEqZero_128]
 
 theorem existsAddNonnegMatrixIdentity (hon : ∀ i, (Y i).IsSupportedOn I) (anti : Antitone Y) (adjoinLeSubmodule : ∀ i, n ≤ i → Y i = Y n) :
-    ∃ 𝒦 : Set A.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ ∀ i, A.F (PartitionPath.F (Y i)) ∈ 𝒦 := by
+    ∃ 𝒦 : Set A.M.F, IsPairingAdditiveCone 𝒦 ∧ ∀ i, A.F (PartitionPath.F (Y i)) ∈ 𝒦 := by
   have prodIdentityIdentity_2 : ∀ {w v : Fin (n + 1) → ℝ}, (∀ k, 0 ≤ w k) → (∀ k, 0 ≤ v k) →
       ofApplyElimInr A Y n w ⊞₂ ofApplyElimInr A Y n v = ofApplyElimInr A Y n (w + v) := by
     intro w v hw hvImpl

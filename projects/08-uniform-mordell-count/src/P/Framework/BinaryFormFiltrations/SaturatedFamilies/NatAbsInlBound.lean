@@ -110,7 +110,7 @@ theorem integralIdentity_12 (z : M.F) : 𝔟.isIntegralToSubring g z = ∫ θ in
     exact this.trans (mul_le_mul_of_nonneg_left (addBound_378 z hθ n) (Real.sqrt_nonneg _))
 
 theorem matrixIdentity_317 {z : M.F} (h₀ : ∀ a ≤ 0, z.step a = ⊤) (h₁ : ∀ a > 1, z.step a = ⊥) :
-    𝔟.isIntegralToSubring g z = conePairing (L2Filtration.ofLatticeElement (𝔟.fiber (onePointMatrix g))) z := by
+    𝔟.isIntegralToSubring g z = conePairing (L2Filtration.ofLatticeElement (𝔟.fiber (firstRowKernelVector g))) z := by
   have hz : z.LowStepFtopData (1 : ℕ) := ⟨fun a ha => h₀ a (by simp at ha; linarith), fun a ha => h₁ a (by simpa using ha)⟩
   rw [𝔟.stepIdentity_47 hg hz, L2Filtration.stepIdentity_3, Nat.cast_one, sub_self,
     intervalIntegral.integral_of_le zero_le_one]
@@ -138,7 +138,7 @@ theorem SaturatedFiltration.integrableEqStep_2 (c : SaturatedFiltration M) {g : 
       (conePairing (L2Filtration.ofLatticeElement ((c.supportMemIdeal g hg q).step a)) (subInProof_25 0 q) - if a ≤ 0 then (subInProof_25 (0 : M.F) q).firstMoment else 0) := by
     intro a
     rw [SaturatedFamily.matrixInProof_209, matrixIdentity, matrixIdentity (subInProof_25 0 q), ← mean]
-    change _ = conePairing (L2Filtration.ofLatticeElement ((c.step a).supportMemIdeal g q)) _ - _ - (conePairing (L2Filtration.ofLatticeElement ((c.step a).supportMemIdeal g q)) _ - _)
+    change _ = conePairing (L2Filtration.ofLatticeElement ((c.step a).truncComap g q)) _ - _ - (conePairing (L2Filtration.ofLatticeElement ((c.step a).truncComap g q)) _ - _)
     split_ifs <;> ring
   simp only [e]
   refine ⟨(L2Filtration.integrableGtStep_2 _ _).sub (L2Filtration.integrableGtStep_2 _ _), ?_⟩

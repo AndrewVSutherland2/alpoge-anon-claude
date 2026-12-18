@@ -115,8 +115,8 @@ open CorollariesLogCotangentCondition_13 in
 theorem lawValuationCondition : CorollariesLogCotangentCondition_13 := by
   intro hconvInProof hT G G' hJImpl arithmeticSubmoduleMatrix_88 cardCondition_61 modelCondition_11 S hΛ K _ _ o ζ hζ g m n θ ρ₁ law hθ hex hmn hSizeLePow hdefImpl hLogEqS hls hPowEqMatrix
   classical
-  have hG : ValuationCondition G := hJImpl.1
-  have liftInProof_39 : Lift G G' := ClosedConditionDimCondition.lift (i := 0) hJImpl
+  have hG : IsGrowthFunction G := hJImpl.1
+  have liftInProof_39 : Lift G G' := JumpLift.lift (i := 0) hJImpl
   have hint : ∀ {L : Type} [Field L] (y : Fin (S.r + 1) → L), y ≠ 0 → Interior S.ω.Λ y := fun y hy => by
     obtain ⟨b, hb⟩ := Function.ne_iff.1 hy
     exact ⟨b, hΛ b, hb⟩
@@ -148,13 +148,13 @@ theorem lawValuationCondition : CorollariesLogCotangentCondition_13 := by
   obtain ⟨c', hHcRow, hLogHeightBound, framesInProof_11⟩ :=
     logValueDistinct c (G g) ((A : ℝ) ^ (A + 13)) (by positivity) (fun i b l => (hcb i b l).1) hc1
   set g₂ := G^[5] g with hg₂
-  have frameInProof_4 : A ≤ G^[4] g := hG.powLeSize (by norm_num) le_rfl
+  have frameInProof_4 : A ≤ G^[4] g := hG.iterate_mono (by norm_num) le_rfl
   have hexpImpl : A + A + 15 ≤ G^[4] g := by
-    have h1 : A + A ≤ G^[3] g := hG.add_memInProof (i := 2) le_rfl le_rfl
+    have h1 : A + A ≤ G^[3] g := hG.add_le_iterate_succ (i := 2) le_rfl le_rfl
     have h2 : 15 ≤ G^[3] g := le_trans (by norm_num) (hG.up (hG.powBoundInProof_7 g) (by norm_num : 2 ≤ 3))
-    exact hG.add_memInProof (i := 3) h1 h2
-  have hpowImpl : A ^ (A + A + 15) ≤ g₂ := hG.derivIdealSheafIterate_pow_le (i := 4) frameInProof_4 hexpImpl
-  have hLeRflIdentity_27 : A ≤ g₂ := hG.powLeSize (by norm_num) le_rfl
+    exact hG.add_le_iterate_succ (i := 3) h1 h2
+  have hpowImpl : A ^ (A + A + 15) ≤ g₂ := hG.pow_le_iterate_succ (i := 4) frameInProof_4 hexpImpl
+  have hLeRflIdentity_27 : A ≤ g₂ := hG.iterate_mono (by norm_num) le_rfl
   have hCoeffHeightIdentity : ∀ i b l, coeffHeight (c' i b l) ≤ g₂ := fun i b l => by
     refine (hLogHeightBound i b l).trans ?_
     have hr2Impl : ((S.r + 2 : ℕ) : ℝ) ≤ A := by exact_mod_cast (by omega : S.r + 2 ≤ A)

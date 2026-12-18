@@ -49,7 +49,7 @@ theorem zModGtDepth {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRep
   intro P hP
   obtain ⟨k₀⟩ : Nonempty κ := Fintype.card_pos_iff.1 (by omega)
   obtain ⟨hm1, hmn, g, invLeInv, -, -⟩ := hS k₀
-  have hMvPolynomialEqZero_2 : P ∈ w.submoduleAddSubmonoid := invLeInv.2.2.1.2.1 hP
+  have argumentInProof_415 : P ∈ w.submoduleAddSubmonoid := invLeInv.2.2.1.2.1 hP
   rw [UltrafilterTendstoAtTopRepData.depthEqM hm1 hmn]
   have hT := sc.tEqLeSelfPowLe
   have hT0Impl : 0 < sc.T := by linarith
@@ -96,7 +96,7 @@ theorem zModGtDepth {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRep
     have : ((((P : ℕ) ^ m) : ℕ) : ℝ) / q' ≤ 1 := hPowEqLeCeil_3.trans (hMulBound_29.trans (by linarith))
     rw [div_le_one hCastPosIdentity_2] at this
     exact_mod_cast this
-  obtain ⟨E', hZModConditionEqBy, hind, hJImpl, idealSpan_49⟩ := PushNegIndepTheory.zModLePow_3 w hMvPolynomialEqZero_2 (n := m) (q := ((P : ℕ) ^ m * (q / (P : ℕ) ^ m)))
+  obtain ⟨E', hZModConditionEqBy, hind, hJImpl, idealSpan_49⟩ := PushNegIndepTheory.zModLePow_3 w argumentInProof_415 (n := m) (q := ((P : ℕ) ^ m * (q / (P : ℕ) ^ m)))
     (q' := q') (Or.inl (Dvd.intro _ rfl)) hDepthIdentity X submoduleExpIdentity_34 hU'
   have hCardEqBy_65 : 8 * (Fintype.card w.D : ℝ) ≤ sc.T := by
     linarith [mul_le_mul_of_nonneg_right hk1Impl (show (0 : ℝ) ≤ 8 * Fintype.card w.D by positivity)]
@@ -164,19 +164,19 @@ theorem zModGtDepth {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRep
     obtain ⟨-, -, g', -, -, hBoxConditionGtAlgebraMap⟩ := hS i.1
     exact (hBoxConditionGtAlgebraMap i.2).2.2 j μ
   have hYIdentity_2 : ∀ k l τ, k ≠ l → rangeIoi m (S k τ) (S l τ) = 0 := by
-    intro k l τ existsDenCast
-    have h0 := hdisj k l existsDenCast
+    intro k l τ argumentInProof_398
+    have h0 := hdisj k l argumentInProof_398
     unfold rangeIoi_5 at h0
     exact (Finset.sum_eq_zero_iff_of_nonneg (fun τ _ => valueNonneg_60 _ _ _)).1 h0 τ (Finset.mem_univ _)
-  have hConeIdentity_15 : ∀ k l τ, k ≠ l → ZeroFreeHalfPlane.Cone.cardEqT (P : ℕ) m (S k τ) (S l τ) = 0 := fun k l τ existsDenCast => by
+  have hConeIdentity_15 : ∀ k l τ, k ≠ l → ZeroFreeHalfPlane.Cone.cardEqT (P : ℕ) m (S k τ) (S l τ) = 0 := fun k l τ argumentInProof_398 => by
     rw [ZeroFreeHalfPlane.coneIdentity_8 w.window_spec (le_refl _) 
       (ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.IsGaloisDistTriangleTheory.DepthLeSqrtOfSqLeTheory.oneStrictBound_22 hc (hS k) hP τ)
       (ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.IsGaloisDistTriangleTheory.DepthLeSqrtOfSqLeTheory.oneStrictBound_22 hc (hS l) hP τ)]
-    exact hYIdentity_2 k l τ existsDenCast
+    exact hYIdentity_2 k l τ argumentInProof_398
   have hInfinitePlaceIdentity : IsUniformLocal (fun o i => E' i o) := by convert hZModConditionEqBy.1
-  have hclosedInProof_3 := AuxInsertEraseTheory.distIdentity_11 w hMvPolynomialEqZero_2 (fun i : κ × (L ≃ₐ[ℚ] L) => S i.1 i.2) hIsSaturatedIdentity hle1 (fun i => h01Impl i.1 i.2) hConeIdentity_15 (ExportDependsOnTheory.submoduleHASubmodule (MulSemiringActionRightInvTheory.submoduleGt_31 w X submoduleExpIdentity_34 hU')) E' hInfinitePlaceIdentity hind
+  have hclosedInProof_3 := AuxInsertEraseTheory.distIdentity_11 w argumentInProof_415 (fun i : κ × (L ≃ₐ[ℚ] L) => S i.1 i.2) hIsSaturatedIdentity hle1 (fun i => h01Impl i.1 i.2) hConeIdentity_15 (ExportDependsOnTheory.submoduleHASubmodule (MulSemiringActionRightInvTheory.submoduleGt_31 w X submoduleExpIdentity_34 hU')) E' hInfinitePlaceIdentity hind
     (fun (i : κ × (L ≃ₐ[ℚ] L)) (z : κ → expIdentity w.D ((P : ℕ) ^ m * (q / (P : ℕ) ^ m))) => w.fractionRingAlgebraMap P m (i.2 • ZeroFreeHalfPlane.Field.lieLeNorm (w.linearIndependentMemSubmodule 1) (z i.1))) hJImpl
-  have hIp := AuxInsertEraseTheory.matrixEqZero_41 w hMvPolynomialEqZero_2 (fun i : κ × (L ≃ₐ[ℚ] L) => S i.1 i.2) hIsSaturatedIdentity hle1 (fun i => h01Impl i.1 i.2) hConeIdentity_15 (ExportDependsOnTheory.submoduleHASubmodule (MulSemiringActionRightInvTheory.submoduleGt_31 w X submoduleExpIdentity_34 hU')) E' hInfinitePlaceIdentity
+  have hIp := AuxInsertEraseTheory.matrixEqZero_41 w argumentInProof_415 (fun i : κ × (L ≃ₐ[ℚ] L) => S i.1 i.2) hIsSaturatedIdentity hle1 (fun i => h01Impl i.1 i.2) hConeIdentity_15 (ExportDependsOnTheory.submoduleHASubmodule (MulSemiringActionRightInvTheory.submoduleGt_31 w X submoduleExpIdentity_34 hU')) E' hInfinitePlaceIdentity
     hind (fun (i : κ × (L ≃ₐ[ℚ] L)) (z : κ → expIdentity w.D ((P : ℕ) ^ m * (q / (P : ℕ) ^ m))) => w.fractionRingAlgebraMap P m (i.2 • ZeroFreeHalfPlane.Field.lieLeNorm (w.linearIndependentMemSubmodule 1) (z i.1))) hJImpl
   refine ⟨fun i o => E' ((), i.2) o + w.fractionRingAlgebraMap P m (i.2 • ZeroFreeHalfPlane.Field.lieLeNorm (w.linearIndependentMemSubmodule 1) (w.submoduleSubfieldZMod 1 (submoduleExpIdentity_34 i.1) (fun o' => -w.submoduleInProof_5 1 X o') o)),
     E', ?_, ?_, ?_, ?_⟩
@@ -191,17 +191,17 @@ theorem zModGtDepth {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRep
       linarith [mul_le_mul_of_nonneg_left hEquivIdentity_4 he0.le]
   · refine (matrixDist_3 _ _ _ hIp).trans ?_
     have hnb := spanLeCard w P (fun i : κ × (L ≃ₐ[ℚ] L) => S i.1 i.2) hIsSaturatedIdentity hle1 _ hJImpl
-    have differentiableOnEqExp : (m : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ sc.T := by
+    have argumentInProof_397 : (m : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ sc.T := by
       obtain ⟨-, hPY⟩ := sc.existsComputableEffectiveCase P hP
       have hP1 : (1 : ℝ) ≤ ((P : ℕ) : ℝ) := by exact_mod_cast P.2.pos
-      have hAlgebraMapNeZero : 0 ≤ Real.log ((P : ℕ) : ℝ) := Real.log_nonneg hP1
+      have argumentInProof_405 : 0 ≤ Real.log ((P : ℕ) : ℝ) := Real.log_nonneg hP1
       have hLLeY : Real.log ((P : ℕ) : ℝ) ≤ Real.log sc.Y := Real.log_le_log (by linarith) hPY
       have hmn' : (m : ℝ) ≤ sc.n := by exact_mod_cast hmn
       calc (m : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ sc.n * Real.log ((P : ℕ) : ℝ) :=
-            mul_le_mul_of_nonneg_right hmn' hAlgebraMapNeZero
+            mul_le_mul_of_nonneg_right hmn' argumentInProof_405
         _ ≤ sc.n * Real.log sc.Y := mul_le_mul_of_nonneg_left hLLeY (by positivity)
         _ ≤ sc.T := sc.hLogLeT
-    have hsq : Real.sqrt ((m : ℝ) * Real.log ((P : ℕ) : ℝ)) ≤ Real.sqrt sc.T := Real.sqrt_le_sqrt differentiableOnEqExp
+    have hsq : Real.sqrt ((m : ℝ) * Real.log ((P : ℕ) : ℝ)) ≤ Real.sqrt sc.T := Real.sqrt_le_sqrt argumentInProof_397
     have hcard2 : (Fintype.card (κ × (L ≃ₐ[ℚ] L)) : ℝ) = Fintype.card κ * Fintype.card w.D := by
       rw [Fintype.card_prod, Nat.cast_mul, CardEqNatCardCardAutEqFinrankTheory.cardIdentity_22 w]
     have hSpanGtDerivation : radius (boxSum Finset.univ fun i : κ × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (S i.1 i.2)

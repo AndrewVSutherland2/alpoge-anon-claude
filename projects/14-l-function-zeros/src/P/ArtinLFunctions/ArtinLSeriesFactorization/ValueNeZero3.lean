@@ -53,7 +53,7 @@ variable {M : Type} [Field M] [NumberField M] [IsGalois ℚ M]
 
 theorem valueNeZero_270 (F : ℂ → ℂ) (hF : Differentiable ℂ F)
     (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator (1 : (⊤ : Subgroup Gal(M/ℚ)) →* ℂˣ) *
-      Complex.exp (artinLSeries_6 (inducedLinearCharacter (⊤ : Subgroup Gal(M/ℚ)) 1) s)) :
+      Complex.exp (logArtinLSeries (inducedLinearCharacter (⊤ : Subgroup Gal(M/ℚ)) 1) s)) :
     F (1 / 2) ≠ 0 := by
   have hG : ∀ s : ℂ, 1 < s.re → F s = (s - 1) * riemannZeta s := by
     intro s hs
@@ -66,7 +66,7 @@ theorem valueNeZero_270 (F : ℂ → ℂ) (hF : Differentiable ℂ F)
       (by simp) 1).isPreconnected
   have hFa : AnalyticOnNhd ℂ F ({1}ᶜ : Set ℂ) :=
     hF.differentiableOn.analyticOnNhd isOpen_compl_singleton
-  have hPolynomialEqZero_2 : AnalyticOnNhd ℂ (fun s => (s - 1) * riemannZeta s) ({1}ᶜ : Set ℂ) :=
+  have argumentInProof_417 : AnalyticOnNhd ℂ (fun s => (s - 1) * riemannZeta s) ({1}ᶜ : Set ℂ) :=
     DifferentiableOn.analyticOnNhd (fun s hs => ((differentiableAt_id.sub_const 1).mul
       (differentiableAt_riemannZeta (Set.mem_compl_singleton_iff.mp hs))).differentiableWithinAt)
       isOpen_compl_singleton
@@ -77,7 +77,7 @@ theorem valueNeZero_270 (F : ℂ → ℂ) (hF : Differentiable ℂ F)
     filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
       (show (1 : ℝ) < (2 : ℂ).re by norm_num)] with s hs
     exact hG s hs
-  have heq := hFa.eqOn_of_preconnected_of_eventuallyEq hPolynomialEqZero_2 hU h2U logHeightLeFinrank
+  have heq := hFa.eqOn_of_preconnected_of_eventuallyEq argumentInProof_417 hU h2U logHeightLeFinrank
   have hExpBound_9 : (1 / 2 : ℂ) ∈ ({1}ᶜ : Set ℂ) := by
     rw [Set.mem_compl_singleton_iff]
     norm_num

@@ -73,18 +73,18 @@ theorem ArithmeticCondition.indexIdentity_9 (ℓ : Nat.Primes) (S : A.M.Sub ι) 
 
 theorem ArithmeticCondition.indexIdentity_5 (ℓ : Nat.Primes) (T' T : A.M.Sub κ) (u : κ → ℤ) :
     index ℓ (T'.comap (intMatrixCast ℚ s)) (T.comap (intMatrixCast ℚ s)) (r.mulVec u) = index ℓ T' T u := by
-  rw [index, index, grpOverIdentity, grpOverIdentity, ← h.columnImageEqComapSubmodule]
+  rw [index, index, grpOverIdentity, grpOverIdentity, ← h.pow_inf_comap_sup_columnImage]
   exact h.relIdentity_54 _ _ (stepLeN ℓ _) _
 
-theorem ArithmeticCondition.evalDistinctEqSubmoduleSystem (S : A.M.Sub ι) :
+theorem ArithmeticCondition.comap_rationalImage_eq_sup_columnImage (S : A.M.Sub ι) :
     (rationalImage s S).comap (intMatrixCast ℚ s) = S ⊔ SubmoduleSystem.Sub.columnImage (fun k => (c k : ℚ)) ⊤ := by
   have := (h.ofRealIdentity_3 (Int.castRingHom ℚ)).algebraMapEqI (M := A.M.toSubmoduleSystem) ⊤ (Z := S) (by rw [subEqTop_15]; exact le_top)
   rwa [subEqTop_15, top_inf_eq] at this
 
-theorem ArithmeticCondition.submoduleSystemEqComapSubmodule (T : A.M.Sub κ) (u : κ → ℤ) :
+theorem ArithmeticCondition.comap_sup_columnImage (T : A.M.Sub κ) (u : κ → ℤ) :
     (T ⊔ SubmoduleSystem.Sub.columnImage (fun j => (u j : ℚ)) ⊤).comap (intMatrixCast ℚ s) =
       T.comap (intMatrixCast ℚ s) ⊔ SubmoduleSystem.Sub.columnImage (fun k => (r.mulVec u k : ℚ)) ⊤ := by
-  have := (h.ofRealIdentity_3 (Int.castRingHom ℚ)).columnImageEqComapSubmodule (M := A.M.toSubmoduleSystem) ⊤ T fun j => (u j : ℚ)
+  have := (h.ofRealIdentity_3 (Int.castRingHom ℚ)).pow_inf_comap_sup_columnImage (M := A.M.toSubmoduleSystem) ⊤ T fun j => (u j : ℚ)
   rw [subEqTop_15, top_inf_eq, top_inf_eq] at this
   convert this using 3
   ext k; simp [Matrix.mulVec, dotProduct]
@@ -127,9 +127,9 @@ theorem SubMatrixLamScoreData.logGtRec [DecidableEq ι] [DecidableEq κ] (e : Op
   refine ⟨rfl, fun i => ?_, ?_, fun j i hji => ?_, ?_, ?_⟩
   · refine Fin.cases ?_ (fun i => ?_) i
     · simp only [Fin.val_zero, matrixEqElimMatrix]
-      exact h.first ▸ hs.evalDistinctEqSubmoduleSystem S
+      exact h.first ▸ hs.comap_rationalImage_eq_sup_columnImage S
     · simp only [Fin.val_succ, matrixIdentity_567]
-      exact (congrArg _ (h.next i)).trans (hs.submoduleSystemEqComapSubmodule _ _)
+      exact (congrArg _ (h.next i)).trans (hs.comap_sup_columnImage _ _)
   · show (T n).comap (intMatrixCast ℚ s) = ⊤
     rw [h.last, subEqTop_2]
   · obtain ⟨o, rfl⟩ := e.surjective j

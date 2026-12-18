@@ -114,7 +114,7 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 theorem coeffConditionBound {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc) {m k : ℕ} (hmkImpl : (m : ℝ) + k + 4 ≤ sc.T ^ (1 / 1000 : ℝ))
     {a : ℕ → ℝ → ℝ≥0} (hst : MeasurableCondition sc.n a) (ha : ∀ j μ, a j μ ≤ 1) {q q' : ℕ} [NeZero q] [NeZero q']
     (J : w.AtTopMeasureCondition sc q a) (hQ : 3 ^ m * (m + 1) * (q' : ℝ) * sc.T ^ 10 ≤ q)
-    (differentiableOnEqExp : Real.log q + Real.log q' ≤ sc.T ^ (1 / 1000 : ℝ)) (hq' : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * q')
+    (argumentInProof_397 : Real.log q + Real.log q' ≤ sc.T ^ (1 / 1000 : ℝ)) (hq' : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * q')
     (hΛ : sc.G ^ 100 ≤ sc.ω.Λ) {ϖ : ℝ≥0} (hLe_57 : sc.T ≤ ϖ) (realInProof_86 : (ϖ : ℝ) ≤ sc.G)
     {R : ℕ} (hR : (ϖ : ℝ) * sc.G ^ 2 ≤ R) (isOfFinAddOrderInProof_5 : (R : ℝ) ≤ sc.G ^ 4) :
     FamilyOperations.RationalPointInProof (famZMod_6 m k J q' ϖ R) (sc.G ^ 5) (sc.G ^ 31) (10 * ResidueFamilyEstimates.oneInProof sc 5) ∧
@@ -148,7 +148,7 @@ theorem coeffConditionBound {sc : UltrafilterTendstoAtTopRepData} (hscImpl : Res
     exact ⟨ShiftedCoefficientFamilies.MeasureTheoryBigOperatorsTheory_2.rationalPointFam hscImpl v hvImpl (padicIntDistinct v) (infinityWeight k v) hc (fun _ => J) (fun _ _ => hQ)
         (fun _ => hq') (fun _ => logInProof_150) hcard,
       SqrtEqRpowInvMulEqDivTheory.coeffCondition_82 (ShiftedCoefficientFamilies.coeffConditionFam hscImpl v hvImpl (infinityWeight k v) (padicIntDistinct v) hc (fun _ => J) (fun _ => hq')
-        (fun _ => differentiableOnEqExp) hcard) emptyInProof_10⟩
+        (fun _ => argumentInProof_397) hcard) emptyInProof_10⟩
   refine ⟨?_, ?_, fun v hvImpl => (hlab v hvImpl).2⟩
   · unfold famZMod_6 famInProof_3
     refine rationalPoint (DivLtDivOfPosRightBotUniqueTheory.rationalPointFam_2 (o := ResidueFamilyEstimates.oneInProof sc 5) hscImpl injectiveInProof_2 le_rfl (by push_cast; linarith)
@@ -163,7 +163,7 @@ theorem rationalPointFromBlocks {sc : UltrafilterTendstoAtTopRepData} (hscImpl :
     (hr : (r : ℝ) + 4 ≤ sc.T ^ (1 / 1000 : ℝ)) {Q q' : ℕ} [NeZero Q] [NeZero q']
     (J₁ : ∀ α, w.AtTopMeasureCondition sc Q (rangeIndicator_4 g f r k α)) (fromBlocksInProof : ∀ α, w.AtTopMeasureCondition sc Q (rangeIndicator_6 g f r m α))
     (hQ : 3 ^ r * (r + 1) * (q' : ℝ) * sc.T ^ 10 ≤ Q)
-    (differentiableOnEqExp : Real.log Q + Real.log q' ≤ sc.T ^ (1 / 1000 : ℝ)) (hq' : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * q')
+    (argumentInProof_397 : Real.log Q + Real.log q' ≤ sc.T ^ (1 / 1000 : ℝ)) (hq' : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * q')
     (hΛ : sc.G ^ 100 ≤ sc.ω.Λ) {ϖ : ℝ≥0} (hLe_57 : sc.T ≤ ϖ) (realInProof_86 : (ϖ : ℝ) ≤ sc.G)
     {R : ℕ} (hR : (ϖ : ℝ) * sc.G ^ 2 ≤ R) (isOfFinAddOrderInProof_5 : (R : ℝ) ≤ sc.G ^ 4) :
     FamilyOperations.RationalPointInProof (famZMod_15 r k m J₁ fromBlocksInProof q' ϖ R) (sc.G ^ 5) (sc.G ^ 31) (10 * ResidueFamilyEstimates.oneInProof sc 5) ∧
@@ -192,7 +192,7 @@ theorem rationalPointFromBlocks {sc : UltrafilterTendstoAtTopRepData} (hscImpl :
     exact ⟨ShiftedCoefficientFamilies.MeasureTheoryBigOperatorsTheory_2.rationalPointFam hscImpl none hvImpl (padicIntDistinct none) 0 (hc none) fromBlocksInProof (fun _ _ => hQ)
         (fun _ => hq') (fun _ => hLogLePow_12) hcard,
       SqrtEqRpowInvMulEqDivTheory.coeffCondition_82 (ShiftedCoefficientFamilies.coeffConditionFam hscImpl none hvImpl 0 (padicIntDistinct none) (hc none) fromBlocksInProof (fun _ => hq')
-        (fun _ => differentiableOnEqExp) hcard) emptyInProof_10⟩
+        (fun _ => argumentInProof_397) hcard) emptyInProof_10⟩
   have hRationalPointGt : ∀ u : ℤ, |u| ≤ 2 → FamilyOperations.RationalPointInProof (FamImpl.smul (padicIntDistinct (some u)) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q')
         (some u) 0 (ShiftedCoefficientFamilies.famZMod (Q := fun _ => Q) 0 J₁))) (sc.G ^ 4) (sc.G ^ 20) (1 / sc.T) ∧
       CoeffCondition_3 (FamImpl.smul (padicIntDistinct (some u)) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q') (some u) 0
@@ -204,7 +204,7 @@ theorem rationalPointFromBlocks {sc : UltrafilterTendstoAtTopRepData} (hscImpl :
     exact ⟨ShiftedCoefficientFamilies.MeasureTheoryBigOperatorsTheory_2.rationalPointFam hscImpl (some u) hvImpl (padicIntDistinct (some u)) 0 (hc (some u)) J₁ (fun _ _ => hQ)
         (fun _ => hq') (fun _ => hLogLePow_12) hcard,
       SqrtEqRpowInvMulEqDivTheory.coeffCondition_82 (ShiftedCoefficientFamilies.coeffConditionFam hscImpl (some u) hvImpl 0 (padicIntDistinct (some u)) (hc (some u)) J₁
-        (fun _ => hq') (fun _ => differentiableOnEqExp) hcard) emptyInProof_10⟩
+        (fun _ => hq') (fun _ => argumentInProof_397) hcard) emptyInProof_10⟩
   have h2 : |(-2 : ℤ)| ≤ 2 := by norm_num
   have h1 : |(-1 : ℤ)| ≤ 2 := by norm_num
   have hFamGt_4 : distLeAdd (FamImpl.smul (padicIntDistinct none) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q') none 0

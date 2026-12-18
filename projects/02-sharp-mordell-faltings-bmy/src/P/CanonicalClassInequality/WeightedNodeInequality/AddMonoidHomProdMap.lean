@@ -155,7 +155,7 @@ theorem letIToRingHom : FamIndepCondition := by
   have : IsAlgClosed K := hx.closed
   obtain ⟨b₀⟩ := k.algebraMapIff_4 hB
   have hAdm : IntegralIdentityLogCondition E n d := (hF b₀).adm
-  obtain ⟨⟨hAlgebraMapNeZero, -⟩, hH⟩ := contDiffAtInProof_18 L Ω F t hB hg ρ r E η ξ hE
+  obtain ⟨⟨argumentInProof_405, -⟩, hH⟩ := contDiffAtInProof_18 L Ω F t hB hg ρ r E η ξ hE
   obtain ⟨⟨hs0, -⟩, ⟨hg0, -⟩, -⟩ := hH n d hAdm
   have hcomap : ∀ (b : FieldPointAbsoluteValueStrictData L t) (V : ValuationSubring K), ValuationConditionConjCondition b.1 V → ValuationConditionConjCondition b.1 (V.comap (algebraMap F K)) :=
     fun b V hV a ha => by
@@ -180,7 +180,7 @@ theorem letIToRingHom : FamIndepCondition := by
       generalPositionGtAlgebraMap hG V d (fun i => i.g.2) hg0 hlast
     obtain ⟨a, -, ha1Impl, -⟩ := supEqComap V (algebraMap F K) E.l fun q => q
     have existsCastSubmatrix : IsLocalEquation (idealInclusion (algebraMap F K ∘ fun q : E.l => q.1)) V (algebraMap F K a) :=
-      generalPositionGtAlgebraMap hG V E.l (fun q => q) hAlgebraMapNeZero ha1Impl.symm
+      generalPositionGtAlgebraMap hG V E.l (fun q => q) argumentInProof_405 ha1Impl.symm
     have httImpl : algebraMap Ω F t ∈ V.comap (algebraMap F K) ↔ algebraMap Ω K t ∈ V := by
       rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply]
     let τ : F := if algebraMap Ω F t ∈ V.comap (algebraMap F K) then 1 else algebraMap Ω F t
@@ -291,8 +291,8 @@ theorem letIToRingHom : FamIndepCondition := by
     have hvImpl := ((hgen _ _ explicitBounds_11).2.2.1 u').1 hu'
     obtain ⟨g0Impl, hg0, rfl⟩ := Finset.mem_image.1 hg
     obtain ⟨i, hi, rfl⟩ := Finset.mem_image.1 hg0
-    have differentiableOnEqExp := (hF b).log _ (hcomap b V hb) i hi
-    have hm := algebraMapMemSubmodule V (addMonoidHomProdMap_2 F K) algebraMapIdentity_457 differentiableOnEqExp
+    have argumentInProof_397 := (hF b).log _ (hcomap b V hb) i hi
+    have hm := algebraMapMemSubmodule V (addMonoidHomProdMap_2 F K) algebraMapIdentity_457 argumentInProof_397
     rw [aevalIdentity_31]
     refine Submodule.span_le.2 ?_ hm
     rintro _ ⟨ω, ⟨i', hi', i'', hi'', rfl⟩, rfl⟩

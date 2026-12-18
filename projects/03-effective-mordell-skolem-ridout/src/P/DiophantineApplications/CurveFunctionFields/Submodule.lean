@@ -218,7 +218,7 @@ theorem kaehlerDifferentialMemSubmodule_7 (hO : AlgebraMapCondition_8 k K O) (h�
   have hAevalGtElim : aeval π q₀ ≠ 0 := fun h => by
     rw [h, map_zero] at hValuationLtOne_3
     exact zero_ne_one hValuationLtOne_3
-  have hValueNeZero : π ≠ 0 := hπ.2.1
+  have argumentInProof_428 : π ≠ 0 := hπ.2.1
   set b := p.rootMultiplicity 0
   set a := q.rootMultiplicity 0
   have hr' : (r : K) * (π ^ a * aeval π q₀) = π ^ b * aeval π p₀ := by
@@ -230,13 +230,13 @@ theorem kaehlerDifferentialMemSubmodule_7 (hO : AlgebraMapCondition_8 k K O) (h�
     have hle : O.valuation π ^ b ≤ O.valuation π ^ a := by
       rw [← hvImpl]
       exact mul_le_of_le_one_left' (O.valuation_le_one ⟨_, hr⟩)
-    exact (pow_le_pow_iff_right_of_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hValueNeZero))
+    exact (pow_le_pow_iff_right_of_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 argumentInProof_428))
       (valuationLtOne_30 hπ)).1 hle
   obtain ⟨c, hc⟩ := Nat.exists_eq_add_of_le hab
   have rInProof_3 : (r : K) = aeval π (X ^ c * p₀) * (aeval π q₀)⁻¹ := by
     rw [hc, pow_add] at hr'
     have h1 : (r : K) * aeval π q₀ = π ^ c * aeval π p₀ :=
-      mul_left_cancel₀ (pow_ne_zero a hValueNeZero) (by linear_combination hr')
+      mul_left_cancel₀ (pow_ne_zero a argumentInProof_428) (by linear_combination hr')
     rw [map_mul, map_pow, aeval_X, eq_mul_inv_iff_mul_eq₀ hAevalGtElim]
     exact h1
   rw [rInProof_3]

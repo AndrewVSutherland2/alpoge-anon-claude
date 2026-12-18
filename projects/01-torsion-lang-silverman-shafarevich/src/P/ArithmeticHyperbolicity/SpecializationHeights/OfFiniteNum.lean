@@ -49,7 +49,7 @@ theorem mvPolynomialBound_66 {r : ℕ} (a b H : MvPolynomial (Fin r) ℚ) (hab :
   have hMvPolynomialIdentity_5 : ((max f.natDegree g.natDegree : ℕ) : ℝ) ≤ C := by
     by_contra hlt'
     have hlt := not_le.1 hlt'
-    obtain ⟨n, hn, differentiableOnEqExp⟩ : ∃ n : ℕ, max (max N₀ N₁) 1 ≤ n ∧
+    obtain ⟨n, hn, argumentInProof_397⟩ : ∃ n : ℕ, max (max N₀ N₁) 1 ≤ n ∧
         C * (1 + S) + C' < (((max f.natDegree g.natDegree : ℕ) : ℝ) - C) * Real.log n := by
       have ht := Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
       have logHeightLeFinrank := ((ht.const_mul_atTop (sub_pos.2 hlt)).eventually

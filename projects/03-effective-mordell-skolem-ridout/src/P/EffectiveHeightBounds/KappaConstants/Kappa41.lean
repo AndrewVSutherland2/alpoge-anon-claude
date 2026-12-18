@@ -106,7 +106,7 @@ theorem lamDimLamLog : NumberFieldFinrankCondition_34 (kappa35 kappa34) := lamDi
 section
 
 theorem hcArithmetic_2 : PrimeWittVectorCondition_12 :=
-  inlInr_52 hcArithmetic_3 infinitePlaceHaveI halfKappa22_bounds elimInrHsupp
+  inlInr_52 hcArithmetic_3 binaryFormEliminationModPrime halfKappa22_bounds elimInrHsupp
 
 theorem blockSizeConstantZero : NumberFieldFinrankCondition_25 kappa41 :=
   blockSizeInProof_3 constantZeroInProof blockSizeInProof blockSizePowTwo oneLeCastCastNonneg cardCondition_7
@@ -153,11 +153,11 @@ theorem computableCondition_16 : ComputableCondition_6 (kappa39 kappa41 kappa34 
 
 theorem computableCondition_145 : ComputableCondition_41 := fun n d t hn => ⟨_, computableCondition_16 n d t hn⟩
 
-theorem computableCondition_74 : ManyTermAbcWith (kappa40 (kappa39 kappa41 kappa34 (kappa33 kappa32) (kappa35 kappa34) kappa36)) :=
+theorem manyTermAbcWith_kappa40 : ManyTermAbcWith (kappa40 (kappa39 kappa41 kappa34 (kappa33 kappa32) (kappa35 kappa34) kappa36)) :=
   computableCondition_5 (computableCondition_16) singletonNonemptyCard haveISucc listHeightUnfold
     iSupNonnegUnfold
 
-theorem computableCondition_142 : ManyTermAbcExists := fun n d t hn => ⟨_, computableCondition_74 n d t hn⟩
+theorem manyTermAbc_exists : ManyTermAbcExists := fun n d t hn => ⟨_, manyTermAbcWith_kappa40 n d t hn⟩
 
 theorem computableConditionMax_8 : ComputableCondition_7 (maxInProof_32 (maxInProof_91) factorialInProof_108) :=
   castNonnegMatrixIdentity (computableConditionMax_4) factorialInProof_102 unfoldDivNonneg injectiveEquiv iSupNonnegUnfold
@@ -275,7 +275,7 @@ theorem coeffIdentityComputableGt_2 : ManyTermAbcComputable :=
         (Computable.fst.comp Computable.snd)
         (coeffMemW (coeffIdentity (Computable.snd.comp Computable.snd) (computableGtC 1)) (coeffIdentity computableGt_106 (computableGtC 1))))
       (coeffMemW (coeffMemW (computableGtC 2) Computable.fst) Computable.fst),
-    computableCondition_74⟩
+    manyTermAbcWith_kappa40⟩
 
 set_option maxHeartbeats 2000000 in
 theorem computableMax {C_c : ℕ → ℕ → ℕ} (hP : NumberFieldFinitePlaceCondition_9 C_c) (hc : Computable fun p : ℕ × ℕ => C_c p.1 p.2) :

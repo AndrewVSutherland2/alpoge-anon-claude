@@ -25,7 +25,7 @@ private lemma discrNeZero_4 (K : Type) [Field K] [NumberField K] (w : ℂ) :
   rw [cpow_def_of_ne_zero hc]
   exact exp_ne_zero _
 
-theorem dslopeEqDedekindZeta {s : ℂ} (hs : 1 < s.re) :
+theorem dslope_eq_sub_one_mul_dedekindZeta {s : ℂ} (hs : 1 < s.re) :
     dslopeInProof hFE K s = (s - 1) * dedekindZeta K s := by
   have hs0 : s ≠ 0 := by
     intro h

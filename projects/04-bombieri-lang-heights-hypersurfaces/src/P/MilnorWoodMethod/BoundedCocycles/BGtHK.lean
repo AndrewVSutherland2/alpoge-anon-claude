@@ -74,8 +74,8 @@ private theorem ballLeCard (hIntermediateFieldIdentity : MeasurableSpaceMeasureC
   have := hfin
   have hFiniteDimensionalIdentity : Module.Finite ℂ (V.map L) := Module.Finite.map V L
   have hW : V.map L ≠ ⊥ := by
-    obtain ⟨f, hf, rEqZero⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hV
-    refine (Submodule.ne_bot_iff _).2 ⟨L f, Submodule.mem_map_of_mem hf, fun h => rEqZero ?_⟩
+    obtain ⟨f, hf, argumentInProof_438⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hV
+    refine (Submodule.ne_bot_iff _).2 ⟨L f, Submodule.mem_map_of_mem hf, fun h => argumentInProof_438 ?_⟩
     exact hinj f hf (Eventually.of_forall fun y => congr_fun h y)
 
   have hmem : ∀ F ∈ V.map L, MemLp F 2 μ ∧ (F =ᵐ[μ] 0 → F = 0) := by

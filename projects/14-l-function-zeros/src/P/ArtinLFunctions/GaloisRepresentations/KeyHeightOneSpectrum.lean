@@ -81,7 +81,7 @@ variable {M : Type} [Field M] [NumberField M] [IsGalois ℚ M]
 
 theorem keyHeightOneSpectrum [Algebra K M] [IsGalois K M]
     (φ : Gal(M/K) → ℂ) {s : ℂ} (hs : 1 < s.re) :
-    artinLSeries_6 (K := ℚ) (subtypeToMonoidHom (subgroupGal K M) (galInProof_3 φ)) s = artinLSeries_6 φ s := by
+    logArtinLSeries (K := ℚ) (subtypeToMonoidHom (subgroupGal K M) (galInProof_3 φ)) s = logArtinLSeries φ s := by
   have key : ∀ c : HeightOneSpectrum (𝓞 ℚ) × ℕ,
       ∑' b : heightOneSpectrum_36 (K := K) ⁻¹' {c}, idealAbsNorm_4 φ s (b : HeightOneSpectrum (𝓞 K) × ℕ) =
         idealAbsNorm_4 (subtypeToMonoidHom (subgroupGal K M) (galInProof_3 φ)) s c := by

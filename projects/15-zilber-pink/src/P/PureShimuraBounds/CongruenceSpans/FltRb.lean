@@ -191,7 +191,7 @@ theorem algebIdentity (G : submoduleCompletion F) (mvPolynomialMemP : CardAlgebr
   rw [← (mvPolynomialMemP T m R h.1).1] at e
   have : mulIdentity (cardGt o₁) (card m.κ) 0 := ⟨n⟩
   have : mulIdentity (cardGt o₁) T.n 0 := ⟨n'.trans (analyticAtInProof R)⟩
-  have : mulIdentity (cardGt o₁) (card ν) 2 := ⟨c.trans (subgroupEquivEval (cardGt o₁) _ _)⟩
+  have : mulIdentity (cardGt o₁) (card ν) 2 := ⟨c.trans (le_seq_of_le (cardGt o₁) _ _)⟩
   have c1 := (containsSpecialLinearIntermediate o₁ (card ν + (T.n + 1) + card m.κ * card ν)).trans (l1 _)
   have c2 := (containsSpecialLinearIntermediate o₁ (card (Fin (T.n + 1) → m.κ) + card Unit * card ν)).trans (l1 _)
   choose J j1Impl j2Impl using hJImpl

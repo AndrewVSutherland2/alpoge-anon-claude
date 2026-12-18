@@ -68,7 +68,7 @@ theorem matrixGt_22 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFami
     (hmkImpl : (m : ℝ) + k + 4 ≤ sc.T ^ (1 / 1000 : ℝ))
     (hnm : (Fintype.card (Φ × Fin (m + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hQ : 3 ^ m * (m + 1) * (q' : ℝ) * sc.T ^ 10 ≤ q)
-    (differentiableOnEqExp : Real.log q + Real.log q' ≤ sc.T ^ (1 / 1000 : ℝ))
+    (argumentInProof_397 : Real.log q + Real.log q' ≤ sc.T ^ (1 / 1000 : ℝ))
     (hq' : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * q') {ϖ : ℝ≥0} (hLe_57 : sc.T ≤ ϖ) (realInProof_86 : (ϖ : ℝ) ≤ sc.G)
     {R' R₁ : ℕ} (hR' : (ϖ : ℝ) * sc.G ^ 2 ≤ R') (hR₁ : Fintype.card Φ * R' ≤ R₁) :
     CondSuccCondition (famInProof_3 ϖ R₁ fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Φ × Fin (m + 1) => q') v (infinityWeight k v)
@@ -98,7 +98,7 @@ theorem matrixGt_22 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFami
     hG'.trans (div_le_div_of_nonneg_right (by exact_mod_cast hCardLeR) hValueNeZero_16.le)
   refine ⟨?_, fun v hvImpl => ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4
     (ShiftedCoefficientFamilies.coeffConditionFam (Q := fun _ : Φ × Fin (m + 1) => q) (Q' := fun _ : Φ × Fin (m + 1) => q') hscImpl v hvImpl
-      (infinityWeight k v) (padicIntDistinct v) (algebraMapInProof_149 v) (fun α => J α.1) (fun _ => hq') (fun _ => differentiableOnEqExp) hnm) hG₁⟩
+      (infinityWeight k v) (padicIntDistinct v) (algebraMapInProof_149 v) (fun α => J α.1) (fun _ => hq') (fun _ => argumentInProof_397) hnm) hG₁⟩
   have hz : ∀ (i : Fin 3) (φ : Φ), CoeffCondition_3 (FamImpl.smul (padicIntDistinct (threePoints i))
       (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') (threePoints i) (infinityWeight k (threePoints i))
         (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (infinityWeight k (threePoints i)) fun _ => J φ)))
@@ -106,7 +106,7 @@ theorem matrixGt_22 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFami
     ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4
       (ShiftedCoefficientFamilies.coeffConditionFam (Q := fun _ : Unit × Fin (m + 1) => q) (Q' := fun _ : Unit × Fin (m + 1) => q') hscImpl
         (threePoints i) (finCasesLe i) (infinityWeight k (threePoints i)) (padicIntDistinct (threePoints i)) (algebraMapInProof_149 _) (fun _ => J φ)
-        (fun _ => hq') (fun _ => differentiableOnEqExp) hCardEqBy_143) hG'
+        (fun _ => hq') (fun _ => argumentInProof_397) hCardEqBy_143) hG'
   have h1 : ∀ v : SpecAlgebraicClosureCarrier, CondSuccCondition
       (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Φ × Fin (m + 1) => q') v (infinityWeight k v)
         (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Φ × Fin (m + 1) => q) (infinityWeight k v) fun α => J α.1)))

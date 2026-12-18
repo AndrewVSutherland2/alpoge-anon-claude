@@ -51,7 +51,7 @@ theorem isIntegralEqAlgebraMap {G Ω : Type*} [CommRing G] [Field Ω] [Algebra G
 
 theorem isIntegralToSubring_2 {k σ F Ω : Type*} [Field k] {V : ValuationSubring k} [Field F] [Algebra (MvPolynomial σ k) F]
     [IsFractionRing (MvPolynomial σ k) F] [Algebra k F] [IsScalarTower k (MvPolynomial σ k) F] [Finite σ] [IsAlgClosed k] [CharZero k]
-    [Field Ω] [Algebra F Ω] [Algebra k Ω] [IsScalarTower k F Ω] {i i' : σ} (ne : i ≠ i') {π : k} (hAlgebraMapNeZero_2 : π ≠ 0) (hVMembership_5 : π ∈ V)
+    [Field Ω] [Algebra F Ω] [Algebra k Ω] [IsScalarTower k F Ω] {i i' : σ} (ne : i ≠ i') {π : k} (argumentInProof_406 : π ≠ 0) (hVMembership_5 : π ∈ V)
     (arch : ∀ ε, ε ≠ 0 → ∃ m : ℕ, V.valuation (π ^ m) < V.valuation ε) {e e' : Ω} (he : IsIntegral (subringInProof_26 V F i) e)
     (heImpl : IsIntegral (subringInProof_26 V F i') e') (h : IsIntegral (algebraicIndependentIdentity σ V F).toSubring (π⁻¹ • (e ^ 2 - e)))
     (h' : IsIntegral (algebraicIndependentIdentity σ V F).toSubring (π⁻¹ • (e - e'))) :
@@ -64,7 +64,7 @@ theorem isIntegralToSubring_2 {k σ F Ω : Type*} [Field k] {V : ValuationSubrin
   have totalDegreeIffEval : ∀ (S : Subring F) (y : L), IsIntegral S y ↔ IsIntegral S y.1 := fun S y =>
     (isIntegral_algHom_iff (L.val.restrictScalars S) Subtype.val_injective).symm
   exact (isIntegralToSubring (L := L) (e := ⟨e, IntermediateField.subset_adjoin _ _ (.inl rfl)⟩)
-    (e' := ⟨e', IntermediateField.subset_adjoin _ _ (.inr rfl)⟩) ne hAlgebraMapNeZero_2 hVMembership_5 arch ((totalDegreeIffEval _ _).mpr he) ((totalDegreeIffEval _ _).mpr heImpl)
+    (e' := ⟨e', IntermediateField.subset_adjoin _ _ (.inr rfl)⟩) ne argumentInProof_406 hVMembership_5 arch ((totalDegreeIffEval _ _).mpr he) ((totalDegreeIffEval _ _).mpr heImpl)
     ((totalDegreeIffEval _ _).mpr h) ((totalDegreeIffEval _ _).mpr h')).imp (totalDegreeIffEval _ _).mp (totalDegreeIffEval _ _).mp
 
 variable {k σ Ω : Type*} [Field k] [Field Ω] [Algebra k Ω] (V : ValuationSubring k) (x : σ → Ω)
@@ -133,7 +133,7 @@ theorem valuationLtOne_56 [IsAlgClosed k] [CharZero k] [Finite σ] (hx : Algebra
   obtain ⟨N', g', subfieldCondition_6, hg'⟩ := isIntegralEqAlgebraMap ((hDLeG i).sub (hDLeG j)) ⟨_, cG p ((V.valuation_le_one_iff _).mp hp.le)⟩
     fun U a b => (h U (up U a b)).2 j
   obtain ⟨π, hπ⟩ := IsAlgClosed.exists_pow_nat_eq p (Nat.succ_pos (N + N'))
-  have hAlgebraMapNeZero_2 : π ≠ 0 := fun z => p0 (by simp [← hπ, z])
+  have argumentInProof_406 : π ≠ 0 := fun z => p0 (by simp [← hπ, z])
   have isUnitInProof_122 : V.valuation π < 1 := not_le.mp fun k => hp.not_ge (by rw [← hπ, map_pow]; exact one_le_pow₀ k)
   have rtImpl : ∀ {y g : Ω} {a b : ℕ}, a + b = N + N' → IsIntegral G y → IsIntegral G g →
       y ^ (a + 1) = algebraMap F Ω (algebraMap k F p) * g → IsIntegral G (π⁻¹ • y) := fun {y g a b} differentiableOnIdentity hy hg e => by
@@ -145,9 +145,9 @@ theorem valuationLtOne_56 [IsAlgClosed k] [CharZero k] [Finite σ] (hx : Algebra
     have := (U.valuation_le_one_iff _).mpr (fMemO hy U fun ⟨f, a, b, ha, hb, e⟩ => (U.valuation_le_one_iff _).mp (by
       have := (U.valuation_le_one_iff _).mpr (hU.ofRealEqOne ha)
       rwa [← ex, ← e, map_mul, map_mul, ex, hU.2 b hb, mul_one] at this))
-    rw [← smul_inv_smul₀ hAlgebraMapNeZero_2 y, Algebra.smul_def π, map_mul]
+    rw [← smul_inv_smul₀ argumentInProof_406 y, Algebra.smul_def π, map_mul]
     exact (mul_le_of_le_one_right' this).trans_lt (hU.1 π isUnitInProof_122)
-  refine (isIntegralToSubring_2 (Ne.symm ne) hAlgebraMapNeZero_2 ((V.valuation_le_one_iff _).mp isUnitInProof_122.le) (rk π isUnitInProof_122) (heImpl i) (heImpl j)
+  refine (isIntegralToSubring_2 (Ne.symm ne) argumentInProof_406 ((V.valuation_le_one_iff _).mp isUnitInProof_122.le) (rk π isUnitInProof_122) (heImpl i) (heImpl j)
     (rtImpl rfl (((hDLeG i).pow 2).sub (hDLeG i)) gi hg) (rtImpl (add_comm ..) ((hDLeG i).sub (hDLeG j)) subfieldCondition_6 hg')).elim (fin hw') fun k => ?_
   simpa using w.valuation.map_sub_lt l (fin hw k)
 

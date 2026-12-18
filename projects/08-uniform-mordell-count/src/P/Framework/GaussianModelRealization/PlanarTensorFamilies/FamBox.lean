@@ -9,7 +9,7 @@ import P.Framework.GaussianModelRealization.PlanarTensorFamilies.SSupBound2
 open Finset
 noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.IteNeRightIffFlatTheory
-open kroneckerMapTraceEnd SumFiberwiseProdNeZeroIffTheory
+open WeightedLabelledTensor SumFiberwiseProdNeZeroIffTheory
 open Flat (Vleft)
 
 theorem vleftBound_8 {V : Type} {X : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)] (F : Flat)
@@ -63,7 +63,7 @@ theorem vleftBound_8 {V : Type} {X : V → Type} [Fintype V] [DecidableEq V] [�
       exact congrArg T (funext fun v' => Function.apply_update (fun v' (w : Fin n → X v') => w i) x v a v')
     simp only [aevalEqRange, tensorPower, hwt, hAevalEqPow]
 
-variable (F : Flat) (a : kroneckerMapTraceEnd) {M Q : Type} [Fintype M] [Fintype Q] [DecidableEq Q] (v₀ : a.V) (c : a.X v₀ → M)
+variable (F : Flat) (a : WeightedLabelledTensor) {M Q : Type} [Fintype M] [Fintype Q] [DecidableEq Q] (v₀ : a.V) (c : a.X v₀ → M)
   (q : Q → EuclideanPlane)
 
 open Classical in
@@ -72,10 +72,10 @@ def inrInl_37 (D : Finset Q) (z : ∀ v, (a.recGt v₀ c q).X v) : ℚ :=
 
 def disjSumInProof (S : Finset a.V) (D : Finset Q) : Finset (a.recGt v₀ c q).V := S.disjSum D
 
-theorem inlIdentity_6 (z : ∀ v, (a.recGt v₀ c q).X v) : (a.recGt v₀ c q).supportLeUniv z = a.supportLeUniv fun v => z (.inl v) := by
-  have : (a.recGt v₀ c q).supportLeUniv z = ∑ v : a.V ⊕ Q, (a.recGt v₀ c q).wt v (z v) + a.finsuppStrictBound := rfl
+theorem inlIdentity_6 (z : ∀ v, (a.recGt v₀ c q).X v) : (a.recGt v₀ c q).totalWeight z = a.totalWeight fun v => z (.inl v) := by
+  have : (a.recGt v₀ c q).totalWeight z = ∑ v : a.V ⊕ Q, (a.recGt v₀ c q).wt v (z v) + a.weightOffset := rfl
   rw [this, Fintype.sum_sum_type]
-  exact congrArg (· + a.finsuppStrictBound) ((congrArg _ sum_const_zero).trans (add_zero _))
+  exact congrArg (· + a.weightOffset) ((congrArg _ sum_const_zero).trans (add_zero _))
 
 theorem inrInlIdentity_4 : inrInl_37 a v₀ c q univ = (a.recGt v₀ c q).T := by
   classical
@@ -115,7 +115,7 @@ theorem vleftIdentity_10 (S : Finset a.V) :
     · exact ⟨⟨.inr v, inr_mem_disjSum.2 (mem_univ v)⟩, rfl⟩
 
 theorem inrInl_38 (D : Finset Q) (m₀ : ∀ p ∉ D, M) :
-    a.MatrixTranslateIsSymmPhaseCases ((a.recGt v₀ c q).evalIffShift (inrInl_37 a v₀ c q D)) := by
+    a.MatrixTranslateIsSymmPhaseCases ((a.recGt v₀ c q).withTensor (inrInl_37 a v₀ c q D)) := by
   classical
   refine MatrixTranslateIsSymmPhaseCases.eqvInProof_13 ⟨a.V ⊕ Q, Sum.elim a.y q, .inl, id, fun _ => rfl, fun _ => rfl,
     Sum.rec (fun v x x' => x' (.inl v) = x v) fun p _ x' => ∀ hp : p ∉ D, x' (.inr p) = m₀ p hp, ?_⟩
@@ -146,18 +146,18 @@ theorem inrInlUniv : a.MatrixTranslateIsSymmPhaseCases (a.recGt v₀ c q) := by
   have := inrInl_38 a v₀ c q univ fun p hp => absurd (mem_univ p) hp
   rwa [inrInlIdentity_4] at this
 
-theorem inrInl_54 : ((a.recGt v₀ c q).evalIffShift (inrInl_37 a v₀ c q ∅)).MatrixTranslateIsSymmPhaseCases a :=
-  MatrixTranslateIsSymmPhaseCases.finiteRangeBddAbove (a := (a.recGt v₀ c q).evalIffShift (inrInl_37 a v₀ c q ∅)) Sum.inl (fun _ => rfl) (fun _ _ => True)
+theorem inrInl_54 : ((a.recGt v₀ c q).withTensor (inrInl_37 a v₀ c q ∅)).MatrixTranslateIsSymmPhaseCases a :=
+  MatrixTranslateIsSymmPhaseCases.finiteRangeBddAbove (a := (a.recGt v₀ c q).withTensor (inrInl_37 a v₀ c q ∅)) Sum.inl (fun _ => rfl) (fun _ _ => True)
     (fun _ x => x) (fun _ _ => ite_eq_left (by simp)) (fun _ _ _ => trivial) fun z _ => (inlIdentity_6 a v₀ c q z).le
 
-def inrInl_39 (D : Finset Q) : ℝ := ((a.recGt v₀ c q).evalIffShift (inrInl_37 a v₀ c q D)).zMod_7 F
+def inrInl_39 (D : Finset Q) : ℝ := ((a.recGt v₀ c q).withTensor (inrInl_37 a v₀ c q D)).flatValue F
 
-theorem inrInlIdentity_3 (h0 : a.T ≠ 0) : inrInl_39 F a v₀ c q ∅ = a.zMod_7 F :=
+theorem inrInlIdentity_3 (h0 : a.T ≠ 0) : inrInl_39 F a v₀ c q ∅ = a.flatValue F :=
   let ⟨x, _⟩ := Function.ne_iff.1 h0
   le_antisymm (MatrixTranslateIsSymmPhaseCases.zModBound F (inrInl_54 a v₀ c q) (inrInlNeZero a v₀ c q h0 ∅))
     (MatrixTranslateIsSymmPhaseCases.zModBound F (inrInl_38 a v₀ c q ∅ fun _ _ => c (x v₀)) h0)
 
-theorem inrInlIdentity_2 : inrInl_39 F a v₀ c q univ = (a.recGt v₀ c q).zMod_7 F := by
+theorem inrInlIdentity_2 : inrInl_39 F a v₀ c q univ = (a.recGt v₀ c q).flatValue F := by
   rw [inrInl_39, inrInlIdentity_4]
   rfl
 
@@ -183,16 +183,16 @@ theorem inrInlBound_11 (h0 : a.T ≠ 0) (S : Finset a.V) (hc : ∀ x, a.T x ≠ 
     (fun v x => (x, famBox_2 a v₀ q c v x)) (fun z => ?_) (inrInlNeZero a v₀ (c v₀) q h0 (insert p D))
     (ws := (a.recGt v₀ (c v₀) q).wt) (wt := fun v x => (a.recGt v₀ (c v₀) q).wt v x.1) fun _ _ => le_rfl
   · rw [vleftIdentity, vleftIdentity, ← disjSumEqInsert] at h1
-    exact (add_le_add_left (h2.trans h1) a.finsuppStrictBound).trans_eq (add_right_comm ..)
+    exact (add_le_add_left (h2.trans h1) a.weightOffset).trans_eq (add_right_comm ..)
   · rw [inrInlEqInr_2]
     by_cases hz : inrInl_37 a v₀ (c v₀) q D z = 0
     · simp only [rationalInProof, hz, ite_self]
     · exact if_congr ⟨fun h u hu => (hlab z hz u hu).trans h.symm, fun h => (h _ hv₀).symm⟩ rfl rfl
 
 theorem vleftBound_5 (h0 : a.T ≠ 0) (S : Finset a.V) (hc : ∀ x, a.T x ≠ 0 → ∀ u ∈ S, ∀ v ∈ S, c u (x u) = c v (x v))
-    (h₀ : v₀ ∈ S) : (a.recGt v₀ (c v₀) q).zMod_7 F ≤ a.zMod_7 F +
+    (h₀ : v₀ ∈ S) : (a.recGt v₀ (c v₀) q).flatValue F ≤ a.flatValue F +
       (Vleft (Sum.elim (fun v : S => a.y v) q) - Vleft fun v : S => a.y v) * Real.log (Fintype.card M) := by
-  have key (D : Finset Q) : inrInl_39 F a v₀ (c v₀) q D ≤ a.zMod_7 F +
+  have key (D : Finset Q) : inrInl_39 F a v₀ (c v₀) q D ≤ a.flatValue F +
       ((Vleft fun v : disjSumInProof a v₀ (c v₀) q S D => (a.recGt v₀ (c v₀) q).y v) - Vleft fun v : S => a.y v) *
         Real.log (Fintype.card M) := by
     induction D using Finset.induction_on with
@@ -229,7 +229,7 @@ theorem inrInlBound_7 (D : Finset Q) {p : Q} (hp : p ∉ D) : inrInl_39 F a v₀
       (ws := fun v x => (a.recGt v₀ (c v₀) q).wt v x.1) (wt := (a.recGt v₀ (c v₀) q).wt)
       (Sum.rec (fun _ _ => le_rfl) fun _ _ => le_rfl)
     · rw [← disjSumEqInsert] at h1
-      exact (add_right_comm ..).trans_le (add_le_add_left (h1.trans h2) a.finsuppStrictBound)
+      exact (add_right_comm ..).trans_le (add_le_add_left (h1.trans h2) a.weightOffset)
     · rw [inrInlEqInr_2]
       refine if_congr ?_ (if_congr (forall₂_congr fun p' hp' => Eq.congr_left ?_) rfl rfl) rfl
       · exact (forall_congr' fun u => imp_congr_left mem_singleton).trans <| forall_eq.trans <|
@@ -245,13 +245,13 @@ theorem inrInlBound_7 (D : Finset Q) {p : Q} (hp : p ∉ D) : inrInl_39 F a v₀
   · obtain ⟨p', -, rfl⟩ := hoff v hvImpl
     rfl
 
-theorem vleftBound_6 : a.zMod_7 F + (Vleft (Sum.elim a.y q) - Vleft a.y) * Real.log (Fintype.card M) ≤
-    (a.recGt v₀ (c v₀) q).zMod_7 F := by
+theorem vleftBound_6 : a.flatValue F + (Vleft (Sum.elim a.y q) - Vleft a.y) * Real.log (Fintype.card M) ≤
+    (a.recGt v₀ (c v₀) q).flatValue F := by
   have e₀ : (Vleft fun v : (univ : Finset a.V) => a.y v) = Vleft a.y :=
     vleftIdentity_2 _ _ (by ext; simp)
   have e₁ : Vleft (Sum.elim (fun v : (univ : Finset a.V) => a.y v) q) = Vleft (Sum.elim a.y q) :=
     vleftIdentity_2 _ _ (by ext; simp)
-  have key (D : Finset Q) : a.zMod_7 F +
+  have key (D : Finset Q) : a.flatValue F +
       ((Vleft fun v : disjSumInProof a v₀ (c v₀) q univ D => (a.recGt v₀ (c v₀) q).y v) - Vleft a.y) *
         Real.log (Fintype.card M) ≤ inrInl_39 F a v₀ (c v₀) q D := by
     induction D using Finset.induction_on with

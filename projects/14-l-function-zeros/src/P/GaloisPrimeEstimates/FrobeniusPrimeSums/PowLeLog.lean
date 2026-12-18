@@ -26,7 +26,7 @@ theorem powLeLog_16 {A ε : ℝ} (hA : 0 < A) (hε : 0 < ε) {d : ℕ} (hd : 0 <
   obtain ⟨hLLeY, hl2Impl, hY0Impl⟩ := hT Y₀ (hxTImpl.trans hY)
   have hx0 : 0 ≤ x := by linarith
   have hxp : 0 < x := by linarith
-  have differentiableOnEqExp : Real.log (2 * Y₀) ≤ ε * Y₀ ^ ((1 : ℝ) / 3) := by
+  have argumentInProof_397 : Real.log (2 * Y₀) ≤ ε * Y₀ ^ ((1 : ℝ) / 3) := by
     rw [Real.log_mul two_ne_zero hY0Impl.ne']
     linarith
   have hd1Impl : (1 : ℝ) ≤ d := by exact_mod_cast hd
@@ -61,7 +61,7 @@ theorem powLeLog_16 {A ε : ℝ} (hA : 0 < A) (hε : 0 < ε) {d : ℕ} (hd : 0 <
         ≤ Y₀ ^ ((1 : ℝ) / 3) * Y₀ ^ ((2 : ℝ) / 3) := by
           rw [e4]; exact mul_le_mul_of_nonneg_left e5 hc
       _ = Y₀ := e6
-  calc Real.log (2 * Y₀) ≤ ε * Y₀ ^ ((1 : ℝ) / 3) := differentiableOnEqExp
+  calc Real.log (2 * Y₀) ≤ ε * Y₀ ^ ((1 : ℝ) / 3) := argumentInProof_397
     _ ≤ ε * (Y₀ * x ^ (-(2 * A / 3))) := mul_le_mul_of_nonneg_left toIntegerInProof hε.le
     _ ≤ ε * (Y₀ * ζ ^ (d + 1)) :=
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hz hY0Impl.le) hε.le

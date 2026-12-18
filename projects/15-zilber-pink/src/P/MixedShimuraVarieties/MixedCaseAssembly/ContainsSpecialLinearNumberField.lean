@@ -10,7 +10,7 @@ open MvPolynomial
 
 def ContainsSpecialLinearNumberField (cls : MvPolynomialSubringCondition) (g r M n : ℕ) : Prop := ∀ 𝔲 (D : distLeAdd g r M 𝔲) 𝔮 T₀, IntegralIdentityLogCondition 𝔮 T₀ → detNeAlgebraMap g 𝔲 ≤ 𝔮 →
   cls g r M 𝔲 (fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔮 T₀)) → minpolyIdentity 𝔮 T₀ < n + Module.finrank ℚ 𝔲 →
-  ∀ (𝒰 : Ultrafilter ℕ) (p : ℕ → Pt (g + r)) q, (∀ m, p m ∈ detEqUniv g r) →
+  ∀ (𝒰 : Ultrafilter ℕ) (p : ℕ → Pt (g + r)) q, (∀ m, p m ∈ upperLeftSiegelDomain g r) →
     (∀ᶠ m in (𝒰 : Filter ℕ), p m ∈ fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔮 T₀)) → D.subfieldInProof_3 F.AlgebraicNumbersImpl 𝒰 p q →
     ∀ᶠ m in (𝒰 : Filter ℕ), D.aevalIdentitySubfield (D.detLog F.AlgebraicNumbersImpl q) ≤ D.aevalIdentitySubfield (D.detLog F.AlgebraicNumbersImpl (p m))
 
@@ -21,7 +21,7 @@ theorem isSymmInProof_9 (l : submoduleFrame) {𝔲 : Sub r} {𝔥 : Lie (g + r)}
   rw [(((l.extInProof_7 g r).1 ℚ 0 (-c) 0 0 a 0 v S S').2.1.1 e).2.2.2]; exact hs
 
 theorem detLogEqMinpolyIdentity (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {M : ℕ} {𝔲 : Sub r} {D : distLeAdd g r M 𝔲} (ha : D.AlgImpl) {T : Pt (g + r)}
-    (hT : T ∈ detEqUniv g r) : D.aevalIdentitySubfield (D.detLog F.AlgebraicNumbersImpl T) = (minpolyIdentity (lieInProof_2 𝔲 T) T : ℤ) - Module.finrank ℚ 𝔲 - D.aevalLeMul T := by
+    (hT : T ∈ upperLeftSiegelDomain g r) : D.aevalIdentitySubfield (D.detLog F.AlgebraicNumbersImpl T) = (minpolyIdentity (lieInProof_2 𝔲 T) T : ℤ) - Module.finrank ℚ 𝔲 - D.aevalLeMul T := by
   have e : D.aevalLeMul T = D.algDim (D.detLog F.AlgebraicNumbersImpl T) := rfl
   rw [distLeAdd.dimIdentity_4 G ha.1 F.AlgebraicNumbersImpl hT, ← distLeAdd.aevalIdentityEqMinpolyIdentity l ha hT, e]; push_cast; ring
 
@@ -30,7 +30,7 @@ theorem polynomialIdentity_2 (G : DomIntegralIdentityFinFaceData) (l : submodule
     {T₀ q q' : Pt (g + r)} (h₀ : IntegralIdentityLogCondition 𝔮 T₀) (hn : minpolyIdentity 𝔮 T₀ < n + 1 + Module.finrank ℚ 𝔲) (le : subgroupSubmoduleSubmodule ≤ 𝔮)
     (s : LieSubNormalizerClsData subgroupSubmoduleSubmodule 𝔟 lieInProof_139 subInProof_23) (hu : detNeAlgebraMap g 𝔲 ≤ 𝔟) (hc : cls g r M subInProof_23 (fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔮 T₀))) (hq : IntegralIdentityLogCondition subgroupSubmoduleSubmodule q)
     (hb : Module.finrank ℚ 𝔲 < minpolyIdentity 𝔟 q) (w : q' ∈ submoduleSubmodule 𝔟 q) (aMembership : IntegralIdentityLogCondition lieInProof_139 q') {𝒰 : Ultrafilter ℕ} {a a' : ℕ → Pt (g + r)}
-    (lim : D₁.subfieldInProof_3 F.AlgebraicNumbersImpl 𝒰 a' q') (ev : ∀ᶠ m in (𝒰 : Filter ℕ), a' m ∈ submoduleSubmodule 𝔟 (a m) ∧ a m ∈ detEqUniv g r ∧ IntegralIdentityLogCondition lieInProof_139 (a' m) ∧
+    (lim : D₁.subfieldInProof_3 F.AlgebraicNumbersImpl 𝒰 a' q') (ev : ∀ᶠ m in (𝒰 : Filter ℕ), a' m ∈ submoduleSubmodule 𝔟 (a m) ∧ a m ∈ upperLeftSiegelDomain g r ∧ IntegralIdentityLogCondition lieInProof_139 (a' m) ∧
       D₁.aevalLeMul (a' m) = 0 ∧ minpolyIdentity 𝔟 q + D₁.aevalLeMul q' + D.aevalLeMul (a m) ≤ minpolyIdentity (𝔟 ⊓ lieInProof_2 𝔲 (a m)) (a m) + D.aevalLeMul q) :
     ∀ᶠ m in (𝒰 : Filter ℕ), D.aevalIdentitySubfield (D.detLog F.AlgebraicNumbersImpl q) ≤ D.aevalIdentitySubfield (D.detLog F.AlgebraicNumbersImpl (a m)) := by
   obtain ⟨a'', h1, h2⟩ := existsFilter_4 (P := fun x => IntegralIdentityLogCondition lieInProof_139 x) (Q := fun m x => x = a' m)
@@ -62,7 +62,7 @@ theorem algebraicIndependentGt (G : DomIntegralIdentityFinFaceData) (l : submodu
   have alg : ∀ 𝔲 (D : distLeAdd g r M 𝔲), D.AlgImpl := al r
   have submoduleInProof_8 := b.extInProof_2 g r M c 𝒯 hg
   have pl := fun (𝒰 : Ultrafilter ℕ) (p : ℕ → Pt (g + r)) => tendstoGtAtTop_22 g r M c 𝒯 hg F.AlgebraicNumbersImpl 𝒰 p inferInstance le_rfl
-  have hAlgebraicNumbersIdentity_7 : ∀ 𝔲 (D : distLeAdd g r M 𝔲), ∀ T ∈ detEqUniv g r, D.aevalLeMul T = finrankLeMinpoly F.AlgebraicNumbersImpl (D.θ T) := fun 𝔲 D T hT =>
+  have hAlgebraicNumbersIdentity_7 : ∀ 𝔲 (D : distLeAdd g r M 𝔲), ∀ T ∈ upperLeftSiegelDomain g r, D.aevalLeMul T = finrankLeMinpoly F.AlgebraicNumbersImpl (D.θ T) := fun 𝔲 D T hT =>
     (((b.conjInProof_4 g r M c 𝒯 hg 𝔲 D).2.1 F.AlgebraicNumbersImpl).2.2 T hT).2.2.1 inferInstance
   have main : ∀ n, ContainsSpecialLinearNumberField cls g r M n := by
     intro n
@@ -81,7 +81,7 @@ theorem algebraicIndependentGt (G : DomIntegralIdentityFinFaceData) (l : submodu
         obtain ⟨lieInProof_139, subInProof_23, s, c'⟩ := (st _ _ _ _ _ hc D.symm).2.2.1 𝔮 _ 𝔟 T hT inf_le_left tMembership (by rw [h₀.matrixIdentity_28 tMembership])
           (le_inf h1 𝔟.le_normalizer) inf_le_right h2
         exact ⟨lieInProof_139, subInProof_23, s, c', mu r subInProof_23 (isSymmInProof_9 l ((s.le.2.2.2.trans inf_le_right).trans h1) h₀.2.1)⟩
-      have pos : ∀ (p : ℕ → Pt (g + r)) q, (∀ m, p m ∈ detEqUniv g r) →
+      have pos : ∀ (p : ℕ → Pt (g + r)) q, (∀ m, p m ∈ upperLeftSiegelDomain g r) →
           (∀ᶠ m in (𝒰 : Filter ℕ), p m ∈ fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔮 T₀) ∧ 0 < D.aevalLeMul (p m)) → D.subfieldInProof_3 F.AlgebraicNumbersImpl 𝒰 p q →
           ∀ᶠ m in (𝒰 : Filter ℕ), D.aevalIdentitySubfield (D.detLog F.AlgebraicNumbersImpl q) ≤ D.aevalIdentitySubfield (D.detLog F.AlgebraicNumbersImpl (p m)) := by
         intro p q hp ev lim
@@ -130,16 +130,16 @@ theorem algebraicIndependentGt (G : DomIntegralIdentityFinFaceData) (l : submodu
         have := pos a q (fun m => (h1 m).1.1) (Eventually.of_forall fun m => ⟨sinInProof (h1 m).1, (h1 m).2⟩)
           (lim.up (h2.mono fun m y => ⟨(h1 m).1, y.1⟩))
         filter_upwards [this, h2] with m x y using x.trans y.2
-      obtain ⟨t, t1, t2, t3Impl⟩ := closedInclusion (D.noeth G) (xMemDetLog (detEqUniv g r) D.θ F.AlgebraicNumbersImpl q) F.AlgebraicNumbersImpl.zero_mem
+      obtain ⟨t, t1, t2, t3Impl⟩ := closedInclusion (D.noeth G) (xMemDetLog (upperLeftSiegelDomain g r) D.θ F.AlgebraicNumbersImpl q) F.AlgebraicNumbersImpl.zero_mem
       obtain ⟨E, E1Impl, E2, E3⟩ := finiteDimensionalLeAlgebraic (t1.insert _) (Set.insert_subset (powMemAlgebraicNumbers hM) t2)
-      have cVImpl : F.ClosedImpl (detEqUniv g r) (F.mvPolynomialIsHomogeneous_3 D.θ E) (D.detLog F.AlgebraicNumbersImpl q) :=
+      have cVImpl : F.ClosedImpl (upperLeftSiegelDomain g r) (F.mvPolynomialIsHomogeneous_3 D.θ E) (D.detLog F.AlgebraicNumbersImpl q) :=
         closedInProof ((Set.subset_insert _ _).trans E2) t3Impl
       have hEMembership_4 := E2 (Set.mem_insert _ _)
       obtain ⟨c₁, k₁, hA⟩ := ar r 𝔲 D E _ E1Impl hEMembership_4 cVImpl ((st _ _ _ _ _ hc D.symm).1 _ sinInProof)
       have isAlgebraicInProof_16 : ∀ᶠ m in (𝒰 : Filter ℕ), ∀ c₀ i, D.θ (p m) i / D.θ (p m) c₀ ∈ F.AlgebraicNumbersImpl := h.mono fun m h0 =>
         (iffDivZeroZeroMem k.hRK (D.evalIffFilter (hp m))).1 (by rw [← hAlgebraicNumbersIdentity_7 _ _ _ (hp m)]; omega)
       have subIff := G.f.subIff_5 _ _ _ D.θ D.𝒯 _ _ _ _ D.model hs
-      rcases 𝒰.em fun m => ∀ σ : ℂ ≃+* ℂ, (∀ y ∈ E, σ y = y) → ∀ p', F.ClosedConditionDimCondition_2 (detEqUniv g r) D.θ σ (p m) p' →
+      rcases 𝒰.em fun m => ∀ σ : ℂ ≃+* ℂ, (∀ y ∈ E, σ y = y) → ∀ p', F.ClosedConditionDimCondition_2 (upperLeftSiegelDomain g r) D.θ σ (p m) p' →
         ∀ d, F.IntermediateFieldFiniteDimensional E d (D.θ p') → D.EncArrTopEncData (D.aevalIdentity_2 p') (c₁ * d ^ k₁) with hx | hx
       · have fin := k.conjInProof_44 _ _ _ D.θ D.𝒯 _ _ _ _ D.model hs (rangeLeStar r 𝔲 D) E (algebraicNumbersCountable_2.mono E3).to_subtype hEMembership_4 _ cVImpl c₁ k₁
         obtain ⟨S, -, hS⟩ := (Ultrafilter.eventually_exists_mem_iff (f := 𝒰) (P := fun S m => S = D.aevalIdentity_2 (p m)) fin).1 (by
@@ -162,8 +162,8 @@ theorem algebraicIndependentGt (G : DomIntegralIdentityFinFaceData) (l : submodu
         obtain ⟨σ, hσ, p', c1, d, hd, notBallCountable⟩ := powBoundInProof_8
         obtain ⟨d1, d2⟩ := (subIff.2.2 σ (hσ _ hEMembership_4)).2 _ _ c1
         obtain ⟨d3, mulLePow⟩ := d2 E hσ
-        obtain ⟨valuationIdentity_8, valueEqZero_18⟩ := mulLePow _ cVImpl
-        obtain ⟨σ', p'', 𝔫, hσ', c2, n1, n2Impl, toNNRealSubmodule, powBoundInProof_3, addLePow⟩ := (hA d p' (valuationIdentity_8.1 x1) hd fun j => powBoundInProof_2 (valueEqZero_18 j)).resolve_left notBallCountable
+        obtain ⟨valuationIdentity_8, argumentInProof_441⟩ := mulLePow _ cVImpl
+        obtain ⟨σ', p'', 𝔫, hσ', c2, n1, n2Impl, toNNRealSubmodule, powBoundInProof_3, addLePow⟩ := (hA d p' (valuationIdentity_8.1 x1) hd fun j => powBoundInProof_2 (argumentInProof_441 j)).resolve_left notBallCountable
         obtain ⟨e1, e2⟩ := (subIff.2.2 σ' (hσ' _ hEMembership_4)).2 _ _ c2
         obtain ⟨e3Impl, e4⟩ := e2 E hσ'
         have v'' := (e4 _ cVImpl).1.1 (valuationIdentity_8.1 x1)
@@ -242,7 +242,7 @@ theorem algebraicIndependentGt (G : DomIntegralIdentityFinFaceData) (l : submodu
         ⟨by rw [← y.1]; exact aMemDetLog _ _ (a1 m).1, by rw [y.1]; exact aMemDetLog _ _ (hp m)⟩)
       have rangeNatDegree_23 : q ∈ D.detLog E (arithmeticActionImpl γ.1 q₁) := by rw [limsupENNReal.detLogEqUniv (L1.transitionMapImpl E3)]; exact aMemDetLog _ _ lim.1
       have hboundaryEq := neIffMvPolynomialLe k.hRK (D.evalIffFilter lim.1) rangeNatDegree_23
-      have matrixZModEqEval : ∀ T ∈ detEqUniv g r, D.aevalLeMul T = finrankLeMinpoly E (D.θ T) := fun T hT => by
+      have matrixZModEqEval : ∀ T ∈ upperLeftSiegelDomain g r, D.aevalLeMul T = finrankLeMinpoly E (D.θ T) := fun T hT => by
         rw [hAlgebraicNumbersIdentity_7 _ _ _ hT]
         exact ((k.hRK _ _ E _ _ (D.evalIffFilter hT) (D.evalIffFilter hT)).2.2.2 F.AlgebraicNumbersImpl E3).2 fun t ht => isAlgebraicInProof_34 E ht
       have eq : D.detLog F.AlgebraicNumbersImpl (arithmeticActionImpl γ.1 q₁) = D.detLog F.AlgebraicNumbersImpl q := by

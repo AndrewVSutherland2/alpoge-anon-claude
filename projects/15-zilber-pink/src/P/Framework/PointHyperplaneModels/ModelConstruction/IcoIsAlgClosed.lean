@@ -35,7 +35,7 @@ theorem piecewiseEqOfNotMemSmul {A : Set ℝ} (hA : MeasurableSet A) (γ δ : Bo
 
 theorem mulIdentity_129 (t : ℝ≥0) (γ : BoundedWeight (p := p)) (μ) : (γ.smul t).1 μ = t * γ.1 μ := rfl
 
-theorem icoMeasurable (γ δ : BoundedWeight (p := p)) (μ) : (γ.logbPrime δ).1 μ = γ.1 μ - δ.1 μ := rfl
+theorem icoMeasurable (γ δ : BoundedWeight (p := p)) (μ) : (γ.sub δ).1 μ = γ.1 μ - δ.1 μ := rfl
 
 theorem ptsLeEval (γ : BoundedWeight (p := p)) : ∃ R : ℝ≥0, ∀ μ ∈ Ico (1 : ℝ) p, γ.1 μ ≤ R :=
   ⟨_, fun μ hμ => Set.Nonempty.some_mem γ.2.2 ⟨μ, hμ, rfl⟩⟩
@@ -53,10 +53,10 @@ variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] [Infinite K] [CharP K p] 
   [Algebra (ZMod p) K]
 variable {M : FiniteMassSubmoduleSystem.{0} K} {a : Action (eventuallyFixingGL p) M} {X : PointHyperplaneModel a} (B : SpectralRepresentation X)
 
-theorem icoMembership : ∀ᵐ μ ∂B.m, μ ∈ Ico (1 : ℝ) p := B.aevalMemAdjoin_2
+theorem icoMembership : ∀ᵐ μ ∂B.m, μ ∈ Ico (1 : ℝ) p := B.ae_mem_Ico
 
 theorem integrableGtGaussianReal (γ δ : BoundedWeight (p := p)) : Integrable (fun μ => (γ.1 μ * δ.1 μ : ℝ)) B.m :=
-  B.integrableGtGaussianReal γ δ
+  B.integrable_weight_mul γ δ
 
 theorem icoBoxCondition {matrixInProof_953 ψ₁ ψ : BoundedWeight (p := p)}
     (h : ∀ μ ∈ Ico (1 : ℝ) p, ψ.1 μ = matrixInProof_953.1 μ + ψ₁.1 μ) :
@@ -70,7 +70,7 @@ theorem distBound_35 {ψ ψ' : BoundedWeight (p := p)} {A : Set ℝ} (hA : Measu
   have := B.fin
   have hle : ∫ μ, ((ψ.1 μ : ℝ) - ψ'.1 μ) ^ 2 ∂B.m ≤ ∫ μ, A.indicator (fun _ => ε ^ 2) μ ∂B.m := by
     refine integral_mono_ae (((B.memLpInProof_2 ψ).sub (B.memLpInProof_2 ψ')).integrable_sq)
-      ((integrable_const _).indicator hA) (B.aevalMemAdjoin_2.mono fun μ hμ => ?_)
+      ((integrable_const _).indicator hA) (B.ae_mem_Ico.mono fun μ hμ => ?_)
     show ((ψ.1 μ : ℝ) - ψ'.1 μ) ^ 2 ≤ A.indicator (fun _ => ε ^ 2) μ
     by_cases hμA : μ ∈ A
     · rw [indicator_of_mem hμA]
@@ -87,7 +87,7 @@ theorem smulLowIdentity {A : Set ℝ} (hA : MeasurableSet A) (c : BoundedWeight 
     fun γ => (matrixEqPow _).symm.trans (B.pairing_ofWeight_eq_integral γ γ)
   set u := normLeBoundedContinuousFunction hA (c.smul p) c
   rw [e, e, B.pairing_ofWeight_eq_integral, ← integral_const_mul, ← integral_const_mul,
-    ← integral_add (B.integrableGtGaussianReal u u) ((B.integrableGtGaussianReal c c).const_mul _)]
+    ← integral_add (B.integrable_weight_mul u u) ((B.integrable_weight_mul c c).const_mul _)]
   refine integral_congr_ae (.of_forall fun μ => ?_)
   by_cases hμ : μ ∈ A
   · simp only [u, mulMemIcc hA _ _ hμ, mulIdentity_129]; push_cast; ring
@@ -158,7 +158,7 @@ theorem existsIcoLinearIndependent : ∃ D : ℝ, ∀ (n : ℕ) (ψ : BoundedWei
       · have tendstoAtTop_26 : u.1 μ ≤ ψ.1 μ := by rw [← NNReal.coe_le_coe, hu]; nlinarith
         refine ⟨tendstoAtTop_26, ?_, ?_⟩ <;> rw [← NNReal.coe_le_coe, NNReal.coe_sub tendstoAtTop_26] <;> push_cast <;>
           rw [hu] <;> nlinarith
-    have hB := (smulLinearIndependent hM hz hc hA).add (ih (ψ.logbPrime u) fun μ hμ => (key μ hμ).2)
+    have hB := (smulLinearIndependent hM hz hc hA).add (ih (ψ.sub u) fun μ hμ => (key μ hμ).2)
       (icoBoxCondition B fun μ hμ => (add_tsub_cancel_of_le (key μ hμ).1).symm)
     exact fun σ => (hB σ).trans (le_of_eq (by push_cast; ring))
 

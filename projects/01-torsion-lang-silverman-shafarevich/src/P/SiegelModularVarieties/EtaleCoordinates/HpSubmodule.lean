@@ -22,7 +22,7 @@ private lemma analyticAtGt_40 (hValuationSubringGtPowerSeries : IdealCondition) 
   ((hValuationSubringGtPowerSeries g').2.1 i j (u v) hvImpl).comp hu.restrictScalars
 
 theorem hpSubmodule : IdealConditionMvPolynomialCondition := by
-  intro hValuationSubringGtPowerSeries coreInProof_9 g d e _ _ h S Γ hcov hpc g' X L ⟨finsuppStrictBound, σ, hσ, logHeightLeFinrank⟩ p hp p' hp'
+  intro hValuationSubringGtPowerSeries coreInProof_9 g d e _ _ h S Γ hcov hpc g' X L ⟨argumentInProof_399, σ, hσ, logHeightLeFinrank⟩ p hp p' hp'
   by_contra hnot
   obtain ⟨f, hfx, hFLNePolynomial⟩ := Submodule.exists_dual_map_eq_bot_of_notMem hnot inferInstance
   have hLatticeEqBy_3 : ∀ a ∈ L, f a = 0 := fun a ha => by
@@ -31,9 +31,9 @@ theorem hpSubmodule : IdealConditionMvPolynomialCondition := by
   obtain ⟨G, hG⟩ : ∃ G : submoduleInProof_9 g' → ℝ, G = fun v => f (castAddNatAdd v) := ⟨_, rfl⟩
   have logSc : ∀ v, G v = ∑ i, ∑ j, f (Matrix.single i j 1) * castAddNatAdd v i j := fun v => by
     rw [hG]; exact matrixIdentity_1278 f _
-  have hloc : ∀ᶠ w in 𝓝 finsuppStrictBound, (w, σ w) ∈ S ∧ G (X.pr (σ w).1) = G (X.pr (σ finsuppStrictBound).1) := by
+  have hloc : ∀ᶠ w in 𝓝 argumentInProof_399, (w, σ w) ∈ S ∧ G (X.pr (σ w).1) = G (X.pr (σ argumentInProof_399).1) := by
     obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff_ball.mp (logHeightLeFinrank.and hσ.eventually_analyticAt)
-    have hdiff : ∀ w ∈ ball finsuppStrictBound r,
+    have hdiff : ∀ w ∈ ball argumentInProof_399 r,
         HasFDerivAt (fun y => G (X.pr (σ y).1)) (0 : (d → ℂ) →L[ℝ] ℝ) w := by
       intro w hw
       obtain ⟨⟨hS, hL⟩, algebraMapInProof_169⟩ := hball w hw
@@ -59,11 +59,11 @@ theorem hpSubmodule : IdealConditionMvPolynomialCondition := by
       convert hs using 1
       ext y
       simp [Finset.sum_apply]
-    have hconst : ∀ w ∈ ball finsuppStrictBound r, G (X.pr (σ w).1) = G (X.pr (σ finsuppStrictBound).1) := fun w hw =>
-      isOpen_ball.is_const_of_fderiv_eq_zero (convex_ball finsuppStrictBound r).isPreconnected
+    have hconst : ∀ w ∈ ball argumentInProof_399 r, G (X.pr (σ w).1) = G (X.pr (σ argumentInProof_399).1) := fun w hw =>
+      isOpen_ball.is_const_of_fderiv_eq_zero (convex_ball argumentInProof_399 r).isPreconnected
         (fun y hy => (hdiff y hy).differentiableAt.differentiableWithinAt)
         (fun y hy => (hdiff y hy).fderiv) hw (mem_ball_self hr)
-    filter_upwards [ball_mem_nhds finsuppStrictBound hr] with w hw
+    filter_upwards [ball_mem_nhds argumentInProof_399 hr] with w hw
     exact ⟨((hball w hw).1).1, hconst w hw⟩
   have hAnalyticAtEqAnalyticOnNhd : ∀ q ∈ S, AnalyticAt ℝ (fun q : inrIdentitySubmodule g d e => G (X.pr q.2.1)) q := by
     intro q hq
@@ -78,12 +78,12 @@ theorem hpSubmodule : IdealConditionMvPolynomialCondition := by
       (analyticAt_const (v := f (Matrix.single i j 1))).mul (analyticAtGt_40 hValuationSubringGtPowerSeries _ hpq (X.analyticAtGtPolynomial q hq).2 i j) using 1
     ext y
     simp [Finset.sum_apply]
-  have key : ∀ q ∈ S, G (X.pr q.2.1) = G (X.pr (σ finsuppStrictBound).1) := by
+  have key : ∀ q ∈ S, G (X.pr q.2.1) = G (X.pr (σ argumentInProof_399).1) := by
     intro q hq
     have hF := coreInProof_9 g d e h S Γ hcov hpc
-      (fun q => ((G (X.pr q.2.1) - G (X.pr (σ finsuppStrictBound).1) : ℝ) : ℂ))
+      (fun q => ((G (X.pr q.2.1) - G (X.pr (σ argumentInProof_399).1) : ℝ) : ℂ))
       (fun q hq => (Complex.ofRealCLM.analyticAt _).comp ((hAnalyticAtEqAnalyticOnNhd q hq).sub analyticAt_const))
-      ⟨finsuppStrictBound, σ, hσ.continuousAt, hloc.mono fun w hw => ⟨hw.1, by simp [hw.2]⟩⟩ q hq
+      ⟨argumentInProof_399, σ, hσ.continuousAt, hloc.mono fun w hw => ⟨hw.1, by simp [hw.2]⟩⟩ q hq
     exact sub_eq_zero.mp (Complex.ofReal_eq_zero.mp hF)
   apply hfx
   have hp1 := key p hp

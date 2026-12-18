@@ -1,6 +1,6 @@
 import P.ResidueGeometry.ResidueApproximation.NameIsRat
 import P.Framework.PrimePowerFiltrations.EquivariantRules.BinEntropyLogCondition
-import P.ResidueGeometry.ScaleRegimes.DerivIdealSheafIteratePowLe
+import P.ResidueGeometry.ScaleRegimes.ScaleInequalitiesAndSampling
 
 open scoped NNReal BigOperators
 noncomputable section
@@ -71,15 +71,15 @@ private theorem lamBound_14 (h : NatAbsMinCondition n a s) :
     _ ≤ s.J := hE.trans (hl.trans hLamEqDivEqMulInv)
 
 private theorem lamBoundLeSelfPow (h : NatAbsMinCondition n a s) {q : ℕ} [NeZero q] {X : MixedSampleSpace → ZMod q} (hX : IsUniformLocal X)
-    (hq : s.logHeightLeFinrank_2 n 10 1 ≤ q) : MatrixPosCardBitsData s n 10 (lieLeNorm X) := by
+    (hq : s.powAddTwo n 10 1 ≤ q) : MatrixPosCardBitsData s n 10 (lieLeNorm X) := by
   obtain ⟨-, hZModIdentity_9, -, hl1Impl, hLamEqDivEqMulInv, -⟩ := lamBound_14 h
   have hJImpl : 1 ≤ s.J := hl1Impl.trans ((le_self_pow₀ hl1Impl (by norm_num)).trans hLamEqDivEqMulInv)
   refine ⟨hX.1.comp fun x => (x.val : ℤ), fun p => ?_⟩
   have : NeZero ((p.1 : ℕ) ^ n) := ⟨(pow_pos p.1.2.pos n).ne'⟩
   have hbase : s.J ^ (10 * n + 60) ≤ (q : ℝ) := by
-    have h1 : (s.logHeightLeFinrank_2 n 10 1 : ℝ) ≤ q := by exact_mod_cast hq
+    have h1 : (s.powAddTwo n 10 1 : ℝ) ≤ q := by exact_mod_cast hq
     refine le_trans ?_ h1
-    simp only [Sc.logHeightLeFinrank_2, Sc.algebraMapIdentity, pow_one]
+    simp only [Sc.powAddTwo, Sc.algebraMapIdentity, pow_one]
     push_cast
     have := Nat.le_ceil (s.J ^ ((n + 4) * 10 + 20))
     rw [show (n + 4) * 10 + 20 = 10 * n + 60 by ring] at this ⊢
@@ -113,7 +113,7 @@ private theorem lamBoundLeSelfPow (h : NatAbsMinCondition n a s) {q : ℕ} [NeZe
   linarith
 end UltrafilterTendstoAtTopRepData
 
-section NumberFieldLogHeightCondition
+section ShiftParameterBounds
 
 private theorem sqrtLeV {x c : ℝ} (hc : 0 ≤ c) (h : x ≤ c ^ 2) : √x ≤ c :=
   (Real.sqrt_le_sqrt h).trans (Real.sqrt_sq hc).le
@@ -150,11 +150,11 @@ private theorem addLePow_12 {P Θ ε ρ t l J σ e d : ℝ} (ht : 10 ^ 6 ≤ t) 
   have hPowEqLeMulOfOneLeRight_2 : ρ * P ≤ ρ * P * t ^ 2 := le_mul_of_one_le_right (by positivity) ht2Impl
   have hA : 1 ≤ ρ * P := one_le_mul_of_one_le_of_one_le hρ hP
   have hl1Impl : 1 ≤ l := by linarith
-  have hAlgebraMapNeZero : 0 ≤ l := by linarith
+  have argumentInProof_405 : 0 ≤ l := by linarith
   have hPowEqMinLeRight : ε ^ 3 ≤ ε := by
     have : ε ^ 2 ≤ 1 := by nlinarith
     nlinarith
-  have hPresheafIdentity : t ^ 6 ≤ ε * l := h6Impl.trans (mul_le_mul_of_nonneg_right hPowEqMinLeRight hAlgebraMapNeZero)
+  have hPresheafIdentity : t ^ 6 ≤ ε * l := h6Impl.trans (mul_le_mul_of_nonneg_right hPowEqMinLeRight argumentInProof_405)
   have hPowEqLeTrans_17 : 10 ^ 6 ≤ t ^ 6 := le_trans ht (le_self_pow₀ ht1Impl (by norm_num))
   have hMulEqLeMulOfOneLeLeft_13 : ε * l ≤ P * (ε * l) := le_mul_of_one_le_left (by linarith) hP
   subst he hd
@@ -205,11 +205,11 @@ private theorem addLePow_12 {P Θ ε ρ t l J σ e d : ℝ} (ht : 10 ^ 6 ≤ t) 
   have hPowIdentity_178 : 0 ≤ ρ * P * t ^ 2 := by positivity
   have hPowEqLeMulOfOneLeRight_4 : P ≤ P * t ^ 2 := le_mul_of_one_le_right hP0 ht2Impl
   have memComplSingletonIff_4 : 18 * P * t ^ 2 ≤ l := by linarith
-  have memComplSingletonIff : 20 * (ρ * P) ≤ l := by linarith
+  have argumentInProof_436 : 20 * (ρ * P) ≤ l := by linarith
   have h9Impl : 9 * P ≤ l := by linarith
-  have hMulLeMulOfNonnegRightIdentity_18 := mul_le_mul_of_nonneg_right memComplSingletonIff_4 hAlgebraMapNeZero
-  have hOrderBound := mul_le_mul_of_nonneg_right hl hAlgebraMapNeZero
-  have hMulLeMulOfNonnegRightIdentity_20 := mul_le_mul_of_nonneg_right memComplSingletonIff (by positivity : 0 ≤ l ^ 255)
+  have hMulLeMulOfNonnegRightIdentity_18 := mul_le_mul_of_nonneg_right memComplSingletonIff_4 argumentInProof_405
+  have hOrderBound := mul_le_mul_of_nonneg_right hl argumentInProof_405
+  have hMulLeMulOfNonnegRightIdentity_20 := mul_le_mul_of_nonneg_right argumentInProof_436 (by positivity : 0 ≤ l ^ 255)
   have hMulLeMulOfNonnegRightIdentity_19 := mul_le_mul_of_nonneg_right h9Impl (by positivity : 0 ≤ l ^ 255)
   have modInProof := mul_le_mul_of_nonneg_right hA (by positivity : 0 ≤ l * t ^ 2)
   have hMatrixEqRhs := mul_le_mul_of_nonneg_right hA (by positivity : 0 ≤ l ^ 255)
@@ -219,7 +219,7 @@ private theorem addLePow_12 {P Θ ε ρ t l J σ e d : ℝ} (ht : 10 ^ 6 ≤ t) 
   refine ⟨hMulIdentity_25, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith, by
       linarith,
     by linarith, by linarith, by linarith, by linarith, by linarith⟩
-end NumberFieldLogHeightCondition
+end ShiftParameterBounds
 
 private theorem qBound_6 {q : ℕ} [NeZero q] (X : MixedSampleSpace → ZMod q)
     (ω : MixedSampleSpace) : |(lieLeNorm X ω : ℝ)| ≤ q := by
@@ -239,7 +239,7 @@ theorem lamBound_25 (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 :
   obtain ⟨y, isAlgebraicInProof_148, toExtInProof_19, hyL⟩ := h1
   obtain ⟨y', hLam_22, hLam_25, hLam_20⟩ := h0
   have EmptyCarrier := resInProof_18 hadm
-  obtain ⟨algebraMapInProof_148, hLam_29, h6Impl, hsq, -, -, hAlgOfSizeEqBy_4, differentiableOnEqExp⟩ := resInProof_19 hadm
+  obtain ⟨algebraMapInProof_148, hLam_29, h6Impl, hsq, -, -, hAlgOfSizeEqBy_4, argumentInProof_397⟩ := resInProof_19 hadm
   obtain ⟨ht, -, hLamBound_11, hl1Impl, hLamEqDivEqMulInv, hexpImpl⟩ := lamBound_14 hadm
   have ht1Impl : 1 ≤ sumIffAeval s := le_trans (by norm_num) ht
   have ht0Impl : 0 ≤ sumIffAeval s := by linarith
@@ -277,21 +277,21 @@ theorem lamBound_25 (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 :
     have hη : 0 ≤ subringMembershipBMembership n a s := add_nonneg (by unfold subringMembership; positivity) (by positivity)
     rw [eNNRealOfReal_14, toNNRealSubmodule_3, Real.coe_toNNReal', hGLeLamIdentity]
     exact max_le (by nlinarith) (by linarith)
-  have hLam_12 : ∀ {i i' : ℕ}, i ≤ i' → s.logHeightLeFinrank_2 n 10 i ≤ s.logHeightLeFinrank_2 n 10 i' := fun h => by
+  have hLam_12 : ∀ {i i' : ℕ}, i ≤ i' → s.powAddTwo n 10 i ≤ s.powAddTwo n 10 i' := fun h => by
     have hb : 1 ≤ s.algebraMapIdentity n 10 := Nat.one_le_iff_ne_zero.2 (Nat.ceil_pos.2 (by
       have : (1 : ℝ) ≤ s.J := hl1Impl.trans ((le_self_pow₀ hl1Impl (by norm_num)).trans hLamEqDivEqMulInv)
       positivity)).ne'
     exact Nat.add_le_add_right (Nat.pow_le_pow_right hb h) 2
   have hPowEqLeTrans_40 := s.leAddLeftLamIdentityLe n 10 1
   have hAddIdentity_92 := s.leAddLeftLamIdentityLe n 10 (2 * n + 50 - k)
-  have : NeZero (s.logHeightLeFinrank_2 n 10 1) := ⟨by omega⟩
-  have : NeZero (s.logHeightLeFinrank_2 n 10 (2 * n + 50 - k)) := ⟨by omega⟩
+  have : NeZero (s.powAddTwo n 10 1) := ⟨by omega⟩
+  have : NeZero (s.powAddTwo n 10 (2 * n + 50 - k)) := ⟨by omega⟩
   obtain ⟨B, -, -⟩ := jStrictBound hAddIdentity_92 hPowEqLeTrans_40 (naturalInProof_3 := 0) (naturalInProof_2 := 1) fun h =>
       Nat.zero_ne_one (congrArg Prod.snd h)
   have hX : IsUniformLocal B.X := MvPolynomialReflMoveIntegerCases.coordInProof_3 hAddIdentity_92 B.naturalInProof_3
   have hY : IsUniformLocal B.Y := MvPolynomialReflMoveIntegerCases.coordInProof_3 hPowEqLeTrans_40 B.naturalInProof_2
   have hPowEqPowMul : IsUniformLocal B.submoduleZMod_5 := hX.locInProof _
-  have h1K : s.logHeightLeFinrank_2 n 10 1 ≤ s.logHeightLeFinrank_2 n 10 (2 * n + 50 - k) := hLam_12 (by omega)
+  have h1K : s.powAddTwo n 10 1 ≤ s.powAddTwo n 10 (2 * n + 50 - k) := hLam_12 (by omega)
   obtain ⟨u1, hQBound_7, hQBound_8⟩ := hyL (lieLeNorm B.X) (lamBoundLeSelfPow hadm hX h1K) (qBound_6 B.X)
   obtain ⟨u0, hToSubringIdentity_2, hLeRfl_2⟩ := hLam_20 (lieLeNorm B.Y) (lamBoundLeSelfPow hadm hY le_rfl)
     fun ω => (qBound_6 B.Y ω).trans (by exact_mod_cast hLam_12 (by omega))
@@ -302,45 +302,45 @@ theorem lamBound_25 (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 :
   have hJ1 : (1 : ℝ) ≤ s.J := hl1Impl.trans ((le_self_pow₀ hl1Impl (by norm_num)).trans hLamEqDivEqMulInv)
   have hj1 : j + 1 ≤ n := hjn
   have hK' : 2 * n + 49 - k + 1 = 2 * n + 50 - k := by omega
-  have hpn : ∀ p : submoduleInProof_12 10 s.J, ((p.1 : ℕ) : ℝ) ^ n ≤ 2 * (s.logHeightLeFinrank_2 n 10 (2 * n + 49 - k) : ℝ) := fun p =>
+  have hpn : ∀ p : submoduleInProof_12 10 s.J, ((p.1 : ℕ) : ℝ) ^ n ≤ 2 * (s.powAddTwo n 10 (2 * n + 49 - k) : ℝ) := fun p =>
     (EmptyCarrier p).2.2.2.trans (by
-      have : (s.logHeightLeFinrank_2 n 10 1 : ℝ) ≤ s.logHeightLeFinrank_2 n 10 (2 * n + 49 - k) := by exact_mod_cast hLam_12 (by omega)
-      linarith only [this, (by positivity : (0 : ℝ) ≤ s.logHeightLeFinrank_2 n 10 1)])
+      have : (s.powAddTwo n 10 1 : ℝ) ≤ s.powAddTwo n 10 (2 * n + 49 - k) := by exact_mod_cast hLam_12 (by omega)
+      linarith only [this, (by positivity : (0 : ℝ) ≤ s.powAddTwo n 10 1)])
   have hsize : ∀ p : submoduleInProof_12 10 s.J, 2 * ((p.1 : ℕ) : ℝ) ^ (j + 1) ≤
-      2 * (s.logHeightLeFinrank_2 n 10 (2 * n + 49 - k) : ℝ) ∧
-      2 * (s.logHeightLeFinrank_2 n 10 (2 * n + 49 - k) : ℝ) * s.J ^ 5 ≤ (s.logHeightLeFinrank_2 n 10 (2 * n + 50 - k) : ℕ) ∧
-      Real.log (s.logHeightLeFinrank_2 n 10 (2 * n + 50 - k) : ℕ) ≤ s.J := fun p => by
+      2 * (s.powAddTwo n 10 (2 * n + 49 - k) : ℝ) ∧
+      2 * (s.powAddTwo n 10 (2 * n + 49 - k) : ℝ) * s.J ^ 5 ≤ (s.powAddTwo n 10 (2 * n + 50 - k) : ℕ) ∧
+      Real.log (s.powAddTwo n 10 (2 * n + 50 - k) : ℕ) ≤ s.J := fun p => by
     have hp1 : (1 : ℝ) ≤ (p.1 : ℕ) := by exact_mod_cast (p.1.2.one_lt).le
     refine ⟨?_, ?_, ?_⟩
     · have := (EmptyCarrier p).2.2.2
       have h2 : ((p.1 : ℕ) : ℝ) ^ (j + 1) ≤ ((p.1 : ℕ) : ℝ) ^ n := pow_le_pow_right₀ hp1 hj1
-      have h3 : (s.logHeightLeFinrank_2 n 10 1 : ℝ) ≤ s.logHeightLeFinrank_2 n 10 (2 * n + 49 - k) := by
+      have h3 : (s.powAddTwo n 10 1 : ℝ) ≤ s.powAddTwo n 10 (2 * n + 49 - k) := by
         exact_mod_cast hLam_12 (by omega)
       linarith only [this, h2, h3]
     · have := hAlgOfSizeEqBy_4 (2 * n + 49 - k)
       rw [hK'] at this
-      calc 2 * (s.logHeightLeFinrank_2 n 10 (2 * n + 49 - k) : ℝ) * s.J ^ 5 ≤
-            2 * (s.logHeightLeFinrank_2 n 10 (2 * n + 49 - k) : ℝ) * s.J ^ 45 :=
+      calc 2 * (s.powAddTwo n 10 (2 * n + 49 - k) : ℝ) * s.J ^ 5 ≤
+            2 * (s.powAddTwo n 10 (2 * n + 49 - k) : ℝ) * s.J ^ 45 :=
             mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hJ1 (by norm_num)) (by positivity)
         _ ≤ _ := this
-    · have hle : (s.logHeightLeFinrank_2 n 10 (2 * n + 50 - k) : ℝ) ≤ (size n s 0 : ℕ) := by
+    · have hle : (s.powAddTwo n 10 (2 * n + 50 - k) : ℝ) ≤ (size n s 0 : ℕ) := by
         exact_mod_cast hLam_12 (by omega)
-      have hpos : (0 : ℝ) < s.logHeightLeFinrank_2 n 10 (2 * n + 50 - k) := by
-        exact_mod_cast (by omega : 0 < s.logHeightLeFinrank_2 n 10 (2 * n + 50 - k))
-      have hAlgebraMapNeZero : 0 ≤ Real.log (size n s 0 : ℕ) := Real.log_nonneg (by
+      have hpos : (0 : ℝ) < s.powAddTwo n 10 (2 * n + 50 - k) := by
+        exact_mod_cast (by omega : 0 < s.powAddTwo n 10 (2 * n + 50 - k))
+      have argumentInProof_405 : 0 ≤ Real.log (size n s 0 : ℕ) := Real.log_nonneg (by
         exact_mod_cast le_trans (by norm_num : 1 ≤ 2) (s.leAddLeftLamIdentityLe n 10 (3 * n + 51 - 0)))
       have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hadm.order
       have hLamEqLeSelfPow_2 : s.lam ≤ s.J := (le_self_pow₀ hl1Impl (by norm_num)).trans hLamEqDivEqMulInv
-      calc Real.log (s.logHeightLeFinrank_2 n 10 (2 * n + 50 - k) : ℕ) ≤ Real.log (size n s 0 : ℕ) :=
+      calc Real.log (s.powAddTwo n 10 (2 * n + 50 - k) : ℕ) ≤ Real.log (size n s 0 : ℕ) :=
             Real.log_le_log hpos hle
         _ ≤ 400 * n * Real.log (size n s 0 : ℕ) :=
-            le_mul_of_one_le_left hAlgebraMapNeZero (by linarith only [hn1])
-        _ ≤ s.J := by linarith only [differentiableOnEqExp, hLamBound_11, hLamEqLeSelfPow_2]
-  have hSubmoduleZModIdentity_8 : ∀ p, LocLocValuationIdentitySourceData B.submoduleZMod_5 id (b p) (j + 1) (2 * (s.logHeightLeFinrank_2 n 10 (2 * n + 49 - k) : ℝ)) s.J :=
+            le_mul_of_one_le_left argumentInProof_405 (by linarith only [hn1])
+        _ ≤ s.J := by linarith only [argumentInProof_397, hLamBound_11, hLamEqLeSelfPow_2]
+  have hSubmoduleZModIdentity_8 : ∀ p, LocLocValuationIdentitySourceData B.submoduleZMod_5 id (b p) (j + 1) (2 * (s.powAddTwo n 10 (2 * n + 49 - k) : ℝ)) s.J :=
       fun p =>
     ⟨hPowEqPowMul.1, hPowEqPowMul, hSubmoduleMatrixEqFix_3 p, hsize p⟩
   have hSubmoduleZModIdentity_5 : ∀ p, LocLocValuationIdentitySourceData B.submoduleZMod_5 id (bMembership n a s • b p) (j + 1)
-      (2 * (s.logHeightLeFinrank_2 n 10 (2 * n + 49 - k) : ℝ)) s.J := fun p =>
+      (2 * (s.powAddTwo n 10 (2 * n + 49 - k) : ℝ)) s.J := fun p =>
     ⟨hPowEqPowMul.1, hPowEqPowMul, ShareDistSmulTheory.submoduleMatrix_7 (hSubmoduleMatrixEqFix_3 p) _, hsize p⟩
   have hSubmoduleZMod_2 := fun p (hp : ∀ E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n), IsUniformLocal E →
       eventProbability (fun ω => E ω ≠ submoduleInProof_2 _ (lieLeNorm B.submoduleZMod_5) ω) ≤ s.J⁻¹ ^ 4 / 2 →
@@ -350,13 +350,13 @@ theorem lamBound_25 (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 :
   have hDepGtIdentity : EvalGtNcardCondition (2 * (9 * mvPolynomialInProof_4 a s ^ k * inlEqOne n a s) + s.tiImpl 1) fun p =>
       dist (A.reduceFiltration p.1 (bMembership n a s • u)) ((𝒮 p).evalEqZero_2 (bMembership n a s • b p)) ≤
         bMembership n a s * (7 * (mvPolynomialInProof_4 a s ^ k * inlEqOne n a s * s.lam)) ∧
-      PderivGtCondition B.submoduleZMod_5 id (bMembership n a s • b p) (j + 1) (2 * (s.logHeightLeFinrank_2 n 10 (2 * n + 49 - k) : ℝ)) s.J
+      PderivGtCondition B.submoduleZMod_5 id (bMembership n a s • b p) (j + 1) (2 * (s.powAddTwo n 10 (2 * n + 49 - k) : ℝ)) s.J
         (2 * bMembership n a s * (12 * (mvPolynomialInProof_4 a s ^ k * inlEqOne n a s * s.lam))) :=
     hbMImpl.mono le_rfl fun p hp => ⟨by
       rw [ArithmeticGaussianGeometry.resIdentity, LamDenseIsDenseLamData.isometryDistEqEq, RadialMetricAction.distIdentity]
       exact mul_le_mul_of_nonneg_left hp.1 (bMembership n a s).2, (hSubmoduleZMod_2 p hp.2.2).1⟩
   obtain ⟨hLam_28, hLam_27⟩ := nameInProof (𝒮 := 𝒮) (k := 2 * n + 49 - k) (j := j + 1)
-      (Q := s.logHeightLeFinrank_2 n 10 (2 * n + 50 - k))
+      (Q := s.powAddTwo n 10 (2 * n + 50 - k))
     (Z := B.submoduleZMod_5) (x := id) (v := bMembership n a s • u) (b := fun p => bMembership n a s • b p) (Y := Y) hA hadm
         (by omega) (by omega)
     hj1 (hLam_12 (by omega)) (hu.smul hA _) powBoundInProof_3 addLePow hSubmoduleZModIdentity_5 hSubgroupZModEqSubmodule hDepGtIdentity

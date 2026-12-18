@@ -9,7 +9,7 @@ noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.PropDecidableFlatTheory
 open Flat (Vleft)
 
-variable {S M Q : Type} [Fintype S] [Fintype M] [Fintype Q] [DecidableEq Q] {μ : S → ℚ} {a : kroneckerMapTraceEnd}
+variable {S M Q : Type} [Fintype S] [Fintype M] [Fintype Q] [DecidableEq Q] {μ : S → ℚ} {a : WeightedLabelledTensor}
   {φ : S → ∀ v, a.X v} (F : Flat) {G : ℝ}
 
 theorem HaveIPropDecidableCondition.labLeExp [Nonempty M] (ha : HaveIPropDecidableCondition a μ φ) (lab : S → M) {U : Type} [Fintype U] [DecidableEq U]
@@ -41,7 +41,7 @@ theorem HaveIPropDecidableCondition.labLeExp [Nonempty M] (ha : HaveIPropDecidab
     rintro ⟨⟨v, hvImpl⟩, rfl⟩
     obtain ⟨u, rfl⟩ := hT v hvImpl
     exact ⟨u, rfl⟩
-  have hHKIdentity := kroneckerMapTraceEnd.expBound_16 F a₁ T c hInrBound (hmem u₀) q hG
+  have hHKIdentity := WeightedLabelledTensor.expBound_16 F a₁ T c hInrBound (hmem u₀) q hG
   rw [vleftIdentity_2 _ y₀ hrange, vleftIdentity_2 _ (Sum.elim y₀ q)
     (by rw [Set.Sum.elim_range, Set.Sum.elim_range, hrange])] at hHKIdentity
   have himgImpl : (ext a μ φ lab q).ZXCondition (a₁.recGt (.inr u₀) (c (.inr u₀)) q) := by
@@ -89,7 +89,7 @@ theorem HaveIPropDecidableCondition.expBound_61 [MulAction.IsPretransitive Γ M]
   classical
   rcases isEmpty_or_nonempty I with hI | ⟨⟨i₀⟩⟩
   · rw [ha.valueEqZero_414, zero_mul]
-    exact kroneckerMapTraceEnd.valueNonneg_16 F G _
+    exact WeightedLabelledTensor.valueNonneg_16 F G _
   let y₀ : Unit → EuclideanPlane := fun _ => a.y v₀
   let a₁ := ext a (fun s => μ s.1) φ Prod.snd y₀
   let φ₁ := lab_6 a (fun s => μ s.1) φ Prod.snd y₀
@@ -112,7 +112,7 @@ theorem HaveIPropDecidableCondition.expBound_61 [MulAction.IsPretransitive Γ M]
       rcases v with v | u
       exacts [hw v g s, rfl]
     · rw [hLamBound_4 v g x (not_exists.1 hx)]
-  have hC := kroneckerMapTraceEnd.expBound_64 F a₁ ρ hT hwt (.inr ()) (fun m : M => m) (fun g m => hρ (.inr ()) g (i₀, m)) q hG
+  have hC := WeightedLabelledTensor.expBound_64 F a₁ ρ hT hwt (.inr ()) (fun m : M => m) (fun g m => hρ (.inr ()) g (i₀, m)) q hG
   have hrange : Set.range a₁.y = Set.range a.y := by
     refine (Set.Sum.elim_range _ _).trans (Set.union_eq_left.2 ?_)
     rintro _ ⟨u, rfl⟩

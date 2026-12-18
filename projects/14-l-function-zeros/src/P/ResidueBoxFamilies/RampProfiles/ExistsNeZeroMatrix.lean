@@ -34,7 +34,7 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
     OrderReductionHypotheses ce c Θ B x sc h η β m r σ₀ g q q₁ k₀ D R o e U δ δ₁ subringInProof_5 neZeroSubring em →
     ∀ Y : NeZeroMatrixSubringBoxData w sc h η (σ₀ × Fin (r + 1)) q q₁ (fun α => matrixInProof_111 (matrixInProof_103 r (g α.1) α.2) (1 / 2))
       (fun α => matrixInProof_139 r η k₀ α.2) 0 (1 / 2) D R o ν e (3 * sc.n * Real.log sc.Y) U δ δ₁ subringInProof_5 neZeroSubring em,
-    ∀ ζ₁ : ∀ α : σ₀ × Fin (r + 1), NeZeroFamZModCellData w sc q₁ ((logbPrimeSmul r η k₀ α.2).of_applyInProof h η), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α)) →
+    ∀ ζ₁ : ∀ α : σ₀ × Fin (r + 1), NeZeroFamZModCellData w sc q₁ ((rampMatrix r η k₀ α.2).of_applyInProof h η), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α)) →
       Le zMod_2 (famBox_8 q₁ Y.y) (FamImpl.pi fun α => (ζ₁ α).toFamImpl)
         ((C * δ₁ + C * em + ResidueFamilyEstimates.oneInProof sc 9) * Real.sqrt (Fintype.card (σ₀ × Fin (r + 1)))) := by
   obtain ⟨naturalInProof_34, algebraMapInProof_149⟩ := LeMulInvIffThinTheory.logLeOfApply_3 hH
@@ -157,15 +157,15 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
   have gMemTop_5 : ∀ (i : ℕ) (f : ℝ≥0 → ℝ≥0), f 0 = 0 → Monotone f → f 1 ≤ 1 →
       ∀ (Q : ℕ) [NeZero Q], (q₁ : ℝ) ≤ Q * sc.T ^ 11 → Real.log Q ≤ Θ →
       ∃ ζ : NeZeroFamZModCellData w sc Q (fun j μ => f ((matrixInProof_139 r η k₀ i).of_applyInProof h η j μ)), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := by
-    intro i f rEqZero hfm hf1 Q _ hQ logInProof_156
-    have := (hcell _ (HjjCompAntitoneTheory.matrixGt_15 (hok i) f rEqZero hfm fun x hx => le_trans (hfm hx) hf1)).1 Q hQ logInProof_156
-    rwa [HjjCompAntitoneTheory.matrixEqOfApply_2 _ f rEqZero] at this
+    intro i f argumentInProof_438 hfm hf1 Q _ hQ logInProof_156
+    have := (hcell _ (HjjCompAntitoneTheory.matrixGt_15 (hok i) f argumentInProof_438 hfm fun x hx => le_trans (hfm hx) hf1)).1 Q hQ logInProof_156
+    rwa [HjjCompAntitoneTheory.matrixEqOfApply_2 _ f argumentInProof_438] at this
   have hMonotone_2 : ∀ (i : ℕ) (f : ℝ≥0 → ℝ≥0), f 0 = 0 → Monotone f → f 1 ≤ 1 →
       ∀ (Q : ℕ) [NeZero Q], (q₁ : ℝ) ≤ Q * sc.T ^ 11 → Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) →
       Nonempty (w.AtTopMeasureCondition sc Q (fun j μ => f ((matrixInProof_139 r η k₀ i).of_applyInProof h η j μ))) := by
-    intro i f rEqZero hfm hf1 Q _ hQ logInProof_156
-    have := (hcell _ (HjjCompAntitoneTheory.matrixGt_15 (hok i) f rEqZero hfm fun x hx => le_trans (hfm hx) hf1)).2 Q hQ logInProof_156
-    rwa [HjjCompAntitoneTheory.matrixEqOfApply_2 _ f rEqZero] at this
+    intro i f argumentInProof_438 hfm hf1 Q _ hQ logInProof_156
+    have := (hcell _ (HjjCompAntitoneTheory.matrixGt_15 (hok i) f argumentInProof_438 hfm fun x hx => le_trans (hfm hx) hf1)).2 Q hQ logInProof_156
+    rwa [HjjCompAntitoneTheory.matrixEqOfApply_2 _ f argumentInProof_438] at this
   have nn : ∀ {a b : ℝ≥0}, (a : ℝ) ≤ b → a ≤ b := fun h => NNReal.coe_le_coe.mp h
   have iffIdealMemSpanSingleton : Monotone fun x : ℝ≥0 => x := monotone_id
   have iterateAttributeLe : Monotone fun x : ℝ≥0 => 1 / 2 * x := fun a b hab => by dsimp only; gcongr
@@ -295,7 +295,7 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
     (fun _ => hQ₂) (fun _ => hLogIdentity_22) hAddIdentity_407
   have ModelSequenceOfBlowupsCondition := actInProof_2 SubmoduleFinrankCondition AlgebraicNumbersIsCMCondition_2
   have LieSubmoduleCondition := actSmul ModelSequenceOfBlowupsCondition 10
-  have evalMemMul : ∀ α : σ₀ × Fin (r + 1), (logbPrimeSmul r η k₀ α.2).of_applyInProof h η =
+  have evalMemMul : ∀ α : σ₀ × Fin (r + 1), (rampMatrix r η k₀ α.2).of_applyInProof h η =
       (10 : ℝ≥0) • fun m μ => min (((1 / 2 : ℝ≥0) • (matrixInProof_139 r η k₀ α.2).of_applyInProof h η) m μ) (1 / 10 : ℝ≥0) := by
     intro α
     rw [minUnfoldEq r H.hOneLeR η k₀ α.2]

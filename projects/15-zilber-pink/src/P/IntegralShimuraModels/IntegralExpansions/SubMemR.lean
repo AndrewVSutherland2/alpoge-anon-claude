@@ -86,7 +86,7 @@ theorem subMemR {O A B : Type} [CommRing O] [CommRing A] [CommRing B] [IsDomain 
     [Algebra.IsIntegral A B] (f : O →+* A) (y : σ → A) (h π s : A) (p : Ideal A) [p.IsPrime] (q : Ideal B) [q.IsPrime]
     (e0 : ((algebraMap A (Localization.Away h)).comp (MvPolynomial.eval₂Hom f y)).Etale)
     (e1 : (Localization.awayMap (algebraMap A B) (π * h)).Etale) (e2 : (Localization.awayMap (algebraMap A B) (s * h)).Etale)
-    (hAlgebraMapNeZero_2 : π ≠ 0) (s0 : s ≠ 0) (hq : algebraMap A B h ∉ q)
+    (argumentInProof_406 : π ≠ 0) (s0 : s ≠ 0) (hq : algebraMap A B h ∉ q)
     (sat : ∀ (n k : ℕ) b, algebraMap A B π ^ n ∣ algebraMap A B s ^ k * b → algebraMap A B π ^ n ∣ b)
     (gen : p ≤ Ideal.span (f '' {c | algebraMap A B (f c) ∈ q})) (coeffEqSupport : ∀ c, algebraMap A B (f c) ∈ q → f c ∈ p) :
     ∃ r : Ideal B, r.IsPrime ∧ r.under A = p ∧ ∀ g : B ≃ₐ[A] B, (∀ b, g b - b ∈ q) → ∀ b, g b - b ∈ r := by
@@ -118,11 +118,11 @@ theorem subMemR {O A B : Type} [CommRing O] [CommRing A] [CommRing B] [IsDomain 
     rw [RingHom.comp_apply, i1Impl, ← mapDomainEqDegree, ← mapDomainEqDegree, ← mapDomainEqDegree, map_mul, map_mul, ← u, map_pow, RingHom.comp_apply]; ring
   obtain ⟨i, i0, i1Impl, i2Impl⟩ := localizationAwayMap ib ((map_ne_zero_iff _ ia).2 h0)
   obtain ⟨τ, hOneBound_28⟩ := gIdentity_8 i0 (G.comp (algebraMap B Ω)) fun b m => by
-    obtain ⟨n, c, u⟩ := mvPolynomialIff π hAlgebraMapNeZero_2 e1 b m
+    obtain ⟨n, c, u⟩ := mvPolynomialIff π argumentInProof_406 e1 b m
     obtain ⟨k, d, v⟩ := mvPolynomialIff s s0 e2 b m
     obtain ⟨c', w⟩ := sat n k (algebraMap A B h ^ k * c) ⟨algebraMap A B h ^ n * d, ib (by
       simp only [map_mul, map_pow, ← mapDomainEqDegree, ← u, ← v]; ring)⟩
-    refine (i2Impl _).2 ⟨n + k, c', mul_left_cancel₀ (pow_ne_zero n ((map_ne_zero_iff (algebraMap A Ω) (ib.comp ia)).2 hAlgebraMapNeZero_2)) ?_⟩
+    refine (i2Impl _).2 ⟨n + k, c', mul_left_cancel₀ (pow_ne_zero n ((map_ne_zero_iff (algebraMap A Ω) (ib.comp ia)).2 argumentInProof_406)) ?_⟩
     have := congrArg (algebraMap B Ω) w
     simp only [map_mul, map_pow, ← mapDomainEqDegree, ← u] at this
     rw [← this, ← mapDomainEqDegree, RingHom.comp_apply]; ring

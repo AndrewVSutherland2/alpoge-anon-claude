@@ -25,7 +25,7 @@ public import P.FaltingsHeightBounds.ThetaMapInjectivity.MulIdentity
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.MatrixToBlocksFromBlocks
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.CastToBlocks
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.MatrixCast
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.SiegelEqZeroOrPos
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ExistsSiegelStabilizerPmOne
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.LamLamBound
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.HpropInlInr
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.HprimeHcone
@@ -96,7 +96,7 @@ theorem hDenseMulIdentity (reflInProof_9 : ThetaVectorNeZero) (hInj : ThetaFiber
     hdenseHprop dvdTrans_8 hpropInlInr_2 differentiableDifferentiableId
     hpropHcong_2 hpropInlInr differentiableGt_2
     fderivFderivIdentity inlInrPosOfNeZero hformHcong
-    siegelEqZeroOrPos matrixToBlocksFromBlocks castLEModEqOfLt reflInProof_9 hInj reflInProof_13 hDense
+    exists_siegel_stabilizer_pm_one matrixToBlocksFromBlocks castLEModEqOfLt reflInProof_9 hInj reflInProof_13 hDense
     argumentInProof_3 dvdTrans_2 dvdTrans_11 dvdTrans_5
 
 theorem arithmeticAbelianHeights_353 : IsPrimeCondition_5 :=

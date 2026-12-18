@@ -271,10 +271,10 @@ theorem untopDIdentity_3 (σ : K) (htrImpl : Transcendental argumentInProof_168 
     (hq : Irreducible q) (hqv : 0 < v (aeval σ q)) (n : ℕ) {f1 : argumentInProof_168[X]} (hf1 : f1 ≠ 0)
     (hnd : ¬ q ∣ f1) : untopDInProof v (aeval σ (q ^ n * f1)) = n * untopDInProof v (aeval σ q) := by
   have hq0Impl := aevalNeZero_82 htrImpl hq.ne_zero
-  have rEqZero := aevalNeZero_82 htrImpl hf1
-  rw [map_mul, map_pow, untopDIdentity_6 v (pow_ne_zero _ hq0Impl) rEqZero, untopDIdentity_2 v hq0Impl]
+  have argumentInProof_438 := aevalNeZero_82 htrImpl hf1
+  rw [map_mul, map_pow, untopDIdentity_6 v (pow_ne_zero _ hq0Impl) argumentInProof_438, untopDIdentity_2 v hq0Impl]
   have h := aevalEqZero_153 σ v h0 hs hq hqv hnd
-  rw [untopDIdentity v rEqZero] at h
+  rw [untopDIdentity v argumentInProof_438] at h
   have h' : untopDInProof v (aeval σ f1) = 0 := by exact_mod_cast h
   rw [h', add_zero]
 

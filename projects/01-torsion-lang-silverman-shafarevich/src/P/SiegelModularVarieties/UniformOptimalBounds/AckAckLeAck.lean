@@ -54,15 +54,15 @@ theorem subringIdentityLeLam (n : ℕ) {x b₁ b₂ δ e : ℕ} (powBoundCastInj
   have y1Impl : iteratedTower 3 b₁ ≤ iteratedTower (n + 31) x := (succPowLePowRightLe 3 x1).trans (monotoneNatOfLeSuccAddBoundLe (by omega) x)
   have y2 : iteratedTower (n + 27) (δ + 1 + 16 * b₁ * e + b₂) ≤ iteratedTower (n + 31) x := by
     have : Le 4 x (δ + 1 + 16 * b₁ * e + b₂) :=
-      Le.add (Le.add (Le.add (Le.subInProof_2 powBoundInProof_2) Le.ackBound) (Le.mul (Le.mul Le.ackBound (Le.subInProof_2 x1)) (Le.subInProof_2 powBoundInProof_8))) (Le.subInProof_2 x2Impl)
+      Le.add (Le.add (Le.add (Le.subInProof_2 powBoundInProof_2) Le.of_le_65536) (Le.mul (Le.mul Le.of_le_65536 (Le.subInProof_2 x1)) (Le.subInProof_2 powBoundInProof_8))) (Le.subInProof_2 x2Impl)
     rw [show n + 31 = n + 27 + 4 from rfl, ← addIdentity_19 (n + 27) 4]
     exact succPowLePowRightLe _ (this powBoundCastInjective)
-  have hEdivLtOfLtMulIdentity := powBoundCastInjective.mapDomainEqDegree (n + 31)
+  have hEdivLtOfLtMulIdentity := powBoundCastInjective.iteratedTower (n + 31)
   rw [show n + 40 = 9 + (n + 31) by ring, ← addIdentity_19 9]
   generalize iteratedTower (n + 31) x = y at *
   generalize iteratedTower 3 b₁ = z at *
   generalize iteratedTower (n + 27) _ = w at *
-  have : Le 9 y ((z * (w + 1)) ^ 8) := Le.pow (Le.mul (Le.subInProof_2 y1Impl) (Le.add (Le.subInProof_2 y2) Le.ackBound)) Le.ackBound
+  have : Le 9 y ((z * (w + 1)) ^ 8) := Le.pow (Le.mul (Le.subInProof_2 y1Impl) (Le.add (Le.subInProof_2 y2) Le.of_le_65536)) Le.of_le_65536
   exact this hEdivLtOfLtMulIdentity
 
 theorem top (hq : ∀ g M, 0 < M → ∀ T, T ∈ univFilter_2 g M ↔ GaloisOrbitLemmas.CardSubalgebraCondition T) : HImageDisjointAckConditionCondition := by
@@ -87,7 +87,7 @@ theorem top (hq : ∀ g M, 0 < M → ∀ T, T ∈ univFilter_2 g M ↔ GaloisOrb
     rw [← hb, addIdentity_3]
     exact (ackBound_12 (lt_ack_right 5 M).le _).trans (ack_le_ack le_rfl (by norm_num))
   refine f.mono (fun δ e => ?_) (fun δ => Nat.two_pow_pos _)
-    (le_trans (polynomialIdentity_2 factorialBoundIdentity (Le.mul Le.ackBound (Le.subInProof_2 le_rfl))) k)
+    (le_trans (polynomialIdentity_2 factorialBoundIdentity (Le.mul Le.of_le_65536 (Le.subInProof_2 le_rfl))) k)
   unfold submoduleInProof
   generalize ackermannBound M = κ at k
   have x1 : E (3 + (40 + 30)) b ≤ δ + e + κ := (up le_rfl).trans (k.trans (Nat.le_add_left _ _))

@@ -83,7 +83,7 @@ theorem clogLeLog {sg : ℕ} (hsg : 1 ≤ sg) :
     have : 2 ^ (Nat.clog 2 (3 * sg + 1)) = 2 * 2 ^ (Nat.clog 2 (3 * sg + 1)).pred := by
       rw [← pow_succ', Nat.pred_eq_sub_one, Nat.sub_add_cancel hc]
     omega
-  have differentiableOnEqExp : (1 + (Nat.clog 2 (3 * sg + 1) : ℝ)) * Real.log 2 ≤ Real.log (24 * sg) := by
+  have argumentInProof_397 : (1 + (Nat.clog 2 (3 * sg + 1) : ℝ)) * Real.log 2 ≤ Real.log (24 * sg) := by
     rw [← Real.log_rpow (by norm_num : (0 : ℝ) < 2)]
     apply Real.log_le_log (by positivity)
     have h2 : (2 : ℝ) ^ ((1 : ℝ) + (Nat.clog 2 (3 * sg + 1) : ℝ)) =
@@ -99,11 +99,11 @@ theorem clogLeLog {sg : ℕ} (hsg : 1 ≤ sg) :
     have hs : (1 : ℝ) ≤ sg := by exact_mod_cast hsg
     push_cast
     linarith
-  have hAlgebraMapNeZero : 0 ≤ (1 + (Nat.clog 2 (3 * sg + 1) : ℝ)) * Real.log 2 := by positivity
+  have argumentInProof_405 : 0 ≤ (1 + (Nat.clog 2 (3 * sg + 1) : ℝ)) * Real.log 2 := by positivity
   calc ((3 * sg + 1 : ℕ) : ℝ) * (1 + (Nat.clog 2 (3 * sg + 1) : ℝ)) * Real.log 2
       = ((3 * sg + 1 : ℕ) : ℝ) * ((1 + (Nat.clog 2 (3 * sg + 1) : ℝ)) * Real.log 2) := by ring
     _ ≤ (4 * sg) * Real.log (24 * sg) := by
-        apply mul_le_mul hr4 differentiableOnEqExp hAlgebraMapNeZero (by positivity)
+        apply mul_le_mul hr4 argumentInProof_397 argumentInProof_405 (by positivity)
     _ = 4 * sg * Real.log (24 * sg) := by ring
 
 end ZeroFreeHalfPlane

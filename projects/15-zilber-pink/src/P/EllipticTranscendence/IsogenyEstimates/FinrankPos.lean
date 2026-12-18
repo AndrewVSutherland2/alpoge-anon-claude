@@ -103,7 +103,7 @@ theorem addBound_69 (d N : ℕ) (hl hj : ℝ) (hd : 1 ≤ d) (hj0 : 0 ≤ hj) (h
   have hu1 : 1 ≤ u := Real.one_le_rpow hN1 (by norm_num)
   have hPowIdentity_471 : u ^ 180 = N := by
     rw [hu, ← Real.rpow_natCast, ← Real.rpow_mul (by linarith)]; norm_num
-  have differentiableOnEqExp : Real.log (6 * (N : ℝ)) ≤ 1080 * u := by
+  have argumentInProof_397 : Real.log (6 * (N : ℝ)) ≤ 1080 * u := by
     have hx : (0 : ℝ) < 6 * (N : ℝ) := by linarith
     have a1 : Real.log ((6 * (N : ℝ)) ^ ((1 : ℝ) / 180)) ≤ (6 * (N : ℝ)) ^ ((1 : ℝ) / 180) - 1 :=
       Real.log_le_sub_one_of_pos (Real.rpow_pos_of_pos hx _)

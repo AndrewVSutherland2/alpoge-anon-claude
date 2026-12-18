@@ -54,7 +54,7 @@ theorem cardBound_9 {G G' : ℕ → ℕ} (hL : Lift G G') {g g' : ℕ} (hg' : g'
     exact bLePow hG1Impl 96 _
   exact h3.trans (hPowEqLeTrans_5.trans (hitImpl g))
 
-theorem degreeLeTotalDegree {G : ℕ → ℕ} (hG : ValuationCondition G) {g d : ℕ} (hd : 4 ≤ d) (torsionPoints : d ≤ g) :
+theorem degreeLeTotalDegree {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g d : ℕ} (hd : 4 ≤ d) (torsionPoints : d ≤ g) :
     d ^ 2 * (g + 1) ≤ G g := by
   have h1 : (g + 2) ^ 3 ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h2 : d ^ 2 * (g + 1) ≤ (g + 2) ^ 3 := by

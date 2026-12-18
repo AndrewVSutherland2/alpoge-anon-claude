@@ -102,7 +102,7 @@ private theorem matrixConditionEqZero {γ} (hγ : IsBoundedWeight p γ) : ∃ V'
       hB.top, (entropyFiltration_pair_and_orthogonal_of_indep h₁₂).1, ← spanRangeIdentity_2 (D := D) h₁, ← spanRangeIdentity_2 (D := D) h₂, ← addIdentity_1015 (η := η) (l := l),
       (spanRangeIdentity low compl 0 h₁).1, (spanRangeIdentity low compl 0 h₂).1]
   obtain ⟨topInProof, topInProof_2, hcovInProof, comapBound⟩ := aevalIdentity_5 (on _ _ (rangeIff_2 OnePoint.infty)) (on _ _ (finsuppEqAdd compl OnePoint.infty)) sum
-  refine ⟨_, topInProof, (on _ _ (rangeIff_2 OnePoint.infty)).imp_right FamElimInrDepNilData.subringInProof_3.monoSubsetUnionLeft, ⟨topInProof_2, hcovInProof.monoSubsetUnionLeft⟩, fun v => ⟨?_, ?_⟩⟩
+  refine ⟨_, topInProof, (on _ _ (rangeIff_2 OnePoint.infty)).imp_right RenamedBlock.subringInProof_3.monoSubsetUnionLeft, ⟨topInProof_2, hcovInProof.monoSubsetUnionLeft⟩, fun v => ⟨?_, ?_⟩⟩
   · have idealMvPolynomial : submoduleZMod_112 D η l γ E₁ E₂ v ∈ 𝒦 v := (spanInProof_19 v).spanRange_2 (indicatorBaseComputableGt hγ j) 0
     rw [comapBound _ (on v _ idealMvPolynomial).2, ← sum, (spanInProof_19 v).flat.add _ (rangeIff_2 v) _ (finsuppEqAdd compl v) _ idealMvPolynomial]
   · obtain ⟨u₁, lamSubmodule, u₁₂⟩ := indepIff.1 (submoduleZMod_50 v hE)
@@ -217,6 +217,6 @@ theorem spanUnivGeMatrixCondition_3 (h : IsAdmissibleWindow p η l) {ϱ : ℝ≥
   have hDistEqBy_20 := valuationIff_2 ((sq_le_sq₀ (valueNonneg _) (valueNonneg _)).1 ge) h3 hs
   refine ⟨hDistEqBy_20, hDistEqBy_20.topInProof_2 topInProof hTopIdentity_54 (matrixCondition_5 hDistLeMulOfLe nV hMatrixConditionIdentity_8 topInProof_2 (aevalEqAlgebraMap ▸ cardIdentityCard hDistLeMulOfLe (fun v _ => (singleIdentity_26 v).1) s) _).1
     fun u hu => ?_⟩
-  exact (matrixIdentity_97 topInProof (hMatrixConditionIdentity_5.imp_right FamElimInrDepNilData.subringInProof_3.monoSubsetUnionLeft) (hTopKeep.imp_right FamElimInrDepNilData.subringInProof_3.monoSubsetUnionLeft) hu).imp_right And.left
+  exact (matrixIdentity_97 topInProof (hMatrixConditionIdentity_5.imp_right RenamedBlock.subringInProof_3.monoSubsetUnionLeft) (hTopKeep.imp_right RenamedBlock.subringInProof_3.monoSubsetUnionLeft) hu).imp_right And.left
 
 end ArithmeticProofFramework.ResidueGeometry

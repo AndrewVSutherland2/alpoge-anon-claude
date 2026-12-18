@@ -110,9 +110,9 @@ theorem cardBound_198 {g : TendstoFinsetSumCondition} {m : ℕ} {a : MeasurableB
       intro μ hμ
       by_contra hn
       refine hμ ((ha τ).2.1.2 k μ fun i hi hmem => hn (iocMembership_8 hi hmem))
-    have differentiableOnEqExp : Real.log (g.β * Real.exp (g.K * g.η) / g.β) = g.K * g.η := by
+    have argumentInProof_397 : Real.log (g.β * Real.exp (g.K * g.η) / g.β) = g.K * g.η := by
       rw [mul_div_cancel_left₀ _ g.hValuePos.ne', Real.log_exp]
-    rw [← differentiableOnEqExp]
+    rw [← argumentInProof_397]
     refine MemComplSingletonIffSetIntegralTheory.ioiLeLog_3 ((ha τ).1.1 k) (measurableGt_23 ((ha τ).1.1 k) ε) ((ha τ).2.2 k)
       (fun μ => (xBound_19 _).trans ((ha τ).2.2 k μ)) g.hValuePos ?_ hsupp ?_ ?_
     · exact le_mul_of_one_le_right g.hValuePos.le (Real.one_le_exp (by have := g.hValuePos_2; positivity))

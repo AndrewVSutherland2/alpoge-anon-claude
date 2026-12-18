@@ -33,7 +33,7 @@ theorem mulIdentity_716 (h : CommuteIsHomogeneousCondition φ G G' g) : constInP
   rfl
 theorem polynomialConditionArithmetic (d : FrobeniusMatrices.TwoFamGenSymData H μ A) {f : A →+* B} (i : Function.Injective f) {g : FlipCondition n B} (a : IsUnitCondition H.L g) (e : Γ.map f = (p : B) ^ N • g) :
     mvPolynomialInProof_6 p H ⊤ N Γ := by
-  refine ⟨fun x => Matrix.map_injective i ?_, ⟨(isKillingDistinct H.L A)⁻¹ * (Γᵀ * isKillingDistinct H.L A), Matrix.map_injective i ?_⟩, fun _ _ _ => trivial⟩
+  refine ⟨fun x => Matrix.map_injective i ?_, ⟨(killingMatrix H.L A)⁻¹ * (Γᵀ * killingMatrix H.L A), Matrix.map_injective i ?_⟩, fun _ _ _ => trivial⟩
   · simp only [Matrix.map_smul' _ _ _ (map_mul f), Matrix.map_mul, ← algebraMapIdentity_2, ← ringHomMapMulVecEq, e, smul_mulVec, L.matrixMapSmulEq, smul_mul_assoc,
       mul_smul_comm, a.2, map_pow, map_natCast]
   · simp only [Matrix.map_smul' _ _ _ (map_mul f), Matrix.map_mul, evalIff_3 d.k, transpose_map, e, mapMatrixIdentity_6, transpose_smul, smul_mul_assoc,

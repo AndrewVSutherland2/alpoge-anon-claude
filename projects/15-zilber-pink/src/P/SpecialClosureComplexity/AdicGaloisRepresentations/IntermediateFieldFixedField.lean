@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.GaloisRepresentations
 open NumberField Module
-open E (snocLast EqvSymCondition)
+open E (snocLast ChebotarevBound)
 open Cardinal
 
 theorem algebraMapIdentity_470 {R K L : Type} [Field R] [Countable R] [Field K] [Field L] [Algebra R K]
@@ -151,7 +151,7 @@ def intermediateFieldFixedField {F E : Type} [Field F] [Field E] [Algebra F E] (
 theorem fullConditionEq_4 {F E : Type} [Field F] [Field E] [Algebra F E] (g : E ≃ₐ[F] E) (x : E) :
     intermediateFieldFixedField g x = g x := rfl
 
-theorem powBoundNumberField (hCLeH_2 : EqvSymCondition) (fixedFieldInProof : ToMonoidHomUnderTheory.ValuationSubringComapCondition) (hD : _root_.SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (hR : _root_.SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) : SubmoduleFiniteDimensionalCondition := by
+theorem powBoundNumberField (hCLeH_2 : ChebotarevBound) (fixedFieldInProof : ToMonoidHomUnderTheory.ValuationSubringComapCondition) (hD : _root_.SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (hR : _root_.SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) : SubmoduleFiniteDimensionalCondition := by
   classical
   obtain ⟨c₁, hc₁⟩ := hCLeH_2
   obtain ⟨c₂, hc₂⟩ := hD

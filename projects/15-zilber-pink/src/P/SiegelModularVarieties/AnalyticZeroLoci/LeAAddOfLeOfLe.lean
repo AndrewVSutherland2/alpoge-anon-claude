@@ -77,11 +77,11 @@ theorem xGtFromCols (minpolyIdentity : MonodromyFramework.CharZeroCardCondition)
       (((analyticAtGt_24 minpolyIdentity ((b3Impl C).differentiableAtGtTop c₁) colIdentity.1 idealEqTop).continuousAt.eventually_ne (by simpa only [colIdentity.2.1, v2] using n₁)).and
         (((c.analyticAtGtPolynomial.1 _ idealEqTop).continuousAt.comp colIdentity.1.continuousAt).norm.eventually_le_const (by
           simpa only [Function.comp_apply, colIdentity.2.1, v2] using injectiveNeSubmatrix.trans_lt (lt_add_one _)))))))
-  obtain ⟨q₀, ⟨ρ', σ, P, finsuppStrictBound⟩, algebraMapIffMul⟩ := ((wn s c.N ρ (fun a w => D.castGt (g a) (c.pt (z w))) z _
+  obtain ⟨q₀, ⟨ρ', σ, P, argumentInProof_399⟩, algebraMapIffMul⟩ := ((wn s c.N ρ (fun a w => D.castGt (g a) (c.pt (z w))) z _
     (fun a => analyticAtGt_24 minpolyIdentity (AutomorphicForms.P.castGtMembership cn _) colIdentity.1 idealEqTop) colIdentity.1 (injectiveFderiv minpolyIdentity (b3Impl C) hp₁ n₁ colIdentity) fun b h => ind b (totalDegreeIffEval ρ g b h)).and_eventually
       good.eventually_nhds).exists
-  obtain ⟨w, ⟨⟨matrixInProof_62, idealEqTop, hDenThreePos, sc, p1, logLeSubmodule⟩, finsuppStrictBound⟩, submoduleInProof_59⟩ := den polyInProof_17.1 (algebraMapIffMul.and ((analyticAtPderivDivisibility analyticAt_const
-    (analyticAtInProof_20 (g := g) (P := P) (σ := σ) minpolyIdentity cn algebraMapIffMul.self_of_nhds.1 algebraMapIffMul.self_of_nhds.2.1)).continuousAt.eventually_ne finsuppStrictBound))
+  obtain ⟨w, ⟨⟨matrixInProof_62, idealEqTop, hDenThreePos, sc, p1, logLeSubmodule⟩, argumentInProof_399⟩, submoduleInProof_59⟩ := den polyInProof_17.1 (algebraMapIffMul.and ((analyticAtPderivDivisibility analyticAt_const
+    (analyticAtInProof_20 (g := g) (P := P) (σ := σ) minpolyIdentity cn algebraMapIffMul.self_of_nhds.1 algebraMapIffMul.self_of_nhds.2.1)).continuousAt.eventually_ne argumentInProof_399))
   obtain ⟨p, epImpl⟩ : ∃ p, c.pt (z w) = p := ⟨_, rfl⟩
   obtain ⟨y1Impl, vAddRingChar⟩ := sc.2.self_of_nhds
   have hp := bijSubMembershipMem idealEqTop
@@ -134,7 +134,7 @@ theorem xGtFromCols (minpolyIdentity : MonodromyFramework.CharZeroCardCondition)
       beta_reduce
       rw [eventuallyCongrMonoEq (z := arithmeticActionBij c (1 : D.subMembership M) z) (z' := z) f1 ((matrixInProof_62.continuousAt.eventually (c.op.1.mem_nhds idealEqTop)).mono fun w h =>
         (congrArg c.cd (AutomorphicForms.P.arithmeticActionEqEval _)).trans (c.bij.1 _ h).2), matrixGtCoeff, if_pos hDenThreePos, hcoordEachInl, epImpl]
-      exact mul_ne_zero (mul_ne_zero p1 (pow_ne_zero 2 t0)) (pow_ne_zero n finsuppStrictBound))
+      exact mul_ne_zero (mul_ne_zero p1 (pow_ne_zero 2 t0)) (pow_ne_zero n argumentInProof_399))
     (fun δ γ => (mu _ δ⁻¹.2 _ (addSubgroupMembership γ.2 hp)).trans (by rw [← AutomorphicForms.P.arithmeticActionIdentity]; rfl)) s2 (by
       have u0 : ∀ γ, 0 ≤ u₀ γ := fun γ => nonneg_of_mul_nonneg_right ((pow_nonneg (norm_nonneg _) e).trans (hu p hp γ)) (by positivity)
       have c1 := (hasSum_le (fun γ : D.subMembership M => hu p hp ⟨γ, subMembershipLePow (aevalIdentity_8 L) γ.2⟩) s2.hasSum s1).trans

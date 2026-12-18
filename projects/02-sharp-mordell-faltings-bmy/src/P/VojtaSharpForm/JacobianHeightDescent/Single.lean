@@ -225,8 +225,8 @@ private theorem dualNumberBasisFinrank (trivSqZeroExt_11 : CharZeroIsAlgClosedCo
         exfalso
         have hi'0 : p i' m ≠ 0 := by
           intro h0
-          have hAlgebraMapNeZero : p l m ≠ 0 := fun h1 => hm (h0.trans h1.symm)
-          have hmM : m ∈ M := lamInProof_80 ▸ (hmemM l m).2 hAlgebraMapNeZero
+          have argumentInProof_405 : p l m ≠ 0 := fun h1 => hm (h0.trans h1.symm)
+          have hmM : m ∈ M := lamInProof_80 ▸ (hmemM l m).2 argumentInProof_405
           rw [← hUnivFilterEqMemFilter] at hmM
           exact (hmemM i' m).1 hmM h0
         have hmM : m ∈ M := hUnivFilterEqMemFilter ▸ (hmemM i' m).2 hi'0

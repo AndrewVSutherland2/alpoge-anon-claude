@@ -194,12 +194,12 @@ theorem bGtRoot : ArithmeticVariantsCondition_88 := by
     exact this.trans (mul_le_mul_of_nonneg_left ((hβ f).2.trans hMulEqMulLeMulOfNonnegRight) (Nat.cast_nonneg _))
   have hpos : ∀ (v : InfinitePlace F) f, 0 < v ((y f : F) * n f ^ A / β f) := fun v f =>
     InfinitePlace.pos_iff.mpr (div_ne_zero (mul_ne_zero (hSubtypeDistinct_2 f) (pow_ne_zero _ (hCoeffNeMapZero f))) (filterInProof_54 f))
-  have differentiableOnEqExp : ∀ (v : InfinitePlace F) f, Real.log (v ((y f : F) * n f ^ A / β f)) =
+  have argumentInProof_397 : ∀ (v : InfinitePlace F) f, Real.log (v ((y f : F) * n f ^ A / β f)) =
       Real.log (v (y f : F)) + A * Real.log (v (n f : F)) - Real.log (v (β f)) := fun v f =>
     logIdentity_177 v A (hSubtypeDistinct_2 f) (hCoeffNeMapZero f) (filterInProof_54 f)
   have hlowImpl : ∀ v : InfinitePlace F, Y - 2 * d * logDiscr F + A * (T₁ - 2 * d * logDiscr F) - Real.log (v (β (a v))) ≤
       Real.log (v ((y (a v) : F) * n (a v) ^ A / β (a v))) := fun v => by
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     have := mul_le_mul_of_nonneg_left (hExpIdentity_28 (a v) v (ha v)) hA0Impl
     linarith [hZModIdentity_50 (a v) v rfl]
   have hdom : ∀ (v : InfinitePlace F) f, f ≠ a v →
@@ -207,7 +207,7 @@ theorem bGtRoot : ArithmeticVariantsCondition_88 := by
     fun v f hf => by
     refine mulLeY_2 (by linarith) (hpos v f) (hpos v (a v)) ?_
     have h1 := hlowImpl v
-    rw [differentiableOnEqExp]
+    rw [argumentInProof_397]
     have h2 := mul_le_mul_of_nonneg_left (hExpIdentity_40 f v) hA0Impl
     have h3 := bGtMulNonneg f v (Ne.symm hf)
     have h4 := abs_le.mp (hLogEqBy_3 v f)

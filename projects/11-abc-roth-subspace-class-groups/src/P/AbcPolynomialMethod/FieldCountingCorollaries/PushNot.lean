@@ -21,10 +21,10 @@ theorem oneIdentity_320 {α : Type*} [Fintype α] [DecidableEq α]
 
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
 
-theorem unfoldMultisetEquivEq (σ : L ≃ₐ[ℚ] L) (h : multisetEquiv K σ = 0) (τ : K →ₐ[ℚ] L)
+theorem unfoldMultisetEquivEq (σ : L ≃ₐ[ℚ] L) (h : embeddingPermutationIndex K σ = 0) (τ : K →ₐ[ℚ] L)
     (x : K) : σ (τ x) = τ x := by
   classical
-  unfold multisetEquiv at h
+  unfold embeddingPermutationIndex at h
   have h1 := oneIdentity_320 _ h
   have h2 := DFunLike.congr_fun (congrArg (fun π : Equiv.Perm (K →ₐ[ℚ] L) => π τ) h1) x
   exact h2

@@ -195,7 +195,7 @@ theorem famNeCard (G : Flat) [Nonempty V] {T : (∀ v, EvalElimCondition v × Wo
       Function.ne_iff.2 ⟨fun s => x s.1.2, ?_⟩⟩⟩
     simpa [famInProof_12] using hx
   refine linearIndependentIdentity G hNeInProof _ _ (fun A _ _ node pos hn => ?_) hε
-  have differentiableOnEqExp : Real.log (Fintype.card (∀ v, Wo v)) = ∑ v, Real.log (Fintype.card (Wo v)) := by
+  have argumentInProof_397 : Real.log (Fintype.card (∀ v, Wo v)) = ∑ v, Real.log (Fintype.card (Wo v)) := by
     rw [Fintype.card_pi, Nat.cast_prod, Real.log_prod fun v _ =>
       Nat.cast_ne_zero.2 (Fintype.card_pos_iff.2 ⟨(x v).2⟩).ne']
   have hReduceOrderEqRange : 0 ≤ ∑ q, sinInProof (reduceOrder node pos q) :=
@@ -203,7 +203,7 @@ theorem famNeCard (G : Flat) [Nonempty V] {T : (∀ v, EvalElimCondition v × Wo
   have hLogNonneg_2 := mul_le_mul_of_nonneg_left hc hReduceOrderEqRange
   have hprodImpl := polynomialBound_50 G h0 R hn (fun s => nodeInProof_2 y s.1) pos
   have hILtBase := cardLePolynomial_2 G y intermediateFieldAdjoin_53 hn pos
-  rw [differentiableOnEqExp]
+  rw [argumentInProof_397]
   linarith
 
 end ArithmeticProofFramework.FlatRealization

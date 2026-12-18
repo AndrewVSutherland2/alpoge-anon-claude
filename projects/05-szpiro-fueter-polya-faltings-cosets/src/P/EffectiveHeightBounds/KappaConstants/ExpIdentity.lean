@@ -18,9 +18,9 @@ private theorem valuePos_168 (v : FinitePlace K) : 0 < idealAbsNorm_2 v := by
 
 theorem expIdentity_51 {n R : ℕ} (L : Fin R → Fin n → K)
     (T : Finset (FinitePlace K)) (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R)
-    (submoduleZMod_2 : FinitePlace K → Fin n → Fin R) (a : FinitePlace K → Fin n → ℕ)
+    (argumentInProof_439 : FinitePlace K → Fin n → Fin R) (a : FinitePlace K → Fin n → ℕ)
     (b : InfinitePlace K → Fin n → ℝ) :
-    Real.exp (infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 submoduleZMod_2) a b) =
+    Real.exp (infinitePlaceMult_3 (EvenAevalIdentityValuationData.infMatrix L T infinitePlaceInProof_42 argumentInProof_439) a b) =
       (∏ w, (∏ i, Real.exp (b w i)) ^ w.mult) * ∏ v ∈ T, ∏ i, idealAbsNorm_2 v ^ (-(a v i : ℤ)) := by
   show Real.exp ((∑ w : InfinitePlace K, (w.mult : ℝ) * ∑ i, b w i) -
     ∑ v ∈ T, ∑ i, (a v i : ℝ) * Real.log (idealAbsNorm_2 v)) = _

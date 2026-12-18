@@ -8,7 +8,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticPro
 theorem hzCastNonneg : ErrPrimesCondition := by
   intro A d n W j z hz hz'
   have hB := W.containsSpecialLinearLog
-  have memComplSingletonIff : (20 : ℝ) ≤ W.t := by
+  have argumentInProof_436 : (20 : ℝ) ≤ W.t := by
     have := hB.hLe_6.2.1
     have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     linarith
@@ -112,7 +112,7 @@ theorem cLePow {c J : ℝ} (hJImpl : 0 < J) (h : c * (J⁻¹ ^ 2 * (1 / 2)) ≤ 
   calc _ ≤ J ^ 2 * (2 * J ^ 2) := mul_le_mul_of_nonneg_right h (by positivity)
     _ = 2 * J ^ 4 := by ring
 
-theorem expLePow_7 {J t z : ℝ} {n p : ℕ} (hJImpl : 20 ≤ J) (differentiableOnEqExp : Real.log J ≤ t)
+theorem expLePow_7 {J t z : ℝ} {n p : ℕ} (hJImpl : 20 ≤ J) (argumentInProof_397 : Real.log J ≤ t)
     (ht : 11 * (n : ℝ) + 20 ≤ t)
     (hz : t ^ 2 ≤ z) (hp : (p : ℝ) ≤ 2 * J ^ 10) :
     2 * (((p ^ n : ℕ)) : ℝ) / Real.exp z ≤ J⁻¹ ^ 4 := by
@@ -137,7 +137,7 @@ theorem expLePow_7 {J t z : ℝ} {n p : ℕ} (hJImpl : 20 ≤ J) (differentiable
           rw [Real.exp_le_exp]
           push_cast
           have : (11 * (n : ℝ) + 5) * Real.log J ≤ t * t :=
-            mul_le_mul (by linarith) differentiableOnEqExp (Real.log_nonneg (by linarith)) (by linarith)
+            mul_le_mul (by linarith) argumentInProof_397 (Real.log_nonneg (by linarith)) (by linarith)
           nlinarith
   rw [div_le_iff₀ (Real.exp_pos z)]
   calc 2 * (((p ^ n : ℕ)) : ℝ) = J⁻¹ ^ 4 * (2 * (((p ^ n : ℕ)) : ℝ) * J ^ 4) := by

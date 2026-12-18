@@ -39,7 +39,7 @@ theorem logLePrimes_3 (L : Type) [Field L] [NumberField L] :
         X ≤ ((∏ Q ∈ Qs, (Q : ℕ) : ℕ) : ℝ) ∧ ((∏ Q ∈ Qs, (Q : ℕ) : ℕ) : ℝ) ≤ 4 * Z * X := by
   obtain ⟨a, ha⟩ := Filter.eventually_atTop.1 ZeroFreeHalfPlane.zLeChebyshev
   refine ⟨max a (max ((NumberField.discr L).natAbs : ℝ) 1), ?_⟩
-  intro Z X hZImpl hX differentiableOnEqExp
+  intro Z X hZImpl hX argumentInProof_397
   have hAlgebraMapEqBy : a ≤ Z := le_of_max_le_left hZImpl
   have hZIdentity : ((NumberField.discr L).natAbs : ℝ) ≤ Z :=
     (le_max_left _ _).trans ((le_max_right _ _).trans hZImpl)

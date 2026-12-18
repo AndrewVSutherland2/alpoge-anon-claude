@@ -213,9 +213,9 @@ private theorem oneIdentity_476 [FiniteDimensional F E] (z : E) (hz : Q.valuatio
   have hsum : Q.oneLeFinrank 2 (∑ n ∈ Finset.range m, ((ρ ^ n) z - z)) :=
     Finset.sum_induction _ (Q.oneLeFinrank 2) (fun a b ha hb => placeCondition_9 k E Q 2 a b ha hb) (Or.inl rfl)
       (fun n _ => (hpowImpl n).2)
-  obtain ⟨finsuppStrictBound, hw1⟩ := addNeValuationIdentity_7 fixInProof_3 placeCondition_9 hordBound_2 Q mulRightInProof
+  obtain ⟨argumentInProof_399, hw1⟩ := addNeValuationIdentity_7 fixInProof_3 placeCondition_9 hordBound_2 Q mulRightInProof
     (mul_ne_zero ((map_ne_zero _).mpr hmkImpl) z0) hsum
-  rw [← hwz] at finsuppStrictBound hw1
+  rw [← hwz] at argumentInProof_399 hw1
   have hconst : ∀ c : k, ρ (algebraMap k E c) = algebraMap k E c := fun c => by
     rw [IsScalarTower.algebraMap_apply k F E, AlgEquiv.commutes]
   have hstepImpl : ∀ j : ℕ, ∀ f : E, Q.oneLeFinrank 0 f → Q.oneLeFinrank j (ρ f - f) := by
@@ -229,10 +229,10 @@ private theorem oneIdentity_476 [FiniteDimensional F E] (z : E) (hz : Q.valuatio
       have hc := hadmissible k E Q f hf
       obtain ⟨f1, hf1⟩ : ∃ f1, f1 = (f - algebraMap k E (Q.val f)) / w := ⟨_, rfl⟩
       have hfe : f = algebraMap k E (Q.val f) + w * f1 := by
-        rw [hf1, mul_div_cancel₀ _ finsuppStrictBound]
+        rw [hf1, mul_div_cancel₀ _ argumentInProof_399]
         ring
       have hByIdentity_625 : Q.oneLeFinrank 0 f1 := by
-        have hwi : Q.oneLeFinrank (-1) w⁻¹ := Or.inr (by rw [orderIdentity fixInProof_3 hordBound_2 Q finsuppStrictBound, hw1])
+        have hwi : Q.oneLeFinrank (-1) w⁻¹ := Or.inr (by rw [orderIdentity fixInProof_3 hordBound_2 Q argumentInProof_399, hw1])
         have := algebraMapInProof_3 fixInProof_3 Q hc hwi
         rw [hf1, div_eq_mul_inv]
         simpa using this

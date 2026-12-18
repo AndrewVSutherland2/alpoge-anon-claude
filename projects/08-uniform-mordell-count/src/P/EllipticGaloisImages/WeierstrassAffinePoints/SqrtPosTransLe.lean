@@ -33,7 +33,7 @@ private lemma logEqMin_4 {x y β : ℝ} (hx : 0 < x) (hy : 0 < y) (hβ : 0 < β)
   congr 1 <;> ring
 
 theorem sqrtPosTransLe : CorollariesCondition_482 := by
-  intro encardEuclideanGeometry β p f hβ hAddBound_15 hp hp3 rEqZero hfp hbdImpl hPowEqMatrix
+  intro encardEuclideanGeometry β p f hβ hAddBound_15 hp hp3 argumentInProof_438 hfp hbdImpl hPowEqMatrix
   have hSDistinct : 0 < √β := sqrt_pos.mpr hβ
   have hf : ∀ k, 0 < f k := fun k => hSDistinct.trans_le (hbdImpl k).1
   have logInProof_155 : log √β = log β / 2 := log_sqrt hβ.le
@@ -48,7 +48,7 @@ theorem sqrtPosTransLe : CorollariesCondition_482 := by
   have h1 : -log (f 1) ≤ -log β / 2 := by
     have := log_le_log hSDistinct (hbdImpl 1).1
     linarith
-  rcases encardEuclideanGeometry (-log β) p (fun k => -log (f k)) hn hp hp3 (by simp [rEqZero]) (by simp [hfp])
+  rcases encardEuclideanGeometry (-log β) p (fun k => -log (f k)) hn hp hp3 (by simp [argumentInProof_438]) (by simp [hfp])
       (neg_nonneg.mpr (log_nonpos (hf 1).le (hbdImpl 1).2)) h1 hi with h | ⟨hpos, hsum⟩
   · left
     intro k

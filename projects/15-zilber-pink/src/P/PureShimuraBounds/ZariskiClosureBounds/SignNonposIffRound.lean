@@ -22,7 +22,7 @@ theorem oneLeAbsPolynomial {K : Type} [CommRing K] {z : K} {a b : ℤ} (n : a �
     split_ifs with u v
     exacts [by omega, by rwa [add_zero], by rwa [zero_add], R.cast_nonneg]
   · rwa [map_add, map_mul, Polynomial.aeval_C, Polynomial.aeval_C, Polynomial.aeval_X, eq_intCast, eq_intCast]
-theorem subgroupEquivEval (denIsIntegral : IsIntegralFactorialCondition) {z : ℝ} (h : IsAlgebraicSubringCondition R z) : mulIdentity (R + 1) z := by
+theorem real_root_abs_bounds (denIsIntegral : IsIntegralFactorialCondition) {z : ℝ} (h : IsAlgebraicSubringCondition R z) : mulIdentity (R + 1) z := by
   obtain ⟨a, b, -⟩ := denIsIntegral R z (h.imp fun P k => ⟨k.1, k.2.1, k.2.2.1,
     (Polynomial.aeval_algHom_apply Complex.ofRealHom.toIntAlgHom z P).trans (by rw [k.2.2.2, map_zero])⟩)
   exact ⟨by simpa using a, fun n => by simpa using b (Complex.ofReal_ne_zero.2 n)⟩
@@ -31,7 +31,7 @@ theorem valuationIffComap {a b c d : ℝ} (h : sign (a - b) = sign (c - d)) : a 
 theorem mvPolynomialEqLam (denIsIntegral : IsIntegralFactorialCondition) : ContainsSpecialLinearElimCard_2 := fun R g => by
   have k : ∀ {ι : Type} {P Q : MvPolynomial ι ℝ}, matrixInProof_9 R P → matrixInProof_9 R Q → (P - Q).totalDegree ≤ R ∧
       ∀ m, mulIdentity ((AckLeAckLtAckRightTheory.finrankEqSubmodule^[4] R : ℕ) + 1) ((P - Q).coeff m) := fun p q => ⟨(totalDegree_sub _ _).trans (max_le p.1 q.1), fun m => by
-    rw [coeff_sub, sub_eq_add_neg]; exact subgroupEquivEval denIsIntegral (AckLeAckLtAckRightTheory.subringCard_3 (p.2 m) (scaleRootsPolynomial (q.2 m)) (le_trans (by norm_num) g))⟩
+    rw [coeff_sub, sub_eq_add_neg]; exact real_root_abs_bounds denIsIntegral (AckLeAckLtAckRightTheory.subringCard_3 (p.2 m) (scaleRootsPolynomial (q.2 m)) (le_trans (by norm_num) g))⟩
   have a0 : 2 * (AckLeAckLtAckRightTheory.finrankEqSubmodule^[4] R + 1) ^ 2 + 1 ≤ A 1 R := (powLeAck_5 _).trans ((ack_mono_right 3 (AckLeAckLtAckRightTheory.ackBound_7 (le_trans (by norm_num) g))).trans
     ((ack_succ_succ 3 R).ge.trans ((ack_succ_right_le_ack_succ_left 4 R).trans (ack_mono_left R (by norm_num : 5 ≤ 6)))))
   have n : 2 * R + 3 ≤ A 1 R := le_trans (by have := AckLeAckLtAckRightTheory.xLePow_2 4 R; nlinarith) a0
@@ -94,9 +94,9 @@ theorem idealMembership_2 (coeffEqSign : SubringAddSubmonoidCondition_3) (elimBo
   have s : MvPolynomialMatrixCondition ℝ (A 4 (R + 1)) (x, r) := rtImpl.2.1 Unit _ (A 2 (A 1 (R + 1))) (le_trans (by omega) l2Impl) (Nat.zero_le _)
     (c2.trans (l1.trans l2Impl)) () _ (fun j => j.elim) t3Impl
   have a : 2 * (A 4 (R + 1) + 1) ^ 2 + 1 ≤ A 5 R := ackBound_2 R
-  have mvPolynomialBound_2 : ∀ i, |x i| ≤ (A 4 (R + 1) + 1 : ℕ) := fun i => (subgroupEquivEval denIsIntegral (s (.inl (i, ())))).1.trans_eq (Nat.cast_succ _).symm
+  have mvPolynomialBound_2 : ∀ i, |x i| ≤ (A 4 (R + 1) + 1 : ℕ) := fun i => (real_root_abs_bounds denIsIntegral (s (.inl (i, ())))).1.trans_eq (Nat.cast_succ _).symm
   have sr : 1 ≤ (A 4 (R + 1) + 1 : ℕ) * r := by
-    have : 1 ≤ _ * |r| := (subgroupEquivEval denIsIntegral (s (.inr ()))).2 (not_le.1 t1).ne'
+    have : 1 ≤ _ * |r| := (real_root_abs_bounds denIsIntegral (s (.inr ()))).2 (not_le.1 t1).ne'
     rwa [← Nat.cast_succ, abs_of_pos (not_le.1 t1)] at this
   have b : 0 < A 4 (R + 1) + 1 := Nat.succ_pos _
   generalize A 4 (R + 1) + 1 = B, A 5 R = C at a mvPolynomialBound_2 sr b

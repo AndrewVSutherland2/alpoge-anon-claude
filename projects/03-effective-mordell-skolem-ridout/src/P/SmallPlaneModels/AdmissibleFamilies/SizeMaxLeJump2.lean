@@ -13,7 +13,7 @@ open scoped Polynomial.Bivariate
 
 namespace Arithmetic.CurveReduction
 
-variable {F K : Type} [Field F] [NumberField F] [Field K] [Algebra F K] {J : ℝ} {G : ℕ → ℕ} (hG : ValuationCondition G)
+variable {F K : Type} [Field F] [NumberField F] [Field K] [Algebra F K] {J : ℝ} {G : ℕ → ℕ} (hG : IsGrowthFunction G)
   {b : ℕ}
 include hG
 
@@ -80,7 +80,7 @@ theorem Frame.RelIndexCondition.sizeMaxLeJump {η : Frame F K} {u : K} (hu : η.
   refine hP.trans (hG.powLeJump_2 ?_)
   have h3 : 3 ≤ G^[2] b := hG.subalgebraBound (i := 0) (by norm_num)
   have hb : b ≤ G^[2] b := hG.lamInProof_2 2 le_rfl
-  have h4 : 3 * b + 1 ≤ G^[4] b := hG.succLeCastSucc (hG.mulLeMax h3 hb)
+  have h4 : 3 * b + 1 ≤ G^[4] b := hG.succLeCastSucc (hG.mul_le_iterate_succ h3 hb)
   exact hG.up h4 (by norm_num)
 
 end Arithmetic.CurveReduction

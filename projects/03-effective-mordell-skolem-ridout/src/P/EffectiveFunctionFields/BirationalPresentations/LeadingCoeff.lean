@@ -136,18 +136,18 @@ theorem leadingCoeffInProof : WittVectorCondition_7 := by
   have hsplit : ∀ {R : Type} (x : ι → R),
       Sum.elim (fun l : {l // l ∉ T} => x l) (fun i : T => x i) ∘ split = x := by
     intro R x; funext l; simp only [Function.comp, split]; split_ifs <;> rfl
-  have hDerivativeIdentity_2 : g ≤ G g := (hG.1.valuationStrictBound_2 g).le
+  have hDerivativeIdentity_2 : g ≤ G g := (hG.1.lt_apply g).le
   have hβ : card {l // l ∉ T} ≤ g := (Fintype.card_subtype_le _).trans hι
   choose χ e hSpanBoundEqBy hErase_3 hAdjoinRootEqCoeff using fun q : Q => skelInProof_2 T {l // l ∉ T} (G g) ν
     (Polynomial.X - Polynomial.C (rename split q.1)) (hβ.trans hDerivativeIdentity_2) (fun l => ⟨zMod_272 l, hSqrtIdentity_5 l⟩)
-    (polynomialMvPolynomial_37 (by have := hG.1.valuationStrictBound_2 g; omega)
+    (polynomialMvPolynomial_37 (by have := hG.1.lt_apply g; omega)
       (boundedDegree hDerivativeIdentity_2 (boundedDegreeRename split (hS q.1 (Finset.mem_filter.1 q.2).2))))
     (Polynomial.monic_X_sub_C _)
-  have hValueEqZero_20 : ∀ q, χ q ≠ 0 := fun q h => by
+  have argumentInProof_422 : ∀ q, χ q ≠ 0 := fun q h => by
     have := hErase_3 q
     rw [h, Polynomial.leadingCoeff_zero] at this
     exact pow_ne_zero _ (Finset.prod_ne_zero_iff.2 fun l _ => hlc l) this.symm
-  choose χ' hNormEqCard hDerivEqBy natTrailingDegreeInProof_4 natTrailingDegreeInProof_5 using fun q => pEqPolynomial (χ q) (hValueEqZero_20 q)
+  choose χ' hNormEqCard hDerivEqBy natTrailingDegreeInProof_4 natTrailingDegreeInProof_5 using fun q => pEqPolynomial (χ q) (argumentInProof_422 q)
   by_cases hex : ∃ q, aeval w ((χ' q).coeff 0) = 0
   · obtain ⟨q, hq⟩ := hex
     refine .inr ⟨_, hDerivEqBy q, boundedDegree (hG.le (i := 2) le_rfl (by norm_num)) ?_, hq⟩
@@ -165,8 +165,8 @@ theorem leadingCoeffInProof : WittVectorCondition_7 := by
     refine ⟨hG.le (i := 0) hι (by norm_num), fun l => ⟨(zMod_272 l).1.trans liftInProof_38,
       fun k => boundedDegree liftInProof_38 ((zMod_272 l).2 k)⟩, hSqrtIdentity_5, ?_, (dvd_mul_left _ _).mul_right _,
       ((dvd_mul_left _ _).mul_right _).mul_right _⟩
-    have h1 : 1 ≤ 2 * G g := by have := hG.1.valuationStrictBound_2 g; omega
-    have h2 : g ≤ G (G g) := hDerivativeIdentity_2.trans (hG.1.valuationStrictBound_2 _).le
+    have h1 : 1 ≤ 2 * G g := by have := hG.1.lt_apply g; omega
+    have h2 : g ≤ G (G g) := hDerivativeIdentity_2.trans (hG.1.lt_apply _).le
     have hlead : Bounded (card {l // l ∉ T} * G g) hEqInProof_69.lead := by
       have := boundedDegreeMembership_3 Finset.univ _ fun l _ =>
         boundedDegreeRename Subtype.val ((zMod_272 l).2 (ν l).natDegree)
@@ -179,7 +179,7 @@ theorem leadingCoeffInProof : WittVectorCondition_7 := by
     have hprodImpl : Bounded (Q.card * (G (G g) + 2) ^ 3) (∏ q, f q) := by
       have := boundedDegreeMembership_3 Finset.univ f fun q _ => boundedDegreeGtMvPolynomial
         ⟨(natTrailingDegreeInProof_4 q).trans (hSpanBoundEqBy q).1, fun k => by rw [natTrailingDegreeInProof_5]; exact (hSpanBoundEqBy q).2 _⟩
-        (fun i => boundedDegreeMvPolynomial (σ := ι) (by have := hG.1.valuationStrictBound_2 (G g); omega) i.1)
+        (fun i => boundedDegreeMvPolynomial (σ := ι) (by have := hG.1.lt_apply (G g); omega) i.1)
         (boundedDegree h2 (hS q.1 (Finset.mem_filter.1 q.2).2))
       rwa [Finset.card_univ, Fintype.card_coe] at this
     refine boundedDegree (hG.le (i := 5) ?_ (by norm_num))
@@ -187,14 +187,14 @@ theorem leadingCoeffInProof : WittVectorCondition_7 := by
     set K := G^[3] g
     have hPowEqLeTrans_2 := hG.1.powBoundInProof_7 g
     have hA : (2 * G g + 2) ^ 3 ≤ K := hG.1.powBoundInProof_33 (i := 2)
-      (by have : G g + G g ≤ G^[2] g := hG.1.add_memInProof (i := 1) le_rfl le_rfl; omega)
+      (by have : G g + G g ≤ G^[2] g := hG.1.add_le_iterate_succ (i := 1) le_rfl le_rfl; omega)
       (by omega)
     have hB : (G (G g) + 2) ^ 3 ≤ K := hG.1.powBoundInProof_33 (i := 2) le_rfl (by omega)
-    have hToNatIdentity : g ≤ K := hG.1.bLePow 3 g
-    have hGK : G g ≤ K := hG.1.powLeSize (i := 1) (by norm_num) le_rfl
+    have hToNatIdentity : g ≤ K := hG.1.le_iterate 3 g
+    have hGK : G g ≤ K := hG.1.iterate_mono (i := 1) (by norm_num) le_rfl
     have hCoeffMembership : Q.card ≤ K := (Finset.card_filter_le _ _).trans (hs.trans hGK)
     have hKInclusion : 4 * (K * K) ≤ G^[5] g :=
-      hG.1.mulLeMax (hG.1.up (le_trans (by norm_num) hPowEqLeTrans_2) (by norm_num)) (hG.1.mulLeMax le_rfl le_rfl)
+      hG.1.mul_le_iterate_succ (hG.1.up (le_trans (by norm_num) hPowEqLeTrans_2) (by norm_num)) (hG.1.mul_le_iterate_succ le_rfl le_rfl)
     have := Nat.le_mul_self K
     have := Nat.mul_le_mul (hβ.trans hToNatIdentity) hGK
     have := Nat.mul_le_mul (hβ.trans hToNatIdentity) hA

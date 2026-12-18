@@ -11,7 +11,7 @@ open scoped Classical NNReal
 theorem logHeightLeFinrank_3 (truncCarrier : TruncCarrier) (reflInProof_15 : EvalAtPlaces) (ofPowerSeriesInProof_2 : SubMatrixLowRelEqCases) (branchInProof_30 : FinrankFrameCondition) (polynomialMvPolynomial : AbsoluteValueCondition) (argumentInProof_13 : ExtIsNonarchimedeanCondition)
     (branchInProof_28 : AbsoluteValuePlaceCondition) : NumberFieldFinrankCondition_17 := by
   intro E _ _ _ T S K _ _ _ D N J f f₁ Z V y l hD hlocNoeth hf hV hZImpl hfE hlocNoeth_2 hP hFs
-  obtain ⟨hna, haddImpl, hscImpl, -, differentiableOnEqExp⟩ := argumentInProof_13 E T
+  obtain ⟨hna, haddImpl, hscImpl, -, argumentInProof_397⟩ := argumentInProof_13 E T
   have hm : 2 ≤ S.m := hD.low.2.2.2
   have hmem : ∀ i, f i ∈ D.X.R S.m 0 := fun i => hf.2 ▸ Submodule.subset_span ⟨i, rfl⟩
   have hmemImpl : ∀ i, D.f i ∈ D.X.R S.m 0 := fun i => hD.basis.1.2 ▸ Submodule.subset_span ⟨i, rfl⟩
@@ -96,8 +96,8 @@ theorem logHeightLeFinrank_3 (truncCarrier : TruncCarrier) (reflInProof_15 : Eva
     linarith
   have hMulBound_28 : subalgebraInProof E ((valuationBound_9 D.Q' f).submatrix id S.σ').det := subalgebraDet _ fun i j => hfE i (S.σ' j)
   have hd₁ : subalgebraInProof E ((valuationBound_9 D.Q₁ f₁).submatrix id S.σ₁).det := subalgebraDet _ fun i j => hlocNoeth_2 i (S.σ₁ j)
-  have hMDivisibility_2 := differentiableOnEqExp _ hMulBound_28
-  have hl₁ := differentiableOnEqExp _ hd₁
+  have hMDivisibility_2 := argumentInProof_397 _ hMulBound_28
+  have hl₁ := argumentInProof_397 _ hd₁
   have hzInProof := hV.2 E T hZImpl
   have hA1 : submonoidAbsoluteValue T (fun v => -1 * Real.log (v ((valuationBound_9 D.Q' f).submatrix id S.σ').det)) ∧
       T.disjointUnionImpl (fun v => -1 * Real.log (v ((valuationBound_9 D.Q' f).submatrix id S.σ').det)) =

@@ -242,10 +242,10 @@ private lemma fderivIdentity_98 {g : ℕ} {κ : (Fin g → ℂ) → ℂ} (hκ : 
     ring
   have hc := is_const_of_deriv_eq_zero (fun s => (hHasDerivAtEqDifferentiableAt s).differentiableAt)
     (fun s => (hHasDerivAtEqDifferentiableAt s).deriv) 1 0
-  have hConstantCoeffEqZero : φ 0 = κ 0 := by simp [hφ, hh]
+  have argumentInProof_407 : φ 0 = κ 0 := by simp [hφ, hh]
   have hφ1 : φ 1 = κ z * Complex.exp (-(α + β₁ / 2)) := by
     simp only [hφ, hh, one_smul, one_pow, mul_one]
-  rw [hConstantCoeffEqZero, hφ1] at hc
+  rw [argumentInProof_407, hφ1] at hc
   have hx : -(α + β₁ / 2) + (α + (fderivInProof_17 κ z z - α) / 2) = 0 := by
     simp only [β₁, hm]; ring
   rw [← hc, mul_assoc, ← Complex.exp_add, hx, Complex.exp_zero, mul_one]

@@ -7,7 +7,7 @@ set_option maxSynthPendingDepth 3
 /-! Squarefree numbers in short intervals, with an explicit threshold. For all natural numbers `a`, `N`, `L`
 with `N ≥ N₀(a)`, `N ≤ L ^ (a + 1)` and `L ≤ N`, some `m ∈ (N, N + L]` is squarefree; here
 `N₀(a) = squarefreeShortIntervalThreshold arithmeticInProof_131 a 1` is an explicit tower-type bound.
-Proved in the source as `Arithmetic.AckermannBounds.OfNatLeAbsPosTheory.exists_squarefree_shortInterval`
+Proved in the source as `Arithmetic.AckermannBounds.PolynomialValueApplications.exists_squarefree_shortInterval`
 (project 05). -/
 
 noncomputable section

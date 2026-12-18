@@ -17,9 +17,9 @@ theorem nonnegativeMaxLtIff (hu : ∀ i, u i ≠ 0) (σ : Equiv.Perm (Fin 4)) (h
     a = Equiv.swap 1 i.succ 0 ∧ b = Equiv.swap 1 i.succ 1 ∨ a = Equiv.swap 1 i.succ 2 ∧ b = Equiv.swap 1 i.succ 3 →
       (a = σ 0 ∧ b = σ 1 ∨ a = σ 1 ∧ b = σ 0) ∨ a = σ 2 ∧ b = σ 3 ∨ a = σ 3 ∧ b = σ 2) σ
   exact ⟨i, by
-    rw [toFunInvFun, pairedWronskianRatio, unfoldValuationEq, unfoldValuationEq]; exact max_lt (p _ _ (c _ _ (.inl ⟨rfl, rfl⟩))) (p _ _ (c _ _ (.inr ⟨rfl, rfl⟩)))⟩
+    rw [pairSwapped, pairedWronskianRatio, unfoldValuationEq, unfoldValuationEq]; exact max_lt (p _ _ (c _ _ (.inl ⟨rfl, rfl⟩))) (p _ _ (c _ _ (.inr ⟨rfl, rfl⟩)))⟩
 
-theorem nonnegativeStrictBound_5 (s : SubMatrixRelEqCases D u) (analyticAtInProof : w (u 0) < maxCoordinateValuation w u) (l1 : w (u 1) < maxCoordinateValuation w u) : pairedWronskianRatio D w u < maxWronskianRatio D w u := by
+theorem nonnegativeStrictBound_5 (s : FourTermSolution D u) (analyticAtInProof : w (u 0) < maxCoordinateValuation w u) (l1 : w (u 1) < maxCoordinateValuation w u) : pairedWronskianRatio D w u < maxWronskianRatio D w u := by
   obtain ⟨-, -, primrecGtUnpair, wittVector⟩ := (maxIdentityTransEqLt s (w.map_add_lt analyticAtInProof l1)).resolve_left fun c => analyticAtInProof.ne c.1
   have v2 := s.ne 2; have v3 := s.ne 3
   obtain ⟨oneMemPow, powBoundInProof⟩ := s.subringIdentityIdentity_17
@@ -41,7 +41,7 @@ theorem nonnegativeStrictBound_5 (s : SubMatrixRelEqCases D u) (analyticAtInProo
       (fun h => key _ _ _ _ 0 h ?_ (synthInstanceCheckSynthOrder analyticAtInProof)) fun h => key _ _ _ _ 1 h ?_ (synthInstanceCheckSynthOrder l1)) <;>
     unfold analyticAtIdentity <;> generalize subringIdentity D _ = x <;> field_simp
 
-theorem subLeL (ap : IsHomogeneousSubalgebraCondition 2 w δ) (n2Impl : (2 : F) ≠ 0) {g h : F} (hg : g ≠ 0) (hh : h ≠ 0) {L : Γ}
+theorem subLeL (ap : IsApproximateDerivation 2 w δ) (n2Impl : (2 : F) ≠ 0) {g h : F} (hg : g ≠ 0) (hh : h ≠ 0) {L : Γ}
     (h2 : w (subringIdentity D g) ≤ L) (h3 : w (subringIdentity D h) ≤ L) : w (jjImpl D δ (-g) (-h) - jjImpl D δ g h) ≤ L := by
   have d0 : δ 0 = 0 := by simpa using ap.add 0 0
   have r : ∀ g, g ≠ 0 → w ((δ g + δ (-g)) / (2 * g)) ≤ 1 := fun g hg => by
@@ -67,10 +67,10 @@ theorem powIdentity_648 (fr : BoundMaxOfFnData w δ q) {g h : F} (hg : g ≠ 0) 
 theorem peel {a b : F} {Y : Γ} (h : w a ≤ Y) (h' : w (a - b) ≤ Y) : w b ≤ Y := by
   simpa using w.map_sub_le h h'
 
-theorem tNeSubringIdentity [CharZero K] (s : SubMatrixRelEqCases D u) (h2 : w 2 < 1) (ap : IsHomogeneousSubalgebraCondition 2 w δ)
+theorem tNeSubringIdentity [CharZero K] (s : FourTermSolution D u) (h2 : w 2 < 1) (ap : IsApproximateDerivation 2 w δ)
     (fr : BoundMaxOfFnData w δ q) (nz : ¬ NonnegativeMaxNonnegativeCondition D w u) (un : ∀ i, w (u i) = maxCoordinateValuation w u)
-    (low : ∀ (σ : Equiv.Perm (Fin 4)) E, GamEquivCondition D w δ q (u ∘ σ) E → isUnitIffEval w (u ∘ σ) E ≤ w 2 ^ 49 * dEqAdd D w δ u) :
-    ∃ t : F, t ≠ 0 ∧ w t ^ 98 = dEqAdd D w δ u ∧ (∀ i j, w (subringIdentity D (u i / u j)) ≤ w t) ∧ ∀ σ : Equiv.Perm (Fin 4),
+    (low : ∀ (σ : Equiv.Perm (Fin 4)) E, GamEquivCondition D w δ q (u ∘ σ) E → isUnitIffEval w (u ∘ σ) E ≤ w 2 ^ 49 * wronskianThreshold D w δ u) :
+    ∃ t : F, t ≠ 0 ∧ w t ^ 98 = wronskianThreshold D w δ u ∧ (∀ i j, w (subringIdentity D (u i / u j)) ≤ w t) ∧ ∀ σ : Equiv.Perm (Fin 4),
       (w (subringIdentity D (u (σ 0) / u (σ 1))) = w t ∨ w (subringIdentity D (u (σ 2) / u (σ 3))) = w t) ∧
       w (prodMemF D δ q (u ∘ σ)) ≤ w 2 * w t ^ 2 ∧ size D w δ (u (σ 1) / u (σ 3)) (u (σ 2) / u (σ 3)) ≤ w t ∧
       size D w δ (-u (σ 1) / u (σ 3)) (-u (σ 2) / u (σ 3)) ≤ w t := by
@@ -89,7 +89,7 @@ theorem tNeSubringIdentity [CharZero K] (s : SubMatrixRelEqCases D u) (h2 : w 2 
   have le : ∀ i j, w (subringIdentity D (u i / u j)) ≤ w t := fun i j =>
     le_of_pow_le_pow_left₀ (n := 7) (by norm_num) zero_le' (by rw [← p, ← e]; exact leSupMemUnivLe_3 _ _ _ _)
   have le' : ∀ i j, w (subringIdentity D (-(u i / u j))) ≤ w t := fun i j => by simpa [subringIdentity, neg_div_neg_eq] using le i j
-  have H : ∀ σ : Equiv.Perm (Fin 4), w (prodMemF D δ q (u ∘ σ)) ^ 49 ≤ w 2 ^ 49 * dEqAdd D w δ u := fun σ => by
+  have H : ∀ σ : Equiv.Perm (Fin 4), w (prodMemF D δ q (u ∘ σ)) ^ 49 ≤ w 2 ^ 49 * wronskianThreshold D w δ u := fun σ => by
     have := low σ _ (.inr ⟨fun i c => nz (nonnegativeMaxLtIff s.ne (σ * Equiv.swap 1 i.succ)
       (c.1.trans_eq (unfoldProdCongrEq w u (σ * Equiv.swap 1 i.succ)))), .inl ⟨(un _).trans (maxIdentityEq w u σ).symm, rfl⟩⟩)
     rw [prodIdentity_10, map_div₀, map_div₀, map_pow, P, Function.comp_apply, un] at this
@@ -100,12 +100,12 @@ theorem tNeSubringIdentity [CharZero K] (s : SubMatrixRelEqCases D u) (h2 : w 2 
     have k := w.map_eq_of_sub_lt ((subLeL ap n2Impl (tendstoGtAtTop _ _) (tendstoGtAtTop _ _) (le _ _) (le _ _)).trans_lt c)
     rw [← k, ← powIdentity_648 fr (neg_ne_zero.2 (tendstoGtAtTop _ _)) (neg_ne_zero.2 (tendstoGtAtTop _ _)) (le' _ _) (le' _ _) (c.trans_eq k.symm)]
     simp only [prodMemF, neg_div, Function.comp_apply]
-  have X : w t ^ 98 = dEqAdd D w δ u := by
+  have X : w t ^ 98 = wronskianThreshold D w δ u := by
     obtain ⟨k, -, hk⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty
       fun k => matrixIdentityEqToP D w δ (u ∘ Equiv.swap 0 k)
     have h := H (Equiv.swap 0 k)
     have j := J (Equiv.swap 0 k)
-    rw [dEqAdd, dif_neg nz, hk, e, matrixIdentityEqToP, maxIdentityEq, show ∏ i, (u ∘ Equiv.swap 0 k) i = ∏ i, u i from Equiv.prod_comp _ u,
+    rw [wronskianThreshold, dif_neg nz, hk, e, matrixIdentityEqToP, maxIdentityEq, show ∏ i, (u ∘ Equiv.swap 0 k) i = ∏ i, u i from Equiv.prod_comp _ u,
       map_mul, P, mul_div_cancel_left₀ _ (pow_ne_zero _ inlInr_2), map_pow] at h ⊢
     simp only [Function.comp_apply] at h ⊢
     generalize w (jjImpl D δ _ _) = y at h j ⊢
@@ -128,10 +128,10 @@ theorem tNeSubringIdentity [CharZero K] (s : SubMatrixRelEqCases D u) (h2 : w 2 
     rw [neg_div, neg_div]
     exact max_le this (max_le (le' _ _) (le' _ _))
 
-theorem tNeEquiv [IsAlgClosed K] [CharZero K] (hK : CenterInvariant) (s : SubMatrixRelEqCases D u) (h2 : w 2 < 1) (ap : IsHomogeneousSubalgebraCondition 2 w δ)
+theorem tNeEquiv [IsAlgClosed K] [CharZero K] (hK : CenterInvariant) (s : FourTermSolution D u) (h2 : w 2 < 1) (ap : IsApproximateDerivation 2 w δ)
     (fr : BoundMaxOfFnData w δ q) (nz : ¬ NonnegativeMaxNonnegativeCondition D w u) (un : ∀ i, w (u i) = maxCoordinateValuation w u)
-    (low : ∀ (σ : Equiv.Perm (Fin 4)) E, GamEquivCondition D w δ q (u ∘ σ) E → isUnitIffEval w (u ∘ σ) E ≤ w 2 ^ 49 * dEqAdd D w δ u) :
-    ∃ t : F, t ≠ 0 ∧ w t ^ 98 = dEqAdd D w δ u ∧ ∀ σ : Equiv.Perm (Fin 4), w (subringIdentity D (u (σ 0) / u (σ 1))) = w t ∧
+    (low : ∀ (σ : Equiv.Perm (Fin 4)) E, GamEquivCondition D w δ q (u ∘ σ) E → isUnitIffEval w (u ∘ σ) E ≤ w 2 ^ 49 * wronskianThreshold D w δ u) :
+    ∃ t : F, t ≠ 0 ∧ w t ^ 98 = wronskianThreshold D w δ u ∧ ∀ σ : Equiv.Perm (Fin 4), w (subringIdentity D (u (σ 0) / u (σ 1))) = w t ∧
       w (gam D (u ∘ σ)) ≤ w 2 * w t ∧ w (prodMemF D δ q (u ∘ σ)) ≤ w 2 * w t ^ 2 ∧
       size D w δ (-u (σ 1) / u (σ 3)) (-u (σ 2) / u (σ 3)) ≤ w t := by
   obtain ⟨t, t0, X, le, h⟩ := tNeSubringIdentity s h2 ap fr nz un low
@@ -173,17 +173,17 @@ theorem tNeEquiv [IsAlgClosed K] [CharZero K] (hK : CenterInvariant) (s : SubMat
 theorem levelSeven_3 : FourTermFunctionFields.PlaceMaxCondition_2 := by
   rintro ⟨hL, -, hO, hP, -, -, -, -, -, hE⟩ hQ K F _ _ _ _ _ D u s f B hB C ⟨x0, h0⟩
   obtain ⟨⟨⟨X, hX⟩, ty⟩, cardLeIntermediateField⟩ := hQ K F D u s f B hB C
-  have sub : ∀ δ q, algebraMapIff D δ u ⊆ univImageUniv D δ q u := fun δ q => (hE K F D u s 1 1 δ q).2.1
+  have sub : ∀ δ q, boundedTestProducts D δ u ⊆ univImageUniv D δ q u := fun δ q => (hE K F D u s 1 1 δ q).2.1
   have bs : ∀ x, ∃ t, FieldCharZeroCharZeroQuotData (C.S x) t := fun x => have ⟨t, h, _⟩ := C.levelSeven x; ⟨t, h⟩
-  have hq : ∀ x, ∃ q, BoundMaxOfFnData (C.S x).finsuppStrictBound (C.S x).δ0 q := fun x =>
-    have ⟨t, h⟩ := bs x; hL.1.1 K F D u s _ _ t (smallDualNumberLt _).1 (C.S x).subgroupEquivIdentity h.1
+  have hq : ∀ x, ∃ q, BoundMaxOfFnData (C.S x).baseValuation (C.S x).δ0 q := fun x =>
+    have ⟨t, h⟩ := bs x; hL.1.1 K F D u s _ _ t (smallDualNumberLt _).1 (C.S x).base_isApproximateDerivation h.1
   choose q0 hq using hq
   have low := fun x => (subIffLeExp hL hE s _ (bs x) (hq x) (C.frob x) (ty x) (C.differentiableOnGtFderiv s hB x).some).1
-  have dir : ∀ x, ¬ NonnegativeMaxNonnegativeCondition D (C.S x).finsuppStrictBound u → ∀ d, ¬ NonnegativeMaxNonnegativeCondition D ((C.S x).w d) u := fun x h => by
-    by_cases o : ArithmeticLevelSevenCondition (C.S x).finsuppStrictBound u
+  have dir : ∀ x, ¬ NonnegativeMaxNonnegativeCondition D (C.S x).baseValuation u → ∀ d, ¬ NonnegativeMaxNonnegativeCondition D ((C.S x).w d) u := fun x h => by
+    by_cases o : ArithmeticLevelSevenCondition (C.S x).baseValuation u
     · exact (hP K F D u s _ _ _ (bs _) (hq _) (C.frob _) (low _) h o).2 (ty _).1
     · exact ((hO K F D u s _ _ _ (bs _) (hq _) (C.frob _) (low _) h o).2 (ty _).1).1
-  have out := C.cardBound (fun x => ¬ NonnegativeMaxNonnegativeCondition D (C.S x).finsuppStrictBound u) (fun e e' he h ⟨i, hi⟩ => by
+  have out := C.cardBound (fun x => ¬ NonnegativeMaxNonnegativeCondition D (C.S x).baseValuation u) (fun e e' he h ⟨i, hi⟩ => by
     obtain ⟨-, -, l, -, t⟩ := C.edge e e' he
     exact dir _ h _ ⟨i, (nonnegativeIff s.ne (fun g hg => (t g (sub _ _ hg)).2.2) _).2 (nonnegativeStrictBound_2 s.ne _ e'.2 _ hi)⟩) h0
   refine ⟨fun x d m i hm hi => ?_, ?_⟩
@@ -192,9 +192,9 @@ theorem levelSeven_3 : FourTermFunctionFields.PlaceMaxCondition_2 := by
     exact dir x (out x) d (nonnegativeMaxLtIff s.ne σ ((nonnegativeStrictBound_5 (s.cardLeFactorial σ) (hm.trans_eq (maxIdentityEq _ u σ).symm)
       (c.trans_eq (maxIdentityEq _ u σ).symm)).trans_eq (unfoldProdCongrEq _ u σ)))
   obtain ⟨⟨-, -, hK, hU⟩, hS, hC, hN, hA, -⟩ := hL
-  have all := fun x un => tNeEquiv hK s (smallDualNumberLt (C.S x)).1 (C.S x).subgroupEquivIdentity (hq x) (out x) un fun σ E hBoundedDegreeIdentity_2 => by
+  have all := fun x un => tNeEquiv hK s (smallDualNumberLt (C.S x)).1 (C.S x).base_isApproximateDerivation (hq x) (out x) un fun σ E hBoundedDegreeIdentity_2 => by
     obtain ⟨d⟩ := C.differentiableOnGtFderiv s hB x
-    have subIsSymm := hS K F D u s _ _ _ (smallDualNumberLt (C.S x)).1 (C.S x).subgroupEquivIdentity (hq x)
+    have subIsSymm := hS K F D u s _ _ _ (smallDualNumberLt (C.S x)).1 (C.S x).base_isApproximateDerivation (hq x)
     obtain ⟨τ, E', e⟩ := (hN K F D u s _ _ _ ((smallDualNumberLt _).2 d) ((C.S x).ap d) (C.frob x d)).1 (σ 0)
     have h' : ∃ c : Equiv.Perm (Fin 4) × F, c.1 0 = σ 0 ∧
       GamEquivCondition D ((C.S x).w d) ((C.S x).δ d) (C.q x d) (u ∘ c.1) c.2 := ⟨(τ, E'), e⟩
@@ -202,7 +202,7 @@ theorem levelSeven_3 : FourTermFunctionFields.PlaceMaxCondition_2 := by
     rw [normedFieldEqNorm, dif_pos h', prodIdentity_10, h'.choose_spec.1, ← prodIdentity_10] at y
     refine (maxBound_6 _ u σ E h'.choose.2).trans (max_le (subIsSymm.2.1 σ ▸ hA K F D _ (s.cardLeFactorial σ) _ _ _ (bs x) (hq x) (C.frob x) d
       (σ⁻¹ * h'.choose.1) _ _ (by simp [h'.choose_spec.1]) hBoundedDegreeIdentity_2 (by convert h'.choose_spec.2 using 1; ext; simp)) ?_)
-    obtain ⟨g, -, g1, -⟩ := (hE K F D u s (C.S x).finsuppStrictBound _ (C.S x).δ0 (q0 x)).1 fun _ _ => Iff.rfl
+    obtain ⟨g, -, g1, -⟩ := (hE K F D u s (C.S x).baseValuation _ (C.S x).δ0 (q0 x)).1 fun _ _ => Iff.rfl
     have tendstoGtAtTop := (hS K F D u s _ _ _ ((smallDualNumberLt _).2 d) ((C.S x).ap d) (C.frob x d)).1
     have mulMemToSubmodule := hC K F D u s _ _ _ (bs x) (hq x) (C.frob x) d
     unfold isUnitIffEval at y ⊢
@@ -215,14 +215,14 @@ theorem levelSeven_3 : FourTermFunctionFields.PlaceMaxCondition_2 := by
     rw [← map_pow, mulBoundInProof_5 (by simpa using n2Impl) tendstoGtAtTop, mulMemToSubmodule, (C.S x).size, (C.S x).size,
       ← mulBoundInProof_5 (by simpa using n2Impl) subIsSymm.1, g1, ← map_mul] at l
     rw [g1, ← map_pow, ← map_mul, multiplicativeIff (by simpa) (by rw [map_mul, ← g1]; exact mul_ne_zero (by simpa using n2Impl) subIsSymm.1),
-      (C.S x).hPrimrecSuccEqZero, (C.S x).hPrimrecSuccEqZero]
+      (C.S x).ord_baseValuation_eq_zero, (C.S x).ord_baseValuation_eq_zero]
     exact l.lt_or_eq.imp_right fun c => ⟨c, le_rfl⟩
-  by_cases ex : ∃ x, ∀ i, (C.S x).finsuppStrictBound (u i) = maxCoordinateValuation (C.S x).finsuppStrictBound u
+  by_cases ex : ∃ x, ∀ i, (C.S x).baseValuation (u i) = maxCoordinateValuation (C.S x).baseValuation u
   swap
   · exact ⟨1, one_ne_zero, normRightCongrRight, fun x un => absurd ⟨x, un⟩ ex⟩
   obtain ⟨x1, rangeIdentity_18⟩ := ex
   obtain ⟨t1, n1, e1, -⟩ := all x1 rangeIdentity_18
-  refine ⟨(C.S x1).finsuppStrictBound t1, by simpa, (C.S x1).hPrimrecSuccEqZero _, fun x un => ?_⟩
+  refine ⟨(C.S x1).baseValuation t1, by simpa, (C.S x1).ord_baseValuation_eq_zero _, fun x un => ?_⟩
   obtain ⟨t, n, e, h⟩ := all x un
   rw [← (pow_left_inj₀ zero_le' zero_le' (by norm_num)).1 (e.trans ((hX x).trans ((hX x1).symm.trans e1.symm)))]
   refine ⟨fun i j c => ?_, (h 1).2.1, fun d i j k c1 c2 c3Impl => ?_⟩

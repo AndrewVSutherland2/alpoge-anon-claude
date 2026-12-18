@@ -98,13 +98,13 @@ theorem oneSmulGe (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' : �
     have : 1 / sc.T ≤ 1 := by rw [div_le_one (by linarith)]; linarith
     linarith [sc.addLeLog]
   have hτ1 : τ' ≤ 1 := tendstoAtTop_25.trans (sc.hPowBound_2.trans (pow_le_one₀ (div_nonneg sc.valuePos.le (by linarith)) hEBound))
-  have hConstantCoeffEqZero_2 : ∀ α, (0 : ℝ) < q α := fun α => Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne _))
+  have argumentInProof_408 : ∀ α, (0 : ℝ) < q α := fun α => Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne _))
   have hAevalGtElim : ∀ α, (0 : ℝ) < Q α := fun α => Nat.cast_pos.2 (Nat.pos_of_ne_zero (NeZero.ne _))
   have hLeMulOfOneLeRightIdentity_2 : ∀ α, (q α : ℝ) ≤ Q α := fun α => (hQ α).trans (by nlinarith [hAevalGtElim α])
   have hmqImpl : ∀ α, (((P : ℕ) ^ sc.n : ℕ) : ℝ) / q α ≤ τ' / 10 := fun α => by
-    rw [div_le_iff₀ (hConstantCoeffEqZero_2 α)]; nlinarith [hq α]
+    rw [div_le_iff₀ (argumentInProof_408 α)]; nlinarith [hq α]
   have hMLeIntermediateField : ∀ α, (((P : ℕ) ^ sc.n : ℕ) : ℝ) / Q α ≤ τ' / 10 := fun α =>
-    (div_le_div_of_nonneg_left hm0 (hConstantCoeffEqZero_2 α) (hLeMulOfOneLeRightIdentity_2 α)).trans (hmqImpl α)
+    (div_le_div_of_nonneg_left hm0 (argumentInProof_408 α) (hLeMulOfOneLeRightIdentity_2 α)).trans (hmqImpl α)
   have hwr : ∀ α, (q α : ℝ) / (2 * Q α) ≤ τ' / 2 := fun α => by
     rw [div_le_iff₀ (by linarith [hAevalGtElim α])]; nlinarith [hQ α]
   refine PiSplitAtProdAssocTheory.hgLoc (eqvInProof_54 P) (isAlgebraicInProof_148 P) hEE ?_

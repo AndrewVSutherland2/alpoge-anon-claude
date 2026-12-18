@@ -96,13 +96,13 @@ theorem sNeLog {F : Type} [Field F] [NumberField F] (r : ℕ) (hr : 1 ≤ r) (y 
     have hLogIdentity_40 : Real.log (w (α : F)) = normFinrank ζ - Real.log (w (ζ : F)) := by
       rw [← hLogEqNormFinrank, ← hw, Real.log_mul (hInfinitePlaceIdentity_3 w).ne' hFinsuppIdentity_2.ne']
       ring
-    have hEvalEqZero : -g w ≤ Arithmetic.modularFormCard.varLocalHeight y / r := by
+    have argumentInProof_411 : -g w ≤ Arithmetic.modularFormCard.varLocalHeight y / r := by
       have h3 : -g w = (Real.log (w (y : F)) - normFinrank y / finrank ℚ F) / r := by
         rw [hg]
         ring
       rw [h3, div_le_div_iff_of_pos_right hr']
       linear_combination logLeArithmetic_2 y hy w + div_nonneg hN hd.le
     rw [← Real.log_le_iff_le_exp hFinsuppIdentity_2, hLogIdentity_40, hIsPrimitiveRootIdentity]
-    linear_combination hMultIdentity_4 w + hEvalEqZero + hOneLeLogDiscr + hAevalGt_3 w
+    linear_combination hMultIdentity_4 w + argumentInProof_411 + hOneLeLogDiscr + hAevalGt_3 w
 
 end ExplicitBounds.AbsNormFinrankPosTheory

@@ -17,7 +17,7 @@ theorem gateBGt (s : MatrixSectionsModelGateData) (span : elimIdentity_128.Prime
     (bGt : MonotoneConditionCondition)
     (aux : PrimeCharPCondition_24) (gateInProof : PrimeCharPCondition_9) (tensor : PrimeCharPCondition_7) {a : ℕ}
     (point : NumberFieldMvPolynomialCondition_7 a (existsLogCard a 6)) (formula : ModelIsAdmissibleCondition_2 a (existsLogCard a 7)) :
-        ChainLiftValidData (existsLogCard a 8) (NumberFieldCardCondition a) :=
+        HoldsAbove (existsLogCard a 8) (NumberFieldCardCondition a) :=
   fun _ h => s.gate bGt (s.choice s.aEqEmpty s.matrixInProof_75)
       (s.sections span s.matrixInProof_75 aux gateInProof tensor) a _ _
     (stepEqTop_2 bGt h) (s.model bounded bGt a _ _ (stepEqTop_2 bGt fun _ => le_rfl) point) formula

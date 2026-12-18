@@ -15,11 +15,11 @@ theorem univInProof_3 {δ V} (h : V ⊆ hermitianDomain D μ₀) (k : ∀ μ ∈
   ⟨fun m => ⟨h m, fun _ p => p.2 μ m⟩, fun m => by_contra fun c => let ⟨F, a, b, d⟩ := k μ m.1 c; b (m.2 F ⟨a, d⟩)⟩⟩
 structure FrameAnalyticAtLawData (D : Datum n) (μ₀ : MatrixMvPolynomialCondition n ℂ) (χ : MatrixMvPolynomialCondition n ℚ) (φ : MatrixMvPolynomialCondition n ℂ → ℂ) : Prop where
   ho : ∃ f : FrameMatrix D μ₀ → ℂ, ∀ μ F, IsFrame D μ₀ μ F → AnalyticAt ℂ f F ∧ f F = φ μ
-  ixImpl : ∀ s ∈ G D ℂ 2, ∀ μ ∈ hermitianDomain D μ₀, φ ((1 + ad D.L ℂ (-s)) *ᵥ μ) = OptimalSubvarieties.eeImpl (ofRealIdentity_3 ℂ χ ⬝ᵥ s) * φ μ
+  ixImpl : ∀ s ∈ G D ℂ 2, ∀ μ ∈ hermitianDomain D μ₀, φ ((1 + ad D.L ℂ (-s)) *ᵥ μ) = OptimalSubvarieties.eeImpl (MixedShimura.cast ℂ χ ⬝ᵥ s) * φ μ
 theorem FrameAnalyticAtLawData.mul (h : FrameAnalyticAtLawData D μ₀ χ φ) (h' : FrameAnalyticAtLawData D μ₀ χ' φ') : FrameAnalyticAtLawData D μ₀ (χ + χ') fun μ => φ μ * φ' μ :=
   ⟨h.ho.elim fun f p => h'.ho.elim fun f' q => ⟨f * f', fun μ F m => ⟨(p μ F m).1.mul (q μ F m).1,
     congrArg₂ (· * ·) (p μ F m).2 (q μ F m).2⟩⟩, fun s a μ m => by
-      rw [h.ixImpl s a μ m, h'.ixImpl s a μ m, show ofRealIdentity_3 ℂ (χ + χ') = ofRealIdentity_3 ℂ χ + ofRealIdentity_3 ℂ χ' from funext fun _ => Rat.cast_add _ _, add_dotProduct,
+      rw [h.ixImpl s a μ m, h'.ixImpl s a μ m, show MixedShimura.cast ℂ (χ + χ') = MixedShimura.cast ℂ χ + MixedShimura.cast ℂ χ' from funext fun _ => Rat.cast_add _ _, add_dotProduct,
         OptimalSubvarieties.eeImpl, OptimalSubvarieties.eeImpl, OptimalSubvarieties.eeImpl, mul_add, Complex.exp_add, mul_mul_mul_comm]⟩
 def TrdegGeneralTypeCondition (w i : ℕ) (χ : MatrixMvPolynomialCondition n ℚ) : Prop := ∀ k, ∃ z : ℤ, z.natAbs ≤ i * (w * w.factorial) ∧ χ k = z / (w.factorial : ℕ)
 theorem hq0Impl (w i : ℕ) : TrdegGeneralTypeCondition w i (0 : MatrixMvPolynomialCondition n ℚ) := fun _ => ⟨0, Nat.zero_le _, by simp⟩
@@ -89,7 +89,7 @@ theorem mvPolynomialGt_30 {a b : Type} [Fintype a] [Fintype b] (s : MvPolynomial
   simpa only [mvPolynomialInProof_9, coe_aeval_eq_eval, aeval_eq_eval, of_apply] using AnalyticAt.aeval_mvPolynomial (f := fun (F : a → b → ℂ) (i : a × b) => F i.1 i.2)
     (fun i => ((ContinuousLinearMap.proj i.2).comp (ContinuousLinearMap.proj (R := ℂ) (φ := fun _ => b → ℂ) i.1)).analyticAt F) s
 theorem sq1Impl {y z : ℝ} (h : y ^ 2 ≤ z) : y ≤ 1 + z := by nlinarith [sq_nonneg (y - 1), sq_nonneg y]
-variable (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (auImpl : SubfieldCountableCondition) (h₀ : μ₀ ∈ pts D) {g r : ℕ} {B : SubmoduleFinAttributeCandData g} {𝔲 : OptimalSubvarieties.Sub r} (e : RankMatrixCondition D μ₀ r B 𝔲)
+variable (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (auImpl : SubfieldCountableCondition) (h₀ : μ₀ ∈ periodPoints D) {g r : ℕ} {B : SubmoduleFinAttributeCandData g} {𝔲 : OptimalSubvarieties.Sub r} (e : RankMatrixCondition D μ₀ r B 𝔲)
 include a auImpl h₀
 include x in
 theorem evalIdentityCoefficientNormGt_2 {θ} (h : B.D.OpensDifferentiableAtToMulData θ) : FrameAnalyticAtLawData D μ₀ 0 fun μ => θ (e.σ μ).2 := by

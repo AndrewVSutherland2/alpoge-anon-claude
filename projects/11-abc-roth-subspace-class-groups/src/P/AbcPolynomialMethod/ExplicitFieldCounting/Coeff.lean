@@ -96,7 +96,7 @@ theorem logHeightLeFinrank_7 {c : ℕ} {ι : Type} [Fintype ι] (y : ι → ℚ)
   have hle := (logHeightLeLog_7 hMPos heq).trans
     (Real.log_le_log (Nat.cast_pos.mpr (lt_of_lt_of_le hMPos (le_max_right _ _)))
         (Nat.cast_le.mpr (max_le hSumMemSupport_2 hM)))
-  have differentiableOnEqExp : Real.log ((2 ^ c * ∏ l, max (y l).num.natAbs (y l).den ^ c : ℕ) : ℝ) =
+  have argumentInProof_397 : Real.log ((2 ^ c * ∏ l, max (y l).num.natAbs (y l).den ^ c : ℕ) : ℝ) =
       c * Real.log 2 + c * ∑ l, logHeight₁ (y l) := by
     push_cast
     rw [Real.log_mul (by positivity) (Finset.prod_ne_zero_iff.mpr
@@ -107,7 +107,7 @@ theorem logHeightLeFinrank_7 {c : ℕ} {ι : Type} [Fintype ι] (y : ι → ℚ)
     rw [Real.log_pow, Rat.logHeight₁_eq_log_max]
     push_cast
     rfl
-  exact hle.trans differentiableOnEqExp.le
+  exact hle.trans argumentInProof_397.le
 
 end ExplicitBounds.CountingFieldsBounds.TowerConstants.MvPolynomialBoundedDegreeCondition_17
 

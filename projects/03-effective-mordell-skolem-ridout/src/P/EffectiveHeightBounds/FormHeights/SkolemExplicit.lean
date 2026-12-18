@@ -53,9 +53,9 @@ theorem factorialBound_43 {N' N : ℕ} (M : ℕ) (h : N' ≤ N) :
     (Nat.mul_le_mul (powBoundInProof_964 h) (Nat.pow_le_pow_right (Nat.succ_pos M) h)) h
     (Nat.mul_pos (powPos_24 N) (pow_pos (Nat.succ_pos M) N)))
 
-theorem unfoldSkolemPeriodLe {N' N : ℕ} (M : ℕ) (h : N' ≤ N) :
-    skolemPeriodFactorial N' M ≤ skolemPeriodFactorial N M := by
-  unfold skolemPeriodFactorial classCoeffBound
+theorem skolemClassCoeffBound_mono {N' N : ℕ} (M : ℕ) (h : N' ≤ N) :
+    skolemClassCoeffBound N' M ≤ skolemClassCoeffBound N M := by
+  unfold skolemClassCoeffBound classCoeffBound
   have hL := skolemPeriodBound h
   have hL0Impl : 0 < 2 * skolemPeriod N := Nat.mul_pos two_pos (Nat.factorial_pos _)
   exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (Nat.pow_le_pow_left h 2)
@@ -87,27 +87,27 @@ theorem rangeFactorialLeFactorial {N' N : ℕ} (h : N' ≤ N) :
 theorem factorialBound_68 {N' N : ℕ} (M : ℕ) (h : N' ≤ N) :
     rangeFactorialSkolemPeriod explicitExpPolyZeroConst arithmeticAbelianHeights_16 N' M ≤
       (N + 1) * ((N.factorial + 1) * explicitExpPolyZeroConst N N N.factorial) *
-        (1 + skolemPeriod N * (M + 1) + N * skolemPeriodFactorial N M +
+        (1 + skolemPeriod N * (M + 1) + N * skolemClassCoeffBound N M +
           (N + 1) * ((N.factorial + 1) * (2 * N.factorial ^ 3)) * (M + 2)) +
-        skolemPeriodFactorial N M + 1 := by
+        skolemClassCoeffBound N M + 1 := by
   unfold rangeFactorialSkolemPeriod
   have h1 := rangeFactorialLeFactorial_2 h
   have h2 := rangeFactorialLeFactorial h
   have h3 := skolemPeriodBound h
-  have h4 := unfoldSkolemPeriodLe M h
+  have h4 := skolemClassCoeffBound_mono M h
   gcongr
 
-theorem skolemPeriodLeSkolemExplicit (N M : ℕ) :
-    skolemPeriodInProof explicitExpPolyZeroConst arithmeticAbelianHeights_16 N M ≤ skolemExplicit N M := by
+theorem skolemBoundWithConstants_le_skolemExplicit (N M : ℕ) :
+    skolemBoundWithConstants explicitExpPolyZeroConst arithmeticAbelianHeights_16 N M ≤ skolemExplicit N M := by
   have hs : rangeSkolemPeriod explicitExpPolyZeroConst arithmeticAbelianHeights_16 N M ≤
       (N + 1) * (skolemPeriod N * ((N + 1) * ((N.factorial + 1) * explicitExpPolyZeroConst N N N.factorial) *
-        (1 + skolemPeriod N * (M + 1) + N * skolemPeriodFactorial N M +
+        (1 + skolemPeriod N * (M + 1) + N * skolemClassCoeffBound N M +
           (N + 1) * ((N.factorial + 1) * (2 * N.factorial ^ 3)) * (M + 2)) +
-        skolemPeriodFactorial N M + 1 + 1)) + N := by
+        skolemClassCoeffBound N M + 1 + 1)) + N := by
     unfold rangeSkolemPeriod
     exact Nat.add_le_add_right (rangeLeAdd_11 fun N' hN' =>
       Nat.mul_le_mul (skolemPeriodBound hN') (Nat.add_le_add_right (factorialBound_68 M hN') 1)) N
-  unfold skolemPeriodInProof
+  unfold skolemBoundWithConstants
   exact Nat.add_le_add_right hs _
 
 end ExplicitConstantsFormImpl
@@ -115,6 +115,6 @@ end ExplicitConstantsFormImpl
 theorem skolemBound_explicit : SkolemBound skolemExplicit := fun N M c u0 hc hu hz => by
   obtain ⟨k, hk, h⟩ := hRootHcardCard explicitExpPolyZeroConst arithmeticAbelianHeights_16 blockSizeExplicitConstantsForm primrecNatMul
     N M c u0 hc hu hz
-  exact ⟨k, hk.trans (ExplicitConstantsFormImpl.skolemPeriodLeSkolemExplicit N M), h⟩
+  exact ⟨k, hk.trans (ExplicitConstantsFormImpl.skolemBoundWithConstants_le_skolemExplicit N M), h⟩
 
 end Arithmetic.Roth.Subspace

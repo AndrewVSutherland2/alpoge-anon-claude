@@ -184,14 +184,14 @@ private lemma differentiableOnEqDifferentiableAt {M : ℕ} {S : Set (Space M)} (
       filter_upwards [submoduleMatrix_216 z hz] with w ⟨⟨hw1, hw2Impl⟩, hPowIdentity_11⟩
       have hMulEqAevalIdentity : Y w ≠ 0 := hw2Impl
       have hw1Impl : Y w = P w • g w := hw1
-      have hMvPolynomialEqZero_2 : P w ≠ 0 := by
+      have argumentInProof_415 : P w ≠ 0 := by
         intro h0
         rw [h0, zero_smul] at hw1Impl
         exact hMulEqAevalIdentity hw1Impl
       have hRangeIffAeval : Y w ∈ S := ((hRangeIffAeval w hPowIdentity_11).resolve_left hMulEqAevalIdentity)
-      have : g w = (P w)⁻¹ • Y w := by rw [hw1Impl, smul_smul, inv_mul_cancel₀ hMvPolynomialEqZero_2, one_smul]
+      have : g w = (P w)⁻¹ • Y w := by rw [hw1Impl, smul_smul, inv_mul_cancel₀ argumentInProof_415, one_smul]
       rw [this]
-      exact Or.inr (hS.2.2 _ hRangeIffAeval _ (inv_ne_zero hMvPolynomialEqZero_2))
+      exact Or.inr (hS.2.2 _ hRangeIffAeval _ (inv_ne_zero argumentInProof_415))
     have hmem : g z ∈ insert 0 S :=
       hS.2.1.mem_of_tendsto ((hga z hzUImpl).continuousAt.tendsto.mono_left nhdsWithin_le_nhds) logHeightLeFinrank
     exact hmem.resolve_left (hgne ⟨z, hzUImpl⟩)

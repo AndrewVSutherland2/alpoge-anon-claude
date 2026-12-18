@@ -47,13 +47,13 @@ theorem isRatLeDist_8 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemD
   have habs : |(c : ℝ) - ((1 : ℝ≥0) : ℝ)| = 4 * δ / R := by
     rw [hcvImpl, NNReal.coe_one, show 1 - 4 * δ / R - 1 = -(4 * δ / R) by ring, abs_neg, abs_of_nonneg hq]
   have hdy : dist (c • y) y ≤ 4 * δ / R * R₁ := by
-    have e := RadialMetricAction.dist_smul_smul_eq_abs_sub c 1 y
+    have e := RadialMetricAction.dist_smul_smul_eq_abs_sub_mul c 1 y
     rw [one_smul] at e
     rw [e, habs]
     have hn : dist y 0 ≤ R₁ := (hy.range.filterLeB hm).1
     exact mul_le_mul_of_nonneg_left hn hq
   have hDistStrictBound : dist (c • z) z ≤ 4 * δ / R * R₂ := by
-    have e := RadialMetricAction.dist_smul_smul_eq_abs_sub c 1 z
+    have e := RadialMetricAction.dist_smul_smul_eq_abs_sub_mul c 1 z
     rw [one_smul] at e
     rw [e, habs]
     have hn : dist z 0 ≤ R₂ := (hz.range.filterLeB hm).1

@@ -24,19 +24,19 @@ theorem vanishingIdealEqIdeal_2 (c : MatrixIsOpenConvexIsConnectedData D) (h : D
   simpa only [(c.bij.2 y hy).2.1] using this
 variable (cn : BasisAevalIdentityCondition)
 include cn
-theorem idealInProof_27 (c : MatrixIsOpenConvexIsConnectedData D) (a : ArithmeticActionCondition_2 D.L D.y₀ γ) (h : D.OpensDifferentiableAtToMulData u) : D.OpensDifferentiableAtToMulData (idealInProof D γ k u) :=
+theorem idealInProof_27 (c : MatrixIsOpenConvexIsConnectedData D) (a : IsAut D.L D.y₀ γ) (h : D.OpensDifferentiableAtToMulData u) : D.OpensDifferentiableAtToMulData (idealInProof D γ k u) :=
   powGt (f := fun y => u (arithmeticAction γ y)) ((pullIff c).2 ((((pullIff c).1 h).comp (c.differentiableAtGtTop γ a).differentiableOn fun v m =>
     (c.bij.2 _ (arithmeticActionMembership a (c.bij.1 v m).1)).1).congr fun v m => congrArg u (c.bij.2 _ (arithmeticActionMembership a (c.bij.1 v m).1)).2.1.symm))
       (castGtMembership cn _).1 (fun _ hy => (valuationSubringValuation cn a hy).1) k
-theorem updateEqArithmeticAction (a : ArithmeticActionCondition_2 D.L D.y₀ γ) (hy : y ∈ D.X) : idealInProof D δ k u (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * idealInProof D (δ * γ) k u y := by
+theorem updateEqArithmeticAction (a : IsAut D.L D.y₀ γ) (hy : y ∈ D.X) : idealInProof D δ k u (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * idealInProof D (δ * γ) k u y := by
   rw [idealInProof, idealInProof, arithmeticActionIdentity, mulIdentity_14, (valuationSubringValuation cn a hy).2.1, mul_pow, ← div_div, mul_div_cancel₀ _ (pow_ne_zero _ (valuationSubringValuation cn a hy).1)]
-theorem isSl2TripleInProof (a : ArithmeticActionCondition_2 D.L D.y₀ γ) (b : ArithmeticActionCondition_2 D.L D.y₀ δ) (l : ∀ y ∈ D.X, u (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * u y) (hy : y ∈ D.X) :
+theorem isSl2TripleInProof (a : IsAut D.L D.y₀ γ) (b : IsAut D.L D.y₀ δ) (l : ∀ y ∈ D.X, u (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * u y) (hy : y ∈ D.X) :
     idealInProof D (γ * δ) k u y = idealInProof D δ k u y := by
   rw [idealInProof, idealInProof, arithmeticActionIdentity, mulIdentity_14, (valuationSubringValuation cn b hy).2.1, mul_pow, l _ (arithmeticActionMembership b hy),
     mul_div_mul_left _ _ (pow_ne_zero _ (valuationSubringValuation cn a (arithmeticActionMembership b hy)).1)]
-theorem idealIffArithmeticAction (a : ArithmeticActionCondition_2 D.L D.y₀ γ) (hy : y ∈ D.X) : idealInProof D γ k u y = u y ↔ u (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * u y := by
+theorem idealIffArithmeticAction (a : IsAut D.L D.y₀ γ) (hy : y ∈ D.X) : idealInProof D γ k u y = u y ↔ u (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ k * u y := by
   rw [idealInProof, div_eq_iff (pow_ne_zero _ (valuationSubringValuation cn a hy).1), mul_comm]
-theorem oneLeCastGt : ∃ (C : ℝ) (c : ℕ), 0 ≤ C ∧ ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → ∀ y ∈ D.X, 1 ≤ C * (1 + ‖y‖) ^ c * ‖D.castGt (adjoinEqA D γ) y‖ := by
+theorem oneLeCastGt : ∃ (C : ℝ) (c : ℕ), 0 ≤ C ∧ ∀ γ, IsAut D.L D.y₀ γ → ∀ y ∈ D.X, 1 ≤ C * (1 + ‖y‖) ^ c * ‖D.castGt (adjoinEqA D γ) y‖ := by
   obtain ⟨C, c, h, -⟩ := (cn D).2.2.2.2
   have C0 : 0 ≤ C := (norm_nonneg _).trans (h _ mvPolynomialEqSum).2.2.2.2
   refine ⟨C, c, C0, fun γ a y hy => ?_⟩

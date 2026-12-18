@@ -20,13 +20,13 @@ instance : MulAction RenamingSeq S.X where
   one_smul x := Subtype.ext (S.filterEqX x.1)
   mul_smul g h x := Subtype.ext (S.filterIdentity_13 g h x.1)
 def D (x : S.X) : ℝ := S.sInfInlCondition x.1
-def isBoundedAtImInftyGtModularForm (a : ℝ≥0) : Set S.X := {x | x.1 ∈ S.lamInProof_5 a}
+def integerStepWithin (a : ℝ≥0) : Set S.X := {x | x.1 ∈ S.lamInProof_5 a}
 def inlConditionLeDist (a : ℝ≥0) (x : S.X) : S.X := ⟨S.filterInProof_12 a x.1, lamInProof_5.powDvdIdeal (S.filterMemLam a x.1 x.2)⟩
 def rep (x : S.X) : ℕ → S.A.M.F := x.2.1.choose
 theorem inlConditionRep (x : S.X) : S.InlCondition (S.rep x) x.1 := x.2.1.choose_spec
 def KillingFormToSubmoduleCondition (x : S.X) (w : ∀ p : ℕ × Nat.Primes, (S.A.res p.2).M.F) : Prop := InlConditionLamCondition S.d R S.lam x.1 w
 open Classical in
-def K {σ : Type} [Fintype σ] (Z : σ → submoduleProjectiveVarieties) (a : σ × Fin R.n → ℝ≥0) : S.X :=
+def K {σ : Type} [Fintype σ] (Z : σ → IntVariableSeq) (a : σ × Fin R.n → ℝ≥0) : S.X :=
   if h : (∀ α i, Loc (Z α i)) ∧ ∃ x : S.X, ∃ E, R.FilterPrimesPrimesCondition Z E ∧ S.KillingFormToSubmoduleCondition x fun p => S.ζ p (E p) a then h.2.choose else 0
 def triImpl (x y z : S.A.M.F) : S.A.M.F := supportMonomialData_3 S.A.mass (onePoint_2 ℚ) ![x, y, z] (0, 1)
 def SSImpl (x y z : S.X) : ℝ := ultralimit R.U fun i => RadialMetricAction.radius (S.triImpl (S.rep x i) (S.rep y i) (S.rep z i)) / S.lam i

@@ -20,20 +20,20 @@ def NumberFieldFinitePlaceCondition_32 : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (m : ℕ), 2 ≤ m → ∀ y : Fin m → K, (∀ l, y l ≠ 0) →
     ∑ l, y l ≠ 0 → ∀ T : Finset (FinitePlace K),
       (∀ v : FinitePlace K, (∃ l l', v (y l) ≠ v (y l')) → v ∈ T) → ∀ w : InfinitePlace K,
-        ∃ (infinitePlaceInProof_42 : InfinitePlace K → Fin m → Fin (m + 1)) (submoduleZMod_2 : FinitePlace K → Fin m → Fin (m + 1)),
-          Frames (succInProof m) T infinitePlaceInProof_42 submoduleZMod_2 ∧
+        ∃ (infinitePlaceInProof_42 : InfinitePlace K → Fin m → Fin (m + 1)) (argumentInProof_439 : FinitePlace K → Fin m → Fin (m + 1)),
+          Frames (succInProof m) T infinitePlaceInProof_42 argumentInProof_439 ∧
             (m : ℝ) * affineHeight y + (w.mult : ℝ) / (Module.finrank ℚ K : ℝ) * Real.log (infiniteNorm w y / w (∑ l, y l)) ≤
-              infinitePlaceMult_4 (succInProof m) T infinitePlaceInProof_42 submoduleZMod_2 y
+              infinitePlaceMult_4 (succInProof m) T infinitePlaceInProof_42 argumentInProof_439 y
 
 open Classical in
 def NumberFieldFinitePlaceCondition_34 : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (m : ℕ), 2 ≤ m → ∀ y : Fin m → K, (∀ l, y l ≠ 0) →
     ∑ l, y l ≠ 0 → ∀ T : Finset (FinitePlace K),
       (∀ v : FinitePlace K, (∃ l l', v (y l) ≠ v (y l')) → v ∈ T) → ∀ v : FinitePlace K,
-        ∃ (infinitePlaceInProof_42 : InfinitePlace K → Fin m → Fin (m + 1)) (submoduleZMod_2 : FinitePlace K → Fin m → Fin (m + 1)),
-          Frames (succInProof m) (insert v T) infinitePlaceInProof_42 submoduleZMod_2 ∧
+        ∃ (infinitePlaceInProof_42 : InfinitePlace K → Fin m → Fin (m + 1)) (argumentInProof_439 : FinitePlace K → Fin m → Fin (m + 1)),
+          Frames (succInProof m) (insert v T) infinitePlaceInProof_42 argumentInProof_439 ∧
             (m : ℝ) * affineHeight y + Real.log (finiteNorm v y / v (∑ l, y l)) / (Module.finrank ℚ K : ℝ) ≤
-              infinitePlaceMult_4 (succInProof m) (insert v T) infinitePlaceInProof_42 submoduleZMod_2 y ∧
+              infinitePlaceMult_4 (succInProof m) (insert v T) infinitePlaceInProof_42 argumentInProof_439 y ∧
             Real.log (idealAbsNorm (insert v T)) ≤
               Real.log (idealAbsNorm T) + Real.log (Ideal.absNorm v.maximalIdeal.asIdeal : ℝ)
 

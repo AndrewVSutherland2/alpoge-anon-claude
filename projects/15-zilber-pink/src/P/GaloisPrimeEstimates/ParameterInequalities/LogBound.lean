@@ -62,23 +62,23 @@ theorem PairMemDomUpperData.heightLeDist {x : w.A.M.F} {R B e δ : ℝ} (hx : w.
       _ ≤ 2 * δ + e := add_le_add hdy hd
       _ = e + 2 * δ := by ring
 
-theorem PairMemDomUpperData.logBound_41 {y z : w.A.M.F} {δ S : ℝ} (hδ : 0 < δ) (hS : δ ≤ S) (xEqZero : w.A.IsFiniteStepGenerated y)
+theorem PairMemDomUpperData.logBound_41 {y z : w.A.M.F} {δ S : ℝ} (hδ : 0 < δ) (hS : δ ≤ S) (argumentInProof_444 : w.A.IsFiniteStepGenerated y)
     (subringInProof_8 : w.A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ S) (hz : StepLogCondition z δ S) :
     w.d.D (y ⊞₂ z) ≤ w.d.D y + w.d.D z + 2000 * S * Real.log (2 * S / δ) ∧
       (∀ s : Finset Nat.Primes, ∑ P ∈ s, w.A.localBoxSumDefect P y z * Real.log P ≤
         w.d.D y + w.d.D z + 2000 * S * Real.log (2 * S / δ)) ∧
       ∀ P, dist (w.A.reduceFiltration P (y ⊞₂ z)) (w.A.reduceFiltration P y ⊞₂ w.A.reduceFiltration P z) ^ 2 ≤ 8 * S * w.A.localBoxSumDefect P y z := by
-  refine ⟨?_, ?_, fun P => (ArakelovDegree.distLeLocalBoxSumDefect w.d hδ xEqZero subringInProof_8 hy hz P).1⟩
-  · have h := ArakelovDegree.logBound_30 w.d (ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv w.A) w.bGt.box hδ hS xEqZero subringInProof_8 hy hz
+  refine ⟨?_, ?_, fun P => (ArakelovDegree.distLeLocalBoxSumDefect w.d hδ argumentInProof_444 subringInProof_8 hy hz P).1⟩
+  · have h := ArakelovDegree.logBound_30 w.d (ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv w.A) w.bGt.box hδ hS argumentInProof_444 subringInProof_8 hy hz
     simpa only [ArakelovDegree.trivIdentity] using h
   · intro s
-    have prodMulDistribHprod := w.bGt.box y z δ S hδ hS xEqZero subringInProof_8 hy hz
-    have hsum := ArakelovDegree.summableGtLog_2 w.d hδ xEqZero subringInProof_8 hy hz
-    have hD := ArakelovDegree.valueNonneg_4 w.d (xEqZero.box subringInProof_8)
-    have differentiableOnEqExp : ∀ P : Nat.Primes, 0 ≤ Real.log P := fun P =>
+    have prodMulDistribHprod := w.bGt.box y z δ S hδ hS argumentInProof_444 subringInProof_8 hy hz
+    have hsum := ArakelovDegree.summableGtLog_2 w.d hδ argumentInProof_444 subringInProof_8 hy hz
+    have hD := ArakelovDegree.valueNonneg_4 w.d (argumentInProof_444.box subringInProof_8)
+    have argumentInProof_397 : ∀ P : Nat.Primes, 0 ≤ Real.log P := fun P =>
       Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
     have h1 : ∑ P ∈ s, Real.log P * w.A.localBoxSumDefect P y z ≤ ∑' P : Nat.Primes, Real.log P * w.A.localBoxSumDefect P y z :=
-      hsum.sum_le_tsum s (fun P _ => mul_nonneg (differentiableOnEqExp P) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg P y z))
+      hsum.sum_le_tsum s (fun P _ => mul_nonneg (argumentInProof_397 P) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg P y z))
     have h2 : ∑ P ∈ s, w.A.localBoxSumDefect P y z * Real.log P = ∑ P ∈ s, Real.log P * w.A.localBoxSumDefect P y z :=
       Finset.sum_congr rfl fun P _ => mul_comm _ _
     unfold ArakelovDegree.primesLog at prodMulDistribHprod

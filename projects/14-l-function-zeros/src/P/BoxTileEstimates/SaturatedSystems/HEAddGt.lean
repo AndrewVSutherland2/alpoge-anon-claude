@@ -19,17 +19,17 @@ theorem addGt_34 {m N : ℕ} [NeZero N] {E : MixedSampleSpace → Unit × Fin (m
   funext o i
   simp [Equiv.arrowCongr_apply, Equiv.uniqueProd]
 
-theorem hEAddGt {w : ZeroFreeHalfPlane.PairMemDomUpperData} (r m k n : ℕ) (g : TendstoFinsetSumCondition) (i₀ kl hMap : ℕ) (P : Nat.Primes)
+theorem hEAddGt {w : ZeroFreeHalfPlane.PairMemDomUpperData} (r m k n : ℕ) (g : TendstoFinsetSumCondition) (i₀ kl argumentInProof_413 : ℕ) (P : Nat.Primes)
     (hP : 7 ≤ (P : ℕ)) (hmn : m ≤ n) {δ : ℝ}
     {x : (MixedSampleSpace → Unit × Fin (m + 1) → ZMod ((P : ℕ) ^ n)) → (w.core P).W'.M.F}
     (h : DistSubmoduleCondition δ x fun E => boxSum Finset.univ (fun α : Unit × Fin (m + 1) =>
         ((5 * r - k : ℕ) : ℝ≥0) • entropyFiltration (w.core P).W' fun o => E o α) ⊞₂
       ZeroFreeHalfPlane.Cone.lNeCard (w.sys P hP) n
-        (fun i => (5 * m : ℝ≥0) • CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl hMap ((0 : Fin 1), i)) fun o i => E o ((), i)) :
-    DistSubmoduleCondition δ x (coreInProof_21 (w := w) r m k n g i₀ kl hMap P) := by
+        (fun i => (5 * m : ℝ≥0) • CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl argumentInProof_413 ((0 : Fin 1), i)) fun o i => E o ((), i)) :
+    DistSubmoduleCondition δ x (coreInProof_21 (w := w) r m k n g i₀ kl argumentInProof_413 P) := by
   intro E E' hE
   have hEImpl : IsUniformLocal E' := ExportDependsOnTheory.submoduleHASubmodule hE
-  rw [coreInProof_72 r m k n g i₀ kl hMap P hP hmn E' (addGt_34 hEImpl)]
+  rw [coreInProof_72 r m k n g i₀ kl argumentInProof_413 P hP hmn E' (addGt_34 hEImpl)]
   exact h E E' hE
 
 end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory

@@ -62,7 +62,7 @@ private theorem lSeriesEqToFun (c : NumberFieldToFunIdealModulusData K) (v : Hei
         apply h
         rw [Finset.mem_Icc]
         exact ⟨by omega, (Nat.lt_pow_self (by omega)).le⟩
-    have differentiableOnEqExp : (Real.log ((Ideal.absNorm v.asIdeal ^ (m + 1) : ℕ) : ℝ) : ℂ) =
+    have argumentInProof_397 : (Real.log ((Ideal.absNorm v.asIdeal ^ (m + 1) : ℕ) : ℝ) : ℂ) =
         ((m : ℂ) + 1) * (Real.log (Ideal.absNorm v.asIdeal) : ℂ) := by
       rw [Nat.cast_pow, Real.log_pow]
       push_cast
@@ -73,7 +73,7 @@ private theorem lSeriesEqToFun (c : NumberFieldToFunIdealModulusData K) (v : Hei
     have hcp : ((Ideal.absNorm v.asIdeal ^ (m + 1) : ℕ) : ℂ) ^ (-s) =
         ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)) ^ (m + 1) := by
       rw [Nat.cast_pow, ← Complex.natCast_cpow_natCast_mul, Complex.cpow_nat_mul]
-    rw [iccIdeal, hsum, differentiableOnEqExp, hcp, mul_pow, Nat.cast_succ]
+    rw [iccIdeal, hsum, argumentInProof_397, hcp, mul_pow, Nat.cast_succ]
     have hm : (m : ℂ) + 1 ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
     field_simp
 

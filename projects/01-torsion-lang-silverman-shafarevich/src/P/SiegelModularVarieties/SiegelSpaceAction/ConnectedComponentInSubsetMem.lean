@@ -77,16 +77,16 @@ private lemma analyticOnNhdGtInrIdentity (hJImpl : SubmoduleSubalgebraSubringCon
   exact (AnalyticAt.comp (g := submoduleInProof_13 γ) (f := fun w => (σ w).1) (x := w) hA h1).prod h2
 
 private lemma inrIdentityMemConnectedComponentIn_2 (hJImpl : SubmoduleSubalgebraSubringCondition) (hS : MvPolynomialSubgroupMemZeroLocusData h S Γ) {p : inrIdentitySubmodule g d e} {γ : submoduleAddSubmonoid g}
-    (hγ : γ ∈ Γ) {σ : (d → ℂ) → ZModTailDistSigData g e} {finsuppStrictBound : d → ℂ} {r : ℝ}
-    (hσ : AnalyticOnNhd ℂ σ (ball finsuppStrictBound r)) (ballInProof_13 : ∀ w ∈ ball finsuppStrictBound r, (w, σ w) ∈ S)
-    {w1Impl : d → ℂ} (hw1 : w1Impl ∈ ball finsuppStrictBound r) (h1 : (w1Impl, inrIdentity γ (σ w1Impl)) ∈ connectedComponentIn S p) :
-    ∀ w ∈ ball finsuppStrictBound r, (w, inrIdentity γ (σ w)) ∈ connectedComponentIn S p := by
-  have hcont : ContinuousOn (fun w => inrIdentity_35 γ (w, σ w)) (ball finsuppStrictBound r) :=
+    (hγ : γ ∈ Γ) {σ : (d → ℂ) → ZModTailDistSigData g e} {argumentInProof_399 : d → ℂ} {r : ℝ}
+    (hσ : AnalyticOnNhd ℂ σ (ball argumentInProof_399 r)) (ballInProof_13 : ∀ w ∈ ball argumentInProof_399 r, (w, σ w) ∈ S)
+    {w1Impl : d → ℂ} (hw1 : w1Impl ∈ ball argumentInProof_399 r) (h1 : (w1Impl, inrIdentity γ (σ w1Impl)) ∈ connectedComponentIn S p) :
+    ∀ w ∈ ball argumentInProof_399 r, (w, inrIdentity γ (σ w)) ∈ connectedComponentIn S p := by
+  have hcont : ContinuousOn (fun w => inrIdentity_35 γ (w, σ w)) (ball argumentInProof_399 r) :=
     (continuousOnInrIdentity hJImpl hS hγ).comp (continuousOn_id.prodMk hσ.continuousOn) ballInProof_13
-  have hsub : (fun w => inrIdentity_35 γ (w, σ w)) '' ball finsuppStrictBound r ⊆ S := by
+  have hsub : (fun w => inrIdentity_35 γ (w, σ w)) '' ball argumentInProof_399 r ⊆ S := by
     rintro _ ⟨w, hw, rfl⟩
     exact hS.intermediateFieldAlgebraicNumbers γ hγ _ (ballInProof_13 w hw)
-  have := ((convex_ball finsuppStrictBound r).isPreconnected.image _ hcont).subset_connectedComponentIn
+  have := ((convex_ball argumentInProof_399 r).isPreconnected.image _ hcont).subset_connectedComponentIn
     (Set.mem_image_of_mem _ hw1) hsub
   have h1Impl : inrIdentity_35 γ (w1Impl, σ w1Impl) ∈ connectedComponentIn S p := h1
   rw [← connectedComponentIn_eq h1Impl] at this
@@ -101,13 +101,13 @@ theorem connectedComponentInSubsetMem : MvPolynomialSubgroupCondition_7 := by
   have hCS := connectedComponentIn_subset S p
   refine ⟨hS.ne, fun x hx => ⟨(hS.mem x (hCS hx)).1, fun γ hγ => (hS.mem x (hCS hx)).2 γ hγ.1⟩,
     fun γ hγ x hx => hγ.2 x hx, ?_, fun x hx => ?_⟩
-  · intro finsuppStrictBound hw0
-    obtain ⟨r, hr, 𝓑, hfin, hsecImpl, hcov⟩ := hS.loc finsuppStrictBound hw0
+  · intro argumentInProof_399 hw0
+    obtain ⟨r, hr, 𝓑, hfin, hsecImpl, hcov⟩ := hS.loc argumentInProof_399 hw0
     let good : ((d → ℂ) → ZModTailDistSigData g e) → Prop := fun σ =>
-      ∃ γ ∈ Γ, ∃ w ∈ ball finsuppStrictBound r, (w, inrIdentity γ (σ w)) ∈ connectedComponentIn S p
+      ∃ γ ∈ Γ, ∃ w ∈ ball argumentInProof_399 r, (w, inrIdentity γ (σ w)) ∈ connectedComponentIn S p
     let pick : ((d → ℂ) → ZModTailDistSigData g e) → submoduleAddSubmonoid g := fun σ => if hg : good σ then hg.choose else 1
     have hMonomialIdentity : ∀ σ, good σ → pick σ ∈ Γ ∧
-        ∃ w ∈ ball finsuppStrictBound r, (w, inrIdentity (pick σ) (σ w)) ∈ connectedComponentIn S p := by
+        ∃ w ∈ ball argumentInProof_399 r, (w, inrIdentity (pick σ) (σ w)) ∈ connectedComponentIn S p := by
       intro σ hg
       have hpe : pick σ = hg.choose := dite_eq_left_of_eq_true (eq_true hg)
       rw [hpe]

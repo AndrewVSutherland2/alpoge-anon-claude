@@ -1,5 +1,5 @@
 module
-public import P.EllipticGaloisImages.WithoutComplexMultiplication.Coord
+public import P.EllipticGaloisImages.WithoutComplexMultiplication.ConjugateFrameConclusion
 public import P.EllipticGaloisImages.WithoutComplexMultiplication.NullConditionLeExp
 public import P.EllipticGaloisImages.WithoutComplexMultiplication.PrimeNumberFieldCondition
 public import P.DiophantineApplications.SuperellipticHeights.LogBound
@@ -125,7 +125,7 @@ theorem primeOut_12 (W : NumberFieldHeightOneSpectrum_7) (E : Ext) (S : Submodul
     · exact ⟨_, .inl rfl, fun k => (g k).elim⟩
   have specialisesElim := fun w (g : TwoFamGenSymData w) e (s : L ≃ₐ[ℚ] L) (i : ValuationCondition_2 w s) => show ∃ ρ : ℂ ≃+* ℂ, (∀ x, ρ (κ x) = κ (s x)) ∧
       ∀ {Q' B ρ' Y}, Q' = Q e ∧ Y = X e ∨ Y = 0 → ValuationSubmonoidCondition ρ' P Q' p B → ρ P.c₄ = Q'.c₄ → ρ P.c₆ = Q'.c₆ →
-        PostCarrier κ w ρ ρ' P Q' φ B Y from
+        ConjugateFrameConclusion κ w ρ ρ' P Q' φ B Y from
     ((E L κ).1 (κ.comp s)).imp fun ρ r => ⟨r, fun {Q' B ρ' Y} z => by
       have z : NullCondition Y P.τ Q'.τ → Q' = Q e ∧ Y = X e := fun k => z.resolve_right fun u => k.1.ne' (by simp [u])
       obtain ⟨O, o⟩ := (W L).2.2.2 κ w

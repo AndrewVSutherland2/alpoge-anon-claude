@@ -69,7 +69,7 @@ private theorem siegelMatrix_2 : SiegelImpl (I • (1 : Matrix (Fin g) (Fin g) �
   rw [h]
   exact PosDef.one
 
-private theorem siegelGtAdd_3 (hS : MatrixSiegelCondition_5) (M : ℕ)
+private theorem siegel_line_differentiableAt_thetaConst (hS : MatrixSiegelCondition_5) (M : ℕ)
     {τ₀ D : Matrix (Fin g) (Fin g) ℂ} (hD : D.IsSymm) {z₀ : ℂ} (hz₀ : SiegelImpl (τ₀ + z₀ • D)) :
     (∀ᶠ z in 𝓝 z₀, SiegelImpl (τ₀ + z • D)) ∧
       ∀ c : CharZeroDerivationRankGermData g M,
@@ -143,8 +143,8 @@ theorem mvPolynomialSubmodule_3 : ArithmeticAbelianHeightsCondition_162 := by
     have finiteDimensionalInProof_43 : ∀ z ∈ Ω, ∀ c, DifferentiableAt ℂ (fun w => F w c) z := by
       intro z hz c
       exact ((differentiableAt_const s₀).add (differentiableAt_id.mul_const _)).mul
-        ((siegelGtAdd_3 hS M hD hz).2 c)
-    have hopen : IsOpen Ω := isOpen_iff_mem_nhds.mpr fun z hz => (siegelGtAdd_3 hS M hD hz).1
+        ((siegel_line_differentiableAt_thetaConst hS M hD hz).2 c)
+    have hopen : IsOpen Ω := isOpen_iff_mem_nhds.mpr fun z hz => (siegel_line_differentiableAt_thetaConst hS M hD hz).1
     have h0 : (0 : ℂ) ∈ Ω := by simpa [mvPowerSeriesPderiv] using isSymmInProof_32
     have h1 : (1 : ℂ) ∈ Ω := by simpa [mvPowerSeriesPderiv, denInProof_12] using hτ₁
     have hF0 : F 0 = s₀ • expInProof_4 M τ₀ := by funext c; simp [F, expInProof_4]

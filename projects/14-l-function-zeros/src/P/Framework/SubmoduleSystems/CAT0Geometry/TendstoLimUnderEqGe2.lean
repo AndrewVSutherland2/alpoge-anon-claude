@@ -54,7 +54,7 @@ theorem distBound (x y x' y' : X) : dist (x ⊞₂ y) (x' ⊞₂ y') ≤ dist x 
 theorem distIdentity_4 (x y : X) : dist x (x ⊞₂ y) = radius y := ZeroSmulMetricSpaceTheory.distIdentity_4 x y
 theorem matrixLeDist_3 (x x' y y' : X) : conePairing x y - conePairing x' y - conePairing x y' + conePairing x' y' ≤ dist x x' * dist y y' :=
   ZeroSmulMetricSpaceTheory.matrixLeDist_3 x x' y y'
-theorem SmulBoxMatrixInfixlData.elimInProof {K : Set X} (h : SmulBoxMatrixInfixlData K) {x y z : X} (hx : x ∈ K) (hy : y ∈ K)
+theorem IsPairingAdditiveCone.elimInProof {K : Set X} (h : IsPairingAdditiveCone K) {x y z : X} (hx : x ∈ K) (hy : y ∈ K)
     (hz : z ∈ K) : x ⊞₂ y ⊞₂ z = x ⊞₂ (y ⊞₂ z) := ZeroSmulMetricSpaceTheory.boxMatrixIdentityEq h hx hy hz
 theorem boxMidIdentityEq (x y : X) : x ⊞₂ y = y ⊞₂ x := ZeroSmulMetricSpaceTheory.boxMidIdentityEq x y
 @[simp] theorem boxEqTop (x : X) : x ⊞₂ 0 = x := ZeroSmulMetricSpaceTheory.boxEqTop x
@@ -112,15 +112,15 @@ theorem sumEqPow [Nonempty X] {ι : Type*} (s : Finset ι) (w : ι → ℝ) (x :
       ∑ i ∈ s, w i * conePairing (x i) (IsCompleteCAT0.distBoundInter s w x) = radius (IsCompleteCAT0.distBoundInter s w x) ^ 2 :=
   ZeroSmulMetricSpaceTheory.sumEqPow s w x h0 h1
 theorem addIdentity_52 (x : ℕ → X) (n : ℕ) :
-    IsCompleteCAT0.distLimUnder x n = ((n : ℝ≥0) + 1)⁻¹ • succBoxMem x (n + 1) :=
+    IsCompleteCAT0.distLimUnder x n = ((n : ℝ≥0) + 1)⁻¹ • partialBoxSum x (n + 1) :=
   ZeroSmulMetricSpaceTheory.addIdentity_52 x n
 theorem rangeLeMatrix (z : X) (x : ℕ → X) (n : ℕ) :
-    ∑ i ∈ Finset.range n, conePairing z (x i) ≤ conePairing z (succBoxMem x n) :=
+    ∑ i ∈ Finset.range n, conePairing z (x i) ≤ conePairing z (partialBoxSum x n) :=
   ZeroSmulMetricSpaceTheory.rangeLeMatrix z x n
 theorem antitoneGeDist (V x y : X) : Antitone fun t : ℝ≥0 => dist (x ⊞₂ t • V) (y ⊞₂ t • V) :=
   ZeroSmulMetricSpaceTheory.antitoneGeDist V x y
 theorem mulCommMatrixGe (x : X) : IsCompleteCAT0.DistLimUnderCondition (fun t : ℝ≥0 => t • x) (radius x) := fun s t =>
-  (RadialMetricAction.dist_smul_smul_eq_abs_sub s t x).trans (mul_comm _ _)
+  (RadialMetricAction.dist_smul_smul_eq_abs_sub_mul s t x).trans (mul_comm _ _)
 theorem tendstoLimUnderEqGe (x n : X) : IsCompleteCAT0.limUnderAtTop (fun t : ℝ≥0 => t • x) n = conePairing x n :=
   ZeroSmulMetricSpaceTheory.tendstoLimUnderEqGe x n
 end RadialMetricAction

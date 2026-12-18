@@ -26,7 +26,7 @@ theorem existsRedCanonicalHeights {c : ℕ} (c1 : c ≤ A 30 R) (h : ∀ U X, Su
       (by exact_mod_cast Nat.mul_le_mul_left (F (F R)) (Nat.pow_le_pow_left l 2))
   obtain ⟨N, l, totalDegreeIffEval⟩ := h _ _ (FiniteDimensionalMatrixCondition.submoduleEqTop (k U m u m1 d) (k V n v n1 e)) _ (Submodule.map_sup U V (algebraMapIffMul γ).mulVecLin ▸ tr _ w)
   have : mulIdentity (monoMvPolynomial g s.1) c 4 := ⟨c1.trans (powBoundInProof_5 g (n := 4) (by omega) R)⟩
-  refine ⟨N, l.trans (subgroupEquivEval (monoMvPolynomial g s.1) _ 99), ?_⟩
+  refine ⟨N, l.trans (le_seq_of_le (monoMvPolynomial g s.1) _ 99), ?_⟩
   have := TorCondition.mulVecLinInProof (a _ (inv_mem hγ)) totalDegreeIffEval
   rwa [← Submodule.map_sup, ← Submodule.map_comp, ← mulVecLin_mul, show algebraMapIffMul γ⁻¹ * algebraMapIffMul γ = 1 from (idealIdentityIdentity γ).2, mulVecLin_one,
     Submodule.map_id] at this

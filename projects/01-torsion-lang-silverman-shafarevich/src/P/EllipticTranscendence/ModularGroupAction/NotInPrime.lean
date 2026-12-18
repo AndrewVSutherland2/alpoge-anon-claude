@@ -68,24 +68,24 @@ def notInPrime {n : ℕ} (α0 : cardCharZero n) (𝓑 : Set (cardCharZero n)) (�
 
 theorem countableIdentity_7 (c : ℂ) : {w | w ∈ HsInProof ∧ upperHalfPlaneOfComplex w = c}.Countable := by
   by_cases h : {w | w ∈ HsInProof ∧ upperHalfPlaneOfComplex w = c}.Nonempty
-  · obtain ⟨finsuppStrictBound, hw0, hj0⟩ := h
+  · obtain ⟨argumentInProof_399, hw0, hj0⟩ := h
     have := JInvariantUnlikelyIntersections.I.DerivationCMkDerivationXTheory.countableInProof_17
-    refine (Set.countable_range fun g : SL(2, ℤ) => algebraMapInProof_7 g finsuppStrictBound).mono ?_
+    refine (Set.countable_range fun g : SL(2, ℤ) => algebraMapInProof_7 g argumentInProof_399).mono ?_
     rintro w ⟨hw, hj⟩
-    have hjj : discriminantInProof (⟨finsuppStrictBound, hw0⟩ : UpperHalfPlane) = discriminantInProof ⟨w, hw⟩ := by
+    have hjj : discriminantInProof (⟨argumentInProof_399, hw0⟩ : UpperHalfPlane) = discriminantInProof ⟨w, hw⟩ := by
       rw [← unfoldUpperHalfPlaneEq, ← unfoldUpperHalfPlaneEq]
       exact hj0.trans hj.symm
     obtain ⟨g, hg⟩ := JInvariantUnlikelyIntersections.J.periodPair_11 _ _ hjj
     refine ⟨g, ?_⟩
-    show algebraMapInProof_7 g ((⟨finsuppStrictBound, hw0⟩ : UpperHalfPlane) : ℂ) = w
+    show algebraMapInProof_7 g ((⟨argumentInProof_399, hw0⟩ : UpperHalfPlane) : ℂ) = w
     rw [JInvariantUnlikelyIntersections.I.algebraMapEqUpperHalfPlane, ← hg]
   · rw [Set.not_nonempty_iff_eq_empty.1 h]
     exact Set.countable_empty
 
-theorem idealBound_2 {n : ℕ} (C : MvPolynomialPolynomialConstBallData n) (𝓑 : Set (cardCharZero n)) (valueEqZero_27 : Set (Fin n → ℂ))
-    (hcov : C.V ⊆ valueEqZero_27 ∪ ⋃ β ∈ 𝓑, ballInProof '' (β.β '' R)) (γ : Fin n → SL(2, ℤ)) (P : cardCharZero n)
+theorem idealBound_2 {n : ℕ} (C : MvPolynomialPolynomialConstBallData n) (𝓑 : Set (cardCharZero n)) (argumentInProof_442 : Set (Fin n → ℂ))
+    (hcov : C.V ⊆ argumentInProof_442 ∪ ⋃ β ∈ 𝓑, ballInProof '' (β.β '' R)) (γ : Fin n → SL(2, ℤ)) (P : cardCharZero n)
     (hP : Over P C) {u : ℂ} (hu : u ∈ HsInProof) (hW : arithmeticActionInProof_3 γ P u ∉
-      {z : Fin n → ℂ | (∀ j, z j ∈ HsInProof) ∧ ballInProof z ∈ valueEqZero_27}) :
+      {z : Fin n → ℂ | (∀ j, z j ∈ HsInProof) ∧ ballInProof z ∈ argumentInProof_442}) :
     ∃ β ∈ 𝓑, ∃ γ' : Fin n → SL(2, ℤ), ∃ u' ∈ R, arithmeticActionInProof_3 γ P u = arithmeticActionInProof_3 γ' β u' := by
   have hz : ∀ j, arithmeticActionInProof_3 γ P u j ∈ HsInProof := Set.mem_univ_pi.1 (JInvariantUnlikelyIntersections.I.CountableEmptyMemUnivPiTheory.ballInProof_3 γ P hu)
   have hV : ballInProof (arithmeticActionInProof_3 γ P u) ∈ C.V := by
@@ -93,7 +93,7 @@ theorem idealBound_2 {n : ℕ} (C : MvPolynomialPolynomialConstBallData n) (𝓑
       JInvariantUnlikelyIntersections.P.DistZeroRightEventuallyNhdsIffTheory.arithmeticActionIdentity_47 JInvariantUnlikelyIntersections.J.mulIdentityOfReal γ (fun j => JInvariantUnlikelyIntersections.P.DistZeroRightEventuallyNhdsIffTheory.ltOfLtOfLeMem P hu j)
     rw [e]
     exact hP.1 u hu
-  have hV0 : ballInProof (arithmeticActionInProof_3 γ P u) ∉ valueEqZero_27 := fun h => hW ⟨hz, h⟩
+  have hV0 : ballInProof (arithmeticActionInProof_3 γ P u) ∉ argumentInProof_442 := fun h => hW ⟨hz, h⟩
   rcases hcov hV with h | h
   · exact absurd h hV0
   · simp only [Set.mem_iUnion, Set.mem_image] at h
@@ -112,13 +112,13 @@ theorem idealBound_2 {n : ℕ} (C : MvPolynomialPolynomialConstBallData n) (𝓑
     exact ⟨β, hβ, γ', u', hMemUnivPi_3, funext hγ'⟩
 
 theorem algebraMapEqPull {n : ℕ} (X : IndepCondition n) (𝓑 : Set (cardCharZero n)) (memUnivPi : 𝓑.Finite)
-    (hov : ∀ β ∈ 𝓑, Over β X.C) (valueEqZero_27 : Set (Fin n → ℂ)) (hV0 : valueEqZero_27.Finite)
-    (hcov : X.C.V ⊆ valueEqZero_27 ∪ ⋃ β ∈ 𝓑, ballInProof '' (β.β '' R)) (γ : Fin n → SL(2, ℤ)) (P : cardCharZero n)
+    (hov : ∀ β ∈ 𝓑, Over β X.C) (argumentInProof_442 : Set (Fin n → ℂ)) (hV0 : argumentInProof_442.Finite)
+    (hcov : X.C.V ⊆ argumentInProof_442 ∪ ⋃ β ∈ 𝓑, ballInProof '' (β.β '' R)) (γ : Fin n → SL(2, ℤ)) (P : cardCharZero n)
     (hP : Over P X.C) (hg : ValuationCondition X.α0 (arithmeticActionInProof_3 γ P)) : (notInPrime X.α0 𝓑 (arithmeticActionInProof_3 γ P)).Countable := by
   classical
   have := JInvariantUnlikelyIntersections.I.DerivationCMkDerivationXTheory.countableInProof_17
   have : Countable 𝓑 := memUnivPi.countable.to_subtype
-  set W : Set (Fin n → ℂ) := {z | (∀ j, z j ∈ HsInProof) ∧ ballInProof z ∈ valueEqZero_27} with hWdef
+  set W : Set (Fin n → ℂ) := {z | (∀ j, z j ∈ HsInProof) ∧ ballInProof z ∈ argumentInProof_442} with hWdef
   have hW : W.Countable := by
     refine (hV0.countable.biUnion fun v _ =>
       Set.countable_pi (fun j => countableIdentity_7 (v j))).mono ?_
@@ -136,7 +136,7 @@ theorem algebraMapEqPull {n : ℕ} (X : IndepCondition n) (𝓑 : Set (cardCharZ
     arithmeticActionInProof_3 γ P u = arithmeticActionInProof_3 p.1 p.2.1 v
   have hEx : ∀ u ∈ HsInProof, arithmeticActionInProof_3 γ P u ∉ W → matrixInProof_7 u := by
     intro u hu hW'
-    obtain ⟨β, hβ, γ', u', hMemUnivPi_3, he⟩ := idealBound_2 X.C 𝓑 valueEqZero_27 hcov γ P hP hu hW'
+    obtain ⟨β, hβ, γ', u', hMemUnivPi_3, he⟩ := idealBound_2 X.C 𝓑 argumentInProof_442 hcov γ P hP hu hW'
     exact ⟨(γ', ⟨β, hβ⟩), u', hMemUnivPi_3, he⟩
   let pick : ℂ → ι := fun u => if h : matrixInProof_7 u then some (Classical.choose h) else none
   have hMatrix_16 : ∀ u, (h : matrixInProof_7 u) → pick u = some (Classical.choose h) := by
@@ -169,7 +169,7 @@ theorem monoValuationCondition (hC : DifferentiableOnBallCondition_9) : JInvaria
   intro n X i hi k hk hik θ hbrImpl hθ
   classical
   have hS : X.C.S.Nonempty := X.overInProof_16.mono X.hS0Inclusion
-  obtain ⟨𝓑, hIdealCondition, hov, valueEqZero_27, hV0, hcov⟩ := JInvariantUnlikelyIntersections.P.idealCondition_5 n X.C hS
+  obtain ⟨𝓑, hIdealCondition, hov, argumentInProof_442, hV0, hcov⟩ := JInvariantUnlikelyIntersections.P.idealCondition_5 n X.C hS
   set G : Set (cardCharZero n) := {β | β ∈ 𝓑 ∧ ∃ γ, ValuationCondition X.α0 (arithmeticActionInProof_3 γ β)} with hGdef
   have hGf : G.Finite := hIdealCondition.subset fun β h => h.1
   let hZeroGe_2 : cardCharZero n → Fin n → SL(2, ℤ) := fun β =>
@@ -198,7 +198,7 @@ theorem monoValuationCondition (hC : DifferentiableOnBallCondition_9) : JInvaria
     JInvariantUnlikelyIntersections.I.DerivationCMkDerivationXTheory.notCountable JInvariantUnlikelyIntersections.I.DerivationCMkDerivationXTheory.isOpenInProof_4 ⟨Complex.I, by simp [HsInProof]⟩
   have hValuationConditionIdentity : ValuationCondition X.α0 (arithmeticActionInProof_3 1 X.α0) := by rw [arithmeticActionIdentity_99]; exact valuationCondition_14 X.α0
   have hDetIdentityDistinct : G.Nonempty := by
-    have hc := algebraMapEqPull X 𝓑 hIdealCondition hov valueEqZero_27 hV0 hcov 1 X.α0 X.hoverImpl hValuationConditionIdentity
+    have hc := algebraMapEqPull X 𝓑 hIdealCondition hov argumentInProof_442 hV0 hcov 1 X.α0 X.hoverImpl hValuationConditionIdentity
     have hns : ¬ HsInProof ⊆ notInPrime X.α0 𝓑 (arithmeticActionInProof_3 1 X.α0) := fun h => hHc (hc.mono h)
     rw [Set.not_subset] at hns
     obtain ⟨u, hu, hubImpl⟩ := hns
@@ -232,7 +232,7 @@ theorem monoValuationCondition (hC : DifferentiableOnBallCondition_9) : JInvaria
       simp only [specInProof, he]
     rw [e1, specIdentity_53 X hi hk hik θ hbrImpl hθ β (hZeroGe_2 β) γ' (hγs β hExpLeMul_5) hg' (rInclusion hMemUnivPi_3)]
     exact hPowEqHbound β hExpLeMul_5 u' hMemUnivPi_3
-  have hUnivGtGood := algebraMapEqPull X 𝓑 hIdealCondition hov valueEqZero_27 hV0 hcov (hZeroGe_2 hAevalEqDFunLike) hAevalEqDFunLike (hov hAevalEqDFunLike hAddBound_15.1) (hγs hAevalEqDFunLike hAddBound_15)
+  have hUnivGtGood := algebraMapEqPull X 𝓑 hIdealCondition hov argumentInProof_442 hV0 hcov (hZeroGe_2 hAevalEqDFunLike) hAevalEqDFunLike (hov hAevalEqDFunLike hAddBound_15.1) (hγs hAevalEqDFunLike hAddBound_15)
   have hball : ∀ q0 ∈ ball (0 : ℂ) 1, ‖g hAevalEqDFunLike q0‖ ≤ M := by
     intro q0 hq0Impl
     by_contra hlt

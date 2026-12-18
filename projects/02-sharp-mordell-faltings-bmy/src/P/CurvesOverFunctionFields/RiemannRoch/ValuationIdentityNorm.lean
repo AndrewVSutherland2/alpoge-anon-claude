@@ -51,8 +51,8 @@ private theorem valuationIdentityEqZero_33 (hM : PlaceValuationIdentityCondition
   have hQ := hπ Q (Finset.mem_insert_self Q S)
   simp only [↓reduceIte] at hQ
   have hparImpl := Q.evalIdentity_6 hP
-  obtain ⟨hValueNeZero, hAlgebraicNumbersEqBy_3⟩ := aNeValuationIdentity hM hA Q hQ (Q.aevalIffNeZero hP) (by omega)
-  refine ⟨π, hValueNeZero, hAlgebraicNumbersEqBy_3.trans hparImpl, fun Q' hQ' hNeInProof => ?_⟩
+  obtain ⟨argumentInProof_428, hAlgebraicNumbersEqBy_3⟩ := aNeValuationIdentity hM hA Q hQ (Q.aevalIffNeZero hP) (by omega)
+  refine ⟨π, argumentInProof_428, hAlgebraicNumbersEqBy_3.trans hparImpl, fun Q' hQ' hNeInProof => ?_⟩
   have h := hπ Q' (Finset.mem_insert_of_mem hQ')
   simp only [hNeInProof, ↓reduceIte] at h
   have h1 := Q'.valuationIdentityIffExp hM
@@ -145,7 +145,7 @@ private theorem isIntegralInProof_5 (hM : PlaceValuationIdentityCondition_2) (hR
   exact hfVImpl (hf Q hQ)
 
 private theorem valuationIdentityPos_6 (hM : PlaceValuationIdentityCondition_2) (hR : PlaceCondition_3) (hP : PlaceValuationIdentityCondition_5)
-    (hAintInProof : FiniteDimensionalPlaceCondition) (P : PlaceImpl k F) {f : E} (rEqZero : f ≠ 0)
+    (hAintInProof : FiniteDimensionalPlaceCondition) (P : PlaceImpl k F) {f : E} (argumentInProof_438 : f ≠ 0)
     (hf : ∀ Q : PlaceImpl k E, Q.finitePlaceEqFinrank F = P → f ∈ Q.R) :
     0 ≤ P.valuationIdentity (Algebra.norm F f) ∧
       ∀ Q : PlaceImpl k E, Q.finitePlaceEqFinrank F = P → 0 < Q.valuationIdentity f → 0 < P.valuationIdentity (Algebra.norm F f) := by
@@ -158,7 +158,7 @@ private theorem valuationIdentityPos_6 (hM : PlaceValuationIdentityCondition_2) 
   have hcoeff : (minpoly F f).coeff 0 = algebraMap P.R F ((minpoly P.R f).coeff 0) := by
     rw [hminImpl, Polynomial.coeff_map]
   set c : F := algebraMap P.R F ((minpoly P.R f).coeff 0) with hc
-  have hc0 : c ≠ 0 := by rw [← hcoeff]; exact minpoly.coeff_zero_ne_zero hxF rEqZero
+  have hc0 : c ≠ 0 := by rw [← hcoeff]; exact minpoly.coeff_zero_ne_zero hxF argumentInProof_438
   have hnorm : Algebra.norm F f =
       ((-1) ^ (minpoly F f).natDegree * c) ^ Module.finrank F⟮f⟯ E := by
     rw [Algebra.norm_eq_norm_adjoin, ← adjoin.powerBasis_gen hxF,
@@ -193,7 +193,7 @@ private theorem valuationIdentityPos_6 (hM : PlaceValuationIdentityCondition_2) 
   have hDivNonnegIdentity_2 : 0 ≤ Q.valuationIdentity g := ((hR k E Q g).mp hMulBound_24).resolve_left hg0
   have hMulLeJ : algebraMap F E c = -(f * g) := by linear_combination heq
   have h1 : Q.valuationIdentity (algebraMap F E c) = Q.valuationIdentity f + Q.valuationIdentity g := by
-    rw [hMulLeJ, Q.valuationIdentityIdentity_6 hM, hM k E Q f g rEqZero hg0]
+    rw [hMulLeJ, Q.valuationIdentityIdentity_6 hM, hM k E Q f g argumentInProof_438 hg0]
   have h2 : Q.valuationIdentity (algebraMap F E c) = (Q.hasDerivAtEqEta F : ℤ) * P.valuationIdentity c := by
     rw [hAintInProof k F E Q c hc0, hQ]
   have hcpos : 0 < P.valuationIdentity c := by
@@ -235,7 +235,7 @@ theorem valuationIdentityNorm : PlaceConditionCondition_30 := by
     omega
   have hπ : ∀ Q ∈ S, ∃ π : E, π ≠ 0 ∧ Q.valuationIdentity π = 1 ∧ ∀ Q' ∈ S, Q' ≠ Q → Q'.valuationIdentity π = 0 :=
     fun Q _ => valuationIdentityEqZero_33 hM hA hP hW S Q
-  choose! π hValueNeZero primrecSuccPolynomial hAsIdealNotMem using hπ
+  choose! π argumentInProof_428 primrecSuccPolynomial hAsIdealNotMem using hπ
   have hValuationIdentityIdentity_5 : ∀ Q ∈ S, ∀ Q' ∈ S, Q'.valuationIdentity (π Q) = if Q' = Q then 1 else 0 := by
     intro Q hQ Q' hQ'
     split_ifs with h
@@ -243,7 +243,7 @@ theorem valuationIdentityNorm : PlaceConditionCondition_30 := by
     · exact hAsIdealNotMem Q hQ Q' hQ' h
   have hc1 : ∀ Q ∈ S, 1 ≤ P.valuationIdentity (Algebra.norm F (π Q)) := by
     intro Q hQ
-    have := (valuationIdentityPos_6 hM hR hP hAintInProof P (hValueNeZero Q hQ)
+    have := (valuationIdentityPos_6 hM hR hP hAintInProof P (argumentInProof_428 Q hQ)
       (hreg _ fun Q' hQ' => by rw [hValuationIdentityIdentity_5 Q hQ Q' hQ']; split_ifs <;> norm_num)).2 Q
       ((hS Q).2 hQ) (by rw [primrecSuccPolynomial Q hQ]; norm_num)
     omega
@@ -251,26 +251,26 @@ theorem valuationIdentityNorm : PlaceConditionCondition_30 := by
       ∑ Q ∈ S, Q.valuationIdentity g * P.valuationIdentity (Algebra.norm F (π Q)) := by
     intro g hg
     set w : E := ∏ Q ∈ S, π Q ^ Q.valuationIdentity g with hw
-    have hw0 : w ≠ 0 := Finset.prod_ne_zero_iff.mpr fun Q hQ => zpow_ne_zero _ (hValueNeZero Q hQ)
+    have hw0 : w ≠ 0 := Finset.prod_ne_zero_iff.mpr fun Q hQ => zpow_ne_zero _ (argumentInProof_428 Q hQ)
     have hSubalgebraEqLog : ∀ Q' ∈ S, Q'.valuationIdentity w = Q'.valuationIdentity g := by
       intro Q' hQ'
-      rw [hw, cardGt_6 hM Q' S _ fun Q hQ => zpow_ne_zero _ (hValueNeZero Q hQ)]
+      rw [hw, cardGt_6 hM Q' S _ fun Q hQ => zpow_ne_zero _ (argumentInProof_428 Q hQ)]
       rw [Finset.sum_eq_single Q']
-      · rw [Q'.valuationIdentityIdentity hM (hValueNeZero Q' hQ'), primrecSuccPolynomial Q' hQ', mul_one]
+      · rw [Q'.valuationIdentityIdentity hM (argumentInProof_428 Q' hQ'), primrecSuccPolynomial Q' hQ', mul_one]
       · intro Q hQ hNeInProof
-        rw [Q'.valuationIdentityIdentity hM (hValueNeZero Q hQ), hAsIdealNotMem Q hQ Q' hQ' (Ne.symm hNeInProof), mul_zero]
+        rw [Q'.valuationIdentityIdentity hM (argumentInProof_428 Q hQ), hAsIdealNotMem Q hQ Q' hQ' (Ne.symm hNeInProof), mul_zero]
       · intro h; exact absurd hQ' h
     have hu0 : g * w⁻¹ ≠ 0 := mul_ne_zero hg (inv_ne_zero hw0)
     have hu : P.valuationIdentity (Algebra.norm F (g * w⁻¹)) = 0 := by
       refine hunit _ hu0 fun Q' hQ' => ?_
       rw [hM k E Q' _ _ hg (inv_ne_zero hw0), Q'.orderIdentity hM hw0, hSubalgebraEqLog Q' hQ']
       ring
-    have hEvalEqZero : P.valuationIdentity (Algebra.norm F g) = P.valuationIdentity (Algebra.norm F (g * w⁻¹ * w)) := by
+    have argumentInProof_411 : P.valuationIdentity (Algebra.norm F g) = P.valuationIdentity (Algebra.norm F (g * w⁻¹ * w)) := by
       rw [inv_mul_cancel_right₀ hw0]
-    rw [hEvalEqZero, hValuationIdentityIdentity_13 _ _ hu0 hw0, hu, zero_add, hw, map_prod,
-      cardGt_6 hM P S _ fun Q hQ => Algebra.norm_ne_zero_iff.mpr (zpow_ne_zero _ (hValueNeZero Q hQ))]
+    rw [argumentInProof_411, hValuationIdentityIdentity_13 _ _ hu0 hw0, hu, zero_add, hw, map_prod,
+      cardGt_6 hM P S _ fun Q hQ => Algebra.norm_ne_zero_iff.mpr (zpow_ne_zero _ (argumentInProof_428 Q hQ))]
     refine Finset.sum_congr rfl fun Q hQ => ?_
-    exact hValuationIdentityIdentity_51 _ _ (hValueNeZero Q hQ)
+    exact hValuationIdentityIdentity_51 _ _ (argumentInProof_428 Q hQ)
   set t : F := P.aevalIff_4 with ht
   have ht1Impl : P.valuationIdentity t = 1 := P.evalIdentity_6 hP
   have ht0Impl : t ≠ 0 := P.aevalIffNeZero hP

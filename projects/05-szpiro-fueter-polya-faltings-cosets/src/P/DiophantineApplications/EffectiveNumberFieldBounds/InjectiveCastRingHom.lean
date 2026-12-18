@@ -66,24 +66,24 @@ private lemma powLeAdd_51 {G G' : ℕ → ℕ} (hG : Lift G G') (g : ℕ) :
     (G (G g) + 1) ^ 2 + G (G g) ≤ G' g ∧
       G (G g) * (2 * (G (G g) + 1) * G (G g) + 1) ≤ G' g := by
   have hh : G (G g) ≤ G^[2] g := le_rfl
-  have h₀ := hG.1.addLeMax 2 g
+  have h₀ := hG.1.add_le_iterate 2 g
   have h₁ : 1 ≤ G^[2] g := by omega
   have h₂ : 2 ≤ G^[2] g := by omega
-  have h₃ : G (G g) + 1 ≤ G^[3] g := hG.1.add_memInProof hh h₁
-  have h₄ : (G (G g) + 1) ^ 2 ≤ G^[4] g := hG.1.derivIdealSheafIterate_pow_le h₃ (hG.1.up h₂ (by norm_num))
-  have h₅ : (G (G g) + 1) ^ 2 + G (G g) ≤ G^[5] g := hG.1.add_memInProof h₄ (hG.1.up hh (by norm_num))
-  have h₆ : 2 * (G (G g) + 1) ≤ G^[4] g := hG.1.mulLeMax (hG.1.up h₂ (by norm_num)) h₃
-  have h₇ : 2 * (G (G g) + 1) * G (G g) ≤ G^[5] g := hG.1.mulLeMax h₆ (hG.1.up hh (by norm_num))
+  have h₃ : G (G g) + 1 ≤ G^[3] g := hG.1.add_le_iterate_succ hh h₁
+  have h₄ : (G (G g) + 1) ^ 2 ≤ G^[4] g := hG.1.pow_le_iterate_succ h₃ (hG.1.up h₂ (by norm_num))
+  have h₅ : (G (G g) + 1) ^ 2 + G (G g) ≤ G^[5] g := hG.1.add_le_iterate_succ h₄ (hG.1.up hh (by norm_num))
+  have h₆ : 2 * (G (G g) + 1) ≤ G^[4] g := hG.1.mul_le_iterate_succ (hG.1.up h₂ (by norm_num)) h₃
+  have h₇ : 2 * (G (G g) + 1) * G (G g) ≤ G^[5] g := hG.1.mul_le_iterate_succ h₆ (hG.1.up hh (by norm_num))
   have h₈ : 2 * (G (G g) + 1) * G (G g) + 1 ≤ G^[6] g :=
-    hG.1.add_memInProof h₇ (hG.1.up h₁ (by norm_num))
+    hG.1.add_le_iterate_succ h₇ (hG.1.up h₁ (by norm_num))
   have h₉ : G (G g) * (2 * (G (G g) + 1) * G (G g) + 1) ≤ G^[7] g :=
-    hG.1.mulLeMax (hG.1.up hh (by norm_num)) h₈
+    hG.1.mul_le_iterate_succ (hG.1.up hh (by norm_num)) h₈
   exact ⟨hG.le h₅ (by norm_num), hG.le h₉ (by norm_num)⟩
 
 theorem injectiveCastRingHom_2 : LiftNumberFieldCondition_4 := by
   intro G G' hG hvalImpl oneLeExpExp hint hValuedStrictBound F _ _ g₀ hF hLogBound_36 g P hg hP hsep x hx
-  have hDerivativeIdentity_2 : g ≤ G g := (hG.1.valuationStrictBound_2 g).le
-  have liftInProof_38 : G g ≤ G (G g) := (hG.1.valuationStrictBound_2 (G g)).le
+  have hDerivativeIdentity_2 : g ≤ G g := (hG.1.lt_apply g).le
+  have liftInProof_38 : G g ≤ G (G g) := (hG.1.lt_apply (G g)).le
   have hinj : Function.Injective (Int.castRingHom F) := RingHom.injective_int _
   obtain ⟨f, hf, hfsImpl, q, hfq⟩ := hint g F P (hF.trans hg) hP hsep
   have hq0Impl : q ≠ 0 := by

@@ -269,8 +269,8 @@ theorem chartAtEqFderiv (σ : Std H) (s : N ≤ R) (h : 99 ≤ R) : ∃ H' : Sin
     · simp [r, PadicFrobenius.M.singleEqCastRingHom]
     · simp [r, PadicFrobenius.M.singleEqCastRingHom, show L.c i a j = 0 from Int.cast_eq_zero.1 (this.trans (diagonal_apply_ne _ r))]
   · have := congrArg det (PadicFrobenius.M.mulIdentity_708 un hm)
-    rw [det_mul, det_mul, det_transpose, show isKillingDistinct L ℂ = (Rat.castHom ℂ).mapMatrix (isKillingDistinct L ℚ) from Matrix.ext fun _ _ => by simp [isKillingDistinct],
-      ← RingHom.map_det, show (isKillingDistinct L ℚ).det = 0 from z, map_zero] at this
+    rw [det_mul, det_mul, det_transpose, show killingMatrix L ℂ = (Rat.castHom ℂ).mapMatrix (killingMatrix L ℚ) from Matrix.ext fun _ _ => by simp [killingMatrix],
+      ← RingHom.map_det, show (killingMatrix L ℚ).det = 0 from z, map_zero] at this
     have d := ((isUnit_iff_isUnit_det _).1 un).ne_zero
     exact mul_ne_zero (mul_ne_zero d (detBound σ)) d this.symm
   · have c : βᵀ i = β i i • evalIdentity i := funext fun a => (em (a = i)).elim (fun r => by simp [r]) fun r => by

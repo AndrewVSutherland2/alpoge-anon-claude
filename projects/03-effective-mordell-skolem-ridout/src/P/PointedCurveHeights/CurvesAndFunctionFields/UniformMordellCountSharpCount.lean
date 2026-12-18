@@ -1,4 +1,4 @@
-import P.DiophantineApplications.CurveAndDistanceBounds.UniformBounds
+import P.DiophantineApplications.CurveAndDistanceBounds.UniformPointAndDistanceBounds
 import P.PointedCurveHeights.CurvesAndFunctionFields.CurveFunctionFieldFacts
 
 namespace Arithmetic.SmoothCurve

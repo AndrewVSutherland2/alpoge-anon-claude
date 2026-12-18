@@ -74,7 +74,7 @@ import P.SerreUniformityBounds.TorsionPointValuations.AbsoluteValueHfdef
 import P.SerreUniformityBounds.NonarchimedeanTorsion.HcardHunit
 import P.SerreUniformityBounds.NonarchimedeanTorsion.Corollaries3
 
-namespace Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7
+namespace Arithmetic.EllipticCurveBounds.GroundNumberFieldCondition_7
 
 open AbcStatement Corollaries Corollaries.WeierstrassCurveBaseChangeTheory Arithmetic.Variants.ModularFormHeights
 
@@ -144,4 +144,4 @@ theorem boundInProof_6 : NumberFieldWeierstrassCurveCondition_4 bound :=
 theorem boundInProof_5 : WeierstrassCurvePrimeCondition_3 (bound 1 1) :=
   (boundInProof_4 hmainHdisc subgroupCenter_4 evenZModArithmeticVariants subgroupCenter_2).2
 
-end Arithmetic.SubTranscendentalCondition.GroundNumberFieldCondition_7
+end Arithmetic.EllipticCurveBounds.GroundNumberFieldCondition_7

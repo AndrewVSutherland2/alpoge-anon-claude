@@ -199,7 +199,7 @@ private lemma prodBound_39 {s : Multiset ℂ} {a b : ℂ} (ha : a ∈ s) (hb : b
   have h0Impl : ∀ x ∈ s.erase a, 0 ≤ F x := fun x hx => h0 x (Multiset.mem_of_mem_erase hx)
   have hle' : ∀ x ∈ s.erase a, F x ≤ G x := fun x hx => hle x (Multiset.mem_of_mem_erase hx)
   have hr := prodBound_49 hb F G c h0Impl hle' hb'
-  have hPolynomialEqZero_2 : 0 ≤ G a := (h0 a ha).trans (hle a ha)
+  have argumentInProof_417 : 0 ≤ G a := (h0 a ha).trans (hle a ha)
   rw [← Multiset.cons_erase ha, Multiset.map_cons, Multiset.prod_cons, Multiset.map_cons,
     Multiset.prod_cons]
   have hr0 : 0 ≤ ((s.erase a).map F).prod :=
@@ -207,7 +207,7 @@ private lemma prodBound_39 {s : Multiset ℂ} {a b : ℂ} (ha : a ∈ s) (hb : b
       obtain ⟨z, hz, rfl⟩ := Multiset.mem_map.mp hy
       exact h0Impl z hz
   calc F a * ((s.erase a).map F).prod ≤ (c * G a) * (c * ((s.erase a).map G).prod) :=
-        mul_le_mul ha' hr hr0 (mul_nonneg hc hPolynomialEqZero_2)
+        mul_le_mul ha' hr hr0 (mul_nonneg hc argumentInProof_417)
     _ = _ := by ring
 
 private lemma prodEqMultiset (s : Multiset ℂ) (c : ℂ) (h : ℂ → ℂ) :
@@ -378,13 +378,13 @@ theorem uniqueFactorizationMonoidInProof_4 : PolynomialNatDegreeCondition_9 := b
   obtain ⟨g, hgPImpl, hgb⟩ := aevalEqZero_154 hP hb
   have hfi := UniqueFactorizationMonoid.irreducible_of_normalized_factor f hfP
   have hgi := UniqueFactorizationMonoid.irreducible_of_normalized_factor g hgPImpl
-  have rEqZero : f ≠ 0 := hfi.ne_zero
+  have argumentInProof_438 : f ≠ 0 := hfi.ne_zero
   have hg0 : g ≠ 0 := hgi.ne_zero
-  have hfd := natDegreeNeZero_4 rEqZero hfaImpl
+  have hfd := natDegreeNeZero_4 argumentInProof_438 hfaImpl
   have hfp := isPrimitiveInProof_4 hfi hfd
   have hfq := (IsPrimitive.Int.irreducible_iff_irreducible_map_cast hfp).mp hfi
-  have haF := aMemCastRingHom rEqZero hfaImpl
-  have hMf := oneLeCastRingHom_2 rEqZero
+  have haF := aMemCastRingHom argumentInProof_438 hfaImpl
+  have hMf := oneLeCastRingHom_2 argumentInProof_438
   have hCastRingHomEqZeroLeOne : 0 ≤ (f.map (Int.castRingHom ℂ)).mahlerMeasure := zero_le_one.trans hMf
   have hCastRingHomEqZeroLeOne_3 : 0 ≤ (P.map (Int.castRingHom ℂ)).mahlerMeasure := zero_le_one.trans hMLeP
   have hcF : Multiset.card (f.map (Int.castRingHom ℂ)).roots = f.natDegree := by
@@ -395,7 +395,7 @@ theorem uniqueFactorizationMonoidInProof_4 : PolynomialNatDegreeCondition_9 := b
     (mahlerMeasure_eq_leadingCoeff_mul_prod_roots _).symm
   have hLeadingCoeffEqMapOne : 1 ≤ ‖(f.map (Int.castRingHom ℂ)).leadingCoeff‖ := by
     rw [leadingCoeff_map_of_injective Int.cast_injective, eq_intCast, Complex.norm_intCast]
-    exact_mod_cast Int.one_le_abs (leadingCoeff_ne_zero.mpr rEqZero)
+    exact_mod_cast Int.one_le_abs (leadingCoeff_ne_zero.mpr argumentInProof_438)
   have hUniqueFactorizationMonoidIdentity_3 : f ∣ P := UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors hfP
   have hMahlerMeasure := castRingHomBound_5 hP hUniqueFactorizationMonoidIdentity_3
   have hfkImpl : f.natDegree ≤ k := (Polynomial.natDegree_le_of_dvd hUniqueFactorizationMonoidIdentity_3 hP).trans hk
@@ -404,7 +404,7 @@ theorem uniqueFactorizationMonoidInProof_4 : PolynomialNatDegreeCondition_9 := b
   by_cases hfg : f = g
   ·
     subst hfg
-    have hbF := aMemCastRingHom rEqZero hgb
+    have hbF := aMemCastRingHom argumentInProof_438 hgb
     have hCastRingHomIdentity_2 : b ∈ (f.map (Int.castRingHom ℂ)).roots.erase a :=
       (Multiset.mem_erase_of_ne (Ne.symm hab)).mpr hbF
     have hCastRingHomIdentity_13 : a ∈ (f.map (Int.castRingHom ℂ)).roots.erase b :=
@@ -468,7 +468,7 @@ theorem uniqueFactorizationMonoidInProof_4 : PolynomialNatDegreeCondition_9 := b
         (UniqueFactorizationMonoid.prod_normalizedFactors hP).dvd
       rw [← Multiset.prod_erase hfP, ← Multiset.prod_erase hUniqueFactorizationMonoidIdentity_4, mul_assoc]
     have hdegImpl : f.natDegree + g.natDegree ≤ k := by
-      rw [← natDegree_mul rEqZero hg0]; exact (Polynomial.natDegree_le_of_dvd hIntermediateFieldIdentity_12 hP).trans hk
+      rw [← natDegree_mul argumentInProof_438 hg0]; exact (Polynomial.natDegree_le_of_dvd hIntermediateFieldIdentity_12 hP).trans hk
     have hCastRingHomBound : (f.map (Int.castRingHom ℂ)).mahlerMeasure * (g.map (Int.castRingHom ℂ)).mahlerMeasure ≤
         (P.map (Int.castRingHom ℂ)).mahlerMeasure := by
       rw [← mahlerMeasure_mul, ← Polynomial.map_mul]; exact castRingHomBound_5 hP hIntermediateFieldIdentity_12

@@ -113,12 +113,12 @@ theorem TwoFamGenSymData.addIdentity_421 (γ : TwoFamGenSymData H R) (hd : ad H.
       obtain ⟨u, u1, z, z1Impl, z2Impl, primrecGtUnpair⟩ := ih
       obtain ⟨w, hw⟩ : ∃ w, u *ᵥ y = h + z + w := ⟨_, (add_sub_cancel _ _).symm⟩
       rw [hw, add_sub_cancel_left] at primrecGtUnpair
-      have finsuppStrictBound : w ∈ submoduleInProof_108 H R (mvPolynomialInProof_3 Λ ρ 0) := fun a b => primrecGtUnpair a fun c => b ⟨c.1, (Int.natCast_nonneg k).trans_lt c.2⟩
+      have argumentInProof_399 : w ∈ submoduleInProof_108 H R (mvPolynomialInProof_3 Λ ρ 0) := fun a b => primrecGtUnpair a fun c => b ⟨c.1, (Int.natCast_nonneg k).trans_lt c.2⟩
       have e0 : (fun a => Ring.inverse (d a) * w a) ∈ submoduleInProof_108 H R (mvPolynomialInProof_3 Λ ρ k) := fun a b => mul_eq_zero_of_right _ (primrecGtUnpair a b)
       obtain ⟨t, t1, t2⟩ := γ.subMemSubmodule_4 e0
-      refine ⟨_, mul_mem t1 u1, z + (w - diagonal d *ᵥ fun a => Ring.inverse (d a) * w a), fun a b => by simp [mulVec_diagonal, z1Impl a b, finsuppStrictBound a b],
+      refine ⟨_, mul_mem t1 u1, z + (w - diagonal d *ᵥ fun a => Ring.inverse (d a) * w a), fun a b => by simp [mulVec_diagonal, z1Impl a b, argumentInProof_399 a b],
         fun a b => by simp [mulVec_diagonal, z2Impl a b, Ring.mul_inverse_cancel_left _ _ b], ?_⟩
-      convert add_mem (submoduleMembership_10 t2 h0 (by rintro v a _ rfl; rwa [add_zero])) (submoduleMembership_10 (add_mem (subringInProof_39 t2 k.le_succ) (submoduleMembership_7 e0)) (add_mem z1Impl finsuppStrictBound) fun v a z b =>
+      convert add_mem (submoduleMembership_10 t2 h0 (by rintro v a _ rfl; rwa [add_zero])) (submoduleMembership_10 (add_mem (subringInProof_39 t2 k.le_succ) (submoduleMembership_7 e0)) (add_mem z1Impl argumentInProof_399) fun v a z b =>
         (⟨add_mem a.1 b.1, by have := a.2; have := b.2; rw [add_dotProduct]; push_cast; omega⟩ : _ ∈ mvPolynomialInProof_3 Λ ρ (k + 1))) using 1
       rw [← mulVec_mulVec, hw, sub_add_cancel, sub_mulVec _ (ad _ _ _), mulVecDotProductEq, hd]
       simp only [sub_mulVec, one_mulVec, mulVec_add]; abel

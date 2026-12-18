@@ -32,12 +32,12 @@ private theorem algOfSize_2 {τ K : Type} [CommRing K] (y : τ → K) {b : ℕ} 
   refine ⟨X none, X_ne_zero _, (boundedDegree_2 _ Unit 1 b _ 0).1 hb ((boundedDegree_2 _ Unit 1 1 0 0).2.2.1 none), ?_⟩
   simp
 
-private theorem algOfSize_60 {G : ℕ → ℕ} (hG : ValuationCondition G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G) (E : FieldCharZeroCharZeroQuotData) {b n : ℕ} {x : E.K}
+private theorem algOfSize_60 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G) (E : FieldCharZeroCharZeroQuotData) {b n : ℕ} {x : E.K}
     (hx : AlgOfSize b E.y x) (hn : n ≤ b) : AlgOfSize (G^[2] b) E.y ((n : E.K) * x) := by
   have hn' : AlgOfSize (G b) E.y ((n : ℤ) : E.K) :=
     (phiInProof_4 E b x x hx hx).2.2.2.2.2 n (by simpa using hn.trans Nat.lt_two_pow_self.le)
   rw [Int.cast_natCast] at hn'
-  exact (phiInProof_4 E (G b) _ _ hn' (algOfSize hx (hG.valuationStrictBound_2 b).le)).2.1
+  exact (phiInProof_4 E (G b) _ _ hn' (algOfSize hx (hG.lt_apply b).le)).2.1
 
 private theorem monicEqZero_19 {x : FractionRingSubalgebraOpensCarrier g} {b c k : ℕ} (hk0Impl : 0 < k) (hk : k ^ b ≤ 2 ^ c)
     {q : Polynomial (MvPolynomial (CharZeroDerivationRankGermData g M) ℤ)} (hqm : q.Monic) (hqb : NatDegreeBoundedDegreeCondition b q)
@@ -156,7 +156,7 @@ private theorem aevalEqEval_22 (P : GenRootAlgebraMapWeightedData g M) (q : Poly
   rw [← AlgHom.coe_toRingHom, Polynomial.hom_eval₂, hφ, AlgHom.coe_toRingHom, aeval_X]
   rfl
 
-theorem aevalIdentity_60 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : ArithmeticAbelianHeightsCondition_8 G) (hF : SubfieldClosureCondition) (hgood : ArithmeticAbelianHeightsCondition_13 g M)
+theorem aevalIdentity_60 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : ArithmeticAbelianHeightsCondition_8 G) (hF : SubfieldClosureCondition) (hgood : ArithmeticAbelianHeightsCondition_13 g M)
     {s : ℕ} (hs : g + M ≤ s) (hw : AlgebraicIndependentFamCondition s (submoduleField_2 g M)) : ∃ P : GenRootAlgebraMapWeightedData g M, LevelSizedElimConeData P (G^[12] s) := by
   classical
   obtain ⟨τ, hτ, y, hy, hCardinalEqCard, cardInProof_137, hsize⟩ := hw
@@ -166,8 +166,8 @@ theorem aevalIdentity_60 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ari
     rw [show ψ (frameInProof_32 g M o) = submoduleField_2 g M (.inl o) from inlIdentity_46 o]
     exact hsize _
   have phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G := hT.1.1.1
-  have hle : ∀ {i j : ℕ}, i ≤ j → G^[i] s ≤ G^[j] s := fun h => hG.powLeSize h le_rfl
-  have hsG : ∀ i, s ≤ G^[i] s := fun i => hG.bLePow i s
+  have hle : ∀ {i j : ℕ}, i ≤ j → G^[i] s ≤ G^[j] s := fun h => hG.iterate_mono h le_rfl
+  have hsG : ∀ i, s ≤ G^[i] s := fun i => hG.le_iterate i s
   have hfin : SubalgebraOpensSubmoduleCondition g M := hgood.2.2.2.1
   have hCardFrame : card (Option (CharZeroDerivationRankGermData g M ⊕ Frame g M ⊕ (Fin g → CharZeroDerivationRankGermData g M))) ≤ s :=
     (Fintype.card_le_of_injective _ Sum.inl_injective).trans cardInProof_137
@@ -189,7 +189,7 @@ theorem aevalIdentity_60 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ari
     isIntegralInProof_5 (fun a ha => isIntegralAdjoin_24 hfin (hClosedBallEqClosedBallSubsetBall ha)) hx
   obtain ⟨z, hHzmemHspan, hzmemImpl, hspanImpl⟩ := famMemIsIntegral hT.2.2.2.2.2.2.2 E ψ hw0
   choose D xs hxs hsum using fun i => isIntegralEqRange (hzmemImpl i).1 (hzmemImpl i).2
-  have hcs0 := fun i => algOfSizeIdentity_2 hT.1 hG E ψ (hs.trans (hG.valuationStrictBound_2 s).le) (famInProof_5 hw0 (hG.valuationStrictBound_2 s).le)
+  have hcs0 := fun i => algOfSizeIdentity_2 hT.1 hG E ψ (hs.trans (hG.lt_apply s).le) (famInProof_5 hw0 (hG.lt_apply s).le)
     (hzmemImpl i).1 (hHzmemHspan.2.2 i) (fun d => ⟨(hxs i d).1, (hxs i d).2.1⟩) (hsum i)
   let K := G^[4] (G s)
   have hcs1 : ∀ i, ∀ d < D i, K ≤ d → xs i d = 0 := fun i => (hcs0 i).1
@@ -215,7 +215,7 @@ theorem aevalIdentity_60 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ari
     split_ifs with h
     · exact hcs2 i d h
     · rw [map_zero]
-      exact algOfSize_2 _ (le_trans (by omega : 1 ≤ s + 2) ((hG.addBound_4 s).trans (hG.bLePow 4 (G s))))
+      exact algOfSize_2 _ (le_trans (by omega : 1 ≤ s + 2) ((hG.addBound_4 s).trans (hG.le_iterate 4 (G s))))
   have hSumIdentity_79 : ∀ i, z i = ∑ d : Fin K, fr i d := fun i => by
     have h1 : ∑ d : Fin K, fr i d = ∑ d ∈ Finset.range K, (if d < D i then xs i d else 0) :=
       Fin.sum_univ_eq_sum_range (fun d => if d < D i then xs i d else 0) K
@@ -234,8 +234,8 @@ theorem aevalIdentity_60 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ari
   have hn0Impl : 0 < n := Finset.prod_pos fun o _ => hValueNonneg_88 o
   have hnle : n ≤ G^[4] s :=
     (Finset.prod_le_pow_card _ _ _ fun o _ => phiInProof_7 o).trans
-      ((Nat.pow_le_pow_right ((hG.valuationStrictBound_2 _).trans_le' (Nat.zero_le _)) (by rw [Finset.card_univ]; exact hUnivEqBy)).trans
-        (hG.derivIdealSheafIterate_pow_le (i := 3) (b := s) le_rfl (hsG 3)))
+      ((Nat.pow_le_pow_right ((hG.lt_apply _).trans_le' (Nat.zero_le _)) (by rw [Finset.card_univ]; exact hUnivEqBy)).trans
+        (hG.pow_le_iterate_succ (i := 3) (b := s) le_rfl (hsG 3)))
   have hPolynomialMvPolynomial_3 : ∀ o, ∃ q' : Polynomial (MvPolynomial (CharZeroDerivationRankGermData g M) ℤ), q'.Monic ∧
       NatDegreeBoundedDegreeCondition (G^[12] s) q' ∧
       q'.eval₂ (eval₂Hom (Int.castRingHom (FractionRingSubalgebraOpensCarrier g)) (algebraMapExp M)) ((n : FractionRingSubalgebraOpensCarrier g) * frameInr o) = 0 := by
@@ -245,9 +245,9 @@ theorem aevalIdentity_60 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ari
     have hkle : k ≤ n := by rw [hk]; exact Nat.le_mul_of_pos_left k (hValueNonneg_88 o)
     have hAlgebraMapIdentity_136 : k ^ G^[3] s ≤ 2 ^ G^[5] s :=
       (Nat.pow_le_pow_left (hkle.trans hnle) _).trans ((Nat.pow_le_pow_right (by omega) (hle (by norm_num))).trans
-        ((hG.derivIdealSheafIterate_pow_le le_rfl le_rfl).trans Nat.lt_two_pow_self.le))
+        ((hG.pow_le_iterate_succ le_rfl le_rfl).trans Nat.lt_two_pow_self.le))
     obtain ⟨q', h1, h2, h3⟩ := monicEqZero_19 hk0Impl hAlgebraMapIdentity_136 (phiInProof_10 o) (phiInProof_9 o) (phiInProof_8 o)
-    refine ⟨q', h1, boundedDegree_7 h2 ((hG.add_memInProof (hle (by norm_num)) le_rfl).trans (hle (by norm_num))), ?_⟩
+    refine ⟨q', h1, boundedDegree_7 h2 ((hG.add_le_iterate_succ (hle (by norm_num)) le_rfl).trans (hle (by norm_num))), ?_⟩
     rw [show (n : FractionRingSubalgebraOpensCarrier g) * frameInr o = (k : FractionRingSubalgebraOpensCarrier g) * ((hLamEqLamSubmodule o : FractionRingSubalgebraOpensCarrier g) * frameInr o) by
       rw [hk]; push_cast; ring]
     exact h3
@@ -267,9 +267,9 @@ theorem aevalIdentity_60 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ari
       · rw [Polynomial.natDegree_X_pow_sub_C]
         have hMs : M ≤ G^[1] s := (by omega : M ≤ s).trans (hsG 1)
         have h8Impl : 8 ≤ G^[2] s := (by norm_num : 8 ≤ 1000).trans (hG.powBoundInProof_7 s)
-        have hMulEqOne_2 : M * M ≤ G^[2] s := hG.mulLeMax hMs hMs
+        have hMulEqOne_2 : M * M ≤ G^[2] s := hG.mul_le_iterate_succ hMs hMs
         rw [sq]
-        exact (hG.mulLeMax h8Impl hMulEqOne_2).trans (hle (by norm_num))
+        exact (hG.mul_le_iterate_succ h8Impl hMulEqOne_2).trans (hle (by norm_num))
       · rw [Polynomial.coeff_sub, Polynomial.coeff_X_pow, Polynomial.coeff_C]
         have hC : ∀ c : ℤ, c.natAbs ≤ 1 → Bounded (G^[12] s) (C c : MvPolynomial (CharZeroDerivationRankGermData g M) ℤ) :=
           fun c hc => (boundedDegree_2 _ Unit (G^[12] s) 0 0 0).2.2.2.1 c (hc.trans Nat.one_le_two_pow)
@@ -412,9 +412,9 @@ theorem aevalIdentity_60 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ari
   refine ⟨hs.trans (hsG 12), ⟨τ, hτ, y, hy, hCardinalEqCard.trans (hsG 12), ?_, ?_⟩, ?_, ?_, ?_⟩
   ·
     have hX : 1000 ≤ G^[6] s := (hG.powBoundInProof_7 s).trans (hle (by norm_num))
-    have hGK : G s * K ≤ G^[6] s := hG.mulLeMax (i := 5) (hle (i := 1) (j := 5) (by norm_num)) hK
+    have hGK : G s * K ≤ G^[6] s := hG.mul_le_iterate_succ (i := 5) (hle (i := 1) (j := 5) (by norm_num)) hK
     have h5 : s ≤ G^[6] s := hsG 6
-    have ecInProof_2 : G^[6] s * G^[6] s ≤ G^[12] s := (hG.mulLeMax le_rfl le_rfl).trans (hle (by norm_num))
+    have ecInProof_2 : G^[6] s * G^[6] s ≤ G^[12] s := (hG.mul_le_iterate_succ le_rfl le_rfl).trans (hle (by norm_num))
     have hPowEqMulLeMulRight : 5 * G^[6] s ≤ G^[6] s * G^[6] s := Nat.mul_le_mul_right _ (by omega)
     simp only [GenRootAlgebraMapWeightedData.CardCarrier, card_sum, card_prod, card_fin, card_unit] at hUnivEqBy hUnivIdentity_19 cardInProof_137 ⊢
     linarith
@@ -429,7 +429,7 @@ theorem aevalIdentity_60 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ari
         ((hG.powBoundInProof_32 2 le_rfl).trans (hle (by norm_num)))
     · change AlgOfSize _ E.y (ψ ((m i d : FractionRingSubalgebraOpensCarrier g) * fr i d))
       rw [map_mul, map_natCast]
-      exact algOfSize (algOfSize_60 hG phiInProof_4 E (algOfSize (hAlgOfSizeIdentity_62 i d) (hG.bLePow 3 K))
+      exact algOfSize (algOfSize_60 hG phiInProof_4 E (algOfSize (hAlgOfSizeIdentity_62 i d) (hG.le_iterate 3 K))
         (hmle i d)) (((hG.powBoundInProof_32 2 (le_refl (G^[3] K))).trans (hG.powBoundInProof_32 5 hK)).trans
           (hle (by norm_num)))
     · exact algOfSize (hsize l) (hsG 12)
@@ -441,7 +441,7 @@ theorem aevalIdentity_60 {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ari
         have := Nat.div_le_self (g * (g + 1)) 2
         simp only [arithmeticAbelianHeights_2]
         nlinarith
-      exact h1.trans ((hG.mulLeMax (i := 1) (hG.addBound_4 s) (hG.addBound_4 s)).trans (hle (by norm_num)))
+      exact h1.trans ((hG.mul_le_iterate_succ (i := 1) (hG.addBound_4 s) (hG.addBound_4 s)).trans (hle (by norm_num)))
     · change g + 2 ≤ _
       exact (by omega : g + 2 ≤ s + 2).trans ((hG.addBound_4 s).trans (hle (by norm_num : 1 ≤ 12)))
     · exact d.2.le.trans (hK.trans (hle (by norm_num)))

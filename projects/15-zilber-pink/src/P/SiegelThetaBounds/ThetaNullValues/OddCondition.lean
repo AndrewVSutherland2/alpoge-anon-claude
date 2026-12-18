@@ -9,7 +9,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (LtImpl aevalIdentity_2 matrixInPr
 variable {g r M m n : ℕ}
 
 theorem arithmeticActionIdentity_149 (hA : SubgroupCoreConditionCondition_2) (lw : Lw g M) {c₀ : toLexInProof g M} {γ : submoduleAddSubmonoid (g + r)} (hγ : mvPolynomialInProof_2 M γ) {l : ℕ} (hl : 0 < l)
-    {T T' : Pt (g + r)} (h : T ∈ detEqUniv g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) (h' : T' ∈ detEqUniv g r)
+    {T T' : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) (h' : T' ∈ upperLeftSiegelDomain g r)
     (h0Impl : OptimalSubvarieties.co M T' (none, c₀) ≠ 0) (e : ∀ a, submoduleInProof_39 l a → mulNotMemNonunits l c₀ T a = mulNotMemNonunits l c₀ T' a) (b : LtImpl (g + r)) (hb : submoduleInProof_39 l b) :
     mulNotMemNonunits l c₀ (arithmeticActionImpl γ.1 T) b = mulNotMemNonunits l c₀ (arithmeticActionImpl γ.1 T') b := by
   obtain ⟨-, -, k, hk⟩ := hA g r M lw c₀ γ hγ.1 fun a b => dvd_trans (by norm_num) (hγ.2 a b)

@@ -70,7 +70,7 @@ theorem toRingHomEqFinrank {κ : Type} [Fintype κ] [DecidableEq κ] {m q q' : �
   have hq0Impl : (0 : ℝ) < q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
   have zeroRe_2 : H (fun o k => w.submoduleSubfieldZMod 1 (submoduleExpIdentity_31 k) (fun o' => -w.submoduleInProof_5 1 X o') o) ≤ sc.T ^ 2 := by
     refine (ZeroFreeHalfPlane.logBound_3 hLocEqIndepIff_2).trans ?_
-    have differentiableOnEqExp : 0 ≤ Real.log q := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne q))
+    have argumentInProof_397 : 0 ≤ Real.log q := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne q))
     have hcardImpl : Real.log (Fintype.card (κ → expIdentity w.D q)) =
         Fintype.card κ * (Fintype.card w.D * Real.log q) := by
       simp [Fintype.card_fun, ZMod.card, Real.log_pow] <;> ring
@@ -187,7 +187,7 @@ theorem toRingHomEqFinrank {κ : Type} [Fintype κ] [DecidableEq κ] {m q q' : �
             haveI : NeZero ((P : ℕ) ^ (UltrafilterTendstoAtTopRepData.depth sc m).n) := ⟨pow_ne_zero _ P.2.ne_zero⟩
             obtain ⟨E', hZModConditionEqBy, hHA, hJImpl, idealSpan_49⟩ := hCardNeZero_3 h1 P hP
             refine ⟨_, E', idealSpan_49, hZModConditionEqBy, ?_⟩
-            have hc' := AuxInsertEraseTheory.distIdentity_11 w   hSp (fun i => S i.1 i.2) hIsSaturatedIdentity hle hMapDivIdentity (fun k l _ existsDenCast => absurd (Fintype.card_le_one_iff.1 h1 k l) existsDenCast) hAZ E' (hcoord P E' _ _ hZModConditionEqBy)
+            have hc' := AuxInsertEraseTheory.distIdentity_11 w   hSp (fun i => S i.1 i.2) hIsSaturatedIdentity hle hMapDivIdentity (fun k l _ argumentInProof_398 => absurd (Fintype.card_le_one_iff.1 h1 k l) argumentInProof_398) hAZ E' (hcoord P E' _ _ hZModConditionEqBy)
               hHA (fun i a => w.fractionRingAlgebraMap P (UltrafilterTendstoAtTopRepData.depth sc m).n (i.2 • lieLeNorm (w.linearIndependentMemSubmodule 1) (a i.1))) hJImpl
             simp only [one_smul, Finset.sum_apply]
             exact (dist_eq_zero.2 hc').le
@@ -221,7 +221,7 @@ theorem toRingHomEqFinrank {κ : Type} [Fintype κ] [DecidableEq κ] {m q q' : �
             haveI : NeZero ((P : ℕ) ^ (UltrafilterTendstoAtTopRepData.depth sc m).n) := ⟨pow_ne_zero _ P.2.ne_zero⟩
             obtain ⟨E', hZModConditionEqBy, hHA, hJImpl, idealSpan_49⟩ := hCardNeZero_3 h1 P hP
             refine ⟨_, E', idealSpan_49, hZModConditionEqBy, ?_⟩
-            have hc' := AuxInsertEraseTheory.matrixEqZero_41     w hSp (fun i => S i.1 i.2) hIsSaturatedIdentity hle hMapDivIdentity (fun k l _ existsDenCast => absurd (Fintype.card_le_one_iff.1 h1 k l) existsDenCast) hAZ E'
+            have hc' := AuxInsertEraseTheory.matrixEqZero_41     w hSp (fun i => S i.1 i.2) hIsSaturatedIdentity hle hMapDivIdentity (fun k l _ argumentInProof_398 => absurd (Fintype.card_le_one_iff.1 h1 k l) argumentInProof_398) hAZ E'
               (hcoord P E' _ _ hZModConditionEqBy) hHA (fun i a => w.fractionRingAlgebraMap P (UltrafilterTendstoAtTopRepData.depth sc m).n (i.2 • lieLeNorm (w.linearIndependentMemSubmodule 1) (a i.1))) hJImpl
             simp only [Pi.zero_apply, hz P E' (hcoord P E' _ _ hZModConditionEqBy), ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory.HconeSysTheory.LeDivSelfNonemptyOfSumNeZeroTheory.spanEqZero_6,
               RadialMetricAction.valueEqZero_3, RadialMetricAction.boxEqTop, RadialMetricAction.xIdentity, one_smul]

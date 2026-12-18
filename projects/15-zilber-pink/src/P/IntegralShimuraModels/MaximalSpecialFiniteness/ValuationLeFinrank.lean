@@ -49,7 +49,7 @@ theorem aevalEqZero_2 {n : ℕ} {X H : FlipCondition n ℚ} (h : X * H - H * X =
 theorem xIdentity_63 (D : Dt) {x} (h : IsNilpotent (ad D.L ℚ x)) : ∃ y, ad D.L ℚ x *ᵥ y = x := by_contra fun z => by
   obtain ⟨f, f1, f2⟩ := exists_dual_map_eq_bot_of_notMem (p := LinearMap.range (ad D.L ℚ x).mulVecLin) z inferInstance
   have d := detNeZero (R := ℚ) D.mem
-  obtain ⟨w, e⟩ : ∃ w, ∀ y, w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ y = f y := ⟨(fun i => f (Pi.single i 1)) ᵥ* (isKillingDistinct D.L ℚ)⁻¹, fun y => by
+  obtain ⟨w, e⟩ : ∃ w, ∀ y, w ⬝ᵥ killingMatrix D.L ℚ *ᵥ y = f y := ⟨(fun i => f (Pi.single i 1)) ᵥ* (killingMatrix D.L ℚ)⁻¹, fun y => by
     rw [← dotProduct_mulVec, mulVec_mulVec, nonsing_inv_mul _ d.isUnit, one_mulVec, f.pi_apply_eq_sum_univ y]
     exact Finset.sum_congr rfl fun i _ => (mul_comm _ _).trans (congrArg (y i * f ·) (funext fun j => by
       simp [Pi.single_apply, eq_comm]))⟩

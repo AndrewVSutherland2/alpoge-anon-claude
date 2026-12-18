@@ -96,7 +96,7 @@ theorem starRingEndMulConj : StarRingEndNcardCondition := by
   rcases hΦ with rfl | hΦ
   · exact hs
   exfalso
-  have finsuppStrictBound : 0 ≤ L / η := div_nonneg (hx0.trans hxL) hη.le
+  have argumentInProof_399 : 0 ≤ L / η := div_nonneg (hx0.trans hxL) hη.le
   have analyticAtInProof : 0 < Real.log (2 + L / η) := Real.log_pos (by linarith)
   have hreImpl : ∀ p ∈ hP.toFinset, |(c p).re| ≤ L := fun p hpP => by
     refine (abs_re_le_norm _).trans ?_
@@ -108,8 +108,8 @@ theorem starRingEndMulConj : StarRingEndNcardCondition := by
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_le_card_nsmul _ _ _ fun p hpP => ?_
     have a0 := abs_le.1 (hreImpl p hpP)
-    have a1 := arsinhLeLog ((s - (c p).re) / η) _ finsuppStrictBound (by rw [← mul_div_assoc]; gcongr; linarith)
-    have a2 := arsinhLeLog (-((0 - (c p).re) / η)) _ finsuppStrictBound (by rw [← mul_div_assoc, ← neg_div]; gcongr; linarith)
+    have a1 := arsinhLeLog ((s - (c p).re) / η) _ argumentInProof_399 (by rw [← mul_div_assoc]; gcongr; linarith)
+    have a2 := arsinhLeLog (-((0 - (c p).re) / η)) _ argumentInProof_399 (by rw [← mul_div_assoc, ← neg_div]; gcongr; linarith)
     rw [Real.arsinh_neg] at a2
     linarith
   rw [nsmul_eq_mul, ← Set.ncard_eq_toFinset_card P hP] at h1

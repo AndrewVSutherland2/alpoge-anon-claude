@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageEqMatrix
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageConstEqMapSmulOne
 public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.RelInfComm
 
 @[expose] public section
@@ -85,7 +85,7 @@ theorem pow {U : T.Sub Unit} (h : T.LocSubmoduleCondition_2 q t U) (ι : Type) [
 
 variable (ho : T.LocSubmoduleCondition_2 q t T.o)
 include ho
-theorem comapEqBot_7 [DecidableEq ι] (h : T.LocSubmoduleCondition_2 q t S) : S ⊓ SubmoduleSystem.Sub.comap (q • (1 : Matrix ι ι ℤ)) ⊥ = ⊥ := by
+theorem inf_comap_smul_one_bot_eq_bot [DecidableEq ι] (h : T.LocSubmoduleCondition_2 q t S) : S ⊓ SubmoduleSystem.Sub.comap (q • (1 : Matrix ι ι ℤ)) ⊥ = ⊥ := by
   refine le_bot_iff.1 (sBound (T.inf_comap_mem_C _ S h.mem ⊥ (T.bot_mem' ι)) (T.bot_mem' ι) fun φ => ?_)
   have hB := (ho.pow ι).finrankEqSubmodule φ
   have hS := h.submoduleEqTop hB
@@ -98,7 +98,7 @@ theorem comapSubmodule_2 (h : T.LocSubmoduleCondition_2 q t S) (g : Matrix κ ι
     T.LocSubmoduleCondition_2 q t (S ⊓ B.comap g) := by
   classical
   exact ⟨T.inf_comap_mem_C g S h.mem B h'.mem, by
-    rw [comapEqSmul g (ho.comapEqBot_7 ((h.map g).submoduleEqTop h')), h.eq, h'.eq, comapIdentity_8 t g h.mem h'.mem]⟩
+    rw [comapEqSmul g (ho.inf_comap_smul_one_bot_eq_bot ((h.map g).submoduleEqTop h')), h.eq, h'.eq, comapIdentity_8 t g h.mem h'.mem]⟩
 theorem eval {A : Type} {U : A → T.Sub Unit} (hU : ∀ a, T.LocSubmoduleCondition_2 q t (U a)) (e : GenDirectSumSubmodulesMatrixSubCases ℤ A ι) :
     T.LocSubmoduleCondition_2 q t (e.eval U) := by
   induction e with

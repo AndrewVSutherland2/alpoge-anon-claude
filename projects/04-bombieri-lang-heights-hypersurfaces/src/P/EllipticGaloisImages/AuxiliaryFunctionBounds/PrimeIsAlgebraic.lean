@@ -45,7 +45,7 @@ theorem mulEqDiagonal_14 (t : ZMod p) (a : Fin 2 → ZMod p) (G : Matrix (Fin 2)
   ext i
   fin_cases i <;> simp [mulVec_diagonal]
 
-theorem existsEqOneOrSelfOfDvdDvdOfModEqZero (q : ℕ) (hq : q.Prime) (memComplSingletonIff : 20 ≤ q) : ∃ n s k, CorollariesCondition_3 q n s k := by
+theorem existsEqOneOrSelfOfDvdDvdOfModEqZero (q : ℕ) (hq : q.Prime) (argumentInProof_436 : 20 ≤ q) : ∃ n s k, CorollariesCondition_3 q n s k := by
   have h2 : q % 2 = 1 := by
     by_contra h
     have := hq.eq_one_or_self_of_dvd 2 (Nat.dvd_of_mod_eq_zero (by omega))

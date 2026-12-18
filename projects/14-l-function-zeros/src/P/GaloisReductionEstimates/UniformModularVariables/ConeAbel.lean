@@ -79,15 +79,15 @@ theorem coneInProof_32 (hW : ZeroFreeHalfPlane.IooCondition) {a b : σ → ℕ �
   have coeffIffRange : ∀ {Γ₁ Γ₂ : Type} [Fintype Γ₁] [Fintype Γ₂] {Z : MixedSampleSpace → Γ₁} {Z' : MixedSampleSpace → Γ₂}, Indep Z Z' →
       ∀ {x x' y : W.M.F}, ResidueGeometry.IsPolarToInvariants x → ResidueGeometry.IsPolarToInvariants x' → ResidueGeometry.IsPolarToInvariants (x ⊞₂ x') →
       ResidueGeometry.IsFixedByStabilizer Z x → ResidueGeometry.IsFixedByStabilizer Z x' → ResidueGeometry.IsFixedByStabilizer Z' y → (x ⊞₂ y) ⊞₂ x' = (x ⊞₂ x') ⊞₂ y := by
-    intro Γ₁ Γ₂ _ _ Z Z' hi x x' y hx hx' hxx fx fx' xEqZero
-    have := (distIdentity_2 hi hx hx' hxx fx fx' xEqZero (hLocIdentity_12 Z')).2.2
+    intro Γ₁ Γ₂ _ _ Z Z' hi x x' y hx hx' hxx fx fx' argumentInProof_444
+    have := (distIdentity_2 hi hx hx' hxx fx fx' argumentInProof_444 (hLocIdentity_12 Z')).2.2
     simpa only [RadialMetricAction.boxEqTop] using this
   have hSubmoduleIndep : ∀ {Γ₁ Γ₂ : Type} [Fintype Γ₁] [Fintype Γ₂] {Z : MixedSampleSpace → Γ₁} {Z' : MixedSampleSpace → Γ₂}, Indep Z Z' →
       ∀ {x y y' : W.M.F}, ResidueGeometry.IsPolarToInvariants x → ResidueGeometry.IsFixedByStabilizer Z x → ResidueGeometry.IsFixedByStabilizer Z' y →
       ResidueGeometry.IsFixedByStabilizer Z' y' → (x ⊞₂ y) ⊞₂ y' = x ⊞₂ (y ⊞₂ y') := by
-    intro Γ₁ Γ₂ _ _ Z Z' hi x y y' hx fx xEqZero closeInProof
+    intro Γ₁ Γ₂ _ _ Z Z' hi x y y' hx fx argumentInProof_444 closeInProof
     have hx0 : ResidueGeometry.IsPolarToInvariants (x ⊞₂ 0) := by rwa [RadialMetricAction.boxEqTop x]
-    have := (distIdentity_2 hi hx hMatrixConditionEqBy_16 hx0 fx (hLocIdentity_12 Z) xEqZero closeInProof).2.2
+    have := (distIdentity_2 hi hx hMatrixConditionEqBy_16 hx0 fx (hLocIdentity_12 Z) argumentInProof_444 closeInProof).2.2
     simpa only [RadialMetricAction.boxEqTop, RadialMetricAction.xIdentity] using this
   rw [iffHEIndepIff]
   intro T hT
@@ -150,7 +150,7 @@ theorem coneInProof_32 (hW : ZeroFreeHalfPlane.IooCondition) {a b : σ → ℕ �
   have hIndepIffIdentity_20 := (indepIff.mp hAbelIdentity_6).2.2
   have mvPolynomialPowerSeries : ∀ F : MixedSampleSpace → σ → ZMod (p ^ n), IsUniformLocal F → ResidueGeometry.IsFixedByStabilizer F (P F) := fun F hF => instProperSpaceMatrix.eqv.aevalEqU hF
   have ptsImage : ∀ F : MixedSampleSpace → σ → ZMod (p ^ n), IsUniformLocal F → ResidueGeometry.IsFixedByStabilizer F (M F) := fun F hF => powBoundInProof_57.eqv.aevalEqU hF
-  have submoduleZMod_2 : ∀ F : MixedSampleSpace → σ → ZMod (p ^ n), IsUniformLocal F → ResidueGeometry.IsFixedByStabilizer F (K • entropyFiltration W F) :=
+  have argumentInProof_439 : ∀ F : MixedSampleSpace → σ → ZMod (p ^ n), IsUniformLocal F → ResidueGeometry.IsFixedByStabilizer F (K • entropyFiltration W F) :=
     fun F hF => hLamEqLamSubmodule.eqv.aevalEqU hF
   have hEvalDistinctEqPull : ∀ F : MixedSampleSpace → σ → ZMod (p ^ n), IsUniformLocal F → ResidueGeometry.IsPolarToInvariants (P F) := fun F hF => instProperSpaceMatrix.isCentered F hF
   have iM : ∀ F : MixedSampleSpace → σ → ZMod (p ^ n), IsUniformLocal F → ResidueGeometry.IsPolarToInvariants (M F) := fun F hF => powBoundInProof_57.isCentered F hF
@@ -223,11 +223,11 @@ theorem coneInProof_32 (hW : ZeroFreeHalfPlane.IooCondition) {a b : σ → ℕ �
         rw [add_right_cancel h3, h2.1]
     have hF : entropyFiltration W (pairVariables B T) = entropyFiltration W (pairVariables T B') := by unfold entropyFiltration; rw [hkerImpl]
     have logHeightInProof_10 : entropyFiltration W (pairVariables T B') = entropyFiltration W T ⊞₂ entropyFiltration W B' := (entropyFiltration_pair_and_orthogonal_of_indep hIndepEqIndepIff_9).1
-    have conjInProof_25 : ResidueGeometry.IsFixedByStabilizer (pairVariables T R) (K • entropyFiltration W T) := (submoduleZMod_2 T hT).mono (arrGt (pairVariables T R) Prod.fst)
+    have conjInProof_25 : ResidueGeometry.IsFixedByStabilizer (pairVariables T R) (K • entropyFiltration W T) := (argumentInProof_439 T hT).mono (arrGt (pairVariables T R) Prod.fst)
     have n1 := distIdentity_2 hIndepIffIdentity_23 (hEvalDistinctEqPull T₀ hT₀) (fractionRingMvPolynomial_13 T hT) (ArithmeticProofFramework.PrimePowerModules.AddEquivToEquivTheory.topEqv instProperSpaceMatrix hLamEqLamSubmodule hAbelIdentity)
-      ((mvPolynomialPowerSeries T₀ hT₀).mono (arrGt (pairVariables T R) fun q => q.2 + q.1)) conjInProof_25 (mvPolynomialPowerSeries B' hB') (submoduleZMod_2 B' hB')
+      ((mvPolynomialPowerSeries T₀ hT₀).mono (arrGt (pairVariables T R) fun q => q.2 + q.1)) conjInProof_25 (mvPolynomialPowerSeries B' hB') (argumentInProof_439 B' hB')
     have n2Impl := distIdentity_2 hIndepIffIdentity_23 (hEvalDistinctEqPull R hR) (fractionRingMvPolynomial_13 T hT) (ArithmeticProofFramework.PrimePowerModules.AddEquivToEquivTheory.topEqv instProperSpaceMatrix hLamEqLamSubmodule hAbelIdentity_9)
-      ((mvPolynomialPowerSeries R hR).mono (arrGt (pairVariables T R) Prod.snd)) conjInProof_25 (mvPolynomialPowerSeries B' hB') (submoduleZMod_2 B' hB')
+      ((mvPolynomialPowerSeries R hR).mono (arrGt (pairVariables T R) Prod.snd)) conjInProof_25 (mvPolynomialPowerSeries B' hB') (argumentInProof_439 B' hB')
     have hsh : P T₀ ⊞₂ K • entropyFiltration W T = P R ⊞₂ K • entropyFiltration W T := addIdentity_10 instProperSpaceMatrix.eqv overInProof_24 hR hIndepEqIndepIff_17 id
     rw [hF, logHeightInProof_10, RadialMetricAction.boxIdentity, n1.2.2, n2Impl.2.2, hsh]
   obtain ⟨evalFinrankIdentity, topInProof_63, onePointInfty_2⟩ := IsUniformLocal.rangeIdentity hAbelIdentity_15 hIndepIffIdentity_20

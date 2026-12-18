@@ -32,7 +32,7 @@ theorem vEqAlgebraicIndependent {R : Subalgebra K F} [CharZero K] (hD : ∀ g �
   · rw [wt, div_eq_mul_inv (_ ^ 2), ← inv_pow, inv_div]
     exact mul_mem (r 0 1) (mul_mem (pow_mem (r 1 3) 2) (pow_mem (r 3 2) 3))
 
-variable (hvImpl : PlaceImpl K v) (ht : primrecSucc (v t) = 1) (hE : ∀ g ∈ v.valuationSubring, D g ∈ v.valuationSubring)
+variable (hvImpl : PlaceImpl K v) (ht : ValuationComplexes.ord (v t) = 1) (hE : ∀ g ∈ v.valuationSubring, D g ∈ v.valuationSubring)
   (hb : ∀ i, b i ≠ 0) (hκ : κ ∈ v.valuationSubring)
 
 include hE in
@@ -42,7 +42,7 @@ theorem subringIdentityMemValuationSubring {g : F} (h : v g = 1) : subringIdenti
 
 include hvImpl ht hE hb hκ
 omit [CharZero F] in
-theorem oneBound_108 (h2 : v (b 2 / b 3) = 1) (h : ∀ i, primrecSucc (v (b i / b 3)) = 0 ∨ 7 ≤ primrecSucc (v (b i / b 3))) :
+theorem oneBound_108 (h2 : v (b 2 / b 3) = 1) (h : ∀ i, ValuationComplexes.ord (v (b i / b 3)) = 0 ∨ 7 ≤ ValuationComplexes.ord (v (b i / b 3))) :
     v (arithmeticActionIdentity_3 D b κ) ≤ 1 := by
   have n := fun i => div_ne_zero (hb i) (hb 3)
   have p := fun i => valuationEqOne_2 (E := D) hvImpl ht hE (n i) (Int.toNat_of_nonneg (by have := h i; omega)).symm
@@ -52,7 +52,7 @@ theorem oneBound_108 (h2 : v (b 2 / b 3) = 1) (h : ∀ i, primrecSucc (v (b i / 
   have a : v (t * (oneMemPow D b + κ)) ≤ 1 := by
     rw [e, mul_add, mul_sub]
     exact (add_mem (sub_mem (p 0).2.2.2.1 (p 1).2.2.2.1) (mul_mem (p 0).1.le hκ) : _ ∈ v.valuationSubring)
-  have factorialBound : ∀ i, 7 ≤ primrecSucc (v (b i / b 3)) → v (b i / b 3) * v (oneMemPow D b + κ) ^ 7 ≤ 1 := fun i z => by
+  have factorialBound : ∀ i, 7 ≤ ValuationComplexes.ord (v (b i / b 3)) → v (b i / b 3) * v (oneMemPow D b + κ) ^ 7 ≤ 1 := fun i z => by
     rw [(p i).2.1]
     refine (mul_le_mul' (pow_le_pow_of_le_one zero_le' (p i).1.le (show 7 ≤ _ by omega)) le_rfl).trans ?_
     rw [← mul_pow, ← map_mul]
@@ -68,11 +68,11 @@ theorem oneBound_108 (h2 : v (b 2 / b 3) = 1) (h : ∀ i, primrecSucc (v (b i / 
     exact mul_le_one' (factorialBound 0 z0) (le 1)
 
 theorem algebraMapStrictBound_2 (h1 : v (b 1 / b 3) = 1) (h2 : v (b 2 / b 3) = 1)
-    (h : primrecSucc (v (b 0 / b 1)) = 0 ∨ 7 ≤ primrecSucc (v (b 0 / b 1))) : v (matrixInProof_9 D b κ) ≤ 1 ∧
-    (v (matrixInProof_9 D b κ) = 1 → primrecSucc (v (b 0 / b 1)) = 0 ∨ primrecSucc (v (b 0 / b 1)) = 8) ∧
-    (primrecSucc (v (b 0 / b 1)) = 8 → v (lam D b) = 1 → (∃ c : K, v (b 1 / b 3 - algebraMap K F c) < 1) →
+    (h : ValuationComplexes.ord (v (b 0 / b 1)) = 0 ∨ 7 ≤ ValuationComplexes.ord (v (b 0 / b 1))) : v (matrixInProof_9 D b κ) ≤ 1 ∧
+    (v (matrixInProof_9 D b κ) = 1 → ValuationComplexes.ord (v (b 0 / b 1)) = 0 ∨ ValuationComplexes.ord (v (b 0 / b 1)) = 8) ∧
+    (ValuationComplexes.ord (v (b 0 / b 1)) = 8 → v (lam D b) = 1 → (∃ c : K, v (b 1 / b 3 - algebraMap K F c) < 1) →
       v (ZcImpl D b 1 - erImpl D b κ - xNeZeroIsHomogeneousXNotMem D b) < v (xNeZeroIsHomogeneousXNotMem D b)) := by
-  obtain ⟨m, hm⟩ : ∃ m : ℕ, primrecSucc (v (b 0 / b 1)) = m := ⟨_, (Int.toNat_of_nonneg (by omega)).symm⟩
+  obtain ⟨m, hm⟩ : ∃ m : ℕ, ValuationComplexes.ord (v (b 0 / b 1)) = m := ⟨_, (Int.toNat_of_nonneg (by omega)).symm⟩
   have g0Impl := div_ne_zero (hb 0) (hb 1)
   have l : lam D b ∈ v.valuationSubring := subringIdentityMemValuationSubring hE h1
   have l' := hE _ l
@@ -94,11 +94,11 @@ theorem algebraMapStrictBound_2 (h1 : v (b 1 / b 3) = 1) (h2 : v (b 2 / b 3) = 1
   have s0 : s ≠ 0 := fun z => by simp [z] at d1
   have t0 : t ≠ 0 := fun z => by simp [z, primrecSuccEqZero] at ht
   have starIdentitySubEqAddNeg := (primrecSuccIff_2 hvImpl).1 hc.le
-  have s1 : primrecSucc (v s) = 1 := by
+  have s1 : ValuationComplexes.ord (v s) = 1 := by
     have p : v (t * subringIdentity D s) ≤ 1 := (valuationEqOne_2 (E := D) hvImpl ht hE s0 (Int.toNat_of_nonneg starIdentitySubEqAddNeg).symm).2.2.2.1
     rw [subringIdentity, map_mul, map_div₀, d1, mul_one_div, div_le_one₀ (zero_lt_iff.2 (v.ne_zero_iff.2 s0)),
       powBoundInProof_53 hvImpl t0 s0, ht] at p
-    have : primrecSucc (v s) ≠ 0 := fun z => hc.ne (oneIdentity_34 hvImpl s0 z)
+    have : ValuationComplexes.ord (v s) ≠ 0 := fun z => hc.ne (oneIdentity_34 hvImpl s0 z)
     omega
   have f1 : v (b 0 / b 1 / s ^ 8) = 1 :=
     valuationEqOne_15 (pow_ne_zero 8 s0) (by rw [map_pow]; exact (valuationEqOne_2 (E := D) hvImpl s1 hE g0Impl hm).2.1)

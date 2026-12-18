@@ -78,7 +78,7 @@ variable [W.IsDense]
 
 theorem elimStepConditionEq {I : Finset MixedAlphabetIndex} {x y : W.M.F} (hx : RenamingDisjointCondition I x) (hy : RenamingDisjointCondition I y) (c : ℝ≥0) :
     x ⊞₂ (y ⊞₂ c • negCoordinateFiltration W I) = x ⊞₂ y ⊞₂ c • negCoordinateFiltration W I :=
-  (RadialMetricAction.IdealIndRenameBindData.elimInProof (valueEqZero_12 (spanRangeEqZero I) c) ((submoduleSize_6 hx).stepCondition c) ((submoduleSize_6 hy).stepCondition c)).symm
+  (RadialMetricAction.ConePairingsCancelAt.elimInProof (valueEqZero_12 (spanRangeEqZero I) c) ((submoduleSize_6 hx).stepCondition c) ((submoduleSize_6 hy).stepCondition c)).symm
 
 theorem matrixConditionSpan_2 {x : ℕ → W.M.F} (hx : ∀ l, IsPolarToInvariants (x l) ∧ IsFixedByStabilizer (isHomogeneousIdentity ι (basisVec l : VectorModPow p m)) (x l)) (d : ℕ) :
     IsPolarToInvariants (boxSum (Finset.range d) x) ∧ IsFixedByStabilizer (submoduleSize (coordIndices (p ^ (m + 1)) ι d)) (boxSum (Finset.range d) x) :=

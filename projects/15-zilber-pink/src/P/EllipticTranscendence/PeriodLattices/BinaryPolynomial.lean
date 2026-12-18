@@ -186,7 +186,7 @@ def ModelSpecCondition : Prop := NumberFieldCondition_12 ∧ NumberFieldIndepCon
 def ModelSpecCondition_2 : Prop :=
   ∀ (n : ℕ) (V : MvPolynomialPolynomialConstBallData n), V.S.Nonempty →
     ∃ 𝓑 : Set (cardCharZero n), 𝓑.Finite ∧ (∀ β ∈ 𝓑, Over β V) ∧
-      ∃ valueEqZero_27 : Set (Fin n → ℂ), valueEqZero_27.Finite ∧ V.V ⊆ valueEqZero_27 ∪ ⋃ β ∈ 𝓑, ballInProof '' (β.β '' R)
+      ∃ argumentInProof_442 : Set (Fin n → ℂ), argumentInProof_442.Finite ∧ V.V ⊆ argumentInProof_442 ∪ ⋃ β ∈ 𝓑, ballInProof '' (β.β '' R)
 
 def SubgroupEquivBinaryPolynomial : Prop := subgroupEquiv_4 ∧ colIdentityMemValuationSubring ∧ PuiseuxRoots ∧ subIff ∧ ModelSpecCondition ∧ ModelSpecCondition_2
 

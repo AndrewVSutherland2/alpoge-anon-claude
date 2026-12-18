@@ -110,7 +110,7 @@ theorem matrixMatrixIdentity_3 {h η : ℝ} {m : ℕ} {Λ : Type} [Fintype Λ] {
   have hl2Impl : Real.log 2 ≤ 1 := by
     have := Real.log_two_lt_d9
     linarith
-  have hAlgebraMapNeZero : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+  have argumentInProof_405 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hc : (0 : ℝ) ≤ Fintype.card (Λ × Fin (m + 1)) := Nat.cast_nonneg _
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · have key : ∑ s ∈ Finset.range (m + 1), elimInrDep_3 η m f s * ((e' s : ℝ) - e s) =
@@ -127,7 +127,7 @@ theorem matrixMatrixIdentity_3 {h η : ℝ} {m : ℕ} {Λ : Type} [Fintype Λ] {
     rw [split]
     ring
   · have hs : 0 ≤ ∑ α : Λ × Fin (m + 1), MatrixInProof.wt (matrixInProof_106 m f α) η m 0 (logInProof_3 η) * (e α.2 : ℝ) * Real.log 2 :=
-      Finset.sum_nonneg fun α _ => mul_nonneg (mul_nonneg (hw α) (Nat.cast_nonneg _)) hAlgebraMapNeZero
+      Finset.sum_nonneg fun α _ => mul_nonneg (mul_nonneg (hw α) (Nat.cast_nonneg _)) argumentInProof_405
     unfold matrixMatrix_3
     have h1 := mul_nonneg hh hs
     have h2 := mul_nonneg (mul_nonneg hh hc) hE0

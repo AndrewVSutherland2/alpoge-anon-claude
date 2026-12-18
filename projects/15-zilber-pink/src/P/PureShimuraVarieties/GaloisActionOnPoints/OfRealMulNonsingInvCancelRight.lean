@@ -42,8 +42,8 @@ theorem cardBound (s : T.σ = .refl ℂ) (j : K.idealInProof_4 T k η θ) : ∀�
   filter_upwards [(tendsto_const_nhds.prodMk tendsto_id).eventually ((H.ofRealIdentity D K _ T.ok.2.2.1 _ T.ok.1 _ t).2.1 _
     self_mem_nhdsWithin), eventually_all.2 fun i => eventually_eventually_nhdsWithin.2 ((p _ _ _).1 (j i)).2,
     self_mem_nhdsWithin] with x a b hx
-  obtain ⟨d, d1, d2, -, mulLePow, -, valueEqZero_18⟩ := mk K H T T.ok.2.2.1 hx (a T.ok.2.2.1).1 (H.matrixIdentityEqToP D K T).1
-  exact ⟨d, d1, d2, fun i => valueEqZero_18 _ _ _ (differentiableAtGtTop H (B.2.2.1 i).1 (a T.ok.2.2.1).2) (b i), by rw [mulLePow]⟩
+  obtain ⟨d, d1, d2, -, mulLePow, -, argumentInProof_441⟩ := mk K H T T.ok.2.2.1 hx (a T.ok.2.2.1).1 (H.matrixIdentityEqToP D K T).1
+  exact ⟨d, d1, d2, fun i => argumentInProof_441 _ _ _ (differentiableAtGtTop H (B.2.2.1 i).1 (a T.ok.2.2.1).2) (b i), by rw [mulLePow]⟩
 theorem shift (subIdentity_4 : SubmoduleSpanCondition_4 D e) (a : Q K k e η θ h x) (b : Q K k e η θ h' x) (p : Q K k e η θ h y) : Q K k e η θ h' y := by
   obtain ⟨c, c1, c2, c3Impl, ofNatCond⟩ := a
   obtain ⟨d, d1, d2, d3, mulLePow⟩ := b

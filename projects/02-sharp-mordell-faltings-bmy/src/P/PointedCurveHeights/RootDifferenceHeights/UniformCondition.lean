@@ -21,14 +21,14 @@ theorem uniformCondition_4 : UniformCondition_2 := by
   refine ⟨((d : ℝ) + 1) ^ (d - 2) * max BtImpl 0 * (√cs * ch ^ (2 * d - 3)) * K ^ e, ?_⟩
   intro G L hG hsq hL x y H hxy hV0 hH
   set V := MvPolynomial.eval ![x, y] G with hVdef
-  obtain ⟨f, t, ht, rEqZero, hfd, hD0, hfsImpl, hfG⟩ := hch G L hG hsq hL
+  obtain ⟨f, t, ht, argumentInProof_438, hfd, hD0, hfsImpl, hfG⟩ := hch G L hG hsq hL
   have hcop : IsCoprime x (y - t * x) := by
     have := hxy.add_mul_left_right (-(t : ℤ))
     convert this using 1
     ring
   have hfVImpl : V = MvPolynomial.eval ![x, y - t * x] (f.homogenize d) := (hfG x y).symm
   have hT := hBt f hfd hD0 x (y - t * x) V hcop hfVImpl hV0
-  obtain ⟨hS1, -, hDb, -, -, hVbImpl⟩ := hcs f rEqZero hfd
+  obtain ⟨hS1, -, hDb, -, -, hVbImpl⟩ := hcs f argumentInProof_438 hfd
   set S := size f
   set D := f.discr
   set H1 : ℝ := max |(x : ℝ)| |((y - t * x : ℤ) : ℝ)| with expInProof_149

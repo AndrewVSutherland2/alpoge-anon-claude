@@ -24,25 +24,25 @@ include hℓ hG hG0Impl
 
 set_option linter.unusedSectionVars false
 
-theorem mBound_2 (hT : Integral T) (h0 : T ≠ 0) : isAlgClosedIsLocalRing F ℓ G T y ≤ F.val (labelledTensor T y) := by
+theorem mBound_2 (hT : Integral T) (h0 : T ≠ 0) : asymptoticSInfLog F ℓ G T y ≤ F.val (labelledTensor T y) := by
   have := Fact.mk hℓ
   refine ExpPolynomialCondition.mBound_2 hG0Impl ?_ h0 one_pos
   simpa [F.pow] using ExpPolynomialCondition.derivativeEqHahnSeries (F := F) (G := G) (y := y) (PadicNormCondition.mapNeZeroPowNeZero (ℓ := ℓ) (hT.finrankEqSubmodule 1))
 
-theorem impMonoSubset (h : MaxCondition S T) (h0 : S ≠ 0) : isAlgClosedIsLocalRing F ℓ G S y ≤ isAlgClosedIsLocalRing F ℓ G T y := by
+theorem impMonoSubset (h : MaxCondition S T) (h0 : S ≠ 0) : asymptoticSInfLog F ℓ G S y ≤ asymptoticSInfLog F ℓ G T y := by
   have := Fact.mk hℓ
   refine le_of_forall_gt_imp_ge_of_dense fun a ha => ?_
   obtain ⟨n, hn, hd⟩ := mulPos hG0Impl (h.finrankBound.lamNeZero h0) ha
   exact (hd.finrankBound_19 hG0Impl (h.finrankEqSubmodule n)).mBound_2 hG0Impl h0 hn
 
-theorem addBound_206 (hS : S ≠ 0) (hT : T ≠ 0) : isAlgClosedIsLocalRing F ℓ G (tensorKroneckerProduct S T) y ≤ isAlgClosedIsLocalRing F ℓ G S y + isAlgClosedIsLocalRing F ℓ G T y := by
+theorem addBound_206 (hS : S ≠ 0) (hT : T ≠ 0) : asymptoticSInfLog F ℓ G (tensorKroneckerProduct S T) y ≤ asymptoticSInfLog F ℓ G S y + asymptoticSInfLog F ℓ G T y := by
   have := Fact.mk hℓ
   refine le_add_of_forall_lt fun a ha b hb => ?_
   obtain ⟨n, hn, h1, h2⟩ :=
     ((eventually_gt_atTop 0).and ((atTopInProof_18 hG0Impl hS ha).and (atTopInProof_18 hG0Impl hT hb))).exists
   exact ExpPolynomialCondition.mBound_2 hG0Impl (mul_add (n : ℝ) a b ▸ (h1.kroneckerMapEqTrace hG0Impl h2).finrankBound_19 hG0Impl (ofIsomorphicEquiv_2 S T n).1) (valueNeZero_9 hS hT) hn
 
-theorem subringIdentity_3 (h0 : T ≠ 0) {n : ℕ} (hn : 0 < n) : isAlgClosedIsLocalRing F ℓ G (tensorPower n T) y = n * isAlgClosedIsLocalRing F ℓ G T y := by
+theorem subringIdentity_3 (h0 : T ≠ 0) {n : ℕ} (hn : 0 < n) : asymptoticSInfLog F ℓ G (tensorPower n T) y = n * asymptoticSInfLog F ℓ G T y := by
   have := Fact.mk hℓ
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   refine le_antisymm ?_ (le_of_forall_gt_imp_ge_of_dense fun a ha => ?_)
@@ -59,7 +59,7 @@ theorem subringIdentity_3 (h0 : T ≠ 0) {n : ℕ} (hn : 0 < n) : isAlgClosedIsL
     exact le_of_mul_le_mul_left this (by exact_mod_cast hm)
 
 private theorem padicValRatBound_2 (h0 : T ≠ 0) {c : ℚ} (hc : c ≠ 0) :
-    isAlgClosedIsLocalRing F ℓ G (c • T) y ≤ isAlgClosedIsLocalRing F ℓ G T y - padicValRat ℓ c := by
+    asymptoticSInfLog F ℓ G (c • T) y ≤ asymptoticSInfLog F ℓ G T y - padicValRat ℓ c := by
   have := Fact.mk hℓ
   rw [le_sub_iff_add_le]
   refine le_of_forall_gt_imp_ge_of_dense fun a ha => le_sub_iff_add_le.1 ?_
@@ -68,7 +68,7 @@ private theorem padicValRatBound_2 (h0 : T ≠ 0) {c : ℚ} (hc : c ≠ 0) :
   rw [show tensorPower n (c • T) = c ^ n • tensorPower n T from funext fun _ => by simp [tensorPower, prod_mul_distrib], mul_sub]
   simpa [padicValRat.pow] using hd.smul hG0Impl (c ^ n)
 
-theorem padicValRatIdentity_2 (h0 : T ≠ 0) {c : ℚ} (hc : c ≠ 0) : isAlgClosedIsLocalRing F ℓ G (c • T) y = isAlgClosedIsLocalRing F ℓ G T y - padicValRat ℓ c := by
+theorem padicValRatIdentity_2 (h0 : T ≠ 0) {c : ℚ} (hc : c ≠ 0) : asymptoticSInfLog F ℓ G (c • T) y = asymptoticSInfLog F ℓ G T y - padicValRat ℓ c := by
   have := Fact.mk hℓ
   refine le_antisymm (padicValRatBound_2 hℓ hG hG0Impl h0 hc) ?_
   have := padicValRatBound_2 hℓ hG hG0Impl (smul_ne_zero hc h0) (inv_ne_zero hc)
@@ -76,7 +76,7 @@ theorem padicValRatIdentity_2 (h0 : T ≠ 0) {c : ℚ} (hc : c ≠ 0) : isAlgClo
   linarith
 
 private theorem leOfForallGtImpGeOfDenseMulPosLe {A : ∀ v, X v → Y v → Polynomial ℤ} {e : ℕ} (h : CastRingHomCondition A e S T) (h0 : S ≠ 0) :
-    isAlgClosedIsLocalRing F ℓ G S y ≤ isAlgClosedIsLocalRing F ℓ G T y := by
+    asymptoticSInfLog F ℓ G S y ≤ asymptoticSInfLog F ℓ G T y := by
   have := Fact.mk hℓ
   refine le_of_forall_gt_imp_ge_of_dense fun a ha => ?_
   obtain ⟨n, hn, hd⟩ := mulPos hG0Impl (h.lamNeZero h0) ha
@@ -86,29 +86,29 @@ private theorem leOfForallGtImpGeOfDenseMulPosLe {A : ∀ v, X v → Y v → Pol
 
 theorem polynomialBound_2 (hT : Integral T) (h0 : T ≠ 0) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ n : ℕ in atTop, ∀ η : ℝ,
     ∃ (b : ℕ) (U : (∀ v, Fin n → Y v) → ℚ), Integral U ∧ (∀ x, ∃ k : ℤ, tensorPower n T x - U x = ℓ ^ b * k) ∧
-      n * (F.val (labelledTensor T y) - isAlgClosedIsLocalRing F ℓ G T y - ε) - η ≤ b ∧
+      n * (F.val (labelledTensor T y) - asymptoticSInfLog F ℓ G T y - ε) - η ≤ b ∧
       (U ≠ 0 → F.val (labelledTensor U y) ≤ n * F.val (labelledTensor T y) - η) := by
   have := Fact.mk hℓ
   filter_upwards [atTopInProof_18 (F := F) (ℓ := ℓ) (y := y) hG0Impl h0 (lt_add_of_pos_right _ hε)] with n hn η
   obtain ⟨b, U, hU, hc, hb, hvImpl⟩ :=
-    hn.polynomialBound_2 hG hG0Impl (hT.finrankEqSubmodule n) (n * (F.val (labelledTensor T y) - isAlgClosedIsLocalRing F ℓ G T y - ε) - η)
+    hn.polynomialBound_2 hG hG0Impl (hT.finrankEqSubmodule n) (n * (F.val (labelledTensor T y) - asymptoticSInfLog F ℓ G T y - ε) - η)
   exact ⟨b, U, hU, hc, hb, fun h => (hvImpl h).trans_eq (by ring)⟩
 
 private theorem polynomialBound_25 (hS : S ≠ 0) (hT : T ≠ 0) (hU : SInfDataProtectedConditionCondition U) :
-    isAlgClosedIsLocalRing F ℓ G (tensorKroneckerProduct S (tensorKroneckerProduct T U)) y ≤ isAlgClosedIsLocalRing F ℓ G (tensorKroneckerProduct S T) y + F.val (labelledTensor U y) :=
+    asymptoticSInfLog F ℓ G (tensorKroneckerProduct S (tensorKroneckerProduct T U)) y ≤ asymptoticSInfLog F ℓ G (tensorKroneckerProduct S T) y + F.val (labelledTensor U y) :=
   (impMonoSubset hℓ hG hG0Impl (ofIsomorphicEquiv_4 S T U).2 (valueNeZero_9 hS (valueNeZero_9 hT hU.lamNeZero))).trans
     ((addBound_206 hℓ hG hG0Impl (valueNeZero_9 hS hT) hU.lamNeZero).trans
       (add_le_add le_rfl (mBound_2 hℓ hG hG0Impl hU.valuationLeMul hU.lamNeZero)))
 
 omit hℓ hG hG0Impl in
-private theorem aBound_15 {a : ℝ} (h : ∀ z : SInfData V, a ≤ isAlgClosedIsLocalRing F ℓ G (tensorKroneckerProduct T z.evalEqSum) y - F.val (labelledTensor z.evalEqSum y)) :
+private theorem aBound_15 {a : ℝ} (h : ∀ z : SInfData V, a ≤ asymptoticSInfLog F ℓ G (tensorKroneckerProduct T z.evalEqSum) y - F.val (labelledTensor z.evalEqSum y)) :
     a ≤ sInfPolynomial F ℓ G T y :=
   le_csInf ⟨_, ⟨0, Fin.elim0, Fin.elim0⟩, rfl⟩ fun _ ⟨z, hz⟩ => hz ▸ h z
 
 private theorem polynomialLtS {ι : Type} [Fintype ι] (T : ι → (∀ v, X v) → ℚ) {s : ℝ}
     (h : ∀ i, T i ≠ 0 → sInfPolynomial F ℓ G (T i) y < s) :
-    ∃ w : SInfData V, ∀ i, T i ≠ 0 → isAlgClosedIsLocalRing F ℓ G (tensorKroneckerProduct (T i) w.evalEqSum) y - F.val (labelledTensor w.evalEqSum y) < s := by
-  let d (i : ι) (z : SInfData V) : ℝ := isAlgClosedIsLocalRing F ℓ G (tensorKroneckerProduct (T i) z.evalEqSum) y - F.val (labelledTensor z.evalEqSum y)
+    ∃ w : SInfData V, ∀ i, T i ≠ 0 → asymptoticSInfLog F ℓ G (tensorKroneckerProduct (T i) w.evalEqSum) y - F.val (labelledTensor w.evalEqSum y) < s := by
+  let d (i : ι) (z : SInfData V) : ℝ := asymptoticSInfLog F ℓ G (tensorKroneckerProduct (T i) z.evalEqSum) y - F.val (labelledTensor z.evalEqSum y)
   have hz (i : ι) : ∃ z : SInfData V, T i ≠ 0 → d i z < s := by
     by_contra hno
     push Not at hno
@@ -133,7 +133,7 @@ variable (ht : lamInProof F ℓ G y)
 include ht
 
 theorem polynomialBound_47 (h0 : T ≠ 0) (z : SInfData V) :
-    sInfPolynomial F ℓ G T y ≤ isAlgClosedIsLocalRing F ℓ G (tensorKroneckerProduct T z.evalEqSum) y - F.val (labelledTensor z.evalEqSum y) := by
+    sInfPolynomial F ℓ G T y ≤ asymptoticSInfLog F ℓ G (tensorKroneckerProduct T z.evalEqSum) y - F.val (labelledTensor z.evalEqSum y) := by
   obtain ⟨x, hx⟩ := Function.ne_iff.1 h0
   refine csInf_le ⟨-(padicValRat ℓ (T x) : ℝ), ?_⟩ ⟨z, rfl⟩
   rintro _ ⟨w, rfl⟩
@@ -143,7 +143,7 @@ theorem polynomialBound_47 (h0 : T ≠ 0) (z : SInfData V) :
   linarith [ht w]
 
 private theorem polynomialBound_38 (h0 : T ≠ 0) (hU : SInfDataProtectedConditionCondition U) :
-    sInfPolynomial F ℓ G T y ≤ isAlgClosedIsLocalRing F ℓ G (tensorKroneckerProduct T U) y - F.val (labelledTensor U y) := by
+    sInfPolynomial F ℓ G T y ≤ asymptoticSInfLog F ℓ G (tensorKroneckerProduct T U) y - F.val (labelledTensor U y) := by
   obtain ⟨w, hw⟩ := hU
   rw [← F.congr hw y]
   exact (polynomialBound_47 hℓ hG hG0Impl ht h0 w).trans
@@ -157,7 +157,7 @@ theorem polynomialBound_17 (hT : Integral T) (h0 : T ≠ 0) : sInfPolynomial F �
 
 theorem subIdentity_60 (h0 : T ≠ 0) : sInfPolynomial F ℓ G ((ℓ : ℚ) • T) y = sInfPolynomial F ℓ G T y - 1 := by
   have hc : (ℓ : ℚ) ≠ 0 := Nat.cast_ne_zero.2 hℓ.ne_zero
-  have key (z : SInfData V) : isAlgClosedIsLocalRing F ℓ G (tensorKroneckerProduct ((ℓ : ℚ) • T) z.evalEqSum) y = isAlgClosedIsLocalRing F ℓ G (tensorKroneckerProduct T z.evalEqSum) y - 1 := by
+  have key (z : SInfData V) : asymptoticSInfLog F ℓ G (tensorKroneckerProduct ((ℓ : ℚ) • T) z.evalEqSum) y = asymptoticSInfLog F ℓ G (tensorKroneckerProduct T z.evalEqSum) y - 1 := by
     rw [show tensorKroneckerProduct ((ℓ : ℚ) • T) z.evalEqSum = (ℓ : ℚ) • tensorKroneckerProduct T z.evalEqSum from funext fun _ => mul_assoc _ _ _,
       padicValRatIdentity_2 hℓ hG hG0Impl (valueNeZero_9 h0 z.valueNeZero_31) hc, padicValRat.self hℓ.one_lt, Int.cast_one]
   refine le_antisymm (le_sub_iff_add_le.2 (aBound_15 fun z => ?_)) (aBound_15 fun z => ?_)

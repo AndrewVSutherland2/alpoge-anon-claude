@@ -7,7 +7,7 @@ open FunctionFieldCurves
 theorem valDual (h1 : ValuationConditionRegularCondition) (h2 : LiftRegularCondition) (h3 : ValRegularCondition_2) (h4 : ValRegularCondition) (h5 : PointsSpanCondition) (h6Impl : PointsRegularCondition)
     (h7 : SystemLeadCondition_2) (h8Impl : ArithmeticLocCondition_2) (h9Impl : ValCondition_6) (h10Impl : TangentPointsCondition) (h11Impl : TangentPointsCondition_2) (h12 : TangentSmoothEtaleChartCondition)
     (h13 : PointsTangentCondition) (depCondition_6 : FamIndepCondition_3) (depInProof_131 : TangentDualConditionCondition) (expInProof_148 : DualConditionTangentCondition) (depInProof_132 : DualCondition_3) (memComplSingletonIff_4 : TruncCarrierModelConditionCondition) (memComplSingletonIff_6 : FamIndepCondition_2)
-    (memComplSingletonIff : PointsFrameConditionCondition_3) (h21 : PointsFrameConditionCondition_2) (memComplSingletonIff_2 : DifferentialBasisDetHeightOfSteps) (h23 : PointsFrameConditionCondition) (zModCastHom_3 : SchemeCondition) (memComplSingletonIff_5 : FinrankConditionCutOutInWeight_3) (memComplSingletonIff_7 : RegularValCondition)
+    (argumentInProof_436 : PointsFrameConditionCondition_3) (h21 : PointsFrameConditionCondition_2) (memComplSingletonIff_2 : DifferentialBasisDetHeightOfSteps) (h23 : PointsFrameConditionCondition) (zModCastHom_3 : SchemeCondition) (memComplSingletonIff_5 : FinrankConditionCutOutInWeight_3) (memComplSingletonIff_7 : RegularValCondition)
     (memComplSingletonIff_3 : BirationalLiftConditionCondition) (pointsInProof_14 : FinrankConditionMvPolynomial) (pointsInProof_17 : AppendCondition) (hPowBound_74 : BoundedDegreeCondition_6) (h31 : MvPolynomialCardCarrierCondition) (h32 : LiftCountCondition_2)
     (famCondition_2 : FamCondition) (ltTransPolynomialIdentityLt : InterCondition) (dualCondition_5 : DualCondition_4) (pointsInProof_13 : DistConditionCondition_2) (pointsInProof_16 : HeightTransferCondition_5) (coreCondition_54 : CoreCondition_3)
     (pointsInProof_15 : FrameConditionCondition_2) :
@@ -31,7 +31,7 @@ theorem valDual (h1 : ValuationConditionRegularCondition) (h2 : LiftRegularCondi
   have inner' : ValuationBoundUltrafilterCarrier := depInProof_132 t s hPoints_7 cInProof hAlgebraMapIdentity_38 hPoints_6
   have hPoints_9 : ExtIsNonarchimedeanCondition := memComplSingletonIff_4 v.valuationInProof_4 p
   have hPoints_2 : SubTranscendentalCondition := memComplSingletonIff_6 p hPoints_9
-  have hPoints_10 : ToMultisetCondition := memComplSingletonIff p hPoints_9
+  have hPoints_10 : ToMultisetCondition := argumentInProof_436 p hPoints_9
   have hPoints_8 : AbsoluteValuePlaceCondition := h21 k.aevalEqAlgebraMap v.cardIffValuationIdentity t.mvPolynomialIffEval
   have level' : GenElimCondition := memComplSingletonIff_2 t s hPoints_5 hPoints_7 hPoints_8
   have hPointsIdentity_5 : FrameCondition_5 := h23 p t.mvPolynomialIffEval points' hPoints_5 hPoints_9 hPoints_10 hPoints_8 level'
@@ -45,7 +45,7 @@ theorem valDual (h1 : ValuationConditionRegularCondition) (h2 : LiftRegularCondi
   have up' : mvPolynomialInProof_6 := h31 k.aevalEqAlgebraMap s hDimensionIdentity_32
   have mkHu_2 : AlgOfSizeQuotOfSizeCondition := h32 s hDimensionIdentity_32 down'
   have close' : PrimeAlgebraicNumbersPadicAlgClMul := famCondition_2 t s points' hPoints_5 hPoints_7 down'
-  have start' : GenusBoxCondition := ltTransPolynomialIdentityLt p t s first' down' mkHu_2 close'
+  have start' : ExistsBoundedFrame := ltTransPolynomialIdentityLt p t s first' down' mkHu_2 close'
   have hPoints_13 : CharZeroIsAlgClosedCondition_9 := dualCondition_5 s hPoints_5 hIsIntegrallyClosedIdentity
   have hPointsIdentity : SupportMonomialCondition := pointsInProof_13 l.1 s points' hPoints_5 hIsIntegrallyClosedIdentity
   have hInnerIdentity : SubmoduleSubgroupEquivCondition := pointsInProof_16 p s cInProof hPoints_6 inner' hPoints_2 upper' up' hPoints_13 hPointsIdentity

@@ -128,7 +128,7 @@ theorem baseThreePos_2 (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv :
   intro oneLtValuation tendstoGtCoeff hk hz isHomogeneousIdentity D cr
   have b := ((S.C D).base 3 three_pos dvd_rfl).1
   obtain ⟨G, f2, f3Impl⟩ := isHomogeneousIdentity D
-  obtain ⟨w, -, ⟨-, finsuppStrictBound, subringInProof_505⟩, -⟩ := f2 3 _ _ _ b
+  obtain ⟨w, -, ⟨-, argumentInProof_399, subringInProof_505⟩, -⟩ := f2 3 _ _ _ b
   choose cc hc using fun e => sMemEval tendstoGtCoeff hz e (Fintype.card (Fin ((S.C D).r 3) ⊕ Fin ((S.C D).r 3))) (w + w) w
   obtain ⟨C, hC⟩ := submoduleEqTop cc D.n
   obtain ⟨c2, oneLtValuation⟩ := oneLtValuation D
@@ -153,7 +153,7 @@ theorem baseThreePos_2 (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv :
     (fun x => Sum.elim (fun i => θ x i * (θ (aevalIff_2 δ x) i₁ / D.castGt (InvariantKernel.matrixInProof_8 δ) x ^ w)) fun i => θ x i₀ * (θ (aevalIff_2 δ x) i / D.castGt (InvariantKernel.matrixInProof_8 δ) x ^ w))
     (fun x => Sum.elim (SiegelModularVarieties.F.totalDegreeEqAeval θ i₀ x) (SiegelModularVarieties.F.totalDegreeEqAeval θ i₁ (aevalIff_2 δ x))) q T (2 * (T + (T + (T + (T + 2) ^ C + 2) ^ c2) + 2) ^ c3Impl) rfl (G _)
     ⟨⟨y, o.1, (sub_self y).symm ▸ zero_mem _⟩, fun _ _ f a g a' => (addBound_3 D V y o).2.2.2.2.2.2.2.1 f g a.1.1 a'.1.1⟩
-    (arithmeticInProof_99 dl dvd_rfl (by omega)) finsuppStrictBound (fun i => g1 _) (BallDifferentiableOnCondition.mul (G _) (g1 i₀) (g2 i₁) rfl)
+    (arithmeticInProof_99 dl dvd_rfl (by omega)) argumentInProof_399 (fun i => g1 _) (BallDifferentiableOnCondition.mul (G _) (g1 i₀) (g2 i₁) rfl)
     (Sum.forall.2 ⟨fun i => BallDifferentiableOnCondition.mul (G _) (g1 i) (g2 i₁) rfl, fun i => BallDifferentiableOnCondition.mul (G _) (g1 i₀) (g2 i) rfl⟩) (fun x n => by
       have n1 := left_ne_zero_of_mul n
       have n2Impl := (div_ne_zero_iff.1 (right_ne_zero_of_mul n)).1

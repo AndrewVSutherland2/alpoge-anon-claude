@@ -29,16 +29,16 @@ def SubMembershipCondition_2 : Prop := FinrankConditionDimCondition fun D C M R 
 def FrameIntermediateFieldCondition : Prop := ∀ F, SubmoduleCompletionPairIdentityData F → SubringCharZeroCondition_4 F → SubMembershipCondition_2 (casesZero F)
 def AlgebraicNumbersIsAlgebraicCondition : Prop := FinrankConditionDimCondition fun D C M R => ∃ a ≤ F R, ∃ (r : ℕ) (θ' : Fin r → FrameMatrix D.L D.y₀ → ℂ) (ζ' : ℂ),
   C.ζ M ∈ IntermediateField.adjoin ℚ {ζ'} ∧ ModelInProof D.L D.y₀ θ' M (F R) ζ' ∧ PureShimuraBounds.F.subgroupInProof D (C.θ M) θ' ζ' a
-def PtsCardCarrierCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ pts L, ∀ J' ∈ hermitianDomain L J, (∀ Γ s c, (Index L J Γ s → Index L J' Γ s) ∧
-  (OptimalBound L J' Γ c → OptimalBound L J Γ c)) ∧ ∀ M R r (θ' : Fin r → FrameMatrix L J' → ℂ) ζ c k, ModelInProof L J' θ' M R ζ → NumberFieldFinrankCondition_5 L J' θ' M ζ c k →
-    ∃ θ : Fin r → FrameMatrix L J → ℂ, ModelInProof L J θ M R ζ ∧ NumberFieldFinrankCondition_5 L J θ M ζ c k
+def PtsCardCarrierCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ periodPoints L, ∀ J' ∈ hermitianDomain L J, (∀ Γ s c, (Index L J Γ s → Index L J' Γ s) ∧
+  (OptimalBound L J' Γ c → OptimalBound L J Γ c)) ∧ ∀ M R r (θ' : Fin r → FrameMatrix L J' → ℂ) ζ c k, ModelInProof L J' θ' M R ζ → OptimalBoundsOverFGFields L J' θ' M ζ c k →
+    ∃ θ : Fin r → FrameMatrix L J → ℂ, ModelInProof L J θ M R ζ ∧ OptimalBoundsOverFGFields L J θ M ζ c k
 structure ContainsSpecialLinearAckMinpolyData : Prop where
   grImpl : SubmoduleCompletionPairIdentityData F ∧ ∀ R, IsLarge R → F R ≤ ack 18 R
   minpolyIdentity : GeneralTypeCardCondition subfieldInProof_4
   y0Impl : ContainsSpecialLinearPtsCondition F
   existsMvPolynomialIdeal : SubmoduleFilterCondition F
   ofRealIdentity : SubMembershipCondition_2 F
-def ExplicitConstantsFormCondition : Prop := PureShimuraBounds.F.IntermediateFieldAdjoinCondition_6 → PureShimuraBounds.F.SequenceOfBlowupsSubmoduleCondition → PtsCardCarrierCondition → ∀ F, ContainsSpecialLinearAckMinpolyData F → AlgebraicNumbersIsAlgebraicCondition F → ComputableNumberFieldCondition ∧ ForAllDataFrameCondition_3
+def ExplicitConstantsFormCondition : Prop := PureShimuraBounds.F.IntermediateFieldAdjoinCondition_6 → PureShimuraBounds.F.SequenceOfBlowupsSubmoduleCondition → PtsCardCarrierCondition → ∀ F, ContainsSpecialLinearAckMinpolyData F → AlgebraicNumbersIsAlgebraicCondition F → BoundedModelAndOptimalBounds ∧ ForAllDataFrameCondition_3
 def ExplicitConstantsFormCondition_4 : Prop := PureShimuraBounds.F.IntermediateFieldAdjoinCondition_6 → PureShimuraBounds.F.SequenceOfBlowupsSubmoduleCondition → PureShimuraBounds.F.SubMembershipCondition_2 → PureShimuraBounds.F.AlgebraicNumbersIsAlgebraicCondition → (∃ S, PureShimura.ToRCondition S) → PderivDivisibilityCondition → ExplicitConstantsFormImpl
 
 end PureShimuraBounds

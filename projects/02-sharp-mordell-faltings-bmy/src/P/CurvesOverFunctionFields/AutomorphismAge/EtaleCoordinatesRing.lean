@@ -98,12 +98,12 @@ theorem redIff {i : S.ι} {f : F} (hf : M.v i f ≤ 1) : M.v i f = 1 ↔ M.red i
   exact ⟨fun e => e.ge, fun e => le_antisymm hf e⟩
 
 theorem redIdentity_2 {i : S.ι} {f : F} (hf : M.v i f = 1) : M.red i f⁻¹ = (M.red i f)⁻¹ := by
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp at hf
   have hi : M.v i f⁻¹ = 1 := by rw [map_inv₀, hf, inv_one]
   have h1 := h.polynomialIdentityIdentity i f f⁻¹ hf.le hi.le
-  rw [mul_inv_cancel₀ rEqZero, h.redEqOne i] at h1
+  rw [mul_inv_cancel₀ argumentInProof_438, h.redEqOne i] at h1
   exact (eq_inv_of_mul_eq_one_right h1.symm)
 
 theorem redIdentity_3 {i : S.ι} {f g : F} (hf : M.v i f ≤ 1) (hg : M.v i g = 1) :

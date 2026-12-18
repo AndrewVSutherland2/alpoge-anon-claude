@@ -109,7 +109,7 @@ private theorem algOfSize_8 {τ K : Type} [CommRing K] {g g' : ℕ} {w : τ → 
   obtain ⟨H, hH0, boundedDegree_138, hHt⟩ := hx
   exact ⟨H, hH0, (boundedDegree_2 _ ℤ _ _ H H).1 h boundedDegree_138, hHt⟩
 
-theorem inrLeLog {G : ℕ → ℕ} (filterInProof_55 : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (S : UltrafilterTendstoTendstoCharZero) (g : ℕ)
+theorem inrLeLog {G : ℕ → ℕ} (filterInProof_55 : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (S : UltrafilterTendstoTendstoCharZero) (g : ℕ)
     (θ : S.k) (hS : S.GenCardCondition g θ) (C : Type) [Field C] [CharZero C] [Algebra S.k C] [Algebra S.E C]
     [IsScalarTower S.k S.E C] (N p : ℕ) (n : Fin N → ℕ) (o : Fin N → Fin (S.r + 1))
     (y : Fin N × Fin (S.r + 1) → C) (lam : Fin p × Fin S.ω.g → S.E) (w : Derivation S.E C C → Fin p → C)
@@ -175,7 +175,7 @@ theorem inrLeLog {G : ℕ → ℕ} (filterInProof_55 : ValuationCondition G) (hT
   let E : FieldCharZeroCharZeroQuotData := { K := P.K, τ := Fin T₀.card, y := P.x ∘ cardInProof_19 T₀, indep := logHeightInProof_8.2.1 }
   set g₃ := G^[4] g' with hmonoInProof_3
   set 𝒢 : Finset P.K := hCard_12 ∪ hHBcardLam ∪ Finset.univ.image f ∪ {(f 0)⁻¹} with univImage_49
-  have rEqZero : f 0 ≠ 0 := hJ0Impl
+  have argumentInProof_438 : f 0 ≠ 0 := hJ0Impl
   have valuationCondition_94 : Field.FormsNcardCondition g₃ E.y 𝒢 := by
     have hHmono_3 : G g' ≤ g₃ := hle 1 4 g' (by norm_num)
     refine ⟨?_, ?_⟩
@@ -282,7 +282,7 @@ theorem inrLeLog {G : ℕ → ℕ} (filterInProof_55 : ValuationCondition G) (hT
       refine mul_ne_zero (mul_ne_zero hHmono_28 ?_) ?_
       · split_ifs with hq
         · simp
-        · rw [← (hpq 0).2]; exact mul_ne_zero hq rEqZero
+        · rw [← (hpq 0).2]; exact mul_ne_zero hq argumentInProof_438
       · exact fun h0 => hExpIdentityIdentity_3 (P.x ∘ cardInProof_19 T₀) logHeightInProof_8.2.1 ((aeval_rename _ _ _).symm.trans h0)
     exact fun h0 => hxW (Subtype.ext ((aevalIdentity_717 W h').symm.trans h0))
   · intro F _ _ x hx hxh T hTi
@@ -315,7 +315,7 @@ theorem inrLeLog {G : ℕ → ℕ} (filterInProof_55 : ValuationCondition G) (hT
       exact Finset.mem_union_left _ (Finset.mem_union_right _ (Finset.mem_image_of_mem f (Finset.mem_univ s))))
     have hZeroLeLogHeight_2 : f 0 ∈ z.A := hfA 0
     have hMemUnionRightIdentity_4 : (f 0)⁻¹ ∈ z.A := hHbmax _ (by rw [univImage_49]; exact Finset.mem_union_right _ (Finset.mem_singleton_self _))
-    have hHmono_4 : z.val (f 0) ≠ 0 := (CorollariesLogCotangentCondition_19.eqOrNeInvZeroEq z hZeroLeLogHeight_2 hMemUnionRightIdentity_4 rEqZero).1
+    have hHmono_4 : z.val (f 0) ≠ 0 := (CorollariesLogCotangentCondition_19.eqOrNeInvZeroEq z hZeroLeLogHeight_2 hMemUnionRightIdentity_4 argumentInProof_438).1
     have hint : ∀ v ∉ T, ∃ j, GCondition_3 S.ω.Λ v fun l => z.val (valuationIdentity_4 S θ lam y j l) := by
       intro v hvImpl
       obtain ⟨j, hj⟩ := hTi v hvImpl

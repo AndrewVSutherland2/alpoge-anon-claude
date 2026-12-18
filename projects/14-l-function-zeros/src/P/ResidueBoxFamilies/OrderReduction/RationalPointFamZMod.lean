@@ -108,7 +108,7 @@ theorem rationalPointRestrict_2 {S S₁ δ : ℝ} (hr : ParWidthFactorialBoundTe
   rw [show restrictImpl ρ q' y = push (famZMod_5 ρ q' y) from rfl, pushIdentity _ X U evalInProof_31]
   obtain ⟨h1, hDetFinThree, hS, hValueNonneg, hinv, hl1Impl, -⟩ := hr.logEqExp
   have hδ1 := hr.hOneBound
-  have differentiableOnEqExp := hr.logBound_7
+  have argumentInProof_397 := hr.logBound_7
   have h4 := hr.logBound_207
   have h5 := hr.logBound_467
   have hS₁ := hr.hPowBound_6
@@ -142,7 +142,7 @@ theorem rationalPointFamZMod_4 {S S₁ δ : ℝ} (hr : ParWidthFactorialBoundTes
   rw [show famZMod_2 θ q' y = push (toExtLeMatrix 2 Prod.fst Prod.snd (famZMod_7 θ q' y)) from rfl, pushIdentity _ X U evalInProof_31]
   obtain ⟨h1, hDetFinThree, hS, hValueNonneg, hinv, hl1Impl, -⟩ := hr.logEqExp
   have hδ1 := hr.hOneBound
-  have differentiableOnEqExp := hr.logBound_7
+  have argumentInProof_397 := hr.logBound_7
   have h4 := hr.logBound_207
   have h5 := hr.logBound_467
   have hS₁ := hr.hPowBound_6

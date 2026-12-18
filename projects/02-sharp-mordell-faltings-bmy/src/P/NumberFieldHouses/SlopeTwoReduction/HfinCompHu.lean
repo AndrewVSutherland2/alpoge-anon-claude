@@ -87,15 +87,15 @@ theorem hfinCompHu : ArithmeticFlatCondition_10 := by
   have hB1 : 1 ≤ finrankExp F * Real.exp A := by
     have : 1 ≤ Real.exp A := Real.one_le_exp hA
     nlinarith
-  have differentiableOnEqExp : Real.log (finrankExp F * Real.exp A) ≤ varLocalHeight u + Fintype.card Φ * b + Real.log (3 * finrankExp F) := by
+  have argumentInProof_397 : Real.log (finrankExp F * Real.exp A) ≤ varLocalHeight u + Fintype.card Φ * b + Real.log (3 * finrankExp F) := by
     rw [Real.log_mul hμ.ne' (Real.exp_pos _).ne', Real.log_exp]
     have : Real.log (finrankExp F) ≤ Real.log (3 * finrankExp F) := Real.log_le_log hμ (by linarith)
     linarith
   have complexInProof_7 : ∀ w, rangeFilter w ≤ Real.exp A := fun w => Real.exp_le_exp.mpr (by linarith [hs w])
   refine ⟨c, ?_, fun f => ?_⟩
-  · refine (logBound_21 hB1 (houseLeB fun w => ?_)).trans differentiableOnEqExp
+  · refine (logBound_21 hB1 (houseLeB fun w => ?_)).trans argumentInProof_397
     exact (hw w).trans (mul_le_mul_of_nonneg_left (complexInProof_7 w) hμ.le)
-  · refine (logBound_21 hB1 (houseLeB fun w => ?_)).trans differentiableOnEqExp
+  · refine (logBound_21 hB1 (houseLeB fun w => ?_)).trans argumentInProof_397
     have e : ((a * y f : 𝓞 F) : F) = (a : F) * (y f : F) := by push_cast; ring
     rw [e, map_mul]
     have hy0 : 0 ≤ w (y f : F) := AbsoluteValue.nonneg _ _

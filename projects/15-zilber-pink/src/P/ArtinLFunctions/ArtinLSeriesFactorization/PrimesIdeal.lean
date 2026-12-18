@@ -1,7 +1,7 @@
 module
 
 public import P.GaloisPrimeEstimates.FrobeniusPrimeSums.FrobeniusWeight
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.DedekindZetaEqIdeal
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.DedekindZetaEqTsumAbsNormCpowNeg
 
 @[expose] public section
 

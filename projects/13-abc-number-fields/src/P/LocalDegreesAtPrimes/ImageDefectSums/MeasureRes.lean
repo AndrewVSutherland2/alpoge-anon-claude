@@ -32,8 +32,8 @@ end SupportMonomialBelowCondition
 
 open SupportMonomialBelowCondition in
 theorem primesCastNonneg (l1 : PrimesSupportMonomialCondition_4) : SupportMonomialBelowCondition := by
-  intro A y z R _ xEqZero subringInProof_8 hy hz
-  have hPrimesIdentity_3 := fun (P : Nat.Primes) (s : Finset (A.idealMvPowerSeries →+* WittVectorSubfieldCarrier P)) => l1 A y z R P s xEqZero subringInProof_8 hy hz
+  intro A y z R _ argumentInProof_444 subringInProof_8 hy hz
+  have hPrimesIdentity_3 := fun (P : Nat.Primes) (s : Finset (A.idealMvPowerSeries →+* WittVectorSubfieldCarrier P)) => l1 A y z R P s argumentInProof_444 subringInProof_8 hy hz
   have hR : (0 : ℝ) ≤ R := Nat.cast_nonneg R
   refine ⟨⟨fun P => sq_nonneg _, fun P s => ?_⟩, ⟨fun P => sub_nonneg.2 (A.matrixBound_4 P y z), fun P s => ?_⟩⟩
   · calc ∑ τ ∈ s, dist (A.resInProof ⟨P, τ⟩ (y ⊞₂ z)) (A.resInProof ⟨P, τ⟩ y ⊞₂ A.resInProof ⟨P, τ⟩ z) ^ 2

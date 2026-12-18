@@ -28,14 +28,14 @@ open HwxValNegTheory CiSupLeHasFiniteMulSupportTheory
 theorem algRel : ArithmeticCondition_361 := by
   intro mvPolynomialIffValuation algRel_2 alg rel affineHeightBound_3 k K _ _ _ _ Y Δ p m e τ f q c hk hSLeUniv hc hq
   classical
-  have rEqZero : f 0 ≠ 0 := valueNeZero_515 hSLeUniv
+  have argumentInProof_438 : f 0 ≠ 0 := valueNeZero_515 hSLeUniv
   obtain ⟨r, t, ht⟩ := existsIsTranscendenceBasis_4 hk
   obtain ⟨submoduleCompletion, EvalEvalCondition, hG0Impl, hrel⟩ := rel k K Y Δ p m r τ f t hk ht hSLeUniv
   let toAffinePoint_51 : Finset K := submoduleCompletion ∪ submoduleCompletion.image (·⁻¹) ∪ EvalEvalCondition ∪ Finset.univ.image (fun i => (Y.x i)⁻¹)
   obtain ⟨submonoidInProof, g1, hG1Impl, hSubmonoid_4, hptImpl⟩ := algRel_2 k K Y toAffinePoint_51
   refine ⟨submonoidInProof * q 0, g1 + e, hG1Impl.mul (hq 0).1, ?_, ?_⟩
   · rw [map_mul, (hq 0).2]
-    exact mul_ne_zero hSubmonoid_4 (mul_ne_zero hc rEqZero)
+    exact mul_ne_zero hSubmonoid_4 (mul_ne_zero hc argumentInProof_438)
   intro F _ _ T hF
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap k F).injective
   have hAevalEqDerivation := intermediateFieldInProof_51 hk hF

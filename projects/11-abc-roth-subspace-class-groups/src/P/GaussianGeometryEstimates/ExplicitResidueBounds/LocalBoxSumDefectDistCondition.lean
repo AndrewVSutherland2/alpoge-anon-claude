@@ -17,11 +17,11 @@ def LocalBoxSumDefectDistCondition : Prop :=
 theorem hyPrimes : LocalBoxSumDefectDistCondition := by
   intro A d n S y y' hy hy'
   classical
-  obtain ⟨xEqZero, ly, hDy⟩ := hy
+  obtain ⟨argumentInProof_444, ly, hDy⟩ := hy
   obtain ⟨closeInProof, hHy_3, hAevalIdentity_51⟩ := hy'
   set B : Finset Nat.Primes := S.idealNeZero.filter fun P => S.η < A.localBoxSumDefect P y y'
-  have hsum := BoundedDegreeCondition.localBoxSumDefectLePow d S.finrankFinrankPos_2 S.hOneLeDimCondition xEqZero closeInProof ly hHy_3 B
-  have hD0 := d.valueNonneg_4 (xEqZero.box closeInProof)
+  have hsum := BoundedDegreeCondition.localBoxSumDefectLePow d S.finrankFinrankPos_2 S.hOneLeDimCondition argumentInProof_444 closeInProof ly hHy_3 B
+  have hD0 := d.valueNonneg_4 (argumentInProof_444.box closeInProof)
   have hη := S.hValuePos_2
   have hcard : (B.card : ℝ) * (S.η / 2) ≤ ∑ P ∈ B, A.localBoxSumDefect P y y' * Real.log P := by
     rw [← nsmul_eq_mul]
@@ -34,7 +34,7 @@ theorem hyPrimes : LocalBoxSumDefectDistCondition := by
     rw [le_div_iff₀ hη]
     nlinarith
   have hc : A.localBoxSumDefect P y y' ≤ S.η := not_lt.1 fun h => logHeightInProof_8 (Finset.mem_filter.2 ⟨hP, h⟩)
-  obtain ⟨h1, h2⟩ := d.distLeLocalBoxSumDefect one_pos xEqZero closeInProof (supportMonomialIff.2 ly) (supportMonomialIff.2 hHy_3) P
+  obtain ⟨h1, h2⟩ := d.distLeLocalBoxSumDefect one_pos argumentInProof_444 closeInProof (supportMonomialIff.2 ly) (supportMonomialIff.2 hHy_3) P
   have c0 := ArithmeticGaussianGeometry.localBoxSumDefectNonneg P y y'
   have hSumEqDivLeIff : 0 ≤ 8 * (S.dimCondition : ℝ) * S.η := by positivity
   have htrImpl : S.dimCondition_2 ^ 2 = 8 * (S.dimCondition : ℝ) * S.η := Real.sq_sqrt hSumEqDivLeIff

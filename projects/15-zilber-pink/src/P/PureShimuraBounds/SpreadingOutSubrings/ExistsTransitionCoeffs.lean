@@ -57,7 +57,7 @@ theorem replaceLead (en : M.GeneralPositionMatrixCondition F) (subInProof_11 : M
     (P := map (algebraMap AlgebraicNumbersImpl ℂ) (P i)) (Q := C ((1 : ℤ) : ℂ)) ⟨(Finset.sup_mono (support_map_subset _ _)).trans (p1 i).1, fun α => by
       rw [coeff_map]; exact K.P.algebraMapIff_2 _ ((p1 i).2 α)⟩ (matrixMvPolynomial_4 (subringInProof_14 (Int.ofNat_le.2 (K.P.starIdentity m0.1 (k := 1))) (K.P.starIdentity m0.1))) (by simp)
         (by rw [eval_C, Int.cast_one, mul_one, eval_map, comp_aeval_apply]; rfl)) (powBoundInProof_5 g (n := 9) (by omega) R)
-  have G := subInProof_11 T m _ (modelInProof_7 m0 ((monoMvPolynomial g m0.1).up (i := 0) (j := 11))) (ι ⊕ ι) (Sum.elim (fun i => aeval m.z (P i)) u) (subgroupEquivEval _ _ _) fun i =>
+  have G := subInProof_11 T m _ (modelInProof_7 m0 ((monoMvPolynomial g m0.1).up (i := 0) (j := 11))) (ι ⊕ ι) (Sum.elim (fun i => aeval m.z (P i)) u) (le_seq_of_le _ _ _) fun i =>
     impImpLeft ((en T m _ (modelInProof_7 m0 ((monoMvPolynomial g m0.1).up (i := 0) (j := 10))) _).1 ξ gp.1 (by
       cases i with
       | inl i => exact impAevalIff (t i) (monoMvPolynomial g m0.1).up

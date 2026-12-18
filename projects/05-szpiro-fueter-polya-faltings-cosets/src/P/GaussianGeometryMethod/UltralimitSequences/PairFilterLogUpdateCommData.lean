@@ -10,7 +10,7 @@ open scoped NNReal BigOperators
 namespace ArithmeticProofFramework.Ultralimits.UltrafilterLamPlaceClsData
 open Function (update update_self update_of_ne update_idem update_comm)
 
-variable {R : UltrafilterFilterAtTopUniformOnData} {ρ : Type} [Fintype ρ] [DecidableEq ρ] {V : ρ → submoduleProjectiveVarieties} {z : ρ → ℕ → ℝ}
+variable {R : UltrafilterFilterAtTopUniformOnData} {ρ : Type} [Fintype ρ] [DecidableEq ρ] {V : ρ → IntVariableSeq} {z : ρ → ℕ → ℝ}
 
 theorem updateGtAdd (h : R.LocMeasureCondition_2 V z) (α : ρ) (f : ℕ → (ρ → ℤ) → ℤ) (hf : ∀ i, DependsOn (f i) {α}ᶜ)
     {s : ℕ → ℝ} (hs : R.MeasureUniformOnCondition (fun i ω => f i fun β => V β i ω) s)
@@ -70,11 +70,11 @@ theorem PairFilterLogUpdateCommData.signIdentity (s : PairFilterLogUpdateCommDat
 
 omit [DecidableEq ρ] in
 theorem PairFilterLogUpdateCommData.addGtLog (s : PairFilterLogUpdateCommData R u z α p q γ) (hu : (valuationSubringInProof.inf u).SubringLamCondition R) (h : R.LocMeasureCondition_2 V z) :
-    R.MeasureUniformOnCondition (coeffEqSupport u • V p + V q) fun i => z p i + Real.log (u i) := by
+    R.MeasureUniformOnCondition (castNatSeq u • V p + V q) fun i => z p i + Real.log (u i) := by
   let e : Unit ⊕ Unit ⊕ Empty ↪ ρ := ⟨Sum.elim (fun _ => p) (Sum.elim (fun _ => q) Empty.elim), by
     rintro (_ | _ | ⟨⟨⟩⟩) (_ | _ | ⟨⟨⟩⟩) e
     exacts [rfl, absurd e s.natDegreeEqEval, absurd e.symm s.natDegreeEqEval, rfl]⟩
-  have mvPolynomialLeCard : R.IsCMCondition (fun _ : Unit => V p) (fun _ => V q) (Empty.elim : Empty → submoduleProjectiveVarieties) (z p) (z q) Empty.elim u :=
+  have mvPolynomialLeCard : R.IsCMCondition (fun _ : Unit => V p) (fun _ => V q) (Empty.elim : Empty → IntVariableSeq) (z p) (z q) Empty.elim u :=
     { hElimGt := by
         convert h.comp e using 1 <;> funext k <;> rcases k with _ | _ | ⟨⟨⟩⟩ <;> rfl
       idealQuotient := s.pair.mono fun _ h => h.1
@@ -85,7 +85,7 @@ theorem PairFilterLogUpdateCommData.addGtLog (s : PairFilterLogUpdateCommData R 
   exact mvPolynomialLeCard.addGtLog_2 ()
 
 theorem PairFilterLogUpdateCommData.updateInProof_12 (s : PairFilterLogUpdateCommData R u z α p q γ) (hu : (valuationSubringInProof.inf u).SubringLamCondition R) (h : R.LocMeasureCondition_2 V z) :
-    R.LocMeasureCondition_2 (update V α (V α + (coeffEqSupport u • V p + V q))) z :=
+    R.LocMeasureCondition_2 (update V α (V α + (castNatSeq u • V p + V q))) z :=
   updateGtAdd h α (fun i x => u i * x p + x q) (fun _ _ _ e => by simp only [e p s.hPDistinct.symm, e q s.hQDistinct_2.symm])
     (s.addGtLog hu h) s.top
 
@@ -93,12 +93,12 @@ variable {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a b c) {
 
 theorem infIdentity_7 (hn : 0 < R.n) (hu : (valuationSubringInProof.inf u).SubringLamCondition R) (s : PairFilterLogUpdateCommData R u z α p q γ) (h : R.LocMeasureCondition_2 V z)
     (hpq : SubMembershipCondition (fun j => w (p, j)) fun j => w (q, j)) (updateComm : ∀ j, w (α, j) = w (p, j)) :
-    W.ν (.inf u) (W.K (update V α (V α + (coeffEqSupport u • V p + V q))) w) = W.ν (.inf u) (W.K V w) := by
+    W.ν (.inf u) (W.K (update V α (V α + (castNatSeq u • V p + V q))) w) = W.ν (.inf u) (W.K V w) := by
   have h' := s.updateInProof_12 hu h
   have toFunInvFun := W.updateIdentity_12 hn hu (hu.2.2 u rfl) h s.natDegreeEqEval s.pair (s.logGt_3 h) w hpq
   have back := W.updateIdentity_12 hn hu (hu.2.2 u rfl) h' s.natDegreeEqEval s.pair (s.logGt_3 h) w hpq
-  have evalEqZero_3 : ConeActMulActionDepthData.FamImpl R (update V p (coeffEqSupport u • V p + V q)) := by
-    have := (ConeActMulActionDepthData.FamImpl.famInProof_2 h).mvPolynomialDvdAeval s.natDegreeEqEval (β := coeffEqSupport u) (χ := 1) hu.2.1
+  have evalEqZero_3 : ConeActMulActionDepthData.FamImpl R (update V p (castNatSeq u • V p + V q)) := by
+    have := (ConeActMulActionDepthData.FamImpl.famInProof_2 h).mvPolynomialDvdAeval s.natDegreeEqEval (β := castNatSeq u) (χ := 1) hu.2.1
       (hu.1.mono fun i hi => Int.natCast_ne_zero.2 (two_pos.trans_le hi).ne')
       ⟨_, by simpa only [one_smul] using s.addGtLog hu h⟩
     simpa only [one_smul] using this
@@ -112,7 +112,7 @@ theorem infIdentity_4 (hn : 0 < R.n) (hu : (valuationSubringInProof.inf u).Subri
     (hpq : SubMembershipCondition (fun j => w (p, j)) fun j => w (q, j)) (updateComm : ∀ j, w (α, j) = w (p, j))
     (updateComm_2 : ∀ j, w (q, j) = w (γ, j)) :
     W.ν (.inf u) (W.K (update V α (V α + V γ)) w) = W.ν (.inf u) (W.K V w) := by
-  have low : ∀ {V' : ρ → submoduleProjectiveVarieties}, R.LocMeasureCondition_2 V' z → W.K (update V' q (V' q + V' γ)) w = W.K V' w := fun h' =>
+  have low : ∀ {V' : ρ → IntVariableSeq}, R.LocMeasureCondition_2 V' z → W.K (update V' q (V' q + V' γ)) w = W.K V' w := fun h' =>
     updateIdentity_23 W.toConeActMulActionDepthData (.famInProof_2 h') s.hQDistinct
       ⟨_, by simpa only [update_self] using (updateInProof_4 h' s.hQDistinct s.low).addGtLog q⟩ fun l => by simp only [updateComm_2, le_refl]
   have h' := updateInProof_4 h s.alpha_ne_gamma s.signIdentity

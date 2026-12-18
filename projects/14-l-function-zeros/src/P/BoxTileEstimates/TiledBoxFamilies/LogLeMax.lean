@@ -101,7 +101,7 @@ theorem logIdentity_105 (B : MixedSampleSpace → Box Q) (hB : IsUniformLocal B)
 
 end Laws
 
-section NumberFieldLogHeightCondition
+section ShiftParameterBounds
 
 theorem addBound_282 {T G t : ℝ} {R n : ℕ} (hT : 100 ≤ T) (hIndepGt : T ≤ G) (ht : 1 ≤ t) (hn : 1 ≤ n)
     (hLogBound_39 : (n : ℝ) ≤ T) (hR : t * G ^ 5 + 2 ≤ R) : 2 * (t * G + 2) ≤ ((R / n : ℕ) : ℝ) := by
@@ -202,6 +202,6 @@ theorem logLeMax {T t o hLamEqLamSubmodule : ℝ} {p i M c c₁ : ℕ} (hT : 100
     linarith
   linarith
 
-end NumberFieldLogHeightCondition
+end ShiftParameterBounds
 
 end ArtinLSeries.MeanFixTheory

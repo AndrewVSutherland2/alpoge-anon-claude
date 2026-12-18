@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.SSupIdentity
-public import P.Framework.GaussianModelRealization.PartitionPaths.UniformDyadicSamples
+public import P.Framework.GaussianModelRealization.PartitionPaths.SymbolAssignment
 public import P.Framework.GaussianModelRealization.GaussianModels.BinaryGaussianModel
 
 @[expose] public section
@@ -13,7 +13,7 @@ open RadialMetricAction
 
 abbrev MoveCarrier (E : Finset ℝ) : Type := Bool ⊕ E
 
-abbrev MoveCarrier_2 (ρ κ : Type) (I : Finset BinaryIndex) (j : ℕ) : Type := (κ ⊕ ρ) × OnePointZModCondition I j
+abbrev MoveCarrier_2 (ρ κ : Type) (I : Finset BinaryIndex) (j : ℕ) : Type := (κ ⊕ ρ) × SampleClassTuple I j
 
 variable {ρ κ : Type}
 
@@ -32,7 +32,7 @@ def tendstoGtElimDistinct [Fintype ρ] [Fintype κ] (s : FilteredColumnSystem Bi
 def inlInr_8 (E : Finset ℝ) (j : ℕ) (L : ℝ) : MoveCarrier E → EuclideanPlane
   | .inl false => 0
   | .inl true => !₂[0, L]
-  | .inr e => !₂[e * derivMemW j, 0]
+  | .inr e => !₂[e * dyadicScale j, 0]
 
 def inlInProof_12 (s : FilteredColumnSystem BinaryIndex ρ κ) (I : Finset BinaryIndex) (E : Finset ℝ) (j : ℕ) :
     MoveCarrier E → MoveCarrier_2 ρ κ I j → ℝ
@@ -42,12 +42,12 @@ def inlInProof_12 (s : FilteredColumnSystem BinaryIndex ρ κ) (I : Finset Binar
 def cardSSup [Fintype ρ] [Fintype κ] {E : Finset ℝ} (φ : GNonnegMonoGNonnegData (MoveCarrier E)) (s : FilteredColumnSystem BinaryIndex ρ κ)
     (I : Finset BinaryIndex) (j : ℕ) (L : ℝ) : ℝ :=
   Fintype.card ρ *
-    (φ.sSupInProof_2 (tendstoGtElimDistinct s I E j) (inlInProof_12 s I E j) - L * (Real.log (Fintype.card ρ) + submoduleRatFunc I j))
+    (φ.sSupInProof_2 (tendstoGtElimDistinct s I E j) (inlInProof_12 s I E j) - L * (Real.log (Fintype.card ρ) + logSampleCard I j))
 
 def filterInProof_2 : Filter (ℕ × ℕ) := atTop.curry (hyperfilter ℕ : Filter ℕ)
 
 def IsStepFiltration (I : Finset BinaryIndex) (E : Finset ℝ) (x : PartitionPath BinaryIndex) : Prop :=
-  x.IsNonnegativeFiltration ∧ x.IsFiltrationOn I ∧ RenamingCondition_2 x E
+  x.IsNonnegativeFiltration ∧ x.IsFiltrationOn I ∧ JumpsWithin x E
 
 structure FlatMassMoveMoveData (dualNumber : Flat) where
   M : FiniteMassSubmoduleSystem.{0} ℚ

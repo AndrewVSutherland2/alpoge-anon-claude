@@ -2,7 +2,7 @@ module
 public import P.EffectiveFaltingsCosets.HypersurfaceApproximation.AevalEqMvPolynomial
 public import P.EffectiveFaltingsCosets.HypersurfaceApproximation.JLeRingHom
 public import P.EffectiveFaltingsCosets.GenericPointSpecialisation.CoeffConditionMemSubmodule
-public import P.EffectiveVojtaInequality.DegreeOneCharPStep.DerivIdealSheafIteratePowLe
+public import P.EffectiveVojtaInequality.DegreeOneCharPStep.IterateAndPolynomialSizeBounds
 
 @[expose] public section
 

@@ -22,7 +22,7 @@ def ReadCondition (x y : Fin (N + 1) → Ω) : Prop := ∃ c : Ω, c ≠ 0 ∧ x
 abbrev Pt (N d n : ℕ) (Ω : Type) : Type := LstSubgroupCondition N d ⊕ Fin n × Fin (N + 1) → Ω
 def Pt.f (p : Pt N d n Ω) : LstSubgroupCondition N d → Ω := fun i => p (.inl i)
 def Pt.γ (p : Pt N d n Ω) (v : Fin n) : Fin (N + 1) → Ω := fun i => p (.inr (v, i))
-def existsSubalgebraDistCondition (N d : ℕ) (Ω : Type) [Field Ω] (Φ : Fin n → Fin n) : Set (Pt N d n Ω) :=
+def portraitLocus (N d : ℕ) (Ω : Type) [Field Ω] (Φ : Fin n → Fin n) : Set (Pt N d n Ω) :=
   {p | p.f ∈ mvPolynomialMatrix N d Ω ∧ (∀ v, p.γ v ≠ 0) ∧ (∀ v w, ReadCondition (p.γ v) (p.γ w) → v = w) ∧ ∀ v, ReadCondition (eNNRealIdentity p.f (p.γ v)) (p.γ (Φ v))}
 def subgroupEquiv_2 (Φ : Fin n → Fin n) : Subgroup (Equiv.Perm (Fin n)) := Subgroup.closure {α | ∀ v, α (Φ v) = Φ (α v)}
 def subsemiringDep (A : Subgroup (Equiv.Perm (Fin n))) (p q : Pt N d n Ω) : Prop :=
@@ -32,17 +32,17 @@ variable (k : Type) [Field k] [Algebra k Ω]
 def logBound_13 (A : Subgroup (Equiv.Perm (Fin n))) (p : Pt N d n Ω) : IntermediateField k Ω :=
   IntermediateField.fixedField (Subgroup.closure {σ : Ω ≃ₐ[k] Ω | subsemiringDep A p (σ ∘ p)})
 def FilterCondition (Φ : Fin n → Fin n) (p : Pt N d n Ω) : Prop :=
-  p ∈ existsSubalgebraDistCondition N d Ω Φ ∧ ∀ P, aeval p P = 0 ↔ ∀ q ∈ existsSubalgebraDistCondition N d k Φ, eval q P = 0
+  p ∈ portraitLocus N d Ω Φ ∧ ∀ P, aeval p P = 0 ↔ ∀ q ∈ portraitLocus N d k Φ, eval q P = 0
 def OrderReductionHypotheses (C μ : ℕ) (f : LstSubgroupCondition N d → Ω) : Prop :=
   ∀ (n : ℕ) (Φ : Fin n → Fin n), ∀ A ≤ subgroupEquiv_2 Φ, C ≤ {v : Fin n | (MulAction.orbit A v).ncard ≤ μ}.ncard →
-    ∀ p ∈ existsSubalgebraDistCondition N d Ω Φ, p.f = f → ∀ K ≤ logBound_13 k A p, K.relfinrank (logBound_13 k A p) ∈ Set.Icc 1 μ → GeneralType k K
+    ∀ p ∈ portraitLocus N d Ω Φ, p.f = f → ∀ K ≤ logBound_13 k A p, K.relfinrank (logBound_13 k A p) ∈ Set.Icc 1 μ → GeneralType k K
 end existsSubalgebraDistCondition
 
 def ForAllDataInProof (p : ∀ (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω], Prop) : Prop :=
   ∀ (k Ω : Type) [Field k] [IsAlgClosed k] [CharZero k] [Field Ω] [IsAlgClosed Ω] [Algebra k Ω], p k Ω
 
 def IsAlgClosedCharZeroCondition_26 : Prop := ∀ (k : Type) [Field k] [IsAlgClosed k] [CharZero k] (N d n : ℕ) (Φ : Fin n → Fin n), 1 ≤ N → 2 ≤ d →
-  (existsSubalgebraDistCondition N d k Φ).Nonempty → Irred (existsSubalgebraDistCondition N d k Φ) (existsSubalgebraDistCondition N d k Φ) ∧
+  (portraitLocus N d k Φ).Nonempty → Irred (portraitLocus N d k Φ) (portraitLocus N d k Φ) ∧
     ∃ (Ω : Type) (_ : Field Ω) (_ : IsAlgClosed Ω) (_ : Algebra k Ω) (p : Pt N d n Ω), FilterCondition k Φ p ∧ AlgebraicIndependent k p.f
 def ForAllDataFilterConditionCondition : Prop := ∀ N d, 1 ≤ N → 2 ≤ d → ∃ C, ForAllDataInProof fun k Ω _ _ _ => ∀ n ≥ C, ∀ (Φ : Fin n → Fin n) (p : Pt N d n Ω),
   FilterCondition k Φ p → GeneralType k (logBound_13 k ⊥ p) ∧ Algebra.trdeg k (logBound_13 k ⊥ p) + (N + 1) ^ 2 = Fintype.card (LstSubgroupCondition N d)

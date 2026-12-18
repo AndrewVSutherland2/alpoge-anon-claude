@@ -27,5 +27,5 @@ theorem detNeAlgebraMap (minpolyIdentity : AlgebraicNumbersIsAlgebraicCondition)
   uniform_optimalBounds (finrankIdentity o) (existsEncArr o) (findLie o) (aevalIdentity_2 o) (NcardLeNcardElimNoneTheory.finrankBaseLeRfl (hcoordEach_3 o) (tendstoAtTop o)) (distBound_5 o) minpolyIdentity (ofRealIdentity o S)
 theorem minpolyIdentity : AlgebraicNumbersIsAlgebraicCondition := derivationEqTop (canonicalHeights_7 o) (mvPolynomialInProof_58 o) (mvPolynomialInProof_48 o) (mvPolynomialInProof_66 o) (mvPolynomialInProof_75 o) (mvPolynomialInProof_68 o)
 omit o in
-theorem iocLeB (h : DedekindZetaIsArithFrobAtTheory_2.KeepCondition) : UniformImpl := detNeAlgebraMap ⟨h.valuationSubringValuation, h.ch⟩ (minpolyIdentity ⟨h.valuationSubringValuation, h.ch⟩)
+theorem iocLeB (h : DedekindZetaIsArithFrobAtTheory_2.AnalyticInputs) : UniformImpl := detNeAlgebraMap ⟨h.zeroFreeStrip, h.ch⟩ (minpolyIdentity ⟨h.zeroFreeStrip, h.ch⟩)
 end PureShimuraBounds.F.ForAllDataInProof

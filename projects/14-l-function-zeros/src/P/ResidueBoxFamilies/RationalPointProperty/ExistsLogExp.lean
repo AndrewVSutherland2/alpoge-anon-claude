@@ -126,7 +126,7 @@ theorem matrixGt_96 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilte
     (S := (r + 1) * Real.log Q) (by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hcard])
   have hS : Real.log (∏ _α : Unit × Fin (r + 1), (Q : ℝ)) ≤ (r + 1) * Real.log Q := by
     rw [Finset.prod_const, Finset.card_univ, Real.log_pow, hcard]
-  have differentiableOnEqExp : Real.log (∏ _α : Unit × Fin (r + 1), (Q' : ℝ)) + Real.log (∏ _α : Unit × Fin (r + 1), (Q : ℝ)) ≤
+  have argumentInProof_397 : Real.log (∏ _α : Unit × Fin (r + 1), (Q' : ℝ)) + Real.log (∏ _α : Unit × Fin (r + 1), (Q : ℝ)) ≤
       sc.T ^ (1 / 100 : ℝ) := by
     rw [Finset.prod_const, Finset.prod_const, Finset.card_univ, Real.log_pow, Real.log_pow, hcard]
     have h2 : ((r : ℝ) + 1) * (Real.log Q + Real.log Q') ≤ sc.T ^ (1 / 1000 : ℝ) * sc.T ^ (1 / 1000 : ℝ) :=
@@ -142,7 +142,7 @@ theorem matrixGt_96 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilte
       _ ≤ q := realInProof_54
   have hNormLeX := ShiftedCoefficientFamilies.zModEvalIdentity (Q := fun _ => Q) (q := fun _ => q) (Q' := fun _ => Q') (q' := fun _ => q')
     hT v hvImpl 0 (by simp only [NNReal.coe_zero, add_zero]; linarith) _ _ (FamilyOperations.actInProof hpi hsq) hmodImpl hS
-    (fun _ => le_trans (mul_le_mul_of_nonneg_left hcoordEach_2 (Nat.cast_nonneg _)) realInProof_164) hq differentiableOnEqExp hnm
+    (fun _ => le_trans (mul_le_mul_of_nonneg_left hcoordEach_2 (Nat.cast_nonneg _)) realInProof_164) hq argumentInProof_397 hnm
   refine FamilyOperations.actInProof hNormLeX ?_
   have hSLeMul : ((r : ℝ) + 1) * Real.log Q ≤ sc.T := by
     have : ((r : ℝ) + 1) * Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) * sc.T ^ (1 / 1000 : ℝ) :=

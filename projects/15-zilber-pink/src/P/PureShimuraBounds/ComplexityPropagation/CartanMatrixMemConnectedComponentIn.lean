@@ -11,7 +11,7 @@ open PureShimura.Lie (IntermediateFieldMatrixSubmoduleData FiniteDimensionalStar
 open PureShimura.Top (dualNumber KInProof submoduleInProof_22 SubfieldWittVectorCondition)
 variable {F G : Sc} {R r : ℕ} {D : Dt} {E E' : dualNumber} {A : ElimZeroCondition r}
 
-theorem existsIccRange (mv : Lie.IsAlgClosedCharZeroCondition_3) {n} {L : LieLattice n} {J} (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (j : J ∈ pts L) (valuationBound_23 : FiniteDimensionalStarCondition E') (cm : FiniteDimensionalStarCondition E) (le : E' ≤ E)
+theorem existsIccRange (mv : Lie.IsAlgClosedCharZeroCondition_3) {n} {L : LieLattice n} {J} (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (j : J ∈ periodPoints L) (valuationBound_23 : FiniteDimensionalStarCondition E') (cm : FiniteDimensionalStarCondition E) (le : E' ≤ E)
     (hk : 3 ^ r * finrank ℚ E' ≤ finrank ℚ E) (F : P.ConjugatesCommute) (h : ∀ σ σ' : valuationSubringArithmeticAction, (∀ a ∈ E', σ a = σ' a) → P.μ σ = P.μ σ') :
     ∃ (J' : _) (P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤), ∀ σ, TwoNegCondition A (P.μ σ) (P'.μ σ) ∧ ∀ ν, TwoNegCondition A (P.μ σ) ν → ∃ σ', P'.μ σ' = ν := by
   obtain ⟨f, hf⟩ : ∃ f : Fin (3 ^ r) → Fin r → ℤ, Set.Icc (-1) 1 ⊆ Set.range f :=
@@ -37,7 +37,7 @@ theorem existsIccRange (mv : Lie.IsAlgClosedCharZeroCondition_3) {n} {L : LieLat
       rw [PullBindCondition.conj P σ _ fun _ _ => rfl]; exact negMemMemOfEqOfMemGt w)
     exact ⟨σ'.trans starRingAut, by rw [PullBindCondition.conj P' σ' _ fun _ _ => rfl, x, neg_neg]⟩
   · exact p σ ν s w
-theorem liePosOfNeZero (s : mvPowerSeries_3 D R) {J} (x : J ∈ pts D.L) (v : submoduleInProof_32 R J) : mvPowerSeries_3 ⟨_, D.L, J, x⟩ R := submoduleIff_6.2 ⟨(submoduleIff_6.1 s).1, v⟩
+theorem liePosOfNeZero (s : mvPowerSeries_3 D R) {J} (x : J ∈ periodPoints D.L) (v : submoduleInProof_32 R J) : mvPowerSeries_3 ⟨_, D.L, J, x⟩ R := submoduleIff_6.2 ⟨(submoduleIff_6.1 s).1, v⟩
 theorem lieInProof_87 (s : W.IsStarProjectionCondition D) : Lie.SubmoduleColIdentityCondition D.L := ⟨Nat.pos_of_ne_zero fun e => s.1 (funext fun i => (Fin.cast e i).elim0), s.2⟩
 theorem sym (matrixEqAeval : MatrixCondition_9) {n} {L : LieLattice n} {J} (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (y : ∀ σ, Lie.TwoNegCondition_2 A (P.μ σ)) {σ} (z : P.μ σ ≠ 0)
     (sumLeMul : ¬ Lie.Ab A (Set.range P.μ)) : Aᵀ = A ∧ 2 ≤ r := by
@@ -164,7 +164,7 @@ theorem valuationBoundLie (h : WithTopCondition F G) (l1 : SiegelModularVarietie
       simpa using (smul_eq_zero.1 this.symm).resolve_right (PullBindCondition.evalIffFilter P' σ' i)), (posOfNeZeroMem P' D'.mem).2⟩
     (mulDistinct_8 P' D'.mem cm primeInProof (((b2Impl (b 1)).trans (Nat.le_mul_of_pos_right _ pairIdentity)).trans e))
     ⟨s1, _, mem_connectedComponentIn D'.mem, E, r, A, P', cm, primeInProof, t.1, t.2, s3Impl⟩
-  refine ⟨D', _, (isKillingDistinct D'.L ℤ).det.natAbs, le_trans (Int.ofNat_le.1 ((Int.natCast_natAbs _).trans_le (rBound_9 (submoduleDet g (b 7)
+  refine ⟨D', _, (killingMatrix D'.L ℤ).det.natAbs, le_trans (Int.ofNat_le.1 ((Int.natCast_natAbs _).trans_le (rBound_9 (submoduleDet g (b 7)
       (((Fintype.card_fin _).trans_le s1.2.1.1).trans (up g R 4 7)) (subringInProof_94 g (submoduleIff_6.1 s1).1))))) (h.valuationBound_10 R 8),
     SubmoduleForAllDataCondition.mono (h.valuationBound_10 R 4) ⟨linearMapRange_3 s2, f, E, ⟨s1, s3Impl.1, submoduleInProof_286 P' cm ⟨primeInProof, t.1, t.2, σ', o ▸ z⟩, fun _ σ ν v => (w σ).2 ν (mulVecAddAbel (w σ).1 v),
       fun _ => s3Impl⟩, q, ql.trans (up g R 2 4), p1, p2, fun ν n1 n2Impl g g1 g2 => sp ν n1 n2Impl g g1 (g2.trans

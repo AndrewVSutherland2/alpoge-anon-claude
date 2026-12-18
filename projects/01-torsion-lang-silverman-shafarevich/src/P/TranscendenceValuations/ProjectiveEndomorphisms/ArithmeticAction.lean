@@ -51,7 +51,7 @@ theorem small {ρ W : Type} [AddCommGroup W] [Module K W] (R : ρ → κ → K) 
     ∃ v, φ v ≠ 0 ∧ (∀ i, R i ⬝ᵥ v = 0) ∧ varLocalHeight v ≤ Fintype.card κ * J + Fintype.card κ ^ 2 := by
   classical
   obtain ⟨v, ⟨v1, v2⟩, aevalEqZero⟩ := (measure fun v : κ → K => (Finset.univ.filter fun a => v a ≠ 0).card).wf.has_min _ h
-  obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ProjectiveLineDynamics.logHeightDistinct (Sum.elim R fun a : {a // v a = 0} => Pi.single a.1 1) (J * finrank ℚ K)
+  obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := ProjectiveLineDynamics.logHeightDistinct (Sum.elim R fun a : {a // v a = 0} => Pi.single a.1 1) (J * finrank ℚ K)
     (mul_nonneg J0Impl (finrankStrictBound_2 K).le) (by
       rintro (i | a) <;> refine (div_le_iff₀ (finrankStrictBound_2 K)).1 ?_
       · exact hR i
@@ -60,7 +60,7 @@ theorem small {ρ W : Type} [AddCommGroup W] [Module K W] (R : ρ → κ → K) 
     ⟨v, fun z => v1 (by rw [z, map_zero]), by rintro (i | a); exacts [v2 i, by simp [a.2]]⟩
   have submoduleExpSym : ∀ a, v a = 0 → w a = 0 := fun a z => by simpa using w1Impl (.inr ⟨a, z⟩)
   refine ⟨w, fun z => ?_, fun i => w1Impl (.inl i), ?_⟩
-  · obtain ⟨a, ha⟩ := Function.ne_iff.1 finsuppStrictBound
+  · obtain ⟨a, ha⟩ := Function.ne_iff.1 argumentInProof_399
     replace ha : w a ≠ 0 := ha
     refine aevalEqZero (v - (v a / w a) • w) ⟨by rwa [map_sub, map_smul, z, smul_zero, sub_zero], fun i => by
       rw [dotProduct_sub, dotProduct_smul, v2, show R i ⬝ᵥ w = 0 from w1Impl (.inl i), smul_zero, sub_zero]⟩

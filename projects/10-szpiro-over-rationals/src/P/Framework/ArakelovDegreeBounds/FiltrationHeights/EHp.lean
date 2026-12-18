@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GeneralTypeAdjoin
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SectionsGraphMatrix
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubBound
 
@@ -52,7 +52,7 @@ theorem evalNonnegInProof (P : Nat.Primes) : 0 ≤ evalInProof_2 E P := by
   exacts [Finset.sum_nonneg fun j _ => valueNonneg_28 E h.choose_spec _, le_rfl]
 
 theorem evalLeRange (d : ArakelovDegree A) (P : Nat.Primes) :
-    evalInProof_2 E P ≤ ∑ j ∈ Finset.range (2 * E.sumR), A.localImageDefect P (generalTypeAdjoin E (j + 1)) (numMemSpan E (j + 1)) := by
+    evalInProof_2 E P ≤ ∑ j ∈ Finset.range (2 * E.sumR), A.localImageDefect P (sectionsGraphMatrix E (j + 1)) (numMemSpan E (j + 1)) := by
   rw [evalInProof_2]
   split_ifs with h
   exacts [Finset.sum_le_sum fun j _ => subBound_10 E d h.choose_spec _,

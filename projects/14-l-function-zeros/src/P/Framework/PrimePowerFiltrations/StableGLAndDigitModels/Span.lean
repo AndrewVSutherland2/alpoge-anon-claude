@@ -19,7 +19,7 @@ inductive Span (S : M.F → M.F → Prop) : M.F → M.F → Prop
 
 structure FlatComapBoundMemSpanData (Ξ hyInProof_2 : M.F) (ℬ : Set M.F) (S : M.F → M.F → Prop) : Prop where
   topInProof : L2Filtration.IsOpposite Ξ hyInProof_2
-  flat : SmulBoxMatrixInfixlData ℬ
+  flat : IsPairingAdditiveCone ℬ
   comapBound : ∀ y ∈ ℬ, L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 y
   mem : ∀ x y, S x y → y ∈ ℬ
   isOpenMemTarget : ∀ x y, S x y → IsAsymptotic Ξ x y
@@ -82,7 +82,7 @@ theorem xIdentity_23 (h : Span S x y) (h' : Span S x' y) : x = x' := by
   refine dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 ?_)
   rw [integrableOnEqIoi, ← matrixEqPow, ← matrixEqPow, G.leAntisymmComapBoundEq h h, G.leAntisymmComapBoundEq h' h', G.leAntisymmComapBoundEq h h']
   ring
-theorem spanInProof_5 : SmulBoxMatrixInfixlData {x | ∃ y, Span S x y} where
+theorem spanInProof_5 : IsPairingAdditiveCone {x | ∃ y, Span S x y} where
   zero := ⟨0, .zero⟩
   smul c _ := fun ⟨_, h⟩ => ⟨_, h.smul c⟩
   box _ := fun ⟨_, h⟩ _ ⟨_, h'⟩ => ⟨_, h.box h'⟩

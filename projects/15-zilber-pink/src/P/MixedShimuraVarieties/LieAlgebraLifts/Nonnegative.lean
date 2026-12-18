@@ -155,7 +155,7 @@ theorem evalNeBall {n a b : ℕ} {W : Submodule ℝ (MatrixMvPolynomialCondition
 
 section
 open SiegelModularVarieties (Pt matrixSymplecticGroup SubringIsHomogeneousOneData MatrixMatrixCondition numberFieldHeight pNeEval castToBlocks)
-open OptimalSubvarieties (LowLieCondition coeffMembership analyticAtIdentity valuationBound_7 valuationEqOne_3 subInProof_7 submatrixIdentity_2 rankLeMinpoly detEqUniv detNeAlgebraMap morGt ssImpl submoduleMatrix_6)
+open OptimalSubvarieties (LowLieCondition coeffMembership analyticAtIdentity valuationBound_7 valuationEqOne_3 subInProof_7 submatrixIdentity_2 rankLeMinpoly upperLeftSiegelDomain detNeAlgebraMap morGt ssImpl submoduleMatrix_6)
 variable {g r : ℕ} {A A' : matrixSymplecticGroup (g + r) ℚ} {𝔩 𝔨 : SiegelModularVarieties.Lie (g + r)} {𝔥 : SiegelModularVarieties.Lie g} {T T' : Pt (g + r)} {𝔲 subInProof_188 : OptimalSubvarieties.Sub r}
 def blockKernel (g r : ℕ) : SiegelModularVarieties.Lie (g + r) := LieSubalgebra.lieSpan ℚ _ {A | LowLieCondition A ∧ coeffMembership A = 0}
 def factorialBound (r : ℕ) (𝔥 : SiegelModularVarieties.Lie g) : SiegelModularVarieties.Lie (g + r) := LieSubalgebra.lieSpan ℚ _ {A | LowLieCondition A ∧ coeffMembership A ∈ 𝔥}
@@ -208,7 +208,7 @@ theorem aMemNonnegative (h : LowLieCondition A) : A ∈ (blockKernel g r).normal
   obtain ⟨u, v⟩ := (nonnegativeIffMatrixDim a).1 u
   refine (nonnegativeIffMatrixDim a).2 ⟨((factorialBoundIffCoeffMembership a (𝔥 := ⊤)).1 (LieSubalgebra.lie_mem _ ((factorialBoundIffCoeffMembership a).2 ⟨h, trivial⟩) ((factorialBoundIffCoeffMembership a).2 ⟨u, trivial⟩))).1, ?_⟩
   rw [coeffMembershipIdentity_13 a h u, v, lie_zero]
-theorem subSubmoduleCondition_blockKernel (h : T ∈ detEqUniv g r) : OptimalSubvarieties.SubSubmoduleCondition (blockKernel g r) T :=
+theorem subSubmoduleCondition_blockKernel (h : T ∈ upperLeftSiegelDomain g r) : OptimalSubvarieties.SubSubmoduleCondition (blockKernel g r) T :=
   let k := (a.l.extInProof_3 g r).2.2 T h
   (k.2.2.2.1 _ fun _ u => ((nonnegativeIffMatrixDim a).1 u).1).2 fun A u => aMemNonnegative a (k.1.2.1 A u)
 theorem nonnegativeMembership : submatrixIdentity_2 g r ∈ blockKernel g r :=
@@ -232,11 +232,11 @@ theorem valuationBoundEqMinpolyIdentity (h : OptimalSubvarieties.SubSubmoduleCon
   rw [z, minpolyIdentityEqZero_4, (nonnegativeIdentity_3 a h.2.1).1, (nonnegativeIdentity_3 a h.2.1).2] at e
   have := (k h).2.2
   exact ⟨((k1Impl _ _ _ t).2.1 (k h).1).1, by omega⟩
-theorem submoduleSubmoduleIff_7 (s : MatrixMatrixCondition 𝔥) (h : T ∈ detEqUniv g r) : (OptimalSubvarieties.IntegralIdentityLogCondition (factorialBound r 𝔥) T ↔ SiegelModularVarieties.IntegralIdentityLogCondition 𝔥 (rankLeMinpoly T)) ∧
-    (OptimalSubvarieties.SubSubmoduleCondition (factorialBound r 𝔥) T → ∀ T' ∈ detEqUniv g r, T' ∈ OptimalSubvarieties.submoduleSubmodule (factorialBound r 𝔥) T ↔ rankLeMinpoly T' ∈ SiegelModularVarieties.submoduleSubmodule 𝔥 (rankLeMinpoly T)) := by
-  have q : ∀ 𝔩 : SiegelModularVarieties.Lie (g + r), (∀ A ∈ 𝔩, LowLieCondition A) → blockKernel g r ≤ 𝔩 → ∀ T ∈ detEqUniv g r,
+theorem submoduleSubmoduleIff_7 (s : MatrixMatrixCondition 𝔥) (h : T ∈ upperLeftSiegelDomain g r) : (OptimalSubvarieties.IntegralIdentityLogCondition (factorialBound r 𝔥) T ↔ SiegelModularVarieties.IntegralIdentityLogCondition 𝔥 (rankLeMinpoly T)) ∧
+    (OptimalSubvarieties.SubSubmoduleCondition (factorialBound r 𝔥) T → ∀ T' ∈ upperLeftSiegelDomain g r, T' ∈ OptimalSubvarieties.submoduleSubmodule (factorialBound r 𝔥) T ↔ rankLeMinpoly T' ∈ SiegelModularVarieties.submoduleSubmodule 𝔥 (rankLeMinpoly T)) := by
+  have q : ∀ 𝔩 : SiegelModularVarieties.Lie (g + r), (∀ A ∈ 𝔩, LowLieCondition A) → blockKernel g r ≤ 𝔩 → ∀ T ∈ upperLeftSiegelDomain g r,
       (OptimalSubvarieties.IntegralIdentityLogCondition 𝔩 T ↔ SiegelModularVarieties.IntegralIdentityLogCondition (valuationBound_7 𝔩) (rankLeMinpoly T) ∧ morGt T ∈ submoduleMatrix_6 ℝ (valuationEqOne_3 (blockKernel g r)) ∧ ssImpl T ∈ submoduleMatrix_6 ℂ (subInProof_7 (blockKernel g r))) ∧ (OptimalSubvarieties.SubSubmoduleCondition 𝔩 T → OptimalSubvarieties.submoduleSubmodule 𝔩 T =
-        {T' ∈ detEqUniv g r | rankLeMinpoly T' ∈ SiegelModularVarieties.submoduleSubmodule (valuationBound_7 𝔩) (rankLeMinpoly T) ∧ morGt T' - morGt T ∈ submoduleMatrix_6 ℝ (valuationEqOne_3 (blockKernel g r)) ∧ ssImpl T' - ssImpl T ∈ submoduleMatrix_6 ℂ (subInProof_7 (blockKernel g r))}) := by
+        {T' ∈ upperLeftSiegelDomain g r | rankLeMinpoly T' ∈ SiegelModularVarieties.submoduleSubmodule (valuationBound_7 𝔩) (rankLeMinpoly T) ∧ morGt T' - morGt T ∈ submoduleMatrix_6 ℝ (valuationEqOne_3 (blockKernel g r)) ∧ ssImpl T' - ssImpl T ∈ submoduleMatrix_6 ℂ (subInProof_7 (blockKernel g r))}) := by
     intro 𝔩 p s T h
     obtain ⟨-, k1Impl, k2Impl, -⟩ := a.l.extInProof_23 g r T h
     obtain ⟨t, -, e, k⟩ := k2Impl 𝔩 p (𝔩.le_normalizer (s (nonnegativeMembership a)))
@@ -249,7 +249,7 @@ theorem submoduleSubmoduleIff_7 (s : MatrixMatrixCondition 𝔥) (h : T ∈ detE
   refine ⟨q1Impl.trans (and_iff_left (v' T h)), fun n T' h' => ?_⟩
   rw [q2Impl n]
   exact ⟨fun u => u.2.1, fun u => ⟨h', u, sub_mem (v' T' h').1 (v' T h).1, sub_mem (v' T' h').2 (v' T h).2⟩⟩
-theorem submoduleSubmoduleMembership_6 (h : T ∈ detEqUniv g r) (h' : T' ∈ detEqUniv g r) (e : rankLeMinpoly T' = rankLeMinpoly T) : T' ∈ OptimalSubvarieties.submoduleSubmodule (blockKernel g r) T := by
+theorem submoduleSubmoduleMembership_6 (h : T ∈ upperLeftSiegelDomain g r) (h' : T' ∈ upperLeftSiegelDomain g r) (e : rankLeMinpoly T' = rankLeMinpoly T) : T' ∈ OptimalSubvarieties.submoduleSubmodule (blockKernel g r) T := by
   have n := subSubmoduleCondition_blockKernel a h
   rw [nonnegativeIdentity_2] at n ⊢
   exact ((submoduleSubmoduleIff_7 a (fun b u => by simp [(LieSubalgebra.mem_bot _).1 u, SubringIsHomogeneousOneData]) h).2 n T' h').2 ⟨h'.2, by simp [e]⟩
@@ -270,13 +270,13 @@ theorem nonnegativeBound_5 (p : ∀ A ∈ detNeAlgebraMap g 𝔲, LowLieConditio
     exact coeffMembershipEqB a _ _ _ _
   · obtain ⟨c, b, v, S', -, s, e⟩ := (aevalIff_7 a).1 (p _ ((k _).2 ⟨S, u, rfl⟩))
     rwa [(((a.l.extInProof_7 g r).1 ℚ _ _ c _ _ _ _ _ _).2.1.1 e).2.2.2]
-theorem lieEqSubDep_3 (s : OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition 𝔲) (h : T ∈ detEqUniv g r) : natDegreeNeEval_2 (OptimalSubvarieties.lieInProof_2 𝔲 T) = SiegelModularVarieties.subDep (rankLeMinpoly T) := by
+theorem lieEqSubDep_3 (s : OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition 𝔲) (h : T ∈ upperLeftSiegelDomain g r) : natDegreeNeEval_2 (OptimalSubvarieties.lieInProof_2 𝔲 T) = SiegelModularVarieties.subDep (rankLeMinpoly T) := by
   obtain ⟨-, k, -, -, -, k'⟩ := (a.l.extInProof_3 g r).2.2 T h
   obtain ⟨m, n, -⟩ := k' 𝔲 s
   obtain ⟨l, l'⟩ := (a.G.f.conjInProof_18 g).2.2.2.2 (rankLeMinpoly T) h.2
   exact le_antisymm ((lieSubalgebraLieSpanMonoLe (sup_le (k _ ((submoduleSubmoduleIff_7 a l.2.1 h).1.2 l).2.2) ((nonnegativeBound_5 a n.2.1).1.trans (nonnegativeLeCard a)))).trans (factorialBoundBound a))
     (l' _ ((submoduleSubmoduleIff_7 a (mulIffCoeffMembership a m.2.1) h).1.1 (m.up (subLeFactorialBound a m.2.1) fun A u => ((factorialBoundIffCoeffMembership a).1 u).1)).2.2)
-theorem lift (h : T ∈ detEqUniv g r) {τ : Pt g} (hτ : τ ∈ pNeEval g) :
+theorem lift (h : T ∈ upperLeftSiegelDomain g r) {τ : Pt g} (hτ : τ ∈ pNeEval g) :
     ∃ T', rankLeMinpoly T' = τ ∧ ∀ 𝔩, OptimalSubvarieties.SubSubmoduleCondition 𝔩 T → τ ∈ SiegelModularVarieties.submoduleSubmodule (natDegreeNeEval_2 𝔩) (rankLeMinpoly T) → T' ∈ OptimalSubvarieties.submoduleSubmodule 𝔩 T := by
   obtain ⟨v, s, subIsSymm, w⟩ := (a.l.extInProof_23 g r T h).1
   obtain ⟨g1, -, g2⟩ := (a.l.extInProof_10 g r).1 ℚ
@@ -286,7 +286,7 @@ theorem lift (h : T ∈ detEqUniv g r) {τ : Pt g} (hτ : τ ∈ pNeEval g) :
     obtain ⟨c, b, v', S, u', -, rfl⟩ := (aevalIff_7 a).1 u
     rw [(g2 1 (one_mem _) v s).2.2 c b v' S u', mul_nonsing_inv_cancel_right _ _ (SymplecticGroup.symplectic_det q.1), coeffMembershipEqB a,
       coeffMembershipEqB a, inv_one, mul_one, one_mul]
-  have ta : ∀ X ∈ detEqUniv g r, rankLeMinpoly (castToBlocks (OptimalSubvarieties.mulMembership 1 v s) X) = rankLeMinpoly X := fun X u => by
+  have ta : ∀ X ∈ upperLeftSiegelDomain g r, rankLeMinpoly (castToBlocks (OptimalSubvarieties.mulMembership 1 v s) X) = rankLeMinpoly X := fun X u => by
     have m := ((a.l.extInProof_9 g r X u).2.2.2 _ q).1
     have e := (c2 (rankLeMinpoly X) u.2 (morGt X) _ (c1 X u).2.1).2.2.2.2 1 (one_mem _) v s subIsSymm
     rw [show OptimalSubvarieties.mvPolynomialEqAeval _ _ _ = X from (c1 X u).1, ((a.G.f.coeffX g).2.2.1 _).1] at e
@@ -335,7 +335,7 @@ end
 
 section
 open SiegelModularVarieties (Pt)
-open OptimalSubvarieties (LowLieCondition rankLeMinpoly detEqUniv detNeAlgebraMap)
+open OptimalSubvarieties (LowLieCondition rankLeMinpoly upperLeftSiegelDomain detNeAlgebraMap)
 open SubmoduleFinAttributeCandData
 variable {g r : ℕ} {B : SubmoduleFinAttributeCandData g} {𝔩 𝔨 : SiegelModularVarieties.Lie (g + r)} {T T' : Pt (g + r)} {𝔲 subInProof_188 : OptimalSubvarieties.Sub r} {l k : B.L r} {x z : B.P r}
 def inrGtEqMatrix (B : SubmoduleFinAttributeCandData g) (𝔩 : SiegelModularVarieties.Lie (g + r)) : CoeffConstantZeroCondition B.DsImpl.n := (natDegreeNeEval_2 𝔩).toSubmodule.comap B.ρ
@@ -343,9 +343,9 @@ def natDegreeEqQ (l : B.L r) : CoeffConstantZeroCondition B.E.n := l.2 ⊓ bkImp
 theorem infLeInfFilterIdentityLe_2 (h : 𝔩 ≤ 𝔨) : inrGtEqMatrix B 𝔩 ≤ inrGtEqMatrix B 𝔨 := fun _ u => lieSubalgebraLieSpanMonoLe h u
 theorem infLeInfFilterIdentityLe (h : l ≤ k) : natDegreeEqQ l ≤ natDegreeEqQ k := inf_le_inf h.2 fun _ u => infLeInfFilterIdentityLe_2 h.1 u
 theorem filterIdentity_4 : B.filterInProof_4 x ∘ (B.e ∘ .inl) = B.π (rankLeMinpoly x.1) := inlEqA _ _
-theorem comapMembership (h : T ∈ detEqUniv g r) : B.π (rankLeMinpoly T) ∈ B.DsImpl.X := B.singleIdentity_6.2.2.2.2.1.mapsTo h.2
+theorem comapMembership (h : T ∈ upperLeftSiegelDomain g r) : B.π (rankLeMinpoly T) ∈ B.DsImpl.X := B.singleIdentity_6.2.2.2.2.1.mapsTo h.2
 theorem filterMembership (h : x ∈ B.X r) : B.filterInProof_4 x ∈ B.E.X := (B.prodIdentity_2.2.1 _ _).2 ⟨comapMembership h.1, h.2⟩
-theorem xMembership_6 (h : x.1 ∈ detEqUniv g r) (h' : B.filterInProof_4 x ∈ B.E.X) : x ∈ B.X r := ⟨h, ((B.prodIdentity_2.2.1 _ _).1 h').2⟩
+theorem xMembership_6 (h : x.1 ∈ upperLeftSiegelDomain g r) (h' : B.filterInProof_4 x ∈ B.E.X) : x ∈ B.X r := ⟨h, ((B.prodIdentity_2.2.1 _ _).1 h').2⟩
 variable (a : SubmoduleFrameSubalgebraEmbGraphData)
 include a
 theorem minpolyIdentityIdentity (p : ∀ A ∈ l.1, LowLieCondition A) : minpolyIdentity l x = OptimalSubvarieties.minpolyIdentity (l.1 ⊓ blockKernel g r) x.1 + B.E.minpolyIdentity (natDegreeEqQ l) (B.filterInProof_4 x) := by
@@ -357,7 +357,7 @@ theorem minpolyIdentityIdentity_5 (h : OptimalSubvarieties.SubSubmoduleCondition
   have e' := (normalizerBound_2 a h').2.1
   have := ((a.G.f.coeffX_10 g _ _ n).2.1 _ (s T' w)).2.2
   omega
-theorem lieInProof_15 (s : OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition 𝔲) (h : T ∈ detEqUniv g r) : OptimalSubvarieties.IntegralIdentityLogCondition (OptimalSubvarieties.lieInProof_2 𝔲 T) T := (((a.l.extInProof_3 g r).2.2 T h).2.2.2.2.2 𝔲 s).1
+theorem lieInProof_15 (s : OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition 𝔲) (h : T ∈ upperLeftSiegelDomain g r) : OptimalSubvarieties.IntegralIdentityLogCondition (OptimalSubvarieties.lieInProof_2 𝔲 T) T := (((a.l.extInProof_3 g r).2.2 T h).2.2.2.2.2 𝔲 s).1
 theorem submoduleSubmoduleIdentity_4 (h : SubSubmoduleCondition l x) (h' : SubSubmoduleCondition k x) : SubSubmoduleCondition (l ⊓ k) x ∧ submoduleSubmodule (l ⊓ k) x = submoduleSubmodule l x ∩ submoduleSubmodule k x := by
   obtain ⟨n, e, -⟩ := (a.l.extInProof_12 g r _ _ h.1).2.2.2.1 _ h'.1
   exact ⟨⟨n, submoduleIdentityMulVecLinApply h.2 h'.2⟩, Set.ext fun z => ⟨fun u => ⟨⟨(e.le u.1).1, submoduleSubmoduleInclusion inf_le_left u.2⟩, (e.le u.1).2,
@@ -370,9 +370,9 @@ theorem minpolyIdentityIdentity_2 (h : OptimalSubvarieties.SubSubmoduleCondition
   obtain ⟨n, e, s⟩ := normalizerBound_2 a h
   obtain ⟨d1, d2, d3⟩ := ((d g _ _ _ B.singleIdentity_6).2 _ n.1).2 _ n.2.1
   exact ⟨d1.1 n, e.trans (congrArg _ d3), fun T' u => d2.le ⟨_, s T' u, rfl⟩⟩
-theorem lieEqSubDep_2 (s : OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition 𝔲) (h : T ∈ detEqUniv g r) : inrGtEqMatrix B (OptimalSubvarieties.lieInProof_2 𝔲 T) = B.DsImpl.subDep (B.π (rankLeMinpoly T)) := by
+theorem lieEqSubDep_2 (s : OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition 𝔲) (h : T ∈ upperLeftSiegelDomain g r) : inrGtEqMatrix B (OptimalSubvarieties.lieInProof_2 𝔲 T) = B.DsImpl.subDep (B.π (rankLeMinpoly T)) := by
   rw [inrGtEqMatrix, lieEqSubDep_3 a s h, ((d g _ _ _ B.singleIdentity_6).2 (rankLeMinpoly T) h.2).1]
-theorem submoduleSubmoduleMembership_3 (h : T ∈ detEqUniv g r) {y} (hy : y ∈ B.DsImpl.X) :
+theorem submoduleSubmoduleMembership_3 (h : T ∈ upperLeftSiegelDomain g r) {y} (hy : y ∈ B.DsImpl.X) :
     ∃ T', B.π (rankLeMinpoly T') = y ∧ ∀ 𝔩, OptimalSubvarieties.SubSubmoduleCondition 𝔩 T → y ∈ B.DsImpl.submoduleSubmodule (inrGtEqMatrix B 𝔩) (B.π (rankLeMinpoly T)) → T' ∈ OptimalSubvarieties.submoduleSubmodule 𝔩 T := by
   obtain ⟨τ, s, rfl⟩ := B.singleIdentity_6.2.2.2.2.1.surjOn hy
   obtain ⟨T', rfl, k⟩ := lift a h s

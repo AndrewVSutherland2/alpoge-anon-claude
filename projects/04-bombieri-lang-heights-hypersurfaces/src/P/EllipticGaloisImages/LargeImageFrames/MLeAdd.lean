@@ -102,9 +102,9 @@ theorem mLeAdd_5 {K : Subfield ℂ} (P : MvPolynomial (Fin 2) K) (τ₁ τ₂ : 
       rw [analyticOrderAt_of_not_analyticAt hna] at this
       simp at this
     exact han.analyticOrderAt_eq_natCast.1 (hordImpl i)
-  choose φ hφ hConstantCoeffEqZero hfg using hfac
+  choose φ hφ argumentInProof_407 hfg using hfac
   set u : Fin 2 → ℂ := fun i => xs i / φ i (τ i) with hudef
-  have hu : ∀ i, u i * φ i (τ i) = xs i := fun i => div_mul_cancel₀ _ (hConstantCoeffEqZero i)
+  have hu : ∀ i, u i * φ i (τ i) = xs i := fun i => div_mul_cancel₀ _ (argumentInProof_407 i)
   set w : Fin 2 → ℝ → ℂ := fun i s => (τ i : ℂ) + (s : ℂ) * u i with hw
   set y : ℝ → Fin 2 → ℂ := fun s i => u i * φ i (w i s) with hy
   have hwc : ∀ i, Continuous (w i) := fun i =>

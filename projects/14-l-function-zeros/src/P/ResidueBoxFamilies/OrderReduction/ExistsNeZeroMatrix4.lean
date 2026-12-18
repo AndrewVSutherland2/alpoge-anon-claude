@@ -194,7 +194,7 @@ theorem existsNeZeroMatrix_15 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
       hOneBound_6 := hOneBound_53
       arrIdentityIdentity := fun _ => rfl
       two_le := hk2Impl }
-  have hPowEqPolynomial_2 : ∀ v, BinaryForms.onePointMatrix (F.E.g v) = ((ν v : ℚ), (1 : ℚ)) := by
+  have hPowEqPolynomial_2 : ∀ v, BinaryForms.firstRowKernelVector (F.E.g v) = ((ν v : ℚ), (1 : ℚ)) := by
     intro v
     show (-(intMatrixCast ℚ (matrixInProof_13 (ν v)) 0 1), intMatrixCast ℚ (matrixInProof_13 (ν v)) 0 0) = _
     rw [matrixIdentity_272, matrixIdentity_272]
@@ -229,7 +229,7 @@ theorem existsNeZeroMatrix_15 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
       exact mul_nonneg (mul_nonneg ht0Impl.le (by linarith)) (Real.sqrt_nonneg _)
     have b3Impl : 0 ≤ Real.sqrt (EtaleCoordinatesGenusCondition.errorTerm mvPolynomialBound Θ (Fintype.card σ) ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ h ϖ t sc.T) / ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ := div_nonneg (Real.sqrt_nonneg _) (Nat.cast_nonneg _)
     linarith
-  have hdist : ∀ v, dist (F.E.z v) (((⌊sc.T ^ (1 / 100 : ℝ)⌋₊ : ℝ≥0))⁻¹ • D'.saturatedFiltration.fiber (BinaryForms.onePointMatrix (F.E.g v))) ≤ ((t : ℝ) * (o + 3 * realInProof_39) + 4 + t * (ε + 9 * ϖ + 20 / sc.T) * Real.sqrt (Fintype.card σ) +
+  have hdist : ∀ v, dist (F.E.z v) (((⌊sc.T ^ (1 / 100 : ℝ)⌋₊ : ℝ≥0))⁻¹ • D'.saturatedFiltration.fiber (BinaryForms.firstRowKernelVector (F.E.g v))) ≤ ((t : ℝ) * (o + 3 * realInProof_39) + 4 + t * (ε + 9 * ϖ + 20 / sc.T) * Real.sqrt (Fintype.card σ) +
         Real.sqrt (EtaleCoordinatesGenusCondition.errorTerm mvPolynomialBound Θ (Fintype.card σ) ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ h ϖ t sc.T) / ⌊sc.T ^ (1 / 100 : ℝ)⌋₊) := by
     intro v
     rw [hPowEqPolynomial_2 v]

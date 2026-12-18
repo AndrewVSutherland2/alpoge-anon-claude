@@ -58,10 +58,10 @@ theorem subLeMul_14 {F : Type} [Field F] [Algebra AlgebraicClosureCarrier F] {s 
     rwa [map_mul, map_mul, hMulLeOfForallLt, vb, mul_one, mul_one] at this
   rcases eq_or_ne y 0 with rfl | hy
   · simp
-  obtain ⟨K, π, hK, -, hAlgebraMapNeZero_2, -, hn⟩ := hvImpl.level {y}
+  obtain ⟨K, π, hK, -, argumentInProof_406, -, hn⟩ := hvImpl.level {y}
   obtain ⟨n, hn⟩ := hn y (hK (by simp)) hy
   have comapIffValuation_3 : v (algebraMap AlgebraicClosureCarrier F (π ^ (-n))) * v y = 1 := by
-    rw [hvImpl.const, map_zpow₀, hn, zpow_neg, inv_mul_cancel₀ (zpow_ne_zero _ (s.v.ne_zero_iff.2 hAlgebraMapNeZero_2))]
+    rw [hvImpl.const, map_zpow₀, hn, zpow_neg, inv_mul_cancel₀ (zpow_ne_zero _ (s.v.ne_zero_iff.2 argumentInProof_406))]
   have h := int (algebraMap AlgebraicClosureCarrier F (π ^ (-n)) * y) (by rw [map_mul, comapIffValuation_3])
   rw [map_mul, AlgEquiv.commutes, ← mul_sub, map_mul] at h
   calc v (α y - y) = (v (algebraMap AlgebraicClosureCarrier F (π ^ (-n))) * v y) * v (α y - y) := by rw [comapIffValuation_3, one_mul]

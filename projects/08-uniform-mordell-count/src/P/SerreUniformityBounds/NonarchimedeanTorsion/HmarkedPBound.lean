@@ -341,7 +341,7 @@ private lemma valueNeZero_394 (hCV : PrimeAddCharCondition_4) {n s k : ℕ} {κ 
     rw [h]
     exact mul_mem (prod_mem fun i _ => hE g _ _) (hφ y)
   set M : (Fin 3 → ZMod p) → ℂ := fun y => ∑ g ∈ R', zMod_13 ρ g e y with hMdefImpl
-  have hAevalEqZero : huHcard χ ((p : ℂ) ^ 12 * M x) ≠ 0 := by
+  have argumentInProof_403 : huHcard χ ((p : ℂ) ^ 12 * M x) ≠ 0 := by
     have hLogIdentity_106 : M x = ∑ g ∈ s', zMod_13 ρ g e x := by
       rw [hMdefImpl, hsdef, Finset.sum_filter_of_ne]
       intro g hg hNeInProof hg10
@@ -391,7 +391,7 @@ private lemma valueNeZero_394 (hCV : PrimeAddCharCondition_4) {n s k : ℕ} {κ 
     ring
   by_contra hno
   push Not at hno
-  apply hAevalEqZero
+  apply argumentInProof_403
   rw [boundedDegree_139, huHcardIdentity_7 χ _ _ fun y _ => mul_mem (prod_mem fun i _ => hE _ _ _) (u y).2]
   refine Finset.sum_eq_zero fun y _ => ?_
   rw [huHcardIdentity_4 χ (prod_mem fun i _ => hE _ _ _) (u y).2, huHcardIdentity_8 χ (u y).2]

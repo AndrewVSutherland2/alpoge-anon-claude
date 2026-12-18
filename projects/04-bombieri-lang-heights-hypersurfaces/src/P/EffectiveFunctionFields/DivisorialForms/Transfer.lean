@@ -287,11 +287,11 @@ end nonnegativeGtValuationCondition
 theorem nonnegativeGtValuationCondition : LiftAvoidsCentersCondition_3 := by
   intro polynomialInProof_117 hML hDL G G' liftInProof_39 logHeightInProof_12 hAlgebraMapIdentity_8 hClosureMembership s n P hP
   obtain ⟨hBs, nonnegativeGt, hms, hCs⟩ := hP
-  have hG : ValuationCondition G := liftInProof_39.1
+  have hG : IsGrowthFunction G := liftInProof_39.1
   obtain ⟨C0, hC0Impl⟩ := P.nonempty
   have hLogIdentity_406 : C0 ∈ P.log := P.sub hC0Impl
   obtain ⟨HomogeneousStdElimFderivData, hHouse, hCone_21, hCone_26⟩ := (hAlgebraMapIdentity_8 s n C0.Y (hCs C0 hLogIdentity_406).1).1
-  have hns : n ≤ G s := hBs.2.1.trans (hG.valuationStrictBound_2 s).le
+  have hns : n ≤ G s := hBs.2.1.trans (hG.lt_apply s).le
   obtain ⟨Hc, hHcNonneg, hPowEqBy_133, -, hCone_23⟩ := hClosureMembership (G s) n hns
   have phiInProof_4 : SizeCalculus.AlgOfSizeNatAbsCondition G := logHeightInProof_12.1
   have addBoundCls : ∀ C ∈ P.log, (∀ i, AlgOfSize (G s) C.Y.τ (C.t i)) ∧
@@ -300,7 +300,7 @@ theorem nonnegativeGtValuationCondition : LiftAvoidsCentersCondition_3 := by
     obtain ⟨hYLeS, htF, haS⟩ := hCs C hC
     let E : FieldCharZeroCharZeroQuotData := FieldCharZeroCharZeroQuotData.mk (K := C.Y.K) (τ := Fin n) C.Y.τ hYLeS.1
     exact ⟨fun i => _root_.Arithmetic.MilnorWood.Cone.nonnegativeGtValuationCondition.algOfSize
-      (hG.valuationStrictBound_2 s).le (htF.2 i), (phiInProof_4 E s C.a C.a haS haS).2.2.2.1⟩
+      (hG.lt_apply s).le (htF.2 i), (phiInProof_4 E s C.a C.a haS haS).2.2.2.1⟩
   have hclr : ∀ C ∈ P.log, ∀ O : ValuationSubring C.Y.K, (∀ l, C.Y.τ l ∈ O) →
       ∀ x, AlgOfSize (G s) C.Y.τ x → O.valuation (aeval C.Y.τ Hc * x) ≤ 1 := by
     intro C _ O hO x hx
@@ -519,10 +519,10 @@ theorem nonnegativeGtValuationCondition : LiftAvoidsCentersCondition_3 := by
   have hdc : Hc.totalDegree ≤ G^[2] s := hPowEqBy_133.1
   have hdu : HomogeneousStdElimFderivData.totalDegree ≤ G^[1] s := hCone_21.1
   have isIntegralInProof_187 : (Hc * HomogeneousStdElimFderivData).totalDegree ≤ G^[3] s :=
-    (totalDegree_mul _ _).trans (hG.add_memInProof hdc (hG.up hdu (by norm_num)))
-  have hMBound : P.m ≤ G^[3] s := hms.trans (hG.bLePow 3 s)
+    (totalDegree_mul _ _).trans (hG.add_le_iterate_succ hdc (hG.up hdu (by norm_num)))
+  have hMBound : P.m ≤ G^[3] s := hms.trans (hG.le_iterate 3 s)
   have hMap_3 : E ≤ G^[6] s :=
-    hG.add_memInProof (hG.add_memInProof (hG.mulLeMax hMBound isIntegralInProof_187) (hG.up hdu (by norm_num)))
+    hG.add_le_iterate_succ (hG.add_le_iterate_succ (hG.mul_le_iterate_succ hMBound isIntegralInProof_187) (hG.up hdu (by norm_num)))
       (hG.up (show G (G s) ≤ G^[2] s from le_rfl) (by norm_num))
   set s' := G^[6] s with hs'
   have hinf : ∀ f, P.SmoothMatrixMembershipCondition 1 f → ∀ l O, UpdateCondition_2 P.B.τ l O →
@@ -586,7 +586,7 @@ theorem nonnegativeGtValuationCondition : LiftAvoidsCentersCondition_3 := by
     have hpos : 0 < T ^ s' := lt_of_lt_of_le zero_lt_one (one_le_pow₀ coefficientNormInProof)
     exact (div_le_one₀ hpos).2 (hvalImpl.trans (pow_le_pow_right₀ coefficientNormInProof hMap_3))
   have hValueNonneg_70 : IndexMatrixCondition s' P.B.τ :=
-    _root_.Arithmetic.MilnorWood.Cone.nonnegativeGtValuationCondition.huInProof_2 (hG.bLePow 6 s) hBs
+    _root_.Arithmetic.MilnorWood.Cone.nonnegativeGtValuationCondition.huInProof_2 (hG.le_iterate 6 s) hBs
   obtain ⟨N, e, he, hspanImpl⟩ := (hAlgebraMapIdentity_8 s' n P.B hValueNonneg_70).2.1
   have hPowEqIterateOne : G s' = G^[7] s := (Function.iterate_succ_apply' G 6 s).symm
   have hc0 : aeval P.B.τ (Hc * HomogeneousStdElimFderivData) ≠ 0 := by
@@ -602,9 +602,9 @@ theorem nonnegativeGtValuationCondition : LiftAvoidsCentersCondition_3 := by
   have heightLeFinrank : (P.m + 1) * (G (G s) + G s) ≤ G s' := by
     rw [hPowEqIterateOne]
     have h1 : P.m + 1 ≤ G^[1] s := by
-      have := hG.valuationStrictBound_2 s; simp only [Function.iterate_one]; omega
-    refine hG.up (i := 4) (hG.mulLeMax (hG.up (i := 1) h1 (by norm_num))
-      (hG.add_memInProof (show G (G s) ≤ G^[2] s from le_rfl)
+      have := hG.lt_apply s; simp only [Function.iterate_one]; omega
+    refine hG.up (i := 4) (hG.mul_le_iterate_succ (hG.up (i := 1) h1 (by norm_num))
+      (hG.add_le_iterate_succ (show G (G s) ≤ G^[2] s from le_rfl)
         (hG.up (i := 1) (show G s ≤ G^[1] s from le_rfl) (by norm_num)))) (by norm_num)
   have hMatrixBound_2 : Bounded (G s') ((Hc * HomogeneousStdElimFderivData) ^ (P.m + 1)) :=
     (boundedDegree_2 (Fin n) Empty _ _ ((Hc * HomogeneousStdElimFderivData) ^ (P.m + 1)) ((Hc * HomogeneousStdElimFderivData) ^ (P.m + 1))).1 heightLeFinrank hHp
@@ -612,7 +612,7 @@ theorem nonnegativeGtValuationCondition : LiftAvoidsCentersCondition_3 := by
   let subalgebraInProof_4 : FieldCharZeroCharZeroQuotData := FieldCharZeroCharZeroQuotData.mk (K := P.B.K) (τ := Fin n) P.B.τ hBs.1
   have tendstoAtTop_25 : ∀ k, AlgOfSize (G s') P.B.τ (P.B.τ k) := fun k =>
     _root_.Arithmetic.MilnorWood.Cone.nonnegativeGtValuationCondition.algOfSize
-      (hG.1 (hG.bLePow 6 s))
+      (hG.1 (hG.le_iterate 6 s))
       ((phiInProof_4 subalgebraInProof_4 s (P.y i1Impl) (P.y i1Impl) (nonnegativeGt.2 i1Impl) (nonnegativeGt.2 i1Impl)).2.2.2.2.1 k)
   have toSInProof : SizeCalculus.AlgOfSizeQuotOfSizeCondition G := logHeightInProof_12.2.1
   set c := aeval P.B.τ (Hc * HomogeneousStdElimFderivData) ^ (P.m + 1) with hCEqAdd
@@ -630,7 +630,7 @@ theorem nonnegativeGtValuationCondition : LiftAvoidsCentersCondition_3 := by
           ((Hc * HomogeneousStdElimFderivData) ^ (P.m + 1))).2.2.2.2.2.2.2.2.2.1 hMatrixBound_2 some, ?_, ?_⟩
       · have h1 := (boundedDegree_2 (Option (Fin n)) Empty 0 0 0 0).2.2.1 none
         exact (boundedDegree_2 _ Empty 1 _ (MvPolynomial.X none) (MvPolynomial.X none)).1
-          (by have := hG.valuationStrictBound_2 s'; omega) h1
+          (by have := hG.lt_apply s'; omega) h1
       · rw [aeval_rename]; simpa [w, Function.comp_def, hCEqAdd] using hc'
       · rw [aeval_rename, MvPolynomial.aeval_X]
         have : aeval (w ∘ some) ((Hc * HomogeneousStdElimFderivData) ^ (P.m + 1)) = c := by

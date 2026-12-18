@@ -91,6 +91,6 @@ theorem mulIdentity_104 [Fintype Γ] {k : ℕ} {c : Fin k → ℤ}
     hZImpl p c (fun v => α • entropyFiltration W E ⊞₂ y v) s = ((k : ℝ≥0) * α) • entropyFiltration W E ⊞₂ hZImpl p c y s := by
   obtain ⟨B, hB, hZ'⟩ := hE.rangeIdentity hi
   simp only [← hB.top, boxMidIdentityEq (_ • B.top W)]
-  exact mulIdentity_245 p hc B.topInProof (fun v => FamElimInrDepNilData.lamInProof_4 ((hy v).existsMvPolynomialAeval hZ')) α s
+  exact mulIdentity_245 p hc B.topInProof (fun v => RenamedBlock.lamInProof_4 ((hy v).existsMvPolynomialAeval hZ')) α s
 
 end ArithmeticProofFramework.ResidueGeometry

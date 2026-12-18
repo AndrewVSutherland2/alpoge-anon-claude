@@ -193,8 +193,8 @@ def partialFractionTaylorCoeff (a : ℕ) (w : Fin k) (o : ℕ) (comapIffValuatio
     (F.u a w fIff.2 : ℚ) ^ (-((2 * F.intermediateFieldFrame - fIff.1 + o : ℕ) : ℤ)) * comapIffValuation fIff
 
 theorem mulVecIdentity_4 (a : ℕ) (c : Fin k) (comapIffValuation : Fin (2 * F.intermediateFieldFrame) × Fin k → ℚ)
-    (n : Fin (k * (2 * F.intermediateFieldFrame))) : (F.evalDistinctElim a c).mulVec comapIffValuation n = partialFractionTaylorCoeff F a (F.mvPolynomialNeZero_3 c n) (n / k) comapIffValuation := by
-  simp only [Matrix.mulVec, dotProduct, NodeInjInjectiveNodeData.evalDistinctElim, Matrix.of_apply, partialFractionTaylorCoeff]
+    (n : Fin (k * (2 * F.intermediateFieldFrame))) : (F.taylorCoeffMatrix a c).mulVec comapIffValuation n = partialFractionTaylorCoeff F a (F.mvPolynomialNeZero_3 c n) (n / k) comapIffValuation := by
+  simp only [Matrix.mulVec, dotProduct, NodeInjInjectiveNodeData.taylorCoeffMatrix, Matrix.of_apply, partialFractionTaylorCoeff]
 
 def rootIff (a : ℕ) (w : Fin k) (comapIffValuation : Fin (2 * F.intermediateFieldFrame) × Fin k → ℚ) : PowerSeries ℚ :=
   ∑ fIff : Fin (2 * F.intermediateFieldFrame) × Fin k, PowerSeries.C ((a : ℚ) ^ (-((2 * F.intermediateFieldFrame - fIff.1 : ℕ) : ℤ)) * comapIffValuation fIff) *

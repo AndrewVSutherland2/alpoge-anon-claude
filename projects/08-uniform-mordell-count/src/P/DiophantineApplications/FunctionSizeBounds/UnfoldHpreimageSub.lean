@@ -34,7 +34,7 @@ public theorem unfoldHpreimageSub : CorollariesCurvesCondition_14 := by
   intro F K _ _ _ _ 𝓑 P₀ y g k H₀ H q M _ _ P j hLogLeZ hH hq hpreimageSub_4 hIdx hM
   classical
   have hSizedIdentity_4 : SizedImpl 𝓑 P₀ y g H := sizedInProof hLogLeZ hH
-  have filterInProof_55 : ValuationCondition G := liftInProof_39.1
+  have filterInProof_55 : IsGrowthFunction G := liftInProof_39.1
   obtain ⟨hlt, -, -, -, -, -⟩ := hAlgebraMapIdentity_8 G filterInProof_55
   obtain ⟨PullBindCondition⟩ := hpreimageSub F K hLogLeZ.aevalEqAlgebraMap 𝓑.D (𝓑.CardCarrier ⊕ Empty)
   obtain ⟨instMaxInProof_2, hznImpl⟩ := hEE F K 𝓑.D (𝓑.CardCarrier ⊕ Empty) PullBindCondition (Sum.elim q Empty.elim) (by
@@ -229,8 +229,8 @@ public theorem unfoldHpreimageSub : CorollariesCurvesCondition_14 := by
       simp [hWdef, hΦ]
     have hinj : ∀ i, Function.Injective (P.x (.inr i)) := fun i => (P.x (.inr i)).toRingHom.injective
     have hvar : ∀ i f (hf : f ∈ univImage_52), f ≠ 0 → P.x (.inr i) f ≠ 0 ∧
-        QuotOfSize (G' (g + k)) W (P.x (.inr i) f) := fun i f hf rEqZero => by
-      refine ⟨(map_ne_zero_iff _ (hinj i)).2 rEqZero, ?_⟩
+        QuotOfSize (G' (g + k)) W (P.x (.inr i) f) := fun i f hf argumentInProof_438 => by
+      refine ⟨(map_ne_zero_iff _ (hinj i)).2 argumentInProof_438, ?_⟩
       have h := quotOfSizeMvPolynomial W (MvPolynomial.X (i, univImage_52.equivFin ⟨f, hf⟩))
         ((addInProof _ Empty 1 0 0 0).2.2.1 (i, univImage_52.equivFin ⟨f, hf⟩))
       rw [MvPolynomial.aeval_X, hW] at h
@@ -243,8 +243,8 @@ public theorem unfoldHpreimageSub : CorollariesCurvesCondition_14 := by
     rcases hu with ((((hu | hu) | hu) | hu | hu) | hu)
     · obtain ⟨⟨i, f⟩, hif, rfl⟩ := Finset.mem_image.1 hu
       obtain ⟨-, hf⟩ := Finset.mem_product.1 hif
-      obtain ⟨hf, rEqZero⟩ := Finset.mem_filter.1 hf
-      exact hvar i f (by simp only [hCoeffIdentity_17, Finset.mem_union]; exact Or.inl (Or.inl (Or.inl hf))) rEqZero
+      obtain ⟨hf, argumentInProof_438⟩ := Finset.mem_filter.1 hf
+      exact hvar i f (by simp only [hCoeffIdentity_17, Finset.mem_union]; exact Or.inl (Or.inl (Or.inl hf))) argumentInProof_438
     · obtain ⟨⟨i, f⟩, hif, rfl⟩ := Finset.mem_image.1 hu
       obtain ⟨-, hf⟩ := Finset.mem_product.1 hif
       refine hvar i f (by simp only [hCoeffIdentity_17, Finset.mem_union]; exact Or.inl (Or.inl (Or.inr hf))) ?_

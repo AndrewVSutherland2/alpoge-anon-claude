@@ -117,12 +117,12 @@ theorem coreIffValuation (cm : FiniteDimensionalStarCondition E) (ρ : MatrixMvP
       exact ⟨by module, by module⟩
     obtain ⟨c, w⟩ := FiniteDimensionalLieModuleCondition.z (A := A) (l := l) a v0 q
     have k : ∀ m, SingleLieSubalgebraCases A l m → c / (2 * I) - (m ⬝ᵥ P.μ σ : ℤ) ∈ spectrum ℂ (ρ (S σ.symm (-I • comapIdentity J))) := fun m o => by
-      obtain ⟨w, finsuppStrictBound, -, f⟩ : FiniteDimensionalLieModuleCondition (Fin k → ℂ) _ c A _ _ (P.μ σ) l m := by
+      obtain ⟨w, argumentInProof_399, -, f⟩ : FiniteDimensionalLieModuleCondition (Fin k → ℂ) _ c A _ _ (P.μ σ) l m := by
         induction o with
         | z => exact w
         | s m i _ ih => exact ih.s pderivGt t.two ne a i
       have z : 2 * I ≠ 0 := mul_ne_zero two_ne_zero I_ne_zero
-      refine specIffRange.2 ⟨w, finsuppStrictBound, smul_right_injective _ z (((smul_mulVec _ _ _).symm.trans f).trans ?_)⟩
+      refine specIffRange.2 ⟨w, argumentInProof_399, smul_right_injective _ z (((smul_mulVec _ _ _).symm.trans f).trans ?_)⟩
       beta_reduce
       rw [smul_smul, mul_sub, mul_div_cancel₀ _ z, mul_comm]
     exact fun m m' o o' => e _ _ (k m' o') _ (k m o) _ (by rw [sub_dotProduct, Int.cast_sub]; ring)

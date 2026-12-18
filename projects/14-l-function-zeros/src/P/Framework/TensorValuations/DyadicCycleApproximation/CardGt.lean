@@ -12,7 +12,7 @@ namespace ArithmeticProofFramework
 namespace GridTensorNetworks
 
 variable {Y : Type} [Fintype Y] [DecidableEq Y]
-theorem iffForallFinTwoForallBool {p : weierstrassCurveSubmodule → Prop} :
+theorem iffForallFinTwoForallBool {p : CellLeg → Prop} :
     (∀ l, p l) ↔ p (loadInProof_2 0) ∧ p (loadInProof_2 1) ∧ p (loadInProof_2 2) ∧ p (loadInProof_2 3) := by
   simp [Prod.forall, Fin.forall_fin_two, Bool.forall_bool, loadInProof_2] <;> tauto
 
@@ -33,7 +33,7 @@ theorem univCard_5 :
     iffForallFinTwoForallBool.2 ⟨rfl, (h 0).symm, (h 1).trans (h 2).symm, (h 2).symm⟩
   exact fun u _ v _ => (hx u).trans (hx v).symm
 
-theorem cardGt_13 [Nonempty Y] {T : (weierstrassCurveSubmodule → Y) → ℚ} (hT : Integral T) :
+theorem cardGt_13 [Nonempty Y] {T : (CellLeg → Y) → ℚ} (hT : Integral T) :
     LogIdentityCondition loadInProof T fun i => Fintype.card Y ^ ![1, 1, 2, 0] i := by
   choose t ht using hT
   refine MaxCondition.trans (MaxCondition.logIdentity_11 (en := fun e => loadInProof (![0, 1, 2, 2] e)) (A := fun _ => Y)

@@ -280,9 +280,9 @@ theorem existsMatrixNeZero_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDo
     have h1 := boxInr d s.isOpenMemTarget X hX
     rw [famIdentity_2 d (fun α => (s.ζ α).toFamImpl) X hX] at h1
     exact h1.trans (sqrtBound_61 hRevIdentity hCardIdentity_170 ho ε)
-  · intro δ hA Q' _ hQ' differentiableOnEqExp J'
+  · intro δ hA Q' _ hQ' argumentInProof_397 J'
     obtain ⟨Q, hAevalGtElim, hCoeffMembership, hQ⟩ := neZeroLeLog_2 d hT.1 hLogLeU hlo Q' (fun a => Nat.pos_of_neZero (Q' a))
-      (fun a => ⟨hQ' a, (differentiableOnEqExp a).1, (differentiableOnEqExp a).2.trans (by linarith)⟩)
+      (fun a => ⟨hQ' a, (argumentInProof_397 a).1, (argumentInProof_397 a).2.trans (by linarith)⟩)
     have : ∀ α, NeZero (Q α) := fun α => ⟨(hAevalGtElim α).ne'⟩
     have hJdImpl : ∀ b, Nonempty (w.AtTopMeasureCondition sc (Q (d (Sum.inr b))) (ofApply h η P (d (Sum.inr b)))) := fun b =>
       (hSup _ (epInProof_3 (d (Sum.inr b)))).1 _ (hQ _).2.1 ((hQ _).2.2.trans (by linarith))

@@ -8,9 +8,9 @@ public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.IteApplyRes
 open Finset
 noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.IteNeRightIffFlatTheory
-open kroneckerMapTraceEnd
+open WeightedLabelledTensor
 open Flat (Vleft)
-variable (F : Flat) {a b : kroneckerMapTraceEnd}
+variable (F : Flat) {a b : WeightedLabelledTensor}
 
 theorem vleftIdentity {V : Type} [Fintype V] [DecidableEq V] (y : V → EuclideanPlane) : F.g y = Vleft y := by
   rcases isEmpty_or_nonempty V with hV | hV
@@ -18,9 +18,9 @@ theorem vleftIdentity {V : Type} [Fintype V] [DecidableEq V] (y : V → Euclidea
     rw [vleftEqZero, TensorValuation.g, F.const _ _ fun u => hV.elim u, zero_div]
   · exact F.vleftIdentity y
 
-theorem subsingletonElimEq (hV : IsEmpty a.V) (ha : a.T ≠ 0) : a.zMod_7 F = a.finsuppStrictBound := by
+theorem subsingletonElimEq (hV : IsEmpty a.V) (ha : a.T ≠ 0) : a.flatValue F = a.weightOffset := by
   have hw : a.wt = 0 := funext hV.elim
-  rw [zMod_7, hw, GNonnegMonoGNonnegData.sSupIdentity_2 _ ha]
+  rw [flatValue, hw, GNonnegMonoGNonnegData.sSupIdentity_2 _ ha]
   simp [polynomialGNonneg, F.const _ _ fun u => hV.elim u]
 
 theorem valueNeZero_20 (ha : a.T ≠ 0) (hb : b.T ≠ 0) : (a.mul b).T ≠ 0 := by
@@ -28,7 +28,7 @@ theorem valueNeZero_20 (ha : a.T ≠ 0) (hb : b.T ≠ 0) : (a.mul b).T ≠ 0 := 
   obtain ⟨x', hx'⟩ := Function.ne_iff.1 hb
   exact Function.ne_iff.2 ⟨Sum.rec (motive := (a.mul b).X) x x', _root_.mul_ne_zero hx hx'⟩
 
-theorem submatrixIdentity_7 (ha : a.T ≠ 0) (hb : b.T ≠ 0) : (a.mul b).zMod_7 F = a.zMod_7 F + b.zMod_7 F := by
+theorem submatrixIdentity_7 (ha : a.T ≠ 0) (hb : b.T ≠ 0) : (a.mul b).flatValue F = a.flatValue F + b.flatValue F := by
   obtain ⟨x, hx⟩ := Function.ne_iff.1 ha
   obtain ⟨x', hx'⟩ := Function.ne_iff.1 hb
   have e := le_antisymm
@@ -36,22 +36,22 @@ theorem submatrixIdentity_7 (ha : a.T ≠ 0) (hb : b.T ≠ 0) : (a.mul b).zMod_7
       (Sum.rec (motive := fun v => (a.mul b).X v → _) (fun v z => (Function.update x v z, x'))
         fun v z => (x, Function.update x' v z))
       (fun z => by
-        simp only [tensorKroneckerProduct, push, kroneckerMapTraceEnd.mul]
+        simp only [tensorKroneckerProduct, push, WeightedLabelledTensor.mul]
         congr 1 <;> congr 1 <;> funext v
         exacts [(Function.update_self (β := a.X) v (z (.inl v)) x).symm,
           (Function.update_self (β := b.X) v (z (.inr v)) x').symm])
       (valueNeZero_20 ha hb) (ws := (a.mul b).wt) fun v z => by
         cases v with
-        | inl v => simpa [kroneckerMapTraceEnd.mul, filter_eq'] using
+        | inl v => simpa [WeightedLabelledTensor.mul, filter_eq'] using
             (congrArg (a.wt v) (Function.update_self v z x)).ge
-        | inr v => simpa [kroneckerMapTraceEnd.mul, filter_eq'] using
+        | inr v => simpa [WeightedLabelledTensor.mul, filter_eq'] using
             (congrArg (b.wt v) (Function.update_self v z x')).ge)
     (GNonnegMonoGNonnegData.sSupBound_2 (polynomialGNonneg F.toTensorValuation (a.mul b).y) (T := (a.mul b).T)
       (Sum.rec (motive := fun v => _ → (a.mul b).X v) (fun v p => p.1 v) fun v p => p.2 v)
       (fun _ => rfl) (Function.ne_iff.2 ⟨fun _ => (x, x'), _root_.mul_ne_zero hx hx'⟩)
       (ws := fun (v : a.V ⊕ b.V) p => (∑ u with Sum.inl u = v, a.wt u (p.1 u)) +
         ∑ u with Sum.inr u = v, b.wt u (p.2 u))
-      fun v z => by cases v <;> simp [kroneckerMapTraceEnd.mul, filter_eq'])
+      fun v z => by cases v <;> simp [WeightedLabelledTensor.mul, filter_eq'])
   have k := sSupIdentity_11 F.toTensorValuation (a.mul b).y (S := push Sum.inl a.T)
     (T := push Sum.inr b.T) (Function.ne_iff.2 ⟨fun (_ : a.V ⊕ b.V) => x, hx⟩)
     (Function.ne_iff.2 ⟨fun (_ : a.V ⊕ b.V) => x', hx'⟩)
@@ -61,48 +61,48 @@ theorem submatrixIdentity_7 (ha : a.T ≠ 0) (hb : b.T ≠ 0) : (a.mul b).zMod_7
   have := (e.trans k).trans (congrArg₂ (· + ·) (sSupIdentity_4 F.toTensorValuation Sum.inl ha (a.mul b).y a.wt)
     (sSupIdentity_4 F.toTensorValuation Sum.inr hb (a.mul b).y b.wt))
   change _ = (polynomialGNonneg F.toTensorValuation a.y).sSupInProof_2 a.T a.wt + (polynomialGNonneg F.toTensorValuation b.y).sSupInProof_2 b.T b.wt at this
-  have h0 : (a.mul b).finsuppStrictBound = a.finsuppStrictBound + b.finsuppStrictBound := rfl
-  rw [zMod_7, zMod_7, zMod_7]
+  have h0 : (a.mul b).weightOffset = a.weightOffset + b.weightOffset := rfl
+  rw [flatValue, flatValue, flatValue]
   linarith
 
 open Classical in
-@[reducible] def pi {M : Type} [Fintype M] (Y : M → kroneckerMapTraceEnd) : kroneckerMapTraceEnd where
+@[reducible] def pi {M : Type} [Fintype M] (Y : M → WeightedLabelledTensor) : WeightedLabelledTensor where
   V := Σ m, (Y m).V
   X p := (Y p.1).X p.2
   T z := ∏ m, (Y m).T fun l => z ⟨m, l⟩
   y p := (Y p.1).y p.2
   wt p := (Y p.1).wt p.2
-  finsuppStrictBound := ∑ m, (Y m).finsuppStrictBound
+  weightOffset := ∑ m, (Y m).weightOffset
 
-theorem supportLeUniv_pi {M : Type} [Fintype M] (Y : M → kroneckerMapTraceEnd) (z : ∀ p, (pi Y).X p) :
-    (pi Y).supportLeUniv z = ∑ m, (Y m).supportLeUniv fun l => z ⟨m, l⟩ := by
-  simp [supportLeUniv, Fintype.sum_sigma, sum_add_distrib]
+theorem totalWeight_pi {M : Type} [Fintype M] (Y : M → WeightedLabelledTensor) (z : ∀ p, (pi Y).X p) :
+    (pi Y).totalWeight z = ∑ m, (Y m).totalWeight fun l => z ⟨m, l⟩ := by
+  simp [totalWeight, Fintype.sum_sigma, sum_add_distrib]
 
-theorem T_pi_ne_zero {M : Type} [Fintype M] {Y : M → kroneckerMapTraceEnd} (h : ∀ m, (Y m).T ≠ 0) :
+theorem T_pi_ne_zero {M : Type} [Fintype M] {Y : M → WeightedLabelledTensor} (h : ∀ m, (Y m).T ≠ 0) :
     (pi Y).T ≠ 0 := by
   choose x hx using fun m => Function.ne_iff.1 (h m)
   exact Function.ne_iff.2 ⟨fun p => x p.1 p.2, prod_ne_zero_iff.2 fun m _ => hx m⟩
 
-theorem pi_step_comp_equiv {M M' : Type} [Fintype M] [Fintype M'] (e : M' ≃ M) (Y : M → kroneckerMapTraceEnd) :
+theorem pi_step_comp_equiv {M M' : Type} [Fintype M] [Fintype M'] (e : M' ≃ M) (Y : M → WeightedLabelledTensor) :
     (pi Y).MatrixTranslateIsSymmPhaseCases (pi fun m => Y (e m)) := by
   refine MatrixTranslateIsSymmPhaseCases.finiteRangeBddAbove (fun p => ⟨e p.1, p.2⟩) (fun _ => rfl) (fun _ _ => True) (fun _ x => x)
     (fun z _ => (e.prod_comp fun m => (Y m).T fun l => z ⟨m, l⟩).symm) (fun _ _ _ => trivial)
     fun z _ => ?_
-  rw [supportLeUniv_pi, supportLeUniv_pi]
-  exact (e.sum_comp fun m => (Y m).supportLeUniv fun l => z ⟨m, l⟩).ge
+  rw [totalWeight_pi, totalWeight_pi]
+  exact (e.sum_comp fun m => (Y m).totalWeight fun l => z ⟨m, l⟩).ge
 
-private def piOptionSplitVar {M : Type} [Fintype M] (Y : Option M → kroneckerMapTraceEnd) :
+private def piOptionSplitVar {M : Type} [Fintype M] (Y : Option M → WeightedLabelledTensor) :
     (pi Y).V → ((Y none).mul (pi fun m => Y (some m))).V
   | ⟨none, l⟩ => .inl l
   | ⟨some m, l⟩ => .inr ⟨m, l⟩
 
-private def piOptionSplitCoord {M : Type} [Fintype M] (Y : Option M → kroneckerMapTraceEnd) :
+private def piOptionSplitCoord {M : Type} [Fintype M] (Y : Option M → WeightedLabelledTensor) :
     ∀ p, ((Y none).mul (pi fun m => Y (some m))).X (piOptionSplitVar Y p) → (pi Y).X p
   | ⟨none, _⟩, x => x
   | ⟨some _, _⟩, x => x
 
-theorem val_pi_option {M : Type} [Fintype M] (Y : Option M → kroneckerMapTraceEnd) (h : ∀ m, (Y m).T ≠ 0) :
-    (pi Y).zMod_7 F = ((Y none).mul (pi fun m => Y (some m))).zMod_7 F := by
+theorem val_pi_option {M : Type} [Fintype M] (Y : Option M → WeightedLabelledTensor) (h : ∀ m, (Y m).T ≠ 0) :
+    (pi Y).flatValue F = ((Y none).mul (pi fun m => Y (some m))).flatValue F := by
   refine le_antisymm (MatrixTranslateIsSymmPhaseCases.zModBound F ?_ (T_pi_ne_zero h))
     (MatrixTranslateIsSymmPhaseCases.zModBound F ?_ (valueNeZero_20 (h none) (T_pi_ne_zero fun m => h (some m))))
   · refine MatrixTranslateIsSymmPhaseCases.finiteRangeBddAbove (Sum.elim (fun l => ⟨none, l⟩) fun p => ⟨some p.1, p.2⟩)
@@ -111,20 +111,20 @@ theorem val_pi_option {M : Type} [Fintype M] (Y : Option M → kroneckerMapTrace
         (fun p => ⟨some p.1, p.2⟩) v) → ((Y none).mul (pi fun m => Y (some m))).X v)
         (fun _ => id) fun _ => id)
       (fun z _ => Fintype.prod_option _) (fun _ _ _ => trivial) fun z _ => by
-      rw [inlIdentity_4, supportLeUniv_pi, Fintype.sum_option]
-      exact add_le_add le_rfl (supportLeUniv_pi (fun m => Y (some m)) fun p => z ⟨some p.1, p.2⟩).ge
+      rw [inlIdentity_4, totalWeight_pi, Fintype.sum_option]
+      exact add_le_add le_rfl (totalWeight_pi (fun m => Y (some m)) fun p => z ⟨some p.1, p.2⟩).ge
   · refine MatrixTranslateIsSymmPhaseCases.finiteRangeBddAbove (piOptionSplitVar Y) (fun p => by rcases p with ⟨_ | m, l⟩ <;> rfl)
       (fun _ _ => True) (piOptionSplitCoord Y) (fun z _ => (Fintype.prod_option fun o =>
         (Y o).T fun l => piOptionSplitCoord Y ⟨o, l⟩ (z (piOptionSplitVar Y ⟨o, l⟩))).symm)
       (fun _ _ _ => trivial) fun z _ => by
-      rw [inlIdentity_4, supportLeUniv_pi Y, Fintype.sum_option]
-      exact add_le_add le_rfl (supportLeUniv_pi _ _).le
+      rw [inlIdentity_4, totalWeight_pi Y, Fintype.sum_option]
+      exact add_le_add le_rfl (totalWeight_pi _ _).le
 
-theorem val_pi {M : Type} [Fintype M] (Y : M → kroneckerMapTraceEnd) (h : ∀ m, (Y m).T ≠ 0) :
-    (pi Y).zMod_7 F = ∑ m, (Y m).zMod_7 F := by
+theorem val_pi {M : Type} [Fintype M] (Y : M → WeightedLabelledTensor) (h : ∀ m, (Y m).T ≠ 0) :
+    (pi Y).flatValue F = ∑ m, (Y m).flatValue F := by
   revert Y
   refine Fintype.induction_empty_option
-    (P := fun M _ => ∀ Y : M → kroneckerMapTraceEnd, (∀ m, (Y m).T ≠ 0) → (pi Y).zMod_7 F = ∑ m, (Y m).zMod_7 F)
+    (P := fun M _ => ∀ Y : M → WeightedLabelledTensor, (∀ m, (Y m).T ≠ 0) → (pi Y).flatValue F = ∑ m, (Y m).flatValue F)
     ?_ ?_ ?_ M
   · intro α β _ e ih Y h
     let : Fintype α := Fintype.ofEquiv β e.symm
@@ -140,31 +140,31 @@ theorem val_pi {M : Type} [Fintype M] (Y : M → kroneckerMapTraceEnd) (h : ∀ 
     rw [val_pi_option F Y h, submatrixIdentity_7 F (h none) (T_pi_ne_zero fun _ => h _), ih _ fun _ => h _,
       Fintype.sum_option]
 
-@[reducible] def pow (a : kroneckerMapTraceEnd) (n : ℕ) : kroneckerMapTraceEnd where
+@[reducible] def pow (a : WeightedLabelledTensor) (n : ℕ) : WeightedLabelledTensor where
   V := a.V
   X v := Fin n → a.X v
   T := tensorPower n a.T
   y := a.y
   wt v x := ∑ i, a.wt v (x i)
-  finsuppStrictBound := n * a.finsuppStrictBound
+  weightOffset := n * a.weightOffset
 
-theorem mulIdentity_327 (ha : a.T ≠ 0) (n : ℕ) : (pow a n).zMod_7 F = n * a.zMod_7 F := by
-  simp only [zMod_7, pow, GNonnegMonoGNonnegData.sSupIdentity_3 _ ha]
+theorem mulIdentity_327 (ha : a.T ≠ 0) (n : ℕ) : (pow a n).flatValue F = n * a.flatValue F := by
+  simp only [flatValue, pow, GNonnegMonoGNonnegData.sSupIdentity_3 _ ha]
   ring
 
-theorem sumIdentity_138 (a : kroneckerMapTraceEnd) (n : ℕ) (z : ∀ v, (pow a n).X v) :
-    (pow a n).supportLeUniv z = ∑ i, a.supportLeUniv fun v => z v i := by
-  simp only [supportLeUniv, pow, sum_add_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
+theorem sumIdentity_138 (a : WeightedLabelledTensor) (n : ℕ) (z : ∀ v, (pow a n).X v) :
+    (pow a n).totalWeight z = ∑ i, a.totalWeight fun v => z v i := by
+  simp only [totalWeight, pow, sum_add_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
   rw [sum_comm]
 
 open Classical in
-@[reducible] def lab (a : kroneckerMapTraceEnd) (u : a.V) {M : Type} (c : a.X u → M) (n : ℕ) (k : M → ℕ) :
-    kroneckerMapTraceEnd :=
+@[reducible] def lab (a : WeightedLabelledTensor) (u : a.V) {M : Type} (c : a.X u → M) (n : ℕ) (k : M → ℕ) :
+    WeightedLabelledTensor :=
   { pow a n with T := fun z => if logLeFinrank c (z u) = k then tensorPower n a.T z else 0 }
 
 theorem sBound_14 (ha : a.T ≠ 0) (u : a.V) {M : Type} (c : a.X u → M) {s : ℝ}
-    (h : ∀ n k, (lab a u c n k).T ≠ 0 → (lab a u c n k).zMod_7 F ≤ n * s) : a.zMod_7 F ≤ s := by
-  rw [zMod_7, ← le_sub_iff_add_le]
+    (h : ∀ n k, (lab a u c n k).T ≠ 0 → (lab a u c n k).flatValue F ≤ n * s) : a.flatValue F ≤ s := by
+  rw [flatValue, ← le_sub_iff_add_le]
   refine GNonnegMonoGNonnegData.sBound_5 _ ha fun n τ hP => ?_
   obtain ⟨z₀, hz₀⟩ := Function.ne_iff.1 hP
   have hτ := finProdFinEquivEq hz₀
@@ -180,8 +180,8 @@ theorem sBound_14 (ha : a.T ≠ 0) (u : a.V) {M : Type} (c : a.X u → M) {s : �
     (fun _ => valueEqZero_70 _ _) (fun z hz => by rw [sumIdentity_38 a.wt hz]; simp) hP
   have hL : (lab a u c n k).T ≠ 0 :=
     Function.ne_iff.2 ⟨z₀, by simpa [lab, hk z₀ hτ, iteEqLeftEq _ _ hτ] using hz₀⟩
-  have h0 : (lab a u c n k).zMod_7 F = (polynomialGNonneg F.toTensorValuation a.y).sSupInProof_2 (lab a u c n k).T (lab a u c n k).wt +
-    n * a.finsuppStrictBound := rfl
+  have h0 : (lab a u c n k).flatValue F = (polynomialGNonneg F.toTensorValuation a.y).sSupInProof_2 (lab a u c n k).T (lab a u c n k).wt +
+    n * a.weightOffset := rfl
   rw [Nat.cast_one, one_mul] at key
   change (polynomialGNonneg F.toTensorValuation a.y).val (zMemRange (fun _ x => x) a.T n τ) + _ ≤ _ at key
   linarith [h n k hL]

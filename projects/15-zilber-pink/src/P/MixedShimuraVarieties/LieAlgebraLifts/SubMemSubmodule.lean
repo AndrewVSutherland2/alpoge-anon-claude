@@ -9,9 +9,9 @@ variable {g r : ℕ}
 
 theorem lieEqSubDep (T : Pt (g + r)) : lieInProof_2 ⊥ T = subDep T :=
   sup_eq_left.2 (LieSubalgebra.lieSpan_le.2 (by rintro _ ⟨S, h, rfl⟩; simp [(Submodule.mem_bot ℚ).1 h]))
-theorem addIdentity_49 (τ : Pt g) (v : subringInProof_9 g r ℝ) (s S : Pt r) : mvPolynomialEqAeval τ v (S + s) = mvPolynomialEqAeval τ v s + distBound_6 g S := by
+theorem addIdentity_49 (τ : Pt g) (v : subringInProof_9 g r ℝ) (s S : Pt r) : mvPolynomialEqAeval τ v (S + s) = mvPolynomialEqAeval τ v s + lowerRightBlock g S := by
   ext i j
-  simp only [mvPolynomialEqAeval, distBound_6, reindex_apply, submatrix_apply, Matrix.add_apply]
+  simp only [mvPolynomialEqAeval, lowerRightBlock, reindex_apply, submatrix_apply, Matrix.add_apply]
   rcases finSumFinEquiv.symm i with a | a <;> rcases finSumFinEquiv.symm j with b | b <;> simp
   ring
 theorem subIsSymmEq (τ : Pt g) (v : subringInProof_9 g r ℝ) (s : Pt r) : rankLeMinpoly (mvPolynomialEqAeval τ v s) = τ := by ext i j; simp [rankLeMinpoly, mvPolynomialEqAeval]
@@ -23,20 +23,20 @@ theorem isSymmInProof_3 {U : Sub r} (h : ∀ S ∈ U, S.IsSymm) {S : Pt r} (m : 
   | smul c x _ a => exact a.smul c
 theorem spanIdentity_13 : SubringIsHomogeneousOneData (0 : matrixSymplecticGroup g ℚ) := by simp [SubringIsHomogeneousOneData]
 def subMemSubmodule (S : Pt r) (o : Ox r) : ℂ := (fun j => (inlIdentity o j : ℂ)) ⬝ᵥ S *ᵥ (fun j => (inlIdentity o j : ℂ)) / 2
-theorem finsuppSupportedIUnionNe {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) :
+theorem finsuppSupportedIUnionNe {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) :
     co M T ≠ 0 := fun e => let ⟨c, hc⟩ := (submoduleInProof_8.off T h).2 none; hc (congrFun e _)
 theorem analyticAtGtMatrix (b1Impl : B1Impl) {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {Φ : E → Pt (g + r)} {w : E}
-    (h : ∀ i j, AnalyticAt ℂ (fun w => Φ w i j) w) (m : Φ w ∈ detEqUniv g r) (M : ℕ) (k : elimAddCases g r M) :
+    (h : ∀ i j, AnalyticAt ℂ (fun w => Φ w i j) w) (m : Φ w ∈ upperLeftSiegelDomain g r) (M : ℕ) (k : elimAddCases g r M) :
     AnalyticAt ℂ (fun w => co M (Φ w) k) w :=
   AnalyticAt.comp (g := fun T' : Fin (g + r) → Fin (g + r) → ℂ => co M (Matrix.of T') k) (f := fun w i j => Φ w i j)
     (((b1Impl g r).1 _ m).2.2.1 _) (analyticAt_pi_iff.2 fun i => analyticAt_pi_iff.2 fun j => h i j)
-theorem spanBoundIdentity (b1Impl : B1Impl) {M : ℕ} {T : Pt (g + r)} (h : T ∈ detEqUniv g r) (c : toLexInProof g M) :
+theorem spanBoundIdentity (b1Impl : B1Impl) {M : ℕ} {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) (c : toLexInProof g M) :
     co M T (none, c) = spanBound M (rankLeMinpoly T) c := (((b1Impl g r).1 T h).2.2.2 M (none, c)).2
 
 variable (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
 include l
-theorem distBoundEqMul_2 (b1Impl : B1Impl) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) {S : Pt r} (hS : S.IsSymm) :
-    T + distBound_6 g S ∈ detEqUniv g r ∧ ∀ M k, co M (T + distBound_6 g S) k = ex (subMemSubmodule S k.1) * co M T k := by
+theorem distBoundEqMul_2 (b1Impl : B1Impl) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) {S : Pt r} (hS : S.IsSymm) :
+    T + lowerRightBlock g S ∈ upperLeftSiegelDomain g r ∧ ∀ M k, co M (T + lowerRightBlock g S) k = ex (subMemSubmodule S k.1) * co M T k := by
   obtain ⟨-, a, -, e⟩ := (l.extInProof_8 g r).1 T h
   obtain ⟨m, e1, e2, e3Impl, -⟩ := (l.extInProof_8 g r).2.1 (rankLeMinpoly T) h.2 (morGt T) _ (a.add hS)
   rw [e]
@@ -49,7 +49,7 @@ theorem aevalIff_7 {A : matrixSymplecticGroup (g + r) ℚ} : LowLieCondition A �
     fun ⟨c, h⟩ => let ⟨a, b⟩ := ((l.extInProof_7 g r).2.1 ℚ A c).2 h; ⟨a, _, b⟩⟩
 theorem mulMembership_2 (b : subringInProof_9 g r ℚ) {c : subalgebraInProof_3 r ℚ} (h : c.IsSymm) : mapMatrixIdentity_2 (mulMembership 1 b c) :=
   (((l.extInProof_10 g r).1 ℚ).1 _).2 ⟨1, one_mem _, b, c, h, rfl⟩
-theorem subDepIdentity_2 {α : matrixSymplecticGroup (g + r) ℚ} (h : mapMatrixIdentity_2 α) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+theorem subDepIdentity_2 {α : matrixSymplecticGroup (g + r) ℚ} (h : mapMatrixIdentity_2 α) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) :
     minpolyIdentity (subDep (castToBlocks α T)) (castToBlocks α T) = minpolyIdentity (subDep T) T ∧ ∀ T', IntegralIdentityLogCondition (subDep T) T' → IntegralIdentityLogCondition (subDep (castToBlocks α T)) (castToBlocks α T') := by
   have := ((l.extInProof_20 g r α h).2.2.2 _ _ ((l.extInProof_20 g r α h).2.2.1 ⊥ T hT)).2.2
   rw [lieEqSubDep, lieEqSubDep] at this
@@ -59,7 +59,7 @@ theorem mulMembershipEqMorGt (b : subringInProof_9 g r ℚ) {c : subalgebraInPro
     (hs : s.IsSymm) : castToBlocks (mulMembership 1 b c) (mvPolynomialEqAeval τ v s) = mvPolynomialEqAeval τ (v + matrixInProof_4 b) (s + matrixInProof_12 (matrixInProof_4 c + (2 : ℝ)⁻¹ • bkImpl (matrixInProof_4 b) v)) := by
   rw [((l.extInProof_8 g r).2.1 τ hτ v s hs).2.2.2.2 1 (one_mem _) b c h, ((G.f.coeffX g).2.2.1 τ).1,
     show toR (1 : matrixSymplecticGroup g ℚ) = 1 from Matrix.map_one _ Rat.cast_zero Rat.cast_one, Matrix.one_mul]
-theorem idealMembership : ∃ 𝔯 : Lie (g + r), ∀ T ∈ detEqUniv g r, SubSubmoduleCondition 𝔯 T ∧ (∀ T' ∈ detEqUniv g r, rankLeMinpoly T' = rankLeMinpoly T → T' ∈ submoduleSubmodule 𝔯 T) ∧
+theorem idealMembership : ∃ 𝔯 : Lie (g + r), ∀ T ∈ upperLeftSiegelDomain g r, SubSubmoduleCondition 𝔯 T ∧ (∀ T' ∈ upperLeftSiegelDomain g r, rankLeMinpoly T' = rankLeMinpoly T → T' ∈ submoduleSubmodule 𝔯 T) ∧
     minpolyIdentity (𝔯 ⊓ subDep T) T + sd (rankLeMinpoly T) ≤ minpolyIdentity (subDep T) T := by
   obtain ⟨𝔭, hp, hWeightedHomogeneousComponent⟩ := (l.extInProof_3 g r).2.1
   refine ⟨mk true ⊥ (valuationEqOne_3 𝔭) (subInProof_7 𝔭), fun T hT => ?_⟩

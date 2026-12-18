@@ -99,7 +99,7 @@ theorem submoduleDet [Fintype τ] [DecidableEq τ] (c : Fintype.card τ ≤ R) {
     exact ((Nat.factorial_le c).trans (isUnitFactorial R)).trans (powBoundInProof_27 (k := 1) (by omega) R)
   · rw [Int.isUnit_iff_abs_eq.1 (Units.isUnit _)]
     exact Int.ofNat_le.2 ((b2Impl b (k := 1)).trans (xLePow_2 4 R))
-theorem powBoundInProof_527 (h : k ≤ R) : 3 ^ k ≤ F R := (derivIdealSheafIterate_pow_le ((b2Impl b).trans (Nat.le_add_right _ _)) (h.trans (Nat.le_add_right _ _))).trans (submoduleCompletionMonotoneIterate g b (k := 1))
+theorem powBoundInProof_527 (h : k ≤ R) : 3 ^ k ≤ F R := (pow_le_of_le_add_two ((b2Impl b).trans (Nat.le_add_right _ _)) (h.trans (Nat.le_add_right _ _))).trans (submoduleCompletionMonotoneIterate g b (k := 1))
 theorem addBound_37 (h : k ≤ R) (h' : n ≤ R) : k + n ≤ F R := le_trans (show _ ≤ finrankEqSubmodule R by nlinarith [idealLeValuationBound R]) (submoduleCompletionMonotoneIterate g b (k := 1))
 omit b
 theorem subringInProof_73 (s : submoduleInProof_25 R L) {v : MatrixMvPolynomialCondition n K} (h : submoduleInProof_32 R v) : subringInProof_5 (F R) (ad L K v) := fun i j => by
@@ -107,11 +107,11 @@ theorem subringInProof_73 (s : submoduleInProof_25 R L) {v : MatrixMvPolynomialC
   exact sumMemMul g s.1 ((card_fin n).trans_le s.2.1) h fun a => subringInProof_14 (s.2.2 a i j) (b2Impl s.1)
 theorem submoduleInProof_215 (s : submoduleInProof_25 R L) {v w : MatrixMvPolynomialCondition n K} (h : submoduleInProof_32 R v) (h' : submoduleInProof_32 R w) : submoduleInProof_32 (F (F R)) (ad L K v *ᵥ w) :=
   submoduleInProof_157 g (factorialBoundIdentity g s.1) (((Fintype.card_fin n).trans_le s.2.1).trans (le1Impl g R)) (subringInProof_73 g s h) (h'.mono (le1Impl g R))
-theorem subringInProof_94 (s : submoduleInProof_25 R L) : subringInProof_5 (F^[3] R) (isKillingDistinct L K) := fun i j => by
+theorem subringInProof_94 (s : submoduleInProof_25 R L) : subringInProof_5 (F^[3] R) (killingMatrix L K) := fun i j => by
   have c := fun k => ((Fintype.card_fin n).trans_le s.2.1).trans (up g R 0 k)
   have := PureShimura.L.traceIdentity (L := L) (R := K) (Pi.single i 1) (Pi.single j 1)
   rw [single_one_dotProduct, mulVec_single_one] at this
-  exact (show isKillingDistinct L K i j = _ from this) ▸ sumMembership_12 g (containsSpecialLinear_2 g s.1 2) (c 2) fun a _ =>
+  exact (show killingMatrix L K i j = _ from this) ▸ sumMembership_12 g (containsSpecialLinear_2 g s.1 2) (c 2) fun a _ =>
     mulMemNonunits g (factorialBoundIdentity g s.1) (c 1) (subringInProof_73 g s (submoduleSingle s.1 i)) (subringInProof_73 g s (submoduleSingle s.1 j)) a a
 end
 theorem linearMapRange_3 {m : ℕ} {φ : Matrix (Fin n) (Fin m) ℚ} (h : subalgebraInProof_3 R φ) : SubringCoeffCondition R (LinearMap.range φ.mulVecLin) :=

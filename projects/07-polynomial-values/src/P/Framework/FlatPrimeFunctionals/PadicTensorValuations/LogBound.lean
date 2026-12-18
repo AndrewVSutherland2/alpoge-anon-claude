@@ -26,7 +26,7 @@ private theorem sumLeOne_9 (y : V → EuclideanPlane) (m : ℕ) (s : LeadInlCarr
   rw [norm_smul, Real.norm_of_nonneg (by positivity), inv_mul_le_one₀ (by positivity)]
   exact (normLeSum_3 y s.1).trans (by gcongr; linarith)
 
-private theorem logBound_172 {M B φ D n₁ ν C σ γ a κ : ℝ} (hM : 0 < M) (extInProof_2 : M ≤ B) (hφ : φ * M ≤ D * B) (hConstantCoeffEqZero : 0 ≤ φ)
+private theorem logBound_172 {M B φ D n₁ ν C σ γ a κ : ℝ} (hM : 0 < M) (extInProof_2 : M ≤ B) (hφ : φ * M ≤ D * B) (argumentInProof_407 : 0 ≤ φ)
     (hn : 0 ≤ n₁) (hν : 1 ≤ ν) (hσ : 0 ≤ σ) (hγ : a + γ = (1 - κ) * σ) (hm : |C| * D * n₁ + σ ≤ γ * M) :
     ν * B * a + C * (φ * (ν * n₁)) + σ ≤ (1 - κ) * (ν * B) * σ := by
   have realInProof_32 : 0 ≤ ν := zero_le_one.trans hν
@@ -82,7 +82,7 @@ theorem logBound_135 (C : LiouvilleFlatCertificate) [Nonempty V] {T : (∀ v, Ev
   rw [div_le_iff₀' hγ] at hm
   obtain ⟨r, measureInProof_22, hDivPosIdentity_3, hcov⟩ := IntegralFlatTheory.spaceNeZero h0 y hR hc (isCompactLeAdd C L δ) (s := C.F.val (labelledTensor T y) - 2 * ε)
     (fun G hG => intermediateFieldAdjoin_53 G (by linarith [hiso G hG.1 hG.2])) (fun G hG => by linarith [hiso G hG.1 hG.2]) m
-  obtain ⟨ν, hdvd, hν, hr, differentiableOnEqExp⟩ := IntegralFlatTheory.logStrictBound (Flat.Vleft (IntegralFlatTheory.flatInProof_3 y m)) hε hDivPosIdentity_3 r
+  obtain ⟨ν, hdvd, hν, hr, argumentInProof_397⟩ := IntegralFlatTheory.logStrictBound (Flat.Vleft (IntegralFlatTheory.flatInProof_3 y m)) hε hDivPosIdentity_3 r
   obtain ⟨a, ha, hvalImpl⟩ := hcov ν hdvd
   obtain ⟨i₀, -⟩ := hvalImpl C.F ⟨C.mem, fun _ _ => le_add_of_nonneg_right hδ.le⟩
   have hM : (0 : ℝ) < m + 1 := by positivity
@@ -94,7 +94,7 @@ theorem logBound_135 (C : LiouvilleFlatCertificate) [Nonempty V] {T : (∀ v, Ev
   set t : ℝ := ((m + 1) * (1 + ∑ u, ‖y u‖))⁻¹ with ht
   have ht0Impl : 0 < t := by positivity
   obtain ⟨H, happ⟩ := IntegralFlatTheory.existsPolynomial_2 (C.homogeneous _ C.mem) hT h0 y hh hR hS hU hValueNonneg_21.le ⟨hκ.1.le, hκ.2.le⟩
-    (fun i => (ha i).1) ht0Impl.le differentiableOnEqExp (logBound_172 (C := C₀) hM extInProof_2 hφ (by positivity) (by positivity) onePoint_30 hσ
+    (fun i => (ha i).1) ht0Impl.le argumentInProof_397 (logBound_172 (C := C₀) hM extInProof_2 hφ (by positivity) (by positivity) onePoint_30 hσ
       (add_sub_cancel _ _) (hm.trans (mul_le_mul_of_nonneg_left (by linarith) hγ.le)))
   have key := hC _ _ (t * ν * (m + 1) ^ Fintype.card V * (C.F.val (labelledTensor T y) - 2 * ε)) _ _ S
     (Integral.sumMemSubmodule fun i => by obtain ⟨u, θ, hθ, he⟩ := (ha i).1; exact he ▸ integralInProof_10 hT hθ)
@@ -113,7 +113,7 @@ theorem logBound_135 (C : LiouvilleFlatCertificate) [Nonempty V] {T : (∀ v, Ev
   · have h1 : Real.log (Fintype.card (Fin r)) ≤ Real.log (ν + 1) := by
       rw [Fintype.card_fin]
       exact Real.log_le_log (by exact_mod_cast i₀.pos) (by exact_mod_cast hr.trans ν.le_succ)
-    have h2 := (mul_le_mul_of_nonneg_left h1 (vleftNonneg _)).trans (differentiableOnEqExp ν le_rfl)
+    have h2 := (mul_le_mul_of_nonneg_left h1 (vleftNonneg _)).trans (argumentInProof_397 ν le_rfl)
     have h3 := le_mul_of_one_le_right (by positivity : 0 ≤ ε * ν) (le_trans (by simp) extInProof_2)
     exact (mul_le_mul_of_nonneg_left (h2.trans h3) ht0Impl.le).trans_eq (by ring)
 

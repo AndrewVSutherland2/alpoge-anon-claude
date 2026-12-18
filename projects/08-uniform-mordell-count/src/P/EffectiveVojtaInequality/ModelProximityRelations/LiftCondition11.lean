@@ -12,14 +12,14 @@ section Bounds
 
 variable {G G' : ℕ → ℕ}
 
-private theorem mulLePow_3 (hG : ValuationCondition G) (b : ℕ) : b ≤ G b :=
+private theorem mulLePow_3 (hG : IsGrowthFunction G) (b : ℕ) : b ≤ G b :=
   (Nat.lt_pow_self (by omega : 1 < b + 2)).le.trans (hG.2 b) |>.trans' (by simp)
 
-private theorem powBoundInProof_422 (hG : ValuationCondition G) (b : ℕ) : 2 ^ b ≤ G b :=
+private theorem powBoundInProof_422 (hG : IsGrowthFunction G) (b : ℕ) : 2 ^ b ≤ G b :=
   (Nat.pow_le_pow_left (by omega : 2 ≤ b + 2) b).trans
     ((Nat.pow_le_pow_right (by omega) (by omega : b ≤ b + 2)).trans (hG.2 b))
 
-private theorem powBoundInProof_6 (hG : ValuationCondition G) {i j b c : ℕ} (hij : i ≤ j) (hbc : b ≤ c) :
+private theorem powBoundInProof_6 (hG : IsGrowthFunction G) {i j b c : ℕ} (hij : i ≤ j) (hbc : b ≤ c) :
     G^[i] b ≤ G^[j] c := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   calc G^[i] b ≤ G^[i] c := hG.1.iterate i hbc

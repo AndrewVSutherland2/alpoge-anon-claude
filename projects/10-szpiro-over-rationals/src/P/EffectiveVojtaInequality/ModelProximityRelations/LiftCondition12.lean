@@ -50,8 +50,8 @@ private lemma logBound_690 {G G' : ℕ → ℕ} (h : Lift G G') (g : ℕ) :
       _ ≤ G^[97] (G^[2] g) := Function.id_le_iterate_of_id_le hidImpl 97 _
       _ = G^[99] g := (Function.iterate_add_apply G 97 2 g).symm
       _ ≤ G' g := h.2 g
-  have differentiableOnEqExp : Real.log 2 ≤ 1 := by linarith [Real.log_le_sub_one_of_pos (zero_lt_two' ℝ)]
-  have : (G g : ℝ) * Real.log 2 ≤ G g := mul_le_of_le_one_right (Nat.cast_nonneg _) differentiableOnEqExp
+  have argumentInProof_397 : Real.log 2 ≤ 1 := by linarith [Real.log_le_sub_one_of_pos (zero_lt_two' ℝ)]
+  have : (G g : ℝ) * Real.log 2 ≤ G g := mul_le_of_le_one_right (Nat.cast_nonneg _) argumentInProof_397
   exact_mod_cast (add_le_add_right this _).trans (by exact_mod_cast hnatImpl)
 
 theorem liftCondition_17 : LiftCondition_48 := by

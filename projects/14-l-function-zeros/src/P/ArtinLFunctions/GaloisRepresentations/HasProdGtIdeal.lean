@@ -43,7 +43,7 @@ theorem hasProdGtIdeal [IsGalois K L] {V : Type} [AddCommGroup V] [Module ℂ V]
     (P : HeightOneSpectrum (𝓞 K) → ℂ → ℂ) (hP : ∀ v, IsEulerFactor ρ v (P v)) {s : ℂ}
     (hs : 1 < s.re) :
     HasProd (fun v => (P v ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹)
-      (Complex.exp (artinLSeries_6 (isCyclotomicExtensionGalEquivZMod ρ) s)) := by
+      (Complex.exp (logArtinLSeries (isCyclotomicExtensionGalEquivZMod ρ) s)) := by
   choose Q hQ comapAlgebraMap_11 σ hσ A hA absoluteValueInProof_13 using hP
   have key : ∀ v, (P v ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹ =
       Complex.exp (∑' j, idealAbsNorm_4 (isCyclotomicExtensionGalEquivZMod ρ) s (v, j)) := by

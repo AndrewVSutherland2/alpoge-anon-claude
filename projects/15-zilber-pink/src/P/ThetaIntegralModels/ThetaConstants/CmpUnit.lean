@@ -1,4 +1,4 @@
-import P.MumfordTateHeights.EffectiveLieBounds.WittVector
+import P.MumfordTateHeights.EffectiveLieBounds.ThetaSeriesWithCharacteristics
 import P.SiegelModularVarieties.ThetaCharacteristicMaps.BijOn
 import P.ThetaIntegralModels.ThetaConstants.SumIdentity
 import P.ThetaIntegralModels.ThetaConstants.MultisetPiGtThree
@@ -15,16 +15,16 @@ open SiegelModularVarieties.ThetaCharacteristicMaps (subMemSubmodule subringIden
 variable {g M : ℕ}
 
 theorem wittVectorEqCoeffIdentity (τ : Pt g) (x : idealMvPowerSeries_2 g → ℝ) (z : Fin g → ℂ) :
-    wittVector_6 τ x z = ex (coeffIdentity_3 x ⬝ᵥ coeffEqConstantCoeff x / 2) * prodCexp_2 0 τ (fun j => -x (.inr j)) (coeffEqConstantCoeff x + z) := by
-  rw [wittVector_6, prodCexp_2, ← tsum_mul_left]
+    thetaSeriesWithCharacteristics τ x z = ex (coeffIdentity_3 x ⬝ᵥ coeffEqConstantCoeff x / 2) * prodCexp_2 0 τ (fun j => -x (.inr j)) (coeffEqConstantCoeff x + z) := by
+  rw [thetaSeriesWithCharacteristics, prodCexp_2, ← tsum_mul_left]
   refine tsum_congr fun n => ?_
   have hu : (fun j => (((n j : ℝ) + -x (.inr j) : ℝ) : ℂ)) = ofRealEqOne n - coeffIdentity_3 x := by
     funext j; simp [ofRealEqOne, coeffIdentity_3, sub_eq_add_neg]
-  rw [prodInProof, Multiset.map_zero, Multiset.prod_zero, one_mul, cexpInProof, hu, coeffIdentityWittVector, ex, ex, ← exp_add]
+  rw [prodInProof, Multiset.map_zero, Multiset.prod_zero, one_mul, cexpInProof, hu, thetaSummandWithCharacteristics, ex, ex, ← exp_add]
   congr 1; ring
 
 theorem wittVectorEqSubringIdentity [NeZero M] (τ : Pt g) (c : toLexInProof g M) (z : Fin g → ℂ) :
-    wittVector_6 τ (fun i => ((c i : ℕ) : ℝ) / M) z = subringIdentity c * expInProof_2 M τ z (subMemSubmodule c) := by
+    thetaSeriesWithCharacteristics τ (fun i => ((c i : ℕ) : ℝ) / M) z = subringIdentity c * expInProof_2 M τ z (subMemSubmodule c) := by
   have hM : (M : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne M)
   have hM' : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne M)
   have e : (fun i => -(((c (.inr i) : ℕ) : ℝ) / M)) = fun i => (((subMemSubmodule c).1 i : ℕ) : ℝ) / M +
@@ -245,11 +245,11 @@ theorem cmpUnit (hF : IdealMvPolynomialCondition_4) : IdealMvPolynomialCondition
       fun w => by rw [← ThetaCharacteristicMaps.subringIdentityIdentity_25 (ringHomBound M τ w), e]; rfl
     have valuationIdentity_8 := hd i
     simp only [e1, coeffIdentityIdentity_2, coeffIdentityIdentity, addIdentity_343, mulVecSmulSmulSubEq] at valuationIdentity_8
-    have valueEqZero_18 := valuationIdentity_8.unique mulLePow
-    simp only [Function.comp_apply, zero_smul, add_zero] at valueEqZero_18
+    have argumentInProof_441 := valuationIdentity_8.unique mulLePow
+    simp only [Function.comp_apply, zero_smul, add_zero] at argumentInProof_441
     refine mul_left_cancel₀ (ThetaCharacteristicMaps.subringIdentityNeZero i) ?_
     simp only [map_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply]
-    linear_combination -valueEqZero_18
+    linear_combination -argumentInProof_441
   · obtain ⟨s, z, h1⟩ := existsSIdentitySchemeSetting hF hM h2 hτ (toHasDerivAtCondition x) (fun h0 => hx (ThetaCharacteristicMaps.injectiveInProof_60 (by rw [h0, map_zero])))
       fun k P hP hvImpl => by
         obtain ⟨Q, hQ, eQImpl⟩ := ValuationSubringIntComputablePred.isFormGtEval hP (toHasDerivAtCondition (g := g) (M := M))

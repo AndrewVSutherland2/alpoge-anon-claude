@@ -74,14 +74,14 @@ def NcardLogCondition_2 : Prop := ∀ (θ : ℝ) (N : ℕ) (X₁ X₂ : Finset �
     ⌊Real.logb 2 ‖c‖⌋ ∉ Set.image2 (· - ·) (sizesInProof X₂ ν₂ θ (a * c)) (sizesInProof X₁ ν₁ θ (σ - a))) : ℝ) ≤
       36 ^ (15 * Real.log N / Real.log (1 / (2 * θ)))
 
-def GenusBoxCondition : Prop := ∀ η : ℝ, 0 < η → η ≤ 1 → ∃ C₀ : ℝ, ∀ (K : Type) [Field K] [NumberField K] (A B C : Finset K)
+def SumProductEstimate : Prop := ∀ η : ℝ, 0 < η → η ≤ 1 → ∃ C₀ : ℝ, ∀ (K : Type) [Field K] [NumberField K] (A B C : Finset K)
   (N : ℕ), A.Nonempty → B.Nonempty → C.Nonempty → (0 : K) ∉ A → (0 : K) ∉ C → #A ≤ N → #B ≤ N → #C ≤ N →
   C₀ * (finrank ℚ K + 1) * Real.log (2 * finrank ℚ K + 2) ≤ Real.log N →
   (#(A + B) : ℝ) ≤ #A * #B * (N : ℝ) ^ (-η) →
   (matrixInProof_18.iocLeB (A ×ˢ B ×ˢ C)).suppInProof (fun ω => Quotient.mk (valuationBound_14 K) ω.2.2) (fun ω => ω.1 * ω.2.2) ≤
     η / 70 * Real.log N
 
-def InterCondition : Prop := MatrixLogCondition → NcardLogCondition_2 → GenusBoxCondition
+def InterCondition : Prop := MatrixLogCondition → NcardLogCondition_2 → SumProductEstimate
 
 namespace MvPolynomialSmallAevalIsLeftData
 variable {K : Type} [Field K] [NumberField K] (P : Finset (HeightOneSpectrum (𝓞 K))) (A B C : Finset K)
@@ -180,7 +180,7 @@ def Core : Prop := ∀ η : ℝ, 0 < η → ∃ κ K₁ : ℝ, 0 < κ ∧ 0 < K�
     C.Nonempty → (0 : K) ∉ A → (0 : K) ∉ C → #A ≤ N → #B ≤ N → #C ≤ N → N₀ ≤ N →
     (#(A + B) : ℝ) ≤ #A * #B * (N : ℝ) ^ (-η) → (#(A * C) : ℝ) ≤ #A * #C * (N : ℝ) ^ (-η) → HeightOneSpectrumValuationIdentity K κ K₁ R₀
 
-def PositivityCountCondition : Prop := MatrixLogCondition → MatrixConditionCondition_27 → MatrixLamCondition_4 → MatrixExpCondition_4 → GenusBoxCondition → CountNumberFieldCondition → NumberFieldHeightOneSpectrum_76 → NoTerminalPartition → MatrixConditionNumberFieldCondition_3 →
+def PositivityCountCondition : Prop := MatrixLogCondition → MatrixConditionCondition_27 → MatrixLamCondition_4 → MatrixExpCondition_4 → SumProductEstimate → CountNumberFieldCondition → NumberFieldHeightOneSpectrum_76 → NoTerminalPartition → MatrixConditionNumberFieldCondition_3 →
   Core
 
 def NumberFieldMonicCondition_2 : Prop := ∀ (K : Type) [Field K] [NumberField K] (S : Finset (HeightOneSpectrum (𝓞 K))) (c c' : K),

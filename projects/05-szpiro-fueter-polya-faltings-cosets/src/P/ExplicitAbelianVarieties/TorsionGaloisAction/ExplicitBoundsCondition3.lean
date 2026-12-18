@@ -455,10 +455,10 @@ theorem submoduleDistinct_4 (h : AlgebraicClosureAddMonoidEndConstr E θ Φ)
         wittVectorSubmoduleMembershipEq h (g := restrictImpl le g) (m := N * 2 ^ j) (by positivity) (by
           rw [show 2 * (N * 2 ^ j) ^ 2 = 2 * N ^ 2 * 2 ^ (2 * j) by ring]
           exact isCoprimeIffCoprimePowRight (by positivity) (hK g) (u _ hg) _) ha
-      by_cases finsuppStrictBound : w = 0
+      by_cases argumentInProof_399 : w = 0
       · left
-        simpa [finsuppStrictBound] using hw
-      · exact Or.inr (hw ▸ hρ w finsuppStrictBound)
+        simpa [argumentInProof_399] using hw
+      · exact Or.inr (hw ▸ hρ w argumentInProof_399)
   obtain ⟨b, b1Impl, b2Impl⟩ := (valuationBound 0).2
   rw [zero_add] at b2Impl
   refine ⟨b, b1Impl, fun d => z0 (norm_eq_zero.1 (by rw [← b2Impl, d, map_zero, norm_zero])), ?_⟩

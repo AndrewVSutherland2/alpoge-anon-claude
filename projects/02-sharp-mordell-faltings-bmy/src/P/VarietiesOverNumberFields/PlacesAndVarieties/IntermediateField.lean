@@ -48,8 +48,8 @@ theorem existsAndEventuallyFilter (hA : A.AtTopDimCondition) : ∃ m, 0 < m ∧ 
   have hNeInProof : specialisesLeLogHeight A m ≠ ⊥ := fun h => by
     rw [h, finrank_bot, Nat.cast_zero] at hpos
     exact lt_irrefl _ hpos
-  obtain ⟨f, hf, rEqZero⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hNeInProof
-  exact ⟨m, hm1, f, rEqZero, hf⟩
+  obtain ⟨f, hf, argumentInProof_438⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hNeInProof
+  exact ⟨m, hm1, f, argumentInProof_438, hf⟩
 
 def intermediateFieldInProof_29 : IntermediateField k V.K :=
   IntermediateField.adjoin k {f | ∃ m, 0 < m ∧ ∃ s s', A.WittVectorMvPolynomialCondition m s ∧ A.WittVectorMvPolynomialCondition m s' ∧ s' ≠ 0 ∧ f = s / s'}

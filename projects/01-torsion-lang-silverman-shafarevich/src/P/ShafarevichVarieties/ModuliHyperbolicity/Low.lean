@@ -43,11 +43,11 @@ theorem matrixIdentityMatrixMap : BijectiveInlIdentityCondition → AddSubmonoid
   obtain ⟨F, hF⟩ : ∃ F, Φ t₀ = F := ⟨_, rfl⟩
   obtain ⟨s1, -, s3Impl, s4Impl⟩ := sl n d
   obtain ⟨hη, C₀, h₀⟩ := (s4Impl Φ t₀ hContainsSpecialLinearEqMono).2.2 η matrixInProof_91
-  have submoduleZMod_2 : IsFormImpl d (Φ t₀) := ⟨hContainsSpecialLinearEqMono.2.self_of_nhds, smImpl⟩
-  rw [hF] at g0Impl hN e0 hκ h₀ submoduleZMod_2
-  obtain ⟨B₁, B₂, C, δ, C0, δ0, fr⟩ := hg.frame F submoduleZMod_2
+  have argumentInProof_439 : IsFormImpl d (Φ t₀) := ⟨hContainsSpecialLinearEqMono.2.self_of_nhds, smImpl⟩
+  rw [hF] at g0Impl hN e0 hκ h₀ argumentInProof_439
+  obtain ⟨B₁, B₂, C, δ, C0, δ0, fr⟩ := hg.frame F argumentInProof_439
   obtain ⟨c, c0, hc⟩ := NumberFieldLogHeightCondition_2.valuationLePow sl d (inlIdentity ∘ₗ θ F)
-  have hSubEqCoeffSub : ValuationSubringAbsoluteValueData d (fun t => Φ t - F) t₀ := ⟨fun α => by simpa only [coeff_sub] using (hContainsSpecialLinearEqMono.1 α).fun_sub analyticAt_const, hContainsSpecialLinearEqMono.2.mono fun t h => h.sub submoduleZMod_2.1⟩
+  have hSubEqCoeffSub : ValuationSubringAbsoluteValueData d (fun t => Φ t - F) t₀ := ⟨fun α => by simpa only [coeff_sub] using (hContainsSpecialLinearEqMono.1 α).fun_sub analyticAt_const, hContainsSpecialLinearEqMono.2.mono fun t h => h.sub argumentInProof_439.1⟩
   let w : Fin p → Matrix (Fin r) (Fin r) ℂ →ₗ[ℂ] ℂ := fun a => innerₛₗ ℂ (inlIdentity (N a)) ∘ₗ inlIdentity
   obtain ⟨K, hK⟩ : ∃ K, K = |C₀| + size η := ⟨_, rfl⟩
   obtain ⟨L, hL⟩ : ∃ L, L = ∑ b, size (ξ b t₀) + 1 := ⟨_, rfl⟩
@@ -83,7 +83,7 @@ theorem matrixIdentityMatrixMap : BijectiveInlIdentityCondition → AddSubmonoid
   have univPiFinset : ‖inlIdentity (θ F ζ)‖ ^ 4 ≤ (c * K) ^ 4 * ‖s‖ ^ 3 := (pow_le_pow_left₀ (norm_nonneg _) arithmeticSchemeSetting 4).trans ((mul_pow _ _ _).trans_le
     (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one u0 a4Impl.le (by norm_num)) (by positivity)))
   obtain ⟨U, V, du, cl⟩ := fr ζ a2 (hKMembership_4.trans_lt ackBound_2)
-  have lo := logLeNatAbs r p _ U V N (fun b => θ (F + ζ) (ξ b t)) _ du (fun a => ⟨by obtain ⟨x, e⟩ := (hN a).2; exact e ▸ hg.comm F ζ x submoduleZMod_2, (hN a).1⟩)
+  have lo := logLeNatAbs r p _ U V N (fun b => θ (F + ζ) (ξ b t)) _ du (fun a => ⟨by obtain ⟨x, e⟩ := (hN a).2; exact e ▸ hg.comm F ζ x argumentInProof_439, (hN a).1⟩)
     (mul_nonneg C0 (pow_nonneg (NumberFieldLogHeightCondition_2.aIdentity ζ) 3)) (powMemAddSubmonoid.trans ((mul_le_mul_of_nonneg_left (pow_le_of_le_one u0 a4Impl.le three_ne_zero) (by positivity)).trans ackBound_3.le)) (arithmeticSchemeSetting.trans a7.le)
   have p1 : 0 ≤ r * (C * K ^ 3 * L) * ‖s‖ ^ 3 := by positivity
   have p2 : 0 ≤ (Q + p * (6 * (C * K ^ 3) + 2 * (c * K) ^ 4)) * ‖s‖ ^ 3 := by positivity

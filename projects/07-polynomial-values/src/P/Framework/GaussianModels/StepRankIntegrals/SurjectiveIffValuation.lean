@@ -35,7 +35,7 @@ def ClosedSubPurePureData.surjectiveIffValuation {M : FiniteMassSubmoduleSystem.
 
 theorem PowerInvariantGaussianModel.nonempty_arithmeticGaussianGeometry_of_powerInvariantModel (Z : PowerInvariantGaussianModel) : Nonempty ArithmeticGaussianGeometry := by
   have D : ∀ ℓ : Nat.Primes, Z.LocalImpl ℓ := fun ℓ => (Z.powerSeriesEqMvPolynomial ℓ.2).some
-  have r : ∀ P : Nat.Primes, NumberFieldFinrankCondition Z.massRep (D P).grpOverPrimes_2 (AlgebraicClosureZMod P) :=
+  have r : ∀ P : Nat.Primes, GaussianGeometryReduction Z.massRep (D P).grpOverPrimes_2 (AlgebraicClosureZMod P) :=
     fun P => ((D P).surjectiveEqCone P).some
   exact ⟨{
     toGaussianGeometry := Z.massRep

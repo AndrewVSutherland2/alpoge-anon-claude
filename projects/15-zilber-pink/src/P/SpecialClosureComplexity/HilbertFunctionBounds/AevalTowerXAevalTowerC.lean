@@ -41,7 +41,7 @@ theorem submoduleMemSubring {ι : Type} {P : (MvPolynomial ι ℂ)[X]} {k : ℕ}
     (smImpl (q i) z s), hd, Nat.add_sub_cancel_left]
   ring
 
-theorem asIdealEqP : BinaryPolynomialIsAlgClosedCondition := fun A ι _ 𝓕 Z z w e δ₀ C₀ G ir finsuppStrictBound hz int ⟨I, hI⟩ valuationLePow => by
+theorem asIdealEqP : BinaryPolynomialIsAlgClosedCondition := fun A ι _ 𝓕 Z z w e δ₀ C₀ G ir argumentInProof_399 hz int ⟨I, hI⟩ valuationLePow => by
   classical
   obtain ⟨F, _, _, Γ, t, T, v1, v2⟩ := gen G ir
   have algebraicIndependentElim : ∀ {n} (π : Fin n → A → ℂ), (∀ i, π i ∈ 𝓕 w) → MvPolynomialIsHomogeneousCondition_19 Z (fun y i => π i y) →
@@ -62,7 +62,7 @@ theorem asIdealEqP : BinaryPolynomialIsAlgClosedCondition := fun A ι _ 𝓕 Z z
     simp only [map_sub, map_smul, sub_mul, smul_mul_assoc]
     exact .algebraicIndependentEqZero hc (p2 i)
   have pa := algebraicIndependentElim π p1 idealValuationSubring
-  obtain ⟨hAlgebraMapNeZero_2, t0⟩ := mul_ne_zero_iff.1 (pa.ne_zero 0)
+  obtain ⟨argumentInProof_406, t0⟩ := mul_ne_zero_iff.1 (pa.ne_zero 0)
   obtain ⟨subalgebraInProof, hIn⟩ : ∃ subalgebraInProof : ℕ → Prop, ∀ N, subalgebraInProof N ↔ ∃ x : Fin N → F, (∀ i, x i ∈ matrixInProof_17 G Γ w) ∧
     ∀ a : Fin N → MvPolynomial (Fin (n + 1)) ℂ, ∑ i, aeval (fun i => Γ (π i) * t) (a i) * x i = 0 → a = 0 := ⟨_, fun _ => .rfl⟩
   have lo : ∀ N, subalgebraInProof N → ∃ C, ∀ k, hgeImpl (𝓕 (w * k + w * C)) Z (N * (k + n).choose n) := fun N h => by
@@ -88,7 +88,7 @@ theorem asIdealEqP : BinaryPolynomialIsAlgClosedCondition := fun A ι _ 𝓕 Z z
   obtain ⟨δ, d1, d2, d3⟩ : ∃ δ, 0 < δ ∧ subalgebraInProof δ ∧ ¬ subalgebraInProof (δ + 1) := ⟨_, Nat.le_findGreatest (b 1 i1Impl) i1Impl, Nat.findGreatest_spec (b 1 i1Impl) i1Impl,
     fun h => Nat.findGreatest_is_greatest (Nat.lt_succ_self _) (b _ h) h⟩
   obtain ⟨C, hC⟩ := lo δ d2
-  obtain ⟨w, rfl⟩ := Nat.exists_eq_succ_of_ne_zero finsuppStrictBound.ne'
+  obtain ⟨w, rfl⟩ := Nat.exists_eq_succ_of_ne_zero argumentInProof_399.ne'
   have subalgebraMatrixOfReal : ∀ c : ℂ, algebraMap ℂ F c ∈ matrixInProof_17 G Γ (w + 1) := fun c =>
     ⟨0, _, G.coeffEqSupport c, 1, G.coeffEqSupport 1, by simp, (Γ.commutes c).trans (by simp)⟩
   refine ⟨δ, C, d1, b δ d2, (fun (last : _) => ⟨fun k f a => ?_, fun k => mul_add (w + 1) k C ▸ hC k, last⟩)
@@ -117,8 +117,8 @@ theorem asIdealEqP : BinaryPolynomialIsAlgClosedCondition := fun A ι _ 𝓕 Z z
         simp only [map_sum, map_smul, q, ← smul_mul_assoc, ← Finset.sum_mul, z, zero_mul]) y m)⟩)
   have := (linearIndependent_span li).cardinal_le_rank.trans (E.canonicalHeights_2 e k δ F (aeval fun i => Γ (π i) * t) (matrixInProof_17 G Γ (w + 1)) _ pa
     (fun x m => ?_) (fun x a => by_contra fun c => d3 ((hIn _).2 ⟨x, a, fun a z => by_contra fun u => c ⟨a, u, z⟩⟩))
-    (fun i => ⟨1, π i, by rw [mul_one]; exact p1 i, π 0, by rw [mul_one]; exact p1 0, hAlgebraMapNeZero_2, by
-      rw [aeval_X, aeval_X, mul_div_mul_right _ _ t0, div_mul_cancel₀ _ hAlgebraMapNeZero_2]⟩) subalgebraMatrixOfReal)
+    (fun i => ⟨1, π i, by rw [mul_one]; exact p1 i, π 0, by rw [mul_one]; exact p1 0, argumentInProof_406, by
+      rw [aeval_X, aeval_X, mul_div_mul_right _ _ t0, div_mul_cancel₀ _ argumentInProof_406]⟩) subalgebraMatrixOfReal)
   · rw [Cardinal.mk_fin, Nat.cast_le] at this
     omega
   rw [aeval_X]
@@ -139,7 +139,7 @@ theorem asIdealEqP : BinaryPolynomialIsAlgClosedCondition := fun A ι _ 𝓕 Z z
     obtain ⟨g1, P, p, r⟩ := hg i
     refine ⟨.algebraicIndependentEqZero p2 ⟨P, p, .trans ?_ ((T (P.eval₂ (aeval fun i => Polynomial.C (z · i) * Polynomial.X).toRingHom
       (Polynomial.C (g i / h) * Polynomial.X ^ k))).2 fun d => v3 _ fun y m u => ?_)⟩, ⟨_, rfl⟩, j + k, h ^ w * g i, ?_,
-        h ^ (w + 1) * π 0 ^ k, ?_, by simp [h0, hAlgebraMapNeZero_2], ?_⟩
+        h ^ (w + 1) * π 0 ^ k, ?_, by simp [h0, argumentInProof_406], ?_⟩
     · simp only [contDiffAtEqFderiv_2, map_mul, map_pow, Polynomial.aevalTower_C, Polynomial.aevalTower_X]
     · refine (Polynomial.coeff_map (Pi.evalRingHom (fun _ => ℂ) y) d).symm.trans (congrArg (·.coeff d) (Polynomial.funext fun s =>
         (Polynomial.eval_map _ s).trans ((contDiffAtEqFderiv_2 (Polynomial.aevalTower (Pi.evalAlgHom ℂ (fun _ => ℂ) y) s) _ _ P).trans

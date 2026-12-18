@@ -11,26 +11,26 @@ noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.FlatHyperfilterLeAtTopTheory
 
 section dataAt
-variable (F : Flat) {A : Type} [Fintype A] [DecidableEq A] [Nonempty A] {c : mvPolynomialMatrix A} (n : ℕ) {h : ℝ}
+variable (F : Flat) {A : Type} [Fintype A] [DecidableEq A] [Nonempty A] {c : PlanarTensorFamily A} (n : ℕ) {h : ℝ}
 
 theorem zModLeRecInl (hh : 0 ≤ h) (hc : ∃ ω, c.T ω ≠ 0) :
-    (leaveOneOutTensor (1 + h) c n).zMod_7 F - (1 + h + 7 * c.idealMembership) * Real.log (n + 1) -
-      n * (evalEqZero (1 + h) (mvPolynomialMatrix.subInProof_9 A) c).zMod_7 F ≤
-    (evalEqZero 1 ((recInl_3 c n 1 h).up (-(recInl_3 c n 1 h).mvPolynomialInProof_4 F)) (mvPolynomialMatrix.subInProof_9 A)).zMod_7 F := by
+    (leaveOneOutTensor (1 + h) c n).flatValue F - (1 + h + 7 * c.labelRadius) * Real.log (n + 1) -
+      n * (normalizedDiagPairing (1 + h) (PlanarTensorFamily.subInProof_9 A) c).flatValue F ≤
+    (normalizedDiagPairing 1 ((recInl_3 c n 1 h).up (-(recInl_3 c n 1 h).flatValue F)) (PlanarTensorFamily.subInProof_9 A)).flatValue F := by
   have h1 := adjoinIdentityLeZMod F c n zero_le_one hh hc le_rfl
   have h2 := mvPolynomialLeLog F c n zero_le_one hh hc
   rw [zModIdentity_86, leaveOneOutTensor]
   linarith
 
 theorem recInlLeZMod (hh : 0 ≤ h) (hc : ∃ ω, c.T ω ≠ 0) :
-    (evalEqZero 1 ((recInl_3 c n 1 h).up (-(recInl_3 c n 1 h).mvPolynomialInProof_4 F)) (c.evalIff (h / (1 + h)))).zMod_7 F ≤
-      (n + h / (1 + h)) * (evalEqZero (1 + h) (mvPolynomialMatrix.subInProof_9 A) c).zMod_7 F +
-      (evalEqZero (1 + h) (mvPolynomialMatrix.subInProof_9 A) (c.evalIff 0)).zMod_7 F / (1 + h) - (leaveOneOutTensor (1 + h) c n).zMod_7 F +
-      (1 + 7 * (1 + h / (1 + h)) * c.idealMembership) * Real.log (n + 1) := by
-  have hp : ∃ ω, (mvPolynomialMatrix.subInProof_9 A).T ω ≠ 0 :=
+    (normalizedDiagPairing 1 ((recInl_3 c n 1 h).up (-(recInl_3 c n 1 h).flatValue F)) (c.rescale (h / (1 + h)))).flatValue F ≤
+      (n + h / (1 + h)) * (normalizedDiagPairing (1 + h) (PlanarTensorFamily.subInProof_9 A) c).flatValue F +
+      (normalizedDiagPairing (1 + h) (PlanarTensorFamily.subInProof_9 A) (c.rescale 0)).flatValue F / (1 + h) - (leaveOneOutTensor (1 + h) c n).flatValue F +
+      (1 + 7 * (1 + h / (1 + h)) * c.labelRadius) * Real.log (n + 1) := by
+  have hp : ∃ ω, (PlanarTensorFamily.subInProof_9 A).T ω ≠ 0 :=
     ⟨Classical.arbitrary A, fun e => by
       have := congrFun e fun _ => Classical.arbitrary A
-      simp [mvPolynomialMatrix.subInProof_9] at this
+      simp [PlanarTensorFamily.subInProof_9] at this
       exact one_ne_zero this⟩
   have h1 := adjoinIdentityLeZMod F c n zero_le_one hh hc le_rfl
   have h2 := zModBound_11 F 1 (recInlNeZero c n (δ := 1) (h := h) hc hp 1) hp
@@ -38,7 +38,7 @@ theorem recInlLeZMod (hh : 0 ≤ h) (hc : ∃ ω, c.T ω ≠ 0) :
   have h3 := evalIffLeZMod F c n one_pos hh hc le_rfl
   have e : 1 / (1 + h) = 1 - h / (1 + h) := by
     rw [eq_sub_iff_add_eq, ← add_div, div_self (by positivity)]
-  have e2 := div_eq_mul_one_div ((evalEqZero (1 + h) (mvPolynomialMatrix.subInProof_9 A) (c.evalIff 0)).zMod_7 F) (1 + h)
+  have e2 := div_eq_mul_one_div ((normalizedDiagPairing (1 + h) (PlanarTensorFamily.subInProof_9 A) (c.rescale 0)).flatValue F) (1 + h)
   rw [e] at h3 e2
   rw [zModEqZero_6 F zero_le_one] at h2
   rw [zModIdentity_86, leaveOneOutTensor]
@@ -75,16 +75,16 @@ theorem logBound_452 (σ b : ℝ) {Ξ : ℕ} (powerSeriesCoeff_13 : 0 < Ξ) :
 
 variable {F : Flat} {I : Finset BinaryIndex} {x : PartitionPath BinaryIndex} {b ε : ℝ}
 
-abbrev cMFieldProperties_10 (I : Finset BinaryIndex) (x : PartitionPath BinaryIndex) (ε : ℝ) (Ξ j : ℕ) : mvPolynomialMatrix (UniformDyadicSample I j) :=
-  (cMFieldProperties_2 I j x).evalIff ((1 + ε) * Ξ)
+abbrev cMFieldProperties_10 (I : Finset BinaryIndex) (x : PartitionPath BinaryIndex) (ε : ℝ) (Ξ j : ℕ) : PlanarTensorFamily (UniformDyadicSample I j) :=
+  (sampleFamily I j x).rescale ((1 + ε) * Ξ)
 
 theorem recInlIdentity (Ξ j : ℕ) :
-    cMFieldProperties F I x b ε Ξ j = (recInl_3 (cMFieldProperties_10 I x ε Ξ j) (ackBound (valuationBound_22 I x) b Ξ) 1 ε).up
-      (-(recInl_3 (cMFieldProperties_10 I x ε Ξ j) (ackBound (valuationBound_22 I x) b Ξ) 1 ε).mvPolynomialInProof_4 F) := by
-  rw [cMFieldProperties, cMFieldProperties_10, mul_comm (1 + ε)]; rfl
+    normalizedSampleFamily F I x b ε Ξ j = (recInl_3 (cMFieldProperties_10 I x ε Ξ j) (ackBound (valuationBound_22 I x) b Ξ) 1 ε).up
+      (-(recInl_3 (cMFieldProperties_10 I x ε Ξ j) (ackBound (valuationBound_22 I x) b Ξ) 1 ε).flatValue F) := by
+  rw [normalizedSampleFamily, cMFieldProperties_10, mul_comm (1 + ε)]; rfl
 
 theorem tendstoGtIdealMembership (hε : 0 ≤ ε) (Ξ : ℕ) :
-    Tendsto (fun j => (cMFieldProperties_10 I x ε Ξ j).idealMembership) elimDistinct (𝓝 0) :=
+    Tendsto (fun j => (cMFieldProperties_10 I x ε Ξ j).labelRadius) elimDistinct (𝓝 0) :=
   (tendstoGtEvalIff I x (mul_nonneg (by linarith) (Nat.cast_nonneg Ξ))).mono_left
     Nat.hyperfilter_le_atTop
 
@@ -95,7 +95,7 @@ theorem elimDistinctLeAckBound {ϑ : ℝ} (h0 : 0 < ϑ) (hValuePos_4 : ϑ < 1 - 
     ∀ᶠ Ξ : ℕ in atTop, ∀ᶠ j in (elimDistinct : Filter ℕ),
       (1 + ε) * (Real.log (ackBound (valuationBound_22 I x) b Ξ + 1) +
         ackBound (valuationBound_22 I x) b Ξ * (Ξ ^ 2 * valuationBound_22 I x ^ 2 / 2) + Real.log ϑ) ≤
-        (leaveOneOutTensor (1 + ε) (cMFieldProperties_10 I x ε Ξ j) (ackBound (valuationBound_22 I x) b Ξ)).zMod_7 F := by
+        (leaveOneOutTensor (1 + ε) (cMFieldProperties_10 I x ε Ξ j) (ackBound (valuationBound_22 I x) b Ξ)).flatValue F := by
   have hl : 0 < 1 + ε := by linarith
   have hd := tendstoGtAckBound_2 hσ b
   filter_upwards [((tendstoGtExpMax _ b).sub hd).eventually_const_lt (by rwa [sub_zero]),
@@ -118,7 +118,7 @@ theorem elimDistinctLeAckBound {ϑ : ℝ} (h0 : 0 < ϑ) (hValuePos_4 : ϑ < 1 - 
   have hGalEqBy := (mul_pos hpos h0).trans hj
   have hT : (leaveOneOutTensor (1 + ε) (cMFieldProperties_10 I x ε Ξ j) ν).T ≠ 0 := by
     intro e
-    simp [kroneckerMapTraceEnd.ex, e] at hGalEqBy
+    simp [WeightedLabelledTensor.ex, e] at hGalEqBy
   rw [expIdentity_7 F hT] at hj
   have := (Real.log_lt_iff_lt_exp (mul_pos hpos h0)).2 hj
   rw [Real.log_mul hpos.ne' h0.ne', Real.log_mul (Nat.cast_add_one_ne_zero ν)
@@ -128,7 +128,7 @@ theorem elimDistinctLeAckBound {ϑ : ℝ} (h0 : 0 < ϑ) (hValuePos_4 : ϑ < 1 - 
 theorem elimDistinctLeZMod {ϑ m : ℝ} (h0 : 0 < ϑ) (hValuePos_4 : ϑ < 1 - gaussianRealReal_2 (valuationBound_22 I x) b)
     (hm : m < (1 + ε) * Real.log ϑ) :
     ∀ᶠ Ξ : ℕ in atTop, ∀ᶠ j in (elimDistinct : Filter ℕ),
-      m ≤ (evalEqZero 1 (cMFieldProperties F I x b ε Ξ j) (mvPolynomialMatrix.subInProof_9 _)).zMod_7 F := by
+      m ≤ (normalizedDiagPairing 1 (normalizedSampleFamily F I x b ε Ξ j) (PlanarTensorFamily.subInProof_9 _)).flatValue F := by
   filter_upwards [elimDistinctLeAckBound hF hx hσ hvImpl hε h0 hValuePos_4] with Ξ powerSeriesCoeff_13
   set ν := ackBound (valuationBound_22 I x) b Ξ
   have hr := tendstoGtEvalIff_2 hF hx hvImpl (by linarith : 0 < 1 + ε) (Nat.cast_nonneg Ξ)
@@ -142,16 +142,16 @@ theorem elimDistinctLeZMod {ϑ m : ℝ} (h0 : 0 < ϑ) (hValuePos_4 : ϑ < 1 - ga
   linarith
 
 theorem atTopLeLog : ∃ C : ℝ, ∀ᶠ Ξ : ℕ in atTop, ∀ᶠ j in (elimDistinct : Filter ℕ),
-    (evalEqZero 1 (cMFieldProperties F I x b ε Ξ j) ((cMFieldProperties_2 I j x).evalIff (ε * Ξ))).zMod_7 F ≤
+    (normalizedDiagPairing 1 (normalizedSampleFamily F I x b ε Ξ j) ((sampleFamily I j x).rescale (ε * Ξ))).flatValue F ≤
       ε * Ξ * b + ε * Real.log Ξ + C := by
   have ht := oneStrictBound_10 hσ b
   obtain ⟨ϑ, h0, hValuePos_4⟩ : ∃ ϑ, 0 < ϑ ∧ ϑ < 1 - gaussianRealReal_2 (valuationBound_22 I x) b :=
     ⟨(1 - gaussianRealReal_2 (valuationBound_22 I x) b) / 2, by linarith, by linarith⟩
   refine ⟨1 - (1 + ε) * Real.log ϑ, ?_⟩
   filter_upwards [elimDistinctLeAckBound hF hx hσ hvImpl hε h0 hValuePos_4, eventually_gt_atTop 0] with Ξ powerSeriesCoeff_13 hAnalyticOrderAtEqAnalyticOrderAtEq
-  have differentiableOnEqExp := logBound_452 (valuationBound_22 I x) b hAnalyticOrderAtEqAnalyticOrderAtEq
-  rw [eventuallyConstLt] at differentiableOnEqExp
-  have hε' := mul_le_mul_of_nonneg_left differentiableOnEqExp hε.le
+  have argumentInProof_397 := logBound_452 (valuationBound_22 I x) b hAnalyticOrderAtEqAnalyticOrderAtEq
+  rw [eventuallyConstLt] at argumentInProof_397
+  have hε' := mul_le_mul_of_nonneg_left argumentInProof_397 hε.le
   set ν := ackBound (valuationBound_22 I x) b Ξ
   have hl : 0 < 1 + ε := by linarith
   have h := (((tendstoGtEvalIff_2 hF hx hvImpl hl (Nat.cast_nonneg Ξ)).const_mul (ν + ε / (1 + ε))).add
@@ -166,7 +166,7 @@ theorem atTopLeLog : ∃ C : ℝ, ∀ᶠ Ξ : ℕ in atTop, ∀ᶠ j in (elimDis
     (1 - (1 + ε) * Real.log ϑ) + (1 + ε) * (Real.log (ν + 1) + ν * (Ξ ^ 2 * valuationBound_22 I x ^ 2 / 2) +
     Real.log ϑ) - Real.log (ν + 1)) (by linarith), powerSeriesCoeff_13, valuationBoundFilter I] with j h1 h2 h3
   have hk := recInlLeZMod F ν (c := cMFieldProperties_10 I x ε Ξ j) hε.le (valueNeZero_76 x)
-  have e : (cMFieldProperties_10 I x ε Ξ j).evalIff (ε / (1 + ε)) = (cMFieldProperties_2 I j x).evalIff (ε * Ξ) := by
+  have e : (cMFieldProperties_10 I x ε Ξ j).rescale (ε / (1 + ε)) = (sampleFamily I j x).rescale (ε * Ξ) := by
     rw [evalIffIdentity]; congr 1; field_simp
   rw [← recInlIdentity Ξ j, e, evalIffIdentity, zero_mul] at hk
   linarith

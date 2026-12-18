@@ -101,7 +101,7 @@ theorem imm {e r : ℕ} {F : (Fin e → ℂ) → Fin r → ℂ} {ρ : ℝ} (ackB
 theorem minpolyIdentityIdentity_7 : D.minpolyIdentity ⊤ D.y₀ = existsFderivContDiff D := by rw [Dt.minpolyIdentity, (eq_top_iff.2 fun _ _ => yMemSubmodule : submoduleInProof_2 ⊤ = ⊤), top_inf_eq]; rfl
 
 theorem evalEqZero_7 (boundedDegreePolynomial : SubringBaseCondition) (con : mvPolynomialInProof_2.UniformBoundsGeneralPosition) (it : mvPolynomialInProof_2.MvPolynomialTopCondition) (lieCondition_2 : mvPolynomialInProof_2.BaseConditionMinpolyIdentity) (ib : Z.IdealMvPolynomialCondition_7) (addBound_3 : F.LieSubmoduleCondition) {M w k : ℕ} (m0 : 0 < M) (maxLeMaxRightMap : 3 ∣ M)
-    {Λ : Subgroup (memPts D.n)} (singleMembership : AddSubgroupEncardCondition D M Λ) (finsuppStrictBound : 0 < w) [Fintype κ] {z : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} (hz : ∀ i, mvPowerSeries_2 D Λ 1 w (z · i))
+    {Λ : Subgroup (memPts D.n)} (singleMembership : AddSubgroupEncardCondition D M Λ) (argumentInProof_399 : 0 < w) [Fintype κ] {z : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} (hz : ∀ i, mvPowerSeries_2 D Λ 1 w (z · i))
     (valuationLePow : ∀ k f, D.subringInProof_4 M (w * k) f → ∃ C : ℝ, ∀ y ∈ D.X, ‖f y‖ ≤ C * ‖z y‖ ^ k) {f : MatrixMvPolynomialCondition D.n ℝ → ℂ} (hf : mvPowerSeries_2 D Λ 1 (w * k) f) :
     (∃ I : Fin (existsFderivContDiff D + 1) → κ, AlgebraicIndependentIntermediate D.X fun y => z y ∘ I) ∧ Int D.X Set.univ k f z := by
   simp only [arithmeticActionIff] at hz hf
@@ -153,7 +153,7 @@ theorem evalEqZero_7 (boundedDegreePolynomial : SubringBaseCondition) (con : mvP
       rw [mul_left_comm, ← mul_pow, ← norm_smul]
       exact mul_le_mul ((le_abs_self _).trans (norm_le_pi_norm C j)) (pow_le_pow_left₀ (norm_nonneg _) u a) (by positivity) (norm_nonneg _)
     exact (le_total _ 1).elim (fun l => l.trans (le_add_of_nonneg_right (by positivity)))
-      fun l => ((le_self_pow₀ l finsuppStrictBound.ne').trans v).trans (le_add_of_nonneg_left zero_le_one)
+      fun l => ((le_self_pow₀ l argumentInProof_399.ne').trans v).trans (le_add_of_nonneg_left zero_le_one)
   obtain ⟨R, r1, r2⟩ := it D M _ θ 𝒯 m0 maxLeMaxRightMap B a (w * k) Λ _ ((subalgebraInProof_6 D).pow_mem hf.1 a) ⟨a0, primeInProof⟩ singleMembership fun γ g y m => by
     rw [Pi.pow_apply, hf.2 γ g y m, mul_pow, ← pow_mul, mul_comm a]; rfl
   choose Q q1Impl q2Impl using fun o => monicMemP ib p (h := X (ι j₀) * ∏ i ∈ T, X (ι i)) (fun z => mul_ne_zero t3Impl t2 (by
@@ -173,8 +173,8 @@ theorem evalEqZero_7 (boundedDegreePolynomial : SubringBaseCondition) (con : mvP
     · exact ⟨B, fun _ _ _ x => x j⟩
   refine ⟨by_contra fun n => ?_, hint (q1Impl (.inl (.inr ()))) fun y m l analyticAtInProof => ?_⟩
   swap
-  · obtain ⟨s, rfl⟩ := IsAlgClosed.exists_pow_nat_eq l finsuppStrictBound
-    have := (evalIdentity_48 _ _ _ _).symm.trans (q2Impl (.inl (.inr ())) _ ⟨s, fun z => analyticAtInProof (by rw [z, zero_pow finsuppStrictBound.ne']), y, m, fun _ => rfl⟩)
+  · obtain ⟨s, rfl⟩ := IsAlgClosed.exists_pow_nat_eq l argumentInProof_399
+    have := (evalIdentity_48 _ _ _ _).symm.trans (q2Impl (.inl (.inr ())) _ ⟨s, fun z => analyticAtInProof (by rw [z, zero_pow argumentInProof_399.ne']), y, m, fun _ => rfl⟩)
     rw [eval_X] at this
     rw [← pow_mul]
     exact this
@@ -207,12 +207,12 @@ theorem infLeLeftPosOfNeZero_2 {Γ Γ' : Subgroup (memPts D.n)} {Y Y' : ℕ} (L 
 theorem conMvPolynomial {Γ Γ' : Subgroup (memPts D.n)} {l k f} (h : mvPowerSeries_2 D Γ l k f) (m : Γ' ≤ Γ) : mvPowerSeries_2 D Γ' l k f := ⟨h.1, fun γ g => h.2 γ (m g)⟩
 variable (boundedDegreePolynomial : SubringBaseCondition) (con : mvPolynomialInProof_2.UniformBoundsGeneralPosition) (it : mvPolynomialInProof_2.MvPolynomialTopCondition) (lieCondition_2 : mvPolynomialInProof_2.BaseConditionMinpolyIdentity) (ib : Z.IdealMvPolynomialCondition_7) (addBound_3 : F.LieSubmoduleCondition)
 include boundedDegreePolynomial con it lieCondition_2 ib addBound_3
-theorem subringCondition_7 : SubringCondition_3 := fun D Γ Y w κ _ z _ L finsuppStrictBound hz valuationLePow =>
+theorem subringCondition_7 : SubringCondition_3 := fun D Γ Y w κ _ z _ L argumentInProof_399 hz valuationLePow =>
   have k := fun Γ' Y' k f (L' : MatrixZModCondition D Γ' Y') (h : mvPowerSeries_2 D Γ' 1 (w * k) f) => evalEqZero_7 boundedDegreePolynomial con it lieCondition_2 ib addBound_3 three_pos dvd_rfl
-    (finiteIndexInProof_8 (infLeLeftPosOfNeZero_2 L L') dvd_rfl) finsuppStrictBound (fun i => conMvPolynomial (hz i) (inf_le_left.trans inf_le_left)) valuationLePow
+    (finiteIndexInProof_8 (infLeLeftPosOfNeZero_2 L L') dvd_rfl) argumentInProof_399 (fun i => conMvPolynomial (hz i) (inf_le_left.trans inf_le_left)) valuationLePow
       (conMvPolynomial h (inf_le_left.trans inf_le_right))
   ⟨(k Γ Y 0 0 L unfoldUnfoldMapMap).1, fun Γ' Y' j f L' h => (k Γ' Y' j f L' h).2⟩
-theorem supportGtLog_2 (tendstoGtAtTop : mvPolynomialInProof_2.BaseConditionDistBoundCondition) : SubringMatrixCondition_4 := fun D M w r z m0 maxLeMaxRightMap finsuppStrictBound hz valuationLePow => by
+theorem supportGtLog_2 (tendstoGtAtTop : mvPolynomialInProof_2.BaseConditionDistBoundCondition) : SubringMatrixCondition_4 := fun D M w r z m0 maxLeMaxRightMap argumentInProof_399 hz valuationLePow => by
   haveI : Nonempty D.X := ⟨⟨_, mvPolynomialEqSum⟩⟩
   obtain ⟨m, η, C, C0, h1, h2, h3⟩ := AutomorphicForms.IntermediateFieldAdjoinCondition.pEqZero_5 r fun i (y : D.X) => z y i
   choose A hA using fun i => (Submodule.mem_span_range_iff_exists_fun ℂ).1 (h1 i)
@@ -222,7 +222,7 @@ theorem supportGtLog_2 (tendstoGtAtTop : mvPolynomialInProof_2.BaseConditionDist
       beta_reduce
       rw [show z (arithmeticAction γ y) = D.castGt (adjoinEqA D γ) y ^ w • z y from funext fun j => (hz j).2 γ q y m, mulVec_smul]; rfl⟩
   have i : AlgebraicIndependentIntermediate D.X fun y => of A *ᵥ z y := fun j P p v => h3 j P p (funext fun y => by rw [AutomorphicForms.IntermediateFieldAdjoinCondition.aevalEqEval_8, e, v y y.2]; rfl)
-  have k := fun Γ Y k f (L : MatrixZModCondition D Γ Y) (h : mvPowerSeries_2 D Γ 1 (w * k) f) => evalEqZero_7 boundedDegreePolynomial con it lieCondition_2 ib addBound_3 m0 maxLeMaxRightMap (finiteIndexInProof_8 L maxLeMaxRightMap) finsuppStrictBound
+  have k := fun Γ Y k f (L : MatrixZModCondition D Γ Y) (h : mvPowerSeries_2 D Γ 1 (w * k) f) => evalEqZero_7 boundedDegreePolynomial con it lieCondition_2 ib addBound_3 m0 maxLeMaxRightMap (finiteIndexInProof_8 L maxLeMaxRightMap) argumentInProof_399
     (fun i => conMvPolynomial (s i) inf_le_right) (fun k f h => (valuationLePow k f h).elim fun K q => ⟨|K| * C ^ k, fun y a => (q y a).trans (by
       rw [mul_assoc, ← mul_pow, ← e ⟨y, a⟩]
       exact mul_le_mul (le_abs_self K) (pow_le_pow_left₀ (norm_nonneg _) (h2 ⟨y, a⟩) k) (by positivity) (abs_nonneg K))⟩)
@@ -230,7 +230,7 @@ theorem supportGtLog_2 (tendstoGtAtTop : mvPolynomialInProof_2.BaseConditionDist
   have L : MatrixZModCondition D (D.subMembership 3) 1 := ⟨le_rfl, by simp⟩
   obtain ⟨⟨I, hI⟩, -⟩ := k _ _ 0 0 L unfoldUnfoldMapMap
   obtain rfl : m = existsFderivContDiff D + 1 := le_antisymm (le_of_not_gt fun l => by
-    obtain ⟨R, intermediateFieldFrame, R1Impl⟩ := (minpolyIdentityIdentity_7 ▸ AdelicGaloisAction.DeprecatedSepTheory.finiteDimensionalLeN boundedDegreePolynomial tendstoGtAtTop it (vanishingIdealEqIdeal addBound_3 D) m0 maxLeMaxRightMap (finiteIndexInProof_8 L maxLeMaxRightMap) finsuppStrictBound (b := fun _ => 1) fun i =>
+    obtain ⟨R, intermediateFieldFrame, R1Impl⟩ := (minpolyIdentityIdentity_7 ▸ AdelicGaloisAction.DeprecatedSepTheory.finiteDimensionalLeN boundedDegreePolynomial tendstoGtAtTop it (vanishingIdealEqIdeal addBound_3 D) m0 maxLeMaxRightMap (finiteIndexInProof_8 L maxLeMaxRightMap) argumentInProof_399 (b := fun _ => 1) fun i =>
       arithmeticActionIff.1 (conMvPolynomial ((mul_one w).symm ▸ s i) inf_le_right)) fun j => X (Fin.castLE l j)
     exact intermediateFieldFrame (rename_injective _ (Fin.castLE_injective l) ((pEqZero_2 i fun y a t t0 => (eval_rename _ _ _).trans (Eq.trans
       (congrArg (eval · R) (funext fun j => by simp)) ((comp_aeval_apply _ (aeval _) R).symm.trans (R1Impl _ ⟨t, t0, y, a, fun j => rfl⟩)))).trans

@@ -56,7 +56,7 @@ theorem subgroupMulAction (hM : M.mass = 1) (a : Action Γ M) (V : ℕ → M.F) 
     U := hyperfilter ℕ
     hU := h𝒰
     embed := U.valueNonnegPolynomialLe grImpl
-    low := fun x => U.mvPolynomialIffHyperfilter fun d => (grImpl d).mapFiltration (x d) ⊞₂ V' d
+    low := fun x => U.ultralimitFiltration fun d => (grImpl d).mapFiltration (x d) ⊞₂ V' d
     dist_low := fun x y hx hy => ?_
     embed_eq_low := fun u => ?_
     b := IntegralMonoUltrafilterTheory.heightConjectureArithmetic B
@@ -83,7 +83,7 @@ theorem UnifSqIntegrableDiff.congr {V x y : ℕ → M.F} (h : UnifSqIntegrableDi
 
 private theorem xIdentity_176 (V : ℕ → M.F) : UnifSqIntegrableDiff V V := by simpa only [xIdentity] using ofForallAtTopGt V 0
 
-private theorem UnifSqIntegrableDiff.isBoundedAtImInftyGtModularForm {V x : ℕ → M.F} (h : UnifSqIntegrableDiff V x) : ∃ C, ∀ᶠ d in atTop, dist (x d) (V d) ≤ C := by
+private theorem UnifSqIntegrableDiff.exists_eventually_dist_le {V x : ℕ → M.F} (h : UnifSqIntegrableDiff V x) : ∃ C, ∀ᶠ d in atTop, dist (x d) (V d) ≤ C := by
   obtain ⟨A, hA⟩ := h 1 one_pos
   refine ⟨√(2 * 1 + 2 * A ^ 2 * M.mass), hA.mono fun d hd => Real.le_sqrt_of_sq_le ?_⟩
   linarith [IntegralMonoUltrafilterTheory.distLeMax (x d) (V d) A]
@@ -93,8 +93,8 @@ variable {a : Action Γ M} {V : ℕ → M.F} (T : DirectionalUltralimit a V)
 
 private theorem tendstoGtDist {x y : ℕ → M.F} (hx : UnifSqIntegrableDiff V x) (hy : UnifSqIntegrableDiff V y) :
     Tendsto (fun d => asymptoticDist (V d) (x d) (y d)) T.U (𝓝 (dist (T.low x) (T.low y))) := by
-  obtain ⟨C, hC⟩ := hx.isBoundedAtImInftyGtModularForm
-  obtain ⟨D, hD⟩ := hy.isBoundedAtImInftyGtModularForm
+  obtain ⟨C, hC⟩ := hx.exists_eventually_dist_le
+  obtain ⟨D, hD⟩ := hy.exists_eventually_dist_le
   rw [T.dist_low x y hx hy]
   refine tendstoTendstoGt (C := C + D) _ (T.hU ((hC.and hD).mono fun d hd => ?_))
   rw [abs_of_nonneg (distMeasureNonneg _ _ _)]

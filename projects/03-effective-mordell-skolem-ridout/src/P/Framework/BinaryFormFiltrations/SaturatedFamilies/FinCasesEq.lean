@@ -97,7 +97,7 @@ theorem truncEqCoeff (g : Matrix (Fin 2) (Fin 2) K) (n m : ℕ) (r' r : Fin Λ.q
   ring
 
 theorem pullEqFam {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (n : ℕ) :
-    (𝔟.pull Λ).supportMemIdeal g n = GradedFamily.pull Λ.q (𝔟.supportMemIdeal (g.map Λ.φ)) n := by
+    (𝔟.pull Λ).truncComap g n = GradedFamily.pull Λ.q (𝔟.truncComap (g.map Λ.φ)) n := by
   have hinv : g⁻¹.map Λ.φ * g.map Λ.φ = 1 := by
     rw [← Matrix.map_mul, Matrix.nonsing_inv_mul g hg.isUnit, Matrix.map_one _ (map_zero _) (_root_.map_one _)]
   have hg' : (g.map Λ.φ).det ≠ 0 := (Matrix.isUnit_det_of_left_inverse hinv).ne_zero

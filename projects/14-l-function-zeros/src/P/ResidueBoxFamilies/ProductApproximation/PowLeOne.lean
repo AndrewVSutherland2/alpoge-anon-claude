@@ -75,7 +75,7 @@ theorem logIdentity_6 {T h : ℝ} (hT : (10 : ℝ) ^ 5000 ≤ T) (hh : T ^ (10 ^
   have coefficientNormInProof : (1 : ℝ) ≤ T := le_trans (one_le_pow₀ (by norm_num)) hT
   have listHeightLog : 0 < h := lt_of_lt_of_le (by positivity) hh
   have hy0 : 0 < h * T ^ 2 := by positivity
-  have differentiableOnEqExp : Real.log (h * T ^ 2) ≤ 2 * Real.sqrt (h * T ^ 2) := by
+  have argumentInProof_397 : Real.log (h * T ^ 2) ≤ 2 * Real.sqrt (h * T ^ 2) := by
     have := Real.log_le_rpow_div hy0.le (by norm_num : (0 : ℝ) < 1 / 2)
     rw [Real.sqrt_eq_rpow]; linarith
   have hbig : 2 * 10 ^ 12 * T ^ 8 ≤ Real.sqrt (h * T ^ 2) := by
@@ -90,7 +90,7 @@ theorem logIdentity_6 {T h : ℝ} (hT : (10 : ℝ) ^ 5000 ≤ T) (hh : T ^ (10 ^
   have hs := Real.mul_self_sqrt hy0.le
   have hSqrtEqMulNonneg := Real.sqrt_nonneg (h * T ^ 2)
   have hderivPowAt : 0 ≤ T ^ 8 := by positivity
-  nlinarith [mul_le_mul_of_nonneg_left differentiableOnEqExp hderivPowAt, mul_le_mul_of_nonneg_right hbig hSqrtEqMulNonneg]
+  nlinarith [mul_le_mul_of_nonneg_left argumentInProof_397 hderivPowAt, mul_le_mul_of_nonneg_right hbig hSqrtEqMulNonneg]
 
 theorem cLeN {c l n : ℝ} (hl : 1 ≤ l) (hc : 0 ≤ c) (h : c * l ≤ n) : c ≤ n := by nlinarith
 

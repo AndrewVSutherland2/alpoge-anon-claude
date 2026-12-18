@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.MonodromyBounds.Ab
 open PureShimuraBounds.H PureShimuraBounds.H.G
-open PureShimuraBounds.K (Sc mulIdentity subgroupEquivEval)
+open PureShimuraBounds.K (Sc mulIdentity le_seq_of_le)
 variable {s : Sc} {D : Dt} {c c₁ c₂ i j : ℕ}
 open Matrix Complex PureShimura.L PureShimura.Dt Filter
 open PureShimura.N.AddEqOfEqSubTransposePowTheory (submonoidInProof_3 ElimSubmonoidCondition evalEqFderivGt expIdentity idealSpanIdentity_2 idealSpanIdentity mulIdentity_168 idealSpanEqMul mulEqX idealSpanIdentity_9)
@@ -55,7 +55,7 @@ theorem coefficientNormPolynomialCondition (ch : N.EqvSymCondition) (auImpl : N.
   beta_reduce at k1Impl k2Impl
   intro z
   have g : submonoidInProof_3 (N.EventuallyNhdsIffBallGermTheory.subalgebraInProof_41 _) fun ξ => D.e2 ξ := ElimSubmonoidCondition.e2 fun i => ⟨.X i, fun _ => MvPolynomial.eval_X _⟩
-  have v := ((((submonoidInProof_3.const (isKillingDistinct D.L ℂ)⁻¹).mul g.algebraicIndependentEqZero).mul (submonoidInProof_3.const (isKillingDistinct D.L ℂ))).mul (submonoidInProof_3.const (z.map ofReal))).mul g
+  have v := ((((submonoidInProof_3.const (killingMatrix D.L ℂ)⁻¹).mul g.algebraicIndependentEqZero).mul (submonoidInProof_3.const (killingMatrix D.L ℂ))).mul (submonoidInProof_3.const (z.map ofReal))).mul g
   have p : ∀ b, submonoidInProof_3 (N.EventuallyNhdsIffBallGermTheory.subalgebraInProof_41 _) fun ξ => detEqFromCols D.y₀ (prodMemF (D.e2 ξ) * z.map ofReal * D.e2 ξ) b :=
     Bool.rec (((submonoidInProof_3.const _).mul v).mul (submonoidInProof_3.const _)) (((submonoidInProof_3.const _).mul v).mul (submonoidInProof_3.const _))
   choose Q hQ using p
@@ -75,9 +75,9 @@ theorem coefficientNormPolynomialCondition (ch : N.EqvSymCondition) (auImpl : N.
 open Pointwise in
 theorem coefficientNormInProof_11 (lv : F.MemCongruenceSubgroupIff) [mulIdentity s D.n 0] [mulIdentity s c₁ 9] [mulIdentity s c₂ 9] (hs : subgroupSubalgebra_3 D c₁) (hg : mulIdentityMatrix_3 D.n c₂) : matrixInProof_7 s 25 (mulIdentityMatrix_2 D) := by
   obtain ⟨e, he⟩ : ∃ e : ℕ, e = c₁ * (c₁ + 1) + 1 := ⟨_, rfl⟩
-  have : mulIdentity s e 12 := ⟨he ▸ subgroupEquivEval s _ _⟩
+  have : mulIdentity s e 12 := ⟨he ▸ le_seq_of_le s _ _⟩
   obtain ⟨c₃, _, h₃⟩ := existsIsUnitFactorial_2 s (2 * (c₁ + 1) * Fintype.card (Fin D.n) ^ 2) (2 * (c₁ + 1) * Fintype.card (Fin D.n) ^ 2) (e * 2 + e * c₂)
-  refine ⟨c₃ + c₁, ⟨subgroupEquivEval s _ _⟩, fun G _ ρ 𝒯 A B F hA hB η v sh hvImpl τ hτ _ h0 hη hw => ?_⟩
+  refine ⟨c₃ + c₁, ⟨le_seq_of_le s _ _⟩, fun G _ ρ 𝒯 A B F hA hB η v sh hvImpl τ hτ _ h0 hη hw => ?_⟩
   have hSubmoduleEqSubmoduleMatrix : submoduleInProof_7 (ρ false) A⁻¹ B := fun a ha => by
     have h := sh a⁻¹ ha
     rw [map_inv, inv_inv] at h

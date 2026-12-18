@@ -22,7 +22,7 @@ theorem valueNeZero_633 (h2 : 2 ∣ M) (h : 0 < M) {τ : Pt g} (hτ : τ ∈ pNe
   rw [OptimalSubvarieties.InrInlCondition.wittVectorIdentity_23]
   exact ⟨p, right_ne_zero_of_mul ((e τ z).symm.trans_ne hm)⟩
 
-theorem mvPolynomialDistinct_36 (h4 : 4 ∣ M) (h : 0 < M) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (h0 : ∀ c, OptimalSubvarieties.co M T (none, c) = spanBound M (rankLeMinpoly T) c)
+theorem mvPolynomialDistinct_36 (h4 : 4 ∣ M) (h : 0 < M) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (h0 : ∀ c, OptimalSubvarieties.co M T (none, c) = spanBound M (rankLeMinpoly T) c)
     {N d : ℕ} (inlInr_2 : 0 < N) (hz : ThetaGaloisOrbits.mvPolynomialInProof_7 M ^ N = 1) (hd : N + 4 + 2 ^ (g + g) ≤ d) {s : ℂ} (s0 : s ≠ 0)
     {S : Option (elimAddCases g r M) → ℂ} (S0 : S none = ThetaGaloisOrbits.mvPolynomialInProof_7 M) (S1 : ∀ k, S (some k) = s * OptimalSubvarieties.co M T k) (p : matrixInProof_34 r)
     (e : p.1.1 ≠ p.1.2) : (∃ c, S (some (some p, c)) ≠ 0) ∧ ∃ t ≠ 0, ∀ c,
@@ -84,7 +84,7 @@ theorem cardEqAdd_19 (n : ℕ) : 2 * Fintype.card (matrixInProof_34 n) = n * (n 
 def ValuationConditionSpanBoundCondition : Prop := ∀ g M b, SiegelOptimalBounds.ValuationCondition g M b → ∀ c₀ : toLexInProof g M, ∀ τ ∈ pNeEval g, spanBound M τ c₀ ≠ 0 → ∃ p ∈ pNeEval g,
   spanBound M p c₀ ≠ 0 ∧ ∃ j : matrixInProof_34 g → toLexInProof g M, AlgebraicIndependent ℚ (matrixIdentity_3 M c₀ p ∘ j)
 
-theorem xIdentity_70 {τ : Pt g} (h : τ ∈ pNeEval g) (r : ℕ) : ∃ T ∈ detEqUniv g r, rankLeMinpoly T = τ := by
+theorem xIdentity_70 {τ : Pt g} (h : τ ∈ pNeEval g) (r : ℕ) : ∃ T ∈ upperLeftSiegelDomain g r, rankLeMinpoly T = τ := by
   have e : rankLeMinpoly ((fromBlocks τ 0 0 0).submatrix finSumFinEquiv.symm finSumFinEquiv.symm : Pt (g + r)) = τ := by
     ext i j; simp [rankLeMinpoly]
   exact ⟨_, ⟨(IsSymm.fromBlocks h.1 transpose_zero isSymm_zero).submatrix _, (congrArg (· ∈ pNeEval g) e).mpr h⟩, e⟩
@@ -95,7 +95,7 @@ theorem cutExistsInjective (idealIdentity : SubringSubCondition_2) (cut : Siegel
   classical
   have G := idealIdentity g M lv
   have EvalEvalCondition := G.pure.1.1
-  by_cases h0 : ∃ T ∈ detEqUniv g r, OptimalSubvarieties.co M T c₀ ≠ 0
+  by_cases h0 : ∃ T ∈ upperLeftSiegelDomain g r, OptimalSubvarieties.co M T c₀ ≠ 0
   swap
   · exact ⟨{1}, fun _ h => ⟨mem_singleton.1 h ▸ submoduleInProof_10.ackMembership.mono (Nat.zero_le _) (one_le_pow₀ one_le_two),
       fun T a b => absurd ⟨T, a, b⟩ h0⟩, fun x h => absurd (h 1 (mem_singleton_self _)) (by simp)⟩
@@ -110,10 +110,10 @@ theorem cutExistsInjective (idealIdentity : SubringSubCondition_2) (cut : Siegel
   have hz : ThetaGaloisOrbits.mvPolynomialInProof_7 M ^ (8 * M ^ 2) = 1 := by
     rw [ThetaGaloisOrbits.mvPolynomialInProof_7, show (8 * M ^ 2 : ℂ) = (8 * M ^ 2 : ℕ) by simp, ex, ← Complex.exp_nat_mul, mul_left_comm,
       mul_one_div_cancel (Nat.cast_ne_zero.2 inlInr_2.ne'), mul_one, Complex.exp_two_pi_mul_I]
-  have nu : ∀ T ∈ detEqUniv g r, ∀ c, OptimalSubvarieties.co M T (none, c) = spanBound M (rankLeMinpoly T) c := fun T a c =>
+  have nu : ∀ T ∈ upperLeftSiegelDomain g r, ∀ c, OptimalSubvarieties.co M T (none, c) = spanBound M (rankLeMinpoly T) c := fun T a c =>
     (((b1Impl g r).1 T a).2.2.2 M (none, c)).2
   obtain ⟨s, s0, hs⟩ := mvPolynomialEqAeval_22 c2 (mem_algebraicClosure_iff.2 (.of_pow inlInr_2 (hz ▸ isAlgebraic_one)) : ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ F.AlgebraicNumbersImpl)
-  have ind : ∀ {σ : Type} [Fintype σ] (k : elimAddCases g r M) (j : σ → elimAddCases g r M), ∀ T' ∈ detEqUniv g r, OptimalSubvarieties.co M T' k ≠ 0 →
+  have ind : ∀ {σ : Type} [Fintype σ] (k : elimAddCases g r M) (j : σ → elimAddCases g r M), ∀ T' ∈ upperLeftSiegelDomain g r, OptimalSubvarieties.co M T' k ≠ 0 →
       (AlgebraicIndependent ℚ fun i => OptimalSubvarieties.co M T' (j i) / OptimalSubvarieties.co M T' k) →
         AlgebraicIndependent ℚ fun o : Option σ => s * OptimalSubvarieties.co M T (o.elim k j) := fun {σ} _ k j T' a b c => by
     obtain ⟨t, ht⟩ := algebraicIndependentGtElim_4 c
@@ -131,7 +131,7 @@ theorem cutExistsInjective (idealIdentity : SubringSubCondition_2) (cut : Siegel
   obtain ⟨T', p3Impl, rfl⟩ := xIdentity_70 p1 r
   have i2Impl := ind (none, q) (fun i => (none, f i)) T' p3Impl ((nu T' p3Impl q).trans_ne p2) (by simp only [nu T' p3Impl]; exact hf)
   have hR := EvalEvalCondition.factorialBound.mono finiteTypeEqSpec.1
-  have l := fun j n (h : n ≤ 65536) => Le.mvPolynomialOfNat (j := j) (R := R) h
+  have l := fun j n (h : n ≤ 65536) => Le.of_le_65536' (j := j) (R := R) h
   have a := fun j n (h : n ≤ R) => Le.subInProof_2 (j := j) h
   have g1 : g ≤ R := le_of_add_le_left finiteTypeEqSpec.2
   have r1 : r ≤ R := le_of_add_le_right finiteTypeEqSpec.2
@@ -173,7 +173,7 @@ theorem cutExistsInjective (idealIdentity : SubringSubCondition_2) (cut : Siegel
   have one : x c₀ = 1 := sub_eq_zero.1 (by simpa using hx _ (mem_insert_self _ _))
   obtain ⟨T₁, w, t, -, rfl⟩ := c3Impl x off fun k P h z => by
     refine (Submodule.span_le (p := (RingHom.ker (eval x)).restrictScalars ℂ)).2 ?_
-      (dq _ _ (detEqUniv g r) (OptimalSubvarieties.co M) (Subfield.closure {ThetaGaloisOrbits.mvPolynomialInProof_7 M}) (Cardinal.mk_le_aleph0_iff.1
+      (dq _ _ (upperLeftSiegelDomain g r) (OptimalSubvarieties.co M) (Subfield.closure {ThetaGaloisOrbits.mvPolynomialInProof_7 M}) (Cardinal.mk_le_aleph0_iff.1
         ((Subfield.cardinalMk_closure_le_max _).trans (max_le Cardinal.mk_le_aleph0 le_rfl))) (fun σ u p v =>
           (gc g r M M0 EvalEvalCondition.overSpec σ (by
             rw [SiegelModularVarieties.InrInlCondition.mvPolynomialEqPow, map_pow]; exact congrArg (· ^ 4) (u _ (Subfield.subset_closure rfl))) p v).imp

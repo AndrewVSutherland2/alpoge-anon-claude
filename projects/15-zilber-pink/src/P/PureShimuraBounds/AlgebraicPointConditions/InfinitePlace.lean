@@ -47,13 +47,13 @@ theorem traceEqMul_4 (y : MatrixMvPolynomialCondition D.n ℝ) (a : MatrixMvPoly
     simp [ad, comapIdentity, isAdicCompleteIdeal, Matrix.sum_apply]
   have e2 : ((lamNeZero_2 D y (isAdicCompleteIdeal a) : ℝ) : ℂ) = (ad D.L ℂ (comapIdentity (isAdicCompleteIdeal a)) * D.ofRealIdentity_2 y).trace := by
     rw [ofRealIdentity_2, trace_mul_comm, ← traceIdentity]
-    simp [lamNeZero_2, comapIdentity, isKillingDistinct, mulVec, dotProduct]
+    simp [lamNeZero_2, comapIdentity, killingMatrix, mulVec, dotProduct]
   have e3Impl : (ad D.L ℂ (comapIdentity (isAdicCompleteIdeal a)) * D.ofRealIdentity_2 y ^ 2).trace = 0 := by
-    obtain ⟨K', k⟩ : ∃ K', isKillingDistinct D.L ℂ * K' = 1 := ⟨_, mul_nonsing_inv _ (detNeZero (R := ℂ) D.mem).isUnit⟩
+    obtain ⟨K', k⟩ : ∃ K', killingMatrix D.L ℂ * K' = 1 := ⟨_, mul_nonsing_inv _ (detNeZero (R := ℂ) D.mem).isUnit⟩
     have a1 := mulIdentity_13 (L := D.L) (comapIdentity (isAdicCompleteIdeal a))
     have a2 := mulIdentity_13 (L := D.L) (comapIdentity y)
     rw [ofRealIdentity_2, sq]
-    generalize ad D.L ℂ (comapIdentity (isAdicCompleteIdeal a)) = A, ad D.L ℂ (comapIdentity y) = Y, isKillingDistinct D.L ℂ = K at *
+    generalize ad D.L ℂ (comapIdentity (isAdicCompleteIdeal a)) = A, ad D.L ℂ (comapIdentity y) = Y, killingMatrix D.L ℂ = K at *
     have : (A * (Y * Y))ᵀ = -(K * (Y * Y * A) * K') := by
       rw [← mul_one _ᵀ, ← k, transpose_mul, transpose_mul, mul_assoc, ← mul_assoc Aᵀ, a1, mul_assoc, neg_mul, mul_neg,
         mul_assoc K, ← mul_assoc Yᵀ K, a2, neg_mul, neg_neg, mul_assoc K, ← mul_assoc Yᵀ K, a2]
@@ -127,7 +127,7 @@ theorem addBoundLieClosure_3 : CountableConditionCondition := by
     · have d3 := ((dimInProof_5 D _ y').1 V').2.1
       have mulLePow := ((dimInProof_3 D _ x' (submoduleSpanInduction V)).1 y' (up hIsIntegralEqMapOfCompEq.1 hx')).2
       have valuationIdentity_8 := ((lieClosure D).2.1 x' hx'.1).1 valuationBound_23
-      have valueEqZero_18 : D.minpolyIdentity U y ≤ D.sd y := ((dimInProof_3 D U y tiImpl.1).2.1 _ (submoduleSpanInduction A) e.le).1
+      have argumentInProof_441 : D.minpolyIdentity U y ≤ D.sd y := ((dimInProof_3 D U y tiImpl.1).2.1 _ (submoduleSpanInduction A) e.le).1
       omega
     · have e2 := Submodule.eq_of_le_of_finrank_le l' (r.trans h)
       rw [← e2] at b4Impl

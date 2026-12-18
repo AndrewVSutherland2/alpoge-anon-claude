@@ -73,8 +73,8 @@ theorem rationalPointLog_2 {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ) {r
   have hMulNonnegIdentity : (0 : ℝ) < S₁ := by linarith
   have hValueNonneg : 0 ≤ δ := le_trans (one_div_nonneg.2 hMulNonnegIdentity.le) hr.hLe_9
   have hSBound_5 : 1 / S ≤ δ := le_trans (one_div_le_one_div_of_le hMulNonnegIdentity hSBound_8) hr.hLe_9
-  have differentiableOnEqExp : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
-  have frameInProof_14 : 0 ≤ S₁ ^ 6 * Real.log S := mul_nonneg (by positivity) differentiableOnEqExp
+  have argumentInProof_397 : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
+  have frameInProof_14 : 0 ≤ S₁ ^ 6 * Real.log S := mul_nonneg (by positivity) argumentInProof_397
   have hFinrankIdentity_2 : (1 : ℝ) ≤ r := by exact_mod_cast hr1
   set n : ℝ := (r : ℝ) + 1 with hn
   set C : ℝ := (((r + 1).choose 2 : ℕ) : ℝ) with hCdef
@@ -133,7 +133,7 @@ theorem rationalPointLog_2 {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ) {r
       linarith [mul_le_mul_of_nonneg_right shortInProof_3 hR0Impl, mul_le_mul_of_nonneg_left hδ1 hn0Impl]
     have hk : 2 * 10 ^ 5 * (C * R + n * δ + 1) ≤ r * S₁ ^ 6 := by
       linarith [mul_le_mul_of_nonneg_right hFinrankIdentity_2 (by positivity : (0 : ℝ) ≤ S₁ ^ 6)]
-    have hk' := mul_le_mul_of_nonneg_left hk (mul_nonneg hn0Impl differentiableOnEqExp)
+    have hk' := mul_le_mul_of_nonneg_left hk (mul_nonneg hn0Impl argumentInProof_397)
     have e : n ^ 2 * S₁ ^ 6 * Real.log S = n * (S₁ ^ 6 * Real.log S) + n * Real.log S * (r * S₁ ^ 6) := by
       rw [hn]; ring
     linarith
@@ -147,9 +147,9 @@ theorem rationalPointLog_2 {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ) {r
       _ ≤ _ := by linarith [mul_le_mul_of_nonneg_right shortInProof_3 hONonneg_2, mul_le_mul_of_nonneg_right hn2 hValueNonneg]
 
 theorem submoduleLeSqrt (r : ℕ) {q : ℕ} [NeZero q] (y : FamImpl w (Box fun _ : σ => q)) :
-    submoduleInProof_46 (famBox_5 r y) ≤ Real.sqrt ((r : ℝ) ^ 3) * submoduleInProof_46 y := by
-  have hy0 : 0 ≤ submoduleInProof_46 y := by
-    unfold submoduleInProof_46
+    uniformRadius (famBox_5 r y) ≤ Real.sqrt ((r : ℝ) ^ 3) * uniformRadius y := by
+  have hy0 : 0 ≤ uniformRadius y := by
+    unfold uniformRadius
     split_ifs
     · exact dist_nonneg
     · exact le_rfl
@@ -173,10 +173,10 @@ theorem submoduleLeSqrt (r : ℕ) {q : ℕ} [NeZero q] (y : FamImpl w (Box fun _
       (((r - (l : ℕ) : ℕ) : ℝ≥0)) • y.Y fun ω => zMod_91 σ r q (X ω) l) ≤ _
     have htermImpl : ∀ l : Fin (r + 1),
         dist ((((r - (l : ℕ) : ℕ) : ℝ≥0)) • y.Y fun ω => zMod_91 σ r q (X ω) l) 0 ^ 2 ≤
-          (r : ℝ) * ((r - (l : ℕ) : ℕ) : ℝ) * submoduleInProof_46 y ^ 2 := by
+          (r : ℝ) * ((r - (l : ℕ) : ℕ) : ℝ) * uniformRadius y ^ 2 := by
       intro l
       have e1 : dist ((((r - (l : ℕ) : ℕ) : ℝ≥0)) • y.Y fun ω => zMod_91 σ r q (X ω) l) 0 =
-          ((r - (l : ℕ) : ℕ) : ℝ) * submoduleInProof_46 y := by
+          ((r - (l : ℕ) : ℕ) : ℝ) * uniformRadius y := by
         have hs := RadialMetricAction.valuationIdentity_3 (((r - (l : ℕ) : ℕ) : ℝ≥0)) (y.Y fun ω => zMod_91 σ r q (X ω) l)
         rw [NNReal.coe_natCast] at hs
         rw [submoduleIdentity_5 y _ (hU.1 l)]
@@ -184,17 +184,17 @@ theorem submoduleLeSqrt (r : ℕ) {q : ℕ} [NeZero q] (y : FamImpl w (Box fun _
       rw [e1]
       have hc0 : (0 : ℝ) ≤ ((r - (l : ℕ) : ℕ) : ℝ) := Nat.cast_nonneg _
       have hcrImpl : ((r - (l : ℕ) : ℕ) : ℝ) ≤ r := by exact_mod_cast Nat.sub_le _ _
-      have hn2 : 0 ≤ submoduleInProof_46 y ^ 2 := sq_nonneg _
+      have hn2 : 0 ≤ uniformRadius y ^ 2 := sq_nonneg _
       have : ((r - (l : ℕ) : ℕ) : ℝ) * ((r - (l : ℕ) : ℕ) : ℝ) ≤ (r : ℝ) * ((r - (l : ℕ) : ℕ) : ℝ) :=
         mul_le_mul_of_nonneg_right hcrImpl hc0
       nlinarith
     have hsum : ∑ l : Fin (r + 1),
         dist ((((r - (l : ℕ) : ℕ) : ℝ≥0)) • y.Y fun ω => zMod_91 σ r q (X ω) l) 0 ^ 2 ≤
-        (r : ℝ) ^ 3 * submoduleInProof_46 y ^ 2 := by
+        (r : ℝ) ^ 3 * uniformRadius y ^ 2 := by
       refine (Finset.sum_le_sum fun l _ => htermImpl l).trans ?_
       rw [← Finset.sum_mul, ← Finset.mul_sum, sumEqAdd_15]
       have hC := addIdentity_925 r
-      have hn2 : 0 ≤ submoduleInProof_46 y ^ 2 := sq_nonneg _
+      have hn2 : 0 ≤ uniformRadius y ^ 2 := sq_nonneg _
       have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
       have key : (r : ℝ) * (((r + 1).choose 2 : ℕ) : ℝ) ≤ (r : ℝ) ^ 3 := by
         rcases Nat.eq_zero_or_pos r with h0 | h0
@@ -209,10 +209,10 @@ theorem submoduleLeSqrt (r : ℕ) {q : ℕ} [NeZero q] (y : FamImpl w (Box fun _
           (((r - (l : ℕ) : ℕ) : ℝ≥0)) • y.Y fun ω => zMod_91 σ r q (X ω) l)
         ≤ |dist (boxSum Finset.univ fun l : Fin (r + 1) =>
           (((r - (l : ℕ) : ℕ) : ℝ≥0)) • y.Y fun ω => zMod_91 σ r q (X ω) l) 0| := le_abs_self _
-      _ ≤ Real.sqrt ((r : ℝ) ^ 3 * submoduleInProof_46 y ^ 2) := Real.abs_le_sqrt (hb.trans_le hsum)
-      _ = Real.sqrt ((r : ℝ) ^ 3) * submoduleInProof_46 y := by rw [Real.sqrt_mul hr3Impl, Real.sqrt_sq hy0]
-  · have h0 : submoduleInProof_46 (famBox_5 r y) = 0 := by
-      unfold submoduleInProof_46
+      _ ≤ Real.sqrt ((r : ℝ) ^ 3 * uniformRadius y ^ 2) := Real.abs_le_sqrt (hb.trans_le hsum)
+      _ = Real.sqrt ((r : ℝ) ^ 3) * uniformRadius y := by rw [Real.sqrt_mul hr3Impl, Real.sqrt_sq hy0]
+  · have h0 : uniformRadius (famBox_5 r y) = 0 := by
+      unfold uniformRadius
       simp [hex]
     rw [h0]
     positivity

@@ -236,7 +236,7 @@ theorem hlengthBall : ArithmeticHyperbolicCondition_25 := by
   have hRestrictScalarsEqBy : Λ₀ ≤ Λ := expInProof_162 ▸ le_max_left _ _
   have hValueNonneg_23 : 0 < Λ := by linarith
   obtain ⟨l, starInProof_9⟩ : ∃ l : ℝ, l = c / Λ ^ (n - 1) := ⟨_, rfl⟩
-  have hAlgebraMapNeZero : 0 < l := by rw [starInProof_9]; positivity
+  have argumentInProof_405 : 0 < l := by rw [starInProof_9]; positivity
   have hfacts : ∀ s > (0 : ℝ), ∀ z, closedBall z s ⊆ ball y₀ r → fderivInProof_6 (arithmeticHyperbolic ρ s w) z ≤ Λ →
       ContDiffAt ℝ ∞ (arithmeticHyperbolic ρ s w) z ∧ w z ≤ arithmeticHyperbolic ρ s w z ∧
       ∀ u, l * detIdentity u ≤ fderivInProof (arithmeticHyperbolic ρ s w) z u ∧ fderivInProof (arithmeticHyperbolic ρ s w) z u ≤ Λ * detIdentity u := by

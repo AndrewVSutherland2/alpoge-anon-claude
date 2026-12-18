@@ -45,7 +45,7 @@ theorem inlInrAbel (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition
       congr 4; push_cast; ring
   obtain ⟨j, hj⟩ := addEqW hz e (a := 0) fun u hu => by rw [oneIdentity, one_mul, (hτ u hu).2.2.2]
   obtain ⟨M', rfl⟩ : ∃ M', M = 4 * M' := (Dvd.dvd.trans ⟨4, rfl⟩ expInProof_148 : 4 ∣ M)
-  have hAlgebraMapNeZero : (l : ℂ) ≠ 0 := by exact_mod_cast hl.ne_zero
+  have argumentInProof_405 : (l : ℂ) ≠ 0 := by exact_mod_cast hl.ne_zero
   have hM0Impl : (M' : ℂ) ≠ 0 := by exact_mod_cast (by omega : M' ≠ 0)
   have := Fact.mk hl
   have nz : ∀ n : ℕ, 0 < n → n < l → (n : ZMod l) ≠ 0 := fun n a b h =>

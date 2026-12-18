@@ -258,14 +258,14 @@ end Map
 
 theorem isOpenHasSum : ArithmeticOrderCondition_3 := by
   intro hF hIP ι O f hf hz
-  obtain ⟨differentiableOnEqExp, P, hP, hEvalGtElim⟩ := hF ι O f hf hz
+  obtain ⟨argumentInProof_397, P, hP, hEvalGtElim⟩ := hF ι O f hf hz
   have hO : IsOpen O := hf.1
   have hPp : ∀ s ∈ O, ∀ i, P s i = arithmeticOrder f s i := fun s hs => (hEvalGtElim s hs).1
   have hsum : ∀ s ∈ O, HasSum (arithmeticOrder f s) 1 := fun s hs => (hEvalGtElim s hs).2.1
   have hnn : ∀ s ∈ O, ∀ i, 0 ≤ arithmeticOrder f s i := fun s _ i =>
     div_nonneg (sq_nonneg _) (tsum_nonneg fun _ => sq_nonneg _)
   have h1 : ∀ i : ι, |(1 : ι → ℝ) i| ≤ 1 := fun i => by simp
-  refine ⟨differentiableOnEqExp, hsum, fun κ M hκ => ?_, fun o ho =>
+  refine ⟨argumentInProof_397, hsum, fun κ M hκ => ?_, fun o ho =>
     ⟨contDiffOnInProof_10 hO hP hPp ho, fun t ht => ⟨?_, fun κ M hκ => ?_, fun hanti hiso => ?_⟩⟩⟩
   · exact ((conjIdentity κ M hκ).contDiff.comp_contDiffOn hP).congr fun s hs => conjIdentityIdentity_18 hPp hκ hs
   · have fderivInProof_20 := (hEvalGtElim t ht).2.2

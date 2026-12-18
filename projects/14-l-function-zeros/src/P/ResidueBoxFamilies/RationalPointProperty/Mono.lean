@@ -36,15 +36,15 @@ theorem oneLePowCoefficientNorm {ce c c' : ℕ} {B x : ℝ} {sc : UltrafilterTen
   · exact (pow_le_pow_right₀ hhT hc).trans hS.hPowBound_5
   · exact (pow_le_pow_right₀ hG1Impl hc).trans hS.hPowBound_15
 
-theorem InjectiveMulVecCondition.mono {ce C c C' c' : ℕ} {B x : ℝ} {sc : UltrafilterTendstoAtTopRepData} {h η ε Θ : ℝ} {m κ kl hMap N R : ℕ}
-    (hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R) (hx : 0 ≤ x) (hC : C' ≤ C) (hc : c' ≤ c) :
-    InjectiveMulVecCondition ce C' c' B x sc h η ε Θ m κ kl hMap N R := by
+theorem InjectiveMulVecCondition.mono {ce C c C' c' : ℕ} {B x : ℝ} {sc : UltrafilterTendstoAtTopRepData} {h η ε Θ : ℝ} {m κ kl argumentInProof_413 N R : ℕ}
+    (hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl argumentInProof_413 N R) (hx : 0 ≤ x) (hC : C' ≤ C) (hc : c' ≤ c) :
+    InjectiveMulVecCondition ce C' c' B x sc h η ε Θ m κ kl argumentInProof_413 N R := by
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith [hS.leTransLe]
   have coefficientNormInProof : 1 ≤ sc.T := (one_le_pow₀ hOneStrictBound_2).trans hS.hPowBound_11
   have hT0Impl : 0 < sc.T := lt_of_lt_of_le one_pos coefficientNormInProof
   obtain ⟨w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20, hValuationEqMax, mvPolynomialEval, valuationMapAddEqOfLtLeftEq, mulIdentity_213⟩ := hS.wide
-  have hAddBound_15 : 1 ≤ (expMulPos h η hS.hh hS.hη hS.existsCongr kl hMap).β := (one_le_pow₀ coefficientNormInProof).trans submoduleExpSym
-  have logInProof_149 : 1 ≤ (expMulPos h η hS.hh hS.hη hS.existsCongr kl hMap).β * sc.T := one_le_mul_of_one_le_of_one_le hAddBound_15 coefficientNormInProof
+  have hAddBound_15 : 1 ≤ (expMulPos h η hS.hh hS.hη hS.existsCongr kl argumentInProof_413).β := (one_le_pow₀ coefficientNormInProof).trans submoduleExpSym
+  have logInProof_149 : 1 ≤ (expMulPos h η hS.hh hS.hη hS.existsCongr kl argumentInProof_413).β * sc.T := one_le_mul_of_one_le_of_one_le hAddBound_15 coefficientNormInProof
   have hκ : 1 ≤ κ := by
     rw [hS.hPowIdentity]
     exact Nat.ceil_pos.mpr (pow_pos (inv_pos.mpr hS.ε_pos) 2)
@@ -100,8 +100,8 @@ theorem NeZeroMatrixToNNRealData.mono {sc : UltrafilterTendstoAtTopRepData} {h �
          (mul_le_mul_of_nonneg_right hδ₁ (Real.sqrt_nonneg _))
        mod := FamilyOperations.hXValueNonneg I.mod hΛ he
        hPowLeQ := I.hPowLeQ }, rfl⟩
-  intro Q _ hQ differentiableOnEqExp J
-  exact FamilyOperations.actInProof (I.abv Q hQ (fun α => ⟨hlo.trans (differentiableOnEqExp α).1, (differentiableOnEqExp α).2.trans hU⟩) J)
+  intro Q _ hQ argumentInProof_397 J
+  exact FamilyOperations.actInProof (I.abv Q hQ (fun α => ⟨hlo.trans (argumentInProof_397 α).1, (argumentInProof_397 α).2.trans hU⟩) J)
     (mul_le_mul_of_nonneg_right hδ (Real.sqrt_nonneg _))
 
 end ArtinLSeries.Base

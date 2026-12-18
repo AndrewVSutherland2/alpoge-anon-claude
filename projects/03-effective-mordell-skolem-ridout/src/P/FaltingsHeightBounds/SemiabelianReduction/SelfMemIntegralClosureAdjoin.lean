@@ -207,12 +207,12 @@ theorem evalEqZero_197 (y : integralClosureAdjoin (existsArithmeticAbelianHeight
   exact this.trans hg
 
 theorem cardEqZ [Fintype k] {F : Type} [Field F] [Algebra k F]
-    (f : Polynomial k) (rEqZero : f ≠ 0) (A D : ℕ) (hfA : f.natDegree ≤ A) (b z : F)
+    (f : Polynomial k) (argumentInProof_438 : f ≠ 0) (A D : ℕ) (hfA : f.natDegree ≤ A) (b z : F)
     (hb : Polynomial.aeval b f = 0) (g : Polynomial (Polynomial k)) (hgm : g.Monic)
     (hDiscrEqOne : g.natDegree ≤ D) (hz : g.eval₂ (Polynomial.aeval b).toRingHom z = 0) :
     z ^ (Fintype.card k ^ (A * D).factorial) = z := by
   classical
-  have hbiImpl : IsIntegral k b := (show IsAlgebraic k b from ⟨f, rEqZero, hb⟩).isIntegral
+  have hbiImpl : IsIntegral k b := (show IsAlgebraic k b from ⟨f, argumentInProof_438, hb⟩).isIntegral
   let hcoordEach := IntermediateField.adjoin k {b}
   have : FiniteDimensional k hcoordEach := IntermediateField.adjoin.finiteDimensional hbiImpl
   have : Finite hcoordEach := Module.finite_of_finite k
@@ -220,7 +220,7 @@ theorem cardEqZ [Fintype k] {F : Type} [Field F] [Algebra k F]
   have hd1Impl : Fintype.card hcoordEach = Fintype.card k ^ Module.finrank k hcoordEach := Module.card_eq_pow_finrank
   have hFinrankEqBy_40 : Module.finrank k hcoordEach ≤ A := by
     rw [IntermediateField.adjoin.finrank hbiImpl]
-    exact (Polynomial.natDegree_le_of_dvd (minpoly.dvd k b hb) rEqZero).trans hfA
+    exact (Polynomial.natDegree_le_of_dvd (minpoly.dvd k b hb) argumentInProof_438).trans hfA
   have hFinrankEqFinrankPos_16 : 0 < Module.finrank k hcoordEach := Module.finrank_pos
   let b1Impl : hcoordEach := ⟨b, IntermediateField.mem_adjoin_simple_self k b⟩
   let G := g.map (Polynomial.aeval b1Impl).toRingHom
@@ -257,7 +257,7 @@ theorem cardEqZ [Fintype k] {F : Type} [Field F] [Algebra k F]
   exact congrArg Subtype.val key
 
 theorem cardMemP [Fintype k] (P : Ideal (integralClosureAdjoin (existsArithmeticAbelianHeights k))) [P.IsMaximal]
-    (f : Polynomial k) (rEqZero : f ≠ 0) (A D : ℕ) (hfA : f.natDegree ≤ A)
+    (f : Polynomial k) (argumentInProof_438 : f ≠ 0) (A D : ℕ) (hfA : f.natDegree ≤ A)
     (hfP : Polynomial.aeval (⟨existsArithmeticAbelianHeights k, self_mem_integralClosureAdjoin⟩ : integralClosureAdjoin (existsArithmeticAbelianHeights k)) f ∈ P)
     (y : integralClosureAdjoin (existsArithmeticAbelianHeights k)) (hyi : IsIntegral (Polynomial k) (y : ValuationSubringIdealCondition_2 k))
     (hyDImpl : (minpoly (Polynomial k) (y : ValuationSubringIdealCondition_2 k)).natDegree ≤ D) :
@@ -282,7 +282,7 @@ theorem cardMemP [Fintype k] (P : Ideal (integralClosureAdjoin (existsArithmetic
     refine (Polynomial.hom_eval₂ (minpoly (Polynomial k) (y : ValuationSubringIdealCondition_2 k))
       (Polynomial.aeval (R := k) mvPowerSeries_4).toRingHom π.toRingHom y).symm.trans ?_
     rw [evalEqZero_197 y _ (minpoly.aeval _ _), map_zero]
-  have key := cardEqZ f rEqZero A D hfA (π mvPowerSeries_4) (π y) hb _ hgm hyDImpl hz
+  have key := cardEqZ f argumentInProof_438 A D hfA (π mvPowerSeries_4) (π y) hb _ hgm hyDImpl hz
   rw [← Ideal.Quotient.eq]
   simpa [π, map_pow] using key
 
@@ -345,7 +345,7 @@ variable {k : Type} [Field k]
 theorem exists_aut_eq_frobenius_mod_ideal [Fintype k] (hconj : PermEquivPermPhaseData) (s : Set (ValuationSubringIdealCondition_2 k))
     (E : IntermediateField (RatFunc k) (ValuationSubringIdealCondition_2 k)) [FiniteDimensional (RatFunc k) E]
     (insertInProof_7 : insert (existsArithmeticAbelianHeights k) s ⊆ E) (P : Ideal (integralClosureAdjoin (existsArithmeticAbelianHeights k))) [P.IsMaximal]
-    (f : Polynomial k) (rEqZero : f ≠ 0) (A : ℕ) (hfA : f.natDegree ≤ A)
+    (f : Polynomial k) (argumentInProof_438 : f ≠ 0) (A : ℕ) (hfA : f.natDegree ≤ A)
     (hfP : Polynomial.aeval (⟨existsArithmeticAbelianHeights k, self_mem_integralClosureAdjoin⟩ : integralClosureAdjoin (existsArithmeticAbelianHeights k)) f ∈ P) :
     ∃ φ : ValuationSubringIdealCondition_2 k ≃ₐ[k] ValuationSubringIdealCondition_2 k, (∀ x ∈ insert (existsArithmeticAbelianHeights k) s, φ x = x) ∧
       ∃ hS : ∀ x ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k), φ x ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k),
@@ -395,7 +395,7 @@ theorem exists_aut_eq_frobenius_mod_ideal [Fintype k] (hconj : PermEquivPermPhas
       rw [hy, ← hw]
       exact w.2
     have hyi := isIntegralPolynomial_2 y.2
-    have hres := cardMemP P f rEqZero A D hfA hfP y hyi
+    have hres := cardMemP P f argumentInProof_438 A D hfA hfP y hyi
       (minpolyLeFinrank_4 E isAlgebraicInProof_148 hyi)
     have h1 : (Ideal.Quotient.mk P (j x) ^ Q) ^ p ^ n = (Ideal.Quotient.mk P (j x)) ^ p ^ n := by
       rw [pow_right_comm, ← map_pow, ← map_pow]
@@ -430,7 +430,7 @@ theorem hconjIntermediateField : ArithmeticAbelianHeightsCondition_114 := by
   let A := Finset.univ.sup (fun i => (f i).natDegree)
   have hfA : ∀ i, (f i).natDegree ≤ A := fun i =>
     Finset.le_sup (f := fun i => (f i).natDegree) (Finset.mem_univ i)
-  have rEqZero : ∀ i, f i ≠ 0 := fun i => by rw [hTranscendentalDistinct i]; exact minpoly.ne_zero (hbiImpl i)
+  have argumentInProof_438 : ∀ i, f i ≠ 0 := fun i => by rw [hTranscendentalDistinct i]; exact minpoly.ne_zero (hbiImpl i)
   have hfdegImpl : ∀ i, 0 < (f i).natDegree := fun i => by
     rw [hTranscendentalDistinct i]; exact minpoly.natDegree_pos (hbiImpl i)
   choose P hPmax hfP using fun i => isMaximalMemP (hfdegImpl i)
@@ -439,7 +439,7 @@ theorem hconjIntermediateField : ArithmeticAbelianHeightsCondition_114 := by
   choose O hO hN using fun i => (hL i).2
   have insertInProof_7 : insert (existsArithmeticAbelianHeights k) s ⊆ E := IntermediateField.subset_adjoin _ _
   have hfr := fun i => @exists_aut_eq_frobenius_mod_ideal k _ _ hconj s E _ insertInProof_7 (P i) (hPmax i) (f i)
-    (rEqZero i) A (hfA i) (hfP i)
+    (argumentInProof_438 i) A (hfA i) (hfP i)
   choose φ ratFunc_97 argumentInProof_210 hφ using hfr
   have oneLeExpExp : ∀ i, Polynomial.aeval (c i : ValuationSubringIdealCondition_2 k) (f i) = 0 := by
     intro i

@@ -13,7 +13,7 @@ theorem subDepLeMax (depInProof_146 : DepDepConditionCondition_8) (depInProof_14
     {C₀ : ℝ} {t : elimInr dep → ℕ} (ht : S.GeneralPositionImpl t C₀) {Z : S.Ω.Sub Unit}
     {b : Submodule (intermediateFieldAlgebraicClosure S.p) (DualSubmoduleDepCarrier S.p dep (intermediateFieldAlgebraicClosure S.p) S.P.N)} (pair : ExpAlgebraMapCondition S Z b) :
     (S.X.idealMvPowerSeries S.P ≤ Z ∧ Z ≤ S.X.M S.P) ∧
-      RealValuedLattice.rankDistance (S.existsAlgebraicIndepOnInjective t Z) (S.subDep t b) ≤ max (maxInProof_22 (subgroupEquivEval dep) C₀) (maxInProof_37 (subgroupEquivEval dep) C₀) * S.P.ε * S.X.analyticAtInProof S.P := by
+      RealValuedLattice.rankDistance (S.existsAlgebraicIndepOnInjective t Z) (S.subDep t b) ≤ max (maxInProof_22 (coordIndexCount dep) C₀) (maxInProof_37 (coordIndexCount dep) C₀) * S.P.ε * S.X.analyticAtInProof S.P := by
   rcases pair with ⟨y, T, Y, θ, hT, hY, rfl, rfl⟩ | pair
   · exact ⟨⟨le_sup_right, sup_le inf_le_left S.interSubsetLeftEventuallyLELe⟩,
       (depInProof_146 dep C₀ S hS t ht y T Y θ hT hY).trans (analyticAtBound_2 S (le_max_left _ _))⟩
@@ -23,12 +23,12 @@ end DepDepConditionCondition_5
 
 theorem depMax_3 : ComparisonConstantDiagonalCondition_2 := by
   intro depInProof_141 depInProof_146 depInProof_144 depInProof_143 depInProof_140 encardBound_21 ι _ _ dep S hS α Z b x y hx hy
-  have hD : maxInProof_15 (subgroupEquivEval dep) = 6 * max (max (max (maxInProof_22 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep))) (maxInProof_37 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep))))
-      (maxInProof_28 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep)))) (maxInProof_30 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep))) := rfl
-  show _ ≤ maxInProof_15 (subgroupEquivEval dep) * (subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y) * S.P.ε * S.X.analyticAtInProof S.P
+  have hD : maxInProof_15 (coordIndexCount dep) = 6 * max (max (max (maxInProof_22 (coordIndexCount dep) (coeffEqF (coordIndexCount dep))) (maxInProof_37 (coordIndexCount dep) (coeffEqF (coordIndexCount dep))))
+      (maxInProof_28 (coordIndexCount dep) (coeffEqF (coordIndexCount dep)))) (maxInProof_30 (coordIndexCount dep) (coeffEqF (coordIndexCount dep))) := rfl
+  show _ ≤ maxInProof_15 (coordIndexCount dep) * (subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y) * S.P.ε * S.X.analyticAtInProof S.P
   rw [hD]
-  set C := max (max (max (maxInProof_22 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep))) (maxInProof_37 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep))))
-      (maxInProof_28 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep)))) (maxInProof_30 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep)))
+  set C := max (max (max (maxInProof_22 (coordIndexCount dep) (coeffEqF (coordIndexCount dep))) (maxInProof_37 (coordIndexCount dep) (coeffEqF (coordIndexCount dep))))
+      (maxInProof_28 (coordIndexCount dep) (coeffEqF (coordIndexCount dep)))) (maxInProof_30 (coordIndexCount dep) (coeffEqF (coordIndexCount dep)))
   obtain ⟨t, ht⟩ := depInProof_141 dep S hS
   have encodeBound : ∀ a, ExpAlgebraMapCondition S (Z a) (b a) → (S.X.idealMvPowerSeries S.P ≤ Z a ∧ Z a ≤ S.X.M S.P) ∧
       RealValuedLattice.rankDistance (S.existsAlgebraicIndepOnInjective t (Z a)) (S.subDep t (b a)) ≤ C * S.P.ε * S.X.analyticAtInProof S.P := fun a pa =>

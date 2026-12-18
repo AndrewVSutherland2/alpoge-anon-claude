@@ -41,11 +41,11 @@ end CastRingHomSeparableCondition_29
 
 theorem neZeroPolynomial (hR : CoeffAevalCondition_2) : CastRingHomSeparableCondition_29 := by
   intro f H hf hH S hS
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hf.ne_zero (Polynomial.map_zero _)
   rw [CastRingHomSeparableCondition_16.subalgebraEndEqCastRingHom]
-  exact separable_prod' (fun s hs t ht hNeInProof => CastRingHomSeparableCondition_29.isCoprimeCastRingHom_2 hR rEqZero hH (hS s hs t ht hNeInProof))
+  exact separable_prod' (fun s hs t ht hNeInProof => CastRingHomSeparableCondition_29.isCoprimeCastRingHom_2 hR argumentInProof_438 hH (hS s hs t ht hNeInProof))
     (fun s _ => CastRingHomSeparableCondition_16.separableInProof_2 hf _)
 
 end Arithmetic.PolynomialAbcCorollaries.ExplicitInequalitiesImpl

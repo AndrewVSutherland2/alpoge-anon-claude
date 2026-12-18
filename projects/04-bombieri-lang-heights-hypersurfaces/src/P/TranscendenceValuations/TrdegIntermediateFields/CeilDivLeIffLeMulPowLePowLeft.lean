@@ -34,10 +34,10 @@ theorem oneLtValuation {K L : Type} [Field K] [Field L] (φ : K →+* L) {U : Va
   exact this.not_gt u.2.1⟩
 theorem isAlgClosedIsLocalRing (m μ : ℕ) : m ⌈/⌉ μ ≤ m := μ.eq_zero_or_pos.elim (fun z => by simp [z]) fun p =>
   (ceilDiv_le_iff_le_mul p).2 (Nat.le_mul_of_pos_left m p)
-theorem ackBound {w r μ e c m : ℕ} (tendstoGtAtTop : 0 < r) (valueNeZero_2 : 0 < μ) (a : w ⌈/⌉ r = c + 1) (b : w ⌈/⌉ μ ≤ e * c) :
+theorem ackBound {w r μ e c m : ℕ} (tendstoGtAtTop : 0 < r) (argumentInProof_443 : 0 < μ) (a : w ⌈/⌉ r = c + 1) (b : w ⌈/⌉ μ ≤ e * c) :
     m ⌈/⌉ μ ≤ e * (m ⌈/⌉ (r + 1)) := by
   have p := not_le.1 (mt (ceilDiv_le_iff_le_mul (b := w) (c := c) tendstoGtAtTop).2 (by omega))
-  rw [ceilDiv_le_iff_le_mul valueNeZero_2, ← mul_assoc] at b ⊢
+  rw [ceilDiv_le_iff_le_mul argumentInProof_443, ← mul_assoc] at b ⊢
   exact ((ceilDiv_le_iff_le_mul r.succ_pos).1 le_rfl).trans (Nat.mul_le_mul_right _ (lt_of_mul_lt_mul_right' (p.trans_le b)))
 
 variable {k K σ : Type} [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] {z : σ → K} {D : σ → Derivation k K K}
@@ -105,16 +105,16 @@ theorem up (comapInProof_12 : KillKillData k (U.comap φ)) {g : K} {c c' : ℕ} 
   simp only [matrixMvPolynomial, map_mul, map_pow, map_div₀ φ, map_prod φ, Function.comp_apply]
   exact mul_le_mul_left ((pow_le_pow_left' l c).trans (pow_le_pow_right_of_le_one' un.2.1.le le)) _
 
-theorem algebraMapMemEval (comapInProof_12 : KillKillData k (U.comap φ)) {g b : K} {r μ w : ℕ} (tendstoGtAtTop : 0 < r) (valueNeZero_2 : 0 < μ) (finsuppStrictBound : 0 < w)
+theorem algebraMapMemEval (comapInProof_12 : KillKillData k (U.comap φ)) {g b : K} {r μ w : ℕ} (tendstoGtAtTop : 0 < r) (argumentInProof_443 : 0 < μ) (argumentInProof_399 : 0 < w)
     (h : ∀ π, IooCarrierCondition (U.comap φ) π → BoundedByJacobianPow D (U.comap φ) m (g * π ^ (m - m ⌈/⌉ (r + 1))) 1) (u0 : IooCarrierCondition (U.comap φ) π)
     (nb : ¬ BoundedByJacobianPow D (U.comap φ) w (b * π ^ (w - w ⌈/⌉ r)) 1) (hb : BoundedByJacobianPow D' U w (φ b * ϖ ^ (w - w ⌈/⌉ μ)) 1) :
     BoundedByJacobianPow D' U m (φ g * ϖ ^ (m - m ⌈/⌉ μ)) 1 := by
   rcases m.eq_zero_or_pos with rfl | m0
   · exact up vEqZero valuationIff uniformBounds uniformBounds_2 f f' φ matrixMvPolynomial comapInProof un comapInProof_12 (by simp) (isAlgClosedIsLocalRing _ _) h
   obtain ⟨u, q⟩ := (logLeNatAbs vEqZero valuationIff uniformBounds uniformBounds_2 f comapInProof_12 u0 m0 (isAlgClosedIsLocalRing _ _) g).1 (h π u0)
-  obtain ⟨y, p⟩ := (logLeNatAbs vEqZero valuationIff uniformBounds uniformBounds_2 f' comapInProof un finsuppStrictBound (isAlgClosedIsLocalRing _ _) _).1 hb
-  have n := completionIdentity u0 (not_le.1 fun a => nb ((logLeNatAbs vEqZero valuationIff uniformBounds uniformBounds_2 f comapInProof_12 u0 finsuppStrictBound (isAlgClosedIsLocalRing _ _) b).2 ⟨u, a⟩))
-  obtain ⟨c, hc⟩ := Nat.exists_eq_succ_of_ne_zero fun a : w ⌈/⌉ r = 0 => finsuppStrictBound.not_ge ((ceilDiv_le_iff_le_mul tendstoGtAtTop).1 a.le)
+  obtain ⟨y, p⟩ := (logLeNatAbs vEqZero valuationIff uniformBounds uniformBounds_2 f' comapInProof un argumentInProof_399 (isAlgClosedIsLocalRing _ _) _).1 hb
+  have n := completionIdentity u0 (not_le.1 fun a => nb ((logLeNatAbs vEqZero valuationIff uniformBounds uniformBounds_2 f comapInProof_12 u0 argumentInProof_399 (isAlgClosedIsLocalRing _ _) b).2 ⟨u, a⟩))
+  obtain ⟨c, hc⟩ := Nat.exists_eq_succ_of_ne_zero fun a : w ⌈/⌉ r = 0 => argumentInProof_399.not_ge ((ceilDiv_le_iff_le_mul tendstoGtAtTop).1 a.le)
   obtain ⟨formsInProof_11, u', finrankEqSubmodule⟩ := isDiscreteValuationRingNeTop comapInProof.1
   obtain ⟨e, he⟩ := finrankEqSubmodule (φ π) ((map_ne_zero φ).2 u0.1) (((U.comap φ).valuation_le_one_iff π).1 u0.2.1.le)
   have p0 := U.valuation.pos_iff.2 un.1
@@ -136,6 +136,6 @@ theorem algebraMapMemEval (comapInProof_12 : KillKillData k (U.comap φ)) {g b :
     (p.trans (mul_le_mul_right (pow_le_pow_left' l w) _))) (pow_pos o w)
   rw [← pow_mul, pow_le_pow_iff_right_of_lt_one₀ p0 un.2.1] at this
   rw [← pow_mul]
-  exact mul_le_mul_left (pow_le_pow_right_of_le_one' un.2.1.le (ackBound tendstoGtAtTop valueNeZero_2 hc this)) _
+  exact mul_le_mul_left (pow_le_pow_right_of_le_one' un.2.1.le (ackBound tendstoGtAtTop argumentInProof_443 hc this)) _
 
 end UniformPoints.TrivExistsEqSuccOfNeZeroTheory.C

@@ -195,7 +195,7 @@ theorem spanGt_5 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepDat
   have hm₂ := w.spanEqZero_5 s₂ _ fun j hj => ((J₂ j).topInProof_2 _ (hZNotMemLattice j hj)).eNNRealLeBall
   set x₁ := boxSum s₁ fun i => (J₁ i).Y (Z₁ i) with hx₁
   set x₂ := boxSum s₂ fun j => (J₂ j).Y (Z₂ j) with hx₂
-  have memComplSingletonIff : 20 * (N : ℝ) * e₀ ≤ 1 := by linarith
+  have argumentInProof_436 : 20 * (N : ℝ) * e₀ ≤ 1 := by linarith
   have hMulIdentity_191 : 0 < 20 * (N : ℝ) * e₀ := by positivity
   obtain ⟨S2Impl, hPtsBivariate⟩ : ∃ S2Impl : ℝ, S2Impl = 2 * (2 * S + 2) := ⟨_, rfl⟩
   have hMulEqOneLeMulOfOneLeOfOneLe_9 : (1 : ℝ) ≤ N * G₀ := one_le_mul_of_one_le_of_one_le hLogBound hG₀
@@ -253,7 +253,7 @@ theorem spanGt_5 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepDat
   obtain ⟨hLamMembership, hOrderOfEqP⟩ := w.spanGtDist (Finset.univ : Finset (Fin 2)) (N := 2) (by simp) (by norm_num)
     ![x₁, x₂] (fun _ => 1) sc.ω hω (R₀ := 2 * S) (B₀ := matrixInProof_38) (e₀ := 20 * N * e₀) (e₁ := sc.e / 6)
     (fun k _ => by fin_cases k; exacts [hm₁, hm₂]) (fun k _ => by fin_cases k; exacts [hOneLeMulOfOneLeOfOneLe_9, hOneLeMulOfOneLeOfOneLe_7])
-    (fun _ _ => le_rfl) (by linarith) hMatrixIdentity_11 hMulIdentity_191 memComplSingletonIff (by positivity) hPadicAlgCl_4 cardInProof_135
+    (fun _ _ => le_rfl) (by linarith) hMatrixIdentity_11 hMulIdentity_191 argumentInProof_436 (by positivity) hPadicAlgCl_4 cardInProof_135
   simp only [one_smul] at hLamMembership hOrderOfEqP
   have prodMulDistribHprod : (boxSum Finset.univ fun k : Fin 2 => ![x₁, x₂] k) = x₁ ⊞₂ x₂ := by
     rw [LevelLift.spanIdentity_6]; rfl

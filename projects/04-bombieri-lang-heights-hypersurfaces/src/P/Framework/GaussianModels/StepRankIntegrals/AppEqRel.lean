@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModels.StepRankIntegrals.NumberFieldFinrankCondition
+public import P.Framework.GaussianModels.StepRankIntegrals.GaussianGeometryReduction
 import P.Framework.GaussianModels.StepRankIntegrals.CardIdentity2
 
 @[expose] public section
@@ -41,8 +41,8 @@ private theorem GaussianGeometry.valuationIdentity_51 (A : GaussianGeometry K) {
       (fun i => (A.F (PartitionPath.listSum (List.ofFn (x i)))).step (a i))
       (fun t j => A.power c t (fun i => x (j i)) (fun i => a (j i)) fun i => hx (j i)) v id
 
-theorem NumberFieldFinrankCondition.appEqRel {A : GaussianGeometry ℚ} {T : ClosedSubmoduleSystem} {b : ClosedSubPurePureData A.M T} (r : NumberFieldFinrankCondition A b K) :
-    Nonempty (NumberFieldFinrankCondition A b K') := by
+theorem GaussianGeometryReduction.appEqRel {A : GaussianGeometry ℚ} {T : ClosedSubmoduleSystem} {b : ClosedSubPurePureData A.M T} (r : GaussianGeometryReduction A b K) :
+    Nonempty (GaussianGeometryReduction A b K') := by
   obtain ⟨N, ⟨B⟩⟩ := r.res.M.existsBaseChange (K' := K')
   obtain ⟨a, ha⟩ := B.subEqApp ⟨r.res.act, r.res.rank_act⟩
   refine ⟨{ res := (r.res.valuationIdentity_51 B fun g => ha g Unit).cardIdentity

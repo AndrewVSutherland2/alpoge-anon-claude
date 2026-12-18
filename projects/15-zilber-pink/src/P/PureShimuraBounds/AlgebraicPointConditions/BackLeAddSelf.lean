@@ -43,7 +43,7 @@ theorem top : HImageDisjointAckConditionCondition := fun sp fl _ fr mv lieLeNorm
   have g := ok.grImpl.1.tosubmoduleCompletion
   have b : IsLarge (s + 65536) := le_add_self
   have o : ∀ i, s ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 i := fun i => le_self_add.trans ((monoMvPolynomial g b).up (Nat.zero_le i))
-  have subgroupZMod_6 : ∀ i, MatrixDerivationCondition L ((monoMvPolynomial g b).mvPolynomialInProof_3 i) := fun i => ⟨sl.1.trans (o i), fun a j k => (sl.2 a j k).trans (Int.ofNat_le.2 (o i))⟩
+  have subgroupZMod_6 : ∀ i, Small L ((monoMvPolynomial g b).mvPolynomialInProof_3 i) := fun i => ⟨sl.1.trans (o i), fun a j k => (sl.2 a j k).trans (Int.ofNat_le.2 (o i))⟩
   obtain ⟨J', j1Impl, j2Impl⟩ := ok.y0Impl n L _ b (subgroupZMod_6 0) J m
   obtain ⟨θ', finsuppAntidiagIffDegree, back⟩ := mv n L J m J' j1Impl M s r θ ζ finsuppAntidiagIffDegree
   refine back _ _ ?_
@@ -67,7 +67,7 @@ theorem top : HImageDisjointAckConditionCondition := fun sp fl _ fr mv lieLeNorm
     (fun x => (x, x)) _).continuousAtGt fun _ x => ⟨fun ⟨y, m, s, s0, e⟩ => ⟨y, m, s, s, s0, s0, Prod.ext e e⟩,
       fun ⟨y, m, s, _, s0, _, e⟩ => ⟨y, m, s, s0, congrArg Prod.fst e⟩⟩).h) ((monoMvPolynomial g b).up (by decide))
   have B := ((S.C D).base M M0 M3Impl).1
-  obtain ⟨a', x1, x2Impl⟩ := smImpl D M _ _ _ M0 M3Impl B _ k a ch.hom.1 ch.hom.2 i1Impl _ ((monoMvPolynomial g b).factorialBoundIdentity 9) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) valueEqZero_14
+  obtain ⟨a', x1, x2Impl⟩ := smImpl D M _ _ _ M0 M3Impl B _ k a ch.hom.1 ch.hom.2 i1Impl _ ((monoMvPolynomial g b).factorialBoundIdentity 9) (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) valueEqZero_14
     (P.eqvAddSubmonoid supportEqUpdate (specialisesElim g b 2 7 le_rfl))
   obtain ⟨-, -, ξ, z1Impl, z2Impl, powMemAddSubmonoid, -⟩ := fl ((monoMvPolynomial g b).mvPolynomialInProof_3 19) {z | IsAlgebraicSubringCondition ((monoMvPolynomial g b).mvPolynomialInProof_3 19) z} ((monoMvPolynomial g b).factorialBoundIdentity 19) fun _ => id
   have finCasesExacts : ∀ z, IsAlgebraicSubringCondition ((monoMvPolynomial g b).mvPolynomialInProof_3 19) z → z ∈ IntermediateField.adjoin ℚ {ξ} := fun z h => powMemAddSubmonoid ▸ IntermediateField.subset_adjoin _ _ h
@@ -78,11 +78,11 @@ theorem top : HImageDisjointAckConditionCondition := fun sp fl _ fr mv lieLeNorm
   beta_reduce at existsMvPolynomialIdeal ofRealIdentity
   rw [show F ((monoMvPolynomial g b).mvPolynomialInProof_3 1) = (monoMvPolynomial g b).mvPolynomialInProof_3 2 from e2.symm] at existsMvPolynomialIdeal ofRealIdentity
   refine impCastMul_2 (aevalMemSubmodule_2 D M _ r _ θ' Θ k _ a' ξ ζ ((monoMvPolynomial g b).mvPolynomialInProof_3 20) _ _ _ ⟨ch.cone, ⟨ch.hom.1, fun m => (x1 m).1⟩,
-    fun y u => G.mulNeZeroSmulSmul (ch.par y u) (x2Impl y u), ch.inv⟩ (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) (impOfNatLe_2 z1Impl (specialisesElim g b 19 1 le_rfl)) ?_
+    fun y u => G.mulNeZeroSmulSmul (ch.par y u) (x2Impl y u), ch.inv⟩ (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) (le_seq_of_le _ _ _) (impOfNatLe_2 z1Impl (specialisesElim g b 19 1 le_rfl)) ?_
     (fun m i => finCasesExacts _ (impOfNatLe_2 ((x1 m).2.2 i) (specialisesElim g b 9 10 le_rfl)))
     (fr D M _ _ _ M0 M3Impl B ξ _ _ z2Impl.tower_top.isAlgebraic (sp S D M M0 M3Impl ξ (finCasesExacts _ (impOfNatLe_2 powBoundInProof_3 (u0.trans (monoMvPolynomial g b).up)))) existsMvPolynomialIdeal ofRealIdentity (by omega)
-      (subgroupEquivEval _ _ _)) fun δ e => logBound_20 _ δ e (subgroupEquivEval _ _ _) (monoMvPolynomial g b).up (subgroupEquivEval _ _ _) ((subgroupEquivEval (monoMvPolynomial g b) _ 99).trans mvPolynomialIff)) (by omega)
-    ((subgroupEquivEval (monoMvPolynomial g b) _ 99).trans mvPolynomialIff)
+      (le_seq_of_le _ _ _)) fun δ e => logBound_20 _ δ e (le_seq_of_le _ _ _) (monoMvPolynomial g b).up (le_seq_of_le _ _ _) ((le_seq_of_le (monoMvPolynomial g b) _ 99).trans mvPolynomialIff)) (by omega)
+    ((le_seq_of_le (monoMvPolynomial g b) _ 99).trans mvPolynomialIff)
   obtain ⟨P, p0, -, p⟩ := finsuppAntidiagIffDegree.alg
   by_contra k
   exact p0 (algebraicIndependent_iff.1 (algebraicIndependent_unique_type_iff.2

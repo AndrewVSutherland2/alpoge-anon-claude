@@ -144,9 +144,9 @@ theorem existsNeZeroLeRfl_8 (hH : NeZeroMeasurableConditionCondition L) (c₂ : 
     · exact le_trans (mul_nonpos_of_nonpos_of_nonneg hY0Impl.le (pow_nonneg (by linarith) _))
         (Nat.cast_nonneg _)
   let U : w.NeZeroCardLogPartData sc₁ σ κ (fun α => icoIndicatorLog (logLeFloor g sc.T) (iA α) Q) g.β cF :=
-    { idealUpdateMembership := fun α N _ hN differentiableOnEqExp => Classical.choose
+    { idealUpdateMembership := fun α N _ hN argumentInProof_397 => Classical.choose
         (sinInProof_4 σ (icoIndicatorLog (logLeFloor g sc.T) (iA α) Q) N (hIsSaturatedIdentity α) (hTiles_2 α) (hle1 α) (hadm N hN)
-          (by rw [← hEncardEqLtOfLeOfLt]; exact differentiableOnEqExp)) }
+          (by rw [← hEncardEqLtOfLeOfLt]; exact argumentInProof_397)) }
   have he₂ : sc₂.e ≤ 1 / 100 := by
     rw [h2InProof_5, one_div]
     exact inv_anti₀ (by norm_num) (le_trans hLeTransIdentity_19 (le_self_pow₀ ht1Impl (by omega)))
@@ -233,8 +233,8 @@ theorem existsNeZeroLeRfl_8 (hH : NeZeroMeasurableConditionCondition L) (c₂ : 
     have := OneLtPowTwoLeTheory.measurableConditionLeOne_3 g sc.T σ sc.n sc.nBound κ Ps iA tA S h.depth h.below i
     rw [h2n]; exact this
   · intro γ
-    obtain ⟨h0, hY, differentiableOnEqExp⟩ := hCardBound_12 γ
-    refine ⟨h0, ?_, differentiableOnEqExp⟩
+    obtain ⟨h0, hY, argumentInProof_397⟩ := hCardBound_12 γ
+    refine ⟨h0, ?_, argumentInProof_397⟩
     show sc₁.Y ^ sc₁.n * (g.β * sc₁.T) ^ (cF : ℝ) ≤ _
     rw [hByIdentity_4, hH1NeZero, hEncardEqLtOfLeOfLt, hPowEqLeTrans_3]
     exact hY

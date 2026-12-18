@@ -17,7 +17,7 @@ variable {R : Type} [CommRing R] {A : Type} {M : CompleteMeasuredSubmoduleSystem
 def evalPairClosure (U V : A → M.toSubmoduleSystem.Sub Unit) (ι : Type) [Fintype ι] : Set (M.toSubmoduleSystem.Sub ι × M.toSubmoduleSystem.Sub ι) :=
   closure (Set.range fun e : GenDirectSumSubmodulesMatrixSubCases R A ι => (e.eval U, e.eval V))
 
-def isAlgClosedIsLocalRing (U : A → M.toSubmoduleSystem.Sub Unit) (ι : Type) [Fintype ι] : Set (M.toSubmoduleSystem.Sub ι) := {S | (S, S) ∈ evalPairClosure U U ι}
+def evalClosure (U : A → M.toSubmoduleSystem.Sub Unit) (ι : Type) [Fintype ι] : Set (M.toSubmoduleSystem.Sub ι) := {S | (S, S) ∈ evalPairClosure U U ι}
 
 def RelEvalCondition (U V : A → M.toSubmoduleSystem.Sub Unit) : Prop :=
   ∀ (ι : Type) [Fintype ι] (e e' : GenDirectSumSubmodulesMatrixSubCases R A ι), M.rel (e.eval V) (e'.eval V) = M.rel (e.eval U) (e'.eval U)
@@ -90,18 +90,18 @@ theorem subMem_2 (h : (S, S') ∈ evalPairClosure U V ι) (h' : (T, T') ∈ eval
 theorem sBound_12 (hUV : ∀ a, U a ≤ V a) (h : (S, S') ∈ evalPairClosure U V ι) : S ≤ S' :=
   closure_minimal (Set.range_subset_iff.2 fun e => evalBoundInProof_7 hUV e) EMetricSpaceEqOfEdistEqZeroTheory.isClosedBound h
 
-theorem algebraicIndependentIffIsAlgebraic_2 : S ∈ isAlgClosedIsLocalRing U ι ↔ ∃ e : ℕ → GenDirectSumSubmodulesMatrixSubCases R A ι, Tendsto (fun n => (e n).eval U) atTop (𝓝 S) := by
+theorem algebraicIndependentIffIsAlgebraic_2 : S ∈ evalClosure U ι ↔ ∃ e : ℕ → GenDirectSumSubmodulesMatrixSubCases R A ι, Tendsto (fun n => (e n).eval U) atTop (𝓝 S) := by
   show (S, S) ∈ evalPairClosure U U ι ↔ _
   exact tendstoGtEval_3.trans (exists_congr fun _ => and_self_iff)
 
-theorem isClosedInProof_7 : IsClosed (isAlgClosedIsLocalRing U ι) :=
+theorem isClosedInProof_7 : IsClosed (evalClosure U ι) :=
   isClosed_closure.preimage (continuous_id.prodMk continuous_id)
 
-theorem evalIdentityMem {f : A → A} (h : (S, S') ∈ evalPairClosure V (U ∘ f) ι) : S' ∈ isAlgClosedIsLocalRing U ι := by
+theorem evalIdentityMem {f : A → A} (h : (S, S') ∈ evalPairClosure V (U ∘ f) ι) : S' ∈ evalClosure U ι := by
   obtain ⟨e, -, h2⟩ := tendstoGtEval_3.1 h
   exact algebraicIndependentIffIsAlgebraic_2.2 ⟨fun n => (e n).relabel f, by simpa only [evalIdentity_73] using h2⟩
 
-theorem edistStrictBound (h : S ∈ isAlgClosedIsLocalRing U ι) {ε : ℝ≥0∞} (hε : 0 < ε) : ∃ e : GenDirectSumSubmodulesMatrixSubCases R A ι, edist S (e.eval U) < ε := by
+theorem edistStrictBound (h : S ∈ evalClosure U ι) {ε : ℝ≥0∞} (hε : 0 < ε) : ∃ e : GenDirectSumSubmodulesMatrixSubCases R A ι, edist S (e.eval U) < ε := by
   obtain ⟨e, he⟩ := algebraicIndependentIffIsAlgebraic_2.1 h
   obtain ⟨n, hn⟩ := (EMetric.tendsto_nhds.1 he ε hε).exists
   exact ⟨e n, by rw [edist_comm]; exact hn⟩
@@ -126,7 +126,7 @@ theorem valuationIffComap (hI : RelEvalCondition U V) (h : (S, S') ∈ evalPairC
 theorem right_unique (hI : RelEvalCondition U V) (h : (S, S') ∈ evalPairClosure U V ι) (h' : (S, T') ∈ evalPairClosure U V ι) : S' = T' :=
   edist_eq_zero.1 (by rw [hI.edistIdentity h h', edist_self])
 
-theorem existsIsomSMembership (hI : RelEvalCondition U V) (h : S ∈ isAlgClosedIsLocalRing U ι) : ∃ S', (S, S') ∈ evalPairClosure U V ι := by
+theorem existsIsomSMembership (hI : RelEvalCondition U V) (h : S ∈ evalClosure U ι) : ∃ S', (S, S') ∈ evalPairClosure U V ι := by
   obtain ⟨e, he⟩ := algebraicIndependentIffIsAlgebraic_2.1 h
   have hc : CauchySeq fun n => (e n).eval V := by
     refine EMetric.cauchySeq_iff.2 fun ε hε => ?_

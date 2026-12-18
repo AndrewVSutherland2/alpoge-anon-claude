@@ -54,13 +54,13 @@ theorem finiteUnivEqCard_2 (hab : ∀ a b : G, a * b = b * a) (I : Subgroup G) (
       rw [CommGroup.forall_monoidHom_apply_eq_one_iff]
       exact hg
     push Not at hex
-    obtain ⟨toOverBaseChange, hConstantCoeffEqZero, hCommGroup⟩ := hex
+    obtain ⟨toOverBaseChange, argumentInProof_407, hCommGroup⟩ := hex
     set f : (G →* ℂˣ) → ℂ := fun ψ => if ∀ x ∈ I, ψ x = 1 then ((ψ g : ℂˣ) : ℂ) else 0 with eNNReal_17
     have hf : ∀ ψ, f (toOverBaseChange * ψ) = (toOverBaseChange g : ℂ) * f ψ := by
       intro ψ
       have hP : (∀ x ∈ I, (toOverBaseChange * ψ) x = 1) ↔ (∀ x ∈ I, ψ x = 1) := by
         refine forall₂_congr fun x hx => ?_
-        simp [hConstantCoeffEqZero x hx]
+        simp [argumentInProof_407 x hx]
       by_cases h : ∀ x ∈ I, ψ x = 1
       · simp only [f, ite_eq_left (hP.2 h), ite_eq_left h, MonoidHom.mul_apply, Units.val_mul]
       · simp only [f, ite_eq_right (mt hP.1 h), ite_eq_right h, mul_zero]

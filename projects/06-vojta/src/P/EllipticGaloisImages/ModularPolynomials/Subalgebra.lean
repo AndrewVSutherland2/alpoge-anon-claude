@@ -231,19 +231,19 @@ theorem hasSumMemDiscriminant (hl : l.Prime) {c : ℕ → ℤ}
       (Function.Periodic.qParam l τ ^ (2 * l * l) *
         ((∏ x ∈ divisorsAntidiagonalBiUnion l, (discriminantInProof_2 τ - discriminantInProof_2 (ofComplexInProof_2 x τ))) +
           (discriminantInProof_2 τ ^ l - discriminantInProof_2 τ) ^ 2)) := by
-  have hAlgebraMapNeZero := hl.ne_zero
-  have hprim := Complex.isPrimitiveRoot_exp l hAlgebraMapNeZero
+  have argumentInProof_405 := hl.ne_zero
+  have hprim := Complex.isPrimitiveRoot_exp l argumentInProof_405
   set ζ := Complex.exp (2 * Real.pi * Complex.I / l)
   set T := Function.Periodic.qParam l τ with hTdef
-  have hContDiffAtIdentity : (l : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hAlgebraMapNeZero
+  have hContDiffAtIdentity : (l : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr argumentInProof_405
   have hT : ‖T‖ < 1 :=
     Function.Periodic.norm_qParam_lt_one (by exact_mod_cast hl.pos) τ.im_pos
   have hJImpl : powerSeries_17 ℂ c ∈ subringPowerSeries_3 := powerSeriesMembership_5 fun τ ↦ (hc τ).summable
-  have hE := powerSeriesMembership_6 hAlgebraMapNeZero hJImpl
-  have hEE := powerSeriesMembership_6 hAlgebraMapNeZero hE
+  have hE := powerSeriesMembership_6 argumentInProof_405 hJImpl
+  have hEE := powerSeriesMembership_6 argumentInProof_405 hE
   have hW (b : ℕ) : powerSeries_34 c ζ l b ∈ subringPowerSeries_3 :=
     gMembership_22 hJImpl fun n ↦ by
-      simp [powerSeries_34, powerSeries_17, hprim.norm'_eq_one hAlgebraMapNeZero]
+      simp [powerSeries_34, powerSeries_17, hprim.norm'_eq_one argumentInProof_405]
   let argumentInProof_132 : subringPowerSeries_3 := rangeInProof_112 l ⟨_, powerSeriesMembership_3⟩ ⟨_, hE⟩ ⟨_, hEE⟩
     fun b ↦ ⟨_, hW b⟩
   have derivationInProof_134 := rangeIdentity_294 (l := l) subringPowerSeries_3.subtype ⟨_, powerSeriesMembership_3⟩
@@ -252,9 +252,9 @@ theorem hasSumMemDiscriminant (hl : l.Prime) {c : ℕ → ℤ}
   rw [← derivationInProof_134]
   convert hasSumPowerSeries_3 hT argumentInProof_132 using 1
   have hmemL : ((l, 0, 1) : ℕ × ℕ × ℕ) ∈ divisorsAntidiagonalBiUnion l :=
-    mulIff_5.mpr ⟨mul_one l, hAlgebraMapNeZero, zero_lt_one⟩
+    mulIff_5.mpr ⟨mul_one l, argumentInProof_405, zero_lt_one⟩
   have hmemB {b : ℕ} (hb : b < l) : ((1, b, l) : ℕ × ℕ × ℕ) ∈ divisorsAntidiagonalBiUnion l :=
-    mulIff_5.mpr ⟨one_mul l, hAlgebraMapNeZero, hb⟩
+    mulIff_5.mpr ⟨one_mul l, argumentInProof_405, hb⟩
   have hq1Impl : Function.Periodic.qParam 1 τ = T ^ l := by
     simp only [hTdef, Function.Periodic.qParam, ← Complex.exp_nat_mul]
     congr 1
@@ -277,10 +277,10 @@ theorem hasSumMemDiscriminant (hl : l.Prime) {c : ℕ → ℤ}
   have elimInr_10 : subalgebraInProof_103 T hT ⟨_, powerSeriesMembership_3⟩ = T :=
     (hasSumPowerSeries_3 hT _).unique hasSumPowerSeries
   have submoduleZMod_6 : subalgebraInProof_103 T hT ⟨_, hE⟩ = T ^ l * discriminantInProof_2 τ :=
-    (hasSumPowerSeries_3 hT _).unique <| hasSumPowerSeries_2 hAlgebraMapNeZero <| by
+    (hasSumPowerSeries_3 hT _).unique <| hasSumPowerSeries_2 argumentInProof_405 <| by
       simpa [powerSeries_17, hq1Impl] using hc τ
   have hSubalgebraEqDiscriminant : subalgebraInProof_103 T hT ⟨_, hEE⟩ = (T ^ l) ^ l * discriminantInProof_2 (ofComplexInProof_2 (l, 0, 1) τ) :=
-    (hasSumPowerSeries_3 hT _).unique <| hasSumPowerSeries_2 hAlgebraMapNeZero <| hasSumPowerSeries_2 hAlgebraMapNeZero <| by
+    (hasSumPowerSeries_3 hT _).unique <| hasSumPowerSeries_2 argumentInProof_405 <| hasSumPowerSeries_2 argumentInProof_405 <| by
       simpa [powerSeries_17, hqL] using hc (ofComplexInProof_2 (l, 0, 1) τ)
   obtain ⟨m, rfl⟩ : ∃ m, l = m + 1 := Nat.exists_eq_add_one.mpr hl.pos
   have elimInr_29 (b : ℕ) (hb : b < m + 1) :

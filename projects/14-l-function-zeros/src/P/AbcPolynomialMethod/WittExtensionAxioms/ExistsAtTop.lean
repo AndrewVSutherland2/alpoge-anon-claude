@@ -12,21 +12,21 @@ namespace ArithmeticProofFramework.PrimePowerModules
 open RadialMetricAction ArithmeticProofFramework.ResidueGeometry
 variable {p m : ℕ} [Fact p.Prime] {Ω M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ}
 
-private theorem isHomogeneousUnitsGt {n D : ℕ} {c : ℝ} (L : ZMod (p ^ n) → MatrixZModCondition Ω)
-    (hL : ∀ z, (L z).totalDegreeIffEval = (L 0).totalDegreeIffEval)
+private theorem isHomogeneousUnitsGt {n D : ℕ} {c : ℝ} (L : ZMod (p ^ n) → OppositeFiltrationPair Ω)
+    (hL : ∀ z, (L z).down = (L 0).down)
     {Φ : Ω.toSubmoduleSystem.Hom M.toSubmoduleSystem} (h : FiniteMassSubmoduleSystem.SubAppCondition Φ)
-    (castGtDistinct : ∀ ξ ε, CondSuccCondition (subgroupSub ((ofFnTorUnits L D ε)⁻¹ * (ofFnTorUnits L D ξ)⁻¹ * ofFnTorUnits L D (ξ + ε)) • (L 0).up)
+    (castGtDistinct : ∀ ξ ε, ShiftClose (subgroupSub ((ofFnTorUnits L D ε)⁻¹ * (ofFnTorUnits L D ξ)⁻¹ * ofFnTorUnits L D (ξ + ε)) • (L 0).up)
       (L 0).up (c / (p : ℝ) ^ D))
-    (pt : ∀ z : ℤ, CondSuccCondition (subgroupSub (ofFnTorUnits L D z) • (L 0).up) (L z).up (c / (p : ℝ) ^ D)) :
+    (pt : ∀ z : ℤ, ShiftClose (subgroupSub (ofFnTorUnits L D z) • (L 0).up) (L z).up (c / (p : ℝ) ^ D)) :
     Nonempty (PrimeZModWittVectorStabData (fun z => (L z).map h) D c) := by
   obtain ⟨co, optionEquivLeftCoeff, g, g', mvPolynomialNeAeval, adjoinLeSubmodule⟩ :=
     existsCommuteStab (fun z => (L z).map h) D fun z => congrArg (isHomogeneousInProof h) (hL z)
   refine ⟨⟨ofFnTorUnits _ D, oneIdentity_35 _ _, co, optionEquivLeftCoeff, g, g', mvPolynomialNeAeval, adjoinLeSubmodule, fun ξ ε => ?_, fun z => ?_⟩⟩
-  · change CondSuccCondition (_ • isHomogeneousInProof h (L 0).up) (isHomogeneousInProof h (L 0).up) _
+  · change ShiftClose (_ • isHomogeneousInProof h (L 0).up) (isHomogeneousInProof h (L 0).up) _
     rw [← unitsIdentity L D h, ← unitsIdentity L D h, ← unitsIdentity L D h, ← map_inv, ← map_inv, ← map_mul,
       ← map_mul, ← isHomogeneousEqSubgroupSub, isHomogeneousIff]
     exact castGtDistinct ξ ε
-  · change CondSuccCondition (_ • isHomogeneousInProof h (L 0).up) (isHomogeneousInProof h (L z).up) _
+  · change ShiftClose (_ • isHomogeneousInProof h (L 0).up) (isHomogeneousInProof h (L z).up) _
     rw [← unitsIdentity L D h, ← isHomogeneousEqSubgroupSub, isHomogeneousIff]
     exact pt z
 

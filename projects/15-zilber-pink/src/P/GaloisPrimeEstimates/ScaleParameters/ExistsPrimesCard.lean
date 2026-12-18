@@ -59,7 +59,7 @@ theorem existsPrimesCard (hH : NeZeroMeasurableConditionCondition) (hC : CardBel
   obtain ⟨c, hH'T_12, hC2Nonneg, hValuationBoundEqIteEqRight, hH'T_15⟩ : ∃ c : ℕ, c₀ ≤ c ∧ 20 * mvPolynomialBound + 20 ≤ c ∧ spanBoundSubmodule ≤ c ∧ cN ≤ c :=
     ⟨c₀ + spanBoundSubmodule + cN + 20 * mvPolynomialBound + 20, by omega, by omega, by omega, by omega⟩
   refine ⟨c, ?_⟩
-  intro w sc sc₁ g h1 hω hT he hτ hG hlo hY invLeInv q₀ hq₀ σ _ _ hσ L finiteTypeEqSpec iA tA hK expInProof_155 hIABound hft1Impl hValueEqZero_30 hLe_91
+  intro w sc sc₁ g h1 hω hT he hτ hG hlo hY invLeInv q₀ hq₀ σ _ _ hσ L finiteTypeEqSpec iA tA hK expInProof_155 hIABound hft1Impl argumentInProof_427 hLe_91
     n' b k z hn' hk hb absNormInProof_4 hLogLeZ_2 hzT adjoinMembership _ powIdentityMembership _ hqA coeffInProof_55 hnAdjoinMembership adjoinMembership_3 JB R DA basisDerivation_2 ε absoluteValueInProof_13 logHeightInProof_8 hR1 hPowBound_112 hDA hbal hε0 hSubMemPow
     Ps hPs s valuationSubringInProof_6 hs hValuationSubringBound_2 hValuationSubringNonneg_2
   rcases isEmpty_or_nonempty σ with valuationCondition_93 | hHahnSeriesDistinct
@@ -296,7 +296,7 @@ theorem existsPrimesCard (hH : NeZeroMeasurableConditionCondition) (hC : CardBel
     le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ logInProof_149 (Nat.mul_le_mul_right _ hH'T_15)) (pow_nonneg hY0Impl _))
       hnAdjoinMembership
   have hMatrixBound_9 := fun α => hName w sc sc₁ g h1 hω hT he hτ hG hlo hY (ParWidthFactorialBoundTestData.mono cardInProof_126 invLeInv) q₀ hq₀ L (finiteTypeEqSpec α) (iA α)
-    (tA α) hK expInProof_155 (hIABound α).1 (hIABound α).2.1 (hIABound α).2.2 (hft1Impl α) (hValueEqZero_30 α) (hLe_91 α) (n' α) b k z (hn' α) (hk α)
+    (tA α) hK expInProof_155 (hIABound α).1 (hIABound α).2.1 (hIABound α).2.2 (hft1Impl α) (argumentInProof_427 α) (hLe_91 α) (n' α) b k z (hn' α) (hk α)
     hPowIdentity_204 (hPowIdentity_319 α) hLogLeZ_2 hzT (adjoinMembership α) powIdentityMembership (hqA α) coeffInProof_55 hPowIdentity_217 (adjoinMembership_3 α) (JB α)
   choose S hS using hMatrixBound_9
   set r : ℝ≥0 := (⌈sc.T ^ 3⌉₊ : ℝ≥0) with hr

@@ -49,7 +49,7 @@ theorem algebraicNumbersAbsNeg (o : IsLarge B) (n : card m.κ ≤ B) {c : m.κ �
     (Finset.sum_add_distrib.symm.trans (Finset.sum_eq_zero fun i _ => by rw [neg_smul, add_neg_cancel]))
 
 theorem valuationLtOne (val : ∀ K, ValuationRing (subringAlgebraicNumbers V K)) {r : ℕ} {x : Fin r → T.R} {y : T.R} (o : IsLarge B) (n : card m.κ ≤ B) (n' : r ≤ B)
-    (finsuppStrictBound : ∀ o : Option _, ∃ c : m.κ → ℤ, (∀ i, |c i| ≤ B) ∧ o.elim y x = ∑ i, c i • m.z i) (x2Impl : AlgebraicIndependent AlgebraicNumbersImpl x)
+    (argumentInProof_399 : ∀ o : Option _, ∃ c : m.κ → ℤ, (∀ i, |c i| ≤ B) ∧ o.elim y x = ∑ i, c i • m.z i) (x2Impl : AlgebraicIndependent AlgebraicNumbersImpl x)
     (hs : ∀ i, Polynomial.aeval y (minpoly (adjoin AlgebraicNumbersImpl (range x)) y).derivative * m.z i ∈ adjoin (adjoin AlgebraicNumbersImpl (range x)) {y})
     (q : Option m.κ → Polynomial (MvPolynomial (Fin r) AlgebraicNumbersImpl)) (hq : ∀ o, (q o).Monic ∧ Irreducible (q o) ∧ (q o).natDegree ≤ B ∧
       (∀ i, matrixInProof_9 B ((q o).coeff i)) ∧ (q o).eval₂ (aeval x : _ →ₐ[AlgebraicNumbersImpl] T.R) (o.elim y m.z) = 0)
@@ -67,7 +67,7 @@ theorem valuationLtOne (val : ∀ K, ValuationRing (subringAlgebraicNumbers V K)
   have no : card (Option (Fin r)) ≤ A 1 B := Fintype.card_option.trans_le (ValInvImpTheory.ad (j := 0) o finrankEqProd (ValInvImpTheory.coeffEqSupport o (by omega)))
   have p1 := matrixOptionEquivLeft (ValInvImpTheory.factorialBound (j := 1) o) (ValInvImpTheory.powIdentity_2 (Polynomial.natDegree_derivative_le _ |>.trans (Nat.sub_le _ _) |>.trans fderivGt)) (matrixDerivative o finrankEqProd fderivGt qs)
   rw [ValInvImpTheory.addIdentity_4] at p1
-  have w1Impl : ∀ (O : Subring AlgebraicNumbersImpl) (o : Option _), o.elim y x ∈ adjoin O (range m.z) := fun O o => (finsuppStrictBound o).elim fun c u =>
+  have w1Impl : ∀ (O : Subring AlgebraicNumbersImpl) (o : Option _), o.elim y x ∈ adjoin O (range m.z) := fun O o => (argumentInProof_399 o).elim fun c u =>
     u.2 ▸ sum_mem fun i _ => zsmul_mem (subset_adjoin (mem_range_self i)) _
   have D2 : ∀ O, subringAlgebraicNumbers V K ≤ O → D ∈ adjoin O (range fun o : Option _ => o.elim y x) := fun O u =>
     D1 ▸ aevalMemAdjoin_2 _ fun d => u (al _ (subringMono (p1.2 d) ((ValInvImpTheory.up le_rfl).trans l)))
@@ -78,7 +78,7 @@ theorem valuationLtOne (val : ∀ K, ValuationRing (subringAlgebraicNumbers V K)
   have hIsAlgebraicIdentity : ∀ c, IsAlgebraicSubringCondition b c → c ∈ subringAlgebraicNumbers V ⊤ := fun c u => ⟨(al c u).1, trivial⟩
   obtain ⟨ν, v1, v2, v3⟩ := fDivisibility (ValInvImpTheory.factorialBound (j := 1) o) no (matrixOptionEquivLeft o fderivGt qs) ((MulEquiv.irreducible_iff (optionEquivLeft AlgebraicNumbersImpl (Fin r)).symm).2 submoduleMatrix_20)
     (fun c u => hIsAlgebraicIdentity c (subringMono u ((ValInvImpTheory.up le_rfl).trans l))) (ValInvImpTheory.addIdentity_4.trans_le l) row
-  choose c c1 c2 using finsuppStrictBound
+  choose c c1 c2 using argumentInProof_399
   choose P colIdentityMemValuationSubring argumentInProof_136 using fun a => matrixEqAeval_3 (k := AlgebraicNumbersImpl) o n m.z (c1 a)
   have p2 := matrixInProof_46 (matrixBind (ValInvImpTheory.powIdentity_2 n) (ValInvImpTheory.up no) (ValInvImpTheory.coeffEqSupport o (by omega)) (fun a => matrixInProof_46 (colIdentityMemValuationSubring a) (ValInvImpTheory.up le_rfl)) p1) ((ValInvImpTheory.up (specialisesElim o 2)).trans l)
   obtain ⟨Q, hQ⟩ := lift fun d => hIsAlgebraicIdentity _ (p2.2 d)

@@ -10,11 +10,11 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {g n : ℕ} {Γ : Subgroup (submoduleAddSubmonoid g)} {M : ℕ} {c : ℝ} {𝒯 : Finset (Finset (toLexInProof g M))}
 
 def ValuationConditionSubgroupCondition_2 (H : LstSubgroupCondition) : Prop := ∀ g n M c 𝒯, ValuationCondition g M c 𝒯 → ∀ (D : distLeAdd g (n + 1) M (subInProof_14 n)) (Γ : Subgroup (submoduleAddSubmonoid g)),
-  ∀ h ∈ D.isHomogeneousIdentity, ∃ f ∈ fromRowsInProof Γ n, ∀ p ∈ aevalIdentity_23 g n, f p = 0 ↔ ∃ γ ∈ subgroupInProof_15 H Γ n, h (mvPolynomialPolynomial_3 (arithmeticActionDistBound γ p)) = 0
+  ∀ h ∈ D.isHomogeneousIdentity, ∃ f ∈ fromRowsInProof Γ n, ∀ p ∈ jacobiDomain g n, f p = 0 ↔ ∃ γ ∈ subgroupInProof_15 H Γ n, h (mvPolynomialPolynomial_3 (arithmeticActionDistBound γ p)) = 0
 
-variable (H : LstSubgroupCondition) {γ : submoduleAddSubmonoid (g + (n + 1))} {p q : aevalIdentityFromCols g n}
+variable (H : LstSubgroupCondition) {γ : submoduleAddSubmonoid (g + (n + 1))} {p q : JacobiAmbient g n}
 include H
-theorem subgroupIdentity_2 {r : ℕ} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {γ : submoduleAddSubmonoid (g + r)} (a : baseVarInProof γ) {Z : Set (Pt (g + r))} (hZImpl : Z ⊆ detEqUniv g r) :
+theorem subgroupIdentity_2 {r : ℕ} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {γ : submoduleAddSubmonoid (g + r)} (a : baseVarInProof γ) {Z : Set (Pt (g + r))} (hZImpl : Z ⊆ upperLeftSiegelDomain g r) :
     fixedFieldMemIcc (subgroupInProof_5 g r M) (arithmeticActionImpl γ.1 '' Z) = arithmeticActionImpl γ.1 '' fixedFieldMemIcc (subgroupInProof_5 g r M) Z := by
   obtain ⟨S, nm⟩ := submoduleInProof_8.fin
   have matrixInProof := fun δ h => ((submoduleInProof_8.mem δ).1 h).1
@@ -33,7 +33,7 @@ theorem subgroupIdentity_2 {r : ℕ} (submoduleInProof_8 : OffMonoBaseVarTData g
 
 variable (generalPositionGt : SurjectiveDenSubgroupCondition)
 include generalPositionGt
-theorem valueEqZero_645 {f : aevalIdentityFromCols g n → ℂ} (hf : f ∈ fromRowsInProof Γ n) (a : γ ∈ subgroupInProof_15 H Γ n) (h : p ∈ aevalIdentity_23 g n) (z : f p = 0) :
+theorem valueEqZero_645 {f : JacobiAmbient g n → ℂ} (hf : f ∈ fromRowsInProof Γ n) (a : γ ∈ subgroupInProof_15 H Γ n) (h : p ∈ jacobiDomain g n) (z : f p = 0) :
     f (arithmeticActionDistBound γ p) = 0 := by
   obtain ⟨k, m, s, u, hu, rfl⟩ := hf
   obtain ⟨τ, hτ, v, y, -, rfl⟩ := existsAevalIdentity_2 generalPositionGt h
@@ -53,7 +53,7 @@ theorem valueEqZero_645 {f : aevalIdentityFromCols g n → ℂ} (hf : f ∈ from
 
 variable (sizeInProof : LieIntegralBoundCondition) (submoduleInProof_8 : OffMonoBaseVarTData g (n + 1) M 𝒯) (D : distLeAdd g (n + 1) M (subInProof_14 n))
 include sizeInProof submoduleInProof_8
-theorem liftIdentity_7 {Y : Set (aevalIdentityFromCols g n)} (hY : Y ⊆ aevalIdentity_23 g n) : up (detEqUniv g (n + 1)) D.θ mvPolynomialPolynomial_3 Y =
+theorem liftIdentity_7 {Y : Set (JacobiAmbient g n)} (hY : Y ⊆ jacobiDomain g n) : up (upperLeftSiegelDomain g (n + 1)) D.θ mvPolynomialPolynomial_3 Y =
     fixedFieldMemIcc (subgroupInProof_5 g (n + 1) M) {T | ∃ p ∈ Y, ∃ t, T = mvPolynomialPolynomial_3 p + ofRealIdentity_6 g n t} := by
   ext T
   constructor
@@ -65,8 +65,8 @@ theorem liftIdentity_7 {Y : Set (aevalIdentityFromCols g n)} (hY : Y ⊆ aevalId
     have m' := H.aevalMemO ((submoduleInProof_8.mem δ).1 a).1 (addMembership_7 H m t)
     exact ⟨m', p, hp, (subgroupIff H sizeInProof D m m').2 ⟨δ, a, t, rfl⟩⟩
 
-theorem addEqArithmeticAction (a : γ ∈ subgroupInProof_15 H Γ n) {Y : Set (aevalIdentityFromCols g n)} (hY : Y ⊆ aevalIdentity_23 g n) :
-    up (detEqUniv g (n + 1)) D.θ mvPolynomialPolynomial_3 (arithmeticActionDistBound γ '' Y) = arithmeticActionImpl γ.1 '' up (detEqUniv g (n + 1)) D.θ mvPolynomialPolynomial_3 Y := by
+theorem addEqArithmeticAction (a : γ ∈ subgroupInProof_15 H Γ n) {Y : Set (JacobiAmbient g n)} (hY : Y ⊆ jacobiDomain g n) :
+    up (upperLeftSiegelDomain g (n + 1)) D.θ mvPolynomialPolynomial_3 (arithmeticActionDistBound γ '' Y) = arithmeticActionImpl γ.1 '' up (upperLeftSiegelDomain g (n + 1)) D.θ mvPolynomialPolynomial_3 Y := by
   rw [liftIdentity_7 H generalPositionGt sizeInProof submoduleInProof_8 D hY, liftIdentity_7 H generalPositionGt sizeInProof submoduleInProof_8 D (by rintro _ ⟨p, hp, rfl⟩; exact (aevalIdentityEqArithmeticAction H generalPositionGt a (hY hp)).1),
     ← subgroupIdentity_2 H submoduleInProof_8 a.1.1 (by rintro _ ⟨p, hp, t, rfl⟩; exact addMembership_7 H (addEqP H generalPositionGt (hY hp)).1 t)]
   have k : ∀ p ∈ Y, ∃ u, ∀ t, mvPolynomialPolynomial_3 (arithmeticActionDistBound γ p) + ofRealIdentity_6 g n t = arithmeticActionImpl γ.1 (mvPolynomialPolynomial_3 p + ofRealIdentity_6 g n (u + t)) := fun p hp => by
@@ -82,7 +82,7 @@ theorem addEqArithmeticAction (a : γ ∈ subgroupInProof_15 H Γ n) {Y : Set (a
     obtain ⟨u, e⟩ := k p hp
     exact ⟨_, ⟨p, hp, rfl⟩, t - u, by rw [e, add_sub_cancel]⟩
 
-theorem qIdentity_22 (b1Impl : B1Impl) (hΓ : ∀ γ₀ : submoduleAddSubmonoid g, CoreCondition (2 * M) γ₀.1 1 → γ₀ ∈ Γ) (hp : p ∈ aevalIdentity_23 g n) (hq : q ∈ aevalIdentity_23 g n)
+theorem qIdentity_22 (b1Impl : B1Impl) (hΓ : ∀ γ₀ : submoduleAddSubmonoid g, CoreCondition (2 * M) γ₀.1 1 → γ₀ ∈ Γ) (hp : p ∈ jacobiDomain g n) (hq : q ∈ jacobiDomain g n)
     (h : IdealIndRenameBindData (D.θ (mvPolynomialPolynomial_3 p)) (D.θ (mvPolynomialPolynomial_3 q))) : ∃ γ ∈ subgroupInProof_15 H Γ n, q = arithmeticActionDistBound γ p := by
   obtain ⟨δ, a, t, e⟩ := (subgroupIff H sizeInProof D (addEqP H generalPositionGt hp).1 (addEqP H generalPositionGt hq).1).1 h
   obtain ⟨τ, hτ, v, y, hy, rfl⟩ := existsAevalIdentity_2 generalPositionGt hp
@@ -119,17 +119,17 @@ theorem inlInrDepGt (pairIdentity : CoefficientNormConjData) (modelInProof_3 : S
   have submoduleInProof_8 := hb g (n + 1) M c 𝒯 G
   obtain ⟨sp, argumentInProof_167⟩ := al _ _ D
   obtain ⟨u1, 𝔥, T, v1, v2, v3, gLePow⟩ := filterPairIdentity g n M c 𝒯 G D
-  have smImpl := fun p (h : p ∈ aevalIdentity_23 g n) => (addEqP H generalPositionGt h).1
-  have starIdentity_2 := fun p (a : p ∈ aevalIdentity_23 g n) q (b : q ∈ aevalIdentity_23 g n) =>
+  have smImpl := fun p (h : p ∈ jacobiDomain g n) => (addEqP H generalPositionGt h).1
+  have starIdentity_2 := fun p (a : p ∈ jacobiDomain g n) q (b : q ∈ jacobiDomain g n) =>
     qIdentity_22 (Γ := Γ) H generalPositionGt sizeInProof submoduleInProof_8 D b1Impl (fun γ₀ h => hN γ₀ (colIdentityMemValuationSubring.coreCondition (natDegreeBound.mul_left 2) h)) a b
-  have hl : ∀ Y ⊆ aevalIdentity_23 g n, ∀ Y' ⊆ aevalIdentity_23 g n, up (detEqUniv g (n + 1)) D.θ mvPolynomialPolynomial_3 Y = up (detEqUniv g (n + 1)) D.θ mvPolynomialPolynomial_3 Y' →
-      isGaloisLeFinrank (ArithmeticActionDenSubgroupCondition Γ) Y ⊆ isGaloisLeFinrank (ArithmeticActionDenSubgroupCondition Γ) Y' := by
+  have hl : ∀ Y ⊆ jacobiDomain g n, ∀ Y' ⊆ jacobiDomain g n, up (upperLeftSiegelDomain g (n + 1)) D.θ mvPolynomialPolynomial_3 Y = up (upperLeftSiegelDomain g (n + 1)) D.θ mvPolynomialPolynomial_3 Y' →
+      hull (ArithmeticActionDenSubgroupCondition Γ) Y ⊆ hull (ArithmeticActionDenSubgroupCondition Γ) Y' := by
     rintro Y a Y' b e q ⟨p, hp, k⟩
     obtain ⟨γ, x, rfl⟩ := (subgroupIff_2 H generalPositionGt (a hp)).1 k
     obtain ⟨-, p', hp', k⟩ := e.subset ⟨smImpl p (a hp), p, hp, oneNeZeroOneSmul _⟩
     obtain ⟨δ, y, rfl⟩ := starIdentity_2 p' (b hp') p (a hp) k
     exact ⟨p', hp', (subgroupIff_2 H generalPositionGt (b hp')).2 ⟨_, mul_mem x y, (mulIdentity_419 H generalPositionGt y x (b hp')).symm⟩⟩
-  have dX : ∀ 𝔥 B v₀ L w₀, existsMvPolynomialIdeal 𝔥 B v₀ L w₀ ⊆ aevalIdentity_23 g n := fun 𝔥 B v₀ L w₀ p ⟨a, _, w, _, e⟩ =>
+  have dX : ∀ 𝔥 B v₀ L w₀, existsMvPolynomialIdeal 𝔥 B v₀ L w₀ ⊆ jacobiDomain g n := fun 𝔥 B v₀ L w₀ p ⟨a, _, w, _, e⟩ =>
     ⟨a.1, fun j => (congrFun e j).trans_ne (exp_ne_zero _)⟩
   refine fin pairIdentity.submoduleMatrix_13 pairIdentity.submoduleMatrix_71 pairIdentity.subgroupInProof_21 pairIdentity.conjInProof_32 tr (a := arithmeticActionDistBound) (Γ := subgroupInProof_15 H Γ n) (σ := mvPolynomialPolynomial_3) (θ := D.θ)
     (pairIdentity.coeffX_2 _ _ _ _ _ D.model).1 (pairIdentity.subIff_5 _ _ _ _ _ _ _ _ _ D.model sp).1 (fun V h => z _ _ D V h trivial) D.model.ne
@@ -137,12 +137,12 @@ theorem inlInrDepGt (pairIdentity : CoefficientNormConjData) (modelInProof_3 : S
     (fun p a => ⟨by rw [arithmeticActionDistBound, colIdentityMemValuationSubring.arithmeticActionEqEval H.l2Impl, (addEqP H generalPositionGt a).2], fun γ b => ⟨(aevalIdentityEqArithmeticAction H generalPositionGt b a).1,
       fun δ d => mulIdentity_419 H generalPositionGt b d a⟩⟩) (fun p a q => subgroupIff_2 H generalPositionGt a) (fun γ a W cl => ?_) ?_ starIdentity_2
     (fun f hf => ⟨closedIdentity_7 H pairIdentity.conjInProof_15 sizeInProof b1Impl subringInProof_18 fderivGt generalPositionGt G submoduleInProof_8 D inlInr_2 hN natDegreeBound hf, fun γ a p b => valueEqZero_645 H generalPositionGt hf a b⟩) (f2 g n M c 𝒯 G D Γ)
-    {Y | Y ⊆ aevalIdentity_23 g n ∧ D.subMembershipSubalgebra (up (detEqUniv g (n + 1)) D.θ mvPolynomialPolynomial_3 Y)} ?_ (fun S => ⟨?_, ?_⟩) fun S' s => ⟨fun h => ?_, ?_⟩
+    {Y | Y ⊆ jacobiDomain g n ∧ D.subMembershipSubalgebra (up (upperLeftSiegelDomain g (n + 1)) D.θ mvPolynomialPolynomial_3 Y)} ?_ (fun S => ⟨?_, ?_⟩) fun S' s => ⟨fun h => ?_, ?_⟩
   · have := argumentInProof_167 𝔥 T v1 v2
     rw [show Module.finrank ℚ (subInProof_14 n) = 1 from finrank_span_singleton fun e => by
       simpa using congrFun (congrFun e 0) 0, gLePow, ← v3] at this
     exact Nat.succ_injective this
-  · have k : F.ClosedImpl (detEqUniv g (n + 1)) D.isHomogeneousIdentity {T ∈ detEqUniv g (n + 1) | arithmeticActionImpl γ.1 T ∈ W} :=
+  · have k : F.ClosedImpl (upperLeftSiegelDomain g (n + 1)) D.isHomogeneousIdentity {T ∈ upperLeftSiegelDomain g (n + 1) | arithmeticActionImpl γ.1 T ∈ W} :=
       closedInProof_2 (fun _ h => h.1) fun T t oneLtValuation => by
         obtain ⟨f', x, y, w⟩ := valueNeZero_41 cl (H.aevalMemO a.1.1 t) fun c => oneLtValuation ⟨t, c⟩
         obtain ⟨f, x', e⟩ := ((fderivGt g _ M c 𝒯 G _ D).2.2 γ a.1.1).bwd f' x
@@ -171,7 +171,7 @@ theorem inlInrDepGt (pairIdentity : CoefficientNormConjData) (modelInProof_3 : S
   · rintro ⟨𝔨, B, v₀, L, w₀, a, b, e⟩
     exact ⟨existsMvPolynomialIdeal 𝔨 B v₀ L w₀, ⟨dX _ _ _ _ _, ((u1 _).2 ⟨𝔨, B, v₀, L, w₀, a, b, rfl⟩).2⟩, e⟩
   · rintro ⟨Y, ⟨hY, s⟩, rfl⟩
-    obtain ⟨𝔨, B, v₀, L, w₀, a, b, e⟩ := (u1 (up (detEqUniv g (n + 1)) D.θ mvPolynomialPolynomial_3 Y)).1
+    obtain ⟨𝔨, B, v₀, L, w₀, a, b, e⟩ := (u1 (up (upperLeftSiegelDomain g (n + 1)) D.θ mvPolynomialPolynomial_3 Y)).1
       ⟨fun _ ⟨t, p, hp, k⟩ => ⟨t, p, hY hp, k⟩, s⟩
     exact ⟨𝔨, B, v₀, L, w₀, a, b, (hl _ hY _ (dX _ _ _ _ _) e).antisymm (hl _ (dX _ _ _ _ _) _ hY e.symm)⟩
   · have e := closedMem smImpl (sp.sub S' h).1.1 s

@@ -82,7 +82,7 @@ theorem subalgebraExistsLift : SchemeSmoothCurveCondition := by
       rw [(evalEqPow.second.spaceInProof_2 (n + 1) _ _ (C.p x) v).2 he]
       exact hl v
   have hanti : Antitone φ := by
-    intro k l existsDenCast x
+    intro k l argumentInProof_398 x
     simp only [φ]
     have := hq0Impl (x : X)
     gcongr

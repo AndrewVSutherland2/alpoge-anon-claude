@@ -83,12 +83,12 @@ theorem cardIdentity_81 {H X : Type*} [Group H] [Finite H] [MulAction H X]
     obtain ⟨y, rfl⟩ := Quotient.mk''_surjective b
     have fx := xIdentity_179 (H := H)
       ((hf x).symm.trans (honeImpl _ (by rw [hQInProof_3]; simp)))
-    have xEqZero := xIdentity_179 (H := H)
+    have argumentInProof_444 := xIdentity_179 (H := H)
       ((hf y).symm.trans (honeImpl _ (by rw [hQInProof_3]; simp)))
     have hxy : x ≠ y := fun e => hab (e ▸ rfl)
     have : Nontrivial H := Finite.one_lt_card_iff_nontrivial.mp (by omega)
     obtain ⟨h, hh⟩ := exists_ne (1 : H)
-    exact Or.inr (Or.inl ⟨x, y, hxy, fun g => Or.inl ⟨fx g, xEqZero g⟩, h, hh, fx h, xEqZero h⟩)
+    exact Or.inr (Or.inl ⟨x, y, hxy, fun g => Or.inl ⟨fx g, argumentInProof_444 g⟩, h, hh, fx h, argumentInProof_444 h⟩)
   · obtain ⟨ω, hω, hMultisetMemMap⟩ := Multiset.mem_map.mp h2s
     have hlt := (Finset.mem_filter.mp hω).2
     obtain ⟨x0, rfl⟩ := Quotient.mk''_surjective ω

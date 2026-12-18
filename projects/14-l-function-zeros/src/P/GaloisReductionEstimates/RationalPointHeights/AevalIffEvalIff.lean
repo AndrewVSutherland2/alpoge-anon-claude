@@ -92,26 +92,26 @@ theorem valueEqZero_422 {ι : Type} [DecidableEq ι] (I : ι → Finset MixedAlp
     rw [show PartitionPath.listSum ((a :: l).map x) = (x a).add (PartitionPath.listSum (l.map x)) from rfl,
       show PartitionPath.listSum ((a :: l).map y) = (y a).add (PartitionPath.listSum (l.map y)) from rfl,
       M.add _ _ _ _ hxa.2 mvPolynomialBound_2.2.1 hd, M.add _ _ _ _ hya.2 subIsSymm.2.1 hd, boxMidIdentityEq (M.F (x a)), boxMidIdentityEq (M.F (y a))]
-    have p1 : RadialMetricAction.IdealIndRenameBindData (M.F (x a)) (M.F (y a)) (M.F (PartitionPath.listSum (l.map x))) := by
-      unfold RadialMetricAction.IdealIndRenameBindData
+    have p1 : RadialMetricAction.ConePairingsCancelAt (M.F (x a)) (M.F (y a)) (M.F (PartitionPath.listSum (l.map x))) := by
+      unfold RadialMetricAction.ConePairingsCancelAt
       rw [M.matrixEqZero_14 mvPolynomialBound_2.2.1 hxa.2 hd.symm, M.matrixEqZero_14 mvPolynomialBound_2.2.1 hya.2 hd.symm, add_zero]
-    have p2 : RadialMetricAction.IdealIndRenameBindData (M.F (x a)) (M.F (y a)) (M.F (PartitionPath.listSum (l.map y))) := by
-      unfold RadialMetricAction.IdealIndRenameBindData
+    have p2 : RadialMetricAction.ConePairingsCancelAt (M.F (x a)) (M.F (y a)) (M.F (PartitionPath.listSum (l.map y))) := by
+      unfold RadialMetricAction.ConePairingsCancelAt
       rw [M.matrixEqZero_14 subIsSymm.2.1 hxa.2 hd.symm, M.matrixEqZero_14 subIsSymm.2.1 hya.2 hd.symm, add_zero]
     exact (matrixIdentityHnEq (hxy a List.mem_cons_self) ih' p1 p2).1
 
 theorem topEqValuationBound (c : ℝ≥0) (g : mixedRenamingGroup) (J : Finset MixedAlphabetIndex) :
-    c • (FamElimInrDepNilData.mk g J).top M = g • M.F (aevalIffEvalIff_2 c (PartitionPath.F (coordinatePartition J))) := by
+    c • (RenamedBlock.mk g J).top M = g • M.F (aevalIffEvalIff_2 c (PartitionPath.F (coordinatePartition J))) := by
   have hp : (PartitionPath.F (coordinatePartition J)).IsFinitelySupportedFiltration := by
     have := setoidKer (ExportDependsOnTheory.locSubmoduleSize J)
     rwa [setoidIdentity] at this
-  rw [FamElimInrDepNilData.topEqSubmoduleSize, unfoldScaleEq M c hp]
+  rw [RenamedBlock.topEqSubmoduleSize, unfoldScaleEq M c hp]
   show c • (g • M.F (PartitionPath.F (Setoid.ker (submoduleSize J)))) = _
   rw [setoidIdentity]
   exact (sMulCommClassGe M g c _).symm
 
 theorem submoduleConditionIdentity (c : ℝ≥0) (g : mixedRenamingGroup) (J : Finset MixedAlphabetIndex) :
-    c • (FamElimInrDepNilData.mk g J).existsCharZeroIsAlgClosed M = g • M.F (aevalIffEvalIff_2 c (PartitionPath.negativeStep ⊤ J)) := by
+    c • (RenamedBlock.mk g J).smulNegCoordinateFiltration M = g • M.F (aevalIffEvalIff_2 c (PartitionPath.negativeStep ⊤ J)) := by
   rw [unfoldScaleEq M c (submoduleCondition J)]
   exact (sMulCommClassGe M g c _).symm
 
@@ -124,8 +124,8 @@ end ToFinsetConsBiUnionInsertTheory
 
 theorem resGtTop {ι : Type} (s : Finset ι) (g : mixedRenamingGroup) (I : ι → Finset MixedAlphabetIndex)
     (hI : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → Disjoint (I i) (I j)) (c : ι → ℝ≥0) :
-    L2Filtration.IsOpposite (h.resInProof p (boxSum s fun i => c i • (FamElimInrDepNilData.mk g (I i)).top h.W))
-      (h.resInProof p (boxSum s fun i => c i • (FamElimInrDepNilData.mk g (I i)).existsCharZeroIsAlgClosed h.W)) := by
+    L2Filtration.IsOpposite (h.resInProof p (boxSum s fun i => c i • (RenamedBlock.mk g (I i)).top h.W))
+      (h.resInProof p (boxSum s fun i => c i • (RenamedBlock.mk g (I i)).smulNegCoordinateFiltration h.W)) := by
   classical
   have hnd : s.toList.Nodup := Finset.nodup_toList s
   have hdis : ∀ i ∈ s.toList, ∀ j ∈ s.toList, i ≠ j → Disjoint (I i) (I j) := fun i hi j hj hij =>
@@ -141,16 +141,16 @@ theorem resGtTop {ι : Type} (s : Finset ι) (g : mixedRenamingGroup) (I : ι �
     ToFinsetConsBiUnionInsertTheory.unfoldAevalIff (c i) (submoduleCondition (I i)) (PartitionPath.submoduleCondition_2 le_top)
   have hTMembership := ToFinsetConsBiUnionInsertTheory.toFinsetIdentity_3 h.W I s.toList _ hnd hdis hT
   have spanToList := ToFinsetConsBiUnionInsertTheory.toFinsetIdentity_3 h.W I s.toList _ hnd hdis hN
-  have eT : (boxSum s fun i => c i • (FamElimInrDepNilData.mk g (I i)).top h.W) =
+  have eT : (boxSum s fun i => c i • (RenamedBlock.mk g (I i)).top h.W) =
       g • h.W.F (PartitionPath.listSum (s.toList.map fun i => ToFinsetConsBiUnionInsertTheory.aevalIffEvalIff_2 (c i) (PartitionPath.F (coordinatePartition (I i))))) := by
     unfold boxSum
-    rw [show (fun i => c i • (FamElimInrDepNilData.mk g (I i)).top h.W) =
+    rw [show (fun i => c i • (RenamedBlock.mk g (I i)).top h.W) =
         fun i => g • h.W.F (ToFinsetConsBiUnionInsertTheory.aevalIffEvalIff_2 (c i) (PartitionPath.F (coordinatePartition (I i)))) from
         funext fun i => ToFinsetConsBiUnionInsertTheory.topEqValuationBound h.W (c i) g (I i), ToFinsetConsBiUnionInsertTheory.foldrIdentity_4, hTMembership.2.2]
-  have matrixInProof_52 : (boxSum s fun i => c i • (FamElimInrDepNilData.mk g (I i)).existsCharZeroIsAlgClosed h.W) =
+  have matrixInProof_52 : (boxSum s fun i => c i • (RenamedBlock.mk g (I i)).smulNegCoordinateFiltration h.W) =
       g • h.W.F (PartitionPath.listSum (s.toList.map fun i => ToFinsetConsBiUnionInsertTheory.aevalIffEvalIff_2 (c i) (PartitionPath.negativeStep ⊤ (I i)))) := by
     unfold boxSum
-    rw [show (fun i => c i • (FamElimInrDepNilData.mk g (I i)).existsCharZeroIsAlgClosed h.W) =
+    rw [show (fun i => c i • (RenamedBlock.mk g (I i)).smulNegCoordinateFiltration h.W) =
         fun i => g • h.W.F (ToFinsetConsBiUnionInsertTheory.aevalIffEvalIff_2 (c i) (PartitionPath.negativeStep ⊤ (I i))) from
         funext fun i => ToFinsetConsBiUnionInsertTheory.submoduleConditionIdentity h.W (c i) g (I i), ToFinsetConsBiUnionInsertTheory.foldrIdentity_4, spanToList.2.2]
   rw [eT, matrixInProof_52]

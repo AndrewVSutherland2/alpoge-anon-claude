@@ -318,7 +318,7 @@ theorem aevalEqZero_42 (S : UltrafilterTendstoTendstoCharZero) (hC : AddSubgroup
         rw [CharZeroMvPolynomialCondition.aevalEqAlgebraMap_2 hfh, hAevalEqAlgebraMap_11, mul_zero]
       rw [zero_smul, aeval_zero] at h0
       exact (map_eq_zero_iff _ (algebraMap S.k K).injective).1 h0
-    have rEqZero : ∀ (F : Type) [Field F] [Algebra S.k F], aeval (0 : Fin (S.r + 1) → F) baseSuppIdentity = 0 := fun F _ _ => by
+    have argumentInProof_438 : ∀ (F : Type) [Field F] [Algebra S.k F], aeval (0 : Fin (S.r + 1) → F) baseSuppIdentity = 0 := fun F _ _ => by
       rw [aeval_zero, hcc, map_zero]
     let G : MvPolynomial (Fin (S.r + 1)) L := ∑ m, aeval Λ (pderiv m baseSuppIdentity) * J m
     have hPoint_3 : ∀ (P' : S.G.Point S.E) (z' : Fin (S.r + 1) → S.E), P'.SrcCompatAevalIffTgtData z' → z' o₁ = 1 →
@@ -345,7 +345,7 @@ theorem aevalEqZero_42 (S : UltrafilterTendstoTendstoCharZero) (hC : AddSubgroup
           exact hPoint_2 S.E (P - P') _ (S.G.sound S.E P P' z z' hP hP' j m hm)
         · push_neg at hNeInProof
           rw [show (fun m => aeval (Sum.elim z z') (S.G.law j m)) = 0 from funext hNeInProof]
-          exact rEqZero S.E
+          exact argumentInProof_438 S.E
       have hD := aevalEqZero_50 S hdefImpl hxy hxb hyb _ hFMemDep
       rw [aevalIdentity_124 baseSuppIdentity mvPolynomialInProof_1053 x y] at hD
       refine Eq.trans ?_ hD

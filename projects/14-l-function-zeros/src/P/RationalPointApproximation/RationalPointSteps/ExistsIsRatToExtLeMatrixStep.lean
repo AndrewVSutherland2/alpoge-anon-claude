@@ -52,7 +52,7 @@ theorem logNonneg_99 {S : ℝ} (hS1 : 1 ≤ S) :
 set_option maxHeartbeats 800000 in
 theorem exists_isRat_toExtLeMatrix_step {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S G : ℝ} (hreg : w.UltrafilterFilterAtTopUniformOnData ω S G) {y : w.W.M.F}
     {R B : ℝ} (hy : w.IsRat y R B) (hR : R ≤ S ^ 7) (hB : B ≤ G) {x : ∀ P : Nat.Primes, (w.A.res P).M.F}
-    {e δ : ℝ} (h : PrimeAlgebraicNumbersPadicAlgClMul w ω y x e δ) (evalFinrankIdentity : FamElimInrDepNilData) (topInProof_63 : radius (evalFinrankIdentity.top w.W) ^ 2 ≤ S ^ 2) {ϱ : ℝ≥0}
+    {e δ : ℝ} (h : PrimeAlgebraicNumbersPadicAlgClMul w ω y x e δ) (evalFinrankIdentity : RenamedBlock) (topInProof_63 : radius (evalFinrankIdentity.top w.W) ^ 2 ≤ S ^ 2) {ϱ : ℝ≥0}
     (hLamBound_3 : (ϱ : ℝ) ≤ S) :
     ∃ y' : w.W.M.F, w.IsRat y' (R + S ^ 4) (B + S ^ 30) ∧
       PrimeAlgebraicNumbersPadicAlgClMul w ω y' (fun P => ArtinLSeries.GaloisConjugateShifts.toExtLeMatrix (w.A.res P) evalFinrankIdentity ϱ (x P)) e (δ + S⁻¹ ^ 12) := by
@@ -85,7 +85,7 @@ theorem exists_isRat_toExtLeMatrix_step {w : PairMemDomUpperData L} {ω : TotalD
   have hLogEqLogNonneg_141 : 0 ≤ Real.log (2 * G) := Real.log_nonneg (by linarith)
   have htop : radius (evalFinrankIdentity.top w.W) ≤ S := (pow_le_pow_iff_left₀ (valueNonneg _) hS0.le two_ne_zero).1 topInProof_63
   have logHeightInProof_10 : radius (entropyFiltration w.W (submoduleSize evalFinrankIdentity.I)) ≤ S := by
-    rw [FamElimInrDepNilData.topEqSubmoduleSize (W := w.W) evalFinrankIdentity, matrixIdentityPowLeftInjEq_2] at htop
+    rw [RenamedBlock.topEqSubmoduleSize (W := w.W) evalFinrankIdentity, matrixIdentityPowLeftInjEq_2] at htop
     exact htop
   have hRangeImageIdentity : radius (negCoordinateFiltration w.W evalFinrankIdentity.I) ≤ S := by
     rw [(matrixIdentity_21 (submoduleSize_3 (W := w.W) evalFinrankIdentity.I)).1]
@@ -171,19 +171,19 @@ theorem exists_isRat_toExtLeMatrix_step {w : PairMemDomUpperData L} {ω : TotalD
     have hrn : w.polynomialIdentity P (ϱ • (evalFinrankIdentity.g • n0)) = ϱ • (evalFinrankIdentity.g • w.polynomialIdentity P n0) := by
       rw [w.polynomialIdentityEqResidue P ϱ, w.polynomialIdentityIdentity_6 hPs evalFinrankIdentity.g n0]
     have dt : dist (w.polynomialIdentity P (ϱ • (evalFinrankIdentity.g • t0))) (ϱ • evalFinrankIdentity.top (w.A.res P)) ≤ S⁻¹ ^ 13 := by
-      rw [hrtImpl, FamElimInrDepNilData.topEqSubmoduleSize (W := w.A.res P) evalFinrankIdentity, RadialMetricAction.distIdentity, _root_.dist_smul]
+      rw [hrtImpl, RenamedBlock.topEqSubmoduleSize (W := w.A.res P) evalFinrankIdentity, RadialMetricAction.distIdentity, _root_.dist_smul]
       have := mul_le_mul hLamBound_3 (show dist (w.polynomialIdentity P t0) (entropyFiltration (w.A.res P) (submoduleSize evalFinrankIdentity.I)) ≤ S⁻¹ ^ 14 from hQuantitativeSetoidKer P hPs)
         dist_nonneg hS0.le
       linarith
-    have totalDegreeIffEval : dist (w.polynomialIdentity P (ϱ • (evalFinrankIdentity.g • n0))) (ϱ • evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) ≤ S⁻¹ ^ 13 := by
-      rw [hrn, FamElimInrDepNilData.existsCharZeroIsAlgClosed, RadialMetricAction.distIdentity, _root_.dist_smul]
+    have totalDegreeIffEval : dist (w.polynomialIdentity P (ϱ • (evalFinrankIdentity.g • n0))) (ϱ • evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) ≤ S⁻¹ ^ 13 := by
+      rw [hrn, RenamedBlock.smulNegCoordinateFiltration, RadialMetricAction.distIdentity, _root_.dist_smul]
       have := mul_le_mul hLamBound_3 (hQuantitative_2 P hPs) dist_nonneg hS0.le
       linarith
-    show dist (w.polynomialIdentity P v2) ((x P ⊞₂ ϱ • evalFinrankIdentity.top (w.A.res P)) ⊞₂ ϱ • evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) ≤ g P + (δ + S⁻¹ ^ 12)
+    show dist (w.polynomialIdentity P v2) ((x P ⊞₂ ϱ • evalFinrankIdentity.top (w.A.res P)) ⊞₂ ϱ • evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) ≤ g P + (δ + S⁻¹ ^ 12)
     have e1 := dist_triangle (w.polynomialIdentity P v2) (w.polynomialIdentity P v1 ⊞₂ w.polynomialIdentity P (ϱ • (evalFinrankIdentity.g • n0)))
-      ((x P ⊞₂ ϱ • evalFinrankIdentity.top (w.A.res P)) ⊞₂ ϱ • evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P))
+      ((x P ⊞₂ ϱ • evalFinrankIdentity.top (w.A.res P)) ⊞₂ ϱ • evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P))
     have e2 := distBound (w.polynomialIdentity P v1) (w.polynomialIdentity P (ϱ • (evalFinrankIdentity.g • n0))) (x P ⊞₂ ϱ • evalFinrankIdentity.top (w.A.res P))
-      (ϱ • evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P))
+      (ϱ • evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P))
     have e3Impl := dist_triangle (w.polynomialIdentity P v1) (w.polynomialIdentity P y ⊞₂ w.polynomialIdentity P (ϱ • (evalFinrankIdentity.g • t0))) (x P ⊞₂ ϱ • evalFinrankIdentity.top (w.A.res P))
     have e4 := distBound (w.polynomialIdentity P y) (w.polynomialIdentity P (ϱ • (evalFinrankIdentity.g • t0))) (x P) (ϱ • evalFinrankIdentity.top (w.A.res P))
     linarith

@@ -372,7 +372,7 @@ theorem affineHeightLeRange (f : Polynomial ℂ) (hf : f ≠ 0) (hc : ∀ i : �
     exact hα
   have houseInProof_8 := heightLeRange f.natDegree hd r hr α' hsum
   have hDPos : (f.natDegree : ℝ) ≠ 0 := by exact_mod_cast (by omega : f.natDegree ≠ 0)
-  have differentiableOnEqExp : logHeight₁ α' ≤
+  have argumentInProof_397 : logHeight₁ α' ≤
       (Module.finrank ℚ F : ℝ) * Real.log (f.natDegree : ℝ) + ∑ i, logHeight₁ (r i) := by
     have h1 : logHeight₁ α' ≤ Real.log ((f.natDegree : ℝ) ^ totalWeight F * mulHeight r) :=
       Real.log_le_log (mulHeight₁_pos _) houseInProof_8

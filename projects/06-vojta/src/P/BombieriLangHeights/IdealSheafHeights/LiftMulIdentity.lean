@@ -1,5 +1,5 @@
 module
-public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePowLe
+public import P.BombieriLangHeights.ExplicitTowerBounds.IterateComparisonBounds
 public import P.BombieriLangHeights.IdealSheafHeights.IsIntegralDet
 public import P.BombieriLangHeights.IdealSheafHeights.IntermediateFieldGen
 public import P.BombieriLangHeights.IdealSheafHeights.DualHcard

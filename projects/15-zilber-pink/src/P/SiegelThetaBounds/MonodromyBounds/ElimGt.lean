@@ -35,7 +35,7 @@ end PureShimuraBounds.H.G
 
 namespace PureShimura.MonodromyBounds.PbImpl
 open Matrix Complex PureShimura.Dt PureShimura.H Filter Topology Metric PureShimuraBounds.H PureShimuraBounds.H.G
-open PureShimuraBounds.K (Sc mulIdentity subgroupEquivEval)
+open PureShimuraBounds.K (Sc mulIdentity le_seq_of_le)
 open SiegelModularVarieties.GaloisOrbitLemmas (Bd BoundCondition SubGenBotBotMemCases boundConditionIff boundConditionIff_2 boundConditionIff_3)
 open PureShimura.MonodromyFramework (MatrixMvPolynomialMatrixZeroLocus inrIdentitySubmodule ZModTailDistSigData MvPolynomialSubgroupMemZeroLocusData inrIdentity submoduleInProof_13 submoduleAddSubmonoid submoduleInProof_9)
 open PureShimura.N (IsUnitCondition)
@@ -55,8 +55,8 @@ theorem coefficientNormInProof_15 (z : Z s D) : matrixInProof_7 s 15 (subgroupSu
   have y0Impl := fun i => (norm_le_pi_norm D.y₀ i).trans z.y0Impl
   obtain ⟨c, _, hc⟩ := existsIsUnitFactorial_2 s (D.y₀ ⬝ᵥ D.summableGtExp D.y₀ *ᵥ D.y₀) (D.n * (s.mvPolynomialInProof_3 0 * (D.n * (s.mvPolynomialInProof_3 0 ^ s.mvPolynomialInProof_3 7 * s.mvPolynomialInProof_3 0)))) (s.mvPolynomialInProof_3 7 + 1)
     (by push_cast; exact (le_abs_self _).trans (normBoundInProof_4 y0Impl fun i => normBoundInProof_4
-      ((measurableGtMvPolynomial z _ _ (by exact_mod_cast subgroupEquivEval s 2 0) z.y0Impl).1 i) y0Impl))
-  refine ⟨(c + 1) * s.mvPolynomialInProof_3 7, ⟨subgroupEquivEval s _ _⟩, fun y m => ⟨pderivEqTotalDegree m, fun y' m' => ⟨specIdentity_2 m m', fun κ e => ⟨fun γ h => eqvArithmeticAction ⟨γ, h⟩ e,
+      ((measurableGtMvPolynomial z _ _ (by exact_mod_cast le_seq_of_le s 2 0) z.y0Impl).1 i) y0Impl))
+  refine ⟨(c + 1) * s.mvPolynomialInProof_3 7, ⟨le_seq_of_le s _ _⟩, fun y m => ⟨pderivEqTotalDegree m, fun y' m' => ⟨specIdentity_2 m m', fun κ e => ⟨fun γ h => eqvArithmeticAction ⟨γ, h⟩ e,
     fun B h1 h2 h3 => ?_⟩⟩⟩⟩
   have b1Impl : 1 ≤ B := one_le_two.trans h1
   have b2Impl := one_le_pow₀ b1Impl (n := c + 1)
@@ -73,7 +73,7 @@ theorem coefficientNormInProof_15 (z : Z s D) : matrixInProof_7 s 15 (subgroupSu
       _ ≤ B ^ (c + 1) := pow_le_pow_right₀ b1Impl c.le_succ
       _ ≤ _ := le_self_pow₀ b2Impl two_ne_zero
   rw [pow_mul]
-  refine ⟨n1.trans (le_self_pow₀ b2Impl (Nat.one_le_iff_ne_zero.1 (subgroupEquivEval s 1 7))), fun γ h e' => ⟨fun i j => ?_, fun i j => ?_⟩⟩
+  refine ⟨n1.trans (le_self_pow₀ b2Impl (Nat.one_le_iff_ne_zero.1 (le_seq_of_le s 1 7))), fun γ h e' => ⟨fun i j => ?_, fun i j => ?_⟩⟩
   · subst e'
     exact en _ (idealIdentity_26 h).1 y m' _ (h1.trans b3Impl) (h3.trans b3Impl) n1 i j
   · have r : idealIdentity ℝ γ⁻¹ *ᵥ y' = y := e' ▸ arithmeticActionIdentity_2 γ y
@@ -82,7 +82,7 @@ end PureShimura.MonodromyBounds.PbImpl
 
 namespace PureShimura.MonodromyBounds.Ab
 open Matrix PureShimura.L PureShimura.Dt PureShimura.AdelicGaloisAction.LeAddOneMapMonoTheory Filter PureShimuraBounds.H.G
-open PureShimuraBounds.K (Sc mulIdentity subgroupEquivEval)
+open PureShimuraBounds.K (Sc mulIdentity le_seq_of_le)
 open PureShimura.TorCondition (castInProof)
 open SiegelModularVarieties (matrixInProof_33)
 open SiegelModularVarieties.GaloisOrbitLemmas (Bd Dv)
@@ -92,7 +92,7 @@ variable {s : Sc} {D : Dt}
 theorem elimGt_9 (lv : F.MemCongruenceSubgroupIff) (z : Z s D) : matrixInProof_7 s 15 (mulIdentity_169 D) := by
   have := z.n_le
   obtain ⟨k, _, hk⟩ := existsIsUnitFactorial_2 s (Fintype.card (Fin D.n)) _ (s.mvPolynomialInProof_3 7 * 2) le_rfl
-  refine ⟨k, ⟨subgroupEquivEval s _ _⟩, fun U y N v o p => ⟨fun B b q => ?_, spanInsertIffSubmodule p o, fun γ m => mulVecLinInProof_4 (((lv D 3).1 γ).1 m).1 p⟩⟩
+  refine ⟨k, ⟨le_seq_of_le s _ _⟩, fun U y N v o p => ⟨fun B b q => ?_, spanInsertIffSubmodule p o, fun γ m => mulVecLinInProof_4 (((lv D 3).1 γ).1 m).1 p⟩⟩
   refine xLePow (iffCast.1 ((traceCard (TorCondition.posDefInProof o.1) (valuationBound_7 p) (primrecGtPair p o) (natDegreeEqEval p o)).2 _ (measurableGtMvPolynomial z y B b q).1
     ((measurableGtMvPolynomial z y B b q).2 o.1))) (le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left (hk B b) (valuationBound_7 p).le))
   ring

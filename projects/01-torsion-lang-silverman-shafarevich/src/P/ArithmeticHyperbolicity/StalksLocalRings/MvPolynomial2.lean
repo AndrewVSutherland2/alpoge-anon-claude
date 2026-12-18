@@ -71,17 +71,17 @@ theorem mvPolynomialNeAeval_4 (hS : UltrafilterTendstoTendstoCharZero Y₀ Y g d
       exact (w i).2
     obtain ⟨P, hP⟩ := this
     exact ⟨P, hP⟩
-  choose P hMvPolynomialEqZero_2 using hP
+  choose P argumentInProof_415 using hP
   set T := Finset.univ.sup fun i => (P i).totalDegree
   have hT : ∀ i, (P i).totalDegree ≤ T := fun i => Finset.le_sup (f := fun i => (P i).totalDegree)
     (Finset.mem_univ i)
   have hxb : Y.x b ≠ 0 := Y.x_ne b
   have hay : ∀ i, aeval y (mvPolynomialInProof_464 b T (P i)) = y b ^ T * φ (w i) := by
     intro i
-    rw [aevalIdentity_538 b (hT i) y hb, hφ (P i) (w i) (hMvPolynomialEqZero_2 i).symm]
+    rw [aevalIdentity_538 b (hT i) y hb, hφ (P i) (w i) (argumentInProof_415 i).symm]
   refine ⟨fun i => mvPolynomialInProof_464 b T (P i), T, Y.x b ^ T / Y₀.x c₀,
     fun i => ⟨mvPolynomialIsHomogeneous_65 b T _, ?_⟩, ?_, ?_⟩
-  · rw [aevalIdentity_538 b (hT i) Y.x hxb, hMvPolynomialEqZero_2 i]
+  · rw [aevalIdentity_538 b (hT i) Y.x hxb, argumentInProof_415 i]
     simp only [w]
     field_simp [Y₀.x_ne c₀]
   · intro h

@@ -75,7 +75,7 @@ def CardAlgCondition_2 : Prop :=
       ∃ S : Finset ℂ, S.card ≤ (n ^ 2 + 1) ^ (k + 1) * (e ^ 49 ^ k + 1) ^ 2 ∧
         ∀ d : ℝ, 0 < d → d ≤ 1 / 8 → ∀ t : ℂ, ‖t‖ ≤ 7 / 8 → AtTopHQCondition S d t →
           MvPolynomialSubtypeCondition (ballInProof_11 (e ^ 49 ^ k) / d) t k U
-def SubMatrixRelEqCases {κ : Type} [Fintype κ] (N : κ → κ → ℂ → ℂ) (Y : κ → ℂ → ℂ) : Prop :=
+def SolvesLinearODE {κ : Type} [Fintype κ] (N : κ → κ → ℂ → ℂ) (Y : κ → ℂ → ℂ) : Prop :=
   ∀ a, DifferentiableOn ℂ (Y a) (ball 0 1) ∧
     ∀ t ∈ ball (0 : ℂ) 1, deriv (Y a) t = ∑ b, N a b t * Y b t
 def IteratedDerivRangeCondition (M r : ℕ) (S : Finset ℂ) (f : ℂ → ℂ) : Prop :=
@@ -87,7 +87,7 @@ def CardAlgCondition {κ : Type} [Fintype κ] (M : ℕ) (N : κ → κ → ℂ �
 def ContainsSpecialLinearCardCondition_8 : Prop :=
   ∀ (M : ℕ) (κ : Type) [Fintype κ] (N : κ → κ → ℂ → ℂ) (a₀ : κ), IsLarge M → CardAlgCondition M N →
     ∃ (r : ℕ) (S : Finset ℂ), 1 ≤ r ∧ r ≤ M ∧ S.card ≤ iteratedTower 6 M ∧
-      ∀ Y, SubMatrixRelEqCases N Y → IteratedDerivRangeCondition (iteratedTower 6 M) r S (Y a₀)
+      ∀ Y, SolvesLinearODE N Y → IteratedDerivRangeCondition (iteratedTower 6 M) r S (Y a₀)
 def EvalPderivCondition_2 (K q : ℝ) (f : ℂ → ℂ) (c : ℂ) (ρ : ℝ) : Prop :=
   ∀ m : ℝ, (∀ t ∈ closedBall c (ρ / q), ‖f t‖ ≤ m) → ∀ t ∈ closedBall c ρ, ‖f t‖ ≤ K * m
 def ContainsSpecialLinearCardCondition_11 : Prop :=
@@ -99,16 +99,16 @@ def DifferentiableOnBallCondition_13 : Prop :=
   ∀ β : ℂ → ℂ, DifferentiableOn ℂ β (ball 0 1) → (∀ t ∈ ball (0 : ℂ) 1, β t ∈ HsInProof) →
     (∀ t ∈ ball (0 : ℂ) 1, upperHalfPlaneOfComplex (β t) ≠ 0 ∧ upperHalfPlaneOfComplex (β t) ≠ 1728) →
       ∃ Y Y' : Fin 2 → ℂ → ℂ,
-        SubMatrixRelEqCases (fun a b t => submoduleMatrix_16 (deriv (fun s => upperHalfPlaneOfComplex (β s)) t / upperHalfPlaneOfComplex (β t))
+        SolvesLinearODE (fun a b t => submoduleMatrix_16 (deriv (fun s => upperHalfPlaneOfComplex (β s)) t / upperHalfPlaneOfComplex (β t))
           (deriv (fun s => upperHalfPlaneOfComplex (β s)) t / (upperHalfPlaneOfComplex (β t) - 1728)) a b) Y ∧
-        SubMatrixRelEqCases (fun a b t => submoduleMatrix_16 (deriv (fun s => upperHalfPlaneOfComplex (β s)) t / upperHalfPlaneOfComplex (β t))
+        SolvesLinearODE (fun a b t => submoduleMatrix_16 (deriv (fun s => upperHalfPlaneOfComplex (β s)) t / upperHalfPlaneOfComplex (β t))
           (deriv (fun s => upperHalfPlaneOfComplex (β s)) t / (upperHalfPlaneOfComplex (β t) - 1728)) a b) Y' ∧
         ∀ t ∈ ball (0 : ℂ) 1, Y 0 t ^ 12 = modularFormDiscriminant_2 (β t) ∧ Y' 0 t = β t * Y 0 t
 def ContainsSpecialLinearCardCondition_51 : Prop :=
   ∀ (M : ℕ) (ι : Type) [Fintype ι] [DecidableEq ι] (N : ι → Fin 2 → Fin 2 → ℂ → ℂ), IsLarge M →
     Fintype.card ι ≤ M → (∀ j, CardAlgCondition M (N j)) →
       ∃ N' : (ι → Fin 2) → (ι → Fin 2) → ℂ → ℂ, CardAlgCondition (iteratedTower 3 M) N' ∧
-        ∀ Y : ι → Fin 2 → ℂ → ℂ, (∀ j, SubMatrixRelEqCases (N j) (Y j)) → SubMatrixRelEqCases N' (fun a t => ∏ j, Y j (a j) t)
+        ∀ Y : ι → Fin 2 → ℂ → ℂ, (∀ j, SolvesLinearODE (N j) (Y j)) → SolvesLinearODE N' (fun a t => ∏ j, Y j (a j) t)
 def DifferentiableOnEvalEvalCondition (G : ℂ[X][X]) (matrixInProof_24 : ℂ → ℂ) (Ω : Set ℂ) (β : ℂ → ℂ) : Prop :=
   DifferentiableOn ℂ β Ω ∧ (∀ u ∈ Ω, β u ∈ HsInProof) ∧ ∀ u ∈ Ω, evalEval (matrixInProof_24 u) (upperHalfPlaneOfComplex (β u)) G = 0
 def mvPolynomialEval_2 {ι : Type} [Fintype ι] (E : ℕ) (Q : MvPolynomial ι ℂ) (β : ι → ℂ → ℂ) (u : ℂ) : ℂ :=

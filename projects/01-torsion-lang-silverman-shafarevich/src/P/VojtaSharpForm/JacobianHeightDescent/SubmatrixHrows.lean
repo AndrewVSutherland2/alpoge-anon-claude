@@ -88,7 +88,7 @@ theorem supportPrimes_2 {ι κ : Type} [Fintype κ] [DecidableEq κ] (x : ι →
   obtain ⟨o, ho, hG, hC⟩ := h
   have hfin : (Function.support fun q : Nat.Primes => o (some q)).Finite :=
     ho.preimage (Option.some_injective _).injOn
-  have differentiableOnEqExp : ∀ q : Nat.Primes, 0 < Real.log (q : ℕ) := fun q =>
+  have argumentInProof_397 : ∀ q : Nat.Primes, 0 < Real.log (q : ℕ) := fun q =>
     Real.log_pos (by exact_mod_cast q.2.one_lt)
   have hrows : ∀ (C : Matrix κ κ ℚ) a, ((0 : Matrix κ Empty ℚ) * matrixEmpty ι + C * V) a = (C * V) a := by
     intro C a
@@ -98,7 +98,7 @@ theorem supportPrimes_2 {ι κ : Type} [Fintype κ] [DecidableEq κ] (x : ι →
   · simp only [Set.Finite.mem_toFinset, Function.mem_support, not_not] at hq
     simp [hq]
   · rw [finsum_option hfin] at hG
-    rw [Finset.sum_congr rfl fun q _ => div_mul_cancel₀ _ (differentiableOnEqExp q).ne',
+    rw [Finset.sum_congr rfl fun q _ => div_mul_cancel₀ _ (argumentInProof_397 q).ne',
       ← finsum_eq_sum_of_support_subset _ hfin.coe_toFinset.symm.subset]
     linarith
   · have : Fact (q : ℕ).Prime := ⟨q.2⟩
@@ -108,7 +108,7 @@ theorem supportPrimes_2 {ι κ : Type} [Fintype κ] [DecidableEq κ] (x : ι →
     have hq0Impl : (0 : ℝ) < (q : ℕ) := by exact_mod_cast q.2.pos
     have h2 := Real.log_le_log (zpow_pos hq0Impl _) h1
     rw [Real.log_zpow, Real.log_exp] at h2
-    rw [div_le_iff₀ (differentiableOnEqExp q)]
+    rw [div_le_iff₀ (argumentInProof_397 q)]
     push_cast at h2
     linarith
   · have h1 := hC none 0 C fun a l => by

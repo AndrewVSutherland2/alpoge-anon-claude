@@ -21,7 +21,7 @@ private lemma NumberFieldFinrankCondition_370.mono {N k d t : ℕ} {I : Ideal (M
     (h : NumberFieldFinrankCondition_370 N k d t I n C) (hn : n ≤ n') (hC : C ≤ C') : NumberFieldFinrankCondition_370 N k d t I n' C' := by
   intro L _ _ hd e he hz
   obtain ⟨G, hG0Impl, hPolynomialDvdG, hG⟩ := h L hd e he hz
-  refine ⟨G, hG0Impl, hPolynomialDvdG.trans hn, fun x hx hEvalNeZero => (hG x hx hEvalNeZero).trans ?_⟩
+  refine ⟨G, hG0Impl, hPolynomialDvdG.trans hn, fun x hx argumentInProof_412 => (hG x hx argumentInProof_412).trans ?_⟩
   gcongr
 
 private lemma elimInProof_164 {N k d t : ℕ} {I : Ideal (MvPolynomial (Fin N) ℚ)}
@@ -53,7 +53,7 @@ private lemma existsMaxTotalDegree (hPL : IdealMvPolynomialCondition_32 encardIn
   · exact (hJImpl.mono (le_max_left _ _) (le_max_left _ _)) L hd e he (aevalConditionIdeal hz hc)
   set φ := (aeval e : MvPolynomial (Fin N) ℚ →ₐ[ℚ] L).toRingHom
   refine ⟨map φ G, fun h => hc ?_, (Finset.sup_mono (support_map_subset _ _)).trans
-    (le_max_right _ _), fun x hx hEvalNeZero => ?_⟩
+    (le_max_right _ _), fun x hx argumentInProof_412 => ?_⟩
   · simpa [coeff_map, φ] using congrArg (fun p => p.coeff μ) h
   have hle := hG L hd e x hz he hx (by rwa [derivationInProof_2, ← eval_map])
   have hC : C₀ ≤ (max C ⌈C₀⌉₊ : ℕ) :=

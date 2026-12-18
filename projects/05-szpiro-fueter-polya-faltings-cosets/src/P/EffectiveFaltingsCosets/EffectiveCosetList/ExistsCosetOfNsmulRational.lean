@@ -59,7 +59,7 @@ theorem algOfSizeEmptyElim {K τ : Type} [CommRing K] {g : ℕ} (y : τ → K) {
   rw [aeval_rename]
   exact hz
 
-theorem yLeAdd_2 {y f r1 c1 s S₁ f₁ c2 D₁ c3Impl L ofNatCond : ℝ} (hy : y ≤ f * (r1 * (c1 * (1 + s)))) (rEqZero : 0 ≤ f)
+theorem yLeAdd_2 {y f r1 c1 s S₁ f₁ c2 D₁ c3Impl L ofNatCond : ℝ} (hy : y ≤ f * (r1 * (c1 * (1 + s)))) (argumentInProof_438 : 0 ≤ f)
     (hf : f ≤ ofNatCond) (hr1 : 0 ≤ r1) (hc1 : 0 ≤ c1) (hs0 : 0 ≤ s) (hs : s * f₁ ≤ S₁) (hf₁ : 1 ≤ f₁)
     (hS₁ : S₁ ≤ c2 * (1 + D₁)) (hc2Impl : 0 ≤ c2) (hPowBound_73 : D₁ ≤ c3Impl * L) (hL : 1 ≤ L) :
     y ≤ ofNatCond * (r1 * (c1 * (1 + c2 * (1 + c3Impl)))) * L := by
@@ -73,13 +73,13 @@ theorem yLeAdd_2 {y f r1 c1 s S₁ f₁ c2 D₁ c3Impl L ofNatCond : ℝ} (hy : 
     have h6Impl : 0 ≤ r1 * (c1 * (1 + s)) := by positivity
     calc f * (r1 * (c1 * (1 + s))) ≤ ofNatCond * (r1 * (c1 * (1 + s))) := mul_le_mul_of_nonneg_right hf h6Impl
       _ ≤ ofNatCond * (r1 * (c1 * ((1 + c2 * (1 + c3Impl)) * L))) := by
-        have hc4Impl : 0 ≤ ofNatCond := rEqZero.trans hf
+        have hc4Impl : 0 ≤ ofNatCond := argumentInProof_438.trans hf
         gcongr
   calc y ≤ _ := hy.trans h5
     _ = ofNatCond * (r1 * (c1 * (1 + c2 * (1 + c3Impl)))) * L := by ring
 
 set_option maxHeartbeats 1000000 in
-theorem exists_coset_of_nsmul_rational {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (hJ' : ClosedConditionDimCondition 1 G' G'') (hT : BallEtaleSizedIteratesData G)
+theorem exists_coset_of_nsmul_rational {G G' G'' : ℕ → ℕ} (hJImpl : JumpLift 1 G G') (hJ' : JumpLift 1 G' G'') (hT : BallEtaleSizedIteratesData G)
     (logMax_19 : CharZeroCardCondition_2 G G') (hBallMembership_3 : PointCondition_2 G) (submoduleFrame_2 : PointCardCondition G) (hFE : CharZeroIsAlgClosedCondition_62 G)
     (primeCondition_23 : CharZeroIsAlgClosedCondition_90 G) (mDifferentiableAt : CharZeroIsAlgClosedCondition_31 G) (hTSubsetIcc : PointSupportMatrixCondition G) (hTsubH : CharZeroLamCondition G)
     (hASImpl : NumberFieldIntermediateField_6 G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k} (hS : S.GenCardCondition g θ) (hΛ : ∀ b, S.ω.Λ b = ∅)
@@ -93,7 +93,7 @@ theorem exists_coset_of_nsmul_rational {G G' G'' : ℕ → ℕ} (hJImpl : Closed
         P - Q ∈ H ∧ (∀ b ∈ H, (Q + b).subringInProof_3 σ) ∧ finrank F F' ≤ G'' (g + finrank ℚ F) ∧
         logHeight y ≤ G'' (g + finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|) := by
   classical
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   obtain ⟨hlt, -, -, hiterImpl, hsum, -⟩ := iterateSuccPos G hG
   set d := finrank ℚ F with vecMulVecInProof_2
   obtain ⟨o, x, hx, hPx⟩ := LogForms.Point.existsPointSmul S.homogeneous P
@@ -402,12 +402,12 @@ theorem exists_coset_of_nsmul_rational {G G' G'' : ℕ → ℕ} (hJImpl : Closed
     have h := aevalDFunLikeGt A' φ' Ψ.η hFIdentityExistsSubalgebra (MvPolynomial.map (algebraMap S.k S.E) q)
       (by rw [aeval_map_algebraMap]; exact hq)
     rwa [aeval_map_algebraMap] at h
-  have hMulEqZero_10 : e o = 1 := by
+  have argumentInProof_414 : e o = 1 := by
     have h := hAevalIdentity_86 (X o - 1) (by simp [Ψ.hasImpl.1.2.1])
     simpa [sub_eq_zero] using h
   obtain ⟨Q, hQ⟩ : ∃ Q : S.G.Point S.E, Q.SrcCompatAevalIffTgtData e :=
     LogForms.Point.existsPoint (ω := S.ω) S.homogeneous (fun i => hAevalIdentity_86 _ (Ψ.hasImpl.1.2.2 i))
-      ⟨o, Ψ.hasImpl.1.1, by rw [hMulEqZero_10]; exact one_ne_zero⟩
+      ⟨o, Ψ.hasImpl.1.1, by rw [argumentInProof_414]; exact one_ne_zero⟩
   have hByIdentity_532 : P.SrcCompatAevalIffTgtData fun l => φ' ⟨ξ l, hHsucc_6 l⟩ := by
     convert hPx using 1
     exact funext hFIdentityIdentity_2

@@ -110,7 +110,7 @@ theorem differentialEqAevalAeval (colLeSpan : ContainsSpecialLinearCardCondition
   rw [IntegralExpansions.aevalIdentity_281 m j P dg] at z ⊢
   have n1 : mulIdentity (monoMvPolynomial G' b) (F R) 1 := ⟨(J.sBound_6 G R).trans (J.ackBoundAIdentityLe (J.submoduleCompletion_2 G) R)⟩
   have n2Impl : mulIdentity (monoMvPolynomial G' b) ((A 70)^[F R + 1] (F R + 1)) 3 := ⟨(((J.submoduleCompletion_2 G).mono.le_iterate_of_le (fun R => powBoundInProof_5 G (by decide) R) _ _).trans
-    (J.ackBound_7 (J.submoduleCompletion_2 G) (J.idLeG (J.submoduleCompletion_2 G) _) _)).trans ((G'.mono (subgroupEquivEval (monoMvPolynomial G' b) _ 2)).trans ((monoMvPolynomial G' b).succImpl 2).ge)⟩
+    (J.ackBound_7 (J.submoduleCompletion_2 G) (J.idLeG (J.submoduleCompletion_2 G) _) _)).trans ((G'.mono (le_seq_of_le (monoMvPolynomial G' b) _ 2)).trans ((monoMvPolynomial G' b).succImpl 2).ge)⟩
   refine (evalIdentity_19 m _ _).symm.trans ((subringEqOne colLeSpan coeffEqSign (arithmeticActionIdentity_3 m o) (B := fun ρ => {w | ∃ t : List T.G, t.length ≤ ρ * (R ^ R + 1) ∧ (∀ s ∈ t, s ∈ E) ∧
     w = inlEqPow m (t.prod • x)}) (O := {inlEqPow m (g • x)}) ?_ ?_ ⟨_, [], Nat.zero_le _, by simp, rfl⟩ (R := F R + 1) (b.trans (by omega))
     (a.2.1.trans_lt (by omega)) (K.P.eqvAddSubmonoid (R := F R) ?_ (Nat.le_succ _)) le_rfl rfl).2 _
@@ -132,7 +132,7 @@ theorem differentialEqAevalAeval (colLeSpan : ContainsSpecialLinearCardCondition
     obtain ⟨y', rfl⟩ := grImpl T m R a m.κ _ a.2.1 (s g h).2 _ _ _ p e ⟨y, Prod.ext rfl (funext fun i => mulIdentity_171 g y _)⟩
     exact ⟨g, h, y', rfl, funext fun i => mulIdentity_171 g y' _⟩
   rintro _ ⟨t, t1, t2, rfl⟩
-  exact (evalIdentity_19 m _ _).trans (z t (t1.trans (subgroupEquivEval (monoMvPolynomial G' b) _ 99)) t2)
+  exact (evalIdentity_19 m _ _).trans (z t (t1.trans (le_seq_of_le (monoMvPolynomial G' b) _ 99)) t2)
 
 end CardCondition_7
 end PureShimuraBounds.M

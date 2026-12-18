@@ -60,7 +60,7 @@ lemma coeffLeLog_4 {p q : F[X]} {d : ℕ} {h k : ℝ} (hp : p.natDegree ≤ d)
       (lt_of_le_of_lt (natDegree_mul_le.trans (add_le_add hp hq)) (by omega))]
     exact valueNonpos_31.trans hR
 
-lemma repIdentity_2 (hG : ValuationCondition G) {t y : K} {g : ℕ} {H : ℝ} (hH : 0 ≤ H) {a b : K}
+lemma repIdentity_2 (hG : IsGrowthFunction G) {t y : K} {g : ℕ} {H : ℝ} (hH : 0 ≤ H) {a b : K}
     (ha : InlCondition F t y g H a) (hb : InlCondition F t y g H b) : InlCondition F t y (G g) (G g * (1 + H)) (a + b) := by
   obtain ⟨A₁, B₁, hB₁, hA₁, hNatDegreeMulLe_4, coeffInProof_67, hNatDegreeMulLe_2, he₁⟩ := ha
   obtain ⟨A₂, B₂, hB₂, hA₂, hNatDegreeMulLe, coeffInProof_66, hNatDegreeMulLe_3, he₂⟩ := hb
@@ -116,7 +116,7 @@ lemma coeffLeLog_3 {A₁ A₂ : F[X][X]} {g : ℕ} {H : ℝ} (hA₁ : DegreeLe A
     refine valueNonpos_31.trans ?_
     positivity
 
-lemma repIdentity (hG : ValuationCondition G) {t y : K} {g : ℕ} {H : ℝ} (hH : 0 ≤ H) {a b : K}
+lemma repIdentity (hG : IsGrowthFunction G) {t y : K} {g : ℕ} {H : ℝ} (hH : 0 ≤ H) {a b : K}
     (ha : InlCondition F t y g H a) (hb : InlCondition F t y g H b) : InlCondition F t y (G g) (G g * (1 + H)) (a * b) := by
   obtain ⟨A₁, B₁, hB₁, hA₁, hNatDegreeMulLe_4, coeffInProof_67, hNatDegreeMulLe_2, he₁⟩ := ha
   obtain ⟨A₂, B₂, hB₂, hA₂, hNatDegreeMulLe, coeffInProof_66, hNatDegreeMulLe_3, he₂⟩ := hb
@@ -149,7 +149,7 @@ lemma repIdentity (hG : ValuationCondition G) {t y : K} {g : ℕ} {H : ℝ} (hH 
     simp only [map_mul]
     ring
 
-lemma leTransPowLePowRight {G : ℕ → ℕ} (hG : ValuationCondition G) {B : F[X]} {V : F[X][X]}
+lemma leTransPowLePowRight {G : ℕ → ℕ} (hG : IsGrowthFunction G) {B : F[X]} {V : F[X][X]}
     {g c : ℕ} {H : ℝ} (hH : 0 ≤ H) (hgcImpl : g ≤ c) (hBd : B.natDegree ≤ g)
     (coeffInProof_57 : ∀ j, ht (B.coeff j) ≤ H) (hV : SizePolyCentreClassesData V c (c * (1 + H))) :
     SizePolyCentreClassesData (C B * V) (G c) (G c * (1 + H)) := by
@@ -185,11 +185,11 @@ lemma leTransPowLePowRight {G : ℕ → ℕ} (hG : ValuationCondition G) {B : F[
       refine (add_le_add le_rfl (Finset.sum_le_sum fun x _ => htermImpl x)).trans ?_
       rw [Finset.sum_const, Finset.Nat.card_antidiagonal, nsmul_eq_mul]
       have hj1 : ((j + 1 : ℕ) : ℝ) ≤ 2 * c + 1 := by exact_mod_cast (by omega : j + 1 ≤ 2 * c + 1)
-      have differentiableOnEqExp : Real.log ((j + 1 : ℕ) : ℝ) ≤ (j + 1 : ℕ) := by
+      have argumentInProof_397 : Real.log ((j + 1 : ℕ) : ℝ) ≤ (j + 1 : ℕ) := by
         have := Real.log_le_sub_one_of_pos (x := ((j + 1 : ℕ) : ℝ)) (by positivity)
         linarith
       have hClogEqBy : ((2 * c + 1 : ℕ) : ℝ) * ((c + 2 : ℕ) : ℝ) ≤ G c := by exact_mod_cast hpowImpl
-      push_cast at hClogEqBy hj1 differentiableOnEqExp ⊢
+      push_cast at hClogEqBy hj1 argumentInProof_397 ⊢
       have hc : (0 : ℝ) ≤ c := by positivity
       have e1 : Real.log (↑j + 1) + (↑j + 1) * (H + ↑c * (1 + H)) ≤
           (↑j + 1) * ((1 + c) * (1 + H)) := by nlinarith
@@ -204,7 +204,7 @@ lemma leTransPowLePowRight {G : ℕ → ℕ} (hG : ValuationCondition G) {B : F[
         mul_le_mul_of_nonneg_right hClogEqBy (by linarith)
       linarith
 
-lemma repIdentity_6 (hG : ValuationCondition G) {P : F[X][X]} {t y : K} {g : ℕ} {H : ℝ} (hM : IsModel P t y)
+lemma repIdentity_6 (hG : IsGrowthFunction G) {P : F[X][X]} {t y : K} {g : ℕ} {H : ℝ} (hM : IsModel P t y)
     (hP : DegreeLe P g) (coeffInProof_61 : height P ≤ H) {a : K} (ha : InlCondition F t y g H a) :
     InlCondition F t y (G^[4] g) (G^[4] g * (1 + H)) a⁻¹ := by
   have hH : 0 ≤ H := (heightNonneg_3 P 0 0).1.trans coeffInProof_61
@@ -343,7 +343,7 @@ lemma derivativeLog_2 {B : F[X]} {d : ℕ} {h : ℝ} (hB : B.natDegree ≤ d)
   rw [coeff_derivative]
   exact addLeLog_28 (hh (j + 1)) h0 fun hj => coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt hB hj)
 
-lemma monoLog (hG : ValuationCondition G) {X : F[X][X]} {g : ℕ} {H : ℝ} (hH : 0 ≤ H)
+lemma monoLog (hG : IsGrowthFunction G) {X : F[X][X]} {g : ℕ} {H : ℝ} (hH : 0 ≤ H)
     (hX : SizePolyCentreClassesData X g (Real.log (g + 1) + H)) : SizePolyCentreClassesData X (G^[1] g) (G^[1] g * (1 + H)) := by
   have h1 : g + 1 ≤ G^[1] g := by simpa using (iterateSuccPos G hG).1 g
   have h1r : (g : ℝ) + 1 ≤ G^[1] g := by exact_mod_cast h1
@@ -353,7 +353,7 @@ lemma monoLog (hG : ValuationCondition G) {X : F[X][X]} {g : ℕ} {H : ℝ} (hH 
   nlinarith [mul_nonneg (sub_nonneg.2 h1r) (by linarith : (0 : ℝ) ≤ 1 + H),
     mul_nonneg (Nat.cast_nonneg g : (0 : ℝ) ≤ g) hH]
 
-lemma leRflMono_2 (hG : ValuationCondition G) {X : F[X][X]} {g k k' : ℕ} {H : ℝ} (hH : 0 ≤ H)
+lemma leRflMono_2 (hG : IsGrowthFunction G) {X : F[X][X]} {g k k' : ℕ} {H : ℝ} (hH : 0 ≤ H)
     (hk : k ≤ k') (hX : SizePolyCentreClassesData X (G^[k] g) (G^[k] g * (1 + H))) :
     SizePolyCentreClassesData X (G^[k'] g) (G^[k'] g * (1 + H)) := by
   have hm : G^[k] g ≤ G^[k'] g := (iterateSuccPos G hG).2.2.2.1 k k' g g hk le_rfl
@@ -361,7 +361,7 @@ lemma leRflMono_2 (hG : ValuationCondition G) {X : F[X][X]} {g k k' : ℕ} {H : 
   have : (G^[k] g : ℝ) ≤ G^[k'] g := by exact_mod_cast hm
   exact mul_le_mul_of_nonneg_right this (by linarith)
 
-lemma leRflIterateSuccApply (hG : ValuationCondition G) {X : F[X][X]} {g k j : ℕ} {H : ℝ} (hH : 0 ≤ H)
+lemma leRflIterateSuccApply (hG : IsGrowthFunction G) {X : F[X][X]} {g k j : ℕ} {H : ℝ} (hH : 0 ≤ H)
     (hkj : k < j) (hX : SizePolyCentreClassesData X (G^[j] g) (G^[j] g * (1 + G^[k] g * (1 + H)))) :
     SizePolyCentreClassesData X (G^[j + 1] g) (G^[j + 1] g * (1 + H)) := by
   have fromBlocksIdentity := iterateSuccPos G hG
@@ -383,7 +383,7 @@ lemma leRflIterateSuccApply (hG : ValuationCondition G) {X : F[X][X]} {g k j : �
     _ ≤ G^[j] g * (G^[j] g * (1 + H)) := by gcongr
     _ ≤ G^[j + 1] g * (1 + H) := by rw [← mul_assoc]; gcongr
 
-lemma iterateSuccApplyLtSuccSelf (hG : ValuationCondition G) {X Y : F[X][X]} {g k : ℕ} {H : ℝ} (hH : 0 ≤ H)
+lemma iterateSuccApplyLtSuccSelf (hG : IsGrowthFunction G) {X Y : F[X][X]} {g k : ℕ} {H : ℝ} (hH : 0 ≤ H)
     (hX : SizePolyCentreClassesData X (G^[k] g) (G^[k] g * (1 + H))) (hY : SizePolyCentreClassesData Y (G^[k] g) (G^[k] g * (1 + H))) :
     SizePolyCentreClassesData (X * Y) (G^[k + 2] g) (G^[k + 2] g * (1 + H)) := by
   have h0 : (0 : ℝ) ≤ G^[k] g * (1 + H) := by positivity
@@ -391,7 +391,7 @@ lemma iterateSuccApplyLtSuccSelf (hG : ValuationCondition G) {X Y : F[X][X]} {g 
   rw [← Function.iterate_succ_apply' G k g] at this
   exact leRflIterateSuccApply hG hH (Nat.lt_succ_self k) this
 
-lemma iterateSuccApplyLtSuccSelf_2 (hG : ValuationCondition G) {X Y : F[X][X]} {g k : ℕ} {H : ℝ} (hH : 0 ≤ H)
+lemma iterateSuccApplyLtSuccSelf_2 (hG : IsGrowthFunction G) {X Y : F[X][X]} {g k : ℕ} {H : ℝ} (hH : 0 ≤ H)
     (hX : SizePolyCentreClassesData X (G^[k] g) (G^[k] g * (1 + H))) (hY : SizePolyCentreClassesData Y (G^[k] g) (G^[k] g * (1 + H))) :
     SizePolyCentreClassesData (X + Y) (G^[k + 2] g) (G^[k + 2] g * (1 + H)) := by
   have h0 : (0 : ℝ) ≤ G^[k] g * (1 + H) := by positivity
@@ -399,7 +399,7 @@ lemma iterateSuccApplyLtSuccSelf_2 (hG : ValuationCondition G) {X Y : F[X][X]} {
   rw [← Function.iterate_succ_apply' G k g] at this
   exact leRflIterateSuccApply hG hH (Nat.lt_succ_self k) this
 
-lemma inlCondition_13 (hG : ValuationCondition G) {P : F[X][X]} {t y : K} {g : ℕ} {H : ℝ} (hM : IsModel P t y)
+lemma inlCondition_13 (hG : IsGrowthFunction G) {P : F[X][X]} {t y : K} {g : ℕ} {H : ℝ} (hM : IsModel P t y)
     (hP : DegreeLe P g) (coeffInProof_61 : height P ≤ H) {D : Derivation F K K} (hD : D t = 1) {a : K}
     (ha : InlCondition F t y g H a) : InlCondition F t y (G^[12] g) (G^[12] g * (1 + H)) (D a) := by
   obtain ⟨A, B, hB, gam_3, hBd, coeffInProof_56, coeffInProof_57, he⟩ := ha
@@ -407,7 +407,7 @@ lemma inlCondition_13 (hG : ValuationCondition G) {P : F[X][X]} {t y : K} {g : �
   have hPs : SizePolyCentreClassesData P g H := ⟨hP, fun i j => (heightNonneg_3 P i j).2.trans coeffInProof_61⟩
   have hAs : SizePolyCentreClassesData A g H := ⟨gam_3, coeffInProof_56⟩
   have hBs : SizePolyCentreClassesData (C B) g H := natDegreeCZeroLe hBd coeffInProof_57 hH
-  have differentiableOnEqExp : 0 ≤ Real.log ((g : ℝ) + 1) :=
+  have argumentInProof_397 : 0 ≤ Real.log ((g : ℝ) + 1) :=
     Real.log_nonneg (by linarith [(g.cast_nonneg : (0 : ℝ) ≤ g)])
   have base : ∀ {X : F[X][X]}, SizePolyCentreClassesData X g H → SizePolyCentreClassesData X (G^[1] g) (G^[1] g * (1 + H)) :=
     fun hX => monoLog hG hH (hX.mono le_rfl (by linarith))

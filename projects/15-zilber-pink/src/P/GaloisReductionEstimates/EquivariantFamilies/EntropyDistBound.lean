@@ -30,7 +30,7 @@ theorem distBound_17 (x y y' : W.M.F) : dist (x ⊞₂ y) (x ⊞₂ y') ≤ dist
   simpa using distBound x y x y'
 theorem distBound_18 (x x' y : W.M.F) : dist (x ⊞₂ y) (x' ⊞₂ y) ≤ dist x x' := by
   simpa using distBound x y x' y
-theorem spanLeCard (x y : W.M.F) : radius (x ⊞₂ y) ≤ radius x + radius y := by
+theorem radius_box_le_add (x y : W.M.F) : radius (x ⊞₂ y) ≤ radius x + radius y := by
   simpa [radius] using distBound x y 0 0
 theorem mulActionFixedPoints_2 (Z : MixedSampleSpace → Γ) : IsCompleteCAT0.IsClosedConvexNonempty {y : W.M.F | IsFixedByStabilizer Z y} :=
   (submoduleMatrixIsClosed Z).1.projIdentitySmul (submoduleMatrixIsClosed Z).2

@@ -248,7 +248,7 @@ theorem existsSubgroupEquivSubmodule {A : SubmoduleMaskElimMaskData} {n : ℕ} {
     (z : 𝒜 → ℝ) (k : σ' → 𝒜 → ℤ) (Z : 𝒜 → submoduleInProof_16) (V : Fin N × σ' → submoduleInProof_16)
     (elimInProof_171 : LocMeasureCondition (Sum.elim Z V) (Sum.elim z fun _ => L.x) 0) (hσ' : Fintype.card σ' ≤ L.U)
     (hk : ∀ β l, |(k β l : ℝ)| * Real.exp (3 * L.x) ≤ Real.exp (z l)) (i : Fin N) :
-    ∃ g : subgroupEquiv, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (shift k i) (Sum.elim Z V))
+    ∃ g : mixedRenamingGroup, subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (shift k i) (Sum.elim Z V))
       (2 * (Fintype.card (𝒜 ⊕ Fin N × σ') : ℝ) * Real.exp (-L.x)) := by
   classical
   have hCardEqBy_63 : (Fintype.card σ' : ℝ) ≤ Real.exp L.x := by
@@ -296,7 +296,7 @@ theorem elimInlInr (typCondition_2 : TypCondition_2) (lamInProof_85 : SubmoduleD
     [Fintype σ'] [DecidableEq σ'] {N : ℕ} {Z : 𝒜 → submoduleInProof_16} (hZImpl : ∀ l, ResidueGeometry.Loc (Z l))
     (V : Fin N × σ' → submoduleInProof_16) (w : σ → 𝒜 → A.idealMvPowerSeries) (w' : σ' → 𝒜 → A.idealMvPowerSeries) (k : σ' → 𝒜 → ℤ)
     (hkerImpl : ∀ α β, natDegreeIdentity w α (k β) = 0) (a : (σ ⊕ σ') × Fin n → ℝ≥0) (y : A.M.F) (e p p' : ℝ)
-    (i : Fin N) (g : subgroupEquiv) (hrep : S.MatrixConditionZModCondition P Z (Sum.elim w w') a y e p)
+    (i : Fin N) (g : mixedRenamingGroup) (hrep : S.MatrixConditionZModCondition P Z (Sum.elim w w') a y e p)
     (hu : IsUnit (P.2 (Matrix.of fun β β' => natDegreeIdentity w' β (k β')).det))
     (hoff : subalgebraMvPolynomial (submoduleInProof_21 g Z) (eNNRealIdentity (shift k i) (Sum.elim Z V)) p') :
     S.MatrixConditionZModCondition P (Sum.elim Z V) (inlInr_103 w w' k) (inlInr_93 a i) (g • y) e (p - p') := by

@@ -382,7 +382,7 @@ def valuationSubringInProof_29 (hϖ : Irreducible ϖ) (hι : Function.Injective 
     have E : j f * ((algebraMap F F⸨X⸩ ϖ.1) ^ k * d') = (algebraMap F F⸨X⸩ ϖ.1) ^ l * b' := by
       rw [← hSubtypeIdentity_3, ← eb', add_comm m₂ m₁, map_mul]
       ring
-    rcases le_or_gt k l with existsDenCast | existsDenCast
+    rcases le_or_gt k l with argumentInProof_398 | argumentInProof_398
     · obtain ⟨t, rfl⟩ : ∃ t, l = k + t := ⟨l - k, by omega⟩
       refine Or.inl ⟨ϖ.1 ^ t • b', d', cardEqPow hB _ (finrankEqSubmodule _) hb', hd', hHdIdentity, ?_⟩
       rw [algebraMapIdentity_303, map_pow]

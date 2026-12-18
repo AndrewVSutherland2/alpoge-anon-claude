@@ -76,7 +76,7 @@ theorem linearIndependentMemSubmodule (lt : ‖(p : C)‖ < 1) (hK : ∀ a ∈ K
       rw [show Lagrange.nodal (Finset.univ.erase 1) Y = (Lagrange.nodal (Finset.univ.erase 1) fun c => (⟨Y c, YT c⟩ : T)).map
         T.subtype by simp [Lagrange.nodal, Polynomial.map_prod], Polynomial.coeff_map]
       exact Subtype.property _
-    · exact ⟨pow_mem fractionRingSubring _, (derivIdealSheafIterate_pow_le y1Impl _).trans p1.le⟩
+    · exact ⟨pow_mem fractionRingSubring _, (norm_pow_le_one y1Impl _).trans p1.le⟩
   · simp only [map_pow, div_mul_eq_mul_div, ← Finset.sum_div]
     rw [Fin.sum_univ_eq_sum_range fun i => (Lagrange.nodal (Finset.univ.erase 1) Y).coeff i * h.1 y ^ i,
       ← Polynomial.eval_eq_sum_range' (by rw [Lagrange.natDegree_nodal, cd]; exact d.lt_succ_self)]

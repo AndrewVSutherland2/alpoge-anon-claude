@@ -104,12 +104,12 @@ theorem aevalIdentityIdentity_6 (m : Fin k) : F.E.g m = !![1, -(F.node m : ℚ);
   fin_cases i <;> fin_cases j <;> simp [ArtinLSeries.NodeInterpolation.zMod_9, intMatrixCast]
 
 theorem matrixBound_234 (𝔟 : SaturatedFamily A.M) (b e : ℕ) (m : Fin k) :
-    (𝔟.b e).map (intMatrixCast ℚ (matrixInProof_304 (F.node m) b e)) ≤ 𝔟.supportMemIdeal (F.E.g m) b := by
+    (𝔟.b e).map (intMatrixCast ℚ (matrixInProof_304 (F.node m) b e)) ≤ 𝔟.truncComap (F.E.g m) b := by
   rw [matrixIdentity_409, ← aevalIdentityIdentity_6 F m, matrixInProof_66, ← SubmoduleSystem.Sub.hIdentity]
   have hu : IsUnit (symPowMatrix (F.E.g m) e).det :=
     isUnit_iff_ne_zero.mpr (BinaryForms.ValInjValAddNatTheory.matrixNeZero_2 (F.E.det m) e)
   rw [SubmoduleSystem.Sub.comapIdentity (Matrix.nonsing_inv_mul _ hu) (Matrix.mul_nonsing_inv _ hu)]
-  unfold SaturatedFamily.supportMemIdeal
+  unfold SaturatedFamily.truncComap
   exact le_iSup (fun e => ((𝔟.b e).comap (symPowMatrix (F.E.g m) e)).map (trunc ℚ b e)) e
 
 end SumAntidiagonalEqSumRangeSuccCoeffTheory

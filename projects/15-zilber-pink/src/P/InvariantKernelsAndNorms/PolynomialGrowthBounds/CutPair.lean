@@ -12,7 +12,7 @@ open FixedLocusForms.TraceFormEmbeddings hiding M
 
 theorem algebraMapMemEval {D H : Dt} {m : ℕ} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ}
     {φ : Matrix (Fin D.n) (Fin H.n) ℚ} {c : MatrixMvPolynomialCondition D.n ℝ} (p : Pair D m ρ ψ a z t e) (u : MatrixMulApplyCondition H D φ c) (inj : Function.Injective (continuousLinearMapProj_2 ρ))
-    {q N : ℕ} (inlInr_2 : 0 < N) (mvPolynomialInProof_5 : 2 * m < q) (dq : ∀ k, q • up ℝ (ρ k) ∈ Λ m) (derivationMvPolynomial : (isKillingDistinct D.L ℤ).det ∣ q) (morSubalgebraEndGt : ∀ x ∈ Λ m, q • ringHomEqSupport ψ x ∈ Λ m)
+    {q N : ℕ} (inlInr_2 : 0 < N) (mvPolynomialInProof_5 : 2 * m < q) (dq : ∀ k, q • up ℝ (ρ k) ∈ Λ m) (derivationMvPolynomial : (killingMatrix D.L ℤ).det ∣ q) (morSubalgebraEndGt : ∀ x ∈ Λ m, q • ringHomEqSupport ψ x ∈ Λ m)
     {L : FlipCondition D.n ℝ} (hL : MvPolynomialIsHomogeneousCondition D.L L) (instNoIndexOfNat : L * L = 1) {E F g w G v : FlipCondition m ℝ} (cr : ∀ v, L *ᵥ v = v ↔ Commute E (continuousLinearMapProj_2 ρ v)) (aE : Commute E (matrixInProof_6 a))
     (e1 : E * E = E) (e2 : ringHomEqSupport ψ E = E) (e3Impl : q • E ∈ Λ m) (primePadicAlgCl_2 : E * F = F) (fa : ∀ v, continuousLinearMapProj_2 ρ (matrixInProof_4 φ *ᵥ v) * F = 0 → v = 0) {x x' : MatrixMvPolynomialCondition H.n ℝ}
     (hx : x ∈ H.X ∧ matrixInProof_4 φ *ᵥ x + c ∈ W.subgroupRingAut D L) (hx' : x' ∈ H.X ∧ matrixInProof_4 φ *ᵥ x' + c ∈ W.subgroupRingAut D L) (psImpl : matrixInProof_9 ψ (Jy ρ z (matrixInProof_4 φ *ᵥ x + c)))
@@ -165,7 +165,7 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
   obtain ⟨baseInProof_2, phiInProof_2, hDistB⟩ := totalDegreeEqElim (denIdentity polynomialDerivative_8 (denIdentity hAlgebraicIndependentEqOfComp.2.2 hToBlocks.1))
   have aevalEqZero : m ≤ m₀ * n := (Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero fun z => d₀.cut.existsMvPolynomialIdeal.1.1 (funext fun i =>
     (Fin.cast z i).elim0))).trans (hm.trans_le (Nat.mul_le_mul_left _ hn))
-  have aclInProof : 0 < (isKillingDistinct D.L ℤ).det.natAbs ∧ (isKillingDistinct D.L ℤ).det.natAbs ≤ X := ⟨Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem (by
+  have aclInProof : 0 < (killingMatrix D.L ℤ).det.natAbs ∧ (killingMatrix D.L ℤ).det.natAbs ≤ X := ⟨Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem (by
     rw [matrixInProof_58, ← Int.cast_det, z, Int.cast_zero]), by have := R.cut.2.2.1; rw [Int.abs_eq_natAbs] at this; exact_mod_cast this⟩
   obtain ⟨q, q0, q1Impl, natDegreeBound⟩ := elimPos_8 hn aevalEqZero c.factorial_pos hValuePos_49 b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow phiInProof phiInProof_2 aclInProof
   have finsuppAntidiagIffDegree : ∀ {x : FlipCondition m ℝ} {r k}, k ≠ 0 → r • x ∈ Λ m → r ^ k • x ∈ Λ m := fun {x r k} mvPolynomialInProof w => by
@@ -197,7 +197,7 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
   replace morSubalgebraEndGt := fun x w => finsuppAntidiagIffDegree c0.ne' (morSubalgebraEndGt x w)
   replace dq := fun k => finsuppAntidiagIffDegree c0.ne' (finsuppAntidiagIffDegree two_ne_zero (dq k))
   have contDiffAtInProof := finsuppAntidiagIffDegree c0.ne' (finsuppAntidiagIffDegree two_ne_zero (isHomogeneousDvdCastRingHom (powMemAddSubmonoid q (natDegreeBound (.inr 2)))))
-  have derivationMvPolynomial : (isKillingDistinct D.L ℤ).det ∣ ((q ^ 2) ^ c : ℕ) := Int.natAbs_dvd.1 (Int.natCast_dvd_natCast.2 (((natDegreeBound (.inr 6)).pow two_ne_zero).pow c0.ne'))
+  have derivationMvPolynomial : (killingMatrix D.L ℤ).det ∣ ((q ^ 2) ^ c : ℕ) := Int.natAbs_dvd.1 (Int.natCast_dvd_natCast.2 (((natDegreeBound (.inr 6)).pow two_ne_zero).pow c0.ne'))
   generalize (q ^ 2) ^ c = Q at *
   obtain ⟨e1, e2, subalgebraMatrixGt⟩ := f.eeImpl
   obtain ⟨F, hF⟩ : ∃ F, up ℝ F = θ e₁ := (lam hCorePair).2.2.2.elim fun w r => ⟨(Q : ℚ)⁻¹ • w, by

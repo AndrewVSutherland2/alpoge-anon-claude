@@ -29,12 +29,12 @@ def finsuppSingle_17 (r : ℕ) : ℕ →₀ ℤ := ∑ l : Fin (r + 1), Finsupp.
 
 def finsuppSingle_19 (r : ℕ) : ℕ →₀ ℤ := ∑ l : Fin (r + 1), Finsupp.single (l : ℕ) (l : ℤ)
 
-def powBoundFinsuppSingle (r : ℕ) : MatrixZModCondition W.M := (X.powBoundInProof_16 (-finsuppSingle_19 r)).map hφ
+def powBoundFinsuppSingle (r : ℕ) : OppositeFiltrationPair W.M := (X.powBoundInProof_16 (-finsuppSingle_19 r)).map hφ
 
 namespace SingleSubHstartTheory
 
 theorem hcAnd_4 {L : Type} [CompleteRankLattice L] {x x' : ℕ → L2Filtration L} {y : L2Filtration L}
-    (h : ∃ c : ℝ, ∀ᶠ D in atTop, CondSuccCondition (x D) (x' D) (c / (p : ℝ) ^ D)) (h' : AtTopCondition_2 p x' y) :
+    (h : ∃ c : ℝ, ∀ᶠ D in atTop, ShiftClose (x D) (x' D) (c / (p : ℝ) ^ D)) (h' : AtTopCondition_2 p x' y) :
     AtTopCondition_2 p x y := by
   obtain ⟨c, hc⟩ := h
   obtain ⟨c', hc'⟩ := h'
@@ -60,13 +60,13 @@ theorem gamEncodeBound_4 {ξ : SubmoduleZModCarrier W (m + 1)} (hξ : LamGamCond
     · simp [Function.update_of_ne hk, encodeBound]
   rw [hZImpl] at hN
   have hNe : N = (X.nlImpl l).map hφ := by
-    apply MatrixZModCondition.ext
+    apply OppositeFiltrationPair.ext
     · rw [hupImpl, hsum]
       show _ = FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.nlImpl (l : ℕ)).up
       rw [X.aevalIdentityIdentity_2]
       exact (hX _ (Or.inl (Submodule.fg_span_singleton _))).symm
     · rw [hdn]
-      show _ = FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.nlImpl (l : ℕ)).totalDegreeIffEval
+      show _ = FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.nlImpl (l : ℕ)).down
       rw [X.submoduleIdentityPowBoundEq]
       exact (hX _ (Or.inr (filterUpwardsEventuallyNeAtTop _ _))).symm
   exact hNe ▸ hN
@@ -85,7 +85,7 @@ theorem subgroupSubGt_5 {ξ : SubmoduleZModCarrier W (m + 1)} (hξ : LamGamCondi
       simp [IsDenseLamTheory.matrixInProof_473]
     refine ⟨0, Filter.Eventually.of_forall fun D => ?_⟩
     simp only [IsDenseLamTheory.torInProof_4, map_one, one_smul, h0, zero_div]
-    exact CondSuccCondition.reflImpl _ le_rfl
+    exact ShiftClose.reflImpl _ le_rfl
   | succ j ih =>
     have hJNeR : j < r + 1 := by omega
     obtain ⟨c, hc⟩ := ih (by omega)
@@ -111,7 +111,7 @@ theorem subgroupSubGt_5 {ξ : SubmoduleZModCarrier W (m + 1)} (hξ : LamGamCondi
           IsDenseLamTheory.torInProof_4 (fun l => (X.nlImpl l).map hφ) p D (adjoinRoot D s) j := by
       simp [IsDenseLamTheory.torInProof_4, adjoinRoot, map_pow]
     rw [hdescInProof, map_mul, mul_smul]
-    exact CondSuccCondition.smul _ hD
+    exact ShiftClose.smul _ hD
 
 end SingleSubHstartTheory
 
@@ -137,17 +137,17 @@ theorem subgroupSubGt_2 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : Subrin
   obtain ⟨c₀, hc₀⟩ := IsDenseLamTheory.subgroupSubGt_3 X r hy (fun D => adjoinRoot D s)
   refine hcAnd_4 ⟨c₀, hc₀.mono fun D hD => ?_⟩ hchain
   have h1 := (isHomogeneousIff hφ).2 (hD ())
-  rw [isHomogeneousEqSubgroupSub, isHomogeneousEqSubgroupSub, hIsHomogeneousEqGam, map_inv, MatrixZModCondition.unitsEqTor _ hφ, IsDenseLamTheory.unitsEqTor_2 hφ, hstart] at h1
+  rw [isHomogeneousEqSubgroupSub, isHomogeneousEqSubgroupSub, hIsHomogeneousEqGam, map_inv, OppositeFiltrationPair.unitsEqTor _ hφ, IsDenseLamTheory.unitsEqTor_2 hφ, hstart] at h1
   rw [hstart]
   exact h1
 
 theorem coneGam_2 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : SubringLamCondition p (gam U) lam)
     (hX : ∀ N, ModulesCondition N → FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.ζ N) = S.wittVectorLow (gam U) lam ι N) :
-    (powBoundFinsuppSingle hφ (X := X) r).totalDegreeIffEval =
+    (powBoundFinsuppSingle hφ (X := X) r).down =
         coneAevalIdentity S (m + 1) (fun i => (i : ℕ) • ZeroFreeHalfPlane.Cone.coneInProof_2 (m + 1) (gam U)) (fun ω α => encodeBound ι r α ω) 0 ∧
-      (powBoundFinsuppSingle hφ (X := X) r).totalDegreeIffEval = coneRev_2 S (m + 1) (coneInProof_6 r (m + 1) (gam U)) (fun ω α => encodeBound ι r α ω) := by
-  have hdn : (powBoundFinsuppSingle hφ (X := X) r).totalDegreeIffEval = FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.powBoundInProof_16 (finsuppSingle_19 r)).up := by
-    show FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.powBoundInProof_16 (-finsuppSingle_19 r)).totalDegreeIffEval = _
+      (powBoundFinsuppSingle hφ (X := X) r).down = coneRev_2 S (m + 1) (coneInProof_6 r (m + 1) (gam U)) (fun ω α => encodeBound ι r α ω) := by
+  have hdn : (powBoundFinsuppSingle hφ (X := X) r).down = FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.powBoundInProof_16 (finsuppSingle_19 r)).up := by
+    show FiniteMassSubmoduleSystem.mapFiltration φ (hφ Unit) (X.powBoundInProof_16 (-finsuppSingle_19 r)).down = _
     rw [X.powBoundIdentity]
     rfl
   have hb : coneAevalIdentity S (m + 1) (fun i => (i : ℕ) • ZeroFreeHalfPlane.Cone.coneInProof_2 (m + 1) (gam U))

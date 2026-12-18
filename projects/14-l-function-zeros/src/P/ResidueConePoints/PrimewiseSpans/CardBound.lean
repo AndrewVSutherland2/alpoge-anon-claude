@@ -55,7 +55,7 @@ theorem logBound_31 {realInProof T β P u : ℝ} (hRealBound_5 : 100 ≤ realInP
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (by linarith) filterInProof_54.le) (sq_nonneg T)
       _ = 8 * (realInProof * β * T ^ 2) := by ring
   have hle : 1 + u ≤ 16 * realInProof * β * T ^ 2 := by linarith
-  have differentiableOnEqExp : Real.log (1 + u) ≤ Real.log (16 * realInProof * β * T ^ 2) :=
+  have argumentInProof_397 : Real.log (1 + u) ≤ Real.log (16 * realInProof * β * T ^ 2) :=
     Real.log_le_log (by linarith) hle
   have e : Real.log (16 * realInProof * β * T ^ 2) = Real.log (16 * realInProof) + Real.log β + 2 * Real.log T := by
     rw [Real.log_mul (mul_pos (mul_pos (by norm_num) hRealIdentity_8) filterInProof_54).ne' (pow_pos hT0Impl 2).ne',

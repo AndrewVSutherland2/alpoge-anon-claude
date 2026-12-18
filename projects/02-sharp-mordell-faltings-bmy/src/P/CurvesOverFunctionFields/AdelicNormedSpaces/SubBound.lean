@@ -37,13 +37,13 @@ theorem expIdentity_134 (hM : BothOffVData L t) {b : FieldPointAbsoluteValueStri
     rw [h, valueEqZero_57] at hw
     linarith
   have hp : (0 : ℝ) < b.1 w := by exact_mod_cast pos_iff_ne_zero.mpr h0
-  have differentiableOnEqExp : Real.log (b.1 w) = -b.mvPolynomialIdentity N := by
+  have argumentInProof_397 : Real.log (b.1 w) = -b.mvPolynomialIdentity N := by
     unfold logLeNatAbs at hw
     linarith
   refine ⟨pos_iff_ne_zero.mpr h0, ?_, ?_⟩
   · have : Real.log (b.1 w) < 0 := by linarith
     exact_mod_cast (Real.log_neg_iff hp).mp this
-  · rw [← differentiableOnEqExp, Real.exp_log hp]
+  · rw [← argumentInProof_397, Real.exp_log hp]
 
 theorem subBound_35 (hM : BothOffVData L t) {b : FieldPointAbsoluteValueStrictData L t} (hcol : ∀ c ∈ N.1, b.1 (σ c) = b.1 c) {w : Ω}
     (hw : logLeNatAbs (b.1 w) = b.mvPolynomialIdentity N) {c : Ω} (hc : c ∈ N.1) (hc1 : b.1 c ≤ 1) : b.1 (σ c - c) ≤ b.1 w := by

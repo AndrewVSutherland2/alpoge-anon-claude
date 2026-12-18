@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.GaussianModelRealization.GaussianModels.GramRead
-public import P.Framework.GaussianModelRealization.PartitionPaths.UniformDyadicSamples
+public import P.Framework.GaussianModelRealization.PartitionPaths.SymbolAssignment
 import P.Framework.GaussianModelRealization.PartitionPaths.ElimInr
 
 @[expose] public section
@@ -16,8 +16,8 @@ theorem elimInrEqZero_2 (I : Finset BinaryIndex) : partitionEntropy I (⊤ : Sam
   exact expect_eq_zero fun a _ => by simp [Setoid.top_def]
 
 open Classical in
-private theorem densStrictBound (Y : SamplePartition BinaryIndex) (a : MatrixAckData I) :
-    (0 : ℝ) < dens (univ.filter fun b : MatrixAckData I => Y (extendByZero I a) (extendByZero I b)) := by
+private theorem densStrictBound (Y : SamplePartition BinaryIndex) (a : SymbolAssignment I) :
+    (0 : ℝ) < dens (univ.filter fun b : SymbolAssignment I => Y (extendByZero I a) (extendByZero I b)) := by
   exact_mod_cast Nonempty.dens_pos ⟨a, mem_filter.2 ⟨mem_univ _, Y.iseqv.refl _⟩⟩
 
 private theorem valuationBoundGt (ω : SampleSpace BinaryIndex) : coordinatePartition I ω (extendByZero I fun n => ω n) :=
@@ -30,7 +30,7 @@ theorem univFilterLt {Y Y' : SamplePartition BinaryIndex} (hY : Y.IsSupportedOn 
     by_contra! H
     exact hn fun a b hab => H a b hab
   have F : ∀ {ω}, Y' ω (extendByZero I fun n => ω n) := (hY.trans hle) (valuationBoundGt _)
-  have sub (a : MatrixAckData I) : (univ.filter fun b : MatrixAckData I => Y (extendByZero I a) (extendByZero I b)) ⊆
+  have sub (a : SymbolAssignment I) : (univ.filter fun b : SymbolAssignment I => Y (extendByZero I a) (extendByZero I b)) ⊆
       univ.filter fun b => Y' (extendByZero I a) (extendByZero I b) :=
     fun b hb => mem_filter.2 ⟨mem_univ _, hle (mem_filter.1 hb).2⟩
   have ssImpl := (ssubset_iff_of_subset (sub fun n => ω n)).2 ⟨fun n => ω' n,
@@ -199,7 +199,7 @@ private theorem aLeB_43 {n : ℕ} (a b : Fin (n + 1))
   exacts [H j le_rfl, Fin.le_last a]
 
 open Classical in
-theorem PrimesPminLogPminData.univStrictBound (h : c.PrimesPminLogPminData x ξ) : RenamingCondition_2 x ((univ.image ξ).filter (0 < ·)) := by
+theorem PrimesPminLogPminData.univStrictBound (h : c.PrimesPminLogPminData x ξ) : JumpsWithin x ((univ.image ξ).filter (0 < ·)) := by
   refine ⟨fun e he => (mem_filter.1 he).2, fun s t hs hst hE => ?_⟩
   obtain ⟨m, hm, hi⟩ := h.eq s hs
   obtain ⟨m', hm', hi'⟩ := h.eq t (hs.trans_le hst)
@@ -210,7 +210,7 @@ theorem PrimesPminLogPminData.univStrictBound (h : c.PrimesPminLogPminData x ξ)
   rw [hm, hm', le_antisymm (aLeB_43 _ _ fun i => (iff i).2)
     (aLeB_43 _ _ fun i => (iff i).1)]
 
-theorem PrimesPminLogPminData.eMembership_2 (h : c.PrimesPminLogPminData x ξ) {E : Finset ℝ} (hE : RenamingCondition_2 x E) {i : Fin c.q}
+theorem PrimesPminLogPminData.eMembership_2 (h : c.PrimesPminLogPminData x ξ) {E : Finset ℝ} (hE : JumpsWithin x E) {i : Fin c.q}
     (hi : 0 < ξ i) : ξ i ∈ E := by
   by_contra hn
   have ev : ∀ᶠ t in 𝓝[>] ξ i, ξ i < t ∧ ∀ e ∈ E, e < ξ i ∨ t ≤ e := by

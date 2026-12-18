@@ -179,12 +179,12 @@ theorem ofFiniteSubmodule (f : Nat.Primes → ℝ) (h0 : ∀ p, 0 ≤ f p) {B δ
   have := Fintype.ofFinite (submoduleInProof_12 C₀ J)
   have hB0 : 0 ≤ B := by simpa using h ∅
   have hM : 0 ≤ ε * instProperSpaceMatrix C₀ J := nonneg_of_mul_nonneg_right (a := δ) (by linarith) hδ
-  have differentiableOnEqExp : ∀ p : Nat.Primes, 1 ≤ 2 * Real.log (p : ℕ) := fun p => by
+  have argumentInProof_397 : ∀ p : Nat.Primes, 1 ≤ 2 * Real.log (p : ℕ) := fun p => by
     have : Real.log 2 ≤ Real.log (p : ℕ) := Real.log_le_log two_pos (by exact_mod_cast p.2.two_le)
     linarith [Real.log_two_gt_d9]
   have hsum : ∑ p : submoduleInProof_12 C₀ J, f p.1 ≤ δ * (ε * instProperSpaceMatrix C₀ J) :=
     calc ∑ p : submoduleInProof_12 C₀ J, f p.1 ≤ ∑ p : submoduleInProof_12 C₀ J, 2 * (f p.1 * Real.log (p.1 : ℕ)) :=
-          Finset.sum_le_sum fun p _ => by nlinarith [h0 p.1, differentiableOnEqExp p.1]
+          Finset.sum_le_sum fun p _ => by nlinarith [h0 p.1, argumentInProof_397 p.1]
       _ = 2 * ∑ q ∈ Finset.univ.image fun p : submoduleInProof_12 C₀ J => p.1, f q * Real.log (q : ℕ) := by
           rw [← Finset.mul_sum]
           exact congrArg _ (Finset.sum_image (f := fun q : Nat.Primes => f q * Real.log (q : ℕ))

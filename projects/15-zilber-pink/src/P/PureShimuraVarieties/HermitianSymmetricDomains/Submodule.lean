@@ -168,12 +168,12 @@ theorem valueEqZero_577 (G : CentralInSubalgebraContainingCentralizer D U t y) (
         rw [G.2.2.2.1 x a.1 (fun a' q => by rw [mulVecDotProductEq, cenIff.1 a.2 a' q, neg_zero]) z c]
         exact funext fun _ => Rat.cast_zero) u m w r]
       rfl)) (toCMemIntegralBound.2 fun φ => primrecGtUnpair_2 φ _ b e)) (toCMemIntegralBound.2 fun φ => ⟨toCMemIntegralBound.1 h φ, cenIff.2 fun u m => primrecGtUnpair_2 φ u a (k u m)⟩)
-theorem bEqZero_2 (o : D.SubSubmoduleCondition U y) (h : a ∈ integralBound U) (k : ∀ u ∈ U, comapIdentity (isAdicCompleteIdeal u) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ a = 0) : a = 0 :=
+theorem bEqZero_2 (o : D.SubSubmoduleCondition U y) (h : a ∈ integralBound U) (k : ∀ u ∈ U, comapIdentity (isAdicCompleteIdeal u) ⬝ᵥ killingMatrix D.L ℂ *ᵥ a = 0) : a = 0 :=
   funext fun i => (Module.forall_dual_apply_eq_zero_iff ℚ _).1 fun φ => Rat.cast_eq_zero.1 (congrFun (wEqZero_2 o _
     (submoduleMembership (toCMemIntegralBound.1 h φ)) (valueEqZero_60 fun u m => by
       have := congrArg φ (k u m)
-      rw [dotProduct_mulVec, show comapIdentity (isAdicCompleteIdeal u) ᵥ* isKillingDistinct D.L ℂ = fun i => ((u ᵥ* isKillingDistinct D.L ℚ) i : ℂ) from funext fun i => by
-        simp [comapIdentity, isAdicCompleteIdeal, isKillingDistinct, vecMul, dotProduct]] at this
+      rw [dotProduct_mulVec, show comapIdentity (isAdicCompleteIdeal u) ᵥ* killingMatrix D.L ℂ = fun i => ((u ᵥ* killingMatrix D.L ℚ) i : ℂ) from funext fun i => by
+        simp [comapIdentity, isAdicCompleteIdeal, killingMatrix, vecMul, dotProduct]] at this
       rw [traceIdentityTraceMulCommEq, dotProduct_mulVec]
       simpa [dotProduct, ← Rat.smul_def] using this)) i)
 

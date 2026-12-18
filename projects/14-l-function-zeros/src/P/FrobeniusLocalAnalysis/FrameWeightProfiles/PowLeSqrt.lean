@@ -83,13 +83,13 @@ theorem powLeQ_7 {Z P Q ε d ny nz evalEqOne Δ : ℝ} (hZImpl : 100 ≤ Z) (hP1
     rw [ht]; field_simp; try ring
   have e2 : t * Z = Q * P ^ 2 * Z ^ 8 := by rw [ht]; ring
   have e3Impl : Q * t = Q ^ 2 * P ^ 2 * Z ^ 7 := by rw [ht]; ring
-  have hValueNeZero_15 : Δ ≤ 8 * t ^ 2 * (2 / (P ^ 4 * Z ^ 24)) + 8 * (t * Z) := by
+  have argumentInProof_429 : Δ ≤ 8 * t ^ 2 * (2 / (P ^ 4 * Z ^ 24)) + 8 * (t * Z) := by
     have h1 : (2 * t) ^ 2 * ε ≤ (2 * t) ^ 2 * (2 / (P ^ 4 * Z ^ 24)) :=
       mul_le_mul_of_nonneg_left hε (by positivity)
     have h2 : 2 * (2 * t) * ny ≤ 2 * (2 * t) * Z := mul_le_mul_of_nonneg_left hny (by linarith)
     have h3 : 2 * (2 * t) * nz ≤ 2 * (2 * t) * Z := mul_le_mul_of_nonneg_left hnz (by linarith)
     nlinarith [h1, h2, h3, hΔ]
-  rw [e1] at hValueNeZero_15
+  rw [e1] at argumentInProof_429
   have hAevalNePoint : 200 * Z ≤ Q := by
     have : P ^ 3 * Z ^ 30 = P ^ 3 * (Z * Z ^ 29) := by ring
     nlinarith [mul_le_mul_of_nonneg_left hPowIdentity_398 hZ0.le, mul_le_mul_of_nonneg_right (hP2.trans hdimLe) (pow_nonneg hZ0.le 30)]
@@ -114,7 +114,7 @@ theorem powLeQ_7 {Z P Q ε d ny nz evalEqOne Δ : ℝ} (hZImpl : 100 ≤ Z) (hP1
     have hB : 8 * (Q * P ^ 2 * Z ^ 8) ≤ 2 / 50 * (Q ^ 2 * P ^ 2 * Z ^ 7) := by
       have h0 : 0 ≤ Q * P ^ 2 * Z ^ 7 := by positivity
       linarith [mul_nonneg h0 (sub_nonneg.2 hAevalNePoint)]
-    linarith [hValueNeZero_15, e2, e3Impl, expInProof_148, hA, hB]
+    linarith [argumentInProof_429, e2, e3Impl, expInProof_148, hA, hB]
   have hsq : √(Δ / 2) ≤ Q / (50 * Z) := by
     rw [Real.sqrt_le_iff]
     refine ⟨div_nonneg hAevalGtElim.le (by linarith), ?_⟩
@@ -129,8 +129,8 @@ theorem powLeQ_7 {Z P Q ε d ny nz evalEqOne Δ : ℝ} (hZImpl : 100 ≤ Z) (hP1
     have e4 : (Q / (50 * Z)) ^ 2 = 2 * (Q ^ 2 / (5000 * Z ^ 2)) := by field_simp; try ring
     rw [e4]
     have e5 : 16 * Q ^ 2 / Z ^ 10 = 2 * (8 * Q ^ 2 / Z ^ 10) := by ring
-    rw [e5] at hValueNeZero_15
-    nlinarith [hValueNeZero_15, e2, h8Impl, h4]
+    rw [e5] at argumentInProof_429
+    nlinarith [argumentInProof_429, e2, h8Impl, h4]
   have SpanBoundArithmeticActionCondition : evalEqOne * √(Δ / 2) ≤ Q / 25 := by
     calc evalEqOne * √(Δ / 2) ≤ 2 * Z * (Q / (50 * Z)) :=
           mul_le_mul hns hsq (Real.sqrt_nonneg _) (by linarith)

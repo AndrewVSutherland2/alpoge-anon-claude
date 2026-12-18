@@ -243,10 +243,10 @@ theorem freeNeZero : SubmoduleConditionConeCondition_2 := by
     split_ifs <;> simp [hx']
   have hIsPointIdentity_2 : Q.IsPointInProof x' :=
     freeNeZero.isPoint_3 Q (algebraMap K R.Ω) x' (by rw [hMvPolynomialIdentity_35]; exact hAlgebraMap_6)
-  obtain ⟨f, rEqZero, hFMemO⟩ := hF K R.Ω (n + 1) c j k x' b (Nat.succ_pos n) hIsPointIdentity_2 hgen
+  obtain ⟨f, argumentInProof_438, hFMemO⟩ := hF K R.Ω (n + 1) c j k x' b (Nat.succ_pos n) hIsPointIdentity_2 hgen
     (by rw [hMvPolynomialIdentity_35]; exact hSystem_14)
     (by rw [hMvPolynomialIdentity_35, hSystem_16]; exact (Set.encard_image_le _ _).trans hc)
-  refine ⟨(f : R.Ω), f.2, (map_ne_zero (algebraMap K R.Ω)).mpr rEqZero, fun O hO => ?_⟩
+  refine ⟨(f : R.Ω), f.2, (map_ne_zero (algebraMap K R.Ω)).mpr argumentInProof_438, fun O hO => ?_⟩
   obtain ⟨v, hunit, hineq⟩ := hFMemO O hO
   refine ⟨fun i => (v i : R.Ω), fun i => (v i).2, fun hG => ?_, fun a ha B hB hBLtP p => ?_⟩
   · rw [← hMvPolynomialIdentity_35] at hG

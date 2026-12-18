@@ -18,4 +18,4 @@ theorem UniformBounds.CompEquivPosIffTheory.uniformBounds_49 (vEqZero : UniformB
     rw [v, map_mul, mul_pow] at l
     rwa [prodIdentity_21 ⟨tb, du⟩ hz, map_pow, map_inv₀, inv_pow, ← one_div, lt_div_iff₀ (pow_pos (valuationPos p) m)]
   · have : UniformBounds.BoundedByJacobianPow D O (m + 1) (s * π ^ (m + 1 - (m + 1) ⌈/⌉ (m + 1))) 1 := kl O d π u
-    rwa [UniformBounds.CompEquivPosIffTheory.MatrixSubmoduleInlCondition.primeLogbPrime] at this
+    rwa [UniformBounds.CompEquivPosIffTheory.MatrixSubmoduleInlCondition.add_one_sub_ceilDiv_self] at this

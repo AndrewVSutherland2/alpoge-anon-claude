@@ -135,19 +135,19 @@ theorem detEqMatrixDet {N : ℕ} (Ω : Matrix (Fin g) (Fin g) ℂ) (I : Fin g �
 
 end ArithmeticAbelianHeightsCondition_416
 
-theorem factorialLePow_8 {G : ℕ → ℕ} (h : ValuationCondition G) (g : ℕ) : factorialInProof_145 g ≤ G^[50] g := by
-  have h0 : g ≤ G^[2] g := h.bLePow 2 g
+theorem factorialLePow_8 {G : ℕ → ℕ} (h : IsGrowthFunction G) (g : ℕ) : factorialInProof_145 g ≤ G^[50] g := by
+  have h0 : g ≤ G^[2] g := h.le_iterate 2 g
   have h4 : 4 ≤ G^[2] g := le_trans (by norm_num) (h.powBoundInProof_7 g)
   have hMDivisibility : 64 ≤ G^[2] g := le_trans (by norm_num) (h.powBoundInProof_7 g)
-  have a₁ : g + 4 ≤ G^[3] g := h.add_memInProof h0 h4
+  have a₁ : g + 4 ≤ G^[3] g := h.add_le_iterate_succ h0 h4
   have a₂ : 2 ^ (g + 4) ≤ G^[4] g := h.powLeExp a₁
-  have b₁ : g + 2 ≤ G^[3] g := h.add_memInProof h0 (le_trans (by norm_num) h4)
-  have b₂ : (g + 2).factorial ≤ G^[4] g := h.factorialLeExp b₁
-  have c₁ : ExplicitAbelianVarieties.factorialInProof g ≤ G^[5] g := h.mulLeMax a₂ b₂
-  have c₂ : 2 * ExplicitAbelianVarieties.factorialInProof g ≤ G^[6] g := h.mulLeMax (h.up (le_trans (by norm_num) h4) (by norm_num)) c₁
-  have d₁ : g ^ 3 ≤ G^[3] g := h.derivIdealSheafIterate_pow_le h0 (le_trans (by norm_num) h4)
-  have d₂ : 64 * g ^ 3 ≤ G^[4] g := h.mulLeMax (h.up hMDivisibility (by norm_num)) d₁
-  have e₁ : factorialInProof_145 g ≤ G^[7] g := h.add_memInProof c₂ (h.up d₂ (by norm_num))
+  have b₁ : g + 2 ≤ G^[3] g := h.add_le_iterate_succ h0 (le_trans (by norm_num) h4)
+  have b₂ : (g + 2).factorial ≤ G^[4] g := h.factorial_le_iterate_succ b₁
+  have c₁ : ExplicitAbelianVarieties.factorialInProof g ≤ G^[5] g := h.mul_le_iterate_succ a₂ b₂
+  have c₂ : 2 * ExplicitAbelianVarieties.factorialInProof g ≤ G^[6] g := h.mul_le_iterate_succ (h.up (le_trans (by norm_num) h4) (by norm_num)) c₁
+  have d₁ : g ^ 3 ≤ G^[3] g := h.pow_le_iterate_succ h0 (le_trans (by norm_num) h4)
+  have d₂ : 64 * g ^ 3 ≤ G^[4] g := h.mul_le_iterate_succ (h.up hMDivisibility (by norm_num)) d₁
+  have e₁ : factorialInProof_145 g ≤ G^[7] g := h.add_le_iterate_succ c₂ (h.up d₂ (by norm_num))
   exact h.up e₁ (by norm_num)
 
 open ArithmeticAbelianHeightsCondition_416 in

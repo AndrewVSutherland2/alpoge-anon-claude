@@ -42,7 +42,7 @@ theorem existsSubmoduleDual (iffSchemeSetting : ∀ g M, 0 < M → ∀ T, T ∈ 
   obtain ⟨C, p3Impl, cardGt⟩ := addLePow (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) _ (pow_pos c3Impl 2) _ (factorialBoundIdentity.E 4) (by
     rw [Fintype.card_prod]; exact polynomialIdentity_2 factorialBoundIdentity (.mul (.subInProof_2 (up io)) (.subInProof_2 (up io)))) (by
     rw [← inv_pow]
-    refine xLeAdd factorialBoundIdentity (.pow (.subInProof_2 (inv_pos.2 c3Impl).le ?_) .ackBound)
+    refine xLeAdd factorialBoundIdentity (.pow (.subInProof_2 (inv_pos.2 c3Impl).le ?_) .of_le_65536)
     rcases min_choice c₁ c₂ with e | e <;> rw [e]
     exacts [castLeRBound p1, p2])
   rw [addIdentity_3] at p3Impl

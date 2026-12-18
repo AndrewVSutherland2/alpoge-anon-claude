@@ -92,7 +92,7 @@ theorem aevalToRingHom_6 : NumberFieldPolynomialCondition_24 := by
   rw [hvalImpl] at key
   have hB := Arithmetic.V.BoundedDegreeImpl.maxLeFinrank (F := F) h (A := 2 ^ B)
     (one_le_pow₀ one_le_two) fun e => mvPolynomialLePow_6 (hP e)
-  have differentiableOnEqExp : Real.log (max (mulHeightBound fun e => map (Int.castRingHom F) (h e)) 1) ≤
+  have argumentInProof_397 : Real.log (max (mulHeightBound fun e => map (Int.castRingHom F) (h e)) 1) ≤
       B * d * Real.log 2 := by
     calc _ ≤ Real.log (((2 : ℝ) ^ B) ^ d) := Real.log_le_log (by positivity) (by exact_mod_cast hB)
       _ = B * d * Real.log 2 := by rw [Real.log_pow, Real.log_pow]; ring

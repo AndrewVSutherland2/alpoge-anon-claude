@@ -124,7 +124,7 @@ theorem sumEqDeriv (hR : NumberFieldIsGaloisCondition) (H : Subgroup Gal(M/ℚ))
       (∃ C : ℝ, ∀ s : ℂ, 0 ≤ s.re → ‖E s‖ ≤ C) ∧
       (∃ c : ℝ, 0 < c ∧ ∀ s : ℂ, 2 ≤ s.re → c ≤ ‖E s‖) ∧
       ∀ s : ℂ, 1 < s.re → ∑ σ, inducedLinearCharacter H ψ σ * primeDiscr_2 σ s =
-        -deriv (artinLSeries_6 (inducedLinearCharacter H ψ)) s - deriv E s / E s := by
+        -deriv (logArtinLSeries (inducedLinearCharacter H ψ)) s - deriv E s / E s := by
   obtain ⟨E, hE, hE0, hEb, hNormLeMul, submoduleSpanInProof_53⟩ := hasSumGtIdeal_2 hR H ψ
   refine ⟨E, hE, hE0, hEb, hNormLeMul, fun s hs => ?_⟩
   have hsum := (hasSumGtIdeal_3 (inducedLinearCharacter H ψ) hs).add (submoduleSpanInProof_53 s hs)

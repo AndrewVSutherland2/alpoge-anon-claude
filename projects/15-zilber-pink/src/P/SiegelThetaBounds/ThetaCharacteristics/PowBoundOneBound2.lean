@@ -24,7 +24,7 @@ theorem matrixInProof_897 (l : ℕ) : matrixInProof_40 l (1 : matrixSymplecticGr
       ⟨0, one_apply_ne ((e3Impl g r).injective.ne (a₂ := .inr (.inr j)) (by simp))⟩⟩⟩
 
 theorem analyticAtPosEq (uniformPoints_3 : MvPolynomialCondition_4) (adjoinIffSubmodule : OddValuationSubringCondition) {l : ℕ} (lw : Lw g M) (M0 : 0 < M) (hl : Odd l) (valuationLeOne : ∀ n : ℕ, n ≠ 0 → v n = 1)
-    (j : L →+* ℂ) {c₀ : toLexInProof g M} {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {u : LtImpl (g + r) → L}
+    (j : L →+* ℂ) {c₀ : toLexInProof g M} {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) (h0 : OptimalSubvarieties.co M T (none, c₀) ≠ 0) {u : LtImpl (g + r) → L}
     (hu : ∀ a, j (u a) = mulNotMemNonunits l c₀ T a) {x : elimAddCases g r M → L} (hx : ∀ c, j (x c) = F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, c₀) T c) {σ : L → L}
     {s : ℂ ≃+* ℂ} (hs : ∀ a, s (j a) = j (σ a)) (s1 : s (ThetaGaloisOrbits.mvPolynomialInProof_7 M) = ThetaGaloisOrbits.mvPolynomialInProof_7 M) (s2 : s (matrixInProof_49 (2 * l) 1) = matrixInProof_49 (2 * l) 1)
     (f : ∀ c, σ (x c) = x c) (b : ∀ c, v (x c) ≤ 1) {Q : Finset (elimAddCases g r M)} (q : ExpConditionInlCondition Q) (t : ∀ c ∈ Q, v (x c) = 1)
@@ -76,14 +76,14 @@ theorem powBoundOneBound_3 (uniformPoints_3 : MvPolynomialCondition_4) (adjoinIf
     ⟨natDegreeBound _ _ mvPolynomialInProof (by rw [← mul_assoc]; push_cast; exact (z2Impl a h _ (.inr le_rfl)).1),
       natDegreeBound _ _ mvPolynomialInProof (by rw [← mul_assoc]; push_cast; exact (z2Impl a h _ (.inr le_rfl)).2)⟩
   have w : v (T 0 * mvPolynomialInProof_8 T J) = 1 := (hvImpl _).trans ((congrArg _ (fx _ _ (mul_mem (addMembership 0) (aevalMemAdjoin (submoduleMatrix_5 T) addMembership J)))).trans oneBound)
-  have finsuppStrictBound := oneIdentity_33 v (le _ (aMembershipSubringMembershipMem T 0)) (le _ (aevalMemAdjoin (subringInProof_12 T) (aMembershipSubringMembershipMem T) J)) w
+  have argumentInProof_399 := oneIdentity_33 v (le _ (aMembershipSubringMembershipMem T 0)) (le _ (aevalMemAdjoin (subringInProof_12 T) (aMembershipSubringMembershipMem T) J)) w
   by_contra! H
   have lt : ∀ e : ℕ, ∀ a ∈ Set.range ξ ∪ Set.range (G.ζ l) ∪ G.U l '' {a | submoduleInProof_39 l a} ∪ G.U' l '' {a | submoduleInProof_39 l a},
       T 0 ^ e * a ∈ subringInProof_12 T → v (σ a - a) < 1 := fun e a h b => by
     have := (le _ (sub_mem (mvPolynomialInProof_5 σ _ b) b)).lt_of_ne fun x => H ⟨T 0 ^ e * a, mul_mem (pow_mem
       (IntermediateField.algebraMap_mem _ (⟨T 0, addMembership 0⟩ : submoduleMatrix_5 T)) e) (IntermediateField.subset_adjoin _ _ h)⟩ b (by
         rw [← h1, ← h2, ← hσ, ← map_sub, ← hvImpl]; exact x)
-    rwa [map_mul, map_pow, fx σ _ (addMembership 0), ← mul_sub, map_mul, map_pow, finsuppStrictBound, one_pow, one_mul] at this
+    rwa [map_mul, map_pow, fx σ _ (addMembership 0), ← mul_sub, map_mul, map_pow, argumentInProof_399, one_pow, one_mul] at this
   have hSubmoduleMatrixEqPos : ∀ i, σ (ξ i) = ξ i := fun i => by_contra fun e => by
     obtain ⟨b, b1Impl, k, b2Impl⟩ := C.sep σ i e
     have x := lt 0 _ (.inl (.inl (.inl ⟨i, rfl⟩))) (mul_mem (pow_mem (aMembershipSubringMembershipMem T 0) 0) (hIsAlgebraicEqIsAlgebraicField i))
@@ -106,7 +106,7 @@ theorem powBoundOneBound_3 (uniformPoints_3 : MvPolynomialCondition_4) (adjoinIf
       exact ⟨Q, ty.1, this _ _ ty.2.1, this _ _ ty.2.2.1⟩
     · obtain ⟨-, a0, -, -, e, -, r, ⟨Q, q, d⟩, -⟩ := ty
       obtain ⟨P, -, hP⟩ := D.div
-      have z : v (ξ I.z) = 1 := oneIdentity_33 v (le _ (hIsAlgebraicEqIsAlgebraicField _)) (le _ (aevalMemAdjoin (subringInProof_12 T) hIsAlgebraicEqIsAlgebraicField P)) (hP ▸ finsuppStrictBound)
+      have z : v (ξ I.z) = 1 := oneIdentity_33 v (le _ (hIsAlgebraicEqIsAlgebraicField _)) (le _ (aevalMemAdjoin (subringInProof_12 T) hIsAlgebraicEqIsAlgebraicField P)) (hP ▸ argumentInProof_399)
       have : ∀ c ∈ Q, v (ξ (I.u c)) = 1 := fun c h => (pow_eq_one_iff_of_nonneg zero_le' a0.ne').1 (by
         have r := r c (Finset.disjoint_left.1 d h)
         rw [← map_pow, r.1, map_mul, map_pow, z, one_pow, one_mul]

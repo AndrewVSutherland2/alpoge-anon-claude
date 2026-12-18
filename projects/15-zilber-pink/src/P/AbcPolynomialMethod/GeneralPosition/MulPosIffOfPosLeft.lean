@@ -102,7 +102,7 @@ theorem sumMemMap : SubmoduleForAllDataCondition_2 matrixInProof_219 primeSubmod
     ⟨hX', fIffLtN hn, elimInrFIffGt hU, (hX'.blocks _ _ (fIffLtN hn) (elimInrFIffGt hU)).some⟩
   obtain ⟨D, m, ⟨hd⟩⟩ := equivFinIdentity d ok hCutEqMin hp2
   let S := mulPosIffOfPosLeft_2 d ok hCutEqMin hd
-  have hAlgebraMapNeZero : RealValuedLattice.rel ((s.M n).eval (prodGt_2 ζ E σ)) ((s.idealMvPowerSeries n).eval (prodGt_2 ζ E σ)) = S.X.analyticAtInProof S.P := by
+  have argumentInProof_405 : RealValuedLattice.rel ((s.M n).eval (prodGt_2 ζ E σ)) ((s.idealMvPowerSeries n).eval (prodGt_2 ζ E σ)) = S.X.analyticAtInProof S.P := by
     rw [depInProof_25 (s := s) d absoluteValueInProof_13, depInProof_24 d absoluteValueInProof_13 hN hΔ] <;> rfl
   have hv0Impl : v₀ / 2 ≤ S.X.analyticAtInProof S.P := by
     have h := (abs_le.1 S.analyticAtLeCard).1
@@ -114,7 +114,7 @@ theorem sumMemMap : SubmoduleForAllDataCondition_2 matrixInProof_219 primeSubmod
     fun x hx => mulVecLinInProof_3 (hx.mono fun a ha =>
       evalEqZero (s := s) d ok hCutEqMin hd hn absoluteValueInProof_13 hN hΔ _ (mulPosIffOfPosLeft y ha))
   dsimp only
-  rw [hAlgebraMapNeZero, ← hN]
+  rw [argumentInProof_405, ← hN]
   refine ⟨hv0Impl, fun q hq => ?_⟩
   have hw := hExpEqExpLeExp_2 q hq
   rw [← atomSupEq (IhCases.map y) q.1, ← atomSupEq (IhCases.map y) q.2] at hw

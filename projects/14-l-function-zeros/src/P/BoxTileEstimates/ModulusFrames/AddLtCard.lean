@@ -143,7 +143,7 @@ theorem addLtCard (c₂ : ℕ) {S z k N T β t : ℝ} (hS : 100 ≤ S) (hz0Impl 
     have hx : 2 * (N * (y + 2)) / (N ^ 2 * S ^ 10)⁻¹ = 2 * N ^ 3 * (y + 2) * S ^ 10 := by
       rw [div_inv_eq_mul]; ring
     rw [hx, hpowImpl]
-    have differentiableOnEqExp : Real.log (2 * N ^ 3 * (y + 2) * S ^ 10) ≤ 2 * N ^ 3 * (y + 2) * S ^ 10 := by
+    have argumentInProof_397 : Real.log (2 * N ^ 3 * (y + 2) * S ^ 10) ≤ 2 * N ^ 3 * (y + 2) * S ^ 10 := by
       have := Real.log_le_sub_one_of_pos (by positivity : (0 : ℝ) < 2 * N ^ 3 * (y + 2) * S ^ 10)
       linarith
     have hPowBound_4 : 36000 ≤ N ^ 3 := by

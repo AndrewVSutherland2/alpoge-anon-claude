@@ -19,7 +19,7 @@ theorem nBound_22 (g : ℕ) : g ≤ matrixEqFinitePlace g := by
   unfold matrixEqFinitePlace
   nlinarith
 
-theorem leTransUnfoldLe {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : matrixEqFinitePlace b ≤ G b := by
+theorem leTransUnfoldLe {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : matrixEqFinitePlace b ≤ G b := by
   refine le_trans ?_ (hG.2 b)
   unfold matrixEqFinitePlace
   rcases Nat.lt_or_ge b 2 with h | h
@@ -28,7 +28,7 @@ theorem leTransUnfoldLe {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) 
       _ = (b + 2) ^ 4 := by ring
       _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-theorem powLeJump_9 {G : ℕ → ℕ} (hG : ValuationCondition G) {k g : ℕ} (hk : k ≤ g) :
+theorem powLeJump_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {k g : ℕ} (hk : k ≤ g) :
     matrixEqFinitePlace^[k] g ≤ jump G g := by
   have hidImpl : id ≤ G := fun b => le_trans (nBound_22 b) (leTransUnfoldLe hG b)
   have hPowEqLeTrans_5 : k ≤ G^[99] g := le_trans hk (Function.id_le_iterate_of_id_le hidImpl 99 g)

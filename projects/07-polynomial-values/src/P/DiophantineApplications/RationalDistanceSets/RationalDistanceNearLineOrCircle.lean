@@ -16,7 +16,7 @@ def RationalDistanceGeneralPosition (N : ℕ) : Prop := ∀ S : Set (EuclideanSp
   (∀ T ⊆ S, T.encard = 3 → ¬ Collinear ℝ T) → (∀ T ⊆ S, T.encard = 4 → ¬ EuclideanGeometry.Cospherical T) →
     S.encard ≤ N
 
-def CorollariesIntegralCondition : Prop := ∀ G G' : ℕ → ℕ, ClosedConditionDimCondition 1 G G' → CorollariesCondition_5 G → NumberFieldGenusCondition_2 G →
+def CorollariesIntegralCondition : Prop := ∀ G G' : ℕ → ℕ, JumpLift 1 G G' → CorollariesCondition_5 G → NumberFieldGenusCondition_2 G →
   NumberFieldGenusCondition G → RationalDistanceNearLineOrCircle (G' 0) ∧ RationalDistanceGeneralPosition (G' 0)
 
 def GenusConditionPlaceCondition : Prop := ∀ (K : Type) [Field K] [NumberField K] (a b c z : K), a ≠ b → a ≠ c → b ≠ c → z ≠ c →

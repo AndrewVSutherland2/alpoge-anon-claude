@@ -8,7 +8,7 @@ open SiegelModularVarieties Matrix Complex Filter Topology
 open SiegelModularVarieties.SequenceOfBlowupsCondition (submoduleInProof_9 matrixInProof_34 sym isTranscendenceBasisEqTrdeg submoduleInProof_11)
 open SiegelOptimalBounds (E iteratedTower IsLarge mvPowerSeries valuationSubringInProof SubmoduleCardCondition_3 StdElimCondition submoduleExt Ext ContDiffSubmoduleExtCondition matrixInProof_43)
 open SiegelOptimalBounds.P (expSym ExpExpSymCondition smImpl inrInl intermediateFieldInProof powerSeries intermediateFieldPowerSeries prodMemF primrecGtUnpair_2 inlInr_2 ez submoduleInProof_23)
-open OptimalSubvarieties (detEqUniv rankLeMinpoly zzImpl elimAddCases)
+open OptimalSubvarieties (upperLeftSiegelDomain rankLeMinpoly zzImpl elimAddCases)
 open MaxSynthPendingDepthDifferentiableTheory (submoduleInProof_4 subringInProof_5 SubringPullCondition_3)
 variable {g r : ℕ}
 
@@ -83,7 +83,7 @@ def SubringCharZeroCondition_2 : Prop := ∀ (I Λ N B ν : Type) [Fintype I] [D
 def SubmoduleSubmoduleExtCondition_3 (g r M b b' : ℕ) : Prop := ∃ (I : Type) (_ : Fintype I) (_ : DecidableEq I) (L : List (submoduleInProof_4 I)) (K : MaxSynthPendingDepthDifferentiableTheory.MvPolynomialSubringCondition 14)
   (Y : (I → ℝ) → Pt (g + r)) (s : submoduleExt I), Fintype.card I ≤ b' ∧
   (∀ (κ : Type) [Fintype κ] [DecidableEq κ] (e : I ↪ κ) (S : ℕ), b' ≤ S → Fintype.card κ ≤ S →
-    K.ok S (L.map (MaxSynthPendingDepthDifferentiableTheory.pull e))) ∧ Continuous Y ∧ Function.Injective Y ∧ (∀ t, Y t ∈ detEqUniv g r ∧ s t ≠ 0) ∧
+    K.ok S (L.map (MaxSynthPendingDepthDifferentiableTheory.pull e))) ∧ Continuous Y ∧ Function.Injective Y ∧ (∀ t, Y t ∈ upperLeftSiegelDomain g r ∧ s t ≠ 0) ∧
   (∀ p, CondSuccCondition b p → p ∈ Set.range Y) ∧ (∀ i j, StdElimCondition L b' fun t => Y t i j) ∧ ∀ k, StdElimCondition L b' fun t => s t * OptimalSubvarieties.co M (Y t) k
 def GroundNumberFieldCondition_5 : Prop := ∀ g r M b R, SiegelOptimalBounds.ValuationCondition (g + 1) M b → b ≤ R → g + r ≤ R → SubmoduleSubmoduleExtCondition_3 g r M R (E 8 R)
 def SubgroupSubringCondition_2 : Prop := SubmoduleSymCondition_3 → EqvSymCondition → CardAlgOfSizeCondition → subgroupInProof_19 → TailGtPolynomialCondition → SubmoduleDenCondition_2 → SubmoduleCardCondition_2 → SubringCharZeroCondition_2 → GroundNumberFieldCondition_5

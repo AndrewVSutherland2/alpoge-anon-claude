@@ -6,7 +6,7 @@ noncomputable section
 namespace MixedShimura.SiegelModel.subringInProof_7
 open Matrix Complex PureShimura PureShimura.L
 open SiegelModularVarieties (matrixSymplecticGroup Pt SubringIsHomogeneousOneData ofRealIdentity pNeEval ComplexStructureFacts)
-open OptimalSubvarieties (analyticAtIdentity bkImpl mulMembership detEqFromCols e3Impl matrixInProof_12 low detEqUniv ssImpl rankLeMinpoly morGt mvPolynomialEqAeval SubringSubalgebraCondition CharZeroSymplecticGroupCondition MorGtIsSymmCondition DetMatrixCondition subringInProof_9 subalgebraInProof_3)
+open OptimalSubvarieties (analyticAtIdentity bkImpl mulMembership detEqFromCols e3Impl matrixInProof_12 low upperLeftSiegelDomain ssImpl rankLeMinpoly morGt mvPolynomialEqAeval SubringSubalgebraCondition CharZeroSymplecticGroupCondition MorGtIsSymmCondition DetMatrixCondition subringInProof_9 subalgebraInProof_3)
 variable {n g r : ℕ}
 
 section
@@ -62,7 +62,7 @@ theorem ofRealIdentity_38 (a : FlipCondition n ℝ) (μ : MatrixMvPolynomialCond
 theorem spanIdentity_13 : SubringIsHomogeneousOneData (0 : matrixSymplecticGroup g ℝ) := by simp [SubringIsHomogeneousOneData]
 
 variable {ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} {T : Pt (g + r)} {μ : MatrixMvPolynomialCondition n ℂ} {p : matrixSymplecticGroup (g + r) ℝ} {a : FlipCondition n ℝ}
-theorem iffComplexStructureMatchesSmul (M1Impl : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) : ComplexStructureMatches ρ T μ ↔ T ∈ detEqUniv g r ∧ finrankLeMinpoly ρ ℝ (ofRealMulVec μ) = subringSubalgebra_5 (ofRealIdentity (rankLeMinpoly T)) (morGt T) ((ssImpl T).map im) ∧
+theorem iffComplexStructureMatchesSmul (M1Impl : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) : ComplexStructureMatches ρ T μ ↔ T ∈ upperLeftSiegelDomain g r ∧ finrankLeMinpoly ρ ℝ (ofRealMulVec μ) = subringSubalgebra_5 (ofRealIdentity (rankLeMinpoly T)) (morGt T) ((ssImpl T).map im) ∧
     finrankLeMinpoly ρ ℝ (xiImpl μ) = subringInProof_86 (morGt T) ((ssImpl T).map re) := and_congr_right fun h => by
   have k : ∀ x : MatrixMvPolynomialCondition n ℝ, finrankLeMinpoly ρ ℂ (comapIdentity x) = matrixInProof_12 (finrankLeMinpoly ρ ℝ x) := fun x => by
     ext; simp [finrankLeMinpoly, matrixInProof_12, comapIdentity, Fintype.linearCombination_apply, Matrix.sum_apply]

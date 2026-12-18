@@ -254,10 +254,10 @@ private lemma logGt_23 {r : ℕ} {w V : ℂ → Space r} {v : Space r} {m : ℤ}
     unfold detIdentity
     exact Finset.sum_pos' (fun j _ => by positivity) ⟨i, Finset.mem_univ _, by positivity⟩
   have hN : Tendsto (fun s => detIdentity (V s)) (𝓝[≠] 0) (𝓝 (detIdentity v)) := (hcont.tendsto v).comp hV
-  have differentiableOnEqExp : Tendsto (fun s => Real.log (detIdentity (V s))) (𝓝[≠] 0) (𝓝 (Real.log (detIdentity v))) :=
+  have argumentInProof_397 : Tendsto (fun s => Real.log (detIdentity (V s))) (𝓝[≠] 0) (𝓝 (Real.log (detIdentity v))) :=
     (Real.continuousAt_log hpos.ne').tendsto.comp hN
   refine ⟨|Real.log (detIdentity v)| + 1, ?_⟩
-  filter_upwards [hN.eventually (lt_mem_nhds hpos), differentiableOnEqExp.eventually (Metric.closedBall_mem_nhds _ one_pos),
+  filter_upwards [hN.eventually (lt_mem_nhds hpos), argumentInProof_397.eventually (Metric.closedBall_mem_nhds _ one_pos),
     self_mem_nhdsWithin] with s hVs hs hs0
   have hs0Impl : s ≠ 0 := hs0
   have hs' : 0 < ‖s‖ := norm_pos_iff.mpr hs0Impl

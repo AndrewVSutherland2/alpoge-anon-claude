@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.Specialization.ArithmeticCondition
 import P.EffectiveVojtaInequality.DegreeOneCharPStep.DenInlGt
-import P.AbcPolynomialMethod.NumberFieldAbcTriples.DerivIdealSheafIteratePowLe
+import P.AbcPolynomialMethod.NumberFieldAbcTriples.IterateAndCoefficientBounds
 
 noncomputable section
 namespace ExplicitBounds.NumberFieldAbc.GrowthSteps

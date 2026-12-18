@@ -35,8 +35,8 @@ theorem irreducibleIrreducible_2 : NumberFieldStarRingEndCondition_3 := by
   intro k hk
   obtain ⟨f, hf⟩ : ∃ f : ℚ[X], f = X ^ 2 + C k := ⟨_, rfl⟩
   have : Fact (Irreducible f) := ⟨hf ▸ irreducibleInProof_12 hk⟩
-  have rEqZero : f ≠ 0 := hf ▸ (irreducibleInProof_12 hk).ne_zero
-  have : FiniteDimensional ℚ (AdjoinRoot f) := (AdjoinRoot.powerBasis rEqZero).finite
+  have argumentInProof_438 : f ≠ 0 := hf ▸ (irreducibleInProof_12 hk).ne_zero
+  have : FiniteDimensional ℚ (AdjoinRoot f) := (AdjoinRoot.powerBasis argumentInProof_438).finite
   have : NumberField (AdjoinRoot f) := ⟨⟩
   have oneLeExpExp : AdjoinRoot.root f ^ 2 = -AdjoinRoot.of f k := by
     have := AdjoinRoot.eval₂_root f

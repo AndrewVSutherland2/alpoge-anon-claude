@@ -62,10 +62,10 @@ theorem canonicalHeightsGt {N ℓ K : ℕ} {T : ℕ → ℝ} (hT : UnlikelyInter
   refine ⟨π, fun w => φ (G w), ?_, ?_, fun _ => 1, fun _ => one_ne_zero, ?_⟩
   · intro C
     obtain ⟨η, hη, hToContinuousLinearMap⟩ := hB
-    have differentiableOnEqExp : Tendsto (fun m => Real.log (T m)) filterInProof_5 atTop :=
+    have argumentInProof_397 : Tendsto (fun m => Real.log (T m)) filterInProof_5 atTop :=
       Real.tendsto_log_atTop.comp hT.1
     filter_upwards [hToContinuousLinearMap, Filter.eventually_all.2 (fun j : {j // P j} => (h2 j.1 j.2).2),
-      differentiableOnEqExp.eventually_ge_atTop (1 + |C| + 2 * Real.pi * ‖LinearMap.toContinuousLinearMap L‖)]
+      argumentInProof_397.eventually_ge_atTop (1 + |C| + 2 * Real.pi * ‖LinearMap.toContinuousLinearMap L‖)]
       with m hMatrixBound_2 hIm hLLeM
     intro x hx
     have coefficientNormInProof : 1 ≤ T m := hT.2 m
@@ -346,9 +346,9 @@ theorem zetaGt (hTT : UnlikelyIntersections.GL.submoduleInProof_26 cd.T) (hdec :
     show eeImpl ((x0 m).1 j) = eeImpl (canonicalHeights_3 cd.κ (canonicalHeights_3 cd.μ (x0 m).1) j)
     rw [this]
   · refine tendsto_nhds_unique (tendsto_pi_nhds.1 hqs j) ?_
-    have differentiableOnEqExp : Tendsto (fun m => submoduleInProof_23 cd.T m) filterInProof_5 atTop :=
+    have argumentInProof_397 : Tendsto (fun m => submoduleInProof_23 cd.T m) filterInProof_5 atTop :=
       (tendsto_pow_atTop two_ne_zero).comp (Real.tendsto_log_atTop.comp hTT.1)
-    refine squeeze_zero_norm' ?_ (Real.tendsto_exp_neg_atTop_nhds_zero.comp differentiableOnEqExp)
+    refine squeeze_zero_norm' ?_ (Real.tendsto_exp_neg_atTop_nhds_zero.comp argumentInProof_397)
     filter_upwards [(h2 j hj).1] with m h3
     show ‖eeImpl ((x0 m).1 j)‖ ≤ Real.exp (-submoduleInProof_23 cd.T m)
     rw [normEqExp, Real.exp_le_exp]

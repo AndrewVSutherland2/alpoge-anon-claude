@@ -107,6 +107,6 @@ def BallEtaleSizedIteratesData : Prop := EffectiveAlgebra.PairFilterLogUpdateCom
 def LiftBelowConditionCondition_2 : Prop := ∀ G G', Lift G G' → NumberFieldMatrixCondition_55 G'
 def LiftBelowConditionCondition : Prop := ∀ G G', Lift G G' → BallEtaleSizedIteratesData G → V.EffectiveLogDerivatives.ArithmeticCondition_69 G → NumberFieldFinrankCondition_243 G'
 def LiftBelowConditionCondition_3 : Prop := ∀ G G', Lift G G' → BallEtaleSizedIteratesData G → CharZeroMvPolynomialCondition_62 G'
-def PairConditionCondition : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → MatrixTranslateIsSymmPhaseCases G → BelowCondition G'
+def PairConditionCondition : Prop := ∀ G G', JumpLift 1 G G' → MatrixTranslateIsSymmPhaseCases G → BelowCondition G'
 
 end Arithmetic.AbelianHeights.ThetaNullHeight

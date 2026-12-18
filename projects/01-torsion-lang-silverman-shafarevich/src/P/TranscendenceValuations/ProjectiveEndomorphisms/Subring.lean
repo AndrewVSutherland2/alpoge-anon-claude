@@ -313,7 +313,7 @@ theorem cardLeAdd_22 {B : ℕ} (pp : HFCondition K 2 B) (hf : ∀ i, ∃ F, f.F 
     exact v0 (_root_.funext (Fin.forall_fin_two.2 ⟨by simpa [v1] using z.1, v1⟩))⟩
   obtain ⟨V, Vleft, Vright⟩ := u1.lNeCard (m := 1) primrecGtUnpair.ge S (off h₁).1 (n := 2 * B) (by omega)
   have z0 : ∀ {ζ : subfieldInProof K}, ζ ^ finrankLeMinpoly o.φ = 1 → ζ ≠ 0 := fun s e => by simp [e, zero_pow (valuePos_67 o.φ).ne'] at s
-  have valueEqZero_27 : ∀ ζ ∈ V, ζ ≠ 0 := fun ζ h => let ⟨v, a, b⟩ := Vright ζ h; z0 (rtImpl v a ζ b)
+  have argumentInProof_442 : ∀ ζ ∈ V, ζ ≠ 0 := fun ζ h => let ⟨v, a, b⟩ := Vright ζ h; z0 (rtImpl v a ζ b)
   refine Vleft.not_ge ((Finset.card_le_mul_card_image (f := fun ζ => ζ + ζ⁻¹) V 2 fun b hb => ?_).trans
     (Nat.mul_le_mul_left 2 (existsAdjoinRange pp ψ
       (A := some '' (algebraMap K (subfieldInProof K) ⁻¹' ((fun ζ => ζ + ζ⁻¹) '' {ζ | ζ ^ finrankLeMinpoly o.φ = 1})))
@@ -324,7 +324,7 @@ theorem cardLeAdd_22 {B : ℕ} (pp : HFCondition K 2 B) (hf : ∀ i, ∃ F, f.F 
     refine (Finset.card_le_card (t := {ζ, ζ⁻¹}) fun ξ s => ?_).trans Finset.card_le_two
     obtain ⟨s1, s2⟩ := Finset.mem_filter.1 s
     rw [Finset.mem_insert, Finset.mem_singleton, ← sub_eq_zero, ← sub_eq_zero (b := ζ⁻¹), ← mul_eq_zero]
-    linear_combination ξ * s2 + mul_inv_cancel₀ (valueEqZero_27 ζ h) - mul_inv_cancel₀ (valueEqZero_27 ξ s1)
+    linear_combination ξ * s2 + mul_inv_cancel₀ (argumentInProof_442 ζ h) - mul_inv_cancel₀ (argumentInProof_442 ξ s1)
   · rintro _ ⟨a, ⟨ζ, s, e⟩, rfl⟩
     refine ⟨_, ⟨a ^ 2 - 2, ⟨ζ ^ 2, (pow_right_comm _ _ _).trans (by rw [s, one_pow]), ?_⟩, rfl⟩, 1, by
       simp [ψ, ProjectiveLineEndomorphism.evalVec, homogeneousCoords, sub_eq_add_neg]⟩

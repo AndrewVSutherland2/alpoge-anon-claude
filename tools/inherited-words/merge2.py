@@ -160,6 +160,63 @@ for d in dec.values():
     if rr and d['new'] == rr['new_name']: d['conf'] = rr['confidence']; stats['confidence: the second reading\'s'] += 1
     else: d['conf'] = 'reviewed'; stats['confidence: none stated (reviewed)'] += 1
     if d['conf'] != d['conf1']: stats['confidence: differs from the first reader\'s'] += 1
+# ---- the third review (data/third-pass.tsv, written by third.py from the readers' rows, the second check and the
+# decisions taken after it): names that an outside review of the edition found false or misleading, each read again by
+# two readers. A row `rename` replaces the name the item has now, whoever gave it; a row `keep` changes nothing for an
+# item that already has a decision and records the reading for one that had none. The items that had no decision are
+# decisions from here on (their two readings are those of the third review, checked by third.py).
+T3 = table(W2 + '/data/third-pass.tsv', ['key', 'release_name', 'kind', 'present_name', 'decision', 'new_name', 'confidence', 'description', 'first_name', 'check',
+                                         'check_note', 'reader', 'checker', 'proposal', 'how', 'present_qualified'])
+F12 = {r['release_name']: r for r in table(W2 + '/data/scoped-follow.tsv', ['release_name', 'base_name_in_project_12', 'base_name_elsewhere', 'word_in_project_12'])}
+third_pre = {}; bykey3 = {d['key']: b for b, d in dec.items()}; third_bases = {}
+def resolve3(rn, pub):
+    """The name in the tree before the final renaming for a release name; `pub` is the item's name in the published tree.
+    A namespace that had two names (one in project 12, one in the other projects) has two such names for one release
+    name: the one of the project whose name the key shows is taken, and both keys are rows of the table."""
+    if rn in rel: return rel[rn]
+    if rn in R12['rel12'] or rn in R12['relo']:
+        c12 = 'FourTermSeventhPowers' in pub.split('.'); cands = (R12['rel12'] if c12 else R12['relo']).get(rn, [])
+        if len(cands) != 1: return None
+        if c12: twin12.add(cands[0])
+        return cands[0]
+    cs = rn.split('.'); j = len(cs)
+    while j > 0 and '.'.join(cs[:j]) not in rel: j -= 1
+    return '.'.join(([rel['.'.join(cs[:j])]] if j else []) + [code2word.get(c, c) for c in cs[j:]])
+for r in T3:
+    k = r['key']; kind, _, name = k.partition(':'); rn = r['release_name']; new = r['new_name']; present = r['present_name']
+    if (kind not in ('decl', 'ns', 'field') or r['decision'] not in ('rename', 'keep') or (r['decision'] == 'keep') != (new == present) or r['confidence'] not in ('high', 'medium', 'low', 'reviewed')
+            or not re.match(r"^[A-Za-z_][A-Za-z0-9_']*$", new) or new in KEYWORDS or not r['description'] or r['check'] not in ('ok', 'description', 'name', 'unsure')):
+        issues.append(('third', 'malformed answer', k, new)); continue
+    if k in bykey3: base = bykey3[k]
+    elif kind == 'field':                                # the release name is the structure's, then the code of the field
+        sr, _, fc = rn.rpartition('.'); sb = resolve3(sr, name.rpartition('.')[0])
+        if sb is None: issues.append(('third', 'structure not mapped', k, sr)); continue
+        base = sb + '.' + code2word.get(fc, fc); rn = sr + '.<' + code2word.get(fc, fc) + '>'
+    elif rn in F12: base = F12[rn]['base_name_elsewhere']          # a declaration that project 12 shares: decided for every project
+    else:
+        base = resolve3(rn, name)
+        if base is None: issues.append(('third', 'release name not mapped', k, rn)); continue
+    if base in third_bases:                              # one declaration under two keys (a namespace that had two names): the rows must agree
+        if third_bases[base][1:] != (r['decision'], new): issues.append(('third', 'two rows for one declaration, which differ', k, third_bases[base][0]))
+        continue
+    third_bases[base] = (k, r['decision'], new)
+    if base in dec:
+        d = dec[base]
+        if d['new'] != present: issues.append(('third', 'the present name is not the name the item has', k, d['new'])); continue
+        if r['decision'] == 'rename': d.update(third='rename', third_from=present, new=new, why=r['description'], conf=r['confidence'], pid='third review'); stats['third review: renamed, had a decision'] += 1
+        else: stats['third review: kept, had a decision'] += 1
+    elif base in pre:
+        if pre[base][0] != present: issues.append(('third', 'the present name is not the name the item has', k, pre[base][0])); continue
+        if r['decision'] == 'rename': third_pre[base] = r; stats['third review: renamed, named in December'] += 1
+        else: stats['third review: kept, named in December'] += 1
+    else:
+        cur = base.rpartition('.')[2]
+        if cur not in ev and cur not in SCOPED12:
+            if r['decision'] == 'rename': issues.append(('third', 'plain word, renamed', k, new))
+            continue                                     # a word the release never coded is the authors' own: it stays
+        dec[base] = dict(key=k, kind=kind, cur=cur, new=new, first=new, conf=r['confidence'], why=r['description'], pid='third review', release=rn, final=name,
+                         third=r['decision'], third_from=present, check=r['check'])
+        stats['third review: ' + ('renamed' if r['decision'] == 'rename' else 'kept') + ', had no decision'] += 1
 # ---- the copy of the framework inside the Zilber-Pink namespace follows the original
 COPY = 'ArithmeticProofFramework.subgroupInProof.'
 for b, d in list(dec.items()):
@@ -173,6 +230,8 @@ for b, d in dec.items():
     reason2[b] = d['why']
     if d['new'] == d['cur']: kept2[b] = d
     else: new_pre[b] = (d['new'], d['pid'])
+for b, r in third_pre.items():                       # names of December that the third review replaced
+    new_pre[b] = (r['new_name'], 'third review'); reason2[b] = r['description']
 # ---- machine-made words built on a replaced word (data/derived-names.tsv, from derive.py): they follow it
 DERIVED_READ = {}
 if need(W2 + '/data/derived-overrides.tsv'):
@@ -204,6 +263,18 @@ if '--no-derived' not in sys.argv:
         new_pre[b] = (r['new_name'], 'derived')
         reason2[b] = f"Machine-made name built on the former word `{r['stem']}` of a declaration it refers to; it follows that declaration's new name `{r['follows']}`."
         if r['release_name'] in DERIVED_READ: reason2[b] = DERIVED_READ[r['release_name']]['description']      # read by two readers
+    stats['derived names'] = len(derived)
+    # ---- the helper lemmas that the edits added beside a theorem (edits/EDITS.md: `<theorem>_gen`, `<theorem>_e1`, ...;
+    #      data/edit-helpers.tsv lists the 24 of them with their theorems): a helper is spelled as its theorem with a
+    #      suffix, so it follows the theorem's new name; a theorem that keeps its name leaves its helpers as they are
+    for r in table(W2 + '/data/edit-helpers.tsv', ['release_name', 'base_name', 'parent_base_name', 'suffix', 'final_name']):
+        b, pb = r['base_name'], r['parent_base_name']; cur_ = pb.rpartition('.')[2]
+        if b != pb + '_' + r['suffix'] or b in dec or b in derived: issues.append(('edit helper', 'malformed row or a helper that is itself decided', b, '')); continue
+        if pb not in new_pre or new_pre[pb][0] == cur_: continue
+        newp = new_pre[pb][0]
+        derived[b] = dict(release_name=r['release_name'], base_name=b, current_word=cur_ + '_' + r['suffix'], new_name=newp + '_' + r['suffix'], stem=cur_, follows=newp, final_name=r['final_name'])
+        new_pre[b] = (newp + '_' + r['suffix'], 'derived'); stats['helpers of edited theorems that follow'] += 1
+        reason2[b] = f"A helper lemma that an edit added beside the theorem formerly called `{cur_}` (edits/EDITS.md); it follows that theorem's new name `{newp}`."
     stats['derived names'] = len(derived)
 # ---- project-12 words on shared declarations (data/scoped-follow.tsv): in project 12 they take the name the other projects have
 follow12 = {}
@@ -334,6 +405,15 @@ if need(l4):
         assert r['word'] not in local and r['word'] in ev, r['word']
         assert r['local_name'] not in set(local.values()) and r['local_name'] not in ev, r['local_name']
         local[r['word']] = local4[r['word']] = r['local_name']
+# words that the third review found false of the local names they stand on (the hypothesis says the opposite, or the
+# thing is another kind of thing): neutral words too, by the fixed table data/local5-assign.tsv. `local_only`: the
+# word names no declaration anywhere, so it is a local name wherever it stands
+local5 = {}; local5_only = set()
+for r in table(W2 + '/data/local5-assign.tsv', ['word', 'local_name', 'local_only', 'places_listed', 'why']):
+    assert r['word'] not in local and r['word'] in ev and r['local_only'] in ('yes', 'no'), r['word']
+    assert r['local_name'] not in set(local.values()) and r['local_name'] not in ev, r['local_name']
+    local[r['word']] = local5[r['word']] = r['local_name']
+    if r['local_only'] == 'yes': local5_only.add(r['word'])
 # project-12 words used as local names in project 12: they read as the same local does in the other projects
 gp = W2 + '/data/scoped12-general.pkl'; local12 = {}
 if need(gp):
@@ -366,7 +446,7 @@ if unlisted:                                          # in the first pass as in 
     sys.exit(f'merge2: {len(unlisted)} issues are not in data/accepted-issues.tsv: the map is not written')
 for i in sorted(accepted - found_issues): print('note: listed as accepted but not found:', ' | '.join(i))
 # the tables that the name tables are written from go into the map, so that gen_names2.py reads them as they were here
-put(dict(derived_read=DERIVED_READ, same=SAME, pre=new_pre, word={}, local=local, local_only=sorted(local4), labels=labels, notation=NOTATION, derived=derived, follow12=follow12, modmap=F.get('modmap', {}), kept=F.get('kept', {}), reason=F.get('reason', {}), kept2=kept2, reason2=reason2, dec=dec),
+put(dict(derived_read=DERIVED_READ, same=SAME, pre=new_pre, word={}, local=local, local_only=sorted(set(local4) | local5_only), third_pre={b: dict(r) for b, r in third_pre.items()}, labels=labels, notation=NOTATION, derived=derived, follow12=follow12, modmap=F.get('modmap', {}), kept=F.get('kept', {}), reason=F.get('reason', {}), kept2=kept2, reason2=reason2, dec=dec),
     STAGE + ('/map-pass1.pkl' if '--no-derived' in sys.argv else '/map-new.pkl'))
 print('packets merged:', len(glob.glob(W2 + '/out/h-*.tsv')), '| decisions:', len(dec), dict(stats))
 print('confidence of renames:', dict(collections.Counter(d['conf'] for d in dec.values() if d['new'] != d['cur'])))

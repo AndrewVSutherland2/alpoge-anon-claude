@@ -9,7 +9,7 @@ open MvPolynomial IntermediateField Set UniformBoundedness.ReductionModP.J Unifo
 open UniformBounds.ProdEqMulProdSdiffSingletonOfMemTheory (IntermediateFieldBaseSubmoduleSum)
 variable {k K L : Type} [Field k] [CharZero k] [Field K] [Field L] [Algebra k K] [Algebra k L] {n m : ℕ} {g : K}
 
-theorem primeLogbPrime (m : ℕ) : m + 1 - (m + 1) ⌈/⌉ (m + 1) = m := by
+theorem add_one_sub_ceilDiv_self (m : ℕ) : m + 1 - (m + 1) ⌈/⌉ (m + 1) = m := by
   rw [Nat.ceilDiv_eq_add_pred_div, show m + 1 + (m + 1) - 1 = m + (m + 1) by omega, Nat.add_div_right _ m.succ_pos,
     Nat.div_eq_of_lt m.lt_succ_self]
   omega

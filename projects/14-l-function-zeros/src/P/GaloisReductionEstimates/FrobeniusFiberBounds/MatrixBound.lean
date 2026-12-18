@@ -187,12 +187,12 @@ theorem matrixBound_102 (hτ : S.E.divisorsImage.τ = S.D.divisorsImage.τ) (hη
   have hSphereMembership := ZeroFreeHalfPlane.Field.OrderLinearOrderCondition.mvPolynomialInProof_4 _ OnePoint.infty θ ε hValuePos_26 hNNRealIdentity_6 hε0 hg1 hg2 hg3 hToExtIdentity_2
   have hFEqRes : F = w.resInProof p (S.matrixInProof_129.top w.W) := by
     rw [resEqTop, finiteDimensionalInProof_43]; exact S.matrixInProof_88.top.symm
-  have hResEqBy : L2Filtration.IsOpposite (w.resInProof p (S.matrixInProof_129.top w.W)) (w.resInProof p (S.matrixInProof_129.existsCharZeroIsAlgClosed w.W)) := by
+  have hResEqBy : L2Filtration.IsOpposite (w.resInProof p (S.matrixInProof_129.top w.W)) (w.resInProof p (S.matrixInProof_129.smulNegCoordinateFiltration w.W)) := by
     have h := resTop w.toSubmoduleMaskElimMaskData p S.matrixInProof_129 1
     rwa [one_smul, one_smul] at h
-  have ihInProof_2 : L2Filtration.IsOpposite (t • F) (t • w.resInProof p (S.matrixInProof_129.existsCharZeroIsAlgClosed w.W)) := by
+  have ihInProof_2 : L2Filtration.IsOpposite (t • F) (t • w.resInProof p (S.matrixInProof_129.smulNegCoordinateFiltration w.W)) := by
     rw [hFEqRes]; exact hResEqBy.smul t
-  have hk : L2Filtration.PairingsCancelOnSteps (t • F) (t • w.resInProof p (S.matrixInProof_129.existsCharZeroIsAlgClosed w.W)) y := by
+  have hk : L2Filtration.PairingsCancelOnSteps (t • F) (t • w.resInProof p (S.matrixInProof_129.smulNegCoordinateFiltration w.W)) y := by
     rw [hFEqRes, distInProof_13]; exact L2Filtration.IsOpposite.smulStepCondition hResEqBy S.topInProof_13 t
   have hζ := S.E.powLeRes_2 S.u' S.toExtInProof_5
   rw [← distInProof_13] at hζ
@@ -201,7 +201,7 @@ theorem matrixBound_102 (hτ : S.E.divisorsImage.τ = S.D.divisorsImage.τ) (hη
   rw [← finiteDimensionalInProof_43] at hSStrictBound
   obtain ⟨V₀, locInl, hpr, htrImpl⟩ := S.toExtInProof_3 S.D.c₀
   have hSLeUniv := S.D.distBound_32 (S.D.ul S.D.c₀) (S.D.off S.D.c₀) (XEqTsubPosOfLtTheory_2.logLePow_64 S S.D.c₀) S.D.c₀ rfl V₀ locInl hpr _ htrImpl
-  have hβ' : -((t : ℝ) * (S.D.divisorsImageInr + S.bindInProof)) ≤ conePairing (S.Φ S.D.c₀) (t • w.resInProof p (S.matrixInProof_129.existsCharZeroIsAlgClosed w.W)) := by
+  have hβ' : -((t : ℝ) * (S.D.divisorsImageInr + S.bindInProof)) ≤ conePairing (S.Φ S.D.c₀) (t • w.resInProof p (S.matrixInProof_129.smulNegCoordinateFiltration w.W)) := by
     rw [matrixIdentity_2]
     have h := mul_le_mul_of_nonneg_left S.negY ht0Impl
     unfold NeZeroAlgebraicNumbersResData.Φ

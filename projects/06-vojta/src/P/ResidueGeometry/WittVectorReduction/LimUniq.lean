@@ -25,7 +25,7 @@ theorem limUniq (digits : PrimeSubfieldCondition_4) (zero : ArithmeticAllDegrees
   intro lim vAddRingChar traceEqZero p _ m Ω κ X _ ⟨O⟩
   have uniq : ∀ v j y y', OverAevalIdentityCondition O v j y → OverAevalIdentityCondition O v j y' → y = y' := fun v j y y' hy hy' =>
     zero _ y y' (cancel p m Ω κ X y y' (m + 1 - j) 0 (Nat.sub_le _ _) hy.1 hy'.1
-      (by rw [hy.2, hy'.2]; exact CondSuccCondition.reflImpl _ le_rfl))
+      (by rw [hy.2, hy'.2]; exact ShiftClose.reflImpl _ le_rfl))
   let line : IsUnitRealZMODConditionCarrier p → ℕ → Ω.F := fun v j => @Classical.epsilon Ω.F ⟨0⟩ (OverAevalIdentityCondition O v j)
   have updateIdentity_5 : ∀ {v j y}, OverAevalIdentityCondition O v j y → line v j = y := fun {v j y} hy =>
     uniq v j _ y (@Classical.epsilon_spec Ω.F (OverAevalIdentityCondition O v j) ⟨y, hy⟩) hy

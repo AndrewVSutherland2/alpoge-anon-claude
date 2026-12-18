@@ -26,7 +26,7 @@ theorem natDegreeBound (s : Sc) (n : ℕ) {α : Type} [LstSubgroupCondition ℂ 
 namespace logDet
 variable {S S' : T.W → α → Prop}
 theorem up (h : logDet T s S i) (l : i ≤ j := by omega) : logDet T s S j := ⟨h.c.trans (s.up l), eqvAddSubmonoid h.h (s.up l)⟩
-theorem subringLinearMap [mulIdentity s (contDiffAtEqFderiv K α) i] {R : ℕ} (h : EqvAddSubmonoidCondition T R S) [mulIdentity s R j] : logDet T s S (max i j) := ⟨subgroupEquivEval s _ _, eqvAddSubmonoid h (subgroupEquivEval s _ _)⟩
+theorem subringLinearMap [mulIdentity s (contDiffAtEqFderiv K α) i] {R : ℕ} (h : EqvAddSubmonoidCondition T R S) [mulIdentity s R j] : logDet T s S (max i j) := ⟨le_seq_of_le s _ _, eqvAddSubmonoid h (le_seq_of_le s _ _)⟩
 theorem continuousAtGt (h : logDet T s S i) (e : ∀ w a, S' w a ↔ S w a) : logDet T s S' i := ⟨h.c, fun _ _ _ _ q k => (e _ _).2 (h.h _ _ _ _ q ((e _ _).1 k))⟩
 theorem comp {S : T.W → β → Prop} (h : logDet T s S i) (α : Type) [LstSubgroupCondition K α] (f : α → β) (j : ℕ) [h' : MvPolynomialCarrier_3 K s f j] :
     logDet T s (fun w a => S w (f a)) (max i j + 1) :=
@@ -35,9 +35,9 @@ theorem comp₂ {S : T.W → β → γ → Prop} (h : logDet T s (fun w (p : β 
     (j k : ℕ) [MvPolynomialCarrier_3 K s f j] [MvPolynomialCarrier_3 K s g k] : logDet T s (fun w a => S w (f a) (g a)) (max i (max j k) + 1) :=
   h.comp α (fun a => (f a, g a)) _ (h' := .mk')
 instance (priority := 50) hIntervalIntegrableGt {ι : Sort*} {S : T.W → α → ι → Prop} [mulIdentity s (contDiffAtEqFderiv K α) i] [h : ∀ x, logDet T s (fun w a => S w a x) j] :
-    logDet T s (fun w a => ∀ x, S w a x) (max i j) := ⟨subgroupEquivEval s _ _, fun _ _ _ _ e k x => (h x).up.h _ _ _ _ e (k x)⟩
+    logDet T s (fun w a => ∀ x, S w a x) (max i j) := ⟨le_seq_of_le s _ _, fun _ _ _ _ e k x => (h x).up.h _ _ _ _ e (k x)⟩
 instance (priority := 50) priorityMulIdentity {ι : Sort*} {S : T.W → α → ι → Prop} [mulIdentity s (contDiffAtEqFderiv K α) i] [h : ∀ x, logDet T s (fun w a => S w a x) j] :
-    logDet T s (fun w a => Exists (S w a)) (max i j) := ⟨subgroupEquivEval s _ _, fun _ _ _ _ e => .imp fun x => (h x).up.h _ _ _ _ e⟩
+    logDet T s (fun w a => Exists (S w a)) (max i j) := ⟨le_seq_of_le s _ _, fun _ _ _ _ e => .imp fun x => (h x).up.h _ _ _ _ e⟩
 instance (priority := 2000) const {p : Prop} [h : mulIdentity s (contDiffAtEqFderiv K α) i] : logDet T s (fun _ (_ : α) => p) i := ⟨h.le, fun _ _ _ _ _ => id⟩
 section
 variable [h : logDet T s S i] [h' : logDet T s S' j]
@@ -84,7 +84,7 @@ instance pderivEqTotalDegree [FInProof intermediateFieldInProof_9 s] {σ : Type}
   (inferInstance : logDet intermediateFieldInProof_9 s (fun _ a => (f a)ᵀ = f a ∧ ∀ x, x ≠ 0 → 0 < x ⬝ᵥ f a *ᵥ x) _).up.continuousAtGt fun _ _ => posDef_iff_dotProduct_mulVec
 omit h [valuationSubringInProof ℝ s g j]
 theorem fderivEqZero [LstSubgroupCondition ℂ α] [InrInlCondition α] {S : α → Prop} (h : logDet intermediateFieldInProof_2 s (fun _ => S) i) [mulIdentity s (contDiffAtEqFderiv ℝ α) j] : logDet intermediateFieldInProof_9 s (fun _ => S) (max i j + 1) :=
-  ⟨subgroupEquivEval s _ _, eqvAddSubmonoid (elimCard_11 (s.factorialBoundIdentity _) h.up.c (subgroupEquivEval s _ _) h.up.h) (s.mulEqDiagonal _ 48)⟩
+  ⟨le_seq_of_le s _ _, eqvAddSubmonoid (elimCard_11 (s.factorialBoundIdentity _) h.up.c (le_seq_of_le s _ _) h.up.h) (s.mulEqDiagonal _ 48)⟩
 end
 variable {α : Type} [LstSubgroupCondition ℂ α] {f g : α → ℂ}
 theorem comapIffValuation {S : α → Prop} (h : logDet intermediateFieldInProof_2 s (fun _ => S) i) : logDet intermediateFieldInProof_21 s (fun _ => S) (i + 1) :=

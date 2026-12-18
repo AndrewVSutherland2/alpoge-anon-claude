@@ -23,29 +23,29 @@ private theorem submoduleLeExp {g g' : ℕ} {X : FieldCharZeroCharZeroContractio
   ⟨h.indep, h.base, h.top, h.card_le.trans hg, fun j => algOfSize_6 (h.size.1 j) hg,
     fun l => algOfSize_6 (h.size.2.1 l) hg, fun i => algOfSize_6 (h.size.2.2 i) hg⟩
 
-private theorem powBoundInProof_215 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b * b + 2 * b ≤ G b := by
+private theorem powBoundInProof_215 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b * b + 2 * b ≤ G b := by
   calc b * b + 2 * b ≤ (b + 2) ^ 2 := by nlinarith
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G b := hG.2 b
 
-private theorem bLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (k b : ℕ) : b ≤ G^[k] b := by
+private theorem bLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (k b : ℕ) : b ≤ G^[k] b := by
   induction k with
   | zero => exact le_rfl
   | succ k ih =>
     rw [Function.iterate_succ_apply']
     exact ih.trans ((by omega : G^[k] b ≤ G^[k] b * G^[k] b + 2 * G^[k] b).trans (powBoundInProof_215 hG _))
 
-private theorem powLeSize {G : ℕ → ℕ} (hG : ValuationCondition G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
+private theorem powLeSize {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') :
     G^[i] b ≤ G^[j] b' := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [Function.iterate_add_apply]
   exact hG.1.iterate i (hb.trans (bLePow hG k b'))
 
-private theorem cardBound_9 {G : ℕ → ℕ} (hG : ValuationCondition G) (k b : ℕ) : 2 * G^[k] b ≤ G^[k + 1] b := by
+private theorem cardBound_9 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (k b : ℕ) : 2 * G^[k] b ≤ G^[k + 1] b := by
   rw [Function.iterate_succ_apply']
   exact (by omega : 2 * G^[k] b ≤ G^[k] b * G^[k] b + 2 * G^[k] b).trans (powBoundInProof_215 hG _)
 
-private theorem cardBound_95 {G : ℕ → ℕ} (hG : ValuationCondition G) {g : ℕ} {σ ν : Type} [Fintype σ] [DecidableEq σ]
+private theorem cardBound_95 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g : ℕ} {σ ν : Type} [Fintype σ] [DecidableEq σ]
     [Fintype ν] (B : Type) [Fintype B] (hB : card B ≤ card (σ → σ ⊕ ν)) (hg : card (σ ⊕ ν) ≤ g) :
     card σ + card B ≤ G g := by
   have hs : card σ ≤ g := by rw [Fintype.card_sum] at hg; omega

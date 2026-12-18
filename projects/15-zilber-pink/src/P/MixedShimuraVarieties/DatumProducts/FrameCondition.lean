@@ -63,7 +63,7 @@ def _root_.ModSpecTheory.InfinitePlaceModelCondition (infinitePlaceInProof : ℕ
         OptimalSubvarieties.finrankLeMinpoly K (intermediateFieldIdentity (OptimalSubvarieties.co M) θ x) = OptimalSubvarieties.finrankLeMinpoly K (intermediateFieldIdentity 𝒟.θ θ x) + Module.finrank ℚ 𝔲)) ∧
   ∀ γ, OptimalSubvarieties.baseVarInProof γ → ∀ δ ∈ B.D.subMembership 3, SiegelModularVarieties.F.SubInfinitePlaceBasicTagCases (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ θ)) fun x z => x ∈ B.X r ∧ z = valuationStrictBound γ δ x
 def _root_.ModSpecTheory.InfinitePlaceLieCondition (infinitePlaceInProof : ℕ) : Prop := ∀ g, MixedSiegelBounds.SubringSubCondition_4 infinitePlaceInProof g fun M => ∀ r (𝔩 : SiegelModularVarieties.Lie (g + r)) T, OptimalSubvarieties.SubSubmoduleCondition 𝔩 T →
-  SiegelModularVarieties.F.ClosedImpl (OptimalSubvarieties.detEqUniv g r) (isHomogeneousIdentity (OptimalSubvarieties.co M)) (SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔩 T))
+  SiegelModularVarieties.F.ClosedImpl (OptimalSubvarieties.upperLeftSiegelDomain g r) (isHomogeneousIdentity (OptimalSubvarieties.co M)) (SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔩 T))
 def _root_.ModSpecTheory.InfinitePlaceSubfieldCondition_2 (infinitePlaceInProof : ℕ) : Prop := ModSpecTheory.InfinitePlaceBaseCondition infinitePlaceInProof fun _ r M _ _ B _ _ θ => ∀ (l : B.L r) x, SubSubmoduleCondition l x → ∃ K : Subfield ℂ, Countable K ∧
   ∀ z ∈ submoduleSubmodule l x, OptimalSubvarieties.finrankLeMinpoly K (intermediateFieldIdentity (OptimalSubvarieties.co M) θ z) ≤ minpolyIdentity l x
 def _root_.ModSpecTheory.coreCondition_5 (infinitePlaceInProof : ℕ) : Prop := BaseVarSubMembershipCondition → LieMinpolyIdentityCondition → MinpolyIdentityIsOpenCondition → ModSpecTheory.InfinitePlaceModelCondition infinitePlaceInProof → IsCompactSubgroupCondition → ModSpecTheory.InfinitePlaceSubfieldCondition_2 infinitePlaceInProof → ModSpecTheory.MatrixOptCondition infinitePlaceInProof
@@ -99,7 +99,7 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 def _root_.ModSpecTheory.InfinitePlaceMvPolynomialCondition (infinitePlaceInProof : ℕ) : Prop := MixedSiegelBounds.OfAssociativeAlgebraCondition infinitePlaceInProof fun g r M 𝔲 𝒟 => ∀ (μ : Type) [Fintype μ] (𝒢 : Finset (MvPolynomial (μ ⊕ Fin 𝒟.n) ℤ)),
   (∀ F ∈ 𝒢, ∃ k : ℕ, F.IsWeightedHomogeneous (Sum.elim (fun _ => 0) fun _ => 1) k) → ∃ C : ℝ,
   ∀ (k k₁ : snocLast) [NumberField k] [NumberField k₁] (a : μ → k) V,
-    V = {p ∈ OptimalSubvarieties.detEqUniv g r | ∀ F ∈ 𝒢, aeval (Sum.elim (fun i => (a i : ℂ)) (𝒟.θ p)) F = 0} → ∀ T ∈ V, ∀ y (t : ℝ),
+    V = {p ∈ OptimalSubvarieties.upperLeftSiegelDomain g r | ∀ F ∈ 𝒢, aeval (Sum.elim (fun i => (a i : ℂ)) (𝒟.θ p)) F = 0} → ∀ T ∈ V, ∀ y (t : ℝ),
     OptimalSubvarieties.ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ k → (∀ i, rtImpl (𝒟.θ T) i ∈ k) → OptimalSubvarieties.ThetaGaloisOrbits.MvPolynomialAevalCondition M T k₁ y → OptimalSubvarieties.ThetaGaloisOrbits.matrixInProof_2 M 𝔲 T → OptimalSubvarieties.ThetaGaloisOrbits.MetricBallCondition_4 𝔲 V T →
     submoduleInProof_3 k (OptimalSubvarieties.ThetaGaloisOrbits.DimFinrankCondition M 𝔲 T) t → ht y ≤ C * (logDiscr_2 k + t + Module.finrank ℚ k + ht a)
 end MixedShimura
@@ -111,7 +111,7 @@ open SiegelModularVarieties (Pt IdealIndRenameBindData)
 open SiegelModularVarieties.F (isHomogeneousIdentity)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 def _root_.ModSpecTheory.IsTranscendenceBasisSubringCondition (infinitePlaceInProof : ℕ) (Q : ∀ (n : ℕ) (D : Datum n) (_ : MatrixMvPolynomialCondition n ℂ) (κ : Type) [Fintype κ], (MatrixMvPolynomialCondition n ℂ → κ → ℂ) → Subgroup (memPts n) → Prop) : Prop :=
-  ModSpecTheory.SubringBaseCondition_4 infinitePlaceInProof fun _ r M 𝔲 B κ _ θ => ∀ n D μ₀ (e : RankMatrixCondition D μ₀ r B 𝔲) Γ, μ₀ ∈ pts D → e.SubgroupSubMembershipCondition M Γ → Q n D μ₀ κ (fun μ => θ (e.σ μ)) Γ
+  ModSpecTheory.SubringBaseCondition_4 infinitePlaceInProof fun _ r M 𝔲 B κ _ θ => ∀ n D μ₀ (e : RankMatrixCondition D μ₀ r B 𝔲) Γ, μ₀ ∈ periodPoints D → e.SubgroupSubMembershipCondition M Γ → Q n D μ₀ κ (fun μ => θ (e.σ μ)) Γ
 def _root_.ModSpecTheory.AddSubgroupMatrixCondition_3 (infinitePlaceInProof : ℕ) : Prop := ModSpecTheory.IsTranscendenceBasisSubringCondition infinitePlaceInProof fun _ D μ₀ _ _ Θ _ => ∀ W, SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (isHomogeneousIdentity Θ) W → SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (castGtDet D μ₀) W
 def _root_.ModSpecTheory.InfinitePlaceClosedCondition (infinitePlaceInProof : ℕ) : Prop := ModSpecTheory.IsTranscendenceBasisSubringCondition infinitePlaceInProof fun _ D μ₀ _ _ Θ Γ => ∀ W, SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ) W → SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (isHomogeneousIdentity Θ) W
 end MixedShimura

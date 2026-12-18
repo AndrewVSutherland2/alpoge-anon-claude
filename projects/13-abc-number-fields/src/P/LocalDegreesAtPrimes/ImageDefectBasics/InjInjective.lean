@@ -177,7 +177,7 @@ theorem fiberSumMap : SubBigOperatorsTheory.SupportMonomialCondition_3 → SubBi
     have hL2 : Real.log 2 ≤ Real.log (2 * H * (k * R)) :=
       Real.log_le_log two_pos (by nlinarith)
     have hl2Impl := Real.log_two_gt_d9
-    have differentiableOnEqExp := logBound_31 (by linarith : (0 : ℝ) ≤ k * R)
+    have argumentInProof_397 := logBound_31 (by linarith : (0 : ℝ) ≤ k * R)
     set x : ℝ := k * R
     set L := Real.log (2 * H * x)
     have h2 : x ^ 2 * Real.log 2 ≤ x ^ 2 * L := by gcongr

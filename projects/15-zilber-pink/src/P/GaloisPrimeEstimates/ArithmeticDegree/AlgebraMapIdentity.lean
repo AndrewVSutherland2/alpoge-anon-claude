@@ -46,7 +46,7 @@ theorem algebraMapIdentity_71 (L : Type) [Field L] [NumberField L] [IsGalois ℚ
   have hLtOfLtOfLeIdentity_4 : 0 < Λ := by
     rw [hLogIdentity_37]
     exact lt_of_lt_of_le (div_pos hnum hC₀) hENNRealGt
-  have differentiableOnEqExp : ∀ P : Nat.Primes, 0 ≤ Real.log ((P : ℕ) : ℝ) := fun P => Real.log_natCast_nonneg _
+  have argumentInProof_397 : ∀ P : Nat.Primes, 0 ≤ Real.log ((P : ℕ) : ℝ) := fun P => Real.log_natCast_nonneg _
   let ω : TotalDegreeRegularCondition :=
     { S := S'
       w := fun P => if P ∈ S' then Real.log ((P : ℕ) : ℝ) / Λ else 0
@@ -61,7 +61,7 @@ theorem algebraMapIdentity_71 (L : Type) [Field L] [NumberField L] [IsGalois ℚ
         intro P
         by_cases hP : P ∈ S'
         · simp only [hP, if_true]
-          exact div_nonneg (differentiableOnEqExp P) hLtOfLtOfLeIdentity_4.le
+          exact div_nonneg (argumentInProof_397 P) hLtOfLtOfLeIdentity_4.le
         · simp only [hP, if_false, le_refl]
       supp := by
         intro P hP

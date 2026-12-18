@@ -57,7 +57,7 @@ theorem wittVectorMembership_5 {j : Fin d → ℕ} (hj : ∀ l, j l ≤ m + 1) :
   rw [S.wittVectorIdentity_6 ok.pf hj, fderivEqZero_2]
   exact (Cone.coneGen _).spanInProof fun l _ => Cone.gen ⟨l, j l, hj l, rfl⟩
 
-theorem flatMem_2 : SmulBoxMatrixInfixlData (S.matrixNeZero γ ι g d) := by
+theorem flatMem_2 : IsPairingAdditiveCone (S.matrixNeZero γ ι g d) := by
   obtain ⟨ℒ, flat, sub, -⟩ :=
     S.matrixEqZero_5 (n := m + 1) (E := fun l : Fin d => isHomogeneousIdentity ι (ResidueGeometry.column g l)) (matrixZModZModGt g d)
   have le : S.matrixNeZero γ ι g d ⊆ ℒ := fun x => Cone.zModIff ⟨flat.zero, flat.smul, flat.box⟩
@@ -73,13 +73,13 @@ theorem xIdentity_102 {z : W.M.F} (hz : z ∈ S.matrixNeZero γ ι g d) : SubMat
 theorem lowLam (mulEqCard : SignIdentityWittVectorCondition g d) {z : W.M.F} (hz : z ∈ S.matrixNeZero γ ι g d) :
     L2Filtration.PairingsCancelOnSteps (S.wittVector_4 γ ι (low p m d)) (S.spanRange_6 γ lam ι m d) z := by
   have o := (S.wittVectorLow_2 (ι := ι) ok m d).1
-  refine o.iffStepAddComm.2 (Cone.zModIff (𝒦 := {z | RadialMetricAction.IdealIndRenameBindData _ _ z})
-    ⟨by simp [RadialMetricAction.IdealIndRenameBindData], fun c _ h => h.smul c, fun _ h _ h' => IdealIndRenameBindData.box o h h'⟩ ?_ hz)
+  refine o.iffStepAddComm.2 (Cone.zModIff (𝒦 := {z | RadialMetricAction.ConePairingsCancelAt _ _ z})
+    ⟨by simp [RadialMetricAction.ConePairingsCancelAt], fun c _ h => h.smul c, fun _ h _ h' => ConePairingsCancelAt.box o h h'⟩ ?_ hz)
   rintro _ ⟨l, j, hj, rfl⟩
   rw [← S.wittVectorEqAdd ok.pf (finrankIdentity_4 g l) hj]
   exact o.iffStepAddComm.1 (S.wittVectorLow_3 ok (mulEqCard.finrankLeMinpoly_2 l hj))
 
-theorem formsLam (mulEqCard : SignIdentityWittVectorCondition g d) : SmulBoxMatrixInfixlData (S.formsImpl γ lam ι g d) := by
+theorem formsLam (mulEqCard : SignIdentityWittVectorCondition g d) : IsPairingAdditiveCone (S.formsImpl γ lam ι g d) := by
   have topInProof := (S.wittVectorLow_2 (ι := ι) ok m d).1
   exact (S.flatMem_2 ok).shift topInProof.symm fun x hx =>
     (add_comm _ _).trans (topInProof.iffStepAddComm.1 (S.lowLam ok mulEqCard hx))

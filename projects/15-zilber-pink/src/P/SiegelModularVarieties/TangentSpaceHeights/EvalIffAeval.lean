@@ -56,8 +56,8 @@ theorem pNeEval_2 (p : Fin 2 → Polynomial ℂ) : ∃ P : MvPolynomial (Fin 2) 
   have := MvPolynomial.comp_aeval_apply p (Polynomial.aeval t) P
   rw [h1, map_zero] at this
   simpa [MvPolynomial.coe_aeval_eq_eval] using this.symm
-theorem genIdentityIdentity_3 {𝔲 : Sub r} (hs : ∀ S ∈ 𝔲, S.IsSymm) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) {S : Pt r} (hS : S ∈ submoduleMatrix_6 ℂ 𝔲)
-    (c₀ : Ox r → toLexInProof g M) {Y : Type} {e : Y → Ox r → ℤ} (he : ∀ χ, PpImpl 𝔲 (e χ)) : genIdentity c₀ e (T + distBound_6 g S) = genIdentity c₀ e T := by
+theorem genIdentityIdentity_3 {𝔲 : Sub r} (hs : ∀ S ∈ 𝔲, S.IsSymm) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {S : Pt r} (hS : S ∈ submoduleMatrix_6 ℂ 𝔲)
+    (c₀ : Ox r → toLexInProof g M) {Y : Type} {e : Y → Ox r → ℤ} (he : ∀ χ, PpImpl 𝔲 (e χ)) : genIdentity c₀ e (T + lowerRightBlock g S) = genIdentity c₀ e T := by
   have a0 : S.IsSymm ∧ ∀ χ, ∑ o, (e χ o : ℂ) * atTopElim S o = 0 := by
     induction hS using Submodule.span_induction with
     | mem _ h =>
@@ -78,7 +78,7 @@ theorem genIdentityIdentity_3 {𝔲 : Sub r} (hs : ∀ S ∈ 𝔲, S.IsSymm) {T 
       have := congrArg (c * ·) (h.2 χ)
       simpa only [atTopElim, smul_mulVec, dotProduct_smul, smul_eq_mul, Finset.mul_sum, mul_zero, mul_div_assoc,
         mul_left_comm c] using this
-  have a1 : ∀ p : elimAddCases g r M, OptimalSubvarieties.co M (T + distBound_6 g S) p = OptimalSubvarieties.co M T p * ex (atTopElim S p.1) := fun ⟨o, c⟩ => by
+  have a1 : ∀ p : elimAddCases g r M, OptimalSubvarieties.co M (T + lowerRightBlock g S) p = OptimalSubvarieties.co M T p * ex (atTopElim S p.1) := fun ⟨o, c⟩ => by
     rw [← distBoundIdentity_7, (differentiableOnGtBall hT isSymm_zero rfl a0.1 1).2, addIdentity_11 hT.1, mul_assoc, ← ThetaGaloisAction.addEqMul]
     simp [valueNonpos, oneIdentity_25, zzImpl, atTopElim]
   funext j
@@ -94,7 +94,7 @@ theorem evalIffAeval (sizeInProof : LieIntegralBoundCondition) : SubringContains
   rcases isEmpty_or_nonempty (Fin D.n) with h0 | ⟨⟨i₀⟩⟩
   · exact ⟨0, ∅, fun i => h0.elim i, fun T hT => absurd (Subsingleton.elim _ _) (D.model.ne T hT.1)⟩
   let b : Fin D.n → Ox r → ℕ := fun i o => ∑ c, D.α i (o, c)
-  refine ⟨fun i o => (b i o : ℤ) - b i₀ o, {f | ∀ T, (T ∈ detEqUniv g r ∧ ∀ f ∈ 𝒯, f T = 0) → (∀ o, OptimalSubvarieties.co M T (o, c₀ o) ≠ 0) →
+  refine ⟨fun i o => (b i o : ℤ) - b i₀ o, {f | ∀ T, (T ∈ upperLeftSiegelDomain g r ∧ ∀ f ∈ 𝒯, f T = 0) → (∀ o, OptimalSubvarieties.co M T (o, c₀ o) ≠ 0) →
     aeval (genIdentity c₀ (fun i o => (b i o : ℤ) - b i₀ o) T) f = 0}, fun i => ?_,
     fun T hT hNeInProof => ⟨fun f hf => hf T hT hNeInProof, fun Δ S h1 h2 h3 hN h𝒢 Y e' heImpl j => ?_⟩⟩
   · obtain ⟨a1, a2⟩ := D.hom i i₀
@@ -149,7 +149,7 @@ theorem evalIffAeval (sizeInProof : LieIntegralBoundCondition) : SubringContains
     fun_prop)
   have := hN (constantCoeffEqAlgebraMap T Δ S) ⟨differentiableAtGtTop, fun t _ => (ac t).1⟩ (tIdentity _ _ _) (fun t _ => ⟨(ac t).1, fun f hf => xMembership_16 f hf t⟩)
     fun j => (pNeEval_2 fun i => .C (T (j i).1 (j i).2) + .X * .C (Δ (j i).1 (j i).2) +
-      .X ^ 2 * .C (distBound_6 g S (j i).1 (j i).2)).imp fun P hP => ⟨hP.1, fun t _ => by
+      .X ^ 2 * .C (lowerRightBlock g S (j i).1 (j i).2)).imp fun P hP => ⟨hP.1, fun t _ => by
         rw [← hP.2 t]
         simp only [existsNeZeroInjective, constantCoeffEqAlgebraMap, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Polynomial.eval_add, Polynomial.eval_mul,
           Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_X]⟩

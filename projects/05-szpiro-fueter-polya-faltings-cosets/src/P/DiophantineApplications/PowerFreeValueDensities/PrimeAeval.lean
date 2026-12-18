@@ -73,8 +73,8 @@ private theorem monicNePadicValRat (f : ℤ[X]) (m : ℤ) (p : ℕ) (hp : p.Prim
   classical
   have : Fact p.Prime := ⟨hp⟩
   set F := f.map (Int.castRingHom ℚ) with hF
-  have rEqZero : f ≠ 0 := by rintro rfl; simp at hNeInProof
-  have hF0 : F ≠ 0 := (Polynomial.map_ne_zero_iff (RingHom.injective_int _)).mpr rEqZero
+  have argumentInProof_438 : f ≠ 0 := by rintro rfl; simp at hNeInProof
+  have hF0 : F ≠ 0 := (Polynomial.map_ne_zero_iff (RingHom.injective_int _)).mpr argumentInProof_438
   have monicInProof_34 : F.eval (m : ℚ) = ((f.eval m : ℤ) : ℚ) := by
     rw [hF, eval_intCast_map]; rfl
   obtain ⟨u, hu⟩ := UniqueFactorizationMonoid.prod_normalizedFactors hF0
@@ -93,7 +93,7 @@ private theorem monicNePadicValRat (f : ℤ[X]) (m : ℤ) (p : ℕ) (hp : p.Prim
   have heval : ((f.eval m : ℤ) : ℚ) = (S.map (eval (m : ℚ))).prod * f.leadingCoeff := by
     rw [← monicInProof_34, ← hu, hruImpl, eval_mul, eval_C, eval_multiset_prod, hCoeffEqLeadingCoeff]
   have hLeadingCoeffNeLeadingCoeffNeZero : (f.leadingCoeff : ℚ) ≠ 0 := by
-    exact_mod_cast leadingCoeff_ne_zero.mpr rEqZero
+    exact_mod_cast leadingCoeff_ne_zero.mpr argumentInProof_438
   have hGenNeMulNeZero : (S.map (eval (m : ℚ))).prod ≠ 0 := by
     intro h
     apply hNeInProof
@@ -157,8 +157,8 @@ theorem primeAeval : PrimeLeadingCoeffCondition := by
       padicValRat p (g.eval (m : ℚ)) := by
     rcases neg_one_pow_eq_or ℚ g.natDegree with h | h <;> simp [h, padicValRat.neg]
   have hLeadingCoeffNeLeadingCoeffNeZero : (f.leadingCoeff : ℚ) ≠ 0 := by
-    have rEqZero : f ≠ 0 := by rintro rfl; simp at hNeInProof
-    exact_mod_cast leadingCoeff_ne_zero.mpr rEqZero
+    have argumentInProof_438 : f ≠ 0 := by rintro rfl; simp at hNeInProof
+    exact_mod_cast leadingCoeff_ne_zero.mpr argumentInProof_438
   have hNatDegreeNeMulNeZero : (-1) ^ g.natDegree * g.eval (m : ℚ) ≠ 0 := mul_ne_zero (by simp) hg0
   have hvc : padicValRat p (f.leadingCoeff : ℚ) = 0 := by
     rw [padicValRat.of_int, padicValInt.eq_zero_of_not_dvd hlc]; rfl

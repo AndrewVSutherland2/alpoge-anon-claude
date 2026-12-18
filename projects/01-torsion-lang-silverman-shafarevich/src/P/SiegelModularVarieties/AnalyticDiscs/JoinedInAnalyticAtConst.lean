@@ -140,13 +140,13 @@ theorem pushEvalGt : SubgroupMvPolynomialCondition_2 := by
       (Continuous.mul (by fun_prop) hContinuousEqContinuousSnd)) continuous_const)) continuous_const (by fun_prop)
     (fun s t => by have := (hr1 _ (hn t)).2 s s.2; simpa only [evalGt, Set.mem_setOf_eq] using this)
     (fun s => by simp [hr0]) (by simp) (fun s => by simpa [hr0] using hq) (fun t => by simpa using (hγ t).2)
-  obtain ⟨c2, memComplSingletonIff, h21, memComplSingletonIff_2⟩ := hl2Impl hl hc (fun s t => b + r (γ t).1 • ((1 - (s : ℝ)) • o + (s : ℝ) • o'))
+  obtain ⟨c2, argumentInProof_436, h21, memComplSingletonIff_2⟩ := hl2Impl hl hc (fun s t => b + r (γ t).1 • ((1 - (s : ℝ)) • o + (s : ℝ) • o'))
     (fun _ => q) c1 (continuous_const.add (Continuous.smul hContinuousEqContinuousSnd (by fun_prop))) continuous_const c1.2
     (fun s t => by have := intermediateFieldAdjoin_53 s s.2 _ (hr1 _ (hn t)).1; simpa only [evalGt, Set.mem_setOf_eq] using this)
     (fun s => by simp [hr0]) (by simpa using h10Impl.symm) (fun s => by simpa [hr0] using hq)
     (fun t => by simpa using h12 t)
   refine ⟨⟨⟨fun t => (r (γ t).1, c2 t), hrc.prodMk c2.2⟩, ?_, ?_⟩, fun t => ⟨(hr1 _ (hn t)).1, ?_⟩⟩
-  · simpa [hr0] using memComplSingletonIff
+  · simpa [hr0] using argumentInProof_436
   · simpa [hr0] using h21.trans h11Impl
   · simpa using memComplSingletonIff_2 t
 
@@ -186,13 +186,13 @@ theorem hrankRank : SubgroupMvPolynomialCondition_5 := by
   filter_upwards [ball_mem_nhds w hε] with x hx
   have hs : ∀ s : smulSmulIMulIEq, (1 - (s : ℝ)) • w + (s : ℝ) • x ∈ ball w ε := fun s =>
     convex_ball w ε (mem_ball_self hε) hx (sub_nonneg.2 s.2.2) s.2.1 (by ring)
-  obtain ⟨c2, memComplSingletonIff, h21, memComplSingletonIff_2⟩ := (hl d Φ h S hc).2
+  obtain ⟨c2, argumentInProof_436, h21, memComplSingletonIff_2⟩ := (hl d Φ h S hc).2
     ⟨fun z => b + c z.2 • ((1 - (z.1 : ℝ)) • w + (z.1 : ℝ) • x - b), by fun_prop⟩
     ⟨fun s => σ ((1 - (s : ℝ)) • w + (s : ℝ) • x), hσ.comp_continuous (by fun_prop) fun s => (hball _ (hs s)).2⟩
     c1 (fun z => (hball _ (hs z.1)).1 z.2 trivial) (fun s => by simp) (by simpa using h10Impl.symm)
     (fun s => by simpa using hS _ (hball _ (hs s)).2) (fun t => by simpa using h12 t)
   refine ⟨⟨⟨fun t => (c t, c2 t), by fun_prop⟩, ?_, ?_⟩, fun t => ⟨trivial, ?_⟩⟩
-  · simpa using memComplSingletonIff
+  · simpa using argumentInProof_436
   · simpa using h21
   · simpa using memComplSingletonIff_2 t
 

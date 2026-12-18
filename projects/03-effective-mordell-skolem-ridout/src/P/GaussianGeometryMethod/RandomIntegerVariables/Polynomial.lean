@@ -20,8 +20,8 @@ theorem valueNonneg_6 (A : MixedSampleSpace → Prop) : 0 ≤ eventProbability A
 
 theorem measureBound_2 {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z α)) (Q : σ → ℤ) (hQ : ∀ α, 1 ≤ Q α) (p : Measure (σ → ℤ))
     [IsProbabilityMeasure p] :
-    fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % Q α) (Measure.pi fun α => measureInProof_6 (Q α)) ≤
-      fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω) p + fderivEqAdd (p.map fun x α => x α % Q α) (Measure.pi fun α => measureInProof_6 (Q α)) := by
+    tvDist (productUniformMeasure.map fun ω α => Z α ω % Q α) (Measure.pi fun α => measureInProof_6 (Q α)) ≤
+      tvDist (productUniformMeasure.map fun ω α => Z α ω) p + tvDist (p.map fun x α => x α % Q α) (Measure.pi fun α => measureInProof_6 (Q α)) := by
   have := fun α => isProbabilityMeasureMeasure (hQ α)
   exact (addBound_17 _ _ _).trans (add_le_add (discreteMeasurableSpaceLe (ResidueGeometry.Loc.pi l) (fun x α => x α % Q α) p) le_rfl)
 
@@ -54,7 +54,7 @@ theorem measureIdentity_16 {E : MixedSampleSpace → σ → ZMod q} (h : IsUnifo
     rw [e, measureReal_empty, Finset.prod_eq_zero (Finset.mem_univ α) (by simp [hα])]
 
 theorem measureNeZMod {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z α)) {E : σ → MixedSampleSpace → ZMod q} (h : IsUniformLocal fun ω α => E α ω) :
-    fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => measureInProof_6 q) ≤
+    tvDist (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => measureInProof_6 q) ≤
       eventProbability fun ω => ∃ α, E α ω ≠ (Z α ω : ZMod q) := by
   rw [← measureIdentity_16 h]
   refine (realBound_3 ((ResidueGeometry.Loc.pi l).comp fun x α => x α % (q : ℤ))
@@ -66,7 +66,7 @@ theorem measureNeZMod {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z 
 
 theorem zModLeMeasure {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z α)) : ∃ E : σ → MixedSampleSpace → ZMod q,
     (IsUniformLocal fun ω α => E α ω) ∧ (eventProbability fun ω => ∃ α, E α ω ≠ (Z α ω : ZMod q)) ≤
-      fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => measureInProof_6 q) := by
+      tvDist (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => measureInProof_6 q) := by
   obtain ⟨E₀, -, -, distInProof_12, -⟩ := ResidueGeometry.finsuppIdentity (σ → ZMod q) ∅
   have locInProof_68 : Loc fun ω α => (Z α ω : ZMod q) := (ResidueGeometry.Loc.pi l).comp fun x α => (x α : ZMod q)
   have mulMemToSubmodule : Loc fun ω α => Z α ω % (q : ℤ) := (ResidueGeometry.Loc.pi l).comp fun x α => x α % (q : ℤ)
@@ -74,7 +74,7 @@ theorem zModLeMeasure {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z 
   obtain ⟨I, hI⟩ := distInProof_12.1
   obtain ⟨I', hI'⟩ := locInProof_68
   obtain ⟨g, -, hg⟩ := ResidueGeometry.renamingBound (I := I ∪ I') (hI.mono (by simp)) (hI'.mono (by simp))
-    (ε := fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => measureInProof_6 q)) fun A => by
+    (ε := tvDist (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => measureInProof_6 q)) fun A => by
       rw [← measureIdentity_16 distInProof_12, absSubCommMeasureEq]
       have h := (abs_sub_le_iff.1 (realBound (productUniformMeasure.map fun ω α => ((E₀ ω α).val : ℤ))
         (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) {c | (fun α => (c α : ZMod q)) ∈ A})).1
@@ -105,26 +105,26 @@ end Hom
 
 variable {R : UltrafilterFilterAtTopUniformOnData} {σ τ : Type} [Fintype σ] [Fintype τ]
 
-theorem primeInProof_13 : ∀ᶠ p in R.algebraMapGt, p.2.Prime := by
+theorem primeInProof_13 : ∀ᶠ p in R.primeDensityFilter, p.2.Prime := by
   filter_upwards [R.aMembershipEventuallyMem, R.tendstoFilter_4.eventually (tendstoFilter.eventually_ge_atTop 1)] with p h hJImpl
   exact (R.primeLePow h hJImpl).1
 
 theorem primesIff_2 {f g : ℕ × ℕ → ℝ} :
-    f =O[R.algebraMapGt] g ↔ (fun p : ℕ × Nat.Primes => f (p.1, p.2)) =O[R.filterPrimes] fun p => g (p.1, p.2) := by
+    f =O[R.primeDensityFilter] g ↔ (fun p : ℕ × Nat.Primes => f (p.1, p.2)) =O[R.filterPrimes] fun p => g (p.1, p.2) := by
   simp only [isBigO_iff, R.filterPrimesIffPrime]
   refine exists_congr fun c => ⟨fun h => h.mono fun p hp _ => hp, fun h => ?_⟩
   filter_upwards [h, primeInProof_13] with p hp hP using hp hP
 
-theorem primesIff {Z : σ → submoduleProjectiveVarieties} : R.MeasureUniformOnCondition_2 Z ↔
-    (fun p : ℕ × Nat.Primes => fderivEqAdd (productUniformMeasure.map fun ω α => Z α p.1 ω % (((p.2 : ℕ) ^ R.n : ℕ) : ℤ))
+theorem primesIff {Z : σ → IntVariableSeq} : R.MeasureUniformOnCondition_2 Z ↔
+    (fun p : ℕ × Nat.Primes => tvDist (productUniformMeasure.map fun ω α => Z α p.1 ω % (((p.2 : ℕ) ^ R.n : ℕ) : ℤ))
       (Measure.pi fun _ => measureInProof_6 (((p.2 : ℕ) ^ R.n : ℕ) : ℤ))) =O[R.filterPrimes] fun p => 1 / R.J p.1 := by
   simp only [Nat.cast_pow]
   exact primesIff_2
 
 theorem powLeExp_9 : ∀ᶠ p in R.filterPrimes, R.J p.1 * (((p.2 : ℕ) ^ R.n : ℕ) : ℝ) ≤ Real.exp (R.logInProof_17 p.1) := by
   rw [R.filterPrimesIffPrime]
-  have differentiableOnEqExp := (Real.tendsto_log_atTop.comp (tendstoFilter (R := R))).eventually_ge_atTop ((11 * R.n + 1 : ℕ) : ℝ)
-  filter_upwards [R.aMembershipEventuallyMem, R.tendstoFilter_4.eventually (tendstoFilter.eventually_ge_atTop 2), R.tendstoFilter_4.eventually differentiableOnEqExp]
+  have argumentInProof_397 := (Real.tendsto_log_atTop.comp (tendstoFilter (R := R))).eventually_ge_atTop ((11 * R.n + 1 : ℕ) : ℝ)
+  filter_upwards [R.aMembershipEventuallyMem, R.tendstoFilter_4.eventually (tendstoFilter.eventually_ge_atTop 2), R.tendstoFilter_4.eventually argumentInProof_397]
     with p h hJImpl hl _
   have hP := (R.primeLePow h (by linarith)).2.2.1
   have hJ0Impl : 0 < R.J p.1 := by linarith
@@ -132,7 +132,7 @@ theorem powLeExp_9 : ∀ᶠ p in R.filterPrimes, R.J p.1 * (((p.2 : ℕ) ^ R.n :
     refine hP.trans ?_
     rw [pow_succ' _ 10]
     gcongr
-  have hAlgebraMapNeZero : 0 ≤ Real.log (R.J p.1) := Real.log_nonneg (by linarith)
+  have argumentInProof_405 : 0 ≤ Real.log (R.J p.1) := Real.log_nonneg (by linarith)
   calc R.J p.1 * ((p.2 ^ R.n : ℕ) : ℝ) ≤ R.J p.1 * (R.J p.1 ^ 11) ^ R.n := by
         push_cast
         gcongr
@@ -141,27 +141,27 @@ theorem powLeExp_9 : ∀ᶠ p in R.filterPrimes, R.J p.1 * (((p.2 : ℕ) ^ R.n :
         ring
     _ ≤ Real.exp (R.logInProof_17 p.1) := by
         rw [logInProof_17, sq]
-        exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right hl hAlgebraMapNeZero)
+        exact Real.exp_le_exp.2 (mul_le_mul_of_nonneg_right hl argumentInProof_405)
 
-theorem mulLeExp_5 {z : ℕ → ℝ} (hz : R.FilterLogCondition z) {Q : ℕ → ℕ} (h1 : ∀ i, 1 ≤ Q i) (hQ : R.FilterExpCondition_2 (coeffEqSupport Q))
-    (h : R.logHeightLeFinrank_2 (fun i => Real.log (Q i)) < R.logHeightLeFinrank_2 z) : ∀ᶠ i in (R.U : Filter ℕ), R.J i * Q i ≤ Real.exp (z i) := by
-  have differentiableOnEqExp : Tendsto (fun i => Real.log (R.J i) / R.J i) (R.U : Filter ℕ) (𝓝 0) :=
+theorem mulLeExp_5 {z : ℕ → ℝ} (hz : R.FilterLogCondition z) {Q : ℕ → ℕ} (h1 : ∀ i, 1 ≤ Q i) (hQ : R.FilterExpCondition_2 (castNatSeq Q))
+    (h : R.scaledUltralimit (fun i => Real.log (Q i)) < R.scaledUltralimit z) : ∀ᶠ i in (R.U : Filter ℕ), R.J i * Q i ≤ Real.exp (z i) := by
+  have argumentInProof_397 : Tendsto (fun i => Real.log (R.J i) / R.J i) (R.U : Filter ℕ) (𝓝 0) :=
     Real.isLittleO_log_id_atTop.tendsto_div_nhds_zero.comp tendstoFilter
-  have h₁ := differentiableOnEqExp.add hQ.filterGtLog.1
+  have h₁ := argumentInProof_397.add hQ.filterGtLog.1
   rw [zero_add] at h₁
   filter_upwards [h₁.eventually_lt hz.tendstoGtAtTop_5 h, valuePos_18] with i hi hJImpl
   have hAevalGtElim : (0 : ℝ) < Q i := by exact_mod_cast h1 i
   rw [← add_div, div_lt_div_iff_of_pos_right hJImpl, ← Real.log_mul hJImpl.ne' hAevalGtElim.ne'] at hi
   exact ((Real.log_lt_iff_lt_exp (mul_pos hJImpl hAevalGtElim)).1 hi).le
 
-theorem filterPrimesIsUnit {u : uniformOnInProof} (hu : R.FilterExpCondition_2 u) (h0 : ∀ᶠ i in (R.U : Filter ℕ), u i ≠ 0) :
+theorem filterPrimesIsUnit {u : IntSeq} (hu : R.FilterExpCondition_2 u) (h0 : ∀ᶠ i in (R.U : Filter ℕ), u i ≠ 0) :
     ∀ᶠ p in R.filterPrimes, IsUnit (u p.1 : ZMod ((p.2 : ℕ) ^ R.n)) := by
   filter_upwards [R.filterPrimes_2 u hu h0] with p hp
   rw [ZMod.coe_int_isUnit_iff_isCoprime]
   push_cast
   exact ((Nat.prime_iff_prime_int.1 p.2.2).coprime_iff_not_dvd.2 hp).pow_left
 
-theorem fIdentityValueNonnegGt [DecidableEq σ] [DecidableEq τ] {Z : σ → submoduleProjectiveVarieties} {E} (h : R.FilterPrimesPrimesCondition Z E) {Z' : τ → submoduleProjectiveVarieties}
+theorem fIdentityValueNonnegGt [DecidableEq σ] [DecidableEq τ] {Z : σ → IntVariableSeq} {E} (h : R.FilterPrimesPrimesCondition Z E) {Z' : τ → IntVariableSeq}
     (Φ : ∀ p : ℕ × Nat.Primes, (σ → ZMod ((p.2 : ℕ) ^ R.n)) →+ (τ → ZMod ((p.2 : ℕ) ^ R.n)))
     (hΦ : ∀ᶠ p in R.filterPrimes, Function.Surjective (Φ p))
     (hZImpl : ∀ p ω, Φ p (fun α => (Z α p.1 ω : ZMod _)) = fun β => (Z' β p.1 ω : ZMod _)) :

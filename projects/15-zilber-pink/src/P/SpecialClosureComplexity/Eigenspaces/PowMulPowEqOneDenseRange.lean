@@ -12,19 +12,19 @@ variable {n : ℕ} {L : LieLattice n} {l : ℕ}
 theorem algebraMapIdentity_2 {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R') (x : MatrixMvPolynomialCondition n R) :
     f.mapMatrix (ad L R x) = ad L R' fun i => f (x i) := by
   ext p q; simp [ad, Matrix.sum_apply]
-theorem mapMatrixIdentity_6 {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R') : f.mapMatrix (isKillingDistinct L R) = isKillingDistinct L R' := by
-  ext p q; simp [isKillingDistinct]
+theorem mapMatrixIdentity_6 {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R') : f.mapMatrix (killingMatrix L R) = killingMatrix L R' := by
+  ext p q; simp [killingMatrix]
 theorem mapMatrixIdentity {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R') (A : FlipCondition n R) (x : MatrixMvPolynomialCondition n R) :
     (f.mapMatrix A *ᵥ fun i => f (x i)) = fun i => f ((A *ᵥ x) i) := by
   ext p; simp [mulVec, dotProduct]
 
-theorem matrixPosDef_4 {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ pts L) : ∀ᶠ t in 𝓝 y, (-(isKillingDistinct L ℝ * matrixInProof_21 L t)).PosDef := by
+theorem matrixPosDef_4 {y : MatrixMvPolynomialCondition n ℝ} (h : y ∈ periodPoints L) : ∀ᶠ t in 𝓝 y, (-(killingMatrix L ℝ * matrixInProof_21 L t)).PosDef := by
   have c0 : Continuous (ad L ℝ) := (matrixInProof_14 L ℝ).continuous_on_pi
-  have c1 : Continuous fun z : MatrixMvPolynomialCondition n ℝ × MatrixMvPolynomialCondition n ℝ => z.2 ⬝ᵥ (-(isKillingDistinct L ℝ * matrixInProof_21 L z.1)) *ᵥ z.2 :=
+  have c1 : Continuous fun z : MatrixMvPolynomialCondition n ℝ × MatrixMvPolynomialCondition n ℝ => z.2 ⬝ᵥ (-(killingMatrix L ℝ * matrixInProof_21 L z.1)) *ᵥ z.2 :=
     continuous_snd.dotProduct ((continuous_const.mul (continuous_const.add
       (((c0.comp continuous_fst).pow 2).const_smul (2 : ℝ)))).neg.matrix_mulVec continuous_snd)
   filter_upwards [(isCompact_sphere (0 : MatrixMvPolynomialCondition n ℝ) 1).eventually_forall_of_forall_eventually
-    (P := fun t x => 0 < x ⬝ᵥ (-(isKillingDistinct L ℝ * matrixInProof_21 L t)) *ᵥ x) fun x hx => (c1.tendsto (y, x)).eventually (lt_mem_nhds (by
+    (P := fun t x => 0 < x ⬝ᵥ (-(killingMatrix L ℝ * matrixInProof_21 L t)) *ᵥ x) fun x hx => (c1.tendsto (y, x)).eventually (lt_mem_nhds (by
       simpa [matrixInProof_21] using h.2.dotProduct_mulVec_pos (x := x) (by rintro rfl; simp at hx)))] with t ht
   refine PosDef.of_dotProduct_mulVec_pos ?_ fun x x0 => ?_
   · rw [IsHermitian, conjTranspose_eq_transpose_of_trivial, transpose_neg, transpose_mul, matrixCastEq, matrixInProof_21, transpose_add,
@@ -112,7 +112,7 @@ theorem valuationSubringInProof_3 {y : MatrixMvPolynomialCondition n ℝ} {a : M
   obtain ⟨k, h1, h2⟩ := ((k1Impl.eventually (mem_interior_iff_mem_nhds.1 m₁)).and (k2Impl.eventually (mem_interior_iff_mem_nhds.1 m₂))).exists
   exact ⟨_, h1, h2⟩
 
-theorem tor {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) {w : FlipCondition n ℚ_[l]} {t : MatrixMvPolynomialCondition n ℚ_[l]} (a : MvPolynomialIsHomogeneousCondition L w) (d : ‖w - 1‖ ≤ ‖(l : ℚ_[l])‖ ^ 2)
+theorem tor {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) {w : FlipCondition n ℚ_[l]} {t : MatrixMvPolynomialCondition n ℚ_[l]} (a : MvPolynomialIsHomogeneousCondition L w) (d : ‖w - 1‖ ≤ ‖(l : ℚ_[l])‖ ^ 2)
     (f : w *ᵥ t = t) : ∃ y, ad L ℚ_[l] t *ᵥ y = 0 ∧ (∀ z, ad L ℚ_[l] y *ᵥ z = 0 → w *ᵥ z = z) ∧
       ∀ s, MvPolynomialIsHomogeneousCondition L s → s *ᵥ y = y → w * s = s * w := by
   obtain ⟨b, X, a1, a2, a3⟩ := logLeNatAbs (l := l) d
@@ -130,7 +130,7 @@ theorem tor {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ pts L) {w : 
     rwa [sub_mulVec, one_mulVec, sub_eq_zero] at e2
 
 theorem rangeInProof_2 (D : Dt) (mk : lieInProof D.n) {M : ℕ} (M0 : 0 < M) (c : M.Coprime l) {t : MatrixMvPolynomialCondition D.n ℚ} {x : MatrixMvPolynomialCondition D.n ℝ} (hx : x ∈ D.X)
-    (matrixAddBoundGt : (ad D.L ℝ fun i => (t i : ℝ)) *ᵥ x = 0) (pd : (-(isKillingDistinct D.L ℝ * matrixInProof_21 D.L fun i => (t i : ℝ))).PosDef)
+    (matrixAddBoundGt : (ad D.L ℝ fun i => (t i : ℝ)) *ᵥ x = 0) (pd : (-(killingMatrix D.L ℝ * matrixInProof_21 D.L fun i => (t i : ℝ))).PosDef)
     {s s' : FlipCondition D.n ℚ_[l]} (i : s * s' = 1) (a : MvPolynomialIsHomogeneousCondition D.L s) (h : ∀ z, (ad D.L ℚ_[l] fun i => (t i : ℚ_[l])) *ᵥ z = 0 → s *ᵥ z = z ∧
       ∀ z', (ad D.L ℚ_[l] fun i => (t i : ℚ_[l])) *ᵥ z' = 0 → ad D.L ℚ_[l] z *ᵥ z' = 0) {ε : ℝ} (e : 0 < ε) :
     ∃ τ ∈ subfieldInProof_2 D l M, ∃ (j : ℕ) (w : FlipCondition D.n ℚ_[l]), 0 < j ∧ W.aevalIff_2 τ x = x ∧ MvPolynomialIsHomogeneousCondition D.L w ∧ ‖w - 1‖ < ε ∧ canonicalHeights_3 τ = s ^ j * w ∧
@@ -140,8 +140,8 @@ theorem rangeInProof_2 (D : Dt) (mk : lieInProof D.n) {M : ℕ} (M0 : 0 < M) (c 
   replace d0 := nonZeroDivisors.ne_zero d0
   have aevalIff_5 : ∀ (K : Type) [Field K] [CharZero K], (fun i => (T i : K)) = (d : K) • fun i => (t i : K) := fun K _ _ =>
     funext fun i => by simpa using congrArg (Rat.cast : ℚ → K) (hT i)
-  have hQBound_5 : ∀ (K : Type) [Field K] [CharZero K], adjoinEqA K (-(isKillingDistinct D.L ℤ * ((d * d) • 1 + (2 : ℤ) • ad D.L ℤ T ^ 2))) =
-      ((d : K) * d) • -(isKillingDistinct D.L K * matrixInProof_21 D.L fun i => (t i : K)) := fun K _ _ => by
+  have hQBound_5 : ∀ (K : Type) [Field K] [CharZero K], adjoinEqA K (-(killingMatrix D.L ℤ * ((d * d) • 1 + (2 : ℤ) • ad D.L ℤ T ^ 2))) =
+      ((d : K) * d) • -(killingMatrix D.L K * matrixInProof_21 D.L fun i => (t i : K)) := fun K _ _ => by
     have := algebraMapIdentity_2 (L := D.L) (Int.castRingHom K) T
     simp only [eq_intCast] at this
     rw [map_neg, map_mul, map_add, torsionPointsEq, torsionPointsEq, map_one, map_pow, mapMatrixIdentity_6, this, aevalIff_5, matrixMapSmulEq, matrixInProof_21, smul_pow]
@@ -152,7 +152,7 @@ theorem rangeInProof_2 (D : Dt) (mk : lieInProof D.n) {M : ℕ} (M0 : 0 < M) (c 
   have i' := mul_eq_one_comm.1 i
   have p2 : 0 < ‖(l : ℚ_[l])‖ ^ 2 := pow_pos tendstoGtAtTop 2
   obtain ⟨τ, τ', k, j, w, j0Impl, lieLeNorm, z1Impl, z2Impl, analyticAtInProof_75, hAddEqMulLeMulOfNonnegRight, mulIdentity_9, vAddRingChar⟩ := sMemEval (l := l) mk
-    (Q := -(isKillingDistinct D.L ℤ * ((d * d) • 1 + (2 : ℤ) • ad D.L ℤ T ^ 2)))
+    (Q := -(killingMatrix D.L ℤ * ((d * d) • 1 + (2 : ℤ) • ad D.L ℤ T ^ 2)))
     (by rw [hQBound_5]; exact pd.smul (mul_self_pos.2 (Int.cast_ne_zero.2 d0))) T i' a (by rw [aevalIff_5, mulVec_smul, st]) (by
       have e1 := MvPolynomialIsHomogeneousCondition.matrixInProof_21 (y := fun i => (t i : ℚ_[l])) a i
       rw [st] at e1

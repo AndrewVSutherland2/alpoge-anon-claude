@@ -215,15 +215,15 @@ theorem powEqAdd_37 (hJ1 : LamAlgebraicNumbersCondition) (L y : ℂ → ℂ) (hy
     have h1 := incInProof_3.self_of_nhds
     rw [finsuppSingle_54, sub_zero, pow_zero, one_smul] at h1
     exact hw0 h1.symm
-  obtain ⟨toOverBaseChange, hConstantCoeffEqZero, hee⟩ := hasStrictFDerivAtIdentity w hw hw0
+  obtain ⟨toOverBaseChange, argumentInProof_407, hee⟩ := hasStrictFDerivAtIdentity w hw hw0
   refine ⟨m0, fun m => ?_⟩
   have hm : (m : ℕ) ≠ 0 := PNat.ne_zero m
-  have hφ : AnalyticAt ℂ (fun s => toOverBaseChange (s ^ (m : ℕ))) 0 := analyticAtGtPow_4 toOverBaseChange hConstantCoeffEqZero m hm
+  have hφ : AnalyticAt ℂ (fun s => toOverBaseChange (s ^ (m : ℕ))) 0 := analyticAtGtPow_4 toOverBaseChange argumentInProof_407 m hm
   refine ⟨k * m, analyticAtInProof_5 _ hφ, Or.inl (Nat.pos_of_ne_zero (mul_ne_zero hk hm)), ?_⟩
   have hN : ((m0 * m : ℕ+) : ℕ) = (m : ℕ) * (m0 : ℕ) := by rw [PNat.mul_coe, mul_comm]
   set B : ℝ := ‖toOverBaseChange 0‖ + 1 with hB
   have hbdImpl : ∀ᶠ t in 𝓝 (0 : ℂ), ‖toOverBaseChange t‖ < B :=
-    hConstantCoeffEqZero.continuousAt.norm.tendsto.eventually_lt_const (by rw [hB]; linarith)
+    argumentInProof_407.continuousAt.norm.tendsto.eventually_lt_const (by rw [hB]; linarith)
   have hTm := tendstoGtPow (m : ℕ) hm
   have hP : ∀ᶠ s in 𝓝[≠] (0 : ℂ),
       instMulIdentityCard (analyticAtInProof_5 _ hφ) s = toOverBaseChange (s ^ (m : ℕ)) ∧

@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.OrderReduction.OrderReductionHypotheses
 public import P.ResidueBoxFamilies.OrderReduction.PadicAlgCl
 public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroMatrix5
-public import P.ResidueBoxFamilies.OrderReduction.RIsCoprimeIffGcdEqOne
+public import P.ResidueBoxFamilies.OrderReduction.BoxTransformationErrorBound
 public import P.ResidueBoxFamilies.OrderReduction.FamBoxBound
 public import P.ResidueBoxFamilies.OrderReduction.ShearCarryBounds
 public import P.ResidueBoxProfiles.RationalPointProperty.CoeffConditionGtCard2
@@ -172,7 +172,7 @@ theorem mvPolynomialLeSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
     rw [mul_pow, hSqrtEqCard, hPowIdentity_241, hSqrtEqMulNonneg]
     have : (Fintype.card σ : ℝ) * (1 / sc.T) = Fintype.card σ * sc.T⁻¹ := by ring
     linarith
-  have hX' : IsUniformLocal fun o => e.mvPolynomialDvdAeval (ν v) (X₀ o) := comapGt (e.submoduleCondition_3 (ν v)) X₀ hValuationIdentity_3
+  have hX' : IsUniformLocal fun o => e.boxShearEquiv (ν v) (X₀ o) := comapGt (e.submoduleCondition_3 (ν v)) X₀ hValuationIdentity_3
   have logHeightInProof_10 : radius (entropyFiltration w.A.toGaussianGeometry fun o => e.boxInProof_7 (ν v) (X₀ o)) ≤
       Real.sqrt (Fintype.card Pl : ℝ) * ϖ := by
     have hLoc : Loc (fun o => e.boxInProof_7 (ν v) (X₀ o)) := hValuationIdentity_3.1.comp (e.boxInProof_7 (ν v))
@@ -186,15 +186,15 @@ theorem mvPolynomialLeSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
     rw [hsq]
     exact hHImpl
   have hL : radius ((e.famBox_2 (ν v) s.y).Y X₀) ≤
-      radius (s.y.Y fun o => e.mvPolynomialDvdAeval (ν v) (X₀ o)) + Real.sqrt (Fintype.card Pl : ℝ) * ϖ := by
-    change radius (s.y.Y (fun o => e.mvPolynomialDvdAeval (ν v) (X₀ o)) ⊞₂
+      radius (s.y.Y fun o => e.boxShearEquiv (ν v) (X₀ o)) + Real.sqrt (Fintype.card Pl : ℝ) * ϖ := by
+    change radius (s.y.Y (fun o => e.boxShearEquiv (ν v) (X₀ o)) ⊞₂
       (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry fun o => e.boxInProof_7 (ν v) (X₀ o)) ≤ _
     refine (InjInjectivePadicValNatData.spanLeCard _ _).trans ?_
     rw [valuationIdentity_3]
     simp only [NNReal.coe_one, one_mul]
     linarith
-  have hN := SqrtEqZeroNodesTheory.distBound_74 (s.y.Y fun o => e.mvPolynomialDvdAeval (ν v) (X₀ o))
-    ((FamImpl.pi fun α => (s.ζ α).toFamImpl).Y fun o => e.mvPolynomialDvdAeval (ν v) (X₀ o))
+  have hN := SqrtEqZeroNodesTheory.distBound_74 (s.y.Y fun o => e.boxShearEquiv (ν v) (X₀ o))
+    ((FamImpl.pi fun α => (s.ζ α).toFamImpl).Y fun o => e.boxShearEquiv (ν v) (X₀ o))
   have valuationAlgebraMap_5 := s.isOpenMemTarget _ hX'
   have hpi := hFamBound _ hX'
   have hz := SqrtEqZeroNodesTheory.distBound_74 (mvPolynomialInProof_7 v) (t • (e.famBox_2 (ν v) s.y).Y X₀)

@@ -52,7 +52,7 @@ theorem distLeMul_33 (a c : ℕ) (ha : 1 ≤ a) : ∀ᶠ s : Sc in subIff_2, ∀
     ∀ (B : boxInitCondition s n C₀ j) (G : A.M.F), InitCondition d 𝒮 B G (s.erImpl a) (s.lam ^ c) → dist G (projFixedByStabilizer B.Y G) ≤ 3 * s.erImpl a := by
   filter_upwards [bLeDist hA h₀ 1, arithmeticSubIff n (le_trans (by norm_num) h₀), MatrixPosCardBitsData.hat, valuePos_13 h₀, mulBoundInProof_7 1 a,
     antitoneStrictBound, evalEqDep 4, aevalIdentity_9 2 1, lamBound 1 c, cBound 1] with s hd mulEqCard hat hP tiImpl erImpl ht hl hJImpl hJ₁ 𝒮 j hj B G hG
-  have size : s.algebraMapIdentity n C₀ ≤ s.logHeightLeFinrank_2 n C₀ (ex n j) := (Nat.le_self_pow (by unfold ex; omega) _).trans (Nat.le_add_right _ _)
+  have size : s.algebraMapIdentity n C₀ ≤ s.powAddTwo n C₀ (ex n j) := (Nat.le_self_pow (by unfold ex; omega) _).trans (Nat.le_add_right _ _)
   have valuationIdentity_2 : IsUniformLocal B.Y := (indepIff.1 (B.valuationIdentity_2 (s.leAddLeftLamIdentityLe ..) (s.leAddLeftLamIdentityLe ..))).2.1
   have hSizeIdentity_7 := mulEqCard _ B.Y size valuationIdentity_2
   refine distBound_30 B.Y G fun g hg => ?_
@@ -100,7 +100,7 @@ theorem logDetIdentity {q q' : ℕ} [NeZero q] [NeZero q'] (B : Box q q') (hq : 
       exact (projIdentity isClosedInProof_2.1 isClosedInProof_2.2 x).1) u
   have inv : radius (polynomialIff u) ^ 2 ≤ κ ^ 2 := pow_le_pow_left₀ (valueNonneg _) ((distBound_16 u).trans hu) 2
   have hErr_7 := powEqMatrix y (ϱ • G)
-  have hErr_6 := spanLeCard y (ϱ • G)
+  have hErr_6 := radius_box_le_add y (ϱ • G)
   rw [valuationIdentity_3] at hErr_7 hErr_6
   rw [matrixIdentity_2, matrixIdentity y] at hErr_7
   have up : radius z₀ ^ 2 ≤ (radius (y ⊞₂ ϱ • G) + κ) ^ 2 :=

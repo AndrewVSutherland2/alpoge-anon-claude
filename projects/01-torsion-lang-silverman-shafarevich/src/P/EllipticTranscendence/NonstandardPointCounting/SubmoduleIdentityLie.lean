@@ -141,7 +141,7 @@ theorem decayLogSubgroup : UnlikelyIntersections.GL.SubgroupModelCondition_4 := 
     intro v hvImpl submoduleZMod_125
     rw [varsX_3 _ (hRInProof hps hSumUnivSixIdentity) hpB] at hvImpl
     exact submoduleZMod_125 hvImpl
-  rcases hex with hw | ⟨hk1Impl, hrel⟩ | ⟨hAlgebraMapNeZero, hl1Impl, hclImpl⟩ | h4 | ⟨hk1Impl, h5⟩
+  rcases hex with hw | ⟨hk1Impl, hrel⟩ | ⟨argumentInProof_405, hl1Impl, hclImpl⟩ | h4 | ⟨hk1Impl, h5⟩
   ·
     obtain ⟨v, submoduleZMod_125, hvImpl⟩ := zetaInProof_9 D T N CharZeroSubmoduleCondition g (Loc T NumberFieldFinrankCondition_7) Pm frameInProof hT hF S' hs' hw
     exact (hmax v hvImpl submoduleZMod_125).elim
@@ -150,7 +150,7 @@ theorem decayLogSubgroup : UnlikelyIntersections.GL.SubgroupModelCondition_4 := 
     have h2 := zetaInProof_8 D T N CharZeroSubmoduleCondition g (Loc T NumberFieldFinrankCondition_7) Pm frameInProof hT hF J0Impl.card finiteIndexInProof_26 hJi S' hs' hrel
     rwa [hUnivIdentity_17] at h2
   ·
-    obtain ⟨v, submoduleZMod_125, hvImpl⟩ := zetaInProof_10 D T N CharZeroSubmoduleCondition g (Loc T NumberFieldFinrankCondition_7) Pm frameInProof hT hF hl1Impl.symm hAlgebraMapNeZero S' hs' hclImpl
+    obtain ⟨v, submoduleZMod_125, hvImpl⟩ := zetaInProof_10 D T N CharZeroSubmoduleCondition g (Loc T NumberFieldFinrankCondition_7) Pm frameInProof hT hF hl1Impl.symm argumentInProof_405 S' hs' hclImpl
     exact (hmax v hvImpl submoduleZMod_125).elim
   ·
     exact (zetaInProof_7 subgroupInProof_2 D T N CharZeroSubmoduleCondition g (Loc T NumberFieldFinrankCondition_7) Pm frameInProof J0Impl.card finiteIndexInProof_26 hT hDimEqAdd hF hUnivEqBy_4 S' hs' hB' h4).elim

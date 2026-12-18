@@ -1,5 +1,5 @@
 import P.DiophantineApplications.PlaneOcticHeights.ExpInjWithZero
-import P.DiophantineApplications.PlaneOcticHeights.ArithmeticCondition
+import P.DiophantineApplications.PlaneOcticHeights.NondegeneratePowerSumHeightBound
 
 noncomputable section
 
@@ -71,12 +71,12 @@ theorem centerInvariant {K : Type} [Field K] (α A B C E : K) (hα : α ^ 4 = 2)
     - 10 * P ^ 2 * Q ^ 6 * β + Q ^ 8 * β ^ 2 + 2 * Q ^ 8) * hβ
 
 theorem gramEqDet {K : Type} [Field K] (u : Fin 4 → K) (i0 i1Impl i2Impl i3Impl : Fin 4) (h01Impl : i0 ≠ i1Impl)
-    (hAddSubgroupBound : i0 ≠ i2Impl) (hAddNeZero_2 : i0 ≠ i3Impl) (h12 : i1Impl ≠ i2Impl) (h13 : i1Impl ≠ i3Impl) (h23 : i2Impl ≠ i3Impl)
+    (hAddSubgroupBound : i0 ≠ i2Impl) (argumentInProof_400 : i0 ≠ i3Impl) (h12 : i1Impl ≠ i2Impl) (h13 : i1Impl ≠ i3Impl) (h23 : i2Impl ≠ i3Impl)
     (hs : u i0 + u i1Impl + u i2Impl + u i3Impl = 0) (hF : F (u i0) (u i1Impl) (u i2Impl) (u i3Impl) = 0) :
     IsOnOctic u := by
   obtain ⟨oneMemPow, powBoundInProof, oneBound, mulBoundInProof_4, powBoundInProof_18, powDivisibility_2, mulLePow_13, addBound_44⟩ := existsSubmoduleAnalyticAt _ _ _ _ hs hF
   fin_cases i0 <;> fin_cases i1Impl <;> fin_cases i2Impl <;> fin_cases i3Impl <;>
-    simp only [ne_eq, not_true_eq_false] at h01Impl hAddSubgroupBound hAddNeZero_2 h12 h13 h23 <;>
+    simp only [ne_eq, not_true_eq_false] at h01Impl hAddSubgroupBound argumentInProof_400 h12 h13 h23 <;>
     first
     | (refine ⟨0, ?_⟩; rw [conjIdentityIdentity_14]; assumption)
     | (refine ⟨1, ?_⟩; rw [conjIdentityIdentity_12]; assumption)

@@ -82,11 +82,11 @@ theorem sumLeLog_21 : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Ara
 theorem sumLeLog_5 : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : ArakelovDegree A) (k : ℕ) (F : NodeInjInjectiveNodeData A k) (a H : ℕ) (k' : ℕ)
     (D' : BinaryForms.Data A.M k') (b : ℕ),
     1 ≤ a → 1 ≤ H → (∀ v, |F.node v| ≤ H) → (∀ w v, F.u a w v ≠ 0) → 2 ≤ k' → 1 ≤ b → b ∣ 2 * F.intermediateFieldFrame →
-    (∀ v, D'.subalgebraMvPolynomial (onePointMatrix (F.E.g v))) →
+    (∀ v, D'.subalgebraMvPolynomial (firstRowKernelVector (F.E.g v))) →
       (1 / k : ℝ) * ∑ w, d.D (F.E.ringHomBound (atTopElim (F.mvPolynomialEqAeval a w))) ≤
         ∑ v, d.D (F.E.z v) + Real.log a * F.endInProof +
           6 * (2 * F.intermediateFieldFrame : ℕ) * ∑ v, F.submoduleRatFunc v *
-            (2 * dist (F.E.z v) (((k' : NNReal))⁻¹ • D'.saturatedFiltration.fiber (onePointMatrix (F.E.g v))) + b) +
+            (2 * dist (F.E.z v) (((k' : NNReal))⁻¹ • D'.saturatedFiltration.fiber (firstRowKernelVector (F.E.g v))) + b) +
           2 * (2 * F.intermediateFieldFrame : ℕ) / ((k' : ℝ) * b) * ∑ v, ∑ ℓ ∈ FromColsSubTheory.idealNeZero (F.metricStrictBound v).natAbs,
             F.padicValIntLog_3 v ℓ * ZeroFreeHalfPlane.ValuationLamCondition ℓ D'.saturatedFiltration (F.node v : ZMod ℓ) b +
           C * k * (2 * F.intermediateFieldFrame : ℕ) ^ 2 * Real.log (Real.exp 1 * k) +
@@ -94,11 +94,11 @@ theorem sumLeLog_5 : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arak
   obtain ⟨C, hC⟩ := sumLeLog_21
   refine ⟨C, fun A d k F a H k' D' b ha hH hn hu hk' hb finiteIndexInProof_16 hoff => ?_⟩
   have hk0Impl : (0 : ℝ) < k' := by exact_mod_cast (by omega : 0 < k')
-  have h := hC A d k F a H D'.saturatedFiltration (k' : ℝ) b (fun v => ((k' : NNReal))⁻¹ • D'.saturatedFiltration.fiber (onePointMatrix (F.E.g v)))
+  have h := hC A d k F a H D'.saturatedFiltration (k' : ℝ) b (fun v => ((k' : NNReal))⁻¹ • D'.saturatedFiltration.fiber (firstRowKernelVector (F.E.g v)))
     ha hH hn hu hk0Impl hb finiteIndexInProof_16
   have oneLeExpExp : ∀ v, distInProof_6 D'.saturatedFiltration (F.E.g v) (k' : ℝ) b (F.E.z v)
-      (((k' : NNReal))⁻¹ • D'.saturatedFiltration.fiber (onePointMatrix (F.E.g v))) =
-        2 * dist (F.E.z v) (((k' : NNReal))⁻¹ • D'.saturatedFiltration.fiber (onePointMatrix (F.E.g v))) + b := by
+      (((k' : NNReal))⁻¹ • D'.saturatedFiltration.fiber (firstRowKernelVector (F.E.g v))) =
+        2 * dist (F.E.z v) (((k' : NNReal))⁻¹ • D'.saturatedFiltration.fiber (firstRowKernelVector (F.E.g v))) + b := by
     intro v
     unfold distInProof_6
     have hc := SubmonoidMatrixSubmoduleIdealData.nNRealEqZero A.mass D' hk' (F.E.det v) (hoff v)

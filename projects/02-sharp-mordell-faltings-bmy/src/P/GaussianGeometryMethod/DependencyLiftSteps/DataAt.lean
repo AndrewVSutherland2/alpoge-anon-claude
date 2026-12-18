@@ -32,7 +32,7 @@ attribute [local instance] MetricSpaceCountablePolynomialDep.gramInProof MetricS
 variable {A : SubmoduleMaskElimMaskData} {n : ℕ} {𝒮 : Type} [Fintype 𝒮] [DecidableEq 𝒮]
 
 def ElimInlInrCondition (K : RealDepData A n) (Z₀ : 𝒮 → submoduleInProof_16) (z₀ : 𝒮 → ℝ) (I₀ : Finset MixedAlphabetIndex) (s : MetricSpaceCountablePolynomialDep A n 𝒮)
-    (p : subgroupEquiv × (s.V → submoduleInProof_16) × Finset MixedAlphabetIndex) : Prop :=
+    (p : mixedRenamingGroup × (s.V → submoduleInProof_16) × Finset MixedAlphabetIndex) : Prop :=
   DifferentiableOnIccCondition I₀ p.1 ∧ Disjoint I₀ p.2.2 ∧ (∀ α, DependsOn (Sum.elim s.Z p.2.1 α) (p.2.2 : Set MixedAlphabetIndex)) ∧
     (∀ P, MatrixCondition_2 P fun α => inlElim s.w α ∘ Sum.inr) ∧
     LocMeasureCondition (Sum.elim Z₀ (Sum.elim s.Z p.2.1)) (Sum.elim z₀ (Sum.elim s.z s.z)) 0 ∧
@@ -42,7 +42,7 @@ def ElimInlInrCondition (K : RealDepData A n) (Z₀ : 𝒮 → submoduleInProof_
 
 open Classical in
 def comapEqValuation (K : RealDepData A n) (Z₀ : 𝒮 → submoduleInProof_16) (z₀ : 𝒮 → ℝ) (I₀ : Finset MixedAlphabetIndex) (s : MetricSpaceCountablePolynomialDep A n 𝒮) :
-    subgroupEquiv × (s.V → submoduleInProof_16) × Finset MixedAlphabetIndex :=
+    mixedRenamingGroup × (s.V → submoduleInProof_16) × Finset MixedAlphabetIndex :=
   if h : ∃ p, ElimInlInrCondition K Z₀ z₀ I₀ s p then h.choose else (1, s.Z, s.I)
 
 theorem unfoldInProof_11 {K : RealDepData A n} {Z₀ : 𝒮 → submoduleInProof_16} {z₀ : 𝒮 → ℝ} {I₀ : Finset MixedAlphabetIndex}

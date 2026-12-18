@@ -44,7 +44,7 @@ theorem addBound_725 {g s : ℕ} {J : ℝ} (hs : s ≤ g) (hJImpl : 2 * ((g : �
     mul_le_mul_of_nonneg_right hJImpl (by positivity)
   nlinarith
 
-theorem factorialBound_2 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) : 4 * g + 2 ≤ G^[1] g := by
+theorem factorialBound_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g : ℕ) : 4 * g + 2 ≤ G^[1] g := by
   have h2 : (g + 2) ^ 2 ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
   have h3 := hG.2 g
   simp only [Function.iterate_one]
@@ -55,8 +55,8 @@ theorem addLeJ_2 {G G' : ℕ → ℕ} (hL : Lift G G') {X : EtaleCoordinates} {g
   have hG := hL.1
   obtain ⟨g', hg', toNatInProof_17, -⟩ := hd.2.2
   have hk := factorialBound_2 hG g
-  have h1 : 2 * (g + 1) * (g + 1) ≤ G^[1 + 1] g := hG.mulLeMax (by omega) (by omega)
-  have h2 : G^[1 + 1] g ≤ G' g' := (hG.powLeSize (by norm_num : 1 + 1 ≤ 99) hg').trans (hL.2 g')
+  have h1 : 2 * (g + 1) * (g + 1) ≤ G^[1 + 1] g := hG.mul_le_iterate_succ (by omega) (by omega)
+  have h2 : G^[1 + 1] g ≤ G' g' := (hG.iterate_mono (by norm_num : 1 + 1 ≤ 99) hg').trans (hL.2 g')
   have h3 : (((2 * (g + 1) * (g + 1) : ℕ)) : ℝ) ≤ J := le_trans (by exact_mod_cast h1.trans h2) toNatInProof_17.1
   push_cast at h3
   linarith
@@ -98,7 +98,7 @@ theorem monoLevel_2 : LiftCondition_217 := by
   have hG := hL.1
   have hg₁ : g ≤ 4 * g + 2 := by omega
   have hk := factorialBound_2 hG g
-  have hlift : ∀ n ≤ 99, ∀ b, G^[n] b ≤ G' b := fun n hn b => (hG.powLeSize hn le_rfl).trans (hL.2 b)
+  have hlift : ∀ n ≤ 99, ∀ b, G^[n] b ≤ G' b := fun n hn b => (hG.iterate_mono hn le_rfl).trans (hL.2 b)
   have hr : X.IntermediateFieldValMaskMaskData (4 * g + 2) (G (4 * g + 2)) J :=
     Arithmetic.Variants.LogDerivativeLemmas.WronskianSimpleTheory.EtaleCoordinates.valuationConditionHk X mono values hG hg₁ hk
       (fun b _ => hlift _ (by norm_num) b) hd

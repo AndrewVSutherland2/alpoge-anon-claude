@@ -31,7 +31,7 @@ private theorem valueNeZero_475 {F : Type} [Field F] (z : PointImpl P.K F) {a : 
   rw [mul_inv_cancel₀ h, h1, h0, zero_mul] at hm
   exact one_ne_zero hm
 
-theorem framesLePow (hG : ValuationCondition G) (hC : CharZeroAlgebraicIndependent G) (hP : AlgebraicIndependentAlgOfSize g P T) :
+theorem framesLePow (hG : IsGrowthFunction G) (hC : CharZeroAlgebraicIndependent G) (hP : AlgebraicIndependentAlgOfSize g P T) :
     (frames g P T).Finite ∧ (frames g P T).ncard ≤ G (g + 1) ^ (g + 1) := by
   classical
   have hn := addBound_553 hP
@@ -68,7 +68,7 @@ theorem quotOfSize_9 (hS : SizeCalculus.ModelCondition G) (hP : AlgebraicIndepen
     rw [P.hIntermediateFieldEqTop]
     exact IntermediateField.mem_top
 
-theorem matrixDetNeZero_6 (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G) (hP : AlgebraicIndependentAlgOfSize g P T) (hD : HeightBounds.ArithmeticEffectiveFormCondition P T)
+theorem matrixDetNeZero_6 (hG : IsGrowthFunction G) (hS : SizeCalculus.ModelCondition G) (hP : AlgebraicIndependentAlgOfSize g P T) (hD : HeightBounds.ArithmeticEffectiveFormCondition P T)
     {u : Fin P.n → P.K} (hu : u ∈ frames g P T) {F : Type} [Field F] (z : PointImpl P.K F)
     (hz : AlgOfSizeCondition (G^[7] (g + 1)) (P.x ∘ T) z) : (∀ i, z.val (u i) ≠ 0) ∧ z.val (P.matrixDet u) ≠ 0 := by
   have hg : g ≤ G (g + 1) := by have := LiftFormValueInequality.addBound_4 hG (g + 1); omega

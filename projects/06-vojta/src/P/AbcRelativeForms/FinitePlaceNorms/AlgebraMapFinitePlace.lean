@@ -103,12 +103,12 @@ theorem algebraMapFinitePlace : ArithmeticRelativeFormCondition_18 := by
   · intro P w' u c e' coeEvalRingHom lmulCharpoly_4 hc hsym
     have hw' : w' = w P := (logHeightInProof_8 k F (algebraMap k F)).2.1 P w' (w P) coeEvalRingHom (hw P)
     subst hw'
-    have hValueNeZero : π (w P) ≠ 0 := by
+    have argumentInProof_428 : π (w P) ≠ 0 := by
       intro h0
       have := hπ (w P)
       rw [h0] at this
       simp [order] at this
     obtain ⟨hA, hB⟩ := orderInProof_40 k F d x₀ P (w P) (π (w P)) u c e' hd hx0 hx1 (hw P) (hπ (w P)) lmulCharpoly_4 hc hsym
-    exact logBound_52 valuationAlgebraMap_6 hRP d x₀ (valuationIdentity_5 x₀ u) e P (π (w P)) ((map_ne_zero _).2 hValueNeZero) rfl hA hB
+    exact logBound_52 valuationAlgebraMap_6 hRP d x₀ (valuationIdentity_5 x₀ u) e P (π (w P)) ((map_ne_zero _).2 argumentInProof_428) rfl hA hB
 
 end Arithmetic.RelativeForm

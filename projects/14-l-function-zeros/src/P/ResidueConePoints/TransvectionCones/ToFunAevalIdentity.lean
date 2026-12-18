@@ -244,7 +244,7 @@ theorem distLePow_33 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularConditi
       _ = 2 * u ^ 19 := by rw [factInProof_2, mul_one]
   have hD : Loc fun o => T2Impl (fun y => F₀ y o) - toFunAevalIdentity (v : ZMod ((P : ℕ) ^ n)) (fun y => E y o) :=
     (Loc.evalEqZero hG.1 hX2.1).comp fun z => z.1 - z.2
-  have differentiableOnEqExp : Real.log (Fintype.card ((κ × Fin (r + 1)) × (L ≃ₐ[ℚ] L) → ZMod ((P : ℕ) ^ n)) : ℝ) ≤ S * S := by
+  have argumentInProof_397 : Real.log (Fintype.card ((κ × Fin (r + 1)) × (L ≃ₐ[ℚ] L) → ZMod ((P : ℕ) ^ n)) : ℝ) ≤ S * S := by
     rw [Fintype.card_fun, ZMod.card, Nat.cast_pow, Real.log_pow, Nat.cast_pow, Real.log_pow]
     have h0 : 0 ≤ (n : ℝ) * Real.log ((P : ℕ) : ℝ) :=
       mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by exact_mod_cast P.2.one_lt.le))
@@ -266,7 +266,7 @@ theorem distLePow_33 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularConditi
   have boundedDegree_138 : H (fun o => T2Impl (fun y => F₀ y o) - toFunAevalIdentity (v : ZMod ((P : ℕ) ^ n)) (fun y => E y o)) ≤
       (u ^ 6 / 4) ^ 2 := by
     have hH := binEntropyBound_2 hD 0
-    have hplImpl := mul_le_mul hp differentiableOnEqExp (Real.log_nonneg (Nat.one_le_cast.2 Fintype.card_pos)) (by positivity)
+    have hplImpl := mul_le_mul hp argumentInProof_397 (Real.log_nonneg (Nat.one_le_cast.2 Fintype.card_pos)) (by positivity)
     have hCardEqAddMem : 2 * u ^ 19 * (S * S) = 2 * u ^ 17 := by
       calc 2 * u ^ 19 * (S * S) = 2 * u ^ 17 * ((S * u) * (S * u)) := by ring
         _ = 2 * u ^ 17 := by rw [factInProof_2]; ring

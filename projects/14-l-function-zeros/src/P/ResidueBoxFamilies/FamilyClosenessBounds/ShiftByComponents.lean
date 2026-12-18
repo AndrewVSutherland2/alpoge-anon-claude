@@ -43,8 +43,8 @@ private theorem distBound_269 {V : MixedSampleSpace → (∀ α, ZMod (q α)) ×
   have h1 := submoduleMatrixGt_15 (w := w) hV 2
   have h2 := submoduleMatrixGt_11 (w := w) hV 2
   have fx := ShareDistSmulTheory.submoduleMatrixGt (ShareDistSmulTheory.submoduleMatrixGt hx h1) h2
-  have xEqZero := ShareDistSmulTheory.submoduleMatrixGt (ShareDistSmulTheory.submoduleMatrixGt hy h1) h2
-  refine (distBound_25 (fx.impMono hV.1) (xEqZero.impMono hV.1) 2).trans ?_
+  have argumentInProof_444 := ShareDistSmulTheory.submoduleMatrixGt (ShareDistSmulTheory.submoduleMatrixGt hy h1) h2
+  refine (distBound_25 (fx.impMono hV.1) (argumentInProof_444.impMono hV.1) 2).trans ?_
   refine (distBound _ _ _ _).trans ?_
   rw [dist_self, add_zero]
   refine (distBound _ _ _ _).trans ?_
@@ -58,8 +58,8 @@ private theorem distBound_261 {V : MixedSampleSpace → (∀ α, ZMod (q α)) ×
   have h1 := submoduleMatrixGt_15 (w := w) hV 2
   have h2 := submoduleMatrixGt_11 (w := w) hV 2
   have fx := ShareDistSmulTheory.submoduleMatrixGt (ShareDistSmulTheory.submoduleMatrixGt hx h1) h2
-  have xEqZero := ShareDistSmulTheory.submoduleMatrixGt (ShareDistSmulTheory.submoduleMatrixGt hy h1) h2
-  refine (distBound_25 (fx.impMono hV.1) (xEqZero.impMono hV.1) 2).trans ?_
+  have argumentInProof_444 := ShareDistSmulTheory.submoduleMatrixGt (ShareDistSmulTheory.submoduleMatrixGt hy h1) h2
+  refine (distBound_25 (fx.impMono hV.1) (argumentInProof_444.impMono hV.1) 2).trans ?_
   refine (distBound _ _ _ _).trans ?_
   rw [dist_self, add_zero]
 
@@ -156,7 +156,7 @@ theorem famGtCard_4 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : σ → ℕ →
   rw [hM]
   have hinj : Function.Injective fun x : (∀ α, ZMod (q α)) × (∀ α, ZMod (q' α)) => (x.1, x.2) :=
     fun x y h => by simpa using h
-  have hPolynomialEqZero_2 : shiftByComponents V ((2 : ℝ≥0) • u) = (2 : ℝ≥0) • u := by
+  have argumentInProof_417 : shiftByComponents V ((2 : ℝ≥0) • u) = (2 : ℝ≥0) • u := by
     have e : (2 : ℝ≥0) • u = (FamImpl.box (FamImpl.filterLocal (w := w) (2 * θ)) (FamImpl.filterLocal (w := w) (2 * θ))).Y V := by
       show _ = (2 * θ) • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1) ⊞₂ (2 * θ) • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).2)
       rw [hudef, smul_smul, hFV, boxIdentity]
@@ -179,7 +179,7 @@ theorem famGtCard_4 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : σ → ℕ →
   have ha : dist (shiftByComponents V (u ⊞₂ P)) ((2 : ℝ≥0) • u) ≤
       dist (IsCompleteCAT0.mid ((2 : ℝ≥0) • u) ((2 : ℝ≥0) • P)) ((2 : ℝ≥0) • u) := by
     rw [← hmid]
-    conv_lhs => rw [← hPolynomialEqZero_2]
+    conv_lhs => rw [← argumentInProof_417]
     exact distBound_269 hV isHomogeneousGt h2u
   have hb : dist (shiftByComponents V (u ⊞₂ P)) (shiftByComponents V ((2 : ℝ≥0) • P)) ≤
       dist (IsCompleteCAT0.mid ((2 : ℝ≥0) • u) ((2 : ℝ≥0) • P)) ((2 : ℝ≥0) • P) := by

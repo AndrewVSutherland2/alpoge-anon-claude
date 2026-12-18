@@ -19,30 +19,30 @@ open NumberField Height Module MvPolynomial
 namespace EffectiveFormImpl
 open Arithmetic.V.EffectiveForm
 
-private theorem effectiveFormLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (y b : ℕ) :
+private theorem effectiveFormLePow {G : ℕ → ℕ} (hG : IsGrowthFunction G) (y b : ℕ) :
     maxInProof_17 (effectiveForm_9 G) y + b ≤ G^[99] (y + b) := by
-  have h1 : 1 ≤ G^[16] (y + b) := le_trans (by omega) (hG.addLeMax 16 (y + b))
+  have h1 : 1 ≤ G^[16] (y + b) := le_trans (by omega) (hG.add_le_iterate 16 (y + b))
   have ha : effectiveForm_9 G y + 1 ≤ G^[17] (y + b) :=
-    hG.add_memInProof (hG.powLeSize le_rfl (Nat.le_add_right y b)) h1
-  have hp : (effectiveForm_9 G y + 1) ^ (effectiveForm_9 G y + 1) ≤ G^[18] (y + b) := hG.derivIdealSheafIterate_pow_le ha ha
-  have hy : y ≤ G^[18] (y + b) := (Nat.le_add_right y b).trans (hG.bLePow 18 _)
-  have hb : b ≤ G^[18] (y + b) := (Nat.le_add_left b y).trans (hG.bLePow 18 _)
-  exact hG.up (hG.add_memInProof (max_le hy hp) hb) (by norm_num)
+    hG.add_le_iterate_succ (hG.iterate_mono le_rfl (Nat.le_add_right y b)) h1
+  have hp : (effectiveForm_9 G y + 1) ^ (effectiveForm_9 G y + 1) ≤ G^[18] (y + b) := hG.pow_le_iterate_succ ha ha
+  have hy : y ≤ G^[18] (y + b) := (Nat.le_add_right y b).trans (hG.le_iterate 18 _)
+  have hb : b ≤ G^[18] (y + b) := (Nat.le_add_left b y).trans (hG.le_iterate 18 _)
+  exact hG.up (hG.add_le_iterate_succ (max_le hy hp) hb) (by norm_num)
 
-private theorem xBound_28 {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 4 G G') {g b c m x : ℕ} (hgb : g ≤ b)
+private theorem xBound_28 {G G' : ℕ → ℕ} (hJImpl : JumpLift 4 G G') {g b c m x : ℕ} (hgb : g ≤ b)
     (hc : c ≤ G g) (hm : m ≤ (maxInProof_17 (effectiveForm_9 G))^[c] (G g)) (hx : x ≤ G^[99] (m + b)) :
     x ≤ G' b := by
   have hG := hJImpl.1
   refine hx.trans ((hG.1.iterate 99 (Nat.add_le_add_right hm b)).trans ?_)
   refine (hG.powLeEffectiveForm (b := b) (n := c)
     (x := fun j => (maxInProof_17 (effectiveForm_9 G))^[j] (G g) + b) ?_ ?_ ?_).trans ?_
-  · exact hc.trans (hG.powLeSize (i := 1) (by norm_num) hgb)
+  · exact hc.trans (hG.iterate_mono (i := 1) (by norm_num) hgb)
   · have h1 : G g ≤ G^[1] b := hG.1 hgb
-    exact hG.up (hG.add_memInProof h1 (hG.bLePow 1 b)) (by norm_num)
+    exact hG.up (hG.add_le_iterate_succ h1 (hG.le_iterate 1 b)) (by norm_num)
   · intro j _
     simp only [Function.iterate_succ_apply']
     exact effectiveFormLePow hG _ _
-  · have h := hG.jumpLeRoot 1 3 b
+  · have h := hG.jump_iterate_le_add 1 3 b
     simp only [Function.iterate_one] at h
     exact h.trans (hJImpl.2 b)
 
@@ -62,7 +62,7 @@ theorem hliftDeg : ArithmeticEffectiveFormCondition_22 := by
   classical
   intro G G' hJImpl hframesInProof hlift hgen htan hnInProof oneLeExpExp posLogInProof_3 g k _ _ θ r ι _ ρ deg hρ ω hdata qs e hq
     he heImpl hs F _ _ _ z hz heightLeFinrank
-  have hG : ValuationCondition G := hJImpl.1
+  have hG : IsGrowthFunction G := hJImpl.1
   have hL : SizeCalculus.ModelCondition G := hframesInProof G fun _ => le_rfl
   have hz0Impl : z ≠ 0 := by
     rintro rfl
@@ -81,8 +81,8 @@ theorem hliftDeg : ArithmeticEffectiveFormCondition_22 := by
   obtain ⟨hBoundedDegree_2, hMap_2, hD2Impl, hframes⟩ :=
     matrixLeadNeAeval hG hL hρ ω hdata hq hs heightLeFinrank hB le_rfl IsDomainHenselianLocalRingCondition
   have valuationCondition_94 : Field.FormsNcardCondition (G^[12] IsDomainHenselianLocalRingCondition.m) (fun t : IsDomainHenselianLocalRingCondition.T => IsDomainHenselianLocalRingCondition.w t) (comapBound_17 ∪ hBoundedDegree_2) := by
-    have hPowEqLeRfl_25 : G^[11] IsDomainHenselianLocalRingCondition.m ≤ G^[12] IsDomainHenselianLocalRingCondition.m := hG.powLeSize (by norm_num) le_rfl
-    refine ⟨(Finset.card_union_le _ _).trans (hG.add_memInProof hF1Impl.1 hMap_2.1), fun x hx => ?_⟩
+    have hPowEqLeRfl_25 : G^[11] IsDomainHenselianLocalRingCondition.m ≤ G^[12] IsDomainHenselianLocalRingCondition.m := hG.iterate_mono (by norm_num) le_rfl
+    refine ⟨(Finset.card_union_le _ _).trans (hG.add_le_iterate_succ hF1Impl.1 hMap_2.1), fun x hx => ?_⟩
     obtain ⟨H, hH0, boundedDegree_138, hAevalIdentity_5⟩ := (Finset.mem_union.mp hx).elim (hF1Impl.2 x) (hMap_2.2 x)
     exact ⟨H, hH0, boundedDegree_138.mono hPowEqLeRfl_25, hAevalIdentity_5⟩
   obtain ⟨φ, isIntegralInProof_181, hφ⟩ := IsDomainHenselianLocalRingCondition.points _ valuationCondition_94
@@ -181,7 +181,7 @@ theorem hliftDeg : ArithmeticEffectiveFormCondition_22 := by
     simp only [hnA, ite_true, Real.log_one, zero_add]
     rw [finsum_add_distrib hLogBound_71 (finitePlaceGtLog_3 y), mul_finsum]
   have hy := logHeightEqInfinitePlace_2 (x := y) fun h => one_ne_zero (congrFun h none)
-  have hPowEqLeTrans_74 : 1 ≤ G^[11] IsDomainHenselianLocalRingCondition.m := le_trans (by omega) (hG.addLeMax 11 IsDomainHenselianLocalRingCondition.m)
+  have hPowEqLeTrans_74 : 1 ≤ G^[11] IsDomainHenselianLocalRingCondition.m := le_trans (by omega) (hG.add_le_iterate 11 IsDomainHenselianLocalRingCondition.m)
   have hyh : logHeight y ≤ ((S.card + 1) * G^[11] IsDomainHenselianLocalRingCondition.m : ℕ) * finrank ℚ F := by
     have h := logHeightLeCard_5 (x := y) (g := G^[11] IsDomainHenselianLocalRingCondition.m) fun c => by
       rcases c with _ | c
@@ -207,14 +207,14 @@ theorem hliftDeg : ArithmeticEffectiveFormCondition_22 := by
       (N : ℝ) * (((Fintype.card (EffectiveFormCarrier r B) * (e + 2) : ℕ) : ℝ) / (effectiveForm_15 G IsDomainHenselianLocalRingCondition.m + 1)) ≤
         e / 2 := by
     have hnatImpl : 2 * N * (Fintype.card (EffectiveFormCarrier r B) * (e + 2)) ≤ effectiveForm_15 G IsDomainHenselianLocalRingCondition.m := by
-      have hmm : IsDomainHenselianLocalRingCondition.m * IsDomainHenselianLocalRingCondition.m ≤ G^[1] IsDomainHenselianLocalRingCondition.m := hG.mulLeMax (i := 0) le_rfl le_rfl
-      have hPowIdentity_403 : IsDomainHenselianLocalRingCondition.m * (IsDomainHenselianLocalRingCondition.m * IsDomainHenselianLocalRingCondition.m) ≤ G^[2] IsDomainHenselianLocalRingCondition.m := hG.mulLeMax (hG.bLePow 1 _) hmm
+      have hmm : IsDomainHenselianLocalRingCondition.m * IsDomainHenselianLocalRingCondition.m ≤ G^[1] IsDomainHenselianLocalRingCondition.m := hG.mul_le_iterate_succ (i := 0) le_rfl le_rfl
+      have hPowIdentity_403 : IsDomainHenselianLocalRingCondition.m * (IsDomainHenselianLocalRingCondition.m * IsDomainHenselianLocalRingCondition.m) ≤ G^[2] IsDomainHenselianLocalRingCondition.m := hG.mul_le_iterate_succ (hG.le_iterate 1 _) hmm
       have hQ : 2 * (Fintype.card (EffectiveFormCarrier r B) * (e + 2)) ≤ G^[8] IsDomainHenselianLocalRingCondition.m :=
         hG.up ((Nat.mul_le_mul (by omega) (Nat.mul_le_mul hcmImpl (by omega))).trans hPowIdentity_403) (by norm_num)
       calc 2 * N * (Fintype.card (EffectiveFormCarrier r B) * (e + 2))
           = N * (2 * (Fintype.card (EffectiveFormCarrier r B) * (e + 2))) := by ring
-        _ ≤ G^[9] IsDomainHenselianLocalRingCondition.m := hG.mulLeMax hN hQ
-        _ ≤ effectiveForm_15 G IsDomainHenselianLocalRingCondition.m := hG.powLeSize (by norm_num) le_rfl
+        _ ≤ G^[9] IsDomainHenselianLocalRingCondition.m := hG.mul_le_iterate_succ hN hQ
+        _ ≤ effectiveForm_15 G IsDomainHenselianLocalRingCondition.m := hG.iterate_mono (by norm_num) le_rfl
     have hden : (0 : ℝ) < effectiveForm_15 G IsDomainHenselianLocalRingCondition.m + 1 := by positivity
     have hCardBound_21 : ((2 * N * (Fintype.card (EffectiveFormCarrier r B) * (e + 2)) : ℕ) : ℝ) ≤
         effectiveForm_15 G IsDomainHenselianLocalRingCondition.m := by
@@ -223,31 +223,31 @@ theorem hliftDeg : ArithmeticEffectiveFormCondition_22 := by
     push_cast at hCardBound_21 ⊢
     nlinarith
   have hA : 2 * N ≤ G' g := by
-    refine xBound_28 hJImpl le_rfl hcard IsDomainHenselianLocalRingCondition.natAbsLeSubgroup (hG.up (hG.mulLeMax (i := 8) ?_ ?_) (by norm_num))
-    · exact (by omega : 2 ≤ IsDomainHenselianLocalRingCondition.m + g).trans (hG.bLePow 8 _)
-    · exact hN.trans (hG.powLeSize le_rfl (Nat.le_add_right _ _))
+    refine xBound_28 hJImpl le_rfl hcard IsDomainHenselianLocalRingCondition.natAbsLeSubgroup (hG.up (hG.mul_le_iterate_succ (i := 8) ?_ ?_) (by norm_num))
+    · exact (by omega : 2 ≤ IsDomainHenselianLocalRingCondition.m + g).trans (hG.le_iterate 8 _)
+    · exact hN.trans (hG.iterate_mono le_rfl (Nat.le_add_right _ _))
   set d := finrank ℚ F with hd
   have hK : 2 * N * effectiveForm_14 G IsDomainHenselianLocalRingCondition.m d + 2 * (d * R) + 2 * ((S.card + 1) * G^[11] IsDomainHenselianLocalRingCondition.m * d) ≤
       atSum G' g d := by
     refine xBound_28 hJImpl (Nat.le_add_right g d) hcard IsDomainHenselianLocalRingCondition.natAbsLeSubgroup ?_
     set T := IsDomainHenselianLocalRingCondition.m + (g + d) with hT
-    have hPowIdentity_760 : ∀ i x, x ≤ T → x ≤ G^[i] T := fun i x hx => hx.trans (hG.bLePow i T)
-    have hMulLeT : ∀ i, G^[i] IsDomainHenselianLocalRingCondition.m ≤ G^[i] T := fun i => hG.powLeSize le_rfl (Nat.le_add_right _ _)
+    have hPowIdentity_760 : ∀ i x, x ≤ T → x ≤ G^[i] T := fun i x hx => hx.trans (hG.le_iterate i T)
+    have hMulLeT : ∀ i, G^[i] IsDomainHenselianLocalRingCondition.m ≤ G^[i] T := fun i => hG.iterate_mono le_rfl (Nat.le_add_right _ _)
     have hPowEqLeTrans_3 : 2 ≤ T := by omega
     have hfc : effectiveForm_14 G IsDomainHenselianLocalRingCondition.m d ≤ G^[15] T :=
-      hG.mulLeMax (hPowIdentity_760 14 2 hPowEqLeTrans_3) (hG.powBoundInProof_4 (hG.add_memInProof (hMulLeT 12) (hPowIdentity_760 12 d (by omega))))
+      hG.mul_le_iterate_succ (hPowIdentity_760 14 2 hPowEqLeTrans_3) (hG.powBoundInProof_4 (hG.add_le_iterate_succ (hMulLeT 12) (hPowIdentity_760 12 d (by omega))))
     have h₁ : 2 * N * effectiveForm_14 G IsDomainHenselianLocalRingCondition.m d ≤ G^[17] T :=
-      hG.mulLeMax (hG.mulLeMax (hPowIdentity_760 15 2 hPowEqLeTrans_3) (hG.up (hN.trans (hMulLeT 8)) (by norm_num)))
+      hG.mul_le_iterate_succ (hG.mul_le_iterate_succ (hPowIdentity_760 15 2 hPowEqLeTrans_3) (hG.up (hN.trans (hMulLeT 8)) (by norm_num)))
         (hG.up hfc (by norm_num))
     have h₂ : 2 * (d * R) ≤ G^[17] T :=
-      hG.up (hG.mulLeMax (hPowIdentity_760 12 2 hPowEqLeTrans_3) (hG.mulLeMax (hPowIdentity_760 11 d (by omega)) (hR.trans (hMulLeT 11))))
+      hG.up (hG.mul_le_iterate_succ (hPowIdentity_760 12 2 hPowEqLeTrans_3) (hG.mul_le_iterate_succ (hPowIdentity_760 11 d (by omega)) (hR.trans (hMulLeT 11))))
         (by norm_num)
     have h₃ : 2 * ((S.card + 1) * G^[11] IsDomainHenselianLocalRingCondition.m * d) ≤ G^[17] T := by
-      have hS1 : S.card + 1 ≤ G^[12] T := hG.add_memInProof (hRootsIdentity.trans (hMulLeT 11)) (hPowIdentity_760 11 1 (by omega))
+      have hS1 : S.card + 1 ≤ G^[12] T := hG.add_le_iterate_succ (hRootsIdentity.trans (hMulLeT 11)) (hPowIdentity_760 11 1 (by omega))
       have hValuationIdentity_2 : (S.card + 1) * G^[11] IsDomainHenselianLocalRingCondition.m ≤ G^[13] T :=
-        hG.mulLeMax hS1 (hG.up (hMulLeT 11) (by norm_num))
-      exact hG.up (hG.mulLeMax (hPowIdentity_760 14 2 hPowEqLeTrans_3) (hG.mulLeMax hValuationIdentity_2 (hPowIdentity_760 13 d (by omega)))) (by norm_num)
-    exact hG.up (hG.add_memInProof (hG.add_memInProof h₁ (hG.up h₂ (by norm_num))) (hG.up h₃ (by norm_num)))
+        hG.mul_le_iterate_succ hS1 (hG.up (hMulLeT 11) (by norm_num))
+      exact hG.up (hG.mul_le_iterate_succ (hPowIdentity_760 14 2 hPowEqLeTrans_3) (hG.mul_le_iterate_succ hValuationIdentity_2 (hPowIdentity_760 13 d (by omega)))) (by norm_num)
+    exact hG.up (hG.add_le_iterate_succ (hG.add_le_iterate_succ h₁ (hG.up h₂ (by norm_num))) (hG.up h₃ (by norm_num)))
       (by norm_num)
   have hAevalIdentity_5 : logHeight (fun l => z l / z o) = logHeight z := by
     rw [hxz, logHeight_smul_eq_logHeight z (inv_ne_zero ho)]

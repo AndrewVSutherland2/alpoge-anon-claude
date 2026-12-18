@@ -53,7 +53,7 @@ theorem depWeight : DepPrimeCondition_3 := by
   have weight : (fun β : G.FamElimInrDepNilData dep => if G.FamElimInrDepNilData.submatrixIdentity β ∈ T then (1 : ℝ≥0) else 0) = aevalIdentity_3 (aevalEqZero_3 dep T) := by
     funext β
     by_cases h : β.1.1 ∈ T <;> simp [aevalIdentity_3, aevalEqZero_3, G.FamElimInrDepNilData.submatrixIdentity, h]
-  have scale : ((G.subgroupEquivEval dep T : ℝ) * s.A - θ * s.N) * σ = ((aevalEqZero_3 dep T).card * P.A - θ * P.N) * 1 := by
+  have scale : ((G.coordIndexCountOver dep T : ℝ) * s.A - θ * s.N) * σ = ((aevalEqZero_3 dep T).card * P.A - θ * P.N) * 1 := by
     rw [G.AtomsMeasurableSetBiInterTheory.depIdentity_3, hA, hN]
     ring
   simp only [G.UltrafilterTendstoAtTopRepData.S, submoduleInProof_6.evalIdentity_23, submoduleInProof_6.evalIdentity_20, submoduleInProof_6.atomIdentity, depInProof_98 hC.matrixNeZero d.valuationIdentity_2 σ hB s,

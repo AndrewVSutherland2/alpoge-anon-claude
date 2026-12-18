@@ -70,7 +70,7 @@ theorem tendstoGeAtTop (x : L2Filtration L) : Tendsto (fun A : ℝ≥0 => trunca
 theorem distLeMul_4 {x y : L2Filtration L} {δ : ℝ} (hδ : 0 ≤ δ) (h₁ : x ≤ y.shift δ) (h₂ : y ≤ x.shift δ) :
     dist x y ≤ δ * √(totalRank L) := IntegralMapAemeasurableTheory.distLeMul_4 hδ h₁ h₂
 theorem isClosedBound : IsClosed {p : L2Filtration L × L2Filtration L | p.1 ≤ p.2} := IntegralMapAemeasurableTheory.isClosedBound
-theorem isClosedMembership {S : Set L} (hS : RealValuedLattice.isAlgClosedIsLocalRing S ⊆ S) : IsClosed {x : L2Filtration L | ∀ a, x.step a ∈ S} :=
+theorem isClosedMembership {S : Set L} (hS : RealValuedLattice.rankClosure S ⊆ S) : IsClosed {x : L2Filtration L | ∀ a, x.step a ∈ S} :=
   IntegralMapAemeasurableTheory.isClosedMembership hS
 end L2Filtration
 

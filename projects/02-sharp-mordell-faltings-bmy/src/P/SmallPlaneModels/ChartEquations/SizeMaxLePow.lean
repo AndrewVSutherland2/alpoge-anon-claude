@@ -18,20 +18,20 @@ namespace BaseRedAlgebraMapOnFunData
 variable {g d c : ℕ} {X : BaseRedAlgebraMapOnFunData g d} {J : ℝ} {e : Fin (corollariesLogCotangent g d) → X.K}
   {la : Fin 3 → Fin (corollariesLogCotangent g d) → Fin (c + 1)} {E : X.F[X][Y]} {G : ℕ → ℕ} {i b : ℕ}
 
-private theorem sizeCondition_5 (hG : ValuationCondition G) (hc : c ≤ G^[i] b) {n k l : ℕ} (hn : n ≤ G^[i] b)
-    (existsDenCast : k + l ≤ n) : SizeCondition_2 X.F J e n (G^[i + 3] b)
+private theorem sizeCondition_5 (hG : IsGrowthFunction G) (hc : c ≤ G^[i] b) {n k l : ℕ} (hn : n ≤ G^[i] b)
+    (argumentInProof_398 : k + l ≤ n) : SizeCondition_2 X.F J e n (G^[i + 3] b)
       (arithmeticInProof_11 e la 1 ^ k * arithmeticInProof_11 e la 2 ^ l * arithmeticInProof_11 e la 0 ^ (n - k - l)) := by
   have hlinImpl : ∀ j : Fin 3, SizeCondition_2 X.F J e 1 c (arithmeticInProof_11 e la j) := fun j =>
     SizeCondition_2.evalLtTaylor (l := fun a => (la j a : ℕ)) fun a => Nat.lt_succ_iff.mp (la j a).isLt
   have h := (((hlinImpl 1).pow k).mul ((hlinImpl 2).pow l)).mul ((hlinImpl 0).pow (n - k - l))
   rw [show k + l + (n - k - l) = n by omega] at h
   refine h.mono ?_
-  have h1 : k * c ≤ G^[i + 1] b := hG.mulLeMax ((show k ≤ n by omega).trans hn) hc
-  have h2 : l * c ≤ G^[i + 1] b := hG.mulLeMax ((show l ≤ n by omega).trans hn) hc
-  have h3 : (n - k - l) * c ≤ G^[i + 1] b := hG.mulLeMax ((show n - k - l ≤ n by omega).trans hn) hc
-  exact hG.add_memInProof (hG.add_memInProof h1 h2) (hG.up h3 (by omega))
+  have h1 : k * c ≤ G^[i + 1] b := hG.mul_le_iterate_succ ((show k ≤ n by omega).trans hn) hc
+  have h2 : l * c ≤ G^[i + 1] b := hG.mul_le_iterate_succ ((show l ≤ n by omega).trans hn) hc
+  have h3 : (n - k - l) * c ≤ G^[i + 1] b := hG.mul_le_iterate_succ ((show n - k - l ≤ n by omega).trans hn) hc
+  exact hG.add_le_iterate_succ (hG.add_le_iterate_succ h1 h2) (hG.up h3 (by omega))
 
-theorem sizeCondition_3 (hG : ValuationCondition G) (hc : c ≤ G^[i] b) {n : ℕ} (hn : n ≤ G^[i] b) {q : X.F[X][Y]}
+theorem sizeCondition_3 (hG : IsGrowthFunction G) (hc : c ≤ G^[i] b) {n : ℕ} (hn : n ≤ G^[i] b) {q : X.F[X][Y]}
     (hq : (sizeMax X.F J).finsuppEqAdd.size q ≤ G^[i] b) :
     SizeCondition_2 X.F J e n (G^[i + 10] b) (rangeNatDegree_3 n q (arithmeticInProof_11 e la 0) (arithmeticInProof_11 e la 1) (arithmeticInProof_11 e la 2)) := by
   unfold rangeNatDegree_3
@@ -43,7 +43,7 @@ theorem sizeCondition_3 (hG : ValuationCondition G) (hc : c ≤ G^[i] b) {n : �
     have hm := sizeCondition_5 (X := X) (J := J) (e := e) (la := la) hG hc hn (show k + l ≤ n by omega)
     have hcf : (sizeMax X.F J).size ((q.coeff l).coeff k) ≤ G^[i + 3] b :=
       hG.up ((sizeMax X.F J).aevalIdentityLeMax hG ((sizeMax X.F J).starRingEndEqPadicAlgCl.aevalIdentityLeMax hG hq l) k) (by omega)
-    have h := (hm.smul hcf).mono (hG.add_memInProof (i := i + 3) le_rfl le_rfl)
+    have h := (hm.smul hcf).mono (hG.add_le_iterate_succ (i := i + 3) le_rfl le_rfl)
     convert h using 1
     rw [Algebra.smul_def]
     ring
@@ -53,12 +53,12 @@ theorem sizeCondition_3 (hG : ValuationCondition G) (hc : c ≤ G^[i] b) {n : �
     intro l hl
     refine (SizeCondition_2.mprInProof (htermImpl l hl)).mono ?_
     rw [Finset.card_range]
-    exact hG.mulLeMax (hG.up ((Nat.sub_le _ _).trans (hG.succLeCastSucc hn)) (by omega)) (hG.succLeCastSucc le_rfl)
+    exact hG.mul_le_iterate_succ (hG.up ((Nat.sub_le _ _).trans (hG.succLeCastSucc hn)) (by omega)) (hG.succLeCastSucc le_rfl)
   refine (SizeCondition_2.mprInProof hinner).mono (hG.up ?_ (show i + 8 ≤ i + 10 by omega))
   rw [Finset.card_range]
-  exact hG.mulLeMax (hG.up (hG.succLeCastSucc hn) (by omega)) (hG.succLeCastSucc le_rfl)
+  exact hG.mul_le_iterate_succ (hG.up (hG.succLeCastSucc hn) (by omega)) (hG.succLeCastSucc le_rfl)
 
-variable (hG : ValuationCondition G) (hg : 2 ≤ g) (hgb : g ≤ G^[i] b) (hd : d ≤ G^[i] b) (hc : c ≤ G^[i] b) (he : X.SpanEqSubmoduleSpanReductionData J e)
+variable (hG : IsGrowthFunction G) (hg : 2 ≤ g) (hgb : g ≤ G^[i] b) (hd : d ≤ G^[i] b) (hc : c ≤ G^[i] b) (he : X.SpanEqSubmoduleSpanReductionData J e)
   (hE : X.AlgebraMapMapRingHomCondition e la E)
 include hG hg hgb hd hc he hE
 
@@ -70,10 +70,10 @@ theorem AlgebraMapMapRingHomCondition.sizeMaxLePow {q : X.F[X][Y]} (hq : q.degre
   classical
   have hs0 : arithmeticInProof_11 e la 0 ≠ 0 := hE.lamNeZero.1
   have hnl : 8 * g - 8 ≤ G^[i + 3] b :=
-    hG.coordLeWithZero (hG.mulLeMax (hG.subalgebraBound (by norm_num)) (hG.up hgb (by omega)))
+    hG.coordLeWithZero (hG.mul_le_iterate_succ (hG.subalgebraBound (by norm_num)) (hG.up hgb (by omega)))
   have hfam : Nat.card (Fin (corollariesLogCotangent g d)) ≤ G^[i + 6] b :=
-    hG.cardLePow_4 (hG.up (hG.mulLeMax (hG.up (hG.succLeCastSucc hd) (show i + 1 ≤ i + 3 by omega))
-      (hG.mulLeMax (hG.subalgebraBound (by norm_num)) (hG.up (hG.coordLeWithZero hgb) (by omega)))) (by omega))
+    hG.cardLePow_4 (hG.up (hG.mul_le_iterate_succ (hG.up (hG.succLeCastSucc hd) (show i + 1 ≤ i + 3 by omega))
+      (hG.mul_le_iterate_succ (hG.subalgebraBound (by norm_num)) (hG.up (hG.coordLeWithZero hgb) (by omega)))) (by omega))
   have hcard : Nat.card (CardZModCondition (8 * g - 8)) ≤ G^[i + 6] b :=
     hG.cardLePow_19 _ (hG.up (hG.cardBound_20 (hG.cardLePow_4 (hG.succLeCastSucc hnl))
       (hG.cardLePow_4 (hG.up hnl (by omega)))) (by omega))

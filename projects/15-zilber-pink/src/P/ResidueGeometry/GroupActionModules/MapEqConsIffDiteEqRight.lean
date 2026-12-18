@@ -122,14 +122,14 @@ theorem permIdentity {α β : Type*} (f : α → β) {l l' : List β} (h : l.Per
   obtain ⟨z', e, hz⟩ := (congrFun₂ (List.eq_map_comp_perm f) l' z).mpr h.symm
   exact ⟨z', hz.symm, e.symm⟩
 
-namespace MatrixZModCondition
-variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {n : MatrixZModCondition M} {u u₀ v v₀ : (mvPolynomialMatrix M)ˣ}
-def AckMembershipFderivIdentityCondition (n : MatrixZModCondition M) (u u₀ : (mvPolynomialMatrix M)ˣ) : Prop := n.StabStepCondition u.1 u₀.1 ∧ n.StabStepCondition u⁻¹.1 u₀⁻¹.1
+namespace OppositeFiltrationPair
+variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {n : OppositeFiltrationPair M} {u u₀ v v₀ : (systemEndAlgebra M)ˣ}
+def AckMembershipFderivIdentityCondition (n : OppositeFiltrationPair M) (u u₀ : (systemEndAlgebra M)ˣ) : Prop := n.StabStepCondition u.1 u₀.1 ∧ n.StabStepCondition u⁻¹.1 u₀⁻¹.1
 theorem AckMembershipFderivIdentityCondition.ackMembership : n.AckMembershipFderivIdentityCondition 1 1 := ⟨.ackMembership, .ackMembership⟩
 theorem AckMembershipFderivIdentityCondition.fderivIdentity (h : n.AckMembershipFderivIdentityCondition u u₀) : n.AckMembershipFderivIdentityCondition u⁻¹ u₀⁻¹ := ⟨h.2, by simpa only [inv_inv] using h.1⟩
 theorem AckMembershipFderivIdentityCondition.mul (h : n.AckMembershipFderivIdentityCondition u u₀) (h' : n.AckMembershipFderivIdentityCondition v v₀) : n.AckMembershipFderivIdentityCondition (u * v) (u₀ * v₀) :=
   ⟨h.1.mul h'.1, h'.2.mul h.2⟩
-end MatrixZModCondition
+end OppositeFiltrationPair
 
 namespace SubfieldActSubgroupZModModulesData
 variable [Fact p.Prime] {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ} (X : SubfieldActSubgroupZModModulesData m Ω κ)
@@ -147,7 +147,7 @@ theorem eraseIdentity (D : ℕ) (𝔴 : List (VectorModPow p m × PrimeFieldClos
   simp [finrankEqSubmodule, subInProof_6, gam, submoduleIdentity_193, Function.comp_def]
 
 variable {π : VectorModPow p m →ₗ[ZMod (p ^ (m + 1))] VectorModPow p m} (h : SubmoduleSubfieldZModIdemMapEqCons π)
-def mapEqConsIff : MatrixZModCondition Ω := X.oneLtLog h.linearMapKer_5 h.linearMapRange_2 h.isComplLinearMap
+def mapEqConsIff : OppositeFiltrationPair Ω := X.oneLtLog h.linearMapKer_5 h.linearMapRange_2 h.isComplLinearMap
 
 theorem mvPolynomialInProof_360 (v : VectorModPow p m) : (X.mapEqConsIff h).TendstoStepCondition (X.mvPolynomialInProof_3 v).up (X.mvPolynomialInProof_3 (π v)).up := by
   have one (w : VectorModPow p m) : (basisVec 0 + w.erase 0 : VectorModPow p m) 0 = 1 := by simp
@@ -162,7 +162,7 @@ theorem mvPolynomialInProof_360 (v : VectorModPow p m) : (X.mapEqConsIff h).Tend
     rw [← X.aevalIdentityIdentity_11 (ad _) (.inl h.linearMapKer_5) (h.disjointAevalIdentity (one v)),
       ← X.aevalIdentityIdentity_11 (ad _) (.inl h.linearMapKer_5) (h.disjointAevalIdentity (one _)), h.aevalIdentityIdentity_65, e]
 
-theorem mvPolynomialInProof_670 (v : VectorModPow p m) : (X.mapEqConsIff h).TendstoStepCondition (X.mvPolynomialInProof_3 v).totalDegreeIffEval (X.mvPolynomialInProof_3 (π v)).totalDegreeIffEval := by
+theorem mvPolynomialInProof_670 (v : VectorModPow p m) : (X.mapEqConsIff h).TendstoStepCondition (X.mvPolynomialInProof_3 v).down (X.mvPolynomialInProof_3 (π v)).down := by
   refine .zeroDivStab (X.hAInProof _ _ _ (.inr ((eventually_gt_atTop 0).mono fun _ hl =>
     subgroupZModIff.2 (Finsupp.single_eq_of_ne (by omega)))) ?_)
   rw [inf_eq_right.2 h.linearMapBound_4, inf_comm, ← sup_inf_assoc_of_le _ h.linearMapBound_4,
@@ -170,12 +170,12 @@ theorem mvPolynomialInProof_670 (v : VectorModPow p m) : (X.mapEqConsIff h).Tend
 
 theorem mvPolynomialInProof_304 (v : VectorModPow p m) (f : ℝ → PrimeFieldClosure p) : (X.mapEqConsIff h).StabStepCondition ((X.mvPolynomialInProof_3 v).instMulIdentityCard f) ((X.mvPolynomialInProof_3 (π v)).instMulIdentityCard f) :=
 by
-  have k : (X.mvPolynomialInProof_3 v).DifferentiableOnIccCondition (X.mapEqConsIff h).up := X.mvPolynomialInProof_196 v (.inl h.linearMapKer_5) h.linearMapBound_4
-  exact MatrixZModCondition.StabStepCondition.instMulIdentityCard k (X.mvPolynomialInProof_360 h v) (X.mvPolynomialInProof_670 h v) f
+  have k : (X.mvPolynomialInProof_3 v).PairingsCancelOnSteps (X.mapEqConsIff h).up := X.mvPolynomialInProof_196 v (.inl h.linearMapKer_5) h.linearMapBound_4
+  exact OppositeFiltrationPair.StabStepCondition.instMulIdentityCard k (X.mvPolynomialInProof_360 h v) (X.mvPolynomialInProof_670 h v) f
 
 theorem mvPolynomialTor (v : VectorModPow p m) (D : ℕ) (t : (PrimeFieldClosure p)ˣ) :
     (X.mapEqConsIff h).AckMembershipFderivIdentityCondition ((X.mvPolynomialInProof_3 v).tor p D t) ((X.mvPolynomialInProof_3 (π v)).tor p D t) := by
-  rw [MatrixZModCondition.AckMembershipFderivIdentityCondition, ← map_inv, ← map_inv, MatrixZModCondition.torEqPow, MatrixZModCondition.torEqPow, MatrixZModCondition.torEqPow, MatrixZModCondition.torEqPow]
+  rw [OppositeFiltrationPair.AckMembershipFderivIdentityCondition, ← map_inv, ← map_inv, OppositeFiltrationPair.torEqPow, OppositeFiltrationPair.torEqPow, OppositeFiltrationPair.torEqPow, OppositeFiltrationPair.torEqPow]
   exact ⟨X.mvPolynomialInProof_304 h v _, X.mvPolynomialInProof_304 h v _⟩
 end SubfieldActSubgroupZModModulesData
 

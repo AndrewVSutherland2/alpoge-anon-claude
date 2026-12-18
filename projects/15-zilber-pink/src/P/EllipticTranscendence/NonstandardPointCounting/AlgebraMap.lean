@@ -273,13 +273,13 @@ theorem finsuppUpdateApplyEq {n : ℕ} (j : ContinuousDifferentiableCondition n)
 theorem mvPolynomialNeZero_20 {n : ℕ} (j : ContinuousDifferentiableCondition n) {G : MvPolynomial (ContinuousDifferentiableCondition n) ℂ} (hG : G ≠ 0) :
     mvPolynomialInProof_290 j G ≠ 0 := by
   have hNeInProof : G.support.Nonempty := MvPolynomial.support_nonempty.2 hG
-  obtain ⟨valueNeZero_2, hμ0, hsup⟩ := Finset.exists_mem_eq_sup G.support hNeInProof (fun μ => μ j)
-  have hd : valueNeZero_2 j = G.degreeOf j := by rw [MvPolynomial.degreeOf_eq_sup, hsup]
-  have hmem : valueNeZero_2 ∈ G.support.filter (fun μ => μ j = G.degreeOf j) := Finset.mem_filter.2 ⟨hμ0, hd⟩
+  obtain ⟨argumentInProof_443, hμ0, hsup⟩ := Finset.exists_mem_eq_sup G.support hNeInProof (fun μ => μ j)
+  have hd : argumentInProof_443 j = G.degreeOf j := by rw [MvPolynomial.degreeOf_eq_sup, hsup]
+  have hmem : argumentInProof_443 ∈ G.support.filter (fun μ => μ j = G.degreeOf j) := Finset.mem_filter.2 ⟨hμ0, hd⟩
   intro h0
-  have hc := congrArg (fun q => q.coeff (Finsupp.update valueNeZero_2 j 0)) h0
+  have hc := congrArg (fun q => q.coeff (Finsupp.update argumentInProof_443 j 0)) h0
   unfold mvPolynomialInProof_290 at hc
-  rw [MvPolynomial.coeff_sum, Finset.sum_eq_single valueNeZero_2, MvPolynomial.coeff_monomial, if_pos rfl,
+  rw [MvPolynomial.coeff_sum, Finset.sum_eq_single argumentInProof_443, MvPolynomial.coeff_monomial, if_pos rfl,
     MvPolynomial.coeff_zero] at hc
   · exact (MvPolynomial.mem_support_iff.1 hμ0) hc
   · intro μ hμ hne'

@@ -86,7 +86,7 @@ theorem isIntegralGtDet {G : ℕ → ℕ} (hint : SizeCalculus.Integral G) (E : 
     (w : Fin g' → Fin (n + 1) → E.K) (s f : E.K)
     (hw : ∀ j, w j ∈ Submodule.span (Algebra.adjoin (gen c) (Set.range a))
       {y | ∃ u ∈ Algebra.adjoin (gen c) (Set.range a), y = fun i => D i u})
-    (hs : s ∈ Algebra.adjoin (gen c) (Set.range a)) (hs0 : s ≠ 0) (rEqZero : f ≠ 0)
+    (hs : s ∈ Algebra.adjoin (gen c) (Set.range a)) (hs0 : s ≠ 0) (argumentInProof_438 : f ≠ 0)
     (hdetImpl : ∀ I : Fin (n + 1) → Fin g',
       (Matrix.of fun i => w (I i)).det / f ∈ Algebra.adjoin (gen c) (Set.range a))
     (hMatrixGt_2 : ∀ J : Fin n → Fin g', (Matrix.of (Fin.cons (fun i => D i s / s) fun i => w (J i) :
@@ -168,7 +168,7 @@ theorem isIntegralGtDet {G : ℕ → ℕ} (hint : SizeCalculus.Integral G) (E : 
     exact Submodule.smul_mem _ (⟨r j i, hri⟩ : Algebra.adjoin ℚ S)
       (Submodule.subset_span ⟨u j i, hui, rfl⟩)
   obtain ⟨N₀, -, hN₀⟩ := matrixDet_24 E.K n g' D (Algebra.adjoin ℚ S) hFG hK' w s f hwS
-    (Algebra.subset_adjoin (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr rfl)))))) hs0 rEqZero
+    (Algebra.subset_adjoin (Or.inl (Or.inl (Or.inl (Or.inl (Or.inr rfl)))))) hs0 argumentInProof_438
     (fun I => Algebra.subset_adjoin (Or.inl (Or.inl (Or.inl (Or.inr ⟨I, rfl⟩)))))
     (fun J => Algebra.subset_adjoin (Or.inl (Or.inl (Or.inr ⟨J, rfl⟩))))
   refine ⟨G g, hG, le_rfl, fun I => ?_⟩

@@ -170,8 +170,8 @@ theorem subringInProof_18 (cn : AutomorphicForms.BasisAevalIdentityCondition) (c
   obtain ⟨c₁, e₁⟩ := lNeCard o mulBoundInProof (notBallCountable sp siImpl) (by omega) z1Impl h z0
   have m0 : ∀ a, 0 < M * l ^ (a + 1) := fun a => by positivity
   have f3Impl : ∀ k f, D.subringInProof_4 3 k f → f ∈ T.F 0 k := fun k f p => (t3Impl 0).2.1 ▸ BallDifferentiableOnCondition.baseSubMembershipSubset (subMembershipLePow (by simpa using matrixIdentity_5)) p
-  have finsuppStrictBound := E.pos.2.2.2.1
-  have SubgroupIntSubmoduleMatrixToHData : SubgroupIntSubmoduleMatrixToHData T z w := ⟨finsuppStrictBound, fun i => f3Impl _ _ (E.isHomogeneousIdentity i), fun y n => Function.ne_iff.1 fun e : z y = 0 => (E.spanBoundLeK y (t1 ▸ n)).elim
+  have argumentInProof_399 := E.pos.2.2.2.1
+  have SubgroupIntSubmoduleMatrixToHData : SubgroupIntSubmoduleMatrixToHData T z w := ⟨argumentInProof_399, fun i => f3Impl _ _ (E.isHomogeneousIdentity i), fun y n => Function.ne_iff.1 fun e : z y = 0 => (E.spanBoundLeK y (t1 ▸ n)).elim
     fun a h => h.1 (by rw [e, dotProduct_zero]), fun a k f p => by
       rw [(t3Impl a).2.1] at p
       exact t1 ▸ (E.int _ k f (m0 a) p).imp fun P u => ⟨u.1, fun m => (u.2.1 m).1, u.2.2⟩,

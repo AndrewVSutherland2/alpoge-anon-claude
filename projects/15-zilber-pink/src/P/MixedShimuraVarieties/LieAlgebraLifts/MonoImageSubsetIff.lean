@@ -13,7 +13,7 @@ include a
 section
 open SiegelModularVarieties (Pt submoduleAddSubmonoid numberFieldHeight derivationInProof MatrixIsSymmHermiteHermiteData)
 open OptimalSubvarieties
-variable {K : Set (Pt (g + r))} (s : K ⊆ detEqUniv g r) (k : IsCompact K)
+variable {K : Set (Pt (g + r))} (s : K ⊆ upperLeftSiegelDomain g r) (k : IsCompact K)
 include s k
 theorem imageSubsetIffImageMem (N : ℕ) : {𝔨 | TotalDegreeCondition 𝔨 N ∧ ∃ T ∈ K, IntegralIdentityLogCondition 𝔨 T}.Finite := by
   obtain ⟨c, G, c0, hG⟩ := (a.G.f.submoduleCondition_5 g).2.2.2.1 (rankLeMinpoly '' K) (Set.image_subset_iff.2 fun T m => (s m).2)
@@ -75,7 +75,7 @@ theorem monoImageSubsetIff (y : LieCanonicalHeightsAddBoundGraphData) (t : BaseV
     replace u := OptimalSubvarieties.baseVarInProof_2 a.l u
     replace v := (((y.lv _ M).1 δ).1 v).1
     obtain ⟨η, e1, -, e2, -⟩ := (t g r B).1 γ u 1 (one_mem _)
-    have i : ∀ (D : Dt) γ, γ ∈ D.subMembership 1 ↔ PureShimura.ArithmeticActionCondition_2 D.L D.y₀ γ := fun D γ => ((y.lv D 1).1 γ).trans (and_iff_left fun _ _ => one_dvd _)
+    have i : ∀ (D : Dt) γ, γ ∈ D.subMembership 1 ↔ PureShimura.IsAut D.L D.y₀ γ := fun D γ => ((y.lv D 1).1 γ).trans (and_iff_left fun _ _ => one_dvd _)
     have e3Impl := (i _ _).1 (mul_mem ((i _ _).2 ((AdelicGaloisAction.RangeIsAlgClosedCondition.iffElimBoundMapMul B.prodIdentity_2 1 δ).2 ⟨(i _ _).1 (one_mem _), v⟩)) ((i _ _).2 e1))
     have o : ∀ {n} (u : MatrixMvPolynomialCondition n ℝ), arithmeticAction 1 u = u := fun u => (congrArg (· *ᵥ u) PureShimura.L.idealIdentityEqOne).trans (one_mulVec u)
     have mu : ∀ γ δ (u : MatrixMvPolynomialCondition B.E.n ℝ), arithmeticAction (γ * δ) u = arithmeticAction γ (arithmeticAction δ u) := fun γ δ u =>

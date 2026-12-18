@@ -11,11 +11,11 @@ namespace PosDefIsUnitTheory
 open NumberField Module Arithmetic Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 open AbcStatement (tower)
 
-theorem sLePow_3 {G : ℕ → ℕ} (h : ValuationCondition G) (b : ℕ) : G b ≤ G^[99] b :=
+theorem sLePow_3 {G : ℕ → ℕ} (h : IsGrowthFunction G) (b : ℕ) : G b ≤ G^[99] b :=
   (Function.id_le_iterate_of_id_le (f := G) (fun a => ((Nat.le_add_right a 2).trans
     (Nat.le_self_pow (by omega) _)).trans (h.2 a)) 98 (G b)).trans_eq (Function.iterate_succ_apply G 98 b).symm
 
-theorem valuationCondition_88 {G : ℕ → ℕ} (h : ValuationCondition G) : ValuationCondition G^[99] := ⟨h.1.iterate 99, fun b => (h.2 b).trans (sLePow_3 h b)⟩
+theorem valuationCondition_88 {G : ℕ → ℕ} (h : IsGrowthFunction G) : IsGrowthFunction G^[99] := ⟨h.1.iterate 99, fun b => (h.2 b).trans (sLePow_3 h b)⟩
 
 theorem explicitInequalities_4 {E G : ℕ → ℕ} (h : ExplicitTowerBounds.MvPolynomialCardCondition_8 E) (le : ∀ g, E g ≤ G g) : ExplicitInequalitiesImpl.MvPolynomialCardCondition_26 G :=
   fun g σ ν κ _ _ _ _ _ ρ p q h1 h2 h3 F _ _ x v u v' h4 h5 h6Impl =>
@@ -26,7 +26,7 @@ theorem explicitInequalities_4 {E G : ℕ → ℕ} (h : ExplicitTowerBounds.MvPo
       fun e a b ha hb => (e a b ha hb).trans (add_le_add le_rfl
         (mul_le_mul_of_nonneg_left ((valueNonnegUnfold_2 F).2.1 _ _ (le g)) (Nat.cast_nonneg _)))
 
-theorem valuationInProof_8 {E G : ℕ → ℕ} (h : ExplicitTowerBounds.MvPolynomialCardCondition_8 E) (hG : ValuationCondition G) (le : ∀ g, E g ≤ G g) :
+theorem valuationInProof_8 {E G : ℕ → ℕ} (h : ExplicitTowerBounds.MvPolynomialCardCondition_8 E) (hG : IsGrowthFunction G) (le : ∀ g, E g ≤ G g) :
     ExplicitInequalitiesImpl.MvPolynomialCardCondition_3 ((G^[99] : ℕ → ℕ)^[99] : ℕ → ℕ)^[99] :=
   ExplicitInequalitiesImpl.systemHomogeneous valueNonnegUnfold_2 _ _ ⟨valuationCondition_88 (valuationCondition_88 hG), fun _ => le_rfl⟩
     (ExplicitInequalitiesImpl.eulerQuot valueNonnegUnfold_2 valuationInProof.hzeroSingle _ _ ⟨valuationCondition_88 hG, fun _ => le_rfl⟩
@@ -42,7 +42,7 @@ theorem monotoneTower (k : ℕ) {a b : ℕ} (h : a ≤ b) : tower k a ≤ tower 
   | zero => exact h
   | succ k ih => exact Nat.pow_le_pow_right two_pos ih
 
-theorem valuationConditionAck_2 : ValuationCondition algebraMapIdentity :=
+theorem valuationConditionAck_2 : IsGrowthFunction algebraMapIdentity :=
   ⟨fun a b h => Nat.add_le_add (Nat.add_le_add_right (monotoneTower 3 (by gcongr)) 1)
     ((Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (by omega))),
     fun _ => Nat.le_add_left _ _⟩

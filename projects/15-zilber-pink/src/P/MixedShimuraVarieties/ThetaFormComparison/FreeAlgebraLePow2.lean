@@ -6,7 +6,7 @@ namespace MixedShimuraBounds.commuteInProof
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S MvPolynomial
 open MixedShimura hiding toLexInProof
 open SiegelModularVarieties (Pt toLexInProof idealMvPowerSeries_2 pNeEval spanBound MatrixZModCondition univFilter_2)
-open OptimalSubvarieties (co detEqUniv ssImpl rankLeMinpoly elimAddCases Ox)
+open OptimalSubvarieties (co upperLeftSiegelDomain ssImpl rankLeMinpoly elimAddCases Ox)
 open SiegelOptimalBounds (E Le IsLarge polynomialIdentity_2 integralBoundEqMin cardLeMinpoly)
 open PureShimuraBounds.B
 variable {g M R : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))}
@@ -35,7 +35,7 @@ theorem freeAlgebraLePow (lv : F.MemCongruenceSubgroupIff) (go : MixedSiegelBoun
   replace hAckBound := hAckBound.mono (le_self_add : R ≤ R + M)
   have k : ∀ y ∈ B.D.X, ‖𝒥 y ^ b‖ ^ 2 * AutomorphicForms.cardEqT B.D y ^ (2 * q * b) = (C * ((τ y).map im).det) ^ b := fun y u => by
     rw [norm_pow, pow_right_comm, pow_mul, ← mul_pow, (hC y u).2]
-  refine ⟨2 * b, integralBoundEqMin hAckBound (.mul .ackBound b1Impl.mono), 2 * q * b, integralBoundEqMin hAckBound (.mul (.mul .ackBound (.subInProof_2 (matrixInProof_82.trans le_self_add))) b1Impl.mono),
+  refine ⟨2 * b, integralBoundEqMin hAckBound (.mul .of_le_65536 b1Impl.mono), 2 * q * b, integralBoundEqMin hAckBound (.mul (.mul .of_le_65536 (.subInProof_2 (matrixInProof_82.trans le_self_add))) b1Impl.mono),
     fun y => 𝒥 y ^ b, ⟨⟨by positivity, by positivity, (mvPolynomialInProof_2.differentiableAtGtTop _).pow_mem polynomialMvPolynomial.differentiableAtGtTop.1 b, fun i => matrixAIdentityGt_2 polynomialMvPolynomial ms (u := (spanBound M · i)) (G.base.differentiableAtGtTop i)⟩,
       ?_, ?_, fun y₁ u₁ => ?_⟩, ms⟩
   · rintro δ ⟨δ', v, t⟩
@@ -47,7 +47,7 @@ theorem freeAlgebraLePow (lv : F.MemCongruenceSubgroupIff) (go : MixedSiegelBoun
     rw [k y u, show 2 * (2 * b) = 4 * b by ring, pow_mul, ← mul_pow, ← mul_pow, mul_left_comm _ C, ← mul_assoc (C₁ / C),
       div_mul_cancel₀ _ C0.ne']
   · obtain ⟨U, hU, u⟩ := G.base.aevalIdentity_3 _ (ms _ u₁)
-    refine ⟨_, integralBoundEqMin hAckBound (.pow .ackBound (.subInProof_2 (cs.1.trans le_self_add))), _, SubdomainZilberPink.subringConditionYPairCondition_2.prodMemMvPolynomial l hU, by simpa only [map_prod, eval_X] using u,
+    refine ⟨_, integralBoundEqMin hAckBound (.pow .of_le_65536 (.subInProof_2 (cs.1.trans le_self_add))), _, SubdomainZilberPink.subringConditionYPairCondition_2.prodMemMvPolynomial l hU, by simpa only [map_prod, eval_X] using u,
       fun j => (spanBoundLeK l hU j).elim fun K hK => ⟨(C ^ (4 ^ g' + j) * K) ^ b, fun y u => ?_⟩⟩
     have := (ms y u).2.det_pos
     rw [k y u, ← mul_assoc 2, pow_mul, pow_right_comm (C * _), ← mul_pow, mul_pow C, mul_left_comm]

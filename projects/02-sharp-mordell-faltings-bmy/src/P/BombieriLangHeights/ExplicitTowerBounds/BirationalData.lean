@@ -83,12 +83,12 @@ theorem basicMonic (k : DomIntegralIdentityFinFaceData) (p : BirationalData) : L
   p.iterateSizeRulesOfComponents k.arithmeticInProof (p.algOfSizeClosureOfBasicRules k.basic k.monic k.charpoly k.exists_charpoly_add_mul k.algOfSize_of_mul_root) (p.basisSizeRulesOfSizedTransfer k.sized) k.root
     k.height
 
-theorem basicMonicIterateMul (k : DomIntegralIdentityFinFaceData) (p : BirationalData) (a : ℕ) : PairValuationSubringCondition a (rankLePow a)^[99 ^ 2 * (2 * a + 1)] := by
+theorem basicMonicIterateMul (k : DomIntegralIdentityFinFaceData) (p : BirationalData) (a : ℕ) : PairValuationSubringCondition a (explicitGrowth a)^[99 ^ 2 * (2 * a + 1)] := by
   have powDvdIdeal := basicMonic k p a
   obtain ⟨c, hc⟩ : ∃ c, c = 2 * a + 1 := ⟨_, rfl⟩
   rw [← hc]
-  have st : ∀ i j, 0 < i → 99 * i ≤ j → MatrixTranslateIsSymmPhaseCases a (rankLePow a)^[i] (rankLePow a)^[j] := fun _ _ => bGtPowLePowRight powDvdIdeal
-  have tm := p.lamCondition_12 _ _ (rankLePow a)^[99 * c] (powDvdIdeal 99 (by norm_num))
+  have st : ∀ i j, 0 < i → 99 * i ≤ j → MatrixTranslateIsSymmPhaseCases a (explicitGrowth a)^[i] (explicitGrowth a)^[j] := fun _ _ => bGtPowLePowRight powDvdIdeal
+  have tm := p.lamCondition_12 _ _ (explicitGrowth a)^[99 * c] (powDvdIdeal 99 (by norm_num))
     (fun b => by rw [← Function.iterate_mul, hc]) (p.hliftBGt k.hTrueGt p.hcardToFinset _ _ _ (st 1 99 one_pos le_rfl))
     (p.bGtFactor p.hcardToFinset _ _ _ (st 1 99 one_pos le_rfl))
   exact p.lift_valuation_matrixDet k.closure k.jacobianDet_update_dual k.exists_divisorial_not_mem p.matrixDet_sub_valuation_le _ _ _
@@ -100,7 +100,7 @@ theorem coreSize (k : DomIntegralIdentityFinFaceData) (p : BirationalData) (g : 
   have natDegreeEqQ := basicMonicIterateMul k p (g + 1)
   obtain ⟨c, hc⟩ : ∃ c, c = 2 * (g + 1) + 1 := ⟨_, rfl⟩
   rw [← hc] at bound natDegreeEqQ
-  have st : ∀ i j, 0 < i → 99 * i ≤ j → MatrixTranslateIsSymmPhaseCases (g + 1) (rankLePow (g + 1))^[i] (rankLePow (g + 1))^[j] :=
+  have st : ∀ i j, 0 < i → 99 * i ≤ j → MatrixTranslateIsSymmPhaseCases (g + 1) (explicitGrowth (g + 1))^[i] (explicitGrowth (g + 1))^[j] :=
     fun _ _ => bGtPowLePowRight powDvdIdeal
   have re := fun j hj => p.isUnitDet_8 _ _ _ (st 1 j one_pos hj)
   have ge := p.hstepHquot _ _ _ (st 1 99 one_pos le_rfl)

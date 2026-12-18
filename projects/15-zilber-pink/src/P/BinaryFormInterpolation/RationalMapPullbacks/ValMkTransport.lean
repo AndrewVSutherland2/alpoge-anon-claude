@@ -144,7 +144,7 @@ theorem submoduleSystemIdentity_16 (z : M.F) (c : ℤ) (e : ℕ) :
 
 end CoeffCondition
 
-section subalgebraMvPolynomial
+section InvSmulStepsMemDisjointStepClosure
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 
 theorem submoduleSystemIdentity_23 (z : M.F) (c : ℤ) (e : ℕ) (α : K) {β : K} (hβ : β ≠ 0) :
@@ -190,7 +190,7 @@ theorem submoduleSystemIdentity_23 (z : M.F) (c : ℤ) (e : ℕ) (α : K) {β : 
   intro j
   exact key j j.2
 
-end subalgebraMvPolynomial
+end InvSmulStepsMemDisjointStepClosure
 
 section Transport
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}

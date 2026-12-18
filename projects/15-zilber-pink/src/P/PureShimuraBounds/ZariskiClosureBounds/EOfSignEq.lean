@@ -22,7 +22,7 @@ theorem sMemEval : primePadicAlgCl_2.Core (K := ℝ) (K' := ℝ) (· ≤ ·) (·
     refine le_trans ?_ ((ackBound_39 d).trans (ack_le_ack (by omega) (ack_le_ack (by omega) le_rfl)))
     rcases d with _ | d
     · decide
-    · exact le_trans (by nlinarith [Nat.zero_le (d ^ 3), Nat.zero_le (d ^ 2)]) (derivIdealSheafIterate_pow_le (a := d + 1 + 2) (b := 3) le_rfl (by omega))
+    · exact le_trans (by nlinarith [Nat.zero_le (d ^ 3), Nat.zero_le (d ^ 2)]) (pow_le_of_le_add_two (a := d + 1 + 2) (b := 3) le_rfl (by omega))
   obtain ⟨b', h⟩ := coeffEqSign d (fun m => primePadicAlgCl_2.isAlgClosedIsLocalRing (d + 2 + 3 * m) S) (fun _ => primePadicAlgCl_2.insertSucc f) (fun _ _ l _ a => primePadicAlgCl_2.up a (by omega))
     (fun k l => primePadicAlgCl_2.up (primePadicAlgCl_2.contDiffAtEqFderiv_2 k) (by omega)) (fun m x a y b z c w e => primePadicAlgCl_2.up (primePadicAlgCl_2.intermediateFieldGt (primePadicAlgCl_2.mul a b) (primePadicAlgCl_2.mul c e)) (by omega))
     (fun x a => signIdentity_3 (ok x (primePadicAlgCl_2.up a l) 0 primePadicAlgCl_2.coeffEqF) (ok 0 primePadicAlgCl_2.coeffEqF x (primePadicAlgCl_2.up a l))) b
@@ -59,7 +59,7 @@ theorem encardLePow_8 (s : ℕ) : {z : ℝ | IsAlgebraicSubringCondition s z}.en
     (by exact (Polynomial.eval_map_algebraMap P z).trans h.2.2.2)) ((spanMembership_3 a fun P m => evalLeN ((Polynomial.map_ne_zero_iff
       (algebraMap ℤ ℝ).injective_int).2 m.1) (Polynomial.natDegree_map_le.trans m.2.1)).trans (Nat.cast_le.2 ?_))
   have := bLePow_2 s
-  exact mulLeMax (x := finrankEqSubmodule (finrankEqSubmodule s)) (derivIdealSheafIterate_pow_le (by omega) (by simp; omega)) (xLePow_2 2 s)
+  exact mulLeMax (x := finrankEqSubmodule (finrankEqSubmodule s)) (pow_le_of_le_add_two (by omega) (by simp; omega)) (xLePow_2 2 s)
 variable {σ τ : Type} {R R' : ℕ} {x y z : σ → ℝ} {P Q : MvPolynomial σ ℝ} {c t : ℝ}
 theorem mulBoundInProof_55 (h : P.totalDegree ≤ R) {m : σ →₀ ℕ} (k : m ∈ P.support) (i : σ) : m i ≤ R :=
   (monomial_le_degreeOf i k).trans ((degreeOf_le_totalDegree P i).trans h)
@@ -71,7 +71,7 @@ theorem mvPolynomialLePow_5 [Fintype σ] (n : Fintype.card σ ≤ R) : {P : MvPo
     · simpa using congrFun e fun i => ⟨m i, Nat.lt_succ_of_le (l i)⟩
     · rw [notMem_support_iff.1 fun k => l (mulBoundInProof_55 a.1 k), notMem_support_iff.1 fun k => l (mulBoundInProof_55 b.1 k)]
   · have := (addBound_135 n).trans (xLePow_2 2 (finrankEqSubmodule R))
-    exact derivIdealSheafIterate_pow_le (x := finrankEqSubmodule^[3] R) (by omega) (this.trans (Nat.le_add_right _ _))
+    exact pow_le_of_le_add_two (x := finrankEqSubmodule^[3] R) (by omega) (this.trans (Nat.le_add_right _ _))
 
 def E (R : ℕ) (x y : σ → ℝ) : Prop := ∀ P Q, matrixInProof_9 R P → matrixInProof_9 R Q → (eval x P ≤ eval x Q ↔ eval y P ≤ eval y Q)
 theorem E.mono (h : E R' x y) (l : R ≤ R') : E R x y := fun P Q p q => h P Q (matrixInProof_46 p l) (matrixInProof_46 q l)
@@ -129,7 +129,7 @@ theorem asIdealIdentity_8 (l : 2 ≤ R) {u u' : ℝ} (h : (finrankEqSubmodule^[1
 theorem mvPolynomialEqLam : ContainsSpecialLinearElimCard_2 := fun R b => ⟨fun S d f u l => by
     obtain ⟨u', s, a⟩ := (f.and_eventually (eventually_ge_atTop _)).exists
     refine d () u' () u ((asIdealIdentity_8 (starIdentity b) le_rfl a (le_trans ?_ l)).comp Sum.inr_injective (fun _ => rfl) fun _ => rfl) s
-    exact_mod_cast (derivIdealSheafIterate_pow_le (x := finrankEqSubmodule^[10] R) (by omega) (by omega)).trans (powBoundUnfold (k := 11) b), fun S d t l f u m => by
+    exact_mod_cast (pow_le_of_le_add_two (x := finrankEqSubmodule^[10] R) (by omega) (by omega)).trans (powBoundUnfold (k := 11) b), fun S d t l f u m => by
     obtain ⟨u', s, a⟩ := (f.and_eventually (eventually_ge_atTop _)).exists
     have k := powBoundUnfold (k := 10) b
     have h := (Nat.cast_le.2 k).trans l

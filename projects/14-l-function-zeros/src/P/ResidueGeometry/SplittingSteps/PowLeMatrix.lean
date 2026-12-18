@@ -73,7 +73,7 @@ private theorem logBound_495 {H R : ℕ} {T : ℝ} (hH : 1 ≤ H) (hLogLePow_23 
 
 private theorem castSuccIdentity_10 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {m : ℕ} (D : BinaryForms.Data w.A.M (m + 1)) (cs : Fin m → ℤ)
     (hg : ∀ v : Fin m, D.g v.castSucc = zMod_9 (cs v)) (hgl : D.g (Fin.last m) = BinaryForms.toZeroMatrix OnePoint.infty)
-    (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v)) {T : ℝ} (differentiableOnEqExp : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) :
+    (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v)) {T : ℝ} (argumentInProof_397 : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) :
     ∃ E : ArithmeticGaussianGeometry.SupportMonomialDataMatrixDegData w.A (m + 1), E.toData = D ∧ (∀ v : Fin m, E.existsIsUnitFactorial v.castSucc = !![1, -cs v; 0, 1]) ∧
       E.existsIsUnitFactorial (Fin.last m) = matrixInProof_760 ∧ 1 ≤ E.H ∧ Real.log E.H ≤ T ^ 2 := by
   classical
@@ -124,7 +124,7 @@ private theorem castSuccIdentity_10 (w : ZeroFreeHalfPlane.PairMemDomUpperData) 
       rw [Nat.cast_natAbs, Int.cast_abs]
       ring
     rw [h1]
-    exact differentiableOnEqExp v
+    exact argumentInProof_397 v
 
 private theorem extIffLastCases {A : ArithmeticGaussianGeometry} {m : ℕ} (D : BinaryForms.Data A.M (m + 1)) (cs : Fin m → ℤ)
     (hg : ∀ v : Fin m, D.g v.castSucc = zMod_9 (cs v)) (hgl : D.g (Fin.last m) = BinaryForms.toZeroMatrix OnePoint.infty)
@@ -145,7 +145,7 @@ open Classical in
 theorem resIdentity_49 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDegreeRegularCondition) {m : ℕ} (D : BinaryForms.Data w.A.M (m + 1)) (cs : Fin m → ℤ)
     (hg : ∀ v : Fin m, D.g v.castSucc = zMod_9 (cs v)) (hgl : D.g (Fin.last m) = BinaryForms.toZeroMatrix OnePoint.infty)
     (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v)) {T : ℝ} (hT : 1 ≤ T)
-    (differentiableOnEqExp : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) (s : ℤ) {K : ℝ} (hK : 0 < K) :
+    (argumentInProof_397 : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) (s : ℤ) {K : ℝ} (hK : 0 < K) :
     ω.EvalGtNcardCondition (existsLinearMapMkContinuous w D T / (K * ω.Λ)) fun P =>
       Function.Injective (fun v => (cs v : ZMod P)) → (∀ v, (cs v : ZMod P) ≠ (s : ZMod P)) →
       ∀ z : OnePoint (AlgebraicClosureZMod P) → (w.A.res P).M.F, (∀ v, z (onePoint_8 P cs v) = w.A.reduceFiltration P (D.z v.castSucc)) →
@@ -154,7 +154,7 @@ theorem resIdentity_49 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDe
           (frobeniusLimit (P : ℕ) (insert OnePoint.infty (Finset.univ.image (onePoint_8 P cs))) z
             ((s : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P))) ^ 2 ≤ 4 * D.sumR * K := by
   classical
-  obtain ⟨E, hE, hgzImpl, hLastCases_8, expInProof_149, hLogLePow_23⟩ := castSuccIdentity_10 w D cs hg hgl hfin differentiableOnEqExp
+  obtain ⟨E, hE, hgzImpl, hLastCases_8, expInProof_149, hLogLePow_23⟩ := castSuccIdentity_10 w D cs hg hgl hfin argumentInProof_397
   subst hE
   obtain ⟨evalInProof_2, hEvalGoodReduction, hsum, hred⟩ := w.bGt.goodReduction E
   have hbound : ∑ P ∈ ω.S, evalInProof_2 P * Real.log P ≤ existsLinearMapMkContinuous w E.toData T := by
@@ -216,10 +216,10 @@ theorem resIdentity_49 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDe
 theorem isRatNatAbs (w : ZeroFreeHalfPlane.PairMemDomUpperData) {m : ℕ} (D : BinaryForms.Data w.A.M (m + 1)) (cs : Fin m → ℤ)
     (hg : ∀ v : Fin m, D.g v.castSucc = zMod_9 (cs v)) (hgl : D.g (Fin.last m) = BinaryForms.toZeroMatrix OnePoint.infty)
     (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v)) {T : ℝ} (hT : 1 ≤ T)
-    (differentiableOnEqExp : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) (s : ℤ) (hs : ∀ v, s ≠ cs v)
+    (argumentInProof_397 : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) (s : ℤ) (hs : ∀ v, s ≠ cs v)
     (logInProof_155 : Real.log (1 + |(s : ℝ)|) ≤ T ^ 2) :
     IsRat w.d ((D.saturatedFiltration.fiber ((s : ℚ), 1)).shift (-∑ v, (D.z v).firstMoment)) (2 * (D.sumR : ℝ)) (logInProof_47 w D T) := by
-  obtain ⟨E, hE, -, -, expInProof_149, hLogLePow_23⟩ := castSuccIdentity_10 w D cs hg hgl hfin differentiableOnEqExp
+  obtain ⟨E, hE, -, -, expInProof_149, hLogLePow_23⟩ := castSuccIdentity_10 w D cs hg hgl hfin argumentInProof_397
   subst hE
   have hoff := extIffLastCases E.toData cs hg hgl s hs
   have hp0 : ((s : ℚ), (1 : ℚ)) ≠ 0 := hoff.1
@@ -259,7 +259,7 @@ open Classical in
 theorem powLeMatrix_21 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDegreeRegularCondition) {m : ℕ} (D : BinaryForms.Data w.A.M (m + 1)) (cs : Fin m → ℤ)
     (hg : ∀ v : Fin m, D.g v.castSucc = zMod_9 (cs v)) (hgl : D.g (Fin.last m) = BinaryForms.toZeroMatrix OnePoint.infty)
     (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v)) {T : ℝ} (hT : 1 ≤ T)
-    (differentiableOnEqExp : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) (s : ℤ) (hs : ∀ v, s ≠ cs v)
+    (argumentInProof_397 : ∀ v, Real.log (1 + |(cs v : ℝ)|) ≤ T ^ 2) (s : ℤ) (hs : ∀ v, s ≠ cs v)
     (logInProof_155 : Real.log (1 + |(s : ℝ)|) ≤ T ^ 2)
     {y : w.A.M.F} {R B e : ℝ} (hy : w.IsHomogeneousSubalgebraCondition y R B e) (hy0 : y.firstMoment = 0) {δ S K ε b : ℝ} (hδ : 0 < δ)
     (hS : 2 * (D.sumR : ℝ) + 2 * δ ≤ S) (hS' : R + 2 * δ ≤ S) (hK : 0 < K)
@@ -273,10 +273,10 @@ theorem powLeMatrix_21 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDe
       (2 * (e + 4 * δ) + √(8 * S * K)) ^ 2 / 2) ≤ conePairing (D.saturatedFiltration.fiber ((s : ℚ), 1)) y := by
   classical
   set c : ℝ := -∑ v, (D.z v).firstMoment with hc
-  have hOnePoint_8 := isRatNatAbs w D cs hg hgl hfin hT differentiableOnEqExp s hs logInProof_155
+  have hOnePoint_8 := isRatNatAbs w D cs hg hgl hfin hT argumentInProof_397 s hs logInProof_155
   have hx : w.IsHomogeneousSubalgebraCondition ((D.saturatedFiltration.fiber ((s : ℚ), 1)).shift c) (2 * (D.sumR : ℝ)) (logInProof_47 w D T) 0 :=
     ⟨_, hOnePoint_8, (dist_self _).le⟩
-  have valuationAlgebraMap_5 := resIdentity_49 w ω D cs hg hgl hfin hT differentiableOnEqExp s hK
+  have valuationAlgebraMap_5 := resIdentity_49 w ω D cs hg hgl hfin hT argumentInProof_397 s hK
   have hM := TotalDegreeRegularCondition.EvalGtNcardCondition.depGt ω h valuationAlgebraMap_5
   have hb : ω.EvalGtNcardCondition (ε + existsLinearMapMkContinuous w D T / (K * ω.Λ)) fun P =>
       b - √(4 * D.sumR * K) * radius y ≤ conePairing (w.A.reduceFiltration P ((D.saturatedFiltration.fiber ((s : ℚ), 1)).shift c)) (w.A.reduceFiltration P y) := by

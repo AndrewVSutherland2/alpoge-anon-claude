@@ -16,9 +16,9 @@ theorem idealEqLog (idealPos : IsHomogeneousAdjoinCondition) (cut : SubringConta
     cn L x a hx ((topIffIdeal.1 h).ge mem_top) fun O hO => (ha O hO).trans_eq (pow_one _)
   have two := D.two
   have le := ok.le
-  have n1 : k + k ≤ G := le_trans (cMFieldProperties 1 0 ((Le.subInProof_2 (cardLeMinpoly 0)).add (Le.subInProof_2 (cardLeMinpoly 0)))) hG
-  have n2Impl : ∀ d ≤ G', e + (e + 1) * (d + 1) ≤ G := fun d l => le_trans (cMFieldProperties 3 20 ((Le.subInProof_2 (boxInProof he)).add
-    (((Le.subInProof_2 (boxInProof he)).add Le.ackBound).mul ((Le.subInProof_2 (cardLeMinpoly 20)).add Le.ackBound)))) hG
+  have n1 : k + k ≤ G := le_trans (le_T_of_tower_bound 1 0 ((Le.subInProof_2 (le_T_of_le 0)).add (Le.subInProof_2 (le_T_of_le 0)))) hG
+  have n2Impl : ∀ d ≤ G', e + (e + 1) * (d + 1) ≤ G := fun d l => le_trans (le_T_of_tower_bound 3 20 ((Le.subInProof_2 (boxInProof he)).add
+    (((Le.subInProof_2 (boxInProof he)).add Le.of_le_65536).mul ((Le.subInProof_2 (le_T_of_le 20)).add Le.of_le_65536)))) hG
   have n0 := n2Impl 0 G'.zero_le
   have hh : Hom (colLeSpan AlgebraicClosureCarrier x) := hx ▸ D.hom
   have hY : ∀ p ∈ D.P G, colLeSpan AlgebraicClosureCarrier x ≤ colLeSpan AlgebraicClosureCarrier p := fun p hp => hx.le.trans hp.2.1
@@ -147,12 +147,12 @@ theorem idealEqLog (idealPos : IsHomogeneousAdjoinCondition) (cut : SubringConta
       rw [← funext eA]
       exact li.map' (LinearMap.mulLeft AlgebraicClosureCarrier _) (LinearMap.ker_eq_bot.2 (mul_right_injective₀ d0)))
     rw [Fintype.card_fin, Fintype.card_fin] at this
-    exact this.trans (cMFieldProperties 3 20 ((Le.subInProof_2 (cardLeMinpoly 20)).pow ((Le.subInProof_2 he).add Le.ackBound)))
+    exact this.trans (le_T_of_tower_bound 3 20 ((Le.subInProof_2 (le_T_of_le 20)).pow ((Le.subInProof_2 he).add Le.of_le_65536)))
   refine ⟨N, ⟨two, D.pos, colLeSpan AlgebraicClosureCarrier w, RingHom.ker_isPrime _, hw', (le_antisymm (trdegBound_2 fun j => isIntegralAdjoin_16 (hw j)) (trdegBound_2 i1Impl)).trans dim,
-    g, hg, mp, aEqZero_2⟩, ⟨cMFieldProperties 1 23 ((Le.subInProof_2 (Nat.le_of_succ_le toNNRealSubmodule)).add (Le.subInProof_2 (cardLeMinpoly 23))), fun z hz => ?_, fun z hz => ?_,
+    g, hg, mp, aEqZero_2⟩, ⟨le_T_of_tower_bound 1 23 ((Le.subInProof_2 (Nat.le_of_succ_le toNNRealSubmodule)).add (Le.subInProof_2 (le_T_of_le 23))), fun z hz => ?_, fun z hz => ?_,
     fun H ⟨H0, d, ld, hH⟩ => ?_⟩, fun P hP h1 => ?_, fun L' _ _ y φ' W hy ty hφ' w1Impl w2Impl a ha => ?_⟩
-  · obtain ⟨I, f⟩ := fkImpl (R := T 23 k) (cardLeMinpoly 23) (fun _ m => m.2.trans (xBound_2 _ _)) (top ok hx) (fun j => (hA j).totalDegree_le.trans
-      (cMFieldProperties 1 20 ((Le.subInProof_2 he).add Le.ackBound))) ((Fintype.card_fin _).trans_le (cardLeMinpoly 23)) ((Fintype.card_fin _).trans_le toNNRealSubmodule)
+  · obtain ⟨I, f⟩ := fkImpl (R := T 23 k) (le_T_of_le 23) (fun _ m => m.2.trans (xBound_2 _ _)) (top ok hx) (fun j => (hA j).totalDegree_le.trans
+      (le_T_of_tower_bound 1 20 ((Le.subInProof_2 he).add Le.of_le_65536))) ((Fintype.card_fin _).trans_le (le_T_of_le 23)) ((Fintype.card_fin _).trans_le toNNRealSubmodule)
     have u1 := aevalIdentity_33 hw' (fun _ _ h _ => h) (aeval x Δ)
     have primrecGtUnpair := aevalIdentity_33 (isAlgClosedExistsPowNatEq_2 h hh hl (w := fun j => aeval x (A j)) fun j O hO => valuationLeValueGroup_2 O hO x (hA j))
       (fun _ _ h _ => h) (aeval x Δ)⁻¹
@@ -185,7 +185,7 @@ theorem idealEqLog (idealPos : IsHomogeneousAdjoinCondition) (cut : SubringConta
     choose z a1 using fun j => val p hp _ (hw j)
     have a4Impl := a2 _ (mvPolynomialIdentity_35 a1 _)
     rw [map_mul, aeval_X, mul_ne_zero_iff] at a4Impl
-    refine ⟨z, ⟨Function.ne_iff.2 ⟨0, a4Impl.2⟩, aevalNeZero_15 (hY p hp.1) a1, fun j => rangeIff_3.2 fun τ => ?_, (hp.1.2.2.2.mono ((cardLeMinpoly 60).trans hG)).map step
+    refine ⟨z, ⟨Function.ne_iff.2 ⟨0, a4Impl.2⟩, aevalNeZero_15 (hY p hp.1) a1, fun j => rangeIff_3.2 fun τ => ?_, (hp.1.2.2.2.mono ((le_T_of_le 60).trans hG)).map step
       (fun v z m => (ModelEmbZetaZetaData.affineHeightBound (Sum.elim v z) Sum.inr).trans (hC _ m)) (aevalNeZero_15 (hY p hp.1) (by rintro (i | j); exacts [castInProof_7 i, a1 j]))⟩, a4Impl.1⟩
     obtain ⟨ψ, b1Impl, b2Impl, -⟩ := hψ τ
     exact cIdentity_14 (hY p hp.1) (b2Impl j ▸ aevalIdentity_11 _ ψ b1Impl (fx p hp.1 τ) (a1 j)) (a1 j)

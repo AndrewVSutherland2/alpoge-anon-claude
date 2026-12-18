@@ -191,8 +191,8 @@ theorem rangeEqIdeal {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq κ] [
   have hOneIdentity_15 : ∀ i, IsUnit (subInProof_64 i).det := by
     intro i
     rw [hVbImpl, Matrix.det_transpose, isUnit_iff_ne_zero, Matrix.det_vandermonde_ne_zero_iff]
-    intro k l existsDenCast
-    exact Fin.ext ((isPrimitiveRootZeta_2 (he i)).pow_inj k.2 l.2 existsDenCast)
+    intro k l argumentInProof_398
+    exact Fin.ext ((isPrimitiveRootZeta_2 (he i)).pow_inj k.2 l.2 argumentInProof_398)
   have hVW : V * W = 1 := by
     rw [hV, hW, ← Matrix.blockDiagonal'_mul]
     simp_rw [Matrix.mul_nonsing_inv _ (hOneIdentity_15 _)]

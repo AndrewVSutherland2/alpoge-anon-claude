@@ -59,8 +59,8 @@ theorem boxGtPow (c₁ : ℕ) :
   have hInlInrEqCard : (inlInr_2 : ℝ) = Fintype.card σ + 1 := by rw [hInlInrCard]; push_cast; ring
   have hSwapApplyDef : (1 : ℝ) ≤ inlInr_2 := by rw [hInlInrEqCard]; linarith
   have hInlInrIdentity_5 : (inlInr_2 : ℝ) ≤ 2 * sc.T := by rw [hInlInrEqCard]; linarith
-  have hPolynomialEqZero_2 : sc.T ^ (c₁ + 8) ≤ sc.G := (pow_le_pow_right₀ coefficientNormInProof (by omega)).trans hPowEqLeTrans_51
-  obtain ⟨n1, n2Impl, toNNRealSubmodule, powBoundInProof_3⟩ := addLeLog_14 c₁ hT hPolynomialEqZero_2 hSwapApplyDef hInlInrIdentity_5
+  have argumentInProof_417 : sc.T ^ (c₁ + 8) ≤ sc.G := (pow_le_pow_right₀ coefficientNormInProof (by omega)).trans hPowEqLeTrans_51
+  obtain ⟨n1, n2Impl, toNNRealSubmodule, powBoundInProof_3⟩ := addLeLog_14 c₁ hT argumentInProof_417 hSwapApplyDef hInlInrIdentity_5
   have hPowIdentity_70 : sc.e ≤ (sc.T ^ (c₁ + 3))⁻¹ :=
     hEBound.trans (inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof (by omega)))
   have hValueNonneg_51 : (0 : ℝ) < (sc.T ^ (c₁ + 3))⁻¹ := by positivity
@@ -71,7 +71,7 @@ theorem boxGtPow (c₁ : ℕ) :
   have hΛ := toNNRealSubmodule.trans ((pow_le_pow_left₀ (by linarith) logSc 20).trans sc.hPowBound)
   have hsum := w.spanGtDist Finset.univ (N := inlInr_2) (by rw [Finset.card_univ, hInlInrCard]; omega)
     (by rw [hInlInrCard]; omega)
-    (fun α => (J α).Y fun o => e.mvPolynomialDvdAeval u (B o) α) (fun _ => (1 : ℝ≥0)) sc.ω
+    (fun α => (J α).Y fun o => e.boxShearEquiv u (B o) α) (fun _ => (1 : ℝ≥0)) sc.ω
     (R₀ := sc.G) (B₀ := sc.G) (e₀ := (sc.T ^ (c₁ + 3))⁻¹) (e₁ := (sc.T ^ (c₁ + 3))⁻¹)
     (S := (inlInr_2 : ℝ) * (sc.G + 2))
     (fun α _ => (J α).mean _ (submoduleConditionGt_5 e u hB α))
@@ -81,7 +81,7 @@ theorem boxGtPow (c₁ : ℕ) :
     (fun _ _ => le_rfl) hG1Impl (by linarith) hValueNonneg_51 hOneBound_35 hValueNonneg_51 rfl hΛ
   simp only [one_smul] at hsum
   have hY : (famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u).Y B =
-      boxSum Finset.univ fun α => (J α).Y fun o => e.mvPolynomialDvdAeval u (B o) α := rfl
+      boxSum Finset.univ fun α => (J α).Y fun o => e.boxShearEquiv u (B o) α := rfl
   refine ⟨?_, ?_⟩
   · rw [hY]
     refine PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w hsum.1 n1 n2Impl ?_
@@ -129,8 +129,8 @@ theorem boxGtPow (c₁ : ℕ) :
   choose realInProof_100 hValuePos_35 using hW
   obtain ⟨κ, hLogIdentity_6⟩ : ∃ κ : ℝ, κ = sc.e + 4 * toFunToLex (2 * τ') sc.T := ⟨_, rfl⟩
   obtain ⟨SubgroupSubgroupOfCarrier, hNatDegreeEqLeAntisymm⟩ : ∃ SubgroupSubgroupOfCarrier : σ → Nat.Primes → Prop, SubgroupSubgroupOfCarrier = fun (α : σ) (P : Nat.Primes) => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
-      ZModCondition_2 τ' E (lieLeNorm fun o => e.mvPolynomialDvdAeval u (B o) α) →
-        dist (w.A.reduceFiltration P ((J α).Y fun o => e.mvPolynomialDvdAeval u (B o) α)) (w.localDigitFiltration P sc.n (st α) E) ≤ κ := ⟨_, rfl⟩
+      ZModCondition_2 τ' E (lieLeNorm fun o => e.boxShearEquiv u (B o) α) →
+        dist (w.A.reduceFiltration P ((J α).Y fun o => e.boxShearEquiv u (B o) α)) (w.localDigitFiltration P sc.n (st α) E) ≤ κ := ⟨_, rfl⟩
   have hMatrixBound_9 : ∀ α ∈ (Finset.univ : Finset σ), sc.ω.EvalGtNcardCondition sc.e (SubgroupSubgroupOfCarrier α) := by
     intro α _
     have h := (realInProof_100 α).names _ (submoduleConditionGt_5 e u hB α)
@@ -156,9 +156,9 @@ theorem boxGtPow (c₁ : ℕ) :
     rwa [mul_one] at this
   obtain ⟨hSupportSupLeMul, hValuePos_60⟩ := zModGtElim (m := (P : ℕ) ^ sc.n) e hK sc.valuePos_2.le hu hMatrixBound hB hE
   obtain ⟨E', hEImpl⟩ : ∃ E' : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
-      E' = fun α o => e.mvPolynomialDvdAeval (q := fun _ => (P : ℕ) ^ sc.n) u (fun β => E β o) α := ⟨_, rfl⟩
+      E' = fun α o => e.boxShearEquiv (q := fun _ => (P : ℕ) ^ sc.n) u (fun β => E β o) α := ⟨_, rfl⟩
   have hZModConditionEqMono : IsUniformLocal fun o α => E' α o := by rw [hEImpl]; exact hSupportSupLeMul
-  have hd1Impl : ∀ α, dist (w.A.reduceFiltration P ((J α).Y fun o => e.mvPolynomialDvdAeval u (B o) α))
+  have hd1Impl : ∀ α, dist (w.A.reduceFiltration P ((J α).Y fun o => e.boxShearEquiv u (B o) α))
       (w.localDigitFiltration P sc.n (st α) (E' α)) ≤ κ := by
     intro α
     have h := hnm α (Finset.mem_univ α)
@@ -199,7 +199,7 @@ theorem boxGtPow (c₁ : ℕ) :
     rw [← spanIdentity_10, spanIdentity_128 coneInProof_45 e _ hSpanRangeIdentity_10]
     simp only [hupImpl, hlo, hidImpl]
   rw [hEqImpl, hY]
-  have h2 : dist (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y fun o => e.mvPolynomialDvdAeval u (B o) α))
+  have h2 : dist (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y fun o => e.boxShearEquiv u (B o) α))
       (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (st α) (E' α)) ≤ ∑ _α ∈ (Finset.univ : Finset σ), κ :=
     (distBound_28 _ _ _).trans (Finset.sum_le_sum fun α _ => hd1Impl α)
   have hk := powBoundInProof_466 hT hM1
@@ -213,8 +213,8 @@ theorem boxGtPow (c₁ : ℕ) :
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← hMdefImpl]
     exact mul_le_mul hcard hκ hValueNonneg_22 hT0Impl.le
   have h4 := logLePow_12 c₁ hT
-  have htriImpl := dist_triangle (w.A.reduceFiltration P (boxSum Finset.univ fun α => (J α).Y fun o => e.mvPolynomialDvdAeval u (B o) α))
-    (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y fun o => e.mvPolynomialDvdAeval u (B o) α))
+  have htriImpl := dist_triangle (w.A.reduceFiltration P (boxSum Finset.univ fun α => (J α).Y fun o => e.boxShearEquiv u (B o) α))
+    (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y fun o => e.boxShearEquiv u (B o) α))
     (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (st α) (E' α))
   linarith
 

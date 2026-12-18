@@ -36,13 +36,13 @@ theorem castNonnegMatrixIdentity {A : ℕ → ℕ → ℕ → ℕ → ℕ} {C : 
     nlinarith
   have hOneLeLog : ∀ j, L j ⬝ᵥ x ≠ 0 := fun j =>
     finsuppSingle_53 (L j) (hNe K n q L hn1 hq.le hgen j) ((hLr j).trans lamInProof_78)
-  obtain ⟨T, infinitePlaceInProof_42, submoduleZMod_2, hfr, hineq⟩ := hP K n q L hn1 hq hgen x hx hOneLeLog
+  obtain ⟨T, infinitePlaceInProof_42, argumentInProof_439, hfr, hineq⟩ := hP K n q L hn1 hq hgen x hx hOneLeLog
   have coeffInProof_56 : (A n q d (2 * t + 1) : ℝ) * listHeightLog L ≤ (maxInProof_32 A C n q d t : ℝ) * listHeightLog L :=
     mul_le_mul_of_nonneg_right haS (by linarith)
   have hsmImpl_2 : ∀ y : Fin n → K, y ≠ 0 → affineHeight y ≤ (A n q d (2 * t + 1) : ℝ) * listHeightLog L → y ⬝ᵥ x ≠ 0 :=
     fun y hy h => finsuppSingle_53 y hy (h.trans coeffInProof_56)
   have hCardEqBy_7 : (A n q d (2 * t + 1) : ℝ) * listHeightLog L < affineHeight x := lt_of_le_of_lt coeffInProof_56 hbig
-  have key := hS n q d (2 * t + 1) hn K hd L x hx hsmImpl_2 hCardEqBy_7 T infinitePlaceInProof_42 submoduleZMod_2 hfr
+  have key := hS n q d (2 * t + 1) hn K hd L x hx hsmImpl_2 hCardEqBy_7 T infinitePlaceInProof_42 argumentInProof_439 hfr
   have hcast : (((2 * t + 1 : ℕ) : ℝ) + 1) = 2 * ((t : ℝ) + 1) := by push_cast; ring
   rw [hcast] at key
   have pderivInProof_11 : (C n q : ℝ) * listHeightLog L * (2 * ((t : ℝ) + 1)) ≤ affineHeight x := by

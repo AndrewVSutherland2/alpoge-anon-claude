@@ -61,7 +61,7 @@ theorem liftCondition_102 : LiftCondition_111 := by
   obtain ⟨hloc, hsupp, -, -⟩ := liftCondition_4 X E Φ g (Fin r) v J (sizeDim hFInProof pNat_3) hlevel transcendentalAlgebraMap_9
   have key := sum (X.matrixDet_6 E Φ v) (fun _ => 1) Λ (r.factorial : ℝ) r e.det he hsupp (by simp)
     fun w => ⟨(hloc w).1, one_pos, detLeFactorial_7 maximalIdealEqLog X E Φ v e Λ w (hsh w)⟩
-  have hfac : r.factorial ≤ G' r := hlift.le (hlift.1.factorialLeExp (i := 0) le_rfl) (by norm_num)
+  have hfac : r.factorial ≤ G' r := hlift.le (hlift.1.factorial_le_iterate_succ (i := 0) le_rfl) (by norm_num)
   have hMvPolynomialEval_2 : (r.factorial : ℝ) ≤ G' r := by exact_mod_cast hfac
   simp only [Real.log_one, finsum_zero, zero_add] at key
   exact key.trans (by linarith)

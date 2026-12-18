@@ -50,9 +50,9 @@ theorem unfoldIsLittleOLogRpowRpowAtTop : LamCondition_6 := by
   obtain ⟨c, c', subalgebraMatrixOfReal, cH, hc, C, hASImpl⟩ := oneLeIic hW hH hClosureMembership hC hR
   obtain ⟨D, m₀, hP⟩ := logBound_174 c c' subalgebraMatrixOfReal cH hc
   have hb : 0 < 1 / 2 - δ := by linarith
-  have differentiableOnEqExp := (isLittleO_log_rpow_rpow_atTop ((2 * c + 4 : ℕ) : ℝ) hb).bound one_pos
+  have argumentInProof_397 := (isLittleO_log_rpow_rpow_atTop ((2 * c + 4 : ℕ) : ℝ) hb).bound one_pos
   refine ⟨(|C| + 96) * |D| ^ (2 * c + 4), ?_⟩
-  filter_upwards [differentiableOnEqExp, eventually_ge_atTop (max 4 ((m₀ : ℝ) ^ 2))] with x hxl hx
+  filter_upwards [argumentInProof_397, eventually_ge_atTop (max 4 ((m₀ : ℝ) ^ 2))] with x hxl hx
   have hPowLeX_3 : 4 ≤ x := le_trans (le_max_left _ _) hx
   have hPowEqLeTrans_44 : (m₀ : ℝ) ^ 2 ≤ x := le_trans (le_max_right _ _) hx
   have hx0 : 0 < x := by linarith

@@ -33,9 +33,9 @@ theorem submoduleMatrixGt_14 (hξ : LamGamCondition S U lam m ξ) (hZImpl : IsUn
   rw [e]
 
 theorem coneLeMatrix_11 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : SubringLamCondition p (gam U) lam) (hξ : LamGamCondition S U lam m ξ)
-    (hc : AntitoneCondition (m + 1) c) (hZImpl : IsUniformLocal fun ω α => Z α ω) (x : WittVectorSubfieldCarrier p) (B : FamElimInrDepNilData) {i : Fin (r + 1)}
+    (hc : AntitoneCondition (m + 1) c) (hZImpl : IsUniformLocal fun ω α => Z α ω) (x : WittVectorSubfieldCarrier p) (B : RenamedBlock) {i : Fin (r + 1)}
     (mulLeAdd : ∀ l, l ≠ i → c l = 0) :
-    -coneInProof_9 p (m + 1) (gam_2 c U) ≤ conePairing (ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) c)) (B.existsCharZeroIsAlgClosed W) := by
+    -coneInProof_9 p (m + 1) (gam_2 c U) ≤ conePairing (ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) c)) (B.smulNegCoordinateFiltration W) := by
   classical
   set F : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ (m + 1)) := fun ω α => Z α ω with hArgIdentity
   set f := ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) c) with hfdefImpl
@@ -43,23 +43,23 @@ theorem coneLeMatrix_11 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : Subrin
   obtain ⟨K, hK⟩ := hZImpl.1.locInProof B.g⁻¹
   have hd : Disjoint B.I (K \ B.I) := Finset.disjoint_sdiff
   have hsplit := LevelLift.arithmeticCondition_8 B.g hd
-  have hneg : B.existsCharZeroIsAlgClosed W = (⟨B.g, K \ B.I⟩ : FamElimInrDepNilData).top W ⊞₂ (⟨B.g, B.I ∪ (K \ B.I)⟩ : FamElimInrDepNilData).existsCharZeroIsAlgClosed W :=
+  have hneg : B.smulNegCoordinateFiltration W = (⟨B.g, K \ B.I⟩ : RenamedBlock).top W ⊞₂ (⟨B.g, B.I ∪ (K \ B.I)⟩ : RenamedBlock).smulNegCoordinateFiltration W :=
     (hsplit.topIdentity (W := W)).2.2
-  have step₁ : conePairing f ((⟨B.g, K \ B.I⟩ : FamElimInrDepNilData).top W) +
-      conePairing f ((⟨B.g, B.I ∪ (K \ B.I)⟩ : FamElimInrDepNilData).existsCharZeroIsAlgClosed W) ≤ conePairing f (B.existsCharZeroIsAlgClosed W) := by
+  have step₁ : conePairing f ((⟨B.g, K \ B.I⟩ : RenamedBlock).top W) +
+      conePairing f ((⟨B.g, B.I ∪ (K \ B.I)⟩ : RenamedBlock).smulNegCoordinateFiltration W) ≤ conePairing f (B.smulNegCoordinateFiltration W) := by
     rw [hneg]
     exact matrixBound _ _ _
   have hloc : Loc (moveVar B.g (submoduleSize (K \ B.I))) := (locSubmoduleSize _).locInProof B.g
-  have hMatrixNonneg_4 : SubmoduleMatrixSubmoduleSize ((⟨B.g, K \ B.I⟩ : FamElimInrDepNilData).top W) := by
-    rw [FamElimInrDepNilData.topEqSubmoduleSize, locIdentity B.g (locSubmoduleSize _)]
+  have hMatrixNonneg_4 : SubmoduleMatrixSubmoduleSize ((⟨B.g, K \ B.I⟩ : RenamedBlock).top W) := by
+    rw [RenamedBlock.topEqSubmoduleSize, locIdentity B.g (locSubmoduleSize _)]
     exact (submoduleMatrix_3 hloc).impMono hloc
-  have step₂ : 0 ≤ conePairing f ((⟨B.g, K \ B.I⟩ : FamElimInrDepNilData).top W) := by
+  have step₂ : 0 ≤ conePairing f ((⟨B.g, K \ B.I⟩ : RenamedBlock).top W) := by
     have h := BlocksSumArrowEquivProdArrowTheory.zModGtMatrix S hU hUI ok hξ hc x
     exact matrixNonneg h.1 h.2 hZImpl hMatrixNonneg_4
-  have hIs : (⟨B.g, B.I ∪ (K \ B.I)⟩ : FamElimInrDepNilData).Is (moveVar B.g (submoduleSize (B.I ∪ (K \ B.I)))) := by
-    have h₀ : (FamElimInrDepNilData.cardLeMul (B.I ∪ (K \ B.I))).Is (submoduleSize (B.I ∪ (K \ B.I))) :=
+  have hIs : (⟨B.g, B.I ∪ (K \ B.I)⟩ : RenamedBlock).Is (moveVar B.g (submoduleSize (B.I ∪ (K \ B.I)))) := by
+    have h₀ : (RenamedBlock.ofFinset (B.I ∪ (K \ B.I))).Is (submoduleSize (B.I ∪ (K \ B.I))) :=
       ExportDependsOnTheory.setoidIff.2 (setoidIdentity _)
-    simpa [FamElimInrDepNilData.move, FamElimInrDepNilData.cardLeMul] using ExportDependsOnTheory.moveLoc h₀ B.g
+    simpa [RenamedBlock.move, RenamedBlock.ofFinset] using ExportDependsOnTheory.moveLoc h₀ B.g
   have hKL : K ⊆ B.I ∪ (K \ B.I) := fun k hk => by
     by_cases h : k ∈ B.I
     · exact Finset.mem_union_left _ h
@@ -76,12 +76,12 @@ theorem coneLeMatrix_11 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : Subrin
       _ = moveVar B.g⁻¹ F (B.g.1.symm ω') := key _    _ hω
       _ = moveVar B.g (moveVar B.g⁻¹ F) ω' := rfl
       _ = F ω' := by rw [zIdentity_4]
-  have hdiscInProof_2 : (⟨B.g, B.I ∪ (K \ B.I)⟩ : FamElimInrDepNilData).subringInProof_3 f := (hfix.mono hLocEqBy_6).on hIs.ge
-  have hMatrixTop : conePairing f ((⟨B.g, B.I ∪ (K \ B.I)⟩ : FamElimInrDepNilData).top W) +
-      conePairing f ((⟨B.g, B.I ∪ (K \ B.I)⟩ : FamElimInrDepNilData).existsCharZeroIsAlgClosed W) = 0 :=
-    ((FamElimInrDepNilData.topInProof (W := W) _).sEqStep _).1 (FamElimInrDepNilData.topInProof_3 hdiscInProof_2)
+  have hdiscInProof_2 : (⟨B.g, B.I ∪ (K \ B.I)⟩ : RenamedBlock).subringInProof_3 f := (hfix.mono hLocEqBy_6).on hIs.ge
+  have hMatrixTop : conePairing f ((⟨B.g, B.I ∪ (K \ B.I)⟩ : RenamedBlock).top W) +
+      conePairing f ((⟨B.g, B.I ∪ (K \ B.I)⟩ : RenamedBlock).smulNegCoordinateFiltration W) = 0 :=
+    ((RenamedBlock.topInProof (W := W) _).sEqStep _).1 (RenamedBlock.topInProof_3 hdiscInProof_2)
   have insertOnePoint : IsUniformLocal (moveVar B.g (submoduleSize (B.I ∪ (K \ B.I)))) := (submoduleSize_4 _).locInProof B.g
-  have hMatrixEqBy_16 : conePairing f ((⟨B.g, B.I ∪ (K \ B.I)⟩ : FamElimInrDepNilData).top W) ≤ coneInProof_9 p (m + 1) (gam_2 c U) := by
+  have hMatrixEqBy_16 : conePairing f ((⟨B.g, B.I ∪ (K \ B.I)⟩ : RenamedBlock).top W) ≤ coneInProof_9 p (m + 1) (gam_2 c U) := by
     rw [hIs.top, matrixIdentity]
     obtain ⟨k, Y, hind, h₁, h₂⟩ := ZeroFreeHalfPlane.Cone.existsSubmoduleIndep insertOnePoint hZImpl hLocEqBy_6
     rw [leAntisymmSetoidBoundEq h₂ h₁]
@@ -143,12 +143,12 @@ theorem coneIdentity_69 {n : ℕ} {j : Fin (r + 1)} {s : Finset (Fin (r + 1))} (
     rw [z₁, z₂, valueEqZero_1167, zero_add]
 
 theorem coneLeMatrix_7 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : SubringLamCondition p (gam U) lam) (hξ : LamGamCondition S U lam m ξ)
-    (hc : AntitoneCondition (m + 1) c) (hZImpl : IsUniformLocal fun ω α => Z α ω) (x : WittVectorSubfieldCarrier p) (B : FamElimInrDepNilData) :
-    -coneInProof_9 p (m + 1) (gam_2 c U) ≤ conePairing (ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) c)) (B.existsCharZeroIsAlgClosed W) := by
+    (hc : AntitoneCondition (m + 1) c) (hZImpl : IsUniformLocal fun ω α => Z α ω) (x : WittVectorSubfieldCarrier p) (B : RenamedBlock) :
+    -coneInProof_9 p (m + 1) (gam_2 c U) ≤ conePairing (ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) c)) (B.smulNegCoordinateFiltration W) := by
   have hframe : OrthonormalCondition (matrixInProof_53 r x) :=
     ArtinLSeries.WittLinearExtension.ModuleRealization.FramesImpl.SubmoduleZModCondition_5.isUnitWittVector (by rw [matrixEqOne_9]; exact isUnit_one)
   have key : ∀ s : Finset (Fin (r + 1)), -coneInProof_9 p (m + 1) (gam_2 (restrictRows s c) U) ≤
-      conePairing (ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) (restrictRows s c))) (B.existsCharZeroIsAlgClosed W) := by
+      conePairing (ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) (restrictRows s c))) (B.smulNegCoordinateFiltration W) := by
     intro s
     induction s using Finset.induction_on with
     | empty =>
@@ -159,9 +159,9 @@ theorem coneLeMatrix_7 (hU : IsOpen U) (hUI : U ⊆ windowRange p) (ok : Subring
       have h1 := coneLeMatrix_11 S hU hUI ok hξ (antitoneCondition_restrictRows hc {j}) hZImpl x B (i := j) fun l hl => by
         funext k
         simp [restrictRows, hl]
-      have h2 := matrixBound (B.existsCharZeroIsAlgClosed W) (ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) (restrictRows {j} c)))
+      have h2 := matrixBound (B.smulNegCoordinateFiltration W) (ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) (restrictRows {j} c)))
         (ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) (restrictRows s c)))
-      rw [matrixIdentity (B.existsCharZeroIsAlgClosed W), matrixIdentity (B.existsCharZeroIsAlgClosed W), matrixIdentity (B.existsCharZeroIsAlgClosed W)] at h2
+      rw [matrixIdentity (B.smulNegCoordinateFiltration W), matrixIdentity (B.smulNegCoordinateFiltration W), matrixIdentity (B.smulNegCoordinateFiltration W)] at h2
       have haddImpl : ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) (restrictRows {j} c) + evalEqZero_2 (m + 1) (restrictRows s c)) =
           ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) (restrictRows {j} c)) ⊞₂ ξ Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) (restrictRows s c)) :=
         hξ.2.add Z (matrixInProof_53 r x) (evalEqZero_2 (m + 1) (restrictRows {j} c)) (evalEqZero_2 (m + 1) (restrictRows s c)) hZImpl hframe

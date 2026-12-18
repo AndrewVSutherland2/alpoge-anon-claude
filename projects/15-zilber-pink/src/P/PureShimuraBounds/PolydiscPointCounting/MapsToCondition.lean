@@ -24,7 +24,7 @@ section
 variable (D : Dt)
 def isSaturatedComapDistinct (y : MatrixMvPolynomialCondition D.n ℝ) (e : MatrixMvPolynomialCondition D.n ℂ) : ℝ := (star e ⬝ᵥ (D.summableGtExp y).map ofReal *ᵥ e).re
 structure MatrixMvPolynomialMatrixZeroLocus (b : ℕ) : Prop where
-  smImpl : IsLarge b ∧ MatrixDerivationCondition D.L b
+  smImpl : IsLarge b ∧ Small D.L b
   subringInProof_42 : ∀ (β : ℂ → MatrixMvPolynomialCondition D.n ℝ) z (ρ : ℝ), Set.MapsTo β (Metric.ball z ρ) D.X →
     AnalyticOnNhd ℂ (fun u => D.co D.y₀ (β u)) (Metric.ball z ρ) → ∀ t ∈ Metric.ball z ρ, H.Eqv D ((ρ / (ρ - ‖t - z‖)) ^ b) (β z) (β t)
   injectivePolynomial : ∀ y ∈ D.X, ∀ y₁ ∈ D.X, ∀ e, isSaturatedComapDistinct D y₁ (D.pm y₁ *ᵥ D.e2 (-D.co y₁ y) *ᵥ e) ≤ b * isSaturatedComapDistinct D y (D.pm y *ᵥ e)
@@ -32,7 +32,7 @@ structure matrixInProof_61 (K : GaloisActionOnPoints.HasDerivAtCondition D) (b :
   sz : ‖D.y₀‖ ≤ b ∧ ∀ i p, ‖K.A p i‖ ≤ b ∧ ‖K.B i p‖ ≤ b
   fromBlocksIdentity : ∀ y ∈ D.X, ‖K.cd y‖ ≤ b ∧ ∀ v ∈ Metric.closedBall (K.cd y) (finrankEqSubmodule b ‖y‖)⁻¹, v ∈ K.Ω ∧ ‖K.pt v - y‖ ≤ 1
   mid : ∃ e Ψ : FlipCondition D.n ℂ, e * e = e ∧ (∀ x, e * ad D.L ℂ x = ad D.L ℂ x * e) ∧ e * D.ofRealIdentity_2 D.y₀ = 0 ∧
-    Ψ * ((isKillingDistinct D.L ℂ)⁻¹ * (Matrix.of fun i j => (D.pm D.y₀ * ad D.L ℂ (Pi.single i 1) * D.pm D.y₀ * ad D.L ℂ (Pi.single j 1)).trace) +
+    Ψ * ((killingMatrix D.L ℂ)⁻¹ * (Matrix.of fun i j => (D.pm D.y₀ * ad D.L ℂ (Pi.single i 1) * D.pm D.y₀ * ad D.L ℂ (Pi.single j 1)).trace) +
       e - (2 : ℂ)⁻¹ • (D.pm D.y₀ + D.natDegreeNeEval_2 D.y₀)) = 1 ∧ ∀ i j, ‖e i j‖ ≤ b ∧ ‖Ψ i j‖ ≤ b
 def dualNumber {q : ℕ} (S₀ : PrimrecConstCondition q) (S₁ : matrixDim q D.n) (y : MatrixMvPolynomialCondition D.n ℝ) (G : matrixDim D.n q) : Prop := S₁ * D.natDegreeNeEval_2 D.y₀ = S₁ ∧
   (∀ v, D.natDegreeNeEval_2 y *ᵥ v = v ↔ ∃ u, (G * S₁) *ᵥ u = v) ∧ ∀ v, D.pm y *ᵥ v = 0 ↔ ∃ u, (G * S₀) *ᵥ u = v
@@ -52,7 +52,7 @@ structure frameInProof (M b : ℕ) {r q : ℕ} (O : Set (MatrixMvPolynomialCondi
     (∀ᶠ u in 𝓝 0, β u ∈ O) → AnalyticAt ℂ (fun u => D.co D.y₀ (β u)) 0 → ∀ i k, deriv (fun u => G (β u) i k) 0 =
       (G (β 0) * ∑ l, deriv (fun u => ψ (β u) l) 0 • (Ω l).map (eval (ψ (β 0))) : matrixDim D.n q) i k
   idealIdentity : ∃ Γ : FlipCondition q (MvPolynomial (Fin r) ℂ), (∀ i k, (Γ i k).totalDegree ≤ b) ∧
-    ∀ y ∈ O, (G y)ᵀ * isKillingDistinct D.L ℂ * G y = Γ.map (eval (ψ y))
+    ∀ y ∈ O, (G y)ᵀ * killingMatrix D.L ℂ * G y = Γ.map (eval (ψ y))
   grImpl : ∀ y ∈ O, ∀ i k, ‖G y i k‖ ≤ finrankEqSubmodule b (‖y‖ + ‖ψ y‖) ∧ ‖G' y k i‖ ≤ finrankEqSubmodule b (‖y‖ + ‖ψ y‖)
 def InsertRangeCondition (M : ℕ) {κ : Type} (θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) {s : ℕ} (ζ : V s) (b : ℕ) : Prop := ∃ 𝒪 : Finset (Set (MatrixMvPolynomialCondition D.n ℝ)), 𝒪.card ≤ b ∧
   (∀ y ∈ D.X, ∃ O ∈ 𝒪, y ∈ O) ∧ ∀ O ∈ 𝒪, ∃ (r q : ℕ) (ψ : MatrixMvPolynomialCondition D.n ℝ → V r) (G : _ → matrixDim D.n q), ∃ G' S₀ S₁,
@@ -84,12 +84,12 @@ def MvPolynomialMonicCondition_2 : Prop := ∀ (D : Dt) M R R' a q (y : V a → 
     (∀ j, |(z j).re| ≤ 1 ∧ 0 ≤ (z j).im) → ∃ x ∈ D.X, ‖x‖ ≤ A 1 R ∧ D.subringInProof_7 (subringExt N fun j => I * (z j).im) x (y z)
 def submoduleMatrix_9 : Prop := ∀ (D : Dt) R e, MatrixMvPolynomialMatrixZeroLocus D R → ad D.L ℝ e ^ 3 = 0 → ElimInrCondition_2 e → ∀ t : ℝ, 0 ≤ t → ∀ x ∈ D.X, ∀ y, D.subringInProof_7 ((I * t) • comapIdentity e) x y →
   (∀ v, isSaturatedComapDistinct D y (D.pm y *ᵥ D.e2 ((I * t) • comapIdentity e) *ᵥ v) ≤ R * isSaturatedComapDistinct D x v) ∧ t ^ 2 * isSaturatedComapDistinct D y (comapIdentity e) ≤ A 1 R
-def matrixInProof_59 : Prop := ∀ (D : Dt) (R : ℕ) (e h f y : MatrixMvPolynomialCondition D.n ℝ) (t : ℝ), IsLarge R → MatrixDerivationCondition D.L R → y ∈ pts D.L → ConstVarSaturationData e h f →
+def matrixInProof_59 : Prop := ∀ (D : Dt) (R : ℕ) (e h f y : MatrixMvPolynomialCondition D.n ℝ) (t : ℝ), IsLarge R → Small D.L R → y ∈ periodPoints D.L → ConstVarSaturationData e h f →
   ‖e‖ ≤ R → ‖h‖ ≤ R → ‖f‖ ≤ R → 0 ≤ t → (∀ v, isSaturatedComapDistinct D y (D.pm y *ᵥ D.e2 ((I * t) • comapIdentity e) *ᵥ v) ≤ R * ‖v‖ ^ 2) →
     ∀ l w, DetSubmoduleCondition h l w → isSaturatedComapDistinct D y (comapIdentity w) * (1 + t) ^ l ≤ iteratedTower 4 R * ‖w‖ ^ 2
 def subgroupSubalgebra : Prop := ∀ (D : Dt) (e h f : MatrixMvPolynomialCondition D.n ℝ), ConstVarSaturationData e h f → ElimInrCondition_2 e → ∀ x ∈ D.X, ∃ w₁ w₂, DetSubmoduleCondition h 1 w₁ ∧ DetSubmoduleCondition h 2 w₂ ∧
   ∀ u y, DetSubmoduleCondition h 2 u → D.subringInProof_7 (I • comapIdentity u) x y → PureShimura.N.polynomialMvPolynomial D y *ᵥ (h + w₁ + w₂) = -(h + w₁ + w₂)
-def ColIdentityCondition : Prop := ∀ (D : Dt) R a (N : Fin a → MatrixMvPolynomialCondition D.n ℚ), IsLarge R → MatrixDerivationCondition D.L R → ConeConditionCastAddCondition R N → (∀ j, ElimInrCondition_2 (isAdicCompleteIdeal (N j))) →
+def ColIdentityCondition : Prop := ∀ (D : Dt) R a (N : Fin a → MatrixMvPolynomialCondition D.n ℚ), IsLarge R → Small D.L R → ConeConditionCastAddCondition R N → (∀ j, ElimInrCondition_2 (isAdicCompleteIdeal (N j))) →
   ∃ (h f : Fin a → MatrixMvPolynomialCondition D.n ℚ) (P : FlipCondition D.n ℤ) (l : Fin a → Fin D.n → ℤ), subalgebraInProof_3 (A 1 R) (Matrix.of h) ∧ subalgebraInProof_3 (A 1 R) (Matrix.of f) ∧
     P.det ≠ 0 ∧ (∀ i j, |P i j| ≤ A 1 R) ∧ ∀ k, ConstVarSaturationData (∑ j ∈ Finset.Iic k, N j) (h k) (f k) ∧
       (∀ j ≤ k, DetSubmoduleCondition (isAdicCompleteIdeal (h k)) 2 (isAdicCompleteIdeal (N j))) ∧ (∀ j, DetSubmoduleCondition (isAdicCompleteIdeal (h k)) 0 (isAdicCompleteIdeal (h j))) ∧
@@ -107,7 +107,7 @@ def MvPowerSeriesOrderCondition : Prop := ∀ (D : Dt) (κ : Type) [Fintype κ] 
   PureShimuraBounds.F.UnivCastCondition D θ (· ∈ y '' submoduleInProof_39 a) fun δ e => iteratedTower (D.n ^ 2 + 40) (δ + e + b)
 def HImageDisjointAckConditionCondition : Prop := BaseCondition fun D M _ _ θ => ∀ s (ζ : V s) F b, SubmoduleCompletionMvPolynomialData ζ F → MatrixMvPolynomialMatrixZeroLocus D b → InsertRangeCondition D M θ ζ b →
   ∀ P, subringMvPolynomial b P → PureShimuraBounds.F.UnivCastCondition D θ (D.KillingFormToSubmoduleCondition P (1 / b)) (pderivDivisibility D.n (mvPolynomialPolynomial (casesZero F) b))
-def MatrixIsHomogeneousCondition : Prop := ∀ (D : Dt) (K : GaloisActionOnPoints.HasDerivAtCondition D) M b k r (θ : MatrixMvPolynomialCondition D.n ℝ → V r) (J : Fin (K.N + 1) → Fin r), IsLarge b → MatrixDerivationCondition D.L b → matrixInProof_61 D K b →
+def MatrixIsHomogeneousCondition : Prop := ∀ (D : Dt) (K : GaloisActionOnPoints.HasDerivAtCondition D) M b k r (θ : MatrixMvPolynomialCondition D.n ℝ → V r) (J : Fin (K.N + 1) → Fin r), IsLarge b → Small D.L b → matrixInProof_61 D K b →
   0 < k → k ≤ b → r ≤ b → (∀ i, D.subringInProof_4 M k (θ · i)) →
   (∀ j f, D.subringInProof_4 M (k * j) f → ∃ P : MvPolynomial (Fin r) ℂ, P.IsHomogeneous j ∧ ∀ y ∈ D.X, f y = eval (θ y) P) →
   (∀ y ∈ D.X, ‖θ y‖ ≤ finrankEqSubmodule b ‖y‖ ∧ 1 ≤ finrankEqSubmodule b ‖y‖ * ‖θ y‖) → let W := AdelicGaloisAction.pderivDivisibility K.toMatrixIsOpenConvexIsConnectedData fun i x => θ x (J i)

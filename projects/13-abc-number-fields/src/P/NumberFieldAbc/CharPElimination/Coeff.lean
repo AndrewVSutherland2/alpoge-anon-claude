@@ -1,6 +1,6 @@
 import P.NumberFieldAbc.DenominatorBounds.EffectiveFormExplicitInequalities
 import P.NumberFieldAbc.CharPElimination.MemToAddSubgroupDep
-import P.NumberFieldAbc.FixedDegreeInequality.MulLeMax
+import P.NumberFieldAbc.FixedDegreeInequality.MulLeIterateSucc
 import P.NumberFieldAbc.CharPElimination.ArithmeticSubmoduleMatrixCondition
 
 noncomputable section

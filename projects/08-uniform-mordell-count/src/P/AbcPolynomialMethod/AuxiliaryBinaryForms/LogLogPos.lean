@@ -38,9 +38,9 @@ lemma logBound_72 : -log (1 - exp (-log 2 / 4)) ≤ 3 * log 2 - 0.2143 := by
   have hu : (0.1591 : ℝ) ≤ 1 - exp (-log 2 / 4) := by linarith
   have hValuationEqZeroLtIff_2 : 0 < 1 - exp (-log 2 / 4) := by linarith
   have hinv : (8 * (1 - exp (-log 2 / 4)))⁻¹ ≤ (8 * (0.1591 : ℝ))⁻¹ := by gcongr
-  have differentiableOnEqExp := log_le_sub_one_of_pos (inv_pos.mpr (by positivity : (0 : ℝ) < 8 * (1 - exp (-log 2 / 4))))
-  rw [log_inv, log_mul (by norm_num) hValuationEqZeroLtIff_2.ne', show (8 : ℝ) = 2 ^ 3 by norm_num, Real.log_pow] at differentiableOnEqExp
-  norm_num at hinv differentiableOnEqExp ⊢
+  have argumentInProof_397 := log_le_sub_one_of_pos (inv_pos.mpr (by positivity : (0 : ℝ) < 8 * (1 - exp (-log 2 / 4))))
+  rw [log_inv, log_mul (by norm_num) hValuationEqZeroLtIff_2.ne', show (8 : ℝ) = 2 ^ 3 by norm_num, Real.log_pow] at argumentInProof_397
+  norm_num at hinv argumentInProof_397 ⊢
   linarith
 
 theorem logLogPos_4 : LogCondition_15 := by

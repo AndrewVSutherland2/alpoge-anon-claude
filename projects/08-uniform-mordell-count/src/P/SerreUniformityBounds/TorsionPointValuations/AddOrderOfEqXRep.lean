@@ -187,7 +187,7 @@ theorem addOrderOfEqXRep [CharZero K] {j₀ a b : ℤ} {p : ℕ} {θ : K} (hp : 
       simpa using hx0 Q hQ h
     obtain ⟨hnb, hna⟩ := notPrimePrimeIffPrimeInt hp (Or.inl hab)
     obtain ⟨l, hlpImpl, hdvd⟩ := lLtAdd hp hnb
-    have hAlgebraMapNeZero : 0 < l := Nat.pos_of_ne_zero fun h => hna (by simpa [h] using hdvd)
+    have argumentInProof_405 : 0 < l := Nat.pos_of_ne_zero fun h => hna (by simpa [h] using hdvd)
     have hl2Impl : (p : ℤ) ∣ (l : ℤ) ^ 2 + 1 := by
       have h1 : (p : ℤ) ∣ b ^ 2 * ((l : ℤ) ^ 2 + 1) := by
         have : b ^ 2 * ((l : ℤ) ^ 2 + 1) = (a + b * l) * (b * l - a) + p := by
@@ -207,11 +207,11 @@ theorem addOrderOfEqXRep [CharZero K] {j₀ a b : ℤ} {p : ℕ} {θ : K} (hp : 
       abel
     have hprime : CorollariesCondition_11 p 1728 a b l θ := ⟨Or.inl ⟨rfl, hθ, hab, hl2Impl⟩, hdvd⟩
     by_cases hQ : e P + l • P = 0
-    · refine ⟨a, b, l, P, hprime, hAlgebraMapNeZero, hlpImpl, addOrderOf_eq_prime hPp hP, ?_⟩
+    · refine ⟨a, b, l, P, hprime, argumentInProof_405, hlpImpl, addOrderOf_eq_prime hPp hP, ?_⟩
       have hneg : e P = -(l • P) := eq_neg_of_add_eq_zero_left hQ
       rw [← xRepIdentity_31 (l • P), ← hneg]
       exact he P hP
-    · refine ⟨a, b, l, _, hprime, hAlgebraMapNeZero, hlpImpl, addOrderOf_eq_prime hQp hQ, ?_⟩
+    · refine ⟨a, b, l, _, hprime, argumentInProof_405, hlpImpl, addOrderOf_eq_prime hQp hQ, ?_⟩
       rw [← hAddEquivIdentity]
       exact he _ hQ
   · subst hj
@@ -238,7 +238,7 @@ theorem addOrderOfEqXRep [CharZero K] {j₀ a b : ℤ} {p : ℕ} {θ : K} (hp : 
         rw [this, neg_neg]
     obtain ⟨hnb, hna⟩ := notPrimePrimeIffPrimeInt hp (Or.inr hab)
     obtain ⟨l, hlpImpl, hdvd⟩ := lLtAdd hp hnb
-    have hAlgebraMapNeZero : 0 < l := Nat.pos_of_ne_zero fun h => hna (by simpa [h] using hdvd)
+    have argumentInProof_405 : 0 < l := Nat.pos_of_ne_zero fun h => hna (by simpa [h] using hdvd)
     have hl2Impl : (p : ℤ) ∣ (l : ℤ) ^ 2 + l + 1 := by
       have h1 : (p : ℤ) ∣ b ^ 2 * ((l : ℤ) ^ 2 + l + 1) := by
         have : b ^ 2 * ((l : ℤ) ^ 2 + l + 1) = (a + b * l) * (b * l - a + b) + p := by
@@ -281,7 +281,7 @@ theorem addOrderOfEqXRep [CharZero K] {j₀ a b : ℤ} {p : ℕ} {θ : K} (hp : 
         have h1 : (p - 1 - l) • P = f P := by
           rw [eq_neg_of_add_eq_zero_left hsum, eq_neg_of_add_eq_zero_left hQ]
         rw [h1, hfe, he P hP]
-    · refine ⟨a, b, l, _, ⟨Or.inr ⟨rfl, hθ, hab, hl2Impl⟩, hdvd⟩, hAlgebraMapNeZero, hlpImpl,
+    · refine ⟨a, b, l, _, ⟨Or.inr ⟨rfl, hθ, hab, hl2Impl⟩, hdvd⟩, argumentInProof_405, hlpImpl,
         addOrderOf_eq_prime hQp hQ, ?_⟩
       rw [← hfQImpl, hfx _ hQ]
       simp [corollariesInProof_9]

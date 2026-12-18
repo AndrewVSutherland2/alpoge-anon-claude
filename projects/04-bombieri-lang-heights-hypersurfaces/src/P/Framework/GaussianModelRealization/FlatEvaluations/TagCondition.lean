@@ -9,35 +9,35 @@ noncomputable section
 namespace ArithmeticProofFramework.FlatRealization.PropDecidableFlatTheory
 open Flat (Vleft)
 
-theorem valuePos_10 (j : ℕ) : 0 < derivMemW j := Real.sqrt_pos.2 (by positivity)
+theorem valuePos_10 (j : ℕ) : 0 < dyadicScale j := Real.sqrt_pos.2 (by positivity)
 
-theorem powIdentity_43 (j : ℕ) : derivMemW j ^ 2 = 2 / 2 ^ j := Real.sq_sqrt (by positivity)
+theorem powIdentity_43 (j : ℕ) : dyadicScale j ^ 2 = 2 / 2 ^ j := Real.sq_sqrt (by positivity)
 
-theorem tendstoAtTop_2 : Tendsto derivMemW atTop (𝓝 0) := by
+theorem tendstoAtTop_2 : Tendsto dyadicScale atTop (𝓝 0) := by
   have h : Tendsto (fun j : ℕ => (2 : ℝ) / 2 ^ j) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop (tendsto_pow_atTop_atTop_of_one_lt one_lt_two)
   exact Real.sqrt_zero ▸ h.sqrt
 
-def existsMvPolynomialAeval (j : ℕ) : ℝ := √(derivMemW j)
+def existsMvPolynomialAeval (j : ℕ) : ℝ := √(dyadicScale j)
 
 theorem valuePos_262 (j : ℕ) : 0 < existsMvPolynomialAeval j := Real.sqrt_pos.2 (valuePos_10 j)
 
 theorem tendstoAtTop_21 : Tendsto existsMvPolynomialAeval atTop (𝓝 0) := Real.sqrt_zero ▸ tendstoAtTop_2.sqrt
 
-theorem mulBoundInProof_444 (x : ℝ) : ∀ᶠ j in atTop, -existsMvPolynomialAeval j ≤ x * derivMemW j := by
+theorem mulBoundInProof_444 (x : ℝ) : ∀ᶠ j in atTop, -existsMvPolynomialAeval j ≤ x * dyadicScale j := by
   have h : Tendsto (fun j => x * existsMvPolynomialAeval j) atTop (𝓝 0) := by simpa using tendstoAtTop_21.const_mul x
   filter_upwards [h.eventually_const_le (by norm_num : (-1 : ℝ) < 0)] with j hj
-  have hsq : existsMvPolynomialAeval j * existsMvPolynomialAeval j = derivMemW j := Real.mul_self_sqrt (valuePos_10 j).le
+  have hsq : existsMvPolynomialAeval j * existsMvPolynomialAeval j = dyadicScale j := Real.mul_self_sqrt (valuePos_10 j).le
   rw [← hsq, ← mul_assoc, ← neg_one_mul (existsMvPolynomialAeval j)]
   exact mul_le_mul_of_nonneg_right hj (valuePos_262 j).le
 
 variable (F : Flat) {q : ℕ} (n : ℕ → Fin q → ℕ) (e : Fin q → ℝ)
 
-def tagInProof_9 (j : ℕ) (ξ : EuclideanSpace ℝ (Fin q)) (r : Fin q) : ℝ := ξ r / √(e r) * derivMemW j
+def tagInProof_9 (j : ℕ) (ξ : EuclideanSpace ℝ (Fin q)) (r : Fin q) : ℝ := ξ r / √(e r) * dyadicScale j
 
-def natDegreeNeEval (j : ℕ) (ξ : EuclideanSpace ℝ (Fin q)) : ℝ := derivMemW j / 2 * ∑ r, ξ r / √(e r) * Real.log (n j r)
+def natDegreeNeEval (j : ℕ) (ξ : EuclideanSpace ℝ (Fin q)) : ℝ := dyadicScale j / 2 * ∑ r, ξ r / √(e r) * Real.log (n j r)
 
-def logCard_13 (ξ : EuclideanSpace ℝ (Fin q)) (j : ℕ) : mvPolynomialMatrix (CMFieldPropertiesLogCastSuccFinSum (n j)) :=
+def logCard_13 (ξ : EuclideanSpace ℝ (Fin q)) (j : ℕ) : PlanarTensorFamily (CMFieldPropertiesLogCastSuccFinSum (n j)) :=
   recElim (n j) (mvPolynomialPolynomial (existsMvPolynomialAeval j)) (axImpl (tagInProof_9 e j ξ)) (-natDegreeNeEval n e j ξ - existsMvPolynomialAeval j / 2 * Real.log (Fintype.card (CMFieldPropertiesLogCastSuccFinSum (n j))))
 
 theorem logCardEqLog_2 (ξ : EuclideanSpace ℝ (Fin q)) (j : ℕ) (h : ℝ) : (logCard_13 n e ξ j).up h =
@@ -45,14 +45,14 @@ theorem logCardEqLog_2 (ξ : EuclideanSpace ℝ (Fin q)) (j : ℕ) (h : ℝ) : (
       (-natDegreeNeEval n e j ξ + h - existsMvPolynomialAeval j / 2 * Real.log (Fintype.card (CMFieldPropertiesLogCastSuccFinSum (n j)))) :=
   congrArg (recElim (n j) (mvPolynomialPolynomial (existsMvPolynomialAeval j)) (axImpl (tagInProof_9 e j ξ))) (sub_add_eq_add_sub _ _ _)
 
-theorem atTopLogCard : TendstoIdealMembershipCondition atTop (logCard_13 n e) := fun ξ => by
+theorem atTopLogCard : LabelRadiusTendstoZero atTop (logCard_13 n e) := fun ξ => by
   have hnorm : ∀ x : ℝ, ‖(!₂[x, 0] : EuclideanPlane)‖ = |x| := fun x => by
     simp [EuclideanSpace.norm_eq, Real.sqrt_sq_eq_abs]
-  have hlim : Tendsto (fun j => existsMvPolynomialAeval j + (∑ r, |ξ r / √(e r)|) * derivMemW j) atTop (𝓝 0) := by
+  have hlim : Tendsto (fun j => existsMvPolynomialAeval j + (∑ r, |ξ r / √(e r)|) * dyadicScale j) atTop (𝓝 0) := by
     simpa using tendstoAtTop_21.add (tendstoAtTop_2.const_mul (∑ r, |ξ r / √(e r)|))
-  refine squeeze_zero (fun j => mvPolynomialMatrix.valueNonneg_30 _) (fun j => ?_) hlim
+  refine squeeze_zero (fun j => PlanarTensorFamily.valueNonneg_30 _) (fun j => ?_) hlim
   have : Nonempty (logCard_13 n e ξ j).L := ⟨none⟩
-  have hsum : 0 ≤ (∑ r, |ξ r / √(e r)|) * derivMemW j := mul_nonneg (sum_nonneg fun _ _ => abs_nonneg _) (valuePos_10 j).le
+  have hsum : 0 ≤ (∑ r, |ξ r / √(e r)|) * dyadicScale j := mul_nonneg (sum_nonneg fun _ _ => abs_nonneg _) (valuePos_10 j).le
   refine ciSup_le ?_
   rintro (_ | r)
   · refine (hnorm _).trans_le ?_
@@ -81,7 +81,7 @@ theorem addIdentity_711 (j : ℕ) (ξ finiteIndexInProof : EuclideanSpace ℝ (F
 theorem logCardIdentity_2 (j : ℕ) (ξ finiteIndexInProof : EuclideanSpace ℝ (Fin q)) (h h' θ : ℝ) :
     (logCard_13 n e ((1 - θ) • ξ + θ • finiteIndexInProof) j).up ((1 - θ) * h + θ * h') =
       recElim (n j) (mvPolynomialPolynomial (existsMvPolynomialAeval j)) ((1 - θ) • axImpl (tagInProof_9 e j ξ) + θ • axImpl (tagInProof_9 e j finiteIndexInProof))
-        ((1 - θ) * ((logCard_13 n e ξ j).up h).finsuppStrictBound + θ * ((logCard_13 n e finiteIndexInProof j).up h').finsuppStrictBound) := by
+        ((1 - θ) * ((logCard_13 n e ξ j).up h).weightOffset + θ * ((logCard_13 n e finiteIndexInProof j).up h').weightOffset) := by
   rw [logCardEqLog_2, logCardEqLog_2, logCardEqLog_2, addIdentity_737, addIdentity_711]
   congr 1
   simp only [recElim]
@@ -119,21 +119,21 @@ theorem atTopInProof : ∀ᶠ j in atTop, ∀ r, 0 < n j r := by
 
 omit he in
 theorem tendstoGtLog_19 (r : Fin q) (d : ℝ) :
-    Tendsto (fun j => (√(1 ^ 2 + (d * derivMemW j) ^ 2) - 1) / 2 * Real.log (n j r)) atTop (𝓝 (d ^ 2 * e r / 2)) := by
-  have oneLeExpExp : Tendsto (fun j => √(1 ^ 2 + (d * derivMemW j) ^ 2) + 1) atTop (𝓝 2) := by
+    Tendsto (fun j => (√(1 ^ 2 + (d * dyadicScale j) ^ 2) - 1) / 2 * Real.log (n j r)) atTop (𝓝 (d ^ 2 * e r / 2)) := by
+  have oneLeExpExp : Tendsto (fun j => √(1 ^ 2 + (d * dyadicScale j) ^ 2) + 1) atTop (𝓝 2) := by
     have h := ((((tendstoAtTop_2.const_mul d).pow 2).const_add (1 ^ 2)).sqrt).add_const 1
     norm_num at h ⊢
     exact h
   refine (((hn r).const_mul (d ^ 2)).div oneLeExpExp two_ne_zero).congr fun j => ?_
-  have hsq := Real.sq_sqrt (by positivity : (0 : ℝ) ≤ 1 ^ 2 + (d * derivMemW j) ^ 2)
-  have hpos : 0 < √(1 ^ 2 + (d * derivMemW j) ^ 2) + 1 := by positivity
+  have hsq := Real.sq_sqrt (by positivity : (0 : ℝ) ≤ 1 ^ 2 + (d * dyadicScale j) ^ 2)
+  have hpos : 0 < √(1 ^ 2 + (d * dyadicScale j) ^ 2) + 1 := by positivity
   rw [Pi.div_apply, div_eq_iff hpos.ne']
-  generalize √(1 ^ 2 + (d * derivMemW j) ^ 2) = s at hsq
+  generalize √(1 ^ 2 + (d * dyadicScale j) ^ 2) = s at hsq
   rw [mul_pow, powIdentity_43] at hsq
   linear_combination (-Real.log (n j r) / 2) * hsq
 
 theorem tendstoGtLogCard (ξ ζ : EuclideanSpace ℝ (Fin q)) :
-    Tendsto (fun j => (evalEqZero 1 (logCard_13 n e ζ j) (logCard_13 n e ξ j)).ex F 1) atTop (𝓝 (Real.exp (‖ξ - ζ‖ ^ 2 / 2))) := by
+    Tendsto (fun j => (normalizedDiagPairing 1 (logCard_13 n e ζ j) (logCard_13 n e ξ j)).ex F 1) atTop (𝓝 (Real.exp (‖ξ - ζ‖ ^ 2 / 2))) := by
   have hlim := tendsto_finsetSum univ fun r _ => tendstoGtLog_19 hn r (ξ r / √(e r) - ζ r / √(e r))
   have hvalImpl : ∑ r, (ξ r / √(e r) - ζ r / √(e r)) ^ 2 * e r / 2 = ‖ξ - ζ‖ ^ 2 / 2 := by
     rw [EuclideanSpace.real_norm_sq_eq, sum_div]
@@ -148,7 +148,7 @@ theorem tendstoGtLogCard (ξ ζ : EuclideanSpace ℝ (Fin q)) :
     fin_cases i <;> simp
   have hVleftIdentity_3 : ∀ r, Vleft ![mvPolynomialPolynomial (existsMvPolynomialAeval j), axImpl (tagInProof_9 e j ξ) r, mvPolynomialPolynomial (existsMvPolynomialAeval j) + !₂[0, 1], axImpl (tagInProof_9 e j ζ) r + !₂[0, 1]] =
       (tagInProof_9 e j ξ r + tagInProof_9 e j ζ r + 2 * existsMvPolynomialAeval j + 1 +
-        √(1 ^ 2 + ((ξ r / √(e r) - ζ r / √(e r)) * derivMemW j) ^ 2)) / 2 := fun r => by
+        √(1 ^ 2 + ((ξ r / √(e r) - ζ r / √(e r)) * dyadicScale j) ^ 2)) / 2 := fun r => by
     rw [mvPolynomialPolynomial, axImpl, axImpl, hupImpl, hupImpl, tagInProof_9, tagInProof_9, vleftEqPow (hξ r) (hζ r) zero_le_one, sub_mul]
     norm_num
     ring
@@ -166,7 +166,7 @@ theorem tendstoGtTag {𝒰 : Filter ℕ} (h𝒰 : 𝒰 ≤ atTop) {r : CardMonoC
   have hL := hr (Tag.map (fun ξ => WithLp.toLp 2 fun i => ξ i * √(e i)) ∘ b)
     (Tag.map (fun ξ => WithLp.toLp 2 fun i => ξ i * √(e i)) ∘ a) m
   have hend : ∀ (ξ : Fin q → ℝ) j h, (logCard_13 n e (WithLp.toLp 2 fun i => ξ i * √(e i)) j).up h =
-      recElim (n j) (mvPolynomialPolynomial (existsMvPolynomialAeval j)) (axImpl fun i => ξ i * derivMemW j) (-(derivMemW j / 2 * ∑ i, ξ i * Real.log (n j i)) + h -
+      recElim (n j) (mvPolynomialPolynomial (existsMvPolynomialAeval j)) (axImpl fun i => ξ i * dyadicScale j) (-(dyadicScale j / 2 * ∑ i, ξ i * Real.log (n j i)) + h -
         existsMvPolynomialAeval j / 2 * Real.log (Fintype.card (CMFieldPropertiesLogCastSuccFinSum (n j)))) := fun ξ j h => by
     have hcancelImpl : ∀ i, ξ i * √(e i) / √(e i) = ξ i := fun i => mul_div_cancel_right₀ _ (Real.sqrt_pos.2 (he i)).ne'
     rw [logCardEqLog_2]
@@ -181,9 +181,9 @@ theorem tendstoGtTag {𝒰 : Filter ℕ} (h𝒰 : 𝒰 ≤ atTop) {r : CardMonoC
     exact h.mono_left h𝒰
   have hleft := ((atTopInProof he hn).filter_mono h𝒰).mono fun j hj =>
     haveI : Nonempty (CMFieldPropertiesLogCastSuccFinSum (n j)) := ⟨fun i => ⟨0, hj i⟩⟩
-    logCard_12 F (n := n j) m (fun k i => (b k).c i * derivMemW j)
-      (fun k => -(derivMemW j / 2 * ∑ i, (b k).c i * Real.log (n j i)) + -(b k).h) (fun k i => (a k).c i * derivMemW j)
-      (fun k => -(derivMemW j / 2 * ∑ i, (a k).c i * Real.log (n j i)) + (a k).h) (valuePos_262 j)
+    logCard_12 F (n := n j) m (fun k i => (b k).c i * dyadicScale j)
+      (fun k => -(dyadicScale j / 2 * ∑ i, (b k).c i * Real.log (n j i)) + -(b k).h) (fun k i => (a k).c i * dyadicScale j)
+      (fun k => -(dyadicScale j / 2 * ∑ i, (a k).c i * Real.log (n j i)) + (a k).h) (valuePos_262 j)
       (fun k i => mul_nonneg (hb k i) (valuePos_10 j).le) fun k i => mul_nonneg (ha k i) (valuePos_10 j).le
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' (by simpa only [mul_one] using hL.mul hLogNonneg_2) hL
     (hleft.mono fun _ h => h.2) (hleft.mono fun _ h => h.1)

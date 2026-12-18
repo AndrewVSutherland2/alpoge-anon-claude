@@ -77,7 +77,7 @@ theorem succTranscendental : CorollariesLogCotangentCondition_19 := by
   classical
   set ρ : Fin P.n → P.K := fun i => f i.succ / f 0 with hMaxSqrtEqMax
   set j₀ : Fin P.n := ⟨0, hn⟩
-  have rEqZero : f 0 ≠ 0 := fun h => by
+  have argumentInProof_438 : f 0 ≠ 0 := fun h => by
     have := hind.transcendental j₀
     rw [show ρ j₀ = 0 by simp [hMaxSqrtEqMax, h]] at this
     exact this isAlgebraic_zero
@@ -110,7 +110,7 @@ theorem succTranscendental : CorollariesLogCotangentCondition_19 := by
   have hZeroLeLogHeight_2 : (f 0)⁻¹ ∈ z.A := hzG _ (by simp)
   have hSuppLogBound : ∀ c ∈ U, c ∈ z.A := fun c hc => hzG _ (by simp [hc])
   have hMemUnion : ∀ c ∈ U, c⁻¹ ∈ z.A := fun c hc => hzG _ (by simp [hc])
-  have hHmono_4 : z.val (f 0) ≠ 0 := (eqOrNeInvZeroEq z (hfA 0) hZeroLeLogHeight_2 rEqZero).1
+  have hHmono_4 : z.val (f 0) ≠ 0 := (eqOrNeInvZeroEq z (hfA 0) hZeroLeLogHeight_2 argumentInProof_438).1
   have hcons : (Fin.cons 1 (fun i => z.val (ρ i)) : Fin (P.n + 1) → F) =
       (z.val (f 0))⁻¹ • fun i => z.val (f i) := by
     funext i
@@ -119,7 +119,7 @@ theorem succTranscendental : CorollariesLogCotangentCondition_19 := by
     | succ k =>
       simp only [Fin.cons_succ, Pi.smul_apply, smul_eq_mul]
       show z.val (f k.succ / f 0) = (z.val (f 0))⁻¹ * z.val (f k.succ)
-      rw [div_eq_mul_inv, z.algebraMapInProof_2 (hfA _) hZeroLeLogHeight_2, (eqOrNeInvZeroEq z (hfA 0) hZeroLeLogHeight_2 rEqZero).2, mul_comm]
+      rw [div_eq_mul_inv, z.algebraMapInProof_2 (hfA _) hZeroLeLogHeight_2, (eqOrNeInvZeroEq z (hfA 0) hZeroLeLogHeight_2 argumentInProof_438).2, mul_comm]
   have hLogHeightCons : logHeight (Fin.cons 1 (fun i => z.val (ρ i)) : Fin (P.n + 1) → F) =
       logHeight fun i => z.val (f i) := by
     rw [hcons, logHeight_smul_eq_logHeight _ (inv_ne_zero hHmono_4)]

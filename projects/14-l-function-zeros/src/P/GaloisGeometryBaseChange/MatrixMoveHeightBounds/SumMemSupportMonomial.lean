@@ -106,28 +106,28 @@ theorem logBound_85 {e R H : ℝ} (he : e ≤ 2 * R) (he1 : 1 ≤ e) (hR : 0 ≤
     linarith
   have hsq2 : 2 * Real.log (2 * H * (R + 1)) = Real.log ((2 * H * (R + 1)) ^ 2) := by
     rw [Real.log_pow]; norm_num
-  have differentiableOnEqExp : Real.log (2 * (e + 1)) ≤ 2 * Real.log (2 * H * (R + 1)) := by
+  have argumentInProof_397 : Real.log (2 * (e + 1)) ≤ 2 * Real.log (2 * H * (R + 1)) := by
     rw [hsq2]; exact Real.log_le_log (by positivity) hsq
   have hLogNonneg : 0 ≤ Real.log (2 * (e + 1)) := Real.log_nonneg (by linarith)
-  exact mul_le_mul (by linarith) differentiableOnEqExp hLogNonneg (by positivity)
+  exact mul_le_mul (by linarith) argumentInProof_397 hLogNonneg (by positivity)
 
 theorem logBound_9 {n l s a b x : ℝ} (hn1 : 1 ≤ n) (hl : 1 ≤ 2 * l) (hs : 0 ≤ s) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hx : 0 ≤ x) :
     a + 2 * n * x + 2 * (2 * n * (2 * l)) + 4 * n * b ≤ (2 * a + 8 * b + 10) * n * (s + n ^ 2 * l + n * x) := by
-  have hAlgebraMapNeZero : 0 ≤ l := by linarith
+  have argumentInProof_405 : 0 ≤ l := by linarith
   have hc0 : 0 ≤ 2 * a + 8 * b + 10 := by positivity
   have hcnImpl : 0 ≤ (2 * a + 8 * b + 10) * n := mul_nonneg hc0 (by linarith)
   have hn2 : 1 ≤ n ^ 2 := one_le_pow₀ hn1
   have a1 : 0 ≤ (2 * a + 8 * b + 10) * n * s := mul_nonneg hcnImpl hs
   have a2 : (2 * a + 8 * b + 10) * n * l ≤ (2 * a + 8 * b + 10) * n * (n ^ 2 * l) :=
-    mul_le_mul_of_nonneg_left (le_mul_of_one_le_left hAlgebraMapNeZero hn2) hcnImpl
+    mul_le_mul_of_nonneg_left (le_mul_of_one_le_left argumentInProof_405 hn2) hcnImpl
   have hAddIdentity_41 : 2 ≤ (2 * a + 8 * b + 10) * n := by nlinarith
   have a3 : 2 * (n * x) ≤ (2 * a + 8 * b + 10) * n * (n * x) :=
     mul_le_mul_of_nonneg_right hAddIdentity_41 (mul_nonneg (by linarith) hx)
   have hnl : 1 ≤ 2 * (n * l) := by nlinarith
   have b1Impl : a * 1 ≤ a * (2 * (n * l)) := mul_le_mul_of_nonneg_left hnl ha
   have b2Impl : 4 * n * b * 1 ≤ 4 * n * b * (2 * l) := mul_le_mul_of_nonneg_left hl (by positivity)
-  have hnl0 : 0 ≤ n * l := mul_nonneg (by linarith) hAlgebraMapNeZero
+  have hnl0 : 0 ≤ n * l := mul_nonneg (by linarith) argumentInProof_405
   have e1 : (2 * a + 8 * b + 10) * n * (s + n ^ 2 * l + n * x) = (2 * a + 8 * b + 10) * n * s +
       (2 * a + 8 * b + 10) * n * (n ^ 2 * l) + (2 * a + 8 * b + 10) * n * (n * x) := by ring
   have e2 : (2 * a + 8 * b + 10) * n * l = a * (2 * (n * l)) + 4 * n * b * (2 * l) + 10 * (n * l) := by ring

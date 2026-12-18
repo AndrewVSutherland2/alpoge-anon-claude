@@ -11,7 +11,7 @@ open PureShimura PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.S
 open PureShimuraBounds (submoduleInProof_31 IsLarge submoduleCompletion ElimCardValuationSubringCondition)
 variable {D D' E E' : Dt} {e : Fin D.n ⊕ Fin D'.n ≃ Fin E.n}
 theorem addIdentity_917 (h : SubgroupZModCondition_2 e) (x y : MatrixMvPolynomialCondition D.n ℚ) (x' y' : MatrixMvPolynomialCondition D'.n ℚ) :
-    degreeOfEqMinpoly e x x' ⬝ᵥ isKillingDistinct E.L ℚ *ᵥ degreeOfEqMinpoly e y y' = x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ y + x' ⬝ᵥ isKillingDistinct D'.L ℚ *ᵥ y' := by
+    degreeOfEqMinpoly e x x' ⬝ᵥ killingMatrix E.L ℚ *ᵥ degreeOfEqMinpoly e y y' = x ⬝ᵥ killingMatrix D.L ℚ *ᵥ y + x' ⬝ᵥ killingMatrix D'.L ℚ *ᵥ y' := by
   rw [L.traceIdentity, L.traceIdentity, L.traceIdentity, h.1, h.1, eIdentity_5, trace, ← e.sum_comp, Fintype.sum_sum_type]
   simp only [diag_apply, fromBlocksIdentity_6, fromBlocks_apply₁₁, fromBlocks_apply₂₂, trace]
 theorem wittVector_3 {e' : Fin D.n ⊕ Fin E.n ≃ Fin E'.n} (h : SubgroupZModCondition_2 e) (h' : SubgroupZModCondition_2 e') :

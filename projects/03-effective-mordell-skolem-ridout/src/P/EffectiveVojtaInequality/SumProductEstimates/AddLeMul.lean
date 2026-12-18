@@ -36,7 +36,7 @@ private theorem aLeLog_2 {a m : ℝ} (ha : 0 ≤ a) (ham : a ≤ m) :
   · subst hm; linarith
   have hq0Impl : 0 ≤ a / m := div_nonneg ha hm.le
   have hq1Impl : a / m ≤ 1 := (div_le_one hm).mpr ham
-  have differentiableOnEqExp : a / m * Real.log (a / m) ≤ 0 := Real.mul_log_nonpos hq0Impl hq1Impl
+  have argumentInProof_397 : a / m * Real.log (a / m) ≤ 0 := Real.mul_log_nonpos hq0Impl hq1Impl
   have : m * (a / m) = a := by field_simp
   unfold logInProof_22
   nlinarith

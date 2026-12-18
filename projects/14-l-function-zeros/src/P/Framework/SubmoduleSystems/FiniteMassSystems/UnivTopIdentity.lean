@@ -143,7 +143,7 @@ theorem liftIdentitySubIdentityGt (p : Fin C.n → Prop) :
   funext j
   rw [inf_eq_left.2 (spanBound_2 (C.castSuccBound_2 p j)), sup_eq_left.2 (spanBound_2 (C.succBound p j))]
 
-theorem injectiveSubSubmoduleSystemEq (p : Fin C.n → Prop) : (C.zMemRange Unit p).pow ι = C.zMemRange ι p := by
+theorem zMemRange_unit_pow (p : Fin C.n → Prop) : (C.zMemRange Unit p).pow ι = C.zMemRange ι p := by
   apply C.injectiveSub
   ext x
   rw [C.liftIdentitySubIdentityGt, iffIffSubSub]
@@ -215,7 +215,7 @@ theorem stepIdentity_81 (v : Fin C.n → ℝ) (a : ℝ) :
 
 theorem stepIdentity_62 (v : Fin C.n → ℝ) (a : ℝ) :
     (subInProof_49 ι (C.univTopIdentity v)).step a = C.zMemRange ι fun j => a ≤ v j := by
-  rw [stepIdentity_9, stepIdentity_81, injectiveSubSubmoduleSystemEq]
+  rw [stepIdentity_9, stepIdentity_81, zMemRange_unit_pow]
 
 theorem isComplGt {v : Fin C.n → ℝ} {a : ℝ} (ha : a ∉ Set.range v) :
     IsCompl (C.zMemRange ι fun j => a ≤ v j) (C.zMemRange ι fun j => -a ≤ -v j) := by

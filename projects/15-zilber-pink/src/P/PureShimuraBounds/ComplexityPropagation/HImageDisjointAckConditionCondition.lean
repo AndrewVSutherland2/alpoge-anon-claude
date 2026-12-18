@@ -10,8 +10,8 @@ open PureShimura PureShimura.Dt Matrix MvPolynomial
 def ElimZeroCondition {B κ : Type} (b : ℕ) (X : Set B) (θ : B → κ → ℂ) (S : Set B) : Prop :=
   ∃ 𝒢 : Set (MvPolynomial κ ℂ), (∀ P ∈ 𝒢, matrixInProof_9 b P) ∧ S = {y ∈ X | ∀ P ∈ 𝒢, ∀ s : ℂ, eval (s • θ y) P = 0}
 variable (F : ℕ → ℕ)
-def SubSubalgebraCondition : Prop := ∀ (D : Dt) R U, mvPowerSeries_3 D R → ComplexityBounds.SubringCoeffCondition R U → D.Sub U → (existsSurjectiveMapRingHom D.L D.y₀ U).Nonempty → ∃ (H : Dt) (α : _) (z : _),
-  mvPowerSeries_3 H (F R) ∧ subalgebraInProof_3 (F R) α ∧ MvPolynomialMatrixCondition ℝ (F R) z ∧ submoduleInProof_31 H D α z ∧ existsSurjectiveMapRingHom D.L D.y₀ U = (matrixInProof_4 α *ᵥ · + z) '' H.X
+def SubSubalgebraCondition : Prop := ∀ (D : Dt) R U, mvPowerSeries_3 D R → ComplexityBounds.SubringCoeffCondition R U → D.Sub U → (domain D.L D.y₀ U).Nonempty → ∃ (H : Dt) (α : _) (z : _),
+  mvPowerSeries_3 H (F R) ∧ subalgebraInProof_3 (F R) α ∧ MvPolynomialMatrixCondition ℝ (F R) z ∧ submoduleInProof_31 H D α z ∧ domain D.L D.y₀ U = (matrixInProof_4 α *ᵥ · + z) '' H.X
 def CharZeroIsAlgClosedCondition_11 : Prop := FinrankConditionDimCondition fun D C M R => ∀ Γ, D.subMembership M ≤ Γ → Γ ≤ D.subMembership 1 → ∀ S, ComplexityAtMost D.L D.y₀ Γ R S → ElimZeroCondition (F R) D.X (C.θ M) S
 def AlgebraicNumbersIsAlgebraicCondition : Prop := FinrankConditionDimCondition fun D C M R => ∃ a ≤ F R, ∃ (r : ℕ) (θ' : Fin r → FrameMatrix D.L D.y₀ → ℂ) (ζ' : ℂ),
   C.ζ M ∈ IntermediateField.adjoin ℚ {ζ'} ∧ ModelInProof D.L D.y₀ θ' M (F R) ζ' ∧ PureShimuraBounds.F.subgroupInProof D (C.θ M) θ' ζ' a ∧

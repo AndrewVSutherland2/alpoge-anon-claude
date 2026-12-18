@@ -9,16 +9,16 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoo
 open Arithmetic.modularFormCard (varLocalHeight)
 open Fintype (card)
 
-private theorem addLePow_210 {G : ℕ → ℕ} (h : Arithmetic.V.EffectiveForm.ValuationCondition G) {b k : ℕ} (hk : k ≤ b) :
+private theorem addLePow_210 {G : ℕ → ℕ} (h : Arithmetic.V.EffectiveForm.IsGrowthFunction G) {b k : ℕ} (hk : k ≤ b) :
     G (4 * b * k) + 1 ≤ G^[6] b := by
   have h4 : 4 ≤ G^[2] b := le_trans (by norm_num) (h.powBoundInProof_7 b)
-  have hb2 : b ≤ G^[2] b := h.bLePow 2 b
-  have cardBaseChange : 4 * b ≤ G^[3] b := h.mulLeMax h4 hb2
-  have hk3 : k ≤ G^[3] b := hk.trans (h.bLePow 3 b)
-  have hK : 4 * b * k ≤ G^[4] b := h.mulLeMax cardBaseChange hk3
+  have hb2 : b ≤ G^[2] b := h.le_iterate 2 b
+  have cardBaseChange : 4 * b ≤ G^[3] b := h.mul_le_iterate_succ h4 hb2
+  have hk3 : k ≤ G^[3] b := hk.trans (h.le_iterate 3 b)
+  have hK : 4 * b * k ≤ G^[4] b := h.mul_le_iterate_succ cardBaseChange hk3
   have hG : G (4 * b * k) ≤ G^[5] b := h.powBoundInProof_4 hK
   have h1 : 1 ≤ G^[5] b := h.up (le_trans (by norm_num) (h.powBoundInProof_7 b)) (by norm_num)
-  exact h.add_memInProof hG h1
+  exact h.add_le_iterate_succ hG h1
 
 private theorem normFinrankEqZero (F : Type) [Field F] [NumberField F] : normFinrank (0 : 𝓞 F) = 0 := by
   simp [normFinrank, Arithmetic.intLogHeight]
@@ -30,7 +30,7 @@ theorem hcalcCard_4 : EffectiveFormLiftCondition_8 := by
   have hkbImpl : k ≤ b := by omega
   have hc : 0 < c := by omega
   have hkkImpl : k ≤ c * k := Nat.le_mul_of_pos_left k hc
-  have hValueEqZero_18 : b ≤ c * k := by rw [submoduleInProof_696]; nlinarith
+  have argumentInProof_421 : b ≤ c * k := by rw [submoduleInProof_696]; nlinarith
   have hbound : G (c * k) + 1 ≤ G' b := by
     rw [submoduleInProof_696]
     exact hL.le (addLePow_210 hL.1 hkbImpl) (by norm_num)

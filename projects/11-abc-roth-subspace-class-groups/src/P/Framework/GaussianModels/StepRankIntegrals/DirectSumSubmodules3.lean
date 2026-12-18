@@ -37,7 +37,7 @@ theorem sMembership_21 (hU : ∀ a, U a ∈ T.L Unit) {e : ℕ → GenDirectSumS
     (h : Tendsto (fun n => (e n).eval U) atTop (𝓝 S)) : S ∈ T.L ι :=
   T.closed _ S (fun n => T.toLatticeSystem.evalBoundInProof_2 hU (e n)) (EMetricSpaceEqOfEdistEqZeroTheory.filterIff.1 h)
 
-theorem sMembership_25 (gen : T.toLatticeSystem.DenselyGenerates U) (hS : S ∈ T.L ι) : S ∈ isAlgClosedIsLocalRing (M := T.toCompleteMeasuredSubmoduleSystem) U ι := by
+theorem sMembership_25 (gen : T.toLatticeSystem.DenselyGenerates U) (hS : S ∈ T.L ι) : S ∈ evalClosure (M := T.toCompleteMeasuredSubmoduleSystem) U ι := by
   choose e he using fun n : ℕ => gen.2 ι S hS (n : ℝ≥0∞)⁻¹ (ENNReal.inv_pos.2 (ENNReal.natCast_ne_top n))
   refine algebraicIndependentIffIsAlgebraic_2.2 ⟨e, EMetricSpaceEqOfEdistEqZeroTheory.filterIff.2 ?_⟩
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ENNReal.tendsto_inv_nat_nhds_zero

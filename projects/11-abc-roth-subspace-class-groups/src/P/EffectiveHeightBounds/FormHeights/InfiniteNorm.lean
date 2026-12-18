@@ -24,25 +24,25 @@ def listHeight {R : ℕ} (L : Fin R → Fin n → K) : ℝ := ⨆ r : Fin R, for
 def idealAbsNorm (T : Finset (FinitePlace K)) : ℝ :=
   ∏ v ∈ T, (Ideal.absNorm v.maximalIdeal.asIdeal : ℝ)
 
-def prodMemF {R : ℕ} (L : Fin R → Fin n → K) (T : Finset (FinitePlace K)) : ℝ :=
+def subspaceDataSize {R : ℕ} (L : Fin R → Fin n → K) (T : Finset (FinitePlace K)) : ℝ :=
   1 + listHeight L + Real.log |(discr K : ℝ)| + Real.log (idealAbsNorm T)
 
 def lhs {R : ℕ} (L : Fin R → Fin n → K) (T : Finset (FinitePlace K))
-    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (submoduleZMod_2 : FinitePlace K → Fin n → Fin R) (x : Fin n → K) : ℝ :=
+    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (argumentInProof_439 : FinitePlace K → Fin n → Fin R) (x : Fin n → K) : ℝ :=
   (∏ w : InfinitePlace K, ∏ i : Fin n, (w (L (infinitePlaceInProof_42 w i) ⬝ᵥ x) / infiniteNorm w x) ^ w.mult) *
-    ∏ v ∈ T, ∏ i : Fin n, v (L (submoduleZMod_2 v i) ⬝ᵥ x) / finiteNorm v x
+    ∏ v ∈ T, ∏ i : Fin n, v (L (argumentInProof_439 v i) ⬝ᵥ x) / finiteNorm v x
 
 def Frames {R : ℕ} (L : Fin R → Fin n → K) (T : Finset (FinitePlace K))
-    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (submoduleZMod_2 : FinitePlace K → Fin n → Fin R) : Prop :=
-  (∀ w, LinearIndependent K fun i => L (infinitePlaceInProof_42 w i)) ∧ ∀ v ∈ T, LinearIndependent K fun i => L (submoduleZMod_2 v i)
+    (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (argumentInProof_439 : FinitePlace K → Fin n → Fin R) : Prop :=
+  (∀ w, LinearIndependent K fun i => L (infinitePlaceInProof_42 w i)) ∧ ∀ v ∈ T, LinearIndependent K fun i => L (argumentInProof_439 v i)
 
 def NumberFieldFinrankCondition_245 (n R d t A : ℕ) : Prop :=
   ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K = d →
     ∀ (L : Fin R → Fin n → K) (T : Finset (FinitePlace K))
-      (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (submoduleZMod_2 : FinitePlace K → Fin n → Fin R), Frames L T infinitePlaceInProof_42 submoduleZMod_2 →
+      (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (argumentInProof_439 : FinitePlace K → Fin n → Fin R), Frames L T infinitePlaceInProof_42 argumentInProof_439 →
     ∀ x : Fin n → K, x ≠ 0 →
-      lhs L T infinitePlaceInProof_42 submoduleZMod_2 x ≤ relativeLogHeight x ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1))) → (A : ℝ) * prodMemF L T < affineHeight x →
-      ∃ y : Fin n → K, y ≠ 0 ∧ y ⬝ᵥ x = 0 ∧ affineHeight y ≤ A * prodMemF L T
+      lhs L T infinitePlaceInProof_42 argumentInProof_439 x ≤ relativeLogHeight x ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1))) → (A : ℝ) * subspaceDataSize L T < affineHeight x →
+      ∃ y : Fin n → K, y ≠ 0 ∧ y ⬝ᵥ x = 0 ∧ affineHeight y ≤ A * subspaceDataSize L T
 
 def QualitativeSubspace : Prop := ∀ n R d t : ℕ, 2 ≤ n → ∃ A : ℕ, NumberFieldFinrankCondition_245 n R d t A
 
@@ -54,9 +54,9 @@ def ComputableCondition_18 : Prop :=
 def NumberFieldFinrankCondition_248 (n R d t A B : ℕ) : Prop :=
   ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K = d →
     ∀ (L : Fin R → Fin n → K) (T : Finset (FinitePlace K))
-      (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (submoduleZMod_2 : FinitePlace K → Fin n → Fin R), Frames L T infinitePlaceInProof_42 submoduleZMod_2 →
+      (infinitePlaceInProof_42 : InfinitePlace K → Fin n → Fin R) (argumentInProof_439 : FinitePlace K → Fin n → Fin R), Frames L T infinitePlaceInProof_42 argumentInProof_439 →
     ∀ x : Fin n → K, x ≠ 0 →
-      lhs L T infinitePlaceInProof_42 submoduleZMod_2 x ≤ relativeLogHeight x ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1))) → (A : ℝ) * prodMemF L T < affineHeight x →
+      lhs L T infinitePlaceInProof_42 argumentInProof_439 x ≤ relativeLogHeight x ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1))) → (A : ℝ) * subspaceDataSize L T < affineHeight x →
       ∃ y : Fin n → K, y ≠ 0 ∧ y ⬝ᵥ x = 0 ∧ affineHeight y ≤ B * (1 + listHeight L)
 
 def QualitativeSubspaceSmallHyperplane : Prop := ∃ B : ℕ → ℕ, ∀ n R d t : ℕ, 2 ≤ n → ∃ A : ℕ, NumberFieldFinrankCondition_248 n R d t A (B n)

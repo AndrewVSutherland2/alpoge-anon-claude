@@ -25,7 +25,7 @@ theorem inlConditionIdentity (x : S.X) : ∃ y, S.InlCondition y x.1 ∧ S.ht y 
         ⟨_, S.rep x, S.inlConditionRep x, rfl⟩ (lt_add_of_pos_right (S.D x) hε)
     exact ⟨x.1, x.2, y', hy', by rwa [dist_self], lt⟩
   exact ⟨y, hy, le_antisymm le (S.csInfLeInlConditionLe hy)⟩
-theorem inlConditionEqSupportMonomial {a : ℝ≥0} {x : S.X} (hx : x ∈ S.isBoundedAtImInftyGtModularForm a) :
+theorem inlConditionEqSupportMonomial {a : ℝ≥0} {x : S.X} (hx : x ∈ S.integerStepWithin a) :
     ∃ y, S.InlCondition y x.1 ∧ S.ht y = S.D x ∧ ∀ i, BinaryForms.IsIntegerStepWithin (y i) ⌈(a : ℝ) * S.lam i⌉₊ := by
   obtain ⟨y, hy, hD⟩ := S.inlConditionIdentity x
   have range := TransIsBigOCeilLtAddOneTheory.addEqFilter (fun i => by positivity)
@@ -88,7 +88,7 @@ theorem tendstoGtAtTop_11 (x : S.X) : Tendsto (fun a => S.inlConditionLeDist a x
   rw [xIdentity_65 ha ha', NNReal.coe_one, one_mul] at short
   exact (dist_triangle _ x' _).trans_lt
     ((add_lt_add (short.trans_lt isOpenMemTarget) (dist_comm x.1 x' ▸ isOpenMemTarget)).trans_eq (add_halves ε))
-theorem denseInProof_11 : Dense (⋃ a, S.isBoundedAtImInftyGtModularForm a) := fun x =>
+theorem denseInProof_11 : Dense (⋃ a, S.integerStepWithin a) := fun x =>
   mem_closure_of_tendsto (S.tendstoGtAtTop_11 x)
     (.of_forall fun a => Set.mem_iUnion.2 ⟨2 * a, S.filterMemLam a x.1 x.2⟩)
 end IndepCondition

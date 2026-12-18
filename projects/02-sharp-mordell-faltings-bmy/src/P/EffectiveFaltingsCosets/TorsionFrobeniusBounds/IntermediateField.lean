@@ -56,7 +56,7 @@ theorem optionEquivLeftEqPolynomial_8 {σ τ : Type} (f : σ → τ) (p : MvPoly
   | add p q hp hq => simp [hp, hq]
   | mul_X p o hp => cases o <;> simp [hp, optionEquivLeft_X_none, optionEquivLeft_X_some]
 
-theorem isFiniteMeasureEqStep {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : BallEtaleSizedIteratesData G) (errInProof_16 : MvPolynomialTotalDegreeCondition_14 G) {g : ℕ} {θ : S.k}
+theorem isFiniteMeasureEqStep {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : BallEtaleSizedIteratesData G) (errInProof_16 : MvPolynomialTotalDegreeCondition_14 G) {g : ℕ} {θ : S.k}
     (hS : S.GenCardCondition g θ) (Z : S.G.Point K₀) (finiteIndexInProof_14 : Fin (S.r + 1)) (ζ : Fin (S.r + 1) → K₀)
     (T₀ : Finset (Fin (S.r + 1))) (hZImpl : S.AlgebraicIndependentAlgOfSize_2 g Z finiteIndexInProof_14 ζ T₀) (δ : S.G.Point L) (o : Fin (S.r + 1))
     (b : Fin (S.r + 1) → L) (T : Finset (Fin (S.r + 1))) (hδ : S.AlgebraicIndependentAlgOfSize_2 g δ o b T)
@@ -138,9 +138,9 @@ theorem isFiniteMeasureEqStep {G : ℕ → ℕ} (hG : ValuationCondition G) (hT 
     rw [Fintype.card_coe]; exact (Finset.card_le_univ t).trans (by simp)
   have h5 : 5 * g ≤ G^[4] g := by
     have h1 := hG.powBoundInProof_7 g
-    have h2 := hG.bLePow 2 g
-    have := hG.mulLeMax (i := 2) (b := g) (x := 5) (y := g) (by omega) h2
-    exact this.trans (hG.powLeSize (by norm_num) le_rfl)
+    have h2 := hG.le_iterate 2 g
+    have := hG.mul_le_iterate_succ (i := 2) (b := g) (x := 5) (y := g) (by omega) h2
+    exact this.trans (hG.iterate_mono (by norm_num) le_rfl)
   have hσ : Fintype.card (T₀ ⊕ T) ≤ G^[4] g := by rw [Fintype.card_sum]; omega
   have hτ : Fintype.card (T₀ ⊕ t) + 1 ≤ G^[4] g := by rw [Fintype.card_sum]; omega
   have hvs : ∀ i, AlgOfSize (G^[4] g) y (v i) := by
@@ -164,7 +164,7 @@ theorem isFiniteMeasureEqStep {G : ℕ → ℕ} (hG : ValuationCondition G) (hT 
   have hCard : Fintype.card T₀ + Fintype.card t +
       Fintype.card (Fin (S.r + 1) ⊕ Fin (S.r + 1) ⊕ Fin (S.r + 1)) ≤ G (G^[4] g) := by
     simp only [Fintype.card_sum, Fintype.card_fin]
-    have := hG.valuationStrictBound_2 (G^[4] g)
+    have := hG.lt_apply (G^[4] g)
     omega
   have hclos : ∀ z, z ∈ (algebraMap subringMvPolynomial_2 Ω).range ↔ IsAlgebraic (gen fun i => algebraMap subringMvPolynomial_2 Ω (u i)) z := by
     intro z
@@ -175,7 +175,7 @@ theorem isFiniteMeasureEqStep {G : ℕ → ℕ} (hG : ValuationCondition G) (hT 
       exact ⟨⟨z, (intermediateFieldIffIsAlgebraic_4 S u₀ z).2 h⟩, rfl⟩
   obtain ⟨a, ha0, hSubmoduleIdentity_13, hspecInProof⟩ := errInProof_16 (G (G^[4] g)) Ω subringMvPolynomial_2 T₀ t _ u tt w hCard hValuationLtOne_3 hclos heightLeFinrank
   obtain ⟨c, hcle, hc0⟩ := evalNeZero ha0
-  obtain ⟨w', hAlgebraicClosure_13, hspec⟩ := hspecInProof (G (G (G^[4] g))) c (hG.valuationStrictBound_2 _).le (fun i => (hcle i).trans hSubmoduleIdentity_13) hc0
+  obtain ⟨w', hAlgebraicClosure_13, hspec⟩ := hspecInProof (G (G (G^[4] g))) c (hG.lt_apply _).le (fun i => (hcle i).trans hSubmoduleIdentity_13) hc0
   let mapDomainEqDegree : t ⊕ (Fin (S.r + 1) ⊕ Fin (S.r + 1) ⊕ Fin (S.r + 1)) → Ω := Sum.elim tt w
   let hAlgebraMapIdentity_31 : t ⊕ (Fin (S.r + 1) ⊕ Fin (S.r + 1) ⊕ Fin (S.r + 1)) → Ω :=
     fun j => algebraMap subringMvPolynomial_2 Ω (Sum.elim (fun i => (c i : subringMvPolynomial_2)) w' j)
@@ -293,20 +293,20 @@ theorem isFiniteMeasureEqStep {G : ℕ → ℕ} (hG : ValuationCondition G) (hT 
   choose H' hValuePos_6 hBoundedDegreeIdentity_7 inlInProof_62 using fun l => hAlgebraicClosure_13 (Sum.inl l)
   let R : Fin (S.r + 1) → Polynomial (MvPolynomial (Fin (S.r + 1)) ℤ) :=
     fun l => optionEquivLeft ℤ (Fin (S.r + 1)) (rename (Option.map Subtype.val) (H' l))
-  have hle : G (G (G (G^[4] g))) ≤ G^[40] g := hG.powLeSize (i := 7) (j := 40) (by norm_num) le_rfl
+  have hle : G (G (G (G^[4] g))) ≤ G^[40] g := hG.iterate_mono (i := 7) (j := 40) (by norm_num) le_rfl
   have hRb : ∀ l, NatDegreeBoundedDegreeCondition (G^[40] g) (R l) := fun l => by
     have hb := (hBoundedDegreeIdentity_7 l).rename (Option.map Subtype.val)
     refine ⟨?_, fun k => (hb.optionEquivLeftEqCoeff k).mono hle⟩
     rw [natDegree_optionEquivLeft]
     exact ((degreeOf_le_totalDegree _ _).trans hb.1).trans hle
   have lastInProof_6 : ∀ l, aeval ζ (R l).leadingCoeff ≠ 0 := fun l => by
-    have hAlgebraMapNeZero : (optionEquivLeft ℤ T₀ (H' l)).leadingCoeff ≠ 0 := by
+    have argumentInProof_405 : (optionEquivLeft ℤ T₀ (H' l)).leadingCoeff ≠ 0 := by
       rw [ne_eq, Polynomial.leadingCoeff_eq_zero]
       exact fun h => hValuePos_6 l ((optionEquivLeft ℤ T₀).injective (h.trans (map_zero _).symm))
     simp only [R, optionEquivLeftEqPolynomial_8]
     rw [Polynomial.leadingCoeff_map_of_injective (rename_injective _ Subtype.val_injective)]
     erw [aeval_rename]
-    exact aevalNeZero_31 hAlgebraicIndependentGt hAlgebraMapNeZero
+    exact aevalNeZero_31 hAlgebraicIndependentGt argumentInProof_405
   have hR : ∀ l, (R l).eval₂ (aeval pointSubmodule).toRingHom (algebraMap subringMvPolynomial_2 Ω (toSubringInProof l)) = 0 := fun l => by
     simp only [R]
     rw [optionEquivLeftEqAeval_4, aeval_rename]

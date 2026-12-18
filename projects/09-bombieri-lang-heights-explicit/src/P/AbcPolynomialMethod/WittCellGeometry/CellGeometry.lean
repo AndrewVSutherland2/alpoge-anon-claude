@@ -1,7 +1,7 @@
 module
 
 public import P.MetricUltralimits.UltraproductsAndIdempotents.SubalgebraSubalgebraEnd
-public import P.AbcPolynomialMethod.WittGroupRepresentations.AffineHeight
+public import P.AbcPolynomialMethod.WittGroupRepresentations.WittMonomialWeightsAndLifts
 
 @[expose] public section
 
@@ -88,7 +88,7 @@ abbrev idealSpan {A : Type} [Ring A] [Algebra (intermediateFieldAlgebraicClosure
 
 namespace MatrixMvPolynomialMatrixZeroLocus
 variable {Ω : FiniteMassSubmoduleSystem.{0} (intermediateFieldAlgebraicClosure p)} {κ : ℝ} (X : MatrixMvPolynomialMatrixZeroLocus p Ω j κ)
-def e : Set (subringInProof B) → Ω.toSubmoduleSystem.subalgebraEnd := (submoduleSystemLeS X.C).choose
+def e : Set (subringInProof B) → Ω.toSubmoduleSystem.subalgebraEnd := (exists_cellEndomorphisms X.C).choose
 def maxIdentity (D : ℕ) (k : B → ℤ) : Set (subringInProof B) := {ω | ∀ β, ⌊(ω β).1 * (p : ℝ) ^ D⌋ = k β}
 def M (P : IdealIndRenameBindData) : Ω.Sub Unit := X.C.cell P.subringInProof_28
 def idealMvPowerSeries (P : IdealIndRenameBindData) : Ω.Sub Unit := X.C.cell P.subringInProof_50

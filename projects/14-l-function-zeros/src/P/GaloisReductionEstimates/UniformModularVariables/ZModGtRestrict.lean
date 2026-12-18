@@ -79,11 +79,11 @@ private theorem distLeMul_92 {Γ Δ : Type} [Fintype Γ] {D : MixedSampleSpace �
       (fun ω ω' he => by
         simp only [pairVariables, Prod.mk.injEq] at he ⊢
         exact ⟨he.2.2, he.1⟩)
-  have differentiableOnEqExp : Real.log ((Finset.univ : Finset Γ).card : ℝ) ≤ h := by rw [Finset.card_univ]; exact hh
-  have k1Impl := subLePow h₁ hZNotMemLattice Prod.snd Finset.univ (fun _ => Finset.mem_univ _) hτ hpr differentiableOnEqExp
+  have argumentInProof_397 : Real.log ((Finset.univ : Finset Γ).card : ℝ) ≤ h := by rw [Finset.card_univ]; exact hh
+  have k1Impl := subLePow h₁ hZNotMemLattice Prod.snd Finset.univ (fun _ => Finset.mem_univ _) hτ hpr argumentInProof_397
   have hpr' : (eventProbability fun o => C₂ o ≠ C₁ o) ≤ τ := by
     simpa only [ne_comm] using hpr
-  have k2Impl := subLePow h₂ dependsOnInProof_15 Prod.snd Finset.univ (fun _ => Finset.mem_univ _) hτ hpr' differentiableOnEqExp
+  have k2Impl := subLePow h₂ dependsOnInProof_15 Prod.snd Finset.univ (fun _ => Finset.mem_univ _) hτ hpr' argumentInProof_397
   rw [← e1] at k1Impl
   rw [← e2] at k2Impl
   have hk0Impl : 0 ≤ toFunToLex τ h := Real.sqrt_nonneg _

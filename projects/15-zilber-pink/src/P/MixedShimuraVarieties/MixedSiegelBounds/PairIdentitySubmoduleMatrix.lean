@@ -9,15 +9,15 @@ variable {g r : ℕ}
 variable {M : ℕ} {c : ℝ} {𝒯 : Finset (Finset (toLexInProof g M))}
 
 theorem dimInProof_14 {A : Type} {X : Set A} {𝓕 𝓕' : Set (A → ℂ)} (h : F.ClosedImpl X 𝓕 = F.ClosedImpl X 𝓕') (subMembershipSubalgebra : Set A → Prop) :
-    F.dim X 𝓕 = F.dim X 𝓕' ∧ (F.ClosedConditionIsLeastCondition X 𝓕 subMembershipSubalgebra → F.ClosedConditionIsLeastCondition X 𝓕' subMembershipSubalgebra) ∧ (F.ClosedConditionCondition_2 X 𝓕 subMembershipSubalgebra → F.ClosedConditionCondition_2 X 𝓕' subMembershipSubalgebra) := by
+    F.dim X 𝓕 = F.dim X 𝓕' ∧ (F.ClosedConditionIsLeastCondition X 𝓕 subMembershipSubalgebra → F.ClosedConditionIsLeastCondition X 𝓕' subMembershipSubalgebra) ∧ (F.OptFinite X 𝓕 subMembershipSubalgebra → F.OptFinite X 𝓕' subMembershipSubalgebra) := by
   have a : F.Subvariety X 𝓕 = F.Subvariety X 𝓕' := by unfold F.Subvariety; rw [h]
   have b : F.dim X 𝓕 = F.dim X 𝓕' := by unfold F.dim F.chains; rw [a]
   refine ⟨b, ?_, ?_⟩
   · unfold F.ClosedConditionIsLeastCondition; rw [a]; exact id
-  · unfold F.ClosedConditionCondition_2 F.Optimal F.defect; rw [a, b]; exact id
+  · unfold F.OptFinite F.Optimal F.defect; rw [a, b]; exact id
 
-theorem closedMemArithmeticAction_2 (H : LstSubgroupCondition) (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {γ : submoduleAddSubmonoid (g + r)} (p : baseVarInProof γ) {W} (h : F.ClosedImpl (detEqUniv g r) (F.isHomogeneousIdentity (co M)) W) :
-    F.ClosedImpl (detEqUniv g r) (F.isHomogeneousIdentity (co M)) {T ∈ detEqUniv g r | arithmeticActionImpl γ.1 T ∈ W} := by
+theorem closedMemArithmeticAction_2 (H : LstSubgroupCondition) (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {γ : submoduleAddSubmonoid (g + r)} (p : baseVarInProof γ) {W} (h : F.ClosedImpl (upperLeftSiegelDomain g r) (F.isHomogeneousIdentity (co M)) W) :
+    F.ClosedImpl (upperLeftSiegelDomain g r) (F.isHomogeneousIdentity (co M)) {T ∈ upperLeftSiegelDomain g r | arithmeticActionImpl γ.1 T ∈ W} := by
   obtain ⟨e, e0, finsuppAntidiagIffDegree⟩ := submoduleInProof_8.mono
   obtain ⟨π, ζ, -, -, k⟩ := finsuppAntidiagIffDegree γ p
   refine closedMembership (fun T t => H.aevalMemO p t) (fun x => ζ (x.1, (π x.1).symm x.2)) (fun x => (x.1, (π x.1).symm x.2))
@@ -27,8 +27,8 @@ theorem closedMemArithmeticAction_2 (H : LstSubgroupCondition) (submoduleInProof
   simpa [mul_assoc] using s2 (x.1, (π x.1).symm x.2)
 
 theorem closedGtArithmeticAction (H : LstSubgroupCondition) (b1Impl : B1Impl) (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) (hM : 0 < M) {N : ℕ} (natDegreeBound : N ∣ M) {γ : submoduleAddSubmonoid (g + r)} (p : baseVarInProof γ)
-    {W} (h : F.ClosedImpl (detEqUniv g r) (F.isHomogeneousIdentity (co M)) W) :
-    F.ClosedImpl (detEqUniv g r) (F.isHomogeneousIdentity fun T => co M (aevalEqPolynomial_2 (N : ℚ)⁻¹ T)) {T ∈ detEqUniv g r | aevalEqPolynomial_2 (N : ℚ)⁻¹ (arithmeticActionImpl γ.1 T) ∈ W} := by
+    {W} (h : F.ClosedImpl (upperLeftSiegelDomain g r) (F.isHomogeneousIdentity (co M)) W) :
+    F.ClosedImpl (upperLeftSiegelDomain g r) (F.isHomogeneousIdentity fun T => co M (aevalEqPolynomial_2 (N : ℚ)⁻¹ T)) {T ∈ upperLeftSiegelDomain g r | aevalEqPolynomial_2 (N : ℚ)⁻¹ (arithmeticActionImpl γ.1 T) ∈ W} := by
   obtain ⟨γ₀, b, κ, d⟩ := H.mulEqSubring p
   obtain ⟨δ, e⟩ := H.intermediateFieldEqTrdeg γ₀ (0 : subringInProof_9 g r ℤ) (c := 0) isSymm_zero fun i j => ⟨0, by simp [matrixInProof_81]⟩
   obtain ⟨L, rfl⟩ := natDegreeBound
@@ -73,8 +73,8 @@ theorem closedGtArithmeticAction (H : LstSubgroupCondition) (b1Impl : B1Impl) (s
   rw [H.arithmeticActionIdentity_132 _ d hτ v hs, mulIdentity_574, H.mulMembershipEqToR hτ _ (hs.smul _) e, (z _).1, (z v).2, add_zero, add_zero,
     H.subIsSymmEq a2 _ (hs.smul _), H.morGtEqV a2 _ (hs.smul _), H.sIdentity_12 a2 _ (hs.smul _), mvPolynomialPolynomial_2, mvPolynomialPolynomial_2, t1, Matrix.one_mul]
 
-theorem subgroupIdentity_3 (H : LstSubgroupCondition) (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {σ : Pt (g + r) → Pt (g + r)} {D} (m : ∀ T ∈ D, σ T ∈ detEqUniv g r) :
-    up (detEqUniv g r) (co M) σ D = fixedFieldMemIcc (subgroupInProof_5 g r M) (σ '' D) := by
+theorem subgroupIdentity_3 (H : LstSubgroupCondition) (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {σ : Pt (g + r) → Pt (g + r)} {D} (m : ∀ T ∈ D, σ T ∈ upperLeftSiegelDomain g r) :
+    up (upperLeftSiegelDomain g r) (co M) σ D = fixedFieldMemIcc (subgroupInProof_5 g r M) (σ '' D) := by
   ext T; constructor
   · rintro ⟨t, p, hp, e⟩
     obtain ⟨γ, a, b⟩ := submoduleInProof_8.sep _ (m p hp) T t e
@@ -115,21 +115,21 @@ theorem pairIdentitySubmoduleMatrix_2 (pairIdentity : CoefficientNormConjData) (
   have n : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.2 inlInr_2.ne'
   have i1Impl := tIdentity_3 (g := g) (r := r) (inv_mul_cancel₀ n)
   have i2Impl := tIdentity_3 (g := g) (r := r) (mul_inv_cancel₀ n)
-  have smImpl := fun t T (h : T ∈ detEqUniv g r) => (H.pullIdentity_8 t h).1
+  have smImpl := fun t T (h : T ∈ upperLeftSiegelDomain g r) => (H.pullIdentity_8 t h).1
   have u0 : ∀ 𝔥 : Lie (g + r), detNeAlgebraMap g ⊥ ≤ 𝔥 := fun 𝔥 => LieSubalgebra.lieSpan_le.2 (by
     rintro _ ⟨S, h, rfl⟩
     rw [(Submodule.mem_bot ℚ).1 h]; simp)
-  obtain ⟨e1, e2, e3'⟩ := dimInProof_14 (X := detEqUniv g r) (𝓕 := D.isHomogeneousIdentity) (𝓕' := F.isHomogeneousIdentity (co M)) (funext fun W => propext (by
+  obtain ⟨e1, e2, e3'⟩ := dimInProof_14 (X := upperLeftSiegelDomain g r) (𝓕 := D.isHomogeneousIdentity) (𝓕' := F.isHomogeneousIdentity (co M)) (funext fun W => propext (by
     have := ((fderivGt g r M c 𝒯 G ⊥ D).2.1 ⊤).2.1 W
     rw [Subfield.coe_top] at this
     refine this.trans (and_iff_left_of_imp fun cl T t => ?_)
     rw [(((sizeInProof g r).2.2 T (computableGtSub cl t)).2.2.2.2.2 ⊥ s0).2.2.2]
     rintro _ ⟨S, h, rfl⟩
     obtain rfl : S = 0 := by simpa [submoduleMatrix_6] using h
-    simpa [distBound_6] using t)) D.subMembershipSubalgebra
-  have natDegreeEqQ : ∀ δ ∈ subgroupInProof_5 g r M, ∃ γ ∈ Γ, ∀ T ∈ detEqUniv g r, aevalEqPolynomial_2 (N : ℚ)⁻¹ (arithmeticActionImpl γ.1 T) = arithmeticActionImpl δ.1 (aevalEqPolynomial_2 (N : ℚ)⁻¹ T) := by
+    simpa [lowerRightBlock] using t)) D.subMembershipSubalgebra
+  have natDegreeEqQ : ∀ δ ∈ subgroupInProof_5 g r M, ∃ γ ∈ Γ, ∀ T ∈ upperLeftSiegelDomain g r, aevalEqPolynomial_2 (N : ℚ)⁻¹ (arithmeticActionImpl γ.1 T) = arithmeticActionImpl δ.1 (aevalEqPolynomial_2 (N : ℚ)⁻¹ T) := by
     have k : ∀ δ : submoduleAddSubmonoid (g + r), baseVarInProof δ → CoreCondition (2 * M) (coeffMembership δ.1) 1 →
-        ∃ γ ∈ Γ, ∀ T ∈ detEqUniv g r, aevalEqPolynomial_2 (N : ℚ)⁻¹ (arithmeticActionImpl γ.1 T) = arithmeticActionImpl δ.1 (aevalEqPolynomial_2 (N : ℚ)⁻¹ T) := fun δ p h => by
+        ∃ γ ∈ Γ, ∀ T ∈ upperLeftSiegelDomain g r, aevalEqPolynomial_2 (N : ℚ)⁻¹ (arithmeticActionImpl γ.1 T) = arithmeticActionImpl δ.1 (aevalEqPolynomial_2 (N : ℚ)⁻¹ T) := fun δ p h => by
       obtain ⟨γ₀, b, κ, d⟩ := H.mulEqSubring p
       obtain ⟨γ, e, k⟩ := H.lift N d
       exact ⟨γ, hN γ e.baseVarInProof_4 (k (colIdentityMemValuationSubring.coreCondition (natDegreeBound.mul_left 2) (H.coeffMembershipEqToBlocks d ▸ h))), fun T t => H.integralIdentityIdentity_2 inlInr_2 d e t⟩
@@ -150,7 +150,7 @@ theorem pairIdentitySubmoduleMatrix_2 (pairIdentity : CoefficientNormConjData) (
     obtain ⟨S, dualInProof_2, residueEqZero⟩ := submoduleZModEqAlg (g := g) (r := r) (N * N) (Nat.mul_pos inlInr_2 inlInr_2) baseVarInProof
     obtain ⟨S', rp'⟩ := submoduleInProof_8.fin
     have : ∀ δ : submoduleAddSubmonoid (g + r), ∃ γ : submoduleAddSubmonoid (g + r), baseVarInProof δ → baseVarInProof γ ∧
-        ∀ T ∈ detEqUniv g r, aevalEqPolynomial_2 (N : ℚ)⁻¹ (arithmeticActionImpl γ.1 T) = arithmeticActionImpl δ.1 (aevalEqPolynomial_2 (N : ℚ)⁻¹ T) := fun δ => by
+        ∀ T ∈ upperLeftSiegelDomain g r, aevalEqPolynomial_2 (N : ℚ)⁻¹ (arithmeticActionImpl γ.1 T) = arithmeticActionImpl δ.1 (aevalEqPolynomial_2 (N : ℚ)⁻¹ T) := fun δ => by
       by_cases p : baseVarInProof δ
       · obtain ⟨γ₀, b, κ, d⟩ := H.mulEqSubring p
         obtain ⟨γ, e, -⟩ := H.lift N d
@@ -172,7 +172,7 @@ theorem pairIdentitySubmoduleMatrix_2 (pairIdentity : CoefficientNormConjData) (
     rwa [H.addMemIsUnitNonsingInvIff p (baseVarInProof.fderivIdentity y) (smImpl _ T t), this, (H.isAlgebraicValuation y (smImpl _ _ t1)).2, ← H.addMemIsUnitNonsingInvIff valuationLtOne_3 (baseVarInProof.fderivIdentity (hu δ' y).1) t] at q
   obtain ⟨e, e0, mvPolynomialAddBound⟩ := wt H pairIdentity.conjInProof_15 G.maxIdentity (θ := fun T => co M (aevalEqPolynomial_2 (N : ℚ)⁻¹ T)) fun T t x => by
     rw [spanBoundIdentity b1Impl (smImpl _ T t), (H.pullIdentity_8 _ t).2.1]
-  have s1 : ∀ S', D.subMembershipSubalgebra S' ↔ ∃ Y ∈ {Y | ∃ 𝔥 T, IntegralIdentityLogCondition 𝔥 T ∧ Y = submoduleSubmodule 𝔥 T}, S' = up (detEqUniv g r) (co M) (aevalEqPolynomial_2 (N : ℚ)⁻¹) Y := by
+  have s1 : ∀ S', D.subMembershipSubalgebra S' ↔ ∃ Y ∈ {Y | ∃ 𝔥 T, IntegralIdentityLogCondition 𝔥 T ∧ Y = submoduleSubmodule 𝔥 T}, S' = up (upperLeftSiegelDomain g r) (co M) (aevalEqPolynomial_2 (N : ℚ)⁻¹) Y := by
     intro S'
     constructor
     · rintro ⟨𝔥, T, a, -, rfl⟩

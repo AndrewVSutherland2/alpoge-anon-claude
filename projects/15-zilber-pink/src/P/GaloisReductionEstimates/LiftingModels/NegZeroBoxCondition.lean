@@ -109,26 +109,26 @@ theorem WeightedProjectiveModel.finsuppIdentity_11 {M : FiniteMassSubmoduleSyste
       (show B.F (γ' - γ) b ∈ K' from (k' _ 1 hδ).1)]
 
 private theorem aevalNeIdeal {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {n n' x y : X}
-    (h : n ⊞₂ n' = 0) (hx : RadialMetricAction.IdealIndRenameBindData n n' x) (hy : RadialMetricAction.IdealIndRenameBindData n n' y) (hx0 : conePairing n x = 0)
+    (h : n ⊞₂ n' = 0) (hx : RadialMetricAction.ConePairingsCancelAt n n' x) (hy : RadialMetricAction.ConePairingsCancelAt n n' y) (hx0 : conePairing n x = 0)
     (hy0 : conePairing n y = 0) (a b : ℝ≥0) :
     conePairing (a • n ⊞₂ x) (b • n ⊞₂ y) = a * b * conePairing n n + conePairing x y ∧
       (a • n ⊞₂ x) ⊞₂ (b • n ⊞₂ y) = (a + b) • n ⊞₂ (x ⊞₂ y) := by
   have hn := matrixIdentitySmul h
   have monoDep := ((hn.smul a).box h hx).stepCondition b
   refine ⟨?_, ?_⟩
-  · rw [boxMidIdentityEq (b • n), IdealIndRenameBindData.matrixBound (valueEqZero_12 h b) (hy.stepCondition b) monoDep, matrixIdentity _ y,
+  · rw [boxMidIdentityEq (b • n), ConePairingsCancelAt.matrixBound (valueEqZero_12 h b) (hy.stepCondition b) monoDep, matrixIdentity _ y,
       matrixIdentity _ (b • n), boxMidIdentityEq (a • n),
-      IdealIndRenameBindData.matrixBound (valueEqZero_12 h a) (hx.stepCondition a) (hy.stepCondition a),
-      IdealIndRenameBindData.matrixBound (valueEqZero_12 h a) (hx.stepCondition a) ((hn.smul b).stepCondition a)]
+      ConePairingsCancelAt.matrixBound (valueEqZero_12 h a) (hx.stepCondition a) (hy.stepCondition a),
+      ConePairingsCancelAt.matrixBound (valueEqZero_12 h a) (hx.stepCondition a) ((hn.smul b).stepCondition a)]
     simp only [matrixIdentity_4, matrixIdentity_2]
     rw [matrixIdentity y n, hy0, hx0, matrixIdentity y x]
     ring
-  · rw [boxMidIdentityEq (b • n) y, ← IdealIndRenameBindData.elimInProof (valueEqZero_12 h b) monoDep (hy.stepCondition b), boxMidIdentityEq (a • n) x,
-      boxMidIdentityEq (x ⊞₂ a • n) y, ← IdealIndRenameBindData.elimInProof (valueEqZero_12 h a) (hy.stepCondition a) (hx.stepCondition a),
-      (IdealIndRenameBindData.addIdentity_25 h (hy.box h hx) a b).1, boxMidIdentityEq (y ⊞₂ x), boxMidIdentityEq y x]
+  · rw [boxMidIdentityEq (b • n) y, ← ConePairingsCancelAt.elimInProof (valueEqZero_12 h b) monoDep (hy.stepCondition b), boxMidIdentityEq (a • n) x,
+      boxMidIdentityEq (x ⊞₂ a • n) y, ← ConePairingsCancelAt.elimInProof (valueEqZero_12 h a) (hy.stepCondition a) (hx.stepCondition a),
+      (ConePairingsCancelAt.addIdentity_25 h (hy.box h hx) a b).1, boxMidIdentityEq (y ⊞₂ x), boxMidIdentityEq y x]
 
 private theorem hyEq_2 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {n n' x y : X}
-    (h : n ⊞₂ n' = 0) (hx : RadialMetricAction.IdealIndRenameBindData n n' x) (hy : RadialMetricAction.IdealIndRenameBindData n n' y) (hx0 : conePairing n x = 0)
+    (h : n ⊞₂ n' = 0) (hx : RadialMetricAction.ConePairingsCancelAt n n' x) (hy : RadialMetricAction.ConePairingsCancelAt n n' y) (hx0 : conePairing n x = 0)
     (hy0 : conePairing n y = 0) (a : ℝ≥0) : (a • n ⊞₂ x) ⊞₂ y = a • n ⊞₂ (x ⊞₂ y) := by
   simpa [RadialMetricAction.valueEqZero_3] using (aevalNeIdeal h hx hy hx0 hy0 a 0).2
 
@@ -137,7 +137,7 @@ namespace LiftingModel
 variable [W.IsDense] (O : LiftingModel D η l G) (h : IsAdmissibleWindow p η l) (hG : IsGoodRule D η l j G) {g : stableGLModPow p j}
 
 def NegZeroBoxCondition (g : stableGLModPow p j) (y : O.T.N.F) : Prop :=
-  ∀ i, RadialMetricAction.IdealIndRenameBindData (O.G' (column g i)) (O.lowRange g i) y ∧ conePairing (O.G' (column g i)) y = 0
+  ∀ i, RadialMetricAction.ConePairingsCancelAt (O.G' (column g i)) (O.lowRange g i) y ∧ conePairing (O.G' (column g i)) y = 0
 
 omit [W.IsDense] in
 theorem huMatrixEq (c : ℝ≥0) (u : W.M.F) : O.embed (c • u) = c • O.embed u := O.T.huMatrixEq c u
@@ -181,7 +181,7 @@ theorem matrixEqMul_17 (g : stableGLModPow p j) (i : ℕ) : conePairing (O.G' (c
   rw [matrixEqPow, O.matrixIdentityEq_2, ← matrixEqPow, matrixEqMul_25 h hG (submoduleZModFinrankIdentity_7 g i)]
 
 private theorem finrankIdentityEqZero_4 {g : stableGLModPow p j} {k i : ℕ} (hk : k ≠ i) :
-    RadialMetricAction.IdealIndRenameBindData (O.G' (column g i)) (O.lowRange g i) (O.G' (column g k)) ∧
+    RadialMetricAction.ConePairingsCancelAt (O.G' (column g i)) (O.lowRange g i) (O.G' (column g k)) ∧
       conePairing (O.G' (column g i)) (O.G' (column g k)) = 0 := by
   obtain ⟨topInProof, off⟩ := O.finrankIdentityEqZero h hG g i
   obtain ⟨mvPolynomialIff, e⟩ := off _ ((hG.matrixGtIndicatorBase h j.le_succ).1.eqv.submoduleZModFinrankIdentity_8 g hk.symm)
@@ -191,15 +191,15 @@ theorem subgroupZModEvalIff (g : stableGLModPow p j) {γ} (hγ : IsBoundedWeight
   intro i
   obtain ⟨topInProof, -⟩ := O.finrankIdentityEqZero h hG g i
   obtain ⟨k, e⟩ := O.finrankIdentityEqZero_2 h hG hγ g i hd
-  have par : RadialMetricAction.IdealIndRenameBindData _ _ _ := (topInProof.sEqStep _).1 k
-  exact ⟨par, by rw [RadialMetricAction.IdealIndRenameBindData, matrixIdentity _ (O.lowRange g i), e, add_zero] at par; rwa [matrixIdentity]⟩
+  have par : RadialMetricAction.ConePairingsCancelAt _ _ _ := (topInProof.sEqStep _).1 k
+  exact ⟨par, by rw [RadialMetricAction.ConePairingsCancelAt, matrixIdentity _ (O.lowRange g i), e, add_zero] at par; rwa [matrixIdentity]⟩
 
 theorem evalIffSmul_7 (g : stableGLModPow p j) : SmulBoxSpanDisjointUnionRightData {y | O.NegZeroBoxCondition g y} := by
   have topInProof := O.finrankIdentityLowRange_2 h hG g
   exact ⟨fun i => ⟨evalIff_2 _ _, matrixEqZero _⟩,
     fun c y hy i => ⟨(hy i).1.smul c, by rw [matrixIdentity_2, (hy i).2, mul_zero]⟩,
     fun y hy y' hy' i => ⟨(hy i).1.box (topInProof i) (hy' i).1, by
-      rw [IdealIndRenameBindData.matrixIdentity_15 (topInProof i) (hy i).1 (hy' i).1, (hy i).2, (hy' i).2, add_zero]⟩⟩
+      rw [ConePairingsCancelAt.matrixIdentity_15 (topInProof i) (hy i).1 (hy' i).1, (hy i).2, (hy' i).2, add_zero]⟩⟩
 
 theorem finrankIdentityMatrix {y y' : O.T.N.F} (hy : O.NegZeroBoxCondition g y) (hy' : O.NegZeroBoxCondition g y') (a b a' b' : ℝ≥0) :
     let x := a • O.G' (column g 0) ⊞₂ b • O.G' (column g 1)
@@ -211,10 +211,10 @@ theorem finrankIdentityMatrix {y y' : O.T.N.F} (hy : O.NegZeroBoxCondition g y) 
   have q := O.finrankIdentityEqZero_4 h hG (g := g) one_ne_zero
   have z : ∀ c : ℝ≥0, conePairing (O.G' (column g 0)) (c • O.G' (column g 1)) = 0 := fun c => by
     rw [matrixIdentity_2, q.2, mul_zero]
-  have P : ∀ c {w}, RadialMetricAction.IdealIndRenameBindData (O.G' (column g 0)) (O.lowRange g 0) w → conePairing (O.G' (column g 0)) w = 0 →
-      RadialMetricAction.IdealIndRenameBindData (O.G' (column g 0)) (O.lowRange g 0) (c • O.G' (column g 1) ⊞₂ w) ∧
+  have P : ∀ c {w}, RadialMetricAction.ConePairingsCancelAt (O.G' (column g 0)) (O.lowRange g 0) w → conePairing (O.G' (column g 0)) w = 0 →
+      RadialMetricAction.ConePairingsCancelAt (O.G' (column g 0)) (O.lowRange g 0) (c • O.G' (column g 1) ⊞₂ w) ∧
         conePairing (O.G' (column g 0)) (c • O.G' (column g 1) ⊞₂ w) = 0 := fun c w hw hw0 =>
-    ⟨(q.1.smul c).box finiteIndexInProof_14 hw, by rw [IdealIndRenameBindData.matrixIdentity_15 finiteIndexInProof_14 (q.1.smul c) hw, z, hw0, add_zero]⟩
+    ⟨(q.1.smul c).box finiteIndexInProof_14 hw, by rw [ConePairingsCancelAt.matrixIdentity_15 finiteIndexInProof_14 (q.1.smul c) hw, z, hw0, add_zero]⟩
   have Y := P b (hy 0).1 (hy 0).2
   have Y' := P b' (hy' 0).1 (hy' 0).2
   have l₀ := aevalNeIdeal finiteIndexInProof_14 Y.1 Y'.1 Y.2 Y'.2 a a'
@@ -224,7 +224,7 @@ theorem finrankIdentityMatrix {y y' : O.T.N.F} (hy : O.NegZeroBoxCondition g y) 
     hyEq_2 finiteIndexInProof_14 (q.1.smul b') (hy' 0).1 (z b') (hy' 0).2]
   refine ⟨by rw [l₀.1, l₁.1, lx.1, matrixIdentity_4, matrixIdentity_2]; ring, ?_⟩
   rw [l₀.2, l₁.2, lx.2, addIdentity_5, hyEq_2 finiteIndexInProof_14 (q.1.smul _) ((hy 0).1.box finiteIndexInProof_14 (hy' 0).1) (z _)
-    (by rw [IdealIndRenameBindData.matrixIdentity_15 finiteIndexInProof_14 (hy 0).1 (hy' 0).1, (hy 0).2, (hy' 0).2, add_zero])]
+    (by rw [ConePairingsCancelAt.matrixIdentity_15 finiteIndexInProof_14 (hy 0).1 (hy' 0).1, (hy 0).2, (hy' 0).2, add_zero])]
 
 theorem matrixIdentity_230 {y y' : O.T.N.F} (hy : O.NegZeroBoxCondition g y) (hy' : O.NegZeroBoxCondition g y') (a a' : ℝ≥0) :
     conePairing (a • O.G' (column g 0) ⊞₂ y) (a' • O.G' (column g 0) ⊞₂ y') = a * a' * (j * windowMass η) + conePairing y y' ∧

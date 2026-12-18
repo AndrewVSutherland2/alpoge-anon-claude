@@ -89,14 +89,14 @@ private lemma diffEqV (C : RankTwistDiffVertexData ι B) (j : ℕ) {d : ℤ}
   refine Finset.sum_congr rfl fun l _ ↦ ?_
   rcases eq_or_ne (C.diff (j + 1) k l) 0 with h0 | h0
   · simp [h0]
-  obtain ⟨n, hn, existsDenCast⟩ := C.homogeneous (j + 1) k l h0
+  obtain ⟨n, hn, argumentInProof_398⟩ := C.homogeneous (j + 1) k l h0
   replace hn : (n : ℤ) = C.twist (j + 2) l - C.twist (j + 1) k := hn
   rcases lt_or_ge (d - C.twist (j + 1) k).toNat n with hlt | hle
   · have hl : ¬0 ≤ d - C.twist (j + 2) l := by omega
-    rw [homogeneousComponentEqZero_2 existsDenCast hlt]
+    rw [homogeneousComponentEqZero_2 argumentInProof_398 hlt]
     simp only [u', hl, ↓reduceIte, mul_zero]
   · have hl : 0 ≤ d - C.twist (j + 2) l := by omega
-    rw [homogeneousComponentIdentity_23 existsDenCast hle]
+    rw [homogeneousComponentIdentity_23 argumentInProof_398 hle]
     simp only [u', hl, ↓reduceIte]
     congr 3
     omega

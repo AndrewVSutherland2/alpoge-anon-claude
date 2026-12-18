@@ -97,7 +97,7 @@ private theorem IsAdmissibleSubringCondition.distIdentity_188 {I I' : Finset Mix
   have double := hJImpl.distIdentity_86 h r hx (hx.evalIff (ξ := (2 : ℝ≥0)) (by norm_num)) hx' PartitionPath.aevalIff_6 hd
   have matrixInProof_15 := hJImpl.distIdentity_86 h r hx PartitionPath.aevalIff_6 PartitionPath.aevalIff_6 hx' hd
   have mvPolynomialEqLam : dist (F x) ((2 : ℝ≥0) • F x) = dist (F x) 0 := by
-    simpa [show (1 : ℝ) - 2 = -1 by norm_num] using RadialMetricAction.dist_smul_smul_eq_abs_sub 1 2 (F x)
+    simpa [show (1 : ℝ) - 2 = -1 by norm_num] using RadialMetricAction.dist_smul_smul_eq_abs_sub_mul 1 2 (F x)
   rw [PartitionPath.aevalIffEqX, r.evalIffEqScaleRoots aevalIffImpMap h ⟨I, hx⟩ two_ne_zero, mvPolynomialEqLam, r.zero] at double
   rw [PartitionPath.aevalIffEqX, PartitionPath.add_comm', PartitionPath.aevalIffEqX, r.zero, dist_comm 0] at matrixInProof_15
   exact (sq_eq_sq₀ dist_nonneg dist_nonneg).1 (double.trans matrixInProof_15.symm)

@@ -224,7 +224,7 @@ theorem subringLogMax : DiscrBoundLinearInHeight := by
   have hC := logBound_5 hE1 hEImpl hN hK1 hK2 hdle
   have subfieldInvFun : (((card σ + r) ^ card σ * G (G (a + 2 ^ β)) * (1 + r * G (2 ^ β)) * d : ℕ) : ℝ) ≤
       (arithmeticInProof_35 a β : ℝ) := by exact_mod_cast hC
-  have differentiableOnEqExp : 0 ≤ Real.log |(discr F : ℝ)| := Real.log_nonneg (by
+  have argumentInProof_397 : 0 ≤ Real.log |(discr F : ℝ)| := Real.log_nonneg (by
     have h1 : (1 : ℤ) ≤ |discr F| := Int.one_le_abs (discr_ne_zero F)
     have h2 : ((1 : ℤ) : ℝ) ≤ ((|discr F| : ℤ) : ℝ) := Int.cast_le.mpr h1
     simpa using h2)

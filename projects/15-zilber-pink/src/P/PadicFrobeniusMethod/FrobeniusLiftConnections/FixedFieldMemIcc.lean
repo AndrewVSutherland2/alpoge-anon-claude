@@ -52,13 +52,13 @@ theorem ofRealIdentity_13 : SubMembershipFrameCondition := fun D C => have X := 
       have := congrFun ((f.2.2.1 (Rat.castHom ℂ ∘ (α *ᵥ x) - Rat.castHom ℂ ∘ (β *ᵥ x))).1 (by
         rw [m, m, mulVec_sub, mulVec_mulVec, mulVec_mulVec, show E * idealEqFinrank α = E * idealEqFinrank β from q, sub_self]) y c) i
       simpa [Dt.ofRealIdentity_2, ad, mulVec, dotProduct, Matrix.sum_apply, comapIdentity, isAdicCompleteIdeal, w] using this)
-    have k : ∀ {d α}, DenEqvCondition D D d α → FixesCentralizer D α → (α *ᵥ x) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ w = x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ w := fun {_ α} h t => by
+    have k : ∀ {d α}, DenEqvCondition D D d α → FixesCentralizer D α → (α *ᵥ x) ⬝ᵥ killingMatrix D.L ℚ *ᵥ w = x ⬝ᵥ killingMatrix D.L ℚ *ᵥ w := fun {_ α} h t => by
       conv_lhs => rw [← t w z, ← vecMul_transpose α x, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, L.MvPolynomialIsHomogeneousCondition.isKillingDistinct h.2.1.1 (mulEqOne_3 h)]
-    have o : w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ w = 0 := (sub_dotProduct _ _ _).trans (sub_eq_zero.2 ((k h t).trans (k h' t').symm))
+    have o : w ⬝ᵥ killingMatrix D.L ℚ *ᵥ w = 0 := (sub_dotProduct _ _ _).trans (sub_eq_zero.2 ((k h t).trans (k h' t').symm))
     have := D.mem.2.dotProduct_mulVec_pos (x := isAdicCompleteIdeal w) fun c => n (funext fun i => Rat.cast_eq_zero.1 (congrFun c i))
     rw [neg_mulVec, ← mulVec_mulVec, add_mulVec, smul_mulVec, sq, ← mulVec_mulVec, z _ X, mulVec_zero, smul_zero, add_zero, one_mulVec,
       dotProduct_neg, neg_pos] at this
-    exact this.ne (by simpa [mulVec, dotProduct, isKillingDistinct, isAdicCompleteIdeal] using congrArg (Rat.cast : ℚ → ℝ) o))⟩
+    exact this.ne (by simpa [mulVec, dotProduct, killingMatrix, isAdicCompleteIdeal] using congrArg (Rat.cast : ℚ → ℝ) o))⟩
 theorem subMembershipArithmeticAction : ValuationSubringSubMembership := fun D C p v α y X γ g h σ y' u f m M j c => by
   have x : ∀ γ ∈ D.subMembership 3, ∀ y ∈ D.X, arithmeticAction γ y ∈ D.X := fun γ g y X => arithmeticActionMulIdentity γ y ▸ (subMembershipAddIff g).2.1.2 y X
   obtain ⟨γ₁, g₁, a, ⟨k, A, b⟩, o⟩ := h σ y' _ f (C.mul _ _ _ _ _ _ _ (subalgebraIdentity_2 (inv_mem g) (x γ g y X)) ((arithmeticActionIdentity_2 γ y).symm ▸ m)) M j c

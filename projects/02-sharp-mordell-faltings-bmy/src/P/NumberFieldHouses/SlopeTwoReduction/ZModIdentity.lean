@@ -86,7 +86,7 @@ theorem exists_small_with_valuations (hP : NumberFieldIdealCondition) (hB : Elim
         _ ≤ 2 * (finrank ℚ F * (3 * θ)) := by
             have := valuationIdentityLeLog h0 S
             nlinarith
-    have differentiableOnEqExp := logLeFinrank_11 (F := F)
+    have argumentInProof_397 := logLeFinrank_11 (F := F)
     have hWleImpl : W / finrank ℚ F ≤ 6 * θ + 2 * cfInProof F := by
       rw [div_le_iff₀ hd, ← hW]
       nlinarith
@@ -123,7 +123,7 @@ theorem logBound_8 (hP : NumberFieldIdealCondition) (hB : ElimInrCondition x θ 
         valuationIdentity v (![a, b, a + b] f.fieldIdentity - A * ![b, a, a] f.fieldIdentity) ≤ valuationIdentity v (![b, a, a] f.fieldIdentity) + multiplicityAsIdeal v + 1 := by
   have hθ := valueNonneg_50 hB
   obtain ⟨-, h0⟩ := hB.eq
-  obtain ⟨hAlgebraMapNeZero, hValueNeZero_41, hPosLog_2, hFieldIdentity_13, -⟩ := addNeHeightOneSpectrum hB f.fieldIdentity
+  obtain ⟨argumentInProof_405, hValueNeZero_41, hPosLog_2, hFieldIdentity_13, -⟩ := addNeHeightOneSpectrum hB f.fieldIdentity
   rcases S.eq_empty_or_nonempty with hS0 | ⟨v0, hv0Impl⟩
   · subst hS0
     refine ⟨0, by rwa [zero_mul, sub_zero], by rw [zero_mul, sub_zero]; linarith, by rw [valueEqZero_33]; linarith,
@@ -136,7 +136,7 @@ theorem logBound_8 (hP : NumberFieldIdealCondition) (hB : ElimInrCondition x θ 
       c - z ^ N ∈ v.asIdeal ^ (multiplicityAsIdeal v + 1)) ∧ ![a, b, a + b] f.fieldIdentity - c * ![b, a, a] f.fieldIdentity ≠ 0 ∧
       valuationIdentity v (![b, a, a] f.fieldIdentity) + 1 ≤ valuationIdentity v (![a, b, a + b] f.fieldIdentity - c * ![b, a, a] f.fieldIdentity) ∧
       valuationIdentity v (![a, b, a + b] f.fieldIdentity - c * ![b, a, a] f.fieldIdentity) ≤ valuationIdentity v (![b, a, a] f.fieldIdentity) + multiplicityAsIdeal v + 1 :=
-    fun v hvImpl => asIdealNeValuationIdentity v (multiplicityAsIdeal v) hAlgebraMapNeZero hValueNeZero_41 (hloc v hvImpl)
+    fun v hvImpl => asIdealNeValuationIdentity v (multiplicityAsIdeal v) argumentInProof_405 hValueNeZero_41 (hloc v hvImpl)
   choose! c absNormEqZeroIff hcneImpl hc1 hc2Impl using hex
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have hByIdentity_16 := (Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F).1
@@ -178,7 +178,7 @@ theorem logBound_8 (hP : NumberFieldIdealCondition) (hB : ElimInrCondition x θ 
     have h4 : 1 ≤ valuationIdentity v (a * b * (a + b)) := (orderIffIdeal v h0 1).1 (by rw [pow_one]; exact (hS v hvImpl).1)
     omega
   beta_reduce at hsum
-  have differentiableOnEqExp := logLeFinrank_11 (F := F)
+  have argumentInProof_397 := logLeFinrank_11 (F := F)
   have hWleImpl : W / finrank ℚ F ≤ 6 * θ + 2 * cfInProof F := by
     rw [div_le_iff₀ hd, ← hW]
     nlinarith
@@ -368,7 +368,7 @@ theorem zModIdentity_25 (hR : ArithmeticAllDegreesFormCondition_7) (hT : Kaehler
         (f.shift = true → valuationIdentity v (![b, a, a] f.fieldIdentity) + 1 ≤ valuationIdentity v L ∧
           valuationIdentity v L ≤ valuationIdentity v (![b, a, a] f.fieldIdentity) + multiplicityAsIdeal v + 1) := by
   have hθ := valueNonneg_50 hB
-  obtain ⟨hAlgebraMapNeZero, hValueNeZero_41, hPosLog_2, hFieldIdentity_13, -⟩ := addNeHeightOneSpectrum hB f.fieldIdentity
+  obtain ⟨argumentInProof_405, hValueNeZero_41, hPosLog_2, hFieldIdentity_13, -⟩ := addNeHeightOneSpectrum hB f.fieldIdentity
   obtain ⟨π, hπ, hMulBound_43, hAbsNormEqZeroIff_2, hAbsNormEqZeroIff_3⟩ := exists_small_with_valuations hP hB hS
   obtain ⟨A, hA0Impl, hIndexNeSubgroup, linearMapFstAdd, sAImpl, specInProof, basisInProof_18⟩ : ∃ A : 𝓞 F, (f.shift = false → A = 0) ∧
       (if f.shift then ![a, b, a + b] f.fieldIdentity - A * ![b, a, a] f.fieldIdentity else ![a, b, a + b] f.fieldIdentity) ≠ 0 ∧
@@ -379,7 +379,7 @@ theorem zModIdentity_25 (hR : ArithmeticAllDegreesFormCondition_7) (hT : Kaehler
         valuationIdentity v (if f.shift then ![a, b, a + b] f.fieldIdentity - A * ![b, a, a] f.fieldIdentity else ![a, b, a + b] f.fieldIdentity) ≤
           valuationIdentity v (![b, a, a] f.fieldIdentity) + multiplicityAsIdeal v + 1 := by
     cases hs : f.shift
-    · refine ⟨0, fun _ => rfl, by simpa using hAlgebraMapNeZero, by simpa using hPosLog_2, by rw [valueEqZero_33]; linarith,
+    · refine ⟨0, fun _ => rfl, by simpa using argumentInProof_405, by simpa using hPosLog_2, by rw [valueEqZero_33]; linarith,
         by simpa using (hR (𝓞 F) 2).1 0, fun _ _ h => absurd h (by simp)⟩
     · obtain ⟨A, h1, h2, h3, h4, h5⟩ := logBound_8 hP hB hS hs
       refine ⟨A, fun h => absurd h (by simp), by simpa using h1, by simpa using h2, h3, ?_,

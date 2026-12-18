@@ -223,11 +223,11 @@ lemma rangeEqIdeal (hBf : IndependentGeneratorDimensionData) (inclInProof_2 : Mo
     exact hd.1 (((hEqInProof_38 M Γ P₀ T B hB P hP W hWP hW).2 Q A' hg hd).1 hb)
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible M.O
   have hIsLocalRingIdentity_2 : π ∈ maximalIdeal M.O := (mem_maximalIdeal _).2 hπ.not_isUnit
-  have hValueNeZero : algebraMap M.O M.F π ≠ 0 := by
+  have argumentInProof_428 : algebraMap M.O M.F π ≠ 0 := by
     rw [Ne, ← map_zero (algebraMap M.O M.F), (IsFractionRing.injective M.O M.F).eq_iff]
     exact hπ.ne_zero
   have hinv : algebraMap M.F M.K (algebraMap M.O M.F π)⁻¹ * algebraMap M.O M.K π = 1 := by
-    rw [IsScalarTower.algebraMap_apply M.O M.F M.K, ← map_mul, inv_mul_cancel₀ hValueNeZero, map_one]
+    rw [IsScalarTower.algebraMap_apply M.O M.F M.K, ← map_mul, inv_mul_cancel₀ argumentInProof_428, map_one]
   have hSMemO : ∀ (r : M.O) (x : A), ((r • x : A) : M.K) = algebraMap M.O M.K r * x := fun r x => by
     rw [← Algebra.smul_def]; rfl
   have hsF : ∀ (r : M.F) (x : A), ((r • x : A) : M.K) = algebraMap M.F M.K r * x := fun r x => by

@@ -73,12 +73,12 @@ def AbsoluteValueUpdateCondition : Prop := ∀ (F Ξ : Type) [Field F] [Fintype 
 def LiftCondition_25 : Prop := ∀ G G', Lift G G' → CharZeroAlgebraicIndependent G'
 def LiftCondition_7 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → PolynomialCardCondition G'
 def LiftCondition_67 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → FamAlgOfSizeCondition_2 G'
-def LiftCondition_106 : Prop := CharZeroValuationSubringCondition_2 → ValuationSubringMultisetCondition → CharZeroIsAlgClosedCondition_40 → ∀ G G', ClosedConditionDimCondition 1 G G' → SizeCalculus.ModelCondition G →
+def LiftCondition_106 : Prop := CharZeroValuationSubringCondition_2 → ValuationSubringMultisetCondition → CharZeroIsAlgClosedCondition_40 → ∀ G G', JumpLift 1 G G' → SizeCalculus.ModelCondition G →
   PolynomialCardCondition G → FamAlgOfSizeCondition_2 G → IsAlgClosedValuationSubringCondition G'
 def LiftCondition_75 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → PolynomialCardCondition G → IsAlgClosedFamCondition G'
 def LiftCondition_123 : Prop := DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → PolynomialCardCondition G →
   IsAlgClosedFamCondition G → IsAlgClosedValuationSubringCondition_4 G'
-def LiftProCondition_2 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → IsAlgClosedValuationSubringCondition G → IsAlgClosedValuationSubringCondition_4 G → IsAlgClosedValuationSubringCondition_7 G'
+def LiftProCondition_2 : Prop := ∀ G G', JumpLift 1 G G' → IsAlgClosedValuationSubringCondition G → IsAlgClosedValuationSubringCondition_4 G → IsAlgClosedValuationSubringCondition_7 G'
 def LiftCondition_30 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → FamAlgOfSizeCondition G → FamValuationSubringCondition G'
 def LiftCondition_124 : Prop := DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3 → CharZeroDerivationCondition_2 → AbsoluteValueUpdateCondition →
   ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → CharZeroAlgebraicIndependent G → IsAlgClosedValuationSubringCondition_7 G → FamValuationSubringCondition G → EtaleCoordinatesDerivationCondition_6 G'

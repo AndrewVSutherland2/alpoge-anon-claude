@@ -32,12 +32,12 @@ theorem matrixIdentity_579 (l : submoduleFrame) {M : ℕ} {𝔲 : Sub r} (D : di
       ∀ y, Matrix.of (fderiv ℂ (fun w i j => β w i j) w y) ∈ evalEqCoeff (detNeAlgebraMap g 𝔲) (β w) → y = 0) :
     ∃ B : (Fin (z + u) → ℂ) → normedAddCommGroupNormedSpace_2 (g + r), ∀ w ∈ Metric.ball (0 : Fin (z + u) → ℂ) ρ, AnalyticAt ℂ B w ∧
       (IntegralIdentityLogCondition 𝔮 (Matrix.of (B w)) ∧ Matrix.of (B w) ∈ D.detLog F.AlgebraicNumbersImpl p) ∧ (∀ a, fderiv ℂ B w a = 0 → ∀ i, a i = 0) ∧
-      ∀ i, Matrix.of (fderiv ℂ B w (Pi.single (Fin.natAdd z i) 1)) = distBound_6 g ((Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 (S i))) := by
+      ∀ i, Matrix.of (fderiv ℂ B w (Pi.single (Fin.natAdd z i) 1)) = lowerRightBlock g ((Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 (S i))) := by
   let S' : Fin u → Pt r := fun i => (Real.pi * I : ℂ)⁻¹ • matrixInProof_12 (matrixInProof_4 (S i))
   let R : (Fin (z + u) → ℂ) →L[ℂ] Fin z → ℂ := ContinuousLinearMap.pi fun i => .proj (Fin.castAdd u i)
   let L : (Fin (z + u) → ℂ) →L[ℂ] normedAddCommGroupNormedSpace_2 (g + r) :=
-    ∑ i, (ContinuousLinearMap.proj (R := ℂ) (φ := fun _ => ℂ) (Fin.natAdd z i)).smulRight (fun a a' => distBound_6 g (S' i) a a')
-  have eL : ∀ w, Matrix.of (L w) = distBound_6 g (∑ i, w (Fin.natAdd z i) • S' i) := fun w => by
+    ∑ i, (ContinuousLinearMap.proj (R := ℂ) (φ := fun _ => ℂ) (Fin.natAdd z i)).smulRight (fun a a' => lowerRightBlock g (S' i) a a')
+  have eL : ∀ w, Matrix.of (L w) = lowerRightBlock g (∑ i, w (Fin.natAdd z i) • S' i) := fun w => by
     refine Eq.trans ?_ (map_sum (toFunDistBound g r) _ _).symm
     simp only [map_smul, L, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smulRight_apply]
     rfl
@@ -79,7 +79,7 @@ theorem matrixIdentity_579 (l : submoduleFrame) {M : ℕ} {𝔲 : Sub r} (D : di
     have hp : (Real.pi * I : ℂ)⁻¹ ≠ 0 := inv_ne_zero (mul_ne_zero (by exact_mod_cast Real.pi_ne_zero) I_ne_zero)
     have e5 := S2Impl (fun i => a (Fin.natAdd z i) * (Real.pi * I : ℂ)⁻¹) (by simpa only [mul_smul] using e4)
     exact Fin.addCases (fun i => congrFun e3Impl i) fun i => (mul_eq_zero.1 (e5 i)).resolve_right hp
-  · change _ = distBound_6 g (S' i)
+  · change _ = lowerRightBlock g (S' i)
     have tendstoGtAtTop : R (Pi.single (Fin.natAdd z i) 1) = 0 := funext fun a => Pi.single_eq_of_ne (castAddNeNatAdd_3 a i) _
     rw [specInProof_3 w hw, tendstoGtAtTop, map_zero, zero_add, eL, Finset.sum_eq_single i (fun a _ h => by simp [h]) (by simp)]
     simp
@@ -128,7 +128,7 @@ theorem idealIdentity_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame
   clear b1Impl b2Impl β
   have z0 := Metric.mem_ball_self (x := (0 : Fin (z + u) → ℂ)) hρ
   obtain ⟨𝒥, measurableSetInProof_35, m0⟩ := evalEqFderiv _ (mBImpl 0 z0).1.1
-  have t0 : Tendsto (fun s => Matrix.of (B s)) (𝓝 0) (𝓝[detEqUniv g r] (Matrix.of (B 0))) :=
+  have t0 : Tendsto (fun s => Matrix.of (B s)) (𝓝 0) (𝓝[upperLeftSiegelDomain g r] (Matrix.of (B 0))) :=
     tendsto_nhdsWithin_iff.2 ⟨(botGt 0 z0).continuousAt,
       Filter.mem_of_superset (Metric.ball_mem_nhds 0 hρ) fun s hs => (mBImpl s hs).1.1⟩
   obtain ⟨ρ', hLamBound_4, hb⟩ := Metric.mem_nhds_iff.1 ((t0.eventually (𝒥.op _ m0).2.2.1).and (Metric.ball_mem_nhds 0 hρ))

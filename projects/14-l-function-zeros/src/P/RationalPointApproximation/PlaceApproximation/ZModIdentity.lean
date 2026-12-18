@@ -86,7 +86,7 @@ theorem zModIdentity_3 {h : SubmoduleMaskElimMaskData L} {p : valuationSubringIn
         (PairCondition.subInProof_54 (h.detEqFromCols p)).mvPolynomialInProof_4 U.s.mvPolynomialEqAeval z₁ ((PairCondition.subInProof_54 (h.detEqFromCols p)).R U.s.mvPolynomialEqAeval (A • (u₁ ⊞₂ w₁))) -
           (PairCondition.subInProof_54 (h.detEqFromCols p)).mvPolynomialInProof_4 U.s.mvPolynomialEqAeval z₁ ((PairCondition.subInProof_54 (h.detEqFromCols p)).R U.s.mvPolynomialEqAeval (A • w₁)) := by
   obtain ⟨-, hu0, i, g, -, hdu⟩ := hyuImpl
-  have hValueEqZero_27 : u.firstMoment = 0 := hu0
+  have argumentInProof_426 : u.firstMoment = 0 := hu0
   have hExteriorPowerGt : dist u (g • (ℓ i).2) ≤ o := hdu
   obtain ⟨k, I, J, hJ0Impl, -, hkA, hKLePow⟩ := finsuppIdentity h.toExt hap g⁻¹ U.I₀
   have hku := hkA u (Set.mem_singleton u)
@@ -121,7 +121,7 @@ theorem zModIdentity_3 {h : SubmoduleMaskElimMaskData L} {p : valuationSubringIn
     σ • (inlInProof_7 h.toExt).φ (k • w), labOfApply, hfarImpl, hSigEqMulLeMulOfNonnegRight _ hLogLeZ_2, hSigEqMulLeMulOfNonnegRight _ complexInProof_8, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · show (σ • (inlInProof_7 h.toExt).φ (k • u)).firstMoment = 0
     rw [hRingHomEqBy, firstMoment_smul, firstMoment_smul, firstMoment_smul]
-    exact hValueEqZero_27
+    exact argumentInProof_426
   · show (σ • (inlInProof_7 h.toExt).φ (k • z)).firstMoment = 0
     rw [expInProof_152, firstMoment_smul, firstMoment_smul, firstMoment_smul]
     exact hz.1

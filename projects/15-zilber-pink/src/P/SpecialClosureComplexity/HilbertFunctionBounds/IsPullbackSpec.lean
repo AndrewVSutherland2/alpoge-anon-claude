@@ -29,10 +29,10 @@ theorem finsuppLapply_3 (cn : AutomorphicForms.BasisAevalIdentityCondition) (ch 
   have siImpl : W.IsStarProjectionCondition D := let ⟨_, _, _, _, _, _, _, _, d⟩ := cr; d.cut.existsMvPolynomialIdeal.1
   obtain ⟨n, c₁, ta⟩ := ta D siImpl
   obtain ⟨c₂, r, z, polynomialMvPolynomial⟩ := polynomialMvPolynomial D cr (n + D.n)
-  obtain ⟨w₀, E₀, -⟩ := (polynomialMvPolynomial D 1 ((isKillingDistinct D.L ℤ).det.natAbs + 3) 3 siImpl (by omega) ⟨⟨1, one_pos, by omega, fun i j => by
+  obtain ⟨w₀, E₀, -⟩ := (polynomialMvPolynomial D 1 ((killingMatrix D.L ℤ).det.natAbs + 3) 3 siImpl (by omega) ⟨⟨1, one_pos, by omega, fun i j => by
     rw [one_apply]; split_ifs <;> rfl⟩, rank_one.trans (Fintype.card_fin _), fun x => by simp, fun y m => Set.mem_of_eq_of_mem (nIdentity_2 y) m, by
     push_cast; omega, fun v _ => Submodule.subset_span ⟨1, v, fun _ => by simp, by simp⟩⟩ three_pos dvd_rfl (by omega)).1
-  generalize ((isKillingDistinct D.L ℤ).det.natAbs + 3 + 2) ^ c₂ = Δ at E₀
+  generalize ((killingMatrix D.L ℤ).det.natAbs + 3 + 2) ^ c₂ = Δ at E₀
   refine ⟨Δ + (3 + c₁ * 2) * D.n ^ 2 + (2 * n * w₀ + (c₁ + 3) * c₂) * W.existsFderivContDiff D ^ 2, fun y U B M₀ a d valuationBound m0 maxLeMaxRightMap => ?_⟩
   obtain ⟨D₁, ι, X, N, s, τ, s₁, n₁, toAffinePoint, sz, inlInr_2, ht, hU, ex⟩ := ta y U B a d valuationBound
   obtain rfl : U = isPullbackSpec ι τ := Submodule.ext fun v => (hU v).trans mulActionIff.symm
@@ -74,7 +74,7 @@ theorem finsuppLapply_3 (cn : AutomorphicForms.BasisAevalIdentityCondition) (ch 
   rw [show fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule ⊤ D.y₀) = D.X from Set.Subset.antisymm (by rintro _ ⟨γ, g, y, n, rfl⟩; exact addSubgroupMembership g n.1)
     fun y n => xMembership ⟨n, L.yMemSubmodule⟩] at t1 t2
   replace t2 : SiegelModularVarieties.F.dim D.X (isHomogeneousIdentity θ) D.X = W.existsFderivContDiff D := by rw [t2, Dt.minpolyIdentity, inf_eq_right.2 fun _ _ => L.yMemSubmodule]; rfl
-  obtain ⟨-, -, -, finsuppStrictBound, wd⟩ := E.pos
+  obtain ⟨-, -, -, argumentInProof_399, wd⟩ := E.pos
   refine fun k => sumDistinctLtSuccOfLe (elimInProof_5 _ _ _ θ 𝒯 _ K G _ _ (e * (w + w)) w₀ (Δ * M ^ D.n ^ 2) _ t1 (fun k f a => by_contra fun n => ?_)
     (Set.image_subset_iff.2 fun f q => re _ (subMembershipLePow M3Impl) _ (subMembershipLePow M3Impl) (ex M M0 M3Impl) _ f (u q)) (by positivity) E₀.pos.2.2.2.1
     (fun y n => ?_) k) (baseSubMembershipSubset (subMembershipLePow ⟨_, hM.trans (mul_comm _ _)⟩)) (fun x m => ⟨_, ⟨(A _ _ (L.submoduleSpanInduction a)).2,

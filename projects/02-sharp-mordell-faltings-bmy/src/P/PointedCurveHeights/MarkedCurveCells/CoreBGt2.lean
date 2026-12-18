@@ -21,10 +21,10 @@ private theorem sizeBound_2 {Q : System} {s s' : ℕ} (h : Q.CardNatAbsCondition
     ⟨hP.1.trans hs, hP.2.trans (Nat.pow_le_pow_right two_pos hs)⟩
   ⟨h.1.trans hs, fun i => ⟨b (h.2 i).1, fun S => ⟨b ((h.2 i).2 S).1, b ((h.2 i).2 S).2⟩⟩⟩
 
-private theorem bStrictBound {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b < G b :=
+private theorem bStrictBound {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b < G b :=
   lt_of_lt_of_le (by omega : b < b + 2) ((Nat.le_self_pow (by omega) _).trans (hG.2 b))
 
-private theorem powBoundInProof_189 {G : ℕ → ℕ} (hG : ValuationCondition G) {b k : ℕ} (hk : k ≤ b + 2) : (b + 2) ^ k ≤ G b :=
+private theorem powBoundInProof_189 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {b k : ℕ} (hk : k ≤ b + 2) : (b + 2) ^ k ≤ G b :=
   (Nat.pow_le_pow_right (by omega) hk).trans (hG.2 b)
 
 private theorem addLeMax {f : ℕ → ℕ} (hf : ∀ b, b < f b) (b k : ℕ) : b + k ≤ f^[k] b := by
@@ -39,18 +39,18 @@ private theorem powBoundInProof_6 {f : ℕ → ℕ} (hf : ∀ b, b < f b) {k k' 
     f^[k] b ≤ f^[k'] b :=
   Function.monotone_iterate_of_id_le (fun x => (hf x).le) h b
 
-private theorem addLeJump {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 99 ≤ jump G b := by
+private theorem addLeJump {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 99 ≤ jump G b := by
   have h₁ := addLeMax (bStrictBound hG) b (G^[99] b)
   have h₂ := addLeMax (bStrictBound hG) b 99
   show b + 99 ≤ G^[G^[99] b] b
   omega
 
-private theorem monotoneJump {G : ℕ → ℕ} (hG : ValuationCondition G) : Monotone (jump G) := by
+private theorem monotoneJump {G : ℕ → ℕ} (hG : IsGrowthFunction G) : Monotone (jump G) := by
   intro b b' h
   show G^[G^[99] b] b ≤ G^[G^[99] b'] b'
   exact ((hG.1.iterate _) h).trans (powBoundInProof_6 (bStrictBound hG) ((hG.1.iterate 99) h) b')
 
-private theorem logLePow_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {g s : ℕ} (hg : g ≤ s) :
+private theorem logLePow_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {g s : ℕ} (hg : g ≤ s) :
     G (jump G s) + jump G s * (2 ^ (4 * g + 4) ^ 2 + 2 * small g) ≤ jump (jump G) s := by
   have inc := bStrictBound hG
   have hJs := addLeJump hG s

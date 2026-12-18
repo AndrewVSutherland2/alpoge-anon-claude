@@ -30,7 +30,7 @@ theorem arithmeticInProof_48 : NumberFieldFinrankCondition_140 kappa28Impl :=
 theorem arithmeticInProof_39 (aux : PrimeCharPCondition_106) (chartImpl : MatrixLinearIndependentCondition_3) : PrimeWittVectorCondition_21 :=
   explicitBounds_89 (chartHcomapEq aux chartImpl powPosOut monotoneDepFactorial
       elimInrHsupp_2
-    hhSubmoduleRangeDsimp_2 chartHcomapEq_2) infinitePlaceHaveI
+    hhSubmoduleRangeDsimp_2 chartHcomapEq_2) binaryFormEliminationModPrime
         halfKappa22_bounds
     elimInrHsupp_2
 
@@ -151,13 +151,13 @@ theorem singleBoundBound {n R d t : ℕ} (hn : 2 ≤ n) : matrixBlockSize explic
     _ = _ := by rw [hG, hW, ← mul_assoc, ← pow_add, add_comm 32]
 
 theorem arithmeticAux (aux : PrimeCharPCondition_106) (chartImpl : MatrixLinearIndependentCondition_3) : SingleBoundCondition :=
-  fun n R d t hn K _ _ hd L T infinitePlaceInProof_42 submoduleZMod_2 hF x hx h₁ h₂ =>
+  fun n R d t hn K _ _ hd L T infinitePlaceInProof_42 argumentInProof_439 hF x hx h₁ h₂ =>
     exists_hyperplane_listHeight_of_steps (logDiscrArithmetic (arithmeticInProof_39 aux chartImpl)) lamLogDiscr
         submoduleZMod_72
     infMatrixIsUnit lamLog_3 explicitBounds_90 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv normLePadicAlgCl
     finrankDim finrankSubmodule dGt
         logDiscr_8 heightLogHeight_2
-    n R d t hn K hd L T infinitePlaceInProof_42 submoduleZMod_2 hF x hx h₁ (lt_of_le_of_lt
+    n R d t hn K hd L T infinitePlaceInProof_42 argumentInProof_439 hF x hx h₁ (lt_of_le_of_lt
         (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (singleBoundBound hn))
       (zero_le_one.trans (heightLogHeight_2.2.2.2.2.2.2.1 K n R L T).2.2.2)) h₂)
 

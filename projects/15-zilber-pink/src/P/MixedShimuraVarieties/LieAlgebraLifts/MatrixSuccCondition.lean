@@ -104,11 +104,11 @@ theorem algebraicIndependentAlgebraic (auImpl : N.SubfieldCountableCondition) (f
     refine ⟨subalgebraIffAnalyticAt.1 (Sum.rec p1 (subalgebraIffAnalyticAt.2 d1)), ?_⟩
     filter_upwards [d2, (subalgebraIffAnalyticAt.1 (piApplyEqSumUnivProdIdentityGt p f')).continuousAt.eventually (h'.loc _ m.2.1), eventually_all.2 fun i =>
       Metric.tendsto_nhds.1 (AnalyticAt.continuousAt (p1 i)) _ (show 0 < c₁ * c₁ / (g + 1) by positivity)] with t d3 mulLePow valuationIdentity_8
-    have valueEqZero_18 : OptimalSubvarieties.rankLeMinpoly (Λ (f (ζ t))) ∈ pNeEval g := ⟨(h.subIsSymm _).submatrix _, SiegelModularVarieties.CountImpl.posDefInProof_11 (mul_pos hc hc) (subIffLeExp hc m.2.2.2.1)
+    have argumentInProof_441 : OptimalSubvarieties.rankLeMinpoly (Λ (f (ζ t))) ∈ pNeEval g := ⟨(h.subIsSymm _).submatrix _, SiegelModularVarieties.CountImpl.posDefInProof_11 (mul_pos hc hc) (subIffLeExp hc m.2.2.2.1)
       ((h.subIsSymm _).submatrix _) fun i j => (dist_eq_norm _ _).symm.trans_lt (valuationIdentity_8 (_, _))⟩
     obtain ⟨u, u0, u1⟩ := h.par (f (ζ t))
     obtain ⟨v, v0, v1⟩ := mulLePow.2 _ d3
-    refine ⟨⟨⟨h.subIsSymm _, valueEqZero_18⟩, d3.1⟩, elimBound_8 B.prodIdentity_2 (ν.tr _ t₀ _ valueEqZero_18) d3, ⟨u * v, mul_ne_zero u0 v0, funext fun i => ?_⟩, fun k e =>
+    refine ⟨⟨⟨h.subIsSymm _, argumentInProof_441⟩, d3.1⟩, elimBound_8 B.prodIdentity_2 (ν.tr _ t₀ _ argumentInProof_441) d3, ⟨u * v, mul_ne_zero u0 v0, funext fun i => ?_⟩, fun k e =>
       funext (Fin.addCases (congrFun (h.inj k (h.box _ m.1).1 (congrArg Prod.fst e))) (congrFun (mulLePow.1 ?_)))⟩
     · rw [intermediateFieldIdentity, u1, v1]
       exact mul_mul_mul_comm _ _ _ _

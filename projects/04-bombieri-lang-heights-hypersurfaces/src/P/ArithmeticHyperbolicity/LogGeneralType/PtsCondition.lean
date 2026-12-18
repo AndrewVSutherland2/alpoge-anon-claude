@@ -95,22 +95,22 @@ private lemma consMemO (hG : DepLamAllDepData) (hC : ConeIsCompactCondition) (hF
   obtain ⟨-, -, hboundInProof⟩ := hC N n C.toCone
   obtain ⟨-, -, -, hchart, hcover⟩ := hboundInProof y₀ hy₀
   obtain ⟨χ, hχ, matrixInProof_954, hfr⟩ := hchart V₀ h₀
-  obtain ⟨hValueEqZero_20, hSumEqSumNonneg⟩ := Fin.cons_injective2 matrixInProof_954
+  obtain ⟨argumentInProof_422, hSumEqSumNonneg⟩ := Fin.cons_injective2 matrixInProof_954
   set g : Space n → Space N × (Fin n → Space N) := fun t => (χ t, fun j => fderiv ℂ χ t (tendstoGtAtTop_3 j)) with hg
   have hg0 : g 0 = (y₀, V₀) := by
-    simp only [hg, hValueEqZero_20, Prod.mk.injEq, true_and]
+    simp only [hg, argumentInProof_422, Prod.mk.injEq, true_and]
     exact hSumEqSumNonneg
   have hgt : Tendsto g (𝓝 0) (𝓝 (g 0)) := by
     refine hχ.continuousAt.prodMk (tendsto_pi_nhds.2 fun j => ?_)
     exact (hχ.fderiv.continuousAt.clm_apply continuousAt_const).tendsto
-  have hEvalEqZero : Tendsto g (𝓝 0) (𝓝[{q | q.1 ∈ C.pts}] (y₀, V₀)) := by
+  have argumentInProof_411 : Tendsto g (𝓝 0) (𝓝[{q | q.1 ∈ C.pts}] (y₀, V₀)) := by
     rw [← hg0]
     exact tendsto_nhdsWithin_iff.2 ⟨hgt, hfr.mono fun t ht => ht.1⟩
   have hmem : ∀ᶠ t in 𝓝 (0 : Space n), consSpace_4 C δ φ (g t).1 (g t).2 ∈ O :=
-    ((spaceGtConsSpace hF hφ (p := (y₀, V₀)) hy₀).tendsto.comp hEvalEqZero) hO
+    ((spaceGtConsSpace hF hφ (p := (y₀, V₀)) hy₀).tendsto.comp argumentInProof_411) hO
   have hW : {t | C.OrthonormalCondition (χ t) (spaceInProof χ t) ∧ consSpace_4 C δ φ (g t).1 (g t).2 ∈ O} ∈ 𝓝 0 :=
     hfr.and hmem
-  have hz := eventually_nhdsWithin_iff.1 (hcover χ 0 hχ hValueEqZero_20 hfr _ hW)
+  have hz := eventually_nhdsWithin_iff.1 (hcover χ 0 hχ argumentInProof_422 hfr _ hW)
   refine hz.mono fun z hz hzC => ?_
   obtain ⟨t, ⟨htF, hOMembership_3⟩, c, rfl⟩ := hz hzC
   have hc : c ≠ 0 := by

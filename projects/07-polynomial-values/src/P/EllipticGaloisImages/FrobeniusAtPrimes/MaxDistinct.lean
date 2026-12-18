@@ -53,7 +53,7 @@ private lemma cardDivisibility {F : Type*} [Field F] [Fintype F] (ω : F)
     (h6Impl : 1 + ω ^ 6 = 0) (h4 : 1 + ω ^ 4 + ω ^ 8 = 0) (h2 : (2 : F) ≠ 0) (h3 : (3 : F) ≠ 0) :
     12 ∣ Fintype.card F - 1 := by
   have h12 : ω ^ 12 = 1 := by linear_combination (ω ^ 6 - 1) * h6Impl
-  have hValueNeZero_18 : ω ≠ 0 := by
+  have argumentInProof_431 : ω ≠ 0 := by
     rintro rfl
     norm_num at h12
   have hdvd : orderOf ω ∣ 12 := orderOf_dvd_of_pow_eq_one h12
@@ -67,7 +67,7 @@ private lemma cardDivisibility {F : Type*} [Field F] [Fintype F] (ω : F)
     have hle : orderOf ω ≤ 12 := Nat.le_of_dvd (by norm_num) hdvd
     interval_cases hn : orderOf ω <;> omega
   rw [← hordImpl]
-  exact orderOf_dvd_of_pow_eq_one (FiniteField.pow_card_sub_one_eq_one ω hValueNeZero_18)
+  exact orderOf_dvd_of_pow_eq_one (FiniteField.pow_card_sub_one_eq_one ω argumentInProof_431)
 
 private lemma maxDistinct_5 (errInProof_16 : NumberFieldPrimeCondition_2) {K K' : Type} [Field K] [NumberField K]
     [Field K'] [NumberField K'] [Algebra K K'] (z : K') (hz : IsPrimitiveRoot z 12)
@@ -102,14 +102,14 @@ private lemma maxDistinct_5 (errInProof_16 : NumberFieldPrimeCondition_2) {K K' 
     LinearMap.finrank_le_finrank_of_injective (f := (algebraMap K K').toRatAlgHom.toLinearMap)
       (algebraMap K K').injective
   have hFinrankEqHdd : (finrank ℚ K : ℝ) ≤ finrank ℚ K' := by exact_mod_cast hdd'
-  have differentiableOnEqExp : ∀ n : ℕ, 0 ≤ Real.log n := fun n => Real.log_natCast_nonneg n
+  have argumentInProof_397 : ∀ n : ℕ, 0 ≤ Real.log n := fun n => Real.log_natCast_nonneg n
   have hFactorialIdentity_2 : ∑ l ∈ T, Real.log l ≤ 8 * finrank ℚ K' * (h + 9) := by
     have epsInProof_12 : ∑ l ∈ ({2, 3} : Finset ℕ), Real.log l = Real.log 2 + Real.log 3 := by
       rw [Finset.sum_pair (by norm_num)]; norm_num
-    have hu := sumBound_69 (A := {2, 3}) (B := S 0 ∪ S 1 ∪ S 2 ∪ S 3) differentiableOnEqExp
-    have hu1 := sumBound_69 (A := S 0 ∪ S 1 ∪ S 2) (B := S 3) differentiableOnEqExp
-    have hu2 := sumBound_69 (A := S 0 ∪ S 1) (B := S 2) differentiableOnEqExp
-    have hu3 := sumBound_69 (A := S 0) (B := S 1) differentiableOnEqExp
+    have hu := sumBound_69 (A := {2, 3}) (B := S 0 ∪ S 1 ∪ S 2 ∪ S 3) argumentInProof_397
+    have hu1 := sumBound_69 (A := S 0 ∪ S 1 ∪ S 2) (B := S 3) argumentInProof_397
+    have hu2 := sumBound_69 (A := S 0 ∪ S 1) (B := S 2) argumentInProof_397
+    have hu3 := sumBound_69 (A := S 0) (B := S 1) argumentInProof_397
     have hs := hsum
     rw [Fin.sum_univ_four] at hs
     have hm := mul_le_mul_of_nonneg_left hs (by positivity : (0 : ℝ) ≤ 2 * finrank ℚ K)

@@ -317,19 +317,19 @@ theorem isSaturatedIdentity (e : ℕ) {p : K × K} (hp : p ≠ 0) : (D.saturated
   show FiniteMassSubmoduleSystem.rank ((D.saturatedHull e).fiber p) ≤ FiniteMassSubmoduleSystem.rank ((D.saturatedHullFamily e e).map (monomialRow p e))
   rw [SaturatedFamily.tendstoNhdsUniqueEq _ hp, isSaturatedEqMatrixZMod, hlg p hp, ← hlg q hq.1, hq', D.matrixZModIdentity_5 hq]
 
-private theorem comapIdentity_75 {g : Matrix (Fin 2) (Fin 2) K} (hoff : D.subalgebraMvPolynomial (onePointMatrix g)) {e e' : ℕ} (he : e ≤ e')
+private theorem comapIdentity_75 {g : Matrix (Fin 2) (Fin 2) K} (hoff : D.subalgebraMvPolynomial (firstRowKernelVector g)) {e e' : ℕ} (he : e ≤ e')
     (q : ℕ) : (D.generatedSections e (e' + q)).comap (polyMulMatrix (rowPolynomial g 0 ^ q) e' (e' + q)) = D.generatedSections e e' := by
   induction q with
   | zero => simp [ComapEqTruncTheory.oneIdentity_11, SubmoduleSystem.Sub.comapIffValuation_4]
   | succ q ih =>
     have h := D.comapIdentity_52 hoff (he.trans (Nat.le_add_right e' q))
-    simp only [onePointMatrix, neg_neg] at h
+    simp only [firstRowKernelVector, neg_neg] at h
     rw [← add_assoc, pow_succ', ← ComapEqTruncTheory.eIdentity_2 (rowPolynomial g 0) (e := e') (e' := e' + q)
       (by have := ValInjValAddNatTheory.natDegreeLeN g 0 q; omega), ← SubmoduleSystem.Sub.comapEqV,
       show polyMulMatrix (rowPolynomial g 0) (e' + q) (e' + q + 1) = linearMulMatrix (g 0 0) (g 0 1) (e' + q) by rw [matrixIdentity_30]; rfl, h, ih]
 
-theorem addEqIsSaturated {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (hoff : D.subalgebraMvPolynomial (onePointMatrix g)) (e q j : ℕ) (hj : q ≤ j) :
-    (D.generatedSections e (e + j)).map (matrixInProof_66 g q _) = (D.saturatedHull e).supportMemIdeal g q := by
+theorem addEqIsSaturated {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (hoff : D.subalgebraMvPolynomial (firstRowKernelVector g)) (e q j : ℕ) (hj : q ≤ j) :
+    (D.generatedSections e (e + j)).map (matrixInProof_66 g q _) = (D.saturatedHull e).truncComap g q := by
   refine FiniteMassSubmoduleSystem.aEqB_4 ?_ ?_
   · rw [ComapEqTruncTheory.comapIdentity_19 hg]
     exact le_iSup_of_le (e + j) (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.monotoneSetoid _ (D.ltOrGeLeTopLe (Nat.le_add_right e j))))

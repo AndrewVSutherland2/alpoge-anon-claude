@@ -38,16 +38,16 @@ theorem existsValuationSubringAlgebraic_9 (hH : NeZeroMeasurableConditionConditi
       (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
       (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
       ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W →
-    ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : FamElimInrDepNilData), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
+    ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : RenamedBlock), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
       TrdegSubmoduleCondition.Is (fun o α => X (pos α) o) → BallEvalCondition.Is (fun o α => W α o) → BallEvalCondition.LocSetoidCondition (fun o γ => X γ o) →
       TrdegSubmoduleCondition.LocSetoidCondition (fun o => ((fun γ : {γ // γ ∉ Set.range pos} => X γ.1 o), fun α => W α o)) →
-      L2Filtration.PairingsCancelOnSteps (TrdegSubmoduleCondition.top (w.A.res p.1.P)) (TrdegSubmoduleCondition.existsCharZeroIsAlgClosed (w.A.res p.1.P)) (w.resInProof p (Λ.mvPolynomialEqAeval X)) := by
+      L2Filtration.PairingsCancelOnSteps (TrdegSubmoduleCondition.top (w.A.res p.1.P)) (TrdegSubmoduleCondition.smulNegCoordinateFiltration (w.A.res p.1.P)) (w.resInProof p (Λ.mvPolynomialEqAeval X)) := by
   refine ⟨0, ?_⟩
   intro c _ cF _ w sc g realInProof σ p κ _ _ K ν _ _ argumentInProof_130 _ a bindInProof Λ X pos ω _ W hG k TrdegSubmoduleCondition BallEvalCondition _ _ hBX _ _ hRangeGt
   haveI : w.W.IsDense := w.isDense
   have hU : ∀ γ, IsUniformLocal (X γ) := (iffCardSubmoduleIndep.1 hG.hGt_2).1
-  have ihInProof_2 : L2Filtration.IsOpposite (TrdegSubmoduleCondition.top w.W) (TrdegSubmoduleCondition.existsCharZeroIsAlgClosed w.W) := topInProof_6 w.toSubmoduleMaskElimMaskData TrdegSubmoduleCondition
-  have nonnegativeLeMax : ∀ γ, L2Filtration.PairingsCancelOnSteps (TrdegSubmoduleCondition.top w.W) (TrdegSubmoduleCondition.existsCharZeroIsAlgClosed w.W) (Λ.part γ (X γ)) := by
+  have ihInProof_2 : L2Filtration.IsOpposite (TrdegSubmoduleCondition.top w.W) (TrdegSubmoduleCondition.smulNegCoordinateFiltration w.W) := topInProof_6 w.toSubmoduleMaskElimMaskData TrdegSubmoduleCondition
+  have nonnegativeLeMax : ∀ γ, L2Filtration.PairingsCancelOnSteps (TrdegSubmoduleCondition.top w.W) (TrdegSubmoduleCondition.smulNegCoordinateFiltration w.W) (Λ.part γ (X γ)) := by
     intro γ
     by_cases hγ : γ ∈ Set.range pos
     · obtain ⟨α, rfl⟩ := hγ
@@ -58,12 +58,12 @@ theorem existsValuationSubringAlgebraic_9 (hH : NeZeroMeasurableConditionConditi
           (Λ.part γ (X γ)) :=
         (Λ.fix _ _ (hU _)).mono fun o o' h => congrFun (congrArg Prod.fst h) ⟨γ, hγ⟩
       exact (topEqMatrix w.toSubmoduleMaskElimMaskData TrdegSubmoduleCondition (Λ.topInProof_2 _ _ (hU _)) (hfix.existsMvPolynomialAeval hRangeGt)).1
-  have hptImpl : L2Filtration.PairingsCancelOnSteps (TrdegSubmoduleCondition.top w.W) (TrdegSubmoduleCondition.existsCharZeroIsAlgClosed w.W) (Λ.mvPolynomialEqAeval X) :=
+  have hptImpl : L2Filtration.PairingsCancelOnSteps (TrdegSubmoduleCondition.top w.W) (TrdegSubmoduleCondition.smulNegCoordinateFiltration w.W) (Λ.mvPolynomialEqAeval X) :=
     spanInProof_12 ihInProof_2 _ fun γ _ => nonnegativeLeMax γ
   have htop : entropyFiltration w.W (fun o α => X (pos α) o) = TrdegSubmoduleCondition.top w.W := by
-    simp only [entropyFiltration, FamElimInrDepNilData.top]
-    rw [show Setoid.ker (fun o α => X (pos α) o) = TrdegSubmoduleCondition.existsArithmeticAbelianHeights from hBX]
-  have hpu : QuantitativeCondition w.toSubmoduleMaskElimMaskData (TrdegSubmoduleCondition.top w.W) := htop ▸ setoidKer_2 (h := w.toSubmoduleMaskElimMaskData) (FamElimInrDepNilData.Is.detLog hBX)
+    simp only [entropyFiltration, RenamedBlock.top]
+    rw [show Setoid.ker (fun o α => X (pos α) o) = TrdegSubmoduleCondition.movedCoordinatePartition from hBX]
+  have hpu : QuantitativeCondition w.toSubmoduleMaskElimMaskData (TrdegSubmoduleCondition.top w.W) := htop ▸ setoidKer_2 (h := w.toSubmoduleMaskElimMaskData) (RenamedBlock.Is.detLog hBX)
   have hr := resTop w.toSubmoduleMaskElimMaskData p TrdegSubmoduleCondition 1
   simp only [one_smul] at hr
   have hk := (resEqMatrix w.toSubmoduleMaskElimMaskData p hpu (renamingConditionSubmodule TrdegSubmoduleCondition) ihInProof_2 ihInProof_2 hptImpl hr).1

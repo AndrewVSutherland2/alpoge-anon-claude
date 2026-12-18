@@ -90,13 +90,13 @@ def MvPolynomialLawCondition_2 : Prop :=
       ∀ i b l, (c i b l).totalDegree ≤ G g ∧
         coeffHeight (c i b l) ≤ G g * (∑ i, coeffHeight (σ i) + ∑ j, ∑ l, coeffHeight (law j l) + finrank ℚ S.k)
 
-def ValuationConditionFramesCondition : Prop := ∀ G G', ValuationCondition G → BallEtaleSizedIteratesData G → CharZeroCardCondition_2 G G' → CharZeroIsAlgClosedCondition_100 G G'
-def FramesCondition_2 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → BallEtaleSizedIteratesData G → CharZeroModelCondition_8 G'
+def ValuationConditionFramesCondition : Prop := ∀ G G', IsGrowthFunction G → BallEtaleSizedIteratesData G → CharZeroCardCondition_2 G G' → CharZeroIsAlgClosedCondition_100 G G'
+def FramesCondition_2 : Prop := ∀ G G', JumpLift 1 G G' → BallEtaleSizedIteratesData G → CharZeroModelCondition_8 G'
 def GCondition_14 : Prop := CharZeroMvPolynomialCondition_19 → CharZeroMvPolynomialCondition_6 → PointGeneratesCondition_2 → PointGeneratesCondition_6
-def GCondition_9 : Prop := PointGeneratesCondition_6 → ∀ G G' G'', ClosedConditionDimCondition 1 G G' → ClosedConditionDimCondition 1 G' G'' → BallEtaleSizedIteratesData G →
+def GCondition_9 : Prop := PointGeneratesCondition_6 → ∀ G G' G'', JumpLift 1 G G' → JumpLift 1 G' G'' → BallEtaleSizedIteratesData G →
   CharZeroIsAlgClosedCondition_100 G G' → CharZeroModelCondition_8 G → MvPolynomialHomogeneousCondition_5 G''
 def CorollariesLogCotangentCondition_28 : Prop := ∀ G, MvPolynomialHomogeneousCondition_5 G → CosetsUniform G (atSum G)
-def CorollariesLogCotangentCondition_11 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldMvPolynomialCondition_139 G'
-def CorollariesLogCotangentCondition_32 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldMvPolynomialCondition_139 G → MvPolynomialLawCondition_2 G'
+def CorollariesLogCotangentCondition_11 : Prop := ∀ G G', JumpLift 1 G G' → NumberFieldMvPolynomialCondition_139 G'
+def CorollariesLogCotangentCondition_32 : Prop := ∀ G G', JumpLift 1 G G' → NumberFieldMvPolynomialCondition_139 G → MvPolynomialLawCondition_2 G'
 
 end Corollaries.LogCotangent

@@ -16,10 +16,10 @@ theorem logDetGtMax_2 [IntermediateFieldLeAntisymmIffClass T] [FInProof T s] [Fi
 instance logDet.subgroupEquiv_2 [IntermediateFieldLeAntisymmIffClass T] [FInProof T s] [Field E] [subringPadicAlgCl K E] [mulIdentity s (contDiffAtEqFderiv K E) i] [submoduleInProof_25 s D.L j] [LstSubgroupCondition K α] {f : α → FlipCondition D.n E} [IsAlgebraicCoeffCondition T s f k] :
     logDet T s (fun _ a => N.IsUnitCondition D (f a)) (max (max i j + 16) k + 2) := logDetGtMax_2.prodGt α f k
 variable [FInProof intermediateFieldInProof_9 s] [LstSubgroupCondition ℝ α]
-theorem logDetGtPts [submoduleInProof_25 s D.L j] : logDet intermediateFieldInProof_9 s (fun _ y => y ∈ pts D.L) (j + 23) :=
+theorem logDet_periodPoints [submoduleInProof_25 s D.L j] : logDet intermediateFieldInProof_9 s (fun _ y => y ∈ periodPoints D.L) (j + 23) :=
   have h := (inferInstance : logDet intermediateFieldInProof_9 s (fun _ (y : MatrixMvPolynomialCondition D.n ℝ × Unit) => ad D.L ℝ y.1 ^ 3 = -ad D.L ℝ y.1 ∧ (D.summableGtExp y.1).PosDef) _)
   (h.comp _ _ _ (h' := detNeAlgebraMap h.c)).up'
-instance logDet.pts [submoduleInProof_25 s D.L j] {f : α → MatrixMvPolynomialCondition D.n ℝ} [IsAlgebraicCoeffCondition intermediateFieldInProof_9 s f i] : logDet intermediateFieldInProof_9 s (fun _ a => f a ∈ pts D.L) (max (j + 23) i + 2) := logDetGtPts.prodGt α f i
+instance logDet.periodPoints [submoduleInProof_25 s D.L j] {f : α → MatrixMvPolynomialCondition D.n ℝ} [IsAlgebraicCoeffCondition intermediateFieldInProof_9 s f i] : logDet intermediateFieldInProof_9 s (fun _ a => f a ∈ periodPoints D.L) (max (j + 23) i + 2) := logDet_periodPoints.prodGt α f i
 instance logDet.pp [submoduleInProof_25 s D.L j] {f g : α → MatrixMvPolynomialCondition D.n ℝ} [IsAlgebraicCoeffCondition intermediateFieldInProof_9 s f i] [IsAlgebraicCoeffCondition intermediateFieldInProof_9 s g k] :
     logDet intermediateFieldInProof_9 s (fun _ a => f a ∈ D.pp (g a)) (max j (max i k) + 14) :=
   (logDet.logDetGtMax (S := fun _ v y => ∃ x, ad D.L ℝ y *ᵥ x = v) inferInstance α f g i k).up'

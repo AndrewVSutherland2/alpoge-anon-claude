@@ -134,7 +134,7 @@ theorem cardBound_107 [DecidableEq ι] (hS : A.IsStepGenerated S) {g s : Matrix 
   have himgImpl := d.rationalImage (matrixInProof_195 g) S hS hinj
   have hlg := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker g S
   rw [hK, FiniteMassSubmoduleSystem.rank_bot, add_zero] at hlg
-  have differentiableOnEqExp := mul_le_mul_of_nonneg_left (logBound_428 hg) (FiniteMassSubmoduleSystem.valueNonneg_5 S)
+  have argumentInProof_397 := mul_le_mul_of_nonneg_left (logBound_428 hg) (FiniteMassSubmoduleSystem.valueNonneg_5 S)
   have hrows := cardBound_11 (matrixInProof_195 g)
   rw [ArakelovDegree.rationalMapDegreeDefect, ArakelovDegree.integralMapDegreeDefect, ArithmeticGaussianGeometry.restrictedKernel, ArithmeticGaussianGeometry.rationalImage, hu, comapIdentity_6 hc.isUnit, hK,
     d.degEqZero, smulMemMapSmulEq hc.isUnit, ← hlg]
@@ -195,7 +195,7 @@ theorem fromColsEqSubmoduleSystem [DecidableEq ι] (hS : A.IsStepGenerated S) (h
     d.rationalMapDegreeDefect (directSumSubspace S S') (fromCols t t') = d.rationalMapDegreeDefect S' t' -
       d.rationalMapDegreeDefect (directSumSubspace S S' ⊓ SubmoduleSystem.Sub.comap (fromCols t t') ⊥)
         (fromCols (1 : Matrix ι ι ℚ) (0 : Matrix ι ι' ℚ)) := by
-  rw [← swapEqFromCols d (submoduleSystemDirectSumSubmodules hS hS'), swapIdentity_2, d.matrixEqSubmoduleSystem hS' hS t' t h, ← swapEqSubmoduleSystem,
+  rw [← swapEqFromCols d (submoduleSystemDirectSumSubmodules hS hS'), swapIdentity_2, d.rationalMapDegreeDefect_fromCols hS' hS t' t h, ← swapEqSubmoduleSystem,
     swapEqFromCols d (submoduleSystemSub_6 (submoduleSystemDirectSumSubmodules hS hS') _)]
 private theorem fromColsIdentity_9 (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') (t' : Matrix κ ι' ℚ) :
     d.rationalMapDegreeDefect (directSumSubspace S S') (fromCols (0 : Matrix κ ι ℚ) t') = d.rationalMapDegreeDefect S' t' := by
@@ -217,7 +217,7 @@ theorem mulEqSub_3 [DecidableEq ι] (hS : A.IsStepGenerated S) (p : Matrix κ ι
     (h : S ⊓ SubmoduleSystem.Sub.comap (p * g) ⊥ ≤ SubmoduleSystem.Sub.comap (g - 1) ⊥) :
     d.rationalMapDegreeDefect S (p * g) = d.rationalMapDegreeDefect S g + d.rationalMapDegreeDefect (S.map g : A.M.Sub ι) p := by
   have hK := submoduleSystemSub_6 hS (p * g)
-  have := d.submoduleSystemEqSub_2 hS p g
+  have := d.rationalMapDegreeDefect_mul hS p g
   rwa [d.huSubmoduleSystemEq hK h, d.matrixEqZero_11 hK, add_zero] at this
 theorem fromColsIdentity (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') (t' : Matrix κ ι' ℚ) :
     d.rationalMapDegreeDefect (directSumSubspace S S') (fromCols (0 : Matrix κ ι ℚ) t') = d.rationalMapDegreeDefect S' t' :=

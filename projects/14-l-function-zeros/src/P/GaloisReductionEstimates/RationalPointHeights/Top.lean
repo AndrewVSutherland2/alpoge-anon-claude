@@ -138,7 +138,7 @@ section Core
 variable {Γ G : Type} [Fintype Γ] [AddCommGroup G] [Fintype G]
 
 theorem injectiveIdentity_3 {I J I' : Finset MixedAlphabetIndex} (hIJ : Disjoint I J) (disjointInProof_23 : Disjoint I I') (disjointInProof_25 : Disjoint J I')
-    {T : MixedSampleSpace → Γ} (hT : (FamElimInrDepNilData.cardLeMul I).Is T) {A : MixedSampleSpace → G} (dependsOnInProof_17 : DependsOn A (J : Set MixedAlphabetIndex)) {ι : Γ → G}
+    {T : MixedSampleSpace → Γ} (hT : (RenamedBlock.ofFinset I).Is T) {A : MixedSampleSpace → G} (dependsOnInProof_17 : DependsOn A (J : Set MixedAlphabetIndex)) {ι : Γ → G}
     (hι : Function.Injective ι) {ς : mixedRenamingGroup} (renamingInProof_10 : Renaming ς.1 (I ∪ J))
     (hLocEqAdd_2 : moveVar ς A = fun ω => A ω + ι (T ω)) {g : mixedRenamingGroup} (hg : RenamingKeepKeepData g I I') :
     ∃ π b : mixedRenamingGroup, (∃ S : Finset MixedAlphabetIndex, Renaming π.1 S ∧ Disjoint I S) ∧
@@ -257,7 +257,7 @@ theorem injectiveIdentity_3 {I J I' : Finset MixedAlphabetIndex} (hIJ : Disjoint
 
 theorem distLeMul_70 {X : Type} [MetricSpace X] [MulAction mixedRenamingGroup X] [IsIsometricSMul mixedRenamingGroup X]
     {I J I' : Finset MixedAlphabetIndex} (hIJ : Disjoint I J) (disjointInProof_23 : Disjoint I I') (disjointInProof_25 : Disjoint J I')
-    {T : MixedSampleSpace → Γ} (hT : (FamElimInrDepNilData.cardLeMul I).Is T) {A : MixedSampleSpace → G} (dependsOnInProof_17 : DependsOn A (J : Set MixedAlphabetIndex)) {ι : Γ → G}
+    {T : MixedSampleSpace → Γ} (hT : (RenamedBlock.ofFinset I).Is T) {A : MixedSampleSpace → G} (dependsOnInProof_17 : DependsOn A (J : Set MixedAlphabetIndex)) {ι : Γ → G}
     (hι : Function.Injective ι) {ς : mixedRenamingGroup} (renamingInProof_10 : Renaming ς.1 (I ∪ J))
     (hLocEqAdd_2 : moveVar ς A = fun ω => A ω + ι (T ω)) {u : X} (hu : RenamingDisjointCondition I u) {δ : ℝ} (hδ : dist (ς • u) u ≤ δ)
     {g : mixedRenamingGroup} (hg : RenamingKeepKeepData g I I') : dist (g • u) u ≤ 4 * δ := by

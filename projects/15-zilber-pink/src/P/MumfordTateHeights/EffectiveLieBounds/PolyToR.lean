@@ -138,7 +138,7 @@ theorem polyConst : ExtMatrixConditionCondition_4 := by
     (matrixSmulApply_2 maxInProof fun i j => ?_).mono (le _ (le_add_left (Nat.le_add_left _ _)))⟩⟩
   exact addBound_376 (h4 i j) (finValuation.mul h2 i j)
 
-theorem injectiveLeCard (modelInProof : DetMatrixCondition) {T T' : Pt (g + r)} (h : T ∈ detEqUniv g r) (h' : T' ∈ detEqUniv g r) (e : grImpl T = grImpl T') : T = T' := by
+theorem injectiveLeCard (modelInProof : DetMatrixCondition) {T T' : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) (h' : T' ∈ upperLeftSiegelDomain g r) (e : grImpl T = grImpl T') : T = T' := by
   have om : ∀ T T' : Pt (g + r), matrixInProof_36 T * matrixInProof_37 T' = T' - T := fun T T' => by
     rw [matrixInProof_36, matrixInProof_37, fromCols_mul_fromRows, Matrix.one_mul, Matrix.mul_one, sub_eq_add_neg]
   have e1 : matrixInProof_36 T * vEqZero T * (fromBlocks (I • 1) 0 0 (-I • 1) : matrixSymplecticGroup (g + r) ℂ) = -I • (matrixInProof_36 T * vEqZero T) := by
@@ -182,7 +182,7 @@ theorem polyConst_2 : ExtMatrixConditionCondition_6 := by
   have hPoly_3 := PolynomialBounds.isUnitDet_6 hμ
   have submoduleInProof_74 : ∀ {A : matrixSymplecticGroup (g + r) ℚ}, mapMatrixIdentity_2 A → OptimalSubvarieties.toC A * (OptimalSubvarieties.toC A)⁻¹ = 1 := fun {A} h =>
     mul_nonsing_inv _ ((Rat.castHom ℂ).map_det A ▸ (PolynomialBounds.isUnitDet_6 h).map (Rat.castHom ℂ))
-  have act : ∀ T ∈ detEqUniv g r, ∀ T' ∈ detEqUniv g r, castToBlocks (rootMultiplicityEqD α α') (boundedDegreeMembership T T') = boundedDegreeMembership (castToBlocks α T) (castToBlocks α' T') :=
+  have act : ∀ T ∈ upperLeftSiegelDomain g r, ∀ T' ∈ upperLeftSiegelDomain g r, castToBlocks (rootMultiplicityEqD α α') (boundedDegreeMembership T T') = boundedDegreeMembership (castToBlocks α T) (castToBlocks α' T') :=
     fun T a T' a' => by
       obtain ⟨b1Impl, b2Impl, -⟩ := (modelInProof g r T a).2.2.2 α h
       obtain ⟨b3Impl, b4Impl, -⟩ := (modelInProof g r T' a').2.2.2 α' h'

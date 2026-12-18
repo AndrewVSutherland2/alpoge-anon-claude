@@ -171,7 +171,7 @@ private theorem analyticOnNhdAnalyticAtPiIffGt (h2aImpl : IsOpenAnalyticOnNhdCon
   have hTne : (X.s '' X.D).Nonempty := by
     obtain ⟨u, hu⟩ := X.constantCoeffEqAlgebraMap.ne
     exact ⟨_, _, X.constantCoeffEqAlgebraMap.maps hu, rfl⟩
-  obtain ⟨R, ⟨_, ⟨finsuppStrictBound, hw0, rfl⟩, hR0Impl⟩, hRT⟩ := h2aImpl (matrixInProof_34 g) C.W (X.s '' X.D)
+  obtain ⟨R, ⟨_, ⟨argumentInProof_399, hw0, rfl⟩, hR0Impl⟩, hRT⟩ := h2aImpl (matrixInProof_34 g) C.W (X.s '' X.D)
     (fun y p => U.x y (C.f p)) (fun v => C.B k v i j) C.isOpen hAnalyticAtEqAnalyticAtPiIff C.chartImpl
     (C.complexInProof_3 k i j).continuousOn (C.algB k i j) hT hTne
   have hx : ∀ w ∈ X.D, (fun p => U.x (X.s w) (C.f p)) = fun p => X.ξ w (C.f p) :=
@@ -180,8 +180,8 @@ private theorem analyticOnNhdAnalyticAtPiIffGt (h2aImpl : IsOpenAnalyticOnNhdCon
   refine h2b (d1 ⊕ d2 → ℂ) (d1 ⊕ d2) (matrixInProof_34 g) X.D id (fun w p => X.ξ w (C.f p))
     (fun w => C.B k (X.s w) i j) R X.constantCoeffEqAlgebraMap.isOpenInProof X.constantCoeffEqAlgebraMap.conv.isPreconnected
     (fun l => analyticOnNhd_pi_iff.mp (analyticOnNhd_id (𝕜 := ℂ)) l)
-    (fun p => ⟨analyticOnNhd_pi_iff.mp X.analyticOnNhdInProof_6 (C.f p), hMeanIdentity_4 (C.f p)⟩) ⟨finsuppStrictBound, hw0, ?_⟩ ?_
-  · rw [← hx finsuppStrictBound hw0]
+    (fun p => ⟨analyticOnNhd_pi_iff.mp X.analyticOnNhdInProof_6 (C.f p), hMeanIdentity_4 (C.f p)⟩) ⟨argumentInProof_399, hw0, ?_⟩ ?_
+  · rw [← hx argumentInProof_399 hw0]
     exact hR0Impl
   · intro w hw
     have h := hRT (X.s w) ⟨w, hw, rfl⟩

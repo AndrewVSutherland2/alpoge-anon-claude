@@ -307,7 +307,7 @@ theorem castNonnegIcoIci (hP : CuspFormLogCondition) : CuspFormExpCondition := b
   have hAle : A ≤ exp 65 := factorialLeExp_8
   have hM1 : (1 : ℝ) ≤ M := by exact_mod_cast hM
   have hMp : (0 : ℝ) < M := by linarith
-  have differentiableOnEqExp : 0 ≤ log M := Real.log_nonneg hM1
+  have argumentInProof_397 : 0 ≤ log M := Real.log_nonneg hM1
   obtain ⟨-, hMvPolynomialEqZero⟩ := (neZeroDifferentiable M f a hM hf).2 G hG s
   rw [hMvPolynomialEqZero, div_eq_mul_inv, norm_mul, norm_mul]
   have hm : ‖mellin (fun t : ℝ => f (ofComplex (Complex.I * t))) s‖ ≤ K * (M : ℝ) ^ 16 * π :=

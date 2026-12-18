@@ -21,17 +21,17 @@ theorem factorialBound {c κ G N d t ω Z U : ℝ} (c1 : 1 ≤ c) (hκ : 10 * c 
   have p' := mul_le_mul_of_nonneg_right subgroupInProof_6 p
   obtain ⟨V, hV⟩ : ∃ V, G * ω = V := ⟨_, rfl⟩
   have v : ω ≤ V := hV ▸ le_mul_of_one_le_left (by linarith) (by linarith)
-  have valueEqZero_27 : 0 ≤ V := by linarith
+  have argumentInProof_442 : 0 ≤ V := by linarith
   have u : U ≤ 4 * (c ^ 2 * V) := by rw [hU, hV]; nlinarith
   have a : 2 * d ^ 3 * (U / Z) ≤ ω / 2 := by
     rw [← mul_div_assoc, div_le_iff₀ (by rw [hZImpl]; positivity)]
     calc _ ≤ 2 * d ^ 3 * (4 * (c ^ 2 * V)) * 1 * 1 := by rw [mul_one, mul_one]; gcongr
       _ ≤ 2 * d ^ 3 * (4 * (c ^ 2 * V)) * G * N ^ 2 := by gcongr; linarith
       _ = _ := by rw [hZImpl, ← hV]; ring
-  have b1Impl := mul_le_mul_of_nonneg_right c2 valueEqZero_27
-  have b2Impl := mul_le_mul_of_nonneg_right c3Impl valueEqZero_27
-  have b3Impl := mul_le_mul_of_nonneg_right cc valueEqZero_27
-  have b4Impl := mul_le_mul_of_nonneg_right hκ valueEqZero_27
+  have b1Impl := mul_le_mul_of_nonneg_right c2 argumentInProof_442
+  have b2Impl := mul_le_mul_of_nonneg_right c3Impl argumentInProof_442
+  have b3Impl := mul_le_mul_of_nonneg_right cc argumentInProof_442
+  have b4Impl := mul_le_mul_of_nonneg_right hκ argumentInProof_442
   have pointSubmoduleLePow : c * (t + U) ≤ c * (V + 4 * (c ^ 2 * V)) := by gcongr; linarith
   have phiInProof : c ^ 2 * (V / κ) ≤ V / 2 := by
     rw [← mul_div_assoc, div_le_iff₀ (by linarith)]
@@ -83,7 +83,7 @@ theorem powBoundInProof_16 {e n G : ℕ} (h : 3 ≤ G) (he : e ≤ G) (hn : n �
     exact (Nat.pow_le_pow_left (by nlinarith) n).trans (Nat.pow_le_pow_right (by positivity) hn)
   exact_mod_cast Nat.pow_le_pow_left a 2
 
-theorem unitsEqMul_2 {c w H V : ℝ} (c1 : 1 ≤ c) (hw : w ≤ c) (valueEqZero_27 : 0 ≤ V) (h : H ≤ w * (V + 1)) : c * (H + 1) ≤ 2 * c ^ 2 * (V + 1) ∧ 1 ≤ 2 * c ^ 2 * (V + 1) ∧ V ≤ 2 * c ^ 2 * (V + 1) := by
+theorem unitsEqMul_2 {c w H V : ℝ} (c1 : 1 ≤ c) (hw : w ≤ c) (argumentInProof_442 : 0 ≤ V) (h : H ≤ w * (V + 1)) : c * (H + 1) ≤ 2 * c ^ 2 * (V + 1) ∧ 1 ≤ 2 * c ^ 2 * (V + 1) ∧ V ≤ 2 * c ^ 2 * (V + 1) := by
   have a : H ≤ c * (V + 1) := h.trans (by gcongr)
   have b : V + 1 ≤ c * (V + 1) := le_mul_of_one_le_left (by linarith) c1
   have e : c * (V + 1) ≤ c * (c * (V + 1)) := le_mul_of_one_le_left (by linarith) c1

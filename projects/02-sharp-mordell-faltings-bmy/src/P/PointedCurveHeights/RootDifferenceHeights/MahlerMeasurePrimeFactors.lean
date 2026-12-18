@@ -221,9 +221,9 @@ theorem mvPolynomialEval_31 (f : ℤ[X]) (n : ℕ) (x y : ℤ) :
   calc ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal n,
         |(f.coeff kl.1 : ℝ) * ((x : ℝ) ^ kl.1 * (y : ℝ) ^ kl.2)|
       ≤ ∑ hasAntidiagonalAntidiagonal ∈ Finset.HasAntidiagonal.antidiagonal n, size f * m ^ n := by
-        refine Finset.sum_le_sum fun kl existsDenCast => ?_
-        rw [Finset.HasAntidiagonal.mem_antidiagonal] at existsDenCast
-        rw [abs_mul, abs_mul, abs_pow, abs_pow, ← existsDenCast, pow_add]
+        refine Finset.sum_le_sum fun kl argumentInProof_398 => ?_
+        rw [Finset.HasAntidiagonal.mem_antidiagonal] at argumentInProof_398
+        rw [abs_mul, abs_mul, abs_pow, abs_pow, ← argumentInProof_398, pow_add]
         have hs : 0 ≤ size f := le_trans (abs_nonneg _) (coeffLeSize_2 f 0)
         gcongr
         exact coeffLeSize_2 f kl.1

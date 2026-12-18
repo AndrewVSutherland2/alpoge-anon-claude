@@ -228,7 +228,7 @@ theorem ackBound {U : ℕ} (hU : IsLarge U) {X x : ℝ} (hX : 2 ≤ X) (h : x �
   calc x ≤ 2 * (U * (2 * (U * (U * X) ^ U))) := h.trans (by gcongr; linarith)
     _ ≤ X * (X ^ U * (X * (X ^ U * (X ^ U * X) ^ U))) := by gcongr
     _ = X ^ ((U + 1) * (U + 2)) := by ring
-    _ ≤ _ := pow_le_pow_right₀ x1 (SiegelOptimalBounds.integralBoundEqMin hU ((Le.mul (Le.add (Le.subInProof_2 le_rfl) Le.ackBound)
-        (Le.add (Le.subInProof_2 le_rfl) Le.ackBound) : Le 2 U _).mono))
+    _ ≤ _ := pow_le_pow_right₀ x1 (SiegelOptimalBounds.integralBoundEqMin hU ((Le.mul (Le.add (Le.subInProof_2 le_rfl) Le.of_le_65536)
+        (Le.add (Le.subInProof_2 le_rfl) Le.of_le_65536) : Le 2 U _).mono))
 
 end MixedSiegelBounds.P

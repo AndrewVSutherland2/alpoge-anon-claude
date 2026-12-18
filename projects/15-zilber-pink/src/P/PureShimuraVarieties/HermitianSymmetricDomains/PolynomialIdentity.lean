@@ -18,7 +18,7 @@ theorem polynomialIdentity (fractionRingAlgebraMap : SiegelModularVarieties.Subm
     simp only [β, Matrix.mul_assoc, ← mul_kronecker_mul, Units.mul_inv, one_kronecker_one, Matrix.mul_one] at this
     simpa only [← Matrix.mul_assoc, Units.mul_inv, Matrix.one_mul, Units.val_mul] using this.symm)
   have h1 := fun y => mapMatrixInProof (hm (Function.invFun β (β y)) y (Function.invFun_eq ⟨y, rfl⟩))
-  choose Y z z1Impl z2Impl powMemAddSubmonoid using fun y => aevalIff_3 _ _ _ D.mem _ ((h1 y).pts (idealIdentityIdentity _).1 D.mem)
+  choose Y z z1Impl z2Impl powMemAddSubmonoid using fun y => aevalIff_3 _ _ _ D.mem _ ((h1 y).mulVec_mem_periodPoints (idealIdentityIdentity _).1 D.mem)
   have finCasesExacts := fun y => (powMemAddSubmonoid y).symm ▸ expMembership (Y y) (mem_connectedComponentIn (z1Impl y))
   let f := fun y => (β y, z y, (P y).1.map (Int.cast : ℤ → ZMod 3))
   have fin : (Set.range f).Finite := ((matrixIdentity_828 s3Impl cardGt D hc).prod ((existsRangeAtTop D.mem).prod Set.finite_univ)).subset
@@ -32,7 +32,7 @@ theorem polynomialIdentity (fractionRingAlgebraMap : SiegelModularVarieties.Subm
   have m : idealIdentity ℝ (P x * (P ⟨y, hy⟩)⁻¹) *ᵥ D.y₀ ∈ D.X := by
     have := fderivIdentityMulEqOneCommMem (h1 x) (idealIdentityIdentity _).1 D.mem (finCasesExacts x) (e2 ▸ finCasesExacts ⟨y, hy⟩)
     rwa [mulVec_mulVec, matrixInProof_33, ← idealIdentityIdentity_2, e1, _root_.mul_inv_rev, inv_inv, mul_assoc, inv_mul_cancel_left] at this
-  have auImpl : ArithmeticActionCondition_2 D.L D.y₀ (P x * (P ⟨y, hy⟩)⁻¹) := ⟨a, Set.Subset.antisymm
+  have auImpl : IsAut D.L D.y₀ (P x * (P ⟨y, hy⟩)⁻¹) := ⟨a, Set.Subset.antisymm
     (Set.image_subset_iff.2 fun _ h => connectedComponentInEqMulVecMem (mapMatrixInProof a) i D.mem m h) fun v h =>
       ⟨_, fderivIdentityMulEqOneCommMem (mapMatrixInProof a) i D.mem m h, by rw [arithmeticAction, mulVec_mulVec, i, one_mulVec]⟩⟩
   refine ⟨_, Subgroup.subset_closure ⟨auImpl, fun p q => ?_⟩, P x, (Set.Finite.mem_toFinset _).2 ⟨_, ⟨_, rfl⟩, congrArg P hx.symm⟩,
@@ -44,7 +44,7 @@ theorem polynomialIdentity (fractionRingAlgebraMap : SiegelModularVarieties.Subm
     have k := (mapMatrixInProof a).isKillingDistinct i
     have t := (mapMatrixInProof a).matrixInProof_21 (y := y) i
     convert w ⟨y, hy⟩ using 1
-    change (idealIdentity ℝ (P x))ᵀ * -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L (matrixInProof_33 _ *ᵥ y)) * idealIdentity ℝ (P x) = (idealIdentity ℝ _)ᵀ * -(isKillingDistinct D.L ℝ * matrixInProof_21 D.L y) * idealIdentity ℝ _
+    change (idealIdentity ℝ (P x))ᵀ * -(killingMatrix D.L ℝ * matrixInProof_21 D.L (matrixInProof_33 _ *ᵥ y)) * idealIdentity ℝ (P x) = (idealIdentity ℝ _)ᵀ * -(killingMatrix D.L ℝ * matrixInProof_21 D.L y) * idealIdentity ℝ _
     rw [t, e]
     nth_rewrite 2 [← k]
     simp only [transpose_mul, mul_neg, neg_mul, mul_assoc, matrixInProof_33]

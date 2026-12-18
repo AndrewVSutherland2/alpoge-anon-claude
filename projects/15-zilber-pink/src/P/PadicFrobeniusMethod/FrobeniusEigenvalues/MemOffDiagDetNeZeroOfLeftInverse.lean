@@ -161,14 +161,14 @@ theorem aevalIdentity_4 (auImpl : SpecialPointFrobenius.DetMatrixCondition_2) (D
     ((h.eq fun b m => by rw [map_mul, map_one, hP b m, hQ b m, inv_mul_cancel₀ (NumberFieldLamCondition b).1]).trans (map_one _))
   have i2Impl := mul_eq_one_comm.1 i1Impl
   have hm := aevalInProof_4 h fun a measureInProof_2 b submoduleInProof_8 m => by rw [hP a measureInProof_2, hP b submoduleInProof_8, hP _ m, hscalarImpl a measureInProof_2 b submoduleInProof_8 m]
-  have xEqZero : ∀ P : ℚ[X], aeval (0 : ℂ) P = 1 → matrixInProof_4 (aeval (ad D.L ℚ (zeroLocusGt t)) P) *ᵥ y = y := fun P h =>
+  have argumentInProof_444 : ∀ P : ℚ[X], aeval (0 : ℂ) P = 1 → matrixInProof_4 (aeval (ad D.L ℚ (zeroLocusGt t)) P) *ᵥ y = y := fun P h =>
     (idealSpanEqAeval eyImpl P).trans (by rw [totalDegreeIffEval (r := 1) (by rwa [map_zero, map_one]), one_smul])
   have ddImpl : ∀ P : ℚ[X], (∀ b ∈ S, NilIsNilpotentEngelCases (W * aeval b P)) → ∀ i j, ((d * W : ℕ) * aeval (ad D.L ℚ (zeroLocusGt t)) P i j).den = 1 := fun P h i j => by
     obtain ⟨z, hz⟩ := hd ((W : ℚ) • aeval (ad D.L ℚ (zeroLocusGt t)) P) (fun b m => ⟨_, h b m, fun v e => by
       rw [map_smul, smul_mulVec, idealSpanEqAeval e, mul_smul, Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul]⟩) i j
     rw [Nat.cast_mul, mul_assoc, ← show (z : ℚ) = d * (W * _) from hz, Rat.den_intCast]
-  refine ⟨_, d * W, ?_, ⟨mul_pos d0 submoduleInProof_24, (auImpl D y hy _ hm (det_ne_zero_of_left_inverse i1Impl) (xEqZero P ((hP 0 z).trans subfieldInProof_4))).1.2.2, _,
-    (auImpl D y hy _ (hm.fderivIdentity i2Impl) (det_ne_zero_of_left_inverse i2Impl) (xEqZero Q (by rw [hQ 0 z, subfieldInProof_4, inv_one]))).1.2.2, i1Impl, i2Impl, fun i j =>
+  refine ⟨_, d * W, ?_, ⟨mul_pos d0 submoduleInProof_24, (auImpl D y hy _ hm (det_ne_zero_of_left_inverse i1Impl) (argumentInProof_444 P ((hP 0 z).trans subfieldInProof_4))).1.2.2, _,
+    (auImpl D y hy _ (hm.fderivIdentity i2Impl) (det_ne_zero_of_left_inverse i2Impl) (argumentInProof_444 Q (by rw [hQ 0 z, subfieldInProof_4, inv_one]))).1.2.2, i1Impl, i2Impl, fun i j =>
     ⟨ddImpl P (fun b m => hP b m ▸ (NumberFieldLamCondition b).2.1) i j, ddImpl Q (fun b m => hQ b m ▸ (NumberFieldLamCondition b).2.2) j i⟩⟩, aeval_mem_adjoin_singleton ℚ _,
     fun m m0 => ?_⟩
   · rw [pow_mul]

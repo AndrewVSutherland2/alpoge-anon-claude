@@ -57,15 +57,15 @@ section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
 
 theorem powIdentity_1047 [CharZero F] (w : Valuation F Γ) (δ : F → F) {a : Fin 4 → F} {ζ : F} {X : Γ}
-    (h2 : w 2 < 1) (hz : ζ ^ 8 = -1) (s : FourTermEighthPowers.SubMatrixRelEqCases D a) (hO : FourTermEighthPowers.PostCarrier D w δ a ζ X)
+    (h2 : w 2 < 1) (hz : ζ ^ 8 = -1) (s : FourTermEighthPowers.EighthPowerSolution D a) (hO : FourTermEighthPowers.NoBoundedPairingAt D w δ a ζ X)
     (hu' : ∀ i, w (a i) = maxCoordinateValuation w a) :
     FourTermEighthPowers.maxScaledMinorRatio D w δ a ≤ maxWronskianRatio D w a ∧ maxWronskianRatio D w a ^ 2 = X ∧ w ((la D a 0 1 + la D a 2 3) ^ 2) ≤ w 2 * X := by
   obtain ⟨hc, -⟩ := powLeX_2 w δ h2 hz s hO
   obtain ⟨hnR, hxi, residueEqZero_2⟩ := hO
-  have hnc : ¬ ∃ q, FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.subMemSubmodule a ζ q) < 1 := fun ⟨q, h⟩ => hc q h
+  have hnc : ¬ ∃ q, FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.orientedPairingTuple a ζ q) < 1 := fun ⟨q, h⟩ => hc q h
   unfold FourTermEighthPowers.xi2 at hxi
   rw [dif_neg hnR, dif_neg hnc] at hxi
-  unfold FourTermEighthPowers.padicIntIffValuation at residueEqZero_2
+  unfold FourTermEighthPowers.secondaryRatio at residueEqZero_2
   rw [dif_neg hnR, dif_neg hnc] at residueEqZero_2
   have hX2 : max (maxWronskianRatio D w a) (FourTermEighthPowers.maxScaledMinorRatio D w δ a) ^ 2 = X :=
     xEqY_51 two_ne_zero (by rw [← pow_mul]; exact hxi)
@@ -78,10 +78,10 @@ theorem powIdentity_1047 [CharZero F] (w : Valuation F Γ) (δ : F → F) {a : F
   have h3 := s.ne 3
   have hwP : w (a 0 * a 1 * a 2 * a 3) = N * N * N * N := by simp only [map_mul, hu]
   have extInProof_11 : N * N * N * N ≠ 0 := mul_ne_zero (mul_ne_zero (mul_ne_zero hN hN) hN) hN
-  have hEquivPermIdentity : ∀ k, N * w (FourTermEighthPowers.equivPerm_6 D δ (FourTermEighthPowers.equivPermLam k a)) ≤ w 2 * X := by
+  have hEquivPermIdentity : ∀ k, N * w (FourTermEighthPowers.minorWronskianQuotientAtZero D δ (FourTermEighthPowers.equivPermLam k a)) ≤ w 2 * X := by
     intro k
     have hallImpl : ∀ i, w (FourTermEighthPowers.equivPermLam k a i) = N := by
-      fin_cases k <;> intro i <;> fin_cases i <;> first | exact hu _ | simp [FourTermEighthPowers.equivPermLam, existsFrameFlat, hu]
+      fin_cases k <;> intro i <;> fin_cases i <;> first | exact hu _ | simp [FourTermEighthPowers.equivPermLam, swapCoordinatePairs, hu]
     have hA := nIdentity_63 w _ N hallImpl
     have h := (Finset.le_sup (f := fun k => FourTermEighthPowers.derivativeInProof_2 D w δ (FourTermEighthPowers.equivPermLam k a)) (Finset.mem_univ k)).trans residueEqZero_2
     unfold FourTermEighthPowers.derivativeInProof_2 at h
@@ -103,7 +103,7 @@ theorem powIdentity_1047 [CharZero F] (w : Valuation F Γ) (δ : F → F) {a : F
   have hjle : ∀ k, w (a k * FourTermEighthPowers.scaledDifferentialMinor D δ a k / (a 0 * a 1 * a 2 * a 3)) ≤ FourTermEighthPowers.maxScaledMinorRatio D w δ a := fun k => by
     rw [hj]; exact Finset.le_sup (f := FourTermEighthPowers.scaledMinorValuationRatio D w δ a) (Finset.mem_univ k)
   have hS : ∀ (k : Fin 4) (T : F), (a k * FourTermEighthPowers.scaledDifferentialMinor D δ a k / (a 0 * a 1 * a 2 * a 3)) ^ 2 + T =
-      FourTermEighthPowers.equivPerm_6 D δ (FourTermEighthPowers.equivPermLam k a) * a k ^ 9 / (a 0 * a 1 * a 2 * a 3) ^ 2 →
+      FourTermEighthPowers.minorWronskianQuotientAtZero D δ (FourTermEighthPowers.equivPermLam k a) * a k ^ 9 / (a 0 * a 1 * a 2 * a 3) ^ 2 →
       w ((a k * FourTermEighthPowers.scaledDifferentialMinor D δ a k / (a 0 * a 1 * a 2 * a 3)) ^ 2 + T) ≤ w 2 * X := by
     intro k T e
     rw [e, map_div₀, map_mul, map_pow, map_pow, hu, hwP]
@@ -111,26 +111,26 @@ theorem powIdentity_1047 [CharZero F] (w : Valuation F Γ) (δ : F → F) {a : F
     rw [powIdentity_1001]
     exact mul_le_mul' (hEquivPermIdentity k) le_rfl
   have e0 : (a 0 * FourTermEighthPowers.scaledDifferentialMinor D δ a 0 / (a 0 * a 1 * a 2 * a 3)) ^ 2 + la D a 1 3 * la D a 2 3 =
-      FourTermEighthPowers.equivPerm_6 D δ (FourTermEighthPowers.equivPermLam 0 a) * a 0 ^ 9 / (a 0 * a 1 * a 2 * a 3) ^ 2 := by
-    rw [show FourTermEighthPowers.equivPerm_6 D δ (FourTermEighthPowers.equivPermLam 0 a) = (FourTermEighthPowers.scaledDifferentialMinor D δ a 0 ^ 2 + a 1 * a 2 * coordinateWronskian D a 1 3 * coordinateWronskian D a 2 3) /
+      FourTermEighthPowers.minorWronskianQuotientAtZero D δ (FourTermEighthPowers.equivPermLam 0 a) * a 0 ^ 9 / (a 0 * a 1 * a 2 * a 3) ^ 2 := by
+    rw [show FourTermEighthPowers.minorWronskianQuotientAtZero D δ (FourTermEighthPowers.equivPermLam 0 a) = (FourTermEighthPowers.scaledDifferentialMinor D δ a 0 ^ 2 + a 1 * a 2 * coordinateWronskian D a 1 3 * coordinateWronskian D a 2 3) /
       a 0 ^ 7 from rfl]
     unfold la
     first | (field_simp; ring) | field_simp
   have e1 : (a 1 * FourTermEighthPowers.scaledDifferentialMinor D δ a 1 / (a 0 * a 1 * a 2 * a 3)) ^ 2 + la D a 0 2 * la D a 3 2 =
-      FourTermEighthPowers.equivPerm_6 D δ (FourTermEighthPowers.equivPermLam 1 a) * a 1 ^ 9 / (a 0 * a 1 * a 2 * a 3) ^ 2 := by
-    rw [show FourTermEighthPowers.equivPerm_6 D δ (FourTermEighthPowers.equivPermLam 1 a) = (FourTermEighthPowers.scaledDifferentialMinor D δ (FourTermEighthPowers.equivPermLam 1 a) 0 ^ 2 +
+      FourTermEighthPowers.minorWronskianQuotientAtZero D δ (FourTermEighthPowers.equivPermLam 1 a) * a 1 ^ 9 / (a 0 * a 1 * a 2 * a 3) ^ 2 := by
+    rw [show FourTermEighthPowers.minorWronskianQuotientAtZero D δ (FourTermEighthPowers.equivPermLam 1 a) = (FourTermEighthPowers.scaledDifferentialMinor D δ (FourTermEighthPowers.equivPermLam 1 a) 0 ^ 2 +
       a 0 * a 3 * coordinateWronskian D a 0 2 * coordinateWronskian D a 3 2) / a 1 ^ 7 from rfl, arithmeticEq_20 D δ a]
     unfold la
     first | (field_simp; ring) | field_simp
   have e2 : (a 2 * FourTermEighthPowers.scaledDifferentialMinor D δ a 2 / (a 0 * a 1 * a 2 * a 3)) ^ 2 + la D a 3 1 * la D a 0 1 =
-      FourTermEighthPowers.equivPerm_6 D δ (FourTermEighthPowers.equivPermLam 2 a) * a 2 ^ 9 / (a 0 * a 1 * a 2 * a 3) ^ 2 := by
-    rw [show FourTermEighthPowers.equivPerm_6 D δ (FourTermEighthPowers.equivPermLam 2 a) = (FourTermEighthPowers.scaledDifferentialMinor D δ (FourTermEighthPowers.equivPermLam 2 a) 0 ^ 2 +
+      FourTermEighthPowers.minorWronskianQuotientAtZero D δ (FourTermEighthPowers.equivPermLam 2 a) * a 2 ^ 9 / (a 0 * a 1 * a 2 * a 3) ^ 2 := by
+    rw [show FourTermEighthPowers.minorWronskianQuotientAtZero D δ (FourTermEighthPowers.equivPermLam 2 a) = (FourTermEighthPowers.scaledDifferentialMinor D δ (FourTermEighthPowers.equivPermLam 2 a) 0 ^ 2 +
       a 3 * a 0 * coordinateWronskian D a 3 1 * coordinateWronskian D a 0 1) / a 2 ^ 7 from rfl, arithmeticEq_19 D δ a]
     unfold la
     first | (field_simp; ring) | field_simp
   have e3Impl : (a 3 * FourTermEighthPowers.scaledDifferentialMinor D δ a 3 / (a 0 * a 1 * a 2 * a 3)) ^ 2 + la D a 2 0 * la D a 1 0 =
-      FourTermEighthPowers.equivPerm_6 D δ (FourTermEighthPowers.equivPermLam 3 a) * a 3 ^ 9 / (a 0 * a 1 * a 2 * a 3) ^ 2 := by
-    rw [show FourTermEighthPowers.equivPerm_6 D δ (FourTermEighthPowers.equivPermLam 3 a) = (FourTermEighthPowers.scaledDifferentialMinor D δ (FourTermEighthPowers.equivPermLam 3 a) 0 ^ 2 +
+      FourTermEighthPowers.minorWronskianQuotientAtZero D δ (FourTermEighthPowers.equivPermLam 3 a) * a 3 ^ 9 / (a 0 * a 1 * a 2 * a 3) ^ 2 := by
+    rw [show FourTermEighthPowers.minorWronskianQuotientAtZero D δ (FourTermEighthPowers.equivPermLam 3 a) = (FourTermEighthPowers.scaledDifferentialMinor D δ (FourTermEighthPowers.equivPermLam 3 a) 0 ^ 2 +
       a 2 * a 1 * coordinateWronskian D a 2 0 * coordinateWronskian D a 1 0) / a 3 ^ 7 from rfl, arithmeticEq_15 D δ a]
     unfold la
     first | (field_simp; ring) | field_simp

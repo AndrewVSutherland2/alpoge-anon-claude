@@ -86,7 +86,7 @@ theorem exists_span_eq_maximalIdeal_card_eq_ringKrullDim : ∃ hyInProof_2, Flat
   exacts [⟨_, fun i => lowInProof_2 _ _ i, rfl⟩, ⟨_, fun _ => indicatorBase_3, rfl⟩,
     ⟨_, fun _ => constIndicatorBase, (spanRangeIdentity_2 hE).symm⟩, (T _).matrixGt_6 _ ‹_› E hE, .reflImpl _ _, .reflImpl _ _]
 variable (T) in
-theorem coneInProof_14 : SmulBoxMatrixInfixlData (coneImpl T E) :=
+theorem coneInProof_14 : IsPairingAdditiveCone (coneImpl T E) :=
   let ⟨_, hG, _⟩ := exists_span_eq_maximalIdeal_card_eq_ringKrullDim T hE h
   hG.spanInProof_5
 theorem matrixConditionSubmoduleMatrix {x : W.M.F} (hx : x ∈ coneImpl T E) : IsPolarToInvariants x ∧ IsFixedByStabilizer E x := by

@@ -21,7 +21,7 @@ theorem matrixLeSqrt_4 : ∀ (ce c : ℕ)  (Θ B x : ℝ) (w : PairMemDomUpperDa
       (N' eq eq₂ q₃ : ℕ) [NeZero q₃] (k₀ : ℤ) (a b : σ → MatrixInProof) (D R o e U δ δ₁ subringInProof_5 neZeroSubring em : ℝ) (ν : ℝ),
     OrderReductionHypotheses ce c Θ B x sc h η n m r σ N' eq eq₂ q₃ k₀ a b D R o e U δ δ₁ subringInProof_5 neZeroSubring em →
     ∀ s : NeZeroMatrixSubringBoxData_2 w sc h η σ (2 ^ eq) (2 ^ eq₂) q₃ a b (1 / 2) (1 / 2) D R o ν e (3 * sc.n * Real.log sc.Y) U δ δ₁ subringInProof_5
-      neZeroSubring em, submoduleInProof_46 s.y ≤ 3 * Real.sqrt ((m + 1) * Fintype.card σ) := by
+      neZeroSubring em, uniformRadius s.y ≤ 3 * Real.sqrt ((m + 1) * Fintype.card σ) := by
   intro ce c Θ B x w sc h η n m r σ _ _ N' eq eq₂ q₃ _ k₀ a b D R o e U δ δ₁ subringInProof_5 neZeroSubring em ν H s
   have coefficientNormInProof : 1 ≤ sc.T := (one_le_pow₀ (by linarith [H.step.ge] : (1 : ℝ) ≤ Θ)).trans H.step.pow_le
   have hh : 0 < h := lt_of_lt_of_le (pow_pos (by linarith) c) H.scales.hPowLeH
@@ -31,7 +31,7 @@ theorem matrixLeSqrt_4 : ∀ (ce c : ℕ)  (Θ B x : ℝ) (w : PairMemDomUpperDa
     exact_mod_cast hm
   have hOneBound_22 : η ≤ 1 / 50 := H.hLe_3.trans (by norm_num)
   have hpos : (0 : ℝ) ≤ 3 * Real.sqrt ((m + 1) * Fintype.card σ) := by positivity
-  unfold submoduleInProof_46
+  unfold uniformRadius
   split_ifs with hX
   · set X := hX.choose with hAlgebraMapEqEval
     have hXLeExp : IsUniformLocal X := hX.choose_spec

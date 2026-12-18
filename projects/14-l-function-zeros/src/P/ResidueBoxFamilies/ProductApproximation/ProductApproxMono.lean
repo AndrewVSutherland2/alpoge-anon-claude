@@ -61,8 +61,8 @@ theorem NumberFieldFinrankCondition_9.mono {w : ZeroFreeHalfPlane.PairMemDomUppe
 theorem approxCondition_mono_upper {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ]
     {p : σ → ℕ → ℝ → ℝ≥0} {q : σ → ℕ} [∀ α, NeZero (q α)] {y : FamImpl w (Box q)} {lo U U' δ : ℝ}
     (hU : U' ≤ U) (h : ResidueFamilyEstimates.AlgebraMapCondition_2 sc p y lo U δ) : ResidueFamilyEstimates.AlgebraMapCondition_2 sc p y lo U' δ := by
-  intro Q _ hQ differentiableOnEqExp J
-  exact h Q hQ (fun α => ⟨(differentiableOnEqExp α).1, (differentiableOnEqExp α).2.trans hU⟩) J
+  intro Q _ hQ argumentInProof_397 J
+  exact h Q hQ (fun α => ⟨(argumentInProof_397 α).1, (argumentInProof_397 α).2.trans hU⟩) J
 
 theorem powLeMul_41 {N : ℕ} {Y : ℝ} (hN : ∃ j : ℕ, N = 2 ^ j) (hY : 1 ≤ Y) (hNLePow_3 : Y ≤ N) :
     ∃ d : ℕ, d ∣ N ∧ (∃ i : ℕ, d = 2 ^ i) ∧ Y * d ≤ N ∧ (N : ℝ) ≤ 2 * Y * d := by
@@ -109,8 +109,8 @@ theorem mvPolynomialInProof_2.mono {w : ZeroFreeHalfPlane.PairMemDomUpperData} {
 theorem productApprox_mono {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ]
     {p : σ → ℕ → ℝ → ℝ≥0} {q : σ → ℕ} [∀ α, NeZero (q α)] {y : FamImpl w (Box q)} {lo U U' δ δ' : ℝ}
     (hU : U' ≤ U) (hδ : δ ≤ δ') (h : ResidueFamilyEstimates.AlgebraMapCondition_2 sc p y lo U δ) : ResidueFamilyEstimates.AlgebraMapCondition_2 sc p y lo U' δ' := by
-  intro Q _ hQ differentiableOnEqExp J
-  exact ArtinLSeries.FamilyOperations.actInProof (h Q hQ (fun α => ⟨(differentiableOnEqExp α).1, (differentiableOnEqExp α).2.trans hU⟩) J)
+  intro Q _ hQ argumentInProof_397 J
+  exact ArtinLSeries.FamilyOperations.actInProof (h Q hQ (fun α => ⟨(argumentInProof_397 α).1, (argumentInProof_397 α).2.trans hU⟩) J)
     (mul_le_mul_of_nonneg_right hδ (Real.sqrt_nonneg _))
 
 theorem matrixLogBound {σ Pl rInProof_4 : Type} [Fintype σ] [Fintype Pl] {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {m : ℕ} {k₀ k₁ : ℤ}

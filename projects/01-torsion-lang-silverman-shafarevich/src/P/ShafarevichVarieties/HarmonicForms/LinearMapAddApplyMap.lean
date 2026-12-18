@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.HarmonicForms.CompletionCompletion
-import P.ShafarevichVarieties.HarmonicForms.CompletionCompletion4
+import P.ShafarevichVarieties.HarmonicForms.NormCompletionApplyLe
 set_option autoImplicit false
 
 open Filter Topology

@@ -53,7 +53,7 @@ theorem IsUniformLocal.finTwoArrowEquivFinCasesGt {E' : MixedSampleSpace → Γ}
   funext ω α
   fin_cases α <;> rfl
 
-theorem IsUniformLocal.existsIndRangeIdentity (h : IsUniformLocal E) : ∃ B : FamElimInrDepNilData, B.Is E := by
+theorem IsUniformLocal.existsIndRangeIdentity (h : IsUniformLocal E) : ∃ B : RenamedBlock, B.Is E := by
   obtain ⟨I, hI⟩ := h.1
   exact (h.rangeIdentity (Z := fun _ => ()) (indepInProof hI (I' := ∅) (fun _ _ _ => rfl)
     (Finset.disjoint_empty_right _))).imp fun _ b => b.1
@@ -80,7 +80,7 @@ theorem Le.smulLeS [AddCommGroup Γ] (hx : Le x x) {ϱ realInProof_38 : ℝ≥0}
 end IsUniformLocal
 
 private theorem topEqSubmoduleZMod (g : stableGLModPow p j) (l : ℕ) : (matrixZModSubgroupZMod evenEmbedding g l).top W = entropyFiltration W (evenForm (column g l)) := by
-  unfold FamElimInrDepNilData.top entropyFiltration
+  unfold RenamedBlock.top entropyFiltration
   rw [submoduleZModFinrankIdentity_2]
 
 open IsDenseAtTopTheory
@@ -120,11 +120,11 @@ theorem Eqv.matrixZModEqSubmoduleZMod {x : PrimePowerFiltrationRule W (j + 1)} (
   rw [hx _ _ (submoduleZMod_15 ha), matrixZModIdentity_2 evenEmbedding (powBoundInProof_21 (p := p) (j := j))]
 
 theorem Eqv.submoduleZModFinrankIdentity_8 [W.IsDense] {x : PrimePowerFiltrationRule W (j + 1)} (hx : Eqv x) (g : stableGLModPow p j) {i i' : ℕ}
-    (h : i ≠ i') : (matrixZModSubgroupZMod evenEmbedding g i).subalgebraMvPolynomial W (x (evenForm (column g i'))) := by
+    (h : i ≠ i') : (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W (x (evenForm (column g i'))) := by
   have u := submoduleZModFinrankIdentity_7 (1 : stableGLModPow p j) i'
   have e : x (evenForm (column g i')) = stableGLToRenaming _ evenEmbedding g • x (evenForm (column 1 i')) :=
     (hx.matrixZModEqSubmoduleZMod g (zModNeZero 1 i')).symm
-  rw [e, FamElimInrDepNilData.subalgebraMvPolynomial, matrixZModSubgroupZMod, inv_smul_smul]
+  rw [e, RenamedBlock.InvSmulStepsMemDisjointStepClosure, matrixZModSubgroupZMod, inv_smul_smul]
   refine ((hx.aevalEqU u).renamingZIdentity (I := {coordIndex (p ^ (j + 1)) (evenEmbedding i')}) fun ω ω' hω => ?_).existsMvPolynomialAeval
     (Finset.disjoint_singleton.2 fun e => h (evenEmbedding.injective (congrArg Prod.snd e)))
   rw [finrankLeTotalDegree, evenForm, basisVec, finsuppEqCoord]
@@ -171,7 +171,7 @@ theorem heightLeConstantSizeC (g : stableGLModPow p j) (a : ℝ≥0) :
   simpa using finsuppEqSubmoduleZMod (W := W) g a 0
 
 theorem finsuppIdentity_8 (g : stableGLModPow p j) (i : ℕ) :
-    AddSubmonoidIsFormCondition W evenEmbedding g (Finsupp.single i (-1)) = (matrixZModSubgroupZMod evenEmbedding g i).existsCharZeroIsAlgClosed W := by
+    AddSubmonoidIsFormCondition W evenEmbedding g (Finsupp.single i (-1)) = (matrixZModSubgroupZMod evenEmbedding g i).smulNegCoordinateFiltration W := by
   simp [AddSubmonoidIsFormCondition, boxSum, subMembership, Real.toNNReal_eq_zero.2 (by norm_num : (-1 : ℝ) ≤ 0)]
 
 end ConjMetricSpaceTheory

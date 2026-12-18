@@ -97,7 +97,7 @@ theorem existsMatrixDiagonal {Γ : Type} [Fintype Γ] {y : FamImpl w Γ} {R D o 
     (X₀ : MixedSampleSpace → (Fin N → Γ)) (hValuationIdentity_3 : IsUniformLocal X₀) :
     ∃ X : MixedSampleSpace → (Fin N → Γ), IsUniformLocal X ∧ ∃ u : Fin N → w.A.M.F,
       (∀ i, IsRat w.d (u i) R D) ∧ (∀ i, dist (u i) (y.Y fun ω => X ω i) ≤ o) ∧
-      (∀ i, radius (u i) ≤ submoduleInProof_46 y + o) ∧ StepCondition (boxSum Finset.univ u) (N * R) ∧
+      (∀ i, radius (u i) ≤ uniformRadius y + o) ∧ StepCondition (boxSum Finset.univ u) (N * R) ∧
       (boxSum Finset.univ u).firstMoment = 0 ∧
       dist (boxSum Finset.univ u) ((FamImpl.pi fun _ : Fin N => y).Y X) ≤ Real.sqrt N * o ∧
       ∀ s : ℝ, ∫ t, Real.exp (s * t) ∂(boxSum Finset.univ u).rankMeasure = ∏ i, ∫ t, Real.exp (s * t) ∂(u i).rankMeasure := by

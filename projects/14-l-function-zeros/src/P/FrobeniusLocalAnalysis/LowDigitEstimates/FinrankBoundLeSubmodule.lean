@@ -106,10 +106,10 @@ theorem finrankBoundLeSubmodule : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalReso
   set u := E.ℛ.fractionRingAlgebraMap a E.top A with hu
   set v := E.ℛ.fractionRingAlgebraMap s E.top D' with hvImpl
   set x := E.ℛ.fractionRingAlgebraMap a (E.localResolutionData E.υ) W with hx
-  set valueEqZero_27 := E.rangeInclusion a (E.localResolutionData E.υ) W ⊞₂ E.rangeInclusion s E.top D with hV0
+  set argumentInProof_442 := E.rangeInclusion a (E.localResolutionData E.υ) W ⊞₂ E.rangeInclusion s E.top D with hV0
   set Y := E.S.polynomialIdentity (u ⊞₂ v) with hY
   set U := E.rangeInclusion a E.top A with hU
-  have d1 : dist valueEqZero_27 (E.rangeInclusion a (E.localResolutionData E.υ) W ⊞₂ E.rangeInclusion s E.top D') ≤ ε := by
+  have d1 : dist argumentInProof_442 (E.rangeInclusion a (E.localResolutionData E.υ) W ⊞₂ E.rangeInclusion s E.top D') ≤ ε := by
     have := ArithmeticProofFramework.RadialMetricAction.distBound (E.rangeInclusion a (E.localResolutionData E.υ) W) (E.rangeInclusion s E.top D) (E.rangeInclusion a (E.localResolutionData E.υ) W)
       (E.rangeInclusion s E.top D')
     rw [dist_self, zero_add] at this
@@ -118,9 +118,9 @@ theorem finrankBoundLeSubmodule : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalReso
     rw [dist_comm]; exact s2
   have d3 : dist (E.S.polynomialIdentity (x ⊞₂ v)) Y ≤ ε := by
     rw [dist_comm]; exact hPowEqAddNonneg.trans hEBound
-  have mvPolynomialInProof_44 : dist valueEqZero_27 Y ≤ 3 * ε := by
-    have t1 := dist_triangle valueEqZero_27 (E.rangeInclusion a (E.localResolutionData E.υ) W ⊞₂ E.rangeInclusion s E.top D') (E.S.polynomialIdentity (x ⊞₂ v))
-    have t2 := dist_triangle valueEqZero_27 (E.S.polynomialIdentity (x ⊞₂ v)) Y
+  have mvPolynomialInProof_44 : dist argumentInProof_442 Y ≤ 3 * ε := by
+    have t1 := dist_triangle argumentInProof_442 (E.rangeInclusion a (E.localResolutionData E.υ) W ⊞₂ E.rangeInclusion s E.top D') (E.S.polynomialIdentity (x ⊞₂ v))
+    have t2 := dist_triangle argumentInProof_442 (E.S.polynomialIdentity (x ⊞₂ v)) Y
     linarith
   have g1 : radius u ^ 2 + conePairing u v ≤ conePairing Y U := matrixBound_105 E.S u v
   have g2 := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.matrixLePow E.ℛ hMatrixEqLeTrans hMatrixEqLeTrans_4 htA htA hTopIdentity_28 hA
@@ -149,15 +149,15 @@ theorem finrankBoundLeSubmodule : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalReso
     rw [ArithmeticProofFramework.RadialMetricAction.xIdentity] at this
     unfold radius at maxBound_2 argumentInProof_300 ⊢
     linarith
-  have hDistEqBy_40 : radius valueEqZero_27 ≤ radius Y + dist valueEqZero_27 Y := by
+  have hDistEqBy_40 : radius argumentInProof_442 ≤ radius Y + dist argumentInProof_442 Y := by
     unfold radius
-    have := dist_triangle valueEqZero_27 Y 0
+    have := dist_triangle argumentInProof_442 Y 0
     linarith
-  have Lp := matrixLeDist_10 valueEqZero_27 Y U
-  have hNsImpl : radius valueEqZero_27 + radius Y + radius U ≤ 5 * E.Z ^ 2 + 3 * ε := by linarith
-  have inlInr : 0 ≤ radius valueEqZero_27 + radius Y + radius U :=
+  have Lp := matrixLeDist_10 argumentInProof_442 Y U
+  have hNsImpl : radius argumentInProof_442 + radius Y + radius U ≤ 5 * E.Z ^ 2 + 3 * ε := by linarith
+  have inlInr : 0 ≤ radius argumentInProof_442 + radius Y + radius U :=
     add_nonneg (add_nonneg dist_nonneg dist_nonneg) dist_nonneg
-  have hprodImpl : dist valueEqZero_27 Y * (radius valueEqZero_27 + radius Y + radius U) ≤ 3 * ε * (5 * E.Z ^ 2 + 3 * ε) :=
+  have hprodImpl : dist argumentInProof_442 Y * (radius argumentInProof_442 + radius Y + radius U) ≤ 3 * ε * (5 * E.Z ^ 2 + 3 * ε) :=
     mul_le_mul mvPolynomialInProof_44 hNsImpl inlInr (by positivity)
   have hL := (abs_le.mp Lp).1
   have hz : 3 + 15 * E.Z ^ 2 + 9 ≤ E.Z ^ 3 := by nlinarith

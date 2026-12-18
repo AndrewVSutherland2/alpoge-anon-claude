@@ -18,12 +18,12 @@ theorem countableIdentity_2 {M : ℕ} (f : CuspForm (Gamma0 M) 2) (a : ℕ → �
   rcases hF.eqOn_zero_or_eventually_ne_zero_of_preconnected
       (convex_halfSpace_im_gt 0).isPreconnected with h0 | hNeInProof
   ·
-    have rEqZero : (f : ℍ → ℂ) = 0 := by
+    have argumentInProof_438 : (f : ℍ → ℂ) = 0 := by
       funext τ
       rw [← hFMemSubmoduleDep]
       exact h0 τ.im_pos
     have h1 := hf 1
-    rw [rEqZero, qExpansion_zero] at h1
+    rw [argumentInProof_438, qExpansion_zero] at h1
     exact absurd (by simpa using h1.symm : (a 1 : ℂ) = 0) (by exact_mod_cast ha)
   ·
     have hdisc : IsDiscrete ({z : ℂ | F z = 0} ∩ {z : ℂ | 0 < z.im}) :=

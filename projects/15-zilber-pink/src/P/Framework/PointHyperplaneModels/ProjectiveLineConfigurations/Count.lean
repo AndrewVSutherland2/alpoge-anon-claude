@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.FinitePlaceLeInfinitePlace
-public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.LogHeightLeFinrank
+public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.EventuallyLeRankE
+public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.EventuallyRankELe
 public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.OnePointStep
 public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.Submodule
 import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.SumIdentity
@@ -25,7 +25,7 @@ theorem ComputableIrreducibleCondition.sumIdentity_128 (P : ComputableIrreducibl
   exact CoeffConditionEvalEvalCondition.sumIdentity_128 P
 theorem ComputableIrreducibleCondition.sum_radius_sq_sub_le (P : ComputableIrreducibleCondition p M) : ∑ j, radius (P.onePointOnePoint j) ^ 2 + ∑ a, ∑ b, radius (P.onePointInfty_2 a b) ^ 2 -
     p * (radius P.c.z ^ 2 + ∑ j, ∑ a, radius (P.z j a) ^ 2) ≤ radius P.AddSubmonoidIsFormCondition ^ 2 := by
-  obtain ⟨n, hl, hu⟩ := (P.finitePlaceLeInfinitePlace.and P.logHeightLeFinrank_3).exists
+  obtain ⟨n, hl, hu⟩ := (P.eventually_le_rank_E.and P.eventually_rank_E_le).exists
   have hc : (Fintype.card (OnePoint (ZMod p)) : ℝ) = p + 1 := by
     simpa using CoeffConditionEvalEvalCondition.onePointEqAdd_5 (p := p) (1 : ℝ)
   have key := hl.trans hu

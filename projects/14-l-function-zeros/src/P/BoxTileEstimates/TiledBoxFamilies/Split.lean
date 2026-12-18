@@ -77,7 +77,7 @@ private theorem aEqB_156 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {A B : w.A.
   have hd : dist A B ^ 2 = 0 := by nlinarith
   exact dist_eq_zero.mp (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hd)
 
-private theorem spanMembership {w : ZeroFreeHalfPlane.PairMemDomUpperData} {K : Set w.A.M.F} (hK : SmulBoxMatrixInfixlData K) {ι : Type} (s : Finset ι)
+private theorem spanMembership {w : ZeroFreeHalfPlane.PairMemDomUpperData} {K : Set w.A.M.F} (hK : IsPairingAdditiveCone K) {ι : Type} (s : Finset ι)
     (u : ι → w.A.M.F) (hu : ∀ i ∈ s, u i ∈ K) : boxSum s u ∈ K := by
   unfold boxSum
   have key : ∀ l : List ι, (∀ i ∈ l, u i ∈ K) → (l.map u).foldr (· ⊞₂ ·) 0 ∈ K := by
@@ -91,8 +91,8 @@ private theorem spanMembership {w : ZeroFreeHalfPlane.PairMemDomUpperData} {K : 
   exact key _ fun i hi => hu i (Finset.mem_toList.mp hi)
 
 private theorem emptyEqInl {Q : σ → ℕ} (u : ℤ) (Y : Box Q) (π : Pl) (i : Fin 2) :
-    (emptyInProof.mvPolynomialDvdAeval u (fun i => Y (inlInProof_15 e π i)) i : ZMod (Q (inlInProof_15 e π i))) =
-      e.mvPolynomialDvdAeval u Y (inlInProof_15 e π i) := by
+    (emptyInProof.boxShearEquiv u (fun i => Y (inlInProof_15 e π i)) i : ZMod (Q (inlInProof_15 e π i))) =
+      e.boxShearEquiv u Y (inlInProof_15 e π i) := by
   show emptyInProof.boxInProof_10 u (fun i => Y (inlInProof_15 e π i)) i = e.boxInProof_10 u Y (e (Sum.inl (π, i)))
   unfold InjectiveElimCondition.boxInProof_10
   rw [e.symm_apply_apply]
@@ -100,7 +100,7 @@ private theorem emptyEqInl {Q : σ → ℕ} (u : ℤ) (Y : Box Q) (π : Pl) (i :
   · rfl
   · rfl
 
-private theorem notInr_2 (i : rInProof_4) : ¬ e.LimitsPullbackCondition (e (Sum.inr i)) := by
+private theorem notInr_2 (i : rInProof_4) : ¬ e.IsUpperCoordinate (e (Sum.inr i)) := by
   rintro ⟨π, h⟩
   have := e.injective h
   simp at this
@@ -119,7 +119,7 @@ def evalEqUniv_2 (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ) : ∀ x, FamImp
 
 theorem famBoxEqFam_3 (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ) (X : MixedSampleSpace → Box Q) (hX : IsUniformLocal X) :
     (famBox e J u).Y X = (FamImpl.pi (evalEqUniv_2 e J u)).Y fun o => split e Q (X o) := by
-  set S : MixedSampleSpace → Box Q := fun o => e.mvPolynomialDvdAeval u (X o) with hSdef
+  set S : MixedSampleSpace → Box Q := fun o => e.boxShearEquiv u (X o) with hSdef
   have hS : IsUniformLocal S := FamilyOperations.comapGt (e.submoduleCondition_3 u) X hX
   have hSc := (ArithmeticProofFramework.ResidueGeometry.iffCardSubmoduleIndep (E := fun α o => S o α)).mp hS
   set x : σ → w.A.M.F := fun α => (J α).Y fun o => S o α with hxdef
@@ -136,7 +136,7 @@ theorem famBoxEqFam_3 (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ) (X : Mixed
     intro y _
     rcases y with π | i
     · show boxSum Finset.univ (fun i : Fin 2 =>
-          (J (inlInProof_15 e π i)).Y fun o => emptyInProof.mvPolynomialDvdAeval u (fun i => X o (inlInProof_15 e π i)) i) = _
+          (J (inlInProof_15 e π i)).Y fun o => emptyInProof.boxShearEquiv u (fun i => X o (inlInProof_15 e π i)) i) = _
       apply ArithmeticProofFramework.ResidueGeometry.spanIdentity
       intro i _
       show (J (inlInProof_15 e π i)).Y _ = (J (inlInProof_15 e π i)).Y _
@@ -181,7 +181,7 @@ theorem coeffConditionGtMul {sc : UltrafilterTendstoAtTopRepData} {st : σ → �
   have he : 0 ≤ sc.e := sc.valuePos.le
   rcases x with π | i
   · have h := ArtinLSeries.BoxShearEstimates.ApproxBoxTheory.coeffConditionGtCard (fun i : Fin 2 => J (inlInProof_15 e π i))
-      (emptyInProof.mvPolynomialDvdAeval u) (emptyInProof.submoduleCondition_3 u) ht (R := R) (by simpa using hR)
+      (emptyInProof.boxShearEquiv u) (emptyInProof.submoduleCondition_3 u) ht (R := R) (by simpa using hR)
     simp only [Fintype.card_fin, Nat.cast_ofNat] at h
     exact h
   · have hG : 0 ≤ (t : ℝ) * sc.G := mul_nonneg t.2 (by linarith [sc.tEqLeSelfPowLe, sc.maxBound])

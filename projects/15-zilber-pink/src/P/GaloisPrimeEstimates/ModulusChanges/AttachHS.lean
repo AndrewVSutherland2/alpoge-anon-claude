@@ -70,19 +70,19 @@ theorem cardPos_3 {x x' : w.W.M.F} {R R' B B' e e' δ S : ℝ} (hx : w.IsHomogen
             dist y z ^ 2 ≤ dist (w.polynomialIdentity P y) (w.polynomialIdentity P z) ^ 2 + 8 * S * K := by
   obtain ⟨y₀, hy₀, hdy⟩ := hx
   obtain ⟨z₀, hz₀, hDistStrictBound⟩ := hx'
-  obtain ⟨y, z, f, h1, h2, h3, h4, h5, rEqZero, hfsImpl, hred⟩ :=
+  obtain ⟨y, z, f, h1, h2, h3, h4, h5, argumentInProof_438, hfsImpl, hred⟩ :=
     ZeroFreeHalfPlane.Field.SubmoduleMaskElimMaskData.distBound_31 w.toSubmoduleMaskElimMaskData w.algebraMapInProof_5.box hy₀ hz₀ hδ hS hS'
   have hR0Impl : 0 ≤ R := ArithmeticProofFramework.ResidueGeometry.StepCondition.valueNonneg_3 hy₀.range (ZeroFreeHalfPlane.Field.IntegralNonposBasicTheory.matrixIdentity_7 w.toExt)
   have hS0 : 0 < S := by linarith
   have hc : 0 ≤ w.algebraMapInProof * S := mul_nonneg (by linarith [w.algebraMapInProof_5.hundred]) hS0.le
   have hq : 0 < 2 * S / δ := div_pos (by linarith) hδ
-  have differentiableOnEqExp : Real.log (2 * S / δ) ≤ 2 * S / δ := (Real.log_le_sub_one_of_pos hq).trans (by linarith)
+  have argumentInProof_397 : Real.log (2 * S / δ) ≤ 2 * S / δ := (Real.log_le_sub_one_of_pos hq).trans (by linarith)
   have hH : B + B' + w.algebraMapInProof * S * Real.log (2 * S / δ) ≤ B + B' + w.algebraMapInProof * S * (2 * S / δ) := by
-    linarith [mul_le_mul_of_nonneg_left differentiableOnEqExp hc]
+    linarith [mul_le_mul_of_nonneg_left argumentInProof_397 hc]
   refine ⟨y, z, (dist_triangle y y₀ x).trans (by linarith), (dist_triangle z z₀ x').trans (by linarith), h3, h4,
     h5.trans hH, ?_⟩
   intro ω hω K hK
-  refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (cardGtPairNode_2 w hω f rEqZero hK fun T => (hfsImpl T).trans hH) le_rfl ?_
+  refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (cardGtPairNode_2 w hω f argumentInProof_438 hK fun T => (hfsImpl T).trans hH) le_rfl ?_
   intro P errInProof_14 hP
   have hSp : P ∈ w.submoduleAddSubmonoid := hω errInProof_14
   have hSK : 8 * S * f (w.pairNode P hSp) ≤ 8 * S * K :=

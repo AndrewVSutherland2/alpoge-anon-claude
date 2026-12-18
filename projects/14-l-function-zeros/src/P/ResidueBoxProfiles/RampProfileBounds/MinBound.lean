@@ -62,7 +62,7 @@ theorem logNonneg_58 {η β β₀ : ℝ} {r h₀ : ℕ} (hη : 0 < η) (hβ : 0 
   have hle : logInProof_87 η β ≤ k := by
     unfold logInProof_87
     exact Int.ceil_le.2 ((div_le_iff₀ hη).2 hLogEqMulNonneg)
-  have differentiableOnEqExp := logLeMul_24 hβ hβ'
+  have argumentInProof_397 := logLeMul_24 hβ hβ'
   refine ⟨by omega, ?_⟩
   nlinarith
 

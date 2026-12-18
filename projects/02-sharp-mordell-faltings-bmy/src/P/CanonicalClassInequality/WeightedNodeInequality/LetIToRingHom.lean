@@ -12,11 +12,11 @@ open scoped NNReal Classical Matrix
 
 open CanonicalClassInequality.SpaceAnalyticAtCondition LatticeChernInequality in
 theorem letIToRingHom : FamIndepCondition := by
-  intro o L Ω F _ _ _ _ _ _ t hB hg ρ r E η ξ hE K _ _ _ _ hx B hBI A A' n N d d' hN hA hF s π κ' ν' hν hle hκ differentiableOnEqExp
+  intro o L Ω F _ _ _ _ _ _ t hB hg ρ r E η ξ hE K _ _ _ _ hx B hBI A A' n N d d' hN hA hF s π κ' ν' hν hle hκ argumentInProof_397
   have : IsAlgClosed K := hx.closed
   obtain ⟨b₀⟩ := o.k.algebraMapIff_4 hB
   have hd : IntegralIdentityLogCondition E n d := (hF b₀).adm
-  obtain ⟨⟨hAlgebraMapNeZero, -⟩, hH⟩ := o.aMemB L Ω F t hB hg ρ r E η ξ hE
+  obtain ⟨⟨argumentInProof_405, -⟩, hH⟩ := o.aMemB L Ω F t hB hg ρ r E η ξ hE
   obtain ⟨⟨hs0, -⟩, ⟨hg0, -⟩, -⟩ := hH n d hd
   have hc : ∀ (b : FieldPointAbsoluteValueStrictData L t) (V : ValuationSubring K), Parshin.ValuationConditionConjCondition b.1 V →
       Parshin.ValuationConditionConjCondition b.1 (V.comap (algebraMap F K)) := fun b V hV a ha => by
@@ -40,7 +40,7 @@ theorem letIToRingHom : FamIndepCondition := by
     rw [mvPolynomialPolynomial_3, mapDomainEqDegree, h1, h5, show E.l.sup _ = _ from h3, ← map_pow, ← map_pow, ← map_pow, ← map_mul, ← map_mul,
       comapIffValuation_16] at heq
     have continuousLinearMapProj_3 : logHeightLeFinrank_2 (algebraMapInProof t K E) V ^ 3 = V.valuation (algebraMap F K a) / V.valuation (algebraMap F K τ) ^ E.k := by
-      rw [← powIdentity_25, algebraMapInProof, smul_smul, gEqZero.1 (generalPositionGtAlgebraMap o.gen V E.l (fun q => q) hAlgebraMapNeZero h3.symm), ← h6Impl, ← maxDistinct_2,
+      rw [← powIdentity_25, algebraMapInProof, smul_smul, gEqZero.1 (generalPositionGtAlgebraMap o.gen V E.l (fun q => q) argumentInProof_405 h3.symm), ← h6Impl, ← maxDistinct_2,
         ← powIdentity_25, ← subIdentity_14]
       norm_num
     have n1 := valueNeZero_25 (idealInclusion (algebraMap F K ∘ fun i : d => i.1.g.2)) V
@@ -60,7 +60,7 @@ theorem letIToRingHom : FamIndepCondition := by
     rw [one_smul, map_one, one_smul] at this
     exact (congrArg (MeasurableSpaceMeasureCondition_4.inlInr_50 π) this).trans (MeasurableSpaceMeasureCondition_4.inlInrIdentity_6 π e)
   refine ⟨valuationBound_29.2 ⟨1, one_ne_zero, fun V hV => ?_⟩, (mvPolynomialSubring d).image (π *ᵥ ·), (valuationLtIsAlgebraic d).image T, (valuationLtIsAlgebraic d').image T,
-    d.image fun i => algebraMap F K i.φ, hν, differentiableOnEqExp, hN, fun b V hV => ?_, ?_⟩
+    d.image fun i => algebraMap F K i.φ, hν, argumentInProof_397, hN, fun b V hV => ?_, ?_⟩
   · obtain ⟨b, hb⟩ := (o.prodEqZero.under L Ω t hB K V).1.1 hV
     obtain ⟨u, x, z, m, p, l, -, -, h1, h2, -, -, hl⟩ := (hF b).valuationBound_2 _ (hc b V hb)
     rw [map_one, ← key V u x h1 h2]

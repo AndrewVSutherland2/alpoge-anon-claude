@@ -208,7 +208,7 @@ theorem tendstoGtSingle (hW : IooCondition) {j : ℕ} (hj : j ≤ n) (hE : IsUni
     funext μ
     simp only [indicatorPrime, Set.indicator]
     split_ifs <;> simp
-  have differentiableOnEqExp : weightMass p (indicatorPrime p) = Real.log p := by
+  have argumentInProof_397 : weightMass p (indicatorPrime p) = Real.log p := by
     have h1 : ∀ᵐ μ ∂logMeasure p, μ ∉ (Set.Ico (1 : ℝ) p)ᶜ := measure_eq_zero_iff_ae_notMem.1 SubalgebraEndIdemSupportIdentityData_3.measureEqZero
     have h2 := SubalgebraEndIdemSupportIdentityData_3.sNotMem (p := p) (Set.countable_singleton (1 : ℝ))
     have hI : ∀ᵐ μ ∂logMeasure p, (indicatorPrime p μ : ℝ) = 1 := by
@@ -226,7 +226,7 @@ theorem tendstoGtSingle (hW : IooCondition) {j : ℕ} (hj : j ≤ n) (hE : IsUni
       show conePairing (S.G (indicatorPrime p) j j (lowDigits p j ∘ E)) (S.G (indicatorPrime p) j j (lowDigits p j ∘ E)) = _ from
         S.gram _ _ j j j _ hpf hpf le_rfl le_rfl hEImpl,
       matrixIdentity (S.G (indicatorPrime p) j j (lowDigits p j ∘ E)) (entropyFiltration W (lowDigits p j ∘ E)), S.matrixEqMul_2 hpf le_rfl hEImpl,
-      radius_sq_entropyFiltration_eq_entropy hEImpl.1, hEImpl.H, ZMod.card, Nat.cast_pow, Real.log_pow, hpmImpl, differentiableOnEqExp, min_self]
+      radius_sq_entropyFiltration_eq_entropy hEImpl.1, hEImpl.H, ZMod.card, Nat.cast_pow, Real.log_pow, hpmImpl, argumentInProof_397, min_self]
     ring
   exact dist_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 hd)
 

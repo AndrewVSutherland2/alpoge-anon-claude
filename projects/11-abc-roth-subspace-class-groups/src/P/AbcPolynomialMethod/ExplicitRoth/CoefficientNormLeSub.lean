@@ -12,7 +12,7 @@ theorem mvPolynomialCoefficientNorm {d : ℕ} {f : Polynomial ℤ} (hfd : f.natD
     (hy : 0 < y) (h1 : |α - x / y| ≤ 1) :
     |((optionEquivLeftEqAeval_2 (OneLeAbsCastAbsTheory.mvPolynomialInProof_191 d f) x y : ℤ) : ℝ)| ≤
       (y : ℝ) ^ d * (d * coefficientNorm f * (coefficientNorm f + 1) ^ d * |α - x / y|) := by
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     exact hirr.ne_zero (Polynomial.map_zero _)
   have hY : (0 : ℝ) < y := by exact_mod_cast hy
@@ -28,7 +28,7 @@ theorem mvPolynomialCoefficientNorm {d : ℕ} {f : Polynomial ℤ} (hfd : f.natD
   have hCastRingHomIdentity_3 : (f.map (Int.castRingHom ℝ)).eval α = 0 := by
     rw [Polynomial.eval_map, ← algebraMap_int_eq, ← Polynomial.aeval_def]
     exact hα
-  have eNNRealOfReal_10 : |α| ≤ coefficientNorm f := OneLeAbsCastAbsTheory.coefficientNormBound hfd (by omega) rEqZero hL1Impl hCastRingHomIdentity_3
+  have eNNRealOfReal_10 : |α| ≤ coefficientNorm f := OneLeAbsCastAbsTheory.coefficientNormBound hfd (by omega) argumentInProof_438 hL1Impl hCastRingHomIdentity_3
   have hrR : |(x : ℝ) / y| ≤ coefficientNorm f + 1 := by
     have h := abs_add_le α ((x : ℝ) / y - α)
     rw [show α + ((x : ℝ) / y - α) = x / y by ring, abs_sub_comm] at h

@@ -46,7 +46,7 @@ theorem distIdentity_52 (v : ZeroFreeHalfPlane.PairMemDomUpperData) {P : Nat.Pri
         rw [e1]; simp only [ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard, hc]
     _ = (v.core P).evalEqZero_2 (boxSum Finset.univ fun α => boxSum Finset.univ fun β =>
           spanRange (v.sys P h7) n (a (α, β)) (E (α, β))) := by
-        rw [SmulBoxMatrixInfixlData.spanIdentity_15 hK (w := fun i => spanRange (v.sys P h7) n (a i) (E i)) hmem]
+        rw [IsPairingAdditiveCone.spanIdentity_15 hK (w := fun i => spanRange (v.sys P h7) n (a i) (E i)) hmem]
     _ = _ := by rw [e3Impl]; simp only [e2]
 
 end ClsPrimesCondition

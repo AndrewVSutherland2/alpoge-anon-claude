@@ -31,7 +31,7 @@ theorem heightOneSpectrumValuation_9 (b : IndependentGeneratorDimensionData) : {
     ¬C.GrpOverCondition (l.valuation F).valuationSubring}.Finite := by
   have hK := (b.words' F C).1
   obtain ⟨φ, hφ, -⟩ := id hK.1
-  have hConstantCoeffEqZero : φ ≠ 0 := fun h => hφ (h ▸ isAlgebraic_zero)
+  have argumentInProof_407 : φ ≠ 0 := fun h => hφ (h ▸ isAlgebraic_zero)
   have tr : ∀ ψ ∈ ({φ, φ⁻¹} : Set C.field), Transcendental F ψ := by
     rintro _ (rfl | rfl)
     exacts [hφ, fun h => hφ (IsAlgebraic.inv_iff.1 h)]
@@ -46,9 +46,9 @@ theorem heightOneSpectrumValuation_9 (b : IndependentGeneratorDimensionData) : {
   set O := l.valuationSubringAtPrime F
   have : IsScalarTower (𝓞 F) O C.field := .of_algebraMap_eq fun _ => rfl
   have := IsLocalization.isNoetherianRing l.asIdeal.primeCompl O inferInstance
-  obtain ⟨G⟩ := b.dimensionInProof_9 O C.field φ hConstantCoeffEqZero
-  obtain ⟨hp, hs⟩ := b.dimensionInProof_10 O C.field φ G hConstantCoeffEqZero
-  obtain ⟨G', i', hb⟩ := b.dimensionInProof_12 F C.field O φ G hConstantCoeffEqZero
+  obtain ⟨G⟩ := b.dimensionInProof_9 O C.field φ argumentInProof_407
+  obtain ⟨hp, hs⟩ := b.dimensionInProof_10 O C.field φ G argumentInProof_407
+  obtain ⟨G', i', hb⟩ := b.dimensionInProof_12 F C.field O φ G argumentInProof_407
   obtain ⟨C', e, he, ⟨f⟩, -⟩ := b.dimensionInProof_11 F C.field φ G' hK hφ
   obtain ⟨e', heImpl⟩ := (b.birationalInProof_31 F C C').2 ⟨f.symm⟩
   refine ⟨G.X, G.t, e'.hom ≫ e.hom ≫ i', hs fun ψ hψ => ?_, hp fun ψ hψ => ?_, ?_⟩

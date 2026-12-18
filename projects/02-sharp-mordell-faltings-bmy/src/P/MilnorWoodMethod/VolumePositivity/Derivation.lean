@@ -157,7 +157,7 @@ private theorem fEqZero_35 (hL : ModelCondition) (U : SpaceMvPolynomialIsCoverin
       exact mul_le_mul_of_nonneg_right (norm_add_le _ _) (Real.exp_pos _).le
     rw [← ENNReal.toReal_add hA hB]
     exact ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨hA, hB⟩) hle
-  · obtain ⟨hfH, rEqZero, hfm⟩ := hf
+  · obtain ⟨hfH, argumentInProof_438, hfm⟩ := hf
     have cf := hcont f hfH
     have hm : U.eNNRealLeMetric (fun z => ‖f z‖ₑ ^ 2 * ENNReal.ofReal (Real.exp (-φ z))) = 0 := by
       unfold sqrtENNReal at h0
@@ -176,7 +176,7 @@ private theorem fEqZero_35 (hL : ModelCondition) (U : SpaceMvPolynomialIsCoverin
       have hpos := Real.exp_pos (-φ x)
       have h2 : ‖f x‖ ^ 2 ≤ 0 := by nlinarith [sq_nonneg ‖f x‖]
       exact norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 (le_antisymm h2 (sq_nonneg _)))
-    · exact rEqZero x hx
+    · exact argumentInProof_438 x hx
 
 private def univSup (U : SpaceMvPolynomialIsCoveringMapOnData X n) (φ : X → ℝ) (f : X → ℂ) : ℝ :=
   (⨆ x ∈ U.Ω, ‖f x‖ₑ * ENNReal.ofReal (Real.exp (-φ x / 2))).toReal

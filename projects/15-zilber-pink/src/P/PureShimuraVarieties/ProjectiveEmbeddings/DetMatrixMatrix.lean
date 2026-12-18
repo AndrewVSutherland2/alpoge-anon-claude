@@ -17,7 +17,7 @@ theorem existsEmptySubsetFiniteEmpty {A : Type} {X W : Set A} {𝓕 : Set (A →
     fun _ ⟨T, t, _, e⟩ => ⟨T, t.trans s, e⟩
   exact ⟨T, t.trans s, f, Subset.antisymm (fun _ u => ⟨u.1, fun g a => u.2 g (t a)⟩) fun τ u => ⟨u.1, fun g a =>
     (m ⟨insert g T, insert_subset a t, f.insert g, rfl⟩ (fun _ w => ⟨w.1, fun g' a' => w.2 g' (mem_insert_of_mem _ a')⟩) u).2 g (mem_insert ..)⟩⟩
-theorem closedMemArithmeticAction (v : padicAlgCl) {E : Dt} {Δ} (a : DimCondition E.L E.y₀ Δ) {R} (c : SiegelModularVarieties.F.ClosedImpl E.X E.castGtDet R) (i : fixedFieldMemIcc (E.subMembership 3) R = R)
+theorem closedMemArithmeticAction (v : padicAlgCl) {E : Dt} {Δ} (a : Arithmetic E.L E.y₀ Δ) {R} (c : SiegelModularVarieties.F.ClosedImpl E.X E.castGtDet R) (i : fixedFieldMemIcc (E.subMembership 3) R = R)
     {S : Set (memPts E.n)} (s : S ⊆ Δ) : SiegelModularVarieties.F.ClosedImpl E.X (coeffEqSign E Δ) (fixedFieldMemIcc Δ {z ∈ R | ∀ g ∈ S, arithmeticAction g z ∈ R}) := by
   obtain ⟨le, Λ, -, f1, f3Impl, nm⟩ := (v.ixImpl E).2 Δ a
   obtain ⟨T, t1, t2⟩ := submoduleZModEqAlg (Λ := Λ) (H := Δ) ⟨mt (Subgroup.relIndex_eq_zero_of_le_right le) f1.2.1⟩
@@ -44,7 +44,7 @@ theorem closedMemArithmeticAction (v : padicAlgCl) {E : Dt} {Δ} (a : DimConditi
 theorem detMatrixMatrix : MaximalCondition := fun v detMatrix D Γ κ _ θ 𝒯 ar B N ι _ γ s => by
   obtain ⟨μ, hu⟩ := isGaloisLeFinrank (X := D.X) (θ := θ) N
   suffices ∀ r, ∃ C, ∀ y : Fin r → _, (∀ l, y l ∈ D.X) → ∀ Z, Z = {p ∈ D.X | matrixInProof_16 θ N (Fin.cons p y : Fin (r + 1) → _)} →
-      MvPolynomialEvalCondition_9 D.L D.y₀ Γ C (fixedFieldMemIcc Γ (Z ∩ ⋂ q ∈ s, arithmeticAction (γ q).1 '' Z)) by
+      CutOutInWeight D.L D.y₀ Γ C (fixedFieldMemIcc Γ (Z ∩ ⋂ q ∈ s, arithmeticAction (γ q).1 '' Z)) by
     choose C c using this
     refine ⟨(Finset.range (μ + 1)).sup C, fun Z z => ?_⟩
     obtain ⟨r, l, y, a, b⟩ := hu Z z

@@ -40,13 +40,13 @@ private theorem numberFieldBound_6 (a : 𝓞 L) (i l : Fin 2) :
   fin_cases i <;> fin_cases l <;> simp [matrixInProof_31, h1, hz, hneg] <;> linarith
 
 private theorem natAbsLeExp_3 {k : ℕ} (cN : Fin k → ℤ) (a : 𝓞 L) {T : ℝ}
-    (differentiableOnEqExp : ∀ v, Real.log (1 + |(cN v : ℝ)|) ≤ T ^ 2)
+    (argumentInProof_397 : ∀ v, Real.log (1 + |(cN v : ℝ)|) ≤ T ^ 2)
     (haTImpl : Real.log (1 + NumberField.house (a : L)) ≤ T ^ 2) :
     ((∑ v, ((cN v).natAbs + 1) + ⌈NumberField.house (a : L)⌉₊ + 1 : ℕ) : ℝ) ≤
       ((k : ℝ) + 2) * Real.exp (T ^ 2) := by
   have he1 : 1 ≤ Real.exp (T ^ 2) := Real.one_le_exp (by positivity)
   have hc : ∀ v, ((cN v).natAbs : ℝ) + 1 ≤ Real.exp (T ^ 2) := fun v => by
-    have h := (Real.log_le_iff_le_exp (by positivity)).1 (differentiableOnEqExp v)
+    have h := (Real.log_le_iff_le_exp (by positivity)).1 (argumentInProof_397 v)
     rw [Nat.cast_natAbs, Int.cast_abs]
     linarith only [h]
   have ha0 := NumberField.house_nonneg (a : L)
@@ -116,7 +116,7 @@ open SnocLastSnocCastSuccTheory in
 theorem castSuccEqMatrix_2 (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCondition} {k : ℕ} (cN : Fin k → ℤ) (D : BinaryForms.Data w.W.M k)
     (hg : ∀ v, D.g v = toF (matrixInProof_31 ((cN v : ℤ) : 𝓞 L))) (hfin : ∀ v, w.RangeStepCondition (D.z v)) {T R B : ℝ}
     (hT : 100 ≤ T) (hk : 3 ≤ k) (hR1 : 1 ≤ R) (hB0 : 0 ≤ B) (hR : ∀ v, (D.R v : ℝ) ≤ R)
-    (hD : ∀ v, w.heightImpl (D.z v) ≤ B) (differentiableOnEqExp : ∀ v, Real.log (1 + |(cN v : ℝ)|) ≤ T ^ 2) (hAlgebraMapLeT : w.algebraMapInProof ≤ T)
+    (hD : ∀ v, w.heightImpl (D.z v) ≤ B) (argumentInProof_397 : ∀ v, Real.log (1 + |(cN v : ℝ)|) ≤ T ^ 2) (hAlgebraMapLeT : w.algebraMapInProof ≤ T)
     (hComputableGt : (Fintype.card w.D : ℝ) ≤ T) (hΛ : ((k + 2) * (R + B + T + 100)) ^ 90 ≤ ω.Λ)
     (a : 𝓞 L) (ha : ∀ v, a ≠ ((cN v : ℤ) : 𝓞 L)) (haTImpl : Real.log (1 + NumberField.house (a : L)) ≤ T ^ 2)
     (y : w.W.M.F) (hyf : w.RangeStepCondition y) {R₁ : ℕ} (hyI : IsIntegerStepWithin y R₁) (hR₁ : (R₁ : ℝ) ≤ R) (hyh : w.heightImpl y ≤ R) :
@@ -234,7 +234,7 @@ theorem castSuccEqMatrix_2 (w : PairMemDomUpperData L) {ω : TotalDegreeRegularC
     have h2 := hExpEqLeCeil B hB0 (by linarith only [hR1, hT])
     linarith only [h1, h2, hyh, commuteInProof_57]
   have logInProof_157 : Real.log (E.H : ℝ) ≤ 2 * X + (2 * X) ^ 2 := by
-    have realInProof_55 := natAbsLeExp_3 (L := L) cN a differentiableOnEqExp haTImpl
+    have realInProof_55 := natAbsLeExp_3 (L := L) cN a argumentInProof_397 haTImpl
     have expInProof_149 : (1 : ℝ) ≤ (E.H : ℝ) := by exact_mod_cast E.one_le
     rw [← hH] at realInProof_55
     have h1 := Real.log_le_log (by linarith only [expInProof_149]) realInProof_55

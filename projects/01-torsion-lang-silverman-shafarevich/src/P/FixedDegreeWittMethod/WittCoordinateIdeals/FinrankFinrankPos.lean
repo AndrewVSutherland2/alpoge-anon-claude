@@ -377,7 +377,7 @@ theorem finrankFinrankPos_12 : CardConditionLenConditionCondition_5 := by
   have hW' : (0 : ℝ) < W := by exact_mod_cast hW
   obtain ⟨hJ1, hPrimorial⟩ := powLeMul_26 hfE hJImpl
   have hJ0Impl : 0 ≤ J := le_trans (by positivity) hJ1
-  have differentiableOnEqExp : ∑ l, Height.logHeight₁ (x l) ≤ finrank ℚ F * (K * J) := by
+  have argumentInProof_397 : ∑ l, Height.logHeight₁ (x l) ≤ finrank ℚ F * (K * J) := by
     have h : ∑ l, ht (x l) = (∑ l, Height.logHeight₁ (x l)) / finrank ℚ F := by rw [Finset.sum_div]; rfl
     rw [h, div_le_iff₀ (by positivity)] at hFinrankIdentity
     linarith

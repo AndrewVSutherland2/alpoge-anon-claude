@@ -13,9 +13,9 @@ open SpecialClosureComplexity (submoduleInProof_31 CardConditionLogCondition)
 variable {D₀ D : Dt} {κ κ' : Type} [Fintype κ] [Fintype κ'] {B B' : ℝ}
 
 theorem addGtPow {A : Type} {X : Set A} {w w₀ k : ℕ} {a : A → ℂ} {b : A → κ → ℂ} {c : A → κ' → ℂ} {d ρ : ℂ} (h : SubmoduleMvPolynomialCondition X B w a b)
-    (h' : ∀ i, SubmoduleMvPolynomialCondition X B' w₀ (fun x => d * (ρ • b x) i ^ k) c) (mvPolynomialInProof : 0 < k) (finsuppStrictBound : 0 < w₀) :
+    (h' : ∀ i, SubmoduleMvPolynomialCondition X B' w₀ (fun x => d * (ρ • b x) i ^ k) c) (mvPolynomialInProof : 0 < k) (argumentInProof_399 : 0 < w₀) :
     SubmoduleMvPolynomialCondition X (k * B + w * B') (w * w₀) (fun x => d ^ w * (ρ ^ w * a x) ^ k) c :=
-  (mvPolynomialLin _ _ _ _ _ B' _ _ _ _ c finsuppStrictBound ((mvPolynomialLin _ _ κ _ _ 0 _ _ _ _ 0 mvPolynomialInProof (mvPolynomialLin _ _ κ _ _ 0 _ _ _ _ 0 mvPolynomialInProof
+  (mvPolynomialLin _ _ _ _ _ B' _ _ _ _ c argumentInProof_399 ((mvPolynomialLin _ _ κ _ _ 0 _ _ _ _ 0 mvPolynomialInProof (mvPolynomialLin _ _ κ _ _ 0 _ _ _ _ 0 mvPolynomialInProof
     ((mvPolynomialLin _ _ κ _ _ 0 _ _ _ _ 0 mvPolynomialInProof h).2.2.2.2 fun _ => ρ)).2.1).2.2.2.2 fun _ => d)).1 h'
 theorem cardCondition_3 {z : κ → ℂ} (h : CardCondition B z) (l : B ≤ B') : CardCondition B' z := h.imp_right (.imp fun _ a => ⟨a.1, fun i => W.ConsInjectiveIffLinearIndependentTheory.mono (a.2 i) l⟩)
 theorem supIdentityEqNone {r M w Δ : ℕ} {z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} (h : RankMatrixCondition D M w z Δ) {x} (q : x ∈ D.X) : z x ≠ 0 :=
@@ -29,10 +29,10 @@ theorem etaleCoordinates_3 {z : MatrixMvPolynomialCondition D.n ℝ → κ → �
 theorem impOfNatLe_3 {α : submoduleInProof_31 D₀ D} {N N' X X' : ℕ} (h : PrimeMatrixCondition D₀ D α N X) (l : N ≤ N') (l' : X ≤ X') : PrimeMatrixCondition D₀ D α N' X' :=
   ⟨h.1.imp fun _ a => ⟨a.1, a.2.1.trans l, a.2.2⟩, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1.trans (Int.ofNat_le.2 l'), h.2.2.2.2.2⟩
 theorem detNatAbs_2 {α : FlipCondition D.n ℚ} {N : ℕ} (h : D.subsemiringDep D α) (p : 0 < N) (d : ∀ i j, (α i j).den ∣ N) :
-    PrimeMatrixCondition D D α N ((isKillingDistinct D.L ℤ).det.natAbs + 3) := ⟨⟨N, p, le_rfl, d⟩, h.1, h.2.2.1, h.2.2.2, by push_cast; omega, fun v _ =>
+    PrimeMatrixCondition D D α N ((killingMatrix D.L ℤ).det.natAbs + 3) := ⟨⟨N, p, le_rfl, d⟩, h.1, h.2.2.1, h.2.2.2, by push_cast; omega, fun v _ =>
   Submodule.subset_span ⟨1, α⁻¹ *ᵥ v, fun _ => (one_mul _).trans (mul_one _).symm, by
     rw [one_mulVec, mulVec_mulVec, mul_nonsing_inv _ (isUnitDet_4 h), one_mulVec]⟩⟩
-theorem detNatAbs : PrimeMatrixCondition D D 1 ((isKillingDistinct D.L ℤ).det.natAbs + 3) ((isKillingDistinct D.L ℤ).det.natAbs + 3) :=
+theorem detNatAbs : PrimeMatrixCondition D D 1 ((killingMatrix D.L ℤ).det.natAbs + 3) ((killingMatrix D.L ℤ).det.natAbs + 3) :=
   detNatAbs_2 subsemiringDep_6 (by omega) (denDvdQ_2 (by omega) (nsmul_mem (one_mem _) _))
 theorem uniformPoints_5 {t : ℝ} (h : 2 ≤ t) (a : ℕ) : (a : ℝ) + 1 ≤ t ^ a := by
   linarith [one_add_mul_sub_le_pow (show -1 ≤ t by linarith) a, le_mul_of_one_le_right a.cast_nonneg (show 1 ≤ t - 1 by linarith)]

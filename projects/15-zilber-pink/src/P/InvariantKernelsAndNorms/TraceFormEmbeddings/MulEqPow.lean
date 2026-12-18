@@ -72,8 +72,8 @@ theorem mulEqPow_2 : SubalgebraEndCondition_2 := fun _ m => ⟨0, fun D ρ ψ a 
     · rw [mulVec_mulVec, ← map_mul, ← mul_assoc, w, map_mul, map_mul, ← mulVec_mulVec, ← mulVec_mulVec, gLePow, mulVec_zero]
     · rw [map_sub, sub_mulVec, hvImpl i c cs ci _ a1, mv _ _ (hx i ▸ (mulIdentity_211 p l' y).symm), v3, mulVec_smul, sub_self]
   have C := fun i => logLeFinrank (s := s) fun c cs => (hs' c cs).2.2.lt_or_gt.elim (fun ci => by
-    obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ := W i _ (hs' c cs).2.1 (by simpa using ci)
-    exact ⟨star w, star_ne_zero.2 finsuppStrictBound, by rw [starIdentity_10, w1Impl]; simp, by rw [starIdentity_10, w2Impl], by rw [starIdentity_10, submoduleExpSym, star_zero],
+    obtain ⟨w, argumentInProof_399, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ := W i _ (hs' c cs).2.1 (by simpa using ci)
+    exact ⟨star w, star_ne_zero.2 argumentInProof_399, by rw [starIdentity_10, w1Impl]; simp, by rw [starIdentity_10, w2Impl], by rw [starIdentity_10, submoduleExpSym, star_zero],
       by rw [starIdentity_10, submoduleInProof_20, star_zero]⟩) (W i c cs)
   simp only [← map_mul, matrixIdentity_81, sc] at C
   simp only [← matrixIdentity_81, (matrixEqRank _).1] at C

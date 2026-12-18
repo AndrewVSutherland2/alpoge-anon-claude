@@ -163,7 +163,7 @@ theorem iccSinLeExp (σ t : ℂ) (K : ℕ) (j k : ℤ) (hk : |k| ≤ K)
 theorem powLeIccSin (σ t : ℂ) (K : ℕ) (l : ℝ) (hl : 1 ≤ l) (hσ : 1 / (2 * l) ≤ |σ.im|)
     (ht : ‖t‖ ≤ 1 / (8 * l)) : (1 / (8 * l)) ^ (2 * (2 * K + 1)) ≤ ‖iccSin_2 σ K t ^ 2‖ := by
   rw [iccSinEqIcc]
-  have hAlgebraMapNeZero : 0 < l := by linarith
+  have argumentInProof_405 : 0 < l := by linarith
   have hreImpl : |t.re| ≤ 1 / (8 * l) := (Complex.abs_re_le_norm t).trans ht
   have himImpl : |t.im| ≤ 1 / (8 * l) := (Complex.abs_im_le_norm t).trans ht
   have h8Impl : 1 / (8 * l) ≤ 1 / 8 := by

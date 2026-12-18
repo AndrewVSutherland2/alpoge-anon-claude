@@ -46,7 +46,7 @@ open SiegelModularVarieties.MumfordTateBounds (subalgebraInProof DerivationMvPol
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 def ContainsSpecialLinearSpanBound_2 : Prop := ∀ g, ∀ R₀ : ℕ, SiegelOptimalBounds.IsLarge R₀ → g ≤ R₀ → ∃ e : ℕ, e ≤ SiegelOptimalBounds.E 1 R₀ ∧
-  ∀ r M, 4 ∣ M → 0 < M → ∀ T ∈ detEqUniv g r, ∀ c₀, spanBound M (rankLeMinpoly T) c₀ ≠ 0 →
+  ∀ r M, 4 ∣ M → 0 < M → ∀ T ∈ upperLeftSiegelDomain g r, ∀ c₀, spanBound M (rankLeMinpoly T) c₀ ≠ 0 →
   ∀ (N n : ℕ) (x : idealMvPowerSeries_2 g → ℤ) (m : Fin r → ℤ), 0 < N → ∑ j, |m j| ≤ n → Le (e * (n ^ 2 + 1))
     ![polynomialMvPolynomial_3 T (ThetaFunctions.finrankIdentity N x) m / spanBound M (rankLeMinpoly T) c₀] ((fun p : Fin 2 × _ => ![1, 1 / 2] p.1 * rtImpl (co M T) p.2) ^ (e * (n ^ 2 + 1)))
 def ContainsSpecialLinearNumberField_8 : Prop := ∀ g r M, 0 < M → ∀ R₀ : ℕ, SiegelOptimalBounds.IsLarge R₀ → g ≤ R₀ → r ≤ R₀ → M ≤ R₀ → ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 1 R₀ ∧
@@ -95,7 +95,7 @@ def ContainsSpecialLinearCondition_18 : Prop := ∀ g r, ∀ R₀ : ℕ, SiegelO
   OptimalSubvarieties.IntegralIdentityLogCondition (mk true 𝔨 B L) T → ∃ β D lieComap B', mapMatrixIdentity_2 β ∧ MvPolynomialIsHomogeneousCondition_2 D β ∧ D ≤ (Y + 2) ^ c ∧ ToSubmoduleLieCondition ((Y + 2) ^ c) lieComap B' L ∧
     OptimalSubvarieties.IntegralIdentityLogCondition (mk true lieComap B' L) (castToBlocks β T')
 def ContainsSpecialLinearElimCard_3 : Prop := ∀ g r, ∀ R₀ : ℕ, SiegelOptimalBounds.IsLarge R₀ → g ≤ R₀ → r ≤ R₀ → ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 2 R₀ ∧
-  ∀ X : ℝ, ∀ T ∈ detEqUniv g r, HasSliceWitness X T → ∃ (g₀ g₁ Y : ℕ) (h : g = g₀ + g₁), 0 < g₁ ∧
+  ∀ X : ℝ, ∀ T ∈ upperLeftSiegelDomain g r, HasSliceWitness X T → ∃ (g₀ g₁ Y : ℕ) (h : g = g₀ + g₁), 0 < g₁ ∧
   (Y : ℝ) ≤ (X + 2) ^ c ∧ MorGtSubmoduleMatrixCondition Y (h ▸ T : Pt ((g₀ + g₁) + r))
 def ElimCardPolynomialCondition : Prop := ∀ g, ∀ M, EffectiveLieBounds.TwoFamGenSymData g M → ∀ r (T : Pt (g + r)) k σ, polynomialInProof_3 M T k → ThetaValueBounds.subgroupRingAut k σ → ∃ u, SrcTgtPureClsData σ T T u
 def ElimCardContainsSpecialLinear_3 : Prop := ∀ g, ∀ M, EffectiveLieBounds.TwoFamGenSymData g M → ∀ r, ∀ R₀ : ℕ, SiegelOptimalBounds.IsLarge R₀ → g ≤ R₀ → r ≤ R₀ → M ≤ R₀ → ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 3 R₀ ∧
@@ -103,10 +103,10 @@ def ElimCardContainsSpecialLinear_3 : Prop := ∀ g, ∀ M, EffectiveLieBounds.T
   Module.finrank ℚ k' ≤ Module.finrank ℚ k * (D + 2) ^ c ∧ polynomialInProof_3 M (castToBlocks α T) k' ∧
     sInfAlg (co M (castToBlocks α T)) ≤ (D + 2) ^ c * (sInfAlg (co M T) + 1)
 def ElimCardContainsSpecialLinear_4 : Prop := ∀ g₁, ∀ M, EffectiveLieBounds.TwoFamGenSymData g₁ M → ∀ g₀ r, ∀ R₀ : ℕ, SiegelOptimalBounds.IsLarge R₀ → g₀ ≤ R₀ → g₁ ≤ R₀ → r ≤ R₀ → M ≤ R₀ → ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 5 R₀ ∧
-  ∀ T₀ ∈ detEqUniv g₀ r, ∀ T₁ ∈ detEqUniv g₁ r, ∀ k (Y : ℕ) 𝔨 B L,
+  ∀ T₀ ∈ upperLeftSiegelDomain g₀ r, ∀ T₁ ∈ upperLeftSiegelDomain g₁ r, ∀ k (Y : ℕ) 𝔨 B L,
   polynomialInProof_3 M (morSubalgebraEndGt T₀ T₁) k → ToSubmoduleLieCondition Y 𝔨 B L → SiegelModularVarieties.IntegralIdentityLogCondition 𝔨 (rankLeMinpoly T₁) → morGt T₁ ∈ submoduleMatrix_6 ℝ B → ∃ (S : Pt r) (k' : snocLast), S.IsSymm ∧
-    ssImpl T₁ - S ∈ submoduleMatrix_6 ℂ L ∧ k ≤ k' ∧ Module.finrank ℚ k' ≤ Module.finrank ℚ k * (Y + 2) ^ c ∧ polynomialInProof_3 M (T₀ + distBound_6 g₀ S) k' ∧
-    sInfAlg (co M (T₀ + distBound_6 g₀ S)) ≤ (Y + 2) ^ c * (sInfAlg (co M (morSubalgebraEndGt T₀ T₁)) + 1)
+    ssImpl T₁ - S ∈ submoduleMatrix_6 ℂ L ∧ k ≤ k' ∧ Module.finrank ℚ k' ≤ Module.finrank ℚ k * (Y + 2) ^ c ∧ polynomialInProof_3 M (T₀ + lowerRightBlock g₀ S) k' ∧
+    sInfAlg (co M (T₀ + lowerRightBlock g₀ S)) ≤ (Y + 2) ^ c * (sInfAlg (co M (morSubalgebraEndGt T₀ T₁)) + 1)
 end OptimalSubvarieties.EffectiveLieBounds
 end
 section
@@ -121,7 +121,7 @@ def ElimCardContainsSpecialLinear_2 : Prop := ∀ g, ∀ M, (∀ a ≤ g, Effect
   ∀ (X : ℝ) (T : Pt (g + r)) (k : snocLast) [NumberField k] y, 2 ≤ X →
   MvPolynomialAevalCondition M T k y → HasSliceWitness X T → ∃ g₀ < g, ∃ (T₀ : Pt (g₀ + r)) (subInProof_23 : Sub r) (k₀ : snocLast) (_ : NumberField k₀) (y₀ : _ → k₀), k ≤ k₀ ∧
     (Module.finrank ℚ k₀ : ℝ) ≤ X ^ c * Module.finrank ℚ k ∧ MvPolynomialAevalCondition M T₀ k₀ y₀ ∧ ht y₀ ≤ X ^ c * (ht y + 1) ∧ IsSymmSubCondition subInProof_23 ∧
-    ∀ (σ : ℂ ≃+* ℂ) T' imageInProof_22 𝔲 (Y : ℝ), IsSymmSubCondition 𝔲 → σ (ThetaGaloisOrbits.mvPolynomialInProof_7 M) = ThetaGaloisOrbits.mvPolynomialInProof_7 M → F.ClosedConditionDimCondition_2 (detEqUniv g r) (OptimalSubvarieties.co M) σ T T' →
-      F.ClosedConditionDimCondition_2 (detEqUniv g₀ r) (OptimalSubvarieties.co M) σ T₀ imageInProof_22 → LieTCondition (𝔲 ⊔ subInProof_23) Y imageInProof_22 T₀ → LieTCondition 𝔲 ((X + Y) ^ c) T' T
+    ∀ (σ : ℂ ≃+* ℂ) T' imageInProof_22 𝔲 (Y : ℝ), IsSymmSubCondition 𝔲 → σ (ThetaGaloisOrbits.mvPolynomialInProof_7 M) = ThetaGaloisOrbits.mvPolynomialInProof_7 M → F.ClosedConditionDimCondition_2 (upperLeftSiegelDomain g r) (OptimalSubvarieties.co M) σ T T' →
+      F.ClosedConditionDimCondition_2 (upperLeftSiegelDomain g₀ r) (OptimalSubvarieties.co M) σ T₀ imageInProof_22 → LieTCondition (𝔲 ⊔ subInProof_23) Y imageInProof_22 T₀ → LieTCondition 𝔲 ((X + Y) ^ c) T' T
 end OptimalSubvarieties.ThetaGaloisOrbits
 end

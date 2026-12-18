@@ -62,7 +62,7 @@ private theorem natAbsLeG {x : ℤ} {H : ℕ} (h : |x| ≤ (H : ℤ)) : x.natAbs
 theorem factorialRange_10 {K : ℕ → ℕ → ℕ → ℕ} (h : CastRingHomSeparableCondition_5 K) :
     CoeffEvalCondition_4 (factorialRange_6 K) := by
   intro f hf H hH n hfnImpl hpowImpl
-  have rEqZero : f ≠ 0 := by
+  have argumentInProof_438 : f ≠ 0 := by
     rintro rfl
     simp [castRingHomRootMultiplicity] at hf
   obtain ⟨A, B, hAB, hcop, hsep, hdegImpl⟩ := mulEqIsCoprime f hf
@@ -71,13 +71,13 @@ theorem factorialRange_10 {K : ℕ → ℕ → ℕ → ℕ} (h : CastRingHomSepa
   rw [he, factorialRange_6, hHImpl]
   have hA0Impl : A ≠ 0 := by
     rintro rfl
-    exact rEqZero (by rw [← hAB, zero_mul])
+    exact argumentInProof_438 (by rw [← hAB, zero_mul])
   have hB0 : B ≠ 0 := by
     rintro rfl
-    exact rEqZero (by rw [← hAB, mul_zero])
+    exact argumentInProof_438 (by rw [← hAB, mul_zero])
   have hNatDegreeEqNatDegreeMul_2 : A.natDegree + B.natDegree = e := by rw [← he, ← hAB, natDegree_mul hA0Impl hB0]
-  have hasCompactSupportInProof_5 := coeffLePow_2 rEqZero hAB he.le hH
-  have hBc := coeffLePow_2 rEqZero ((mul_comm B A).trans hAB) he.le hH
+  have hasCompactSupportInProof_5 := coeffLePow_2 argumentInProof_438 hAB he.le hH
+  have hBc := coeffLePow_2 argumentInProof_438 ((mul_comm B A).trans hAB) he.le hH
   rw [hHImpl] at hasCompactSupportInProof_5 hBc
   obtain ⟨U, V, R, hR, factorialInProof_189, hUV⟩ :=
     rNeFactorial hcop (by omega : A.natDegree ≤ e) (by omega) hasCompactSupportInProof_5 hBc

@@ -120,7 +120,7 @@ theorem logLePow_23 {k D c : ℕ} (hk : 2 ≤ k) {N p : ℝ} (hN : 0 < N) (trans
   have hk' : (2 : ℝ) ≤ k := by exact_mod_cast hk
   have hD : 0 < D := Nat.pos_of_ne_zero <| by
     rintro rfl; rw [Nat.cast_zero, zero_pow (by omega)] at transcendentalZMod; linarith
-  have differentiableOnEqExp : Real.log (2 * N) ≤ k * (D + 1) := by
+  have argumentInProof_397 : Real.log (2 * N) ≤ k * (D + 1) := by
     have h2 : Real.log 2 ≤ 2 - 1 := Real.log_le_sub_one_of_pos (by norm_num)
     have hD' : Real.log D ≤ D - 1 := Real.log_le_sub_one_of_pos (by exact_mod_cast hD)
     have hN' : Real.log N ≤ k * Real.log D := (Real.log_le_log hN transcendentalZMod).trans_eq (Real.log_pow _ _)

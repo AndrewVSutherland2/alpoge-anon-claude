@@ -104,7 +104,7 @@ theorem sMemEval (constantCoeffEqAdd : MvPolynomialIsHomogeneousCondition_3) (il
   have hom' := hom.C_mul ((b : L) ^ d)
   refine ⟨b, ?_⟩
   generalize C ((b : L) ^ d) * F = F' at co subgroupZMod_6 it hom' ⊢
-  obtain ⟨l, finsuppStrictBound⟩ := e.ne L F' (Nat.cast_ne_zero.2 (by omega)) hom' subgroupZMod_6
+  obtain ⟨l, argumentInProof_399⟩ := e.ne L F' (Nat.cast_ne_zero.2 (by omega)) hom' subgroupZMod_6
   have idealInProof_6 : ∀ ψ, IsIntegral ℤ (val F' ψ) := fun ψ =>
     show eval₂ (Int.castRingHom L) (fun α => F'.coeff α) ψ ∈ integralClosure ℤ L from
       eval₂_mem (fun _ _ => intCast_mem _ _) it
@@ -112,7 +112,7 @@ theorem sMemEval (constantCoeffEqAdd : MvPolynomialIsHomogeneousCondition_3) (il
   have wbImpl : ∀ ι : L →+* ℂ, ‖ι (val F' (e.φ l))‖ ≤ c * M ^ c := fun ι => by
     rw [← zModMatrix ℂ ι]
     exact (h _ M M1Impl (co ι) l).1
-  obtain ⟨D, D0Impl, ⟨z, existsEqNegOfNatSmul, hz⟩, hD⟩ := idealEqLog le_rfl (idealInProof_6 _) finsuppStrictBound B1Impl wbImpl
+  obtain ⟨D, D0Impl, ⟨z, existsEqNegOfNatSmul, hz⟩, hD⟩ := idealEqLog le_rfl (idealInProof_6 _) argumentInProof_399 B1Impl wbImpl
   refine ⟨D, b0Impl, D0Impl, ?_, fun L' _ _ => ⟨fun α => ?_, ?_, fun ι => ?_⟩⟩
   · obtain ⟨ι⟩ : Nonempty (L →+* ℂ) := inferInstance
     refine (hD ι).trans (le_trans ?_ (hPowEqLeMulOfOneLeLeft.trans hT))

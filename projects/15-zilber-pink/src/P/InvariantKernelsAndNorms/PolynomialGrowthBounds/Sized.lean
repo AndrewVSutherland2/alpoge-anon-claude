@@ -206,7 +206,7 @@ variable [h : Bd S (subringInProof_5 x) i]
 instance mulEqOne_8 : Bd S (idealMvPolynomial_2 x⁻¹) i := (congrArg (Bd S · i) (congrArg subringInProof_5 (inv_inv x))).mpr h
 instance instSubring_2 : Bd S (subringInProof_5 (-x)) i := evalIdentity_31 (T := subringInProof_5 x) fun _ h => (abs_neg x).trans_le h
 instance instSubring_3 : Bd S (subringInProof_5 |x|) i := evalIdentity_31 (T := subringInProof_5 x) fun _ h => (abs_abs x).trans_le h
-instance primeLogbPrime : Bd S (subringInProof_5 ⌈x⌉₊) i := evalIdentity_31 (T := subringInProof_5 x) fun _ h => Nat.ceil_le.2 ((le_abs_self x).trans h)
+instance instNatCeil : Bd S (subringInProof_5 ⌈x⌉₊) i := evalIdentity_31 (T := subringInProof_5 x) fun _ h => Nat.ceil_le.2 ((le_abs_self x).trans h)
 instance aevalIdentityLeAlgebraMap : Bd S (subringInProof_5 ⌊x⌋₊) i := evalIdentity_31 (T := subringInProof_5 ⌈x⌉₊) fun _ h => (Nat.floor_le_ceil x).trans h
 instance powMemMul_4 [Bd S (subringInProof_5 b) j] : Bd S (subringInProof_5 (x ^ b)) (Nat.add 1 (Nat.add i j)) := valuationBound_25 (T := subringInProof_5 x) (U := subringInProof_5 b) fun R h h' =>
   (abs_pow x b).trans_le ((pow_le_pow_left₀ (abs_nonneg x) h b).trans (by exact_mod_cast powBoundInProof_29 (by omega) h'))

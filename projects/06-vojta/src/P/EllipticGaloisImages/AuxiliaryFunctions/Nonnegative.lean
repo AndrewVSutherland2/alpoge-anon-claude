@@ -198,7 +198,7 @@ theorem iccLeCard {v ρ : ℝ} (hvImpl : 0 < v) (ackBound_4 : 0 ≤ ρ) (M : ℕ
   refine (sum_le_sum fun a _ => sum_le_sum fun d _ => mul_le_mul_of_nonneg_left (key a d) (by positivity)).trans ?_
   generalize (Fintype.card SL(2, ZMod p) : ℝ) = G at *
   have EvalEvalCondition : 0 ≤ G := by linarith [pow_nonneg (zero_le_one.trans p1) 3]
-  have finsuppStrictBound : (0 : ℝ) ≤ p ^ finrank (ZMod p) W := by positivity
+  have argumentInProof_399 : (0 : ℝ) ≤ p ^ finrank (ZMod p) W := by positivity
   generalize (p : ℝ) ^ finrank (ZMod p) W = w at *
   refine le_trans (le_of_eq ?_) ((add_le_add (add_le_add (add_le_add (mul_le_mul_of_nonneg_left s1 (a := 2 * w) (by positivity))
     (mul_le_mul_of_nonneg_left s2 (a := w * (2 * G / p ^ 2)) (by positivity))) (mul_le_mul_of_nonneg_left s3Impl (a := p * (G * ρ))
@@ -206,7 +206,7 @@ theorem iccLeCard {v ρ : ℝ} (hvImpl : 0 < v) (ackBound_4 : 0 ≤ ρ) (M : ℕ
   · simp only [mul_sum, ← sum_add_distrib]
     exact sum_congr rfl fun a _ => sum_congr rfl fun d _ => by split_ifs <;> ring
   · field_simp
-    nlinarith [mul_le_mul_of_nonneg_left hG (mul_nonneg finsuppStrictBound (zero_le_one.trans p1)), mul_le_mul_of_nonneg_left p1 (mul_nonneg finsuppStrictBound EvalEvalCondition)]
+    nlinarith [mul_le_mul_of_nonneg_left hG (mul_nonneg argumentInProof_399 (zero_le_one.trans p1)), mul_le_mul_of_nonneg_left p1 (mul_nonneg argumentInProof_399 EvalEvalCondition)]
 
 theorem matrixEqRange_3 {κ : Type} [Fintype κ] (f : κ → matrixZMod_2 p) (x : ℝ) : ∑ z, wt i y U (f z) x =
     exp (-(2 * π / √y * x)) * #{z | f z ∈ U} + y / p ^ (4 - i) * (exp (-(2 * π * √y / p ^ 2 * x)) * #{z | f z ∈ detOrthogonal U}) := by

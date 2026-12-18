@@ -453,7 +453,7 @@ theorem finrankPosAdjoin : ComputableCondition_8 arithmeticAbelianHeights_16 := 
     push_cast at h4
     exact h4.trans h2
   have hH0 : 0 < H := zero_lt_one.trans_le hH
-  have differentiableOnEqExp : Real.log |(discr F : ℝ)| ≤
+  have argumentInProof_397 : Real.log |(discr F : ℝ)| ≤
       2 * (Real.log ((m + 1).factorial : ℝ) + ((m + 1 : ℝ) * m) * Real.log H) := by
     calc Real.log |(discr F : ℝ)|
         ≤ Real.log ((((m + 1).factorial : ℝ) * (H ^ m) ^ (m + 1)) ^ 2) := Real.log_le_log hD h3

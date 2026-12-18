@@ -10,7 +10,7 @@ open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPoly
 open Arithmetic.modularFormCard (logDiscr)
 
 def ValuationConditionMvPolynomial_3 (G : ℕ → ℕ) : Prop :=
-  ValuationCondition G ∧ ∀ (ι ζ φ : Type) [Fintype ι] [Fintype ζ] [Fintype φ] (S : Set (MvPolynomial ι ℤ)) (z : φ → ζ → ι)
+  IsGrowthFunction G ∧ ∀ (ι ζ φ : Type) [Fintype ι] [Fintype ζ] [Fintype φ] (S : Set (MvPolynomial ι ℤ)) (z : φ → ζ → ι)
     (β : φ → ι) (s : ℕ), 0 < s → Fintype.card ι ≤ s → Fintype.card ζ ≤ s → Fintype.card φ ≤ s →
     (∀ q ∈ S, Bounded s q) → PrimeSubfieldCondition_8 (Ideal.span S) z β s →
     ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F ≤ s →
@@ -26,7 +26,7 @@ theorem transLtCastLe {ι ζ φ : Type} {I : Ideal (MvPolynomial ι ℤ)} {z : �
   obtain ⟨R, hR, h₂⟩ := h p (hk.trans_lt hp) x₀ h₀ h₁
   exact ⟨R, fun f => depIffSupport.2 fun a ha => (depIffSupport.1 (hR f) a ha).trans (Nat.cast_le.2 hk), h₂⟩
 
-theorem hGPowLePowRight (bGt : ValuationConditionJumpCondition) {G G' : ℕ → ℕ} (hG : Lift G G') (hG' : ValuationCondition G')
+theorem hGPowLePowRight (bGt : GrowthIterationLaws) {G G' : ℕ → ℕ} (hG : Lift G G') (hG' : IsGrowthFunction G')
     (h : MvPolynomialCardCondition_11 G) : ValuationConditionMvPolynomial_3 G' := by
   refine ⟨hG', ?_⟩
   intro ι ζ φ _ _ _ S z β s hs h1 h2 h3 hS hf F _ _ hd J t a b hD ht0Impl hz hβ filterInProof_54 hfin hinf
@@ -67,7 +67,7 @@ theorem hGPowLePowRight (bGt : ValuationConditionJumpCondition) {G G' : ℕ → 
 
 theorem ValuationConditionMvPolynomial_3.arithmeticInProof_209 {G : ℕ → ℕ} (h : ValuationConditionMvPolynomial_3 G) : Arithmetic.CurveReduction.MvPolynomialCardCondition_11 G := h
 
-theorem jumpInProof_19 (s : BirationalData) {G : ℕ → ℕ} (hG : ValuationCondition G) (maxInProof_9 : CardCondition_16 G) :
+theorem jumpInProof_19 (s : BirationalData) {G : ℕ → ℕ} (hG : IsGrowthFunction G) (maxInProof_9 : CardCondition_16 G) :
     ValuationConditionMvPolynomial_3 (jump^[8] G) :=
   hGPowLePowRight s.bGt (jumpLift s.bGt hG 7 0).2 (jumpLift s.bGt hG 8 0).2.1
     (jumpInProof_13 s hG maxInProof_9)

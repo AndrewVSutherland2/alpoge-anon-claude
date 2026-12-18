@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.WittGroupRepresentations.AevalEqPolynomial
+public import P.AbcPolynomialMethod.WittGroupRepresentations.CoeffDMonomial
 
 @[expose] public section
 

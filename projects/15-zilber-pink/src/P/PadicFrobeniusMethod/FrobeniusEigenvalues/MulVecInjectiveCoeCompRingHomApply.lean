@@ -54,9 +54,9 @@ theorem idealSpanIdentity_24 (wr : CharZeroCastCondition) (D : Dt) : ∃ c, ∀ 
   generalize (cardEqNatDegree A).erase 0 = T at h tendstoGtAtTop c1 c0 n0
   obtain ⟨w, elimInr_31, hw⟩ := hc (insert 0 T) ((card_insert_le _ _).trans (by omega))
   have z0 := mem_insert_self 0 T
-  have finsuppStrictBound : w 0 = 0 := by simpa using (hw 0 z0 0 z0 0 z0).1 (add_zero _)
+  have argumentInProof_399 : w 0 = 0 := by simpa using (hw 0 z0 0 z0 0 z0).1 (add_zero _)
   have wi : ∀ a ∈ insert 0 T, ∀ b ∈ insert 0 T, w a = w b → a = b := fun a u b v e => by
-    simpa using (hw a u 0 z0 b v).2 (by rw [finsuppStrictBound, add_zero, e])
+    simpa using (hw a u 0 z0 b v).2 (by rw [argumentInProof_399, add_zero, e])
   have le : ∀ b, idealSpan_3 ℂ A * degreeOfEqMinpoly (insert 0 T) A b = b • degreeOfEqMinpoly _ A b := fun b => mulVec_injective (funext fun v => by
     rw [← mulVec_mulVec, h.mulEqDiagonal_2, smul_mulVec])
   have R : ValuationSubringOverCondition (idealSpan_3 ℂ A) (insert 0 T) id (degreeOfEqMinpoly (insert 0 T) A) := ⟨fun _ _ => id, h.ackMembership, le, fun b => by
@@ -105,7 +105,7 @@ theorem idealSpanIdentity_24 (wr : CharZeroCastCondition) (D : Dt) : ∃ c, ∀ 
   have fb : ∀ b ∈ insert 0 T, ∑ a ∈ insert 0 T with w a = w b, degreeOfEqMinpoly (insert 0 T) A a = degreeOfEqMinpoly _ A b := fun b u =>
     sum_eq_single_of_mem b (mem_filter.2 ⟨u, rfl⟩) fun a v z => absurd (wi a (mem_filter.1 v).1 b u (mem_filter.1 v).2) z
   have pairIdentity := (fb 0 z0).trans e0
-  rw [finsuppStrictBound] at pairIdentity
+  rw [argumentInProof_399] at pairIdentity
   refine ⟨y, fun i => ∑ a ∈ insert 0 T with w a = i, degreeOfEqMinpoly (insert 0 T) A a, ⟨⟨Int.cast_injective,
     (sum_fiberwise_of_maps_to (fun b _ => elimInr_31 b) _).trans h.ackMembership, fun i => ?_, fun i => ?_⟩, fun i z => ?_, fun a => ?_⟩, pairIdentity⟩
   · rw [mul_sum, smul_sum]
@@ -117,7 +117,7 @@ theorem idealSpanIdentity_24 (wr : CharZeroCastCondition) (D : Dt) : ∃ c, ∀ 
     · rw [filter_false_of_mem fun b u e => o ⟨b, u, e⟩]
       simp
     obtain ⟨b, u, rfl⟩ := o
-    have m := (mem_insert.1 u).resolve_left fun e => z (e ▸ finsuppStrictBound)
+    have m := (mem_insert.1 u).resolve_left fun e => z (e ▸ argumentInProof_399)
     obtain ⟨v, -, k⟩ := finrank_eq_one_iff'.1 ((sum_eq_sum_iff_of_le r1).1 (by omega) b m).symm
     choose r hr using fun a => k ⟨_, h.mulEqDiagonal_2 b (Pi.single a 1)⟩
     have : ∀ a a', degreeOfEqMinpoly (insert 0 T) A b a a' = r a' * v.1 a := fun a a' => by simpa using (congrFun (congrArg Subtype.val (hr a')) a).symm

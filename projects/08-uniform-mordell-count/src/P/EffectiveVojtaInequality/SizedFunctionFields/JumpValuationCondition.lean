@@ -15,9 +15,9 @@ theorem jumpValuationCondition (gate : CardConditionCondition_3) : CardCondition
   intro G G' hG hc
   have g₀ := hG.1
   have g₁ := g₀.jumpImpl
-  have h₀ : ValuationCondition (jump (jump (jump G))) := g₁.jumpImpl.jumpImpl
-  have la : ChainLiftValidData (jump (jump (jump G)))^[99 ^ 0] SizeCalculus.ModelCondition := fun _ h => liftConditionHmonoHG _ _ ⟨g₀, h⟩
-  have lamBinEntropy : ChainLiftValidData (jump (jump (jump G)))^[99 ^ 0] ModelIdealCondition_2 := fun _ h => gate _ _ ⟨g₀, h⟩ hc
+  have h₀ : IsGrowthFunction (jump (jump (jump G))) := g₁.jumpImpl.jumpImpl
+  have la : HoldsAbove (jump (jump (jump G)))^[99 ^ 0] SizeCalculus.ModelCondition := fun _ h => liftConditionHmonoHG _ _ ⟨g₀, h⟩
+  have lamBinEntropy : HoldsAbove (jump (jump (jump G)))^[99 ^ 0] ModelIdealCondition_2 := fun _ h => gate _ _ ⟨g₀, h⟩ hc
   have am := g₀.liftInProof_3 0 fun _ h => SizeCalculus.hGGPowLePowRight _ _ h
   have aevalMemSubmodule := g₁.effectiveFormJump fun _ h => SizeCalculus.leSelfPowNatAbs _ _ h ((am.next g₀).at g₁ 0)
   have am := ((am.next g₀).next g₁).next g₁.jumpImpl

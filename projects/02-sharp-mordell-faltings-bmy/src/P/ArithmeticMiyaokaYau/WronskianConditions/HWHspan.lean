@@ -127,7 +127,7 @@ theorem hWHspan : SpanConditionPointsCondition_5 := by
   have hSumEqLog : ∑ j, logLeNatAbs (b (c (f j))) = -Real.log P := by
     rw [hP, map_prod, NNReal.coe_prod, Real.log_prod (fun j _ => by exact_mod_cast (hbc (f j)).ne')]
     simp [logLeNatAbs, Finset.sum_neg_distrib]
-  have differentiableOnEqExp : Real.log P + Real.log D = 0 := by
+  have argumentInProof_397 : Real.log P + Real.log D = 0 := by
     rw [← Real.log_mul hP0 hD0]; exact_mod_cast (show Real.log ((P * D : ℝ≥0) : ℝ) = 0 by simp [hdInProof])
   have hDle : Real.log D ≤ y := (Real.log_le_iff_le_exp (lt_of_le_of_ne (by positivity) (Ne.symm hD0))).mpr hDy
   rw [hDropEqSum, hSumEqLog]

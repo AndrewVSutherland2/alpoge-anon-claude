@@ -40,7 +40,7 @@ theorem intermediateFieldIff_8 {K L R : Type} [Field K] [Field L] [Algebra K L] 
     hO.algebraMap_mem_of_over hF hπ hO' (rangeNonneg O.toSubring (fun g => by
       have l : O.valuation (IntegralClosureBounds.submoduleInProof_2 intermediateFieldInProof_13 g x) < 1 := by
         simp only [x, map_prod]; exact prodLtOne (fun k _ => s1 k _) (Finset.mem_univ _) (s2 _)
-      have l2Impl := d.derivIdealSheafIterate_pow_le (a := g x) (Algebra.IsIntegral.isIntegral _) l (N := N) (by rw [minpoly.algEquiv_eq])
+      have l2Impl := d.valuation_pow_le_of_natDegree_le (a := g x) (Algebra.IsIntegral.isIntegral _) l (N := N) (by rw [minpoly.algEquiv_eq])
       refine (O.valuation_le_one_iff _).1 ?_
       rw [map_div₀, map_pow, g.commutes, map_div₀, map_pow]
       exact div_le_one_of_le₀ l2Impl zero_le) i)

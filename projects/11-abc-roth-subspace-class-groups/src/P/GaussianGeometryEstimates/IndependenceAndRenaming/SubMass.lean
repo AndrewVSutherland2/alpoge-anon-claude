@@ -63,7 +63,7 @@ private theorem disjointEqValuationBound (A : GaussianGeometry K) (prod : Indepe
 
 end GaussianGeometry
 
-private theorem dependsOnInProof_5 {Γ : Type} {g : subgroupEquiv} {I I' N : Finset MixedAlphabetIndex} (hN : N ⊆ I)
+private theorem dependsOnInProof_5 {Γ : Type} {g : mixedRenamingGroup} {I I' N : Finset MixedAlphabetIndex} (hN : N ⊆ I)
     (mv : (coordinatePartition I).move g.1 = coordinatePartition I') (E : MixedSampleSpace → Γ) (hE : DependsOn E (N : Set MixedAlphabetIndex)) :
     DependsOn (moveVar g E) (I' : Set MixedAlphabetIndex) := by
   intro ω ω' e

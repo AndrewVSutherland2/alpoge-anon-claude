@@ -55,18 +55,18 @@ def PrimeCharPCondition_18 : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Fi
       MvPolynomial.eval ξ (derivationInProof_12 p K (mvPolynomialInProof_77 K (mvPolynomialInProof_175 (EvalBallCondition.map (MvPolynomial.map isReducedIdeal))))) ≠ 0)
 
 def PrimeCharPCondition_117 : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (a N δ : ℕ)
-    (finsuppStrictBound w1Impl Q : MatrixDetCondition K) (Δ : MvPolynomial (Fin 2) K), PrimeCharPCondition_133 → PrimeCharPCondition_134 → MvPolynomialIsWeightedHomogeneous_6 → 1 ≤ a → 1 ≤ N →
-    derivationInProof_12 p K finsuppStrictBound ≠ 0 → derivationInProof_12 p K w1Impl = -(finsuppStrictBound ^ (p - 1) * derivationInProof_12 p K finsuppStrictBound) →
-    (derivationInProof_12 p K finsuppStrictBound).IsWeightedHomogeneous (mvPolynomialEval a p) (a * (N - 1)) → finsuppStrictBound.IsWeightedHomogeneous (mvPolynomialEval a p) (a * N) →
+    (argumentInProof_399 w1Impl Q : MatrixDetCondition K) (Δ : MvPolynomial (Fin 2) K), PrimeCharPCondition_133 → PrimeCharPCondition_134 → MvPolynomialIsWeightedHomogeneous_6 → 1 ≤ a → 1 ≤ N →
+    derivationInProof_12 p K argumentInProof_399 ≠ 0 → derivationInProof_12 p K w1Impl = -(argumentInProof_399 ^ (p - 1) * derivationInProof_12 p K argumentInProof_399) →
+    (derivationInProof_12 p K argumentInProof_399).IsWeightedHomogeneous (mvPolynomialEval a p) (a * (N - 1)) → argumentInProof_399.IsWeightedHomogeneous (mvPolynomialEval a p) (a * N) →
     w1Impl.IsWeightedHomogeneous (mvPolynomialEval a p) (p * (a * N)) → Q.IsWeightedHomogeneous (mvPolynomialEval a p) (arithmeticInProof_3 p a N) →
     Δ.IsHomogeneous δ →
     mvPolynomialInProof_77 K (MvPolynomial.rename ![(0 : Fin 3), 2] Δ) ^ p * Q ∈
-      Ideal.span {MvPolynomial.X (0, 0) ^ (arithmeticInProof_3 p a N + k1Impl p N), finsuppStrictBound, w1Impl} →
+      Ideal.span {MvPolynomial.X (0, 0) ^ (arithmeticInProof_3 p a N + k1Impl p N), argumentInProof_399, w1Impl} →
     ∃ P A subalgebraInProof_4 E1Impl : MatrixDetCondition K, P.IsWeightedHomogeneous (mvPolynomialEval a p) (p * algebraMapNeZero a N) ∧
-      (∀ ξ : Fin 3 × Fin 2 → K, MvPolynomial.eval ξ finsuppStrictBound = 0 →
-        MvPolynomial.eval ξ P = MvPolynomial.eval ξ (derivationInProof_12 p K finsuppStrictBound) ^ (2 * p) * MvPolynomial.eval ξ Q ^ submoduleInProof_26 a N) ∧
+      (∀ ξ : Fin 3 × Fin 2 → K, MvPolynomial.eval ξ argumentInProof_399 = 0 →
+        MvPolynomial.eval ξ P = MvPolynomial.eval ξ (derivationInProof_12 p K argumentInProof_399) ^ (2 * p) * MvPolynomial.eval ξ Q ^ submoduleInProof_26 a N) ∧
       mvPolynomialInProof_77 K (MvPolynomial.rename ![(0 : Fin 3), 2] Δ) ^ (p * submoduleInProof_26 a N) * P =
-        A * MvPolynomial.X (0, 0) ^ (p * (algebraMapNeZero a N + 1)) + subalgebraInProof_4 * finsuppStrictBound ^ p + E1Impl * w1Impl ∧
+        A * MvPolynomial.X (0, 0) ^ (p * (algebraMapNeZero a N + 1)) + subalgebraInProof_4 * argumentInProof_399 ^ p + E1Impl * w1Impl ∧
       A.IsWeightedHomogeneous (mvPolynomialEval a p) (p * (submoduleInProof_26 a N * δ + algebraMapNeZero a N) - p * (algebraMapNeZero a N + 1)) ∧
       subalgebraInProof_4.IsWeightedHomogeneous (mvPolynomialEval a p) (p * (submoduleInProof_26 a N * δ + algebraMapNeZero a N) - p * (a * N)) ∧
       E1Impl.IsWeightedHomogeneous (mvPolynomialEval a p) (p * (submoduleInProof_26 a N * δ + algebraMapNeZero a N) - p * (a * N))

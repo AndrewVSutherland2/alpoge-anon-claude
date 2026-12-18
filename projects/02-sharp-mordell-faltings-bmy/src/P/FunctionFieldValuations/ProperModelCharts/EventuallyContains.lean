@@ -100,9 +100,9 @@ theorem EventuallyContains.detLog (hf : Transcendental K f) (Q : valuationSubrin
   have s := fun z => (((h.basic K L W hq).2.2.2.2 Q).2 z).2.1
   refine Subring.subset_closure ⟨φ, m, (s φ).2 ⟨hφ, h3⟩, w, (c2 _).2 ⟨(c1 _).2 fun P e => (H P e).1, h1⟩, ?_,
     (c2 _).2 ⟨(c1 _).2 fun P e => (H P e).2, h2⟩⟩
-  have finsuppStrictBound : w ≠ 0 := fun e => by simp [e] at hw
+  have argumentInProof_399 : w ≠ 0 := fun e => by simp [e] at hw
   have a := ((bijectiveKer W Q).valuation_le_one_iff _).2 ((s w⁻¹).2 ⟨by simp [hw], h5⟩)
-  rw [map_inv₀, inv_le_one₀ ((Valuation.pos_iff _).2 finsuppStrictBound)] at a
+  rw [map_inv₀, inv_le_one₀ ((Valuation.pos_iff _).2 argumentInProof_399)] at a
   exact (((bijectiveKer W Q).valuation_le_one_iff _).2 ((s w).2 ⟨hw.le, h4⟩)).antisymm a
 
 end Arithmetic.FunctionFieldValuations.BivariateMapMapRingHomEvalEvalTheory

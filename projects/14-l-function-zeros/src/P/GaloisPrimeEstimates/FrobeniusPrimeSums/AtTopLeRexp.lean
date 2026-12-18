@@ -64,11 +64,11 @@ theorem atTopLeRexp_3 {𝒬 : Set ℕ} (h : AtTopIccCondition 𝒬) {A η σ : �
     have hq0Impl : (0 : ℝ) < q := lt_of_lt_of_le (Real.exp_pos _) h1
     rw [Finset.mem_range, Nat.lt_succ_iff]
     refine Nat.floor_le_floor ?_
-    have differentiableOnEqExp : Real.log q ≤ B * t := by
+    have argumentInProof_397 : Real.log q ≤ B * t := by
       rw [← Real.log_exp (B * t)]
       exact Real.log_le_log hq0Impl h2
     have hBt : B * t ≤ |B| * t := mul_le_mul_of_nonneg_right (le_abs_self B) ht0Impl
-    exact div_le_div_of_nonneg_right (differentiableOnEqExp.trans hBt) hη.le
+    exact div_le_div_of_nonneg_right (argumentInProof_397.trans hBt) hη.le
   have hSLeUniv : ∀ k : ℕ,
       ∑ q ∈ ((Finset.Icc ⌈rexp (t * A)⌉₊ ⌊rexp (t * B)⌋₊).filter (· ∈ 𝒬)).filter
           (fun q => kf q = k), (1 : ℝ) / q ≤ 2 * ρ + rexp (-A * t) := by

@@ -156,7 +156,7 @@ theorem tNeAlgebraMap (k : SchemeBranchSmoothCurveIntegralData) (hR : CharZeroDe
         rw [Valuation.map_sub_eq_of_lt_left _ e2]
         exact h1.le
   set f : F := (u - coeffEqSupport Ω l)⁻¹ with hfdefImpl
-  have rEqZero : f ≠ 0 := inv_ne_zero hul
+  have argumentInProof_438 : f ≠ 0 := inv_ne_zero hul
   have hHfdefIdentity : ∀ i ∈ I, M.v i f = 1 := fun i hi => by rw [hfdefImpl, map_inv₀, hFInProof_4 i hi, inv_one]
   have valuationWithZero_4 : ∀ i ∈ I, ∀ P : PlaceImpl L (S.K i), P.valuationIdentity (M.red i f) < 0 → M.ev ⟨i, P⟩ u = l := by
     intro i hi P hP
@@ -176,18 +176,18 @@ theorem tNeAlgebraMap (k : SchemeBranchSmoothCurveIntegralData) (hR : CharZeroDe
       hl (Finset.mem_union_left _ (Finset.mem_image.2 ⟨γ, hγ, e'⟩))
     refine ⟨fun h => hinImpl _ (by simp [h]) e, fun h => hinImpl _ (by simp [h]) e,
       fun h => hinImpl _ (by simp [h]) e⟩
-  let Z := (hC.ratFunc_4 Ω F f rEqZero).toFinset
+  let Z := (hC.ratFunc_4 Ω F f argumentInProof_438).toFinset
   have hcnt : ∀ i ∈ I, ∀ P : PlaceImpl L (S.K i), P.valuationIdentity (M.red i f) < 0 →
       P.valuationIdentity (M.red i f) = ∑ x ∈ Z, if M.sp x = ⟨i, P⟩ then x.valuationIdentity f else 0 := by
     intro i hi P hP
     obtain ⟨hn, -, -⟩ := hgood i hi P hP
-    have h1 := k.valuationIdentity_5 ht hM ⟨i, P⟩ rEqZero
+    have h1 := k.valuationIdentity_5 ht hM ⟨i, P⟩ argumentInProof_438
     rw [if_neg hn, add_zero] at h1
     have h2 := hK.qEqIdeal ⟨i, P⟩ f 1 (by rw [one_smul]; exact hHfdefIdentity i hi)
     rw [one_smul] at h2
     have ihInProof_2 : S.topInProof ⟨i, P⟩ = ⟨i, P⟩ := S.rangeBoundIffTop.1 hn
     have h3 : M.logLeFinrank ⟨i, P⟩ f = ∑ x ∈ Z, if M.Over x ⟨i, P⟩ then x.valuationIdentity f else 0 :=
-      M.toFinsetIdentity hC _ rEqZero
+      M.toFinsetIdentity hC _ argumentInProof_438
     have h4 : P.valuationIdentity (M.red i f) = M.logLeFinrank ⟨i, P⟩ f := by
       unfold EtaleCoordinates.logLeFinrank
       rw [h1, h2]
@@ -227,7 +227,7 @@ theorem tNeAlgebraMap (k : SchemeBranchSmoothCurveIntegralData) (hR : CharZeroDe
     (hC.ratFunc_4 L ((intermediateFieldGt S I hI).K i) ((matrixGt_13 M I hI).red i f) (hMatrixGtDistinct i)).toFinset
   have hsum : ∑ x ∈ Z, max 0 (-x.valuationIdentity f) ≤
       ∑ x ∈ Z, if ¬M.Over x β then max 0 (-x.valuationIdentity f) else 0 := by
-    rw [← toFinsetIdentity_7 hC rEqZero, hdegImpl]
+    rw [← toFinsetIdentity_7 hC argumentInProof_438, hdegImpl]
     calc ∑ i : (intermediateFieldGt S I hI).ι, (evalLePow L ((matrixGt_13 M I hI).red i f)).sumMax
         ≤ ∑ σ ∈ T, ∑ x ∈ Z,
             if M.sp x = supIdentity I hI σ ∧ ¬M.Over x β then max 0 (-x.valuationIdentity f) else 0 := by
@@ -283,7 +283,7 @@ theorem tNeAlgebraMap (k : SchemeBranchSmoothCurveIntegralData) (hR : CharZeroDe
     have e : u⁻¹ = f * (1 + coeffEqSupport Ω l * f)⁻¹ := by
       have h1 : (u - coeffEqSupport Ω l) * f = 1 := mul_inv_cancel₀ hul
       have e1 : 1 + coeffEqSupport Ω l * f = u * f := by linear_combination -h1
-      rw [e1, mul_inv, mul_left_comm, mul_inv_cancel₀ rEqZero, mul_one]
+      rw [e1, mul_inv, mul_left_comm, mul_inv_cancel₀ argumentInProof_438, mul_one]
     rw [e]
     exact (M.ring hC β).mul_mem hFMemO hinv
   · left

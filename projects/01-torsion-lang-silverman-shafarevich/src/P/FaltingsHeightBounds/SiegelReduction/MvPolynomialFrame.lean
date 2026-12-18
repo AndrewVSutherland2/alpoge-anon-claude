@@ -64,7 +64,7 @@ private lemma siegel_17 {g : ℕ} {A B : Matrix (Fin g) (Fin g) ℂ} (hA : Siege
     simpa using hB.2
   · exact (hA.2.smul ha').add_posSemidef (hB.2.posSemidef.smul hb)
 
-private lemma siegelGtAdd {g M : ℕ} (hθ : MatrixSiegelCondition_5) (hW : MatrixSiegelCondition_50)
+private lemma siegel_line_differentiableAt_frame {g M : ℕ} (hθ : MatrixSiegelCondition_5) (hW : MatrixSiegelCondition_50)
     {τ₀ D : Matrix (Fin g) (Fin g) ℂ} (hD : D.IsSymm) {z₀ : ℂ} (hz₀ : SiegelImpl (τ₀ + z₀ • D)) :
     (∀ᶠ z in 𝓝 z₀, SiegelImpl (τ₀ + z • D)) ∧
     (∀ c : CharZeroDerivationRankGermData g M,
@@ -130,7 +130,7 @@ private lemma aevalEqZero_192 {g M : ℕ} (hθ : MatrixSiegelCondition_5) (hW : 
   set D := τ₁ - τ₀ with denInProof_12
   have hD : D.IsSymm := hτ₁.1.sub isSymmInProof_32.1
   set Ω : Set ℂ := {z | SiegelImpl (τ₀ + z • D)} with mvPowerSeriesPderiv
-  have hopen : IsOpen Ω := isOpen_iff_mem_nhds.2 fun z hz => (siegelGtAdd (M := M) hθ hW hD hz).1
+  have hopen : IsOpen Ω := isOpen_iff_mem_nhds.2 fun z hz => (siegel_line_differentiableAt_frame (M := M) hθ hW hD hz).1
   have hconv : Convex ℝ Ω := by
     intro z hz w hw a b ha hb hab
     have hab' : (a : ℂ) + b = 1 := by exact_mod_cast hab
@@ -145,7 +145,7 @@ private lemma aevalEqZero_192 {g M : ℕ} (hθ : MatrixSiegelCondition_5) (hW : 
       DifferentiableOn ℂ
         (fun z => aeval (frameInProof_79 M (s₀ + z * (s₁ - s₀)) (τ₀ + z • D)) R) Ω := by
     intro R z hz
-    obtain ⟨-, hc, hf⟩ := siegelGtAdd (M := M) hθ hW hD hz
+    obtain ⟨-, hc, hf⟩ := siegel_line_differentiableAt_frame (M := M) hθ hW hD hz
     have hs : DifferentiableAt ℂ (fun z : ℂ => s₀ + z * (s₁ - s₀)) z := by fun_prop
     refine (differentiableAtGtAeval (fun i => ?_) R).differentiableWithinAt
     rcases i with c | f

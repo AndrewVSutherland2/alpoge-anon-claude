@@ -37,7 +37,7 @@ private theorem distLeAdd_32 {sc : UltrafilterTendstoAtTopRepData} {q q' : ℕ} 
     dist (J.Y X ⊞₂ entropyFiltration w.A.toGaussianGeometry c) (J'.Y X' ⊞₂ entropyFiltration w.A.toGaussianGeometry c) ≤
       50 * sc.e + 4 * binEntropyBound (τ₀ + sc.τ) sc.T := by
   have hτ : 0 < sc.τ := sc.valuePos_2
-  have hConstantCoeffEqZero_2 : (0 : ℝ) < q' := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q')
+  have argumentInProof_408 : (0 : ℝ) < q' := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q')
   have hDepGtIdentity : sc.ω.EvalGtNcardCondition (1 / 2) fun P =>
       dist (w.A.reduceFiltration P (J.Y X) ⊞₂ w.A.reduceFiltration P (entropyFiltration w.A.toGaussianGeometry c))
         (w.A.reduceFiltration P (J'.Y X') ⊞₂ w.A.reduceFiltration P (entropyFiltration w.A.toGaussianGeometry c)) ≤ 2 * sc.e + 4 * binEntropyBound (τ₀ + sc.τ) sc.T := by
@@ -54,7 +54,7 @@ private theorem distLeAdd_32 {sc : UltrafilterTendstoAtTopRepData} {q q' : ℕ} 
     obtain ⟨E', hInfinitePlaceIdentity, hAlgebraMapToAlgebra, hEImpl, -⟩ := zModLeDist hX' indepInProof_47 (fun _ => (0 : ℤ)) (b := 0)
       (fun _ => by simp) ((P : ℕ) ^ sc.n)
     have hPowEqBy_2 : (((P : ℕ) ^ sc.n : ℕ) : ℝ) / q' ≤ sc.τ / 10 := by
-      rw [div_le_iff₀ hConstantCoeffEqZero_2]
+      rw [div_le_iff₀ argumentInProof_408]
       push_cast
       have hSumMemRange : ((P : ℕ) : ℝ) ^ sc.n ≤ sc.Y ^ sc.n := pow_le_pow_left₀ (by positivity) hPY _
       linarith only [hSumMemRange, J'.hat]

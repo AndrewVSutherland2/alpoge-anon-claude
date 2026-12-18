@@ -1,5 +1,5 @@
 import P.AbcPolynomialMethod.AbcNullCertificates.PrimeSubfieldCondition
-import P.AbcPolynomialMethod.AllDegreesAbcConstants.SigDiff
+import P.AbcPolynomialMethod.AllDegreesAbcConstants.DegreeZeroApprox
 
 noncomputable section
 namespace Arithmetic.A
@@ -82,13 +82,13 @@ theorem polynomialIdentity_85 {y : LtImpl r} (h0 : y ≠ LtImpl.aevalEqCoeff) (h
 
 variable (p K r m) in
 def algebraMapIdentity : Pt p (Fin 2) (idealMvPowerSeries K (arithmeticInProof_2 r m)) :=
-  ![aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.coeffGt ^ r * aeval (aevalIdentity p (arithmeticInProof_2 r m) K) (mvPolynomialInProof_269 r),
-    aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.equivPerm_2 ^ r * aeval (aevalIdentity p (arithmeticInProof_2 r m) K) (mvPolynomialInProof_246 r)]
+  ![aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.aPowerBase ^ r * aeval (aevalIdentity p (arithmeticInProof_2 r m) K) (mvPolynomialInProof_269 r),
+    aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.bPowerBase ^ r * aeval (aevalIdentity p (arithmeticInProof_2 r m) K) (mvPolynomialInProof_246 r)]
 
 theorem addIdentity_1272 (P : idealMvPowerSeries K (depInProof 2 (m + 1))) :
     isoLin p K r m (ev K (depInProof 2 (m + 1)) (aevalIdentityCoeffGt p K r m) P) = ev K (depInProof 2 (m + 1)) (algebraMapIdentity p K r m + aevalIdentityCoeffGt p K r m) P := by
   have h1 : aevalIdentityCoeffGt p K r m = fun k => aeval (aevalIdentity p (arithmeticInProof_2 r m) K)
-      ((![X LtImpl.coeffGt ^ r * X LtImpl.aevalEqCoeff, X LtImpl.equivPerm_2 ^ r * X LtImpl.b0Impl] : Fin 2 → MvPolynomial (LtImpl r) ℤ) k) := by
+      ((![X LtImpl.aPowerBase ^ r * X LtImpl.aevalEqCoeff, X LtImpl.bPowerBase ^ r * X LtImpl.b0Impl] : Fin 2 → MvPolynomial (LtImpl r) ℤ) k) := by
     funext k
     fin_cases k <;> simp [aevalIdentityCoeffGt]
   conv_lhs => rw [h1, isoLin, depIdentity_18]
@@ -108,8 +108,8 @@ theorem univInProof_27 (k : Fin 2) :
       (Nat.lt_succ_self m)
     simpa [Pt.map] using this
   fin_cases k
-  · exact (((h LtImpl.coeffGt).pow r).mul (h LtImpl.aevalEqCoeff)).of_eqImpl (by simp)
-  · exact (((h LtImpl.equivPerm_2).pow r).mul (h LtImpl.b0Impl)).of_eqImpl (by simp)
+  · exact (((h LtImpl.aPowerBase).pow r).mul (h LtImpl.aevalEqCoeff)).of_eqImpl (by simp)
+  · exact (((h LtImpl.bPowerBase).pow r).mul (h LtImpl.b0Impl)).of_eqImpl (by simp)
 
 theorem sigIdentity_7 {A : Type} [CommRing A] (e : ℕ) (x y z : A) :
     (fun k => sig 0 e ![x, y, z] (SigDepTheory.differentiableOnIdentity k)) = ![y ^ e * z, x] ∧
@@ -118,33 +118,33 @@ theorem sigIdentity_7 {A : Type} [CommRing A] (e : ℕ) (x y z : A) :
   refine ⟨?_, ?_, ?_⟩ <;> funext k <;> fin_cases k <;> rfl
 
 theorem aevalIdentity_835 {A : Type} [CommRing A] (w : LtImpl r → A) (v : Fin 3) (j : Fin (r ^ 2 + 1)) : ∃ z : Fin 3 → A,
-    z 1 = w (LtImpl.u v j) ∧ ![w LtImpl.coeffGt ^ r * aeval w (mvPolynomialInProof_269 r), w LtImpl.equivPerm_2 ^ r * aeval w (mvPolynomialInProof_246 r)] =
+    z 1 = w (LtImpl.u v j) ∧ ![w LtImpl.aPowerBase ^ r * aeval w (mvPolynomialInProof_269 r), w LtImpl.bPowerBase ^ r * aeval w (mvPolynomialInProof_246 r)] =
       fun k => sig v (ex r j) z (SigDepTheory.differentiableOnIdentity k) := by
   have h3 : v = 0 ∨ v = 1 ∨ v = 2 := by omega
   obtain ⟨c, hc⟩ : ∃ c, aeval w (finrankEqSubmodule r v) = w (LtImpl.u v j) ^ ex r j * c := by
     rw [finrankEqSubmodule, ← Finset.mul_prod_erase _ _ (Finset.mem_univ j), map_mul, map_pow, aeval_X]
     exact ⟨_, rfl⟩
   have singleIdentity : aeval w (mvPolynomialInProof_269 r) = aeval w (finrankEqSubmodule r 0) *
-      (aeval w (finrankEqSubmodule r 2) * w (LtImpl.q 1) + w LtImpl.equivPerm_2 ^ r * aeval w (finrankEqSubmodule r 1) * w (LtImpl.q 2)) := by
+      (aeval w (finrankEqSubmodule r 2) * w (LtImpl.q 1) + w LtImpl.bPowerBase ^ r * aeval w (finrankEqSubmodule r 1) * w (LtImpl.q 2)) := by
     simp only [mvPolynomialInProof_269, map_mul, map_add, map_pow, aeval_X]
   have evalIdentity : aeval w (mvPolynomialInProof_246 r) = aeval w (finrankEqSubmodule r 1) *
-      (aeval w (finrankEqSubmodule r 2) * w (LtImpl.q 0) - w LtImpl.coeffGt ^ r * aeval w (finrankEqSubmodule r 0) * w (LtImpl.q 2)) := by
+      (aeval w (finrankEqSubmodule r 2) * w (LtImpl.q 0) - w LtImpl.aPowerBase ^ r * aeval w (finrankEqSubmodule r 0) * w (LtImpl.q 2)) := by
     simp only [mvPolynomialInProof_246, map_mul, map_sub, map_pow, aeval_X]
   rcases h3 with rfl | rfl | rfl
-  · refine ⟨![w LtImpl.equivPerm_2 ^ r * aeval w (mvPolynomialInProof_246 r), w (LtImpl.u 0 j), c * w LtImpl.coeffGt ^ r *
-      (aeval w (finrankEqSubmodule r 2) * w (LtImpl.q 1) + w LtImpl.equivPerm_2 ^ r * aeval w (finrankEqSubmodule r 1) * w (LtImpl.q 2))], rfl, ?_⟩
+  · refine ⟨![w LtImpl.bPowerBase ^ r * aeval w (mvPolynomialInProof_246 r), w (LtImpl.u 0 j), c * w LtImpl.aPowerBase ^ r *
+      (aeval w (finrankEqSubmodule r 2) * w (LtImpl.q 1) + w LtImpl.bPowerBase ^ r * aeval w (finrankEqSubmodule r 1) * w (LtImpl.q 2))], rfl, ?_⟩
     rw [(sigIdentity_7 _ _ _ _).1]
     congr 1
     rw [singleIdentity, hc]
     ring
-  · refine ⟨![w LtImpl.coeffGt ^ r * aeval w (mvPolynomialInProof_269 r), w (LtImpl.u 1 j), c * w LtImpl.equivPerm_2 ^ r *
-      (aeval w (finrankEqSubmodule r 2) * w (LtImpl.q 0) - w LtImpl.coeffGt ^ r * aeval w (finrankEqSubmodule r 0) * w (LtImpl.q 2))], rfl, ?_⟩
+  · refine ⟨![w LtImpl.aPowerBase ^ r * aeval w (mvPolynomialInProof_269 r), w (LtImpl.u 1 j), c * w LtImpl.bPowerBase ^ r *
+      (aeval w (finrankEqSubmodule r 2) * w (LtImpl.q 0) - w LtImpl.aPowerBase ^ r * aeval w (finrankEqSubmodule r 0) * w (LtImpl.q 2))], rfl, ?_⟩
     rw [(sigIdentity_7 _ _ _ _).2.1]
     congr 2
     rw [evalIdentity, hc]
     ring
-  · refine ⟨![w LtImpl.equivPerm_2 ^ r * aeval w (mvPolynomialInProof_246 r), w (LtImpl.u 2 j), c *
-      (w LtImpl.coeffGt ^ r * aeval w (finrankEqSubmodule r 0) * w (LtImpl.q 1) + w LtImpl.equivPerm_2 ^ r * aeval w (finrankEqSubmodule r 1) * w (LtImpl.q 0))], rfl, ?_⟩
+  · refine ⟨![w LtImpl.bPowerBase ^ r * aeval w (mvPolynomialInProof_246 r), w (LtImpl.u 2 j), c *
+      (w LtImpl.aPowerBase ^ r * aeval w (finrankEqSubmodule r 0) * w (LtImpl.q 1) + w LtImpl.bPowerBase ^ r * aeval w (finrankEqSubmodule r 1) * w (LtImpl.q 0))], rfl, ?_⟩
     rw [(sigIdentity_7 _ _ _ _).2.2]
     congr 1
     rw [singleIdentity, evalIdentity, hc]
@@ -188,12 +188,12 @@ theorem outPrime_21 : PrimeSubfieldCondition_39 := by
   have h1 := congrArg (isoLin p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) r m) hE
   rw [addIdentity_1272, aevalIdentity_10 _ _ P subset_rfl, powIdentity_367, powIdentity_367, map_mul, map_pow, map_mul, map_pow, map_pow,
     polynomialIdentity_85 (by simp) (by simp), polynomialIdentity_85 (by simp) (by simp), mul_pow, ← pow_mul, ← pow_mul, mul_assoc] at h1
-  have h2 := finsuppMemSupport_2 (elimInr_44 LtImpl.coeffGt) (p ^ m * submoduleUniv_2 r s l m)
-    (finsuppMemSupport_2 (elimInr_44 LtImpl.equivPerm_2) (p ^ m * submoduleUniv_2 r s l m) ha)
+  have h2 := finsuppMemSupport_2 (elimInr_44 LtImpl.aPowerBase) (p ^ m * submoduleUniv_2 r s l m)
+    (finsuppMemSupport_2 (elimInr_44 LtImpl.bPowerBase) (p ^ m * submoduleUniv_2 r s l m) ha)
   rw [← h1] at h2
-  refine SubmoduleElimInrCondition.equivEqZero (y := LtImpl.equivPerm_2) (N := p ^ m * submoduleUniv_2 r s l m) (by simp) (by simp)
-    (SubmoduleElimInrCondition.equivEqZero (y := LtImpl.coeffGt) (N := p ^ m * submoduleUniv_2 r s l m) (by simp) (by simp) ?_)
-  generalize Finsupp.single (elimInr_44 LtImpl.coeffGt) (p ^ m * submoduleUniv_2 r s l m) + (Finsupp.single (elimInr_44 LtImpl.equivPerm_2) (p ^ m * submoduleUniv_2 r s l m) + a) = a'
+  refine SubmoduleElimInrCondition.equivEqZero (y := LtImpl.bPowerBase) (N := p ^ m * submoduleUniv_2 r s l m) (by simp) (by simp)
+    (SubmoduleElimInrCondition.equivEqZero (y := LtImpl.aPowerBase) (N := p ^ m * submoduleUniv_2 r s l m) (by simp) (by simp) ?_)
+  generalize Finsupp.single (elimInr_44 LtImpl.aPowerBase) (p ^ m * submoduleUniv_2 r s l m) + (Finsupp.single (elimInr_44 LtImpl.bPowerBase) (p ^ m * submoduleUniv_2 r s l m) + a) = a'
     at h2 ⊢
   obtain ⟨I, -, hI⟩ := Finset.mem_biUnion.1 (support_sum h2)
   by_cases hd : 1 ≤ asIdealEqP p 1 I

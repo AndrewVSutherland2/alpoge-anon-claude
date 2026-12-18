@@ -54,7 +54,7 @@ theorem torsionPointsFinitePlace : ValuationConditionLiftCondition_2 := by
   set r := finrank ℚ F with maxInProof_116
   have hr0 : (0 : ℝ) < r := by exact_mod_cast (Module.finrank_pos (R := ℚ) (M := F))
   have hC : G (s + r) ≤ G^[9] s := by
-    have h1 : s + r ≤ G^[0 + 1] s := hG.add_memInProof (x := s) (y := r) le_rfl (by simp; omega)
+    have h1 : s + r ≤ G^[0 + 1] s := hG.add_le_iterate_succ (x := s) (y := r) le_rfl (by simp; omega)
     exact hG.up (hG.powBoundInProof_4 h1) (by norm_num)
   unfold ArithmeticCondition_195 FamNumberFieldCondition at hS
   rcases hS s d' X hfam F y' hy' hspec with hex | hinImpl
@@ -85,14 +85,14 @@ theorem torsionPointsFinitePlace : ValuationConditionLiftCondition_2 := by
         simpa using hL.1.1 (by simpa using a)
       exact (hC.trans hsG).trans this
     have coeffIffRange : r ≤ G₁^[2] g :=
-      hL.1.up (hL.1.bLePow 0 g |>.trans' (by simpa using hr)) (by norm_num)
+      hL.1.up (hL.1.le_iterate 0 g |>.trans' (by simpa using hr)) (by norm_num)
     have two : 2 ≤ G₁^[2] g := by
       have := hL.1.addBound_4 (G₁^[1] g)
       have : G₁ (G₁^[1] g) = G₁^[2] g := by simp [Function.iterate_succ_apply']
       omega
-    have m1 : 2 * r ≤ G₁^[3] g := hL.1.mulLeMax two coeffIffRange
-    have prodEqMul : 2 * r * G (s + r) ≤ G₁^[4] g := hL.1.mulLeMax m1 (hL.1.up b (by norm_num))
-    have maxLeMaxRightMap : 2 * r * G (s + r) + r ≤ G₁^[5] g := hL.1.add_memInProof prodEqMul (hL.1.up coeffIffRange (by norm_num))
+    have m1 : 2 * r ≤ G₁^[3] g := hL.1.mul_le_iterate_succ two coeffIffRange
+    have prodEqMul : 2 * r * G (s + r) ≤ G₁^[4] g := hL.1.mul_le_iterate_succ m1 (hL.1.up b (by norm_num))
+    have maxLeMaxRightMap : 2 * r * G (s + r) + r ≤ G₁^[5] g := hL.1.add_le_iterate_succ prodEqMul (hL.1.up coeffIffRange (by norm_num))
     exact hL.le maxLeMaxRightMap (by norm_num)
   have hPowIdentity_27 : 2 * (r : ℝ) * C + r ≤ (G' g : ℝ) := by
     rw [hCdef]; exact_mod_cast hnatImpl

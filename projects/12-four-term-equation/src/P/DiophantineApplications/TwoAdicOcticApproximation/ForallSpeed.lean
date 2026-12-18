@@ -7,10 +7,10 @@ open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 variable {K : Type} {F : Type} [NormedField K] [Field F] [Algebra K F]
 local notation "ι" => algebraMap K F
 
-theorem mvPolynomialEqPow_2 (q : ℝ) (n m : ℕ) (h : q * n = m) : mvPolynomialInProof_3 q ^ n = (1 / 2) ^ m := by
-  rw [mvPolynomialInProof_3, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), neg_mul, h, Real.rpow_neg (by norm_num),
+theorem mvPolynomialEqPow_2 (q : ℝ) (n m : ℕ) (h : q * n = m) : twoPowNeg q ^ n = (1 / 2) ^ m := by
+  rw [twoPowNeg, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), neg_mul, h, Real.rpow_neg (by norm_num),
     Real.rpow_natCast, one_div, inv_pow]
-theorem mPos_2 (q : ℝ) : 0 < mvPolynomialInProof_3 q := Real.rpow_pos_of_pos two_pos _
+theorem mPos_2 (q : ℝ) : 0 < twoPowNeg q := Real.rpow_pos_of_pos two_pos _
 
 section
 variable {t : F} [ValuationTacticClass K t]
@@ -45,7 +45,7 @@ structure RealDepData where
 variable {D : Derivation K F F}
 def toFiniteUnion (L : List (ℕ × A)) : Set (ℕ × F) := {(1, 1), (1, t)} ∪ (fun q : ℕ × A => (q.1, (q.2 : F))) '' {q | q ∈ L}
 theorem toFiniteUnion_2 (L : List (ℕ × A)) : (toFiniteUnion L).Finite := (Set.toFinite _).union ((List.finite_toSet L).image _)
-theorem Frame.hasImpl {Φ : Frame D t} {L : List (ℕ × A)} (h : Φ.SignIdentityWittVectorCondition (toFiniteUnion L)) (hL : L.Forall fun q => subgroupEquiv q.1 q.2) :
+theorem Frame.hasImpl {Φ : Frame D t} {L : List (ℕ × A)} (h : Φ.ConstantSectionsCompatible (toFiniteUnion L)) (hL : L.Forall fun q => subgroupEquiv q.1 q.2) :
     ∃ o, (Φ.polynomialIdentity o).SrcCompatAevalIffTgtData L := by
   have o : Φ.ValuationCondition 1 fun _ => 1 := h (1, 1) (Or.inl (Or.inl rfl)) (placeMax.mono placeMax.ackMembership zero_le_one) (sqrtBoundLeRfl ackMembershipIdentity_3.le)
   refine ⟨o, (Frame.ValuationCondition.polynomialIdentity o o).congr fun x => submoduleEqW.symm,
@@ -109,11 +109,11 @@ theorem IndepCondition.adjugateEqDet (h : IndepCondition D a la) (i : Fin 4) : a
   have := h.filterInProof_10 u hu 3 1 (by decide)
   rw [h.one, map_one] at this
   rw [pow_one, this]; exact Finset.le_sup (f := fun i => u (a i)) (Finset.mem_univ i)
-theorem IndepCondition.mvPolynomialIdentity_8 (h : IndepCondition D a la) (i j : Fin 4) : natDegreeEqEval D a la i j ∈ placeMax K (a 1) 2 := placeMax.evalLePow (fun u hu => by
+theorem IndepCondition.mvPolynomialIdentity_8 (h : IndepCondition D a la) (i j : Fin 4) : scaledWronskian D a la i j ∈ placeMax K (a 1) 2 := placeMax.evalLePow (fun u hu => by
   obtain ⟨m, m0, hm⟩ : ∃ m, m ≠ 0 ∧ u m = max 1 (u (a 1)) := by
     rcases le_total (u (a 1)) 1 with b | b
     · exact ⟨1, one_ne_zero, by simp [max_eq_left b]⟩
-    · exact ⟨a 1, h.bindEqAdd.ne 1, (max_eq_right b).symm⟩
+    · exact ⟨a 1, h.eighthPowerSolution.ne 1, (max_eq_right b).symm⟩
   have b : ∀ i, u (a i / m) ≤ 1 := fun i => by
     rw [map_div₀, div_le_one₀ (zero_lt_iff.2 (u.ne_zero_iff.2 m0)), hm]; simpa using h.adjugateEqDet i u hu
   have e : coordinateWronskian D a j i = m ^ 2 * (a j / m * D (a i / m) - a i / m * D (a j / m)) := by
@@ -124,7 +124,7 @@ theorem IndepCondition.mvPolynomialIdentity_8 (h : IndepCondition D a la) (i j :
   rw [e, map_mul, map_pow, hm]
   refine mul_le_of_le_one_right' (u.map_sub_le ?_ ?_) <;> rw [map_mul] <;>
     exact mul_le_one' (b _) (h.flow.reg u hu _ (b _))) la
-theorem IntermediateFieldValMaskMaskData.fieldIdentity (h : IntermediateFieldValMaskMaskData D a la) (G : Set (ℕ × F)) (hG : G.Finite) : ∃ Φ : Frame D (a 1), Φ.SignIdentityWittVectorCondition G := by
+theorem IntermediateFieldValMaskMaskData.fieldIdentity (h : IntermediateFieldValMaskMaskData D a la) (G : Set (ℕ × F)) (hG : G.Finite) : ∃ Φ : Frame D (a 1), Φ.ConstantSectionsCompatible G := by
   have l : ∀ i j, Le K (a 1) (a i - a j) 1 := fun i j w hw c hc =>
     w.map_sub_le ((h.1.le i i).1 w hw c hc) ((h.1.le j j).1 w hw c hc)
   have z : (0 : F) ∈ placeMax K (a 1) 3 := fun u _ => by simp
@@ -133,15 +133,15 @@ theorem IntermediateFieldValMaskMaskData.fieldIdentity (h : IntermediateFieldVal
   exact ⟨Φ, h1⟩
 theorem IntermediateFieldValMaskMaskData.comapIdentity_2 (h : IntermediateFieldValMaskMaskData D a la) : ValuationTacticClass K (a 1) := (h.fieldIdentity ∅ Set.finite_empty).choose.comapIdentity_2
 theorem IntermediateFieldValMaskMaskData.basicInProof [IsAlgClosed K] [CharZero K] (h2 : ‖(2 : K)‖ = 1 / 2) (h : IntermediateFieldValMaskMaskData D a la) [ValuationTacticClass K (a 1)] :
-    ∃ C : RealDepData K (a 1), (C.x : F) = a 0 ∧ (C.z : F) = a 2 ∧ (C.p : F) = natDegreeEqEval D a la 0 2 ∧ (C.z' : F) = natDegreeEqEval D a la 2 3 ∧
-      ((sumIffAeval K (a 1) * C.x' - C.x * C.t' : subringInProof_32 K (a 1)) : F) = natDegreeEqEval D a la 0 1 := by
+    ∃ C : RealDepData K (a 1), (C.x : F) = a 0 ∧ (C.z : F) = a 2 ∧ (C.p : F) = scaledWronskian D a la 0 2 ∧ (C.z' : F) = scaledWronskian D a la 2 3 ∧
+      ((sumIffAeval K (a 1) * C.x' - C.x * C.t' : subringInProof_32 K (a 1)) : F) = scaledWronskian D a la 0 1 := by
   haveI : CharZero F := (RingHom.charZero_iff (algebraMap K F).injective).1 inferInstance
   have hs := h.1
-  have q : ∀ i j, a j * natDegreeEqEval D a la i 3 - a i * natDegreeEqEval D a la j 3 = natDegreeEqEval D a la i j := fun i j => by
-    simp only [natDegreeEqEval, coordinateWronskian, hs.one, Derivation.map_one_eq_zero]; ring
-  have e8 : a 0 ^ 8 + 1 = a 1 ^ 8 + a 2 ^ 8 := by simpa [hs.one] using hs.bindEqAdd.eq
+  have q : ∀ i j, a j * scaledWronskian D a la i 3 - a i * scaledWronskian D a la j 3 = scaledWronskian D a la i j := fun i j => by
+    simp only [scaledWronskian, coordinateWronskian, hs.one, Derivation.map_one_eq_zero]; ring
+  have e8 : a 0 ^ 8 + 1 = a 1 ^ 8 + a 2 ^ 8 := by simpa [hs.one] using hs.eighthPowerSolution.eq
   let X : Fin 4 → subringInProof_32 K (a 1) := fun i => ⟨a i, (hs.le i i).1.derivativeInProof_2⟩
-  let P : Fin 4 → Fin 4 → subringInProof_32 K (a 1) := fun i j => ⟨natDegreeEqEval D a la i j, (hs.le i j).2.derivativeInProof_2⟩
+  let P : Fin 4 → Fin 4 → subringInProof_32 K (a 1) := fun i j => ⟨scaledWronskian D a la i j, (hs.le i j).2.derivativeInProof_2⟩
   refine ⟨⟨X 0, X 2, P 0 3, P 1 3, P 2 3, P 0 2, Subtype.ext (q 0 2).symm, hs.adjugateEqDet 0, hs.adjugateEqDet 2, hs.mvPolynomialIdentity_8 0 3, hs.mvPolynomialIdentity_8 1 3,
     hs.mvPolynomialIdentity_8 2 3, hs.mvPolynomialIdentity_8 0 2, ?_, ?_, Subtype.ext e8, Subtype.ext ?_, hs.speed.isUnitIffEval h2 one_pos, h2, h.2.1, fun L hL => ?_,
     ?_⟩, rfl, rfl, rfl, rfl, q 0 1⟩
@@ -149,11 +149,11 @@ theorem IntermediateFieldValMaskMaskData.basicInProof [IsAlgClosed K] [CharZero 
     rw [← q 0 1] at this; exact this
   · have := hs.mvPolynomialIdentity_8 1 2
     rw [← q 1 2] at this; exact this
-  · show a 0 ^ 7 * natDegreeEqEval D a la 0 3 = a 1 ^ 7 * natDegreeEqEval D a la 1 3 + a 2 ^ 7 * natDegreeEqEval D a la 2 3
+  · show a 0 ^ 7 * scaledWronskian D a la 0 3 = a 1 ^ 7 * scaledWronskian D a la 1 3 + a 2 ^ 7 * scaledWronskian D a la 2 3
     have := congrArg D e8
     simp only [map_add, Derivation.leibniz_pow, Derivation.map_one_eq_zero, smul_eq_mul, nsmul_eq_mul,
       Nat.cast_ofNat, Nat.add_one_sub_one] at this
-    simp only [natDegreeEqEval, coordinateWronskian, hs.one, Derivation.map_one_eq_zero]
+    simp only [scaledWronskian, coordinateWronskian, hs.one, Derivation.map_one_eq_zero]
     linear_combination (1 / 8 * (ι la)⁻¹) * this
   · obtain ⟨Φ, hΦ⟩ := h.fieldIdentity _ (toFiniteUnion_2 L)
     obtain ⟨o, b⟩ := Frame.hasImpl hΦ hL
@@ -162,12 +162,12 @@ theorem IntermediateFieldValMaskMaskData.basicInProof [IsAlgClosed K] [CharZero 
     have notBallCountable : subringNorm π = ‖c‖ := by rw [subringNorm, hc, ofRealEqComapIdentity]
     have p0 : 0 < ‖c‖ := ((isOfFinOrderLeSpan _).trans_lt sizeInProof).trans_eq notBallCountable
     have c0 : ι c ≠ 0 := (map_ne_zero _).2 (norm_pos_iff.1 p0)
-    have e : ι (-1) * eeImpl a ^ 2 * natDegreeEqEval D a la 0 2 / 2 - a 1 ^ 7 * y₀ - y₁ =
+    have e : ι (-1) * eeImpl a ^ 2 * scaledWronskian D a la 0 2 / 2 - a 1 ^ 7 * y₀ - y₁ =
         (g0Impl (X 0) (X 2) * P 0 2 - π * s - sumIffAeval K (a 1) ^ 7 * y₀ - y₁ : subringInProof_32 K (a 1)) + ι c * s := by
       show _ = ((a 0 ^ 4 + 1 - a 1 ^ 4 - a 2 ^ 4) * (a 2 ^ 4 - 1) + (a 0 ^ 4 - a 1 ^ 4) * a 1 ^ 4 - (a 2 ^ 4 - 1)) *
-        natDegreeEqEval D a la 0 2 - π * s - a 1 ^ 7 * y₀ - y₁ + _
+        scaledWronskian D a la 0 2 - π * s - a 1 ^ 7 * y₀ - y₁ + _
       rw [hc, map_neg, map_one, eeImpl]
-      linear_combination (-natDegreeEqEval D a la 0 2 / 2) * e8
+      linear_combination (-scaledWronskian D a la 0 2 / 2) * e8
     rw [primrecSuccNonneg_2, nonnegativeEqNorm_2, h2] at m1
     rw [(addSubgroupLam.contDiffAtEqFderiv_2 2).primrecSuccNonneg_3, primrecSuccNonneg_2, nonnegativeEqNorm_2, notBallCountable] at modelInProof
     obtain ⟨Φ, hΦ, y, y', h3, h4, h5⟩ := h.2.2 (toFiniteUnion L) (subringNorm μ) (-1) c y₀ y₁ (toFiniteUnion_2 L)
@@ -180,7 +180,7 @@ theorem IntermediateFieldValMaskMaskData.basicInProof [IsAlgClosed K] [CharZero 
     rw [KillingFormToSubmoduleCondition.T, ← map_pow]
     refine ((submoduleIffToR (Φ.le v s) (Valuation.map_add_le _ (eNNRealBound_2 b1Impl (h3.le v)) (h4.le v))).2 ?_).trans
       ((submoduleIdentity_15 (eNNRealBound_2 b1Impl (h3.le v)) (h4.le v)).trans (congrArg (· + _) (submoduleIdentity_6 b1Impl (h3.le v))))
-    have b2Impl := valuationIff_32.1 (show isUnitIffEval K (a 1) (_ / ι c) < 1 by rw [prodIdentity_29, div_lt_one p0, ← notBallCountable]; exact sizeInProof) _ (Φ.algebraicIndependentIdentity v)
+    have b2Impl := valuationIff_32.1 (show isUnitIffEval K (a 1) (_ / ι c) < 1 by rw [prodIdentity_29, div_lt_one p0, ← notBallCountable]; exact sizeInProof) _ (Φ.mem_gaussValuations v)
     have b3Impl := Valuation.map_sub_lt _ (h5 v) b2Impl
     rw [e, add_div, mul_div_cancel_left₀ _ c0] at b3Impl
     convert b3Impl using 2

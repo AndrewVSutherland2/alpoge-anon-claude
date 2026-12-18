@@ -13,7 +13,7 @@ namespace ArithmeticProofFramework.FlatRealization.KroneckerMapTagTheory
 
 section unique
 variable {F : Flat} {S C R : Type} {𝒰 : Filter S} {𝒜 : S → Type} [∀ σ, Fintype (𝒜 σ)] {s s' : ℝ}
-  {u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)} {t : R → ∀ σ, mvPolynomialMatrix (𝒜 σ)} {r r' : CardMonoCondition C R}
+  {u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)} {t : R → ∀ σ, PlanarTensorFamily (𝒜 σ)} {r r' : CardMonoCondition C R}
 
 theorem tendstoNhdsUniqueEq_2 [𝒰.NeBot] (h : TagMatrixCondition_3 F 𝒰 s u t r) (h' : TagMatrixCondition_3 F 𝒰 s u t r') {ι κ : Type} [Fintype ι]
     [Fintype κ] (b : κ → Tag R) (a : ι → Tag C) (m : Matrix κ ι ℚ) : (r.N b a m : ℝ) = r'.N b a m :=
@@ -29,41 +29,41 @@ end unique
 attribute [local irreducible] TagMatrixCondition_3
 
 structure PairMemDomUpperData (F : Flat) {S C : Type} (𝒱 : Ultrafilter S) {𝒜 : S → Type} [∀ σ, Fintype (𝒜 σ)]
-    (u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)) (c₀ : C) (r : CardMonoCondition C Unit) : Prop where
+    (u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)) (c₀ : C) (r : CardMonoCondition C Unit) : Prop where
   nonempty : ∀ᶠ σ in (𝒱 : Filter S), Nonempty (𝒜 σ)
   idealMembership : IdealMembershipCondition (𝒱 : Filter S) u
-  mvPolynomialLeCard : IocEvalIffCondition F (𝒱 : Filter S) u fun (_ : Unit) σ => mvPolynomialMatrix.subInProof_9 (𝒜 σ)
+  mvPolynomialLeCard : IocEvalIffCondition F (𝒱 : Filter S) u fun (_ : Unit) σ => PlanarTensorFamily.subInProof_9 (𝒜 σ)
   plain : ∀ᶠ σ in (𝒱 : Filter S), (u c₀ σ).MvPolynomialLenData
   hElimDistinctIdentity : TagMatrixCondition_3 F (A := fun z : ℕ × S => 𝒜 z.2) (isHomogeneousEqMatrix elimDistinct 𝒱 : Filter (ℕ × S)) 1 (injectiveEqAlgebraMap u)
-    (fun _ z => mvPolynomialMatrix.subInProof_9 (𝒜 z.2)) r
+    (fun _ z => PlanarTensorFamily.subInProof_9 (𝒜 z.2)) r
 
 section topIdentity
 variable {A B : Type} [Fintype A] [Fintype B]
 
-theorem idealMembershipEqZero : (mvPolynomialMatrix.subInProof_9 A).idealMembership = 0 := by simp [mvPolynomialMatrix.idealMembership, mvPolynomialMatrix.subInProof_9]
+theorem idealMembershipEqZero : (PlanarTensorFamily.subInProof_9 A).labelRadius = 0 := by simp [PlanarTensorFamily.labelRadius, PlanarTensorFamily.subInProof_9]
 
-theorem evalIff_14 {e : mvPolynomialMatrix A} (h : e.MvPolynomialLenData) {t : ℝ} (ht : 0 ≤ t) : (e.evalIff t).MvPolynomialLenData :=
-  ⟨(h.1.evalIff ht).trans (mvPolynomialMatrix.evalIff_14 t).1, (mvPolynomialMatrix.evalIff_14 t).2.trans (h.2.evalIff ht)⟩
+theorem evalIff_14 {e : PlanarTensorFamily A} (h : e.MvPolynomialLenData) {t : ℝ} (ht : 0 ≤ t) : (e.rescale t).MvPolynomialLenData :=
+  ⟨(h.1.evalIff ht).trans (PlanarTensorFamily.evalIff_14 t).1, (PlanarTensorFamily.evalIff_14 t).2.trans (h.2.evalIff ht)⟩
 
-theorem inlInr_58 {e : mvPolynomialMatrix A} {e' : mvPolynomialMatrix B} (h : e.MvPolynomialLenData) (h' : e'.MvPolynomialLenData) : (e.mul e').MvPolynomialLenData :=
-  ⟨(h.1.mul h'.1).trans mvPolynomialMatrix.inlInr_58.1, mvPolynomialMatrix.inlInr_58.2.trans (h.2.mul h'.2)⟩
+theorem inlInr_58 {e : PlanarTensorFamily A} {e' : PlanarTensorFamily B} (h : e.MvPolynomialLenData) (h' : e'.MvPolynomialLenData) : (e.mul e').MvPolynomialLenData :=
+  ⟨(h.1.mul h'.1).trans PlanarTensorFamily.inlInr_58.1, PlanarTensorFamily.inlInr_58.2.trans (h.2.mul h'.2)⟩
 
-theorem oneIdentity_480 (F : Flat) [Nonempty A] {e : mvPolynomialMatrix A} (h : e.MvPolynomialLenData) :
-    (evalEqZero 1 (mvPolynomialMatrix.subInProof_9 A) e).ex F 1 = 1 :=
+theorem oneIdentity_480 (F : Flat) [Nonempty A] {e : PlanarTensorFamily A} (h : e.MvPolynomialLenData) :
+    (normalizedDiagPairing 1 (PlanarTensorFamily.subInProof_9 A) e).ex F 1 = 1 :=
   (le_antisymm ((matrixInProof_132 (.reflImpl _) h.1).sumLeCard F one_pos) ((matrixInProof_132 (.reflImpl _) h.2).sumLeCard F one_pos)).trans
     (oneIdentity_13 F zero_le_one 1)
 end topIdentity
 
 variable {F : Flat} {S C : Type} {𝒱 : Ultrafilter S} {𝒜 : S → Type} [∀ σ, Fintype (𝒜 σ)]
-  {u : C → ∀ σ, mvPolynomialMatrix (𝒜 σ)} {c₀ : C} {r : CardMonoCondition C Unit}
+  {u : C → ∀ σ, PlanarTensorFamily (𝒜 σ)} {c₀ : C} {r : CardMonoCondition C Unit}
 
 theorem existsTagMatrix (hF : F.IsPositivelyHomogeneous) (hu : IdealMembershipCondition (𝒱 : Filter S) u)
-    (hb : IocEvalIffCondition F (𝒱 : Filter S) u fun (_ : Unit) σ => mvPolynomialMatrix.subInProof_9 (𝒜 σ)) : ∃ r : CardMonoCondition C Unit, r.LocSubmoduleCondition_2 ∧
+    (hb : IocEvalIffCondition F (𝒱 : Filter S) u fun (_ : Unit) σ => PlanarTensorFamily.subInProof_9 (𝒜 σ)) : ∃ r : CardMonoCondition C Unit, r.LocSubmoduleCondition_2 ∧
       ∀ s > (0 : ℝ), TagMatrixCondition_3 F (A := fun z : ℕ × S => 𝒜 z.2) (isHomogeneousEqMatrix elimDistinct 𝒱 : Filter (ℕ × S)) s (injectiveEqAlgebraMap u)
-        (fun _ z => mvPolynomialMatrix.subInProof_9 (𝒜 z.2)) r := by
+        (fun _ z => PlanarTensorFamily.subInProof_9 (𝒜 z.2)) r := by
   obtain ⟨r, hr, h⟩ := existsElimDistinctFilter hF hu (fun _ => ⟨0, Eventually.of_forall fun _ => idealMembershipEqZero.le⟩) hb
   exact ⟨r, hr, fun s hs => TagMatrixCondition_3.congr F hs (h s hs) (fun _ => Eventually.of_forall fun _ => ⟨.reflImpl _, .reflImpl _⟩)
-    fun _ => Eventually.of_forall fun _ => mvPolynomialMatrix.evalIff_14 _⟩
+    fun _ => Eventually.of_forall fun _ => PlanarTensorFamily.evalIff_14 _⟩
 
 namespace PairMemDomUpperData
 variable (hF : F.IsPositivelyHomogeneous) (W : PairMemDomUpperData F 𝒱 u c₀ r)
@@ -71,7 +71,7 @@ include W
 
 include hF in
 theorem elimDistinctFilter_4 {s : ℝ} (hs : 0 < s) : TagMatrixCondition_3 F (A := fun z : ℕ × S => 𝒜 z.2) (isHomogeneousEqMatrix elimDistinct 𝒱 : Filter (ℕ × S)) s
-    (injectiveEqAlgebraMap u) (fun _ z => mvPolynomialMatrix.subInProof_9 (𝒜 z.2)) r := by
+    (injectiveEqAlgebraMap u) (fun _ z => PlanarTensorFamily.subInProof_9 (𝒜 z.2)) r := by
   obtain ⟨r', -, h⟩ := existsTagMatrix hF W.idealMembership W.mvPolynomialLeCard
   exact hUnique W.hElimDistinctIdentity (h 1 one_pos) (h s hs)
 
@@ -127,28 +127,28 @@ theorem tagEqMul : ∃ r₂ : CardMonoCondition (C × C) Unit,
   have idealMembership : IdealMembershipCondition (𝒱 : Filter S) fun (c : C × C) σ => (u c.1 σ).mul (u c.2 σ) := fun c => by
     obtain ⟨B, hB⟩ := W.idealMembership c.1
     obtain ⟨B', hB'⟩ := W.idealMembership c.2
-    exact ⟨max B B', (hB.and hB').mono fun σ h => (mvPolynomialMatrix.maxIdentity_4 ..).trans_le (max_le_max h.1 h.2)⟩
+    exact ⟨max B B', (hB.and hB').mono fun σ h => (PlanarTensorFamily.maxIdentity_4 ..).trans_le (max_le_max h.1 h.2)⟩
   have mvPolynomialLeCard : IocEvalIffCondition F (𝒱 : Filter S) (fun (c : C × C) σ => (u c.1 σ).mul (u c.2 σ))
-      fun (_ : Unit) σ => mvPolynomialMatrix.subInProof_9 (𝒜 σ × 𝒜 σ) := fun c _ => by
+      fun (_ : Unit) σ => PlanarTensorFamily.subInProof_9 (𝒜 σ × 𝒜 σ) := fun c _ => by
     obtain ⟨B, hB⟩ := W.mvPolynomialLeCard c.1 ()
     obtain ⟨B', hB'⟩ := W.mvPolynomialLeCard c.2 ()
     refine ⟨B * B', fun η hη => ((hB η hη).and (hB' η hη)).mono fun σ h => ?_⟩
-    refine le_trans ?_ (mul_le_mul h.1 h.2 (kroneckerMapTraceEnd.valueNonneg_16 ..) ((kroneckerMapTraceEnd.valueNonneg_16 ..).trans h.1))
+    refine le_trans ?_ (mul_le_mul h.1 h.2 (WeightedLabelledTensor.valueNonneg_16 ..) ((WeightedLabelledTensor.valueNonneg_16 ..).trans h.1))
     rw [← mulIdentity_69, TagTransposeTransposeTheory.evalIffIdentity_2]
-    exact (matrixInProof_132 ((mvPolynomialMatrix.evalIff_14 η).1.trans (inlInr_58 (mvPolynomialMatrix.evalIff_14 η) (mvPolynomialMatrix.evalIff_14 η)).2)
+    exact (matrixInProof_132 ((PlanarTensorFamily.evalIff_14 η).1.trans (inlInr_58 (PlanarTensorFamily.evalIff_14 η) (PlanarTensorFamily.evalIff_14 η)).2)
       (.reflImpl _)).sumLeCard F one_pos
   obtain ⟨r₂, -, h₂⟩ := existsTagMatrix hF idealMembership mvPolynomialLeCard
   refine ⟨r₂, ⟨W.nonempty.mono fun _ _ => inferInstance, idealMembership, mvPolynomialLeCard, W.plain.mono fun _ h => inlInr_58 h h,
     h₂ 1 one_pos⟩, fun a v a' v' => ?_⟩
-  have arithmeticEffectiveForm_3 : TendstoIdealMembershipCondition (A := fun z : ℕ × S => 𝒜 z.2) (isHomogeneousEqMatrix elimDistinct 𝒱 : Filter (ℕ × S))
-      fun (_ : Unit) z => mvPolynomialMatrix.subInProof_9 (𝒜 z.2) := fun _ => by simpa only [idealMembershipEqZero] using tendsto_const_nhds
+  have arithmeticEffectiveForm_3 : LabelRadiusTendstoZero (A := fun z : ℕ × S => 𝒜 z.2) (isHomogeneousEqMatrix elimDistinct 𝒱 : Filter (ℕ × S))
+      fun (_ : Unit) z => PlanarTensorFamily.subInProof_9 (𝒜 z.2) := fun _ => by simpa only [idealMembershipEqZero] using tendsto_const_nhds
   have pulled : TagMatrixCondition_3 F (A := fun z : ℕ × S => 𝒜 z.2 × 𝒜 z.2) (isHomogeneousEqMatrix elimDistinct 𝒱 : Filter (ℕ × S)) 1
       (fun (c : C × C) z => (injectiveEqAlgebraMap u c.1 z).mul (injectiveEqAlgebraMap u c.2 z))
-      (fun (_ : Unit × Unit) z => (mvPolynomialMatrix.subInProof_9 (𝒜 z.2)).mul (mvPolynomialMatrix.subInProof_9 (𝒜 z.2)))
+      (fun (_ : Unit × Unit) z => (PlanarTensorFamily.subInProof_9 (𝒜 z.2)).mul (PlanarTensorFamily.subInProof_9 (𝒜 z.2)))
       (r₂.pull (Tag.tagInProof id) (Tag.tagInProof fun _ => ())) := by
     refine TagMatrixCondition_3.congr F one_pos ((h₂ 1 one_pos).pull F id fun _ => ())
       (fun c => Eventually.of_forall fun z => ?_)
-      fun _ => Eventually.of_forall fun _ => ⟨mvPolynomialMatrix.inlInr_58.2, mvPolynomialMatrix.inlInr_58.1⟩
+      fun _ => Eventually.of_forall fun _ => ⟨PlanarTensorFamily.inlInr_58.2, PlanarTensorFamily.inlInr_58.1⟩
     rw [injectiveEqAlgebraMap, injectiveEqAlgebraMap, ← TagTransposeTransposeTheory.evalIffIdentity_2]
     exact ⟨.reflImpl _, .reflImpl _⟩
   have product := TagMatrixCondition_3.mul F one_pos W.hElimDistinctIdentity W.hElimDistinctIdentity pulled

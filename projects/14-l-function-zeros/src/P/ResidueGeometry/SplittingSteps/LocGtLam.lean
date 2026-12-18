@@ -41,8 +41,8 @@ theorem distBound_176 (h : submoduleInProof_7 T j δ yo) (hX : IsUniformLocal X)
       congrFun mvPolynomialInl ω, show Z (g.1.symm ω) = _ from congrFun dualNumberModel_2 ω, add_right_comm]
   have fb : IsFixedByStabilizer (pairVariables X Z) (yo (mvPolynomialPolynomial_2 X fun ω => f (Z ω))) := fun g' hg => by
     rw [h.eqv g' _ subInProof_14, locEqZ submoduleZMod hg]
-  have xEqZero : IsFixedByStabilizer (pairVariables X Z) y := fun g' hg => hy g' (locEqZ submoduleInjective_2 hg)
-  rw [(distIdentity_3 hi' ((matrixCondition hX'.1).smul _) (submoduleMatrix_7 (submoduleMatrix_3 hX'.1) _) fb xEqZero).2, isometrySmulLipschitzWithEq,
+  have argumentInProof_444 : IsFixedByStabilizer (pairVariables X Z) y := fun g' hg => hy g' (locEqZ submoduleInjective_2 hg)
+  rw [(distIdentity_3 hi' ((matrixCondition hX'.1).smul _) (submoduleMatrix_7 (submoduleMatrix_3 hX'.1) _) fb argumentInProof_444).2, isometrySmulLipschitzWithEq,
     isometrySmulLipschitzWithEq, smul_comm, locIdentity g hX'.1, hLocIdentity_13, h.eqv g _ subInProof_14, inlInProof_2, hy g dualNumberModel_2]
   refine (distBound _ _ _ _).trans ?_
   rw [dist_self, add_zero, boxMidIdentityEq (hiN η lam • entropyFiltration W X'), boxMidIdentityEq (hiN η lam • entropyFiltration W X')]

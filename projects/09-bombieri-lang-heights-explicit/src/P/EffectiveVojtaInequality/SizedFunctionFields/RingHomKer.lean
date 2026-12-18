@@ -96,7 +96,7 @@ private theorem genEqSpecialises {F K : Type} [Field F] [CharZero F] [Field K]
     [CharZero K] {x : ι → F} (hx : AevalPderivCondition T ρ x) {q : Ideal (MvPolynomial ι ℚ)}
     (hq : q ∈ (idealMvPolynomial_48 T ρ).minimalPrimes)
     (hqPImpl : q ≤ RingHom.ker (aeval x : MvPolynomial ι ℚ →ₐ[ℚ] F)) (f : MvPolynomial ι ℚ →+* K)
-    (rEqZero : ∀ r, f r = 0 ↔ r ∈ q) (hValuationIdentity : ArithmeticValuationCondition_13 f) :
+    (argumentInProof_438 : ∀ r, f r = 0 ↔ r ∈ q) (hValuationIdentity : ArithmeticValuationCondition_13 f) :
     gen (fun l => f (X l)) = ⊤ ∧ Specialises (fun l => f (X l)) x ∧
       (∀ i ∉ T, aeval (fun l => f (X l)) (ρ i) = 0) ∧
       AlgebraicIndependent ℚ fun t : T => f (X t.1) := by
@@ -106,10 +106,10 @@ private theorem genEqSpecialises {F K : Type} [Field F] [CharZero F] [Field K]
   have complexInProof_13 : ∀ g : MvPolynomial ι ℤ, aeval w g = f (map (algebraMap ℤ ℚ) g) := fun g => by
     rw [← hw, aeval_map_algebraMap]
   have hdetImpl : f (matrixMvPolynomial_28 T ρ).det ≠ 0 := fun h =>
-    aevalNeZero_10 T ρ hx (RingHom.mem_ker.1 (hqPImpl ((rEqZero _).1 h)))
+    aevalNeZero_10 T ρ hx (RingHom.mem_ker.1 (hqPImpl ((argumentInProof_438 _).1 h)))
   have hkerImpl : ∀ t r, f r = 0 → f (derivationMvPolynomial_2 T ρ t r) = 0 := fun t r hr =>
-    (rEqZero _).2 (pMembership_10 _ (submoduleSpanInductionMem_4 T ρ t) hq
-      ((rEqZero r).1 hr))
+    (argumentInProof_438 _).2 (pMembership_10 _ (submoduleSpanInductionMem_4 T ρ t) hq
+      ((argumentInProof_438 r).1 hr))
   let E : T → Derivation ℚ K K := fun t =>
     (f (matrixMvPolynomial_28 T ρ).det)⁻¹ • derivationInProof_35 (derivationMvPolynomial_2 T ρ t) hValuationIdentity (hkerImpl t)
   have hE : ∀ s t : T, E t (w s) = if s = t then 1 else 0 := fun s t => by
@@ -125,11 +125,11 @@ private theorem genEqSpecialises {F K : Type} [Field F] [CharZero F] [Field K]
       exact ⟨r, hw r⟩
     obtain ⟨a, b, -, rfl⟩ := hValuationIdentity y
     exact div_mem (hmem a) (hmem b)
-  · rw [complexInProof_13, rEqZero] at hg
+  · rw [complexInProof_13, argumentInProof_438] at hg
     have := RingHom.mem_ker.1 (hqPImpl hg)
     rwa [aeval_map_algebraMap] at this
   · rw [complexInProof_13]
-    exact (rEqZero _).2 (hq.1.2 (Ideal.subset_span ⟨⟨i, hi⟩, rfl⟩))
+    exact (argumentInProof_438 _).2 (hq.1.2 (Ideal.subset_span ⟨⟨i, hi⟩, rfl⟩))
   · have h := Arithmetic.V.PairForm.algebraicIndependent_5 (fun j => w (T.equivFin.symm j))
       (fun j => E (T.equivFin.symm j)) fun i j => by
         simp [hE]
@@ -152,7 +152,7 @@ theorem ringHomKer : CharZeroMvPolynomialCondition_5 := by
   let K := FractionRing (MvPolynomial ι ℚ ⧸ q)
   let f : MvPolynomial ι ℚ →+* K := (algebraMap _ K).comp (Ideal.Quotient.mk q)
   have : CharZero K := charZero_of_injective_ringHom (f.comp (algebraMap ℚ _)).injective
-  have rEqZero : ∀ r, f r = 0 ↔ r ∈ q := fun r => by
+  have argumentInProof_438 : ∀ r, f r = 0 ↔ r ∈ q := fun r => by
     rw [RingHom.comp_apply, IsFractionRing.to_map_eq_zero_iff, Ideal.Quotient.eq_zero_iff_mem]
   have hValuationIdentity : ArithmeticValuationCondition_13 f := fun y => by
     obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (MvPolynomial ι ℚ ⧸ q) y
@@ -160,6 +160,6 @@ theorem ringHomKer : CharZeroMvPolynomialCondition_5 := by
     obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
     obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective b
     exact ⟨a, b, hb', rfl⟩
-  exact ⟨K, inferInstance, inferInstance, _, genEqSpecialises T ρ hx hq hqPImpl f rEqZero hValuationIdentity⟩
+  exact ⟨K, inferInstance, inferInstance, _, genEqSpecialises T ρ hx hq hqPImpl f argumentInProof_438 hValuationIdentity⟩
 
 end Arithmetic.V.EffectiveForm.Field

@@ -15,28 +15,28 @@ namespace LiftPositivityCondition_4
 
 variable {g M : ℕ}
 
-private theorem addBound_28 {G : ℕ → ℕ} (hG : ValuationCondition G) (b : ℕ) : b + 2 ≤ G b :=
+private theorem addBound_28 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (b : ℕ) : b + 2 ≤ G b :=
   (Nat.le_self_pow (by omega) _).trans (hG.2 b)
 
-private theorem bLePow_3 {G : ℕ → ℕ} (hG : ValuationCondition G) (k b : ℕ) : b ≤ G^[k] b := by
+private theorem bLePow_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (k b : ℕ) : b ≤ G^[k] b := by
   induction k with
   | zero => exact le_rfl
   | succ k ih =>
     rw [Function.iterate_succ_apply']
     exact ih.trans ((Nat.le_add_right _ 2).trans (addBound_28 hG _))
 
-private theorem monotoneGtPow_2 {G : ℕ → ℕ} (hG : ValuationCondition G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
+private theorem monotoneGtPow_2 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {i j : ℕ} (h : i ≤ j) (b : ℕ) :
     G^[i] b ≤ G^[j] b := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
   rw [add_comm, Function.iterate_add_apply]
   exact bLePow_3 hG k _
 
-private theorem addBound_40 {G : ℕ → ℕ} (hG : ValuationCondition G) {r a : ℕ} (h : r ≤ a) : r * a ≤ G a :=
+private theorem addBound_40 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {r a : ℕ} (h : r ≤ a) : r * a ≤ G a :=
   calc r * a ≤ (a + 2) ^ 2 := by nlinarith
     _ ≤ (a + 2) ^ (a + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G a := hG.2 a
 
-private theorem powBoundInProof_189 {G : ℕ → ℕ} (hG : ValuationCondition G) {s n : ℕ} (h : s ≤ n) : s ^ n ≤ G n :=
+private theorem powBoundInProof_189 {G : ℕ → ℕ} (hG : IsGrowthFunction G) {s n : ℕ} (h : s ≤ n) : s ^ n ≤ G n :=
   calc s ^ n ≤ (n + 2) ^ n := Nat.pow_le_pow_left (by omega) n
     _ ≤ (n + 2) ^ (n + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ G n := hG.2 n
@@ -67,7 +67,7 @@ open LiftPositivityCondition_4
 public theorem hGGValuationCondition_4 : LiftPositivityCondition_4 := by
   classical
   intro G G' hGG' hA hV g M s T R U hL hs hR hU
-  have hG : ValuationCondition G := hGG'.1
+  have hG : IsGrowthFunction G := hGG'.1
   obtain ⟨-, hM, h4, -, ht, -⟩ := id hL
   have h2 : 2 ∣ M := dvd_trans (by norm_num) h4
   have hsucc : ∀ i, G^[i + 1] s = G (G^[i] s) := fun i => Function.iterate_succ_apply' G i s
@@ -165,13 +165,13 @@ public theorem hGGValuationCondition_4 : LiftPositivityCondition_4 := by
       ∀ d, aeval w (weightedHomogeneousComponent T.cone.expBound d F) = 0 := fun F hF d => by
     rw [withZeroInProof] at hF ⊢
     exact Ideal.Quotient.eq_zero_iff_mem.2 (T.cone.submoduleIdentity F (Ideal.Quotient.eq_zero_iff_mem.1 hF) d)
-  have memComplSingletonIff : G^[20] s + 2 ≤ G^[21] s := by
+  have argumentInProof_436 : G^[20] s + 2 ≤ G^[21] s := by
     rw [hsucc 20]
     exact addBound_28 hG _
   obtain ⟨L, d, V, l, hBaseChangeIdentity_2, hds, hVbImpl, hDepEqAlgebraMap, hls⟩ := iteratedPreimageEqSum T.injectiveAlgebraMap_2 w hw
     (algebraMapSubalgebraOpens (g := g) M) (valueNeZero_47 M) hG hA heightLeFinrank hκ T.ch hH hH0 inlInr hPowEqPowLePowLeft_3 (T.polynomialMvPolynomial_5 N) hD
     T.cone.expBound hwt hgr σ (fun l => T.algebraMapIdentity_90 hMem_33 (isWeightedHomogeneous_X ℤ T.cone.expBound l)) (powersInProof M)
-    (t := Sum.inl) (fun _ => rfl) hspanImpl (G^[20] s + 2) memComplSingletonIff (fun k => hproj k (G^[20] s + 2) (by omega))
+    (t := Sum.inl) (fun _ => rfl) hspanImpl (G^[20] s + 2) argumentInProof_436 (fun k => hproj k (G^[20] s + 2) (by omega))
   have h21 : G^[20] s ≤ G^[21] s := monotoneGtPow_2 hG (by norm_num) s
   choose supportLeLog hLeadingCoeffNeMulNeZero coneInProof_53 hUnivGtGood using fun k => ringHomKer_6 T.injectiveAlgebraMap_2 w hw
     (algebraMapSubalgebraOpens (g := g) M) (valueNeZero_47 M) hG hA heightLeFinrank hκ T.ch hH hH0 inlInr hNdImpl (T.polynomialMvPolynomial_5 N) hD dvd_rfl k

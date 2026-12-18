@@ -6,9 +6,9 @@ open Matrix Complex Filter Topology Metric
 open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 
-theorem mulLeAdd_75 (R r m p M finsuppStrictBound wt : ℝ) (hr : 0 ≤ r) (hR : r < R) (hm : 0 ≤ m) (hp : 0 < p) (h0 : 0 < finsuppStrictBound) (ht : 0 < wt)
-    (h1 : m * R ≤ p * r) (h2 : p ^ 2 - m ^ 2 = 4 * (finsuppStrictBound * wt)) (h3 : 2 * M ≤ p + m) (hM : M = finsuppStrictBound) :
-    finsuppStrictBound * (R - r) ≤ wt * (R + r) := by
+theorem mulLeAdd_75 (R r m p M argumentInProof_399 wt : ℝ) (hr : 0 ≤ r) (hR : r < R) (hm : 0 ≤ m) (hp : 0 < p) (h0 : 0 < argumentInProof_399) (ht : 0 < wt)
+    (h1 : m * R ≤ p * r) (h2 : p ^ 2 - m ^ 2 = 4 * (argumentInProof_399 * wt)) (h3 : 2 * M ≤ p + m) (hM : M = argumentInProof_399) :
+    argumentInProof_399 * (R - r) ≤ wt * (R + r) := by
   subst hM
   have e1 : (p + m) * (R - r) ≤ (p - m) * (R + r) := by nlinarith
   have e2 : (2 * M) ^ 2 ≤ (p + m) ^ 2 := pow_le_pow_left₀ (by positivity) h3 2

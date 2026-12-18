@@ -100,7 +100,7 @@ def SubringEvalCondition_2 : Prop := ∀ (L S σ ι τ : Type) [Field L] [Field 
 
 theorem insertMembership_2 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (rel : UniformBounds.MvPolynomialCardCondition) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) (redPtsImage : SubringEvalCondition_2) [Algebra AlgebraicClosureCarrier k] [Fintype τ] [DecidableEq τ] {u : σ → L} {i : σ} {E : σ → Derivation k L L} (ε : {j // j ≠ i} ≃ τ) {v : τ → S}
     (injectiveIdentity : Function.Surjective φ) (lo : IsLocalHom φ) (cs : ∀ c : k, mvPowerSeries φ (algebraMap k L c) (algebraMap k S c)) (f : subringInProof_4 u E) (un : IooCarrierCondition O (u i)) (hvImpl : ∀ j, mvPowerSeries φ (u j.1) (v (ε j)))
-    (bv : IsTranscendenceBasis k v) {μ : ValuationSubring L → ℕ} {z : τ → S} {g c : S} {a w m : ℕ} (m0 : 0 < m) (fkImpl : IntermediateFieldCharZeroCondition AlgebraicClosureCarrier k) (valueNeZero_2 : μ O = 0) (μ1 : ∀ U ≠ O, 0 < μ U)
+    (bv : IsTranscendenceBasis k v) {μ : ValuationSubring L → ℕ} {z : τ → S} {g c : S} {a w m : ℕ} (m0 : 0 < m) (fkImpl : IntermediateFieldCharZeroCondition AlgebraicClosureCarrier k) (argumentInProof_443 : μ O = 0) (μ1 : ∀ U ≠ O, 0 < μ U)
     (elimInProof_5 : IsTranscendenceBasis k z) (g0Impl : g ≠ 0) (c0 : c ≠ 0) (hw : ∀ j ≤ 1, ∃ c' ≠ 0, matrixInProof_24 φ (u i) E μ (w + j) c')
     (hc : ∀ J, ∀ p ∈ span k (insert 1 (range z)) ^ J, matrixInProof_24 φ (u i) E μ (a + m * J) (c * (g ^ J * p))) :
     ∃ h ≠ 0, ∀ p ∈ insert 1 (range z), matrixInProof_24 φ (u i) E μ ((card τ + 3) * m + 1) (h * p) := by
@@ -118,9 +118,9 @@ theorem insertMembership_2 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition
     obtain ⟨b, b0Impl, p⟩ := hw 0 zero_le_one
     obtain ⟨b', hValuePos_42, p'⟩ := hw 1 le_rfl
     obtain ⟨α, β, rfl⟩ : ∃ α β, x = α * (w + 0) + β * (w + 1) := by
-      rcases w.eq_zero_or_pos with rfl | finsuppStrictBound
+      rcases w.eq_zero_or_pos with rfl | argumentInProof_399
       · exact ⟨0, x, by simp⟩
-      obtain ⟨α, e⟩ := Nat.exists_eq_add_of_le ((Nat.mod_lt x finsuppStrictBound).le.trans ((Nat.le_div_iff_mul_le finsuppStrictBound).2 l))
+      obtain ⟨α, e⟩ := Nat.exists_eq_add_of_le ((Nat.mod_lt x argumentInProof_399).le.trans ((Nat.le_div_iff_mul_le argumentInProof_399).2 l))
       refine ⟨α, x % w, (Nat.div_add_mod x w).symm.trans ?_⟩
       rw [e]
       ring
@@ -172,7 +172,7 @@ theorem insertMembership_2 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition
         exact (isAdicCompleteIdeal c).mul e
   refine ⟨h, h0, fun p mp => ?_⟩
   obtain ⟨n, finrankIdentity_2, l⟩ := H p mp
-  have hAlgebraMapNeZero_2 := un.1
+  have argumentInProof_406 := un.1
   have e : u i ^ (A + 1) * (n / u i ^ A) = u i * n := by
     rw [pow_succ]
     field_simp
@@ -180,12 +180,12 @@ theorem insertMembership_2 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition
   by_cases o : U = O
   · subst o
     refine ⟨u, fun j => if h : j = i then h ▸ (U.valuation_le_one_iff _).1 un.2.1.le else (hvImpl ⟨j, h⟩).1, ?_⟩
-    rw [show evalInProof E u = 1 from (congrArg _ (Matrix.ext f.dual)).trans Matrix.det_one, map_one, one_pow, mul_one, valueNeZero_2, ceilDiv_zero, Nat.sub_zero, mul_comm, map_mul, map_pow]
+    rw [show evalInProof E u = 1 from (congrArg _ (Matrix.ext f.dual)).trans Matrix.det_one, map_one, one_pow, mul_one, argumentInProof_443, ceilDiv_zero, Nat.sub_zero, mul_comm, map_mul, map_pow]
     refine (mul_le_mul' (pow_le_pow_left' (un.2.2 ϖ intermediateFieldRep.2.1) _) le_rfl).trans ?_
     rw [← map_pow, ← map_mul, e]
     exact (U.valuation_le_one_iff _).2 finrankIdentity_2.1
   · have p0 := μ1 U o
-    have hValuePos_27 : u i ^ A / ϖ ^ (A - A / μ U) ≠ 0 := div_ne_zero (pow_ne_zero _ hAlgebraMapNeZero_2) (pow_ne_zero _ intermediateFieldRep.1)
+    have hValuePos_27 : u i ^ A / ϖ ^ (A - A / μ U) ≠ 0 := div_ne_zero (pow_ne_zero _ argumentInProof_406) (pow_ne_zero _ intermediateFieldRep.1)
     have d' : KillKillData AlgebraicClosureCarrier U := d.transitionMapImpl
     have := (r U d _ _ _).1 (l U d' A _ hValuePos_27 (fun b p => (span_le (p := submoduleInProof_104 D _ _ AlgebraicClosureCarrier d'.2)).2 (range_subset_iff.2 fun b =>
       (r U d _ _ _).2 (tLeNatAbs intermediateFieldRep (h1 b U d ϖ intermediateFieldRep) (mulBoundInProof_235 p0 s A))) p) ((r U d _ _ _).2 (tLeNatAbs intermediateFieldRep (hη U d ϖ intermediateFieldRep) ((cardIdentity_14 p0 _).trans_le (cardIdentity_32 p0 _ A)))))

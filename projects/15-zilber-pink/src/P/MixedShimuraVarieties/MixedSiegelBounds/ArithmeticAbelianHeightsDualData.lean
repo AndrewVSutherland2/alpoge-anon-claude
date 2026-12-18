@@ -25,7 +25,7 @@ structure ArithmeticAbelianHeightsDualData (U c c1 commuteInProof_2 : ℕ) {μ :
   ne : ∀ p ∈ V, p ∈ B.X r ∧ (intermediateFieldIdentity 𝒟.θ (C.θ M)) p ≠ 0
   cf : ∀ σ : ℂ ≃+* ℂ, σ ρ = ρ → (∀ i, σ (α i) = α i) → ∀ q q', ClosedConditionDimCondition_2 (B.X r) (intermediateFieldIdentity 𝒟.θ (C.θ M)) σ q q' → q ∈ V → ¬ ClosedConditionDimCondition (B.X r) (intermediateFieldIdentity 𝒟.θ (C.θ M)) (aevalIdentity_2 M 𝔲) V q →
     q' ∈ V ∧ SiegelModularVarieties.F.dim (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ (C.θ M))) (aevalIdentity_2 M 𝔲 q') = SiegelModularVarieties.F.dim (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity 𝒟.θ (C.θ M))) (aevalIdentity_2 M 𝔲 q) ∧ ¬ ClosedConditionDimCondition (B.X r) (intermediateFieldIdentity 𝒟.θ (C.θ M)) (aevalIdentity_2 M 𝔲) V q'
-  li : ∀ p ∈ OptimalSubvarieties.detEqUniv g r, ∃ T ∈ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) p, OptimalSubvarieties.ThetaGaloisOrbits.matrixInProof_2 M 𝔲 T ∧ ∀ (k : snocLast) [NumberField k], mvPolynomialInProof_7 M ∈ k → (∀ i, rtImpl (𝒟.θ T) i ∈ k) →
+  li : ∀ p ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, ∃ T ∈ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.detNeAlgebraMap g 𝔲) p, OptimalSubvarieties.ThetaGaloisOrbits.matrixInProof_2 M 𝔲 T ∧ ∀ (k : snocLast) [NumberField k], mvPolynomialInProof_7 M ∈ k → (∀ i, rtImpl (𝒟.θ T) i ∈ k) →
     (∀ i, IsAlgebraic ℚ (rtImpl (OptimalSubvarieties.co M T) i)) ∧ (numberFieldHeight k (rtImpl (OptimalSubvarieties.co M T))).ncard ≤ U
   idealMembership : ∀ A : ℝ, 2 ≤ A → ∀ R' : ℕ, U ≤ R' → A ≤ R' → ∀ (T T' : Pt (g + r)) (k : snocLast) [NumberField k] y y', MvPolynomialAevalCondition M T k y → MvPolynomialAevalCondition M T' k y' →
     (submoduleInProof_3 k (NotInPrimeSubalgebraCondition (rtImpl (OptimalSubvarieties.co M T)) (rtImpl (OptimalSubvarieties.co M T'))) (ht y / A + A ^ c1) ∨ LieTCondition 𝔲 (A ^ c1) T T') ∧
@@ -54,7 +54,7 @@ theorem subMembership {U c β : ℕ} (containsSpecialLinear_16 : SiegelOptimalBo
   subst hβ
   have h5 := le_refl U
   refine ⟨integralBoundEqMin containsSpecialLinear_16 ?_, integralBoundEqMin containsSpecialLinear_16 ?_, integralBoundEqMin containsSpecialLinear_16 ?_, integralBoundEqMin containsSpecialLinear_16 ?_, integralBoundEqMin containsSpecialLinear_16 ?_⟩ <;>
-  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (apply Le.mvPolynomialOfNat; decide) | with_reducible apply Le.add | with_reducible apply Le.mul | with_reducible apply Le.pow
+  repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (apply Le.of_le_65536'; decide) | with_reducible apply Le.add | with_reducible apply Le.mul | with_reducible apply Le.pow
 
 theorem addEqOne_16 (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) {k : snocLast} [NumberField k] {x y : ℂ} (a : x ∈ k) (b : y ∈ k) : prodMemF (x * y) ≤ prodMemF x + prodMemF y := by
   have e := subgroupEquivIdentity_2 h0 k (⟨x, a⟩ * ⟨y, b⟩)

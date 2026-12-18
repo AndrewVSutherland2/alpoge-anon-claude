@@ -149,7 +149,7 @@ theorem logBound_222 (k Q : ℕ) (θ : ℝ) (hk : 3 ≤ k) (hθ : (((100 * arith
   have hr0 : 0 < r := by linarith
   have hIsIntegralEqTowerTop : K * θ ≤ r ^ 3 := by rw [← hr2Impl]; nlinarith
   have hq0Impl : (0 : ℝ) < q := by exact_mod_cast (show 0 < q by omega)
-  have differentiableOnEqExp : Real.log q ≤ 31 * r := by
+  have argumentInProof_397 : Real.log q ≤ 31 * r := by
     have e1 : Real.log q ≤ Real.log (2 * (K * θ) ^ 10) := Real.log_le_log hq0Impl realInProof_60
     have hMulEqLtOfLtOfLe_3 : 0 < K * θ := lt_of_lt_of_le (by positivity) (show K * θ ≥ K * s ^ 2 by
       exact mul_le_mul_of_nonneg_left hIcoMembership (by linarith)) |>.trans_le' (by positivity)
@@ -166,7 +166,7 @@ theorem logBound_222 (k Q : ℕ) (θ : ℝ) (hk : 3 ≤ k) (hθ : (((100 * arith
     have hk3 : (20 : ℝ) * k ^ 3 * 31 ≤ 100 * K * K := by
       nlinarith
     have : (Q : ℝ) * (20 * k ^ 3 * Real.log q) ≤ Q * (20 * k ^ 3 * (31 * r)) :=
-      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left differentiableOnEqExp (by positivity)) hQ
+      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left argumentInProof_397 (by positivity)) hQ
     have negYInProof : (Q : ℝ) * (100 * K) ≤ r := by nlinarith
     have hMulIdentity_147 : (0 : ℝ) ≤ Q * r := by positivity
     calc (Q : ℝ) * (20 * k ^ 3 * Real.log q) ≤ Q * (20 * k ^ 3 * (31 * r)) := this

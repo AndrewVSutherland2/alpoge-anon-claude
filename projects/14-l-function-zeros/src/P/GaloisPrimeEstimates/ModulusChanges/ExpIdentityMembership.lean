@@ -18,7 +18,7 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem powBoundInProof_519 {d : ℕ} {P n c cF : ℕ} {Y β T τ realInProof Q : ℝ} (hP2 : 2 ≤ P) (hPY : (P : ℝ) ≤ Y)
     (hc : 1 ≤ c) (hcF : 1 ≤ cF) (hRealBound_5 : 100 ≤ realInProof) (hT : T = realInProof ^ 30) (hβ : T ^ c ≤ β) (hτ : β⁻¹ ≤ τ)
-    (hQ : Y ^ n * (β * T) ^ (cF : ℝ) ≤ Q) (differentiableOnEqExp : (d : ℝ) * Real.log Q ≤ realInProof) :
+    (hQ : Y ^ n * (β * T) ^ (cF : ℝ) ≤ Q) (argumentInProof_397 : (d : ℝ) * Real.log Q ≤ realInProof) :
     (d : ℝ) * ((P : ℝ) ^ n) / Q ≤ τ / 4 ∧ (P : ℝ) ^ n ≤ Q := by
   have hTBound_2 : 100 * realInProof ≤ T := by
     rw [hT]
@@ -82,11 +82,11 @@ theorem expIdentityMembership : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ 
   have hb : ∀ γ, (Fintype.card w.D : ℝ) * (((P : ℕ) ^ sc.n : ℕ) : ℝ) / argumentInProof_130 γ ≤ sc.τ / 4 ∧
       (P : ℕ) ^ sc.n ≤ argumentInProof_130 γ := by
     intro γ
-    obtain ⟨-, hS, differentiableOnEqExp⟩ := hG.hCtxIdentity.2 γ
+    obtain ⟨-, hS, argumentInProof_397⟩ := hG.hCtxIdentity.2 γ
     rw [hn0Impl, hYEqInl, hLogBound_39] at hS
     have hAddLeFoldl := powBoundInProof_519 (d := Fintype.card w.D) (P := (P : ℕ)) (n := sc.n) (c := c) (cF := cF)
       (Y := sc.Y) (β := g.β) (T := sc.T) (τ := sc.τ) (realInProof := realInProof) (Q := (argumentInProof_130 γ : ℝ)) P.prop.two_le
-      (sc.existsComputableEffectiveCase P hP).2 hc (hc.trans hcF) K.hRealBound K.T_eq K.logBound.1.2.2.2.1 K.logBound.1.1.2 hS differentiableOnEqExp
+      (sc.existsComputableEffectiveCase P hP).2 hc (hc.trans hcF) K.hRealBound K.T_eq K.logBound.1.2.2.2.1 K.logBound.1.1.2 hS argumentInProof_397
     refine ⟨by push_cast; exact hAddLeFoldl.1, ?_⟩
     exact_mod_cast hAddLeFoldl.2
   haveI hm0 : NeZero ((P : ℕ) ^ sc.n) := ⟨pow_ne_zero _ P.prop.ne_zero⟩

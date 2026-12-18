@@ -21,10 +21,10 @@ theorem addLePow_5 {κ X B : ℝ} (h0 : 0 ≤ κ) (h2 : κ ≤ 2) (hX : X ≤ B)
 
 theorem lenLeAdd_2 {κ D₀ W D' Q₁ len P y Θ : ℝ} (h1 : 1 ≤ κ) (hκ : κ - 1 ≤ 8 * (Θ ^ 9)⁻¹)
     (hΘ : 10 ≤ Θ) (heq : D₀ + W = D') (hD' : D' ≤ 2 * y * Θ ^ 2) (hy : 0 ≤ y)
-    (hQ₁ : 0 ≤ Q₁) (hAlgebraMapNeZero : 0 ≤ len) (hP : 0 ≤ P) (hsum' : Q₁ + (len + 2) * P ≤ y / (100 * Θ)) :
+    (hQ₁ : 0 ≤ Q₁) (argumentInProof_405 : 0 ≤ len) (hP : 0 ≤ P) (hsum' : Q₁ + (len + 2) * P ≤ y / (100 * Θ)) :
     κ * (D₀ + W + Q₁ + len * P) + P ≤ D' + y / Θ := by
   have hFrameIdentity_4 : 0 < Θ := by linarith
-  have hQ : 0 ≤ Q₁ + len * P := add_nonneg hQ₁ (mul_nonneg hAlgebraMapNeZero hP)
+  have hQ : 0 ≤ Q₁ + len * P := add_nonneg hQ₁ (mul_nonneg argumentInProof_405 hP)
   have hsum : Q₁ + len * P + P ≤ y / (100 * Θ) := by linarith
   clear hsum'
   generalize len * P = Q₂ at hQ hsum ⊢
@@ -73,14 +73,14 @@ theorem lenLePow_6 {κ ρ sM A N len s2 Θ : ℝ} (h0 : 0 ≤ κ) (h2 : κ ≤ 2
   nlinarith
 
 theorem lenLeAdd_3 {κ o N len q2Impl s1 r Θ : ℝ} (h0 : 0 ≤ κ) (h2 : κ ≤ 2) (hΘ : 1 ≤ Θ) (ho : 0 ≤ o)
-    (inlInr : 0 ≤ N) (hN : N ≤ 2 * Θ) (hAlgebraMapNeZero : 0 ≤ len) (hl : len ≤ 2 * Θ) (hq0Impl : 0 ≤ q2Impl)
+    (inlInr : 0 ≤ N) (hN : N ≤ 2 * Θ) (argumentInProof_405 : 0 ≤ len) (hl : len ≤ 2 * Θ) (hq0Impl : 0 ≤ q2Impl)
     (hq : 1000 * Θ * q2Impl ≤ s1) (hr0 : 0 ≤ r) (hr : r ≤ 30 * q2Impl) :
     κ * (o + N * (100 * q2Impl + r) + len * (2 * q2Impl)) + q2Impl ≤ 2 * o + s1 := by
   have a1 : N * (100 * q2Impl + r) ≤ 2 * Θ * (130 * q2Impl) :=
     mul_le_mul hN (by linarith) (by linarith) (by linarith)
   have a2 : len * (2 * q2Impl) ≤ 2 * Θ * (2 * q2Impl) := mul_le_mul_of_nonneg_right hl (by linarith)
   have a3 : 0 ≤ N * (100 * q2Impl + r) := mul_nonneg inlInr (by linarith)
-  have a4Impl : 0 ≤ len * (2 * q2Impl) := mul_nonneg hAlgebraMapNeZero (by linarith)
+  have a4Impl : 0 ≤ len * (2 * q2Impl) := mul_nonneg argumentInProof_405 (by linarith)
   have hB := addLePow_5 h0 h2 (le_refl (o + N * (100 * q2Impl + r) + len * (2 * q2Impl))) (by linarith)
   have ackBound_2 : 1 * q2Impl ≤ Θ * q2Impl := mul_le_mul_of_nonneg_right hΘ hq0Impl
   nlinarith
@@ -103,7 +103,7 @@ theorem powLeLen_2 {U N len prodEqZero ℓ Θ : ℝ} (hΘ : 1000 ≤ Θ) (inlInr
   nlinarith
 
 theorem lenLePow_5 {κ δ N len o s1 o₁ r hENNRealEqBy_5 Θ : ℝ} (h0 : 0 ≤ κ) (h2 : κ ≤ 2) (hΘ : 1000 ≤ Θ)
-    (hδ : 0 ≤ δ) (ho : 0 ≤ o) (inlInr : 0 ≤ N) (hN : N ≤ 2 * Θ) (hAlgebraMapNeZero : 0 ≤ len) (hl : len ≤ 2 * Θ)
+    (hδ : 0 ≤ δ) (ho : 0 ≤ o) (inlInr : 0 ≤ N) (hN : N ≤ 2 * Θ) (argumentInProof_405 : 0 ≤ len) (hl : len ≤ 2 * Θ)
     (hs0 : 0 ≤ s1) (hs : s1 ≤ o₁) (hr0 : 0 ≤ r) (hr : r ≤ 100 * o₁) (hη : 0 ≤ hENNRealEqBy_5) :
     κ * (δ + N * (100 * (o + s1 / 4) + 5 * o₁ + r + Θ ^ 4 * hENNRealEqBy_5) + len * o₁) + o₁ ≤
       2 * δ + Θ ^ 6 * (o + o₁ + hENNRealEqBy_5) := by
@@ -116,7 +116,7 @@ theorem lenLePow_5 {κ δ N len o s1 o₁ r hENNRealEqBy_5 Θ : ℝ} (h0 : 0 ≤
   have a1 := mul_le_mul hN hI hI0 (by linarith : (0 : ℝ) ≤ 2 * Θ)
   have a2 : len * o₁ ≤ 2 * Θ * o₁ := mul_le_mul_of_nonneg_right hl ho₁
   have a3 := mul_nonneg inlInr hI0
-  have a4Impl : 0 ≤ len * o₁ := mul_nonneg hAlgebraMapNeZero ho₁
+  have a4Impl : 0 ≤ len * o₁ := mul_nonneg argumentInProof_405 ho₁
   have hB := addLePow_5 h0 h2
     (le_refl (δ + N * (100 * (o + s1 / 4) + 5 * o₁ + r + Θ ^ 4 * hENNRealEqBy_5) + len * o₁)) (by linarith)
   have k5 : (1000 : ℝ) ≤ Θ ^ 5 := by
@@ -195,7 +195,7 @@ theorem sumEqMatrixMatrix (algebraMapInProof matrixInProof_11 cS : ℕ) (c₁ : 
     le_trans (mul_le_mul_of_nonneg_right hc6Impl hLogEqLogNonneg_5) F.hLogLeMul
   have inlInr : (0 : ℝ) ≤ L.sum := Nat.cast_nonneg _
   have hLogBound_64 : (L.sum : ℝ) ≤ 2 * Θ := F.expBound_3
-  have hAlgebraMapNeZero : (0 : ℝ) ≤ L.length := Nat.cast_nonneg _
+  have argumentInProof_405 : (0 : ℝ) ≤ L.length := Nat.cast_nonneg _
   have hl : (L.length : ℝ) ≤ 2 * Θ := le_trans F.finBound F.expBound_3
   have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof : (1 : ℝ) ≤ sc.T ^ 3).trans (F.T_pow 3 (by omega))
   have hh : (0 : ℝ) ≤ h := by linarith
@@ -262,7 +262,7 @@ theorem sumEqMatrixMatrix (algebraMapInProof matrixInProof_11 cS : ℕ) (c₁ : 
       unfold matrixMatrix_3; ring
     rw [hEImpl]
     exact TPowEnvTheory.lenLeAdd_2 hk1Impl hKBound_2 hPowEqInvAnti hSubringIdentityNeValuation.1 (hSubringIdentityNeValuation.2.2.1.trans_eq (by ring)) (by positivity)
-      (mul_nonneg inlInr hK0) hAlgebraMapNeZero hP0 hAlgebraMap_14
+      (mul_nonneg inlInr hK0) argumentInProof_405 hP0 hAlgebraMap_14
   ·
     have hM0Impl : (0 : ℝ) ≤ (Fintype.card (Λ × Fin (m + 1)) : ℝ) := Nat.cast_nonneg _
     have hOneLeSM : 1 ≤ Real.sqrt (Fintype.card (Λ × Fin (m + 1)) : ℝ) := by
@@ -287,7 +287,7 @@ theorem sumEqMatrixMatrix (algebraMapInProof matrixInProof_11 cS : ℕ) (c₁ : 
     have hr : 30 / (generalTypeAdjoin algebraMapInProof h Θ : ℝ) ≤ 30 * (sc.T ^ 2)⁻¹ := by
       rw [div_eq_mul_inv]
       exact mul_le_mul_of_nonneg_left (inv_anti₀ (by positivity) htT) (by norm_num)
-    exact TPowEnvTheory.lenLeAdd_3 hValueNonneg_22 hk2Impl hOneStrictBound_2 H.hONonneg inlInr hLogBound_64 hAlgebraMapNeZero hl (by positivity) hq
+    exact TPowEnvTheory.lenLeAdd_3 hValueNonneg_22 hk2Impl hOneStrictBound_2 H.hONonneg inlInr hLogBound_64 argumentInProof_405 hl (by positivity) hq
       (by positivity) hr
   ·
     have hε : ε ≤ Θ ^ (-c₁) / 100 := by
@@ -319,7 +319,7 @@ theorem sumEqMatrixMatrix (algebraMapInProof matrixInProof_11 cS : ℕ) (c₁ : 
       rw [div_eq_mul_inv]
       exact mul_le_mul_of_nonneg_left ((inv_anti₀ (by positivity) htT).trans (hT2Impl.trans hPowEqCoefficientNorm_2))
         (by norm_num)
-    exact TPowEnvTheory.lenLePow_5 hValueNonneg_22 hk2Impl rowInProof_10 hLe_2 H.hONonneg inlInr hLogBound_64 hAlgebraMapNeZero hl
+    exact TPowEnvTheory.lenLePow_5 hValueNonneg_22 hk2Impl rowInProof_10 hLe_2 H.hONonneg inlInr hLogBound_64 argumentInProof_405 hl
       (inv_nonneg.mpr hT0Impl.le) hPowEqCoefficientNorm_2 (by positivity) hmarkedImpl (Real.sqrt_nonneg η)
 
 end ArtinLSeries.FilterExpCondition.NSideTheory_2

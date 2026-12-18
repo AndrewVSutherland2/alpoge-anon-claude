@@ -97,15 +97,15 @@ theorem valueEqZero_49 (h : ∀ u ∈ U, ∀ v ∈ V, ad D.L ℚ u *ᵥ v = 0) (
   exact funext fun _ => Rat.cast_zero
 theorem mvPolynomialNeAeval (h : ad D.L ℂ a *ᵥ b = 0) : ad D.L ℂ a * ad D.L ℂ b = ad D.L ℂ b * ad D.L ℂ a :=
   sub_eq_zero.1 ((mulIdentity_3 a b).symm.trans (by rw [h, valueEqZero]))
-theorem mvPolynomialIdentity_79 : isKillingDistinct D.L ℂ = mvPolynomialInProof_5 ℂ (isKillingDistinct D.L ℚ) := Matrix.ext fun i j => by simp [isKillingDistinct, mvPolynomialInProof_5]
-theorem castRingHomIdentity_8 : isKillingDistinct D.L ℂ = (isKillingDistinct D.L ℤ).map Int.cast := Matrix.ext fun i j => by simp [isKillingDistinct]
-theorem valueEqZero_1142 {S : Set (MatrixMvPolynomialCondition D.n ℂ)} (h : ∀ u ∈ S, a ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ u = 0) (m : b ∈ Submodule.span ℂ S) : a ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ b = 0 :=
-  (toBilin'_apply' _ _ _).symm.trans (Submodule.span_le (p := LinearMap.ker (toBilin' (isKillingDistinct D.L ℂ) a)).2
+theorem mvPolynomialIdentity_79 : killingMatrix D.L ℂ = mvPolynomialInProof_5 ℂ (killingMatrix D.L ℚ) := Matrix.ext fun i j => by simp [killingMatrix, mvPolynomialInProof_5]
+theorem castRingHomIdentity_8 : killingMatrix D.L ℂ = (killingMatrix D.L ℤ).map Int.cast := Matrix.ext fun i j => by simp [killingMatrix]
+theorem valueEqZero_1142 {S : Set (MatrixMvPolynomialCondition D.n ℂ)} (h : ∀ u ∈ S, a ⬝ᵥ killingMatrix D.L ℂ *ᵥ u = 0) (m : b ∈ Submodule.span ℂ S) : a ⬝ᵥ killingMatrix D.L ℂ *ᵥ b = 0 :=
+  (toBilin'_apply' _ _ _).symm.trans (Submodule.span_le (p := LinearMap.ker (toBilin' (killingMatrix D.L ℂ) a)).2
     (fun u c => (toBilin'_apply' _ _ _).trans (h u c)) m)
-theorem valueEqZero_1479 {w} (h : ∀ u ∈ U, w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ u = 0) (m : b ∈ integralBound U) : subIffIdeal ℂ w ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ b = 0 :=
+theorem valueEqZero_1479 {w} (h : ∀ u ∈ U, w ⬝ᵥ killingMatrix D.L ℚ *ᵥ u = 0) (m : b ∈ integralBound U) : subIffIdeal ℂ w ⬝ᵥ killingMatrix D.L ℂ *ᵥ b = 0 :=
   valueEqZero_1142 (Set.forall_mem_image.2 fun u c => show _ ⬝ᵥ _ *ᵥ subIffIdeal ℂ u = _ by
     rw [mvPolynomialIdentity_79, mvPolynomialIdentity_22, ← Rat.cast_zero, ← h u c]; simp [subIffIdeal, dotProduct]) m
-theorem bEqZero_2 (h : D.SubSubmoduleCondition U y) (m : b ∈ integralBound U) (o : ∀ a ∈ integralBound U, b ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ a = 0) : b = 0 := funext fun i =>
+theorem bEqZero_2 (h : D.SubSubmoduleCondition U y) (m : b ∈ integralBound U) (o : ∀ a ∈ integralBound U, b ⬝ᵥ killingMatrix D.L ℂ *ᵥ a = 0) : b = 0 := funext fun i =>
   (forall_dual_apply_eq_zero_iff ℚ _).1 fun φ => congrFun (TorCondition.wEqZero h (toCMemIntegralBound.1 m φ) fun u c => by
     have := congrArg φ (o _ (integralBoundMembership_14 c))
     rw [mvPolynomialIdentity_79, mvPolynomialIdentity_22, map_zero] at this
@@ -115,12 +115,12 @@ theorem castRingHomIdentity_9 (u : MatrixMvPolynomialCondition D.n ℤ) : ad D.L
   ((H.MaxStepsIsLeTheory.algebraMapIdentity_2 (Int.castRingHom ℂ) u).trans (congrArg _ (funext fun _ => (Rat.cast_intCast _).symm))).symm
 theorem singleIdentity_62 (i : Fin n) : subIffIdeal ℂ (zeroLocusGt (Pi.single i 1)) = Pi.single i 1 := funext fun j => by
   by_cases d : j = i <;> simp [subIffIdeal, zeroLocusGt, d]
-theorem mulIdentity_1435 {N : ℕ} {u u' : MatrixMvPolynomialCondition D.n ℤ} (h : ∀ z ∈ U, ((N : ℚ) • zeroLocusGt u - zeroLocusGt u') ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ z = 0) (m : b ∈ integralBound U) :
-    N * (subIffIdeal ℂ (zeroLocusGt u) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ b) = subIffIdeal ℂ (zeroLocusGt u') ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ b := by
+theorem mulIdentity_1435 {N : ℕ} {u u' : MatrixMvPolynomialCondition D.n ℤ} (h : ∀ z ∈ U, ((N : ℚ) • zeroLocusGt u - zeroLocusGt u') ⬝ᵥ killingMatrix D.L ℚ *ᵥ z = 0) (m : b ∈ integralBound U) :
+    N * (subIffIdeal ℂ (zeroLocusGt u) ⬝ᵥ killingMatrix D.L ℂ *ᵥ b) = subIffIdeal ℂ (zeroLocusGt u') ⬝ᵥ killingMatrix D.L ℂ *ᵥ b := by
   have := valueEqZero_1479 h m
   rwa [show subIffIdeal ℂ ((N : ℚ) • zeroLocusGt u - zeroLocusGt u') = (N : ℂ) • subIffIdeal ℂ (zeroLocusGt u) - subIffIdeal ℂ (zeroLocusGt u') from funext fun _ => by simp [subIffIdeal],
     sub_dotProduct, smul_dotProduct, sub_eq_zero] at this
-theorem matrixNeZero_6 (D : Dt) : (isKillingDistinct D.L ℤ).det ≠ 0 := fun z => detNeZero (R := ℂ) D.mem (by rw [castRingHomIdentity_8, ← Int.cast_det, z, Int.cast_zero])
+theorem matrixNeZero_6 (D : Dt) : (killingMatrix D.L ℤ).det ≠ 0 := fun z => detNeZero (R := ℂ) D.mem (by rw [castRingHomIdentity_8, ← Int.cast_det, z, Int.cast_zero])
 
 variable (c : D.FiniteDimensionalStarCondition x)
 include c
@@ -137,25 +137,25 @@ theorem integralBoundLeSubmodule : integralBound (D.subDep x) ≤ Submodule.span
           (fun i => IntermediateField.subset_adjoin ℚ (Set.range (I • comapIdentity x)) ⟨i, rfl⟩) (φ ∘ₗ imLm.restrictScalars ℚ))⟩⟩
   exact Submodule.span_le.2 (Set.forall_mem_image.2 fun u d => (this d).2)
 theorem linearIndependentMemSubmodule : ∃ s ≤ D.n, ∃ τ : Fin s → valuationSubringArithmeticAction, LinearIndependent ℂ (prodMemF x ∘ τ) ∧ integralBound (D.subDep x) ≤ Submodule.span ℂ (Set.range (prodMemF x ∘ τ)) ∧
-    ∀ b ∈ integralBound (D.subDep x), (∀ i, prodMemF x (τ i) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ b = 0) → b = 0 := by
+    ∀ b ∈ integralBound (D.subDep x), (∀ i, prodMemF x (τ i) ⬝ᵥ killingMatrix D.L ℂ *ᵥ b = 0) → b = 0 := by
   obtain ⟨f, f1, f2, f3Impl⟩ := Submodule.exists_fun_fin_finrank_span_eq ℂ (Set.range (prodMemF x))
   choose τ hτ using f1
   obtain rfl : prodMemF x ∘ τ = f := funext hτ
   have := (integralBoundLeSubmodule c).trans f2.ge
   exact ⟨_, (Submodule.finrank_le _).trans_eq (finrank_fin_fun ℂ), τ, f3Impl, this, fun b m o => bEqZero_2 (submoduleSpanInduction (subDep_2 c.1)) m
     fun a d => valueEqZero_1142 (Set.forall_mem_range.2 fun i => (traceIdentityTraceMulCommEq _ _).trans (o i)) (this d)⟩
-theorem cardEqT (σ τ : valuationSubringArithmeticAction) : ∃ t : ℤ, |t| ≤ D.n ∧ prodMemF x σ ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ prodMemF x τ = t :=
+theorem cardEqT (σ τ : valuationSubringArithmeticAction) : ∃ t : ℤ, |t| ≤ D.n ∧ prodMemF x σ ⬝ᵥ killingMatrix D.L ℂ *ᵥ prodMemF x τ = t :=
   traceIdentity (prodMemF x σ) (prodMemF x τ) ▸ traceIdentity_4 (mulIdentity_400 c.1 σ) (mulIdentity_400 c.1 τ) (mulIdentity_837 c (mvPolynomialIsHomogeneous_2 c σ) (mvPolynomialIsHomogeneous_2 c τ))
 theorem rangeLePow_2 : (Set.range (prodMemF x)).Finite ∧ (Set.range (prodMemF x)).ncard ≤ (2 * D.n + 1) ^ D.n := by
   classical
   obtain ⟨s, l, τ, -, -, sp⟩ := linearIndependentMemSubmodule c
   choose g g1 g2 using cardEqT c
-  have m : Set.MapsTo (fun w i => prodMemF x (τ i) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ w) (Set.range (prodMemF x))
+  have m : Set.MapsTo (fun w i => prodMemF x (τ i) ⬝ᵥ killingMatrix D.L ℂ *ᵥ w) (Set.range (prodMemF x))
       ((Fintype.piFinset fun _ : Fin s => Finset.Icc (-D.n : ℤ) D.n).image fun t i => (t i : ℂ)) := by
     rintro _ ⟨σ, rfl⟩
     exact Finset.mem_coe.2 (Finset.mem_image.2 ⟨fun i => g (τ i) σ, Fintype.mem_piFinset.2 fun i => Finset.mem_Icc.2 (abs_le.1 (g1 _ _)),
       funext fun i => (g2 _ _).symm⟩)
-  have i : Set.InjOn (fun w i => prodMemF x (τ i) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ w) (Set.range (prodMemF x)) := by
+  have i : Set.InjOn (fun w i => prodMemF x (τ i) ⬝ᵥ killingMatrix D.L ℂ *ᵥ w) (Set.range (prodMemF x)) := by
     rintro _ ⟨σ, rfl⟩ _ ⟨ρ, rfl⟩ e
     exact sub_eq_zero.1 (sp _ (sub_mem (mvPolynomialIsHomogeneous_2 c σ) (mvPolynomialIsHomogeneous_2 c ρ)) fun i => by
       rw [mulVec_sub, dotProduct_sub]; exact sub_eq_zero.2 (congrFun e i))
@@ -165,14 +165,14 @@ theorem rangeLePow_2 : (Set.range (prodMemF x)).Finite ∧ (Set.range (prodMemF 
   exact (Nat.pow_le_pow_left (by omega) s).trans (Nat.pow_le_pow_right (Nat.succ_pos _) l)
 variable {N : ℕ} (d : D.MatrixSubmoduleCondition (D.subDep x) N)
 include d
-theorem isIntegralDet_3 (σ : valuationSubringArithmeticAction) (i) : IsIntegral ℤ (N * (isKillingDistinct D.L ℤ).det * prodMemF x σ i) :=
+theorem isIntegralDet_3 (σ : valuationSubringArithmeticAction) (i) : IsIntegral ℤ (N * (killingMatrix D.L ℤ).det * prodMemF x σ i) :=
   detMemR (R := (integralClosure ℤ ℂ).toSubring) (fun j => by
     obtain ⟨u, u1, primrecGtUnpair⟩ := d.2 (Pi.single j 1)
     have := mulIdentity_1435 primrecGtUnpair (mvPolynomialIsHomogeneous_2 c σ)
     rw [singleIdentity_62, single_dotProduct, one_mul, traceIdentityTraceMulCommEq, traceIdentity] at this
     rw [← castRingHomIdentity_8, this]
     exact intermediateFieldMemHomogeneous (mulIdentity_400 c.1 σ) (mulIdentity_837 c (mvPolynomialIsHomogeneous_2 c σ) (integralBoundMembership_14 u1)) fun a e => polynomialEqEval_3 (castRingHomIdentity_9 u ▸ e)) i
-theorem factorialIdentity_11 : ValuationSubringIdealCondition {a | ∃ σ i, prodMemF x σ i = a} ((2 * D.n).factorial * (N * (isKillingDistinct D.L ℤ).det).natAbs) := by
+theorem factorialIdentity_11 : ValuationSubringIdealCondition {a | ∃ σ i, prodMemF x σ i = a} ((2 * D.n).factorial * (N * (killingMatrix D.L ℤ).det).natAbs) := by
   refine ⟨mul_pos (Nat.factorial_pos _) (Int.natAbs_pos.2 (mul_ne_zero (Nat.cast_ne_zero.2 d.1.ne') (matrixNeZero_6 D))), ?_⟩
   rintro l O σ p v e z _ ⟨ρ, i, rfl⟩
   obtain ⟨s, -, τ, -, -, sp⟩ := linearIndependentMemSubmodule c
@@ -181,8 +181,8 @@ theorem factorialIdentity_11 : ValuationSubringIdealCondition {a | ∃ σ i, pro
   obtain ⟨t', hBLeMax, hCLeMax⟩ := cardEqT c (τ j) ρ
   have i := isIntegralDet_3 c d
   rw [← Int.cast_natCast, ← Int.cast_mul] at i
-  generalize N * (isKillingDistinct D.L ℤ).det = m at *
-  have k : prodMemF x (τ j) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ (prodMemF x (ρ.trans σ) - prodMemF x ρ) = (t - t' : ℤ) := by
+  generalize N * (killingMatrix D.L ℤ).det = m at *
+  have k : prodMemF x (τ j) ⬝ᵥ killingMatrix D.L ℂ *ᵥ (prodMemF x (ρ.trans σ) - prodMemF x ρ) = (t - t' : ℤ) := by
     rw [mulVec_sub, dotProduct_sub, t2, hCLeMax, Int.cast_sub]
   have := valuationEqOne O p v (t := m * (m * (t - t'))) (by
     rw [Int.cast_mul, Int.cast_mul, ← k, ← smul_eq_mul, ← smul_eq_mul, ← dotProduct_smul (m : ℂ) (prodMemF x (τ j)), ← smul_dotProduct,
@@ -199,16 +199,16 @@ theorem factorialIdentity_11 : ValuationSubringIdealCondition {a | ∃ σ i, pro
     have := abs_sub t t'
     omega), Int.cast_zero]
 theorem den {q : ℕ} (co : N.Coprime q) {E : ℤ} (subalgebraInProof_4 : E ≠ 0) (h : ∀ i j, E * homogeneousComponentEqBind D.L (comapIdentity x) i j ∈ subalgebraInProof_3 q) :
-    ∃ N' ≤ D.n.factorial * (D.n + 1) ^ D.n * (isKillingDistinct D.L ℤ).det.natAbs * E.natAbs ^ 2, D.MatrixSubmoduleCondition (D.subDep x) N' := by
+    ∃ N' ≤ D.n.factorial * (D.n + 1) ^ D.n * (killingMatrix D.L ℤ).det.natAbs * E.natAbs ^ 2, D.MatrixSubmoduleCondition (D.subDep x) N' := by
   obtain ⟨s, l, τ, li, sp, hEqInProof_40⟩ := linearIndependentMemSubmodule c
   choose g g1 g2 using cardEqT c
-  have kw : ∀ σ u, E * (subIffIdeal ℂ (zeroLocusGt u) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ prodMemF x σ) ∈ subalgebraInProof_3 q := fun σ u => by
+  have kw : ∀ σ u, E * (subIffIdeal ℂ (zeroLocusGt u) ⬝ᵥ killingMatrix D.L ℂ *ᵥ prodMemF x σ) ∈ subalgebraInProof_3 q := fun σ u => by
     simp only [traceIdentity, castRingHomIdentity_9, toRingHomIdentity_4, trace, diag_apply, mul_apply, Finset.mul_sum, mul_left_comm (E : ℂ)]
     exact sum_mem fun i _ => sum_mem fun j _ => mul_mem (intCast_mem _ _) (by simpa using squarefreeAlgebraMap σ (h j i))
-  have ww := fun σ => detMemR (G := isKillingDistinct D.L ℤ) (w := prodMemF x σ) fun j => by
+  have ww := fun σ => detMemR (G := killingMatrix D.L ℤ) (w := prodMemF x σ) fun j => by
     simpa only [singleIdentity_62, single_dotProduct, one_mul, castRingHomIdentity_8] using kw σ (Pi.single j 1)
   have G : ∀ t i, ((of fun i j => g (τ i) (τ j)).map (Int.cast : ℤ → ℂ) *ᵥ t) i =
-      prodMemF x (τ i) ⬝ᵥ isKillingDistinct D.L ℂ *ᵥ ∑ j, t j • (prodMemF x ∘ τ) j := fun t i => by
+      prodMemF x (τ i) ⬝ᵥ killingMatrix D.L ℂ *ᵥ ∑ j, t j • (prodMemF x ∘ τ) j := fun t i => by
     simp only [mulVec_sum, dotProduct_sum, mulVec_smul, dotProduct_smul, Function.comp_apply, g2, smul_eq_mul, mul_comm (t _)]
     rfl
   have submonoidInProof : |(of fun i j => g (τ i) (τ j)).det| ≤ _ := det_le (abv := AbsoluteValue.abs) fun i j => g1 (τ i) (τ j)
@@ -218,7 +218,7 @@ theorem den {q : ℕ} (co : N.Coprime q) {E : ℤ} (subalgebraInProof_4 : E ≠ 
     exact t0 (funext (Fintype.linearIndependent_iff.1 li t (hEqInProof_40 _ (sum_mem fun j _ => Submodule.smul_mem _ _ (mvPolynomialIsHomogeneous_2 c _))
       fun i => (G t i).symm.trans (congrFun e i))))
   have inlInr_2 : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.2 d.1.ne'
-  refine ⟨(E * Γ.det * (E * (isKillingDistinct D.L ℤ).det)).natAbs, ?_, Int.natAbs_pos.2 (mul_ne_zero (mul_ne_zero subalgebraInProof_4 EvalEvalCondition) (mul_ne_zero subalgebraInProof_4 (matrixNeZero_6 D))),
+  refine ⟨(E * Γ.det * (E * (killingMatrix D.L ℤ).det)).natAbs, ?_, Int.natAbs_pos.2 (mul_ne_zero (mul_ne_zero subalgebraInProof_4 EvalEvalCondition) (mul_ne_zero subalgebraInProof_4 (matrixNeZero_6 D))),
     fun u => ?_⟩
   · have : Γ.det.natAbs ≤ D.n.factorial * (D.n + 1) ^ D.n := le_trans (by
       rw [Fintype.card_fin, ← Int.natCast_natAbs, nsmul_eq_mul] at submonoidInProof; exact_mod_cast submonoidInProof) (Nat.mul_le_mul (Nat.factorial_le l)
@@ -231,12 +231,12 @@ theorem den {q : ℕ} (co : N.Coprime q) {E : ℤ} (subalgebraInProof_4 : E ≠ 
     rw [G, e, traceIdentityTraceMulCommEq, show subIffIdeal ℂ ((N : ℚ)⁻¹ • zeroLocusGt u') = (N : ℂ)⁻¹ • subIffIdeal ℂ (zeroLocusGt u') from funext fun _ => by simp [subIffIdeal], smul_dotProduct,
       ← mulIdentity_1435 primrecGtUnpair (mvPolynomialIsHomogeneous_2 c _), smul_eq_mul, inv_mul_cancel_left₀ (Nat.cast_ne_zero.2 d.1.ne')]
     exact kw _ u
-  have t2 : ∀ i, ((E * Γ.det * (E * (isKillingDistinct D.L ℤ).det) : ℤ) : ℂ) * subIffIdeal ℂ ((N : ℚ)⁻¹ • zeroLocusGt u') i ∈ subalgebraInProof_3 q := fun i => by
+  have t2 : ∀ i, ((E * Γ.det * (E * (killingMatrix D.L ℤ).det) : ℤ) : ℂ) * subIffIdeal ℂ ((N : ℚ)⁻¹ • zeroLocusGt u') i ∈ subalgebraInProof_3 q := fun i => by
     rw [← e, Finset.sum_apply, Finset.mul_sum]
     exact sum_mem fun j _ => by
       convert mul_mem (t1 j) (ww (τ j) i) using 1
       simp only [Pi.smul_apply, Function.comp_apply, smul_eq_mul]; push_cast; ring
-  generalize E * Γ.det * (E * (isKillingDistinct D.L ℤ).det) = m at t2
+  generalize E * Γ.det * (E * (killingMatrix D.L ℤ).det) = m at t2
   have t3Impl : zeroLocusGt (fun i => (((m.natAbs : ℚ) • (N : ℚ)⁻¹ • zeroLocusGt u') i).num) = (m.natAbs : ℚ) • (N : ℚ)⁻¹ • zeroLocusGt u' := funext fun i =>
     Rat.coe_int_num_of_den_eq_one (factorialMemSubring (q := q) (by
       rw [Nat.cast_natAbs]

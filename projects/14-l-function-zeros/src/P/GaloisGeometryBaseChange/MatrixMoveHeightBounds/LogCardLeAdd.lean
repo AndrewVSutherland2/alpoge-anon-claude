@@ -1,7 +1,7 @@
 module
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.ActIdentity
 public import P.GaloisGeometryBaseChange.BaseChangeData.ToFCast
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.PowLeAdd
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GraphMatrix
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.AddBound
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SubHI
@@ -190,14 +190,14 @@ theorem submoduleBound_9 (submoduleInProof_19 : h.W.M.Sub κ') (lamInProof_78 : 
   have ht' : StepLogCondition_2 (intMatrixCast ℚ (idealMemAdjoin h.ω t)) N := by rw [← h.toFEqMatrix_3]; exact ht
   have hc : h.e κ (submoduleInProof_19.comap (toF t)) = (h.e κ' submoduleInProof_19).comap (intMatrixCast ℚ (idealMemAdjoin h.ω t)) := by
     rw [h.matrixSub, h.toFEqMatrix_3]
-  have himgImpl := h.deg.nonpos _ (ArithmeticGaussianGeometry.subInProof_16 (intMatrixCast ℚ (RedDisjointEmptyLeftTheory.evalDistinctElim (idealMemAdjoin h.ω t)))
+  have himgImpl := h.deg.nonpos _ (ArithmeticGaussianGeometry.subInProof_16 (intMatrixCast ℚ (RedDisjointEmptyLeftTheory.graphMatrix (idealMemAdjoin h.ω t)))
     (ArithmeticGaussianGeometry.submoduleSystemDirectSumSubmodules (ArithmeticGaussianGeometry.subInProof_24 (A := h.A) (ι := κ × h.D)) hw))
   have hm : lamBinEntropy (Fintype.card κ * Fintype.card h.D + 2 * (Fintype.card κ' * Fintype.card h.D)) =
       Fintype.card h.D * (lamBinEntropy (Fintype.card κ + 2 * Fintype.card κ') +
         (Fintype.card κ + 2 * Fintype.card κ' : ℕ) * Real.log (Fintype.card h.D)) := by
     rw [show Fintype.card κ * Fintype.card h.D + 2 * (Fintype.card κ' * Fintype.card h.D) =
       (Fintype.card κ + 2 * Fintype.card κ') * Fintype.card h.D by ring, h.cardIdentity_112]
-  have key := RedDisjointEmptyLeftTheory.evalDistinctLeComap (t := idealMemAdjoin h.ω t) (d := h.deg) (ν := ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv h.A) hw hN ht' ∅
+  have key := RedDisjointEmptyLeftTheory.le_degSupp_comap (t := idealMemAdjoin h.ω t) (d := h.deg) (ν := ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv h.A) hw hN ht' ∅
     (Finset.disjoint_empty_left _)
   simp only [h.deg.trivEqDeg, RedDisjointEmptyLeftTheory.powLeAdd, Finset.sum_empty, ArithmeticGaussianGeometry.rationalImage, ArithmeticGaussianGeometry.directSumSubspace,
     Fintype.card_prod] at key himgImpl
@@ -209,7 +209,7 @@ theorem submoduleBound_9 (submoduleInProof_19 : h.W.M.Sub κ') (lamInProof_78 : 
 
 theorem logLeSubmodule_3 (submoduleInProof_19 : h.W.M.Sub κ') (lamInProof_78 : h.W.IsStepGenerated submoduleInProof_19) (t : Matrix κ' κ (𝓞 L)) {N : ℝ}
     (hN : 1 ≤ N) (ht : StepLogCondition_2 (idealMemAdjoin h.b (toF t)) N) (s : Finset Nat.Primes) :
-    (∑ ℓ ∈ s, Real.log ℓ * h.A.localImageDefect ℓ (RedDisjointEmptyLeftTheory.evalDistinctElim (idealMemAdjoin h.ω t)) (SubmoduleSystem.Sub.directSum ⊤ (h.e κ' submoduleInProof_19))) /
+    (∑ ℓ ∈ s, Real.log ℓ * h.A.localImageDefect ℓ (RedDisjointEmptyLeftTheory.graphMatrix (idealMemAdjoin h.ω t)) (SubmoduleSystem.Sub.directSum ⊤ (h.e κ' submoduleInProof_19))) /
         Fintype.card h.D ≤
       -h.onePoint submoduleInProof_19 + (Fintype.card κ' * Real.log N + 3 * lamBinEntropy (Fintype.card κ + 2 * Fintype.card κ') +
         3 * (Fintype.card κ + 2 * Fintype.card κ') * Real.log (Fintype.card h.D)) := by
@@ -218,7 +218,7 @@ theorem logLeSubmodule_3 (submoduleInProof_19 : h.W.M.Sub κ') (lamInProof_78 : 
   have ht' : StepLogCondition_2 (intMatrixCast ℚ (idealMemAdjoin h.ω t)) N := by rw [← h.toFEqMatrix_3]; exact ht
   have hc : h.e κ (submoduleInProof_19.comap (toF t)) = (h.e κ' submoduleInProof_19).comap (intMatrixCast ℚ (idealMemAdjoin h.ω t)) := by
     rw [h.matrixSub, h.toFEqMatrix_3]
-  have himgImpl := h.deg.nonpos _ (ArithmeticGaussianGeometry.subInProof_16 (intMatrixCast ℚ (RedDisjointEmptyLeftTheory.evalDistinctElim (idealMemAdjoin h.ω t)))
+  have himgImpl := h.deg.nonpos _ (ArithmeticGaussianGeometry.subInProof_16 (intMatrixCast ℚ (RedDisjointEmptyLeftTheory.graphMatrix (idealMemAdjoin h.ω t)))
     (ArithmeticGaussianGeometry.submoduleSystemDirectSumSubmodules (ArithmeticGaussianGeometry.subInProof_24 (A := h.A) (ι := κ × h.D)) hw))
   have hm : lamBinEntropy (Fintype.card κ * Fintype.card h.D + 2 * (Fintype.card κ' * Fintype.card h.D)) =
       Fintype.card h.D * (lamBinEntropy (Fintype.card κ + 2 * Fintype.card κ') +
@@ -226,7 +226,7 @@ theorem logLeSubmodule_3 (submoduleInProof_19 : h.W.M.Sub κ') (lamInProof_78 : 
     rw [show Fintype.card κ * Fintype.card h.D + 2 * (Fintype.card κ' * Fintype.card h.D) =
       (Fintype.card κ + 2 * Fintype.card κ') * Fintype.card h.D by ring, h.cardIdentity_112]
   have algebraMapInProof_149 := h.deg.nonpos _ (ArithmeticGaussianGeometry.comapSub (intMatrixCast ℚ (idealMemAdjoin h.ω t)) hw)
-  have key := RedDisjointEmptyLeftTheory.evalDistinctLeComap (t := idealMemAdjoin h.ω t) (d := h.deg) (ν := ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv h.A) hw hN ht' s
+  have key := RedDisjointEmptyLeftTheory.le_degSupp_comap (t := idealMemAdjoin h.ω t) (d := h.deg) (ν := ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv h.A) hw hN ht' s
     (Finset.disjoint_empty_right _)
   simp only [h.deg.trivEqDeg, RedDisjointEmptyLeftTheory.powLeAdd, ArithmeticGaussianGeometry.rationalImage, ArithmeticGaussianGeometry.directSumSubspace, Fintype.card_prod] at key himgImpl
   rw [hm] at key

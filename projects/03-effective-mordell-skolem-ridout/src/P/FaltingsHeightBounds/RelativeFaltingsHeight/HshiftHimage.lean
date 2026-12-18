@@ -346,11 +346,11 @@ end Points
 theorem hshiftHimage : ArithmeticAbelianHeightsCondition_189 := by
   intro hshift hBInProof_4 g M hM L _ F _ _ ρ s τ σ ε m hτ hε hkerImpl hhom himage hchart
   have hClosedBallMembership := valueNeZero_179 hM hkerImpl hε m
-  set submoduleZMod_2 : F := ((m.coeff : intermediateFieldInProof_4 hM ρ) : F) with hFMemIntermediateField
+  set argumentInProof_439 : F := ((m.coeff : intermediateFieldInProof_4 hM ρ) : F) with hFMemIntermediateField
   set algebraMapIdentity_13 : Fin g → F := fun j => ((m.coord j : intermediateFieldInProof_4 hM ρ) : F) with hxF
-  set U := subalgebraInProof_52 s τ σ ε ρ submoduleZMod_2 ∩ ⋂ j, subalgebraInProof_52 s τ σ ε ρ (algebraMapIdentity_13 j) with hU
+  set U := subalgebraInProof_52 s τ σ ε ρ argumentInProof_439 ∩ ⋂ j, subalgebraInProof_52 s τ σ ε ρ (algebraMapIdentity_13 j) with hU
   set submoduleExpIdentity_4 : (Fin g → ℂ) → Fin g → ℂ := fun u j => subalgebraInProof_97 s τ σ ε ρ (algebraMapIdentity_13 j) u with hFDivisibility
-  set H := subalgebraInProof_97 s τ σ ε ρ submoduleZMod_2 with hH
+  set H := subalgebraInProof_97 s τ σ ε ρ argumentInProof_439 with hH
   refine ⟨U, submoduleExpIdentity_4, H, ?_, ?_, ?_, ?_, ?_⟩
   · exact (isOpenSubalgebra hτ _).inter (isOpen_iInter_of_finite fun j => isOpenSubalgebra hτ _)
   · exact differentiableOn_pi.2 fun j u hu =>

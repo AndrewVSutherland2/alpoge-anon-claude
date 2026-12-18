@@ -36,7 +36,7 @@ def CharZeroMvPolynomialCondition_3 : Prop := ∀ (D D' : Dt) α (N : ℕ) β β
   Set.SurjOn (aevalIff_2 α) D'.X D.X ∧ ∃ (h : existsFderivContDiff D' = existsFderivContDiff D) (J : MatrixMvPolynomialCondition D'.n ℝ → Matrix (Fin (existsFderivContDiff D')) (Fin (existsFderivContDiff D')) ℂ),
     (∀ y ∈ D'.X, (J y).det ≠ 0) ∧ D'.OpensDifferentiableAtToMulData (fun y => (J y).det) ∧ (∀ f, D.OpensDifferentiableAtToMulData f → D'.OpensDifferentiableAtToMulData (fun x => f (aevalIff_2 α x)) ∧ ∀ y ∈ D'.X, ∀ i,
       pderivEqTotalDegree D' (β' i) (fun x => f (aevalIff_2 α x)) y = ∑ k, J y i k * pderivEqTotalDegree D (β (k.cast h)) f (aevalIff_2 α y)) ∧ ∀ M k f, D.subringInProof_4 M k f →
-        D'.subringInProof_4 (M * N ^ 2 * (isKillingDistinct D'.L ℤ).det.natAbs) k fun y => (J y).det ^ k * f (aevalIff_2 α y)
+        D'.subringInProof_4 (M * N ^ 2 * (killingMatrix D'.L ℤ).det.natAbs) k fun y => (J y).det ^ k * f (aevalIff_2 α y)
 def ValuationSubringOverCondition_4 : Prop := MvPolynomialSubringCondition_3 fun c D _ M w z Δ => ∀ β lam (B : ℝ), 0 ≤ B → submoduleRatFunc D M w z β lam ((Δ + 2) ^ c) B →
   ∀ Ξ : Finset _, ↑Ξ ⊆ D.X → ∃ s 𝔇, EtaleCoordinates D z Ξ ((Δ + B + Real.log (1 + Ξ.card) + 2) ^ c) s 𝔇 ∧ (∃ h, submoduleInProof_53 D β M w s 𝔇 h) ∧
     ∃ d, d ≠ 0 ∧ PowLePowRightOneLeTwoCondition ((Δ + B + Real.log (1 + Ξ.card) + 2) ^ c) d ∧ SubmoduleMvPolynomialCondition D.X ((Δ + B + Real.log (1 + Ξ.card) + 2) ^ c)

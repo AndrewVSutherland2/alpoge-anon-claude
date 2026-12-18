@@ -50,8 +50,8 @@ theorem mulMemMinpolyIdentity {E : Dt} {e : Fin D.n ⊕ Fin D.n ≃ Fin E.n} (h 
     obtain ⟨β, j, _, rfl, rfl⟩ := c.sep y b y' b' (neIffSmulApply (c.ne y b) (c.ne y' b') fun i j => mul_right_cancel₀ p (by
       linear_combination u y i * o i₀ j - u y j * o i₀ i))
     exact ⟨_, (g _).2 ⟨α, i, β, j, rfl⟩, _, rfl, (arithmeticActionEqElimBound _ _ _ _).symm⟩
-theorem topEqAlg (finrankEqProd : PtsTailGtCondition) (ms : ContainsSpecialLinearMinpoly) (subInProof_11 : AddSubgroupMatrixCondition_2) {S : EvenAevalIdentityValuationData} (ofRealIdentity : ToRCondition S) (ar : DimCondition D.L D.y₀ Γ) (c : DerivationIsTranscendenceBasisDual D Γ k u)
-    (s : Finset ℂ) : ∃ e : ℕ, ∀ d, ∀ x ∈ D.X, ∀ φ, IsLeastCondition_3 D.L D.L (D.subDep x) φ → matrixInProof_4 φ *ᵥ x ∈ D.X → numberFieldHeight s d (u x) →
+theorem topEqAlg (finrankEqProd : PtsTailGtCondition) (ms : ContainsSpecialLinearMinpoly) (subInProof_11 : AddSubgroupMatrixCondition_2) {S : EvenAevalIdentityValuationData} (ofRealIdentity : ToRCondition S) (ar : Arithmetic D.L D.y₀ Γ) (c : DerivationIsTranscendenceBasisDual D Γ k u)
+    (s : Finset ℂ) : ∃ e : ℕ, ∀ d, ∀ x ∈ D.X, ∀ φ, PreservesBracketOn D.L D.L (D.subDep x) φ → matrixInProof_4 φ *ᵥ x ∈ D.X → numberFieldHeight s d (u x) →
       numberFieldHeight s d (u (matrixInProof_4 φ *ᵥ x)) → ∃ N : ℕ, 0 < N ∧ N ≤ (d + 2) ^ e ∧ ∀ a, zeroLocusGt a ∈ D.subDep x → ∃ b, (N : ℚ) • φ *ᵥ zeroLocusGt a = zeroLocusGt b := by
   obtain ⟨E, e, h⟩ := pderivEqTotalDegree D D
   obtain ⟨Δ, g, b⟩ := existsThreePosProd h v ar ar
@@ -85,7 +85,7 @@ theorem topEqAlg (finrankEqProd : PtsTailGtCondition) (ms : ContainsSpecialLinea
   exact ⟨β⁻¹.1 *ᵥ f, by rw [TorCondition.castInProof, ← hRLeY, mulVec_smul]; exact congrArg _ (k3 β _).symm⟩
 
 theorem subfieldIff (supportEqUpdate : SubMembershipIsFormCondition) (g : Γ ≤ D.subMembership 1) (c : ArithmeticRelativeFormCarrier D.L D.y₀ Γ) : ∃ u : MatrixMvPolynomialCondition D.n ℝ → Fin c.r → ℂ, DerivationIsTranscendenceBasisDual D Γ c.k u ∧
-    ∀ s d y, c.TotalDegreeTopCondition s d y ↔ y ∈ D.X ∧ IntermediateFieldFiniteDimensional (Subfield.closure (s : Set ℂ)) d (u y) := by
+    ∀ s d y, c.CoordinateDegreeAtMost s d y ↔ y ∈ D.X ∧ IntermediateFieldFiniteDimensional (Subfield.closure (s : Set ℂ)) d (u y) := by
   obtain ⟨B, d1, d2, d3⟩ := supportEqUpdate D
   refine ⟨fun y i => c.f i (B y), ⟨fun i => let ⟨a, b, t⟩ := (d3 Γ g _).1 _ (c.form i); ⟨fMemMinpolyIdentity v.nu a t, b⟩,
     fun y m z => (c.ne y _ (d1 y m)).elim fun i w => w (congrFun z i), fun x m y m' ⟨s, _, e⟩ =>
@@ -96,7 +96,7 @@ theorem subfieldIff (supportEqUpdate : SubMembershipIsFormCondition) (g : Γ ≤
   · obtain ⟨r, tendstoGtAtTop, e⟩ := d2 y F f
     rw [e Γ _ _ (c.form i), e Γ _ _ (c.form j), mul_div_mul_left _ _ (pow_ne_zero _ tendstoGtAtTop)]
     exact t j i
-theorem existsSubalgebraDistCondition (finrankEqProd : PtsTailGtCondition) (supportEqUpdate : SubMembershipIsFormCondition) (cr : ElimInrInjectiveCondition) (S : EvenAevalIdentityValuationData) (ar : DimCondition D.L D.y₀ Γ) : ForAllDataFrameCondition_3 D.L D.y₀ Γ := by
+theorem exists_embedding_special_algebraic (finrankEqProd : PtsTailGtCondition) (supportEqUpdate : SubMembershipIsFormCondition) (cr : ElimInrInjectiveCondition) (S : EvenAevalIdentityValuationData) (ar : Arithmetic D.L D.y₀ Γ) : ForAllDataFrameCondition_3 D.L D.y₀ Γ := by
   have h := maxIdentity v ar
   refine ⟨?_, fun c => ?_⟩
   · obtain ⟨r, k, u, c, b⟩ := cr D Γ ar
@@ -115,13 +115,13 @@ theorem existsSubalgebraDistCondition (finrankEqProd : PtsTailGtCondition) (supp
     exact ⟨s, fun T i d J j => have m := SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.wSubsetX ((h.snd v).1 T i).1 j
       (t J m (Nat.le_zero.1 ((h.dimBound_3 v i j).trans_eq d))).imp fun d w => (b s d J).2 ⟨m, w⟩⟩
 omit v in
-theorem isLeastSubDep {y} (m : y ∈ D.X) : IsLeast {U | ValuationConditionConjCondition D.L U y} (D.subDep y) := ⟨(L.subDep_2 m).2, fun _ a => subDepLeU ⟨m, a⟩⟩
+theorem isLeastSubDep {y} (m : y ∈ D.X) : IsLeast {U | IsLieSubalgebraThrough D.L U y} (D.subDep y) := ⟨(L.subDep_2 m).2, fun _ a => subDepLeU ⟨m, a⟩⟩
 
 theorem all (fb : IdealMvPolynomialCondition_3) (sc : SubsemiringDepAlgebraMapCondition) (comapIffValuation : SubringCharZeroCondition) (finrankEqProd : PtsTailGtCondition) (supportEqUpdate : SubMembershipIsFormCondition) (subInProof_11 : AddSubgroupMatrixCondition_2) (ms : ContainsSpecialLinearMinpoly) (cr : ElimInrInjectiveCondition) (dg : BinaryPolynomialIsAlgClosedCondition) (c2 : SubgroupInrBoundCondition)
     (toAffinePoint : BaseCutOutInWeightCondition) (zp : ZilberPink) (ofRealIdentity : ∃ S, ToRCondition S) : SpecialSubvarietyFacts := fun n L J Γ m ar => by
   obtain ⟨S, ofRealIdentity⟩ := ofRealIdentity
   have h := maxIdentity v (D := ⟨n, L, J, m⟩) ar
-  refine ⟨(ackInProof_3 v zp h).1, (ackInProof_3 v zp h).2, submoduleSpanInterSubsetInterLeft v zp h, iocLeB v zp fb sc comapIffValuation finrankEqProd supportEqUpdate dg c2 toAffinePoint S h.ar, existsSubalgebraDistCondition v finrankEqProd supportEqUpdate cr S h.ar,
+  refine ⟨(ackInProof_3 v zp h).1, (ackInProof_3 v zp h).2, submoduleSpanInterSubsetInterLeft v zp h, iocLeB v zp fb sc comapIffValuation finrankEqProd supportEqUpdate dg c2 toAffinePoint S h.ar, exists_embedding_special_algebraic v finrankEqProd supportEqUpdate cr S h.ar,
     fun c s => ?_, fun c s => ?_⟩ <;> obtain ⟨u, a, b⟩ := subfieldIff v supportEqUpdate h.g1 c
   · obtain ⟨e, t⟩ := overSpec v finrankEqProd h.ar a ms ofRealIdentity s
     refine ⟨2 * e, fun d y w => ?_⟩

@@ -52,7 +52,7 @@ private theorem lLtSize (L : ℕ) : L < size L :=
 
 private theorem normLeBound_3 (hl : NumberFieldPlaceCondition) (updateInProof_19 : CharZeroGermCondition) (hT : NumberFieldGermCondition)
     {F : Type} [Field F] [NumberField F] (𝒢 : Germ F) {a L s m : ℕ} {t : Fin s → 𝒢.K}
-    {f σ : 𝒢.K} (hP : 𝒢.IntermediateFieldValMaskMaskData a 2 L 3) (hs : s < a) (charZeroSubEqZero : m ≤ a) (ht : ∀ j, 𝒢.CoeffEvalCondition 2 L (t j))
+    {f σ : 𝒢.K} (hP : 𝒢.IntermediateFieldValMaskMaskData a 2 L 3) (hs : s < a) (argumentInProof_395 : m ≤ a) (ht : ∀ j, 𝒢.CoeffEvalCondition 2 L (t j))
     (hf : 𝒢.CoeffEvalCondition 2 L f) (hσ : 𝒢.CoeffEvalCondition 2 L σ)
     (hsecImpl : ∀ O : ValuationSubring 𝒢.K, ArithmeticCondition_2 O t → σ * f ^ m ∈ O) (w : Place F) (N : ℕ+)
     (hw : ∀ j, w.norm (𝒢.z.val (t j)) ≤ w.bound N) :
@@ -312,13 +312,13 @@ private theorem eNNRealLeM {A H Λ d ℓ m s Q S : ℝ} (hsum : A ≤ s * (Q * (
     _ = S * (Λ + d * (1 + 2 * ℓ)) := by ring
 
 theorem placeNorm : HeightLePlaceSum := by
-  intro hl hF hBd hR updateInProof_19 integralNormalizationInProof hT F _ _ 𝒢 a L q s m t f σ hP hs hm₀ charZeroSubEqZero ht hf hσ algebraMapInProof_146 hind hsecImpl c N
+  intro hl hF hBd hR updateInProof_19 integralNormalizationInProof hT F _ _ 𝒢 a L q s m t f σ hP hs hm₀ argumentInProof_395 ht hf hσ algebraMapInProof_146 hind hsecImpl c N
     hc
   classical
   have ha : 0 < a := by omega
   have hb : ∀ (w : Place F) l, w.norm ((𝒢.z.val ∘ σ) l * (fun i => 𝒢.z.val (f i)) (c w) ^ m) ≤
       w.bound (logInProof N (size (L + dimInProof a 5))) := fun w l =>
-    normLeBound_3 hl updateInProof_19 hT 𝒢 hP hs charZeroSubEqZero (ht (c w)) (hf (c w)).2 (hσ l)
+    normLeBound_3 hl updateInProof_19 hT 𝒢 hP hs argumentInProof_395 (ht (c w)) (hf (c w)).2 (hσ l)
       (fun O hO => hsecImpl (c w) O hO l) w N (hc w)
   have hR0Impl : 𝒢.IntermediateFieldValMaskMaskData a 2 L 0 := 𝒢.sizeDim (by norm_num) hP
   have hNegNeZeroDistinct : 𝒢.z.val (σ 0) ≠ 0 := ((updateInProof_19 F 𝒢 a 2 L).2.2.2.2.1 (σ 0) hR0Impl (hσ 0)).1 algebraMapInProof_146
@@ -330,7 +330,7 @@ theorem placeNorm : HeightLePlaceSum := by
   have hcoord := fun i => logHeightLeSize updateInProof_19 integralNormalizationInProof hBd isOfFinAddOrderInProof_5 𝒢 hP ha hσ algebraMapInProof_146 hind i
   have hk := (hF 0).2.1 9 (size (L + 1 + dimInProof a 1 + dimInProof a 2))
   rw [zero_add, zero_add, show 2 * 9 = 18 from rfl] at hk
-  have hnum := cardBound_18 (n := 𝒢.s) hP.2.1 hP.1 charZeroSubEqZero hk
+  have hnum := cardBound_18 (n := 𝒢.s) hP.2.1 hP.1 argumentInProof_395 hk
   have hNumEqDen := (Nat.cast_le (α := ℝ)).2 hnum
   push_cast at hNumEqDen
   generalize (arithmeticInProof 0)^[9] (size (L + 1 + dimInProof a 1 + dimInProof a 2)) = Q at hcoord hNumEqDen

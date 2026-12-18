@@ -105,14 +105,14 @@ theorem mulVecIdentity (hK2 : ModelClosedConditionCondition_2) (subgroupInProof_
   have hx₀ : x c₀ = 1 := div_self hc₀
   have hSubfieldIdentity_10 : IntermediateFieldFiniteDimensional E d x :=
     torCondition (fun a b => divDivDivCancelRightEq hc₀ a b) hdegImpl
-  have hEvalNeZero : eval x G ≠ 0 := by
+  have argumentInProof_412 : eval x G ≠ 0 := by
     rw [hLeast_2]
     refine mul_ne_zero ?_ (Finset.prod_ne_zero_iff.mpr fun S hS => ?_)
     · refine Finset.prod_ne_zero_iff.mpr fun i hi => div_ne_zero ?_ hc₀
       exact Finset.prod_ne_zero_iff.mp hPowEqPolynomial i hi
     · obtain ⟨m, hm⟩ := isHomogeneousInProof_97 S (hfin.mem_toFinset.mp hS)
       exact fun h => hFNotMemP S (hfin.mem_toFinset.mp hS) ((evalIff_17 hm hc₀).1 h)
-  obtain ⟨x', hLeast_4, hAevalIdentity_72, coeffInProof_54⟩ := he x c₀ G hx₀ hSubfieldIdentity_10 hCoeffMemSubring hEvalNeZero
+  obtain ⟨x', hLeast_4, hAevalIdentity_72, coeffInProof_54⟩ := he x c₀ G hx₀ hSubfieldIdentity_10 hCoeffMemSubring argumentInProof_412
   rw [hLeast_2] at hAevalIdentity_72
   have := isAlgClosedAlgebraicNumbers
   have hAlgebraicNumbersEqTop : MvPolynomialIsHomogeneousCondition_9 θ AlgebraicNumbersImpl X := (hSp.sub X hSp.top).2
